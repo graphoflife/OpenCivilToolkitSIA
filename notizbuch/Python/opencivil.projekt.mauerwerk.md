@@ -1,5 +1,5 @@
 ---
-erzeugt: 870f8e8901a2
+erzeugt: 0f3260f54276
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,9 @@ Der [[opencivil.projekt.mauerwerk#MauerwerkEintrag|MauerwerkEintrag]]: eine Wand
 Knoten – ihr Umriss, Türen und Fenster mit dem Sturz darüber, ihre Linien-
 und Punktlasten –, ihre Querlasten, dazu ihr Mauerwerk, ihre Dicke, wie sie
 gemauert ist und wie ihre Ränder gehalten sind, wie streng ihr Gebrauch
-begrenzt ist, und ihre Lastfälle und Kombinationen wie in der Decke
+begrenzt ist, was die Regeln der Konstruktion brauchen – Steine,
+Überbindemasse und wie eine Decke auf ihr liegt –, welchen Feuerwiderstand
+sie braucht, und ihre Lastfälle und Kombinationen wie in der Decke
 ([[opencivil.projekt.faelle]]) – eine Kombination gilt der
 Tragsicherheit oder dem Gebrauch. Als speicherbare Datenklasse
 wie das Fachwerkmodell ([[opencivil.projekt.fachwerkmodell]]), mit dem
@@ -173,6 +175,14 @@ Bauteile rechnen weiter.
 - `e_u: float = bereich(0.0, heisst='Ausmitte am Fuss e_u', einheit=MM)` – Nur bei gelenkigem Fuss.
 - `anforderung: Anforderung = Anforderung.NORMAL` – Welche Spalte der Tabelle 8 den Gebrauch begrenzt.
 - `h_0: float = bereich(200.0, heisst='Schichthöhe h_0', einheit=MM, ueber=0.0)` – Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die Dehnung zur Rissbreite. 200 mm nach Vorgabe, nicht nachgeschlagen.
+- `decke: Deckenauflager = Deckenauflager.INNEN`
+- `a_D: float = bereich(120.0, heisst='Einbindetiefe a_D', einheit=MM, ueber=0.0)` – Wie tief eine Decke, die teilweise aufliegt, von innen in die Aussenwand greift.
+- `l_St: float = bereich(300.0, heisst='Steinlänge l_St', einheit=MM, ueber=0.0)`
+- `ue: float = bereich(150.0, heisst='Überbindemass ü', einheit=MM, ab=0.0, bis_feld…`
+- `ue_q: float = bereich(60.0, heisst='Überbindemass quer ü_q', einheit=MM, ab=0.0)` – Nur im Verband. Steinlänge und Überbindemasse nach Vorgabe, nicht nachgeschlagen: ein Stein von 300 mm, halb versetzt.
+- `feuerwiderstand: Feuerwiderstand = Feuerwiderstand.KEINER`
+- `raumabschluss: Raumabschluss = Raumabschluss.NEIN`
+- `verputz: Verputz = Verputz.OHNE`
 - `knoten: List[WandknotenEintrag] = field(default_factory=list)`
 - `waende: List[WandEintrag] = field(default_factory=list)`
 - `oeffnungen: List[OeffnungEintrag] = field(default_factory=list)`

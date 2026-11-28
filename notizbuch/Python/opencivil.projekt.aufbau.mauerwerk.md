@@ -1,5 +1,5 @@
 ---
-erzeugt: 2bdb846e32d8
+erzeugt: b72c0d2095d5
 art: modul
 tags: [modul]
 ---
@@ -29,9 +29,13 @@ Querlast, und in der das Gebäude im Erdbeben mit q = 2.0 rechnet, das
 Normalkraftniveau ([[opencivil.mauerwerk.querlast]]). In jeder Kombination
 des Gebrauchs je Pfeiler die Rissbreite, wo eine Last schiebt, auch
 Stockwerksverschiebung und Randdehnung ([[opencivil.mauerwerk.gebrauch]]).
-Wo sie stehen, hängt nur an der Zeichnung; darum werden sie hier gebaut,
-sobald die Zeichnung rechnet. Sonst sagt die Zusammenfassung, warum es noch
-keinen Nachweis gibt.
+Für die ganze Wand die Regeln der Konstruktion
+([[opencivil.mauerwerk.konstruktion]]): die Mindestdicke, wo sie trägt,
+das Überbindemass, und wo eine Decke nur teilweise in die Aussenwand
+einbindet, wie tief. Ist ein Feuerwiderstand gefordert, prüft
+[[opencivil.mauerwerk.brand]] ihn. Wo sie stehen, hängt nur an der
+Zeichnung; darum werden sie hier gebaut, sobald die Zeichnung rechnet.
+Sonst sagt die Zusammenfassung, warum es noch keinen Nachweis gibt.
 
 ## Inhalt
 
@@ -75,7 +79,8 @@ wo eine Last waagrecht schiebt, auch Schub und Gleiten, wo eine
 Querlast wirkt, die Querlast, wo das Gebäude mit q = 2.0 rechnet, das
 Normalkraftniveau –, je Sturzauflager die Teilflächen. In denen des
 Gebrauchs je Pfeiler die Rissbreite, wo eine Last schiebt, auch
-Stockwerksverschiebung und Randdehnung. Ein Nachweis ohne Stelle fehlt.
+Stockwerksverschiebung und Randdehnung. Dazu die Konstruktion und der
+Brand (Dateikopf). Ein Nachweis ohne Stelle fehlt.
 
 
 ## Konstanten
@@ -87,7 +92,9 @@ Stockwerksverschiebung und Randdehnung. Ein Nachweis ohne Stelle fehlt.
 ## Braucht
 
 - [[opencivil.decke.geometrie]]
+- [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.gebrauch]]
+- [[opencivil.mauerwerk.konstruktion]]
 - [[opencivil.mauerwerk.lasten]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.nachweise]]

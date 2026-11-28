@@ -1,5 +1,5 @@
 ---
-erzeugt: 65884486b9b7
+erzeugt: 345044bfb592
 art: modul
 tags: [modul]
 ---
@@ -480,6 +480,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.material.spannstahl]]
 - [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
+- [[opencivil.mauerwerk.konstruktion]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mauerwerk.schub]]

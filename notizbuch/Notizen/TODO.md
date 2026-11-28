@@ -645,6 +645,54 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       so, das Prüfprojekt zeigt auch diese Fälle. Wände, die schon im
       Speicher stehen, haben keine Kombination des Gebrauchs; die Kachel
       «Gebrauch» sagt es grau.
+- [ ] **Mauerwerk: «tragend» folgt aus den Lasten.** Eine Wand ist
+      tragend, sobald einer ihrer Lastfälle eine lotrechte oder eine
+      waagrechte Last in ihrer Ebene hat; eine Querlast allein, etwa Wind,
+      macht sie nicht tragend. Das wählt die Mindestdicke (5.1.3.1) und die
+      Zeile R/REI oder EI der Tabelle 10. Beispiel: eine Trennwand ohne
+      Last mit EI 60 gegen dieselbe mit 5 kN/m Auflast, dann REI 60.
+      Vorschlag: so lassen, die Kachel «Brand» nennt die Zeile und warum.
+      Sonst ein Schalter. Vorläufig: aus den Lasten.
+- [ ] **Mauerwerk: die Stockwerkshöhe ist h_w.** 5.1.3.1 misst die
+      Mindestdicke an der Stockwerkshöhe; das Werkzeug nimmt die Höhe der
+      gezeichneten Wand. Bei einer Wand, die nur einen Teil des Geschosses
+      zeigt, wäre das zu wenig. Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Mauerwerk: die Lasten im Brand aus dem Gebrauch.** E_d/R_d
+      (4.6.2.2) rechnet das Werkzeug je Pfeiler mit der Normalkraft einer
+      Kombination des Gebrauchs – quasi-ständig, dieselben Lasten wie in
+      SIA 260:2013, Gl. (17), ohne den Brand – und R_d bei Normaltemperatur,
+      wie im Nachweis der Normalkraft. Eine tragende Wand ohne Kombination
+      des Gebrauchs führt keinen Brandnachweis; die Kachel sagt es grau.
+      Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Mauerwerk: über 0.6 das Kleinere.** 4.6.2.2 lässt die Wahl
+      zwischen der nächsthöheren Klasse und 25 mm mehr; das Werkzeug nimmt
+      das Kleinere, in der höchsten Klasse 25 mm. Beispiel R 60 aus MB:
+      min(175; 125 + 25) = 150 mm. Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Mauerwerk: schmale Pfeiler im Brand.** Ein Pfeiler unter 1 m Breite
+      gilt als Pfeiler nach 4.6.1.3, Zeile R, auch in einer
+      raumabschliessenden Wand, mit Gl. (25) und (26) und dem t_F nach
+      4.6.2.2; ein beidseitig verputzter gilt als allseitig verputzt. Im
+      Prüfprojekt: P1 einer REI-60-Wand mit 0.8 m rechnet mit R 60.
+      Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Mauerwerk: Verputz ohne vollfugige Stossfugen.** Die Werte mit
+      Verputz setzen vollfugige Wände voraus (4.6.2.4); ist die Wand nicht
+      vollfugig, nimmt das Werkzeug die Werte ohne Verputz und sagt es
+      grau. Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Mauerwerk: Lage und Decke als ein Schalter.** «Innenwand»,
+      «aussen, ganz» und «aussen, teilweise» mit Einbindetiefe a_D – ein
+      Schalter statt zweier, weil 5.1.3.4 nur Aussenwände regelt. Eine
+      Aussenwand ohne Decke steht unter «aussen, ganz». Vorschlag: so
+      lassen. Vorläufig: so.
+- [ ] **Mauerwerk: Stein und Überbindemass vorgegeben.** Eine frische Wand
+      hat Steine von 300 mm mit ü = 150 mm und im Verband ü_q = 60 mm,
+      a_D = 120 mm – nach Vorgabe, nicht nachgeschlagen. Vorschlag: so
+      lassen. Vorläufig: so.
+- [ ] **Mauerwerk: was nicht gerechnet wird.** Zweischalenmauerwerk im
+      Brand (4.6.2.6); die Pfeilermasse aus ganzen Steinen (5.1.3.2); die
+      Lagerfugenbewehrung (5.2.2.3) – sie gehört zum bewehrten Mauerwerk,
+      später. Ein Hinweis aus 5.3.4 wäre denkbar: ein vorfabrizierter Sturz
+      mit nicht vollfugig vermauerten Stossfugen. Vorschlag: später.
+      Vorläufig: ohne.
 
 ## Wünsche vom 2026-11-20
 

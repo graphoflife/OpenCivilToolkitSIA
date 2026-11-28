@@ -1,5 +1,5 @@
 ---
-erzeugt: adbcb74cafb7
+erzeugt: 0dfe4204d099
 art: modul
 tags: [modul]
 ---
@@ -57,10 +57,11 @@ SI-Basis.
 class Stelle
 ```
 
-Wo ein Nachweis urteilt: an einem Pfeiler oder Sturzauflager, in einer Kombination.
+Wo ein Nachweis urteilt: an einem Pfeiler oder Sturzauflager, in einer
+Kombination – oder an der ganzen Wand ([[opencivil.mauerwerk.nachweise#Konstanten|WAND]]), ohne.
 
-- `ort: str` – «P1» oder «O1 links».
-- `kombination: str`
+- `ort: str` – «P1», «O1 links» oder «Wand».
+- `kombination: str = ''`
 
 #### Stelle.name
 
@@ -75,6 +76,22 @@ def name(self) -> str
 @property
 def kennung(self) -> str
 ```
+
+### Bedingung
+
+```python
+@dataclass(frozen=True)
+class Bedingung
+```
+
+Eine von mehreren Bedingungen einer Stelle: ihr Titel, Einwirkung gegen
+Widerstand, wie beide im Satz heissen ([[opencivil.mauerwerk.nachweise#Wandnachweis.satz|Wandnachweis.satz]]) und
+ihre Einheit.
+
+- `titel: str`
+- `vergleich: Vergleich`
+- `namen: Tuple[str, str]`
+- `einheit: str = 'mm'`
 
 ### Stellenausgang
 
@@ -129,6 +146,16 @@ def vergleichen(p: Protokoll, E: Wert, R: Wert, definition: WertDef) -> Vergleic
 ```
 
 Einwirkung `E` gegen Widerstand `R`, in die Herleitung geschrieben.
+
+#### Wandnachweis.strengste
+
+```python
+def strengste(self, p: Protokoll, s: Stelle, bedingungen: Sequence[Bedingung]) -> Stellenausgang
+```
+
+Mehrere Bedingungen an einer Stelle: jede als Zeile, die strengste –
+mit dem kleinsten Grad – dazu mit ihrem Erfüllungsgrad. Sie trägt das
+Urteil.
 
 #### Wandnachweis.satz
 
@@ -286,6 +313,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - `REFERENZ_H_ED = 'SIA 266:2015, 4.3.1.2, Gl. (8)'`
 - `REFERENZ_GL_17 = 'SIA 266:2015, 4.3.3.1, Gl. (17)'`
 - `NULL = 1e-09` – Unter diesem Betrag in SI ist eine Kraft, ein Moment oder eine Ausmitte null.
+- `WAND = 'Wand'` – Wo ein Nachweis für die ganze Wand urteilt, ohne Kombination – etwa die Mindestdicke.
 
 ## Braucht
 
@@ -302,7 +330,9 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.gebrauch]]
+- [[opencivil.mauerwerk.konstruktion]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mauerwerk.schub]]
 - [[opencivil.projekt.aufbau.mauerwerk]]

@@ -27,17 +27,20 @@ def waende(p: Projekt) -> None:
     rechts und drückt der Wind mit 1 kN/m² quer zu ihr, in «GZT Wind»
     1.5-fach. Im Lastfall Erdbeben wirkt quer die Ersatzkraft nach Gl. (49),
     im Erdgeschoss eines 6 m hohen Gebäudes, das mit q = 2.0 rechnet -- in
-    «GZT Erdbeben» mit 0.3-mal der Nutzlast. Die zweite, ein Pfeiler ohne
-    Öffnung, 1.5 × 2.6 m und 150 mm dick, ist am Kopf eingespannt und steht
-    am Fuss gelenkig 15 mm neben der Mitte. Die dritte, 2.4 × 2.7 m zwischen
-    zwei Querwänden, trägt den Wind auch über ein waagrechtes Gewölbe. Die
-    vierte, eine Kellerwand 2 × 2.6 m und 150 mm dick, trägt die Decke 45 mm
+    «GZT Erdbeben» mit 0.3-mal der Nutzlast. Sie trennt beidseitig verputzt
+    zwei Brandabschnitte, REI 60: drei ihrer Pfeiler sind schmaler als 1 m.
+    Die zweite, ein Pfeiler ohne Öffnung, 1.5 × 2.6 m und 150 mm dick, ist
+    am Kopf eingespannt und steht am Fuss gelenkig 15 mm neben der Mitte.
+    Die dritte, 2.4 × 2.7 m zwischen zwei Querwänden, trägt den Wind auch
+    über ein waagrechtes Gewölbe; als Aussenwand trägt sie die Decke nur auf
+    125 mm ihrer Dicke. Die vierte, eine Kellerwand 2 × 2.6 m und 150 mm dick, trägt die Decke 45 mm
     neben ihrer Mitte -- im Gebrauch reisst sie auf --, und der Hang drückt das
     Haus mit 15 kN in ihrer Ebene, ständig: auch im Gebrauch verschiebt sie
     sich, mit der hohen Anforderung der Tabelle 8.
     """
     w = p.wand("Wand aus Kalksandstein", t=175, mauerung="verband", stossfugen="vollfugig",
-               fuss="eingespannt", rechts="gehalten")
+               fuss="eingespannt", rechts="gehalten", feuerwiderstand="60", raumabschluss="ja",
+               verputz="beidseitig")
     w.wand(rechteck(0, 0, 6, 2.7))
     w.oeffnung(rechteck(0.8, 0, 1.8, 2.1))
     w.oeffnung(rechteck(2.8, 0.9, 4.0, 2.1), sturz="vorfabriziert", h_St=250)
@@ -62,7 +65,7 @@ def waende(p: Projekt) -> None:
     s.linienlast(auflast, (0, 2.6), (1.5, 2.6), wert=60)
     s.linienlast(nutzlast, (0, 2.6), (1.5, 2.6), wert=20)
     q = p.wand("Wand zwischen Querwänden", t=175, mauerung="verband", stossfugen="vollfugig",
-               links="gehalten", rechts="gehalten")
+               links="gehalten", rechts="gehalten", decke="teilweise", a_D=125)
     q.wand(rechteck(0, 0, 2.4, 2.7))
     q.frische_faelle()
     q.linienlast(q.lastfaelle[1], (0, 2.7), (2.4, 2.7), wert=30)

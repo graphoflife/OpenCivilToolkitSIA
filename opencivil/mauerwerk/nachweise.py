@@ -64,23 +64,43 @@ REFERENZ_GL_17 = "SIA 266:2015, 4.3.3.1, Gl. (17)"
 #: Unter diesem Betrag in SI ist eine Kraft, ein Moment oder eine Ausmitte null.
 NULL = 1e-9
 
+#: Wo ein Nachweis für die ganze Wand urteilt, ohne Kombination -- etwa die Mindestdicke.
+WAND = "Wand"
+
 
 @dataclass(frozen=True)
 class Stelle:
-    """Wo ein Nachweis urteilt: an einem Pfeiler oder Sturzauflager, in einer Kombination."""
+    """
+    Wo ein Nachweis urteilt: an einem Pfeiler oder Sturzauflager, in einer
+    Kombination -- oder an der ganzen Wand (:data:`WAND`), ohne.
+    """
 
     ort: str
-    """«P1» oder «O1 links»."""
+    """«P1», «O1 links» oder «Wand»."""
 
-    kombination: str
+    kombination: str = ""
 
     @property
     def name(self) -> str:
-        return f"{self.ort} – {self.kombination}"
+        return f"{self.ort} – {self.kombination}" if self.kombination else self.ort
 
     @property
     def kennung(self) -> str:
         return kennung_aus(self.name)
+
+
+@dataclass(frozen=True)
+class Bedingung:
+    """
+    Eine von mehreren Bedingungen einer Stelle: ihr Titel, Einwirkung gegen
+    Widerstand, wie beide im Satz heissen (:meth:`Wandnachweis.satz`) und
+    ihre Einheit.
+    """
+
+    titel: str
+    vergleich: Vergleich
+    namen: Tuple[str, str]
+    einheit: str = "mm"
 
 
 @dataclass(kw_only=True)
@@ -144,6 +164,22 @@ class Wandnachweis(Teilnachweis):
         v.bedingung(p, "Einwirkung gegen Widerstand")
         v.zeile(p, definition)
         return v
+
+    def strengste(self, p: Protokoll, s: Stelle,
+                  bedingungen: Sequence[Bedingung]) -> Stellenausgang:
+        """
+        Mehrere Bedingungen an einer Stelle: jede als Zeile, die strengste --
+        mit dem kleinsten Grad -- dazu mit ihrem Erfüllungsgrad. Sie trägt das
+        Urteil.
+        """
+        for b in bedingungen:
+            b.vergleich.bedingung(p, b.titel)
+        b = min(bedingungen, key=lambda x: x.vergleich.grad)
+        if len(bedingungen) > 1:
+            p.text(f"Massgebend ist «{b.titel}».")
+        b.vergleich.zeile(p, self.d_ausnutzung[s.name])
+        return Stellenausgang(stelle=s, ausgang=b.vergleich,
+                              begruendung=self.satz(b.vergleich, b.namen, b.einheit))
 
     @staticmethod
     def satz(v: Vergleich, namen: Sequence[str], einheit: str = "kN") -> str:

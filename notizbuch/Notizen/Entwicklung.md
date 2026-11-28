@@ -7,6 +7,40 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-11-28 · Mauerwerk: Konstruktion und Brand (Schritt 14f)
+
+Zwei neue Kacheln: «Konstruktion» mit den Regeln aus Kapitel 5 der
+SIA 266:2015 und «Brand» mit dem Feuerwiderstand nach Tabelle 10.
+
+- **Tragend und Schubwand wählt man nicht.** Beides folgt aus den Lasten
+  (`Wand.tragend`, `Wand.schubwand`): Eine Wahl, die den Lasten
+  widerspräche, wäre ein Zustand mehr, den niemand will. Die Kachel
+  «Brand» nennt die Zeile und warum.
+- **Nachweise der ganzen Wand.** Mindestdicke, Überbindemass und
+  Deckeneinbindung urteilen nicht je Pfeiler und Kombination, sondern an
+  der Stelle «Wand» ohne Kombination (`nachweise.WAND`); ihr Name ist dann
+  nur der Ort. Mehrere Bedingungen an einer Stelle schreibt
+  `Wandnachweis.strengste`: jede als Zeile, die strengste mit ihrem Grad.
+- **Der Brand rechnet E_d/R_d mit der Normalkraft.** Statt deren Regeln
+  zu wiederholen, rechnet der Nachweis eine stille `Normalkraft` mit den
+  Stellen des Gebrauchs und liest E und R aus ihrem Vergleich. In der
+  Herleitung stehen beide Zahlen und ihr Quotient.
+- **Lage und Decke sind ein Schalter**, weil 5.1.3.4 nur Aussenwände
+  regelt: Zwei Schalter hätten einen gebraucht, der nur unter dem anderen
+  gilt.
+- **Der Verputz zählt nur vollfugig** (4.6.2.4): Ist die Wand nicht
+  vollfugig, rechnet sie ohne Verputz und sagt es grau.
+- **Raumabschluss und Verputz erst mit einer Anforderung.** Ohne
+  Feuerwiderstand bewirken die beiden Schalter nichts; das Fenster zeigt
+  sie erst, wenn eine Dauer gewählt ist.
+- **Eine Formel für beide Flächen des Pfeilers.** $A = b \cdot t_w$ und
+  $A_F = b_F \cdot t_F$ aus Gl. (26) sind für die Formelsammlung dieselbe
+  Formel – gleiches Grundzeichen, gleiche Vorlage – und stehen darum auf
+  einer Seite, «Fläche eines Pfeilers aus Mauerwerk».
+- Das Prüfprojekt: die erste Wand REI 60, beidseitig verputzt, drei ihrer
+  Pfeiler unter 1 m; die Wand zwischen Querwänden als Aussenwand mit der
+  Decke auf 125 mm.
+
 ## 2026-11-28 · Mauerwerk: Gebrauch (Schritt 14e)
 
 Die Wand rechnet jetzt auch im Gebrauch (SIA 266:2015, 4.4): je Pfeiler die

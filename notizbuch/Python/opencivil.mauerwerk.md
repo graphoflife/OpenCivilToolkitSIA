@@ -1,5 +1,5 @@
 ---
-erzeugt: c20354cf3626
+erzeugt: 679957bb08dc
 art: modul
 tags: [modul]
 ---
@@ -30,10 +30,12 @@ uebersicht.py  ihre Angaben über den Nachweisen in der Zusammenfassung
 
 ## Module
 
+- [[opencivil.mauerwerk.brand]] – der Feuerwiderstand einer Wand nach Tabelle 10.
 - [[opencivil.mauerwerk.gebrauch]] – der Gebrauch einer Wand: Rissbreite und Verformungen.
 - [[opencivil.mauerwerk.herleitung]] – wie eine Mauerwerkswand ihre Rechnung aufschreibt.
 - [[opencivil.mauerwerk.kennwerte]] – mit welchen Werten ihres Mauerwerks eine Wand rechnet.
 - [[opencivil.mauerwerk.knicken]] – ein Pfeiler unter Normalkraft nach Theorie 2. Ordnung.
+- [[opencivil.mauerwerk.konstruktion]] – die Regeln der Konstruktion einer Wand.
 - [[opencivil.mauerwerk.lasten]] – wie die Lasten einer Wand zu ihren Pfeilern kommen.
 - [[opencivil.mauerwerk.modell]] – eine Mauerwerkswand in der Ansicht, in SI.
 - [[opencivil.mauerwerk.nachweise]] – die Nachweise einer Wand: Normalkraft und Teilflächen.

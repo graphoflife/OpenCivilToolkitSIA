@@ -20,9 +20,13 @@ Querlast, und in der das Gebäude im Erdbeben mit q = 2.0 rechnet, das
 Normalkraftniveau (:mod:`opencivil.mauerwerk.querlast`). In jeder Kombination
 des Gebrauchs je Pfeiler die Rissbreite, wo eine Last schiebt, auch
 Stockwerksverschiebung und Randdehnung (:mod:`opencivil.mauerwerk.gebrauch`).
-Wo sie stehen, hängt nur an der Zeichnung; darum werden sie hier gebaut,
-sobald die Zeichnung rechnet. Sonst sagt die Zusammenfassung, warum es noch
-keinen Nachweis gibt.
+Für die ganze Wand die Regeln der Konstruktion
+(:mod:`opencivil.mauerwerk.konstruktion`): die Mindestdicke, wo sie trägt,
+das Überbindemass, und wo eine Decke nur teilweise in die Aussenwand
+einbindet, wie tief. Ist ein Feuerwiderstand gefordert, prüft
+:mod:`opencivil.mauerwerk.brand` ihn. Wo sie stehen, hängt nur an der
+Zeichnung; darum werden sie hier gebaut, sobald die Zeichnung rechnet.
+Sonst sagt die Zusammenfassung, warum es noch keinen Nachweis gibt.
 """
 
 from __future__ import annotations
@@ -30,13 +34,16 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
 
 from opencivil.decke.geometrie import Punkt
+from opencivil.mauerwerk import brand
+from opencivil.mauerwerk.brand import Feuerwiderstandsnachweis
 from opencivil.mauerwerk.gebrauch import Randdehnung, Rissbreite, Stockwerksverschiebung
+from opencivil.mauerwerk.konstruktion import Deckeneinbindung, Mindestdicke, Ueberbindemass
 from opencivil.mauerwerk.lasten import SEITEN
 from opencivil.mauerwerk.modell import (
-    TOLERANZ, Erdbebenquer, Kombination, Kombinationsart, Lastfall, Oeffnung, Querlast,
-    Querlastart, Umriss, Verhaltensbeiwert, Wand, Wandlast, pfeiler,
+    TOLERANZ, Deckenauflager, Erdbebenquer, Kombination, Kombinationsart, Lastfall, Oeffnung,
+    Querlast, Querlastart, Umriss, Verhaltensbeiwert, Wand, Wandlast, pfeiler,
 )
-from opencivil.mauerwerk.nachweise import Normalkraft, Stelle, Teilflaechen
+from opencivil.mauerwerk.nachweise import WAND, Normalkraft, Stelle, Teilflaechen
 from opencivil.mauerwerk.querlast import Normalkraftniveau, Querlastnachweis
 from opencivil.mauerwerk.schub import Gleiten, Schub
 from opencivil.mauerwerk.pruefen import lasten_pruefen, pruefen
@@ -128,7 +135,9 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
                          for o in eintrag.oeffnungen if (ecken := orte(o, o.knoten)) is not None),
         mauerung=eintrag.mauerung, stossfugen=eintrag.stossfugen,
         kopf=eintrag.kopf, fuss=eintrag.fuss, links=eintrag.links, rechts=eintrag.rechts,
-        anforderung=eintrag.anforderung,
+        anforderung=eintrag.anforderung, decke=eintrag.decke,
+        feuerwiderstand=eintrag.feuerwiderstand, raumabschluss=eintrag.raumabschluss,
+        verputz=eintrag.verputz,
         lastfaelle=tuple(Lastfall(lf.name, tuple(je_fall[lf.kennung]), lf.eigengewicht,
                                   tuple(quer[lf.kennung])) for lf in eintrag.lastfaelle),
         kombinationen=tuple(Kombination(name, f, arten[name]) for name, f in faktoren))
@@ -177,7 +186,8 @@ def _nachweise(teil: Bauteil, objekt: Mauerwerkswand, wand: Wand, aufbau: Aufbau
     Querlast wirkt, die Querlast, wo das Gebäude mit q = 2.0 rechnet, das
     Normalkraftniveau --, je Sturzauflager die Teilflächen. In denen des
     Gebrauchs je Pfeiler die Rissbreite, wo eine Last schiebt, auch
-    Stockwerksverschiebung und Randdehnung. Ein Nachweis ohne Stelle fehlt.
+    Stockwerksverschiebung und Randdehnung. Dazu die Konstruktion und der
+    Brand (Dateikopf). Ein Nachweis ohne Stelle fehlt.
     """
     alle = pfeiler(wand.flaeche, wand.oeffnungen)
     auflager = [f"{o.name} {s}" for o in wand.oeffnungen for s in SEITEN]
@@ -196,6 +206,11 @@ def _nachweise(teil: Bauteil, objekt: Mauerwerkswand, wand: Wand, aufbau: Aufbau
              [Stelle(pf.name, k) for pf in alle for k in wand.im_erdbeben(Verhaltensbeiwert.Q_20)]),
             ("mw_rissbreite", Rissbreite, [Stelle(pf.name, k) for pf in alle for k in gebrauch]),
             ("mw_verschiebung", Stockwerksverschiebung, verschoben),
-            ("mw_randdehnung", Randdehnung, verschoben)):
+            ("mw_randdehnung", Randdehnung, verschoben),
+            ("mw_mindestdicke", Mindestdicke, [Stelle(WAND)] if wand.tragend else []),
+            ("mw_ueberbindemass", Ueberbindemass, [Stelle(WAND)]),
+            ("mw_deckeneinbindung", Deckeneinbindung,
+             [Stelle(WAND)] if wand.decke is Deckenauflager.TEILWEISE else []),
+            ("mw_feuerwiderstand", Feuerwiderstandsnachweis, brand.stellen(wand, alle))):
         if stellen:
             aufbau.eintragen(teil, feld, teil.eintrag.kennung, art(objekt, stellen))

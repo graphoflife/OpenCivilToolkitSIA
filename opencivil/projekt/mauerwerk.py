@@ -6,7 +6,9 @@ Der :class:`MauerwerkEintrag`: eine Wand in der Ansicht, gezeichnet aus
 Knoten -- ihr Umriss, Türen und Fenster mit dem Sturz darüber, ihre Linien-
 und Punktlasten --, ihre Querlasten, dazu ihr Mauerwerk, ihre Dicke, wie sie
 gemauert ist und wie ihre Ränder gehalten sind, wie streng ihr Gebrauch
-begrenzt ist, und ihre Lastfälle und Kombinationen wie in der Decke
+begrenzt ist, was die Regeln der Konstruktion brauchen -- Steine,
+Überbindemasse und wie eine Decke auf ihr liegt --, welchen Feuerwiderstand
+sie braucht, und ihre Lastfälle und Kombinationen wie in der Decke
 (:mod:`opencivil.projekt.faelle`) -- eine Kombination gilt der
 Tragsicherheit oder dem Gebrauch. Als speicherbare Datenklasse
 wie das Fachwerkmodell (:mod:`opencivil.projekt.fachwerkmodell`), mit dem
@@ -35,8 +37,8 @@ from typing import Any, List, Sequence, Union
 from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, M, MM
 from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.mauerwerk.modell import (
-    Anforderung, Halterung, Kombinationsart, Mauerung, Querlastart, Seitenrand, Stossfugen,
-    Sturzart, Verhaltensbeiwert,
+    Anforderung, Deckenauflager, Feuerwiderstand, Halterung, Kombinationsart, Mauerung,
+    Querlastart, Raumabschluss, Seitenrand, Stossfugen, Sturzart, Verhaltensbeiwert, Verputz,
 )
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import (
@@ -183,6 +185,22 @@ class MauerwerkEintrag(MitFaellen, BauteilEintrag):
     Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die
     Dehnung zur Rissbreite. 200 mm nach Vorgabe, nicht nachgeschlagen.
     """
+
+    decke: Deckenauflager = Deckenauflager.INNEN
+    a_D: float = bereich(120.0, heisst="Einbindetiefe a_D", einheit=MM, ueber=0.0)
+    """Wie tief eine Decke, die teilweise aufliegt, von innen in die Aussenwand greift."""
+
+    l_St: float = bereich(300.0, heisst="Steinlänge l_St", einheit=MM, ueber=0.0)
+    ue: float = bereich(150.0, heisst="Überbindemass ü", einheit=MM, ab=0.0, bis_feld="l_St")
+    ue_q: float = bereich(60.0, heisst="Überbindemass quer ü_q", einheit=MM, ab=0.0)
+    """
+    Nur im Verband. Steinlänge und Überbindemasse nach Vorgabe, nicht
+    nachgeschlagen: ein Stein von 300 mm, halb versetzt.
+    """
+
+    feuerwiderstand: Feuerwiderstand = Feuerwiderstand.KEINER
+    raumabschluss: Raumabschluss = Raumabschluss.NEIN
+    verputz: Verputz = Verputz.OHNE
 
     knoten: List[WandknotenEintrag] = field(default_factory=list)
     waende: List[WandEintrag] = field(default_factory=list)

@@ -144,7 +144,8 @@ class Aufbau:
                       "pfahl_innen", "pfahl_quer", "pfahl_innen_quer", "erdbeben",
                       "mw_normalkraft", "mw_teilflaechen", "mw_schub", "mw_gleiten",
                       "mw_querlast", "mw_normalkraftniveau", "mw_rissbreite", "mw_verschiebung",
-                      "mw_randdehnung")
+                      "mw_randdehnung", "mw_mindestdicke", "mw_ueberbindemass",
+                      "mw_deckeneinbindung", "mw_feuerwiderstand")
 
     # -- Die Objekte je Bauteilart: Sichten auf die Bauteile --------------
     #

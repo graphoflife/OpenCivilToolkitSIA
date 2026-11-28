@@ -2,7 +2,7 @@
 Voll
 ====================================================================================================
 
-1059 Berechnungen ausgeführt, 1754 Werte bestimmt.
+1080 Berechnungen ausgeführt, 1778 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -19232,6 +19232,15 @@ Dicke der Wand
 Schichthöhe
     h_0 = 200\,\mathrm{mm}
 
+Länge eines Steins
+    l_{St} = 300\,\mathrm{mm}
+
+Überbindemass
+    \ddot{u} = 150\,\mathrm{mm}
+
+Überbindemass quer zur Wand
+    \ddot{u}_q = 60\,\mathrm{mm}
+
 Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)
     g = 10\,\mathrm{m}/\mathrm{s}^{2}
 [*] Annahme: Eine Wand aus unbewehrtem Mauerwerk nach SIA 266:2015, gezeichnet in der Ansicht.
@@ -21417,6 +21426,224 @@ Grösste Ausmitte der verformten Wand, am Kopf, nach Theorie 2. Ordnung   [SIA 2
 
 |e_z| ≤ t_w/6 = 29.2 mm – die Lagerfuge bleibt ganz gedrückt, kein Riss.
 
+Mindestdicke
+------------
+[*] Annahme: Tragend ist eine Wand, die ausser ihrem Eigengewicht Lasten trägt; als Stockwerkshöhe
+gilt die Höhe der Wand h_w – nach Vorgabe, nicht nachgeschlagen.
+
+Mindestdicke – Wand
+-------------------
+
+Die Wand trägt ausser ihrem Eigengewicht Lasten   [SIA 266:2015, 5.1.3.1]
+    t_{min} = \max\left[t_0;\ \frac{h_w}{28}\right] = \max\left[115\,\mathrm{mm};\ \frac{2.7\,\mathrm{m}}{28}\right] = 115\,\mathrm{mm}
+
+Eine Last schiebt die Wand in ihrer Ebene: eine Schubwand   [SIA 266:2015, 5.1.3.1]
+    t_S = 150\,\mathrm{mm}
+
+Tragende Wand
+    t_{min} = 115\,\mathrm{mm} \quad \le \quad t_w = 175\,\mathrm{mm}
+
+Schubwand
+    t_S = 150\,\mathrm{mm} \quad \le \quad t_w = 175\,\mathrm{mm}
+
+Massgebend ist «Schubwand».
+
+Erfüllungsgrad
+    \alpha_{eff,t,\text{Wand}} = \frac{t_w}{t_S} = \frac{175\,\mathrm{mm}}{150\,\mathrm{mm}} = 1.17 \quad \Rightarrow \quad \text{erfüllt}
+
+Überbindemass
+-------------
+
+Überbindemass – Wand
+--------------------
+
+Kleinstes Überbindemass längs der Wand   [SIA 266:2015, 5.1.1.2]
+    \ddot{u}_{min} = \frac{l_{St}}{5} = \frac{300\,\mathrm{mm}}{5} = 60\,\mathrm{mm}
+
+Kleinstes Überbindemass quer zur Wand, im Verband   [SIA 266:2015, 5.1.1.3]
+    \ddot{u}_{q,min} = 40\,\mathrm{mm}
+
+Längs der Wand
+    \ddot{u}_{min} = 60\,\mathrm{mm} \quad \le \quad \ddot{u} = 150\,\mathrm{mm}
+
+Quer zur Wand, im Verband
+    \ddot{u}_{q,min} = 40\,\mathrm{mm} \quad \le \quad \ddot{u}_q = 60\,\mathrm{mm}
+
+Massgebend ist «Quer zur Wand, im Verband».
+
+Erfüllungsgrad
+    \alpha_{eff,ue,\text{Wand}} = \frac{\ddot{u}_q}{\ddot{u}_{q,min}} = \frac{60\,\mathrm{mm}}{40\,\mathrm{mm}} = 1.50 \quad \Rightarrow \quad \text{erfüllt}
+
+Feuerwiderstand
+---------------
+
+Gefordert: REI 60, nach der Zeile «tragend, raumabschliessend» (SIA 266:2015, 4.6.1.3). Mauerwerk
+MK, mit Verputz.
+[*] Annahme: Die Lasten im Brand sind die einer Kombination des Gebrauchs: quasi-ständig, wie im
+Brand nach SIA 260:2013, 4.4.3.5, Gl. (17), ohne den Brand selbst. R_d ist der Widerstand bei
+Normaltemperatur, gerechnet wie im Nachweis der Normalkraft mit den Ausmitten dieser Kombination.
+Ein Pfeiler unter 1 m Breite gilt als Pfeiler nach 4.6.1.3 – Zeile R, auch in einer
+raumabschliessenden Wand –, und Gl. (25) und (26) gelten mit dem t_F, das nach 4.6.2.2 gilt; ein
+verputzter Pfeiler gilt als allseitig verputzt – nach Vorgabe, nicht nachgeschlagen.
+
+Feuerwiderstand – P1 – GZG quasi-ständig
+----------------------------------------
+
+P1 ist 800 mm breit, schmaler als 1 m: ein Pfeiler, Zeile R (SIA 266:2015, 4.6.2.5).
+
+Mindestdicke für R 60, Zeile MK, mit Verputz   [SIA 266:2015, 4.6.2.1, Tabelle 10]
+    t_F = 115\,\mathrm{mm}
+
+Normalkraft am Fuss des Pfeilers in dieser Kombination, aus dem Lastabtrag   [SIA 260:2013, 4.4.3.5, Gl. (17)]
+    E_d = 65.6\,\mathrm{kN}
+
+Ihr Widerstand, gerechnet wie im Nachweis der Normalkraft, mit den Ausmitten dieser Kombination
+    R_d = 321.3\,\mathrm{kN}
+
+Ausnutzungsgrad im Brand   [SIA 266:2015, 4.6.2.2]
+    \eta_{fi} = \frac{E_d}{R_d} = \frac{65.6\,\mathrm{kN}}{321.3\,\mathrm{kN}} = 0.2
+
+E_d/R_d < 0.6: t_F gilt, wie es in der Tabelle steht.
+
+Mindestbreite des Pfeilers im Brand   [SIA 266:2015, 4.6.2.5, Gl. (25)]
+    b_{min} = 2.5 \cdot t_F = 2.5 \cdot 115\,\mathrm{mm} = 288\,\mathrm{mm}
+
+Bezugsbreite eines Pfeilers aus MK, allseitig verputzt   [SIA 266:2015, 4.6.2.5]
+    b_F = 500\,\mathrm{mm}
+
+Fläche des Pfeilers
+    A = b \cdot t_w = 800\,\mathrm{mm} \cdot 175\,\mathrm{mm} = 140000\,\mathrm{mm}^{2}
+
+Mindestfläche des Pfeilers im Brand   [SIA 266:2015, 4.6.2.5, Gl. (26)]
+    A_F = b_F \cdot t_F = 500\,\mathrm{mm} \cdot 115\,\mathrm{mm} = 57500\,\mathrm{mm}^{2}
+
+Dicke der Wand, Gl. (24)
+    t_F = 115\,\mathrm{mm} \quad \le \quad t_w = 175\,\mathrm{mm}
+
+Breite des Pfeilers, Gl. (25)
+    b_{min} = 288\,\mathrm{mm} \quad \le \quad b = 800\,\mathrm{mm}
+
+Fläche des Pfeilers, Gl. (26)
+    A_F = 57500\,\mathrm{mm}^{2} \quad \le \quad A = 140000\,\mathrm{mm}^{2}
+
+Massgebend ist «Dicke der Wand, Gl. (24)».
+
+Erfüllungsgrad
+    \alpha_{eff,F,\text{P1 – GZG quasi-ständig}} = \frac{t_w}{t_F} = \frac{175\,\mathrm{mm}}{115\,\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{erfüllt}
+
+Feuerwiderstand – P2 – GZG quasi-ständig
+----------------------------------------
+
+Mindestdicke für REI 60, Zeile MK, mit Verputz   [SIA 266:2015, 4.6.2.1, Tabelle 10]
+    t_F = 115\,\mathrm{mm}
+
+Normalkraft am Fuss des Pfeilers in dieser Kombination, aus dem Lastabtrag   [SIA 260:2013, 4.4.3.5, Gl. (17)]
+    E_d = 114\,\mathrm{kN}
+
+Ihr Widerstand, gerechnet wie im Nachweis der Normalkraft, mit den Ausmitten dieser Kombination
+    R_d = 413.1\,\mathrm{kN}
+
+Ausnutzungsgrad im Brand   [SIA 266:2015, 4.6.2.2]
+    \eta_{fi} = \frac{E_d}{R_d} = \frac{114\,\mathrm{kN}}{413.1\,\mathrm{kN}} = 0.28
+
+E_d/R_d < 0.6: t_F gilt, wie es in der Tabelle steht.
+
+Dicke der Wand, Gl. (24)
+    t_F = 115\,\mathrm{mm} \quad \le \quad t_w = 175\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{eff,F,\text{P2 – GZG quasi-ständig}} = \frac{t_w}{t_F} = \frac{175\,\mathrm{mm}}{115\,\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{erfüllt}
+
+Feuerwiderstand – P3 – GZG quasi-ständig
+----------------------------------------
+
+P3 ist 900 mm breit, schmaler als 1 m: ein Pfeiler, Zeile R (SIA 266:2015, 4.6.2.5).
+
+Mindestdicke für R 60, Zeile MK, mit Verputz   [SIA 266:2015, 4.6.2.1, Tabelle 10]
+    t_F = 115\,\mathrm{mm}
+
+Normalkraft am Fuss des Pfeilers in dieser Kombination, aus dem Lastabtrag   [SIA 260:2013, 4.4.3.5, Gl. (17)]
+    E_d = 99.5\,\mathrm{kN}
+
+Ihr Widerstand, gerechnet wie im Nachweis der Normalkraft, mit den Ausmitten dieser Kombination
+    R_d = 373.3\,\mathrm{kN}
+
+Ausnutzungsgrad im Brand   [SIA 266:2015, 4.6.2.2]
+    \eta_{fi} = \frac{E_d}{R_d} = \frac{99.5\,\mathrm{kN}}{373.3\,\mathrm{kN}} = 0.27
+
+E_d/R_d < 0.6: t_F gilt, wie es in der Tabelle steht.
+
+Mindestbreite des Pfeilers im Brand   [SIA 266:2015, 4.6.2.5, Gl. (25)]
+    b_{min} = 2.5 \cdot t_F = 2.5 \cdot 115\,\mathrm{mm} = 288\,\mathrm{mm}
+
+Bezugsbreite eines Pfeilers aus MK, allseitig verputzt   [SIA 266:2015, 4.6.2.5]
+    b_F = 500\,\mathrm{mm}
+
+Fläche des Pfeilers
+    A = b \cdot t_w = 900\,\mathrm{mm} \cdot 175\,\mathrm{mm} = 157500\,\mathrm{mm}^{2}
+
+Mindestfläche des Pfeilers im Brand   [SIA 266:2015, 4.6.2.5, Gl. (26)]
+    A_F = b_F \cdot t_F = 500\,\mathrm{mm} \cdot 115\,\mathrm{mm} = 57500\,\mathrm{mm}^{2}
+
+Dicke der Wand, Gl. (24)
+    t_F = 115\,\mathrm{mm} \quad \le \quad t_w = 175\,\mathrm{mm}
+
+Breite des Pfeilers, Gl. (25)
+    b_{min} = 288\,\mathrm{mm} \quad \le \quad b = 900\,\mathrm{mm}
+
+Fläche des Pfeilers, Gl. (26)
+    A_F = 57500\,\mathrm{mm}^{2} \quad \le \quad A = 157500\,\mathrm{mm}^{2}
+
+Massgebend ist «Dicke der Wand, Gl. (24)».
+
+Erfüllungsgrad
+    \alpha_{eff,F,\text{P3 – GZG quasi-ständig}} = \frac{t_w}{t_F} = \frac{175\,\mathrm{mm}}{115\,\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{erfüllt}
+
+Feuerwiderstand – P4 – GZG quasi-ständig
+----------------------------------------
+
+P4 ist 500 mm breit, schmaler als 1 m: ein Pfeiler, Zeile R (SIA 266:2015, 4.6.2.5).
+
+Mindestdicke für R 60, Zeile MK, mit Verputz   [SIA 266:2015, 4.6.2.1, Tabelle 10]
+    t_F = 115\,\mathrm{mm}
+
+Normalkraft am Fuss des Pfeilers in dieser Kombination, aus dem Lastabtrag   [SIA 260:2013, 4.4.3.5, Gl. (17)]
+    E_d = 40.4\,\mathrm{kN}
+
+Ihr Widerstand, gerechnet wie im Nachweis der Normalkraft, mit den Ausmitten dieser Kombination
+    R_d = 200.8\,\mathrm{kN}
+
+Ausnutzungsgrad im Brand   [SIA 266:2015, 4.6.2.2]
+    \eta_{fi} = \frac{E_d}{R_d} = \frac{40.4\,\mathrm{kN}}{200.8\,\mathrm{kN}} = 0.2
+
+E_d/R_d < 0.6: t_F gilt, wie es in der Tabelle steht.
+
+Mindestbreite des Pfeilers im Brand   [SIA 266:2015, 4.6.2.5, Gl. (25)]
+    b_{min} = 2.5 \cdot t_F = 2.5 \cdot 115\,\mathrm{mm} = 288\,\mathrm{mm}
+
+Bezugsbreite eines Pfeilers aus MK, allseitig verputzt   [SIA 266:2015, 4.6.2.5]
+    b_F = 500\,\mathrm{mm}
+
+Fläche des Pfeilers
+    A = b \cdot t_w = 500\,\mathrm{mm} \cdot 175\,\mathrm{mm} = 87500\,\mathrm{mm}^{2}
+
+Mindestfläche des Pfeilers im Brand   [SIA 266:2015, 4.6.2.5, Gl. (26)]
+    A_F = b_F \cdot t_F = 500\,\mathrm{mm} \cdot 115\,\mathrm{mm} = 57500\,\mathrm{mm}^{2}
+
+Dicke der Wand, Gl. (24)
+    t_F = 115\,\mathrm{mm} \quad \le \quad t_w = 175\,\mathrm{mm}
+
+Breite des Pfeilers, Gl. (25)
+    b_{min} = 288\,\mathrm{mm} \quad \le \quad b = 500\,\mathrm{mm}
+
+Fläche des Pfeilers, Gl. (26)
+    A_F = 57500\,\mathrm{mm}^{2} \quad \le \quad A = 87500\,\mathrm{mm}^{2}
+
+Massgebend ist «Dicke der Wand, Gl. (24)».
+
+Erfüllungsgrad
+    \alpha_{eff,F,\text{P4 – GZG quasi-ständig}} = \frac{t_w}{t_F} = \frac{175\,\mathrm{mm}}{115\,\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{erfüllt}
+
 Mauerwerk: Pfeiler aus Kalksandstein
 ------------------------------------
 
@@ -21428,6 +21655,12 @@ Ausmitte der Normalkraft am Fuss
 
 Schichthöhe
     h_0 = 200\,\mathrm{mm}
+
+Länge eines Steins
+    l_{St} = 300\,\mathrm{mm}
+
+Überbindemass
+    \ddot{u} = 150\,\mathrm{mm}
 
 Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)
     g = 10\,\mathrm{m}/\mathrm{s}^{2}
@@ -21592,6 +21825,38 @@ Grösste Ausmitte der verformten Wand, am Fuss, nach Theorie 2. Ordnung   [SIA 2
 
 |e_z| ≤ t_w/6 = 25.0 mm – die Lagerfuge bleibt ganz gedrückt, kein Riss.
 
+Mindestdicke
+------------
+[*] Annahme: Tragend ist eine Wand, die ausser ihrem Eigengewicht Lasten trägt; als Stockwerkshöhe
+gilt die Höhe der Wand h_w – nach Vorgabe, nicht nachgeschlagen.
+
+Mindestdicke – Wand
+-------------------
+
+Die Wand trägt ausser ihrem Eigengewicht Lasten   [SIA 266:2015, 5.1.3.1]
+    t_{min} = \max\left[t_0;\ \frac{h_w}{28}\right] = \max\left[115\,\mathrm{mm};\ \frac{2.6\,\mathrm{m}}{28}\right] = 115\,\mathrm{mm}
+
+Tragende Wand
+    t_{min} = 115\,\mathrm{mm} \quad \le \quad t_w = 150\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{eff,t,\text{Wand}} = \frac{t_w}{t_{min}} = \frac{150\,\mathrm{mm}}{115\,\mathrm{mm}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+
+Überbindemass
+-------------
+
+Überbindemass – Wand
+--------------------
+
+Kleinstes Überbindemass längs der Wand   [SIA 266:2015, 5.1.1.2]
+    \ddot{u}_{min} = \frac{l_{St}}{5} = \frac{300\,\mathrm{mm}}{5} = 60\,\mathrm{mm}
+
+Längs der Wand
+    \ddot{u}_{min} = 60\,\mathrm{mm} \quad \le \quad \ddot{u} = 150\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{eff,ue,\text{Wand}} = \frac{\ddot{u}}{\ddot{u}_{min}} = \frac{150\,\mathrm{mm}}{60\,\mathrm{mm}} = 2.50 \quad \Rightarrow \quad \text{erfüllt}
+
 Mauerwerk: Wand zwischen Querwänden
 -----------------------------------
 
@@ -21603,6 +21868,18 @@ Ausmitte der Normalkraft am Fuss
 
 Schichthöhe
     h_0 = 200\,\mathrm{mm}
+
+Einbindetiefe der Decke
+    a_D = 125\,\mathrm{mm}
+
+Länge eines Steins
+    l_{St} = 300\,\mathrm{mm}
+
+Überbindemass
+    \ddot{u} = 150\,\mathrm{mm}
+
+Überbindemass quer zur Wand
+    \ddot{u}_q = 60\,\mathrm{mm}
 
 Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)
     g = 10\,\mathrm{m}/\mathrm{s}^{2}
@@ -21917,6 +22194,61 @@ Grösste Ausmitte der verformten Wand, am Fuss, nach Theorie 2. Ordnung   [SIA 2
 
 |e_z| ≤ t_w/6 = 29.2 mm – die Lagerfuge bleibt ganz gedrückt, kein Riss.
 
+Mindestdicke
+------------
+[*] Annahme: Tragend ist eine Wand, die ausser ihrem Eigengewicht Lasten trägt; als Stockwerkshöhe
+gilt die Höhe der Wand h_w – nach Vorgabe, nicht nachgeschlagen.
+
+Mindestdicke – Wand
+-------------------
+
+Die Wand trägt ausser ihrem Eigengewicht Lasten   [SIA 266:2015, 5.1.3.1]
+    t_{min} = \max\left[t_0;\ \frac{h_w}{28}\right] = \max\left[115\,\mathrm{mm};\ \frac{2.7\,\mathrm{m}}{28}\right] = 115\,\mathrm{mm}
+
+Tragende Wand
+    t_{min} = 115\,\mathrm{mm} \quad \le \quad t_w = 175\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{eff,t,\text{Wand}} = \frac{t_w}{t_{min}} = \frac{175\,\mathrm{mm}}{115\,\mathrm{mm}} = 1.52 \quad \Rightarrow \quad \text{erfüllt}
+
+Überbindemass
+-------------
+
+Überbindemass – Wand
+--------------------
+
+Kleinstes Überbindemass längs der Wand   [SIA 266:2015, 5.1.1.2]
+    \ddot{u}_{min} = \frac{l_{St}}{5} = \frac{300\,\mathrm{mm}}{5} = 60\,\mathrm{mm}
+
+Kleinstes Überbindemass quer zur Wand, im Verband   [SIA 266:2015, 5.1.1.3]
+    \ddot{u}_{q,min} = 40\,\mathrm{mm}
+
+Längs der Wand
+    \ddot{u}_{min} = 60\,\mathrm{mm} \quad \le \quad \ddot{u} = 150\,\mathrm{mm}
+
+Quer zur Wand, im Verband
+    \ddot{u}_{q,min} = 40\,\mathrm{mm} \quad \le \quad \ddot{u}_q = 60\,\mathrm{mm}
+
+Massgebend ist «Quer zur Wand, im Verband».
+
+Erfüllungsgrad
+    \alpha_{eff,ue,\text{Wand}} = \frac{\ddot{u}_q}{\ddot{u}_{q,min}} = \frac{60\,\mathrm{mm}}{40\,\mathrm{mm}} = 1.50 \quad \Rightarrow \quad \text{erfüllt}
+
+Deckeneinbindung
+----------------
+
+Deckeneinbindung – Wand
+-----------------------
+
+t_w > 150 mm: so tief bindet die Decke in der Regel mindestens ein   [SIA 266:2015, 5.1.3.4]
+    a_{D,min} = 120\,\mathrm{mm}
+
+Teilweise eingebunden
+    a_{D,min} = 120\,\mathrm{mm} \quad \le \quad a_D = 125\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{eff,D,\text{Wand}} = \frac{a_D}{a_{D,min}} = \frac{125\,\mathrm{mm}}{120\,\mathrm{mm}} = 1.04 \quad \Rightarrow \quad \text{erfüllt}
+
 Mauerwerk: Kellerwand am Hang
 -----------------------------
 
@@ -21928,6 +22260,12 @@ Ausmitte der Normalkraft am Fuss
 
 Schichthöhe
     h_0 = 200\,\mathrm{mm}
+
+Länge eines Steins
+    l_{St} = 300\,\mathrm{mm}
+
+Überbindemass
+    \ddot{u} = 150\,\mathrm{mm}
 
 Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)
     g = 10\,\mathrm{m}/\mathrm{s}^{2}
@@ -22340,6 +22678,46 @@ Einwirkung gegen Widerstand
 
 Erfüllungsgrad
     \alpha_{eff,eps,\text{P1 – GZG quasi-ständig}} = \frac{\varepsilon_{zul}}{\varepsilon_{x,max}} = \frac{0.1\,\text{‰}}{0.044\,\text{‰}} = 2.27 \quad \Rightarrow \quad \text{erfüllt}
+
+Mindestdicke
+------------
+[*] Annahme: Tragend ist eine Wand, die ausser ihrem Eigengewicht Lasten trägt; als Stockwerkshöhe
+gilt die Höhe der Wand h_w – nach Vorgabe, nicht nachgeschlagen.
+
+Mindestdicke – Wand
+-------------------
+
+Die Wand trägt ausser ihrem Eigengewicht Lasten   [SIA 266:2015, 5.1.3.1]
+    t_{min} = \max\left[t_0;\ \frac{h_w}{28}\right] = \max\left[115\,\mathrm{mm};\ \frac{2.6\,\mathrm{m}}{28}\right] = 115\,\mathrm{mm}
+
+Eine Last schiebt die Wand in ihrer Ebene: eine Schubwand   [SIA 266:2015, 5.1.3.1]
+    t_S = 150\,\mathrm{mm}
+
+Tragende Wand
+    t_{min} = 115\,\mathrm{mm} \quad \le \quad t_w = 150\,\mathrm{mm}
+
+Schubwand
+    t_S = 150\,\mathrm{mm} \quad \le \quad t_w = 150\,\mathrm{mm}
+
+Massgebend ist «Schubwand».
+
+Erfüllungsgrad
+    \alpha_{eff,t,\text{Wand}} = \frac{t_w}{t_S} = \frac{150\,\mathrm{mm}}{150\,\mathrm{mm}} = 1.00 \quad \Rightarrow \quad \text{erfüllt}
+
+Überbindemass
+-------------
+
+Überbindemass – Wand
+--------------------
+
+Kleinstes Überbindemass längs der Wand   [SIA 266:2015, 5.1.1.2]
+    \ddot{u}_{min} = \frac{l_{St}}{5} = \frac{300\,\mathrm{mm}}{5} = 60\,\mathrm{mm}
+
+Längs der Wand
+    \ddot{u}_{min} = 60\,\mathrm{mm} \quad \le \quad \ddot{u} = 150\,\mathrm{mm}
+
+Erfüllungsgrad
+    \alpha_{eff,ue,\text{Wand}} = \frac{\ddot{u}}{\ddot{u}_{min}} = \frac{150\,\mathrm{mm}}{60\,\mathrm{mm}} = 2.50 \quad \Rightarrow \quad \text{erfüllt}
 
 Balkensystem: Alles einmal
 --------------------------
@@ -27156,6 +27534,21 @@ unter der Querkraft und dem Moment an seinem Kopf, und er verformt sich auf Schu
 Das Moment in der Wandebene dehnt einen Rand am Fuss des Pfeilers, die Normalkraft drückt ihn
 zusammen. Bleibt mehr Dehnung, als Tabelle 8 zulässt, reisst die Lagerfuge dort auf.
 
+Eine tragende Wand aus Mauerwerk braucht eine kleinste Dicke, absolut und im Verhältnis zur Höhe des
+Stockwerks; eine, die Schub in ihrer Ebene trägt, eine grössere.
+
+Die Steine zweier Lagen müssen sich überdecken, damit die Stossfugen nicht übereinander liegen und
+die Wand als Ganzes trägt: längs der Wand um einen Teil der Länge eines Steins, im Verband auch quer
+zur Wand.
+
+Liegt eine Decke nur auf einem Teil einer Aussenwand, etwa hinter einer Dämmung am Rand, drückt sie
+die Wand ausmittig. Eine dünne Aussenwand muss die Decke darum über ihre ganze Dicke tragen, eine
+dickere genügend tief.
+
+Im Brand erwärmt sich die Wand von einer Seite oder von beiden. Wie dick sie sein muss, damit sie
+die geforderte Zeit trägt oder Flammen und Hitze zurückhält, nennt Tabelle 10 je Art der Steine, mit
+und ohne Verputz.
+
 Bemessungswert der Druckfestigkeit senkrecht zu den Lagerfugen   [SIA 266:2015, 4.2.1.1, Gl. (3)]
     f_{xd} = \frac{f_{xk}}{\gamma_M}
 
@@ -27257,6 +27650,21 @@ Stockwerksverschiebung, Betrag   [SIA 266:2015, 4.4.2.2, Gl. (22), Figur 13; SIA
 
 Randzugdehnung am Fuss   [SIA 266:2015, 4.4.2.2, Gl. (23), Figur 13; SIA 266:2015, 4.2.2.1]
     \varepsilon_{x,max} = \left(1 + \varphi\right) \cdot \left(\frac{6 \cdot M_z}{E_{xk} \cdot l_w^{2} \cdot t_w} - \frac{N_x}{E_{xk} \cdot l_w \cdot t_w}\right)
+
+Die Wand trägt ausser ihrem Eigengewicht Lasten   [SIA 266:2015, 5.1.3.1]
+    t_{min} = \max\left[t_0;\ \frac{h_w}{28}\right]
+
+Kleinstes Überbindemass längs der Wand   [SIA 266:2015, 5.1.1.2]
+    \ddot{u}_{min} = \frac{l_{St}}{5}
+
+Ausnutzungsgrad im Brand   [SIA 266:2015, 4.6.2.2]
+    \eta_{fi} = \frac{E_d}{R_d}
+
+Mindestbreite des Pfeilers im Brand   [SIA 266:2015, 4.6.2.5, Gl. (25)]
+    b_{min} = 2.5 \cdot t_F
+
+Fläche des Pfeilers
+    A = b \cdot t_w
 
 Schubfluss
 ----------
@@ -28645,6 +29053,12 @@ Bemessungswerte
     Rissbreite           P2 – GZG quasi-ständig                                              –                                       –        \infty
     Rissbreite           P3 – GZG quasi-ständig                                              –                                       –        \infty
     Rissbreite           P4 – GZG quasi-ständig                                              –                                       –        \infty
+    Mindestdicke         Wand                                           t_w = 175\,\mathrm{mm}                  t_S = 150\,\mathrm{mm}          1.17
+    Überbindemass        Wand                                     \ddot{u}_q = 60\,\mathrm{mm}      \ddot{u}_{q,min} = 40\,\mathrm{mm}          1.50
+    Feuerwiderstand      P1 – GZG quasi-ständig                         t_w = 175\,\mathrm{mm}                  t_F = 115\,\mathrm{mm}          1.52
+    Feuerwiderstand      P2 – GZG quasi-ständig                         t_w = 175\,\mathrm{mm}                  t_F = 115\,\mathrm{mm}          1.52
+    Feuerwiderstand      P3 – GZG quasi-ständig                         t_w = 175\,\mathrm{mm}                  t_F = 115\,\mathrm{mm}          1.52
+    Feuerwiderstand      P4 – GZG quasi-ständig                         t_w = 175\,\mathrm{mm}                  t_F = 115\,\mathrm{mm}          1.52
 [i] Hinweis: Rissbreite – P1 – GZG quasi-ständig, Rissbreite – P2 – GZG quasi-ständig, Rissbreite –
 P3 – GZG quasi-ständig, Rissbreite – P4 – GZG quasi-ständig: Die Lagerfuge bleibt ganz gedrückt,
 kein Riss.
@@ -28666,11 +29080,13 @@ Bemessungswerte
     Bemessungswert des Schubmoduls                                     G_d      1400  1400  N/mm²
     Bemessungswert des Reibungsbeiwerts in den Lagerfugen              \mu_d    0.60  0.60  –
 
-    Nachweis     Bezeichnung                               Widerstand                   Einwirkung  \alpha_{eff}
-    -----------  ----------------------  ----------------------------  ---------------------------  ------------
-    Normalkraft  P1 – GZT                N_{xRd} = 630.0\,\mathrm{kN}  N_{xd} = 180.7\,\mathrm{kN}          3.49
-    Normalkraft  P1 – GZT günstig        N_{xRd} = 630.0\,\mathrm{kN}   N_{xd} = 80.4\,\mathrm{kN}          7.83
-    Rissbreite   P1 – GZG quasi-ständig                             –                            –        \infty
+    Nachweis       Bezeichnung                               Widerstand                        Einwirkung  \alpha_{eff}
+    -------------  ----------------------  ----------------------------  --------------------------------  ------------
+    Normalkraft    P1 – GZT                N_{xRd} = 630.0\,\mathrm{kN}       N_{xd} = 180.7\,\mathrm{kN}          3.49
+    Normalkraft    P1 – GZT günstig        N_{xRd} = 630.0\,\mathrm{kN}        N_{xd} = 80.4\,\mathrm{kN}          7.83
+    Rissbreite     P1 – GZG quasi-ständig                             –                                 –        \infty
+    Mindestdicke   Wand                          t_w = 150\,\mathrm{mm}        t_{min} = 115\,\mathrm{mm}          1.30
+    Überbindemass  Wand                     \ddot{u} = 150\,\mathrm{mm}  \ddot{u}_{min} = 60\,\mathrm{mm}          2.50
 [i] Hinweis: Rissbreite – P1 – GZG quasi-ständig: Die Lagerfuge bleibt ganz gedrückt, kein Riss.
 
 Wand zwischen Querwänden
@@ -28688,13 +29104,16 @@ Bemessungswerte
     Bemessungswert des Schubmoduls                                                       G_d       1400  1190  N/mm²
     Bemessungswert des Reibungsbeiwerts in den Lagerfugen                                \mu_d     0.60  0.60  –
 
-    Nachweis     Bezeichnung                                             Widerstand                              Einwirkung  \alpha_{eff}
-    -----------  ----------------------  ------------------------------------------  --------------------------------------  ------------
-    Normalkraft  P1 – GZT                             N_{xRd} = 1249.5\,\mathrm{kN}             N_{xd} = 124.8\,\mathrm{kN}         10.02
-    Normalkraft  P1 – GZT günstig                     N_{xRd} = 1249.5\,\mathrm{kN}              N_{xd} = 73.9\,\mathrm{kN}         16.90
-    Normalkraft  P1 – GZT Wind                        N_{xRd} = 1249.5\,\mathrm{kN}              N_{xd} = 92.4\,\mathrm{kN}         13.52
-    Querlast     P1 – GZT Wind           p_{Rd} = 14.46\,\mathrm{kN}/\mathrm{m}^{2}  p_d = 1.50\,\mathrm{kN}/\mathrm{m}^{2}          9.64
-    Rissbreite   P1 – GZG quasi-ständig                                           –                                       –        \infty
+    Nachweis          Bezeichnung                                             Widerstand                              Einwirkung  \alpha_{eff}
+    ----------------  ----------------------  ------------------------------------------  --------------------------------------  ------------
+    Normalkraft       P1 – GZT                             N_{xRd} = 1249.5\,\mathrm{kN}             N_{xd} = 124.8\,\mathrm{kN}         10.02
+    Normalkraft       P1 – GZT günstig                     N_{xRd} = 1249.5\,\mathrm{kN}              N_{xd} = 73.9\,\mathrm{kN}         16.90
+    Normalkraft       P1 – GZT Wind                        N_{xRd} = 1249.5\,\mathrm{kN}              N_{xd} = 92.4\,\mathrm{kN}         13.52
+    Querlast          P1 – GZT Wind           p_{Rd} = 14.46\,\mathrm{kN}/\mathrm{m}^{2}  p_d = 1.50\,\mathrm{kN}/\mathrm{m}^{2}          9.64
+    Rissbreite        P1 – GZG quasi-ständig                                           –                                       –        \infty
+    Mindestdicke      Wand                                        t_w = 175\,\mathrm{mm}              t_{min} = 115\,\mathrm{mm}          1.52
+    Überbindemass     Wand                                  \ddot{u}_q = 60\,\mathrm{mm}      \ddot{u}_{q,min} = 40\,\mathrm{mm}          1.50
+    Deckeneinbindung  Wand                                        a_D = 125\,\mathrm{mm}            a_{D,min} = 120\,\mathrm{mm}          1.04
 [i] Hinweis: Rissbreite – P1 – GZG quasi-ständig: Die Lagerfuge bleibt ganz gedrückt, kein Riss.
 
 Kellerwand am Hang
@@ -28721,6 +29140,8 @@ Bemessungswerte
     Rissbreite              P1 – GZG quasi-ständig        r_{zul} = 0.05\,\mathrm{mm}                 r = 0.054\,\mathrm{mm}          0.93
     Stockwerksverschiebung  P1 – GZG quasi-ständig        v_{zul} = 0.78\,\mathrm{mm}                  v = 0.45\,\mathrm{mm}          1.72
     Randdehnung             P1 – GZG quasi-ständig  \varepsilon_{zul} = 0.1\,\text{‰}  \varepsilon_{x,max} = 0.044\,\text{‰}          2.27
+    Mindestdicke            Wand                               t_w = 150\,\mathrm{mm}                 t_S = 150\,\mathrm{mm}          1.00
+    Überbindemass           Wand                          \ddot{u} = 150\,\mathrm{mm}       \ddot{u}_{min} = 60\,\mathrm{mm}          2.50
 [!] Warnung: Schub – P1 – GZT: nicht erfüllt. N_Rd = 76.7 kN < N_xd = 130 kN.
 [!] Warnung: Rissbreite – P1 – GZG quasi-ständig: nicht erfüllt. r_zul = 0.05 mm < r = 0.054 mm.
 
@@ -29677,10 +30098,16 @@ Werte
     Bemessungswert der Schubfestigkeit                                                        f_{v,d}                                                                       1.8  N/mm²     Vorgabe
     Erdbeschleunigung                                                                         g                                                                              10  m/s²      Vorgabe
     Schichthöhe                                                                               h_0                                                                           200  mm        Vorgabe
+    Länge eines Steins                                                                        l_{St}                                                                        300  mm        Vorgabe
+    Erfüllungsgrad Feuerwiderstand – P1 – GZG quasi-ständig                                   \alpha_{eff,F,\text{P1 – GZG quasi-ständig}}                                 1.52            berechnet
+    Erfüllungsgrad Feuerwiderstand – P2 – GZG quasi-ständig                                   \alpha_{eff,F,\text{P2 – GZG quasi-ständig}}                                 1.52            berechnet
+    Erfüllungsgrad Feuerwiderstand – P3 – GZG quasi-ständig                                   \alpha_{eff,F,\text{P3 – GZG quasi-ständig}}                                 1.52            berechnet
+    Erfüllungsgrad Feuerwiderstand – P4 – GZG quasi-ständig                                   \alpha_{eff,F,\text{P4 – GZG quasi-ständig}}                                 1.52            berechnet
     Erfüllungsgrad Gleiten – P1 – GZT Wind                                                    \alpha_{eff,G,\text{P1 – GZT Wind}}                                          4.38            berechnet
     Erfüllungsgrad Gleiten – P2 – GZT Wind                                                    \alpha_{eff,G,\text{P2 – GZT Wind}}                                          5.23            berechnet
     Erfüllungsgrad Gleiten – P3 – GZT Wind                                                    \alpha_{eff,G,\text{P3 – GZT Wind}}                                          6.31            berechnet
     Erfüllungsgrad Gleiten – P4 – GZT Wind                                                    \alpha_{eff,G,\text{P4 – GZT Wind}}                                         12.21            berechnet
+    Erfüllungsgrad Mindestdicke – Wand                                                        \alpha_{eff,t,\text{Wand}}                                                   1.17            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT                                                     \alpha_{eff,N,\text{P1 – GZT}}                                               2.92            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT Erdbeben                                            \alpha_{eff,N,\text{P1 – GZT Erdbeben}}                                      4.90            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT Wind                                                \alpha_{eff,N,\text{P1 – GZT Wind}}                                          3.60            berechnet
@@ -29737,32 +30164,50 @@ Werte
     Erfüllungsgrad Teilflächenpressung – O3 rechts – GZT Erdbeben                             \alpha_{eff,TF,\text{O3 rechts – GZT Erdbeben}}                              3.74            berechnet
     Erfüllungsgrad Teilflächenpressung – O3 rechts – GZT Wind                                 \alpha_{eff,TF,\text{O3 rechts – GZT Wind}}                                  4.14            berechnet
     Erfüllungsgrad Teilflächenpressung – O3 rechts – GZT günstig                              \alpha_{eff,TF,\text{O3 rechts – GZT günstig}}                               5.18            berechnet
+    Erfüllungsgrad Überbindemass – Wand                                                       \alpha_{eff,ue,\text{Wand}}                                                  1.50            berechnet
     Dicke der Wand                                                                            t_w                                                                           175  mm        Vorgabe
+    Überbindemass                                                                             \ddot{u}                                                                      150  mm        Vorgabe
+    Überbindemass quer zur Wand                                                               \ddot{u}_q                                                                     60  mm        Vorgabe
     Ausmitte der Normalkraft am Fuss                                                          e_u                                                                            15  mm        Vorgabe
     Erdbeschleunigung                                                                         g                                                                              10  m/s²      Vorgabe
     Schichthöhe                                                                               h_0                                                                           200  mm        Vorgabe
+    Länge eines Steins                                                                        l_{St}                                                                        300  mm        Vorgabe
+    Erfüllungsgrad Mindestdicke – Wand                                                        \alpha_{eff,t,\text{Wand}}                                                   1.30            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT                                                     \alpha_{eff,N,\text{P1 – GZT}}                                               3.49            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT günstig                                             \alpha_{eff,N,\text{P1 – GZT günstig}}                                       7.83            berechnet
+    Erfüllungsgrad Überbindemass – Wand                                                       \alpha_{eff,ue,\text{Wand}}                                                  2.50            berechnet
     Dicke der Wand                                                                            t_w                                                                           150  mm        Vorgabe
+    Überbindemass                                                                             \ddot{u}                                                                      150  mm        Vorgabe
+    Einbindetiefe der Decke                                                                   a_D                                                                           125  mm        Vorgabe
     Ausmitte der Normalkraft am Fuss                                                          e_u                                                                             0  mm        Vorgabe
     Erdbeschleunigung                                                                         g                                                                              10  m/s²      Vorgabe
     Schichthöhe                                                                               h_0                                                                           200  mm        Vorgabe
+    Länge eines Steins                                                                        l_{St}                                                                        300  mm        Vorgabe
+    Erfüllungsgrad Deckeneinbindung – Wand                                                    \alpha_{eff,D,\text{Wand}}                                                   1.04            berechnet
+    Erfüllungsgrad Mindestdicke – Wand                                                        \alpha_{eff,t,\text{Wand}}                                                   1.52            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT                                                     \alpha_{eff,N,\text{P1 – GZT}}                                              10.02            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT Wind                                                \alpha_{eff,N,\text{P1 – GZT Wind}}                                         13.52            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT günstig                                             \alpha_{eff,N,\text{P1 – GZT günstig}}                                      16.90            berechnet
     Erfüllungsgrad Querlast – P1 – GZT Wind                                                   \alpha_{eff,Q,\text{P1 – GZT Wind}}                                          9.64            berechnet
+    Erfüllungsgrad Überbindemass – Wand                                                       \alpha_{eff,ue,\text{Wand}}                                                  1.50            berechnet
     Dicke der Wand                                                                            t_w                                                                           175  mm        Vorgabe
+    Überbindemass                                                                             \ddot{u}                                                                      150  mm        Vorgabe
+    Überbindemass quer zur Wand                                                               \ddot{u}_q                                                                     60  mm        Vorgabe
     Ausmitte der Normalkraft am Fuss                                                          e_u                                                                             0  mm        Vorgabe
     Erdbeschleunigung                                                                         g                                                                              10  m/s²      Vorgabe
     Schichthöhe                                                                               h_0                                                                           200  mm        Vorgabe
+    Länge eines Steins                                                                        l_{St}                                                                        300  mm        Vorgabe
     Erfüllungsgrad Gleiten – P1 – GZT                                                         \alpha_{eff,G,\text{P1 – GZT}}                                               3.85            berechnet
+    Erfüllungsgrad Mindestdicke – Wand                                                        \alpha_{eff,t,\text{Wand}}                                                   1.00            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT                                                     \alpha_{eff,N,\text{P1 – GZT}}                                               1.92            berechnet
     Erfüllungsgrad Normalkraft – P1 – GZT günstig                                             \alpha_{eff,N,\text{P1 – GZT günstig}}                                       7.09            berechnet
     Erfüllungsgrad Randdehnung – P1 – GZG quasi-ständig                                       \alpha_{eff,eps,\text{P1 – GZG quasi-ständig}}                               2.27            berechnet
     Erfüllungsgrad Rissbreite – P1 – GZG quasi-ständig                                        \alpha_{eff,r,\text{P1 – GZG quasi-ständig}}                                 0.93            berechnet
     Erfüllungsgrad Schub – P1 – GZT                                                           \alpha_{eff,V,\text{P1 – GZT}}                                               0.59            berechnet
+    Erfüllungsgrad Überbindemass – Wand                                                       \alpha_{eff,ue,\text{Wand}}                                                  2.50            berechnet
     Erfüllungsgrad Stockwerksverschiebung – P1 – GZG quasi-ständig                            \alpha_{eff,v,\text{P1 – GZG quasi-ständig}}                                 1.72            berechnet
     Dicke der Wand                                                                            t_w                                                                           150  mm        Vorgabe
+    Überbindemass                                                                             \ddot{u}                                                                      150  mm        Vorgabe
     Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen                         E_{xd}                                                                       3500  N/mm²     berechnet
     Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend                              E_{xk}                                                                       7000  N/mm²     berechnet
     Bemessungswert des Schubmoduls                                                            G_d                                                                          1400  N/mm²     berechnet

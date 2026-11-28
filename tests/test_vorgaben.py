@@ -131,15 +131,22 @@ class TestMaskeWieHerleitung(unittest.TestCase):
         """
         Die Dicke der Wand in der Kachel «Mauerwerk», die Ausmitte am Fuss in
         «Ränder», nur wenn er gelenkig ist, die Höhe einer Lage in
-        «Gebrauch» -- wie in den Kästen der Herleitung.
+        «Gebrauch», in «Konstruktion» die Einbindetiefe nur, wo die Decke
+        teilweise einbindet, das Überbindemass quer nur im Verband -- wie in
+        den Kästen der Herleitung.
         """
         gebrauch = ("Gebrauch", "h_0")
-        for fuss, erwartet in (("gelenkig", [("Mauerwerk", "t"), ("Ränder", "e_u"), gebrauch]),
-                               ("eingespannt", [("Mauerwerk", "t"), gebrauch])):
-            with self.subTest(fuss=fuss):
+        steine = [("Konstruktion", "l_St"), ("Konstruktion", "ue")]
+        for felder, erwartet in (
+                ({"fuss": "gelenkig"}, [("Mauerwerk", "t"), ("Ränder", "e_u"), gebrauch, *steine]),
+                ({"fuss": "eingespannt"}, [("Mauerwerk", "t"), gebrauch, *steine]),
+                ({"fuss": "eingespannt", "decke": "teilweise", "mauerung": "verband"},
+                 [("Mauerwerk", "t"), gebrauch, ("Konstruktion", "a_D"), *steine,
+                  ("Konstruktion", "ue_q")])):
+            with self.subTest(**felder):
                 p = Projekt(name="Probe")
                 p.mauerwerk("MK")
-                w = p.wand("Wand", t=175, fuss=fuss)
+                w = p.wand("Wand", t=175, **felder)
                 self.assertEqual(maske("mauerwerk", w.als_dict()), erwartet)
                 self.assertEqual(herleitung(p.aufbauen().mauerwerke[w.kennung]), erwartet)
 

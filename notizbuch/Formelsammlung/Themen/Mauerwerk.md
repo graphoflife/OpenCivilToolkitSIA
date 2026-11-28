@@ -1,10 +1,10 @@
 ---
-erzeugt: 90cf11981189
+erzeugt: fde159a4d941
 art: thema
 tags: [thema]
 ---
 > [!abstract] Mauerwerk
-> 35 Formeln, in der Folge, in der gerechnet wird.
+> 40 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -21,6 +21,14 @@ Quer zu ihrer Ebene trägt eine Wand aus unbewehrtem Mauerwerk über Druckgewöl
 Rechnet das Gebäude im Erdbeben mit q = 2.0, darf jede Wand, die zur Tragsicherheit zählt, nur mässig gedrückt sein. Dazu muss das Gebäude regelmässig sein nach SIA 261 – das prüft das Werkzeug hier nicht.
 
 Steht die Normalkraft ausserhalb des Kerns, öffnet sich die Lagerfuge auf der anderen Seite. Die rechnerische Rissbreite ist die Dehnung dieses Randes, über eine Lage summiert: aus der Krümmung, wo die Wand am stärksten ausweicht, und einer Druckzone, in der die Spannung linear wächst.
+
+Eine tragende Wand aus Mauerwerk braucht eine kleinste Dicke, absolut und im Verhältnis zur Höhe des Stockwerks; eine, die Schub in ihrer Ebene trägt, eine grössere.
+
+Die Steine zweier Lagen müssen sich überdecken, damit die Stossfugen nicht übereinander liegen und die Wand als Ganzes trägt: längs der Wand um einen Teil der Länge eines Steins, im Verband auch quer zur Wand.
+
+Im Brand erwärmt sich die Wand von einer Seite oder von beiden. Wie dick sie sein muss, damit sie die geforderte Zeit trägt oder Flammen und Hitze zurückhält, nennt Tabelle 10 je Art der Steine, mit und ohne Verputz.
+
+Liegt eine Decke nur auf einem Teil einer Aussenwand, etwa hinter einer Dämmung am Rand, drückt sie die Wand ausmittig. Eine dünne Aussenwand muss die Decke darum über ihre ganze Dicke tragen, eine dickere genügend tief.
 
 Was die Wand in ihrer Ebene schiebt, verschiebt ihre Krone gegen den Fuss: jeder Pfeiler biegt sich unter der Querkraft und dem Moment an seinem Kopf, und er verformt sich auf Schub.
 
@@ -55,14 +63,19 @@ Das Moment in der Wandebene dehnt einen Rand am Fuss des Pfeilers, die Normalkra
 25. [[Ausmitte einer Wand unter Querlast]]
 26. [[Normalkraft eines Pfeilers in halber Höhe]]
 27. [[Normalkraftniveau eines Pfeilers]]
-28. [[Durchbiegung einer Wand als waagrechter Streifen]]
-29. [[Widerstand des waagrechten Druckgewölbes einer Wand]]
-30. [[Querlastwiderstand einer Wand aus Mauerwerk]]
-31. [[Beiwert der Rissbreite einer Wand aus Mauerwerk]]
-32. [[Rechnerische Rissbreite einer Wand aus Mauerwerk]]
-33. [[Moment am Kopf eines Pfeilers aus Mauerwerk]]
-34. [[Stockwerksverschiebung einer Wand aus Mauerwerk]]
-35. [[Randzugdehnung einer Wand aus Mauerwerk]]
+28. [[Mindestdicke einer tragenden Wand aus Mauerwerk]]
+29. [[Kleinstes Überbindemass im Mauerwerk]]
+30. [[Ausnutzungsgrad einer Wand aus Mauerwerk im Brand]]
+31. [[Mindestbreite eines Pfeilers aus Mauerwerk im Brand]]
+32. [[Fläche eines Pfeilers aus Mauerwerk]]
+33. [[Durchbiegung einer Wand als waagrechter Streifen]]
+34. [[Widerstand des waagrechten Druckgewölbes einer Wand]]
+35. [[Querlastwiderstand einer Wand aus Mauerwerk]]
+36. [[Beiwert der Rissbreite einer Wand aus Mauerwerk]]
+37. [[Rechnerische Rissbreite einer Wand aus Mauerwerk]]
+38. [[Moment am Kopf eines Pfeilers aus Mauerwerk]]
+39. [[Stockwerksverschiebung einer Wand aus Mauerwerk]]
+40. [[Randzugdehnung einer Wand aus Mauerwerk]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -125,3 +138,17 @@ gezogenen Randes (Gl. (22) und (23)). Die Richtwerte der Tabelle 8 hängen
 an der Anforderung: normal, wo ein Riss nicht schadet und gesehen werden
 darf, hoch in rauem Wetter, wo ein Riss Schäden nach sich zöge oder schmal
 bleiben soll.
+
+Kapitel 5 stellt Regeln an die Konstruktion, die das Werkzeug für die
+ganze Wand prüft: die Mindestdicke einer tragenden Wand und einer
+Schubwand (5.1.3.1), das Überbindemass der Steine längs der Wand und im
+Verband auch quer (5.1.1.2 und 5.1.1.3) und, wo eine Decke nur teilweise
+auf einer Aussenwand liegt, wie tief sie einbindet (5.1.3.4). Ob eine Wand
+tragend ist und ob sie Schub trägt, wählt man nicht: es folgt aus ihren
+Lasten.
+
+Im Brand (4.6) prüft das Werkzeug die Dicke nach Tabelle 10, je nachdem, ob
+die Wand trägt und ob sie einen Raum abschliesst – R, REI oder EI – und ob
+ihr Verputz zählt. Eine tragende Wand misst es je Pfeiler an den Lasten
+einer Kombination des Gebrauchs: ist sie über 0.6 ausgenutzt, muss sie
+dicker sein; ein Pfeiler unter 1 m Breite muss auch breit genug sein.

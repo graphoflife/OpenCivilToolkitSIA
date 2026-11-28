@@ -242,11 +242,12 @@ class TestLastenPruefen(unittest.TestCase):
 class TestWasDieOberflaecheZeigt(unittest.TestCase):
 
     def test_je_ort_das_ungünstigste_urteil(self):
+        """Je Pfeiler und Sturzauflager -- und die Wand selbst, für ihre Konstruktion."""
         p = Projekt(name="Probe")
         p.mauerwerk("MK")
         u = zeichnung(p, mit_lasten(p))["urteile"]
         self.assertEqual(sorted(u), ["O1 links", "O1 rechts", "O2 links", "O2 rechts", "O3 links",
-                                     "O3 rechts", "P1", "P2", "P3", "P4"])
+                                     "O3 rechts", "P1", "P2", "P3", "P4", "Wand"])
         self.assertEqual(u["P1"]["zustand"], "erfuellt")
         self.assertTrue(u["P1"]["titel"].startswith("Normalkraft – GZT: erfüllt, "))
 

@@ -125,6 +125,9 @@ class TestSinnbilder(unittest.TestCase):
             "seitenrand": k["mauerwerk"]["seitenrand"],
             "sturz": k["mauerwerk"]["sturz"],
             "anforderung": k["mauerwerk"]["anforderung"],
+            "decke": k["mauerwerk"]["decke"],
+            "raumabschluss": k["mauerwerk"]["raumabschluss"],
+            "verputz": k["mauerwerk"]["verputz"],
             # Grund und Zulage, je in den unteren und den oberen Lagen (platte.js).
             "zulage": [{"wert": f"{seite}-{gunst}"} for seite in ("unten", "oben")
                        for gunst in ("unguenstig", "guenstig")],

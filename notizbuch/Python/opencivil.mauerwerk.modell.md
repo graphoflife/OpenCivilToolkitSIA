@@ -1,5 +1,5 @@
 ---
-erzeugt: bf5cfc984468
+erzeugt: 98eaaba61997
 art: modul
 tags: [modul]
 ---
@@ -55,6 +55,16 @@ die lotrechten Lasten zu den Pfeilern kommen, sagt
 [[opencivil.mauerwerk.lasten|lasten]], wie die waagrechten
 [[opencivil.mauerwerk.scheibe|scheibe]], was die Querlasten bewirken
 [[opencivil.mauerwerk.querlast|querlast]].
+
+
+## KONSTRUKTION UND BRAND
+
+Wo die Wand steht und wie eine Decke auf ihr liegt ([[opencivil.mauerwerk.modell#Deckenauflager|Deckenauflager]]),
+welchen Feuerwiderstand sie braucht, ob sie einen Raum abschliesst und ob sie
+verputzt ist. Ob sie tragend ist und ob sie Schub trägt, wählt man nicht: es
+folgt aus ihren Lasten ([[opencivil.mauerwerk.modell#Wand.tragend|Wand.tragend]], [[opencivil.mauerwerk.modell#Wand.schubwand|Wand.schubwand]]).
+Geprüft wird in [[opencivil.mauerwerk.konstruktion|konstruktion]] und
+[[opencivil.mauerwerk.brand|brand]].
 
 ## Inhalt
 
@@ -314,6 +324,129 @@ def beschriftung(self) -> str
 def erklaerung(self) -> str
 ```
 
+### Deckenauflager
+
+```python
+class Deckenauflager(Wahl)
+```
+
+Wo die Wand steht und wie eine Decke auf ihr liegt – geregelt nur für
+Aussenwände (SIA 266:2015, 5.1.3.4).
+
+- `INNEN = 'innen'`
+- `GANZ = 'ganz'`
+- `TEILWEISE = 'teilweise'`
+
+#### Deckenauflager.aussen
+
+```python
+@property
+def aussen(self) -> bool
+```
+
+#### Deckenauflager.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Deckenauflager.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
+### Feuerwiderstand
+
+```python
+class Feuerwiderstand(Wahl)
+```
+
+Wie lange die Wand einem Brand widerstehen muss – die Spalten der Tabelle 10.
+
+- `KEINER = 'keiner'`
+- `MIN_30 = '30'`
+- `MIN_60 = '60'`
+- `MIN_90 = '90'`
+- `MIN_120 = '120'`
+- `MIN_180 = '180'`
+- `MIN_240 = '240'`
+
+#### Feuerwiderstand.minuten
+
+```python
+@property
+def minuten(self) -> Optional[int]
+```
+
+Die Dauer in Minuten – `None` ohne Anforderung.
+
+#### Feuerwiderstand.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Feuerwiderstand.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
+### Raumabschluss
+
+```python
+class Raumabschluss(Wahl)
+```
+
+Ob die Wand im Brand einen Raum abschliesst (SIA 266:2015, 4.6.1.3).
+
+- `NEIN = 'nein'`
+- `JA = 'ja'`
+
+#### Raumabschluss.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Raumabschluss.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
+### Verputz
+
+```python
+class Verputz(Wahl)
+```
+
+Ob die Wand verputzt ist – für den Feuerwiderstand (SIA 266:2015, 4.6.2.4).
+
+- `OHNE = 'ohne'`
+- `BEIDSEITIG = 'beidseitig'`
+
+#### Verputz.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Verputz.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
 ### Rechteck
 
 ```python
@@ -537,6 +670,10 @@ Die ganze Wand – jede Liste in der Folge der Beschreibung.
 - `links: Seitenrand = Seitenrand.FREI`
 - `rechts: Seitenrand = Seitenrand.FREI`
 - `anforderung: Anforderung = Anforderung.NORMAL`
+- `decke: Deckenauflager = Deckenauflager.INNEN`
+- `feuerwiderstand: Feuerwiderstand = Feuerwiderstand.KEINER`
+- `raumabschluss: Raumabschluss = Raumabschluss.NEIN`
+- `verputz: Verputz = Verputz.OHNE`
 - `lastfaelle: Tuple[Lastfall, ...] = ()`
 - `kombinationen: Tuple[Kombination, ...] = ()`
 
@@ -546,6 +683,26 @@ Die ganze Wand – jede Liste in der Folge der Beschreibung.
 @property
 def verband(self) -> bool
 ```
+
+#### Wand.tragend
+
+```python
+@property
+def tragend(self) -> bool
+```
+
+Ob die Wand ausser ihrem Eigengewicht Lasten trägt: eine lotrechte oder
+waagrechte Last in einem ihrer Lastfälle – nach Vorgabe, nicht
+nachgeschlagen. Eine Querlast allein macht sie nicht tragend.
+
+#### Wand.schubwand
+
+```python
+@property
+def schubwand(self) -> bool
+```
+
+Ob eine Last die Wand in einem ihrer Lastfälle in ihrer Ebene schiebt.
 
 #### Wand.vollfugig
 
@@ -626,6 +783,7 @@ Gezählt werden nur Öffnungen, die Rechtecke sind.
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.lasten]]

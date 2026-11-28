@@ -1,5 +1,5 @@
 ---
-erzeugt: 898c3b504fdd
+erzeugt: e891e6d6e7c3
 art: modul
 tags: [modul]
 ---
@@ -490,7 +490,9 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.geotechnik.setzung]]
+- [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.gebrauch]]
+- [[opencivil.mauerwerk.konstruktion]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.schub]]
 - [[opencivil.nachweis.biegung_normalkraft]]

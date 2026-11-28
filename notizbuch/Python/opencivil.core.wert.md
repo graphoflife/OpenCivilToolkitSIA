@@ -1,5 +1,5 @@
 ---
-erzeugt: 1f31b91c897c
+erzeugt: 325abbd54c8c
 art: modul
 tags: [modul]
 ---
@@ -328,6 +328,7 @@ def beschreibung(self) -> str
 - [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]
+- [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]

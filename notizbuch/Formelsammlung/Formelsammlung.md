@@ -1,5 +1,5 @@
 ---
-erzeugt: 6723f7526a17
+erzeugt: f0a76332554b
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -82,7 +82,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Mauerwerk**
 
-- [[Mauerwerk]] · 35
+- [[Mauerwerk]] · 40
 
 **Decken**
 
@@ -119,6 +119,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Auslenkung des Dachs]] · $u_x$
 - [[Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen]] · $e_o$
 - [[Ausmitte einer Wand unter Querlast]]
+- [[Ausnutzungsgrad einer Wand aus Mauerwerk im Brand]] · $\eta_{fi}$
 - [[Äusserer Widerstand auf Druck]] · $R_{a,k}$
 - [[Äusserer Widerstand auf Zug]] · $R_{a,k,Z}$
 - [[Bedingung der Duktilität]]
@@ -264,6 +265,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Fläche eines I-Profils]] · $A_{\text{Q11}}$
 - [[Fläche eines Kreises]] · $A_{\text{Q2}}$
 - [[Fläche eines Kreisrings]] · $A_{\text{Q3}}$
+- [[Fläche eines Pfeilers aus Mauerwerk]] · $A$
 - [[Fläche eines Rechteckrohrs]] · $A_{\text{Q4}}$
 - [[Fläche eines Rechteckrohrs mit runden Ecken]] · $A_{\text{Q18}}$
 - [[Fläche eines Rechtecks]] · $A_{\text{Q1}}$
@@ -343,6 +345,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kippwiderstand]] · $M_{D,Rd}$
 - [[Kleinerer Widerstand beider Seiten]] · $V_{Rd,max}$
 - [[Kleinster Verdübelungsgrad]] · $\eta_{min}$
+- [[Kleinstes Überbindemass im Mauerwerk]] · $\ddot{u}_{min}$
 - [[Knickbeiwert des Holzes]] · $k_{c,y}$
 - [[Knicken eines Holzstabs unter Druck]]
 - [[Knicken und Biegung eines Holzstabs]]
@@ -384,6 +387,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Materialwiderstand auf Druck]] · $R_{mat,d}$
 - [[Materialwiderstand des Stahls]] · $R_{mat,d,Z}$
 - [[Minderung durch grosse Querkraft]] · $\rho_{z}$
+- [[Mindestbreite eines Pfeilers aus Mauerwerk im Brand]] · $b_{min}$
+- [[Mindestdicke einer tragenden Wand aus Mauerwerk]] · $t_{min}$
 - [[Mittelwert der Zylinderdruckfestigkeit]] · $f_{cm}$
 - [[Mittelwert des Elastizitätsmoduls]] · $E_{cm}$
 - [[Mittelwert des Schubmoduls]] · $G_{cm}$
@@ -614,7 +619,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-155 von 512 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+155 von 517 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]

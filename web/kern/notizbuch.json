@@ -534,6 +534,17 @@
       ]
     },
     {
+      "name": "Ausnutzungsgrad einer Wand aus Mauerwerk im Brand",
+      "pfad": "Formelsammlung/Formeln/Ausnutzungsgrad einer Wand aus Mauerwerk im Brand.md",
+      "art": "formel",
+      "zeichen": [
+        "\\eta_{fi}"
+      ],
+      "themen": [
+        "Mauerwerk"
+      ]
+    },
+    {
       "name": "Äusserer Widerstand auf Druck",
       "pfad": "Formelsammlung/Formeln/Äusserer Widerstand auf Druck.md",
       "art": "formel",
@@ -2145,6 +2156,17 @@
       ]
     },
     {
+      "name": "Fläche eines Pfeilers aus Mauerwerk",
+      "pfad": "Formelsammlung/Formeln/Fläche eines Pfeilers aus Mauerwerk.md",
+      "art": "formel",
+      "zeichen": [
+        "A"
+      ],
+      "themen": [
+        "Mauerwerk"
+      ]
+    },
+    {
       "name": "Fläche eines Rechteckrohrs",
       "pfad": "Formelsammlung/Formeln/Fläche eines Rechteckrohrs.md",
       "art": "formel",
@@ -3008,6 +3030,17 @@
       ]
     },
     {
+      "name": "Kleinstes Überbindemass im Mauerwerk",
+      "pfad": "Formelsammlung/Formeln/Kleinstes Überbindemass im Mauerwerk.md",
+      "art": "formel",
+      "zeichen": [
+        "\\ddot{u}_{min}"
+      ],
+      "themen": [
+        "Mauerwerk"
+      ]
+    },
+    {
       "name": "Knickbeiwert des Holzes",
       "pfad": "Formelsammlung/Formeln/Knickbeiwert des Holzes.md",
       "art": "formel",
@@ -3440,6 +3473,28 @@
       "themen": [
         "Stahlquerschnitt",
         "Verbundquerschnitt"
+      ]
+    },
+    {
+      "name": "Mindestbreite eines Pfeilers aus Mauerwerk im Brand",
+      "pfad": "Formelsammlung/Formeln/Mindestbreite eines Pfeilers aus Mauerwerk im Brand.md",
+      "art": "formel",
+      "zeichen": [
+        "b_{min}"
+      ],
+      "themen": [
+        "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Mindestdicke einer tragenden Wand aus Mauerwerk",
+      "pfad": "Formelsammlung/Formeln/Mindestdicke einer tragenden Wand aus Mauerwerk.md",
+      "art": "formel",
+      "zeichen": [
+        "t_{min}"
+      ],
+      "themen": [
+        "Mauerwerk"
       ]
     },
     {
@@ -8407,6 +8462,30 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.mauerwerk.brand",
+      "pfad": "Python/opencivil.mauerwerk.brand.md",
+      "art": "modul",
+      "kurz": "der Feuerwiderstand einer Wand nach Tabelle 10.",
+      "stichworte": [
+        "bauteil",
+        "klasse",
+        "verputzt",
+        "t_F",
+        "b_F",
+        "ist_pfeiler",
+        "stellen",
+        "hinweise",
+        "Feuerwiderstandsnachweis",
+        "Feuerwiderstandsnachweis.ansatz",
+        "Feuerwiderstandsnachweis.stelle",
+        "Feuerwiderstandsnachweis._ausgenutzt",
+        "Feuerwiderstandsnachweis.ausnutzung",
+        "_pfeiler",
+        "_bauteilname",
+        "_verputztext"
+      ]
+    },
+    {
       "name": "opencivil.mauerwerk.gebrauch",
       "pfad": "Python/opencivil.mauerwerk.gebrauch.md",
       "art": "modul",
@@ -8489,6 +8568,24 @@
       ]
     },
     {
+      "name": "opencivil.mauerwerk.konstruktion",
+      "pfad": "Python/opencivil.mauerwerk.konstruktion.md",
+      "art": "modul",
+      "kurz": "die Regeln der Konstruktion einer Wand.",
+      "stichworte": [
+        "_anfang",
+        "Mindestdicke",
+        "Mindestdicke.ansatz",
+        "Mindestdicke.stelle",
+        "Ueberbindemass",
+        "Ueberbindemass.ansatz",
+        "Ueberbindemass.stelle",
+        "Deckeneinbindung",
+        "Deckeneinbindung.ansatz",
+        "Deckeneinbindung.stelle"
+      ]
+    },
+    {
       "name": "opencivil.mauerwerk.lasten",
       "pfad": "Python/opencivil.mauerwerk.lasten.md",
       "art": "modul",
@@ -8542,6 +8639,20 @@
         "Anforderung.epsilon",
         "Anforderung.beschriftung",
         "Anforderung.erklaerung",
+        "Deckenauflager",
+        "Deckenauflager.aussen",
+        "Deckenauflager.beschriftung",
+        "Deckenauflager.erklaerung",
+        "Feuerwiderstand",
+        "Feuerwiderstand.minuten",
+        "Feuerwiderstand.beschriftung",
+        "Feuerwiderstand.erklaerung",
+        "Raumabschluss",
+        "Raumabschluss.beschriftung",
+        "Raumabschluss.erklaerung",
+        "Verputz",
+        "Verputz.beschriftung",
+        "Verputz.erklaerung",
         "Rechteck",
         "Rechteck.breite",
         "Rechteck.hoehe",
@@ -8562,6 +8673,8 @@
         "Kombination",
         "Wand",
         "Wand.verband",
+        "Wand.tragend",
+        "Wand.schubwand",
         "Wand.vollfugig",
         "Wand.flaeche",
         "Wand.namen",
@@ -8581,12 +8694,14 @@
         "Stelle",
         "Stelle.name",
         "Stelle.kennung",
+        "Bedingung",
         "Stellenausgang",
         "Wandnachweis",
         "Wandnachweis.pruefe",
         "Wandnachweis.ansatz",
         "Wandnachweis.stelle",
         "Wandnachweis.vergleichen",
+        "Wandnachweis.strengste",
         "Wandnachweis.satz",
         "ohne_einwirkung",
         "Normalkraft",

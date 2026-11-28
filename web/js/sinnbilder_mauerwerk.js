@@ -55,6 +55,17 @@ export const ZEICHEN = {
     pfade: ['M5 4h9v16H5z', 'M8 20l.9-2.4-1.2-1.5 1-2.1'],
     strich: ['M8 4h9 M17 4l-3 16 M8 4L5 20'],
   },
+  // Zwei Lagen Steine in der Ansicht, ihre Stossfugen versetzt, darunter das Mass dazwischen.
+  'mw-konstruktion': {
+    pfade: ['M3 4h18v12H3z', 'M3 10h18', 'M9 4v6 M15 4v6 M6 10v6 M12 10v6 M18 10v6',
+      'M9 20h3 M9 18.5v3 M12 18.5v3'],
+  },
+  // Eine Flamme vor der Wand im Schnitt.
+  'mw-brand': {
+    pfade: ['M15 3h5.5v18H15z', 'M15 9h5.5 M15 15h5.5',
+      'M7.5 21c-2.9 0-4.8-2.1-4.8-4.8 0-3.1 2.6-4.6 2.9-8.2 1.6 1.3 2.6 3 2.6 5 1-.8 1.7-2.2 '
+      + '1.7-3.9 2 1.7 3.2 4.3 3.2 7 0 2.8-2.2 4.9-5.6 4.9z'],
+  },
 
   // -- Die Stellungen der Schalter -----------------------------------------
 
@@ -103,6 +114,42 @@ export const ZEICHEN = {
   // Die Wand ohne Dach im Regen: ein Riss liesse Wasser ein.
   'anforderung-hoch': {
     pfade: ['M5.5 9h13v12h-13z', 'M5 2.5l-1.5 3.5 M10 2.5l-1.5 3.5 M15 2.5l-1.5 3.5 M20 2.5l-1.5 3.5'],
+  },
+  // Im Schnitt: die Decke läuft über die Wand hinweg, auf beiden Seiten ein Raum.
+  'decke-innen': {
+    pfade: ['M2.5 7h19v3.5h-19z', 'M10 10.5h4V21h-4z'],
+  },
+  // Im Schnitt: die Decke liegt auf der ganzen Dicke der Aussenwand, rechts ist aussen.
+  'decke-ganz': {
+    pfade: ['M2.5 7h16v3.5h-16z', 'M13.5 10.5h5V21h-5z'],
+  },
+  // Im Schnitt: die Decke liegt nur auf einem Teil der Aussenwand, gestrichelt die Dämmung davor.
+  'decke-teilweise': {
+    pfade: ['M2.5 7h13v3.5h-13z', 'M13.5 10.5h5V21h-5z'],
+    strich: ['M15.5 7h3v3.5h-3z'],
+  },
+  // Im Schnitt: Feuer auf beiden Seiten der Wand -- sie trennt nichts.
+  'raumabschluss-nein': {
+    pfade: ['M10 3h4v18h-4z',
+      'M5 21c-1.7 0-2.9-1.3-2.9-2.9 0-1.9 1.6-2.8 1.7-4.9 1 .8 1.6 1.8 1.6 3 .6-.5 1-1.3 1-2.3 '
+      + '1.2 1 1.9 2.6 1.9 4.2 0 1.7-1.3 2.9-3.3 2.9z',
+      'M18.5 21c-1.7 0-2.9-1.3-2.9-2.9 0-1.9 1.6-2.8 1.7-4.9 1 .8 1.6 1.8 1.6 3 .6-.5 1-1.3 1-2.3 '
+      + '1.2 1 1.9 2.6 1.9 4.2 0 1.7-1.3 2.9-3.3 2.9z'],
+  },
+  // Im Schnitt: Feuer nur auf einer Seite -- die Wand hält es vom anderen Raum fern.
+  'raumabschluss-ja': {
+    pfade: ['M10 3h4v18h-4z',
+      'M5 21c-1.7 0-2.9-1.3-2.9-2.9 0-1.9 1.6-2.8 1.7-4.9 1 .8 1.6 1.8 1.6 3 .6-.5 1-1.3 1-2.3 '
+      + '1.2 1 1.9 2.6 1.9 4.2 0 1.7-1.3 2.9-3.3 2.9z'],
+  },
+  // Die Wand im Schnitt, Stein auf Stein, ohne Verputz.
+  'verputz-ohne': {
+    pfade: ['M8 3h8v18H8z', 'M8 9h8 M8 15h8'],
+  },
+  // Dieselbe Wand, auf beiden Seiten eine Schicht Verputz.
+  'verputz-beidseitig': {
+    pfade: ['M8 3h8v18H8z', 'M8 9h8 M8 15h8'],
+    flaechen: ['M5.5 3h2v18h-2z M16.5 3h2v18h-2z'],
   },
   // Über der Öffnung ein Balken aus Beton, Kies darin, beidseits aufgelegt.
   'sturz-beton': {

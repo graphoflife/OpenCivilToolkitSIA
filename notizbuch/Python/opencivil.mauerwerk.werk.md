@@ -1,5 +1,5 @@
 ---
-erzeugt: dba379128d78
+erzeugt: bb502b24af8e
 art: modul
 tags: [modul]
 ---
@@ -10,8 +10,8 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Was eine Wand im Rechenwerk anmeldet: ihre Vorgaben ([[opencivil.mauerwerk.werk#Konstanten|VORGABEN]]) –
-in der Maske die Kacheln «Mauerwerk», «Ränder» und «Gebrauch», in der
-Herleitung ein Kasten – und eine Prozedur, die ihre Zeichnung prüft
+in der Maske die Kacheln «Mauerwerk», «Ränder», «Gebrauch» und
+«Konstruktion», in der Herleitung ein Kasten – und eine Prozedur, die ihre Zeichnung prüft
 ([[opencivil.mauerwerk.pruefen|pruefen]]), die Werte ihres Mauerwerks liest, an
 den Mindestwerten misst und nach ihrer Wahl umrechnet
 ([[opencivil.mauerwerk.kennwerte|kennwerte]]), die Pfeiler bestimmt
@@ -19,8 +19,9 @@ den Mindestwerten misst und nach ihrer Wahl umrechnet
 Kombination auf Pfeiler und Stürze verteilt – die lotrechten nach
 [[opencivil.mauerwerk.lasten|lasten]], die waagrechten nach
 [[opencivil.mauerwerk.scheibe|scheibe]], die Querlasten je m² Wand, die des
-Erdbebens nach [[opencivil.mauerwerk.querlast|querlast]] – und die Herleitung
-schreibt ([[opencivil.mauerwerk.herleitung|herleitung]]).
+Erdbebens nach [[opencivil.mauerwerk.querlast|querlast]] –, sagt, was zum Brand
+zu sagen ist ([[opencivil.mauerwerk.brand#hinweise|hinweise]]), und die
+Herleitung schreibt ([[opencivil.mauerwerk.herleitung|herleitung]]).
 
 
 ## DAS ERGEBNIS
@@ -58,6 +59,9 @@ Was die Rechnung fand: die Wand, ihr Mauerwerk, ihre Meldungen, Werte und Pfeile
 - `faelle: Dict[str, Abtrag] = field(default_factory=dict)` – Je Lastfall, nach seinem Namen, was er Pfeilern und Stürzen gibt; leer, wo nichts rechnet.
 - `kombinationen: Dict[str, Abtrag] = field(default_factory=dict)` – Dasselbe je Kombination: die Summe der Lastfälle mit ihren Beiwerten.
 - `zum_gebrauch: List[Meldung] = field(default_factory=list)` – Was zum Gebrauch zu sagen ist: dass ihm noch keine Kombination gilt ([[opencivil.mauerwerk.werk#Konstanten|OHNE_GEBRAUCH]]) – nur in der Maske, in seiner Kachel: wer den Gebrauch nicht prüfen will, braucht den Hinweis sonst nirgends.
+- `sorte: str = ''` – Die Sorte ihres Mauerwerks, «MB» – sie wählt die Zeile der Tabelle 10.
+- `konstruktion: Dict[str, float] = field(default_factory=dict)` – Die Werte der Gruppe «Konstruktion», die gelten, nach ihrem Kurznamen, in m.
+- `zum_brand: List[Meldung] = field(default_factory=list)` – Was zum Brand zu sagen ist ([[opencivil.mauerwerk.brand#hinweise|.brand.hinweise]]) – in der Maske in seiner Kachel.
 
 #### Wandbefund.alle_meldungen
 
@@ -143,7 +147,8 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 ## Konstanten
 
 - `THEMA = 'Mauerwerk'` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
-- `VORGABEN = (Gruppe('Mauerwerk', lambda: (Feld('t', 't_w', MM, 'Dicke der Wand', …` – Was die Wand aus ihrer Beschreibung liest ([[opencivil.core.vorgaben]]) – die Ausmitte am Fuss nur, wo er sich drehen kann.
+- `VORGABEN = (Gruppe('Mauerwerk', lambda: (Feld('t', 't_w', MM, 'Dicke der Wand', …` – Was die Wand aus ihrer Beschreibung liest ([[opencivil.core.vorgaben]]) – die Ausmitte am Fuss nur, wo er sich drehen kann, die Einbindetiefe der Decke nur, wo sie teilweise einbindet, das Überbindemass quer nur im Verband.
+- `KONSTRUKTION = VORGABEN[-1]` – Die Gruppe der Regeln für das Mauern und die Decke ([[opencivil.mauerwerk.konstruktion|.konstruktion]]).
 - `OHNE_GEBRAUCH = 'Noch keine Kombination des Gebrauchs – Rissbreite und Verformungen b…` – Was die Kachel «Gebrauch» sagt, solange keine Kombination dem Gebrauch gilt.
 
 ## Braucht
@@ -155,6 +160,7 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
+- [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.kennwerte]]
 - [[opencivil.mauerwerk.lasten]]
@@ -166,8 +172,10 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
+- [[opencivil.mauerwerk.konstruktion]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mauerwerk.schub]]

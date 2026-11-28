@@ -3,8 +3,8 @@ opencivil/mauerwerk/werk.py -- eine Mauerwerkswand im Rechenwerk.
 
 VERANTWORTUNG:
 Was eine Wand im Rechenwerk anmeldet: ihre Vorgaben (:data:`VORGABEN`) --
-in der Maske die Kacheln «Mauerwerk», «Ränder» und «Gebrauch», in der
-Herleitung ein Kasten -- und eine Prozedur, die ihre Zeichnung prüft
+in der Maske die Kacheln «Mauerwerk», «Ränder», «Gebrauch» und
+«Konstruktion», in der Herleitung ein Kasten -- und eine Prozedur, die ihre Zeichnung prüft
 (:mod:`~opencivil.mauerwerk.pruefen`), die Werte ihres Mauerwerks liest, an
 den Mindestwerten misst und nach ihrer Wahl umrechnet
 (:mod:`~opencivil.mauerwerk.kennwerte`), die Pfeiler bestimmt
@@ -12,8 +12,9 @@ den Mindestwerten misst und nach ihrer Wahl umrechnet
 Kombination auf Pfeiler und Stürze verteilt -- die lotrechten nach
 :mod:`~opencivil.mauerwerk.lasten`, die waagrechten nach
 :mod:`~opencivil.mauerwerk.scheibe`, die Querlasten je m² Wand, die des
-Erdbebens nach :mod:`~opencivil.mauerwerk.querlast` -- und die Herleitung
-schreibt (:mod:`~opencivil.mauerwerk.herleitung`).
+Erdbebens nach :mod:`~opencivil.mauerwerk.querlast` --, sagt, was zum Brand
+zu sagen ist (:func:`~opencivil.mauerwerk.brand.hinweise`), und die
+Herleitung schreibt (:mod:`~opencivil.mauerwerk.herleitung`).
 
 DAS ERGEBNIS:
 kommt als Befund in die Lösung (:class:`Wandbefund`); Zeichnung,
@@ -34,10 +35,12 @@ from opencivil.core.rechenobjekt import Rechenobjekt
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wert import WertDef
 from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff
-from opencivil.mauerwerk import herleitung, querlast, scheibe
+from opencivil.mauerwerk import brand, herleitung, querlast, scheibe
 from opencivil.mauerwerk.kennwerte import GELESEN, Wandwerte, unter_mindestwerten, wandwerte
 from opencivil.mauerwerk.lasten import Abtrag, abtragen, kombinieren
-from opencivil.mauerwerk.modell import Halterung, Kombinationsart, Pfeiler, Wand, pfeiler
+from opencivil.mauerwerk.modell import (
+    Deckenauflager, Halterung, Kombinationsart, Mauerung, Pfeiler, Wand, pfeiler,
+)
 from opencivil.mauerwerk.pruefen import dickenhinweis, lasten_pruefen, pruefen
 from opencivil.stabwerk.system import Meldung
 
@@ -45,7 +48,8 @@ from opencivil.stabwerk.system import Meldung
 THEMA = "Mauerwerk"
 
 #: Was die Wand aus ihrer Beschreibung liest (:mod:`opencivil.core.vorgaben`) --
-#: die Ausmitte am Fuss nur, wo er sich drehen kann.
+#: die Ausmitte am Fuss nur, wo er sich drehen kann, die Einbindetiefe der Decke
+#: nur, wo sie teilweise einbindet, das Überbindemass quer nur im Verband.
 VORGABEN = (
     Gruppe("Mauerwerk", lambda: (
         Feld("t", "t_w", MM, "Dicke der Wand", stellen=0, schritt=5,
@@ -61,7 +65,23 @@ VORGABEN = (
         Feld("h_0", "h_0", MM, "Schichthöhe", stellen=0, schritt=10,
              hinweis="Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die "
                      "Dehnung des gezogenen Randes zur Rissbreite."),)),
+    Gruppe("Konstruktion", lambda decke, mauerung: (
+        *((Feld("a_D", "a_D", MM, "Einbindetiefe der Decke", stellen=0, schritt=10,
+                hinweis="Wie tief die Decke von innen in die Wand greift."),)
+          if decke is Deckenauflager.TEILWEISE else ()),
+        Feld("l_St", "l_{St}", MM, "Länge eines Steins", stellen=0, schritt=5,
+             beschriftung="Steinlänge", hinweis="Wie lang ein Stein längs der Wand ist."),
+        Feld("ue", r"\ddot{u}", MM, "Überbindemass", stellen=0, schritt=5,
+             hinweis="Um wie viel die Stossfugen zweier Lagen längs der Wand versetzt sind."),
+        *((Feld("ue_q", r"\ddot{u}_q", MM, "Überbindemass quer zur Wand", stellen=0, schritt=5,
+                beschriftung="Überbindemass quer",
+                hinweis="Wie weit sich die Steine zweier Lagen quer zur Wand überdecken."),)
+          if mauerung is Mauerung.VERBAND else ()),
+    ), nach=("decke", "mauerung")),
 )
+
+#: Die Gruppe der Regeln für das Mauern und die Decke (:mod:`.konstruktion`).
+KONSTRUKTION = VORGABEN[-1]
 
 #: Was die Kachel «Gebrauch» sagt, solange keine Kombination dem Gebrauch gilt.
 OHNE_GEBRAUCH = ("Noch keine Kombination des Gebrauchs – Rissbreite und Verformungen bleiben "
@@ -130,6 +150,15 @@ class Wandbefund:
     Gebrauch nicht prüfen will, braucht den Hinweis sonst nirgends.
     """
 
+    sorte: str = ""
+    """Die Sorte ihres Mauerwerks, «MB» -- sie wählt die Zeile der Tabelle 10."""
+
+    konstruktion: Dict[str, float] = field(default_factory=dict)
+    """Die Werte der Gruppe «Konstruktion», die gelten, nach ihrem Kurznamen, in m."""
+
+    zum_brand: List[Meldung] = field(default_factory=list)
+    """Was zum Brand zu sagen ist (:func:`.brand.hinweise`) -- in der Maske in seiner Kachel."""
+
     @property
     def alle_meldungen(self) -> List[Meldung]:
         """Was zur Zeichnung zu sagen ist, dann was zu Mauerwerk und Dicke, dann zum Erdbeben."""
@@ -170,6 +199,8 @@ class Mauerwerkswand(Rechenobjekt):
         self.wand = wand
         self.fuss = wand.fuss
         """Wie ihr Fuss gehalten ist: danach richtet sich die Gruppe «Ränder» der Vorgaben."""
+        self.decke, self.mauerung = wand.decke, wand.mauerung
+        """Danach richtet sich die Gruppe «Konstruktion»."""
         self.mauerwerk = mauerwerk
         self.meldungen = list(meldungen)
         self.definitionen: Dict[str, WertDef] = {}
@@ -226,7 +257,10 @@ class Mauerwerkswand(Rechenobjekt):
                             zum_mauerwerk, querlast.erdbebenhinweise(w), gezeichnet,
                             pfeiler(flaeche, w.oeffnungen) if gezeichnet else [],
                             g_k=e.g("rho").si * e.g("g").si * t_mm / 1e3, h_0=e.g("h_0").si,
-                            e_u=e.g("e_u").si if "e_u" in self.definitionen else None)
+                            e_u=e.g("e_u").si if "e_u" in self.definitionen else None,
+                            sorte=self.mauerwerk.sorte, zum_brand=brand.hinweise(w),
+                            konstruktion={f.kurz: e.g(f.kurz).si
+                                          for f in KONSTRUKTION.fuer(self)})
         if not w.namen(Kombinationsart.GEBRAUCH):
             befund.zum_gebrauch.append(Meldung(OHNE_GEBRAUCH, fehler=False))
         befund.querlasten = {q.name: querlast.p_E(befund.g_k, e.g("g").si, q) if q.erdbeben

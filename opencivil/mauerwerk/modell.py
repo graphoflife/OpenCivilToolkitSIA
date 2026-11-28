@@ -40,6 +40,14 @@ die lotrechten Lasten zu den Pfeilern kommen, sagt
 :mod:`~opencivil.mauerwerk.lasten`, wie die waagrechten
 :mod:`~opencivil.mauerwerk.scheibe`, was die Querlasten bewirken
 :mod:`~opencivil.mauerwerk.querlast`.
+
+KONSTRUKTION UND BRAND:
+Wo die Wand steht und wie eine Decke auf ihr liegt (:class:`Deckenauflager`),
+welchen Feuerwiderstand sie braucht, ob sie einen Raum abschliesst und ob sie
+verputzt ist. Ob sie tragend ist und ob sie Schub trägt, wählt man nicht: es
+folgt aus ihren Lasten (:attr:`Wand.tragend`, :attr:`Wand.schubwand`).
+Geprüft wird in :mod:`~opencivil.mauerwerk.konstruktion` und
+:mod:`~opencivil.mauerwerk.brand`.
 """
 
 from __future__ import annotations
@@ -206,7 +214,7 @@ class Kombinationsart(Wahl):
                                                 "Schub, Querlast und Erdbeben.",
                 Kombinationsart.GEBRAUCH: "Quasi-ständig, etwa g + 0.3 · q: Rissbreite, "
                                           "Stockwerksverschiebung und Randdehnung nach "
-                                          "Tabelle 8."}[self]
+                                          "Tabelle 8, dazu die Lasten im Brand."}[self]
 
 
 class Anforderung(Wahl):
@@ -245,6 +253,99 @@ class Anforderung(Wahl):
                                   "sich, oder er soll fürs Auge schmal bleiben"}[self]
         return (f"{wann}: r ≤ {self.r * 1e3:.2f} mm, v ≤ {self.v:g} · h_w, "
                 f"ε ≤ {self.epsilon * 1e3:.1f} ‰.")
+
+
+class Deckenauflager(Wahl):
+    """
+    Wo die Wand steht und wie eine Decke auf ihr liegt -- geregelt nur für
+    Aussenwände (SIA 266:2015, 5.1.3.4).
+    """
+
+    INNEN = "innen"
+    GANZ = "ganz"
+    TEILWEISE = "teilweise"
+
+    @property
+    def aussen(self) -> bool:
+        return self is not Deckenauflager.INNEN
+
+    @property
+    def beschriftung(self) -> str:
+        return {Deckenauflager.INNEN: "Innenwand", Deckenauflager.GANZ: "aussen, ganz",
+                Deckenauflager.TEILWEISE: "aussen, teilweise"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        return {Deckenauflager.INNEN: "Die Wand steht im Gebäude – wie weit eine Decke in sie "
+                                      "einbindet, regelt die Norm nicht.",
+                Deckenauflager.GANZ: "Eine Aussenwand: eine Decke liegt über ihre ganze Dicke "
+                                     "auf, oder es liegt keine auf ihr.",
+                Deckenauflager.TEILWEISE: "Eine Aussenwand: die Decke liegt nur auf einem Teil "
+                                          "ihrer Dicke, etwa hinter einer Dämmung am Rand – wie "
+                                          "tief, sagt die Einbindetiefe a_D (5.1.3.4)."}[self]
+
+
+class Feuerwiderstand(Wahl):
+    """Wie lange die Wand einem Brand widerstehen muss -- die Spalten der Tabelle 10."""
+
+    KEINER = "keiner"
+    MIN_30 = "30"
+    MIN_60 = "60"
+    MIN_90 = "90"
+    MIN_120 = "120"
+    MIN_180 = "180"
+    MIN_240 = "240"
+
+    @property
+    def minuten(self) -> Optional[int]:
+        """Die Dauer in Minuten -- ``None`` ohne Anforderung."""
+        return None if self is Feuerwiderstand.KEINER else int(self.value)
+
+    @property
+    def beschriftung(self) -> str:
+        return "keiner" if self is Feuerwiderstand.KEINER else self.value
+
+    @property
+    def erklaerung(self) -> str:
+        if self is Feuerwiderstand.KEINER:
+            return "Kein Feuerwiderstand gefordert – das Werkzeug prüft keinen."
+        return f"Die Wand widersteht einem Brand {self.value} Minuten lang."
+
+
+class Raumabschluss(Wahl):
+    """Ob die Wand im Brand einen Raum abschliesst (SIA 266:2015, 4.6.1.3)."""
+
+    NEIN = "nein"
+    JA = "ja"
+
+    @property
+    def beschriftung(self) -> str:
+        return {Raumabschluss.NEIN: "nein", Raumabschluss.JA: "ja"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        return {Raumabschluss.NEIN: "Die Wand trennt keine Brandabschnitte: im Brand muss sie "
+                                    "nur tragen – R.",
+                Raumabschluss.JA: "Die Wand trennt zwei Brandabschnitte: sie hält Flammen und "
+                                  "Hitze zurück – EI, und trägt sie Lasten, REI."}[self]
+
+
+class Verputz(Wahl):
+    """Ob die Wand verputzt ist -- für den Feuerwiderstand (SIA 266:2015, 4.6.2.4)."""
+
+    OHNE = "ohne"
+    BEIDSEITIG = "beidseitig"
+
+    @property
+    def beschriftung(self) -> str:
+        return {Verputz.OHNE: "ohne", Verputz.BEIDSEITIG: "beidseitig"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        return {Verputz.OHNE: "Die Wand ist nicht verputzt, oder der Verputz zählt nicht.",
+                Verputz.BEIDSEITIG: "Auf beiden Seiten mindestens 10 mm mineralischer Verputz – "
+                                    "er zählt im Brand nur, wo auch die Stossfugen vollfugig "
+                                    "sind."}[self]
 
 
 @dataclass(frozen=True)
@@ -429,12 +530,30 @@ class Wand:
     links: Seitenrand = Seitenrand.FREI
     rechts: Seitenrand = Seitenrand.FREI
     anforderung: Anforderung = Anforderung.NORMAL
+    decke: Deckenauflager = Deckenauflager.INNEN
+    feuerwiderstand: Feuerwiderstand = Feuerwiderstand.KEINER
+    raumabschluss: Raumabschluss = Raumabschluss.NEIN
+    verputz: Verputz = Verputz.OHNE
     lastfaelle: Tuple[Lastfall, ...] = ()
     kombinationen: Tuple[Kombination, ...] = ()
 
     @property
     def verband(self) -> bool:
         return self.mauerung is Mauerung.VERBAND
+
+    @property
+    def tragend(self) -> bool:
+        """
+        Ob die Wand ausser ihrem Eigengewicht Lasten trägt: eine lotrechte oder
+        waagrechte Last in einem ihrer Lastfälle -- nach Vorgabe, nicht
+        nachgeschlagen. Eine Querlast allein macht sie nicht tragend.
+        """
+        return any(last.Q or last.H for lf in self.lastfaelle for last in lf.lasten)
+
+    @property
+    def schubwand(self) -> bool:
+        """Ob eine Last die Wand in einem ihrer Lastfälle in ihrer Ebene schiebt."""
+        return any(last.H for lf in self.lastfaelle for last in lf.lasten)
 
     @property
     def vollfugig(self) -> bool:

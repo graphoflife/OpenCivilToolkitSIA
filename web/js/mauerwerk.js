@@ -14,14 +14,21 @@
  *                   gehalten, je mit Bild
  *     Gebrauch      die Anforderung der Tabelle 8 mit Bild und die Höhe einer
  *                   Lage; darunter, ob schon eine Kombination für ihn gilt
+ *     Konstruktion  wo die Wand steht und wie eine Decke auf ihr liegt, mit
+ *                   Bild -- bindet sie teilweise ein, wie tief --, die Länge
+ *                   der Steine und die Überbindemasse
+ *     Brand         der Feuerwiderstand in Minuten, ob die Wand einen Raum
+ *                   abschliesst und ob sie verputzt ist, je mit Bild; darunter,
+ *                   was der Kern dazu sagt -- auf der Kachel seine Klasse,
+ *                   «REI 60»
  *     Lastfälle,    wie in Balkensystem und Decke (lastfaelle.js); die Lasten
  *     Kombinationen zeichnet man im Zeichenfenster, eine Kombination gilt der
  *                   Tragsicherheit oder dem Gebrauch
  *     Querlasten    zwischen beiden: was quer zur Wand wirkt, von Hand oder aus
  *                   dem Erdbeben (mw_querlasten.js) -- man zeichnet sie nicht
  *
- * Dicke, Ausmitte und Höhe einer Lage sind Vorgaben der Rechnung: Felder, Zeichen und
- * Kacheln kommen aus dem Kern (`katalog.vorgaben.mauerwerk`,
+ * Dicke, Ausmitte, Höhe einer Lage und die Masse der Konstruktion sind
+ * Vorgaben der Rechnung: Felder, Zeichen und Kacheln kommen aus dem Kern (`katalog.vorgaben.mauerwerk`,
  * opencivil/mauerwerk/werk.py).
  *
  * Rechts im Reiter «Diagramme» die Ansicht der Wand mit Öffnungen, Stürzen,
@@ -38,7 +45,9 @@ import {
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import { el, leerzustand } from './dom.js';
-import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
+import {
+  gruppenkapitel, kapitelFenster, kapitelPanel, standOhne,
+} from './kapitel.js';
 import { lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { wandBild, wandLegende } from './mw_bild.js';
 import { QUERLASTEN } from './mw_querlasten.js';
@@ -86,6 +95,19 @@ const HILFE_GEBRAUCH = hilfeMit([
   ['Verformung', 'Stockwerksverschiebung und Randdehnung je Pfeiler, wo eine Kombination des Gebrauchs in der Wandebene schiebt'],
   ['h_0', 'die Höhe einer Lage, Stein und Lagerfuge'],
 ], ['anforderung']);
+
+const HILFE_KONSTRUKTION = hilfeMit([
+  ['Mindestdicke', 'geprüft für eine tragende Wand – eine, die ausser ihrem Eigengewicht Lasten trägt –, strenger, wo eine Last sie in ihrer Ebene schiebt (SIA 266:2015, 5.1.3.1)'],
+  ['ü', 'um wie viel die Stossfugen zweier Lagen längs der Wand versetzt sind, gemessen an der Länge der Steine (5.1.1.2); im Verband auch quer zur Wand (5.1.1.3)'],
+  ['a_D', 'nur bei einer Aussenwand, auf der eine Decke teilweise liegt: wie tief diese einbindet (5.1.3.4)'],
+], ['decke']);
+
+const HILFE_BRAND = hilfeMit([
+  ['Feuerwiderstand', 'wie lange die Wand einem Brand widerstehen muss, in Minuten – geprüft wird ihre Dicke nach SIA 266:2015, Tabelle 10'],
+  ['Tragend', 'eine Wand, die ausser ihrem Eigengewicht Lasten trägt: das sagen ihre Lasten, kein Schalter'],
+  ['Lasten im Brand', 'die einer Kombination des Gebrauchs, quasi-ständig – ist eine tragende Wand stark ausgenutzt, muss sie dicker sein'],
+  ['Pfeiler', 'ein Pfeiler unter 1 m Breite muss zudem breit genug sein'],
+], ['raumabschluss', 'verputz']);
 
 const HILFE_RAENDER = hilfeMit([
   ['Kopf und Fuss', 'gelenkig oder eingespannt'],
@@ -224,9 +246,55 @@ function gebrauchKapitel(w, vorgaben, daten) {
 }
 
 /**
- * Die Kacheln: «Mauerwerk», «Ränder» und «Gebrauch» aus den Gruppen der
- * Vorgaben des Kerns, mit Material und Schaltern um ihre Felder herum, dann
- * Lastfälle, Querlasten und Kombinationen.
+ * Die Kachel «Konstruktion» aus der Gruppe der Vorgaben des Kerns: zuerst,
+ * wo die Wand steht und wie eine Decke auf ihr liegt -- die Einbindetiefe
+ * steht gleich darunter, wo es sie braucht.
+ */
+function konstruktionKapitel(w, vorgaben) {
+  return gruppenkapitel(vorgaben, 'Konstruktion', {
+    zeichen: 'mw-konstruktion', hilfe: HILFE_KONSTRUKTION, werte: ['ue'],
+    wort: wortVon('decke', w.decke),
+    vor: [wahlBlock('Decke', schalter(w, 'decke', 'decke',
+      'Wo die Wand steht und wie eine Decke auf ihr liegt, SIA 266:2015, 5.1.3.4'))],
+  });
+}
+
+/**
+ * Die Kachel «Brand»: Feuerwiderstand, Raumabschluss und Verputz, darunter,
+ * was der Kern dazu sagt. Auf der Kachel die Klasse des Kerns, «REI 60» --
+ * bevor er gerechnet hat, die Minuten; grau, solange einer tragenden Wand
+ * die Lasten im Brand fehlen.
+ */
+function brandKapitel(w, daten) {
+  const an = w.feuerwiderstand !== stellungen('feuerwiderstand')[0].wert;
+  const fehlt = daten?.zum_brand?.some((m) => m.unfertig) ? 'keine Kombination des Gebrauchs' : '';
+  const ohneKlasse = an ? `${wortVon('feuerwiderstand', w.feuerwiderstand)} min` : 'keine Anforderung';
+  return {
+    schluessel: 'mw-brand',
+    name: 'Brand',
+    titel: 'Brand',
+    hilfe: HILFE_BRAND,
+    inhalt: () => [karte('', [
+      wahlBlock('Feuerwiderstand', wahlSchalter({
+        werte: stellungen('feuerwiderstand'), gewaehlt: w.feuerwiderstand,
+        titel: 'Wie lange die Wand einem Brand widerstehen muss, in Minuten – SIA 266:2015, Tabelle 10',
+        setzen: (wert) => eintragAendern(w.kennung, (x) => { x.feuerwiderstand = wert; }),
+      })),
+      // Ohne Anforderung bewirken die beiden nichts: sie kommen erst mit ihr.
+      ...(an ? [
+        wahlBlock('Raumabschliessend', schalter(w, 'raumabschluss', 'raumabschluss', 'Ob die Wand zwei Brandabschnitte trennt')),
+        wahlBlock('Verputz', schalter(w, 'verputz', 'verputz', 'Ob die Wand auf beiden Seiten verputzt ist')),
+      ] : []),
+      ...meldungshinweise(daten?.zum_brand),
+    ])],
+    stand: () => standOhne({ an, text: daten?.brandklasse || ohneKlasse }, fehlt),
+  };
+}
+
+/**
+ * Die Kacheln: «Mauerwerk», «Ränder», «Gebrauch» und «Konstruktion» aus den
+ * Gruppen der Vorgaben des Kerns, mit Material und Schaltern um ihre Felder
+ * herum, und «Brand»; dann Lastfälle, Querlasten und Kombinationen.
  */
 function kapitel(w) {
   const aendern = (veraenderer) => eintragAendern(w.kennung, veraenderer);
@@ -250,6 +318,8 @@ function kapitel(w) {
     }),
     raenderKapitel(w, vorgaben),
     gebrauchKapitel(w, vorgaben, daten),
+    konstruktionKapitel(w, vorgaben),
+    brandKapitel(w, daten),
   ];
   vorgaben.vollstaendig();
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }, lastenKapitel({
