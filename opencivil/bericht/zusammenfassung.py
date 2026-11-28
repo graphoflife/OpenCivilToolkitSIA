@@ -40,6 +40,7 @@ from opencivil.geotechnik import fundament, grundbruch, setzung
 from opencivil.mauerwerk import uebersicht as mauerwerkuebersicht
 from opencivil.pfahl import uebersicht as pfahluebersicht
 from opencivil.querschnitt.platte import BREITE_Y_MM, Plattenquerschnitt
+from opencivil.stabwerk.system import Meldung
 
 if TYPE_CHECKING:
     from opencivil.projekt import Aufbau
@@ -390,6 +391,34 @@ def schubfluss(aufbau: "Aufbau", kennung: str,
               Mathe(r"v\ [\mathrm{kN/m}]"), Mathe(r"\tau\ [\mathrm{N/mm^2}]")],
         zeilen=[[z.schnitt, z.fall, zahl(z.b_i), zahl(z.v), zahl(z.tau)] for z in sf.zeilen],
         titel="Schubfluss", ausrichtung="llrrr"), saetze
+
+
+Produkte = Tuple[Optional[TabellenBlock], List[Meldung]]
+
+
+def produkte(aufbau: "Aufbau", kennung: str, loesung: Loesung) -> Produkte:
+    """
+    Die Produkte eines Bauteils, wie Zusammenfassung und Bericht sie zeigen
+    (Plan vom 2026-11-27): eine Stueckliste mit Massen, Menge und Quelle und
+    darunter, was zu ihr zu sagen ist -- rot, was eine Regel des Herstellers
+    verletzt. Was je Art, sagt :data:`PRODUKTE`; die meisten Arten haben
+    keine. Was dieser Lauf nicht gerechnet hat, fehlt.
+    """
+    teil = aufbau.bauteil(kennung)
+    je_art = PRODUKTE.get(teil.art.name)
+    return je_art(teil, loesung) if je_art is not None else (None, [])
+
+
+def _mauerwerkprodukte(teil, loesung: Loesung) -> Produkte:
+    befund = loesung.befunde.get(teil.objekt.rechnung.id)
+    return mauerwerkuebersicht.produkttabelle(befund) if befund is not None else (None, [])
+
+
+#: Je Bauteilart, nach ihrem Namen, woher ihre Produkte kommen. Die Leisten
+#: des Durchstanzens stehen in dessen Herleitung, als Vorschlag.
+PRODUKTE: Dict[str, Callable[[Any, Loesung], Produkte]] = {
+    "mauerwerk": _mauerwerkprodukte,
+}
 
 
 def plattenangaben(qs: Plattenquerschnitt) -> GleichungBlock:

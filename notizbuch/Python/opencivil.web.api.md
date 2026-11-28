@@ -1,5 +1,5 @@
 ---
-erzeugt: 0915893f2392
+erzeugt: df3a2a89f4e9
 art: modul
 tags: [modul]
 ---
@@ -165,6 +165,16 @@ Tabelle – dieselbe wie im Bericht
 ([[opencivil.bericht.zusammenfassung#schubfluss|schubfluss]]), je Zeile mit dem
 Schubfluss als Ziel des Auges – und die Saetze darunter. Trennt kein
 Schnitt etwas ab, gibt es nur die Saetze.
+
+### produkttabellen
+
+```python
+def produkttabellen(aufbau: Aufbau, loesung: Loesung) -> dict
+```
+
+Je Bauteil mit Produkten ihre Stueckliste – dieselbe wie im Bericht
+([[opencivil.bericht.zusammenfassung#produkte|produkte]]) – und die
+Meldungen darunter. Geht keine Zeile auf, gibt es nur die Meldungen.
 
 ### zusammenfassungen
 

@@ -43630,6 +43630,24 @@ $$
 
 > **Warnung:** Normalkraftniveau – P3 – GZT Erdbeben: nicht erfüllt. n\_Rd = 0.2 \< n\_d = 0.212.
 
+**Produkte**
+
+| Produkt | Wo | Masse | Menge | Gewicht | Quelle |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| Stahlton-Sturzbrett 175/65 | O2 | L = 1.60 m | 1 Stück | 37 kg | AGZ; Handbuch, S. 21 |
+| Murfor 5/100, feuerverzinkt | unter O2, O3 | L = 3.70 m | 2 Stäbe à 3.05 m | 2.5 kg | Handbuch, S. 33–34; SIA 266:2015, 5.2.2.3 |
+| Anschlussanker AM, AB oder AS | Rand rechts | L = 180 mm | 3 Stück | – | Handbuch, S. 30 und 67 |
+
+> **Hinweis:** Über den Sturzbrettern trägt das Mauerwerk mit: dort auch die Stossfugen voll vermörteln (SIA 266:2015, 5.3.4; Handbuch, S. 21) und die Bretter, bis die Übermauerung trägt, höchstens alle 1.20 m unterstellen (Handbuch, S. 21).
+
+> **Hinweis:** Die Lagerfugenbewehrung liegt in der Lagerfuge unter jeder Brüstung und reicht 0.5 m beidseitig über die Öffnung hinaus, die Stäbe ohne Übergreifen gezählt – nach Vorgabe, nicht nachgeschlagen.
+
+> **Hinweis:** Anker braucht ein Rand, der an eine schon stehende Wand oder Stütze stösst; ist er mit ihr im Verband gemauert, braucht es keine. Zulässig sind je Anker: AM an Mauerwerk, V = 1.0 kN, Z = 0.5 kN; AB an eine Betonwand, gedübelt, V = 1.0 kN, Z = 1.0 kN; AS an eine Betonwand, die Schiene einbetoniert, V = 1.0 kN, Z = 1.0 kN – Lasten des Gebrauchs, kein Widerstand der Bemessung; die Anker sind nicht nachgewiesen.
+
+> **Hinweis:** Je Rand 3 Anker, 180 mm lang, weil die Wand als ein Geschoss gilt – nach Vorgabe, nicht nachgeschlagen.
+
+> **Hinweis:** Quellen: AGZ, Stahlton Sturzbrett, Technische Daten (www.agz.ch); Ziegelindustrie Schweiz, Mauerwerkshandbuch 02/2020 (handbuch.ziegelindustrie.ch).
+
 ### Pfeiler aus Kalksandstein
 
 **Angaben zur Wand**
@@ -43688,6 +43706,19 @@ $$
 | Deckeneinbindung | Wand | $a_D = 125\,\mathrm{mm}$ | $a_{D,min} = 120\,\mathrm{mm}$ | $1.04$ |
 
 > **Hinweis:** Rissbreite – P1 – GZG quasi-ständig: Die Lagerfuge bleibt ganz gedrückt, kein Riss.
+
+**Produkte**
+
+| Produkt | Wo | Masse | Menge | Gewicht | Quelle |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| Anschlussanker AM, AB oder AS | Rand links | L = 180 mm | 3 Stück | – | Handbuch, S. 30 und 67 |
+| Anschlussanker AM, AB oder AS | Rand rechts | L = 180 mm | 3 Stück | – | Handbuch, S. 30 und 67 |
+
+> **Hinweis:** Anker braucht ein Rand, der an eine schon stehende Wand oder Stütze stösst; ist er mit ihr im Verband gemauert, braucht es keine. Zulässig sind je Anker: AM an Mauerwerk, V = 1.0 kN, Z = 0.5 kN; AB an eine Betonwand, gedübelt, V = 1.0 kN, Z = 1.0 kN; AS an eine Betonwand, die Schiene einbetoniert, V = 1.0 kN, Z = 1.0 kN – Lasten des Gebrauchs, kein Widerstand der Bemessung; die Anker sind nicht nachgewiesen.
+
+> **Hinweis:** Je Rand 3 Anker, 180 mm lang, weil die Wand als ein Geschoss gilt – nach Vorgabe, nicht nachgeschlagen.
+
+> **Hinweis:** Quellen: Ziegelindustrie Schweiz, Mauerwerkshandbuch 02/2020 (handbuch.ziegelindustrie.ch).
 
 ### Kellerwand am Hang
 

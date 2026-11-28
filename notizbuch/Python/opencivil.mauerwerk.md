@@ -1,5 +1,5 @@
 ---
-erzeugt: 679957bb08dc
+erzeugt: a6aba9f6e81f
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,7 @@ uebersicht.py  ihre Angaben über den Nachweisen in der Zusammenfassung
 - [[opencivil.mauerwerk.lasten]] – wie die Lasten einer Wand zu ihren Pfeilern kommen.
 - [[opencivil.mauerwerk.modell]] – eine Mauerwerkswand in der Ansicht, in SI.
 - [[opencivil.mauerwerk.nachweise]] – die Nachweise einer Wand: Normalkraft und Teilflächen.
+- [[opencivil.mauerwerk.produkte]] – was eine Wand aus Mauerwerk an Produkten braucht.
 - [[opencivil.mauerwerk.pruefen]] – was einer Wand fehlt oder an ihr nicht stimmt.
 - [[opencivil.mauerwerk.querlast]] – eine Wand quer zu ihrer Ebene belastet, auch im Erdbeben.
 - [[opencivil.mauerwerk.scheibe]] – wie die waagrechten Lasten einer Wand zu ihren Pfeilern kommen.

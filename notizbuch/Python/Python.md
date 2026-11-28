@@ -1,5 +1,5 @@
 ---
-erzeugt: 8811caed921e
+erzeugt: cd066850267a
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -130,6 +130,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.mauerwerk.lasten]] – wie die Lasten einer Wand zu ihren Pfeilern kommen.
     - [[opencivil.mauerwerk.modell]] – eine Mauerwerkswand in der Ansicht, in SI.
     - [[opencivil.mauerwerk.nachweise]] – die Nachweise einer Wand: Normalkraft und Teilflächen.
+    - [[opencivil.mauerwerk.produkte]] – was eine Wand aus Mauerwerk an Produkten braucht.
     - [[opencivil.mauerwerk.pruefen]] – was einer Wand fehlt oder an ihr nicht stimmt.
     - [[opencivil.mauerwerk.querlast]] – eine Wand quer zu ihrer Ebene belastet, auch im Erdbeben.
     - [[opencivil.mauerwerk.scheibe]] – wie die waagrechten Lasten einer Wand zu ihren Pfeilern kommen.

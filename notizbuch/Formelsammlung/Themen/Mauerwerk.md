@@ -152,3 +152,15 @@ die Wand trägt und ob sie einen Raum abschliesst – R, REI oder EI – und ob
 ihr Verputz zählt. Eine tragende Wand misst es je Pfeiler an den Lasten
 einer Kombination des Gebrauchs: ist sie über 0.6 ausgenutzt, muss sie
 dicker sein; ein Pfeiler unter 1 m Breite muss auch breit genug sein.
+
+Zur Wand gehört eine Stückliste der Produkte, die sie braucht – keine
+Rechnung der Norm, sondern Angaben der Hersteller und des
+Mauerwerkshandbuchs der Ziegelindustrie Schweiz, je mit Quelle. Über einem
+vorfabrizierten Sturz liegen Sturzbretter, so lang wie die Öffnung und
+ihre beiden Auflager, so breit wie die Wand, ab 200 mm zwei schmale
+nebeneinander; das Mauerwerk darüber trägt mit und ist dort vollfugig
+(5.3.4). Unter den Brüstungen liegt eine Lagerfugenbewehrung, verzinkt
+oder, wo die Wand bewittert ist, aus Edelstahl (5.2.2.2), mit mindestens
+15 mm Mörtel bis zur Oberfläche (5.2.2.3). An einem gehaltenen Rand halten
+Anschlussanker die Wand an der Querwand oder Stütze; was der Hersteller
+ihnen zutraut, gilt im Gebrauch und ist kein Widerstand der Bemessung.

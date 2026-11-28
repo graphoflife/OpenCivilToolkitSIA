@@ -6056,6 +6056,7 @@
         "bericht",
         "_abschnitt",
         "_nachweise",
+        "_darunter",
         "_ohne_aussage"
       ]
     },
@@ -6131,6 +6132,7 @@
         "kennzahlen",
         "kennzahlentabelle",
         "schubfluss",
+        "produkte",
         "plattenangaben",
         "bewehrungsuebersicht"
       ]
@@ -8723,6 +8725,29 @@
       ]
     },
     {
+      "name": "opencivil.mauerwerk.produkte",
+      "pfad": "Python/opencivil.mauerwerk.produkte.md",
+      "art": "modul",
+      "kurz": "was eine Wand aus Mauerwerk an Produkten braucht.",
+      "stichworte": [
+        "Sturzbrett",
+        "Sturzbrett.name",
+        "Sturzbrett.lager",
+        "Murfor",
+        "Murfor.name",
+        "Zeile",
+        "Stueckliste",
+        "Stueckliste.quellen",
+        "stueckliste",
+        "bretter",
+        "laenge",
+        "_sturzbretter",
+        "_strecken",
+        "_lagerfugen",
+        "_anker"
+      ]
+    },
+    {
       "name": "opencivil.mauerwerk.pruefen",
       "pfad": "Python/opencivil.mauerwerk.pruefen.md",
       "art": "modul",
@@ -8808,7 +8833,9 @@
       "kurz": "was die Zusammenfassung einer Wand über ihren Nachweisen zeigt.",
       "stichworte": [
         "angaben",
-        "wertetabelle"
+        "wertetabelle",
+        "produkttabelle",
+        "_kilogramm"
       ]
     },
     {
@@ -13183,6 +13210,7 @@
         "loesung_dict",
         "kennzahltabellen",
         "schubflusstabellen",
+        "produkttabellen",
         "zusammenfassungen",
         "zuordnung",
         "_werte",

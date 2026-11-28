@@ -689,10 +689,39 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       lassen. Vorläufig: so.
 - [ ] **Mauerwerk: was nicht gerechnet wird.** Zweischalenmauerwerk im
       Brand (4.6.2.6); die Pfeilermasse aus ganzen Steinen (5.1.3.2); die
-      Lagerfugenbewehrung (5.2.2.3) – sie gehört zum bewehrten Mauerwerk,
-      später. Ein Hinweis aus 5.3.4 wäre denkbar: ein vorfabrizierter Sturz
-      mit nicht vollfugig vermauerten Stossfugen. Vorschlag: später.
-      Vorläufig: ohne.
+      Bemessung einer Lagerfugenbewehrung (5.2.2) – sie gehört zum
+      bewehrten Mauerwerk, später; die Stückliste zählt sie nur.
+      Vorschlag: später. Vorläufig: ohne.
+- [ ] **Mauerwerk: wo die Lagerfugenbewehrung liegt.** In der Lagerfuge
+      unter jeder Brüstung, 0.5 m beidseitig über die Öffnung hinaus;
+      Brüstungen gleicher Höhe bekommen einen Zug, die Stäbe zu 3.05 m
+      stossen ohne Übergreifen. Beispiel: zwei Fenster mit Brüstung 0.9 m
+      von 2.8 bis 4.0 und 4.9 bis 5.5 m – ein Zug von 2.3 bis 6.0 m, also
+      3.70 m und 2 Stäbe Murfor 5/100. Nach Vorgabe, nicht nachgeschlagen.
+      Vorschlag: so lassen, bis du eine andere übliche Anordnung nennst,
+      etwa eine Lage auch über dem Sturz. Vorläufig: so.
+- [ ] **Mauerwerk: Edelstahl bei hoher Anforderung.** Ist die Anforderung
+      im Gebrauch «hoch» – das Bild zeigt die Wand im Regen –, nimmt das
+      Werkzeug Murinox aus Edelstahl statt Murfor; SIA 266, 5.2.2.2 rät
+      bei bewittertem Sichtmauerwerk dazu. Für Murinox ist kein Gewicht
+      veröffentlicht: die Zeile zeigt «–». Vorschlag: so lassen.
+      Vorläufig: so.
+- [ ] **Mauerwerk: die Anker.** Drei je gehaltenem Rand – das Handbuch
+      verlangt mindestens drei je Geschoss, die Wand gilt als eines –,
+      180 mm lang wie der längere Typ. Ob AM, AB oder AS, hängt am
+      Nachbarn, den das Werkzeug nicht kennt: die Zeile nennt alle drei.
+      Ihre zulässigen Lasten (V = 1.0 kN, Z = 0.5 oder 1.0 kN) gelten im
+      Gebrauch; nachgewiesen werden die Anker nicht. Vorschlag: so lassen,
+      einen Nachweis erst mit Bemessungswerten eines Herstellers.
+      Vorläufig: so.
+- [ ] **Mauerwerk: zwei Sturzbretter ab 200 mm.** Statt eines Bretts von
+      200 oder 250 mm nimmt das Werkzeug zwei schmale (Handbuch, S. 21),
+      bei gleicher Deckung zwei gleiche: 240 mm → 125 + 100, 250 mm →
+      125 + 125. Deckt das beste Paar mehr als 25 mm der Wand nicht, sagt
+      es ein grauer Hinweis. Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Zur Kenntnis – Mauerwerk:** Die Typen und Gewichte von Murfor
+      stammen aus dem Mauerwerkshandbuch (S. 34), nicht von Bekaert
+      selbst: dessen Seite nennt sie nicht ohne Produktblatt als PDF.
 
 ## Wünsche vom 2026-11-20
 

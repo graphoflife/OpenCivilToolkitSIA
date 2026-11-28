@@ -1,5 +1,5 @@
 ---
-erzeugt: a9cbd6f7d25e
+erzeugt: ce8a76021cd4
 art: modul
 tags: [modul]
 ---
@@ -70,13 +70,23 @@ def _nachweise(p: Protokoll, zusammenfassung: Zusammenfassung, aufbau: Optional[
 ```
 
 Je Platte dasselbe wie auf dem Bildschirm: Angaben, Bewehrung,
-Nachweistabelle, darunter Hinweise und stille Maengel, zuletzt die
-Kennzahlen und der Schubfluss – die auch ohne Lastfall der Nachweise.
+Nachweistabelle, darunter Hinweise und stille Maengel, zuletzt, was auch
+ohne Lastfall dasteht ([[opencivil.bericht.gliederung#_darunter|_darunter]]).
 
 Eines kommt dazu. Auf dem Bildschirm ist ein nicht erfuellter Nachweis
 rot hinterlegt und traegt seine Begruendung im Tooltip – auf Papier
 gibt es beides nicht. Darum steht jeder unter der Tabelle mit seiner
 Begruendung, sofern ihn nicht schon ein gebuendelter Hinweis erklaert.
+
+### _darunter
+
+```python
+def _darunter(aufbau: 'Aufbau', kennung: str, loesung: Loesung) -> List[Block]
+```
+
+Was unter den Nachweisen eines Bauteils steht, auch ohne Lastfall: die
+Kennzahlen, der Schubfluss mit seinen Saetzen und die Produkte mit ihren
+– als Warnung, was eine Regel des Herstellers verletzt.
 
 ### _ohne_aussage
 

@@ -19,7 +19,7 @@
  * anderes als im Bericht.
  */
 
-import { bildDer, karte, panel, titelDer, unfertigHinweis } from './bausteine.js';
+import { bildDer, karte, meldungshinweise, panel, titelDer, unfertigHinweis } from './bausteine.js';
 import { el, ersetzen, leerzustand, svgEl } from './dom.js';
 import { setzen } from './mathe.js';
 import { formelnLeiste, werkzeugleiste } from './kopierleiste.js';
@@ -87,9 +87,14 @@ function spaltenausrichtung(ausrichtung, i) {
 }
 
 function tabellenBlock(block) {
-  const zelle = (inhalt, art, i) => zelleSetzen(inhalt, el(art, {
-    style: { textAlign: spaltenausrichtung(block.ausrichtung, i) },
-  }));
+  // Eine Spalte rechts trägt Werte: «1.60 m» oder «37 kg» bricht nicht um.
+  // Umbrechen darf, was der Kern dafür vorsieht, Text links (Plan vom 2026-11-27).
+  const zelle = (inhalt, art, i) => {
+    const ausrichtung = spaltenausrichtung(block.ausrichtung, i);
+    return zelleSetzen(inhalt, el(art, {
+      style: { textAlign: ausrichtung, whiteSpace: ausrichtung === 'right' ? 'nowrap' : '' },
+    }));
+  };
   return el('div.tabelle-block', {}, [
     block.titel
       ? el('div.gleichung-kopf', {}, [
@@ -413,6 +418,7 @@ function nachweiskarten(kennung, tabelle, loesung, verfolgen) {
   // fürs Auge, einmal für den Kopierknopf.
   const kennzahlen = loesung.kennzahlen?.[kennung];
   const schubfluss = loesung.schubfluesse?.[kennung];
+  const produkte = loesung.produkte?.[kennung];
   return [
     // Was das Bauteil ist und wie es bewehrt ist, steht über der Tabelle --
     // als gewöhnliche Gleichung und gewöhnliche Tabelle, mit denselben
@@ -451,6 +457,14 @@ function nachweiskarten(kennung, tabelle, loesung, verfolgen) {
       ? karte('Schubfluss', [
         schubfluss.zeilen ? augenblock(schubfluss, verfolgen, 'Herleitung dieses Werts zeigen') : null,
         ...schubfluss.hinweise.map((text) => el('p.hinweis', { text })),
+      ].filter(Boolean))
+      : null,
+    // Die Stückliste, darunter, was zu ihr zu sagen ist: rot, was eine
+    // Regel des Herstellers verletzt, zuletzt die Quellen (Plan vom 2026-11-27).
+    produkte
+      ? karte('Produkte', [
+        produkte.tabelle ? tabellenBlock({ ...produkte.tabelle, titel: '' }) : null,
+        ...meldungshinweise(produkte.meldungen),
       ].filter(Boolean))
       : null,
   ];

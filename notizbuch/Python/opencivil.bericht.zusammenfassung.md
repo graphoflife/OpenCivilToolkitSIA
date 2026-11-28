@@ -1,5 +1,5 @@
 ---
-erzeugt: 8997f05c9e12
+erzeugt: cc6f19c23627
 art: modul
 tags: [modul]
 ---
@@ -227,6 +227,18 @@ Schnitt nichts abtrennt oder ein Fall keinen Schubfluss hat
 ([[opencivil.nachweis.qa_schubfluss#SchubflussQA|SchubflussQA]]). Ohne Schnitt
 und Fall nichts, ebenso, was dieser Lauf nicht gerechnet hat.
 
+### produkte
+
+```python
+def produkte(aufbau: 'Aufbau', kennung: str, loesung: Loesung) -> Produkte
+```
+
+Die Produkte eines Bauteils, wie Zusammenfassung und Bericht sie zeigen
+(Plan vom 2026-11-27): eine Stueckliste mit Massen, Menge und Quelle und
+darunter, was zu ihr zu sagen ist – rot, was eine Regel des Herstellers
+verletzt. Was je Art, sagt [[opencivil.bericht.zusammenfassung#Konstanten|PRODUKTE]]; die meisten Arten haben
+keine. Was dieser Lauf nicht gerechnet hat, fehlt.
+
 ### plattenangaben
 
 ```python
@@ -273,6 +285,7 @@ hoch, beide, getrennt durch `/`.
 - `STAPEL_SPALTEN = (2, 3)` – Widerstand und Einwirkung: die Oberflaeche setzt sie uebereinander in eine Zelle, der Bericht behaelt beide Spalten.
 - `AUSRICHTUNG = 'LLrrr'` – Nachweis und Bezeichnung duerfen umbrechen: mit zwei Formeln daneben liefe die Tabelle im Bericht sonst ueber den Rand.
 - `ANGABEN = {'platte': lambda teil, loesung: (plattenangaben(teil.objekt), bewehr…` – Je Bauteilart, nach ihrem Namen, was ueber ihrer Tabelle steht. Ein Balkensystem hat keine Nachweise und keine Tabelle – auch das steht hier (`None`). Dass jede Art hier steht, prueft tests/test_bauteilarten.py; beim Laden ginge es nicht, der Bericht laedt vor den Bauteilarten.
+- `PRODUKTE = {'mauerwerk': _mauerwerkprodukte}` – Je Bauteilart, nach ihrem Namen, woher ihre Produkte kommen. Die Leisten des Durchstanzens stehen in dessen Herleitung, als Vorschlag.
 
 ## Braucht
 
@@ -291,6 +304,7 @@ hoch, beide, getrennt durch `/`.
 - [[opencivil.pfahl.uebersicht]]
 - [[opencivil.projekt]]
 - [[opencivil.querschnitt.platte]]
+- [[opencivil.stabwerk.system]]
 
 ## Gebraucht von
 

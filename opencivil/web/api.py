@@ -24,7 +24,7 @@ from opencivil.bericht.formelsammlung import formelname, in_sammlung
 from opencivil.bericht.markdown import block_markdown
 from opencivil.bericht.zusammenfassung import (
     GRAD_SPALTE, STAPEL_SPALTEN, angaben, hinweise, kennzahlen, kennzahlentabelle,
-    nachweistabelle, schubfluss, stiller_hinweis, zusammenfassen,
+    nachweistabelle, produkte, schubfluss, stiller_hinweis, zusammenfassen,
 )
 from opencivil.core.kurzform import kurzform
 from opencivil.core.protokoll import (
@@ -733,6 +733,7 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
         ergebnis["zeichendaten"] = endlich(zeichendaten(aufbau, loesung))
         ergebnis["kennzahlen"] = kennzahltabellen(aufbau, loesung)
         ergebnis["schubfluesse"] = schubflusstabellen(aufbau, loesung)
+        ergebnis["produkte"] = produkttabellen(aufbau, loesung)
         # Je Hinweis der Namensraum seines Eintrags: die Oberflaeche grenzt
         # ihn ein wie alles andere (kern.Warnung).
         ergebnis["warnungen"] = [w._asdict() for w in aufbau.warnungen]
@@ -794,6 +795,21 @@ def schubflusstabellen(aufbau: Aufbau, loesung: Loesung) -> dict:
                 {"zellen": [zelle_dict(c) for c in zellen], "ziel": z.v.id,
                  "bezeichnung": f"{z.schnitt}, {z.fall}", "erklaerung": ""}
                 for z, zellen in zip(teil.schubfluss.zeilen, tabelle.zeilen)]
+    return ergebnis
+
+
+def produkttabellen(aufbau: Aufbau, loesung: Loesung) -> dict:
+    """
+    Je Bauteil mit Produkten ihre Stueckliste -- dieselbe wie im Bericht
+    (:func:`~opencivil.bericht.zusammenfassung.produkte`) -- und die
+    Meldungen darunter. Geht keine Zeile auf, gibt es nur die Meldungen.
+    """
+    ergebnis: Dict[str, Any] = {}
+    for kennung in aufbau.teile:
+        tabelle, meldungen = produkte(aufbau, kennung, loesung)
+        if tabelle is not None or meldungen:
+            ergebnis[kennung] = {"tabelle": _tabelle_dict(tabelle) if tabelle is not None else None,
+                                 "meldungen": [m.als_dict() for m in meldungen]}
     return ergebnis
 
 

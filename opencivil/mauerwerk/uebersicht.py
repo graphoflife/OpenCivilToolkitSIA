@@ -5,19 +5,25 @@ VERANTWORTUNG:
 Die Angaben zur Wand -- ihr Mauerwerk, wie es gemauert ist, ihre Dicke
 (:func:`angaben`) -- und die Tabelle ihrer Bemessungswerte: je Wert der
 des Mauerwerks und der, mit dem die Wand rechnet, im Verband mit seinem
-Faktor (:func:`wertetabelle`). Beides aus dem Befund der Wand
-(:class:`~opencivil.mauerwerk.werk.Wandbefund`). Bis 2026-11-28 stellte die
-Oberfläche diese Tabelle selbst zusammen; seit die Wand Nachweise führt,
-steht sie wie bei jedem Bauteil über deren Tabelle, auch im Bericht.
+Faktor (:func:`wertetabelle`). Unter den Nachweisen ihre Produkte, eine
+Stückliste mit den Sätzen darunter (:func:`produkttabelle`). Alles aus dem
+Befund der Wand (:class:`~opencivil.mauerwerk.werk.Wandbefund`). Bis
+2026-11-28 stellte die Oberfläche die Tabelle der Bemessungswerte selbst
+zusammen; seit die Wand Nachweise führt, steht sie wie bei jedem Bauteil
+über deren Tabelle, auch im Bericht.
 """
 
 from __future__ import annotations
 
+from typing import List, Optional, Tuple
+
 from opencivil.core.einheiten import EINHEITSLOS
 from opencivil.core.latex import Mathe, als_text
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
+from opencivil.mauerwerk import produkte
 from opencivil.mauerwerk.kennwerte import quelle
 from opencivil.mauerwerk.werk import Mauerwerkswand, Wandbefund
+from opencivil.stabwerk.system import Meldung
 
 #: Welche Bemessungswerte die Tabelle zeigt, je mit seinen Stellen.
 WERTE = (("f_xd", 2), ("f_yd", 2), ("E_xd", 0), ("G_d", 0), ("mu_d", 2))
@@ -50,3 +56,30 @@ def wertetabelle(wand: Mauerwerkswand, befund: Wandbefund) -> TabellenBlock:
                        "–" if d.einheit == EINHEITSLOS else d.einheit.beschriftung])
     return TabellenBlock(kopf=["Grösse", "Zeichen", befund.mauerwerk, "Wand", "Einheit"],
                          zeilen=zeilen, titel="Bemessungswerte", ausrichtung="llrrl")
+
+
+def produkttabelle(befund: Wandbefund) -> Tuple[Optional[TabellenBlock], List[Meldung]]:
+    """
+    Die Produkte der Wand als Tabelle -- Produkt, wo, Masse, Menge, Gewicht
+    und Quelle (:func:`~opencivil.mauerwerk.produkte.stueckliste`) -- und
+    darunter, was zu ihnen zu sagen ist, zuletzt die Quellen ausgeschrieben.
+    Solange die Wand nicht gezeichnet ist, nichts.
+    """
+    liste = (produkte.stueckliste(befund.wand, befund.t) if befund.gezeichnet
+             else produkte.Stueckliste())
+    if not liste.zeilen:
+        return None, liste.meldungen
+    quellen = Meldung("Quellen: " + "; ".join(liste.quellen) + ".", fehler=False)
+    return TabellenBlock(
+        kopf=["Produkt", "Wo", "Masse", "Menge", "Gewicht", "Quelle"],
+        zeilen=[[z.produkt, z.ort, z.masse, z.menge, _kilogramm(z.gewicht), z.quelle]
+                for z in liste.zeilen],
+        # Produkt, Ort und Quelle brechen um: sonst liefe die Tabelle im Bericht über den Rand.
+        titel="Produkte", ausrichtung="LLrrrL"), liste.meldungen + [quellen]
+
+
+def _kilogramm(gewicht: Optional[float]) -> str:
+    """Das Gewicht einer Zeile: ab 10 kg ganz, darunter auf ein Zehntel -- «–» ohne Angabe."""
+    if gewicht is None:
+        return "–"
+    return f"{gewicht:.0f} kg" if gewicht >= 10.0 else f"{gewicht:.1f} kg"

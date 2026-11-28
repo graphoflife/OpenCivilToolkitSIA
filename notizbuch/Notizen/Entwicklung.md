@@ -7,6 +7,44 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-11-28 · Mauerwerk: Produkte (Schritt 14g)
+
+Unter den Nachweisen einer Wand steht die Karte «Produkte»: eine
+Stückliste mit Produkt, Ort, Massen, Menge, Gewicht und Quelle, darunter,
+was zu ihr zu sagen ist. Dieselbe Tabelle steht im Bericht.
+
+- **Drei Produkte.** Stahlton-Sturzbretter über jedem vorfabrizierten
+  Sturz, Lagerfugenbewehrung unter den Brüstungen – Murfor, verzinkt, bei
+  hoher Anforderung im Gebrauch Murinox aus Edelstahl – und
+  Anschlussanker an jedem gehaltenen Rand.
+- **Quellen als Webseiten gelesen.** AGZ für Breiten, Gewichte und Längen
+  der Bretter, das Mauerwerkshandbuch der Ziegelindustrie Schweiz (2020)
+  für die Regeln der Bretter, die Typen von Murfor und die Anker, Ancotech
+  für die Dicken von Murinox. Produktblätter als PDF wurden nach dem
+  Vorfall vom 2026-11-27 nicht abgerufen.
+- **Kein Widerstand, wo keiner veröffentlicht ist.** Für die Anker nennt
+  das Handbuch nur zulässige Lasten im Gebrauch; sie stehen grau darunter,
+  nachgewiesen werden die Anker nicht.
+- **Rot nur, was eine Regel verletzt:** ein Sturzbrett mit weniger als
+  150 mm Auflager. Grau, was nicht aufgeht – keine Länge, nur auf
+  Bestellung, eine Wand zu dünn oder zu dick für die Produkte.
+- **Ein Register wie bei den Angaben.** `PRODUKTE` in
+  `bericht/zusammenfassung.py` sagt je Bauteilart, woher ihre Liste kommt;
+  nur die Wand hat eine. Die Leisten des Durchstanzens bleiben in dessen
+  Herleitung.
+- **Was unter den Nachweisen steht, an einer Stelle.** Der Bericht sammelt
+  Kennzahlen, Schubfluss und Produkte je Bauteil in `_darunter` als
+  Blöcke. Vorher hielt er Kennzahlen und Schubfluss in zwei Wörterbüchern
+  und fragte jedes einzeln, ob überhaupt etwas dasteht.
+- **Werte rechts brechen nicht um.** In den Tabellen der Zusammenfassung
+  stand «L = 1.60 m» in der schmalen Spalte auf drei Zeilen. Eine Spalte,
+  die der Kern rechts ausrichtet, trägt Werte und bleibt nun auf einer
+  Zeile; ist die Tabelle zu breit, rollt sie, wie die Nachweise.
+- Im Prüfprojekt hat die erste Wand ein Sturzbrett 175/65 von 1.60 m
+  (37 kg), Murfor 5/100 über 3.70 m unter beiden Fenstern (2 Stäbe) und
+  drei Anker rechts; die Wand zwischen Querwänden je drei Anker links und
+  rechts.
+
 ## 2026-11-28 · Beton wieder grau, Kräfte am Fachwerkmodell
 
 Zwei Wünsche des Benutzers neben dem Plan.

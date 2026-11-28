@@ -1,5 +1,5 @@
 ---
-erzeugt: 98eaaba61997
+erzeugt: 1a063bcebab8
 art: modul
 tags: [modul]
 ---
@@ -788,6 +788,7 @@ Gezählt werden nur Öffnungen, die Rechtecke sind.
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.lasten]]
 - [[opencivil.mauerwerk.nachweise]]
+- [[opencivil.mauerwerk.produkte]]
 - [[opencivil.mauerwerk.pruefen]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mauerwerk.scheibe]]
