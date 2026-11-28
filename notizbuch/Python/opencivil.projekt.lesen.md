@@ -1,5 +1,5 @@
 ---
-erzeugt: 76144179408c
+erzeugt: 196935a41f64
 art: modul
 tags: [modul]
 ---
@@ -548,6 +548,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.balkensystem]]
+- [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
@@ -561,6 +562,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.blechdecken]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]

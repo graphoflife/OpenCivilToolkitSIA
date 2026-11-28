@@ -1,6 +1,6 @@
 # Voll
 
-1080 Berechnungen ausgeführt, 1778 Werte bestimmt.
+1081 Berechnungen ausgeführt, 1778 Werte bestimmt.
 
 ## Herleitung
 
@@ -38596,6 +38596,19 @@ $$
 
 Nachgerechnet: an jedem Knoten heben sich Stabkräfte, Lasten und Lagerkräfte auf.
 
+### Böschung: Hang
+
+> **Annahme:** Eine Böschung im Schnitt, eben gerechnet: je Meter quer zum Schnitt. Jede Schicht ist durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie darunter, die unterste ohne Ende; die oberste Linie ist das Gelände.
+
+**Schichten**
+
+| Schicht | Verhalten | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kPa}]$ | $s_{u,k}\ [\mathrm{kPa}]$ | $y\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S1 | drainiert | $19.0$ | $20.0$ | $32.0$ | $5.0$ | – | $5.00 \ldots 10.00$ |
+| S2 | undrainiert | $19.0$ | $19.5$ | – | – | $40.0$ | $2.00 \ldots 4.00$ |
+
+Grundwasserspiegel W1, zwischen y = 5.00 und 6.00 m.
+
 ## Verwendete Formeln
 
 ### Querschnitt
@@ -44140,6 +44153,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 > **Warnung:** Setzung 'Ohne Schicht': noch keine Schicht – unter «Schichten» eine anlegen → kein Nachweis.
 
 > **Warnung:** Pfahl 'Mikropfahl, Versuch': die Schichten reichen nicht bis unter den Fuss → keine Steifigkeit.
+
+> **Warnung:** Böschung 'Hang': die Gleitkreise rechnet das Werkzeug noch nicht → kein Nachweis.
 
 > **Warnung:** Erdbeben 'Kern ohne Querschnitt': noch keine Querschnittsanalyse gewählt («Dach») → kein Nachweis.
 

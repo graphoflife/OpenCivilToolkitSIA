@@ -1,5 +1,5 @@
 ---
-erzeugt: 5acacd6caee1
+erzeugt: 960a68b7fbdb
 art: modul
 tags: [modul]
 ---
@@ -463,6 +463,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.spannungsanalyse.analysen]]
 - [[opencivil.web.api]]
+- [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.dienst]]

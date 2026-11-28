@@ -232,6 +232,8 @@ export const api = {
   }),
   /** Was das Zeichenfenster einer Wand unter die Teile legt: Meldungen, Pfeiler, Stürze. */
   mauerwerkZeichnung: (projekt, kennung) => ruf('mauerwerk_zeichnung', { projekt, kennung }),
+  /** Was das Zeichenfenster einer Böschung unter ihre Linien legt: Meldungen und die Flächen der Schichten. */
+  boeschungZeichnung: (projekt, kennung) => ruf('boeschung_zeichnung', { projekt, kennung }),
 };
 
 export { KernFehler };

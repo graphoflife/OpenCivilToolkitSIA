@@ -334,6 +334,7 @@ ANGABEN: Dict[str, Optional[Callable[[Any, Loesung], Angaben]]] = {
     "grundbruch": _grundbruchangaben,
     "setzung": _setzungsangaben,
     "pfahl": _pfahlangaben,
+    "boeschung": None,
     "erdbeben": _erdbebenangaben,
 }
 

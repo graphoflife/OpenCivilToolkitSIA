@@ -3,8 +3,8 @@
  *
  * Allgemein gebaut: was gezeichnet wird, sagt eine App über ihren «Adapter»
  * (für den Querschnitt `qa_zeichnung.js`, für das Balkensystem
- * `bs_zeichnung.js`). Das Fenster kennt nur Knoten und Elemente in drei
- * Formen -- Punkt, Linie, Fläche -- und die Mechanik, mit der man sie
+ * `bs_zeichnung.js`). Das Fenster kennt nur Knoten und Elemente in vier
+ * Formen -- Punkt, Linie, Linienzug, Fläche -- und die Mechanik, mit der man sie
  * zeichnet, wählt und ändert. Hier steht, was sie zusammenhält; die Teile
  * stehen daneben: das Modell ohne Bild in cad_modell.js, die Ansicht in
  * cad_ansicht.js, Fangen und Punkteingabe in cad_eingabe.js, Treffen, Wählen
@@ -14,7 +14,7 @@
  *
  * WAS DER ADAPTER EINSTELLT (mit Vorgabe, siehe `EINSTELLUNG`):
  * die Werkzeuge -- je eines mit Namen, Zeichen, Taste und der Form, die es
- * zeichnet (Punkt, Linie, Polygon) --, die Einheit und die Stufen des Rasters, wie viele
+ * zeichnet (Punkt, Linie, Linienzug, Polygon) --, die Einheit und die Stufen des Rasters, wie viele
  * Nachkommastellen eine Lage zeigt, die Grenzen des Massstabs -- und ob die
  * Zeichnung «verbunden» ist. Im Querschnitt gehört eine Ecke ihrem Element:
  * wer eine Bewehrungslinie verschiebt, nimmt die Polygonecke darunter nicht
@@ -79,7 +79,7 @@ import {
   zeigerFang,
 } from './cad_eingabe.js';
 import {
-  anhangBefehl, knotenBefehl, knotenEinfuegenBefehl, kopierenBefehl, linienBefehl,
+  anhangBefehl, knotenBefehl, knotenEinfuegenBefehl, kopierenBefehl, linienBefehl, linienzugBefehl,
   polygonBefehl, verschiebenBefehl,
 } from './cad_befehle.js';
 import {
@@ -99,8 +99,8 @@ import { sinnbild } from './sinnbilder.js';
  * Bildpunkten je Einheit.
  *
  * Ein Werkzeug ist `{name, text, zeichen, taste, form, titel?, bereit?}`:
- * `zeichen` ein Sinnbild, `form` was es zeichnet -- 'knoten', 'linie' oder
- * 'polygon', oder `(a) => form`, wo die Seitenleiste es umstellt (die Bewehrung
+ * `zeichen` ein Sinnbild, `form` was es zeichnet -- 'knoten', 'linie', 'zug'
+ * oder 'polygon', oder `(a) => form`, wo die Seitenleiste es umstellt (die Bewehrung
  * als Linie oder als Punkt). Statt der Form kann es seinen Befehl selbst
  * bauen, `befehl(a)` -- die Vorlagen des Querschnitts, die an einem Punkt
  * eingesetzt werden. Gibt `bereit(a)` falsch, startet es nicht und sagt
@@ -121,7 +121,8 @@ const HOEHE = 'opencivil.cad.hoehe';
 
 /** Die Befehle hinter den Formen eines Werkzeugs. */
 const BEFEHLE = {
-  knoten: knotenBefehl, linie: linienBefehl, polygon: polygonBefehl, anhang: anhangBefehl,
+  knoten: knotenBefehl, linie: linienBefehl, zug: linienzugBefehl, polygon: polygonBefehl,
+  anhang: anhangBefehl,
 };
 
 /** Schlüssel -> Fenster. Keine Projektdaten: nichts davon wird abgelegt. */
@@ -303,7 +304,8 @@ function aktionen(a) {
   const nurLinien = gewaehlt.length > 0 && gewaehlt.length === a.auswahl.size
     && gewaehlt.every(({ art }) => art.form === 'linie');
   const einzeln = gewaehlt.length === 1 && a.auswahl.size === 1 ? gewaehlt[0] : null;
-  const teilbar = (x) => x.art.form === 'flaeche' || (x.art.form === 'linie' && x.art.teilbar !== false);
+  const teilbar = (x) => x.art.form === 'flaeche' || x.art.form === 'zug'
+    || (x.art.form === 'linie' && x.art.teilbar !== false);
   return [
     { zeichen: '⇢', text: 'Verschieben', taste: 'V',
       tun: () => { if (ohneAnhaenge(a)) starten(a, verschiebenBefehl()); } },

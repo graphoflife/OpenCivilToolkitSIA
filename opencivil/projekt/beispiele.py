@@ -22,6 +22,7 @@ from opencivil.decke.feld import GROESSEN as STREIFENGROESSEN
 from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.material.holz import Feuchteklasse
+from opencivil.projekt import beispiele_boeschung as boeschung
 from opencivil.projekt import beispiele_mauerwerk as mauerwerk
 from opencivil.projekt import beispiele_verbund as verbund
 from opencivil.projekt.balkensystem import DIAGRAMMGROESSEN
@@ -307,7 +308,7 @@ def jeder_nachweis() -> Projekt:
     # Zwei Balkensysteme: eines, das alles einmal braucht, und eines, das
     # sich nicht rechnen lässt -- dazu ein Rahmen im Raum. Dazu jede Lage
     # beim Durchstanzen, eine Wandscheibe als Fachwerkmodell, eine Wand aus
-    # Mauerwerk und jede Spielart von Grundbruch, Setzung und Pfahl.
+    # Mauerwerk, jede Spielart von Grundbruch, Setzung und Pfahl und ein Hang.
     _alles_einmal(p, decke, p.querschnittsanalysen[0])
     _beweglich(p)
     _raumrahmen(p, decke, p.querschnittsanalysen[0])
@@ -318,6 +319,7 @@ def jeder_nachweis() -> Projekt:
     _grundbrueche(p)
     _setzungen(p)
     _pfaehle(p)
+    boeschung.boeschungen(p)
     _gebaeude(p)
     # Zwei Verbundstützen und zwei Blechverbunddecken zuletzt: so behalten
     # die Analysen davor ihre Kennung.

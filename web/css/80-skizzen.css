@@ -351,6 +351,22 @@
 .mw-lasten .bs-last.ist-fehler:not(text) { stroke: var(--schlecht); }
 .mw-lasten .bs-spitze.ist-fehler, .mw-lasten .bs-lasttext.ist-fehler { fill: var(--schlecht); }
 
+/* ------------------------------------------------------------ Böschung -- */
+
+/* Je Schicht ihre Fläche in einer eigenen hellen Farbe, der Rand in derselben
+   Farbe, damit zwischen zwei Streifen keine Fuge bleibt; blass, solange sie
+   zu einer früheren Zeichnung gehören. Darüber die Linien der Oberkanten. */
+.bo-schicht { stroke-width: .8; stroke-linejoin: round; }
+.bo-schicht.ist-farbe-0 { fill: #f3ead2; stroke: #f3ead2; }
+.bo-schicht.ist-farbe-1 { fill: #e6dccb; stroke: #e6dccb; }
+.bo-schicht.ist-farbe-2 { fill: #dfe5d3; stroke: #dfe5d3; }
+.bo-schicht.ist-farbe-3 { fill: #eadbd0; stroke: #eadbd0; }
+.bo-schicht.ist-farbe-4 { fill: #dde3e9; stroke: #dde3e9; }
+.bo-schicht.ist-farbe-5 { fill: #e8e0ec; stroke: #e8e0ec; }
+.bo-flaechen.ist-alt { opacity: .45; }
+.bo-linie { fill: none; stroke: var(--schrift); stroke-width: 1.6; stroke-linejoin: round; }
+.bo-linie.ist-fehler, .bo-wasser.ist-fehler { stroke: var(--schlecht); }
+
 /* ----------------------------------------------------------- Grundbruch -- */
 
 /* Die Bemessungswerte des Bodens unter seinen Feldern, wie der Kern sie rechnet. */

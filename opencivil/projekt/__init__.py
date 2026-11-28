@@ -35,6 +35,8 @@ Aufgabe ein Modul::
                    aus Wieder- und Erstbelastung, Schichten mit M_E-Werten
     pfahl.py       ein Einzelpfahl: Art, Masse, Querschnitt, Schichten,
                    Grundwasser, Grundlage des äusseren Widerstands, Kombinationen
+    boeschung.py   eine Böschung im Schnitt: Schichten als Linien ihrer
+                   Oberkante mit ihrem Boden, Grundwasserspiegel
     erdbeben.py    ein Gebaeude im Erdbeben: Standort, Verhaltensbeiwerte,
                    Geschosse, jedes mit seinem Kern aus einer
                    Querschnittsanalyse
@@ -108,6 +110,9 @@ from opencivil.projekt.fachwerkmodell import (
 from opencivil.projekt.mauerwerk import (
     MauerwerkEintrag, OeffnungEintrag, WandEintrag, WandknotenEintrag,
 )
+from opencivil.projekt.boeschung import (
+    BoeschungEintrag, BoeschungsknotenEintrag, BoeschungsschichtEintrag, GrundwasserEintrag,
+)
 from opencivil.projekt.aufbau import BAUTEILE, Aufbau, Bauteil, Bauteilart, aufbauen
 from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.mappe import Mappe
@@ -140,5 +145,6 @@ __all__ = [
     "FachwerkmodellEintrag", "LochEintrag", "ScheibeEintrag", "ScheibenknotenEintrag",
     "ScheibenlagerEintrag", "ScheibenlastEintrag",
     "MauerwerkEintrag", "OeffnungEintrag", "WandEintrag", "WandknotenEintrag",
+    "BoeschungEintrag", "BoeschungsknotenEintrag", "BoeschungsschichtEintrag", "GrundwasserEintrag",
     "aufbauen",
 ]

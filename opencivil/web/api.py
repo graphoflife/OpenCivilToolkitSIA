@@ -93,8 +93,8 @@ from opencivil.pfahl.pfahl import (
 )
 from opencivil.projekt.pfahl import PfahlEintrag, PfahlschichtEintrag
 from opencivil.web import (
-    balkendaten, deckendaten, diagrammdaten, durchstanzdaten, fachwerkdaten, mauerwerkdaten,
-    systemkatalog, werkstoffkurven,
+    balkendaten, boeschungsdaten, deckendaten, diagrammdaten, durchstanzdaten, fachwerkdaten,
+    mauerwerkdaten, systemkatalog, werkstoffkurven,
 )
 from opencivil.web.anzeige import zelle_dict
 from opencivil.web.umschlag import endlich
@@ -327,6 +327,8 @@ def katalog() -> dict:
         "fachwerkmodell": fachwerkdaten.katalog(),
         # Was nur eine Wand aus Mauerwerk braucht (:func:`mauerwerkdaten.katalog`).
         "mauerwerk": mauerwerkdaten.katalog(),
+        # Was nur eine Böschung braucht (:func:`boeschungsdaten.katalog`).
+        "boeschung": boeschungsdaten.katalog(),
         # Wie ein Fundament der Setzung folgt -- und wo darum gerechnet wird.
         "setzung": {
             "steifigkeiten": [{"wert": s.value, "beschriftung": s.beschriftung}

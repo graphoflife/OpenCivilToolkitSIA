@@ -15,7 +15,8 @@ ohne Bewehrung.
 
 DIE BAUTEILARTEN:
 Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Decke, Durchstanzen,
-Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl und Erdbeben haben je einen Steckbrief
+Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erdbeben haben je einen
+Steckbrief
 (:class:`Bauteilart`) in :data:`BAUTEILE` -- Liste in der Datei, Klasse der
 Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion. Wer alle
 Bauteile durchgeht, geht diese Liste durch. Gebaut wird je Eintrag ein
@@ -43,6 +44,7 @@ durchgeht. Je Art ein Modul mit ihrer Baufunktion ``bauen``
 :mod:`~opencivil.projekt.aufbau.grundbruch`,
 :mod:`~opencivil.projekt.aufbau.setzung`,
 :mod:`~opencivil.projekt.aufbau.pfahl`,
+:mod:`~opencivil.projekt.aufbau.boeschung`,
 :mod:`~opencivil.projekt.aufbau.erdbeben`); was mehr als eine braucht, im
 Kern (:mod:`~opencivil.projekt.aufbau.kern`): der Aufbau, das Bauteil, die
 Baustoffe, die Stahlspannungen und der Knickfall. Bis 2026-10-17 stand alles
@@ -57,6 +59,7 @@ from typing import TYPE_CHECKING, Any, Callable, Dict, Optional, Tuple
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
+from opencivil.projekt.boeschung import BoeschungEintrag
 from opencivil.projekt.decke import DeckeEintrag
 from opencivil.projekt.durchstanzen import DurchstanzEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
@@ -69,8 +72,8 @@ from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.projekt.setzung import SetzungEintrag
 
 from opencivil.projekt.aufbau import (
-    balkensystem, balkensystem3d, decke, durchstanzen, erdbeben, fachwerkmodell, grundbruch,
-    mauerwerk, pfahl, platte, querschnittsanalyse, setzung,
+    balkensystem, balkensystem3d, boeschung, decke, durchstanzen, erdbeben, fachwerkmodell,
+    grundbruch, mauerwerk, pfahl, platte, querschnittsanalyse, setzung,
 )
 from opencivil.projekt.aufbau.kern import (
     Aufbau, Bauteil, baustoff_bauen, ueberschreibungen_setzen,
@@ -285,6 +288,9 @@ MAUERWERK = Bauteilart("mauerwerk", "mauerwerke", MauerwerkEintrag, "m", "mauerw
                        "Mauerwerk", mauerwerk.bauen)
 #: Die Kennungen t1, t2 ...: «p» tragen schon die Skripte.
 PFAHL = Bauteilart("pfahl", "pfaehle", PfahlEintrag, "t", "pfahl", "Pfähle", pfahl.bauen)
+#: Die Kennungen n1, n2 ...: «b» tragen schon die Betone -- n wie Neigung.
+BOESCHUNG = Bauteilart("boeschung", "boeschungen", BoeschungEintrag, "n", "boeschung",
+                       "Böschungen", boeschung.bauen)
 #: Die Kennungen h1, h2 ...: «e» tragen schon die Decken -- h wie Haus.
 ERDBEBEN = Bauteilart("erdbeben", "erdbeben", ErdbebenEintrag, "h", "erdbeben", "Erdbeben",
                       erdbeben.bauen)
@@ -294,9 +300,9 @@ ERDBEBEN = Bauteilart("erdbeben", "erdbeben", ErdbebenEintrag, "h", "erdbeben", 
 #: ihnen, das Erdbeben ebenso; die Nachweise einer Analyse koennen Stellen
 #: eines Balkensystems lesen, darum baut sie sie im zweiten Gang
 #: (:attr:`Bauteilart.danach`). Decke, Durchstanzen, Fachwerkmodell,
-#: Mauerwerk, Grundbruch, Setzung und Pfahl lesen nichts von den anderen.
+#: Mauerwerk, Grundbruch, Setzung, Pfahl und Böschung lesen nichts von den anderen.
 #: Wer alle Bauteile durchgeht (Lesen, Kennungen, Aufbau, Zwischenspeicher,
 #: Erkennen einer Datei), geht diese Liste durch.
 BAUTEILE: Tuple[Bauteilart, ...] = (PLATTE, ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, DECKE,
                                      DURCHSTANZEN, FACHWERKMODELL, MAUERWERK, GRUNDBRUCH, SETZUNG,
-                                     PFAHL, ERDBEBEN)
+                                     PFAHL, BOESCHUNG, ERDBEBEN)

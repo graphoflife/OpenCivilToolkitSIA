@@ -1,5 +1,5 @@
 ---
-erzeugt: 1cd59f1bb986
+erzeugt: 6dd7ca70be3f
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,7 @@ Die vollstaendige, speicherbare Beschreibung eines Projekts.
 - `grundbrueche: List[GrundbruchEintrag] = field(default_factory=list)` – Flachfundamente mit Grundbruch und Gleiten.
 - `setzungen: List[SetzungEintrag] = field(default_factory=list)` – Flachfundamente auf geschichtetem Baugrund, mit ihrer Setzung.
 - `pfaehle: List[PfahlEintrag] = field(default_factory=list)` – Einzelpfähle: Bohr- und Mikropfähle mit äusserem und innerem Widerstand.
+- `boeschungen: List[BoeschungEintrag] = field(default_factory=list)` – Böschungen im Schnitt, aus Schichten und Grundwasser – für ihre Stabilität.
 - `erdbeben: List[ErdbebenEintrag] = field(default_factory=list)` – Gebäude im Erdbeben, nach dem Ersatzkraftverfahren – Geschosse, jedes mit seinem Kern.
 - `skripte: List[SkriptEintrag] = field(default_factory=list)` – Die Python-Skripte der App «Python» – gespeichert, nicht gerechnet.
 - `sandboxen: Dict[str, str] = field(default_factory=dict)` – Je Liste einer App ([[opencivil.projekt.projekt#Konstanten|APPLISTEN]]) die Kennung ihrer Sandbox, des Eintrags zum Ausprobieren – siehe [[opencivil.projekt.projekt#Projekt.sandbox_zuruecksetzen|sandbox_zuruecksetzen]]. Hier und nicht an den Eintraegen: so steht die Regel an einer Stelle, und eine Kopie der Sandbox ist von selbst ein gewoehnlicher Eintrag.
@@ -461,6 +462,15 @@ Oberflaeche die erste Fluessigkeit des Projekts. Alles Weitere –
 `art`, `D`, `grundlage` ... – geht als Stichwort an den Eintrag;
 Masse des Querschnitts in mm, Tiefen in m, Spannungen in kPa.
 
+#### Projekt.boeschung
+
+```python
+def boeschung(self, name: str) -> BoeschungEintrag
+```
+
+Eine leere Böschung. Gezeichnet wird danach mit dem Baukasten des
+Eintrags – `schicht`, `grundwasserspiegel` –, Koordinaten in m.
+
 #### Projekt.gebaeude
 
 ```python
@@ -721,6 +731,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.beispiele]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
@@ -747,6 +758,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.beispiele]]
+- [[opencivil.projekt.beispiele_boeschung]]
 - [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.mappe]]

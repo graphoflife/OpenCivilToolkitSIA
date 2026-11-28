@@ -16,24 +16,27 @@
   <link rel="stylesheet" href="./css/30-eingaben.css?v=5bc41d68e1d3">
   <link rel="stylesheet" href="./css/40-bericht.css?v=9260c2489f98">
   <link rel="stylesheet" href="./css/50-schmal.css?v=fd221b20ca93">
-  <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=954b98b0872e">
+  <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=e91042c03336">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=5c29ff90c1e1">
-  <link rel="stylesheet" href="./css/80-skizzen.css?v=6bbe3c721201">
+  <link rel="stylesheet" href="./css/80-skizzen.css?v=4a0773deebbf">
   <link rel="stylesheet" href="./css/90-python.css?v=bec24d055c16">
   <script type="importmap">
   {
     "imports": {
       "./js/ablage.js": "./js/ablage.js?v=84cbb1c2e67e",
       "./js/achsen.js": "./js/achsen.js?v=aced8f358043",
-      "./js/api.js": "./js/api.js?v=c4fe0659c47d",
+      "./js/api.js": "./js/api.js?v=7a8158cf5424",
       "./js/app.js": "./js/app.js?v=b0a9990a1352",
-      "./js/apps.js": "./js/apps.js?v=7e42099ba58d",
-      "./js/arten.js": "./js/arten.js?v=499254eb2cfe",
+      "./js/apps.js": "./js/apps.js?v=b2b5c10b3483",
+      "./js/arten.js": "./js/arten.js?v=5ccba1073a48",
       "./js/balkensystem.js": "./js/balkensystem.js?v=1022d26d8dad",
       "./js/baum.js": "./js/baum.js?v=97b983cbbf34",
-      "./js/bausteine.js": "./js/bausteine.js?v=518b048c4a08",
+      "./js/bausteine.js": "./js/bausteine.js?v=e3207db3a0b4",
       "./js/bericht.js": "./js/bericht.js?v=7324d8564411",
       "./js/bewehrungssuche.js": "./js/bewehrungssuche.js?v=2582eafd0f54",
+      "./js/bo_bild.js": "./js/bo_bild.js?v=e0e6cf777d54",
+      "./js/bo_zeichnung.js": "./js/bo_zeichnung.js?v=031c1a57314d",
+      "./js/boeschung.js": "./js/boeschung.js?v=122968845f9b",
       "./js/bs_diagramme.js": "./js/bs_diagramme.js?v=b94694de6703",
       "./js/bs_eigenschaften.js": "./js/bs_eigenschaften.js?v=c8b092e777db",
       "./js/bs_symbole.js": "./js/bs_symbole.js?v=2de8f1220c79",
@@ -42,11 +45,11 @@
       "./js/bs_zeichnung.js": "./js/bs_zeichnung.js?v=8c0e0236745a",
       "./js/cad_ansicht.js": "./js/cad_ansicht.js?v=ec2a2531b96a",
       "./js/cad_app.js": "./js/cad_app.js?v=9aa50308f062",
-      "./js/cad_auswahl.js": "./js/cad_auswahl.js?v=b16821f67104",
-      "./js/cad_befehle.js": "./js/cad_befehle.js?v=c2b5c19f318b",
-      "./js/cad_eingabe.js": "./js/cad_eingabe.js?v=2c581e18424c",
-      "./js/cad_fenster.js": "./js/cad_fenster.js?v=5402f4e59825",
-      "./js/cad_modell.js": "./js/cad_modell.js?v=50d977829c8e",
+      "./js/cad_auswahl.js": "./js/cad_auswahl.js?v=28b9525bb73f",
+      "./js/cad_befehle.js": "./js/cad_befehle.js?v=4985bd43687e",
+      "./js/cad_eingabe.js": "./js/cad_eingabe.js?v=4b5e03900763",
+      "./js/cad_fenster.js": "./js/cad_fenster.js?v=e5f5259d72f4",
+      "./js/cad_modell.js": "./js/cad_modell.js?v=9c8c57762724",
       "./js/cad_palette.js": "./js/cad_palette.js?v=9178870a84f2",
       "./js/cad_raum.js": "./js/cad_raum.js?v=112932116383",
       "./js/cad_verlauf.js": "./js/cad_verlauf.js?v=7603b772b8be",
@@ -124,15 +127,16 @@
       "./js/qa_zeichnung.js": "./js/qa_zeichnung.js?v=9372c6fc0067",
       "./js/querschnittsanalyse.js": "./js/querschnittsanalyse.js?v=8512610ee8d1",
       "./js/setzung.js": "./js/setzung.js?v=21db1c68db33",
-      "./js/sinnbilder.js": "./js/sinnbilder.js?v=383b62f45284",
+      "./js/sinnbilder.js": "./js/sinnbilder.js?v=975af796b02e",
+      "./js/sinnbilder_boeschung.js": "./js/sinnbilder_boeschung.js?v=7bbb598dc4a4",
       "./js/sinnbilder_mauerwerk.js": "./js/sinnbilder_mauerwerk.js?v=7ad7af700972",
       "./js/spannungsbild.js": "./js/spannungsbild.js?v=5bf6ce4eb080",
       "./js/sz_zeichnung.js": "./js/sz_zeichnung.js?v=8ce828560c47",
       "./js/variablen.js": "./js/variablen.js?v=7d43b6f38cd9",
       "./js/zeichnen.js": "./js/zeichnen.js?v=da6e8eec5dc8",
       "./js/zustand.js": "./js/zustand.js?v=3385a39c0f84",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=69b01c9ebc6b",
-      "./kern/quellen.json": "./kern/quellen.json?v=0f5b2a061e47"
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=38420f14680f",
+      "./kern/quellen.json": "./kern/quellen.json?v=47e7624aec16"
     }
   }
   </script>

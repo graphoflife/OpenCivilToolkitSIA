@@ -1,5 +1,5 @@
 ---
-erzeugt: 630010b0053b
+erzeugt: 6e5996dac612
 art: modul
 tags: [modul]
 ---
@@ -326,6 +326,7 @@ allein nach (29), stossartig Biegung allein nach (38), mit k_m \< 1.
 - [[opencivil.material.holz]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.beispiele_boeschung]]
 - [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.beispiele_verbund]]
 - [[opencivil.projekt.decke]]

@@ -1,0 +1,143 @@
+"""
+opencivil/projekt/boeschung.py -- eine Böschung, wie die Oberfläche sie beschreibt.
+
+VERANTWORTUNG:
+Der :class:`BoeschungEintrag`: eine Böschung im Schnitt, gezeichnet aus
+Knoten -- ihre Schichten, je die Linie ihrer Oberkante mit den Werten ihres
+Bodens, und ihr Grundwasserspiegel. Als speicherbare Datenklasse wie die
+Wand aus Mauerwerk (:mod:`opencivil.projekt.mauerwerk`), mit dem Baukasten,
+der ohne Oberfläche zeichnet. Gerechnet wird in :mod:`opencivil.boeschung`.
+
+ALLES HÄNGT AN KNOTEN:
+Jede Linie ist ein Zug von Knoten. Liegen zwei Punkte genau aufeinander,
+teilen sie einen Knoten (:mod:`opencivil.projekt.netz`): wer ihn
+verschiebt, verschiebt beide -- etwa den Fuss der Böschung in zwei
+Schichten zugleich.
+
+KOORDINATEN UND EINHEITEN:
+x nach rechts, y nach oben, in m. Raumlasten in kN/m³, Kohäsion und
+Scherfestigkeit in kPa, der Reibungswinkel in Grad.
+
+DER BODEN JE SCHICHT:
+γ über dem Grundwasser, γ_g unter ihm, gesättigt -- statt γ_r im Plan vom
+2026-11-27: so heisst die gesättigte Raumlast im Buch (Kap. 1.4), und unter
+dem Wasser zählt γ' = γ_g − γ_w. Feucht wiegt ein Boden nie mehr als
+gesättigt; das Feld γ weist eine grössere Zahl ab. Die Vorgaben wie beim
+Pfahl -- γ = 20 kN/m³, drainiert mit φ'_k = 30° und c'_k = 0, undrainiert
+mit s_u,k = 50 kPa --, γ_g = 21 kN/m³ eins darüber: nach Vorgabe, nicht
+nachgeschlagen.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any, List, Sequence, Union
+
+from opencivil.core.einheiten import GRAD, KN_PRO_M3, KPA, M
+from opencivil.geotechnik.verhalten import Verhalten
+from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
+from opencivil.projekt.lesen import bereich, lesen
+from opencivil.projekt.netz import Netz, neue_kennung
+
+#: Ein Ort im Baukasten: die Kennung eines Knotens oder ``(x, y)`` in m.
+Ort = Union[str, Sequence[float]]
+
+#: Womit die Kennungen der Teile einer Böschung beginnen.
+VORSILBEN = {"schichten": "S", "grundwasser": "W"}
+
+
+@dataclass
+class BoeschungsknotenEintrag(Beschreibung):
+    """Ein Punkt des Schnitts, in m."""
+
+    kennung: str = ""
+    x: float = bereich(0.0, heisst="x", einheit=M)
+    y: float = bereich(0.0, heisst="y", einheit=M)
+
+
+@dataclass
+class BoeschungsschichtEintrag(Beschreibung):
+    """Eine Schicht: die Linie ihrer Oberkante, von Rand zu Rand, und die Werte ihres Bodens."""
+
+    kennung: str = ""
+    knoten: List[str] = field(default_factory=list)
+    gamma: float = bereich(20.0, heisst="Raumlast γ", einheit=KN_PRO_M3, ueber=0.0,
+                           bis_feld="gamma_g", zeichen="γ")
+    """Über dem Grundwasser, feucht."""
+
+    gamma_g: float = bereich(21.0, heisst="Raumlast gesättigt γ_g", einheit=KN_PRO_M3,
+                             ueber=0.0, zeichen="γ_g")
+    """Unter dem Grundwasser."""
+
+    verhalten: Verhalten = Verhalten.DRAINIERT
+    phi_k: float = bereich(30.0, heisst="Reibungswinkel φ'_k", einheit=GRAD, ab=0.0, unter=90.0,
+                           zeichen="φ'_k")
+    c_k: float = bereich(0.0, heisst="Kohäsion c'_k", einheit=KPA, ab=0.0, zeichen="c'_k")
+    s_u: float = bereich(50.0, heisst="Scherfestigkeit s_u,k", einheit=KPA, ab=0.0,
+                         zeichen="s_u,k")
+
+
+@dataclass
+class GrundwasserEintrag(Beschreibung):
+    """Der Grundwasserspiegel: eine Linie von Rand zu Rand."""
+
+    kennung: str = ""
+    knoten: List[str] = field(default_factory=list)
+
+
+@dataclass
+class BoeschungEintrag(BauteilEintrag):
+    """
+    Eine Böschung im Schnitt. Ohne Regeln, die das ganze Projekt aufhielten:
+    was ihrer Zeichnung fehlt, steht in ihren Meldungen, und die anderen
+    Bauteile rechnen weiter.
+    """
+
+    BEZEICHNUNG = "Böschung"
+    STAMM = "Böschung"
+
+    kennung: str
+    name: str
+    knoten: List[BoeschungsknotenEintrag] = field(default_factory=list)
+    schichten: List[BoeschungsschichtEintrag] = field(default_factory=list)
+    grundwasser: List[GrundwasserEintrag] = field(default_factory=list)
+    beschreibung: str = ""
+    """Freier Text -- geht in keine Rechnung ein."""
+
+    def lagen(self) -> dict:
+        """Kennung -> ``(x, y)`` jedes Knotens, in m."""
+        return {k.kennung: (k.x, k.y) for k in self.knoten}
+
+    # -- Zeichnen ohne Oberfläche -------------------------------------------
+
+    def netz(self) -> Netz:
+        return Netz(self, neu=lambda kennung, x, y: BoeschungsknotenEintrag(kennung, x, y),
+                    achsen=("x", "y"))
+
+    def _knoten(self, netz: Netz, ort: Ort) -> str:
+        return ort if isinstance(ort, str) else netz.an(float(ort[0]), float(ort[1]))
+
+    def _anlegen(self, liste: str, cls: type, felder: dict, wo: str) -> Any:
+        eintrag = lesen(cls, felder, f"Böschung '{self.name}': {wo}",
+                        cls(kennung=neue_kennung(self, VORSILBEN[liste],
+                                                 (e.kennung for e in getattr(self, liste)))))
+        getattr(self, liste).append(eintrag)
+        return eintrag
+
+    def schicht(self, punkte: Sequence[Ort], **felder: Any) -> BoeschungsschichtEintrag:
+        """
+        Eine Schicht, deren Oberkante durch diese Punkte geht -- die Werte
+        ihres Bodens als Stichwort: ``gamma`` und ``gamma_g`` in kN/m³,
+        ``verhalten``, ``phi_k`` in Grad, ``c_k`` und ``s_u`` in kPa.
+        """
+        netz = self.netz()
+        return self._anlegen("schichten", BoeschungsschichtEintrag,
+                             {"knoten": [self._knoten(netz, p) for p in punkte], **felder},
+                             "Schicht")
+
+    def grundwasserspiegel(self, punkte: Sequence[Ort]) -> GrundwasserEintrag:
+        """Der Grundwasserspiegel durch diese Punkte."""
+        netz = self.netz()
+        return self._anlegen("grundwasser", GrundwasserEintrag,
+                             {"knoten": [self._knoten(netz, p) for p in punkte]},
+                             "Grundwasser")

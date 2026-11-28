@@ -1,5 +1,5 @@
 ---
-erzeugt: 43c44c4bbac2
+erzeugt: 526f29785fea
 art: modul
 tags: [modul]
 ---
@@ -45,6 +45,8 @@ setzung.py     ein Flachfundament auf geschichtetem Baugrund: Pressungen
                aus Wieder- und Erstbelastung, Schichten mit M_E-Werten
 pfahl.py       ein Einzelpfahl: Art, Masse, Querschnitt, Schichten,
                Grundwasser, Grundlage des äusseren Widerstands, Kombinationen
+boeschung.py   eine Böschung im Schnitt: Schichten als Linien ihrer
+               Oberkante mit ihrem Boden, Grundwasserspiegel
 erdbeben.py    ein Gebaeude im Erdbeben: Standort, Verhaltensbeiwerte,
                Geschosse, jedes mit seinem Kern aus einer
                Querschnittsanalyse
@@ -87,9 +89,11 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
+- [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
 - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
 - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
 - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
+- [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.durchstanzen]] – ein Durchstanznachweis, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.eintraege]] – die Teile einer Projektbeschreibung.
@@ -120,6 +124,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
@@ -153,6 +158,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.spannungsanalyse.analysen]]
 - [[opencivil.web.api]]
+- [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.dienst]]

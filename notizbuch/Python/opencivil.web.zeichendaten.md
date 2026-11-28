@@ -1,5 +1,5 @@
 ---
-erzeugt: 6acfd036b922
+erzeugt: 886a5c7cfa31
 art: modul
 tags: [modul]
 ---
@@ -65,6 +65,7 @@ Je Bauteil, nach Kennung, seine Zeichendaten – nur fuer die Arten, die welche 
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.web.balkendaten]]
+- [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.erdbebendaten]]

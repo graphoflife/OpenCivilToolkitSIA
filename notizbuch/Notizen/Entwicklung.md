@@ -7,6 +7,43 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-11-28 · Böschung: Zeichnen und Boden (Schritt 15a)
+
+Neue App «Böschungsstabilität»: ein Schnitt quer zum Hang, in Metern, mit
+seinen Schichten und dem Grundwasserspiegel. Gleitkreise und Nachweis
+kommen in den Schritten 15b bis 15g; bis dahin sagt die Zusammenfassung
+«Kein Nachweis: die Gleitkreise rechnet das Werkzeug noch nicht.»
+
+- **Eine Schicht ist ihre Oberkante.** Jede Linie geht von einem Rand des
+  Schnitts zum anderen; eine Schicht reicht von ihrer Linie bis zur
+  nächsten darunter, die unterste ohne Ende, und das Gelände ist die
+  höchste Linie. So braucht es keine Reihenfolge der Schichten, und eine
+  Linie darf eine andere kreuzen. Die Regel steht nur im Kern
+  (`boeschung/modell.py`): auch die Flächen, mit denen das Bild die
+  Schichten füllt, kommen von dort, Viereck um Viereck je Streifen zwischen
+  allen Knicken und Kreuzungen.
+- **Ein Linienzug für alle Zeichenfenster.** Punkt um Punkt, Enter oder ein
+  Klick auf den letzten Punkt beendet ihn (`linienzugBefehl`). Im Modell
+  ist er eine vierte Form, `zug`, neben Punkt, Linie und Fläche; Fangen,
+  Wählen, Verschieben, Kopieren und Löschen gehen über dieselben Strecken
+  (`streckenVon` in `cad_modell.js`), statt je Form einen eigenen Zweig.
+- **Senkrecht springen ja, zurück nein.** An einer Stufe hat eine Linie
+  zwei Höhen, links und rechts (`hoehe(x, rechts)`); einen Überhang meldet
+  der Kern rot.
+- **Der Boden steht an der Schicht**, in der Leiste neben der Zeichnung:
+  der Schalter drainiert/undrainiert, darunter die Werte, die er liest.
+  Welche das sind, sagt der Kern (`WERTE`, `katalog.boeschung.boden`);
+  bei mehreren Schichten mit verschiedenem Verhalten nur die gemeinsamen.
+- **γ_g statt γ_r** wie im Buch (Kap. 1.4): unter dem Wasser zählt
+  γ' = γ_g − γ_w. Das Feld γ weist eine Zahl über γ_g ab, bei mehreren
+  gewählten Schichten gegen das kleinste γ_g.
+- **Eine kaputte Beschreibung nur als solche.** Zeigt eine Linie auf einen
+  Knoten, den es nicht gibt, sagt die Böschung nur das – nicht auch «noch
+  keine Schicht», wo eine gezeichnet ist.
+- **Schon mit Nachweisen eingetragen** (`nachweise: true` in `arten.js`):
+  ihre Zusammenfassung ist die jedes Bauteils mit Nachweisen und sagt bis
+  dahin, warum es keinen gibt – keine Übersicht, die in 15b wieder ginge.
+
 ## 2026-11-28 · Mauerwerk: Produkte (Schritt 14g)
 
 Unter den Nachweisen einer Wand steht die Karte «Produkte»: eine

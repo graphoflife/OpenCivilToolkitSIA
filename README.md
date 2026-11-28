@@ -173,6 +173,18 @@ t.schicht("Ton", d=15.0, gamma=19, verhalten="undrainiert", s_u=80, alpha=0.6, E
 t.kombination("Tragsicherheit", N_Ed=800, H_Ed=100)   # gezogen: N_Ed negativ; M_Ed
 ```
 
+Eine Böschung im Schnitt -- Koordinaten in m, x nach rechts, y nach oben,
+Raumlasten in kN/m³, Kohäsion und Scherfestigkeit in kPa; je Schicht die
+Linie ihrer Oberkante von Rand zu Rand, Punkte, die aufeinander liegen,
+teilen einen Knoten:
+
+```python
+b = p.boeschung("Hang")
+b.schicht([(0, 10), (10, 10), (20, 5), (30, 5)], gamma=19, gamma_g=20, phi_k=32, c_k=5)
+b.schicht([(0, 4), (30, 2)], verhalten="undrainiert", s_u=40)   # reicht bis ganz unten
+b.grundwasserspiegel([(0, 6), (15, 5), (30, 5)])
+```
+
 Ein Gebäude im Erdbeben -- Höhen in m, Lasten in kN, die Geschosse von der
 Einspannung an nach oben; jede Wand nimmt ihren Querschnitt aus einer
 Querschnittsanalyse, hier `a2`:
@@ -294,6 +306,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `decke/` | eine Decke nach der Streifenmethode: die Beschreibung in SI (`modell`), die Streifen und ihre Durchlaufträger (`streifen`), wie die Last auf die Richtungen und Streifen geht (`aufteilung`, `lasten`), jeder Streifen als Durchlaufträger (`durchlauftraeger`), Fall für Fall von unten nach oben (`rechnung`), die Schnittkräfte der Platte an einer Stelle und wo Bilder und Bericht hinsehen (`feld`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `fachwerkmodell/` | ein Fachwerkmodell einer Scheibe: Umrisse, Löcher, Lager und Lasten in SI (`modell`), was ihm fehlt oder an ihm nicht stimmt – auch, ob die Lager die Scheibe halten (`pruefen`) –, die beiden Verfahren und ihre Zahlen (`verfahren`), Ground Structure – Raster und mögliche Stäbe (`grundstruktur`), die lineare Optimierung als Innere-Punkte-Verfahren (`optimierung`), die Suche Runde um Runde mit der Nachbearbeitung (`suche`) –, SIMP – die steifste Form (`simp`), das Fachwerk aus ihr (`skelett`), die Schritte live (`form`) –, das Gleichgewicht des gefundenen Fachwerks nachgerechnet (`nachrechnung`), im Rechenwerk (`werk`) und wie es seine Rechnung aufschreibt (`herleitung`) |
 | `mauerwerk/` | eine Wand aus Mauerwerk nach SIA 266:2015: Umriss, Öffnungen mit Stürzen, wie sie gemauert ist, Ränder und wo die Pfeiler stehen (`modell`), mit welchen Werten ihres Mauerwerks sie rechnet – im Verband mal 0.85, vollfugig, die Mindestwerte deklarierten Mauerwerks (`kennwerte`) –, was ihrer Zeichnung fehlt oder an ihr nicht stimmt und ob die Dicke üblich ist (`pruefen`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
+| `boeschung/` | eine Böschung im Schnitt: ihre Schichten, je die Linie ihrer Oberkante mit ihrem Boden, und ihr Grundwasserspiegel, das Gelände, die Schicht an einem Punkt und die Flächen der Schichten (`modell`), was ihrer Zeichnung fehlt oder an ihr nicht stimmt (`pruefen`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) – die Gleitkreise kommen mit den nächsten Schritten |
 | `geotechnik/grundbruch` | ein Flachfundament: Bemessungswerte des Bodens, Grundbruch nach der erweiterten Tragfähigkeitsformel (drainiert und undrainiert), Gleiten in der Sohle, der Gleitkörper nach Prandtl |
 | `geotechnik/wasser` | die Raumlast des Grundwassers, aus der Flüssigkeit, die Grundbruch oder Pfahl wählt |
 | `geotechnik/setzung` | ein Flachfundament auf geschichtetem Baugrund: der Einflussfaktor nach Boussinesq im Punkt K oder in der Mitte, die Setzung je Teilschicht aus Wieder- und Erstbelastung, s gegen s_zul |
@@ -327,6 +340,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/deckendaten.py` | was die Oberfläche von einer Decke zeigt: die Übersicht beim Zeichnen und die Bilder eines Falls |
 | `web/fachwerkdaten.py` | was die Oberfläche von einem Fachwerkmodell zeigt: die Meldungen, das gefundene Fachwerk nachgerechnet, seine Form bei SIMP, eine Runde der Suche, die Verfahren und wie ein Lager halten kann |
 | `web/mauerwerkdaten.py` | was die Oberfläche von einer Wand aus Mauerwerk zeigt: ihre Meldungen, die Werte, mit denen sie rechnet, Pfeiler und Stürze; die Stellungen ihrer Schalter und die üblichen Dicken |
+| `web/boeschungsdaten.py` | was die Oberfläche von einer Böschung zeigt: ihre Meldungen und die Flächen ihrer Schichten; welche Werte ein Boden je Verhalten liest |
 | `web/grundbruchdaten.py` | was die Situationszeichnung eines Grundbruchs vom Kern braucht: Gleitkörper, Grundwasser, Kräfte je Kombination |
 | `web/setzungsdaten.py` | was die Situationszeichnung einer Setzung vom Kern braucht: der Punkt, J über die Tiefe, die Setzung je Schicht |
 | `web/erdbebendaten.py` | was die Ansicht eines Gebäudes im Erdbeben vom Kern braucht: je Richtung die Kräfte, die Querkräfte und die Anteile der Wände; je Wand, was ihr fehlt |
@@ -350,6 +364,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/dk_grundriss.js`, `dk_ergebnis.js` | ihr Grundriss mit Aufteilung und Streifen, und ihre Ergebnisbilder |
 | `web/js/fachwerkmodell.js`, `fw_zeichnung.js`, `fw_bild.js`, `fw_suche.js` | die Eingabe eines Fachwerkmodells, sein Zeichenfenster mit der Seitenleiste, sein Bild mit dem Fachwerk und die Suche, die den Kern Runde um Runde fragt |
 | `web/js/mauerwerk.js`, `mw_zeichnung.js`, `mw_bild.js`, `sinnbilder_mauerwerk.js` | die Eingabe einer Wand aus Mauerwerk, ihr Zeichenfenster mit der Seitenleiste, ihr Bild mit Stürzen, Rändern und Pfeilern, und ihre Zeichen |
+| `web/js/boeschung.js`, `bo_zeichnung.js`, `bo_bild.js`, `sinnbilder_boeschung.js` | die Eingabe einer Böschung, ihr Zeichenfenster mit dem Boden jeder Schicht in der Seitenleiste, ihr Bild mit den Schichten und dem Grundwasser, und ihre Zeichen |
 | `web/js/grundbruch.js`, `gb_zeichnung.js` | die Eingabe eines Grundbruchs und das Bild seiner Situation |
 | `web/js/setzung.js`, `sz_zeichnung.js`, `gb_skizze.js` | die Eingabe einer Setzung, das Bild ihrer Situation und die Bausteine, die die Bilder des Grundbaus teilen |
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js` | die Eingabe eines Pfahls, das Bild seiner Situation und seine Verläufe über die Tiefe |
@@ -369,7 +384,7 @@ dieselbe Aufteilung, nur nacheinander.
 Links steht zuoberst der Name des Projekts, darunter je App ein Knopf mit
 Zeichen und Anzahl -- Materialien, Stahlbeton-Platten, Querschnittsanalyse, 2D
 und 3D Balkensysteme, Decken, Durchstanzen, Fachwerkmodelle, Mauerwerk,
-Grundbruch, Setzung, Pfähle, Erdbeben, Python -- und
+Grundbruch, Setzung, Pfähle, Böschungsstabilität, Erdbeben, Python -- und
 unter den Knöpfen die Liste der gewählten App, mit «+» zum Anlegen.
 
 Die Oberfläche rechnet nichts. Sie schickt die Projektbeschreibung an den Kern
@@ -790,6 +805,19 @@ Druckdiagonalen und Wendel, deren Ganghöhe s_w im Querschnitt steht
 (4.3.3.4), im Mikropfahl der Stahl mit A_v·f_yd/√3 (SIA 263:2013, 5.1.4.1).
 In den Bildern von Moment und Querkraft steht der Widerstand gestrichelt
 daneben.
+
+**Böschungsstabilität:** eine Böschung im Schnitt quer zum Hang, in m,
+gezeichnet im Zeichenfenster. Jede Schicht ist die Linie ihrer Oberkante,
+ein Linienzug von einem Rand des Schnitts zum anderen (Werkzeug «Schicht»,
+Enter beendet ihn); sie reicht bis zur nächsten Linie darunter, die
+unterste ohne Ende, und die oberste Linie ist das Gelände. Senkrecht
+springen darf eine Linie, zurück laufen nicht. Wählt man eine Linie, steht
+ihr Boden in der Leiste daneben: drainiert mit φ'_k und c'_k oder
+undrainiert mit s_u,k, dazu γ über und γ_g unter dem Grundwasser. Der
+Grundwasserspiegel ist ebenso ein Linienzug (Werkzeug «Grundwasser»). Das
+Bild füllt jede Schicht in ihrer Farbe. Gleitkreise und Nachweis nach
+SIA 267 kommen in den nächsten Schritten; bis dahin sagt die
+Zusammenfassung, dass es noch keinen gibt.
 
 **Erdbeben:** ein Gebäude nach dem Ersatzkraftverfahren, SIA 261:2020,
 16.5.2. Oben der Standort -- Erdbebenzone, Baugrundklasse und

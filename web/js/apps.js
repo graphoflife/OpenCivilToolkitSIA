@@ -1,7 +1,7 @@
 /**
  * apps.js -- die Apps der linken Tafel, je eine Zeile.
  *
- * Eine App hat links einen Knopf: die Materialien, die zwölf Bauteilarten
+ * Eine App hat links einen Knopf: die Materialien, die dreizehn Bauteilarten
  * (ARTEN, arten.js) und Python. Was Baum, Editor und rechte Tafel von ihr
  * wissen müssen, steht in ihrer Zeile: ihre Liste im Projekt und die Gruppen
  * unter dem Knopf, wie ein Eintrag heisst und was rechts in ihm steht, wie er
@@ -39,6 +39,7 @@ import {
 import { grundbruchEditor, grundbruchFenster } from './grundbruch.js';
 import { setzungEditor, setzungFenster } from './setzung.js';
 import { pfahlEditor, pfahlFenster } from './pfahl.js';
+import { boeschungEditor, boeschungKarten } from './boeschung.js';
 import { erdbebenEditor, erdbebenFenster } from './erdbeben.js';
 import { skriptZeichnen } from './python.js';
 import { variablenZeichnen } from './variablen.js';
@@ -410,6 +411,17 @@ const PFAHL = bauteil('pfahl', {
 });
 
 /**
+ * Leer, aus dem Kern -- gezeichnet wird danach. Ohne Material: den Boden
+ * trägt jede Schicht selbst. Die Liste nennt, wie viele Schichten sie hat.
+ */
+const BOESCHUNG = bauteil('boeschung', {
+  kurztext: (b) => `${b.schichten.length} ${b.schichten.length === 1 ? 'Schicht' : 'Schichten'}`,
+  editor: boeschungEditor,
+  leer: nichtsGezeichnet,
+  karten: boeschungKarten,
+});
+
+/**
  * Ein Gebäude mit den Vorgaben des Kerns und einem Geschoss ohne Last und
  * ohne Kern -- ohne Material: das nimmt der Kern aus seiner Analyse. Die
  * Liste nennt, wie viele Geschosse und wie viele Querschnitte ihre Kerne
@@ -458,7 +470,7 @@ const SKRIPT = {
 /** Die Apps, in der Folge ihrer Knöpfe: das Material, die Bauteilarten wie ARTEN, Python. */
 export const APPS = [
   MATERIAL, PLATTE, ANALYSE, SYSTEM, SYSTEM3D, DECKE, DURCHSTANZEN, FACHWERKMODELL, MAUERWERK,
-  GRUNDBRUCH, SETZUNG, PFAHL, ERDBEBEN, SKRIPT,
+  GRUNDBRUCH, SETZUNG, PFAHL, BOESCHUNG, ERDBEBEN, SKRIPT,
 ];
 
 /** Die App, wie die Auswahl sie nennt: 'material', 'skript' oder eine Bauteilart. */

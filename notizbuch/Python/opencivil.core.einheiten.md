@@ -1,5 +1,5 @@
 ---
-erzeugt: 345044bfb592
+erzeugt: be829cb1af03
 art: modul
 tags: [modul]
 ---
@@ -528,6 +528,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.blechdecken]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]

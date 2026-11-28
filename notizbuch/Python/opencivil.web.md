@@ -1,5 +1,5 @@
 ---
-erzeugt: 8f24f2967679
+erzeugt: f7e4175ed126
 art: modul
 tags: [modul]
 ---
@@ -17,6 +17,7 @@ Browser laedt, samt dem Notizbuch.
 - [[opencivil.web.anzeige]] – Zahlen und Zeilen, wie die Oberflaeche sie zeigt.
 - [[opencivil.web.api]] – Uebersetzung der Rechenergebnisse nach JSON.
 - [[opencivil.web.balkendaten]] – was die Oberflaeche von einem Balkensystem zeigt.
+- [[opencivil.web.boeschungsdaten]] – was die Oberflaeche von einer Boeschung zeichnet.
 - [[opencivil.web.bruecke]] – Welche Dateien der Browser laden muss.
 - [[opencivil.web.deckendaten]] – was die Oberflaeche von einer Decke zeichnet.
 - [[opencivil.web.diagrammdaten]] – was die Oberflaeche zeichnet, als JSON.

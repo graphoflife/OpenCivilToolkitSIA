@@ -1,5 +1,5 @@
 ---
-erzeugt: 9594acebe9b7
+erzeugt: 2422b8bce012
 art: modul
 tags: [modul]
 ---
@@ -378,6 +378,16 @@ Fachwerkmodell eine eigene Anfrage nach jeder Aenderung. Fehlt der Wand
 noch etwas, das sie gar nicht rechnen laesst – ihr Mauerwerk –, sagt es
 eine graue Meldung unter der Zeichnung ([[opencivil.web.mauerwerkdaten#unfertig|mauerwerkdaten.unfertig]]).
 
+### boeschung_zeichnung
+
+```python
+def boeschung_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+```
+
+Was das Zeichenfenster einer Boeschung unter ihre Linien legt – Meldungen
+und die Flaechen der Schichten ([[opencivil.web.boeschungsdaten#uebersicht|boeschungsdaten.uebersicht]]). Wie
+bei der Wand aus Mauerwerk eine eigene Anfrage nach jeder Aenderung.
+
 ### decke_ergebnis
 
 ```python
@@ -524,6 +534,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.web.api]]
 - [[opencivil.web.balkendaten]]
+- [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.fachwerkdaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 692c3bc32b50
+erzeugt: cb00c7088dc6
 art: modul
 tags: [modul]
 ---
@@ -72,6 +72,7 @@ nicht, ob eine andere ihren Beton schon angemeldet hat.
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.werk]]
 - [[opencivil.decke.werk]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.erdbeben.ersatzkraft]]

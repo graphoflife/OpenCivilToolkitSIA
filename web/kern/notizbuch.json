@@ -6213,6 +6213,81 @@
       ]
     },
     {
+      "name": "opencivil.boeschung",
+      "pfad": "Python/opencivil.boeschung.md",
+      "art": "modul",
+      "kurz": "die Stabilität einer Böschung, im Schnitt.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.boeschung.herleitung",
+      "pfad": "Python/opencivil.boeschung.herleitung.md",
+      "art": "modul",
+      "kurz": "wie eine Böschung ihre Rechnung aufschreibt.",
+      "stichworte": [
+        "schreiben",
+        "schichttabelle",
+        "_hoehen",
+        "_grundwasser"
+      ]
+    },
+    {
+      "name": "opencivil.boeschung.modell",
+      "pfad": "Python/opencivil.boeschung.modell.md",
+      "art": "modul",
+      "kurz": "eine Böschung im Schnitt: ihre Schichten und ihr Grundwasser.",
+      "stichworte": [
+        "Boden",
+        "Linie",
+        "Linie.geordnet",
+        "Linie.x0",
+        "Linie.x1",
+        "Linie.ruecklauf",
+        "Linie.hoehe",
+        "Schicht",
+        "Schicht.name",
+        "Flaeche",
+        "Boeschung",
+        "Boeschung.breite",
+        "Boeschung.hoehen",
+        "Boeschung.gelaende",
+        "Boeschung.schicht_bei",
+        "Boeschung.saeule",
+        "Boeschung.flaechen",
+        "Boeschung._kreuzungen",
+        "_kreuzung"
+      ]
+    },
+    {
+      "name": "opencivil.boeschung.pruefen",
+      "pfad": "Python/opencivil.boeschung.pruefen.md",
+      "art": "modul",
+      "kurz": "was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.",
+      "stichworte": [
+        "zeichnung_pruefen",
+        "boden_pruefen",
+        "_linie",
+        "_breite",
+        "_festigkeit"
+      ]
+    },
+    {
+      "name": "opencivil.boeschung.werk",
+      "pfad": "Python/opencivil.boeschung.werk.md",
+      "art": "modul",
+      "kurz": "eine Böschung im Rechenwerk.",
+      "stichworte": [
+        "Boeschungsbefund",
+        "Boeschungsbefund.bereit",
+        "BoeschungsProzedur",
+        "BoeschungsProzedur.rechne",
+        "Boeschungsobjekt",
+        "Boeschungsobjekt.abschnitt",
+        "Boeschungsobjekt.ziele",
+        "Boeschungsobjekt.rechnen_und_schreiben"
+      ]
+    },
+    {
       "name": "opencivil.core",
       "pfad": "Python/opencivil.core.md",
       "art": "modul",
@@ -10392,6 +10467,16 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.boeschung",
+      "pfad": "Python/opencivil.projekt.aufbau.boeschung.md",
+      "art": "modul",
+      "kurz": "eine Böschung wird Rechnung.",
+      "stichworte": [
+        "boeschung_von",
+        "bauen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aufbau.decke",
       "pfad": "Python/opencivil.projekt.aufbau.decke.md",
       "art": "modul",
@@ -10480,6 +10565,7 @@
         "Aufbau.grundbrueche",
         "Aufbau.setzungen",
         "Aufbau.pfaehle",
+        "Aufbau.boeschungen",
         "Aufbau.feld",
         "Aufbau.nachweise_je_feld",
         "Aufbau.alle_nachweise",
@@ -10683,6 +10769,15 @@
       ]
     },
     {
+      "name": "opencivil.projekt.beispiele_boeschung",
+      "pfad": "Python/opencivil.projekt.beispiele_boeschung.md",
+      "art": "modul",
+      "kurz": "die Böschungen des Prüfprojekts.",
+      "stichworte": [
+        "boeschungen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.beispiele_mauerwerk",
       "pfad": "Python/opencivil.projekt.beispiele_mauerwerk.md",
       "art": "modul",
@@ -10714,6 +10809,22 @@
       "stichworte": [
         "BlechdeckeEintrag",
         "BlechdeckeEintrag.form"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.boeschung",
+      "pfad": "Python/opencivil.projekt.boeschung.md",
+      "art": "modul",
+      "kurz": "eine Böschung, wie die Oberfläche sie beschreibt.",
+      "stichworte": [
+        "BoeschungsknotenEintrag",
+        "BoeschungsschichtEintrag",
+        "GrundwasserEintrag",
+        "BoeschungEintrag",
+        "BoeschungEintrag.lagen",
+        "BoeschungEintrag.netz",
+        "BoeschungEintrag.schicht",
+        "BoeschungEintrag.grundwasserspiegel"
       ]
     },
     {
@@ -11149,6 +11260,7 @@
         "Projekt.grundbruch",
         "Projekt.setzung",
         "Projekt.pfahl",
+        "Projekt.boeschung",
         "Projekt.gebaeude",
         "Projekt.skript",
         "Projekt._einziges",
@@ -13241,6 +13353,18 @@
       ]
     },
     {
+      "name": "opencivil.web.boeschungsdaten",
+      "pfad": "Python/opencivil.web.boeschungsdaten.md",
+      "art": "modul",
+      "kurz": "was die Oberflaeche von einer Boeschung zeichnet.",
+      "stichworte": [
+        "zeichnung",
+        "uebersicht",
+        "_unten",
+        "katalog"
+      ]
+    },
+    {
       "name": "opencivil.web.bruecke",
       "pfad": "Python/opencivil.web.bruecke.md",
       "art": "modul",
@@ -13362,6 +13486,7 @@
         "fachwerk_suchen",
         "_fachwerkmodell",
         "mauerwerk_zeichnung",
+        "boeschung_zeichnung",
         "decke_ergebnis",
         "balkensystem_bearbeiten",
         "_vorlagenwahl",

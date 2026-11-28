@@ -2,7 +2,7 @@
  * cad_befehle.js -- was mit den Punkten geschieht, die die Eingabe liefert.
  *
  * Ein Befehl fragt nach Punkten und baut daraus etwas: einen Knoten, eine
- * Linie, einen Umriss, eine Verschiebung. Wie ein Punkt entsteht, weiss er
+ * Linie, einen Linienzug, einen Umriss, eine Verschiebung. Wie ein Punkt entsteht, weiss er
  * nicht -- das ist in `cad_eingabe.js` für alle gleich. Was er anlegt, fragt
  * er die App (`a.adapter`), mit dem Namen des Werkzeugs, das ihn gestartet
  * hat: eine Linie des Werkzeugs «schubwand» ist im Querschnitt eine
@@ -33,7 +33,7 @@ import {
 } from './cad_ansicht.js';
 import { teileVon } from './cad_auswahl.js';
 import {
-  abstand, aufStrecke, eckeSchluessel, entlang, minus,
+  abstand, aufStrecke, eckeSchluessel, entlang, minus, streckenVon,
 } from './cad_modell.js';
 import { svgEl } from './dom.js';
 import { NAEHE } from './cad_eingabe.js';
@@ -283,6 +283,74 @@ export function polygonBefehl(werkzeug) {
   };
 }
 
+/**
+ * Ein offener Linienzug, Punkt um Punkt -- Enter beendet ihn ab zwei
+ * Punkten, ebenso ein Klick auf seinen letzten Punkt. Angelegt wird er wie
+ * ein Umriss, nur ohne Schluss (`zugAnlegen` des Adapters): die Böschung
+ * zeichnet so ihre Schichten und ihr Grundwasser.
+ */
+export function linienzugBefehl(werkzeug) {
+  return {
+    name: werkzeug,
+    neu: werkzeug,
+    hinweis: 'Enter oder ein Klick auf den letzten Punkt beendet den Linienzug · '
+      + 'Esc oder Rücktaste nimmt den letzten Punkt zurück',
+    punkte: [],
+    frage(a) {
+      const n = this.punkte.length;
+      if (!n) return `${a.adapter.neuText(a, werkzeug)}: erster Punkt`;
+      return n < 2 ? `Punkt ${n + 1}` : `Punkt ${n + 1} – oder Enter beendet`;
+    },
+    punkt(a, erg) {
+      const letzter = this.punkte.at(-1);
+      if (letzter && abstand(letzter.p, erg.p) <= 1e-9) {
+        this.beenden(a);
+        return;
+      }
+      this.punkte.push(erg);
+      a.eingabe.bezug = erg.p;
+    },
+    beenden(a) {
+      if (this.punkte.length < 2) return;
+      const punkte = this.punkte;
+      this.punkte = [];
+      let neu = null;
+      a.aendern((z) => {
+        const knoten = punkte.map((erg) => knotenFuer(a, z, erg));
+        neu = a.adapter.zugAnlegen(a, z, knoten, werkzeug);
+      }, { auswahl: () => [neu] });
+    },
+    vorschau(a, g) {
+      const f = a.zeiger?.fang;
+      const punkte = this.punkte.map((x) => x.p);
+      if (!punkte.length) return;
+      g.append(svgEl('path', { d: pfad(a.v, f ? [...punkte, f.p] : punkte, false), class: 'cad-entwurf cad-offen' }));
+      for (const p of punkte) {
+        const [x, y] = nachBild(a.v, p);
+        g.append(svgEl('circle', { cx: x, cy: y, r: 3, class: 'cad-entwurfpunkt' }));
+      }
+      if (f) streckenzettel(a, g, punkte.at(-1), f.p);
+    },
+    enter(a) {
+      if (this.punkte.length < 2) return false;
+      this.beenden(a);
+      return true;
+    },
+    zurueck(a) {
+      if (!this.punkte.length) return false;
+      return this.rueckschritt(a);
+    },
+    rueckschritt(a) {
+      this.punkte.pop();
+      a.eingabe.bezug = this.punkte.at(-1)?.p || null;
+      return true;
+    },
+    fangpunkte() {
+      return this.punkte;
+    },
+  };
+}
+
 // ===========================================================================
 // Verschieben und Kopieren -- ein Vektor vom Startpunkt zum Ziel
 // ===========================================================================
@@ -428,8 +496,7 @@ function naechsteKante(a, z, kennung, p) {
   const lagen = a.modell.lagen(z);
   const orte = a.modell.verweise(da.art, da.e).map((k) => lagen.get(k));
   if (orte.some((x) => !x)) return null;
-  const kanten = da.art.form === 'linie' ? [[orte[0], orte[1]]]
-    : orte.map((x, i) => [x, orte[(i + 1) % orte.length]]);
+  const kanten = streckenVon(da.art.form, orte);
   const bild = nachBild(a.v, p);
   let beste = null;
   kanten.forEach(([s, t], i) => {

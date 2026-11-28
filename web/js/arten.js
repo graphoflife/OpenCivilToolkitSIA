@@ -152,6 +152,18 @@ export const ARTEN = [
     nachweise: true,
   },
   {
+    art: 'boeschung',
+    liste: 'boeschungen',
+    vorsilbe: 'n',
+    zeichen: 'boeschung',
+    knopf: 'Böschungs\u00ADstabilität',
+    titel: 'Böschungsstabilität',
+    bezeichnung: 'Böschung',
+    einzahl: 'Böschung',
+    leer: 'keine Böschung',
+    nachweise: true,
+  },
+  {
     art: 'erdbeben',
     liste: 'erdbeben',
     vorsilbe: 'h',

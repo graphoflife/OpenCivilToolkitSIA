@@ -36,7 +36,8 @@ from opencivil.bericht.latex_dokument import als_tex
 from opencivil.bericht.markdown import als_markdown
 from opencivil.core.rechenwerk import Loesung, RechenwerkFehler
 from opencivil.projekt import (
-    DeckeEintrag, FachwerkmodellEintrag, Mappe, MauerwerkEintrag, Projekt, ProjektFehler,
+    BoeschungEintrag, DeckeEintrag, FachwerkmodellEintrag, Mappe, MauerwerkEintrag, Projekt,
+    ProjektFehler,
 )
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.lesen import inhalt_pruefen
@@ -46,7 +47,8 @@ from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
 from opencivil.stahlprofile import lage as profillage
 from opencivil.web import (
-    api, balkendaten, deckendaten, diagrammdaten, fachwerkdaten, mauerwerkdaten, speicher,
+    api, balkendaten, boeschungsdaten, deckendaten, diagrammdaten, fachwerkdaten, mauerwerkdaten,
+    speicher,
     zeichengeometrie,
 )
 from opencivil.web.umschlag import endlich, fehlerdaten, umschlag
@@ -598,6 +600,21 @@ def mauerwerk_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     return {"uebersicht": endlich(mauerwerkdaten.zeichnung(aufbau, eintrag.kennung, loesung))}
 
 
+def boeschung_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+    """
+    Was das Zeichenfenster einer Boeschung unter ihre Linien legt -- Meldungen
+    und die Flaechen der Schichten (:func:`boeschungsdaten.uebersicht`). Wie
+    bei der Wand aus Mauerwerk eine eigene Anfrage nach jeder Aenderung.
+    """
+    projekt = _projekt(rumpf)
+    eintrag = projekt.bauteil(str(rumpf.get("kennung") or ""))
+    if not isinstance(eintrag, BoeschungEintrag):
+        raise DienstFehler(400, f"'{eintrag.kennung}' ist keine Böschung.")
+    aufbau = projekt.aufbauen()
+    loesung = _bauteil_rechnen(projekt, aufbau, eintrag.kennung)
+    return {"uebersicht": endlich(boeschungsdaten.zeichnung(aufbau, eintrag.kennung, loesung))}
+
+
 def decke_ergebnis(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     """
     Die Bilder einer Decke in einem Fall: Momente und Querkraefte in Zellen,
@@ -809,6 +826,7 @@ ANFRAGEN: Dict[str, Callable[[Mapping[str, Any]], Dict[str, Any]]] = {
     "fachwerk_zeichnung": fachwerk_zeichnung,
     "fachwerk_suchen": fachwerk_suchen,
     "mauerwerk_zeichnung": mauerwerk_zeichnung,
+    "boeschung_zeichnung": boeschung_zeichnung,
     "vorlage": vorlage,
     "vorlage_einsetzen": vorlage_einsetzen,
 }

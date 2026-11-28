@@ -1,5 +1,5 @@
 ---
-erzeugt: df3a2a89f4e9
+erzeugt: b1417b3fff4b
 art: modul
 tags: [modul]
 ---
@@ -292,6 +292,7 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.verbund.duebel]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.balkendaten]]
+- [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]

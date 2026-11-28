@@ -1,0 +1,243 @@
+"""
+opencivil/boeschung/modell.py -- eine Böschung im Schnitt: ihre Schichten und ihr Grundwasser.
+
+VERANTWORTUNG:
+Die Böschung, wie sie gezeichnet ist (:class:`Boeschung`): ihre Schichten,
+je mit der Linie ihrer Oberkante und ihrem Boden (:class:`Schicht`,
+:class:`Boden`), und ihr Grundwasserspiegel, auch eine Linie
+(:class:`Linie`). Daraus, was jede Rechnung an ihr braucht: das Gelände,
+die Säule der Schichten über einem Punkt, die Schicht an einem Punkt -- und
+die Flächen, mit denen das Bild die Schichten füllt.
+
+DIE SCHICHTEN:
+Jede Schicht ist eine Linie über die ganze Breite des Schnitts, ihre
+Oberkante. Sie reicht von ihrer Linie hinunter bis zur nächsten Linie
+darunter, die unterste ohne Ende. Das Gelände ist, was von allen Linien am
+höchsten liegt. Eine Reihenfolge der Schichten braucht es so nicht, und
+eine Linie darf eine andere kreuzen: wo sie über ihr liegt, liegt auch ihre
+Schicht darüber -- so keilt eine Schicht aus.
+
+Eine Linie geht von einem Rand zum anderen, von links oder von rechts
+gezeichnet. Senkrecht springen darf sie -- an einer Wand, einer Stufe --,
+zurück laufen nicht: einen Überhang rechnet das Werkzeug nicht
+(:mod:`~opencivil.boeschung.pruefen`).
+
+KOORDINATEN UND EINHEITEN:
+x nach rechts, y nach oben, in m. Raumlasten in kN/m³, Kohäsion und
+Scherfestigkeit in kPa, der Reibungswinkel in Grad -- die Einheiten der
+Geotechnik; mit ihnen rechnet auch die Suche, ohne Umweg über Grössen.
+"""
+
+from __future__ import annotations
+
+from bisect import bisect_left, bisect_right
+from dataclasses import dataclass
+from functools import cached_property
+from itertools import combinations
+from typing import Dict, Iterator, List, Optional, Tuple
+
+from opencivil.geotechnik.verhalten import Verhalten
+
+#: Ein Punkt des Schnitts, ``(x, y)`` in m.
+Punkt = Tuple[float, float]
+
+#: Wie nah zwei Lagen sein müssen, um gleich zu gelten -- in m, ein Zehntel Millimeter.
+TOLERANZ = 1e-4
+
+
+@dataclass(frozen=True)
+class Boden:
+    """Was eine Schicht wiegt und trägt -- welche Werte gelten, sagt ihr :attr:`verhalten`."""
+
+    gamma: float
+    """Raumlast über dem Grundwasser, feucht, in kN/m³."""
+
+    gamma_g: float
+    """Raumlast unter dem Grundwasser, gesättigt, in kN/m³ (Kap. 1.4 des Buches)."""
+
+    verhalten: Verhalten = Verhalten.DRAINIERT
+    phi_k: float = 0.0
+    """Reibungswinkel, charakteristisch, in Grad -- drainiert."""
+
+    c_k: float = 0.0
+    """Kohäsion, charakteristisch, in kPa -- drainiert."""
+
+    s_u: float = 0.0
+    """Undrainierte Scherfestigkeit, charakteristisch, in kPa -- undrainiert."""
+
+
+#: Welche Werte eines Bodens gelten, je Verhalten -- für Maske, Prüfung und Herleitung.
+WERTE: Dict[Verhalten, Tuple[str, ...]] = {
+    Verhalten.DRAINIERT: ("gamma", "gamma_g", "phi_k", "c_k"),
+    Verhalten.UNDRAINIERT: ("gamma", "gamma_g", "s_u"),
+}
+
+
+@dataclass(frozen=True)
+class Linie:
+    """Eine Linie des Schnitts, wie gezeichnet: Oberkante einer Schicht, Grundwasserspiegel."""
+
+    name: str
+    punkte: Tuple[Punkt, ...]
+
+    @cached_property
+    def geordnet(self) -> Tuple[Punkt, ...]:
+        """Die Punkte von links nach rechts -- umgekehrt, wenn sie von rechts gezeichnet ist."""
+        p = self.punkte
+        return tuple(reversed(p)) if len(p) >= 2 and p[-1][0] < p[0][0] else tuple(p)
+
+    @cached_property
+    def _xs(self) -> Tuple[float, ...]:
+        return tuple(x for x, _ in self.geordnet)
+
+    @property
+    def x0(self) -> float:
+        return self.geordnet[0][0]
+
+    @property
+    def x1(self) -> float:
+        return self.geordnet[-1][0]
+
+    def ruecklauf(self) -> Optional[Punkt]:
+        """Der Punkt, an dem die Linie zurück zu laufen beginnt -- None, wenn nirgends."""
+        p = self.geordnet
+        return next((a for a, b in zip(p, p[1:]) if b[0] < a[0] - TOLERANZ), None)
+
+    def hoehe(self, x: float, rechts: bool = False) -> Optional[float]:
+        """
+        Wo die Linie bei ``x`` liegt, in m -- None neben ihr. An einem
+        senkrechten Sprung gilt die Seite links von ihm, mit ``rechts`` die
+        rechts von ihm. Gilt nur für eine Linie, die nicht zurück läuft.
+        """
+        xs, p = self._xs, self.geordnet
+        if len(p) < 2 or x < xs[0] - TOLERANZ or x > xs[-1] + TOLERANZ:
+            return None
+        i = bisect_right(xs, x) if rechts else bisect_left(xs, x)
+        if i <= 0:
+            return p[0][1]
+        if i >= len(p):
+            return p[-1][1]
+        (xa, ya), (xb, yb) = p[i - 1], p[i]
+        if xb <= xa:
+            return ya
+        return ya + (x - xa) / (xb - xa) * (yb - ya)
+
+
+@dataclass(frozen=True)
+class Schicht:
+    """Eine Schicht: die Linie ihrer Oberkante, die ihr den Namen gibt, und ihr Boden."""
+
+    linie: Linie
+    boden: Boden
+
+    @property
+    def name(self) -> str:
+        return self.linie.name
+
+
+@dataclass(frozen=True)
+class Flaeche:
+    """Ein Stück einer Schicht im Bild: ein Viereck in einem Streifen des Schnitts."""
+
+    schicht: str
+    ecken: Tuple[Punkt, ...]
+
+
+@dataclass(frozen=True)
+class Boeschung:
+    """Die Böschung im Schnitt: ihre Schichten und ihr Grundwasser, wie gezeichnet."""
+
+    schichten: Tuple[Schicht, ...] = ()
+    grundwasser: Tuple[Linie, ...] = ()
+    """Der Grundwasserspiegel -- einer, oder keiner; mehr meldet die Prüfung."""
+
+    @property
+    def breite(self) -> Optional[Tuple[float, float]]:
+        """Von wo bis wo der Schnitt reicht, in m: so weit wie die Schichten -- None ohne."""
+        linien = [s.linie for s in self.schichten if len(s.linie.punkte) >= 2]
+        if not linien:
+            return None
+        return min(li.x0 for li in linien), max(li.x1 for li in linien)
+
+    def hoehen(self, x: float, rechts: bool = False) -> List[Tuple[float, Schicht]]:
+        """Wo die Linien der Schichten bei ``x`` liegen, von oben nach unten, je mit Schicht."""
+        liste = [(h, s) for s in self.schichten if (h := s.linie.hoehe(x, rechts)) is not None]
+        liste.sort(key=lambda e: -e[0])
+        return liste
+
+    def gelaende(self, x: float, rechts: bool = False) -> Optional[float]:
+        """Wo das Gelände bei ``x`` liegt: die höchste Linie dort -- None neben dem Schnitt."""
+        h = self.hoehen(x, rechts)
+        return h[0][0] if h else None
+
+    def schicht_bei(self, x: float, y: float) -> Optional[Schicht]:
+        """Die Schicht am Punkt (x, y): die der nächsten Linie darüber -- None über dem Gelände."""
+        darueber = [s for h, s in self.hoehen(x) if h >= y - TOLERANZ]
+        return darueber[-1] if darueber else None
+
+    def saeule(self, x: float, unten: float,
+               rechts: bool = False) -> List[Tuple[Schicht, float, float]]:
+        """
+        Die Schichten über dem Punkt (x, unten), vom Gelände hinab: je
+        Schicht, von welcher Höhe bis zu welcher sie dort reicht, in m. Leer,
+        wenn der Punkt über dem Gelände liegt.
+        """
+        h = self.hoehen(x, rechts)
+        teile = []
+        for i, (oben, s) in enumerate(h):
+            if oben <= unten:
+                break
+            bis = max(h[i + 1][0], unten) if i + 1 < len(h) else unten
+            if oben > bis:
+                teile.append((s, oben, bis))
+        return teile
+
+    def flaechen(self, unten: float) -> List[Flaeche]:
+        """
+        Die Flächen der Schichten für das Bild, bis ``unten`` hinab: der
+        Schnitt in Streifen zwischen allen Knicken und Kreuzungen der Linien,
+        in jedem je Schicht ein Viereck von ihrer Linie bis zur nächsten
+        darunter -- so wie :meth:`schicht_bei` sie sieht.
+        """
+        breite = self.breite
+        if breite is None:
+            return []
+        stellen = {x for s in self.schichten for x, _ in s.linie.punkte} | set(self._kreuzungen())
+        xs = sorted(x for x in stellen | set(breite) if breite[0] <= x <= breite[1])
+        flaechen = []
+        for xa, xb in zip(xs, xs[1:]):
+            if xb - xa < TOLERANZ:
+                continue
+            reihe = [s.linie for _, s in self.hoehen((xa + xb) / 2)]
+            for i, linie in enumerate(reihe):
+                darunter = reihe[i + 1] if i + 1 < len(reihe) else None
+                ya, yb = linie.hoehe(xa, rechts=True), linie.hoehe(xb)
+                ua, ub = ((darunter.hoehe(xa, rechts=True), darunter.hoehe(xb)) if darunter
+                          else (unten, unten))
+                if None in (ya, yb, ua, ub) or (ya - ua) + (yb - ub) <= TOLERANZ:
+                    continue
+                flaechen.append(Flaeche(linie.name, ((xa, ya), (xb, yb), (xb, ub), (xa, ua))))
+        return flaechen
+
+    def _kreuzungen(self) -> Iterator[float]:
+        """Wo sich die Linien zweier Schichten kreuzen: x jeder Kreuzung, in m."""
+        for l1, l2 in combinations([s.linie for s in self.schichten], 2):
+            for a, b in zip(l1.geordnet, l1.geordnet[1:]):
+                for c, d in zip(l2.geordnet, l2.geordnet[1:]):
+                    x = _kreuzung(a, b, c, d)
+                    if x is not None:
+                        yield x
+
+
+def _kreuzung(a: Punkt, b: Punkt, c: Punkt, d: Punkt) -> Optional[float]:
+    """x des Punktes, in dem sich die Strecken a–b und c–d kreuzen -- None, wenn nicht."""
+    r = (b[0] - a[0], b[1] - a[1])
+    s = (d[0] - c[0], d[1] - c[1])
+    nenner = r[0] * s[1] - r[1] * s[0]
+    if abs(nenner) < 1e-12:
+        return None
+    t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / nenner
+    u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / nenner
+    if not (0.0 <= t <= 1.0 and 0.0 <= u <= 1.0):
+        return None
+    return a[0] + t * r[0]

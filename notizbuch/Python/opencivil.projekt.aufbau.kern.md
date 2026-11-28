@@ -1,5 +1,5 @@
 ---
-erzeugt: cdfa9c174538
+erzeugt: 701b6044eb99
 art: modul
 tags: [modul]
 ---
@@ -22,8 +22,9 @@ Was nur eine Art braucht, steht bei ihr: [[opencivil.projekt.aufbau.platte|platt
 [[opencivil.projekt.aufbau.durchstanzen|durchstanzen]],
 [[opencivil.projekt.aufbau.mauerwerk|mauerwerk]],
 [[opencivil.projekt.aufbau.grundbruch|grundbruch]],
-[[opencivil.projekt.aufbau.setzung|setzung]] und
-[[opencivil.projekt.aufbau.pfahl|pfahl]]. Bis 2026-10-17 stand alles in
+[[opencivil.projekt.aufbau.setzung|setzung]],
+[[opencivil.projekt.aufbau.pfahl|pfahl]] und
+[[opencivil.projekt.aufbau.boeschung|boeschung]]. Bis 2026-10-17 stand alles in
 einer Datei `aufbau.py` von ueber tausend Zeilen.
 
 ## Inhalt
@@ -213,6 +214,15 @@ def pfaehle(self) -> Dict[str, Pfahl]
 ```
 
 Die Pfähle, nach Kennung.
+
+#### Aufbau.boeschungen
+
+```python
+@property
+def boeschungen(self) -> Dict[str, Boeschungsobjekt]
+```
+
+Die Böschungen, nach Kennung.
 
 #### Aufbau.feld
 
@@ -677,6 +687,7 @@ Feldes; `mehr` fuer die Analyse.
 
 ## Braucht
 
+- [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.bereich]]
 - [[opencivil.core.einheiten]]
@@ -710,6 +721,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.balkensystem3d]]
+- [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.aufbau.erdbeben]]

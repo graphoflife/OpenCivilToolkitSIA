@@ -7,6 +7,7 @@
  *
  *   'punkt'    an einem Knoten           Feld `knoten` (eine Kennung)
  *   'linie'    von einem zum anderen     Felder `von`, `bis`
+ *   'zug'      ein offener Linienzug     Feld `knoten` (eine Liste)
  *   'flaeche'  ein Umriss aus Knoten     Feld `knoten` (eine Liste)
  *
  * Zwei Regeln gelten wie im Kern (`opencivil/projekt/netz.py`), damit das
@@ -61,6 +62,23 @@ export function auswahlTeil(schluessel) {
 
 /** Die Vorsilbe der Knoten: K1, K2 … -- in jeder Zeichnung dieselbe. */
 const KNOTEN = 'K';
+
+/**
+ * Die Formen aus einer Liste von Knoten, je mit ihrer kleinsten Zahl von
+ * Ecken: ein Umriss braucht drei, ein Linienzug zwei.
+ */
+const ECKEN = { flaeche: 3, zug: 2 };
+
+/**
+ * Die Strecken eines Elements, je `[s, e]`, aus den Orten seiner Knoten:
+ * eine Linie ist eine, ein Linienzug hat eine weniger als Ecken, ein Umriss
+ * schliesst mit der letzten zur ersten. Ein Punkt hat keine.
+ */
+export function streckenVon(form, orte) {
+  if (form === 'punkt') return [];
+  const n = form === 'flaeche' ? orte.length : orte.length - 1;
+  return Array.from({ length: Math.max(0, n) }, (_, i) => [orte[i], orte[(i + 1) % orte.length]]);
+}
 
 /** «Knoten K3»: ein Knoten heisst in jeder Zeichnung nach seiner Kennung -- für anderes null. */
 export function knotenname(kennung) {
@@ -171,7 +189,7 @@ export function cadModell({ arten, achsen, verbunden = false }) {
         if (e.von === alt) e.von = neu;
         if (e.bis === alt) e.bis = neu;
       }
-      if (art.form === 'flaeche') e.knoten = e.knoten.map((k) => (k === alt ? neu : k));
+      if (ECKEN[art.form]) e.knoten = e.knoten.map((k) => (k === alt ? neu : k));
     }
   }
 
@@ -198,8 +216,9 @@ export function cadModell({ arten, achsen, verbunden = false }) {
 
   /**
    * Löscht, was gewählt ist (Schlüssel wie in der Auswahl). Ein Element geht
-   * ganz. Eine Ecke geht aus ihrem Umriss, solange drei bleiben; eine Linie
-   * ohne ihr Ende ist keine mehr und geht ganz. Ein Knoten nimmt mit, was an
+   * ganz. Eine Ecke geht aus ihrem Umriss, solange drei bleiben, aus einem
+   * Linienzug, solange zwei bleiben; eine Linie ohne ihr Ende ist keine mehr
+   * und geht ganz. Ein Knoten nimmt mit, was an
    * ihm hängt. Knoten, an denen danach nichts mehr hängt, gehen mit -- wenn
    * vorher etwas an ihnen hing.
    */
@@ -217,14 +236,14 @@ export function cadModell({ arten, achsen, verbunden = false }) {
         const ref = verweise(art, e);
         const weg = (k, i) => knotenWeg.has(k) || Boolean(eckenWeg.get(e.kennung)?.has(i));
         const betroffen = ref.some(weg);
-        if (ziele.has(e.kennung) || (betroffen && art.form !== 'flaeche')) {
+        if (ziele.has(e.kennung) || (betroffen && !ECKEN[art.form])) {
           ref.forEach((k) => frei.add(k));
           return false;
         }
         if (!betroffen) return true;
         ref.forEach((k, i) => { if (weg(k, i)) frei.add(k); });
         e.knoten = ref.filter((k, i) => !weg(k, i));
-        if (new Set(e.knoten).size >= 3) return true;
+        if (new Set(e.knoten).size >= ECKEN[art.form]) return true;
         e.knoten.forEach((k) => frei.add(k));
         return false;
       });
@@ -333,7 +352,7 @@ export function cadModell({ arten, achsen, verbunden = false }) {
         kopie.kennung = naechsteKennung(z, art.vorsilbe);
         if (art.form === 'punkt') kopie.knoten = nach(e.knoten);
         if (art.form === 'linie') { kopie.von = nach(e.von); kopie.bis = nach(e.bis); }
-        if (art.form === 'flaeche') kopie.knoten = e.knoten.map(nach);
+        if (ECKEN[art.form]) kopie.knoten = e.knoten.map(nach);
         z[art.liste].push(kopie);
         neu.push(kopie.kennung);
       }

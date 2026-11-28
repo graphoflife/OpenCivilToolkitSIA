@@ -1,5 +1,5 @@
 ---
-erzeugt: b49c3dac9b05
+erzeugt: 0b1c2766a42b
 art: modul
 tags: [modul]
 ---
@@ -130,6 +130,7 @@ Wo der Knoten liegt – `None`, wenn es ihn nicht gibt.
 ## Gebraucht von
 
 - [[opencivil.mcp.sitzung]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.fachwerkmodell]]

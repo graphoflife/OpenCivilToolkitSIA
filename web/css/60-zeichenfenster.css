@@ -382,6 +382,8 @@
 .cad-entwurf { fill: var(--blau); fill-opacity: .07; stroke: var(--blau); stroke-width: 1.5; stroke-dasharray: 6 3; }
 .cad-entwurf-schluss { fill: none; stroke: var(--blau); stroke-opacity: .4; stroke-width: 1; stroke-dasharray: 2 3; }
 .cad-entwurfpunkt { fill: var(--blau); }
+/* Ein offener Linienzug füllt nicht, auch gewählt und im Entwurf nicht. */
+.cad-auswahl > .cad-offen, .cad-unter > .cad-offen, .cad-entwurf.cad-offen { fill: none; }
 .cad-verschoben { fill: none; stroke: var(--blau); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .cad-vektor { fill: none; stroke: var(--blau-tief); stroke-width: 1.2; stroke-dasharray: 5 3; }
 .cad-zetteltext {

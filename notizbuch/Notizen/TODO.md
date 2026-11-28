@@ -722,6 +722,21 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
 - [ ] **Zur Kenntnis – Mauerwerk:** Die Typen und Gewichte von Murfor
       stammen aus dem Mauerwerkshandbuch (S. 34), nicht von Bekaert
       selbst: dessen Seite nennt sie nicht ohne Produktblatt als PDF.
+- [ ] **Böschung: γ_g statt γ_r.** Der Plan nannte die Raumlast unter
+      Wasser γ_r. Das Werkzeug nennt sie γ_g, gesättigt, wie das Buch
+      (Kap. 1.4); unter dem Wasser zählt γ' = γ_g − γ_w. Vorschlag: so
+      lassen. Vorläufig: γ_g.
+- [ ] **Böschung: die Vorgaben einer Schicht.** Eine neue Schicht hat
+      γ = 20 und γ_g = 21 kN/m³, drainiert φ'_k = 30° und c'_k = 0,
+      undrainiert s_u,k = 50 kPa – wie beim Pfahl, γ_g eins darüber. Nach
+      Vorgabe, nicht nachgeschlagen. Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Böschung: jede Linie über die ganze Breite.** Schicht und
+      Grundwasserspiegel müssen von einem Rand des Schnitts zum anderen
+      reichen, sonst sagt es eine rote Meldung; die Breite geben die
+      Schichten zusammen. Eine Schicht, die auskeilt, zeichnet man, indem
+      ihre Linie auf die der nächsten trifft und mit ihr weiterläuft.
+      Vorschlag: so lassen – so ist an jeder Stelle klar, welcher Boden
+      dort liegt. Vorläufig: so.
 
 ## Wünsche vom 2026-11-20
 

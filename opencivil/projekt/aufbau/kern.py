@@ -15,8 +15,9 @@ Was nur eine Art braucht, steht bei ihr: :mod:`~opencivil.projekt.aufbau.platte`
 :mod:`~opencivil.projekt.aufbau.durchstanzen`,
 :mod:`~opencivil.projekt.aufbau.mauerwerk`,
 :mod:`~opencivil.projekt.aufbau.grundbruch`,
-:mod:`~opencivil.projekt.aufbau.setzung` und
-:mod:`~opencivil.projekt.aufbau.pfahl`. Bis 2026-10-17 stand alles in
+:mod:`~opencivil.projekt.aufbau.setzung`,
+:mod:`~opencivil.projekt.aufbau.pfahl` und
+:mod:`~opencivil.projekt.aufbau.boeschung`. Bis 2026-10-17 stand alles in
 einer Datei ``aufbau.py`` von ueber tausend Zeilen.
 """
 
@@ -53,6 +54,7 @@ from opencivil.stabwerk.rechnung import Balkensystem
 from opencivil.stabwerk3d.rechnung import Balkensystem3d
 from opencivil.decke.werk import Deckensystem
 from opencivil.fachwerkmodell.werk import Fachwerksystem
+from opencivil.boeschung.werk import Boeschungsobjekt
 from opencivil.mauerwerk.werk import Mauerwerkswand
 
 if TYPE_CHECKING:
@@ -259,6 +261,11 @@ class Aufbau:
     def pfaehle(self) -> Dict[str, Pfahl]:
         """Die Pfähle, nach Kennung."""
         return self.objekte("pfahl")
+
+    @property
+    def boeschungen(self) -> Dict[str, Boeschungsobjekt]:
+        """Die Böschungen, nach Kennung."""
+        return self.objekte("boeschung")
 
     def feld(self, feld: str) -> Dict[str, Nachweis]:
         """

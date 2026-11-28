@@ -34,7 +34,7 @@
 
 import { nachBild, pfad } from './cad_ansicht.js';
 import {
-  abstand, auswahlTeil, aufStrecke, flaecheVon, innen, schnitt,
+  abstand, auswahlTeil, aufStrecke, flaecheVon, innen, schnitt, streckenVon,
 } from './cad_modell.js';
 import { NAEHE } from './cad_eingabe.js';
 import { el, svgEl } from './dom.js';
@@ -135,8 +135,9 @@ export function treffer(a, bild) {
     if (art.form === 'punkt' && !teile) {
       const d = abstand(bild, orte[0]);
       if (d <= radius(art, e)) punkte.push({ kennung: e.kennung, d });
-    } else if (art.form === 'linie') {
-      const d = abstand(bild, aufStrecke(bild, orte[0], orte[1]).q);
+    } else if (art.form === 'linie' || art.form === 'zug') {
+      // Ein Linienzug trifft wie eine Linie, an seinem nächsten Stück.
+      const d = Math.min(...streckenVon(art.form, orte).map(([s, t]) => abstand(bild, aufStrecke(bild, s, t).q)));
       if (d <= radius(art, e)) linien.push({ kennung: e.kennung, d });
     } else {
       // Eine Fläche, auch ein Punkt mit Fläche: getroffen, wo sie Fläche hat, nicht in ihrem Loch.
@@ -232,8 +233,11 @@ export function rahmenWaehlen(a, start, ende, dazu) {
     const teile = bildteile(a, art, e);
     let gewaehlt;
     if (art.form === 'punkt' && !teile) gewaehlt = streckeImRechteck(orte[0], orte[0], rechteck, true);
-    else if (art.form === 'linie') gewaehlt = streckeImRechteck(orte[0], orte[1], rechteck, ganz);
-    else {
+    else if (art.form === 'linie' || art.form === 'zug') {
+      const strecken = streckenVon(art.form, orte);
+      gewaehlt = ganz ? strecken.every(([s, t]) => streckeImRechteck(s, t, rechteck, true))
+        : strecken.some(([s, t]) => streckeImRechteck(s, t, rechteck, false));
+    } else {
       // Eine Fläche, auch ein Punkt mit Fläche: der Rand seines Lochs ist auch Rand.
       const [aussen, ...loecher] = teile || [orte];
       const kanten = (t) => t.map((x, i) => [x, t[(i + 1) % t.length]]);
@@ -291,7 +295,9 @@ export function hervorheben(a, kennungen, klasse) {
     const orte = m.verweise(art, e).map((k) => lagen.get(k));
     if (orte.some((p) => !p)) continue;
     if (!ganz) {
-      g.prepend(svgEl('path', { d: pfad(a.v, orte, art.form === 'flaeche'), class: 'cad-eigner' }));
+      g.prepend(svgEl('path', {
+        d: pfad(a.v, orte, art.form === 'flaeche'), class: art.form === 'zug' ? 'cad-eigner cad-offen' : 'cad-eigner',
+      }));
       continue;
     }
     const teile = teileVon(a, art, e);
@@ -302,7 +308,7 @@ export function hervorheben(a, kennungen, klasse) {
       const r = Math.max(5, (a.adapter.trefferradius?.(a, art, e) || 0) * a.v.massstab + 3);
       g.append(svgEl('circle', { cx: x, cy: y, r }));
     } else {
-      g.append(svgEl('path', { d: pfad(a.v, orte, art.form === 'flaeche') }));
+      g.append(svgEl('path', { d: pfad(a.v, orte, art.form === 'flaeche'), class: art.form === 'zug' ? 'cad-offen' : '' }));
     }
   }
   return g;

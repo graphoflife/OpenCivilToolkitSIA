@@ -538,12 +538,13 @@ export function mitBild(werte, art) {
 
 /**
  * Wie der Boden trägt, drainiert oder undrainiert -- derselbe Schalter im
- * Pfahl und im Grundbruch (Benutzer, 2026-11-19). Die Stellungen und was sie
- * heissen, kommen aus dem Kern (`katalog.verhalten`).
+ * Pfahl, im Grundbruch und in der Böschung (Benutzer, 2026-11-19). Die
+ * Stellungen und was sie heissen, kommen aus dem Kern (`katalog.verhalten`);
+ * für mehrere Schichten mit verschiedenem Verhalten mit «Var».
  */
 export function verhaltenSchalter(gewaehlt, setzen) {
   return wahlSchalter({
-    werte: katalog('verhalten'), gewaehlt, setzen,
+    werte: mitVar(katalog('verhalten'), gewaehlt), gewaehlt, setzen,
     titel: 'Drainiert mit wirksamen Spannungen, undrainiert mit totalen',
   });
 }

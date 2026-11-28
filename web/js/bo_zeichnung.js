@@ -1,0 +1,243 @@
+/**
+ * bo_zeichnung.js -- das Zeichenfenster einer Böschung: Adapter und Seitenleiste.
+ *
+ * Gezeichnet wird die Böschung im Schnitt, in Metern, x nach rechts und y
+ * nach oben: je Schicht die Linie ihrer Oberkante, als Linienzug Punkt um
+ * Punkt von einem Rand des Schnitts zum anderen, und der
+ * Grundwasserspiegel ebenso. Senkrecht springen darf eine Linie, zurück
+ * laufen nicht -- das sagt der Kern. Alles hängt an Knoten (`verbunden`):
+ * wer den Fuss der Böschung verschiebt, verschiebt ihn in jeder Linie, die
+ * durch ihn geht.
+ *
+ * DER BODEN steht an der Schicht: wählt man ihre Linie, zeigt die Leiste
+ * ihr Verhalten -- drainiert oder undrainiert -- und darunter die Werte, die
+ * dieses liest (`katalog.boeschung.boden`); vor dem Zeichnen dieselben
+ * Felder für die nächste Schicht.
+ *
+ * WAS DER KERN SAGT:
+ * Anfrage `boeschung_zeichnung`: die Meldungen und je Schicht ihre Fläche --
+ * wie weit sie hinunter reicht, weiss nur er. Sie gelten nur, solange die
+ * Zeichnung dieselbe ist, nach der gefragt wurde; bis die nächste Antwort
+ * da ist, stehen sie blass.
+ *
+ * Das Bild steht in `bo_bild.js`. Gerechnet wird hier nichts; Einheiten und
+ * Grenzen der Felder sagt der Kern (`katalog.felder`).
+ */
+
+import { api } from './api.js';
+import { VAR, verhaltenSchalter, wahlBlock } from './bausteine.js';
+import { zahlText } from './cad_ansicht.js';
+import {
+  auswahlEigenschaften, cadApp, cadBereichMitListe, meldungenJe, meldungszeilen, teilname, umrissVon, vorgabe,
+  zahlfeldMitVar, zugleich,
+} from './cad_app.js';
+import { cadZeile } from './cad_palette.js';
+import { boeschung } from './bo_bild.js';
+import { el } from './dom.js';
+import {
+  eintragVon, feldangabe, katalog, zustand,
+} from './zustand.js';
+
+/** Was die Arten heissen, je Liste -- einzeln und mehrere. */
+const NAMEN = {
+  grundwasser: ['Grundwasserspiegel', 'Grundwasserspiegel'],
+  schichten: ['Schicht', 'Schichten'],
+};
+
+/**
+ * Die Arten der Böschung, ihre Vorsilben vom Kern (`VORSILBEN` in
+ * opencivil/projekt/boeschung.py). Der Grundwasserspiegel vor den
+ * Schichten: liegt er auf einer ihrer Linien, trifft ein Klick ihn.
+ */
+function arten() {
+  const vorsilben = katalog('boeschung', 'vorsilben');
+  return [['grundwasser', 'zug'], ['schichten', 'zug']].map(([liste, form], rang) => ({
+    liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
+  }));
+}
+
+/** Meter und ein Raster bis 5 m: ein Hang ist grösser als eine Wand. */
+const EINSTELLUNG = {
+  werkzeuge: [
+    { name: 'schicht', text: 'Schicht', zeichen: 'cad-schicht', taste: 's', form: 'zug',
+      titel: 'Schicht – die Linie ihrer Oberkante, Punkt um Punkt von einem Rand des Schnitts zum anderen; '
+        + 'die oberste ist das Gelände' },
+    { name: 'grundwasser', text: 'Grundwasser', zeichen: 'cad-grundwasser', taste: 'w', form: 'zug',
+      titel: 'Grundwasser – der Spiegel, Punkt um Punkt von einem Rand des Schnitts zum anderen' },
+    { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
+  ],
+  einheit: 'm',
+  raster: { stufen: [0.1, 0.25, 0.5, 1, 2, 5], vorgabe: 0.5 },
+  stellen: 2,
+  massstab: [0.2, 20000],
+  verbunden: true,
+};
+
+/** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
+const LISTE_VON = { schicht: 'schichten', grundwasser: 'grundwasser' };
+
+/** Um wie viel die Pfeile eines Feldes des Bodens die Zahl ändern. */
+const SCHRITT = {
+  gamma: 0.5, gamma_g: 0.5, phi_k: 1, c_k: 1, s_u: 5,
+};
+
+/** Was beim Darüberfahren über einem Feld des Bodens steht, wo sein Name nicht alles sagt. */
+const TITEL = { gamma: 'Über dem Grundwasserspiegel, feucht', gamma_g: 'Unter dem Grundwasserspiegel' };
+
+// ===========================================================================
+// Das Fenster einer Böschung
+// ===========================================================================
+
+/** Die Zeichenfenster der Böschungen, je Kennung eines (cad_app.js); ihr Zustand hängt als `a.bo` daran. */
+const fensterVon = cadApp('bo', adapter, (a) => { a.bo = a.adapter.bo; });
+
+/** Das Zeichenfenster einer Böschung, samt der Liste darunter. Die Tafel ruft das bei jedem Neubau. */
+export function zeichenbereich(eintrag, listeBauen) {
+  return cadBereichMitListe(fensterVon(eintrag.kennung), listeBauen);
+}
+
+/** Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns. */
+function vorgabenNeu() {
+  const vorlage = (klasse) => structuredClone(katalog('vorlagen', klasse));
+  return { schichten: vorlage('boeschungsschicht'), grundwasser: vorlage('grundwasser') };
+}
+
+/**
+ * Was der Adapter einer Böschung über die gemeinsame Grundlage hinaus weiss
+ * (cad_app.js). Den Kern fragt er nach der Zeichnung (Anfrage
+ * `boeschung_zeichnung`).
+ */
+function adapter(kennung) {
+  const bo = { kennung, vorgaben: vorgabenNeu(), vorsilben: katalog('boeschung', 'vorsilben') };
+  return {
+    bo,
+    einstellung: EINSTELLUNG,
+    achsen: ['x', 'y'],
+    arten: arten(),
+    name: teilname,
+    neuText: (a, werkzeug) => EINSTELLUNG.werkzeuge.find((w) => w.name === werkzeug)?.text || '',
+    punktAnlegen: () => null,
+    zugAnlegen,
+    zeichnen,
+    umriss: () => umrissVon((eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [30, 15]]),
+    fragen: () => api.boeschungZeichnung(zustand.projekt, kennung),
+    nehmen: (_, antwort) => antwort.uebersicht,
+    eigenschaften,
+    neuEigenschaften,
+  };
+}
+
+/** Ein Linienzug wird eine Schicht oder ein Grundwasserspiegel, nach der Vorlage des Werkzeugs. */
+function zugAnlegen(a, z, knoten, werkzeug) {
+  const liste = LISTE_VON[werkzeug];
+  const kennung = a.modell.naechsteKennung(z, a.bo.vorsilben[liste]);
+  z[liste].push({ ...structuredClone(a.bo.vorgaben[liste]), kennung, knoten });
+  return kennung;
+}
+
+/**
+ * Die Böschung, darüber rot, was der Kern an einer Linie beanstandet -- mit
+ * den Flächen der letzten Antwort, blass, solange sie zu einer früheren
+ * Zeichnung gehört.
+ */
+function zeichnen(a, g) {
+  const z = eintragVon(a.bo.kennung);
+  if (!z) return;
+  const { antwort } = a.adapter.kern;
+  g.append(boeschung(a.v, z, {
+    ...meldungenJe(a), flaechen: antwort?.flaechen || [], alt: antwort?.fassung !== zustand.fassung,
+    boden: bodenText,
+  }));
+}
+
+// ===========================================================================
+// Der Boden einer Schicht
+// ===========================================================================
+
+/** Welche Werte der Boden mit diesem Verhalten liest, in der Folge des Kerns. */
+const werteVon = (verhalten) => katalog('boeschung', 'boden')[verhalten] || [];
+
+/**
+ * Der Boden einer Schicht in Worten, mit den Zeichen und Einheiten des
+ * Kerns: «drainiert, γ = 20 kN/m³, γ_g = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa»
+ * -- nur die Werte, die ihr Verhalten liest; Grad ohne Abstand, wie auf
+ * den Kacheln (kapitel.js).
+ */
+export function bodenText(s) {
+  const verhalten = katalog('verhalten').find((v) => v.wert === s.verhalten)?.beschriftung ?? s.verhalten;
+  return [verhalten, ...werteVon(s.verhalten).map((feld) => {
+    const angabe = feldangabe('boeschungsschicht', feld);
+    return `${angabe.zeichen} = ${zahlText(s[feld], 1)}${angabe.einheit === '°' ? '' : ' '}${angabe.einheit}`;
+  })].join(', ');
+}
+
+/**
+ * Wogegen ein Feld mehrerer gewählter Schichten prüft: gegen die Zahl, die
+ * alle zugleich einhalten -- die kleinste, wo ein anderes Feld es nach oben
+ * begrenzt (`bis_feld`), die grösste, wo nach unten (`ab_felder`). So weist
+ * schon das Feld γ eine Zahl über einem der γ_g ab.
+ */
+function nebenDer(angabe, gewaehlt) {
+  const je = (feld, f) => ({ [feld]: f(...gewaehlt.map((e) => e[feld])) });
+  return Object.assign({}, angabe.bis_feld ? je(angabe.bis_feld.feld, Math.min) : {},
+    ...(angabe.ab_felder || []).map((g) => je(g.feld, Math.max)));
+}
+
+/**
+ * Die Felder des Bodens, für die Vorlage des Werkzeugs wie für gewählte
+ * Schichten (`gewaehlt`): das Verhalten, darunter die Werte, die es liest --
+ * bei verschiedenem Verhalten nur die, die alle lesen.
+ */
+function bodenFelder(gewaehlt, wert, setzen) {
+  const verhalten = wert('verhalten');
+  const felder = verhalten === VAR
+    ? werteVon(gewaehlt[0].verhalten).filter((f) => gewaehlt.every((s) => werteVon(s.verhalten).includes(f)))
+    : werteVon(verhalten);
+  return [
+    wahlBlock('Verhalten', verhaltenSchalter(verhalten, setzen('verhalten'))),
+    ...felder.map((feld) => {
+      const angabe = feldangabe('boeschungsschicht', feld);
+      return cadZeile(angabe.zeichen, zahlfeldMitVar({
+        wert: wert(feld), schritt: SCHRITT[feld], angabe, titel: TITEL[feld] || angabe.heisst,
+        neben: nebenDer(angabe, gewaehlt), beiAenderung: setzen(feld),
+      }), angabe.einheit || '');
+    }),
+  ];
+}
+
+// ===========================================================================
+// Die Seitenleiste
+// ===========================================================================
+
+/** Die Felder für das, was ein Werkzeug als Nächstes anlegt: den Boden der nächsten Schicht. */
+function neuEigenschaften(a, werkzeug) {
+  if (werkzeug !== 'schicht') return { inhalt: [], schluessel: werkzeug };
+  const v = a.bo.vorgaben.schichten;
+  const { wert, setzen } = vorgabe(a, v);
+  return { inhalt: bodenFelder([v], wert, setzen), schluessel: JSON.stringify([werkzeug, v]) };
+}
+
+/** Was gewählt ist (cad_app.js): Knoten mit ihrer Lage, Schichten mit ihrem Boden, der Grundwasserspiegel. */
+function eigenschaften(a) {
+  return auswahlEigenschaften(a, { schichten: schichtEigenschaften, grundwasser: wasserEigenschaften });
+}
+
+/** Gewählte Schichten: ihr Boden, darunter, was der Kern zu ihnen sagt. */
+function schichtEigenschaften(a, z, kennungen) {
+  const { gewaehlt, wert, setzen } = zugleich(a, z, 'schichten', kennungen);
+  return {
+    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Schichten`,
+    inhalt: [...bodenFelder(gewaehlt, wert, setzen), ...meldungszeilen(a, kennungen)],
+  };
+}
+
+/** Gewählte Grundwasserspiegel: ohne Felder, nur was der Kern zu ihnen sagt. */
+function wasserEigenschaften(a, z, kennungen) {
+  const meldungen = meldungszeilen(a, kennungen);
+  return {
+    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Grundwasserspiegel`,
+    inhalt: meldungen.length ? meldungen : [el('p.cad-hinweis-klein', {
+      text: 'Unter dem Spiegel zählt jede Schicht gesättigt, mit γ_g. Seine Punkte verschiebt man mit V.',
+    })],
+  };
+}

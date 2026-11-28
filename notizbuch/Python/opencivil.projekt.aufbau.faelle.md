@@ -1,5 +1,5 @@
 ---
-erzeugt: 24ace4823f76
+erzeugt: 58a263562f4b
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,7 @@ Hinweis sagt es.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.balkensystem]]
+- [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
 - [[opencivil.projekt.aufbau.mauerwerk]]

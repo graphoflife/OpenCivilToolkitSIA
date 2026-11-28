@@ -1,0 +1,87 @@
+---
+erzeugt: 396a9705b7db
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/boeschung/pruefen.py
+> was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.
+> Paket [[opencivil.boeschung]] · [Quelltext](../../opencivil/boeschung/pruefen.py)
+
+## VERANTWORTUNG
+
+Die Meldungen der Zeichnung, in dieser Folge:
+
+- noch keine Schicht: grau;
+- eine Linie, aus der sich nichts lesen lässt – mit nur einem Punkt,
+  senkrecht, zurück laufend: rot;
+- eine Linie, die nicht über die ganze Breite des Schnitts reicht: rot. Die
+  Breite geben die Schichten zusammen, von der Linie, die am weitesten
+  links beginnt, bis zu der, die am weitesten rechts endet; auch der
+  Grundwasserspiegel muss sie ganz überspannen;
+- mehr als ein Grundwasserspiegel: rot;
+- ein Boden ohne Festigkeit – drainiert ohne Reibung und ohne Kohäsion,
+  undrainiert ohne Scherfestigkeit: rot.
+
+Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
+(Benutzer, 2026-11-19). Ein Verweis ins Leere – ein Knoten, den es nicht
+gibt – meldet schon der Aufbau ([[opencivil.projekt.aufbau.boeschung]]).
+Die Zeichnung prüft [[opencivil.boeschung.pruefen#zeichnung_pruefen|zeichnung_pruefen]], den Boden [[opencivil.boeschung.pruefen#boden_pruefen|boden_pruefen]]:
+ein Boden ohne Festigkeit hält die Rechnung an, die Flächen der Schichten
+zeigt das Bild trotzdem.
+
+## Inhalt
+
+### zeichnung_pruefen
+
+```python
+def zeichnung_pruefen(b: Boeschung) -> List[Meldung]
+```
+
+Was an den Linien nicht stimmt oder fehlt, siehe Dateikopf – leer, wenn sie taugen.
+
+### boden_pruefen
+
+```python
+def boden_pruefen(b: Boeschung) -> List[Meldung]
+```
+
+Jede Schicht, deren Boden nichts trägt.
+
+### _linie
+
+```python
+def _linie(wer: str, linie: Linie) -> Optional[Meldung]
+```
+
+Eine Linie, aus der sich keine Höhe lesen lässt – None, wenn sie taugt.
+
+### _breite
+
+```python
+def _breite(b: Boeschung, linien: List[Tuple[str, Linie]]) -> List[Meldung]
+```
+
+Jede Linie, die nicht über die ganze Breite des Schnitts reicht.
+
+### _festigkeit
+
+```python
+def _festigkeit(s: Schicht) -> Optional[Meldung]
+```
+
+Ein Boden, der nichts trägt – None, wenn er Festigkeit hat.
+
+
+## Konstanten
+
+- `KEINE_SCHICHT = 'Noch keine Schicht – ihre Oberkante mit dem Werkzeug «Schicht» zeich…` – Was der Zeichnung fehlt, solange sie keine Schicht hat.
+
+## Braucht
+
+- [[opencivil.boeschung.modell]]
+- [[opencivil.geotechnik.verhalten]]
+- [[opencivil.stabwerk.system]]
+
+## Gebraucht von
+
+- [[opencivil.boeschung.werk]]

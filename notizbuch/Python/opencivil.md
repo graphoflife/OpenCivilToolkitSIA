@@ -1,5 +1,5 @@
 ---
-erzeugt: 311736add9b8
+erzeugt: 91e3b307e841
 art: modul
 tags: [modul]
 ---
@@ -51,6 +51,7 @@ alldem die Formelsammlung und diese Seiten.
 
 - [[opencivil.bericht]] – was aus einer Loesung zu lesen ist.
 - [[opencivil.bewehrungssuche]] – die Bewehrung suchen statt sie zu setzen.
+- [[opencivil.boeschung]] – die Stabilität einer Böschung, im Schnitt.
 - [[opencivil.core]] – das Geruest, auf dem jede Rechnung steht.
 - [[opencivil.decke]] – Stahlbetondecken nach der Streifenmethode.
 - [[opencivil.durchstanzen]] – der Durchstanznachweis nach SIA 262:2025, 4.3.6.

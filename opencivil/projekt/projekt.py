@@ -55,9 +55,10 @@ from opencivil.projekt.durchstanzen import DurchstanzEintrag
 from opencivil.projekt.decke import DeckeEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.mauerwerk import MauerwerkEintrag
+from opencivil.projekt.boeschung import BoeschungEintrag
 from opencivil.projekt.aufbau import (
-    ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, DECKE, DURCHSTANZEN, ERDBEBEN, FACHWERKMODELL,
-    GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG, Aufbau, aufbauen,
+    ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN,
+    FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG, Aufbau, aufbauen,
 )
 
 
@@ -154,6 +155,9 @@ class Projekt(Beschreibung):
 
     pfaehle: List[PfahlEintrag] = field(default_factory=list)
     """Einzelpfähle: Bohr- und Mikropfähle mit äusserem und innerem Widerstand."""
+
+    boeschungen: List[BoeschungEintrag] = field(default_factory=list)
+    """Böschungen im Schnitt, aus Schichten und Grundwasser -- für ihre Stabilität."""
 
     erdbeben: List[ErdbebenEintrag] = field(default_factory=list)
     """Gebäude im Erdbeben, nach dem Ersatzkraftverfahren -- Geschosse, jedes mit seinem Kern."""
@@ -608,6 +612,15 @@ class Projekt(Beschreibung):
                         PfahlEintrag(kennung=self.freie_kennung(PFAHL.vorsilbe), name=name,
                                      wasser=erstes_material(self.materialien, "fluessigkeit")))
         self.pfaehle.append(eintrag)
+        return eintrag
+
+    def boeschung(self, name: str) -> BoeschungEintrag:
+        """
+        Eine leere Böschung. Gezeichnet wird danach mit dem Baukasten des
+        Eintrags -- ``schicht``, ``grundwasserspiegel`` --, Koordinaten in m.
+        """
+        eintrag = BoeschungEintrag(kennung=self.freie_kennung(BOESCHUNG.vorsilbe), name=name)
+        self.boeschungen.append(eintrag)
         return eintrag
 
     def gebaeude(self, name: str, **felder: Any) -> ErdbebenEintrag:

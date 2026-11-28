@@ -21,12 +21,12 @@ from typing import Any, Callable, Dict, Optional
 from opencivil.core.rechenwerk import Loesung
 from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau import (
-    ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, DECKE, DURCHSTANZEN, ERDBEBEN, FACHWERKMODELL,
-    GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG,
+    ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN,
+    FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG,
 )
 from opencivil.web import (
-    balkendaten, deckendaten, durchstanzdaten, erdbebendaten, fachwerkdaten, grundbruchdaten,
-    mauerwerkdaten, pfahldaten, setzungsdaten,
+    balkendaten, boeschungsdaten, deckendaten, durchstanzdaten, erdbebendaten, fachwerkdaten,
+    grundbruchdaten, mauerwerkdaten, pfahldaten, setzungsdaten,
 )
 
 
@@ -83,6 +83,7 @@ ZEICHENDATEN: Dict[str, Optional[Callable[[Aufbau, str, Loesung], Any]]] = {
     GRUNDBRUCH.name: grundbruchdaten.situation,
     SETZUNG.name: setzungsdaten.situation,
     PFAHL.name: pfahldaten.situation,
+    BOESCHUNG.name: boeschungsdaten.zeichnung,
     ERDBEBEN.name: erdbebendaten.ansicht,
 }
 

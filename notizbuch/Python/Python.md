@@ -1,5 +1,5 @@
 ---
-erzeugt: cd066850267a
+erzeugt: d123a1d605d6
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -18,6 +18,11 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.bewehrungssuche.buegel]] – die Querkraftbewehrung suchen.
     - [[opencivil.bewehrungssuche.dicke]] – die duennste Platte suchen.
     - [[opencivil.bewehrungssuche.laengs]] – die Laengsbewehrung suchen.
+- [[opencivil.boeschung]] – die Stabilität einer Böschung, im Schnitt.
+    - [[opencivil.boeschung.herleitung]] – wie eine Böschung ihre Rechnung aufschreibt.
+    - [[opencivil.boeschung.modell]] – eine Böschung im Schnitt: ihre Schichten und ihr Grundwasser.
+    - [[opencivil.boeschung.pruefen]] – was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.
+    - [[opencivil.boeschung.werk]] – eine Böschung im Rechenwerk.
 - [[opencivil.core]] – das Geruest, auf dem jede Rechnung steht.
     - [[opencivil.core.berechnung]] – Berechnungen als Objekte.
     - [[opencivil.core.bereich]] – wo eine Zahl liegen muss.
@@ -213,6 +218,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
       - [[opencivil.projekt.aufbau.aus_system]] – die Lastfaelle einer Querschnittsanalyse aus einem Balkensystem.
       - [[opencivil.projekt.aufbau.balkensystem]] – ein Balkensystem wird Rechnung.
       - [[opencivil.projekt.aufbau.balkensystem3d]] – ein 3D-Balkensystem wird Rechnung.
+      - [[opencivil.projekt.aufbau.boeschung]] – eine Böschung wird Rechnung.
       - [[opencivil.projekt.aufbau.decke]] – eine Decke wird Rechnung.
       - [[opencivil.projekt.aufbau.durchstanzen]] – eine Durchstanzstelle wird Rechnung.
       - [[opencivil.projekt.aufbau.erdbeben]] – ein Gebaeude im Erdbeben wird Rechnung.
@@ -229,9 +235,11 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
+    - [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
     - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
     - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
     - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
+    - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.durchstanzen]] – ein Durchstanznachweis, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.eintraege]] – die Teile einer Projektbeschreibung.
@@ -329,6 +337,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.web.anzeige]] – Zahlen und Zeilen, wie die Oberflaeche sie zeigt.
     - [[opencivil.web.api]] – Uebersetzung der Rechenergebnisse nach JSON.
     - [[opencivil.web.balkendaten]] – was die Oberflaeche von einem Balkensystem zeigt.
+    - [[opencivil.web.boeschungsdaten]] – was die Oberflaeche von einer Boeschung zeichnet.
     - [[opencivil.web.bruecke]] – Welche Dateien der Browser laden muss.
     - [[opencivil.web.deckendaten]] – was die Oberflaeche von einer Decke zeichnet.
     - [[opencivil.web.diagrammdaten]] – was die Oberflaeche zeichnet, als JSON.

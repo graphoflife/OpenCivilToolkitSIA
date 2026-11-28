@@ -1,5 +1,5 @@
 ---
-erzeugt: 2874e965dc96
+erzeugt: 8b0addf6e2a1
 art: modul
 tags: [modul]
 ---
@@ -49,11 +49,16 @@ def erklaerung(self) -> str
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.modell]]
+- [[opencivil.boeschung.pruefen]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.pfahl]]
+- [[opencivil.projekt.beispiele_boeschung]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.web.api]]
+- [[opencivil.web.boeschungsdaten]]

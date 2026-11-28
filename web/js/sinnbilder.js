@@ -21,6 +21,7 @@
  */
 
 import { svgEl } from './dom.js';
+import { ZEICHEN as BOESCHUNG } from './sinnbilder_boeschung.js';
 import { ZEICHEN as MAUERWERK } from './sinnbilder_mauerwerk.js';
 
 const ACHSEN = 'M4 20h16 M4 20V4';
@@ -841,7 +842,7 @@ const ZEICHEN = {
   },
 };
 
-for (const [name, zeichen] of Object.entries(MAUERWERK)) {
+for (const [name, zeichen] of [...Object.entries(MAUERWERK), ...Object.entries(BOESCHUNG)]) {
   if (ZEICHEN[name]) throw new Error(`sinnbilder.js: das Zeichen «${name}» gibt es schon.`);
   ZEICHEN[name] = zeichen;
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 62b420af1f42
+erzeugt: 274629977f7e
 art: modul
 tags: [modul]
 ---
@@ -453,6 +453,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.werk]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.rechenwerk]]

@@ -43,7 +43,7 @@
 
 import { nachBild, nachWelt, richtungImBild } from './cad_ansicht.js';
 import {
-  abstand, aufGerade, aufStrecke, entlang, kreuzung, minus, mitte, rund, skalar,
+  abstand, aufGerade, aufStrecke, entlang, kreuzung, minus, mitte, rund, skalar, streckenVon,
 } from './cad_modell.js';
 import { svgEl } from './dom.js';
 
@@ -89,8 +89,8 @@ export function eingabeLeeren(pe) {
 
 /**
  * Die Ziele des Fangens -- je Stand der Zeichnung einmal gesammelt:
- * Knoten, Strecken (Linien und Kanten der Flächen), deren Mitten und die
- * Schnittpunkte der Strecken.
+ * Knoten, Strecken (Linien, Stücke der Linienzüge und Kanten der Flächen),
+ * deren Mitten und die Schnittpunkte der Strecken.
  */
 export function ziele(a) {
   if (a.zielcache?.version === a.version) return a.zielcache;
@@ -100,17 +100,11 @@ export function ziele(a) {
   const knoten = (z.knoten || []).map((k) => ({ kennung: k.kennung, p: m.lage(k) }));
   const strecken = [];
   for (const { art, e } of m.elemente(z)) {
-    if (art.form === 'linie') {
-      const s = lagen.get(e.von);
-      const t = lagen.get(e.bis);
-      if (s && t) strecken.push({ s, e: t, quelle: e.kennung, art });
-    } else if (art.form === 'flaeche') {
-      const punkte = e.knoten.map((k) => lagen.get(k));
-      if (punkte.some((p) => !p)) continue;
-      punkte.forEach((p, i) => strecken.push({
-        s: p, e: punkte[(i + 1) % punkte.length], quelle: e.kennung, kante: i, art,
-      }));
-    }
+    const punkte = m.verweise(art, e).map((k) => lagen.get(k));
+    if (punkte.some((p) => !p)) continue;
+    streckenVon(art.form, punkte).forEach(([s, t], i) => strecken.push({
+      s, e: t, quelle: e.kennung, kante: i, art,
+    }));
   }
   const mitten = strecken.map((st) => ({ p: mitte(st.s, st.e), st }));
   const schnitte = [];
