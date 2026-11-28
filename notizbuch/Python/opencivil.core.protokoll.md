@@ -1,5 +1,5 @@
 ---
-erzeugt: b6f933eb432d
+erzeugt: bc4cf2c061c2
 art: modul
 tags: [modul]
 ---
@@ -610,6 +610,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]
+- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]

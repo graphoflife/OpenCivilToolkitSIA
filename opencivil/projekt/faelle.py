@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Tuple
 
 from opencivil.projekt.eintraege import Beschreibung
+from opencivil.projekt.lesen import lesen
 from opencivil.projekt.netz import neue_kennung
 
 
@@ -54,6 +55,9 @@ class LastkombinationEintrag(Beschreibung):
 class MitFaellen:
     """Der Baukasten der Faelle -- fuer ein Bauteil mit ``lastfaelle`` und ``kombinationen``."""
 
+    KOMBINATION: type = LastkombinationEintrag
+    """Die Klasse seiner Kombinationen -- die Wand gibt ihren eine Art."""
+
     lastfaelle: List[LastfallEintrag]
     kombinationen: List[LastkombinationEintrag]
 
@@ -63,11 +67,15 @@ class MitFaellen:
         self.lastfaelle.append(eintrag)
         return eintrag
 
-    def kombination(self, name: str, *faktoren: Tuple[Any, float]) -> LastkombinationEintrag:
-        """Eine Kombination -- je Lastfall (Eintrag oder Kennung) ein Beiwert: ``(g, 1.35), (w, 1.5)``."""
-        eintrag = LastkombinationEintrag(
+    def kombination(self, name: str, *faktoren: Tuple[Any, float],
+                    **felder: Any) -> LastkombinationEintrag:
+        """
+        Eine Kombination -- je Lastfall (Eintrag oder Kennung) ein Beiwert:
+        ``(g, 1.35), (w, 1.5)``; was die Klasse sonst hat, als Stichwort.
+        """
+        eintrag = lesen(self.KOMBINATION, felder, f"Kombination '{name}'", self.KOMBINATION(
             kennung=neue_kennung(self, "LK", (k.kennung for k in self.kombinationen)), name=name,
-            faktoren={kennung_von(lf): float(beiwert) for lf, beiwert in faktoren})
+            faktoren={kennung_von(lf): float(beiwert) for lf, beiwert in faktoren}))
         self.kombinationen.append(eintrag)
         return eintrag
 

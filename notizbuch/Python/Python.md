@@ -1,5 +1,5 @@
 ---
-erzeugt: 620c71dd0f6d
+erzeugt: e975dc1a8f22
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -121,6 +121,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.material.profilblech]] – Profilblechstahl nach SIA 264:2014.
     - [[opencivil.material.spannstahl]] – Spannstahl nach SIA 262:2025.
 - [[opencivil.mauerwerk]] – Wände aus unbewehrtem Mauerwerk nach SIA 266:2015.
+    - [[opencivil.mauerwerk.gebrauch]] – der Gebrauch einer Wand: Rissbreite und Verformungen.
     - [[opencivil.mauerwerk.herleitung]] – wie eine Mauerwerkswand ihre Rechnung aufschreibt.
     - [[opencivil.mauerwerk.kennwerte]] – mit welchen Werten ihres Mauerwerks eine Wand rechnet.
     - [[opencivil.mauerwerk.knicken]] – ein Pfeiler unter Normalkraft nach Theorie 2. Ordnung.
@@ -225,6 +226,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
+    - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
     - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
     - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.

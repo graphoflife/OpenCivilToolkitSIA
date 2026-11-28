@@ -5,9 +5,10 @@ VERANTWORTUNG:
 Der :class:`MauerwerkEintrag`: eine Wand in der Ansicht, gezeichnet aus
 Knoten -- ihr Umriss, Türen und Fenster mit dem Sturz darüber, ihre Linien-
 und Punktlasten --, ihre Querlasten, dazu ihr Mauerwerk, ihre Dicke, wie sie
-gemauert ist und
-wie ihre Ränder gehalten sind, und ihre Lastfälle und Kombinationen wie in
-der Decke (:mod:`opencivil.projekt.faelle`). Als speicherbare Datenklasse
+gemauert ist und wie ihre Ränder gehalten sind, wie streng ihr Gebrauch
+begrenzt ist, und ihre Lastfälle und Kombinationen wie in der Decke
+(:mod:`opencivil.projekt.faelle`) -- eine Kombination gilt der
+Tragsicherheit oder dem Gebrauch. Als speicherbare Datenklasse
 wie das Fachwerkmodell (:mod:`opencivil.projekt.fachwerkmodell`), mit dem
 Baukasten, der ohne Oberfläche zeichnet. Gerechnet wird in
 :mod:`opencivil.mauerwerk`.
@@ -34,7 +35,8 @@ from typing import Any, List, Sequence, Union
 from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, M, MM
 from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.mauerwerk.modell import (
-    Halterung, Mauerung, Querlastart, Seitenrand, Stossfugen, Sturzart, Verhaltensbeiwert,
+    Anforderung, Halterung, Kombinationsart, Mauerung, Querlastart, Seitenrand, Stossfugen,
+    Sturzart, Verhaltensbeiwert,
 )
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import (
@@ -49,6 +51,11 @@ Ort = Union[str, Sequence[float]]
 #: Womit die Kennungen der Teile einer Wand beginnen -- die Lasten wie in der Decke.
 VORSILBEN = {"waende": "W", "oeffnungen": "O", "linienlasten": "LL", "punktlasten": "PL",
              "querlasten": "QL"}
+
+#: Der Beiwert der Nutzlast in der quasi-ständigen Kombination einer frischen Wand:
+#: ψ_2 für Wohn- und Büroflächen, Kategorie A und B.
+PSI_2 = 0.3
+REFERENZ_PSI_2 = "SIA 260:2013, Anhang A, Tabelle 2"
 
 
 @dataclass
@@ -136,6 +143,13 @@ class WandquerlastEintrag(Beschreibung):
 
 
 @dataclass
+class WandkombinationEintrag(LastkombinationEintrag):
+    """Eine Kombination der Wand: wie in der Decke, dazu wofür sie gilt."""
+
+    art: Kombinationsart = Kombinationsart.TRAGSICHERHEIT
+
+
+@dataclass
 class MauerwerkEintrag(MitFaellen, BauteilEintrag):
     """
     Eine Wand aus Mauerwerk. Ohne Regeln, die das ganze Projekt aufhielten:
@@ -146,6 +160,7 @@ class MauerwerkEintrag(MitFaellen, BauteilEintrag):
     BEZEICHNUNG = "Mauerwerk"
     STAMM = "Wand"
     ERSTE_MATERIALIEN = {"material": "mauerwerk"}
+    KOMBINATION = WandkombinationEintrag
 
     kennung: str
     name: str
@@ -160,6 +175,15 @@ class MauerwerkEintrag(MitFaellen, BauteilEintrag):
     e_u: float = bereich(0.0, heisst="Ausmitte am Fuss e_u", einheit=MM)
     """Nur bei gelenkigem Fuss."""
 
+    anforderung: Anforderung = Anforderung.NORMAL
+    """Welche Spalte der Tabelle 8 den Gebrauch begrenzt."""
+
+    h_0: float = bereich(200.0, heisst="Schichthöhe h_0", einheit=MM, ueber=0.0)
+    """
+    Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die
+    Dehnung zur Rissbreite. 200 mm nach Vorgabe, nicht nachgeschlagen.
+    """
+
     knoten: List[WandknotenEintrag] = field(default_factory=list)
     waende: List[WandEintrag] = field(default_factory=list)
     oeffnungen: List[OeffnungEintrag] = field(default_factory=list)
@@ -167,12 +191,25 @@ class MauerwerkEintrag(MitFaellen, BauteilEintrag):
     punktlasten: List[WandpunktlastEintrag] = field(default_factory=list)
     querlasten: List[WandquerlastEintrag] = field(default_factory=list)
     lastfaelle: List[LastfallEintrag] = field(default_factory=list)
-    kombinationen: List[LastkombinationEintrag] = field(default_factory=list)
+    kombinationen: List[WandkombinationEintrag] = field(default_factory=list)
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
     def materialien(self) -> List[str]:
         return [self.material] if self.material else []
+
+    def frische_faelle(self) -> WandkombinationEintrag:
+        """
+        Die Fälle einer frischen Wand: die eines frischen Bauteils
+        (:meth:`~opencivil.projekt.faelle.MitFaellen.standardfaelle`) und
+        dazu «GZG quasi-ständig» für den Gebrauch, mit Eigengewicht und
+        Auflast je 1.0 und der Nutzlast mit ψ_2 (:data:`PSI_2`), nach
+        SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese.
+        """
+        self.standardfaelle()
+        g, auflast, nutzlast = self.lastfaelle[:3]
+        return self.kombination("GZG quasi-ständig", (g, 1.0), (auflast, 1.0), (nutzlast, PSI_2),
+                                art=Kombinationsart.GEBRAUCH)
 
     def lagen(self) -> dict:
         """Kennung -> ``(x, y)`` jedes Knotens, in m."""
@@ -241,11 +278,11 @@ class MauerwerkEintrag(MitFaellen, BauteilEintrag):
     def neu(cls, kennung: str, name: str) -> "MauerwerkEintrag":
         """
         Eine frische Wand, wie der Benutzer sie angelegt bekommt: ohne
-        Zeichnung, mit den Lastfällen und Kombinationen einer frischen Decke --
-        das Eigengewicht kommt von selbst.
+        Zeichnung, mit ihren frischen Fällen (:meth:`frische_faelle`) -- das
+        Eigengewicht kommt von selbst.
         """
         w = cls(kennung=kennung, name=name)
-        w.standardfaelle()
+        w.frische_faelle()
         return w
 
 

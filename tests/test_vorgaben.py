@@ -130,10 +130,12 @@ class TestMaskeWieHerleitung(unittest.TestCase):
     def test_mauerwerk(self):
         """
         Die Dicke der Wand in der Kachel «Mauerwerk», die Ausmitte am Fuss in
-        «Ränder», nur wenn er gelenkig ist -- wie in den Kästen der Herleitung.
+        «Ränder», nur wenn er gelenkig ist, die Höhe einer Lage in
+        «Gebrauch» -- wie in den Kästen der Herleitung.
         """
-        for fuss, erwartet in (("gelenkig", [("Mauerwerk", "t"), ("Ränder", "e_u")]),
-                               ("eingespannt", [("Mauerwerk", "t")])):
+        gebrauch = ("Gebrauch", "h_0")
+        for fuss, erwartet in (("gelenkig", [("Mauerwerk", "t"), ("Ränder", "e_u"), gebrauch]),
+                               ("eingespannt", [("Mauerwerk", "t"), gebrauch])):
             with self.subTest(fuss=fuss):
                 p = Projekt(name="Probe")
                 p.mauerwerk("MK")

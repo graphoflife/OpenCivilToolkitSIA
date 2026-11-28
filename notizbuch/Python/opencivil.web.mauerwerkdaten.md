@@ -1,5 +1,5 @@
 ---
-erzeugt: abf285ebe8c3
+erzeugt: 1ba0b67bcdb6
 art: modul
 tags: [modul]
 ---
@@ -66,7 +66,8 @@ def uebersicht(befund: Optional[Wandbefund]) -> Dict[str, Any]
 
 `bereit`: ob die Wand rechnet; `meldungen` alle je ``{text,
 elemente, fehler, unfertig}`, `zum_mauerwerk`` die zu Mauerwerk und
-Dicke darunter noch einmal, `zum_erdbeben` die zum Erdbeben;
+Dicke darunter noch einmal, `zum_erdbeben` die zum Erdbeben,
+`zum_gebrauch` die zum Gebrauch;
 `ersatzkraefte` je Querlast des Erdbebens, nach ihrer Kennung, p_E
 in kN/m² – eine von Hand fehlt, ihre Zahl steht im Projekt;
 `pfeiler` je `{name, x0, x1, y0, y1, b}` und `stuerze` je
@@ -90,8 +91,9 @@ def katalog() -> Dict[str, Any]
 
 Womit die Kennungen der Teile beginnen, je Liste, die Stellungen der
 Schalter – wie gemauert, die Stossfugen, Kopf und Fuss, die Ränder links
-und rechts, die Art eines Sturzes, die Art einer Querlast und der
-Verhaltensbeiwert des Gebäudes im Erdbeben – und je Sorte die üblichen
+und rechts, die Art eines Sturzes, die Art einer Querlast, der
+Verhaltensbeiwert des Gebäudes im Erdbeben, die Art einer Kombination und
+die Anforderung im Gebrauch – und je Sorte die üblichen
 Dicken in mm. Zone, Baugrund und Bauwerksklasse stehen im Katalog des
 Erdbebens.
 

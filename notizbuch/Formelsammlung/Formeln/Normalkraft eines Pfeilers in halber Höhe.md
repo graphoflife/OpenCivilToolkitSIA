@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f82b3135c60
+erzeugt: fca24fc2a948
 art: formel
 tags: [formel]
 ---
@@ -27,9 +27,13 @@ $$
 N_m = N_{Ld} + \frac{N_{xd} - N_{Ld}}{2} = 43.4\,\mathrm{kN} + \frac{51.1\,\mathrm{kN} - 43.4\,\mathrm{kN}}{2} = 47.2\,\mathrm{kN}
 $$
 
+## Gebraucht von
+
+- [[Rechnerische Rissbreite einer Wand aus Mauerwerk]]
+
 ## Im Code
 
-- [[opencivil.mauerwerk.querlast#Querlastnachweis._normalkraft|Querlastnachweis._normalkraft]]
+- [[opencivil.mauerwerk.nachweise#normalkraft_in_halber_hoehe|normalkraft_in_halber_hoehe]]
 
 ## Themen
 
@@ -55,3 +59,7 @@ Hälfte des Eigengewichts darunter – nach Vorgabe, nicht nachgeschlagen.
 Beispiel: Am Kopf eines Pfeilers drücken die Lasten mit 43.35 kN, am Fuss
 sind es mit dem Eigengewicht 51.10 kN. In halber Höhe rechnet das Gewölbe
 also mit 43.35 + 7.75/2 = 47.23 kN.
+
+Dieselbe Kraft, aus einer Kombination des Gebrauchs, nimmt die Rissbreite:
+Figur 12 hält die Normalkraft über die Höhe gleich, wie Figur 3. Ohne Index
+d heissen die Kräfte dort $N_x$ und $N_L$.

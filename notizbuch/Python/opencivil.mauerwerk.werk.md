@@ -1,5 +1,5 @@
 ---
-erzeugt: bc30af6a8f1e
+erzeugt: dba379128d78
 art: modul
 tags: [modul]
 ---
@@ -10,8 +10,8 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Was eine Wand im Rechenwerk anmeldet: ihre Vorgaben ([[opencivil.mauerwerk.werk#Konstanten|VORGABEN]]) –
-in der Maske die Kacheln «Mauerwerk» und «Ränder», in der Herleitung ein
-Kasten – und eine Prozedur, die ihre Zeichnung prüft
+in der Maske die Kacheln «Mauerwerk», «Ränder» und «Gebrauch», in der
+Herleitung ein Kasten – und eine Prozedur, die ihre Zeichnung prüft
 ([[opencivil.mauerwerk.pruefen|pruefen]]), die Werte ihres Mauerwerks liest, an
 den Mindestwerten misst und nach ihrer Wahl umrechnet
 ([[opencivil.mauerwerk.kennwerte|kennwerte]]), die Pfeiler bestimmt
@@ -52,10 +52,12 @@ Was die Rechnung fand: die Wand, ihr Mauerwerk, ihre Meldungen, Werte und Pfeile
 - `gezeichnet: bool = False` – Ob ihre Zeichnung rechnet: keine Meldung zu Umriss, Öffnungen oder Stürzen hält sie auf.
 - `pfeiler: List[Pfeiler] = field(default_factory=list)` – Leer, solange sie nicht [[opencivil.mauerwerk.werk#Wandbefund|gezeichnet]] ist.
 - `g_k: float = 0.0` – Ihr Eigengewicht je m² Ansicht, in N/m².
+- `h_0: float = 0.0` – Die Schichthöhe, in m – für die Rissbreite.
 - `e_u: Optional[float] = None` – Die Ausmitte am Fuss in m – `None`, wo er eingespannt ist.
 - `querlasten: Dict[str, float] = field(default_factory=dict)` – Je Querlast, nach ihrem Namen, ihre Zahl in N/m² – die des Erdbebens nach Gl. (49).
 - `faelle: Dict[str, Abtrag] = field(default_factory=dict)` – Je Lastfall, nach seinem Namen, was er Pfeilern und Stürzen gibt; leer, wo nichts rechnet.
 - `kombinationen: Dict[str, Abtrag] = field(default_factory=dict)` – Dasselbe je Kombination: die Summe der Lastfälle mit ihren Beiwerten.
+- `zum_gebrauch: List[Meldung] = field(default_factory=list)` – Was zum Gebrauch zu sagen ist: dass ihm noch keine Kombination gilt ([[opencivil.mauerwerk.werk#Konstanten|OHNE_GEBRAUCH]]) – nur in der Maske, in seiner Kachel: wer den Gebrauch nicht prüfen will, braucht den Hinweis sonst nirgends.
 
 #### Wandbefund.alle_meldungen
 
@@ -142,6 +144,7 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 
 - `THEMA = 'Mauerwerk'` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 - `VORGABEN = (Gruppe('Mauerwerk', lambda: (Feld('t', 't_w', MM, 'Dicke der Wand', …` – Was die Wand aus ihrer Beschreibung liest ([[opencivil.core.vorgaben]]) – die Ausmitte am Fuss nur, wo er sich drehen kann.
+- `OHNE_GEBRAUCH = 'Noch keine Kombination des Gebrauchs – Rissbreite und Verformungen b…` – Was die Kachel «Gebrauch» sagt, solange keine Kombination dem Gebrauch gilt.
 
 ## Braucht
 
@@ -163,6 +166,7 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]

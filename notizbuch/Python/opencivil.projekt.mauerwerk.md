@@ -1,5 +1,5 @@
 ---
-erzeugt: 8feb9e2cccf1
+erzeugt: 870f8e8901a2
 art: modul
 tags: [modul]
 ---
@@ -12,9 +12,10 @@ tags: [modul]
 Der [[opencivil.projekt.mauerwerk#MauerwerkEintrag|MauerwerkEintrag]]: eine Wand in der Ansicht, gezeichnet aus
 Knoten – ihr Umriss, Türen und Fenster mit dem Sturz darüber, ihre Linien-
 und Punktlasten –, ihre Querlasten, dazu ihr Mauerwerk, ihre Dicke, wie sie
-gemauert ist und
-wie ihre Ränder gehalten sind, und ihre Lastfälle und Kombinationen wie in
-der Decke ([[opencivil.projekt.faelle]]). Als speicherbare Datenklasse
+gemauert ist und wie ihre Ränder gehalten sind, wie streng ihr Gebrauch
+begrenzt ist, und ihre Lastfälle und Kombinationen wie in der Decke
+([[opencivil.projekt.faelle]]) – eine Kombination gilt der
+Tragsicherheit oder dem Gebrauch. Als speicherbare Datenklasse
 wie das Fachwerkmodell ([[opencivil.projekt.fachwerkmodell]]), mit dem
 Baukasten, der ohne Oberfläche zeichnet. Gerechnet wird in
 [[opencivil.mauerwerk]].
@@ -133,6 +134,17 @@ Lastfall: von Hand je m², etwa Wind, oder die Ersatzkraft des Erdbebens
 - `z_a: float = bereich(1.5, heisst='Höhe über dem Fundament z_a', einheit=M, ab=0.0,…` – Bis zur Mitte der Wand, wo die Ersatzkraft angreift.
 - `h: float = bereich(3.0, heisst='Höhe des Gebäudes h', einheit=M, ueber=0.0, zeic…`
 
+### WandkombinationEintrag
+
+```python
+@dataclass
+class WandkombinationEintrag(LastkombinationEintrag)
+```
+
+Eine Kombination der Wand: wie in der Decke, dazu wofür sie gilt.
+
+- `art: Kombinationsart = Kombinationsart.TRAGSICHERHEIT`
+
 ### MauerwerkEintrag
 
 ```python
@@ -147,6 +159,7 @@ Bauteile rechnen weiter.
 - `BEZEICHNUNG = 'Mauerwerk'`
 - `STAMM = 'Wand'`
 - `ERSTE_MATERIALIEN = {'material': 'mauerwerk'}`
+- `KOMBINATION = WandkombinationEintrag`
 - `kennung: str`
 - `name: str`
 - `material: str = materialfeld('mauerwerk')`
@@ -158,6 +171,8 @@ Bauteile rechnen weiter.
 - `links: Seitenrand = Seitenrand.FREI`
 - `rechts: Seitenrand = Seitenrand.FREI`
 - `e_u: float = bereich(0.0, heisst='Ausmitte am Fuss e_u', einheit=MM)` – Nur bei gelenkigem Fuss.
+- `anforderung: Anforderung = Anforderung.NORMAL` – Welche Spalte der Tabelle 8 den Gebrauch begrenzt.
+- `h_0: float = bereich(200.0, heisst='Schichthöhe h_0', einheit=MM, ueber=0.0)` – Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die Dehnung zur Rissbreite. 200 mm nach Vorgabe, nicht nachgeschlagen.
 - `knoten: List[WandknotenEintrag] = field(default_factory=list)`
 - `waende: List[WandEintrag] = field(default_factory=list)`
 - `oeffnungen: List[OeffnungEintrag] = field(default_factory=list)`
@@ -165,7 +180,7 @@ Bauteile rechnen weiter.
 - `punktlasten: List[WandpunktlastEintrag] = field(default_factory=list)`
 - `querlasten: List[WandquerlastEintrag] = field(default_factory=list)`
 - `lastfaelle: List[LastfallEintrag] = field(default_factory=list)`
-- `kombinationen: List[LastkombinationEintrag] = field(default_factory=list)`
+- `kombinationen: List[WandkombinationEintrag] = field(default_factory=list)`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 
 #### MauerwerkEintrag.materialien
@@ -173,6 +188,18 @@ Bauteile rechnen weiter.
 ```python
 def materialien(self) -> List[str]
 ```
+
+#### MauerwerkEintrag.frische_faelle
+
+```python
+def frische_faelle(self) -> WandkombinationEintrag
+```
+
+Die Fälle einer frischen Wand: die eines frischen Bauteils
+([[opencivil.projekt.faelle#MitFaellen.standardfaelle|standardfaelle]]) und
+dazu «GZG quasi-ständig» für den Gebrauch, mit Eigengewicht und
+Auflast je 1.0 und der Nutzlast mit ψ_2 ([[opencivil.projekt.mauerwerk#Konstanten|PSI_2]]), nach
+SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese.
 
 #### MauerwerkEintrag.lagen
 
@@ -240,8 +267,8 @@ def neu(cls, kennung: str, name: str) -> 'MauerwerkEintrag'
 ```
 
 Eine frische Wand, wie der Benutzer sie angelegt bekommt: ohne
-Zeichnung, mit den Lastfällen und Kombinationen einer frischen Decke –
-das Eigengewicht kommt von selbst.
+Zeichnung, mit ihren frischen Fällen ([[opencivil.projekt.mauerwerk#MauerwerkEintrag.frische_faelle|frische_faelle]]) – das
+Eigengewicht kommt von selbst.
 
 ### rechteck
 
@@ -256,6 +283,8 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 
 - `Ort = Union[str, Sequence[float]]` – Ein Ort im Baukasten: die Kennung eines Knotens oder `(x, y)` in m.
 - `VORSILBEN = {'waende': 'W', 'oeffnungen': 'O', 'linienlasten': 'LL', 'punktlasten…` – Womit die Kennungen der Teile einer Wand beginnen – die Lasten wie in der Decke.
+- `PSI_2 = 0.3` – Der Beiwert der Nutzlast in der quasi-ständigen Kombination einer frischen Wand: ψ_2 für Wohn- und Büroflächen, Kategorie A und B.
+- `REFERENZ_PSI_2 = 'SIA 260:2013, Anhang A, Tabelle 2'`
 
 ## Braucht
 
@@ -272,7 +301,7 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
-- [[opencivil.projekt.beispiele]]
+- [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]
 - [[opencivil.web.mauerwerkdaten]]

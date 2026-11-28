@@ -1,5 +1,5 @@
 ---
-erzeugt: bf1718261e81
+erzeugt: e6267730cdcf
 art: modul
 tags: [modul]
 ---
@@ -63,6 +63,7 @@ class MitFaellen
 
 Der Baukasten der Faelle – fuer ein Bauteil mit `lastfaelle` und `kombinationen`.
 
+- `KOMBINATION: type = LastkombinationEintrag` – Die Klasse seiner Kombinationen – die Wand gibt ihren eine Art.
 - `lastfaelle: List[LastfallEintrag]`
 - `kombinationen: List[LastkombinationEintrag]`
 
@@ -75,10 +76,11 @@ def lastfall(self, name: str, *, eigengewicht: bool=False) -> LastfallEintrag
 #### MitFaellen.kombination
 
 ```python
-def kombination(self, name: str, *faktoren: Tuple[Any, float]) -> LastkombinationEintrag
+def kombination(self, name: str, *faktoren: Tuple[Any, float], **felder: Any) -> LastkombinationEintrag
 ```
 
-Eine Kombination – je Lastfall (Eintrag oder Kennung) ein Beiwert: `(g, 1.35), (w, 1.5)`.
+Eine Kombination – je Lastfall (Eintrag oder Kennung) ein Beiwert:
+`(g, 1.35), (w, 1.5)`; was die Klasse sonst hat, als Stichwort.
 
 #### MitFaellen.standardfaelle
 
@@ -108,6 +110,7 @@ Die Kombination GZG eines frischen Balkensystems: jeder Lastfall mit 1.0 (Benutz
 ## Braucht
 
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.netz]]
 
 ## Gebraucht von

@@ -86,13 +86,23 @@ function lastfaelleInhalt(eintrag, { lastenVon, eigengewicht }) {
   ];
 }
 
-/** Je Kombination eine Zeile: je Lastfall ein Beiwert, von Hand. */
-function kombinationenInhalt(eintrag) {
+/**
+ * Je Kombination eine Zeile: je Lastfall ein Beiwert, von Hand. Gibt ein
+ * Bauteil die Stellungen `arten` des Kerns -- die Wand Tragsicherheit und
+ * Gebrauch --, wählt je Zeile ein Schalter, wofür sie gilt; eine neue
+ * Kombination hat die erste.
+ */
+function kombinationenInhalt(eintrag, { arten } = {}) {
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer);
+  const art = (k, i) => (arten ? [el('td', {}, [wahlSchalter({
+    werte: arten, gewaehlt: k.art, titel: 'Wofür die Kombination gilt',
+    setzen: (wert) => aendern((s) => { s.kombinationen[i].art = wert; }),
+  })])] : []);
   const kombination = (k, i) => el('tr', {}, [
     el('td', {}, [namensfeld({
       wert: k.name, setzen: (name) => aendern((s) => { s.kombinationen[i].name = name; }),
     })]),
+    ...art(k, i),
     ...eintrag.lastfaelle.map((lf) => el('td', {}, [zahlfeld({
       wert: k.faktoren[lf.kennung] ?? 0, schritt: 0.05,
       titel: `Beiwert für «${lf.name}» – 0: zählt nicht`,
@@ -108,6 +118,7 @@ function kombinationenInhalt(eintrag) {
       kennung: neueKennung(s, 'LK', s.kombinationen),
       name: naechsterName('Kombination', s.kombinationen),
       faktoren: Object.fromEntries(s.lastfaelle.map((lf) => [lf.kennung, 1.0])),
+      ...(arten ? { art: arten[0].wert } : {}),
     });
   });
   if (!eintrag.lastfaelle.length) return [el('p.leer-zeile', { text: 'Zuerst einen Lastfall anlegen.' })];
@@ -115,6 +126,7 @@ function kombinationenInhalt(eintrag) {
     eintrag.kombinationen.length ? el('div.tabelle-huelle', {}, [el('table.bs-kombinationen', {}, [
       el('thead', {}, [el('tr', {}, [
         el('th', { text: 'Kombination' }),
+        ...(arten ? [el('th', { text: 'Art' })] : []),
         ...eintrag.lastfaelle.map((lf) => el('th', { text: lf.name })),
         el('th'),
       ])]),
@@ -127,10 +139,11 @@ function kombinationenInhalt(eintrag) {
 /**
  * Die Gruppe «Lasten» unter den Eingaben eines Bauteils: die Knöpfe
  * Lastfälle und Lastkombinationen (kapitel.js). `optionen` wie bei
- * `lastfaelleInhalt`; `dazu` sind Kapitel, die ein Bauteil zwischen beiden
- * mehr hat -- die Querlasten der Wand, die man nicht zeichnet.
+ * `lastfaelleInhalt`, `arten` wie bei `kombinationenInhalt`; `dazu` sind
+ * Kapitel, die ein Bauteil zwischen beiden mehr hat -- die Querlasten der
+ * Wand, die man nicht zeichnet.
  */
-export function lastenKapitel({ dazu = [], ...optionen }) {
+export function lastenKapitel({ dazu = [], arten, ...optionen }) {
   return {
     titel: 'Lasten',
     kapitel: [
@@ -142,7 +155,7 @@ export function lastenKapitel({ dazu = [], ...optionen }) {
       ...dazu,
       {
         schluessel: 'kombinationen', name: 'Lastkombi­nationen', titel: 'Lastkombinationen',
-        inhalt: kombinationenInhalt,
+        inhalt: (e) => kombinationenInhalt(e, { arten }),
         stand: (e) => zeilenstand(e.kombinationen, 'Kombination', 'Kombinationen', 'keine'),
       },
     ],

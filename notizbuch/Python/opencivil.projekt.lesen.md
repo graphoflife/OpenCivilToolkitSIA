@@ -1,5 +1,5 @@
 ---
-erzeugt: d2cf0822e356
+erzeugt: 76144179408c
 art: modul
 tags: [modul]
 ---
@@ -566,6 +566,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.fachwerkmodell]]
+- [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.mappe]]

@@ -113,12 +113,12 @@ const VORRAT = {
     "web/js/konsole.js?v=25434f6b739d",
     "web/js/kopierleiste.js?v=2af7c8ead463",
     "web/js/lagen.js?v=d1de89b1b40b",
-    "web/js/lastfaelle.js?v=ba62f3c9ae5b",
+    "web/js/lastfaelle.js?v=5bc49d6565c9",
     "web/js/markdown.js?v=95b8ac3d60df",
     "web/js/material.js?v=2526950143bb",
     "web/js/materialwahl.js?v=af7dafa5d791",
     "web/js/mathe.js?v=f218656b8dbb",
-    "web/js/mauerwerk.js?v=744e183f23b5",
+    "web/js/mauerwerk.js?v=a4a1cd3df2a1",
     "web/js/mw_bild.js?v=6f53f29e8441",
     "web/js/mw_querlasten.js?v=8801ec2f5b9f",
     "web/js/mw_zeichnung.js?v=6993be919fdc",
@@ -155,14 +155,14 @@ const VORRAT = {
     "web/js/querschnittsanalyse.js?v=8512610ee8d1",
     "web/js/setzung.js?v=21db1c68db33",
     "web/js/sinnbilder.js?v=383b62f45284",
-    "web/js/sinnbilder_mauerwerk.js?v=ae8690693cf8",
+    "web/js/sinnbilder_mauerwerk.js?v=b5ecd2cff3ae",
     "web/js/spannungsbild.js?v=5bf6ce4eb080",
     "web/js/sz_zeichnung.js?v=8ce828560c47",
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=da6e8eec5dc8",
     "web/js/zustand.js?v=3385a39c0f84",
-    "web/kern/notizbuch.json?v=5a3d5379e666",
-    "web/kern/quellen.json?v=785ab8a74a16"
+    "web/kern/notizbuch.json?v=502dded8fdc6",
+    "web/kern/quellen.json?v=30718a7ed849"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

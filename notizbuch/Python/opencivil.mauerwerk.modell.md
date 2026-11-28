@@ -1,5 +1,5 @@
 ---
-erzeugt: f49853dcef60
+erzeugt: bf5cfc984468
 art: modul
 tags: [modul]
 ---
@@ -47,8 +47,12 @@ der Ansicht, nach unten positiv, mit ihrer Ausmitte quer zur Wand –
 positiv zur Seite, von der aus man die Ansicht sieht. Eine Punktlast kann
 auch waagrecht in der Ebene der Wand schieben, nach rechts positiv. Dazu
 Querlasten ([[opencivil.mauerwerk.modell#Querlast|Querlast]]), gleichmässig über die ganze Wand: von Hand
-oder aus dem Erdbeben. Wie die lotrechten Lasten zu den Pfeilern kommen,
-sagt [[opencivil.mauerwerk.lasten|lasten]], wie die waagrechten
+oder aus dem Erdbeben. Jede Kombination hat ihre Art
+([[opencivil.mauerwerk.modell#Kombinationsart|Kombinationsart]]): die der Tragsicherheit gehen in Normalkraft,
+Teilflächen, Schub, Querlast und Erdbeben, die des Gebrauchs, quasi-ständig,
+in Rissbreite und Verformungen ([[opencivil.mauerwerk.gebrauch|gebrauch]]). Wie
+die lotrechten Lasten zu den Pfeilern kommen, sagt
+[[opencivil.mauerwerk.lasten|lasten]], wie die waagrechten
 [[opencivil.mauerwerk.scheibe|scheibe]], was die Querlasten bewirken
 [[opencivil.mauerwerk.querlast|querlast]].
 
@@ -224,6 +228,86 @@ def beschriftung(self) -> str
 ```
 
 #### Verhaltensbeiwert.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
+### Kombinationsart
+
+```python
+class Kombinationsart(Wahl)
+```
+
+Wofür eine Kombination der Wand gilt: die Tragsicherheit, mit den
+Bemessungswerten, oder den Gebrauch, quasi-ständig (SIA 266:2015,
+4.4.1.1 und 4.4.2.1; SIA 260:2013, 4.4.4.4, Gl. (22)).
+
+- `TRAGSICHERHEIT = 'tragsicherheit'`
+- `GEBRAUCH = 'gebrauch'`
+
+#### Kombinationsart.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Kombinationsart.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
+### Anforderung
+
+```python
+class Anforderung(Wahl)
+```
+
+Wie streng der Gebrauch der Wand begrenzt ist – die beiden Spalten der
+Tabelle 8 (SIA 266:2015, 4.2.2.2), mit ihren Richtwerten.
+
+- `NORMAL = 'normal'`
+- `HOCH = 'hoch'`
+
+#### Anforderung.r
+
+```python
+@property
+def r(self) -> float
+```
+
+Die grösste rechnerische Rissbreite, in m.
+
+#### Anforderung.v
+
+```python
+@property
+def v(self) -> float
+```
+
+Die grösste Stockwerksverschiebung, als Anteil der Höhe der Wand h_w.
+
+#### Anforderung.epsilon
+
+```python
+@property
+def epsilon(self) -> float
+```
+
+Die grösste Randzugdehnung, ohne Einheit.
+
+#### Anforderung.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Anforderung.erklaerung
 
 ```python
 @property
@@ -433,6 +517,7 @@ Je Lastfall, nach seinem Namen, ein Beiwert. Was nicht dasteht, zählt null.
 
 - `name: str`
 - `faktoren: Mapping[str, float] = field(default_factory=dict)`
+- `art: Kombinationsart = Kombinationsart.TRAGSICHERHEIT`
 
 ### Wand
 
@@ -451,6 +536,7 @@ Die ganze Wand – jede Liste in der Folge der Beschreibung.
 - `fuss: Halterung = Halterung.GELENKIG`
 - `links: Seitenrand = Seitenrand.FREI`
 - `rechts: Seitenrand = Seitenrand.FREI`
+- `anforderung: Anforderung = Anforderung.NORMAL`
 - `lastfaelle: Tuple[Lastfall, ...] = ()`
 - `kombinationen: Tuple[Kombination, ...] = ()`
 
@@ -477,18 +563,27 @@ def flaeche(self) -> Optional[Rechteck]
 
 Die Wand als Rechteck: `None` ohne genau einen rechteckigen Umriss.
 
+#### Wand.namen
+
+```python
+def namen(self, art: Kombinationsart=Kombinationsart.TRAGSICHERHEIT) -> List[str]
+```
+
+Die Namen der Kombinationen dieser Art.
+
 #### Wand.mit
 
 ```python
-def mit(self, hat: Callable[[Lastfall], bool]) -> List[str]
+def mit(self, hat: Callable[[Lastfall], bool], art: Kombinationsart=Kombinationsart.TRAGSICHERHEIT) -> List[str]
 ```
 
-Die Namen der Kombinationen, in denen ein Lastfall, für den `hat` gilt, zählt.
+Die Namen der Kombinationen der Art `art`, in denen ein Lastfall
+zählt, für den `hat` gilt.
 
 #### Wand.schiebende
 
 ```python
-def schiebende(self) -> List[str]
+def schiebende(self, art: Kombinationsart=Kombinationsart.TRAGSICHERHEIT) -> List[str]
 ```
 
 Die Namen der Kombinationen, in denen eine Last die Wand waagrecht schiebt, mit H.
@@ -531,6 +626,7 @@ Gezählt werden nur Öffnungen, die Rechtecke sind.
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.lasten]]
 - [[opencivil.mauerwerk.nachweise]]

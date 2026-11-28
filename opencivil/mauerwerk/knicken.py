@@ -8,7 +8,9 @@ Wand im Gleichgewicht steht (4.3.1.1) und ihre Ausmitte nirgends die Grenze
 der Figur 4 überschreitet (:func:`k_N`). Dazu der Zustand unter der
 Normalkraft der Bemessung: wie weit die Wand ausweicht und wo. Und unter
 einer festen Normalkraft die grösste Querlast, die die Wand so trägt -- das
-lotrechte Druckgewölbe (4.3.4.2, Figur 11, :func:`querlast`).
+lotrechte Druckgewölbe (4.3.4.2, Figur 11, :func:`querlast`). Und die
+verformte Wand unter der Last des Gebrauchs, für die Rissbreite (4.4.1.3,
+:func:`gebrauch`).
 
 DAS MODELL:
 Ein Streifen der Wand von Fuss bis Kopf, beide waagrecht gehalten (4.3), die
@@ -63,6 +65,14 @@ bei k_N, dann wächst λ in Schritten, die sich halbieren, bis die Wand kein
 Gleichgewicht mehr findet oder ihre Ausmitte die Grenze erreicht. Die
 Schritte messen sich an λ_1 = 8 · n · Grenze(n), der Querlast, die eine
 mittig belastete, gelenkig gehaltene Wand nach Theorie 1. Ordnung trägt.
+
+IM GEBRAUCH:
+Figur 3 rechnet mit E_xk (4.3.1.1), Gl. (21) ebenso: es zählt nur
+N/(E_xk · l_w · t_w), in der Rechnung n mit E_f = 1. :func:`gebrauch` lässt
+alle Lasten zugleich wachsen, Normalkraft und Querlast, bis zu ihrem vollen
+Wert: so bleibt die Ausmitte der Querlast in Dicken dieselbe. Eine Grenze der
+Ausmitte gibt es dort nicht; ob sie über 0.375 t liegt, wo Figur 3 endet,
+sagt der Nachweis.
 """
 
 from __future__ import annotations
@@ -85,6 +95,11 @@ FORMELGRENZE = 0.6
 #: Der erste Schritt in n, und wie genau k_N am Ende ist.
 SCHRITT = 0.02
 GENAU = 2e-5
+
+#: Der erste Schritt der Last im Gebrauch, als Anteil der ganzen, und der
+#: kleinste, bevor die Suche aufgibt.
+GEBRAUCH_SCHRITT = 0.25
+GEBRAUCH_GENAU = 1e-3
 
 #: Der erste Schritt der Querlast und wie genau sie am Ende ist, beide in λ_1;
 #: weiter als bis zum Vielfachen :data:`QUER_HOECHSTENS` sucht sie nicht.
@@ -400,3 +415,39 @@ def _querlast(ht: float, e_u: Optional[float], e_o: Optional[float], E_f: float,
             continue
         mu_ok, zustand_ok, stand = mu, zustand, loesung[:3]
     return Querergebnis(mu_ok * lam_1, grund, zustand_ok)
+
+
+def gebrauch(ht: float, e_u: Optional[float], e_o: Optional[float], n_E: float,
+             quer: float = 0.0) -> Optional[Zustand]:
+    """
+    Die verformte Wand von ``ht`` Dicken Höhe unter der Last des Gebrauchs
+    -- ``n_E`` = N/(E · l_w · t_w), Ausmitten wie bei :func:`k_N`, ``quer``
+    die Ausmitte der Querlast in Dicken, q · b · h_w²/(2 · N · t_w), mit
+    Vorzeichen. ``None``, wenn die Wand unter der ganzen Last kein
+    Gleichgewicht findet. Siehe Dateikopf.
+    """
+    return _gebrauch(round(ht, 9), _gerundet(e_u), _gerundet(e_o), round(n_E, 12),
+                     round(quer, 9))
+
+
+@lru_cache(maxsize=512)
+def _gebrauch(ht: float, e_u: Optional[float], e_o: Optional[float], n_E: float,
+              quer: float) -> Optional[Zustand]:
+    """Die Rechnung hinter :func:`gebrauch`, je Fall einmal."""
+    wand = _Wand(ht, e_u, e_o, 1.0)
+    anfang = wand.loesen(1e-6 * n_E, None)
+    if n_E <= 0.0 or anfang is None:
+        return None
+    vorzeichen = anfang[3]
+    stand = anfang[:3]
+    s_ok, schritt = 0.0, GEBRAUCH_SCHRITT
+    while schritt >= GEBRAUCH_GENAU:
+        s = min(1.0, s_ok + schritt)
+        loesung = wand.loesen(s * n_E, stand, quer)
+        if loesung is None or loesung[3] != vorzeichen:
+            schritt /= 2.0
+            continue
+        s_ok, stand = s, loesung[:3]
+        if s >= 1.0:
+            return Zustand(n_E, tuple(wand.ausmitten(*stand, quer)))
+    return None

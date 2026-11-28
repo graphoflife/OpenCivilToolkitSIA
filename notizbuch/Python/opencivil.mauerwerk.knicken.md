@@ -1,5 +1,5 @@
 ---
-erzeugt: e0ebe6257617
+erzeugt: 9221edd9095f
 art: modul
 tags: [modul]
 ---
@@ -15,7 +15,9 @@ Wand im Gleichgewicht steht (4.3.1.1) und ihre Ausmitte nirgends die Grenze
 der Figur 4 überschreitet ([[opencivil.mauerwerk.knicken#k_N|k_N]]). Dazu der Zustand unter der
 Normalkraft der Bemessung: wie weit die Wand ausweicht und wo. Und unter
 einer festen Normalkraft die grösste Querlast, die die Wand so trägt – das
-lotrechte Druckgewölbe (4.3.4.2, Figur 11, [[opencivil.mauerwerk.knicken#querlast|querlast]]).
+lotrechte Druckgewölbe (4.3.4.2, Figur 11, [[opencivil.mauerwerk.knicken#querlast|querlast]]). Und die
+verformte Wand unter der Last des Gebrauchs, für die Rissbreite (4.4.1.3,
+[[opencivil.mauerwerk.knicken#gebrauch|gebrauch]]).
 
 
 ## DAS MODELL
@@ -78,6 +80,16 @@ bei k_N, dann wächst λ in Schritten, die sich halbieren, bis die Wand kein
 Gleichgewicht mehr findet oder ihre Ausmitte die Grenze erreicht. Die
 Schritte messen sich an λ_1 = 8 · n · Grenze(n), der Querlast, die eine
 mittig belastete, gelenkig gehaltene Wand nach Theorie 1. Ordnung trägt.
+
+
+## IM GEBRAUCH
+
+Figur 3 rechnet mit E_xk (4.3.1.1), Gl. (21) ebenso: es zählt nur
+N/(E_xk · l_w · t_w), in der Rechnung n mit E_f = 1. [[opencivil.mauerwerk.knicken#gebrauch|gebrauch]] lässt
+alle Lasten zugleich wachsen, Normalkraft und Querlast, bis zu ihrem vollen
+Wert: so bleibt die Ausmitte der Querlast in Dicken dieselbe. Eine Grenze der
+Ausmitte gibt es dort nicht; ob sie über 0.375 t liegt, wo Figur 3 endet,
+sagt der Nachweis.
 
 ## Inhalt
 
@@ -252,6 +264,27 @@ def _querlast(ht: float, e_u: Optional[float], e_o: Optional[float], E_f: float,
 
 Die Rechnung hinter [[opencivil.mauerwerk.knicken#querlast|querlast]], je Fall einmal.
 
+### gebrauch
+
+```python
+def gebrauch(ht: float, e_u: Optional[float], e_o: Optional[float], n_E: float, quer: float=0.0) -> Optional[Zustand]
+```
+
+Die verformte Wand von `ht` Dicken Höhe unter der Last des Gebrauchs
+– `n_E` = N/(E · l_w · t_w), Ausmitten wie bei [[opencivil.mauerwerk.knicken#k_N|k_N]], `quer`
+die Ausmitte der Querlast in Dicken, q · b · h_w²/(2 · N · t_w), mit
+Vorzeichen. `None`, wenn die Wand unter der ganzen Last kein
+Gleichgewicht findet. Siehe Dateikopf.
+
+### _gebrauch
+
+```python
+@lru_cache(maxsize=512)
+def _gebrauch(ht: float, e_u: Optional[float], e_o: Optional[float], n_E: float, quer: float) -> Optional[Zustand]
+```
+
+Die Rechnung hinter [[opencivil.mauerwerk.knicken#gebrauch|gebrauch]], je Fall einmal.
+
 
 ## Konstanten
 
@@ -260,6 +293,8 @@ Die Rechnung hinter [[opencivil.mauerwerk.knicken#querlast|querlast]], je Fall e
 - `FORMELGRENZE = 0.6` – Bis zu dieser Ausmitte gilt die Formel der Figur 3 in der Rechnung – darüber bricht ein Schritt ab, statt dem Tangens nahe π/2 zu folgen.
 - `SCHRITT = 0.02` – Der erste Schritt in n, und wie genau k_N am Ende ist.
 - `GENAU = 2e-05`
+- `GEBRAUCH_SCHRITT = 0.25` – Der erste Schritt der Last im Gebrauch, als Anteil der ganzen, und der kleinste, bevor die Suche aufgibt.
+- `GEBRAUCH_GENAU = 0.001`
 - `QUER_SCHRITT = 0.1` – Der erste Schritt der Querlast und wie genau sie am Ende ist, beide in λ_1; weiter als bis zum Vielfachen [[opencivil.mauerwerk.knicken#Konstanten|QUER_HOECHSTENS]] sucht sie nicht.
 - `QUER_GENAU = 0.0001`
 - `QUER_HOECHSTENS = 20.0`
@@ -273,6 +308,7 @@ Die Rechnung hinter [[opencivil.mauerwerk.knicken#querlast|querlast]], je Fall e
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mauerwerk.schub]]

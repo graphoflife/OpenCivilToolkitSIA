@@ -652,6 +652,17 @@
       ]
     },
     {
+      "name": "Beiwert der Rissbreite einer Wand aus Mauerwerk",
+      "pfad": "Formelsammlung/Formeln/Beiwert der Rissbreite einer Wand aus Mauerwerk.md",
+      "art": "formel",
+      "zeichen": [
+        "k_r"
+      ],
+      "themen": [
+        "Mauerwerk"
+      ]
+    },
+    {
       "name": "Beiwert der Teilflächenpressung im Mauerwerk",
       "pfad": "Formelsammlung/Formeln/Beiwert der Teilflächenpressung im Mauerwerk.md",
       "art": "formel",
@@ -3510,6 +3521,17 @@
       ]
     },
     {
+      "name": "Moment am Kopf eines Pfeilers aus Mauerwerk",
+      "pfad": "Formelsammlung/Formeln/Moment am Kopf eines Pfeilers aus Mauerwerk.md",
+      "art": "formel",
+      "zeichen": [
+        "M_{z1}"
+      ],
+      "themen": [
+        "Mauerwerk"
+      ]
+    },
+    {
       "name": "Moment aus der Vorspannung",
       "pfad": "Formelsammlung/Formeln/Moment aus der Vorspannung.md",
       "art": "formel",
@@ -4124,6 +4146,17 @@
       ]
     },
     {
+      "name": "Randzugdehnung einer Wand aus Mauerwerk",
+      "pfad": "Formelsammlung/Formeln/Randzugdehnung einer Wand aus Mauerwerk.md",
+      "art": "formel",
+      "zeichen": [
+        "\\varepsilon_{x,max}"
+      ],
+      "themen": [
+        "Mauerwerk"
+      ]
+    },
+    {
       "name": "Raumlast der Flüssigkeit",
       "pfad": "Formelsammlung/Formeln/Raumlast der Flüssigkeit.md",
       "art": "formel",
@@ -4166,6 +4199,17 @@
       ],
       "themen": [
         "Fundament"
+      ]
+    },
+    {
+      "name": "Rechnerische Rissbreite einer Wand aus Mauerwerk",
+      "pfad": "Formelsammlung/Formeln/Rechnerische Rissbreite einer Wand aus Mauerwerk.md",
+      "art": "formel",
+      "zeichen": [
+        "r"
+      ],
+      "themen": [
+        "Mauerwerk"
       ]
     },
     {
@@ -4996,6 +5040,17 @@
       "zeichen": [],
       "themen": [
         "Fachwerkmodell"
+      ]
+    },
+    {
+      "name": "Stockwerksverschiebung einer Wand aus Mauerwerk",
+      "pfad": "Formelsammlung/Formeln/Stockwerksverschiebung einer Wand aus Mauerwerk.md",
+      "art": "formel",
+      "zeichen": [
+        "v"
+      ],
+      "themen": [
+        "Mauerwerk"
       ]
     },
     {
@@ -8352,6 +8407,29 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.mauerwerk.gebrauch",
+      "pfad": "Python/opencivil.mauerwerk.gebrauch.md",
+      "art": "modul",
+      "kurz": "der Gebrauch einer Wand: Rissbreite und Verformungen.",
+      "stichworte": [
+        "k_r",
+        "_Gebrauchsnachweis",
+        "_Gebrauchsnachweis.werte",
+        "_Gebrauchsnachweis.grenze",
+        "Rissbreite",
+        "Rissbreite.ansatz",
+        "Rissbreite.stelle",
+        "Rissbreite._verformt",
+        "Stockwerksverschiebung",
+        "Stockwerksverschiebung.ansatz",
+        "Stockwerksverschiebung.stelle",
+        "Randdehnung",
+        "Randdehnung.ansatz",
+        "Randdehnung.stelle",
+        "_scheibe"
+      ]
+    },
+    {
       "name": "opencivil.mauerwerk.herleitung",
       "pfad": "Python/opencivil.mauerwerk.herleitung.md",
       "art": "modul",
@@ -8405,7 +8483,9 @@
         "k_N",
         "_k_N",
         "querlast",
-        "_querlast"
+        "_querlast",
+        "gebrauch",
+        "_gebrauch"
       ]
     },
     {
@@ -8453,6 +8533,15 @@
         "Verhaltensbeiwert",
         "Verhaltensbeiwert.beschriftung",
         "Verhaltensbeiwert.erklaerung",
+        "Kombinationsart",
+        "Kombinationsart.beschriftung",
+        "Kombinationsart.erklaerung",
+        "Anforderung",
+        "Anforderung.r",
+        "Anforderung.v",
+        "Anforderung.epsilon",
+        "Anforderung.beschriftung",
+        "Anforderung.erklaerung",
         "Rechteck",
         "Rechteck.breite",
         "Rechteck.hoehe",
@@ -8475,6 +8564,7 @@
         "Wand.verband",
         "Wand.vollfugig",
         "Wand.flaeche",
+        "Wand.namen",
         "Wand.mit",
         "Wand.schiebende",
         "Wand.quer_belastete",
@@ -8507,8 +8597,9 @@
         "ausmittig",
         "knicken_unter",
         "gedrueckte_laenge",
+        "normalkraft_in_halber_hoehe",
         "_kopf",
-        "_wo",
+        "wo",
         "_grenze_text",
         "pfeiler_von",
         "Teilflaechen",
@@ -8550,7 +8641,6 @@
         "Querlastnachweis",
         "Querlastnachweis.ansatz",
         "Querlastnachweis.stelle",
-        "Querlastnachweis._normalkraft",
         "Querlastnachweis._richtung",
         "Querlastnachweis._beide",
         "Querlastnachweis._lotrecht",
@@ -8558,7 +8648,6 @@
         "_gewoelbe_haelt",
         "_durchbiegung",
         "_seite",
-        "_wo",
         "Normalkraftniveau",
         "Normalkraftniveau.ansatz",
         "Normalkraftniveau.stelle"
@@ -10432,7 +10521,6 @@
         "jeder_nachweis",
         "_decken",
         "_fachwerkmodell",
-        "_mauerwerk",
         "_fachwerk_der_wandscheibe",
         "_wandscheibe",
         "_durchstanzstellen",
@@ -10450,6 +10538,16 @@
         "_spannbeton",
         "_stahltraeger",
         "_holztraeger"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.beispiele_mauerwerk",
+      "pfad": "Python/opencivil.projekt.beispiele_mauerwerk.md",
+      "art": "modul",
+      "kurz": "die Wände des Prüfprojekts.",
+      "stichworte": [
+        "waende",
+        "_kellerwand"
       ]
     },
     {
@@ -10764,8 +10862,10 @@
         "WandlinienlastEintrag",
         "WandpunktlastEintrag",
         "WandquerlastEintrag",
+        "WandkombinationEintrag",
         "MauerwerkEintrag",
         "MauerwerkEintrag.materialien",
+        "MauerwerkEintrag.frische_faelle",
         "MauerwerkEintrag.lagen",
         "MauerwerkEintrag.netz",
         "MauerwerkEintrag.wand",

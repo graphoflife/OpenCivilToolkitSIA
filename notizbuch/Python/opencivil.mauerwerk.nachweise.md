@@ -1,5 +1,5 @@
 ---
-erzeugt: 30607145e61d
+erzeugt: adbcb74cafb7
 art: modul
 tags: [modul]
 ---
@@ -183,11 +183,12 @@ am Fuss ein.
 ### ausmitten
 
 ```python
-def ausmitten(p: Protokoll, zw: Zwischenwerte, befund: 'Wandbefund', a: Abtrag, pf: Pfeiler) -> Tuple[Optional[Wert], Optional[Wert]]
+def ausmitten(p: Protokoll, zw: Zwischenwerte, befund: 'Wandbefund', a: Abtrag, pf: Pfeiler, index: str='d') -> Tuple[Optional[Wert], Optional[Wert]]
 ```
 
 Die Ausmitten quer zur Wand am Kopf, M_d / N_Ld, und am Fuss, die
-Vorgabe e_u – je `None`, wo der Rand eingespannt ist.
+Vorgabe e_u – je `None`, wo der Rand eingespannt ist. `index` hängt
+an den Zeichen der Lasten: «d» in der Tragsicherheit, leer im Gebrauch.
 
 ### ausmittig
 
@@ -215,18 +216,27 @@ l_2 = l_w − 2 · M_z2d / N_xd: so lang ist der Pfeiler am Fuss gedrückt,
 wenn die Resultierende um M_z2d / N_xd neben seiner Mitte steht. Der
 Betrag von M_z2d, denn es zählt nicht, nach welcher Seite.
 
+### normalkraft_in_halber_hoehe
+
+```python
+def normalkraft_in_halber_hoehe(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler, index: str='d') -> Wert
+```
+
+N_m: die Normalkraft in halber Höhe des Pfeilers – die Lasten am Kopf
+und die Hälfte des Eigengewichts. `index` wie bei [[opencivil.mauerwerk.nachweise#ausmitten|ausmitten]].
+
 ### _kopf
 
 ```python
-def _kopf(p: Protokoll, zw: Zwischenwerte, befund: 'Wandbefund', M_d: float, N_L: float) -> Optional[Wert]
+def _kopf(p: Protokoll, zw: Zwischenwerte, befund: 'Wandbefund', M_d: float, N_L: float, index: str) -> Optional[Wert]
 ```
 
 Die Ausmitte der Lasten am Kopf, M_d / N_Ld – `None`, wo er eingespannt ist.
 
-### _wo
+### wo
 
 ```python
-def _wo(hoehe: float, h: float) -> str
+def wo(hoehe: float, h: float) -> str
 ```
 
 Wo in der Wand – `hoehe` als Anteil ab dem Fuss: «am Kopf», «1.35 m über dem Fuss».
@@ -292,6 +302,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mauerwerk.schub]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
@@ -307,5 +318,6 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - [[Gleichgewicht der verformten Wand – Ausmitte der Last und Auslenkung w]] · `Normalkraft.ansatz`
 - [[Grenze der Ausmitte einer Wand aus Mauerwerk]] · `Normalkraft.ansatz`
 - [[Krümmung einer Wand aus Mauerwerk]] · `Normalkraft.ansatz`
+- [[Normalkraft eines Pfeilers in halber Höhe]] · `normalkraft_in_halber_hoehe`
 - [[Normalkraftwiderstand eines Pfeilers aus Mauerwerk]] · `Normalkraft.stelle`
 - [[Widerstand eines Sturzauflagers]] · `Teilflaechen.stelle`

@@ -1,5 +1,5 @@
 ---
-erzeugt: bf7c5dfdae5f
+erzeugt: 40634204a985
 art: modul
 tags: [modul]
 ---
@@ -135,6 +135,7 @@ N/m², `t` ihre Dicke in m.
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.pruefen]]
 - [[opencivil.mauerwerk.werk]]

@@ -1,11 +1,11 @@
 ---
-erzeugt: e1159b2964d6
+erzeugt: 2016c93c1175
 art: formel
 tags: [formel]
-normstelle: ["SIA 266:2015, 4.3.1.2, Gl. (8)", "SIA 266:2015, 4.3.3.1, Gl. (17)"]
+normstelle: ["SIA 266:2015, 4.3.1.2, Gl. (8)", "SIA 266:2015, 4.3.3.1, Gl. (17)", "SIA 266:2015, 4.4.1.5, Gl. (21)"]
 ---
 > [!info] Normstellen
-> SIA 266:2015, 4.3.1.2, Gl. (8) · SIA 266:2015, 4.3.3.1, Gl. (17)
+> SIA 266:2015, 4.3.1.2, Gl. (8) · SIA 266:2015, 4.3.3.1, Gl. (17) · SIA 266:2015, 4.4.1.5, Gl. (21)
 
 *In der Herleitung: «Bezugswert der Knicklänge»*
 
@@ -32,6 +32,7 @@ $$
 
 ## Im Code
 
+- [[opencivil.mauerwerk.gebrauch#Rissbreite.stelle|Rissbreite.stelle]]
 - [[opencivil.mauerwerk.nachweise#Normalkraft.stelle|Normalkraft.stelle]]
 
 ## Themen
@@ -55,3 +56,8 @@ ordnet Figur 19 die Kurven von $k_N$.
 Trägt der Pfeiler auch Schub und steht die Normalkraft quer zur Wand
 ausmittig, steift nur seine gedrückte Länge $l_2$ ihn aus; sie steht dann
 statt $l_w$ (Gl. (17)).
+
+Für die Rissbreite (Gl. (21)) rechnet das Werkzeug dieselbe Länge mit den
+Werten des Gebrauchs: $h_E$ mit dem kennzeichnenden Modul $E_{xk}$ und der
+Normalkraft in halber Höhe $N_m$ aus einer Kombination des Gebrauchs. Nach
+$h_w/h_E$ ordnet Figur 12 ihre Kurven von $k_r$.

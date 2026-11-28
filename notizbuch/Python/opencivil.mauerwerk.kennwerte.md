@@ -1,5 +1,5 @@
 ---
-erzeugt: 79d150c38162
+erzeugt: a4e2828fb2c1
 art: modul
 tags: [modul]
 ---
@@ -13,8 +13,11 @@ Die eine Regel, wie die Wahl der Wand die Bemessungswerte ihres Mauerwerks
 ändert ([[opencivil.mauerwerk.kennwerte#wandwerte|wandwerte]]): im Verband gelten alle Werte der Tabelle 7 und
 der Gl. (3) mal 0.85 (SIA 266:2015, 4.2.1.1) – f_xd, f_yd, E_xd und G_d;
 μ_d nicht, es steht nicht dort (4.2.1.3). Sind die Stossfugen vollfugig
-vermauert, gilt f_yd dieser Zeile der Tabelle 7. Dazu, was deklariertes
-Mauerwerk mindestens haben muss ([[opencivil.mauerwerk.kennwerte#unter_mindestwerten|unter_mindestwerten]], 3.1.3.1) –
+vermauert, gilt f_yd dieser Zeile der Tabelle 7. Für den Gebrauch rechnet
+die Wand mit den kennzeichnenden Moduln E_xk und G_k und dem Endkriechwert
+φ (4.2.2.1); im Verband auch die Moduln mal 0.85, wie E_xd und G_d – nach
+Vorgabe, nicht nachgeschlagen: 4.2.1.1 nennt nur die Bemessungswerte. Dazu,
+was deklariertes Mauerwerk mindestens haben muss ([[opencivil.mauerwerk.kennwerte#unter_mindestwerten|unter_mindestwerten]], 3.1.3.1) –
 gemessen an den Werten, mit denen die Wand rechnet, also auch an
 abweichenden oder überschriebenen eines Standardmauerwerks.
 
@@ -32,7 +35,8 @@ Wie im Material: Festigkeiten und Moduln in N/mm², μ_d ohne Einheit.
 class Wandwerte
 ```
 
-Die Bemessungswerte, mit denen eine Wand rechnet – in N/mm², `mu_d` ohne Einheit.
+Die Werte, mit denen eine Wand rechnet: die Bemessungswerte und die des
+Gebrauchs – in N/mm², `mu_d` und `phi` ohne Einheit.
 
 - `faktor: float` – 0.85 im Verband, sonst 1.
 - `f_xd: float`
@@ -40,6 +44,9 @@ Die Bemessungswerte, mit denen eine Wand rechnet – in N/mm², `mu_d` ohne Einh
 - `E_xd: float`
 - `G_d: float`
 - `mu_d: float`
+- `E_xk: float` – Für den Gebrauch, wie G_k.
+- `G_k: float`
+- `phi: float` – Der Endkriechwert, ohne Einheit.
 
 ### quelle
 
@@ -70,7 +77,7 @@ eine rote Meldung – `name` ist der des Mauerwerks.
 ## Konstanten
 
 - `REFERENZ_VERBAND = 'SIA 266:2015, 4.2.1.1'` – Wo die Regel des Verbands steht.
-- `GELESEN = ('f_xd', 'f_yd', 'f_yd_v', 'E_xd', 'G_d', 'mu_d', *(k for k, _, _ in …` – Was die Wand von ihrem Mauerwerk liest: die Bemessungswerte, dazu die kennzeichnenden Werte, die deklariertes Mauerwerk mindestens haben muss.
+- `GELESEN = ('f_xd', 'f_yd', 'f_yd_v', 'E_xd', 'G_d', 'mu_d', 'G_k', 'phi', *(k f…` – Was die Wand von ihrem Mauerwerk liest: die Bemessungswerte, die Werte des Gebrauchs und die kennzeichnenden Werte, die deklariertes Mauerwerk mindestens haben muss – E_xk ist beides.
 
 ## Braucht
 

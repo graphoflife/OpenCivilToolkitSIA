@@ -113,7 +113,8 @@ class TestMaterial(unittest.TestCase):
 class TestWandwerte(unittest.TestCase):
     """Wie die Wahl der Wand die Werte ihres Mauerwerks ändert (SIA 266:2015, 4.2.1.1)."""
 
-    MK = {"f_xd": 3.5, "f_yd": 1.1, "f_yd_v": 1.6, "E_xd": 3500.0, "G_d": 1400.0, "mu_d": 0.6}
+    MK = {"f_xd": 3.5, "f_yd": 1.1, "f_yd_v": 1.6, "E_xd": 3500.0, "G_d": 1400.0, "mu_d": 0.6,
+          "E_xk": 7000.0, "G_k": 2800.0, "phi": 1.5}
 
     def test_einsteinmauerwerk_wie_die_tabelle(self):
         w = wandwerte(self.MK, verband=False, vollfugig=False)
@@ -129,6 +130,15 @@ class TestWandwerte(unittest.TestCase):
         for ist, soll in ((w.f_xd, 2.975), (w.f_yd, 1.36), (w.E_xd, 2975.0), (w.G_d, 1190.0)):
             self.assertAlmostEqual(ist, soll)
         self.assertEqual(w.mu_d, 0.6)
+
+    def test_im_gebrauch_die_kennzeichnenden_moduln_und_phi(self):
+        """Im Verband auch E_xk und G_k mal 0.85 -- nach Vorgabe --, φ nicht."""
+        w = wandwerte(self.MK, verband=False, vollfugig=False)
+        self.assertEqual((w.E_xk, w.G_k, w.phi), (7000.0, 2800.0, 1.5))
+        w = wandwerte(self.MK, verband=True, vollfugig=False)
+        self.assertAlmostEqual(w.E_xk, 5950.0)
+        self.assertAlmostEqual(w.G_k, 2380.0)
+        self.assertEqual(w.phi, 1.5)
 
 
 class TestPfeiler(unittest.TestCase):

@@ -1,5 +1,5 @@
 ---
-erzeugt: 12a06df2bea3
+erzeugt: 630010b0053b
 art: modul
 tags: [modul]
 ---
@@ -93,26 +93,6 @@ Suche im Raster von 1 m findet, wie nach «Fachwerk suchen»; dieselbe
 Wand noch einmal mit «Zug nur waagrecht und senkrecht», im Raster von
 0.5 m: mit 1 m ginge so kein Fachwerk auf. Und ein drittes Mal nach dem
 Verfahren SIMP, im Netz von 0.2 m.
-
-### _mauerwerk
-
-```python
-def _mauerwerk(p: Projekt) -> None
-```
-
-Zwei Wände aus Kalksandstein mit den Lastfällen und Kombinationen einer
-frischen Wand. Die erste, 6 × 2.7 m und 175 mm dick, als Verbandmauerwerk
-vollfugig vermauert, am Fuss eingespannt und rechts gehalten: eine Türe
-mit Betonsturz und zwei Fenster, eines mit vorfabriziertem Sturz. Oben
-liegt die Decke 20 mm ausmittig auf, und über dem vorfabrizierten Sturz
-ein Träger; im Lastfall Wind schiebt die Decke die Wand mit 20 kN nach
-rechts und drückt der Wind mit 1 kN/m² quer zu ihr, in «GZT Wind»
-1.5-fach. Im Lastfall Erdbeben wirkt quer die Ersatzkraft nach Gl. (49),
-im Erdgeschoss eines 6 m hohen Gebäudes, das mit q = 2.0 rechnet – in
-«GZT Erdbeben» mit 0.3-mal der Nutzlast. Die zweite, ein Pfeiler ohne Öffnung,
-1.5 × 2.6 m und 150 mm dick, ist am Kopf eingespannt und steht am Fuss
-gelenkig 15 mm neben der Mitte. Die dritte, 2.4 × 2.7 m zwischen zwei
-Querwänden, trägt den Wind auch über ein waagrechtes Gewölbe.
 
 ### _fachwerk_der_wandscheibe
 
@@ -346,11 +326,11 @@ allein nach (29), stossartig Biegung allein nach (38), mit k_m \< 1.
 - [[opencivil.material.holz]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.beispiele_verbund]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fachwerkmodell]]
-- [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.querschnittsanalyse]]

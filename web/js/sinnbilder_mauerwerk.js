@@ -50,6 +50,11 @@ export const ZEICHEN = {
       'M3 7h8.5 M9.2 4.9l2.3 2.1-2.3 2.1', 'M3 12h8.5 M9.2 9.9l2.3 2.1-2.3 2.1',
       'M3 17h8.5 M9.2 14.9l2.3 2.1-2.3 2.1'],
   },
+  // Die Wand in der Ansicht, unten ein Riss in der Lagerfuge, gestrichelt, wie sie sich oben verschiebt.
+  'mw-gebrauch': {
+    pfade: ['M5 4h9v16H5z', 'M8 20l.9-2.4-1.2-1.5 1-2.1'],
+    strich: ['M8 4h9 M17 4l-3 16 M8 4L5 20'],
+  },
 
   // -- Die Stellungen der Schalter -----------------------------------------
 
@@ -90,6 +95,14 @@ export const ZEICHEN = {
   // Von oben: eine Querwand hält den Rand der Wand.
   'seitenrand-gehalten': {
     pfade: ['M2.5 10h14v4h-14z', 'M16.5 4h4v16h-4z'],
+  },
+  // Die Wand unter einem Dach, vor Regen sicher: ein feiner Riss darf sein.
+  'anforderung-normal': {
+    pfade: ['M2.5 8.5L12 3l9.5 5.5', 'M5.5 9h13v12h-13z', 'M11.5 21l.8-2.6-1-1.8.9-2.4'],
+  },
+  // Die Wand ohne Dach im Regen: ein Riss liesse Wasser ein.
+  'anforderung-hoch': {
+    pfade: ['M5.5 9h13v12h-13z', 'M5 2.5l-1.5 3.5 M10 2.5l-1.5 3.5 M15 2.5l-1.5 3.5 M20 2.5l-1.5 3.5'],
   },
   // Über der Öffnung ein Balken aus Beton, Kies darin, beidseits aufgelegt.
   'sturz-beton': {

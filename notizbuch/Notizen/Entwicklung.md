@@ -7,6 +7,41 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-11-28 · Mauerwerk: Gebrauch (Schritt 14e)
+
+Die Wand rechnet jetzt auch im Gebrauch (SIA 266:2015, 4.4): je Pfeiler die
+Rissbreite (Gl. (21)) und, wo der Gebrauch die Wand in ihrer Ebene
+schiebt, Stockwerksverschiebung und Randdehnung (Gl. (22) und (23)) gegen
+die Richtwerte der Tabelle 8.
+
+- **Jede Kombination der Wand hat ihre Art**, Tragsicherheit oder
+  Gebrauch: ein Schalter in ihrer Zeile der Lastkombinationen. Die übrigen
+  Bauteile zeigen ihn nicht; `lastenKapitel` nimmt die Stellungen an, die
+  Wand gibt sie aus dem Kern. Eine frische Wand hat dazu «GZG
+  quasi-ständig» mit 1.0 · g + 1.0 · Auflast + 0.3 · Nutzlast (ψ_2 der
+  Wohn- und Büroflächen, SIA 260:2013, Tabelle 2). Ohne Kombination des
+  Gebrauchs sagt die Kachel «Gebrauch» grau, dass er ungeprüft bleibt.
+- **Der Beiwert k_r** kommt nicht aus abgelesenen Kurven: Er ist die
+  Krümmung der Figur 3 mal dem Abstand des offenen Randes von der
+  Nulllinie, bei linear wachsender Spannung in der Druckzone. Die
+  verformte Wand dazu rechnet `knicken.gebrauch` mit dem Löser des
+  Knickens. So trifft das Werkzeug die beiden oberen Bilder der Figur 12
+  auf etwa 0.01 in h_w/h_E; die Tests lesen die Kurven ab. Die unteren
+  Bilder, die Drehung durch eine Decke (4.4.1.2), rechnet es nicht.
+- **Das Kriechen**: r, v und ε mal (1 + φ), wie 4.2.2.1 es sagt; die
+  Verformung der Wand, aus der e_z kommt, ohne – eine Frage im TODO.
+- **Die Normalkraft in halber Höhe** teilen jetzt Querlast und Rissbreite
+  (`normalkraft_in_halber_hoehe`), ebenso die Ausmitten am Kopf, je mit
+  dem Index ihrer Kombination: M_d und N_Ld in der Tragsicherheit, M und
+  N_L im Gebrauch.
+- **Die kennzeichnenden Werte** E_xk, G_k und φ liest die Wand jetzt mit;
+  im Verband gilt der Faktor 0.85 auch für E_xk und G_k, nach Vorgabe.
+- Das Prüfprojekt bekommt eine Kellerwand mit Erddruck und hoher
+  Anforderung. Sie verfehlt den Schub und knapp die Rissbreite (0.93):
+  Das Prüfprojekt zeigt auch diese Fälle. Seine Wände stehen jetzt in
+  `projekt/beispiele_mauerwerk.py`, weil `beispiele.py` an 1000 Zeilen
+  stiess.
+
 ## 2026-11-28 · Mauerwerk: Querlast und Erdbeben (Schritt 14d)
 
 Quer zur Wand wirkt jetzt eine Querlast, von Hand oder aus dem Erdbeben,

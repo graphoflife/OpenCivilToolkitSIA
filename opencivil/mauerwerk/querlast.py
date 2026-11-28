@@ -63,7 +63,8 @@ from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
 from opencivil.mauerwerk.modell import Pfeiler, Querlast, Seitenrand, Verhaltensbeiwert, Wand
 from opencivil.mauerwerk.nachweise import (
-    NULL, Stelle, Stellenausgang, Wandnachweis, ausmitten, ohne_einwirkung, pfeiler_von, zug,
+    NULL, Stelle, Stellenausgang, Wandnachweis, ausmitten, normalkraft_in_halber_hoehe,
+    ohne_einwirkung, pfeiler_von, wo, zug,
 )
 from opencivil.stabwerk.system import Meldung
 
@@ -285,7 +286,7 @@ class Querlastnachweis(Wandnachweis):
                           f"{links:.2f} m bis {rechts:.2f} m, bis zur Mitte der Öffnungen neben "
                           f"ihm, am Ende der Wand bis zu diesem")
         e_o, e_u = ausmitten(p, zw, befund, a, pf)
-        N_m = self._normalkraft(p, zw, a, pf)
+        N_m = normalkraft_in_halber_hoehe(p, zw, a, pf)
         n = N_m.groesse.si / (pf.b * t * werte.f_xd * 1e6)
         grund_h = waagrechtes_gewoelbe(befund)
         richtungen = [self._richtung(befund, pf, n, e_o, e_u, p_d, b_q.groesse.si, grund_h)
@@ -312,20 +313,6 @@ class Querlastnachweis(Wandnachweis):
         v = self.vergleichen(p, p_d, p_Rd, self.d_ausnutzung[s.name])
         return Stellenausgang(stelle=s, ausgang=v,
                               begruendung=self.satz(v, ("p_d", "p_Rd"), "kN/m²"))
-
-    @staticmethod
-    def _normalkraft(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler) -> Wert:
-        """N_m: die Normalkraft in halber Höhe des Pfeilers -- die des lotrechten Gewölbes."""
-        N = zw.kraft("N_xd", "N_{xd}", a.N[pf.name], "Normalkraft am Fuss des Pfeilers")
-        N_L = zw.kraft("N_Ld", "N_{Ld}", a.N_L[pf.name],
-                       "Normalkraft aus den Lasten am Kopf, ohne Eigengewicht")
-        N_m = zw.kraft("N_m", "N_m", (a.N[pf.name] + a.N_L[pf.name]) / 2.0,
-                       "Normalkraft in halber Höhe")
-        p.formel(N_m, r"@L + \frac{@N - @L}{2}", {"N": N, "L": N_L},
-                 titel="Normalkraft in halber Höhe: die Lasten am Kopf und die Hälfte des "
-                       "Eigengewichts, das bis zum Fuss dazukommt",
-                 name="Normalkraft eines Pfeilers in halber Höhe")
-        return N_m
 
     @staticmethod
     def _richtung(befund: "Wandbefund", pf: Pfeiler, n: float, e_o: Optional[Wert],
@@ -376,7 +363,7 @@ class Querlastnachweis(Wandnachweis):
             p.text("Schon ohne Querlast hält die Wand N_m nicht – siehe den Nachweis der "
                    "Normalkraft: das lotrechte Gewölbe trägt nichts.")
         elif r.lotrecht.grund == knicken.AUSMITTE:
-            p.text(f"Unter p_Rd,v erreicht die Ausmitte {_wo(z.hoehe, h)} mit "
+            p.text(f"Unter p_Rd,v erreicht die Ausmitte {wo(z.hoehe, h)} mit "
                    f"{abs(z.e_max) * t * 1e3:.0f} mm die Grenze nach Gl. (6) und Figur 4.")
         else:
             p.text("Über p_Rd,v findet die Wand kein Gleichgewicht mehr.")
@@ -439,15 +426,6 @@ def _seite(p_d: float) -> str:
     """Wohin eine Querlast drückt, in Worten."""
     return ("zur Seite, von der aus man die Ansicht sieht" if p_d > 0
             else "zur anderen Seite")
-
-
-def _wo(hoehe: float, h: float) -> str:
-    """Wo in der Wand -- ``hoehe`` als Anteil ab dem Fuss."""
-    if hoehe <= 0.0:
-        return "am Fuss"
-    if hoehe >= 1.0:
-        return "am Kopf"
-    return f"{hoehe * h:.2f} m über dem Fuss"
 
 
 # ===========================================================================

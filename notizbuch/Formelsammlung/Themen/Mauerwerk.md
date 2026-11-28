@@ -1,10 +1,10 @@
 ---
-erzeugt: 7fdd006df5ab
+erzeugt: 90cf11981189
 art: thema
 tags: [thema]
 ---
 > [!abstract] Mauerwerk
-> 30 Formeln, in der Folge, in der gerechnet wird.
+> 35 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -19,6 +19,12 @@ Steiler als arctan μ\_d kann die Druckstrebe nicht stehen: sonst gleitet der Pf
 Quer zu ihrer Ebene trägt eine Wand aus unbewehrtem Mauerwerk über Druckgewölbe: lotrecht zwischen Kopf und Fuss mit ihrer Normalkraft, und waagrecht zwischen gehaltenen Rändern (Figur 11). Das lotrechte Gewölbe ist die verformte Wand: die Querlast gibt ihr eine Ausmitte dazu, und wie bei der Normalkraft darf diese nirgends über die Grenze der Figur 4.
 
 Rechnet das Gebäude im Erdbeben mit q = 2.0, darf jede Wand, die zur Tragsicherheit zählt, nur mässig gedrückt sein. Dazu muss das Gebäude regelmässig sein nach SIA 261 – das prüft das Werkzeug hier nicht.
+
+Steht die Normalkraft ausserhalb des Kerns, öffnet sich die Lagerfuge auf der anderen Seite. Die rechnerische Rissbreite ist die Dehnung dieses Randes, über eine Lage summiert: aus der Krümmung, wo die Wand am stärksten ausweicht, und einer Druckzone, in der die Spannung linear wächst.
+
+Was die Wand in ihrer Ebene schiebt, verschiebt ihre Krone gegen den Fuss: jeder Pfeiler biegt sich unter der Querkraft und dem Moment an seinem Kopf, und er verformt sich auf Schub.
+
+Das Moment in der Wandebene dehnt einen Rand am Fuss des Pfeilers, die Normalkraft drückt ihn zusammen. Bleibt mehr Dehnung, als Tabelle 8 zulässt, reisst die Lagerfuge dort auf.
 
 ## Formeln
 
@@ -52,6 +58,11 @@ Rechnet das Gebäude im Erdbeben mit q = 2.0, darf jede Wand, die zur Tragsicher
 28. [[Durchbiegung einer Wand als waagrechter Streifen]]
 29. [[Widerstand des waagrechten Druckgewölbes einer Wand]]
 30. [[Querlastwiderstand einer Wand aus Mauerwerk]]
+31. [[Beiwert der Rissbreite einer Wand aus Mauerwerk]]
+32. [[Rechnerische Rissbreite einer Wand aus Mauerwerk]]
+33. [[Moment am Kopf eines Pfeilers aus Mauerwerk]]
+34. [[Stockwerksverschiebung einer Wand aus Mauerwerk]]
+35. [[Randzugdehnung einer Wand aus Mauerwerk]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -102,3 +113,15 @@ eines sekundären Bauteils nach SIA 261:2020, Gl. (49), mit der Schwingzeit
 des Gebäudes – das Ungünstigste, nach Vorgabe, auch für eine tragende
 Wand. Rechnet das Gebäude mit $q = 2.0$, darf jeder Pfeiler nur mässig
 gedrückt sein, Gl. (27).
+
+Im Gebrauch (4.4) rechnet die Wand mit den kennzeichnenden Moduln $E_{xk}$
+und $G_k$, den Lasten einer quasi-ständigen Kombination,
+$g + \psi_2 \cdot q$, und dem Faktor $(1 + \varphi)$ für das Kriechen. Jede Kombination der
+Wand hat dazu ihre Art: Tragsicherheit oder Gebrauch. Je Pfeiler steht die
+Rissbreite, wo die Normalkraft ausserhalb des Kerns steht und die Lagerfuge
+aufgeht (Gl. (21), Figur 12); schiebt eine Kombination des Gebrauchs die
+Wand in ihrer Ebene, auch die Stockwerksverschiebung und die Dehnung des
+gezogenen Randes (Gl. (22) und (23)). Die Richtwerte der Tabelle 8 hängen
+an der Anforderung: normal, wo ein Riss nicht schadet und gesehen werden
+darf, hoch in rauem Wetter, wo ein Riss Schäden nach sich zöge oder schmal
+bleiben soll.

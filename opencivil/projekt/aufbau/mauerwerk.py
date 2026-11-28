@@ -12,14 +12,17 @@ Lastfälle teilt sie mit Balkensystem und Decke
 (:mod:`opencivil.projekt.aufbau.faelle`).
 
 DIE NACHWEISE:
-Je Pfeiler und Kombination die Normalkraft, je Sturzauflager und
-Kombination die Teilflächenpressung (:mod:`opencivil.mauerwerk.nachweise`);
-je Pfeiler und Kombination, in der eine Last waagrecht schiebt, auch Schub
-und Gleiten (:mod:`opencivil.mauerwerk.schub`), in der eine Querlast wirkt,
-die Querlast, und in der das Gebäude im Erdbeben mit q = 2.0 rechnet, das
-Normalkraftniveau (:mod:`opencivil.mauerwerk.querlast`). Wo sie stehen, hängt nur an der
-Zeichnung; darum werden sie hier gebaut, sobald die Zeichnung rechnet. Sonst
-sagt die Zusammenfassung, warum es noch keinen Nachweis gibt.
+In jeder Kombination der Tragsicherheit je Pfeiler die Normalkraft, je
+Sturzauflager die Teilflächenpressung (:mod:`opencivil.mauerwerk.nachweise`);
+je Pfeiler in einer, in der eine Last waagrecht schiebt, auch Schub und
+Gleiten (:mod:`opencivil.mauerwerk.schub`), in der eine Querlast wirkt, die
+Querlast, und in der das Gebäude im Erdbeben mit q = 2.0 rechnet, das
+Normalkraftniveau (:mod:`opencivil.mauerwerk.querlast`). In jeder Kombination
+des Gebrauchs je Pfeiler die Rissbreite, wo eine Last schiebt, auch
+Stockwerksverschiebung und Randdehnung (:mod:`opencivil.mauerwerk.gebrauch`).
+Wo sie stehen, hängt nur an der Zeichnung; darum werden sie hier gebaut,
+sobald die Zeichnung rechnet. Sonst sagt die Zusammenfassung, warum es noch
+keinen Nachweis gibt.
 """
 
 from __future__ import annotations
@@ -27,10 +30,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
 
 from opencivil.decke.geometrie import Punkt
+from opencivil.mauerwerk.gebrauch import Randdehnung, Rissbreite, Stockwerksverschiebung
 from opencivil.mauerwerk.lasten import SEITEN
 from opencivil.mauerwerk.modell import (
-    TOLERANZ, Erdbebenquer, Kombination, Lastfall, Oeffnung, Querlast, Querlastart, Umriss,
-    Verhaltensbeiwert, Wand, Wandlast, pfeiler,
+    TOLERANZ, Erdbebenquer, Kombination, Kombinationsart, Lastfall, Oeffnung, Querlast,
+    Querlastart, Umriss, Verhaltensbeiwert, Wand, Wandlast, pfeiler,
 )
 from opencivil.mauerwerk.nachweise import Normalkraft, Stelle, Teilflaechen
 from opencivil.mauerwerk.querlast import Normalkraftniveau, Querlastnachweis
@@ -116,6 +120,7 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
             meldungen.append(ohne_lastfall(q.kennung))
     faktoren, hinweise = beiwerte(eintrag.kombinationen, eintrag.lastfaelle)
     meldungen.extend(hinweise)
+    arten = {k.name: k.art for k in eintrag.kombinationen}
     wand = Wand(
         umrisse=tuple(Umriss(w.kennung, ecken) for w in eintrag.waende
                       if (ecken := orte(w, w.knoten)) is not None),
@@ -123,9 +128,10 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
                          for o in eintrag.oeffnungen if (ecken := orte(o, o.knoten)) is not None),
         mauerung=eintrag.mauerung, stossfugen=eintrag.stossfugen,
         kopf=eintrag.kopf, fuss=eintrag.fuss, links=eintrag.links, rechts=eintrag.rechts,
+        anforderung=eintrag.anforderung,
         lastfaelle=tuple(Lastfall(lf.name, tuple(je_fall[lf.kennung]), lf.eigengewicht,
                                   tuple(quer[lf.kennung])) for lf in eintrag.lastfaelle),
-        kombinationen=tuple(Kombination(name, f) for name, f in faktoren))
+        kombinationen=tuple(Kombination(name, f, arten[name]) for name, f in faktoren))
     return wand, meldungen
 
 
@@ -166,26 +172,30 @@ def bauen(art: "Bauteilart", eintrag: MauerwerkEintrag, aufbau: Aufbau) -> Baute
 
 def _nachweise(teil: Bauteil, objekt: Mauerwerkswand, wand: Wand, aufbau: Aufbau) -> None:
     """
-    Je Pfeiler und Kombination die Normalkraft -- wo eine Last waagrecht
-    schiebt, auch Schub und Gleiten, wo eine Querlast wirkt, die Querlast,
-    wo das Gebäude mit q = 2.0 rechnet, das Normalkraftniveau --, je
-    Sturzauflager die Teilflächen.
+    In den Kombinationen der Tragsicherheit je Pfeiler die Normalkraft --
+    wo eine Last waagrecht schiebt, auch Schub und Gleiten, wo eine
+    Querlast wirkt, die Querlast, wo das Gebäude mit q = 2.0 rechnet, das
+    Normalkraftniveau --, je Sturzauflager die Teilflächen. In denen des
+    Gebrauchs je Pfeiler die Rissbreite, wo eine Last schiebt, auch
+    Stockwerksverschiebung und Randdehnung. Ein Nachweis ohne Stelle fehlt.
     """
-    kennung, namen = teil.eintrag.kennung, [k.name for k in wand.kombinationen]
     alle = pfeiler(wand.flaeche, wand.oeffnungen)
-    aufbau.eintragen(teil, "mw_normalkraft", kennung,
-                     Normalkraft(objekt, [Stelle(pf.name, k) for pf in alle for k in namen]))
     auflager = [f"{o.name} {s}" for o in wand.oeffnungen for s in SEITEN]
-    if auflager:
-        aufbau.eintragen(teil, "mw_teilflaechen", kennung, Teilflaechen(
-            objekt, [Stelle(ort, k) for ort in auflager for k in namen]))
+    namen = wand.namen()
+    gebrauch = wand.namen(Kombinationsart.GEBRAUCH)
     schiebend = [Stelle(pf.name, k) for pf in alle for k in wand.schiebende()]
-    if schiebend:
-        aufbau.eintragen(teil, "mw_schub", kennung, Schub(objekt, schiebend))
-        aufbau.eintragen(teil, "mw_gleiten", kennung, Gleiten(objekt, schiebend))
-    quer = [Stelle(pf.name, k) for pf in alle for k in wand.quer_belastete()]
-    if quer:
-        aufbau.eintragen(teil, "mw_querlast", kennung, Querlastnachweis(objekt, quer))
-    niveau = [Stelle(pf.name, k) for pf in alle for k in wand.im_erdbeben(Verhaltensbeiwert.Q_20)]
-    if niveau:
-        aufbau.eintragen(teil, "mw_normalkraftniveau", kennung, Normalkraftniveau(objekt, niveau))
+    verschoben = [Stelle(pf.name, k) for pf in alle
+                  for k in wand.schiebende(Kombinationsart.GEBRAUCH)]
+    for feld, art, stellen in (
+            ("mw_normalkraft", Normalkraft, [Stelle(pf.name, k) for pf in alle for k in namen]),
+            ("mw_teilflaechen", Teilflaechen, [Stelle(ort, k) for ort in auflager for k in namen]),
+            ("mw_schub", Schub, schiebend), ("mw_gleiten", Gleiten, schiebend),
+            ("mw_querlast", Querlastnachweis,
+             [Stelle(pf.name, k) for pf in alle for k in wand.quer_belastete()]),
+            ("mw_normalkraftniveau", Normalkraftniveau,
+             [Stelle(pf.name, k) for pf in alle for k in wand.im_erdbeben(Verhaltensbeiwert.Q_20)]),
+            ("mw_rissbreite", Rissbreite, [Stelle(pf.name, k) for pf in alle for k in gebrauch]),
+            ("mw_verschiebung", Stockwerksverschiebung, verschoben),
+            ("mw_randdehnung", Randdehnung, verschoben)):
+        if stellen:
+            aufbau.eintragen(teil, feld, teil.eintrag.kennung, art(objekt, stellen))

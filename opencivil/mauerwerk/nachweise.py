@@ -257,7 +257,7 @@ class Normalkraft(Wandnachweis):
                  name="Normalkraftwiderstand eines Pfeilers aus Mauerwerk")
         if erg.bei_n_d is not None:
             z = erg.bei_n_d
-            p.text(f"Unter N_xd ist die Ausmitte {_wo(z.hoehe, h)} am grössten, "
+            p.text(f"Unter N_xd ist die Ausmitte {wo(z.hoehe, h)} am grössten, "
                    f"{abs(z.e_max) * t * 1e3:.0f} mm.")
         v = self.vergleichen(p, N, N_xRd, self.d_ausnutzung[s.name])
         return Stellenausgang(stelle=s, ausgang=v, begruendung=self.satz(v, ("N_xd", "N_xRd")),
@@ -281,12 +281,13 @@ def zug(p: Protokoll, s: Stelle, pf: Pfeiler, a: Abtrag) -> Optional[Stellenausg
 
 
 def ausmitten(p: Protokoll, zw: Zwischenwerte, befund: "Wandbefund", a: Abtrag,
-              pf: Pfeiler) -> Tuple[Optional[Wert], Optional[Wert]]:
+              pf: Pfeiler, index: str = "d") -> Tuple[Optional[Wert], Optional[Wert]]:
     """
     Die Ausmitten quer zur Wand am Kopf, M_d / N_Ld, und am Fuss, die
-    Vorgabe e_u -- je ``None``, wo der Rand eingespannt ist.
+    Vorgabe e_u -- je ``None``, wo der Rand eingespannt ist. ``index`` hängt
+    an den Zeichen der Lasten: «d» in der Tragsicherheit, leer im Gebrauch.
     """
-    e_o = _kopf(p, zw, befund, a.M[pf.name], a.N_L[pf.name])
+    e_o = _kopf(p, zw, befund, a.M[pf.name], a.N_L[pf.name], index)
     e_u = None
     if befund.e_u is not None:
         e_u = zw.laenge("e_u", "e_u", befund.e_u, "Ausmitte am Fuss", stellen=0)
@@ -327,17 +328,37 @@ def gedrueckte_laenge(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler, N
     return l_2
 
 
+def normalkraft_in_halber_hoehe(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler,
+                                index: str = "d") -> Wert:
+    """
+    N_m: die Normalkraft in halber Höhe des Pfeilers -- die Lasten am Kopf
+    und die Hälfte des Eigengewichts. ``index`` wie bei :func:`ausmitten`.
+    """
+    N = zw.kraft(f"N_x{index}", f"N_{{x{index}}}", a.N[pf.name], "Normalkraft am Fuss des Pfeilers")
+    N_L = zw.kraft(f"N_L{index}", f"N_{{L{index}}}", a.N_L[pf.name],
+                   "Normalkraft aus den Lasten am Kopf, ohne Eigengewicht")
+    N_m = zw.kraft("N_m", "N_m", (a.N[pf.name] + a.N_L[pf.name]) / 2.0,
+                   "Normalkraft in halber Höhe")
+    p.formel(N_m, r"@L + \frac{@N - @L}{2}", {"N": N, "L": N_L},
+             titel="Normalkraft in halber Höhe: die Lasten am Kopf und die Hälfte des "
+                   "Eigengewichts, das bis zum Fuss dazukommt",
+             name="Normalkraft eines Pfeilers in halber Höhe")
+    return N_m
+
+
 def _kopf(p: Protokoll, zw: Zwischenwerte, befund: "Wandbefund", M_d: float,
-          N_L: float) -> Optional[Wert]:
+          N_L: float, index: str) -> Optional[Wert]:
     """Die Ausmitte der Lasten am Kopf, M_d / N_Ld -- ``None``, wo er eingespannt ist."""
     if befund.wand.kopf is Halterung.EINGESPANNT:
         return None
     if abs(N_L) <= NULL:
         p.text("Am Kopf greifen keine Lasten an, nur das Eigengewicht, mittig: e_o = 0.")
         return zw.laenge("e_o", "e_o", 0.0, "Ausmitte am Kopf")
-    M = zw.moment("M_d", "M_d", M_d, "Moment der Ausmitten am Kopf", stellen=2)
+    zeichen = f"M_{index}" if index else "M"
+    M = zw.moment(zeichen, zeichen, M_d, "Moment der Ausmitten am Kopf", stellen=2)
     p.wert(M, titel="Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag")
-    N = zw.kraft("N_Ld", "N_{Ld}", N_L, "Normalkraft aus den Lasten, ohne Eigengewicht")
+    N = zw.kraft(f"N_L{index}", f"N_{{L{index}}}", N_L,
+                 "Normalkraft aus den Lasten, ohne Eigengewicht")
     p.wert(N, titel="Normalkraft aus den Lasten allein, ohne das Eigengewicht der Wand, "
                     "aus dem Lastabtrag")
     e_o = zw.laenge("e_o", "e_o", M_d / N_L, "Ausmitte am Kopf")
@@ -346,7 +367,7 @@ def _kopf(p: Protokoll, zw: Zwischenwerte, befund: "Wandbefund", M_d: float,
     return e_o
 
 
-def _wo(hoehe: float, h: float) -> str:
+def wo(hoehe: float, h: float) -> str:
     """Wo in der Wand -- ``hoehe`` als Anteil ab dem Fuss: «am Kopf», «1.35 m über dem Fuss»."""
     if hoehe <= 0.0:
         return "am Fuss"
@@ -365,7 +386,7 @@ def _grenze_text(erg: knicken.Knickergebnis, k: str, h: float, t: float) -> str:
         if z is None or erg.k_N == 0.0:
             return ("Schon die Ausmitte der Lasten liegt über der Grenze der Figur 4: der "
                     "Pfeiler trägt keine Normalkraft.")
-        return (f"Bei k_N = {k} erreicht die Ausmitte {_wo(z.hoehe, h)} mit "
+        return (f"Bei k_N = {k} erreicht die Ausmitte {wo(z.hoehe, h)} mit "
                 f"{abs(z.e_max) * t * 1e3:.0f} mm die Grenze nach Gl. (6) und Figur 4.")
     if erg.k_N == 0.0:
         return "Schon unter der kleinsten Last findet die Wand kein Gleichgewicht."

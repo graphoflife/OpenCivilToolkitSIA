@@ -3,8 +3,8 @@ opencivil/mauerwerk/werk.py -- eine Mauerwerkswand im Rechenwerk.
 
 VERANTWORTUNG:
 Was eine Wand im Rechenwerk anmeldet: ihre Vorgaben (:data:`VORGABEN`) --
-in der Maske die Kacheln «Mauerwerk» und «Ränder», in der Herleitung ein
-Kasten -- und eine Prozedur, die ihre Zeichnung prüft
+in der Maske die Kacheln «Mauerwerk», «Ränder» und «Gebrauch», in der
+Herleitung ein Kasten -- und eine Prozedur, die ihre Zeichnung prüft
 (:mod:`~opencivil.mauerwerk.pruefen`), die Werte ihres Mauerwerks liest, an
 den Mindestwerten misst und nach ihrer Wahl umrechnet
 (:mod:`~opencivil.mauerwerk.kennwerte`), die Pfeiler bestimmt
@@ -37,7 +37,7 @@ from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff
 from opencivil.mauerwerk import herleitung, querlast, scheibe
 from opencivil.mauerwerk.kennwerte import GELESEN, Wandwerte, unter_mindestwerten, wandwerte
 from opencivil.mauerwerk.lasten import Abtrag, abtragen, kombinieren
-from opencivil.mauerwerk.modell import Halterung, Pfeiler, Wand, pfeiler
+from opencivil.mauerwerk.modell import Halterung, Kombinationsart, Pfeiler, Wand, pfeiler
 from opencivil.mauerwerk.pruefen import dickenhinweis, lasten_pruefen, pruefen
 from opencivil.stabwerk.system import Meldung
 
@@ -57,7 +57,15 @@ VORGABEN = (
              hinweis="Quer zur Wand, positiv zur Seite, von der aus man die Ansicht sieht – "
                      "etwa wenn die Wand nicht mittig auf der Decke darunter steht."),)
            if fuss is Halterung.GELENKIG else (), nach=("fuss",)),
+    Gruppe("Gebrauch", lambda: (
+        Feld("h_0", "h_0", MM, "Schichthöhe", stellen=0, schritt=10,
+             hinweis="Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die "
+                     "Dehnung des gezogenen Randes zur Rissbreite."),)),
 )
+
+#: Was die Kachel «Gebrauch» sagt, solange keine Kombination dem Gebrauch gilt.
+OHNE_GEBRAUCH = ("Noch keine Kombination des Gebrauchs – Rissbreite und Verformungen bleiben "
+                 "ungeprüft. Unter «Lastkombinationen» bei einer die Art «Gebrauch» wählen.")
 
 
 @dataclass
@@ -100,6 +108,9 @@ class Wandbefund:
     g_k: float = 0.0
     """Ihr Eigengewicht je m² Ansicht, in N/m²."""
 
+    h_0: float = 0.0
+    """Die Schichthöhe, in m -- für die Rissbreite."""
+
     e_u: Optional[float] = None
     """Die Ausmitte am Fuss in m -- ``None``, wo er eingespannt ist."""
 
@@ -111,6 +122,13 @@ class Wandbefund:
 
     kombinationen: Dict[str, Abtrag] = field(default_factory=dict)
     """Dasselbe je Kombination: die Summe der Lastfälle mit ihren Beiwerten."""
+
+    zum_gebrauch: List[Meldung] = field(default_factory=list)
+    """
+    Was zum Gebrauch zu sagen ist: dass ihm noch keine Kombination gilt
+    (:data:`OHNE_GEBRAUCH`) -- nur in der Maske, in seiner Kachel: wer den
+    Gebrauch nicht prüfen will, braucht den Hinweis sonst nirgends.
+    """
 
     @property
     def alle_meldungen(self) -> List[Meldung]:
@@ -207,8 +225,10 @@ class Mauerwerkswand(Rechenobjekt):
                             wandwerte(material, w.verband, w.vollfugig), t_mm / 1e3, meldungen,
                             zum_mauerwerk, querlast.erdbebenhinweise(w), gezeichnet,
                             pfeiler(flaeche, w.oeffnungen) if gezeichnet else [],
-                            g_k=e.g("rho").si * e.g("g").si * t_mm / 1e3,
+                            g_k=e.g("rho").si * e.g("g").si * t_mm / 1e3, h_0=e.g("h_0").si,
                             e_u=e.g("e_u").si if "e_u" in self.definitionen else None)
+        if not w.namen(Kombinationsart.GEBRAUCH):
+            befund.zum_gebrauch.append(Meldung(OHNE_GEBRAUCH, fehler=False))
         befund.querlasten = {q.name: querlast.p_E(befund.g_k, e.g("g").si, q) if q.erdbeben
                              else q.p for lf in w.lastfaelle for q in lf.querlasten}
         if gezeichnet and not any(m.haelt_an for m in meldungen):

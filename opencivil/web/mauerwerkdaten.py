@@ -27,7 +27,8 @@ from opencivil.core.nachweis import OHNE_EINWIRKUNG, Nachweis, NachweisUrteil
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.sprache import satzanfang
 from opencivil.mauerwerk.modell import (
-    Halterung, Mauerung, Querlastart, Seitenrand, Stossfugen, Sturzart, Verhaltensbeiwert,
+    Anforderung, Halterung, Kombinationsart, Mauerung, Querlastart, Seitenrand, Stossfugen,
+    Sturzart, Verhaltensbeiwert,
 )
 from opencivil.mauerwerk.nachweise import Stelle
 from opencivil.mauerwerk.pruefen import UEBLICHE_DICKEN
@@ -80,7 +81,8 @@ def uebersicht(befund: Optional[Wandbefund]) -> Dict[str, Any]:
     """
     ``bereit``: ob die Wand rechnet; ``meldungen`` alle je ``{text,
     elemente, fehler, unfertig}``, ``zum_mauerwerk`` die zu Mauerwerk und
-    Dicke darunter noch einmal, ``zum_erdbeben`` die zum Erdbeben;
+    Dicke darunter noch einmal, ``zum_erdbeben`` die zum Erdbeben,
+    ``zum_gebrauch`` die zum Gebrauch;
     ``ersatzkraefte`` je Querlast des Erdbebens, nach ihrer Kennung, p_E
     in kN/m² -- eine von Hand fehlt, ihre Zahl steht im Projekt;
     ``pfeiler`` je ``{name, x0, x1, y0, y1, b}`` und ``stuerze`` je
@@ -89,12 +91,13 @@ def uebersicht(befund: Optional[Wandbefund]) -> Dict[str, Any]:
     """
     if befund is None:
         return {"bereit": False, "meldungen": [], "zum_mauerwerk": [], "zum_erdbeben": [],
-                "ersatzkraefte": {}, "pfeiler": [], "stuerze": []}
+                "zum_gebrauch": [], "ersatzkraefte": {}, "pfeiler": [], "stuerze": []}
     return {
         "bereit": befund.bereit,
         "meldungen": [m.als_dict() for m in befund.alle_meldungen],
         "zum_mauerwerk": [m.als_dict() for m in befund.zum_mauerwerk],
         "zum_erdbeben": [m.als_dict() for m in befund.zum_erdbeben],
+        "zum_gebrauch": [m.als_dict() for m in befund.zum_gebrauch],
         "ersatzkraefte": {q.name: befund.querlasten[q.name] / 1e3
                           for lf in befund.wand.lastfaelle for q in lf.querlasten if q.erdbeben},
         "pfeiler": [{"name": e.name, "x0": e.x0, "x1": e.x1, "y0": e.y0, "y1": e.y1, "b": e.b}
@@ -119,8 +122,9 @@ def katalog() -> Dict[str, Any]:
     """
     Womit die Kennungen der Teile beginnen, je Liste, die Stellungen der
     Schalter -- wie gemauert, die Stossfugen, Kopf und Fuss, die Ränder links
-    und rechts, die Art eines Sturzes, die Art einer Querlast und der
-    Verhaltensbeiwert des Gebäudes im Erdbeben -- und je Sorte die üblichen
+    und rechts, die Art eines Sturzes, die Art einer Querlast, der
+    Verhaltensbeiwert des Gebäudes im Erdbeben, die Art einer Kombination und
+    die Anforderung im Gebrauch -- und je Sorte die üblichen
     Dicken in mm. Zone, Baugrund und Bauwerksklasse stehen im Katalog des
     Erdbebens.
     """
@@ -133,4 +137,6 @@ def katalog() -> Dict[str, Any]:
             "seitenrand": stellungen(Seitenrand), "sturz": stellungen(Sturzart),
             "querlastarten": stellungen(Querlastart),
             "verhaltensbeiwerte": stellungen(Verhaltensbeiwert),
+            "kombinationsarten": stellungen(Kombinationsart),
+            "anforderung": stellungen(Anforderung),
             "dicken": {sorte: list(dicken) for sorte, dicken in UEBLICHE_DICKEN.items()}}

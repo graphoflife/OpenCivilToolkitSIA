@@ -12,12 +12,15 @@
  *     Ränder        Kopf und Fuss gelenkig oder eingespannt -- ein gelenkiger
  *                   Fuss mit der Ausmitte e_u --, links und rechts frei oder
  *                   gehalten, je mit Bild
+ *     Gebrauch      die Anforderung der Tabelle 8 mit Bild und die Höhe einer
+ *                   Lage; darunter, ob schon eine Kombination für ihn gilt
  *     Lastfälle,    wie in Balkensystem und Decke (lastfaelle.js); die Lasten
- *     Kombinationen zeichnet man im Zeichenfenster
+ *     Kombinationen zeichnet man im Zeichenfenster, eine Kombination gilt der
+ *                   Tragsicherheit oder dem Gebrauch
  *     Querlasten    zwischen beiden: was quer zur Wand wirkt, von Hand oder aus
  *                   dem Erdbeben (mw_querlasten.js) -- man zeichnet sie nicht
  *
- * Dicke und Ausmitte sind Vorgaben der Rechnung: Felder, Zeichen und
+ * Dicke, Ausmitte und Höhe einer Lage sind Vorgaben der Rechnung: Felder, Zeichen und
  * Kacheln kommen aus dem Kern (`katalog.vorgaben.mauerwerk`,
  * opencivil/mauerwerk/werk.py).
  *
@@ -76,6 +79,13 @@ const HILFE_MAUERWERK = hilfeMit([
   ['Mauerwerk', 'ein Standardmauerwerk der SIA 266 oder ein eigenes, etwa ein deklariertes – angelegt unter «Materialien»'],
   ['Dicke', 'meist so dick, wie die Steine der Sorte sind; eine andere Dicke geht auch, ein grauer Hinweis sagt es'],
 ], ['mauerung', 'stossfugen']);
+
+const HILFE_GEBRAUCH = hilfeMit([
+  ['Kombination', 'gerechnet wird mit jeder Kombination der Art «Gebrauch», quasi-ständig – eine neue Wand hat «GZG quasi-ständig» mit g + 0.3 · q'],
+  ['Rissbreite', 'je Pfeiler, wo die Lagerfuge unter der Last aufgeht'],
+  ['Verformung', 'Stockwerksverschiebung und Randdehnung je Pfeiler, wo eine Kombination des Gebrauchs in der Wandebene schiebt'],
+  ['h_0', 'die Höhe einer Lage, Stein und Lagerfuge'],
+], ['anforderung']);
 
 const HILFE_RAENDER = hilfeMit([
   ['Kopf und Fuss', 'gelenkig oder eingespannt'],
@@ -197,9 +207,26 @@ function raenderKapitel(w, vorgaben) {
 }
 
 /**
- * Die Kacheln: «Mauerwerk» und «Ränder» aus den Gruppen der Vorgaben des
- * Kerns, mit Material und Schaltern um ihre Felder herum, dann Lastfälle,
- * Querlasten und Kombinationen.
+ * Die Kachel «Gebrauch» aus der Gruppe der Vorgaben des Kerns: die
+ * Anforderung, darunter, was der Kern zum Gebrauch sagt -- grau auch auf
+ * der Kachel, solange keine Kombination für ihn gilt.
+ */
+function gebrauchKapitel(w, vorgaben, daten) {
+  const hinweise = meldungshinweise(daten?.zum_gebrauch);
+  return gruppenkapitel(vorgaben, 'Gebrauch', {
+    zeichen: 'mw-gebrauch', hilfe: HILFE_GEBRAUCH, werte: ['h_0'],
+    wort: `Anforderung ${wortVon('anforderung', w.anforderung)}`,
+    vor: [wahlBlock('Anforderung', schalter(w, 'anforderung', 'anforderung',
+      'Wie streng Rissbreite und Verformungen begrenzt sind, SIA 266:2015, Tabelle 8'))],
+    nach: hinweise,
+    fehlt: hinweise.length ? 'keine Kombination des Gebrauchs' : '',
+  });
+}
+
+/**
+ * Die Kacheln: «Mauerwerk», «Ränder» und «Gebrauch» aus den Gruppen der
+ * Vorgaben des Kerns, mit Material und Schaltern um ihre Felder herum, dann
+ * Lastfälle, Querlasten und Kombinationen.
  */
 function kapitel(w) {
   const aendern = (veraenderer) => eintragAendern(w.kennung, veraenderer);
@@ -222,12 +249,14 @@ function kapitel(w) {
       fehlt: fehlendesMaterial('mauerwerk', w.material),
     }),
     raenderKapitel(w, vorgaben),
+    gebrauchKapitel(w, vorgaben, daten),
   ];
   vorgaben.vollstaendig();
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }, lastenKapitel({
     lastenVon: (x, lf) => [...x.linienlasten, ...x.punktlasten, ...x.querlasten].filter((e) => e.lastfall === lf).length,
     eigengewicht: { text: 'ρ · g · t_w', titel: 'Die Dichte des Mauerwerks mal g = 10 m/s² mal die Dicke der Wand, je m² Ansicht' },
     dazu: [QUERLASTEN],
+    arten: stellungen('kombinationsarten'),
   })];
 }
 

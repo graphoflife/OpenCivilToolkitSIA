@@ -1,5 +1,5 @@
 ---
-erzeugt: 74705fecf09f
+erzeugt: 3146768683ef
 art: modul
 tags: [modul]
 ---
@@ -184,15 +184,6 @@ def ansatz(self, p: Protokoll, befund: 'Wandbefund') -> None
 def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgang
 ```
 
-#### Querlastnachweis._normalkraft
-
-```python
-@staticmethod
-def _normalkraft(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler) -> Wert
-```
-
-N_m: die Normalkraft in halber Höhe des Pfeilers – die des lotrechten Gewölbes.
-
 #### Querlastnachweis._richtung
 
 ```python
@@ -255,14 +246,6 @@ def _seite(p_d: float) -> str
 
 Wohin eine Querlast drückt, in Worten.
 
-### _wo
-
-```python
-def _wo(hoehe: float, h: float) -> str
-```
-
-Wo in der Wand – `hoehe` als Anteil ab dem Fuss.
-
 ### Normalkraftniveau
 
 ```python
@@ -318,6 +301,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
@@ -327,7 +311,6 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - [[Ausmitte einer Wand unter Querlast]] · `Querlastnachweis.ansatz`
 - [[Durchbiegung einer Wand als waagrechter Streifen]] · `Querlastnachweis._waagrecht`
 - [[Ersatzkraft des Erdbebens quer zu einer Wand]] · `erdbeben_schreiben`
-- [[Normalkraft eines Pfeilers in halber Höhe]] · `Querlastnachweis._normalkraft`
 - [[Normalkraftniveau eines Pfeilers]] · `Normalkraftniveau.stelle`
 - [[Querlastwiderstand einer Wand aus Mauerwerk]] · `Querlastnachweis.stelle`
 - [[Widerstand des waagrechten Druckgewölbes einer Wand]] · `Querlastnachweis._waagrecht`

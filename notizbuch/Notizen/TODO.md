@@ -593,6 +593,58 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       Erfüllungsgrad 0.91 und 0.94: Dort dürfte das Gebäude nur mit
       q = 1.5 rechnen. Das bleibt so, das Prüfprojekt zeigt auch diesen
       Fall.
+- [ ] **Mauerwerk: die Art einer Kombination.** Jede Kombination der Wand
+      gilt der Tragsicherheit oder dem Gebrauch, ein Schalter in ihrer
+      Zeile. Die Tragsicherheit rechnet Normalkraft, Teilflächen, Schub,
+      Querlast und Erdbeben, der Gebrauch Rissbreite und Verformungen.
+      Vorschlag: so lassen; ein Schalter auch in Balkensystem und Decke,
+      sobald sie den Gebrauch prüfen. Vorläufig: nur in der Wand.
+- [ ] **Mauerwerk: ψ_2 = 0.3 in «GZG quasi-ständig».** Eine frische Wand
+      bekommt 1.0 · g + 1.0 · Auflast + 0.3 · Nutzlast, ψ_2 der Wohn- und
+      Büroflächen (SIA 260:2013, Tabelle 2). Für Verkaufs- oder
+      Lagerflächen (0.6, 0.8) ändert man den Beiwert. Vorschlag: so
+      lassen. Vorläufig: so.
+- [ ] **Mauerwerk: die Höhe einer Lage h_0 = 200 mm.** Über sie summiert
+      sich die Dehnung zur Rissbreite (Gl. (21)); 200 mm sind ein Stein
+      von 190 mm und eine Fuge von 10 mm – nach Vorgabe, nicht
+      nachgeschlagen. Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Mauerwerk: 0.85 im Verband auch für E_xk und G_k.** 4.2.1.1 nennt
+      nur die Bemessungswerte; die Wand nimmt den Faktor auch für die
+      Moduln des Gebrauchs, wie für E_xd und G_d (nach Vorgabe).
+      Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Mauerwerk: das Kriechen in der verformten Wand.** 4.2.2.1
+      vergrössert die mit E_xk und G_k gerechneten Verformungen mit
+      (1 + φ). Das Werkzeug tut das mit r, v und ε; die Verformung der Wand
+      nach Theorie 2. Ordnung, aus der e_z kommt, rechnet es ohne Kriechen.
+      Mit E_xk/(1 + φ) auch dort wüchse h_w/h_E um √(1 + φ), bei φ = 1.5 um
+      58 %: In der Kellerwand des Prüfprojekts von 0.11 auf 0.18, kaum
+      mehr Riss. Schlanker zählt es: an beiden Enden 0.25 · t_w
+      ausmittig und h_w/h_E = 0.15 gibt k_r = 1.61, mit Kriechen 2.53; ab
+      h_w/h_E = 0.20 fände die Wand mit Kriechen kein Gleichgewicht mehr.
+      Vorschlag: so lassen, Figur 12 rechnet mit h_E aus E_xk. Vorläufig:
+      so.
+- [ ] **Mauerwerk: die Rissbreite mit N_m über die ganze Höhe.** Wie das
+      lotrechte Gewölbe rechnet die verformte Wand mit der Normalkraft in
+      halber Höhe; Figur 12 hält die Kraft über die Höhe gleich. Vorschlag:
+      so lassen. Vorläufig: so.
+- [ ] **Mauerwerk: Pfeiler in Gl. (22) und (23).** Je Pfeiler gilt seine
+      Breite als l_w und seine Höhe bis zum starren Teil über den
+      Öffnungen als h; die Stockwerksverschiebung misst sich an der Höhe
+      der Wand h_w. Stockwerksverschiebung und Randdehnung stehen nur, wo
+      eine Kombination des Gebrauchs die Wand in ihrer Ebene schiebt.
+      Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Mauerwerk: die Drehung durch eine Decke.** Die unteren Bilder der
+      Figur 12 geben k_r, wenn eine Decke den Kopf der Wand um ϑ dreht
+      (4.4.1.2). Das Werkzeug rechnet sie nicht; dazu bräuchte die Wand ein
+      Feld ϑ. Vorschlag: später, in einem eigenen Schritt. Vorläufig: ohne.
+- [ ] **Mauerwerk: die Rissbreite über 0.375 · t_w.** Dort endet Figur 3;
+      die Rissbreite steht grau «nicht führbar», die Normalkraft sagt rot,
+      ob die Wand trägt. Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Zur Kenntnis – Mauerwerk:** Die Kellerwand des Prüfprojekts
+      verfehlt den Schub (0.59) und knapp die Rissbreite (0.93). Das bleibt
+      so, das Prüfprojekt zeigt auch diese Fälle. Wände, die schon im
+      Speicher stehen, haben keine Kombination des Gebrauchs; die Kachel
+      «Gebrauch» sagt es grau.
 
 ## Wünsche vom 2026-11-20
 

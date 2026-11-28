@@ -29,7 +29,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import aufgezaehlt
 from opencivil.mauerwerk.kennwerte import REFERENZ_VERBAND, Wandwerte, quelle
 from opencivil.mauerwerk.lasten import SEITEN, Abtrag
-from opencivil.mauerwerk.modell import Pfeiler, Wand
+from opencivil.mauerwerk.modell import Kombinationsart, Pfeiler, Wand
 from opencivil.mauerwerk.querlast import erdbeben_schreiben
 from opencivil.mauerwerk.scheibe import anteile, koepfe
 
@@ -80,9 +80,14 @@ QUER = (
     "positiv zur Seite, von der aus man die Ansicht sieht; die des Erdbebens wirkt in beiden "
     "Richtungen und steht als Betrag da. Was sie bewirkt, sagt der Nachweis «Querlast».")
 
-#: Je Wert der Tabelle: Kurzname, Zeichen, Stellen.
+#: Je Wert der Tabelle: Kurzname, Zeichen, Stellen -- die des Gebrauchs nur,
+#: wo eine Kombination ihm gilt.
 ZEILEN = (("f_xd", "f_{xd}", 2), ("f_yd", "f_{yd}", 2), ("E_xd", "E_{xd}", 0), ("G_d", "G_d", 0),
           ("mu_d", r"\mu_d", 2))
+ZEILEN_GEBRAUCH = (("E_xk", "E_{xk}", 0), ("G_k", "G_k", 0), ("phi", r"\varphi", 1))
+
+#: Was der Faktor des Verbands nicht trifft.
+OHNE_FAKTOR = ("mu_d", "phi")
 
 
 def schreiben(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> None:
@@ -126,18 +131,24 @@ def _gehalten(w: Wand) -> str:
 def _werte(p: Protokoll, befund: "Wandbefund") -> None:
     """Die Bemessungswerte des Mauerwerks und die der Wand, im Verband mit dem Faktor."""
     w, werte, material = befund.wand, befund.werte, befund.material
+    gebrauch = bool(w.namen(Kombinationsart.GEBRAUCH))
     saetze: List[str] = []
     if w.verband:
         saetze.append(f"Für Verbandmauerwerk gelten alle Werte der Tabelle 7 mal "
                       f"{fest(werte.faktor, 2)} ({REFERENZ_VERBAND}); μ_d bleibt.")
+        if gebrauch:
+            saetze.append("Für den Gebrauch ebenso E_xk und G_k – nach Vorgabe, nicht "
+                          "nachgeschlagen; φ bleibt.")
     if w.vollfugig:
         saetze.append("Vollfugig vermauert gilt das grössere f_yd der Tabelle 7.")
     if saetze:
         p.text(" ".join(saetze))
     p.tabelle(["", f"Mauerwerk «{befund.mauerwerk}»", "Wand"],
               [_wertzeile(kurz, symbol, stellen, material, werte, w.vollfugig)
-               for kurz, symbol, stellen in ZEILEN],
-              titel="Bemessungswerte, Festigkeiten und Moduln in N/mm²")
+               for kurz, symbol, stellen in ZEILEN + (ZEILEN_GEBRAUCH if gebrauch else ())],
+              titel="Bemessungswerte" + (", für den Gebrauch die kennzeichnenden Moduln und φ"
+                                         if gebrauch else "") + "; Festigkeiten und Moduln in "
+                                                                "N/mm²")
 
 
 def _wertzeile(kurz: str, symbol: str, stellen: int, material: dict, werte: Wandwerte,
@@ -146,7 +157,7 @@ def _wertzeile(kurz: str, symbol: str, stellen: int, material: dict, werte: Wand
     aus = quelle(kurz, vollfugig)
     roh, wand = material[aus], getattr(werte, kurz)
     zeichen = f"{symbol},\\ \\mathrm{{vollfugig}}" if aus != kurz else symbol
-    if kurz == "mu_d" or werte.faktor == 1.0:
+    if kurz in OHNE_FAKTOR or werte.faktor == 1.0:
         zelle = fest(wand, stellen)
     else:
         zelle = rf"{fest(werte.faktor, 2)} \cdot {fest(roh, stellen)} = {fest(wand, stellen)}"

@@ -1,5 +1,5 @@
 ---
-erzeugt: 44c161d494a8
+erzeugt: 194c66158637
 art: modul
 tags: [modul]
 ---
@@ -165,6 +165,7 @@ N/m² der Wand, null ohne. Siehe Dateikopf.
 
 ## Gebraucht von
 
+- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: bd842a542d7b
+erzeugt: 6723f7526a17
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -82,7 +82,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Mauerwerk**
 
-- [[Mauerwerk]] · 30
+- [[Mauerwerk]] · 35
 
 **Decken**
 
@@ -129,6 +129,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Beiwert der Gesteinskörnung]] · $k_g$
 - [[Beiwert der Momentenübertragung]] · $k_e$
 - [[Beiwert der Parabel]] · $k_{\sigma}$
+- [[Beiwert der Rissbreite einer Wand aus Mauerwerk]] · $k_r$
 - [[Beiwert der Teilflächenpressung im Mauerwerk]] · $k_m$
 - [[Beiwert für den Querkraftwiderstand]] · $k_d^{+}$
 - [[Beiwert für die Dicke]] · $k_t$
@@ -390,6 +391,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Mittleres Moment im Stützstreifen]] · $m_{sd,x}$
 - [[Mitwirkende Breite eines Blechs]]
 - [[Moment 2. Ordnung einer Verbundstütze]] · $M_{y,Ed,II}$
+- [[Moment am Kopf eines Pfeilers aus Mauerwerk]] · $M_{z1}$
 - [[Moment aus der Vorspannung]] · $M_{p,y}$
 - [[Moment der Bewehrung bei zulässiger Stahlspannung]]
 - [[Momente der Platte nach Kirchhoff]]
@@ -445,10 +447,12 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querschnitt eines Spannglieds]] · $A_{p,1}$
 - [[Querschnittsparameter einer Verbundstütze]] · $\delta$
 - [[Radius des Bewehrungskreises]] · $r_s$
+- [[Randzugdehnung einer Wand aus Mauerwerk]] · $\varepsilon_{x,max}$
 - [[Raumlast der Flüssigkeit]] · $\gamma_{fl}$
 - [[Raumlast des Grundwassers]] · $\gamma_w$
 - [[Raumlast im Gleitkörper]] · $\gamma_G$
 - [[Raumlast unter Auftrieb]] · $\gamma'$
+- [[Rechnerische Rissbreite einer Wand aus Mauerwerk]] · $r$
 - [[Reduzierte Kipplänge]] · $L_{K}$
 - [[Reibungswinkel der Sohlfuge]] · $\delta_k$
 - [[Reibungswinkel für örtliches Abscheren]] · $\varphi^{*}$
@@ -525,6 +529,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Stegbreite des Kreisquerschnitts]] · $b_w$
 - [[Steifigkeitsmatrix eines Stabs]]
 - [[Steifste Form]]
+- [[Stockwerksverschiebung einer Wand aus Mauerwerk]] · $v$
 - [[Teilung einer Stablinie – gleiche Felder, auf die Länge gerundet]]
 - [[Teilung in y aus der Stabzahl]] · $s_{V,y}$
 - [[Tiefe des Gleitkörpers]] · $H_{Gl}$
@@ -609,7 +614,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-154 von 507 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+155 von 512 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]
@@ -698,10 +703,11 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kürzester Abstand zur Resistenzlinie]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Mittelwert des Schubmoduls]] · [[opencivil.material.beton]]
+- [[Moment am Kopf eines Pfeilers aus Mauerwerk]] · [[opencivil.mauerwerk.gebrauch#Stockwerksverschiebung.stelle|Stockwerksverschiebung.stelle]]
 - [[Momente der Platte nach Kirchhoff]] · [[opencivil.decke.fem.herleitung#_ansaetze|_ansaetze]]
 - [[Momentengleichgewicht um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]
 - [[Momentenwiderstand bei reiner Biegung]] · [[opencivil.nachweis.handrechnung#Handrechnung._bei_n_null|Handrechnung._bei_n_null]]
-- [[Normalkraft eines Pfeilers in halber Höhe]] · [[opencivil.mauerwerk.querlast#Querlastnachweis._normalkraft|Querlastnachweis._normalkraft]]
+- [[Normalkraft eines Pfeilers in halber Höhe]] · [[opencivil.mauerwerk.nachweise#normalkraft_in_halber_hoehe|normalkraft_in_halber_hoehe]]
 - [[Normalkraft mit der Längszugkraft aus der Querkraft]] · [[opencivil.pfahl.innen_quer#InnererQuerwiderstand._biegung|InnererQuerwiderstand._biegung]]
 - [[Normalspannung im Holz]] · [[opencivil.nachweis.qa_holz#HolzBiegungQA._normalspannung|HolzBiegungQA._normalspannung]], [[opencivil.nachweis.qa_holz_stabilitaet#_Herleitung|_Herleitung.__init__]]
 - [[Nulllinie auf halber Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]

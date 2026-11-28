@@ -32,8 +32,12 @@ der Ansicht, nach unten positiv, mit ihrer Ausmitte quer zur Wand --
 positiv zur Seite, von der aus man die Ansicht sieht. Eine Punktlast kann
 auch waagrecht in der Ebene der Wand schieben, nach rechts positiv. Dazu
 Querlasten (:class:`Querlast`), gleichmässig über die ganze Wand: von Hand
-oder aus dem Erdbeben. Wie die lotrechten Lasten zu den Pfeilern kommen,
-sagt :mod:`~opencivil.mauerwerk.lasten`, wie die waagrechten
+oder aus dem Erdbeben. Jede Kombination hat ihre Art
+(:class:`Kombinationsart`): die der Tragsicherheit gehen in Normalkraft,
+Teilflächen, Schub, Querlast und Erdbeben, die des Gebrauchs, quasi-ständig,
+in Rissbreite und Verformungen (:mod:`~opencivil.mauerwerk.gebrauch`). Wie
+die lotrechten Lasten zu den Pfeilern kommen, sagt
+:mod:`~opencivil.mauerwerk.lasten`, wie die waagrechten
 :mod:`~opencivil.mauerwerk.scheibe`, was die Querlasten bewirken
 :mod:`~opencivil.mauerwerk.querlast`.
 """
@@ -178,6 +182,69 @@ class Verhaltensbeiwert(Wahl):
                 Verhaltensbeiwert.Q_25: "Mauerwerk mit erhöhtem Verformungsvermögen, durch "
                                         "Versuche nachgewiesen (4.7.2) – das prüft das Werkzeug "
                                         "nicht."}[self]
+
+
+class Kombinationsart(Wahl):
+    """
+    Wofür eine Kombination der Wand gilt: die Tragsicherheit, mit den
+    Bemessungswerten, oder den Gebrauch, quasi-ständig (SIA 266:2015,
+    4.4.1.1 und 4.4.2.1; SIA 260:2013, 4.4.4.4, Gl. (22)).
+    """
+
+    TRAGSICHERHEIT = "tragsicherheit"
+    GEBRAUCH = "gebrauch"
+
+    @property
+    def beschriftung(self) -> str:
+        return {Kombinationsart.TRAGSICHERHEIT: "Tragsicherheit",
+                Kombinationsart.GEBRAUCH: "Gebrauch"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        return {Kombinationsart.TRAGSICHERHEIT: "Mit den Bemessungswerten der Lasten, etwa "
+                                                "1.35 · g + 1.5 · q: Normalkraft, Teilflächen, "
+                                                "Schub, Querlast und Erdbeben.",
+                Kombinationsart.GEBRAUCH: "Quasi-ständig, etwa g + 0.3 · q: Rissbreite, "
+                                          "Stockwerksverschiebung und Randdehnung nach "
+                                          "Tabelle 8."}[self]
+
+
+class Anforderung(Wahl):
+    """
+    Wie streng der Gebrauch der Wand begrenzt ist -- die beiden Spalten der
+    Tabelle 8 (SIA 266:2015, 4.2.2.2), mit ihren Richtwerten.
+    """
+
+    NORMAL = "normal"
+    HOCH = "hoch"
+
+    @property
+    def r(self) -> float:
+        """Die grösste rechnerische Rissbreite, in m."""
+        return {Anforderung.NORMAL: 0.20e-3, Anforderung.HOCH: 0.05e-3}[self]
+
+    @property
+    def v(self) -> float:
+        """Die grösste Stockwerksverschiebung, als Anteil der Höhe der Wand h_w."""
+        return {Anforderung.NORMAL: 0.001, Anforderung.HOCH: 0.0003}[self]
+
+    @property
+    def epsilon(self) -> float:
+        """Die grösste Randzugdehnung, ohne Einheit."""
+        return {Anforderung.NORMAL: 1.0e-3, Anforderung.HOCH: 0.1e-3}[self]
+
+    @property
+    def beschriftung(self) -> str:
+        return {Anforderung.NORMAL: "normal", Anforderung.HOCH: "hoch"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        wann = {Anforderung.NORMAL: "Die Wand ist vor Regen und Frost weitgehend sicher, ein "
+                                    "Riss schadet nichts und darf zu sehen sein",
+                Anforderung.HOCH: "Die Wand steht in rauem Wetter, ein Riss zöge Schäden nach "
+                                  "sich, oder er soll fürs Auge schmal bleiben"}[self]
+        return (f"{wann}: r ≤ {self.r * 1e3:.2f} mm, v ≤ {self.v:g} · h_w, "
+                f"ε ≤ {self.epsilon * 1e3:.1f} ‰.")
 
 
 @dataclass(frozen=True)
@@ -346,6 +413,7 @@ class Kombination:
 
     name: str
     faktoren: Mapping[str, float] = field(default_factory=dict)
+    art: Kombinationsart = Kombinationsart.TRAGSICHERHEIT
 
 
 @dataclass(frozen=True)
@@ -360,6 +428,7 @@ class Wand:
     fuss: Halterung = Halterung.GELENKIG
     links: Seitenrand = Seitenrand.FREI
     rechts: Seitenrand = Seitenrand.FREI
+    anforderung: Anforderung = Anforderung.NORMAL
     lastfaelle: Tuple[Lastfall, ...] = ()
     kombinationen: Tuple[Kombination, ...] = ()
 
@@ -376,14 +445,23 @@ class Wand:
         """Die Wand als Rechteck: ``None`` ohne genau einen rechteckigen Umriss."""
         return self.umrisse[0].rechteck if len(self.umrisse) == 1 else None
 
-    def mit(self, hat: Callable[[Lastfall], bool]) -> List[str]:
-        """Die Namen der Kombinationen, in denen ein Lastfall, für den ``hat`` gilt, zählt."""
-        faelle = [lf.name for lf in self.lastfaelle if hat(lf)]
-        return [k.name for k in self.kombinationen if any(k.faktoren.get(n) for n in faelle)]
+    def namen(self, art: Kombinationsart = Kombinationsart.TRAGSICHERHEIT) -> List[str]:
+        """Die Namen der Kombinationen dieser Art."""
+        return [k.name for k in self.kombinationen if k.art is art]
 
-    def schiebende(self) -> List[str]:
+    def mit(self, hat: Callable[[Lastfall], bool],
+            art: Kombinationsart = Kombinationsart.TRAGSICHERHEIT) -> List[str]:
+        """
+        Die Namen der Kombinationen der Art ``art``, in denen ein Lastfall
+        zählt, für den ``hat`` gilt.
+        """
+        faelle = [lf.name for lf in self.lastfaelle if hat(lf)]
+        return [k.name for k in self.kombinationen
+                if k.art is art and any(k.faktoren.get(n) for n in faelle)]
+
+    def schiebende(self, art: Kombinationsart = Kombinationsart.TRAGSICHERHEIT) -> List[str]:
         """Die Namen der Kombinationen, in denen eine Last die Wand waagrecht schiebt, mit H."""
-        return self.mit(lambda lf: any(last.H for last in lf.lasten))
+        return self.mit(lambda lf: any(last.H for last in lf.lasten), art)
 
     def quer_belastete(self) -> List[str]:
         """Die Namen der Kombinationen, in denen eine Querlast wirkt."""

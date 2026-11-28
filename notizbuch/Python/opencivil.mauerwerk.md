@@ -1,5 +1,5 @@
 ---
-erzeugt: 83293d9345d2
+erzeugt: c20354cf3626
 art: modul
 tags: [modul]
 ---
@@ -30,6 +30,7 @@ uebersicht.py  ihre Angaben über den Nachweisen in der Zusammenfassung
 
 ## Module
 
+- [[opencivil.mauerwerk.gebrauch]] – der Gebrauch einer Wand: Rissbreite und Verformungen.
 - [[opencivil.mauerwerk.herleitung]] – wie eine Mauerwerkswand ihre Rechnung aufschreibt.
 - [[opencivil.mauerwerk.kennwerte]] – mit welchen Werten ihres Mauerwerks eine Wand rechnet.
 - [[opencivil.mauerwerk.knicken]] – ein Pfeiler unter Normalkraft nach Theorie 2. Ordnung.

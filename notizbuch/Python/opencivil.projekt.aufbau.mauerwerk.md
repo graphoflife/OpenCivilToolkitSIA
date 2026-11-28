@@ -1,5 +1,5 @@
 ---
-erzeugt: 62347974defe
+erzeugt: 2bdb846e32d8
 art: modul
 tags: [modul]
 ---
@@ -21,14 +21,17 @@ Lastfälle teilt sie mit Balkensystem und Decke
 
 ## DIE NACHWEISE
 
-Je Pfeiler und Kombination die Normalkraft, je Sturzauflager und
-Kombination die Teilflächenpressung ([[opencivil.mauerwerk.nachweise]]);
-je Pfeiler und Kombination, in der eine Last waagrecht schiebt, auch Schub
-und Gleiten ([[opencivil.mauerwerk.schub]]), in der eine Querlast wirkt,
-die Querlast, und in der das Gebäude im Erdbeben mit q = 2.0 rechnet, das
-Normalkraftniveau ([[opencivil.mauerwerk.querlast]]). Wo sie stehen, hängt nur an der
-Zeichnung; darum werden sie hier gebaut, sobald die Zeichnung rechnet. Sonst
-sagt die Zusammenfassung, warum es noch keinen Nachweis gibt.
+In jeder Kombination der Tragsicherheit je Pfeiler die Normalkraft, je
+Sturzauflager die Teilflächenpressung ([[opencivil.mauerwerk.nachweise]]);
+je Pfeiler in einer, in der eine Last waagrecht schiebt, auch Schub und
+Gleiten ([[opencivil.mauerwerk.schub]]), in der eine Querlast wirkt, die
+Querlast, und in der das Gebäude im Erdbeben mit q = 2.0 rechnet, das
+Normalkraftniveau ([[opencivil.mauerwerk.querlast]]). In jeder Kombination
+des Gebrauchs je Pfeiler die Rissbreite, wo eine Last schiebt, auch
+Stockwerksverschiebung und Randdehnung ([[opencivil.mauerwerk.gebrauch]]).
+Wo sie stehen, hängt nur an der Zeichnung; darum werden sie hier gebaut,
+sobald die Zeichnung rechnet. Sonst sagt die Zusammenfassung, warum es noch
+keinen Nachweis gibt.
 
 ## Inhalt
 
@@ -67,10 +70,12 @@ Kombination hat.
 def _nachweise(teil: Bauteil, objekt: Mauerwerkswand, wand: Wand, aufbau: Aufbau) -> None
 ```
 
-Je Pfeiler und Kombination die Normalkraft – wo eine Last waagrecht
-schiebt, auch Schub und Gleiten, wo eine Querlast wirkt, die Querlast,
-wo das Gebäude mit q = 2.0 rechnet, das Normalkraftniveau –, je
-Sturzauflager die Teilflächen.
+In den Kombinationen der Tragsicherheit je Pfeiler die Normalkraft –
+wo eine Last waagrecht schiebt, auch Schub und Gleiten, wo eine
+Querlast wirkt, die Querlast, wo das Gebäude mit q = 2.0 rechnet, das
+Normalkraftniveau –, je Sturzauflager die Teilflächen. In denen des
+Gebrauchs je Pfeiler die Rissbreite, wo eine Last schiebt, auch
+Stockwerksverschiebung und Randdehnung. Ein Nachweis ohne Stelle fehlt.
 
 
 ## Konstanten
@@ -82,6 +87,7 @@ Sturzauflager die Teilflächen.
 ## Braucht
 
 - [[opencivil.decke.geometrie]]
+- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.lasten]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.nachweise]]
