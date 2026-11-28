@@ -20,14 +20,17 @@
  * DAS FACHWERK, nur auf der Karte, über der Scheibe und unter Lagern und
  * Lasten: Zug rot und durchgezogen, Druck blau und gestrichelt, wie in
  * Fachwerkmodellen üblich, jeder Stab so dick, wie seine Kraft gross ist --
- * bezogen auf die grösste. Beim Darüberfahren Kraft und Länge.
+ * bezogen auf die grösste. In seiner Mitte steht seine Kraft N in kN,
+ * längs des Stabs und aufrecht zu lesen (Benutzer, 2026-11-28); wo sie
+ * nicht hinpasst -- der Stab im Bild zu kurz, der Platz schon von einer
+ * grösseren Kraft belegt --, fehlt sie. Beim Darüberfahren Kraft und Länge.
  *
  * DIE FORM des Verfahrens SIMP, ebenso nur auf der Karte, auf der Scheibe
  * unter dem Fachwerk: je Element ein graues Quadrat, so dunkel, wie es
  * voll ist -- unter einem Fachwerk heller.
  *
  * Gerechnet wird hier nichts: nur Lagen fürs Auge -- wie lang ein Pfeil im
- * Bild ist, wo ein Name steht, wie dick ein Stab.
+ * Bild ist, wo ein Name steht, wie dick ein Stab, wo eine Kraft Platz hat.
  */
 
 import {
@@ -94,28 +97,92 @@ function lastpfeil(x, y, f) {
 const STAB = [1.2, 6];
 
 /**
+ * Die Kraft an einem Stab, in px: so hoch ist ihre Schrift, so breit etwa
+ * eine Ziffer, so viel Schild bleibt um sie -- und so viel Stab an jedem
+ * Ende frei, damit sie nicht auf einem Knoten sitzt.
+ */
+const ZAHL = { hoehe: 10, ziffer: 6, rand: 2, ende: 5 };
+
+/** Die Kraft eines Stabs, wie das Bild sie schreibt: N in kN, Druck mit Minus. */
+const kraftText = (N) => zahlText(N, 1).replace('-', '−');
+
+/** Die vier Ecken eines Rechtecks um `m`, `b` breit und `h` hoch, um `w` gedreht (Bogenmass). */
+function ecken(m, b, h, w) {
+  const [c, s] = [Math.cos(w), Math.sin(w)];
+  return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [
+    m[0] + (i * b * c - j * h * s) / 2, m[1] + (i * b * s + j * h * c) / 2]);
+}
+
+/**
+ * Ob sich zwei Vierecke (je ihre Ecken) überdecken: getrennt sind sie,
+ * sobald eine ihrer Kanten quer zu sich eine Richtung gibt, in der die
+ * beiden auseinanderliegen.
+ */
+function ueberdecken(a, b) {
+  return [a, b].every((p) => p.every(([x1, y1], i) => {
+    const [x2, y2] = p[(i + 1) % p.length];
+    const [pa, pb] = [a, b].map((q) => q.map(([x, y]) => (y1 - y2) * x + (x2 - x1) * y));
+    return Math.max(...pa) >= Math.min(...pb) && Math.max(...pb) >= Math.min(...pa);
+  }));
+}
+
+/**
+ * Die Kräfte der Stäbe (`{a, b, N}`, die Enden in Bildpunkten), je in der
+ * Mitte ihres Stabs auf einem Schild, längs des Stabs und nie kopfüber --
+ * einen lotrechten liest man von unten nach oben. Die grösste Kraft zuerst:
+ * wo eine nicht auf ihren Stab passt oder ein Schild überdeckte, das schon
+ * steht, fehlt sie.
+ */
+function stabkraefte(staebe) {
+  const schilder = [];
+  const teile = [];
+  for (const { a, b, N } of [...staebe].sort((p, q) => Math.abs(q.N) - Math.abs(p.N))) {
+    const inhalt = kraftText(N);
+    const breite = inhalt.length * ZAHL.ziffer + 2 * ZAHL.rand;
+    if (Math.hypot(b[0] - a[0], b[1] - a[1]) < breite + 2 * ZAHL.ende) continue;
+    let w = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    if (w >= Math.PI / 2 - 1e-6) w -= Math.PI;
+    else if (w < -Math.PI / 2 - 1e-6) w += Math.PI;
+    const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    const schild = ecken(m, breite, ZAHL.hoehe + 2 * ZAHL.rand, w);
+    if (schilder.some((s) => ueberdecken(s, schild))) continue;
+    schilder.push(schild);
+    const drehung = `rotate(${((w * 180) / Math.PI).toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)})`;
+    const zahl = text(m, inhalt, N > 0 ? 'fw-zahl ist-zug' : 'fw-zahl ist-druck');
+    zahl.setAttribute('transform', drehung);
+    teile.push(svgEl('path', {
+      d: `M${schild.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')} Z`, class: 'fw-schild',
+    }), zahl);
+  }
+  return teile;
+}
+
+/**
  * Das Fachwerk (fw_suche.js, `gezeigtesFachwerk`): je Stab eine Linie von
- * Knoten zu Knoten, dazu die Knoten, an denen Stäbe enden.
+ * Knoten zu Knoten, dazu die Knoten, an denen Stäbe enden, und darüber die
+ * Kräfte (`stabkraefte`).
  */
 function fachwerkLinien(v, fachwerk) {
   const g = svgEl('g', { class: 'fw-fachwerk' });
   const groesste = Math.max(0, ...fachwerk.staebe.map((s) => Math.abs(s.N)));
   const bild = (k) => nachBild(v, [fachwerk.knoten[k].x, fachwerk.knoten[k].y]);
   const enden = new Set();
-  fachwerk.staebe.forEach((s, i) => {
-    const [[x1, y1], [x2, y2]] = [bild(s.von), bild(s.bis)];
+  const staebe = fachwerk.staebe.map((s, i) => {
+    const [a, b] = [bild(s.von), bild(s.bis)];
     const dicke = STAB[0] + (STAB[1] - STAB[0]) * (groesste > 0 ? Math.abs(s.N) / groesste : 0);
     const zug = s.N > 0;
     g.append(mitTitel(svgEl('line', {
-      x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1),
+      x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1),
       class: zug ? 'fw-stab ist-zug' : 'fw-stab ist-druck', 'stroke-width': dicke.toFixed(2),
-    }), [`Stab ${i + 1}: ${zug ? 'Zug' : 'Druck'}, N = ${zahlText(s.N, 1)} kN, l = ${zahlText(s.l, 2)} m`]));
+    }), [`Stab ${i + 1}: ${zug ? 'Zug' : 'Druck'}, N = ${kraftText(s.N)} kN, l = ${zahlText(s.l, 2)} m`]));
     enden.add(s.von).add(s.bis);
+    return { a, b, N: s.N };
   });
   for (const k of enden) {
     const [x, y] = bild(k);
     g.append(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.2, class: 'fw-knoten' }));
   }
+  g.append(...stabkraefte(staebe));
   return g;
 }
 
@@ -147,8 +214,11 @@ function formFelder(v, form, mitFachwerk) {
   return g;
 }
 
-/** Was die Linien des Fachwerks heissen und, gibt es eine, was die Form -- unter dem Bild. */
-export function fachwerkLegende(fachwerk, form) {
+/**
+ * Was die Linien des Fachwerks heissen und, gibt es eine, was die Form --
+ * unter dem Bild. `ohneKraft`: an einem Stab fehlt im Bild die Zahl.
+ */
+export function fachwerkLegende(fachwerk, form, ohneKraft = false) {
   const probe = (klasse, text) => {
     const svg = svgEl('svg', { viewBox: '0 0 26 8', width: 26, height: 8, 'aria-hidden': 'true' });
     svg.append(svgEl('line', { x1: 1, y1: 4, x2: 25, y2: 4, class: klasse, 'stroke-width': 2.4 }));
@@ -163,7 +233,10 @@ export function fachwerkLegende(fachwerk, form) {
   };
   return el('div.dk-legende', {}, [
     ...(fachwerk ? [probe('fw-stab ist-zug', 'Zug'), probe('fw-stab ist-druck', 'Druck'),
-      el('span.dk-legende-eintrag', { text: 'je dicker, desto grösser die Kraft' })] : []),
+      el('span.dk-legende-eintrag', { text: 'je dicker, desto grösser die Kraft' }),
+      el('span.dk-legende-eintrag', {
+        text: `am Stab N in kN, Druck negativ${ohneKraft ? ' – wo der Platz fehlt, beim Darüberfahren' : ''}`,
+      })] : []),
     form ? formProbe() : null,
   ].filter(Boolean));
 }

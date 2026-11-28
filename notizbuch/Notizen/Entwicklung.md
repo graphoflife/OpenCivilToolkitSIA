@@ -7,6 +7,26 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-11-28 · Beton wieder grau, Kräfte am Fachwerkmodell
+
+Zwei Wünsche des Benutzers neben dem Plan.
+
+- **Beton wieder grau.** Im gezeichneten Querschnitt war der Beton seit
+  2026-10-24 pastellgrün; jetzt ist er wieder hellgrau mit grauem Rand wie
+  vorher. Es ist dieselbe Farbmarke in jeder Zeichnung eines Querschnitts,
+  darum auch in den Skizzen der Vorlagen, im Kern des Erdbebens und in der
+  Liste der Werkstoffe.
+- **Die Kraft an jedem Stab.** Im Bild eines Fachwerkmodells stand die
+  Kraft eines Stabs nur im Tooltip und in der Tabelle der Zusammenfassung.
+  Jetzt steht sie in seiner Mitte: N in kN, Druck mit Minus, längs des
+  Stabs und nie kopfüber, auf einem weissen Schild in der Farbe von Zug
+  oder Druck.
+- **Wo der Platz fehlt, fehlt die Zahl.** Ist ein Stab im Bild kürzer als
+  seine Zahl oder läge ihr Schild auf einem anderen, steht sie nicht da; die
+  grösseren Kräfte kommen zuerst an die Reihe. Die Legende sagt es dann, und
+  beim Darüberfahren steht die Kraft wie bisher. Die Seite rechnet dabei
+  nichts, sie sucht nur Platz.
+
 ## 2026-11-28 · Mauerwerk: Konstruktion und Brand (Schritt 14f)
 
 Zwei neue Kacheln: «Konstruktion» mit den Regeln aus Kapitel 5 der

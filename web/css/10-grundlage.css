@@ -4,7 +4,7 @@
    Ruhige Grundfläche, farbige Leisten. Die Farbe trägt eine Aussage: Beton
    grau, Betonstahl kupfer, Platte blau, Querschnittsanalyse türkis,
    erfüllt grün, nicht erfüllt rot; die Materialien im gezeichneten
-   Querschnitt pastell -- Beton grün, Betonstahl rot, Schubwände gelb,
+   Querschnitt hell -- Beton grau, Betonstahl rot, Schubwände gelb,
    Baustahl blau;
    überschrieben ocker; Tragrichtung x orange, y gelb, beide und die Bügel
    violett; Ja/Nein-Schalter grün und rot. Wo nichts auszusagen ist, bleibt
@@ -71,9 +71,11 @@
   /* Die Materialien im gezeichneten Querschnitt (Benutzer, 2026-10-24):
      je eine helle Fläche und eine kräftigere Linie derselben Farbe. Holz
      und Baustahl als Fläche seit 2026-11-26, das Profilblech einer
-     Blechverbunddecke als Linie seit 2026-11-27. */
-  --mat-beton:          #d5ebd1;
-  --mat-beton-linie:    #5e9b62;
+     Blechverbunddecke als Linie seit 2026-11-27. Der Beton ist wieder
+     grau wie bis 2026-10-24, nicht mehr pastellgrün (Benutzer,
+     2026-11-28). */
+  --mat-beton:          #d8dde3;
+  --mat-beton-linie:    var(--beton);
   --mat-stahl:          #f2a5a5;
   --mat-stahl-linie:    #b5474a;
   --mat-wand:           #fbe7a0;
@@ -121,6 +123,10 @@
   --feld-plus:    #e03131;
   --feld-minus:   #1c7ed6;
   --feld-null:    #ffffff;
+  /* Dieselben Farben in der tiefen Fassung, für Schrift: die Kräfte an den
+     Stäben eines Fachwerkmodells, Zug rot, Druck blau. */
+  --feld-plus-tief:  #c92a2a;
+  --feld-minus-tief: #1864ab;
 
   /* Akzent der Zwischenüberschriften. Eigene Variable, weil die Farben oben
      je eine Bedeutung tragen (Beton, Betonstahl, Platte) -- eine davon hier

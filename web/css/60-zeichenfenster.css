@@ -306,8 +306,8 @@
   padding: 0 3px; border: 1px solid var(--rand); border-radius: 3px;
 }
 
-/* Die Zeichnung. Die Materialien pastell: Beton grün, Stahl rot,
-   Schubwände gelb (Benutzer, 2026-10-24); gewählt blau, eine Meldung rot.
+/* Die Zeichnung. Die Materialien hell: Beton grau (Benutzer, 2026-11-28),
+   Stahl rot, Schubwände gelb (2026-10-24); gewählt blau, eine Meldung rot.
    Was beim Zeichnen hilft -- Fang, Mitte, die gewählte Kante --, ist
    orange. */
 .cad-raster-fein { stroke: #f0f2f6; stroke-width: 1; }

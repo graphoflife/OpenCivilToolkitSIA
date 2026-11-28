@@ -288,9 +288,10 @@ export function fachwerkKarten(kennung) {
   const fw = mitStaeben(g);
   const form = g?.form ?? null;
   const bild = scheibeBild(modell, fw, form);
+  const ohneKraft = Boolean(fw) && bild.querySelectorAll('.fw-zahl').length < fw.staebe.length;
   return [karte(fw ? 'Fachwerk' : form ? 'Form' : 'Scheibe', [
     ...meldungshinweise(daten?.meldungen), ...suchzeilen(kennung, daten),
-    el('div.gb-bildhuelle', {}, [bild]), fw || form ? fachwerkLegende(fw, form) : null,
+    el('div.gb-bildhuelle', {}, [bild]), fw || form ? fachwerkLegende(fw, form, ohneKraft) : null,
   ].filter(Boolean), { bild, klasse: 'ist-breit' })];
 }
 

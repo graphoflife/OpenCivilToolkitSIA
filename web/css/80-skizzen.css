@@ -282,6 +282,16 @@
 .fw-stab.ist-zug { stroke: var(--feld-plus); }
 .fw-stab.ist-druck { stroke: var(--feld-minus); stroke-dasharray: 7 4; stroke-linecap: butt; }
 .fw-knoten { fill: var(--schrift); stroke: none; }
+/* Die Kraft eines Stabs in seiner Mitte, auf einem weissen Schild, das den
+   Stab unter ihr ausspart, in der tiefen Fassung seiner Farbe (Benutzer,
+   2026-11-28). Das Darüberfahren geht durch beide auf den Stab. */
+.fw-schild { fill: var(--flaeche); stroke: none; pointer-events: none; }
+.fw-zahl {
+  font-size: 10px; font-weight: 600; text-anchor: middle; dominant-baseline: central;
+  pointer-events: none;
+}
+.fw-zahl.ist-zug { fill: var(--feld-plus-tief); }
+.fw-zahl.ist-druck { fill: var(--feld-minus-tief); }
 
 /* Die Form des Verfahrens SIMP: grau, so dunkel, wie das Material voll ist --
    unter dem Fachwerk heller, damit es vorne steht. */
