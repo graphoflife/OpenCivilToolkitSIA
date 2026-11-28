@@ -1,5 +1,5 @@
 ---
-erzeugt: be829cb1af03
+erzeugt: 40407785a056
 art: modul
 tags: [modul]
 ---
@@ -445,6 +445,9 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 ## Gebraucht von
 
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.verfahren]]
+- [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.bereich]]
 - [[opencivil.core.formelbaum]]

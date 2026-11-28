@@ -1,5 +1,5 @@
 ---
-erzeugt: 9410e88b82f2
+erzeugt: e5a2a99756aa
 art: modul
 tags: [modul]
 ---
@@ -583,6 +583,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.bericht.markdown]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.herleitung]]
+- [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.kurzform]]

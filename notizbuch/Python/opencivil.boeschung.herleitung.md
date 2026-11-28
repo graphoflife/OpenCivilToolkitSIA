@@ -1,5 +1,5 @@
 ---
-erzeugt: ae12e58ac460
+erzeugt: 0cbc4a06c85a
 art: modul
 tags: [modul]
 ---
@@ -10,8 +10,11 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
-Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Grundwasser – zuletzt die Meldungen:
-rot, was falsch ist, sonst als Hinweis.
+Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Grundwasser, ihre Gleitkreise von Hand
+– zuletzt die Meldungen: rot, was falsch ist, sonst als Hinweis. Dazu, was
+im Bericht über ihrer Nachweistabelle steht ([[opencivil.boeschung.herleitung#angaben|angaben]],
+[[opencivil.boeschung.herleitung#kreistabelle|kreistabelle]]). Die Lamellen je Kreis schreibt der Nachweis
+([[opencivil.boeschung.nachweis|nachweis]]).
 
 
 ## EINHEITEN
@@ -55,6 +58,33 @@ def _grundwasser(spiegel: tuple) -> str
 
 Ob und wo das Grundwasser steht, als Satz.
 
+### angaben
+
+```python
+def angaben(befund: 'Boeschungsbefund') -> GleichungBlock
+```
+
+Was im Bericht über der Tabelle steht: das Verfahren und die Faktoren des Nachweises.
+
+### kreistabelle
+
+```python
+def kreistabelle(befund: 'Boeschungsbefund') -> Optional[TabellenBlock]
+```
+
+Je Gleitkreis von Hand sein Mittelpunkt, sein Radius und F: nach dem
+gewählten Verfahren und dem anderen mit Bemessungswerten, mit
+charakteristischen Werten zur Auskunft – «–», wo er keinen Gleitkörper
+schneidet. None, solange die Böschung nicht rechnet.
+
+### _f
+
+```python
+def _f(F: float) -> str
+```
+
+F auf zwei Stellen – ∞, wo nichts treibt.
+
 
 ## Konstanten
 
@@ -70,4 +100,5 @@ Ob und wo das Grundwasser steht, als Satz.
 
 ## Gebraucht von
 
+- [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.werk]]

@@ -4,9 +4,11 @@ opencivil/projekt/boeschung.py -- eine Böschung, wie die Oberfläche sie beschr
 VERANTWORTUNG:
 Der :class:`BoeschungEintrag`: eine Böschung im Schnitt, gezeichnet aus
 Knoten -- ihre Schichten, je die Linie ihrer Oberkante mit den Werten ihres
-Bodens, und ihr Grundwasserspiegel. Als speicherbare Datenklasse wie die
-Wand aus Mauerwerk (:mod:`opencivil.projekt.mauerwerk`), mit dem Baukasten,
-der ohne Oberfläche zeichnet. Gerechnet wird in :mod:`opencivil.boeschung`.
+Bodens, ihr Grundwasserspiegel und die Gleitkreise von Hand, je ein
+Mittelpunkt mit seinem Radius --, dazu das Verfahren, die Zahlen des
+Nachweises und das Wasser. Als speicherbare Datenklasse wie die Wand aus
+Mauerwerk (:mod:`opencivil.projekt.mauerwerk`), mit dem Baukasten, der ohne
+Oberfläche zeichnet. Gerechnet wird in :mod:`opencivil.boeschung`.
 
 ALLES HÄNGT AN KNOTEN:
 Jede Linie ist ein Zug von Knoten. Liegen zwei Punkte genau aufeinander,
@@ -26,6 +28,14 @@ gesättigt; das Feld γ weist eine grössere Zahl ab. Die Vorgaben wie beim
 Pfahl -- γ = 20 kN/m³, drainiert mit φ'_k = 30° und c'_k = 0, undrainiert
 mit s_u,k = 50 kPa --, γ_g = 21 kN/m³ eins darüber: nach Vorgabe, nicht
 nachgeschlagen.
+
+DER NACHWEIS:
+Bishop als Vorgabe, Fellenius zum Vergleich; die Partialfaktoren des Bodens
+nach SIA 267:2013, Tabelle 1, wie beim Grundbruch, und γ_R = 1.0, die untere
+Grenze von Gl. (20) (Plan vom 2026-11-27). Ein Gleitkreis von Hand hat r =
+10 m, bis man ihn ändert -- nach Vorgabe, nicht nachgeschlagen. Das Wasser
+ist eine Flüssigkeit des Projekts wie beim Grundbruch; es zählt nur, wo ein
+Grundwasserspiegel gezeichnet ist.
 """
 
 from __future__ import annotations
@@ -33,17 +43,18 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, List, Sequence, Union
 
+from opencivil.boeschung.verfahren import Kreisverfahren
 from opencivil.core.einheiten import GRAD, KN_PRO_M3, KPA, M
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.lesen import bereich, lesen
+from opencivil.projekt.lesen import bereich, lesen, materialfeld
 from opencivil.projekt.netz import Netz, neue_kennung
 
 #: Ein Ort im Baukasten: die Kennung eines Knotens oder ``(x, y)`` in m.
 Ort = Union[str, Sequence[float]]
 
 #: Womit die Kennungen der Teile einer Böschung beginnen.
-VORSILBEN = {"schichten": "S", "grundwasser": "W"}
+VORSILBEN = {"schichten": "S", "grundwasser": "W", "gleitkreise": "G"}
 
 
 @dataclass
@@ -86,6 +97,15 @@ class GrundwasserEintrag(Beschreibung):
 
 
 @dataclass
+class GleitkreisEintrag(Beschreibung):
+    """Ein Gleitkreis von Hand: sein Mittelpunkt, ein Knoten, und sein Radius."""
+
+    kennung: str = ""
+    knoten: str = ""
+    r: float = bereich(10.0, heisst="Radius r", einheit=M, ueber=0.0, zeichen="r")
+
+
+@dataclass
 class BoeschungEintrag(BauteilEintrag):
     """
     Eine Böschung im Schnitt. Ohne Regeln, die das ganze Projekt aufhielten:
@@ -95,12 +115,24 @@ class BoeschungEintrag(BauteilEintrag):
 
     BEZEICHNUNG = "Böschung"
     STAMM = "Böschung"
+    ERSTE_MATERIALIEN = {"wasser": "fluessigkeit"}
 
     kennung: str
     name: str
     knoten: List[BoeschungsknotenEintrag] = field(default_factory=list)
     schichten: List[BoeschungsschichtEintrag] = field(default_factory=list)
     grundwasser: List[GrundwasserEintrag] = field(default_factory=list)
+    gleitkreise: List[GleitkreisEintrag] = field(default_factory=list)
+    verfahren: Kreisverfahren = Kreisverfahren.BISHOP
+    gamma_phi: float = bereich(1.2, heisst="Partialfaktor γ_φ", ueber=0.0)
+    gamma_c: float = bereich(1.5, heisst="Partialfaktor γ_c", ueber=0.0)
+    gamma_cu: float = bereich(1.5, heisst="Partialfaktor γ_cu", ueber=0.0)
+    gamma_R: float = bereich(1.0, heisst="Widerstandsbeiwert γ_R", ab=1.0)
+    """Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2."""
+
+    wasser: str = materialfeld("fluessigkeit")
+    """Die Kennung des Grundwassers, einer Flüssigkeit -- nur mit Grundwasserspiegel gebraucht."""
+
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
@@ -141,3 +173,9 @@ class BoeschungEintrag(BauteilEintrag):
         return self._anlegen("grundwasser", GrundwasserEintrag,
                              {"knoten": [self._knoten(netz, p) for p in punkte]},
                              "Grundwasser")
+
+    def gleitkreis(self, mitte: Ort, r: float) -> GleitkreisEintrag:
+        """Ein Gleitkreis um diesen Mittelpunkt mit dem Radius ``r`` in m."""
+        netz = self.netz()
+        return self._anlegen("gleitkreise", GleitkreisEintrag,
+                             {"knoten": self._knoten(netz, mitte), "r": r}, "Gleitkreis")

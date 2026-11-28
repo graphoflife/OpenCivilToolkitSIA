@@ -13,7 +13,9 @@ Die Meldungen der Zeichnung, in dieser Folge:
   Grundwasserspiegel muss sie ganz überspannen;
 - mehr als ein Grundwasserspiegel: rot;
 - ein Boden ohne Festigkeit -- drainiert ohne Reibung und ohne Kohäsion,
-  undrainiert ohne Scherfestigkeit: rot.
+  undrainiert ohne Scherfestigkeit: rot;
+- mit Grundwasserspiegel eine Schicht, die gesättigt nicht schwerer ist als
+  das Wasser: rot -- unter dem Spiegel trüge sie nichts.
 
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere -- ein Knoten, den es nicht
@@ -53,6 +55,16 @@ def zeichnung_pruefen(b: Boeschung) -> List[Meldung]:
 def boden_pruefen(b: Boeschung) -> List[Meldung]:
     """Jede Schicht, deren Boden nichts trägt."""
     return [m for s in b.schichten if (m := _festigkeit(s)) is not None]
+
+
+def wasser_pruefen(b: Boeschung, gamma_w: float) -> List[Meldung]:
+    """Mit Grundwasserspiegel jede Schicht, die gesättigt nicht schwerer ist als das Wasser."""
+    if not b.grundwasser:
+        return []
+    return [Meldung(f"Die Schicht {s.name} ist gesättigt mit γ_g = {s.boden.gamma_g:.1f} kN/m³ "
+                    f"nicht schwerer als das Wasser mit γ_w = {gamma_w:.1f} kN/m³ – unter dem "
+                    f"Grundwasserspiegel trüge sie nichts.", (s.name,))
+            for s in b.schichten if s.boden.gamma_g <= gamma_w]
 
 
 def _linie(wer: str, linie: Linie) -> Optional[Meldung]:

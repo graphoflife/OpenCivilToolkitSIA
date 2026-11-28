@@ -1,5 +1,5 @@
 ---
-erzeugt: f0a76332554b
+erzeugt: 885283df2e67
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -96,6 +96,10 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 **Fachwerkmodelle**
 
 - [[Fachwerkmodell]] · 2
+
+**Böschungen**
+
+- [[Böschung]] · 7
 
 ## Formeln von A bis Z
 
@@ -299,6 +303,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Formfaktor s_γ]] · $s_{\gamma}$
 - [[Gebetteter Pfahl]]
 - [[Gedrückte Länge am Fuss eines Pfeilers]] · $l_2$
+- [[Geländebruch, Grenzzustand Typ 3]]
 - [[Geländeneigungsfaktor g_c]] · $g_c$
 - [[Geländeneigungsfaktor g_q]] · $g_q$
 - [[Gesamtsetzung]] · $s$
@@ -474,6 +479,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Rissmoment des ungerissenen, vorgespannten Querschnitts]] · $M_{Riss}$
 - [[Rissnormalkraft beim Moment]] · $N_{Riss}(M)$
 - [[Saint-Venant-Anteil der Kippspannung]] · $\sigma_{Dv}$
+- [[Scherwiderstand eines Gleitkreises]] · $R_d$
 - [[Schiefstellung]] · $\alpha_i$
 - [[Schlankheit beim Kippen]] · $\bar{\lambda}_{D}$
 - [[Schlankheit beim Knicken]] · $\bar{\lambda}_{K,y}$
@@ -508,6 +514,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Setzung aus Erstbelastung]] · $s_E$
 - [[Setzung aus Wiederbelastung]] · $s_W$
 - [[Setzung einer Teilschicht]]
+- [[Sicherheit eines Gleitkreises nach Bishop]]
+- [[Sicherheit eines Gleitkreises nach Fellenius]]
 - [[Sohlneigungsfaktor b_c]] · $b_c$
 - [[Sohlneigungsfaktor b_q]] · $b_q$
 - [[Sohlneigungsfaktor b_γ]] · $b_{\gamma}$
@@ -561,6 +569,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Trägheitsmomente des Kerns]]
 - [[Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt]]
 - [[Trägheitsradius]] · $i_{g}$
+- [[Treibende Kräfte eines Gleitkreises]]
 - [[Überlagerung auf Höhe der Sohle]] · $\sigma_{v,0}$
 - [[Umfang des Pfahls]] · $U$
 - [[Ungewollte Ausmitte]] · $e_{0d}$
@@ -619,7 +628,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-155 von 517 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+155 von 522 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]

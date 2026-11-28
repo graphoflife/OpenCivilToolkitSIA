@@ -602,9 +602,10 @@ def mauerwerk_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
 
 def boeschung_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     """
-    Was das Zeichenfenster einer Boeschung unter ihre Linien legt -- Meldungen
-    und die Flaechen der Schichten (:func:`boeschungsdaten.uebersicht`). Wie
-    bei der Wand aus Mauerwerk eine eigene Anfrage nach jeder Aenderung.
+    Was das Zeichenfenster einer Boeschung unter und ueber ihre Linien legt --
+    Meldungen, die Flaechen der Schichten und die Gleitkreise mit ihrem F
+    (:func:`boeschungsdaten.uebersicht`). Wie bei der Wand aus Mauerwerk eine
+    eigene Anfrage nach jeder Aenderung.
     """
     projekt = _projekt(rumpf)
     eintrag = projekt.bauteil(str(rumpf.get("kennung") or ""))

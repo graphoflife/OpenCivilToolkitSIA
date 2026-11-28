@@ -34,4 +34,30 @@ export const ZEICHEN = {
   'cad-grundwasser': {
     pfade: ['M3 13h18', 'M9 8.5h6L12 13z', 'M9.5 15.5h5 M10.8 17.8h2.4'],
   },
+  // Ein Gleitkreis: ein Hang, durch ihn die Gleitfläche von der Krone zum
+  // Fuss, darüber ihr Mittelpunkt -- gestrichelt der Radius zum Fuss.
+  'cad-gleitkreis': {
+    pfade: ['M2 8h6l7 9h7', 'M5 8A10.3 10.3 0 0 0 19 17'],
+    voll: [[15.3, 7.5, 1.4]],
+    strich: ['M15.3 7.5L19 17'],
+  },
+
+  // -- Die Kachel «Nachweis» und ihr Schalter --------------------------------
+
+  // Der Nachweis: der Hang mit Gleitfläche und zwei Grenzen von Lamellen.
+  'bo-nachweis': {
+    pfade: ['M2 8h6l7 9h7', 'M5 8A10.3 10.3 0 0 0 19 17'],
+    strich: ['M9 9.3v6.3 M13 14.4v3'],
+  },
+  // Die Verfahren an einer Lamelle mit ihrem Gewicht: Fellenius -- jede für
+  // sich, die Nachbarn gestrichelt daneben --, Bishop -- die Nachbarn
+  // drücken waagrecht gegen sie.
+  'bo-verfahren-fellenius': {
+    pfade: ['M8.5 4.5L15.5 8v7l-7 3z', 'M12 8.5v6 M10.5 13l1.5 1.5 1.5-1.5'],
+    strich: ['M5 3v16.5 M19 6.5v10'],
+  },
+  'bo-verfahren-bishop': {
+    pfade: ['M8.5 4.5L15.5 8v7l-7 3z', 'M12 8.5v6 M10.5 13l1.5 1.5 1.5-1.5',
+      'M2.5 12.5h5 M6 11l1.5 1.5L6 14', 'M21.5 11.5h-5 M18 10l-1.5 1.5L18 13'],
+  },
 };

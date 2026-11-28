@@ -1,5 +1,5 @@
 ---
-erzeugt: 2422b8bce012
+erzeugt: 9497f4724e58
 art: modul
 tags: [modul]
 ---
@@ -384,9 +384,10 @@ eine graue Meldung unter der Zeichnung ([[opencivil.web.mauerwerkdaten#unfertig|
 def boeschung_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]
 ```
 
-Was das Zeichenfenster einer Boeschung unter ihre Linien legt – Meldungen
-und die Flaechen der Schichten ([[opencivil.web.boeschungsdaten#uebersicht|boeschungsdaten.uebersicht]]). Wie
-bei der Wand aus Mauerwerk eine eigene Anfrage nach jeder Aenderung.
+Was das Zeichenfenster einer Boeschung unter und ueber ihre Linien legt –
+Meldungen, die Flaechen der Schichten und die Gleitkreise mit ihrem F
+([[opencivil.web.boeschungsdaten#uebersicht|boeschungsdaten.uebersicht]]). Wie bei der Wand aus Mauerwerk eine
+eigene Anfrage nach jeder Aenderung.
 
 ### decke_ergebnis
 

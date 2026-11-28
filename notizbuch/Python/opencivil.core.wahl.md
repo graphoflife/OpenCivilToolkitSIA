@@ -1,5 +1,5 @@
 ---
-erzeugt: da008e05574f
+erzeugt: 5c847f96ac47
 art: modul
 tags: [modul]
 ---
@@ -32,6 +32,7 @@ Eine Wahl: das Mitglied ist sein Text.
 ## Gebraucht von
 
 - [[opencivil.bewehrungssuche.laengs]]
+- [[opencivil.boeschung.verfahren]]
 - [[opencivil.decke.modell]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.flaeche]]

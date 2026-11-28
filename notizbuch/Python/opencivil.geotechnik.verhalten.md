@@ -1,5 +1,5 @@
 ---
-erzeugt: 8b0addf6e2a1
+erzeugt: 92d3b4aaa0f9
 art: modul
 tags: [modul]
 ---
@@ -51,6 +51,7 @@ def erklaerung(self) -> str
 
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.pruefen]]
+- [[opencivil.boeschung.verfahren]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]

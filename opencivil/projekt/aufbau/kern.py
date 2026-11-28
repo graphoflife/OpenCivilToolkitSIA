@@ -147,7 +147,7 @@ class Aufbau:
                       "mw_normalkraft", "mw_teilflaechen", "mw_schub", "mw_gleiten",
                       "mw_querlast", "mw_normalkraftniveau", "mw_rissbreite", "mw_verschiebung",
                       "mw_randdehnung", "mw_mindestdicke", "mw_ueberbindemass",
-                      "mw_deckeneinbindung", "mw_feuerwiderstand")
+                      "mw_deckeneinbindung", "mw_feuerwiderstand", "gelaendebruch")
 
     # -- Die Objekte je Bauteilart: Sichten auf die Bauteile --------------
     #

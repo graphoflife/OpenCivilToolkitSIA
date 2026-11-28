@@ -1,5 +1,5 @@
 ---
-erzeugt: 97662cee799e
+erzeugt: 92c26152cd14
 art: formel
 tags: [formel]
 ---
@@ -38,6 +38,7 @@ $$
 
 - [[Fundament]]
 - [[Pfahl]]
+- [[Böschung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

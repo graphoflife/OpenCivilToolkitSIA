@@ -7,6 +7,45 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-11-28 · Böschung: ein Gleitkreis nach Bishop und Fellenius (Schritt 15b)
+
+Mit dem Werkzeug «Gleitkreis» setzt ein Klick den Mittelpunkt, die Leiste
+gibt den Radius. Die Kachel «Nachweis» wählt das Verfahren, zeigt die
+Partialfaktoren und γ_R und, mit Grundwasserspiegel, das Wasser. Je Kreis
+steht ein Nachweis des Geländebruchs mit Lamellentabelle in der
+Herleitung, im Bild die Gleitfläche grün oder rot mit F.
+
+- **Der Gleitkörper ist ein Stück unter dem Mittelpunkt.** Wo das Gelände
+  über dem Bogen liegt, sucht der Kern je Strecke des Geländes über die
+  Schnittpunkte mit dem Kreis (`lamellen.py`). Mehr als ein Stück, ein
+  offenes Ende oder ein Körper über den Rand hinaus heisst: kein
+  Gleitkörper, und der Kreis sagt rot, warum – nur er, die anderen
+  rechnen weiter.
+- **Die Richtung aus dem Moment.** Ob der Körper nach links oder rechts
+  rutscht, folgt aus dem Moment um den Mittelpunkt, samt Wasser an den
+  Enden; so stimmt sin α für beide Hänge, und ein gespiegelter Hang gibt
+  dasselbe F.
+- **R_d / E_d = F(X_d) / γ_R.** Der Nachweis nach SIA 267, Gl. (19),
+  rechnet E_d als Summe der treibenden Scherkräfte und R_d = Σ R_i / γ_R
+  mit den Bemessungswerten der Festigkeit (Gl. (11)). Bei Bishop gelten
+  dabei die m_α des Gleichgewichts. So ist der Erfüllungsgrad genau der
+  Faktor, um den sich die abgeminderte Festigkeit noch teilen liesse.
+- **Bishop beginnt bei Fellenius.** Die Schritte stehen in der Herleitung;
+  wo m_α auf 0.2 begrenzt ist oder das Porenwasser die Reibung aufhebt,
+  nennt sie die Lamellen. Zur Auskunft stehen F mit charakteristischen
+  Werten und F nach dem anderen Verfahren darunter.
+- **Geprüft** am Beispiel 17.12 des Buchs (Fellenius 1.644, mit 200
+  Lamellen 1.650, im Buch 1.66), am undrainierten Hang gegen das Integral
+  über den Bogen, am gespiegelten Hang und am Hang unter Wasser: Bishop
+  gibt dort dasselbe wie mit γ' ohne Wasser, Fellenius bekanntlich nicht.
+- **Ohne Einwirkung kein Urteil.** Auf ebenem Gelände treibt nichts: der
+  Nachweis sagt «Keine Einwirkung → kein Nachweis.», das Bild «keine
+  Einwirkung». Dabei fiel ein Fehler auf: Bishop ohne Einwirkung gab die
+  Anteile nach Fellenius, ohne m_α, und die Tabelle brach ab.
+- **Eine Böschung braucht kein Material**, solange sie keinen
+  Grundwasserspiegel hat: angelegt wird sie auch ohne Flüssigkeit im
+  Projekt (`braucht: () => []` in `apps.js`).
+
 ## 2026-11-28 · Böschung: Zeichnen und Boden (Schritt 15a)
 
 Neue App «Böschungsstabilität»: ein Schnitt quer zum Hang, in Metern, mit

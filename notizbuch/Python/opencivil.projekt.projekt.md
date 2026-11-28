@@ -1,5 +1,5 @@
 ---
-erzeugt: 6dd7ca70be3f
+erzeugt: 8abc4079136f
 art: modul
 tags: [modul]
 ---
@@ -465,11 +465,14 @@ Masse des Querschnitts in mm, Tiefen in m, Spannungen in kPa.
 #### Projekt.boeschung
 
 ```python
-def boeschung(self, name: str) -> BoeschungEintrag
+def boeschung(self, name: str, **felder: Any) -> BoeschungEintrag
 ```
 
-Eine leere Böschung. Gezeichnet wird danach mit dem Baukasten des
-Eintrags – `schicht`, `grundwasserspiegel` –, Koordinaten in m.
+Eine leere Böschung; das Wasser ist wie in der Oberfläche die erste
+Flüssigkeit des Projekts. Gezeichnet wird danach mit dem Baukasten des
+Eintrags – `schicht`, `grundwasserspiegel`, `gleitkreis` –,
+Koordinaten in m. Alles Weitere – `verfahren`, `gamma_R` ... –
+geht als Stichwort an den Eintrag.
 
 #### Projekt.gebaeude
 

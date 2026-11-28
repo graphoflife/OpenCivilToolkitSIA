@@ -14,11 +14,16 @@
  * dieses liest (`katalog.boeschung.boden`); vor dem Zeichnen dieselben
  * Felder für die nächste Schicht.
  *
+ * DER GLEITKREIS: ein Klick setzt seinen Mittelpunkt, an einen Knoten oder
+ * an eine freie Stelle, und der neue Kreis ist gewählt; seinen Radius gibt
+ * das Feld r in der Leiste -- vor dem Klick für den nächsten Kreis, danach
+ * für den gewählten.
+ *
  * WAS DER KERN SAGT:
- * Anfrage `boeschung_zeichnung`: die Meldungen und je Schicht ihre Fläche --
- * wie weit sie hinunter reicht, weiss nur er. Sie gelten nur, solange die
- * Zeichnung dieselbe ist, nach der gefragt wurde; bis die nächste Antwort
- * da ist, stehen sie blass.
+ * Anfrage `boeschung_zeichnung`: die Meldungen, je Schicht ihre Fläche --
+ * wie weit sie hinunter reicht, weiss nur er -- und je Gleitkreis sein
+ * Gleitkörper mit F. Sie gelten nur, solange die Zeichnung dieselbe ist,
+ * nach der gefragt wurde; bis die nächste Antwort da ist, stehen sie blass.
  *
  * Das Bild steht in `bo_bild.js`. Gerechnet wird hier nichts; Einheiten und
  * Grenzen der Felder sagt der Kern (`katalog.felder`).
@@ -32,7 +37,7 @@ import {
   zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { cadZeile } from './cad_palette.js';
-import { boeschung } from './bo_bild.js';
+import { boeschung, kreisText } from './bo_bild.js';
 import { el } from './dom.js';
 import {
   eintragVon, feldangabe, katalog, zustand,
@@ -40,18 +45,21 @@ import {
 
 /** Was die Arten heissen, je Liste -- einzeln und mehrere. */
 const NAMEN = {
+  gleitkreise: ['Gleitkreis', 'Gleitkreise'],
   grundwasser: ['Grundwasserspiegel', 'Grundwasserspiegel'],
   schichten: ['Schicht', 'Schichten'],
 };
 
 /**
  * Die Arten der Böschung, ihre Vorsilben vom Kern (`VORSILBEN` in
- * opencivil/projekt/boeschung.py). Der Grundwasserspiegel vor den
- * Schichten: liegt er auf einer ihrer Linien, trifft ein Klick ihn.
+ * opencivil/projekt/boeschung.py). Der Gleitkreis zuerst: ein Klick auf
+ * seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt. Der
+ * Grundwasserspiegel vor den Schichten: liegt er auf einer ihrer Linien,
+ * trifft ein Klick ihn.
  */
 function arten() {
   const vorsilben = katalog('boeschung', 'vorsilben');
-  return [['grundwasser', 'zug'], ['schichten', 'zug']].map(([liste, form], rang) => ({
+  return [['gleitkreise', 'punkt'], ['grundwasser', 'zug'], ['schichten', 'zug']].map(([liste, form], rang) => ({
     liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
   }));
 }
@@ -64,6 +72,8 @@ const EINSTELLUNG = {
         + 'die oberste ist das Gelände' },
     { name: 'grundwasser', text: 'Grundwasser', zeichen: 'cad-grundwasser', taste: 'w', form: 'zug',
       titel: 'Grundwasser – der Spiegel, Punkt um Punkt von einem Rand des Schnitts zum anderen' },
+    { name: 'gleitkreis', text: 'Gleitkreis', zeichen: 'cad-gleitkreis', taste: 'g', form: 'knoten',
+      titel: 'Gleitkreis – seinen Mittelpunkt setzen; den Radius gibt das Feld r in der Leiste' },
     { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
   einheit: 'm',
@@ -74,7 +84,7 @@ const EINSTELLUNG = {
 };
 
 /** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
-const LISTE_VON = { schicht: 'schichten', grundwasser: 'grundwasser' };
+const LISTE_VON = { schicht: 'schichten', grundwasser: 'grundwasser', gleitkreis: 'gleitkreise' };
 
 /** Um wie viel die Pfeile eines Feldes des Bodens die Zahl ändern. */
 const SCHRITT = {
@@ -99,7 +109,9 @@ export function zeichenbereich(eintrag, listeBauen) {
 /** Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns. */
 function vorgabenNeu() {
   const vorlage = (klasse) => structuredClone(katalog('vorlagen', klasse));
-  return { schichten: vorlage('boeschungsschicht'), grundwasser: vorlage('grundwasser') };
+  return {
+    schichten: vorlage('boeschungsschicht'), grundwasser: vorlage('grundwasser'), gleitkreise: vorlage('gleitkreis'),
+  };
 }
 
 /**
@@ -116,7 +128,7 @@ function adapter(kennung) {
     arten: arten(),
     name: teilname,
     neuText: (a, werkzeug) => EINSTELLUNG.werkzeuge.find((w) => w.name === werkzeug)?.text || '',
-    punktAnlegen: () => null,
+    punktAnlegen,
     zugAnlegen,
     zeichnen,
     umriss: () => umrissVon((eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [30, 15]]),
@@ -127,27 +139,41 @@ function adapter(kennung) {
   };
 }
 
-/** Ein Linienzug wird eine Schicht oder ein Grundwasserspiegel, nach der Vorlage des Werkzeugs. */
-function zugAnlegen(a, z, knoten, werkzeug) {
-  const liste = LISTE_VON[werkzeug];
+/** Ein neuer Eintrag der Liste nach der Vorlage seines Werkzeugs, an `knoten` -- seine Kennung. */
+function anlegen(a, z, liste, knoten) {
   const kennung = a.modell.naechsteKennung(z, a.bo.vorsilben[liste]);
   z[liste].push({ ...structuredClone(a.bo.vorgaben[liste]), kennung, knoten });
   return kennung;
 }
 
+/** Ein Gleitkreis um den Knoten, gewählt -- ein Klick mit dem Werkzeug «Knoten» legt nur ihn an. */
+function punktAnlegen(a, z, knoten, werkzeug) {
+  return werkzeug === 'gleitkreis' ? anlegen(a, z, 'gleitkreise', knoten) : null;
+}
+
+/** Ein Linienzug wird eine Schicht oder ein Grundwasserspiegel, nach der Vorlage des Werkzeugs. */
+function zugAnlegen(a, z, knoten, werkzeug) {
+  return anlegen(a, z, LISTE_VON[werkzeug], knoten);
+}
+
 /**
- * Die Böschung, darüber rot, was der Kern an einer Linie beanstandet -- mit
- * den Flächen der letzten Antwort, blass, solange sie zu einer früheren
- * Zeichnung gehört.
+ * Die Böschung, darüber rot, was der Kern an einer Linie oder einem Kreis
+ * beanstandet -- mit den Flächen und Gleitkörpern der letzten Antwort,
+ * blass, solange sie zu einer früheren Zeichnung gehört.
  */
 function zeichnen(a, g) {
   const z = eintragVon(a.bo.kennung);
   if (!z) return;
   const { antwort } = a.adapter.kern;
   g.append(boeschung(a.v, z, {
-    ...meldungenJe(a), flaechen: antwort?.flaechen || [], alt: antwort?.fassung !== zustand.fassung,
-    boden: bodenText,
+    ...meldungenJe(a), flaechen: antwort?.flaechen || [], kreise: antwort?.kreise || [],
+    alt: antwort?.fassung !== zustand.fassung, boden: bodenText, gewaehlt: (k) => a.auswahl.has(k),
   }));
+}
+
+/** Was der Kern zum Gleitkreis `kennung` sagt -- null, solange er keinen Gleitkörper hat. */
+export function kreisVomKern(a, kennung) {
+  return a.adapter.kern.antwort?.kreise?.find((k) => k.name === kennung) || null;
 }
 
 // ===========================================================================
@@ -209,17 +235,51 @@ function bodenFelder(gewaehlt, wert, setzen) {
 // Die Seitenleiste
 // ===========================================================================
 
-/** Die Felder für das, was ein Werkzeug als Nächstes anlegt: den Boden der nächsten Schicht. */
-function neuEigenschaften(a, werkzeug) {
-  if (werkzeug !== 'schicht') return { inhalt: [], schluessel: werkzeug };
-  const v = a.bo.vorgaben.schichten;
-  const { wert, setzen } = vorgabe(a, v);
-  return { inhalt: bodenFelder([v], wert, setzen), schluessel: JSON.stringify([werkzeug, v]) };
+/** Das Feld r der Gleitkreise, für die Vorlage des Werkzeugs wie für gewählte Kreise. */
+function radiusFelder(_, wert, setzen) {
+  const angabe = feldangabe('gleitkreis', 'r');
+  return [cadZeile(angabe.zeichen, zahlfeldMitVar({
+    wert: wert('r'), schritt: 0.5, angabe, titel: 'Der Radius um den Mittelpunkt', beiAenderung: setzen('r'),
+  }), angabe.einheit || '')];
 }
 
-/** Was gewählt ist (cad_app.js): Knoten mit ihrer Lage, Schichten mit ihrem Boden, der Grundwasserspiegel. */
+/** Die Felder je Werkzeug für das, was es als Nächstes anlegt -- der Grundwasserspiegel hat keine. */
+const NEU = { schicht: bodenFelder, gleitkreis: radiusFelder };
+
+/**
+ * Die Felder für das, was ein Werkzeug als Nächstes anlegt: den Boden der
+ * nächsten Schicht, den Radius des nächsten Kreises.
+ */
+function neuEigenschaften(a, werkzeug) {
+  if (!NEU[werkzeug]) return { inhalt: [], schluessel: werkzeug };
+  const v = a.bo.vorgaben[LISTE_VON[werkzeug]];
+  const { wert, setzen } = vorgabe(a, v);
+  return { inhalt: NEU[werkzeug]([v], wert, setzen), schluessel: JSON.stringify([werkzeug, v]) };
+}
+
+/**
+ * Was gewählt ist (cad_app.js): Knoten mit ihrer Lage, Schichten mit ihrem
+ * Boden, der Grundwasserspiegel, Gleitkreise mit ihrem Radius.
+ */
 function eigenschaften(a) {
-  return auswahlEigenschaften(a, { schichten: schichtEigenschaften, grundwasser: wasserEigenschaften });
+  return auswahlEigenschaften(a, {
+    schichten: schichtEigenschaften, grundwasser: wasserEigenschaften, gleitkreise: kreisEigenschaften,
+  });
+}
+
+/** Gewählte Gleitkreise: ihr Radius, bei einem dazu, was der Kern zu ihm sagt. */
+function kreisEigenschaften(a, z, kennungen) {
+  const { gewaehlt, wert, setzen } = zugleich(a, z, 'gleitkreise', kennungen);
+  const kern = kennungen.length === 1 ? kreisVomKern(a, kennungen[0]) : null;
+  return {
+    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Gleitkreise`,
+    inhalt: [
+      ...radiusFelder(gewaehlt, wert, setzen),
+      kern ? el('p.cad-hinweis-klein', { text: kreisText(kern) }) : null,
+      ...meldungszeilen(a, kennungen),
+      el('p.cad-hinweis-klein', { text: 'Den Mittelpunkt verschiebt man mit V.' }),
+    ].filter(Boolean),
+  };
 }
 
 /** Gewählte Schichten: ihr Boden, darunter, was der Kern zu ihnen sagt. */

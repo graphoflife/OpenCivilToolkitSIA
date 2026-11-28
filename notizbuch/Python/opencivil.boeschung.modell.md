@@ -1,5 +1,5 @@
 ---
-erzeugt: 01f41d47661f
+erzeugt: ff4e7432c30a
 art: modul
 tags: [modul]
 ---
@@ -11,10 +11,12 @@ tags: [modul]
 
 Die Böschung, wie sie gezeichnet ist ([[opencivil.boeschung.modell#Boeschung|Boeschung]]): ihre Schichten,
 je mit der Linie ihrer Oberkante und ihrem Boden ([[opencivil.boeschung.modell#Schicht|Schicht]],
-[[opencivil.boeschung.modell#Boden|Boden]]), und ihr Grundwasserspiegel, auch eine Linie
-([[opencivil.boeschung.modell#Linie|Linie]]). Daraus, was jede Rechnung an ihr braucht: das Gelände,
-die Säule der Schichten über einem Punkt, die Schicht an einem Punkt – und
-die Flächen, mit denen das Bild die Schichten füllt.
+[[opencivil.boeschung.modell#Boden|Boden]]), ihr Grundwasserspiegel, auch eine Linie ([[opencivil.boeschung.modell#Linie|Linie]]),
+und die Gleitkreise von Hand ([[opencivil.boeschung.modell#Gleitkreis|Gleitkreis]]). Daraus, was jede
+Rechnung an ihr braucht: das Gelände, auch als Linienzug, die Säule der
+Schichten über einem Punkt, die Schicht an einem Punkt, die Stellen, an
+denen eine Linie knickt oder zwei sich kreuzen – und die Flächen, mit
+denen das Bild die Schichten füllt.
 
 
 ## DIE SCHICHTEN
@@ -128,6 +130,19 @@ Eine Schicht: die Linie ihrer Oberkante, die ihr den Namen gibt, und ihr Boden.
 def name(self) -> str
 ```
 
+### Gleitkreis
+
+```python
+@dataclass(frozen=True)
+class Gleitkreis
+```
+
+Ein Gleitkreis von Hand: sein Mittelpunkt und sein Radius, in m.
+
+- `name: str`
+- `mitte: Punkt`
+- `r: float`
+
 ### Flaeche
 
 ```python
@@ -151,6 +166,7 @@ Die Böschung im Schnitt: ihre Schichten und ihr Grundwasser, wie gezeichnet.
 
 - `schichten: Tuple[Schicht, ...] = ()`
 - `grundwasser: Tuple[Linie, ...] = ()` – Der Grundwasserspiegel – einer, oder keiner; mehr meldet die Prüfung.
+- `gleitkreise: Tuple[Gleitkreis, ...] = ()`
 
 #### Boeschung.breite
 
@@ -176,6 +192,36 @@ def gelaende(self, x: float, rechts: bool=False) -> Optional[float]
 ```
 
 Wo das Gelände bei `x` liegt: die höchste Linie dort – None neben dem Schnitt.
+
+#### Boeschung.wasserspiegel
+
+```python
+def wasserspiegel(self, x: float) -> Optional[float]
+```
+
+Wo der Grundwasserspiegel bei `x` liegt, in m – None ohne ihn.
+
+#### Boeschung.gelaendelinie
+
+```python
+@cached_property
+def gelaendelinie(self) -> Tuple[Punkt, ...]
+```
+
+Das Gelände als Linienzug von Rand zu Rand: ein Punkt an jeder Stelle,
+an der eine Linie knickt oder zwei sich kreuzen, zwei übereinander, wo
+es senkrecht springt. Leer ohne Schicht.
+
+#### Boeschung.stellen
+
+```python
+@cached_property
+def stellen(self) -> Tuple[float, ...]
+```
+
+Wo eine Linie knickt oder zwei sich kreuzen, Schichten und
+Grundwasser: x jeder solchen Stelle, in m, aufsteigend – zwischen
+zwei von ihnen ist jede Linie gerade.
 
 #### Boeschung.schicht_bei
 
@@ -206,13 +252,13 @@ Schnitt in Streifen zwischen allen Knicken und Kreuzungen der Linien,
 in jedem je Schicht ein Viereck von ihrer Linie bis zur nächsten
 darunter – so wie [[opencivil.boeschung.modell#Boeschung.schicht_bei|schicht_bei]] sie sieht.
 
-#### Boeschung._kreuzungen
+### _kreuzungen
 
 ```python
-def _kreuzungen(self) -> Iterator[float]
+def _kreuzungen(linien: Sequence[Linie]) -> Iterator[float]
 ```
 
-Wo sich die Linien zweier Schichten kreuzen: x jeder Kreuzung, in m.
+Wo sich zwei der Linien kreuzen: x jeder Kreuzung, in m.
 
 ### _kreuzung
 
@@ -236,7 +282,9 @@ x des Punktes, in dem sich die Strecken a–b und c–d kreuzen – None, wenn n
 ## Gebraucht von
 
 - [[opencivil.boeschung.herleitung]]
+- [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.pruefen]]
+- [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.web.boeschungsdaten]]

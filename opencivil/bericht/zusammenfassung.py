@@ -34,6 +34,7 @@ from opencivil.core.latex import Mathe, Zelle, als_text
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.wert import Kennzahl, Wert, WertDef
+from opencivil.boeschung import herleitung as boeschung
 from opencivil.durchstanzen import kennwerte as durchstanzen
 from opencivil.erdbeben import ersatzkraft
 from opencivil.geotechnik import fundament, grundbruch, setzung
@@ -311,6 +312,12 @@ def _mauerwerkangaben(teil, loesung: Loesung) -> Angaben:
             mauerwerkuebersicht.wertetabelle(teil.objekt, befund))
 
 
+def _boeschungsangaben(teil, loesung: Loesung) -> Angaben:
+    # Ein Urteil der Böschung setzt ihren Befund voraus: ihr Nachweis liest ihn.
+    befund = loesung.befunde[teil.objekt.rechnung.id]
+    return boeschung.angaben(befund), boeschung.kreistabelle(befund)
+
+
 def _erdbebenangaben(teil, loesung: Loesung) -> Angaben:
     befund = _befund(teil, "erdbeben", loesung)
     return (ersatzkraft.angaben(teil.objekt, loesung.werte),
@@ -334,7 +341,7 @@ ANGABEN: Dict[str, Optional[Callable[[Any, Loesung], Angaben]]] = {
     "grundbruch": _grundbruchangaben,
     "setzung": _setzungsangaben,
     "pfahl": _pfahlangaben,
-    "boeschung": None,
+    "boeschung": _boeschungsangaben,
     "erdbeben": _erdbebenangaben,
 }
 

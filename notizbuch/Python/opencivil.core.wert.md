@@ -1,5 +1,5 @@
 ---
-erzeugt: 325abbd54c8c
+erzeugt: 1d0d656ca69b
 art: modul
 tags: [modul]
 ---
@@ -298,6 +298,8 @@ def beschreibung(self) -> str
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.konsole]]
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.formelbaum]]
 - [[opencivil.core.kurzform]]

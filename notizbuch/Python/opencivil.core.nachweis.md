@@ -1,5 +1,5 @@
 ---
-erzeugt: e891e6d6e7c3
+erzeugt: 43a3a0666c24
 art: modul
 tags: [modul]
 ---
@@ -478,6 +478,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 ## Gebraucht von
 
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.boeschung.nachweis]]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.durchstanzen.mit_bewehrung]]

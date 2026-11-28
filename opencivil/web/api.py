@@ -82,10 +82,12 @@ from opencivil.durchstanzen import stelle
 from opencivil.erdbeben import ersatzkraft
 from opencivil.fachwerkmodell import verfahren as fachwerkverfahren
 from opencivil.mauerwerk import werk as mauerwerkswand
+from opencivil.boeschung import verfahren as kreisverfahren
 from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Schwingzeit
 from opencivil.projekt.erdbeben import ErdbebenEintrag, GeschossEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.mauerwerk import MauerwerkEintrag
+from opencivil.projekt.boeschung import BoeschungEintrag
 from opencivil.pfahl import pfahl
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import (
@@ -221,7 +223,8 @@ def _vorgaben() -> Dict[str, List[dict]]:
                                  (ErdbebenEintrag, ersatzkraft.VORGABEN),
                                  (GeschossEintrag, ersatzkraft.JE_GESCHOSS),
                                  (FachwerkmodellEintrag, fachwerkverfahren.VORGABEN),
-                                 (MauerwerkEintrag, mauerwerkswand.VORGABEN))}
+                                 (MauerwerkEintrag, mauerwerkswand.VORGABEN),
+                                 (BoeschungEintrag, kreisverfahren.VORGABEN))}
 
 
 def katalog() -> dict:

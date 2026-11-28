@@ -39,7 +39,7 @@ import {
 import { grundbruchEditor, grundbruchFenster } from './grundbruch.js';
 import { setzungEditor, setzungFenster } from './setzung.js';
 import { pfahlEditor, pfahlFenster } from './pfahl.js';
-import { boeschungEditor, boeschungKarten } from './boeschung.js';
+import { boeschungEditor, boeschungFenster, boeschungKarten } from './boeschung.js';
 import { erdbebenEditor, erdbebenFenster } from './erdbeben.js';
 import { skriptZeichnen } from './python.js';
 import { variablenZeichnen } from './variablen.js';
@@ -411,14 +411,20 @@ const PFAHL = bauteil('pfahl', {
 });
 
 /**
- * Leer, aus dem Kern -- gezeichnet wird danach. Ohne Material: den Boden
- * trägt jede Schicht selbst. Die Liste nennt, wie viele Schichten sie hat.
+ * Leer, aus dem Kern -- gezeichnet wird danach --, mit der ersten
+ * Flüssigkeit des Projekts als Wasser. Ohne eine geht es auch: den Boden
+ * trägt jede Schicht selbst, und das Wasser braucht erst ein
+ * Grundwasserspiegel. Die Liste nennt, wie viele Schichten und
+ * Gleitkreise sie hat.
  */
 const BOESCHUNG = bauteil('boeschung', {
-  kurztext: (b) => `${b.schichten.length} ${b.schichten.length === 1 ? 'Schicht' : 'Schichten'}`,
+  kurztext: (b) => [[b.schichten.length, 'Schicht', 'Schichten'], [b.gleitkreise.length, 'Gleitkreis', 'Gleitkreise']]
+    .map(([n, eins, mehr]) => `${n} ${n === 1 ? eins : mehr}`).join(', '),
+  braucht: () => [],
   editor: boeschungEditor,
   leer: nichtsGezeichnet,
   karten: boeschungKarten,
+  fenster: boeschungFenster,
 });
 
 /**

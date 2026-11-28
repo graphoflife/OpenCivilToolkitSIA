@@ -3,9 +3,16 @@
  *
  * Was eine Böschung im Bild zeigt, im Zeichenfenster wie auf ihrer Karte im
  * Reiter «Diagramme»: je Schicht ihre Fläche, getönt in einer eigenen Farbe,
- * darüber die Linie ihrer Oberkante mit ihrem Namen, und der
- * Grundwasserspiegel blau gestrichelt mit seinem Zeichen. Beide Bilder rufen
- * dieselbe Funktion, jedes mit seiner Ansicht `v` (cad_ansicht.js).
+ * darüber die Linie ihrer Oberkante mit ihrem Namen, der
+ * Grundwasserspiegel blau gestrichelt mit seinem Zeichen und je Gleitkreis
+ * sein Mittelpunkt. Beide Bilder rufen dieselbe Funktion, jedes mit seiner
+ * Ansicht `v` (cad_ansicht.js).
+ *
+ * DIE GLEITKREISE: schneidet einer einen Gleitkörper, zeigt der Kern
+ * (`kreise`, boeschungsdaten.py) seine Gleitfläche als Bogen, die Grenzen
+ * der Lamellen und F -- grün, wo der Nachweis erfüllt ist, rot, wo nicht.
+ * Ohne Gleitkörper und solange er gewählt ist, steht der ganze Kreis
+ * gestrichelt da: so sieht man, wo er liegt.
  *
  * DIE FLÄCHEN kommen vom Kern (`flaechen`, boeschungsdaten.py): wie weit
  * eine Schicht hinunter reicht -- bis zur nächsten Linie, die unterste bis
@@ -18,7 +25,7 @@
  */
 
 import {
-  ansichtNeu, einpassen, nachBild, pfad, text,
+  ansichtNeu, einpassen, nachBild, pfad, text, zahlText,
 } from './cad_ansicht.js';
 import { mitTitel, umrissVon } from './cad_app.js';
 import { el, svgEl } from './dom.js';
@@ -46,16 +53,73 @@ function mitteImBild(v, punkte) {
   return [(best[0][0] + best[1][0]) / 2, (best[0][1] + best[1][1]) / 2];
 }
 
+/** Wie es um einen Gleitkreis des Kerns steht: erfüllt, nicht erfüllt -- oder ohne Einwirkung. */
+const urteilVon = (k) => {
+  if (k.F === null) return 'ohne';
+  return k.erfuellt ? 'erfuellt' : 'verfehlt';
+};
+
+/**
+ * Was der Kern zu einem Gleitkreis mit Gleitkörper sagt, in einem Satz --
+ * im Fenster wie im Titel seines Bogens.
+ */
+export function kreisText(k) {
+  if (k.F === null) return 'Nichts treibt den Gleitkörper: Keine Einwirkung → kein Nachweis.';
+  return `F = ${zahlText(k.F, 2)} mit den Bemessungswerten der Festigkeit, Erfüllungsgrad `
+    + `F / γ_R = ${zahlText(k.grad, 2)} – ${k.erfuellt ? 'erfüllt' : 'nicht erfüllt'}.`;
+}
+
+/**
+ * Die Gleitkreise: je einer sein Mittelpunkt mit Namen, mit Gleitkörper die
+ * Gleitfläche, die Grenzen der Lamellen und die Radien zu ihren Enden, und
+ * F neben dem Namen; ohne ihn, oder gewählt, der ganze Kreis gestrichelt.
+ */
+function kreisbild(v, modell, lagen, {
+  kreise, fehler, texte, alt, gewaehlt,
+}) {
+  const g = svgEl('g', { class: 'bo-kreise' });
+  for (const kreis of modell.gleitkreise || []) {
+    const m = lagen.get(kreis.knoten);
+    if (!m) continue;
+    const k = kreise.find((x) => x.name === kreis.kennung);
+    const [x, y] = nachBild(v, m);
+    const urteil = fehler(kreis.kennung) ? 'fehler' : (k && urteilVon(k)) || 'offen';
+    const teil = svgEl('g', { class: `bo-kreis ist-${urteil}${k && alt ? ' ist-alt' : ''}` });
+    const titel = [`Gleitkreis ${kreis.kennung}, r = ${zahlText(kreis.r, 2)} m`, ...(k ? [kreisText(k)] : []),
+      ...texte(kreis.kennung)];
+    if (!k || gewaehlt(kreis.kennung)) {
+      teil.append(mitTitel(svgEl('circle', {
+        cx: x.toFixed(1), cy: y.toFixed(1), r: (kreis.r * v.massstab).toFixed(1), class: 'bo-kreisumriss',
+      }), titel));
+    }
+    if (k) {
+      for (const [xs, unten, oben] of k.lamellen) {
+        teil.append(svgEl('path', { d: pfad(v, [[xs, unten], [xs, oben]], false), class: 'bo-lamelle' }));
+      }
+      const radien = [k.bogen[0], m, k.bogen[k.bogen.length - 1]];
+      teil.append(svgEl('path', { d: pfad(v, radien, false), class: 'bo-radius' }));
+      teil.append(mitTitel(svgEl('path', { d: pfad(v, k.bogen, false), class: 'bo-gleitflaeche' }), titel));
+    }
+    teil.append(svgEl('path', { d: `M${x - 5} ${y}h10M${x} ${y - 5}v10`, class: 'bo-mitte' }));
+    const f = k && (k.F === null ? 'keine Einwirkung' : `F = ${zahlText(k.F, 2)}`);
+    teil.append(text(x + 7, y - 7, f ? `${kreis.kennung} · ${f}` : kreis.kennung, 'bo-kreisname', 'start'));
+    g.append(teil);
+  }
+  return g;
+}
+
 /**
  * Die Böschung `modell` (der Eintrag) in der Ansicht `v`: die Flächen des
- * Kerns, die Linien der Schichten, der Grundwasserspiegel und die Namen.
- * `fehler(kennung)` und `texte(kennung)` sind die Meldungen des Kerns
- * (meldungenJe, cad_app.js) -- rot, was er beanstandet; `boden(schicht)`
- * sagt in Worten, was ihr Boden ist; `alt`, ob die Flächen zu einer früheren
- * Zeichnung gehören.
+ * Kerns, die Linien der Schichten, der Grundwasserspiegel, die Gleitkreise
+ * und die Namen. `fehler(kennung)` und `texte(kennung)` sind die Meldungen
+ * des Kerns (meldungenJe, cad_app.js) -- rot, was er beanstandet;
+ * `boden(schicht)` sagt in Worten, was ihr Boden ist; `kreise` sind die
+ * Gleitkörper des Kerns; `alt`, ob Flächen und Gleitkörper zu einer
+ * früheren Zeichnung gehören; `gewaehlt(kennung)`, ob ein Kreis gewählt ist.
  */
 export function boeschung(v, modell, {
-  fehler = () => false, texte = () => [], flaechen = [], alt = false, boden = () => '',
+  fehler = () => false, texte = () => [], flaechen = [], kreise = [], alt = false, boden = () => '',
+  gewaehlt = () => false,
 } = {}) {
   const g = svgEl('g', { class: 'bo-modell' });
   const lagen = new Map((modell.knoten || []).map((k) => [k.kennung, [k.x, k.y]]));
@@ -86,7 +150,9 @@ export function boeschung(v, modell, {
     }), [`Grundwasserspiegel ${w.kennung}`, ...texte(w.kennung)]));
     wasser.append(wasserzeichen(mitteImBild(v, punkte), w.kennung));
   }
-  g.append(flaechenGruppe, linien, wasser, namen);
+  g.append(flaechenGruppe, linien, wasser, kreisbild(v, modell, lagen, {
+    kreise, fehler, texte, alt, gewaehlt,
+  }), namen);
   return g;
 }
 
@@ -94,12 +160,14 @@ export function boeschung(v, modell, {
 const BILD = { breite: 720, hoehe: [240, 520], rand: 40 };
 
 /**
- * Die Böschung als Bild, fest im Massstab -- über die Flächen des Kerns
- * (`daten`, boeschungsdaten.py), so weit sie hinunter reichen.
+ * Die Böschung als Bild, fest im Massstab -- über die Flächen und
+ * Gleitflächen des Kerns (`daten`, boeschungsdaten.py), so weit sie hinunter
+ * reichen.
  */
 export function boeschungBild(modell, daten, boden) {
   const punkte = (modell.knoten || []).map((k) => [k.x, k.y]);
   for (const f of daten?.flaechen || []) punkte.push(...f.ecken);
+  for (const k of daten?.kreise || []) punkte.push(...k.bogen);
   const umriss = umrissVon(punkte, [[0, 0], [30, 15]]);
   const [[x0, y0], [x1, y1]] = umriss;
   const breit = Math.max(x1 - x0, 1);
@@ -110,12 +178,16 @@ export function boeschungBild(modell, daten, boden) {
   Object.assign(v, { breite: BILD.breite, hoehe });
   einpassen(v, umriss, { rand: BILD.rand });
   const svg = svgEl('svg', { viewBox: `0 0 ${BILD.breite} ${hoehe.toFixed(0)}`, class: 'gb-bild bo-bild' });
-  svg.append(boeschung(v, modell, { flaechen: daten?.flaechen || [], boden }));
+  svg.append(boeschung(v, modell, { flaechen: daten?.flaechen || [], kreise: daten?.kreise || [], boden }));
   return svg;
 }
 
-/** Was die Farben im Bild heissen -- je Schicht ihr Boden -- und der Grundwasserspiegel, unter ihm. */
-export function boeschungLegende(modell, boden) {
+/**
+ * Was die Farben im Bild heissen -- je Schicht ihr Boden --, darunter der
+ * Grundwasserspiegel und die Gleitflächen, die es im Bild gibt, je nach
+ * ihrem Urteil (`kreise`, vom Kern).
+ */
+export function boeschungLegende(modell, boden, kreise = []) {
   const probe = (inhalt, wort) => {
     const svg = svgEl('svg', { viewBox: '0 0 26 14', width: 26, height: 14, 'aria-hidden': 'true' });
     svg.append(inhalt);
@@ -127,5 +199,13 @@ export function boeschungLegende(modell, boden) {
     }), `${s.kennung}: ${boden(s)}`)),
     (modell.grundwasser || []).length
       ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser' }), 'Grundwasserspiegel') : null,
+    ...[['erfuellt', 'Gleitfläche, erfüllt'], ['verfehlt', 'Gleitfläche, nicht erfüllt'],
+      ['ohne', 'Gleitfläche ohne Einwirkung']]
+      .filter(([urteil]) => kreise.some((k) => urteilVon(k) === urteil))
+      .map(([urteil, wort]) => {
+        const g = svgEl('g', { class: `bo-kreis ist-${urteil}` });
+        g.append(svgEl('path', { d: 'M1 3Q13 17 25 5', class: 'bo-gleitflaeche' }));
+        return probe(g, wort);
+      }),
   ].filter(Boolean));
 }

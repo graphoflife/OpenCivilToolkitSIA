@@ -2,7 +2,7 @@
 Die Böschung, Schritt 15a: ihr Schnitt aus Schichten und Grundwasserspiegel,
 wie weit eine Schicht reicht, was der Zeichnung fehlt oder an ihr nicht
 stimmt, der Baukasten -- und was die Oberfläche beim Zeichnen davon
-bekommt, samt der Herleitung.
+bekommt, samt der Herleitung. Die Gleitkreise prüft tests/test_gleitkreis.py.
 """
 
 import unittest
@@ -167,11 +167,14 @@ class TestBaukasten(unittest.TestCase):
 
     def test_der_hang_des_beispiels(self):
         p = Projekt(name="Probe")
+        p.fluessigkeit()
         boeschungen(p)
-        [b] = p.boeschungen
-        self.assertEqual((b.kennung, b.name), ("n1", "Hang"))
+        b = p.boeschungen[0]
+        self.assertEqual([x.name for x in p.boeschungen], ["Hang", "Beispiel 17.12"])
+        self.assertEqual((b.kennung, b.name, b.wasser), ("n1", "Hang", p.materialien[0].kennung))
         self.assertEqual([s.knoten for s in b.schichten], [["K1", "K2", "K3", "K4"], ["K5", "K6"]])
         self.assertEqual([w.knoten for w in b.grundwasser], [["K7", "K8", "K3", "K4"]])
+        self.assertEqual([(g.kennung, g.knoten, g.r) for g in b.gleitkreise], [("G1", "K9", 12.5)])
         self.assertEqual([(s.kennung, s.verhalten) for s in b.schichten],
                          [("S1", Verhalten.DRAINIERT), ("S2", Verhalten.UNDRAINIERT)])
 
@@ -221,6 +224,7 @@ class TestAufbau(unittest.TestCase):
 
     def test_eine_doppelte_kennung(self):
         p = Projekt(name="Probe")
+        p.fluessigkeit()
         b = p.boeschung("Hang")
         b.schicht([(0, 0), (10, 0)])
         b.grundwasserspiegel([(0, -1), (10, -1)])
@@ -229,8 +233,9 @@ class TestAufbau(unittest.TestCase):
         [m] = self.befund(p, b).meldungen
         self.assertTrue(m.text.startswith("Mehrere Grundwasserspiegel haben die Kennung «W1»"))
 
-    def test_noch_ohne_nachweis(self):
+    def test_die_herleitung(self):
         p = Projekt(name="Probe")
+        p.fluessigkeit()
         boeschungen(p)
         a = p.aufbauen()
         loesung = a.werk.loese(*a.materialziele(), *a.ziele_von("n1"))
@@ -238,7 +243,7 @@ class TestAufbau(unittest.TestCase):
         self.assertIn("### Böschung: Hang", md)
         self.assertIn("| S2 | undrainiert | $19.0$ | $19.5$ | – | – | $40.0$ | $2.00 \\ldots 4.00$ |", md)
         self.assertIn("Grundwasserspiegel W1, zwischen y = 5.00 und 6.00 m.", md)
-        self.assertIn("Böschung 'Hang': die Gleitkreise rechnet das Werkzeug noch nicht → kein Nachweis.", md)
+        self.assertIn("| G1 | $16.00$ | $15.00$ | $12.50$ |", md)
 
 
 class TestDieZeichnung(unittest.TestCase):
@@ -246,10 +251,12 @@ class TestDieZeichnung(unittest.TestCase):
 
     def test_der_hang_des_beispiels(self):
         p = Projekt(name="Probe")
+        p.fluessigkeit()
         boeschungen(p)
         u = zeichnung(p, p.boeschungen[0])
         self.assertTrue(u["bereit"])
         self.assertEqual(u["meldungen"], [])
+        self.assertEqual([k["name"] for k in u["kreise"]], ["G1"])
         # Ein Viertel der Höhe von 2 bis 10 m, mindestens 2 m, unter den tiefsten Punkt.
         self.assertEqual(u["unten"], 0.0)
         self.assertEqual([f["schicht"] for f in u["flaechen"]], ["S1", "S2"] * 3)

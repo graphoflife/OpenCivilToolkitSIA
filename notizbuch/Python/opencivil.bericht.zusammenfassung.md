@@ -1,5 +1,5 @@
 ---
-erzeugt: cc6f19c23627
+erzeugt: 72cfee622c52
 art: modul
 tags: [modul]
 ---
@@ -289,6 +289,7 @@ hoch, beide, getrennt durch `/`.
 
 ## Braucht
 
+- [[opencivil.boeschung.herleitung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 396a9705b7db
+erzeugt: c98e30940d9a
 art: modul
 tags: [modul]
 ---
@@ -20,7 +20,9 @@ Die Meldungen der Zeichnung, in dieser Folge:
   Grundwasserspiegel muss sie ganz überspannen;
 - mehr als ein Grundwasserspiegel: rot;
 - ein Boden ohne Festigkeit – drainiert ohne Reibung und ohne Kohäsion,
-  undrainiert ohne Scherfestigkeit: rot.
+  undrainiert ohne Scherfestigkeit: rot;
+- mit Grundwasserspiegel eine Schicht, die gesättigt nicht schwerer ist als
+  das Wasser: rot – unter dem Spiegel trüge sie nichts.
 
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere – ein Knoten, den es nicht
@@ -46,6 +48,14 @@ def boden_pruefen(b: Boeschung) -> List[Meldung]
 ```
 
 Jede Schicht, deren Boden nichts trägt.
+
+### wasser_pruefen
+
+```python
+def wasser_pruefen(b: Boeschung, gamma_w: float) -> List[Meldung]
+```
+
+Mit Grundwasserspiegel jede Schicht, die gesättigt nicht schwerer ist als das Wasser.
 
 ### _linie
 

@@ -737,6 +737,36 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       ihre Linie auf die der nächsten trifft und mit ihr weiterläuft.
       Vorschlag: so lassen – so ist an jeder Stelle klar, welcher Boden
       dort liegt. Vorläufig: so.
+- [ ] **Böschung: die Annahmen am Gleitkreis.** Alle nach Vorgabe, nicht
+      nachgeschlagen (`boeschung/lamellen.py`, `verfahren.py`):
+      - keine Lamelle breiter als ein Zwanzigstel des Gleitkörpers, eine
+        Grenze an jedem Knick, jeder Schichtgrenze und am Spiegel; Grenzen
+        näher als ein Zehntel davon werden eine. Beispiel 17.12: 21
+        Lamellen und F = 1.644, mit 200 Lamellen 1.650, das Buch 1.66;
+      - der Porenwasserdruck aus der lotrechten Tiefe unter dem Spiegel,
+        ohne Strömung – auf der sicheren Seite;
+      - Wasser über dem Gelände liegt als Last auf den Lamellen und drückt
+        an den Enden waagrecht;
+      - Bishop rechnet, bis sich F um weniger als 0.0001 ändert, höchstens
+        100 Schritte; wo die Sohle steil ansteigt, zählt m_α mindestens
+        mit 0.2;
+      - drückt das Porenwasser die Normalkraft unter null, zählt dort nur
+        die Kohäsion;
+      - der Gleitkörper liegt ganz unter dem Mittelpunkt: ein Kreis, der
+        höher austräte, sagt rot, warum er nicht zählt;
+      - ein neuer Gleitkreis hat r = 10 m.
+      Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Böschung: γ_cu auch ohne undrainierte Schicht.** Die Kachel
+      «Nachweis» zeigt immer alle vier Zahlen, γ_φ, γ_c, γ_cu und γ_R –
+      auch wo keine Schicht undrainiert ist und γ_cu nichts bewirkt. Sein
+      Titel sagt, wofür es gilt. Vorschlag: so lassen; eine Böschung hat
+      oft beides. Sonst grau, solange keine Schicht es liest. Vorläufig:
+      immer offen.
+- [ ] **Zur Kenntnis – Böschung:** Das Prüfprojekt «Jeder Nachweis» hat
+      eine zweite Böschung, Beispiel 17.12 des Buchs, nach Fellenius: so
+      steht auch dessen Formel in der Formelsammlung, und die Zahl des
+      Buchs lässt sich am Bericht nachprüfen (F = 1.64 mit
+      charakteristischen Werten, im Buch 1.66 aus gerundeten Summen).
 
 ## Wünsche vom 2026-11-20
 

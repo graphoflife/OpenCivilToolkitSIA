@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a6ae8b92d2b
+erzeugt: 838402e92010
 art: modul
 tags: [modul]
 ---
@@ -10,10 +10,11 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Aus einem [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]] die
-Böschung des Modells ([[opencivil.projekt.aufbau.boeschung#boeschung_von|boeschung_von]]) und das Bauteil im Rechenwerk
-([[opencivil.projekt.aufbau.boeschung#bauen|bauen]]). Was ihrer Zeichnung fehlt – ein Knoten, auf den eine
-Linie zeigt, eine Kennung, die zwei Teile tragen –, steht in ihren
-Meldungen, und der Rest des Projekts rechnet.
+Böschung des Modells ([[opencivil.projekt.aufbau.boeschung#boeschung_von|boeschung_von]]), das Bauteil im Rechenwerk und
+sein Nachweis des Geländebruchs, je Gleitkreis von Hand ([[opencivil.projekt.aufbau.boeschung#bauen|bauen]]).
+Was ihrer Zeichnung fehlt – ein Knoten, auf den eine Linie zeigt, eine
+Kennung, die zwei Teile tragen –, steht in ihren Meldungen, und der Rest
+des Projekts rechnet.
 
 ## Inhalt
 
@@ -24,8 +25,8 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]
 ```
 
 Die Böschung der Beschreibung: Orte in m, der Boden je Schicht. Eine
-Linie, die auf einen Knoten zeigt, den es nicht gibt, fehlt in der
-Böschung; die Meldung sagt es.
+Linie oder ein Kreis, die auf einen Knoten zeigen, den es nicht gibt,
+fehlen in der Böschung; die Meldung sagt es.
 
 ### bauen
 
@@ -33,16 +34,20 @@ Böschung; die Meldung sagt es.
 def bauen(art: 'Bauteilart', eintrag: BoeschungEintrag, aufbau: Aufbau) -> Bauteil
 ```
 
-Eine Böschung: ihre Zeichnung, angemeldet im Rechenwerk – noch ohne Nachweis.
+Eine Böschung, angemeldet im Rechenwerk, und ihr Geländebruch je
+Gleitkreis – ohne Kreis kein Nachweis, und die Zusammenfassung sagt es.
+Das Wasser nur mit Grundwasserspiegel.
 
 
 ## Konstanten
 
-- `OHNE_NACHWEIS = 'die Gleitkreise rechnet das Werkzeug noch nicht'` – Warum die Böschung noch keinen Nachweis führt – bis die Gleitkreise kommen (Plan vom 2026-11-27, Schritt 15 b).
+- `OHNE_KREIS = 'noch kein Gleitkreis – einen mit dem Werkzeug «Gleitkreis» zeichnen'` – Warum die Böschung noch keinen Nachweis führt, solange kein Gleitkreis gezeichnet ist.
 
 ## Braucht
 
 - [[opencivil.boeschung.modell]]
+- [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.faelle]]

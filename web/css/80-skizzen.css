@@ -366,6 +366,26 @@
 .bo-flaechen.ist-alt { opacity: .45; }
 .bo-linie { fill: none; stroke: var(--schrift); stroke-width: 1.6; stroke-linejoin: round; }
 .bo-linie.ist-fehler, .bo-wasser.ist-fehler { stroke: var(--schlecht); }
+/* Die Gleitkreise: die Gleitfläche kräftig in der Farbe ihres Urteils, die
+   Lamellen und Radien zart; ohne Gleitkörper der ganze Kreis gestrichelt. */
+.bo-gleitflaeche { fill: none; stroke: var(--schrift); stroke-width: 2.4; stroke-linejoin: round; }
+.bo-lamelle { fill: none; stroke: var(--schrift-matt); stroke-width: .7; pointer-events: none; }
+.bo-radius { fill: none; stroke: var(--schrift-zart); stroke-width: .8; stroke-dasharray: 4 3; pointer-events: none; }
+.bo-kreisumriss { fill: none; stroke: var(--schrift-matt); stroke-width: 1; stroke-dasharray: 6 4; }
+.bo-mitte { fill: none; stroke: var(--schrift); stroke-width: 1.4; pointer-events: none; }
+.bo-kreisname {
+  font-size: 11px; font-weight: 600; fill: var(--schrift);
+  paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round; pointer-events: none;
+}
+.bo-kreis.ist-erfuellt .bo-gleitflaeche { stroke: var(--gut); }
+.bo-kreis.ist-erfuellt .bo-kreisname { fill: var(--gut); }
+.bo-kreis.ist-verfehlt .bo-gleitflaeche { stroke: var(--schlecht); }
+.bo-kreis.ist-verfehlt .bo-kreisname { fill: var(--schlecht); }
+.bo-kreis.ist-ohne .bo-gleitflaeche { stroke: var(--schrift-matt); }
+.bo-kreis.ist-ohne .bo-kreisname { fill: var(--schrift-matt); }
+.bo-kreis.ist-fehler .bo-kreisumriss, .bo-kreis.ist-fehler .bo-mitte { stroke: var(--schlecht); }
+.bo-kreis.ist-fehler .bo-kreisname { fill: var(--schlecht); }
+.bo-kreis.ist-alt { opacity: .45; }
 
 /* ----------------------------------------------------------- Grundbruch -- */
 

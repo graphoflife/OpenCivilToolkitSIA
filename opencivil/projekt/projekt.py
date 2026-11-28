@@ -614,12 +614,19 @@ class Projekt(Beschreibung):
         self.pfaehle.append(eintrag)
         return eintrag
 
-    def boeschung(self, name: str) -> BoeschungEintrag:
+    def boeschung(self, name: str, **felder: Any) -> BoeschungEintrag:
         """
-        Eine leere Böschung. Gezeichnet wird danach mit dem Baukasten des
-        Eintrags -- ``schicht``, ``grundwasserspiegel`` --, Koordinaten in m.
+        Eine leere Böschung; das Wasser ist wie in der Oberfläche die erste
+        Flüssigkeit des Projekts. Gezeichnet wird danach mit dem Baukasten des
+        Eintrags -- ``schicht``, ``grundwasserspiegel``, ``gleitkreis`` --,
+        Koordinaten in m. Alles Weitere -- ``verfahren``, ``gamma_R`` ... --
+        geht als Stichwort an den Eintrag.
         """
-        eintrag = BoeschungEintrag(kennung=self.freie_kennung(BOESCHUNG.vorsilbe), name=name)
+        eintrag = lesen(BoeschungEintrag, felder, f"Böschung '{name}'",
+                        BoeschungEintrag(kennung=self.freie_kennung(BOESCHUNG.vorsilbe),
+                                         name=name,
+                                         wasser=erstes_material(self.materialien,
+                                                                "fluessigkeit")))
         self.boeschungen.append(eintrag)
         return eintrag
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0bdc2fdfca1e
+erzeugt: f1847311dfe9
 art: formel
 tags: [formel]
 ---
@@ -62,6 +62,7 @@ $$
 - [[Blechverbunddecke]]
 - [[Durchstanzen]]
 - [[Mauerwerk]]
+- [[Böschung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

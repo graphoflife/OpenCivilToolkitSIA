@@ -1,5 +1,5 @@
 ---
-erzeugt: c6444136f387
+erzeugt: 3a347191bf77
 art: modul
 tags: [modul]
 ---
@@ -16,17 +16,25 @@ in Schritten (Plan vom 2026-11-27, Schritt 15); bis jetzt:
 
 ```
 modell.py      die Böschung: Schichten als Linien ihrer Oberkante, je mit
-               ihrem Boden, das Grundwasser, das Gelände
+               ihrem Boden, das Grundwasser, das Gelände, die Gleitkreise
 pruefen.py     was an der Zeichnung nicht stimmt oder fehlt
+lamellen.py    der Gleitkörper eines Kreises, in Lamellen geschnitten
+verfahren.py   seine Sicherheit F nach Bishop oder Fellenius
+nachweis.py    der Geländebruch je Gleitkreis, Grenzzustand Typ 3
 werk.py        die Böschung im Rechenwerk, mit ihrem Befund
 herleitung.py  wie sie ihre Rechnung aufschreibt
 ```
 
-Die Gleitkreise und Nachweise kommen in den nächsten Schritten.
+Das Raster der Mittelpunkte und die Suche, Polygone nach Janbu, Wand und
+Anker, die rasche Absenkung, das Erdbeben und die unendlich lange Böschung
+kommen in den nächsten Schritten.
 
 ## Module
 
 - [[opencivil.boeschung.herleitung]] – wie eine Böschung ihre Rechnung aufschreibt.
+- [[opencivil.boeschung.lamellen]] – ein Gleitkörper, in Lamellen geteilt.
 - [[opencivil.boeschung.modell]] – eine Böschung im Schnitt: ihre Schichten und ihr Grundwasser.
+- [[opencivil.boeschung.nachweis]] – der Nachweis des Geländebruchs, je Gleitkreis.
 - [[opencivil.boeschung.pruefen]] – was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.
+- [[opencivil.boeschung.verfahren]] – wie sicher ein Gleitkörper ist: nach Fellenius und nach Bishop.
 - [[opencivil.boeschung.werk]] – eine Böschung im Rechenwerk.

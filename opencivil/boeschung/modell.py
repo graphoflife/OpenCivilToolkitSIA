@@ -4,10 +4,12 @@ opencivil/boeschung/modell.py -- eine Böschung im Schnitt: ihre Schichten und i
 VERANTWORTUNG:
 Die Böschung, wie sie gezeichnet ist (:class:`Boeschung`): ihre Schichten,
 je mit der Linie ihrer Oberkante und ihrem Boden (:class:`Schicht`,
-:class:`Boden`), und ihr Grundwasserspiegel, auch eine Linie
-(:class:`Linie`). Daraus, was jede Rechnung an ihr braucht: das Gelände,
-die Säule der Schichten über einem Punkt, die Schicht an einem Punkt -- und
-die Flächen, mit denen das Bild die Schichten füllt.
+:class:`Boden`), ihr Grundwasserspiegel, auch eine Linie (:class:`Linie`),
+und die Gleitkreise von Hand (:class:`Gleitkreis`). Daraus, was jede
+Rechnung an ihr braucht: das Gelände, auch als Linienzug, die Säule der
+Schichten über einem Punkt, die Schicht an einem Punkt, die Stellen, an
+denen eine Linie knickt oder zwei sich kreuzen -- und die Flächen, mit
+denen das Bild die Schichten füllt.
 
 DIE SCHICHTEN:
 Jede Schicht ist eine Linie über die ganze Breite des Schnitts, ihre
@@ -34,7 +36,7 @@ from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 from functools import cached_property
 from itertools import combinations
-from typing import Dict, Iterator, List, Optional, Tuple
+from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 
 from opencivil.geotechnik.verhalten import Verhalten
 
@@ -136,6 +138,15 @@ class Schicht:
 
 
 @dataclass(frozen=True)
+class Gleitkreis:
+    """Ein Gleitkreis von Hand: sein Mittelpunkt und sein Radius, in m."""
+
+    name: str
+    mitte: Punkt
+    r: float
+
+
+@dataclass(frozen=True)
 class Flaeche:
     """Ein Stück einer Schicht im Bild: ein Viereck in einem Streifen des Schnitts."""
 
@@ -150,6 +161,8 @@ class Boeschung:
     schichten: Tuple[Schicht, ...] = ()
     grundwasser: Tuple[Linie, ...] = ()
     """Der Grundwasserspiegel -- einer, oder keiner; mehr meldet die Prüfung."""
+
+    gleitkreise: Tuple[Gleitkreis, ...] = ()
 
     @property
     def breite(self) -> Optional[Tuple[float, float]]:
@@ -169,6 +182,41 @@ class Boeschung:
         """Wo das Gelände bei ``x`` liegt: die höchste Linie dort -- None neben dem Schnitt."""
         h = self.hoehen(x, rechts)
         return h[0][0] if h else None
+
+    def wasserspiegel(self, x: float) -> Optional[float]:
+        """Wo der Grundwasserspiegel bei ``x`` liegt, in m -- None ohne ihn."""
+        return self.grundwasser[0].hoehe(x) if self.grundwasser else None
+
+    @cached_property
+    def gelaendelinie(self) -> Tuple[Punkt, ...]:
+        """
+        Das Gelände als Linienzug von Rand zu Rand: ein Punkt an jeder Stelle,
+        an der eine Linie knickt oder zwei sich kreuzen, zwei übereinander, wo
+        es senkrecht springt. Leer ohne Schicht.
+        """
+        breite = self.breite
+        if breite is None:
+            return ()
+        xs = {x for s in self.schichten for x, _ in s.linie.punkte}
+        xs |= set(_kreuzungen([s.linie for s in self.schichten])) | set(breite)
+        punkte: List[Punkt] = []
+        for x in sorted(x for x in xs if breite[0] <= x <= breite[1]):
+            links, rechts = self.gelaende(x), self.gelaende(x, rechts=True)
+            punkte.append((x, links))
+            if abs(rechts - links) > TOLERANZ:
+                punkte.append((x, rechts))
+        return tuple(punkte)
+
+    @cached_property
+    def stellen(self) -> Tuple[float, ...]:
+        """
+        Wo eine Linie knickt oder zwei sich kreuzen, Schichten und
+        Grundwasser: x jeder solchen Stelle, in m, aufsteigend -- zwischen
+        zwei von ihnen ist jede Linie gerade.
+        """
+        linien = [s.linie for s in self.schichten] + list(self.grundwasser)
+        xs = {x for li in linien for x, _ in li.punkte} | set(_kreuzungen(linien))
+        return tuple(sorted(xs))
 
     def schicht_bei(self, x: float, y: float) -> Optional[Schicht]:
         """Die Schicht am Punkt (x, y): die der nächsten Linie darüber -- None über dem Gelände."""
@@ -202,7 +250,8 @@ class Boeschung:
         breite = self.breite
         if breite is None:
             return []
-        stellen = {x for s in self.schichten for x, _ in s.linie.punkte} | set(self._kreuzungen())
+        stellen = {x for s in self.schichten for x, _ in s.linie.punkte}
+        stellen |= set(_kreuzungen([s.linie for s in self.schichten]))
         xs = sorted(x for x in stellen | set(breite) if breite[0] <= x <= breite[1])
         flaechen = []
         for xa, xb in zip(xs, xs[1:]):
@@ -219,14 +268,15 @@ class Boeschung:
                 flaechen.append(Flaeche(linie.name, ((xa, ya), (xb, yb), (xb, ub), (xa, ua))))
         return flaechen
 
-    def _kreuzungen(self) -> Iterator[float]:
-        """Wo sich die Linien zweier Schichten kreuzen: x jeder Kreuzung, in m."""
-        for l1, l2 in combinations([s.linie for s in self.schichten], 2):
-            for a, b in zip(l1.geordnet, l1.geordnet[1:]):
-                for c, d in zip(l2.geordnet, l2.geordnet[1:]):
-                    x = _kreuzung(a, b, c, d)
-                    if x is not None:
-                        yield x
+
+def _kreuzungen(linien: Sequence[Linie]) -> Iterator[float]:
+    """Wo sich zwei der Linien kreuzen: x jeder Kreuzung, in m."""
+    for l1, l2 in combinations(linien, 2):
+        for a, b in zip(l1.geordnet, l1.geordnet[1:]):
+            for c, d in zip(l2.geordnet, l2.geordnet[1:]):
+                x = _kreuzung(a, b, c, d)
+                if x is not None:
+                    yield x
 
 
 def _kreuzung(a: Punkt, b: Punkt, c: Punkt, d: Punkt) -> Optional[float]:
