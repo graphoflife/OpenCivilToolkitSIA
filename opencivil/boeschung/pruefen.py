@@ -15,7 +15,10 @@ Die Meldungen der Zeichnung, in dieser Folge:
 - ein Boden ohne Festigkeit -- drainiert ohne Reibung und ohne Kohäsion,
   undrainiert ohne Scherfestigkeit: rot;
 - mit Grundwasserspiegel eine Schicht, die gesättigt nicht schwerer ist als
-  das Wasser: rot -- unter dem Spiegel trüge sie nichts.
+  das Wasser: rot -- unter dem Spiegel trüge sie nichts;
+- ein Suchraster, das kein Viereck ist -- mit mehr oder weniger als vier
+  Ecken, mit einer einspringenden Ecke oder ohne Fläche: rot, aber nur an
+  ihm; der Rest rechnet (:func:`raster_fehler`).
 
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere -- ein Knoten, den es nicht
@@ -29,7 +32,7 @@ from __future__ import annotations
 
 from typing import List, Optional, Tuple
 
-from opencivil.boeschung.modell import TOLERANZ, Boeschung, Linie, Schicht
+from opencivil.boeschung.modell import TOLERANZ, Boeschung, Linie, Schicht, Suchraster
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.stabwerk.system import Meldung
 
@@ -50,6 +53,25 @@ def zeichnung_pruefen(b: Boeschung) -> List[Meldung]:
     meldungen += [Meldung(f"Ein Grundwasserspiegel genügt: {w.name} ist einer zu viel.", (w.name,))
                   for w in b.grundwasser[1:]]
     return meldungen
+
+
+def raster_fehler(r: Suchraster) -> Optional[str]:
+    """Was am Viereck eines Suchrasters nicht stimmt, als Satz -- None, wenn es taugt."""
+    if len(r.ecken) != 4:
+        return f"Das Suchraster {r.name} hat {len(r.ecken)} Ecken – ein Raster ist ein Viereck."
+    if not _konvex(r.ecken):
+        return (f"Das Suchraster {r.name} hat eine einspringende Ecke oder keine Fläche – seine "
+                f"vier Ecken müssen ein Viereck umschliessen.")
+    return None
+
+
+def _konvex(ecken) -> bool:
+    """Ob die Ecken der Reihe nach ein Viereck mit Fläche umschliessen, alle nach einer Seite drehend."""
+    drehungen = []
+    for i, a in enumerate(ecken):
+        b, c = ecken[(i + 1) % len(ecken)], ecken[(i + 2) % len(ecken)]
+        drehungen.append((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]))
+    return all(d > TOLERANZ for d in drehungen) or all(d < -TOLERANZ for d in drehungen)
 
 
 def boden_pruefen(b: Boeschung) -> List[Meldung]:

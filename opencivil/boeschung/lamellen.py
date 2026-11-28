@@ -57,7 +57,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import List, Tuple, Union
+from typing import List, NamedTuple, Tuple, Union
 
 from opencivil.boeschung.modell import TOLERANZ, Boeschung, Gleitkreis, Punkt, Schicht
 
@@ -72,9 +72,11 @@ OFFEN = ("tritt höher als sein Mittelpunkt aus dem Gelände – der Mittelpunkt
 RAND = "reicht über den Rand des Schnitts hinaus"
 
 
-@dataclass(frozen=True)
-class Lamelle:
-    """Eine Lamelle des Gleitkörpers, gerechnet in ihrer Mitte."""
+class Lamelle(NamedTuple):
+    """
+    Eine Lamelle des Gleitkörpers, gerechnet in ihrer Mitte -- ein Tupel
+    statt einer Datenklasse: die Suche legt Hunderttausende an.
+    """
 
     x: float
     """Wo ihre Mitte liegt, in m."""

@@ -255,7 +255,9 @@ class TestDieZeichnung(unittest.TestCase):
         boeschungen(p)
         u = zeichnung(p, p.boeschungen[0])
         self.assertTrue(u["bereit"])
-        self.assertEqual(u["meldungen"], [])
+        # Grau nur, dass der Körper, den das Suchraster fand, an den linken Rand des Schnitts reicht.
+        self.assertEqual([(m["elemente"], m["fehler"], m["text"][:40]) for m in u["meldungen"]],
+                         [(["R1"], False, "Der Gleitkörper, den das Suchraster R1 f")])
         self.assertEqual([k["name"] for k in u["kreise"]], ["G1"])
         # Ein Viertel der Höhe von 2 bis 10 m, mindestens 2 m, unter den tiefsten Punkt.
         self.assertEqual(u["unten"], 0.0)

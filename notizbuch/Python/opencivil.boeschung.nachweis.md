@@ -1,21 +1,22 @@
 ---
-erzeugt: a38778ab41f0
+erzeugt: 819cd208d626
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/boeschung/nachweis.py
-> der Nachweis des Geländebruchs, je Gleitkreis.
+> der Nachweis des Geländebruchs, je Gleitkreis und Suchraster.
 > Paket [[opencivil.boeschung]] · [Quelltext](../../opencivil/boeschung/nachweis.py)
 
 ## VERANTWORTUNG
 
-Je Gleitkreis von Hand der Nachweis im Grenzzustand Typ 3 nach
-SIA 267:2013, 5.2.1 und 5.4.4.1, Gl. (19) ([[opencivil.boeschung.nachweis#Gelaendebruch|Gelaendebruch]]). Er liest
-den Befund der Böschung ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund]])
+Je Gleitkreis von Hand und je Suchraster der Nachweis im Grenzzustand Typ 3
+nach SIA 267:2013, 5.2.1 und 5.4.4.1, Gl. (19) ([[opencivil.boeschung.nachweis#Gelaendebruch|Gelaendebruch]]). Er
+liest den Befund der Böschung ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund]])
 und schreibt je Kreis seine Lamellen als Tabelle, wie F gefunden ist, und
-das Urteil. In der Zusammenfassung steht der ungünstigste Kreis; ein Kreis, der keinen
-Gleitkörper schneidet, urteilt nicht – seine Meldung steht rot an ihm –,
-ausser es schneidet keiner einen.
+das Urteil – beim Raster zuerst, was es rechnete und wie die Suche den
+Kreis fand. In der Zusammenfassung steht der ungünstigste Fall; ein Kreis,
+der keinen Gleitkörper schneidet, und ein Raster, in dem keiner zählt,
+urteilen nicht – ihre Meldung steht rot an ihnen –, ausser keiner urteilt.
 
 E_d UND R_d:
 E_d ist die Summe der Scherkräfte, die den Gleitkörper längs der
@@ -84,7 +85,24 @@ Was für jeden Kreis gilt, einmal vor ihnen.
 def kreis(self, p: Protokoll, befund: 'Boeschungsbefund', k: 'Kreisergebnis') -> Kreisausgang
 ```
 
-Ein Gleitkreis gerechnet und aufgeschrieben.
+Ein Gleitkreis von Hand gerechnet und aufgeschrieben.
+
+#### Gelaendebruch.raster
+
+```python
+def raster(self, p: Protokoll, befund: 'Boeschungsbefund', s: Suchergebnis) -> Kreisausgang
+```
+
+Ein Suchraster: was es rechnete, sein ungünstigster Kreis, wie die
+Suche weiterging – dann der Kreis, den sie fand, wie einer von Hand.
+
+#### Gelaendebruch._gleitkreis
+
+```python
+def _gleitkreis(self, p: Protokoll, befund: 'Boeschungsbefund', k: 'Kreisergebnis') -> Kreisausgang
+```
+
+Ein Gleitkreis gerechnet und aufgeschrieben: Mittelpunkt, Lamellen, Urteil.
 
 ### lamellentabelle
 
@@ -131,12 +149,14 @@ Eine Koordinate in m im Text, mit echtem Minus: «x = −0.02».
 
 ## Konstanten
 
+- `SUCHE = f'Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Kreis…` – Wie die Suche weitergeht, in eigenen Worten – nach Vorgabe, nicht nachgeschlagen.
 - `KAP_FELLENIUS = 'Buch, Kap. 9.1.3'` – Wo die Formeln der Verfahren stehen.
 - `KAP_BISHOP = 'Buch, Kap. 9.1.5'`
 
 ## Braucht
 
 - [[opencivil.boeschung.lamellen]]
+- [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
@@ -153,7 +173,7 @@ Eine Koordinate in m im Text, mit echtem Minus: «x = −0.02».
 ## Formeln aus diesem Modul
 
 - [[Geländebruch, Grenzzustand Typ 3]] · `Gelaendebruch.ansatz`
-- [[Scherwiderstand eines Gleitkreises]] · `Gelaendebruch.kreis`
+- [[Scherwiderstand eines Gleitkreises]] · `Gelaendebruch._gleitkreis`
 - [[Sicherheit eines Gleitkreises nach Bishop]] · `Gelaendebruch.ansatz`
 - [[Sicherheit eines Gleitkreises nach Fellenius]] · `Gelaendebruch.ansatz`
 - [[Treibende Kräfte eines Gleitkreises]] · `Gelaendebruch.ansatz`

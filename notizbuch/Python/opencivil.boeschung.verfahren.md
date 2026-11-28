@@ -1,5 +1,5 @@
 ---
-erzeugt: b30054e14567
+erzeugt: 014f1fe229b1
 art: modul
 tags: [modul]
 ---
@@ -174,6 +174,49 @@ def sicherheit(k: Gleitkoerper, verfahren: Kreisverfahren, f: Teilfaktoren) -> S
 
 Wie sicher der Gleitkörper `k` ist, nach `verfahren` mit der Festigkeit nach `f`.
 
+### zahl
+
+```python
+def zahl(k: Gleitkoerper, verfahren: Kreisverfahren, f: Teilfaktoren) -> float
+```
+
+Nur F des Gleitkörpers `k`, wie [[opencivil.boeschung.verfahren#sicherheit|sicherheit]] es findet – ohne
+die Anteile der Lamellen: so rechnet die Suche Tausende von Kreisen.
+
+### _gesucht
+
+```python
+def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], verfahren: Kreisverfahren, E: float) -> Tuple[float, float, Tuple[float, ...], bool]
+```
+
+F, wie das Verfahren es findet: nach Fellenius auf einmal, nach Bishop
+ab dem F nach Fellenius Schritt um Schritt – dazu das F, mit dem zuletzt
+eingesetzt wurde, die Folge der Schritte und ob Bishop fertig wurde.
+
+### _anteile
+
+```python
+def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], verfahren: Kreisverfahren, F: float) -> Tuple[Anteil, ...]
+```
+
+Was jede Lamelle beiträgt, nach Bishop mit `F` in m_α.
+
+### _fellenius
+
+```python
+def _fellenius(l: Lamelle, c: float, tan_phi: float) -> Tuple[float, bool]
+```
+
+Der Widerstand einer Lamelle nach Fellenius und ob das Porenwasser die Reibung aufhebt.
+
+### _bishop
+
+```python
+def _bishop(l: Lamelle, c: float, tan_phi: float, F: float) -> Tuple[float, float, bool, bool]
+```
+
+Der Widerstand einer Lamelle nach Bishop, m_α, ob es gehoben ist und ob die Reibung fehlt.
+
 ### begrenzte
 
 ```python
@@ -215,6 +258,7 @@ Die Nummern der Lamellen, ab 1, an denen das Porenwasser die Reibung aufhebt.
 ## Gebraucht von
 
 - [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.boeschung]]

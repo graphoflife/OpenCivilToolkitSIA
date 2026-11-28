@@ -4,7 +4,8 @@ opencivil/projekt/aufbau/boeschung.py -- eine Böschung wird Rechnung.
 VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.boeschung.BoeschungEintrag` die
 Böschung des Modells (:func:`boeschung_von`), das Bauteil im Rechenwerk und
-sein Nachweis des Geländebruchs, je Gleitkreis von Hand (:func:`bauen`).
+sein Nachweis des Geländebruchs, je Gleitkreis von Hand und je Suchraster
+(:func:`bauen`).
 Was ihrer Zeichnung fehlt -- ein Knoten, auf den eine Linie zeigt, eine
 Kennung, die zwei Teile tragen --, steht in ihren Meldungen, und der Rest
 des Projekts rechnet.
@@ -14,7 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, List, Optional, Tuple
 
-from opencivil.boeschung.modell import Boden, Boeschung, Gleitkreis, Linie, Schicht
+from opencivil.boeschung.modell import Boden, Boeschung, Gleitkreis, Linie, Schicht, Suchraster
 from opencivil.boeschung.nachweis import Gelaendebruch
 from opencivil.boeschung.verfahren import VORGABEN
 from opencivil.boeschung.werk import Boeschungsobjekt
@@ -28,8 +29,13 @@ from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
-#: Warum die Böschung noch keinen Nachweis führt, solange kein Gleitkreis gezeichnet ist.
-OHNE_KREIS = "noch kein Gleitkreis – einen mit dem Werkzeug «Gleitkreis» zeichnen"
+#: Warum die Böschung noch keinen Nachweis führt, solange weder Gleitkreis noch Suchraster gezeichnet ist.
+OHNE_KREIS = ("noch kein Gleitkreis und kein Suchraster – einen Kreis mit dem Werkzeug «Gleitkreis» "
+              "oder ein Raster mit «Suchraster» zeichnen")
+
+#: Ebenso, wenn jeder Gleitkreis ausschliesst.
+NUR_AUSSCHLUESSE = ("jeder Gleitkreis schliesst aus, und es gibt kein Suchraster – einen Kreis auf "
+                    "«nachweisen» stellen oder ein Raster mit «Suchraster» zeichnen")
 
 
 def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
@@ -42,7 +48,7 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
     meldungen: List[Meldung] = []
     for was, liste in (("Knoten", eintrag.knoten), ("Schichten", eintrag.schichten),
                        ("Grundwasserspiegel", eintrag.grundwasser),
-                       ("Gleitkreise", eintrag.gleitkreise)):
+                       ("Gleitkreise", eintrag.gleitkreise), ("Suchraster", eintrag.raster)):
         meldungen.extend(doppelte_kennungen(was, liste))
 
     def fehlen(teil, knoten: List[str]) -> bool:
@@ -62,16 +68,20 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
                           c_k=s.c_k, s_u=s.s_u))
         for s in eintrag.schichten if (li := linie(s)) is not None)
     grundwasser = tuple(li for w in eintrag.grundwasser if (li := linie(w)) is not None)
-    kreise = tuple(Gleitkreis(g.kennung, lagen[g.knoten], g.r)
-                   for g in eintrag.gleitkreise if not fehlen(g, [g.knoten]))
-    return Boeschung(schichten, grundwasser, kreise), meldungen
+    kreise = [(Gleitkreis(g.kennung, lagen[g.knoten], g.r), g.ausschliessen)
+              for g in eintrag.gleitkreise if not fehlen(g, [g.knoten])]
+    raster = tuple(Suchraster(r.kennung, tuple(lagen[k] for k in r.knoten), r.n_x, r.n_y,
+                              r.r_min, r.r_max, r.n_r, r.t_min, r.suchen)
+                   for r in eintrag.raster if not fehlen(r, r.knoten))
+    return Boeschung(schichten, grundwasser, tuple(k for k, aus in kreise if not aus), raster,
+                     tuple(k for k, aus in kreise if aus)), meldungen
 
 
 def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Bauteil:
     """
     Eine Böschung, angemeldet im Rechenwerk, und ihr Geländebruch je
-    Gleitkreis -- ohne Kreis kein Nachweis, und die Zusammenfassung sagt es.
-    Das Wasser nur mit Grundwasserspiegel.
+    Gleitkreis von Hand und je Suchraster -- ohne beides kein Nachweis, und
+    die Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel.
     """
     boeschung, meldungen = boeschung_von(eintrag)
     wo = ort_von(eintrag)
@@ -84,9 +94,9 @@ def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
         wasser=wasser, meldungen=meldungen)
     objekt.ins_rechenwerk(aufbau.werk)
     teil = Bauteil(eintrag, art, objekt, weitere_ziele=objekt.ziele())
-    if boeschung.gleitkreise:
-        aufbau.eintragen(teil, Gelaendebruch.FELD, eintrag.kennung,
-                         Gelaendebruch(objekt, [k.name for k in boeschung.gleitkreise]))
+    faelle = [k.name for k in boeschung.gleitkreise] + [r.name for r in boeschung.raster]
+    if faelle:
+        aufbau.eintragen(teil, Gelaendebruch.FELD, eintrag.kennung, Gelaendebruch(objekt, faelle))
     else:
-        aufbau.ohne_nachweis(teil, wo, OHNE_KREIS)
+        aufbau.ohne_nachweis(teil, wo, NUR_AUSSCHLUESSE if boeschung.ausschluesse else OHNE_KREIS)
     return teil

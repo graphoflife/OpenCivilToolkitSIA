@@ -1,5 +1,5 @@
 ---
-erzeugt: 8fedaa3e92c6
+erzeugt: 6ac912dd69cf
 art: modul
 tags: [modul]
 ---
@@ -74,11 +74,11 @@ im Bogenmass.
 ### Lamelle
 
 ```python
-@dataclass(frozen=True)
-class Lamelle
+class Lamelle(NamedTuple)
 ```
 
-Eine Lamelle des Gleitkörpers, gerechnet in ihrer Mitte.
+Eine Lamelle des Gleitkörpers, gerechnet in ihrer Mitte – ein Tupel
+statt einer Datenklasse: die Suche legt Hunderttausende an.
 
 - `x: float` – Wo ihre Mitte liegt, in m.
 - `b: float` – Ihre Breite Δx, in m.
@@ -191,6 +191,7 @@ und die Schicht an der Sohle.
 ## Gebraucht von
 
 - [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.web.boeschungsdaten]]

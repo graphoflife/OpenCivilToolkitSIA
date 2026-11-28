@@ -1,5 +1,5 @@
 ---
-erzeugt: c98e30940d9a
+erzeugt: bc04418eba35
 art: modul
 tags: [modul]
 ---
@@ -22,7 +22,10 @@ Die Meldungen der Zeichnung, in dieser Folge:
 - ein Boden ohne Festigkeit – drainiert ohne Reibung und ohne Kohäsion,
   undrainiert ohne Scherfestigkeit: rot;
 - mit Grundwasserspiegel eine Schicht, die gesättigt nicht schwerer ist als
-  das Wasser: rot – unter dem Spiegel trüge sie nichts.
+  das Wasser: rot – unter dem Spiegel trüge sie nichts;
+- ein Suchraster, das kein Viereck ist – mit mehr oder weniger als vier
+  Ecken, mit einer einspringenden Ecke oder ohne Fläche: rot, aber nur an
+  ihm; der Rest rechnet ([[opencivil.boeschung.pruefen#raster_fehler|raster_fehler]]).
 
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere – ein Knoten, den es nicht
@@ -40,6 +43,22 @@ def zeichnung_pruefen(b: Boeschung) -> List[Meldung]
 ```
 
 Was an den Linien nicht stimmt oder fehlt, siehe Dateikopf – leer, wenn sie taugen.
+
+### raster_fehler
+
+```python
+def raster_fehler(r: Suchraster) -> Optional[str]
+```
+
+Was am Viereck eines Suchrasters nicht stimmt, als Satz – None, wenn es taugt.
+
+### _konvex
+
+```python
+def _konvex(ecken) -> bool
+```
+
+Ob die Ecken der Reihe nach ein Viereck mit Fläche umschliessen, alle nach einer Seite drehend.
 
 ### boden_pruefen
 

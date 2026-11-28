@@ -41,6 +41,14 @@ export const ZEICHEN = {
     voll: [[15.3, 7.5, 1.4]],
     strich: ['M15.3 7.5L19 17'],
   },
+  // Ein Suchraster: ein Viereck gestrichelt, darin drei mal drei
+  // Mittelpunkte, darunter der Hang mit einer Gleitfläche.
+  'cad-raster': {
+    pfade: ['M2 13h5l7 7h8', 'M4.5 13A9 9 0 0 0 18 20'],
+    voll: [[8, 3.5, 1.1], [12, 3.5, 1.1], [16, 3.5, 1.1], [8, 6.5, 1.1], [12, 6.5, 1.1], [16, 6.5, 1.1],
+      [8, 9.5, 1.1], [12, 9.5, 1.1], [16, 9.5, 1.1]],
+    strich: ['M5.5 1.5h13v10h-13z'],
+  },
 
   // -- Die Kachel «Nachweis» und ihr Schalter --------------------------------
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b27850aea36
+erzeugt: 4cc2b779040b
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.5.1, Gl. (11)"
@@ -30,7 +30,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.boeschung.nachweis#Gelaendebruch.kreis|Gelaendebruch.kreis]]
+- [[opencivil.boeschung.nachweis#Gelaendebruch._gleitkreis|Gelaendebruch._gleitkreis]]
 
 ## Themen
 

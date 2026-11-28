@@ -2,7 +2,7 @@
 Voll
 ====================================================================================================
 
-1093 Berechnungen ausgeführt, 1789 Werte bestimmt.
+1093 Berechnungen ausgeführt, 1791 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -22753,6 +22753,11 @@ Gleitkreise von Hand
     ----------  -----------------  -----------------  ---------------
             G1              16.00              15.00            12.50
 
+Suchraster
+    Suchraster     x\ [\mathrm{m}]     y\ [\mathrm{m}]  n_x \times n_y    r\ [\mathrm{m}]  n_r  t_{min}\ [\mathrm{m}]  Suche
+    ----------  ------------------  ------------------  --------------  -----------------  ---  ---------------------  -----
+            R1  10.00 \ldots 24.00  12.00 \ldots 20.00    10 \times 10  6.00 \ldots 16.00   11                   0.50     ja
+
 Geländebruch
 ------------
 
@@ -22822,6 +22827,73 @@ Erfüllungsgrad
 Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 2.25 (Bishop); mit Bemessungswerten
 nach Fellenius F = 1.45.
 
+Geländebruch – R1
+-----------------
+
+Suchraster R1: 10 × 10 Mittelpunkte, je 11 Radien von 6.00 bis 16.00 m: 1100 Kreise. Es zählen 518;
+548 schneiden keinen Gleitkörper, 34 reichen weniger tief als t_min = 0.50 m.
+
+Im Raster am ungünstigsten: Mittelpunkt bei x = 14.67 m, y = 13.78 m, Radius R = 15.00 m, F = 1.50.
+
+Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Kreise, deren ungünstigster immer
+wieder durch einen besseren ersetzt wird, bis sie weniger als 5 mm auseinander liegen; danach noch
+einmal vom besten aus, halb so weit – nach Vorgabe, nicht nachgeschlagen. So ändern sich Mittelpunkt
+und Radius gemeinsam. Sie rechnete 291 Kreise und fand F = 1.49.
+[i] Hinweis: Der Gleitkörper, den das Suchraster R1 fand, reicht bis an den Rand des Schnitts:
+dahinter kann ein ungünstigerer liegen – die Schichten weiter zeichnen.
+
+Mittelpunkt bei x = 14.82 m, y = 13.77 m, Radius R = 15.29 m.
+
+Der Gleitkörper reicht von x = 0.00 bis 27.35 m und rutscht nach rechts; 23 Lamellen.
+
+Lamellen von R1, Bishop
+     Nr.  x\ [\mathrm{m}]  \Delta x\ [\mathrm{m}]  \alpha\ [^\circ]  h\ [\mathrm{m}]  G\ [\mathrm{kN/m}]  u\ [\mathrm{kPa}]  Schicht  c\ [\mathrm{kPa}]  \tan\varphi  m_{\alpha}  (G + V) \cdot \sin\alpha\ [\mathrm{kN/m}]  R_i\ [\mathrm{kN/m}]
+    ----  ---------------  ----------------------  ----------------  ---------------  ------------------  -----------------  -------  -----------------  -----------  ----------  -----------------------------------------  --------------------
+       1             0.43                    0.86              70.2             1.40                22.9                0.0       S1                3.3        0.521       0.666                                       21.5                  22.2
+       2             1.29                    0.86              62.3             3.35                54.7                0.0       S1                3.3        0.521       0.774                                       48.4                  40.5
+       3             2.10                    0.76              56.3             4.71                68.5                5.7       S1                3.3        0.521       0.845                                       57.0                  42.6
+       4             2.86                    0.76              51.5             5.76                84.3               15.7       S1                3.3        0.521       0.895                                       66.0                  45.0
+       5             3.91                    1.35              45.5             6.95               181.8               26.9       S2               26.7        0.000       0.701                                      129.7                  51.5
+       6             5.27                    1.35              38.7             8.17               214.0               38.2       S2               26.7        0.000       0.781                                      133.7                  46.2
+       7             6.62                    1.35              32.4             9.14               239.4               47.0       S2               26.7        0.000       0.844                                      128.4                  42.7
+       8             7.97                    1.35              26.6             9.91               259.6               53.7       S2               26.7        0.000       0.894                                      116.3                  40.3
+       9             9.32                    1.35              21.1            10.50               275.3               58.8       S2               26.7        0.000       0.933                                       98.9                  38.7
+      10            10.62                    1.25              15.9            10.63               257.5               62.3       S2               26.7        0.000       0.962                                       70.6                  34.7
+      11            11.88                    1.25              11.1            10.30               249.9               64.5       S2               26.7        0.000       0.981                                       48.1                  34.0
+      12            13.12                    1.25               6.4             9.87               239.7               65.6       S2               26.7        0.000       0.994                                       26.6                  33.5
+      13            14.38                    1.25               1.7             9.33               227.0               65.6       S2               26.7        0.000       1.000                                        6.6                  33.3
+      14            15.62                    1.25              -3.0             8.69               211.8               65.0       S2               26.7        0.000       0.999                                      -11.1                  33.4
+      15            16.88                    1.25              -7.7             7.95               194.1               63.9       S2               26.7        0.000       0.991                                      -26.1                  33.6
+      16            18.12                    1.25             -12.5             7.10               173.9               61.6       S2               26.7        0.000       0.976                                      -37.6                  34.1
+      17            19.38                    1.25             -17.3             6.14               151.0               58.3       S2               26.7        0.000       0.955                                      -45.0                  34.9
+      18            20.62                    1.24             -22.3             5.38               132.0               53.8       S2               26.7        0.000       0.925                                      -50.1                  35.9
+      19            21.87                    1.24             -27.4             4.80               118.1               48.0       S2               26.7        0.000       0.888                                      -54.4                  37.4
+      20            23.11                    1.24             -32.8             4.08               100.6               40.8       S2               26.7        0.000       0.840                                      -54.6                  39.5
+      21            24.35                    1.24             -38.6             3.19                79.0               31.9       S2               26.7        0.000       0.782                                      -49.3                  42.4
+      22            25.57                    1.19             -44.7             2.11                50.0               21.1       S1                3.3        0.521       0.466                                      -35.2                  36.4
+      23            26.76                    1.19             -51.3             0.79                18.8                7.9       S1                3.3        0.521       0.353                                      -14.7                  25.1
+    \sum                                                                                                                                                                                                              574.0                 857.8
+
+Bishop beginnt mit F = 1.2751 nach Fellenius und setzt ein, bis sich F um weniger als 0.0001 ändert:
+1.4920, 1.4945, 1.4946.
+
+Treibende Scherkräfte, Summe der Spalte (G + V) · sin α
+    E_d = 574\,\mathrm{kN}/\mathrm{m}
+
+Scherwiderstand längs der Gleitfläche, Summe der Spalte R_i durch γ_R   [SIA 267:2013, 5.3.5.1, Gl. (11)]
+    R_d = \frac{\sum R_i}{\gamma_R} = \frac{857.8\,\mathrm{kN}/\mathrm{m}}{1} = 857.8\,\mathrm{kN}/\mathrm{m}
+
+Einwirkung gegen Widerstand
+    E_d = 574\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 857.8\,\mathrm{kN}/\mathrm{m}
+
+Erfüllungsgrad
+    \alpha_{eff,GB,\text{R1}} = \frac{R_d}{E_d} = \frac{857.8\,\mathrm{kN}/\mathrm{m}}{574\,\mathrm{kN}/\mathrm{m}} = 1.49 \quad \Rightarrow \quad \text{erfüllt}
+
+Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 2.16 (Bishop); mit Bemessungswerten
+nach Fellenius F = 1.28.
+
+Massgebend: R1 (kleinster Erfüllungsgrad).
+
 Böschung: Beispiel 17.12
 ------------------------
 
@@ -22851,6 +22923,11 @@ Gleitkreise von Hand
     Gleitkreis  x_M\ [\mathrm{m}]  y_M\ [\mathrm{m}]  R\ [\mathrm{m}]
     ----------  -----------------  -----------------  ---------------
             G1               4.00               7.00             8.07
+
+Suchraster
+    Suchraster    x\ [\mathrm{m}]    y\ [\mathrm{m}]  n_x \times n_y    r\ [\mathrm{m}]  n_r  t_{min}\ [\mathrm{m}]  Suche
+    ----------  -----------------  -----------------  --------------  -----------------  ---  ---------------------  -----
+            R1  0.00 \ldots 10.00  6.00 \ldots 14.00    10 \times 10  5.00 \ldots 15.00   11                   0.50     ja
 
 Geländebruch
 ------------
@@ -22915,6 +22992,66 @@ Erfüllungsgrad
 
 Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 1.64 (Fellenius); mit
 Bemessungswerten nach Bishop F = 1.44.
+
+Geländebruch – R1
+-----------------
+
+Suchraster R1: 10 × 10 Mittelpunkte, je 11 Radien von 5.00 bis 15.00 m: 1100 Kreise. Es zählen 583;
+489 schneiden keinen Gleitkörper, 28 reichen weniger tief als t_min = 0.50 m.
+
+Im Raster am ungünstigsten: Mittelpunkt bei x = 2.22 m, y = 7.78 m, Radius R = 8.00 m, F = 1.10.
+
+Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Kreise, deren ungünstigster immer
+wieder durch einen besseren ersetzt wird, bis sie weniger als 5 mm auseinander liegen; danach noch
+einmal vom besten aus, halb so weit – nach Vorgabe, nicht nachgeschlagen. So ändern sich Mittelpunkt
+und Radius gemeinsam. Sie rechnete 254 Kreise und fand F = 1.08.
+
+Mittelpunkt bei x = 1.69 m, y = 7.96 m, Radius R = 8.14 m.
+
+Der Gleitkörper reicht von x = 0.00 bis 9.27 m und rutscht nach links; 21 Lamellen.
+
+Lamellen von R1, Fellenius
+     Nr.  x\ [\mathrm{m}]  \Delta x\ [\mathrm{m}]  \alpha\ [^\circ]  h\ [\mathrm{m}]  G\ [\mathrm{kN/m}]  Schicht  c\ [\mathrm{kPa}]  \tan\varphi  (G + V) \cdot \sin\alpha\ [\mathrm{kN/m}]  R_i\ [\mathrm{kN/m}]
+    ----  ---------------  ----------------------  ----------------  ---------------  ------------------  -------  -----------------  -----------  -----------------------------------------  --------------------
+       1             0.22                    0.44             -10.4             0.18                 1.5       S1                5.3        0.320                                       -0.3                   2.9
+       2             0.67                    0.44              -7.2             0.53                 4.5       S1                5.3        0.320                                       -0.6                   3.8
+       3             1.11                    0.44              -4.1             0.85                 7.2       S1                5.3        0.320                                       -0.5                   4.7
+       4             1.56                    0.44              -0.9             1.15                 9.7       S1                5.3        0.320                                       -0.2                   5.5
+       5             2.00                    0.44               2.2             1.42                12.0       S1                5.3        0.320                                        0.5                   6.2
+       6             2.44                    0.44               5.3             1.67                14.1       S1                5.3        0.320                                        1.3                   6.9
+       7             2.89                    0.44               8.5             1.89                16.0       S1                5.3        0.320                                        2.4                   7.5
+       8             3.33                    0.44              11.7             2.09                17.7       S1                5.3        0.320                                        3.6                   8.0
+       9             3.78                    0.44              14.9             2.27                19.1       S1                5.3        0.320                                        4.9                   8.4
+      10             4.22                    0.44              18.1             2.41                20.4       S1                5.3        0.320                                        6.3                   8.7
+      11             4.67                    0.44              21.5             2.53                21.4       S1                5.3        0.320                                        7.8                   8.9
+      12             5.11                    0.44              24.9             2.62                22.1       S1                5.3        0.320                                        9.3                   9.0
+      13             5.56                    0.44              28.4             2.67                22.6       S1                5.3        0.320                                       10.7                   9.0
+      14             6.00                    0.44              32.0             2.69                22.7       S1                5.3        0.320                                       12.0                   9.0
+      15             6.44                    0.44              35.8             2.67                22.6       S1                5.3        0.320                                       13.2                   8.8
+      16             6.89                    0.44              39.7             2.60                22.0       S1                5.3        0.320                                       14.1                   8.5
+      17             7.33                    0.44              43.9             2.48                21.0       S1                5.3        0.320                                       14.6                   8.1
+      18             7.78                    0.44              48.5             2.30                19.4       S1                5.3        0.320                                       14.5                   7.7
+      19             8.21                    0.42              53.3             1.90                15.3       S1                5.3        0.320                                       12.3                   6.7
+      20             8.63                    0.42              58.6             1.28                10.3       S1                5.3        0.320                                        8.8                   6.0
+      21             9.06                    0.42              64.9             0.49                 4.0       S1                5.3        0.320                                        3.6                   5.9
+    \sum                                                                                                                                                                               138.2                 150.0
+
+Treibende Scherkräfte, Summe der Spalte (G + V) · sin α
+    E_d = 138.2\,\mathrm{kN}/\mathrm{m}
+
+Scherwiderstand längs der Gleitfläche, Summe der Spalte R_i durch γ_R   [SIA 267:2013, 5.3.5.1, Gl. (11)]
+    R_d = \frac{\sum R_i}{\gamma_R} = \frac{150\,\mathrm{kN}/\mathrm{m}}{1} = 150\,\mathrm{kN}/\mathrm{m}
+
+Einwirkung gegen Widerstand
+    E_d = 138.2\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 150\,\mathrm{kN}/\mathrm{m}
+
+Erfüllungsgrad
+    \alpha_{eff,GB,\text{R1}} = \frac{R_d}{E_d} = \frac{150\,\mathrm{kN}/\mathrm{m}}{138.2\,\mathrm{kN}/\mathrm{m}} = 1.08 \quad \Rightarrow \quad \text{erfüllt}
+
+Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 1.43 (Fellenius); mit
+Bemessungswerten nach Bishop F = 1.16.
+
+Massgebend: R1 (kleinster Erfüllungsgrad).
 
 Balkensystem: Alles einmal
 --------------------------
@@ -29694,13 +29831,14 @@ Angaben zur Böschung
     \text{Bishop, Festigkeit mit Bemessungswerten} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_R = 1.00
 
 Gleitkreise
-    Gleitkreis  x_M [m]  y_M [m]  R [m]  F_d Bishop  F_d Fellenius  F_k Bishop
-    ----------  -------  -------  -----  ----------  -------------  ----------
-    G1            16.00    15.00  12.50        1.69           1.45        2.25
+    Gleitkreis   x_M [m]  y_M [m]  R [m]  F_d Bishop  F_d Fellenius  F_k Bishop
+    -----------  -------  -------  -----  ----------  -------------  ----------
+    G1             16.00    15.00  12.50        1.69           1.45        2.25
+    R1, gesucht    14.82    13.77  15.29        1.49           1.28        2.16
 
     Nachweis      Bezeichnung                           Widerstand                           Einwirkung  \alpha_{eff}
     ------------  -----------  -----------------------------------  -----------------------------------  ------------
-    Geländebruch  G1           R_d = 570.1\,\mathrm{kN}/\mathrm{m}  E_d = 337.8\,\mathrm{kN}/\mathrm{m}          1.69
+    Geländebruch  R1           R_d = 857.8\,\mathrm{kN}/\mathrm{m}  E_d = 574.0\,\mathrm{kN}/\mathrm{m}          1.49
 
 Beispiel 17.12
 --------------
@@ -29709,13 +29847,14 @@ Angaben zur Böschung
     \text{Fellenius, Festigkeit mit Bemessungswerten} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_R = 1.00
 
 Gleitkreise
-    Gleitkreis  x_M [m]  y_M [m]  R [m]  F_d Fellenius  F_d Bishop  F_k Fellenius
-    ----------  -------  -------  -----  -------------  ----------  -------------
-    G1             4.00     7.00   8.07           1.28        1.44           1.64
+    Gleitkreis   x_M [m]  y_M [m]  R [m]  F_d Fellenius  F_d Bishop  F_k Fellenius
+    -----------  -------  -------  -----  -------------  ----------  -------------
+    G1              4.00     7.00   8.07           1.28        1.44           1.64
+    R1, gesucht     1.69     7.96   8.14           1.08        1.16           1.43
 
     Nachweis      Bezeichnung                           Widerstand                           Einwirkung  \alpha_{eff}
     ------------  -----------  -----------------------------------  -----------------------------------  ------------
-    Geländebruch  G1           R_d = 283.1\,\mathrm{kN}/\mathrm{m}  E_d = 221.1\,\mathrm{kN}/\mathrm{m}          1.28
+    Geländebruch  R1           R_d = 150.0\,\mathrm{kN}/\mathrm{m}  E_d = 138.2\,\mathrm{kN}/\mathrm{m}          1.08
 
 Lager, von Hand
 ---------------
@@ -30055,11 +30194,13 @@ Werte
     Partialfaktor des Reibungswinkels                                                         \gamma_{\varphi}                                                              1.2            Vorgabe
     Raumlast des Grundwassers                                                                 \gamma_w                                                                       10  kN/m³     berechnet
     Erfüllungsgrad Geländebruch – G1                                                          \alpha_{eff,GB,\text{G1}}                                                    1.69            berechnet
+    Erfüllungsgrad Geländebruch – R1                                                          \alpha_{eff,GB,\text{R1}}                                                    1.49            berechnet
     Widerstandsbeiwert des Geländebruchs                                                      \gamma_R                                                                        1            Vorgabe
     Partialfaktor der Kohäsion                                                                \gamma_c                                                                      1.5            Vorgabe
     Partialfaktor der undrainierten Scherfestigkeit                                           \gamma_{cu}                                                                   1.5            Vorgabe
     Partialfaktor des Reibungswinkels                                                         \gamma_{\varphi}                                                              1.2            Vorgabe
     Erfüllungsgrad Geländebruch – G1                                                          \alpha_{eff,GB,\text{G1}}                                                    1.28            berechnet
+    Erfüllungsgrad Geländebruch – R1                                                          \alpha_{eff,GB,\text{R1}}                                                    1.08            berechnet
     Erdbeschleunigung                                                                         g                                                                              10  m/s²      Vorgabe
     Erdbeschleunigung                                                                         g                                                                              10  m/s²      Vorgabe
     Erdbeschleunigung                                                                         g                                                                              10  m/s²      Vorgabe

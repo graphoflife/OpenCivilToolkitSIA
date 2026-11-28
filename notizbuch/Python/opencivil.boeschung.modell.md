@@ -1,5 +1,5 @@
 ---
-erzeugt: ff4e7432c30a
+erzeugt: 0b84a9b6054d
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,9 @@ tags: [modul]
 Die Böschung, wie sie gezeichnet ist ([[opencivil.boeschung.modell#Boeschung|Boeschung]]): ihre Schichten,
 je mit der Linie ihrer Oberkante und ihrem Boden ([[opencivil.boeschung.modell#Schicht|Schicht]],
 [[opencivil.boeschung.modell#Boden|Boden]]), ihr Grundwasserspiegel, auch eine Linie ([[opencivil.boeschung.modell#Linie|Linie]]),
-und die Gleitkreise von Hand ([[opencivil.boeschung.modell#Gleitkreis|Gleitkreis]]). Daraus, was jede
+die Gleitkreise von Hand ([[opencivil.boeschung.modell#Gleitkreis|Gleitkreis]]), die Raster, in denen die
+Suche beginnt ([[opencivil.boeschung.modell#Suchraster|Suchraster]]), und die Kreise, deren Gleitkörper sie
+ausschliesst. Daraus, was jede
 Rechnung an ihr braucht: das Gelände, auch als Linienzug, die Säule der
 Schichten über einem Punkt, die Schicht an einem Punkt, die Stellen, an
 denen eine Linie knickt oder zwei sich kreuzen – und die Flächen, mit
@@ -143,6 +145,71 @@ Ein Gleitkreis von Hand: sein Mittelpunkt und sein Radius, in m.
 - `mitte: Punkt`
 - `r: float`
 
+### Suchraster
+
+```python
+@dataclass(frozen=True)
+class Suchraster
+```
+
+Ein Raster von Mittelpunkten mit einem Bereich von Radien: wo die Suche
+nach dem ungünstigsten Gleitkreis beginnt ([[opencivil.boeschung.suche|suche]]).
+Gezeichnet als Viereck, meist ein Rechteck; die Mittelpunkte teilen es
+gleichmässig, die Ecken mitgezählt – ist nur einer verlangt, liegt er in
+der Mitte, ebenso ein einziger Radius.
+
+- `name: str`
+- `ecken: Tuple[Punkt, ...]` – Die Ecken des Vierecks, der Reihe nach – vier, sonst meldet die Prüfung.
+- `n_x: int` – Wie viele Mittelpunkte längs der Seiten, die waagrechter liegen.
+- `n_y: int` – Wie viele längs der anderen beiden.
+- `r_min: float`
+- `r_max: float` – Der Bereich der Radien, in m.
+- `n_r: int` – Wie viele Radien je Mittelpunkt, r_min und r_max mitgezählt.
+- `t_min: float = 0.0` – Wie tief ein Gleitkörper mindestens reicht, damit er in der Suche zählt, in m.
+- `suchen: bool = True` – Ob die Suche vom ungünstigsten Kreis des Rasters aus weitergeht.
+
+#### Suchraster.mittelpunkte
+
+```python
+def mittelpunkte(self) -> List[List[Punkt]]
+```
+
+Die Mittelpunkte, Reihe um Reihe: `[j][i]`, i längs der Seiten, die
+waagrechter liegen – bilinear zwischen den Ecken, so dass auch ein
+schiefes Viereck sein Raster hat.
+
+#### Suchraster.radien
+
+```python
+def radien(self) -> List[float]
+```
+
+Die Radien je Mittelpunkt, aufsteigend, in m.
+
+### _teilung
+
+```python
+def _teilung(n: int) -> List[float]
+```
+
+n Stellen von 0 bis 1, beide Enden mitgezählt – eine allein in der Mitte.
+
+### _steiler
+
+```python
+def _steiler(u: Punkt, v: Punkt) -> bool
+```
+
+Ob die Richtung u steiler liegt als v.
+
+### _bilinear
+
+```python
+def _bilinear(a: Punkt, b: Punkt, c: Punkt, d: Punkt, s: float, t: float) -> Punkt
+```
+
+Der Punkt bei (s, t) im Viereck a, b, c, d: s von a nach b, t von a nach d.
+
 ### Flaeche
 
 ```python
@@ -166,7 +233,9 @@ Die Böschung im Schnitt: ihre Schichten und ihr Grundwasser, wie gezeichnet.
 
 - `schichten: Tuple[Schicht, ...] = ()`
 - `grundwasser: Tuple[Linie, ...] = ()` – Der Grundwasserspiegel – einer, oder keiner; mehr meldet die Prüfung.
-- `gleitkreise: Tuple[Gleitkreis, ...] = ()`
+- `gleitkreise: Tuple[Gleitkreis, ...] = ()` – Die Gleitkreise von Hand, die nachgewiesen werden.
+- `raster: Tuple[Suchraster, ...] = ()`
+- `ausschluesse: Tuple[Gleitkreis, ...] = ()` – Die Kreise, deren Gleitkörper die Suche ausschliesst: jeder Gleitkörper, der zur Hälfte oder mehr in einem von ihnen liegt, fällt weg.
 
 #### Boeschung.breite
 
@@ -284,6 +353,7 @@ x des Punktes, in dem sich die Strecken a–b und c–d kreuzen – None, wenn n
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.pruefen]]
+- [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.aufbau.boeschung]]

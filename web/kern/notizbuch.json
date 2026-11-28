@@ -6281,12 +6281,26 @@
       "kurz": "wie eine Böschung ihre Rechnung aufschreibt.",
       "stichworte": [
         "schreiben",
+        "_rasterzeile",
+        "_von_bis",
         "schichttabelle",
         "_hoehen",
         "_grundwasser",
         "angaben",
         "kreistabelle",
         "_f"
+      ]
+    },
+    {
+      "name": "opencivil.boeschung.isolinien",
+      "pfad": "Python/opencivil.boeschung.isolinien.md",
+      "art": "modul",
+      "kurz": "Linien gleichen Werts über einem Raster.",
+      "stichworte": [
+        "stufen",
+        "isolinien",
+        "_zelle",
+        "_verbinden"
       ]
     },
     {
@@ -6322,6 +6336,12 @@
         "Schicht",
         "Schicht.name",
         "Gleitkreis",
+        "Suchraster",
+        "Suchraster.mittelpunkte",
+        "Suchraster.radien",
+        "_teilung",
+        "_steiler",
+        "_bilinear",
         "Flaeche",
         "Boeschung",
         "Boeschung.breite",
@@ -6341,7 +6361,7 @@
       "name": "opencivil.boeschung.nachweis",
       "pfad": "Python/opencivil.boeschung.nachweis.md",
       "art": "modul",
-      "kurz": "der Nachweis des Geländebruchs, je Gleitkreis.",
+      "kurz": "der Nachweis des Geländebruchs, je Gleitkreis und Suchraster.",
       "stichworte": [
         "Kreisausgang",
         "Gelaendebruch",
@@ -6349,6 +6369,8 @@
         "Gelaendebruch.pruefe",
         "Gelaendebruch.ansatz",
         "Gelaendebruch.kreis",
+        "Gelaendebruch.raster",
+        "Gelaendebruch._gleitkreis",
         "lamellentabelle",
         "_grenzen",
         "_lamellen",
@@ -6363,11 +6385,35 @@
       "kurz": "was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.",
       "stichworte": [
         "zeichnung_pruefen",
+        "raster_fehler",
+        "_konvex",
         "boden_pruefen",
         "wasser_pruefen",
         "_linie",
         "_breite",
         "_festigkeit"
+      ]
+    },
+    {
+      "name": "opencivil.boeschung.suche",
+      "pfad": "Python/opencivil.boeschung.suche.md",
+      "art": "modul",
+      "kurz": "der ungünstigste Gleitkreis eines Suchrasters.",
+      "stichworte": [
+        "Rasterergebnis",
+        "Rasterergebnis.zaehlen",
+        "beschreibung",
+        "gruende",
+        "anteil_in",
+        "ausschliessend",
+        "am_schnittrand",
+        "Bewertung",
+        "raster_rechnen",
+        "_am_rand",
+        "_weiter",
+        "kleinstes",
+        "_simplex",
+        "_zu"
       ]
     },
     {
@@ -6387,6 +6433,11 @@
         "Sicherheit.treibt",
         "treibend",
         "sicherheit",
+        "zahl",
+        "_gesucht",
+        "_anteile",
+        "_fellenius",
+        "_bishop",
         "begrenzte",
         "ohne_reibung"
       ]
@@ -6398,9 +6449,14 @@
       "kurz": "eine Böschung im Rechenwerk.",
       "stichworte": [
         "Kreisergebnis",
+        "Kreisergebnis.zaehlt",
+        "Suchergebnis",
+        "Suchergebnis.raster",
+        "Suchergebnis.zaehlt",
         "Boeschungsbefund",
         "Boeschungsbefund.bereit",
         "Boeschungsbefund.kreis",
+        "Boeschungsbefund.fall",
         "BoeschungsProzedur",
         "BoeschungsProzedur.rechne",
         "Boeschungsobjekt",
@@ -6408,7 +6464,13 @@
         "Boeschungsobjekt.abschnitt",
         "Boeschungsobjekt.ziele",
         "Boeschungsobjekt.rechnen_und_schreiben",
-        "Boeschungsobjekt._kreis"
+        "Boeschungsobjekt._schnitt",
+        "Boeschungsobjekt._kreis",
+        "Boeschungsobjekt._raster",
+        "_ohne_kreis",
+        "_zu_kreisen",
+        "schnittrand",
+        "am_rand"
       ]
     },
     {
@@ -10945,12 +11007,14 @@
         "BoeschungsschichtEintrag",
         "GrundwasserEintrag",
         "GleitkreisEintrag",
+        "SuchrasterEintrag",
         "BoeschungEintrag",
         "BoeschungEintrag.lagen",
         "BoeschungEintrag.netz",
         "BoeschungEintrag.schicht",
         "BoeschungEintrag.grundwasserspiegel",
-        "BoeschungEintrag.gleitkreis"
+        "BoeschungEintrag.gleitkreis",
+        "BoeschungEintrag.suchraster"
       ]
     },
     {
@@ -13487,6 +13551,10 @@
         "zeichnung",
         "uebersicht",
         "_kreis",
+        "_bogen",
+        "_umriss",
+        "_endlich",
+        "_raster",
         "_unten",
         "katalog"
       ]

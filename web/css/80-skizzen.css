@@ -386,6 +386,36 @@
 .bo-kreis.ist-fehler .bo-kreisumriss, .bo-kreis.ist-fehler .bo-mitte { stroke: var(--schlecht); }
 .bo-kreis.ist-fehler .bo-kreisname { fill: var(--schlecht); }
 .bo-kreis.ist-alt { opacity: .45; }
+/* Ein Kreis, der ausschliesst: sein Gleitkörper grau getönt, sein Name grau. */
+.bo-ausgeschlossen {
+  fill: var(--schrift-zart); fill-opacity: .22; stroke: var(--schrift-matt); stroke-width: 1;
+  stroke-dasharray: 5 3; stroke-linejoin: round;
+}
+.bo-kreis.ist-aus .bo-kreisname, .bo-kreis.ist-aus .bo-mitte { fill: var(--schrift-matt); stroke: var(--schrift-matt); }
+.bo-kreis.ist-aus .bo-kreisname { stroke: var(--flaeche); }
+/* Die Suchraster: das Viereck gestrichelt mit Namen, darin das Farbfeld --
+   Zellen, Linien gleichen F mit ihrer Zahl und die Mittelpunkte, grau, wo
+   keiner ihrer Kreise zählt. */
+.bo-raster.ist-alt { opacity: .45; }
+.bo-feld { opacity: .85; }
+.bo-zelle { stroke-width: .6; stroke-linejoin: round; }
+.bo-isolinie {
+  fill: none; stroke: var(--schrift-matt); stroke-width: .9; stroke-linejoin: round; pointer-events: none;
+}
+.bo-isotext {
+  font-size: 10px; fill: var(--schrift-matt);
+  paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round; pointer-events: none;
+}
+.bo-rasterpunkt { stroke: var(--schrift-matt); stroke-width: .6; }
+.bo-rasterpunkt.ist-leer { fill: var(--flaeche); stroke: var(--schrift-zart); }
+.bo-rasterumriss { fill: none; stroke: var(--schrift-matt); stroke-width: 1.1; stroke-dasharray: 6 4; }
+.bo-rastername {
+  font-size: 11px; font-weight: 600; fill: var(--schrift-matt);
+  paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round; pointer-events: none;
+}
+.bo-rasterumriss.ist-fehler { stroke: var(--schlecht); }
+.bo-rastername.ist-fehler { fill: var(--schlecht); }
+.bo-farbbalken { flex: 0 0 90px; }
 
 /* ----------------------------------------------------------- Grundbruch -- */
 

@@ -1,14 +1,15 @@
 """
-opencivil/boeschung/nachweis.py -- der Nachweis des Geländebruchs, je Gleitkreis.
+opencivil/boeschung/nachweis.py -- der Nachweis des Geländebruchs, je Gleitkreis und Suchraster.
 
 VERANTWORTUNG:
-Je Gleitkreis von Hand der Nachweis im Grenzzustand Typ 3 nach
-SIA 267:2013, 5.2.1 und 5.4.4.1, Gl. (19) (:class:`Gelaendebruch`). Er liest
-den Befund der Böschung (:class:`~opencivil.boeschung.werk.Boeschungsbefund`)
+Je Gleitkreis von Hand und je Suchraster der Nachweis im Grenzzustand Typ 3
+nach SIA 267:2013, 5.2.1 und 5.4.4.1, Gl. (19) (:class:`Gelaendebruch`). Er
+liest den Befund der Böschung (:class:`~opencivil.boeschung.werk.Boeschungsbefund`)
 und schreibt je Kreis seine Lamellen als Tabelle, wie F gefunden ist, und
-das Urteil. In der Zusammenfassung steht der ungünstigste Kreis; ein Kreis, der keinen
-Gleitkörper schneidet, urteilt nicht -- seine Meldung steht rot an ihm --,
-ausser es schneidet keiner einen.
+das Urteil -- beim Raster zuerst, was es rechnete und wie die Suche den
+Kreis fand. In der Zusammenfassung steht der ungünstigste Fall; ein Kreis,
+der keinen Gleitkörper schneidet, und ein Raster, in dem keiner zählt,
+urteilen nicht -- ihre Meldung steht rot an ihnen --, ausser keiner urteilt.
 
 E_d UND R_d:
 E_d ist die Summe der Scherkräfte, die den Gleitkörper längs der
@@ -31,9 +32,11 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Dict, List, Optional, Sequence
 
 from opencivil.boeschung.lamellen import Gleitkoerper
+from opencivil.boeschung.suche import FEIN, beschreibung, gruende
 from opencivil.boeschung.verfahren import (
     M_ALPHA_MIN, REFERENZ_GL_19, Kreisverfahren, Sicherheit, begrenzte, ohne_reibung,
 )
+from opencivil.boeschung.werk import Suchergebnis, am_rand, schnittrand
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, KN_PRO_M, Groesse
 from opencivil.core.latex import Mathe, Zelle, als_text, fest
@@ -45,6 +48,13 @@ from opencivil.core.wert import WertDef, kennung_aus
 
 if TYPE_CHECKING:
     from opencivil.boeschung.werk import Boeschungsbefund, Boeschungsobjekt, Kreisergebnis
+
+#: Wie die Suche weitergeht, in eigenen Worten -- nach Vorgabe, nicht nachgeschlagen.
+SUCHE = (f"Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Kreise, deren "
+         f"ungünstigster immer wieder durch einen besseren ersetzt wird, bis sie weniger als "
+         f"{FEIN * 1e3:.0f} mm auseinander liegen; danach noch einmal vom besten aus, halb so "
+         f"weit – nach Vorgabe, nicht nachgeschlagen. So ändern sich Mittelpunkt und Radius "
+         f"gemeinsam.")
 
 #: Wo die Formeln der Verfahren stehen.
 KAP_FELLENIUS = "Buch, Kap. 9.1.3"
@@ -66,17 +76,18 @@ class Gelaendebruch(Teilnachweis):
     FELD = "gelaendebruch"
     TEILE_EINER_FRAGE = True
 
-    def __init__(self, objekt: "Boeschungsobjekt", kreise: Sequence[str]) -> None:
-        if not kreise:
-            raise ValueError("Der Geländebruch braucht mindestens einen Gleitkreis.")
+    def __init__(self, objekt: "Boeschungsobjekt", faelle: Sequence[str]) -> None:
+        """``faelle``: die Namen der Gleitkreise von Hand und der Suchraster."""
+        if not faelle:
+            raise ValueError("Der Geländebruch braucht mindestens einen Gleitkreis oder ein Raster.")
         self.objekt = objekt
-        self.kreise = list(kreise)
+        self.faelle = list(faelle)
         basis = f"{objekt.id}.nachweis.{self.FELD}"
         self.d_ausnutzung: Dict[str, WertDef] = {
             name: grad_def(f"{basis}.{kennung_aus(name)}.erfuellungsgrad",
                            rf"\alpha_{{eff,GB,{als_text(name)}}}",
                            f"Erfüllungsgrad Geländebruch – {name}", REFERENZ_GL_19)
-            for name in self.kreise}
+            for name in self.faelle}
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          befunde=[Befundbezug("boeschung", objekt.rechnung.id)],
                          titel=f"{self.LANGNAME} – {objekt.name}", abschnitt=objekt.abschnitt())
@@ -91,19 +102,22 @@ class Gelaendebruch(Teilnachweis):
             erste = next(m for m in befund.meldungen if m.haelt_an)
             grund = f"Die Böschung rechnet nicht: {erste.text}"
             p.hinweis(grund)
-            return self.je_teil(p, self.kreise,
+            return self.je_teil(p, self.faelle,
                                 lambda n: Kreisausgang(kreis=n, begruendung=grund),
                                 befund=Fallbefund())
         self.ansatz(p, befund)
-        # Ein Kreis, der keinen Gleitkörper schneidet, urteilt nicht -- ausser
-        # keiner schneidet einen: dann sagt die Zusammenfassung, warum.
-        alle = not any(befund.kreis(n).koerper for n in self.kreise)
+        # Ein Kreis ohne Gleitkörper und ein Raster, in dem keiner zählt,
+        # urteilen nicht -- ausser keiner urteilt: dann sagt die
+        # Zusammenfassung, warum.
+        alle = not any(befund.fall(n).zaehlt for n in self.faelle)
 
-        def ein_kreis(name: str) -> Optional[Kreisausgang]:
-            erg = self.kreis(p, befund, befund.kreis(name))
-            return erg if alle or befund.kreis(name).koerper is not None else None
+        def ein_fall(name: str) -> Optional[Kreisausgang]:
+            fall = befund.fall(name)
+            erg = (self.raster(p, befund, fall) if isinstance(fall, Suchergebnis)
+                   else self.kreis(p, befund, fall))
+            return erg if alle or fall.zaehlt else None
 
-        return self.je_teil(p, self.kreise, ein_kreis, befund=Fallbefund())
+        return self.je_teil(p, self.faelle, ein_fall, befund=Fallbefund())
 
     def ansatz(self, p: Protokoll, befund: "Boeschungsbefund") -> None:
         """Was für jeden Kreis gilt, einmal vor ihnen."""
@@ -135,9 +149,43 @@ class Gelaendebruch(Teilnachweis):
                "dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR_d = 0.")
 
     def kreis(self, p: Protokoll, befund: "Boeschungsbefund", k: "Kreisergebnis") -> Kreisausgang:
-        """Ein Gleitkreis gerechnet und aufgeschrieben."""
-        name = k.kreis.name
+        """Ein Gleitkreis von Hand gerechnet und aufgeschrieben."""
+        p.titel(f"{self.LANGNAME} – {k.kreis.name}", ebene=3)
+        return self._gleitkreis(p, befund, k)
+
+    def raster(self, p: Protokoll, befund: "Boeschungsbefund", s: Suchergebnis) -> Kreisausgang:
+        """
+        Ein Suchraster: was es rechnete, sein ungünstigster Kreis, wie die
+        Suche weiterging -- dann der Kreis, den sie fand, wie einer von Hand.
+        """
+        name, suche = s.raster.name, s.suche
         p.titel(f"{self.LANGNAME} – {name}", ebene=3)
+        if not suche.mittelpunkte:
+            p.hinweis(s.grund)
+            return Kreisausgang(kreis=name, begruendung=s.grund)
+        nicht = gruende(suche)
+        p.text(f"Suchraster {name}: {beschreibung(s.raster)}. Es zählen {suche.zaehlen}"
+               + (f"; {', '.join(nicht)}." if nicht else "."))
+        if s.grund:
+            p.hinweis(s.grund)
+            return Kreisausgang(kreis=name, begruendung=s.grund)
+        (xm, ym), r = suche.bester.mitte, suche.bester.r
+        p.text(f"Im Raster am ungünstigsten: Mittelpunkt bei x = {_m(xm)} m, y = {_m(ym)} m, "
+               f"Radius R = {r:.2f} m, F = {_f(suche.F_raster)}.")
+        if suche.am_rand:
+            p.hinweis(am_rand(suche))
+        if suche.gerechnet:
+            p.text(f"{SUCHE} Sie rechnete {suche.gerechnet} Kreise und fand F = {_f(suche.F)}.")
+        elif not s.raster.suchen:
+            p.text("Ohne Suche: es gilt der ungünstigste Kreis des Rasters.")
+        if s.schnittrand:
+            p.hinweis(schnittrand(s))
+        return self._gleitkreis(p, befund, s.kreis)
+
+    def _gleitkreis(self, p: Protokoll, befund: "Boeschungsbefund",
+                    k: "Kreisergebnis") -> Kreisausgang:
+        """Ein Gleitkreis gerechnet und aufgeschrieben: Mittelpunkt, Lamellen, Urteil."""
+        name = k.kreis.name
         (xm, ym), r = k.kreis.mitte, k.kreis.r
         p.text(f"Mittelpunkt bei x = {_m(xm)} m, y = {_m(ym)} m, Radius R = {r:.2f} m.")
         if k.koerper is None:

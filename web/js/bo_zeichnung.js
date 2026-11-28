@@ -17,26 +17,37 @@
  * DER GLEITKREIS: ein Klick setzt seinen Mittelpunkt, an einen Knoten oder
  * an eine freie Stelle, und der neue Kreis ist gewählt; seinen Radius gibt
  * das Feld r in der Leiste -- vor dem Klick für den nächsten Kreis, danach
- * für den gewählten.
+ * für den gewählten. Ein Schalter macht aus ihm einen, der ausschliesst:
+ * er wird nicht nachgewiesen, sein Gleitkörper begrenzt die Suche.
+ *
+ * DAS SUCHRASTER: ein Viereck aus zwei Ecken -- oder Ecke um Ecke --, darin
+ * die Mittelpunkte der Kreise; ihre Zahl, die Radien und t_min gibt die
+ * Leiste. Den Kreis, den es fand, schliesst ein Knopf dort aus: er legt
+ * einen Gleitkreis an, der ausschliesst, so wie der Kern ihn vorschlägt
+ * (`ausschluss`, boeschungsdaten.py) -- gerechnet wird er nicht hier.
  *
  * WAS DER KERN SAGT:
  * Anfrage `boeschung_zeichnung`: die Meldungen, je Schicht ihre Fläche --
- * wie weit sie hinunter reicht, weiss nur er -- und je Gleitkreis sein
- * Gleitkörper mit F. Sie gelten nur, solange die Zeichnung dieselbe ist,
- * nach der gefragt wurde; bis die nächste Antwort da ist, stehen sie blass.
+ * wie weit sie hinunter reicht, weiss nur er --, je Gleitkreis sein
+ * Gleitkörper mit F und je Suchraster sein Farbfeld und der Kreis, den es
+ * fand. Sie gelten nur, solange die Zeichnung dieselbe ist, nach der
+ * gefragt wurde; bis die nächste Antwort da ist, stehen sie blass.
  *
  * Das Bild steht in `bo_bild.js`. Gerechnet wird hier nichts; Einheiten und
  * Grenzen der Felder sagt der Kern (`katalog.felder`).
  */
 
 import { api } from './api.js';
-import { VAR, verhaltenSchalter, wahlBlock } from './bausteine.js';
+import {
+  VAR, mitVar, verhaltenSchalter, wahlBlock, wahlSchalter,
+} from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import {
-  auswahlEigenschaften, cadApp, cadBereichMitListe, meldungenJe, meldungszeilen, teilname, umrissVon, vorgabe,
-  zahlfeldMitVar, zugleich,
+  auswahlEigenschaften, cadApp, cadBereichMitListe, jaNein, meldungenJe, meldungszeilen, teilname, umrissVon,
+  vorgabe, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
-import { cadZeile } from './cad_palette.js';
+import { rechteckBefehl } from './cad_befehle.js';
+import { cadZeile, schalterzeile } from './cad_palette.js';
 import { boeschung, kreisText } from './bo_bild.js';
 import { el } from './dom.js';
 import {
@@ -48,6 +59,7 @@ const NAMEN = {
   gleitkreise: ['Gleitkreis', 'Gleitkreise'],
   grundwasser: ['Grundwasserspiegel', 'Grundwasserspiegel'],
   schichten: ['Schicht', 'Schichten'],
+  raster: ['Suchraster', 'Suchraster'],
 };
 
 /**
@@ -55,13 +67,15 @@ const NAMEN = {
  * opencivil/projekt/boeschung.py). Der Gleitkreis zuerst: ein Klick auf
  * seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt. Der
  * Grundwasserspiegel vor den Schichten: liegt er auf einer ihrer Linien,
- * trifft ein Klick ihn.
+ * trifft ein Klick ihn. Das Suchraster zuletzt: eine Fläche trifft ein
+ * Klick nur, wo kein Punkt und keine Linie liegt.
  */
 function arten() {
   const vorsilben = katalog('boeschung', 'vorsilben');
-  return [['gleitkreise', 'punkt'], ['grundwasser', 'zug'], ['schichten', 'zug']].map(([liste, form], rang) => ({
-    liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
-  }));
+  return [['gleitkreise', 'punkt'], ['grundwasser', 'zug'], ['schichten', 'zug'], ['raster', 'flaeche']]
+    .map(([liste, form], rang) => ({
+      liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
+    }));
 }
 
 /** Meter und ein Raster bis 5 m: ein Hang ist grösser als eine Wand. */
@@ -74,6 +88,10 @@ const EINSTELLUNG = {
       titel: 'Grundwasser – der Spiegel, Punkt um Punkt von einem Rand des Schnitts zum anderen' },
     { name: 'gleitkreis', text: 'Gleitkreis', zeichen: 'cad-gleitkreis', taste: 'g', form: 'knoten',
       titel: 'Gleitkreis – seinen Mittelpunkt setzen; den Radius gibt das Feld r in der Leiste' },
+    { name: 'raster', text: 'Suchraster', zeichen: 'cad-raster', taste: 'r', form: 'polygon',
+      befehl: rechteckBefehl('raster'),
+      titel: 'Suchraster – ein Viereck aus zwei Ecken, darin die Mittelpunkte der Kreise; '
+        + 'ihre Zahl und die Radien gibt die Leiste' },
     { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
   einheit: 'm',
@@ -84,7 +102,9 @@ const EINSTELLUNG = {
 };
 
 /** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
-const LISTE_VON = { schicht: 'schichten', grundwasser: 'grundwasser', gleitkreis: 'gleitkreise' };
+const LISTE_VON = {
+  schicht: 'schichten', grundwasser: 'grundwasser', gleitkreis: 'gleitkreise', raster: 'raster',
+};
 
 /** Um wie viel die Pfeile eines Feldes des Bodens die Zahl ändern. */
 const SCHRITT = {
@@ -110,7 +130,10 @@ export function zeichenbereich(eintrag, listeBauen) {
 function vorgabenNeu() {
   const vorlage = (klasse) => structuredClone(katalog('vorlagen', klasse));
   return {
-    schichten: vorlage('boeschungsschicht'), grundwasser: vorlage('grundwasser'), gleitkreise: vorlage('gleitkreis'),
+    schichten: vorlage('boeschungsschicht'),
+    grundwasser: vorlage('grundwasser'),
+    gleitkreise: vorlage('gleitkreis'),
+    raster: vorlage('suchraster'),
   };
 }
 
@@ -129,7 +152,8 @@ function adapter(kennung) {
     name: teilname,
     neuText: (a, werkzeug) => EINSTELLUNG.werkzeuge.find((w) => w.name === werkzeug)?.text || '',
     punktAnlegen,
-    zugAnlegen,
+    zugAnlegen: listeAnlegen,
+    flaecheAnlegen: listeAnlegen,
     zeichnen,
     umriss: () => umrissVon((eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [30, 15]]),
     fragen: () => api.boeschungZeichnung(zustand.projekt, kennung),
@@ -151,8 +175,11 @@ function punktAnlegen(a, z, knoten, werkzeug) {
   return werkzeug === 'gleitkreis' ? anlegen(a, z, 'gleitkreise', knoten) : null;
 }
 
-/** Ein Linienzug wird eine Schicht oder ein Grundwasserspiegel, nach der Vorlage des Werkzeugs. */
-function zugAnlegen(a, z, knoten, werkzeug) {
+/**
+ * Ein Linienzug wird eine Schicht oder ein Grundwasserspiegel, ein Viereck
+ * ein Suchraster -- nach der Vorlage des Werkzeugs.
+ */
+function listeAnlegen(a, z, knoten, werkzeug) {
   return anlegen(a, z, LISTE_VON[werkzeug], knoten);
 }
 
@@ -167,6 +194,7 @@ function zeichnen(a, g) {
   const { antwort } = a.adapter.kern;
   g.append(boeschung(a.v, z, {
     ...meldungenJe(a), flaechen: antwort?.flaechen || [], kreise: antwort?.kreise || [],
+    raster: antwort?.raster || [], ausgeschlossen: antwort?.ausgeschlossen || [],
     alt: antwort?.fassung !== zustand.fassung, boden: bodenText, gewaehlt: (k) => a.auswahl.has(k),
   }));
 }
@@ -174,6 +202,11 @@ function zeichnen(a, g) {
 /** Was der Kern zum Gleitkreis `kennung` sagt -- null, solange er keinen Gleitkörper hat. */
 export function kreisVomKern(a, kennung) {
   return a.adapter.kern.antwort?.kreise?.find((k) => k.name === kennung) || null;
+}
+
+/** Was der Kern zum Suchraster `kennung` sagt -- null vor seiner ersten Antwort. */
+export function rasterVomKern(a, kennung) {
+  return a.adapter.kern.antwort?.raster?.find((r) => r.name === kennung) || null;
 }
 
 // ===========================================================================
@@ -243,8 +276,30 @@ function radiusFelder(_, wert, setzen) {
   }), angabe.einheit || '')];
 }
 
+/** Die Felder eines Suchrasters, je mit dem Schritt seiner Pfeile. */
+const RASTERFELDER = [['n_x', 1], ['n_y', 1], ['r_min', 0.5], ['r_max', 0.5], ['n_r', 1], ['t_min', 0.1]];
+
+/**
+ * Die Felder der Suchraster, für die Vorlage des Werkzeugs wie für gewählte
+ * Raster: die Zahl der Mittelpunkte, die Radien, t_min und ob gesucht wird.
+ */
+function rasterFelder(gewaehlt, wert, setzen) {
+  return [
+    ...RASTERFELDER.map(([feld, schritt]) => {
+      const angabe = feldangabe('suchraster', feld);
+      return cadZeile(angabe.zeichen, zahlfeldMitVar({
+        wert: wert(feld), schritt, angabe, titel: angabe.heisst, neben: nebenDer(angabe, gewaehlt),
+        beiAenderung: setzen(feld),
+      }), angabe.einheit || '');
+    }),
+    schalterzeile('Suche', jaNein(wert('suchen'), setzen('suchen'),
+      'Ob vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschoben werden, '
+      + 'bis kein Kreis daneben ungünstiger ist')),
+  ];
+}
+
 /** Die Felder je Werkzeug für das, was es als Nächstes anlegt -- der Grundwasserspiegel hat keine. */
-const NEU = { schicht: bodenFelder, gleitkreis: radiusFelder };
+const NEU = { schicht: bodenFelder, gleitkreis: radiusFelder, raster: rasterFelder };
 
 /**
  * Die Felder für das, was ein Werkzeug als Nächstes anlegt: den Boden der
@@ -259,27 +314,88 @@ function neuEigenschaften(a, werkzeug) {
 
 /**
  * Was gewählt ist (cad_app.js): Knoten mit ihrer Lage, Schichten mit ihrem
- * Boden, der Grundwasserspiegel, Gleitkreise mit ihrem Radius.
+ * Boden, der Grundwasserspiegel, Gleitkreise mit ihrem Radius, Suchraster
+ * mit ihren Mittelpunkten und Radien.
  */
 function eigenschaften(a) {
   return auswahlEigenschaften(a, {
     schichten: schichtEigenschaften, grundwasser: wasserEigenschaften, gleitkreise: kreisEigenschaften,
+    raster: rasterEigenschaften,
   });
 }
 
-/** Gewählte Gleitkreise: ihr Radius, bei einem dazu, was der Kern zu ihm sagt. */
+/** Was ein Gleitkreis soll: nachgewiesen werden oder die Suche begrenzen. */
+const ZWECK = [
+  { wert: false, beschriftung: 'nachweisen', titel: 'Der Kreis wird nachgewiesen' },
+  {
+    wert: true, beschriftung: 'ausschliessen',
+    titel: 'Der Kreis wird nicht nachgewiesen: jeder Gleitkörper eines Suchrasters, der zur Hälfte oder mehr '
+      + 'in seinem liegt, fällt aus der Suche',
+  },
+];
+
+/**
+ * Gewählte Gleitkreise: ihr Radius und ob sie nachgewiesen werden oder
+ * ausschliessen, bei einem dazu, was der Kern zu ihm sagt.
+ */
 function kreisEigenschaften(a, z, kennungen) {
   const { gewaehlt, wert, setzen } = zugleich(a, z, 'gleitkreise', kennungen);
   const kern = kennungen.length === 1 ? kreisVomKern(a, kennungen[0]) : null;
+  const zweck = wert('ausschliessen') === VAR ? VAR : Boolean(wert('ausschliessen'));
   return {
     titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Gleitkreise`,
     inhalt: [
       ...radiusFelder(gewaehlt, wert, setzen),
+      wahlBlock('Zweck', wahlSchalter({
+        werte: mitVar(ZWECK, zweck), gewaehlt: zweck, setzen: setzen('ausschliessen'),
+        titel: 'Ob der Kreis nachgewiesen wird oder die Suche der Suchraster begrenzt',
+      })),
       kern ? el('p.cad-hinweis-klein', { text: kreisText(kern) }) : null,
+      zweck === true ? el('p.cad-hinweis-klein', {
+        text: 'Nicht nachgewiesen: jeder Gleitkörper eines Suchrasters, der zur Hälfte oder mehr in seinem '
+          + 'liegt, fällt aus der Suche.',
+      }) : null,
       ...meldungszeilen(a, kennungen),
       el('p.cad-hinweis-klein', { text: 'Den Mittelpunkt verschiebt man mit V.' }),
     ].filter(Boolean),
   };
+}
+
+/**
+ * Gewählte Suchraster: ihre Felder, bei einem dazu, was der Kern zu ihm
+ * sagt, der Kreis, den es fand, und der Knopf, der ihn ausschliesst --
+ * gewählt bleibt das Raster, so sieht man gleich den nächsten.
+ */
+function rasterEigenschaften(a, z, kennungen) {
+  const { gewaehlt, wert, setzen } = zugleich(a, z, 'raster', kennungen);
+  const kern = kennungen.length === 1 ? rasterVomKern(a, kennungen[0]) : null;
+  const aus = kern?.ausschluss;
+  return {
+    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Suchraster`,
+    inhalt: [
+      ...rasterFelder(gewaehlt, wert, setzen),
+      kern?.text ? el('p.cad-hinweis-klein', { text: kern.text }) : null,
+      kern?.kreis ? el('p.cad-hinweis-klein', {
+        text: `Der ungünstigste Kreis: Mittelpunkt (${zahlText(kern.kreis.mitte[0], 2)}, `
+          + `${zahlText(kern.kreis.mitte[1], 2)}), r = ${zahlText(kern.kreis.r, 2)} m. ${kreisText(kern.kreis)}`,
+      }) : null,
+      aus ? el('button.knopf.knopf-klein', {
+        type: 'button', text: 'Diesen Kreis ausschliessen',
+        title: 'Legt einen Gleitkreis an, der ausschliesst: der nächste ungünstigste Kreis des Rasters steht da',
+        on: { click: () => kreisAusschliessen(a, aus) },
+      }) : null,
+      ...meldungszeilen(a, kennungen),
+      el('p.cad-hinweis-klein', { text: 'Die Ecken verschiebt man mit V.' }),
+    ].filter(Boolean),
+  };
+}
+
+/** Ein Gleitkreis, der ausschliesst, wie der Kern ihn vorschlägt (`ausschluss`, boeschungsdaten.py). */
+function kreisAusschliessen(a, { mitte, r }) {
+  a.aendern((z) => {
+    const kennung = anlegen(a, z, 'gleitkreise', a.modell.knotenAn(z, mitte));
+    Object.assign(z.gleitkreise.find((k) => k.kennung === kennung), { r, ausschliessen: true });
+  });
 }
 
 /** Gewählte Schichten: ihr Boden, darunter, was der Kern zu ihnen sagt. */

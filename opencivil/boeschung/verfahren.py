@@ -198,45 +198,78 @@ def sicherheit(k: Gleitkoerper, verfahren: Kreisverfahren, f: Teilfaktoren) -> S
     """Wie sicher der Gleitkörper ``k`` ist, nach ``verfahren`` mit der Festigkeit nach ``f``."""
     E = treibend(k)
     werte = [festigkeit(l.schicht.boden, f) for l in k.lamellen]
-    fellenius = [_fellenius(l, c, tan_phi) for l, (c, tan_phi) in zip(k.lamellen, werte)]
-    R = sum(a.R for a in fellenius)
     if E <= NULL:
         # Nichts treibt, F ist unbeschränkt: bei Bishop gilt sein Grenzwert m_α = cos α.
-        anteile = fellenius if verfahren is Kreisverfahren.FELLENIUS else [
-            _bishop(l, c, tan_phi, math.inf) for l, (c, tan_phi) in zip(k.lamellen, werte)]
-        return Sicherheit(verfahren, math.inf, E, sum(a.R for a in anteile), tuple(anteile))
-    F = R / E
+        anteile = _anteile(k, werte, verfahren, math.inf)
+        return Sicherheit(verfahren, math.inf, E, sum(a.R for a in anteile), anteile)
+    F, benutzt, schritte, gefunden = _gesucht(k, werte, verfahren, E)
+    # Die Anteile mit dem F, aus dem Bishop zuletzt eingesetzt hat: ihre Summe ist F · E.
+    anteile = _anteile(k, werte, verfahren, benutzt)
+    return Sicherheit(verfahren, F, E, sum(a.R for a in anteile), anteile, schritte, gefunden)
+
+
+def zahl(k: Gleitkoerper, verfahren: Kreisverfahren, f: Teilfaktoren) -> float:
+    """
+    Nur F des Gleitkörpers ``k``, wie :func:`sicherheit` es findet -- ohne
+    die Anteile der Lamellen: so rechnet die Suche Tausende von Kreisen.
+    """
+    E = treibend(k)
+    if E <= NULL:
+        return math.inf
+    return _gesucht(k, [festigkeit(l.schicht.boden, f) for l in k.lamellen], verfahren, E)[0]
+
+
+def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], verfahren: Kreisverfahren,
+             E: float) -> Tuple[float, float, Tuple[float, ...], bool]:
+    """
+    F, wie das Verfahren es findet: nach Fellenius auf einmal, nach Bishop
+    ab dem F nach Fellenius Schritt um Schritt -- dazu das F, mit dem zuletzt
+    eingesetzt wurde, die Folge der Schritte und ob Bishop fertig wurde.
+    """
+    paare = list(zip(k.lamellen, werte))
+    F = sum(_fellenius(l, c, tan_phi)[0] for l, (c, tan_phi) in paare) / E
     if verfahren is Kreisverfahren.FELLENIUS:
-        return Sicherheit(verfahren, F, E, R, tuple(fellenius))
-    schritte, gefunden = [F], False
+        return F, F, (), True
+    schritte, gefunden, benutzt = [F], False, F
     for _ in range(HOECHSTENS):
-        anteile = [_bishop(l, c, tan_phi, max(F, 1e-3))
-                   for l, (c, tan_phi) in zip(k.lamellen, werte)]
-        R = sum(a.R for a in anteile)
-        neu = R / E
+        benutzt = max(F, 1e-3)
+        neu = sum(_bishop(l, c, tan_phi, benutzt)[0] for l, (c, tan_phi) in paare) / E
         schritte.append(neu)
         gefunden = abs(neu - F) < GENAUIGKEIT
         F = neu
         if gefunden:
             break
-    return Sicherheit(verfahren, F, E, R, tuple(anteile), tuple(schritte), gefunden)
+    return F, benutzt, tuple(schritte), gefunden
 
 
-def _fellenius(l: Lamelle, c: float, tan_phi: float) -> Anteil:
+def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], verfahren: Kreisverfahren,
+             F: float) -> Tuple[Anteil, ...]:
+    """Was jede Lamelle beiträgt, nach Bishop mit ``F`` in m_α."""
+    if verfahren is Kreisverfahren.FELLENIUS:
+        return tuple(Anteil(c, tan_phi, None, R, ohne_reibung=ohne)
+                     for l, (c, tan_phi) in zip(k.lamellen, werte)
+                     for R, ohne in (_fellenius(l, c, tan_phi),))
+    return tuple(Anteil(c, tan_phi, m, R, begrenzt, ohne)
+                 for l, (c, tan_phi) in zip(k.lamellen, werte)
+                 for R, m, begrenzt, ohne in (_bishop(l, c, tan_phi, F),))
+
+
+def _fellenius(l: Lamelle, c: float, tan_phi: float) -> Tuple[float, bool]:
+    """Der Widerstand einer Lamelle nach Fellenius und ob das Porenwasser die Reibung aufhebt."""
     dl = l.b / math.cos(l.alpha)
     normal = (l.G + l.V) * math.cos(l.alpha) - l.u * dl
-    ohne = tan_phi > 0.0 and normal < 0.0
-    return Anteil(c, tan_phi, None, c * dl + max(0.0, normal) * tan_phi, ohne_reibung=ohne)
+    return c * dl + max(0.0, normal) * tan_phi, tan_phi > 0.0 and normal < 0.0
 
 
-def _bishop(l: Lamelle, c: float, tan_phi: float, F: float) -> Anteil:
+def _bishop(l: Lamelle, c: float, tan_phi: float, F: float) -> Tuple[float, float, bool, bool]:
+    """Der Widerstand einer Lamelle nach Bishop, m_α, ob es gehoben ist und ob die Reibung fehlt."""
     m = math.cos(l.alpha) + math.sin(l.alpha) * tan_phi / F
     begrenzt = l.alpha < 0.0 and m < M_ALPHA_MIN
     if begrenzt:
         m = M_ALPHA_MIN
     normal = l.G + l.V - l.u * l.b
-    ohne = tan_phi > 0.0 and normal < 0.0
-    return Anteil(c, tan_phi, m, (c * l.b + max(0.0, normal) * tan_phi) / m, begrenzt, ohne)
+    return ((c * l.b + max(0.0, normal) * tan_phi) / m, m, begrenzt,
+            tan_phi > 0.0 and normal < 0.0)
 
 
 def begrenzte(s: Sicherheit) -> List[int]:

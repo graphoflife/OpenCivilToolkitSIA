@@ -1,5 +1,5 @@
 ---
-erzeugt: ae7e5b2fc8fc
+erzeugt: a70311bfa1bf
 art: modul
 tags: [modul]
 ---
@@ -11,9 +11,10 @@ tags: [modul]
 
 Der [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]]: eine Böschung im Schnitt, gezeichnet aus
 Knoten – ihre Schichten, je die Linie ihrer Oberkante mit den Werten ihres
-Bodens, ihr Grundwasserspiegel und die Gleitkreise von Hand, je ein
-Mittelpunkt mit seinem Radius –, dazu das Verfahren, die Zahlen des
-Nachweises und das Wasser. Als speicherbare Datenklasse wie die Wand aus
+Bodens, ihr Grundwasserspiegel, die Gleitkreise von Hand, je ein
+Mittelpunkt mit seinem Radius, und die Suchraster, je ein Viereck mit der
+Zahl seiner Mittelpunkte und einem Bereich von Radien –, dazu das
+Verfahren, die Zahlen des Nachweises und das Wasser. Als speicherbare Datenklasse wie die Wand aus
 Mauerwerk ([[opencivil.projekt.mauerwerk]]), mit dem Baukasten, der ohne
 Oberfläche zeichnet. Gerechnet wird in [[opencivil.boeschung]].
 
@@ -51,6 +52,20 @@ Grenze von Gl. (20) (Plan vom 2026-11-27). Ein Gleitkreis von Hand hat r =
 10 m, bis man ihn ändert – nach Vorgabe, nicht nachgeschlagen. Das Wasser
 ist eine Flüssigkeit des Projekts wie beim Grundbruch; es zählt nur, wo ein
 Grundwasserspiegel gezeichnet ist.
+
+
+## DIE SUCHE
+
+Ein Suchraster hat 10 × 10 Mittelpunkte und je 11 Radien von 5 bis 15 m,
+1100 Kreise; ein Gleitkörper zählt erst ab 0.5 m Tiefe – nach Vorgabe,
+nicht nachgeschlagen: flachere Rutschungen an der Oberfläche schützt man
+anders, und ohne Kohäsion wäre der ungünstigste Körper sonst beliebig
+flach. Höchstens 30 je Richtung und 30 Radien: die Seite rechnet jeden
+Kreis nach jeder Änderung neu. Ein Gleitkreis von Hand, der
+ausschliesst, wird nicht nachgewiesen; sein Gleitkörper begrenzt die
+Suche: jeder, der ganz oder zur Hälfte in ihm liegt, fällt weg (Plan vom
+2026-11-27; die Hälfte nach Vorgabe, nicht nachgeschlagen – siehe
+opencivil/boeschung/suche.py).
 
 ## Inhalt
 
@@ -104,11 +119,33 @@ Der Grundwasserspiegel: eine Linie von Rand zu Rand.
 class GleitkreisEintrag(Beschreibung)
 ```
 
-Ein Gleitkreis von Hand: sein Mittelpunkt, ein Knoten, und sein Radius.
+Ein Gleitkreis von Hand: sein Mittelpunkt, ein Knoten, und sein Radius
+– nachgewiesen oder, mit `ausschliessen`, eine Grenze der Suche.
 
 - `kennung: str = ''`
 - `knoten: str = ''`
 - `r: float = bereich(10.0, heisst='Radius r', einheit=M, ueber=0.0, zeichen='r')`
+- `ausschliessen: bool = False` – Ob sein Gleitkörper aus der Suche fällt, samt jedem, der zur Hälfte oder mehr in ihm liegt.
+
+### SuchrasterEintrag
+
+```python
+@dataclass
+class SuchrasterEintrag(Beschreibung)
+```
+
+Ein Suchraster: sein Viereck, ein Zug von vier Knoten, die Zahl seiner
+Mittelpunkte je Richtung und der Bereich seiner Radien – siehe Dateikopf.
+
+- `kennung: str = ''`
+- `knoten: List[str] = field(default_factory=list)`
+- `n_x: int = bereich(10, heisst='Mittelpunkte in x', ab=1, bis=HOECHSTENS, zeichen…`
+- `n_y: int = bereich(10, heisst='Mittelpunkte in y', ab=1, bis=HOECHSTENS, zeichen…`
+- `r_min: float = bereich(5.0, heisst='Kleinster Radius r_min', einheit=M, ueber=0.0, b…`
+- `r_max: float = bereich(15.0, heisst='Grösster Radius r_max', einheit=M, ueber=0.0, z…`
+- `n_r: int = bereich(11, heisst='Radien je Mittelpunkt', ab=1, bis=HOECHSTENS, zei…`
+- `t_min: float = bereich(0.5, heisst='Kleinste Tiefe eines Gleitkörpers t_min', einhei…`
+- `suchen: bool = True` – Ob die Suche vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschiebt.
 
 ### BoeschungEintrag
 
@@ -130,6 +167,7 @@ Bauteile rechnen weiter.
 - `schichten: List[BoeschungsschichtEintrag] = field(default_factory=list)`
 - `grundwasser: List[GrundwasserEintrag] = field(default_factory=list)`
 - `gleitkreise: List[GleitkreisEintrag] = field(default_factory=list)`
+- `raster: List[SuchrasterEintrag] = field(default_factory=list)`
 - `verfahren: Kreisverfahren = Kreisverfahren.BISHOP`
 - `gamma_phi: float = bereich(1.2, heisst='Partialfaktor γ_φ', ueber=0.0)`
 - `gamma_c: float = bereich(1.5, heisst='Partialfaktor γ_c', ueber=0.0)`
@@ -173,16 +211,30 @@ Der Grundwasserspiegel durch diese Punkte.
 #### BoeschungEintrag.gleitkreis
 
 ```python
-def gleitkreis(self, mitte: Ort, r: float) -> GleitkreisEintrag
+def gleitkreis(self, mitte: Ort, r: float, ausschliessen: bool=False) -> GleitkreisEintrag
 ```
 
-Ein Gleitkreis um diesen Mittelpunkt mit dem Radius `r` in m.
+Ein Gleitkreis um diesen Mittelpunkt mit dem Radius `r` in m – mit
+`ausschliessen` keiner, der nachgewiesen wird, sondern eine Grenze
+der Suche.
+
+#### BoeschungEintrag.suchraster
+
+```python
+def suchraster(self, ecken: Sequence[Ort], **felder: Any) -> SuchrasterEintrag
+```
+
+Ein Suchraster im Viereck dieser Ecken, der Reihe nach – zwei Orte
+`(x, y)` genügen für ein Rechteck aus zwei gegenüberliegenden
+Ecken. Die Felder als Stichwort: `n_x`, `n_y`, `r_min` und
+`r_max` in m, `n_r`, `t_min` in m, `suchen`.
 
 
 ## Konstanten
 
 - `Ort = Union[str, Sequence[float]]` – Ein Ort im Baukasten: die Kennung eines Knotens oder `(x, y)` in m.
-- `VORSILBEN = {'schichten': 'S', 'grundwasser': 'W', 'gleitkreise': 'G'}` – Womit die Kennungen der Teile einer Böschung beginnen.
+- `VORSILBEN = {'schichten': 'S', 'grundwasser': 'W', 'gleitkreise': 'G', 'raster': …` – Womit die Kennungen der Teile einer Böschung beginnen.
+- `HOECHSTENS = 30` – Wie viele Mittelpunkte je Richtung und Radien ein Suchraster höchstens hat – siehe Dateikopf.
 
 ## Braucht
 

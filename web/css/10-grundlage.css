@@ -127,6 +127,10 @@
      Stäben eines Fachwerkmodells, Zug rot, Druck blau. */
   --feld-plus-tief:  #c92a2a;
   --feld-minus-tief: #1864ab;
+  /* Das Farbfeld eines Suchrasters der Böschung: so kräftig, wo F am
+     kleinsten ist, nach oben weiss. Kein Rot: ein kleines F ist noch kein
+     Fehler, erst eines unter γ_R. */
+  --suchfeld:     #f08c00;
 
   /* Akzent der Zwischenüberschriften. Eigene Variable, weil die Farben oben
      je eine Bedeutung tragen (Beton, Betonstahl, Platte) -- eine davon hier

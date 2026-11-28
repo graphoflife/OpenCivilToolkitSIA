@@ -3,10 +3,12 @@ opencivil/boeschung/herleitung.py -- wie eine Böschung ihre Rechnung aufschreib
 
 VERANTWORTUNG:
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
-Boden (:func:`schichttabelle`), ihr Grundwasser, ihre Gleitkreise von Hand
--- zuletzt die Meldungen: rot, was falsch ist, sonst als Hinweis. Dazu, was
-im Bericht über ihrer Nachweistabelle steht (:func:`angaben`,
-:func:`kreistabelle`). Die Lamellen je Kreis schreibt der Nachweis
+Boden (:func:`schichttabelle`), ihr Grundwasser, ihre Gleitkreise von Hand,
+die ausgeschlossenen und die Suchraster -- zuletzt die Meldungen: rot, was
+falsch ist, sonst als Hinweis; die Hinweise an einem Raster erst bei seinem
+Nachweis. Dazu, was im Bericht über ihrer
+Nachweistabelle steht (:func:`angaben`, :func:`kreistabelle`). Die Lamellen
+je Kreis und die Suche je Raster schreibt der Nachweis
 (:mod:`~opencivil.boeschung.nachweis`).
 
 EINHEITEN:
@@ -19,7 +21,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, List, Optional
 
-from opencivil.boeschung.modell import WERTE, Boeschung, Linie
+from opencivil.boeschung.modell import WERTE, Boeschung, Linie, Suchraster
 from opencivil.core.latex import Mathe, Zelle, als_text, fest
 from opencivil.core.protokoll import GleichungBlock, Protokoll, TabellenBlock
 
@@ -50,13 +52,39 @@ def schreiben(p: Protokoll, befund: "Boeschungsbefund") -> None:
         kopf, zeilen = schichttabelle(b)
         p.tabelle(kopf, zeilen, titel="Schichten")
     p.text(_grundwasser(b.grundwasser))
-    if b.gleitkreise:
-        p.tabelle(["Gleitkreis", Mathe(r"x_M\ [\mathrm{m}]"), Mathe(r"y_M\ [\mathrm{m}]"),
-                   Mathe(r"R\ [\mathrm{m}]")],
-                  [[k.name, Mathe(fest(k.mitte[0], 2)), Mathe(fest(k.mitte[1], 2)),
-                    Mathe(fest(k.r, 2))] for k in b.gleitkreise], titel="Gleitkreise von Hand")
-    for meldung in befund.meldungen + befund.zu_kreisen:
+    for kreise, titel in ((b.gleitkreise, "Gleitkreise von Hand"),
+                          (b.ausschluesse, "Ausgeschlossene Gleitkreise")):
+        if kreise:
+            p.tabelle(["Gleitkreis", Mathe(r"x_M\ [\mathrm{m}]"), Mathe(r"y_M\ [\mathrm{m}]"),
+                       Mathe(r"R\ [\mathrm{m}]")],
+                      [[k.name, Mathe(fest(k.mitte[0], 2)), Mathe(fest(k.mitte[1], 2)),
+                        Mathe(fest(k.r, 2))] for k in kreise], titel=titel)
+    if b.ausschluesse:
+        p.text("Jeder Gleitkörper, der mit der Hälfte seiner Fläche oder mehr in dem eines "
+               "ausgeschlossenen Kreises liegt, fällt aus der Suche.")
+    if b.raster:
+        p.tabelle(["Suchraster", Mathe(r"x\ [\mathrm{m}]"), Mathe(r"y\ [\mathrm{m}]"),
+                   Mathe(r"n_x \times n_y"), Mathe(r"r\ [\mathrm{m}]"), Mathe("n_r"),
+                   Mathe(r"t_{min}\ [\mathrm{m}]"), "Suche"],
+                  [_rasterzeile(r) for r in b.raster], titel="Suchraster")
+    # Die grauen Hinweise an einem Raster stehen bei seinem Nachweis, nicht schon hier.
+    for meldung in befund.meldungen + [m for m in befund.zu_kreisen if m.fehler]:
         (p.warnung if meldung.fehler else p.hinweis)(meldung.text)
+
+
+def _rasterzeile(r: Suchraster) -> List[Zelle]:
+    """Ein Suchraster in der Tabelle: wo es liegt, seine Mittelpunkte und Radien."""
+    xs, ys = [x for x, _ in r.ecken] or [0.0], [y for _, y in r.ecken] or [0.0]
+    return [r.name, _von_bis(min(xs), max(xs)), _von_bis(min(ys), max(ys)),
+            Mathe(rf"{r.n_x} \times {r.n_y}"), _von_bis(r.r_min, r.r_max), Mathe(str(r.n_r)),
+            Mathe(fest(r.t_min, 2)), "ja" if r.suchen else "nein"]
+
+
+def _von_bis(von: float, bis: float) -> Zelle:
+    """«0.00 … 10.00» -- eine Zahl, wo beide gleich sind."""
+    if bis - von < 0.005:
+        return Mathe(fest(von, 2))
+    return Mathe(rf"{fest(von, 2)} \ldots {fest(bis, 2)}")
 
 
 def schichttabelle(b: Boeschung) -> tuple:
@@ -82,10 +110,7 @@ def _hoehen(linie: Linie) -> Zelle:
     if not linie.punkte:
         return "–"
     ys = [y for _, y in linie.punkte]
-    tief, hoch = min(ys), max(ys)
-    if hoch - tief < 0.005:
-        return Mathe(fest(tief, 2))
-    return Mathe(rf"{fest(tief, 2)} \ldots {fest(hoch, 2)}")
+    return _von_bis(min(ys), max(ys))
 
 
 def _grundwasser(spiegel: tuple) -> str:
@@ -114,20 +139,27 @@ def angaben(befund: "Boeschungsbefund") -> GleichungBlock:
 
 def kreistabelle(befund: "Boeschungsbefund") -> Optional[TabellenBlock]:
     """
-    Je Gleitkreis von Hand sein Mittelpunkt, sein Radius und F: nach dem
-    gewählten Verfahren und dem anderen mit Bemessungswerten, mit
-    charakteristischen Werten zur Auskunft -- «–», wo er keinen Gleitkörper
-    schneidet. None, solange die Böschung nicht rechnet.
+    Je Gleitkreis von Hand und je Kreis, den ein Suchraster fand, sein
+    Mittelpunkt, sein Radius und F: nach dem gewählten Verfahren und dem
+    anderen mit Bemessungswerten, mit charakteristischen Werten zur Auskunft
+    -- «–», wo er keinen Gleitkörper schneidet oder im Raster keiner zählt.
+    None, solange die Böschung nicht rechnet.
     """
-    if not befund.kreise:
+    faelle = [(k.kreis.name, k) for k in befund.kreise]
+    faelle += [(f"{r.raster.name}, gesucht", r.kreis) for r in befund.raster]
+    if not faelle:
         return None
     v = befund.verfahren
     zeilen = []
-    for k in befund.kreise:
-        zahlen = (["–"] * 3 if k.koerper is None else
-                  [_f(k.bemessung.F), _f(k.vergleich.F), _f(k.charakteristisch.F)])
-        zeilen.append([k.kreis.name, f"{k.kreis.mitte[0]:.2f}", f"{k.kreis.mitte[1]:.2f}",
-                       f"{k.kreis.r:.2f}", *zahlen])
+    for name, k in faelle:
+        if k is None or k.koerper is None:
+            zeilen.append([name, *(["–"] * 6 if k is None else [
+                f"{k.kreis.mitte[0]:.2f}", f"{k.kreis.mitte[1]:.2f}", f"{k.kreis.r:.2f}",
+                "–", "–", "–"])])
+            continue
+        zeilen.append([name, f"{k.kreis.mitte[0]:.2f}", f"{k.kreis.mitte[1]:.2f}",
+                       f"{k.kreis.r:.2f}", _f(k.bemessung.F), _f(k.vergleich.F),
+                       _f(k.charakteristisch.F)])
     return TabellenBlock(
         kopf=["Gleitkreis", "x_M [m]", "y_M [m]", "R [m]", f"F_d {v.beschriftung}",
               f"F_d {v.anderes.beschriftung}", f"F_k {v.beschriftung}"],

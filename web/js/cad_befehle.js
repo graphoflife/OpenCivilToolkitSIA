@@ -284,6 +284,16 @@ export function polygonBefehl(werkzeug) {
 }
 
 /**
+ * Ein Umriss, der als Rechteck aus zwei Ecken beginnt -- G wechselt zu Ecke
+ * um Ecke: die Wand aus Mauerwerk, das Suchraster der Böschung. Als Fabrik
+ * für das Feld `befehl` eines Werkzeugs (cad_fenster.js).
+ */
+export const rechteckBefehl = (werkzeug) => () => ({
+  ...polygonBefehl(werkzeug), rechteck: true,
+  hinweis: 'Esc oder Rücktaste nimmt den letzten Punkt zurück · G wechselt zwischen Rechteck und Ecke um Ecke',
+});
+
+/**
  * Ein offener Linienzug, Punkt um Punkt -- Enter beendet ihn ab zwei
  * Punkten, ebenso ein Klick auf seinen letzten Punkt. Angelegt wird er wie
  * ein Umriss, nur ohne Schluss (`zugAnlegen` des Adapters): die Böschung

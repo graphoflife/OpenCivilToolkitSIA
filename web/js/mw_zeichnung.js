@@ -35,7 +35,7 @@ import {
   auswahlEigenschaften, cadApp, cadBereichMitListe, laengenzeile, lagefelder, meldungenJe, meldungszeilen,
   teilname, umrissVon, vorgabe, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
-import { polygonBefehl } from './cad_befehle.js';
+import { rechteckBefehl } from './cad_befehle.js';
 import { cadZeile } from './cad_palette.js';
 import { el } from './dom.js';
 import {
@@ -74,12 +74,6 @@ function arten() {
 
 /** Eine Last braucht einen Lastfall -- ohne einen startet ihr Werkzeug nicht und sagt, wo er zu wählen ist. */
 const lastBereit = (a) => Boolean(lastfallFuerNeue(a.mw));
-
-/** Ein Umriss, der als Rechteck aus zwei Ecken beginnt -- G wechselt zu Ecke um Ecke (cad_befehle.js). */
-const rechteckBefehl = (werkzeug) => () => ({
-  ...polygonBefehl(werkzeug), rechteck: true,
-  hinweis: 'Esc oder Rücktaste nimmt den letzten Punkt zurück · G wechselt zwischen Rechteck und Ecke um Ecke',
-});
 
 /** Meter und ein Raster bis 2 m, wie die Decke -- Türen und Fenster liegen meist auf 10 cm. */
 const EINSTELLUNG = {

@@ -7,6 +7,56 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-11-28 · Böschung: Suchraster, Suche und Ausschliessen (Schritt 15c)
+
+Mit dem Werkzeug «Suchraster» zieht man ein Viereck aus zwei Ecken; die
+Leiste gibt die Zahl der Mittelpunkte, die Radien, t_min und ob gesucht
+wird. Jedes Raster ist ein eigener Nachweis des Geländebruchs, mit dem
+Kreis, den es fand, wie einer von Hand. Im Bild ein Farbfeld mit Linien
+gleichen F.
+
+- **Jeder Kreis nur bis F.** Die Suche schneidet jeden Kreis in Lamellen
+  und rechnet nur die Zahl F (`verfahren.zahl`), ohne Anteile und
+  Herleitung; die Lamelle ist dafür ein Tupel statt einer Datenklasse.
+  0.10 ms je Kreis in CPython, 1100 Kreise in 0.1 s. Die Herleitung mit
+  allen Lamellen entsteht danach nur für den gefundenen Kreis.
+- **Die Suche ist ein Simplex nach Nelder und Mead** (`suche.kleinstes`),
+  vom ungünstigsten Kreis des Rasters aus, bis 5 mm oder 400 Kreise, dann
+  vom besten aus noch einmal halb so weit. Zuerst war es eine Suche
+  Richtung um Richtung; sie blieb am Hang des Buchs bei 1.159 stehen. Der
+  ungünstigste Kreis geht dort durch den Fuss, wo F einen Knick hat: wer
+  x, y oder r allein ändert, verlässt ihn. Auch Hooke–Jeeves und 26
+  Richtungen halfen nicht; der Simplex findet 1.147 aus jedem Raster, in
+  etwa 290 Kreisen. Er findet den Grund der Mulde, in der der Kreis des
+  Rasters liegt; andere Mulden zeigt das Farbfeld. `kleinstes` nimmt jede
+  Funktion, damit die Polygone in 15d sie wieder brauchen.
+- **Ausschliessen heisst: zur Hälfte oder mehr.** Wörtlich nach Plan –
+  nur was ganz im ausgeschlossenen liegt – kam nach dem Ausschliessen
+  2 cm daneben derselbe Körper wieder. Mit der Hälfte der Fläche als
+  Schwelle kommt jedes Mal ein anderer (Frage im TODO). Der Knopf in der
+  Leiste nimmt den Kreis, den der Kern vorschlägt (`ausschliessend`): auf
+  den Zentimeter gerundet, so rundet nicht die Seite. Zuerst war er auch
+  so viel grösser, dass der gefundene ganz in ihm lag; am Rand des
+  Schnitts ragte er dann darüber hinaus und schloss nichts aus. Jetzt
+  gilt er, wenn der gefundene zur Hälfte in ihm liegt, und ist dort
+  einen, notfalls zwei Zentimeter kleiner.
+- **Am Rand des Schnitts grau.** Reicht der gefundene Körper bis auf 1 cm
+  an ein Ende der Schichten, kann dahinter ein ungünstigerer liegen: der
+  Schnitt endet dort, nicht der Boden. Das sagt ein grauer Hinweis am
+  Raster und in der Herleitung – auch im Beispiel «Hang» (Frage im TODO).
+- **Ein falsches Raster hält nur sich auf.** Drei Ecken oder ein Viereck
+  über Kreuz sagt rot am Raster, warum; die Kreise von Hand und die
+  anderen Raster rechnen weiter. Ebenso ein Raster, in dem keiner zählt.
+- **Die Farben gelten für alle Raster zugleich**, vom kleinsten F bis zum
+  Doppelten; die Linien gleichen F rechnet der Kern (Marching Squares,
+  `isolinien.py`), die Seite zeichnet nur.
+- **Geprüft** am Hang des Buchs: das Raster findet F = 1.186, die Suche
+  1.147, auch aus einem anderen Raster; der Kreis des Buchs hat 1.438
+  (Bishop, Bemessungswerte). Dazu der Rand, t_min, die Suche auf einer
+  Mulde und in einem schiefen Tal, das Ausschliessen, der Rand des
+  Schnitts und die Linien gleichen F an einem Kegel. Auf der Seite, in
+  Pyodide: 1100 Kreise samt Suche in 0.3–0.4 s, 5000 in gut 1 s.
+
 ## 2026-11-28 · Böschung: ein Gleitkreis nach Bishop und Fellenius (Schritt 15b)
 
 Mit dem Werkzeug «Gleitkreis» setzt ein Klick den Mittelpunkt, die Leiste

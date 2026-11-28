@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a347191bf77
+erzeugt: 7f7a3515458b
 art: modul
 tags: [modul]
 ---
@@ -32,9 +32,11 @@ kommen in den nächsten Schritten.
 ## Module
 
 - [[opencivil.boeschung.herleitung]] – wie eine Böschung ihre Rechnung aufschreibt.
+- [[opencivil.boeschung.isolinien]] – Linien gleichen Werts über einem Raster.
 - [[opencivil.boeschung.lamellen]] – ein Gleitkörper, in Lamellen geteilt.
 - [[opencivil.boeschung.modell]] – eine Böschung im Schnitt: ihre Schichten und ihr Grundwasser.
-- [[opencivil.boeschung.nachweis]] – der Nachweis des Geländebruchs, je Gleitkreis.
+- [[opencivil.boeschung.nachweis]] – der Nachweis des Geländebruchs, je Gleitkreis und Suchraster.
 - [[opencivil.boeschung.pruefen]] – was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.
+- [[opencivil.boeschung.suche]] – der ungünstigste Gleitkreis eines Suchrasters.
 - [[opencivil.boeschung.verfahren]] – wie sicher ein Gleitkörper ist: nach Fellenius und nach Bishop.
 - [[opencivil.boeschung.werk]] – eine Böschung im Rechenwerk.

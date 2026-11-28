@@ -1,5 +1,5 @@
 ---
-erzeugt: 0cbc4a06c85a
+erzeugt: b206bef9619f
 art: modul
 tags: [modul]
 ---
@@ -10,10 +10,12 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
-Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Grundwasser, ihre Gleitkreise von Hand
-– zuletzt die Meldungen: rot, was falsch ist, sonst als Hinweis. Dazu, was
-im Bericht über ihrer Nachweistabelle steht ([[opencivil.boeschung.herleitung#angaben|angaben]],
-[[opencivil.boeschung.herleitung#kreistabelle|kreistabelle]]). Die Lamellen je Kreis schreibt der Nachweis
+Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Grundwasser, ihre Gleitkreise von Hand,
+die ausgeschlossenen und die Suchraster – zuletzt die Meldungen: rot, was
+falsch ist, sonst als Hinweis; die Hinweise an einem Raster erst bei seinem
+Nachweis. Dazu, was im Bericht über ihrer
+Nachweistabelle steht ([[opencivil.boeschung.herleitung#angaben|angaben]], [[opencivil.boeschung.herleitung#kreistabelle|kreistabelle]]). Die Lamellen
+je Kreis und die Suche je Raster schreibt der Nachweis
 ([[opencivil.boeschung.nachweis|nachweis]]).
 
 
@@ -31,6 +33,22 @@ def schreiben(p: Protokoll, befund: 'Boeschungsbefund') -> None
 ```
 
 Die ganze Herleitung – nichts davon geht in den Befund ein, also still gar keine.
+
+### _rasterzeile
+
+```python
+def _rasterzeile(r: Suchraster) -> List[Zelle]
+```
+
+Ein Suchraster in der Tabelle: wo es liegt, seine Mittelpunkte und Radien.
+
+### _von_bis
+
+```python
+def _von_bis(von: float, bis: float) -> Zelle
+```
+
+«0.00 … 10.00» – eine Zahl, wo beide gleich sind.
 
 ### schichttabelle
 
@@ -72,10 +90,11 @@ Was im Bericht über der Tabelle steht: das Verfahren und die Faktoren des Nachw
 def kreistabelle(befund: 'Boeschungsbefund') -> Optional[TabellenBlock]
 ```
 
-Je Gleitkreis von Hand sein Mittelpunkt, sein Radius und F: nach dem
-gewählten Verfahren und dem anderen mit Bemessungswerten, mit
-charakteristischen Werten zur Auskunft – «–», wo er keinen Gleitkörper
-schneidet. None, solange die Böschung nicht rechnet.
+Je Gleitkreis von Hand und je Kreis, den ein Suchraster fand, sein
+Mittelpunkt, sein Radius und F: nach dem gewählten Verfahren und dem
+anderen mit Bemessungswerten, mit charakteristischen Werten zur Auskunft
+– «–», wo er keinen Gleitkörper schneidet oder im Raster keiner zählt.
+None, solange die Böschung nicht rechnet.
 
 ### _f
 

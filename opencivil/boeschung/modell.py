@@ -5,7 +5,9 @@ VERANTWORTUNG:
 Die Böschung, wie sie gezeichnet ist (:class:`Boeschung`): ihre Schichten,
 je mit der Linie ihrer Oberkante und ihrem Boden (:class:`Schicht`,
 :class:`Boden`), ihr Grundwasserspiegel, auch eine Linie (:class:`Linie`),
-und die Gleitkreise von Hand (:class:`Gleitkreis`). Daraus, was jede
+die Gleitkreise von Hand (:class:`Gleitkreis`), die Raster, in denen die
+Suche beginnt (:class:`Suchraster`), und die Kreise, deren Gleitkörper sie
+ausschliesst. Daraus, was jede
 Rechnung an ihr braucht: das Gelände, auch als Linienzug, die Säule der
 Schichten über einem Punkt, die Schicht an einem Punkt, die Stellen, an
 denen eine Linie knickt oder zwei sich kreuzen -- und die Flächen, mit
@@ -32,6 +34,7 @@ Geotechnik; mit ihnen rechnet auch die Suche, ohne Umweg über Grössen.
 
 from __future__ import annotations
 
+import math
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 from functools import cached_property
@@ -147,6 +150,72 @@ class Gleitkreis:
 
 
 @dataclass(frozen=True)
+class Suchraster:
+    """
+    Ein Raster von Mittelpunkten mit einem Bereich von Radien: wo die Suche
+    nach dem ungünstigsten Gleitkreis beginnt (:mod:`~opencivil.boeschung.suche`).
+    Gezeichnet als Viereck, meist ein Rechteck; die Mittelpunkte teilen es
+    gleichmässig, die Ecken mitgezählt -- ist nur einer verlangt, liegt er in
+    der Mitte, ebenso ein einziger Radius.
+    """
+
+    name: str
+    ecken: Tuple[Punkt, ...]
+    """Die Ecken des Vierecks, der Reihe nach -- vier, sonst meldet die Prüfung."""
+
+    n_x: int
+    """Wie viele Mittelpunkte längs der Seiten, die waagrechter liegen."""
+
+    n_y: int
+    """Wie viele längs der anderen beiden."""
+
+    r_min: float
+    r_max: float
+    """Der Bereich der Radien, in m."""
+
+    n_r: int
+    """Wie viele Radien je Mittelpunkt, r_min und r_max mitgezählt."""
+
+    t_min: float = 0.0
+    """Wie tief ein Gleitkörper mindestens reicht, damit er in der Suche zählt, in m."""
+
+    suchen: bool = True
+    """Ob die Suche vom ungünstigsten Kreis des Rasters aus weitergeht."""
+
+    def mittelpunkte(self) -> List[List[Punkt]]:
+        """
+        Die Mittelpunkte, Reihe um Reihe: ``[j][i]``, i längs der Seiten, die
+        waagrechter liegen -- bilinear zwischen den Ecken, so dass auch ein
+        schiefes Viereck sein Raster hat.
+        """
+        a, b, c, d = self.ecken
+        if _steiler((b[0] - a[0], b[1] - a[1]), (d[0] - a[0], d[1] - a[1])):
+            b, d = d, b
+        n_i, n_j = self.n_x, self.n_y
+        return [[_bilinear(a, b, c, d, s, t) for s in _teilung(n_i)] for t in _teilung(n_j)]
+
+    def radien(self) -> List[float]:
+        """Die Radien je Mittelpunkt, aufsteigend, in m."""
+        return [self.r_min + (self.r_max - self.r_min) * s for s in _teilung(self.n_r)]
+
+
+def _teilung(n: int) -> List[float]:
+    """n Stellen von 0 bis 1, beide Enden mitgezählt -- eine allein in der Mitte."""
+    return [i / (n - 1) for i in range(n)] if n > 1 else [0.5]
+
+
+def _steiler(u: Punkt, v: Punkt) -> bool:
+    """Ob die Richtung u steiler liegt als v."""
+    return abs(u[0]) * math.hypot(*v) < abs(v[0]) * math.hypot(*u)
+
+
+def _bilinear(a: Punkt, b: Punkt, c: Punkt, d: Punkt, s: float, t: float) -> Punkt:
+    """Der Punkt bei (s, t) im Viereck a, b, c, d: s von a nach b, t von a nach d."""
+    return tuple((1 - s) * (1 - t) * pa + s * (1 - t) * pb + s * t * pc + (1 - s) * t * pd
+                 for pa, pb, pc, pd in zip(a, b, c, d))
+
+
+@dataclass(frozen=True)
 class Flaeche:
     """Ein Stück einer Schicht im Bild: ein Viereck in einem Streifen des Schnitts."""
 
@@ -163,6 +232,14 @@ class Boeschung:
     """Der Grundwasserspiegel -- einer, oder keiner; mehr meldet die Prüfung."""
 
     gleitkreise: Tuple[Gleitkreis, ...] = ()
+    """Die Gleitkreise von Hand, die nachgewiesen werden."""
+
+    raster: Tuple[Suchraster, ...] = ()
+    ausschluesse: Tuple[Gleitkreis, ...] = ()
+    """
+    Die Kreise, deren Gleitkörper die Suche ausschliesst: jeder Gleitkörper,
+    der zur Hälfte oder mehr in einem von ihnen liegt, fällt weg.
+    """
 
     @property
     def breite(self) -> Optional[Tuple[float, float]]:

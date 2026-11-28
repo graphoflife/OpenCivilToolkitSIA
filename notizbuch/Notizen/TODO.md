@@ -767,6 +767,56 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       steht auch dessen Formel in der Formelsammlung, und die Zahl des
       Buchs lässt sich am Bericht nachprüfen (F = 1.64 mit
       charakteristischen Werten, im Buch 1.66 aus gerundeten Summen).
+- [ ] **Böschung: was ein ausgeschlossener Kreis ausschliesst.** Der Plan
+      sagte: alle Gleitkörper, die ganz in ihm liegen. So gebaut, kam nach
+      dem Ausschliessen gleich daneben fast derselbe Kreis wieder, 2 cm
+      verschoben und ein paar Zentimeter länger, mit fast demselben F –
+      viermal hintereinander (Hang des Buchs, Raster 10 × 10). Vorläufig:
+      es fällt weg, wer mit der Hälfte seiner Fläche oder mehr im
+      ausgeschlossenen liegt; was ganz in ihm liegt, also auch. Dann kommt
+      jedes Mal ein anderer: F = 1.15, 1.27, 1.54, 2.06, danach zählt keiner
+      mehr. Der nächste liegt meist knapp unter der Hälfte im
+      ausgeschlossenen: die Suche drängt an die Schwelle. Nach Vorgabe,
+      nicht nachgeschlagen (`ANTEIL` in `boeschung/suche.py`). Vorschlag: so
+      lassen. Sonst eine andere Schwelle oder ein Feld dafür.
+- [ ] **Böschung: die Suche darf das Raster verlassen.** Vom ungünstigsten
+      Kreis des Rasters aus sucht ein Simplex nach Nelder und Mead weiter:
+      Mittelpunkt und Radius ändern sich gemeinsam, bis die Kreise weniger
+      als 5 mm auseinander liegen oder 400 gerechnet sind – nach Vorgabe,
+      nicht nachgeschlagen. Eine Suche Richtung um Richtung blieb am Hang
+      des Buchs bei F = 1.159 stehen: der ungünstigste Kreis geht durch den
+      Fuss, und dort hat F einen Knick. Der Simplex findet 1.147, aus
+      jedem Raster. Er bleibt nicht im Viereck: ein Raster links neben dem
+      Hang hatte am Rand F = 1.34, die Suche fand ausserhalb 1.15. Lag der
+      Kreis des Rasters am Rand, sagt es ein grauer Hinweis. Vorschlag: so
+      lassen; das Raster zeigt, wo man sucht, die Suche findet die Mulde.
+      Sonst im Viereck halten.
+- [ ] **Böschung: die Vorgaben eines Suchrasters.** 10 × 10 Mittelpunkte,
+      je 11 Radien von 5 bis 15 m, also 1100 Kreise; ein Gleitkörper zählt
+      erst ab 0.5 m Tiefe (t_min), gemessen in der Mitte seiner tiefsten
+      Lamelle; höchstens 30 je Feld. Alles nach Vorgabe, nicht
+      nachgeschlagen. Ohne t_min wäre der ungünstigste Körper in Sand ohne
+      Kohäsion beliebig flach. Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Böschung: die Farben des Suchrasters.** Je Mittelpunkt das kleinste
+      F seiner Radien, orange beim kleinsten F aller Raster, weiss ab dem
+      Doppelten davon – kein Rot, denn ein kleines F ist noch kein Fehler.
+      Dazu Linien gleichen F auf runden Stufen. Vorschlag: so lassen.
+      Vorläufig: so.
+- [ ] **Zur Kenntnis – Böschung:** Der Knopf «Diesen Kreis ausschliessen»
+      legt einen Gleitkreis mit Mittelpunkt und Radius auf den Zentimeter
+      gerundet an. Reicht der gefundene Körper bis an den Rand des
+      Schnitts, ragte der gerundete vielleicht darüber hinaus: dann ist er
+      einen, notfalls zwei Zentimeter kleiner. Ein Raster ist ein
+      beliebiges Viereck: wer eine Ecke verschiebt, bekommt ein schiefes
+      Raster, die Mittelpunkte dazwischen gleichmässig verteilt.
+- [ ] **Böschung: das Beispiel «Hang» reicht an den Rand.** Der Körper,
+      den sein Suchraster findet (F = 1.49), beginnt genau am linken Ende
+      des Schnitts bei x = 0; ein grauer Hinweis sagt, dass dahinter ein
+      ungünstigerer liegen kann. Verbreitert auf −10 bis 40 m, mit Radien
+      bis 22 m, fände es 1.489 ohne Hinweis – auf dem undrainierten Ton
+      wird der Körper gross. Vorläufig: so gelassen. Vorschlag: so lassen;
+      das Prüfprojekt zeigt so auch diesen Hinweis, das Beispiel 17.12
+      rechnet ohne.
 
 ## Wünsche vom 2026-11-20
 

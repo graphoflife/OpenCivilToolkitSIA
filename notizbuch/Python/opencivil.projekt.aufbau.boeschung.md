@@ -1,5 +1,5 @@
 ---
-erzeugt: 838402e92010
+erzeugt: b4ac49aee729
 art: modul
 tags: [modul]
 ---
@@ -11,7 +11,8 @@ tags: [modul]
 
 Aus einem [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]] die
 Böschung des Modells ([[opencivil.projekt.aufbau.boeschung#boeschung_von|boeschung_von]]), das Bauteil im Rechenwerk und
-sein Nachweis des Geländebruchs, je Gleitkreis von Hand ([[opencivil.projekt.aufbau.boeschung#bauen|bauen]]).
+sein Nachweis des Geländebruchs, je Gleitkreis von Hand und je Suchraster
+([[opencivil.projekt.aufbau.boeschung#bauen|bauen]]).
 Was ihrer Zeichnung fehlt – ein Knoten, auf den eine Linie zeigt, eine
 Kennung, die zwei Teile tragen –, steht in ihren Meldungen, und der Rest
 des Projekts rechnet.
@@ -35,13 +36,14 @@ def bauen(art: 'Bauteilart', eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
 ```
 
 Eine Böschung, angemeldet im Rechenwerk, und ihr Geländebruch je
-Gleitkreis – ohne Kreis kein Nachweis, und die Zusammenfassung sagt es.
-Das Wasser nur mit Grundwasserspiegel.
+Gleitkreis von Hand und je Suchraster – ohne beides kein Nachweis, und
+die Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel.
 
 
 ## Konstanten
 
-- `OHNE_KREIS = 'noch kein Gleitkreis – einen mit dem Werkzeug «Gleitkreis» zeichnen'` – Warum die Böschung noch keinen Nachweis führt, solange kein Gleitkreis gezeichnet ist.
+- `OHNE_KREIS = 'noch kein Gleitkreis und kein Suchraster – einen Kreis mit dem Werkz…` – Warum die Böschung noch keinen Nachweis führt, solange weder Gleitkreis noch Suchraster gezeichnet ist.
+- `NUR_AUSSCHLUESSE = 'jeder Gleitkreis schliesst aus, und es gibt kein Suchraster – einen …` – Ebenso, wenn jeder Gleitkreis ausschliesst.
 
 ## Braucht
 
