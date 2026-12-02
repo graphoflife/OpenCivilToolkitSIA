@@ -248,8 +248,12 @@ a.knopf { display: inline-block; text-decoration: none; }
 }
 .baum-eintrag:hover     { background: var(--flaeche-2); }
 .baum-eintrag.ist-aktiv { background: var(--blau-hell); border-color: var(--blau); }
-.baum-eintrag .name     { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.baum-eintrag .art      { font-size: 11px; color: var(--schrift-zart); }
+/* Der Name und die Kurzangabe teilen sich, was fehlt, nach ihrer Länge: so
+   bleibt vom Namen immer etwas stehen, auch neben einer langen Angabe. */
+.baum-eintrag .name {
+  flex: 1 1 auto; min-width: 3em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.baum-eintrag .art      { min-width: 0; font-size: 11px; color: var(--schrift-zart); }
 .baum-eintrag.ist-sandbox {
   background: linear-gradient(100deg, var(--sandbox-hell), var(--flaeche) 85%);
   border-color: var(--sandbox-rand);

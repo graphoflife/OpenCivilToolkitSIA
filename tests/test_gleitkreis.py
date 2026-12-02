@@ -15,11 +15,11 @@ from unittest import mock
 from opencivil.bericht.markdown import als_markdown
 from opencivil.boeschung import lamellen
 from opencivil.boeschung.lamellen import (
-    KEIN_SCHNITT, MEHRFACH, OFFEN, RAND, Gleitkoerper, Lamelle, bogen, gleitkoerper,
+    KEIN_SCHNITT, MEHRFACH, OFFEN, RAND, Gleitkoerper, Lamelle, gleitkoerper,
 )
 from opencivil.boeschung.modell import Boden, Boeschung, Gleitkreis, Linie, Schicht
 from opencivil.boeschung.verfahren import (
-    CHARAKTERISTISCH, GENAUIGKEIT, M_ALPHA_MIN, Kreisverfahren, Teilfaktoren, begrenzte, ohne_reibung,
+    CHARAKTERISTISCH, GENAUIGKEIT, TEILER_MIN, Lamellenverfahren, Teilfaktoren, begrenzte, ohne_reibung,
     sicherheit, treibend,
 )
 from opencivil.geotechnik.verhalten import Verhalten
@@ -29,7 +29,7 @@ from opencivil.projekt.beispiele_boeschung import boeschungen
 from opencivil.web import api, dienst
 from opencivil.web.boeschungsdaten import BOGENSTUECKE
 
-BISHOP, FELLENIUS = Kreisverfahren.BISHOP, Kreisverfahren.FELLENIUS
+BISHOP, FELLENIUS = Lamellenverfahren.BISHOP, Lamellenverfahren.FELLENIUS
 
 #: Die Partialfaktoren des Typs 3 nach SIA 267, Tabelle 1: tan φ' durch 1.2, c' und s_u durch 1.5.
 BEMESSUNG = Teilfaktoren(1.2, 1.5, 1.5)
@@ -110,17 +110,20 @@ class TestGleitkoerper(unittest.TestCase):
         self.assertTrue(all(l.b <= breite / 20 + 1e-9 for l in k.lamellen))
         self.assertTrue(any(abs(l.x - l.b / 2 - 8.0) < 1e-9 for l in k.lamellen))
         for l in k.lamellen:
-            self.assertAlmostEqual(l.h, BUCH.gelaende(l.x) - bogen(KREIS, l.x), places=9)
+            self.assertAlmostEqual(l.h, BUCH.gelaende(l.x) - KREIS.hoehe(l.x), places=9)
             self.assertAlmostEqual(l.G, 19.0 * l.h * l.b, places=9)
             self.assertEqual((l.V, l.u), (0.0, 0.0))
 
     def test_gespiegelt_dasselbe(self):
-        """Derselbe Hang nach links fallend: dieselbe Sicherheit, der Körper rutscht nach rechts."""
+        """
+        Derselbe Hang nach links fallend: dieselbe Sicherheit, der Körper
+        rutscht nach rechts -- auch nach Janbu, das jeden Gleitkörper rechnet.
+        """
         b = Boeschung((Schicht(Linie("S1", tuple((-x, y) for x, y in reversed(GELAENDE))), BODEN),))
         k = koerper(b, Gleitkreis("G1", (-4, 7), 8.07))
         self.assertEqual(k.richtung, 1)
-        self.assertAlmostEqual(treibend(k), treibend(koerper(BUCH, KREIS)), places=9)
-        for verfahren in Kreisverfahren:
+        for verfahren in Lamellenverfahren:
+            self.assertAlmostEqual(treibend(k, verfahren), treibend(koerper(BUCH, KREIS), verfahren), places=9)
             self.assertAlmostEqual(F(k, verfahren), F(koerper(BUCH, KREIS), verfahren), places=9)
 
     def test_kreise_ohne_gleitkoerper(self):
@@ -180,7 +183,7 @@ class TestVerfahren(unittest.TestCase):
         (xa, _), (xb, _), (xm, _) = k.ein, k.aus, kreis.mitte
         n = 4000
         dx = (xb - xa) / n
-        moment = sum(20.0 * (b.gelaende(x) - bogen(kreis, x)) * (x - xm) * dx
+        moment = sum(20.0 * (b.gelaende(x) - kreis.hoehe(x)) * (x - xm) * dx
                      for x in (xa + (i + 0.5) * dx for i in range(n)))
         winkel = abs(math.acos((xb - xm) / 15) - math.acos((xa - xm) / 15))
         self.assertAlmostEqual(F(k, BISHOP) / (50.0 * 15 ** 2 * winkel / abs(moment)), 1.0, delta=0.01)
@@ -220,9 +223,9 @@ class TestVerfahren(unittest.TestCase):
         k = Gleitkoerper(Gleitkreis("G", (0, 5), 5), (treibt, steil), -1, (0, 0), (3, 0))
         s = sicherheit(k, BISHOP, CHARAKTERISTISCH)
         self.assertEqual(begrenzte(s), [2])
-        self.assertEqual(s.anteile[1].m_alpha, M_ALPHA_MIN)
+        self.assertEqual(s.anteile[1].teiler, TEILER_MIN)
         self.assertLess(math.cos(steil.alpha) + math.sin(steil.alpha) * math.tan(math.radians(35)) / s.F,
-                        M_ALPHA_MIN)
+                        TEILER_MIN)
 
 
 class TestNachweis(unittest.TestCase):
@@ -240,7 +243,7 @@ class TestNachweis(unittest.TestCase):
         self.assertIn("Bishop beginnt mit F = 1.4466 nach Fellenius", md)
         self.assertIn("Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 2.25 (Bishop); "
                       "mit Bemessungswerten nach Fellenius F = 1.45.", md)
-        self.assertIn("| G1 | 16.00 | 15.00 | 12.50 | 1.69 | 1.45 | 2.25 |", md)
+        self.assertIn("| G1 | 16.00 | 15.00 | 12.50 | Bishop | 1.69 | 1.45 | 2.25 |", md)
 
     def test_das_beispiel_des_buchs(self):
         """Nach Fellenius: zur Auskunft F = 1.64 mit charakteristischen Werten -- im Buch 1.66."""
@@ -328,12 +331,12 @@ class TestDieZeichnung(unittest.TestCase):
     def test_der_kreis_des_beispiels(self):
         p = projekt()
         boeschungen(p)
-        [k] = zeichnung(p, p.boeschungen[0])["kreise"]
-        self.assertEqual(k["name"], "G1")
-        self.assertEqual(len(k["bogen"]), BOGENSTUECKE + 1)
-        self.assertTrue(all(abs(math.hypot(x - 16, y - 15) - 12.5) < 1e-9 for x, y in k["bogen"]))
-        self.assertAlmostEqual(k["bogen"][0][0], 4.54, delta=0.01)
-        self.assertAlmostEqual(k["bogen"][-1][0], 23.50, delta=0.01)
+        k = zeichnung(p, p.boeschungen[0])["koerper"][0]
+        self.assertEqual((k["name"], k["mitte"], k["r"]), ("G1", [16, 15], 12.5))
+        self.assertEqual(len(k["linie"]), BOGENSTUECKE + 1)
+        self.assertTrue(all(abs(math.hypot(x - 16, y - 15) - 12.5) < 1e-9 for x, y in k["linie"]))
+        self.assertAlmostEqual(k["linie"][0][0], 4.54, delta=0.01)
+        self.assertAlmostEqual(k["linie"][-1][0], 23.50, delta=0.01)
         self.assertEqual(len(k["lamellen"]), 22)
         self.assertTrue(all(unten < oben for _, unten, oben in k["lamellen"]))
         self.assertAlmostEqual(k["F"], 1.687, delta=0.001)
@@ -344,7 +347,7 @@ class TestDieZeichnung(unittest.TestCase):
         b = buch(p)
         b.gleitkreis((4, 20), r=3)
         u = zeichnung(p, b)
-        self.assertEqual([k["name"] for k in u["kreise"]], ["G1"])
+        self.assertEqual([k["name"] for k in u["koerper"]], ["G1"])
         self.assertEqual([(m["elemente"], m["fehler"]) for m in u["meldungen"]], [(["G2"], True)])
 
     def test_ohne_einwirkung_kein_f(self):
@@ -352,7 +355,7 @@ class TestDieZeichnung(unittest.TestCase):
         b = p.boeschung("Eben")
         b.schicht([(-10, 0), (10, 0)])
         b.gleitkreis((0, 3), r=5)
-        [k] = zeichnung(p, b)["kreise"]
+        [k] = zeichnung(p, b)["koerper"]
         self.assertEqual((k["F"], k["grad"], k["erfuellt"]), (None, None, True))
 
     def test_der_katalog(self):

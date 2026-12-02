@@ -1,5 +1,5 @@
 ---
-erzeugt: b206bef9619f
+erzeugt: 7c7d4bae71a4
 art: modul
 tags: [modul]
 ---
@@ -10,12 +10,12 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
-Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Grundwasser, ihre Gleitkreise von Hand,
-die ausgeschlossenen und die Suchraster – zuletzt die Meldungen: rot, was
-falsch ist, sonst als Hinweis; die Hinweise an einem Raster erst bei seinem
-Nachweis. Dazu, was im Bericht über ihrer
-Nachweistabelle steht ([[opencivil.boeschung.herleitung#angaben|angaben]], [[opencivil.boeschung.herleitung#kreistabelle|kreistabelle]]). Die Lamellen
-je Kreis und die Suche je Raster schreibt der Nachweis
+Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Grundwasser, ihre Gleitkreise und
+Gleitpolygone von Hand, die ausgeschlossenen Kreise und die Suchraster –
+zuletzt die Meldungen: rot, was falsch ist, sonst als Hinweis; die Hinweise
+an einem Raster erst bei seinem Nachweis. Dazu, was im Bericht über ihrer
+Nachweistabelle steht ([[opencivil.boeschung.herleitung#angaben|angaben]], [[opencivil.boeschung.herleitung#gleittabelle|gleittabelle]]). Die Lamellen
+je Gleitkörper und die Suchen je Raster schreibt der Nachweis
 ([[opencivil.boeschung.nachweis|nachweis]]).
 
 
@@ -41,6 +41,22 @@ def _rasterzeile(r: Suchraster) -> List[Zelle]
 ```
 
 Ein Suchraster in der Tabelle: wo es liegt, seine Mittelpunkte und Radien.
+
+### punkte
+
+```python
+def punkte(punkte: tuple) -> str
+```
+
+Die Punkte eines Polygonzugs: «(0.00; 4.00), (3.00; 1.20) und (9.00; 6.00)», in m – «keine» ohne.
+
+### ort
+
+```python
+def ort(x: float) -> str
+```
+
+Eine Koordinate in m im Text, mit echtem Minus: «−0.02».
 
 ### _von_bis
 
@@ -82,19 +98,35 @@ Ob und wo das Grundwasser steht, als Satz.
 def angaben(befund: 'Boeschungsbefund') -> GleichungBlock
 ```
 
-Was im Bericht über der Tabelle steht: das Verfahren und die Faktoren des Nachweises.
+Was im Bericht über der Tabelle steht: die Verfahren und die Faktoren des Nachweises.
 
-### kreistabelle
+### gleittabelle
 
 ```python
-def kreistabelle(befund: 'Boeschungsbefund') -> Optional[TabellenBlock]
+def gleittabelle(befund: 'Boeschungsbefund') -> Optional[TabellenBlock]
 ```
 
-Je Gleitkreis von Hand und je Kreis, den ein Suchraster fand, sein
-Mittelpunkt, sein Radius und F: nach dem gewählten Verfahren und dem
-anderen mit Bemessungswerten, mit charakteristischen Werten zur Auskunft
-– «–», wo er keinen Gleitkörper schneidet oder im Raster keiner zählt.
-None, solange die Böschung nicht rechnet.
+Je Gleitkreis und Gleitpolygon von Hand, je Kreis, den ein Suchraster
+fand, und je Gleitpolygon seiner Polygonsuche: wo der Kreis liegt, das
+Verfahren und F – mit Bemessungswerten, beim Kreis auch nach dem
+anderen Verfahren, mit charakteristischen Werten zur Auskunft. «–», wo
+einer keinen Gleitkörper hat. None, solange die Böschung nicht rechnet.
+
+### _kreisort
+
+```python
+def _kreisort(k: Optional['Gleitergebnis']) -> List[str]
+```
+
+Mittelpunkt und Radius eines Kreises – «–» beim Polygon und wo nichts gefunden ist.
+
+### _sicherheiten
+
+```python
+def _sicherheiten(k: Optional['Gleitergebnis']) -> List[str]
+```
+
+Verfahren und die drei F eines Gleitkörpers – «–», wo es sie nicht gibt.
 
 ### _f
 
@@ -113,6 +145,7 @@ F auf zwei Stellen – ∞, wo nichts treibt.
 ## Braucht
 
 - [[opencivil.boeschung.modell]]
+- [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
@@ -120,4 +153,5 @@ F auf zwei Stellen – ∞, wo nichts treibt.
 ## Gebraucht von
 
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.werk]]

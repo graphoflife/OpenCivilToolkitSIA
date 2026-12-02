@@ -20,14 +20,14 @@ from opencivil.boeschung.pruefen import raster_fehler
 from opencivil.boeschung.suche import (
     ANTEIL, FEIN, RAND_GROSS, RAND_MITTE, am_schnittrand, anteil_in, ausschliessend, kleinstes, raster_rechnen,
 )
-from opencivil.boeschung.verfahren import Kreisverfahren, Teilfaktoren, sicherheit
+from opencivil.boeschung.verfahren import Lamellenverfahren, Teilfaktoren, sicherheit
 from opencivil.projekt import Projekt
 from opencivil.projekt.aufbau.boeschung import NUR_AUSSCHLUESSE
 from opencivil.projekt.lesen import ProjektFehler
 from opencivil.web import api, dienst
 from opencivil.web.boeschungsdaten import SKALA
 
-BISHOP = Kreisverfahren.BISHOP
+BISHOP = Lamellenverfahren.BISHOP
 
 #: Die Partialfaktoren des Typs 3 nach SIA 267, Tabelle 1.
 BEMESSUNG = Teilfaktoren(1.2, 1.5, 1.5)
@@ -56,11 +56,14 @@ def koerper(kreis):
 
 
 def buch(p, **felder):
-    """Der Hang des Buchs im Projekt ``p``, mit dem Kreis des Beispiels und einem Suchraster."""
+    """
+    Der Hang des Buchs im Projekt ``p``, mit dem Kreis des Beispiels und
+    einem Suchraster -- ohne Polygonsuche, die tests/test_gleitpolygon.py prüft.
+    """
     b = p.boeschung("Buch 17.12", **felder)
     b.schicht(GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
     b.gleitkreis((4, 7), r=8.07)
-    b.suchraster([(0, 6), (10, 14)])
+    b.suchraster([(0, 6), (10, 14)], polygon=False)
     return b
 
 
@@ -305,14 +308,14 @@ class TestImProjekt(unittest.TestCase):
         a, loesung = loesen(p, b)
         md = als_markdown(loesung, aufbau=a)
         self.assertIn("| R1 | $0.00 \\ldots 10.00$ | $6.00 \\ldots 14.00$ | $10 \\times 10$ | "
-                      "$5.00 \\ldots 15.00$ | $11$ | $0.50$ | ja |", md)
+                      "$5.00 \\ldots 15.00$ | $11$ | $0.50$ | ja | nein |", md)
         self.assertIn("Suchraster R1: 10 × 10 Mittelpunkte, je 11 Radien von 5.00 bis 15.00 m: 1100 Kreise. "
                       "Es zählen 583; 489 schneiden keinen Gleitkörper, 28 reichen weniger tief", md)
         self.assertIn("Im Raster am ungünstigsten: Mittelpunkt bei x = 2.22 m, y = 7.78 m, Radius R = 8.00 m, "
                       "F = 1.19.", md)
         self.assertIn("Sie rechnete 288 Kreise und fand F = 1.15.", md)
         self.assertIn("**Lamellen von R1, Bishop**", md)
-        self.assertIn("| R1, gesucht | 1.03 | 9.43 | 9.48 | 1.15 |", md)
+        self.assertIn("| R1, gesucht | 1.03 | 9.43 | 9.48 | Bishop | 1.15 | 1.09 | 1.52 |", md)
 
     def test_ein_falsches_raster_haelt_nur_sich_an(self):
         """Drei Ecken: rot am Raster, der Kreis von Hand rechnet weiter."""
@@ -423,14 +426,14 @@ class TestDieZeichnung(unittest.TestCase):
         [aus] = u["ausgeschlossen"]
         self.assertEqual(aus["name"], "G2")
         self.assertTrue(all(abs(math.hypot(x - 1.62, y - 7.83) - 8.01) < 1e-9 for x, y in aus["umriss"][:49]))
-        self.assertEqual([k["name"] for k in u["kreise"]], ["G1"])
+        self.assertEqual([k["name"] for k in u["koerper"]], ["G1"])
 
     def test_der_katalog(self):
         k = api.katalog()
         self.assertEqual(k["boeschung"]["vorsilben"]["raster"], "R")
         v = k["vorlagen"]["suchraster"]
-        self.assertEqual((v["n_x"], v["n_y"], v["r_min"], v["r_max"], v["n_r"], v["t_min"], v["suchen"]),
-                         (10, 10, 5.0, 15.0, 11, 0.5, True))
+        self.assertEqual((v["n_x"], v["n_y"], v["r_min"], v["r_max"], v["n_r"], v["t_min"], v["suchen"],
+                          v["polygon"]), (10, 10, 5.0, 15.0, 11, 0.5, True, True))
         self.assertFalse(k["vorlagen"]["gleitkreis"]["ausschliessen"])
 
 

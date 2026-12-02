@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ac912dd69cf
+erzeugt: 7bf4a56b7105
 art: modul
 tags: [modul]
 ---
@@ -9,14 +9,15 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Was ein Gleitkreis aus der Böschung schneidet ([[opencivil.boeschung.lamellen#gleitkoerper|gleitkoerper]]): den
-Gleitkörper zwischen dem unteren Bogen des Kreises und dem Gelände, geteilt
-in senkrechte Lamellen ([[opencivil.boeschung.lamellen#Lamelle|Lamelle]]), je mit dem Gewicht ihres Bodens,
-der Last darauf, der Neigung der Gleitfläche, der Schicht und dem
-Porenwasserdruck an ihrer Sohle – dazu, was das Wasser über dem Gelände an
-den Enden waagrecht gegen ihn drückt ([[opencivil.boeschung.lamellen#Wasserdruck|Wasserdruck]]). Schneidet der
-Kreis keinen Gleitkörper, sagt ein Satzteil, warum. Was die Verfahren daraus
-rechnen, steht in [[opencivil.boeschung.verfahren|verfahren]].
+Was eine Gleitfläche aus der Böschung schneidet ([[opencivil.boeschung.lamellen#gleitkoerper|gleitkoerper]]) –
+ein Gleitkreis oder ein Gleitpolygon, ein Polygonzug –: den Gleitkörper
+zwischen ihr und dem Gelände, geteilt in senkrechte Lamellen
+([[opencivil.boeschung.lamellen#Lamelle|Lamelle]]), je mit dem Gewicht ihres Bodens, der Last darauf, der
+Neigung der Gleitfläche, der Schicht und dem Porenwasserdruck an ihrer
+Sohle – dazu, was das Wasser an den Enden waagrecht gegen ihn drückt
+([[opencivil.boeschung.lamellen#Wasserdruck|Wasserdruck]]). Schneidet sie keinen Gleitkörper, sagt
+ein Satzteil, warum. Was die Verfahren daraus rechnen, steht in
+[[opencivil.boeschung.verfahren|verfahren]].
 
 
 ## WANN EIN KREIS EINEN GLEITKÖRPER SCHNEIDET
@@ -30,25 +31,40 @@ zählt, ist nach Vorgabe, nicht nachgeschlagen: eine Gleitfläche, die über
 den Mittelpunkt stiege, liefe gegen die Drehung.
 
 
-## DIE RICHTUNG
+## WANN EIN GLEITPOLYGON EINEN SCHNEIDET
 
-Der Gleitkörper dreht sich um den Mittelpunkt, dorthin, wohin ihn sein
-Gewicht und das Wasser an seinen Enden treiben. α ist die Neigung der
-Gleitfläche, positiv, wo sie in Richtung der Bewegung abfällt: sin α =
-(x − x_M)/R für einen Körper, der nach links rutscht, mit umgekehrtem
-Vorzeichen nach rechts – wie im Buch, Bild 9.1.6 und Tabelle 17.16.
+Ebenso: der Gleitkörper liegt über dem Polygonzug und unter dem Gelände, in
+einem Stück, innerhalb des Schnitts. Liegt ein Ende des Zugs unter dem
+Gelände, wäre der Körper offen. Senkrecht springen darf der Zug – am
+oberen Ende etwa wie ein Riss im Boden –, zurück laufen nicht
+([[opencivil.boeschung.pruefen|pruefen]]).
+
+
+## DIE RICHTUNG UND DIE NEIGUNG
+
+Ein Gleitkreis dreht sich um den Mittelpunkt, dorthin, wohin ihn sein
+Gewicht und das Wasser an seinen Enden treiben. Ein Gleitpolygon gleitet
+ohne zu drehen, dorthin, wohin sie ihn waagrecht schieben (Buch, Kap.
+9.1.6). α ist die Neigung der Gleitfläche, positiv, wo sie in Richtung der
+Bewegung abfällt: beim Kreis sin α = (x − x_M)/R für einen Körper, der
+nach links rutscht, mit umgekehrtem Vorzeichen nach rechts – wie im Buch,
+Bild 9.1.6 und Tabelle 17.16 –, beim Polygonzug tan α = dy/dx nach links,
+−dy/dx nach rechts.
 
 
 ## DIE LAMELLEN
 
 Ihre Grenzen liegen an jeder Stelle, an der eine Linie knickt, zwei sich
-kreuzen oder der Kreis eine schneidet: dazwischen ist jede Linie gerade,
-und die Mitte steht für die ganze Lamelle. Wo ein Abschnitt breiter ist als
-ein Zwanzigstel des Gleitkörpers ([[opencivil.boeschung.lamellen#Konstanten|LAMELLEN]]), teilen weitere Grenzen
-ihn gleichmässig; Stellen, die näher als ein Zehntel davon beisammen
-liegen, sind eine – nach Vorgabe, nicht nachgeschlagen: das Buch teilt, wo
-sich die Randbedingungen ändern, und hält eine allzu feine Teilung für
-sinnlos (Kap. 9.1.3).
+kreuzen oder die Gleitfläche eine schneidet oder knickt: dazwischen ist
+jede Linie gerade, und die Mitte steht für die ganze Lamelle. Wo ein
+Abschnitt breiter ist als ein Zwanzigstel des Gleitkörpers
+([[opencivil.boeschung.lamellen#Konstanten|LAMELLEN]]), teilen weitere Grenzen ihn gleichmässig; Stellen, die
+näher als ein Zehntel davon beisammen liegen, sind eine – nach Vorgabe,
+nicht nachgeschlagen: das Buch teilt, wo sich die Randbedingungen ändern,
+und hält eine allzu feine Teilung für sinnlos (Kap. 9.1.3). Wo die
+Gleitfläche knickt oder eine Linie schneidet, bleibt die Grenze dabei immer:
+dort ändert sich ihre Neigung oder die Schicht an ihrer Sohle, und die Mitte
+stünde sonst nicht für die ganze Lamelle.
 
 
 ## DAS WASSER
@@ -58,10 +74,12 @@ das Porenwasser mit u = γ_w · (y_w − y), aus der lotrechten Tiefe unter dem
 Spiegel – nach Vorgabe, nicht nachgeschlagen: strömt das Wasser, ist u
 kleiner (Kap. 9.1.4 des Buches, mit cos² β), die Zahl liegt also auf der
 sicheren Seite. Steht der Spiegel über dem Gelände, liegt das Wasser als
-Last auf den Lamellen, und an jedem Ende des Gleitkörpers, über dem es
-steht, drückt es waagrecht mit ½ · γ_w · (y_w − y)² gegen ihn, von der
-Gleitfläche bis zum Spiegel: totale Gewichte mit absoluten
-Porenwasserdrücken, wie in Kap. 9.1.4.
+Last auf den Lamellen. An jedem Ende des Gleitkörpers, wo der Spiegel über
+der Gleitfläche steht – über dem Gelände oder in einem Riss, wo ein
+Gleitpolygon senkrecht endet –, drückt es waagrecht mit ½ · γ_w · (y_w − y)²
+gegen ihn, von der Gleitfläche bis zum Spiegel: totale Gewichte mit
+absoluten Porenwasserdrücken, wie in Kap. 9.1.4. Den Riss füllt es bis zum
+Spiegel – nach Vorgabe, nicht nachgeschlagen.
 
 
 ## EINHEITEN
@@ -97,12 +115,14 @@ statt einer Datenklasse: die Suche legt Hunderttausende an.
 class Wasserdruck
 ```
 
-Das Wasser über dem Gelände, das an einem Ende waagrecht gegen den Gleitkörper drückt.
+Das Wasser, das an einem Ende waagrecht gegen den Gleitkörper drückt: über dem Gelände oder in einem Riss.
 
 - `x: float` – An welchem Ende, in m.
 - `H: float` – Wie stark, in kN/m.
 - `y: float` – Wo es angreift, in m: ein Drittel seiner Höhe über der Gleitfläche.
-- `a: float` – Sein Hebelarm um den Mittelpunkt, in m, mit Vorzeichen: positiv, wo es den Körper in seine Richtung dreht – `H · a / R` zählt zu den treibenden Kräften.
+- `nach: int` – Wohin es drückt: +1 nach rechts – am linken Ende –, -1 nach links.
+- `a: Optional[float] = None` – Beim Gleitkreis sein Hebelarm um den Mittelpunkt, in m, mit Vorzeichen: positiv, wo es den Körper in seine Richtung dreht – `H · a / R` zählt zu den treibenden Kräften. Beim Gleitpolygon None: es zählt waagrecht, `H · nach · richtung`.
+- `im_riss: bool = False` – Ob es in einem Riss steht: die Gleitfläche endet dort unter dem Gelände.
 
 ### Gleitkoerper
 
@@ -111,32 +131,77 @@ Das Wasser über dem Gelände, das an einem Ende waagrecht gegen den Gleitkörpe
 class Gleitkoerper
 ```
 
-Was ein Gleitkreis aus der Böschung schneidet, in Lamellen.
+Was eine Gleitfläche aus der Böschung schneidet, in Lamellen.
 
-- `kreis: Gleitkreis`
+- `flaeche: Gleitflaeche`
 - `lamellen: Tuple[Lamelle, ...]`
 - `richtung: int` – Wohin er rutscht: -1 nach links, +1 nach rechts.
 - `ein: Punkt` – Wo die Gleitfläche links aus dem Gelände tritt, in m.
 - `aus: Punkt` – Wo rechts.
 - `wasserdruecke: Tuple[Wasserdruck, ...] = ()`
 
-### bogen
+#### Gleitkoerper.kreis
 
 ```python
-def bogen(kreis: Gleitkreis, x: float) -> float
+@property
+def kreis(self) -> bool
 ```
 
-Wo der untere Halbkreis bei `x` liegt, in m.
+Ob seine Gleitfläche ein Kreis ist – sonst ein Polygonzug.
+
+#### Gleitkoerper.unten
+
+```python
+def unten(self, x: float) -> float
+```
+
+Wo seine Gleitfläche bei `x` liegt, in m – `x` zwischen [[opencivil.boeschung.lamellen#Gleitkoerper|ein]] und [[opencivil.boeschung.lamellen#Gleitkoerper|aus]].
+
+#### Gleitkoerper.linie
+
+```python
+def linie(self, bogenstuecke: int) -> List[Punkt]
+```
+
+Die Gleitfläche als Linienzug von [[opencivil.boeschung.lamellen#Gleitkoerper|ein]] bis [[opencivil.boeschung.lamellen#Gleitkoerper|aus]], in m:
+beim Polygon mit jedem Knick dazwischen, beim Kreis aus
+`bogenstuecke` gleich langen Stücken.
 
 ### gleitkoerper
 
 ```python
-def gleitkoerper(b: Boeschung, kreis: Gleitkreis, gamma_w: float=0.0) -> Union[Gleitkoerper, str]
+def gleitkoerper(b: Boeschung, flaeche: Gleitflaeche, gamma_w: float=0.0) -> Union[Gleitkoerper, str]
 ```
 
-Der Gleitkörper, den `kreis` aus der Böschung `b` schneidet – oder,
-warum es keinen gibt, als Satzteil. `gamma_w` in kN/m³ zählt nur am
-Grundwasser. `b` muss gezeichnet sein: ihre Linien lassen sich lesen.
+Der Gleitkörper, den `flaeche` aus der Böschung `b` schneidet –
+oder, warum es keinen gibt, als Satzteil. `gamma_w` in kN/m³ zählt nur
+am Grundwasser. `b` muss gezeichnet sein: ihre Linien lassen sich lesen.
+
+### _kreiskoerper
+
+```python
+def _kreiskoerper(b: Boeschung, kreis: Gleitkreis, gamma_w: float) -> Union[Gleitkoerper, str]
+```
+
+Der Gleitkörper eines Kreises – siehe Dateikopf.
+
+### _polygonkoerper
+
+```python
+def _polygonkoerper(b: Boeschung, zug: Linie, gamma_w: float) -> Union[Gleitkoerper, str]
+```
+
+Der Gleitkörper eines Gleitpolygons – siehe Dateikopf.
+
+### _wasser
+
+```python
+def _wasser(b: Boeschung, enden: Tuple[Punkt, Punkt], gamma_w: float) -> List[Wasserrohling]
+```
+
+Das Wasser an den Enden des Körpers, wo der Spiegel über ihrer
+Gleitfläche steht (`enden`): links drückt es nach rechts, rechts nach
+links – in einem Riss, wo die Gleitfläche unter dem Gelände endet.
 
 ### _schnitte
 
@@ -146,10 +211,10 @@ def _schnitte(xa: float, ya: float, k: float, kreis: Gleitkreis) -> List[float]
 
 Wo die Gerade durch (xa, ya) mit der Steigung k den Kreis schneidet: x, in m.
 
-### _bereich
+### _kreisbereich
 
 ```python
-def _bereich(b: Boeschung, kreis: Gleitkreis) -> Union[Tuple[float, float], str]
+def _kreisbereich(b: Boeschung, kreis: Gleitkreis) -> Union[Tuple[float, float], str]
 ```
 
 Von wo bis wo das Gelände über dem unteren Halbkreis liegt, in m – oder,
@@ -157,32 +222,96 @@ warum es keinen Gleitkörper gibt. Auf jeder geraden Strecke des Geländes
 wechselt das nur, wo sie den Kreis schneidet oder die Höhe des
 Mittelpunkts kreuzt: dazwischen sagt die Mitte, wie es steht.
 
+### _kreisenden
+
+```python
+def _kreisenden(b: Boeschung, kreis: Gleitkreis, teil: Tuple[float, float], lo: float, hi: float) -> Union[Tuple[float, float], str]
+```
+
+Ein Ende, an dem das Gelände noch über dem Bogen liegt: dort endet der Schnitt – oder der Halbkreis.
+
+### _polygonbereich
+
+```python
+def _polygonbereich(b: Boeschung, zug: Linie) -> Union[Tuple[float, float], str]
+```
+
+Von wo bis wo das Gelände über dem Polygonzug liegt, in m – oder, warum
+es keinen Gleitkörper gibt. Beide sind zwischen ihren Punkten gerade:
+dort ändert ihr Abstand sein Vorzeichen höchstens einmal.
+
+### _anfuegen
+
+```python
+def _anfuegen(teile: List[List[float]], von: float, bis: float) -> None
+```
+
+Ein Stück, in dem das Gelände über der Gleitfläche liegt – am vorigen angehängt, wo es an ihm beginnt.
+
+### _ein_stueck
+
+```python
+def _ein_stueck(teile: List[List[float]]) -> Union[Tuple[float, float], str]
+```
+
+Das eine Stück, über dem das Gelände liegt – oder, warum keines: keines, oder mehr als eines.
+
+### _linien
+
+```python
+def _linien(b: Boeschung) -> List[Linie]
+```
+
+Die Linien des Schnitts, an denen sich etwas ändert: die Oberkanten der Schichten, das Grundwasser.
+
+### _kreisstellen
+
+```python
+def _kreisstellen(b: Boeschung, kreis: Gleitkreis, xa: float, xb: float) -> List[float]
+```
+
+Wo der untere Halbkreis eine Linie schneidet, zwischen `xa` und `xb`: x, in m.
+
 ### _grenzen
 
 ```python
-def _grenzen(b: Boeschung, kreis: Gleitkreis, xa: float, xb: float) -> List[float]
+def _grenzen(b: Boeschung, xa: float, xb: float, fest: Iterable[float]) -> List[float]
 ```
 
-Die Grenzen der Lamellen von `xa` bis `xb` – siehe Dateikopf.
+Die Grenzen der Lamellen von `xa` bis `xb`, an den Stellen der
+Böschung und denen der Gleitfläche (`fest`), wo sie knickt oder eine
+Linie schneidet – siehe Dateikopf.
+
+### _paare
+
+```python
+def _paare(grenzen: List[float]) -> List[Tuple[float, float]]
+```
+
+Je Lamelle ihre Grenzen links und rechts.
 
 ### _roh
 
 ```python
-def _roh(b: Boeschung, kreis: Gleitkreis, x0: float, x1: float, gamma_w: float) -> Tuple[float, float, float, float, float, float, float, Schicht]
+def _roh(b: Boeschung, x0: float, x1: float, y: float, gamma_w: float) -> Rohling
 ```
 
-Eine Lamelle von `x0` bis `x1`, noch ohne Neigung – die hängt an der
-Richtung des ganzen Körpers: Mitte, Breite, Gleitfläche, Höhe, G, V, u
-und die Schicht an der Sohle.
+Eine Lamelle von `x0` bis `x1` über der Gleitfläche, die in ihrer
+Mitte auf `y` liegt – noch ohne Neigung: die hängt an der Richtung
+des ganzen Körpers.
 
 
 ## Konstanten
 
 - `LAMELLEN = 20` – In wie viele Lamellen der Gleitkörper mindestens geteilt wird – siehe Dateikopf.
-- `KEIN_SCHNITT = 'schneidet das Gelände nicht'` – Warum ein Kreis keinen Gleitkörper schneidet – je ein Satzteil hinter «Der Gleitkreis G1».
+- `Gleitflaeche = Union[Gleitkreis, Linie]` – Eine Gleitfläche: ein Gleitkreis oder ein Gleitpolygon, ein Polygonzug.
+- `KEIN_SCHNITT = 'schneidet das Gelände nicht'` – Warum eine Gleitfläche keinen Gleitkörper schneidet – je ein Satzteil hinter «Der Gleitkreis G1» oder «Das Gleitpolygon P1».
 - `MEHRFACH = 'schneidet das Gelände an mehr als zwei Stellen – der Gleitkörper zer…`
 - `OFFEN = 'tritt höher als sein Mittelpunkt aus dem Gelände – der Mittelpunkt m…`
+- `UNTER_GELAENDE = 'endet unter dem Gelände – der Gleitkörper wäre offen: seine Enden mü…`
 - `RAND = 'reicht über den Rand des Schnitts hinaus'`
+- `Rohling = Tuple[float, float, float, float, float, float, float, Schicht]` – Ein Rohling einer Lamelle, noch ohne Neigung: Mitte, Breite, Gleitfläche, Höhe, G, V, u, Schicht.
+- `Wasserrohling = Tuple[float, float, float, int, bool]` – Ein Wasserdruck, noch ohne Richtung des Körpers: Ende, H, wo es angreift, wohin es drückt, ob im Riss.
 
 ## Braucht
 
@@ -191,6 +320,7 @@ und die Schicht an der Sohle.
 ## Gebraucht von
 
 - [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]

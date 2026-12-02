@@ -1,5 +1,5 @@
 ---
-erzeugt: 11231e3a8bb7
+erzeugt: 9ebe785b5f7c
 art: modul
 tags: [modul]
 ---
@@ -167,14 +167,14 @@ Ob der Gleitkörper `k` bis an den Rand des Schnitts reicht, bis auf [[opencivil
 class Bewertung
 ```
 
-F eines Kreises, wie die Suche es braucht: None, wo er nicht zählt –
-und je Grund, wie oft ([[opencivil.boeschung.suche#Bewertung|ohne_koerper]], [[opencivil.boeschung.suche#Bewertung|zu_flach]],
-[[opencivil.boeschung.suche#Bewertung|ausgeschlossen]]).
+F einer Gleitfläche, wie die Suche es braucht – eines Kreises oder eines
+Polygonzugs: None, wo sie nicht zählt – und je Grund, wie oft
+([[opencivil.boeschung.suche#Bewertung|ohne_koerper]], [[opencivil.boeschung.suche#Bewertung|zu_flach]], [[opencivil.boeschung.suche#Bewertung|ausgeschlossen]]).
 
 ### raster_rechnen
 
 ```python
-def raster_rechnen(b: Boeschung, raster: Suchraster, gamma_w: float, verfahren: Kreisverfahren, f: Teilfaktoren, aussen: Sequence[Gleitkoerper]=()) -> Rasterergebnis
+def raster_rechnen(b: Boeschung, raster: Suchraster, gamma_w: float, verfahren: Lamellenverfahren, f: Teilfaktoren, aussen: Sequence[Gleitkoerper]=()) -> Rasterergebnis
 ```
 
 Jeder Kreis des Rasters `raster` in der Böschung `b`, der
@@ -248,5 +248,6 @@ Die Ecke `p`, halb zum `ziel` gerückt.
 ## Gebraucht von
 
 - [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.web.boeschungsdaten]]

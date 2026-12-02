@@ -1,5 +1,5 @@
 ---
-erzeugt: b4ac49aee729
+erzeugt: 13fbb26e3bbc
 art: modul
 tags: [modul]
 ---
@@ -11,8 +11,8 @@ tags: [modul]
 
 Aus einem [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]] die
 Böschung des Modells ([[opencivil.projekt.aufbau.boeschung#boeschung_von|boeschung_von]]), das Bauteil im Rechenwerk und
-sein Nachweis des Geländebruchs, je Gleitkreis von Hand und je Suchraster
-([[opencivil.projekt.aufbau.boeschung#bauen|bauen]]).
+sein Nachweis des Geländebruchs, je Gleitkreis und Gleitpolygon von Hand,
+je Suchraster und je Polygonsuche eines Rasters ([[opencivil.projekt.aufbau.boeschung#bauen|bauen]]).
 Was ihrer Zeichnung fehlt – ein Knoten, auf den eine Linie zeigt, eine
 Kennung, die zwei Teile tragen –, steht in ihren Meldungen, und der Rest
 des Projekts rechnet.
@@ -26,8 +26,8 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]
 ```
 
 Die Böschung der Beschreibung: Orte in m, der Boden je Schicht. Eine
-Linie oder ein Kreis, die auf einen Knoten zeigen, den es nicht gibt,
-fehlen in der Böschung; die Meldung sagt es.
+Linie, ein Kreis oder ein Polygon, die auf einen Knoten zeigen, den es
+nicht gibt, fehlen in der Böschung; die Meldung sagt es.
 
 ### bauen
 
@@ -36,14 +36,15 @@ def bauen(art: 'Bauteilart', eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
 ```
 
 Eine Böschung, angemeldet im Rechenwerk, und ihr Geländebruch je
-Gleitkreis von Hand und je Suchraster – ohne beides kein Nachweis, und
-die Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel.
+Gleitkreis und Gleitpolygon von Hand, je Suchraster und gleich dahinter
+je seine Polygonsuche – ohne all das kein Nachweis, und die
+Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel.
 
 
 ## Konstanten
 
-- `OHNE_KREIS = 'noch kein Gleitkreis und kein Suchraster – einen Kreis mit dem Werkz…` – Warum die Böschung noch keinen Nachweis führt, solange weder Gleitkreis noch Suchraster gezeichnet ist.
-- `NUR_AUSSCHLUESSE = 'jeder Gleitkreis schliesst aus, und es gibt kein Suchraster – einen …` – Ebenso, wenn jeder Gleitkreis ausschliesst.
+- `OHNE_KREIS = 'noch kein Gleitkreis, kein Gleitpolygon und kein Suchraster – einen …` – Warum die Böschung noch keinen Nachweis führt, solange weder Gleitfläche noch Suchraster gezeichnet ist.
+- `NUR_AUSSCHLUESSE = 'jeder Gleitkreis schliesst aus, und es gibt weder Gleitpolygon noch …` – Ebenso, wenn jeder Gleitkreis ausschliesst.
 
 ## Braucht
 

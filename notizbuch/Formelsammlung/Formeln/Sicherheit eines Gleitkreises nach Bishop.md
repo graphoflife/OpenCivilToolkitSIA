@@ -1,5 +1,5 @@
 ---
-erzeugt: 006a293cd92d
+erzeugt: 4556420abe00
 art: formel
 tags: [formel]
 normstelle: "Buch, Kap. 9.1.5"
@@ -15,7 +15,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.boeschung.nachweis#Gelaendebruch.ansatz|Gelaendebruch.ansatz]]
+- [[opencivil.boeschung.nachweis#_kreisansatz|_kreisansatz]]
 
 ## Themen
 

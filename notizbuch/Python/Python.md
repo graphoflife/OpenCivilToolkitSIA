@@ -1,5 +1,5 @@
 ---
-erzeugt: 02600e692a2d
+erzeugt: 3904929e0d6b
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -23,10 +23,11 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.boeschung.isolinien]] – Linien gleichen Werts über einem Raster.
     - [[opencivil.boeschung.lamellen]] – ein Gleitkörper, in Lamellen geteilt.
     - [[opencivil.boeschung.modell]] – eine Böschung im Schnitt: ihre Schichten und ihr Grundwasser.
-    - [[opencivil.boeschung.nachweis]] – der Nachweis des Geländebruchs, je Gleitkreis und Suchraster.
+    - [[opencivil.boeschung.nachweis]] – der Nachweis des Geländebruchs, je Gleitkreis, Gleitpolygon und Suchraster.
+    - [[opencivil.boeschung.polygonsuche]] – vom gefundenen Kreis zu einem ungünstigeren Gleitpolygon.
     - [[opencivil.boeschung.pruefen]] – was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.
     - [[opencivil.boeschung.suche]] – der ungünstigste Gleitkreis eines Suchrasters.
-    - [[opencivil.boeschung.verfahren]] – wie sicher ein Gleitkörper ist: nach Fellenius und nach Bishop.
+    - [[opencivil.boeschung.verfahren]] – wie sicher ein Gleitkörper ist: nach Fellenius, Bishop oder Janbu.
     - [[opencivil.boeschung.werk]] – eine Böschung im Rechenwerk.
 - [[opencivil.core]] – das Geruest, auf dem jede Rechnung steht.
     - [[opencivil.core.berechnung]] – Berechnungen als Objekte.

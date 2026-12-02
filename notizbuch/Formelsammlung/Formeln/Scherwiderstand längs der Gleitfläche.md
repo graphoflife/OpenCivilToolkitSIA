@@ -1,5 +1,5 @@
 ---
-erzeugt: 4cc2b779040b
+erzeugt: 5c0206ed94a2
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.5.1, Gl. (11)"
@@ -30,7 +30,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.boeschung.nachweis#Gelaendebruch._gleitkreis|Gelaendebruch._gleitkreis]]
+- [[opencivil.boeschung.nachweis#Gelaendebruch._gleitkoerper|Gelaendebruch._gleitkoerper]]
 
 ## Themen
 
@@ -43,7 +43,8 @@ $$
 Der Widerstand ist die Summe der Scherkräfte, die die Lamellen an ihrer
 Sohle tragen, mit den Bemessungswerten der Festigkeit, geteilt durch den
 Widerstandsbeiwert (SIA 267, 5.3.5.1, Gl. (11)). Bei Bishop gelten die
-$m_{\alpha}$ des $F$, bei dem der Körper im Gleichgewicht ist. So ist
-$R_d / E_d = F(X_d) / \gamma_R$: der [[Erfüllungsgrad]] sagt, durch wie viel
-sich die schon abgeminderte Festigkeit noch teilen liesse, bis der Körper
-rutscht.
+$m_{\alpha}$ des $F$, bei dem der Körper im Gleichgewicht ist, bei Janbu
+ebenso die $n_{\alpha}$ ([[Sicherheit eines Gleitpolygons nach Janbu]]).
+So ist $R_d / E_d = F(X_d) / \gamma_R$: der [[Erfüllungsgrad]] sagt, durch
+wie viel sich die schon abgeminderte Festigkeit noch teilen liesse, bis der
+Körper rutscht.

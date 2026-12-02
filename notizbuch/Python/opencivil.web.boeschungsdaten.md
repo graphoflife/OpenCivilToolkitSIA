@@ -1,5 +1,5 @@
 ---
-erzeugt: c0ab852f4d6b
+erzeugt: f1e8bed405c4
 art: modul
 tags: [modul]
 ---
@@ -13,12 +13,13 @@ Aus dem Befund einer Boeschung die Daten ihrer Zeichnung ([[opencivil.web.boesch
 ihre Meldungen, ob sie rechnet, die Flaechen ihrer Schichten – wie weit
 eine Schicht hinunter reicht, weiss der Kern
 ([[opencivil.boeschung.modell#Boeschung.flaechen|flaechen]]); die Seite fuellt
-sie nur – und je Gleitkreis sein Gleitkoerper als Bogen mit den Grenzen
-seiner Lamellen, F und der Erfuellungsgrad; je Suchraster das kleinste F
-jedes Mittelpunkts, die Isolinien dazu und der Kreis, den die Suche fand;
-je ausgeschlossener Kreis der Umriss seines Gleitkoerpers. Dazu der Teil
-des Katalogs, den nur die Boeschung braucht ([[opencivil.web.boeschungsdaten#katalog|katalog]]). Die Linien
-und Mittelpunkte zeichnet die Oberflaeche nach dem Projekt.
+sie nur – und je Gleitkreis und Gleitpolygon sein Gleitkoerper als
+Linienzug mit den Grenzen seiner Lamellen, F und der Erfuellungsgrad; je
+Suchraster das kleinste F jedes Mittelpunkts, die Isolinien dazu, der Kreis,
+den die Suche fand, und das Gleitpolygon seiner Polygonsuche; je
+ausgeschlossener Kreis der Umriss seines Gleitkoerpers. Dazu der Teil des
+Katalogs, den nur die Boeschung braucht ([[opencivil.web.boeschungsdaten#katalog|katalog]]). Die Linien und
+Mittelpunkte zeichnet die Oberflaeche nach dem Projekt.
 
 
 ## EINHEITEN
@@ -44,40 +45,44 @@ def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]
 `bereit`: ob die Böschung rechnet; `meldungen` je ``{text, elemente,
 fehler, unfertig}`, auch die der Kreise; `flaechen` je `{schicht,
 ecken}` mit den Ecken in m, gefüllt bis `unten`` – leer, solange sich
-die Linien nicht lesen lassen; `kreise` je Gleitkreis mit Gleitkörper
-([[opencivil.web.boeschungsdaten#_kreis|_kreis]]), `raster` je Suchraster ([[opencivil.web.boeschungsdaten#_raster|_raster]]) und
+die Linien nicht lesen lassen; `koerper` je Gleitkreis und
+Gleitpolygon mit Gleitkörper ([[opencivil.web.boeschungsdaten#_koerper|_koerper]]), `raster` je
+Suchraster ([[opencivil.web.boeschungsdaten#_raster|_raster]]) und
 `skala` `[von, bis]` ihrer Farben, für alle dieselbe: vom kleinsten F
 bis zum [[opencivil.web.boeschungsdaten#Konstanten|SKALA]]-fachen, höchstens zum grössten – None ohne zwei
 verschiedene Werte; `ausgeschlossen` je ausgeschlossener Kreis mit
 Gleitkörper `{name, umriss}`. Ohne Befund ist alles leer.
 
-### _kreis
+### _koerper
 
 ```python
-def _kreis(befund: Boeschungsbefund, k: Kreisergebnis) -> Dict[str, Any]
+def _koerper(befund: Boeschungsbefund, k: Gleitergebnis) -> Dict[str, Any]
 ```
 
-Ein Gleitkreis mit Gleitkörper: `name`; `mitte` und `r` in m;
-`bogen`, die Gleitfläche als Linienzug von ihrem linken Ende zum
-rechten, in m; `lamellen`, die Grenzen zwischen ihnen je ``[x, y
-unten, y oben]`; `F`` nach dem Verfahren mit Bemessungswerten – None,
-wo nichts treibt –, `grad` = F / γ_R und ob er `erfuellt` ist.
+Ein Gleitkreis oder Gleitpolygon mit Gleitkörper: `name`; beim Kreis
+`mitte` und `r` in m, beim Polygon None; `linie`, die Gleitfläche
+als Linienzug von ihrem linken Ende zum rechten, in m; `lamellen`, die
+Grenzen zwischen ihnen je `[x, y unten, y oben]`; `F` nach dem
+Verfahren mit Bemessungswerten – None, wo nichts treibt –, `grad` =
+F / γ_R und ob er `erfuellt` ist.
 
-### _bogen
+### _linie
 
 ```python
-def _bogen(kreis: Gleitkreis, von: float, bis: float) -> List[List[float]]
+def _linie(k: Gleitkoerper) -> List[List[float]]
 ```
 
-Der untere Bogen des Kreises von x = `von` bis `bis` als Linienzug, in m.
+Die Gleitfläche als Linienzug, in m – der Bogen eines Kreises aus [[opencivil.web.boeschungsdaten#Konstanten|BOGENSTUECKE]] Stücken.
 
 ### _umriss
 
 ```python
-def _umriss(b: Boeschung, k: Kreisergebnis) -> List[List[float]]
+def _umriss(b: Boeschung, k: Gleitkoerper) -> List[List[float]]
 ```
 
-Der Umriss eines Gleitkörpers: sein Bogen, dann das Gelände zurück, in m.
+Der Umriss eines Gleitkörpers: seine Gleitfläche, dann das Gelände
+zurück, in m – mit seinen Enden im Gelände, auch über einem senkrechten
+Stück der Gleitfläche.
 
 ### _endlich
 
@@ -97,8 +102,9 @@ Ein Suchraster: `name`; `text`, was es rechnet und wie viele Kreise
 zählen; `punkte` die Mittelpunkte `[j][i]` in m und `werte` je
 das kleinste F seiner Radien – None, wo keiner zählt oder nichts
 treibt; `isolinien` je Stufe der `skala` `{F, linien}`;
-`kreis`, den die Suche fand, wie bei
-[[opencivil.web.boeschungsdaten#_kreis|_kreis]] – None, wo keiner zählt; `ausschluss` `{mitte, r}`,
+`kreis`, den die Suche fand, wie bei [[opencivil.web.boeschungsdaten#_koerper|_koerper]] – None, wo
+keiner zählt –, ebenso `polygon`, das Gleitpolygon seiner
+Polygonsuche; `ausschluss` `{mitte, r}`,
 der Gleitkreis, der ihn ausschliesst
 ([[opencivil.boeschung.suche#ausschliessend|ausschliessend]]) – None, wo keiner taugt;
 `rand`: ob der ungünstigste Kreis des Rasters an dessen Rand liegt.
@@ -119,7 +125,7 @@ def katalog() -> Dict[str, Any]
 
 Womit die Kennungen der Teile beginnen, je Liste, welche Werte ein Boden
 je Verhalten liest – die Felder einer Schicht in der Seitenleiste – und
-welche Verfahren es für einen Kreis gibt.
+welche Verfahren es für einen Kreis gibt – ein Polygon rechnet nach Janbu.
 
 
 ## Konstanten

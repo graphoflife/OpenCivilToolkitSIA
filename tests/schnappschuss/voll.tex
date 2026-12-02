@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-1093 Berechnungen ausgeführt, 1791 Werte bestimmt.
+1093 Berechnungen ausgeführt, 1793 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Plattenanalyse: Decke}
@@ -26507,13 +26507,22 @@ Gleitkreis & $x_M\ [\mathrm{m}]$ & $y_M\ [\mathrm{m}]$ & $R\ [\mathrm{m}]$ \\
 G1 & $16.00$ & $15.00$ & $12.50$ \\
 \hline
 \end{longtable}
-\noindent\textbf{Suchraster}
-\begin{longtable}{rrrrrrrr}
+\noindent\textbf{Gleitpolygone von Hand}
+\begin{longtable}{rr}
 \hline
-Suchraster & $x\ [\mathrm{m}]$ & $y\ [\mathrm{m}]$ & $n_x \times n_y$ & $r\ [\mathrm{m}]$ & $n_r$ & $t_{min}\ [\mathrm{m}]$ & Suche \\
+Gleitpolygon & $(x;\ y)\ [\mathrm{m}]$ \\
 \hline
 \endhead
-R1 & $10.00 \ldots 24.00$ & $12.00 \ldots 20.00$ & $10 \times 10$ & $6.00 \ldots 16.00$ & $11$ & $0.50$ & ja \\
+P1 & (5.00; 11.00), (8.00; 3.25), (20.00; 2.45) und (27.00; 6.00) \\
+\hline
+\end{longtable}
+\noindent\textbf{Suchraster}
+\begin{longtable}{rrrrrrrrr}
+\hline
+Suchraster & $x\ [\mathrm{m}]$ & $y\ [\mathrm{m}]$ & $n_x \times n_y$ & $r\ [\mathrm{m}]$ & $n_r$ & $t_{min}\ [\mathrm{m}]$ & Suche & Polygon \\
+\hline
+\endhead
+R1 & $10.00 \ldots 24.00$ & $12.00 \ldots 20.00$ & $10 \times 10$ & $6.00 \ldots 16.00$ & $11$ & $0.50$ & ja & ja \\
 \hline
 \end{longtable}
 \subsection{Geländebruch}
@@ -26529,6 +26538,16 @@ E = \sum (G + V) \cdot \sin\alpha + \sum H \cdot \frac{a}{R}
 \begin{equation*}
 F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
 \end{equation*}
+\noindent\textbf{Was den Gleitkörper waagrecht treibt, nach Janbu} \hfill \normref{Buch, Kap. 9.1.6}
+\begin{equation*}
+E = \sum (G + V) \cdot \tan\alpha + \sum H
+\end{equation*}
+\noindent\textbf{Vereinfachtes Verfahren nach Janbu} \hfill \normref{Buch, Kap. 9.1.6}
+\begin{equation*}
+F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+\end{equation*}
+Den Korrekturfaktor f\_0 nach Bild 9.1.16 des Buchs, der abschätzt, was das vereinfachte Verfahren an Kräften zwischen den Lamellen weglässt, setzt das Werkzeug nicht ein – nach Vorgabe, nicht nachgeschlagen: er hebt F um einige Prozent, ohne ihn liegt F auf der sicheren Seite.
+
 c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: drainiert c'\_k / γ\_c und tan φ'\_k / γ\_φ, undrainiert s\_u,k / γ\_cu und φ = 0, dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR\_d = 0.
 
 \subsubsection{Geländebruch – G1}
@@ -26587,6 +26606,65 @@ E_d = 337.8\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 570.1\,\mathrm{kN}/\ma
 \alpha_{eff,GB,\text{G1}} = \frac{R_d}{E_d} = \frac{570.1\,\mathrm{kN}/\mathrm{m}}{337.8\,\mathrm{kN}/\mathrm{m}} = 1.69 \quad \Rightarrow \quad \text{erfüllt}
 \end{equation*}
 Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 2.25 (Bishop); mit Bemessungswerten nach Fellenius F = 1.45.
+
+\subsubsection{Geländebruch – P1}
+Der Polygonzug geht durch (5.00; 11.00), (8.00; 3.25), (20.00; 2.45) und (27.00; 6.00), x und y in m.
+
+Der Gleitkörper reicht von x = 5.39 bis 25.03 m und rutscht nach rechts; 25 Lamellen.
+
+\noindent\textbf{Lamellen von P1, Janbu}
+\begin{longtable}{rrrrrrrrrrrrr}
+\hline
+Nr. & $x\ [\mathrm{m}]$ & $\Delta x\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $h\ [\mathrm{m}]$ & $G\ [\mathrm{kN/m}]$ & $u\ [\mathrm{kPa}]$ & Schicht & $c\ [\mathrm{kPa}]$ & $\tan\varphi$ & $n_{\alpha}$ & $(G + V) \cdot \tan\alpha\ [\mathrm{kN/m}]$ & $R_i\ [\mathrm{kN/m}]$ \\
+\hline
+\endhead
+1 & $5.82$ & $0.87$ & $68.8$ & $1.12$ & $18.4$ & $0.0$ & S1 & $3.3$ & $0.521$ & $0.230$ & $47.6$ & $54.3$ \\
+2 & $6.69$ & $0.87$ & $68.8$ & $3.36$ & $55.2$ & $0.0$ & S1 & $3.3$ & $0.521$ & $0.230$ & $142.7$ & $137.8$ \\
+3 & $7.52$ & $0.79$ & $68.8$ & $5.50$ & $83.9$ & $10.0$ & S1 & $3.3$ & $0.521$ & $0.230$ & $216.6$ & $183.7$ \\
+4 & $7.96$ & $0.09$ & $68.8$ & $6.64$ & $11.0$ & $21.1$ & S2 & $26.7$ & $0.000$ & $0.130$ & $28.5$ & $17.6$ \\
+5 & $8.33$ & $0.67$ & $3.8$ & $6.77$ & $87.2$ & $22.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $5.8$ & $17.9$ \\
+6 & $9.00$ & $0.67$ & $3.8$ & $6.82$ & $87.8$ & $22.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $5.9$ & $17.9$ \\
+7 & $9.67$ & $0.67$ & $3.8$ & $6.86$ & $88.3$ & $22.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $5.9$ & $17.9$ \\
+8 & $10.42$ & $0.83$ & $3.8$ & $6.70$ & $107.9$ & $22.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $7.2$ & $22.3$ \\
+9 & $11.25$ & $0.83$ & $3.8$ & $6.34$ & $102.2$ & $22.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $6.8$ & $22.3$ \\
+10 & $12.08$ & $0.83$ & $3.8$ & $5.98$ & $96.4$ & $22.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $6.4$ & $22.3$ \\
+11 & $12.92$ & $0.83$ & $3.8$ & $5.62$ & $90.7$ & $22.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $6.0$ & $22.3$ \\
+12 & $13.75$ & $0.83$ & $3.8$ & $5.26$ & $85.0$ & $22.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $5.7$ & $22.3$ \\
+13 & $14.58$ & $0.83$ & $3.8$ & $4.90$ & $79.3$ & $22.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $5.3$ & $22.3$ \\
+14 & $15.42$ & $0.83$ & $3.8$ & $4.54$ & $73.6$ & $22.4$ & S2 & $26.7$ & $0.000$ & $0.996$ & $4.9$ & $22.3$ \\
+15 & $16.25$ & $0.83$ & $3.8$ & $4.17$ & $67.9$ & $23.0$ & S2 & $26.7$ & $0.000$ & $0.996$ & $4.5$ & $22.3$ \\
+16 & $17.08$ & $0.83$ & $3.8$ & $3.81$ & $62.3$ & $23.6$ & S2 & $26.7$ & $0.000$ & $0.996$ & $4.2$ & $22.3$ \\
+17 & $17.92$ & $0.83$ & $3.8$ & $3.45$ & $56.6$ & $24.1$ & S2 & $26.7$ & $0.000$ & $0.996$ & $3.8$ & $22.3$ \\
+18 & $18.75$ & $0.83$ & $3.8$ & $3.09$ & $50.9$ & $24.7$ & S2 & $26.7$ & $0.000$ & $0.996$ & $3.4$ & $22.3$ \\
+19 & $19.58$ & $0.83$ & $3.8$ & $2.73$ & $45.2$ & $25.2$ & S2 & $26.7$ & $0.000$ & $0.996$ & $3.0$ & $22.3$ \\
+20 & $20.19$ & $0.38$ & $-26.9$ & $2.45$ & $18.5$ & $24.5$ & S2 & $26.7$ & $0.000$ & $0.795$ & $-9.4$ & $12.7$ \\
+21 & $20.84$ & $0.93$ & $-26.9$ & $2.12$ & $39.5$ & $21.2$ & S1 & $3.3$ & $0.521$ & $0.676$ & $-20.0$ & $19.8$ \\
+22 & $21.77$ & $0.93$ & $-26.9$ & $1.65$ & $30.7$ & $16.5$ & S1 & $3.3$ & $0.521$ & $0.676$ & $-15.6$ & $16.4$ \\
+23 & $22.70$ & $0.93$ & $-26.9$ & $1.18$ & $21.9$ & $11.8$ & S1 & $3.3$ & $0.521$ & $0.676$ & $-11.1$ & $13.0$ \\
+24 & $23.63$ & $0.93$ & $-26.9$ & $0.71$ & $13.2$ & $7.1$ & S1 & $3.3$ & $0.521$ & $0.676$ & $-6.7$ & $9.7$ \\
+25 & $24.56$ & $0.93$ & $-26.9$ & $0.24$ & $4.4$ & $2.4$ & S1 & $3.3$ & $0.521$ & $0.676$ & $-2.2$ & $6.3$ \\
+$\sum$ &  &  &  &  &  &  &  &  &  &  & $449.1$ & $792.6$ \\
+\hline
+\end{longtable}
+Janbu beginnt mit n\_α = 1, F = 1.0303, und setzt ein, bis sich F um weniger als 0.0001 ändert: 1.5885, 1.7294, 1.7581, 1.7636, 1.7646, 1.7648, 1.7649.
+
+\noindent\textbf{Treibende Kräfte, waagrecht, Summe der Spalte (G + V) · tan α}
+\begin{equation*}
+E_d = 449.1\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Scherwiderstand längs der Gleitfläche, Summe der Spalte R\_i durch γ\_R} \hfill \normref{SIA 267:2013, 5.3.5.1, Gl. (11)}
+\begin{equation*}
+R_d = \frac{\sum R_i}{\gamma_R} = \frac{792.6\,\mathrm{kN}/\mathrm{m}}{1} = 792.6\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand}
+\begin{equation*}
+E_d = 449.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 792.6\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,GB,\text{P1}} = \frac{R_d}{E_d} = \frac{792.6\,\mathrm{kN}/\mathrm{m}}{449.1\,\mathrm{kN}/\mathrm{m}} = 1.76 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 2.45 (Janbu).
 
 \subsubsection{Geländebruch – R1}
 Suchraster R1: 10 × 10 Mittelpunkte, je 11 Radien von 6.00 bis 16.00 m: 1100 Kreise. Es zählen 518; 548 schneiden keinen Gleitkörper, 34 reichen weniger tief als t\_min = 0.50 m.
@@ -26652,7 +26730,71 @@ E_d = 574\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 857.8\,\mathrm{kN}/\math
 \end{equation*}
 Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 2.16 (Bishop); mit Bemessungswerten nach Fellenius F = 1.28.
 
-Massgebend: R1 (kleinster Erfüllungsgrad).
+\subsubsection{Geländebruch – R1, Polygon}
+Vom Kreis aus, den das Suchraster R1 fand – nach Bishop F = 1.49 –, beginnt ein Polygonzug durch seine Enden im Gelände und 6 Punkte auf seinem Bogen, gleich weit auseinander: nach Janbu F = 1.33.
+
+Die Suche verschob dann mit einem Simplex wie beim Kreis beide Enden längs des Geländes und die Punkte dazwischen lotrecht, solange der Zug nach unten gewölbt blieb – nach Vorgabe, nicht nachgeschlagen. Sie rechnete 1501 Polygonzüge und fand F = 1.19.
+
+\hinweis{Hinweis}{Dort hielt sie an, beim Höchstwert, ehe der Simplex sich zusammenzog: ein etwas kleineres F ist möglich – nach Vorgabe, nicht nachgeschlagen.}
+Der Polygonzug geht durch (0.00; 10.00), (4.03; 3.74), (8.06; −0.44), (12.09; −4.20), (16.11; −4.93), (20.14; −2.20), (24.17; 1.40) und (28.19; 5.00), x und y in m.
+
+Der Gleitkörper reicht von x = 0.00 bis 28.19 m und rutscht nach rechts; 25 Lamellen.
+
+\noindent\textbf{Lamellen von R1, Polygon, Janbu}
+\begin{longtable}{rrrrrrrrrrrrr}
+\hline
+Nr. & $x\ [\mathrm{m}]$ & $\Delta x\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $h\ [\mathrm{m}]$ & $G\ [\mathrm{kN/m}]$ & $u\ [\mathrm{kPa}]$ & Schicht & $c\ [\mathrm{kPa}]$ & $\tan\varphi$ & $n_{\alpha}$ & $(G + V) \cdot \tan\alpha\ [\mathrm{kN/m}]$ & $R_i\ [\mathrm{kN/m}]$ \\
+\hline
+\endhead
+1 & $0.68$ & $1.34$ & $57.3$ & $1.04$ & $26.7$ & $0.0$ & S1 & $3.3$ & $0.521$ & $0.491$ & $41.5$ & $37.4$ \\
+2 & $2.02$ & $1.34$ & $57.3$ & $3.13$ & $80.1$ & $0.0$ & S1 & $3.3$ & $0.521$ & $0.491$ & $124.5$ & $93.9$ \\
+3 & $3.36$ & $1.34$ & $57.3$ & $5.22$ & $134.1$ & $10.0$ & S1 & $3.3$ & $0.521$ & $0.491$ & $208.5$ & $137.1$ \\
+4 & $4.04$ & $0.01$ & $46.1$ & $6.27$ & $0.9$ & $20.0$ & S1 & $3.3$ & $0.521$ & $0.700$ & $1.0$ & $0.6$ \\
+5 & $4.71$ & $1.34$ & $46.1$ & $6.96$ & $180.4$ & $26.5$ & S2 & $26.7$ & $0.000$ & $0.482$ & $187.2$ & $74.2$ \\
+6 & $6.05$ & $1.34$ & $46.1$ & $8.35$ & $216.6$ & $39.5$ & S2 & $26.7$ & $0.000$ & $0.482$ & $224.8$ & $74.2$ \\
+7 & $7.39$ & $1.34$ & $46.1$ & $9.74$ & $252.9$ & $52.5$ & S2 & $26.7$ & $0.000$ & $0.482$ & $262.4$ & $74.2$ \\
+8 & $8.54$ & $0.97$ & $43.1$ & $10.89$ & $204.9$ & $63.2$ & S2 & $26.7$ & $0.000$ & $0.534$ & $191.5$ & $48.5$ \\
+9 & $9.51$ & $0.97$ & $43.1$ & $11.80$ & $222.0$ & $71.7$ & S2 & $26.7$ & $0.000$ & $0.534$ & $207.5$ & $48.5$ \\
+10 & $10.52$ & $1.04$ & $43.1$ & $12.48$ & $252.6$ & $80.4$ & S2 & $26.7$ & $0.000$ & $0.534$ & $236.0$ & $52.1$ \\
+11 & $11.56$ & $1.04$ & $43.1$ & $12.93$ & $262.0$ & $89.4$ & S2 & $26.7$ & $0.000$ & $0.534$ & $244.9$ & $52.1$ \\
+12 & $12.57$ & $0.97$ & $10.3$ & $13.00$ & $245.6$ & $94.5$ & S2 & $26.7$ & $0.000$ & $0.968$ & $44.4$ & $26.7$ \\
+13 & $13.54$ & $0.97$ & $10.3$ & $12.69$ & $239.9$ & $95.6$ & S2 & $26.7$ & $0.000$ & $0.968$ & $43.4$ & $26.7$ \\
+14 & $14.51$ & $0.97$ & $10.3$ & $12.38$ & $234.2$ & $96.7$ & S2 & $26.7$ & $0.000$ & $0.968$ & $42.4$ & $26.7$ \\
+15 & $15.56$ & $1.11$ & $10.3$ & $12.05$ & $261.5$ & $98.3$ & S2 & $26.7$ & $0.000$ & $0.968$ & $47.3$ & $30.7$ \\
+16 & $16.78$ & $1.34$ & $-34.2$ & $11.08$ & $290.5$ & $94.8$ & S2 & $26.7$ & $0.000$ & $0.684$ & $-197.3$ & $52.3$ \\
+17 & $18.13$ & $1.34$ & $-34.2$ & $9.50$ & $249.5$ & $85.6$ & S2 & $26.7$ & $0.000$ & $0.684$ & $-169.5$ & $52.3$ \\
+18 & $19.47$ & $1.34$ & $-34.2$ & $7.92$ & $208.6$ & $76.5$ & S2 & $26.7$ & $0.000$ & $0.684$ & $-141.7$ & $52.3$ \\
+19 & $20.81$ & $1.34$ & $-41.8$ & $6.60$ & $174.3$ & $66.0$ & S2 & $26.7$ & $0.000$ & $0.556$ & $-155.7$ & $64.4$ \\
+20 & $22.15$ & $1.34$ & $-41.8$ & $5.40$ & $142.9$ & $54.0$ & S2 & $26.7$ & $0.000$ & $0.556$ & $-127.7$ & $64.4$ \\
+21 & $23.50$ & $1.34$ & $-41.8$ & $4.20$ & $111.6$ & $42.0$ & S2 & $26.7$ & $0.000$ & $0.556$ & $-99.7$ & $64.4$ \\
+22 & $24.68$ & $1.03$ & $-41.8$ & $3.14$ & $64.3$ & $31.4$ & S2 & $26.7$ & $0.000$ & $0.556$ & $-57.4$ & $49.3$ \\
+23 & $25.70$ & $1.00$ & $-41.8$ & $2.23$ & $44.6$ & $22.3$ & S1 & $3.3$ & $0.521$ & $0.339$ & $-39.9$ & $44.1$ \\
+24 & $26.69$ & $1.00$ & $-41.8$ & $1.34$ & $26.8$ & $13.4$ & S1 & $3.3$ & $0.521$ & $0.339$ & $-23.9$ & $30.4$ \\
+25 & $27.69$ & $1.00$ & $-41.8$ & $0.45$ & $8.9$ & $4.5$ & S1 & $3.3$ & $0.521$ & $0.339$ & $-8.0$ & $16.7$ \\
+$\sum$ &  &  &  &  &  &  &  &  &  &  & $1086.4$ & $1294.2$ \\
+\hline
+\end{longtable}
+Janbu beginnt mit n\_α = 1, F = 0.6696, und setzt ein, bis sich F um weniger als 0.0001 ändert: 1.1903, 1.1913, 1.1913.
+
+\noindent\textbf{Treibende Kräfte, waagrecht, Summe der Spalte (G + V) · tan α}
+\begin{equation*}
+E_d = 1086.4\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Scherwiderstand längs der Gleitfläche, Summe der Spalte R\_i durch γ\_R} \hfill \normref{SIA 267:2013, 5.3.5.1, Gl. (11)}
+\begin{equation*}
+R_d = \frac{\sum R_i}{\gamma_R} = \frac{1294.2\,\mathrm{kN}/\mathrm{m}}{1} = 1294.2\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand}
+\begin{equation*}
+E_d = 1086.4\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 1294.2\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,GB,\text{R1, Polygon}} = \frac{R_d}{E_d} = \frac{1294.2\,\mathrm{kN}/\mathrm{m}}{1086.4\,\mathrm{kN}/\mathrm{m}} = 1.19 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 1.71 (Janbu).
+
+Massgebend: R1, Polygon (kleinster Erfüllungsgrad).
 
 \subsection{Böschung: Beispiel 17.12}
 \noindent\textbf{Partialfaktor des Reibungswinkels} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
@@ -26693,12 +26835,12 @@ G1 & $4.00$ & $7.00$ & $8.07$ \\
 \hline
 \end{longtable}
 \noindent\textbf{Suchraster}
-\begin{longtable}{rrrrrrrr}
+\begin{longtable}{rrrrrrrrr}
 \hline
-Suchraster & $x\ [\mathrm{m}]$ & $y\ [\mathrm{m}]$ & $n_x \times n_y$ & $r\ [\mathrm{m}]$ & $n_r$ & $t_{min}\ [\mathrm{m}]$ & Suche \\
+Suchraster & $x\ [\mathrm{m}]$ & $y\ [\mathrm{m}]$ & $n_x \times n_y$ & $r\ [\mathrm{m}]$ & $n_r$ & $t_{min}\ [\mathrm{m}]$ & Suche & Polygon \\
 \hline
 \endhead
-R1 & $0.00 \ldots 10.00$ & $6.00 \ldots 14.00$ & $10 \times 10$ & $5.00 \ldots 15.00$ & $11$ & $0.50$ & ja \\
+R1 & $0.00 \ldots 10.00$ & $6.00 \ldots 14.00$ & $10 \times 10$ & $5.00 \ldots 15.00$ & $11$ & $0.50$ & ja & nein \\
 \hline
 \end{longtable}
 \subsection{Geländebruch}
@@ -32207,7 +32349,7 @@ b_{min} = 2.5 \cdot t_F
 A = b \cdot t_w
 \end{equation*}
 \subsection{Böschung}
-Der Gleitkörper dreht sich auf seinem Kreis um den Mittelpunkt. Er hält, solange die Scherkräfte, die ihn längs der Gleitfläche treiben, nicht grösser sind als der Scherwiderstand dort. F sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis er rutscht; mit den Bemessungswerten der Festigkeit ist R\_d = F · E\_d / γ\_R, der Erfüllungsgrad also F / γ\_R.
+Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; einer auf einem Polygonzug gleitet, ohne zu drehen, und nach Janbu zählen dort die waagrechten Kräfte. Jeder hält, solange die Kräfte, die ihn treiben, nicht grösser sind als der Scherwiderstand längs der Gleitfläche. F sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis er rutscht; mit den Bemessungswerten der Festigkeit ist R\_d = F · E\_d / γ\_R, der Erfüllungsgrad also F / γ\_R.
 
 \noindent\textbf{Bemessungskriterium des Grenzzustands Typ 3} \hfill \normref{SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19)}
 \begin{equation*}
@@ -32220,6 +32362,14 @@ E = \sum (G + V) \cdot \sin\alpha + \sum H \cdot \frac{a}{R}
 \noindent\textbf{Vereinfachtes Verfahren nach Bishop} \hfill \normref{Buch, Kap. 9.1.5}
 \begin{equation*}
 F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+\end{equation*}
+\noindent\textbf{Was den Gleitkörper waagrecht treibt, nach Janbu} \hfill \normref{Buch, Kap. 9.1.6}
+\begin{equation*}
+E = \sum (G + V) \cdot \tan\alpha + \sum H
+\end{equation*}
+\noindent\textbf{Vereinfachtes Verfahren nach Janbu} \hfill \normref{Buch, Kap. 9.1.6}
+\begin{equation*}
+F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
 \end{equation*}
 \noindent\textbf{Scherwiderstand längs der Gleitfläche, Summe der Spalte R\_i durch γ\_R} \hfill \normref{SIA 267:2013, 5.3.5.1, Gl. (11)}
 \begin{equation*}
@@ -34438,16 +34588,18 @@ Drehfeder, Kopf nicht verschoben & $K_{MM}$ & $0.12\,\mathrm{MNm}/\mathrm{rad}$ 
 \subsection{Hang}
 \noindent\textbf{Angaben zur Böschung}
 \begin{equation*}
-\text{Bishop, Festigkeit mit Bemessungswerten} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_R = 1.00
+\text{Kreise nach Bishop, Polygone nach Janbu, Festigkeit mit Bemessungswerten} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_R = 1.00
 \end{equation*}
-\noindent\textbf{Gleitkreise}
-\begin{longtable}{lrrrrrr}
+\noindent\textbf{Gleitflächen}
+\begin{longtable}{lrrrlrrr}
 \hline
-Gleitkreis & x\_M [m] & y\_M [m] & R [m] & F\_d Bishop & F\_d Fellenius & F\_k Bishop \\
+Gleitfläche & x\_M [m] & y\_M [m] & R [m] & Verfahren & F\_d & F\_d Fellenius & F\_k \\
 \hline
 \endhead
-G1 & 16.00 & 15.00 & 12.50 & 1.69 & 1.45 & 2.25 \\
-R1, gesucht & 14.82 & 13.77 & 15.29 & 1.49 & 1.28 & 2.16 \\
+G1 & 16.00 & 15.00 & 12.50 & Bishop & 1.69 & 1.45 & 2.25 \\
+P1 & – & – & – & Janbu & 1.76 & – & 2.45 \\
+R1, gesucht & 14.82 & 13.77 & 15.29 & Bishop & 1.49 & 1.28 & 2.16 \\
+R1, Polygon & – & – & – & Janbu & 1.19 & – & 1.71 \\
 \hline
 \end{longtable}
 \begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
@@ -34455,7 +34607,7 @@ R1, gesucht & 14.82 & 13.77 & 15.29 & 1.49 & 1.28 & 2.16 \\
 Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
 \hline
 \endhead
-Geländebruch & R1 & $R_d = 857.8\,\mathrm{kN}/\mathrm{m}$ & $E_d = 574.0\,\mathrm{kN}/\mathrm{m}$ & $1.49$ \\
+Geländebruch & R1, Polygon & $R_d = 1294.2\,\mathrm{kN}/\mathrm{m}$ & $E_d = 1086.4\,\mathrm{kN}/\mathrm{m}$ & $1.19$ \\
 \hline
 \end{xltabular}
 \subsection{Beispiel 17.12}
@@ -34463,14 +34615,14 @@ Geländebruch & R1 & $R_d = 857.8\,\mathrm{kN}/\mathrm{m}$ & $E_d = 574.0\,\math
 \begin{equation*}
 \text{Fellenius, Festigkeit mit Bemessungswerten} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_R = 1.00
 \end{equation*}
-\noindent\textbf{Gleitkreise}
-\begin{longtable}{lrrrrrr}
+\noindent\textbf{Gleitflächen}
+\begin{longtable}{lrrrlrrr}
 \hline
-Gleitkreis & x\_M [m] & y\_M [m] & R [m] & F\_d Fellenius & F\_d Bishop & F\_k Fellenius \\
+Gleitfläche & x\_M [m] & y\_M [m] & R [m] & Verfahren & F\_d & F\_d Bishop & F\_k \\
 \hline
 \endhead
-G1 & 4.00 & 7.00 & 8.07 & 1.28 & 1.44 & 1.64 \\
-R1, gesucht & 1.69 & 7.96 & 8.14 & 1.08 & 1.16 & 1.43 \\
+G1 & 4.00 & 7.00 & 8.07 & Fellenius & 1.28 & 1.44 & 1.64 \\
+R1, gesucht & 1.69 & 7.96 & 8.14 & Fellenius & 1.08 & 1.16 & 1.43 \\
 \hline
 \end{longtable}
 \begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
@@ -34822,7 +34974,9 @@ Partialfaktor der undrainierten Scherfestigkeit & $\gamma_{cu}$ & $1.5$ &  & Vor
 Partialfaktor des Reibungswinkels & $\gamma_{\varphi}$ & $1.2$ &  & Vorgabe \\
 Raumlast des Grundwassers & $\gamma_w$ & $10$ & kN/m³ & berechnet \\
 Erfüllungsgrad Geländebruch – G1 & $\alpha_{eff,GB,\text{G1}}$ & $1.69$ &  & berechnet \\
+Erfüllungsgrad Geländebruch – P1 & $\alpha_{eff,GB,\text{P1}}$ & $1.76$ &  & berechnet \\
 Erfüllungsgrad Geländebruch – R1 & $\alpha_{eff,GB,\text{R1}}$ & $1.49$ &  & berechnet \\
+Erfüllungsgrad Geländebruch – R1, Polygon & $\alpha_{eff,GB,\text{R1, Polygon}}$ & $1.19$ &  & berechnet \\
 Widerstandsbeiwert des Geländebruchs & $\gamma_R$ & $1$ &  & Vorgabe \\
 Partialfaktor der Kohäsion & $\gamma_c$ & $1.5$ &  & Vorgabe \\
 Partialfaktor der undrainierten Scherfestigkeit & $\gamma_{cu}$ & $1.5$ &  & Vorgabe \\

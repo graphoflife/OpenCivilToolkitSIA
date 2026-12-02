@@ -5,7 +5,8 @@ VERANTWORTUNG:
 Die Böschung, wie sie gezeichnet ist (:class:`Boeschung`): ihre Schichten,
 je mit der Linie ihrer Oberkante und ihrem Boden (:class:`Schicht`,
 :class:`Boden`), ihr Grundwasserspiegel, auch eine Linie (:class:`Linie`),
-die Gleitkreise von Hand (:class:`Gleitkreis`), die Raster, in denen die
+die Gleitkreise von Hand (:class:`Gleitkreis`), die Gleitpolygone von Hand
+-- Gleitflächen als Polygonzug, wieder Linien --, die Raster, in denen die
 Suche beginnt (:class:`Suchraster`), und die Kreise, deren Gleitkörper sie
 ausschliesst. Daraus, was jede
 Rechnung an ihr braucht: das Gelände, auch als Linienzug, die Säule der
@@ -80,7 +81,7 @@ WERTE: Dict[Verhalten, Tuple[str, ...]] = {
 
 @dataclass(frozen=True)
 class Linie:
-    """Eine Linie des Schnitts, wie gezeichnet: Oberkante einer Schicht, Grundwasserspiegel."""
+    """Eine Linie des Schnitts, wie gezeichnet: Oberkante einer Schicht, Grundwasserspiegel, Gleitpolygon."""
 
     name: str
     punkte: Tuple[Punkt, ...]
@@ -142,11 +143,16 @@ class Schicht:
 
 @dataclass(frozen=True)
 class Gleitkreis:
-    """Ein Gleitkreis von Hand: sein Mittelpunkt und sein Radius, in m."""
+    """Ein Gleitkreis: sein Mittelpunkt und sein Radius, in m."""
 
     name: str
     mitte: Punkt
     r: float
+
+    def hoehe(self, x: float) -> float:
+        """Wo seine Gleitfläche, der untere Halbkreis, bei ``x`` liegt, in m."""
+        (xm, ym), r = self.mitte, self.r
+        return ym - math.sqrt(max(0.0, r * r - (x - xm) ** 2))
 
 
 @dataclass(frozen=True)
@@ -181,6 +187,14 @@ class Suchraster:
 
     suchen: bool = True
     """Ob die Suche vom ungünstigsten Kreis des Rasters aus weitergeht."""
+
+    polygon: bool = True
+    """Ob vom gefundenen Kreis aus ein ungünstigeres Gleitpolygon gesucht wird."""
+
+    @property
+    def polygonfall(self) -> str:
+        """Wie das Gleitpolygon heisst, das seine Suche findet -- im Nachweis ein eigener Fall."""
+        return f"{self.name}, Polygon"
 
     def mittelpunkte(self) -> List[List[Punkt]]:
         """
@@ -241,6 +255,19 @@ class Boeschung:
     der zur Hälfte oder mehr in einem von ihnen liegt, fällt weg.
     """
 
+    polygone: Tuple[Linie, ...] = ()
+    """Die Gleitpolygone von Hand, die nachgewiesen werden: Gleitflächen als Polygonzug."""
+
+    @property
+    def mit_kreisen(self) -> bool:
+        """Ob ein Kreis nachgewiesen wird: von Hand oder von einem Suchraster gefunden."""
+        return bool(self.gleitkreise or self.raster)
+
+    @property
+    def mit_polygonen(self) -> bool:
+        """Ob ein Gleitpolygon nachgewiesen wird: von Hand oder von einem Suchraster gefunden."""
+        return bool(self.polygone) or any(r.polygon for r in self.raster)
+
     @property
     def breite(self) -> Optional[Tuple[float, float]]:
         """Von wo bis wo der Schnitt reicht, in m: so weit wie die Schichten -- None ohne."""
@@ -275,7 +302,7 @@ class Boeschung:
         if breite is None:
             return ()
         xs = {x for s in self.schichten for x, _ in s.linie.punkte}
-        xs |= set(_kreuzungen([s.linie for s in self.schichten])) | set(breite)
+        xs |= set(kreuzungen([s.linie for s in self.schichten])) | set(breite)
         punkte: List[Punkt] = []
         for x in sorted(x for x in xs if breite[0] <= x <= breite[1]):
             links, rechts = self.gelaende(x), self.gelaende(x, rechts=True)
@@ -292,7 +319,7 @@ class Boeschung:
         zwei von ihnen ist jede Linie gerade.
         """
         linien = [s.linie for s in self.schichten] + list(self.grundwasser)
-        xs = {x for li in linien for x, _ in li.punkte} | set(_kreuzungen(linien))
+        xs = {x for li in linien for x, _ in li.punkte} | set(kreuzungen(linien))
         return tuple(sorted(xs))
 
     def schicht_bei(self, x: float, y: float) -> Optional[Schicht]:
@@ -328,7 +355,7 @@ class Boeschung:
         if breite is None:
             return []
         stellen = {x for s in self.schichten for x, _ in s.linie.punkte}
-        stellen |= set(_kreuzungen([s.linie for s in self.schichten]))
+        stellen |= set(kreuzungen([s.linie for s in self.schichten]))
         xs = sorted(x for x in stellen | set(breite) if breite[0] <= x <= breite[1])
         flaechen = []
         for xa, xb in zip(xs, xs[1:]):
@@ -346,9 +373,13 @@ class Boeschung:
         return flaechen
 
 
-def _kreuzungen(linien: Sequence[Linie]) -> Iterator[float]:
-    """Wo sich zwei der Linien kreuzen: x jeder Kreuzung, in m."""
-    for l1, l2 in combinations(linien, 2):
+def kreuzungen(linien: Sequence[Linie], mit: Optional[Linie] = None) -> Iterator[float]:
+    """
+    Wo sich zwei der Linien kreuzen: x jeder Kreuzung, in m -- mit ``mit``
+    nur, wo diese eine Linie eine von ihnen kreuzt.
+    """
+    paare = combinations(linien, 2) if mit is None else ((mit, li) for li in linien)
+    for l1, l2 in paare:
         for a, b in zip(l1.geordnet, l1.geordnet[1:]):
             for c, d in zip(l2.geordnet, l2.geordnet[1:]):
                 x = _kreuzung(a, b, c, d)

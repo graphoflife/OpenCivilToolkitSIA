@@ -1,32 +1,35 @@
 ---
-erzeugt: 819cd208d626
+erzeugt: a714203fbfaf
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/boeschung/nachweis.py
-> der Nachweis des Geländebruchs, je Gleitkreis und Suchraster.
+> der Nachweis des Geländebruchs, je Gleitkreis, Gleitpolygon und Suchraster.
 > Paket [[opencivil.boeschung]] · [Quelltext](../../opencivil/boeschung/nachweis.py)
 
 ## VERANTWORTUNG
 
-Je Gleitkreis von Hand und je Suchraster der Nachweis im Grenzzustand Typ 3
-nach SIA 267:2013, 5.2.1 und 5.4.4.1, Gl. (19) ([[opencivil.boeschung.nachweis#Gelaendebruch|Gelaendebruch]]). Er
-liest den Befund der Böschung ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund]])
-und schreibt je Kreis seine Lamellen als Tabelle, wie F gefunden ist, und
-das Urteil – beim Raster zuerst, was es rechnete und wie die Suche den
-Kreis fand. In der Zusammenfassung steht der ungünstigste Fall; ein Kreis,
-der keinen Gleitkörper schneidet, und ein Raster, in dem keiner zählt,
-urteilen nicht – ihre Meldung steht rot an ihnen –, ausser keiner urteilt.
+Je Gleitkreis und Gleitpolygon von Hand, je Suchraster und je seine
+Polygonsuche der Nachweis im Grenzzustand Typ 3 nach SIA 267:2013, 5.2.1
+und 5.4.4.1, Gl. (19) ([[opencivil.boeschung.nachweis#Gelaendebruch|Gelaendebruch]]). Er liest den Befund der
+Böschung ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund]]) und schreibt
+je Gleitkörper seine Lamellen als Tabelle, wie F gefunden ist, und das
+Urteil – beim Raster zuerst, was es rechnete und wie die Suche den Kreis
+fand, bei seiner Polygonsuche, von wo sie ausging. In der Zusammenfassung
+steht der ungünstigste Fall; einer ohne Gleitkörper urteilt nicht – seine
+Meldung steht an ihm –, ausser keiner urteilt.
 
 E_d UND R_d:
-E_d ist die Summe der Scherkräfte, die den Gleitkörper längs der
-Gleitfläche treiben: sein Gewicht, ohne Faktor wie die Raumlast nach
-Tabelle 1, und das Wasser an seinen Enden. R_d ist die Summe der
-Scherwiderstände längs der Gleitfläche mit den Bemessungswerten der
-Festigkeit, geteilt durch γ_R (5.3.5.1, Gl. (11)) – bei Bishop mit dem F,
-bei dem der Körper im Gleichgewicht ist. So ist R_d / E_d = F(X_d) / γ_R:
-der Faktor, durch den sich die Bemessungswerte der Festigkeit noch teilen
-liessen, über γ_R. ΔR_d, was Wand und Anker tragen, gibt es noch nicht.
+E_d ist die Summe der Kräfte, die den Gleitkörper treiben: sein Gewicht,
+ohne Faktor wie die Raumlast nach Tabelle 1, und das Wasser an seinen
+Enden – beim Kreis die Scherkräfte längs der Gleitfläche, aus den Momenten
+um seinen Mittelpunkt, beim Polygon nach Janbu die waagrechten Kräfte. R_d
+ist die Summe der Widerstände der Lamellen mit den Bemessungswerten der
+Festigkeit, geteilt durch γ_R (5.3.5.1, Gl. (11)) – bei Bishop und Janbu
+mit dem F, bei dem der Körper im Gleichgewicht ist. So ist R_d / E_d =
+F(X_d) / γ_R: der Faktor, durch den sich die Bemessungswerte der Festigkeit
+noch teilen liessen, über γ_R. ΔR_d, was Wand und Anker tragen, gibt es
+noch nicht.
 
 
 ## EINHEITEN
@@ -35,16 +38,16 @@ Kräfte in kN je m Böschung, Orte in m, Drücke in kPa.
 
 ## Inhalt
 
-### Kreisausgang
+### Gleitausgang
 
 ```python
 @dataclass(kw_only=True)
-class Kreisausgang(Fallausgang)
+class Gleitausgang(Fallausgang)
 ```
 
-Wie ein Gleitkreis ausging – und welcher.
+Wie ein Fall des Geländebruchs ausging – und welcher.
 
-- `kreis: str`
+- `fall: str`
 
 ### Gelaendebruch
 
@@ -77,32 +80,73 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 def ansatz(self, p: Protokoll, befund: 'Boeschungsbefund') -> None
 ```
 
-Was für jeden Kreis gilt, einmal vor ihnen.
+Was für jeden Gleitkörper gilt, einmal vor ihnen – für Kreise und Polygone, wo es sie gibt.
 
-#### Gelaendebruch.kreis
+#### Gelaendebruch.fall
 
 ```python
-def kreis(self, p: Protokoll, befund: 'Boeschungsbefund', k: 'Kreisergebnis') -> Kreisausgang
+def fall(self, p: Protokoll, befund: 'Boeschungsbefund', fall: 'Fall') -> Gleitausgang
 ```
 
-Ein Gleitkreis von Hand gerechnet und aufgeschrieben.
+Ein Fall unter seinem Namen aufgeschrieben: ein Raster, seine Polygonsuche oder ein Gleitkörper von Hand.
 
 #### Gelaendebruch.raster
 
 ```python
-def raster(self, p: Protokoll, befund: 'Boeschungsbefund', s: Suchergebnis) -> Kreisausgang
+def raster(self, p: Protokoll, befund: 'Boeschungsbefund', s: Suchergebnis) -> Gleitausgang
 ```
 
 Ein Suchraster: was es rechnete, sein ungünstigster Kreis, wie die
 Suche weiterging – dann der Kreis, den sie fand, wie einer von Hand.
 
-#### Gelaendebruch._gleitkreis
+#### Gelaendebruch.polygonsuche
 
 ```python
-def _gleitkreis(self, p: Protokoll, befund: 'Boeschungsbefund', k: 'Kreisergebnis') -> Kreisausgang
+def polygonsuche(self, p: Protokoll, befund: 'Boeschungsbefund', s: Polygonsuchergebnis) -> Gleitausgang
 ```
 
-Ein Gleitkreis gerechnet und aufgeschrieben: Mittelpunkt, Lamellen, Urteil.
+Die Polygonsuche eines Rasters: von welchem Kreis sie ausging und wie
+sie weiterging – dann das Gleitpolygon, das sie fand, wie eines von Hand.
+
+#### Gelaendebruch._gleitkoerper
+
+```python
+def _gleitkoerper(self, p: Protokoll, befund: 'Boeschungsbefund', k: 'Gleitergebnis') -> Gleitausgang
+```
+
+Ein Gleitkreis oder Gleitpolygon gerechnet und aufgeschrieben: wo es liegt, Lamellen, Urteil.
+
+### _kreisansatz
+
+```python
+def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren) -> None
+```
+
+Die Formeln der Gleitkreise: was treibt und das gewählte Verfahren.
+
+### _lage
+
+```python
+def _lage(f: Gleitflaeche) -> str
+```
+
+Wo die Gleitfläche liegt: Mittelpunkt und Radius des Kreises, die Punkte des Polygonzugs.
+
+### _wasser
+
+```python
+def _wasser(k: Gleitkoerper, w: Wasserdruck) -> str
+```
+
+Was das Wasser an einem Ende des Gleitkörpers tut – beim Kreis mit seinem Hebelarm.
+
+### _treibend
+
+```python
+def _treibend(k: Gleitkoerper) -> str
+```
+
+Woher die treibenden Kräfte kommen: aus welcher Spalte der Tabelle, und das Wasser.
 
 ### lamellentabelle
 
@@ -112,7 +156,7 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple
 
 Kopf und Zeilen der Lamellen: wo, wie breit und geneigt, was sie wiegen
 und tragen, die Festigkeit an ihrer Sohle – V und u nur, wo es sie gibt,
-m_α nur bei Bishop. Die letzte Zeile summiert.
+m_α nur bei Bishop, n_α nur bei Janbu. Die letzte Zeile summiert.
 
 ### _grenzen
 
@@ -120,7 +164,7 @@ m_α nur bei Bishop. Die letzte Zeile summiert.
 def _grenzen(p: Protokoll, s: Sicherheit) -> None
 ```
 
-Was an den Grenzen der Formeln geschah – und wie Bishop sein F fand.
+Was an den Grenzen der Formeln geschah – und wie Bishop und Janbu ihr F fanden.
 
 ### _lamellen
 
@@ -133,29 +177,28 @@ def _lamellen(nummern: List[int]) -> str
 ### _auskunft
 
 ```python
-def _auskunft(k: 'Kreisergebnis') -> str
+def _auskunft(k: 'Gleitergebnis') -> str
 ```
 
-Was F mit charakteristischen Werten und nach dem anderen Verfahren ist – zur Auskunft.
-
-### _m
-
-```python
-def _m(x: float) -> str
-```
-
-Eine Koordinate in m im Text, mit echtem Minus: «x = −0.02».
+Was F mit charakteristischen Werten ist und, beim Kreis, nach dem anderen Verfahren – zur Auskunft.
 
 
 ## Konstanten
 
 - `SUCHE = f'Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Kreis…` – Wie die Suche weitergeht, in eigenen Worten – nach Vorgabe, nicht nachgeschlagen.
+- `POLYGONSUCHE = 'Die Suche verschob dann mit einem Simplex wie beim Kreis beide Enden…` – Wie die Polygonsuche weitergeht – ebenso.
 - `KAP_FELLENIUS = 'Buch, Kap. 9.1.3'` – Wo die Formeln der Verfahren stehen.
 - `KAP_BISHOP = 'Buch, Kap. 9.1.5'`
+- `KAP_JANBU = 'Buch, Kap. 9.1.6'`
+- `ERKLAERUNG = 'Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; ei…` – Wie sich ein Gleitkörper bewegt und wann er hält – ein Text für jede Böschung, ob mit Kreisen, Polygonen oder beiden: so steht er unter den verwendeten Formeln nur einmal.
+- `OHNE_F0 = 'Den Korrekturfaktor f_0 nach Bild 9.1.16 des Buchs, der abschätzt, w…` – Was das Werkzeug an Janbu weglässt – nach Vorgabe, nicht nachgeschlagen.
 
 ## Braucht
 
+- [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]
+- [[opencivil.boeschung.modell]]
+- [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
@@ -173,7 +216,9 @@ Eine Koordinate in m im Text, mit echtem Minus: «x = −0.02».
 ## Formeln aus diesem Modul
 
 - [[Geländebruch, Grenzzustand Typ 3]] · `Gelaendebruch.ansatz`
-- [[Scherwiderstand eines Gleitkreises]] · `Gelaendebruch._gleitkreis`
-- [[Sicherheit eines Gleitkreises nach Bishop]] · `Gelaendebruch.ansatz`
-- [[Sicherheit eines Gleitkreises nach Fellenius]] · `Gelaendebruch.ansatz`
-- [[Treibende Kräfte eines Gleitkreises]] · `Gelaendebruch.ansatz`
+- [[Scherwiderstand längs der Gleitfläche]] · `Gelaendebruch._gleitkoerper`
+- [[Sicherheit eines Gleitkreises nach Bishop]] · `_kreisansatz`
+- [[Sicherheit eines Gleitkreises nach Fellenius]] · `_kreisansatz`
+- [[Sicherheit eines Gleitpolygons nach Janbu]] · `Gelaendebruch.ansatz`
+- [[Treibende Kräfte eines Gleitkreises]] · `_kreisansatz`
+- [[Treibende Kräfte eines Gleitpolygons]] · `Gelaendebruch.ansatz`

@@ -741,8 +741,10 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       nachgeschlagen (`boeschung/lamellen.py`, `verfahren.py`):
       - keine Lamelle breiter als ein Zwanzigstel des Gleitkörpers, eine
         Grenze an jedem Knick, jeder Schichtgrenze und am Spiegel; Grenzen
-        näher als ein Zehntel davon werden eine. Beispiel 17.12: 21
-        Lamellen und F = 1.644, mit 200 Lamellen 1.650, das Buch 1.66;
+        näher als ein Zehntel davon werden eine – ausser wo die
+        Gleitfläche selbst knickt oder eine Linie schneidet. Beispiel
+        17.12: 21 Lamellen und F = 1.644, mit 200 Lamellen 1.650, das Buch
+        1.66;
       - der Porenwasserdruck aus der lotrechten Tiefe unter dem Spiegel,
         ohne Strömung – auf der sicheren Seite;
       - Wasser über dem Gelände liegt als Last auf den Lamellen und drückt
@@ -817,6 +819,53 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       wird der Körper gross. Vorläufig: so gelassen. Vorschlag: so lassen;
       das Prüfprojekt zeigt so auch diesen Hinweis, das Beispiel 17.12
       rechnet ohne.
+- [ ] **Böschung: Janbu ohne den Korrekturfaktor f_0.** Das Buch hebt F
+      nach Janbu mit f_0 aus Bild 9.1.16 um einige Prozent, weil das
+      vereinfachte Verfahren Kräfte zwischen den Lamellen weglässt. Das
+      Werkzeug setzt f_0 nicht ein (nach Vorgabe, nicht nachgeschlagen):
+      am Hang ist F nach Janbu auf fast derselben Fläche gut 10 % kleiner
+      als nach Bishop (1.33 statt 1.49). Die Folge (Durchsicht vom
+      2026-12-02): das Polygon der Suche ist fast immer massgebend, auch im
+      gleichförmigen Hang, wo Kreise genügen (SIA 267, 14.4.3.4) – dort
+      liegt es am Verfahren, nicht an einer ungünstigeren Fläche.
+      Beispiel, drainierter Hang: Kreis nach Bishop 1.147, derselbe Kreis
+      als Zug nach Janbu 1.08, das gefundene Polygon 1.05. Der Bericht sagt
+      bei jedem Polygon, dass f_0 fehlt. Vorläufig: ohne f_0, die Suche
+      für jedes neue Raster an. Vorschlag: so lassen – f_0 ist aus einem
+      Diagramm abgelesen, ohne ihn liegt F sicher. Sonst: die Polygonsuche
+      für neue Raster aus, oder f_0 einsetzen.
+- [ ] **Böschung: Janbu, wo die Gleitfläche oben steil abfällt.** Dort
+      geht n_α gegen null, und in einem Boden mit Kohäsion zöge eine
+      schmale Lamelle rechnerisch an der Gleitfläche und trüge fast alles:
+      im Ton (s_u = 40 kPa) gab ein Ende 0.2 m neben einem senkrechten Riss
+      F = 6.71 statt 3.30. Vorläufig (nach Vorgabe, nicht nachgeschlagen):
+      wo n_α oben unter 0.2 fiele, hält die Lamelle höchstens, was ihr
+      Gewicht trägt, R_i = F · (G + V) / (sin α · cos α), mit † in der
+      Tabelle und einem grauen Hinweis – jetzt 3.30. Nur dort, damit ein
+      Keil auf einer Ebene genau im Gleichgewicht bleibt; Bishop rechnet
+      wie das Buch. Vorschlag: so lassen. Sonst n_α oben wie am Fuss
+      mindestens 0.2 – einfacher, aber dann drückt die schmale Lamelle
+      wie Wasser mit dem Gewicht des Bodens, und F fiele 13 % unter das
+      des Risses.
+- [ ] **Böschung: die Polygonsuche.** Jedes neue Suchraster sucht vom
+      gefundenen Kreis aus ein Gleitpolygon (Schalter «Polygon», Vorgabe
+      ja): 6 Punkte auf dem Bogen, die Enden wandern längs des Geländes
+      (Schritt L/10), die Punkte lotrecht (L/20), der Zug bleibt nach
+      unten gewölbt, höchstens 1500 Züge – am Hang ein halbes Prozent über
+      dem, wo sie von selbst anhielte; dann sagt es die Herleitung grau.
+      Alles nach Vorgabe, nicht nachgeschlagen. Beispiel 17.12 schaltet sie
+      ab. Vorläufig: so. Vorschlag: so lassen; Flächen mit einem Knick nach
+      oben zeichnet man von Hand.
+- [ ] **Zur Kenntnis – Böschung, Gleitpolygone:** Ein Gleitpolygon lässt
+      sich nicht ausschliessen – das der Polygonsuche hängt am gefundenen
+      Kreis, und wer diesen ausschliesst, bekommt auch ein anderes Polygon.
+      Reicht das gefundene Polygon an den Rand des Schnitts, sagt es kein
+      Hinweis eigens; der des Kreises steht schon da. n_α zählt am Fuss wie
+      m_α bei Bishop mindestens mit 0.2 (nach Vorgabe). Jeder Knick und
+      jeder Schichtwechsel der Gleitfläche ist eine Lamellengrenze, auch
+      wo dabei eine Lamelle nur wenige Zentimeter breit wird. Ein Polygon
+      von Hand muss nicht nach unten gewölbt sein, nur von links nach
+      rechts laufen.
 
 ## Wünsche vom 2026-11-20
 

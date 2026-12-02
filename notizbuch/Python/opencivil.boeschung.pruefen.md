@@ -1,5 +1,5 @@
 ---
-erzeugt: bc04418eba35
+erzeugt: 6a6c5ba6acc8
 art: modul
 tags: [modul]
 ---
@@ -25,7 +25,9 @@ Die Meldungen der Zeichnung, in dieser Folge:
   das Wasser: rot – unter dem Spiegel trüge sie nichts;
 - ein Suchraster, das kein Viereck ist – mit mehr oder weniger als vier
   Ecken, mit einer einspringenden Ecke oder ohne Fläche: rot, aber nur an
-  ihm; der Rest rechnet ([[opencivil.boeschung.pruefen#raster_fehler|raster_fehler]]).
+  ihm; der Rest rechnet ([[opencivil.boeschung.pruefen#raster_fehler|raster_fehler]]);
+- ein Gleitpolygon mit nur einem Punkt oder eines, das zurück läuft: rot,
+  ebenso nur an ihm ([[opencivil.boeschung.pruefen#polygon_fehler|polygon_fehler]]).
 
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere – ein Knoten, den es nicht
@@ -51,6 +53,14 @@ def raster_fehler(r: Suchraster) -> Optional[str]
 ```
 
 Was am Viereck eines Suchrasters nicht stimmt, als Satz – None, wenn es taugt.
+
+### polygon_fehler
+
+```python
+def polygon_fehler(zug: Linie) -> Optional[str]
+```
+
+Was an einem Gleitpolygon nicht stimmt, als Satzteil hinter seinem Namen – None, wenn es taugt.
 
 ### _konvex
 

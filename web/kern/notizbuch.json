@@ -4465,8 +4465,8 @@
       ]
     },
     {
-      "name": "Scherwiderstand eines Gleitkreises",
-      "pfad": "Formelsammlung/Formeln/Scherwiderstand eines Gleitkreises.md",
+      "name": "Scherwiderstand längs der Gleitfläche",
+      "pfad": "Formelsammlung/Formeln/Scherwiderstand längs der Gleitfläche.md",
       "art": "formel",
       "zeichen": [
         "R_d"
@@ -4847,6 +4847,15 @@
     {
       "name": "Sicherheit eines Gleitkreises nach Fellenius",
       "pfad": "Formelsammlung/Formeln/Sicherheit eines Gleitkreises nach Fellenius.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Böschung"
+      ]
+    },
+    {
+      "name": "Sicherheit eines Gleitpolygons nach Janbu",
+      "pfad": "Formelsammlung/Formeln/Sicherheit eines Gleitpolygons nach Janbu.md",
       "art": "formel",
       "zeichen": [],
       "themen": [
@@ -5433,6 +5442,15 @@
     {
       "name": "Treibende Kräfte eines Gleitkreises",
       "pfad": "Formelsammlung/Formeln/Treibende Kräfte eines Gleitkreises.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Böschung"
+      ]
+    },
+    {
+      "name": "Treibende Kräfte eines Gleitpolygons",
+      "pfad": "Formelsammlung/Formeln/Treibende Kräfte eines Gleitpolygons.md",
       "art": "formel",
       "zeichen": [],
       "themen": [
@@ -6282,12 +6300,16 @@
       "stichworte": [
         "schreiben",
         "_rasterzeile",
+        "punkte",
+        "ort",
         "_von_bis",
         "schichttabelle",
         "_hoehen",
         "_grundwasser",
         "angaben",
-        "kreistabelle",
+        "gleittabelle",
+        "_kreisort",
+        "_sicherheiten",
         "_f"
       ]
     },
@@ -6312,11 +6334,23 @@
         "Lamelle",
         "Wasserdruck",
         "Gleitkoerper",
-        "bogen",
+        "Gleitkoerper.kreis",
+        "Gleitkoerper.unten",
+        "Gleitkoerper.linie",
         "gleitkoerper",
+        "_kreiskoerper",
+        "_polygonkoerper",
+        "_wasser",
         "_schnitte",
-        "_bereich",
+        "_kreisbereich",
+        "_kreisenden",
+        "_polygonbereich",
+        "_anfuegen",
+        "_ein_stueck",
+        "_linien",
+        "_kreisstellen",
         "_grenzen",
+        "_paare",
         "_roh"
       ]
     },
@@ -6336,7 +6370,9 @@
         "Schicht",
         "Schicht.name",
         "Gleitkreis",
+        "Gleitkreis.hoehe",
         "Suchraster",
+        "Suchraster.polygonfall",
         "Suchraster.mittelpunkte",
         "Suchraster.radien",
         "_teilung",
@@ -6344,6 +6380,8 @@
         "_bilinear",
         "Flaeche",
         "Boeschung",
+        "Boeschung.mit_kreisen",
+        "Boeschung.mit_polygonen",
         "Boeschung.breite",
         "Boeschung.hoehen",
         "Boeschung.gelaende",
@@ -6353,7 +6391,7 @@
         "Boeschung.schicht_bei",
         "Boeschung.saeule",
         "Boeschung.flaechen",
-        "_kreuzungen",
+        "kreuzungen",
         "_kreuzung"
       ]
     },
@@ -6361,21 +6399,40 @@
       "name": "opencivil.boeschung.nachweis",
       "pfad": "Python/opencivil.boeschung.nachweis.md",
       "art": "modul",
-      "kurz": "der Nachweis des Geländebruchs, je Gleitkreis und Suchraster.",
+      "kurz": "der Nachweis des Geländebruchs, je Gleitkreis, Gleitpolygon und Suchraster.",
       "stichworte": [
-        "Kreisausgang",
+        "Gleitausgang",
         "Gelaendebruch",
         "Gelaendebruch.teilname",
         "Gelaendebruch.pruefe",
         "Gelaendebruch.ansatz",
-        "Gelaendebruch.kreis",
+        "Gelaendebruch.fall",
         "Gelaendebruch.raster",
-        "Gelaendebruch._gleitkreis",
+        "Gelaendebruch.polygonsuche",
+        "Gelaendebruch._gleitkoerper",
+        "_kreisansatz",
+        "_lage",
+        "_wasser",
+        "_treibend",
         "lamellentabelle",
         "_grenzen",
         "_lamellen",
-        "_auskunft",
-        "_m"
+        "_auskunft"
+      ]
+    },
+    {
+      "name": "opencivil.boeschung.polygonsuche",
+      "pfad": "Python/opencivil.boeschung.polygonsuche.md",
+      "art": "modul",
+      "kurz": "vom gefundenen Kreis zu einem ungünstigeren Gleitpolygon.",
+      "stichworte": [
+        "Polygonsuche",
+        "Polygonsuche.angehalten",
+        "polygon_suchen",
+        "_grund",
+        "_innen",
+        "_zug",
+        "_gewoelbt"
       ]
     },
     {
@@ -6386,6 +6443,7 @@
       "stichworte": [
         "zeichnung_pruefen",
         "raster_fehler",
+        "polygon_fehler",
         "_konvex",
         "boden_pruefen",
         "wasser_pruefen",
@@ -6420,12 +6478,12 @@
       "name": "opencivil.boeschung.verfahren",
       "pfad": "Python/opencivil.boeschung.verfahren.md",
       "art": "modul",
-      "kurz": "wie sicher ein Gleitkörper ist: nach Fellenius und nach Bishop.",
+      "kurz": "wie sicher ein Gleitkörper ist: nach Fellenius, Bishop oder Janbu.",
       "stichworte": [
-        "Kreisverfahren",
-        "Kreisverfahren.beschriftung",
-        "Kreisverfahren.erklaerung",
-        "Kreisverfahren.anderes",
+        "Lamellenverfahren",
+        "Lamellenverfahren.beschriftung",
+        "Lamellenverfahren.erklaerung",
+        "Lamellenverfahren.anderes",
         "Teilfaktoren",
         "festigkeit",
         "Anteil",
@@ -6437,8 +6495,12 @@
         "_gesucht",
         "_anteile",
         "_fellenius",
+        "_zaehler",
         "_bishop",
+        "_janbu",
+        "_gehoben",
         "begrenzte",
+        "ziehende",
         "ohne_reibung"
       ]
     },
@@ -6448,10 +6510,22 @@
       "art": "modul",
       "kurz": "eine Böschung im Rechenwerk.",
       "stichworte": [
+        "Gleitergebnis",
+        "Gleitergebnis.flaeche",
+        "Gleitergebnis.name",
+        "Gleitergebnis.zaehlt",
         "Kreisergebnis",
-        "Kreisergebnis.zaehlt",
+        "Kreisergebnis.flaeche",
+        "Kreisergebnis.wer",
+        "Polygonergebnis",
+        "Polygonergebnis.flaeche",
+        "Polygonergebnis.wer",
+        "Polygonsuchergebnis",
+        "Polygonsuchergebnis.name",
+        "Polygonsuchergebnis.zaehlt",
         "Suchergebnis",
         "Suchergebnis.raster",
+        "Suchergebnis.name",
         "Suchergebnis.zaehlt",
         "Boeschungsbefund",
         "Boeschungsbefund.bereit",
@@ -6466,7 +6540,10 @@
         "Boeschungsobjekt.rechnen_und_schreiben",
         "Boeschungsobjekt._schnitt",
         "Boeschungsobjekt._kreis",
+        "Boeschungsobjekt._polygon",
         "Boeschungsobjekt._raster",
+        "Boeschungsobjekt._kreissuche",
+        "Boeschungsobjekt._polygonsuche",
         "_ohne_kreis",
         "_zu_kreisen",
         "schnittrand",
@@ -11007,6 +11084,7 @@
         "BoeschungsschichtEintrag",
         "GrundwasserEintrag",
         "GleitkreisEintrag",
+        "GleitpolygonEintrag",
         "SuchrasterEintrag",
         "BoeschungEintrag",
         "BoeschungEintrag.lagen",
@@ -11014,6 +11092,7 @@
         "BoeschungEintrag.schicht",
         "BoeschungEintrag.grundwasserspiegel",
         "BoeschungEintrag.gleitkreis",
+        "BoeschungEintrag.gleitpolygon",
         "BoeschungEintrag.suchraster"
       ]
     },
@@ -13550,8 +13629,8 @@
       "stichworte": [
         "zeichnung",
         "uebersicht",
-        "_kreis",
-        "_bogen",
+        "_koerper",
+        "_linie",
         "_umriss",
         "_endlich",
         "_raster",

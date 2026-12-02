@@ -1,5 +1,5 @@
 ---
-erzeugt: 2017407c9561
+erzeugt: dd782483ad95
 art: modul
 tags: [modul]
 ---
@@ -12,12 +12,14 @@ tags: [modul]
 Was eine Böschung im Rechenwerk anmeldet: die Zahlen ihres Nachweises
 ([[opencivil.boeschung.verfahren#Konstanten|VORGABEN]]), mit Grundwasser die
 Raumlast ihres Wassers, und eine Prozedur, die ihre Zeichnung prüft
-([[opencivil.boeschung.pruefen|pruefen]]), jeden Gleitkreis von Hand in Lamellen
-schneidet ([[opencivil.boeschung.lamellen|lamellen]]), seine Sicherheit rechnet
+([[opencivil.boeschung.pruefen|pruefen]]), jeden Gleitkreis und jedes
+Gleitpolygon von Hand in Lamellen schneidet
+([[opencivil.boeschung.lamellen|lamellen]]), seine Sicherheit rechnet
 ([[opencivil.boeschung.verfahren|verfahren]]), in jedem Suchraster den
-ungünstigsten Kreis sucht ([[opencivil.boeschung.suche|suche]]) und die
-Herleitung der Böschung schreibt ([[opencivil.boeschung.herleitung|herleitung]]).
-Den Nachweis je Kreis und Raster führt [[opencivil.boeschung.nachweis|nachweis]].
+ungünstigsten Kreis sucht ([[opencivil.boeschung.suche|suche]]) und von ihm
+aus ein ungünstigeres Gleitpolygon ([[opencivil.boeschung.polygonsuche|polygonsuche]])
+und die Herleitung der Böschung schreibt ([[opencivil.boeschung.herleitung|herleitung]]).
+Den Nachweis je Kreis, Polygon und Raster führt [[opencivil.boeschung.nachweis|nachweis]].
 
 
 ## DAS ERGEBNIS
@@ -25,51 +27,156 @@ Den Nachweis je Kreis und Raster führt [[opencivil.boeschung.nachweis|nachweis]
 kommt als Befund in die Lösung ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund]]); Zeichnung,
 Zusammenfassung und Nachweis lesen es dort. Eine Böschung, der etwas fehlt,
 ist ein Befund mit Meldung und keine Ausnahme: der Rest des Projekts
-rechnet weiter. Ein Kreis, der keinen Gleitkörper schneidet, und ein
-Raster, in dem keiner zählt, halten nur sich selbst auf: ihre Meldungen
-stehen bei ihnen ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.zu_kreisen]]).
+rechnet weiter. Ein Kreis oder Polygon, das keinen Gleitkörper schneidet,
+und ein Raster, in dem keiner zählt, halten nur sich selbst auf: ihre
+Meldungen stehen bei ihnen ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.zu_kreisen]]).
 
 
 ## DIE SUCHE
 
 Was sie findet, rechnet die Prozedur danach wie einen Kreis von Hand, mit
-allen Lamellen und beiden Verfahren ([[opencivil.boeschung.werk#Suchergebnis|Suchergebnis]]). Ein
-ausgeschlossener Kreis wird nur geschnitten: sein Gleitkörper begrenzt die
-Suche ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.ausgeschlossen]]).
+allen Lamellen und beiden Verfahren ([[opencivil.boeschung.werk#Suchergebnis|Suchergebnis]]); das
+Gleitpolygon, das sie von dort aus findet, wie eines von Hand, nach Janbu
+([[opencivil.boeschung.werk#Polygonsuchergebnis|Polygonsuchergebnis]]). Ein ausgeschlossener Kreis wird nur
+geschnitten: sein Gleitkörper begrenzt die Suche
+([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.ausgeschlossen]]).
 
 
 ## NOCH OHNE
 
-Polygone, Wand, Anker, rasche Absenkung und Erdbeben kommen in den nächsten
-Schritten (Plan vom 2026-11-27, Schritt 15 d–g).
+Wand, Anker, rasche Absenkung und Erdbeben kommen in den nächsten Schritten
+(Plan vom 2026-11-27, Schritt 15 e–g).
 
 ## Inhalt
 
-### Kreisergebnis
+### Gleitergebnis
 
 ```python
-@dataclass
-class Kreisergebnis
+@dataclass(kw_only=True)
+class Gleitergebnis
 ```
 
-Was ein Gleitkreis ergab: sein Gleitkörper und wie sicher er ist – oder,
-warum er keinen schneidet ([[opencivil.boeschung.werk#Kreisergebnis|grund]]).
+Was eine Gleitfläche ergab: ihr Gleitkörper und wie sicher er ist –
+oder, warum sie keinen schneidet ([[opencivil.boeschung.werk#Gleitergebnis|grund]]).
 
-- `kreis: Gleitkreis`
 - `koerper: Optional[Gleitkoerper] = None`
-- `grund: str = ''` – Warum er keinen Gleitkörper schneidet, als Satzteil – leer, wo er einen hat.
-- `bemessung: Optional[Sicherheit] = None` – Nach dem gewählten Verfahren, mit den Bemessungswerten der Festigkeit: F(X_d).
-- `vergleich: Optional[Sicherheit] = None` – Nach dem anderen Verfahren, ebenso – zum Vergleich.
-- `charakteristisch: Optional[Sicherheit] = None` – Nach dem gewählten Verfahren, mit den charakteristischen Werten – zur Auskunft.
+- `grund: str = ''` – Warum sie keinen Gleitkörper schneidet, als Satzteil – leer, wo sie einen hat.
+- `bemessung: Optional[Sicherheit] = None` – Nach dem Verfahren, mit den Bemessungswerten der Festigkeit: F(X_d).
+- `charakteristisch: Optional[Sicherheit] = None` – Nach dem Verfahren, mit den charakteristischen Werten – zur Auskunft.
+- `vergleich: Optional[Sicherheit] = None` – Beim Kreis nach dem anderen Verfahren, mit den Bemessungswerten – zum Vergleich; ein Polygon rechnet nur nach Janbu.
 
-#### Kreisergebnis.zaehlt
+#### Gleitergebnis.flaeche
+
+```python
+@property
+def flaeche(self) -> Gleitflaeche
+```
+
+Die Gleitfläche: der Kreis oder der Polygonzug.
+
+#### Gleitergebnis.name
+
+```python
+@property
+def name(self) -> str
+```
+
+#### Gleitergebnis.zaehlt
 
 ```python
 @property
 def zaehlt(self) -> bool
 ```
 
-Ob er einen Gleitkörper hat, der ein Urteil gibt.
+Ob sie einen Gleitkörper hat, der ein Urteil gibt.
+
+### Kreisergebnis
+
+```python
+@dataclass
+class Kreisergebnis(Gleitergebnis)
+```
+
+Was ein Gleitkreis ergab – nach dem gewählten Verfahren und zum Vergleich nach dem anderen.
+
+- `kreis: Gleitkreis`
+
+#### Kreisergebnis.flaeche
+
+```python
+@property
+def flaeche(self) -> Gleitkreis
+```
+
+#### Kreisergebnis.wer
+
+```python
+@property
+def wer(self) -> str
+```
+
+Wie ein Satz über ihn beginnt: «Der Gleitkreis G1».
+
+### Polygonergebnis
+
+```python
+@dataclass
+class Polygonergebnis(Gleitergebnis)
+```
+
+Was ein Gleitpolygon ergab – nach Janbu.
+
+- `polygon: Linie`
+
+#### Polygonergebnis.flaeche
+
+```python
+@property
+def flaeche(self) -> Linie
+```
+
+#### Polygonergebnis.wer
+
+```python
+@property
+def wer(self) -> str
+```
+
+Wie ein Satz über es beginnt: «Das Gleitpolygon P1».
+
+### Polygonsuchergebnis
+
+```python
+@dataclass
+class Polygonsuchergebnis
+```
+
+Was die Polygonsuche eines Suchrasters ergab: die Suche
+([[opencivil.boeschung.polygonsuche#Polygonsuche|Polygonsuche]]) und das
+Gleitpolygon, das sie fand, gerechnet wie eines von Hand – oder, warum
+keines zählt ([[opencivil.boeschung.werk#Polygonsuchergebnis|grund]]).
+
+- `raster: Suchraster`
+- `suche: Optional[Polygonsuche] = None`
+- `kreis: Optional[Kreisergebnis] = None` – Der Kreis, den das Raster fand und von dem die Suche ausging.
+- `polygon: Optional[Polygonergebnis] = None`
+- `grund: str = ''` – Warum keines zählt, als Satz – leer, wo eines zählt.
+
+#### Polygonsuchergebnis.name
+
+```python
+@property
+def name(self) -> str
+```
+
+#### Polygonsuchergebnis.zaehlt
+
+```python
+@property
+def zaehlt(self) -> bool
+```
+
+Ob die Suche ein Gleitpolygon fand, das ein Urteil gibt.
 
 ### Suchergebnis
 
@@ -80,19 +187,28 @@ class Suchergebnis
 
 Was ein Suchraster ergab: die Suche ([[opencivil.boeschung.suche#Rasterergebnis|Rasterergebnis]])
 und der Kreis, den sie fand, gerechnet wie einer von Hand – oder, warum
-keiner zählt ([[opencivil.boeschung.werk#Suchergebnis|grund]]).
+keiner zählt ([[opencivil.boeschung.werk#Suchergebnis|grund]]) –, dazu das Gleitpolygon, das sie von ihm
+aus fand.
 
 - `suche: Rasterergebnis`
 - `kreis: Optional[Kreisergebnis] = None`
 - `grund: str = ''` – Warum im Raster kein Kreis zählt, als Satz – leer, wo einer zählt.
 - `ausschluss: Optional[Gleitkreis] = None` – Der Gleitkreis, der den gefundenen ausschlösse ([[opencivil.boeschung.suche#ausschliessend|ausschliessend]]).
 - `schnittrand: bool = False` – Ob der gefundene Gleitkörper bis an den Rand des Schnitts reicht.
+- `polygon: Optional[Polygonsuchergebnis] = None` – Was die Polygonsuche ergab – None, wo das Raster keine verlangt.
 
 #### Suchergebnis.raster
 
 ```python
 @property
 def raster(self) -> Suchraster
+```
+
+#### Suchergebnis.name
+
+```python
+@property
+def name(self) -> str
 ```
 
 #### Suchergebnis.zaehlt
@@ -111,19 +227,20 @@ Ob die Suche einen Gleitkörper fand, der ein Urteil gibt.
 class Boeschungsbefund
 ```
 
-Was die Rechnung fand: die Böschung, ihre Meldungen und ihre Gleitkreise.
+Was die Rechnung fand: die Böschung, ihre Meldungen, ihre Gleitkreise und Gleitpolygone.
 
 - `boeschung: Boeschung`
 - `meldungen: List[Meldung]` – Was an der Zeichnung und am Boden falsch ist oder fehlt – die der Beschreibung zuerst.
 - `gezeichnet: bool = False` – Ob sich ihre Linien lesen lassen: keine Meldung zur Zeichnung hält sie auf.
-- `verfahren: Kreisverfahren = Kreisverfahren.BISHOP`
+- `verfahren: Lamellenverfahren = Lamellenverfahren.BISHOP` – Wie die Gleitkreise gerechnet werden – die Gleitpolygone nach Janbu.
 - `faktoren: Teilfaktoren = CHARAKTERISTISCH` – Die Partialfaktoren des Bodens, mit denen der Nachweis rechnet.
 - `gamma_R: float = 1.0`
 - `gamma_w: float = 0.0` – Die Raumlast des Wassers in kN/m³ – null ohne Grundwasserspiegel.
 - `kreise: List[Kreisergebnis] = field(default_factory=list)` – Je Gleitkreis von Hand sein Ergebnis – leer, solange die Böschung nicht rechnet.
+- `polygone: List[Polygonergebnis] = field(default_factory=list)` – Je Gleitpolygon von Hand sein Ergebnis – ebenso.
 - `raster: List[Suchergebnis] = field(default_factory=list)` – Je Suchraster, was die Suche fand – leer, solange die Böschung nicht rechnet.
 - `ausgeschlossen: List[Kreisergebnis] = field(default_factory=list)` – Je ausgeschlossener Kreis sein Gleitkörper, ohne Sicherheit.
-- `zu_kreisen: List[Meldung] = field(default_factory=list)` – Je Kreis, der keinen Gleitkörper schneidet, und je Raster, in dem keiner zählt, warum – rot, aber nur an ihm; grau, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
+- `zu_kreisen: List[Meldung] = field(default_factory=list)` – Je Kreis oder Polygon, das keinen Gleitkörper schneidet, und je Raster, in dem keiner zählt, warum – rot, aber nur an ihm; grau, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 
 #### Boeschungsbefund.bereit
 
@@ -148,7 +265,7 @@ Das Ergebnis des Kreises `name`.
 def fall(self, name: str) -> Fall
 ```
 
-Das Ergebnis des Kreises oder Rasters `name`.
+Das Ergebnis des Kreises, Polygons oder Rasters `name`, oder der Polygonsuche eines Rasters.
 
 ### BoeschungsProzedur
 
@@ -201,11 +318,11 @@ Was ein Lauf rechnen muss: die Böschung.
 def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
 
-Die Böschung geprüft, ihre Gleitkreise gerechnet, die Herleitung
-geschrieben. Stimmt schon ihre Beschreibung nicht – ein Verweis ins
-Leere, eine doppelte Kennung –, sagt sie nur das: eine halb gebaute
-Zeichnung zu prüfen, führte in die Irre, etwa mit «noch keine
-Schicht», wo eine gezeichnet ist.
+Die Böschung geprüft, ihre Gleitkreise und Gleitpolygone gerechnet,
+die Herleitung geschrieben. Stimmt schon ihre Beschreibung nicht –
+ein Verweis ins Leere, eine doppelte Kennung –, sagt sie nur das:
+eine halb gebaute Zeichnung zu prüfen, führte in die Irre, etwa mit
+«noch keine Schicht», wo eine gezeichnet ist.
 
 #### Boeschungsobjekt._schnitt
 
@@ -225,6 +342,15 @@ def _kreis(cls, befund: Boeschungsbefund, kreis: Gleitkreis) -> Kreisergebnis
 
 Ein Gleitkreis, gerechnet – siehe [[opencivil.boeschung.werk#Kreisergebnis|Kreisergebnis]].
 
+#### Boeschungsobjekt._polygon
+
+```python
+@staticmethod
+def _polygon(befund: Boeschungsbefund, zug: Linie) -> Polygonergebnis
+```
+
+Ein Gleitpolygon, gerechnet nach Janbu – siehe [[opencivil.boeschung.werk#Polygonergebnis|Polygonergebnis]].
+
 #### Boeschungsobjekt._raster
 
 ```python
@@ -233,7 +359,26 @@ def _raster(cls, befund: Boeschungsbefund, raster: Suchraster, aussen: Sequence[
 ```
 
 Ein Suchraster: die Suche und der Kreis, den sie fand, ganz gerechnet
-– ohne Suche, wo es kein Viereck ist.
+– ohne Suche, wo es kein Viereck ist –, dazu, wo verlangt, die
+Polygonsuche von ihm aus.
+
+#### Boeschungsobjekt._kreissuche
+
+```python
+@classmethod
+def _kreissuche(cls, befund: Boeschungsbefund, raster: Suchraster, aussen: Sequence[Gleitkoerper]) -> Suchergebnis
+```
+
+Die Suche eines Rasters und der Kreis, den sie fand.
+
+#### Boeschungsobjekt._polygonsuche
+
+```python
+@classmethod
+def _polygonsuche(cls, befund: Boeschungsbefund, s: Suchergebnis, aussen: Sequence[Gleitkoerper]) -> Polygonsuchergebnis
+```
+
+Vom Kreis aus, den das Raster fand, das ungünstigste Gleitpolygon – siehe [[opencivil.boeschung.werk#Polygonsuchergebnis|Polygonsuchergebnis]].
 
 ### _ohne_kreis
 
@@ -249,7 +394,7 @@ Warum im Raster kein Kreis zählt, als Satz – je Grund, wie viele.
 def _zu_kreisen(befund: Boeschungsbefund) -> List[Meldung]
 ```
 
-Die Meldungen an den Kreisen und Rastern – siehe [[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.zu_kreisen]].
+Die Meldungen an den Kreisen, Polygonen und Rastern – siehe [[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.zu_kreisen]].
 
 ### schnittrand
 
@@ -271,13 +416,14 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 ## Konstanten
 
 - `THEMA = 'Böschung'` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
-- `Fall = Union[Kreisergebnis, Suchergebnis]` – Ein Fall des Nachweises: ein Gleitkreis von Hand oder ein Suchraster.
+- `Fall = Union[Kreisergebnis, Polygonergebnis, Suchergebnis, Polygonsuchergebn…` – Ein Fall des Nachweises: ein Gleitkreis oder Gleitpolygon von Hand, ein Suchraster, seine Polygonsuche.
 
 ## Braucht
 
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
+- [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.pruefen]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]

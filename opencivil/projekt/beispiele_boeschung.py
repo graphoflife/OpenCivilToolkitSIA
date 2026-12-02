@@ -24,17 +24,20 @@ def boeschungen(p: Projekt) -> None:
     Höhe des Fusses. Der Fuss ist ein Knoten beider Linien: das Gelände und
     der Spiegel gehen durch ihn. Ein Gleitkreis um (16, 15) mit r = 12.5 m
     tritt oben auf der Krone ein, unten kurz nach dem Fuss aus und streift
-    den Ton. Darüber ein Suchraster von (10, 12) bis (24, 20) mit Radien von
-    6 bis 16 m: es findet einen ungünstigeren Kreis, F = 1.49 statt 1.69.
-    Sein Gleitkörper reicht bis an den linken Rand des Schnitts; das sagt
-    ein grauer Hinweis. Gerechnet nach Bishop.
+    den Ton. Ein Gleitpolygon gleitet 0.2 m unter der Oberkante des Tons.
+    Darüber ein Suchraster von (10, 12) bis (24, 20) mit Radien von 6 bis
+    16 m: es findet einen ungünstigeren Kreis, F = 1.49 statt 1.69, und von
+    ihm aus nach Janbu ein Gleitpolygon tiefer im Ton, F = 1.19. Der
+    Gleitkörper des Kreises reicht bis an den linken Rand des Schnitts; das
+    sagt ein grauer Hinweis. Die Kreise gerechnet nach Bishop.
 
     Dazu der Hang aus Beispiel 17.12 des Buchs, nach Fellenius: 5 m hoch,
     1 : 1.6, der Kreis um (4, 7) mit R = 8.07 m. Mit charakteristischen
     Werten gibt das Buch F = 1.66, aus gerundeten Summen; das Werkzeug sagt
     es zur Auskunft unter dem Nachweis. Ein Suchraster von (0, 6) bis
     (10, 14) mit Radien von 5 bis 15 m findet einen Kreis mit F = 1.08
-    statt 1.28.
+    statt 1.28 -- ohne Polygonsuche: in einem homogenen Boden dürfen es
+    Kreise allein sein (SIA 267:2013, 14.4.3.4).
     """
     b = p.boeschung("Hang")
     b.beschreibung = "Ein Hang 1 : 2 über einer Tonschicht, das Grundwasser auf der Höhe des Fusses."
@@ -42,9 +45,10 @@ def boeschungen(p: Projekt) -> None:
     b.schicht([(0, 4), (30, 2)], gamma=19.0, gamma_g=19.5, verhalten=Verhalten.UNDRAINIERT, s_u=40.0)
     b.grundwasserspiegel([(0, 6), (15, 5), (20, 5), (30, 5)])
     b.gleitkreis((16, 15), r=12.5)
+    b.gleitpolygon([(5, 11), (8, 3.25), (20, 2.45), (27, 6)])
     b.suchraster([(10, 12), (24, 20)], r_min=6.0, r_max=16.0)
     b = p.boeschung("Beispiel 17.12", verfahren="fellenius")
     b.beschreibung = "Der Hang aus Beispiel 17.12 des Buchs von Lang, Huder, Amann und Puzrin, nach Fellenius."
     b.schicht([(-5, 0), (0, 0), (8, 5), (20, 5)], gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
     b.gleitkreis((4, 7), r=8.07)
-    b.suchraster([(0, 6), (10, 14)])
+    b.suchraster([(0, 6), (10, 14)], polygon=False)

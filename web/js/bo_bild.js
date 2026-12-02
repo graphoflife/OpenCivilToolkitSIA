@@ -5,22 +5,28 @@
  * Reiter «Diagramme»: je Schicht ihre Fläche, getönt in einer eigenen Farbe,
  * darüber die Linie ihrer Oberkante mit ihrem Namen, der
  * Grundwasserspiegel blau gestrichelt mit seinem Zeichen, je Gleitkreis
- * sein Mittelpunkt und je Suchraster sein Viereck. Beide Bilder rufen
- * dieselbe Funktion, jedes mit seiner Ansicht `v` (cad_ansicht.js).
+ * sein Mittelpunkt, je Gleitpolygon sein Zug und je Suchraster sein
+ * Viereck. Beide Bilder rufen dieselbe Funktion, jedes mit seiner Ansicht
+ * `v` (cad_ansicht.js).
  *
  * DIE GLEITKREISE: schneidet einer einen Gleitkörper, zeigt der Kern
- * (`kreise`, boeschungsdaten.py) seine Gleitfläche als Bogen, die Grenzen
+ * (`koerper`, boeschungsdaten.py) seine Gleitfläche als Bogen, die Grenzen
  * der Lamellen und F -- grün, wo der Nachweis erfüllt ist, rot, wo nicht.
  * Ohne Gleitkörper und solange er gewählt ist, steht der ganze Kreis
  * gestrichelt da: so sieht man, wo er liegt. Ein Kreis, der ausschliesst,
  * zeigt seinen Gleitkörper grau getönt (`ausgeschlossen`).
+ *
+ * DIE GLEITPOLYGONE: ihr Zug steht gestrichelt da, Punkt um Punkt, und
+ * darüber wie beim Kreis die Gleitfläche mit Lamellen und F, wo er einen
+ * Gleitkörper schneidet -- ohne Radien.
  *
  * DIE SUCHRASTER: je Zelle zwischen vier Mittelpunkten die Farbe ihres
  * mittleren F, je Mittelpunkt ein Punkt in der Farbe seines F -- des
  * kleinsten seiner Radien --, darüber die Linien gleichen F mit ihrer Zahl;
  * kräftig, wo F am kleinsten ist, weiss ab dem oberen Ende der Skala, die
  * für alle Raster gilt (`skala`). Der Kreis, den eines fand, steht wie ein
- * Gleitkreis da, mit dem Namen des Rasters.
+ * Gleitkreis da, mit dem Namen des Rasters; das Gleitpolygon seiner
+ * Polygonsuche wie eines von Hand.
  *
  * DIE FLÄCHEN kommen vom Kern (`flaechen`, boeschungsdaten.py): wie weit
  * eine Schicht hinunter reicht -- bis zur nächsten Linie, die unterste bis
@@ -61,15 +67,15 @@ function mitteImBild(v, punkte) {
   return [(best[0][0] + best[1][0]) / 2, (best[0][1] + best[1][1]) / 2];
 }
 
-/** Wie es um einen Gleitkreis des Kerns steht: erfüllt, nicht erfüllt -- oder ohne Einwirkung. */
+/** Wie es um einen Gleitkörper des Kerns steht: erfüllt, nicht erfüllt -- oder ohne Einwirkung. */
 const urteilVon = (k) => {
   if (k.F === null) return 'ohne';
   return k.erfuellt ? 'erfuellt' : 'verfehlt';
 };
 
 /**
- * Was der Kern zu einem Gleitkreis mit Gleitkörper sagt, in einem Satz --
- * im Fenster wie im Titel seines Bogens.
+ * Was der Kern zu einem Gleitkreis oder Gleitpolygon mit Gleitkörper sagt,
+ * in einem Satz -- im Fenster wie im Titel seiner Gleitfläche.
  */
 export function kreisText(k) {
   if (k.F === null) return 'Nichts treibt den Gleitkörper: Keine Einwirkung → kein Nachweis.';
@@ -80,16 +86,27 @@ export function kreisText(k) {
 /** F als Wort neben dem Namen eines Kreises: «F = 1.16» -- oder «keine Einwirkung». */
 const fWort = (k) => (k.F === null ? 'keine Einwirkung' : `F = ${zahlText(k.F, 2)}`);
 
-/** Ein Gleitkörper des Kerns `k`: die Grenzen seiner Lamellen, die Radien zu seinen Enden, die Gleitfläche. */
+/**
+ * Ein Gleitkörper des Kerns `k`: die Grenzen seiner Lamellen, beim Kreis
+ * die Radien zu seinen Enden, die Gleitfläche.
+ */
 function gleitkoerper(v, k, titel) {
   const g = svgEl('g');
   for (const [xs, unten, oben] of k.lamellen) {
     g.append(svgEl('path', { d: pfad(v, [[xs, unten], [xs, oben]], false), class: 'bo-lamelle' }));
   }
-  const radien = [k.bogen[0], k.mitte, k.bogen[k.bogen.length - 1]];
-  g.append(svgEl('path', { d: pfad(v, radien, false), class: 'bo-radius' }));
-  g.append(mitTitel(svgEl('path', { d: pfad(v, k.bogen, false), class: 'bo-gleitflaeche' }), titel));
+  if (k.mitte) {
+    const radien = [k.linie[0], k.mitte, k.linie[k.linie.length - 1]];
+    g.append(svgEl('path', { d: pfad(v, radien, false), class: 'bo-radius' }));
+  }
+  g.append(mitTitel(svgEl('path', { d: pfad(v, k.linie, false), class: 'bo-gleitflaeche' }), titel));
   return g;
+}
+
+/** Der Name eines Gleitpolygons, unter der Mitte der längsten Strecke seines Zugs `punkte`. */
+function polygonname(v, punkte, name) {
+  const [x, y] = mitteImBild(v, punkte);
+  return text(x, y + 14, name, 'bo-kreisname');
 }
 
 /** Der Mittelpunkt `m` eines Kreises als Kreuz, daneben sein Name. */
@@ -106,14 +123,14 @@ function mittelpunkt(v, m, name) {
  * getönt; ohne ihn, oder gewählt, der ganze Kreis gestrichelt.
  */
 function kreisbild(v, modell, lagen, {
-  kreise, ausgeschlossen, fehler, texte, alt, gewaehlt,
+  koerper: alle, ausgeschlossen, fehler, texte, alt, gewaehlt,
 }) {
   const g = svgEl('g', { class: 'bo-kreise' });
   for (const kreis of modell.gleitkreise || []) {
     const m = lagen.get(kreis.knoten);
     if (!m) continue;
     const aus = Boolean(kreis.ausschliessen);
-    const k = aus ? null : kreise.find((x) => x.name === kreis.kennung);
+    const k = aus ? null : alle.find((x) => x.name === kreis.kennung);
     const koerper = aus ? ausgeschlossen.find((x) => x.name === kreis.kennung) : null;
     const urteil = fehler(kreis.kennung) ? 'fehler' : (aus && 'aus') || (k && urteilVon(k)) || 'offen';
     const teil = svgEl('g', { class: `bo-kreis ist-${urteil}${(k || koerper) && alt ? ' ist-alt' : ''}` });
@@ -133,6 +150,30 @@ function kreisbild(v, modell, lagen, {
     const name = (aus && `${kreis.kennung} · ausgeschlossen`) || (k && `${kreis.kennung} · ${fWort(k)}`)
       || kreis.kennung;
     teil.append(...mittelpunkt(v, m, name));
+    g.append(teil);
+  }
+  return g;
+}
+
+/**
+ * Die Gleitpolygone: je eines sein Zug gestrichelt -- rot, was der Kern an
+ * ihm beanstandet --, mit Gleitkörper darüber die Gleitfläche, die Grenzen
+ * der Lamellen und F neben dem Namen.
+ */
+function polygonbild(v, modell, lagen, {
+  koerper, fehler, texte, alt,
+}) {
+  const g = svgEl('g', { class: 'bo-kreise' });
+  for (const zug of modell.polygone || []) {
+    const punkte = ortVon(lagen, zug.knoten);
+    if (!punkte) continue;
+    const k = koerper.find((x) => x.name === zug.kennung);
+    const urteil = fehler(zug.kennung) ? 'fehler' : (k && urteilVon(k)) || 'offen';
+    const teil = svgEl('g', { class: `bo-kreis ist-${urteil}${k && alt ? ' ist-alt' : ''}` });
+    const titel = [`Gleitpolygon ${zug.kennung}, nach Janbu`, ...(k ? [kreisText(k)] : []), ...texte(zug.kennung)];
+    teil.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: 'bo-kreisumriss' }), titel));
+    if (k) teil.append(gleitkoerper(v, k, titel));
+    teil.append(polygonname(v, punkte, k ? `${zug.kennung} · ${fWort(k)}` : zug.kennung));
     g.append(teil);
   }
   return g;
@@ -196,9 +237,9 @@ function farbfeld(v, kern, skala) {
 
 /**
  * Die Suchraster: je eines sein Viereck gestrichelt mit Namen -- rot, was
- * der Kern an ihm beanstandet --, darin sein Farbfeld (`raster`, vom Kern)
- * und der Kreis, den es fand. `unten` liegt unter den Linien der Schichten,
- * `oben` bei den Gleitkreisen.
+ * der Kern an ihm beanstandet --, darin sein Farbfeld (`raster`, vom Kern),
+ * der Kreis, den es fand, und das Gleitpolygon seiner Polygonsuche. `unten`
+ * liegt unter den Linien der Schichten, `oben` bei den Gleitkreisen.
  */
 function rasterbild(v, modell, lagen, {
   raster, skala, fehler, texte, alt,
@@ -217,11 +258,19 @@ function rasterbild(v, modell, lagen, {
       unten.append(text(x, y - 6, r.kennung, `bo-rastername${rot}`, 'start'));
     }
     const k = kern?.kreis;
-    if (!k) continue;
-    const teil = svgEl('g', { class: `bo-kreis ist-${urteilVon(k)}${alt ? ' ist-alt' : ''}` });
-    teil.append(gleitkoerper(v, k, [`Der ungünstigste Kreis des Suchrasters ${r.kennung}, `
-      + `r = ${zahlText(k.r, 2)} m`, kreisText(k)]), ...mittelpunkt(v, k.mitte, `${r.kennung} · ${fWort(k)}`));
-    oben.append(teil);
+    if (k) {
+      const teil = svgEl('g', { class: `bo-kreis ist-${urteilVon(k)}${alt ? ' ist-alt' : ''}` });
+      teil.append(gleitkoerper(v, k, [`Der ungünstigste Kreis des Suchrasters ${r.kennung}, `
+        + `r = ${zahlText(k.r, 2)} m`, kreisText(k)]), ...mittelpunkt(v, k.mitte, `${r.kennung} · ${fWort(k)}`));
+      oben.append(teil);
+    }
+    const z = kern?.polygon;
+    if (z) {
+      const teil = svgEl('g', { class: `bo-kreis ist-${urteilVon(z)}${alt ? ' ist-alt' : ''}` });
+      teil.append(gleitkoerper(v, z, [`Das ungünstigste Gleitpolygon vom Kreis des Suchrasters ${r.kennung} aus, `
+        + 'nach Janbu', kreisText(z)]), polygonname(v, z.linie, `${z.name} · ${fWort(z)}`));
+      oben.append(teil);
+    }
   }
   return { unten, oben };
 }
@@ -229,15 +278,16 @@ function rasterbild(v, modell, lagen, {
 /**
  * Die Böschung `modell` (der Eintrag) in der Ansicht `v`: die Flächen des
  * Kerns, die Suchraster, die Linien der Schichten, der Grundwasserspiegel,
- * die Gleitkreise und die Namen. `fehler(kennung)` und `texte(kennung)`
- * sind die Meldungen des Kerns (meldungenJe, cad_app.js) -- rot, was er
- * beanstandet; `boden(schicht)` sagt in Worten, was ihr Boden ist;
- * `kreise`, `raster`, `skala` und `ausgeschlossen` sind die Gleitkörper,
- * Farbfelder und ausgeschlossenen Körper des Kerns; `alt`, ob sie zu einer
- * früheren Zeichnung gehören; `gewaehlt(kennung)`, ob ein Kreis gewählt ist.
+ * die Gleitpolygone, die Gleitkreise und die Namen. `fehler(kennung)` und
+ * `texte(kennung)` sind die Meldungen des Kerns (meldungenJe, cad_app.js)
+ * -- rot, was er beanstandet; `boden(schicht)` sagt in Worten, was ihr
+ * Boden ist; `koerper`, `raster`, `skala` und `ausgeschlossen` sind die
+ * Gleitkörper der Kreise und Polygone, die Farbfelder und die
+ * ausgeschlossenen Körper des Kerns; `alt`, ob sie zu einer früheren
+ * Zeichnung gehören; `gewaehlt(kennung)`, ob ein Kreis gewählt ist.
  */
 export function boeschung(v, modell, {
-  fehler = () => false, texte = () => [], flaechen = [], kreise = [], raster = [], skala = null,
+  fehler = () => false, texte = () => [], flaechen = [], koerper = [], raster = [], skala = null,
   ausgeschlossen = [], alt = false, boden = () => '', gewaehlt = () => false,
 } = {}) {
   const g = svgEl('g', { class: 'bo-modell' });
@@ -272,8 +322,10 @@ export function boeschung(v, modell, {
   const suche = rasterbild(v, modell, lagen, {
     raster, skala, fehler, texte, alt,
   });
-  g.append(flaechenGruppe, suche.unten, linien, wasser, kreisbild(v, modell, lagen, {
-    kreise, ausgeschlossen, fehler, texte, alt, gewaehlt,
+  g.append(flaechenGruppe, suche.unten, linien, wasser, polygonbild(v, modell, lagen, {
+    koerper, fehler, texte, alt,
+  }), kreisbild(v, modell, lagen, {
+    koerper, ausgeschlossen, fehler, texte, alt, gewaehlt,
   }), suche.oben, namen);
   return g;
 }
@@ -281,9 +333,12 @@ export function boeschung(v, modell, {
 /** So breit ist ein Bild auf seiner Karte, und so hoch höchstens und mindestens -- px. */
 const BILD = { breite: 720, hoehe: [240, 520], rand: 40 };
 
-/** Die Gleitkörper des Kerns, die nachgewiesen werden: die der Kreise von Hand und die der Suchraster. */
-export const alleKreise = (daten) => [...(daten?.kreise || []), ...(daten?.raster || []).map((r) => r.kreis)
-  .filter(Boolean)];
+/**
+ * Die Gleitkörper des Kerns, die nachgewiesen werden: die der Kreise und
+ * Polygone von Hand und die der Suchraster mit ihrer Polygonsuche.
+ */
+const alleKoerper = (daten) => [...(daten?.koerper || []),
+  ...(daten?.raster || []).flatMap((r) => [r.kreis, r.polygon]).filter(Boolean)];
 
 /**
  * Die Böschung als Bild, fest im Massstab -- über die Flächen, Farbfelder
@@ -293,7 +348,7 @@ export const alleKreise = (daten) => [...(daten?.kreise || []), ...(daten?.raste
 export function boeschungBild(modell, daten, boden) {
   const punkte = (modell.knoten || []).map((k) => [k.x, k.y]);
   for (const f of daten?.flaechen || []) punkte.push(...f.ecken);
-  for (const k of alleKreise(daten)) punkte.push(...k.bogen, k.mitte);
+  for (const k of alleKoerper(daten)) punkte.push(...k.linie, ...(k.mitte ? [k.mitte] : []));
   for (const r of daten?.raster || []) punkte.push(...r.punkte.flat());
   const umriss = umrissVon(punkte, [[0, 0], [30, 15]]);
   const [[x0, y0], [x1, y1]] = umriss;
@@ -306,7 +361,7 @@ export function boeschungBild(modell, daten, boden) {
   einpassen(v, umriss, { rand: BILD.rand });
   const svg = svgEl('svg', { viewBox: `0 0 ${BILD.breite} ${hoehe.toFixed(0)}`, class: 'gb-bild bo-bild' });
   svg.append(boeschung(v, modell, {
-    flaechen: daten?.flaechen || [], kreise: daten?.kreise || [], raster: daten?.raster || [],
+    flaechen: daten?.flaechen || [], koerper: daten?.koerper || [], raster: daten?.raster || [],
     skala: daten?.skala || null, ausgeschlossen: daten?.ausgeschlossen || [], boden,
   }));
   return svg;
@@ -319,7 +374,7 @@ export function boeschungBild(modell, daten, boden) {
  * vom Kern, `daten`).
  */
 export function boeschungLegende(modell, boden, daten) {
-  const kreise = alleKreise(daten);
+  const koerper = alleKoerper(daten);
   const probe = (inhalt, wort) => {
     const svg = svgEl('svg', { viewBox: '0 0 26 14', width: 26, height: 14, 'aria-hidden': 'true' });
     svg.append(inhalt);
@@ -333,7 +388,7 @@ export function boeschungLegende(modell, boden, daten) {
       ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser' }), 'Grundwasserspiegel') : null,
     ...[['erfuellt', 'Gleitfläche, erfüllt'], ['verfehlt', 'Gleitfläche, nicht erfüllt'],
       ['ohne', 'Gleitfläche ohne Einwirkung']]
-      .filter(([urteil]) => kreise.some((k) => urteilVon(k) === urteil))
+      .filter(([urteil]) => koerper.some((k) => urteilVon(k) === urteil))
       .map(([urteil, wort]) => {
         const g = svgEl('g', { class: `bo-kreis ist-${urteil}` });
         g.append(svgEl('path', { d: 'M1 3Q13 17 25 5', class: 'bo-gleitflaeche' }));

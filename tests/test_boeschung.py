@@ -258,7 +258,7 @@ class TestDieZeichnung(unittest.TestCase):
         # Grau nur, dass der Körper, den das Suchraster fand, an den linken Rand des Schnitts reicht.
         self.assertEqual([(m["elemente"], m["fehler"], m["text"][:40]) for m in u["meldungen"]],
                          [(["R1"], False, "Der Gleitkörper, den das Suchraster R1 f")])
-        self.assertEqual([k["name"] for k in u["kreise"]], ["G1"])
+        self.assertEqual([k["name"] for k in u["koerper"]], ["G1", "P1"])
         # Ein Viertel der Höhe von 2 bis 10 m, mindestens 2 m, unter den tiefsten Punkt.
         self.assertEqual(u["unten"], 0.0)
         self.assertEqual([f["schicht"] for f in u["flaechen"]], ["S1", "S2"] * 3)

@@ -20,18 +20,25 @@
  * für den gewählten. Ein Schalter macht aus ihm einen, der ausschliesst:
  * er wird nicht nachgewiesen, sein Gleitkörper begrenzt die Suche.
  *
+ * DAS GLEITPOLYGON: eine Gleitfläche als Linienzug, Punkt um Punkt, etwa
+ * längs einer weichen Schicht; beide Enden auf oder über dem Gelände.
+ * Gerechnet wird es nach Janbu, Felder hat es keine.
+ *
  * DAS SUCHRASTER: ein Viereck aus zwei Ecken -- oder Ecke um Ecke --, darin
  * die Mittelpunkte der Kreise; ihre Zahl, die Radien und t_min gibt die
- * Leiste. Den Kreis, den es fand, schliesst ein Knopf dort aus: er legt
- * einen Gleitkreis an, der ausschliesst, so wie der Kern ihn vorschlägt
- * (`ausschluss`, boeschungsdaten.py) -- gerechnet wird er nicht hier.
+ * Leiste, dazu zwei Schalter: ob vom ungünstigsten Kreis aus weiter
+ * gesucht wird und ob von ihm aus ein Gleitpolygon. Den Kreis, den es
+ * fand, schliesst ein Knopf dort aus: er legt einen Gleitkreis an, der
+ * ausschliesst, so wie der Kern ihn vorschlägt (`ausschluss`,
+ * boeschungsdaten.py) -- gerechnet wird er nicht hier.
  *
  * WAS DER KERN SAGT:
  * Anfrage `boeschung_zeichnung`: die Meldungen, je Schicht ihre Fläche --
- * wie weit sie hinunter reicht, weiss nur er --, je Gleitkreis sein
- * Gleitkörper mit F und je Suchraster sein Farbfeld und der Kreis, den es
- * fand. Sie gelten nur, solange die Zeichnung dieselbe ist, nach der
- * gefragt wurde; bis die nächste Antwort da ist, stehen sie blass.
+ * wie weit sie hinunter reicht, weiss nur er --, je Gleitkreis und
+ * Gleitpolygon sein Gleitkörper mit F und je Suchraster sein Farbfeld, der
+ * Kreis, den es fand, und das Gleitpolygon seiner Polygonsuche. Sie gelten
+ * nur, solange die Zeichnung dieselbe ist, nach der gefragt wurde; bis die
+ * nächste Antwort da ist, stehen sie blass.
  *
  * Das Bild steht in `bo_bild.js`. Gerechnet wird hier nichts; Einheiten und
  * Grenzen der Felder sagt der Kern (`katalog.felder`).
@@ -57,6 +64,7 @@ import {
 /** Was die Arten heissen, je Liste -- einzeln und mehrere. */
 const NAMEN = {
   gleitkreise: ['Gleitkreis', 'Gleitkreise'],
+  polygone: ['Gleitpolygon', 'Gleitpolygone'],
   grundwasser: ['Grundwasserspiegel', 'Grundwasserspiegel'],
   schichten: ['Schicht', 'Schichten'],
   raster: ['Suchraster', 'Suchraster'],
@@ -65,14 +73,15 @@ const NAMEN = {
 /**
  * Die Arten der Böschung, ihre Vorsilben vom Kern (`VORSILBEN` in
  * opencivil/projekt/boeschung.py). Der Gleitkreis zuerst: ein Klick auf
- * seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt. Der
- * Grundwasserspiegel vor den Schichten: liegt er auf einer ihrer Linien,
- * trifft ein Klick ihn. Das Suchraster zuletzt: eine Fläche trifft ein
- * Klick nur, wo kein Punkt und keine Linie liegt.
+ * seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt. Das
+ * Gleitpolygon und der Grundwasserspiegel vor den Schichten: liegen sie auf
+ * einer ihrer Linien, trifft ein Klick sie. Das Suchraster zuletzt: eine
+ * Fläche trifft ein Klick nur, wo kein Punkt und keine Linie liegt.
  */
 function arten() {
   const vorsilben = katalog('boeschung', 'vorsilben');
-  return [['gleitkreise', 'punkt'], ['grundwasser', 'zug'], ['schichten', 'zug'], ['raster', 'flaeche']]
+  return [['gleitkreise', 'punkt'], ['polygone', 'zug'], ['grundwasser', 'zug'], ['schichten', 'zug'],
+    ['raster', 'flaeche']]
     .map(([liste, form], rang) => ({
       liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
     }));
@@ -88,6 +97,9 @@ const EINSTELLUNG = {
       titel: 'Grundwasser – der Spiegel, Punkt um Punkt von einem Rand des Schnitts zum anderen' },
     { name: 'gleitkreis', text: 'Gleitkreis', zeichen: 'cad-gleitkreis', taste: 'g', form: 'knoten',
       titel: 'Gleitkreis – seinen Mittelpunkt setzen; den Radius gibt das Feld r in der Leiste' },
+    { name: 'gleitpolygon', text: 'Gleitpolygon', zeichen: 'cad-gleitpolygon', taste: 'p', form: 'zug',
+      titel: 'Gleitpolygon – die Gleitfläche Punkt um Punkt, etwa längs einer weichen Schicht; gerechnet '
+        + 'nach Janbu. Beide Enden auf oder über dem Gelände' },
     { name: 'raster', text: 'Suchraster', zeichen: 'cad-raster', taste: 'r', form: 'polygon',
       befehl: rechteckBefehl('raster'),
       titel: 'Suchraster – ein Viereck aus zwei Ecken, darin die Mittelpunkte der Kreise; '
@@ -103,7 +115,8 @@ const EINSTELLUNG = {
 
 /** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
 const LISTE_VON = {
-  schicht: 'schichten', grundwasser: 'grundwasser', gleitkreis: 'gleitkreise', raster: 'raster',
+  schicht: 'schichten', grundwasser: 'grundwasser', gleitkreis: 'gleitkreise', gleitpolygon: 'polygone',
+  raster: 'raster',
 };
 
 /** Um wie viel die Pfeile eines Feldes des Bodens die Zahl ändern. */
@@ -133,6 +146,7 @@ function vorgabenNeu() {
     schichten: vorlage('boeschungsschicht'),
     grundwasser: vorlage('grundwasser'),
     gleitkreise: vorlage('gleitkreis'),
+    polygone: vorlage('gleitpolygon'),
     raster: vorlage('suchraster'),
   };
 }
@@ -176,32 +190,33 @@ function punktAnlegen(a, z, knoten, werkzeug) {
 }
 
 /**
- * Ein Linienzug wird eine Schicht oder ein Grundwasserspiegel, ein Viereck
- * ein Suchraster -- nach der Vorlage des Werkzeugs.
+ * Ein Linienzug wird eine Schicht, ein Grundwasserspiegel oder ein
+ * Gleitpolygon, ein Viereck ein Suchraster -- nach der Vorlage des
+ * Werkzeugs.
  */
 function listeAnlegen(a, z, knoten, werkzeug) {
   return anlegen(a, z, LISTE_VON[werkzeug], knoten);
 }
 
 /**
- * Die Böschung, darüber rot, was der Kern an einer Linie oder einem Kreis
- * beanstandet -- mit den Flächen und Gleitkörpern der letzten Antwort,
- * blass, solange sie zu einer früheren Zeichnung gehört.
+ * Die Böschung, darüber rot, was der Kern an einer Linie, einem Kreis oder
+ * einem Polygon beanstandet -- mit den Flächen und Gleitkörpern der letzten
+ * Antwort, blass, solange sie zu einer früheren Zeichnung gehört.
  */
 function zeichnen(a, g) {
   const z = eintragVon(a.bo.kennung);
   if (!z) return;
   const { antwort } = a.adapter.kern;
   g.append(boeschung(a.v, z, {
-    ...meldungenJe(a), flaechen: antwort?.flaechen || [], kreise: antwort?.kreise || [],
+    ...meldungenJe(a), flaechen: antwort?.flaechen || [], koerper: antwort?.koerper || [],
     raster: antwort?.raster || [], ausgeschlossen: antwort?.ausgeschlossen || [],
     alt: antwort?.fassung !== zustand.fassung, boden: bodenText, gewaehlt: (k) => a.auswahl.has(k),
   }));
 }
 
-/** Was der Kern zum Gleitkreis `kennung` sagt -- null, solange er keinen Gleitkörper hat. */
-export function kreisVomKern(a, kennung) {
-  return a.adapter.kern.antwort?.kreise?.find((k) => k.name === kennung) || null;
+/** Was der Kern zum Gleitkreis oder Gleitpolygon `kennung` sagt -- null, solange er keinen Gleitkörper hat. */
+export function koerperVomKern(a, kennung) {
+  return a.adapter.kern.antwort?.koerper?.find((k) => k.name === kennung) || null;
 }
 
 /** Was der Kern zum Suchraster `kennung` sagt -- null vor seiner ersten Antwort. */
@@ -281,7 +296,8 @@ const RASTERFELDER = [['n_x', 1], ['n_y', 1], ['r_min', 0.5], ['r_max', 0.5], ['
 
 /**
  * Die Felder der Suchraster, für die Vorlage des Werkzeugs wie für gewählte
- * Raster: die Zahl der Mittelpunkte, die Radien, t_min und ob gesucht wird.
+ * Raster: die Zahl der Mittelpunkte, die Radien, t_min, ob gesucht wird und
+ * ob ein Gleitpolygon.
  */
 function rasterFelder(gewaehlt, wert, setzen) {
   return [
@@ -295,6 +311,9 @@ function rasterFelder(gewaehlt, wert, setzen) {
     schalterzeile('Suche', jaNein(wert('suchen'), setzen('suchen'),
       'Ob vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschoben werden, '
       + 'bis kein Kreis daneben ungünstiger ist')),
+    schalterzeile('Polygon', jaNein(wert('polygon'), setzen('polygon'),
+      'Ob vom ungünstigsten Kreis aus auch ein Gleitpolygon gesucht wird, nach Janbu – in geschichtetem '
+      + 'Boden lässt SIA 267, 14.4.3.4 Kreise allein nicht gelten')),
   ];
 }
 
@@ -314,13 +333,13 @@ function neuEigenschaften(a, werkzeug) {
 
 /**
  * Was gewählt ist (cad_app.js): Knoten mit ihrer Lage, Schichten mit ihrem
- * Boden, der Grundwasserspiegel, Gleitkreise mit ihrem Radius, Suchraster
- * mit ihren Mittelpunkten und Radien.
+ * Boden, der Grundwasserspiegel, Gleitkreise mit ihrem Radius,
+ * Gleitpolygone, Suchraster mit ihren Mittelpunkten und Radien.
  */
 function eigenschaften(a) {
   return auswahlEigenschaften(a, {
     schichten: schichtEigenschaften, grundwasser: wasserEigenschaften, gleitkreise: kreisEigenschaften,
-    raster: rasterEigenschaften,
+    polygone: polygonEigenschaften, raster: rasterEigenschaften,
   });
 }
 
@@ -340,7 +359,7 @@ const ZWECK = [
  */
 function kreisEigenschaften(a, z, kennungen) {
   const { gewaehlt, wert, setzen } = zugleich(a, z, 'gleitkreise', kennungen);
-  const kern = kennungen.length === 1 ? kreisVomKern(a, kennungen[0]) : null;
+  const kern = kennungen.length === 1 ? koerperVomKern(a, kennungen[0]) : null;
   const zweck = wert('ausschliessen') === VAR ? VAR : Boolean(wert('ausschliessen'));
   return {
     titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Gleitkreise`,
@@ -362,9 +381,26 @@ function kreisEigenschaften(a, z, kennungen) {
 }
 
 /**
+ * Gewählte Gleitpolygone: ohne Felder; bei einem, was der Kern zu ihm sagt,
+ * darunter seine Meldungen.
+ */
+function polygonEigenschaften(a, z, kennungen) {
+  const kern = kennungen.length === 1 ? koerperVomKern(a, kennungen[0]) : null;
+  return {
+    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Gleitpolygone`,
+    inhalt: [
+      kern ? el('p.cad-hinweis-klein', { text: kreisText(kern) }) : null,
+      ...meldungszeilen(a, kennungen),
+      el('p.cad-hinweis-klein', { text: 'Gerechnet nach Janbu. Die Punkte verschiebt man mit V.' }),
+    ].filter(Boolean),
+  };
+}
+
+/**
  * Gewählte Suchraster: ihre Felder, bei einem dazu, was der Kern zu ihm
- * sagt, der Kreis, den es fand, und der Knopf, der ihn ausschliesst --
- * gewählt bleibt das Raster, so sieht man gleich den nächsten.
+ * sagt, der Kreis, den es fand, das Gleitpolygon seiner Polygonsuche und
+ * der Knopf, der den Kreis ausschliesst -- gewählt bleibt das Raster, so
+ * sieht man gleich den nächsten.
  */
 function rasterEigenschaften(a, z, kennungen) {
   const { gewaehlt, wert, setzen } = zugleich(a, z, 'raster', kennungen);
@@ -378,6 +414,9 @@ function rasterEigenschaften(a, z, kennungen) {
       kern?.kreis ? el('p.cad-hinweis-klein', {
         text: `Der ungünstigste Kreis: Mittelpunkt (${zahlText(kern.kreis.mitte[0], 2)}, `
           + `${zahlText(kern.kreis.mitte[1], 2)}), r = ${zahlText(kern.kreis.r, 2)} m. ${kreisText(kern.kreis)}`,
+      }) : null,
+      kern?.polygon ? el('p.cad-hinweis-klein', {
+        text: `Das ungünstigste Gleitpolygon von dort aus, nach Janbu: ${kreisText(kern.polygon)}`,
       }) : null,
       aus ? el('button.knopf.knopf-klein', {
         type: 'button', text: 'Diesen Kreis ausschliessen',

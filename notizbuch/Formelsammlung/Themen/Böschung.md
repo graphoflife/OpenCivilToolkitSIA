@@ -1,14 +1,14 @@
 ---
-erzeugt: 4cffdbbd5e4a
+erzeugt: 2090fc2d1ffc
 art: thema
 tags: [thema]
 ---
 > [!abstract] Böschungen
-> 7 Formeln, in der Folge, in der gerechnet wird.
+> 9 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
-Der Gleitkörper dreht sich auf seinem Kreis um den Mittelpunkt. Er hält, solange die Scherkräfte, die ihn längs der Gleitfläche treiben, nicht grösser sind als der Scherwiderstand dort. F sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis er rutscht; mit den Bemessungswerten der Festigkeit ist R\_d = F · E\_d / γ\_R, der Erfüllungsgrad also F / γ\_R.
+Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; einer auf einem Polygonzug gleitet, ohne zu drehen, und nach Janbu zählen dort die waagrechten Kräfte. Jeder hält, solange die Kräfte, die ihn treiben, nicht grösser sind als der Scherwiderstand längs der Gleitfläche. F sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis er rutscht; mit den Bemessungswerten der Festigkeit ist R\_d = F · E\_d / γ\_R, der Erfüllungsgrad also F / γ\_R.
 
 ## Formeln
 
@@ -16,9 +16,11 @@ Der Gleitkörper dreht sich auf seinem Kreis um den Mittelpunkt. Er hält, solan
 2. [[Geländebruch, Grenzzustand Typ 3]]
 3. [[Treibende Kräfte eines Gleitkreises]]
 4. [[Sicherheit eines Gleitkreises nach Bishop]]
-5. [[Scherwiderstand eines Gleitkreises]]
-6. [[Erfüllungsgrad]]
-7. [[Sicherheit eines Gleitkreises nach Fellenius]]
+5. [[Treibende Kräfte eines Gleitpolygons]]
+6. [[Sicherheit eines Gleitpolygons nach Janbu]]
+7. [[Scherwiderstand längs der Gleitfläche]]
+8. [[Erfüllungsgrad]]
+9. [[Sicherheit eines Gleitkreises nach Fellenius]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

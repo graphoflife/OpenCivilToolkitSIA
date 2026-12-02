@@ -366,8 +366,9 @@
 .bo-flaechen.ist-alt { opacity: .45; }
 .bo-linie { fill: none; stroke: var(--schrift); stroke-width: 1.6; stroke-linejoin: round; }
 .bo-linie.ist-fehler, .bo-wasser.ist-fehler { stroke: var(--schlecht); }
-/* Die Gleitkreise: die Gleitfläche kräftig in der Farbe ihres Urteils, die
-   Lamellen und Radien zart; ohne Gleitkörper der ganze Kreis gestrichelt. */
+/* Die Gleitkreise und Gleitpolygone: die Gleitfläche kräftig in der Farbe
+   ihres Urteils, die Lamellen und Radien zart; ohne Gleitkörper der ganze
+   Kreis gestrichelt, ein Polygon immer sein ganzer Zug. */
 .bo-gleitflaeche { fill: none; stroke: var(--schrift); stroke-width: 2.4; stroke-linejoin: round; }
 .bo-lamelle { fill: none; stroke: var(--schrift-matt); stroke-width: .7; pointer-events: none; }
 .bo-radius { fill: none; stroke: var(--schrift-zart); stroke-width: .8; stroke-dasharray: 4 3; pointer-events: none; }

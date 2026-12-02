@@ -1,5 +1,5 @@
 ---
-erzeugt: 0b84a9b6054d
+erzeugt: db89c2383ea1
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,8 @@ tags: [modul]
 Die Böschung, wie sie gezeichnet ist ([[opencivil.boeschung.modell#Boeschung|Boeschung]]): ihre Schichten,
 je mit der Linie ihrer Oberkante und ihrem Boden ([[opencivil.boeschung.modell#Schicht|Schicht]],
 [[opencivil.boeschung.modell#Boden|Boden]]), ihr Grundwasserspiegel, auch eine Linie ([[opencivil.boeschung.modell#Linie|Linie]]),
-die Gleitkreise von Hand ([[opencivil.boeschung.modell#Gleitkreis|Gleitkreis]]), die Raster, in denen die
+die Gleitkreise von Hand ([[opencivil.boeschung.modell#Gleitkreis|Gleitkreis]]), die Gleitpolygone von Hand
+– Gleitflächen als Polygonzug, wieder Linien –, die Raster, in denen die
 Suche beginnt ([[opencivil.boeschung.modell#Suchraster|Suchraster]]), und die Kreise, deren Gleitkörper sie
 ausschliesst. Daraus, was jede
 Rechnung an ihr braucht: das Gelände, auch als Linienzug, die Säule der
@@ -67,7 +68,7 @@ Was eine Schicht wiegt und trägt – welche Werte gelten, sagt ihr [[opencivil.
 class Linie
 ```
 
-Eine Linie des Schnitts, wie gezeichnet: Oberkante einer Schicht, Grundwasserspiegel.
+Eine Linie des Schnitts, wie gezeichnet: Oberkante einer Schicht, Grundwasserspiegel, Gleitpolygon.
 
 - `name: str`
 - `punkte: Tuple[Punkt, ...]`
@@ -139,11 +140,19 @@ def name(self) -> str
 class Gleitkreis
 ```
 
-Ein Gleitkreis von Hand: sein Mittelpunkt und sein Radius, in m.
+Ein Gleitkreis: sein Mittelpunkt und sein Radius, in m.
 
 - `name: str`
 - `mitte: Punkt`
 - `r: float`
+
+#### Gleitkreis.hoehe
+
+```python
+def hoehe(self, x: float) -> float
+```
+
+Wo seine Gleitfläche, der untere Halbkreis, bei `x` liegt, in m.
 
 ### Suchraster
 
@@ -167,6 +176,16 @@ der Mitte, ebenso ein einziger Radius.
 - `n_r: int` – Wie viele Radien je Mittelpunkt, r_min und r_max mitgezählt.
 - `t_min: float = 0.0` – Wie tief ein Gleitkörper mindestens reicht, damit er in der Suche zählt, in m.
 - `suchen: bool = True` – Ob die Suche vom ungünstigsten Kreis des Rasters aus weitergeht.
+- `polygon: bool = True` – Ob vom gefundenen Kreis aus ein ungünstigeres Gleitpolygon gesucht wird.
+
+#### Suchraster.polygonfall
+
+```python
+@property
+def polygonfall(self) -> str
+```
+
+Wie das Gleitpolygon heisst, das seine Suche findet – im Nachweis ein eigener Fall.
 
 #### Suchraster.mittelpunkte
 
@@ -236,6 +255,25 @@ Die Böschung im Schnitt: ihre Schichten und ihr Grundwasser, wie gezeichnet.
 - `gleitkreise: Tuple[Gleitkreis, ...] = ()` – Die Gleitkreise von Hand, die nachgewiesen werden.
 - `raster: Tuple[Suchraster, ...] = ()`
 - `ausschluesse: Tuple[Gleitkreis, ...] = ()` – Die Kreise, deren Gleitkörper die Suche ausschliesst: jeder Gleitkörper, der zur Hälfte oder mehr in einem von ihnen liegt, fällt weg.
+- `polygone: Tuple[Linie, ...] = ()` – Die Gleitpolygone von Hand, die nachgewiesen werden: Gleitflächen als Polygonzug.
+
+#### Boeschung.mit_kreisen
+
+```python
+@property
+def mit_kreisen(self) -> bool
+```
+
+Ob ein Kreis nachgewiesen wird: von Hand oder von einem Suchraster gefunden.
+
+#### Boeschung.mit_polygonen
+
+```python
+@property
+def mit_polygonen(self) -> bool
+```
+
+Ob ein Gleitpolygon nachgewiesen wird: von Hand oder von einem Suchraster gefunden.
 
 #### Boeschung.breite
 
@@ -321,13 +359,14 @@ Schnitt in Streifen zwischen allen Knicken und Kreuzungen der Linien,
 in jedem je Schicht ein Viereck von ihrer Linie bis zur nächsten
 darunter – so wie [[opencivil.boeschung.modell#Boeschung.schicht_bei|schicht_bei]] sie sieht.
 
-### _kreuzungen
+### kreuzungen
 
 ```python
-def _kreuzungen(linien: Sequence[Linie]) -> Iterator[float]
+def kreuzungen(linien: Sequence[Linie], mit: Optional[Linie]=None) -> Iterator[float]
 ```
 
-Wo sich zwei der Linien kreuzen: x jeder Kreuzung, in m.
+Wo sich zwei der Linien kreuzen: x jeder Kreuzung, in m – mit `mit`
+nur, wo diese eine Linie eine von ihnen kreuzt.
 
 ### _kreuzung
 
@@ -352,6 +391,8 @@ x des Punktes, in dem sich die Strecken a–b und c–d kreuzen – None, wenn n
 
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]
+- [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.pruefen]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]

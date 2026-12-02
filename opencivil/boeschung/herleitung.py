@@ -3,12 +3,12 @@ opencivil/boeschung/herleitung.py -- wie eine Böschung ihre Rechnung aufschreib
 
 VERANTWORTUNG:
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
-Boden (:func:`schichttabelle`), ihr Grundwasser, ihre Gleitkreise von Hand,
-die ausgeschlossenen und die Suchraster -- zuletzt die Meldungen: rot, was
-falsch ist, sonst als Hinweis; die Hinweise an einem Raster erst bei seinem
-Nachweis. Dazu, was im Bericht über ihrer
-Nachweistabelle steht (:func:`angaben`, :func:`kreistabelle`). Die Lamellen
-je Kreis und die Suche je Raster schreibt der Nachweis
+Boden (:func:`schichttabelle`), ihr Grundwasser, ihre Gleitkreise und
+Gleitpolygone von Hand, die ausgeschlossenen Kreise und die Suchraster --
+zuletzt die Meldungen: rot, was falsch ist, sonst als Hinweis; die Hinweise
+an einem Raster erst bei seinem Nachweis. Dazu, was im Bericht über ihrer
+Nachweistabelle steht (:func:`angaben`, :func:`gleittabelle`). Die Lamellen
+je Gleitkörper und die Suchen je Raster schreibt der Nachweis
 (:mod:`~opencivil.boeschung.nachweis`).
 
 EINHEITEN:
@@ -19,14 +19,15 @@ Reibungswinkel in Grad -- wie in der Maske.
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, List, Optional
+from typing import TYPE_CHECKING, List, Optional, Tuple
 
-from opencivil.boeschung.modell import WERTE, Boeschung, Linie, Suchraster
+from opencivil.boeschung.modell import WERTE, Boeschung, Gleitkreis, Linie, Suchraster
+from opencivil.boeschung.verfahren import Lamellenverfahren
 from opencivil.core.latex import Mathe, Zelle, als_text, fest
 from opencivil.core.protokoll import GleichungBlock, Protokoll, TabellenBlock
 
 if TYPE_CHECKING:
-    from opencivil.boeschung.werk import Boeschungsbefund
+    from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis
 
 #: Was das Werkzeug annimmt, in eigenen Worten.
 ANNAHME = (
@@ -62,10 +63,13 @@ def schreiben(p: Protokoll, befund: "Boeschungsbefund") -> None:
     if b.ausschluesse:
         p.text("Jeder Gleitkörper, der mit der Hälfte seiner Fläche oder mehr in dem eines "
                "ausgeschlossenen Kreises liegt, fällt aus der Suche.")
+    if b.polygone:
+        p.tabelle(["Gleitpolygon", Mathe(r"(x;\ y)\ [\mathrm{m}]")],
+                  [[z.name, punkte(z.punkte)] for z in b.polygone], titel="Gleitpolygone von Hand")
     if b.raster:
         p.tabelle(["Suchraster", Mathe(r"x\ [\mathrm{m}]"), Mathe(r"y\ [\mathrm{m}]"),
                    Mathe(r"n_x \times n_y"), Mathe(r"r\ [\mathrm{m}]"), Mathe("n_r"),
-                   Mathe(r"t_{min}\ [\mathrm{m}]"), "Suche"],
+                   Mathe(r"t_{min}\ [\mathrm{m}]"), "Suche", "Polygon"],
                   [_rasterzeile(r) for r in b.raster], titel="Suchraster")
     # Die grauen Hinweise an einem Raster stehen bei seinem Nachweis, nicht schon hier.
     for meldung in befund.meldungen + [m for m in befund.zu_kreisen if m.fehler]:
@@ -77,7 +81,20 @@ def _rasterzeile(r: Suchraster) -> List[Zelle]:
     xs, ys = [x for x, _ in r.ecken] or [0.0], [y for _, y in r.ecken] or [0.0]
     return [r.name, _von_bis(min(xs), max(xs)), _von_bis(min(ys), max(ys)),
             Mathe(rf"{r.n_x} \times {r.n_y}"), _von_bis(r.r_min, r.r_max), Mathe(str(r.n_r)),
-            Mathe(fest(r.t_min, 2)), "ja" if r.suchen else "nein"]
+            Mathe(fest(r.t_min, 2)), "ja" if r.suchen else "nein", "ja" if r.polygon else "nein"]
+
+
+def punkte(punkte: tuple) -> str:
+    """Die Punkte eines Polygonzugs: «(0.00; 4.00), (3.00; 1.20) und (9.00; 6.00)», in m -- «keine» ohne."""
+    teile = [f"({ort(x)}; {ort(y)})" for x, y in punkte]
+    if len(teile) < 2:
+        return teile[0] if teile else "keine"
+    return f"{', '.join(teile[:-1])} und {teile[-1]}"
+
+
+def ort(x: float) -> str:
+    """Eine Koordinate in m im Text, mit echtem Minus: «−0.02»."""
+    return fest(x, 2).replace("-", "−")
 
 
 def _von_bis(von: float, bis: float) -> Zelle:
@@ -127,9 +144,12 @@ def _grundwasser(spiegel: tuple) -> str:
 
 
 def angaben(befund: "Boeschungsbefund") -> GleichungBlock:
-    """Was im Bericht über der Tabelle steht: das Verfahren und die Faktoren des Nachweises."""
-    f = befund.faktoren
-    text = f"{befund.verfahren.beschriftung}, Festigkeit mit Bemessungswerten"
+    """Was im Bericht über der Tabelle steht: die Verfahren und die Faktoren des Nachweises."""
+    f, b = befund.faktoren, befund.boeschung
+    kreise, janbu = befund.verfahren.beschriftung, Lamellenverfahren.JANBU.beschriftung
+    verfahren = (f"Kreise nach {kreise}, Polygone nach {janbu}" if b.mit_kreisen and b.mit_polygonen
+                 else janbu if b.mit_polygonen else kreise)
+    text = f"{verfahren}, Festigkeit mit Bemessungswerten"
     return GleichungBlock(
         latex=(rf"{als_text(text)} \qquad \gamma_{{\varphi}} = {f.gamma_phi:.2f} \quad "
                rf"\gamma_c = {f.gamma_c:.2f} \quad \gamma_{{cu}} = {f.gamma_cu:.2f} \quad "
@@ -137,33 +157,44 @@ def angaben(befund: "Boeschungsbefund") -> GleichungBlock:
         titel="Angaben zur Böschung")
 
 
-def kreistabelle(befund: "Boeschungsbefund") -> Optional[TabellenBlock]:
+def gleittabelle(befund: "Boeschungsbefund") -> Optional[TabellenBlock]:
     """
-    Je Gleitkreis von Hand und je Kreis, den ein Suchraster fand, sein
-    Mittelpunkt, sein Radius und F: nach dem gewählten Verfahren und dem
-    anderen mit Bemessungswerten, mit charakteristischen Werten zur Auskunft
-    -- «–», wo er keinen Gleitkörper schneidet oder im Raster keiner zählt.
-    None, solange die Böschung nicht rechnet.
+    Je Gleitkreis und Gleitpolygon von Hand, je Kreis, den ein Suchraster
+    fand, und je Gleitpolygon seiner Polygonsuche: wo der Kreis liegt, das
+    Verfahren und F -- mit Bemessungswerten, beim Kreis auch nach dem
+    anderen Verfahren, mit charakteristischen Werten zur Auskunft. «–», wo
+    einer keinen Gleitkörper hat. None, solange die Böschung nicht rechnet.
     """
-    faelle = [(k.kreis.name, k) for k in befund.kreise]
-    faelle += [(f"{r.raster.name}, gesucht", r.kreis) for r in befund.raster]
+    faelle: List[Tuple[str, Optional["Gleitergebnis"]]] = [
+        (k.name, k) for k in [*befund.kreise, *befund.polygone]]
+    for r in befund.raster:
+        faelle.append((f"{r.name}, gesucht", r.kreis))
+        if r.polygon is not None:
+            faelle.append((r.polygon.name, r.polygon.polygon))
     if not faelle:
         return None
-    v = befund.verfahren
-    zeilen = []
-    for name, k in faelle:
-        if k is None or k.koerper is None:
-            zeilen.append([name, *(["–"] * 6 if k is None else [
-                f"{k.kreis.mitte[0]:.2f}", f"{k.kreis.mitte[1]:.2f}", f"{k.kreis.r:.2f}",
-                "–", "–", "–"])])
-            continue
-        zeilen.append([name, f"{k.kreis.mitte[0]:.2f}", f"{k.kreis.mitte[1]:.2f}",
-                       f"{k.kreis.r:.2f}", _f(k.bemessung.F), _f(k.vergleich.F),
-                       _f(k.charakteristisch.F)])
+    zeilen = [[name, *_kreisort(k), *_sicherheiten(k)] for name, k in faelle]
     return TabellenBlock(
-        kopf=["Gleitkreis", "x_M [m]", "y_M [m]", "R [m]", f"F_d {v.beschriftung}",
-              f"F_d {v.anderes.beschriftung}", f"F_k {v.beschriftung}"],
-        zeilen=zeilen, titel="Gleitkreise", ausrichtung="lrrrrrr")
+        kopf=["Gleitfläche", "x_M [m]", "y_M [m]", "R [m]", "Verfahren", "F_d",
+              f"F_d {befund.verfahren.anderes.beschriftung}", "F_k"],
+        zeilen=zeilen, titel="Gleitflächen", ausrichtung="lrrrlrrr")
+
+
+def _kreisort(k: Optional["Gleitergebnis"]) -> List[str]:
+    """Mittelpunkt und Radius eines Kreises -- «–» beim Polygon und wo nichts gefunden ist."""
+    if k is None or not isinstance(k.flaeche, Gleitkreis):
+        return ["–"] * 3
+    (xm, ym), r = k.flaeche.mitte, k.flaeche.r
+    return [f"{xm:.2f}", f"{ym:.2f}", f"{r:.2f}"]
+
+
+def _sicherheiten(k: Optional["Gleitergebnis"]) -> List[str]:
+    """Verfahren und die drei F eines Gleitkörpers -- «–», wo es sie nicht gibt."""
+    if k is None or k.koerper is None:
+        return ["–"] * 4
+    v = k.vergleich
+    return [k.bemessung.verfahren.beschriftung, _f(k.bemessung.F), _f(v.F) if v else "–",
+            _f(k.charakteristisch.F)]
 
 
 def _f(F: float) -> str:

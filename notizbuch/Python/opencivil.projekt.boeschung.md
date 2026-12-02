@@ -1,5 +1,5 @@
 ---
-erzeugt: a70311bfa1bf
+erzeugt: ed00d9e9450e
 art: modul
 tags: [modul]
 ---
@@ -12,9 +12,10 @@ tags: [modul]
 Der [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]]: eine Böschung im Schnitt, gezeichnet aus
 Knoten – ihre Schichten, je die Linie ihrer Oberkante mit den Werten ihres
 Bodens, ihr Grundwasserspiegel, die Gleitkreise von Hand, je ein
-Mittelpunkt mit seinem Radius, und die Suchraster, je ein Viereck mit der
-Zahl seiner Mittelpunkte und einem Bereich von Radien –, dazu das
-Verfahren, die Zahlen des Nachweises und das Wasser. Als speicherbare Datenklasse wie die Wand aus
+Mittelpunkt mit seinem Radius, die Gleitpolygone von Hand, je ein
+Polygonzug, und die Suchraster, je ein Viereck mit der Zahl seiner
+Mittelpunkte und einem Bereich von Radien –, dazu das Verfahren der
+Kreise, die Zahlen des Nachweises und das Wasser. Als speicherbare Datenklasse wie die Wand aus
 Mauerwerk ([[opencivil.projekt.mauerwerk]]), mit dem Baukasten, der ohne
 Oberfläche zeichnet. Gerechnet wird in [[opencivil.boeschung]].
 
@@ -46,7 +47,8 @@ nachgeschlagen.
 
 ## DER NACHWEIS
 
-Bishop als Vorgabe, Fellenius zum Vergleich; die Partialfaktoren des Bodens
+Für Kreise Bishop als Vorgabe, Fellenius zum Vergleich; ein Gleitpolygon
+rechnet nach Janbu, ohne Wahl. Die Partialfaktoren des Bodens
 nach SIA 267:2013, Tabelle 1, wie beim Grundbruch, und γ_R = 1.0, die untere
 Grenze von Gl. (20) (Plan vom 2026-11-27). Ein Gleitkreis von Hand hat r =
 10 m, bis man ihn ändert – nach Vorgabe, nicht nachgeschlagen. Das Wasser
@@ -61,7 +63,10 @@ Ein Suchraster hat 10 × 10 Mittelpunkte und je 11 Radien von 5 bis 15 m,
 nicht nachgeschlagen: flachere Rutschungen an der Oberfläche schützt man
 anders, und ohne Kohäsion wäre der ungünstigste Körper sonst beliebig
 flach. Höchstens 30 je Richtung und 30 Radien: die Seite rechnet jeden
-Kreis nach jeder Änderung neu. Ein Gleitkreis von Hand, der
+Kreis nach jeder Änderung neu. Vom gefundenen Kreis aus sucht es ein
+ungünstigeres Gleitpolygon, bis man das abschaltet – nach Vorgabe, nicht
+nachgeschlagen: in geschichtetem Boden lässt SIA 267:2013, 14.4.3.4 Kreise
+allein nicht gelten. Ein Gleitkreis von Hand, der
 ausschliesst, wird nicht nachgewiesen; sein Gleitkörper begrenzt die
 Suche: jeder, der ganz oder zur Hälfte in ihm liegt, fällt weg (Plan vom
 2026-11-27; die Hälfte nach Vorgabe, nicht nachgeschlagen – siehe
@@ -127,6 +132,19 @@ Ein Gleitkreis von Hand: sein Mittelpunkt, ein Knoten, und sein Radius
 - `r: float = bereich(10.0, heisst='Radius r', einheit=M, ueber=0.0, zeichen='r')`
 - `ausschliessen: bool = False` – Ob sein Gleitkörper aus der Suche fällt, samt jedem, der zur Hälfte oder mehr in ihm liegt.
 
+### GleitpolygonEintrag
+
+```python
+@dataclass
+class GleitpolygonEintrag(Beschreibung)
+```
+
+Ein Gleitpolygon von Hand: eine Gleitfläche als Polygonzug von Knoten,
+etwa längs einer weichen Schicht – gerechnet nach Janbu.
+
+- `kennung: str = ''`
+- `knoten: List[str] = field(default_factory=list)`
+
 ### SuchrasterEintrag
 
 ```python
@@ -146,6 +164,7 @@ Mittelpunkte je Richtung und der Bereich seiner Radien – siehe Dateikopf.
 - `n_r: int = bereich(11, heisst='Radien je Mittelpunkt', ab=1, bis=HOECHSTENS, zei…`
 - `t_min: float = bereich(0.5, heisst='Kleinste Tiefe eines Gleitkörpers t_min', einhei…`
 - `suchen: bool = True` – Ob die Suche vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschiebt.
+- `polygon: bool = True` – Ob vom gefundenen Kreis aus ein ungünstigeres Gleitpolygon gesucht wird, nach Janbu.
 
 ### BoeschungEintrag
 
@@ -167,8 +186,9 @@ Bauteile rechnen weiter.
 - `schichten: List[BoeschungsschichtEintrag] = field(default_factory=list)`
 - `grundwasser: List[GrundwasserEintrag] = field(default_factory=list)`
 - `gleitkreise: List[GleitkreisEintrag] = field(default_factory=list)`
+- `polygone: List[GleitpolygonEintrag] = field(default_factory=list)`
 - `raster: List[SuchrasterEintrag] = field(default_factory=list)`
-- `verfahren: Kreisverfahren = Kreisverfahren.BISHOP`
+- `verfahren: Lamellenverfahren = einer_von(KREISVERFAHREN, Lamellenverfahren.BISHOP)` – Wie ein Gleitkreis gerechnet wird – ein Gleitpolygon nach Janbu.
 - `gamma_phi: float = bereich(1.2, heisst='Partialfaktor γ_φ', ueber=0.0)`
 - `gamma_c: float = bereich(1.5, heisst='Partialfaktor γ_c', ueber=0.0)`
 - `gamma_cu: float = bereich(1.5, heisst='Partialfaktor γ_cu', ueber=0.0)`
@@ -218,6 +238,14 @@ Ein Gleitkreis um diesen Mittelpunkt mit dem Radius `r` in m – mit
 `ausschliessen` keiner, der nachgewiesen wird, sondern eine Grenze
 der Suche.
 
+#### BoeschungEintrag.gleitpolygon
+
+```python
+def gleitpolygon(self, punkte: Sequence[Ort]) -> GleitpolygonEintrag
+```
+
+Ein Gleitpolygon durch diese Punkte, von einem Ende zum anderen.
+
 #### BoeschungEintrag.suchraster
 
 ```python
@@ -227,13 +255,13 @@ def suchraster(self, ecken: Sequence[Ort], **felder: Any) -> SuchrasterEintrag
 Ein Suchraster im Viereck dieser Ecken, der Reihe nach – zwei Orte
 `(x, y)` genügen für ein Rechteck aus zwei gegenüberliegenden
 Ecken. Die Felder als Stichwort: `n_x`, `n_y`, `r_min` und
-`r_max` in m, `n_r`, `t_min` in m, `suchen`.
+`r_max` in m, `n_r`, `t_min` in m, `suchen`, `polygon`.
 
 
 ## Konstanten
 
 - `Ort = Union[str, Sequence[float]]` – Ein Ort im Baukasten: die Kennung eines Knotens oder `(x, y)` in m.
-- `VORSILBEN = {'schichten': 'S', 'grundwasser': 'W', 'gleitkreise': 'G', 'raster': …` – Womit die Kennungen der Teile einer Böschung beginnen.
+- `VORSILBEN = {'schichten': 'S', 'grundwasser': 'W', 'gleitkreise': 'G', 'polygone'…` – Womit die Kennungen der Teile einer Böschung beginnen.
 - `HOECHSTENS = 30` – Wie viele Mittelpunkte je Richtung und Radien ein Suchraster höchstens hat – siehe Dateikopf.
 
 ## Braucht

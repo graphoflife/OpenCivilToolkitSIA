@@ -18,7 +18,9 @@ Die Meldungen der Zeichnung, in dieser Folge:
   das Wasser: rot -- unter dem Spiegel trüge sie nichts;
 - ein Suchraster, das kein Viereck ist -- mit mehr oder weniger als vier
   Ecken, mit einer einspringenden Ecke oder ohne Fläche: rot, aber nur an
-  ihm; der Rest rechnet (:func:`raster_fehler`).
+  ihm; der Rest rechnet (:func:`raster_fehler`);
+- ein Gleitpolygon mit nur einem Punkt oder eines, das zurück läuft: rot,
+  ebenso nur an ihm (:func:`polygon_fehler`).
 
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere -- ein Knoten, den es nicht
@@ -62,6 +64,17 @@ def raster_fehler(r: Suchraster) -> Optional[str]:
     if not _konvex(r.ecken):
         return (f"Das Suchraster {r.name} hat eine einspringende Ecke oder keine Fläche – seine "
                 f"vier Ecken müssen ein Viereck umschliessen.")
+    return None
+
+
+def polygon_fehler(zug: Linie) -> Optional[str]:
+    """Was an einem Gleitpolygon nicht stimmt, als Satzteil hinter seinem Namen -- None, wenn es taugt."""
+    if len(zug.punkte) < 2:
+        return f"hat {'nur einen' if zug.punkte else 'keinen'} Punkt – ein Polygonzug braucht zwei"
+    zurueck = zug.ruecklauf()
+    if zurueck is not None:
+        return (f"läuft bei x = {zurueck[0]:.2f} m zurück – senkrecht springen darf es, zurück "
+                f"laufen nicht: der Gleitkörper läge sonst doppelt über ihm")
     return None
 
 

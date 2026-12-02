@@ -41,6 +41,12 @@ export const ZEICHEN = {
     voll: [[15.3, 7.5, 1.4]],
     strich: ['M15.3 7.5L19 17'],
   },
+  // Ein Gleitpolygon: derselbe Hang, durch ihn die Gleitfläche als
+  // Linienzug von der Krone zum Fuss, Punkt um Punkt.
+  'cad-gleitpolygon': {
+    pfade: ['M2 8h6l7 9h7', 'M4.5 8L7.5 14.5L15 19.5L20 17'],
+    voll: [[4.5, 8, 1.3], [7.5, 14.5, 1.3], [15, 19.5, 1.3], [20, 17, 1.3]],
+  },
   // Ein Suchraster: ein Viereck gestrichelt, darin drei mal drei
   // Mittelpunkte, darunter der Hang mit einer Gleitfläche.
   'cad-raster': {

@@ -7,6 +7,69 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-11-28 · Böschung: Polygone nach Janbu (Schritt 15d)
+
+Mit dem Werkzeug «Gleitpolygon» legt man eine Gleitfläche Punkt um Punkt,
+etwa längs einer weichen Schicht; sie rechnet nach Janbu. Jedes Suchraster
+sucht vom Kreis aus, den es fand, ein ungünstigeres Gleitpolygon, bis man
+seinen Schalter «Polygon» ausschaltet; es steht als eigener Nachweis da,
+«R1, Polygon». Im Hang des Prüfprojekts: Kreis F = 1.49, Polygon 1.19.
+
+- **Ein Gleitkörper für Kreis und Polygon.** Der `Gleitkoerper` schneidet
+  jede Gleitfläche gleich in Lamellen; was sie ist, weiss nur ihre Sohle
+  `unten(x)`. Nachweis, Herleitung und Zeichnung gehen über das
+  gemeinsame `Gleitergebnis` (Kreis- und Polygonergebnis). Die Zeichnung
+  bekommt darum `koerper` statt `kreise`, je mit einer `linie` statt
+  eines `bogen` – ohne Mittelpunkt beim Polygon.
+- **Ein Aufzählungstyp für die Verfahren.** `Lamellenverfahren` kennt
+  Bishop, Fellenius und Janbu; ein Kreis wählt aus `KREISVERFAHREN`, ein
+  Polygon rechnet immer nach Janbu. Den Korrekturfaktor f_0 des Buchs
+  (Bild 9.1.16) setzt das Werkzeug nicht ein: er ist aus einem Diagramm
+  geschätzt und hebt F; ohne ihn liegt F sicher (Frage im TODO).
+- **Janbu geprüft** an der Tabelle 14.24 des Buchs (F = 0.97; E = 810.9
+  statt 812 aus gerundeten Summen), an einem Keil mit ebener Gleitfläche,
+  wo Janbu genau das Gleichgewicht des starren Körpers gibt, ganz unter
+  Wasser gegen den trockenen Fall mit Auftrieb, gespiegelt und mit Wasser
+  am Fuss.
+- **Die Polygonsuche** (`polygonsuche.py`) beginnt mit einem Zug durch die
+  Enden des Kreises und 6 Punkte auf seinem Bogen und nimmt denselben
+  Simplex wie die Kreissuche (`kleinstes`): die Enden wandern längs des
+  Geländes, die Punkte lotrecht, und der Zug bleibt nach unten gewölbt.
+  Höchstens 1500 Züge, 0.3 ms je Zug: am Hang hielte sie erst nach 1935
+  an, bei F = 1.1912 statt 1.1913. Hält sie am Höchstwert an, sagt es die
+  Herleitung grau.
+- **Beispiel 17.12 ohne Polygonsuche:** im homogenen Boden dürfen es Kreise
+  allein sein (SIA 267, 14.4.3.4). Der Hang hat dazu ein Gleitpolygon P1
+  0.2 m unter der Oberkante des Tons, F = 1.77.
+- **Die Liste links** gibt dem Namen eines Eintrags und seiner Kurzangabe
+  den Platz nach ihrer Länge. Zuvor verschwand der Name neben einer langen
+  Angabe ganz – mit «2 Schichten, 1 Gleitkreis, 2 Gleitpolygone» auch am
+  Bildschirm, nicht nur auf dem Handy.
+- **Nach der Durchsicht** (ein Helfer rechnete 160 Zufallszüge und 126
+  Startkreise nach; Janbu, Suche und Zeichnung hielten):
+  - *Janbu oben ohne Zug.* Fällt der Zug oben fast senkrecht ab, ging n_α
+    gegen null, und eine schmale Lamelle trug fast den ganzen Widerstand:
+    im Ton mit s_u = 40 kPa gab ein Ende 0.2 m neben einem senkrechten Riss
+    F = 6.71 statt 3.30. Wo n_α oben unter 0.2 fiele, hält eine Lamelle
+    nun höchstens, was ihr Gewicht trägt; jetzt 3.30. Nur dort: überall
+    sonst bliebe ein Keil auf einer Ebene nicht mehr genau im
+    Gleichgewicht, und Bishop braucht es nicht – mit der Grenze wiche er
+    im Beispiel 17.12 vom Buch ab (Frage im TODO).
+  - *Am Fuss n_α ≥ 0.2* statt 0.2 · cos α, das bei steilem Anstieg
+    ebenfalls gegen null ging.
+  - *Jeder Knick und jeder Schichtwechsel der Gleitfläche bleibt eine
+    Lamellengrenze.* Zuvor verschmolz ein Knick mit einer Stelle 8.5 cm
+    daneben, und die Lamelle bekam die Neigung der Sehne: P1 hatte 1.727
+    statt 1.765, und 2 cm Verschiebung liessen F um 2.4 % springen. Die
+    Polygonsuche findet so 1.19 statt 1.20 und hält schneller von selbst
+    an.
+  - *Ein Gleitpolygon ohne Punkt* sagt es rot an sich, statt die ganze
+    Böschung samt Zeichnung anzuhalten.
+  - *Wasser in einem Riss* heisst in der Herleitung so, nicht «über dem
+    Gelände».
+  - *Ein Startzug, der nicht zählt,* sagt warum, statt «F = ∞», das sonst
+    heisst, dass nichts treibt.
+
 ## 2026-11-28 · Böschung: Suchraster, Suche und Ausschliessen (Schritt 15c)
 
 Mit dem Werkzeug «Suchraster» zieht man ein Viereck aus zwei Ecken; die

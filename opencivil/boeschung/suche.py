@@ -69,9 +69,9 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
-from opencivil.boeschung.lamellen import Gleitkoerper, bogen, gleitkoerper
+from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, gleitkoerper
 from opencivil.boeschung.modell import Boeschung, Gleitkreis, Punkt, Suchraster
-from opencivil.boeschung.verfahren import Kreisverfahren, Teilfaktoren, zahl
+from opencivil.boeschung.verfahren import Lamellenverfahren, Teilfaktoren, zahl
 
 #: Ab welchem Anteil seiner Fläche in einem ausgeschlossenen ein Gleitkörper wegfällt.
 ANTEIL = 0.5
@@ -166,7 +166,7 @@ def anteil_in(k: Gleitkoerper, aussen: Gleitkoerper) -> float:
     for l in k.lamellen:
         flaeche += l.b * l.h
         if von <= l.x <= bis:
-            drin += l.b * max(0.0, min(l.h, l.y + l.h - bogen(aussen.kreis, l.x)))
+            drin += l.b * max(0.0, min(l.h, l.y + l.h - aussen.unten(l.x)))
     return drin / flaeche if flaeche > 0.0 else 0.0
 
 
@@ -176,7 +176,7 @@ def ausschliessend(b: Boeschung, k: Gleitkoerper, gamma_w: float) -> Optional[Gl
     ausschliesst, auf :data:`STELLEN` gerundet -- siehe Dateikopf. None, wo
     keiner taugt.
     """
-    kreis, eins = k.kreis, 10.0 ** -STELLEN
+    kreis, eins = k.flaeche, 10.0 ** -STELLEN
     mitte = (round(kreis.mitte[0], STELLEN), round(kreis.mitte[1], STELLEN))
     for weniger in range(3):
         aus = Gleitkreis(kreis.name, mitte, round(kreis.r - weniger * eins, STELLEN))
@@ -194,19 +194,19 @@ def am_schnittrand(b: Boeschung, k: Gleitkoerper) -> bool:
 
 class Bewertung:
     """
-    F eines Kreises, wie die Suche es braucht: None, wo er nicht zählt --
-    und je Grund, wie oft (:attr:`ohne_koerper`, :attr:`zu_flach`,
-    :attr:`ausgeschlossen`).
+    F einer Gleitfläche, wie die Suche es braucht -- eines Kreises oder eines
+    Polygonzugs: None, wo sie nicht zählt -- und je Grund, wie oft
+    (:attr:`ohne_koerper`, :attr:`zu_flach`, :attr:`ausgeschlossen`).
     """
 
-    def __init__(self, b: Boeschung, gamma_w: float, verfahren: Kreisverfahren,
+    def __init__(self, b: Boeschung, gamma_w: float, verfahren: Lamellenverfahren,
                  f: Teilfaktoren, t_min: float, aussen: Sequence[Gleitkoerper]) -> None:
         self.b, self.gamma_w, self.verfahren, self.f = b, gamma_w, verfahren, f
         self.t_min, self.aussen = t_min, list(aussen)
         self.ohne_koerper = self.zu_flach = self.ausgeschlossen = 0
 
-    def __call__(self, kreis: Gleitkreis) -> Optional[float]:
-        k = gleitkoerper(self.b, kreis, self.gamma_w)
+    def __call__(self, flaeche: Gleitflaeche) -> Optional[float]:
+        k = gleitkoerper(self.b, flaeche, self.gamma_w)
         if isinstance(k, str):
             self.ohne_koerper += 1
             return None
@@ -219,7 +219,7 @@ class Bewertung:
         return zahl(k, self.verfahren, self.f)
 
 
-def raster_rechnen(b: Boeschung, raster: Suchraster, gamma_w: float, verfahren: Kreisverfahren,
+def raster_rechnen(b: Boeschung, raster: Suchraster, gamma_w: float, verfahren: Lamellenverfahren,
                    f: Teilfaktoren, aussen: Sequence[Gleitkoerper] = ()) -> Rasterergebnis:
     """
     Jeder Kreis des Rasters ``raster`` in der Böschung ``b``, der

@@ -315,7 +315,7 @@ def _mauerwerkangaben(teil, loesung: Loesung) -> Angaben:
 def _boeschungsangaben(teil, loesung: Loesung) -> Angaben:
     # Ein Urteil der Böschung setzt ihren Befund voraus: ihr Nachweis liest ihn.
     befund = loesung.befunde[teil.objekt.rechnung.id]
-    return boeschung.angaben(befund), boeschung.kreistabelle(befund)
+    return boeschung.angaben(befund), boeschung.gleittabelle(befund)
 
 
 def _erdbebenangaben(teil, loesung: Loesung) -> Angaben:

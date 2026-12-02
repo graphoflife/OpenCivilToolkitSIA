@@ -1,5 +1,5 @@
 ---
-erzeugt: bacf79bcad7d
+erzeugt: 8eb6cf20ec56
 art: modul
 tags: [modul]
 ---
@@ -30,17 +30,20 @@ der Grundwasserspiegel liegt links auf 6 m, ab der Mitte auf 5 m, auf der
 Höhe des Fusses. Der Fuss ist ein Knoten beider Linien: das Gelände und
 der Spiegel gehen durch ihn. Ein Gleitkreis um (16, 15) mit r = 12.5 m
 tritt oben auf der Krone ein, unten kurz nach dem Fuss aus und streift
-den Ton. Darüber ein Suchraster von (10, 12) bis (24, 20) mit Radien von
-6 bis 16 m: es findet einen ungünstigeren Kreis, F = 1.49 statt 1.69.
-Sein Gleitkörper reicht bis an den linken Rand des Schnitts; das sagt
-ein grauer Hinweis. Gerechnet nach Bishop.
+den Ton. Ein Gleitpolygon gleitet 0.2 m unter der Oberkante des Tons.
+Darüber ein Suchraster von (10, 12) bis (24, 20) mit Radien von 6 bis
+16 m: es findet einen ungünstigeren Kreis, F = 1.49 statt 1.69, und von
+ihm aus nach Janbu ein Gleitpolygon tiefer im Ton, F = 1.19. Der
+Gleitkörper des Kreises reicht bis an den linken Rand des Schnitts; das
+sagt ein grauer Hinweis. Die Kreise gerechnet nach Bishop.
 
 Dazu der Hang aus Beispiel 17.12 des Buchs, nach Fellenius: 5 m hoch,
 1 : 1.6, der Kreis um (4, 7) mit R = 8.07 m. Mit charakteristischen
 Werten gibt das Buch F = 1.66, aus gerundeten Summen; das Werkzeug sagt
 es zur Auskunft unter dem Nachweis. Ein Suchraster von (0, 6) bis
 (10, 14) mit Radien von 5 bis 15 m findet einen Kreis mit F = 1.08
-statt 1.28.
+statt 1.28 – ohne Polygonsuche: in einem homogenen Boden dürfen es
+Kreise allein sein (SIA 267:2013, 14.4.3.4).
 
 
 ## Braucht

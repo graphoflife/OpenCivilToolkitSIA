@@ -6,12 +6,13 @@ Aus dem Befund einer Boeschung die Daten ihrer Zeichnung (:func:`uebersicht`):
 ihre Meldungen, ob sie rechnet, die Flaechen ihrer Schichten -- wie weit
 eine Schicht hinunter reicht, weiss der Kern
 (:meth:`~opencivil.boeschung.modell.Boeschung.flaechen`); die Seite fuellt
-sie nur -- und je Gleitkreis sein Gleitkoerper als Bogen mit den Grenzen
-seiner Lamellen, F und der Erfuellungsgrad; je Suchraster das kleinste F
-jedes Mittelpunkts, die Isolinien dazu und der Kreis, den die Suche fand;
-je ausgeschlossener Kreis der Umriss seines Gleitkoerpers. Dazu der Teil
-des Katalogs, den nur die Boeschung braucht (:func:`katalog`). Die Linien
-und Mittelpunkte zeichnet die Oberflaeche nach dem Projekt.
+sie nur -- und je Gleitkreis und Gleitpolygon sein Gleitkoerper als
+Linienzug mit den Grenzen seiner Lamellen, F und der Erfuellungsgrad; je
+Suchraster das kleinste F jedes Mittelpunkts, die Isolinien dazu, der Kreis,
+den die Suche fand, und das Gleitpolygon seiner Polygonsuche; je
+ausgeschlossener Kreis der Umriss seines Gleitkoerpers. Dazu der Teil des
+Katalogs, den nur die Boeschung braucht (:func:`katalog`). Die Linien und
+Mittelpunkte zeichnet die Oberflaeche nach dem Projekt.
 
 EINHEITEN:
 In m, wie im Zeichenfenster.
@@ -23,11 +24,11 @@ import math
 from typing import Any, Dict, List, Optional
 
 from opencivil.boeschung.isolinien import isolinien, stufen
-from opencivil.boeschung.lamellen import bogen
+from opencivil.boeschung.lamellen import Gleitkoerper
 from opencivil.boeschung.modell import WERTE, Boeschung, Gleitkreis
 from opencivil.boeschung.suche import beschreibung
-from opencivil.boeschung.verfahren import Kreisverfahren
-from opencivil.boeschung.werk import Boeschungsbefund, Kreisergebnis, Suchergebnis
+from opencivil.boeschung.verfahren import KREISVERFAHREN
+from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis, Suchergebnis
 from opencivil.core.rechenwerk import Loesung
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Aufbau
@@ -55,15 +56,16 @@ def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]:
     ``bereit``: ob die Böschung rechnet; ``meldungen`` je ``{text, elemente,
     fehler, unfertig}``, auch die der Kreise; ``flaechen`` je ``{schicht,
     ecken}`` mit den Ecken in m, gefüllt bis ``unten`` -- leer, solange sich
-    die Linien nicht lesen lassen; ``kreise`` je Gleitkreis mit Gleitkörper
-    (:func:`_kreis`), ``raster`` je Suchraster (:func:`_raster`) und
+    die Linien nicht lesen lassen; ``koerper`` je Gleitkreis und
+    Gleitpolygon mit Gleitkörper (:func:`_koerper`), ``raster`` je
+    Suchraster (:func:`_raster`) und
     ``skala`` ``[von, bis]`` ihrer Farben, für alle dieselbe: vom kleinsten F
     bis zum :data:`SKALA`-fachen, höchstens zum grössten -- None ohne zwei
     verschiedene Werte; ``ausgeschlossen`` je ausgeschlossener Kreis mit
     Gleitkörper ``{name, umriss}``. Ohne Befund ist alles leer.
     """
     if befund is None or not befund.gezeichnet:
-        return {"bereit": False, "unten": None, "flaechen": [], "kreise": [], "raster": [],
+        return {"bereit": False, "unten": None, "flaechen": [], "koerper": [], "raster": [],
                 "skala": None, "ausgeschlossen": [],
                 "meldungen": [m.als_dict() for m in befund.meldungen] if befund else []}
     unten = _unten(befund.boeschung)
@@ -76,53 +78,52 @@ def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]:
         "unten": unten,
         "flaechen": [{"schicht": f.schicht, "ecken": [list(p) for p in f.ecken]}
                      for f in befund.boeschung.flaechen(unten)],
-        "kreise": [_kreis(befund, k) for k in befund.kreise if k.koerper is not None],
+        "koerper": [_koerper(befund, k) for k in [*befund.kreise, *befund.polygone]
+                    if k.koerper is not None],
         "raster": [_raster(befund, s, w, skala) for s, w in zip(befund.raster, werte)],
         "skala": skala,
-        "ausgeschlossen": [{"name": k.kreis.name, "umriss": _umriss(befund.boeschung, k)}
+        "ausgeschlossen": [{"name": k.name, "umriss": _umriss(befund.boeschung, k.koerper)}
                            for k in befund.ausgeschlossen if k.koerper is not None],
     }
 
 
-def _kreis(befund: Boeschungsbefund, k: Kreisergebnis) -> Dict[str, Any]:
+def _koerper(befund: Boeschungsbefund, k: Gleitergebnis) -> Dict[str, Any]:
     """
-    Ein Gleitkreis mit Gleitkörper: ``name``; ``mitte`` und ``r`` in m;
-    ``bogen``, die Gleitfläche als Linienzug von ihrem linken Ende zum
-    rechten, in m; ``lamellen``, die Grenzen zwischen ihnen je ``[x, y
-    unten, y oben]``; ``F`` nach dem Verfahren mit Bemessungswerten -- None,
-    wo nichts treibt --, ``grad`` = F / γ_R und ob er ``erfuellt`` ist.
+    Ein Gleitkreis oder Gleitpolygon mit Gleitkörper: ``name``; beim Kreis
+    ``mitte`` und ``r`` in m, beim Polygon None; ``linie``, die Gleitfläche
+    als Linienzug von ihrem linken Ende zum rechten, in m; ``lamellen``, die
+    Grenzen zwischen ihnen je ``[x, y unten, y oben]``; ``F`` nach dem
+    Verfahren mit Bemessungswerten -- None, wo nichts treibt --, ``grad`` =
+    F / γ_R und ob er ``erfuellt`` ist.
     """
     koerper, s, b = k.koerper, k.bemessung, befund.boeschung
     grenzen: List[List[float]] = []
     for l in koerper.lamellen[1:]:
         x = l.x - l.b / 2.0
-        grenzen.append([x, bogen(k.kreis, x), b.gelaende(x)])
+        grenzen.append([x, koerper.unten(x), b.gelaende(x)])
     endlich = not math.isinf(s.F)
     grad = s.F / befund.gamma_R if endlich else None
-    return {"name": k.kreis.name, "mitte": list(k.kreis.mitte), "r": k.kreis.r,
-            "bogen": _bogen(k.kreis, koerper.ein[0], koerper.aus[0]), "lamellen": grenzen,
+    kreis = k.flaeche if isinstance(k.flaeche, Gleitkreis) else None
+    return {"name": k.name, "mitte": list(kreis.mitte) if kreis else None,
+            "r": kreis.r if kreis else None, "linie": _linie(koerper), "lamellen": grenzen,
             "F": s.F if endlich else None, "grad": grad,
             "erfuellt": grad is None or grad >= 1.0}
 
 
-def _bogen(kreis: Gleitkreis, von: float, bis: float) -> List[List[float]]:
-    """Der untere Bogen des Kreises von x = ``von`` bis ``bis`` als Linienzug, in m."""
-    (xm, ym), r = kreis.mitte, kreis.r
-
-    def winkel(x: float) -> float:
-        # Beide Enden liegen auf dem unteren Halbkreis: der Winkel aus x allein.
-        return -math.acos(max(-1.0, min(1.0, (x - xm) / r)))
-
-    a, e = winkel(von), winkel(bis)
-    return [[xm + r * math.cos(t), ym + r * math.sin(t)]
-            for t in (a + (e - a) * i / BOGENSTUECKE for i in range(BOGENSTUECKE + 1))]
+def _linie(k: Gleitkoerper) -> List[List[float]]:
+    """Die Gleitfläche als Linienzug, in m -- der Bogen eines Kreises aus :data:`BOGENSTUECKE` Stücken."""
+    return [list(p) for p in k.linie(BOGENSTUECKE)]
 
 
-def _umriss(b: Boeschung, k: Kreisergebnis) -> List[List[float]]:
-    """Der Umriss eines Gleitkörpers: sein Bogen, dann das Gelände zurück, in m."""
-    von, bis = k.koerper.ein[0], k.koerper.aus[0]
+def _umriss(b: Boeschung, k: Gleitkoerper) -> List[List[float]]:
+    """
+    Der Umriss eines Gleitkörpers: seine Gleitfläche, dann das Gelände
+    zurück, in m -- mit seinen Enden im Gelände, auch über einem senkrechten
+    Stück der Gleitfläche.
+    """
+    von, bis = k.ein[0], k.aus[0]
     oben = [[x, y] for x, y in b.gelaendelinie if von < x < bis]
-    return _bogen(k.kreis, von, bis) + oben[::-1]
+    return _linie(k) + [[bis, b.gelaende(bis)], *oben[::-1], [von, b.gelaende(von, rechts=True)]]
 
 
 def _endlich(werte: List[List[Optional[float]]]) -> List[List[Optional[float]]]:
@@ -137,8 +138,9 @@ def _raster(befund: Boeschungsbefund, s: Suchergebnis, werte: List[List[Optional
     zählen; ``punkte`` die Mittelpunkte ``[j][i]`` in m und ``werte`` je
     das kleinste F seiner Radien -- None, wo keiner zählt oder nichts
     treibt; ``isolinien`` je Stufe der ``skala`` ``{F, linien}``;
-    ``kreis``, den die Suche fand, wie bei
-    :func:`_kreis` -- None, wo keiner zählt; ``ausschluss`` ``{mitte, r}``,
+    ``kreis``, den die Suche fand, wie bei :func:`_koerper` -- None, wo
+    keiner zählt --, ebenso ``polygon``, das Gleitpolygon seiner
+    Polygonsuche; ``ausschluss`` ``{mitte, r}``,
     der Gleitkreis, der ihn ausschliesst
     (:func:`~opencivil.boeschung.suche.ausschliessend`) -- None, wo keiner taugt;
     ``rand``: ob der ungünstigste Kreis des Rasters an dessen Rand liegt.
@@ -154,7 +156,8 @@ def _raster(befund: Boeschungsbefund, s: Suchergebnis, werte: List[List[Optional
     return {"name": s.raster.name, "text": text,
             "punkte": [[list(p) for p in reihe] for reihe in suche.mittelpunkte], "werte": werte,
             "isolinien": linien,
-            "kreis": _kreis(befund, s.kreis) if s.zaehlt else None,
+            "kreis": _koerper(befund, s.kreis) if s.zaehlt else None,
+            "polygon": _koerper(befund, s.polygon.polygon) if s.polygon and s.polygon.zaehlt else None,
             "ausschluss": {"mitte": list(aus.mitte), "r": aus.r} if aus else None,
             "rand": bool(suche.am_rand)}
 
@@ -170,9 +173,9 @@ def katalog() -> Dict[str, Any]:
     """
     Womit die Kennungen der Teile beginnen, je Liste, welche Werte ein Boden
     je Verhalten liest -- die Felder einer Schicht in der Seitenleiste -- und
-    welche Verfahren es für einen Kreis gibt.
+    welche Verfahren es für einen Kreis gibt -- ein Polygon rechnet nach Janbu.
     """
     return {"vorsilben": dict(VORSILBEN),
             "boden": {v.value: list(WERTE[v]) for v in Verhalten},
             "verfahren": [{"wert": v.value, "beschriftung": v.beschriftung, "titel": v.erklaerung}
-                          for v in Kreisverfahren]}
+                          for v in KREISVERFAHREN]}
