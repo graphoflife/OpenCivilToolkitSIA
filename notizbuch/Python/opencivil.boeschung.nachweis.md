@@ -1,5 +1,5 @@
 ---
-erzeugt: a714203fbfaf
+erzeugt: 4df96a16280a
 art: modul
 tags: [modul]
 ---
@@ -21,15 +21,17 @@ Meldung steht an ihm –, ausser keiner urteilt.
 
 E_d UND R_d:
 E_d ist die Summe der Kräfte, die den Gleitkörper treiben: sein Gewicht,
-ohne Faktor wie die Raumlast nach Tabelle 1, und das Wasser an seinen
-Enden – beim Kreis die Scherkräfte längs der Gleitfläche, aus den Momenten
-um seinen Mittelpunkt, beim Polygon nach Janbu die waagrechten Kräfte. R_d
-ist die Summe der Widerstände der Lamellen mit den Bemessungswerten der
+ohne Faktor wie die Raumlast nach Tabelle 1, die Lasten darauf – die
+ständigen 1.0-fach, die veränderlichen γ_Q-fach oder, wo es ungünstiger
+ist, gar nicht ([[opencivil.boeschung.rechner|rechner]]) – und das Wasser an
+seinen Enden: beim Kreis die Scherkräfte längs der Gleitfläche, aus den
+Momenten um seinen Mittelpunkt, beim Polygon nach Janbu die waagrechten
+Kräfte. ΔR_d ist, was Wände und Anker halten ([[opencivil.boeschung.halt|halt]]).
+R_d ist die Summe der Widerstände der Lamellen mit den Bemessungswerten der
 Festigkeit, geteilt durch γ_R (5.3.5.1, Gl. (11)) – bei Bishop und Janbu
-mit dem F, bei dem der Körper im Gleichgewicht ist. So ist R_d / E_d =
-F(X_d) / γ_R: der Faktor, durch den sich die Bemessungswerte der Festigkeit
-noch teilen liessen, über γ_R. ΔR_d, was Wand und Anker tragen, gibt es
-noch nicht.
+mit dem F, bei dem der Körper im Gleichgewicht ist. So ist R_d / (E_d −
+ΔR_d) = F(X_d) / γ_R: der Faktor, durch den sich die Bemessungswerte der
+Festigkeit noch teilen liessen, über γ_R.
 
 
 ## EINHEITEN
@@ -124,6 +126,46 @@ def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren) -> None
 
 Die Formeln der Gleitkreise: was treibt und das gewählte Verfahren.
 
+### _haltansatz
+
+```python
+def _haltansatz(p: Protokoll, anker: Sequence, waende: Sequence) -> None
+```
+
+Wie Anker und Wände halten – einmal vor den Gleitkörpern, wo es sie gibt.
+
+### _haltetext
+
+```python
+def _haltetext(k: Gleitkoerper, h: Haltekraft) -> str
+```
+
+Was eine Wand oder ein Anker dem Gleitkörper `k` entgegenhält, als Satz – oder, warum nichts.
+
+### _ankertext
+
+```python
+def _ankertext(k: Gleitkoerper, h: Ankerhalt) -> str
+```
+
+Was ein Anker hält: R_d, wo die Gleitfläche ihn kreuzt, welcher Teil zählt und ΔR_d.
+
+### _wandtext
+
+```python
+def _wandtext(h: Wandhalt) -> str
+```
+
+Was eine Wand hält: wo die Gleitfläche sie kreuzt, wie sie als Dübel bricht und ΔR_d.
+
+### _lastfaelle
+
+```python
+def _lastfaelle(k: 'Gleitergebnis') -> str
+```
+
+Wie sicher der Gleitkörper mit und ohne die veränderlichen Lasten ist, und welcher Lastfall zählt.
+
 ### _lage
 
 ```python
@@ -156,7 +198,8 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple
 
 Kopf und Zeilen der Lamellen: wo, wie breit und geneigt, was sie wiegen
 und tragen, die Festigkeit an ihrer Sohle – V und u nur, wo es sie gibt,
-m_α nur bei Bishop, n_α nur bei Janbu. Die letzte Zeile summiert.
+V mit den veränderlichen Lasten im Lastfall von `s`, m_α nur bei
+Bishop, n_α nur bei Janbu. Die letzte Zeile summiert.
 
 ### _grenzen
 
@@ -182,6 +225,14 @@ def _auskunft(k: 'Gleitergebnis') -> str
 
 Was F mit charakteristischen Werten ist und, beim Kreis, nach dem anderen Verfahren – zur Auskunft.
 
+### _kn
+
+```python
+def _kn(kraft: float) -> str
+```
+
+Eine Kraft in kN/m auf eine Stelle, mit echtem Minus.
+
 
 ## Konstanten
 
@@ -195,6 +246,7 @@ Was F mit charakteristischen Werten ist und, beim Kreis, nach dem anderen Verfah
 
 ## Braucht
 
+- [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
@@ -215,10 +267,13 @@ Was F mit charakteristischen Werten ist und, beim Kreis, nach dem anderen Verfah
 
 ## Formeln aus diesem Modul
 
+- [[Erdwiderstand vor einer Wand im Geländebruch]] · `_haltansatz`
 - [[Geländebruch, Grenzzustand Typ 3]] · `Gelaendebruch.ansatz`
 - [[Scherwiderstand längs der Gleitfläche]] · `Gelaendebruch._gleitkoerper`
 - [[Sicherheit eines Gleitkreises nach Bishop]] · `_kreisansatz`
 - [[Sicherheit eines Gleitkreises nach Fellenius]] · `_kreisansatz`
 - [[Sicherheit eines Gleitpolygons nach Janbu]] · `Gelaendebruch.ansatz`
+- [[Tragwiderstand eines Ankers im Geländebruch]] · `_haltansatz`
 - [[Treibende Kräfte eines Gleitkreises]] · `_kreisansatz`
 - [[Treibende Kräfte eines Gleitpolygons]] · `Gelaendebruch.ansatz`
+- [[Widerstand einer Wand im Geländebruch]] · `_haltansatz`

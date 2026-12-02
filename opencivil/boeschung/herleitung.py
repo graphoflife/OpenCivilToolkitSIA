@@ -4,7 +4,8 @@ opencivil/boeschung/herleitung.py -- wie eine Böschung ihre Rechnung aufschreib
 VERANTWORTUNG:
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
 Boden (:func:`schichttabelle`), ihr Grundwasser, ihre Gleitkreise und
-Gleitpolygone von Hand, die ausgeschlossenen Kreise und die Suchraster --
+Gleitpolygone von Hand, die ausgeschlossenen Kreise, die Suchraster, die
+Lasten, Wände und Anker --
 zuletzt die Meldungen: rot, was falsch ist, sonst als Hinweis; die Hinweise
 an einem Raster erst bei seinem Nachweis. Dazu, was im Bericht über ihrer
 Nachweistabelle steht (:func:`angaben`, :func:`gleittabelle`). Die Lamellen
@@ -12,8 +13,9 @@ je Gleitkörper und die Suchen je Raster schreibt der Nachweis
 (:mod:`~opencivil.boeschung.nachweis`).
 
 EINHEITEN:
-Orte in m, Raumlasten in kN/m³, Kohäsion und Scherfestigkeit in kPa, der
-Reibungswinkel in Grad -- wie in der Maske.
+Orte in m, Raumlasten in kN/m³, Kohäsion, Scherfestigkeit und Lasten in
+kPa, der Reibungswinkel in Grad, Kräfte eines Ankers in kN, einer Wand in
+kN/m -- wie in der Maske.
 """
 
 from __future__ import annotations
@@ -21,7 +23,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, List, Optional, Tuple
 
-from opencivil.boeschung.modell import WERTE, Boeschung, Gleitkreis, Linie, Suchraster
+from opencivil.boeschung.modell import WANDWERTE, WERTE, Boeschung, Gleitkreis, Linie, Suchraster, Wand
 from opencivil.boeschung.verfahren import Lamellenverfahren
 from opencivil.core.latex import Mathe, Zelle, als_text, fest
 from opencivil.core.protokoll import GleichungBlock, Protokoll, TabellenBlock
@@ -71,9 +73,38 @@ def schreiben(p: Protokoll, befund: "Boeschungsbefund") -> None:
                    Mathe(r"n_x \times n_y"), Mathe(r"r\ [\mathrm{m}]"), Mathe("n_r"),
                    Mathe(r"t_{min}\ [\mathrm{m}]"), "Suche", "Polygon"],
                   [_rasterzeile(r) for r in b.raster], titel="Suchraster")
+    _teile(p, b)
     # Die grauen Hinweise an einem Raster stehen bei seinem Nachweis, nicht schon hier.
-    for meldung in befund.meldungen + [m for m in befund.zu_kreisen if m.fehler]:
+    for meldung in befund.meldungen + [m for m in befund.zu_teilen if m.fehler]:
         (p.warnung if meldung.fehler else p.hinweis)(meldung.text)
+
+
+def _teile(p: Protokoll, b: Boeschung) -> None:
+    """Die Lasten, Wände und Anker als Tabellen -- je nur, wo es sie gibt."""
+    if b.lasten:
+        p.tabelle(["Last", Mathe(r"x\ [\mathrm{m}]"), Mathe(r"q\ [\mathrm{kPa}]"), "Art"],
+                  [[l.name, _von_bis(l.x0, l.x1), Mathe(fest(l.q, 1)), l.art.beschriftung]
+                   for l in b.lasten], titel="Lasten auf dem Gelände")
+    if b.waende:
+        p.tabelle(["Wand", Mathe(r"Kopf\ (x;\ y)\ [\mathrm{m}]"), Mathe(r"Fuss\ (x;\ y)\ [\mathrm{m}]"),
+                   "Widerstand", Mathe(r"M_{Rd}\ [\mathrm{kNm/m}]"), Mathe(r"V_{Rd}\ [\mathrm{kN/m}]"),
+                   Mathe(r"R_d\ [\mathrm{kN/m}]")],
+                  [_wandzeile(w) for w in b.waende], titel="Wände")
+    if b.anker:
+        p.tabelle(["Anker", Mathe(r"Kopf\ (x;\ y)\ [\mathrm{m}]"), Mathe(r"Ende\ (x;\ y)\ [\mathrm{m}]"),
+                   Mathe(r"P_0\ [\mathrm{kN}]"), Mathe(r"\gamma_A"), Mathe(r"R_k\ [\mathrm{kN}]"),
+                   Mathe(r"\gamma_M"), Mathe(r"s\ [\mathrm{m}]"), Mathe(r"l_v\ [\mathrm{m}]")],
+                  [[a.name, punkte((a.kopf,)), punkte((a.ende,)), Mathe(fest(a.P_0, 1)),
+                    Mathe(fest(a.gamma_A, 2)), Mathe(fest(a.R_k, 1)), Mathe(fest(a.gamma_M, 2)),
+                    Mathe(fest(a.abstand, 2)), Mathe(fest(a.l_v, 2))] for a in b.anker],
+                  titel="Anker")
+
+
+def _wandzeile(w: Wand) -> List[Zelle]:
+    """Eine Wand in der Tabelle: wo sie steht, wie ihr Widerstand zählt -- «–», wo er einen Wert nicht liest."""
+    liest = WANDWERTE[w.widerstand]
+    return [w.name, punkte((w.kopf,)), punkte((w.fuss,)), w.widerstand.beschriftung,
+            *(Mathe(fest(getattr(w, f), 1)) if f in liest else "–" for f in ("M_Rd", "V_Rd", "R_d"))]
 
 
 def _rasterzeile(r: Suchraster) -> List[Zelle]:
@@ -138,8 +169,8 @@ def _grundwasser(spiegel: tuple) -> str:
     ys = [y for _, y in w.punkte]
     if not ys:
         return f"Grundwasserspiegel {w.name}."
-    wo = (f"auf y = {min(ys):.2f} m" if max(ys) - min(ys) < 0.005
-          else f"zwischen y = {min(ys):.2f} und {max(ys):.2f} m")
+    wo = (f"auf y = {ort(min(ys))} m" if max(ys) - min(ys) < 0.005
+          else f"zwischen y = {ort(min(ys))} und {ort(max(ys))} m")
     return f"Grundwasserspiegel {w.name}, {wo}."
 
 
@@ -150,10 +181,11 @@ def angaben(befund: "Boeschungsbefund") -> GleichungBlock:
     verfahren = (f"Kreise nach {kreise}, Polygone nach {janbu}" if b.mit_kreisen and b.mit_polygonen
                  else janbu if b.mit_polygonen else kreise)
     text = f"{verfahren}, Festigkeit mit Bemessungswerten"
+    lasten = rf"\gamma_Q = {f.gamma_Q:.2f} \quad " if b.mit_veraenderlichen else ""
     return GleichungBlock(
         latex=(rf"{als_text(text)} \qquad \gamma_{{\varphi}} = {f.gamma_phi:.2f} \quad "
                rf"\gamma_c = {f.gamma_c:.2f} \quad \gamma_{{cu}} = {f.gamma_cu:.2f} \quad "
-               rf"\gamma_R = {befund.gamma_R:.2f}"),
+               rf"{lasten}\gamma_R = {befund.gamma_R:.2f}"),
         titel="Angaben zur Böschung")
 
 

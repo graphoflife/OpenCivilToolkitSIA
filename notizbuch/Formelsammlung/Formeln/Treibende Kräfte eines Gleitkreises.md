@@ -28,7 +28,8 @@ $$
 Der Gleitkörper ist der Boden zwischen dem Bogen des Kreises und dem
 Gelände, in senkrechte Lamellen geschnitten. Jede trägt ihr Gewicht $G$ –
 über dem Grundwasserspiegel mit $\gamma$, darunter gesättigt mit $\gamma_g$
-– und das Wasser, das über dem Gelände auf ihr steht, $V$. Um den
+– und was auf ihr lastet, $V$: das Wasser über dem Gelände und die Lasten,
+die ständigen einfach, die veränderlichen mit $\gamma_Q$. Um den
 Mittelpunkt dreht diese Last mit dem Hebel $R \cdot \sin\alpha$, wo $\alpha$
 die Neigung ihrer Sohle ist; durch $R$ geteilt ist das die Kraft längs der
 Gleitfläche. Lamellen jenseits des tiefsten Punkts haben ein negatives

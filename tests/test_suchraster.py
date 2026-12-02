@@ -17,6 +17,7 @@ from opencivil.boeschung.isolinien import isolinien, stufen
 from opencivil.boeschung.lamellen import Gleitkoerper, gleitkoerper
 from opencivil.boeschung.modell import Boden, Boeschung, Gleitkreis, Linie, Schicht, Suchraster
 from opencivil.boeschung.pruefen import raster_fehler
+from opencivil.boeschung.rechner import Rechner
 from opencivil.boeschung.suche import (
     ANTEIL, FEIN, RAND_GROSS, RAND_MITTE, am_schnittrand, anteil_in, ausschliessend, kleinstes, raster_rechnen,
 )
@@ -45,7 +46,7 @@ def raster(ecken=((0, 6), (10, 14)), **felder):
 
 def rechnen(r, aussen=()):
     """Das Raster ``r`` im Hang des Buchs, nach Bishop mit Bemessungswerten."""
-    return raster_rechnen(BUCH, r, 0.0, BISHOP, BEMESSUNG, aussen)
+    return raster_rechnen(Rechner(BUCH, 0.0, BEMESSUNG), r, BISHOP, aussen)
 
 
 def koerper(kreis):
@@ -324,14 +325,14 @@ class TestImProjekt(unittest.TestCase):
         b.raster[0].knoten.pop()
         u = urteile(p, b)
         self.assertEqual(list(u), ["Geländebruch – G1"])
-        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_kreisen],
+        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_teilen],
                          [("Das Suchraster R1 hat 3 Ecken – ein Raster ist ein Viereck.", ("R1",), True)])
 
     def test_am_rand_grau_am_raster(self):
         p = projekt()
         b = buch(p)
         b.raster[0].r_max = 6.0
-        [m] = befund(p, b).zu_kreisen
+        [m] = befund(p, b).zu_teilen
         self.assertEqual((m.elemente, m.fehler, m.unfertig), (("R1",), False, False))
         self.assertTrue(m.text.startswith("Im Suchraster R1 liegt der ungünstigste Kreis am Rand: sein Mittelpunkt "
                                           "auf einer Seite des Rasters und sein Radius der grösste."))
@@ -344,7 +345,7 @@ class TestImProjekt(unittest.TestCase):
         b.suchraster([(4.5, 9.5), (5.5, 10.5)], n_x=1, n_y=1, r_min=14.14, r_max=14.14, n_r=1, suchen=False)
         text = ("Der Gleitkörper, den das Suchraster R1 fand, reicht bis an den Rand des Schnitts: dahinter "
                 "kann ein ungünstigerer liegen – die Schichten weiter zeichnen.")
-        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_kreisen], [(text, ("R1",), False)])
+        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_teilen], [(text, ("R1",), False)])
         a, loesung = loesen(p, b)
         self.assertIn(text, als_markdown(loesung, aufbau=a))
 
@@ -354,7 +355,7 @@ class TestImProjekt(unittest.TestCase):
         b.suchraster([(0, 60), (10, 70)], r_min=1.0, r_max=2.0)
         u = urteile(p, b)
         self.assertEqual(list(u), ["Geländebruch – G1", "Geländebruch – R1"])
-        texte = [m.text for m in befund(p, b).zu_kreisen]
+        texte = [m.text for m in befund(p, b).zu_teilen]
         self.assertEqual(len(texte), 1)
         self.assertTrue(texte[0].startswith("Im Suchraster R2 zählt keiner der 1100 Kreise: 1100 schneiden keinen "
                                             "Gleitkörper"))
@@ -376,7 +377,7 @@ class TestImProjekt(unittest.TestCase):
         p = projekt()
         b = buch(p)
         b.gleitkreis((4, 30), r=3.0, ausschliessen=True)
-        self.assertEqual([(m.text, m.fehler) for m in befund(p, b).zu_kreisen],
+        self.assertEqual([(m.text, m.fehler) for m in befund(p, b).zu_teilen],
                          [("Der ausgeschlossene Gleitkreis G2 schneidet das Gelände nicht – er schliesst nichts aus.",
                            True)])
 

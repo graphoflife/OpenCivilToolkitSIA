@@ -1881,6 +1881,15 @@
       ]
     },
     {
+      "name": "Erdwiderstand vor einer Wand im Geländebruch",
+      "pfad": "Formelsammlung/Formeln/Erdwiderstand vor einer Wand im Geländebruch.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Böschung"
+      ]
+    },
+    {
       "name": "Erfüllungsgrad",
       "pfad": "Formelsammlung/Formeln/Erfüllungsgrad.md",
       "art": "formel",
@@ -5440,6 +5449,15 @@
       ]
     },
     {
+      "name": "Tragwiderstand eines Ankers im Geländebruch",
+      "pfad": "Formelsammlung/Formeln/Tragwiderstand eines Ankers im Geländebruch.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Böschung"
+      ]
+    },
+    {
       "name": "Treibende Kräfte eines Gleitkreises",
       "pfad": "Formelsammlung/Formeln/Treibende Kräfte eines Gleitkreises.md",
       "art": "formel",
@@ -5729,6 +5747,15 @@
       "zeichen": [],
       "themen": [
         "Querkraft und Torsion"
+      ]
+    },
+    {
+      "name": "Widerstand einer Wand im Geländebruch",
+      "pfad": "Formelsammlung/Formeln/Widerstand einer Wand im Geländebruch.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Böschung"
       ]
     },
     {
@@ -6293,12 +6320,36 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.boeschung.halt",
+      "pfad": "Python/opencivil.boeschung.halt.md",
+      "art": "modul",
+      "kurz": "was Wände und Anker einem Gleitkörper entgegenhalten.",
+      "stichworte": [
+        "Ankerhalt",
+        "Ankerhalt.name",
+        "Ankerhalt.kreuzung",
+        "Wandhalt",
+        "Wandhalt.name",
+        "Duebel",
+        "Halt",
+        "Halt.leer",
+        "Halt.kraefte",
+        "Halt.summe",
+        "Halt.wand",
+        "anker",
+        "duebel",
+        "_profil"
+      ]
+    },
+    {
       "name": "opencivil.boeschung.herleitung",
       "pfad": "Python/opencivil.boeschung.herleitung.md",
       "art": "modul",
       "kurz": "wie eine Böschung ihre Rechnung aufschreibt.",
       "stichworte": [
         "schreiben",
+        "_teile",
+        "_wandzeile",
         "_rasterzeile",
         "punkte",
         "ort",
@@ -6333,10 +6384,18 @@
       "stichworte": [
         "Lamelle",
         "Wasserdruck",
+        "Wasserdruck.ort",
+        "Wasserdruck.kraft",
         "Gleitkoerper",
         "Gleitkoerper.kreis",
         "Gleitkoerper.unten",
         "Gleitkoerper.linie",
+        "Gleitkoerper.treibt",
+        "Gleitkoerper.hebel",
+        "Gleitkoerper.lamelle_bei",
+        "Gleitkoerper.traegt",
+        "Gleitkoerper.austritt",
+        "_strahl",
         "gleitkoerper",
         "_kreiskoerper",
         "_polygonkoerper",
@@ -6379,9 +6438,26 @@
         "_steiler",
         "_bilinear",
         "Flaeche",
+        "Lastart",
+        "Lastart.beschriftung",
+        "Lastart.erklaerung",
+        "Last",
+        "Last.veraenderlich",
+        "Last.auf",
+        "Wandwiderstand",
+        "Wandwiderstand.beschriftung",
+        "Wandwiderstand.erklaerung",
+        "Wand",
+        "Wand.laenge",
+        "Anker",
+        "Anker.laenge",
+        "Anker.ueberlastet",
+        "Anker.R_d",
+        "Anker.je_meter",
         "Boeschung",
         "Boeschung.mit_kreisen",
         "Boeschung.mit_polygonen",
+        "Boeschung.mit_veraenderlichen",
         "Boeschung.breite",
         "Boeschung.hoehen",
         "Boeschung.gelaende",
@@ -6411,13 +6487,19 @@
         "Gelaendebruch.polygonsuche",
         "Gelaendebruch._gleitkoerper",
         "_kreisansatz",
+        "_haltansatz",
+        "_haltetext",
+        "_ankertext",
+        "_wandtext",
+        "_lastfaelle",
         "_lage",
         "_wasser",
         "_treibend",
         "lamellentabelle",
         "_grenzen",
         "_lamellen",
-        "_auskunft"
+        "_auskunft",
+        "_kn"
       ]
     },
     {
@@ -6444,12 +6526,31 @@
         "zeichnung_pruefen",
         "raster_fehler",
         "polygon_fehler",
+        "teile_pruefen",
+        "_last",
+        "_wand",
+        "_anker",
         "_konvex",
         "boden_pruefen",
         "wasser_pruefen",
         "_linie",
         "_breite",
         "_festigkeit"
+      ]
+    },
+    {
+      "name": "opencivil.boeschung.rechner",
+      "pfad": "Python/opencivil.boeschung.rechner.md",
+      "art": "modul",
+      "kurz": "womit jeder Gleitkörper einer Böschung gerechnet wird.",
+      "stichworte": [
+        "Rechner",
+        "Rechner.koerper",
+        "Rechner.zahl",
+        "Rechner.lastfaelle",
+        "Rechner.sicherheit",
+        "Rechner.charakteristisch",
+        "Rechner.anders"
       ]
     },
     {
@@ -6489,7 +6590,10 @@
         "Anteil",
         "Sicherheit",
         "Sicherheit.treibt",
+        "Sicherheit.gehalten",
+        "lasten",
         "treibend",
+        "_treibend",
         "sicherheit",
         "zahl",
         "_gesucht",
@@ -6544,8 +6648,9 @@
         "Boeschungsobjekt._raster",
         "Boeschungsobjekt._kreissuche",
         "Boeschungsobjekt._polygonsuche",
+        "_rechnen",
         "_ohne_kreis",
-        "_zu_kreisen",
+        "_an_flaechen",
         "schnittrand",
         "am_rand"
       ]
@@ -11086,6 +11191,9 @@
         "GleitkreisEintrag",
         "GleitpolygonEintrag",
         "SuchrasterEintrag",
+        "BoeschungslastEintrag",
+        "BoeschungswandEintrag",
+        "BoeschungsankerEintrag",
         "BoeschungEintrag",
         "BoeschungEintrag.lagen",
         "BoeschungEintrag.netz",
@@ -11093,7 +11201,10 @@
         "BoeschungEintrag.grundwasserspiegel",
         "BoeschungEintrag.gleitkreis",
         "BoeschungEintrag.gleitpolygon",
-        "BoeschungEintrag.suchraster"
+        "BoeschungEintrag.suchraster",
+        "BoeschungEintrag.last",
+        "BoeschungEintrag.wand",
+        "BoeschungEintrag.vorgespannter_anker"
       ]
     },
     {
@@ -13629,6 +13740,7 @@
       "stichworte": [
         "zeichnung",
         "uebersicht",
+        "_last",
         "_koerper",
         "_linie",
         "_umriss",

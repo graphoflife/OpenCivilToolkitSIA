@@ -3,7 +3,9 @@ opencivil/projekt/aufbau/boeschung.py -- eine Böschung wird Rechnung.
 
 VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.boeschung.BoeschungEintrag` die
-Böschung des Modells (:func:`boeschung_von`), das Bauteil im Rechenwerk und
+Böschung des Modells (:func:`boeschung_von`) -- eine Last von x zu x,
+links nach rechts, eine Wand vom oberen Knoten, ihrem Kopf, zum unteren --,
+das Bauteil im Rechenwerk und
 sein Nachweis des Geländebruchs, je Gleitkreis und Gleitpolygon von Hand,
 je Suchraster und je Polygonsuche eines Rasters (:func:`bauen`).
 Was ihrer Zeichnung fehlt -- ein Knoten, auf den eine Linie zeigt, eine
@@ -15,7 +17,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, List, Optional, Tuple
 
-from opencivil.boeschung.modell import Boden, Boeschung, Gleitkreis, Linie, Schicht, Suchraster
+from opencivil.boeschung.modell import (
+    Anker, Boden, Boeschung, Gleitkreis, Last, Linie, Schicht, Suchraster, Wand,
+)
 from opencivil.boeschung.nachweis import Gelaendebruch
 from opencivil.boeschung.verfahren import VORGABEN
 from opencivil.boeschung.werk import Boeschungsobjekt
@@ -50,7 +54,8 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
     for was, liste in (("Knoten", eintrag.knoten), ("Schichten", eintrag.schichten),
                        ("Grundwasserspiegel", eintrag.grundwasser),
                        ("Gleitkreise", eintrag.gleitkreise), ("Gleitpolygone", eintrag.polygone),
-                       ("Suchraster", eintrag.raster)):
+                       ("Suchraster", eintrag.raster), ("Lasten", eintrag.lasten),
+                       ("Wände", eintrag.waende), ("Anker", eintrag.anker)):
         meldungen.extend(doppelte_kennungen(was, liste))
 
     def fehlen(teil, knoten: List[str]) -> bool:
@@ -76,9 +81,18 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
     raster = tuple(Suchraster(r.kennung, tuple(lagen[k] for k in r.knoten), r.n_x, r.n_y,
                               r.r_min, r.r_max, r.n_r, r.t_min, r.suchen, r.polygon)
                    for r in eintrag.raster if not fehlen(r, r.knoten))
+    strecken = {liste: [(teil, lagen[teil.von], lagen[teil.bis]) for teil in getattr(eintrag, liste)
+                        if not fehlen(teil, [teil.von, teil.bis])]
+                for liste in ("lasten", "waende", "anker")}
+    lasten = tuple(Last(l.kennung, min(a[0], b[0]), max(a[0], b[0]), l.q, l.art)
+                   for l, a, b in strecken["lasten"])
+    waende = tuple(Wand(w.kennung, *((a, b) if a[1] >= b[1] else (b, a)), widerstand=w.widerstand,
+                        M_Rd=w.M_Rd, V_Rd=w.V_Rd, R_d=w.R_d) for w, a, b in strecken["waende"])
+    anker = tuple(Anker(z.kennung, a, b, z.P_0, z.gamma_A, z.R_k, z.gamma_M, z.abstand, z.l_v)
+                  for z, a, b in strecken["anker"])
     return Boeschung(schichten, grundwasser, gleitkreise=tuple(k for k, aus in kreise if not aus),
                      raster=raster, ausschluesse=tuple(k for k, aus in kreise if aus),
-                     polygone=polygone), meldungen
+                     polygone=polygone, lasten=lasten, waende=waende, anker=anker), meldungen
 
 
 def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Bauteil:

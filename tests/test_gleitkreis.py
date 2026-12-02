@@ -273,7 +273,7 @@ class TestNachweis(unittest.TestCase):
         b = buch(p)
         b.gleitkreis((4, 20), r=3)
         self.assertEqual(list(urteile(p, b)), ["Geländebruch – G1"])
-        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_kreisen],
+        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_teilen],
                          [("Der Gleitkreis G2 schneidet das Gelände nicht.", ("G2",), True)])
 
     def test_nur_kreise_ohne_gleitkoerper(self):
@@ -362,7 +362,8 @@ class TestDieZeichnung(unittest.TestCase):
         k = api.katalog()
         self.assertEqual([v["wert"] for v in k["boeschung"]["verfahren"]], ["bishop", "fellenius"])
         [gruppe] = k["vorgaben"]["boeschung"]
-        self.assertEqual([f["feld"] for f in gruppe["felder"][""]], ["gamma_phi", "gamma_c", "gamma_cu", "gamma_R"])
+        self.assertEqual([f["feld"] for f in gruppe["felder"][""]],
+                         ["gamma_phi", "gamma_c", "gamma_cu", "gamma_Q", "gamma_R"])
         self.assertEqual(k["vorlagen"]["gleitkreis"]["r"], 10.0)
 
 

@@ -23,6 +23,7 @@ from opencivil.boeschung.modell import Boden, Boeschung, Linie, Schicht
 from opencivil.boeschung.nachweis import OHNE_F0
 from opencivil.boeschung.polygonsuche import ECKEN, Polygonsuche
 from opencivil.boeschung.pruefen import polygon_fehler
+from opencivil.boeschung.rechner import Rechner
 from opencivil.boeschung.suche import ANTEIL, anteil_in
 from opencivil.boeschung.verfahren import (
     CHARAKTERISTISCH, TEILER_MIN, Lamellenverfahren, Teilfaktoren, begrenzte, sicherheit, treibend, ziehende,
@@ -175,7 +176,7 @@ class TestJanbu(unittest.TestCase):
         nass = Boeschung((Schicht(Linie("S1", GELAENDE), BODEN),), (Linie("W1", ((-5, 2), (20, 2))),))
         k = koerper(nass, KEIL, 10.0)
         [w] = k.wasserdruecke
-        self.assertEqual((w.x, w.nach, w.a), (0, 1, None))
+        self.assertEqual((w.x, w.nach, w.kraft), (0, 1, (20.0, 0.0)))
         self.assertAlmostEqual(w.H, 20.0, places=9)
         ohne = sum((l.G + l.V) * math.tan(l.alpha) for l in k.lamellen)
         self.assertAlmostEqual(treibend(k, JANBU), ohne - 20.0, places=9)
@@ -309,7 +310,7 @@ class TestImProjekt(unittest.TestCase):
         b.gleitpolygon([(-5, 10), (20, 10)])
         b.gleitkreis((4, 7), r=8.07)
         self.assertEqual(list(urteile(p, b)), ["Geländebruch – G1", "Geländebruch – P1"])
-        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_kreisen],
+        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_teilen],
                          [(f"Das Gleitpolygon P2 {KEIN_SCHNITT}.", ("P2",), True)])
 
     def test_ein_polygon_ohne_punkt(self):
@@ -318,7 +319,7 @@ class TestImProjekt(unittest.TestCase):
         b = buch(p)
         b.gleitpolygon([])
         self.assertEqual(list(urteile(p, b)), ["Geländebruch – P1"])
-        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_kreisen],
+        self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_teilen],
                          [("Das Gleitpolygon P2 hat keinen Punkt – ein Polygonzug braucht zwei.", ("P2",), True)])
         self.assertEqual([k["name"] for k in zeichnung(p, b)["koerper"]], ["P1"])
 
@@ -430,7 +431,7 @@ class TestPolygonsuche(unittest.TestCase):
         r = befund(p, b).raster[0]
         start = koerper(BUCH, r.polygon.suche.start)
         t_min = (max(l.h for l in r.kreis.koerper.lamellen) + max(l.h for l in start.lamellen)) / 2.0
-        s = polygonsuche.polygon_suchen(BUCH, r.kreis.koerper, "R1, Polygon", 0.0, BEMESSUNG, t_min, ())
+        s = polygonsuche.polygon_suchen(Rechner(BUCH, 0.0, BEMESSUNG), r.kreis.koerper, "R1, Polygon", t_min, ())
         self.assertIsNone(s.F_start)
         self.assertEqual(s.grund_start, f"denn er reicht nicht t_min = {t_min:.2f} m tief")
         b.raster[0].t_min = t_min
@@ -455,7 +456,7 @@ class TestPolygonsuche(unittest.TestCase):
         self.assertEqual(list(urteile(p, b)), ["Geländebruch – P1"])
         bf = befund(p, b)
         self.assertEqual(bf.raster[0].polygon.grund, "Ohne Kreis aus dem Suchraster R1 sucht es kein Gleitpolygon.")
-        self.assertEqual([m.elemente for m in bf.zu_kreisen], [("R1",)])
+        self.assertEqual([m.elemente for m in bf.zu_teilen], [("R1",)])
 
     def test_findet_sie_keines_grau(self):
         """Zählt kein Polygonzug der Suche, sagt es ein grauer Hinweis am Raster; der Kreis urteilt."""
@@ -466,7 +467,7 @@ class TestPolygonsuche(unittest.TestCase):
             bf = befund(p, b)
             u = urteile(p, b)
         text = "Vom Kreis aus, den das Suchraster R1 fand, fand die Suche kein Gleitpolygon, das zählt."
-        self.assertEqual([(m.text, m.fehler) for m in bf.zu_kreisen], [(text, False)])
+        self.assertEqual([(m.text, m.fehler) for m in bf.zu_teilen], [(text, False)])
         self.assertEqual(list(u), ["Geländebruch – P1", "Geländebruch – R1"])
 
     def test_die_zeichnung(self):

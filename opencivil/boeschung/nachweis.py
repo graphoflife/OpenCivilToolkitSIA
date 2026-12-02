@@ -14,15 +14,17 @@ Meldung steht an ihm --, ausser keiner urteilt.
 
 E_d UND R_d:
 E_d ist die Summe der Kräfte, die den Gleitkörper treiben: sein Gewicht,
-ohne Faktor wie die Raumlast nach Tabelle 1, und das Wasser an seinen
-Enden -- beim Kreis die Scherkräfte längs der Gleitfläche, aus den Momenten
-um seinen Mittelpunkt, beim Polygon nach Janbu die waagrechten Kräfte. R_d
-ist die Summe der Widerstände der Lamellen mit den Bemessungswerten der
+ohne Faktor wie die Raumlast nach Tabelle 1, die Lasten darauf -- die
+ständigen 1.0-fach, die veränderlichen γ_Q-fach oder, wo es ungünstiger
+ist, gar nicht (:mod:`~opencivil.boeschung.rechner`) -- und das Wasser an
+seinen Enden: beim Kreis die Scherkräfte längs der Gleitfläche, aus den
+Momenten um seinen Mittelpunkt, beim Polygon nach Janbu die waagrechten
+Kräfte. ΔR_d ist, was Wände und Anker halten (:mod:`~opencivil.boeschung.halt`).
+R_d ist die Summe der Widerstände der Lamellen mit den Bemessungswerten der
 Festigkeit, geteilt durch γ_R (5.3.5.1, Gl. (11)) -- bei Bishop und Janbu
-mit dem F, bei dem der Körper im Gleichgewicht ist. So ist R_d / E_d =
-F(X_d) / γ_R: der Faktor, durch den sich die Bemessungswerte der Festigkeit
-noch teilen liessen, über γ_R. ΔR_d, was Wand und Anker tragen, gibt es
-noch nicht.
+mit dem F, bei dem der Körper im Gleichgewicht ist. So ist R_d / (E_d −
+ΔR_d) = F(X_d) / γ_R: der Faktor, durch den sich die Bemessungswerte der
+Festigkeit noch teilen liessen, über γ_R.
 
 EINHEITEN:
 Kräfte in kN je m Böschung, Orte in m, Drücke in kPa.
@@ -34,6 +36,10 @@ import math
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Dict, List, Optional, Sequence
 
+from opencivil.boeschung.halt import (
+    ETA, GAMMA_M, OHNE_BODEN, REFERENZ_ANKER, REFERENZ_DUEBEL, REFERENZ_ERDWIDERSTAND,
+    REFERENZ_VERANKERUNG, Ankerhalt, Haltekraft, Wandhalt,
+)
 from opencivil.boeschung.herleitung import ort, punkte
 from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, Wasserdruck
 from opencivil.boeschung.modell import Gleitkreis
@@ -158,8 +164,8 @@ class Gelaendebruch(Teilnachweis):
             p.ansatz(r"E = \sum (G + V) \cdot \tan\alpha + \sum H",
                      titel="Was den Gleitkörper waagrecht treibt, nach Janbu", referenz=KAP_JANBU,
                      name="Treibende Kräfte eines Gleitpolygons")
-            p.ansatz(r"F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) "
-                     r"\cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot "
+            p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot "
+                     r"\Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot "
                      r"\left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)",
                      titel="Vereinfachtes Verfahren nach Janbu", referenz=KAP_JANBU,
                      name="Sicherheit eines Gleitpolygons nach Janbu")
@@ -167,6 +173,12 @@ class Gelaendebruch(Teilnachweis):
         p.text("c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: "
                "drainiert c'_k / γ_c und tan φ'_k / γ_φ, undrainiert s_u,k / γ_cu und φ = 0, "
                "dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR_d = 0.")
+        if b.lasten:
+            p.text("V ist alles, was auf einer Lamelle lastet: das Wasser über dem Gelände, die "
+                   "ständigen Lasten 1.0-fach und die veränderlichen γ_Q-fach. Ist ein Gleitkörper "
+                   "ohne die veränderlichen ungünstiger, zählt dieser Lastfall – alle zusammen oder "
+                   "keine, nach Vorgabe, nicht nachgeschlagen.")
+        _haltansatz(p, b.anker, b.waende)
 
     def fall(self, p: Protokoll, befund: "Boeschungsbefund", fall: "Fall") -> Gleitausgang:
         """Ein Fall unter seinem Namen aufgeschrieben: ein Raster, seine Polygonsuche oder ein Gleitkörper von Hand."""
@@ -247,12 +259,21 @@ class Gelaendebruch(Teilnachweis):
                f"und rutscht nach {wohin}; {len(koerper.lamellen)} Lamellen.")
         for w in koerper.wasserdruecke:
             p.text(_wasser(koerper, w))
+        if len(k.lastfaelle) > 1:
+            p.text(_lastfaelle(k))
         kopf, zeilen = lamellentabelle(koerper, s)
         p.tabelle(kopf, zeilen, titel=f"Lamellen von {name}, {s.verfahren.beschriftung}")
         _grenzen(p, s)
+        for h in k.halt:
+            p.text(_haltetext(koerper, h))
         if not s.treibt:
             p.text(OHNE_EINWIRKUNG)
             return Gleitausgang(fall=name, ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
+        if s.gehalten:
+            grund = (f"Wände und Anker halten allein, was den Gleitkörper treibt: ΔR_d = "
+                     f"{s.halt:.1f} kN/m ≥ E_d = {s.E:.1f} kN/m.")
+            p.text(grund)
+            return Gleitausgang(fall=name, ausgang=UNBESCHRAENKT, begruendung=grund)
         zw = Zwischenwerte(f"{self.id}.{kennung_aus(name)}")
         E = zw.wert("E_d", "E_d", Groesse(s.E, KN_PRO_M), 1, "Treibende Kräfte")
         R = zw.wert("R", r"\sum R_i", Groesse(s.R, KN_PRO_M), 1, "Scherwiderstand der Lamellen")
@@ -265,13 +286,21 @@ class Gelaendebruch(Teilnachweis):
                  titel="Scherwiderstand längs der Gleitfläche, Summe der Spalte R_i durch γ_R",
                  referenz="SIA 267:2013, 5.3.5.1, Gl. (11)",
                  name="Scherwiderstand längs der Gleitfläche")
-        v = Vergleich(E, R_d)
+        einwirkung = E
+        if k.halt:
+            dR = zw.wert("delta_R", r"\Delta R_d", Groesse(s.halt, KN_PRO_M), 1,
+                         "Was Wände und Anker halten")
+            p.wert(dR, titel="Was Wände und Anker halten, Summe ihrer ΔR_d", referenz=REFERENZ_GL_19)
+            einwirkung = zw.wert("E_netto", r"E_d - \Delta R_d", Groesse(s.E - s.halt, KN_PRO_M), 1,
+                                 "Treibende Kräfte, ohne was Wände und Anker halten")
+        v = Vergleich(einwirkung, R_d)
         v.bedingung(p, "Einwirkung gegen Widerstand")
         v.zeile(p, self.d_ausnutzung[name])
         p.text(_auskunft(k))
+        wer = "E_d − ΔR_d" if k.halt else "E_d"
         return Gleitausgang(fall=name, ausgang=v, begruendung=(
-            f"R_d = {R_d.formatiert()} kN/m {'≥' if v.erfuellt else '<'} E_d = "
-            f"{E.formatiert()} kN/m, {s.verfahren.beschriftung} mit F = {s.F:.2f}."))
+            f"R_d = {R_d.formatiert()} kN/m {'≥' if v.erfuellt else '<'} {wer} = "
+            f"{einwirkung.formatiert()} kN/m, {s.verfahren.beschriftung} mit F = {s.F:.2f}."))
 
 
 def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren) -> None:
@@ -280,17 +309,95 @@ def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren) -> None:
              titel="Was den Gleitkörper längs der Gleitfläche treibt",
              referenz=KAP_FELLENIUS, name="Treibende Kräfte eines Gleitkreises")
     if verfahren is Lamellenverfahren.BISHOP:
-        p.ansatz(r"F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) "
-                 r"\cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot "
+        p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot "
+                 r"\Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot "
                  r"\left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)",
                  titel="Vereinfachtes Verfahren nach Bishop", referenz=KAP_BISHOP,
                  name="Sicherheit eines Gleitkreises nach Bishop")
     else:
-        p.ansatz(r"F = \frac{1}{E} \sum \left[c \cdot \Delta l + \left((G + V) \cdot "
-                 r"\cos\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad "
+        p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \left[c \cdot \Delta l + \left((G + V) "
+                 r"\cdot \cos\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad "
                  r"\Delta l = \frac{\Delta x}{\cos\alpha}",
                  titel="Schwedische Methode nach Fellenius", referenz=KAP_FELLENIUS,
                  name="Sicherheit eines Gleitkreises nach Fellenius")
+
+
+def _haltansatz(p: Protokoll, anker: Sequence, waende: Sequence) -> None:
+    """Wie Anker und Wände halten -- einmal vor den Gleitkörpern, wo es sie gibt."""
+    if anker:
+        p.ansatz(r"R_d = \gamma_A \cdot P_0 \le \frac{R_k}{\gamma_M}",
+                 titel="Was ein Anker hält, wenn das Tragwerk versagt, ehe er ganz gedehnt ist",
+                 referenz=REFERENZ_ANKER, name="Tragwiderstand eines Ankers im Geländebruch")
+        p.text(f"Je Meter Böschung zählt R_d / s, s der Abstand der Anker. Kreuzt die Gleitfläche den "
+               f"Verankerungskörper, zählt die Kraft linear weniger, bis null an seinem Ende "
+               f"({REFERENZ_VERANKERUNG}). Ein Anker hält, was seine Kraft T am Kopf vom Treiben "
+               f"abzieht: beim Kreis ihr Moment um den Mittelpunkt durch R, nach Janbu ihre waagrechte "
+               f"Kraft und ihre lotrechte mal tan α. Die Reibung, die sie quer zur Gleitfläche weckt, "
+               f"zählt nicht – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.")
+    if waende:
+        p.ansatz(r"p_d = \eta \cdot \frac{e_p - \max(0;\ e_a)}{\gamma_M}",
+                 titel="Erdwiderstand vor einer Wand unter der Gleitfläche, je Meter",
+                 referenz=REFERENZ_ERDWIDERSTAND, name="Erdwiderstand vor einer Wand im Geländebruch")
+        p.ansatz(r"\Delta R_d = \min(S_d;\ V_{Rd})",
+                 titel="Was eine Wand hält: der kleinere Widerstand von Boden und Wand",
+                 referenz=REFERENZ_DUEBEL, name="Widerstand einer Wand im Geländebruch")
+        p.text(f"Unter der Gleitfläche wirkt eine Wand wie ein Dübel, frei drehbar an ihr: S_d ist "
+               f"ihr leichtester Bruch – sie dreht sich als Ganzes, knickt in einem Gelenk, wo das "
+               f"Moment M_Rd erreicht, oder verschiebt sich. e_p und e_a nach Rankine, ohne "
+               f"Wandreibung, mit γ_M = {GAMMA_M:.1f} und η = {ETA:.1f}, aus dem Boden auf der Seite, "
+               f"auf die der Gleitkörper rutscht; die Tiefen zählen lotrecht ab dem Gelände dort – "
+               f"nach Vorgabe, nicht nachgeschlagen. Mit langem Fuss und gleichförmigem p_d ist "
+               f"S_d = √(2 · p_d · M_Rd), wie im Buch. Von Hand eingegeben ist ΔR_d = R_d.")
+
+
+def _haltetext(k: Gleitkoerper, h: Haltekraft) -> str:
+    """Was eine Wand oder ein Anker dem Gleitkörper ``k`` entgegenhält, als Satz -- oder, warum nichts."""
+    if isinstance(h, Ankerhalt):
+        return _ankertext(k, h)
+    return _wandtext(h)
+
+
+def _ankertext(k: Gleitkoerper, h: Ankerhalt) -> str:
+    """Was ein Anker hält: R_d, wo die Gleitfläche ihn kreuzt, welcher Teil zählt und ΔR_d."""
+    a = h.anker
+    if h.grund:
+        return f"Der Anker {a.name} hält nichts: {h.grund}."
+    wo = ("vor dem Verankerungskörper: es zählt die ganze Kraft" if h.anteil >= 1.0
+          else f"im Verankerungskörper: es zählt der Anteil (L − c) / l_v = {h.anteil:.2f}")
+    wie = "ihr Moment um den Mittelpunkt durch R" if k.kreis else "ihre Kraft waagrecht und lotrecht mal tan α"
+    return (f"Der Anker {a.name}: R_d = min(γ_A · P_0; R_k / γ_M) = min({a.gamma_A * a.P_0:.1f}; "
+            f"{a.R_k / a.gamma_M:.1f}) = {a.R_d:.1f} kN, je Meter R_d / s = {a.je_meter:.1f} kN/m. Die "
+            f"Gleitfläche kreuzt ihn c = {h.c:.2f} m hinter dem Kopf, {wo}, T = {h.T:.1f} kN/m. Er hält "
+            f"ΔR_d = {_kn(h.delta_R)} kN/m, {wie}.")
+
+
+def _wandtext(h: Wandhalt) -> str:
+    """Was eine Wand hält: wo die Gleitfläche sie kreuzt, wie sie als Dübel bricht und ΔR_d."""
+    w = h.wand
+    if h.grund:
+        return f"Die Wand {w.name} hält nichts: {h.grund}."
+    x, y = h.kreuzung
+    kreuzt = (f"Die Wand {w.name}: die Gleitfläche kreuzt sie bei ({ort(x)}; {ort(y)}), "
+              f"{h.einbindung:.2f} m über ihrem Fuss")
+    d = h.duebel
+    if d is None:
+        return f"{kreuzt}. Ihr Widerstand ist von Hand eingegeben: ΔR_d = R_d = {w.R_d:.1f} kN/m."
+    tief = (f"{d.tiefe:.2f} m unter dem Gelände vor ihr" if d.tiefe >= 0.0
+            else f"{-d.tiefe:.2f} m über dem Gelände vor ihr")
+    if not d.linien:
+        return f"{kreuzt}, {tief}. Sie {OHNE_BODEN}: ΔR_d = 0."
+    return (f"{kreuzt}, {tief}. Als Dübel bricht sie am leichtesten so: sie {d.art}, S_d = "
+            f"{d.bruch.H:.1f} kN/m. Mit V_Rd = {w.V_Rd:.1f} kN/m hält sie ΔR_d = min(S_d; V_Rd) = "
+            f"{h.delta_R:.1f} kN/m.")
+
+
+def _lastfaelle(k: "Gleitergebnis") -> str:
+    """Wie sicher der Gleitkörper mit und ohne die veränderlichen Lasten ist, und welcher Lastfall zählt."""
+    mit, ohne = k.lastfaelle
+    zaehlt = "mit ihnen" if k.bemessung is mit else "ohne sie"
+    return (f"Zwei Lastfälle: mit den veränderlichen Lasten, γ_Q = {mit.faktoren.gamma_Q:.2f}, ist "
+            f"F = {_f(mit.F)}, ohne sie F = {_f(ohne.F)}. Es zählt der ungünstigere, {zaehlt}; für ihn "
+            f"gelten die Zahlen hier.")
 
 
 def _lage(f: Gleitflaeche) -> str:
@@ -304,8 +411,8 @@ def _lage(f: Gleitflaeche) -> str:
 def _wasser(k: Gleitkoerper, w: Wasserdruck) -> str:
     """Was das Wasser an einem Ende des Gleitkörpers tut -- beim Kreis mit seinem Hebelarm."""
     ende, (_, y) = ("linken", k.ein) if w.nach > 0 else ("rechten", k.aus)
-    if w.a is not None:
-        wie = f"Hebelarm um den Mittelpunkt a = {ort(w.a)} m"
+    if k.kreis:
+        wie = f"Hebelarm um den Mittelpunkt a = {ort(k.hebel(w.ort, w.kraft))} m"
     else:
         wie = f"{'in' if w.nach * k.richtung > 0 else 'gegen'} die Richtung der Bewegung"
     # Es greift auf einem Drittel seiner Höhe an.
@@ -328,9 +435,11 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple:
     """
     Kopf und Zeilen der Lamellen: wo, wie breit und geneigt, was sie wiegen
     und tragen, die Festigkeit an ihrer Sohle -- V und u nur, wo es sie gibt,
-    m_α nur bei Bishop, n_α nur bei Janbu. Die letzte Zeile summiert.
+    V mit den veränderlichen Lasten im Lastfall von ``s``, m_α nur bei
+    Bishop, n_α nur bei Janbu. Die letzte Zeile summiert.
     """
-    mit_v = any(l.V > 0.0 for l in k.lamellen)
+    V = [l.V + s.faktoren.gamma_Q * l.Q for l in k.lamellen]
+    mit_v = any(v > 0.0 for v in V)
     mit_u = any(l.u > 0.0 for l in k.lamellen)
     janbu = s.verfahren is Lamellenverfahren.JANBU
     teiler = {Lamellenverfahren.BISHOP: r"m_{\alpha}", Lamellenverfahren.JANBU: r"n_{\alpha}"}
@@ -345,18 +454,18 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple:
         *([Mathe(teiler)] if teiler else []),
         Mathe(rf"(G + V) \cdot {trieb}\ [\mathrm{{kN/m}}]"), Mathe(r"R_i\ [\mathrm{kN/m}]")]
     zeilen = []
-    for i, (l, a) in enumerate(zip(k.lamellen, s.anteile), 1):
+    for i, (l, v, a) in enumerate(zip(k.lamellen, V, s.anteile), 1):
         zeilen.append([
             str(i), Mathe(fest(l.x, 2)), Mathe(fest(l.b, 2)),
             Mathe(fest(math.degrees(l.alpha), 1)), Mathe(fest(l.h, 2)), Mathe(fest(l.G, 1)),
-            *([Mathe(fest(l.V, 1))] if mit_v else []),
+            *([Mathe(fest(v, 1))] if mit_v else []),
             *([Mathe(fest(l.u, 1))] if mit_u else []),
             l.schicht.name, Mathe(fest(a.c, 1)), Mathe(fest(a.tan_phi, 3)),
             *([Mathe(fest(a.teiler, 3) + ("^{*}" if a.begrenzt else ""))] if teiler else []),
-            Mathe(fest((l.G + l.V) * winkel(l.alpha), 1)),
+            Mathe(fest((l.G + v) * winkel(l.alpha), 1)),
             Mathe(fest(a.R, 1) + (r"^{\dagger}" if a.zieht else ""))])
     leer = len(kopf) - 3
-    treibend = sum((l.G + l.V) * winkel(l.alpha) for l in k.lamellen)
+    treibend = sum((l.G + v) * winkel(l.alpha) for l, v in zip(k.lamellen, V))
     zeilen.append([Mathe(r"\sum"), *([""] * leer), Mathe(fest(treibend, 1)), Mathe(fest(s.R, 1))])
     return kopf, zeilen
 
@@ -364,7 +473,8 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple:
 def _grenzen(p: Protokoll, s: Sicherheit) -> None:
     """Was an den Grenzen der Formeln geschah -- und wie Bishop und Janbu ihr F fanden."""
     janbu = s.verfahren is Lamellenverfahren.JANBU
-    if s.verfahren is not Lamellenverfahren.FELLENIUS and s.treibt:
+    # Ohne Schritte treibt nichts, oder Wände und Anker halten allein: gesucht wurde kein F.
+    if s.verfahren is not Lamellenverfahren.FELLENIUS and s.schritte:
         folge = ", ".join(f"{F:.4f}" for F in s.schritte[1:])
         beginn = (f"Janbu beginnt mit n_α = 1, F = {s.schritte[0]:.4f}," if janbu
                   else f"Bishop beginnt mit F = {s.schritte[0]:.4f} nach Fellenius")
@@ -404,9 +514,16 @@ def _auskunft(k: "Gleitergebnis") -> str:
     s, c, v = k.bemessung, k.charakteristisch, k.vergleich
     anderes = (f"; mit Bemessungswerten nach {v.verfahren.beschriftung} F = {_f(v.F)}"
                if v is not None else "")
-    return (f"Zur Auskunft: mit charakteristischen Werten der Festigkeit F = {_f(c.F)} "
-            f"({s.verfahren.beschriftung}){anderes}.")
+    lasten = " und der Lasten" if len(k.lastfaelle) > 1 else ""
+    halt = ", Wände und Anker wie im Nachweis" if k.halt else ""
+    return (f"Zur Auskunft: mit charakteristischen Werten der Festigkeit{lasten} F = {_f(c.F)} "
+            f"({s.verfahren.beschriftung}{halt}){anderes}.")
 
 
 def _f(F: float) -> str:
     return "∞" if math.isinf(F) else f"{F:.2f}"
+
+
+def _kn(kraft: float) -> str:
+    """Eine Kraft in kN/m auf eine Stelle, mit echtem Minus."""
+    return f"{kraft:.1f}".replace("-", "−")

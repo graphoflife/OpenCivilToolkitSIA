@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f57224ef82a
+erzeugt: 4ef9b949b62c
 art: formel
 tags: [formel]
 normstelle: "Buch, Kap. 9.1.6"
@@ -10,7 +10,7 @@ normstelle: "Buch, Kap. 9.1.6"
 *In der Herleitung: «Vereinfachtes Verfahren nach Janbu»*
 
 $$
-F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
 $$
 
 ## Im Code
@@ -51,3 +51,6 @@ höchstens, was ihr Gewicht trägt,
 $R_i = F \cdot (G + V) / (\sin\alpha \cdot \cos\alpha)$ – nach Vorgabe,
 nicht nachgeschlagen. Ist die Gleitfläche eben, alle Lamellen gleich
 geneigt, gibt Janbu genau das Gleichgewicht des starren Keils.
+
+$\Delta R_d$ ist, was Wände und Anker halten; es mindert, was treibt
+([[Geländebruch, Grenzzustand Typ 3]]).

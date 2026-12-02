@@ -7,6 +7,57 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-02 · Böschung: Wand, Anker und Lasten (Schritt 15e)
+
+Drei neue Werkzeuge im Zeichenfenster, je eine Strecke: «Last», «Wand» und
+«Anker». Was Wände und Anker einem Gleitkörper halten, ΔR_d, zieht sich vom
+Treiben ab: F = Σ R_i / (E − ΔR_d), nachgewiesen E_d − ΔR_d ≤ R_d. Im
+Prüfprojekt steht dazu eine Baugrube, 6 m tief: der Kreis G1 hat mit Wand
+und Anker F = 2.15, das Raster findet knapp unter der Sohle, durch die
+Wand, 1.82.
+
+- **Ein Rechner je Böschung.** `rechner.py` regelt an einer Stelle, womit
+  jeder Gleitkörper gerechnet wird – Wasser, Lastfälle, Wände und Anker –,
+  für den von Hand wie für jeden der Suche. Kreis- und Polygonsuche
+  bekommen ihn statt Böschung, γ_w und Faktoren einzeln.
+- **Lasten.** V einer Lamelle ist alles, was auf ihr lastet: das Wasser
+  über dem Gelände, die ständigen Lasten 1.0-fach, die veränderlichen
+  γ_Q-fach (SIA 260, Tabelle 1, γ_Q = 1.3); Q steht getrennt in der
+  Lamelle. Mit veränderlichen gibt es einen zweiten Lastfall ohne sie, das
+  kleinere F zählt: am Fuss geben sie Halt, dort zählt der Fall ohne sie.
+- **Der Anker** (SIA 267, 10.5, an den Seitenbildern geprüft): R_d = γ_A ·
+  P_0 ≤ R_k / γ_M (Gl. (58), (60)), je Meter durch den Abstand s; ganz vor
+  dem Verankerungskörper, in ihm linear weniger (10.5.4.2). Er hält, was
+  seine Kraft am Kopf vom Treiben abzieht: beim Kreis ihr Moment, nach
+  Janbu waagrecht und lotrecht mal tan α (`Gleitkoerper.treibt`). Dieselbe
+  Regel rechnet nun auch das Wasser an den Enden.
+- **Die Wand** hält mit ihrem Teil unter der Gleitfläche als Dübel,
+  gerechnet mit den Brüchen des quer belasteten Pfahls
+  (`pfahl.erdwiderstand.brueche`): frei drehbar an der Gleitfläche,
+  p_d = η · (e_p − max(0; e_a)) / γ_M, höchstens V_Rd (5.3.5.8). Geprüft
+  im Ton: mit langem Fuss ein Gelenk, S = √(2 · p · M) = 200 kN/m, 2 m
+  tief; 1 m lang dreht sie sich, S = (√2 − 1) · p · L = 41.4 kN/m. Den
+  Dübel merkt sich der Halt je Wand und Kreuzung – die Suche fragt
+  tausendfach; das Beispiel des README rechnet 1100 Kreise mit Wand in
+  0.9 s.
+- **Teile, die nicht taugen,** fehlen der Rechnung, rot nur an ihnen:
+  eine Last ohne Breite, eine Wand ohne Länge oder waagrecht, ein Anker
+  mit l_v länger als er. Eine Last über den Schnitt hinaus zählt, so weit
+  Gelände ist, und sagt es rot. Verletzt ein Anker Gl. (60), sagt er es
+  rot und zählt mit R_k / γ_M.
+- **Halten Wände und Anker allein,** ist F unbeschränkt: die Herleitung
+  sagt es, das Bild zeigt die Gleitfläche grün mit «gehalten». Dabei fiel
+  auf, dass die Herleitung von Bishop eine Folge von Schritten erwartete,
+  die es dann nicht gibt; behoben.
+- **Bild und Leiste:** Lasten als Pfeile auf dem Gelände zwischen ihren x,
+  wie der Kern es fand; Wände kräftig, Anker mit Kopf und kräftigem
+  Verankerungskörper; ein Punkt mit ΔR_d, wo eine Gleitfläche eine Wand
+  oder einen Anker kreuzt, der hält. Gewählt sagen Wand und Anker in der
+  Leiste, welche Gleitkörper sie halten. Welche Werte eine Wand je
+  Widerstand liest, steht einmal im Kern (`WANDWERTE`).
+- **Nebenbei:** Die Meldungen und Sätze der Böschung schreiben negative
+  Koordinaten mit echtem Minus.
+
 ## 2026-11-28 · Böschung: Polygone nach Janbu (Schritt 15d)
 
 Mit dem Werkzeug «Gleitpolygon» legt man eine Gleitfläche Punkt um Punkt,

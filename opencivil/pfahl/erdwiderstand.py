@@ -20,7 +20,9 @@ DER ERDWIDERSTAND (Kap. 9.3.5, 9.3.6, 10.8)::
 Vorne, wohin sich der Pfahl schiebt, drückt der Boden passiv dagegen;
 hinten drückt er nur noch aktiv nach, und wo e_a negativ würde, klafft ein
 Spalt. Vor einem schmalen Körper wirkt der Erdwiderstand auf einer
-breiteren Fläche als dieser, grob auf der dreifachen Breite.
+breiteren Fläche als dieser, grob auf der dreifachen Breite. Die Breite b'
+gibt, wer ihn rechnet: der Pfahl 3 · D (:mod:`~opencivil.pfahl.quer`), die
+Wand einer Böschung 1 m, je Meter Wand (:mod:`~opencivil.boeschung.halt`).
 
 DIE BRÜCHE:
 s zählt ab dem Kopf. H wirkt am Kopf, beim frei drehbaren Kopf mit dem
@@ -52,7 +54,8 @@ NACH VORGABE, NICHT NACHGESCHLAGEN (notizbuch/Notizen/TODO.md):
   nur, R_tr,k aus Erdwiderstand und innerem Widerstand zu rechnen.
 
 EINHEITEN:
-SI-Basis.
+SI-Basis beim Pfahl. Die Rechnung kennt keine Einheit: die Böschung gibt
+alles in kN und m und bekommt es so zurück.
 """
 
 from __future__ import annotations
@@ -61,7 +64,6 @@ import math
 from dataclasses import dataclass
 from typing import Iterable, List, Optional, Sequence, Tuple
 
-from opencivil.pfahl import buch
 from opencivil.pfahl.boden import Profil
 
 #: So weit liegen die Knoten höchstens auseinander, auf denen die Lage eines Bruchs
@@ -117,10 +119,11 @@ class Linie:
 class Erdwiderstand:
     """Siehe Dateikopf: p_E,k über die Tiefe, z ab Terrain."""
 
-    def __init__(self, profil: Profil, festigkeiten: Sequence[Festigkeit], D: float) -> None:
+    def __init__(self, profil: Profil, festigkeiten: Sequence[Festigkeit], breite: float) -> None:
+        """``breite``: b', auf der der Boden vor dem Körper widersteht -- siehe Dateikopf."""
         self.profil = profil
         self.festigkeiten = tuple(festigkeiten)
-        self.breite = buch.BREITE_SCHMAL * D
+        self.breite = breite
 
     def erddruecke(self, z: float, schicht: int) -> Tuple[float, float]:
         """e_p und e_a in der Tiefe z, gerechnet mit der Schicht ``schicht``."""

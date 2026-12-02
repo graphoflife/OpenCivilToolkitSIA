@@ -55,6 +55,25 @@ export const ZEICHEN = {
       [8, 9.5, 1.1], [12, 9.5, 1.1], [16, 9.5, 1.1]],
     strich: ['M5.5 1.5h13v10h-13z'],
   },
+  // Eine Last auf dem Gelände: der Hang, auf seiner Krone drei Pfeile unter
+  // einem Balken.
+  'cad-gelaendelast': {
+    pfade: ['M2 20h5l6-7h9', 'M14 3.5h7.5',
+      'M14.5 3.5v8 M13.1 10.1l1.4 1.4 1.4-1.4', 'M18 3.5v8 M16.6 10.1l1.4 1.4 1.4-1.4',
+      'M21.5 3.5v8 M20.1 10.1l1.4 1.4 1.4-1.4'],
+  },
+  // Eine Wand, etwa ein Baugrubenabschluss: links das Gelände, rechts tiefer
+  // die Sohle der Baugrube, dazwischen die Wand, tief in den Boden.
+  'cad-baugrubenwand': {
+    pfade: ['M2 8h8', 'M13 15h9'],
+    flaechen: ['M10 4.5h3v16h-3z'],
+  },
+  // Ein Anker: sein Kopf, schräg in den Boden, am Ende dick sein
+  // Verankerungskörper.
+  'cad-anker': {
+    pfade: ['M4 5v8', 'M4 9l9 4.5'],
+    flaechen: ['M12.5 14.6L20.5 18.6L21.5 16.4L13.5 12.4z'],
+  },
 
   // -- Die Kachel «Nachweis» und ihr Schalter --------------------------------
 

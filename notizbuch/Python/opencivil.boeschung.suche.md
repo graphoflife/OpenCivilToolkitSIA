@@ -1,5 +1,5 @@
 ---
-erzeugt: 9ebe785b5f7c
+erzeugt: 3cb0cf1dd0ed
 art: modul
 tags: [modul]
 ---
@@ -11,7 +11,8 @@ tags: [modul]
 
 Je Suchraster ([[opencivil.boeschung.modell#Suchraster|Suchraster]]) jeder seiner
 Kreise – jeder Mittelpunkt mit jedem Radius –, in Lamellen geschnitten und
-nur bis zur Zahl F gerechnet ([[opencivil.boeschung.verfahren#zahl|zahl]]);
+nur bis zur Zahl F gerechnet, im ungünstigeren Lastfall und mit dem, was
+Wände und Anker halten ([[opencivil.boeschung.rechner#Rechner.zahl|zahl]]);
 der ungünstigste davon und, wo verlangt, von ihm aus die Suche nach einem
 noch ungünstigeren ([[opencivil.boeschung.suche#raster_rechnen|raster_rechnen]]). Die Herleitung mit allen
 Lamellen entsteht danach nur für den Kreis, den die Suche fand
@@ -174,10 +175,10 @@ Polygonzugs: None, wo sie nicht zählt – und je Grund, wie oft
 ### raster_rechnen
 
 ```python
-def raster_rechnen(b: Boeschung, raster: Suchraster, gamma_w: float, verfahren: Lamellenverfahren, f: Teilfaktoren, aussen: Sequence[Gleitkoerper]=()) -> Rasterergebnis
+def raster_rechnen(rechner: Rechner, raster: Suchraster, verfahren: Lamellenverfahren, aussen: Sequence[Gleitkoerper]=()) -> Rasterergebnis
 ```
 
-Jeder Kreis des Rasters `raster` in der Böschung `b`, der
+Jeder Kreis des Rasters `raster` in der Böschung des `rechner`, der
 ungünstigste und die Suche von ihm aus – siehe Dateikopf. `aussen`
 sind die Gleitkörper der ausgeschlossenen Kreise.
 
@@ -243,6 +244,7 @@ Die Ecke `p`, halb zum `ziel` gerückt.
 
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
+- [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.verfahren]]
 
 ## Gebraucht von

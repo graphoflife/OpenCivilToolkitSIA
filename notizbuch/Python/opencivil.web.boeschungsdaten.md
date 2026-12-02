@@ -1,5 +1,5 @@
 ---
-erzeugt: f1e8bed405c4
+erzeugt: 8326f0264cc2
 art: modul
 tags: [modul]
 ---
@@ -17,9 +17,11 @@ sie nur – und je Gleitkreis und Gleitpolygon sein Gleitkoerper als
 Linienzug mit den Grenzen seiner Lamellen, F und der Erfuellungsgrad; je
 Suchraster das kleinste F jedes Mittelpunkts, die Isolinien dazu, der Kreis,
 den die Suche fand, und das Gleitpolygon seiner Polygonsuche; je
-ausgeschlossener Kreis der Umriss seines Gleitkoerpers. Dazu der Teil des
-Katalogs, den nur die Boeschung braucht ([[opencivil.web.boeschungsdaten#katalog|katalog]]). Die Linien und
-Mittelpunkte zeichnet die Oberflaeche nach dem Projekt.
+ausgeschlossener Kreis der Umriss seines Gleitkoerpers; je Last das Gelaende
+unter ihr – sie liegt auf ihm, wo immer ihre Enden gezeichnet sind. Dazu
+der Teil des Katalogs, den nur die Boeschung braucht ([[opencivil.web.boeschungsdaten#katalog|katalog]]). Die
+Linien, Mittelpunkte, Waende und Anker zeichnet die Oberflaeche nach dem
+Projekt.
 
 
 ## EINHEITEN
@@ -53,6 +55,15 @@ bis zum [[opencivil.web.boeschungsdaten#Konstanten|SKALA]]-fachen, höchstens zu
 verschiedene Werte; `ausgeschlossen` je ausgeschlossener Kreis mit
 Gleitkörper `{name, umriss}`. Ohne Befund ist alles leer.
 
+### _last
+
+```python
+def _last(b: Boeschung, l: Last) -> Dict[str, Any]
+```
+
+Eine Last: `name` und `linie`, das Gelände unter ihr von links nach
+rechts, in m, so weit der Schnitt reicht – leer neben ihm.
+
 ### _koerper
 
 ```python
@@ -63,8 +74,12 @@ Ein Gleitkreis oder Gleitpolygon mit Gleitkörper: `name`; beim Kreis
 `mitte` und `r` in m, beim Polygon None; `linie`, die Gleitfläche
 als Linienzug von ihrem linken Ende zum rechten, in m; `lamellen`, die
 Grenzen zwischen ihnen je `[x, y unten, y oben]`; `F` nach dem
-Verfahren mit Bemessungswerten – None, wo nichts treibt –, `grad` =
-F / γ_R und ob er `erfuellt` ist.
+Verfahren mit Bemessungswerten – None, wo nichts treibt oder Wände und
+Anker allein halten (`gehalten`) –, `grad` = F / γ_R und ob er
+`erfuellt` ist; `halt` je Wand und Anker, die ihn halten, ``{name,
+ort, delta_R}` mit `ort``, wo die Gleitfläche sie kreuzt, in m, und
+ΔR_d in kN/m; `ohne_veraenderliche`, ob der Lastfall ohne die
+veränderlichen Lasten massgebend ist.
 
 ### _linie
 
@@ -124,8 +139,10 @@ def katalog() -> Dict[str, Any]
 ```
 
 Womit die Kennungen der Teile beginnen, je Liste, welche Werte ein Boden
-je Verhalten liest – die Felder einer Schicht in der Seitenleiste – und
-welche Verfahren es für einen Kreis gibt – ein Polygon rechnet nach Janbu.
+je Verhalten liest – die Felder einer Schicht in der Seitenleiste –,
+welche Verfahren es für einen Kreis gibt – ein Polygon rechnet nach
+Janbu –, die Stellungen der Schalter einer Last und einer Wand und
+welche Werte eine Wand je Widerstand liest.
 
 
 ## Konstanten

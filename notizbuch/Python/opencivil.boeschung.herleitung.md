@@ -1,5 +1,5 @@
 ---
-erzeugt: 7c7d4bae71a4
+erzeugt: 55e67c5f66c9
 art: modul
 tags: [modul]
 ---
@@ -11,7 +11,8 @@ tags: [modul]
 
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
 Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Grundwasser, ihre Gleitkreise und
-Gleitpolygone von Hand, die ausgeschlossenen Kreise und die Suchraster –
+Gleitpolygone von Hand, die ausgeschlossenen Kreise, die Suchraster, die
+Lasten, Wände und Anker –
 zuletzt die Meldungen: rot, was falsch ist, sonst als Hinweis; die Hinweise
 an einem Raster erst bei seinem Nachweis. Dazu, was im Bericht über ihrer
 Nachweistabelle steht ([[opencivil.boeschung.herleitung#angaben|angaben]], [[opencivil.boeschung.herleitung#gleittabelle|gleittabelle]]). Die Lamellen
@@ -21,8 +22,9 @@ je Gleitkörper und die Suchen je Raster schreibt der Nachweis
 
 ## EINHEITEN
 
-Orte in m, Raumlasten in kN/m³, Kohäsion und Scherfestigkeit in kPa, der
-Reibungswinkel in Grad – wie in der Maske.
+Orte in m, Raumlasten in kN/m³, Kohäsion, Scherfestigkeit und Lasten in
+kPa, der Reibungswinkel in Grad, Kräfte eines Ankers in kN, einer Wand in
+kN/m – wie in der Maske.
 
 ## Inhalt
 
@@ -33,6 +35,22 @@ def schreiben(p: Protokoll, befund: 'Boeschungsbefund') -> None
 ```
 
 Die ganze Herleitung – nichts davon geht in den Befund ein, also still gar keine.
+
+### _teile
+
+```python
+def _teile(p: Protokoll, b: Boeschung) -> None
+```
+
+Die Lasten, Wände und Anker als Tabellen – je nur, wo es sie gibt.
+
+### _wandzeile
+
+```python
+def _wandzeile(w: Wand) -> List[Zelle]
+```
+
+Eine Wand in der Tabelle: wo sie steht, wie ihr Widerstand zählt – «–», wo er einen Wert nicht liest.
 
 ### _rasterzeile
 
@@ -154,4 +172,5 @@ F auf zwei Stellen – ∞, wo nichts treibt.
 
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.pruefen]]
 - [[opencivil.boeschung.werk]]

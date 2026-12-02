@@ -1,5 +1,5 @@
 ---
-erzeugt: d3886d0c7671
+erzeugt: 53767cef952c
 art: modul
 tags: [modul]
 ---
@@ -195,6 +195,7 @@ Der Mantel von `oben` bis `unten` in Stücken, je Schicht und Seite des Wassers.
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.halt]]
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.erdwiderstand]]
 - [[opencivil.pfahl.pfahl]]

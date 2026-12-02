@@ -1,5 +1,5 @@
 ---
-erzeugt: 13fbb26e3bbc
+erzeugt: 4293d7a09bd4
 art: modul
 tags: [modul]
 ---
@@ -10,7 +10,9 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Aus einem [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]] die
-Böschung des Modells ([[opencivil.projekt.aufbau.boeschung#boeschung_von|boeschung_von]]), das Bauteil im Rechenwerk und
+Böschung des Modells ([[opencivil.projekt.aufbau.boeschung#boeschung_von|boeschung_von]]) – eine Last von x zu x,
+links nach rechts, eine Wand vom oberen Knoten, ihrem Kopf, zum unteren –,
+das Bauteil im Rechenwerk und
 sein Nachweis des Geländebruchs, je Gleitkreis und Gleitpolygon von Hand,
 je Suchraster und je Polygonsuche eines Rasters ([[opencivil.projekt.aufbau.boeschung#bauen|bauen]]).
 Was ihrer Zeichnung fehlt – ein Knoten, auf den eine Linie zeigt, eine

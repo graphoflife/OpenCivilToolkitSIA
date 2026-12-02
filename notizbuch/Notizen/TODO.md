@@ -866,6 +866,41 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       wo dabei eine Lamelle nur wenige Zentimeter breit wird. Ein Polygon
       von Hand muss nicht nach unten gewölbt sein, nur von links nach
       rechts laufen.
+- [ ] **Böschung: was ein Anker hält** (Schritt 15e). Nach Vorgabe, nicht
+      nachgeschlagen: nur seine Kraft am Kopf zählt, beim Kreis als Moment
+      um den Mittelpunkt, nach Janbu waagrecht und lotrecht mal tan α. Die
+      Reibung, die sie quer zur Gleitfläche weckt, zählt nicht; das Buch
+      führt die lotrechte Komponente als Last der Lamelle, mit ihrer
+      Reibung (Kap. 14.4, Tabelle 14.26). Ohne sie liegt ΔR_d auf der
+      sicheren Seite. Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Böschung: was eine Wand hält** (Schritt 15e). Nach Vorgabe, nicht
+      nachgeschlagen: der Erdwiderstand vor ihr nach Rankine, ohne
+      Wandreibung, aus der Säule auf der Seite, auf die der Körper rutscht
+      – an einer Baugrube die tiefere; die Wand gilt dabei als lotrecht,
+      die Tiefen zählen lotrecht ab dem Gelände dort; frei drehbar an der
+      Gleitfläche; beim Kreis zählt S_d ganz, nach Janbu waagrecht, wie im
+      Buch. Ihr Gewicht zählt wie Boden. Den Bruch sucht sie in Schritten
+      von 5 cm: kurz 41.43 statt 41.42 kN/m. Vorschlag: so lassen.
+      Vorläufig: so.
+- [ ] **Böschung: die veränderlichen Lasten alle oder keine** (Schritt
+      15e). Zwei Lastfälle: alle veränderlichen γ_Q-fach oder keine. Liegt
+      eine auf dem Fuss und eine auf der Krone, zählt nicht die auf der
+      Krone allein. Nach Vorgabe, nicht nachgeschlagen. Vorschlag: so
+      lassen; wer sie trennen will, macht die am Fuss ständig oder lässt
+      sie weg. Sonst je Last ein- und ausschalten, 2^n Fälle je Gleitkörper.
+- [ ] **Böschung: ΔR_d nicht durch γ_R** (Schritt 15e). Mit γ_R > 1 teilt
+      das Werkzeug nur Σ R_i der Lamellen durch γ_R; was Wände und Anker
+      halten, ist schon ein Bemessungswert, mit ihrem eigenen γ_M. Mit
+      charakteristischen Werten, zur Auskunft, halten sie gleich viel wie
+      im Nachweis. Nach Vorgabe, nicht nachgeschlagen. Vorschlag: so
+      lassen. Vorläufig: so.
+- [ ] **Böschung: die Vorgaben von Last, Wand und Anker** (Schritt 15e).
+      Eine neue Last hat q = 10 kPa, veränderlich; eine Wand ist gerechnet
+      mit M_Rd = 300 kNm/m und V_Rd = 500 kN/m, von Hand R_d = 100 kN/m;
+      ein Anker hat P_0 = 300 kN, γ_A = 1.0, R_k = 600 kN, γ_M = 1.35,
+      s = 2 m und l_v = 5 m. Nach Vorgabe, nicht nachgeschlagen; γ_A liegt
+      in dem, was Gl. (59) in der Regel zulässt, 0.8 bis 1.1, γ_M ist die
+      Untergrenze aus Gl. (57). Vorschlag: so lassen. Vorläufig: so.
 
 ## Wünsche vom 2026-11-20
 

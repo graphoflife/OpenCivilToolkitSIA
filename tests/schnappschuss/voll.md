@@ -1,6 +1,6 @@
 # Voll
 
-1093 Berechnungen ausgeführt, 1793 Werte bestimmt.
+1102 Berechnungen ausgeführt, 1802 Werte bestimmt.
 
 ## Herleitung
 
@@ -35415,6 +35415,12 @@ $$
 \gamma_{cu} = 1.5
 $$
 
+**Lastbeiwert der veränderlichen Lasten** *(SIA 260:2013, 4.4.3.4, Tabelle 1)*
+
+$$
+\gamma_Q = 1.3
+$$
+
 **Widerstandsbeiwert des Geländebruchs** *(SIA 267:2013, 5.4.4.2, Gl. (20); 5.3.5.4)*
 
 $$
@@ -35473,7 +35479,7 @@ $$
 **Vereinfachtes Verfahren nach Bishop** *(Buch, Kap. 9.1.5)*
 
 $$
-F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
 $$
 
 **Was den Gleitkörper waagrecht treibt, nach Janbu** *(Buch, Kap. 9.1.6)*
@@ -35485,7 +35491,7 @@ $$
 **Vereinfachtes Verfahren nach Janbu** *(Buch, Kap. 9.1.6)*
 
 $$
-F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
 $$
 
 Den Korrekturfaktor f\_0 nach Bild 9.1.16 des Buchs, der abschätzt, was das vereinfachte Verfahren an Kräften zwischen den Lamellen weglässt, setzt das Werkzeug nicht ein – nach Vorgabe, nicht nachgeschlagen: er hebt F um einige Prozent, ohne ihn liegt F auf der sicheren Seite.
@@ -35784,6 +35790,12 @@ $$
 \gamma_{cu} = 1.5
 $$
 
+**Lastbeiwert der veränderlichen Lasten** *(SIA 260:2013, 4.4.3.4, Tabelle 1)*
+
+$$
+\gamma_Q = 1.3
+$$
+
 **Widerstandsbeiwert des Geländebruchs** *(SIA 267:2013, 5.4.4.2, Gl. (20); 5.3.5.4)*
 
 $$
@@ -35829,7 +35841,7 @@ $$
 **Schwedische Methode nach Fellenius** *(Buch, Kap. 9.1.3)*
 
 $$
-F = \frac{1}{E} \sum \left[c \cdot \Delta l + \left((G + V) \cdot \cos\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+F = \frac{1}{E - \Delta R_d} \sum \left[c \cdot \Delta l + \left((G + V) \cdot \cos\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
 $$
 
 c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: drainiert c'\_k / γ\_c und tan φ'\_k / γ\_φ, undrainiert s\_u,k / γ\_cu und φ = 0, dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR\_d = 0.
@@ -35957,6 +35969,278 @@ $$
 $$
 
 Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 1.43 (Fellenius); mit Bemessungswerten nach Bishop F = 1.16.
+
+Massgebend: R1 (kleinster Erfüllungsgrad).
+
+### Böschung: Baugrube
+
+**Partialfaktor des Reibungswinkels** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_{\varphi} = 1.2
+$$
+
+**Partialfaktor der Kohäsion** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_c = 1.5
+$$
+
+**Partialfaktor der undrainierten Scherfestigkeit** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
+
+$$
+\gamma_{cu} = 1.5
+$$
+
+**Lastbeiwert der veränderlichen Lasten** *(SIA 260:2013, 4.4.3.4, Tabelle 1)*
+
+$$
+\gamma_Q = 1.3
+$$
+
+**Widerstandsbeiwert des Geländebruchs** *(SIA 267:2013, 5.4.4.2, Gl. (20); 5.3.5.4)*
+
+$$
+\gamma_R = 1
+$$
+
+> **Annahme:** Eine Böschung im Schnitt, eben gerechnet: je Meter quer zum Schnitt. Jede Schicht ist durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie darunter, die unterste ohne Ende; die oberste Linie ist das Gelände.
+
+**Schichten**
+
+| Schicht | Verhalten | $\gamma\ [\mathrm{kN/m^3}]$ | $\gamma_g\ [\mathrm{kN/m^3}]$ | $\varphi'_k\ [^\circ]$ | $c'_k\ [\mathrm{kPa}]$ | $s_{u,k}\ [\mathrm{kPa}]$ | $y\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S1 | drainiert | $19.0$ | $20.0$ | $30.0$ | $2.0$ | – | $-6.00 \ldots 0.00$ |
+
+Ohne Grundwasser.
+
+**Gleitkreise von Hand**
+
+| Gleitkreis | $x_M\ [\mathrm{m}]$ | $y_M\ [\mathrm{m}]$ | $R\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: |
+| G1 | $0.00$ | $2.00$ | $10.00$ |
+
+**Suchraster**
+
+| Suchraster | $x\ [\mathrm{m}]$ | $y\ [\mathrm{m}]$ | $n_x \times n_y$ | $r\ [\mathrm{m}]$ | $n_r$ | $t_{min}\ [\mathrm{m}]$ | Suche | Polygon |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| R1 | $-6.00 \ldots 6.00$ | $-1.00 \ldots 9.00$ | $10 \times 10$ | $6.00 \ldots 16.00$ | $11$ | $0.50$ | ja | nein |
+
+**Lasten auf dem Gelände**
+
+| Last | $x\ [\mathrm{m}]$ | $q\ [\mathrm{kPa}]$ | Art |
+| ---: | ---: | ---: | ---: |
+| L1 | $-12.00 \ldots -2.00$ | $10.0$ | veränderlich |
+
+**Wände**
+
+| Wand | $Kopf\ (x;\ y)\ [\mathrm{m}]$ | $Fuss\ (x;\ y)\ [\mathrm{m}]$ | Widerstand | $M_{Rd}\ [\mathrm{kNm/m}]$ | $V_{Rd}\ [\mathrm{kN/m}]$ | $R_d\ [\mathrm{kN/m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| WA1 | (0.00; 0.00) | (0.00; −10.00) | gerechnet | $300.0$ | $500.0$ | – |
+
+**Anker**
+
+| Anker | $Kopf\ (x;\ y)\ [\mathrm{m}]$ | $Ende\ (x;\ y)\ [\mathrm{m}]$ | $P_0\ [\mathrm{kN}]$ | $\gamma_A$ | $R_k\ [\mathrm{kN}]$ | $\gamma_M$ | $s\ [\mathrm{m}]$ | $l_v\ [\mathrm{m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A1 | (0.00; −2.00) | (−15.00; −6.00) | $300.0$ | $1.00$ | $600.0$ | $1.35$ | $2.50$ | $5.00$ |
+
+### Geländebruch
+
+**Bemessungskriterium des Grenzzustands Typ 3** *(SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19))*
+
+$$
+E_d \le R_d + \Delta R_d
+$$
+
+**Was den Gleitkörper längs der Gleitfläche treibt** *(Buch, Kap. 9.1.3)*
+
+$$
+E = \sum (G + V) \cdot \sin\alpha + \sum H \cdot \frac{a}{R}
+$$
+
+**Vereinfachtes Verfahren nach Bishop** *(Buch, Kap. 9.1.5)*
+
+$$
+F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+$$
+
+c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: drainiert c'\_k / γ\_c und tan φ'\_k / γ\_φ, undrainiert s\_u,k / γ\_cu und φ = 0, dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR\_d = 0.
+
+V ist alles, was auf einer Lamelle lastet: das Wasser über dem Gelände, die ständigen Lasten 1.0-fach und die veränderlichen γ\_Q-fach. Ist ein Gleitkörper ohne die veränderlichen ungünstiger, zählt dieser Lastfall – alle zusammen oder keine, nach Vorgabe, nicht nachgeschlagen.
+
+**Was ein Anker hält, wenn das Tragwerk versagt, ehe er ganz gedehnt ist** *(SIA 267:2013, 10.5.2.2.3, Gl. (58) bis (60))*
+
+$$
+R_d = \gamma_A \cdot P_0 \le \frac{R_k}{\gamma_M}
+$$
+
+Je Meter Böschung zählt R\_d / s, s der Abstand der Anker. Kreuzt die Gleitfläche den Verankerungskörper, zählt die Kraft linear weniger, bis null an seinem Ende (SIA 267:2013, 10.5.4.2). Ein Anker hält, was seine Kraft T am Kopf vom Treiben abzieht: beim Kreis ihr Moment um den Mittelpunkt durch R, nach Janbu ihre waagrechte Kraft und ihre lotrechte mal tan α. Die Reibung, die sie quer zur Gleitfläche weckt, zählt nicht – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
+
+**Erdwiderstand vor einer Wand unter der Gleitfläche, je Meter** *(SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14))*
+
+$$
+p_d = \eta \cdot \frac{e_p - \max(0;\ e_a)}{\gamma_M}
+$$
+
+**Was eine Wand hält: der kleinere Widerstand von Boden und Wand** *(SIA 267:2013, 5.3.5.8; Buch, Kap. 14.4)*
+
+$$
+\Delta R_d = \min(S_d;\ V_{Rd})
+$$
+
+Unter der Gleitfläche wirkt eine Wand wie ein Dübel, frei drehbar an ihr: S\_d ist ihr leichtester Bruch – sie dreht sich als Ganzes, knickt in einem Gelenk, wo das Moment M\_Rd erreicht, oder verschiebt sich. e\_p und e\_a nach Rankine, ohne Wandreibung, mit γ\_M = 1.4 und η = 1.0, aus dem Boden auf der Seite, auf die der Gleitkörper rutscht; die Tiefen zählen lotrecht ab dem Gelände dort – nach Vorgabe, nicht nachgeschlagen. Mit langem Fuss und gleichförmigem p\_d ist S\_d = √(2 · p\_d · M\_Rd), wie im Buch. Von Hand eingegeben ist ΔR\_d = R\_d.
+
+#### Geländebruch – G1
+
+Mittelpunkt bei x = 0.00 m, y = 2.00 m, Radius R = 10.00 m.
+
+Der Gleitkörper reicht von x = −9.80 bis 6.00 m und rutscht nach rechts; 21 Lamellen.
+
+Zwei Lastfälle: mit den veränderlichen Lasten, γ\_Q = 1.30, ist F = 2.15, ohne sie F = 2.43. Es zählt der ungünstigere, mit ihnen; für ihn gelten die Zahlen hier.
+
+**Lamellen von G1, Bishop**
+
+| Nr. | $x\ [\mathrm{m}]$ | $\Delta x\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $h\ [\mathrm{m}]$ | $G\ [\mathrm{kN/m}]$ | $V\ [\mathrm{kN/m}]$ | Schicht | $c\ [\mathrm{kPa}]$ | $\tan\varphi$ | $m_{\alpha}$ | $(G + V) \cdot \sin\alpha\ [\mathrm{kN/m}]$ | $R_i\ [\mathrm{kN/m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | $-9.41$ | $0.78$ | $70.2$ | $1.39$ | $20.6$ | $10.1$ | S1 | $1.3$ | $0.481$ | $0.549$ | $28.9$ | $28.8$ |
+| 2 | $-8.63$ | $0.78$ | $59.6$ | $3.06$ | $45.3$ | $10.1$ | S1 | $1.3$ | $0.481$ | $0.698$ | $47.8$ | $39.7$ |
+| 3 | $-7.85$ | $0.78$ | $51.7$ | $4.20$ | $62.2$ | $10.1$ | S1 | $1.3$ | $0.481$ | $0.795$ | $56.8$ | $45.1$ |
+| 4 | $-7.07$ | $0.78$ | $45.0$ | $5.07$ | $75.2$ | $10.1$ | S1 | $1.3$ | $0.481$ | $0.865$ | $60.3$ | $48.6$ |
+| 5 | $-6.29$ | $0.78$ | $39.0$ | $5.77$ | $85.6$ | $10.1$ | S1 | $1.3$ | $0.481$ | $0.918$ | $60.2$ | $51.3$ |
+| 6 | $-5.51$ | $0.78$ | $33.4$ | $6.35$ | $94.0$ | $10.1$ | S1 | $1.3$ | $0.481$ | $0.958$ | $57.4$ | $53.4$ |
+| 7 | $-4.73$ | $0.78$ | $28.2$ | $6.81$ | $100.9$ | $10.1$ | S1 | $1.3$ | $0.481$ | $0.987$ | $52.5$ | $55.2$ |
+| 8 | $-3.95$ | $0.78$ | $23.3$ | $7.19$ | $106.5$ | $10.1$ | S1 | $1.3$ | $0.481$ | $1.007$ | $46.1$ | $56.8$ |
+| 9 | $-3.17$ | $0.78$ | $18.5$ | $7.48$ | $110.9$ | $10.1$ | S1 | $1.3$ | $0.481$ | $1.019$ | $38.4$ | $58.1$ |
+| 10 | $-2.39$ | $0.78$ | $13.8$ | $7.71$ | $114.2$ | $10.1$ | S1 | $1.3$ | $0.481$ | $1.024$ | $29.7$ | $59.4$ |
+| 11 | $-1.67$ | $0.67$ | $9.6$ | $7.86$ | $99.6$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.023$ | $16.6$ | $47.7$ |
+| 12 | $-1.00$ | $0.67$ | $5.7$ | $7.95$ | $100.7$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.017$ | $10.1$ | $48.5$ |
+| 13 | $-0.33$ | $0.67$ | $1.9$ | $7.99$ | $101.3$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.007$ | $3.4$ | $49.3$ |
+| 14 | $0.38$ | $0.75$ | $-2.1$ | $1.99$ | $28.4$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.991$ | $-1.1$ | $14.8$ |
+| 15 | $1.12$ | $0.75$ | $-6.5$ | $1.94$ | $27.6$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.969$ | $-3.1$ | $14.7$ |
+| 16 | $1.88$ | $0.75$ | $-10.8$ | $1.82$ | $26.0$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.940$ | $-4.9$ | $14.4$ |
+| 17 | $2.62$ | $0.75$ | $-15.2$ | $1.65$ | $23.5$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.906$ | $-6.2$ | $13.6$ |
+| 18 | $3.38$ | $0.75$ | $-19.7$ | $1.41$ | $20.1$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.866$ | $-6.8$ | $12.3$ |
+| 19 | $4.12$ | $0.75$ | $-24.4$ | $1.11$ | $15.8$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.819$ | $-6.5$ | $10.5$ |
+| 20 | $4.88$ | $0.75$ | $-29.2$ | $0.73$ | $10.4$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.764$ | $-5.1$ | $7.9$ |
+| 21 | $5.62$ | $0.75$ | $-34.2$ | $0.27$ | $3.8$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.701$ | $-2.1$ | $4.0$ |
+| $\sum$ |  |  |  |  |  |  |  |  |  |  | $472.3$ | $734.1$ |
+
+Bishop beginnt mit F = 1.7636 nach Fellenius und setzt ein, bis sich F um weniger als 0.0001 ändert: 2.1093, 2.1486, 2.1525, 2.1528, 2.1529.
+
+Die Wand WA1: die Gleitfläche kreuzt sie bei (0.00; −8.00), 2.00 m über ihrem Fuss, 2.00 m unter dem Gelände vor ihr. Als Dübel bricht sie am leichtesten so: sie dreht sich unter der Gleitfläche als Ganzes, um einen Punkt 1.50 m unter ihr, S\_d = 84.9 kN/m. Mit V\_Rd = 500.0 kN/m hält sie ΔR\_d = min(S\_d; V\_Rd) = 84.9 kN/m.
+
+Der Anker A1: R\_d = min(γ\_A · P\_0; R\_k / γ\_M) = min(300.0; 444.4) = 300.0 kN, je Meter R\_d / s = 120.0 kN/m. Die Gleitfläche kreuzt ihn c = 8.19 m hinter dem Kopf, vor dem Verankerungskörper: es zählt die ganze Kraft, T = 120.0 kN/m. Er hält ΔR\_d = 46.4 kN/m, ihr Moment um den Mittelpunkt durch R.
+
+**Treibende Scherkräfte, Summe der Spalte (G + V) · sin α**
+
+$$
+E_d = 472.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Scherwiderstand längs der Gleitfläche, Summe der Spalte R\_i durch γ\_R** *(SIA 267:2013, 5.3.5.1, Gl. (11))*
+
+$$
+R_d = \frac{\sum R_i}{\gamma_R} = \frac{734.1\,\mathrm{kN}/\mathrm{m}}{1} = 734.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Was Wände und Anker halten, Summe ihrer ΔR\_d** *(SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19))*
+
+$$
+\Delta R_d = 131.3\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+E_d - \Delta R_d = 341\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 734.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GB,\text{G1}} = \frac{R_d}{E_d - \Delta R_d} = \frac{734.1\,\mathrm{kN}/\mathrm{m}}{341\,\mathrm{kN}/\mathrm{m}} = 2.15 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Zur Auskunft: mit charakteristischen Werten der Festigkeit und der Lasten F = 2.67 (Bishop, Wände und Anker wie im Nachweis); mit Bemessungswerten nach Fellenius F = 1.76.
+
+#### Geländebruch – R1
+
+Suchraster R1: 10 × 10 Mittelpunkte, je 11 Radien von 6.00 bis 16.00 m: 1100 Kreise. Es zählen 760; 313 schneiden keinen Gleitkörper, 27 reichen weniger tief als t\_min = 0.50 m.
+
+Im Raster am ungünstigsten: Mittelpunkt bei x = 2.00 m, y = 0.11 m, Radius R = 7.00 m, F = 1.84.
+
+Von dort suchte ein Simplex nach Nelder und Mead weiter: vier Kreise, deren ungünstigster immer wieder durch einen besseren ersetzt wird, bis sie weniger als 5 mm auseinander liegen; danach noch einmal vom besten aus, halb so weit – nach Vorgabe, nicht nachgeschlagen. So ändern sich Mittelpunkt und Radius gemeinsam. Sie rechnete 246 Kreise und fand F = 1.82.
+
+Mittelpunkt bei x = 2.00 m, y = 0.00 m, Radius R = 6.33 m.
+
+Der Gleitkörper reicht von x = −4.33 bis 4.00 m und rutscht nach rechts; 21 Lamellen.
+
+Zwei Lastfälle: mit den veränderlichen Lasten, γ\_Q = 1.30, ist F = 1.82, ohne sie F = 2.12. Es zählt der ungünstigere, mit ihnen; für ihn gelten die Zahlen hier.
+
+**Lamellen von R1, Bishop**
+
+| Nr. | $x\ [\mathrm{m}]$ | $\Delta x\ [\mathrm{m}]$ | $\alpha\ [^\circ]$ | $h\ [\mathrm{m}]$ | $G\ [\mathrm{kN/m}]$ | $V\ [\mathrm{kN/m}]$ | Schicht | $c\ [\mathrm{kPa}]$ | $\tan\varphi$ | $m_{\alpha}$ | $(G + V) \cdot \sin\alpha\ [\mathrm{kN/m}]$ | $R_i\ [\mathrm{kN/m}]$ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | $-4.13$ | $0.39$ | $75.8$ | $1.55$ | $11.4$ | $5.0$ | S1 | $1.3$ | $0.481$ | $0.502$ | $16.0$ | $16.8$ |
+| 2 | $-3.74$ | $0.39$ | $65.2$ | $2.65$ | $19.5$ | $5.0$ | S1 | $1.3$ | $0.481$ | $0.659$ | $22.3$ | $18.7$ |
+| 3 | $-3.36$ | $0.39$ | $57.9$ | $3.36$ | $24.8$ | $5.0$ | S1 | $1.3$ | $0.481$ | $0.756$ | $25.2$ | $19.7$ |
+| 4 | $-2.97$ | $0.39$ | $51.8$ | $3.91$ | $28.8$ | $5.0$ | S1 | $1.3$ | $0.481$ | $0.826$ | $26.6$ | $20.3$ |
+| 5 | $-2.58$ | $0.39$ | $46.4$ | $4.36$ | $32.1$ | $5.0$ | S1 | $1.3$ | $0.481$ | $0.881$ | $26.9$ | $20.9$ |
+| 6 | $-2.19$ | $0.39$ | $41.5$ | $4.73$ | $34.9$ | $5.0$ | S1 | $1.3$ | $0.481$ | $0.924$ | $26.5$ | $21.3$ |
+| 7 | $-1.80$ | $0.40$ | $36.9$ | $5.06$ | $38.4$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.958$ | $23.1$ | $19.9$ |
+| 8 | $-1.40$ | $0.40$ | $32.5$ | $5.33$ | $40.5$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.985$ | $21.8$ | $20.3$ |
+| 9 | $-1.00$ | $0.40$ | $28.3$ | $5.57$ | $42.3$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.006$ | $20.1$ | $20.8$ |
+| 10 | $-0.60$ | $0.40$ | $24.3$ | $5.77$ | $43.8$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.020$ | $18.0$ | $21.2$ |
+| 11 | $-0.20$ | $0.40$ | $20.3$ | $5.93$ | $45.1$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.029$ | $15.7$ | $21.6$ |
+| 12 | $0.20$ | $0.40$ | $16.5$ | $0.06$ | $0.5$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.034$ | $0.1$ | $0.7$ |
+| 13 | $0.60$ | $0.40$ | $12.8$ | $0.17$ | $1.3$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.034$ | $0.3$ | $1.1$ |
+| 14 | $1.00$ | $0.40$ | $9.1$ | $0.25$ | $1.9$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.029$ | $0.3$ | $1.4$ |
+| 15 | $1.40$ | $0.40$ | $5.4$ | $0.30$ | $2.3$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.021$ | $0.2$ | $1.6$ |
+| 16 | $1.80$ | $0.40$ | $1.8$ | $0.32$ | $2.4$ | $0.0$ | S1 | $1.3$ | $0.481$ | $1.008$ | $0.1$ | $1.7$ |
+| 17 | $2.20$ | $0.40$ | $-1.8$ | $0.32$ | $2.4$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.991$ | $-0.1$ | $1.7$ |
+| 18 | $2.60$ | $0.40$ | $-5.4$ | $0.30$ | $2.3$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.970$ | $-0.2$ | $1.7$ |
+| 19 | $3.00$ | $0.40$ | $-9.1$ | $0.25$ | $1.9$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.946$ | $-0.3$ | $1.5$ |
+| 20 | $3.40$ | $0.40$ | $-12.8$ | $0.17$ | $1.3$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.917$ | $-0.3$ | $1.3$ |
+| 21 | $3.80$ | $0.40$ | $-16.5$ | $0.06$ | $0.5$ | $0.0$ | S1 | $1.3$ | $0.481$ | $0.883$ | $-0.1$ | $0.9$ |
+| $\sum$ |  |  |  |  |  |  |  |  |  |  | $242.1$ | $235.1$ |
+
+Bishop beginnt mit F = 1.2630 nach Fellenius und setzt ein, bis sich F um weniger als 0.0001 ändert: 1.6750, 1.7897, 1.8148, 1.8200, 1.8210, 1.8212, 1.8213.
+
+Die Wand WA1: die Gleitfläche kreuzt sie bei (0.00; −6.00), 4.00 m über ihrem Fuss, 0.00 m unter dem Gelände vor ihr. Als Dübel bricht sie am leichtesten so: sie dreht sich unter der Gleitfläche als Ganzes, um einen Punkt 3.15 m unter ihr, S\_d = 86.1 kN/m. Mit V\_Rd = 500.0 kN/m hält sie ΔR\_d = min(S\_d; V\_Rd) = 86.1 kN/m.
+
+Der Anker A1: R\_d = min(γ\_A · P\_0; R\_k / γ\_M) = min(300.0; 444.4) = 300.0 kN, je Meter R\_d / s = 120.0 kN/m. Die Gleitfläche kreuzt ihn c = 3.72 m hinter dem Kopf, vor dem Verankerungskörper: es zählt die ganze Kraft, T = 120.0 kN/m. Er hält ΔR\_d = 26.9 kN/m, ihr Moment um den Mittelpunkt durch R.
+
+**Treibende Scherkräfte, Summe der Spalte (G + V) · sin α**
+
+$$
+E_d = 242.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Scherwiderstand längs der Gleitfläche, Summe der Spalte R\_i durch γ\_R** *(SIA 267:2013, 5.3.5.1, Gl. (11))*
+
+$$
+R_d = \frac{\sum R_i}{\gamma_R} = \frac{235.1\,\mathrm{kN}/\mathrm{m}}{1} = 235.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Was Wände und Anker halten, Summe ihrer ΔR\_d** *(SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19))*
+
+$$
+\Delta R_d = 113\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Einwirkung gegen Widerstand**
+
+$$
+E_d - \Delta R_d = 129.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 235.1\,\mathrm{kN}/\mathrm{m}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,GB,\text{R1}} = \frac{R_d}{E_d - \Delta R_d} = \frac{235.1\,\mathrm{kN}/\mathrm{m}}{129.1\,\mathrm{kN}/\mathrm{m}} = 1.82 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Zur Auskunft: mit charakteristischen Werten der Festigkeit und der Lasten F = 2.29 (Bishop, Wände und Anker wie im Nachweis); mit Bemessungswerten nach Fellenius F = 1.26.
 
 Massgebend: R1 (kleinster Erfüllungsgrad).
 
@@ -42512,7 +42796,7 @@ $$
 **Vereinfachtes Verfahren nach Bishop** *(Buch, Kap. 9.1.5)*
 
 $$
-F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
 $$
 
 **Was den Gleitkörper waagrecht treibt, nach Janbu** *(Buch, Kap. 9.1.6)*
@@ -42524,7 +42808,7 @@ $$
 **Vereinfachtes Verfahren nach Janbu** *(Buch, Kap. 9.1.6)*
 
 $$
-F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
 $$
 
 **Scherwiderstand längs der Gleitfläche, Summe der Spalte R\_i durch γ\_R** *(SIA 267:2013, 5.3.5.1, Gl. (11))*
@@ -42536,7 +42820,25 @@ $$
 **Schwedische Methode nach Fellenius** *(Buch, Kap. 9.1.3)*
 
 $$
-F = \frac{1}{E} \sum \left[c \cdot \Delta l + \left((G + V) \cdot \cos\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+F = \frac{1}{E - \Delta R_d} \sum \left[c \cdot \Delta l + \left((G + V) \cdot \cos\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+$$
+
+**Was ein Anker hält, wenn das Tragwerk versagt, ehe er ganz gedehnt ist** *(SIA 267:2013, 10.5.2.2.3, Gl. (58) bis (60))*
+
+$$
+R_d = \gamma_A \cdot P_0 \le \frac{R_k}{\gamma_M}
+$$
+
+**Erdwiderstand vor einer Wand unter der Gleitfläche, je Meter** *(SIA 267:2013, 5.3.5.5 bis 5.3.5.7, Gl. (13), (14))*
+
+$$
+p_d = \eta \cdot \frac{e_p - \max(0;\ e_a)}{\gamma_M}
+$$
+
+**Was eine Wand hält: der kleinere Widerstand von Boden und Wand** *(SIA 267:2013, 5.3.5.8; Buch, Kap. 14.4)*
+
+$$
+\Delta R_d = \min(S_d;\ V_{Rd})
 $$
 
 ### Schubfluss
@@ -44733,6 +45035,25 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Geländebruch | R1 | $R_d = 150.0\,\mathrm{kN}/\mathrm{m}$ | $E_d = 138.2\,\mathrm{kN}/\mathrm{m}$ | $1.08$ |
 
+### Baugrube
+
+**Angaben zur Böschung**
+
+$$
+\text{Bishop, Festigkeit mit Bemessungswerten} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_Q = 1.30 \quad \gamma_R = 1.00
+$$
+
+**Gleitflächen**
+
+| Gleitfläche | x\_M [m] | y\_M [m] | R [m] | Verfahren | F\_d | F\_d Fellenius | F\_k |
+| :--- | ---: | ---: | ---: | :--- | ---: | ---: | ---: |
+| G1 | 0.00 | 2.00 | 10.00 | Bishop | 2.15 | 1.76 | 2.67 |
+| R1, gesucht | 2.00 | 0.00 | 6.33 | Bishop | 1.82 | 1.26 | 2.29 |
+
+| Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
+| :--- | :--- | ---: | ---: | ---: |
+| Geländebruch | R1 | $R_d = 235.1\,\mathrm{kN}/\mathrm{m}$ | $E_d - \Delta R_d = 129.1\,\mathrm{kN}/\mathrm{m}$ | $1.82$ |
+
 ### Lager, von Hand
 
 **Angaben zum Gebäude**
@@ -45067,6 +45388,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Charakteristische Fliessgrenze | $f_{yk}$ | $500$ | N/mm² | Vorgabe |
 | Charakteristische Fliessgrenze auf Druck | $f_{yk}^{-}$ | $500$ | N/mm² | Vorgabe |
 | Teilsicherheitsbeiwert für Betonstahl | $\gamma_s$ | $1.15$ |  | Vorgabe |
+| Lastbeiwert der veränderlichen Lasten | $\gamma_Q$ | $1.3$ |  | Vorgabe |
 | Widerstandsbeiwert des Geländebruchs | $\gamma_R$ | $1$ |  | Vorgabe |
 | Partialfaktor der Kohäsion | $\gamma_c$ | $1.5$ |  | Vorgabe |
 | Partialfaktor der undrainierten Scherfestigkeit | $\gamma_{cu}$ | $1.5$ |  | Vorgabe |
@@ -45076,12 +45398,20 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Geländebruch – P1 | $\alpha_{eff,GB,\text{P1}}$ | $1.76$ |  | berechnet |
 | Erfüllungsgrad Geländebruch – R1 | $\alpha_{eff,GB,\text{R1}}$ | $1.49$ |  | berechnet |
 | Erfüllungsgrad Geländebruch – R1, Polygon | $\alpha_{eff,GB,\text{R1, Polygon}}$ | $1.19$ |  | berechnet |
+| Lastbeiwert der veränderlichen Lasten | $\gamma_Q$ | $1.3$ |  | Vorgabe |
 | Widerstandsbeiwert des Geländebruchs | $\gamma_R$ | $1$ |  | Vorgabe |
 | Partialfaktor der Kohäsion | $\gamma_c$ | $1.5$ |  | Vorgabe |
 | Partialfaktor der undrainierten Scherfestigkeit | $\gamma_{cu}$ | $1.5$ |  | Vorgabe |
 | Partialfaktor des Reibungswinkels | $\gamma_{\varphi}$ | $1.2$ |  | Vorgabe |
 | Erfüllungsgrad Geländebruch – G1 | $\alpha_{eff,GB,\text{G1}}$ | $1.28$ |  | berechnet |
 | Erfüllungsgrad Geländebruch – R1 | $\alpha_{eff,GB,\text{R1}}$ | $1.08$ |  | berechnet |
+| Lastbeiwert der veränderlichen Lasten | $\gamma_Q$ | $1.3$ |  | Vorgabe |
+| Widerstandsbeiwert des Geländebruchs | $\gamma_R$ | $1$ |  | Vorgabe |
+| Partialfaktor der Kohäsion | $\gamma_c$ | $1.5$ |  | Vorgabe |
+| Partialfaktor der undrainierten Scherfestigkeit | $\gamma_{cu}$ | $1.5$ |  | Vorgabe |
+| Partialfaktor des Reibungswinkels | $\gamma_{\varphi}$ | $1.2$ |  | Vorgabe |
+| Erfüllungsgrad Geländebruch – G1 | $\alpha_{eff,GB,\text{G1}}$ | $2.15$ |  | berechnet |
+| Erfüllungsgrad Geländebruch – R1 | $\alpha_{eff,GB,\text{R1}}$ | $1.82$ |  | berechnet |
 | Erdbeschleunigung | $g$ | $10$ | m/s² | Vorgabe |
 | Erdbeschleunigung | $g$ | $10$ | m/s² | Vorgabe |
 | Erdbeschleunigung | $g$ | $10$ | m/s² | Vorgabe |

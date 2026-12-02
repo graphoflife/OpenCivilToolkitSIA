@@ -26,8 +26,8 @@ $$
 ## Theorie
 
 Der Gleitkörper ist der Boden zwischen dem Polygonzug und dem Gelände, in
-senkrechte Lamellen geschnitten; jede trägt ihr Gewicht $G$ und das Wasser,
-das über dem Gelände auf ihr steht, $V$, wie beim Kreis
+senkrechte Lamellen geschnitten; jede trägt ihr Gewicht $G$ und was auf ihr
+lastet, $V$, wie beim Kreis
 ([[Treibende Kräfte eines Gleitkreises]]). Ohne Mittelpunkt misst Janbu,
 was den Körper treibt, waagrecht: setzt man die Normalkraft aus dem
 Gleichgewicht in der Senkrechten ein, treibt jede Lamelle mit

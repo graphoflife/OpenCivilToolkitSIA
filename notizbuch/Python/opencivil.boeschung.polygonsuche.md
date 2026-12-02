@@ -1,5 +1,5 @@
 ---
-erzeugt: 9d39feb149b9
+erzeugt: 2519bda50a45
 art: modul
 tags: [modul]
 ---
@@ -72,13 +72,13 @@ Ob sie bei [[opencivil.boeschung.polygonsuche#Konstanten|HOECHSTENS]] anhielt, e
 ### polygon_suchen
 
 ```python
-def polygon_suchen(b: Boeschung, koerper: Gleitkoerper, name: str, gamma_w: float, f: Teilfaktoren, t_min: float, aussen: Sequence[Gleitkoerper]) -> Polygonsuche
+def polygon_suchen(rechner: Rechner, koerper: Gleitkoerper, name: str, t_min: float, aussen: Sequence[Gleitkoerper]) -> Polygonsuche
 ```
 
 Vom Gleitkörper `koerper` eines Kreises aus das ungünstigste
-Gleitpolygon nach Janbu, mit der Festigkeit nach `f` – siehe
-Dateikopf. `name` gibt dem Polygonzug den Namen, `aussen` sind die
-Gleitkörper der ausgeschlossenen Kreise.
+Gleitpolygon nach Janbu, gerechnet wie jeder Gleitkörper des
+`rechner` – siehe Dateikopf. `name` gibt dem Polygonzug den Namen,
+`aussen` sind die Gleitkörper der ausgeschlossenen Kreise.
 
 ### _grund
 
@@ -124,6 +124,7 @@ Ob der Zug nach unten gewölbt ist: seine Neigung nimmt von links nach rechts ni
 
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
+- [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 

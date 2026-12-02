@@ -7,12 +7,13 @@ je mit der Linie ihrer Oberkante und ihrem Boden (:class:`Schicht`,
 :class:`Boden`), ihr Grundwasserspiegel, auch eine Linie (:class:`Linie`),
 die Gleitkreise von Hand (:class:`Gleitkreis`), die Gleitpolygone von Hand
 -- Gleitflächen als Polygonzug, wieder Linien --, die Raster, in denen die
-Suche beginnt (:class:`Suchraster`), und die Kreise, deren Gleitkörper sie
-ausschliesst. Daraus, was jede
+Suche beginnt (:class:`Suchraster`), die Kreise, deren Gleitkörper sie
+ausschliesst, die Lasten auf dem Gelände (:class:`Last`), die Wände
+(:class:`Wand`) und die Anker (:class:`Anker`). Daraus, was jede
 Rechnung an ihr braucht: das Gelände, auch als Linienzug, die Säule der
 Schichten über einem Punkt, die Schicht an einem Punkt, die Stellen, an
-denen eine Linie knickt oder zwei sich kreuzen -- und die Flächen, mit
-denen das Bild die Schichten füllt.
+denen eine Linie knickt, zwei sich kreuzen oder eine Last beginnt oder
+endet -- und die Flächen, mit denen das Bild die Schichten füllt.
 
 DIE SCHICHTEN:
 Jede Schicht ist eine Linie über die ganze Breite des Schnitts, ihre
@@ -26,6 +27,15 @@ Eine Linie geht von einem Rand zum anderen, von links oder von rechts
 gezeichnet. Senkrecht springen darf sie -- an einer Wand, einer Stufe --,
 zurück laufen nicht: einen Überhang rechnet das Werkzeug nicht
 (:mod:`~opencivil.boeschung.pruefen`).
+
+LASTEN, WÄNDE UND ANKER:
+Eine Last liegt lotrecht und gleichmässig auf dem Gelände, zwischen den x
+ihrer Enden, wo immer sie gezeichnet sind -- ständig oder veränderlich.
+Eine Wand und ein Anker sind Strecken: die Wand von ihrem Kopf, dem oberen
+Ende, zu ihrem Fuss; der Anker von seinem Kopf bis zum Ende seines
+Verankerungskörpers. Was sie einem Gleitkörper entgegenhalten, rechnet
+:mod:`~opencivil.boeschung.halt`. Was eine Wand wiegt, zählt wie der Boden,
+den sie verdrängt -- nach Vorgabe, nicht nachgeschlagen.
 
 KOORDINATEN UND EINHEITEN:
 x nach rechts, y nach oben, in m. Raumlasten in kN/m³, Kohäsion und
@@ -42,6 +52,7 @@ from functools import cached_property
 from itertools import combinations
 from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 
+from opencivil.core.wahl import Wahl
 from opencivil.geotechnik.verhalten import Verhalten
 
 #: Ein Punkt des Schnitts, ``(x, y)`` in m.
@@ -237,6 +248,144 @@ class Flaeche:
     ecken: Tuple[Punkt, ...]
 
 
+class Lastart(Wahl):
+    """Wie lange eine Last auf dem Gelände liegt -- und so, wie sie zählt."""
+
+    STAENDIG = "staendig"
+    VERAENDERLICH = "veraenderlich"
+
+    @property
+    def beschriftung(self) -> str:
+        return {Lastart.STAENDIG: "ständig", Lastart.VERAENDERLICH: "veränderlich"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        return {Lastart.STAENDIG: "Liegt immer, etwa eine Aufschüttung: zählt 1.0-fach wie das "
+                                  "Gewicht des Bodens",
+                Lastart.VERAENDERLICH: "Liegt nicht immer, etwa Verkehr: zählt γ_Q-fach – oder gar "
+                                       "nicht, wo der Gleitkörper ohne sie ungünstiger ist"}[self]
+
+
+@dataclass(frozen=True)
+class Last:
+    """Eine Last auf dem Gelände: lotrecht, gleichmässig von x0 bis x1, je m² Grundriss."""
+
+    name: str
+    x0: float
+    x1: float
+    q: float
+    """In kPa."""
+
+    art: Lastart = Lastart.VERAENDERLICH
+
+    @property
+    def veraenderlich(self) -> bool:
+        return self.art is Lastart.VERAENDERLICH
+
+    def auf(self, a: float, b: float) -> float:
+        """Was von ihr auf dem Stück des Geländes von ``a`` bis ``b`` liegt, in kN/m."""
+        return self.q * max(0.0, min(b, self.x1) - max(a, self.x0))
+
+
+class Wandwiderstand(Wahl):
+    """Woher der Widerstand einer Wand gegen einen Gleitkörper kommt."""
+
+    GERECHNET = "gerechnet"
+    VON_HAND = "von_hand"
+
+    @property
+    def beschriftung(self) -> str:
+        return {Wandwiderstand.GERECHNET: "gerechnet", Wandwiderstand.VON_HAND: "von Hand"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        return {Wandwiderstand.GERECHNET: "Als Dübel unter der Gleitfläche, wie ein Pfahl quer zu "
+                                          "seiner Achse: aus dem Erdwiderstand und dem Biegewiderstand "
+                                          "M_Rd, höchstens V_Rd",
+                Wandwiderstand.VON_HAND: "Was sie einem Gleitkörper entgegenhält, den sie kreuzt, "
+                                         "je Meter eingegeben"}[self]
+
+
+#: Welche Werte einer Wand gelten, je Widerstand -- für Maske und Herleitung.
+WANDWERTE: Dict[Wandwiderstand, Tuple[str, ...]] = {
+    Wandwiderstand.GERECHNET: ("M_Rd", "V_Rd"),
+    Wandwiderstand.VON_HAND: ("R_d",),
+}
+
+
+@dataclass(frozen=True)
+class Wand:
+    """
+    Eine Wand, etwa ein Baugrubenabschluss: eine Strecke von ihrem Kopf, dem
+    oberen Ende, zu ihrem Fuss -- je Meter gerechnet.
+    """
+
+    name: str
+    kopf: Punkt
+    fuss: Punkt
+    widerstand: Wandwiderstand = Wandwiderstand.GERECHNET
+    M_Rd: float = 0.0
+    """Ihr Biegewiderstand, in kNm/m -- gerechnet."""
+
+    V_Rd: float = 0.0
+    """Ihr Querkraftwiderstand, in kN/m -- gerechnet."""
+
+    R_d: float = 0.0
+    """Was sie hält, in kN/m -- von Hand."""
+
+    @property
+    def laenge(self) -> float:
+        """Wie lang sie ist, vom Kopf bis zum Fuss, in m."""
+        return math.dist(self.kopf, self.fuss)
+
+
+@dataclass(frozen=True)
+class Anker:
+    """
+    Ein vorgespannter Anker: eine Strecke von seinem Kopf bis zum Ende seines
+    Verankerungskörpers, so gezeichnet -- dieser ist ihr letztes Stück, l_v lang.
+    """
+
+    name: str
+    kopf: Punkt
+    ende: Punkt
+    P_0: float
+    """Die Festsetzkraft, in kN."""
+
+    gamma_A: float
+    """Der Ankerkraftbeiwert."""
+
+    R_k: float
+    """Sein Tragwiderstand, charakteristisch, in kN -- der kleinere von innerem und äusserem."""
+
+    gamma_M: float
+    abstand: float
+    """Wie weit die Anker einer Reihe auseinander liegen, quer zum Schnitt, in m."""
+
+    l_v: float
+    """Die Länge seines Verankerungskörpers, in m."""
+
+    @property
+    def laenge(self) -> float:
+        """Wie lang er ist, vom Kopf bis zum Ende, in m."""
+        return math.dist(self.kopf, self.ende)
+
+    @property
+    def ueberlastet(self) -> bool:
+        """Ob γ_A · P_0 mehr ist als R_k / γ_M -- Gl. (60) verlangt es nicht mehr."""
+        return self.gamma_A * self.P_0 > self.R_k / self.gamma_M
+
+    @property
+    def R_d(self) -> float:
+        """Was er hält, in kN: γ_A · P_0, höchstens R_k / γ_M -- siehe :mod:`~opencivil.boeschung.halt`."""
+        return min(self.gamma_A * self.P_0, self.R_k / self.gamma_M)
+
+    @property
+    def je_meter(self) -> float:
+        """Was er hält, je Meter Böschung, in kN/m."""
+        return self.R_d / self.abstand
+
+
 @dataclass(frozen=True)
 class Boeschung:
     """Die Böschung im Schnitt: ihre Schichten und ihr Grundwasser, wie gezeichnet."""
@@ -258,6 +407,10 @@ class Boeschung:
     polygone: Tuple[Linie, ...] = ()
     """Die Gleitpolygone von Hand, die nachgewiesen werden: Gleitflächen als Polygonzug."""
 
+    lasten: Tuple[Last, ...] = ()
+    waende: Tuple[Wand, ...] = ()
+    anker: Tuple[Anker, ...] = ()
+
     @property
     def mit_kreisen(self) -> bool:
         """Ob ein Kreis nachgewiesen wird: von Hand oder von einem Suchraster gefunden."""
@@ -267,6 +420,11 @@ class Boeschung:
     def mit_polygonen(self) -> bool:
         """Ob ein Gleitpolygon nachgewiesen wird: von Hand oder von einem Suchraster gefunden."""
         return bool(self.polygone) or any(r.polygon for r in self.raster)
+
+    @property
+    def mit_veraenderlichen(self) -> bool:
+        """Ob eine veränderliche Last auf dem Gelände liegt: dann rechnet jeder Gleitkörper auch ohne sie."""
+        return any(l.veraenderlich for l in self.lasten)
 
     @property
     def breite(self) -> Optional[Tuple[float, float]]:
@@ -315,11 +473,13 @@ class Boeschung:
     def stellen(self) -> Tuple[float, ...]:
         """
         Wo eine Linie knickt oder zwei sich kreuzen, Schichten und
-        Grundwasser: x jeder solchen Stelle, in m, aufsteigend -- zwischen
-        zwei von ihnen ist jede Linie gerade.
+        Grundwasser, und wo eine Last beginnt oder endet: x jeder solchen
+        Stelle, in m, aufsteigend -- zwischen zwei von ihnen ist jede Linie
+        gerade und die Last gleich.
         """
         linien = [s.linie for s in self.schichten] + list(self.grundwasser)
         xs = {x for li in linien for x, _ in li.punkte} | set(kreuzungen(linien))
+        xs |= {x for l in self.lasten for x in (l.x0, l.x1)}
         return tuple(sorted(xs))
 
     def schicht_bei(self, x: float, y: float) -> Optional[Schicht]:

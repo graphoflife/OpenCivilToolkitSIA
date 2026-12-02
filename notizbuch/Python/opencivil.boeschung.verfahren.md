@@ -1,5 +1,5 @@
 ---
-erzeugt: 0477bb856084
+erzeugt: 4dd93b5f51a9
 art: modul
 tags: [modul]
 ---
@@ -14,8 +14,19 @@ bis der Gleitkörper rutscht ([[opencivil.boeschung.verfahren#sicherheit|sicherh
 nach der schwedischen Methode von Fellenius (Kap. 9.1.3 des Buches) oder
 nach dem vereinfachten Verfahren von Bishop (Kap. 9.1.5), für ein
 Gleitpolygon nach dem vereinfachten Verfahren von Janbu (Kap. 9.1.6); dazu
-die Festigkeit, mit der sie rechnen ([[opencivil.boeschung.verfahren#festigkeit|festigkeit]]), und die Zahlen
-des Nachweises ([[opencivil.boeschung.verfahren#Konstanten|VORGABEN]]), in der Maske die Kachel «Nachweis».
+die Festigkeit, mit der sie rechnen ([[opencivil.boeschung.verfahren#festigkeit|festigkeit]]), die Lasten auf
+den Lamellen im Lastfall ([[opencivil.boeschung.verfahren#lasten|lasten]]) und die Zahlen des Nachweises
+([[opencivil.boeschung.verfahren#Konstanten|VORGABEN]]), in der Maske die Kachel «Nachweis».
+
+
+## DIE LASTEN UND WAS WÄNDE UND ANKER HALTEN
+
+V steht in allen Formeln für alles, was auf einer Lamelle lastet: das
+Wasser über dem Gelände, die ständigen Lasten und die veränderlichen
+γ_Q-fach – γ_Q = 0 im Lastfall ohne sie ([[opencivil.boeschung.verfahren#Teilfaktoren|Teilfaktoren]]). Was
+Wände und Anker halten, ΔR_d ([[opencivil.boeschung.halt|halt]]), zieht sich
+von E ab: F = Σ R_i / (E − ΔR_d). Halten sie allein, was den Körper
+treibt, ist F unbeschränkt.
 
 
 ## FELLENIUS
@@ -34,8 +45,8 @@ mit dem F nach Fellenius und setzt das neue ein, bis es sich um weniger als
 
 In beiden ist E = Σ (G + V) · sin α + Σ H · a / R die Summe der Kräfte, die
 den Körper längs der Gleitfläche treiben, mit dem Wasser, das an seinen
-Enden drückt ([[opencivil.boeschung.lamellen#Wasserdruck|Wasserdruck]]): das
-Gleichgewicht der Momente um den Mittelpunkt.
+Enden drückt ([[opencivil.boeschung.lamellen#Wasserdruck|Wasserdruck]]), a sein
+Hebelarm um den Mittelpunkt: das Gleichgewicht der Momente um ihn.
 
 
 ## JANBU
@@ -129,11 +140,14 @@ Das andere Verfahren für einen Gleitkreis – zum Vergleich; nur Bishop und Fel
 class Teilfaktoren
 ```
 
-Womit die Festigkeit des Bodens geteilt wird – 1.0: charakteristisch.
+Womit die Festigkeit des Bodens geteilt und die veränderlichen Lasten
+vervielfacht werden – 1.0: charakteristisch; γ_Q = 0: ohne die
+veränderlichen.
 
 - `gamma_phi: float = 1.0`
 - `gamma_c: float = 1.0`
 - `gamma_cu: float = 1.0`
+- `gamma_Q: float = 1.0`
 
 ### festigkeit
 
@@ -171,11 +185,13 @@ Wie sicher ein Gleitkörper ist, nach einem Verfahren und mit einer Festigkeit.
 
 - `verfahren: Lamellenverfahren`
 - `F: float` – Durch wie viel sich die Festigkeit noch teilen liesse – ∞, wo nichts treibt.
-- `E: float` – Was den Körper treibt, in kN/m: Σ (G + V) · sin α + Σ H · a / R, nach Janbu Σ (G + V) · tan α + Σ H.
-- `R: float` – Was ihn hält, Σ der Widerstände der Lamellen, in kN/m – bei Bishop und Janbu mit dem gefundenen F.
+- `E: float` – Was den Körper treibt, in kN/m: Σ (G + V) · sin α + Σ H · a / R, nach Janbu Σ (G + V) · tan α + Σ H – ohne was Wände und Anker halten.
+- `R: float` – Was ihn hält, Σ der Widerstände der Lamellen, in kN/m – bei Bishop und Janbu mit dem gefundenen F: F · (E − ΔR_d).
 - `anteile: Tuple[Anteil, ...]`
 - `schritte: Tuple[float, ...] = ()` – Bei Bishop und Janbu F nach jedem Einsetzen, mit dem F zuerst, mit dem sie beginnen: nach Fellenius, mit n_α = 1.
 - `gefunden: bool = True` – Ob Bishop oder Janbu sein F gefunden hat, ehe [[opencivil.boeschung.verfahren#Konstanten|HOECHSTENS]] erreicht war.
+- `faktoren: Teilfaktoren = CHARAKTERISTISCH` – Womit gerechnet ist: die Festigkeit und der Lastfall – γ_Q = 0 ohne die veränderlichen Lasten.
+- `halt: float = 0.0` – Was Wände und Anker halten, ΔR_d, in kN/m.
 
 #### Sicherheit.treibt
 
@@ -184,27 +200,54 @@ Wie sicher ein Gleitkörper ist, nach einem Verfahren und mit einer Festigkeit.
 def treibt(self) -> bool
 ```
 
+#### Sicherheit.gehalten
+
+```python
+@property
+def gehalten(self) -> bool
+```
+
+Ob Wände und Anker allein halten, was ihn treibt – F ist dann unbeschränkt.
+
+### lasten
+
+```python
+def lasten(k: Gleitkoerper, f: Teilfaktoren) -> List[float]
+```
+
+Was auf jeder Lamelle lotrecht lastet, in kN/m: G + V + γ_Q · Q.
+
 ### treibend
 
 ```python
-def treibend(k: Gleitkoerper, verfahren: Lamellenverfahren) -> float
+def treibend(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren=CHARAKTERISTISCH) -> float
 ```
 
-Was den Körper treibt, in kN/m – siehe Dateikopf: nach Janbu waagrecht,
-sonst um den Mittelpunkt seines Kreises.
+Was den Körper treibt, in kN/m, mit den Lasten nach `f` – siehe
+Dateikopf: nach Janbu waagrecht, sonst um den Mittelpunkt seines Kreises.
+
+### _treibend
+
+```python
+def _treibend(k: Gleitkoerper, W: List[float], verfahren: Lamellenverfahren) -> float
+```
+
+Wie [[opencivil.boeschung.verfahren#treibend|treibend]], mit den Lasten `W` je Lamelle; das Wasser an den Enden, wie der Körper es sieht.
 
 ### sicherheit
 
 ```python
-def sicherheit(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren) -> Sicherheit
+def sicherheit(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren, halt: float=0.0) -> Sicherheit
 ```
 
-Wie sicher der Gleitkörper `k` ist, nach `verfahren` mit der Festigkeit nach `f`.
+Wie sicher der Gleitkörper `k` ist, nach `verfahren` mit der
+Festigkeit und den Lasten nach `f` – mit `halt`, was Wände und
+Anker halten, ΔR_d in kN/m.
 
 ### zahl
 
 ```python
-def zahl(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren) -> float
+def zahl(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren, halt: float=0.0) -> float
 ```
 
 Nur F des Gleitkörpers `k`, wie [[opencivil.boeschung.verfahren#sicherheit|sicherheit]] es findet – ohne
@@ -213,54 +256,57 @@ die Anteile der Lamellen: so rechnet die Suche Tausende von Kreisen.
 ### _gesucht
 
 ```python
-def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], verfahren: Lamellenverfahren, E: float) -> Tuple[float, float, Tuple[float, ...], bool]
+def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float], verfahren: Lamellenverfahren, E: float) -> Tuple[float, float, Tuple[float, ...], bool]
 ```
 
 F, wie das Verfahren es findet: nach Fellenius auf einmal, nach Bishop
 ab dem F nach Fellenius Schritt um Schritt, nach Janbu ab n_α = 1 –
 dazu das F, mit dem zuletzt eingesetzt wurde, die Folge der Schritte und
-ob das Verfahren fertig wurde.
+ob das Verfahren fertig wurde. `E` ist, was treibt, ohne was Wände und
+Anker halten: E − ΔR_d.
 
 ### _anteile
 
 ```python
-def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], verfahren: Lamellenverfahren, F: float) -> Tuple[Anteil, ...]
+def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float], verfahren: Lamellenverfahren, F: float) -> Tuple[Anteil, ...]
 ```
 
-Was jede Lamelle beiträgt, nach Bishop und Janbu mit `F` in m_α und n_α.
+Was jede Lamelle beiträgt, mit den Lasten `W` – nach Bishop und Janbu mit `F` in m_α und n_α.
 
 ### _fellenius
 
 ```python
-def _fellenius(l: Lamelle, c: float, tan_phi: float) -> Tuple[float, bool]
+def _fellenius(l: Lamelle, W: float, c: float, tan_phi: float) -> Tuple[float, bool]
 ```
 
-Der Widerstand einer Lamelle nach Fellenius und ob das Porenwasser die Reibung aufhebt.
+Der Widerstand einer Lamelle nach Fellenius, mit `W` = G + V auf ihr,
+und ob das Porenwasser die Reibung aufhebt.
 
 ### _zaehler
 
 ```python
-def _zaehler(l: Lamelle, c: float, tan_phi: float) -> Tuple[float, bool]
+def _zaehler(l: Lamelle, W: float, c: float, tan_phi: float) -> Tuple[float, bool]
 ```
 
-Z = c · Δx + (G + V − u · Δx) · tan φ einer Lamelle, wie Bishop und Janbu
-es teilen, und ob das Porenwasser die Reibung aufhebt.
+Z = c · Δx + (G + V − u · Δx) · tan φ einer Lamelle, mit `W` = G + V,
+wie Bishop und Janbu es teilen, und ob das Porenwasser die Reibung aufhebt.
 
 ### _bishop
 
 ```python
-def _bishop(l: Lamelle, c: float, tan_phi: float, F: float) -> Beitrag
+def _bishop(l: Lamelle, W: float, c: float, tan_phi: float, F: float) -> Beitrag
 ```
 
-Was eine Lamelle nach Bishop beiträgt, mit m_α als Teiler – siehe Dateikopf.
+Was eine Lamelle nach Bishop beiträgt, mit `W` = G + V auf ihr und m_α als Teiler – siehe Dateikopf.
 
 ### _janbu
 
 ```python
-def _janbu(l: Lamelle, c: float, tan_phi: float, F: float) -> Beitrag
+def _janbu(l: Lamelle, W: float, c: float, tan_phi: float, F: float) -> Beitrag
 ```
 
-Was eine Lamelle nach Janbu beiträgt, mit n_α = cos α · m_α als Teiler – ohne Zug, siehe Dateikopf.
+Was eine Lamelle nach Janbu beiträgt, mit `W` = G + V auf ihr und
+n_α = cos α · m_α als Teiler – ohne Zug, siehe Dateikopf.
 
 ### _gehoben
 
@@ -300,13 +346,14 @@ Die Nummern der Lamellen, ab 1, an denen das Porenwasser die Reibung aufhebt.
 - `TABELLE_1 = 'SIA 267:2013, 5.3.2.2, Tabelle 1'` – Wo die Partialfaktoren des Bodens stehen.
 - `REFERENZ_GL_19 = 'SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19)'` – Der Nachweis des Geländebruchs, im Grenzzustand Typ 3.
 - `REFERENZ_GAMMA_R = 'SIA 267:2013, 5.4.4.2, Gl. (20); 5.3.5.4'` – Der Widerstandsbeiwert des Geländebruchs, und wie man ihn wählt.
+- `REFERENZ_GAMMA_Q = 'SIA 260:2013, 4.4.3.4, Tabelle 1'` – Der Lastbeiwert der veränderlichen Lasten im Grenzzustand Typ 3.
 - `TEILER_MIN = 0.2` – Wo der Teiler darunter fiele, stösst die Formel an ihre Grenze: m_α nach Bishop, n_α nach Janbu – siehe Dateikopf.
 - `GENAUIGKEIT = 0.0001` – Wie genau Bishop und Janbu F suchen, und wie oft sie höchstens neu einsetzen.
 - `HOECHSTENS = 100`
 - `NULL = 1e-09` – Unter diesem Betrag in kN/m treibt nichts.
 - `KREISVERFAHREN = (Lamellenverfahren.BISHOP, Lamellenverfahren.FELLENIUS)` – Wie ein Gleitkreis gerechnet wird – die Wahl der Kachel «Nachweis». Ein Gleitpolygon rechnet nach Janbu.
 - `VORGABEN = (Gruppe('Nachweis', lambda: (Feld('gamma_phi', '\\gamma_{\\varphi}', …` – Die Zahlen des Nachweises, in der Maske die Kachel «Nachweis», in der Herleitung ein Kasten.
-- `CHARAKTERISTISCH = Teilfaktoren()` – Die charakteristische Festigkeit: ungeteilt.
+- `CHARAKTERISTISCH = Teilfaktoren()` – Die charakteristische Festigkeit, mit den veränderlichen Lasten 1.0-fach.
 - `Beitrag = Tuple[float, float, bool, bool, bool]` – Was eine Lamelle beiträgt: R, ihr Teiler, wie er zählt, ob er gehoben ist, ob die Reibung fehlt, ob sie zöge.
 
 ## Braucht
@@ -323,6 +370,7 @@ Die Nummern der Lamellen, ab 1, an denen das Porenwasser die Reibung aufhebt.
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.polygonsuche]]
+- [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.aufbau.boeschung]]

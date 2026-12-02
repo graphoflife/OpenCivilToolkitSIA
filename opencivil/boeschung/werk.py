@@ -7,8 +7,9 @@ Was eine Böschung im Rechenwerk anmeldet: die Zahlen ihres Nachweises
 Raumlast ihres Wassers, und eine Prozedur, die ihre Zeichnung prüft
 (:mod:`~opencivil.boeschung.pruefen`), jeden Gleitkreis und jedes
 Gleitpolygon von Hand in Lamellen schneidet
-(:mod:`~opencivil.boeschung.lamellen`), seine Sicherheit rechnet
-(:mod:`~opencivil.boeschung.verfahren`), in jedem Suchraster den
+(:mod:`~opencivil.boeschung.lamellen`), seine Sicherheit rechnet, mit den
+Lasten in jedem Lastfall und dem, was Wände und Anker halten
+(:mod:`~opencivil.boeschung.rechner`), in jedem Suchraster den
 ungünstigsten Kreis sucht (:mod:`~opencivil.boeschung.suche`) und von ihm
 aus ein ungünstigeres Gleitpolygon (:mod:`~opencivil.boeschung.polygonsuche`)
 und die Herleitung der Böschung schreibt (:mod:`~opencivil.boeschung.herleitung`).
@@ -19,8 +20,9 @@ kommt als Befund in die Lösung (:class:`Boeschungsbefund`); Zeichnung,
 Zusammenfassung und Nachweis lesen es dort. Eine Böschung, der etwas fehlt,
 ist ein Befund mit Meldung und keine Ausnahme: der Rest des Projekts
 rechnet weiter. Ein Kreis oder Polygon, das keinen Gleitkörper schneidet,
-und ein Raster, in dem keiner zählt, halten nur sich selbst auf: ihre
-Meldungen stehen bei ihnen (:attr:`Boeschungsbefund.zu_kreisen`).
+ein Raster, in dem keiner zählt, und eine Last, eine Wand oder ein Anker,
+aus denen sich nichts rechnen lässt, halten nur sich selbst auf: ihre
+Meldungen stehen bei ihnen (:attr:`Boeschungsbefund.zu_teilen`).
 
 DIE SUCHE:
 Was sie findet, rechnet die Prozedur danach wie einen Kreis von Hand, mit
@@ -31,27 +33,29 @@ geschnitten: sein Gleitkörper begrenzt die Suche
 (:attr:`Boeschungsbefund.ausgeschlossen`).
 
 NOCH OHNE:
-Wand, Anker, rasche Absenkung und Erdbeben kommen in den nächsten Schritten
-(Plan vom 2026-11-27, Schritt 15 e–g).
+Die rasche Absenkung und das Erdbeben kommen im nächsten Schritt (Plan vom
+2026-11-27, Schritt 15 f).
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Mapping, Optional, Sequence, Union
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 from opencivil.boeschung import herleitung
-from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, gleitkoerper
+from opencivil.boeschung.halt import Haltekraft
+from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper
 from opencivil.boeschung.modell import Boeschung, Gleitkreis, Linie, Suchraster
 from opencivil.boeschung.polygonsuche import Polygonsuche, polygon_suchen
 from opencivil.boeschung.pruefen import (
-    boden_pruefen, polygon_fehler, raster_fehler, wasser_pruefen, zeichnung_pruefen,
+    boden_pruefen, polygon_fehler, raster_fehler, teile_pruefen, wasser_pruefen, zeichnung_pruefen,
 )
+from opencivil.boeschung.rechner import Rechner
 from opencivil.boeschung.suche import (
     Rasterergebnis, am_schnittrand, ausschliessend, gruende, raster_rechnen,
 )
 from opencivil.boeschung.verfahren import (
-    CHARAKTERISTISCH, VORGABEN, Lamellenverfahren, Sicherheit, Teilfaktoren, sicherheit,
+    CHARAKTERISTISCH, VORGABEN, Lamellenverfahren, Sicherheit, Teilfaktoren,
 )
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import Groesse
@@ -78,10 +82,16 @@ class Gleitergebnis:
     """Warum sie keinen Gleitkörper schneidet, als Satzteil -- leer, wo sie einen hat."""
 
     bemessung: Optional[Sicherheit] = None
-    """Nach dem Verfahren, mit den Bemessungswerten der Festigkeit: F(X_d)."""
+    """Nach dem Verfahren, mit den Bemessungswerten der Festigkeit, im ungünstigeren Lastfall: F(X_d)."""
+
+    lastfaelle: Tuple[Sicherheit, ...] = ()
+    """Ebenso je Lastfall: mit den veränderlichen Lasten -- und, wo es welche gibt, ohne sie."""
+
+    halt: Tuple[Haltekraft, ...] = ()
+    """Was jede Wand und jeder Anker ihm entgegenhält."""
 
     charakteristisch: Optional[Sicherheit] = None
-    """Nach dem Verfahren, mit den charakteristischen Werten -- zur Auskunft."""
+    """Nach dem Verfahren, mit den charakteristischen Werten der Festigkeit und der Lasten -- zur Auskunft."""
 
     vergleich: Optional[Sicherheit] = None
     """
@@ -220,7 +230,7 @@ class Boeschungsbefund:
     """Wie die Gleitkreise gerechnet werden -- die Gleitpolygone nach Janbu."""
 
     faktoren: Teilfaktoren = CHARAKTERISTISCH
-    """Die Partialfaktoren des Bodens, mit denen der Nachweis rechnet."""
+    """Die Partialfaktoren des Bodens und γ_Q der veränderlichen Lasten, mit denen der Nachweis rechnet."""
 
     gamma_R: float = 1.0
     gamma_w: float = 0.0
@@ -238,12 +248,16 @@ class Boeschungsbefund:
     ausgeschlossen: List[Kreisergebnis] = field(default_factory=list)
     """Je ausgeschlossener Kreis sein Gleitkörper, ohne Sicherheit."""
 
-    zu_kreisen: List[Meldung] = field(default_factory=list)
+    zu_teilen: List[Meldung] = field(default_factory=list)
     """
-    Je Kreis oder Polygon, das keinen Gleitkörper schneidet, und je Raster,
-    in dem keiner zählt, warum -- rot, aber nur an ihm; grau, wo der
-    ungünstigste Kreis eines Rasters an dessen Rand liegt.
+    Je Last, Wand und Anker, aus denen sich nichts rechnen lässt, je Kreis
+    oder Polygon, das keinen Gleitkörper schneidet, und je Raster, in dem
+    keiner zählt, warum -- rot, aber nur an ihm; grau, wo der ungünstigste
+    Kreis eines Rasters an dessen Rand liegt.
     """
+
+    rechner: Optional[Rechner] = None
+    """Womit jeder Gleitkörper gerechnet wird -- None, solange die Böschung nicht rechnet."""
 
     @property
     def bereit(self) -> bool:
@@ -330,51 +344,52 @@ class Boeschungsobjekt(Rechenobjekt):
         eine halb gebaute Zeichnung zu prüfen, führte in die Irre, etwa mit
         «noch keine Schicht», wo eine gezeichnet ist.
         """
-        b = self.boeschung
+        # Eine Last, eine Wand, ein Anker, aus denen sich nichts rechnen lässt, fehlen der
+        # Rechnung; ihre Meldungen stehen bei ihnen.
+        b, an_teilen = teile_pruefen(self.boeschung)
         gamma_w = e.g("gamma_w").zahl if e.hat("gamma_w") else 0.0
         zeichnung = self.meldungen or zeichnung_pruefen(b)
         befund = Boeschungsbefund(
             b, zeichnung + boden_pruefen(b) + wasser_pruefen(b, gamma_w),
             gezeichnet=not any(m.haelt_an for m in zeichnung), verfahren=self.verfahren,
             faktoren=Teilfaktoren(e.g("gamma_phi").zahl, e.g("gamma_c").zahl,
-                                  e.g("gamma_cu").zahl),
-            gamma_R=e.g("gamma_R").zahl, gamma_w=gamma_w)
+                                  e.g("gamma_cu").zahl, e.g("gamma_Q").zahl),
+            gamma_R=e.g("gamma_R").zahl, gamma_w=gamma_w, zu_teilen=an_teilen)
         if befund.bereit:
+            befund.rechner = Rechner(b, gamma_w, befund.faktoren)
             befund.kreise = [self._kreis(befund, k) for k in b.gleitkreise]
             befund.polygone = [self._polygon(befund, z) for z in b.polygone]
             befund.ausgeschlossen = [self._schnitt(befund, k) for k in b.ausschluesse]
             aussen = [k.koerper for k in befund.ausgeschlossen if k.koerper is not None]
             befund.raster = [self._raster(befund, r, aussen) for r in b.raster]
-            befund.zu_kreisen = _zu_kreisen(befund)
+            befund.zu_teilen += _an_flaechen(befund)
         herleitung.schreiben(p, befund)
         return Ausfuehrung({}, befund=befund)
 
     @staticmethod
     def _schnitt(befund: Boeschungsbefund, kreis: Gleitkreis) -> Kreisergebnis:
         """Ein Kreis, nur in Lamellen geschnitten -- ohne Sicherheit."""
-        k = gleitkoerper(befund.boeschung, kreis, befund.gamma_w)
+        k = befund.rechner.koerper(kreis)
         return Kreisergebnis(kreis, grund=k) if isinstance(k, str) else Kreisergebnis(kreis, koerper=k)
 
     @classmethod
     def _kreis(cls, befund: Boeschungsbefund, kreis: Gleitkreis) -> Kreisergebnis:
         """Ein Gleitkreis, gerechnet -- siehe :class:`Kreisergebnis`."""
         erg = cls._schnitt(befund, kreis)
-        k, v = erg.koerper, befund.verfahren
-        if k is not None:
-            erg.bemessung = sicherheit(k, v, befund.faktoren)
-            erg.vergleich = sicherheit(k, v.anderes, befund.faktoren)
-            erg.charakteristisch = sicherheit(k, v, CHARAKTERISTISCH)
+        if erg.koerper is not None:
+            _rechnen(befund, erg, befund.verfahren)
+            erg.vergleich = Rechner.anders(erg.koerper, erg.bemessung, befund.verfahren.anderes)
         return erg
 
     @staticmethod
     def _polygon(befund: Boeschungsbefund, zug: Linie) -> Polygonergebnis:
         """Ein Gleitpolygon, gerechnet nach Janbu -- siehe :class:`Polygonergebnis`."""
-        k = polygon_fehler(zug) or gleitkoerper(befund.boeschung, zug, befund.gamma_w)
+        k = polygon_fehler(zug) or befund.rechner.koerper(zug)
         if isinstance(k, str):
             return Polygonergebnis(zug, grund=k)
-        janbu = Lamellenverfahren.JANBU
-        return Polygonergebnis(zug, koerper=k, bemessung=sicherheit(k, janbu, befund.faktoren),
-                               charakteristisch=sicherheit(k, janbu, CHARAKTERISTISCH))
+        erg = Polygonergebnis(zug, koerper=k)
+        _rechnen(befund, erg, Lamellenverfahren.JANBU)
+        return erg
 
     @classmethod
     def _raster(cls, befund: Boeschungsbefund, raster: Suchraster,
@@ -396,8 +411,7 @@ class Boeschungsobjekt(Rechenobjekt):
         fehler = raster_fehler(raster)
         if fehler:
             return Suchergebnis(Rasterergebnis(raster, [], [], []), grund=fehler)
-        suche = raster_rechnen(befund.boeschung, raster, befund.gamma_w, befund.verfahren,
-                               befund.faktoren, aussen)
+        suche = raster_rechnen(befund.rechner, raster, befund.verfahren, aussen)
         if suche.gefunden is None:
             return Suchergebnis(suche, grund=_ohne_kreis(suche))
         kreis = cls._kreis(befund, suche.gefunden)
@@ -414,13 +428,26 @@ class Boeschungsobjekt(Rechenobjekt):
         if not s.zaehlt:
             return Polygonsuchergebnis(raster, grund=f"Ohne Kreis aus dem Suchraster {raster.name} "
                                                      f"sucht es kein Gleitpolygon.")
-        suche = polygon_suchen(befund.boeschung, s.kreis.koerper, raster.polygonfall,
-                               befund.gamma_w, befund.faktoren, raster.t_min, aussen)
+        suche = polygon_suchen(befund.rechner, s.kreis.koerper, raster.polygonfall, raster.t_min,
+                               aussen)
         if not suche.zaehlt:
             return Polygonsuchergebnis(raster, suche, s.kreis, grund=(
                 f"Vom Kreis aus, den das Suchraster {raster.name} fand, fand die Suche kein "
                 f"Gleitpolygon, das zählt."))
         return Polygonsuchergebnis(raster, suche, s.kreis, cls._polygon(befund, suche.gefunden))
+
+
+def _rechnen(befund: Boeschungsbefund, erg: Gleitergebnis, verfahren: Lamellenverfahren) -> None:
+    """
+    Wie sicher der Gleitkörper von ``erg`` ist: was Wände und Anker ihm
+    entgegenhalten, je Lastfall, der ungünstigere und mit
+    charakteristischen Werten.
+    """
+    k, r = erg.koerper, befund.rechner
+    erg.halt = r.halt.kraefte(k)
+    erg.lastfaelle = r.lastfaelle(k, verfahren, sum(h.delta_R for h in erg.halt))
+    erg.bemessung = min(erg.lastfaelle, key=lambda s: s.F)
+    erg.charakteristisch = Rechner.charakteristisch(k, erg.bemessung)
 
 
 def _ohne_kreis(suche: Rasterergebnis) -> str:
@@ -429,8 +456,8 @@ def _ohne_kreis(suche: Rasterergebnis) -> str:
             f"{', '.join(gruende(suche))}.")
 
 
-def _zu_kreisen(befund: Boeschungsbefund) -> List[Meldung]:
-    """Die Meldungen an den Kreisen, Polygonen und Rastern -- siehe :attr:`Boeschungsbefund.zu_kreisen`."""
+def _an_flaechen(befund: Boeschungsbefund) -> List[Meldung]:
+    """Die Meldungen an den Kreisen, Polygonen und Rastern -- siehe :attr:`Boeschungsbefund.zu_teilen`."""
     meldungen = [Meldung(f"{k.wer} {k.grund}.", (k.name,))
                  for k in [*befund.kreise, *befund.polygone] if k.grund]
     meldungen += [Meldung(f"Der ausgeschlossene Gleitkreis {k.kreis.name} {k.grund} – er schliesst "

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7bf4a56b7105
+erzeugt: 3f84185e1d0f
 art: modul
 tags: [modul]
 ---
@@ -12,12 +12,14 @@ tags: [modul]
 Was eine Gleitfläche aus der Böschung schneidet ([[opencivil.boeschung.lamellen#gleitkoerper|gleitkoerper]]) –
 ein Gleitkreis oder ein Gleitpolygon, ein Polygonzug –: den Gleitkörper
 zwischen ihr und dem Gelände, geteilt in senkrechte Lamellen
-([[opencivil.boeschung.lamellen#Lamelle|Lamelle]]), je mit dem Gewicht ihres Bodens, der Last darauf, der
+([[opencivil.boeschung.lamellen#Lamelle|Lamelle]]), je mit dem Gewicht ihres Bodens, den Lasten darauf, der
 Neigung der Gleitfläche, der Schicht und dem Porenwasserdruck an ihrer
 Sohle – dazu, was das Wasser an den Enden waagrecht gegen ihn drückt
 ([[opencivil.boeschung.lamellen#Wasserdruck|Wasserdruck]]). Schneidet sie keinen Gleitkörper, sagt
 ein Satzteil, warum. Was die Verfahren daraus rechnen, steht in
-[[opencivil.boeschung.verfahren|verfahren]].
+[[opencivil.boeschung.verfahren|verfahren]]; wie eine Kraft ihn treibt, die an
+ihm angreift – das Wasser an seinen Enden, ein Anker –, sagt er selbst
+([[opencivil.boeschung.lamellen#Gleitkoerper.treibt|Gleitkoerper.treibt]]).
 
 
 ## WANN EIN KREIS EINEN GLEITKÖRPER SCHNEIDET
@@ -43,9 +45,9 @@ oberen Ende etwa wie ein Riss im Boden –, zurück laufen nicht
 ## DIE RICHTUNG UND DIE NEIGUNG
 
 Ein Gleitkreis dreht sich um den Mittelpunkt, dorthin, wohin ihn sein
-Gewicht und das Wasser an seinen Enden treiben. Ein Gleitpolygon gleitet
-ohne zu drehen, dorthin, wohin sie ihn waagrecht schieben (Buch, Kap.
-9.1.6). α ist die Neigung der Gleitfläche, positiv, wo sie in Richtung der
+Gewicht, alle Lasten darauf und das Wasser an seinen Enden treiben. Ein
+Gleitpolygon gleitet ohne zu drehen, dorthin, wohin sie ihn waagrecht
+schieben (Buch, Kap. 9.1.6). α ist die Neigung der Gleitfläche, positiv, wo sie in Richtung der
 Bewegung abfällt: beim Kreis sin α = (x − x_M)/R für einen Körper, der
 nach links rutscht, mit umgekehrtem Vorzeichen nach rechts – wie im Buch,
 Bild 9.1.6 und Tabelle 17.16 –, beim Polygonzug tan α = dy/dx nach links,
@@ -82,6 +84,23 @@ absoluten Porenwasserdrücken, wie in Kap. 9.1.4. Den Riss füllt es bis zum
 Spiegel – nach Vorgabe, nicht nachgeschlagen.
 
 
+## DIE LASTEN
+
+Was auf dem Gelände über einer Lamelle liegt, trägt sie: ständig V, mit
+dem Wasser über dem Gelände, veränderlich Q, charakteristisch – wie Q
+zählt, sagt der Lastfall ([[opencivil.boeschung.rechner|rechner]]). Wo eine
+Last beginnt oder endet, liegt eine Grenze der Lamellen.
+
+
+## WIE EINE KRAFT AM GLEITKÖRPER ZÄHLT ([[opencivil.boeschung.lamellen#Gleitkoerper.treibt|Gleitkoerper.treibt]])
+
+Beim Kreis ihr Moment um den Mittelpunkt, in der Richtung, in der er sich
+dreht, durch R: so zählt sie wie die Kräfte längs der Gleitfläche. Beim
+Polygon nach Janbu ihre waagrechte Kraft in der Richtung der Bewegung und
+ihre lotrechte, nach unten, mal tan α der Lamelle unter ihr – wie das
+Gewicht einer Lamelle.
+
+
 ## EINHEITEN
 
 Orte in m, Gewichte und Kräfte in kN je m Böschung, Drücke in kPa, Winkel
@@ -104,9 +123,10 @@ statt einer Datenklasse: die Suche legt Hunderttausende an.
 - `h: float` – Wie hoch der Boden über der Gleitfläche steht, in ihrer Mitte, in m.
 - `alpha: float` – Die Neigung der Gleitfläche, im Bogenmass – positiv, wo sie in Richtung der Bewegung abfällt.
 - `G: float` – Das Gewicht des Bodens in ihr, in kN/m.
-- `V: float` – Die Last auf ihr, in kN/m: das Wasser über dem Gelände.
+- `V: float` – Die ständige Last auf ihr, in kN/m: das Wasser über dem Gelände und die ständigen Lasten.
 - `u: float` – Der Porenwasserdruck an ihrer Sohle, in kPa.
 - `schicht: Schicht` – Die Schicht an ihrer Sohle: ihr Boden trägt.
+- `Q: float = 0.0` – Die veränderliche Last auf ihr, charakteristisch, in kN/m – wie sie zählt, sagt der Lastfall.
 
 ### Wasserdruck
 
@@ -121,8 +141,25 @@ Das Wasser, das an einem Ende waagrecht gegen den Gleitkörper drückt: über de
 - `H: float` – Wie stark, in kN/m.
 - `y: float` – Wo es angreift, in m: ein Drittel seiner Höhe über der Gleitfläche.
 - `nach: int` – Wohin es drückt: +1 nach rechts – am linken Ende –, -1 nach links.
-- `a: Optional[float] = None` – Beim Gleitkreis sein Hebelarm um den Mittelpunkt, in m, mit Vorzeichen: positiv, wo es den Körper in seine Richtung dreht – `H · a / R` zählt zu den treibenden Kräften. Beim Gleitpolygon None: es zählt waagrecht, `H · nach · richtung`.
 - `im_riss: bool = False` – Ob es in einem Riss steht: die Gleitfläche endet dort unter dem Gelände.
+
+#### Wasserdruck.ort
+
+```python
+@property
+def ort(self) -> Punkt
+```
+
+Wo es angreift, in m.
+
+#### Wasserdruck.kraft
+
+```python
+@property
+def kraft(self) -> Tuple[float, float]
+```
+
+Wie es drückt, `(H_x, H_y)` in kN/m: waagrecht.
 
 ### Gleitkoerper
 
@@ -166,6 +203,67 @@ def linie(self, bogenstuecke: int) -> List[Punkt]
 Die Gleitfläche als Linienzug von [[opencivil.boeschung.lamellen#Gleitkoerper|ein]] bis [[opencivil.boeschung.lamellen#Gleitkoerper|aus]], in m:
 beim Polygon mit jedem Knick dazwischen, beim Kreis aus
 `bogenstuecke` gleich langen Stücken.
+
+#### Gleitkoerper.treibt
+
+```python
+def treibt(self, P: Punkt, K: Tuple[float, float]) -> float
+```
+
+Was die Kraft `K` = (K_x, K_y) in kN/m, die in `P` an ihm
+angreift, ihn treibt, in kN/m – siehe Dateikopf: beim Kreis ihr
+Moment um den Mittelpunkt, in der Richtung, in der er sich dreht,
+durch R; beim Polygon nach Janbu ihre Kraft waagrecht in seiner
+Richtung und ihre Kraft lotrecht nach unten mal tan α der Lamelle
+unter P – wie das Gewicht einer Lamelle.
+
+#### Gleitkoerper.hebel
+
+```python
+def hebel(self, P: Punkt, K: Tuple[float, float]) -> float
+```
+
+Beim Kreis der Hebelarm der Kraft `K` in `P` um den Mittelpunkt,
+in m, mit Vorzeichen: positiv, wo sie ihn in seine Drehung treibt –
+so treibt sie ihn mit \|K\| · a / R.
+
+#### Gleitkoerper.lamelle_bei
+
+```python
+def lamelle_bei(self, x: float, seite: float=0.0) -> Lamelle
+```
+
+Die Lamelle bei `x` – an der Grenze zweier die auf der Seite, in
+die `seite` zeigt, ohne Seite die linke; vor dem ersten Ende die
+erste, hinter dem letzten die letzte.
+
+#### Gleitkoerper.traegt
+
+```python
+def traegt(self, P: Punkt, seite: float=0.0) -> bool
+```
+
+Ob `P` an ihm liegt: zwischen seinen Enden, auf oder über seiner
+Gleitfläche – an einem Ende nur, wo `seite` in ihn hinein zeigt.
+
+#### Gleitkoerper.austritt
+
+```python
+def austritt(self, P: Punkt, d: Tuple[float, float]) -> Optional[float]
+```
+
+Wie weit von `P` in der Richtung `d`, einem Einheitsvektor, die
+Gleitfläche liegt, in m: beim Kreis, wo die Gerade den unteren
+Halbkreis zwischen den Enden nach unten verlässt; beim Polygon, wo sie
+seinen Zug zuerst kreuzt. None, wo sie es nicht tut.
+
+### _strahl
+
+```python
+def _strahl(P: Punkt, d: Tuple[float, float], a: Punkt, b: Punkt) -> Optional[float]
+```
+
+Wie weit von P in der Richtung d die Strecke a–b liegt, in m – None, wo die Gerade sie nicht trifft.
 
 ### gleitkoerper
 
@@ -298,7 +396,8 @@ def _roh(b: Boeschung, x0: float, x1: float, y: float, gamma_w: float) -> Rohlin
 
 Eine Lamelle von `x0` bis `x1` über der Gleitfläche, die in ihrer
 Mitte auf `y` liegt – noch ohne Neigung: die hängt an der Richtung
-des ganzen Körpers.
+des ganzen Körpers. Die Lasten je nach Art: ständig zum Wasser über dem
+Gelände, veränderlich für sich.
 
 
 ## Konstanten
@@ -310,7 +409,7 @@ des ganzen Körpers.
 - `OFFEN = 'tritt höher als sein Mittelpunkt aus dem Gelände – der Mittelpunkt m…`
 - `UNTER_GELAENDE = 'endet unter dem Gelände – der Gleitkörper wäre offen: seine Enden mü…`
 - `RAND = 'reicht über den Rand des Schnitts hinaus'`
-- `Rohling = Tuple[float, float, float, float, float, float, float, Schicht]` – Ein Rohling einer Lamelle, noch ohne Neigung: Mitte, Breite, Gleitfläche, Höhe, G, V, u, Schicht.
+- `Rohling = Tuple[float, float, float, float, float, float, float, float, Schicht]` – Ein Rohling einer Lamelle, noch ohne Neigung: Mitte, Breite, Gleitfläche, Höhe, G, V, Q, u, Schicht.
 - `Wasserrohling = Tuple[float, float, float, int, bool]` – Ein Wasserdruck, noch ohne Richtung des Körpers: Ende, H, wo es angreift, wohin es drückt, ob im Riss.
 
 ## Braucht
@@ -319,8 +418,10 @@ des ganzen Körpers.
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.polygonsuche]]
+- [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]

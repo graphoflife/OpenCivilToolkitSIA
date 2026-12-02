@@ -35,8 +35,9 @@ from typing import List, Optional, Sequence
 
 from opencivil.boeschung.lamellen import Gleitkoerper
 from opencivil.boeschung.modell import TOLERANZ, Boeschung, Linie
+from opencivil.boeschung.rechner import Rechner
 from opencivil.boeschung.suche import Bewertung, kleinstes
-from opencivil.boeschung.verfahren import Lamellenverfahren, Teilfaktoren
+from opencivil.boeschung.verfahren import Lamellenverfahren
 
 #: Wie viele Punkte das Gleitpolygon zwischen seinen Enden hat -- siehe Dateikopf.
 ECKEN = 6
@@ -73,17 +74,18 @@ class Polygonsuche:
         return self.gerechnet >= HOECHSTENS
 
 
-def polygon_suchen(b: Boeschung, koerper: Gleitkoerper, name: str, gamma_w: float,
-                   f: Teilfaktoren, t_min: float, aussen: Sequence[Gleitkoerper]) -> Polygonsuche:
+def polygon_suchen(rechner: Rechner, koerper: Gleitkoerper, name: str, t_min: float,
+                   aussen: Sequence[Gleitkoerper]) -> Polygonsuche:
     """
     Vom Gleitkörper ``koerper`` eines Kreises aus das ungünstigste
-    Gleitpolygon nach Janbu, mit der Festigkeit nach ``f`` -- siehe
-    Dateikopf. ``name`` gibt dem Polygonzug den Namen, ``aussen`` sind die
-    Gleitkörper der ausgeschlossenen Kreise.
+    Gleitpolygon nach Janbu, gerechnet wie jeder Gleitkörper des
+    ``rechner`` -- siehe Dateikopf. ``name`` gibt dem Polygonzug den Namen,
+    ``aussen`` sind die Gleitkörper der ausgeschlossenen Kreise.
     """
+    b = rechner.b
     (xa, _), (xb, _) = koerper.ein, koerper.aus
     start = (xa, xb, *(koerper.unten(x) for x in _innen(xa, xb)))
-    bewerten = Bewertung(b, gamma_w, Lamellenverfahren.JANBU, f, t_min, aussen)
+    bewerten = Bewertung(rechner, Lamellenverfahren.JANBU, t_min, aussen)
 
     def F(p: Sequence[float]) -> Optional[float]:
         zug = _zug(b, name, p)

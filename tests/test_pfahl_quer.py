@@ -75,7 +75,7 @@ class TestErdwiderstand(unittest.TestCase):
         D, b = 0.8, 2.4
         profil = Profil([4.0, 10.0], [20e3, 18e3], t_w=2.0, gamma_w=10e3)
         erd = Erdwiderstand(profil, [Festigkeit(True, phi=math.radians(30.0)),
-                                     Festigkeit(False, s_u=50e3)], D)
+                                     Festigkeit(False, s_u=50e3)], 3.0 * D)
         self.assertAlmostEqual(erd.bei(1.0), b * 8.0 / 3.0 * 20e3)
         self.assertAlmostEqual(erd.bei(3.0), b * 8.0 / 3.0 * 50e3)
         # An der Grenze der kleinere: der Sand gäbe b · 8/3 · 60 kPa = 384 kN/m, der

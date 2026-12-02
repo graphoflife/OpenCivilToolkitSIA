@@ -415,11 +415,14 @@ const PFAHL = bauteil('pfahl', {
  * Flüssigkeit des Projekts als Wasser. Ohne eine geht es auch: den Boden
  * trägt jede Schicht selbst, und das Wasser braucht erst ein
  * Grundwasserspiegel. Die Liste nennt, wie viele Schichten und
- * Gleitkreise sie hat, und die Gleitpolygone, wo es welche gibt.
+ * Gleitkreise sie hat, und die Gleitpolygone, Lasten, Wände und Anker, wo
+ * es welche gibt.
  */
 const BOESCHUNG = bauteil('boeschung', {
   kurztext: (b) => [[b.schichten.length, 'Schicht', 'Schichten'], [b.gleitkreise.length, 'Gleitkreis', 'Gleitkreise'],
-    ...(b.polygone.length ? [[b.polygone.length, 'Gleitpolygon', 'Gleitpolygone']] : [])]
+    [b.polygone.length, 'Gleitpolygon', 'Gleitpolygone', true], [b.lasten.length, 'Last', 'Lasten', true],
+    [b.waende.length, 'Wand', 'Wände', true], [b.anker.length, 'Anker', 'Anker', true]]
+    .filter(([n, , , wo]) => n || !wo)
     .map(([n, eins, mehr]) => `${n} ${n === 1 ? eins : mehr}`).join(', '),
   braucht: () => [],
   editor: boeschungEditor,

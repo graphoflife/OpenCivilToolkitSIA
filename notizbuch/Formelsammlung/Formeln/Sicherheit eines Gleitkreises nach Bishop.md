@@ -1,5 +1,5 @@
 ---
-erzeugt: 4556420abe00
+erzeugt: f9706ff80784
 art: formel
 tags: [formel]
 normstelle: "Buch, Kap. 9.1.5"
@@ -10,7 +10,7 @@ normstelle: "Buch, Kap. 9.1.5"
 *In der Herleitung: «Vereinfachtes Verfahren nach Bishop»*
 
 $$
-F = \frac{1}{E} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
 $$
 
 ## Im Code
@@ -40,3 +40,6 @@ die Herleitung nennt die Lamellen. Undrainiert, mit $\varphi = 0$, ist
 $m_{\alpha} = \cos\alpha$: Bishop rechnet wie Fellenius. Ganz unter Wasser
 rechnet Bishop wie mit der [[Raumlast unter Auftrieb]], denn
 $u \cdot \Delta x$ hebt auf, was das Wasser zu $G + V$ beiträgt.
+
+$\Delta R_d$ ist, was Wände und Anker halten; es mindert, was treibt
+([[Geländebruch, Grenzzustand Typ 3]]).

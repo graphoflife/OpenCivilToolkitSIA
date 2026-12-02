@@ -17,7 +17,7 @@ from opencivil.projekt.projekt import Projekt
 
 def boeschungen(p: Projekt) -> None:
     """
-    Zwei Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
+    Drei Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
     hinunter auf y = 5 m. Darin ein drainierter Sand mit etwas Kohäsion und
     darunter, ab y = 4 m nach rechts auf 2 m fallend, ein undrainierter Ton;
     der Grundwasserspiegel liegt links auf 6 m, ab der Mitte auf 5 m, auf der
@@ -38,6 +38,14 @@ def boeschungen(p: Projekt) -> None:
     (10, 14) mit Radien von 5 bis 15 m findet einen Kreis mit F = 1.08
     statt 1.28 -- ohne Polygonsuche: in einem homogenen Boden dürfen es
     Kreise allein sein (SIA 267:2013, 14.4.3.4).
+
+    Dazu eine Baugrube, 6 m tief in Sand mit φ'_k = 30°: eine Wand vom
+    Gelände bis 4 m unter die Sohle, 2 m unter dem Kopf ein Anker, 15 m
+    lang, schräg in den Boden, dahinter eine veränderliche Last von 10 kPa.
+    Ein Gleitkreis um (0, 2) mit R = 10 m kreuzt Wand und Anker; Wand und
+    Anker halten mit, F = 2.15. Ein Suchraster findet einen Kreis knapp
+    unter der Sohle, durch die Wand, F = 1.82 -- ebenfalls ohne
+    Polygonsuche, der Sand ist homogen.
     """
     b = p.boeschung("Hang")
     b.beschreibung = "Ein Hang 1 : 2 über einer Tonschicht, das Grundwasser auf der Höhe des Fusses."
@@ -52,3 +60,11 @@ def boeschungen(p: Projekt) -> None:
     b.schicht([(-5, 0), (0, 0), (8, 5), (20, 5)], gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
     b.gleitkreis((4, 7), r=8.07)
     b.suchraster([(0, 6), (10, 14)], polygon=False)
+    b = p.boeschung("Baugrube")
+    b.beschreibung = "Eine Baugrube, 6 m tief, mit einer Wand und einer Lage Anker."
+    b.schicht([(-20, 0), (0, 0), (0, -6), (15, -6)], gamma=19.0, gamma_g=20.0, phi_k=30.0, c_k=2.0)
+    b.last((-12, 0), (-2, 0), q=10.0)
+    b.wand((0, 0), (0, -10))
+    b.vorgespannter_anker((0, -2), (-15, -6), P_0=300.0, abstand=2.5, l_v=5.0)
+    b.gleitkreis((0, 2), r=10.0)
+    b.suchraster([(-6, -1), (6, 9)], r_min=6.0, r_max=16.0, polygon=False)

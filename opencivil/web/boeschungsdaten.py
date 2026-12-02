@@ -10,9 +10,11 @@ sie nur -- und je Gleitkreis und Gleitpolygon sein Gleitkoerper als
 Linienzug mit den Grenzen seiner Lamellen, F und der Erfuellungsgrad; je
 Suchraster das kleinste F jedes Mittelpunkts, die Isolinien dazu, der Kreis,
 den die Suche fand, und das Gleitpolygon seiner Polygonsuche; je
-ausgeschlossener Kreis der Umriss seines Gleitkoerpers. Dazu der Teil des
-Katalogs, den nur die Boeschung braucht (:func:`katalog`). Die Linien und
-Mittelpunkte zeichnet die Oberflaeche nach dem Projekt.
+ausgeschlossener Kreis der Umriss seines Gleitkoerpers; je Last das Gelaende
+unter ihr -- sie liegt auf ihm, wo immer ihre Enden gezeichnet sind. Dazu
+der Teil des Katalogs, den nur die Boeschung braucht (:func:`katalog`). Die
+Linien, Mittelpunkte, Waende und Anker zeichnet die Oberflaeche nach dem
+Projekt.
 
 EINHEITEN:
 In m, wie im Zeichenfenster.
@@ -25,7 +27,7 @@ from typing import Any, Dict, List, Optional
 
 from opencivil.boeschung.isolinien import isolinien, stufen
 from opencivil.boeschung.lamellen import Gleitkoerper
-from opencivil.boeschung.modell import WERTE, Boeschung, Gleitkreis
+from opencivil.boeschung.modell import WANDWERTE, WERTE, Boeschung, Gleitkreis, Last, Lastart, Wandwiderstand
 from opencivil.boeschung.suche import beschreibung
 from opencivil.boeschung.verfahren import KREISVERFAHREN
 from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis, Suchergebnis
@@ -66,7 +68,7 @@ def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]:
     """
     if befund is None or not befund.gezeichnet:
         return {"bereit": False, "unten": None, "flaechen": [], "koerper": [], "raster": [],
-                "skala": None, "ausgeschlossen": [],
+                "skala": None, "ausgeschlossen": [], "lasten": [],
                 "meldungen": [m.als_dict() for m in befund.meldungen] if befund else []}
     unten = _unten(befund.boeschung)
     werte = [_endlich(s.suche.werte) for s in befund.raster]
@@ -74,7 +76,7 @@ def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]:
     skala = [min(alle), min(max(alle), SKALA * min(alle))] if alle and max(alle) > min(alle) else None
     return {
         "bereit": befund.bereit,
-        "meldungen": [m.als_dict() for m in befund.meldungen + befund.zu_kreisen],
+        "meldungen": [m.als_dict() for m in befund.meldungen + befund.zu_teilen],
         "unten": unten,
         "flaechen": [{"schicht": f.schicht, "ecken": [list(p) for p in f.ecken]}
                      for f in befund.boeschung.flaechen(unten)],
@@ -84,7 +86,21 @@ def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]:
         "skala": skala,
         "ausgeschlossen": [{"name": k.name, "umriss": _umriss(befund.boeschung, k.koerper)}
                            for k in befund.ausgeschlossen if k.koerper is not None],
+        "lasten": [_last(befund.boeschung, l) for l in befund.boeschung.lasten],
     }
+
+
+def _last(b: Boeschung, l: Last) -> Dict[str, Any]:
+    """
+    Eine Last: ``name`` und ``linie``, das Gelände unter ihr von links nach
+    rechts, in m, so weit der Schnitt reicht -- leer neben ihm.
+    """
+    x0, x1 = b.breite
+    von, bis = max(l.x0, x0), min(l.x1, x1)
+    if bis <= von:
+        return {"name": l.name, "linie": []}
+    oben = [[x, y] for x, y in b.gelaendelinie if von < x < bis]
+    return {"name": l.name, "linie": [[von, b.gelaende(von, rechts=True)], *oben, [bis, b.gelaende(bis)]]}
 
 
 def _koerper(befund: Boeschungsbefund, k: Gleitergebnis) -> Dict[str, Any]:
@@ -93,8 +109,12 @@ def _koerper(befund: Boeschungsbefund, k: Gleitergebnis) -> Dict[str, Any]:
     ``mitte`` und ``r`` in m, beim Polygon None; ``linie``, die Gleitfläche
     als Linienzug von ihrem linken Ende zum rechten, in m; ``lamellen``, die
     Grenzen zwischen ihnen je ``[x, y unten, y oben]``; ``F`` nach dem
-    Verfahren mit Bemessungswerten -- None, wo nichts treibt --, ``grad`` =
-    F / γ_R und ob er ``erfuellt`` ist.
+    Verfahren mit Bemessungswerten -- None, wo nichts treibt oder Wände und
+    Anker allein halten (``gehalten``) --, ``grad`` = F / γ_R und ob er
+    ``erfuellt`` ist; ``halt`` je Wand und Anker, die ihn halten, ``{name,
+    ort, delta_R}`` mit ``ort``, wo die Gleitfläche sie kreuzt, in m, und
+    ΔR_d in kN/m; ``ohne_veraenderliche``, ob der Lastfall ohne die
+    veränderlichen Lasten massgebend ist.
     """
     koerper, s, b = k.koerper, k.bemessung, befund.boeschung
     grenzen: List[List[float]] = []
@@ -106,8 +126,11 @@ def _koerper(befund: Boeschungsbefund, k: Gleitergebnis) -> Dict[str, Any]:
     kreis = k.flaeche if isinstance(k.flaeche, Gleitkreis) else None
     return {"name": k.name, "mitte": list(kreis.mitte) if kreis else None,
             "r": kreis.r if kreis else None, "linie": _linie(koerper), "lamellen": grenzen,
-            "F": s.F if endlich else None, "grad": grad,
-            "erfuellt": grad is None or grad >= 1.0}
+            "F": s.F if endlich else None, "grad": grad, "gehalten": s.gehalten,
+            "erfuellt": grad is None or grad >= 1.0,
+            "halt": [{"name": h.name, "ort": list(h.kreuzung), "delta_R": h.delta_R}
+                     for h in k.halt if not h.grund and h.kreuzung is not None],
+            "ohne_veraenderliche": b.mit_veraenderlichen and s.faktoren.gamma_Q == 0.0}
 
 
 def _linie(k: Gleitkoerper) -> List[List[float]]:
@@ -172,10 +195,16 @@ def _unten(b: Boeschung) -> float:
 def katalog() -> Dict[str, Any]:
     """
     Womit die Kennungen der Teile beginnen, je Liste, welche Werte ein Boden
-    je Verhalten liest -- die Felder einer Schicht in der Seitenleiste -- und
-    welche Verfahren es für einen Kreis gibt -- ein Polygon rechnet nach Janbu.
+    je Verhalten liest -- die Felder einer Schicht in der Seitenleiste --,
+    welche Verfahren es für einen Kreis gibt -- ein Polygon rechnet nach
+    Janbu --, die Stellungen der Schalter einer Last und einer Wand und
+    welche Werte eine Wand je Widerstand liest.
     """
+    def stellungen(wahl) -> List[Dict[str, str]]:
+        return [{"wert": v.value, "beschriftung": v.beschriftung, "titel": v.erklaerung} for v in wahl]
+
     return {"vorsilben": dict(VORSILBEN),
             "boden": {v.value: list(WERTE[v]) for v in Verhalten},
-            "verfahren": [{"wert": v.value, "beschriftung": v.beschriftung, "titel": v.erklaerung}
-                          for v in KREISVERFAHREN]}
+            "verfahren": stellungen(KREISVERFAHREN), "lastarten": stellungen(Lastart),
+            "wandwiderstaende": stellungen(Wandwiderstand),
+            "wand": {w.value: list(WANDWERTE[w]) for w in Wandwiderstand}}

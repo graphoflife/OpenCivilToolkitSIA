@@ -4,7 +4,8 @@ opencivil/boeschung/suche.py -- der ungünstigste Gleitkreis eines Suchrasters.
 VERANTWORTUNG:
 Je Suchraster (:class:`~opencivil.boeschung.modell.Suchraster`) jeder seiner
 Kreise -- jeder Mittelpunkt mit jedem Radius --, in Lamellen geschnitten und
-nur bis zur Zahl F gerechnet (:func:`~opencivil.boeschung.verfahren.zahl`);
+nur bis zur Zahl F gerechnet, im ungünstigeren Lastfall und mit dem, was
+Wände und Anker halten (:meth:`~opencivil.boeschung.rechner.Rechner.zahl`);
 der ungünstigste davon und, wo verlangt, von ihm aus die Suche nach einem
 noch ungünstigeren (:func:`raster_rechnen`). Die Herleitung mit allen
 Lamellen entsteht danach nur für den Kreis, den die Suche fand
@@ -71,7 +72,8 @@ from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, gleitkoerper
 from opencivil.boeschung.modell import Boeschung, Gleitkreis, Punkt, Suchraster
-from opencivil.boeschung.verfahren import Lamellenverfahren, Teilfaktoren, zahl
+from opencivil.boeschung.rechner import Rechner
+from opencivil.boeschung.verfahren import Lamellenverfahren
 
 #: Ab welchem Anteil seiner Fläche in einem ausgeschlossenen ein Gleitkörper wegfällt.
 ANTEIL = 0.5
@@ -199,14 +201,14 @@ class Bewertung:
     (:attr:`ohne_koerper`, :attr:`zu_flach`, :attr:`ausgeschlossen`).
     """
 
-    def __init__(self, b: Boeschung, gamma_w: float, verfahren: Lamellenverfahren,
-                 f: Teilfaktoren, t_min: float, aussen: Sequence[Gleitkoerper]) -> None:
-        self.b, self.gamma_w, self.verfahren, self.f = b, gamma_w, verfahren, f
+    def __init__(self, rechner: Rechner, verfahren: Lamellenverfahren, t_min: float,
+                 aussen: Sequence[Gleitkoerper]) -> None:
+        self.rechner, self.verfahren = rechner, verfahren
         self.t_min, self.aussen = t_min, list(aussen)
         self.ohne_koerper = self.zu_flach = self.ausgeschlossen = 0
 
     def __call__(self, flaeche: Gleitflaeche) -> Optional[float]:
-        k = gleitkoerper(self.b, flaeche, self.gamma_w)
+        k = self.rechner.koerper(flaeche)
         if isinstance(k, str):
             self.ohne_koerper += 1
             return None
@@ -216,18 +218,18 @@ class Bewertung:
         if any(anteil_in(k, a) >= ANTEIL for a in self.aussen):
             self.ausgeschlossen += 1
             return None
-        return zahl(k, self.verfahren, self.f)
+        return self.rechner.zahl(k, self.verfahren)
 
 
-def raster_rechnen(b: Boeschung, raster: Suchraster, gamma_w: float, verfahren: Lamellenverfahren,
-                   f: Teilfaktoren, aussen: Sequence[Gleitkoerper] = ()) -> Rasterergebnis:
+def raster_rechnen(rechner: Rechner, raster: Suchraster, verfahren: Lamellenverfahren,
+                   aussen: Sequence[Gleitkoerper] = ()) -> Rasterergebnis:
     """
-    Jeder Kreis des Rasters ``raster`` in der Böschung ``b``, der
+    Jeder Kreis des Rasters ``raster`` in der Böschung des ``rechner``, der
     ungünstigste und die Suche von ihm aus -- siehe Dateikopf. ``aussen``
     sind die Gleitkörper der ausgeschlossenen Kreise.
     """
     mitten, radien = raster.mittelpunkte(), raster.radien()
-    bewerten = Bewertung(b, gamma_w, verfahren, f, raster.t_min, aussen)
+    bewerten = Bewertung(rechner, verfahren, raster.t_min, aussen)
     werte: List[List[Optional[float]]] = []
     bestes: Tuple[float, Optional[Tuple[int, int, int]]] = (math.inf, None)
     for j, reihe in enumerate(mitten):
@@ -253,7 +255,7 @@ def raster_rechnen(b: Boeschung, raster: Suchraster, gamma_w: float, verfahren: 
     erg.gefunden = erg.bester
     erg.am_rand = _am_rand(raster, i, j, n)
     if raster.suchen and math.isfinite(erg.F):
-        _weiter(erg, Bewertung(b, gamma_w, verfahren, f, raster.t_min, aussen))
+        _weiter(erg, Bewertung(rechner, verfahren, raster.t_min, aussen))
     return erg
 
 

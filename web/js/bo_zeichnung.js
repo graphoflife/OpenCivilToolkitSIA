@@ -32,6 +32,14 @@
  * ausschliesst, so wie der Kern ihn vorschlägt (`ausschluss`,
  * boeschungsdaten.py) -- gerechnet wird er nicht hier.
  *
+ * DIE LAST: eine Strecke von einem Ende zum anderen; sie liegt lotrecht auf
+ * dem Gelände zwischen deren x, mit q und ihrer Art -- ständig oder
+ * veränderlich. DIE WAND: eine Strecke, ihr oberes Ende ist ihr Kopf; ihr
+ * Widerstand gerechnet, aus M_Rd und V_Rd, oder von Hand. DER ANKER: eine
+ * Strecke vom Kopf bis zum Ende seines Verankerungskörpers, mit seinen
+ * Werten nach SIA 267. Gewählt sagt die Leiste bei Wand und Anker, welche
+ * Gleitkörper sie halten und mit wie viel -- so, wie der Kern es fand.
+ *
  * WAS DER KERN SAGT:
  * Anfrage `boeschung_zeichnung`: die Meldungen, je Schicht ihre Fläche --
  * wie weit sie hinunter reicht, weiss nur er --, je Gleitkreis und
@@ -68,20 +76,24 @@ const NAMEN = {
   grundwasser: ['Grundwasserspiegel', 'Grundwasserspiegel'],
   schichten: ['Schicht', 'Schichten'],
   raster: ['Suchraster', 'Suchraster'],
+  lasten: ['Last', 'Lasten'],
+  waende: ['Wand', 'Wände'],
+  anker: ['Anker', 'Anker'],
 };
 
 /**
  * Die Arten der Böschung, ihre Vorsilben vom Kern (`VORSILBEN` in
  * opencivil/projekt/boeschung.py). Der Gleitkreis zuerst: ein Klick auf
- * seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt. Das
- * Gleitpolygon und der Grundwasserspiegel vor den Schichten: liegen sie auf
- * einer ihrer Linien, trifft ein Klick sie. Das Suchraster zuletzt: eine
- * Fläche trifft ein Klick nur, wo kein Punkt und keine Linie liegt.
+ * seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt.
+ * Lasten, Wände, Anker, das Gleitpolygon und der Grundwasserspiegel vor
+ * den Schichten: liegen sie auf einer ihrer Linien, trifft ein Klick sie.
+ * Das Suchraster zuletzt: eine Fläche trifft ein Klick nur, wo kein Punkt
+ * und keine Linie liegt.
  */
 function arten() {
   const vorsilben = katalog('boeschung', 'vorsilben');
-  return [['gleitkreise', 'punkt'], ['polygone', 'zug'], ['grundwasser', 'zug'], ['schichten', 'zug'],
-    ['raster', 'flaeche']]
+  return [['gleitkreise', 'punkt'], ['lasten', 'linie'], ['waende', 'linie'], ['anker', 'linie'],
+    ['polygone', 'zug'], ['grundwasser', 'zug'], ['schichten', 'zug'], ['raster', 'flaeche']]
     .map(([liste, form], rang) => ({
       liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
     }));
@@ -104,6 +116,13 @@ const EINSTELLUNG = {
       befehl: rechteckBefehl('raster'),
       titel: 'Suchraster – ein Viereck aus zwei Ecken, darin die Mittelpunkte der Kreise; '
         + 'ihre Zahl und die Radien gibt die Leiste' },
+    { name: 'last', text: 'Last', zeichen: 'cad-gelaendelast', taste: 'l', form: 'linie',
+      titel: 'Last – von einem Ende zum anderen; sie liegt lotrecht auf dem Gelände zwischen ihnen, '
+        + 'q und ihre Art gibt die Leiste' },
+    { name: 'wand', text: 'Wand', zeichen: 'cad-baugrubenwand', taste: 'b', form: 'linie',
+      titel: 'Wand – etwa ein Baugrubenabschluss, vom Kopf zum Fuss; ihren Widerstand gibt die Leiste' },
+    { name: 'anker', text: 'Anker', zeichen: 'cad-anker', taste: 'a', form: 'linie',
+      titel: 'Anker – vom Kopf bis zum Ende seines Verankerungskörpers; seine Werte gibt die Leiste' },
     { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
   einheit: 'm',
@@ -116,7 +135,7 @@ const EINSTELLUNG = {
 /** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
 const LISTE_VON = {
   schicht: 'schichten', grundwasser: 'grundwasser', gleitkreis: 'gleitkreise', gleitpolygon: 'polygone',
-  raster: 'raster',
+  raster: 'raster', last: 'lasten', wand: 'waende', anker: 'anker',
 };
 
 /** Um wie viel die Pfeile eines Feldes des Bodens die Zahl ändern. */
@@ -148,6 +167,9 @@ function vorgabenNeu() {
     gleitkreise: vorlage('gleitkreis'),
     polygone: vorlage('gleitpolygon'),
     raster: vorlage('suchraster'),
+    lasten: vorlage('boeschungslast'),
+    waende: vorlage('boeschungswand'),
+    anker: vorlage('boeschungsanker'),
   };
 }
 
@@ -166,6 +188,7 @@ function adapter(kennung) {
     name: teilname,
     neuText: (a, werkzeug) => EINSTELLUNG.werkzeuge.find((w) => w.name === werkzeug)?.text || '',
     punktAnlegen,
+    linieAnlegen,
     zugAnlegen: listeAnlegen,
     flaecheAnlegen: listeAnlegen,
     zeichnen,
@@ -177,16 +200,21 @@ function adapter(kennung) {
   };
 }
 
-/** Ein neuer Eintrag der Liste nach der Vorlage seines Werkzeugs, an `knoten` -- seine Kennung. */
-function anlegen(a, z, liste, knoten) {
+/** Ein neuer Eintrag der Liste nach der Vorlage seines Werkzeugs, an den Knoten `orte` -- seine Kennung. */
+function anlegen(a, z, liste, orte) {
   const kennung = a.modell.naechsteKennung(z, a.bo.vorsilben[liste]);
-  z[liste].push({ ...structuredClone(a.bo.vorgaben[liste]), kennung, knoten });
+  z[liste].push({ ...structuredClone(a.bo.vorgaben[liste]), kennung, ...orte });
   return kennung;
 }
 
 /** Ein Gleitkreis um den Knoten, gewählt -- ein Klick mit dem Werkzeug «Knoten» legt nur ihn an. */
 function punktAnlegen(a, z, knoten, werkzeug) {
-  return werkzeug === 'gleitkreis' ? anlegen(a, z, 'gleitkreise', knoten) : null;
+  return werkzeug === 'gleitkreis' ? anlegen(a, z, 'gleitkreise', { knoten }) : null;
+}
+
+/** Eine Strecke wird eine Last, eine Wand oder ein Anker -- nach der Vorlage des Werkzeugs. */
+function linieAnlegen(a, z, von, bis, werkzeug) {
+  return anlegen(a, z, LISTE_VON[werkzeug], { von, bis });
 }
 
 /**
@@ -195,7 +223,7 @@ function punktAnlegen(a, z, knoten, werkzeug) {
  * Werkzeugs.
  */
 function listeAnlegen(a, z, knoten, werkzeug) {
-  return anlegen(a, z, LISTE_VON[werkzeug], knoten);
+  return anlegen(a, z, LISTE_VON[werkzeug], { knoten });
 }
 
 /**
@@ -209,8 +237,8 @@ function zeichnen(a, g) {
   const { antwort } = a.adapter.kern;
   g.append(boeschung(a.v, z, {
     ...meldungenJe(a), flaechen: antwort?.flaechen || [], koerper: antwort?.koerper || [],
-    raster: antwort?.raster || [], ausgeschlossen: antwort?.ausgeschlossen || [],
-    alt: antwort?.fassung !== zustand.fassung, boden: bodenText, gewaehlt: (k) => a.auswahl.has(k),
+    raster: antwort?.raster || [], ausgeschlossen: antwort?.ausgeschlossen || [], lasten: antwort?.lasten || [],
+    alt: antwort?.fassung !== zustand.fassung, worte: WORTE, gewaehlt: (k) => a.auswahl.has(k),
   }));
 }
 
@@ -223,6 +251,27 @@ export function koerperVomKern(a, kennung) {
 export function rasterVomKern(a, kennung) {
   return a.adapter.kern.antwort?.raster?.find((r) => r.name === kennung) || null;
 }
+
+/**
+ * Die Gleitkörper der letzten Antwort, die nachgewiesen werden: die der
+ * Kreise und Polygone von Hand und die der Suchraster mit ihrer
+ * Polygonsuche.
+ */
+function koerperDesKerns(a) {
+  const antwort = a.adapter.kern.antwort;
+  return [...(antwort?.koerper || []),
+    ...(antwort?.raster || []).flatMap((r) => [r.kreis, r.polygon]).filter(Boolean)];
+}
+
+/** Wie eine Stellung eines Schalters der Böschung heisst, in den Worten des Kerns. */
+const stellungWort = (liste, wert) => katalog('boeschung', liste).find((x) => x.wert === wert)?.beschriftung ?? wert;
+
+/** Wie das Bild einen Boden, eine Last und eine Wand beschreibt (bo_bild.js). */
+export const WORTE = {
+  boden: (s) => bodenText(s),
+  lastart: (w) => stellungWort('lastarten', w),
+  widerstand: (w) => stellungWort('wandwiderstaende', w),
+};
 
 // ===========================================================================
 // Der Boden einer Schicht
@@ -317,8 +366,62 @@ function rasterFelder(gewaehlt, wert, setzen) {
   ];
 }
 
+/** Ein Zahlenfeld des Eintrags der Klasse `klasse`, mit Zeichen, Einheit und Grenzen des Kerns. */
+function zahlzeile(klasse, feld, schritt, wert, setzen, titel = '') {
+  const angabe = feldangabe(klasse, feld);
+  return cadZeile(angabe.zeichen, zahlfeldMitVar({
+    wert: wert(feld), schritt, angabe, titel: titel || angabe.heisst, beiAenderung: setzen(feld),
+  }), angabe.einheit || '');
+}
+
+/** Die Felder der Lasten: q und ihre Art. */
+function lastFelder(_, wert, setzen) {
+  const art = wert('art');
+  return [
+    zahlzeile('boeschungslast', 'q', 5, wert, setzen, 'Lotrecht, gleichmässig verteilt, je m² Grundriss'),
+    wahlBlock('Art', wahlSchalter({
+      werte: mitVar(katalog('boeschung', 'lastarten'), art), gewaehlt: art, setzen: setzen('art'),
+      titel: 'Wie lange die Last liegt – und so, wie sie zählt',
+    })),
+  ];
+}
+
+/**
+ * Die Felder der Wände: ihr Widerstand, darunter die Werte, die er liest
+ * (`katalog.boeschung.wand`) -- bei verschiedenem keine.
+ */
+function wandFelder(_, wert, setzen) {
+  const widerstand = wert('widerstand');
+  return [
+    wahlBlock('Widerstand', wahlSchalter({
+      werte: mitVar(katalog('boeschung', 'wandwiderstaende'), widerstand), gewaehlt: widerstand,
+      setzen: setzen('widerstand'), titel: 'Woher der Widerstand der Wand gegen einen Gleitkörper kommt',
+    })),
+    ...(katalog('boeschung', 'wand')[widerstand] || []).map((feld) => zahlzeile('boeschungswand', feld, 10, wert,
+      setzen)),
+  ];
+}
+
+/** Die Felder der Anker, je mit dem Schritt seiner Pfeile und, wo es hilft, einem eigenen Titel. */
+const ANKERFELDER = [
+  ['P_0', 10, 'Die Festsetzkraft, mit der der Anker vorgespannt wird'],
+  ['gamma_A', 0.05, 'In der Regel 0.8 bis 1.1 (SIA 267, Gl. (59)): wie viel von P_0 im Grenzzustand im Anker steckt'],
+  ['R_k', 10, 'Der Tragwiderstand, charakteristisch – der kleinere von innerem und äusserem'],
+  ['gamma_M', 0.05, 'Nie unter 1.35 (SIA 267, Gl. (57))'],
+  ['abstand', 0.25, 'Wie weit die Anker einer Reihe auseinander liegen, quer zum Schnitt'],
+  ['l_v', 0.5, 'Wie lang sein Verankerungskörper ist: das letzte Stück des Ankers'],
+];
+
+/** Die Felder der Anker -- siehe `ANKERFELDER`. */
+function ankerFelder(_, wert, setzen) {
+  return ANKERFELDER.map(([feld, schritt, titel]) => zahlzeile('boeschungsanker', feld, schritt, wert, setzen, titel));
+}
+
 /** Die Felder je Werkzeug für das, was es als Nächstes anlegt -- der Grundwasserspiegel hat keine. */
-const NEU = { schicht: bodenFelder, gleitkreis: radiusFelder, raster: rasterFelder };
+const NEU = {
+  schicht: bodenFelder, gleitkreis: radiusFelder, raster: rasterFelder, last: lastFelder, wand: wandFelder,
+  anker: ankerFelder,
+};
 
 /**
  * Die Felder für das, was ein Werkzeug als Nächstes anlegt: den Boden der
@@ -334,13 +437,64 @@ function neuEigenschaften(a, werkzeug) {
 /**
  * Was gewählt ist (cad_app.js): Knoten mit ihrer Lage, Schichten mit ihrem
  * Boden, der Grundwasserspiegel, Gleitkreise mit ihrem Radius,
- * Gleitpolygone, Suchraster mit ihren Mittelpunkten und Radien.
+ * Gleitpolygone, Suchraster mit ihren Mittelpunkten und Radien, Lasten,
+ * Wände und Anker mit ihren Werten.
  */
 function eigenschaften(a) {
   return auswahlEigenschaften(a, {
     schichten: schichtEigenschaften, grundwasser: wasserEigenschaften, gleitkreise: kreisEigenschaften,
-    polygone: polygonEigenschaften, raster: rasterEigenschaften,
+    polygone: polygonEigenschaften, raster: rasterEigenschaften, lasten: lastEigenschaften,
+    waende: wandEigenschaften, anker: ankerEigenschaften,
   });
+}
+
+/**
+ * Gewählte Lasten, Wände oder Anker der Liste `liste`: ihre Felder, bei
+ * Wand und Anker dazu, welche Gleitkörper sie halten (`haltText`), darunter
+ * ihre Meldungen und `hinweis`.
+ */
+function teilEigenschaften(a, z, kennungen, liste, felder, hinweis) {
+  const { gewaehlt, wert, setzen } = zugleich(a, z, liste, kennungen);
+  const halt = liste === 'lasten' ? null : haltText(a, kennungen, liste);
+  return {
+    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} ${NAMEN[liste][1]}`,
+    inhalt: [
+      ...felder(gewaehlt, wert, setzen),
+      halt ? el('p.cad-hinweis-klein', { text: halt }) : null,
+      ...meldungszeilen(a, kennungen),
+      el('p.cad-hinweis-klein', { text: hinweis }),
+    ].filter(Boolean),
+  };
+}
+
+const lastEigenschaften = (a, z, kennungen) => teilEigenschaften(a, z, kennungen, 'lasten', lastFelder,
+  'Sie liegt auf dem Gelände zwischen den x ihrer Enden, wo immer diese stehen. Die Enden verschiebt man mit V.');
+const wandEigenschaften = (a, z, kennungen) => teilEigenschaften(a, z, kennungen, 'waende', wandFelder,
+  'Ihr oberes Ende ist ihr Kopf. Kreuzt eine Gleitfläche sie, hält ihr Teil darunter. '
+    + 'Die Enden verschiebt man mit V.');
+const ankerEigenschaften = (a, z, kennungen) => teilEigenschaften(a, z, kennungen, 'anker', ankerFelder,
+  'Er hält einen Gleitkörper, an dem sein Kopf liegt und dessen Gleitfläche ihn kreuzt: ganz vor dem '
+    + 'Verankerungskörper, in ihm linear weniger. Die Enden verschiebt man mit V.');
+
+/** Warum eine Wand oder ein Anker keinen Gleitkörper hält, je Liste. */
+const OHNE_HALT = {
+  waende: 'Hält keinen der gerechneten Gleitkörper – dazu muss eine Gleitfläche sie kreuzen.',
+  anker: 'Hält keinen der gerechneten Gleitkörper – dazu muss sein Kopf an einem liegen und dessen '
+    + 'Gleitfläche ihn kreuzen.',
+};
+
+/**
+ * Welche Gleitkörper der letzten Antwort die gewählten Wände oder Anker der
+ * Liste `liste` halten und mit wie viel, als Satz -- null, solange keiner
+ * gerechnet ist.
+ */
+function haltText(a, kennungen, liste) {
+  const koerper = koerperDesKerns(a);
+  if (!koerper.length) return null;
+  const zeilen = koerper.flatMap((k) => (k.halt || []).filter((h) => kennungen.includes(h.name))
+    .map((h) => `${kennungen.length > 1 ? `${h.name} ` : ''}${k.name} mit ΔR_d = `
+      + `${zahlText(h.delta_R, 1).replace('-', '−')} kN/m`));
+  return zeilen.length ? `Hält ${zeilen.join(', ')}.` : OHNE_HALT[liste];
 }
 
 /** Was ein Gleitkreis soll: nachgewiesen werden oder die Suche begrenzen. */
@@ -432,7 +586,7 @@ function rasterEigenschaften(a, z, kennungen) {
 /** Ein Gleitkreis, der ausschliesst, wie der Kern ihn vorschlägt (`ausschluss`, boeschungsdaten.py). */
 function kreisAusschliessen(a, { mitte, r }) {
   a.aendern((z) => {
-    const kennung = anlegen(a, z, 'gleitkreise', a.modell.knotenAn(z, mitte));
+    const kennung = anlegen(a, z, 'gleitkreise', { knoten: a.modell.knotenAn(z, mitte) });
     Object.assign(z.gleitkreise.find((k) => k.kennung === kennung), { r, ausschliessen: true });
   });
 }

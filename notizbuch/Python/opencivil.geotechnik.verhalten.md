@@ -1,5 +1,5 @@
 ---
-erzeugt: 92d3b4aaa0f9
+erzeugt: 3ea945691174
 art: modul
 tags: [modul]
 ---
@@ -49,6 +49,7 @@ def erklaerung(self) -> str
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.pruefen]]
 - [[opencivil.boeschung.verfahren]]

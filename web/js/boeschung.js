@@ -3,14 +3,15 @@
  *
  * Oben der Schnitt: Bezeichnung, Zeichnung samt Liste, Beschreibung. Die
  * Werte des Bodens stehen an seiner Schicht, der Radius am Gleitkreis, die
- * Mittelpunkte und Radien am Suchraster, in der Leiste neben der Zeichnung
- * (bo_zeichnung.js); ein Gleitpolygon hat keine. Darunter die Kachel
+ * Mittelpunkte und Radien am Suchraster, q an der Last, die Widerstände an
+ * Wand und Anker, in der Leiste neben der Zeichnung (bo_zeichnung.js); ein
+ * Gleitpolygon hat keine. Darunter die Kachel
  * «Nachweis»: das Verfahren der Kreise, die Partialfaktoren und γ_R aus
  * den Vorgaben des Kerns, mit Grundwasserspiegel das Wasser.
  *
  * Rechts im Reiter «Diagramme» der Schnitt mit seinen Schichten, je in ihrer
- * Farbe, dem Grundwasserspiegel, den Gleitflächen und den Farbfeldern der
- * Suchraster; die Zusammenfassung
+ * Farbe, dem Grundwasserspiegel, Lasten, Wänden, Ankern, den Gleitflächen
+ * und den Farbfeldern der Suchraster; die Zusammenfassung
  * ist die jedes Bauteils mit Nachweisen -- solange weder Gleitfläche noch
  * Suchraster gezeichnet ist, sagt sie, dass es noch keine gibt. Gerechnet wird im
  * Kern (opencivil/boeschung); hier stehen nur seine Zahlen.
@@ -22,7 +23,7 @@ import {
 } from './bausteine.js';
 import { boeschungBild, boeschungLegende } from './bo_bild.js';
 import {
-  bodenText, koerperVomKern, rasterVomKern, zeichenbereich,
+  WORTE, bodenText, koerperVomKern, rasterVomKern, zeichenbereich,
 } from './bo_zeichnung.js';
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
@@ -47,6 +48,9 @@ const HILFE = {
     ['Farbfeld', 'je Mittelpunkt das kleinste F seiner Radien, kräftig, wo es am kleinsten ist, dazu die Linien gleichen F'],
     ['Suche', 'vom ungünstigsten Kreis des Rasters aus verschiebt das Werkzeug Mittelpunkt und Radius gemeinsam, bis kein Kreis daneben ungünstiger ist; liegt jener am Rand des Rasters oder reicht der gefundene Gleitkörper bis an ein Ende der Schichten, sagt es das'],
     ['Polygon', 'vom Kreis, den die Suche fand, geht das Werkzeug zu einem Polygonzug durch dieselben Enden und 6 Punkte auf seinem Bogen und verschiebt diese, solange der Zug nach unten gewölbt bleibt und F nach Janbu kleiner wird – in geschichtetem Boden lässt SIA 267, 14.4.3.4 Kreise allein nicht gelten; der Polygonzug steht als eigener Nachweis da'],
+    ['Last', 'eine Strecke von einem Ende zum anderen: sie liegt lotrecht auf dem Gelände zwischen den x ihrer Enden, gleichmässig je m² Grundriss – ständig zählt sie 1.0-fach wie das Gewicht des Bodens, veränderlich γ_Q-fach'],
+    ['Wand', 'etwa ein Baugrubenabschluss, als Strecke von Knoten zu Knoten, ihr oberes Ende ist ihr Kopf; kreuzt eine Gleitfläche sie, hält ihr Teil darunter als Dübel – gerechnet aus dem Erdwiderstand vor ihr und M_Rd, höchstens V_Rd, oder von Hand mit R_d'],
+    ['Anker', 'vorgespannt, als Strecke vom Kopf bis zum Ende seines Verankerungskörpers, dieser die letzten l_v; er hält mit R_d = γ_A · P_0, höchstens R_k / γ_M, je Meter durch den Abstand s – einen Gleitkörper, an dem sein Kopf liegt und dessen Gleitfläche ihn kreuzt: ganz vor dem Verankerungskörper, in ihm linear weniger'],
     ['Ausschliessen', 'ein Kreis, der ausschliesst, wird nicht nachgewiesen: jeder Gleitkörper, der zur Hälfte oder mehr in seinem liegt, fällt aus der Suche – so steht der nächste ungünstigste da; den gefundenen schliesst ein Knopf in der Leiste des Rasters aus'],
     ['Knoten', 'gehen zwei Linien durch denselben Punkt, teilen sie ihn: wer ihn verschiebt, verschiebt beide'],
   ],
@@ -61,6 +65,8 @@ const HILFE_NACHWEIS = {
     ['Fellenius', 'jede Lamelle für sich, ohne Kräfte zwischen ihnen – F ohne Schritte, meist etwas kleiner; das Ergebnis des anderen Verfahrens steht zum Vergleich in der Herleitung'],
     ['Janbu', 'für jedes Gleitpolygon: das Gleichgewicht der Kräfte waagrecht, die Lamellen stützen einander waagrecht wie bei Bishop; F folgt in Schritten aus sich selbst – ohne den Korrekturfaktor f_0, auf der sicheren Seite'],
     ['Partialfaktoren', 'SIA 267, Tabelle 1: tan φ\' durch γ_φ, c\' durch γ_c, s_u durch γ_cu'],
+    ['Lasten', 'ständige 1.0-fach, veränderliche γ_Q-fach (SIA 260, Tabelle 1); ist ein Gleitkörper ohne die veränderlichen ungünstiger, etwa wo sie auf seinem Fuss liegen, gilt das – ein zweiter Lastfall ohne sie'],
+    ['Wände und Anker', 'was sie halten, ΔR_d, zieht sich vom Treiben ab: F = Σ R_i / (E − ΔR_d), nachgewiesen ist E_d − ΔR_d ≤ R_d'],
     ['Wasser', 'nur mit Grundwasserspiegel: eine Flüssigkeit aus den Materialien, ihre Raumlast γ_w gibt den Porenwasserdruck'],
   ],
 };
@@ -75,8 +81,12 @@ const zeichendaten = (kennung) => zustand.loesung?.zeichendaten?.[kennung] || nu
 /** F, wie der Kern es fand -- leer ohne Gleitkörper. */
 const fWert = (k) => {
   if (!k) return '';
-  return k.F === null ? 'keine Einwirkung' : `F = ${zahlText(k.F, 2)}`;
+  if (k.F !== null) return `F = ${zahlText(k.F, 2)}`;
+  return k.gehalten ? 'gehalten' : 'keine Einwirkung';
 };
+
+/** Eine Strecke von Knoten zu Knoten in der Liste: «von K1 bis K2». */
+const strecke = (e) => `von ${e.von} bis ${e.bis}`;
 
 /** Rechts in der Zeile eines Gleitkreises: F -- oder dass er ausschliesst. */
 const kreisWert = (a, k) => (k.ausschliessen ? 'ausgeschlossen' : fWert(koerperVomKern(a, k.kennung)));
@@ -108,6 +118,15 @@ function liste(a) {
       ['Suchraster', b.raster.map((r) => zeile({
         kennung: r.kennung, was: `${r.n_x} × ${r.n_y} Mittelpunkte, ${r.n_r} ${r.n_r === 1 ? 'Radius' : 'Radien'}`,
         wert: rasterWert(rasterVomKern(a, r.kennung)),
+      }))],
+      ['Lasten', b.lasten.map((l) => zeile({
+        kennung: l.kennung, was: strecke(l), wert: `q = ${zahlText(l.q, 1)} kPa, ${WORTE.lastart(l.art)}`,
+      }))],
+      ['Wände', b.waende.map((w) => zeile({
+        kennung: w.kennung, was: strecke(w), wert: WORTE.widerstand(w.widerstand),
+      }))],
+      ['Anker', b.anker.map((z) => zeile({
+        kennung: z.kennung, was: strecke(z), wert: `P_0 = ${zahlText(z.P_0, 1)} kN, s = ${zahlText(z.abstand, 2)} m`,
       }))],
     ]),
   ];
@@ -191,9 +210,9 @@ export function boeschungKarten(kennung) {
   const b = eintragVon(kennung);
   if (!b?.schichten.length) return [ohneSchicht()];
   const daten = zeichendaten(kennung);
-  const bild = boeschungBild(b, daten, bodenText);
+  const bild = boeschungBild(b, daten, WORTE);
   return [karte('Schnitt', [
     ...meldungshinweise(daten?.meldungen), el('div.gb-bildhuelle', {}, [bild]),
-    boeschungLegende(b, bodenText, daten),
+    boeschungLegende(b, WORTE, daten),
   ], { bild, klasse: 'ist-breit' })];
 }

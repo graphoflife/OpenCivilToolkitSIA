@@ -7,8 +7,17 @@ bis der Gleitkörper rutscht (:func:`sicherheit`) -- für einen Gleitkreis
 nach der schwedischen Methode von Fellenius (Kap. 9.1.3 des Buches) oder
 nach dem vereinfachten Verfahren von Bishop (Kap. 9.1.5), für ein
 Gleitpolygon nach dem vereinfachten Verfahren von Janbu (Kap. 9.1.6); dazu
-die Festigkeit, mit der sie rechnen (:func:`festigkeit`), und die Zahlen
-des Nachweises (:data:`VORGABEN`), in der Maske die Kachel «Nachweis».
+die Festigkeit, mit der sie rechnen (:func:`festigkeit`), die Lasten auf
+den Lamellen im Lastfall (:func:`lasten`) und die Zahlen des Nachweises
+(:data:`VORGABEN`), in der Maske die Kachel «Nachweis».
+
+DIE LASTEN UND WAS WÄNDE UND ANKER HALTEN:
+V steht in allen Formeln für alles, was auf einer Lamelle lastet: das
+Wasser über dem Gelände, die ständigen Lasten und die veränderlichen
+γ_Q-fach -- γ_Q = 0 im Lastfall ohne sie (:class:`Teilfaktoren`). Was
+Wände und Anker halten, ΔR_d (:mod:`~opencivil.boeschung.halt`), zieht sich
+von E ab: F = Σ R_i / (E − ΔR_d). Halten sie allein, was den Körper
+treibt, ist F unbeschränkt.
 
 FELLENIUS:
 F = Σ [c · Δl + ((G + V) · cos α − u · Δl) · tan φ] / E mit Δl = Δx / cos α:
@@ -23,8 +32,8 @@ mit dem F nach Fellenius und setzt das neue ein, bis es sich um weniger als
 
 In beiden ist E = Σ (G + V) · sin α + Σ H · a / R die Summe der Kräfte, die
 den Körper längs der Gleitfläche treiben, mit dem Wasser, das an seinen
-Enden drückt (:class:`~opencivil.boeschung.lamellen.Wasserdruck`): das
-Gleichgewicht der Momente um den Mittelpunkt.
+Enden drückt (:class:`~opencivil.boeschung.lamellen.Wasserdruck`), a sein
+Hebelarm um den Mittelpunkt: das Gleichgewicht der Momente um ihn.
 
 JANBU:
 F = Σ Z / n_α / E mit n_α = cos² α · (1 + tan φ · tan α / F) = cos α · m_α
@@ -88,6 +97,9 @@ REFERENZ_GL_19 = "SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19)"
 #: Der Widerstandsbeiwert des Geländebruchs, und wie man ihn wählt.
 REFERENZ_GAMMA_R = "SIA 267:2013, 5.4.4.2, Gl. (20); 5.3.5.4"
 
+#: Der Lastbeiwert der veränderlichen Lasten im Grenzzustand Typ 3.
+REFERENZ_GAMMA_Q = "SIA 260:2013, 4.4.3.4, Tabelle 1"
+
 #: Wo der Teiler darunter fiele, stösst die Formel an ihre Grenze: m_α nach Bishop, n_α nach Janbu -- siehe Dateikopf.
 TEILER_MIN = 0.2
 
@@ -145,6 +157,10 @@ VORGABEN = (Gruppe("Nachweis", lambda: (
     Feld("gamma_cu", r"\gamma_{cu}", EINHEITSLOS, "Partialfaktor der undrainierten Scherfestigkeit",
          2, TABELLE_1, beschriftung="Partialfaktor s_u", schritt=0.05,
          hinweis="teilt s_u,k der undrainierten Schichten"),
+    Feld("gamma_Q", r"\gamma_Q", EINHEITSLOS, "Lastbeiwert der veränderlichen Lasten", 2,
+         REFERENZ_GAMMA_Q, beschriftung="Lastbeiwert veränderlich", schritt=0.05,
+         hinweis="vervielfacht die veränderlichen Lasten; jeder Gleitkörper rechnet auch ohne "
+                 "sie, und das kleinere F zählt"),
     Feld("gamma_R", r"\gamma_R", EINHEITSLOS, "Widerstandsbeiwert des Geländebruchs", 2,
          REFERENZ_GAMMA_R, beschriftung="Widerstandsbeiwert", schritt=0.05,
          hinweis="in der Regel 1.0 bis 1.2 – gegen 1.2, wo das Modell den Bruch nur grob "
@@ -154,14 +170,19 @@ VORGABEN = (Gruppe("Nachweis", lambda: (
 
 @dataclass(frozen=True)
 class Teilfaktoren:
-    """Womit die Festigkeit des Bodens geteilt wird -- 1.0: charakteristisch."""
+    """
+    Womit die Festigkeit des Bodens geteilt und die veränderlichen Lasten
+    vervielfacht werden -- 1.0: charakteristisch; γ_Q = 0: ohne die
+    veränderlichen.
+    """
 
     gamma_phi: float = 1.0
     gamma_c: float = 1.0
     gamma_cu: float = 1.0
+    gamma_Q: float = 1.0
 
 
-#: Die charakteristische Festigkeit: ungeteilt.
+#: Die charakteristische Festigkeit, mit den veränderlichen Lasten 1.0-fach.
 CHARAKTERISTISCH = Teilfaktoren()
 
 
@@ -205,10 +226,16 @@ class Sicherheit:
     """Durch wie viel sich die Festigkeit noch teilen liesse -- ∞, wo nichts treibt."""
 
     E: float
-    """Was den Körper treibt, in kN/m: Σ (G + V) · sin α + Σ H · a / R, nach Janbu Σ (G + V) · tan α + Σ H."""
+    """
+    Was den Körper treibt, in kN/m: Σ (G + V) · sin α + Σ H · a / R, nach
+    Janbu Σ (G + V) · tan α + Σ H -- ohne was Wände und Anker halten.
+    """
 
     R: float
-    """Was ihn hält, Σ der Widerstände der Lamellen, in kN/m -- bei Bishop und Janbu mit dem gefundenen F."""
+    """
+    Was ihn hält, Σ der Widerstände der Lamellen, in kN/m -- bei Bishop und
+    Janbu mit dem gefundenen F: F · (E − ΔR_d).
+    """
 
     anteile: Tuple[Anteil, ...]
     schritte: Tuple[float, ...] = ()
@@ -220,69 +247,99 @@ class Sicherheit:
     gefunden: bool = True
     """Ob Bishop oder Janbu sein F gefunden hat, ehe :data:`HOECHSTENS` erreicht war."""
 
+    faktoren: Teilfaktoren = CHARAKTERISTISCH
+    """Womit gerechnet ist: die Festigkeit und der Lastfall -- γ_Q = 0 ohne die veränderlichen Lasten."""
+
+    halt: float = 0.0
+    """Was Wände und Anker halten, ΔR_d, in kN/m."""
+
     @property
     def treibt(self) -> bool:
         return self.E > NULL
 
+    @property
+    def gehalten(self) -> bool:
+        """Ob Wände und Anker allein halten, was ihn treibt -- F ist dann unbeschränkt."""
+        return self.treibt and self.E - self.halt <= NULL
 
-def treibend(k: Gleitkoerper, verfahren: Lamellenverfahren) -> float:
+
+def lasten(k: Gleitkoerper, f: Teilfaktoren) -> List[float]:
+    """Was auf jeder Lamelle lotrecht lastet, in kN/m: G + V + γ_Q · Q."""
+    return [l.G + l.V + f.gamma_Q * l.Q for l in k.lamellen]
+
+
+def treibend(k: Gleitkoerper, verfahren: Lamellenverfahren,
+             f: Teilfaktoren = CHARAKTERISTISCH) -> float:
     """
-    Was den Körper treibt, in kN/m -- siehe Dateikopf: nach Janbu waagrecht,
-    sonst um den Mittelpunkt seines Kreises.
+    Was den Körper treibt, in kN/m, mit den Lasten nach ``f`` -- siehe
+    Dateikopf: nach Janbu waagrecht, sonst um den Mittelpunkt seines Kreises.
     """
-    if verfahren is Lamellenverfahren.JANBU:
-        return (sum((l.G + l.V) * math.tan(l.alpha) for l in k.lamellen)
-                + sum(w.H * w.nach * k.richtung for w in k.wasserdruecke))
-    return (sum((l.G + l.V) * math.sin(l.alpha) for l in k.lamellen)
-            + sum(w.H * w.a for w in k.wasserdruecke) / k.flaeche.r)
+    return _treibend(k, lasten(k, f), verfahren)
 
 
-def sicherheit(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren) -> Sicherheit:
-    """Wie sicher der Gleitkörper ``k`` ist, nach ``verfahren`` mit der Festigkeit nach ``f``."""
-    E = treibend(k, verfahren)
+def _treibend(k: Gleitkoerper, W: List[float], verfahren: Lamellenverfahren) -> float:
+    """Wie :func:`treibend`, mit den Lasten ``W`` je Lamelle; das Wasser an den Enden, wie der Körper es sieht."""
+    winkel = math.tan if verfahren is Lamellenverfahren.JANBU else math.sin
+    return (sum(w * winkel(l.alpha) for w, l in zip(W, k.lamellen))
+            + sum(k.treibt(d.ort, d.kraft) for d in k.wasserdruecke))
+
+
+def sicherheit(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren,
+               halt: float = 0.0) -> Sicherheit:
+    """
+    Wie sicher der Gleitkörper ``k`` ist, nach ``verfahren`` mit der
+    Festigkeit und den Lasten nach ``f`` -- mit ``halt``, was Wände und
+    Anker halten, ΔR_d in kN/m.
+    """
+    W = lasten(k, f)
+    E = _treibend(k, W, verfahren)
     werte = [festigkeit(l.schicht.boden, f) for l in k.lamellen]
-    if E <= NULL:
-        # Nichts treibt, F ist unbeschränkt: bei Bishop gilt sein Grenzwert m_α = cos α,
-        # bei Janbu n_α = cos² α.
-        anteile = _anteile(k, werte, verfahren, math.inf)
-        return Sicherheit(verfahren, math.inf, E, sum(a.R for a in anteile), anteile)
-    F, benutzt, schritte, gefunden = _gesucht(k, werte, verfahren, E)
-    # Die Anteile mit dem F, aus dem zuletzt eingesetzt wurde: ihre Summe ist F · E.
-    anteile = _anteile(k, werte, verfahren, benutzt)
-    return Sicherheit(verfahren, F, E, sum(a.R for a in anteile), anteile, schritte, gefunden)
+    if E - halt <= NULL:
+        # Nichts treibt, oder Wände und Anker halten allein: F ist unbeschränkt -- bei
+        # Bishop gilt sein Grenzwert m_α = cos α, bei Janbu n_α = cos² α.
+        anteile = _anteile(k, werte, W, verfahren, math.inf)
+        return Sicherheit(verfahren, math.inf, E, sum(a.R for a in anteile), anteile,
+                          faktoren=f, halt=halt)
+    F, benutzt, schritte, gefunden = _gesucht(k, werte, W, verfahren, E - halt)
+    # Die Anteile mit dem F, aus dem zuletzt eingesetzt wurde: ihre Summe ist F · (E − ΔR_d).
+    anteile = _anteile(k, werte, W, verfahren, benutzt)
+    return Sicherheit(verfahren, F, E, sum(a.R for a in anteile), anteile, schritte, gefunden,
+                      faktoren=f, halt=halt)
 
 
-def zahl(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren) -> float:
+def zahl(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren, halt: float = 0.0) -> float:
     """
     Nur F des Gleitkörpers ``k``, wie :func:`sicherheit` es findet -- ohne
     die Anteile der Lamellen: so rechnet die Suche Tausende von Kreisen.
     """
-    E = treibend(k, verfahren)
-    if E <= NULL:
+    W = lasten(k, f)
+    netto = _treibend(k, W, verfahren) - halt
+    if netto <= NULL:
         return math.inf
-    return _gesucht(k, [festigkeit(l.schicht.boden, f) for l in k.lamellen], verfahren, E)[0]
+    return _gesucht(k, [festigkeit(l.schicht.boden, f) for l in k.lamellen], W, verfahren, netto)[0]
 
 
-def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], verfahren: Lamellenverfahren,
-             E: float) -> Tuple[float, float, Tuple[float, ...], bool]:
+def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float],
+             verfahren: Lamellenverfahren, E: float) -> Tuple[float, float, Tuple[float, ...], bool]:
     """
     F, wie das Verfahren es findet: nach Fellenius auf einmal, nach Bishop
     ab dem F nach Fellenius Schritt um Schritt, nach Janbu ab n_α = 1 --
     dazu das F, mit dem zuletzt eingesetzt wurde, die Folge der Schritte und
-    ob das Verfahren fertig wurde.
+    ob das Verfahren fertig wurde. ``E`` ist, was treibt, ohne was Wände und
+    Anker halten: E − ΔR_d.
     """
-    paare = list(zip(k.lamellen, werte))
+    paare = list(zip(k.lamellen, W, werte))
     if verfahren is Lamellenverfahren.JANBU:
-        F = sum(_zaehler(l, c, tan_phi)[0] for l, (c, tan_phi) in paare) / E
+        F = sum(_zaehler(l, w, c, tan_phi)[0] for l, w, (c, tan_phi) in paare) / E
     else:
-        F = sum(_fellenius(l, c, tan_phi)[0] for l, (c, tan_phi) in paare) / E
+        F = sum(_fellenius(l, w, c, tan_phi)[0] for l, w, (c, tan_phi) in paare) / E
         if verfahren is Lamellenverfahren.FELLENIUS:
             return F, F, (), True
     lamelle = _janbu if verfahren is Lamellenverfahren.JANBU else _bishop
     schritte, gefunden, benutzt = [F], False, F
     for _ in range(HOECHSTENS):
         benutzt = max(F, 1e-3)
-        neu = sum(lamelle(l, c, tan_phi, benutzt)[0] for l, (c, tan_phi) in paare) / E
+        neu = sum(lamelle(l, w, c, tan_phi, benutzt)[0] for l, w, (c, tan_phi) in paare) / E
         schritte.append(neu)
         gefunden = abs(neu - F) < GENAUIGKEIT
         F = neu
@@ -291,32 +348,35 @@ def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], verfahren: Lamel
     return F, benutzt, tuple(schritte), gefunden
 
 
-def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], verfahren: Lamellenverfahren,
-             F: float) -> Tuple[Anteil, ...]:
-    """Was jede Lamelle beiträgt, nach Bishop und Janbu mit ``F`` in m_α und n_α."""
+def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float],
+             verfahren: Lamellenverfahren, F: float) -> Tuple[Anteil, ...]:
+    """Was jede Lamelle beiträgt, mit den Lasten ``W`` -- nach Bishop und Janbu mit ``F`` in m_α und n_α."""
     if verfahren is Lamellenverfahren.FELLENIUS:
         return tuple(Anteil(c, tan_phi, None, R, ohne_reibung=ohne)
-                     for l, (c, tan_phi) in zip(k.lamellen, werte)
-                     for R, ohne in (_fellenius(l, c, tan_phi),))
+                     for l, w, (c, tan_phi) in zip(k.lamellen, W, werte)
+                     for R, ohne in (_fellenius(l, w, c, tan_phi),))
     lamelle = _janbu if verfahren is Lamellenverfahren.JANBU else _bishop
     return tuple(Anteil(c, tan_phi, teiler, R, begrenzt, ohne, zieht)
-                 for l, (c, tan_phi) in zip(k.lamellen, werte)
-                 for R, teiler, begrenzt, ohne, zieht in (lamelle(l, c, tan_phi, F),))
+                 for l, w, (c, tan_phi) in zip(k.lamellen, W, werte)
+                 for R, teiler, begrenzt, ohne, zieht in (lamelle(l, w, c, tan_phi, F),))
 
 
-def _fellenius(l: Lamelle, c: float, tan_phi: float) -> Tuple[float, bool]:
-    """Der Widerstand einer Lamelle nach Fellenius und ob das Porenwasser die Reibung aufhebt."""
+def _fellenius(l: Lamelle, W: float, c: float, tan_phi: float) -> Tuple[float, bool]:
+    """
+    Der Widerstand einer Lamelle nach Fellenius, mit ``W`` = G + V auf ihr,
+    und ob das Porenwasser die Reibung aufhebt.
+    """
     dl = l.b / math.cos(l.alpha)
-    normal = (l.G + l.V) * math.cos(l.alpha) - l.u * dl
+    normal = W * math.cos(l.alpha) - l.u * dl
     return c * dl + max(0.0, normal) * tan_phi, tan_phi > 0.0 and normal < 0.0
 
 
-def _zaehler(l: Lamelle, c: float, tan_phi: float) -> Tuple[float, bool]:
+def _zaehler(l: Lamelle, W: float, c: float, tan_phi: float) -> Tuple[float, bool]:
     """
-    Z = c · Δx + (G + V − u · Δx) · tan φ einer Lamelle, wie Bishop und Janbu
-    es teilen, und ob das Porenwasser die Reibung aufhebt.
+    Z = c · Δx + (G + V − u · Δx) · tan φ einer Lamelle, mit ``W`` = G + V,
+    wie Bishop und Janbu es teilen, und ob das Porenwasser die Reibung aufhebt.
     """
-    normal = l.G + l.V - l.u * l.b
+    normal = W - l.u * l.b
     return c * l.b + max(0.0, normal) * tan_phi, tan_phi > 0.0 and normal < 0.0
 
 
@@ -324,22 +384,25 @@ def _zaehler(l: Lamelle, c: float, tan_phi: float) -> Tuple[float, bool]:
 Beitrag = Tuple[float, float, bool, bool, bool]
 
 
-def _bishop(l: Lamelle, c: float, tan_phi: float, F: float) -> Beitrag:
-    """Was eine Lamelle nach Bishop beiträgt, mit m_α als Teiler -- siehe Dateikopf."""
-    Z, ohne = _zaehler(l, c, tan_phi)
+def _bishop(l: Lamelle, W: float, c: float, tan_phi: float, F: float) -> Beitrag:
+    """Was eine Lamelle nach Bishop beiträgt, mit ``W`` = G + V auf ihr und m_α als Teiler -- siehe Dateikopf."""
+    Z, ohne = _zaehler(l, W, c, tan_phi)
     m, begrenzt = _gehoben(l, math.cos(l.alpha) + math.sin(l.alpha) * tan_phi / F)
     return Z / m, m, begrenzt, ohne, False
 
 
-def _janbu(l: Lamelle, c: float, tan_phi: float, F: float) -> Beitrag:
-    """Was eine Lamelle nach Janbu beiträgt, mit n_α = cos α · m_α als Teiler -- ohne Zug, siehe Dateikopf."""
-    Z, ohne = _zaehler(l, c, tan_phi)
+def _janbu(l: Lamelle, W: float, c: float, tan_phi: float, F: float) -> Beitrag:
+    """
+    Was eine Lamelle nach Janbu beiträgt, mit ``W`` = G + V auf ihr und
+    n_α = cos α · m_α als Teiler -- ohne Zug, siehe Dateikopf.
+    """
+    Z, ohne = _zaehler(l, W, c, tan_phi)
     cos = math.cos(l.alpha)
     roh = cos * (cos + math.sin(l.alpha) * tan_phi / F)
     n, begrenzt = _gehoben(l, roh)
     zieht = (l.alpha > 0.0 and roh < TEILER_MIN and math.isfinite(F)
-             and Z / n * math.sin(l.alpha) * cos > F * (l.G + l.V))
-    return (F * (l.G + l.V) / (math.sin(l.alpha) * cos) if zieht else Z / n), n, begrenzt, ohne, zieht
+             and Z / n * math.sin(l.alpha) * cos > F * W)
+    return (F * W / (math.sin(l.alpha) * cos) if zieht else Z / n), n, begrenzt, ohne, zieht
 
 
 def _gehoben(l: Lamelle, teiler: float) -> Tuple[float, bool]:

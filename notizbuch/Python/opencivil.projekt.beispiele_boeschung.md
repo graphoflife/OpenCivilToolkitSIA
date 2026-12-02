@@ -1,5 +1,5 @@
 ---
-erzeugt: 8eb6cf20ec56
+erzeugt: 2fa9de811998
 art: modul
 tags: [modul]
 ---
@@ -23,7 +23,7 @@ einer eigenen Datei wie die Wände aus Mauerwerk
 def boeschungen(p: Projekt) -> None
 ```
 
-Zwei Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
+Drei Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
 hinunter auf y = 5 m. Darin ein drainierter Sand mit etwas Kohäsion und
 darunter, ab y = 4 m nach rechts auf 2 m fallend, ein undrainierter Ton;
 der Grundwasserspiegel liegt links auf 6 m, ab der Mitte auf 5 m, auf der
@@ -44,6 +44,14 @@ es zur Auskunft unter dem Nachweis. Ein Suchraster von (0, 6) bis
 (10, 14) mit Radien von 5 bis 15 m findet einen Kreis mit F = 1.08
 statt 1.28 – ohne Polygonsuche: in einem homogenen Boden dürfen es
 Kreise allein sein (SIA 267:2013, 14.4.3.4).
+
+Dazu eine Baugrube, 6 m tief in Sand mit φ'_k = 30°: eine Wand vom
+Gelände bis 4 m unter die Sohle, 2 m unter dem Kopf ein Anker, 15 m
+lang, schräg in den Boden, dahinter eine veränderliche Last von 10 kPa.
+Ein Gleitkreis um (0, 2) mit R = 10 m kreuzt Wand und Anker; Wand und
+Anker halten mit, F = 2.15. Ein Suchraster findet einen Kreis knapp
+unter der Sohle, durch die Wand, F = 1.82 – ebenfalls ohne
+Polygonsuche, der Sand ist homogen.
 
 
 ## Braucht

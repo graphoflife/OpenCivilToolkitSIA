@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a6c5ba6acc8
+erzeugt: 6ea3ed400ab0
 art: modul
 tags: [modul]
 ---
@@ -27,7 +27,14 @@ Die Meldungen der Zeichnung, in dieser Folge:
   Ecken, mit einer einspringenden Ecke oder ohne Fläche: rot, aber nur an
   ihm; der Rest rechnet ([[opencivil.boeschung.pruefen#raster_fehler|raster_fehler]]);
 - ein Gleitpolygon mit nur einem Punkt oder eines, das zurück läuft: rot,
-  ebenso nur an ihm ([[opencivil.boeschung.pruefen#polygon_fehler|polygon_fehler]]).
+  ebenso nur an ihm ([[opencivil.boeschung.pruefen#polygon_fehler|polygon_fehler]]);
+- eine Last ohne Breite, eine Wand ohne Länge oder waagrecht, ein Anker
+  ohne Länge oder mit einem Verankerungskörper, länger als er: rot, nur an
+  ihnen – sie fehlen der Rechnung, der Rest rechnet ([[opencivil.boeschung.pruefen#teile_pruefen|teile_pruefen]]);
+- eine Last, die über den Schnitt hinaus reicht: rot, nur an ihr – sie
+  zählt, so weit dort Gelände ist;
+- ein Anker, der stärker festgesetzt ist, als er trägt, gegen Gl. (60) von
+  SIA 267:2013: rot, nur an ihm – er zählt mit R_k / γ_M.
 
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere – ein Knoten, den es nicht
@@ -61,6 +68,41 @@ def polygon_fehler(zug: Linie) -> Optional[str]
 ```
 
 Was an einem Gleitpolygon nicht stimmt, als Satzteil hinter seinem Namen – None, wenn es taugt.
+
+### teile_pruefen
+
+```python
+def teile_pruefen(b: Boeschung) -> Tuple[Boeschung, List[Meldung]]
+```
+
+Die Böschung ohne die Lasten, Wände und Anker, aus denen sich nichts
+rechnen lässt, und die Meldungen an ihnen – dazu an jeder Last über den
+Schnitt hinaus und an jedem Anker, der Gl. (60) nicht erfüllt. Siehe
+Dateikopf.
+
+### _last
+
+```python
+def _last(l: Last) -> Optional[str]
+```
+
+Was an einer Last nicht stimmt – None, wenn sie taugt.
+
+### _wand
+
+```python
+def _wand(w: Wand) -> Optional[str]
+```
+
+Was an einer Wand nicht stimmt – None, wenn sie taugt.
+
+### _anker
+
+```python
+def _anker(a: Anker) -> Optional[str]
+```
+
+Was an einem Anker nicht stimmt – None, wenn er taugt.
 
 ### _konvex
 
@@ -117,6 +159,7 @@ Ein Boden, der nichts trägt – None, wenn er Festigkeit hat.
 
 ## Braucht
 
+- [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.stabwerk.system]]

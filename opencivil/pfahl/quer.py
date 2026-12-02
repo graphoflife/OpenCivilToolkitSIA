@@ -194,7 +194,7 @@ class AeussererQuerwiderstand(Nachweis):
             Festigkeit(True, phi=e.g(f"phi_k_{i}").si, c=e.g(f"c_k_{i}").si) if s.drainiert
             else Festigkeit(False, s_u=e.g(f"s_u_{i}").si)
             for i, s in enumerate(self.pfahl.schichten, start=1)]
-        return Erdwiderstand(profil, festigkeiten, e.g("D").si)
+        return Erdwiderstand(profil, festigkeiten, buch.BREITE_SCHMAL * e.g("D").si)
 
     def _tabelle(self, p: Protokoll, linien: Sequence[Linie]) -> None:
         """p_E,k am Pfahl, je Stück oben und unten."""

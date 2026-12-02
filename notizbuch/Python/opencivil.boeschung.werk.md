@@ -1,5 +1,5 @@
 ---
-erzeugt: dd782483ad95
+erzeugt: 4ed7a083b332
 art: modul
 tags: [modul]
 ---
@@ -14,8 +14,9 @@ Was eine Böschung im Rechenwerk anmeldet: die Zahlen ihres Nachweises
 Raumlast ihres Wassers, und eine Prozedur, die ihre Zeichnung prüft
 ([[opencivil.boeschung.pruefen|pruefen]]), jeden Gleitkreis und jedes
 Gleitpolygon von Hand in Lamellen schneidet
-([[opencivil.boeschung.lamellen|lamellen]]), seine Sicherheit rechnet
-([[opencivil.boeschung.verfahren|verfahren]]), in jedem Suchraster den
+([[opencivil.boeschung.lamellen|lamellen]]), seine Sicherheit rechnet, mit den
+Lasten in jedem Lastfall und dem, was Wände und Anker halten
+([[opencivil.boeschung.rechner|rechner]]), in jedem Suchraster den
 ungünstigsten Kreis sucht ([[opencivil.boeschung.suche|suche]]) und von ihm
 aus ein ungünstigeres Gleitpolygon ([[opencivil.boeschung.polygonsuche|polygonsuche]])
 und die Herleitung der Böschung schreibt ([[opencivil.boeschung.herleitung|herleitung]]).
@@ -28,8 +29,9 @@ kommt als Befund in die Lösung ([[opencivil.boeschung.werk#Boeschungsbefund|Boe
 Zusammenfassung und Nachweis lesen es dort. Eine Böschung, der etwas fehlt,
 ist ein Befund mit Meldung und keine Ausnahme: der Rest des Projekts
 rechnet weiter. Ein Kreis oder Polygon, das keinen Gleitkörper schneidet,
-und ein Raster, in dem keiner zählt, halten nur sich selbst auf: ihre
-Meldungen stehen bei ihnen ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.zu_kreisen]]).
+ein Raster, in dem keiner zählt, und eine Last, eine Wand oder ein Anker,
+aus denen sich nichts rechnen lässt, halten nur sich selbst auf: ihre
+Meldungen stehen bei ihnen ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.zu_teilen]]).
 
 
 ## DIE SUCHE
@@ -44,8 +46,8 @@ geschnitten: sein Gleitkörper begrenzt die Suche
 
 ## NOCH OHNE
 
-Wand, Anker, rasche Absenkung und Erdbeben kommen in den nächsten Schritten
-(Plan vom 2026-11-27, Schritt 15 e–g).
+Die rasche Absenkung und das Erdbeben kommen im nächsten Schritt (Plan vom
+2026-11-27, Schritt 15 f).
 
 ## Inhalt
 
@@ -61,8 +63,10 @@ oder, warum sie keinen schneidet ([[opencivil.boeschung.werk#Gleitergebnis|grund
 
 - `koerper: Optional[Gleitkoerper] = None`
 - `grund: str = ''` – Warum sie keinen Gleitkörper schneidet, als Satzteil – leer, wo sie einen hat.
-- `bemessung: Optional[Sicherheit] = None` – Nach dem Verfahren, mit den Bemessungswerten der Festigkeit: F(X_d).
-- `charakteristisch: Optional[Sicherheit] = None` – Nach dem Verfahren, mit den charakteristischen Werten – zur Auskunft.
+- `bemessung: Optional[Sicherheit] = None` – Nach dem Verfahren, mit den Bemessungswerten der Festigkeit, im ungünstigeren Lastfall: F(X_d).
+- `lastfaelle: Tuple[Sicherheit, ...] = ()` – Ebenso je Lastfall: mit den veränderlichen Lasten – und, wo es welche gibt, ohne sie.
+- `halt: Tuple[Haltekraft, ...] = ()` – Was jede Wand und jeder Anker ihm entgegenhält.
+- `charakteristisch: Optional[Sicherheit] = None` – Nach dem Verfahren, mit den charakteristischen Werten der Festigkeit und der Lasten – zur Auskunft.
 - `vergleich: Optional[Sicherheit] = None` – Beim Kreis nach dem anderen Verfahren, mit den Bemessungswerten – zum Vergleich; ein Polygon rechnet nur nach Janbu.
 
 #### Gleitergebnis.flaeche
@@ -233,14 +237,15 @@ Was die Rechnung fand: die Böschung, ihre Meldungen, ihre Gleitkreise und Gleit
 - `meldungen: List[Meldung]` – Was an der Zeichnung und am Boden falsch ist oder fehlt – die der Beschreibung zuerst.
 - `gezeichnet: bool = False` – Ob sich ihre Linien lesen lassen: keine Meldung zur Zeichnung hält sie auf.
 - `verfahren: Lamellenverfahren = Lamellenverfahren.BISHOP` – Wie die Gleitkreise gerechnet werden – die Gleitpolygone nach Janbu.
-- `faktoren: Teilfaktoren = CHARAKTERISTISCH` – Die Partialfaktoren des Bodens, mit denen der Nachweis rechnet.
+- `faktoren: Teilfaktoren = CHARAKTERISTISCH` – Die Partialfaktoren des Bodens und γ_Q der veränderlichen Lasten, mit denen der Nachweis rechnet.
 - `gamma_R: float = 1.0`
 - `gamma_w: float = 0.0` – Die Raumlast des Wassers in kN/m³ – null ohne Grundwasserspiegel.
 - `kreise: List[Kreisergebnis] = field(default_factory=list)` – Je Gleitkreis von Hand sein Ergebnis – leer, solange die Böschung nicht rechnet.
 - `polygone: List[Polygonergebnis] = field(default_factory=list)` – Je Gleitpolygon von Hand sein Ergebnis – ebenso.
 - `raster: List[Suchergebnis] = field(default_factory=list)` – Je Suchraster, was die Suche fand – leer, solange die Böschung nicht rechnet.
 - `ausgeschlossen: List[Kreisergebnis] = field(default_factory=list)` – Je ausgeschlossener Kreis sein Gleitkörper, ohne Sicherheit.
-- `zu_kreisen: List[Meldung] = field(default_factory=list)` – Je Kreis oder Polygon, das keinen Gleitkörper schneidet, und je Raster, in dem keiner zählt, warum – rot, aber nur an ihm; grau, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
+- `zu_teilen: List[Meldung] = field(default_factory=list)` – Je Last, Wand und Anker, aus denen sich nichts rechnen lässt, je Kreis oder Polygon, das keinen Gleitkörper schneidet, und je Raster, in dem keiner zählt, warum – rot, aber nur an ihm; grau, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
+- `rechner: Optional[Rechner] = None` – Womit jeder Gleitkörper gerechnet wird – None, solange die Böschung nicht rechnet.
 
 #### Boeschungsbefund.bereit
 
@@ -380,6 +385,16 @@ def _polygonsuche(cls, befund: Boeschungsbefund, s: Suchergebnis, aussen: Sequen
 
 Vom Kreis aus, den das Raster fand, das ungünstigste Gleitpolygon – siehe [[opencivil.boeschung.werk#Polygonsuchergebnis|Polygonsuchergebnis]].
 
+### _rechnen
+
+```python
+def _rechnen(befund: Boeschungsbefund, erg: Gleitergebnis, verfahren: Lamellenverfahren) -> None
+```
+
+Wie sicher der Gleitkörper von `erg` ist: was Wände und Anker ihm
+entgegenhalten, je Lastfall, der ungünstigere und mit
+charakteristischen Werten.
+
 ### _ohne_kreis
 
 ```python
@@ -388,13 +403,13 @@ def _ohne_kreis(suche: Rasterergebnis) -> str
 
 Warum im Raster kein Kreis zählt, als Satz – je Grund, wie viele.
 
-### _zu_kreisen
+### _an_flaechen
 
 ```python
-def _zu_kreisen(befund: Boeschungsbefund) -> List[Meldung]
+def _an_flaechen(befund: Boeschungsbefund) -> List[Meldung]
 ```
 
-Die Meldungen an den Kreisen, Polygonen und Rastern – siehe [[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.zu_kreisen]].
+Die Meldungen an den Kreisen, Polygonen und Rastern – siehe [[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.zu_teilen]].
 
 ### schnittrand
 
@@ -420,11 +435,13 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 
 ## Braucht
 
+- [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.pruefen]]
+- [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.core.berechnung]]

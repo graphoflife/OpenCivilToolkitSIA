@@ -1,5 +1,5 @@
 ---
-erzeugt: b11b8abf0111
+erzeugt: 376a19e292c8
 art: modul
 tags: [modul]
 ---
@@ -31,7 +31,9 @@ p_E,k = b' · (e_p − max(0; e_a))                    b' = 3 · D
 Vorne, wohin sich der Pfahl schiebt, drückt der Boden passiv dagegen;
 hinten drückt er nur noch aktiv nach, und wo e_a negativ würde, klafft ein
 Spalt. Vor einem schmalen Körper wirkt der Erdwiderstand auf einer
-breiteren Fläche als dieser, grob auf der dreifachen Breite.
+breiteren Fläche als dieser, grob auf der dreifachen Breite. Die Breite b'
+gibt, wer ihn rechnet: der Pfahl 3 · D ([[opencivil.pfahl.quer|quer]]), die
+Wand einer Böschung 1 m, je Meter Wand ([[opencivil.boeschung.halt|halt]]).
 
 
 ## DIE BRÜCHE
@@ -71,7 +73,8 @@ die Integrale sind exakt.
 
 ## EINHEITEN
 
-SI-Basis.
+SI-Basis beim Pfahl. Die Rechnung kennt keine Einheit: die Böschung gibt
+alles in kN und m und bekommt es so zurück.
 
 ## Inhalt
 
@@ -226,8 +229,8 @@ beim frei drehbaren Kopf der Hebel des Moments, M_Ed / H_Ed.
 ## Braucht
 
 - [[opencivil.pfahl.boden]]
-- [[opencivil.pfahl.buch]]
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.halt]]
 - [[opencivil.pfahl.quer]]

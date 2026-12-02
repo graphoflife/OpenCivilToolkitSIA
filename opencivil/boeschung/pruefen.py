@@ -20,7 +20,14 @@ Die Meldungen der Zeichnung, in dieser Folge:
   Ecken, mit einer einspringenden Ecke oder ohne Fläche: rot, aber nur an
   ihm; der Rest rechnet (:func:`raster_fehler`);
 - ein Gleitpolygon mit nur einem Punkt oder eines, das zurück läuft: rot,
-  ebenso nur an ihm (:func:`polygon_fehler`).
+  ebenso nur an ihm (:func:`polygon_fehler`);
+- eine Last ohne Breite, eine Wand ohne Länge oder waagrecht, ein Anker
+  ohne Länge oder mit einem Verankerungskörper, länger als er: rot, nur an
+  ihnen -- sie fehlen der Rechnung, der Rest rechnet (:func:`teile_pruefen`);
+- eine Last, die über den Schnitt hinaus reicht: rot, nur an ihr -- sie
+  zählt, so weit dort Gelände ist;
+- ein Anker, der stärker festgesetzt ist, als er trägt, gegen Gl. (60) von
+  SIA 267:2013: rot, nur an ihm -- er zählt mit R_k / γ_M.
 
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere -- ein Knoten, den es nicht
@@ -32,9 +39,11 @@ zeigt das Bild trotzdem.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import List, Optional, Tuple
 
-from opencivil.boeschung.modell import TOLERANZ, Boeschung, Linie, Schicht, Suchraster
+from opencivil.boeschung.herleitung import ort
+from opencivil.boeschung.modell import TOLERANZ, Anker, Boeschung, Last, Linie, Schicht, Suchraster, Wand
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.stabwerk.system import Meldung
 
@@ -73,8 +82,65 @@ def polygon_fehler(zug: Linie) -> Optional[str]:
         return f"hat {'nur einen' if zug.punkte else 'keinen'} Punkt – ein Polygonzug braucht zwei"
     zurueck = zug.ruecklauf()
     if zurueck is not None:
-        return (f"läuft bei x = {zurueck[0]:.2f} m zurück – senkrecht springen darf es, zurück "
+        return (f"läuft bei x = {ort(zurueck[0])} m zurück – senkrecht springen darf es, zurück "
                 f"laufen nicht: der Gleitkörper läge sonst doppelt über ihm")
+    return None
+
+
+def teile_pruefen(b: Boeschung) -> Tuple[Boeschung, List[Meldung]]:
+    """
+    Die Böschung ohne die Lasten, Wände und Anker, aus denen sich nichts
+    rechnen lässt, und die Meldungen an ihnen -- dazu an jeder Last über den
+    Schnitt hinaus und an jedem Anker, der Gl. (60) nicht erfüllt. Siehe
+    Dateikopf.
+    """
+    meldungen: List[Meldung] = []
+
+    def gilt(name: str, fehler: Optional[str]) -> bool:
+        if fehler:
+            meldungen.append(Meldung(fehler, (name,)))
+        return not fehler
+
+    lasten = tuple(l for l in b.lasten if gilt(l.name, _last(l)))
+    waende = tuple(w for w in b.waende if gilt(w.name, _wand(w)))
+    anker = tuple(a for a in b.anker if gilt(a.name, _anker(a)))
+    breite = b.breite
+    if breite is not None:
+        x0, x1 = breite
+        meldungen += [Meldung(f"Die Last {l.name} reicht über den Schnitt hinaus, der von x = {ort(x0)} bis "
+                              f"{ort(x1)} m geht: daneben liegt kein Gelände, dort zählt sie nicht.", (l.name,))
+                      for l in lasten if l.x0 < x0 - TOLERANZ or l.x1 > x1 + TOLERANZ]
+    meldungen += [Meldung(f"Der Anker {a.name} ist stärker festgesetzt, als er trägt: γ_A · P_0 = "
+                          f"{a.gamma_A * a.P_0:.1f} kN ist mehr als R_k / γ_M = {a.R_k / a.gamma_M:.1f} kN "
+                          f"(SIA 267:2013, Gl. (60)). Er zählt mit R_k / γ_M.", (a.name,))
+                  for a in anker if a.ueberlastet]
+    return replace(b, lasten=lasten, waende=waende, anker=anker), meldungen
+
+
+def _last(l: Last) -> Optional[str]:
+    """Was an einer Last nicht stimmt -- None, wenn sie taugt."""
+    if l.x1 - l.x0 <= TOLERANZ:
+        return (f"Die Last {l.name} hat keine Breite: sie liegt lotrecht auf dem Gelände zwischen den "
+                f"x ihrer Enden – die Enden nebeneinander zeichnen, nicht übereinander.")
+    return None
+
+
+def _wand(w: Wand) -> Optional[str]:
+    """Was an einer Wand nicht stimmt -- None, wenn sie taugt."""
+    if w.laenge <= TOLERANZ:
+        return f"Die Wand {w.name} hat keine Länge – sie braucht einen Kopf und einen Fuss."
+    if abs(w.kopf[1] - w.fuss[1]) <= TOLERANZ:
+        return f"Die Wand {w.name} liegt waagrecht – sie geht von ihrem Kopf hinunter zum Fuss."
+    return None
+
+
+def _anker(a: Anker) -> Optional[str]:
+    """Was an einem Anker nicht stimmt -- None, wenn er taugt."""
+    if a.laenge <= TOLERANZ:
+        return f"Der Anker {a.name} hat keine Länge – er braucht einen Kopf und ein Ende."
+    if a.l_v > a.laenge + TOLERANZ:
+        return (f"Der Verankerungskörper des Ankers {a.name} ist mit l_v = {a.l_v:.2f} m länger als "
+                f"der Anker mit {a.laenge:.2f} m – l_v kürzer wählen oder den Anker länger zeichnen.")
     return None
 
 
@@ -111,7 +177,7 @@ def _linie(wer: str, linie: Linie) -> Optional[Meldung]:
                        f"anderen gehen.", (linie.name,))
     zurueck = linie.ruecklauf()
     if zurueck is not None:
-        return Meldung(f"{wer} läuft bei x = {zurueck[0]:.2f} m zurück – senkrecht springen darf "
+        return Meldung(f"{wer} läuft bei x = {ort(zurueck[0])} m zurück – senkrecht springen darf "
                        f"die Linie, zurück laufen nicht: einen Überhang rechnet das Werkzeug "
                        f"nicht.", (linie.name,))
     return None
@@ -124,15 +190,15 @@ def _breite(b: Boeschung, linien: List[Tuple[str, Linie]]) -> List[Meldung]:
     for wer, linie in linien:
         links, rechts = linie.x0 > x0 + TOLERANZ, linie.x1 < x1 - TOLERANZ
         if links and rechts:
-            wo = f"die Linie reicht nur von x = {linie.x0:.2f} bis {linie.x1:.2f} m"
+            wo = f"die Linie reicht nur von x = {ort(linie.x0)} bis {ort(linie.x1)} m"
         elif links:
-            wo = f"die Linie beginnt erst bei x = {linie.x0:.2f} m"
+            wo = f"die Linie beginnt erst bei x = {ort(linie.x0)} m"
         elif rechts:
-            wo = f"die Linie endet schon bei x = {linie.x1:.2f} m"
+            wo = f"die Linie endet schon bei x = {ort(linie.x1)} m"
         else:
             continue
         meldungen.append(Meldung(f"{wer} reicht nicht über die ganze Breite des Schnitts, von "
-                                 f"x = {x0:.2f} bis {x1:.2f} m: {wo}.", (linie.name,)))
+                                 f"x = {ort(x0)} bis {ort(x1)} m: {wo}.", (linie.name,)))
     return meldungen
 
 

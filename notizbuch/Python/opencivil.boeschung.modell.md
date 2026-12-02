@@ -1,5 +1,5 @@
 ---
-erzeugt: db89c2383ea1
+erzeugt: 8e886f01b605
 art: modul
 tags: [modul]
 ---
@@ -14,12 +14,13 @@ je mit der Linie ihrer Oberkante und ihrem Boden ([[opencivil.boeschung.modell#S
 [[opencivil.boeschung.modell#Boden|Boden]]), ihr Grundwasserspiegel, auch eine Linie ([[opencivil.boeschung.modell#Linie|Linie]]),
 die Gleitkreise von Hand ([[opencivil.boeschung.modell#Gleitkreis|Gleitkreis]]), die Gleitpolygone von Hand
 – Gleitflächen als Polygonzug, wieder Linien –, die Raster, in denen die
-Suche beginnt ([[opencivil.boeschung.modell#Suchraster|Suchraster]]), und die Kreise, deren Gleitkörper sie
-ausschliesst. Daraus, was jede
+Suche beginnt ([[opencivil.boeschung.modell#Suchraster|Suchraster]]), die Kreise, deren Gleitkörper sie
+ausschliesst, die Lasten auf dem Gelände ([[opencivil.boeschung.modell#Last|Last]]), die Wände
+([[opencivil.boeschung.modell#Wand|Wand]]) und die Anker ([[opencivil.boeschung.modell#Anker|Anker]]). Daraus, was jede
 Rechnung an ihr braucht: das Gelände, auch als Linienzug, die Säule der
 Schichten über einem Punkt, die Schicht an einem Punkt, die Stellen, an
-denen eine Linie knickt oder zwei sich kreuzen – und die Flächen, mit
-denen das Bild die Schichten füllt.
+denen eine Linie knickt, zwei sich kreuzen oder eine Last beginnt oder
+endet – und die Flächen, mit denen das Bild die Schichten füllt.
 
 
 ## DIE SCHICHTEN
@@ -35,6 +36,17 @@ Eine Linie geht von einem Rand zum anderen, von links oder von rechts
 gezeichnet. Senkrecht springen darf sie – an einer Wand, einer Stufe –,
 zurück laufen nicht: einen Überhang rechnet das Werkzeug nicht
 ([[opencivil.boeschung.pruefen|pruefen]]).
+
+
+## LASTEN, WÄNDE UND ANKER
+
+Eine Last liegt lotrecht und gleichmässig auf dem Gelände, zwischen den x
+ihrer Enden, wo immer sie gezeichnet sind – ständig oder veränderlich.
+Eine Wand und ein Anker sind Strecken: die Wand von ihrem Kopf, dem oberen
+Ende, zu ihrem Fuss; der Anker von seinem Kopf bis zum Ende seines
+Verankerungskörpers. Was sie einem Gleitkörper entgegenhalten, rechnet
+[[opencivil.boeschung.halt|halt]]. Was eine Wand wiegt, zählt wie der Boden,
+den sie verdrängt – nach Vorgabe, nicht nachgeschlagen.
 
 
 ## KOORDINATEN UND EINHEITEN
@@ -241,6 +253,169 @@ Ein Stück einer Schicht im Bild: ein Viereck in einem Streifen des Schnitts.
 - `schicht: str`
 - `ecken: Tuple[Punkt, ...]`
 
+### Lastart
+
+```python
+class Lastart(Wahl)
+```
+
+Wie lange eine Last auf dem Gelände liegt – und so, wie sie zählt.
+
+- `STAENDIG = 'staendig'`
+- `VERAENDERLICH = 'veraenderlich'`
+
+#### Lastart.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Lastart.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
+### Last
+
+```python
+@dataclass(frozen=True)
+class Last
+```
+
+Eine Last auf dem Gelände: lotrecht, gleichmässig von x0 bis x1, je m² Grundriss.
+
+- `name: str`
+- `x0: float`
+- `x1: float`
+- `q: float` – In kPa.
+- `art: Lastart = Lastart.VERAENDERLICH`
+
+#### Last.veraenderlich
+
+```python
+@property
+def veraenderlich(self) -> bool
+```
+
+#### Last.auf
+
+```python
+def auf(self, a: float, b: float) -> float
+```
+
+Was von ihr auf dem Stück des Geländes von `a` bis `b` liegt, in kN/m.
+
+### Wandwiderstand
+
+```python
+class Wandwiderstand(Wahl)
+```
+
+Woher der Widerstand einer Wand gegen einen Gleitkörper kommt.
+
+- `GERECHNET = 'gerechnet'`
+- `VON_HAND = 'von_hand'`
+
+#### Wandwiderstand.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Wandwiderstand.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
+### Wand
+
+```python
+@dataclass(frozen=True)
+class Wand
+```
+
+Eine Wand, etwa ein Baugrubenabschluss: eine Strecke von ihrem Kopf, dem
+oberen Ende, zu ihrem Fuss – je Meter gerechnet.
+
+- `name: str`
+- `kopf: Punkt`
+- `fuss: Punkt`
+- `widerstand: Wandwiderstand = Wandwiderstand.GERECHNET`
+- `M_Rd: float = 0.0` – Ihr Biegewiderstand, in kNm/m – gerechnet.
+- `V_Rd: float = 0.0` – Ihr Querkraftwiderstand, in kN/m – gerechnet.
+- `R_d: float = 0.0` – Was sie hält, in kN/m – von Hand.
+
+#### Wand.laenge
+
+```python
+@property
+def laenge(self) -> float
+```
+
+Wie lang sie ist, vom Kopf bis zum Fuss, in m.
+
+### Anker
+
+```python
+@dataclass(frozen=True)
+class Anker
+```
+
+Ein vorgespannter Anker: eine Strecke von seinem Kopf bis zum Ende seines
+Verankerungskörpers, so gezeichnet – dieser ist ihr letztes Stück, l_v lang.
+
+- `name: str`
+- `kopf: Punkt`
+- `ende: Punkt`
+- `P_0: float` – Die Festsetzkraft, in kN.
+- `gamma_A: float` – Der Ankerkraftbeiwert.
+- `R_k: float` – Sein Tragwiderstand, charakteristisch, in kN – der kleinere von innerem und äusserem.
+- `gamma_M: float`
+- `abstand: float` – Wie weit die Anker einer Reihe auseinander liegen, quer zum Schnitt, in m.
+- `l_v: float` – Die Länge seines Verankerungskörpers, in m.
+
+#### Anker.laenge
+
+```python
+@property
+def laenge(self) -> float
+```
+
+Wie lang er ist, vom Kopf bis zum Ende, in m.
+
+#### Anker.ueberlastet
+
+```python
+@property
+def ueberlastet(self) -> bool
+```
+
+Ob γ_A · P_0 mehr ist als R_k / γ_M – Gl. (60) verlangt es nicht mehr.
+
+#### Anker.R_d
+
+```python
+@property
+def R_d(self) -> float
+```
+
+Was er hält, in kN: γ_A · P_0, höchstens R_k / γ_M – siehe [[opencivil.boeschung.halt|halt]].
+
+#### Anker.je_meter
+
+```python
+@property
+def je_meter(self) -> float
+```
+
+Was er hält, je Meter Böschung, in kN/m.
+
 ### Boeschung
 
 ```python
@@ -256,6 +431,9 @@ Die Böschung im Schnitt: ihre Schichten und ihr Grundwasser, wie gezeichnet.
 - `raster: Tuple[Suchraster, ...] = ()`
 - `ausschluesse: Tuple[Gleitkreis, ...] = ()` – Die Kreise, deren Gleitkörper die Suche ausschliesst: jeder Gleitkörper, der zur Hälfte oder mehr in einem von ihnen liegt, fällt weg.
 - `polygone: Tuple[Linie, ...] = ()` – Die Gleitpolygone von Hand, die nachgewiesen werden: Gleitflächen als Polygonzug.
+- `lasten: Tuple[Last, ...] = ()`
+- `waende: Tuple[Wand, ...] = ()`
+- `anker: Tuple[Anker, ...] = ()`
 
 #### Boeschung.mit_kreisen
 
@@ -274,6 +452,15 @@ def mit_polygonen(self) -> bool
 ```
 
 Ob ein Gleitpolygon nachgewiesen wird: von Hand oder von einem Suchraster gefunden.
+
+#### Boeschung.mit_veraenderlichen
+
+```python
+@property
+def mit_veraenderlichen(self) -> bool
+```
+
+Ob eine veränderliche Last auf dem Gelände liegt: dann rechnet jeder Gleitkörper auch ohne sie.
 
 #### Boeschung.breite
 
@@ -327,8 +514,9 @@ def stellen(self) -> Tuple[float, ...]
 ```
 
 Wo eine Linie knickt oder zwei sich kreuzen, Schichten und
-Grundwasser: x jeder solchen Stelle, in m, aufsteigend – zwischen
-zwei von ihnen ist jede Linie gerade.
+Grundwasser, und wo eine Last beginnt oder endet: x jeder solchen
+Stelle, in m, aufsteigend – zwischen zwei von ihnen ist jede Linie
+gerade und die Last gleich.
 
 #### Boeschung.schicht_bei
 
@@ -382,20 +570,25 @@ x des Punktes, in dem sich die Strecken a–b und c–d kreuzen – None, wenn n
 - `Punkt = Tuple[float, float]` – Ein Punkt des Schnitts, `(x, y)` in m.
 - `TOLERANZ = 0.0001` – Wie nah zwei Lagen sein müssen, um gleich zu gelten – in m, ein Zehntel Millimeter.
 - `WERTE = {Verhalten.DRAINIERT: ('gamma', 'gamma_g', 'phi_k', 'c_k'), Verhalten…` – Welche Werte eines Bodens gelten, je Verhalten – für Maske, Prüfung und Herleitung.
+- `WANDWERTE = {Wandwiderstand.GERECHNET: ('M_Rd', 'V_Rd'), Wandwiderstand.VON_HAND:…` – Welche Werte einer Wand gelten, je Widerstand – für Maske und Herleitung.
 
 ## Braucht
 
+- [[opencivil.core.wahl]]
 - [[opencivil.geotechnik.verhalten]]
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.pruefen]]
+- [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.aufbau.boeschung]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.web.boeschungsdaten]]

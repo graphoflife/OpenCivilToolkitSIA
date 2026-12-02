@@ -1,5 +1,5 @@
 ---
-erzeugt: 8e4a4eef5abd
+erzeugt: 3b6e11b2f429
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -99,7 +99,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Böschungen**
 
-- [[Böschung]] · 9
+- [[Böschung]] · 12
 
 ## Formeln von A bis Z
 
@@ -246,6 +246,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Erddruck am Pfahl drainiert]]
 - [[Erddruck am Pfahl undrainiert]]
 - [[Erdwiderstand je Meter Pfahl]]
+- [[Erdwiderstand vor einer Wand im Geländebruch]]
 - [[Erfüllungsgrad]] · $\alpha_{eff,x}$
 - [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]]
 - [[Erfüllungsgrad bei fester Normalkraft – einachsig um y]]
@@ -570,6 +571,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Trägheitsmomente des Kerns]]
 - [[Trägheitsmomente eines Polygons, bezogen auf den Schwerpunkt]]
 - [[Trägheitsradius]] · $i_{g}$
+- [[Tragwiderstand eines Ankers im Geländebruch]]
 - [[Treibende Kräfte eines Gleitkreises]]
 - [[Treibende Kräfte eines Gleitpolygons]]
 - [[Überlagerung auf Höhe der Sohle]] · $\sigma_{v,0}$
@@ -597,6 +599,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Widerstand des waagrechten Druckgewölbes einer Wand]] · $p_{Rd,h}$
 - [[Widerstand einer Verbundstütze nach (25)]] · $M_{y,Rd}$
 - [[Widerstand einer Wand (Fachwerk, ihre Länge l als Hebelarm)]]
+- [[Widerstand einer Wand im Geländebruch]]
 - [[Widerstand eines Pfeilers gegen Gleiten]] · $V_{Rd}$
 - [[Widerstand eines Sturzauflagers]] · $R_{Rd}$
 - [[Widerstand im normierten Diagramm]] · $\bar{R}_{d,x}$
@@ -630,7 +633,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-155 von 524 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+155 von 527 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]

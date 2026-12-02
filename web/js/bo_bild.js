@@ -28,6 +28,14 @@
  * Gleitkreis da, mit dem Namen des Rasters; das Gleitpolygon seiner
  * Polygonsuche wie eines von Hand.
  *
+ * DIE LASTEN liegen auf dem Gelände: ihre Pfeile stehen auf dem Gelände
+ * zwischen den x ihrer Enden, wie der Kern es fand (`lasten`,
+ * boeschungsdaten.py) -- bis zu seiner Antwort auf der Strecke zwischen
+ * ihnen. DIE WÄNDE stehen kräftig da, vom Kopf zum Fuss; DIE ANKER mit
+ * ihrem Kopf quer, dünn ihre freie Länge, kräftig ihr Verankerungskörper.
+ * Wo eine Gleitfläche eine Wand oder einen Anker kreuzt, der den Körper
+ * hält, steht ein Punkt mit ΔR_d (`halt`, vom Kern).
+ *
  * DIE FLÄCHEN kommen vom Kern (`flaechen`, boeschungsdaten.py): wie weit
  * eine Schicht hinunter reicht -- bis zur nächsten Linie, die unterste bis
  * unter den tiefsten Punkt --, weiss nur er. Solange sie zu einer früheren
@@ -35,18 +43,32 @@
  * fehlen sie, und die Linien stehen allein.
  *
  * Gerechnet wird hier nichts: nur Lagen fürs Auge -- wo ein Name steht, wo
- * das Zeichen des Wassers.
+ * das Zeichen des Wassers, wo im Bild der Verankerungskörper beginnt.
  */
 
 import {
   ansichtNeu, einpassen, nachBild, pfad, text, zahlText,
 } from './cad_ansicht.js';
+import { streckenlast } from './bs_symbole.js';
 import { mitTitel, umrissVon } from './cad_app.js';
 import { el, svgEl } from './dom.js';
 import { wasserzeichen } from './gb_skizze.js';
 
 /** Wie viele Farben die Schichten haben -- die siebte nimmt wieder die erste. */
 const FARBEN = 6;
+
+/** Wie lang die Pfeile einer Last sind und wie breit der Kopf eines Ankers, zu jeder Seite -- px. */
+const LASTPFEIL = 22;
+const ANKERKOPF = 6;
+
+/** Die Wörter, wo die Aufrufer keine geben: ein Wert steht, wie er ist. */
+const ROHE_WORTE = { boden: () => '', lastart: (w) => w, widerstand: (w) => w };
+
+/** Eine Zahl mit dem Minus der Schrift: «−12.5». */
+const mitMinus = (wert, stellen) => zahlText(wert, stellen).replace('-', '−');
+
+/** Eine Strecke von `p` nach `q`, im Bild. */
+const strecke = (p, q) => `M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
 
 /** Die Orte einer Linie, in m -- null, wenn einer ihrer Knoten fehlt. */
 function ortVon(lagen, knoten) {
@@ -67,28 +89,44 @@ function mitteImBild(v, punkte) {
   return [(best[0][0] + best[1][0]) / 2, (best[0][1] + best[1][1]) / 2];
 }
 
-/** Wie es um einen Gleitkörper des Kerns steht: erfüllt, nicht erfüllt -- oder ohne Einwirkung. */
+/**
+ * Wie es um einen Gleitkörper des Kerns steht: erfüllt -- auch, wo Wände
+ * und Anker ihn allein halten --, nicht erfüllt, oder ohne Einwirkung.
+ */
 const urteilVon = (k) => {
-  if (k.F === null) return 'ohne';
+  if (k.F === null) return k.gehalten ? 'erfuellt' : 'ohne';
   return k.erfuellt ? 'erfuellt' : 'verfehlt';
 };
 
+/** Wer einen Gleitkörper hält, als Satz -- leer ohne Wand und Anker, die es tun. */
+const haltSatz = (k) => (k.halt?.length
+  ? ` Es halten ${k.halt.map((h) => `${h.name} mit ΔR_d = ${mitMinus(h.delta_R, 1)} kN/m`).join(', ')}.` : '');
+
 /**
  * Was der Kern zu einem Gleitkreis oder Gleitpolygon mit Gleitkörper sagt,
- * in einem Satz -- im Fenster wie im Titel seiner Gleitfläche.
+ * in einem Satz -- im Fenster wie im Titel seiner Gleitfläche: dazu, wenn
+ * er ohne die veränderlichen Lasten massgebend ist, und wer ihn hält.
  */
 export function kreisText(k) {
+  if (k.F === null && k.gehalten) {
+    return `Wände und Anker halten allein, was den Gleitkörper treibt – erfüllt.${haltSatz(k)}`;
+  }
   if (k.F === null) return 'Nichts treibt den Gleitkörper: Keine Einwirkung → kein Nachweis.';
+  const ohne = k.ohne_veraenderliche ? ' Massgebend ist er ohne die veränderlichen Lasten.' : '';
   return `F = ${zahlText(k.F, 2)} mit den Bemessungswerten der Festigkeit, Erfüllungsgrad `
-    + `F / γ_R = ${zahlText(k.grad, 2)} – ${k.erfuellt ? 'erfüllt' : 'nicht erfüllt'}.`;
+    + `F / γ_R = ${zahlText(k.grad, 2)} – ${k.erfuellt ? 'erfüllt' : 'nicht erfüllt'}.${ohne}${haltSatz(k)}`;
 }
 
-/** F als Wort neben dem Namen eines Kreises: «F = 1.16» -- oder «keine Einwirkung». */
-const fWort = (k) => (k.F === null ? 'keine Einwirkung' : `F = ${zahlText(k.F, 2)}`);
+/** F als Wort neben dem Namen eines Kreises: «F = 1.16» -- «gehalten» oder «keine Einwirkung». */
+const fWort = (k) => {
+  if (k.F !== null) return `F = ${zahlText(k.F, 2)}`;
+  return k.gehalten ? 'gehalten' : 'keine Einwirkung';
+};
 
 /**
  * Ein Gleitkörper des Kerns `k`: die Grenzen seiner Lamellen, beim Kreis
- * die Radien zu seinen Enden, die Gleitfläche.
+ * die Radien zu seinen Enden, die Gleitfläche, darauf ein Punkt, wo sie
+ * eine Wand oder einen Anker kreuzt, der hält, mit ΔR_d.
  */
 function gleitkoerper(v, k, titel) {
   const g = svgEl('g');
@@ -100,6 +138,96 @@ function gleitkoerper(v, k, titel) {
     g.append(svgEl('path', { d: pfad(v, radien, false), class: 'bo-radius' }));
   }
   g.append(mitTitel(svgEl('path', { d: pfad(v, k.linie, false), class: 'bo-gleitflaeche' }), titel));
+  for (const h of k.halt || []) {
+    const [x, y] = nachBild(v, h.ort);
+    const wort = `${h.name}: ΔR_d = ${mitMinus(h.delta_R, 1)} kN/m`;
+    g.append(mitTitel(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.5, class: 'bo-halt' }),
+      [`${wort} – so viel hält ${h.name} dem Gleitkörper ${k.name} entgegen`]),
+    text(x + 6, y + 13, wort, 'bo-halttext', 'start'));
+  }
+  return g;
+}
+
+/**
+ * Die Lasten: je eine ihre Pfeile auf das Gelände unter ihr (`lasten`, vom
+ * Kern), am breitesten Stück q und ihre Art -- bis zu seiner Antwort, und
+ * wo er sie nicht rechnet, auf die Strecke zwischen ihren Enden; rot, was
+ * er an ihr beanstandet. Über einem senkrechten Sprung steht kein Pfeil;
+ * ohne ein Stück mit Breite steht nur ihre Strecke da.
+ */
+function lastbild(v, modell, lagen, {
+  lasten, fehler, texte, worte,
+}) {
+  const g = svgEl('g', { class: 'bo-lasten' });
+  for (const e of modell.lasten || []) {
+    const kern = lasten.find((x) => x.name === e.kennung);
+    const punkte = kern?.linie.length ? kern.linie : ortVon(lagen, [e.von, e.bis]);
+    if (!punkte) continue;
+    const rot = fehler(e.kennung) ? ' ist-fehler' : '';
+    const wort = `q = ${zahlText(e.q, 1)} kPa, ${worte.lastart(e.art)}`;
+    const teil = mitTitel(svgEl('g'), [`Last ${e.kennung}: ${wort}`, ...texte(e.kennung)]);
+    const bild = punkte.map((p) => nachBild(v, p));
+    const stuecke = bild.slice(1).map((q, i) => [bild[i], q]).filter(([p, q]) => Math.abs(q[0] - p[0]) > 0.5);
+    const breite = ([p, q]) => Math.abs(q[0] - p[0]);
+    const breitestes = stuecke.reduce((a, b) => (breite(b) > breite(a) ? b : a), stuecke[0]);
+    for (const s of stuecke) {
+      teil.append(streckenlast(s[0], s[1], [0, 1], LASTPFEIL, LASTPFEIL, s === breitestes ? wort : '',
+        `bs-last${rot}`));
+    }
+    if (!stuecke.length) teil.append(svgEl('path', { d: pfad(v, punkte, false), class: `bo-laststrecke${rot}` }));
+    g.append(teil);
+  }
+  return g;
+}
+
+/** Die Wände: je eine kräftig vom Kopf zum Fuss, ihr Name am Kopf -- rot, was der Kern an ihr beanstandet. */
+function wandbild(v, modell, lagen, { fehler, texte, worte }) {
+  const g = svgEl('g', { class: 'bo-waende' });
+  for (const w of modell.waende || []) {
+    const punkte = ortVon(lagen, [w.von, w.bis]);
+    if (!punkte) continue;
+    const rot = fehler(w.kennung) ? ' ist-fehler' : '';
+    const werte = w.widerstand === 'von_hand' ? `R_d = ${zahlText(w.R_d, 1)} kN/m`
+      : `M_Rd = ${zahlText(w.M_Rd, 1)} kNm/m, V_Rd = ${zahlText(w.V_Rd, 1)} kN/m`;
+    g.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: `bo-wand${rot}` }),
+      [`Wand ${w.kennung}, Widerstand ${worte.widerstand(w.widerstand)}: ${werte}`, ...texte(w.kennung)]));
+    const [x, y] = nachBild(v, punkte[0][1] >= punkte[1][1] ? punkte[0] : punkte[1]);
+    g.append(text(x + 7, y - 5, w.kennung, `bo-teilname${rot}`, 'start'));
+  }
+  return g;
+}
+
+/**
+ * Die Anker: je einer sein Kopf quer zu ihm, dünn seine freie Länge,
+ * kräftig sein Verankerungskörper, die letzten l_v -- ganz kräftig, wo l_v
+ * länger ist als er --, sein Name über der freien Länge; rot, was der Kern
+ * an ihm beanstandet.
+ */
+function ankerbild(v, modell, lagen, { fehler, texte }) {
+  const g = svgEl('g', { class: 'bo-anker' });
+  for (const z of modell.anker || []) {
+    const punkte = ortVon(lagen, [z.von, z.bis]);
+    if (!punkte) continue;
+    const rot = fehler(z.kennung) ? ' ist-fehler' : '';
+    const teil = mitTitel(svgEl('g', { class: `bo-ankerteil${rot}` }), [
+      `Anker ${z.kennung}: P_0 = ${zahlText(z.P_0, 1)} kN, γ_A = ${zahlText(z.gamma_A, 2)}, `
+        + `R_k = ${zahlText(z.R_k, 1)} kN, γ_M = ${zahlText(z.gamma_M, 2)}, s = ${zahlText(z.abstand, 2)} m, `
+        + `l_v = ${zahlText(z.l_v, 2)} m`, ...texte(z.kennung)]);
+    const [p, q] = punkte.map((x) => nachBild(v, x));
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (l > 1) {
+      const t = Math.max(0, 1 - z.l_v / Math.hypot(punkte[1][0] - punkte[0][0], punkte[1][1] - punkte[0][1]));
+      const s = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+      const n = [(-(q[1] - p[1]) / l) * ANKERKOPF, ((q[0] - p[0]) / l) * ANKERKOPF];
+      const oben = n[1] > 0 ? [-n[0], -n[1]] : n;
+      teil.append(svgEl('path', { d: strecke(p, s), class: 'bo-ankerfrei' }),
+        svgEl('path', { d: strecke(s, q), class: 'bo-verankerung' }),
+        svgEl('path', { d: strecke([p[0] - n[0], p[1] - n[1]], [p[0] + n[0], p[1] + n[1]]), class: 'bo-ankerkopf' }),
+        text((p[0] + s[0]) / 2 + 2.2 * oben[0], (p[1] + s[1]) / 2 + 2.2 * oben[1] + 3.5, z.kennung,
+          `bo-teilname${rot}`));
+    }
+    g.append(teil);
+  }
   return g;
 }
 
@@ -278,17 +406,19 @@ function rasterbild(v, modell, lagen, {
 /**
  * Die Böschung `modell` (der Eintrag) in der Ansicht `v`: die Flächen des
  * Kerns, die Suchraster, die Linien der Schichten, der Grundwasserspiegel,
- * die Gleitpolygone, die Gleitkreise und die Namen. `fehler(kennung)` und
- * `texte(kennung)` sind die Meldungen des Kerns (meldungenJe, cad_app.js)
- * -- rot, was er beanstandet; `boden(schicht)` sagt in Worten, was ihr
- * Boden ist; `koerper`, `raster`, `skala` und `ausgeschlossen` sind die
- * Gleitkörper der Kreise und Polygone, die Farbfelder und die
- * ausgeschlossenen Körper des Kerns; `alt`, ob sie zu einer früheren
+ * die Wände, die Anker, die Lasten, die Gleitpolygone, die Gleitkreise und
+ * die Namen. `fehler(kennung)` und `texte(kennung)` sind die Meldungen des
+ * Kerns (meldungenJe, cad_app.js) -- rot, was er beanstandet; `worte` sagt
+ * in Worten, was der Boden einer Schicht ist (`boden`), die Art einer Last
+ * (`lastart`) und der Widerstand einer Wand (`widerstand`); `koerper`,
+ * `raster`, `skala`, `ausgeschlossen` und `lasten` sind die Gleitkörper der
+ * Kreise und Polygone, die Farbfelder, die ausgeschlossenen Körper und das
+ * Gelände unter den Lasten, vom Kern; `alt`, ob sie zu einer früheren
  * Zeichnung gehören; `gewaehlt(kennung)`, ob ein Kreis gewählt ist.
  */
 export function boeschung(v, modell, {
   fehler = () => false, texte = () => [], flaechen = [], koerper = [], raster = [], skala = null,
-  ausgeschlossen = [], alt = false, boden = () => '', gewaehlt = () => false,
+  ausgeschlossen = [], lasten = [], alt = false, worte = ROHE_WORTE, gewaehlt = () => false,
 } = {}) {
   const g = svgEl('g', { class: 'bo-modell' });
   const lagen = new Map((modell.knoten || []).map((k) => [k.kennung, [k.x, k.y]]));
@@ -306,7 +436,7 @@ export function boeschung(v, modell, {
     const punkte = ortVon(lagen, s.knoten);
     if (!punkte) continue;
     linien.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse('bo-linie', s.kennung) }),
-      [`Schicht ${s.kennung}: ${boden(s)}`, ...texte(s.kennung)]));
+      [`Schicht ${s.kennung}: ${worte.boden(s)}`, ...texte(s.kennung)]));
     const [x, y] = mitteImBild(v, punkte);
     namen.append(text(x, y + 14, s.kennung, 'dk-name ist-klein'));
   }
@@ -322,11 +452,14 @@ export function boeschung(v, modell, {
   const suche = rasterbild(v, modell, lagen, {
     raster, skala, fehler, texte, alt,
   });
-  g.append(flaechenGruppe, suche.unten, linien, wasser, polygonbild(v, modell, lagen, {
-    koerper, fehler, texte, alt,
-  }), kreisbild(v, modell, lagen, {
-    koerper, ausgeschlossen, fehler, texte, alt, gewaehlt,
-  }), suche.oben, namen);
+  const teile = { fehler, texte, worte };
+  g.append(flaechenGruppe, suche.unten, linien, wasser, wandbild(v, modell, lagen, teile),
+    ankerbild(v, modell, lagen, teile), lastbild(v, modell, lagen, { ...teile, lasten }),
+    polygonbild(v, modell, lagen, {
+      koerper, fehler, texte, alt,
+    }), kreisbild(v, modell, lagen, {
+      koerper, ausgeschlossen, fehler, texte, alt, gewaehlt,
+    }), suche.oben, namen);
   return g;
 }
 
@@ -343,9 +476,9 @@ const alleKoerper = (daten) => [...(daten?.koerper || []),
 /**
  * Die Böschung als Bild, fest im Massstab -- über die Flächen, Farbfelder
  * und Gleitflächen des Kerns (`daten`, boeschungsdaten.py), so weit sie
- * reichen.
+ * reichen; `worte` wie bei `boeschung`.
  */
-export function boeschungBild(modell, daten, boden) {
+export function boeschungBild(modell, daten, worte) {
   const punkte = (modell.knoten || []).map((k) => [k.x, k.y]);
   for (const f of daten?.flaechen || []) punkte.push(...f.ecken);
   for (const k of alleKoerper(daten)) punkte.push(...k.linie, ...(k.mitte ? [k.mitte] : []));
@@ -362,18 +495,28 @@ export function boeschungBild(modell, daten, boden) {
   const svg = svgEl('svg', { viewBox: `0 0 ${BILD.breite} ${hoehe.toFixed(0)}`, class: 'gb-bild bo-bild' });
   svg.append(boeschung(v, modell, {
     flaechen: daten?.flaechen || [], koerper: daten?.koerper || [], raster: daten?.raster || [],
-    skala: daten?.skala || null, ausgeschlossen: daten?.ausgeschlossen || [], boden,
+    skala: daten?.skala || null, ausgeschlossen: daten?.ausgeschlossen || [], lasten: daten?.lasten || [],
+    worte,
   }));
   return svg;
 }
 
+/** Ein Anker im Kleinen, für die Legende: sein Kopf, die freie Länge, der Verankerungskörper. */
+function ankerprobe() {
+  const g = svgEl('g');
+  g.append(svgEl('path', { d: 'M2 3v8', class: 'bo-ankerkopf' }),
+    svgEl('path', { d: 'M2 7h11', class: 'bo-ankerfrei' }), svgEl('path', { d: 'M13 7h11', class: 'bo-verankerung' }));
+  return g;
+}
+
 /**
  * Was die Farben im Bild heissen -- je Schicht ihr Boden --, darunter der
- * Grundwasserspiegel, die Gleitflächen, die es im Bild gibt, je nach ihrem
- * Urteil, ausgeschlossene Gleitkörper und die Skala der Suchraster (alles
- * vom Kern, `daten`).
+ * Grundwasserspiegel, die Lasten, Wände und Anker, die Gleitflächen, die es
+ * im Bild gibt, je nach ihrem Urteil, ausgeschlossene Gleitkörper, die
+ * Punkte, an denen Wände und Anker halten, und die Skala der Suchraster
+ * (alles vom Kern, `daten`).
  */
-export function boeschungLegende(modell, boden, daten) {
+export function boeschungLegende(modell, worte, daten) {
   const koerper = alleKoerper(daten);
   const probe = (inhalt, wort) => {
     const svg = svgEl('svg', { viewBox: '0 0 26 14', width: 26, height: 14, 'aria-hidden': 'true' });
@@ -383,9 +526,14 @@ export function boeschungLegende(modell, boden, daten) {
   return el('div.dk-legende', {}, [
     ...(modell.schichten || []).map((s, i) => probe(svgEl('rect', {
       x: 1, y: 2, width: 24, height: 10, class: `bo-schicht ist-farbe-${i % FARBEN}`,
-    }), `${s.kennung}: ${boden(s)}`)),
+    }), `${s.kennung}: ${worte.boden(s)}`)),
     (modell.grundwasser || []).length
       ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser' }), 'Grundwasserspiegel') : null,
+    (modell.lasten || []).length ? probe(svgEl('path', {
+      d: 'M2 2h22 M5 2v10 M13 2v10 M21 2v10 M1 12.5h24', class: 'bs-last',
+    }), 'Last auf dem Gelände') : null,
+    (modell.waende || []).length ? probe(svgEl('path', { d: 'M13 1v12', class: 'bo-wand' }), 'Wand') : null,
+    (modell.anker || []).length ? probe(ankerprobe(), 'Anker, kräftig sein Verankerungskörper') : null,
     ...[['erfuellt', 'Gleitfläche, erfüllt'], ['verfehlt', 'Gleitfläche, nicht erfüllt'],
       ['ohne', 'Gleitfläche ohne Einwirkung']]
       .filter(([urteil]) => koerper.some((k) => urteilVon(k) === urteil))
@@ -396,6 +544,8 @@ export function boeschungLegende(modell, boden, daten) {
       }),
     daten?.ausgeschlossen?.length ? probe(svgEl('path', { d: 'M1 3Q13 17 25 3z', class: 'bo-ausgeschlossen' }),
       'Gleitkörper ausgeschlossen') : null,
+    koerper.some((k) => k.halt?.length) ? probe(svgEl('circle', { cx: 13, cy: 7, r: 3.5, class: 'bo-halt' }),
+      'Hier kreuzt die Gleitfläche eine Wand oder einen Anker, der hält, mit ΔR_d') : null,
     daten?.skala ? el('span.dk-legende-eintrag', {}, [
       `F je Mittelpunkt eines Suchrasters: ${zahlText(daten.skala[0], 2)}`,
       el('span.dk-farbbalken.bo-farbbalken', {

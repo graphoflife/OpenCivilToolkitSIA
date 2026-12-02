@@ -1,5 +1,5 @@
 ---
-erzeugt: 3904929e0d6b
+erzeugt: 654cc1273f1f
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -19,6 +19,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.bewehrungssuche.dicke]] – die duennste Platte suchen.
     - [[opencivil.bewehrungssuche.laengs]] – die Laengsbewehrung suchen.
 - [[opencivil.boeschung]] – die Stabilität einer Böschung, im Schnitt.
+    - [[opencivil.boeschung.halt]] – was Wände und Anker einem Gleitkörper entgegenhalten.
     - [[opencivil.boeschung.herleitung]] – wie eine Böschung ihre Rechnung aufschreibt.
     - [[opencivil.boeschung.isolinien]] – Linien gleichen Werts über einem Raster.
     - [[opencivil.boeschung.lamellen]] – ein Gleitkörper, in Lamellen geteilt.
@@ -26,6 +27,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.boeschung.nachweis]] – der Nachweis des Geländebruchs, je Gleitkreis, Gleitpolygon und Suchraster.
     - [[opencivil.boeschung.polygonsuche]] – vom gefundenen Kreis zu einem ungünstigeren Gleitpolygon.
     - [[opencivil.boeschung.pruefen]] – was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.
+    - [[opencivil.boeschung.rechner]] – womit jeder Gleitkörper einer Böschung gerechnet wird.
     - [[opencivil.boeschung.suche]] – der ungünstigste Gleitkreis eines Suchrasters.
     - [[opencivil.boeschung.verfahren]] – wie sicher ein Gleitkörper ist: nach Fellenius, Bishop oder Janbu.
     - [[opencivil.boeschung.werk]] – eine Böschung im Rechenwerk.

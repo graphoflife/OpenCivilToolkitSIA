@@ -1,5 +1,5 @@
 ---
-erzeugt: ed00d9e9450e
+erzeugt: f4e5a0585a09
 art: modul
 tags: [modul]
 ---
@@ -13,9 +13,10 @@ Der [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]]: eine Bös
 Knoten – ihre Schichten, je die Linie ihrer Oberkante mit den Werten ihres
 Bodens, ihr Grundwasserspiegel, die Gleitkreise von Hand, je ein
 Mittelpunkt mit seinem Radius, die Gleitpolygone von Hand, je ein
-Polygonzug, und die Suchraster, je ein Viereck mit der Zahl seiner
-Mittelpunkte und einem Bereich von Radien –, dazu das Verfahren der
-Kreise, die Zahlen des Nachweises und das Wasser. Als speicherbare Datenklasse wie die Wand aus
+Polygonzug, die Suchraster, je ein Viereck mit der Zahl seiner
+Mittelpunkte und einem Bereich von Radien, die Lasten auf dem Gelände, die
+Wände und die Anker, je eine Strecke von Knoten zu Knoten –, dazu das
+Verfahren der Kreise, die Zahlen des Nachweises und das Wasser. Als speicherbare Datenklasse wie die Wand aus
 Mauerwerk ([[opencivil.projekt.mauerwerk]]), mit dem Baukasten, der ohne
 Oberfläche zeichnet. Gerechnet wird in [[opencivil.boeschung]].
 
@@ -71,6 +72,19 @@ ausschliesst, wird nicht nachgewiesen; sein Gleitkörper begrenzt die
 Suche: jeder, der ganz oder zur Hälfte in ihm liegt, fällt weg (Plan vom
 2026-11-27; die Hälfte nach Vorgabe, nicht nachgeschlagen – siehe
 opencivil/boeschung/suche.py).
+
+
+## LASTEN, WÄNDE UND ANKER
+
+Eine Last wirkt lotrecht auf das Gelände, zwischen den x ihrer Enden, mit
+q = 10 kPa und veränderlich, bis man es ändert; veränderliche zählen
+γ_Q = 1.30-fach (SIA 260:2013, 4.4.3.4, Tabelle 1, Typ 3). Eine Wand geht
+von ihrem Kopf, dem oberen Ende, zum Fuss; ihr Widerstand ist gerechnet,
+mit M_Rd = 300 kNm/m und V_Rd = 500 kN/m, oder von Hand, R_d = 100 kN/m.
+Ein Anker geht von seinem Kopf bis zum Ende seines Verankerungskörpers,
+mit P_0 = 300 kN, γ_A = 1.0, R_k = 600 kN, γ_M = 1.35 – die untere
+Grenze von Gl. (57) –, s = 2 m und l_v = 5 m. Die Zahlen ohne Normstelle
+sind nach Vorgabe, nicht nachgeschlagen: ein Beispiel, das man ändert.
 
 ## Inhalt
 
@@ -166,6 +180,60 @@ Mittelpunkte je Richtung und der Bereich seiner Radien – siehe Dateikopf.
 - `suchen: bool = True` – Ob die Suche vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschiebt.
 - `polygon: bool = True` – Ob vom gefundenen Kreis aus ein ungünstigeres Gleitpolygon gesucht wird, nach Janbu.
 
+### BoeschungslastEintrag
+
+```python
+@dataclass
+class BoeschungslastEintrag(Beschreibung)
+```
+
+Eine Last auf dem Gelände, von Knoten zu Knoten: sie wirkt lotrecht zwischen den x der beiden.
+
+- `kennung: str = ''`
+- `von: str = ''`
+- `bis: str = ''`
+- `q: float = bereich(10.0, heisst='Last q', einheit=KPA, ab=0.0, zeichen='q')`
+- `art: Lastart = Lastart.VERAENDERLICH`
+
+### BoeschungswandEintrag
+
+```python
+@dataclass
+class BoeschungswandEintrag(Beschreibung)
+```
+
+Eine Wand, etwa ein Baugrubenabschluss, von Knoten zu Knoten – welcher
+oben liegt, ist ihr Kopf. Ihr Widerstand gerechnet, aus M_Rd und V_Rd,
+oder von Hand, R_d.
+
+- `kennung: str = ''`
+- `von: str = ''`
+- `bis: str = ''`
+- `widerstand: Wandwiderstand = Wandwiderstand.GERECHNET`
+- `M_Rd: float = bereich(300.0, heisst='Biegewiderstand M_Rd', einheit=KNM_PRO_M, ab=0…`
+- `V_Rd: float = bereich(500.0, heisst='Querkraftwiderstand V_Rd', einheit=KN_PRO_M, a…`
+- `R_d: float = bereich(100.0, heisst='Widerstand R_d', einheit=KN_PRO_M, ab=0.0, zei…`
+
+### BoeschungsankerEintrag
+
+```python
+@dataclass
+class BoeschungsankerEintrag(Beschreibung)
+```
+
+Ein vorgespannter Anker, von seinem Kopf (`von`) bis zum Ende seines
+Verankerungskörpers (`bis`) – im Schnitt eine Reihe, s auseinander.
+
+- `kennung: str = ''`
+- `von: str = ''`
+- `bis: str = ''`
+- `P_0: float = bereich(300.0, heisst='Festsetzkraft P_0', einheit=KN, ab=0.0, zeiche…`
+- `gamma_A: float = bereich(1.0, heisst='Ankerkraftbeiwert γ_A', ueber=0.0, zeichen='γ_A')`
+- `R_k: float = bereich(600.0, heisst='Tragwiderstand R_k', einheit=KN, ab=0.0, zeich…`
+- `gamma_M: float = bereich(1.35, heisst='Widerstandsbeiwert γ_M', ab=1.35, zeichen='γ_M')` – Nie unter 1.35: Gl. (57).
+- `abstand: float = bereich(2.0, heisst='Abstand der Anker s', einheit=M, ueber=0.0, zeic…`
+- `l_v: float = bereich(5.0, heisst='Länge des Verankerungskörpers l_v', einheit=M, u…`
+
 ### BoeschungEintrag
 
 ```python
@@ -188,10 +256,14 @@ Bauteile rechnen weiter.
 - `gleitkreise: List[GleitkreisEintrag] = field(default_factory=list)`
 - `polygone: List[GleitpolygonEintrag] = field(default_factory=list)`
 - `raster: List[SuchrasterEintrag] = field(default_factory=list)`
+- `lasten: List[BoeschungslastEintrag] = field(default_factory=list)`
+- `waende: List[BoeschungswandEintrag] = field(default_factory=list)`
+- `anker: List[BoeschungsankerEintrag] = field(default_factory=list)`
 - `verfahren: Lamellenverfahren = einer_von(KREISVERFAHREN, Lamellenverfahren.BISHOP)` – Wie ein Gleitkreis gerechnet wird – ein Gleitpolygon nach Janbu.
 - `gamma_phi: float = bereich(1.2, heisst='Partialfaktor γ_φ', ueber=0.0)`
 - `gamma_c: float = bereich(1.5, heisst='Partialfaktor γ_c', ueber=0.0)`
 - `gamma_cu: float = bereich(1.5, heisst='Partialfaktor γ_cu', ueber=0.0)`
+- `gamma_Q: float = bereich(1.3, heisst='Lastbeiwert γ_Q', ueber=0.0)`
 - `gamma_R: float = bereich(1.0, heisst='Widerstandsbeiwert γ_R', ab=1.0)` – Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2.
 - `wasser: str = materialfeld('fluessigkeit')` – Die Kennung des Grundwassers, einer Flüssigkeit – nur mit Grundwasserspiegel gebraucht.
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
@@ -257,6 +329,34 @@ Ein Suchraster im Viereck dieser Ecken, der Reihe nach – zwei Orte
 Ecken. Die Felder als Stichwort: `n_x`, `n_y`, `r_min` und
 `r_max` in m, `n_r`, `t_min` in m, `suchen`, `polygon`.
 
+#### BoeschungEintrag.last
+
+```python
+def last(self, von: Ort, bis: Ort, **felder: Any) -> BoeschungslastEintrag
+```
+
+Eine Last auf dem Gelände zwischen den x dieser Orte – als
+Stichwort `q` in kPa und `art`, ständig oder veränderlich.
+
+#### BoeschungEintrag.wand
+
+```python
+def wand(self, kopf: Ort, fuss: Ort, **felder: Any) -> BoeschungswandEintrag
+```
+
+Eine Wand von `kopf` zu `fuss` – als Stichwort `widerstand`,
+gerechnet oder von Hand, `M_Rd` in kNm/m, `V_Rd` und `R_d` in kN/m.
+
+#### BoeschungEintrag.vorgespannter_anker
+
+```python
+def vorgespannter_anker(self, kopf: Ort, ende: Ort, **felder: Any) -> BoeschungsankerEintrag
+```
+
+Ein Anker von `kopf` bis `ende`, dem Ende seines
+Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
+`gamma_A`, `gamma_M`, `abstand` und `l_v` in m.
+
 
 ## Konstanten
 
@@ -266,6 +366,7 @@ Ecken. Die Felder als Stichwort: `n_x`, `n_y`, `r_min` und
 
 ## Braucht
 
+- [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.geotechnik.verhalten]]
