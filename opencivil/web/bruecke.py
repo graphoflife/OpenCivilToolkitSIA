@@ -77,6 +77,15 @@ steht nach dem naechsten Lauf der Bruecke im Manifest. Darum liegt das
 Manifest auch im Paket, an seinem Platz neben ``opencivil/``: die Konsole
 liest es im Browser wie auf dem Rechner.
 
+UND DER HAFTUNGSAUSSCHLUSS:
+Er steht im Kern (:mod:`opencivil.haftung`) und muss doch da sein, bevor der
+Kern geladen ist: wer die Seite zum ersten Mal oeffnet, liest ihn, waehrend
+Python laedt. Darum schreibt ihn die Bruecke in die Seite wie die Marken,
+zwischen eigene Kommentare: in den Ladeschirm Urheber, Adresse und den
+kurzen Satz (:func:`urheber`), nach ihm den ganzen Text als Vorlage mit
+seiner Fassung (:func:`haftung`). Die Oberflaeche liest ihn dort
+(``web/js/haftung.js``) und fragt den Kern nicht danach.
+
 WARUM ALLE DATEIEN UND NICHT NUR DIE GEBRAUCHTEN:
 Man koennte die Liste auf das beschraenken, was :mod:`opencivil.web.dienst`
 einbindet. Dann muesste die Regel aber bei jeder neuen Einbindung nachgezogen
@@ -85,17 +94,19 @@ Kilobyte sind der bessere Handel.
 
 AUFRUF::
 
-    python3 -m opencivil.web.bruecke    # schreibt web/kern/, die Marken in web/index.html und sw.js
+    python3 -m opencivil.web.bruecke    # schreibt web/kern/, Marken und Haftung in web/index.html, sw.js
 """
 
 from __future__ import annotations
 
 import functools
 import hashlib
+import html
 import json
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from opencivil import haftung as haftungstext
 from opencivil.notizbuch import erzeugen, tresor
 
 WURZEL = Path(__file__).resolve().parents[2]
@@ -125,6 +136,13 @@ ANFANG = f"<!-- {_MARKEN} -->"
 ENDE = "<!-- Ende der Versionsmarken -->"
 SW_ANFANG = f"// {_MARKEN}"
 SW_ENDE = "// Ende der Versionsmarken"
+# Und zwischen diesen den Haftungsausschluss (:mod:`opencivil.haftung`): im
+# Ladeschirm den Urheber, nach ihm den ganzen Text.
+_GESCHRIEBEN = "geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern"
+URHEBER_ANFANG = f"<!-- Urheber: {_GESCHRIEBEN} -->"
+URHEBER_ENDE = "<!-- Ende des Urhebers -->"
+HAFTUNG_ANFANG = f"<!-- Haftungsausschluss: {_GESCHRIEBEN} -->"
+HAFTUNG_ENDE = "<!-- Ende des Haftungsausschlusses -->"
 
 
 def kerndateien() -> List[str]:
@@ -337,6 +355,45 @@ def versionsmarken_schreiben(seite: Path | None = None) -> Path:
                       versionsmarken())
 
 
+def urheber() -> str:
+    """Was im Ladeschirm unter der Marke steht: von wem, die Adresse, darunter der kurze Satz."""
+    e = html.escape
+    return (f'  <p class="lade-autor">von {e(haftungstext.URHEBER)}<br>{e(haftungstext.EMAIL)}</p>\n'
+            f'  <p class="lade-haftung">{e(haftungstext.KURZ)}</p>\n')
+
+
+def haftung() -> str:
+    """
+    Der ganze Haftungsausschluss als Vorlage, die die Seite nicht zeigt, bis
+    ``web/js/haftung.js`` sie in ein Fenster legt -- mit seiner Fassung:
+    welche jemand bestaetigt hat, merkt sich der Browser.
+    """
+    e = html.escape
+    adresse = e(haftungstext.EMAIL)
+    zeilen = [
+        f'<template id="haftung" data-fassung="{haftungstext.fassung()}">',
+        f'  <p class="haftung-urheber">OpenCivilToolkitSIA ist von {e(haftungstext.URHEBER)}, '
+        f'erreichbar unter <a href="mailto:{adresse}">{adresse}</a>.</p>',
+        "  <h3>Haftungsausschluss</h3>",
+        *(f"  <p>{e(absatz)}</p>" for absatz in haftungstext.ABSAETZE),
+        "</template>",
+    ]
+    return "".join(f"{zeile}\n" for zeile in zeilen)
+
+
+def haftung_stimmt() -> bool:
+    """Ob Urheber und Haftungsausschluss in der Seite dem Kern entsprechen."""
+    return (_zerlegen(SEITE, URHEBER_ANFANG, URHEBER_ENDE)[1] == urheber()
+            and _zerlegen(SEITE, HAFTUNG_ANFANG, HAFTUNG_ENDE)[1] == haftung())
+
+
+def haftung_schreiben(seite: Path | None = None) -> Path:
+    """Ersetzt Urheber und Haftungsausschluss in der Seite; alles ausserhalb ihrer Kommentare bleibt."""
+    ziel = Path(seite) if seite is not None else SEITE
+    _einsetzen(ziel, URHEBER_ANFANG, URHEBER_ENDE, urheber())
+    return _einsetzen(ziel, HAFTUNG_ANFANG, HAFTUNG_ENDE, haftung())
+
+
 def vorrat() -> dict:
     """
     Was der Service Worker in seinen Speicher legt, damit die Seite auch ohne
@@ -408,16 +465,16 @@ def _einsetzen(datei: Path, anfang: str, ende: str, block: str) -> Path:
 
 def _zerlegen(datei: Path, anfang: str, ende: str) -> Tuple[str, str, str]:
     """
-    Die Datei in drei Stuecke: bis und mit dem Anfangskommentar, die Marken,
-    ab dem Endkommentar. Fehlt ein Kommentar, bricht es ab -- still nichts zu
-    schreiben hiesse, die alten Marken blieben stehen.
+    Die Datei in drei Stuecke: bis und mit dem Anfangskommentar, was die
+    Bruecke dazwischen schreibt, ab dem Endkommentar. Fehlt ein Kommentar,
+    bricht es ab -- still nichts zu schreiben hiesse, das Alte bliebe stehen.
     """
     zeilen = datei.read_text(encoding="utf-8").splitlines(keepends=True)
     try:
         von = next(i for i, zeile in enumerate(zeilen) if zeile.strip() == anfang)
         bis = next(i for i, zeile in enumerate(zeilen) if zeile.strip() == ende and i > von)
     except StopIteration:
-        raise ValueError(f"{datei}: Anfang oder Ende der Versionsmarken fehlt.") from None
+        raise ValueError(f"{datei}: der Kommentar «{anfang}» oder «{ende}» fehlt.") from None
     return "".join(zeilen[:von + 1]), "".join(zeilen[von + 1:bis]), "".join(zeilen[bis:])
 
 
@@ -439,6 +496,8 @@ if __name__ == "__main__":
     seite = versionsmarken_schreiben()
     print(f"{seite.relative_to(WURZEL)}: Marken für {len(stilblaetter())} Stilblätter und "
           f"{len(tafeldateien())} Dateien")
+    haftung_schreiben()
+    print(f"{seite.relative_to(WURZEL)}: Haftungsausschluss in der Fassung {haftungstext.fassung()}")
     sw = vorrat_schreiben()
     print(f"{sw.relative_to(WURZEL)}: Vorrat aus "
           f"{len(stilblaetter()) + len(tafeldateien())} Dateien mit Marke "

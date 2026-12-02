@@ -5527,3 +5527,7 @@ Alle geführten Nachweise sind erfüllt.
 | Pressung aus Erstbelastung | $q_E$ | $196$ | kN/m² | Vorgabe |
 | Pressung aus Wiederbelastung | $q_W$ | $24$ | kN/m² | Vorgabe |
 | Zulässige Setzung, je Bauwerk festzulegen | $s_{zul}$ | $25$ | mm | Vorgabe |
+
+## Haftungsausschluss
+
+Gerechnet mit OpenCivilToolkitSIA von Stefan Beeler, beelerst@pm.me. Ein Prototyp ohne Gewähr: die Verantwortung für die Ergebnisse trägt, wer sie verwendet.

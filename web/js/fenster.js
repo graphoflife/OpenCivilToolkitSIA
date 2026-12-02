@@ -16,8 +16,8 @@
  * Schliessen: mit ×, mit Escape oder mit einem Klick neben das Fenster.
  *
  * Was eine Antwort braucht, bevor es weitergeht -- ein neues Material, eine
- * Rückfrage --, steht in einem Fenster über der ganzen Seite
- * (`dialogFenster`), mit demselben Kopf.
+ * Rückfrage, der Haftungsausschluss beim ersten Öffnen --, steht in einem
+ * Fenster über der ganzen Seite (`dialogFenster`), mit demselben Kopf.
  */
 
 import { el, ersetzen } from './dom.js';
@@ -76,6 +76,7 @@ export function fenster({
   ]);
 }
 
+/** Der Kopf eines Fensters -- ohne `schliessen` ohne ×. */
 function fensterkopf({
   titel, zeichen, zusatz, hilfe = null, schliessen,
 }) {
@@ -86,9 +87,9 @@ function fensterkopf({
       zusatz ? el('span.fenster-zusatz', { text: zusatz }) : null,
     ]),
     hilfe,
-    el('button.fenster-zu', {
+    schliessen ? el('button.fenster-zu', {
       type: 'button', text: '×', title: 'Schliessen (Esc)', on: { click: schliessen },
-    }),
+    }) : null,
   ]);
 }
 
@@ -96,17 +97,22 @@ function fensterkopf({
  * Ein Fenster über der ganzen Seite, das erst zugeht, wenn man es schliesst:
  * mit ×, Esc oder einem Klick daneben. Danach ist es weg. `klasse` ist die
  * eigene Klasse, `.materialwahl`; `inhalt(schliessen)` baut, was darin
- * steht -- ein Knopf darin schliesst es mit `schliessen()`.
+ * steht -- ein Knopf darin schliesst es mit `schliessen()`. Ein
+ * `zwingend`es schliesst nur ein solcher Knopf: ohne ×, Esc und Klick
+ * daneben.
  */
 export function dialogFenster({
-  titel, zeichen, zusatz, klasse, inhalt,
+  titel, zeichen, zusatz, klasse, inhalt, zwingend = false,
 }) {
   const dialog = el(`dialog.fenster.dialogfenster${klasse}`, { 'aria-label': titel });
   const schliessen = () => dialog.close();
   dialog.addEventListener('close', () => dialog.remove());
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) schliessen(); });
+  if (zwingend) dialog.addEventListener('cancel', (e) => e.preventDefault());
+  else dialog.addEventListener('click', (e) => { if (e.target === dialog) schliessen(); });
   dialog.append(
-    fensterkopf({ titel, zeichen, zusatz, schliessen }),
+    fensterkopf({
+      titel, zeichen, zusatz, schliessen: zwingend ? null : schliessen,
+    }),
     el('div.fenster-inhalt', {}, inhalt(schliessen)),
   );
   document.body.append(dialog);

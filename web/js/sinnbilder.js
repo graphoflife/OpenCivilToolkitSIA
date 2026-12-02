@@ -191,6 +191,12 @@ const ZEICHEN = {
       + '2.5 10.6 5 10.1 5.8 8.4 4.3 6.3 6.3 4.3 8.4 5.8z'],
     kreise: [[12, 12, 3]],
   },
+  // Über und Haftung: ein i im Kreis -- was man wissen muss, bevor man rechnet.
+  haftung: {
+    pfade: ['M12 10.5v7'],
+    kreise: [[12, 12, 9.5]],
+    voll: [[12, 7, 1.3]],
+  },
 
   // -- Die Kacheln der Eingaben: Durchstanzen, Grundbruch, Setzung, Pfahl,
   //    Erdbeben. Was die Gruppe beschreibt, im Schnitt oder von oben. ------

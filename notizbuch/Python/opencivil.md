@@ -1,5 +1,5 @@
 ---
-erzeugt: 91e3b307e841
+erzeugt: 9e51bba3dce1
 art: modul
 tags: [modul]
 ---
@@ -59,6 +59,7 @@ alldem die Formelsammlung und diese Seiten.
 - [[opencivil.ergebnis]] – ein gerechnetes Projekt, wie man es ohne Oberflaeche braucht.
 - [[opencivil.fachwerkmodell]] – Fachwerkmodelle einer Scheibe, eben.
 - [[opencivil.geotechnik]] – Nachweise im Baugrund.
+- [[opencivil.haftung]] – wer das Werkzeug gemacht hat und was es nicht verspricht.
 - [[opencivil.holzbau]] – ein gezeichneter Querschnitt aus Holz nach SIA 265:2012.
 - [[opencivil.konsole]] – Python im Browser, für die App «Python».
 - [[opencivil.material]] – die Baustoffe: Beton, Betonstahl, Baustahl, Spannstahl, Holz,

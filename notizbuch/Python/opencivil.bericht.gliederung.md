@@ -1,5 +1,5 @@
 ---
-erzeugt: ce8a76021cd4
+erzeugt: e070499bb4aa
 art: modul
 tags: [modul]
 ---
@@ -10,7 +10,8 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Legt fest, was im Bericht steht und in welcher Folge: die Herleitung, die
-Formelsammlung, die Nachweise je Platte, die Werte, die fehlenden Eingaben. Als
+Formelsammlung, die Nachweise je Platte, die Werte, die fehlenden Eingaben,
+zum Schluss Urheber und Haftungsausschluss in einem Satz. Als
 [[opencivil.core.protokoll#Protokoll|Protokoll]], aus denselben Bloecken, aus denen schon die Herleitung
 besteht. Konsole und LaTeX-Dokument setzen nur noch dieses eine Protokoll,
 jede mit ihrer Tafel.
@@ -113,6 +114,7 @@ steht unter seiner Tabelle.
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.wert]]
+- [[opencivil.haftung]]
 - [[opencivil.projekt]]
 
 ## Gebraucht von

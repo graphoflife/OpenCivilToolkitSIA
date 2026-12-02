@@ -7,6 +7,36 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-02 · Haftungsausschluss und Urheber (Schritt 16)
+
+Wer die Seite zum ersten Mal öffnet, sieht ein Fenster mit dem
+Haftungsausschluss; bedienen lässt sie sich erst nach «Verstanden». Im
+Ladeschirm stehen unter «von Stefan Beeler» die Adresse und ein kurzer
+Satz, «Über» in der Fussleiste zeigt alles jederzeit, und jeder Bericht
+schliesst mit Urheber und kurzem Satz.
+
+- **Eine Stelle:** `opencivil/haftung.py` hält Urheber, Adresse, den
+  kurzen Satz und die Absätze. Die Brücke schreibt sie in `index.html`
+  wie die Versionsmarken, zwischen eigene Kommentare: in den Ladeschirm
+  Urheber und Satz, nach ihm den ganzen Text als `<template>` mit seiner
+  Fassung. So steht er da, bevor Python geladen ist, und `haftung.js`
+  fragt den Kern nicht danach. Ein Test merkt, wenn die Seite hinter dem
+  Kern zurückbleibt.
+- **Die Fassung** ist eine Marke über den ganzen Text. Der Browser merkt
+  sich, welche bestätigt ist (`opencivil.haftung`); ein geändertes Wort
+  fragt wieder. «Alles zurücksetzen» nimmt die Bestätigung mit weg: die
+  Seite beginnt wie beim ersten Besuch.
+- **Nur «Verstanden» schliesst** das Fenster: ohne ×, Esc und Klick
+  daneben (`dialogFenster` kennt dafür `zwingend`). Zweimal Esc schliesst
+  ein Fenster im Browser trotzdem; dann geht es gleich wieder auf.
+- **Nichts an fremde Server:** Der letzte Absatz sagt es, geprüft am Code:
+  die Seite fragt nur, ob unter `api/katalog` ein eigener Server antwortet,
+  mit leerem Inhalt. Ein Test sucht in Skripten, Stilen und Seite nach
+  Adressen fremder Server; ausser den Namensräumen von SVG und MathML
+  steht keine darin.
+- **Offen** (TODO): ob der Satz im Bericht bleibt und welche Lizenz das
+  Repo bekommt.
+
 ## 2026-12-02 · Böschung: unendlich lange Böschung (Schritt 15g)
 
 Oben im Fenster einer Böschung steht ein Schalter [beliebig | unendlich

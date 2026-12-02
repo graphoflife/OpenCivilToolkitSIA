@@ -40,6 +40,14 @@ Kein Fremdpaket, nirgends — es genügt ein `python3`. KaTeX, Pyodide und die
 Schrift JetBrains Mono liegen unter `web/vendor/` bei, damit die Seite
 ohne fremden Dienst auskommt; dazu numpy und pandas für die App «Python».
 
+## Ohne Gewähr
+
+Ein Prototyp von Stefan Beeler, beelerst@pm.me, ohne Gewähr: die
+Verantwortung für die Ergebnisse trägt, wer sie verwendet. Den ganzen
+Haftungsausschluss zeigt die Seite beim ersten Öffnen und unter «Über»;
+er steht an einer Stelle, `opencivil/haftung.py`, und jeder Bericht
+schliesst mit dem kurzen Satz daraus.
+
 ## In Python, ohne Oberfläche
 
 ```python
@@ -348,8 +356,9 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `bericht/` | der Bericht als Blöcke (`gliederung`), gesetzt als Konsolentext, LaTeX-Dokument (PDF, sobald eine TeX-Maschine da ist) und Markdown; die Zusammenfassung je Platte |
 | `projekt/` | speicherbare Projektbeschreibung (`eintraege`, `platte`, `querschnittsanalyse`, `balkensystem`, `balkensystem3d`, `grundbruch`, `setzung`, `pfahl`, `erdbeben`, `skript`, `projekt`), was eine Datei von früher anders schreibt (`frueher`), und was daraus gebaut wird (`aufbau`) |
 | `ergebnis.py` | ein gerechnetes Projekt: Zusammenfassung, Bericht, LaTeX, Markdown, Analysen |
+| `haftung.py` | von wem das Werkzeug ist und der Haftungsausschluss, an einer Stelle: Seite, Ladeschirm und Bericht lesen ihn hier |
 | `notizbuch/` | das Notizbuch: Formel-, Themen- und Python-Seiten für Obsidian und die Dokumentation der Seite (`formelseiten`, `bibliothek`), geschrieben ohne Handgeschriebenes anzufassen (`tresor`) |
-| `web/bruecke.py` | was der Browser lädt: das Verzeichnis und das Paket des Kerns, die Seiten des Notizbuchs, die Versionsmarken |
+| `web/bruecke.py` | was der Browser lädt: das Verzeichnis und das Paket des Kerns, die Seiten des Notizbuchs, die Versionsmarken, der Haftungsausschluss in der Seite |
 | `web/api.py` | Lösung, Mitschrift und Zusammenfassung als JSON |
 | `web/diagrammdaten.py` | die Punktfolgen der Diagramme als JSON |
 | `web/balkendaten.py` | was die Oberfläche von einem Balkensystem zeigt, eben oder im Raum: Übersicht und Verläufe |
@@ -371,6 +380,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `sw.js`, `web/js/offline.js`, `web/manifest.webmanifest` | die Seite ohne Netz und als App: der Service Worker, wo er angemeldet wird, was ein installiertes Fenster zeigt |
 | `web/js/` | Oberfläche in reinem JavaScript, ohne Bauschritt |
 | `web/js/kapitel.js`, `fenster.js`, `sinnbilder.js`, `nachweise.js` | die Kapitel der Platte als Knöpfe mit Zeichen, ihre Eingaben in einem Fenster über der Tafel |
+| `web/js/haftung.js` | der Haftungsausschluss beim ersten Öffnen, bis «Verstanden», und unter «Über» in der Fussleiste |
 | `web/js/cad_*.js` | das Zeichenfenster, allgemein: Ansicht, Knoten und Elemente, Punkteingabe, Befehle, Auswahl, die Seitenleiste neben der Zeichnung; im Raum die Ansichten, das Drehen und die Arbeitsebene (`cad_raum.js`) |
 | `web/js/qa_zeichnung.js`, `qa_uebersicht.js`, `qa_vorlagen.js` | was es in der Querschnittsanalyse zeichnet, die Liste darunter und die Werkzeuge, die an einem Punkt einsetzen: Stahlprofil, Blechverbunddecke, Vorlage |
 | `web/js/querschnittsanalyse.js`, `qa_diagramme.js` | ihre übrige Eingabe und ihre Diagramme |

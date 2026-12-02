@@ -1,0 +1,66 @@
+"""
+opencivil/haftung.py -- wer das Werkzeug gemacht hat und was es nicht verspricht.
+
+VERANTWORTUNG:
+Der Haftungsausschluss steht hier und nur hier (Benutzer, 2026-11-27). Die
+Brücke (:mod:`opencivil.web.bruecke`) schreibt ihn in ``web/index.html``: in
+den Ladeschirm Urheber, Adresse und den kurzen Satz, nach ihm den ganzen
+Text mit seiner Fassung -- für das Fenster beim ersten Öffnen und für
+«Über» (``web/js/haftung.js``). So steht er da, bevor der Rechenkern
+geladen ist. Der Bericht schliesst mit Urheber und kurzem Satz
+(:mod:`opencivil.bericht.gliederung`): er geht oft an Dritte.
+
+DIE FASSUNG:
+Eine Marke über alles, was hier steht (:func:`fassung`). Wer «Verstanden»
+drückt, bestätigt diese Fassung; ändert sich ein Wort, fragt die Seite neu.
+
+WAS ER VERMAG:
+Kein Text schliesst jede Haftung aus: für Absicht und grobe Fahrlässigkeit
+lässt sie sich nach Schweizer Recht nicht im Voraus wegbedingen (Art. 100
+Abs. 1 OR); er deckt vor allem die leichte Fahrlässigkeit. Er wirkt am
+besten, wenn man ihn vor dem Gebrauch sieht und bestätigt -- darum das
+Fenster beim ersten Öffnen. Rechtsberatung ist das nicht: ob eine
+Fachperson des Rechts ihn ansieht, entscheidet der Benutzer.
+
+WAS MAN EINGIBT:
+Der letzte Absatz sagt, dass Eingaben den eigenen Rechner nicht verlassen.
+Geprüft am 2026-12-02 (``web/js/api.js``): die Seite fragt einmal, ob unter
+``api/katalog`` ein Server antwortet, mit leerem Inhalt; antwortet keiner --
+auf GitHub Pages nie --, rechnet Python im Browser. Projekte gehen nur an
+einen Server, den man selbst mit ``start_ui.py`` gestartet hat. Ändert sich
+das, muss der Absatz mit.
+"""
+
+from __future__ import annotations
+
+import hashlib
+
+#: Von wem das Werkzeug ist, und die Adresse dafür.
+URHEBER = "Stefan Beeler"
+EMAIL = "beelerst@pm.me"
+
+#: Der kurze Satz: im Ladeschirm und am Schluss des Berichts.
+KURZ = "Ein Prototyp ohne Gewähr: die Verantwortung für die Ergebnisse trägt, wer sie verwendet."
+
+#: Der ganze Haftungsausschluss, Absatz um Absatz -- in eigenen Worten, wie im Plan vom 2026-11-27.
+ABSAETZE = (
+    "OpenCivilToolkitSIA ist ein unentgeltlicher Prototyp und noch in Entwicklung. Für die Richtigkeit, "
+    "die Vollständigkeit und die Aktualität seiner Ergebnisse gibt es keine Gewähr.",
+    "Die Ergebnisse ersetzen keine Prüfung durch eine Fachperson. Die Verantwortung für Bemessung, "
+    "Ausführung und Prüfung trägt, wer sie verwendet.",
+    "Massgebend sind die Normen und Quellen im Original; die Verweise im Werkzeug ersetzen sie nicht.",
+    "Jede Haftung für Schäden aus der Nutzung ist ausgeschlossen, soweit das Gesetz es zulässt.",
+    "Was man eingibt, verlässt den eigenen Rechner nicht: die Seite rechnet im Browser oder mit einem "
+    "Server, den man selbst gestartet hat, und schickt nichts an fremde Server.",
+)
+
+
+def fassung() -> str:
+    """Die Marke des ganzen Textes: die ersten zwölf Zeichen von SHA-256 über alles, was hier steht."""
+    text = "\n".join((URHEBER, EMAIL, KURZ, *ABSAETZE))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def schlusssatz() -> str:
+    """Was am Schluss des Berichts steht: womit und von wem gerechnet, dazu der kurze Satz."""
+    return f"Gerechnet mit OpenCivilToolkitSIA von {URHEBER}, {EMAIL}. {KURZ}"

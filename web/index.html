@@ -13,8 +13,8 @@
   <!-- Versionsmarken: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
   <link rel="stylesheet" href="./css/10-grundlage.css?v=5e5d9fbde1e3">
   <link rel="stylesheet" href="./css/20-seite.css?v=3cbc325c79a1">
-  <link rel="stylesheet" href="./css/30-eingaben.css?v=5bc41d68e1d3">
-  <link rel="stylesheet" href="./css/40-bericht.css?v=9260c2489f98">
+  <link rel="stylesheet" href="./css/30-eingaben.css?v=77255368a548">
+  <link rel="stylesheet" href="./css/40-bericht.css?v=09657933394f">
   <link rel="stylesheet" href="./css/50-schmal.css?v=fd221b20ca93">
   <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=e91042c03336">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=5c29ff90c1e1">
@@ -26,7 +26,7 @@
       "./js/ablage.js": "./js/ablage.js?v=84cbb1c2e67e",
       "./js/achsen.js": "./js/achsen.js?v=aced8f358043",
       "./js/api.js": "./js/api.js?v=7a8158cf5424",
-      "./js/app.js": "./js/app.js?v=b0a9990a1352",
+      "./js/app.js": "./js/app.js?v=1a42ff0c4e86",
       "./js/apps.js": "./js/apps.js?v=b428ebbaf445",
       "./js/arten.js": "./js/arten.js?v=5ccba1073a48",
       "./js/balkensystem.js": "./js/balkensystem.js?v=1022d26d8dad",
@@ -74,13 +74,14 @@
       "./js/fachwerkmodell.js": "./js/fachwerkmodell.js?v=f02656bd1ea8",
       "./js/faelle.js": "./js/faelle.js?v=885d9e2cebcf",
       "./js/fallantwort.js": "./js/fallantwort.js?v=cab91f08ea3e",
-      "./js/fenster.js": "./js/fenster.js?v=0ba50fee6156",
+      "./js/fenster.js": "./js/fenster.js?v=e94a142b30ff",
       "./js/fw_bild.js": "./js/fw_bild.js?v=2f8b744a37cc",
       "./js/fw_suche.js": "./js/fw_suche.js?v=08c6baa9beb7",
       "./js/fw_zeichnung.js": "./js/fw_zeichnung.js?v=dc77c5675011",
       "./js/gb_skizze.js": "./js/gb_skizze.js?v=8db8036c670a",
       "./js/gb_zeichnung.js": "./js/gb_zeichnung.js?v=6895f6dc6243",
       "./js/grundbruch.js": "./js/grundbruch.js?v=1484f761f325",
+      "./js/haftung.js": "./js/haftung.js?v=3843186884b2",
       "./js/kapitel.js": "./js/kapitel.js?v=6a5334edfc19",
       "./js/kern.js": "./js/kern.js?v=68a4e9aaa723",
       "./js/kern_arbeiter.js": "./js/kern_arbeiter.js?v=ee8603262c6b",
@@ -128,7 +129,7 @@
       "./js/qa_zeichnung.js": "./js/qa_zeichnung.js?v=9372c6fc0067",
       "./js/querschnittsanalyse.js": "./js/querschnittsanalyse.js?v=8512610ee8d1",
       "./js/setzung.js": "./js/setzung.js?v=21db1c68db33",
-      "./js/sinnbilder.js": "./js/sinnbilder.js?v=975af796b02e",
+      "./js/sinnbilder.js": "./js/sinnbilder.js?v=9813a1de6a88",
       "./js/sinnbilder_boeschung.js": "./js/sinnbilder_boeschung.js?v=e375c2d6f083",
       "./js/sinnbilder_mauerwerk.js": "./js/sinnbilder_mauerwerk.js?v=7ad7af700972",
       "./js/spannungsbild.js": "./js/spannungsbild.js?v=5bf6ce4eb080",
@@ -136,8 +137,8 @@
       "./js/variablen.js": "./js/variablen.js?v=7d43b6f38cd9",
       "./js/zeichnen.js": "./js/zeichnen.js?v=da6e8eec5dc8",
       "./js/zustand.js": "./js/zustand.js?v=3385a39c0f84",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=436a6b2c85f5",
-      "./kern/quellen.json": "./kern/quellen.json?v=df6a7f911b68"
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=902e02c671ce",
+      "./kern/quellen.json": "./kern/quellen.json?v=a2700e5385af"
     }
   }
   </script>
@@ -154,11 +155,15 @@
 <!--
   Der Ladeschirm steht im HTML und nicht im JavaScript: Pyodide braucht ein
   paar Sekunden, und die will niemand vor einer leeren Seite verbringen.
-  app.js nimmt ihn weg, sobald der Kern antwortet.
+  app.js nimmt ihn weg, sobald der Kern antwortet. Urheber und kurzen Satz
+  schreibt die Brücke aus opencivil/haftung.py.
 -->
 <div id="ladeschirm" class="ladeschirm">
   <div class="lade-marke">Open<span>CivilToolkit</span><em>SIA</em></div>
-  <p class="lade-autor">von Stefan Beeler</p>
+  <!-- Urheber: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
+  <p class="lade-autor">von Stefan Beeler<br>beelerst@pm.me</p>
+  <p class="lade-haftung">Ein Prototyp ohne Gewähr: die Verantwortung für die Ergebnisse trägt, wer sie verwendet.</p>
+  <!-- Ende des Urhebers -->
   <div class="lade-balken"><i></i></div>
   <p id="ladetext">Rechenkern wird gesucht …</p>
   <p class="lade-fussnote">
@@ -167,6 +172,20 @@
     und die Seite geht auch ohne Netz auf.
   </p>
 </div>
+
+<!-- Der ganze Haftungsausschluss, aus opencivil/haftung.py: beim ersten Öffnen
+     und unter «Über» legt ihn haftung.js in ein Fenster. -->
+<!-- Haftungsausschluss: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
+<template id="haftung" data-fassung="598a6b3eb004">
+  <p class="haftung-urheber">OpenCivilToolkitSIA ist von Stefan Beeler, erreichbar unter <a href="mailto:beelerst@pm.me">beelerst@pm.me</a>.</p>
+  <h3>Haftungsausschluss</h3>
+  <p>OpenCivilToolkitSIA ist ein unentgeltlicher Prototyp und noch in Entwicklung. Für die Richtigkeit, die Vollständigkeit und die Aktualität seiner Ergebnisse gibt es keine Gewähr.</p>
+  <p>Die Ergebnisse ersetzen keine Prüfung durch eine Fachperson. Die Verantwortung für Bemessung, Ausführung und Prüfung trägt, wer sie verwendet.</p>
+  <p>Massgebend sind die Normen und Quellen im Original; die Verweise im Werkzeug ersetzen sie nicht.</p>
+  <p>Jede Haftung für Schäden aus der Nutzung ist ausgeschlossen, soweit das Gesetz es zulässt.</p>
+  <p>Was man eingibt, verlässt den eigenen Rechner nicht: die Seite rechnet im Browser oder mit einem Server, den man selbst gestartet hat, und schickt nichts an fremde Server.</p>
+</template>
+<!-- Ende des Haftungsausschlusses -->
 
 <header class="kopfleiste">
   <div class="marke">Open<span>CivilToolkit</span><em>SIA</em></div>
@@ -270,6 +289,8 @@
 
 <footer class="fussleiste">
   <span id="kernanzeige" class="kernanzeige" title="Wo gerechnet wird"></span>
+  <button id="btn-ueber" class="fuss-knopf" type="button"
+          title="Von wem das Werkzeug ist, und der Haftungsausschluss">Über</button>
 </footer>
 
 <div id="melder" class="melder" aria-live="polite"></div>

@@ -139,6 +139,11 @@ dialog.dialogfenster .fenster-kopf { top: 0; }
 .einstellungen h3 { margin: 0 0 6px; font-size: 13px; }
 .einstellungen p { margin: 0 0 10px; font-size: 13px; }
 .einstellungen-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Der Haftungsausschluss, beim ersten Öffnen und unter «Über» (haftung.js). */
+dialog.dialogfenster.haftung { width: min(560px, calc(100vw - 24px)); }
+.haftung h3 { margin: 14px 0 6px; font-size: 13px; }
+.haftung p { margin: 0 0 8px; font-size: 13px; line-height: 1.5; }
+.haftung-knoepfe { display: flex; justify-content: flex-end; margin-top: 14px; }
 /* Die Rückfrage: der Satz, darunter je Wahl ihr Knopf und was er bewirkt. */
 .rueckfrage-text { margin: 0 0 12px; font-size: 13px; }
 .rueckfrage-wahl {

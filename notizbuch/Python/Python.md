@@ -1,5 +1,5 @@
 ---
-erzeugt: 3d109d55b6a6
+erzeugt: 0c60dd64c669
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -116,6 +116,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.geotechnik.tragfaehigkeit]] – die Tragfähigkeitsfaktoren N_q und N_c.
     - [[opencivil.geotechnik.verhalten]] – wie ein Boden traegt.
     - [[opencivil.geotechnik.wasser]] – die Raumlast des Grundwassers, aus seiner Flüssigkeit.
+  - [[opencivil.haftung]] – wer das Werkzeug gemacht hat und was es nicht verspricht.
 - [[opencivil.holzbau]] – ein gezeichneter Querschnitt aus Holz nach SIA 265:2012.
     - [[opencivil.holzbau.gleichungen]] – die Gleichungen von SIA 265:2012, 4.2, ohne Rechenwerk.
     - [[opencivil.holzbau.querschnitt]] – ein gezeichneter Querschnitt aus Holz.

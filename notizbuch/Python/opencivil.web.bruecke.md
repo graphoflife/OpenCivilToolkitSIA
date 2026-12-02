@@ -1,5 +1,5 @@
 ---
-erzeugt: 49904065d1dd
+erzeugt: 2c292f4997ce
 art: modul
 tags: [modul]
 ---
@@ -97,6 +97,17 @@ Manifest auch im Paket, an seinem Platz neben `opencivil/`: die Konsole
 liest es im Browser wie auf dem Rechner.
 
 
+## UND DER HAFTUNGSAUSSCHLUSS
+
+Er steht im Kern ([[opencivil.haftung]]) und muss doch da sein, bevor der
+Kern geladen ist: wer die Seite zum ersten Mal oeffnet, liest ihn, waehrend
+Python laedt. Darum schreibt ihn die Bruecke in die Seite wie die Marken,
+zwischen eigene Kommentare: in den Ladeschirm Urheber, Adresse und den
+kurzen Satz ([[opencivil.web.bruecke#urheber|urheber]]), nach ihm den ganzen Text als Vorlage mit
+seiner Fassung ([[opencivil.web.bruecke#haftung|haftung]]). Die Oberflaeche liest ihn dort
+(`web/js/haftung.js`) und fragt den Kern nicht danach.
+
+
 ## WARUM ALLE DATEIEN UND NICHT NUR DIE GEBRAUCHTEN
 
 Man koennte die Liste auf das beschraenken, was [[opencivil.web.dienst]]
@@ -109,7 +120,7 @@ Kilobyte sind der bessere Handel.
 
 
 ```
-python3 -m opencivil.web.bruecke    # schreibt web/kern/, die Marken in web/index.html und sw.js
+python3 -m opencivil.web.bruecke    # schreibt web/kern/, Marken und Haftung in web/index.html, sw.js
 ```
 
 ## Inhalt
@@ -294,6 +305,40 @@ def versionsmarken_schreiben(seite: Path | None=None) -> Path
 
 Ersetzt die Marken in der Seite; alles ausserhalb der beiden Kommentare bleibt.
 
+### urheber
+
+```python
+def urheber() -> str
+```
+
+Was im Ladeschirm unter der Marke steht: von wem, die Adresse, darunter der kurze Satz.
+
+### haftung
+
+```python
+def haftung() -> str
+```
+
+Der ganze Haftungsausschluss als Vorlage, die die Seite nicht zeigt, bis
+`web/js/haftung.js` sie in ein Fenster legt – mit seiner Fassung:
+welche jemand bestaetigt hat, merkt sich der Browser.
+
+### haftung_stimmt
+
+```python
+def haftung_stimmt() -> bool
+```
+
+Ob Urheber und Haftungsausschluss in der Seite dem Kern entsprechen.
+
+### haftung_schreiben
+
+```python
+def haftung_schreiben(seite: Path | None=None) -> Path
+```
+
+Ersetzt Urheber und Haftungsausschluss in der Seite; alles ausserhalb ihrer Kommentare bleibt.
+
 ### vorrat
 
 ```python
@@ -351,9 +396,9 @@ Ersetzt den Vorrat im Service Worker; alles ausserhalb der beiden Kommentare ble
 def _zerlegen(datei: Path, anfang: str, ende: str) -> Tuple[str, str, str]
 ```
 
-Die Datei in drei Stuecke: bis und mit dem Anfangskommentar, die Marken,
-ab dem Endkommentar. Fehlt ein Kommentar, bricht es ab – still nichts zu
-schreiben hiesse, die alten Marken blieben stehen.
+Die Datei in drei Stuecke: bis und mit dem Anfangskommentar, was die
+Bruecke dazwischen schreibt, ab dem Endkommentar. Fehlt ein Kommentar,
+bricht es ab – still nichts zu schreiben hiesse, das Alte bliebe stehen.
 
 
 ## Konstanten
@@ -376,9 +421,15 @@ schreiben hiesse, die alten Marken blieben stehen.
 - `ENDE = '<!-- Ende der Versionsmarken -->'`
 - `SW_ANFANG = f'// {_MARKEN}'`
 - `SW_ENDE = '// Ende der Versionsmarken'`
+- `_GESCHRIEBEN = 'geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ä…`
+- `URHEBER_ANFANG = f'<!-- Urheber: {_GESCHRIEBEN} -->'`
+- `URHEBER_ENDE = '<!-- Ende des Urhebers -->'`
+- `HAFTUNG_ANFANG = f'<!-- Haftungsausschluss: {_GESCHRIEBEN} -->'`
+- `HAFTUNG_ENDE = '<!-- Ende des Haftungsausschlusses -->'`
 - `HINWEIS = "Erzeugt von opencivil/web/bruecke.py. Nicht von Hand ändern -- nach …` – Was in der Liste und im Paket obenan steht.
 
 ## Braucht
 
+- [[opencivil.haftung]]
 - [[opencivil.notizbuch.erzeugen]]
 - [[opencivil.notizbuch.tresor]]

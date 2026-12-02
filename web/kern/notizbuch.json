@@ -8699,6 +8699,16 @@
       ]
     },
     {
+      "name": "opencivil.haftung",
+      "pfad": "Python/opencivil.haftung.md",
+      "art": "modul",
+      "kurz": "wer das Werkzeug gemacht hat und was es nicht verspricht.",
+      "stichworte": [
+        "fassung",
+        "schlusssatz"
+      ]
+    },
+    {
       "name": "opencivil.holzbau",
       "pfad": "Python/opencivil.holzbau.md",
       "art": "modul",
@@ -13896,6 +13906,10 @@
         "_adresse",
         "versionsmarken_stimmen",
         "versionsmarken_schreiben",
+        "urheber",
+        "haftung",
+        "haftung_stimmt",
+        "haftung_schreiben",
         "vorrat",
         "fremdmarke",
         "vorrat_marken",

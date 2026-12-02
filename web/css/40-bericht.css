@@ -278,7 +278,9 @@ svg.mn, svg.qs { max-width: 100%; height: auto; }
 .ladeschirm p { margin: 0; font-size: 13px; }
 .lade-fussnote { max-width: 44ch; color: #8ea3bf; font-size: 12px; line-height: 1.5; }
 /* Gehört zur Marke: näher an ihr als der Abstand der übrigen Zeilen. */
-.ladeschirm .lade-autor { margin-top: -8px; color: #8ea3bf; letter-spacing: .02em; }
+.ladeschirm .lade-autor { margin-top: -8px; color: #8ea3bf; letter-spacing: .02em; line-height: 1.5; }
+/* Der kurze Satz des Haftungsausschlusses (opencivil/haftung.py), gleich darunter. */
+.ladeschirm .lade-haftung { max-width: 44ch; font-size: 12px; line-height: 1.5; }
 
 /* ------------------------------------------------------------- Fussnote -- */
 /* Steht ausserhalb des Rasters, damit die Höhenrechnung der Tafeln bleibt. */
@@ -291,6 +293,13 @@ svg.mn, svg.qs { max-width: 100%; height: auto; }
   font-size: 11px; color: var(--schrift-zart); letter-spacing: .1px;
   background: rgba(255,255,255,.8); padding: 1px 6px; border-radius: 4px;
 }
+/* «Über» (haftung.js): so klein wie die Anzeige daneben, aber ein Knopf. */
+.fuss-knopf {
+  pointer-events: auto; margin-left: 4px; padding: 0 6px;
+  font: inherit; font-size: 11px; color: var(--schrift-zart); cursor: pointer;
+  background: rgba(255,255,255,.8); border: 1px solid var(--linie); border-radius: 4px;
+}
+.fuss-knopf:hover { color: var(--blau-tief); border-color: var(--blau); }
 
 /* ------------------------------------------------ Kurven und Diagramme -- */
 

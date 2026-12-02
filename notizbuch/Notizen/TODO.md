@@ -995,6 +995,31 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       stehen der Hang aus Kap. 9.1.8 des Buchs (F = 0.83 mit
       charakteristischen Werten, wie im Buch; 0.69 mit Bemessungswerten,
       nicht erfüllt) und einer im Erdbeben (1.51 ohne, 1.19 im Erdbeben).
+- [ ] **Haftung: der Satz am Schluss des Berichts?** (Schritt 16; der
+      Plan sagte, Claude frage vor dem Bau – gebaut ist es, weil die Fragen
+      am Schluss gesammelt werden.) Jeder Bericht – Markdown, LaTeX, Text –
+      endet mit einem Abschnitt «Haftungsausschluss»: «Gerechnet mit
+      OpenCivilToolkitSIA von Stefan Beeler, beelerst@pm.me. Ein Prototyp
+      ohne Gewähr: die Verantwortung für die Ergebnisse trägt, wer sie
+      verwendet.» Vorläufig: so. Vorschlag: so lassen – ein Bericht geht oft
+      an Dritte, die das Fenster der Seite nie sehen. Wegnehmen ist eine
+      Zeile in `opencivil/bericht/gliederung.py`.
+- [ ] **Haftung: eine Lizenz?** Im Repo liegt keine. Ohne Lizenz darf
+      niemand den Code weiterverwenden, und für Kopien gilt kein
+      Ausschluss der Gewährleistung. MIT erlaubt jede Weiterverwendung und
+      schliesst die Gewährleistung für den Code aus; die GPL verlangt
+      zusätzlich, dass geänderte Fassungen offen bleiben. Vorläufig: keine.
+      Vorschlag: MIT, als Datei `LICENSE` mit deinem Namen und dem Jahr.
+- [ ] **Zur Kenntnis – Haftung:** Der Text steht an einer Stelle,
+      `opencivil/haftung.py`; die Brücke schreibt ihn in die Seite. Ändert
+      sich ein Wort, fragt die Seite beim nächsten Öffnen wieder, ebenso
+      nach «Alles zurücksetzen». Deine Adresse steht damit öffentlich auf
+      der Seite und im Repo; das zieht erfahrungsgemäss Werbepost an. Der
+      Satz «Was man eingibt, verlässt den eigenen Rechner nicht» ist am
+      Code geprüft, und ein Test schlägt an, sobald die Seite eine fremde
+      Adresse anspricht. Rechtsberatung ist der Text nicht: Absicht und
+      grobe Fahrlässigkeit lassen sich nicht wegbedingen (Art. 100 Abs. 1
+      OR).
 
 ## Wünsche vom 2026-11-20
 

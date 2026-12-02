@@ -3,7 +3,8 @@ opencivil/bericht/gliederung.py -- der ganze Bericht als Bloecke.
 
 VERANTWORTUNG:
 Legt fest, was im Bericht steht und in welcher Folge: die Herleitung, die
-Formelsammlung, die Nachweise je Platte, die Werte, die fehlenden Eingaben. Als
+Formelsammlung, die Nachweise je Platte, die Werte, die fehlenden Eingaben,
+zum Schluss Urheber und Haftungsausschluss in einem Satz. Als
 :class:`Protokoll`, aus denselben Bloecken, aus denen schon die Herleitung
 besteht. Konsole und LaTeX-Dokument setzen nur noch dieses eine Protokoll,
 jede mit ihrer Tafel.
@@ -28,6 +29,7 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, List, Optional
 
+from opencivil import haftung
 from opencivil.bericht.formelsammlung import anfuegen as formelsammlung_anfuegen
 from opencivil.bericht.formelsammlung import formelsammlung
 from opencivil.bericht.zusammenfassung import (
@@ -71,6 +73,9 @@ def bericht(
     _nachweise(p, zusammenfassen(aufbau, loesung), aufbau, loesung)
     _werte(p, loesung)
     _luecken(p, loesung)
+    # Ein Bericht geht oft an Dritte: die sehen den Haftungsausschluss der Seite nicht.
+    _abschnitt(p, "Haftungsausschluss")
+    p.text(haftung.schlusssatz())
     return p
 
 
