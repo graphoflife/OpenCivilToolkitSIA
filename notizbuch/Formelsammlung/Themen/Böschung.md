@@ -1,14 +1,16 @@
 ---
-erzeugt: 8c3602e5b01b
+erzeugt: a102cd90451e
 art: thema
 tags: [thema]
 ---
 > [!abstract] Böschungen
-> 14 Formeln, in der Folge, in der gerechnet wird.
+> 16 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
 Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; einer auf einem Polygonzug gleitet, ohne zu drehen, und nach Janbu zählen dort die waagrechten Kräfte. Jeder hält, solange die Kräfte, die ihn treiben, nicht grösser sind als der Scherwiderstand längs der Gleitfläche. F sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis er rutscht; mit den Bemessungswerten der Festigkeit ist R\_d = F · E\_d / γ\_R, der Erfüllungsgrad also F / γ\_R.
+
+Der Boden über der Gleitfläche gleitet parallel zum Hang. Weil sich dieser ohne Ende gleich fortsetzt, drücken die Nachbarn von beiden Seiten gleich auf jede Lamelle, und ihre Kräfte heben sich auf: eine Lamelle genügt, und jedes Verfahren gäbe dasselbe. Sie hält, solange ihr Scherwiderstand längs der Gleitfläche nicht kleiner ist als die Kraft, die sie hangabwärts treibt. F sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis sie rutscht; mit den Bemessungswerten der Festigkeit ist R\_d = F · E\_d / γ\_R, der Erfüllungsgrad also F / γ\_R.
 
 ## Formeln
 
@@ -26,6 +28,8 @@ Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; einer auf ein
 12. [[Widerstand einer Wand im Geländebruch]]
 13. [[Erdbebenbeiwert einer Böschung]]
 14. [[Ersatzkraft einer Lamelle im Erdbeben]]
+15. [[Lamelle einer unendlich langen Böschung]]
+16. [[Sicherheit einer unendlich langen Böschung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

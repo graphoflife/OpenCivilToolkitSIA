@@ -32,6 +32,10 @@ Die Meldungen der Zeichnung, in dieser Folge:
 - ein Anker, der stärker festgesetzt ist, als er trägt, gegen Gl. (60) von
   SIA 267:2013: rot, nur an ihm -- er zählt mit R_k / γ_M.
 
+Die unendlich lange Böschung hat keine Zeichnung: an ihr prüft
+:func:`hang_pruefen` den Boden wie den einer Schicht und, grau, ob ihr
+Grundwasserspiegel über der Gleitfläche liegt.
+
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere -- ein Knoten, den es nicht
 gibt -- meldet schon der Aufbau (:mod:`opencivil.projekt.aufbau.boeschung`).
@@ -47,8 +51,9 @@ from typing import List, Optional, Tuple
 
 from opencivil.boeschung.herleitung import ort
 from opencivil.boeschung.modell import (
-    TOLERANZ, Anker, Boeschung, Last, Linie, Schicht, Suchraster, Wand, kreuzungen,
+    TOLERANZ, Anker, Boden, Boeschung, Last, Linie, Suchraster, Wand, kreuzungen,
 )
+from opencivil.boeschung.unendlich import Hang
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.stabwerk.system import Meldung
 
@@ -186,17 +191,58 @@ def _konvex(ecken) -> bool:
 
 def boden_pruefen(b: Boeschung) -> List[Meldung]:
     """Jede Schicht, deren Boden nichts trägt."""
-    return [m for s in b.schichten if (m := _festigkeit(s)) is not None]
+    return [m for s in b.schichten if (m := festigkeit_pruefen(s.boden, f"Die Schicht {s.name}", "sie",
+                                                                (s.name,))) is not None]
 
 
 def wasser_pruefen(b: Boeschung, gamma_w: float) -> List[Meldung]:
     """Mit Grundwasserspiegel jede Schicht, die gesättigt nicht schwerer ist als das Wasser."""
     if not b.grundwasser:
         return []
-    return [Meldung(f"Die Schicht {s.name} ist gesättigt mit γ_g = {s.boden.gamma_g:.1f} kN/m³ "
-                    f"nicht schwerer als das Wasser mit γ_w = {gamma_w:.1f} kN/m³ – unter dem "
-                    f"Grundwasserspiegel trüge sie nichts.", (s.name,))
-            for s in b.schichten if s.boden.gamma_g <= gamma_w]
+    return [m for s in b.schichten
+            if (m := schwer_pruefen(s.boden, gamma_w, f"Die Schicht {s.name}", "sie", (s.name,))) is not None]
+
+
+def hang_pruefen(h: Hang, gamma_w: float) -> List[Meldung]:
+    """
+    Was der unendlich langen Böschung fehlt oder an ihr nicht stimmt: ihr
+    Boden wie der einer Schicht -- ohne Festigkeit, mit Wasser gesättigt
+    nicht schwerer als dieses: rot --; grau, wo der Grundwasserspiegel nicht
+    über der Gleitfläche liegt: das Wasser zählt dann nicht, und sie rechnet
+    wie trocken.
+    """
+    meldungen = [m for m in (festigkeit_pruefen(h.boden, "Der Boden", "er", ()),
+                             schwer_pruefen(h.boden, gamma_w, "Der Boden", "er", ()) if h.t_w is not None else None)
+                 if m is not None]
+    if h.t_w is not None and h.t_w >= h.t:
+        meldungen.append(Meldung(f"Der Grundwasserspiegel liegt mit t_w = {h.t_w:.2f} m nicht über der "
+                                 f"Gleitfläche in t = {h.t:.2f} m: das Wasser zählt nicht, der Hang rechnet "
+                                 f"wie trocken.", fehler=False))
+    return meldungen
+
+
+def festigkeit_pruefen(boden: Boden, wer: str, pronomen: str, elemente: Tuple[str, ...]) -> Optional[Meldung]:
+    """
+    Ein Boden, der nichts trägt -- None, wenn er Festigkeit hat. ``wer``
+    beginnt den Satz, «Die Schicht S1», ``pronomen`` nimmt ihn auf, «sie».
+    """
+    if boden.verhalten is Verhalten.DRAINIERT and boden.phi_k <= 0.0 and boden.c_k <= 0.0:
+        return Meldung(f"{wer} hat weder Reibung noch Kohäsion – drainiert braucht {pronomen} φ'_k oder "
+                       f"c'_k über null.", elemente)
+    if boden.verhalten is Verhalten.UNDRAINIERT and boden.s_u <= 0.0:
+        return Meldung(f"{wer} hat keine Scherfestigkeit – undrainiert braucht {pronomen} s_u,k über null.",
+                       elemente)
+    return None
+
+
+def schwer_pruefen(boden: Boden, gamma_w: float, wer: str, pronomen: str,
+                   elemente: Tuple[str, ...]) -> Optional[Meldung]:
+    """Ein Boden, der gesättigt nicht schwerer ist als das Wasser -- None, wenn er es ist; sonst wie oben."""
+    if boden.gamma_g > gamma_w:
+        return None
+    return Meldung(f"{wer} ist gesättigt mit γ_g = {boden.gamma_g:.1f} kN/m³ nicht schwerer als das Wasser "
+                   f"mit γ_w = {gamma_w:.1f} kN/m³ – unter dem Grundwasserspiegel trüge {pronomen} nichts.",
+                   elemente)
 
 
 def _linie(wer: str, linie: Linie) -> Optional[Meldung]:
@@ -232,14 +278,3 @@ def _breite(b: Boeschung, linien: List[Tuple[str, Linie]]) -> List[Meldung]:
                                  f"x = {ort(x0)} bis {ort(x1)} m: {wo}.", (linie.name,)))
     return meldungen
 
-
-def _festigkeit(s: Schicht) -> Optional[Meldung]:
-    """Ein Boden, der nichts trägt -- None, wenn er Festigkeit hat."""
-    b = s.boden
-    if b.verhalten is Verhalten.DRAINIERT and b.phi_k <= 0.0 and b.c_k <= 0.0:
-        return Meldung(f"Die Schicht {s.name} hat weder Reibung noch Kohäsion – drainiert braucht "
-                       f"sie φ'_k oder c'_k über null.", (s.name,))
-    if b.verhalten is Verhalten.UNDRAINIERT and b.s_u <= 0.0:
-        return Meldung(f"Die Schicht {s.name} hat keine Scherfestigkeit – undrainiert braucht sie "
-                       f"s_u,k über null.", (s.name,))
-    return None

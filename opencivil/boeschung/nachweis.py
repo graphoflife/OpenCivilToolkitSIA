@@ -27,6 +27,10 @@ mit dem F, bei dem der Körper im Gleichgewicht ist. So ist R_d / (E_d −
 ΔR_d) = F(X_d) / γ_R: der Faktor, durch den sich die Bemessungswerte der
 Festigkeit noch teilen liessen, über γ_R.
 
+DIE UNENDLICH LANGE BÖSCHUNG:
+Ihr einziger Fall ist der Hang (:mod:`~opencivil.boeschung.unendlich`):
+seine Lamelle je Lastfall als Tabelle, E_d = T, R_d = R / γ_R, ΔR_d = 0.
+
 EINHEITEN:
 Kräfte in kN je m Böschung, Orte in m, Drücke in kPa.
 """
@@ -35,8 +39,9 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Dict, List, Optional, Sequence
+from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Tuple, Union
 
+from opencivil.boeschung import unendlich
 from opencivil.boeschung.halt import (
     ETA, GAMMA_M, OHNE_BODEN, REFERENZ_ANKER, REFERENZ_DUEBEL, REFERENZ_ERDWIDERSTAND,
     REFERENZ_VERANKERUNG, Ankerhalt, Haltekraft, Wandhalt,
@@ -47,6 +52,7 @@ from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, Wasserdruck
 from opencivil.boeschung.modell import Gleitkreis
 from opencivil.boeschung.polygonsuche import ECKEN
 from opencivil.boeschung.suche import FEIN, beschreibung, gruende
+from opencivil.boeschung.unendlich import Hangbefund, Hangergebnis
 from opencivil.boeschung.verfahren import (
     REFERENZ_GL_19, TEILER_MIN, Lamellenverfahren, Sicherheit, begrenzte, erdbebenkraefte, ohne_reibung,
     ziehende,
@@ -135,7 +141,7 @@ class Gelaendebruch(Teilnachweis):
         return teil
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        befund: Boeschungsbefund = e.befund("boeschung")
+        befund: Union[Boeschungsbefund, Hangbefund] = e.befund("boeschung")
         p.titel(self.LANGNAME)
         if not befund.bereit:
             erste = next(m for m in befund.meldungen if m.haelt_an)
@@ -156,45 +162,82 @@ class Gelaendebruch(Teilnachweis):
 
         return self.je_teil(p, self.faelle, ein_fall, befund=Fallbefund())
 
-    def ansatz(self, p: Protokoll, befund: "Boeschungsbefund") -> None:
-        """Was für jeden Gleitkörper gilt, einmal vor ihnen -- für Kreise und Polygone, wo es sie gibt."""
-        b, beben = befund.boeschung, befund.ersatzkraft is not None
-        p.erklaerung(ERKLAERUNG)
+    def ansatz(self, p: Protokoll, befund: Union["Boeschungsbefund", Hangbefund]) -> None:
+        """
+        Was für jeden Gleitkörper gilt, einmal vor ihnen -- für Kreise und
+        Polygone, wo es sie gibt, oder für den Hang.
+        """
+        hang, beben = isinstance(befund, Hangbefund), befund.ersatzkraft is not None
+        p.erklaerung(unendlich.ERKLAERUNG if hang else ERKLAERUNG)
         p.ansatz(r"E_d \le R_d + \Delta R_d", titel="Bemessungskriterium des Grenzzustands Typ 3",
                  referenz=REFERENZ_GL_19, name="Geländebruch, Grenzzustand Typ 3")
-        if b.mit_kreisen:
-            _kreisansatz(p, befund.verfahren, beben)
-        if b.mit_polygonen:
-            p.ansatz(r"E = \sum (G + V) \cdot \tan\alpha" + (r" + \sum A" if beben else "") + r" + \sum H",
-                     titel="Was den Gleitkörper waagrecht treibt, nach Janbu", referenz=KAP_JANBU,
-                     name="Treibende Kräfte eines Gleitpolygons")
-            p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot "
-                     r"\Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot "
-                     r"\left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)",
-                     titel="Vereinfachtes Verfahren nach Janbu", referenz=KAP_JANBU,
-                     name="Sicherheit eines Gleitpolygons nach Janbu")
-            p.text(OHNE_F0)
-        p.text("c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: "
-               "drainiert c'_k / γ_c und tan φ'_k / γ_φ, undrainiert s_u,k / γ_cu und φ = 0, "
-               "dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR_d = 0.")
-        if b.lasten:
-            p.text("V ist alles, was auf einer Lamelle lastet: das Wasser über dem Gelände, die "
-                   "ständigen Lasten 1.0-fach und die veränderlichen γ_Q-fach"
-                   + (", im Erdbeben ψ_2-fach" if beben else "") + ". Ist ein Gleitkörper "
-                   "ohne die veränderlichen ungünstiger, zählt dieser Lastfall – alle zusammen oder "
-                   "keine, nach Vorgabe, nicht nachgeschlagen.")
-        if beben:
-            _bebenansatz(p)
-        _haltansatz(p, b.anker, b.waende)
+        if hang:
+            unendlich.ansatz(p, beben)
+        else:
+            _schnittansatz(p, befund, beben)
 
-    def fall(self, p: Protokoll, befund: "Boeschungsbefund", fall: "Fall") -> Gleitausgang:
-        """Ein Fall unter seinem Namen aufgeschrieben: ein Raster, seine Polygonsuche oder ein Gleitkörper von Hand."""
+    def fall(self, p: Protokoll, befund: Union["Boeschungsbefund", Hangbefund], fall: "Fall") -> Gleitausgang:
+        """
+        Ein Fall unter seinem Namen aufgeschrieben: ein Raster, seine
+        Polygonsuche, ein Gleitkörper von Hand -- oder der Hang.
+        """
         p.titel(f"{self.LANGNAME} – {fall.name}", ebene=3)
+        if isinstance(fall, Hangergebnis):
+            return self.hang(p, befund, fall)
         if isinstance(fall, Suchergebnis):
             return self.raster(p, befund, fall)
         if isinstance(fall, Polygonsuchergebnis):
             return self.polygonsuche(p, befund, fall)
         return self._gleitkoerper(p, befund, fall)
+
+    def hang(self, p: Protokoll, befund: Hangbefund, erg: Hangergebnis) -> Gleitausgang:
+        """Die unendlich lange Böschung: ihre Lamelle je Lastfall, welcher zählt, und das Urteil."""
+        s, mehrere = erg.bemessung, len(erg.lastfaelle) > 1
+        p.text(unendlich.lamelle(erg.hang))
+        kopf, zeilen = unendlich.lastfalltabelle(erg)
+        p.tabelle(kopf, zeilen, titel="Lamelle je Lastfall" if mehrere else "Lamelle")
+        if mehrere:
+            p.text(f"Es zählt der ungünstigere, {erg.lastfall(s)}; für ihn gelten die Zahlen hier.")
+        if any(x.ohne_reibung for x in erg.lastfaelle):
+            p.hinweis(unendlich.OHNE_REIBUNG)
+        v, satz = self._urteil(p, erg.name, befund.gamma_R, s.T, s.R,
+                               titel_E="Was die Lamelle längs der Gleitfläche treibt, T aus der Tabelle",
+                               titel_R="Scherwiderstand längs der Gleitfläche, R aus der Tabelle durch γ_R",
+                               R_als=("R", "Scherwiderstand der Lamelle"))
+        p.text(unendlich.auskunft(erg))
+        return Gleitausgang(fall=erg.name, ausgang=v,
+                            begruendung=f"{satz}, unendlich lange Böschung mit F = {s.F:.2f}.")
+
+    def _urteil(self, p: Protokoll, name: str, gamma_R: float, E: float, R: float, *, titel_E: str,
+                titel_R: str, R_als: Tuple[str, str] = (r"\sum R_i", "Scherwiderstand der Lamellen"),
+                halt: Optional[float] = None) -> Tuple[Vergleich, str]:
+        """
+        E_d gegen R_d = R / γ_R -- mit ``halt``, was Wände und Anker halten,
+        wo es sie gibt: E_d − ΔR_d. Die Werte, das Kriterium und die Zeile
+        des Erfüllungsgrads, dazu das Urteil als Satz: «R_d = 120.3 kN/m ≥
+        E_d = 100.0 kN/m». ``titel_E`` und ``titel_R`` sagen, woher E und R
+        kommen, ``R_als`` Zeichen und Wort von R.
+        """
+        zw = Zwischenwerte(f"{self.id}.{kennung_aus(name)}")
+        E_d = zw.wert("E_d", "E_d", Groesse(E, KN_PRO_M), 1, "Treibende Kräfte")
+        R_i = zw.wert("R", R_als[0], Groesse(R, KN_PRO_M), 1, R_als[1])
+        g_R = zw.wert("gamma_R", r"\gamma_R", Groesse(gamma_R, EINHEITSLOS), 2, "Widerstandsbeiwert")
+        R_d = zw.wert("R_d", "R_d", Groesse(R / gamma_R, KN_PRO_M), 1, "Scherwiderstand, Bemessungswert")
+        p.wert(E_d, titel=titel_E)
+        p.formel(R_d, r"\frac{@R}{@gamma_R}", {"R": R_i, "gamma_R": g_R}, titel=titel_R,
+                 referenz="SIA 267:2013, 5.3.5.1, Gl. (11)", name="Scherwiderstand längs der Gleitfläche")
+        einwirkung = E_d
+        if halt is not None:
+            dR = zw.wert("delta_R", r"\Delta R_d", Groesse(halt, KN_PRO_M), 1, "Was Wände und Anker halten")
+            p.wert(dR, titel="Was Wände und Anker halten, Summe ihrer ΔR_d", referenz=REFERENZ_GL_19)
+            einwirkung = zw.wert("E_netto", r"E_d - \Delta R_d", Groesse(E - halt, KN_PRO_M), 1,
+                                 "Treibende Kräfte, ohne was Wände und Anker halten")
+        v = Vergleich(einwirkung, R_d)
+        v.bedingung(p, "Einwirkung gegen Widerstand")
+        v.zeile(p, self.d_ausnutzung[name])
+        wer = "E_d" if halt is None else "E_d − ΔR_d"
+        return v, (f"R_d = {R_d.formatiert()} kN/m {'≥' if v.erfuellt else '<'} {wer} = "
+                   f"{einwirkung.formatiert()} kN/m")
 
     def raster(self, p: Protokoll, befund: "Boeschungsbefund", s: Suchergebnis) -> Gleitausgang:
         """
@@ -281,33 +324,46 @@ class Gelaendebruch(Teilnachweis):
                      f"{s.halt:.1f} kN/m ≥ E_d = {s.E:.1f} kN/m.")
             p.text(grund)
             return Gleitausgang(fall=name, ausgang=UNBESCHRAENKT, begruendung=grund)
-        zw = Zwischenwerte(f"{self.id}.{kennung_aus(name)}")
-        E = zw.wert("E_d", "E_d", Groesse(s.E, KN_PRO_M), 1, "Treibende Kräfte")
-        R = zw.wert("R", r"\sum R_i", Groesse(s.R, KN_PRO_M), 1, "Scherwiderstand der Lamellen")
-        g_R = zw.wert("gamma_R", r"\gamma_R", Groesse(befund.gamma_R, EINHEITSLOS), 2,
-                      "Widerstandsbeiwert")
-        R_d = zw.wert("R_d", "R_d", Groesse(s.R / befund.gamma_R, KN_PRO_M), 1,
-                      "Scherwiderstand, Bemessungswert")
-        p.wert(E, titel=_treibend(koerper, s.faktoren.erdbeben))
-        p.formel(R_d, r"\frac{@R}{@gamma_R}", {"R": R, "gamma_R": g_R},
-                 titel="Scherwiderstand längs der Gleitfläche, Summe der Spalte R_i durch γ_R",
-                 referenz="SIA 267:2013, 5.3.5.1, Gl. (11)",
-                 name="Scherwiderstand längs der Gleitfläche")
-        einwirkung = E
-        if k.halt:
-            dR = zw.wert("delta_R", r"\Delta R_d", Groesse(s.halt, KN_PRO_M), 1,
-                         "Was Wände und Anker halten")
-            p.wert(dR, titel="Was Wände und Anker halten, Summe ihrer ΔR_d", referenz=REFERENZ_GL_19)
-            einwirkung = zw.wert("E_netto", r"E_d - \Delta R_d", Groesse(s.E - s.halt, KN_PRO_M), 1,
-                                 "Treibende Kräfte, ohne was Wände und Anker halten")
-        v = Vergleich(einwirkung, R_d)
-        v.bedingung(p, "Einwirkung gegen Widerstand")
-        v.zeile(p, self.d_ausnutzung[name])
+        v, satz = self._urteil(p, name, befund.gamma_R, s.E, s.R,
+                               titel_E=_treibend(koerper, s.faktoren.erdbeben),
+                               titel_R="Scherwiderstand längs der Gleitfläche, Summe der Spalte R_i durch γ_R",
+                               halt=s.halt if k.halt else None)
         p.text(_auskunft(k, befund.boeschung.mit_veraenderlichen))
-        wer = "E_d − ΔR_d" if k.halt else "E_d"
-        return Gleitausgang(fall=name, ausgang=v, begruendung=(
-            f"R_d = {R_d.formatiert()} kN/m {'≥' if v.erfuellt else '<'} {wer} = "
-            f"{einwirkung.formatiert()} kN/m, {s.verfahren.beschriftung} mit F = {s.F:.2f}."))
+        return Gleitausgang(fall=name, ausgang=v,
+                            begruendung=f"{satz}, {s.verfahren.beschriftung} mit F = {s.F:.2f}.")
+
+
+def _schnittansatz(p: Protokoll, befund: "Boeschungsbefund", beben: bool) -> None:
+    """
+    Die Formeln der gezeichneten Böschung: ihrer Gleitkreise und
+    Gleitpolygone, wo es sie gibt, der Lasten, des Erdbebens, der Wände und
+    Anker -- ``beben``: mit Erdbeben.
+    """
+    b = befund.boeschung
+    if b.mit_kreisen:
+        _kreisansatz(p, befund.verfahren, beben)
+    if b.mit_polygonen:
+        p.ansatz(r"E = \sum (G + V) \cdot \tan\alpha" + (r" + \sum A" if beben else "") + r" + \sum H",
+                 titel="Was den Gleitkörper waagrecht treibt, nach Janbu", referenz=KAP_JANBU,
+                 name="Treibende Kräfte eines Gleitpolygons")
+        p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot "
+                 r"\Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot "
+                 r"\left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)",
+                 titel="Vereinfachtes Verfahren nach Janbu", referenz=KAP_JANBU,
+                 name="Sicherheit eines Gleitpolygons nach Janbu")
+        p.text(OHNE_F0)
+    p.text("c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: "
+           "drainiert c'_k / γ_c und tan φ'_k / γ_φ, undrainiert s_u,k / γ_cu und φ = 0, "
+           "dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR_d = 0.")
+    if b.lasten:
+        p.text("V ist alles, was auf einer Lamelle lastet: das Wasser über dem Gelände, die "
+               "ständigen Lasten 1.0-fach und die veränderlichen γ_Q-fach"
+               + (", im Erdbeben ψ_2-fach" if beben else "") + ". Ist ein Gleitkörper "
+               "ohne die veränderlichen ungünstiger, zählt dieser Lastfall – alle zusammen oder "
+               "keine, nach Vorgabe, nicht nachgeschlagen.")
+    if beben:
+        _bebenansatz(p)
+    _haltansatz(p, b.anker, b.waende)
 
 
 def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren, beben: bool) -> None:

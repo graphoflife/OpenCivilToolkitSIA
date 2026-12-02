@@ -1,5 +1,5 @@
 ---
-erzeugt: 04801321ac2d
+erzeugt: 24bcbc25cedf
 art: modul
 tags: [modul]
 ---
@@ -34,6 +34,7 @@ Eine Wahl: das Mitglied ist sein Text.
 - [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.modell]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.decke.modell]]
 - [[opencivil.durchstanzen.bereiche]]

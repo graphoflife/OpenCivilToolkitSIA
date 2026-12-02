@@ -1,5 +1,5 @@
 ---
-erzeugt: 4f14acb26d71
+erzeugt: 071fe38a02d0
 art: modul
 tags: [modul]
 ---
@@ -398,7 +398,7 @@ Die Nummern der Lamellen, ab 1, an denen das Porenwasser die Reibung aufhebt.
 - `HOECHSTENS = 100`
 - `NULL = 1e-09` – Unter diesem Betrag in kN/m treibt nichts.
 - `KREISVERFAHREN = (Lamellenverfahren.BISHOP, Lamellenverfahren.FELLENIUS)` – Wie ein Gleitkreis gerechnet wird – die Wahl der Kachel «Nachweis». Ein Gleitpolygon rechnet nach Janbu.
-- `VORGABEN = (Gruppe('Nachweis', lambda: (Feld('gamma_phi', '\\gamma_{\\varphi}', …` – Die Zahlen des Nachweises, in der Maske die Kachel «Nachweis», in der Herleitung ein Kasten.
+- `VORGABEN = (Gruppe('Nachweis', lambda art: (Feld('gamma_phi', '\\gamma_{\\varphi…` – Die Zahlen des Nachweises, in der Maske die Kachel «Nachweis», in der Herleitung ein Kasten – γ_Q nur in der gezeichneten Böschung: die unendlich lange hat keine Lasten.
 - `CHARAKTERISTISCH = Teilfaktoren()` – Die charakteristische Festigkeit, mit den veränderlichen Lasten 1.0-fach.
 - `Beitrag = Tuple[float, float, bool, bool, bool]` – Was eine Lamelle beiträgt: R, ihr Teiler, wie er zählt, ob er gehoben ist, ob die Reibung fehlt, ob sie zöge.
 
@@ -418,6 +418,7 @@ Die Nummern der Lamellen, ab 1, an denen das Porenwasser die Reibung aufhebt.
 - [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.web.boeschungsdaten]]

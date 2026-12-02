@@ -2,7 +2,7 @@
 Voll
 ====================================================================================================
 
-1119 Berechnungen ausgeführt, 1818 Werte bestimmt.
+1134 Berechnungen ausgeführt, 1831 Werte bestimmt.
 
 ====================================================================================================
 Herleitung
@@ -23773,6 +23773,181 @@ wie im Nachweis).
 
 Massgebend: P1 (kleinster Erfüllungsgrad).
 
+Böschung: Hang ohne Ende
+------------------------
+
+Partialfaktor des Reibungswinkels   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\varphi} = 1.2
+
+Partialfaktor der Kohäsion   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_c = 1.5
+
+Partialfaktor der undrainierten Scherfestigkeit   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{cu} = 1.5
+
+Widerstandsbeiwert des Geländebruchs   [SIA 267:2013, 5.4.4.2, Gl. (20); 5.3.5.4]
+    \gamma_R = 1
+
+Raumlast des Grundwassers, «Wasser»
+    \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+[*] Annahme: Eine unendlich lange Böschung: ein Hang, der sich nach beiden Seiten ohne Ende gleich
+fortsetzt, eben gerechnet je Meter quer zum Schnitt. Die Gleitfläche liegt parallel zum Gelände;
+Tiefen gelten lotrecht. Lasten, Wände und Anker hat er keine, Wasser strömt nur parallel zum Hang –
+nach Vorgabe, nicht nachgeschlagen: wo es anders ist, zeichnet man die Böschung.
+
+Hang
+    \alpha\ [^\circ]  t\ [\mathrm{m}]  t_w\ [\mathrm{m}]  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]
+    ----------------  ---------------  -----------------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------
+                20.0             3.00               0.00  drainiert                       21.0                         21.0                  30.0                   0.0                        –
+
+Geländebruch
+------------
+
+Bemessungskriterium des Grenzzustands Typ 3   [SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19)]
+    E_d \le R_d + \Delta R_d
+
+Eine Lamelle der unendlich langen Böschung   [Buch, Kap. 9.1.8]
+    G = (z_1 \cdot \gamma + z_2 \cdot \gamma_g) \cdot \Delta x \qquad U = z_2 \cdot \gamma_w \cdot \Delta x \cdot \cos\alpha \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+
+Sicherheit der unendlich langen Böschung   [Buch, Kap. 9.1.8 und 9.1.9]
+    F = \frac{c \cdot \Delta l + \left(G \cdot \cos\alpha - U\right) \cdot \tan\varphi}{G \cdot \sin\alpha}
+
+z_1 ist der Teil der Lamelle über dem Grundwasserspiegel, z_2 der darunter, zusammen die Tiefe t der
+Gleitfläche; ohne Wasser ist z_2 = 0. Das Wasser strömt parallel zum Hang und drückt mit U auf die
+Sohle. c und tan φ sind die Bemessungswerte des Bodens: drainiert c'_k / γ_c und tan φ'_k / γ_φ,
+undrainiert s_u,k / γ_cu und φ = 0, dort ohne U: totale Spannungen. Wände und Anker hat der Hang
+keine: ΔR_d = 0.
+
+Geländebruch – Hang
+-------------------
+
+Eine Lamelle, Δx = 1.00 m breit, ihre Sohle Δl = Δx / cos α = 1.064 m lang. Über dem
+Grundwasserspiegel z_1 = t_w = 0.00 m, darunter z_2 = t − t_w = 3.00 m.
+
+Lamelle
+    G\ [\mathrm{kN/m}]  U\ [\mathrm{kN/m}]  T\ [\mathrm{kN/m}]  N\ [\mathrm{kN/m}]  c\ [\mathrm{kPa}]  \tan\varphi  R\ [\mathrm{kN/m}]     F
+    ------------------  ------------------  ------------------  ------------------  -----------------  -----------  ------------------  ----
+                  63.0                28.2                21.5                31.0                0.0        0.481                14.9  0.69
+
+Was die Lamelle längs der Gleitfläche treibt, T aus der Tabelle
+    E_d = 21.5\,\mathrm{kN}/\mathrm{m}
+
+Scherwiderstand längs der Gleitfläche, R aus der Tabelle durch γ_R   [SIA 267:2013, 5.3.5.1, Gl. (11)]
+    R_d = \frac{R}{\gamma_R} = \frac{14.9\,\mathrm{kN}/\mathrm{m}}{1} = 14.9\,\mathrm{kN}/\mathrm{m}
+
+Einwirkung gegen Widerstand
+    E_d = 21.5\,\mathrm{kN}/\mathrm{m} \quad > \quad R_d = 14.9\,\mathrm{kN}/\mathrm{m}
+
+Erfüllungsgrad
+    \alpha_{eff,GB,\text{Hang}} = \frac{R_d}{E_d} = \frac{14.9\,\mathrm{kN}/\mathrm{m}}{21.5\,\mathrm{kN}/\mathrm{m}} = 0.69 \quad \Rightarrow \quad \text{NICHT erfüllt}
+
+Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 0.83.
+
+Böschung: Hang ohne Ende im Erdbeben
+------------------------------------
+
+Partialfaktor des Reibungswinkels   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{\varphi} = 1.2
+
+Partialfaktor der Kohäsion   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_c = 1.5
+
+Partialfaktor der undrainierten Scherfestigkeit   [SIA 267:2013, 5.3.2.2, Tabelle 1]
+    \gamma_{cu} = 1.5
+
+Widerstandsbeiwert des Geländebruchs   [SIA 267:2013, 5.4.4.2, Gl. (20); 5.3.5.4]
+    \gamma_R = 1
+
+Beiwert für die Ausdehnung des Bruchkörpers   [SIA 267:2013, 7.5.2.2, Tabelle 3]
+    q_h = 1.5
+
+Raumlast des Grundwassers, «Wasser»
+    \gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+[*] Annahme: Eine unendlich lange Böschung: ein Hang, der sich nach beiden Seiten ohne Ende gleich
+fortsetzt, eben gerechnet je Meter quer zum Schnitt. Die Gleitfläche liegt parallel zum Gelände;
+Tiefen gelten lotrecht. Lasten, Wände und Anker hat er keine, Wasser strömt nur parallel zum Hang –
+nach Vorgabe, nicht nachgeschlagen: wo es anders ist, zeichnet man die Böschung.
+
+Hang
+    \alpha\ [^\circ]  t\ [\mathrm{m}]  t_w\ [\mathrm{m}]  Verhalten  \gamma\ [\mathrm{kN/m^3}]  \gamma_g\ [\mathrm{kN/m^3}]  \varphi'_k\ [^\circ]  c'_k\ [\mathrm{kPa}]  s_{u,k}\ [\mathrm{kPa}]
+    ----------------  ---------------  -----------------  ---------  -------------------------  ---------------------------  --------------------  --------------------  -----------------------
+                18.0             2.50               1.50  drainiert                       20.0                         21.0                  32.0                   5.0                        –
+
+Erdbeben
+--------
+[*] Annahme: Im Erdbeben trägt die Lamelle waagrecht die Ersatzkraft A = k_h · G_k, hangabwärts: ihr
+Boden, unter dem Grundwasser gesättigt. Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA
+267:2013, 7.5.2.1 in der Regel erlaubt. Der Widerstand zählt wie ohne Erdbeben, mit denselben
+Partialfaktoren und demselben γ_R (7.5.3.1).
+
+Erdbebenzone Z2   [SIA 261:2020, 16.2.1.2]
+    a_{gd} = 1\,\mathrm{m}/\mathrm{s}^{2}
+
+Baugrundklasse C   [SIA 261:2020, Tabelle 24]
+    S = 1.45
+
+Bauwerksklasse II   [SIA 261:2020, Tabelle 25]
+    \gamma_f = 1.2
+
+Erdbeschleunigung, wie beim Eigengewicht   [nach Vorgabe, nicht nachgeschlagen]
+    g = 10\,\mathrm{m}/\mathrm{s}^{2}
+
+Verhaltensbeiwert, wie gewählt   [SIA 267:2013, 7.5.2.2, Tabelle 2]
+    q_a = 1.5
+
+Beiwert der waagrechten Ersatzkraft A = k_h · G_k   [SIA 267:2013, 7.5.2.1, Gl. (23); 7.5.2.2]
+    k_h = \frac{\gamma_f \cdot a_{gd} \cdot S}{g \cdot q_a \cdot q_h} = \frac{1.2 \cdot 1\,\mathrm{m}/\mathrm{s}^{2} \cdot 1.45}{10\,\mathrm{m}/\mathrm{s}^{2} \cdot 1.5 \cdot 1.5} = 0.077
+
+Geländebruch
+------------
+
+Bemessungskriterium des Grenzzustands Typ 3   [SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19)]
+    E_d \le R_d + \Delta R_d
+
+Eine Lamelle der unendlich langen Böschung   [Buch, Kap. 9.1.8; SIA 267:2013, 7.5.2.1, Gl. (23); 7.5.2.2]
+    G = (z_1 \cdot \gamma + z_2 \cdot \gamma_g) \cdot \Delta x \qquad U = z_2 \cdot \gamma_w \cdot \Delta x \cdot \cos\alpha \qquad A = k_h \cdot G \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+
+Sicherheit der unendlich langen Böschung   [Buch, Kap. 9.1.8 und 9.1.9]
+    F = \frac{c \cdot \Delta l + \left(G \cdot \cos\alpha - A \cdot \sin\alpha - U\right) \cdot \tan\varphi}{G \cdot \sin\alpha + A \cdot \cos\alpha}
+
+z_1 ist der Teil der Lamelle über dem Grundwasserspiegel, z_2 der darunter, zusammen die Tiefe t der
+Gleitfläche; ohne Wasser ist z_2 = 0. Das Wasser strömt parallel zum Hang und drückt mit U auf die
+Sohle. c und tan φ sind die Bemessungswerte des Bodens: drainiert c'_k / γ_c und tan φ'_k / γ_φ,
+undrainiert s_u,k / γ_cu und φ = 0, dort ohne U: totale Spannungen. Wände und Anker hat der Hang
+keine: ΔR_d = 0.
+
+Im Erdbeben trägt die Lamelle waagrecht A, hangabwärts: ihr Gewicht mal k_h. Längs der Gleitfläche
+treibt A mit A · cos α, quer mindert es den Druck auf sie um A · sin α. Weil sich die Kräfte
+zwischen den Lamellen aufheben, gilt das genau.
+
+Geländebruch – Hang
+-------------------
+
+Eine Lamelle, Δx = 1.00 m breit, ihre Sohle Δl = Δx / cos α = 1.051 m lang. Über dem
+Grundwasserspiegel z_1 = t_w = 1.50 m, darunter z_2 = t − t_w = 1.00 m.
+
+Lamelle je Lastfall
+         Lastfall  G\ [\mathrm{kN/m}]  U\ [\mathrm{kN/m}]  A\ [\mathrm{kN/m}]  T\ [\mathrm{kN/m}]  N\ [\mathrm{kN/m}]  c\ [\mathrm{kPa}]  \tan\varphi  R\ [\mathrm{kN/m}]     F
+    -------------  ------------------  ------------------  ------------------  ------------------  ------------------  -----------------  -----------  ------------------  ----
+    ohne Erdbeben                51.0                 9.5                 0.0                15.8                39.0                3.3        0.521                23.8  1.51
+      im Erdbeben                51.0                 9.5                 3.9                19.5                37.8                3.3        0.521                23.2  1.19
+
+Es zählt der ungünstigere, im Erdbeben; für ihn gelten die Zahlen hier.
+
+Was die Lamelle längs der Gleitfläche treibt, T aus der Tabelle
+    E_d = 19.5\,\mathrm{kN}/\mathrm{m}
+
+Scherwiderstand längs der Gleitfläche, R aus der Tabelle durch γ_R   [SIA 267:2013, 5.3.5.1, Gl. (11)]
+    R_d = \frac{R}{\gamma_R} = \frac{23.2\,\mathrm{kN}/\mathrm{m}}{1} = 23.2\,\mathrm{kN}/\mathrm{m}
+
+Einwirkung gegen Widerstand
+    E_d = 19.5\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 23.2\,\mathrm{kN}/\mathrm{m}
+
+Erfüllungsgrad
+    \alpha_{eff,GB,\text{Hang}} = \frac{R_d}{E_d} = \frac{23.2\,\mathrm{kN}/\mathrm{m}}{19.5\,\mathrm{kN}/\mathrm{m}} = 1.19 \quad \Rightarrow \quad \text{erfüllt}
+
+Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 1.48 (im Erdbeben).
+
 Balkensystem: Alles einmal
 --------------------------
 
@@ -28729,6 +28904,13 @@ Kräfte, die ihn treiben, nicht grösser sind als der Scherwiderstand längs der
 durch wie viel sich die Festigkeit noch teilen liesse, bis er rutscht; mit den Bemessungswerten der
 Festigkeit ist R_d = F · E_d / γ_R, der Erfüllungsgrad also F / γ_R.
 
+Der Boden über der Gleitfläche gleitet parallel zum Hang. Weil sich dieser ohne Ende gleich
+fortsetzt, drücken die Nachbarn von beiden Seiten gleich auf jede Lamelle, und ihre Kräfte heben
+sich auf: eine Lamelle genügt, und jedes Verfahren gäbe dasselbe. Sie hält, solange ihr
+Scherwiderstand längs der Gleitfläche nicht kleiner ist als die Kraft, die sie hangabwärts treibt. F
+sagt, durch wie viel sich die Festigkeit noch teilen liesse, bis sie rutscht; mit den
+Bemessungswerten der Festigkeit ist R_d = F · E_d / γ_R, der Erfüllungsgrad also F / γ_R.
+
 Bemessungskriterium des Grenzzustands Typ 3   [SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19)]
     E_d \le R_d + \Delta R_d
 
@@ -28773,6 +28955,18 @@ Was den Gleitkörper waagrecht treibt, nach Janbu   [Buch, Kap. 9.1.6]
 
 Waagrechte Ersatzkraft einer Lamelle im Erdbeben   [SIA 267:2013, 7.5.2.1, Gl. (23); 7.5.2.2]
     A = k_h \cdot G + k_h \cdot V_A
+
+Eine Lamelle der unendlich langen Böschung   [Buch, Kap. 9.1.8]
+    G = (z_1 \cdot \gamma + z_2 \cdot \gamma_g) \cdot \Delta x \qquad U = z_2 \cdot \gamma_w \cdot \Delta x \cdot \cos\alpha \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+
+Sicherheit der unendlich langen Böschung   [Buch, Kap. 9.1.8 und 9.1.9]
+    F = \frac{c \cdot \Delta l + \left(G \cdot \cos\alpha - U\right) \cdot \tan\varphi}{G \cdot \sin\alpha}
+
+Eine Lamelle der unendlich langen Böschung   [Buch, Kap. 9.1.8; SIA 267:2013, 7.5.2.1, Gl. (23); 7.5.2.2]
+    G = (z_1 \cdot \gamma + z_2 \cdot \gamma_g) \cdot \Delta x \qquad U = z_2 \cdot \gamma_w \cdot \Delta x \cdot \cos\alpha \qquad A = k_h \cdot G \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+
+Sicherheit der unendlich langen Böschung   [Buch, Kap. 9.1.8 und 9.1.9]
+    F = \frac{c \cdot \Delta l + \left(G \cdot \cos\alpha - A \cdot \sin\alpha - U\right) \cdot \tan\varphi}{G \cdot \sin\alpha + A \cdot \cos\alpha}
 
 Schubfluss
 ----------
@@ -30656,6 +30850,38 @@ Gleitflächen
     ------------  -----------  ------------------------------------  ------------------------------------  ------------
     Geländebruch  P1           R_d = 1206.5\,\mathrm{kN}/\mathrm{m}  E_d = 1006.3\,\mathrm{kN}/\mathrm{m}          1.20
 
+Hang ohne Ende
+--------------
+
+Angaben zur Böschung
+    \text{unendlich lange Böschung, Festigkeit mit Bemessungswerten} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_R = 1.00
+
+Gleitfläche
+    Gleitfläche  α [°]  t [m]  t_w [m]   F_d   F_k
+    -----------  -----  -----  -------  ----  ----
+    Hang          20.0   3.00     0.00  0.69  0.83
+
+    Nachweis      Bezeichnung                          Widerstand                          Einwirkung  \alpha_{eff}
+    ------------  -----------  ----------------------------------  ----------------------------------  ------------
+    Geländebruch  Hang         R_d = 14.9\,\mathrm{kN}/\mathrm{m}  E_d = 21.5\,\mathrm{kN}/\mathrm{m}          0.69
+[!] Warnung: Geländebruch – Hang: nicht erfüllt. R_d = 14.9 kN/m < E_d = 21.5 kN/m, unendlich lange
+Böschung mit F = 0.69.
+
+Hang ohne Ende im Erdbeben
+--------------------------
+
+Angaben zur Böschung
+    \text{unendlich lange Böschung, Festigkeit mit Bemessungswerten, auch im Erdbeben} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_R = 1.00 \quad k_h = 0.077
+
+Gleitfläche
+    Gleitfläche  α [°]  t [m]  t_w [m]   F_d   F_k
+    -----------  -----  -----  -------  ----  ----
+    Hang          18.0   2.50     1.50  1.19  1.48
+
+    Nachweis      Bezeichnung                          Widerstand                          Einwirkung  \alpha_{eff}
+    ------------  -----------  ----------------------------------  ----------------------------------  ------------
+    Geländebruch  Hang         R_d = 23.2\,\mathrm{kN}/\mathrm{m}  E_d = 19.5\,\mathrm{kN}/\mathrm{m}          1.19
+
 Lager, von Hand
 ---------------
 
@@ -31027,6 +31253,19 @@ Werte
     Erfüllungsgrad Geländebruch – G1                                                          \alpha_{eff,GB,\text{G1}}                                                    1.30            berechnet
     Erfüllungsgrad Geländebruch – P1                                                          \alpha_{eff,GB,\text{P1}}                                                    1.20            berechnet
     Beiwert der veränderlichen Lasten, quasi-ständig                                          \psi_2                                                                        0.6            Vorgabe
+    Beiwert für die Ausdehnung des Bruchkörpers                                               q_h                                                                           1.5            Vorgabe
+    Widerstandsbeiwert des Geländebruchs                                                      \gamma_R                                                                        1            Vorgabe
+    Partialfaktor der Kohäsion                                                                \gamma_c                                                                      1.5            Vorgabe
+    Partialfaktor der undrainierten Scherfestigkeit                                           \gamma_{cu}                                                                   1.5            Vorgabe
+    Partialfaktor des Reibungswinkels                                                         \gamma_{\varphi}                                                              1.2            Vorgabe
+    Raumlast des Grundwassers                                                                 \gamma_w                                                                       10  kN/m³     berechnet
+    Erfüllungsgrad Geländebruch – Hang                                                        \alpha_{eff,GB,\text{Hang}}                                                  0.69            berechnet
+    Widerstandsbeiwert des Geländebruchs                                                      \gamma_R                                                                        1            Vorgabe
+    Partialfaktor der Kohäsion                                                                \gamma_c                                                                      1.5            Vorgabe
+    Partialfaktor der undrainierten Scherfestigkeit                                           \gamma_{cu}                                                                   1.5            Vorgabe
+    Partialfaktor des Reibungswinkels                                                         \gamma_{\varphi}                                                              1.2            Vorgabe
+    Raumlast des Grundwassers                                                                 \gamma_w                                                                       10  kN/m³     berechnet
+    Erfüllungsgrad Geländebruch – Hang                                                        \alpha_{eff,GB,\text{Hang}}                                                  1.19            berechnet
     Beiwert für die Ausdehnung des Bruchkörpers                                               q_h                                                                           1.5            Vorgabe
     Erdbeschleunigung                                                                         g                                                                              10  m/s²      Vorgabe
     Erdbeschleunigung                                                                         g                                                                              10  m/s²      Vorgabe

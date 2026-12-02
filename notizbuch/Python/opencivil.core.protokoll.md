@@ -1,5 +1,5 @@
 ---
-erzeugt: 2b0e40085089
+erzeugt: 73823ef51156
 art: modul
 tags: [modul]
 ---
@@ -585,6 +585,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.kurzform]]

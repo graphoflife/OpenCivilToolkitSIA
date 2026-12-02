@@ -1,5 +1,5 @@
 ---
-erzeugt: 1f68c61418cd
+erzeugt: 76ba83ffa3a7
 art: modul
 tags: [modul]
 ---
@@ -33,6 +33,12 @@ Festigkeit, geteilt durch γ_R (5.3.5.1, Gl. (11)) – bei Bishop und Janbu
 mit dem F, bei dem der Körper im Gleichgewicht ist. So ist R_d / (E_d −
 ΔR_d) = F(X_d) / γ_R: der Faktor, durch den sich die Bemessungswerte der
 Festigkeit noch teilen liessen, über γ_R.
+
+
+## DIE UNENDLICH LANGE BÖSCHUNG
+
+Ihr einziger Fall ist der Hang ([[opencivil.boeschung.unendlich|unendlich]]):
+seine Lamelle je Lastfall als Tabelle, E_d = T, R_d = R / γ_R, ΔR_d = 0.
 
 
 ## EINHEITEN
@@ -80,18 +86,40 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 #### Gelaendebruch.ansatz
 
 ```python
-def ansatz(self, p: Protokoll, befund: 'Boeschungsbefund') -> None
+def ansatz(self, p: Protokoll, befund: Union['Boeschungsbefund', Hangbefund]) -> None
 ```
 
-Was für jeden Gleitkörper gilt, einmal vor ihnen – für Kreise und Polygone, wo es sie gibt.
+Was für jeden Gleitkörper gilt, einmal vor ihnen – für Kreise und
+Polygone, wo es sie gibt, oder für den Hang.
 
 #### Gelaendebruch.fall
 
 ```python
-def fall(self, p: Protokoll, befund: 'Boeschungsbefund', fall: 'Fall') -> Gleitausgang
+def fall(self, p: Protokoll, befund: Union['Boeschungsbefund', Hangbefund], fall: 'Fall') -> Gleitausgang
 ```
 
-Ein Fall unter seinem Namen aufgeschrieben: ein Raster, seine Polygonsuche oder ein Gleitkörper von Hand.
+Ein Fall unter seinem Namen aufgeschrieben: ein Raster, seine
+Polygonsuche, ein Gleitkörper von Hand – oder der Hang.
+
+#### Gelaendebruch.hang
+
+```python
+def hang(self, p: Protokoll, befund: Hangbefund, erg: Hangergebnis) -> Gleitausgang
+```
+
+Die unendlich lange Böschung: ihre Lamelle je Lastfall, welcher zählt, und das Urteil.
+
+#### Gelaendebruch._urteil
+
+```python
+def _urteil(self, p: Protokoll, name: str, gamma_R: float, E: float, R: float, *, titel_E: str, titel_R: str, R_als: Tuple[str, str]=('\\sum R_i', 'Scherwiderstand der Lamellen'), halt: Optional[float]=None) -> Tuple[Vergleich, str]
+```
+
+E_d gegen R_d = R / γ_R – mit `halt`, was Wände und Anker halten,
+wo es sie gibt: E_d − ΔR_d. Die Werte, das Kriterium und die Zeile
+des Erfüllungsgrads, dazu das Urteil als Satz: «R_d = 120.3 kN/m ≥
+E_d = 100.0 kN/m». `titel_E` und `titel_R` sagen, woher E und R
+kommen, `R_als` Zeichen und Wort von R.
 
 #### Gelaendebruch.raster
 
@@ -118,6 +146,16 @@ def _gleitkoerper(self, p: Protokoll, befund: 'Boeschungsbefund', k: 'Gleitergeb
 ```
 
 Ein Gleitkreis oder Gleitpolygon gerechnet und aufgeschrieben: wo es liegt, Lamellen, Urteil.
+
+### _schnittansatz
+
+```python
+def _schnittansatz(p: Protokoll, befund: 'Boeschungsbefund', beben: bool) -> None
+```
+
+Die Formeln der gezeichneten Böschung: ihrer Gleitkreise und
+Gleitpolygone, wo es sie gibt, der Lasten, des Erdbebens, der Wände und
+Anker – `beben`: mit Erdbeben.
 
 ### _kreisansatz
 
@@ -270,6 +308,7 @@ Eine Kraft in kN/m auf eine Stelle, mit echtem Minus.
 - [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
@@ -288,11 +327,11 @@ Eine Kraft in kN/m auf eine Stelle, mit echtem Minus.
 - [[Erdwiderstand vor einer Wand im Geländebruch]] · `_haltansatz`
 - [[Ersatzkraft einer Lamelle im Erdbeben]] · `_bebenansatz`
 - [[Geländebruch, Grenzzustand Typ 3]] · `Gelaendebruch.ansatz`
-- [[Scherwiderstand längs der Gleitfläche]] · `Gelaendebruch._gleitkoerper`
+- [[Scherwiderstand längs der Gleitfläche]] · `Gelaendebruch._urteil`
 - [[Sicherheit eines Gleitkreises nach Bishop]] · `_kreisansatz`
 - [[Sicherheit eines Gleitkreises nach Fellenius]] · `_kreisansatz`
-- [[Sicherheit eines Gleitpolygons nach Janbu]] · `Gelaendebruch.ansatz`
+- [[Sicherheit eines Gleitpolygons nach Janbu]] · `_schnittansatz`
 - [[Tragwiderstand eines Ankers im Geländebruch]] · `_haltansatz`
 - [[Treibende Kräfte eines Gleitkreises]] · `_kreisansatz`
-- [[Treibende Kräfte eines Gleitpolygons]] · `Gelaendebruch.ansatz`
+- [[Treibende Kräfte eines Gleitpolygons]] · `_schnittansatz`
 - [[Widerstand einer Wand im Geländebruch]] · `_haltansatz`

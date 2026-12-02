@@ -1,5 +1,5 @@
 ---
-erzeugt: be70d0cd77ba
+erzeugt: c77867e55fda
 art: modul
 tags: [modul]
 ---
@@ -33,6 +33,26 @@ jeden der Suche:
   zieht sich vom Treiben ab: F = Σ R_i / (E − ΔR_d).
 
 ## Inhalt
+
+### lastfaelle
+
+```python
+def lastfaelle(faktoren: Teilfaktoren, ersatzkraft: Optional[Ersatzkraft], veraenderliche: bool) -> Tuple[Teilfaktoren, ...]
+```
+
+Die Lastfälle: mit den veränderlichen Lasten – und, wo es welche gibt
+(`veraenderliche`), ohne sie –, mit Erdbeben (`ersatzkraft`) ebenso
+im Erdbeben, die veränderlichen dort ψ_2-fach.
+
+### lastfallname
+
+```python
+def lastfallname(f: Teilfaktoren, faelle: Sequence[Teilfaktoren], veraenderliche: bool) -> str
+```
+
+Der Lastfall `f` unter `faelle` in Worten: «im Erdbeben, mit den
+veränderlichen Lasten ψ_2-fach» – leer, wo es nur einen gibt. Die
+Zahlen der Faktoren stehen bei den Vorgaben.
 
 ### Rechner
 
@@ -81,9 +101,7 @@ Wie sicher `k` ist, im ungünstigeren Lastfall – siehe [[opencivil.boeschung.r
 def lastfall(self, f: Teilfaktoren) -> str
 ```
 
-Der Lastfall `f` in Worten, wie es ihn hier gibt: «im Erdbeben, mit
-den veränderlichen Lasten ψ_2-fach» – leer, wo es nur einen gibt.
-Die Zahlen der Faktoren stehen bei den Vorgaben.
+Der Lastfall `f` in Worten, wie es ihn hier gibt – siehe [[opencivil.boeschung.rechner#lastfallname|lastfallname]].
 
 #### Rechner.charakteristisch
 
@@ -118,4 +136,5 @@ Wie `s`, aber nach `verfahren` – zum Vergleich, im selben Lastfall.
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.suche]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.werk]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: a928614e0fdd
+erzeugt: fc2892b938ef
 art: modul
 tags: [modul]
 ---
@@ -23,7 +23,7 @@ einer eigenen Datei wie die Wände aus Mauerwerk
 def boeschungen(p: Projekt) -> None
 ```
 
-Fünf Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
+Sieben Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
 hinunter auf y = 5 m. Darin ein drainierter Sand mit etwas Kohäsion und
 darunter, ab y = 4 m nach rechts auf 2 m fallend, ein undrainierter Ton;
 der Grundwasserspiegel liegt links auf 6 m, ab der Mitte auf 5 m, auf der
@@ -62,6 +62,14 @@ Baugrund C, Bauwerksklasse II, q_a = q_h = 1.5, also k_h = 1.2 · 1.0 ·
 1.45 / (10 · 1.5 · 1.5) = 0.077. Auf der Krone 10 kPa veränderlich: vier
 Lastfälle. Der Kreis um (8, 18) mit R = 18 m hat ohne Erdbeben
 F = 1.51, im Erdbeben 1.30; ein Gleitpolygon nach Janbu 1.40 und 1.20.
+
+Dazu zwei unendlich lange Böschungen. Die eine aus Kap. 9.1.8 des Buchs:
+α = 20°, φ'_k = 30°, γ_g = 21 kN/m³, das Wasser strömt hangparallel bis
+zur Oberfläche; mit charakteristischen Werten F = γ' / γ_g · tan φ /
+tan α = 0.83 wie im Buch, mit Bemessungswerten 0.69 – nicht erfüllt.
+Die andere im Erdbeben, wie oben Z2, C, II: α = 18°, die Gleitfläche
+2.5 m tief, das Wasser 1.5 m unter dem Gelände, φ'_k = 32°,
+c'_k = 5 kPa; ohne Erdbeben F = 1.51, im Erdbeben 1.19.
 
 
 ## Braucht

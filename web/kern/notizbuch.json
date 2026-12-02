@@ -3322,6 +3322,15 @@
       ]
     },
     {
+      "name": "Lamelle einer unendlich langen Böschung",
+      "pfad": "Formelsammlung/Formeln/Lamelle einer unendlich langen Böschung.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Böschung"
+      ]
+    },
+    {
       "name": "Längere Seite eines Rechtecks",
       "pfad": "Formelsammlung/Formeln/Längere Seite eines Rechtecks.md",
       "art": "formel",
@@ -4865,6 +4874,15 @@
       ]
     },
     {
+      "name": "Sicherheit einer unendlich langen Böschung",
+      "pfad": "Formelsammlung/Formeln/Sicherheit einer unendlich langen Böschung.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Böschung"
+      ]
+    },
+    {
       "name": "Sicherheit eines Gleitkreises nach Bishop",
       "pfad": "Formelsammlung/Formeln/Sicherheit eines Gleitkreises nach Bishop.md",
       "art": "formel",
@@ -6388,6 +6406,7 @@
       "kurz": "wie eine Böschung ihre Rechnung aufschreibt.",
       "stichworte": [
         "schreiben",
+        "_schnitt",
         "_teile",
         "_wandzeile",
         "_rasterzeile",
@@ -6395,11 +6414,14 @@
         "ort",
         "_von_bis",
         "schichttabelle",
+        "hangtabelle",
+        "_bodenzellen",
         "_hoehen",
         "_grundwasser",
         "_spiegel",
         "angaben",
         "gleittabelle",
+        "_hangzeile",
         "_kreisort",
         "_sicherheiten",
         "_f"
@@ -6479,6 +6501,9 @@
         "_steiler",
         "_bilinear",
         "Flaeche",
+        "Boeschungsart",
+        "Boeschungsart.beschriftung",
+        "Boeschungsart.erklaerung",
         "Lastart",
         "Lastart.beschriftung",
         "Lastart.erklaerung",
@@ -6524,9 +6549,12 @@
         "Gelaendebruch.pruefe",
         "Gelaendebruch.ansatz",
         "Gelaendebruch.fall",
+        "Gelaendebruch.hang",
+        "Gelaendebruch._urteil",
         "Gelaendebruch.raster",
         "Gelaendebruch.polygonsuche",
         "Gelaendebruch._gleitkoerper",
+        "_schnittansatz",
         "_kreisansatz",
         "_bebenansatz",
         "_haltansatz",
@@ -6576,9 +6604,11 @@
         "_konvex",
         "boden_pruefen",
         "wasser_pruefen",
+        "hang_pruefen",
+        "festigkeit_pruefen",
+        "schwer_pruefen",
         "_linie",
-        "_breite",
-        "_festigkeit"
+        "_breite"
       ]
     },
     {
@@ -6587,6 +6617,8 @@
       "art": "modul",
       "kurz": "womit jeder Gleitkörper einer Böschung gerechnet wird.",
       "stichworte": [
+        "lastfaelle",
+        "lastfallname",
         "Rechner",
         "Rechner.koerper",
         "Rechner.zahl",
@@ -6617,6 +6649,35 @@
         "kleinstes",
         "_simplex",
         "_zu"
+      ]
+    },
+    {
+      "name": "opencivil.boeschung.unendlich",
+      "pfad": "Python/opencivil.boeschung.unendlich.md",
+      "art": "modul",
+      "kurz": "die unendlich lange Böschung.",
+      "stichworte": [
+        "Hangwasser",
+        "Hangwasser.beschriftung",
+        "Hangwasser.erklaerung",
+        "Hang",
+        "Hang.z_2",
+        "Hang.z_1",
+        "Hangsicherheit",
+        "Hangsicherheit.F",
+        "sicherheit",
+        "Hangergebnis",
+        "Hangergebnis.name",
+        "Hangergebnis.zaehlt",
+        "Hangergebnis.lastfall",
+        "Hangbefund",
+        "Hangbefund.bereit",
+        "Hangbefund.fall",
+        "rechnen",
+        "ansatz",
+        "lamelle",
+        "lastfalltabelle",
+        "auskunft"
       ]
     },
     {
@@ -6689,6 +6750,7 @@
         "Boeschungsobjekt.abschnitt",
         "Boeschungsobjekt.ziele",
         "Boeschungsobjekt.rechnen_und_schreiben",
+        "Boeschungsobjekt._gezeichnet",
         "Boeschungsobjekt._schnitt",
         "Boeschungsobjekt._kreis",
         "Boeschungsobjekt._polygon",
@@ -10887,7 +10949,10 @@
       "art": "modul",
       "kurz": "eine Böschung wird Rechnung.",
       "stichworte": [
+        "boden_von",
+        "hang_von",
         "boeschung_von",
+        "faelle_von",
         "bauen"
       ]
     },
@@ -11233,7 +11298,9 @@
       "kurz": "eine Böschung, wie die Oberfläche sie beschreibt.",
       "stichworte": [
         "BoeschungsknotenEintrag",
+        "Bodenwerte",
         "BoeschungsschichtEintrag",
+        "HangEintrag",
         "GrundwasserEintrag",
         "AbsenkungEintrag",
         "GleitkreisEintrag",
@@ -11244,7 +11311,9 @@
         "BoeschungsankerEintrag",
         "BoeschungEintrag",
         "BoeschungEintrag.lagen",
+        "BoeschungEintrag.mit_wasser",
         "BoeschungEintrag.netz",
+        "BoeschungEintrag.unendlich_lang",
         "BoeschungEintrag.schicht",
         "BoeschungEintrag.grundwasserspiegel",
         "BoeschungEintrag.absenkungsspiegel",
@@ -13789,6 +13858,7 @@
       "stichworte": [
         "zeichnung",
         "uebersicht",
+        "_hang",
         "_last",
         "_koerper",
         "_linie",

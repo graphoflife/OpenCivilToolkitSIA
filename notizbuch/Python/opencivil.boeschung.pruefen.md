@@ -1,5 +1,5 @@
 ---
-erzeugt: bbf98ec6922e
+erzeugt: 71e391903690
 art: modul
 tags: [modul]
 ---
@@ -38,6 +38,10 @@ Die Meldungen der Zeichnung, in dieser Folge:
   zählt, so weit dort Gelände ist;
 - ein Anker, der stärker festgesetzt ist, als er trägt, gegen Gl. (60) von
   SIA 267:2013: rot, nur an ihm – er zählt mit R_k / γ_M.
+
+Die unendlich lange Böschung hat keine Zeichnung: an ihr prüft
+[[opencivil.boeschung.pruefen#hang_pruefen|hang_pruefen]] den Boden wie den einer Schicht und, grau, ob ihr
+Grundwasserspiegel über der Gleitfläche liegt.
 
 Was nur fehlt, steht grau und hält die Rechnung an; was falsch ist, rot
 (Benutzer, 2026-11-19). Ein Verweis ins Leere – ein Knoten, den es nicht
@@ -140,6 +144,35 @@ def wasser_pruefen(b: Boeschung, gamma_w: float) -> List[Meldung]
 
 Mit Grundwasserspiegel jede Schicht, die gesättigt nicht schwerer ist als das Wasser.
 
+### hang_pruefen
+
+```python
+def hang_pruefen(h: Hang, gamma_w: float) -> List[Meldung]
+```
+
+Was der unendlich langen Böschung fehlt oder an ihr nicht stimmt: ihr
+Boden wie der einer Schicht – ohne Festigkeit, mit Wasser gesättigt
+nicht schwerer als dieses: rot –; grau, wo der Grundwasserspiegel nicht
+über der Gleitfläche liegt: das Wasser zählt dann nicht, und sie rechnet
+wie trocken.
+
+### festigkeit_pruefen
+
+```python
+def festigkeit_pruefen(boden: Boden, wer: str, pronomen: str, elemente: Tuple[str, ...]) -> Optional[Meldung]
+```
+
+Ein Boden, der nichts trägt – None, wenn er Festigkeit hat. `wer`
+beginnt den Satz, «Die Schicht S1», `pronomen` nimmt ihn auf, «sie».
+
+### schwer_pruefen
+
+```python
+def schwer_pruefen(boden: Boden, gamma_w: float, wer: str, pronomen: str, elemente: Tuple[str, ...]) -> Optional[Meldung]
+```
+
+Ein Boden, der gesättigt nicht schwerer ist als das Wasser – None, wenn er es ist; sonst wie oben.
+
 ### _linie
 
 ```python
@@ -156,14 +189,6 @@ def _breite(b: Boeschung, linien: List[Tuple[str, Linie]]) -> List[Meldung]
 
 Jede Linie, die nicht über die ganze Breite des Schnitts reicht.
 
-### _festigkeit
-
-```python
-def _festigkeit(s: Schicht) -> Optional[Meldung]
-```
-
-Ein Boden, der nichts trägt – None, wenn er Festigkeit hat.
-
 
 ## Konstanten
 
@@ -173,6 +198,7 @@ Ein Boden, der nichts trägt – None, wenn er Festigkeit hat.
 
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.modell]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.stabwerk.system]]
 

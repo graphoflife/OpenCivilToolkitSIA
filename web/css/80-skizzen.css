@@ -437,6 +437,9 @@
   paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round; pointer-events: none;
 }
 .bo-farbbalken { flex: 0 0 90px; }
+/* Die Felder des unendlich langen Hangs unter seiner Skizze: so eng wie die Leiste der Zeichnung. */
+.bo-hangfelder { display: grid; gap: 6px; max-width: 420px; margin: 10px 0; }
+.bo-hangfelder .wahlblock { margin-bottom: 0; }
 
 /* ----------------------------------------------------------- Grundbruch -- */
 

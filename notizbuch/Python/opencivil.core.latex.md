@@ -1,5 +1,5 @@
 ---
-erzeugt: f98cd4106834
+erzeugt: 43f3d1041a23
 art: modul
 tags: [modul]
 ---
@@ -468,6 +468,7 @@ Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.core.formelbaum]]
 - [[opencivil.core.kurzform]]
 - [[opencivil.core.nachweis]]

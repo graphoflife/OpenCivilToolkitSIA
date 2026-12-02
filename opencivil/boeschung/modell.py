@@ -261,6 +261,29 @@ class Flaeche:
     ecken: Tuple[Punkt, ...]
 
 
+class Boeschungsart(Wahl):
+    """
+    Wie eine Böschung beschrieben ist: gezeichnet, im Schnitt mit allem, was
+    dazugehört, oder als unendlich lange Böschung, ein Hang aus einer Neigung
+    und einer Tiefe (:mod:`~opencivil.boeschung.unendlich`).
+    """
+
+    BELIEBIG = "beliebig"
+    UNENDLICH = "unendlich"
+
+    @property
+    def beschriftung(self) -> str:
+        return {Boeschungsart.BELIEBIG: "beliebig", Boeschungsart.UNENDLICH: "unendlich lang"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        return {Boeschungsart.BELIEBIG: "Im Schnitt gezeichnet: Schichten, Wasser, Gleitkreise und "
+                                        "Gleitpolygone, Suchraster, Lasten, Wände und Anker",
+                Boeschungsart.UNENDLICH: "Ein Hang, der sich ohne Ende gleich fortsetzt: eine Neigung, "
+                                         "eine Gleitfläche parallel dazu und ein Boden – eine Lamelle "
+                                         "genügt"}[self]
+
+
 class Lastart(Wahl):
     """Wie lange eine Last auf dem Gelände liegt -- und so, wie sie zählt."""
 

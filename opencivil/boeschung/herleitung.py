@@ -5,13 +5,14 @@ VERANTWORTUNG:
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
 Boden (:func:`schichttabelle`), ihr Grundwasser und seine rasche Absenkung,
 ihre Gleitkreise und Gleitpolygone von Hand, die ausgeschlossenen Kreise,
-die Suchraster, die Lasten, Wände und Anker, dann die Meldungen: rot, was
-falsch ist, sonst als Hinweis; die Hinweise an einem Raster erst bei seinem
-Nachweis. Zuletzt, mit Erdbeben, woher seine Ersatzkraft kommt
-(:func:`~opencivil.boeschung.erdbeben.schreiben`). Dazu, was im Bericht über ihrer
-Nachweistabelle steht (:func:`angaben`, :func:`gleittabelle`). Die Lamellen
-je Gleitkörper und die Suchen je Raster schreibt der Nachweis
-(:mod:`~opencivil.boeschung.nachweis`).
+die Suchraster, die Lasten, Wände und Anker -- als unendlich lange
+Böschung ihr Hang mit seinem Boden (:func:`hangtabelle`) --, dann die
+Meldungen: rot, was falsch ist, sonst als Hinweis; die Hinweise an einem
+Raster erst bei seinem Nachweis. Zuletzt, mit Erdbeben, woher seine
+Ersatzkraft kommt (:func:`~opencivil.boeschung.erdbeben.schreiben`). Dazu,
+was im Bericht über ihrer Nachweistabelle steht (:func:`angaben`,
+:func:`gleittabelle`). Die Lamellen je Gleitkörper und die Suchen je Raster
+schreibt der Nachweis (:mod:`~opencivil.boeschung.nachweis`).
 
 EINHEITEN:
 Orte in m, Raumlasten in kN/m³, Kohäsion, Scherfestigkeit und Lasten in
@@ -22,16 +23,22 @@ kN/m -- wie in der Maske.
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, List, Optional, Tuple
+from typing import TYPE_CHECKING, List, Optional, Tuple, Union
 
-from opencivil.boeschung import erdbeben
-from opencivil.boeschung.modell import WANDWERTE, WERTE, Boeschung, Gleitkreis, Linie, Suchraster, Wand
+from opencivil.boeschung import erdbeben, unendlich
+from opencivil.boeschung.modell import (
+    WANDWERTE, WERTE, Boden, Boeschung, Gleitkreis, Linie, Suchraster, Wand,
+)
+from opencivil.boeschung.unendlich import Hang, Hangbefund
 from opencivil.boeschung.verfahren import Lamellenverfahren
 from opencivil.core.latex import Mathe, Zelle, als_text, fest
 from opencivil.core.protokoll import GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte
 
 if TYPE_CHECKING:
     from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis
+
+#: Ein Befund der Böschung: der gezeichneten oder der unendlich langen.
+Befund = Union["Boeschungsbefund", Hangbefund]
 
 #: Was das Werkzeug annimmt, in eigenen Worten.
 ANNAHME = (
@@ -47,7 +54,7 @@ SPALTEN = (("gamma", r"\gamma\ [\mathrm{kN/m^3}]", 1),
            ("s_u", r"s_{u,k}\ [\mathrm{kPa}]", 1))
 
 
-def schreiben(p: Protokoll, befund: "Boeschungsbefund", basis: str) -> None:
+def schreiben(p: Protokoll, befund: Befund, basis: str) -> None:
     """
     Die ganze Herleitung -- nichts davon geht in den Befund ein, also still
     gar keine. ``basis``: die Kennung der Böschung, unter der die
@@ -55,8 +62,25 @@ def schreiben(p: Protokoll, befund: "Boeschungsbefund", basis: str) -> None:
     """
     if p.still:
         return
+    if isinstance(befund, Hangbefund):
+        p.annahme(unendlich.ANNAHME)
+        kopf, zeilen = hangtabelle(befund.hang)
+        p.tabelle(kopf, zeilen, titel="Hang")
+        meldungen, beben = befund.meldungen, unendlich.ANNAHME_BEBEN
+    else:
+        _schnitt(p, befund.boeschung)
+        # Die grauen Hinweise an einem Raster stehen bei seinem Nachweis, nicht schon hier.
+        meldungen, beben = befund.meldungen + [m for m in befund.zu_teilen if m.fehler], erdbeben.ANNAHME
+    for meldung in meldungen:
+        (p.warnung if meldung.fehler else p.hinweis)(meldung.text)
+    if befund.ersatzkraft is not None:
+        p.titel("Erdbeben", ebene=3)
+        erdbeben.schreiben(p, Zwischenwerte(f"{basis}.erdbeben"), befund.ersatzkraft, beben)
+
+
+def _schnitt(p: Protokoll, b: Boeschung) -> None:
+    """Die gezeichnete Böschung: was angenommen ist, Schichten, Wasser, Gleitflächen, Raster, Lasten, Wände, Anker."""
     p.annahme(ANNAHME)
-    b = befund.boeschung
     if b.schichten:
         kopf, zeilen = schichttabelle(b)
         p.tabelle(kopf, zeilen, titel="Schichten")
@@ -80,12 +104,6 @@ def schreiben(p: Protokoll, befund: "Boeschungsbefund", basis: str) -> None:
                    Mathe(r"t_{min}\ [\mathrm{m}]"), "Suche", "Polygon"],
                   [_rasterzeile(r) for r in b.raster], titel="Suchraster")
     _teile(p, b)
-    # Die grauen Hinweise an einem Raster stehen bei seinem Nachweis, nicht schon hier.
-    for meldung in befund.meldungen + [m for m in befund.zu_teilen if m.fehler]:
-        (p.warnung if meldung.fehler else p.hinweis)(meldung.text)
-    if befund.ersatzkraft is not None:
-        p.titel("Erdbeben", ebene=3)
-        erdbeben.schreiben(p, Zwischenwerte(f"{basis}.erdbeben"), befund.ersatzkraft)
 
 
 def _teile(p: Protokoll, b: Boeschung) -> None:
@@ -152,14 +170,26 @@ def schichttabelle(b: Boeschung) -> tuple:
     """
     kopf: List[Zelle] = ["Schicht", "Verhalten", *(Mathe(k) for _, k, _ in SPALTEN),
                          Mathe(r"y\ [\mathrm{m}]")]
-    zeilen = []
-    for s in b.schichten:
-        gilt = WERTE[s.boden.verhalten]
-        zeilen.append([s.name, s.boden.verhalten.beschriftung,
-                       *(Mathe(fest(getattr(s.boden, feld), stellen)) if feld in gilt else "–"
-                         for feld, _, stellen in SPALTEN),
-                       _hoehen(s.linie)])
-    return kopf, zeilen
+    return kopf, [[s.name, *_bodenzellen(s.boden), _hoehen(s.linie)] for s in b.schichten]
+
+
+def hangtabelle(h: Hang) -> tuple:
+    """
+    Kopf und Zeile des Hangs: seine Neigung, die Tiefe der Gleitfläche und
+    des Grundwasserspiegels -- «–» ohne Wasser --, das Verhalten und die
+    Werte seines Bodens wie bei einer Schicht.
+    """
+    kopf: List[Zelle] = [Mathe(r"\alpha\ [^\circ]"), Mathe(r"t\ [\mathrm{m}]"), Mathe(r"t_w\ [\mathrm{m}]"),
+                         "Verhalten", *(Mathe(k) for _, k, _ in SPALTEN)]
+    return kopf, [[Mathe(fest(h.alpha, 1)), Mathe(fest(h.t, 2)),
+                   Mathe(fest(h.t_w, 2)) if h.t_w is not None else "–", *_bodenzellen(h.boden)]]
+
+
+def _bodenzellen(boden: Boden) -> List[Zelle]:
+    """Das Verhalten eines Bodens und seine Werte -- «–», wo sein Verhalten einen Wert nicht liest."""
+    gilt = WERTE[boden.verhalten]
+    return [boden.verhalten.beschriftung, *(Mathe(fest(getattr(boden, feld), stellen)) if feld in gilt else "–"
+                                            for feld, _, stellen in SPALTEN)]
 
 
 def _hoehen(linie: Linie) -> Zelle:
@@ -198,20 +228,26 @@ def _spiegel(w: Linie) -> str:
     return f"{w.name}, {wo}"
 
 
-def angaben(befund: "Boeschungsbefund") -> GleichungBlock:
+def angaben(befund: Befund) -> GleichungBlock:
     """
-    Was im Bericht über der Tabelle steht: die Verfahren und die Faktoren
-    des Nachweises, mit Erdbeben dazu k_h und ψ_2.
+    Was im Bericht über der Tabelle steht: die Verfahren -- oder, dass es
+    eine unendlich lange Böschung ist -- und die Faktoren des Nachweises,
+    mit Erdbeben dazu k_h und, wo es veränderliche Lasten gibt, ψ_2.
     """
-    f, b, e = befund.faktoren, befund.boeschung, befund.ersatzkraft
-    kreise, janbu = befund.verfahren.beschriftung, Lamellenverfahren.JANBU.beschriftung
-    verfahren = (f"Kreise nach {kreise}, Polygone nach {janbu}" if b.mit_kreisen and b.mit_polygonen
-                 else janbu if b.mit_polygonen else kreise)
+    f, e = befund.faktoren, befund.ersatzkraft
+    if isinstance(befund, Hangbefund):
+        verfahren, veraenderliche = "unendlich lange Böschung", False
+    else:
+        b = befund.boeschung
+        kreise, janbu = befund.verfahren.beschriftung, Lamellenverfahren.JANBU.beschriftung
+        verfahren = (f"Kreise nach {kreise}, Polygone nach {janbu}" if b.mit_kreisen and b.mit_polygonen
+                     else janbu if b.mit_polygonen else kreise)
+        veraenderliche = b.mit_veraenderlichen
     text = f"{verfahren}, Festigkeit mit Bemessungswerten" + (", auch im Erdbeben" if e else "")
-    lasten = rf"\gamma_Q = {f.gamma_Q:.2f} \quad " if b.mit_veraenderlichen else ""
+    lasten = rf"\gamma_Q = {f.gamma_Q:.2f} \quad " if veraenderliche else ""
     beben = ""
     if e is not None:
-        beben = rf" \quad k_h = {e.k_h:.3f}" + (rf" \quad \psi_2 = {e.psi_2:.2f}" if b.mit_veraenderlichen else "")
+        beben = rf" \quad k_h = {e.k_h:.3f}" + (rf" \quad \psi_2 = {e.psi_2:.2f}" if veraenderliche else "")
     return GleichungBlock(
         latex=(rf"{als_text(text)} \qquad \gamma_{{\varphi}} = {f.gamma_phi:.2f} \quad "
                rf"\gamma_c = {f.gamma_c:.2f} \quad \gamma_{{cu}} = {f.gamma_cu:.2f} \quad "
@@ -219,14 +255,17 @@ def angaben(befund: "Boeschungsbefund") -> GleichungBlock:
         titel="Angaben zur Böschung")
 
 
-def gleittabelle(befund: "Boeschungsbefund") -> Optional[TabellenBlock]:
+def gleittabelle(befund: Befund) -> Optional[TabellenBlock]:
     """
     Je Gleitkreis und Gleitpolygon von Hand, je Kreis, den ein Suchraster
     fand, und je Gleitpolygon seiner Polygonsuche: wo der Kreis liegt, das
     Verfahren und F -- mit Bemessungswerten, beim Kreis auch nach dem
     anderen Verfahren, mit charakteristischen Werten zur Auskunft. «–», wo
-    einer keinen Gleitkörper hat. None, solange die Böschung nicht rechnet.
+    einer keinen Gleitkörper hat. Der Hang hat eine Zeile mit seiner
+    Neigung und Tiefe. None, solange die Böschung nicht rechnet.
     """
+    if isinstance(befund, Hangbefund):
+        return _hangzeile(befund)
     faelle: List[Tuple[str, Optional["Gleitergebnis"]]] = [
         (k.name, k) for k in [*befund.kreise, *befund.polygone]]
     for r in befund.raster:
@@ -240,6 +279,22 @@ def gleittabelle(befund: "Boeschungsbefund") -> Optional[TabellenBlock]:
         kopf=["Gleitfläche", "x_M [m]", "y_M [m]", "R [m]", "Verfahren", "F_d",
               f"F_d {befund.verfahren.anderes.beschriftung}", "F_k"],
         zeilen=zeilen, titel="Gleitflächen", ausrichtung="lrrrlrrr")
+
+
+def _hangzeile(befund: Hangbefund) -> Optional[TabellenBlock]:
+    """
+    Der Hang in der Tabelle: Neigung, Tiefen, F mit Bemessungswerten und
+    charakteristisch -- None, solange er nicht rechnet.
+    """
+    erg = befund.ergebnis
+    if erg is None:
+        return None
+    h = erg.hang
+    return TabellenBlock(
+        kopf=["Gleitfläche", "α [°]", "t [m]", "t_w [m]", "F_d", "F_k"],
+        zeilen=[[erg.name, f"{h.alpha:.1f}", f"{h.t:.2f}", f"{h.t_w:.2f}" if h.t_w is not None else "–",
+                 _f(erg.bemessung.F), _f(erg.charakteristisch.F)]],
+        titel="Gleitfläche", ausrichtung="lrrrrr")
 
 
 def _kreisort(k: Optional["Gleitergebnis"]) -> List[str]:

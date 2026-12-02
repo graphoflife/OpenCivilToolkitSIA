@@ -17,7 +17,7 @@ from opencivil.projekt.projekt import Projekt
 
 def boeschungen(p: Projekt) -> None:
     """
-    Fünf Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
+    Sieben Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
     hinunter auf y = 5 m. Darin ein drainierter Sand mit etwas Kohäsion und
     darunter, ab y = 4 m nach rechts auf 2 m fallend, ein undrainierter Ton;
     der Grundwasserspiegel liegt links auf 6 m, ab der Mitte auf 5 m, auf der
@@ -56,6 +56,14 @@ def boeschungen(p: Projekt) -> None:
     1.45 / (10 · 1.5 · 1.5) = 0.077. Auf der Krone 10 kPa veränderlich: vier
     Lastfälle. Der Kreis um (8, 18) mit R = 18 m hat ohne Erdbeben
     F = 1.51, im Erdbeben 1.30; ein Gleitpolygon nach Janbu 1.40 und 1.20.
+
+    Dazu zwei unendlich lange Böschungen. Die eine aus Kap. 9.1.8 des Buchs:
+    α = 20°, φ'_k = 30°, γ_g = 21 kN/m³, das Wasser strömt hangparallel bis
+    zur Oberfläche; mit charakteristischen Werten F = γ' / γ_g · tan φ /
+    tan α = 0.83 wie im Buch, mit Bemessungswerten 0.69 -- nicht erfüllt.
+    Die andere im Erdbeben, wie oben Z2, C, II: α = 18°, die Gleitfläche
+    2.5 m tief, das Wasser 1.5 m unter dem Gelände, φ'_k = 32°,
+    c'_k = 5 kPa; ohne Erdbeben F = 1.51, im Erdbeben 1.19.
     """
     b = p.boeschung("Hang")
     b.beschreibung = "Ein Hang 1 : 2 über einer Tonschicht, das Grundwasser auf der Höhe des Fusses."
@@ -91,3 +99,12 @@ def boeschungen(p: Projekt) -> None:
     b.last((-10, 10), (-2, 10), q=10.0)
     b.gleitkreis((8, 18), r=18.0)
     b.gleitpolygon([(-6, 10), (-1, 3), (12, -0.5), (17, 0)])
+    b = p.boeschung("Hang ohne Ende")
+    b.beschreibung = ("Die unendlich lange Böschung aus Kap. 9.1.8 des Buchs, das Wasser hangparallel bis zur "
+                      "Oberfläche.")
+    b.unendlich_lang(alpha=20.0, t=3.0, gamma=21.0, gamma_g=21.0, phi_k=30.0, c_k=0.0, grundwasser="hangparallel",
+                     t_w=0.0)
+    b = p.boeschung("Hang ohne Ende im Erdbeben", erdbeben="mit", zone="Z2", baugrund="C", bauwerksklasse="II")
+    b.beschreibung = "Eine unendlich lange Böschung im Erdbeben, das Wasser hangparallel 1.5 m unter dem Gelände."
+    b.unendlich_lang(alpha=18.0, t=2.5, gamma=20.0, gamma_g=21.0, phi_k=32.0, c_k=5.0, grundwasser="hangparallel",
+                     t_w=1.5)

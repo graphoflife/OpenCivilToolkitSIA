@@ -81,6 +81,31 @@ export const ZEICHEN = {
     flaechen: ['M12.5 14.6L20.5 18.6L21.5 16.4L13.5 12.4z'],
   },
 
+  // -- Die Art der Böschung und das Wasser im Hang ---------------------------
+
+  // Beliebig: ein Hang, wie man ihn zeichnet, mit Knicken, gestrichelt die
+  // Grenze einer Schicht darunter.
+  'bo-art-beliebig': {
+    pfade: ['M2 7h5l3.5 4.5 2.5.5 3 5h6'],
+    strich: ['M2 13.5l8 1 12 4'],
+  },
+  // Unendlich lang: Gelände und Gleitfläche parallel über das ganze Bild,
+  // dazwischen eine Lamelle.
+  'bo-art-unendlich': {
+    pfade: ['M1.5 4L22.5 17', 'M10 9.3V14.8 M14 11.7V17.2'],
+    strich: ['M1.5 9.5L22.5 22.5'],
+  },
+  // Ohne Wasser: Gelände und Gleitfläche, sonst nichts.
+  'bo-hangwasser-ohne': {
+    pfade: ['M1.5 3L22.5 14'],
+    strich: ['M1.5 11L22.5 22'],
+  },
+  // Hangparallel: dazwischen der Spiegel als Pfeil hangabwärts.
+  'bo-hangwasser-hangparallel': {
+    pfade: ['M1.5 3L22.5 14', 'M1.5 7L21 17.2 M19.7 15.1L21 17.2L18.5 17.3'],
+    strich: ['M1.5 11L22.5 22'],
+  },
+
   // -- Die Kachel «Nachweis» und ihr Schalter --------------------------------
 
   // Das Erdbeben: der Hang, darüber ein Pfeil hin und her, unter ihm der

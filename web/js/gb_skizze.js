@@ -61,7 +61,9 @@ export function pfeil(von, bis, klasse) {
   ];
   return gruppe(klasse, [
     linie([von, [x2 - ux * s * 0.8, y2 - uy * s * 0.8]], 'gb-pfeil-schaft'),
-    svgEl('path', { d: `M${spitze.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join(' L')} Z`, class: 'gb-pfeil-spitze' }),
+    svgEl('path', {
+      d: `M${spitze.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join(' L')} Z`, class: 'gb-pfeil-spitze',
+    }),
   ]);
 }
 
@@ -99,19 +101,24 @@ export function bogen(mitte, r, a, b, klasse = 'gb-bogen') {
   return svgEl('path', { d: `M${p(a)} A${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${p(a + d)}`, class: klasse });
 }
 
-/** Ein Mass: Linie mit Pfeilen an beiden Enden, die Schrift daneben. */
-export function mass(von, bis, teile, { seite = 'rechts' } = {}) {
+/**
+ * Ein Mass: Linie mit Pfeilen an beiden Enden, die Schrift daneben -- auf
+ * halber Länge oder beim Teil `bei` von `von` aus, um `drehung` Grad gedreht
+ * wie bei `text`, etwa längs eines Hangs.
+ */
+export function mass(von, bis, teile, { seite = 'rechts', drehung = 0, bei = 0.5 } = {}) {
   const [x1, y1] = von;
   const [x2, y2] = bis;
   const mitte = [(x1 + x2) / 2, (y1 + y2) / 2];
+  const ort = [x1 + (x2 - x1) * bei, y1 + (y2 - y1) * bei];
   const senkrecht = Math.abs(x2 - x1) < Math.abs(y2 - y1);
   const lage = senkrecht
-    ? { x: mitte[0] + (seite === 'rechts' ? 6 : -6), y: mitte[1] + 4, anker: seite === 'rechts' ? 'start' : 'end' }
-    : { x: mitte[0], y: mitte[1] - 6, anker: 'middle' };
+    ? { x: ort[0] + (seite === 'rechts' ? 6 : -6), y: ort[1] + 4, anker: seite === 'rechts' ? 'start' : 'end' }
+    : { x: ort[0], y: ort[1] - 6, anker: 'middle' };
   return gruppe('gb-mass', [
     pfeil(mitte, von, 'gb-masspfeil'),
     pfeil(mitte, bis, 'gb-masspfeil'),
-    text(lage.x, lage.y, teile, { anker: lage.anker, klasse: 'gb-masstext' }),
+    text(lage.x, lage.y, teile, { anker: lage.anker, klasse: 'gb-masstext', drehung }),
   ]);
 }
 

@@ -95,7 +95,7 @@ from dataclasses import dataclass, replace
 from typing import List, Optional, Tuple
 
 from opencivil.boeschung.lamellen import Gleitkoerper, Lamelle
-from opencivil.boeschung.modell import Boden
+from opencivil.boeschung.modell import Boden, Boeschungsart
 from opencivil.core.einheiten import EINHEITSLOS
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
@@ -159,8 +159,9 @@ class Lamellenverfahren(Wahl):
 KREISVERFAHREN = (Lamellenverfahren.BISHOP, Lamellenverfahren.FELLENIUS)
 
 
-#: Die Zahlen des Nachweises, in der Maske die Kachel «Nachweis», in der Herleitung ein Kasten.
-VORGABEN = (Gruppe("Nachweis", lambda: (
+#: Die Zahlen des Nachweises, in der Maske die Kachel «Nachweis», in der Herleitung ein Kasten --
+#: γ_Q nur in der gezeichneten Böschung: die unendlich lange hat keine Lasten.
+VORGABEN = (Gruppe("Nachweis", lambda art: (
     Feld("gamma_phi", r"\gamma_{\varphi}", EINHEITSLOS, "Partialfaktor des Reibungswinkels", 2,
          TABELLE_1, beschriftung="Partialfaktor tan φ'", schritt=0.05,
          hinweis="teilt tan φ'_k der drainierten Schichten"),
@@ -170,15 +171,15 @@ VORGABEN = (Gruppe("Nachweis", lambda: (
     Feld("gamma_cu", r"\gamma_{cu}", EINHEITSLOS, "Partialfaktor der undrainierten Scherfestigkeit",
          2, TABELLE_1, beschriftung="Partialfaktor s_u", schritt=0.05,
          hinweis="teilt s_u,k der undrainierten Schichten"),
-    Feld("gamma_Q", r"\gamma_Q", EINHEITSLOS, "Lastbeiwert der veränderlichen Lasten", 2,
-         REFERENZ_GAMMA_Q, beschriftung="Lastbeiwert veränderlich", schritt=0.05,
-         hinweis="vervielfacht die veränderlichen Lasten; jeder Gleitkörper rechnet auch ohne "
-                 "sie, und das kleinere F zählt"),
+    *((Feld("gamma_Q", r"\gamma_Q", EINHEITSLOS, "Lastbeiwert der veränderlichen Lasten", 2,
+            REFERENZ_GAMMA_Q, beschriftung="Lastbeiwert veränderlich", schritt=0.05,
+            hinweis="vervielfacht die veränderlichen Lasten; jeder Gleitkörper rechnet auch ohne "
+                    "sie, und das kleinere F zählt"),) if art is Boeschungsart.BELIEBIG else ()),
     Feld("gamma_R", r"\gamma_R", EINHEITSLOS, "Widerstandsbeiwert des Geländebruchs", 2,
          REFERENZ_GAMMA_R, beschriftung="Widerstandsbeiwert", schritt=0.05,
          hinweis="in der Regel 1.0 bis 1.2 – gegen 1.2, wo das Modell den Bruch nur grob "
                  "trifft oder auf die Festigkeit empfindlich reagiert"),
-)),)
+), nach=("art",)),)
 
 
 @dataclass(frozen=True)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 81eb4ea5ec51
+erzeugt: 078eaeffb6f8
 art: modul
 tags: [modul]
 ---
@@ -162,10 +162,12 @@ ihren Widerstand rechnet.
 ### schreiben
 
 ```python
-def schreiben(p: Protokoll, zw: Zwischenwerte, e: Ersatzkraft) -> None
+def schreiben(p: Protokoll, zw: Zwischenwerte, e: Ersatzkraft, annahme: str) -> None
 ```
 
-Was im Erdbeben gilt, woher k_h kommt: Standort, Bauwerk, q_a und q_h, dann Gl. (23) mit den Zahlen.
+Was im Erdbeben gilt – `annahme`, [[opencivil.boeschung.erdbeben#Konstanten|ANNAHME]] oder die des
+Hangs –, woher k_h kommt: Standort, Bauwerk, q_a und q_h, dann
+Gl. (23) mit den Zahlen.
 
 
 ## Konstanten
@@ -174,8 +176,9 @@ Was im Erdbeben gilt, woher k_h kommt: Standort, Bauwerk, q_a und q_h, dann Gl. 
 - `REFERENZ_Q_A = 'SIA 267:2013, 7.5.2.2, Tabelle 2'` – Woher q_a und q_h kommen.
 - `REFERENZ_Q_H = 'SIA 267:2013, 7.5.2.2, Tabelle 3'`
 - `REFERENZ_PSI_2 = 'SIA 260:2013, 4.4.3.5, Gl. (17); Anhang A, Tabelle 2'` – Wie die veränderlichen Lasten im Erdbeben zählen.
-- `ANNAHME = 'Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k_h · G…` – Worauf die Ersatzkraft wirkt und was im Erdbeben sonst gilt, in eigenen Worten – siehe Dateikopf.
-- `VORGABEN = (Gruppe('Erdbeben', lambda erdbeben: (Feld('q_h', 'q_h', EINHEITSLOS,…` – Die Zahlen des Erdbebens, in der Maske in der Kachel «Erdbeben» – nur mit Erdbeben.
+- `WIDERSTAND = 'Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA 267:2013, 7…` – Was im Erdbeben für jede Böschung gilt, gezeichnet oder unendlich lang, in eigenen Worten.
+- `ANNAHME = 'Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k_h · G…` – Worauf die Ersatzkraft in der gezeichneten Böschung wirkt und was im Erdbeben sonst gilt – siehe Dateikopf.
+- `VORGABEN = (Gruppe('Erdbeben', lambda erdbeben, art: (Feld('q_h', 'q_h', EINHEIT…` – Die Zahlen des Erdbebens, in der Maske in der Kachel «Erdbeben» – nur mit Erdbeben, ψ_2 nur in der gezeichneten Böschung: die unendlich lange hat keine Lasten.
 
 ## Braucht
 
@@ -193,6 +196,7 @@ Was im Erdbeben gilt, woher k_h kommt: Standort, Bauwerk, q_a und q_h, dann Gl. 
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.rechner]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.boeschung]]

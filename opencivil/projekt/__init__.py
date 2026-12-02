@@ -111,7 +111,7 @@ from opencivil.projekt.mauerwerk import (
     MauerwerkEintrag, OeffnungEintrag, WandEintrag, WandknotenEintrag,
 )
 from opencivil.projekt.boeschung import (
-    BoeschungEintrag, BoeschungsknotenEintrag, BoeschungsschichtEintrag, GrundwasserEintrag,
+    BoeschungEintrag, BoeschungsknotenEintrag, BoeschungsschichtEintrag, GrundwasserEintrag, HangEintrag,
 )
 from opencivil.projekt.aufbau import BAUTEILE, Aufbau, Bauteil, Bauteilart, aufbauen
 from opencivil.projekt.projekt import Projekt
@@ -146,5 +146,5 @@ __all__ = [
     "ScheibenlagerEintrag", "ScheibenlastEintrag",
     "MauerwerkEintrag", "OeffnungEintrag", "WandEintrag", "WandknotenEintrag",
     "BoeschungEintrag", "BoeschungsknotenEintrag", "BoeschungsschichtEintrag", "GrundwasserEintrag",
-    "aufbauen",
+    "HangEintrag", "aufbauen",
 ]

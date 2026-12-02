@@ -1,5 +1,5 @@
 ---
-erzeugt: 5c0206ed94a2
+erzeugt: bab54e6406b6
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.5.1, Gl. (11)"
@@ -30,7 +30,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.boeschung.nachweis#Gelaendebruch._gleitkoerper|Gelaendebruch._gleitkoerper]]
+- [[opencivil.boeschung.nachweis#Gelaendebruch._urteil|Gelaendebruch._urteil]]
 
 ## Themen
 
@@ -48,3 +48,6 @@ ebenso die $n_{\alpha}$ ([[Sicherheit eines Gleitpolygons nach Janbu]]).
 So ist $R_d / E_d = F(X_d) / \gamma_R$: der [[Erfüllungsgrad]] sagt, durch
 wie viel sich die schon abgeminderte Festigkeit noch teilen liesse, bis der
 Körper rutscht.
+
+Beim unendlich langen Hang ist es der Scherwiderstand $R$ seiner einen
+Lamelle ([[Sicherheit einer unendlich langen Böschung]]).

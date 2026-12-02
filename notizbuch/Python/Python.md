@@ -1,5 +1,5 @@
 ---
-erzeugt: b63ba49fbf26
+erzeugt: 3d109d55b6a6
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -30,6 +30,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.boeschung.pruefen]] – was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.
     - [[opencivil.boeschung.rechner]] – womit jeder Gleitkörper einer Böschung gerechnet wird.
     - [[opencivil.boeschung.suche]] – der ungünstigste Gleitkreis eines Suchrasters.
+    - [[opencivil.boeschung.unendlich]] – die unendlich lange Böschung.
     - [[opencivil.boeschung.verfahren]] – wie sicher ein Gleitkörper ist: nach Fellenius, Bishop oder Janbu.
     - [[opencivil.boeschung.werk]] – eine Böschung im Rechenwerk.
 - [[opencivil.core]] – das Geruest, auf dem jede Rechnung steht.

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8f1ebca70acf
+erzeugt: a1b2dd37e2e5
 art: modul
 tags: [modul]
 ---
@@ -18,10 +18,11 @@ Linienzug mit den Grenzen seiner Lamellen, F und der Erfuellungsgrad; je
 Suchraster das kleinste F jedes Mittelpunkts, die Isolinien dazu, der Kreis,
 den die Suche fand, und das Gleitpolygon seiner Polygonsuche; je
 ausgeschlossener Kreis der Umriss seines Gleitkoerpers; je Last das Gelaende
-unter ihr – sie liegt auf ihm, wo immer ihre Enden gezeichnet sind. Dazu
-der Teil des Katalogs, den nur die Boeschung braucht ([[opencivil.web.boeschungsdaten#katalog|katalog]]). Die
-Linien, Mittelpunkte, Waende und Anker zeichnet die Oberflaeche nach dem
-Projekt.
+unter ihr – sie liegt auf ihm, wo immer ihre Enden gezeichnet sind. Als
+unendlich lange Boeschung statt all dessen nur, wie sicher ihr Hang ist
+([[opencivil.web.boeschungsdaten#_hang|_hang]]). Dazu der Teil des Katalogs, den nur die Boeschung braucht
+([[opencivil.web.boeschungsdaten#katalog|katalog]]). Die Linien, Mittelpunkte, Waende und Anker zeichnet die
+Oberflaeche nach dem Projekt, die Skizze des Hangs nach seinen Feldern.
 
 
 ## EINHEITEN
@@ -41,7 +42,7 @@ Was die Zeichnung einer Böschung unter ihre Linien legt – auch wenn sie nicht
 ### uebersicht
 
 ```python
-def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]
+def uebersicht(befund: Union[Boeschungsbefund, Hangbefund, None]) -> Dict[str, Any]
 ```
 
 `bereit`: ob die Böschung rechnet; `meldungen` je ``{text, elemente,
@@ -53,7 +54,21 @@ Suchraster ([[opencivil.web.boeschungsdaten#_raster|_raster]]) und
 `skala` `[von, bis]` ihrer Farben, für alle dieselbe: vom kleinsten F
 bis zum [[opencivil.web.boeschungsdaten#Konstanten|SKALA]]-fachen, höchstens zum grössten – None ohne zwei
 verschiedene Werte; `ausgeschlossen` je ausgeschlossener Kreis mit
-Gleitkörper `{name, umriss}`. Ohne Befund ist alles leer.
+Gleitkörper `{name, umriss}`; `hang` nur als unendlich lange
+Böschung ([[opencivil.web.boeschungsdaten#_hang|_hang]]), dann alles Gezeichnete leer. Ohne Befund ist
+alles leer.
+
+### _hang
+
+```python
+def _hang(befund: Hangbefund) -> Optional[Dict[str, Any]]
+```
+
+Wie sicher der Hang ist – None, solange er nicht rechnet: `F` mit
+Bemessungswerten, `grad` = F / γ_R und ob er `erfuellt` ist, `F_k`
+mit charakteristischen Werten im selben Lastfall, und `massgebend`, in
+welchem Lastfall er zählt, in Worten – None, wo es nur einen gibt. Etwas
+treibt ihn immer: er ist geneigt, und sein Boden wiegt.
 
 ### _last
 
@@ -142,9 +157,10 @@ Womit die Kennungen der Teile beginnen, je Liste, welche Werte ein Boden
 je Verhalten liest – die Felder einer Schicht in der Seitenleiste –,
 welche Verfahren es für einen Kreis gibt – ein Polygon rechnet nach
 Janbu –, die Stellungen der Schalter einer Last und einer Wand,
-welche Werte eine Wand je Widerstand liest und die Stellungen der
-Schalter des Erdbebens: ob mit Erdbeben, und q_a. Zone, Baugrund und
-Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes.
+welche Werte eine Wand je Widerstand liest, die Stellungen der
+Schalter des Erdbebens: ob mit Erdbeben, und q_a – Zone, Baugrund und
+Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes –, die Arten
+einer Böschung und ob Wasser im Hang strömt.
 
 
 ## Konstanten
@@ -153,6 +169,7 @@ Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes.
 - `UNTEN_MINDESTENS = 2.0`
 - `BOGENSTUECKE = 48` – Aus wie vielen Strecken das Bild einen Bogen zeichnet.
 - `SKALA = 2.0` – Bis wohin die Farben der Raster reichen: zum Doppelten des kleinsten F – nur fürs Auge.
+- `LEER = {'unten': None, 'flaechen': [], 'koerper': [], 'raster': [], 'skala':…` – Was die Zeichnung einer Böschung bekommt, solange es nichts Gezeichnetes zu füllen gibt.
 
 ## Braucht
 
@@ -161,6 +178,7 @@ Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes.
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.suche]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.core.rechenwerk]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c0f15040b4a
+erzeugt: f435083ed17d
 art: modul
 tags: [modul]
 ---
@@ -397,6 +397,7 @@ Wie u, v, w und θx, θy, θz eines Stabendes an den Unbekannten haengen.
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.pruefen]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.decke.aufteilung]]
 - [[opencivil.decke.fem.belastung]]

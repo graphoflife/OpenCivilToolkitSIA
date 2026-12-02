@@ -968,6 +968,33 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       neu das Ufer und ein Hang im Erdbeben – Z2, Baugrund C,
       Bauwerksklasse II, k_h = 0.077, 10 kPa Verkehr auf der Krone: der
       Kreis fällt von F = 1.51 auf 1.30, das Polygon von 1.40 auf 1.20.
+- [ ] **Böschung: was der unendlich lange Hang nicht hat** (Schritt 15g).
+      Nach Vorgabe, nicht nachgeschlagen: keine Lasten, Wände und Anker –
+      eines davon an einer Stelle störte die Gleichheit, auf der die eine
+      Lamelle ruht –, und Wasser nur hangparallel strömend, wie im Buch
+      (Kap. 9.1.8). Wo es anders ist, zeichnet man die Böschung.
+      Vorläufig: so. Vorschlag: so lassen.
+- [ ] **Böschung: die Tiefen des Hangs lotrecht** (Schritt 15g). t und t_w
+      gelten lotrecht unter dem Gelände, wie z_1 und z_2 im Buch;
+      senkrecht zum Hang gemessen wären sie um den Faktor cos α kürzer.
+      Die Skizze und der Titel des Fensters sagen es. Vorläufig: lotrecht.
+      Vorschlag: so lassen.
+- [ ] **Böschung: N am Hang nie unter null** (Schritt 15g). Hebt das
+      Erdbeben die Lamelle stärker, als sie auf die Gleitfläche drückt,
+      zählt keine Reibung, nur die Kohäsion – wie in der gezeichneten
+      Böschung, nach Vorgabe, nicht nachgeschlagen; ein Hinweis unter der
+      Tabelle sagt es. Vorläufig: so. Vorschlag: so lassen.
+- [ ] **Böschung: die Vorgaben des Hangs** (Schritt 15g). α = 20°,
+      t = 3 m, kein Wasser – und wo es hangparallel strömt, t_w = 1 m –,
+      der Boden wie eine neue Schicht. Nach Vorgabe, nicht nachgeschlagen.
+      Vorläufig: so. Vorschlag: so lassen.
+- [ ] **Zur Kenntnis – Böschung, Hang:** Seine Kachel «Nachweis» hat kein
+      Verfahren – eine Lamelle gäbe nach jedem dasselbe – und weder γ_Q
+      noch ψ_2: er hat keine Lasten. Ein Spiegel, der nicht über der
+      Gleitfläche liegt, zählt nicht und sagt es grau. Im Prüfprojekt
+      stehen der Hang aus Kap. 9.1.8 des Buchs (F = 0.83 mit
+      charakteristischen Werten, wie im Buch; 0.69 mit Bemessungswerten,
+      nicht erfüllt) und einer im Erdbeben (1.51 ohne, 1.19 im Erdbeben).
 
 ## Wünsche vom 2026-11-20
 

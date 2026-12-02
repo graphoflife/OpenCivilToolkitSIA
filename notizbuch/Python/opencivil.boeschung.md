@@ -1,5 +1,5 @@
 ---
-erzeugt: 7928fd7dbee4
+erzeugt: c536a52703c2
 art: modul
 tags: [modul]
 ---
@@ -42,5 +42,6 @@ kommen in den nächsten Schritten.
 - [[opencivil.boeschung.pruefen]] – was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.
 - [[opencivil.boeschung.rechner]] – womit jeder Gleitkörper einer Böschung gerechnet wird.
 - [[opencivil.boeschung.suche]] – der ungünstigste Gleitkreis eines Suchrasters.
+- [[opencivil.boeschung.unendlich]] – die unendlich lange Böschung.
 - [[opencivil.boeschung.verfahren]] – wie sicher ein Gleitkörper ist: nach Fellenius, Bishop oder Janbu.
 - [[opencivil.boeschung.werk]] – eine Böschung im Rechenwerk.

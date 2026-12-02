@@ -4,10 +4,12 @@ opencivil/projekt/aufbau/boeschung.py -- eine Böschung wird Rechnung.
 VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.boeschung.BoeschungEintrag` die
 Böschung des Modells (:func:`boeschung_von`) -- eine Last von x zu x,
-links nach rechts, eine Wand vom oberen Knoten, ihrem Kopf, zum unteren --,
-das Bauteil im Rechenwerk, mit Erdbeben samt dem, was dafür gewählt ist, und
+links nach rechts, eine Wand vom oberen Knoten, ihrem Kopf, zum unteren --
+oder, als unendlich lange Böschung, ihr Hang (:func:`hang_von`), das
+Bauteil im Rechenwerk, mit Erdbeben samt dem, was dafür gewählt ist, und
 sein Nachweis des Geländebruchs, je Gleitkreis und Gleitpolygon von Hand,
-je Suchraster und je Polygonsuche eines Rasters (:func:`bauen`).
+je Suchraster und je Polygonsuche eines Rasters -- der Hang hat einen
+einzigen Fall (:func:`bauen`).
 Was ihrer Zeichnung fehlt -- ein Knoten, auf den eine Linie zeigt, eine
 Kennung, die zwei Teile tragen --, steht in ihren Meldungen, und der Rest
 des Projekts rechnet.
@@ -15,15 +17,17 @@ des Projekts rechnet.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List, Optional, Tuple
+from typing import TYPE_CHECKING, List, Optional, Tuple, Union
 
+from opencivil.boeschung import unendlich
 from opencivil.boeschung.erdbeben import Erdbeben, Erdbebenwahl
 from opencivil.boeschung.modell import (
-    Anker, Boden, Boeschung, Gleitkreis, Last, Linie, Schicht, Suchraster, Wand,
+    Anker, Boden, Boeschung, Boeschungsart, Gleitkreis, Last, Linie, Schicht, Suchraster, Wand,
 )
 from opencivil.boeschung.nachweis import Gelaendebruch
+from opencivil.boeschung.unendlich import Hang, Hangwasser
 from opencivil.boeschung.werk import VORGABEN, Boeschungsobjekt
-from opencivil.projekt.boeschung import BoeschungEintrag
+from opencivil.projekt.boeschung import BoeschungEintrag, Bodenwerte, HangEintrag
 from opencivil.projekt.lesen import als_groesse, ort_von
 from opencivil.stabwerk.system import Meldung
 
@@ -41,6 +45,17 @@ OHNE_KREIS = ("noch kein Gleitkreis, kein Gleitpolygon und kein Suchraster – e
 #: Ebenso, wenn jeder Gleitkreis ausschliesst.
 NUR_AUSSCHLUESSE = ("jeder Gleitkreis schliesst aus, und es gibt weder Gleitpolygon noch Suchraster – "
                     "einen Kreis auf «nachweisen» stellen oder ein Raster mit «Suchraster» zeichnen")
+
+
+def boden_von(werte: Bodenwerte) -> Boden:
+    """Der Boden einer Schicht oder eines Hangs."""
+    return Boden(gamma=werte.gamma, gamma_g=werte.gamma_g, verhalten=werte.verhalten, phi_k=werte.phi_k,
+                 c_k=werte.c_k, s_u=werte.s_u)
+
+
+def hang_von(h: HangEintrag) -> Hang:
+    """Der Hang der Beschreibung: sein Grundwasserspiegel nur mit hangparallelem Wasser."""
+    return Hang(h.alpha, h.t, boden_von(h), h.t_w if h.grundwasser is Hangwasser.HANGPARALLEL else None)
 
 
 def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
@@ -70,10 +85,7 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
             return None
         return Linie(teil.kennung, tuple(lagen[k] for k in teil.knoten))
 
-    schichten = tuple(
-        Schicht(li, Boden(gamma=s.gamma, gamma_g=s.gamma_g, verhalten=s.verhalten, phi_k=s.phi_k,
-                          c_k=s.c_k, s_u=s.s_u))
-        for s in eintrag.schichten if (li := linie(s)) is not None)
+    schichten = tuple(Schicht(li, boden_von(s)) for s in eintrag.schichten if (li := linie(s)) is not None)
     grundwasser = tuple(li for w in eintrag.grundwasser if (li := linie(w)) is not None)
     absenkung = tuple(li for w in eintrag.absenkung if (li := linie(w)) is not None)
     kreise = [(Gleitkreis(g.kennung, lagen[g.knoten], g.r), g.ausschliessen)
@@ -97,18 +109,33 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
                      absenkung=absenkung), meldungen
 
 
+def faelle_von(boeschung: Union[Boeschung, Hang]) -> List[str]:
+    """
+    Die Fälle des Geländebruchs: je Gleitkreis und Gleitpolygon von Hand, je
+    Suchraster und gleich dahinter je seine Polygonsuche -- der Hang hat
+    einen einzigen.
+    """
+    if isinstance(boeschung, Hang):
+        return [unendlich.NAME]
+    faelle = [k.name for k in boeschung.gleitkreise] + [z.name for z in boeschung.polygone]
+    for r in boeschung.raster:
+        faelle += [r.name, r.polygonfall] if r.polygon else [r.name]
+    return faelle
+
+
 def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Bauteil:
     """
-    Eine Böschung, angemeldet im Rechenwerk, und ihr Geländebruch je
-    Gleitkreis und Gleitpolygon von Hand, je Suchraster und gleich dahinter
-    je seine Polygonsuche -- ohne all das kein Nachweis, und die
-    Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel, was
-    für das Erdbeben gewählt ist, nur mit Erdbeben.
+    Eine Böschung, angemeldet im Rechenwerk, und ihr Geländebruch
+    (:func:`faelle_von`) -- ohne einen Fall kein Nachweis, und die
+    Zusammenfassung sagt es. Als unendlich lange Böschung rechnet ihr Hang,
+    und was gezeichnet ist, wartet ungeprüft. Das Wasser nur, wo sie es
+    braucht, was für das Erdbeben gewählt ist, nur mit Erdbeben.
     """
-    boeschung, meldungen = boeschung_von(eintrag)
+    boeschung, meldungen = ((hang_von(eintrag.hang), []) if eintrag.art is Boeschungsart.UNENDLICH
+                            else boeschung_von(eintrag))
     wo = ort_von(eintrag)
     wasser = (material(aufbau.baustoffe, eintrag.wasser, "fluessigkeit", wo, "Wasser")
-              if eintrag.grundwasser else None)
+              if eintrag.mit_wasser else None)
     objekt = Boeschungsobjekt(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
         boeschung=boeschung, verfahren=eintrag.verfahren,
@@ -118,9 +145,7 @@ def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
                       if eintrag.erdbeben is Erdbeben.MIT else None))
     objekt.ins_rechenwerk(aufbau.werk)
     teil = Bauteil(eintrag, art, objekt, weitere_ziele=objekt.ziele())
-    faelle = [k.name for k in boeschung.gleitkreise] + [z.name for z in boeschung.polygone]
-    for r in boeschung.raster:
-        faelle += [r.name, r.polygonfall] if r.polygon else [r.name]
+    faelle = faelle_von(boeschung)
     if faelle:
         aufbau.eintragen(teil, Gelaendebruch.FELD, eintrag.kennung, Gelaendebruch(objekt, faelle))
     else:

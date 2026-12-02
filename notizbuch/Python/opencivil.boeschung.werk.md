@@ -1,5 +1,5 @@
 ---
-erzeugt: f0f9f4ee80f8
+erzeugt: 53b4f79296c4
 art: modul
 tags: [modul]
 ---
@@ -21,6 +21,16 @@ ungünstigsten Kreis sucht ([[opencivil.boeschung.suche|suche]]) und von ihm
 aus ein ungünstigeres Gleitpolygon ([[opencivil.boeschung.polygonsuche|polygonsuche]])
 und die Herleitung der Böschung schreibt ([[opencivil.boeschung.herleitung|herleitung]]).
 Den Nachweis je Kreis, Polygon und Raster führt [[opencivil.boeschung.nachweis|nachweis]].
+
+
+## DIE UNENDLICH LANGE BÖSCHUNG
+
+Statt einer gezeichneten Böschung kann es ein Hang sein
+([[opencivil.boeschung.unendlich#Hang|Hang]]): dieselben Zahlen des
+Nachweises, ohne γ_Q und ψ_2 – er hat keine Lasten –, dasselbe Wasser und
+Erdbeben, aber statt Kreisen und Polygonen eine Lamelle
+([[opencivil.boeschung.unendlich|unendlich]]), und sein Befund ist ein
+[[opencivil.boeschung.unendlich#Hangbefund|Hangbefund]].
 
 
 ## DAS ERGEBNIS
@@ -326,11 +336,21 @@ Was ein Lauf rechnen muss: die Böschung.
 def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 ```
 
-Die Böschung geprüft, ihre Gleitkreise und Gleitpolygone gerechnet,
-die Herleitung geschrieben. Stimmt schon ihre Beschreibung nicht –
-ein Verweis ins Leere, eine doppelte Kennung –, sagt sie nur das:
-eine halb gebaute Zeichnung zu prüfen, führte in die Irre, etwa mit
-«noch keine Schicht», wo eine gezeichnet ist.
+Die Böschung geprüft und gerechnet, die Herleitung geschrieben – die
+gezeichnete ([[opencivil.boeschung.werk#Boeschungsobjekt._gezeichnet|_gezeichnet]]) oder der Hang, die unendlich lange.
+γ_Q und ψ_2 hat nur die gezeichnete: der Hang hat keine Lasten.
+
+#### Boeschungsobjekt._gezeichnet
+
+```python
+def _gezeichnet(self, faktoren: Teilfaktoren, ersatzkraft: Optional[Ersatzkraft], gamma_R: float, gamma_w: float) -> Boeschungsbefund
+```
+
+Die gezeichnete Böschung geprüft, ihre Gleitkreise und Gleitpolygone
+gerechnet, ihre Suchraster abgesucht. Stimmt schon ihre Beschreibung
+nicht – ein Verweis ins Leere, eine doppelte Kennung –, sagt sie nur
+das: eine halb gebaute Zeichnung zu prüfen, führte in die Irre, etwa
+mit «noch keine Schicht», wo eine gezeichnet ist.
 
 #### Boeschungsobjekt._schnitt
 
@@ -435,7 +455,7 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 
 - `THEMA = 'Böschung'` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 - `VORGABEN = NACHWEIS + ERDBEBEN` – Die Zahlen einer Böschung, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung: der Nachweis und, mit Erdbeben, das Erdbeben.
-- `Fall = Union[Kreisergebnis, Polygonergebnis, Suchergebnis, Polygonsuchergebn…` – Ein Fall des Nachweises: ein Gleitkreis oder Gleitpolygon von Hand, ein Suchraster, seine Polygonsuche.
+- `Fall = Union[Kreisergebnis, Polygonergebnis, Suchergebnis, Polygonsuchergebn…` – Ein Fall des Nachweises: ein Gleitkreis oder Gleitpolygon von Hand, ein Suchraster, seine Polygonsuche – oder der Hang, die unendlich lange Böschung.
 
 ## Braucht
 
@@ -448,6 +468,7 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 - [[opencivil.boeschung.pruefen]]
 - [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]

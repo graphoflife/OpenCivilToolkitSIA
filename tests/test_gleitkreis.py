@@ -362,11 +362,16 @@ class TestDieZeichnung(unittest.TestCase):
         k = api.katalog()
         self.assertEqual([v["wert"] for v in k["boeschung"]["verfahren"]], ["bishop", "fellenius"])
         nachweis, erdbeben = k["vorgaben"]["boeschung"]
-        self.assertEqual([f["feld"] for f in nachweis["felder"][""]],
+        # Der unendlich lange Hang hat keine Lasten: γ_Q und ψ_2 nur gezeichnet.
+        self.assertEqual(nachweis["nach"], ["art"])
+        self.assertEqual([f["feld"] for f in nachweis["felder"]["beliebig"]],
                          ["gamma_phi", "gamma_c", "gamma_cu", "gamma_Q", "gamma_R"])
-        self.assertEqual(erdbeben["nach"], ["erdbeben"])
-        self.assertEqual(erdbeben["felder"]["ohne"], [])
-        self.assertEqual([f["feld"] for f in erdbeben["felder"]["mit"]], ["q_h", "psi_2"])
+        self.assertEqual([f["feld"] for f in nachweis["felder"]["unendlich"]],
+                         ["gamma_phi", "gamma_c", "gamma_cu", "gamma_R"])
+        self.assertEqual(erdbeben["nach"], ["erdbeben", "art"])
+        self.assertEqual(erdbeben["felder"]["ohne|beliebig"], [])
+        self.assertEqual([f["feld"] for f in erdbeben["felder"]["mit|beliebig"]], ["q_h", "psi_2"])
+        self.assertEqual([f["feld"] for f in erdbeben["felder"]["mit|unendlich"]], ["q_h"])
         self.assertEqual(k["vorlagen"]["gleitkreis"]["r"], 10.0)
 
 

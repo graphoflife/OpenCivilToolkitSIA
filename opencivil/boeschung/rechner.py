@@ -29,13 +29,42 @@ jeden der Suche:
 from __future__ import annotations
 
 from dataclasses import replace
-from typing import Optional, Tuple, Union
+from typing import Optional, Sequence, Tuple, Union
 
 from opencivil.boeschung.erdbeben import Ersatzkraft
 from opencivil.boeschung.halt import Halt
 from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, gleitkoerper
 from opencivil.boeschung.modell import Boeschung
 from opencivil.boeschung.verfahren import Lamellenverfahren, Sicherheit, Teilfaktoren, sicherheit, zahl
+
+
+def lastfaelle(faktoren: Teilfaktoren, ersatzkraft: Optional[Ersatzkraft],
+               veraenderliche: bool) -> Tuple[Teilfaktoren, ...]:
+    """
+    Die Lastfälle: mit den veränderlichen Lasten -- und, wo es welche gibt
+    (``veraenderliche``), ohne sie --, mit Erdbeben (``ersatzkraft``) ebenso
+    im Erdbeben, die veränderlichen dort ψ_2-fach.
+    """
+    situationen = [faktoren]
+    if ersatzkraft is not None:
+        situationen.append(replace(faktoren, gamma_Q=ersatzkraft.psi_2, k_h=ersatzkraft.k_h))
+    return tuple(f for s in situationen
+                 for f in ((s, replace(s, gamma_Q=0.0)) if veraenderliche and s.gamma_Q > 0.0 else (s,)))
+
+
+def lastfallname(f: Teilfaktoren, faelle: Sequence[Teilfaktoren], veraenderliche: bool) -> str:
+    """
+    Der Lastfall ``f`` unter ``faelle`` in Worten: «im Erdbeben, mit den
+    veränderlichen Lasten ψ_2-fach» -- leer, wo es nur einen gibt. Die
+    Zahlen der Faktoren stehen bei den Vorgaben.
+    """
+    teile = []
+    if any(g.erdbeben for g in faelle):
+        teile.append("im Erdbeben" if f.erdbeben else "ohne Erdbeben")
+    if veraenderliche:
+        teile.append("ohne die veränderlichen Lasten" if f.gamma_Q == 0.0 else
+                     f"mit den veränderlichen Lasten {'ψ_2' if f.erdbeben else 'γ_Q'}-fach")
+    return ", ".join(teile)
 
 
 class Rechner:
@@ -48,16 +77,8 @@ class Rechner:
         Nachweis rechnet; ``ersatzkraft`` die des Erdbebens -- None ohne.
         """
         self.b, self.gamma_w, self.faktoren = b, gamma_w, faktoren
-        situationen = [faktoren]
-        if ersatzkraft is not None:
-            situationen.append(replace(faktoren, gamma_Q=ersatzkraft.psi_2, k_h=ersatzkraft.k_h))
-        self.faelle: Tuple[Teilfaktoren, ...] = tuple(
-            f for s in situationen
-            for f in ((s, replace(s, gamma_Q=0.0)) if b.mit_veraenderlichen and s.gamma_Q > 0.0 else (s,)))
-        """
-        Die Lastfälle: mit den veränderlichen Lasten -- und, wo es welche
-        gibt, ohne sie --, mit Erdbeben ebenso im Erdbeben.
-        """
+        self.faelle = lastfaelle(faktoren, ersatzkraft, b.mit_veraenderlichen)
+        """Die Lastfälle -- siehe :func:`lastfaelle`."""
         self.halt = Halt(b, gamma_w)
 
     def koerper(self, flaeche: Gleitflaeche) -> Union[Gleitkoerper, str]:
@@ -84,18 +105,8 @@ class Rechner:
         return min(self.lastfaelle(k, verfahren, halt), key=lambda s: s.F)
 
     def lastfall(self, f: Teilfaktoren) -> str:
-        """
-        Der Lastfall ``f`` in Worten, wie es ihn hier gibt: «im Erdbeben, mit
-        den veränderlichen Lasten ψ_2-fach» -- leer, wo es nur einen gibt.
-        Die Zahlen der Faktoren stehen bei den Vorgaben.
-        """
-        teile = []
-        if any(g.erdbeben for g in self.faelle):
-            teile.append("im Erdbeben" if f.erdbeben else "ohne Erdbeben")
-        if self.b.mit_veraenderlichen:
-            teile.append("ohne die veränderlichen Lasten" if f.gamma_Q == 0.0 else
-                         f"mit den veränderlichen Lasten {'ψ_2' if f.erdbeben else 'γ_Q'}-fach")
-        return ", ".join(teile)
+        """Der Lastfall ``f`` in Worten, wie es ihn hier gibt -- siehe :func:`lastfallname`."""
+        return lastfallname(f, self.faelle, self.b.mit_veraenderlichen)
 
     @staticmethod
     def charakteristisch(k: Gleitkoerper, s: Sicherheit) -> Sicherheit:

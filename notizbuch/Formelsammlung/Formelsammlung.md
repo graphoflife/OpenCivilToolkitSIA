@@ -1,5 +1,5 @@
 ---
-erzeugt: 747dbc696c49
+erzeugt: cedbb1d65719
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -99,7 +99,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Böschungen**
 
-- [[Böschung]] · 14
+- [[Böschung]] · 16
 
 ## Formeln von A bis Z
 
@@ -376,6 +376,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kürzester Abstand zur Resistenzlinie]] · $a$
 - [[Lage des Punktes längs B]] · $y_K$
 - [[Lage des Punktes längs L]] · $x_K$
+- [[Lamelle einer unendlich langen Böschung]]
 - [[Längere Seite eines Rechtecks]] · $s_{\text{Q1}}$
 - [[Längsfeder des Pfahlkopfs]] · $k_v$
 - [[Längsschubwiderstand nach der m-k-Methode]] · $V_{L,Rd}$
@@ -517,6 +518,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Setzung aus Erstbelastung]] · $s_E$
 - [[Setzung aus Wiederbelastung]] · $s_W$
 - [[Setzung einer Teilschicht]]
+- [[Sicherheit einer unendlich langen Böschung]]
 - [[Sicherheit eines Gleitkreises nach Bishop]]
 - [[Sicherheit eines Gleitkreises nach Fellenius]]
 - [[Sicherheit eines Gleitpolygons nach Janbu]]
@@ -635,7 +637,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-155 von 529 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+155 von 531 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]

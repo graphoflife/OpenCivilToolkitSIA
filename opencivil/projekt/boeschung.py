@@ -9,7 +9,8 @@ Absenkung, die Gleitkreise von Hand, je ein
 Mittelpunkt mit seinem Radius, die Gleitpolygone von Hand, je ein
 Polygonzug, die Suchraster, je ein Viereck mit der Zahl seiner
 Mittelpunkte und einem Bereich von Radien, die Lasten auf dem Gelände, die
-Wände und die Anker, je eine Strecke von Knoten zu Knoten --, dazu das
+Wände und die Anker, je eine Strecke von Knoten zu Knoten --, oder, als
+unendlich lange Böschung, ihr Hang (:class:`HangEintrag`), dazu das
 Verfahren der Kreise, die Zahlen des Nachweises, das Wasser und das
 Erdbeben. Als speicherbare Datenklasse wie die Wand aus
 Mauerwerk (:mod:`opencivil.projekt.mauerwerk`), mit dem Baukasten, der ohne
@@ -74,6 +75,15 @@ Ein zweiter Spiegel, auch eine Linie von Rand zu Rand: wo das Wasser nach
 der Absenkung steht. Er zählt nur mit Grundwasserspiegel; wie, sagt
 :mod:`opencivil.boeschung.modell`.
 
+DIE UNENDLICH LANGE BÖSCHUNG:
+Mit ``art`` «unendlich» rechnet statt der Zeichnung ein Hang: α = 20°, die
+Gleitfläche t = 3 m tief, ohne Wasser -- und wo es hangparallel strömt, sein
+Spiegel t_w = 1 m tief --, mit demselben Boden wie eine neue Schicht; nach
+Vorgabe, nicht nachgeschlagen: ein Beispiel, das man ändert. Tiefen gelten
+lotrecht, wie im Buch (Kap. 9.1.8). Was gezeichnet ist, bleibt und rechnet
+wieder, sobald sie «beliebig» ist. Das Wasser zählt dort nur mit
+hangparallelem Wasser.
+
 DAS ERDBEBEN:
 Bis man es einschaltet, rechnet die Böschung ohne Erdbeben. Dann wie die
 Wand aus Mauerwerk mit Zone Z1b, Baugrundklasse C und Bauwerksklasse I,
@@ -89,13 +99,14 @@ from dataclasses import dataclass, field
 from typing import Any, List, Sequence, Union
 
 from opencivil.boeschung.erdbeben import Erdbeben, Verhaltensbeiwert
-from opencivil.boeschung.modell import Lastart, Wandwiderstand
+from opencivil.boeschung.modell import Boeschungsart, Lastart, Wandwiderstand
+from opencivil.boeschung.unendlich import Hangwasser
 from opencivil.boeschung.verfahren import KREISVERFAHREN, Lamellenverfahren
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM_PRO_M, KPA, M
 from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.lesen import bereich, einer_von, lesen, materialfeld
+from opencivil.projekt.lesen import bereich, einer_von, lesen, materialfeld, teil
 from opencivil.projekt.netz import Netz, neue_kennung
 
 #: Ein Ort im Baukasten: die Kennung eines Knotens oder ``(x, y)`` in m.
@@ -119,11 +130,9 @@ class BoeschungsknotenEintrag(Beschreibung):
 
 
 @dataclass
-class BoeschungsschichtEintrag(Beschreibung):
-    """Eine Schicht: die Linie ihrer Oberkante, von Rand zu Rand, und die Werte ihres Bodens."""
+class Bodenwerte(Beschreibung):
+    """Die Werte eines Bodens: einer Schicht, und eines Hangs -- an einer Stelle, für beide."""
 
-    kennung: str = ""
-    knoten: List[str] = field(default_factory=list)
     gamma: float = bereich(20.0, heisst="Raumlast γ", einheit=KN_PRO_M3, ueber=0.0,
                            bis_feld="gamma_g", zeichen="γ")
     """Über dem Grundwasser, feucht."""
@@ -138,6 +147,31 @@ class BoeschungsschichtEintrag(Beschreibung):
     c_k: float = bereich(0.0, heisst="Kohäsion c'_k", einheit=KPA, ab=0.0, zeichen="c'_k")
     s_u: float = bereich(50.0, heisst="Scherfestigkeit s_u,k", einheit=KPA, ab=0.0,
                          zeichen="s_u,k")
+
+
+@dataclass
+class BoeschungsschichtEintrag(Bodenwerte):
+    """Eine Schicht: die Linie ihrer Oberkante, von Rand zu Rand, und die Werte ihres Bodens."""
+
+    kennung: str = ""
+    knoten: List[str] = field(default_factory=list)
+
+
+@dataclass
+class HangEintrag(Bodenwerte):
+    """
+    Die unendlich lange Böschung: wie steil der Hang ist, wie tief die
+    Gleitfläche liegt, ob und wie tief Wasser parallel zum Hang strömt, und
+    sein Boden -- siehe Dateikopf.
+    """
+
+    alpha: float = bereich(20.0, heisst="Neigung α", einheit=GRAD, ueber=0.0, unter=90.0, zeichen="α")
+    t: float = bereich(3.0, heisst="Tiefe der Gleitfläche t", einheit=M, ueber=0.0, zeichen="t")
+    """Lotrecht unter dem Gelände."""
+
+    grundwasser: Hangwasser = Hangwasser.OHNE
+    t_w: float = bereich(1.0, heisst="Tiefe des Grundwasserspiegels t_w", einheit=M, ab=0.0, zeichen="t_w")
+    """Lotrecht unter dem Gelände -- nur mit hangparallelem Wasser gebraucht."""
 
 
 @dataclass
@@ -271,6 +305,9 @@ class BoeschungEintrag(BauteilEintrag):
 
     kennung: str
     name: str
+    art: Boeschungsart = Boeschungsart.BELIEBIG
+    """Gezeichnet oder unendlich lang -- was die andere Art braucht, bleibt und wartet."""
+
     knoten: List[BoeschungsknotenEintrag] = field(default_factory=list)
     schichten: List[BoeschungsschichtEintrag] = field(default_factory=list)
     grundwasser: List[GrundwasserEintrag] = field(default_factory=list)
@@ -281,6 +318,9 @@ class BoeschungEintrag(BauteilEintrag):
     lasten: List[BoeschungslastEintrag] = field(default_factory=list)
     waende: List[BoeschungswandEintrag] = field(default_factory=list)
     anker: List[BoeschungsankerEintrag] = field(default_factory=list)
+    hang: HangEintrag = teil(HangEintrag, heisst="Hang")
+    """Die unendlich lange Böschung -- nur mit ``art`` «unendlich» gerechnet."""
+
     verfahren: Lamellenverfahren = einer_von(KREISVERFAHREN, Lamellenverfahren.BISHOP)
     """Wie ein Gleitkreis gerechnet wird -- ein Gleitpolygon nach Janbu."""
     gamma_phi: float = bereich(1.2, heisst="Partialfaktor γ_φ", ueber=0.0)
@@ -291,7 +331,11 @@ class BoeschungEintrag(BauteilEintrag):
     """Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2."""
 
     wasser: str = materialfeld("fluessigkeit")
-    """Die Kennung des Grundwassers, einer Flüssigkeit -- nur mit Grundwasserspiegel gebraucht."""
+    """
+    Die Kennung des Grundwassers, einer Flüssigkeit -- nur mit
+    Grundwasserspiegel gebraucht, als unendlich lange Böschung nur mit
+    hangparallelem Wasser (:meth:`mit_wasser`).
+    """
 
     erdbeben: Erdbeben = Erdbeben.OHNE
     zone: Erdbebenzone = Erdbebenzone.Z1B
@@ -310,6 +354,13 @@ class BoeschungEintrag(BauteilEintrag):
         """Kennung -> ``(x, y)`` jedes Knotens, in m."""
         return {k.kennung: (k.x, k.y) for k in self.knoten}
 
+    @property
+    def mit_wasser(self) -> bool:
+        """Ob sie Wasser braucht: gezeichnet mit Grundwasserspiegel, unendlich lang mit hangparallelem Wasser."""
+        if self.art is Boeschungsart.UNENDLICH:
+            return self.hang.grundwasser is Hangwasser.HANGPARALLEL
+        return bool(self.grundwasser)
+
     # -- Zeichnen ohne Oberfläche -------------------------------------------
 
     def netz(self) -> Netz:
@@ -325,6 +376,17 @@ class BoeschungEintrag(BauteilEintrag):
                                                  (e.kennung for e in getattr(self, liste)))))
         getattr(self, liste).append(eintrag)
         return eintrag
+
+    def unendlich_lang(self, **felder: Any) -> HangEintrag:
+        """
+        Die Böschung als unendlich langer Hang -- als Stichwort ``alpha`` in
+        Grad, ``t`` und ``t_w`` in m, ``grundwasser``, ohne oder
+        hangparallel, und die Werte seines Bodens wie bei :meth:`schicht`.
+        Was gezeichnet ist, bleibt; es rechnet wieder mit ``art`` «beliebig».
+        """
+        self.hang = lesen(HangEintrag, felder, f"Böschung '{self.name}': Hang", self.hang)
+        self.art = Boeschungsart.UNENDLICH
+        return self.hang
 
     def schicht(self, punkte: Sequence[Ort], **felder: Any) -> BoeschungsschichtEintrag:
         """

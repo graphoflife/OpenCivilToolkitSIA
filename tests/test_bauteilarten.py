@@ -128,6 +128,9 @@ class TestSinnbilder(unittest.TestCase):
             "decke": k["mauerwerk"]["decke"],
             "raumabschluss": k["mauerwerk"]["raumabschluss"],
             "verputz": k["mauerwerk"]["verputz"],
+            "bo-verfahren": k["boeschung"]["verfahren"],
+            "bo-art": k["boeschung"]["arten"],
+            "bo-hangwasser": k["boeschung"]["hangwasser"],
             # Grund und Zulage, je in den unteren und den oberen Lagen (platte.js).
             "zulage": [{"wert": f"{seite}-{gunst}"} for seite in ("unten", "oben")
                        for gunst in ("unguenstig", "guenstig")],

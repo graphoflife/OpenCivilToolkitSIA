@@ -45,7 +45,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List
 
-from opencivil.boeschung.modell import Boeschung, Wandwiderstand
+from opencivil.boeschung.modell import Boeschung, Boeschungsart, Wandwiderstand
 from opencivil.core.einheiten import EINHEITSLOS, M_PRO_S2, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -116,27 +116,31 @@ class Verhaltensbeiwert(Wahl):
         }[self]
 
 
-#: Worauf die Ersatzkraft wirkt und was im Erdbeben sonst gilt, in eigenen Worten -- siehe Dateikopf.
+#: Was im Erdbeben für jede Böschung gilt, gezeichnet oder unendlich lang, in eigenen Worten.
+WIDERSTAND = (
+    "Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA 267:2013, 7.5.2.1 in der Regel erlaubt. Der "
+    "Widerstand zählt wie ohne Erdbeben, mit denselben Partialfaktoren und demselben γ_R (7.5.3.1).")
+
+#: Worauf die Ersatzkraft in der gezeichneten Böschung wirkt und was im Erdbeben sonst gilt -- siehe Dateikopf.
 ANNAHME = (
     "Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k_h · G_k, in der Richtung, in die "
     "der Gleitkörper rutscht: ihr Boden, unter dem Grundwasser gesättigt, und die Lasten auf ihr, die "
     "veränderlichen ψ_2-fach; das Wasser über dem Gelände schwingt nicht mit (nach Vorgabe, nicht "
-    "nachgeschlagen). Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA 267:2013, 7.5.2.1 in der "
-    "Regel erlaubt. Der Widerstand zählt wie ohne Erdbeben, mit denselben Partialfaktoren und demselben "
-    "γ_R (7.5.3.1).")
+    "nachgeschlagen). " + WIDERSTAND)
 
 
-#: Die Zahlen des Erdbebens, in der Maske in der Kachel «Erdbeben» -- nur mit Erdbeben.
-VORGABEN = (Gruppe("Erdbeben", lambda erdbeben: (
+#: Die Zahlen des Erdbebens, in der Maske in der Kachel «Erdbeben» -- nur mit Erdbeben, ψ_2 nur in
+#: der gezeichneten Böschung: die unendlich lange hat keine Lasten.
+VORGABEN = (Gruppe("Erdbeben", lambda erdbeben, art: (
     Feld("q_h", "q_h", EINHEITSLOS, "Beiwert für die Ausdehnung des Bruchkörpers", 1, REFERENZ_Q_H,
          beschriftung="Ausdehnung", schritt=0.1,
          hinweis="in üblichen Gleitkreisberechnungen 1.5; 2.0 bis 2.5 für grosse Bruchkörper, über 10 m "
                  "mächtig oder über 30 m ausgedehnt; 1.0 für kleine wie ein Erddruckkeil"),
-    Feld("psi_2", r"\psi_2", EINHEITSLOS, "Beiwert der veränderlichen Lasten, quasi-ständig", 1,
-         REFERENZ_PSI_2, beschriftung="Veränderliche Lasten", schritt=0.1,
-         hinweis="so zählen die veränderlichen Lasten im Erdbeben: Fahrzeuge unter 3.5 t 0.6, von 3.5 bis "
-                 "16 t 0.3; Lager 0.8; Wohnen und Büro 0.3"),
-) if erdbeben is Erdbeben.MIT else (), nach=("erdbeben",)),)
+    *((Feld("psi_2", r"\psi_2", EINHEITSLOS, "Beiwert der veränderlichen Lasten, quasi-ständig", 1,
+            REFERENZ_PSI_2, beschriftung="Veränderliche Lasten", schritt=0.1,
+            hinweis="so zählen die veränderlichen Lasten im Erdbeben: Fahrzeuge unter 3.5 t 0.6, von 3.5 "
+                    "bis 16 t 0.3; Lager 0.8; Wohnen und Büro 0.3"),) if art is Boeschungsart.BELIEBIG else ()),
+) if erdbeben is Erdbeben.MIT else (), nach=("erdbeben", "art")),)
 
 
 @dataclass(frozen=True)
@@ -178,9 +182,13 @@ def hinweise(b: Boeschung) -> List[Meldung]:
             for w in b.waende if w.widerstand is Wandwiderstand.GERECHNET]
 
 
-def schreiben(p: Protokoll, zw: Zwischenwerte, e: Ersatzkraft) -> None:
-    """Was im Erdbeben gilt, woher k_h kommt: Standort, Bauwerk, q_a und q_h, dann Gl. (23) mit den Zahlen."""
-    p.annahme(ANNAHME)
+def schreiben(p: Protokoll, zw: Zwischenwerte, e: Ersatzkraft, annahme: str) -> None:
+    """
+    Was im Erdbeben gilt -- ``annahme``, :data:`ANNAHME` oder die des
+    Hangs --, woher k_h kommt: Standort, Bauwerk, q_a und q_h, dann
+    Gl. (23) mit den Zahlen.
+    """
+    p.annahme(annahme)
     w = e.wahl
     werte = {
         "a": zw.wert("a_gd", "a_{gd}", Groesse(w.zone.a_gd, M_PRO_S2), 1,

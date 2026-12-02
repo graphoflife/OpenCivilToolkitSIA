@@ -11,10 +11,11 @@ Linienzug mit den Grenzen seiner Lamellen, F und der Erfuellungsgrad; je
 Suchraster das kleinste F jedes Mittelpunkts, die Isolinien dazu, der Kreis,
 den die Suche fand, und das Gleitpolygon seiner Polygonsuche; je
 ausgeschlossener Kreis der Umriss seines Gleitkoerpers; je Last das Gelaende
-unter ihr -- sie liegt auf ihm, wo immer ihre Enden gezeichnet sind. Dazu
-der Teil des Katalogs, den nur die Boeschung braucht (:func:`katalog`). Die
-Linien, Mittelpunkte, Waende und Anker zeichnet die Oberflaeche nach dem
-Projekt.
+unter ihr -- sie liegt auf ihm, wo immer ihre Enden gezeichnet sind. Als
+unendlich lange Boeschung statt all dessen nur, wie sicher ihr Hang ist
+(:func:`_hang`). Dazu der Teil des Katalogs, den nur die Boeschung braucht
+(:func:`katalog`). Die Linien, Mittelpunkte, Waende und Anker zeichnet die
+Oberflaeche nach dem Projekt, die Skizze des Hangs nach seinen Feldern.
 
 EINHEITEN:
 In m, wie im Zeichenfenster.
@@ -23,13 +24,16 @@ In m, wie im Zeichenfenster.
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 
 from opencivil.boeschung.erdbeben import Erdbeben, Verhaltensbeiwert
 from opencivil.boeschung.isolinien import isolinien, stufen
 from opencivil.boeschung.lamellen import Gleitkoerper
-from opencivil.boeschung.modell import WANDWERTE, WERTE, Boeschung, Gleitkreis, Last, Lastart, Wandwiderstand
+from opencivil.boeschung.modell import (
+    WANDWERTE, WERTE, Boeschung, Boeschungsart, Gleitkreis, Last, Lastart, Wandwiderstand,
+)
 from opencivil.boeschung.suche import beschreibung
+from opencivil.boeschung.unendlich import Hangbefund, Hangwasser
 from opencivil.boeschung.verfahren import KREISVERFAHREN
 from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis, Suchergebnis
 from opencivil.core.rechenwerk import Loesung
@@ -54,7 +58,12 @@ def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     return uebersicht(loesung.befunde.get(aufbau.boeschungen[kennung].rechnung.id))
 
 
-def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]:
+#: Was die Zeichnung einer Böschung bekommt, solange es nichts Gezeichnetes zu füllen gibt.
+LEER: Dict[str, Any] = {"unten": None, "flaechen": [], "koerper": [], "raster": [], "skala": None,
+                        "ausgeschlossen": [], "lasten": [], "hang": None}
+
+
+def uebersicht(befund: Union[Boeschungsbefund, Hangbefund, None]) -> Dict[str, Any]:
     """
     ``bereit``: ob die Böschung rechnet; ``meldungen`` je ``{text, elemente,
     fehler, unfertig}``, auch die der Kreise; ``flaechen`` je ``{schicht,
@@ -65,12 +74,15 @@ def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]:
     ``skala`` ``[von, bis]`` ihrer Farben, für alle dieselbe: vom kleinsten F
     bis zum :data:`SKALA`-fachen, höchstens zum grössten -- None ohne zwei
     verschiedene Werte; ``ausgeschlossen`` je ausgeschlossener Kreis mit
-    Gleitkörper ``{name, umriss}``. Ohne Befund ist alles leer.
+    Gleitkörper ``{name, umriss}``; ``hang`` nur als unendlich lange
+    Böschung (:func:`_hang`), dann alles Gezeichnete leer. Ohne Befund ist
+    alles leer.
     """
+    if isinstance(befund, Hangbefund):
+        return {**LEER, "bereit": befund.bereit, "meldungen": [m.als_dict() for m in befund.meldungen],
+                "hang": _hang(befund)}
     if befund is None or not befund.gezeichnet:
-        return {"bereit": False, "unten": None, "flaechen": [], "koerper": [], "raster": [],
-                "skala": None, "ausgeschlossen": [], "lasten": [],
-                "meldungen": [m.als_dict() for m in befund.meldungen] if befund else []}
+        return {**LEER, "bereit": False, "meldungen": [m.als_dict() for m in befund.meldungen] if befund else []}
     unten = _unten(befund.boeschung)
     werte = [_endlich(s.suche.werte) for s in befund.raster]
     alle = [w for tafel in werte for reihe in tafel for w in reihe if w is not None]
@@ -88,7 +100,25 @@ def uebersicht(befund: Optional[Boeschungsbefund]) -> Dict[str, Any]:
         "ausgeschlossen": [{"name": k.name, "umriss": _umriss(befund.boeschung, k.koerper)}
                            for k in befund.ausgeschlossen if k.koerper is not None],
         "lasten": [_last(befund.boeschung, l) for l in befund.boeschung.lasten],
+        "hang": None,
     }
+
+
+def _hang(befund: Hangbefund) -> Optional[Dict[str, Any]]:
+    """
+    Wie sicher der Hang ist -- None, solange er nicht rechnet: ``F`` mit
+    Bemessungswerten, ``grad`` = F / γ_R und ob er ``erfuellt`` ist, ``F_k``
+    mit charakteristischen Werten im selben Lastfall, und ``massgebend``, in
+    welchem Lastfall er zählt, in Worten -- None, wo es nur einen gibt. Etwas
+    treibt ihn immer: er ist geneigt, und sein Boden wiegt.
+    """
+    erg = befund.ergebnis
+    if erg is None:
+        return None
+    s = erg.bemessung
+    grad = s.F / befund.gamma_R
+    return {"F": s.F, "grad": grad, "erfuellt": grad >= 1.0, "F_k": erg.charakteristisch.F,
+            "massgebend": erg.lastfall(s) if len(erg.lastfaelle) > 1 else None}
 
 
 def _last(b: Boeschung, l: Last) -> Dict[str, Any]:
@@ -199,9 +229,10 @@ def katalog() -> Dict[str, Any]:
     je Verhalten liest -- die Felder einer Schicht in der Seitenleiste --,
     welche Verfahren es für einen Kreis gibt -- ein Polygon rechnet nach
     Janbu --, die Stellungen der Schalter einer Last und einer Wand,
-    welche Werte eine Wand je Widerstand liest und die Stellungen der
-    Schalter des Erdbebens: ob mit Erdbeben, und q_a. Zone, Baugrund und
-    Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes.
+    welche Werte eine Wand je Widerstand liest, die Stellungen der
+    Schalter des Erdbebens: ob mit Erdbeben, und q_a -- Zone, Baugrund und
+    Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes --, die Arten
+    einer Böschung und ob Wasser im Hang strömt.
     """
     def stellungen(wahl) -> List[Dict[str, str]]:
         return [{"wert": v.value, "beschriftung": v.beschriftung, "titel": v.erklaerung} for v in wahl]
@@ -211,4 +242,5 @@ def katalog() -> Dict[str, Any]:
             "verfahren": stellungen(KREISVERFAHREN), "lastarten": stellungen(Lastart),
             "wandwiderstaende": stellungen(Wandwiderstand),
             "wand": {w.value: list(WANDWERTE[w]) for w in Wandwiderstand},
-            "erdbeben": stellungen(Erdbeben), "verhaltensbeiwerte": stellungen(Verhaltensbeiwert)}
+            "erdbeben": stellungen(Erdbeben), "verhaltensbeiwerte": stellungen(Verhaltensbeiwert),
+            "arten": stellungen(Boeschungsart), "hangwasser": stellungen(Hangwasser)}

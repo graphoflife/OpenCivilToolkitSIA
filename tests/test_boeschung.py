@@ -171,7 +171,8 @@ class TestBaukasten(unittest.TestCase):
         boeschungen(p)
         b = p.boeschungen[0]
         self.assertEqual([x.name for x in p.boeschungen],
-                         ["Hang", "Beispiel 17.12", "Baugrube", "Ufer", "Hang im Erdbeben"])
+                         ["Hang", "Beispiel 17.12", "Baugrube", "Ufer", "Hang im Erdbeben", "Hang ohne Ende",
+                          "Hang ohne Ende im Erdbeben"])
         self.assertEqual((b.kennung, b.name, b.wasser), ("n1", "Hang", p.materialien[0].kennung))
         self.assertEqual([s.knoten for s in b.schichten], [["K1", "K2", "K3", "K4"], ["K5", "K6"]])
         self.assertEqual([w.knoten for w in b.grundwasser], [["K7", "K8", "K3", "K4"]])

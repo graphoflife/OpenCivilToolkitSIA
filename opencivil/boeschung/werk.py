@@ -15,6 +15,14 @@ aus ein ungünstigeres Gleitpolygon (:mod:`~opencivil.boeschung.polygonsuche`)
 und die Herleitung der Böschung schreibt (:mod:`~opencivil.boeschung.herleitung`).
 Den Nachweis je Kreis, Polygon und Raster führt :mod:`~opencivil.boeschung.nachweis`.
 
+DIE UNENDLICH LANGE BÖSCHUNG:
+Statt einer gezeichneten Böschung kann es ein Hang sein
+(:class:`~opencivil.boeschung.unendlich.Hang`): dieselben Zahlen des
+Nachweises, ohne γ_Q und ψ_2 -- er hat keine Lasten --, dasselbe Wasser und
+Erdbeben, aber statt Kreisen und Polygonen eine Lamelle
+(:mod:`~opencivil.boeschung.unendlich`), und sein Befund ist ein
+:class:`~opencivil.boeschung.unendlich.Hangbefund`.
+
 DAS ERGEBNIS:
 kommt als Befund in die Lösung (:class:`Boeschungsbefund`); Zeichnung,
 Zusammenfassung und Nachweis lesen es dort. Eine Böschung, der etwas fehlt,
@@ -50,15 +58,17 @@ from opencivil.boeschung.erdbeben import (
 )
 from opencivil.boeschung.halt import Haltekraft
 from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper
-from opencivil.boeschung.modell import Boeschung, Gleitkreis, Linie, Suchraster
+from opencivil.boeschung.modell import Boeschung, Boeschungsart, Gleitkreis, Linie, Suchraster
 from opencivil.boeschung.polygonsuche import Polygonsuche, polygon_suchen
 from opencivil.boeschung.pruefen import (
-    boden_pruefen, polygon_fehler, raster_fehler, teile_pruefen, wasser_pruefen, zeichnung_pruefen,
+    boden_pruefen, hang_pruefen, polygon_fehler, raster_fehler, teile_pruefen, wasser_pruefen,
+    zeichnung_pruefen,
 )
 from opencivil.boeschung.rechner import Rechner
 from opencivil.boeschung.suche import (
     Rasterergebnis, am_schnittrand, ausschliessend, gruende, raster_rechnen,
 )
+from opencivil.boeschung.unendlich import Hang, Hangergebnis, rechnen as hang_rechnen
 from opencivil.boeschung.verfahren import (
     CHARAKTERISTISCH, VORGABEN as NACHWEIS, Lamellenverfahren, Sicherheit, Teilfaktoren,
 )
@@ -220,8 +230,9 @@ class Suchergebnis:
         return self.kreis is not None and self.kreis.zaehlt
 
 
-#: Ein Fall des Nachweises: ein Gleitkreis oder Gleitpolygon von Hand, ein Suchraster, seine Polygonsuche.
-Fall = Union[Kreisergebnis, Polygonergebnis, Suchergebnis, Polygonsuchergebnis]
+#: Ein Fall des Nachweises: ein Gleitkreis oder Gleitpolygon von Hand, ein Suchraster, seine
+#: Polygonsuche -- oder der Hang, die unendlich lange Böschung.
+Fall = Union[Kreisergebnis, Polygonergebnis, Suchergebnis, Polygonsuchergebnis, Hangergebnis]
 
 
 @dataclass
@@ -303,21 +314,24 @@ class Boeschungsobjekt(Rechenobjekt):
 
     WAS = "Böschung"
 
-    def __init__(self, *, name: str, kennung: str, praefix: str, boeschung: Boeschung,
+    def __init__(self, *, name: str, kennung: str, praefix: str, boeschung: Union[Boeschung, Hang],
                  verfahren: Lamellenverfahren, vorgaben: Mapping[str, Groesse],
                  wasser: Optional[Baustoff] = None, erdbebenwahl: Optional[Erdbebenwahl] = None,
                  meldungen: Sequence[Meldung] = ()) -> None:
         """
+        ``boeschung`` die gezeichnete -- oder ein Hang, die unendlich lange;
         ``verfahren`` das der Gleitkreise; ``vorgaben`` je Feld der Vorgaben
         seine Zahl, wie sie eingegeben ist; ``wasser`` die Flüssigkeit des
-        Grundwassers, nur mit Spiegel; ``erdbebenwahl``, was für das
-        Erdbeben gewählt ist, nur mit Erdbeben; ``meldungen`` die der
+        Grundwassers, nur mit Spiegel oder Hangwasser; ``erdbebenwahl``, was
+        für das Erdbeben gewählt ist, nur mit Erdbeben; ``meldungen`` die der
         Beschreibung: ein Verweis ins Leere, eine doppelte Kennung.
         """
         self.name = name
         self.kennung = kennung
         self.id = praefix
         self.boeschung = boeschung
+        self.art = Boeschungsart.UNENDLICH if isinstance(boeschung, Hang) else Boeschungsart.BELIEBIG
+        """Wie sie beschrieben ist -- danach richten sich ihre :data:`VORGABEN`, wie nach dem Erdbeben."""
         self.verfahren = verfahren
         self.erdbebenwahl = erdbebenwahl
         self.erdbeben = Erdbeben.OHNE if erdbebenwahl is None else Erdbeben.MIT
@@ -355,27 +369,44 @@ class Boeschungsobjekt(Rechenobjekt):
 
     def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         """
-        Die Böschung geprüft, ihre Gleitkreise und Gleitpolygone gerechnet,
-        die Herleitung geschrieben. Stimmt schon ihre Beschreibung nicht --
-        ein Verweis ins Leere, eine doppelte Kennung --, sagt sie nur das:
-        eine halb gebaute Zeichnung zu prüfen, führte in die Irre, etwa mit
-        «noch keine Schicht», wo eine gezeichnet ist.
+        Die Böschung geprüft und gerechnet, die Herleitung geschrieben -- die
+        gezeichnete (:meth:`_gezeichnet`) oder der Hang, die unendlich lange.
+        γ_Q und ψ_2 hat nur die gezeichnete: der Hang hat keine Lasten.
+        """
+        gamma_w = e.g("gamma_w").zahl if e.hat("gamma_w") else 0.0
+        faktoren = Teilfaktoren(e.g("gamma_phi").zahl, e.g("gamma_c").zahl, e.g("gamma_cu").zahl,
+                                e.g("gamma_Q").zahl if e.hat("gamma_Q") else 0.0)
+        ersatzkraft = (Ersatzkraft(self.erdbebenwahl, e.g("q_h").zahl,
+                                   e.g("psi_2").zahl if e.hat("psi_2") else 0.0)
+                       if self.erdbebenwahl is not None else None)
+        gamma_R = e.g("gamma_R").zahl
+        if isinstance(self.boeschung, Hang):
+            befund = hang_rechnen(self.boeschung, self.meldungen + hang_pruefen(self.boeschung, gamma_w),
+                                  faktoren, ersatzkraft, gamma_R, gamma_w)
+        else:
+            befund = self._gezeichnet(faktoren, ersatzkraft, gamma_R, gamma_w)
+        herleitung.schreiben(p, befund, self.id)
+        return Ausfuehrung({}, befund=befund)
+
+    def _gezeichnet(self, faktoren: Teilfaktoren, ersatzkraft: Optional[Ersatzkraft], gamma_R: float,
+                    gamma_w: float) -> Boeschungsbefund:
+        """
+        Die gezeichnete Böschung geprüft, ihre Gleitkreise und Gleitpolygone
+        gerechnet, ihre Suchraster abgesucht. Stimmt schon ihre Beschreibung
+        nicht -- ein Verweis ins Leere, eine doppelte Kennung --, sagt sie nur
+        das: eine halb gebaute Zeichnung zu prüfen, führte in die Irre, etwa
+        mit «noch keine Schicht», wo eine gezeichnet ist.
         """
         # Eine Last, eine Wand, ein Anker, aus denen sich nichts rechnen lässt, fehlen der
         # Rechnung; ihre Meldungen stehen bei ihnen.
         b, an_teilen = teile_pruefen(self.boeschung)
-        gamma_w = e.g("gamma_w").zahl if e.hat("gamma_w") else 0.0
         zeichnung = self.meldungen or zeichnung_pruefen(b)
-        ersatzkraft, beben = None, []
-        if self.erdbebenwahl is not None:
-            ersatzkraft = Ersatzkraft(self.erdbebenwahl, e.g("q_h").zahl, e.g("psi_2").zahl)
-            beben = erdbeben_hinweise(b)
+        beben = erdbeben_hinweise(b) if ersatzkraft is not None else []
         befund = Boeschungsbefund(
             b, zeichnung + boden_pruefen(b) + wasser_pruefen(b, gamma_w) + beben,
             gezeichnet=not any(m.haelt_an for m in zeichnung), verfahren=self.verfahren,
-            faktoren=Teilfaktoren(e.g("gamma_phi").zahl, e.g("gamma_c").zahl,
-                                  e.g("gamma_cu").zahl, e.g("gamma_Q").zahl),
-            ersatzkraft=ersatzkraft, gamma_R=e.g("gamma_R").zahl, gamma_w=gamma_w, zu_teilen=an_teilen)
+            faktoren=faktoren, ersatzkraft=ersatzkraft, gamma_R=gamma_R, gamma_w=gamma_w,
+            zu_teilen=an_teilen)
         if befund.bereit:
             befund.rechner = Rechner(b, gamma_w, befund.faktoren, ersatzkraft)
             befund.kreise = [self._kreis(befund, k) for k in b.gleitkreise]
@@ -384,8 +415,7 @@ class Boeschungsobjekt(Rechenobjekt):
             aussen = [k.koerper for k in befund.ausgeschlossen if k.koerper is not None]
             befund.raster = [self._raster(befund, r, aussen) for r in b.raster]
             befund.zu_teilen += _an_flaechen(befund)
-        herleitung.schreiben(p, befund, self.id)
-        return Ausfuehrung({}, befund=befund)
+        return befund
 
     @staticmethod
     def _schnitt(befund: Boeschungsbefund, kreis: Gleitkreis) -> Kreisergebnis:

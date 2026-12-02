@@ -1,19 +1,24 @@
 /**
  * boeschung.js -- Mittlere Tafel: Eingaben einer Böschung, und was rechts von ihr steht.
  *
- * Oben der Schnitt: Bezeichnung, Zeichnung samt Liste, Beschreibung. Die
+ * Oben der Schnitt: Bezeichnung, die Art der Böschung, Zeichnung samt
+ * Liste, Beschreibung. Die
  * Werte des Bodens stehen an seiner Schicht, der Radius am Gleitkreis, die
  * Mittelpunkte und Radien am Suchraster, q an der Last, die Widerstände an
  * Wand und Anker, in der Leiste neben der Zeichnung (bo_zeichnung.js); ein
- * Gleitpolygon hat keine. Darunter die Kachel
- * «Nachweis»: das Verfahren der Kreise, die Partialfaktoren und γ_R aus
- * den Vorgaben des Kerns, mit Grundwasserspiegel das Wasser; daneben die
+ * Gleitpolygon hat keine. Als unendlich lange Böschung steht statt der
+ * Zeichnung der Hang: seine Skizze und seine Felder (bo_hang.js). Darunter
+ * die Kachel
+ * «Nachweis»: das Verfahren der Kreise -- der Hang braucht keines --, die
+ * Partialfaktoren und γ_R aus den Vorgaben des Kerns, wo es Wasser gibt,
+ * das Wasser; daneben die
  * Kachel «Erdbeben»: ob mit, und wenn ja, Standort und Bauwerk wie im
  * Erdbeben eines Gebäudes, q_a, dann q_h und ψ_2 aus den Vorgaben.
  *
  * Rechts im Reiter «Diagramme» der Schnitt mit seinen Schichten, je in ihrer
  * Farbe, dem Grundwasserspiegel, Lasten, Wänden, Ankern, den Gleitflächen
- * und den Farbfeldern der Suchraster; die Zusammenfassung
+ * und den Farbfeldern der Suchraster -- oder die Skizze des Hangs; die
+ * Zusammenfassung
  * ist die jedes Bauteils mit Nachweisen -- solange weder Gleitfläche noch
  * Suchraster gezeichnet ist, sagt sie, dass es noch keine gibt. Gerechnet wird im
  * Kern (opencivil/boeschung); hier stehen nur seine Zahlen.
@@ -24,6 +29,7 @@ import {
   meldungshinweise, mitBild, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { boeschungBild, boeschungLegende } from './bo_bild.js';
+import { HILFE_HANG, hangBereich, hangKarte } from './bo_hang.js';
 import {
   WORTE, bodenText, koerperVomKern, rasterVomKern, zeichenbereich,
 } from './bo_zeichnung.js';
@@ -71,7 +77,8 @@ const HILFE_NACHWEIS = {
     ['Partialfaktoren', 'SIA 267, Tabelle 1: tan φ\' durch γ_φ, c\' durch γ_c, s_u durch γ_cu'],
     ['Lasten', 'ständige 1.0-fach, veränderliche γ_Q-fach (SIA 260, Tabelle 1); ist ein Gleitkörper ohne die veränderlichen ungünstiger, etwa wo sie auf seinem Fuss liegen, gilt das – ein zweiter Lastfall ohne sie'],
     ['Wände und Anker', 'was sie halten, ΔR_d, zieht sich vom Treiben ab: F = Σ R_i / (E − ΔR_d), nachgewiesen ist E_d − ΔR_d ≤ R_d'],
-    ['Wasser', 'nur mit Grundwasserspiegel: eine Flüssigkeit aus den Materialien, ihre Raumlast γ_w gibt den Porenwasserdruck'],
+    ['unendlich lang', 'eine Lamelle genügt, denn die Kräfte zwischen den Lamellen heben sich auf – ein Verfahren braucht es nicht: F ist ihr Scherwiderstand R durch das, was sie treibt, T'],
+    ['Wasser', 'nur mit Grundwasserspiegel, beim unendlich langen Hang nur mit hangparallelem Wasser: eine Flüssigkeit aus den Materialien, ihre Raumlast γ_w gibt den Porenwasserdruck'],
   ],
 };
 
@@ -154,14 +161,25 @@ function liste(a) {
 // Der Schnitt
 // ===========================================================================
 
+/**
+ * Oben die Art der Böschung, darunter ihre Zeichnung -- oder, unendlich
+ * lang, ihr Hang. Was die andere Art braucht, bleibt und wartet.
+ */
 function schnittGruppe(b) {
   const aendern = (veraenderer) => eintragAendern(b.kennung, veraenderer);
+  const hang = b.art === 'unendlich';
   return panel({
-    schluessel: 'boeschung/Schnitt', titel: 'Schnitt', zusatz: 'quer zum Hang, x nach rechts, y nach oben, m',
+    schluessel: 'boeschung/Schnitt', titel: hang ? 'Hang' : 'Schnitt',
+    zusatz: hang ? 'unendlich lang, Tiefen lotrecht, m' : 'quer zum Hang, x nach rechts, y nach oben, m',
     breit: true,
   }, [
-    bezeichnung(b, aendern, erklaerung(HILFE.zeilen)),
-    zeichenbereich(b, liste),
+    bezeichnung(b, aendern, erklaerung((hang ? HILFE_HANG : HILFE).zeilen)),
+    wahlBlock('Böschung', wahlSchalter({
+      werte: mitBild(katalog('boeschung', 'arten'), 'bo-art'), gewaehlt: b.art,
+      titel: 'Im Schnitt gezeichnet – oder ein Hang, der sich ohne Ende gleich fortsetzt',
+      setzen: (w) => aendern((x) => { x.art = w; }),
+    })),
+    ...(hang ? hangBereich(b, zeichendaten(b.kennung), aendern) : [zeichenbereich(b, liste)]),
     el('div.unterkapitel', {}, [beschreibung(b, aendern)]),
   ]);
 }
@@ -205,20 +223,29 @@ function erdbebenKachel(b, vorgaben, aendern) {
 }
 
 /**
+ * Ob die Böschung Wasser braucht -- wie `mit_wasser` im Kern: gezeichnet
+ * mit Grundwasserspiegel, unendlich lang mit hangparallelem Wasser. Nur, ob
+ * die Wahl des Wassers dasteht; ob es zählt, sagt der Kern.
+ */
+const brauchtWasser = (b) => (b.art === 'unendlich' ? b.hang.grundwasser === 'hangparallel'
+  : b.grundwasser.length > 0);
+
+/**
  * Die Kachel «Nachweis» aus der Gruppe der Vorgaben des Kerns: davor der
- * Schalter des Verfahrens, danach mit Grundwasserspiegel die Wahl des
- * Wassers -- ohne ihn sagt ein Satz, wann es sie gibt. Daneben die Kachel
- * «Erdbeben».
+ * Schalter des Verfahrens -- nicht beim unendlich langen Hang --, danach,
+ * wo es Wasser gibt, dessen Wahl -- sonst sagt ein Satz, wann es sie gibt.
+ * Daneben die Kachel «Erdbeben».
  */
 function kapitel(b) {
   const aendern = (veraenderer) => eintragAendern(b.kennung, veraenderer);
   const vorgaben = eingabegruppen('boeschung', b, aendern);
   const verfahren = katalog('boeschung', 'verfahren');
-  const mitWasser = b.grundwasser.length > 0;
+  const hang = b.art === 'unendlich';
+  const mitWasser = brauchtWasser(b);
   const kacheln = [gruppenkapitel(vorgaben, 'Nachweis', {
     zeichen: 'bo-nachweis', hilfe: HILFE_NACHWEIS, werte: ['gamma_R'],
-    wort: verfahren.find((v) => v.wert === b.verfahren)?.beschriftung ?? '',
-    vor: [wahlBlock('Verfahren', wahlSchalter({
+    wort: hang ? 'unendlich lang' : verfahren.find((v) => v.wert === b.verfahren)?.beschriftung ?? '',
+    vor: hang ? [] : [wahlBlock('Verfahren', wahlSchalter({
       werte: mitBild(verfahren, 'bo-verfahren'), gewaehlt: b.verfahren,
       titel: 'Wie die Sicherheit eines Gleitkreises gerechnet wird – ein Gleitpolygon rechnet nach Janbu',
       setzen: (w) => aendern((x) => { x.verfahren = w; }),
@@ -227,7 +254,8 @@ function kapitel(b) {
       art: 'fluessigkeit', gewaehlt: b.wasser, titel: 'Das Grundwasser: seine Raumlast γ_w gibt den Porenwasserdruck',
       setzen: (k) => aendern((x) => { x.wasser = k; }),
     }), '') : el('p.karte-hinweis', {
-      text: 'Das Wasser wählt man hier, sobald ein Grundwasserspiegel gezeichnet ist.',
+      text: hang ? 'Das Wasser wählt man hier, sobald es im Hang hangparallel strömt.'
+        : 'Das Wasser wählt man hier, sobald ein Grundwasserspiegel gezeichnet ist.',
     })],
     fehlt: mitWasser ? fehlendesMaterial('fluessigkeit', b.wasser) : '',
   }), erdbebenKachel(b, vorgaben, aendern)];
@@ -256,11 +284,12 @@ function ohneSchicht() {
 /**
  * Die Karte einer Böschung im Reiter «Diagramme»: der Schnitt mit seinen
  * Schichten, dem Grundwasserspiegel, den Gleitflächen und Suchrastern -- darüber, was
- * der Kern meldet, darunter, was die Farben heissen. Das Panel darum baut
- * bericht.js.
+ * der Kern meldet, darunter, was die Farben heissen; unendlich lang die
+ * Skizze des Hangs. Das Panel darum baut bericht.js.
  */
 export function boeschungKarten(kennung) {
   const b = eintragVon(kennung);
+  if (b?.art === 'unendlich') return [hangKarte(b, zeichendaten(kennung))];
   if (!b?.schichten.length) return [ohneSchicht()];
   const daten = zeichendaten(kennung);
   const bild = boeschungBild(b, daten, WORTE);

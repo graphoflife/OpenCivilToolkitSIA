@@ -1,5 +1,5 @@
 ---
-erzeugt: be040d75cdbd
+erzeugt: bf18f1f42e3f
 art: modul
 tags: [modul]
 ---
@@ -267,6 +267,33 @@ Ein Stück einer Schicht im Bild: ein Viereck in einem Streifen des Schnitts.
 
 - `schicht: str`
 - `ecken: Tuple[Punkt, ...]`
+
+### Boeschungsart
+
+```python
+class Boeschungsart(Wahl)
+```
+
+Wie eine Böschung beschrieben ist: gezeichnet, im Schnitt mit allem, was
+dazugehört, oder als unendlich lange Böschung, ein Hang aus einer Neigung
+und einer Tiefe ([[opencivil.boeschung.unendlich|unendlich]]).
+
+- `BELIEBIG = 'beliebig'`
+- `UNENDLICH = 'unendlich'`
+
+#### Boeschungsart.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Boeschungsart.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
 
 ### Lastart
 
@@ -608,6 +635,7 @@ x des Punktes, in dem sich die Strecken a–b und c–d kreuzen – None, wenn n
 - [[opencivil.boeschung.pruefen]]
 - [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.aufbau.boeschung]]

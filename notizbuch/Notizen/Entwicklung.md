@@ -7,6 +7,47 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-02 · Böschung: unendlich lange Böschung (Schritt 15g)
+
+Oben im Fenster einer Böschung steht ein Schalter [beliebig | unendlich
+lang]. Unendlich lang tritt an die Stelle der Zeichnung ein Hang: eine
+Skizze mit Neigung α, Gleitfläche in der Tiefe t, auf Wunsch Wasser, das
+hangparallel strömt, sein Spiegel t_w tief, und darunter die Felder des
+Bodens wie bei einer Schicht. Im Prüfprojekt stehen zwei Hänge: der aus
+Kap. 9.1.8 des Buchs, Wasser bis zur Oberfläche, mit charakteristischen
+Werten F = 0.83 wie im Buch, mit Bemessungswerten 0.69; und einer im
+Erdbeben, F = 1.51 ohne, 1.19 im Erdbeben.
+
+- **Eine Lamelle genügt** (Buch, Kap. 9.1.8 und 9.1.9): die Kräfte
+  zwischen den Lamellen heben sich auf. Gerechnet wird
+  F = (c · Δl + (G cos α − A sin α − U) tan φ) / (G sin α + A cos α), mit
+  U = z_2 · γ_w · Δx · cos α für hangparallele Strömung; undrainiert
+  totale Spannungen, U = 0. Trocken ist das tan φ / tan α, mit Wasser bis
+  zur Oberfläche γ' / γ_g · tan φ / tan α. Darum braucht der Hang kein
+  Verfahren: der Schalter Bishop/Fellenius fehlt in seiner Kachel.
+- **Dieselbe Art Nachweis** wie für einen Gleitkörper: E_d = T, R_d = R /
+  γ_R, Erfüllungsgrad F / γ_R, die Lastfälle ohne und im Erdbeben aus
+  derselben Stelle (`rechner.lastfaelle`, `lastfallname`); F mit
+  charakteristischen Werten zur Auskunft. Die Teile, die beide Arten
+  gleich schreiben, stehen je einmal: `nachweis._urteil` für E_d, R_d und
+  das Urteil, `pruefen.festigkeit_pruefen` und `schwer_pruefen` für die
+  Meldungen des Bodens, `Bodenwerte` im Projekt für die sechs Felder des
+  Bodens, `bodenFelder` auf der Seite für ihre Eingabe.
+- **Was gezeichnet ist, bleibt** und rechnet wieder, sobald die Böschung
+  «beliebig» ist; als Hang wird es weder gerechnet noch geprüft. Wasser
+  verlangt sie nur, wo es zählt (`BoeschungEintrag.mit_wasser`), γ_Q und
+  ψ_2 nur gezeichnet: der Hang hat keine Lasten.
+- **Die Skizze** beschriftet ihre Masse längs des Hangs, damit auch bei
+  steilem Hang keine Linie durch eine Schrift läuft; die Schrift von t
+  steht in der grösseren Lücke, die der Spiegel lässt, sein Zeichen am
+  Fuss des Masses t_w, der Pfeil der Strömung am unteren Ende. Dafür kennt
+  `mass` (gb_skizze.js) neu `drehung` und `bei`.
+- **Nach Vorgabe, nicht nachgeschlagen:** keine Lasten, Wände und Anker am
+  Hang, Wasser nur hangparallel, Tiefen lotrecht wie im Buch, N nie unter
+  null, und die Vorgaben α = 20°, t = 3 m, t_w = 1 m.
+- **Nebenbei:** Die Annahme des Erdbebens nennt für den Hang nur, was dort
+  gilt – keine Lasten, kein freies Wasser (`unendlich.ANNAHME_BEBEN`).
+
 ## 2026-12-02 · Böschung: rasche Absenkung und Erdbeben (Schritt 15f)
 
 Ein neues Werkzeug «Absenkung» zeichnet den Spiegel nach einer raschen

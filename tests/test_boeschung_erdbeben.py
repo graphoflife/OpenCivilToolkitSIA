@@ -261,7 +261,7 @@ class TestPruefprojekt(unittest.TestCase):
     def test_herleitung(self):
         a = self.p.aufbauen()
         md = {b.name: als_markdown(a.werk.loese(*a.materialziele(), *a.ziele_von(b.kennung)), aufbau=a)
-              for b in self.p.boeschungen[3:]}
+              for b in self.p.boeschungen[3:5]}
         self.assertIn("Grundwasserspiegel W1, auf y = 7.00 m. Rasch abgesenkt auf AS1, auf y = 1.00 m: Das freie "
                       "Wasser sinkt bis dorthin", md["Ufer"])
         hang = md["Hang im Erdbeben"]

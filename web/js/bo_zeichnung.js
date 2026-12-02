@@ -291,12 +291,12 @@ const werteVon = (verhalten) => katalog('boeschung', 'boden')[verhalten] || [];
  * Der Boden einer Schicht in Worten, mit den Zeichen und Einheiten des
  * Kerns: «drainiert, γ = 20 kN/m³, γ_g = 21 kN/m³, φ'_k = 30°, c'_k = 0 kPa»
  * -- nur die Werte, die ihr Verhalten liest; Grad ohne Abstand, wie auf
- * den Kacheln (kapitel.js).
+ * den Kacheln (kapitel.js). Ebenso der eines Hangs, mit `klasse` «hang».
  */
-export function bodenText(s) {
+export function bodenText(s, klasse = 'boeschungsschicht') {
   const verhalten = katalog('verhalten').find((v) => v.wert === s.verhalten)?.beschriftung ?? s.verhalten;
   return [verhalten, ...werteVon(s.verhalten).map((feld) => {
-    const angabe = feldangabe('boeschungsschicht', feld);
+    const angabe = feldangabe(klasse, feld);
     return `${angabe.zeichen} = ${zahlText(s[feld], 1)}${angabe.einheit === '°' ? '' : ' '}${angabe.einheit}`;
   })].join(', ');
 }
@@ -316,9 +316,11 @@ function nebenDer(angabe, gewaehlt) {
 /**
  * Die Felder des Bodens, für die Vorlage des Werkzeugs wie für gewählte
  * Schichten (`gewaehlt`): das Verhalten, darunter die Werte, die es liest --
- * bei verschiedenem Verhalten nur die, die alle lesen.
+ * bei verschiedenem Verhalten nur die, die alle lesen. Der Hang einer
+ * unendlich langen Böschung (bo_hang.js) hat dieselben, unter `klasse`
+ * «hang»: sein Boden sieht aus wie der einer Schicht.
  */
-function bodenFelder(gewaehlt, wert, setzen) {
+export function bodenFelder(gewaehlt, wert, setzen, klasse = 'boeschungsschicht') {
   const verhalten = wert('verhalten');
   const felder = verhalten === VAR
     ? werteVon(gewaehlt[0].verhalten).filter((f) => gewaehlt.every((s) => werteVon(s.verhalten).includes(f)))
@@ -326,7 +328,7 @@ function bodenFelder(gewaehlt, wert, setzen) {
   return [
     wahlBlock('Verhalten', verhaltenSchalter(verhalten, setzen('verhalten'))),
     ...felder.map((feld) => {
-      const angabe = feldangabe('boeschungsschicht', feld);
+      const angabe = feldangabe(klasse, feld);
       return cadZeile(angabe.zeichen, zahlfeldMitVar({
         wert: wert(feld), schritt: SCHRITT[feld], angabe, titel: TITEL[feld] || angabe.heisst,
         neben: nebenDer(angabe, gewaehlt), beiAenderung: setzen(feld),
@@ -374,7 +376,7 @@ function rasterFelder(gewaehlt, wert, setzen) {
 }
 
 /** Ein Zahlenfeld des Eintrags der Klasse `klasse`, mit Zeichen, Einheit und Grenzen des Kerns. */
-function zahlzeile(klasse, feld, schritt, wert, setzen, titel = '') {
+export function zahlzeile(klasse, feld, schritt, wert, setzen, titel = '') {
   const angabe = feldangabe(klasse, feld);
   return cadZeile(angabe.zeichen, zahlfeldMitVar({
     wert: wert(feld), schritt, angabe, titel: titel || angabe.heisst, beiAenderung: setzen(feld),

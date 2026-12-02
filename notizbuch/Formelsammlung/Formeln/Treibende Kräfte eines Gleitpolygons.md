@@ -1,5 +1,5 @@
 ---
-erzeugt: ee7e02c13045
+erzeugt: d754a3ca27c1
 art: formel
 tags: [formel]
 normstelle: "Buch, Kap. 9.1.6"
@@ -21,7 +21,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.boeschung.nachweis#Gelaendebruch.ansatz|Gelaendebruch.ansatz]]
+- [[opencivil.boeschung.nachweis#_schnittansatz|_schnittansatz]]
 
 ## Themen
 
