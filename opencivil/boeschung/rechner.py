@@ -16,6 +16,12 @@ jeden der Suche:
   seinem Fuss --, gilt das: ein zweiter Lastfall ohne sie
   (:attr:`Rechner.faelle`), und das kleinere F zählt. Die veränderlichen
   zählen alle zusammen oder keine -- nach Vorgabe, nicht nachgeschlagen;
+- das Erdbeben, wo es verlangt ist: ein Lastfall mehr, mit der Ersatzkraft
+  k_h und den veränderlichen Lasten ψ_2-fach statt γ_Q-fach, und wo es
+  veränderliche gibt, auch er ohne sie
+  (:mod:`~opencivil.boeschung.erdbeben`). Das kleinste F aller Lastfälle
+  zählt: im Erdbeben gelten dieselben Partialfaktoren und dasselbe γ_R
+  (SIA 267:2013, 7.5.3.1);
 - Wände und Anker: was sie halten, ΔR_d (:mod:`~opencivil.boeschung.halt`),
   zieht sich vom Treiben ab: F = Σ R_i / (E − ΔR_d).
 """
@@ -25,23 +31,33 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import Optional, Tuple, Union
 
+from opencivil.boeschung.erdbeben import Ersatzkraft
 from opencivil.boeschung.halt import Halt
 from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, gleitkoerper
 from opencivil.boeschung.modell import Boeschung
-from opencivil.boeschung.verfahren import (
-    CHARAKTERISTISCH, Lamellenverfahren, Sicherheit, Teilfaktoren, sicherheit, zahl,
-)
+from opencivil.boeschung.verfahren import Lamellenverfahren, Sicherheit, Teilfaktoren, sicherheit, zahl
 
 
 class Rechner:
     """Siehe Dateikopf."""
 
-    def __init__(self, b: Boeschung, gamma_w: float, faktoren: Teilfaktoren) -> None:
-        """``faktoren``: die Partialfaktoren des Bodens und γ_Q, mit denen der Nachweis rechnet."""
+    def __init__(self, b: Boeschung, gamma_w: float, faktoren: Teilfaktoren,
+                 ersatzkraft: Optional[Ersatzkraft] = None) -> None:
+        """
+        ``faktoren``: die Partialfaktoren des Bodens und γ_Q, mit denen der
+        Nachweis rechnet; ``ersatzkraft`` die des Erdbebens -- None ohne.
+        """
         self.b, self.gamma_w, self.faktoren = b, gamma_w, faktoren
-        self.faelle: Tuple[Teilfaktoren, ...] = (
-            (faktoren, replace(faktoren, gamma_Q=0.0)) if b.mit_veraenderlichen else (faktoren,))
-        """Die Lastfälle: mit den veränderlichen Lasten -- und, wo es welche gibt, ohne sie."""
+        situationen = [faktoren]
+        if ersatzkraft is not None:
+            situationen.append(replace(faktoren, gamma_Q=ersatzkraft.psi_2, k_h=ersatzkraft.k_h))
+        self.faelle: Tuple[Teilfaktoren, ...] = tuple(
+            f for s in situationen
+            for f in ((s, replace(s, gamma_Q=0.0)) if b.mit_veraenderlichen and s.gamma_Q > 0.0 else (s,)))
+        """
+        Die Lastfälle: mit den veränderlichen Lasten -- und, wo es welche
+        gibt, ohne sie --, mit Erdbeben ebenso im Erdbeben.
+        """
         self.halt = Halt(b, gamma_w)
 
     def koerper(self, flaeche: Gleitflaeche) -> Union[Gleitkoerper, str]:
@@ -67,11 +83,27 @@ class Rechner:
         """Wie sicher ``k`` ist, im ungünstigeren Lastfall -- siehe :meth:`lastfaelle`."""
         return min(self.lastfaelle(k, verfahren, halt), key=lambda s: s.F)
 
+    def lastfall(self, f: Teilfaktoren) -> str:
+        """
+        Der Lastfall ``f`` in Worten, wie es ihn hier gibt: «im Erdbeben, mit
+        den veränderlichen Lasten ψ_2-fach» -- leer, wo es nur einen gibt.
+        Die Zahlen der Faktoren stehen bei den Vorgaben.
+        """
+        teile = []
+        if any(g.erdbeben for g in self.faelle):
+            teile.append("im Erdbeben" if f.erdbeben else "ohne Erdbeben")
+        if self.b.mit_veraenderlichen:
+            teile.append("ohne die veränderlichen Lasten" if f.gamma_Q == 0.0 else
+                         f"mit den veränderlichen Lasten {'ψ_2' if f.erdbeben else 'γ_Q'}-fach")
+        return ", ".join(teile)
+
     @staticmethod
     def charakteristisch(k: Gleitkoerper, s: Sicherheit) -> Sicherheit:
-        """Wie ``s``, aber mit den charakteristischen Werten der Festigkeit und der Lasten -- im selben Lastfall."""
-        f = replace(CHARAKTERISTISCH, gamma_Q=1.0 if s.faktoren.gamma_Q > 0.0 else 0.0)
-        return sicherheit(k, s.verfahren, f, s.halt)
+        """
+        Wie ``s``, aber mit den charakteristischen Werten, im selben Lastfall
+        -- siehe :meth:`~opencivil.boeschung.verfahren.Teilfaktoren.charakteristisch`.
+        """
+        return sicherheit(k, s.verfahren, s.faktoren.charakteristisch(), s.halt)
 
     @staticmethod
     def anders(k: Gleitkoerper, s: Sicherheit, verfahren: Lamellenverfahren) -> Sicherheit:

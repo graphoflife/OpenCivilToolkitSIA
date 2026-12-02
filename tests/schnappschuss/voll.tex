@@ -28,7 +28,7 @@
 \date{\today}
 \begin{document}
 \maketitle
-1102 Berechnungen ausgeführt, 1802 Werte bestimmt.
+1119 Berechnungen ausgeführt, 1818 Werte bestimmt.
 
 \section{Herleitung}
 \subsection{Plattenanalyse: Decke}
@@ -27096,7 +27096,7 @@ Mittelpunkt bei x = 0.00 m, y = 2.00 m, Radius R = 10.00 m.
 
 Der Gleitkörper reicht von x = −9.80 bis 6.00 m und rutscht nach rechts; 21 Lamellen.
 
-Zwei Lastfälle: mit den veränderlichen Lasten, γ\_Q = 1.30, ist F = 2.15, ohne sie F = 2.43. Es zählt der ungünstigere, mit ihnen; für ihn gelten die Zahlen hier.
+Zwei Lastfälle – mit den veränderlichen Lasten γ\_Q-fach: F = 2.15; ohne die veränderlichen Lasten: F = 2.43. Es zählt der ungünstigere, mit den veränderlichen Lasten γ\_Q-fach; für ihn gelten die Zahlen hier.
 
 \noindent\textbf{Lamellen von G1, Bishop}
 \begin{longtable}{rrrrrrrrrrrrr}
@@ -27167,7 +27167,7 @@ Mittelpunkt bei x = 2.00 m, y = 0.00 m, Radius R = 6.33 m.
 
 Der Gleitkörper reicht von x = −4.33 bis 4.00 m und rutscht nach rechts; 21 Lamellen.
 
-Zwei Lastfälle: mit den veränderlichen Lasten, γ\_Q = 1.30, ist F = 1.82, ohne sie F = 2.12. Es zählt der ungünstigere, mit ihnen; für ihn gelten die Zahlen hier.
+Zwei Lastfälle – mit den veränderlichen Lasten γ\_Q-fach: F = 1.82; ohne die veränderlichen Lasten: F = 2.12. Es zählt der ungünstigere, mit den veränderlichen Lasten γ\_Q-fach; für ihn gelten die Zahlen hier.
 
 \noindent\textbf{Lamellen von R1, Bishop}
 \begin{longtable}{rrrrrrrrrrrrr}
@@ -27228,6 +27228,364 @@ E_d - \Delta R_d = 129.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 235.1\,\m
 Zur Auskunft: mit charakteristischen Werten der Festigkeit und der Lasten F = 2.29 (Bishop, Wände und Anker wie im Nachweis); mit Bemessungswerten nach Fellenius F = 1.26.
 
 Massgebend: R1 (kleinster Erfüllungsgrad).
+
+\subsection{Böschung: Ufer}
+\noindent\textbf{Partialfaktor des Reibungswinkels} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma_{\varphi} = 1.2
+\end{equation*}
+\noindent\textbf{Partialfaktor der Kohäsion} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma_c = 1.5
+\end{equation*}
+\noindent\textbf{Partialfaktor der undrainierten Scherfestigkeit} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma_{cu} = 1.5
+\end{equation*}
+\noindent\textbf{Lastbeiwert der veränderlichen Lasten} \hfill \normref{SIA 260:2013, 4.4.3.4, Tabelle 1}
+\begin{equation*}
+\gamma_Q = 1.3
+\end{equation*}
+\noindent\textbf{Widerstandsbeiwert des Geländebruchs} \hfill \normref{SIA 267:2013, 5.4.4.2, Gl. (20); 5.3.5.4}
+\begin{equation*}
+\gamma_R = 1
+\end{equation*}
+\noindent\textbf{Raumlast des Grundwassers, «Wasser»}
+\begin{equation*}
+\gamma_w = \gamma_{fl} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
+\hinweis{Annahme}{Eine Böschung im Schnitt, eben gerechnet: je Meter quer zum Schnitt. Jede Schicht ist durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie darunter, die unterste ohne Ende; die oberste Linie ist das Gelände.}
+\noindent\textbf{Schichten}
+\begin{longtable}{rrrrrrrr}
+\hline
+Schicht & Verhalten & $\gamma\ [\mathrm{kN/m^3}]$ & $\gamma_g\ [\mathrm{kN/m^3}]$ & $\varphi'_k\ [^\circ]$ & $c'_k\ [\mathrm{kPa}]$ & $s_{u,k}\ [\mathrm{kPa}]$ & $y\ [\mathrm{m}]$ \\
+\hline
+\endhead
+S1 & drainiert & $19.0$ & $20.0$ & $32.0$ & $4.0$ & – & $0.00 \ldots 8.00$ \\
+\hline
+\end{longtable}
+Grundwasserspiegel W1, auf y = 7.00 m. Rasch abgesenkt auf AS1, auf y = 1.00 m: Das freie Wasser sinkt bis dorthin, das Wasser im Boden folgt nicht so rasch. Der Porenwasserdruck gilt darum vom Gelände an, wo dieses zwischen den beiden Spiegeln liegt; tiefer vom abgesenkten Spiegel, höher vom Spiegel vor der Absenkung (nach Vorgabe, nicht nachgeschlagen). Gerechnet ist nur der Zustand nach der Absenkung.
+
+\noindent\textbf{Gleitkreise von Hand}
+\begin{longtable}{rrrr}
+\hline
+Gleitkreis & $x_M\ [\mathrm{m}]$ & $y_M\ [\mathrm{m}]$ & $R\ [\mathrm{m}]$ \\
+\hline
+\endhead
+G1 & $12.00$ & $22.00$ & $21.00$ \\
+\hline
+\end{longtable}
+\subsection{Geländebruch}
+\noindent\textbf{Bemessungskriterium des Grenzzustands Typ 3} \hfill \normref{SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19)}
+\begin{equation*}
+E_d \le R_d + \Delta R_d
+\end{equation*}
+\noindent\textbf{Was den Gleitkörper längs der Gleitfläche treibt} \hfill \normref{Buch, Kap. 9.1.3}
+\begin{equation*}
+E = \sum (G + V) \cdot \sin\alpha + \sum H \cdot \frac{a}{R}
+\end{equation*}
+\noindent\textbf{Vereinfachtes Verfahren nach Bishop} \hfill \normref{Buch, Kap. 9.1.5}
+\begin{equation*}
+F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{m_{\alpha}} \qquad m_{\alpha} = \cos\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+\end{equation*}
+c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: drainiert c'\_k / γ\_c und tan φ'\_k / γ\_φ, undrainiert s\_u,k / γ\_cu und φ = 0, dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR\_d = 0.
+
+\subsubsection{Geländebruch – G1}
+Mittelpunkt bei x = 12.00 m, y = 22.00 m, Radius R = 21.00 m.
+
+Der Gleitkörper reicht von x = −3.65 bis 18.20 m und rutscht nach rechts; 21 Lamellen.
+
+\noindent\textbf{Lamellen von G1, Bishop}
+\begin{longtable}{rrrrrrrrrrrrr}
+\hline
+Nr. & $x\ [\mathrm{m}]$ & $\Delta x\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $h\ [\mathrm{m}]$ & $G\ [\mathrm{kN/m}]$ & $u\ [\mathrm{kPa}]$ & Schicht & $c\ [\mathrm{kPa}]$ & $\tan\varphi$ & $m_{\alpha}$ & $(G + V) \cdot \sin\alpha\ [\mathrm{kN/m}]$ & $R_i\ [\mathrm{kN/m}]$ \\
+\hline
+\endhead
+1 & $-3.17$ & $0.96$ & $46.3$ & $0.52$ & $9.4$ & $0.0$ & S1 & $2.7$ & $0.521$ & $1.001$ & $6.8$ & $7.4$ \\
+2 & $-2.25$ & $0.90$ & $42.7$ & $1.43$ & $24.8$ & $4.3$ & S1 & $2.7$ & $0.521$ & $1.025$ & $16.8$ & $13.0$ \\
+3 & $-1.35$ & $0.90$ & $39.5$ & $2.21$ & $38.9$ & $12.1$ & S1 & $2.7$ & $0.521$ & $1.044$ & $24.7$ & $16.2$ \\
+4 & $-0.45$ & $0.90$ & $36.4$ & $2.91$ & $51.5$ & $19.1$ & S1 & $2.7$ & $0.521$ & $1.059$ & $30.5$ & $19.1$ \\
+5 & $0.50$ & $1.00$ & $33.2$ & $3.40$ & $67.3$ & $25.7$ & S1 & $2.7$ & $0.521$ & $1.071$ & $36.8$ & $22.7$ \\
+6 & $1.50$ & $1.00$ & $30.0$ & $3.69$ & $73.2$ & $31.9$ & S1 & $2.7$ & $0.521$ & $1.080$ & $36.6$ & $22.4$ \\
+7 & $2.50$ & $1.00$ & $26.9$ & $3.89$ & $77.7$ & $37.3$ & S1 & $2.7$ & $0.521$ & $1.086$ & $35.2$ & $21.9$ \\
+8 & $3.54$ & $1.09$ & $23.7$ & $4.04$ & $87.7$ & $40.4$ & S1 & $2.7$ & $0.521$ & $1.088$ & $35.3$ & $23.7$ \\
+9 & $4.63$ & $1.09$ & $20.6$ & $4.12$ & $89.5$ & $41.2$ & S1 & $2.7$ & $0.521$ & $1.087$ & $31.4$ & $24.1$ \\
+10 & $5.71$ & $1.09$ & $17.4$ & $4.13$ & $89.7$ & $41.3$ & S1 & $2.7$ & $0.521$ & $1.082$ & $26.9$ & $24.3$ \\
+11 & $6.80$ & $1.09$ & $14.3$ & $4.08$ & $88.6$ & $40.8$ & S1 & $2.7$ & $0.521$ & $1.075$ & $21.9$ & $24.1$ \\
+12 & $7.88$ & $1.09$ & $11.3$ & $3.96$ & $86.1$ & $39.6$ & S1 & $2.7$ & $0.521$ & $1.065$ & $16.9$ & $23.8$ \\
+13 & $8.97$ & $1.09$ & $8.3$ & $3.79$ & $82.3$ & $37.9$ & S1 & $2.7$ & $0.521$ & $1.051$ & $11.9$ & $23.1$ \\
+14 & $10.06$ & $1.09$ & $5.3$ & $3.56$ & $77.2$ & $35.6$ & S1 & $2.7$ & $0.521$ & $1.035$ & $7.2$ & $22.2$ \\
+15 & $11.14$ & $1.09$ & $2.3$ & $3.27$ & $71.0$ & $32.7$ & S1 & $2.7$ & $0.521$ & $1.017$ & $2.9$ & $21.0$ \\
+16 & $12.23$ & $1.09$ & $-0.6$ & $2.92$ & $63.5$ & $29.2$ & S1 & $2.7$ & $0.521$ & $0.995$ & $-0.7$ & $19.5$ \\
+17 & $13.31$ & $1.09$ & $-3.6$ & $2.52$ & $54.7$ & $25.2$ & S1 & $2.7$ & $0.521$ & $0.971$ & $-3.4$ & $17.7$ \\
+18 & $14.40$ & $1.09$ & $-6.6$ & $2.06$ & $44.8$ & $20.6$ & S1 & $2.7$ & $0.521$ & $0.945$ & $-5.1$ & $15.4$ \\
+19 & $15.48$ & $1.09$ & $-9.5$ & $1.55$ & $33.6$ & $15.5$ & S1 & $2.7$ & $0.521$ & $0.915$ & $-5.6$ & $12.7$ \\
+20 & $16.57$ & $1.09$ & $-12.6$ & $0.97$ & $21.2$ & $9.7$ & S1 & $2.7$ & $0.521$ & $0.883$ & $-4.6$ & $9.5$ \\
+21 & $17.65$ & $1.09$ & $-15.6$ & $0.34$ & $7.4$ & $3.4$ & S1 & $2.7$ & $0.521$ & $0.848$ & $-2.0$ & $5.7$ \\
+$\sum$ &  &  &  &  &  &  &  &  &  &  & $320.3$ & $389.5$ \\
+\hline
+\end{longtable}
+Bishop beginnt mit F = 1.0871 nach Fellenius und setzt ein, bis sich F um weniger als 0.0001 ändert: 1.2012, 1.2143, 1.2157, 1.2159, 1.2159.
+
+\noindent\textbf{Treibende Scherkräfte, Summe der Spalte (G + V) · sin α}
+\begin{equation*}
+E_d = 320.3\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Scherwiderstand längs der Gleitfläche, Summe der Spalte R\_i durch γ\_R} \hfill \normref{SIA 267:2013, 5.3.5.1, Gl. (11)}
+\begin{equation*}
+R_d = \frac{\sum R_i}{\gamma_R} = \frac{389.5\,\mathrm{kN}/\mathrm{m}}{1} = 389.5\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand}
+\begin{equation*}
+E_d = 320.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 389.5\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,GB,\text{G1}} = \frac{R_d}{E_d} = \frac{389.5\,\mathrm{kN}/\mathrm{m}}{320.3\,\mathrm{kN}/\mathrm{m}} = 1.22 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 1.52 (Bishop); mit Bemessungswerten nach Fellenius F = 1.09.
+
+\subsection{Böschung: Hang im Erdbeben}
+\noindent\textbf{Partialfaktor des Reibungswinkels} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma_{\varphi} = 1.2
+\end{equation*}
+\noindent\textbf{Partialfaktor der Kohäsion} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma_c = 1.5
+\end{equation*}
+\noindent\textbf{Partialfaktor der undrainierten Scherfestigkeit} \hfill \normref{SIA 267:2013, 5.3.2.2, Tabelle 1}
+\begin{equation*}
+\gamma_{cu} = 1.5
+\end{equation*}
+\noindent\textbf{Lastbeiwert der veränderlichen Lasten} \hfill \normref{SIA 260:2013, 4.4.3.4, Tabelle 1}
+\begin{equation*}
+\gamma_Q = 1.3
+\end{equation*}
+\noindent\textbf{Widerstandsbeiwert des Geländebruchs} \hfill \normref{SIA 267:2013, 5.4.4.2, Gl. (20); 5.3.5.4}
+\begin{equation*}
+\gamma_R = 1
+\end{equation*}
+\noindent\textbf{Beiwert für die Ausdehnung des Bruchkörpers} \hfill \normref{SIA 267:2013, 7.5.2.2, Tabelle 3}
+\begin{equation*}
+q_h = 1.5
+\end{equation*}
+\noindent\textbf{Beiwert der veränderlichen Lasten, quasi-ständig} \hfill \normref{SIA 260:2013, 4.4.3.5, Gl. (17); Anhang A, Tabelle 2}
+\begin{equation*}
+\psi_2 = 0.6
+\end{equation*}
+\hinweis{Annahme}{Eine Böschung im Schnitt, eben gerechnet: je Meter quer zum Schnitt. Jede Schicht ist durch die Linie ihrer Oberkante gezeichnet und reicht bis zur nächsten Linie darunter, die unterste ohne Ende; die oberste Linie ist das Gelände.}
+\noindent\textbf{Schichten}
+\begin{longtable}{rrrrrrrr}
+\hline
+Schicht & Verhalten & $\gamma\ [\mathrm{kN/m^3}]$ & $\gamma_g\ [\mathrm{kN/m^3}]$ & $\varphi'_k\ [^\circ]$ & $c'_k\ [\mathrm{kPa}]$ & $s_{u,k}\ [\mathrm{kPa}]$ & $y\ [\mathrm{m}]$ \\
+\hline
+\endhead
+S1 & drainiert & $20.0$ & $21.0$ & $32.0$ & $8.0$ & – & $0.00 \ldots 10.00$ \\
+\hline
+\end{longtable}
+Ohne Grundwasser.
+
+\noindent\textbf{Gleitkreise von Hand}
+\begin{longtable}{rrrr}
+\hline
+Gleitkreis & $x_M\ [\mathrm{m}]$ & $y_M\ [\mathrm{m}]$ & $R\ [\mathrm{m}]$ \\
+\hline
+\endhead
+G1 & $8.00$ & $18.00$ & $18.00$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Gleitpolygone von Hand}
+\begin{longtable}{rr}
+\hline
+Gleitpolygon & $(x;\ y)\ [\mathrm{m}]$ \\
+\hline
+\endhead
+P1 & (−6.00; 10.00), (−1.00; 3.00), (12.00; −0.50) und (17.00; 0.00) \\
+\hline
+\end{longtable}
+\noindent\textbf{Lasten auf dem Gelände}
+\begin{longtable}{rrrr}
+\hline
+Last & $x\ [\mathrm{m}]$ & $q\ [\mathrm{kPa}]$ & Art \\
+\hline
+\endhead
+L1 & $-10.00 \ldots -2.00$ & $10.0$ & veränderlich \\
+\hline
+\end{longtable}
+\subsubsection{Erdbeben}
+\hinweis{Annahme}{Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k\_h · G\_k, in der Richtung, in die der Gleitkörper rutscht: ihr Boden, unter dem Grundwasser gesättigt, und die Lasten auf ihr, die veränderlichen ψ\_2-fach; das Wasser über dem Gelände schwingt nicht mit (nach Vorgabe, nicht nachgeschlagen). Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA 267:2013, 7.5.2.1 in der Regel erlaubt. Der Widerstand zählt wie ohne Erdbeben, mit denselben Partialfaktoren und demselben γ\_R (7.5.3.1).}
+\noindent\textbf{Erdbebenzone Z2} \hfill \normref{SIA 261:2020, 16.2.1.2}
+\begin{equation*}
+a_{gd} = 1\,\mathrm{m}/\mathrm{s}^{2}
+\end{equation*}
+\noindent\textbf{Baugrundklasse C} \hfill \normref{SIA 261:2020, Tabelle 24}
+\begin{equation*}
+S = 1.45
+\end{equation*}
+\noindent\textbf{Bauwerksklasse II} \hfill \normref{SIA 261:2020, Tabelle 25}
+\begin{equation*}
+\gamma_f = 1.2
+\end{equation*}
+\noindent\textbf{Erdbeschleunigung, wie beim Eigengewicht} \hfill \normref{nach Vorgabe, nicht nachgeschlagen}
+\begin{equation*}
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+\end{equation*}
+\noindent\textbf{Verhaltensbeiwert, wie gewählt} \hfill \normref{SIA 267:2013, 7.5.2.2, Tabelle 2}
+\begin{equation*}
+q_a = 1.5
+\end{equation*}
+\noindent\textbf{Beiwert der waagrechten Ersatzkraft A = k\_h · G\_k} \hfill \normref{SIA 267:2013, 7.5.2.1, Gl. (23); 7.5.2.2}
+\begin{equation*}
+k_h = \frac{\gamma_f \cdot a_{gd} \cdot S}{g \cdot q_a \cdot q_h} = \frac{1.2 \cdot 1\,\mathrm{m}/\mathrm{s}^{2} \cdot 1.45}{10\,\mathrm{m}/\mathrm{s}^{2} \cdot 1.5 \cdot 1.5} = 0.077
+\end{equation*}
+\subsection{Geländebruch}
+\noindent\textbf{Bemessungskriterium des Grenzzustands Typ 3} \hfill \normref{SIA 267:2013, 5.2.1, 5.4.4.1, Gl. (19)}
+\begin{equation*}
+E_d \le R_d + \Delta R_d
+\end{equation*}
+\noindent\textbf{Was den Gleitkörper längs der Gleitfläche treibt} \hfill \normref{Buch, Kap. 9.1.3}
+\begin{equation*}
+E = \sum (G + V) \cdot \sin\alpha + \sum A \cdot \frac{a_A}{R} + \sum H \cdot \frac{a}{R}
+\end{equation*}
+\noindent\textbf{Schwedische Methode nach Fellenius} \hfill \normref{Buch, Kap. 9.1.3}
+\begin{equation*}
+F = \frac{1}{E - \Delta R_d} \sum \left[c \cdot \Delta l + \left((G + V) \cdot \cos\alpha - A \cdot \sin\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+\end{equation*}
+\noindent\textbf{Was den Gleitkörper waagrecht treibt, nach Janbu} \hfill \normref{Buch, Kap. 9.1.6}
+\begin{equation*}
+E = \sum (G + V) \cdot \tan\alpha + \sum A + \sum H
+\end{equation*}
+\noindent\textbf{Vereinfachtes Verfahren nach Janbu} \hfill \normref{Buch, Kap. 9.1.6}
+\begin{equation*}
+F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot \Delta x) \cdot \tan\varphi}{n_{\alpha}} \qquad n_{\alpha} = \cos^2\alpha \cdot \left(1 + \frac{\tan\varphi \cdot \tan\alpha}{F}\right)
+\end{equation*}
+Den Korrekturfaktor f\_0 nach Bild 9.1.16 des Buchs, der abschätzt, was das vereinfachte Verfahren an Kräften zwischen den Lamellen weglässt, setzt das Werkzeug nicht ein – nach Vorgabe, nicht nachgeschlagen: er hebt F um einige Prozent, ohne ihn liegt F auf der sicheren Seite.
+
+c und tan φ sind die Bemessungswerte der Schicht an der Sohle der Lamelle: drainiert c'\_k / γ\_c und tan φ'\_k / γ\_φ, undrainiert s\_u,k / γ\_cu und φ = 0, dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR\_d = 0.
+
+V ist alles, was auf einer Lamelle lastet: das Wasser über dem Gelände, die ständigen Lasten 1.0-fach und die veränderlichen γ\_Q-fach, im Erdbeben ψ\_2-fach. Ist ein Gleitkörper ohne die veränderlichen ungünstiger, zählt dieser Lastfall – alle zusammen oder keine, nach Vorgabe, nicht nachgeschlagen.
+
+\noindent\textbf{Waagrechte Ersatzkraft einer Lamelle im Erdbeben} \hfill \normref{SIA 267:2013, 7.5.2.1, Gl. (23); 7.5.2.2}
+\begin{equation*}
+A = k_h \cdot G + k_h \cdot V_A
+\end{equation*}
+Im Erdbeben rechnet jeder Gleitkörper zusätzlich so: jede Lamelle trägt waagrecht A, in der Richtung, in die er rutscht – k\_h · G im Schwerpunkt ihres Bodens, k\_h · V\_A am Gelände, V\_A die Lasten auf ihr ohne das Wasser über dem Gelände. Beim Kreis zählt ihr Moment um den Mittelpunkt, A · a\_A / R. Bishop und Janbu halten jede Lamelle lotrecht im Gleichgewicht, dort treibt A nur; nach Fellenius zählt A auch quer zur Gleitfläche.
+
+\subsubsection{Geländebruch – G1}
+Mittelpunkt bei x = 8.00 m, y = 18.00 m, Radius R = 18.00 m.
+
+Der Gleitkörper reicht von x = −8.12 bis 13.64 m und rutscht nach rechts; 21 Lamellen.
+
+Vier Lastfälle – ohne Erdbeben, mit den veränderlichen Lasten γ\_Q-fach: F = 1.51; ohne Erdbeben, ohne die veränderlichen Lasten: F = 1.59; im Erdbeben, mit den veränderlichen Lasten ψ\_2-fach: F = 1.30; im Erdbeben, ohne die veränderlichen Lasten: F = 1.32. Es zählt der ungünstigste, im Erdbeben, mit den veränderlichen Lasten ψ\_2-fach; für ihn gelten die Zahlen hier.
+
+\noindent\textbf{Lamellen von G1, Fellenius}
+\begin{longtable}{rrrrrrrrrrrrrr}
+\hline
+Nr. & $x\ [\mathrm{m}]$ & $\Delta x\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $h\ [\mathrm{m}]$ & $G\ [\mathrm{kN/m}]$ & $V\ [\mathrm{kN/m}]$ & Schicht & $c\ [\mathrm{kPa}]$ & $\tan\varphi$ & $(G + V) \cdot \sin\alpha\ [\mathrm{kN/m}]$ & $A\ [\mathrm{kN/m}]$ & $A \cdot a_A / R\ [\mathrm{kN/m}]$ & $R_i\ [\mathrm{kN/m}]$ \\
+\hline
+\endhead
+1 & $-7.61$ & $1.02$ & $60.2$ & $0.96$ & $19.5$ & $6.1$ & S1 & $5.3$ & $0.521$ & $22.2$ & $2.0$ & $0.9$ & $16.7$ \\
+2 & $-6.59$ & $1.02$ & $54.2$ & $2.54$ & $51.8$ & $6.1$ & S1 & $5.3$ & $0.521$ & $47.0$ & $4.5$ & $2.3$ & $25.1$ \\
+3 & $-5.57$ & $1.02$ & $48.9$ & $3.82$ & $78.0$ & $6.1$ & S1 & $5.3$ & $0.521$ & $63.5$ & $6.5$ & $3.5$ & $34.5$ \\
+4 & $-4.55$ & $1.02$ & $44.2$ & $4.90$ & $100.1$ & $6.1$ & S1 & $5.3$ & $0.521$ & $74.0$ & $8.2$ & $4.7$ & $44.2$ \\
+5 & $-3.53$ & $1.02$ & $39.8$ & $5.82$ & $118.8$ & $6.1$ & S1 & $5.3$ & $0.521$ & $80.1$ & $9.7$ & $5.8$ & $53.8$ \\
+6 & $-2.51$ & $1.02$ & $35.7$ & $6.61$ & $135.0$ & $6.1$ & S1 & $5.3$ & $0.521$ & $82.4$ & $10.9$ & $6.8$ & $63.0$ \\
+7 & $-1.50$ & $1.00$ & $31.9$ & $7.29$ & $145.8$ & $0.0$ & S1 & $5.3$ & $0.521$ & $76.9$ & $11.3$ & $7.3$ & $67.7$ \\
+8 & $-0.50$ & $1.00$ & $28.2$ & $7.87$ & $157.3$ & $0.0$ & S1 & $5.3$ & $0.521$ & $74.3$ & $12.2$ & $8.1$ & $75.3$ \\
+9 & $0.52$ & $1.05$ & $24.5$ & $8.02$ & $168.4$ & $0.0$ & S1 & $5.3$ & $0.521$ & $69.9$ & $13.0$ & $8.9$ & $83.1$ \\
+10 & $1.57$ & $1.05$ & $20.9$ & $7.76$ & $162.9$ & $0.0$ & S1 & $5.3$ & $0.521$ & $58.2$ & $12.6$ & $9.1$ & $82.9$ \\
+11 & $2.62$ & $1.05$ & $17.4$ & $7.43$ & $155.9$ & $0.0$ & S1 & $5.3$ & $0.521$ & $46.6$ & $12.1$ & $9.0$ & $81.5$ \\
+12 & $3.67$ & $1.05$ & $13.9$ & $7.02$ & $147.4$ & $0.0$ & S1 & $5.3$ & $0.521$ & $35.4$ & $11.4$ & $8.8$ & $78.8$ \\
+13 & $4.72$ & $1.05$ & $10.5$ & $6.55$ & $137.5$ & $0.0$ & S1 & $5.3$ & $0.521$ & $25.0$ & $10.6$ & $8.5$ & $75.1$ \\
+14 & $5.77$ & $1.05$ & $7.1$ & $6.01$ & $126.2$ & $0.0$ & S1 & $5.3$ & $0.521$ & $15.6$ & $9.8$ & $8.1$ & $70.2$ \\
+15 & $6.82$ & $1.05$ & $3.8$ & $5.41$ & $113.6$ & $0.0$ & S1 & $5.3$ & $0.521$ & $7.4$ & $8.8$ & $7.4$ & $64.3$ \\
+16 & $7.87$ & $1.05$ & $0.4$ & $4.75$ & $99.7$ & $0.0$ & S1 & $5.3$ & $0.521$ & $0.7$ & $7.7$ & $6.7$ & $57.5$ \\
+17 & $8.92$ & $1.05$ & $-2.9$ & $4.03$ & $84.6$ & $0.0$ & S1 & $5.3$ & $0.521$ & $-4.3$ & $6.5$ & $5.8$ & $49.8$ \\
+18 & $9.97$ & $1.05$ & $-6.3$ & $3.25$ & $68.1$ & $0.0$ & S1 & $5.3$ & $0.521$ & $-7.4$ & $5.3$ & $4.8$ & $41.2$ \\
+19 & $11.02$ & $1.05$ & $-9.6$ & $2.40$ & $50.4$ & $0.0$ & S1 & $5.3$ & $0.521$ & $-8.4$ & $3.9$ & $3.6$ & $31.9$ \\
+20 & $12.07$ & $1.05$ & $-13.1$ & $1.49$ & $31.3$ & $0.0$ & S1 & $5.3$ & $0.521$ & $-7.1$ & $2.4$ & $2.3$ & $21.9$ \\
+21 & $13.12$ & $1.05$ & $-16.5$ & $0.51$ & $10.8$ & $0.0$ & S1 & $5.3$ & $0.521$ & $-3.1$ & $0.8$ & $0.8$ & $11.3$ \\
+$\sum$ &  &  &  &  &  &  &  &  &  & $749.0$ & $170.1$ & $123.1$ & $1129.9$ \\
+\hline
+\end{longtable}
+\noindent\textbf{Treibende Scherkräfte, Summe der Spalte (G + V) · sin α und der Spalte A · a\_A / R}
+\begin{equation*}
+E_d = 872.1\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Scherwiderstand längs der Gleitfläche, Summe der Spalte R\_i durch γ\_R} \hfill \normref{SIA 267:2013, 5.3.5.1, Gl. (11)}
+\begin{equation*}
+R_d = \frac{\sum R_i}{\gamma_R} = \frac{1129.9\,\mathrm{kN}/\mathrm{m}}{1} = 1129.9\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand}
+\begin{equation*}
+E_d = 872.1\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 1129.9\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,GB,\text{G1}} = \frac{R_d}{E_d} = \frac{1129.9\,\mathrm{kN}/\mathrm{m}}{872.1\,\mathrm{kN}/\mathrm{m}} = 1.30 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 1.60 (Fellenius, im Erdbeben, die Lasten wie im Nachweis); mit Bemessungswerten nach Bishop F = 1.43.
+
+\subsubsection{Geländebruch – P1}
+Der Polygonzug geht durch (−6.00; 10.00), (−1.00; 3.00), (12.00; −0.50) und (17.00; 0.00), x und y in m.
+
+Der Gleitkörper reicht von x = −6.00 bis 17.00 m und rutscht nach rechts; 22 Lamellen.
+
+Vier Lastfälle – ohne Erdbeben, mit den veränderlichen Lasten γ\_Q-fach: F = 1.40; ohne Erdbeben, ohne die veränderlichen Lasten: F = 1.47; im Erdbeben, mit den veränderlichen Lasten ψ\_2-fach: F = 1.20; im Erdbeben, ohne die veränderlichen Lasten: F = 1.22. Es zählt der ungünstigste, im Erdbeben, mit den veränderlichen Lasten ψ\_2-fach; für ihn gelten die Zahlen hier.
+
+\noindent\textbf{Lamellen von P1, Janbu}
+\begin{longtable}{rrrrrrrrrrrrrr}
+\hline
+Nr. & $x\ [\mathrm{m}]$ & $\Delta x\ [\mathrm{m}]$ & $\alpha\ [^\circ]$ & $h\ [\mathrm{m}]$ & $G\ [\mathrm{kN/m}]$ & $V\ [\mathrm{kN/m}]$ & Schicht & $c\ [\mathrm{kPa}]$ & $\tan\varphi$ & $n_{\alpha}$ & $(G + V) \cdot \tan\alpha\ [\mathrm{kN/m}]$ & $A\ [\mathrm{kN/m}]$ & $R_i\ [\mathrm{kN/m}]$ \\
+\hline
+\endhead
+1 & $-5.50$ & $1.00$ & $54.5$ & $0.70$ & $14.0$ & $6.0$ & S1 & $5.3$ & $0.521$ & $0.543$ & $28.0$ & $1.5$ & $29.0$ \\
+2 & $-4.50$ & $1.00$ & $54.5$ & $2.10$ & $42.0$ & $6.0$ & S1 & $5.3$ & $0.521$ & $0.543$ & $67.2$ & $3.7$ & $55.8$ \\
+3 & $-3.50$ & $1.00$ & $54.5$ & $3.50$ & $70.0$ & $6.0$ & S1 & $5.3$ & $0.521$ & $0.543$ & $106.4$ & $5.9$ & $82.7$ \\
+4 & $-2.50$ & $1.00$ & $54.5$ & $4.90$ & $98.0$ & $6.0$ & S1 & $5.3$ & $0.521$ & $0.543$ & $145.6$ & $8.0$ & $109.5$ \\
+5 & $-1.50$ & $1.00$ & $54.5$ & $6.30$ & $126.0$ & $0.0$ & S1 & $5.3$ & $0.521$ & $0.543$ & $176.4$ & $9.7$ & $130.6$ \\
+6 & $-0.50$ & $1.00$ & $15.1$ & $7.13$ & $142.7$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $38.4$ & $11.0$ & $76.5$ \\
+7 & $0.55$ & $1.09$ & $15.1$ & $7.05$ & $153.9$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $41.4$ & $11.9$ & $82.5$ \\
+8 & $1.64$ & $1.09$ & $15.1$ & $6.62$ & $144.4$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $38.9$ & $11.2$ & $77.8$ \\
+9 & $2.73$ & $1.09$ & $15.1$ & $6.19$ & $135.0$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $36.3$ & $10.4$ & $73.1$ \\
+10 & $3.82$ & $1.09$ & $15.1$ & $5.75$ & $125.5$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $33.8$ & $9.7$ & $68.3$ \\
+11 & $4.91$ & $1.09$ & $15.1$ & $5.32$ & $116.0$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $31.2$ & $9.0$ & $63.6$ \\
+12 & $6.00$ & $1.09$ & $15.1$ & $4.88$ & $106.6$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $28.7$ & $8.2$ & $58.9$ \\
+13 & $7.09$ & $1.09$ & $15.1$ & $4.45$ & $97.1$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $26.1$ & $7.5$ & $54.1$ \\
+14 & $8.18$ & $1.09$ & $15.1$ & $4.02$ & $87.7$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $23.6$ & $6.8$ & $49.4$ \\
+15 & $9.27$ & $1.09$ & $15.1$ & $3.58$ & $78.2$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $21.1$ & $6.0$ & $44.7$ \\
+16 & $10.36$ & $1.09$ & $15.1$ & $3.15$ & $68.7$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $18.5$ & $5.3$ & $40.0$ \\
+17 & $11.45$ & $1.09$ & $15.1$ & $2.72$ & $59.3$ & $0.0$ & S1 & $5.3$ & $0.521$ & $1.041$ & $16.0$ & $4.6$ & $35.2$ \\
+18 & $12.50$ & $1.00$ & $-5.7$ & $2.12$ & $42.3$ & $0.0$ & S1 & $5.3$ & $0.521$ & $0.947$ & $-4.2$ & $3.3$ & $28.9$ \\
+19 & $13.50$ & $1.00$ & $-5.7$ & $1.35$ & $27.0$ & $0.0$ & S1 & $5.3$ & $0.521$ & $0.947$ & $-2.7$ & $2.1$ & $20.5$ \\
+20 & $14.50$ & $1.00$ & $-5.7$ & $0.58$ & $11.7$ & $0.0$ & S1 & $5.3$ & $0.521$ & $0.947$ & $-1.2$ & $0.9$ & $12.0$ \\
+21 & $15.50$ & $1.00$ & $-5.7$ & $0.15$ & $3.0$ & $0.0$ & S1 & $5.3$ & $0.521$ & $0.947$ & $-0.3$ & $0.2$ & $7.3$ \\
+22 & $16.50$ & $1.00$ & $-5.7$ & $0.05$ & $1.0$ & $0.0$ & S1 & $5.3$ & $0.521$ & $0.947$ & $-0.1$ & $0.1$ & $6.2$ \\
+$\sum$ &  &  &  &  &  &  &  &  &  &  & $869.1$ & $137.2$ & $1206.5$ \\
+\hline
+\end{longtable}
+Janbu beginnt mit n\_α = 1, F = 1.0399, und setzt ein, bis sich F um weniger als 0.0001 ändert: 1.1660, 1.1926, 1.1978, 1.1987, 1.1989, 1.1989.
+
+\noindent\textbf{Treibende Kräfte, waagrecht, Summe der Spalte (G + V) · tan α und der Spalte A}
+\begin{equation*}
+E_d = 1006.3\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Scherwiderstand längs der Gleitfläche, Summe der Spalte R\_i durch γ\_R} \hfill \normref{SIA 267:2013, 5.3.5.1, Gl. (11)}
+\begin{equation*}
+R_d = \frac{\sum R_i}{\gamma_R} = \frac{1206.5\,\mathrm{kN}/\mathrm{m}}{1} = 1206.5\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Einwirkung gegen Widerstand}
+\begin{equation*}
+E_d = 1006.3\,\mathrm{kN}/\mathrm{m} \quad \le \quad R_d = 1206.5\,\mathrm{kN}/\mathrm{m}
+\end{equation*}
+\noindent\textbf{Erfüllungsgrad}
+\begin{equation*}
+\alpha_{eff,GB,\text{P1}} = \frac{R_d}{E_d} = \frac{1206.5\,\mathrm{kN}/\mathrm{m}}{1006.3\,\mathrm{kN}/\mathrm{m}} = 1.20 \quad \Rightarrow \quad \text{erfüllt}
+\end{equation*}
+Zur Auskunft: mit charakteristischen Werten der Festigkeit F = 1.49 (Janbu, im Erdbeben, die Lasten wie im Nachweis).
+
+Massgebend: P1 (kleinster Erfüllungsgrad).
 
 \subsection{Balkensystem: Alles einmal}
 \noindent\textbf{Querschnittsfläche, «Balken 300×500» (Rechteck)}
@@ -32648,6 +33006,26 @@ p_d = \eta \cdot \frac{e_p - \max(0;\ e_a)}{\gamma_M}
 \begin{equation*}
 \Delta R_d = \min(S_d;\ V_{Rd})
 \end{equation*}
+\noindent\textbf{Beiwert der waagrechten Ersatzkraft A = k\_h · G\_k} \hfill \normref{SIA 267:2013, 7.5.2.1, Gl. (23); 7.5.2.2}
+\begin{equation*}
+k_h = \frac{\gamma_f \cdot a_{gd} \cdot S}{g \cdot q_a \cdot q_h}
+\end{equation*}
+\noindent\textbf{Was den Gleitkörper längs der Gleitfläche treibt} \hfill \normref{Buch, Kap. 9.1.3}
+\begin{equation*}
+E = \sum (G + V) \cdot \sin\alpha + \sum A \cdot \frac{a_A}{R} + \sum H \cdot \frac{a}{R}
+\end{equation*}
+\noindent\textbf{Schwedische Methode nach Fellenius} \hfill \normref{Buch, Kap. 9.1.3}
+\begin{equation*}
+F = \frac{1}{E - \Delta R_d} \sum \left[c \cdot \Delta l + \left((G + V) \cdot \cos\alpha - A \cdot \sin\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+\end{equation*}
+\noindent\textbf{Was den Gleitkörper waagrecht treibt, nach Janbu} \hfill \normref{Buch, Kap. 9.1.6}
+\begin{equation*}
+E = \sum (G + V) \cdot \tan\alpha + \sum A + \sum H
+\end{equation*}
+\noindent\textbf{Waagrechte Ersatzkraft einer Lamelle im Erdbeben} \hfill \normref{SIA 267:2013, 7.5.2.1, Gl. (23); 7.5.2.2}
+\begin{equation*}
+A = k_h \cdot G + k_h \cdot V_A
+\end{equation*}
 \subsection{Schubfluss}
 Wächst das Moment längs des Bauteils, wächst auch die Kraft im Teil, den ein Schnitt abtrennt. Was sie auf einer Länge Δx gewinnt, kommt durch den Schnitt: der Schubfluss v = ΔF′/Δx, mit ΔM = V·Δx. F′ ist die Kraft im abgetrennten Teil, aus zwei Dehnungsebenen des ganzen Querschnitts – gerissen, mit waagrechter Nulllinie und der Rechenwahl des Falls. Elastisch ist das V·S′/I.
 
@@ -34925,6 +35303,51 @@ Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
 Geländebruch & R1 & $R_d = 235.1\,\mathrm{kN}/\mathrm{m}$ & $E_d - \Delta R_d = 129.1\,\mathrm{kN}/\mathrm{m}$ & $1.82$ \\
 \hline
 \end{xltabular}
+\subsection{Ufer}
+\noindent\textbf{Angaben zur Böschung}
+\begin{equation*}
+\text{Bishop, Festigkeit mit Bemessungswerten} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_R = 1.00
+\end{equation*}
+\noindent\textbf{Gleitflächen}
+\begin{longtable}{lrrrlrrr}
+\hline
+Gleitfläche & x\_M [m] & y\_M [m] & R [m] & Verfahren & F\_d & F\_d Fellenius & F\_k \\
+\hline
+\endhead
+G1 & 12.00 & 22.00 & 21.00 & Bishop & 1.22 & 1.09 & 1.52 \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Geländebruch & G1 & $R_d = 389.5\,\mathrm{kN}/\mathrm{m}$ & $E_d = 320.3\,\mathrm{kN}/\mathrm{m}$ & $1.22$ \\
+\hline
+\end{xltabular}
+\subsection{Hang im Erdbeben}
+\noindent\textbf{Angaben zur Böschung}
+\begin{equation*}
+\text{Kreise nach Fellenius, Polygone nach Janbu, Festigkeit mit Bemessungswerten, auch im Erdbeben} \qquad \gamma_{\varphi} = 1.20 \quad \gamma_c = 1.50 \quad \gamma_{cu} = 1.50 \quad \gamma_Q = 1.30 \quad \gamma_R = 1.00 \quad k_h = 0.077 \quad \psi_2 = 0.60
+\end{equation*}
+\noindent\textbf{Gleitflächen}
+\begin{longtable}{lrrrlrrr}
+\hline
+Gleitfläche & x\_M [m] & y\_M [m] & R [m] & Verfahren & F\_d & F\_d Bishop & F\_k \\
+\hline
+\endhead
+G1 & 8.00 & 18.00 & 18.00 & Fellenius & 1.30 & 1.43 & 1.60 \\
+P1 & – & – & – & Janbu & 1.20 & – & 1.49 \\
+\hline
+\end{longtable}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xrrr}
+\hline
+Nachweis & Bezeichnung & Widerstand & Einwirkung & $\alpha_{eff}$ \\
+\hline
+\endhead
+Geländebruch & P1 & $R_d = 1206.5\,\mathrm{kN}/\mathrm{m}$ & $E_d = 1006.3\,\mathrm{kN}/\mathrm{m}$ & $1.20$ \\
+\hline
+\end{xltabular}
 \subsection{Lager, von Hand}
 \noindent\textbf{Angaben zum Gebäude}
 \begin{equation*}
@@ -35284,6 +35707,22 @@ Partialfaktor der undrainierten Scherfestigkeit & $\gamma_{cu}$ & $1.5$ &  & Vor
 Partialfaktor des Reibungswinkels & $\gamma_{\varphi}$ & $1.2$ &  & Vorgabe \\
 Erfüllungsgrad Geländebruch – G1 & $\alpha_{eff,GB,\text{G1}}$ & $2.15$ &  & berechnet \\
 Erfüllungsgrad Geländebruch – R1 & $\alpha_{eff,GB,\text{R1}}$ & $1.82$ &  & berechnet \\
+Lastbeiwert der veränderlichen Lasten & $\gamma_Q$ & $1.3$ &  & Vorgabe \\
+Widerstandsbeiwert des Geländebruchs & $\gamma_R$ & $1$ &  & Vorgabe \\
+Partialfaktor der Kohäsion & $\gamma_c$ & $1.5$ &  & Vorgabe \\
+Partialfaktor der undrainierten Scherfestigkeit & $\gamma_{cu}$ & $1.5$ &  & Vorgabe \\
+Partialfaktor des Reibungswinkels & $\gamma_{\varphi}$ & $1.2$ &  & Vorgabe \\
+Raumlast des Grundwassers & $\gamma_w$ & $10$ & kN/m³ & berechnet \\
+Erfüllungsgrad Geländebruch – G1 & $\alpha_{eff,GB,\text{G1}}$ & $1.22$ &  & berechnet \\
+Lastbeiwert der veränderlichen Lasten & $\gamma_Q$ & $1.3$ &  & Vorgabe \\
+Widerstandsbeiwert des Geländebruchs & $\gamma_R$ & $1$ &  & Vorgabe \\
+Partialfaktor der Kohäsion & $\gamma_c$ & $1.5$ &  & Vorgabe \\
+Partialfaktor der undrainierten Scherfestigkeit & $\gamma_{cu}$ & $1.5$ &  & Vorgabe \\
+Partialfaktor des Reibungswinkels & $\gamma_{\varphi}$ & $1.2$ &  & Vorgabe \\
+Erfüllungsgrad Geländebruch – G1 & $\alpha_{eff,GB,\text{G1}}$ & $1.30$ &  & berechnet \\
+Erfüllungsgrad Geländebruch – P1 & $\alpha_{eff,GB,\text{P1}}$ & $1.20$ &  & berechnet \\
+Beiwert der veränderlichen Lasten, quasi-ständig & $\psi_2$ & $0.6$ &  & Vorgabe \\
+Beiwert für die Ausdehnung des Bruchkörpers & $q_h$ & $1.5$ &  & Vorgabe \\
 Erdbeschleunigung & $g$ & $10$ & m/s² & Vorgabe \\
 Erdbeschleunigung & $g$ & $10$ & m/s² & Vorgabe \\
 Erdbeschleunigung & $g$ & $10$ & m/s² & Vorgabe \\

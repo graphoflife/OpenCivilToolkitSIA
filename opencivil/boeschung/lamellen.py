@@ -58,9 +58,11 @@ Unter dem Grundwasserspiegel wiegt der Boden γ_g, und an der Sohle drückt
 das Porenwasser mit u = γ_w · (y_w − y), aus der lotrechten Tiefe unter dem
 Spiegel -- nach Vorgabe, nicht nachgeschlagen: strömt das Wasser, ist u
 kleiner (Kap. 9.1.4 des Buches, mit cos² β), die Zahl liegt also auf der
-sicheren Seite. Steht der Spiegel über dem Gelände, liegt das Wasser als
-Last auf den Lamellen. An jedem Ende des Gleitkörpers, wo der Spiegel über
-der Gleitfläche steht -- über dem Gelände oder in einem Riss, wo ein
+sicheren Seite. Nach einer raschen Absenkung gilt der Spiegel, wie er dann
+zählt (:meth:`~opencivil.boeschung.modell.Boeschung.wasserspiegel`).
+Steht der Spiegel über dem Gelände, liegt das Wasser als Last auf den
+Lamellen. An jedem Ende des Gleitkörpers, wo der Spiegel über der
+Gleitfläche steht -- über dem Gelände oder in einem Riss, wo ein
 Gleitpolygon senkrecht endet --, drückt es waagrecht mit ½ · γ_w · (y_w − y)²
 gegen ihn, von der Gleitfläche bis zum Spiegel: totale Gewichte mit
 absoluten Porenwasserdrücken, wie in Kap. 9.1.4. Den Riss füllt es bis zum
@@ -70,7 +72,9 @@ DIE LASTEN:
 Was auf dem Gelände über einer Lamelle liegt, trägt sie: ständig V, mit
 dem Wasser über dem Gelände, veränderlich Q, charakteristisch -- wie Q
 zählt, sagt der Lastfall (:mod:`~opencivil.boeschung.rechner`). Wo eine
-Last beginnt oder endet, liegt eine Grenze der Lamellen.
+Last beginnt oder endet, liegt eine Grenze der Lamellen. Für das Erdbeben
+weiss jede Lamelle, wie viel von V Wasser ist, und wo der Schwerpunkt
+ihres Bodens liegt (:mod:`~opencivil.boeschung.erdbeben`).
 
 WIE EINE KRAFT AM GLEITKÖRPER ZÄHLT (:meth:`Gleitkoerper.treibt`):
 Beim Kreis ihr Moment um den Mittelpunkt, in der Richtung, in der er sich
@@ -144,6 +148,16 @@ class Lamelle(NamedTuple):
 
     Q: float = 0.0
     """Die veränderliche Last auf ihr, charakteristisch, in kN/m -- wie sie zählt, sagt der Lastfall."""
+
+    wasser: float = 0.0
+    """Was von V Wasser über dem Gelände ist, in kN/m -- im Erdbeben schwingt es nicht mit."""
+
+    schwerpunkt: float = 0.5
+    """
+    Wo der Schwerpunkt ihres Bodens liegt, als Anteil ihrer Höhe h über der
+    Gleitfläche: 0.5 in der Mitte, tiefer, wo unten schwererer Boden liegt.
+    Dort greift im Erdbeben die Ersatzkraft des Bodens an.
+    """
 
 
 @dataclass(frozen=True)
@@ -230,7 +244,8 @@ class Gleitkoerper:
         if isinstance(self.flaeche, Gleitkreis):
             (xm, ym), r = self.flaeche.mitte, self.flaeche.r
             return -self.richtung * ((y - ym) * kx - (x - xm) * ky) / r
-        return kx * self.richtung - ky * math.tan(self.lamelle_bei(x, kx).alpha)
+        lotrecht = ky * math.tan(self.lamelle_bei(x, kx).alpha) if ky else 0.0
+        return kx * self.richtung - lotrecht
 
     def hebel(self, P: Punkt, K: Tuple[float, float]) -> float:
         """
@@ -303,9 +318,6 @@ def gleitkoerper(b: Boeschung, flaeche: Gleitflaeche,
     return _polygonkoerper(b, flaeche, gamma_w)
 
 
-#: Ein Rohling einer Lamelle, noch ohne Neigung: Mitte, Breite, Gleitfläche, Höhe, G, V, Q, u, Schicht.
-Rohling = Tuple[float, float, float, float, float, float, float, float, Schicht]
-
 #: Ein Wasserdruck, noch ohne Richtung des Körpers: Ende, H, wo es angreift, wohin es drückt, ob im Riss.
 Wasserrohling = Tuple[float, float, float, int, bool]
 
@@ -323,13 +335,10 @@ def _kreiskoerper(b: Boeschung, kreis: Gleitkreis, gamma_w: float) -> Union[Glei
     (xm, ym), r = kreis.mitte, kreis.r
     # Rechtsdrehend positiv: das Gewicht rechts vom Mittelpunkt, das Wasser
     # unter ihm, das nach links drückt.
-    drehung = sum((G + V + Q) * (x - xm) for x, _, _, _, G, V, Q, _, _ in roh)
+    drehung = sum((l.G + l.V + l.Q) * (l.x - xm) for l in roh)
     drehung += sum(-nach * H * (ym - y) for _, H, y, nach, _ in druecke)
     s = 1.0 if drehung >= 0.0 else -1.0
-    lamellen = tuple(
-        Lamelle(x=x, b=dx, y=y, h=h, alpha=math.asin(max(-1.0, min(1.0, s * (x - xm) / r))),
-                G=G, V=V, u=u, schicht=schicht, Q=Q)
-        for x, dx, y, h, G, V, Q, u, schicht in roh)
+    lamellen = tuple(l._replace(alpha=math.asin(max(-1.0, min(1.0, s * (l.x - xm) / r)))) for l in roh)
     wasser = tuple(Wasserdruck(x=x, H=H, y=y, nach=nach, im_riss=riss) for x, H, y, nach, riss in druecke)
     return Gleitkoerper(kreis, lamellen, -int(s), enden[0], enden[1], wasser)
 
@@ -348,12 +357,10 @@ def _polygonkoerper(b: Boeschung, zug: Linie, gamma_w: float) -> Union[Gleitkoer
     druecke = _wasser(b, enden, gamma_w)
     # Nach rechts positiv: das Gewicht, wo der Zug nach rechts fällt, und
     # das Wasser, das nach rechts drückt.
-    schub = -sum((r[4] + r[5] + r[6]) * k for r, k in zip(roh, steigungen))
+    schub = -sum((l.G + l.V + l.Q) * k for l, k in zip(roh, steigungen))
     schub += sum(H * nach for _, H, _, nach, _ in druecke)
     s = 1 if schub >= 0.0 else -1
-    lamellen = tuple(
-        Lamelle(x=x, b=dx, y=y, h=h, alpha=math.atan(-s * k), G=G, V=V, u=u, schicht=schicht, Q=Q)
-        for (x, dx, y, h, G, V, Q, u, schicht), k in zip(roh, steigungen))
+    lamellen = tuple(l._replace(alpha=math.atan(-s * k)) for l, k in zip(roh, steigungen))
     wasser = tuple(Wasserdruck(x=x, H=H, y=y, nach=nach, im_riss=riss) for x, H, y, nach, riss in druecke)
     return Gleitkoerper(zug, lamellen, s, enden[0], enden[1], wasser)
 
@@ -538,24 +545,30 @@ def _paare(grenzen: List[float]) -> List[Tuple[float, float]]:
     return [(x0, x1) for x0, x1 in zip(grenzen, grenzen[1:]) if x1 - x0 > TOLERANZ]
 
 
-def _roh(b: Boeschung, x0: float, x1: float, y: float, gamma_w: float) -> Rohling:
+def _roh(b: Boeschung, x0: float, x1: float, y: float, gamma_w: float) -> Lamelle:
     """
     Eine Lamelle von ``x0`` bis ``x1`` über der Gleitfläche, die in ihrer
-    Mitte auf ``y`` liegt -- noch ohne Neigung: die hängt an der Richtung
-    des ganzen Körpers. Die Lasten je nach Art: ständig zum Wasser über dem
-    Gelände, veränderlich für sich.
+    Mitte auf ``y`` liegt -- noch ohne Neigung, α = 0: die hängt an der
+    Richtung des ganzen Körpers. Die Lasten je nach Art: ständig zum Wasser
+    über dem Gelände, veränderlich für sich.
     """
     x, dx = (x0 + x1) / 2.0, x1 - x0
     teile = b.saeule(x, y)
     y_w = b.wasserspiegel(x)
-    gewicht = 0.0
+    gewicht = moment = 0.0
     for s, oben, unten in teile:
         nass = max(0.0, min(oben, y_w) - unten) if y_w is not None else 0.0
-        gewicht += s.boden.gamma * (oben - unten - nass) + s.boden.gamma_g * nass
+        # Unten der nasse Teil, darüber der feuchte: je mit seinem Moment um y = 0, für den Schwerpunkt.
+        for gamma, von, bis in ((s.boden.gamma_g, unten, unten + nass), (s.boden.gamma, unten + nass, oben)):
+            gewicht += gamma * (bis - von)
+            moment += gamma * (bis - von) * (von + bis) / 2.0
     # Berührt die Gleitfläche das Gelände gerade in der Mitte, steht dort kein Boden über ihr.
     gelaende, schicht = (teile[0][1], teile[-1][0]) if teile else (y, b.hoehen(x)[0][1])
-    ueber = max(0.0, y_w - gelaende) if y_w is not None else 0.0
+    h = gelaende - y
+    schwerpunkt = (moment / gewicht - y) / h if gewicht > 0.0 and h > 0.0 else 0.5
+    wasser = gamma_w * max(0.0, y_w - gelaende) * dx if y_w is not None else 0.0
     u = gamma_w * max(0.0, y_w - y) if y_w is not None else 0.0
     staendig = sum(l.auf(x0, x1) for l in b.lasten if not l.veraenderlich)
     Q = sum(l.auf(x0, x1) for l in b.lasten if l.veraenderlich)
-    return x, dx, y, gelaende - y, gewicht * dx, gamma_w * ueber * dx + staendig, Q, u, schicht
+    return Lamelle(x=x, b=dx, y=y, h=h, alpha=0.0, G=gewicht * dx, V=wasser + staendig, u=u,
+                   schicht=schicht, Q=Q, wasser=wasser, schwerpunkt=schwerpunkt)

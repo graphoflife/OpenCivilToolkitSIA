@@ -179,10 +179,11 @@ Linie ihrer Oberkante von Rand zu Rand, Punkte, die aufeinander liegen,
 teilen einen Knoten. Das Wasser ist die erste Flüssigkeit des Projekts:
 
 ```python
-b = p.boeschung("Hang")      # verfahren="fellenius", gamma_R=1.1, wasser="fl2"
+b = p.boeschung("Hang")      # verfahren="fellenius", gamma_R=1.1, wasser="fl2"; im Erdbeben
+                             # erdbeben="mit", zone="Z2", baugrund="C", bauwerksklasse="II", q_a="2.0"
 b.schicht([(0, 10), (10, 10), (20, 5), (30, 5)], gamma=19, gamma_g=20, phi_k=32, c_k=5)
 b.schicht([(0, 4), (30, 2)], verhalten="undrainiert", s_u=40)   # reicht bis ganz unten
-b.grundwasserspiegel([(0, 6), (15, 5), (30, 5)])
+b.grundwasserspiegel([(0, 6), (15, 5), (30, 5)])  # rasch abgesenkt: b.absenkungsspiegel([(0, 4), (30, 4)])
 b.gleitkreis((16, 15), r=12.5)  # Mittelpunkt und Radius in m; ausschliessen=True begrenzt die Suche
 b.gleitpolygon([(5, 11), (8, 3.25), (20, 2.45), (27, 6)])  # eine Gleitfläche, nach Janbu
 b.suchraster([(10, 12), (24, 20)], r_min=6, r_max=16)  # n_x=10, n_y=10, n_r=11, t_min=0.5,
@@ -313,7 +314,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `decke/` | eine Decke nach der Streifenmethode: die Beschreibung in SI (`modell`), die Streifen und ihre Durchlaufträger (`streifen`), wie die Last auf die Richtungen und Streifen geht (`aufteilung`, `lasten`), jeder Streifen als Durchlaufträger (`durchlauftraeger`), Fall für Fall von unten nach oben (`rechnung`), die Schnittkräfte der Platte an einer Stelle und wo Bilder und Bericht hinsehen (`feld`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `fachwerkmodell/` | ein Fachwerkmodell einer Scheibe: Umrisse, Löcher, Lager und Lasten in SI (`modell`), was ihm fehlt oder an ihm nicht stimmt – auch, ob die Lager die Scheibe halten (`pruefen`) –, die beiden Verfahren und ihre Zahlen (`verfahren`), Ground Structure – Raster und mögliche Stäbe (`grundstruktur`), die lineare Optimierung als Innere-Punkte-Verfahren (`optimierung`), die Suche Runde um Runde mit der Nachbearbeitung (`suche`) –, SIMP – die steifste Form (`simp`), das Fachwerk aus ihr (`skelett`), die Schritte live (`form`) –, das Gleichgewicht des gefundenen Fachwerks nachgerechnet (`nachrechnung`), im Rechenwerk (`werk`) und wie es seine Rechnung aufschreibt (`herleitung`) |
 | `mauerwerk/` | eine Wand aus Mauerwerk nach SIA 266:2015: Umriss, Öffnungen mit Stürzen, wie sie gemauert ist, Ränder und wo die Pfeiler stehen (`modell`), mit welchen Werten ihres Mauerwerks sie rechnet – im Verband mal 0.85, vollfugig, die Mindestwerte deklarierten Mauerwerks (`kennwerte`) –, was ihrer Zeichnung fehlt oder an ihr nicht stimmt und ob die Dicke üblich ist (`pruefen`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
-| `boeschung/` | eine Böschung im Schnitt: ihre Schichten, je die Linie ihrer Oberkante mit ihrem Boden, ihr Grundwasserspiegel, ihre Gleitkreise, Gleitpolygone und Suchraster, ihre Lasten, Wände und Anker, das Gelände, die Schicht an einem Punkt und die Flächen der Schichten (`modell`), was ihrer Zeichnung fehlt oder an ihr nicht stimmt (`pruefen`), der Gleitkörper eines Kreises oder Polygons in Lamellen (`lamellen`), F nach Bishop, Fellenius und Janbu (`verfahren`), was Wände und Anker einem Gleitkörper halten (`halt`), womit jeder Gleitkörper gerechnet wird -- Wasser, Lastfälle, Halt (`rechner`), jeder Kreis eines Suchrasters und die Suche nach dem ungünstigsten (`suche`), von ihm aus die Suche nach einem ungünstigeren Gleitpolygon (`polygonsuche`), die Linien gleichen F über dem Raster (`isolinien`), der Geländebruch je Gleitfläche und Raster (`nachweis`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
+| `boeschung/` | eine Böschung im Schnitt: ihre Schichten, je die Linie ihrer Oberkante mit ihrem Boden, ihr Grundwasserspiegel und ihr Spiegel nach einer raschen Absenkung, ihre Gleitkreise, Gleitpolygone und Suchraster, ihre Lasten, Wände und Anker, das Gelände, die Schicht an einem Punkt und die Flächen der Schichten (`modell`), was ihrer Zeichnung fehlt oder an ihr nicht stimmt (`pruefen`), der Gleitkörper eines Kreises oder Polygons in Lamellen (`lamellen`), F nach Bishop, Fellenius und Janbu (`verfahren`), was Wände und Anker einem Gleitkörper halten (`halt`), die Ersatzkraft im Erdbeben und ihr Beiwert k_h (`erdbeben`), womit jeder Gleitkörper gerechnet wird -- Wasser, Lastfälle samt Erdbeben, Halt (`rechner`), jeder Kreis eines Suchrasters und die Suche nach dem ungünstigsten (`suche`), von ihm aus die Suche nach einem ungünstigeren Gleitpolygon (`polygonsuche`), die Linien gleichen F über dem Raster (`isolinien`), der Geländebruch je Gleitfläche und Raster (`nachweis`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `geotechnik/grundbruch` | ein Flachfundament: Bemessungswerte des Bodens, Grundbruch nach der erweiterten Tragfähigkeitsformel (drainiert und undrainiert), Gleiten in der Sohle, der Gleitkörper nach Prandtl |
 | `geotechnik/wasser` | die Raumlast des Grundwassers, aus der Flüssigkeit, die Grundbruch oder Pfahl wählt |
 | `geotechnik/setzung` | ein Flachfundament auf geschichtetem Baugrund: der Einflussfaktor nach Boussinesq im Punkt K oder in der Mitte, die Setzung je Teilschicht aus Wieder- und Erstbelastung, s gegen s_zul |
@@ -347,7 +348,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/deckendaten.py` | was die Oberfläche von einer Decke zeigt: die Übersicht beim Zeichnen und die Bilder eines Falls |
 | `web/fachwerkdaten.py` | was die Oberfläche von einem Fachwerkmodell zeigt: die Meldungen, das gefundene Fachwerk nachgerechnet, seine Form bei SIMP, eine Runde der Suche, die Verfahren und wie ein Lager halten kann |
 | `web/mauerwerkdaten.py` | was die Oberfläche von einer Wand aus Mauerwerk zeigt: ihre Meldungen, die Werte, mit denen sie rechnet, Pfeiler und Stürze; die Stellungen ihrer Schalter und die üblichen Dicken |
-| `web/boeschungsdaten.py` | was die Oberfläche von einer Böschung zeigt: ihre Meldungen, die Flächen ihrer Schichten, je Gleitkreis und Gleitpolygon die Gleitfläche, Lamellen und F, je Suchraster das Farbfeld, die Linien gleichen F, den gefundenen Kreis, das Gleitpolygon seiner Polygonsuche und den Kreis, der ihn ausschliesst, je ausgeschlossener Kreis den Umriss seines Gleitkörpers, je Last das Gelände unter ihr, je Gleitkörper, welche Wände und Anker ihn halten; welche Werte ein Boden je Verhalten und eine Wand je Widerstand liest, welche Verfahren es für Kreise gibt und die Stellungen der Schalter von Last und Wand |
+| `web/boeschungsdaten.py` | was die Oberfläche von einer Böschung zeigt: ihre Meldungen, die Flächen ihrer Schichten, je Gleitkreis und Gleitpolygon die Gleitfläche, Lamellen und F, je Suchraster das Farbfeld, die Linien gleichen F, den gefundenen Kreis, das Gleitpolygon seiner Polygonsuche und den Kreis, der ihn ausschliesst, je ausgeschlossener Kreis den Umriss seines Gleitkörpers, je Last das Gelände unter ihr, je Gleitkörper, welche Wände und Anker ihn halten und welcher Lastfall zählt; welche Werte ein Boden je Verhalten und eine Wand je Widerstand liest, welche Verfahren es für Kreise gibt und die Stellungen der Schalter von Last, Wand und Erdbeben |
 | `web/grundbruchdaten.py` | was die Situationszeichnung eines Grundbruchs vom Kern braucht: Gleitkörper, Grundwasser, Kräfte je Kombination |
 | `web/setzungsdaten.py` | was die Situationszeichnung einer Setzung vom Kern braucht: der Punkt, J über die Tiefe, die Setzung je Schicht |
 | `web/erdbebendaten.py` | was die Ansicht eines Gebäudes im Erdbeben vom Kern braucht: je Richtung die Kräfte, die Querkräfte und die Anteile der Wände; je Wand, was ihr fehlt |
@@ -371,7 +372,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/dk_grundriss.js`, `dk_ergebnis.js` | ihr Grundriss mit Aufteilung und Streifen, und ihre Ergebnisbilder |
 | `web/js/fachwerkmodell.js`, `fw_zeichnung.js`, `fw_bild.js`, `fw_suche.js` | die Eingabe eines Fachwerkmodells, sein Zeichenfenster mit der Seitenleiste, sein Bild mit dem Fachwerk und die Suche, die den Kern Runde um Runde fragt |
 | `web/js/mauerwerk.js`, `mw_zeichnung.js`, `mw_bild.js`, `sinnbilder_mauerwerk.js` | die Eingabe einer Wand aus Mauerwerk, ihr Zeichenfenster mit der Seitenleiste, ihr Bild mit Stürzen, Rändern und Pfeilern, und ihre Zeichen |
-| `web/js/boeschung.js`, `bo_zeichnung.js`, `bo_bild.js`, `sinnbilder_boeschung.js` | die Eingabe einer Böschung mit der Kachel «Nachweis», ihr Zeichenfenster mit dem Boden jeder Schicht, dem Radius jedes Gleitkreises, den Gleitpolygonen, den Feldern jedes Suchrasters und den Werten der Lasten, Wände und Anker in der Seitenleiste, ihr Bild mit den Schichten, dem Grundwasser, Lasten, Wänden, Ankern, den Gleitflächen und den Farbfeldern, und ihre Zeichen |
+| `web/js/boeschung.js`, `bo_zeichnung.js`, `bo_bild.js`, `sinnbilder_boeschung.js` | die Eingabe einer Böschung mit den Kacheln «Nachweis» und «Erdbeben», ihr Zeichenfenster mit dem Boden jeder Schicht, dem Radius jedes Gleitkreises, den Gleitpolygonen, den Feldern jedes Suchrasters und den Werten der Lasten, Wände und Anker in der Seitenleiste, ihr Bild mit den Schichten, dem Grundwasser vor und nach einer raschen Absenkung, Lasten, Wänden, Ankern, den Gleitflächen und den Farbfeldern, und ihre Zeichen |
 | `web/js/grundbruch.js`, `gb_zeichnung.js` | die Eingabe eines Grundbruchs und das Bild seiner Situation |
 | `web/js/setzung.js`, `sz_zeichnung.js`, `gb_skizze.js` | die Eingabe einer Setzung, das Bild ihrer Situation und die Bausteine, die die Bilder des Grundbaus teilen |
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js` | die Eingabe eines Pfahls, das Bild seiner Situation und seine Verläufe über die Tiefe |
@@ -830,7 +831,12 @@ Körpers. Gerechnet wird nach Bishop, zum Vergleich nach Fellenius, mit den
 Bemessungswerten der Festigkeit nach SIA 267, Tabelle 1: tan φ'_k durch
 γ_φ = 1.2, c'_k und s_u,k durch 1.5. Unter dem Grundwasserspiegel wirkt der
 Porenwasserdruck aus der Tiefe unter dem Spiegel, Wasser über dem Gelände
-liegt als Last auf den Lamellen und drückt an den Enden. Nachgewiesen wird
+liegt als Last auf den Lamellen und drückt an den Enden. Nach einer raschen
+Absenkung (Werkzeug «Absenkung», ein zweiter Linienzug, nirgends über dem
+Grundwasser) hat der Boden noch nicht entwässert: wo das Gelände zwischen
+den beiden Spiegeln liegt, drückt das Porenwasser wie bis zum Gelände, und
+freies Wasser steht nur noch bis zum neuen Spiegel -- nach Vorgabe;
+gerechnet wird nur der Zustand danach. Nachgewiesen wird
 der Geländebruch im Grenzzustand Typ 3 (5.2.1, Gl. (19)), E_d ≤ R_d mit
 R_d = Σ R_i / γ_R: der Erfüllungsgrad ist F / γ_R, γ_R = 1.0 als Vorgabe
 (5.3.5.4). Die Herleitung zeigt die Lamellentabelle, bei Bishop die
@@ -877,7 +883,14 @@ Gleitfläche ihn kreuzt -- ganz vor dem Verankerungskörper, in ihm linear
 weniger (10.5.4.2). Was Wände und Anker halten, ΔR_d, zieht sich vom
 Treiben ab: F = Σ R_i / (E − ΔR_d), nachgewiesen E_d − ΔR_d ≤ R_d. Im Bild
 steht ein Punkt, wo eine Gleitfläche eine Wand oder einen Anker kreuzt, der
-hält, mit ΔR_d.
+hält, mit ΔR_d. Im Erdbeben (Kachel «Erdbeben», Schalter «mit») trägt jede
+Lamelle waagrecht A = k_h · G_k mit k_h = γ_f · a_gd · S / (g · q_a · q_h)
+(SIA 267, 7.5.2.1, Gl. (23)): Zone, Baugrund und Bauwerksklasse wie beim
+Gebäude, q_a nach Tabelle 2, q_h nach Tabelle 3. G_k ist der Boden der
+Lamelle, unter dem Grundwasser gesättigt, und die Lasten auf ihr, die
+veränderlichen ψ_2-fach (SIA 260, Gl. (17)). Das ist ein Lastfall mehr,
+mit denselben Partialfaktoren und γ_R (7.5.3.1); das kleinste F zählt, und
+die Herleitung nennt jeden Lastfall mit seinem F.
 
 **Erdbeben:** ein Gebäude nach dem Ersatzkraftverfahren, SIA 261:2020,
 16.5.2. Oben der Standort -- Erdbebenzone, Baugrundklasse und

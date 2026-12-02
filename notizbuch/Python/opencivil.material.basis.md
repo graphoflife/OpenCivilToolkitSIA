@@ -1,5 +1,5 @@
 ---
-erzeugt: 6236c85de778
+erzeugt: b9ce72edeef2
 art: modul
 tags: [modul]
 ---
@@ -237,6 +237,7 @@ Giesst aus den Vorlagen ein Material mit eigenem Namensraum.
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.decke.werk]]
 - [[opencivil.durchstanzen.stelle]]

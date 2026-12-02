@@ -10,8 +10,11 @@ Die Meldungen der Zeichnung, in dieser Folge:
 - eine Linie, die nicht über die ganze Breite des Schnitts reicht: rot. Die
   Breite geben die Schichten zusammen, von der Linie, die am weitesten
   links beginnt, bis zu der, die am weitesten rechts endet; auch der
-  Grundwasserspiegel muss sie ganz überspannen;
-- mehr als ein Grundwasserspiegel: rot;
+  Grundwasserspiegel und die Absenkung müssen sie ganz überspannen;
+- mehr als ein Grundwasserspiegel oder mehr als eine Absenkung: rot;
+- eine Absenkung ohne Grundwasserspiegel: grau -- es fehlt, wovon sie
+  absinkt;
+- eine Absenkung, die irgendwo über dem Grundwasserspiegel liegt: rot;
 - ein Boden ohne Festigkeit -- drainiert ohne Reibung und ohne Kohäsion,
   undrainiert ohne Scherfestigkeit: rot;
 - mit Grundwasserspiegel eine Schicht, die gesättigt nicht schwerer ist als
@@ -43,7 +46,9 @@ from dataclasses import replace
 from typing import List, Optional, Tuple
 
 from opencivil.boeschung.herleitung import ort
-from opencivil.boeschung.modell import TOLERANZ, Anker, Boeschung, Last, Linie, Schicht, Suchraster, Wand
+from opencivil.boeschung.modell import (
+    TOLERANZ, Anker, Boeschung, Last, Linie, Schicht, Suchraster, Wand, kreuzungen,
+)
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.stabwerk.system import Meldung
 
@@ -58,12 +63,38 @@ def zeichnung_pruefen(b: Boeschung) -> List[Meldung]:
         return [Meldung(KEINE_SCHICHT, fehler=False, unfertig=True)]
     linien = [(f"Die Schicht {s.name}", s.linie) for s in b.schichten]
     linien += [(f"Der Grundwasserspiegel {w.name}", w) for w in b.grundwasser]
+    linien += [(f"Die Absenkung {w.name}", w) for w in b.absenkung]
     meldungen = [m for wer, linie in linien if (m := _linie(wer, linie)) is not None]
     if not meldungen:
         meldungen += _breite(b, linien)
     meldungen += [Meldung(f"Ein Grundwasserspiegel genügt: {w.name} ist einer zu viel.", (w.name,))
                   for w in b.grundwasser[1:]]
+    meldungen += [Meldung(f"Eine Absenkung genügt: {w.name} ist eine zu viel.", (w.name,))
+                  for w in b.absenkung[1:]]
+    if b.absenkung and not b.grundwasser:
+        meldungen.append(Meldung(
+            f"Die Absenkung {b.absenkung[0].name} braucht einen Grundwasserspiegel, von dem das Wasser "
+            f"absinkt – ihn mit dem Werkzeug «Grundwasser» zeichnen, wie er vor der Absenkung steht.",
+            (b.absenkung[0].name,), fehler=False, unfertig=True))
+    elif b.absenkung and not meldungen:
+        meldungen += _absenkung(b.grundwasser[0], b.absenkung[0])
     return meldungen
+
+
+def _absenkung(vorher: Linie, nachher: Linie) -> List[Meldung]:
+    """
+    Wo die Absenkung über dem Grundwasserspiegel liegt -- die erste Stelle:
+    dazwischen sind beide gerade, also genügen ihre Punkte und Kreuzungen.
+    """
+    xs = {x for x, _ in vorher.punkte + nachher.punkte} | set(kreuzungen([vorher, nachher]))
+    for x in sorted(xs):
+        for rechts in (False, True):
+            oben, unten = nachher.hoehe(x, rechts), vorher.hoehe(x, rechts)
+            if oben is not None and unten is not None and oben > unten + TOLERANZ:
+                return [Meldung(f"Die Absenkung {nachher.name} liegt bei x = {ort(x)} m über dem "
+                                f"Grundwasserspiegel {vorher.name} – nach einer Absenkung steht das Wasser "
+                                f"tiefer, nirgends höher.", (nachher.name,))]
+    return []
 
 
 def raster_fehler(r: Suchraster) -> Optional[str]:

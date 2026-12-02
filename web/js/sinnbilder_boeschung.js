@@ -34,6 +34,12 @@ export const ZEICHEN = {
   'cad-grundwasser': {
     pfade: ['M3 13h18', 'M9 8.5h6L12 13z', 'M9.5 15.5h5 M10.8 17.8h2.4'],
   },
+  // Die rasche Absenkung: gestrichelt der Spiegel davor, darunter der
+  // tiefere mit dem Dreieck des Wassers, links ein Pfeil nach unten.
+  'cad-absenkung': {
+    pfade: ['M3 15h18', 'M13 10.5h6L16 15z', 'M13.5 17.5h5 M14.8 19.8h2.4', 'M7 7.5v6 M5.5 12l1.5 1.5 1.5-1.5'],
+    strich: ['M3 5h18'],
+  },
   // Ein Gleitkreis: ein Hang, durch ihn die Gleitfläche von der Krone zum
   // Fuss, darüber ihr Mittelpunkt -- gestrichelt der Radius zum Fuss.
   'cad-gleitkreis': {
@@ -77,6 +83,12 @@ export const ZEICHEN = {
 
   // -- Die Kachel «Nachweis» und ihr Schalter --------------------------------
 
+  // Das Erdbeben: der Hang, darüber ein Pfeil hin und her, unter ihm der
+  // Boden, der bebt.
+  'bo-erdbeben': {
+    pfade: ['M2 9h6l7 8h7', 'M6 4.5h12 M8 3l-2 1.5L8 6 M16 3l2 1.5L16 6',
+      'M2.5 21l2-1.5 2 1.5 2-1.5 2 1.5 2-1.5 2 1.5 2-1.5 2 1.5 2-1.5'],
+  },
   // Der Nachweis: der Hang mit Gleitfläche und zwei Grenzen von Lamellen.
   'bo-nachweis': {
     pfade: ['M2 8h6l7 9h7', 'M5 8A10.3 10.3 0 0 0 19 17'],

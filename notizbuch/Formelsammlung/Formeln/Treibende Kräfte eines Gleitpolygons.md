@@ -1,5 +1,5 @@
 ---
-erzeugt: 502e3be0b37e
+erzeugt: ee7e02c13045
 art: formel
 tags: [formel]
 normstelle: "Buch, Kap. 9.1.6"
@@ -11,6 +11,12 @@ normstelle: "Buch, Kap. 9.1.6"
 
 $$
 E = \sum (G + V) \cdot \tan\alpha + \sum H
+$$
+
+*In der Herleitung: «Was den Gleitkörper waagrecht treibt, nach Janbu»*
+
+$$
+E = \sum (G + V) \cdot \tan\alpha + \sum A + \sum H
 $$
 
 ## Im Code
@@ -40,3 +46,6 @@ Gelände oder in einem Riss, an dem der Zug senkrecht endet –, drückt es
 dort waagrecht mit $H = \gamma_w \cdot h_w^2 / 2$: in der Richtung der Bewegung
 positiv, gegen sie negativ. Wohin der Körper rutscht, sagt das Vorzeichen
 der ganzen Summe.
+
+Im Erdbeben kommt die Ersatzkraft jeder Lamelle dazu, waagrecht in der
+Richtung der Bewegung ([[Ersatzkraft einer Lamelle im Erdbeben]]).

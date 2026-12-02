@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ed7a083b332
+erzeugt: f0f9f4ee80f8
 art: modul
 tags: [modul]
 ---
@@ -9,14 +9,14 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Was eine Böschung im Rechenwerk anmeldet: die Zahlen ihres Nachweises
-([[opencivil.boeschung.verfahren#Konstanten|VORGABEN]]), mit Grundwasser die
+Was eine Böschung im Rechenwerk anmeldet: die Zahlen ihres Nachweises und,
+mit Erdbeben, die des Erdbebens ([[opencivil.boeschung.werk#Konstanten|VORGABEN]]), mit Grundwasser die
 Raumlast ihres Wassers, und eine Prozedur, die ihre Zeichnung prüft
 ([[opencivil.boeschung.pruefen|pruefen]]), jeden Gleitkreis und jedes
 Gleitpolygon von Hand in Lamellen schneidet
 ([[opencivil.boeschung.lamellen|lamellen]]), seine Sicherheit rechnet, mit den
-Lasten in jedem Lastfall und dem, was Wände und Anker halten
-([[opencivil.boeschung.rechner|rechner]]), in jedem Suchraster den
+Lasten in jedem Lastfall, auch im Erdbeben, und dem, was Wände und Anker
+halten ([[opencivil.boeschung.rechner|rechner]]), in jedem Suchraster den
 ungünstigsten Kreis sucht ([[opencivil.boeschung.suche|suche]]) und von ihm
 aus ein ungünstigeres Gleitpolygon ([[opencivil.boeschung.polygonsuche|polygonsuche]])
 und die Herleitung der Böschung schreibt ([[opencivil.boeschung.herleitung|herleitung]]).
@@ -44,10 +44,12 @@ geschnitten: sein Gleitkörper begrenzt die Suche
 ([[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.ausgeschlossen]]).
 
 
-## NOCH OHNE
+## DAS ERDBEBEN
 
-Die rasche Absenkung und das Erdbeben kommen im nächsten Schritt (Plan vom
-2026-11-27, Schritt 15 f).
+Was gewählt ist – Zone, Baugrund, Bauwerksklasse und q_a –, kommt mit der
+Böschung; q_h und ψ_2 sind Zahlen des Nachweises. Daraus die Ersatzkraft
+([[opencivil.boeschung.erdbeben#Ersatzkraft|Ersatzkraft]]), mit der der Rechner
+die Lastfälle des Erdbebens rechnet, und ihre Herleitung.
 
 ## Inhalt
 
@@ -238,6 +240,7 @@ Was die Rechnung fand: die Böschung, ihre Meldungen, ihre Gleitkreise und Gleit
 - `gezeichnet: bool = False` – Ob sich ihre Linien lesen lassen: keine Meldung zur Zeichnung hält sie auf.
 - `verfahren: Lamellenverfahren = Lamellenverfahren.BISHOP` – Wie die Gleitkreise gerechnet werden – die Gleitpolygone nach Janbu.
 - `faktoren: Teilfaktoren = CHARAKTERISTISCH` – Die Partialfaktoren des Bodens und γ_Q der veränderlichen Lasten, mit denen der Nachweis rechnet.
+- `ersatzkraft: Optional[Ersatzkraft] = None` – Die Ersatzkraft des Erdbebens – None ohne Erdbeben.
 - `gamma_R: float = 1.0`
 - `gamma_w: float = 0.0` – Die Raumlast des Wassers in kN/m³ – null ohne Grundwasserspiegel.
 - `kreise: List[Kreisergebnis] = field(default_factory=list)` – Je Gleitkreis von Hand sein Ergebnis – leer, solange die Böschung nicht rechnet.
@@ -431,10 +434,12 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 ## Konstanten
 
 - `THEMA = 'Böschung'` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
+- `VORGABEN = NACHWEIS + ERDBEBEN` – Die Zahlen einer Böschung, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung: der Nachweis und, mit Erdbeben, das Erdbeben.
 - `Fall = Union[Kreisergebnis, Polygonergebnis, Suchergebnis, Polygonsuchergebn…` – Ein Fall des Nachweises: ein Gleitkreis oder Gleitpolygon von Hand, ein Suchraster, seine Polygonsuche.
 
 ## Braucht
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]
@@ -459,4 +464,5 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.web.api]]
 - [[opencivil.web.boeschungsdaten]]

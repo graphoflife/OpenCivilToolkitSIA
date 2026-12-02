@@ -7,7 +7,9 @@
  * Wand und Anker, in der Leiste neben der Zeichnung (bo_zeichnung.js); ein
  * Gleitpolygon hat keine. Darunter die Kachel
  * «Nachweis»: das Verfahren der Kreise, die Partialfaktoren und γ_R aus
- * den Vorgaben des Kerns, mit Grundwasserspiegel das Wasser.
+ * den Vorgaben des Kerns, mit Grundwasserspiegel das Wasser; daneben die
+ * Kachel «Erdbeben»: ob mit, und wenn ja, Standort und Bauwerk wie im
+ * Erdbeben eines Gebäudes, q_a, dann q_h und ψ_2 aus den Vorgaben.
  *
  * Rechts im Reiter «Diagramme» der Schnitt mit seinen Schichten, je in ihrer
  * Farbe, dem Grundwasserspiegel, Lasten, Wänden, Ankern, den Gleitflächen
@@ -29,6 +31,7 @@ import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import { el, leerzustand } from './dom.js';
 import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
+import { span } from './mathe.js';
 import {
   eintragAendern, eintragVon, katalog, zustand,
 } from './zustand.js';
@@ -42,6 +45,7 @@ const HILFE = {
     ['Auskeilen', 'eine Schicht endet, wo ihre Linie auf die der nächsten trifft und mit ihr weiterläuft, durch dieselben Knoten – kreuzt sie diese, liegt sie dahinter über ihr'],
     ['Boden', 'je Schicht drainiert mit φ\'_k und c\'_k oder undrainiert mit s_u,k, dazu γ über und γ_g unter dem Grundwasser – in der Leiste neben der Zeichnung, wenn ihre Linie gewählt ist'],
     ['Grundwasser', 'der Spiegel, ebenso von Rand zu Rand'],
+    ['Absenkung', 'der Spiegel nach einer raschen Absenkung, ebenso von Rand zu Rand und nirgends höher als das Grundwasser: das freie Wasser sinkt bis dorthin, im Boden folgt es nicht so rasch – der Porenwasserdruck gilt dort vom Gelände an, höchstens vom Grundwasserspiegel; gerechnet wird nur der Zustand danach'],
     ['Gleitkreis', 'ein Klick setzt seinen Mittelpunkt, den Radius r gibt die Leiste; der Kreis zählt, wo er unter dem Gelände liegt – sein Gleitkörper ist der Boden zwischen ihm und dem Gelände'],
     ['Gleitpolygon', 'eine Gleitfläche Punkt um Punkt, etwa längs einer weichen Schicht – Enter beendet sie; beide Enden auf oder über dem Gelände, nach unten gewölbt muss sie nicht sein; gerechnet nach Janbu'],
     ['Suchraster', 'ein Viereck aus zwei Ecken, darin n_x × n_y Mittelpunkte; je Mittelpunkt n_r Radien von r_min bis r_max – jeder Kreis wird gerechnet, ein Gleitkörper zählt ab der Tiefe t_min'],
@@ -68,6 +72,19 @@ const HILFE_NACHWEIS = {
     ['Lasten', 'ständige 1.0-fach, veränderliche γ_Q-fach (SIA 260, Tabelle 1); ist ein Gleitkörper ohne die veränderlichen ungünstiger, etwa wo sie auf seinem Fuss liegen, gilt das – ein zweiter Lastfall ohne sie'],
     ['Wände und Anker', 'was sie halten, ΔR_d, zieht sich vom Treiben ab: F = Σ R_i / (E − ΔR_d), nachgewiesen ist E_d − ΔR_d ≤ R_d'],
     ['Wasser', 'nur mit Grundwasserspiegel: eine Flüssigkeit aus den Materialien, ihre Raumlast γ_w gibt den Porenwasserdruck'],
+  ],
+};
+
+/** Was das Fenster «Erdbeben» erklärt. */
+const HILFE_ERDBEBEN = {
+  zeilen: [
+    ['mit', 'jeder Gleitkörper rechnet auch in der Bemessungssituation Erdbeben, mit denselben Partialfaktoren und demselben γ_R (SIA 267, 7.5.3.1) – das kleinste F aller Lastfälle zählt'],
+    ['Ersatzkraft', 'je Lamelle waagrecht A = k_h · G, in der Richtung, in die der Gleitkörper rutscht, mit k_h = γ_f · a_gd · S / (g · q_a · q_h) nach SIA 267, Gl. (23); den lotrechten Anteil lässt das Werkzeug weg'],
+    ['Standort', 'Zone, Baugrund und Bauwerksklasse wie im Erdbeben eines Gebäudes, nach SIA 261'],
+    ['q_a', 'SIA 267, Tabelle 2: je nachdem, wie weit sich Böschung oder Wand verschieben dürfen'],
+    ['q_h', 'SIA 267, Tabelle 3: je nach Grösse des Bruchkörpers'],
+    ['ψ_2', 'so zählen die veränderlichen Lasten im Erdbeben (SIA 260, Anhang A); wo es welche gibt, rechnet jeder Gleitkörper auch ohne sie'],
+    ['Erdwiderstand', 'vor einer Wand rechnet das Werkzeug ihn wie ohne Erdbeben, obwohl er dann kleiner ist (SIA 267, 7.5.3.4) – ein grauer Hinweis an der Wand sagt es'],
   ],
 };
 
@@ -109,6 +126,7 @@ function liste(a) {
     ...listengruppen(a, [
       ['Schichten', b.schichten.map((s) => zeile({ kennung: s.kennung, was: punkte(s), wert: bodenText(s) }))],
       ['Grundwasser', b.grundwasser.map((w) => zeile({ kennung: w.kennung, was: punkte(w) }))],
+      ['Absenkung', b.absenkung.map((w) => zeile({ kennung: w.kennung, was: punkte(w) }))],
       ['Gleitkreise', b.gleitkreise.map((k) => zeile({
         kennung: k.kennung, was: `r = ${zahlText(k.r, 2)} m`, wert: kreisWert(a, k),
       }))],
@@ -152,10 +170,45 @@ function schnittGruppe(b) {
 // Der Nachweis
 // ===========================================================================
 
+/** Das Wort einer Stellung des Erdbebens, wie der Katalog es nennt: «Z2». */
+const bebenwort = (liste, wert) => katalog('erdbeben', liste).find((w) => w.wert === wert)?.beschriftung || '';
+
+/**
+ * Die Kachel «Erdbeben» aus der Gruppe der Vorgaben des Kerns: davor ob
+ * mit Erdbeben und, wenn ja, Zone, Baugrund und Bauwerksklasse wie im
+ * Erdbeben eines Gebäudes und q_a -- die Zahlen q_h und ψ_2 gibt die
+ * Gruppe nur mit Erdbeben.
+ */
+function erdbebenKachel(b, vorgaben, aendern) {
+  const mit = b.erdbeben === 'mit';
+  const schalter = (werte, feld, titel) => wahlSchalter({
+    werte, gewaehlt: b[feld], titel, setzen: (w) => aendern((x) => { x[feld] = w; }),
+  });
+  return gruppenkapitel(vorgaben, 'Erdbeben', {
+    zeichen: 'bo-erdbeben', hilfe: HILFE_ERDBEBEN,
+    wort: mit ? `Zone ${bebenwort('zonen', b.zone)}, Baugrund ${bebenwort('baugrund', b.baugrund)}, `
+      + `BWK ${bebenwort('bauwerksklassen', b.bauwerksklasse)}, q_a = ${b.q_a}` : 'ohne',
+    vor: [
+      wahlBlock('Erdbeben', schalter(katalog('boeschung', 'erdbeben'), 'erdbeben',
+        'Ob die Böschung auch in der Bemessungssituation Erdbeben nachgewiesen wird')),
+      ...(mit ? [
+        wahlBlock('Erdbebenzone', schalter(katalog('erdbeben', 'zonen'), 'zone', 'Die Zone des Standorts')),
+        wahlBlock('Baugrundklasse', schalter(katalog('erdbeben', 'baugrund'), 'baugrund',
+          'Die Klasse des Baugrunds')),
+        wahlBlock('Bauwerksklasse', schalter(katalog('erdbeben', 'bauwerksklassen'), 'bauwerksklasse',
+          'Wie wichtig das Bauwerk nach einem Beben ist, das die Böschung trägt oder schützt')),
+        wahlBlock(['Verhaltensbeiwert ', span('q_a')], schalter(katalog('boeschung', 'verhaltensbeiwerte'), 'q_a',
+          'SIA 267, Tabelle 2: je nachdem, wie weit sich Böschung oder Wand verschieben dürfen')),
+      ] : []),
+    ],
+  });
+}
+
 /**
  * Die Kachel «Nachweis» aus der Gruppe der Vorgaben des Kerns: davor der
  * Schalter des Verfahrens, danach mit Grundwasserspiegel die Wahl des
- * Wassers -- ohne ihn sagt ein Satz, wann es sie gibt.
+ * Wassers -- ohne ihn sagt ein Satz, wann es sie gibt. Daneben die Kachel
+ * «Erdbeben».
  */
 function kapitel(b) {
   const aendern = (veraenderer) => eintragAendern(b.kennung, veraenderer);
@@ -177,7 +230,7 @@ function kapitel(b) {
       text: 'Das Wasser wählt man hier, sobald ein Grundwasserspiegel gezeichnet ist.',
     })],
     fehlt: mitWasser ? fehlendesMaterial('fluessigkeit', b.wasser) : '',
-  })];
+  }), erdbebenKachel(b, vorgaben, aendern)];
   vorgaben.vollstaendig();
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];
 }

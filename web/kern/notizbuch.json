@@ -1854,6 +1854,17 @@
       ]
     },
     {
+      "name": "Erdbebenbeiwert einer Böschung",
+      "pfad": "Formelsammlung/Formeln/Erdbebenbeiwert einer Böschung.md",
+      "art": "formel",
+      "zeichen": [
+        "k_h"
+      ],
+      "themen": [
+        "Böschung"
+      ]
+    },
+    {
       "name": "Erddruck am Pfahl drainiert",
       "pfad": "Formelsammlung/Formeln/Erddruck am Pfahl drainiert.md",
       "art": "formel",
@@ -1997,6 +2008,15 @@
       ],
       "themen": [
         "Mauerwerk"
+      ]
+    },
+    {
+      "name": "Ersatzkraft einer Lamelle im Erdbeben",
+      "pfad": "Formelsammlung/Formeln/Ersatzkraft einer Lamelle im Erdbeben.md",
+      "art": "formel",
+      "zeichen": [],
+      "themen": [
+        "Böschung"
       ]
     },
     {
@@ -6320,6 +6340,26 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.boeschung.erdbeben",
+      "pfad": "Python/opencivil.boeschung.erdbeben.md",
+      "art": "modul",
+      "kurz": "eine Böschung im Erdbeben: die Ersatzkraft nach SIA 267.",
+      "stichworte": [
+        "Erdbeben",
+        "Erdbeben.beschriftung",
+        "Erdbeben.erklaerung",
+        "Verhaltensbeiwert",
+        "Verhaltensbeiwert.q_a",
+        "Verhaltensbeiwert.beschriftung",
+        "Verhaltensbeiwert.erklaerung",
+        "Erdbebenwahl",
+        "Ersatzkraft",
+        "Ersatzkraft.k_h",
+        "hinweise",
+        "schreiben"
+      ]
+    },
+    {
       "name": "opencivil.boeschung.halt",
       "pfad": "Python/opencivil.boeschung.halt.md",
       "art": "modul",
@@ -6357,6 +6397,7 @@
         "schichttabelle",
         "_hoehen",
         "_grundwasser",
+        "_spiegel",
         "angaben",
         "gleittabelle",
         "_kreisort",
@@ -6487,6 +6528,7 @@
         "Gelaendebruch.polygonsuche",
         "Gelaendebruch._gleitkoerper",
         "_kreisansatz",
+        "_bebenansatz",
         "_haltansatz",
         "_haltetext",
         "_ankertext",
@@ -6524,6 +6566,7 @@
       "kurz": "was einer Böschung fehlt oder an ihrer Zeichnung nicht stimmt.",
       "stichworte": [
         "zeichnung_pruefen",
+        "_absenkung",
         "raster_fehler",
         "polygon_fehler",
         "teile_pruefen",
@@ -6549,6 +6592,7 @@
         "Rechner.zahl",
         "Rechner.lastfaelle",
         "Rechner.sicherheit",
+        "Rechner.lastfall",
         "Rechner.charakteristisch",
         "Rechner.anders"
       ]
@@ -6586,12 +6630,15 @@
         "Lamellenverfahren.erklaerung",
         "Lamellenverfahren.anderes",
         "Teilfaktoren",
+        "Teilfaktoren.erdbeben",
+        "Teilfaktoren.charakteristisch",
         "festigkeit",
         "Anteil",
         "Sicherheit",
         "Sicherheit.treibt",
         "Sicherheit.gehalten",
         "lasten",
+        "erdbebenkraefte",
         "treibend",
         "_treibend",
         "sicherheit",
@@ -11188,6 +11235,7 @@
         "BoeschungsknotenEintrag",
         "BoeschungsschichtEintrag",
         "GrundwasserEintrag",
+        "AbsenkungEintrag",
         "GleitkreisEintrag",
         "GleitpolygonEintrag",
         "SuchrasterEintrag",
@@ -11199,6 +11247,7 @@
         "BoeschungEintrag.netz",
         "BoeschungEintrag.schicht",
         "BoeschungEintrag.grundwasserspiegel",
+        "BoeschungEintrag.absenkungsspiegel",
         "BoeschungEintrag.gleitkreis",
         "BoeschungEintrag.gleitpolygon",
         "BoeschungEintrag.suchraster",

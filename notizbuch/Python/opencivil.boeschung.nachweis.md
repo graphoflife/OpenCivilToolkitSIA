@@ -1,5 +1,5 @@
 ---
-erzeugt: 4df96a16280a
+erzeugt: 1f68c61418cd
 art: modul
 tags: [modul]
 ---
@@ -23,8 +23,9 @@ E_d UND R_d:
 E_d ist die Summe der Kräfte, die den Gleitkörper treiben: sein Gewicht,
 ohne Faktor wie die Raumlast nach Tabelle 1, die Lasten darauf – die
 ständigen 1.0-fach, die veränderlichen γ_Q-fach oder, wo es ungünstiger
-ist, gar nicht ([[opencivil.boeschung.rechner|rechner]]) – und das Wasser an
-seinen Enden: beim Kreis die Scherkräfte längs der Gleitfläche, aus den
+ist, gar nicht ([[opencivil.boeschung.rechner|rechner]]) –, im Erdbeben die
+Ersatzkraft je Lamelle ([[opencivil.boeschung.erdbeben|erdbeben]]) und das Wasser
+an seinen Enden: beim Kreis die Scherkräfte längs der Gleitfläche, aus den
 Momenten um seinen Mittelpunkt, beim Polygon nach Janbu die waagrechten
 Kräfte. ΔR_d ist, was Wände und Anker halten ([[opencivil.boeschung.halt|halt]]).
 R_d ist die Summe der Widerstände der Lamellen mit den Bemessungswerten der
@@ -121,10 +122,18 @@ Ein Gleitkreis oder Gleitpolygon gerechnet und aufgeschrieben: wo es liegt, Lame
 ### _kreisansatz
 
 ```python
-def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren) -> None
+def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren, beben: bool) -> None
 ```
 
-Die Formeln der Gleitkreise: was treibt und das gewählte Verfahren.
+Die Formeln der Gleitkreise: was treibt und das gewählte Verfahren – `beben`: mit Erdbeben.
+
+### _bebenansatz
+
+```python
+def _bebenansatz(p: Protokoll) -> None
+```
+
+Wie das Erdbeben an einer Lamelle zählt – einmal vor den Gleitkörpern.
 
 ### _haltansatz
 
@@ -161,10 +170,13 @@ Was eine Wand hält: wo die Gleitfläche sie kreuzt, wie sie als Dübel bricht u
 ### _lastfaelle
 
 ```python
-def _lastfaelle(k: 'Gleitergebnis') -> str
+def _lastfaelle(k: 'Gleitergebnis', rechner: 'Rechner') -> str
 ```
 
-Wie sicher der Gleitkörper mit und ohne die veränderlichen Lasten ist, und welcher Lastfall zählt.
+Wie sicher der Gleitkörper in jedem Lastfall ist – ohne und im
+Erdbeben, je mit und ohne die veränderlichen Lasten, wo es sie gibt –
+und welcher zählt: «Vier Lastfälle – ohne Erdbeben, mit den
+veränderlichen Lasten γ_Q-fach: F = 1.51; …».
 
 ### _lage
 
@@ -185,10 +197,10 @@ Was das Wasser an einem Ende des Gleitkörpers tut – beim Kreis mit seinem Heb
 ### _treibend
 
 ```python
-def _treibend(k: Gleitkoerper) -> str
+def _treibend(k: Gleitkoerper, beben: bool) -> str
 ```
 
-Woher die treibenden Kräfte kommen: aus welcher Spalte der Tabelle, und das Wasser.
+Woher die treibenden Kräfte kommen: aus welchen Spalten der Tabelle, und das Wasser.
 
 ### lamellentabelle
 
@@ -199,7 +211,8 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple
 Kopf und Zeilen der Lamellen: wo, wie breit und geneigt, was sie wiegen
 und tragen, die Festigkeit an ihrer Sohle – V und u nur, wo es sie gibt,
 V mit den veränderlichen Lasten im Lastfall von `s`, m_α nur bei
-Bishop, n_α nur bei Janbu. Die letzte Zeile summiert.
+Bishop, n_α nur bei Janbu; im Erdbeben dazu die Ersatzkraft A und, beim
+Kreis, was sie treibt. Die letzte Zeile summiert.
 
 ### _grenzen
 
@@ -220,10 +233,12 @@ def _lamellen(nummern: List[int]) -> str
 ### _auskunft
 
 ```python
-def _auskunft(k: 'Gleitergebnis') -> str
+def _auskunft(k: 'Gleitergebnis', veraenderliche: bool) -> str
 ```
 
-Was F mit charakteristischen Werten ist und, beim Kreis, nach dem anderen Verfahren – zur Auskunft.
+Was F mit charakteristischen Werten ist und, beim Kreis, nach dem
+anderen Verfahren – zur Auskunft. Im Erdbeben bleiben die Lasten, wie
+sie im Nachweis zählen.
 
 ### _kn
 
@@ -243,14 +258,17 @@ Eine Kraft in kN/m auf eine Stelle, mit echtem Minus.
 - `KAP_JANBU = 'Buch, Kap. 9.1.6'`
 - `ERKLAERUNG = 'Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; ei…` – Wie sich ein Gleitkörper bewegt und wann er hält – ein Text für jede Böschung, ob mit Kreisen, Polygonen oder beiden: so steht er unter den verwendeten Formeln nur einmal.
 - `OHNE_F0 = 'Den Korrekturfaktor f_0 nach Bild 9.1.16 des Buchs, der abschätzt, w…` – Was das Werkzeug an Janbu weglässt – nach Vorgabe, nicht nachgeschlagen.
+- `ZAHLWORT = {2: 'Zwei', 3: 'Drei', 4: 'Vier'}` – Wie viele Lastfälle, als Wort.
 
 ## Braucht
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.polygonsuche]]
+- [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
@@ -268,6 +286,7 @@ Eine Kraft in kN/m auf eine Stelle, mit echtem Minus.
 ## Formeln aus diesem Modul
 
 - [[Erdwiderstand vor einer Wand im Geländebruch]] · `_haltansatz`
+- [[Ersatzkraft einer Lamelle im Erdbeben]] · `_bebenansatz`
 - [[Geländebruch, Grenzzustand Typ 3]] · `Gelaendebruch.ansatz`
 - [[Scherwiderstand längs der Gleitfläche]] · `Gelaendebruch._gleitkoerper`
 - [[Sicherheit eines Gleitkreises nach Bishop]] · `_kreisansatz`

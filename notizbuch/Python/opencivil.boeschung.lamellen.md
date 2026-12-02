@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f84185e1d0f
+erzeugt: ee68247ca115
 art: modul
 tags: [modul]
 ---
@@ -75,9 +75,11 @@ Unter dem Grundwasserspiegel wiegt der Boden γ_g, und an der Sohle drückt
 das Porenwasser mit u = γ_w · (y_w − y), aus der lotrechten Tiefe unter dem
 Spiegel – nach Vorgabe, nicht nachgeschlagen: strömt das Wasser, ist u
 kleiner (Kap. 9.1.4 des Buches, mit cos² β), die Zahl liegt also auf der
-sicheren Seite. Steht der Spiegel über dem Gelände, liegt das Wasser als
-Last auf den Lamellen. An jedem Ende des Gleitkörpers, wo der Spiegel über
-der Gleitfläche steht – über dem Gelände oder in einem Riss, wo ein
+sicheren Seite. Nach einer raschen Absenkung gilt der Spiegel, wie er dann
+zählt ([[opencivil.boeschung.modell#Boeschung.wasserspiegel|wasserspiegel]]).
+Steht der Spiegel über dem Gelände, liegt das Wasser als Last auf den
+Lamellen. An jedem Ende des Gleitkörpers, wo der Spiegel über der
+Gleitfläche steht – über dem Gelände oder in einem Riss, wo ein
 Gleitpolygon senkrecht endet –, drückt es waagrecht mit ½ · γ_w · (y_w − y)²
 gegen ihn, von der Gleitfläche bis zum Spiegel: totale Gewichte mit
 absoluten Porenwasserdrücken, wie in Kap. 9.1.4. Den Riss füllt es bis zum
@@ -89,7 +91,9 @@ Spiegel – nach Vorgabe, nicht nachgeschlagen.
 Was auf dem Gelände über einer Lamelle liegt, trägt sie: ständig V, mit
 dem Wasser über dem Gelände, veränderlich Q, charakteristisch – wie Q
 zählt, sagt der Lastfall ([[opencivil.boeschung.rechner|rechner]]). Wo eine
-Last beginnt oder endet, liegt eine Grenze der Lamellen.
+Last beginnt oder endet, liegt eine Grenze der Lamellen. Für das Erdbeben
+weiss jede Lamelle, wie viel von V Wasser ist, und wo der Schwerpunkt
+ihres Bodens liegt ([[opencivil.boeschung.erdbeben|erdbeben]]).
 
 
 ## WIE EINE KRAFT AM GLEITKÖRPER ZÄHLT ([[opencivil.boeschung.lamellen#Gleitkoerper.treibt|Gleitkoerper.treibt]])
@@ -127,6 +131,8 @@ statt einer Datenklasse: die Suche legt Hunderttausende an.
 - `u: float` – Der Porenwasserdruck an ihrer Sohle, in kPa.
 - `schicht: Schicht` – Die Schicht an ihrer Sohle: ihr Boden trägt.
 - `Q: float = 0.0` – Die veränderliche Last auf ihr, charakteristisch, in kN/m – wie sie zählt, sagt der Lastfall.
+- `wasser: float = 0.0` – Was von V Wasser über dem Gelände ist, in kN/m – im Erdbeben schwingt es nicht mit.
+- `schwerpunkt: float = 0.5` – Wo der Schwerpunkt ihres Bodens liegt, als Anteil ihrer Höhe h über der Gleitfläche: 0.5 in der Mitte, tiefer, wo unten schwererer Boden liegt. Dort greift im Erdbeben die Ersatzkraft des Bodens an.
 
 ### Wasserdruck
 
@@ -391,13 +397,13 @@ Je Lamelle ihre Grenzen links und rechts.
 ### _roh
 
 ```python
-def _roh(b: Boeschung, x0: float, x1: float, y: float, gamma_w: float) -> Rohling
+def _roh(b: Boeschung, x0: float, x1: float, y: float, gamma_w: float) -> Lamelle
 ```
 
 Eine Lamelle von `x0` bis `x1` über der Gleitfläche, die in ihrer
-Mitte auf `y` liegt – noch ohne Neigung: die hängt an der Richtung
-des ganzen Körpers. Die Lasten je nach Art: ständig zum Wasser über dem
-Gelände, veränderlich für sich.
+Mitte auf `y` liegt – noch ohne Neigung, α = 0: die hängt an der
+Richtung des ganzen Körpers. Die Lasten je nach Art: ständig zum Wasser
+über dem Gelände, veränderlich für sich.
 
 
 ## Konstanten
@@ -409,7 +415,6 @@ Gelände, veränderlich für sich.
 - `OFFEN = 'tritt höher als sein Mittelpunkt aus dem Gelände – der Mittelpunkt m…`
 - `UNTER_GELAENDE = 'endet unter dem Gelände – der Gleitkörper wäre offen: seine Enden mü…`
 - `RAND = 'reicht über den Rand des Schnitts hinaus'`
-- `Rohling = Tuple[float, float, float, float, float, float, float, float, Schicht]` – Ein Rohling einer Lamelle, noch ohne Neigung: Mitte, Breite, Gleitfläche, Höhe, G, V, Q, u, Schicht.
 - `Wasserrohling = Tuple[float, float, float, int, bool]` – Ein Wasserdruck, noch ohne Richtung des Körpers: Ende, H, wo es angreift, wohin es drückt, ob im Riss.
 
 ## Braucht

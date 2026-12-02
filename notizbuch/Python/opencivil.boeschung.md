@@ -1,5 +1,5 @@
 ---
-erzeugt: a6e0b6fe9225
+erzeugt: 7928fd7dbee4
 art: modul
 tags: [modul]
 ---
@@ -31,6 +31,7 @@ kommen in den nächsten Schritten.
 
 ## Module
 
+- [[opencivil.boeschung.erdbeben]] – eine Böschung im Erdbeben: die Ersatzkraft nach SIA 267.
 - [[opencivil.boeschung.halt]] – was Wände und Anker einem Gleitkörper entgegenhalten.
 - [[opencivil.boeschung.herleitung]] – wie eine Böschung ihre Rechnung aufschreibt.
 - [[opencivil.boeschung.isolinien]] – Linien gleichen Werts über einem Raster.

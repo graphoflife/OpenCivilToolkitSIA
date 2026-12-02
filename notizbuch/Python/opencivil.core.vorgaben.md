@@ -1,5 +1,5 @@
 ---
-erzeugt: e6a1e2c44fa7
+erzeugt: 29faf4857275
 art: modul
 tags: [modul]
 ---
@@ -162,6 +162,7 @@ je Wahl, welche Werte sie annehmen kann.
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.erdbeben.ersatzkraft]]

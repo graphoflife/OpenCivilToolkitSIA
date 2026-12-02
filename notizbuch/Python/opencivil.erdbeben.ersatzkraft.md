@@ -1,5 +1,5 @@
 ---
-erzeugt: b3a257b4a884
+erzeugt: b93db57b5c82
 art: modul
 tags: [modul]
 ---
@@ -604,9 +604,11 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 ## Gebraucht von
 
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.projekt.aufbau.erdbeben]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.web.api]]

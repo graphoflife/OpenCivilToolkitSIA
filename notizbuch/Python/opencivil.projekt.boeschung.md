@@ -1,5 +1,5 @@
 ---
-erzeugt: f4e5a0585a09
+erzeugt: 0880b30aea71
 art: modul
 tags: [modul]
 ---
@@ -11,12 +11,14 @@ tags: [modul]
 
 Der [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]]: eine Böschung im Schnitt, gezeichnet aus
 Knoten – ihre Schichten, je die Linie ihrer Oberkante mit den Werten ihres
-Bodens, ihr Grundwasserspiegel, die Gleitkreise von Hand, je ein
+Bodens, ihr Grundwasserspiegel und der Spiegel nach einer raschen
+Absenkung, die Gleitkreise von Hand, je ein
 Mittelpunkt mit seinem Radius, die Gleitpolygone von Hand, je ein
 Polygonzug, die Suchraster, je ein Viereck mit der Zahl seiner
 Mittelpunkte und einem Bereich von Radien, die Lasten auf dem Gelände, die
 Wände und die Anker, je eine Strecke von Knoten zu Knoten –, dazu das
-Verfahren der Kreise, die Zahlen des Nachweises und das Wasser. Als speicherbare Datenklasse wie die Wand aus
+Verfahren der Kreise, die Zahlen des Nachweises, das Wasser und das
+Erdbeben. Als speicherbare Datenklasse wie die Wand aus
 Mauerwerk ([[opencivil.projekt.mauerwerk]]), mit dem Baukasten, der ohne
 Oberfläche zeichnet. Gerechnet wird in [[opencivil.boeschung]].
 
@@ -86,6 +88,23 @@ mit P_0 = 300 kN, γ_A = 1.0, R_k = 600 kN, γ_M = 1.35 – die untere
 Grenze von Gl. (57) –, s = 2 m und l_v = 5 m. Die Zahlen ohne Normstelle
 sind nach Vorgabe, nicht nachgeschlagen: ein Beispiel, das man ändert.
 
+
+## DIE RASCHE ABSENKUNG
+
+Ein zweiter Spiegel, auch eine Linie von Rand zu Rand: wo das Wasser nach
+der Absenkung steht. Er zählt nur mit Grundwasserspiegel; wie, sagt
+[[opencivil.boeschung.modell]].
+
+
+## DAS ERDBEBEN
+
+Bis man es einschaltet, rechnet die Böschung ohne Erdbeben. Dann wie die
+Wand aus Mauerwerk mit Zone Z1b, Baugrundklasse C und Bauwerksklasse I,
+dazu q_a = 1.5, der kleinere Wert für eine Böschung nach SIA 267:2013,
+Tabelle 2, q_h = 1.5 für übliche Gleitkreise nach Tabelle 3 und ψ_2 = 0.6
+für Verkehr bis 3.5 t nach SIA 260:2013, Anhang A, Tabelle 2 – die
+Auswahl nach Vorgabe, nicht nachgeschlagen: ein Beispiel, das man ändert.
+
 ## Inhalt
 
 ### BoeschungsknotenEintrag
@@ -127,6 +146,18 @@ class GrundwasserEintrag(Beschreibung)
 ```
 
 Der Grundwasserspiegel: eine Linie von Rand zu Rand.
+
+- `kennung: str = ''`
+- `knoten: List[str] = field(default_factory=list)`
+
+### AbsenkungEintrag
+
+```python
+@dataclass
+class AbsenkungEintrag(Beschreibung)
+```
+
+Der Spiegel nach einer raschen Absenkung: eine Linie von Rand zu Rand.
 
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
@@ -253,6 +284,7 @@ Bauteile rechnen weiter.
 - `knoten: List[BoeschungsknotenEintrag] = field(default_factory=list)`
 - `schichten: List[BoeschungsschichtEintrag] = field(default_factory=list)`
 - `grundwasser: List[GrundwasserEintrag] = field(default_factory=list)`
+- `absenkung: List[AbsenkungEintrag] = field(default_factory=list)`
 - `gleitkreise: List[GleitkreisEintrag] = field(default_factory=list)`
 - `polygone: List[GleitpolygonEintrag] = field(default_factory=list)`
 - `raster: List[SuchrasterEintrag] = field(default_factory=list)`
@@ -266,6 +298,13 @@ Bauteile rechnen weiter.
 - `gamma_Q: float = bereich(1.3, heisst='Lastbeiwert γ_Q', ueber=0.0)`
 - `gamma_R: float = bereich(1.0, heisst='Widerstandsbeiwert γ_R', ab=1.0)` – Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2.
 - `wasser: str = materialfeld('fluessigkeit')` – Die Kennung des Grundwassers, einer Flüssigkeit – nur mit Grundwasserspiegel gebraucht.
+- `erdbeben: Erdbeben = Erdbeben.OHNE`
+- `zone: Erdbebenzone = Erdbebenzone.Z1B`
+- `baugrund: Baugrundklasse = Baugrundklasse.C`
+- `bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I`
+- `q_a: Verhaltensbeiwert = Verhaltensbeiwert.Q_15`
+- `q_h: float = bereich(1.5, heisst='Beiwert q_h', ab=1.0)` – Nie unter 1.0: Tabelle 3 beginnt dort.
+- `psi_2: float = bereich(0.6, heisst='Beiwert ψ_2', ab=0.0, bis=1.0)`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 
 #### BoeschungEintrag.lagen
@@ -299,6 +338,14 @@ def grundwasserspiegel(self, punkte: Sequence[Ort]) -> GrundwasserEintrag
 ```
 
 Der Grundwasserspiegel durch diese Punkte.
+
+#### BoeschungEintrag.absenkungsspiegel
+
+```python
+def absenkungsspiegel(self, punkte: Sequence[Ort]) -> AbsenkungEintrag
+```
+
+Der Spiegel nach einer raschen Absenkung durch diese Punkte.
 
 #### BoeschungEintrag.gleitkreis
 
@@ -361,14 +408,16 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 ## Konstanten
 
 - `Ort = Union[str, Sequence[float]]` – Ein Ort im Baukasten: die Kennung eines Knotens oder `(x, y)` in m.
-- `VORSILBEN = {'schichten': 'S', 'grundwasser': 'W', 'gleitkreise': 'G', 'polygone'…` – Womit die Kennungen der Teile einer Böschung beginnen.
+- `VORSILBEN = {'schichten': 'S', 'grundwasser': 'W', 'absenkung': 'AS', 'gleitkreis…` – Womit die Kennungen der Teile einer Böschung beginnen.
 - `HOECHSTENS = 30` – Wie viele Mittelpunkte je Richtung und Radien ein Suchraster höchstens hat – siehe Dateikopf.
 
 ## Braucht
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]

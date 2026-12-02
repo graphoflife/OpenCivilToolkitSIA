@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ea3ed400ab0
+erzeugt: bbf98ec6922e
 art: modul
 tags: [modul]
 ---
@@ -17,8 +17,11 @@ Die Meldungen der Zeichnung, in dieser Folge:
 - eine Linie, die nicht über die ganze Breite des Schnitts reicht: rot. Die
   Breite geben die Schichten zusammen, von der Linie, die am weitesten
   links beginnt, bis zu der, die am weitesten rechts endet; auch der
-  Grundwasserspiegel muss sie ganz überspannen;
-- mehr als ein Grundwasserspiegel: rot;
+  Grundwasserspiegel und die Absenkung müssen sie ganz überspannen;
+- mehr als ein Grundwasserspiegel oder mehr als eine Absenkung: rot;
+- eine Absenkung ohne Grundwasserspiegel: grau – es fehlt, wovon sie
+  absinkt;
+- eine Absenkung, die irgendwo über dem Grundwasserspiegel liegt: rot;
 - ein Boden ohne Festigkeit – drainiert ohne Reibung und ohne Kohäsion,
   undrainiert ohne Scherfestigkeit: rot;
 - mit Grundwasserspiegel eine Schicht, die gesättigt nicht schwerer ist als
@@ -52,6 +55,15 @@ def zeichnung_pruefen(b: Boeschung) -> List[Meldung]
 ```
 
 Was an den Linien nicht stimmt oder fehlt, siehe Dateikopf – leer, wenn sie taugen.
+
+### _absenkung
+
+```python
+def _absenkung(vorher: Linie, nachher: Linie) -> List[Meldung]
+```
+
+Wo die Absenkung über dem Grundwasserspiegel liegt – die erste Stelle:
+dazwischen sind beide gerade, also genügen ihre Punkte und Kreuzungen.
 
 ### raster_fehler
 

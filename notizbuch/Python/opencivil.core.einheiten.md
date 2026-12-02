@@ -1,5 +1,5 @@
 ---
-erzeugt: 40407785a056
+erzeugt: 9ffda1e587d0
 art: modul
 tags: [modul]
 ---
@@ -445,6 +445,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 ## Gebraucht von
 
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]

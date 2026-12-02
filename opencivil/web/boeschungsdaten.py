@@ -25,6 +25,7 @@ from __future__ import annotations
 import math
 from typing import Any, Dict, List, Optional
 
+from opencivil.boeschung.erdbeben import Erdbeben, Verhaltensbeiwert
 from opencivil.boeschung.isolinien import isolinien, stufen
 from opencivil.boeschung.lamellen import Gleitkoerper
 from opencivil.boeschung.modell import WANDWERTE, WERTE, Boeschung, Gleitkreis, Last, Lastart, Wandwiderstand
@@ -113,10 +114,10 @@ def _koerper(befund: Boeschungsbefund, k: Gleitergebnis) -> Dict[str, Any]:
     Anker allein halten (``gehalten``) --, ``grad`` = F / γ_R und ob er
     ``erfuellt`` ist; ``halt`` je Wand und Anker, die ihn halten, ``{name,
     ort, delta_R}`` mit ``ort``, wo die Gleitfläche sie kreuzt, in m, und
-    ΔR_d in kN/m; ``ohne_veraenderliche``, ob der Lastfall ohne die
-    veränderlichen Lasten massgebend ist.
+    ΔR_d in kN/m; ``massgebend``, in welchem Lastfall er zählt, in Worten
+    -- None im ersten, ohne Erdbeben und mit allen Lasten.
     """
-    koerper, s, b = k.koerper, k.bemessung, befund.boeschung
+    koerper, s, b, rechner = k.koerper, k.bemessung, befund.boeschung, befund.rechner
     grenzen: List[List[float]] = []
     for l in koerper.lamellen[1:]:
         x = l.x - l.b / 2.0
@@ -130,7 +131,7 @@ def _koerper(befund: Boeschungsbefund, k: Gleitergebnis) -> Dict[str, Any]:
             "erfuellt": grad is None or grad >= 1.0,
             "halt": [{"name": h.name, "ort": list(h.kreuzung), "delta_R": h.delta_R}
                      for h in k.halt if not h.grund and h.kreuzung is not None],
-            "ohne_veraenderliche": b.mit_veraenderlichen and s.faktoren.gamma_Q == 0.0}
+            "massgebend": rechner.lastfall(s.faktoren) if s.faktoren != rechner.faelle[0] else None}
 
 
 def _linie(k: Gleitkoerper) -> List[List[float]]:
@@ -188,7 +189,7 @@ def _raster(befund: Boeschungsbefund, s: Suchergebnis, werte: List[List[Optional
 def _unten(b: Boeschung) -> float:
     """Bis wohin das Bild die unterste Schicht füllt, in m -- siehe :data:`UNTEN_ANTEIL`."""
     ys = [y for s in b.schichten for _, y in s.linie.punkte]
-    ys += [y for w in b.grundwasser for _, y in w.punkte]
+    ys += [y for w in (*b.grundwasser, *b.absenkung) for _, y in w.punkte]
     return min(ys) - max(UNTEN_MINDESTENS, UNTEN_ANTEIL * (max(ys) - min(ys)))
 
 
@@ -197,8 +198,10 @@ def katalog() -> Dict[str, Any]:
     Womit die Kennungen der Teile beginnen, je Liste, welche Werte ein Boden
     je Verhalten liest -- die Felder einer Schicht in der Seitenleiste --,
     welche Verfahren es für einen Kreis gibt -- ein Polygon rechnet nach
-    Janbu --, die Stellungen der Schalter einer Last und einer Wand und
-    welche Werte eine Wand je Widerstand liest.
+    Janbu --, die Stellungen der Schalter einer Last und einer Wand,
+    welche Werte eine Wand je Widerstand liest und die Stellungen der
+    Schalter des Erdbebens: ob mit Erdbeben, und q_a. Zone, Baugrund und
+    Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes.
     """
     def stellungen(wahl) -> List[Dict[str, str]]:
         return [{"wert": v.value, "beschriftung": v.beschriftung, "titel": v.erklaerung} for v in wahl]
@@ -207,4 +210,5 @@ def katalog() -> Dict[str, Any]:
             "boden": {v.value: list(WERTE[v]) for v in Verhalten},
             "verfahren": stellungen(KREISVERFAHREN), "lastarten": stellungen(Lastart),
             "wandwiderstaende": stellungen(Wandwiderstand),
-            "wand": {w.value: list(WANDWERTE[w]) for w in Wandwiderstand}}
+            "wand": {w.value: list(WANDWERTE[w]) for w in Wandwiderstand},
+            "erdbeben": stellungen(Erdbeben), "verhaltensbeiwerte": stellungen(Verhaltensbeiwert)}

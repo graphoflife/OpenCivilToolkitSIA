@@ -1,5 +1,5 @@
 ---
-erzeugt: d01bd89d760e
+erzeugt: c6eb28f119d9
 art: formel
 tags: [formel]
 normstelle: "Buch, Kap. 9.1.3"
@@ -11,6 +11,12 @@ normstelle: "Buch, Kap. 9.1.3"
 
 $$
 E = \sum (G + V) \cdot \sin\alpha + \sum H \cdot \frac{a}{R}
+$$
+
+*In der Herleitung: «Was den Gleitkörper längs der Gleitfläche treibt»*
+
+$$
+E = \sum (G + V) \cdot \sin\alpha + \sum A \cdot \frac{a_A}{R} + \sum H \cdot \frac{a}{R}
 $$
 
 ## Im Code
@@ -40,3 +46,6 @@ waagrecht mit $H = \gamma_w \cdot h_w^2 / 2$, auf einem Drittel seiner Höhe;
 sein Moment um den Mittelpunkt zählt, durch $R$ geteilt, ebenso. Wohin der
 Körper rutscht, sagt das Vorzeichen des ganzen Moments: ein Hang, der nach
 rechts steigt, rutscht nach links.
+
+Im Erdbeben kommt das Moment der Ersatzkraft jeder Lamelle dazu,
+$A \cdot a_A / R$ ([[Ersatzkraft einer Lamelle im Erdbeben]]).

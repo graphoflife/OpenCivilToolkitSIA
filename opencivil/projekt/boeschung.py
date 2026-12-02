@@ -4,12 +4,14 @@ opencivil/projekt/boeschung.py -- eine Böschung, wie die Oberfläche sie beschr
 VERANTWORTUNG:
 Der :class:`BoeschungEintrag`: eine Böschung im Schnitt, gezeichnet aus
 Knoten -- ihre Schichten, je die Linie ihrer Oberkante mit den Werten ihres
-Bodens, ihr Grundwasserspiegel, die Gleitkreise von Hand, je ein
+Bodens, ihr Grundwasserspiegel und der Spiegel nach einer raschen
+Absenkung, die Gleitkreise von Hand, je ein
 Mittelpunkt mit seinem Radius, die Gleitpolygone von Hand, je ein
 Polygonzug, die Suchraster, je ein Viereck mit der Zahl seiner
 Mittelpunkte und einem Bereich von Radien, die Lasten auf dem Gelände, die
 Wände und die Anker, je eine Strecke von Knoten zu Knoten --, dazu das
-Verfahren der Kreise, die Zahlen des Nachweises und das Wasser. Als speicherbare Datenklasse wie die Wand aus
+Verfahren der Kreise, die Zahlen des Nachweises, das Wasser und das
+Erdbeben. Als speicherbare Datenklasse wie die Wand aus
 Mauerwerk (:mod:`opencivil.projekt.mauerwerk`), mit dem Baukasten, der ohne
 Oberfläche zeichnet. Gerechnet wird in :mod:`opencivil.boeschung`.
 
@@ -66,6 +68,19 @@ Ein Anker geht von seinem Kopf bis zum Ende seines Verankerungskörpers,
 mit P_0 = 300 kN, γ_A = 1.0, R_k = 600 kN, γ_M = 1.35 -- die untere
 Grenze von Gl. (57) --, s = 2 m und l_v = 5 m. Die Zahlen ohne Normstelle
 sind nach Vorgabe, nicht nachgeschlagen: ein Beispiel, das man ändert.
+
+DIE RASCHE ABSENKUNG:
+Ein zweiter Spiegel, auch eine Linie von Rand zu Rand: wo das Wasser nach
+der Absenkung steht. Er zählt nur mit Grundwasserspiegel; wie, sagt
+:mod:`opencivil.boeschung.modell`.
+
+DAS ERDBEBEN:
+Bis man es einschaltet, rechnet die Böschung ohne Erdbeben. Dann wie die
+Wand aus Mauerwerk mit Zone Z1b, Baugrundklasse C und Bauwerksklasse I,
+dazu q_a = 1.5, der kleinere Wert für eine Böschung nach SIA 267:2013,
+Tabelle 2, q_h = 1.5 für übliche Gleitkreise nach Tabelle 3 und ψ_2 = 0.6
+für Verkehr bis 3.5 t nach SIA 260:2013, Anhang A, Tabelle 2 -- die
+Auswahl nach Vorgabe, nicht nachgeschlagen: ein Beispiel, das man ändert.
 """
 
 from __future__ import annotations
@@ -73,9 +88,11 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, List, Sequence, Union
 
+from opencivil.boeschung.erdbeben import Erdbeben, Verhaltensbeiwert
 from opencivil.boeschung.modell import Lastart, Wandwiderstand
 from opencivil.boeschung.verfahren import KREISVERFAHREN, Lamellenverfahren
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM_PRO_M, KPA, M
+from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.lesen import bereich, einer_von, lesen, materialfeld
@@ -85,7 +102,7 @@ from opencivil.projekt.netz import Netz, neue_kennung
 Ort = Union[str, Sequence[float]]
 
 #: Womit die Kennungen der Teile einer Böschung beginnen.
-VORSILBEN = {"schichten": "S", "grundwasser": "W", "gleitkreise": "G", "polygone": "P",
+VORSILBEN = {"schichten": "S", "grundwasser": "W", "absenkung": "AS", "gleitkreise": "G", "polygone": "P",
              "raster": "R", "lasten": "L", "waende": "WA", "anker": "A"}
 
 #: Wie viele Mittelpunkte je Richtung und Radien ein Suchraster höchstens hat -- siehe Dateikopf.
@@ -126,6 +143,14 @@ class BoeschungsschichtEintrag(Beschreibung):
 @dataclass
 class GrundwasserEintrag(Beschreibung):
     """Der Grundwasserspiegel: eine Linie von Rand zu Rand."""
+
+    kennung: str = ""
+    knoten: List[str] = field(default_factory=list)
+
+
+@dataclass
+class AbsenkungEintrag(Beschreibung):
+    """Der Spiegel nach einer raschen Absenkung: eine Linie von Rand zu Rand."""
 
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
@@ -249,6 +274,7 @@ class BoeschungEintrag(BauteilEintrag):
     knoten: List[BoeschungsknotenEintrag] = field(default_factory=list)
     schichten: List[BoeschungsschichtEintrag] = field(default_factory=list)
     grundwasser: List[GrundwasserEintrag] = field(default_factory=list)
+    absenkung: List[AbsenkungEintrag] = field(default_factory=list)
     gleitkreise: List[GleitkreisEintrag] = field(default_factory=list)
     polygone: List[GleitpolygonEintrag] = field(default_factory=list)
     raster: List[SuchrasterEintrag] = field(default_factory=list)
@@ -266,6 +292,16 @@ class BoeschungEintrag(BauteilEintrag):
 
     wasser: str = materialfeld("fluessigkeit")
     """Die Kennung des Grundwassers, einer Flüssigkeit -- nur mit Grundwasserspiegel gebraucht."""
+
+    erdbeben: Erdbeben = Erdbeben.OHNE
+    zone: Erdbebenzone = Erdbebenzone.Z1B
+    baugrund: Baugrundklasse = Baugrundklasse.C
+    bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I
+    q_a: Verhaltensbeiwert = Verhaltensbeiwert.Q_15
+    q_h: float = bereich(1.5, heisst="Beiwert q_h", ab=1.0)
+    """Nie unter 1.0: Tabelle 3 beginnt dort."""
+
+    psi_2: float = bereich(0.6, heisst="Beiwert ψ_2", ab=0.0, bis=1.0)
 
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
@@ -307,6 +343,12 @@ class BoeschungEintrag(BauteilEintrag):
         return self._anlegen("grundwasser", GrundwasserEintrag,
                              {"knoten": [self._knoten(netz, p) for p in punkte]},
                              "Grundwasser")
+
+    def absenkungsspiegel(self, punkte: Sequence[Ort]) -> AbsenkungEintrag:
+        """Der Spiegel nach einer raschen Absenkung durch diese Punkte."""
+        netz = self.netz()
+        return self._anlegen("absenkung", AbsenkungEintrag,
+                             {"knoten": [self._knoten(netz, p) for p in punkte]}, "Absenkung")
 
     def gleitkreis(self, mitte: Ort, r: float, ausschliessen: bool = False) -> GleitkreisEintrag:
         """

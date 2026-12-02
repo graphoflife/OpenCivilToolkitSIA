@@ -361,9 +361,12 @@ class TestDieZeichnung(unittest.TestCase):
     def test_der_katalog(self):
         k = api.katalog()
         self.assertEqual([v["wert"] for v in k["boeschung"]["verfahren"]], ["bishop", "fellenius"])
-        [gruppe] = k["vorgaben"]["boeschung"]
-        self.assertEqual([f["feld"] for f in gruppe["felder"][""]],
+        nachweis, erdbeben = k["vorgaben"]["boeschung"]
+        self.assertEqual([f["feld"] for f in nachweis["felder"][""]],
                          ["gamma_phi", "gamma_c", "gamma_cu", "gamma_Q", "gamma_R"])
+        self.assertEqual(erdbeben["nach"], ["erdbeben"])
+        self.assertEqual(erdbeben["felder"]["ohne"], [])
+        self.assertEqual([f["feld"] for f in erdbeben["felder"]["mit"]], ["q_h", "psi_2"])
         self.assertEqual(k["vorlagen"]["gleitkreis"]["r"], 10.0)
 
 

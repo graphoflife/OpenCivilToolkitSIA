@@ -269,8 +269,9 @@ class TestBericht(unittest.TestCase):
         p, b = projekt()
         a = p.aufbauen()
         md = als_markdown(a.werk.loese(*a.materialziele(), *a.ziele_von(b.kennung)), aufbau=a)
-        self.assertIn("Zwei Lastfälle: mit den veränderlichen Lasten, γ\\_Q = 1.30, ist F = 2.27, ohne sie "
-                      "F = 1.62. Es zählt der ungünstigere, ohne sie; für ihn gelten die Zahlen hier.", md)
+        self.assertIn("Zwei Lastfälle – mit den veränderlichen Lasten γ\\_Q-fach: F = 2.27; ohne die "
+                      "veränderlichen Lasten: F = 1.62. Es zählt der ungünstigere, ohne die veränderlichen "
+                      "Lasten; für ihn gelten die Zahlen hier.", md)
         self.assertIn("Die Wand WA1: die Gleitfläche kreuzt sie bei (2.00; −0.82), 5.18 m über ihrem Fuss. "
                       "Ihr Widerstand ist von Hand eingegeben: ΔR\\_d = R\\_d = 20.0 kN/m.", md)
         self.assertIn("Der Anker A1: R\\_d = min(γ\\_A · P\\_0; R\\_k / γ\\_M) = min(100.0; 444.4) = 100.0 kN, "
@@ -287,7 +288,7 @@ class TestBericht(unittest.TestCase):
         self.assertEqual(u["lasten"], [{"name": "L1", "linie": [[0.0, 0.0], [3.0, 1.875]]},
                                        {"name": "L2", "linie": [[10.0, 5.0], [16.0, 5.0]]}])
         k = u["koerper"][0]
-        self.assertTrue(k["ohne_veraenderliche"])
+        self.assertEqual(k["massgebend"], "ohne die veränderlichen Lasten")
         self.assertEqual([h["name"] for h in k["halt"]], ["WA1", "A1"])
         self.assertEqual(k["halt"][0]["delta_R"], 20.0)
         self.assertAlmostEqual(k["halt"][0]["ort"][1], -0.82, places=2)

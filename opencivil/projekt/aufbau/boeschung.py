@@ -5,7 +5,7 @@ VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.boeschung.BoeschungEintrag` die
 Böschung des Modells (:func:`boeschung_von`) -- eine Last von x zu x,
 links nach rechts, eine Wand vom oberen Knoten, ihrem Kopf, zum unteren --,
-das Bauteil im Rechenwerk und
+das Bauteil im Rechenwerk, mit Erdbeben samt dem, was dafür gewählt ist, und
 sein Nachweis des Geländebruchs, je Gleitkreis und Gleitpolygon von Hand,
 je Suchraster und je Polygonsuche eines Rasters (:func:`bauen`).
 Was ihrer Zeichnung fehlt -- ein Knoten, auf den eine Linie zeigt, eine
@@ -17,12 +17,12 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, List, Optional, Tuple
 
+from opencivil.boeschung.erdbeben import Erdbeben, Erdbebenwahl
 from opencivil.boeschung.modell import (
     Anker, Boden, Boeschung, Gleitkreis, Last, Linie, Schicht, Suchraster, Wand,
 )
 from opencivil.boeschung.nachweis import Gelaendebruch
-from opencivil.boeschung.verfahren import VORGABEN
-from opencivil.boeschung.werk import Boeschungsobjekt
+from opencivil.boeschung.werk import VORGABEN, Boeschungsobjekt
 from opencivil.projekt.boeschung import BoeschungEintrag
 from opencivil.projekt.lesen import als_groesse, ort_von
 from opencivil.stabwerk.system import Meldung
@@ -52,7 +52,7 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
     lagen = eintrag.lagen()
     meldungen: List[Meldung] = []
     for was, liste in (("Knoten", eintrag.knoten), ("Schichten", eintrag.schichten),
-                       ("Grundwasserspiegel", eintrag.grundwasser),
+                       ("Grundwasserspiegel", eintrag.grundwasser), ("Absenkungen", eintrag.absenkung),
                        ("Gleitkreise", eintrag.gleitkreise), ("Gleitpolygone", eintrag.polygone),
                        ("Suchraster", eintrag.raster), ("Lasten", eintrag.lasten),
                        ("Wände", eintrag.waende), ("Anker", eintrag.anker)):
@@ -75,6 +75,7 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
                           c_k=s.c_k, s_u=s.s_u))
         for s in eintrag.schichten if (li := linie(s)) is not None)
     grundwasser = tuple(li for w in eintrag.grundwasser if (li := linie(w)) is not None)
+    absenkung = tuple(li for w in eintrag.absenkung if (li := linie(w)) is not None)
     kreise = [(Gleitkreis(g.kennung, lagen[g.knoten], g.r), g.ausschliessen)
               for g in eintrag.gleitkreise if not fehlen(g, [g.knoten])]
     polygone = tuple(li for z in eintrag.polygone if (li := linie(z)) is not None)
@@ -92,7 +93,8 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
                   for z, a, b in strecken["anker"])
     return Boeschung(schichten, grundwasser, gleitkreise=tuple(k for k, aus in kreise if not aus),
                      raster=raster, ausschluesse=tuple(k for k, aus in kreise if aus),
-                     polygone=polygone, lasten=lasten, waende=waende, anker=anker), meldungen
+                     polygone=polygone, lasten=lasten, waende=waende, anker=anker,
+                     absenkung=absenkung), meldungen
 
 
 def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Bauteil:
@@ -100,7 +102,8 @@ def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
     Eine Böschung, angemeldet im Rechenwerk, und ihr Geländebruch je
     Gleitkreis und Gleitpolygon von Hand, je Suchraster und gleich dahinter
     je seine Polygonsuche -- ohne all das kein Nachweis, und die
-    Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel.
+    Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel, was
+    für das Erdbeben gewählt ist, nur mit Erdbeben.
     """
     boeschung, meldungen = boeschung_von(eintrag)
     wo = ort_von(eintrag)
@@ -110,7 +113,9 @@ def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
         boeschung=boeschung, verfahren=eintrag.verfahren,
         vorgaben={f.kurz: als_groesse(eintrag, f.kurz) for g in VORGABEN for f in g.fuer(eintrag)},
-        wasser=wasser, meldungen=meldungen)
+        wasser=wasser, meldungen=meldungen,
+        erdbebenwahl=(Erdbebenwahl(eintrag.zone, eintrag.baugrund, eintrag.bauwerksklasse, eintrag.q_a)
+                      if eintrag.erdbeben is Erdbeben.MIT else None))
     objekt.ins_rechenwerk(aufbau.werk)
     teil = Bauteil(eintrag, art, objekt, weitere_ziele=objekt.ziele())
     faelle = [k.name for k in boeschung.gleitkreise] + [z.name for z in boeschung.polygone]

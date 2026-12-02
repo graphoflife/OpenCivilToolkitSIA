@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ebbafff4b30
+erzeugt: be70d0cd77ba
 art: modul
 tags: [modul]
 ---
@@ -23,6 +23,12 @@ jeden der Suche:
   seinem Fuss –, gilt das: ein zweiter Lastfall ohne sie
   ([[opencivil.boeschung.rechner#Rechner|Rechner.faelle]]), und das kleinere F zählt. Die veränderlichen
   zählen alle zusammen oder keine – nach Vorgabe, nicht nachgeschlagen;
+- das Erdbeben, wo es verlangt ist: ein Lastfall mehr, mit der Ersatzkraft
+  k_h und den veränderlichen Lasten ψ_2-fach statt γ_Q-fach, und wo es
+  veränderliche gibt, auch er ohne sie
+  ([[opencivil.boeschung.erdbeben|erdbeben]]). Das kleinste F aller Lastfälle
+  zählt: im Erdbeben gelten dieselben Partialfaktoren und dasselbe γ_R
+  (SIA 267:2013, 7.5.3.1);
 - Wände und Anker: was sie halten, ΔR_d ([[opencivil.boeschung.halt|halt]]),
   zieht sich vom Treiben ab: F = Σ R_i / (E − ΔR_d).
 
@@ -69,6 +75,16 @@ def sicherheit(self, k: Gleitkoerper, verfahren: Lamellenverfahren, halt: Option
 
 Wie sicher `k` ist, im ungünstigeren Lastfall – siehe [[opencivil.boeschung.rechner#Rechner.lastfaelle|lastfaelle]].
 
+#### Rechner.lastfall
+
+```python
+def lastfall(self, f: Teilfaktoren) -> str
+```
+
+Der Lastfall `f` in Worten, wie es ihn hier gibt: «im Erdbeben, mit
+den veränderlichen Lasten ψ_2-fach» – leer, wo es nur einen gibt.
+Die Zahlen der Faktoren stehen bei den Vorgaben.
+
 #### Rechner.charakteristisch
 
 ```python
@@ -76,7 +92,8 @@ Wie sicher `k` ist, im ungünstigeren Lastfall – siehe [[opencivil.boeschung.r
 def charakteristisch(k: Gleitkoerper, s: Sicherheit) -> Sicherheit
 ```
 
-Wie `s`, aber mit den charakteristischen Werten der Festigkeit und der Lasten – im selben Lastfall.
+Wie `s`, aber mit den charakteristischen Werten, im selben Lastfall
+– siehe [[opencivil.boeschung.verfahren#Teilfaktoren.charakteristisch|charakteristisch]].
 
 #### Rechner.anders
 
@@ -90,6 +107,7 @@ Wie `s`, aber nach `verfahren` – zum Vergleich, im selben Lastfall.
 
 ## Braucht
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
@@ -97,6 +115,7 @@ Wie `s`, aber nach `verfahren` – zum Vergleich, im selben Lastfall.
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.polygonsuche]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.werk]]

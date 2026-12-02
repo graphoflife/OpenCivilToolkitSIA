@@ -1,5 +1,5 @@
 ---
-erzeugt: 4293d7a09bd4
+erzeugt: 6054aa36fa47
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Aus einem [[opencivil.projekt.boeschung#BoeschungEintrag|BoeschungEintrag]] die
 Böschung des Modells ([[opencivil.projekt.aufbau.boeschung#boeschung_von|boeschung_von]]) – eine Last von x zu x,
 links nach rechts, eine Wand vom oberen Knoten, ihrem Kopf, zum unteren –,
-das Bauteil im Rechenwerk und
+das Bauteil im Rechenwerk, mit Erdbeben samt dem, was dafür gewählt ist, und
 sein Nachweis des Geländebruchs, je Gleitkreis und Gleitpolygon von Hand,
 je Suchraster und je Polygonsuche eines Rasters ([[opencivil.projekt.aufbau.boeschung#bauen|bauen]]).
 Was ihrer Zeichnung fehlt – ein Knoten, auf den eine Linie zeigt, eine
@@ -40,7 +40,8 @@ def bauen(art: 'Bauteilart', eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
 Eine Böschung, angemeldet im Rechenwerk, und ihr Geländebruch je
 Gleitkreis und Gleitpolygon von Hand, je Suchraster und gleich dahinter
 je seine Polygonsuche – ohne all das kein Nachweis, und die
-Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel.
+Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel, was
+für das Erdbeben gewählt ist, nur mit Erdbeben.
 
 
 ## Konstanten
@@ -50,9 +51,9 @@ Zusammenfassung sagt es. Das Wasser nur mit Grundwasserspiegel.
 
 ## Braucht
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.nachweis]]
-- [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.faelle]]

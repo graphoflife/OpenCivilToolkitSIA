@@ -5,7 +5,7 @@ VERANTWORTUNG:
 Die Böschung, wie sie gezeichnet ist (:class:`Boeschung`): ihre Schichten,
 je mit der Linie ihrer Oberkante und ihrem Boden (:class:`Schicht`,
 :class:`Boden`), ihr Grundwasserspiegel, auch eine Linie (:class:`Linie`),
-die Gleitkreise von Hand (:class:`Gleitkreis`), die Gleitpolygone von Hand
+der Spiegel nach einer raschen Absenkung, die Gleitkreise von Hand (:class:`Gleitkreis`), die Gleitpolygone von Hand
 -- Gleitflächen als Polygonzug, wieder Linien --, die Raster, in denen die
 Suche beginnt (:class:`Suchraster`), die Kreise, deren Gleitkörper sie
 ausschliesst, die Lasten auf dem Gelände (:class:`Last`), die Wände
@@ -27,6 +27,19 @@ Eine Linie geht von einem Rand zum anderen, von links oder von rechts
 gezeichnet. Senkrecht springen darf sie -- an einer Wand, einer Stufe --,
 zurück laufen nicht: einen Überhang rechnet das Werkzeug nicht
 (:mod:`~opencivil.boeschung.pruefen`).
+
+DIE RASCHE ABSENKUNG:
+Sinkt das Wasser vor einer Böschung rasch, etwa in einem Stausee, bleibt
+der Boden gesättigt, und sein Porenwasser fliesst nicht so schnell ab. Der
+Spiegel bleibt darum im Hang, wo er vor der Absenkung war, und sinkt nur
+dort, wo zuvor Wasser über dem Gelände stand: bis auf das Gelände, oder
+bis auf den Spiegel nach der Absenkung, wo dieser noch darüber liegt. So
+fällt mit dem Wasser über dem Gelände auch der Porenwasserdruck darunter um
+sein Gewicht (:meth:`Boeschung.wasserspiegel`) -- nach Vorgabe, nicht
+nachgeschlagen: das Buch nennt die rasche Absenkung als Ursache eines
+Porenwasserüberdrucks (Kap. 9.1.4), ohne zu sagen, wie man ihn rechnet; so
+gerechnet, liegt er auf der sicheren Seite. Gerechnet wird nur der Zustand
+nach der Absenkung; den davor rechnet dieselbe Böschung ohne sie.
 
 LASTEN, WÄNDE UND ANKER:
 Eine Last liegt lotrecht und gleichmässig auf dem Gelände, zwischen den x
@@ -410,6 +423,8 @@ class Boeschung:
     lasten: Tuple[Last, ...] = ()
     waende: Tuple[Wand, ...] = ()
     anker: Tuple[Anker, ...] = ()
+    absenkung: Tuple[Linie, ...] = ()
+    """Der Spiegel nach einer raschen Absenkung -- einer, oder keiner; nur mit Grundwasserspiegel."""
 
     @property
     def mit_kreisen(self) -> bool:
@@ -446,8 +461,21 @@ class Boeschung:
         return h[0][0] if h else None
 
     def wasserspiegel(self, x: float) -> Optional[float]:
-        """Wo der Grundwasserspiegel bei ``x`` liegt, in m -- None ohne ihn."""
-        return self.grundwasser[0].hoehe(x) if self.grundwasser else None
+        """
+        Wo das Grundwasser bei ``x`` steht, wie es zählt, in m -- None ohne
+        Grundwasserspiegel. Nach einer raschen Absenkung bleibt es, wo es
+        war, ausser wo es über dem Gelände stand: dort sinkt es bis auf das
+        Gelände, höchstens bis auf den Spiegel nach der Absenkung -- siehe
+        Dateikopf.
+        """
+        if not self.grundwasser:
+            return None
+        vorher = self.grundwasser[0].hoehe(x)
+        nachher = self.absenkung[0].hoehe(x) if self.absenkung else None
+        gelaende = self.gelaende(x)
+        if None in (vorher, nachher, gelaende):
+            return vorher
+        return min(vorher, max(nachher, gelaende))
 
     @cached_property
     def gelaendelinie(self) -> Tuple[Punkt, ...]:
@@ -472,12 +500,12 @@ class Boeschung:
     @cached_property
     def stellen(self) -> Tuple[float, ...]:
         """
-        Wo eine Linie knickt oder zwei sich kreuzen, Schichten und
-        Grundwasser, und wo eine Last beginnt oder endet: x jeder solchen
+        Wo eine Linie knickt oder zwei sich kreuzen, Schichten, Grundwasser
+        und Absenkung, und wo eine Last beginnt oder endet: x jeder solchen
         Stelle, in m, aufsteigend -- zwischen zwei von ihnen ist jede Linie
-        gerade und die Last gleich.
+        gerade, auch der Spiegel, wie er zählt, und die Last gleich.
         """
-        linien = [s.linie for s in self.schichten] + list(self.grundwasser)
+        linien = [s.linie for s in self.schichten] + list(self.grundwasser) + list(self.absenkung)
         xs = {x for li in linien for x, _ in li.punkte} | set(kreuzungen(linien))
         xs |= {x for l in self.lasten for x in (l.x0, l.x1)}
         return tuple(sorted(xs))

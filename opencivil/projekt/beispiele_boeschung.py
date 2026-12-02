@@ -17,7 +17,7 @@ from opencivil.projekt.projekt import Projekt
 
 def boeschungen(p: Projekt) -> None:
     """
-    Drei Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
+    Fünf Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
     hinunter auf y = 5 m. Darin ein drainierter Sand mit etwas Kohäsion und
     darunter, ab y = 4 m nach rechts auf 2 m fallend, ein undrainierter Ton;
     der Grundwasserspiegel liegt links auf 6 m, ab der Mitte auf 5 m, auf der
@@ -46,6 +46,16 @@ def boeschungen(p: Projekt) -> None:
     Anker halten mit, F = 2.15. Ein Suchraster findet einen Kreis knapp
     unter der Sohle, durch die Wand, F = 1.82 -- ebenfalls ohne
     Polygonsuche, der Sand ist homogen.
+
+    Dazu ein Ufer, 8 m hoch, 1 : 3, in Sand mit φ'_k = 32°: der See steht
+    auf y = 7 m und wird rasch auf 1 m abgesenkt. Der Kreis um (12, 22)
+    mit R = 21 m hat danach F = 1.22; ohne die Absenkung wären es 2.18.
+
+    Dazu ein Hang im Erdbeben, 10 m hoch, 1 : 1.5, nach Fellenius: Zone Z2,
+    Baugrund C, Bauwerksklasse II, q_a = q_h = 1.5, also k_h = 1.2 · 1.0 ·
+    1.45 / (10 · 1.5 · 1.5) = 0.077. Auf der Krone 10 kPa veränderlich: vier
+    Lastfälle. Der Kreis um (8, 18) mit R = 18 m hat ohne Erdbeben
+    F = 1.51, im Erdbeben 1.30; ein Gleitpolygon nach Janbu 1.40 und 1.20.
     """
     b = p.boeschung("Hang")
     b.beschreibung = "Ein Hang 1 : 2 über einer Tonschicht, das Grundwasser auf der Höhe des Fusses."
@@ -68,3 +78,16 @@ def boeschungen(p: Projekt) -> None:
     b.vorgespannter_anker((0, -2), (-15, -6), P_0=300.0, abstand=2.5, l_v=5.0)
     b.gleitkreis((0, 2), r=10.0)
     b.suchraster([(-6, -1), (6, 9)], r_min=6.0, r_max=16.0, polygon=False)
+    b = p.boeschung("Ufer")
+    b.beschreibung = "Ein Ufer 1 : 3, der See rasch von 7 m auf 1 m abgesenkt."
+    b.schicht([(-10, 8), (0, 8), (24, 0), (36, 0)], gamma=19.0, gamma_g=20.0, phi_k=32.0, c_k=4.0)
+    b.grundwasserspiegel([(-10, 7), (36, 7)])
+    b.absenkungsspiegel([(-10, 1), (36, 1)])
+    b.gleitkreis((12, 22), r=21.0)
+    b = p.boeschung("Hang im Erdbeben", verfahren="fellenius", erdbeben="mit", zone="Z2", baugrund="C",
+                    bauwerksklasse="II")
+    b.beschreibung = "Ein Hang 1 : 1.5 im Erdbeben, mit Verkehr auf der Krone."
+    b.schicht([(-15, 10), (0, 10), (15, 0), (30, 0)], gamma=20.0, gamma_g=21.0, phi_k=32.0, c_k=8.0)
+    b.last((-10, 10), (-2, 10), q=10.0)
+    b.gleitkreis((8, 18), r=18.0)
+    b.gleitpolygon([(-6, 10), (-1, 3), (12, -0.5), (17, 0)])

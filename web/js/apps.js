@@ -416,14 +416,17 @@ const PFAHL = bauteil('pfahl', {
  * trägt jede Schicht selbst, und das Wasser braucht erst ein
  * Grundwasserspiegel. Die Liste nennt, wie viele Schichten und
  * Gleitkreise sie hat, und die Gleitpolygone, Lasten, Wände und Anker, wo
- * es welche gibt.
+ * es welche gibt -- dazu, ob sie im Erdbeben rechnet.
  */
 const BOESCHUNG = bauteil('boeschung', {
-  kurztext: (b) => [[b.schichten.length, 'Schicht', 'Schichten'], [b.gleitkreise.length, 'Gleitkreis', 'Gleitkreise'],
-    [b.polygone.length, 'Gleitpolygon', 'Gleitpolygone', true], [b.lasten.length, 'Last', 'Lasten', true],
-    [b.waende.length, 'Wand', 'Wände', true], [b.anker.length, 'Anker', 'Anker', true]]
-    .filter(([n, , , wo]) => n || !wo)
-    .map(([n, eins, mehr]) => `${n} ${n === 1 ? eins : mehr}`).join(', '),
+  kurztext: (b) => [
+    ...[[b.schichten.length, 'Schicht', 'Schichten'], [b.gleitkreise.length, 'Gleitkreis', 'Gleitkreise'],
+      [b.polygone.length, 'Gleitpolygon', 'Gleitpolygone', true], [b.lasten.length, 'Last', 'Lasten', true],
+      [b.waende.length, 'Wand', 'Wände', true], [b.anker.length, 'Anker', 'Anker', true]]
+      .filter(([n, , , wo]) => n || !wo)
+      .map(([n, eins, mehr]) => `${n} ${n === 1 ? eins : mehr}`),
+    ...(b.erdbeben === 'mit' ? ['mit Erdbeben'] : []),
+  ].join(', '),
   braucht: () => [],
   editor: boeschungEditor,
   leer: nichtsGezeichnet,

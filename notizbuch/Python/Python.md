@@ -1,5 +1,5 @@
 ---
-erzeugt: 654cc1273f1f
+erzeugt: b63ba49fbf26
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -19,6 +19,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.bewehrungssuche.dicke]] – die duennste Platte suchen.
     - [[opencivil.bewehrungssuche.laengs]] – die Laengsbewehrung suchen.
 - [[opencivil.boeschung]] – die Stabilität einer Böschung, im Schnitt.
+    - [[opencivil.boeschung.erdbeben]] – eine Böschung im Erdbeben: die Ersatzkraft nach SIA 267.
     - [[opencivil.boeschung.halt]] – was Wände und Anker einem Gleitkörper entgegenhalten.
     - [[opencivil.boeschung.herleitung]] – wie eine Böschung ihre Rechnung aufschreibt.
     - [[opencivil.boeschung.isolinien]] – Linien gleichen Werts über einem Raster.

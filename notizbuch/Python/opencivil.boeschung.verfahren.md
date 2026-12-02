@@ -1,5 +1,5 @@
 ---
-erzeugt: 4dd93b5f51a9
+erzeugt: 4f14acb26d71
 art: modul
 tags: [modul]
 ---
@@ -46,7 +46,8 @@ mit dem F nach Fellenius und setzt das neue ein, bis es sich um weniger als
 In beiden ist E = Σ (G + V) · sin α + Σ H · a / R die Summe der Kräfte, die
 den Körper längs der Gleitfläche treiben, mit dem Wasser, das an seinen
 Enden drückt ([[opencivil.boeschung.lamellen#Wasserdruck|Wasserdruck]]), a sein
-Hebelarm um den Mittelpunkt: das Gleichgewicht der Momente um ihn.
+Hebelarm um den Mittelpunkt: das Gleichgewicht der Momente um ihn – im
+Erdbeben dazu Σ A · a / R, siehe unten.
 
 
 ## JANBU
@@ -82,6 +83,20 @@ nach Vorgabe, nicht nachgeschlagen
   (sin α · cos α). Wo n_α grösser bleibt, rechnet Janbu wie im Buch – ein
   Keil auf einer Ebene bleibt so genau im Gleichgewicht. Bishop braucht die
   Grenze nicht: sein m_α bleibt oben grösser als cos α, R_i also beschränkt.
+
+
+## IM ERDBEBEN
+
+Jede Lamelle trägt waagrecht die Ersatzkraft A, in der Richtung, in die der
+Körper rutscht: k_h mal ihr Boden, ihre ständigen Lasten und die
+veränderlichen ψ_2-fach, ohne das Wasser über dem Gelände
+([[opencivil.boeschung.erdbeben|erdbeben]]). Was A treibt, zählt wie jede Kraft
+am Gleitkörper ([[opencivil.boeschung.lamellen#Gleitkoerper.treibt|treibt]]):
+beim Kreis ihr Moment um den Mittelpunkt durch R – der Boden greift in
+seinem Schwerpunkt an, die Lasten am Gelände –, nach Janbu A selbst. Nach
+Fellenius mindert A die Normalkraft um A · sin α; Bishop und Janbu rechnen
+die Normalkraft aus dem lotrechten Gleichgewicht der Lamelle, in dem A nicht
+vorkommt.
 
 
 ## DIE FESTIGKEIT
@@ -140,14 +155,34 @@ Das andere Verfahren für einen Gleitkreis – zum Vergleich; nur Bishop und Fel
 class Teilfaktoren
 ```
 
-Womit die Festigkeit des Bodens geteilt und die veränderlichen Lasten
-vervielfacht werden – 1.0: charakteristisch; γ_Q = 0: ohne die
-veränderlichen.
+Womit ein Lastfall rechnet: womit die Festigkeit des Bodens geteilt und
+die veränderlichen Lasten vervielfacht werden – 1.0: charakteristisch
+–, und im Erdbeben k_h.
 
 - `gamma_phi: float = 1.0`
 - `gamma_c: float = 1.0`
 - `gamma_cu: float = 1.0`
-- `gamma_Q: float = 1.0`
+- `gamma_Q: float = 1.0` – Womit die veränderlichen Lasten zählen: γ_Q, im Erdbeben ψ_2 – 0 im Lastfall ohne sie.
+- `k_h: float = 0.0` – Der Beiwert der Ersatzkraft des Erdbebens, waagrecht – 0 ausser im Erdbeben.
+
+#### Teilfaktoren.erdbeben
+
+```python
+@property
+def erdbeben(self) -> bool
+```
+
+Ob es ein Lastfall des Erdbebens ist.
+
+#### Teilfaktoren.charakteristisch
+
+```python
+def charakteristisch(self) -> 'Teilfaktoren'
+```
+
+Derselbe Lastfall mit der charakteristischen Festigkeit – die
+veränderlichen Lasten 1.0-fach, wo sie γ_Q-fach zählen; im Erdbeben
+bleiben ψ_2 und k_h, wie sie sind.
 
 ### festigkeit
 
@@ -185,7 +220,7 @@ Wie sicher ein Gleitkörper ist, nach einem Verfahren und mit einer Festigkeit.
 
 - `verfahren: Lamellenverfahren`
 - `F: float` – Durch wie viel sich die Festigkeit noch teilen liesse – ∞, wo nichts treibt.
-- `E: float` – Was den Körper treibt, in kN/m: Σ (G + V) · sin α + Σ H · a / R, nach Janbu Σ (G + V) · tan α + Σ H – ohne was Wände und Anker halten.
+- `E: float` – Was den Körper treibt, in kN/m: Σ (G + V) · sin α + Σ H · a / R, nach Janbu Σ (G + V) · tan α + Σ H, im Erdbeben dazu, was A treibt – ohne was Wände und Anker halten.
 - `R: float` – Was ihn hält, Σ der Widerstände der Lamellen, in kN/m – bei Bishop und Janbu mit dem gefundenen F: F · (E − ΔR_d).
 - `anteile: Tuple[Anteil, ...]`
 - `schritte: Tuple[float, ...] = ()` – Bei Bishop und Janbu F nach jedem Einsetzen, mit dem F zuerst, mit dem sie beginnen: nach Fellenius, mit n_α = 1.
@@ -217,22 +252,32 @@ def lasten(k: Gleitkoerper, f: Teilfaktoren) -> List[float]
 
 Was auf jeder Lamelle lotrecht lastet, in kN/m: G + V + γ_Q · Q.
 
+### erdbebenkraefte
+
+```python
+def erdbebenkraefte(k: Gleitkoerper, f: Teilfaktoren) -> List[Tuple[float, float]]
+```
+
+Je Lamelle die Ersatzkraft des Erdbebens A und was sie den Körper
+treibt, beides in kN/m – siehe Dateikopf; ohne Erdbeben je null.
+
 ### treibend
 
 ```python
 def treibend(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren=CHARAKTERISTISCH) -> float
 ```
 
-Was den Körper treibt, in kN/m, mit den Lasten nach `f` – siehe
-Dateikopf: nach Janbu waagrecht, sonst um den Mittelpunkt seines Kreises.
+Was den Körper treibt, in kN/m, im Lastfall `f` – siehe Dateikopf:
+nach Janbu waagrecht, sonst um den Mittelpunkt seines Kreises.
 
 ### _treibend
 
 ```python
-def _treibend(k: Gleitkoerper, W: List[float], verfahren: Lamellenverfahren) -> float
+def _treibend(k: Gleitkoerper, W: List[float], beben: List[Tuple[float, float]], verfahren: Lamellenverfahren) -> float
 ```
 
-Wie [[opencivil.boeschung.verfahren#treibend|treibend]], mit den Lasten `W` je Lamelle; das Wasser an den Enden, wie der Körper es sieht.
+Wie [[opencivil.boeschung.verfahren#treibend|treibend]], mit den Lasten `W` und den Kräften des Erdbebens
+`beben` je Lamelle; das Wasser an den Enden, wie der Körper es sieht.
 
 ### sicherheit
 
@@ -240,9 +285,8 @@ Wie [[opencivil.boeschung.verfahren#treibend|treibend]], mit den Lasten `W` je L
 def sicherheit(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren, halt: float=0.0) -> Sicherheit
 ```
 
-Wie sicher der Gleitkörper `k` ist, nach `verfahren` mit der
-Festigkeit und den Lasten nach `f` – mit `halt`, was Wände und
-Anker halten, ΔR_d in kN/m.
+Wie sicher der Gleitkörper `k` ist, nach `verfahren` im Lastfall
+`f` – mit `halt`, was Wände und Anker halten, ΔR_d in kN/m.
 
 ### zahl
 
@@ -256,31 +300,33 @@ die Anteile der Lamellen: so rechnet die Suche Tausende von Kreisen.
 ### _gesucht
 
 ```python
-def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float], verfahren: Lamellenverfahren, E: float) -> Tuple[float, float, Tuple[float, ...], bool]
+def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float], A: List[float], verfahren: Lamellenverfahren, E: float) -> Tuple[float, float, Tuple[float, ...], bool]
 ```
 
 F, wie das Verfahren es findet: nach Fellenius auf einmal, nach Bishop
 ab dem F nach Fellenius Schritt um Schritt, nach Janbu ab n_α = 1 –
 dazu das F, mit dem zuletzt eingesetzt wurde, die Folge der Schritte und
 ob das Verfahren fertig wurde. `E` ist, was treibt, ohne was Wände und
-Anker halten: E − ΔR_d.
+Anker halten: E − ΔR_d; `A` je Lamelle die Kraft des Erdbebens.
 
 ### _anteile
 
 ```python
-def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float], verfahren: Lamellenverfahren, F: float) -> Tuple[Anteil, ...]
+def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float], A: List[float], verfahren: Lamellenverfahren, F: float) -> Tuple[Anteil, ...]
 ```
 
-Was jede Lamelle beiträgt, mit den Lasten `W` – nach Bishop und Janbu mit `F` in m_α und n_α.
+Was jede Lamelle beiträgt, mit den Lasten `W` und, nach Fellenius, der
+Kraft des Erdbebens `A` – nach Bishop und Janbu mit `F` in m_α und n_α.
 
 ### _fellenius
 
 ```python
-def _fellenius(l: Lamelle, W: float, c: float, tan_phi: float) -> Tuple[float, bool]
+def _fellenius(l: Lamelle, W: float, A: float, c: float, tan_phi: float) -> Tuple[float, bool]
 ```
 
-Der Widerstand einer Lamelle nach Fellenius, mit `W` = G + V auf ihr,
-und ob das Porenwasser die Reibung aufhebt.
+Der Widerstand einer Lamelle nach Fellenius, mit `W` = G + V auf ihr
+und der Kraft des Erdbebens `A`, und ob das Porenwasser die Reibung
+aufhebt.
 
 ### _zaehler
 
@@ -373,7 +419,5 @@ Die Nummern der Lamellen, ab 1, an denen das Porenwasser die Reibung aufhebt.
 - [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.suche]]
 - [[opencivil.boeschung.werk]]
-- [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.boeschung]]
-- [[opencivil.web.api]]
 - [[opencivil.web.boeschungsdaten]]

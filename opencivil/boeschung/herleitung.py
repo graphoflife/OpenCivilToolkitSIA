@@ -3,11 +3,12 @@ opencivil/boeschung/herleitung.py -- wie eine Böschung ihre Rechnung aufschreib
 
 VERANTWORTUNG:
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
-Boden (:func:`schichttabelle`), ihr Grundwasser, ihre Gleitkreise und
-Gleitpolygone von Hand, die ausgeschlossenen Kreise, die Suchraster, die
-Lasten, Wände und Anker --
-zuletzt die Meldungen: rot, was falsch ist, sonst als Hinweis; die Hinweise
-an einem Raster erst bei seinem Nachweis. Dazu, was im Bericht über ihrer
+Boden (:func:`schichttabelle`), ihr Grundwasser und seine rasche Absenkung,
+ihre Gleitkreise und Gleitpolygone von Hand, die ausgeschlossenen Kreise,
+die Suchraster, die Lasten, Wände und Anker, dann die Meldungen: rot, was
+falsch ist, sonst als Hinweis; die Hinweise an einem Raster erst bei seinem
+Nachweis. Zuletzt, mit Erdbeben, woher seine Ersatzkraft kommt
+(:func:`~opencivil.boeschung.erdbeben.schreiben`). Dazu, was im Bericht über ihrer
 Nachweistabelle steht (:func:`angaben`, :func:`gleittabelle`). Die Lamellen
 je Gleitkörper und die Suchen je Raster schreibt der Nachweis
 (:mod:`~opencivil.boeschung.nachweis`).
@@ -23,10 +24,11 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, List, Optional, Tuple
 
+from opencivil.boeschung import erdbeben
 from opencivil.boeschung.modell import WANDWERTE, WERTE, Boeschung, Gleitkreis, Linie, Suchraster, Wand
 from opencivil.boeschung.verfahren import Lamellenverfahren
 from opencivil.core.latex import Mathe, Zelle, als_text, fest
-from opencivil.core.protokoll import GleichungBlock, Protokoll, TabellenBlock
+from opencivil.core.protokoll import GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte
 
 if TYPE_CHECKING:
     from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis
@@ -45,8 +47,12 @@ SPALTEN = (("gamma", r"\gamma\ [\mathrm{kN/m^3}]", 1),
            ("s_u", r"s_{u,k}\ [\mathrm{kPa}]", 1))
 
 
-def schreiben(p: Protokoll, befund: "Boeschungsbefund") -> None:
-    """Die ganze Herleitung -- nichts davon geht in den Befund ein, also still gar keine."""
+def schreiben(p: Protokoll, befund: "Boeschungsbefund", basis: str) -> None:
+    """
+    Die ganze Herleitung -- nichts davon geht in den Befund ein, also still
+    gar keine. ``basis``: die Kennung der Böschung, unter der die
+    Zwischenwerte des Erdbebens stehen.
+    """
     if p.still:
         return
     p.annahme(ANNAHME)
@@ -54,7 +60,7 @@ def schreiben(p: Protokoll, befund: "Boeschungsbefund") -> None:
     if b.schichten:
         kopf, zeilen = schichttabelle(b)
         p.tabelle(kopf, zeilen, titel="Schichten")
-    p.text(_grundwasser(b.grundwasser))
+    p.text(_grundwasser(b))
     for kreise, titel in ((b.gleitkreise, "Gleitkreise von Hand"),
                           (b.ausschluesse, "Ausgeschlossene Gleitkreise")):
         if kreise:
@@ -77,6 +83,9 @@ def schreiben(p: Protokoll, befund: "Boeschungsbefund") -> None:
     # Die grauen Hinweise an einem Raster stehen bei seinem Nachweis, nicht schon hier.
     for meldung in befund.meldungen + [m for m in befund.zu_teilen if m.fehler]:
         (p.warnung if meldung.fehler else p.hinweis)(meldung.text)
+    if befund.ersatzkraft is not None:
+        p.titel("Erdbeben", ebene=3)
+        erdbeben.schreiben(p, Zwischenwerte(f"{basis}.erdbeben"), befund.ersatzkraft)
 
 
 def _teile(p: Protokoll, b: Boeschung) -> None:
@@ -161,31 +170,52 @@ def _hoehen(linie: Linie) -> Zelle:
     return _von_bis(min(ys), max(ys))
 
 
-def _grundwasser(spiegel: tuple) -> str:
-    """Ob und wo das Grundwasser steht, als Satz."""
-    if not spiegel:
+#: Was nach einer raschen Absenkung im Boden gilt, in eigenen Worten -- nach Vorgabe, nicht nachgeschlagen.
+ABSENKUNG = (
+    "Das freie Wasser sinkt bis dorthin, das Wasser im Boden folgt nicht so rasch. Der "
+    "Porenwasserdruck gilt darum vom Gelände an, wo dieses zwischen den beiden Spiegeln liegt; "
+    "tiefer vom abgesenkten Spiegel, höher vom Spiegel vor der Absenkung (nach Vorgabe, nicht "
+    "nachgeschlagen). Gerechnet ist nur der Zustand nach der Absenkung.")
+
+
+def _grundwasser(b: Boeschung) -> str:
+    """Ob und wo das Grundwasser steht, als Satz -- mit der raschen Absenkung, wo sie gezeichnet ist."""
+    if not b.grundwasser:
         return "Ohne Grundwasser."
-    w = spiegel[0]
+    satz = f"Grundwasserspiegel {_spiegel(b.grundwasser[0])}."
+    if b.absenkung:
+        satz += f" Rasch abgesenkt auf {_spiegel(b.absenkung[0])}: {ABSENKUNG}"
+    return satz
+
+
+def _spiegel(w: Linie) -> str:
+    """Ein Spiegel mit Namen und Höhe: «GW1, auf y = 4.00 m»."""
     ys = [y for _, y in w.punkte]
     if not ys:
-        return f"Grundwasserspiegel {w.name}."
+        return w.name
     wo = (f"auf y = {ort(min(ys))} m" if max(ys) - min(ys) < 0.005
           else f"zwischen y = {ort(min(ys))} und {ort(max(ys))} m")
-    return f"Grundwasserspiegel {w.name}, {wo}."
+    return f"{w.name}, {wo}"
 
 
 def angaben(befund: "Boeschungsbefund") -> GleichungBlock:
-    """Was im Bericht über der Tabelle steht: die Verfahren und die Faktoren des Nachweises."""
-    f, b = befund.faktoren, befund.boeschung
+    """
+    Was im Bericht über der Tabelle steht: die Verfahren und die Faktoren
+    des Nachweises, mit Erdbeben dazu k_h und ψ_2.
+    """
+    f, b, e = befund.faktoren, befund.boeschung, befund.ersatzkraft
     kreise, janbu = befund.verfahren.beschriftung, Lamellenverfahren.JANBU.beschriftung
     verfahren = (f"Kreise nach {kreise}, Polygone nach {janbu}" if b.mit_kreisen and b.mit_polygonen
                  else janbu if b.mit_polygonen else kreise)
-    text = f"{verfahren}, Festigkeit mit Bemessungswerten"
+    text = f"{verfahren}, Festigkeit mit Bemessungswerten" + (", auch im Erdbeben" if e else "")
     lasten = rf"\gamma_Q = {f.gamma_Q:.2f} \quad " if b.mit_veraenderlichen else ""
+    beben = ""
+    if e is not None:
+        beben = rf" \quad k_h = {e.k_h:.3f}" + (rf" \quad \psi_2 = {e.psi_2:.2f}" if b.mit_veraenderlichen else "")
     return GleichungBlock(
         latex=(rf"{als_text(text)} \qquad \gamma_{{\varphi}} = {f.gamma_phi:.2f} \quad "
                rf"\gamma_c = {f.gamma_c:.2f} \quad \gamma_{{cu}} = {f.gamma_cu:.2f} \quad "
-               rf"{lasten}\gamma_R = {befund.gamma_R:.2f}"),
+               rf"{lasten}\gamma_R = {befund.gamma_R:.2f}{beben}"),
         titel="Angaben zur Böschung")
 
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8e886f01b605
+erzeugt: be040d75cdbd
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Die Böschung, wie sie gezeichnet ist ([[opencivil.boeschung.modell#Boeschung|Boeschung]]): ihre Schichten,
 je mit der Linie ihrer Oberkante und ihrem Boden ([[opencivil.boeschung.modell#Schicht|Schicht]],
 [[opencivil.boeschung.modell#Boden|Boden]]), ihr Grundwasserspiegel, auch eine Linie ([[opencivil.boeschung.modell#Linie|Linie]]),
-die Gleitkreise von Hand ([[opencivil.boeschung.modell#Gleitkreis|Gleitkreis]]), die Gleitpolygone von Hand
+der Spiegel nach einer raschen Absenkung, die Gleitkreise von Hand ([[opencivil.boeschung.modell#Gleitkreis|Gleitkreis]]), die Gleitpolygone von Hand
 – Gleitflächen als Polygonzug, wieder Linien –, die Raster, in denen die
 Suche beginnt ([[opencivil.boeschung.modell#Suchraster|Suchraster]]), die Kreise, deren Gleitkörper sie
 ausschliesst, die Lasten auf dem Gelände ([[opencivil.boeschung.modell#Last|Last]]), die Wände
@@ -36,6 +36,21 @@ Eine Linie geht von einem Rand zum anderen, von links oder von rechts
 gezeichnet. Senkrecht springen darf sie – an einer Wand, einer Stufe –,
 zurück laufen nicht: einen Überhang rechnet das Werkzeug nicht
 ([[opencivil.boeschung.pruefen|pruefen]]).
+
+
+## DIE RASCHE ABSENKUNG
+
+Sinkt das Wasser vor einer Böschung rasch, etwa in einem Stausee, bleibt
+der Boden gesättigt, und sein Porenwasser fliesst nicht so schnell ab. Der
+Spiegel bleibt darum im Hang, wo er vor der Absenkung war, und sinkt nur
+dort, wo zuvor Wasser über dem Gelände stand: bis auf das Gelände, oder
+bis auf den Spiegel nach der Absenkung, wo dieser noch darüber liegt. So
+fällt mit dem Wasser über dem Gelände auch der Porenwasserdruck darunter um
+sein Gewicht ([[opencivil.boeschung.modell#Boeschung.wasserspiegel|Boeschung.wasserspiegel]]) – nach Vorgabe, nicht
+nachgeschlagen: das Buch nennt die rasche Absenkung als Ursache eines
+Porenwasserüberdrucks (Kap. 9.1.4), ohne zu sagen, wie man ihn rechnet; so
+gerechnet, liegt er auf der sicheren Seite. Gerechnet wird nur der Zustand
+nach der Absenkung; den davor rechnet dieselbe Böschung ohne sie.
 
 
 ## LASTEN, WÄNDE UND ANKER
@@ -434,6 +449,7 @@ Die Böschung im Schnitt: ihre Schichten und ihr Grundwasser, wie gezeichnet.
 - `lasten: Tuple[Last, ...] = ()`
 - `waende: Tuple[Wand, ...] = ()`
 - `anker: Tuple[Anker, ...] = ()`
+- `absenkung: Tuple[Linie, ...] = ()` – Der Spiegel nach einer raschen Absenkung – einer, oder keiner; nur mit Grundwasserspiegel.
 
 #### Boeschung.mit_kreisen
 
@@ -493,7 +509,11 @@ Wo das Gelände bei `x` liegt: die höchste Linie dort – None neben dem Schnit
 def wasserspiegel(self, x: float) -> Optional[float]
 ```
 
-Wo der Grundwasserspiegel bei `x` liegt, in m – None ohne ihn.
+Wo das Grundwasser bei `x` steht, wie es zählt, in m – None ohne
+Grundwasserspiegel. Nach einer raschen Absenkung bleibt es, wo es
+war, ausser wo es über dem Gelände stand: dort sinkt es bis auf das
+Gelände, höchstens bis auf den Spiegel nach der Absenkung – siehe
+Dateikopf.
 
 #### Boeschung.gelaendelinie
 
@@ -513,10 +533,10 @@ es senkrecht springt. Leer ohne Schicht.
 def stellen(self) -> Tuple[float, ...]
 ```
 
-Wo eine Linie knickt oder zwei sich kreuzen, Schichten und
-Grundwasser, und wo eine Last beginnt oder endet: x jeder solchen
+Wo eine Linie knickt oder zwei sich kreuzen, Schichten, Grundwasser
+und Absenkung, und wo eine Last beginnt oder endet: x jeder solchen
 Stelle, in m, aufsteigend – zwischen zwei von ihnen ist jede Linie
-gerade und die Last gleich.
+gerade, auch der Spiegel, wie er zählt, und die Last gleich.
 
 #### Boeschung.schicht_bei
 
@@ -579,6 +599,7 @@ x des Punktes, in dem sich die Strecken a–b und c–d kreuzen – None, wenn n
 
 ## Gebraucht von
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.lamellen]]

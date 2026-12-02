@@ -4,7 +4,8 @@
  * Gezeichnet wird die Böschung im Schnitt, in Metern, x nach rechts und y
  * nach oben: je Schicht die Linie ihrer Oberkante, als Linienzug Punkt um
  * Punkt von einem Rand des Schnitts zum anderen, und der
- * Grundwasserspiegel ebenso. Senkrecht springen darf eine Linie, zurück
+ * Grundwasserspiegel ebenso -- dazu, für eine rasche Absenkung, der Spiegel,
+ * wie das Wasser danach steht. Senkrecht springen darf eine Linie, zurück
  * laufen nicht -- das sagt der Kern. Alles hängt an Knoten (`verbunden`):
  * wer den Fuss der Böschung verschiebt, verschiebt ihn in jeder Linie, die
  * durch ihn geht.
@@ -74,6 +75,7 @@ const NAMEN = {
   gleitkreise: ['Gleitkreis', 'Gleitkreise'],
   polygone: ['Gleitpolygon', 'Gleitpolygone'],
   grundwasser: ['Grundwasserspiegel', 'Grundwasserspiegel'],
+  absenkung: ['Absenkung', 'Absenkungen'],
   schichten: ['Schicht', 'Schichten'],
   raster: ['Suchraster', 'Suchraster'],
   lasten: ['Last', 'Lasten'],
@@ -85,15 +87,16 @@ const NAMEN = {
  * Die Arten der Böschung, ihre Vorsilben vom Kern (`VORSILBEN` in
  * opencivil/projekt/boeschung.py). Der Gleitkreis zuerst: ein Klick auf
  * seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt.
- * Lasten, Wände, Anker, das Gleitpolygon und der Grundwasserspiegel vor
- * den Schichten: liegen sie auf einer ihrer Linien, trifft ein Klick sie.
+ * Lasten, Wände, Anker, das Gleitpolygon, der Grundwasserspiegel und die
+ * Absenkung vor den Schichten: liegen sie auf einer ihrer Linien, trifft
+ * ein Klick sie.
  * Das Suchraster zuletzt: eine Fläche trifft ein Klick nur, wo kein Punkt
  * und keine Linie liegt.
  */
 function arten() {
   const vorsilben = katalog('boeschung', 'vorsilben');
   return [['gleitkreise', 'punkt'], ['lasten', 'linie'], ['waende', 'linie'], ['anker', 'linie'],
-    ['polygone', 'zug'], ['grundwasser', 'zug'], ['schichten', 'zug'], ['raster', 'flaeche']]
+    ['polygone', 'zug'], ['grundwasser', 'zug'], ['absenkung', 'zug'], ['schichten', 'zug'], ['raster', 'flaeche']]
     .map(([liste, form], rang) => ({
       liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
     }));
@@ -107,6 +110,9 @@ const EINSTELLUNG = {
         + 'die oberste ist das Gelände' },
     { name: 'grundwasser', text: 'Grundwasser', zeichen: 'cad-grundwasser', taste: 'w', form: 'zug',
       titel: 'Grundwasser – der Spiegel, Punkt um Punkt von einem Rand des Schnitts zum anderen' },
+    { name: 'absenkung', text: 'Absenkung', zeichen: 'cad-absenkung', taste: 'n', form: 'zug',
+      titel: 'Absenkung – der Spiegel nach einer raschen Absenkung, Punkt um Punkt von Rand zu Rand, '
+        + 'nirgends höher als das Grundwasser' },
     { name: 'gleitkreis', text: 'Gleitkreis', zeichen: 'cad-gleitkreis', taste: 'g', form: 'knoten',
       titel: 'Gleitkreis – seinen Mittelpunkt setzen; den Radius gibt das Feld r in der Leiste' },
     { name: 'gleitpolygon', text: 'Gleitpolygon', zeichen: 'cad-gleitpolygon', taste: 'p', form: 'zug',
@@ -134,8 +140,8 @@ const EINSTELLUNG = {
 
 /** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
 const LISTE_VON = {
-  schicht: 'schichten', grundwasser: 'grundwasser', gleitkreis: 'gleitkreise', gleitpolygon: 'polygone',
-  raster: 'raster', last: 'lasten', wand: 'waende', anker: 'anker',
+  schicht: 'schichten', grundwasser: 'grundwasser', absenkung: 'absenkung', gleitkreis: 'gleitkreise',
+  gleitpolygon: 'polygone', raster: 'raster', last: 'lasten', wand: 'waende', anker: 'anker',
 };
 
 /** Um wie viel die Pfeile eines Feldes des Bodens die Zahl ändern. */
@@ -164,6 +170,7 @@ function vorgabenNeu() {
   return {
     schichten: vorlage('boeschungsschicht'),
     grundwasser: vorlage('grundwasser'),
+    absenkung: vorlage('absenkung'),
     gleitkreise: vorlage('gleitkreis'),
     polygone: vorlage('gleitpolygon'),
     raster: vorlage('suchraster'),
@@ -218,9 +225,9 @@ function linieAnlegen(a, z, von, bis, werkzeug) {
 }
 
 /**
- * Ein Linienzug wird eine Schicht, ein Grundwasserspiegel oder ein
- * Gleitpolygon, ein Viereck ein Suchraster -- nach der Vorlage des
- * Werkzeugs.
+ * Ein Linienzug wird eine Schicht, ein Grundwasserspiegel, eine Absenkung
+ * oder ein Gleitpolygon, ein Viereck ein Suchraster -- nach der Vorlage
+ * des Werkzeugs.
  */
 function listeAnlegen(a, z, knoten, werkzeug) {
   return anlegen(a, z, LISTE_VON[werkzeug], { knoten });
@@ -417,7 +424,7 @@ function ankerFelder(_, wert, setzen) {
   return ANKERFELDER.map(([feld, schritt, titel]) => zahlzeile('boeschungsanker', feld, schritt, wert, setzen, titel));
 }
 
-/** Die Felder je Werkzeug für das, was es als Nächstes anlegt -- der Grundwasserspiegel hat keine. */
+/** Die Felder je Werkzeug für das, was es als Nächstes anlegt -- die Spiegel des Wassers haben keine. */
 const NEU = {
   schicht: bodenFelder, gleitkreis: radiusFelder, raster: rasterFelder, last: lastFelder, wand: wandFelder,
   anker: ankerFelder,
@@ -436,13 +443,14 @@ function neuEigenschaften(a, werkzeug) {
 
 /**
  * Was gewählt ist (cad_app.js): Knoten mit ihrer Lage, Schichten mit ihrem
- * Boden, der Grundwasserspiegel, Gleitkreise mit ihrem Radius,
+ * Boden, der Grundwasserspiegel und die Absenkung, Gleitkreise mit ihrem Radius,
  * Gleitpolygone, Suchraster mit ihren Mittelpunkten und Radien, Lasten,
  * Wände und Anker mit ihren Werten.
  */
 function eigenschaften(a) {
   return auswahlEigenschaften(a, {
-    schichten: schichtEigenschaften, grundwasser: wasserEigenschaften, gleitkreise: kreisEigenschaften,
+    schichten: schichtEigenschaften, grundwasser: spiegelEigenschaften('grundwasser', GRUNDWASSER),
+    absenkung: spiegelEigenschaften('absenkung', ABSENKUNG), gleitkreise: kreisEigenschaften,
     polygone: polygonEigenschaften, raster: rasterEigenschaften, lasten: lastEigenschaften,
     waende: wandEigenschaften, anker: ankerEigenschaften,
   });
@@ -600,13 +608,18 @@ function schichtEigenschaften(a, z, kennungen) {
   };
 }
 
-/** Gewählte Grundwasserspiegel: ohne Felder, nur was der Kern zu ihnen sagt. */
-function wasserEigenschaften(a, z, kennungen) {
+/** Was unter einem gewählten Grundwasserspiegel steht, solange der Kern nichts zu ihm sagt. */
+const GRUNDWASSER = 'Unter dem Spiegel zählt jede Schicht gesättigt, mit γ_g. Seine Punkte verschiebt man mit V.';
+
+/** Ebenso unter einer Absenkung -- wie der Kern sie rechnet (opencivil/boeschung/modell.py). */
+const ABSENKUNG = 'Nach einer raschen Absenkung steht das freie Wasser bis hier; im Boden darüber folgt es nicht so '
+  + 'rasch, der Porenwasserdruck gilt dort vom Gelände an. Ihre Punkte verschiebt man mit V.';
+
+/** Gewählte Spiegel der Liste `liste`: ohne Felder, nur was der Kern zu ihnen sagt -- sonst `hinweis`. */
+const spiegelEigenschaften = (liste, hinweis) => (a, z, kennungen) => {
   const meldungen = meldungszeilen(a, kennungen);
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Grundwasserspiegel`,
-    inhalt: meldungen.length ? meldungen : [el('p.cad-hinweis-klein', {
-      text: 'Unter dem Spiegel zählt jede Schicht gesättigt, mit γ_g. Seine Punkte verschiebt man mit V.',
-    })],
+    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} ${NAMEN[liste][1]}`,
+    inhalt: meldungen.length ? meldungen : [el('p.cad-hinweis-klein', { text: hinweis })],
   };
-}
+};

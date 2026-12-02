@@ -1,5 +1,5 @@
 ---
-erzeugt: 55e67c5f66c9
+erzeugt: bd034caa0f63
 art: modul
 tags: [modul]
 ---
@@ -10,11 +10,12 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Die Böschung in Zahlen: was das Werkzeug annimmt, ihre Schichten mit ihrem
-Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Grundwasser, ihre Gleitkreise und
-Gleitpolygone von Hand, die ausgeschlossenen Kreise, die Suchraster, die
-Lasten, Wände und Anker –
-zuletzt die Meldungen: rot, was falsch ist, sonst als Hinweis; die Hinweise
-an einem Raster erst bei seinem Nachweis. Dazu, was im Bericht über ihrer
+Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Grundwasser und seine rasche Absenkung,
+ihre Gleitkreise und Gleitpolygone von Hand, die ausgeschlossenen Kreise,
+die Suchraster, die Lasten, Wände und Anker, dann die Meldungen: rot, was
+falsch ist, sonst als Hinweis; die Hinweise an einem Raster erst bei seinem
+Nachweis. Zuletzt, mit Erdbeben, woher seine Ersatzkraft kommt
+([[opencivil.boeschung.erdbeben#schreiben|schreiben]]). Dazu, was im Bericht über ihrer
 Nachweistabelle steht ([[opencivil.boeschung.herleitung#angaben|angaben]], [[opencivil.boeschung.herleitung#gleittabelle|gleittabelle]]). Die Lamellen
 je Gleitkörper und die Suchen je Raster schreibt der Nachweis
 ([[opencivil.boeschung.nachweis|nachweis]]).
@@ -31,10 +32,12 @@ kN/m – wie in der Maske.
 ### schreiben
 
 ```python
-def schreiben(p: Protokoll, befund: 'Boeschungsbefund') -> None
+def schreiben(p: Protokoll, befund: 'Boeschungsbefund', basis: str) -> None
 ```
 
-Die ganze Herleitung – nichts davon geht in den Befund ein, also still gar keine.
+Die ganze Herleitung – nichts davon geht in den Befund ein, also still
+gar keine. `basis`: die Kennung der Böschung, unter der die
+Zwischenwerte des Erdbebens stehen.
 
 ### _teile
 
@@ -105,10 +108,18 @@ Wie hoch eine Linie liegt: von ihrem tiefsten bis zu ihrem höchsten Punkt, in m
 ### _grundwasser
 
 ```python
-def _grundwasser(spiegel: tuple) -> str
+def _grundwasser(b: Boeschung) -> str
 ```
 
-Ob und wo das Grundwasser steht, als Satz.
+Ob und wo das Grundwasser steht, als Satz – mit der raschen Absenkung, wo sie gezeichnet ist.
+
+### _spiegel
+
+```python
+def _spiegel(w: Linie) -> str
+```
+
+Ein Spiegel mit Namen und Höhe: «GW1, auf y = 4.00 m».
 
 ### angaben
 
@@ -116,7 +127,8 @@ Ob und wo das Grundwasser steht, als Satz.
 def angaben(befund: 'Boeschungsbefund') -> GleichungBlock
 ```
 
-Was im Bericht über der Tabelle steht: die Verfahren und die Faktoren des Nachweises.
+Was im Bericht über der Tabelle steht: die Verfahren und die Faktoren
+des Nachweises, mit Erdbeben dazu k_h und ψ_2.
 
 ### gleittabelle
 
@@ -159,9 +171,11 @@ F auf zwei Stellen – ∞, wo nichts treibt.
 
 - `ANNAHME = 'Eine Böschung im Schnitt, eben gerechnet: je Meter quer zum Schnitt.…` – Was das Werkzeug annimmt, in eigenen Worten.
 - `SPALTEN = (('gamma', '\\gamma\\ [\\mathrm{kN/m^3}]', 1), ('gamma_g', '\\gamma_g…` – Die Spalten der Bodenwerte: Feld, Kopf der Tabelle, Stellen.
+- `ABSENKUNG = 'Das freie Wasser sinkt bis dorthin, das Wasser im Boden folgt nicht …` – Was nach einer raschen Absenkung im Boden gilt, in eigenen Worten – nach Vorgabe, nicht nachgeschlagen.
 
 ## Braucht
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]

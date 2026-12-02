@@ -1,5 +1,5 @@
 ---
-erzeugt: 556418eecf54
+erzeugt: 548833830282
 art: formel
 tags: [formel]
 normstelle: "Buch, Kap. 9.1.3"
@@ -11,6 +11,12 @@ normstelle: "Buch, Kap. 9.1.3"
 
 $$
 F = \frac{1}{E - \Delta R_d} \sum \left[c \cdot \Delta l + \left((G + V) \cdot \cos\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
+$$
+
+*In der Herleitung: «Schwedische Methode nach Fellenius»*
+
+$$
+F = \frac{1}{E - \Delta R_d} \sum \left[c \cdot \Delta l + \left((G + V) \cdot \cos\alpha - A \cdot \sin\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad \Delta l = \frac{\Delta x}{\cos\alpha}
 $$
 
 ## Im Code
@@ -39,3 +45,9 @@ zum Vergleich neben Bishop.
 
 $\Delta R_d$ ist, was Wände und Anker halten; es mindert, was treibt
 ([[Geländebruch, Grenzzustand Typ 3]]).
+
+Im Erdbeben drückt die Ersatzkraft $A$ die Lamelle waagrecht; ihr Anteil
+senkrecht zur Sohle ist $A \cdot \sin\alpha$. Wo die Sohle in der Richtung
+der Bewegung abfällt, hebt er die Lamelle von ihr ab und mindert die
+Normalkraft; am Fuss, wo die Sohle wieder ansteigt, drückt er sie an
+([[Ersatzkraft einer Lamelle im Erdbeben]]).

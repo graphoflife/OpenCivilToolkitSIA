@@ -16,8 +16,9 @@ E_d UND R_d:
 E_d ist die Summe der Kräfte, die den Gleitkörper treiben: sein Gewicht,
 ohne Faktor wie die Raumlast nach Tabelle 1, die Lasten darauf -- die
 ständigen 1.0-fach, die veränderlichen γ_Q-fach oder, wo es ungünstiger
-ist, gar nicht (:mod:`~opencivil.boeschung.rechner`) -- und das Wasser an
-seinen Enden: beim Kreis die Scherkräfte längs der Gleitfläche, aus den
+ist, gar nicht (:mod:`~opencivil.boeschung.rechner`) --, im Erdbeben die
+Ersatzkraft je Lamelle (:mod:`~opencivil.boeschung.erdbeben`) und das Wasser
+an seinen Enden: beim Kreis die Scherkräfte längs der Gleitfläche, aus den
 Momenten um seinen Mittelpunkt, beim Polygon nach Janbu die waagrechten
 Kräfte. ΔR_d ist, was Wände und Anker halten (:mod:`~opencivil.boeschung.halt`).
 R_d ist die Summe der Widerstände der Lamellen mit den Bemessungswerten der
@@ -40,13 +41,15 @@ from opencivil.boeschung.halt import (
     ETA, GAMMA_M, OHNE_BODEN, REFERENZ_ANKER, REFERENZ_DUEBEL, REFERENZ_ERDWIDERSTAND,
     REFERENZ_VERANKERUNG, Ankerhalt, Haltekraft, Wandhalt,
 )
+from opencivil.boeschung.erdbeben import REFERENZ_GL_23
 from opencivil.boeschung.herleitung import ort, punkte
 from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, Wasserdruck
 from opencivil.boeschung.modell import Gleitkreis
 from opencivil.boeschung.polygonsuche import ECKEN
 from opencivil.boeschung.suche import FEIN, beschreibung, gruende
 from opencivil.boeschung.verfahren import (
-    REFERENZ_GL_19, TEILER_MIN, Lamellenverfahren, Sicherheit, begrenzte, ohne_reibung, ziehende,
+    REFERENZ_GL_19, TEILER_MIN, Lamellenverfahren, Sicherheit, begrenzte, erdbebenkraefte, ohne_reibung,
+    ziehende,
 )
 from opencivil.boeschung.werk import Polygonsuchergebnis, Suchergebnis, am_rand, schnittrand
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
@@ -59,6 +62,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import WertDef, kennung_aus
 
 if TYPE_CHECKING:
+    from opencivil.boeschung.rechner import Rechner
     from opencivil.boeschung.werk import Boeschungsbefund, Boeschungsobjekt, Fall, Gleitergebnis
 
 #: Wie die Suche weitergeht, in eigenen Worten -- nach Vorgabe, nicht nachgeschlagen.
@@ -154,14 +158,14 @@ class Gelaendebruch(Teilnachweis):
 
     def ansatz(self, p: Protokoll, befund: "Boeschungsbefund") -> None:
         """Was für jeden Gleitkörper gilt, einmal vor ihnen -- für Kreise und Polygone, wo es sie gibt."""
-        b = befund.boeschung
+        b, beben = befund.boeschung, befund.ersatzkraft is not None
         p.erklaerung(ERKLAERUNG)
         p.ansatz(r"E_d \le R_d + \Delta R_d", titel="Bemessungskriterium des Grenzzustands Typ 3",
                  referenz=REFERENZ_GL_19, name="Geländebruch, Grenzzustand Typ 3")
         if b.mit_kreisen:
-            _kreisansatz(p, befund.verfahren)
+            _kreisansatz(p, befund.verfahren, beben)
         if b.mit_polygonen:
-            p.ansatz(r"E = \sum (G + V) \cdot \tan\alpha + \sum H",
+            p.ansatz(r"E = \sum (G + V) \cdot \tan\alpha" + (r" + \sum A" if beben else "") + r" + \sum H",
                      titel="Was den Gleitkörper waagrecht treibt, nach Janbu", referenz=KAP_JANBU,
                      name="Treibende Kräfte eines Gleitpolygons")
             p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \frac{c \cdot \Delta x + (G + V - u \cdot "
@@ -175,9 +179,12 @@ class Gelaendebruch(Teilnachweis):
                "dort ohne Porenwasserdruck. Ohne Wand und Anker ist ΔR_d = 0.")
         if b.lasten:
             p.text("V ist alles, was auf einer Lamelle lastet: das Wasser über dem Gelände, die "
-                   "ständigen Lasten 1.0-fach und die veränderlichen γ_Q-fach. Ist ein Gleitkörper "
+                   "ständigen Lasten 1.0-fach und die veränderlichen γ_Q-fach"
+                   + (", im Erdbeben ψ_2-fach" if beben else "") + ". Ist ein Gleitkörper "
                    "ohne die veränderlichen ungünstiger, zählt dieser Lastfall – alle zusammen oder "
                    "keine, nach Vorgabe, nicht nachgeschlagen.")
+        if beben:
+            _bebenansatz(p)
         _haltansatz(p, b.anker, b.waende)
 
     def fall(self, p: Protokoll, befund: "Boeschungsbefund", fall: "Fall") -> Gleitausgang:
@@ -260,7 +267,7 @@ class Gelaendebruch(Teilnachweis):
         for w in koerper.wasserdruecke:
             p.text(_wasser(koerper, w))
         if len(k.lastfaelle) > 1:
-            p.text(_lastfaelle(k))
+            p.text(_lastfaelle(k, befund.rechner))
         kopf, zeilen = lamellentabelle(koerper, s)
         p.tabelle(kopf, zeilen, titel=f"Lamellen von {name}, {s.verfahren.beschriftung}")
         _grenzen(p, s)
@@ -281,7 +288,7 @@ class Gelaendebruch(Teilnachweis):
                       "Widerstandsbeiwert")
         R_d = zw.wert("R_d", "R_d", Groesse(s.R / befund.gamma_R, KN_PRO_M), 1,
                       "Scherwiderstand, Bemessungswert")
-        p.wert(E, titel=_treibend(koerper))
+        p.wert(E, titel=_treibend(koerper, s.faktoren.erdbeben))
         p.formel(R_d, r"\frac{@R}{@gamma_R}", {"R": R, "gamma_R": g_R},
                  titel="Scherwiderstand längs der Gleitfläche, Summe der Spalte R_i durch γ_R",
                  referenz="SIA 267:2013, 5.3.5.1, Gl. (11)",
@@ -296,16 +303,17 @@ class Gelaendebruch(Teilnachweis):
         v = Vergleich(einwirkung, R_d)
         v.bedingung(p, "Einwirkung gegen Widerstand")
         v.zeile(p, self.d_ausnutzung[name])
-        p.text(_auskunft(k))
+        p.text(_auskunft(k, befund.boeschung.mit_veraenderlichen))
         wer = "E_d − ΔR_d" if k.halt else "E_d"
         return Gleitausgang(fall=name, ausgang=v, begruendung=(
             f"R_d = {R_d.formatiert()} kN/m {'≥' if v.erfuellt else '<'} {wer} = "
             f"{einwirkung.formatiert()} kN/m, {s.verfahren.beschriftung} mit F = {s.F:.2f}."))
 
 
-def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren) -> None:
-    """Die Formeln der Gleitkreise: was treibt und das gewählte Verfahren."""
-    p.ansatz(r"E = \sum (G + V) \cdot \sin\alpha + \sum H \cdot \frac{a}{R}",
+def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren, beben: bool) -> None:
+    """Die Formeln der Gleitkreise: was treibt und das gewählte Verfahren -- ``beben``: mit Erdbeben."""
+    p.ansatz(r"E = \sum (G + V) \cdot \sin\alpha" + (r" + \sum A \cdot \frac{a_A}{R}" if beben else "")
+             + r" + \sum H \cdot \frac{a}{R}",
              titel="Was den Gleitkörper längs der Gleitfläche treibt",
              referenz=KAP_FELLENIUS, name="Treibende Kräfte eines Gleitkreises")
     if verfahren is Lamellenverfahren.BISHOP:
@@ -315,11 +323,23 @@ def _kreisansatz(p: Protokoll, verfahren: Lamellenverfahren) -> None:
                  titel="Vereinfachtes Verfahren nach Bishop", referenz=KAP_BISHOP,
                  name="Sicherheit eines Gleitkreises nach Bishop")
     else:
+        quer = r" - A \cdot \sin\alpha" if beben else ""
         p.ansatz(r"F = \frac{1}{E - \Delta R_d} \sum \left[c \cdot \Delta l + \left((G + V) "
-                 r"\cdot \cos\alpha - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad "
+                 rf"\cdot \cos\alpha{quer} - u \cdot \Delta l\right) \cdot \tan\varphi\right] \qquad "
                  r"\Delta l = \frac{\Delta x}{\cos\alpha}",
                  titel="Schwedische Methode nach Fellenius", referenz=KAP_FELLENIUS,
                  name="Sicherheit eines Gleitkreises nach Fellenius")
+
+
+def _bebenansatz(p: Protokoll) -> None:
+    """Wie das Erdbeben an einer Lamelle zählt -- einmal vor den Gleitkörpern."""
+    p.ansatz(r"A = k_h \cdot G + k_h \cdot V_A", titel="Waagrechte Ersatzkraft einer Lamelle im Erdbeben",
+             referenz=REFERENZ_GL_23, name="Ersatzkraft einer Lamelle im Erdbeben")
+    p.text("Im Erdbeben rechnet jeder Gleitkörper zusätzlich so: jede Lamelle trägt waagrecht A, in "
+           "der Richtung, in die er rutscht – k_h · G im Schwerpunkt ihres Bodens, k_h · V_A am "
+           "Gelände, V_A die Lasten auf ihr ohne das Wasser über dem Gelände. Beim Kreis zählt ihr "
+           "Moment um den Mittelpunkt, A · a_A / R. Bishop und Janbu halten jede Lamelle lotrecht im "
+           "Gleichgewicht, dort treibt A nur; nach Fellenius zählt A auch quer zur Gleitfläche.")
 
 
 def _haltansatz(p: Protokoll, anker: Sequence, waende: Sequence) -> None:
@@ -391,13 +411,24 @@ def _wandtext(h: Wandhalt) -> str:
             f"{h.delta_R:.1f} kN/m.")
 
 
-def _lastfaelle(k: "Gleitergebnis") -> str:
-    """Wie sicher der Gleitkörper mit und ohne die veränderlichen Lasten ist, und welcher Lastfall zählt."""
-    mit, ohne = k.lastfaelle
-    zaehlt = "mit ihnen" if k.bemessung is mit else "ohne sie"
-    return (f"Zwei Lastfälle: mit den veränderlichen Lasten, γ_Q = {mit.faktoren.gamma_Q:.2f}, ist "
-            f"F = {_f(mit.F)}, ohne sie F = {_f(ohne.F)}. Es zählt der ungünstigere, {zaehlt}; für ihn "
+#: Wie viele Lastfälle, als Wort.
+ZAHLWORT = {2: "Zwei", 3: "Drei", 4: "Vier"}
+
+
+def _lastfaelle(k: "Gleitergebnis", rechner: "Rechner") -> str:
+    """
+    Wie sicher der Gleitkörper in jedem Lastfall ist -- ohne und im
+    Erdbeben, je mit und ohne die veränderlichen Lasten, wo es sie gibt --
+    und welcher zählt: «Vier Lastfälle – ohne Erdbeben, mit den
+    veränderlichen Lasten γ_Q-fach: F = 1.51; …».
+    """
+    namen = [rechner.lastfall(s.faktoren) for s in k.lastfaelle]
+    zaehlt = next(n for n, s in zip(namen, k.lastfaelle) if s is k.bemessung)
+    liste = "; ".join(f"{n}: F = {_f(s.F)}" for n, s in zip(namen, k.lastfaelle))
+    welcher = "ungünstigere" if len(namen) == 2 else "ungünstigste"
+    return (f"{ZAHLWORT[len(namen)]} Lastfälle – {liste}. Es zählt der {welcher}, {zaehlt}; für ihn "
             f"gelten die Zahlen hier.")
+
 
 
 def _lage(f: Gleitflaeche) -> str:
@@ -421,12 +452,14 @@ def _wasser(k: Gleitkoerper, w: Wasserdruck) -> str:
             f"H = {w.H:.1f} kN/m, angreifend auf y = {ort(w.y)} m, {wie}.")
 
 
-def _treibend(k: Gleitkoerper) -> str:
-    """Woher die treibenden Kräfte kommen: aus welcher Spalte der Tabelle, und das Wasser."""
+def _treibend(k: Gleitkoerper, beben: bool) -> str:
+    """Woher die treibenden Kräfte kommen: aus welchen Spalten der Tabelle, und das Wasser."""
     if k.kreis:
         return ("Treibende Scherkräfte, Summe der Spalte (G + V) · sin α"
+                + (" und der Spalte A · a_A / R" if beben else "")
                 + (", dazu H · a / R des Wassers an den Enden" if k.wasserdruecke else ""))
     return ("Treibende Kräfte, waagrecht, Summe der Spalte (G + V) · tan α"
+            + (" und der Spalte A" if beben else "")
             + (", dazu H des Wassers an den Enden, gegen die Bewegung negativ"
                if k.wasserdruecke else ""))
 
@@ -436,9 +469,17 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple:
     Kopf und Zeilen der Lamellen: wo, wie breit und geneigt, was sie wiegen
     und tragen, die Festigkeit an ihrer Sohle -- V und u nur, wo es sie gibt,
     V mit den veränderlichen Lasten im Lastfall von ``s``, m_α nur bei
-    Bishop, n_α nur bei Janbu. Die letzte Zeile summiert.
+    Bishop, n_α nur bei Janbu; im Erdbeben dazu die Ersatzkraft A und, beim
+    Kreis, was sie treibt. Die letzte Zeile summiert.
     """
     V = [l.V + s.faktoren.gamma_Q * l.Q for l in k.lamellen]
+    beben = erdbebenkraefte(k, s.faktoren) if s.faktoren.erdbeben else []
+    # Im Erdbeben: A je Lamelle und, beim Kreis, was A treibt -- nach Janbu ist das A selbst.
+    bebenkopf = ([Mathe(r"A\ [\mathrm{kN/m}]")]
+                 + ([Mathe(r"A \cdot a_A / R\ [\mathrm{kN/m}]")] if k.kreis else [])) if beben else []
+
+    def bebenzellen(a: float, t: float) -> List[Zelle]:
+        return [Mathe(fest(a, 1))] + ([Mathe(fest(t, 1))] if k.kreis else [])
     mit_v = any(v > 0.0 for v in V)
     mit_u = any(l.u > 0.0 for l in k.lamellen)
     janbu = s.verfahren is Lamellenverfahren.JANBU
@@ -452,7 +493,7 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple:
         *([Mathe(r"u\ [\mathrm{kPa}]")] if mit_u else []),
         "Schicht", Mathe(r"c\ [\mathrm{kPa}]"), Mathe(r"\tan\varphi"),
         *([Mathe(teiler)] if teiler else []),
-        Mathe(rf"(G + V) \cdot {trieb}\ [\mathrm{{kN/m}}]"), Mathe(r"R_i\ [\mathrm{kN/m}]")]
+        Mathe(rf"(G + V) \cdot {trieb}\ [\mathrm{{kN/m}}]"), *bebenkopf, Mathe(r"R_i\ [\mathrm{kN/m}]")]
     zeilen = []
     for i, (l, v, a) in enumerate(zip(k.lamellen, V, s.anteile), 1):
         zeilen.append([
@@ -463,10 +504,12 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple:
             l.schicht.name, Mathe(fest(a.c, 1)), Mathe(fest(a.tan_phi, 3)),
             *([Mathe(fest(a.teiler, 3) + ("^{*}" if a.begrenzt else ""))] if teiler else []),
             Mathe(fest((l.G + v) * winkel(l.alpha), 1)),
+            *(bebenzellen(*beben[i - 1]) if beben else []),
             Mathe(fest(a.R, 1) + (r"^{\dagger}" if a.zieht else ""))])
-    leer = len(kopf) - 3
+    leer = len(kopf) - 3 - len(bebenkopf)
     treibend = sum((l.G + v) * winkel(l.alpha) for l, v in zip(k.lamellen, V))
-    zeilen.append([Mathe(r"\sum"), *([""] * leer), Mathe(fest(treibend, 1)), Mathe(fest(s.R, 1))])
+    summen = bebenzellen(sum(a for a, _ in beben), sum(t for _, t in beben)) if beben else []
+    zeilen.append([Mathe(r"\sum"), *([""] * leer), Mathe(fest(treibend, 1)), *summen, Mathe(fest(s.R, 1))])
     return kopf, zeilen
 
 
@@ -509,15 +552,21 @@ def _lamellen(nummern: List[int]) -> str:
     return f"den Lamellen {', '.join(map(str, nummern[:-1]))} und {nummern[-1]}"
 
 
-def _auskunft(k: "Gleitergebnis") -> str:
-    """Was F mit charakteristischen Werten ist und, beim Kreis, nach dem anderen Verfahren -- zur Auskunft."""
+def _auskunft(k: "Gleitergebnis", veraenderliche: bool) -> str:
+    """
+    Was F mit charakteristischen Werten ist und, beim Kreis, nach dem
+    anderen Verfahren -- zur Auskunft. Im Erdbeben bleiben die Lasten, wie
+    sie im Nachweis zählen.
+    """
     s, c, v = k.bemessung, k.charakteristisch, k.vergleich
     anderes = (f"; mit Bemessungswerten nach {v.verfahren.beschriftung} F = {_f(v.F)}"
                if v is not None else "")
-    lasten = " und der Lasten" if len(k.lastfaelle) > 1 else ""
-    halt = ", Wände und Anker wie im Nachweis" if k.halt else ""
+    beben = s.faktoren.erdbeben
+    lasten = " und der Lasten" if veraenderliche and not beben else ""
+    wie = [s.verfahren.beschriftung, *(["im Erdbeben, die Lasten wie im Nachweis"] if beben else []),
+           *(["Wände und Anker wie im Nachweis"] if k.halt else [])]
     return (f"Zur Auskunft: mit charakteristischen Werten der Festigkeit{lasten} F = {_f(c.F)} "
-            f"({s.verfahren.beschriftung}{halt}){anderes}.")
+            f"({', '.join(wie)}){anderes}.")
 
 
 def _f(F: float) -> str:

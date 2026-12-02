@@ -33,7 +33,8 @@ mit dem F nach Fellenius und setzt das neue ein, bis es sich um weniger als
 In beiden ist E = Σ (G + V) · sin α + Σ H · a / R die Summe der Kräfte, die
 den Körper längs der Gleitfläche treiben, mit dem Wasser, das an seinen
 Enden drückt (:class:`~opencivil.boeschung.lamellen.Wasserdruck`), a sein
-Hebelarm um den Mittelpunkt: das Gleichgewicht der Momente um ihn.
+Hebelarm um den Mittelpunkt: das Gleichgewicht der Momente um ihn -- im
+Erdbeben dazu Σ A · a / R, siehe unten.
 
 JANBU:
 F = Σ Z / n_α / E mit n_α = cos² α · (1 + tan φ · tan α / F) = cos α · m_α
@@ -65,6 +66,18 @@ WO DIE FORMELN AN GRENZEN STOSSEN -- nach Vorgabe, nicht nachgeschlagen:
   Keil auf einer Ebene bleibt so genau im Gleichgewicht. Bishop braucht die
   Grenze nicht: sein m_α bleibt oben grösser als cos α, R_i also beschränkt.
 
+IM ERDBEBEN:
+Jede Lamelle trägt waagrecht die Ersatzkraft A, in der Richtung, in die der
+Körper rutscht: k_h mal ihr Boden, ihre ständigen Lasten und die
+veränderlichen ψ_2-fach, ohne das Wasser über dem Gelände
+(:mod:`~opencivil.boeschung.erdbeben`). Was A treibt, zählt wie jede Kraft
+am Gleitkörper (:meth:`~opencivil.boeschung.lamellen.Gleitkoerper.treibt`):
+beim Kreis ihr Moment um den Mittelpunkt durch R -- der Boden greift in
+seinem Schwerpunkt an, die Lasten am Gelände --, nach Janbu A selbst. Nach
+Fellenius mindert A die Normalkraft um A · sin α; Bishop und Janbu rechnen
+die Normalkraft aus dem lotrechten Gleichgewicht der Lamelle, in dem A nicht
+vorkommt.
+
 DIE FESTIGKEIT:
 Drainiert c = c'_k / γ_c und tan φ = tan φ'_k / γ_φ, undrainiert c = s_u,k / γ_cu
 und φ = 0 -- mit den Partialfaktoren der Tabelle 1 (SIA 267:2013, 5.3.2.2)
@@ -78,7 +91,7 @@ Kräfte in kN je m Böschung, Drücke in kPa.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import List, Optional, Tuple
 
 from opencivil.boeschung.lamellen import Gleitkoerper, Lamelle
@@ -171,15 +184,34 @@ VORGABEN = (Gruppe("Nachweis", lambda: (
 @dataclass(frozen=True)
 class Teilfaktoren:
     """
-    Womit die Festigkeit des Bodens geteilt und die veränderlichen Lasten
-    vervielfacht werden -- 1.0: charakteristisch; γ_Q = 0: ohne die
-    veränderlichen.
+    Womit ein Lastfall rechnet: womit die Festigkeit des Bodens geteilt und
+    die veränderlichen Lasten vervielfacht werden -- 1.0: charakteristisch
+    --, und im Erdbeben k_h.
     """
 
     gamma_phi: float = 1.0
     gamma_c: float = 1.0
     gamma_cu: float = 1.0
     gamma_Q: float = 1.0
+    """Womit die veränderlichen Lasten zählen: γ_Q, im Erdbeben ψ_2 -- 0 im Lastfall ohne sie."""
+
+    k_h: float = 0.0
+    """Der Beiwert der Ersatzkraft des Erdbebens, waagrecht -- 0 ausser im Erdbeben."""
+
+    @property
+    def erdbeben(self) -> bool:
+        """Ob es ein Lastfall des Erdbebens ist."""
+        return self.k_h > 0.0
+
+    def charakteristisch(self) -> "Teilfaktoren":
+        """
+        Derselbe Lastfall mit der charakteristischen Festigkeit -- die
+        veränderlichen Lasten 1.0-fach, wo sie γ_Q-fach zählen; im Erdbeben
+        bleiben ψ_2 und k_h, wie sie sind.
+        """
+        if self.erdbeben:
+            return replace(self, gamma_phi=1.0, gamma_c=1.0, gamma_cu=1.0)
+        return replace(CHARAKTERISTISCH, gamma_Q=1.0 if self.gamma_Q > 0.0 else 0.0)
 
 
 #: Die charakteristische Festigkeit, mit den veränderlichen Lasten 1.0-fach.
@@ -228,7 +260,8 @@ class Sicherheit:
     E: float
     """
     Was den Körper treibt, in kN/m: Σ (G + V) · sin α + Σ H · a / R, nach
-    Janbu Σ (G + V) · tan α + Σ H -- ohne was Wände und Anker halten.
+    Janbu Σ (G + V) · tan α + Σ H, im Erdbeben dazu, was A treibt -- ohne
+    was Wände und Anker halten.
     """
 
     R: float
@@ -268,41 +301,62 @@ def lasten(k: Gleitkoerper, f: Teilfaktoren) -> List[float]:
     return [l.G + l.V + f.gamma_Q * l.Q for l in k.lamellen]
 
 
+def erdbebenkraefte(k: Gleitkoerper, f: Teilfaktoren) -> List[Tuple[float, float]]:
+    """
+    Je Lamelle die Ersatzkraft des Erdbebens A und was sie den Körper
+    treibt, beides in kN/m -- siehe Dateikopf; ohne Erdbeben je null.
+    """
+    if not f.erdbeben:
+        return [(0.0, 0.0)] * len(k.lamellen)
+    kraefte = []
+    for l in k.lamellen:
+        boden, lasten = f.k_h * l.G, f.k_h * (l.V - l.wasser + f.gamma_Q * l.Q)
+        treibt = (k.treibt((l.x, l.y + l.schwerpunkt * l.h), (k.richtung * boden, 0.0))
+                  + k.treibt((l.x, l.y + l.h), (k.richtung * lasten, 0.0)))
+        kraefte.append((boden + lasten, treibt))
+    return kraefte
+
+
 def treibend(k: Gleitkoerper, verfahren: Lamellenverfahren,
              f: Teilfaktoren = CHARAKTERISTISCH) -> float:
     """
-    Was den Körper treibt, in kN/m, mit den Lasten nach ``f`` -- siehe
-    Dateikopf: nach Janbu waagrecht, sonst um den Mittelpunkt seines Kreises.
+    Was den Körper treibt, in kN/m, im Lastfall ``f`` -- siehe Dateikopf:
+    nach Janbu waagrecht, sonst um den Mittelpunkt seines Kreises.
     """
-    return _treibend(k, lasten(k, f), verfahren)
+    return _treibend(k, lasten(k, f), erdbebenkraefte(k, f), verfahren)
 
 
-def _treibend(k: Gleitkoerper, W: List[float], verfahren: Lamellenverfahren) -> float:
-    """Wie :func:`treibend`, mit den Lasten ``W`` je Lamelle; das Wasser an den Enden, wie der Körper es sieht."""
+def _treibend(k: Gleitkoerper, W: List[float], beben: List[Tuple[float, float]],
+              verfahren: Lamellenverfahren) -> float:
+    """
+    Wie :func:`treibend`, mit den Lasten ``W`` und den Kräften des Erdbebens
+    ``beben`` je Lamelle; das Wasser an den Enden, wie der Körper es sieht.
+    """
     winkel = math.tan if verfahren is Lamellenverfahren.JANBU else math.sin
     return (sum(w * winkel(l.alpha) for w, l in zip(W, k.lamellen))
-            + sum(k.treibt(d.ort, d.kraft) for d in k.wasserdruecke))
+            + sum(k.treibt(d.ort, d.kraft) for d in k.wasserdruecke)
+            + sum(t for _, t in beben))
 
 
 def sicherheit(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren,
                halt: float = 0.0) -> Sicherheit:
     """
-    Wie sicher der Gleitkörper ``k`` ist, nach ``verfahren`` mit der
-    Festigkeit und den Lasten nach ``f`` -- mit ``halt``, was Wände und
-    Anker halten, ΔR_d in kN/m.
+    Wie sicher der Gleitkörper ``k`` ist, nach ``verfahren`` im Lastfall
+    ``f`` -- mit ``halt``, was Wände und Anker halten, ΔR_d in kN/m.
     """
-    W = lasten(k, f)
-    E = _treibend(k, W, verfahren)
+    W, beben = lasten(k, f), erdbebenkraefte(k, f)
+    A = [a for a, _ in beben]
+    E = _treibend(k, W, beben, verfahren)
     werte = [festigkeit(l.schicht.boden, f) for l in k.lamellen]
     if E - halt <= NULL:
         # Nichts treibt, oder Wände und Anker halten allein: F ist unbeschränkt -- bei
         # Bishop gilt sein Grenzwert m_α = cos α, bei Janbu n_α = cos² α.
-        anteile = _anteile(k, werte, W, verfahren, math.inf)
+        anteile = _anteile(k, werte, W, A, verfahren, math.inf)
         return Sicherheit(verfahren, math.inf, E, sum(a.R for a in anteile), anteile,
                           faktoren=f, halt=halt)
-    F, benutzt, schritte, gefunden = _gesucht(k, werte, W, verfahren, E - halt)
+    F, benutzt, schritte, gefunden = _gesucht(k, werte, W, A, verfahren, E - halt)
     # Die Anteile mit dem F, aus dem zuletzt eingesetzt wurde: ihre Summe ist F · (E − ΔR_d).
-    anteile = _anteile(k, werte, W, verfahren, benutzt)
+    anteile = _anteile(k, werte, W, A, verfahren, benutzt)
     return Sicherheit(verfahren, F, E, sum(a.R for a in anteile), anteile, schritte, gefunden,
                       faktoren=f, halt=halt)
 
@@ -312,27 +366,28 @@ def zahl(k: Gleitkoerper, verfahren: Lamellenverfahren, f: Teilfaktoren, halt: f
     Nur F des Gleitkörpers ``k``, wie :func:`sicherheit` es findet -- ohne
     die Anteile der Lamellen: so rechnet die Suche Tausende von Kreisen.
     """
-    W = lasten(k, f)
-    netto = _treibend(k, W, verfahren) - halt
+    W, beben = lasten(k, f), erdbebenkraefte(k, f)
+    netto = _treibend(k, W, beben, verfahren) - halt
     if netto <= NULL:
         return math.inf
-    return _gesucht(k, [festigkeit(l.schicht.boden, f) for l in k.lamellen], W, verfahren, netto)[0]
+    werte = [festigkeit(l.schicht.boden, f) for l in k.lamellen]
+    return _gesucht(k, werte, W, [a for a, _ in beben], verfahren, netto)[0]
 
 
-def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float],
+def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float], A: List[float],
              verfahren: Lamellenverfahren, E: float) -> Tuple[float, float, Tuple[float, ...], bool]:
     """
     F, wie das Verfahren es findet: nach Fellenius auf einmal, nach Bishop
     ab dem F nach Fellenius Schritt um Schritt, nach Janbu ab n_α = 1 --
     dazu das F, mit dem zuletzt eingesetzt wurde, die Folge der Schritte und
     ob das Verfahren fertig wurde. ``E`` ist, was treibt, ohne was Wände und
-    Anker halten: E − ΔR_d.
+    Anker halten: E − ΔR_d; ``A`` je Lamelle die Kraft des Erdbebens.
     """
     paare = list(zip(k.lamellen, W, werte))
     if verfahren is Lamellenverfahren.JANBU:
         F = sum(_zaehler(l, w, c, tan_phi)[0] for l, w, (c, tan_phi) in paare) / E
     else:
-        F = sum(_fellenius(l, w, c, tan_phi)[0] for l, w, (c, tan_phi) in paare) / E
+        F = sum(_fellenius(l, w, a, c, tan_phi)[0] for (l, w, (c, tan_phi)), a in zip(paare, A)) / E
         if verfahren is Lamellenverfahren.FELLENIUS:
             return F, F, (), True
     lamelle = _janbu if verfahren is Lamellenverfahren.JANBU else _bishop
@@ -348,26 +403,30 @@ def _gesucht(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float],
     return F, benutzt, tuple(schritte), gefunden
 
 
-def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float],
+def _anteile(k: Gleitkoerper, werte: List[Tuple[float, float]], W: List[float], A: List[float],
              verfahren: Lamellenverfahren, F: float) -> Tuple[Anteil, ...]:
-    """Was jede Lamelle beiträgt, mit den Lasten ``W`` -- nach Bishop und Janbu mit ``F`` in m_α und n_α."""
+    """
+    Was jede Lamelle beiträgt, mit den Lasten ``W`` und, nach Fellenius, der
+    Kraft des Erdbebens ``A`` -- nach Bishop und Janbu mit ``F`` in m_α und n_α.
+    """
     if verfahren is Lamellenverfahren.FELLENIUS:
         return tuple(Anteil(c, tan_phi, None, R, ohne_reibung=ohne)
-                     for l, w, (c, tan_phi) in zip(k.lamellen, W, werte)
-                     for R, ohne in (_fellenius(l, w, c, tan_phi),))
+                     for l, w, a, (c, tan_phi) in zip(k.lamellen, W, A, werte)
+                     for R, ohne in (_fellenius(l, w, a, c, tan_phi),))
     lamelle = _janbu if verfahren is Lamellenverfahren.JANBU else _bishop
     return tuple(Anteil(c, tan_phi, teiler, R, begrenzt, ohne, zieht)
                  for l, w, (c, tan_phi) in zip(k.lamellen, W, werte)
                  for R, teiler, begrenzt, ohne, zieht in (lamelle(l, w, c, tan_phi, F),))
 
 
-def _fellenius(l: Lamelle, W: float, c: float, tan_phi: float) -> Tuple[float, bool]:
+def _fellenius(l: Lamelle, W: float, A: float, c: float, tan_phi: float) -> Tuple[float, bool]:
     """
-    Der Widerstand einer Lamelle nach Fellenius, mit ``W`` = G + V auf ihr,
-    und ob das Porenwasser die Reibung aufhebt.
+    Der Widerstand einer Lamelle nach Fellenius, mit ``W`` = G + V auf ihr
+    und der Kraft des Erdbebens ``A``, und ob das Porenwasser die Reibung
+    aufhebt.
     """
     dl = l.b / math.cos(l.alpha)
-    normal = W * math.cos(l.alpha) - l.u * dl
+    normal = W * math.cos(l.alpha) - A * math.sin(l.alpha) - l.u * dl
     return c * dl + max(0.0, normal) * tan_phi, tan_phi > 0.0 and normal < 0.0
 
 

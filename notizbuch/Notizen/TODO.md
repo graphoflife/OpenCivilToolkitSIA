@@ -901,6 +901,73 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       s = 2 m und l_v = 5 m. Nach Vorgabe, nicht nachgeschlagen; γ_A liegt
       in dem, was Gl. (59) in der Regel zulässt, 0.8 bis 1.1, γ_M ist die
       Untergrenze aus Gl. (57). Vorschlag: so lassen. Vorläufig: so.
+- [ ] **Böschung: eine Last über das Gelände hinaus** (Schritt 15e,
+      nachgetragen). Reicht eine Last über das Ende des Geländes hinaus,
+      zählt sie, so weit Gelände ist, und sagt es rot an ihr: gezeichnet
+      ist mehr, als gerechnet wird. Vorläufig: so. Vorschlag: so lassen.
+- [ ] **Böschung: die Polygonsuche an einem senkrechten Sprung** (Schritt
+      15e). An der Baugrube des Prüfprojekts ohne ihre Wand findet die
+      Polygonsuche nichts Brauchbares: ihr Polygon geht 0.7 m vor der
+      Kante hinab, 2.5 m tief, und fast senkrecht zurück auf die Kante,
+      statt in der Wand des Sprungs auszutreten. So treibt der Körper
+      nicht, und es steht «Keine Einwirkung → kein Nachweis.»; der Kreis
+      dort hat F = 0.31 und zählt. Die Raster der Baugrube rechnen darum
+      ohne Polygonsuche. Vorläufig: so. Vorschlag: in einem späteren
+      Schritt die Enden des Polygons auch eine senkrechte Wand des
+      Geländes hinab wandern lassen; bis dahin dort die Polygonsuche aus.
+- [ ] **Zur Kenntnis – Böschung, Tasten:** Im Zeichenfenster ist L die
+      Last, B die Wand (W ist das Grundwasser), A der Anker und N die
+      Absenkung (A ist schon der Anker).
+- [ ] **Böschung: die rasche Absenkung** (Schritt 15f). Nach Vorgabe,
+      nicht nachgeschlagen: Nach der Absenkung hat der Boden noch nicht
+      entwässert. Wo das Gelände zwischen dem alten und dem neuen Spiegel
+      liegt, drückt sein Porenwasser, als stünde der Spiegel am Gelände;
+      wo es tiefer liegt, gilt der neue Spiegel, wo höher, der alte. Freies
+      Wasser über dem Gelände steht nur noch bis zum neuen Spiegel.
+      Gerechnet ist nur der Zustand danach. Das Buch nennt die rasche
+      Absenkung nur als eine Ursache von Porenwasserüberdrücken (am
+      Schluss von Kap. 9.1.4), ohne Verfahren. Im Prüfprojekt das Ufer
+      1 : 3, der See von 7 m auf 1 m abgesenkt: F = 1.22, ohne Absenkung
+      2.18. Vorläufig: so. Vorschlag: so lassen.
+- [ ] **Böschung: Absenkung und Erdbeben zugleich** (Schritt 15f). Hat
+      eine Böschung beides, rechnet auch der Lastfall im Erdbeben mit dem
+      Wasser nach der Absenkung – eine strenge Annahme. Getrennt rechnet
+      man sie mit einer Kopie der Böschung: in der einen die Absenkung, in
+      der anderen das Erdbeben. Vorläufig: so. Vorschlag: so lassen.
+- [ ] **Böschung: q_a nach Tabelle 2** (Schritt 15f). Die Tabelle der
+      SIA 267 setzt bei den Böschungen zweimal «≤»: s_zul ≤ 300 · a_gd/g ·
+      S mm gibt q_a = 2.0, s_zul ≤ 200 · a_gd/g · S mm gibt 1.5. Wörtlich
+      gälten beide Zeilen für jede kleine Verschiebung. Das Werkzeug liest
+      sie wie die der verankerten Wände: wer 300 zulässt, nimmt 2.0, wer
+      nur 200, 1.5. Vorläufig: so, Vorgabe 1.5. Vorschlag: so lassen.
+- [ ] **Böschung: die Vorgaben des Erdbebens** (Schritt 15f). Eine neue
+      Böschung rechnet ohne Erdbeben. Schaltet man es ein: Zone Z1b,
+      Baugrund C, Bauwerksklasse I, q_a = 1.5, q_h = 1.5 (Tabelle 3,
+      übliche Gleitkreise) und ψ_2 = 0.6 (SIA 260, Anhang A, Tabelle 2:
+      Fahrzeuge unter 3.5 t). Nach Vorgabe, nicht nachgeschlagen.
+      Vorläufig: so. Vorschlag: so lassen.
+- [ ] **Böschung: worauf die Ersatzkraft wirkt** (Schritt 15f). Nach
+      Vorgabe, nicht nachgeschlagen: A = k_h · G_k wirkt waagrecht auf den
+      Boden jeder Lamelle, in seinem Schwerpunkt, unter dem Grundwasser
+      gesättigt – sein Porenwasser schwingt mit, wie 7.5.2.8 es für
+      k < 5·10⁻⁴ m/s sagt –, und auf die Lasten auf ihr, am Gelände. Das
+      Wasser über dem Gelände schwingt nicht mit; seinen dynamischen Druck
+      rechnet das Werkzeug nicht. Vorläufig: so. Vorschlag: so lassen.
+- [ ] **Böschung: der Erdwiderstand vor einer Wand im Erdbeben** (Schritt
+      15f). Das Erdbeben mindert ihn (7.5.3.4); das Werkzeug rechnet ihn
+      wie ohne Erdbeben und sagt es grau an jeder Wand mit gerechnetem
+      Widerstand. Wo es zählt, gibt man den Widerstand von Hand ein.
+      Vorläufig: so. Vorschlag: so lassen; ihn im Erdbeben zu rechnen, wäre
+      ein eigener Schritt.
+- [ ] **Zur Kenntnis – Böschung, Erdbeben nach der Norm:** Den lotrechten
+      Anteil lässt das Werkzeug weg, wie 7.5.2.1 es in der Regel erlaubt;
+      Partialfaktoren und γ_R gelten wie ohne Erdbeben (7.5.3.1); die
+      undrainierte Festigkeit, die 7.5.3.2 für gesättigte feinkörnige
+      Böden verlangt, wählt man an der Schicht. Der Plan nannte für die
+      Ersatzkraft Ziffer 7.2.3; sie steht in 7.5.2. Im Prüfprojekt stehen
+      neu das Ufer und ein Hang im Erdbeben – Z2, Baugrund C,
+      Bauwerksklasse II, k_h = 0.077, 10 kPa Verkehr auf der Krone: der
+      Kreis fällt von F = 1.51 auf 1.30, das Polygon von 1.40 auf 1.20.
 
 ## Wünsche vom 2026-11-20
 

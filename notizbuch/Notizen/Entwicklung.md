@@ -7,6 +7,47 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-02 · Böschung: rasche Absenkung und Erdbeben (Schritt 15f)
+
+Ein neues Werkzeug «Absenkung» zeichnet den Spiegel nach einer raschen
+Absenkung, eine neue Kachel «Erdbeben» schaltet die Bemessungssituation
+Erdbeben dazu. Im Prüfprojekt stehen dafür ein Ufer – der See rasch von
+7 m auf 1 m abgesenkt: F = 1.22 statt 2.18 – und ein Hang im Erdbeben,
+dessen Kreis von F = 1.51 auf 1.30 fällt.
+
+- **Die rasche Absenkung** (nach Vorgabe, nicht nachgeschlagen): der
+  Boden hat noch nicht entwässert. Im Boden steht der Spiegel am Gelände,
+  wo dieses zwischen dem alten und dem neuen Spiegel liegt, tiefer beim
+  neuen, höher beim alten (`Boeschung.wasserspiegel`); freies Wasser
+  steht nur noch bis zum neuen. Gerechnet wird nur der Zustand danach. Das
+  Buch nennt sie bloss als Ursache von Porenwasserüberdrücken. Eine
+  Absenkung über dem Grundwasser ist rot, eine ohne Grundwasser grau.
+- **Das Erdbeben** nach SIA 267, 7.5.2.1, Gl. (23): A = k_h · G_k mit
+  k_h = γ_f · a_gd · S / (g · q_a · q_h); Zone, Baugrund und
+  Bauwerksklasse wie beim Gebäude (`erdbeben.ersatzkraft`), q_a nach
+  Tabelle 2, q_h nach Tabelle 3. Es ist ein Lastfall mehr mit denselben
+  Partialfaktoren und γ_R (7.5.3.1), die veränderlichen Lasten ψ_2-fach
+  (SIA 260, Gl. (17), Anhang A, Tabelle 2 am Seitenbild geprüft) – mit
+  veränderlichen also vier Lastfälle, das kleinste F zählt. Die
+  Herleitung nennt jeden mit seinem F und sagt, welcher zählt; das Bild
+  sagt es am Kreis.
+- **Worauf A wirkt** (nach Vorgabe): auf den Boden jeder Lamelle in
+  seinem Schwerpunkt, unter dem Grundwasser gesättigt, und auf die Lasten
+  am Gelände; freies Wasser schwingt nicht mit. Beim Kreis zählt A mit
+  seinem Hebel um den Mittelpunkt, nach Janbu ganz, nach Fellenius mindert
+  A · sin α auch die Normalkraft; Bishop und Janbu behalten ihren Zähler,
+  weil A waagrecht ist. Die Lamellentabelle bekommt im Erdbeben eine
+  Spalte A, beim Kreis dazu A · a_A / R.
+- **Was das Werkzeug im Erdbeben nicht rechnet,** sagt es: den kleineren
+  Erdwiderstand vor einer Wand (7.5.3.4) grau an der Wand. Den lotrechten
+  Anteil lässt es weg, wie 7.5.2.1 es in der Regel erlaubt.
+- **Nebenbei:** Die Herleitung nennt die Lastfälle in Worten – «Zwei
+  Lastfälle – mit den veränderlichen Lasten γ_Q-fach: F = 2.27; ohne die
+  veränderlichen Lasten: F = 1.62» – statt nur zu sagen, dass es ohne
+  die veränderlichen ungünstiger ist; die Zahlen der Faktoren stehen bei
+  den Vorgaben. Der Plan nannte für das Erdbeben Ziffer 7.2.3; es ist
+  7.5.2.
+
 ## 2026-12-02 · Böschung: Wand, Anker und Lasten (Schritt 15e)
 
 Drei neue Werkzeuge im Zeichenfenster, je eine Strecke: «Last», «Wand» und

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8326f0264cc2
+erzeugt: 8f1ebca70acf
 art: modul
 tags: [modul]
 ---
@@ -78,8 +78,8 @@ Verfahren mit Bemessungswerten – None, wo nichts treibt oder Wände und
 Anker allein halten (`gehalten`) –, `grad` = F / γ_R und ob er
 `erfuellt` ist; `halt` je Wand und Anker, die ihn halten, ``{name,
 ort, delta_R}` mit `ort``, wo die Gleitfläche sie kreuzt, in m, und
-ΔR_d in kN/m; `ohne_veraenderliche`, ob der Lastfall ohne die
-veränderlichen Lasten massgebend ist.
+ΔR_d in kN/m; `massgebend`, in welchem Lastfall er zählt, in Worten
+– None im ersten, ohne Erdbeben und mit allen Lasten.
 
 ### _linie
 
@@ -141,8 +141,10 @@ def katalog() -> Dict[str, Any]
 Womit die Kennungen der Teile beginnen, je Liste, welche Werte ein Boden
 je Verhalten liest – die Felder einer Schicht in der Seitenleiste –,
 welche Verfahren es für einen Kreis gibt – ein Polygon rechnet nach
-Janbu –, die Stellungen der Schalter einer Last und einer Wand und
-welche Werte eine Wand je Widerstand liest.
+Janbu –, die Stellungen der Schalter einer Last und einer Wand,
+welche Werte eine Wand je Widerstand liest und die Stellungen der
+Schalter des Erdbebens: ob mit Erdbeben, und q_a. Zone, Baugrund und
+Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes.
 
 
 ## Konstanten
@@ -154,6 +156,7 @@ welche Werte eine Wand je Widerstand liest.
 
 ## Braucht
 
+- [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.isolinien]]
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]

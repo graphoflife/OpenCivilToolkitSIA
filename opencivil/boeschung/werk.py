@@ -2,14 +2,14 @@
 opencivil/boeschung/werk.py -- eine Böschung im Rechenwerk.
 
 VERANTWORTUNG:
-Was eine Böschung im Rechenwerk anmeldet: die Zahlen ihres Nachweises
-(:data:`~opencivil.boeschung.verfahren.VORGABEN`), mit Grundwasser die
+Was eine Böschung im Rechenwerk anmeldet: die Zahlen ihres Nachweises und,
+mit Erdbeben, die des Erdbebens (:data:`VORGABEN`), mit Grundwasser die
 Raumlast ihres Wassers, und eine Prozedur, die ihre Zeichnung prüft
 (:mod:`~opencivil.boeschung.pruefen`), jeden Gleitkreis und jedes
 Gleitpolygon von Hand in Lamellen schneidet
 (:mod:`~opencivil.boeschung.lamellen`), seine Sicherheit rechnet, mit den
-Lasten in jedem Lastfall und dem, was Wände und Anker halten
-(:mod:`~opencivil.boeschung.rechner`), in jedem Suchraster den
+Lasten in jedem Lastfall, auch im Erdbeben, und dem, was Wände und Anker
+halten (:mod:`~opencivil.boeschung.rechner`), in jedem Suchraster den
 ungünstigsten Kreis sucht (:mod:`~opencivil.boeschung.suche`) und von ihm
 aus ein ungünstigeres Gleitpolygon (:mod:`~opencivil.boeschung.polygonsuche`)
 und die Herleitung der Böschung schreibt (:mod:`~opencivil.boeschung.herleitung`).
@@ -32,9 +32,11 @@ Gleitpolygon, das sie von dort aus findet, wie eines von Hand, nach Janbu
 geschnitten: sein Gleitkörper begrenzt die Suche
 (:attr:`Boeschungsbefund.ausgeschlossen`).
 
-NOCH OHNE:
-Die rasche Absenkung und das Erdbeben kommen im nächsten Schritt (Plan vom
-2026-11-27, Schritt 15 f).
+DAS ERDBEBEN:
+Was gewählt ist -- Zone, Baugrund, Bauwerksklasse und q_a --, kommt mit der
+Böschung; q_h und ψ_2 sind Zahlen des Nachweises. Daraus die Ersatzkraft
+(:class:`~opencivil.boeschung.erdbeben.Ersatzkraft`), mit der der Rechner
+die Lastfälle des Erdbebens rechnet, und ihre Herleitung.
 """
 
 from __future__ import annotations
@@ -43,6 +45,9 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
 from opencivil.boeschung import herleitung
+from opencivil.boeschung.erdbeben import (
+    VORGABEN as ERDBEBEN, Erdbeben, Erdbebenwahl, Ersatzkraft, hinweise as erdbeben_hinweise,
+)
 from opencivil.boeschung.halt import Haltekraft
 from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper
 from opencivil.boeschung.modell import Boeschung, Gleitkreis, Linie, Suchraster
@@ -55,7 +60,7 @@ from opencivil.boeschung.suche import (
     Rasterergebnis, am_schnittrand, ausschliessend, gruende, raster_rechnen,
 )
 from opencivil.boeschung.verfahren import (
-    CHARAKTERISTISCH, VORGABEN, Lamellenverfahren, Sicherheit, Teilfaktoren,
+    CHARAKTERISTISCH, VORGABEN as NACHWEIS, Lamellenverfahren, Sicherheit, Teilfaktoren,
 )
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import Groesse
@@ -68,6 +73,10 @@ from opencivil.stabwerk.system import Meldung
 
 #: Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 THEMA = "Böschung"
+
+#: Die Zahlen einer Böschung, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung:
+#: der Nachweis und, mit Erdbeben, das Erdbeben.
+VORGABEN = NACHWEIS + ERDBEBEN
 
 
 @dataclass(kw_only=True)
@@ -232,6 +241,9 @@ class Boeschungsbefund:
     faktoren: Teilfaktoren = CHARAKTERISTISCH
     """Die Partialfaktoren des Bodens und γ_Q der veränderlichen Lasten, mit denen der Nachweis rechnet."""
 
+    ersatzkraft: Optional[Ersatzkraft] = None
+    """Die Ersatzkraft des Erdbebens -- None ohne Erdbeben."""
+
     gamma_R: float = 1.0
     gamma_w: float = 0.0
     """Die Raumlast des Wassers in kN/m³ -- null ohne Grundwasserspiegel."""
@@ -293,18 +305,23 @@ class Boeschungsobjekt(Rechenobjekt):
 
     def __init__(self, *, name: str, kennung: str, praefix: str, boeschung: Boeschung,
                  verfahren: Lamellenverfahren, vorgaben: Mapping[str, Groesse],
-                 wasser: Optional[Baustoff] = None, meldungen: Sequence[Meldung] = ()) -> None:
+                 wasser: Optional[Baustoff] = None, erdbebenwahl: Optional[Erdbebenwahl] = None,
+                 meldungen: Sequence[Meldung] = ()) -> None:
         """
         ``verfahren`` das der Gleitkreise; ``vorgaben`` je Feld der Vorgaben
         seine Zahl, wie sie eingegeben ist; ``wasser`` die Flüssigkeit des
-        Grundwassers, nur mit Spiegel; ``meldungen`` die der Beschreibung:
-        ein Verweis ins Leere, eine doppelte Kennung.
+        Grundwassers, nur mit Spiegel; ``erdbebenwahl``, was für das
+        Erdbeben gewählt ist, nur mit Erdbeben; ``meldungen`` die der
+        Beschreibung: ein Verweis ins Leere, eine doppelte Kennung.
         """
         self.name = name
         self.kennung = kennung
         self.id = praefix
         self.boeschung = boeschung
         self.verfahren = verfahren
+        self.erdbebenwahl = erdbebenwahl
+        self.erdbeben = Erdbeben.OHNE if erdbebenwahl is None else Erdbeben.MIT
+        """Ob mit Erdbeben -- danach richten sich seine :data:`VORGABEN`."""
         self.wasser = wasser
         self.meldungen = list(meldungen)
         self.definitionen: Dict[str, WertDef] = {}
@@ -349,21 +366,25 @@ class Boeschungsobjekt(Rechenobjekt):
         b, an_teilen = teile_pruefen(self.boeschung)
         gamma_w = e.g("gamma_w").zahl if e.hat("gamma_w") else 0.0
         zeichnung = self.meldungen or zeichnung_pruefen(b)
+        ersatzkraft, beben = None, []
+        if self.erdbebenwahl is not None:
+            ersatzkraft = Ersatzkraft(self.erdbebenwahl, e.g("q_h").zahl, e.g("psi_2").zahl)
+            beben = erdbeben_hinweise(b)
         befund = Boeschungsbefund(
-            b, zeichnung + boden_pruefen(b) + wasser_pruefen(b, gamma_w),
+            b, zeichnung + boden_pruefen(b) + wasser_pruefen(b, gamma_w) + beben,
             gezeichnet=not any(m.haelt_an for m in zeichnung), verfahren=self.verfahren,
             faktoren=Teilfaktoren(e.g("gamma_phi").zahl, e.g("gamma_c").zahl,
                                   e.g("gamma_cu").zahl, e.g("gamma_Q").zahl),
-            gamma_R=e.g("gamma_R").zahl, gamma_w=gamma_w, zu_teilen=an_teilen)
+            ersatzkraft=ersatzkraft, gamma_R=e.g("gamma_R").zahl, gamma_w=gamma_w, zu_teilen=an_teilen)
         if befund.bereit:
-            befund.rechner = Rechner(b, gamma_w, befund.faktoren)
+            befund.rechner = Rechner(b, gamma_w, befund.faktoren, ersatzkraft)
             befund.kreise = [self._kreis(befund, k) for k in b.gleitkreise]
             befund.polygone = [self._polygon(befund, z) for z in b.polygone]
             befund.ausgeschlossen = [self._schnitt(befund, k) for k in b.ausschluesse]
             aussen = [k.koerper for k in befund.ausgeschlossen if k.koerper is not None]
             befund.raster = [self._raster(befund, r, aussen) for r in b.raster]
             befund.zu_teilen += _an_flaechen(befund)
-        herleitung.schreiben(p, befund)
+        herleitung.schreiben(p, befund, self.id)
         return Ausfuehrung({}, befund=befund)
 
     @staticmethod

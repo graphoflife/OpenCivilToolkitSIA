@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b6e11b2f429
+erzeugt: 747dbc696c49
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -99,7 +99,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Böschungen**
 
-- [[Böschung]] · 12
+- [[Böschung]] · 14
 
 ## Formeln von A bis Z
 
@@ -243,6 +243,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Einflussfaktor der Rechtecklast]]
 - [[Einwirkung im normierten Diagramm]] · $\bar{E}_{d,x}$
 - [[Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend]] · $E_{xk}$
+- [[Erdbebenbeiwert einer Böschung]] · $k_h$
 - [[Erddruck am Pfahl drainiert]]
 - [[Erddruck am Pfahl undrainiert]]
 - [[Erdwiderstand je Meter Pfahl]]
@@ -254,6 +255,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Ersatzimperfektion einer Verbundstütze]] · $e_{0,y}$
 - [[Ersatzkraft]] · $F_{d,x}$
 - [[Ersatzkraft des Erdbebens quer zu einer Wand]] · $p_E$
+- [[Ersatzkraft einer Lamelle im Erdbeben]]
 - [[Ersatzkraft eines Geschosses]]
 - [[Erweiterte Tragfähigkeitsformel]]
 - [[Exponent β der Interaktion]] · $\beta$
@@ -633,7 +635,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-155 von 527 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+155 von 529 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 33d91eb8f172
+erzeugt: f4b9af698893
 art: modul
 tags: [modul]
 ---
@@ -233,7 +233,7 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.bericht.markdown]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.bewehrungssuche]]
-- [[opencivil.boeschung.verfahren]]
+- [[opencivil.boeschung.werk]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.kurzform]]
 - [[opencivil.core.protokoll]]

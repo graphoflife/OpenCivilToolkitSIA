@@ -1,5 +1,5 @@
 ---
-erzeugt: 2fa9de811998
+erzeugt: a928614e0fdd
 art: modul
 tags: [modul]
 ---
@@ -23,7 +23,7 @@ einer eigenen Datei wie die Wände aus Mauerwerk
 def boeschungen(p: Projekt) -> None
 ```
 
-Drei Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
+Fünf Böschungen. Ein Hang im Schnitt, 30 m breit: oben eben auf y = 10 m, dann 1 : 2
 hinunter auf y = 5 m. Darin ein drainierter Sand mit etwas Kohäsion und
 darunter, ab y = 4 m nach rechts auf 2 m fallend, ein undrainierter Ton;
 der Grundwasserspiegel liegt links auf 6 m, ab der Mitte auf 5 m, auf der
@@ -52,6 +52,16 @@ Ein Gleitkreis um (0, 2) mit R = 10 m kreuzt Wand und Anker; Wand und
 Anker halten mit, F = 2.15. Ein Suchraster findet einen Kreis knapp
 unter der Sohle, durch die Wand, F = 1.82 – ebenfalls ohne
 Polygonsuche, der Sand ist homogen.
+
+Dazu ein Ufer, 8 m hoch, 1 : 3, in Sand mit φ'_k = 32°: der See steht
+auf y = 7 m und wird rasch auf 1 m abgesenkt. Der Kreis um (12, 22)
+mit R = 21 m hat danach F = 1.22; ohne die Absenkung wären es 2.18.
+
+Dazu ein Hang im Erdbeben, 10 m hoch, 1 : 1.5, nach Fellenius: Zone Z2,
+Baugrund C, Bauwerksklasse II, q_a = q_h = 1.5, also k_h = 1.2 · 1.0 ·
+1.45 / (10 · 1.5 · 1.5) = 0.077. Auf der Krone 10 kPa veränderlich: vier
+Lastfälle. Der Kreis um (8, 18) mit R = 18 m hat ohne Erdbeben
+F = 1.51, im Erdbeben 1.30; ein Gleitpolygon nach Janbu 1.40 und 1.20.
 
 
 ## Braucht

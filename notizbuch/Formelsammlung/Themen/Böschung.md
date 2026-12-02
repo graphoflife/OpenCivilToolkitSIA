@@ -1,10 +1,10 @@
 ---
-erzeugt: 7382cdd3d523
+erzeugt: 8c3602e5b01b
 art: thema
 tags: [thema]
 ---
 > [!abstract] Böschungen
-> 12 Formeln, in der Folge, in der gerechnet wird.
+> 14 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -24,6 +24,8 @@ Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; einer auf ein
 10. [[Tragwiderstand eines Ankers im Geländebruch]]
 11. [[Erdwiderstand vor einer Wand im Geländebruch]]
 12. [[Widerstand einer Wand im Geländebruch]]
+13. [[Erdbebenbeiwert einer Böschung]]
+14. [[Ersatzkraft einer Lamelle im Erdbeben]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -51,3 +53,16 @@ Wand, die die Gleitfläche kreuzt, hält als Dübel
 ([[Widerstand einer Wand im Geländebruch]]), ein Anker mit seiner Kraft am
 Kopf ([[Tragwiderstand eines Ankers im Geländebruch]]); was sie halten,
 $\Delta R_d$, zieht sich vom Treiben ab.
+
+Nach einer raschen Absenkung – etwa eines Sees vor dem Ufer – sinkt das
+freie Wasser schneller, als das Wasser im Boden folgt. Das Werkzeug rechnet
+den Zustand danach: der Porenwasserdruck gilt vom Gelände an, wo dieses
+zwischen dem alten und dem abgesenkten Spiegel liegt, tiefer vom
+abgesenkten, höher vom alten – nach Vorgabe, nicht nachgeschlagen. So ist
+der Boden der Böschung noch gesättigt und schwer, aber das Wasser davor
+stützt ihn nicht mehr.
+
+Im Erdbeben trägt jede Lamelle waagrecht eine Ersatzkraft
+([[Erdbebenbeiwert einer Böschung]],
+[[Ersatzkraft einer Lamelle im Erdbeben]]); jeder Gleitkörper rechnet dann
+ohne und im Erdbeben, und das kleinste $F$ zählt.

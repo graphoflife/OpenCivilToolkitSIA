@@ -4,7 +4,8 @@
  * Was eine Böschung im Bild zeigt, im Zeichenfenster wie auf ihrer Karte im
  * Reiter «Diagramme»: je Schicht ihre Fläche, getönt in einer eigenen Farbe,
  * darüber die Linie ihrer Oberkante mit ihrem Namen, der
- * Grundwasserspiegel blau gestrichelt mit seinem Zeichen, je Gleitkreis
+ * Grundwasserspiegel blau gestrichelt mit seinem Zeichen, die Absenkung
+ * blau gepunktet, ebenso mit Zeichen, je Gleitkreis
  * sein Mittelpunkt, je Gleitpolygon sein Zug und je Suchraster sein
  * Viereck. Beide Bilder rufen dieselbe Funktion, jedes mit seiner Ansicht
  * `v` (cad_ansicht.js).
@@ -104,15 +105,15 @@ const haltSatz = (k) => (k.halt?.length
 
 /**
  * Was der Kern zu einem Gleitkreis oder Gleitpolygon mit Gleitkörper sagt,
- * in einem Satz -- im Fenster wie im Titel seiner Gleitfläche: dazu, wenn
- * er ohne die veränderlichen Lasten massgebend ist, und wer ihn hält.
+ * in einem Satz -- im Fenster wie im Titel seiner Gleitfläche: dazu, welcher
+ * Lastfall zählt, wo es nicht der erste ist, und wer ihn hält.
  */
 export function kreisText(k) {
   if (k.F === null && k.gehalten) {
     return `Wände und Anker halten allein, was den Gleitkörper treibt – erfüllt.${haltSatz(k)}`;
   }
   if (k.F === null) return 'Nichts treibt den Gleitkörper: Keine Einwirkung → kein Nachweis.';
-  const ohne = k.ohne_veraenderliche ? ' Massgebend ist er ohne die veränderlichen Lasten.' : '';
+  const ohne = k.massgebend ? ` Es zählt der Lastfall ${k.massgebend}.` : '';
   return `F = ${zahlText(k.F, 2)} mit den Bemessungswerten der Festigkeit, Erfüllungsgrad `
     + `F / γ_R = ${zahlText(k.grad, 2)} – ${k.erfuellt ? 'erfüllt' : 'nicht erfüllt'}.${ohne}${haltSatz(k)}`;
 }
@@ -441,13 +442,15 @@ export function boeschung(v, modell, {
     namen.append(text(x, y + 14, s.kennung, 'dk-name ist-klein'));
   }
   const wasser = svgEl('g');
-  for (const w of modell.grundwasser || []) {
-    const punkte = ortVon(lagen, w.knoten);
-    if (!punkte) continue;
-    wasser.append(mitTitel(svgEl('path', {
-      d: pfad(v, punkte, false), class: klasse('gb-wasser bo-wasser', w.kennung),
-    }), [`Grundwasserspiegel ${w.kennung}`, ...texte(w.kennung)]));
-    wasser.append(wasserzeichen(mitteImBild(v, punkte), w.kennung));
+  for (const [liste, grund, wort] of [['grundwasser', 'gb-wasser bo-wasser', 'Grundwasserspiegel'],
+    ['absenkung', 'gb-wasser bo-wasser bo-absenkung', 'Absenkung']]) {
+    for (const w of modell[liste] || []) {
+      const punkte = ortVon(lagen, w.knoten);
+      if (!punkte) continue;
+      wasser.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse(grund, w.kennung) }),
+        [`${wort} ${w.kennung}`, ...texte(w.kennung)]));
+      wasser.append(wasserzeichen(mitteImBild(v, punkte), w.kennung));
+    }
   }
   const suche = rasterbild(v, modell, lagen, {
     raster, skala, fehler, texte, alt,
@@ -529,6 +532,8 @@ export function boeschungLegende(modell, worte, daten) {
     }), `${s.kennung}: ${worte.boden(s)}`)),
     (modell.grundwasser || []).length
       ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser' }), 'Grundwasserspiegel') : null,
+    (modell.absenkung || []).length ? probe(svgEl('path', { d: 'M1 7h24', class: 'gb-wasser bo-absenkung' }),
+      'Grundwasser nach der raschen Absenkung') : null,
     (modell.lasten || []).length ? probe(svgEl('path', {
       d: 'M2 2h22 M5 2v10 M13 2v10 M21 2v10 M1 12.5h24', class: 'bs-last',
     }), 'Last auf dem Gelände') : null,
