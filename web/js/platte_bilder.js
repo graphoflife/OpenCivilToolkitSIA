@@ -277,7 +277,7 @@ export function querschnittZeichnen(eintrag, werte) {
 
   svg.append(svgEl('rect', {
     x: x(0), y: y(0), width: b * massstab, height: zeichenHoehe,
-    fill: '#eceff4', stroke: stilfarbe('beton'), 'stroke-width': 1.6,
+    fill: stilfarbe('mat-beton'), stroke: stilfarbe('beton'), 'stroke-width': 1.6,
   }));
 
   // Dieselben Farben wie die Lagen in der Maske -- aus dem Stil. Die

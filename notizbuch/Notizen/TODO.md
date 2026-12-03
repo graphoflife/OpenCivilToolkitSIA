@@ -997,7 +997,8 @@ Vorschläge.
       20.3. Gerundet wird an vielen Stellen (`:.1f` und ähnlich), nicht an
       einer. Vorschlag: eine Funktion, die wie von Hand rundet – die Hälfte
       nach oben, von der kürzesten Schreibweise der Zahl aus –, überall
-      genommen, als eigener Schritt. Vorläufig: wie bisher.
+      genommen, als eigener Schritt. Vorläufig: wie bisher. Am
+      2026-12-03 zur Wahl gestellt und nicht gewählt.
 
 ## Wünsche vom 2026-11-20
 
@@ -1025,12 +1026,6 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       je Aufbau (11 ms). Vorschlag: den Befund über Anfragen hinweg merken,
       unter dem Abdruck des Systems, wie `SPEICHER` in `web/dienst.py` –
       der Aufbau bekäme ihn vom Dienst. Vorläufig: wie es ist.
-- [ ] **Beton im Bild: fünf fast gleiche Grautöne.** Ein Querschnitt
-      zeichnet Beton in `--mat-beton` (#d8dde3), die Platte in #eceff4,
-      Fundament und Stütze in #dfe3e8, die Ansicht beim Durchstanzen in
-      #e9ecef, der Verpresskörper des Pfahls in #eceff2. Ein Ton für alle
-      wäre einheitlicher; die Bilder würden sich dabei um einen Hauch
-      ändern. Frage an den Benutzer: angleichen?
 - [ ] **Die Farben der Diagramme stehen im JavaScript.** Seit 2026-12-03
       liest jedes Bild das Weiss, die Schrift, das Blau und den Beton aus
       dem Stil (`stilfarbe`). Was keinen Namen im Stil hat, steht weiter je

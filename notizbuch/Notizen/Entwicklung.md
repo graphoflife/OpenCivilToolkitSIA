@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Ein Grau für Beton
+
+Beton stand in fünf fast gleichen Grautönen da: im Querschnitt in
+`--mat-beton` (#d8dde3), im Plattenquerschnitt in #eceff4, Fundament und
+Stütze in #dfe3e8, die Ansicht beim Durchstanzen in #e9ecef und der
+Verpresskörper des Pfahls in #eceff2. Jetzt nehmen alle `--mat-beton`
+(Benutzer, 2026-12-03). Die vier anderen waren etwas heller; der Beton
+steht dort nun eine Spur kräftiger.
+
+Die Flächen eines Bauteils im Grundriss – Decke, Scheibe des
+Fachwerkmodells, Wand des Mauerwerks – bleiben hell: Sie zeigen keinen
+Schnitt durch Beton, und auf ihnen liegen Ergebnisse und Lasten.
+
 ## 2026-12-03 · Aufräumen: ein Weg durch Punkte an einer Stelle
 
 Zieht eine Zeichnung eine Linie oder eine Fläche durch Punkte, braucht sie

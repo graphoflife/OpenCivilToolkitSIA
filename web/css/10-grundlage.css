@@ -77,7 +77,9 @@
      und Baustahl als Fläche seit 2026-11-26, das Profilblech einer
      Blechverbunddecke als Linie seit 2026-11-27. Der Beton ist wieder
      grau wie bis 2026-10-24, nicht mehr pastellgrün (Benutzer,
-     2026-11-28). */
+     2026-11-28). Dasselbe Grau nehmen seit 2026-12-03 auch Platte,
+     Fundament, Stütze, Ansicht des Durchstanzens und Verpresskörper,
+     statt je eines eigenen (Benutzer). */
   --mat-beton:          #d8dde3;
   --mat-beton-linie:    var(--beton);
   --mat-stahl:          #f2a5a5;

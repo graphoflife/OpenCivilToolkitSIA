@@ -496,7 +496,7 @@
 .gb-zart { fill: var(--schrift-matt); }
 .gb-gelaende { fill: none; stroke: var(--schrift); stroke-width: 1.6; }
 .gb-schraffur { fill: none; stroke: var(--schrift-zart); stroke-width: 1; }
-.gb-fundament { fill: #dfe3e8; stroke: var(--schrift); stroke-width: 1.8; stroke-linejoin: round; }
+.gb-fundament { fill: var(--mat-beton); stroke: var(--schrift); stroke-width: 1.8; stroke-linejoin: round; }
 .gb-wasser { fill: none; stroke: var(--wasser); stroke-width: 1.4; stroke-dasharray: 9 5; }
 .gb-wasser-kurz { stroke: var(--wasser); stroke-width: 1.3; }
 .gb-wasserzeichen { fill: none; stroke: var(--wasser); stroke-width: 1.3; }
@@ -574,7 +574,7 @@
 /* Die Situation: der Pfahl in den Schichten, rechts die Mantelreibung je
    Stück, unter dem Fuss der Spitzendruck (pf_zeichnung.js). Schichten,
    Wasser und Masse teilt sie mit Setzung und Grundbruch. */
-.pf-verpresskoerper { fill: #eceff2; stroke: var(--schrift); stroke-width: 1.4; }
+.pf-verpresskoerper { fill: var(--mat-beton); stroke: var(--schrift); stroke-width: 1.4; }
 .pf-stahl { fill: var(--schrift); stroke: none; }
 /* Der Querschnitt (pf_querschnitt.js): die Wendel als Ring, so dick wie ihr
    Stab; gestrichelt der Durchmesser nach der Abrostung. */
@@ -603,7 +603,7 @@
    nicht zählt, gestrichelt (ds_grundriss.js) -- auch im Zeichenfenster. */
 .ds-jenseits { fill: var(--flaeche-2); stroke: none; }
 .ds-rand { fill: none; stroke: var(--schrift); stroke-width: 1.8; }
-.ds-stuetze { fill: #dfe3e8; stroke: var(--schrift); stroke-width: 1.8; stroke-linejoin: round; }
+.ds-stuetze { fill: var(--mat-beton); stroke: var(--schrift); stroke-width: 1.8; stroke-linejoin: round; }
 .ds-aussparung { fill: var(--flaeche); stroke: var(--schrift); stroke-width: 1.4; stroke-linejoin: round; }
 .ds-aussparung-kreuz { fill: none; stroke: var(--schrift-zart); stroke-width: 1; pointer-events: none; }
 .ds-schnitt { fill: none; stroke: var(--system); stroke-width: 2.2; stroke-linejoin: round; }
@@ -638,7 +638,7 @@
 /* Die Durchstanzbewehrung in der Ansicht (ds_ansicht.js): Platte und Stütze
    aus Beton ohne Fuge, die Zugbewehrung in der Farbe des Stahls, die
    Elemente dunkel; hinterlegt, wo sie zählen. */
-.ds-beton { fill: #e9ecef; stroke: none; }
+.ds-beton { fill: var(--mat-beton); stroke: none; }
 .ds-kante { fill: none; stroke: var(--schrift); stroke-width: 1.6; }
 .ds-bruch { fill: none; stroke: var(--schrift); stroke-width: 1; stroke-linejoin: round; }
 .ds-achslinie { fill: none; stroke: var(--schrift-matt); stroke-width: 1; stroke-dasharray: 10 3 2 3; }
