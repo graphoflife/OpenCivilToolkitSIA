@@ -3,11 +3,11 @@ opencivil/web/zeichendaten.py -- was die Oberflaeche je Bauteil zeichnet, nach s
 
 VERANTWORTUNG:
 Je Bauteilart (:data:`~opencivil.projekt.aufbau.BAUTEILE`) die Funktion,
-die aus Aufbau und Loesung die Zeichendaten eines Eintrags macht -- oder
-keine, wo die Bilder anders kommen: bei der Platte aus den Linien und
-Kurven der Antwort und aus eigenen Anfragen, ebenso bei der
-Querschnittsanalyse -- sie bekommt hier nur, was sie aus einem
-Balkensystem nimmt. Die
+die aus Aufbau und Loesung die Zeichendaten eines Eintrags macht. Die
+Bilder der Platte kommen anders, aus den Linien und Kurven der Antwort und
+aus eigenen Anfragen -- sie bekommt hier nur, was sie bei ihrer Bewehrung
+sagt; ebenso die Querschnittsanalyse nur, was sie aus einem Balkensystem
+nimmt. Die
 Schnittstelle legt sie unter einem Schluessel ab, ``zeichendaten[kennung]``
 (:func:`zeichendaten`). Fehlt hier eine Art, meldet sich das beim Laden --
 nicht erst als leeres Bild. Bis 2026-11-10 stand je Art ein eigener
@@ -16,7 +16,7 @@ Schluessel in der Antwort.
 
 from __future__ import annotations
 
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable, Dict
 
 from opencivil.core.rechenwerk import Loesung
 from opencivil.projekt import Aufbau
@@ -42,6 +42,23 @@ def _balkensystem(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, A
             "umrisse": balkendaten.umrisse(system, loesung),
             "biegeachsen": balkendaten.biegeachsen(teil.eintrag),
             "achsen": balkendaten.stabachsen(system)}
+
+
+def _platte(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
+    """
+    Was die Platte bei ihrer Bewehrung sagt, ``meldungen`` je ``{text,
+    fehler}``: rot, was eine konstruktive Regel verletzt, grau, was die Norm
+    nur mit Ausnahmen zulaesst
+    (:mod:`~opencivil.nachweis.konstruktive_regeln`). Ausgeschaltet nichts --
+    dann steht ein Mangel als stiller unter der Zusammenfassung.
+    """
+    regeln = aufbau.feld("konstruktion").get(kennung)
+    if regeln is None or regeln.still or regeln.id not in loesung.befunde:
+        return {"meldungen": []}
+    befund = loesung.befund(regeln)
+    return {"meldungen": [{"text": f.begruendung, "fehler": True}
+                          for f in befund.ergebnisse if not f.erfuellt]
+                         + [{"text": h, "fehler": False} for h in befund.hinweise]}
 
 
 def _analyse(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
@@ -70,9 +87,10 @@ def _analyse(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
 
 
 #: Je Bauteilart, nach ihrem Namen, was die Oberflaeche von einem Eintrag
-#: zeichnet -- ``None``: ihre Bilder kommen anders.
-ZEICHENDATEN: Dict[str, Optional[Callable[[Aufbau, str, Loesung], Any]]] = {
-    PLATTE.name: None,
+#: zeichnet. Bis 2026-12-03 stand bei der Platte ``None``: ihre Bilder kommen
+#: anders, und gesagt hatte sie hier nichts.
+ZEICHENDATEN: Dict[str, Callable[[Aufbau, str, Loesung], Any]] = {
+    PLATTE.name: _platte,
     ANALYSE.name: _analyse,
     BALKENSYSTEM.name: _balkensystem,
     BALKENSYSTEM3D.name: _balkensystem,
@@ -90,11 +108,10 @@ ZEICHENDATEN: Dict[str, Optional[Callable[[Aufbau, str, Loesung], Any]]] = {
 _ohne = {a.name for a in BAUTEILE} - set(ZEICHENDATEN)
 if _ohne:
     raise RuntimeError(f"zeichendaten.py: fuer {', '.join(sorted(_ohne))} steht nicht, was "
-                       f"gezeichnet wird – auch keine ist eine Angabe (None).")
+                       f"gezeichnet wird.")
 
 
 def zeichendaten(aufbau: Aufbau, loesung: Loesung) -> Dict[str, Any]:
-    """Je Bauteil, nach Kennung, seine Zeichendaten -- nur fuer die Arten, die welche haben."""
-    return {kennung: machen(aufbau, kennung, loesung)
-            for kennung, teil in aufbau.teile.items()
-            if (machen := ZEICHENDATEN[teil.art.name]) is not None}
+    """Je Bauteil, nach Kennung, seine Zeichendaten."""
+    return {kennung: ZEICHENDATEN[teil.art.name](aufbau, kennung, loesung)
+            for kennung, teil in aufbau.teile.items()}

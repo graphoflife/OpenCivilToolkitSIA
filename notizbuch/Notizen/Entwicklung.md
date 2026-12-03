@@ -7,6 +7,54 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Konstruktive Regeln der Platte
+
+Die Bewehrungssuche kannte die konstruktiven Regeln nicht: bei h = 200 mm
+fand sie eine Teilung von 250 mm, erlaubt sind 240 mm (SIA 262:2025,
+5.5.3.1). Der Benutzer hat entschieden (2026-12-03): «drei fest, zwei als
+Hinweis».
+
+- **Drei Regeln als Nachweis** (`nachweis/konstruktive_regeln.py`,
+  `KonstruktiveRegeln`): die Teilung der x-Lagen höchstens
+  min(1.2·h; 300 mm) (5.5.3.1), der lichte Abstand jeder Lage mindestens
+  max(D_max; ⌀; 20 mm) (5.2.3.2) und, wo Bügel liegen, ihr Gehalt
+  mindestens nach Gl. (116) (5.5.3.4 mit 5.5.2.2). Je Lage und Regel ein
+  Urteil; die Tabelle zeigt den ungünstigsten Fall als eine Zeile. Liegt
+  zwischen zwei Stäben kein Platz mehr, fällt die Regel mit Grad null:
+  ein Vergleich mit negativem Abstand gäbe einen unendlichen Grad.
+- **Zwei als grauer Hinweis:** Stäbe über ⌀30 (5.2.1; über ⌀40 sieht die
+  Norm keine vor) und eine Querbewehrung unter 20 % der Hauptbewehrung
+  ihrer Seite (5.5.3.2). Sie stehen in der Herleitung und, mit den roten
+  Mängeln, unter der Bewehrung im Fenster der Platte (`zeichendaten`: die
+  Platte sagte dort bis heute nichts, ihr Eintrag war `None`).
+- **Ein Schalter, nach Vorgabe ein** – eine eigene Ergänzung, nicht
+  verlangt: die Teilung gilt nur im Bereich der grössten Beanspruchung, und
+  als diesen nimmt das Werkzeug den Querschnitt. Wo er es nicht ist,
+  schaltet man die Regeln aus; sie rechnen dann still weiter. Fenster
+  «Konstruktion» bei den Nachweisen.
+- **Grund und Zulage liegen abwechselnd** – nach Vorgabe, nicht
+  nachgeschlagen, siehe [[TODO]]: gleich geteilt halbiert die Zulage den
+  Achsabstand, verschieden geteilt bleibt die engere Teilung.
+- **Die Suche hält die Regeln ein, statt gegen sie zu suchen.** Sie zählt
+  den Nachweis nicht (`arbeitskopie`): mehr Stahl macht den lichten
+  Abstand kleiner, wie bei der Duktilität, und gegen eine y-Lage des
+  Benutzers hätte sie kein Mittel. Stattdessen `Regeln` in
+  `bewehrungssuche/bewertung.py`, mit denselben Funktionen wie der
+  Nachweis: keine Teilung über s_max, kein Schritt, nach dem eine x-Lage
+  zu eng liegt, kein Bügel unter ρ_w,min. Findet die Längssuche mit keiner
+  Teilung etwas, steht je Teilung der Grund da; findet die Bügelsuche
+  keinen Bügel, nennt sie die ausgelassenen.
+- **Nebenbei:** Verbot die Obergrenze einen Schritt und brachte der
+  erlaubte in der anderen Lage nichts, sagte die Suche «Mehr Stahl hilft
+  nicht → dickere Platte». Jetzt nennt sie die Obergrenze, ebenso den
+  lichten Abstand. Der Duktilitätsbefund der Suche rechnet an der
+  Arbeitskopie: sonst hiesse eine zu enge y-Lage «Duktilität nicht
+  erfüllt».
+- **D_max** steht im Fenster der Platte statt bei der Querkraft: es geht
+  auch in den lichten Abstand ein.
+- Das Startbeispiel hält alle Regeln ein; seine Tabelle hat eine Zeile
+  mehr, «Konstruktive Regeln – Lichter Abstand 2. Lage», α = 1.88.
+
 ## 2026-12-03 · Sprödes Versagen unter Zug als eigener Nachweis
 
 SIA 262:2025, 4.3.1.2 verlangt, dass der Widerstand jede Rissbeanspruchung

@@ -1,5 +1,5 @@
 ---
-erzeugt: dc97e7d74dd1
+erzeugt: 7ca7ea5fcc2b
 art: modul
 tags: [modul]
 ---
@@ -445,6 +445,8 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 ## Gebraucht von
 
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.bewehrungssuche.bewertung]]
+- [[opencivil.bewehrungssuche.buegel]]
 - [[opencivil.boeschung.erdbeben]]
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.verfahren]]
@@ -495,6 +497,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.nachweis.fehlende_bewehrung]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.knicken]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.linie]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_blechverbund]]

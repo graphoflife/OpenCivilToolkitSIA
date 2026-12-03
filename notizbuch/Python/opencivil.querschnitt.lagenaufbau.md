@@ -1,5 +1,5 @@
 ---
-erzeugt: a672c83d46af
+erzeugt: 8d3a57f37e97
 art: modul
 tags: [modul]
 ---
@@ -224,6 +224,7 @@ Herleitung stehen und sich zurueckverfolgen lassen.
 
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.handrechnung]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.nachweis.querschnittsloeser]]

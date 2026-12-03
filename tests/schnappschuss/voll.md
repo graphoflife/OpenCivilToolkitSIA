@@ -1,6 +1,6 @@
 # Voll
 
-1150 Berechnungen ausgeführt, 1853 Werte bestimmt.
+1159 Berechnungen ausgeführt, 1894 Werte bestimmt.
 
 ## Herleitung
 
@@ -2168,6 +2168,158 @@ $$
 \alpha_{eff,K,\text{Wand}} = \frac{N_{Rd,K}}{\left|N_{Ed}\right|} = \frac{4452.9\,\mathrm{kN}}{800\,\mathrm{kN}} = 5.57 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Konstruktive Regeln
+
+> **Annahme:** Grundbewehrung und Zulage liegen abwechselnd: jeder Stab der weiter geteilten Reihe mitten zwischen zwei Stäben der enger geteilten – nach Vorgabe, nicht nachgeschlagen.
+
+#### Teilung der Hauptbewehrung
+
+**Grösste Teilung der Hauptbewehrung** *(SIA 262:2025, 5.5.3.1)*
+
+$$
+s_{max} = \min\left(1.2 \cdot h;\ 300\ \mathrm{mm}\right) = \min\left(1.2 \cdot 300\,\mathrm{mm};\ 300\ \mathrm{mm}\right) = 300\,\mathrm{mm}
+$$
+
+**Grösster Achsabstand – 2. Lage**
+
+$$
+s_{2,x} = \frac{s_{2,x,g}}{2} = \frac{150\,\mathrm{mm}}{2} = 75\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,2} = \frac{s_{max}}{s_{2,x}} = \frac{300\,\mathrm{mm}}{75\,\mathrm{mm}} = 4.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Teilung – 3. Lage**
+
+$$
+s_{3,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,3} = \frac{s_{max}}{s_{3,x,g}} = \frac{300\,\mathrm{mm}}{150\,\mathrm{mm}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lichter Abstand
+
+**Lichter Abstand – 1. Lage**
+
+$$
+a_{1,y} = s_{1,y,g} - \varnothing_{1,y,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 1. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,1,y} &= \max\left(D_{max};\ \varnothing_{1,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{1,y} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,1} = \frac{a_{1,y}}{a_{min,1,y}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 2. Lage**
+
+$$
+a_{2,x} = \frac{s_{2,x,g}}{2} - \frac{\varnothing_{2,x,g} + \varnothing_{2,x,z}}{2} = \frac{150\,\mathrm{mm}}{2} - \frac{18\,\mathrm{mm} + 12\,\mathrm{mm}}{2} = 60\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 2. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,2,x} &= \max\left(D_{max};\ \varnothing_{2,x,g};\ \varnothing_{2,x,z};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 18\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{2,x} = 60\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,2} = \frac{a_{2,x}}{a_{min,2,x}} = \frac{60\,\mathrm{mm}}{32\,\mathrm{mm}} = 1.88 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 3. Lage**
+
+$$
+a_{3,x} = s_{3,x,g} - \varnothing_{3,x,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 3. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,3,x} &= \max\left(D_{max};\ \varnothing_{3,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{3,x} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,3} = \frac{a_{3,x}}{a_{min,3,x}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 4. Lage**
+
+$$
+a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 4. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,4,y} &= \max\left(D_{max};\ \varnothing_{4,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{4,y} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Bügelgehalt
+
+**Querkraftbewehrungsgehalt**
+
+$$
+\rho_w = \frac{A_{\varnothing,V} \cdot n_{V,y}}{s_{V,x} \cdot b} = \frac{50.3\,\mathrm{mm}^{2} \cdot 5}{200\,\mathrm{mm} \cdot 1000\,\mathrm{mm}} = 0.126\,\%
+$$
+
+**Kleinster Querkraftbewehrungsgehalt** *(SIA 262:2025, 5.5.3.4; 5.5.2.2, Gl. (116))*
+
+$$
+\begin{aligned}
+  \rho_{w,min} &= 0.001 \cdot \sqrt{\frac{f_{ck}}{30\ \mathrm{N}/\mathrm{mm}^{2}}} \cdot \frac{500\ \mathrm{N}/\mathrm{mm}^{2}}{f_{yk}} \\
+  &= 0.001 \cdot \sqrt{\frac{30\,\mathrm{N}/\mathrm{mm}^{2}}{30\ \mathrm{N}/\mathrm{mm}^{2}}} \cdot \frac{500\ \mathrm{N}/\mathrm{mm}^{2}}{500\,\mathrm{N}/\mathrm{mm}^{2}} \\
+  &= 0.1\,\% \quad \le \quad \rho_w = 0.126\,\%
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,w} = \frac{\rho_w}{\rho_{w,min}} = \frac{0.126\,\%}{0.1\,\%} = 1.26 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Bügelgehalt (kleinster Erfüllungsgrad).
+
 ### Kennzahlen
 
 Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – sie rechnet ebenso, von Hand mit Bemessungswerten.
@@ -2983,6 +3135,132 @@ $$
 $$
 \alpha_{eff,w,\text{Feld}} = \frac{w_{max}}{w_{eff}} = \frac{14.3\,\mathrm{mm}}{18\,\mathrm{mm}} = 0.79 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
+
+### Konstruktive Regeln
+
+#### Teilung der Hauptbewehrung
+
+**Grösste Teilung der Hauptbewehrung** *(SIA 262:2025, 5.5.3.1)*
+
+$$
+s_{max} = \min\left(1.2 \cdot h;\ 300\ \mathrm{mm}\right) = \min\left(1.2 \cdot 200\,\mathrm{mm};\ 300\ \mathrm{mm}\right) = 240\,\mathrm{mm}
+$$
+
+**Teilung – 1. Lage**
+
+$$
+s_{1,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 240\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,1} = \frac{s_{max}}{s_{1,x,g}} = \frac{240\,\mathrm{mm}}{150\,\mathrm{mm}} = 1.60 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Teilung – 4. Lage**
+
+$$
+s_{4,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 240\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,4} = \frac{s_{max}}{s_{4,x,g}} = \frac{240\,\mathrm{mm}}{150\,\mathrm{mm}} = 1.60 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lichter Abstand
+
+**Lichter Abstand – 1. Lage**
+
+$$
+a_{1,x} = s_{1,x,g} - \varnothing_{1,x,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 1. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,1,x} &= \max\left(D_{max};\ \varnothing_{1,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{1,x} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,1} = \frac{a_{1,x}}{a_{min,1,x}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 2. Lage**
+
+$$
+a_{2,y} = s_{2,y,g} - \varnothing_{2,y,g} = 150\,\mathrm{mm} - 8\,\mathrm{mm} = 142\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 2. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,2,y} &= \max\left(D_{max};\ \varnothing_{2,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 8\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{2,y} = 142\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,2} = \frac{a_{2,y}}{a_{min,2,y}} = \frac{142\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.44 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 3. Lage**
+
+$$
+a_{3,y} = s_{3,y,g} - \varnothing_{3,y,g} = 150\,\mathrm{mm} - 8\,\mathrm{mm} = 142\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 3. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,3,y} &= \max\left(D_{max};\ \varnothing_{3,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 8\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{3,y} = 142\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,3} = \frac{a_{3,y}}{a_{min,3,y}} = \frac{142\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.44 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 4. Lage**
+
+$$
+a_{4,x} = s_{4,x,g} - \varnothing_{4,x,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 4. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,4,x} &= \max\left(D_{max};\ \varnothing_{4,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{4,x} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,4} = \frac{a_{4,x}}{a_{min,4,x}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Teilung 1. Lage (kleinster Erfüllungsgrad).
 
 ### Kennzahlen
 
@@ -3853,6 +4131,132 @@ $$
 $$
 \alpha_{eff,K,\text{Stütze}} = \frac{N_{Rd,K}}{\left|N_{Ed}\right|} = \frac{4067.1\,\mathrm{kN}}{600\,\mathrm{kN}} = 6.78 \quad \Rightarrow \quad \text{erfüllt}
 $$
+
+### Konstruktive Regeln
+
+#### Teilung der Hauptbewehrung
+
+**Grösste Teilung der Hauptbewehrung** *(SIA 262:2025, 5.5.3.1)*
+
+$$
+s_{max} = \min\left(1.2 \cdot h;\ 300\ \mathrm{mm}\right) = \min\left(1.2 \cdot 250\,\mathrm{mm};\ 300\ \mathrm{mm}\right) = 300\,\mathrm{mm}
+$$
+
+**Teilung – 2. Lage**
+
+$$
+s_{2,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,2} = \frac{s_{max}}{s_{2,x,g}} = \frac{300\,\mathrm{mm}}{150\,\mathrm{mm}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Teilung – 3. Lage**
+
+$$
+s_{3,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,3} = \frac{s_{max}}{s_{3,x,g}} = \frac{300\,\mathrm{mm}}{150\,\mathrm{mm}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lichter Abstand
+
+**Lichter Abstand – 1. Lage**
+
+$$
+a_{1,y} = s_{1,y,g} - \varnothing_{1,y,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 1. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,1,y} &= \max\left(D_{max};\ \varnothing_{1,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{1,y} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,1} = \frac{a_{1,y}}{a_{min,1,y}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 2. Lage**
+
+$$
+a_{2,x} = s_{2,x,g} - \varnothing_{2,x,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 2. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,2,x} &= \max\left(D_{max};\ \varnothing_{2,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{2,x} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,2} = \frac{a_{2,x}}{a_{min,2,x}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 3. Lage**
+
+$$
+a_{3,x} = s_{3,x,g} - \varnothing_{3,x,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 3. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,3,x} &= \max\left(D_{max};\ \varnothing_{3,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{3,x} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,3} = \frac{a_{3,x}}{a_{min,3,x}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 4. Lage**
+
+$$
+a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 4. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,4,y} &= \max\left(D_{max};\ \varnothing_{4,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{4,y} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Teilung 2. Lage (kleinster Erfüllungsgrad).
 
 ### Vergrösserungsfaktor der Durchbiegung
 
@@ -4822,6 +5226,132 @@ $$
 \alpha_{eff,K,\text{Wand}} = \frac{N_{Rd,K}}{\left|N_{Ed}\right|} = \frac{3410.9\,\mathrm{kN}}{400\,\mathrm{kN}} = 8.53 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Konstruktive Regeln
+
+#### Teilung der Hauptbewehrung
+
+**Grösste Teilung der Hauptbewehrung** *(SIA 262:2025, 5.5.3.1)*
+
+$$
+s_{max} = \min\left(1.2 \cdot h;\ 300\ \mathrm{mm}\right) = \min\left(1.2 \cdot 220\,\mathrm{mm};\ 300\ \mathrm{mm}\right) = 264\,\mathrm{mm}
+$$
+
+**Teilung – 2. Lage**
+
+$$
+s_{2,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 264\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,2} = \frac{s_{max}}{s_{2,x,g}} = \frac{264\,\mathrm{mm}}{150\,\mathrm{mm}} = 1.76 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Teilung – 3. Lage**
+
+$$
+s_{3,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 264\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,3} = \frac{s_{max}}{s_{3,x,g}} = \frac{264\,\mathrm{mm}}{150\,\mathrm{mm}} = 1.76 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lichter Abstand
+
+**Lichter Abstand – 1. Lage**
+
+$$
+a_{1,y} = s_{1,y,g} - \varnothing_{1,y,g} = 150\,\mathrm{mm} - 8\,\mathrm{mm} = 142\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 1. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,1,y} &= \max\left(D_{max};\ \varnothing_{1,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 8\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{1,y} = 142\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,1} = \frac{a_{1,y}}{a_{min,1,y}} = \frac{142\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.44 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 2. Lage**
+
+$$
+a_{2,x} = s_{2,x,g} - \varnothing_{2,x,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 2. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,2,x} &= \max\left(D_{max};\ \varnothing_{2,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{2,x} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,2} = \frac{a_{2,x}}{a_{min,2,x}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 3. Lage**
+
+$$
+a_{3,x} = s_{3,x,g} - \varnothing_{3,x,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 3. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,3,x} &= \max\left(D_{max};\ \varnothing_{3,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{3,x} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,3} = \frac{a_{3,x}}{a_{min,3,x}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 4. Lage**
+
+$$
+a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 8\,\mathrm{mm} = 142\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 4. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,4,y} &= \max\left(D_{max};\ \varnothing_{4,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 8\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{4,y} = 142\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{142\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.44 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Teilung 2. Lage (kleinster Erfüllungsgrad).
+
 ### Vergrösserungsfaktor der Durchbiegung
 
 **Vergrösserungsfaktor der Durchbiegung – allgemein** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -5677,6 +6207,134 @@ $$
 \alpha_{eff,V,x,\text{Feld}} = \frac{V_{Rd,x}}{V_{Ed,x}} = \frac{138.7\,\mathrm{kN}/\mathrm{m}}{50\,\mathrm{kN}/\mathrm{m}} = 2.77 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Konstruktive Regeln
+
+#### Teilung der Hauptbewehrung
+
+**Grösste Teilung der Hauptbewehrung** *(SIA 262:2025, 5.5.3.1)*
+
+$$
+s_{max} = \min\left(1.2 \cdot h;\ 300\ \mathrm{mm}\right) = \min\left(1.2 \cdot 250\,\mathrm{mm};\ 300\ \mathrm{mm}\right) = 300\,\mathrm{mm}
+$$
+
+**Teilung – 2. Lage**
+
+$$
+s_{2,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,2} = \frac{s_{max}}{s_{2,x,g}} = \frac{300\,\mathrm{mm}}{150\,\mathrm{mm}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Teilung – 3. Lage**
+
+$$
+s_{3,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,3} = \frac{s_{max}}{s_{3,x,g}} = \frac{300\,\mathrm{mm}}{150\,\mathrm{mm}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lichter Abstand
+
+**Lichter Abstand – 1. Lage**
+
+$$
+a_{1,y} = s_{1,y,g} - \varnothing_{1,y,g} = 150\,\mathrm{mm} - 40\,\mathrm{mm} = 110\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 1. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,1,y} &= \max\left(D_{max};\ \varnothing_{1,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 40\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 40\,\mathrm{mm} \quad \le \quad a_{1,y} = 110\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,1} = \frac{a_{1,y}}{a_{min,1,y}} = \frac{110\,\mathrm{mm}}{40\,\mathrm{mm}} = 2.75 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 2. Lage**
+
+$$
+a_{2,x} = s_{2,x,g} - \varnothing_{2,x,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 2. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,2,x} &= \max\left(D_{max};\ \varnothing_{2,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{2,x} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,2} = \frac{a_{2,x}}{a_{min,2,x}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 3. Lage**
+
+$$
+a_{3,x} = s_{3,x,g} - \varnothing_{3,x,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 3. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,3,x} &= \max\left(D_{max};\ \varnothing_{3,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{3,x} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,3} = \frac{a_{3,x}}{a_{min,3,x}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 4. Lage**
+
+$$
+a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 4. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,4,y} &= \max\left(D_{max};\ \varnothing_{4,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{4,y} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+> **Hinweis:** 1. Lage Grundbewehrung ⌀40: dicker als 30 mm – die Norm sieht das nur ausnahmsweise vor (SIA 262:2025, 5.2.1).
+
+Massgebend: Teilung 2. Lage (kleinster Erfüllungsgrad).
+
 ### Vergrösserungsfaktor der Durchbiegung
 
 **Vergrösserungsfaktor der Durchbiegung – allgemein** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -6381,6 +7039,132 @@ $$
 \alpha_{eff,\sigma,w,x,\text{Dauerlast}} = \frac{\sigma_{s,adm}}{\sigma_{s,x}} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{177\,\mathrm{N}/\mathrm{mm}^{2}} = 2.83 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
+### Konstruktive Regeln
+
+#### Teilung der Hauptbewehrung
+
+**Grösste Teilung der Hauptbewehrung** *(SIA 262:2025, 5.5.3.1)*
+
+$$
+s_{max} = \min\left(1.2 \cdot h;\ 300\ \mathrm{mm}\right) = \min\left(1.2 \cdot 250\,\mathrm{mm};\ 300\ \mathrm{mm}\right) = 300\,\mathrm{mm}
+$$
+
+**Teilung – 2. Lage**
+
+$$
+s_{2,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,2} = \frac{s_{max}}{s_{2,x,g}} = \frac{300\,\mathrm{mm}}{150\,\mathrm{mm}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Teilung – 3. Lage**
+
+$$
+s_{3,x,g} = 150\,\mathrm{mm} \quad \le \quad s_{max} = 300\,\mathrm{mm}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,s,3} = \frac{s_{max}}{s_{3,x,g}} = \frac{300\,\mathrm{mm}}{150\,\mathrm{mm}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Lichter Abstand
+
+**Lichter Abstand – 1. Lage**
+
+$$
+a_{1,y} = s_{1,y,g} - \varnothing_{1,y,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 1. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,1,y} &= \max\left(D_{max};\ \varnothing_{1,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{1,y} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,1} = \frac{a_{1,y}}{a_{min,1,y}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 2. Lage**
+
+$$
+a_{2,x} = s_{2,x,g} - \varnothing_{2,x,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 2. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,2,x} &= \max\left(D_{max};\ \varnothing_{2,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{2,x} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,2} = \frac{a_{2,x}}{a_{min,2,x}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 3. Lage**
+
+$$
+a_{3,x} = s_{3,x,g} - \varnothing_{3,x,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 3. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,3,x} &= \max\left(D_{max};\ \varnothing_{3,x,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{3,x} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,3} = \frac{a_{3,x}}{a_{min,3,x}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 4. Lage**
+
+$$
+a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 10\,\mathrm{mm} = 140\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 4. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,4,y} &= \max\left(D_{max};\ \varnothing_{4,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 10\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{4,y} = 140\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{140\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.37 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Teilung 2. Lage (kleinster Erfüllungsgrad).
+
 ### Vergrösserungsfaktor der Durchbiegung
 
 **Vergrösserungsfaktor der Durchbiegung – allgemein** *(SIA 262:2025, 4.4.3.2.5, (104))*
@@ -6872,6 +7656,56 @@ $$
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | 1. Lage Grundbewehrung | y | B500B | $12$ | $150$ | $41$ | $209$ | $754$ |
 | 4. Lage Grundbewehrung | y | B500B | $12$ | $150$ | $41$ | $41$ | $754$ |
+
+### Konstruktive Regeln
+
+#### Lichter Abstand
+
+**Lichter Abstand – 1. Lage**
+
+$$
+a_{1,y} = s_{1,y,g} - \varnothing_{1,y,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 1. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,1,y} &= \max\left(D_{max};\ \varnothing_{1,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{1,y} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,1} = \frac{a_{1,y}}{a_{min,1,y}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+**Lichter Abstand – 4. Lage**
+
+$$
+a_{4,y} = s_{4,y,g} - \varnothing_{4,y,g} = 150\,\mathrm{mm} - 12\,\mathrm{mm} = 138\,\mathrm{mm}
+$$
+
+**Kleinster lichter Abstand – 4. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+\begin{aligned}
+  a_{min,4,y} &= \max\left(D_{max};\ \varnothing_{4,y,g};\ 20\ \mathrm{mm}\right) \\
+  &= \max\left(32\,\mathrm{mm};\ 12\,\mathrm{mm};\ 20\ \mathrm{mm}\right) \\
+  &= 32\,\mathrm{mm} \quad \le \quad a_{4,y} = 138\,\mathrm{mm}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,KR,a,4} = \frac{a_{4,y}}{a_{min,4,y}} = \frac{138\,\mathrm{mm}}{32\,\mathrm{mm}} = 4.31 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: Lichter Abstand 1. Lage (kleinster Erfüllungsgrad).
 
 ### Querschnittsanalyse: Kastenträger
 
@@ -41649,6 +42483,58 @@ $$
 e_{2d}^{(k)} = \left|\chi^{(k)}\right| \cdot \frac{l_{cr}^{2}}{\pi^{2}} \qquad M_{Ed,II}^{(k)} = \left|N_{Ed}\right| \cdot \left(e_{0d} + e_{1d} + e_{2d}^{(k-1)}\right)
 $$
 
+### Konstruktive Regeln
+
+Drei Regeln der Norm hält die Bewehrung einer Platte ein, gleich wie sie belastet ist: die Stäbe der Hauptbewehrung liegen nicht zu weit auseinander, keine zwei Stäbe einer Lage liegen zu nah beieinander, und wo Bügel liegen, sind es nicht zu wenige. Die Teilung gilt im Bereich der grössten Beanspruchung; als dieser Bereich gilt der Querschnitt der Platte – wo er es nicht ist, schaltet man die Regeln aus.
+
+**Grösste Teilung der Hauptbewehrung** *(SIA 262:2025, 5.5.3.1)*
+
+$$
+s_{max} = \min\left(1.2 \cdot h;\ 300\ \mathrm{mm}\right)
+$$
+
+**Grösster Achsabstand – 2. Lage**
+
+$$
+s_{2,x} = \frac{s_{2,x,g}}{2}
+$$
+
+**Lichter Abstand – 1. Lage**
+
+$$
+a_{1,y} = s_{1,y,g} - \varnothing_{1,y,g}
+$$
+
+**Kleinster lichter Abstand – 1. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+a_{min,1,y} = \max\left(D_{max};\ \varnothing_{1,y,g};\ 20\ \mathrm{mm}\right)
+$$
+
+**Lichter Abstand – 2. Lage**
+
+$$
+a_{2,x} = \frac{s_{2,x,g}}{2} - \frac{\varnothing_{2,x,g} + \varnothing_{2,x,z}}{2}
+$$
+
+**Kleinster lichter Abstand – 2. Lage** *(SIA 262:2025, 5.2.3.2)*
+
+$$
+a_{min,2,x} = \max\left(D_{max};\ \varnothing_{2,x,g};\ \varnothing_{2,x,z};\ 20\ \mathrm{mm}\right)
+$$
+
+**Querkraftbewehrungsgehalt**
+
+$$
+\rho_w = \frac{A_{\varnothing,V} \cdot n_{V,y}}{s_{V,x} \cdot b}
+$$
+
+**Kleinster Querkraftbewehrungsgehalt** *(SIA 262:2025, 5.5.3.4; 5.5.2.2, Gl. (116))*
+
+$$
+\rho_{w,min} = 0.001 \cdot \sqrt{\frac{f_{ck}}{30\ \mathrm{N}/\mathrm{mm}^{2}}} \cdot \frac{500\ \mathrm{N}/\mathrm{mm}^{2}}{f_{yk}}
+$$
+
 ### Querschnittsanalyse
 
 Der Querschnitt ist gezeichnet: Polygone, jedes mit seinem Material. Liegt ein Polygon ganz in einem anderen, ersetzt es dieses dort – eine Aussparung nimmt die Fläche weg. y zeigt nach rechts, z nach oben; alle Masse in Millimetern.
@@ -44804,6 +45690,7 @@ $$
 | Verformung | Feld | $w_{max} = 17.1\,\mathrm{mm}$ | $w_{eff} = 12.6\,\mathrm{mm}$ | $1.37$ |
 | Verformung | Kragarm | $w_{max} = 7.1\,\mathrm{mm}$ | $w_{eff} = 6.3\,\mathrm{mm}$ | $1.14$ |
 | Knicken | Wand | $N_{Rd,K} = 4452.9\,\mathrm{kN}$ | $N_{Ed} = 800.0\,\mathrm{kN}$ | $5.57$ |
+| Konstruktive Regeln | Bügelgehalt | $\rho_w = 0.126\,\%$ | $\rho_{w,min} = 0.100\,\%$ | $1.26$ |
 
 > **Warnung:** Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt. N\_s,adm = 754 mm² · 466 N/mm² = 351.6 kN \< N\_Riss = 378.3 kN.
 
@@ -44852,6 +45739,7 @@ $$
 | Querkraft | Rand | $V_{Rd,x}(M_{Ed} = 10\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) = 106.2\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed,x} = 30.0\,\mathrm{kN}/\mathrm{m}$ | $3.54$ |
 | Risse: Quasi-ständige Lastfälle | Dauerlast | $\varepsilon_{s,adm} = 2.50\,\text{‰}$ | $\varepsilon_{s,x} = 4.86\,\text{‰}$ | $0.51$ |
 | Verformung | Feld | $w_{max} = 14.3\,\mathrm{mm}$ | $w_{eff} = 18.0\,\mathrm{mm}$ | $0.79$ |
+| Konstruktive Regeln | Teilung 1. Lage | $s_{max} = 240.0\,\mathrm{mm}$ | $s_{1,x,g} = 150\,\mathrm{mm}$ | $1.60$ |
 
 > **Warnung:** Biegung und Normalkraft – Feld: nicht erfüllt. M\_Rd = 17.6 kNm bei N\_Ed = 0 kN.
 
@@ -44907,6 +45795,7 @@ $$
 | Risse: Quasi-ständige Lastfälle | Dauerlast | $\sigma_{s,adm} = 466\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{s,x} = 208\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.24$ |
 | Risse: Häufige Lastfälle | Gebrauch | $\sigma_{s,adm} = 355\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{s,x} = 331\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.07$ |
 | Knicken | Stütze | $N_{Rd,K} = 4067.1\,\mathrm{kN}$ | $N_{Ed} = 600.0\,\mathrm{kN}$ | $6.78$ |
+| Konstruktive Regeln | Teilung 2. Lage | $s_{max} = 300.0\,\mathrm{mm}$ | $s_{2,x,g} = 150\,\mathrm{mm}$ | $2.00$ |
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt (α\_eff = 0.81), ausgeschaltet. N\_s,adm = 524 mm² · 500 N/mm² = 261.8 kN \< N\_Riss = 322.2 kN.
 
@@ -44955,6 +45844,7 @@ $$
 | Querkraft | Feld | $V_{Rd,x}(M_{Ed} = 25\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) = 150.8\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed,x} = 30.0\,\mathrm{kN}/\mathrm{m}$ | $5.03$ |
 | Risse: Quasi-ständige Lastfälle | Dauerlast | $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{s,x} = 135\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.71$ |
 | Knicken | Wand | $N_{Rd,K} = 3410.9\,\mathrm{kN}$ | $N_{Ed} = 400.0\,\mathrm{kN}$ | $8.53$ |
+| Konstruktive Regeln | Teilung 2. Lage | $s_{max} = 264.0\,\mathrm{mm}$ | $s_{2,x,g} = 150\,\mathrm{mm}$ | $1.76$ |
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 2. Lage: nicht erfüllt (α\_eff = 0.91), ausgeschaltet. N\_s,adm = 524 mm² · 500 N/mm² = 261.8 kN \< N\_Riss = 287.4 kN.
 
@@ -45000,6 +45890,7 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Biegung und Normalkraft | Feld | $M_{Rd,x} = 0.0\,\mathrm{kNm}$ | $M_{Ed,x} = 30.0\,\mathrm{kNm}$ | – |
 | Querkraft | Feld | $V_{Rd,x} = 0.0\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed,x} = 20.0\,\mathrm{kN}/\mathrm{m}$ | – |
+| Konstruktive Regeln | Lichter Abstand 1. Lage | $a_{1,y} = 138.0\,\mathrm{mm}$ | $a_{min,1,y} = 32.0\,\mathrm{mm}$ | $4.31$ |
 
 > **Hinweis:** Biegung und Normalkraft – Feld, Querkraft – Feld: Keine Bewehrung in x-Richtung → Widerstand 0, nicht erfüllt.
 
@@ -45034,6 +45925,7 @@ $$
 | Biegung und Normalkraft | Feld | $M_{Rd,x}(N_{Ed} = 0\,\mathrm{kN}) = 52.7\,\mathrm{kNm}$ | $M_{Ed,x} = 40.0\,\mathrm{kNm}$ | $1.32$ |
 | Biegung und Normalkraft | Schräg | $\bar{R}_{d,x} = 0.336$ | $\bar{E}_{d,x} = 0.198$ | $1.70$ |
 | Querkraft | Feld | $V_{Rd,x}(M_{Ed} = 40\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) = 138.7\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed,x} = 50.0\,\mathrm{kN}/\mathrm{m}$ | $2.77$ |
+| Konstruktive Regeln | Teilung 2. Lage | $s_{max} = 300.0\,\mathrm{mm}$ | $s_{2,x,g} = 150\,\mathrm{mm}$ | $2.00$ |
 
 **Kennzahlen**
 
@@ -45076,6 +45968,7 @@ $$
 | Biegung und Normalkraft | Feld | $M_{R,x}(N_{Ed} = 0\,\mathrm{kN}) = 63.4\,\mathrm{kNm}$ | $M_{Ed,x} = 50.0\,\mathrm{kNm}$ | $1.27$ |
 | Querkraft | Feld | $V_{Rd,x}(M_{Ed} = 50\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) = 154.7\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed,x} = 40.0\,\mathrm{kN}/\mathrm{m}$ | $3.87$ |
 | Risse: Quasi-ständige Lastfälle | Dauerlast | $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{s,x} = 177\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.83$ |
+| Konstruktive Regeln | Teilung 2. Lage | $s_{max} = 300.0\,\mathrm{mm}$ | $s_{2,x,g} = 150\,\mathrm{mm}$ | $2.00$ |
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt (α\_eff = 0.81), ausgeschaltet. N\_s,adm = 524 mm² · 500 N/mm² = 261.8 kN \< N\_Riss = 322.2 kN.
 
@@ -47620,6 +48513,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Teilsicherheitsbeiwert für Betonstahl | $\gamma_{s,\text{sw}}$ | $1.15$ |  | Vorgabe |
 | Streckgrenze des Profilblechstahls | $f_{yp}$ | $350$ | N/mm² | Vorgabe |
 | Widerstandsbeiwert des Profilblechstahls | $\gamma_{ap}$ | $1.05$ |  | Vorgabe |
+| Grösstkorndurchmesser | $D_{max}$ | $32$ | mm | Vorgabe |
 | Betrachtete Breite (x) | $b$ | $1000$ | mm | Vorgabe |
 | Betrachtete Breite (y) | $b_y$ | $1000$ | mm | Vorgabe |
 | Bewehrungsmass je Kubikmeter Beton | $\mu_s$ | $123$ | kg/m³ | berechnet |
@@ -47660,6 +48554,13 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Duktilität – 3. Lage | $\alpha_{eff,D,3}$ | $4.49$ |  | berechnet |
 | Bezogene Druckzonenhöhe – 3. Lage | $\left(x/d\right)_{3}$ | $0.078$ |  | berechnet |
 | Erfüllungsgrad Knicken – Wand | $\alpha_{eff,K,\text{Wand}}$ | $5.57$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 1. Lage | $\alpha_{eff,KR,a,1}$ | $4.31$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 2. Lage | $\alpha_{eff,KR,a,2}$ | $1.88$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 3. Lage | $\alpha_{eff,KR,a,3}$ | $4.31$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 4. Lage | $\alpha_{eff,KR,a,4}$ | $4.31$ |  | berechnet |
+| Erfüllungsgrad Bügelgehalt | $\alpha_{eff,KR,w}$ | $1.26$ |  | berechnet |
+| Erfüllungsgrad Teilung – 2. Lage | $\alpha_{eff,KR,s,2}$ | $4.00$ |  | berechnet |
+| Erfüllungsgrad Teilung – 3. Lage | $\alpha_{eff,KR,s,3}$ | $2.00$ |  | berechnet |
 | Momentenwiderstand bei N\_Ed (x-Richtung) – Feld | $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ | $230.6$ | kNm | berechnet |
 | Erfüllungsgrad x-Richtung – Feld | $\alpha_{eff,x,\text{Feld}}$ | $1.54$ |  | berechnet |
 | Momentenwiderstand bei N\_Ed (x-Richtung) – Feld mit Druck | $M_{Rd,x}(N_{Ed})_{\text{Feld mit Druck}}$ | $248.5$ | kNm | berechnet |
@@ -47739,6 +48640,12 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Bezogene Druckzonenhöhe – 1. Lage | $\left(x/d\right)_{1}$ | $0.084$ |  | berechnet |
 | Erfüllungsgrad Duktilität – 4. Lage | $\alpha_{eff,D,4}$ | $4.18$ |  | berechnet |
 | Bezogene Druckzonenhöhe – 4. Lage | $\left(x/d\right)_{4}$ | $0.084$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 1. Lage | $\alpha_{eff,KR,a,1}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 2. Lage | $\alpha_{eff,KR,a,2}$ | $4.44$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 3. Lage | $\alpha_{eff,KR,a,3}$ | $4.44$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 4. Lage | $\alpha_{eff,KR,a,4}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad Teilung – 1. Lage | $\alpha_{eff,KR,s,1}$ | $1.60$ |  | berechnet |
+| Erfüllungsgrad Teilung – 4. Lage | $\alpha_{eff,KR,s,4}$ | $1.60$ |  | berechnet |
 | Momentenwiderstand bei N\_Ed (x-Richtung) – Feld | $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ | $17.6$ | kNm | berechnet |
 | Erfüllungsgrad x-Richtung – Feld | $\alpha_{eff,x,\text{Feld}}$ | $0.44$ |  | berechnet |
 | Momentenwiderstand bei N = 0, negativ (x-Richtung) | $M_{Rd,x}(N=0)^{-}$ | $-17.6$ | kNm | berechnet |
@@ -47805,6 +48712,12 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Duktilität – 3. Lage | $\alpha_{eff,D,3}$ | $5.23$ |  | berechnet |
 | Bezogene Druckzonenhöhe – 3. Lage | $\left(x/d\right)_{3}$ | $0.067$ |  | berechnet |
 | Erfüllungsgrad Knicken – Stütze | $\alpha_{eff,K,\text{Stütze}}$ | $6.78$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 1. Lage | $\alpha_{eff,KR,a,1}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 2. Lage | $\alpha_{eff,KR,a,2}$ | $4.31$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 3. Lage | $\alpha_{eff,KR,a,3}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 4. Lage | $\alpha_{eff,KR,a,4}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad Teilung – 2. Lage | $\alpha_{eff,KR,s,2}$ | $2.00$ |  | berechnet |
+| Erfüllungsgrad Teilung – 3. Lage | $\alpha_{eff,KR,s,3}$ | $2.00$ |  | berechnet |
 | Momentenwiderstand bei N\_Ed (x-Richtung) – Feld | $M_{Rk,x}(N_{Ed})_{\text{Feld}}$ | $99.3$ | kNm | berechnet |
 | Erfüllungsgrad x-Richtung – Feld | $\alpha_{eff,x,\text{Feld}}$ | $1.66$ |  | berechnet |
 | Momentenwiderstand bei N = 0, negativ (x-Richtung) | $M_{Rk,x}(N=0)^{-}$ | $-64.5$ | kNm | berechnet |
@@ -47867,6 +48780,12 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Duktilität – 3. Lage | $\alpha_{eff,D,3}$ | $4.50$ |  | berechnet |
 | Bezogene Druckzonenhöhe – 3. Lage | $\left(x/d\right)_{3}$ | $0.078$ |  | berechnet |
 | Erfüllungsgrad Knicken – Wand | $\alpha_{eff,K,\text{Wand}}$ | $8.53$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 1. Lage | $\alpha_{eff,KR,a,1}$ | $4.44$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 2. Lage | $\alpha_{eff,KR,a,2}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 3. Lage | $\alpha_{eff,KR,a,3}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 4. Lage | $\alpha_{eff,KR,a,4}$ | $4.44$ |  | berechnet |
+| Erfüllungsgrad Teilung – 2. Lage | $\alpha_{eff,KR,s,2}$ | $1.76$ |  | berechnet |
+| Erfüllungsgrad Teilung – 3. Lage | $\alpha_{eff,KR,s,3}$ | $1.76$ |  | berechnet |
 | Momentenwiderstand bei N\_Ed (x-Richtung) – Feld | $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ | $44.9$ | kNm | berechnet |
 | Erfüllungsgrad x-Richtung – Feld | $\alpha_{eff,x,\text{Feld}}$ | $1.80$ |  | berechnet |
 | Momentenwiderstand bei N = 0, negativ (x-Richtung) | $M_{Rd,x}(N=0)^{-}$ | $-44.9$ | kNm | berechnet |
@@ -47892,6 +48811,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Zwängung auf Biegung – 3. Lage x | $\alpha_{eff,ZB,3,x}$ | $1.88$ |  | berechnet |
 | Vergrösserungsfaktor der Durchbiegung, Zug oben | $\omega_w'$ | $10.78$ |  | berechnet |
 | Vergrösserungsfaktor der Durchbiegung, Zug unten | $\omega_w$ | $10.78$ |  | berechnet |
+| Grösstkorndurchmesser | $D_{max}$ | $32$ | mm | Vorgabe |
 | Betrachtete Breite (x) | $b$ | $1000$ | mm | Vorgabe |
 | Betrachtete Breite (y) | $b_y$ | $1000$ | mm | Vorgabe |
 | Bewehrungsmass je Kubikmeter Beton | $\mu_s$ | $47$ | kg/m³ | berechnet |
@@ -47909,6 +48829,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Tiefe 4. Lage Grundbewehrung ab Oberkante | $z_{4,y,g}$ | $41$ | mm | berechnet |
 | Erfüllungsgrad M-N x-Richtung – Feld (keine Bewehrung) | $\alpha_{eff,M-N,x,\text{Feld}}$ | $0.00$ |  | berechnet |
 | Erfüllungsgrad V x-Richtung – Feld (keine Bewehrung) | $\alpha_{eff,V,x,\text{Feld}}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 1. Lage | $\alpha_{eff,KR,a,1}$ | $4.31$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 4. Lage | $\alpha_{eff,KR,a,4}$ | $4.31$ |  | berechnet |
 | Grösstkorndurchmesser | $D_{max}$ | $32$ | mm | Vorgabe |
 | Betrachtete Breite (x) | $b$ | $1000$ | mm | Vorgabe |
 | Betrachtete Breite (y) | $b_y$ | $1000$ | mm | Vorgabe |
@@ -47946,6 +48868,12 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Bezogene Druckzonenhöhe – 2. Lage | $\left(x/d\right)_{2}$ | $0.114$ |  | berechnet |
 | Erfüllungsgrad Duktilität – 3. Lage | $\alpha_{eff,D,3}$ | $3.61$ |  | berechnet |
 | Bezogene Druckzonenhöhe – 3. Lage | $\left(x/d\right)_{3}$ | $0.097$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 1. Lage | $\alpha_{eff,KR,a,1}$ | $2.75$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 2. Lage | $\alpha_{eff,KR,a,2}$ | $4.31$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 3. Lage | $\alpha_{eff,KR,a,3}$ | $4.31$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 4. Lage | $\alpha_{eff,KR,a,4}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad Teilung – 2. Lage | $\alpha_{eff,KR,s,2}$ | $2.00$ |  | berechnet |
+| Erfüllungsgrad Teilung – 3. Lage | $\alpha_{eff,KR,s,3}$ | $2.00$ |  | berechnet |
 | Momentenwiderstand bei N\_Ed (x-Richtung) – Feld | $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ | $52.7$ | kNm | berechnet |
 | Erfüllungsgrad x-Richtung – Feld | $\alpha_{eff,x,\text{Feld}}$ | $1.32$ |  | berechnet |
 | Momentenwiderstand bei N = 0, negativ (x-Richtung) | $M_{Rd,x}(N=0)^{-}$ | $-62.5$ | kNm | berechnet |
@@ -48006,6 +48934,12 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Bezogene Druckzonenhöhe – 2. Lage | $\left(x/d\right)_{2}$ | $0.097$ |  | berechnet |
 | Erfüllungsgrad Duktilität – 3. Lage | $\alpha_{eff,D,3}$ | $5.23$ |  | berechnet |
 | Bezogene Druckzonenhöhe – 3. Lage | $\left(x/d\right)_{3}$ | $0.067$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 1. Lage | $\alpha_{eff,KR,a,1}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 2. Lage | $\alpha_{eff,KR,a,2}$ | $4.31$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 3. Lage | $\alpha_{eff,KR,a,3}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad lichter Abstand – 4. Lage | $\alpha_{eff,KR,a,4}$ | $4.37$ |  | berechnet |
+| Erfüllungsgrad Teilung – 2. Lage | $\alpha_{eff,KR,s,2}$ | $2.00$ |  | berechnet |
+| Erfüllungsgrad Teilung – 3. Lage | $\alpha_{eff,KR,s,3}$ | $2.00$ |  | berechnet |
 | Momentenwiderstand bei N\_Ed (x-Richtung) – Feld | $M_{R,x}(N_{Ed})_{\text{Feld}}$ | $63.4$ | kNm | berechnet |
 | Erfüllungsgrad x-Richtung – Feld | $\alpha_{eff,x,\text{Feld}}$ | $1.27$ |  | berechnet |
 | Momentenwiderstand bei N = 0, negativ (x-Richtung) | $M_{R,x}(N=0)^{-}$ | $-44.7$ | kNm | berechnet |

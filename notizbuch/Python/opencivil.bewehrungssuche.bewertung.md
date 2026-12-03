@@ -1,5 +1,5 @@
 ---
-erzeugt: a0404addf5b0
+erzeugt: a5c3047a834c
 art: modul
 tags: [modul]
 ---
@@ -9,8 +9,9 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Die Platte, gegen die gesucht wird ([[opencivil.bewehrungssuche.bewertung#arbeitskopie|arbeitskopie]]), und die eine Zahl,
-an der sich jede Suche ausrichtet ([[opencivil.bewehrungssuche.bewertung#Bewertung|Bewertung]]). Laengs- und
+Die Platte, gegen die gesucht wird ([[opencivil.bewehrungssuche.bewertung#arbeitskopie|arbeitskopie]]), die eine Zahl,
+an der sich jede Suche ausrichtet ([[opencivil.bewehrungssuche.bewertung#Bewertung|Bewertung]]), und die
+konstruktiven Regeln, die jede Suche einhaelt ([[opencivil.bewehrungssuche.bewertung#Regeln|Regeln]]). Laengs- und
 Buegelsuche stehen beide darauf.
 
 
@@ -110,6 +111,9 @@ darum nicht erfuellen, sondern nur verletzen – sie haette gegen ihn kein
 Mittel ausser aufzugeben. Also bleibt er draussen, und das Ergebnis sagt
 hinterher, ob er mit der gefundenen Bewehrung noch aufgeht.
 
+**Ohne die konstruktiven Regeln, immer.** Die Suche haelt sie ein, statt
+gegen sie zu suchen ([[opencivil.bewehrungssuche.bewertung#Regeln|Regeln]]).
+
 **Ohne Bewehrung, sofern `leeren`.** Das Werkzeug *ermittelt* die
 Bewehrung; es legt nicht zu dem dazu, was zufaellig dasteht. Die
 Buegelsuche laeuft danach und braucht die gefundene Laengsbewehrung –
@@ -124,9 +128,60 @@ Abgeschaltet wird hier und nicht beim Bewerten: gebaut wird nur, was
 eingeschaltet ist, und gezaehlt wird, was gebaut wurde. An dieser einen
 Regel soll die Suche nichts vorbeischmuggeln.
 
+### Regeln
+
+```python
+@dataclass(frozen=True)
+class Regeln
+```
+
+Die konstruktiven Regeln, wie die Suche sie einhaelt – mit den Funktionen
+des Nachweises ([[opencivil.nachweis.konstruktive_regeln]]), damit
+nichts herauskommt, das er rot zeigt. Die Teilung (`s_max`) und das
+Groesstkorn (`d_max`) in m.
+
+Die Suche zaehlt den Nachweis nicht ([[opencivil.bewehrungssuche.bewertung#arbeitskopie|arbeitskopie]]), sie haelt die
+Regeln als Schranken: keine Teilung ueber `s_max`
+([[opencivil.bewehrungssuche.bewertung#Regeln.teilung_zu_gross|teilung_zu_gross]]), kein Schritt, nach dem zwei Staebe einer
+x-Lage zu nah beieinander liegen ([[opencivil.bewehrungssuche.bewertung#Regeln.zu_eng|zu_eng]]), und keine Buegel unter
+dem kleinsten Gehalt ([[opencivil.bewehrungssuche.buegel|buegel]]). Die
+y-Lagen prueft sie nicht: was sie dort setzt, folgt der x-Lage oder ist
+der Mindestdurchmesser in der gesuchten Teilung, und was der Benutzer
+dort gelegt hat, koennte sie nicht aendern.
+
+- `s_max: float`
+- `d_max: float`
+
+#### Regeln.der_platte
+
+```python
+@classmethod
+def der_platte(cls, eintrag) -> Optional['Regeln']
+```
+
+Die Regeln einer Platte – keine, wo sie ausgeschaltet sind.
+
+#### Regeln.teilung_zu_gross
+
+```python
+def teilung_zu_gross(self, teilung: float) -> str
+```
+
+Warum die Suche eine Teilung in mm nicht versucht – leer, wenn sie darf.
+
+#### Regeln.zu_eng
+
+```python
+def zu_eng(self, eintrag) -> bool
+```
+
+Ob in einer x-Lage zwei Staebe naeher liegen als der kleinste lichte Abstand.
+
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.querschnitt.platte]]
 
 ## Gebraucht von

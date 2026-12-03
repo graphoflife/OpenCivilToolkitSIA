@@ -1,5 +1,5 @@
 ---
-erzeugt: 85e921ebd660
+erzeugt: 7e06f183865c
 art: formel
 tags: [formel]
 ---
@@ -33,6 +33,7 @@ $$
 
 - [[Biegung und Normalkraft]]
 - [[Verformung]]
+- [[Konstruktive Regeln]]
 - [[Schiefe Biegung]]
 - [[Querkraft und Torsion]]
 - [[Grundbruch]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4cef22c2e06c
+erzeugt: eb8556424d7e
 art: modul
 tags: [modul]
 ---
@@ -11,9 +11,10 @@ tags: [modul]
 
 Aus einem [[opencivil.projekt.platte#QuerschnittEintrag|QuerschnittEintrag]] der
 Plattenquerschnitt und alle Nachweise, die an ihm haengen: M-N, Querkraft,
-die Nachweise je x-Lage, die Stahlspannungen, Verformung und Knicken, dazu
-Vergroesserungsfaktor und Kennzahlen. Nachgewiesen wird nur die
-Tragrichtung x ([[opencivil.projekt.aufbau.platte#bauen|bauen]]).
+die Nachweise je x-Lage, die Stahlspannungen, Verformung und Knicken, die
+konstruktiven Regeln, dazu Vergroesserungsfaktor und Kennzahlen.
+Nachgewiesen wird nur die Tragrichtung x ([[opencivil.projekt.aufbau.platte#bauen|bauen]]); allein die
+konstruktiven Regeln sehen auch die y-Lagen an.
 
 ## Inhalt
 
@@ -112,6 +113,7 @@ Eine Einwirkung – welche Massstaebe es gibt, prueft ihr Feld.
 - [[opencivil.nachweis.fehlende_bewehrung]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.knicken]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.nachweis.querkraft_buegel]]

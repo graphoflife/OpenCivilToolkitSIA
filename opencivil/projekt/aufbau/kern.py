@@ -150,7 +150,7 @@ class Aufbau:
     #: Erfuellungsgrad null statt gar keiner.
     NACHWEISFELDER = ("nachweise", "querkraft", "duktilitaet", "fehlende",
                       "rissnormalkraft", "sproede", "sproede_zug", "zwaengung_biegung",
-                      "spannung_riss", "spannung", "verformung", "knicken",
+                      "spannung_riss", "spannung", "verformung", "knicken", "konstruktion",
                       "qa_biegung", "qa_schub", "qa_duktilitaet", "qa_sproede", "qa_sproede_zug",
                       "qa_rissnormalkraft", "qa_zwaengung_biegung", "qa_spannung_riss",
                       "qa_spannung", "qa_knicken", "qa_stahl", "qa_stahl_schub",

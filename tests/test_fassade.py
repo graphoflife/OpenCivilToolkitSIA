@@ -220,8 +220,11 @@ class TestRechnen(unittest.TestCase):
         projekt = einfach()
         projekt.platte("Leer")
         text = projekt.rechnen().zusammenfassung()
-        self.assertIn("Kein Nachweis geführt.", text)
+        # Die konstruktiven Regeln fragen nach keiner Einwirkung.
+        self.assertIn("Konstruktive Regeln", text)
         self.assertIn("keine Schnittgrössen → kein Tragsicherheitsnachweis", text)
+        projekt.querschnitt("q1").konstruktion = False
+        self.assertIn("Kein Nachweis geführt.", projekt.rechnen().zusammenfassung())
 
     def test_bericht_und_latex(self):
         self.assertIn("Herleitung", self.ergebnis.bericht())

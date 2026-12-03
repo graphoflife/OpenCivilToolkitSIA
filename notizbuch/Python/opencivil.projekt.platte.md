@@ -1,5 +1,5 @@
 ---
-erzeugt: e360363fb581
+erzeugt: 3aeb86958b74
 art: modul
 tags: [modul]
 ---
@@ -193,6 +193,7 @@ gezeichneten Querschnitt gleich angibt, steht in der Grundlage
 - `d_max: float = bereich(32.0, heisst='Grösstkorn D_max', einheit=MM, ueber=0.0)` – Grösstkorndurchmesser in mm.
 - `einlagenhoehe: float = bereich(0.0, heisst='Grösstes Mass der Einlage', einheit=MM, ab=0.0)` – Grösstes Mass einer Einlage in mm, Breite oder Höhe – der Name ist von früher.
 - `querkraftbewehrung: QuerkraftbewehrungEintrag = teil(QuerkraftbewehrungEintrag, heisst='Bügel')` – Bügel; ohne Durchmesser heisst: keine.
+- `konstruktion: bool = True` – Ob die konstruktiven Regeln gelten: Teilung, lichter Abstand und Buegelgehalt ([[opencivil.nachweis.konstruktive_regeln]]). Sie sind fest, eingegebene Bewehrung, die sie verletzt, ist rot (Benutzer, 2026-12-03); darum steht der Schalter nach Vorgabe auf ein, anders als die der Grundlage, und die Bewehrungssuche haelt sie ein. Den Schalter selbst hat der Benutzer nicht verlangt: aus, wo der Querschnitt nicht im Bereich der groessten Beanspruchung liegt – dort gilt die Teilung nicht.
 - `querkraftkurve_normalkraft: Optional[float] = bereich(None, heisst='Normalkraft der M-V-Kurve', einheit=KN)` – Fuer welche Normalkraft das Bild «Querkraft ueber Moment» gilt, in kN, Zug positiv – leer: die des ersten Falls. Nur das Bild liest sie, kein Nachweis. Bis 2026-11-20 lebte sie in der Oberflaeche neben dem Projekt und sprang nach dem Neuladen still auf die Vorgabe zurueck.
 - `haeufig: Gebrauchsliste = teil(lambda: Gebrauchsliste(anteil=HAEUFIG_ANTEIL), heisst='Fliessen …` – Die haeufigen Lastfaelle – fuer den Nachweis gegen Fliessen.
 - `quasistaendig: Gebrauchsliste = teil(lambda: Gebrauchsliste(anteil=QUASISTAENDIG_ANTEIL), heisst='Sta…` – Die quasi-staendigen Lastfaelle – fuer die Rissbreite.

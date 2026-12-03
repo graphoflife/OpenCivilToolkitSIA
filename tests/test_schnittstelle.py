@@ -57,10 +57,10 @@ class TestUrteilsraum(unittest.TestCase):
             "rechnen", {"projekt": self.zweiplattenprojekt().als_dict()})
         raeume = {u["raum"] for u in antwort.daten["urteile"]}
         self.assertTrue(all(r.startswith("querschnitt.q") for r in raeume), raeume)
-        # 2 Platten, je ein M-N-Nachweis in x und die Verformung -- mehr ist
-        # im Beispiel nicht eingeschaltet, und die stillen Nachweise stehen
-        # nicht in dieser Liste.
-        self.assertEqual(len(raeume), 4)
+        # 2 Platten, je ein M-N-Nachweis in x, die Verformung und die
+        # konstruktiven Regeln -- mehr ist im Beispiel nicht eingeschaltet,
+        # und die stillen Nachweise stehen nicht in dieser Liste.
+        self.assertEqual(len(raeume), 6)
 
 
 class TestSpannungsnachweisNurWoGefordert(unittest.TestCase):
@@ -424,9 +424,10 @@ class TestAngabengruppen(unittest.TestCase):
         # Erfuellungsgrad. Eine Spalte "Urteil" gab es einmal; sie stand neben
         # dem Grad und sagte dasselbe noch einmal.
         self.assertEqual(len(tabelle["kopf"]), 5)
-        # 3 x M-N in x und die Verformung -- die uebrigen Nachweise rechnen
-        # still mit und stehen darum nicht in der Tabelle.
-        self.assertEqual(len(tabelle["zeilen"]), 4)
+        # 3 x M-N in x, die Verformung und die konstruktiven Regeln, diese
+        # als eine Zeile, ihr ungünstigster Fall -- die uebrigen Nachweise
+        # rechnen still mit und stehen darum nicht in der Tabelle.
+        self.assertEqual(len(tabelle["zeilen"]), 5)
         for zeile in tabelle["zeilen"]:
             self.assertEqual(len(zeile["zellen"]), len(tabelle["kopf"]))
             self.assertIn("erfuellt", zeile)
@@ -540,7 +541,8 @@ class TestAngabengruppen(unittest.TestCase):
 
     def test_ohne_einwirkung_bleibt_die_mindestbewehrung(self):
         """
-        Ohne Schnittgrössen und ohne Duktilität bleiben die Rissmomente.
+        Ohne Schnittgrössen und ohne Duktilität bleiben die Rissmomente --
+        und die konstruktiven Regeln, die nach keiner Einwirkung fragen.
 
         Sprödes Versagen unter Biegung geht jede Platte an -- unabhängig von
         Zwängung und Einwirkung. Eine Bewehrung, die das Rissmoment nicht
@@ -556,8 +558,8 @@ class TestAngabengruppen(unittest.TestCase):
         namen = [z["zellen"][0]["text"]
                  for z in antwort.daten["zusammenfassungen"]["q1"]["zeilen"]]
         self.assertTrue(namen)
-        self.assertEqual(sorted(namen),
-                         ["Risse: Zwängung Biegung", "Sprödes Versagen"])
+        self.assertEqual(sorted(namen), ["Konstruktive Regeln", "Risse: Zwängung Biegung",
+                                         "Sprödes Versagen"])
 
     def test_die_duktilitaet_laeuft_auch_ohne_schnittgroessen(self):
         projekt = Projekt.beispiel()
@@ -566,8 +568,9 @@ class TestAngabengruppen(unittest.TestCase):
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
         namen = [z["zellen"][0]["text"]
                  for z in antwort.daten["zusammenfassungen"]["q1"]["zeilen"]]
-        # Eine Zeile: die ungünstigere der beiden x-Lagen.
-        self.assertEqual(namen, ["Duktilität"])
+        # Eine Zeile: die ungünstigere der beiden x-Lagen. Dazu die
+        # konstruktiven Regeln, die nach keiner Einwirkung fragen.
+        self.assertEqual(namen, ["Duktilität", "Konstruktive Regeln"])
 
     def test_jede_angabe_behaelt_ihre_wert_id(self):
         """Ohne sie liesse sich im Kasten nichts einzeln hervorheben."""

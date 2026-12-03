@@ -1,5 +1,5 @@
 ---
-erzeugt: 92e44443cf94
+erzeugt: ed59b4f2f198
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -22,6 +22,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querschnitt]] · 4
 - [[Biegung und Normalkraft]] · 26
 - [[Verformung]] · 9
+- [[Konstruktive Regeln]] · 7
 - [[Kennzahlen]] · 51
 - [[Querkraft]] · 16
 - [[Duktilität]] · 9
@@ -332,6 +333,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Grösste Dehnung im Schwerpunkt]] · $\varepsilon_{m,u}$
 - [[Grösste Kraft eines geneigten Spannglieds]] · $P_{max,1}$
 - [[Grösste Krümmung]] · $\chi_{u}$
+- [[Grösste Teilung der Hauptbewehrung]] · $s_{max}$
+- [[Grösster Achsabstand einer Lage]] · $s_{2,x}$
 - [[Grundbruchwiderstand]] · $N_{Rd}$
 - [[Grundschwingzeit]] · $T_{1,x}$
 - [[Halbe Querkraft für das Verformungsvermögen]] · $V_d / 2$
@@ -353,6 +356,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kippspannung eines Rechtecks aus Holz]] · $\sigma_{m,crit}$
 - [[Kippwiderstand]] · $M_{D,Rd}$
 - [[Kleinerer Widerstand beider Seiten]] · $V_{Rd,max}$
+- [[Kleinster lichter Abstand der Bewehrung]] · $a_{min,1,y}$
+- [[Kleinster Querkraftbewehrungsgehalt]] · $\rho_{w,min}$
 - [[Kleinster Verdübelungsgrad]] · $\eta_{min}$
 - [[Kleinstes Überbindemass im Mauerwerk]] · $\ddot{u}_{min}$
 - [[Knickbeiwert des Holzes]] · $k_{c,y}$
@@ -387,6 +392,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Lastneigungsfaktor i_γ]] · $i_{\gamma}$
 - [[Lastverteilelement]]
 - [[Leichtestes Fachwerk]]
+- [[Lichter Abstand einer Lage]] · $a_{1,y}$
 - [[Lineares Zusammenwirken im Stahlquerschnitt]]
 - [[Linearisierte Fliessbedingung]]
 - [[Lotrechte Kraft der geneigten Spannglieder]] · $V_p$
@@ -446,6 +452,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Querkraft der Wände neben geneigten Spanngliedern]] · $V_{z,w}$
 - [[Querkraft für die Durchstanzbewehrung]] · $V_{d,s}$
 - [[Querkraft über die Federn der Wände]]
+- [[Querkraftbewehrungsgehalt einer Platte]] · $\rho_w$
 - [[Querkräfte aus den Momenten der Platte]]
 - [[Querkraftwiderstand des Pfahls]] · $V_{Rd}$
 - [[Querkraftwiderstand des Tragglieds]] · $V_{Rd}$
@@ -639,7 +646,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-154 von 532 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+157 von 538 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]
@@ -715,6 +722,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Grösste Dehnung auf halber Höhe]] · [[opencivil.spannungsanalyse.platte#Loeserpaar.herleitung_dehnung_am_ende|Loeserpaar.herleitung_dehnung_am_ende]]
 - [[Grösste Dehnung im Schwerpunkt]] · [[opencivil.spannungsanalyse.schnitt#AmSchnitt.herleitung_dehnung_am_ende|AmSchnitt.herleitung_dehnung_am_ende]]
 - [[Grösste Krümmung]] · [[opencivil.spannungsanalyse.herleitung#herleitung|herleitung]]
+- [[Grösster Achsabstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._teilung|KonstruktiveRegeln._teilung]]
 - [[Hebel des Moments am Pfahlkopf]] · [[opencivil.pfahl.quer#AeussererQuerwiderstand|AeussererQuerwiderstand._querkraft]]
 - [[Hilfsgrösse der Nulllinie]] · [[opencivil.nachweis.mindestbewehrung#ZwaengungBiegung.protokoll_lage|ZwaengungBiegung.protokoll_lage]]
 - [[Höhe der Distanzhalter]] · [[opencivil.querschnitt.lagenaufbau#Lagenaufbau._kennzahlen|Lagenaufbau._kennzahlen]]
@@ -727,6 +735,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kürzere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Kürzester Abstand zur Resistenzlinie]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
+- [[Lichter Abstand einer Lage]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._abstand|KonstruktiveRegeln._abstand]]
 - [[Mittelwert des Schubmoduls]] · [[opencivil.material.beton]]
 - [[Momente der Platte nach Kirchhoff]] · [[opencivil.decke.fem.herleitung#_ansaetze|_ansaetze]]
 - [[Momentengleichgewicht um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]
@@ -741,6 +750,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Probe – Moment um z]] · [[opencivil.nachweis.qa_stahl#probe|probe]], [[opencivil.nachweis.qa_verbund_kennzahlen#KennzahlenVerbundQA|KennzahlenVerbundQA._biegung]], [[opencivil.nachweis.schiefe_biegung#SchiefeBiegung|SchiefeBiegung._protokoll_bruchzustand]]
 - [[Probe – Normalkraft]] · [[opencivil.nachweis.qa_stahl#krafttabelle|krafttabelle]], [[opencivil.nachweis.schiefe_biegung#SchiefeBiegung|SchiefeBiegung._protokoll_bruchzustand]]
 - [[Querkraft über die Federn der Wände]] · [[opencivil.nachweis.schubwandnachweis#Schubwandnachweis|Schubwandnachweis._protokoll_ansatz]]
+- [[Querkraftbewehrungsgehalt einer Platte]] · [[opencivil.nachweis.konstruktive_regeln#KonstruktiveRegeln._buegelgehalt|KonstruktiveRegeln._buegelgehalt]]
 - [[Querkräfte aus den Momenten der Platte]] · [[opencivil.decke.fem.herleitung#_ansaetze|_ansaetze]]
 - [[Querlastwiderstand einer Wand aus Mauerwerk]] · [[opencivil.mauerwerk.querlast#Querlastnachweis.stelle|Querlastnachweis.stelle]]
 - [[Querschnitt der Wendel]] · [[opencivil.pfahl.innen_quer#InnererQuerwiderstand._fachwerk|InnererQuerwiderstand._fachwerk]]

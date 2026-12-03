@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c86d0f37a7a
+erzeugt: a9c3ce78aede
 art: modul
 tags: [modul]
 ---
@@ -165,6 +165,7 @@ die waagrechte Nulllinie einer einachsigen Rechnung es braucht.
 
 - [[opencivil.nachweis.handrechnung]]
 - [[opencivil.nachweis.kennzahlen]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.qa_kennzahlen]]

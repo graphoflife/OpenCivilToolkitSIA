@@ -18,12 +18,12 @@
  */
 
 import {
-  erklaerung, feld, richtungsWahl, zweiSchalter,
+  erklaerung, feld, hakenSchalter, richtungsWahl, zweiSchalter,
 } from './bausteine.js';
 import { SUCHE } from './bewehrungssuche.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
-import { fehltHinweis, standOhne, zeilenstand } from './kapitel.js';
+import { fehltHinweis, schalter, standOhne, zeilenstand } from './kapitel.js';
 import { xLagen } from './lagen.js';
 import { span } from './mathe.js';
 import {
@@ -105,6 +105,15 @@ const HILFE = {
       ['Linie', 'Widerstand gleich gewählt wie die Tragsicherheit: deren Linie'],
     ],
   },
+  konstruktion: {
+    zeilen: [
+      ['Teilung', 'SIA 262:2025, 5.5.3.1 – nur x, im Bereich der grössten Beanspruchung'],
+      ['Lichter Abstand', '5.2.3.2 – Grundbewehrung und Zulage liegen abwechselnd (nach Vorgabe)'],
+      ['Bügel', '5.5.3.4 mit Gl. (116) aus 5.5.2.2; eine Bügelzahl in y gilt über b'],
+      ['Hinweise', 'Stäbe über ⌀30: 5.2.1; Querbewehrung: 5.5.3.2'],
+    ],
+    formel: 'ρ_w,min = 0.001 · √(f_ck / 30) · 500 / f_yk',
+  },
 };
 
 /**
@@ -113,7 +122,10 @@ const HILFE = {
  */
 export function plattenKapitel() {
   return [
-    { titel: 'Nachweise', kapitel: [TRAGSICHERHEIT, ...nachweisKapitel(PLATTE), VERFORMUNG] },
+    {
+      titel: 'Nachweise',
+      kapitel: [TRAGSICHERHEIT, ...nachweisKapitel(PLATTE), VERFORMUNG, KONSTRUKTION],
+    },
     { titel: 'Spannung-Dehnung-Analysen', kapitel: analysenKapitel(PLATTE) },
     { titel: 'Werkzeug', kapitel: [SUCHE] },
   ];
@@ -136,6 +148,22 @@ const VERFORMUNG = {
   hilfe: HILFE.verformung,
   inhalt: verformungInhalt,
   stand: (q) => standOhne(zeilenstand(q.verformung?.faelle, 'Fall', 'Fälle', 'kein Fall'), ohneX(q)),
+};
+
+/**
+ * Die konstruktiven Regeln: ein Schalter für alle drei, Vorgabe ein -- sie
+ * sind fest (Benutzer, 2026-12-03); aus nur, wo der Querschnitt nicht im
+ * Bereich der grössten Beanspruchung liegt. Was sie verlangen, steht offen
+ * im Fenster, nicht erst hinter dem Fragezeichen -- wer es öffnet, soll
+ * sehen, was der Schalter bewirkt.
+ */
+const KONSTRUKTION = {
+  schluessel: 'konstruktion',
+  name: 'Konstruktion', titel: 'Konstruktive Regeln',
+  bezug: () => 'alle Lagen und die Bügel',
+  hilfe: HILFE.konstruktion,
+  inhalt: konstruktionInhalt,
+  stand: (q) => schalter(!!q.konstruktion),
 };
 
 /**
@@ -270,9 +298,10 @@ function tragsicherheitInhalt(querschnitt) {
 
 /**
  * Was allein der Querkraftnachweis braucht -- darum hier und nicht bei der
- * Platte: ohne Bügel Grösstkorn und Einlage, mit Bügeln die
- * Abminderung k_c und die Grenzen der Neigung. In keinem anderen Nachweis
- * spielen sie eine Rolle.
+ * Platte: ohne Bügel die Einlage, mit Bügeln die Abminderung k_c und die
+ * Grenzen der Neigung. In keinem anderen Nachweis spielen sie eine Rolle.
+ * Das Grösstkorn steht seit 2026-12-03 bei der Platte: auch der lichte
+ * Abstand der Stäbe braucht es.
  */
 function querkraftAngaben(querschnitt) {
   const aendernAn = (veraenderer) => eintragAendern(querschnitt.kennung, veraenderer);
@@ -291,11 +320,6 @@ function querkraftAngaben(querschnitt) {
     return knoten;
   };
   const ohne = [
-    feld(['Grösstkorn ', span('D_{max}')], zahlfeld({
-      wert: querschnitt.d_max, schritt: 4, angabe: feldangabe('querschnitt', 'd_max'),
-      titel: 'Für k_g, Querkraft ohne Bügel',
-      beiAenderung: (v) => aendernAn((q) => { q.d_max = v; }),
-    }), 'mm', 'Grösstkorn → k_g, Querkraft ohne Bügel'),
     feld([sinnbild('einlage'), 'Einlage, grösstes Mass'], zahlfeld({
       wert: querschnitt.einlagenhoehe, schritt: 5, angabe: feldangabe('querschnitt', 'einlagenhoehe'),
       titel: 'Breite oder Höhe der Einlage, das Grössere. Über d/6 gilt d_v = d − e',
@@ -325,6 +349,35 @@ function querkraftAngaben(querschnitt) {
     kopf('Querkraft mit Bügeln', mitBuegeln, 'gilt erst mit Bügeln', { marginTop: '8px' }),
     ...mit.map((knoten) => blass(mitBuegeln, knoten)),
   ]);
+}
+
+/**
+ * Der Schalter der konstruktiven Regeln, darunter die Regeln selbst, was
+ * aus ihnen folgt und was angenommen ist.
+ */
+function konstruktionInhalt(querschnitt) {
+  return [
+    el('div.duktilitaetszeile.ist-breit', {}, [
+      hakenSchalter(!!querschnitt.konstruktion, (wert) => eintragAendern(
+        querschnitt.kennung, (q) => { q.konstruktion = wert; }), 'Konstruktive Regeln'),
+      el('span.postenname', { text: 'Teilung, lichter Abstand und Bügelgehalt' }),
+      el('span.kurvenhinweis', { text: '' }),
+    ]),
+    el('ul.eb-kriterien', {}, [
+      'Teilung der x-Lagen höchstens min(1.2 · h; 300 mm)',
+      'lichter Abstand in jeder Lage mindestens max(D_max; ⌀; 20 mm)',
+      'Bügel, wo welche liegen, mindestens ρ_w,min nach Gl. (116)',
+    ].map((text) => el('li', { text }))),
+    el('p.hinweis', {
+      text: 'Verletzt die Bewehrung eine Regel, ist sie rot; die Bewehrungssuche hält sie ein. '
+        + 'Stäbe über ⌀30 und eine Querbewehrung unter 20 % der Hauptbewehrung ihrer Seite '
+        + 'stehen grau bei der Bewehrung: dort lässt die Norm Ausnahmen zu.',
+    }),
+    el('p.hinweis.hinweis-annahme', {
+      text: 'Als Bereich der grössten Beanspruchung gilt die ganze Platte – wo sie es nicht '
+        + 'ist, ausschalten. Grundbewehrung und Zulage liegen abwechselnd.',
+    }),
+  ];
 }
 
 function einwirkungZeile(querschnitt, index) {

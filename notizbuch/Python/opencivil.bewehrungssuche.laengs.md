@@ -1,5 +1,5 @@
 ---
-erzeugt: 616cf9b58b08
+erzeugt: 81bbaa129479
 art: modul
 tags: [modul]
 ---
@@ -61,6 +61,16 @@ Mehr Querschnitt als `automatik_grenze` (Grund und Zulage zusammen, in
 mm²/m) bekommt keine x-Lage – einen Schritt darueber nimmt die Suche gar
 nicht erst in Betracht. Damit auch ⌀30@150 erreichbar ist, reicht die Liste
 der Durchmesser bis ⌀40; die Grenze haelt die Suche im Zaum.
+
+
+## DIE KONSTRUKTIVEN REGELN
+
+Gelten sie an der Platte (`konstruktion`), haelt die Suche sie ein wie die
+Obergrenze ([[opencivil.bewehrungssuche.bewertung#Regeln|Regeln]]): eine
+Teilung ueber `s_max` versucht sie nicht und sagt es, und einen Schritt,
+nach dem zwei Staebe einer x-Lage zu nah beieinander liegen, nimmt sie nicht
+in Betracht. Findet sie mit keiner Teilung etwas, steht je Teilung der Grund
+da.
 
 ## Inhalt
 
@@ -261,7 +271,7 @@ Stahlquerschnitt aller Lagen, in mm² ueber die Breite `b`.
 ### _eine_teilung
 
 ```python
-def _eine_teilung(projekt, kennung: str, teilung: float, posten: Sequence[Posten], stufen: Stufen) -> Loesung
+def _eine_teilung(projekt, kennung: str, teilung: float, posten: Sequence[Posten], stufen: Stufen, regeln: Optional[Regeln]) -> Loesung
 ```
 
 Die kleinste Bewehrung bei dieser Teilung – oder die Auskunft, dass es
@@ -269,7 +279,9 @@ keine gibt.
 
 Aufgestiegen wird von unten: jeder Posten auf der untersten Stufe seiner
 Liste ([[opencivil.bewehrungssuche.laengs#Stufen|Stufen]]), dann Runde fuer Runde den Schritt nehmen, der am
-meisten bringt.
+meisten bringt. Ein Schritt ueber die Obergrenze oder einer, nach dem
+die Staebe zu nah beieinander liegen (`regeln`, `None`: ohne), kommt
+nicht in Betracht.
 
 Ohne Mindestdurchmesser ist der Anfang darum ein Querschnitt, den es so
 gar nicht geben kann; er liefert keinen Rueckstand, sondern einen Fehler,
@@ -303,7 +315,10 @@ unberuehrt. Wer die gefundene Bewehrung uebernehmen will, ruft
 def _duktilitaetsbefund(projekt, kennung: str, loesung: 'Loesung') -> Tuple[str, Optional[bool]]
 ```
 
-Ob die gefundene Bewehrung die Druckzone noch genuegend begrenzt.
+Ob die gefundene Bewehrung die Druckzone noch genuegend begrenzt – an
+der Platte der Suche, ohne Kraefte ([[opencivil.bewehrungssuche.bewertung#arbeitskopie|arbeitskopie]]): mit den
+konstruktiven Regeln haette eine y-Lage, die gegen sie verstoesst, hier
+«Duktilität nicht erfüllt» geheissen.
 
 ### _absteigen
 
@@ -327,7 +342,7 @@ des Postens – unter den Mindestdurchmesser nicht ([[opencivil.bewehrungssuche.
 ### _fuer_teilung
 
 ```python
-def _fuer_teilung(projekt, kennung: str, teilung: float, modus: Suchmodus, stufen: Stufen) -> Loesung
+def _fuer_teilung(projekt, kennung: str, teilung: float, modus: Suchmodus, stufen: Stufen, regeln: Optional[Regeln]) -> Loesung
 ```
 
 Eine Teilung, je nach Modus in einem oder zwei Schritten.
@@ -357,6 +372,7 @@ Die gefundenen Lagen in die Platte schreiben.
 
 - [[opencivil.bewehrungssuche.bewertung]]
 - [[opencivil.core.wahl]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.projekt]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.platte]]

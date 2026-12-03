@@ -239,6 +239,17 @@ class QuerschnittEintrag(Querschnittsangaben):
                                                          heisst="Bügel")
     """Bügel; ohne Durchmesser heisst: keine."""
 
+    konstruktion: bool = True
+    """
+    Ob die konstruktiven Regeln gelten: Teilung, lichter Abstand und
+    Buegelgehalt (:mod:`opencivil.nachweis.konstruktive_regeln`). Sie sind
+    fest, eingegebene Bewehrung, die sie verletzt, ist rot (Benutzer,
+    2026-12-03); darum steht der Schalter nach Vorgabe auf ein, anders als
+    die der Grundlage, und die Bewehrungssuche haelt sie ein. Den Schalter
+    selbst hat der Benutzer nicht verlangt: aus, wo der Querschnitt nicht im
+    Bereich der groessten Beanspruchung liegt -- dort gilt die Teilung nicht.
+    """
+
     querkraftkurve_normalkraft: Optional[float] = bereich(
         None, heisst="Normalkraft der M-V-Kurve", einheit=KN)
     """

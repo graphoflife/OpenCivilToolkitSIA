@@ -2,8 +2,9 @@
 opencivil/bewehrungssuche/bewertung.py -- wie weit eine Bewehrung vom Ziel ist.
 
 VERANTWORTUNG:
-Die Platte, gegen die gesucht wird (:func:`arbeitskopie`), und die eine Zahl,
-an der sich jede Suche ausrichtet (:class:`Bewertung`). Laengs- und
+Die Platte, gegen die gesucht wird (:func:`arbeitskopie`), die eine Zahl,
+an der sich jede Suche ausrichtet (:class:`Bewertung`), und die
+konstruktiven Regeln, die jede Suche einhaelt (:class:`Regeln`). Laengs- und
 Buegelsuche stehen beide darauf.
 
 WELCHE NACHWEISE ZAEHLEN:
@@ -17,7 +18,12 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from typing import Optional
 
+from opencivil.core.einheiten import MM, Groesse
+from opencivil.nachweis.konstruktive_regeln import (
+    REFERENZ_TEILUNG, Stabreihe, groesste_teilung, kleinster_lichter_abstand, lagenabstaende,
+)
 from opencivil.querschnitt.platte import Richtung
 
 
@@ -148,6 +154,9 @@ def arbeitskopie(projekt, kennung: str, *, kraefte: bool, leeren: bool = True):
     Mittel ausser aufzugeben. Also bleibt er draussen, und das Ergebnis sagt
     hinterher, ob er mit der gefundenen Bewehrung noch aufgeht.
 
+    **Ohne die konstruktiven Regeln, immer.** Die Suche haelt sie ein, statt
+    gegen sie zu suchen (:class:`Regeln`).
+
     **Ohne Bewehrung, sofern ``leeren``.** Das Werkzeug *ermittelt* die
     Bewehrung; es legt nicht zu dem dazu, was zufaellig dasteht. Die
     Buegelsuche laeuft danach und braucht die gefundene Laengsbewehrung --
@@ -171,6 +180,11 @@ def arbeitskopie(projekt, kennung: str, *, kraefte: bool, leeren: bool = True):
     kopie = projekt.nur(kennung)
     eintrag = kopie.querschnitt(kennung)
     eintrag.duktilitaet = False
+    # Die konstruktiven Regeln haelt die Suche ein, statt gegen sie zu suchen
+    # (:class:`Regeln`): mit mehr Stahl wird der lichte Abstand kleiner, wie
+    # bei der Duktilitaet, und gegen eine y-Lage oder Buegel, die der Benutzer
+    # gelegt hat, haette sie kein Mittel.
+    eintrag.konstruktion = False
     if leeren:
         # Sonst kaeme bei einer Platte mit vorhandener Zulage eine
         # Grundbewehrung von null heraus -- richtig gerechnet und trotzdem
@@ -187,3 +201,61 @@ def arbeitskopie(projekt, kennung: str, *, kraefte: bool, leeren: bool = True):
     if not kraefte:
         eintrag.ohne_lastfaelle()
     return kopie
+
+
+# ===========================================================================
+# Die konstruktiven Regeln der Suche
+# ===========================================================================
+
+@dataclass(frozen=True)
+class Regeln:
+    """
+    Die konstruktiven Regeln, wie die Suche sie einhaelt -- mit den Funktionen
+    des Nachweises (:mod:`opencivil.nachweis.konstruktive_regeln`), damit
+    nichts herauskommt, das er rot zeigt. Die Teilung (``s_max``) und das
+    Groesstkorn (``d_max``) in m.
+
+    Die Suche zaehlt den Nachweis nicht (:func:`arbeitskopie`), sie haelt die
+    Regeln als Schranken: keine Teilung ueber ``s_max``
+    (:meth:`teilung_zu_gross`), kein Schritt, nach dem zwei Staebe einer
+    x-Lage zu nah beieinander liegen (:meth:`zu_eng`), und keine Buegel unter
+    dem kleinsten Gehalt (:mod:`~opencivil.bewehrungssuche.buegel`). Die
+    y-Lagen prueft sie nicht: was sie dort setzt, folgt der x-Lage oder ist
+    der Mindestdurchmesser in der gesuchten Teilung, und was der Benutzer
+    dort gelegt hat, koennte sie nicht aendern.
+    """
+
+    s_max: float
+    d_max: float
+
+    @classmethod
+    def der_platte(cls, eintrag) -> Optional["Regeln"]:
+        """Die Regeln einer Platte -- keine, wo sie ausgeschaltet sind."""
+        if not eintrag.konstruktion:
+            return None
+        # Die Felder der Platte sind in mm, wie ueberall in der Suche.
+        return cls(s_max=groesste_teilung(Groesse(eintrag.h, MM).si),
+                   d_max=Groesse(eintrag.d_max, MM).si)
+
+    def teilung_zu_gross(self, teilung: float) -> str:
+        """Warum die Suche eine Teilung in mm nicht versucht -- leer, wenn sie darf."""
+        if Groesse(teilung, MM).si <= self.s_max:
+            return ""
+        return (f"über s_max = {Groesse.aus_si(self.s_max, MM).formatiert(1)} mm "
+                f"({REFERENZ_TEILUNG}).")
+
+    def zu_eng(self, eintrag) -> bool:
+        """Ob in einer x-Lage zwei Staebe naeher liegen als der kleinste lichte Abstand."""
+        for nummer, lage in enumerate(eintrag.lagen, start=1):
+            if eintrag.richtung_von(nummer) is not Richtung.X:
+                continue
+            reihen = [Stabreihe(Groesse(p.durchmesser, MM).si,
+                                Groesse(p.abstand if p.ueber_abstand
+                                        else eintrag.b / p.anzahl, MM).si)
+                      for p in (lage.grund, lage.zulage) if p.vorhanden]
+            if not reihen:
+                continue
+            _, licht = lagenabstaende(reihen)
+            if licht < kleinster_lichter_abstand(self.d_max, [r.durchmesser for r in reihen]):
+                return True
+        return False

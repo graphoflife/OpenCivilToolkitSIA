@@ -33,8 +33,9 @@ class TestProjektBeschreibung(unittest.TestCase):
         self.assertEqual(sorted(aufbau.feld("nachweise")), ["q1.x"])
         loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele())
         self.assertTrue(loesung.vollstaendig)
-        # Gefuehrt werden bei der Platte die 3 M-N-Nachweise und die
-        # Verformung im Feld, beim Unterzug Biegung und Querkraft mit Torsion,
+        # Gefuehrt werden bei der Platte die 3 M-N-Nachweise, die
+        # Verformung im Feld und die konstruktiven Regeln (Teilung in den
+        # zwei x-Lagen, lichter Abstand in allen vier), beim Unterzug Biegung und Querkraft mit Torsion,
         # beim Fundament Grundbruch und Gleiten und seine Setzung, beim Pfahl
         # äusserer und innerer Widerstand, beim Wohnhaus je Richtung die
         # Grenze der Grundschwingzeit (39). Die uebrigen rechnen still mit:
@@ -47,7 +48,7 @@ class TestProjektBeschreibung(unittest.TestCase):
         setzung = [u for u in laut if u.raum.startswith("setzung.w1.")]
         pfahl = [u for u in laut if u.raum.startswith("pfahl.t1.")]
         haus = [u for u in laut if u.raum.startswith("erdbeben.h1.")]
-        self.assertEqual(sorted(u.art for u in platte), ["M-N", "M-N", "M-N", "w"])
+        self.assertEqual(sorted(u.art for u in platte), ["KR"] * 6 + ["M-N", "M-N", "M-N", "w"])
         self.assertEqual(sorted(u.art for u in unterzug), ["M-N", "V+T"])
         self.assertEqual(sorted(u.art for u in fundament), ["GB", "GL"])
         self.assertEqual([u.art for u in setzung], ["s"])
@@ -109,6 +110,7 @@ class TestVollstaendigeAblage(unittest.TestCase):
                         zulage=PostenEintrag(durchmesser=20.0, abstand=150.0)),
                     automatik_querkraft_teilungen=[150.0],
                     sproede=True, sproede_zug=True, zwaengung_biegung=True, duktilitaet=True,
+                    konstruktion=False,
                     x_d_max=0.42, zwaengung_biegung_kriechzahl=1.2,
                     tragsicherheit_wahl=RechenwahlEintrag(
                         kriechzahl=1.5, rechenarten={"b1": "parabel"},

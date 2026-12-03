@@ -1165,14 +1165,27 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       (−60.1 statt −58.5 kNm/m, Stützen 115.0/276.4 statt 115.5/275.1 kN),
       weil die App die Last aus C-C dort ablegt, wo sie aufliegt, statt mit
       dem Faktor 8.0 über die ganze Länge. Dem Benutzer so vorlegen.
-- [ ] **Konstruktive Regeln der Bewehrungssuche.** Die Suche kennt nicht:
-      Stäbe über ⌀30 nur ausnahmsweise (SIA 262:2025, 5.2.1); den lichten
-      Abstand von mindestens D_max, dem Nachbarstab und 20 mm (5.2.3.2); die
-      grösste Teilung 1.2·h und 300 mm (5.5.3.1); die Querbewehrung von
-      mindestens 20 % der Hauptbewehrung (5.5.3.2); die Mindestbügel nach
-      (116) (5.5.2.2, 5.5.3.4). Beispiel: h = 200 mm mit Teilung 250 mm –
-      erlaubt wären 240 mm. Vorschlag: (116), 1.2·h und 300 mm als
-      Bedingung, 5.2.1 und die 20 % als Meldung. Entscheid des Benutzers.
+- [x] **Konstruktive Regeln der Bewehrungssuche.** Erledigt (2026-12-03),
+      siehe [[Entwicklung]]. Entschieden (Benutzer, 2026-12-03): «drei fest,
+      zwei als Hinweis» – Teilung (5.5.3.1), lichter Abstand (5.2.3.2) und
+      Mindestbügel nach (116) (5.5.3.4) hält die Suche ein, eingegebene
+      Bewehrung, die sie verletzt, ist rot; Stäbe über ⌀30 (5.2.1) und
+      Querbewehrung unter 20 % (5.5.3.2) sagt ein grauer Hinweis. Vorher:
+      bei h = 200 mm fand die Suche eine Teilung von 250 mm, erlaubt sind
+      240 mm.
+- [ ] **Konstruktive Regeln: nach Vorgabe, nicht nachgeschlagen.**
+      - Grund und Zulage einer Lage liegen abwechselnd: jeder Stab der
+        weiter geteilten Reihe mitten zwischen zwei Stäben der enger
+        geteilten (`lagenabstaende` in `nachweis/konstruktive_regeln.py`).
+        Daraus Achsabstand und lichter Abstand der Lage; ohne eine Annahme
+        liesse sich keines von beiden prüfen.
+      - Der Querschnitt der Platte gilt als Bereich der grössten
+        Beanspruchung (5.5.3.1). Wo er es nicht ist, schaltet man die
+        Regeln aus; der Schalter steht nach Vorgabe auf ein.
+      - Die Suche prüft den lichten Abstand nur in den x-Lagen: die y-Lagen
+        folgen der x-Lage oder bekommen den Mindestdurchmesser in der
+        gesuchten Teilung. Eine y-Zulage des Benutzers bei «y wie x» könnte
+        so zu eng liegen; der Nachweis zeigt es dann rot.
 - [x] **Bügel und Längsbewehrung in einem Zug suchen.** Erledigt
       (2026-11-19), siehe [[Entwicklung]]. Vorher: mit «Bügel
       mitsuchen» sucht die Platte erst die Längsbewehrung, mit den alten
@@ -2830,8 +2843,9 @@ Je eine Annahme eingebaut, im Code mit «nach Vorgabe, nicht nachgeschlagen».
       bedeutendem Normaldruck 25° (4.3.3.3.3), und `k_c` höchstens 1
       (4.2.1.7). Vorschlag: Feldgrenzen 25° bis 45° und `k_c ≤ 1`, mit Hinweis
       auf 30°. Entscheid des Benutzers.
-- [ ] **Querkraft: Regeln, die das Werkzeug nicht prüft.** Mindestbügel und
-      grösster Bügelabstand (SIA 262:2025, 5.5.2.2, (116); 5.5.3.4); die
+- [ ] **Querkraft: Regeln, die das Werkzeug nicht prüft.** Der grösste
+      Bügelabstand (SIA 262:2025, 5.5.3.4) – die Mindestbügel nach (116)
+      prüfen seit 2026-12-03 die konstruktiven Regeln der Platte; die
       feste Dehnung `1.5·f_yd/E_s`, wo die Biegebewehrung plastisch werden
       kann, etwa nach der Streifenmethode (4.3.3.2.3, (41)) – das Werkzeug
       nimmt sie erst über `m_Rd`; dort auch `α_min = 40°` und `k_c = 0.4`

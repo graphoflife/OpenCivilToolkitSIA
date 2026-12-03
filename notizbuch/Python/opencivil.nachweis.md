@@ -1,5 +1,5 @@
 ---
-erzeugt: 3aada76ebb83
+erzeugt: 0411633d891e
 art: modul
 tags: [modul]
 ---
@@ -22,6 +22,7 @@ Kapitel waehlt, womit es rechnet.
 - [[opencivil.nachweis.handrechnung]] – Eckpunkte der Resistenzlinie von Hand.
 - [[opencivil.nachweis.kennzahlen]] – was eine Platte aufnimmt, ohne Einwirkung.
 - [[opencivil.nachweis.knicken]] – Nachweis am verformten System.
+- [[opencivil.nachweis.konstruktive_regeln]] – die konstruktiven Regeln der Platte.
 - [[opencivil.nachweis.lagennachweis]] – ein Nachweis je Platte, ein Urteil je Bewehrungslage.
 - [[opencivil.nachweis.linie]] – Geometrie einer geschlossenen M-N-Linie.
 - [[opencivil.nachweis.mindestbewehrung]] – Mindestbewehrung gegen breite Risse bei Zwang.

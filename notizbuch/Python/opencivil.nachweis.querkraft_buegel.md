@@ -1,5 +1,5 @@
 ---
-erzeugt: f420e9c69349
+erzeugt: 864ed3fcf3b8
 art: modul
 tags: [modul]
 ---
@@ -232,6 +232,7 @@ nur, was es auch herleitet.
 ## Gebraucht von
 
 - [[opencivil.nachweis.kennzahlen]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.pfahl.innen_quer]]
 - [[opencivil.projekt.aufbau.platte]]
 

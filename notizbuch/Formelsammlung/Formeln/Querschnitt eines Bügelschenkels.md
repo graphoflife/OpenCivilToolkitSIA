@@ -1,5 +1,5 @@
 ---
-erzeugt: ac2660e57a72
+erzeugt: 9973817be48f
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.2.2.4"
@@ -27,6 +27,7 @@ $$
 
 ## Gebraucht von
 
+- [[Querkraftbewehrungsgehalt einer Platte]]
 - [[Widerstand der Bügel]]
 
 ## Im Code

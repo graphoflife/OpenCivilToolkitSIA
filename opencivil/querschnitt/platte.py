@@ -342,7 +342,11 @@ class Plattenquerschnitt(Rechenobjekt):
     ueberdeckung_unten: Groesse = field(default_factory=lambda: Groesse(UEBERDECKUNG, MM))
     ueberdeckung_oben: Groesse = field(default_factory=lambda: Groesse(UEBERDECKUNG, MM))
     d_max: Groesse = field(default_factory=lambda: Groesse(32, MM))
-    """Grösstkorndurchmesser -- geht in den Querkraftwiderstand ein."""
+    """
+    Grösstkorndurchmesser -- geht in den Querkraftwiderstand ein und in den
+    kleinsten lichten Abstand der Stäbe
+    (:mod:`~opencivil.nachweis.konstruktive_regeln`).
+    """
 
     einlagenhoehe: Groesse = field(default_factory=lambda: Groesse(0, MM))
     """
@@ -461,8 +465,9 @@ class Plattenquerschnitt(Rechenobjekt):
 
         abschnitt = self.abschnitt
         self.berechnungen += [
-            # Grösstkorn und Einlage gehen nur in den Querkraftnachweis
-            # ein und stehen darum dort, bei den Grössen, die sie erklären --
+            # Grösstkorn und Einlage stehen dort, wo sie eingehen -- in der
+            # Querkraft und, das Grösstkorn, im lichten Abstand der
+            # konstruktiven Regeln --, bei den Grössen, die sie erklären,
             # nicht verwaist am Anfang der Plattenanalyse.
             Vorgabe(id=f"{self.id}.D_max", ausgabe=d_dmax, groesse=self.d_max,
                     abschnitt=abschnitt, stumm=True),

@@ -44,6 +44,14 @@ Mehr Querschnitt als ``automatik_grenze`` (Grund und Zulage zusammen, in
 mm²/m) bekommt keine x-Lage -- einen Schritt darueber nimmt die Suche gar
 nicht erst in Betracht. Damit auch ⌀30@150 erreichbar ist, reicht die Liste
 der Durchmesser bis ⌀40; die Grenze haelt die Suche im Zaum.
+
+DIE KONSTRUKTIVEN REGELN:
+Gelten sie an der Platte (``konstruktion``), haelt die Suche sie ein wie die
+Obergrenze (:class:`~opencivil.bewehrungssuche.bewertung.Regeln`): eine
+Teilung ueber ``s_max`` versucht sie nicht und sagt es, und einen Schritt,
+nach dem zwei Staebe einer x-Lage zu nah beieinander liegen, nimmt sie nicht
+in Betracht. Findet sie mit keiner Teilung etwas, steht je Teilung der Grund
+da.
 """
 
 from __future__ import annotations
@@ -52,8 +60,11 @@ import copy
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
 
-from opencivil.bewehrungssuche.bewertung import Bewertung, arbeitskopie, bewerte, vorab_pruefen
+from opencivil.bewehrungssuche.bewertung import (
+    Bewertung, Regeln, arbeitskopie, bewerte, vorab_pruefen,
+)
 from opencivil.core.wahl import Wahl
+from opencivil.nachweis.konstruktive_regeln import REFERENZ_ABSTAND
 from opencivil.querschnitt.geometrie import Linienart
 from opencivil.querschnitt.platte import Richtung
 
@@ -326,14 +337,17 @@ def _stahlflaeche(eintrag) -> float:
 # ===========================================================================
 
 def _eine_teilung(projekt, kennung: str, teilung: float,
-                  posten: Sequence[Posten], stufen: Stufen) -> Loesung:
+                  posten: Sequence[Posten], stufen: Stufen,
+                  regeln: Optional[Regeln]) -> Loesung:
     """
     Die kleinste Bewehrung bei dieser Teilung -- oder die Auskunft, dass es
     keine gibt.
 
     Aufgestiegen wird von unten: jeder Posten auf der untersten Stufe seiner
     Liste (:class:`Stufen`), dann Runde fuer Runde den Schritt nehmen, der am
-    meisten bringt.
+    meisten bringt. Ein Schritt ueber die Obergrenze oder einer, nach dem
+    die Staebe zu nah beieinander liegen (``regeln``, ``None``: ohne), kommt
+    nicht in Betracht.
 
     Ohne Mindestdurchmesser ist der Anfang darum ein Querschnitt, den es so
     gar nicht geben kann; er liefert keinen Rueckstand, sondern einen Fehler,
@@ -370,6 +384,11 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
             f"Schon die Grundbewehrung mit Mindestdurchmesser liegt über der "
             f"Obergrenze {grenze:.0f} mm²/m je Lage.")
         return loesung
+    if regeln is not None and regeln.zu_eng(eintrag):
+        loesung.begruendung = (
+            f"Schon mit Mindestdurchmesser bleibt zwischen den Stäben zu wenig lichter "
+            f"Abstand ({REFERENZ_ABSTAND}).")
+        return loesung
     bewertung = bewerte(projekt)
     for _ in range(RUNDEN):
         if bewertung.erfuellt(erwartet):
@@ -387,7 +406,7 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
         # nur, wenn er ihn ueberhaupt hebt. Beim Duktilitaetsnachweis tut das
         # keiner, denn dort ist mehr Stahl das Problem.
         bester: Optional[Tuple[float, Posten, Bewertung]] = None
-        an_der_grenze = False
+        an_der_grenze = zu_eng = False
         for p in posten:
             if stand[p] + 1 >= len(stufen.von(p)):
                 continue
@@ -398,6 +417,12 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
                 stand[p] -= 1
                 an_der_grenze = True
                 continue
+            if regeln is not None and regeln.zu_eng(eintrag):
+                # Dickere Staebe, weniger Platz dazwischen -- wie bei der
+                # Duktilitaet hilft hier mehr Stahl nicht.
+                stand[p] -= 1
+                zu_eng = True
+                continue
             versuch = bewerte(projekt)
             stand[p] -= 1
             abstand = versuch.abstand(erwartet)
@@ -405,14 +430,19 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
                 bester = (abstand, p, versuch)
         setzen()
 
-        if bester is None:
-            ausgeschoepft = (f"Obergrenze {grenze:.0f} mm²/m je Lage erreicht"
-                             if an_der_grenze else "Alle Durchmesser ausgeschöpft")
-            loesung.begruendung = bewertung.fehler or (
-                f"{ausgeschoepft}; schlechtester Grad "
-                f"{bewertung.grad:.2f} ({bewertung.nachweis}).")
-            return loesung
-        if bester[0] >= bewertung.abstand(erwartet):
+        if bester is None or bester[0] >= bewertung.abstand(erwartet):
+            # Verbot die Obergrenze oder der lichte Abstand einen Schritt,
+            # liegt es an ihnen: der verbotene haette helfen koennen, auch
+            # wenn die erlaubten -- etwa in der anderen Lage -- es nicht tun.
+            gesperrt = ([f"Obergrenze {grenze:.0f} mm²/m je Lage erreicht"] if an_der_grenze
+                        else []) + ([f"lichter Abstand bei dickeren Stäben zu klein "
+                                     f"({REFERENZ_ABSTAND})"] if zu_eng else [])
+            if bester is None or gesperrt:
+                ausgeschoepft = "; ".join(gesperrt) or "alle Durchmesser ausgeschöpft"
+                loesung.begruendung = bewertung.fehler or (
+                    f"{ausgeschoepft[0].upper()}{ausgeschoepft[1:]}; schlechtester Grad "
+                    f"{bewertung.grad:.2f} ({bewertung.nachweis}).")
+                return loesung
             loesung.begruendung = (
                 f"Mehr Stahl hilft nicht: «{bewertung.nachweis}» bleibt bei "
                 f"{bewertung.grad:.2f} → dickere Platte oder festerer Beton.")
@@ -454,15 +484,23 @@ def suche(projekt, kennung: str, *,
         vorab_pruefen(projekt, kennung)
     ergebnis = Suchergebnis(modus=modus)
     je_art = Stufen.aus(durchmesser, mindestdurchmesser)
+    regeln = Regeln.der_platte(projekt.querschnitt(kennung))
 
     for teilung in teilungen_der_suche(teilungen):
-        loesung = _fuer_teilung(projekt, kennung, teilung, ergebnis.modus, je_art)
+        zu_gross = regeln.teilung_zu_gross(teilung) if regeln is not None else ""
+        if zu_gross:
+            ergebnis.loesungen.append(Loesung(teilung=teilung, begruendung=zu_gross))
+            continue
+        loesung = _fuer_teilung(projekt, kennung, teilung, ergebnis.modus, je_art, regeln)
         ergebnis.loesungen.append(loesung)
 
     gefunden = [l for l in ergebnis.loesungen if l.gefunden]
     if not gefunden:
+        # Je Teilung, woran es lag -- sonst bliebe offen, ob an einer Regel,
+        # an der Obergrenze oder an einem Nachweis.
         ergebnis.begruendung = (
-            "Mit keiner Teilung gehen alle eingeschalteten Nachweise auf.")
+            "Mit keiner Teilung gehen alle eingeschalteten Nachweise auf – "
+            + " ".join(f"s = {l.teilung:g} mm: {l.begruendung}" for l in ergebnis.loesungen))
         return ergebnis
     # Kleinste Stahlflaeche gewinnt. Bei Gleichstand die groessere Teilung:
     # weniger Staebe bei gleichem Querschnitt ist weniger Arbeit.
@@ -479,8 +517,13 @@ def suche(projekt, kennung: str, *,
 
 def _duktilitaetsbefund(projekt, kennung: str,
                         loesung: "Loesung") -> Tuple[str, Optional[bool]]:
-    """Ob die gefundene Bewehrung die Druckzone noch genuegend begrenzt."""
-    probe = projekt.nur(kennung)
+    """
+    Ob die gefundene Bewehrung die Druckzone noch genuegend begrenzt -- an
+    der Platte der Suche, ohne Kraefte (:func:`arbeitskopie`): mit den
+    konstruktiven Regeln haette eine y-Lage, die gegen sie verstoesst, hier
+    «Duktilität nicht erfüllt» geheissen.
+    """
+    probe = arbeitskopie(projekt, kennung, kraefte=False, leeren=False)
     uebernehmen(probe, kennung, loesung)
     eintrag = probe.querschnitt(kennung)
     # Unabhaengig vom Schalter: die Suche geht dem Nachweis aus dem Weg, also
@@ -496,7 +539,6 @@ def _duktilitaetsbefund(projekt, kennung: str,
         if eintrag.richtung_von(nummer) is Richtung.X)
     if not eintrag.duktilitaet:
         return "", None
-    eintrag.ohne_lastfaelle()
     bewertung = bewerte(probe)
     if bewertung.erfuellt():
         return "Duktilität erfüllt.", True
@@ -538,7 +580,7 @@ def _absteigen(projekt, posten, stand, setzen,
 
 
 def _fuer_teilung(projekt, kennung: str, teilung: float, modus: Suchmodus,
-                  stufen: Stufen) -> Loesung:
+                  stufen: Stufen, regeln: Optional[Regeln]) -> Loesung:
     """
     Eine Teilung, je nach Modus in einem oder zwei Schritten.
 
@@ -550,13 +592,13 @@ def _fuer_teilung(projekt, kennung: str, teilung: float, modus: Suchmodus,
         arbeit = arbeitskopie(projekt, kennung,
                                kraefte=modus is Suchmodus.GRUND_MIT)
         posten = _gesuchte(arbeit.querschnitt(kennung), arten=("grund",))
-        return _eine_teilung(arbeit, kennung, teilung, posten, stufen)
+        return _eine_teilung(arbeit, kennung, teilung, posten, stufen, regeln)
 
     # Zwei Schritte: erst die Grundbewehrung ohne Kraefte, dann die Zulage
     # gegen alles. Der zweite Schritt uebernimmt die Grundbewehrung des ersten.
     ohne = arbeitskopie(projekt, kennung, kraefte=False)
     grund_posten = _gesuchte(ohne.querschnitt(kennung), arten=("grund",))
-    erst = _eine_teilung(ohne, kennung, teilung, grund_posten, stufen)
+    erst = _eine_teilung(ohne, kennung, teilung, grund_posten, stufen, regeln)
     if not erst.gefunden:
         erst.begruendung = (
             "Grundbewehrung ohne Kräfte geht nicht auf: "
@@ -574,7 +616,7 @@ def _fuer_teilung(projekt, kennung: str, teilung: float, modus: Suchmodus,
     # Eine Zulage gehoert zu einer bewehrten Lage, nicht zu einer leeren --
     # gesucht wird sie darum ueberall dort, wo Grundbewehrung liegen koennte.
     zulage_posten = [(lage, "zulage") for lage, _ in grund_posten]
-    return _eine_teilung(arbeit, kennung, teilung, zulage_posten, stufen)
+    return _eine_teilung(arbeit, kennung, teilung, zulage_posten, stufen, regeln)
 
 
 def uebernehmen(projekt, kennung: str, loesung: Loesung) -> None:

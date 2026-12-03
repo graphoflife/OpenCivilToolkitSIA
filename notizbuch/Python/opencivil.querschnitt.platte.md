@@ -1,5 +1,5 @@
 ---
-erzeugt: 0bb372757368
+erzeugt: 22b3f229b0c2
 art: modul
 tags: [modul]
 ---
@@ -320,7 +320,7 @@ alle Schnittgroessen Werte pro Laufmeter.
 - `lagen: List[Bewehrungslage] = field(default_factory=list)`
 - `ueberdeckung_unten: Groesse = field(default_factory=lambda: Groesse(UEBERDECKUNG, MM))`
 - `ueberdeckung_oben: Groesse = field(default_factory=lambda: Groesse(UEBERDECKUNG, MM))`
-- `d_max: Groesse = field(default_factory=lambda: Groesse(32, MM))` – Grösstkorndurchmesser – geht in den Querkraftwiderstand ein.
+- `d_max: Groesse = field(default_factory=lambda: Groesse(32, MM))` – Grösstkorndurchmesser – geht in den Querkraftwiderstand ein und in den kleinsten lichten Abstand der Stäbe ([[opencivil.nachweis.konstruktive_regeln|konstruktive_regeln]]).
 - `einlagenhoehe: Groesse = field(default_factory=lambda: Groesse(0, MM))` – Grösstes Mass einer Einlage, Breite oder Höhe. Übersteigt es d/6, vermindert es die wirksame statische Höhe d_v (SIA 262:2025, 4.3.3.2.9). Der Name stammt von früher, als nur die Höhe zählte.
 - `k_c: Groesse = field(default_factory=lambda: Groesse(K_C, EINHEITSLOS))` – Abminderung der Betondruckfestigkeit in der Druckdiagonalen.
 - `querkraftbewehrung: Optional[Querkraftbewehrung] = None` – Bügel, sofern welche angegeben sind. `None` heisst: ohne.
@@ -454,6 +454,7 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.nachweis.fehlende_bewehrung]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.knicken]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.lagennachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.querkraft]]

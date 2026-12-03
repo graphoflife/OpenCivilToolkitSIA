@@ -1,5 +1,5 @@
 ---
-erzeugt: 945c4ca49ad1
+erzeugt: 8b725544dd7a
 art: modul
 tags: [modul]
 ---
@@ -636,6 +636,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.nachweis.handrechnung]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.knicken]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.lagennachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_blechverbund]]

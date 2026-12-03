@@ -4,9 +4,10 @@ opencivil/projekt/aufbau/platte.py -- eine Platte wird Rechnung.
 VERANTWORTUNG:
 Aus einem :class:`~opencivil.projekt.platte.QuerschnittEintrag` der
 Plattenquerschnitt und alle Nachweise, die an ihm haengen: M-N, Querkraft,
-die Nachweise je x-Lage, die Stahlspannungen, Verformung und Knicken, dazu
-Vergroesserungsfaktor und Kennzahlen. Nachgewiesen wird nur die
-Tragrichtung x (:func:`bauen`).
+die Nachweise je x-Lage, die Stahlspannungen, Verformung und Knicken, die
+konstruktiven Regeln, dazu Vergroesserungsfaktor und Kennzahlen.
+Nachgewiesen wird nur die Tragrichtung x (:func:`bauen`); allein die
+konstruktiven Regeln sehen auch die y-Lagen an.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from opencivil.material.basis import Baustoff
 from opencivil.nachweis.biegung_normalkraft import BiegungNormalkraft, Schnittgroessen
 from opencivil.nachweis.duktilitaet import Duktilitaet
 from opencivil.nachweis.knicken import Knicken
+from opencivil.nachweis.konstruktive_regeln import KonstruktiveRegeln
 from opencivil.nachweis.fehlende_bewehrung import Ausgefallen, FehlendeBewehrung
 from opencivil.nachweis.mindestbewehrung import Rissnormalkraft, ZwaengungBiegung
 from opencivil.nachweis.spannungsbegrenzung import Gebrauchsfall, PlattenStellen
@@ -140,6 +142,13 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
                 querschnitt, [knickfall(k) for k in knickfaelle],
                 nachweis, verformung=eintrag.knicken_wahl_verformung.wahl(stoffe),
                 widerstand=eintrag.knicken_wahl_widerstand.wahl(stoffe), schnell=schnell))
+
+    # Ausserhalb des Blocks fuer x: der lichte Abstand gilt in jeder Lage,
+    # und ein Buegel braucht keine x-Bewehrung, um zu wenig zu sein. Nach
+    # einer Einwirkung fragen die Regeln nicht.
+    regeln = KonstruktiveRegeln(querschnitt)
+    regeln.still = not eintrag.konstruktion
+    aufbau.eintragen(teil, "konstruktion", eintrag.kennung, regeln)
 
     spannungsfaelle(eintrag, stoffe, aufbau)
 

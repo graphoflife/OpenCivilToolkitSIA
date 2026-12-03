@@ -14,14 +14,14 @@
  */
 
 import {
-  beschreibung, bezeichnung, feld, panel, wahlSchalter, zweiSchalter,
+  beschreibung, bezeichnung, feld, meldungshinweise, panel, wahlSchalter, zweiSchalter,
 } from './bausteine.js';
 import { auswahl, el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { kapitelFenster, kapitelPanel } from './kapitel.js';
 import { partnerVon, richtungSetzen, richtungVon } from './lagen.js';
 import { plattenKapitel } from './plattenkapitel.js';
-import { eintragAendern, feldangabe, katalog, materialien } from './zustand.js';
+import { eintragAendern, feldangabe, katalog, materialien, zustand } from './zustand.js';
 
 
 /**
@@ -281,9 +281,16 @@ export function plattenEditor(querschnitt) {
           titel: 'Streifen in x: A_s, M und N je b. y: je 1000 mm',
           beiAenderung: (v) => aendern((q) => { q.b = v; }),
         }), 'mm'),
-        // Grösstkorn, k_c und Einlage stehen im Fenster der
-        // Tragsicherheit: nur die Querkraft braucht sie. Die Kriechzahl des
-        // Vergrösserungsfaktors steht im Fenster der Verformung.
+        // Das Grösstkorn hier: die Querkraft ohne Bügel braucht es und der
+        // lichte Abstand der Stäbe (bis 2026-12-03 stand es im Fenster der
+        // Tragsicherheit). k_c und Einlage stehen dort, nur die Querkraft
+        // braucht sie; die Kriechzahl des Vergrösserungsfaktors im Fenster
+        // der Verformung.
+        feld(['Grösstkorn ', span('D_{max}')], zahlfeld({
+          wert: querschnitt.d_max, schritt: 4, angabe: feldangabe('querschnitt', 'd_max'),
+          titel: 'Für k_g der Querkraft ohne Bügel und den lichten Abstand der Stäbe',
+          beiAenderung: (v) => aendern((q) => { q.d_max = v; }),
+        }), 'mm', 'Grösstkorn → k_g der Querkraft ohne Bügel, lichter Abstand der Stäbe'),
         // Freier Text, der in keine Rechnung eingeht. Ohne ein solches Feld
         // landen solche Sätze im Namen der Platte.
         beschreibung(querschnitt, aendern, { zeilen: 3 }),
@@ -300,6 +307,10 @@ export function plattenEditor(querschnitt) {
       // Die Bügel stehen unter den Lagen: sie greifen über die ganze Höhe
       // und gehören in keine davon.
       querkraftBlock(querschnitt),
+      // Was die konstruktiven Regeln zu dieser Bewehrung sagen: rot, was
+      // eine verletzt, grau, wo die Norm Ausnahmen zulässt -- dort, wo man
+      // sie ändert.
+      ...meldungshinweise(zustand.loesung?.zeichendaten?.[querschnitt.kennung]?.meldungen),
     ]),
 
     // Nachweise, Analysen und die Suche der Bewehrung: je ein Knopf, die

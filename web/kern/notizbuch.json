@@ -55,6 +55,12 @@
       "bereich": "Platte"
     },
     {
+      "name": "Konstruktive Regeln",
+      "pfad": "Formelsammlung/Themen/Konstruktive Regeln.md",
+      "art": "thema",
+      "bereich": "Platte"
+    },
+    {
       "name": "Kennzahlen",
       "pfad": "Formelsammlung/Themen/Kennzahlen.md",
       "art": "thema",
@@ -1918,6 +1924,7 @@
       "themen": [
         "Biegung und Normalkraft",
         "Verformung",
+        "Konstruktive Regeln",
         "Schiefe Biegung",
         "Querkraft und Torsion",
         "Grundbruch",
@@ -2848,6 +2855,28 @@
       ]
     },
     {
+      "name": "Grösste Teilung der Hauptbewehrung",
+      "pfad": "Formelsammlung/Formeln/Grösste Teilung der Hauptbewehrung.md",
+      "art": "formel",
+      "zeichen": [
+        "s_{max}"
+      ],
+      "themen": [
+        "Konstruktive Regeln"
+      ]
+    },
+    {
+      "name": "Grösster Achsabstand einer Lage",
+      "pfad": "Formelsammlung/Formeln/Grösster Achsabstand einer Lage.md",
+      "art": "formel",
+      "zeichen": [
+        "s_{2,x}"
+      ],
+      "themen": [
+        "Konstruktive Regeln"
+      ]
+    },
+    {
       "name": "Grundbruchwiderstand",
       "pfad": "Formelsammlung/Formeln/Grundbruchwiderstand.md",
       "art": "formel",
@@ -3070,6 +3099,29 @@
       ],
       "themen": [
         "Kennzahlen"
+      ]
+    },
+    {
+      "name": "Kleinster lichter Abstand der Bewehrung",
+      "pfad": "Formelsammlung/Formeln/Kleinster lichter Abstand der Bewehrung.md",
+      "art": "formel",
+      "zeichen": [
+        "a_{min,1,y}",
+        "a_{min,2,x}"
+      ],
+      "themen": [
+        "Konstruktive Regeln"
+      ]
+    },
+    {
+      "name": "Kleinster Querkraftbewehrungsgehalt",
+      "pfad": "Formelsammlung/Formeln/Kleinster Querkraftbewehrungsgehalt.md",
+      "art": "formel",
+      "zeichen": [
+        "\\rho_{w,min}"
+      ],
+      "themen": [
+        "Konstruktive Regeln"
       ]
     },
     {
@@ -3432,6 +3484,18 @@
       "zeichen": [],
       "themen": [
         "Fachwerkmodell"
+      ]
+    },
+    {
+      "name": "Lichter Abstand einer Lage",
+      "pfad": "Formelsammlung/Formeln/Lichter Abstand einer Lage.md",
+      "art": "formel",
+      "zeichen": [
+        "a_{1,y}",
+        "a_{2,x}"
+      ],
+      "themen": [
+        "Konstruktive Regeln"
       ]
     },
     {
@@ -4087,6 +4151,17 @@
       "zeichen": [],
       "themen": [
         "Querkraft und Torsion"
+      ]
+    },
+    {
+      "name": "Querkraftbewehrungsgehalt einer Platte",
+      "pfad": "Formelsammlung/Formeln/Querkraftbewehrungsgehalt einer Platte.md",
+      "art": "formel",
+      "zeichen": [
+        "\\rho_w"
+      ],
+      "themen": [
+        "Konstruktive Regeln"
       ]
     },
     {
@@ -6318,7 +6393,11 @@
         "Bewertung.erfuellt",
         "bewerte",
         "vorab_pruefen",
-        "arbeitskopie"
+        "arbeitskopie",
+        "Regeln",
+        "Regeln.der_platte",
+        "Regeln.teilung_zu_gross",
+        "Regeln.zu_eng"
       ]
     },
     {
@@ -6329,6 +6408,8 @@
       "stichworte": [
         "Buegelloesung",
         "buegel_suchen",
+        "_gehalt",
+        "_kleinster_gehalt",
         "buegel_uebernehmen"
       ]
     },
@@ -9766,6 +9847,32 @@
         "Knicken.stab",
         "Knicken.pruefe",
         "Knicken._protokoll_geteilt"
+      ]
+    },
+    {
+      "name": "opencivil.nachweis.konstruktive_regeln",
+      "pfad": "Python/opencivil.nachweis.konstruktive_regeln.md",
+      "art": "modul",
+      "kurz": "die konstruktiven Regeln der Platte.",
+      "stichworte": [
+        "groesste_teilung",
+        "kleinster_lichter_abstand",
+        "buegelgehalt",
+        "kleinster_buegelgehalt",
+        "Stabreihe",
+        "lagenabstaende",
+        "Regelfall",
+        "Regelbefund",
+        "_Reihe",
+        "_mm",
+        "KonstruktiveRegeln",
+        "KonstruktiveRegeln.pruefe",
+        "KonstruktiveRegeln._reihe",
+        "KonstruktiveRegeln._teilung",
+        "KonstruktiveRegeln._abstand",
+        "KonstruktiveRegeln._buegelgehalt",
+        "KonstruktiveRegeln._hinweise",
+        "KonstruktiveRegeln._je_meter"
       ]
     },
     {
@@ -14351,6 +14458,7 @@
       "kurz": "was die Oberflaeche je Bauteil zeichnet, nach seiner Art.",
       "stichworte": [
         "_balkensystem",
+        "_platte",
         "_analyse",
         "zeichendaten"
       ]

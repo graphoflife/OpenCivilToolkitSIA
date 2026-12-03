@@ -57,6 +57,12 @@ const ZEICHEN = {
   sproede: {
     pfade: ['M6 3h12v18H6z', 'M12 21l-1.6-3.2 2.2-2.6-1.8-3.2 1.4-2.6'],
   },
+  // Eine Platte im Schnitt, drei Stäbe darin und darüber ihr Abstand
+  // bemasst: Teilung und lichter Abstand, die konstruktiven Regeln.
+  konstruktion: {
+    pfade: ['M3 10h18v8H3z', 'M7.5 6h9 M7.5 4.6v2.8 M12 4.6v2.8 M16.5 4.6v2.8'],
+    voll: [[7.5, 14, 1.3], [12, 14, 1.3], [16.5, 14, 1.3]],
+  },
   // Ein Träger auf zwei Lagern, gestrichelt seine Biegelinie, dazu der Pfeil w.
   verformung: {
     pfade: ['M3 8h18', 'M4.5 8l-1.6 2.8h3.2z', 'M19.5 8l-1.6 2.8h3.2z',

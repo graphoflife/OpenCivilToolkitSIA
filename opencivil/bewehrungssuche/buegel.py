@@ -4,7 +4,9 @@ opencivil/bewehrungssuche/buegel.py -- die Querkraftbewehrung suchen.
 VERANTWORTUNG:
 Die duennsten Buegel, mit denen der Querkraftnachweis aufgeht -- nach der
 Laengsbewehrung, denn ohne statische Hoehe gibt es keinen
-Querkraftwiderstand.
+Querkraftwiderstand. Gelten an der Platte die konstruktiven Regeln, sind es
+nie weniger als der kleinste Gehalt nach Gl. (116)
+(:func:`~opencivil.nachweis.konstruktive_regeln.kleinster_buegelgehalt`).
 """
 
 from __future__ import annotations
@@ -15,7 +17,11 @@ from typing import Optional, Sequence
 
 from opencivil.bewehrungssuche.bewertung import arbeitskopie, bewerte, vorab_pruefen
 from opencivil.bewehrungssuche.laengs import TEILUNGEN, teilungen_der_suche
+from opencivil.core.einheiten import MM, Groesse
 from opencivil.material.betonstahl import BUEGELDURCHMESSER
+from opencivil.nachweis.konstruktive_regeln import (
+    REFERENZ_BUEGEL, buegelgehalt, kleinster_buegelgehalt,
+)
 from opencivil.querschnitt.geometrie import Linienart
 
 
@@ -52,7 +58,9 @@ def buegel_suchen(projekt, kennung: str, *,
     ein dicker Stab weit auseinander kann weniger Stahl sein als ein duenner
     eng, und teurer ist er trotzdem seltener.
 
-    Geht es ohne Buegel, kommt das heraus: Durchmesser null. Was an der
+    Geht es ohne Buegel, kommt das heraus: Durchmesser null. Sonst versucht
+    sie keinen Buegel unter dem kleinsten Gehalt (:func:`_kleinster_gehalt`)
+    und sagt, welche sie darum ausliess, wenn keiner aufgeht. Was an der
     Platte nicht stimmen kann, meldet sich vorab (:func:`vorab_pruefen`).
     """
     vorab_pruefen(projekt, kennung)
@@ -64,6 +72,9 @@ def buegel_suchen(projekt, kennung: str, *,
     arbeit = arbeitskopie(projekt, kennung, kraefte=True, leeren=False)
     eintrag = arbeit.querschnitt(kennung)
     buegel = eintrag.querkraftbewehrung
+    kleinster = (_kleinster_gehalt(arbeit, kennung)
+                 if projekt.querschnitt(kennung).konstruktion else None)
+    zu_wenig = []
 
     # Erst ohne: was man nicht braucht, soll nicht eingebaut werden.
     buegel.durchmesser = 0
@@ -78,6 +89,9 @@ def buegel_suchen(projekt, kennung: str, *,
         buegel.art_y = Linienart.TEILUNG
         buegel.abstand_y = teilung
         for d in durchmesser:
+            if kleinster is not None and _gehalt(d, teilung) < kleinster:
+                zu_wenig.append(f"⌀{d:g}@{teilung:g}")
+                continue
             buegel.durchmesser = d
             if not bewerte(arbeit).erfuellt():
                 continue
@@ -91,9 +105,38 @@ def buegel_suchen(projekt, kennung: str, *,
             break        # Groessere Durchmesser bei derselben Teilung sind
                          # nur mehr Stahl fuer dieselbe Aussage.
     if beste is None:
-        return Buegelloesung(begruendung=(
-            "Kein Bügel aus Liste und Teilungen erfüllt den Querkraftnachweis."))
+        begruendung = "Kein Bügel aus Liste und Teilungen erfüllt den Querkraftnachweis."
+        if zu_wenig:
+            begruendung += (f" Unter ρ_w,min = {kleinster * 100:.3f} % ({REFERENZ_BUEGEL}) "
+                            f"und darum nicht versucht: {', '.join(zu_wenig)}.")
+        return Buegelloesung(begruendung=begruendung)
     return beste
+
+
+def _gehalt(durchmesser: float, teilung: float) -> float:
+    """Der Gehalt eines quadratischen Rasters ⌀ @ Teilung, beide in mm -- wie der Nachweis."""
+    phi, s = Groesse(durchmesser, MM).si, Groesse(teilung, MM).si
+    return buegelgehalt(math.pi * phi * phi / 4.0, s, s)
+
+
+def _kleinster_gehalt(arbeit, kennung: str) -> Optional[float]:
+    """
+    Der kleinste Buegelgehalt der Platte, Gl. (116), mit den Kennwerten, wie
+    das Projekt sie rechnet -- ``None``, wo ihr Beton oder Stahl nicht
+    rechnet: dann rechnet auch der Nachweis nicht, und die Suche scheitert
+    ohnehin an der Bewertung.
+    """
+    # Hier und nicht oben: der Aufbau kennt die Platte, und die Platte kennt
+    # die Suche -- ihren Suchmodus.
+    from opencivil.projekt.aufbau.kern import kennwert
+
+    aufbau = arbeit.aufbauen(schnell=True)
+    eintrag = arbeit.querschnitt(kennung)
+    beton, stahl = aufbau.baustoffe.get(eintrag.beton), aufbau.baustoffe.get(eintrag.stahl)
+    if beton is None or stahl is None:
+        return None
+    return kleinster_buegelgehalt(kennwert(aufbau, beton, "f_ck").si,
+                                  kennwert(aufbau, stahl, "f_yk").si)
 
 
 def buegel_uebernehmen(projekt, kennung: str, loesung: Buegelloesung) -> None:

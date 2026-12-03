@@ -1,5 +1,5 @@
 ---
-erzeugt: b2a5f288439a
+erzeugt: 993787f57da5
 art: modul
 tags: [modul]
 ---
@@ -342,6 +342,7 @@ def beschreibung(self) -> str
 - [[opencivil.nachweis.handrechnung]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.knicken]]
+- [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.lagennachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_blechverbund]]

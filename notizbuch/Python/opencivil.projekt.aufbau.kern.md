@@ -1,5 +1,5 @@
 ---
-erzeugt: e9580f5eb0e4
+erzeugt: 8ac0cd2c0e8a
 art: modul
 tags: [modul]
 ---
@@ -745,6 +745,7 @@ Feldes; `mehr` fuer die Analyse.
 
 ## Gebraucht von
 
+- [[opencivil.bewehrungssuche.buegel]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.balkensystem]]
