@@ -7,11 +7,14 @@
 
 /* ---------------------------------------------------------------- Kopf -- */
 
+/* Ohne farbige Kante unten: das dunkle Blau grenzt die Leiste genug ab
+   (Benutzer, 2026-12-03). Bis dahin lag darunter eine blaue Linie, und
+   gleich darunter je Tafel eine eigene -- links grau, in der Mitte kupfer,
+   rechts blau. */
 .kopfleiste {
   display: flex; align-items: center; gap: 12px;
   height: var(--kopfhoehe); padding: 0 14px;
   background: var(--blau-leiste);
-  border-bottom: 3px solid var(--blau);
   position: relative; z-index: 5;
 }
 
@@ -105,7 +108,6 @@ a.knopf { display: inline-block; text-decoration: none; }
   display: flex; align-items: center; gap: 10px; flex-wrap: nowrap;
   height: var(--tafelkopf); padding: 0 12px;
   border-bottom: 1px solid var(--rand);
-  border-top: 3px solid var(--blau);
   background: linear-gradient(var(--flaeche-2), var(--flaeche));
   flex: none;
 }
@@ -124,15 +126,12 @@ a.knopf { display: inline-block; text-decoration: none; }
 /* Der Kopf der Eingaben bricht um, statt mit einem langen Namen die ganze
    Spalte breiter zu machen. */
 .tafel-mitte .tafel-kopf { contain: inline-size; }
-.tafel-links  .tafel-kopf { border-top-color: var(--beton); }
 /* Zuoberst links der Name des Projekts, neben dem Titel der Tafel. Sonst wie
    jede Eingabe -- nur fett, weil er das ganze Projekt benennt. */
 .tafel-kopf-projekt { flex-wrap: nowrap; }
 .tafel-kopf-projekt input.projektname {
   flex: 1 1 auto; min-width: 0; height: 30px; font-weight: 600;
 }
-.tafel-mitte  .tafel-kopf { border-top-color: var(--stahl); }
-.tafel-rechts .tafel-kopf { border-top-color: var(--blau); }
 
 .tafel-kopf h2 {
   font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--schrift-matt);

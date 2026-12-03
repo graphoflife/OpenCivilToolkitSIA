@@ -45,7 +45,7 @@ const VORRAT = {
   ],
   "dateien": [
     "web/css/10-grundlage.css?v=f496fbc524e7",
-    "web/css/20-seite.css?v=b78dbd7a641d",
+    "web/css/20-seite.css?v=c376bd18b480",
     "web/css/30-eingaben.css?v=5d4fb20d7583",
     "web/css/40-bericht.css?v=8270c127ad8d",
     "web/css/50-schmal.css?v=fd221b20ca93",
