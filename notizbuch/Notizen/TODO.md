@@ -1186,6 +1186,25 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
         folgen der x-Lage oder bekommen den Mindestdurchmesser in der
         gesuchten Teilung. Eine y-Zulage des Benutzers bei «y wie x» könnte
         so zu eng liegen; der Nachweis zeigt es dann rot.
+- [ ] **Meldungen von etwas Falschem: gelb statt rot.** Unter der
+      Bewehrung der Platte, in der Decke, im Balkensystem und anderswo
+      steht eine Meldung von etwas Falschem gelb (`hinweis-warnung`), obwohl
+      die Regel «rot ist, was falsch ist» sagt und `meldungshinweise` in
+      `bausteine.js` «rot» verspricht; rot sind nur die Zeilen der
+      Zusammenfassung. Gesehen am 2026-12-03 an «1. Lage: lichter Abstand
+      28 mm < a_min = 32 mm». Vorschlag: eine eigene rote Art für Falsches
+      (`meldungshinweise`, `unfertigHinweis`); gelb bleibt für Warnungen,
+      die nichts Falsches melden, etwa «keine Schnittgrössen». Entscheid des
+      Benutzers.
+- [ ] **Verbundstütze: Kriechzahl 0 nach Vorgabe.** Das Knicken im
+      Stahlbeton kriecht seit 2026-12-03 nach Vorgabe mit φ = 2; die
+      Verbundstütze der Querschnittsanalyse (SIA 264, `stuetze_kriechzahl`)
+      steht weiter auf 0. Vorschlag: die Stelle in SIA 264 nachschlagen,
+      dann gleich behandeln. Entscheid des Benutzers.
+- [ ] **Startbeispiel: ein grauer Mangel.** Unter der Zusammenfassung des
+      Beispiels steht «Sprödes Versagen unter Zug – 3. Lage: nicht erfüllt
+      (α_eff = 0.87), ausgeschaltet». Vorschlag: so lassen – das Beispiel
+      zeigt damit, wie ein ausgeschalteter Nachweis sich meldet.
 - [x] **Bügel und Längsbewehrung in einem Zug suchen.** Erledigt
       (2026-11-19), siehe [[Entwicklung]]. Vorher: mit «Bügel
       mitsuchen» sucht die Platte erst die Längsbewehrung, mit den alten
