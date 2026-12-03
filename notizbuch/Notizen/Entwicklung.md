@@ -7,6 +7,18 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Aufräumen: Meldungen als Hinweise an einer Stelle
+
+Aus den Meldungen des Kerns macht `meldungshinweise` (`bausteine.js`) die
+Hinweise einer Karte: rot, was falsch ist, sonst grau. Dieselben drei
+Zeilen standen noch fünfmal da – im Fenster eines Querschnitts im
+Balkensystem, zweimal in dessen Diagrammen und Zusammenfassung, zweimal in
+der Decke. Alle nehmen jetzt `meldungshinweise`; die eigene
+`meldungszeilen` der Decke ist weg – sie hiess wie die des Zeichenfensters
+(`cad_app.js`), tat aber etwas anderes. Auf der Seite ändert sich nichts:
+im Browser geprüft an einer Decke ohne Lager (grau) und einem beweglichen
+Rahmen (rot).
+
 ## 2026-12-03 · Aufräumen: ein Balkensystem wird einmal gelöst
 
 Nimmt eine Querschnittsanalyse ihre Nachweise aus einem Balkensystem

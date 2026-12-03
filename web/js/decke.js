@@ -21,8 +21,8 @@
  */
 
 import {
-  beschreibung, bezeichnung, erklaerung, feld, karte, klappgruppe, mitBild, panel, tabelle, wahlBlock,
-  wahlSchalter,
+  beschreibung, bezeichnung, erklaerung, feld, karte, klappgruppe, meldungshinweise, mitBild, panel, tabelle,
+  wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
@@ -360,13 +360,6 @@ export function deckeEditor(decke) {
 /** Was die letzte Rechnung zu einer Decke zeichnet -- oder null. */
 const zeichendaten = (kennung) => zustand.loesung?.zeichendaten?.[kennung] || null;
 
-/** Die Meldungen des Kerns als Hinweise -- die der Beschreibung zuerst, wie er sie schreibt. */
-function meldungszeilen(daten) {
-  return (daten?.meldungen || []).map((m) => el('p', {
-    class: m.fehler ? 'hinweis hinweis-warnung' : 'hinweis', text: m.text,
-  }));
-}
-
 /**
  * Eine frische Decke, in Diagrammen und Zusammenfassung gleich. Die
  * Zusammenfassung sagte bis 2026-11-19 «Nicht gerechnet.» unter einem
@@ -391,13 +384,14 @@ export function deckenKarten(kennung) {
   const daten = zeichendaten(kennung);
   if (!decke?.platten.length) return [ohnePlatte()];
   if (!daten?.gerechnet) {
-    return [karte(null, [...meldungszeilen(daten), leerzustand('Noch nicht gerechnet.')])];
+    return [karte(null, [...meldungshinweise(daten?.meldungen), leerzustand('Noch nicht gerechnet.')])];
   }
   if (daten.verfahren === 'fem') {
     const netz = grundrissBild(decke, daten, 'netz');
     return [
       karte('Netz', [
-        ...meldungszeilen(daten), el('div.gb-bildhuelle', {}, [netz]), el('p.karte-hinweis', { text: netzText(daten.netz) }),
+        ...meldungshinweise(daten.meldungen), el('div.gb-bildhuelle', {}, [netz]),
+        el('p.karte-hinweis', { text: netzText(daten.netz) }),
       ], { bild: netz, klasse: 'ist-breit' }),
       ...ergebnisKarten(kennung, decke, daten),
     ];
@@ -406,7 +400,7 @@ export function deckenKarten(kennung) {
   const streifen = grundrissBild(decke, daten, 'streifen');
   return [
     karte('Lastaufteilung', [
-      ...meldungszeilen(daten),
+      ...meldungshinweise(daten.meldungen),
       el('div.gb-bildhuelle', {}, [aufteilung]), legende(daten),
     ], { bild: aufteilung, klasse: 'ist-breit' }),
     karte('Streifen', [
@@ -429,9 +423,7 @@ const MELDUNGEN_OFFEN = new Set();
  */
 function fallmeldungen(daten) {
   const meldungen = daten.fallmeldungen || [];
-  const zeilen = meldungen.map((m) => el('p', {
-    class: m.fehler ? 'hinweis hinweis-warnung' : 'hinweis', text: m.text,
-  }));
+  const zeilen = meldungshinweise(meldungen);
   if (zeilen.length <= 3) return zeilen;
   const titel = 'Meldungen zu den Fällen';
   if (meldungen.some((m) => m.fehler)) MELDUNGEN_OFFEN.add(titel);
@@ -488,12 +480,13 @@ export function deckenZusammenfassung(kennung) {
   const daten = zeichendaten(kennung);
   if (!eintragVon(kennung)?.platten.length) return [ohnePlatte()];
   if (!daten) return [karte(null, [leerzustand('Noch nicht gerechnet.')])];
-  if (!daten.gerechnet) return [karte(null, [...meldungszeilen(daten), leerzustand('Nicht gerechnet.')])];
+  if (!daten.gerechnet) return [karte(null, [...meldungshinweise(daten.meldungen), leerzustand('Nicht gerechnet.')])];
   // Eine schräge Richtung heisst nach ihrem Winkel -- «71.57°» --, eine eigene Spalte dafür wiederholte ihn.
   return [
-    daten.verfahren === 'fem' ? karte('Netz', [...meldungszeilen(daten), el('p', { text: netzText(daten.netz) })])
+    daten.verfahren === 'fem'
+      ? karte('Netz', [...meldungshinweise(daten.meldungen), el('p', { text: netzText(daten.netz) })])
       : karte('Streifen', [
-        ...meldungszeilen(daten),
+        ...meldungshinweise(daten.meldungen),
         tabelle(['Richtung', 'Feldstreifen'], daten.richtungen.map((r) => [r.name, String(r.streifen)])),
       ]),
     faelleKarte(daten),

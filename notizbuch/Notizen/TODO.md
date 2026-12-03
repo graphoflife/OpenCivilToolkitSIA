@@ -1020,12 +1020,14 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       je Aufbau (11 ms). Vorschlag: den Befund über Anfragen hinweg merken,
       unter dem Abdruck des Systems, wie `SPEICHER` in `web/dienst.py` –
       der Aufbau bekäme ihn vom Dienst. Vorläufig: wie es ist.
-- [ ] **Meldungen als Hinweise: vier Kopien.** Seit 2026-11-27 macht
+- [x] **Meldungen als Hinweise: vier Kopien.** Seit 2026-11-27 macht
       `meldungshinweise` in `web/js/bausteine.js` aus den Meldungen des
       Kerns die Hinweise einer Karte (das Fachwerkmodell nimmt es). Dieselben
-      Zeilen stehen noch in `balkensystem.js`, `bs_diagramme.js` und zweimal
-      in `decke.js` (`meldungszeilen`, `fallmeldungen`). Aufräumen: alle auf
-      `meldungshinweise`.
+      Zeilen standen noch in `balkensystem.js`, zweimal in `bs_diagramme.js`
+      und zweimal in `decke.js` (`meldungszeilen`, `fallmeldungen`).
+      Erledigt (2026-12-03): alle auf `meldungshinweise`; die eigene
+      `meldungszeilen` der Decke, die neben der gleichnamigen des
+      Zeichenfensters stand, ist weg.
 - [ ] **Erdbeben: der Name eines neuen Geschosses.** «+ Geschoss» nennt es
       «Geschoss n» mit der ersten freien Zahl, wie einen Lastfall. Heissen
       die übrigen «1. OG» bis «8. OG», heisst das neunte darum

@@ -53,7 +53,7 @@
  */
 
 import { api } from './api.js';
-import { karte, wahlSchalter } from './bausteine.js';
+import { karte, meldungshinweise, wahlSchalter } from './bausteine.js';
 import { imBild, kraft, moment } from './bs_symbole.js';
 import { systemart, systemkatalog } from './bs_teile.js';
 import { nachBild } from './cad_ansicht.js';
@@ -514,8 +514,7 @@ export function systemKarten(kennung) {
   const system = eintragVon(kennung);
   const uebersicht = zustand.loesung?.zeichendaten?.[kennung]?.uebersicht;
   if (uebersicht && !uebersicht.gueltig) {
-    return [karte(null, (uebersicht.meldungen || []).filter((m) => m.fehler || m.unfertig)
-      .map((m) => el(m.fehler ? 'p.hinweis.hinweis-warnung' : 'p.hinweis', { text: m.text })))];
+    return [karte(null, meldungshinweise((uebersicht.meldungen || []).filter((m) => m.fehler || m.unfertig)))];
   }
   if (!system?.diagramme?.length) {
     return [karte(null, [leerzustand('Noch kein Diagramm.',
@@ -562,9 +561,7 @@ function einheitenText(e) {
 export function systemZusammenfassung(kennung) {
   const u = zustand.loesung?.zeichendaten?.[kennung]?.uebersicht;
   if (!u?.gerechnet) return [karte(null, [leerzustand('Noch nicht gerechnet.')])];
-  const meldungen = (u.meldungen || []).map((m) => el('p', {
-    class: m.fehler ? 'hinweis hinweis-warnung' : 'hinweis', text: m.text,
-  }));
+  const meldungen = meldungshinweise(u.meldungen);
   // Ein System, das nicht rechnet, hat keine Fälle -- auch mit Lastfällen:
   // dann sagen es seine Meldungen, nicht «Kein Lastfall.».
   if (!u.gueltig) return [karte(null, meldungen)];

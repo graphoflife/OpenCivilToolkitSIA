@@ -24,8 +24,8 @@
 
 import { formelText } from './achsen.js';
 import {
-  bauteilliste, beschreibung, bezeichnung, erklaerung, feld, materialliste, namensfeld, panel,
-  wahlBlock, wahlSchalter,
+  bauteilliste, beschreibung, bezeichnung, erklaerung, feld, materialliste, meldungshinweise, namensfeld,
+  panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import {
   knotenlastart, lagertext, lastart, lastrichtung, materialname, systemart, systemkatalog, systemliste,
@@ -514,9 +514,7 @@ function querschnittFenster(system, kennung) {
   // Art vor dem Umschalten.
   const werte = kennwerte(system, q);
   if (werte) zeilen.push(el('p.bs-kennwerte', { text: werte }));
-  zeilen.push(...meldungenZu(system, q).map((m) => el('p', {
-    class: m.fehler ? 'hinweis hinweis-warnung' : 'hinweis', text: m.text,
-  })));
+  zeilen.push(...meldungshinweise(meldungenZu(system, q)));
   return fenster({
     titel: 'Querschnitt', zeichen: 'querschnitte', zusatz: `${system.name} · ${q.name}`,
     hilfe: erklaerung(texte(art).hilfe.querschnitte.zeilen, texte(art).hilfe.querschnitte.formel),
