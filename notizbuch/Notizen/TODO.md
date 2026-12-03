@@ -11,6 +11,11 @@ Der Benutzer will den Plan vom 2026-11-27 ganz abgearbeitet haben und die
 Fragen erst am Schluss mit Claude durchgehen (2026-11-27). Bis dahin
 sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
 
+Am 2026-12-03 durchgegangen: Was der Benutzer entschieden hat, ist gebaut
+und steht in [[Entwicklung]]. Die übrigen Einträge bleiben offen, bis er
+die Liste gelesen hat (Benutzer, 2026-12-03) – erst dann gelten ihre
+Vorschläge.
+
 - [ ] **Knicken und Kippen: die Spalten in den Kern?** Zeichen, Einheiten
       und Titel der Felder stehen noch in `qa_stabilitaet.js`. Das
       widerspricht «Felder, Gruppen und Zeichen einer Maske kommen aus dem
@@ -1004,12 +1009,6 @@ sammeln sie sich hier, je mit dem, was vorläufig gebaut ist.
       verwendet.» Vorläufig: so. Vorschlag: so lassen – ein Bericht geht oft
       an Dritte, die das Fenster der Seite nie sehen. Wegnehmen ist eine
       Zeile in `opencivil/bericht/gliederung.py`.
-- [ ] **Haftung: eine Lizenz?** Im Repo liegt keine. Ohne Lizenz darf
-      niemand den Code weiterverwenden, und für Kopien gilt kein
-      Ausschluss der Gewährleistung. MIT erlaubt jede Weiterverwendung und
-      schliesst die Gewährleistung für den Code aus; die GPL verlangt
-      zusätzlich, dass geänderte Fassungen offen bleiben. Vorläufig: keine.
-      Vorschlag: MIT, als Datei `LICENSE` mit deinem Namen und dem Jahr.
 - [ ] **Zur Kenntnis – Haftung:** Der Text steht an einer Stelle,
       `opencivil/haftung.py`; die Brücke schreibt ihn in die Seite. Ändert
       sich ein Wort, fragt die Seite beim nächsten Öffnen wieder, ebenso

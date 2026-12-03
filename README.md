@@ -48,6 +48,15 @@ Haftungsausschluss zeigt die Seite beim ersten Öffnen und unter «Über»;
 er steht an einer Stelle, `opencivil/haftung.py`, und jeder Bericht
 schliesst mit dem kurzen Satz daraus.
 
+## Lizenz
+
+Der Code steht unter der MIT-Lizenz, `LICENSE`: jeder darf ihn verwenden,
+ändern und weitergeben, wenn der Hinweis auf Urheber und Lizenz mitgeht;
+eine Gewährleistung gibt es nicht. Der Text der Lizenz bleibt englisch –
+nur so ist er der bekannte, den auch GitHub erkennt. Was unter
+`web/vendor/` beiliegt – KaTeX, Pyodide mit numpy und pandas, JetBrains
+Mono – behält seine eigene Lizenz.
+
 ## In Python, ohne Oberfläche
 
 ```python

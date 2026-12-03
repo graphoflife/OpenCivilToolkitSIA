@@ -7,6 +7,15 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Lizenz MIT
+
+Das Repo steht unter der MIT-Lizenz (Benutzer, 2026-12-03), Datei
+`LICENSE` mit Urheber und Jahr. Ohne Lizenz durfte niemand den Code
+weiterverwenden, und für Kopien war die Gewährleistung nicht
+ausgeschlossen; MIT erlaubt alles und schliesst sie aus. Der Text bleibt
+englisch: nur so ist er der bekannte, den GitHub erkennt. Was unter
+`web/vendor/` liegt, behält seine eigene Lizenz – das sagt das README.
+
 ## 2026-12-02 · Haftungsausschluss und Urheber (Schritt 16)
 
 Wer die Seite zum ersten Mal öffnet, sieht ein Fenster mit dem
