@@ -33,6 +33,6 @@ erreicht – präzise mit der Parabel, ohne Normalkraft, mit dem wirksamen
 Modul $E_{cm}/(1+\varphi)$ und mit der gedrückten Bewehrung. Unter
 Gebrauchslast ist die Parabel beinahe eine Gerade: die Spannungen wachsen
 fast im Verhältnis zum Moment, ein Dreisatz trifft die Grenze beinahe, und
-eine Suche macht den Rest. Bis 2026-11-25 rechnete es linear, «elastisch». Die Platte rechnet es von Hand, $\sigma_{s,adm} \cdot A_s \cdot
-(d - x/3)$, ohne die gedrückte Bewehrung; an einem Rechteck mit Stäben nur
+eine Suche macht den Rest. Bis 2026-11-25 rechnete es linear, «elastisch». Die Platte rechnet es von Hand,
+$\sigma_{s,adm} \cdot A_s \cdot (d - x/3)$, ohne die gedrückte Bewehrung; an einem Rechteck mit Stäben nur
 unten treffen sich beide.

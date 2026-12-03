@@ -58,8 +58,8 @@ $$
 ## Theorie
 
 Ein Spannglied, das gegen die Stabachse um $\beta_p$ geneigt ist, zieht am
-Schnitt längs seiner Achse – mit einem lotrechten Anteil $F \cdot \sin
-\beta_p$. Diesen Anteil trägt das Glied selbst, neben dem Druckfeld der
+Schnitt längs seiner Achse – mit einem lotrechten Anteil
+$F \cdot \sin \beta_p$. Diesen Anteil trägt das Glied selbst, neben dem Druckfeld der
 Stege (SIA 262:2025, Figur 18). Das Vorzeichen: $\beta_p > 0$ heisst, die
 lotrechte Kraft wirkt wie ein positives $V_z$.
 

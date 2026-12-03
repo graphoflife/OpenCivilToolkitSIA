@@ -128,8 +128,8 @@ $$
 
 Die Dehnung, bei der der Stahl zu fliessen beginnt: Fliessgrenze geteilt durch
 den Elastizitätsmodul. Für B500B mit Bemessungswerten rund 2.17 ‰,
-charakteristisch 2.5 ‰. Darunter ist die Stahlspannung $E_s \cdot
-\varepsilon_s$, darüber bleibt sie am Plateau.
+charakteristisch 2.5 ‰. Darunter ist die Stahlspannung
+$E_s \cdot \varepsilon_s$, darüber bleibt sie am Plateau.
 
 Beim Betonstahl wird sie an vier Stellen gebraucht:
 

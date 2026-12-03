@@ -469,6 +469,7 @@ class Projekt(Beschreibung):
         *,
         beton: Union[str, MaterialEintrag, None] = None,
         stahl: Union[str, MaterialEintrag, None] = None,
+        leer: bool = False,
         **felder: Any,
     ) -> QuerschnittsanalyseEintrag:
         """
@@ -476,7 +477,9 @@ class Projekt(Beschreibung):
         Staeben unten und zwei oben, ohne Lastfall: wer rechnet, gibt seine
         Lastfaelle selbst an. In der Oberflaeche beginnt eine neue Analyse
         seit 2026-10-19 leer; hier bleibt das Rechteck, auf dem Skripte und
-        Tests aufbauen.
+        Tests aufbauen. Mit ``leer=True`` beginnt sie wie dort, ohne Rechteck
+        und darum ohne ``beton`` und ``stahl``: ihr Material nennt jedes
+        Teil, das man zeichnet.
 
         Gezeichnet wird danach mit dem Baukasten des Eintrags --
         ``polygon``, ``stab``, ``stablinie``, ``schubwand``, ``hilfslinie``,
@@ -485,8 +488,13 @@ class Projekt(Beschreibung):
         """
         eintrag = QuerschnittsanalyseEintrag.neu(
             kennung=self.freie_kennung(ANALYSE.vorsilbe), name=name)
-        eintrag.teile_einsetzen(rechteck_der_skripte(), material=self._einziges("beton", beton),
-                                stahl=self._einziges("betonstahl", stahl))
+        if leer and (beton or stahl):
+            raise ProjektFehler("eine leere Analyse hat kein Rechteck, das beton= oder stahl= "
+                                "nähme – das Material nennt jedes Teil, das man zeichnet.",
+                                wo=f"Querschnittsanalyse '{name}'")
+        if not leer:
+            eintrag.teile_einsetzen(rechteck_der_skripte(), material=self._einziges("beton", beton),
+                                    stahl=self._einziges("betonstahl", stahl))
         eintrag = lesen(QuerschnittsanalyseEintrag, felder, f"Querschnittsanalyse '{name}'",
                         eintrag)
         self.querschnittsanalysen.append(eintrag)
@@ -633,8 +641,9 @@ class Projekt(Beschreibung):
     def gebaeude(self, name: str, **felder: Any) -> ErdbebenEintrag:
         """
         Ein Gebaeude fuer das Erdbeben, mit den Vorgaben der Oberflaeche, aber
-        ohne ihr Startgeschoss und ihre Startwand: wer rechnet, gibt sie mit
-        ``geschoss`` und ``wand`` selbst an, die Geschosse von unten. Alles
+        ohne ihr Startgeschoss: wer rechnet, gibt die Geschosse mit
+        ``geschoss`` selbst an, von unten, je mit der Kennung der
+        Querschnittsanalyse ihres Kerns (``kern=``) und ``eta_EI``. Alles
         Weitere -- ``zone``, ``baugrund``, ``q_x`` ... -- geht als Stichwort an
         den Eintrag; Hoehen in m, Lasten in kN, Schwingzeiten in s.
         """

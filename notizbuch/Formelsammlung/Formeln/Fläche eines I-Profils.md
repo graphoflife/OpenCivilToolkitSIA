@@ -49,8 +49,8 @@ $$
 Zwei Flansche $b \times t_f$, dazwischen der Steg $(h - 2t_f) \times t_w$,
 und in den vier Ecken zwischen Steg und Flansch je eine Ausrundung mit
 Radius $r$. Was eine Ausrundung an Fläche bringt, ist ein Zwickel: das
-Quadrat $r \times r$ ohne den Viertelkreis, $(1 - \pi/4)\,r^2 \approx
-0.2146\,r^2$.
+Quadrat $r \times r$ ohne den Viertelkreis,
+$(1 - \pi/4)\,r^2 \approx 0.2146\,r^2$.
 
 Die Formel ist die der Tabelle des Benutzers, mit demselben gerundeten
 Beiwert – nach Vorgabe, nicht nachgeschlagen. Sie gilt für IPE, HEA, HEB

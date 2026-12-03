@@ -1,5 +1,5 @@
 ---
-erzeugt: 8abc4079136f
+erzeugt: d45fbc9bc75b
 art: modul
 tags: [modul]
 ---
@@ -344,14 +344,16 @@ Einwirkungen selbst an.
 #### Projekt.analyse
 
 ```python
-def analyse(self, name: str, *, beton: Union[str, MaterialEintrag, None]=None, stahl: Union[str, MaterialEintrag, None]=None, **felder: Any) -> QuerschnittsanalyseEintrag
+def analyse(self, name: str, *, beton: Union[str, MaterialEintrag, None]=None, stahl: Union[str, MaterialEintrag, None]=None, leer: bool=False, **felder: Any) -> QuerschnittsanalyseEintrag
 ```
 
 Eine Querschnittsanalyse – ein Rechteck 300 × 600 mm mit drei
 Staeben unten und zwei oben, ohne Lastfall: wer rechnet, gibt seine
 Lastfaelle selbst an. In der Oberflaeche beginnt eine neue Analyse
 seit 2026-10-19 leer; hier bleibt das Rechteck, auf dem Skripte und
-Tests aufbauen.
+Tests aufbauen. Mit `leer=True` beginnt sie wie dort, ohne Rechteck
+und darum ohne `beton` und `stahl`: ihr Material nennt jedes
+Teil, das man zeichnet.
 
 Gezeichnet wird danach mit dem Baukasten des Eintrags –
 `polygon`, `stab`, `stablinie`, `schubwand`, `hilfslinie`,
@@ -481,8 +483,9 @@ def gebaeude(self, name: str, **felder: Any) -> ErdbebenEintrag
 ```
 
 Ein Gebaeude fuer das Erdbeben, mit den Vorgaben der Oberflaeche, aber
-ohne ihr Startgeschoss und ihre Startwand: wer rechnet, gibt sie mit
-`geschoss` und `wand` selbst an, die Geschosse von unten. Alles
+ohne ihr Startgeschoss: wer rechnet, gibt die Geschosse mit
+`geschoss` selbst an, von unten, je mit der Kennung der
+Querschnittsanalyse ihres Kerns (`kern=`) und `eta_EI`. Alles
 Weitere – `zone`, `baugrund`, `q_x` ... – geht als Stichwort an
 den Eintrag; Hoehen in m, Lasten in kN, Schwingzeiten in s.
 

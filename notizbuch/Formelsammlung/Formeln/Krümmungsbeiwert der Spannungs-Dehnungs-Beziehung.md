@@ -40,8 +40,8 @@ $$
 
 Die [[Parabel-Rechteck-Beziehung des Betons]] ist durch ihren Höchstwert
 $f_{cd}$ bei der Dehnung $\varepsilon_{c1d}$ festgelegt. Wie steil sie bei null
-beginnt, sagt $k_\sigma$: ihr Anstieg dort ist $k_\sigma \cdot f_{cd} /
-\varepsilon_{c1d}$, also $k_\sigma$-mal die Sekante zum Höchstwert.
+beginnt, sagt $k_\sigma$: ihr Anstieg dort ist
+$k_\sigma \cdot f_{cd} / \varepsilon_{c1d}$, also $k_\sigma$-mal die Sekante zum Höchstwert.
 
 - $k_\sigma = 2$ gibt die gewöhnliche Parabel $\sigma = f_{cd}\,(2\eta - \eta^2)$.
 - Ein grösseres $k_\sigma$ macht den Beton bei kleinen Dehnungen steifer; die

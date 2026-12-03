@@ -43,8 +43,8 @@ Ohne Wasser, Kohäsion und Erdbeben bleibt $F = \tan\varphi / \tan\alpha$:
 der Hang hält, solange er flacher ist als der Reibungswinkel, wie tief die
 Gleitfläche auch liegt – bei $\alpha = 20°$ und $\varphi' = 30°$ sind das
 1.59. Strömt das Wasser bis zur Oberfläche, mindert sein Druck die
-Reibung, aber nicht, was treibt: $F = \gamma' / \gamma_g \cdot \tan\varphi
-/ \tan\alpha$, mit $\gamma_g = 21$ kN/m³ und $\gamma_w = 10$ kN/m³ also
+Reibung, aber nicht, was treibt:
+$F = \gamma' / \gamma_g \cdot \tan\varphi / \tan\alpha$, mit $\gamma_g = 21$ kN/m³ und $\gamma_w = 10$ kN/m³ also
 0.83, gut die Hälfte – so steht der Hang aus Kap. 9.1.8 des Buchs im
 Prüfprojekt. Mit Kohäsion kommt
 $c / (\gamma \cdot t \cdot \sin\alpha \cdot \cos\alpha)$ dazu: sie zählt

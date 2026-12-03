@@ -302,7 +302,7 @@ def bericht(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     loesung = (aufbau.werk.loese(*gewuenscht) if gewuenscht
                else aufbau.werk.loese_alles())
 
-    untertitel = "OpenCivilToolkitSIA – Berechnung nach SIA 262:2025"
+    untertitel = "OpenCivilToolkitSIA – Berechnung nach den Normen des SIA"
     return {
         "tex": als_tex(loesung, titel=projekt.name, untertitel=untertitel,
                        aufbau=aufbau),

@@ -62,30 +62,31 @@ Mono – behält seine eigene Lizenz.
 from opencivil import Projekt
 
 p = Projekt("Decke über EG")
-p.beton("C30/37")                             # Normsorten nach SIA, nicht änderbar
-p.stahl("B500B")
-be = p.eigener_beton("C30/37")                # BE1: die Sorte als Vorlage, änderbar
+p.beton("C30/37")                             # b1: Normsorten nach SIA, nicht änderbar
+p.stahl("B500B")                              # s1
+be = p.eigener_beton("C30/37")                # b2, «BE1»: die Sorte als Vorlage, änderbar
 be.abweichungen["f_ck"] = 35.0                # N/mm²
 
-# Masse in mm; je Richtung zwei Durchmesser, unten und oben.
-# x liegt innen (2. und 3. Lage), y aussen.
-q = p.platte("Decke", h=300, x=[18, 12], x_zulage=[12, 0], y=[12, 12],
+# Masse in mm; je Richtung zwei Durchmesser, unten und oben. x liegt innen
+# (2. und 3. Lage), y aussen. Bei zwei Betonen sagt beton=, welcher.
+q = p.platte("Decke", beton="b1", h=300, x=[18, 12], x_zulage=[12, 0], y=[12, 12],
              teilung=150, rissanforderung="erhoeht")
 q.einwirkung("Feld", M_Ed=150, V_Ed=80)       # kNm, kN, kN/m; Zug positiv
 q.quasistaendig.lastfall("Dauerlast", M_Ed=80)
 q.duktilitaet = True                          # alles Weitere am Eintrag selbst
 q.spannungsfall("Biegung", art="moment_kruemmung", N_Ed=0)          # M-χ-Linie
 q.spannungsfall("Zug", art="normalkraft_dehnung", M_Ed=20,          # N-ε-Linie,
-                kriechzahl=1.0, rechenart="block")                  # eigene Wahl
+                kriechzahl=1.0, rechenarten={"b1": "block"})        # eigene Wahl
 q.spannungsfall("Steifigkeit", art="moment_emodul",                 # E_eq über M
-                werkstoffsatz="charakteristisch")
+                werkstoffsaetze={"b1": "charakteristisch", "s1": "charakteristisch"})
 
-# Jedes Kapitel wählt, womit es rechnet: Kriechzahl, Werte, Rechenart.
-from opencivil.projekt import RechenwahlEintrag
-q.tragsicherheit_wahl = RechenwahlEintrag(rechenart="parabel")      # genaue Linie
+# Jedes Kapitel wählt, womit es rechnet: die Kriechzahl, je Material die
+# Werte und je Beton die Rechenart, unter der Kennung des Materials.
+from opencivil.projekt import KnickWiderstandswahl, RechenwahlEintrag
+q.tragsicherheit_wahl = RechenwahlEintrag(rechenarten={"b1": "parabel"})   # genaue Linie
 q.quasistaendig.wahl.kriechzahl = 2.0                               # φ der Stahlspannung
-q.knicken_wahl_widerstand = RechenwahlEintrag(werkstoffsatz="charakteristisch",
-                                               rechenart="parabel")
+q.knicken_wahl_widerstand = KnickWiderstandswahl(werkstoffsaetze={"b1": "charakteristisch"},
+                                                 rechenarten={"b1": "parabel"})
 
 # Verformung: w mit E_cm ermittelt, in mm; die Spannweite in m. Gehalten
 # wird ω_w · w gegen L/350, ω_w je gezogene Seite.
@@ -107,7 +108,7 @@ Ein gezeichneter Querschnitt geht genauso -- Masse in mm, y nach rechts, z
 nach oben:
 
 ```python
-u = p.analyse("Unterzug")                     # Rechteck 300 × 600, 3 ⌀20 unten, 2 ⌀12 oben
+u = p.analyse("Unterzug", beton="b1")         # Rechteck 300 × 600, 3 ⌀20 unten, 2 ⌀12 oben
 ecken = [[50, 50], [250, 50], [250, 550], [50, 550]]
 for i in range(4):                            # vier Wände: eine Zelle, sie trägt Torsion
     u.schubwand(ecken[i], ecken[(i + 1) % 4], dicke=100, durchmesser=10,
@@ -152,7 +153,7 @@ r.kombination("GZT", (g, 1.35), (a, 1.35), (w, 1.5))
 
 system = p.rechnen().balkensystem("Rahmen")
 system.ergebnis.meldungen                     # leer -- oder warum nicht gerechnet wird
-system.verlaeufe("GZT")["L2"].extrem("M")     # in SI: Stelle, Wert
+system.verlaeufe("GZT")["L2"].extrem("M_y")   # in SI: Stelle, Wert
 ```
 
 Ein Flachfundament mit Grundbruch und Gleiten -- Winkel in Grad, Masse in m,
@@ -219,16 +220,19 @@ b.unendlich_lang(alpha=20, t=3, phi_k=30, grundwasser="hangparallel", t_w=0)  # 
 ```
 
 Ein Gebäude im Erdbeben -- Höhen in m, Lasten in kN, die Geschosse von der
-Einspannung an nach oben; jede Wand nimmt ihren Querschnitt aus einer
-Querschnittsanalyse, hier `a2`:
+Einspannung an nach oben. Jedes Geschoss nimmt seinen Kern aus einer
+Querschnittsanalyse: den ganzen Kern mit allen Wänden, in mm gezeichnet, wie
+er im Grundriss liegt -- y der Analyse ist x des Gebäudes. `leer=True`
+lässt das Rechteck weg, mit dem `p.analyse` sonst beginnt:
 
 ```python
+k = p.analyse("Kern", leer=True)
+k.polygon([[0, 0], [4000, 0], [4000, 3000], [3750, 3000], [3750, 250],
+           [250, 250], [250, 3000], [0, 3000]], material="b1")   # ein U, Wände 250 mm
 h = p.gebaeude("Wohnhaus", zone="Z1b", baugrund="C", bauwerksklasse="I",
                q_x=1.5, q_y=1.5)         # schwingzeit="hand", T1_x=0.4, T1_y=0.5
-h.geschoss("EG", h=3.0, G_k=2500, Q_k=800, psi_2=0.3)
-h.geschoss("Dach", h=3.0, G_k=2000)
-h.wand("Wände in x", "a2", n=2)           # 0°: y der Analyse liegt in x
-h.wand("Wände in y", "a2", n=2, lage="90", eta_EI=0.5)
+h.geschoss("EG", h=3.0, G_k=2500, Q_k=800, psi_2=0.3, kern=k.kennung)  # eta_EI=0.5
+h.geschoss("Dach", h=3.0, G_k=2000, kern=k.kennung)  # oben dünner: eine eigene Analyse
 ```
 
 Linien- und Dreieckslasten (`wert_b`), Einzellasten, Momente und verteilte
@@ -337,13 +341,15 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `stabwerk/rechnung`, `herleitung` | das Balkensystem im Rechenwerk und wie es seine Rechnung aufschreibt |
 | `stabwerk3d/` | das Balkensystem im Raum: Vektoren (`raum`), die Beschreibung in SI (`modell`), der Stab als drei ebene (`stab`), das System mit sechs Unbekannten je Knoten (`system`), die Verläufe (`verlauf`), im Rechenwerk (`rechnung`) und wie es seine Rechnung aufschreibt (`herleitung`) |
 | `decke/` | eine Decke nach der Streifenmethode: die Beschreibung in SI (`modell`), die Streifen und ihre Durchlaufträger (`streifen`), wie die Last auf die Richtungen und Streifen geht (`aufteilung`, `lasten`), jeder Streifen als Durchlaufträger (`durchlauftraeger`), Fall für Fall von unten nach oben (`rechnung`), die Schnittkräfte der Platte an einer Stelle und wo Bilder und Bericht hinsehen (`feld`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
+| `decke/fem/` | dieselbe Decke nach der Methode der finiten Elemente, linear elastisch und ungerissen: Dreiecke über Punkten (`delaunay`), das Netz, das ihren Linien folgt (`netz`), das Dreieck DKT und der Träger als Balken (`element`), Lager, Unbekannte, Steifigkeit und Zerlegung (`system`), die Lasten auf den Knoten (`belastung`), die Schnittkräfte an den Knoten (`glaetten`), je Lastfall und Kombination (`rechnung`), an einer Stelle, längs eines Schnitts und im Träger (`auswertung`) und wie sie es aufschreibt (`herleitung`); die Ergebnisse in den Formen der Streifenmethode |
 | `fachwerkmodell/` | ein Fachwerkmodell einer Scheibe: Umrisse, Löcher, Lager und Lasten in SI (`modell`), was ihm fehlt oder an ihm nicht stimmt – auch, ob die Lager die Scheibe halten (`pruefen`) –, die beiden Verfahren und ihre Zahlen (`verfahren`), Ground Structure – Raster und mögliche Stäbe (`grundstruktur`), die lineare Optimierung als Innere-Punkte-Verfahren (`optimierung`), die Suche Runde um Runde mit der Nachbearbeitung (`suche`) –, SIMP – die steifste Form (`simp`), das Fachwerk aus ihr (`skelett`), die Schritte live (`form`) –, das Gleichgewicht des gefundenen Fachwerks nachgerechnet (`nachrechnung`), im Rechenwerk (`werk`) und wie es seine Rechnung aufschreibt (`herleitung`) |
 | `mauerwerk/` | eine Wand aus Mauerwerk nach SIA 266:2015: Umriss, Öffnungen mit Stürzen, wie sie gemauert ist, Ränder und wo die Pfeiler stehen (`modell`), mit welchen Werten ihres Mauerwerks sie rechnet – im Verband mal 0.85, vollfugig, die Mindestwerte deklarierten Mauerwerks (`kennwerte`) –, was ihrer Zeichnung fehlt oder an ihr nicht stimmt und ob die Dicke üblich ist (`pruefen`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `boeschung/` | eine Böschung im Schnitt: ihre Schichten, je die Linie ihrer Oberkante mit ihrem Boden, ihr Grundwasserspiegel und ihr Spiegel nach einer raschen Absenkung, ihre Gleitkreise, Gleitpolygone und Suchraster, ihre Lasten, Wände und Anker, das Gelände, die Schicht an einem Punkt und die Flächen der Schichten (`modell`), was ihrer Zeichnung fehlt oder an ihr nicht stimmt (`pruefen`), der Gleitkörper eines Kreises oder Polygons in Lamellen (`lamellen`), F nach Bishop, Fellenius und Janbu (`verfahren`), was Wände und Anker einem Gleitkörper halten (`halt`), die Ersatzkraft im Erdbeben und ihr Beiwert k_h (`erdbeben`), womit jeder Gleitkörper gerechnet wird -- Wasser, Lastfälle samt Erdbeben, Halt (`rechner`), jeder Kreis eines Suchrasters und die Suche nach dem ungünstigsten (`suche`), von ihm aus die Suche nach einem ungünstigeren Gleitpolygon (`polygonsuche`), die Linien gleichen F über dem Raster (`isolinien`), der Geländebruch je Gleitfläche und Raster (`nachweis`), die unendlich lange Böschung mit ihrer einen Lamelle (`unendlich`), im Rechenwerk (`werk`) und wie sie ihre Rechnung aufschreibt (`herleitung`) |
 | `geotechnik/grundbruch` | ein Flachfundament: Bemessungswerte des Bodens, Grundbruch nach der erweiterten Tragfähigkeitsformel (drainiert und undrainiert), Gleiten in der Sohle, der Gleitkörper nach Prandtl |
 | `geotechnik/wasser` | die Raumlast des Grundwassers, aus der Flüssigkeit, die Grundbruch oder Pfahl wählt |
 | `geotechnik/setzung` | ein Flachfundament auf geschichtetem Baugrund: der Einflussfaktor nach Boussinesq im Punkt K oder in der Mitte, die Setzung je Teilschicht aus Wieder- und Erstbelastung, s gegen s_zul |
-| `erdbeben/ersatzkraft` | ein Gebäude im Erdbeben nach dem Ersatzkraftverfahren, SIA 261:2020, 16.5.2: je Richtung T_1 aus der Auslenkung der Wände (40), S_d, F_d und die Kräfte je Geschoss (41), (42), die Anteile der Wände, dasselbe mit q = 1.0; ob das Verfahren gilt, als Urteil |
+| `erdbeben/ersatzkraft` | ein Gebäude im Erdbeben nach dem Ersatzkraftverfahren, SIA 261:2020, 16.5.2: je Richtung T_1 aus der Auslenkung des Kerns (40), S_d, F_d und die Kräfte je Geschoss (41), (42), die Anteile der Teile des Kerns am Fuss, dasselbe mit q = 1.0; ob das Verfahren gilt, als Urteil |
+| `erdbeben/kern`, `kragarm` | der Kern eines Geschosses aus seiner Querschnittsanalyse: seine zusammenhängenden Teile, je um ihren eigenen Schwerpunkt (`kern`); der Kern als Kragarm, Querkraft und Moment unter jedem Geschoss und die Auslenkung des Dachs mit dem EI jedes Geschosses (`kragarm`) |
 | `pfahl/` | ein Einzelpfahl nach SIA 267:2013, Kapitel 9: Bohr- oder Mikropfahl in seinen Schichten, der äussere Widerstand aus Mantel und Fuss oder aus Versuchen, der innere aus dem Querschnitt, je auf Druck und Zug; die Steifigkeit als gebetteter Stab (`steifigkeit`, `bettung`): Federn am Kopf und Verläufe über die Tiefe; der äussere Widerstand quer (`quer`, `erdwiderstand`): Erdwiderstand, Bruchmechanismen und die Bettungskraft |
 | `nachweis/linie` | Geometrie einer M-N-Linie, `Achse` als Wert |
 | `nachweis/handrechnung` | die von Hand nachrechenbaren Eckpunkte |
@@ -377,7 +383,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/boeschungsdaten.py` | was die Oberfläche von einer Böschung zeigt: ihre Meldungen, die Flächen ihrer Schichten, je Gleitkreis und Gleitpolygon die Gleitfläche, Lamellen und F, je Suchraster das Farbfeld, die Linien gleichen F, den gefundenen Kreis, das Gleitpolygon seiner Polygonsuche und den Kreis, der ihn ausschliesst, je ausgeschlossener Kreis den Umriss seines Gleitkörpers, je Last das Gelände unter ihr, je Gleitkörper, welche Wände und Anker ihn halten und welcher Lastfall zählt; welche Werte ein Boden je Verhalten und eine Wand je Widerstand liest, welche Verfahren es für Kreise gibt und die Stellungen der Schalter von Last, Wand und Erdbeben; als unendlich lange Böschung, wie sicher ihr Hang ist, und die Stellungen ihrer Schalter |
 | `web/grundbruchdaten.py` | was die Situationszeichnung eines Grundbruchs vom Kern braucht: Gleitkörper, Grundwasser, Kräfte je Kombination |
 | `web/setzungsdaten.py` | was die Situationszeichnung einer Setzung vom Kern braucht: der Punkt, J über die Tiefe, die Setzung je Schicht |
-| `web/erdbebendaten.py` | was die Ansicht eines Gebäudes im Erdbeben vom Kern braucht: je Richtung die Kräfte, die Querkräfte und die Anteile der Wände; je Wand, was ihr fehlt |
+| `web/erdbebendaten.py` | was die Ansicht eines Gebäudes im Erdbeben braucht: Gewicht und Masse jedes Geschosses, je Richtung die Kräfte, Querkräfte und Momente und was jeder Teil des Kerns am Fuss trägt; je Geschoss, warum sein Kern nicht rechnet, und je Kern sein Umriss im Grundriss |
 | `web/pfahldaten.py` | was die Bilder eines Pfahls vom Kern brauchen: die Mantelreibung je Stück, den Spitzendruck, die Legende, je Kombination die Verläufe über die Tiefe, neben dem Bettungsdruck der Erdwiderstand |
 | `web/speicher.py` | Ergebnisse je Bauteil, damit nur Geändertes neu rechnet |
 | `web/dienst.py` | der Rechendienst, unabhängig vom Transportweg |
@@ -403,7 +409,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/grundbruch.js`, `gb_zeichnung.js` | die Eingabe eines Grundbruchs und das Bild seiner Situation |
 | `web/js/setzung.js`, `sz_zeichnung.js`, `gb_skizze.js` | die Eingabe einer Setzung, das Bild ihrer Situation und die Bausteine, die die Bilder des Grundbaus teilen |
 | `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js` | die Eingabe eines Pfahls, das Bild seiner Situation und seine Verläufe über die Tiefe |
-| `web/js/erdbeben.js`, `eb_zeichnung.js` | die Eingabe eines Gebäudes im Erdbeben und seine Ansicht je Richtung mit den Kräften |
+| `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften und daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe |
 | `web/js/python.js`, `konsole.js`, `variablen.js`, `zeichnen.js` | die App «Python»: Code und Konsole, der Faden der Sitzung, die Variablen rechts, die Diagramme |
 
 Wie das zusammenhängt und warum es so gebaut ist, steht in
@@ -685,17 +691,19 @@ Ansicht. Ein Gelenk löst alle drei Momente, wie ein Kugelgelenk; die
 Torsion rechnet nach St. Venant, ohne Wölbkrafttorsion.
 
 **Decken:** eine Stahlbetondecke nach der Streifenmethode (Stahlbeton II,
-7.2 Platten). Gezeichnet wird mit demselben Fenster, in Metern: Platten als
+7.2 Platten) oder nach der Methode der finiten Elemente. Gezeichnet wird mit demselben Fenster, in Metern: Platten als
 Umriss mit Dicke und Beton -- auch schief, mit Ecken, die nicht rechtwinklig
 sind --, je Platte zwei Richtungen der Streifen, Linienlager (vertikal
 gehalten, eingespannt oder beides), Stützen an Knoten, Träger -- Unterzüge
 oder Überzüge -- als Streifen eigener Breite, Zonen und je Lastfall die
 Lasten: auf eine ganze Platte, entlang einer Linie, auf einer Fläche oder
 an einem Punkt.
-Darunter Knöpfe wie im Balkensystem: «Streifen» -- wie breit sie höchstens
-sind und wie die Last auf die zwei Richtungen geht, automatisch zum nahen
-Rand und in die kürzere Spannweite oder überall derselbe Anteil; in einer
-Zone gilt deren --, die Lastfälle und Kombinationen und «Ergebnisse».
+Darunter Knöpfe wie im Balkensystem: «Verfahren» -- ein Schalter
+[Streifenmethode | FEM]; bei der Streifenmethode, wie breit die Streifen
+höchstens sind und wie die Last auf die zwei Richtungen geht, automatisch
+zum nahen Rand und in die kürzere Spannweite oder überall derselbe Anteil,
+in einer Zone deren; bei der FEM die Netzweite, Vorgabe 0.5 m --, die
+Lastfälle und Kombinationen und «Ergebnisse».
 Eine neue Decke bringt die Lastfälle des Balkensystems mit, aber nur die
 Kombination GZT: die Streifenmethode gilt für die Tragsicherheit. Das
 Eigengewicht kommt von selbst, ρ · g · h mit g = 10 m/s².
@@ -713,6 +721,15 @@ Lagerkräften und Momenten je Meter -- gleiche nebeneinander in einer
 Zeile --, was jedes Lager trägt, die grössten Schnittkräfte der Platte, die
 Biegewiderstände nach der linearisierten Fliessbedingung (SIA 262:2025,
 4.3.2.6) und die Lastverteilelemente über Stützen und unter Einzellasten.
+Mit FEM rechnet die ganze Platte linear elastisch und ungerissen, mit E_cm
+und ν_c = 0.2 ihres Betons (SIA 262:2025, 3.1.2.3.5), als dünne Platte nach
+Kirchhoff aus Dreiecken DKT, auf einem eigenen Netz, das ihren Rändern,
+Lagern, Trägern und Linienlasten folgt; jede Stütze ist ein Knoten. Ein
+Träger hat eine Höhe h_T über oder unter der Platte, 0 heisst in ihr; er
+rechnet als Balken in der Mittelebene mit EI = E_cm·b·((h + h_T)³ − h³)/12,
+ohne Torsion, und sein M und V sind die des Balkens und der Platte über
+seine Breite. Die Ergebnisse sind dieselben wie in der Streifenmethode, dazu
+die Durchbiegung w; was nur ein Verfahren kennt, zeigt nur dieses.
 
 **Fachwerkmodelle:** eine Scheibe, in der ein Fachwerk aus Druckstreben
 und Zuggliedern die Lasten zu den Lagern trägt – ohne Material und ohne
@@ -931,20 +948,27 @@ Gleitkörper, auch im Erdbeben. Lasten, Wände und Anker hat der Hang keine.
 16.5.2. Oben der Standort -- Erdbebenzone, Baugrundklasse und
 Bauwerksklasse als Schalter --, die Verhaltensbeiwerte q in x und y, woher
 T₁ kommt und ob Grund- und Aufriss regelmässig sind, mit den Kriterien
-darunter. Dann die Geschosse von der Einspannung an nach oben, je mit Höhe,
-G_k, Q_k und ψ₂, und die Wände: je eine Querschnittsanalyse des Projekts mit
-genau einem Beton, ihre Lage im Grundriss (0° oder 90°), die Anzahl gleicher
-Wände und η_EI, der Anteil der ungerissenen Steifigkeit. Je Richtung stehen die
-Wände als ein Kragarm da; unter den Gewichten, waagrecht auf der Höhe der
-Decken, gibt die Auslenkung des Dachs T₁ = 2·√u (40), daraus S_d, F_d (41)
-und die Kräfte je Geschoss (42), jede Wand trägt nach ihrem Anteil an EI.
-Dasselbe mit q = 1.0 für Abheben und Kippen (16.5.1.9). Ob das Verfahren
-gilt, sagen die Urteile: je Richtung T₁ ≤ 4·T_C (39), dazu -- rot, wo es
-fehlt -- die Regelmässigkeit; nimmt das Gewicht nach oben zu, sieht es die
-Rechnung selbst. Unter «Diagramme» je Richtung die Ansicht mit den Kräften
-als Pfeilen und der Querkraft je Geschoss, darunter was jede Wand am Fuss
-trägt. Nicht gerechnet sind die Torsion, die vertikale Komponente und
-sekundäre Bauteile; das Ergebnis sagt es.
+darunter. Dann die Geschosse, oben das Dach wie im Gebäude, je mit Höhe,
+G_k, Q_k und ψ₂, und in der Kachel «Kern» je Geschoss sein Kern: eine
+Querschnittsanalyse des Projekts mit genau einem Beton, der ganze Kern mit
+allen Wänden, gezeichnet, wie er im Grundriss liegt -- y der Analyse ist x
+des Gebäudes --, dazu η_EI, der Anteil der ungerissenen Steifigkeit,
+Vorgabe 0.5. So darf der Kern oben dünner werden; ein neues Geschoss kommt
+oben dazu, mit Kern und η_EI des obersten. Getrennte Teile eines Kerns
+biegen sich je um ihren eigenen Schwerpunkt. Je Richtung steht der Kern als
+ein Kragarm da, in jedem Geschoss mit dessen EI; unter den Gewichten,
+waagrecht auf der Höhe der Decken, gibt die Auslenkung des Dachs
+T₁ = 2·√u (40), daraus S_d, F_d (41) und die Kräfte je Geschoss (42); am
+Fuss trägt jeder Teil des Kerns nach seinem Anteil an EI. Dasselbe mit
+q = 1.0 für Abheben und Kippen (16.5.1.9). Ob das Verfahren gilt, sagen die
+Urteile: je Richtung T₁ ≤ 4·T_C (39), dazu -- rot, wo es fehlt -- die
+Regelmässigkeit; nimmt das Gewicht nach oben zu, sieht es die Rechnung
+selbst. Unter «Diagramme» je Richtung die Ansicht mit der Masse jedes
+Geschosses als Kreis auf seiner Decke und den Kräften als Pfeilen, daneben
+der Kern je Geschoss im Grundriss mit Querkraft und Moment über die Höhe,
+darunter was jeder Teil des Kerns am Fuss trägt. Nicht gerechnet sind die
+Torsion, die vertikale Komponente und sekundäre Bauteile; das Ergebnis
+sagt es.
 
 **Python:** die letzte App. Skripte, gespeichert mit dem Projekt; in der
 Mitte der Code und darunter die Konsole, rechts statt der Berechnung die

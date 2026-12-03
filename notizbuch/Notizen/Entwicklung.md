@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Texte: die Beispiele des README laufen wieder
+
+- **Vier der neun Python-Beispiele im README brachen ab.** Das Projekt des
+  ersten hat zwei Betone, darum brauchen die Platte und die Analyse
+  `beton="b1"`; die Rechenart heisst seit ihrer Wahl je Material
+  `rechenarten={"b1": "block"}`, ebenso die Werte; das Moment eines ebenen
+  Stabs heisst `"M_y"`; und das Erdbeben kennt keine Wände mehr. Sein
+  Beispiel zeichnet jetzt einen U-förmigen Kern und gibt ihn jedem
+  Geschoss mit `kern=`. Dafür beginnt `p.analyse("Kern", leer=True)` ohne
+  das Rechteck der Skripte, wie eine neue Analyse in der Oberfläche.
+- Damit das nicht wieder unbemerkt geschieht, führt `tests/test_readme.py`
+  die Blöcke nacheinander aus, wie ein Leser sie abtippt, und prüft, dass
+  am Projekt danach nichts unfertig ist.
+- Die Texte zu Decke und Erdbeben im README beschreiben die FEM, den Kern
+  je Geschoss und die Massen im Bild; die Tabelle der Module nennt
+  `decke/fem/`, `erdbeben/kern` und `kragarm`.
+- Der Untertitel des Berichts sagt «Berechnung nach den Normen des SIA»
+  statt «nach SIA 262:2025»: das Werkzeug rechnet längst auch nach
+  SIA 261, 263 bis 267 und 269.
+- In zehn Seiten der Formelsammlung reichte eine Formel `$…$` über einen
+  Zeilenumbruch; Obsidian zeigt sie dann als Text. Sie steht jetzt je auf
+  einer Zeile.
+
 ## 2026-12-03 · Böschung: drei kleine Fehler
 
 - **Ohne Wasser kam keine Zeichnung.** Hat eine Böschung einen

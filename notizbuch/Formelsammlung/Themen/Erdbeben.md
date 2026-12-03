@@ -46,8 +46,8 @@ anderer sein, oben etwa ein dünnerer. Aus den Gewichten und der
 Verteilung auf die Geschosse und am Fuss auf die getrennten Teile des
 Kerns.
 
-Ob das Verfahren gilt, ist ein Urteil wie ein Nachweis: $T_1 \le 4 \cdot
-T_C$ in beiden Richtungen, dazu ein regelmässiger Grund- und Aufriss
+Ob das Verfahren gilt, ist ein Urteil wie ein Nachweis:
+$T_1 \le 4 \cdot T_C$ in beiden Richtungen, dazu ein regelmässiger Grund- und Aufriss
 ([[Grenze der Grundschwingzeit]]). Was das Verfahren verlangt und hier nicht
 gerechnet wird, steht grau unter dem Bild: die Torsion (16.5.2.7), die
 vertikale Komponente (16.5.4) und die sekundären Bauteile (16.7) – und wo

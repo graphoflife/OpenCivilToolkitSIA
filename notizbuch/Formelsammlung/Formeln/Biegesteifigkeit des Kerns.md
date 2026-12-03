@@ -45,5 +45,5 @@ nachgeschlagen, ebenso, dass nur die Biegung zählt – Schub und Torsion des
 Kerns nicht.
 
 Bis 2026-11-27 nahm jede Wand ihre eigene Analyse, mit Anzahl $n$ und Lage
-0° oder 90°, über die ganze Höhe: $EI = \sum n \cdot \eta_{EI} \cdot E_{cm}
-\cdot I$.
+0° oder 90°, über die ganze Höhe:
+$EI = \sum n \cdot \eta_{EI} \cdot E_{cm} \cdot I$.
