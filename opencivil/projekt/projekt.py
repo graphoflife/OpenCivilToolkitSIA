@@ -60,6 +60,7 @@ from opencivil.projekt.aufbau import (
     ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN,
     FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG, Aufbau, aufbauen,
 )
+from opencivil.projekt.aufbau.kern import Befundquelle
 
 
 #: Die Listen der Apps ausser den Materialien, je mit der Klasse ihrer
@@ -908,14 +909,14 @@ class Projekt(Beschreibung):
 
     # -- Aufbau -------------------------------------------------------------
 
-    def aufbauen(self, *, schnell: bool = False) -> Aufbau:
+    def aufbauen(self, *, schnell: bool = False, vorrat: Optional[Befundquelle] = None) -> Aufbau:
         """
         Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
 
         Die Arbeit steht in :func:`opencivil.projekt.aufbau.aufbauen`, neben
         dem :class:`Aufbau`, der dabei herauskommt.
         """
-        return aufbauen(self, schnell=schnell)
+        return aufbauen(self, schnell=schnell, vorrat=vorrat)
 
     # -- Speichern ----------------------------------------------------------
 

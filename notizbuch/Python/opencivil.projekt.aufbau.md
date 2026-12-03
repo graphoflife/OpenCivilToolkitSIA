@@ -1,5 +1,5 @@
 ---
-erzeugt: 70d6dedd306e
+erzeugt: c631bf51abf3
 art: modul
 tags: [modul]
 ---
@@ -85,7 +85,7 @@ in einer Datei von ueber tausend Zeilen.
 ### aufbauen
 
 ```python
-def aufbauen(projekt: 'Projekt', *, schnell: bool=False) -> Aufbau
+def aufbauen(projekt: 'Projekt', *, schnell: bool=False, vorrat: Optional[Befundquelle]=None) -> Aufbau
 ```
 
 Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
@@ -104,6 +104,10 @@ genaue Resistenzlinie –, und ganz stille Nachweise entstehen gar
 nicht erst. Gedacht fuer das Bewehrungswerkzeug, das hundertfach
 rechnet und nur wissen muss, ob es aufgeht. Fuer eine Herleitung ist
 das nichts: dort soll die Zahl stehen, die auch in der Tabelle steht.
+
+Mit `vorrat` nimmt er Befunde, die ein frueherer Aufbau gerechnet hat
+([[opencivil.projekt.aufbau.kern#Aufbau|Aufbau.vorrat]]) – der Dienst merkt sie sich zwischen zwei
+Anfragen.
 
 ### _raum
 

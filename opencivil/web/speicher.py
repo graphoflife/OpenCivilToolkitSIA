@@ -40,6 +40,14 @@ Eintrag, die Materialien und die Werte, die daraus folgen. Bis 2026-10-18
 rechnete jede Rechnung alle Analysen neu, auch die unveraenderter Bauteile --
 am Pruefprojekt «jeder Nachweis» zwei Drittel jeder Rechnung.
 
+DIE BEFUNDE BEIM BAUEN:
+Eine Querschnittsanalyse, die ihre Lastfaelle aus einem Balkensystem nimmt,
+liest dessen Befund schon beim Bauen
+(:meth:`~opencivil.projekt.aufbau.kern.Aufbau.befund_im_aufbau`), vor jeder
+Loesung -- bis 2026-12-03 rechnete ihn darum jede Anfrage vor. Jetzt gibt
+ihn ein Speicher derselben Art, unter dem Abdruck des Systems wie seine
+Loesung (:class:`Befundvorrat`).
+
 JE PROJEKT:
 Ein Platz gehoert einem Bauteil eines Projekts, nach dem Namen des Projekts
 und der Kennung -- in einer Mappe heisst jedes Projekt anders
@@ -53,9 +61,12 @@ gerechnet.
 from __future__ import annotations
 
 import json
-from typing import Any, Dict, Generic, Mapping, Optional, Sequence, Tuple, TypeVar
+from typing import TYPE_CHECKING, Any, Callable, Dict, Generic, Mapping, Optional, Sequence, Tuple, TypeVar
 
 from opencivil.projekt import BAUTEILE
+
+if TYPE_CHECKING:
+    from opencivil.projekt import Projekt
 
 #: Was ein Speicher je Bauteil aufbewahrt -- eine Loesung oder Zeichendaten.
 T = TypeVar("T")
@@ -88,6 +99,16 @@ def abdruck(projekt_dict: Mapping[str, Any], kennung: str,
         {"querschnitt": eintraege.get(kennung), "materialien": projekt_dict.get("materialien"),
          "bezuege": [eintraege.get(b) for b in bezuege]},
         sort_keys=True, ensure_ascii=False, default=str)
+
+
+def abdruck_von(projekt: "Projekt", beschreibung: Mapping[str, Any], kennung: str) -> str:
+    """
+    Der :func:`abdruck` des Bauteils ``kennung`` -- mit den Bauteilen, deren
+    Werte es liest, auch ueber mehrere Stufen
+    (:meth:`~opencivil.projekt.projekt.Projekt.bezuege_von`).
+    ``beschreibung`` ist ``projekt.als_dict()``, einmal gebildet.
+    """
+    return abdruck(beschreibung, kennung, projekt.bezuege_von(kennung))
 
 
 class Ergebnisspeicher(Generic[T]):
@@ -140,3 +161,28 @@ class Ergebnisspeicher(Generic[T]):
     @property
     def belegt(self) -> int:
         return len(self._eintraege)
+
+
+class Befundvorrat:
+    """
+    Woher der Aufbau einer Anfrage die Befunde nimmt, die er schon beim Bauen
+    braucht (:attr:`~opencivil.projekt.aufbau.kern.Aufbau.vorrat`): aus
+    ``speicher``, solange der Abdruck des Bauteils derselbe ist, sonst
+    gerechnet und dort gemerkt. Die Beschreibung bildet er erst, wenn einer
+    fragt -- die meisten Projekte fragen nach keinem.
+    """
+
+    def __init__(self, speicher: Ergebnisspeicher[Any], projekt: "Projekt") -> None:
+        self._speicher = speicher
+        self._projekt = projekt
+        self._beschreibung: Optional[Dict[str, Any]] = None
+
+    def __call__(self, kennung: str, rechnen: Callable[[], Any]) -> Any:
+        if self._beschreibung is None:
+            self._beschreibung = self._projekt.als_dict()
+        stempel = abdruck_von(self._projekt, self._beschreibung, kennung)
+        befund = self._speicher.hole(self._projekt.name, kennung, stempel)
+        if befund is None:
+            befund = rechnen()
+            self._speicher.merken(self._projekt.name, kennung, stempel, befund)
+        return befund

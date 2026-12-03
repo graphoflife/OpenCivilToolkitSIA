@@ -1,5 +1,5 @@
 ---
-erzeugt: f72e77bcd930
+erzeugt: 59caf7dac8c1
 art: modul
 tags: [modul]
 ---
@@ -54,6 +54,16 @@ rechnete jede Rechnung alle Analysen neu, auch die unveraenderter Bauteile –
 am Pruefprojekt «jeder Nachweis» zwei Drittel jeder Rechnung.
 
 
+## DIE BEFUNDE BEIM BAUEN
+
+Eine Querschnittsanalyse, die ihre Lastfaelle aus einem Balkensystem nimmt,
+liest dessen Befund schon beim Bauen
+([[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]]), vor jeder
+Loesung – bis 2026-12-03 rechnete ihn darum jede Anfrage vor. Jetzt gibt
+ihn ein Speicher derselben Art, unter dem Abdruck des Systems wie seine
+Loesung ([[opencivil.web.speicher#Befundvorrat|Befundvorrat]]).
+
+
 ## JE PROJEKT
 
 Ein Platz gehoert einem Bauteil eines Projekts, nach dem Namen des Projekts
@@ -84,6 +94,17 @@ Dazu die Eintraege der Bauteile, deren Werte es liest (`bezuege`,
 [[opencivil.projekt.aufbau.kern#Bauteil|bezuege]]): ein Balkensystem
 rechnet mit der Dicke einer Platte, also gilt es nicht mehr, wenn sie
 sich aendert.
+
+### abdruck_von
+
+```python
+def abdruck_von(projekt: 'Projekt', beschreibung: Mapping[str, Any], kennung: str) -> str
+```
+
+Der [[opencivil.web.speicher#abdruck|abdruck]] des Bauteils `kennung` – mit den Bauteilen, deren
+Werte es liest, auch ueber mehrere Stufen
+([[opencivil.projekt.projekt#Projekt.bezuege_von|bezuege_von]]).
+`beschreibung` ist `projekt.als_dict()`, einmal gebildet.
 
 ### Ergebnisspeicher
 
@@ -133,6 +154,18 @@ def leeren(self) -> None
 @property
 def belegt(self) -> int
 ```
+
+### Befundvorrat
+
+```python
+class Befundvorrat
+```
+
+Woher der Aufbau einer Anfrage die Befunde nimmt, die er schon beim Bauen
+braucht ([[opencivil.projekt.aufbau.kern#Aufbau|vorrat]]): aus
+`speicher`, solange der Abdruck des Bauteils derselbe ist, sonst
+gerechnet und dort gemerkt. Die Beschreibung bildet er erst, wenn einer
+fragt – die meisten Projekte fragen nach keinem.
 
 
 ## Konstanten

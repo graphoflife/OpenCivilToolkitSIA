@@ -37,8 +37,8 @@ from opencivil.bericht.markdown import als_markdown
 from opencivil.core.rechenwerk import Loesung, RechenwerkFehler
 from opencivil.core.sprache import satzanfang
 from opencivil.projekt import (
-    BoeschungEintrag, DeckeEintrag, FachwerkmodellEintrag, Mappe, MauerwerkEintrag, Projekt,
-    ProjektFehler,
+    Aufbau, BoeschungEintrag, DeckeEintrag, FachwerkmodellEintrag, Mappe, MauerwerkEintrag,
+    Projekt, ProjektFehler,
 )
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.lesen import inhalt_pruefen, ort_von
@@ -77,6 +77,10 @@ OHNE_HERLEITUNG: speicher.Ergebnisspeicher[Loesung] = speicher.Ergebnisspeicher(
 #: geaendert hat, entscheidet erst der Abdruck hier.
 DIAGRAMME: speicher.Ergebnisspeicher[dict] = speicher.Ergebnisspeicher()
 
+#: Und fuer den Befund eines Balkensystems, den eine Querschnittsanalyse schon
+#: beim Bauen liest, unter dem Abdruck des Systems (:func:`_aufbauen`).
+BEFUNDE: speicher.Ergebnisspeicher[Any] = speicher.Ergebnisspeicher()
+
 
 class DienstFehler(Exception):
     """Fehler mit vorgegebenem Status, etwa fuer eine unbekannte Anfrage."""
@@ -106,6 +110,11 @@ class Antwort:
 def _projekt(rumpf: Mapping[str, Any]) -> Projekt:
     """Baut das Projekt aus dem Anfragerumpf."""
     return Projekt.aus_dict(rumpf.get("projekt") or {})
+
+
+def _aufbauen(projekt: Projekt) -> Aufbau:
+    """Der Aufbau einer Anfrage, mit dem Gedaechtnis fuer die Befunde beim Bauen (:data:`BEFUNDE`)."""
+    return projekt.aufbauen(vorrat=speicher.Befundvorrat(BEFUNDE, projekt))
 
 
 def katalog(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
@@ -164,7 +173,7 @@ def rechnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     zwei, drei Zeilen (:mod:`opencivil.core.kurzform`).
     """
     projekt = _projekt(rumpf)
-    aufbau = projekt.aufbauen()
+    aufbau = _aufbauen(projekt)
 
     gewaehlt = list(rumpf.get("ziele") or [])
     if gewaehlt:
@@ -250,13 +259,11 @@ def _analysen(projekt: Projekt, beschreibung: Mapping[str, Any], aufbau,
 
 def _abdruck(projekt: Projekt, beschreibung: Mapping[str, Any], aufbau, kennung: str) -> str:
     """
-    Der Fingerabdruck eines Bauteils -- mit den Bauteilen, deren Werte es
-    liest, auch ueber mehrere Stufen (:meth:`~opencivil.projekt.projekt.Projekt.bezuege_von`).
-    ``beschreibung`` ist ``projekt.als_dict()``, einmal gebildet. Einem
-    Bauteil, dem noch etwas fehlt, sagt der Fehler, was (:meth:`Aufbau.bauteil`).
+    Der Fingerabdruck eines Bauteils (:func:`~opencivil.web.speicher.abdruck_von`).
+    Einem Bauteil, dem noch etwas fehlt, sagt der Fehler, was (:meth:`Aufbau.bauteil`).
     """
     aufbau.bauteil(kennung)
-    return speicher.abdruck(beschreibung, kennung, projekt.bezuege_von(kennung))
+    return speicher.abdruck_von(projekt, beschreibung, kennung)
 
 
 def _bauteil_rechnen(projekt: Projekt, aufbau, kennung: str) -> Loesung:
@@ -297,7 +304,7 @@ def bericht(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     nur = str(rumpf.get("nur") or "")
     # Sonst ohne die Sandboxen: sie sind zum Ausprobieren da (Benutzer, 2026-11-20).
     projekt = projekt.nur(nur) if nur else projekt.ohne_sandboxen()
-    aufbau = projekt.aufbauen()
+    aufbau = _aufbauen(projekt)
     gewuenscht = aufbau.berichtsziele()
     loesung = (aufbau.werk.loese(*gewuenscht) if gewuenscht
                else aufbau.werk.loese_alles())
@@ -515,7 +522,7 @@ def analysediagramme(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
         wert = float(wahl.get("wert") or 0.0)
     except (TypeError, ValueError):
         raise DienstFehler(400, f"Der Wert des Schnitts ist keine Zahl: {wahl.get('wert')!r}.") from None
-    aufbau = projekt.aufbauen()
+    aufbau = _aufbauen(projekt)
     # Einer unfertigen Analyse sagt schon der Abdruck, was fehlt (Aufbau.bauteil).
     stempel = f"{_abdruck(projekt, projekt.als_dict(), aufbau, kennung)}|{fest}|{wert!r}"
     daten = DIAGRAMME.hole(projekt.name, kennung, stempel)
@@ -551,7 +558,7 @@ def balkensystem_verlauf(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     """
     projekt = _projekt(rumpf)
     eintrag = _balkensystem(projekt, rumpf)
-    aufbau = projekt.aufbauen()
+    aufbau = _aufbauen(projekt)
     teil = aufbau.bauteil(eintrag.kennung)
     loesung = _bauteil_rechnen(projekt, aufbau, eintrag.kennung)
     daten = endlich(ZEICHENDATEN[teil.art.name](aufbau, eintrag.kennung, loesung))
@@ -585,7 +592,7 @@ def decke_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     """
     projekt = _projekt(rumpf)
     kennung = _decke(projekt, rumpf).kennung
-    aufbau = projekt.aufbauen()
+    aufbau = _aufbauen(projekt)
     loesung = _bauteil_rechnen(projekt, aufbau, kennung)
     return {"uebersicht": endlich(deckendaten.zeichnung(aufbau, kennung, loesung))}
 
@@ -600,7 +607,7 @@ def fachwerk_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     """
     projekt = _projekt(rumpf)
     kennung = _fachwerkmodell(projekt, rumpf).kennung
-    aufbau = projekt.aufbauen()
+    aufbau = _aufbauen(projekt)
     loesung = _bauteil_rechnen(projekt, aufbau, kennung)
     return {"uebersicht": endlich(fachwerkdaten.zeichnung(aufbau, kennung, loesung))}
 
@@ -661,7 +668,7 @@ def _zeichnung_was_fehlt(rumpf: Mapping[str, Any], klasse: type, kein: str, date
     eintrag = projekt.bauteil(str(rumpf.get("kennung") or ""))
     if not isinstance(eintrag, klasse):
         raise DienstFehler(400, f"'{eintrag.kennung}' ist {kein}.")
-    aufbau = projekt.aufbauen()
+    aufbau = _aufbauen(projekt)
     unfertig = aufbau.unfertige.get(eintrag.kennung)
     if unfertig is not None:
         meldung = Meldung(f"{satzanfang(unfertig.grund)}.", fehler=unfertig.falsch,
@@ -685,7 +692,7 @@ def decke_ergebnis(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     projekt = _projekt(rumpf)
     decke = _decke(projekt, rumpf)
     kennung = decke.kennung
-    aufbau = projekt.aufbauen()
+    aufbau = _aufbauen(projekt)
     loesung = _bauteil_rechnen(projekt, aufbau, kennung)
     befund = loesung.befunde.get(aufbau.decken[kennung].rechnung.id)
     uebersicht = endlich(deckendaten.uebersicht(befund))

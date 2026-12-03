@@ -7,6 +7,33 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Der Befund eines Systems bleibt gemerkt
+
+Nimmt eine Querschnittsanalyse ihre Lastfälle aus einem Balkensystem,
+braucht sie dessen Ergebnis schon beim Aufbau, vor jeder Rechnung. Bis
+dahin rechnete jede Anfrage es neu, auch wenn sich nichts geändert hatte
+(Benutzer, 2026-12-03: «Ergebnis merken»).
+
+- **Beispiel:** «Jeder Nachweis einmal»: Der Aufbau dauerte bei jeder
+  Anfrage 297 ms, davon 118 ms für das System und seine
+  Querschnittswerte. Jetzt 178 ms, solange sich am System und an dem,
+  was es liest, nichts ändert; nach einer Änderung einmal wie vorher.
+- **Wie:** Ein fünfter Zwischenspeicher im Dienst, `BEFUNDE`, gebaut wie
+  die übrigen und unter demselben Abdruck wie die Lösung des Systems:
+  sein Eintrag, alle Materialien und was es liest. Der Aufbau fragt ihn
+  über `Aufbau.vorrat` (`speicher.Befundvorrat`); ohne Vorrat, etwa in
+  der Bewehrungssuche, rechnet er wie bisher. Die Zeile, die den Abdruck
+  eines Bauteils bildet, steht dafür nur noch an einer Stelle
+  (`speicher.abdruck_von`).
+- **Geprüft:** Für jede Änderung – keine, eine Platte, die das System
+  nicht liest, eine Last, die Zeichnung der Analyse, die Betonsorte –
+  kommt mit Speicher dasselbe heraus wie ohne; aus dem Speicher nur bei
+  den ersten beiden.
+
+Beim Messen gefunden: Der Speicher der Lösungen hat 32 Plätze, «Jeder
+Nachweis einmal» 63 Bauteile. Dort trifft er nie, und jede Rechnung
+dauert 12.3 s statt 0.33 s ([[TODO]]).
+
 ## 2026-12-03 · Rot für alle Widersprüche
 
 Jede Regel, die ein Bauteil oder Material anhält, sagt jetzt, ob es falsch

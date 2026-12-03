@@ -128,7 +128,7 @@ def aus_dem_system(eintrag: QuerschnittsanalyseEintrag, aufbau: Aufbau) -> Optio
         aus.ohne = (f"Im System hat noch kein Stab «{eintrag.name}» als Querschnitt."
                     if wahl.stabwahl is Stabwahl.MIT_QUERSCHNITT else "Noch kein Stab gewählt.")
         return aus
-    befund = aufbau.befund_im_aufbau(teil.objekt.rechnung.id)
+    befund = aufbau.befund_im_aufbau(teil)
     if befund is None or not befund.ergebnis.faelle:
         aus.ohne = f"Das Balkensystem «{teil.name}» rechnet nicht – warum, steht bei ihm."
         return aus

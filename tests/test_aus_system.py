@@ -137,7 +137,7 @@ class TestStellen(unittest.TestCase):
         self.assertEqual(stelle.gruende, ("min M_y", "min M_z", "max |V_z|", "max |V_y|", "max |T|"))
         for groesse, soll in (("M_y", -40e3), ("M_z", -20e3), ("T", 2e3), ("V_z", 10e3)):
             self.assertAlmostEqual(stelle.werte[groesse], soll, delta=1e-6)
-        befund = aufbau.befund_im_aufbau(aufbau.bauteil(s.kennung).objekt.rechnung.id)
+        befund = aufbau.befund_im_aufbau(aufbau.bauteil(s.kennung))
         roh = befund.verlaeufe("GZT")["L1"].bei(0.0)
         for groesse, vorzeichen in IN_DER_ANALYSE.items():
             self.assertEqual(stelle.werte[groesse], vorzeichen * roh[groesse] + 0.0)

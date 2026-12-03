@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f5c1d0afd1f
+erzeugt: fe4bd7e4bfe4
 art: modul
 tags: [modul]
 ---
@@ -72,6 +72,14 @@ def _projekt(rumpf: Mapping[str, Any]) -> Projekt
 ```
 
 Baut das Projekt aus dem Anfragerumpf.
+
+### _aufbauen
+
+```python
+def _aufbauen(projekt: Projekt) -> Aufbau
+```
+
+Der Aufbau einer Anfrage, mit dem Gedaechtnis fuer die Befunde beim Bauen ([[opencivil.web.dienst#Konstanten|BEFUNDE]]).
 
 ### katalog
 
@@ -176,10 +184,8 @@ jeder Rechnung.
 def _abdruck(projekt: Projekt, beschreibung: Mapping[str, Any], aufbau, kennung: str) -> str
 ```
 
-Der Fingerabdruck eines Bauteils – mit den Bauteilen, deren Werte es
-liest, auch ueber mehrere Stufen ([[opencivil.projekt.projekt#Projekt.bezuege_von|bezuege_von]]).
-`beschreibung` ist `projekt.als_dict()`, einmal gebildet. Einem
-Bauteil, dem noch etwas fehlt, sagt der Fehler, was ([[opencivil.projekt.aufbau.kern#Aufbau.bauteil|Aufbau.bauteil]]).
+Der Fingerabdruck eines Bauteils ([[opencivil.web.speicher#abdruck_von|abdruck_von]]).
+Einem Bauteil, dem noch etwas fehlt, sagt der Fehler, was ([[opencivil.projekt.aufbau.kern#Aufbau.bauteil|Aufbau.bauteil]]).
 
 ### _bauteil_rechnen
 
@@ -554,6 +560,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - `ANALYSEN = speicher.Ergebnisspeicher()` – Dasselbe fuer die Zeichendaten der Spannung-Dehnung-Analysen, je Bauteil unter demselben Abdruck wie seine Loesung ([[opencivil.web.dienst#_analysen|_analysen]]).
 - `OHNE_HERLEITUNG = speicher.Ergebnisspeicher(plaetze=4)` – Und fuer die Loesung eines Bauteils ohne Herleitung ([[opencivil.web.dienst#_bauteil_rechnen|_bauteil_rechnen]]): Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach demselben Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige Plaetze – gefragt wird nach dem, das gerade offen ist.
 - `DIAGRAMME = speicher.Ergebnisspeicher()` – Und fuer die Diagramme einer Querschnittsanalyse, unter ihrem Abdruck und dem Schnitt ([[opencivil.web.dienst#analysediagramme|analysediagramme]]). Die Oberflaeche fragt nach jeder Aenderung am Projekt neu, gleich wo; ob sich fuer diese Analyse etwas geaendert hat, entscheidet erst der Abdruck hier.
+- `BEFUNDE = speicher.Ergebnisspeicher()` – Und fuer den Befund eines Balkensystems, den eine Querschnittsanalyse schon beim Bauen liest, unter dem Abdruck des Systems ([[opencivil.web.dienst#_aufbauen|_aufbauen]]).
 - `BLECHMASSE = ('h', 'rippen', 'h_p', 'b_s', 'b_o', 'b_u', 'A_p')` – Was die Skizze einer Blechverbunddecke von ihrer Wahl liest: ihre Masse.
 - `ANFRAGEN = {'katalog': katalog, 'beispiel': beispiel, 'pruefen': pruefen, 'mappe…` – Name der Anfrage -> Funktion. Diese Namen sind der ganze Vertrag zwischen Oberflaeche und Kern; beide Huellen reichen sie unveraendert durch.
 

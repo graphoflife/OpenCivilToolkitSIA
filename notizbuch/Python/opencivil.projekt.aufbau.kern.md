@@ -1,5 +1,5 @@
 ---
-erzeugt: 9f6576532c92
+erzeugt: 005a4515cf67
 art: modul
 tags: [modul]
 ---
@@ -62,22 +62,28 @@ Was beim Zusammenbauen eines Projekts entsteht.
 - `spannungsfaelle: Dict[str, List[Tuple['SpannungsfallEintrag', Rechenwahl]]] = field(default_factory=dict)` – Je Platte die Auswertungen am Querschnitt – als Beschreibung, nicht als Nachweis, jede mit ihrer Wahl am Bauteil. Sie laufen nicht im Rechenwerk: sie haben kein Ziel, das jemand anderes brauchen koennte, und nichts haengt von ihnen ab.
 - `unfertige: Dict[str, 'Unfertiges'] = field(default_factory=dict)` – Je Bauteil oder Material, dem noch etwas fehlt, was: eine Querschnittsanalyse ohne Zeichnung, eine Platte ohne Bewehrung, ein Pfahl ohne Schicht, ein Wert, den der Kern abweist ([[opencivil.projekt.aufbau.kern#Aufbau.unfertig|unfertig]]). Es wird nicht gebaut, aber wer auf es zeigt, soll hoeren, was ihm fehlt, und nicht, es gebe es nicht.
 - `warnungen: List[Warnung] = field(default_factory=list)` – Was beim Aufbau auffiel, je Eintrag ([[opencivil.projekt.aufbau.kern#Aufbau.warnen|warnen]]).
-- `befunde: Dict[str, Any] = field(default_factory=dict)` – Was [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] schon gerechnet hat, je Berechnung.
+- `befunde: Dict[str, Any] = field(default_factory=dict)` – Was [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] schon geholt hat, je Bauteil.
+- `vorrat: Optional[Befundquelle] = None` – Woher [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] einen Befund nimmt, den ein frueherer Aufbau gerechnet hat, solange das Bauteil und was es liest dasselbe ist – der Dienst merkt ihn sich zwischen zwei Anfragen ([[opencivil.web.speicher#Befundvorrat|Befundvorrat]]). Ohne rechnet jeder Aufbau ihn neu.
 - `NACHWEISFELDER = ('nachweise', 'querkraft', 'duktilitaet', 'fehlende', 'rissnormalkraf…` – Die Felder, in denen die Nachweise stehen – die eine Stelle, an der ein neuer Nachweis eingetragen wird. Alle sind nach Kennung geschluesselt (`q1` oder `q1.x` – die Richtung steht noch im Schluessel der Platte, damit Wert-IDs in abgelegten Berichten nicht wechseln) und alle tragen Nachweise mit `d_ausnutzung`. Ihre Reihenfolge ist die der Herleitung: in ihr rechnet ein Bauteil seine Nachweise ([[opencivil.projekt.aufbau.kern#Bauteil.ziele|Bauteil.ziele]]). `fehlende` rechnet nichts: eine Richtung ohne Bewehrung mit Einwirkungen bekommt so eine Zeile mit Erfuellungsgrad null statt gar keiner.
 
 #### Aufbau.befund_im_aufbau
 
 ```python
-def befund_im_aufbau(self, berechnung_id: str) -> Any
+def befund_im_aufbau(self, teil: 'Bauteil') -> Any
 ```
 
-Der Befund einer Berechnung, schon beim Bauen gerechnet – ohne
-Herleitung und einmal je Aufbau: fuer ein Bauteil, das aus dem
-Ergebnis eines anderen seine Nachweise baut, eine Analyse aus den
-Stellen eines Balkensystems ([[opencivil.projekt.aufbau.aus_system|aus_system]]).
-`None`, wenn sie keinen hinterlaesst. Die Herleitung schreibt der
-Lauf, der das andere Bauteil rechnet; jeder Lauf ist frisch
+Der Befund der Rechnung eines Bauteils, schon beim Bauen – ohne
+Herleitung, einmal je Aufbau und mit [[opencivil.projekt.aufbau.kern#Aufbau|vorrat]] auch ueber ihn
+hinaus: fuer ein Bauteil, das aus dem Ergebnis eines anderen seine
+Nachweise baut, eine Analyse aus den Stellen eines Balkensystems
+([[opencivil.projekt.aufbau.aus_system|aus_system]]). `None`, wenn sie
+keinen hinterlaesst. Die Herleitung schreibt der Lauf, der das andere
+Bauteil rechnet; jeder Lauf ist frisch
 ([[opencivil.core.rechenwerk#Rechenwerk.loese|loese]]).
+
+Bis 2026-12-03 rechnete jede Anfrage ihn vor, auch wenn sich nichts
+geaendert hatte – im Pruefprojekt «jeder Nachweis» 118 von 296 ms des
+Aufbaus (Benutzer: «Ergebnis merken»).
 
 #### Aufbau.warnen
 
@@ -701,6 +707,10 @@ Ein Knickfall aus seiner Beschreibung – jede Zahl in der Einheit ihres
 Feldes; `mehr` fuer die Analyse.
 
 
+## Konstanten
+
+- `Befundquelle = Callable[[str, Callable[[], Any]], Any]` – Woher ein Aufbau einen Befund nimmt, den ein frueherer schon gerechnet hat ([[opencivil.projekt.aufbau.kern#Aufbau|Aufbau.vorrat]]): die Kennung des Bauteils und was den Befund rechnet hinein, der Befund heraus – der gemerkte oder der gerechnete.
+
 ## Braucht
 
 - [[opencivil.boeschung.werk]]
@@ -748,6 +758,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.aufbau.setzung]]
+- [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.zeichengeometrie]]

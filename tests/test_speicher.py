@@ -61,6 +61,7 @@ def rechnen(beschreibung: dict, *, frisch: bool):
     if frisch:
         dienst.SPEICHER.leeren()
         dienst.ANALYSEN.leeren()
+        dienst.BEFUNDE.leeren()
     return dienst.bearbeite("rechnen", {"projekt": copy.deepcopy(beschreibung)})
 
 
@@ -313,6 +314,68 @@ class TestAnalysenAusDemSpeicher(unittest.TestCase):
         antwort = rechnen(beschreibung, frisch=False)
         self.assertEqual(dienst.ANALYSEN.belegt, 1)
         self.assertEqual(list(antwort.daten["spannungsanalysen"]), ["a1"])
+
+
+def projekt_mit_system() -> dict:
+    """
+    Der Einfeldträger der Stellen (:func:`tests.test_aus_system.mit_system`):
+    die Analyse «Träger» ist Querschnitt seines Stabs und nimmt zugleich
+    dessen Stellen. Dazu eine Platte, die das System nicht liest.
+    """
+    from tests.test_aus_system import mit_system
+
+    p, _, _ = mit_system()
+    p.platte("Decke", h=200, x=[10, 10])
+    return p.als_dict()
+
+
+def _hoeherer_traeger(d: dict) -> None:
+    """Die obere Kante der Analyse von 600 auf 650 mm: andere Querschnittswerte für das System."""
+    for knoten in d["querschnittsanalysen"][0]["knoten"][2:4]:
+        knoten["z"] = 650.0
+
+
+def _mehr_last(d: dict) -> None:
+    d["balkensysteme"][0]["linien"][0]["lasten"][0]["wert_a"] = 20.0
+
+
+class TestBefundeAusDemSpeicher(unittest.TestCase):
+    """
+    Eine Analyse, die ihre Lastfälle aus einem Balkensystem nimmt, liest
+    dessen Befund schon beim Bauen. Bis 2026-12-03 rechnete ihn jede Anfrage
+    vor; jetzt kommt er aus dem Speicher, solange das System und was es
+    liest dasselbe ist (Benutzer: «Ergebnis merken»).
+    """
+
+    #: Je Änderung, ob der Befund danach aus dem Speicher kommt.
+    AENDERUNGEN = [
+        ("gar nichts", lambda d: None, True),
+        ("die Dicke der Platte", lambda d: d["querschnitte"][0].__setitem__("h", 240), True),
+        ("eine Last des Systems", _mehr_last, False),
+        ("die Zeichnung der Analyse", _hoeherer_traeger, False),
+        ("die Betonsorte", lambda d: (d["materialien"][0].__setitem__("sorte", "C25/30"),
+                                      d["materialien"][0].__setitem__("name", "C25/30")), False),
+    ]
+
+    def test_mit_und_ohne_speicher_dasselbe(self):
+        beschreibung = projekt_mit_system()
+        rechnen(beschreibung, frisch=True)
+        for name, aendern, aus_dem_speicher in self.AENDERUNGEN:
+            dienst.BEFUNDE.treffer = dienst.BEFUNDE.fehlgriffe = 0
+            aendern(beschreibung)
+            mit = rechnen(beschreibung, frisch=False)
+            gezaehlt = (dienst.BEFUNDE.treffer, dienst.BEFUNDE.fehlgriffe)
+            ohne = rechnen(beschreibung, frisch=True)
+            with self.subTest(aenderung=name):
+                self.assertEqual(mit.status, 200, mit.daten)
+                self.assertEqual(gezaehlt, (1, 0) if aus_dem_speicher else (0, 1))
+                self.assertEqual(als_text(mit), als_text(ohne))
+            rechnen(beschreibung, frisch=False)
+
+    def test_die_analyse_nimmt_wirklich_stellen(self):
+        """Sonst prüfte der Vergleich oben nichts: ohne Stellen fragt niemand nach dem Befund."""
+        antwort = rechnen(projekt_mit_system(), frisch=True)
+        self.assertTrue(any("GZT, L1 bei x = 3.00 m" in str(u.get("fall")) for u in antwort.daten["urteile"]))
 
 
 class TestBilderAusDemSpeicher(unittest.TestCase):

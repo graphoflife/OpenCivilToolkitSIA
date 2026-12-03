@@ -76,7 +76,7 @@ from opencivil.projekt.aufbau import (
     grundbruch, mauerwerk, pfahl, platte, querschnittsanalyse, setzung,
 )
 from opencivil.projekt.aufbau.kern import (
-    Aufbau, Bauteil, baustoff_bauen, ueberschreibungen_setzen,
+    Aufbau, Bauteil, Befundquelle, baustoff_bauen, ueberschreibungen_setzen,
 )
 from opencivil.projekt.lesen import ProjektFehler, inhalt_pruefen, ort_von
 
@@ -90,7 +90,8 @@ __all__ = [
 ]
 
 
-def aufbauen(projekt: "Projekt", *, schnell: bool = False) -> Aufbau:
+def aufbauen(projekt: "Projekt", *, schnell: bool = False,
+             vorrat: Optional[Befundquelle] = None) -> Aufbau:
     """
     Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
 
@@ -108,11 +109,15 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False) -> Aufbau:
     nicht erst. Gedacht fuer das Bewehrungswerkzeug, das hundertfach
     rechnet und nur wissen muss, ob es aufgeht. Fuer eine Herleitung ist
     das nichts: dort soll die Zahl stehen, die auch in der Tabelle steht.
+
+    Mit ``vorrat`` nimmt er Befunde, die ein frueherer Aufbau gerechnet hat
+    (:attr:`Aufbau.vorrat`) -- der Dienst merkt sie sich zwischen zwei
+    Anfragen.
     """
     projekt.pruefen()
     inhalt_pruefen(projekt, "Projekt", ohne={"materialien", *(art.liste for art in BAUTEILE)})
     werk = Rechenwerk()
-    aufbau = Aufbau(werk=werk, schnell=schnell)
+    aufbau = Aufbau(werk=werk, schnell=schnell, vorrat=vorrat)
 
     # Nur wenn mehrere Materialien derselben Art vorkommen, braucht es
     # Indizes an den Symbolen -- sonst waere f_{cd,C30/37} bloss Ballast.

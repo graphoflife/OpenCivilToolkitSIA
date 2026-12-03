@@ -1039,7 +1039,7 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
 
 ## Offen
 
-- [ ] **Aufbau: eine Analyse aus dem System rechnet bei jeder Anfrage
+- [x] **Aufbau: eine Analyse aus dem System rechnet bei jeder Anfrage
       vor.** Nimmt eine Querschnittsanalyse ihre Nachweise aus einem
       Balkensystem, rechnet der Aufbau dessen Befund samt den
       Querschnittswerten, die es braucht, ohne Herleitung vorab – bei jeder
@@ -1049,6 +1049,19 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       je Aufbau (11 ms). Vorschlag: den Befund über Anfragen hinweg merken,
       unter dem Abdruck des Systems, wie `SPEICHER` in `web/dienst.py` –
       der Aufbau bekäme ihn vom Dienst. Vorläufig: wie es ist.
+      Erledigt (2026-12-03), so gewünscht: `BEFUNDE` im Dienst, der Aufbau
+      fragt ihn über `Aufbau.vorrat`. Der Aufbau von «jeder Nachweis»
+      dauert warm 178 statt 297 ms.
+- [ ] **Zwischenspeicher: 32 Plätze, und ein grosses Projekt trifft nie.**
+      Der Dienst merkt sich je Bauteil seine Lösung (`SPEICHER` in
+      `web/dienst.py`), höchstens 32, und wirft den ältesten hinaus. Hat
+      ein Projekt mehr Bauteile – «Jeder Nachweis einmal» hat 63, die
+      Sandboxen eingerechnet –, verdrängt bei jeder Rechnung eines das
+      nächste: kein Treffer, jede Rechnung rechnet alles neu. Gemessen am
+      2026-12-03: warm 12.3 s statt 0.33 s mit 128 Plätzen; auf der Seite
+      etwa dreimal so viel. Vorschlag: so viele Plätze, wie das Projekt
+      Bauteile hat – die gelöschten räumt der Speicher schon weg. Frage an
+      den Benutzer: so ändern?
 - [x] **Bericht: die Baustoffe stehen verstreut.** Ein Baustoff steht im
       Bericht dort, wo eine Rechnung ihn zum ersten Mal braucht. Im
       Startbeispiel kommen «Beton: C30/37» und «Betonstahl: B500B» nach

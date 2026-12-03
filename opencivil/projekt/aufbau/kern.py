@@ -81,6 +81,12 @@ class Warnung(NamedTuple):
     text: str
 
 
+#: Woher ein Aufbau einen Befund nimmt, den ein frueherer schon gerechnet hat
+#: (:attr:`Aufbau.vorrat`): die Kennung des Bauteils und was den Befund rechnet
+#: hinein, der Befund heraus -- der gemerkte oder der gerechnete.
+Befundquelle = Callable[[str, Callable[[], Any]], Any]
+
+
 @dataclass
 class Aufbau:
     """Was beim Zusammenbauen eines Projekts entsteht."""
@@ -121,7 +127,16 @@ class Aufbau:
     """Was beim Aufbau auffiel, je Eintrag (:meth:`warnen`)."""
 
     befunde: Dict[str, Any] = field(default_factory=dict)
-    """Was :meth:`befund_im_aufbau` schon gerechnet hat, je Berechnung."""
+    """Was :meth:`befund_im_aufbau` schon geholt hat, je Bauteil."""
+
+    vorrat: Optional[Befundquelle] = None
+    """
+    Woher :meth:`befund_im_aufbau` einen Befund nimmt, den ein frueherer
+    Aufbau gerechnet hat, solange das Bauteil und was es liest dasselbe ist
+    -- der Dienst merkt ihn sich zwischen zwei Anfragen
+    (:class:`~opencivil.web.speicher.Befundvorrat`). Ohne rechnet jeder
+    Aufbau ihn neu.
+    """
 
 
     #: Die Felder, in denen die Nachweise stehen -- die eine Stelle, an der
@@ -154,20 +169,30 @@ class Aufbau:
     # Bis 2026-10-25 legte jede Baufunktion ihr Objekt ein zweites Mal ab, in
     # einem Woerterbuch je Art. Jetzt steht es nur im Bauteil.
 
-    def befund_im_aufbau(self, berechnung_id: str) -> Any:
+    def befund_im_aufbau(self, teil: "Bauteil") -> Any:
         """
-        Der Befund einer Berechnung, schon beim Bauen gerechnet -- ohne
-        Herleitung und einmal je Aufbau: fuer ein Bauteil, das aus dem
-        Ergebnis eines anderen seine Nachweise baut, eine Analyse aus den
-        Stellen eines Balkensystems (:mod:`~opencivil.projekt.aufbau.aus_system`).
-        ``None``, wenn sie keinen hinterlaesst. Die Herleitung schreibt der
-        Lauf, der das andere Bauteil rechnet; jeder Lauf ist frisch
+        Der Befund der Rechnung eines Bauteils, schon beim Bauen -- ohne
+        Herleitung, einmal je Aufbau und mit :attr:`vorrat` auch ueber ihn
+        hinaus: fuer ein Bauteil, das aus dem Ergebnis eines anderen seine
+        Nachweise baut, eine Analyse aus den Stellen eines Balkensystems
+        (:mod:`~opencivil.projekt.aufbau.aus_system`). ``None``, wenn sie
+        keinen hinterlaesst. Die Herleitung schreibt der Lauf, der das andere
+        Bauteil rechnet; jeder Lauf ist frisch
         (:meth:`~opencivil.core.rechenwerk.Rechenwerk.loese`).
+
+        Bis 2026-12-03 rechnete jede Anfrage ihn vor, auch wenn sich nichts
+        geaendert hatte -- im Pruefprojekt «jeder Nachweis» 118 von 296 ms des
+        Aufbaus (Benutzer: «Ergebnis merken»).
         """
-        if berechnung_id not in self.befunde:
-            loesung = self.werk.loese(berechnung_id, ohne_herleitung=True)
-            self.befunde[berechnung_id] = loesung.befunde.get(berechnung_id)
-        return self.befunde[berechnung_id]
+        if teil.kennung not in self.befunde:
+            ziel = teil.objekt.rechnung.id
+
+            def rechnen() -> Any:
+                return self.werk.loese(ziel, ohne_herleitung=True).befunde.get(ziel)
+
+            self.befunde[teil.kennung] = (rechnen() if self.vorrat is None
+                                          else self.vorrat(teil.kennung, rechnen))
+        return self.befunde[teil.kennung]
 
     def warnen(self, raum: str, text: str) -> None:
         """Ein Hinweis zum Eintrag mit dem Namensraum ``raum`` (:class:`Warnung`)."""

@@ -14019,6 +14019,7 @@
         "Antwort",
         "Antwort.ist_fehler",
         "_projekt",
+        "_aufbauen",
         "katalog",
         "beispiel",
         "pruefen",
@@ -14187,12 +14188,14 @@
       "kurz": "was vom letzten Lauf noch gilt.",
       "stichworte": [
         "abdruck",
+        "abdruck_von",
         "Ergebnisspeicher",
         "Ergebnisspeicher.hole",
         "Ergebnisspeicher.merken",
         "Ergebnisspeicher.aufraeumen",
         "Ergebnisspeicher.leeren",
-        "Ergebnisspeicher.belegt"
+        "Ergebnisspeicher.belegt",
+        "Befundvorrat"
       ]
     },
     {

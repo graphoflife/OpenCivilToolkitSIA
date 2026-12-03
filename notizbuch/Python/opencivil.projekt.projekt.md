@@ -1,5 +1,5 @@
 ---
-erzeugt: d45fbc9bc75b
+erzeugt: 97925e697d41
 art: modul
 tags: [modul]
 ---
@@ -649,7 +649,7 @@ Die Form prueft [[opencivil.projekt.projekt#Projekt.pruefen|pruefen]].
 #### Projekt.aufbauen
 
 ```python
-def aufbauen(self, *, schnell: bool=False) -> Aufbau
+def aufbauen(self, *, schnell: bool=False, vorrat: Optional[Befundquelle]=None) -> Aufbau
 ```
 
 Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
@@ -734,6 +734,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.material.profilblech]]
 - [[opencivil.material.spannstahl]]
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.beispiele]]
