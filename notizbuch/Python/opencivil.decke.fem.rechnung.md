@@ -1,5 +1,5 @@
 ---
-erzeugt: b0294d7f6175
+erzeugt: e94283cc8e5d
 art: modul
 tags: [modul]
 ---
@@ -57,7 +57,7 @@ An einer Ecke: die Schnittkräfte wie in der Streifenmethode und die Durchbiegun
 def groesse(self, name: str) -> float
 ```
 
-Die Grösse `name` aus [[opencivil.decke.fem.rechnung#Konstanten|GROESSEN]].
+Die Grösse `name` aus [[opencivil.decke.fem.rechnung#Konstanten|BILDGROESSEN]].
 
 ### Balkenwerte
 
@@ -235,7 +235,8 @@ Je Träger mit Höhe Moment und Querkraft seiner Stücke als Balken.
 ## Konstanten
 
 - `KNOTEN_HOECHSTENS = 3000` – Mehr Knoten rechnet die Rechnung nicht: auf der Seite dauerte es zu lange (nach Vorgabe, nicht nachgeschlagen).
-- `GROESSEN = {**feld.GROESSEN, 'w': 'w'}` – Was ein Bild der Platte in der FEM zeigen kann: die Grössen der Streifenmethode und die Durchbiegung.
+- `GROESSEN = {**feld.GROESSEN, 'w': 'w'}` – Die Schnittkräfte der Platte in der FEM: die der Streifenmethode und die Durchbiegung.
+- `BILDGROESSEN = (*GROESSEN, *feld.WIDERSTANDSGROESSEN)` – Was ein Bild der Platte in der FEM zeigt: dazu die erforderlichen Biegewiderstände.
 - `Stufe = Tuple[float, float, float, float]` – Ein Stück längs eines Linienlagers: `(u_a, u_b, r, m)` wie [[opencivil.decke.rechnung#lagerverlauf|lagerverlauf]].
 
 ## Braucht

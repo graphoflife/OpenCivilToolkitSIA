@@ -8,6 +8,8 @@
  *                    ein Streifen schief trägt (Benutzer, 2026-11-13);
  *   v_x, v_y, v_0    die Querkräfte je Meter und die Hauptquerkraft;
  *   w                nur in der FEM: die Durchbiegung;
+ *   m_xu … m′_yu     die erforderlichen Biegewiderstände unten und oben,
+ *                    in x und y -- null, wo keiner nötig ist;
  *   Lager            je Linienlager der Verlauf seiner Kraft über die
  *                    Länge; darunter je Lager die Summe, eingespannt auch
  *                    sein Moment, mit dem Vorzeichen der Platte.

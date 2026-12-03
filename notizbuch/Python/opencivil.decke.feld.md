@@ -1,5 +1,5 @@
 ---
-erzeugt: 2d656f0ab031
+erzeugt: f4deefc3504f
 art: modul
 tags: [modul]
 ---
@@ -109,7 +109,7 @@ Die Hauptquerkraft `√(v_x² + v_y²)`.
 def groesse(self, name: str) -> float
 ```
 
-Die Grösse `name` aus [[opencivil.decke.feld#Konstanten|GROESSEN]].
+Die Grösse `name` aus [[opencivil.decke.feld#Konstanten|GROESSEN]] oder [[opencivil.decke.feld#Konstanten|WIDERSTANDSGROESSEN]].
 
 ### Widerstaende
 
@@ -199,7 +199,7 @@ Schnittkräften dort: zuerst die Schwerpunkte der `zellen`
 def gefaelle(ergebnis: Ergebnis, fall: Fallergebnis, zelle: Sequence[Punkt], probe: Probe) -> Dict[str, Tuple[float, float]]
 ```
 
-Wie sich jede Grösse ([[opencivil.decke.feld#Konstanten|GROESSEN]]) über eine Zelle ändert, je
+Wie sich jede Grösse ([[opencivil.decke.feld#Konstanten|BILDGROESSEN]]) über eine Zelle ändert, je
 `(∂/∂x, ∂/∂y)` in ihrer Einheit je m: das Gefälle der Ebene durch den
 Wert der `probe` in ihrem Schwerpunkt, die die Werte an ihren Ecken –
 knapp innen, [[opencivil.decke.feld#Konstanten|ECKE_INNEN]] – nach den kleinsten Quadraten am
@@ -310,6 +310,8 @@ Die Einzellasten eines Lastfalls oder einer Kombination, mit ihrem Beiwert.
 
 - `POSITIV_JE_LAST = 1.0 / (2.0 * math.pi) - 1.0 / 8.0` – Der positive Widerstand je Last eins im Lastverteilelement: `1/(2π) − 1/8`, auf der Folie 0.034.
 - `GROESSEN = {'m_x': 'mx', 'm_y': 'my', 'm_xy': 'mxy', 'v_x': 'vx', 'v_y': 'vy', '…` – Was ein Bild der Platte zeigen kann: je Name das Feld von [[opencivil.decke.feld#Schnittkraefte|Schnittkraefte]].
+- `WIDERSTANDSGROESSEN = {'m_xu': 'mxu', 'm_yu': 'myu', 'm_xu_oben': 'mxu_oben', 'm_yu_oben': …` – Die erforderlichen Biegewiderstände ([[opencivil.decke.feld#widerstaende|widerstaende]]) als Grössen, je das Feld von [[opencivil.decke.feld#Widerstaende|Widerstaende]]: unten und oben, gestrichen.
+- `BILDGROESSEN = (*GROESSEN, *WIDERSTANDSGROESSEN)` – Was ein Bild der Platte zeigt: die Schnittkräfte und die erforderlichen Biegewiderstände.
 - `INNEN = 1e-06` – So weit innerhalb eines Stücks liegt die Stelle an seinem Ende, in m: weiter als [[opencivil.decke.durchlauftraeger#Konstanten|GLEICH]], so dass links und rechts eines Sprungs beide zählen.
 - `ZELLEN = 24` – So viele Zellen hat ein Bild über die längere Seite der Decke mindestens – breitere Streifen werden dafür geteilt. Mehr machten die Bilder gross: bei 40 waren es für die Decke des Kolloquiums 4 (9 m, Streifen 0.25 m) 3168 Zellen und 330 kB.
 - `ECKE_INNEN = 0.0001` – So weit rückt eine Ecke einer Zelle zu ihrem Schwerpunkt, bevor dort gerechnet wird, in m: weiter als [[opencivil.decke.geometrie#Konstanten|TOLERANZ]], so dass sie in der Zelle liegt und nicht auf dem Rand des Streifens oder Trägers daneben.

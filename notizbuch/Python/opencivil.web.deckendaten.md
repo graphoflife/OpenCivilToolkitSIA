@@ -1,5 +1,5 @@
 ---
-erzeugt: 92844383ac39
+erzeugt: a49737a3ced8
 art: modul
 tags: [modul]
 ---
@@ -18,7 +18,8 @@ beiden die Meldungen – die der Decke und je Lastfall und Kombination die
 eigenen, samt Last und Lagerkraft, auch je Lager.
 
 Auf Anfrage die Bilder eines Falls ([[opencivil.web.deckendaten#ergebnis|ergebnis]]): die Momente und
-Querkraefte – in der FEM auch die Durchbiegung – in Zellen ueber die
+Querkraefte, die erforderlichen Biegewiderstaende – in der FEM auch die
+Durchbiegung – in Zellen ueber die
 Platten, je Zelle mit ihrem Gefaelle, ihre groessten Werte mit Ort, die
 Kraft jeder Stuetze, der Verlauf laengs jedes Linienlagers, der laengs
 jedes Schnitts und der jedes Traegers – dieser ganz, nicht je Meter. Die
@@ -199,8 +200,8 @@ in der Platte – in einem L zwei, wo die Grenze die Ecke quert.
 ## Konstanten
 
 - `STELLEN = 4` – Auf einen Zehntelmillimeter – fuers Bild genug, und die Antwort bleibt klein.
-- `EINHEITEN = {**{g: KNM_PRO_M if g.startswith('m') else KN_PRO_M for g in feld.GRO…` – Die Einheit der Anzeige je Groesse: Momente der Platte in kNm/m, Querkraefte in kN/m, die Durchbiegung in mm – die eines ganzen Trägers in kNm und kN.
-- `_BILDER = {Verfahren.STREIFEN: _Verfahren(tuple(feld.GROESSEN), _streifen, feld…` – Je Verfahren der Decke, woher ihre Bilder kommen – einmal gewaehlt, je Anfrage.
+- `EINHEITEN = {**{g: KNM_PRO_M if g.startswith('m') else KN_PRO_M for g in feld.BIL…` – Die Einheit der Anzeige je Groesse: Momente und Biegewiderstaende der Platte in kNm/m, Querkraefte in kN/m, die Durchbiegung in mm – die eines ganzen Trägers in kNm und kN.
+- `_BILDER = {Verfahren.STREIFEN: _Verfahren(feld.BILDGROESSEN, _streifen, feld.bi…` – Je Verfahren der Decke, woher ihre Bilder kommen – einmal gewaehlt, je Anfrage.
 
 ## Braucht
 

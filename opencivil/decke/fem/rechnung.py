@@ -53,8 +53,11 @@ from opencivil.stabwerk.system import Meldung
 #: Mehr Knoten rechnet die Rechnung nicht: auf der Seite dauerte es zu lange (nach Vorgabe, nicht nachgeschlagen).
 KNOTEN_HOECHSTENS = 3000
 
-#: Was ein Bild der Platte in der FEM zeigen kann: die Grössen der Streifenmethode und die Durchbiegung.
+#: Die Schnittkräfte der Platte in der FEM: die der Streifenmethode und die Durchbiegung.
 GROESSEN = {**feld.GROESSEN, "w": "w"}
+
+#: Was ein Bild der Platte in der FEM zeigt: dazu die erforderlichen Biegewiderstände.
+BILDGROESSEN = (*GROESSEN, *feld.WIDERSTANDSGROESSEN)
 
 #: Ein Stück längs eines Linienlagers: ``(u_a, u_b, r, m)`` wie :func:`~opencivil.decke.rechnung.lagerverlauf`.
 Stufe = Tuple[float, float, float, float]
@@ -67,8 +70,8 @@ class Femwerte(Schnittkraefte):
     w: float = 0.0
 
     def groesse(self, name: str) -> float:
-        """Die Grösse ``name`` aus :data:`GROESSEN`."""
-        return getattr(self, GROESSEN[name])
+        """Die Grösse ``name`` aus :data:`BILDGROESSEN`."""
+        return self.w if name == "w" else super().groesse(name)
 
 
 @dataclass(frozen=True)

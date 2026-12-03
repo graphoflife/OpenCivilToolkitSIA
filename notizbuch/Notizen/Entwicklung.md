@@ -7,6 +7,24 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Decke: die erforderlichen Biegewiderstände als Bild
+
+Die erforderlichen Biegewiderstände standen in beiden Verfahren nur im
+Bericht, als grösster Wert mit Ort. Neu sind sie auch Bilder unter
+«Ergebnisse» (Benutzer, 2026-12-03): m_xu, m_yu, m′_xu und m′_yu nach der
+linearisierten Fliessbedingung (SIA 262:2025, 4.3.2.6, (34)), über die
+ganze Platte oder längs eines Schnitts, null, wo keiner nötig ist.
+Beispiel: «Kolloquium 4 nach FEM» – das Bild m′_xu zeigt über den Stützen
+11.5 kNm/m, wie die Tabelle im Bericht.
+
+- **Eine Stelle:** Die vier heissen in `feld.WIDERSTANDSGROESSEN`;
+  `Schnittkraefte.groesse` liest sie aus `widerstaende`, für Bild und
+  Bericht gleich – der grösste Wert im Bild ist der im Bericht.
+- **Streifenmethode:** ohne die Lastverteilelemente über Stützen und
+  Einzellasten, wie die Tabelle des Berichts; die Hilfe sagt es.
+- **Antwort:** Die Bilder eines Falls tragen vier Grössen mehr, je Zelle
+  Wert und Gefälle – etwa die Hälfte mehr Daten.
+
 ## 2026-12-03 · FEM: die Querkraft eines Trägers am Lager
 
 Der Balken eines Trägers hat je Stück zwischen zwei Knoten eine feste

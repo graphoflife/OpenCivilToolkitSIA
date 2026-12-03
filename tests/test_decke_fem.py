@@ -385,6 +385,8 @@ class TestSeite(unittest.TestCase):
         self.assertAlmostEqual(sum(geo.flaeche(z) for z in e["zellen"]), 24.0, places=3)
         self.assertIn("w", e["werte"])
         self.assertEqual(e["einheiten"]["w"], "mm")
+        for i, (mx, mxy) in enumerate(zip(e["werte"]["m_x"], e["werte"]["m_xy"])):
+            self.assertAlmostEqual(e["werte"]["m_xu"][i], max(0.0, mx + abs(mxy)), delta=2e-3)
         self.assertGreater(e["extreme"]["w"]["groesst"]["wert"], 0.0)
         for g, extrem in e["extreme"].items():
             self.assertLessEqual(max(e["werte"][g]), extrem["groesst"]["wert"] + 1e-3, g)
@@ -401,6 +403,7 @@ class TestSeite(unittest.TestCase):
         self.assertEqual(groessen["w"], ["fem"])
         self.assertEqual(groessen["m_x"], ["streifen", "fem"])
         self.assertEqual(groessen["M"], ["streifen", "fem"])
+        self.assertEqual(groessen["m_yu_oben"], ["streifen", "fem"])
 
 
 if __name__ == "__main__":

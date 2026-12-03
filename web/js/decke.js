@@ -101,6 +101,10 @@ const HILFE = {
         : 'das Drillmoment je Meter: nur, wo ein Streifen schief zu x und y trägt'],
       ['v_x, v_y, v_0', 'die Querkräfte je Meter und die Hauptquerkraft v_0 = √(v_x² + v_y²)'],
       ...(nachFem(d) ? [['w', 'die Durchbiegung in mm, positiv nach unten – nur in der FEM']] : []),
+      ['m_xu, m_yu, m′_xu, m′_yu', 'die erforderlichen Biegewiderstände je Meter nach der linearisierten '
+        + 'Fliessbedingung, SIA 262:2025, 4.3.2.6, (34): unten m_x + |m_xy|, oben −m_x + |m_xy|, in y ebenso – '
+        + 'null, wo keiner nötig ist'
+        + (nachFem(d) ? '' : '; ohne die Lastverteilelemente über Stützen und Einzellasten, die im Bericht stehen')],
       ['Lager', 'je Linienlager der Verlauf seiner Kraft über die Länge; darunter je Lager die Summe, eingespannt auch sein Moment, negativ, wo es oben zieht'],
       ['Farben', nachFem(d)
         ? 'über jedem Dreieck des Netzes linear zwischen den Werten an seinen Ecken – an einem Knoten gemittelt über die Dreiecke um ihn, ausser über Lager, Träger und Linienlasten hinweg'

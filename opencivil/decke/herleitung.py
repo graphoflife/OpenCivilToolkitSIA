@@ -136,9 +136,9 @@ EINGESPANNT = (
     "negativ, wo es oben zieht. Liegt Platte zu beiden Seiten, hält es nur den Unterschied "
     "ihrer Momente; dann gilt das Vorzeichen der Seite, die stärker zieht.")
 
-#: Die Biegewiderstände: Feld von :class:`~opencivil.decke.feld.Widerstaende`, Zeichen, Bedeutung.
-WIDERSTAENDE = (("mxu", "m_{xu}", "unten, in x"), ("myu", "m_{yu}", "unten, in y"),
-                ("mxu_oben", "m'_{xu}", "oben, in x"), ("myu_oben", "m'_{yu}", "oben, in y"))
+#: Die Biegewiderstände: Grösse aus :data:`~opencivil.decke.feld.WIDERSTANDSGROESSEN`, Zeichen, Bedeutung.
+WIDERSTAENDE = (("m_xu", "m_{xu}", "unten, in x"), ("m_yu", "m_{yu}", "unten, in y"),
+                ("m_xu_oben", "m'_{xu}", "oben, in x"), ("m_yu_oben", "m'_{yu}", "oben, in y"))
 
 
 def schreiben(p: Protokoll, system: "Deckensystem", befund: "Deckenbefund") -> None:
@@ -490,8 +490,8 @@ def widerstaende(p: Protokoll, proben: Sequence[feld.Probe],
                  titel: str = "Erforderliche Biegewiderstände, ohne Lastverteilelemente") -> None:
     """Die grössten erforderlichen Biegewiderstände, mit Ort."""
     zeilen = []
-    for feldname, zeichen, wo in WIDERSTAENDE:
-        _, (stelle, wert) = feld.extrem(proben, lambda k, n=feldname: getattr(feld.widerstaende(k), n))
+    for groesse, zeichen, wo in WIDERSTAENDE:
+        _, (stelle, wert) = feld.extrem(proben, lambda k, n=groesse: k.groesse(n))
         zeilen.append([Mathe(zeichen), wo, Mathe(fest(wert / 1e3, 1) + r"\ \mathrm{kNm/m}"),
                        ort_von(stelle, wert / 1e3)])
     p.tabelle(["Widerstand", "Seite", "erforderlich", "Ort"], zeilen, titel=titel)

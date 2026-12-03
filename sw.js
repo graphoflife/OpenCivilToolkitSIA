@@ -84,10 +84,10 @@ const VORRAT = {
     "web/js/cad_palette.js?v=9178870a84f2",
     "web/js/cad_raum.js?v=112932116383",
     "web/js/cad_verlauf.js?v=7603b772b8be",
-    "web/js/decke.js?v=8161423e40bf",
+    "web/js/decke.js?v=f60acb4aca33",
     "web/js/diagramm.js?v=8f2f000fef51",
     "web/js/dk_eigenschaften.js?v=31f19f044d16",
-    "web/js/dk_ergebnis.js?v=253b8093e341",
+    "web/js/dk_ergebnis.js?v=e2d8620b6feb",
     "web/js/dk_grundriss.js?v=a53f9e90922f",
     "web/js/dk_schnitt.js?v=85845b3c0260",
     "web/js/dk_zeichnung.js?v=9616ca649b52",
@@ -168,7 +168,7 @@ const VORRAT = {
     "web/js/zeichnen.js?v=da6e8eec5dc8",
     "web/js/zustand.js?v=3385a39c0f84",
     "web/kern/notizbuch.json?v=3d5a33443905",
-    "web/kern/quellen.json?v=bdc2b6081d71"
+    "web/kern/quellen.json?v=9d8d1d170854"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

@@ -11,7 +11,8 @@ beiden die Meldungen -- die der Decke und je Lastfall und Kombination die
 eigenen, samt Last und Lagerkraft, auch je Lager.
 
 Auf Anfrage die Bilder eines Falls (:func:`ergebnis`): die Momente und
-Querkraefte -- in der FEM auch die Durchbiegung -- in Zellen ueber die
+Querkraefte, die erforderlichen Biegewiderstaende -- in der FEM auch die
+Durchbiegung -- in Zellen ueber die
 Platten, je Zelle mit ihrem Gefaelle, ihre groessten Werte mit Ort, die
 Kraft jeder Stuetze, der Verlauf laengs jedes Linienlagers, der laengs
 jedes Schnitts und der jedes Traegers -- dieser ganz, nicht je Meter. Die
@@ -37,7 +38,7 @@ from opencivil.decke import feld, schnitt
 from opencivil.decke.baender import art
 from opencivil.decke import geometrie as geo
 from opencivil.decke.fem import auswertung
-from opencivil.decke.fem.rechnung import GROESSEN as FEMGROESSEN
+from opencivil.decke.fem.rechnung import BILDGROESSEN as FEMGROESSEN
 from opencivil.decke.fem.rechnung import Femergebnis
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.modell import Aufteilung, Linienlager, Verfahren
@@ -50,9 +51,10 @@ from opencivil.web.anzeige import zahl
 #: Auf einen Zehntelmillimeter -- fuers Bild genug, und die Antwort bleibt klein.
 STELLEN = 4
 
-#: Die Einheit der Anzeige je Groesse: Momente der Platte in kNm/m, Querkraefte
-#: in kN/m, die Durchbiegung in mm -- die eines ganzen Trägers in kNm und kN.
-EINHEITEN = {**{g: KNM_PRO_M if g.startswith("m") else KN_PRO_M for g in feld.GROESSEN},
+#: Die Einheit der Anzeige je Groesse: Momente und Biegewiderstaende der Platte
+#: in kNm/m, Querkraefte in kN/m, die Durchbiegung in mm -- die eines ganzen
+#: Trägers in kNm und kN.
+EINHEITEN = {**{g: KNM_PRO_M if g.startswith("m") else KN_PRO_M for g in feld.BILDGROESSEN},
              "w": MM, "M": KNM, "V": KN}
 
 
@@ -235,10 +237,10 @@ class _Verfahren:
 #: Je Verfahren der Decke, woher ihre Bilder kommen -- einmal gewaehlt, je Anfrage.
 _BILDER = {
     Verfahren.STREIFEN: _Verfahren(
-        tuple(feld.GROESSEN), _streifen, feld.bild, schnitt.verlauf,
+        feld.BILDGROESSEN, _streifen, feld.bild, schnitt.verlauf,
         lambda e, fall: [(u.name, u.traeger.a, u.traeger.b, schnitt.traeger(fall, u)) for u in e.zerlegung.traeger]),
     Verfahren.FEM: _Verfahren(
-        tuple(FEMGROESSEN), _fem, auswertung.bild, auswertung.verlauf,
+        FEMGROESSEN, _fem, auswertung.bild, auswertung.verlauf,
         lambda e, fall: [(u.name, u.a, u.b, auswertung.traeger(e, fall, u)) for u in e.decke.traeger]),
 }
 

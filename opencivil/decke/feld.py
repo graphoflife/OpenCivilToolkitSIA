@@ -77,6 +77,13 @@ POSITIV_JE_LAST = 1.0 / (2.0 * math.pi) - 1.0 / 8.0
 #: Was ein Bild der Platte zeigen kann: je Name das Feld von :class:`Schnittkraefte`.
 GROESSEN = {"m_x": "mx", "m_y": "my", "m_xy": "mxy", "v_x": "vx", "v_y": "vy", "v_0": "v0"}
 
+#: Die erforderlichen Biegewiderstände (:func:`widerstaende`) als Grössen,
+#: je das Feld von :class:`Widerstaende`: unten und oben, gestrichen.
+WIDERSTANDSGROESSEN = {"m_xu": "mxu", "m_yu": "myu", "m_xu_oben": "mxu_oben", "m_yu_oben": "myu_oben"}
+
+#: Was ein Bild der Platte zeigt: die Schnittkräfte und die erforderlichen Biegewiderstände.
+BILDGROESSEN = (*GROESSEN, *WIDERSTANDSGROESSEN)
+
 #: So weit innerhalb eines Stücks liegt die Stelle an seinem Ende, in m: weiter als
 #: :data:`~opencivil.decke.durchlauftraeger.GLEICH`, so dass links und rechts eines Sprungs beide zählen.
 INNEN = 1e-6
@@ -112,7 +119,9 @@ class Schnittkraefte:
         return math.hypot(self.vx, self.vy)
 
     def groesse(self, name: str) -> float:
-        """Die Grösse ``name`` aus :data:`GROESSEN`."""
+        """Die Grösse ``name`` aus :data:`GROESSEN` oder :data:`WIDERSTANDSGROESSEN`."""
+        if name in WIDERSTANDSGROESSEN:
+            return getattr(widerstaende(self), WIDERSTANDSGROESSEN[name])
         return getattr(self, GROESSEN[name])
 
     def __add__(self, andere: "Schnittkraefte") -> "Schnittkraefte":
@@ -251,7 +260,7 @@ def proben(ergebnis: Ergebnis, fall: Fallergebnis, zellen: Sequence[Sequence[Pun
 def gefaelle(ergebnis: Ergebnis, fall: Fallergebnis, zelle: Sequence[Punkt],
              probe: Probe) -> Dict[str, Tuple[float, float]]:
     """
-    Wie sich jede Grösse (:data:`GROESSEN`) über eine Zelle ändert, je
+    Wie sich jede Grösse (:data:`BILDGROESSEN`) über eine Zelle ändert, je
     ``(∂/∂x, ∂/∂y)`` in ihrer Einheit je m: das Gefälle der Ebene durch den
     Wert der ``probe`` in ihrem Schwerpunkt, die die Werte an ihren Ecken --
     knapp innen, :data:`ECKE_INNEN` -- nach den kleinsten Quadraten am
@@ -272,10 +281,10 @@ def gefaelle(ergebnis: Ergebnis, fall: Fallergebnis, zelle: Sequence[Punkt],
     syy = sum(dy * dy for _, dy in abstaende)
     det = sxx * syy - sxy * sxy
     if det <= 1e-12 * (sxx + syy) ** 2:
-        return {g: (0.0, 0.0) for g in GROESSEN}
+        return {g: (0.0, 0.0) for g in BILDGROESSEN}
     ecken = [an_stelle(ergebnis, fall, p) for p in orte]
     heraus: Dict[str, Tuple[float, float]] = {}
-    for g in GROESSEN:
+    for g in BILDGROESSEN:
         mittig = k.groesse(g)
         dw = [e.groesse(g) - mittig for e in ecken]
         bx = sum(dx * w for (dx, _), w in zip(abstaende, dw))

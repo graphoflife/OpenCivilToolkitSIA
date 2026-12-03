@@ -8,7 +8,7 @@ import math
 import unittest
 
 from opencivil.decke import geometrie as geo
-from opencivil.decke.feld import GROESSEN
+from opencivil.decke.feld import BILDGROESSEN
 from opencivil.decke.modell import Flaechenlast, Linienlast, Punktlast
 from opencivil.projekt import BalkensystemEintrag, DeckeEintrag, Projekt, ProjektFehler, beispiele
 from opencivil.projekt.aufbau.decke import modell_von
@@ -420,10 +420,23 @@ class TestBilder(unittest.TestCase):
     def test_die_zellen_decken_die_platten(self):
         self.assertEqual(self.antwort.status, 200)
         self.assertAlmostEqual(sum(geo.flaeche(z) for z in self.e["zellen"]), 8.0 * 3.0, places=3)
-        self.assertEqual(set(self.e["werte"]), set(GROESSEN))
+        self.assertEqual(set(self.e["werte"]), set(BILDGROESSEN))
         self.assertTrue(all(len(w) == len(self.e["zellen"]) for w in self.e["werte"].values()))
         self.assertEqual(self.e["einheiten"]["m_x"], "kNm/m")
         self.assertEqual(self.e["einheiten"]["v_0"], "kN/m")
+
+    def test_die_biegewiderstaende(self):
+        """
+        Je Zelle nach der linearisierten Fliessbedingung (34): unten
+        m_x + |m_xy|, oben −m_x + |m_xy|, in y ebenso -- mindestens null.
+        """
+        w = self.e["werte"]
+        for i, (mx, my, mxy) in enumerate(zip(w["m_x"], w["m_y"], w["m_xy"])):
+            for g, soll in (("m_xu", mx + abs(mxy)), ("m_yu", my + abs(mxy)),
+                            ("m_xu_oben", -mx + abs(mxy)), ("m_yu_oben", -my + abs(mxy))):
+                self.assertAlmostEqual(w[g][i], max(0.0, soll), delta=2e-3, msg=g)
+        self.assertEqual(self.e["einheiten"]["m_yu_oben"], "kNm/m")
+        self.assertGreater(self.e["extreme"]["m_xu_oben"]["groesst"]["wert"], 0.0)
 
     def test_die_extreme_fassen_jede_zelle(self):
         for g, extrem in self.e["extreme"].items():

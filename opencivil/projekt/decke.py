@@ -47,7 +47,7 @@ from dataclasses import dataclass, field
 from typing import Any, List, Mapping, Optional, Sequence, Tuple, Union
 
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M2, M, MM, PROZENT
-from opencivil.decke.fem.rechnung import GROESSEN
+from opencivil.decke.fem.rechnung import BILDGROESSEN
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.decke.modell import BANDBREITE, NETZWEITE, VERTEILBREITE, Aufteilung, Verfahren
@@ -60,9 +60,9 @@ from opencivil.projekt.netz import Netz, neue_kennung
 Ort = Union[str, Sequence[float]]
 
 #: Was ein Ergebnisbild zeigt: eine Schnittkraft der Platte, in der FEM auch
-#: die Durchbiegung, die Lagerkraefte -- oder Moment und Querkraft eines
-#: ganzen Trägers.
-PLATTENGROESSEN = (*GROESSEN, "lager")
+#: die Durchbiegung, einen erforderlichen Biegewiderstand, die Lagerkraefte
+#: -- oder Moment und Querkraft eines ganzen Trägers.
+PLATTENGROESSEN = (*BILDGROESSEN, "lager")
 DIAGRAMMGROESSEN = (*PLATTENGROESSEN, *BALKENGROESSEN)
 
 #: Womit die Kennungen der Teile einer Decke beginnen.

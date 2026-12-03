@@ -18,7 +18,7 @@ import copy
 import math
 from functools import lru_cache
 
-from opencivil.decke.feld import GROESSEN as STREIFENGROESSEN
+from opencivil.decke.feld import BILDGROESSEN as STREIFENGROESSEN
 from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.material.holz import Feuchteklasse

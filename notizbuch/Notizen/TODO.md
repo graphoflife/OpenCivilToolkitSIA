@@ -102,10 +102,6 @@ Vorschläge.
       Anders ginge es mit allen Knoten in b_x × b_y festgehalten; das braucht
       aber ein Netz, das feiner ist als die Stütze. Vorschlag: so lassen.
       Vorläufig: Punkt.
-- [ ] **FEM: die nötigen Biegewiderstände auch als Bild?** Heute stehen sie
-      in beiden Verfahren nur im Bericht, als grösster Wert mit Ort. Als
-      Bild wären es vier mehr: m_xu, m_yu, m'_xu, m'_yu. Vorschlag: ja, als
-      kleiner Schritt nach dem Plan. Vorläufig: nur im Bericht.
 - [ ] **FEM: was nach Vorgabe gebaut ist, nicht nachgeschlagen.** Je mit dem
       Vorschlag «so lassen»:
       - eine Einzellast über l_x × l_y verteilt, wie in der Streifenmethode,

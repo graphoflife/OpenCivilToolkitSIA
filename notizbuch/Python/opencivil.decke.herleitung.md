@@ -1,5 +1,5 @@
 ---
-erzeugt: 0f70ec88d8ef
+erzeugt: 520293c99442
 art: modul
 tags: [modul]
 ---
@@ -217,7 +217,7 @@ Je Stütze und Einzellast, was ihr Bereich zusätzlich braucht.
 - `SCHNITTKRAEFTE = (('m_x', 'm_x', 'kNm/m', 0.001), ('m_y', 'm_y', 'kNm/m', 0.001), ('m_…` – Die Schnittkräfte der Platte im Bericht: je Grösse ihr Zeichen, ihre Einheit und ihr Faktor aus SI.
 - `LAENGS = 'Längs eines Linienlagers gibt jeder Durchlaufträger seine Kraft glei…` – Wie die Kraft längs eines Linienlagers verteilt ist, in der Streifenmethode.
 - `EINGESPANNT = ' Ebenso m_max, das Moment, das ein eingespanntes Lager hält, mit dem…` – Was ein eingespanntes Linienlager im Bericht über sein Moment sagt – in beiden Verfahren.
-- `WIDERSTAENDE = (('mxu', 'm_{xu}', 'unten, in x'), ('myu', 'm_{yu}', 'unten, in y'), …` – Die Biegewiderstände: Feld von [[opencivil.decke.feld#Widerstaende|Widerstaende]], Zeichen, Bedeutung.
+- `WIDERSTAENDE = (('m_xu', 'm_{xu}', 'unten, in x'), ('m_yu', 'm_{yu}', 'unten, in y')…` – Die Biegewiderstände: Grösse aus [[opencivil.decke.feld#Konstanten|WIDERSTANDSGROESSEN]], Zeichen, Bedeutung.
 
 ## Braucht
 

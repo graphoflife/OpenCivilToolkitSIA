@@ -49,7 +49,7 @@ from typing import Dict, List, Sequence, Tuple, Union
 from opencivil.decke import geometrie as geo
 from opencivil.decke.feld import INNEN, Bild, Schnittkraefte
 from opencivil.decke.fem.belastung import schwerpunktkoordinaten
-from opencivil.decke.fem.rechnung import GROESSEN, Balkenwerte, Femergebnis, Femfall, Femwerte
+from opencivil.decke.fem.rechnung import BILDGROESSEN, Balkenwerte, Femergebnis, Femfall, Femwerte
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.modell import Traeger
 from opencivil.decke.schnitt import Balkenkraefte, Lagerstelle, Verlauf, in_platten, lagerstellen
@@ -91,7 +91,7 @@ def bild(ergebnis: Femergebnis, fall: Femfall) -> Bild:
     netz = ergebnis.netz
     zellen = [[netz.knoten[k] for k in d] for d in netz.dreiecke]
     mitten = [(geo.schwerpunkt(z), gemischt(ecken, MITTE)) for z, ecken in zip(zellen, fall.ecken)]
-    gefaelle = [{g: d.gefaelle([w.groesse(g) for w in ecken]) for g in GROESSEN}
+    gefaelle = [{g: d.gefaelle([w.groesse(g) for w in ecken]) for g in BILDGROESSEN}
                 for d, ecken in zip(ergebnis.system.dreiecke, fall.ecken)]
     return Bild(zellen, mitten, gefaelle, proben(ergebnis, fall))
 

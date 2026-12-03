@@ -122,7 +122,12 @@ _VERSCHMIERUNGEN = {
 _DECKENGROESSEN = {
     "m_x": ("m_x", "Moment m_x"), "m_y": ("m_y", "Moment m_y"), "m_xy": ("m_xy", "Drillmoment m_xy"),
     "v_x": ("v_x", "Querkraft v_x"), "v_y": ("v_y", "Querkraft v_y"),
-    "v_0": ("v_0", "Hauptquerkraft v_0"), "w": ("w", "Durchbiegung w"), "lager": ("Lager", "Lagerkräfte"),
+    "v_0": ("v_0", "Hauptquerkraft v_0"), "w": ("w", "Durchbiegung w"),
+    "m_xu": ("m_xu", "Erforderlicher Biegewiderstand m_xu, unten: m_x + |m_xy|"),
+    "m_yu": ("m_yu", "Erforderlicher Biegewiderstand m_yu, unten: m_y + |m_xy|"),
+    "m_xu_oben": ("m′_xu", "Erforderlicher Biegewiderstand m′_xu, oben: −m_x + |m_xy|"),
+    "m_yu_oben": ("m′_yu", "Erforderlicher Biegewiderstand m′_yu, oben: −m_y + |m_xy|"),
+    "lager": ("Lager", "Lagerkräfte"),
     "M": ("M", "Moment M"), "V": ("V", "Querkraft V"),
 }
 #: Wie die Verfahren einer Decke heissen: kurz im Schalter, lang in seinem

@@ -1,5 +1,5 @@
 ---
-erzeugt: 435a59890b9e
+erzeugt: cb8c28149c4e
 art: modul
 tags: [modul]
 ---
@@ -448,7 +448,7 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 ## Konstanten
 
 - `Ort = Union[str, Sequence[float]]` – Ein Ort im Baukasten: die Kennung eines Knotens oder `(x, y)` in m.
-- `PLATTENGROESSEN = (*GROESSEN, 'lager')` – Was ein Ergebnisbild zeigt: eine Schnittkraft der Platte, in der FEM auch die Durchbiegung, die Lagerkraefte – oder Moment und Querkraft eines ganzen Trägers.
+- `PLATTENGROESSEN = (*BILDGROESSEN, 'lager')` – Was ein Ergebnisbild zeigt: eine Schnittkraft der Platte, in der FEM auch die Durchbiegung, einen erforderlichen Biegewiderstand, die Lagerkraefte – oder Moment und Querkraft eines ganzen Trägers.
 - `DIAGRAMMGROESSEN = (*PLATTENGROESSEN, *BALKENGROESSEN)`
 - `VORSILBEN = {'platten': 'P', 'linienlager': 'L', 'stuetzen': 'S', 'traeger': 'T',…` – Womit die Kennungen der Teile einer Decke beginnen.
 
