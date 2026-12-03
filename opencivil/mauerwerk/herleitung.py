@@ -27,7 +27,8 @@ from opencivil.core.einheiten import KN_PRO_M2, Groesse
 from opencivil.core.latex import Mathe, Zelle, fest
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import aufgezaehlt
-from opencivil.mauerwerk.kennwerte import REFERENZ_VERBAND, Wandwerte, quelle
+from opencivil.mauerwerk.kennwerte import (OHNE_FAKTOR, REFERENZ_VERBAND, Wandwerte, quelle,
+                                            tabellenwerte, wertetitel)
 from opencivil.mauerwerk.lasten import SEITEN, Abtrag
 from opencivil.mauerwerk.modell import Kombinationsart, Pfeiler, Wand, koepfe
 from opencivil.mauerwerk.querlast import erdbeben_schreiben
@@ -85,13 +86,6 @@ QUER = (
 
 #: Je Wert der Tabelle: Kurzname, Zeichen, Stellen -- die des Gebrauchs nur,
 #: wo eine Kombination ihm gilt.
-ZEILEN = (("f_xd", "f_{xd}", 2), ("f_yd", "f_{yd}", 2), ("E_xd", "E_{xd}", 0), ("G_d", "G_d", 0),
-          ("mu_d", r"\mu_d", 2))
-ZEILEN_GEBRAUCH = (("E_xk", "E_{xk}", 0), ("G_k", "G_k", 0), ("phi", r"\varphi", 1))
-
-#: Was der Faktor des Verbands nicht trifft.
-OHNE_FAKTOR = ("mu_d", "phi")
-
 
 def schreiben(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> None:
     """
@@ -148,10 +142,8 @@ def _werte(p: Protokoll, befund: "Wandbefund") -> None:
         p.text(" ".join(saetze))
     p.tabelle(["", f"Mauerwerk «{befund.mauerwerk}»", "Wand"],
               [_wertzeile(kurz, symbol, stellen, material, werte, w.vollfugig)
-               for kurz, symbol, stellen in ZEILEN + (ZEILEN_GEBRAUCH if gebrauch else ())],
-              titel="Bemessungswerte" + (", für den Gebrauch die kennzeichnenden Moduln und φ"
-                                         if gebrauch else "") + "; Festigkeiten und Moduln in "
-                                                                "N/mm²")
+               for kurz, symbol, stellen in tabellenwerte(gebrauch)],
+              titel=f"{wertetitel(gebrauch)}; Festigkeiten und Moduln in N/mm²")
 
 
 def _wertzeile(kurz: str, symbol: str, stellen: int, material: dict, werte: Wandwerte,

@@ -7,6 +7,24 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Mauerwerk: die Werte des Gebrauchs über den Nachweisen
+
+Die Tabelle über den Nachweisen einer Wand zeigte nur die Bemessungswerte
+f_xd, f_yd, E_xd, G_d und μ_d. Für den Gebrauch rechnet die Wand aber mit
+E_xk, G_k und φ, im Verband die Moduln mal 0.85 (nach Vorgabe) – das sah
+nur, wer die Herleitung las. Neu stehen sie auch in der Tabelle, sobald die
+Wand eine Kombination des Gebrauchs hat, wie in der Herleitung; Beispiel
+Kalksandstein im Verband: E_xk 7000 → 5950 N/mm², G_k 2800 → 2380 N/mm²,
+φ = 1.5 bleibt. Welche Zeilen und welcher Titel, steht einmal in
+`mauerwerk/kennwerte.py` (`tabellenwerte`, `wertetitel`); bisher hielten
+Zusammenfassung und Herleitung je eine eigene Liste.
+
+Geprüft und so gelassen: «+» verlangt die Materialien, die ein neuer
+Eintrag in seinem Anfangszustand nimmt (`nachVorlage` in `apps.js`) – ein
+Grundbruch rechnet anfangs drainiert und braucht Wasser, ein Pfahl immer.
+Die Böschung nennt ihre Ausnahme selbst: ohne Grundwasserspiegel kein
+Wasser.
+
 ## 2026-12-03 · Texte: die Beispiele des README laufen wieder
 
 - **Vier der neun Python-Beispiele im README brachen ab.** Das Projekt des

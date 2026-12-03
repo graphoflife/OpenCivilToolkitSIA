@@ -45739,7 +45739,7 @@ $$
 \text{Mauerwerk MK, Verbandmauerwerk – f, E und G mal 0.85, Stossfugen vollfugig} \qquad t_w = 175~\mathrm{mm}
 $$
 
-**Bemessungswerte**
+**Bemessungswerte, für den Gebrauch die kennzeichnenden Moduln und φ**
 
 | Grösse | Zeichen | MK | Wand | Einheit |
 | :--- | :--- | ---: | ---: | :--- |
@@ -45748,6 +45748,9 @@ $$
 | Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen | $E_{xd}$ | 3500 | 2975 | N/mm² |
 | Bemessungswert des Schubmoduls | $G_d$ | 1400 | 1190 | N/mm² |
 | Bemessungswert des Reibungsbeiwerts in den Lagerfugen | $\mu_d$ | 0.60 | 0.60 | – |
+| Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend | $E_{xk}$ | 7000 | 5950 | N/mm² |
+| Schubmodul, kennzeichnend | $G_k$ | 2800 | 2380 | N/mm² |
+| Endkriechwert, Richtwert | $\varphi$ | 1.5 | 1.5 | – |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -45854,7 +45857,7 @@ $$
 \text{Mauerwerk MK, Einsteinmauerwerk, Stossfugen nicht vollfugig} \qquad t_w = 150~\mathrm{mm}
 $$
 
-**Bemessungswerte**
+**Bemessungswerte, für den Gebrauch die kennzeichnenden Moduln und φ**
 
 | Grösse | Zeichen | MK | Wand | Einheit |
 | :--- | :--- | ---: | ---: | :--- |
@@ -45863,6 +45866,9 @@ $$
 | Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen | $E_{xd}$ | 3500 | 3500 | N/mm² |
 | Bemessungswert des Schubmoduls | $G_d$ | 1400 | 1400 | N/mm² |
 | Bemessungswert des Reibungsbeiwerts in den Lagerfugen | $\mu_d$ | 0.60 | 0.60 | – |
+| Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend | $E_{xk}$ | 7000 | 7000 | N/mm² |
+| Schubmodul, kennzeichnend | $G_k$ | 2800 | 2800 | N/mm² |
+| Endkriechwert, Richtwert | $\varphi$ | 1.5 | 1.5 | – |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -45882,7 +45888,7 @@ $$
 \text{Mauerwerk MK, Verbandmauerwerk – f, E und G mal 0.85, Stossfugen vollfugig} \qquad t_w = 175~\mathrm{mm}
 $$
 
-**Bemessungswerte**
+**Bemessungswerte, für den Gebrauch die kennzeichnenden Moduln und φ**
 
 | Grösse | Zeichen | MK | Wand | Einheit |
 | :--- | :--- | ---: | ---: | :--- |
@@ -45891,6 +45897,9 @@ $$
 | Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen | $E_{xd}$ | 3500 | 2975 | N/mm² |
 | Bemessungswert des Schubmoduls | $G_d$ | 1400 | 1190 | N/mm² |
 | Bemessungswert des Reibungsbeiwerts in den Lagerfugen | $\mu_d$ | 0.60 | 0.60 | – |
+| Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend | $E_{xk}$ | 7000 | 5950 | N/mm² |
+| Schubmodul, kennzeichnend | $G_k$ | 2800 | 2380 | N/mm² |
+| Endkriechwert, Richtwert | $\varphi$ | 1.5 | 1.5 | – |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
@@ -45926,7 +45935,7 @@ $$
 \text{Mauerwerk MK, Einsteinmauerwerk, Stossfugen nicht vollfugig} \qquad t_w = 150~\mathrm{mm}
 $$
 
-**Bemessungswerte**
+**Bemessungswerte, für den Gebrauch die kennzeichnenden Moduln und φ**
 
 | Grösse | Zeichen | MK | Wand | Einheit |
 | :--- | :--- | ---: | ---: | :--- |
@@ -45935,6 +45944,9 @@ $$
 | Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen | $E_{xd}$ | 3500 | 3500 | N/mm² |
 | Bemessungswert des Schubmoduls | $G_d$ | 1400 | 1400 | N/mm² |
 | Bemessungswert des Reibungsbeiwerts in den Lagerfugen | $\mu_d$ | 0.60 | 0.60 | – |
+| Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend | $E_{xk}$ | 7000 | 7000 | N/mm² |
+| Schubmodul, kennzeichnend | $G_k$ | 2800 | 2800 | N/mm² |
+| Endkriechwert, Richtwert | $\varphi$ | 1.5 | 1.5 | – |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |

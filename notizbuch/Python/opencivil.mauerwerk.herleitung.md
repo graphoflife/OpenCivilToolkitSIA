@@ -1,5 +1,5 @@
 ---
-erzeugt: c9ae4f24644c
+erzeugt: 1b0b5d90985f
 art: modul
 tags: [modul]
 ---
@@ -131,9 +131,6 @@ Je Zeile ihr Name und je Fall die Zahl, die `lesen` aus seinem Abtrag liest, in 
 - `SCHEIBE = 'Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffn…` – Wie die waagrechten Lasten zu den Pfeilern kommen, in eigenen Worten ([[opencivil.mauerwerk.scheibe|.scheibe]]).
 - `SCHEIBE_ANNAHME = 'Wie die Wand als Scheibe trägt, regelt die Norm nicht; so verteilt d…` – Woher die Regeln der Scheibe kommen.
 - `QUER = 'Eine Querlast wirkt gleichmässig über die ganze Wand, je m² Ansicht.…` – Wie die Querlasten wirken, in eigenen Worten.
-- `ZEILEN = (('f_xd', 'f_{xd}', 2), ('f_yd', 'f_{yd}', 2), ('E_xd', 'E_{xd}', 0),…` – Je Wert der Tabelle: Kurzname, Zeichen, Stellen – die des Gebrauchs nur, wo eine Kombination ihm gilt.
-- `ZEILEN_GEBRAUCH = (('E_xk', 'E_{xk}', 0), ('G_k', 'G_k', 0), ('phi', '\\varphi', 1))`
-- `OHNE_FAKTOR = ('mu_d', 'phi')` – Was der Faktor des Verbands nicht trifft.
 
 ## Braucht
 

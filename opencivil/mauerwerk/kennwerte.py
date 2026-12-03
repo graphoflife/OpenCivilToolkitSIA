@@ -21,7 +21,7 @@ Wie im Material: Festigkeiten und Moduln in N/mm², μ_d ohne Einheit.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Mapping
+from typing import List, Mapping, Tuple
 
 from opencivil.material.mauerwerk import MINDESTWERTE, REFERENZ_MINDESTWERTE, VERBAND
 from opencivil.stabwerk.system import Meldung
@@ -34,6 +34,27 @@ REFERENZ_VERBAND = "SIA 266:2015, 4.2.1.1"
 #: mindestens haben muss -- E_xk ist beides.
 GELESEN = ("f_xd", "f_yd", "f_yd_v", "E_xd", "G_d", "mu_d", "G_k", "phi",
            *(k for k, _, _ in MINDESTWERTE))
+
+#: Die Zeilen der Tabelle ihrer Werte, je mit Zeichen und Stellen -- über den
+#: Nachweisen (:mod:`.uebersicht`) wie in der Herleitung: die Bemessungswerte
+#: und, wo die Wand im Gebrauch rechnet, die Werte dazu (:func:`tabellenwerte`).
+BEMESSUNGSWERTE = (("f_xd", "f_{xd}", 2), ("f_yd", "f_{yd}", 2), ("E_xd", "E_{xd}", 0),
+                   ("G_d", "G_d", 0), ("mu_d", r"\mu_d", 2))
+GEBRAUCHSWERTE = (("E_xk", "E_{xk}", 0), ("G_k", "G_k", 0), ("phi", r"\varphi", 1))
+
+#: Was der Faktor des Verbands nicht trifft.
+OHNE_FAKTOR = ("mu_d", "phi")
+
+
+def tabellenwerte(gebrauch: bool) -> Tuple[Tuple[str, str, int], ...]:
+    """Die Zeilen der Tabelle: die Bemessungswerte, mit ``gebrauch`` auch die des Gebrauchs."""
+    return BEMESSUNGSWERTE + (GEBRAUCHSWERTE if gebrauch else ())
+
+
+def wertetitel(gebrauch: bool) -> str:
+    """Wie die Tabelle heisst -- mit ``gebrauch`` nennt sie die Werte des Gebrauchs."""
+    return "Bemessungswerte" + (", für den Gebrauch die kennzeichnenden Moduln und φ"
+                                if gebrauch else "")
 
 
 @dataclass(frozen=True)

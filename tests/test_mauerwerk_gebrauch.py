@@ -9,7 +9,7 @@ Kombinationen in welche Nachweise gehen und was die Oberfläche davon zeigt.
 import math
 import unittest
 
-from opencivil.mauerwerk import gebrauch, knicken
+from opencivil.mauerwerk import gebrauch, knicken, uebersicht
 from opencivil.mauerwerk.modell import Anforderung, Kombinationsart
 from opencivil.mauerwerk.werk import OHNE_GEBRAUCH
 from opencivil.projekt import Projekt
@@ -243,6 +243,27 @@ class TestKombinationen(unittest.TestCase):
         p = Projekt("Gebrauch")
         w = kellerwand(p)
         self.assertEqual(zeichnung(p, w)["zum_gebrauch"], [])
+
+    def test_die_werte_des_gebrauchs_ueber_den_nachweisen(self):
+        """
+        Wie in der Herleitung: rechnet die Wand im Gebrauch, zeigt die Tabelle
+        über ihren Nachweisen auch E_xk, G_k und φ -- im Verband die Moduln
+        mal 0.85, φ nicht. Ohne Kombination des Gebrauchs nur die
+        Bemessungswerte.
+        """
+        def tabelle(p, w):
+            t = uebersicht.wertetabelle(p.aufbauen().mauerwerke[w.kennung], befund(p, w))
+            return t.titel, [(z[1].latex, z[2], z[3]) for z in t.zeilen]
+
+        p = Projekt("Gebrauch")
+        w = kellerwand(p, mauerung="verband")
+        titel, zeilen = tabelle(p, w)
+        self.assertIn("für den Gebrauch", titel)
+        self.assertEqual(zeilen[-3:], [("E_{xk}", "7000", "5950"), ("G_k", "2800", "2380"),
+                                       (r"\varphi", "1.5", "1.5")])
+        w.kombinationen = [k for k in w.kombinationen if k.art is not Kombinationsart.GEBRAUCH]
+        titel, zeilen = tabelle(p, w)
+        self.assertEqual((titel, len(zeilen)), ("Bemessungswerte", 5))
 
 
 class TestTabelle8(unittest.TestCase):

@@ -1,5 +1,5 @@
 ---
-erzeugt: 10fe3aa33a3e
+erzeugt: b8febce51f46
 art: modul
 tags: [modul]
 ---
@@ -10,9 +10,9 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Die Angaben zur Wand – ihr Mauerwerk, wie es gemauert ist, ihre Dicke
-([[opencivil.mauerwerk.uebersicht#angaben|angaben]]) – und die Tabelle ihrer Bemessungswerte: je Wert der
-des Mauerwerks und der, mit dem die Wand rechnet, im Verband mit seinem
-Faktor ([[opencivil.mauerwerk.uebersicht#wertetabelle|wertetabelle]]). Unter den Nachweisen ihre Produkte, eine
+([[opencivil.mauerwerk.uebersicht#angaben|angaben]]) – und die Tabelle ihrer Werte: je Wert der des
+Mauerwerks und der, mit dem die Wand rechnet, im Verband mit seinem Faktor
+([[opencivil.mauerwerk.uebersicht#wertetabelle|wertetabelle]]). Unter den Nachweisen ihre Produkte, eine
 Stückliste mit den Sätzen darunter ([[opencivil.mauerwerk.uebersicht#produkttabelle|produkttabelle]]). Alles aus dem
 Befund der Wand ([[opencivil.mauerwerk.werk#Wandbefund|Wandbefund]]). Bis
 2026-11-28 stellte die Oberfläche die Tabelle der Bemessungswerte selbst
@@ -36,8 +36,11 @@ seinem Faktor, den μ_d nicht trägt –, Stossfugen und Dicke.
 def wertetabelle(wand: Mauerwerkswand, befund: Wandbefund) -> TabellenBlock
 ```
 
-Die Bemessungswerte des Mauerwerks und der Wand, mit Beschreibung und
-Zeichen des Mauerwerks – vollfugig f_yd aus dessen f_yd,v.
+Die Werte des Mauerwerks und der Wand, mit Beschreibung und Zeichen des
+Mauerwerks – vollfugig f_yd aus dessen f_yd,v –, dieselben wie in der
+Herleitung: rechnet die Wand im Gebrauch, auch die kennzeichnenden Moduln
+und φ, im Verband die Moduln mal dem Faktor. Bis 2026-12-03 fehlten sie
+hier.
 
 ### produkttabelle
 
@@ -59,16 +62,13 @@ def _kilogramm(gewicht: Optional[float]) -> str
 Das Gewicht einer Zeile: ab 10 kg ganz, darunter auf ein Zehntel – «–» ohne Angabe.
 
 
-## Konstanten
-
-- `WERTE = (('f_xd', 2), ('f_yd', 2), ('E_xd', 0), ('G_d', 0), ('mu_d', 2))` – Welche Bemessungswerte die Tabelle zeigt, je mit seinen Stellen.
-
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.mauerwerk.kennwerte]]
+- [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.produkte]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.stabwerk.system]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: a4e2828fb2c1
+erzeugt: 6ab0f1021152
 art: modul
 tags: [modul]
 ---
@@ -27,6 +27,22 @@ abweichenden oder überschriebenen eines Standardmauerwerks.
 Wie im Material: Festigkeiten und Moduln in N/mm², μ_d ohne Einheit.
 
 ## Inhalt
+
+### tabellenwerte
+
+```python
+def tabellenwerte(gebrauch: bool) -> Tuple[Tuple[str, str, int], ...]
+```
+
+Die Zeilen der Tabelle: die Bemessungswerte, mit `gebrauch` auch die des Gebrauchs.
+
+### wertetitel
+
+```python
+def wertetitel(gebrauch: bool) -> str
+```
+
+Wie die Tabelle heisst – mit `gebrauch` nennt sie die Werte des Gebrauchs.
 
 ### Wandwerte
 
@@ -78,6 +94,9 @@ eine rote Meldung – `name` ist der des Mauerwerks.
 
 - `REFERENZ_VERBAND = 'SIA 266:2015, 4.2.1.1'` – Wo die Regel des Verbands steht.
 - `GELESEN = ('f_xd', 'f_yd', 'f_yd_v', 'E_xd', 'G_d', 'mu_d', 'G_k', 'phi', *(k f…` – Was die Wand von ihrem Mauerwerk liest: die Bemessungswerte, die Werte des Gebrauchs und die kennzeichnenden Werte, die deklariertes Mauerwerk mindestens haben muss – E_xk ist beides.
+- `BEMESSUNGSWERTE = (('f_xd', 'f_{xd}', 2), ('f_yd', 'f_{yd}', 2), ('E_xd', 'E_{xd}', 0),…` – Die Zeilen der Tabelle ihrer Werte, je mit Zeichen und Stellen – über den Nachweisen ([[opencivil.mauerwerk.uebersicht|.uebersicht]]) wie in der Herleitung: die Bemessungswerte und, wo die Wand im Gebrauch rechnet, die Werte dazu ([[opencivil.mauerwerk.kennwerte#tabellenwerte|tabellenwerte]]).
+- `GEBRAUCHSWERTE = (('E_xk', 'E_{xk}', 0), ('G_k', 'G_k', 0), ('phi', '\\varphi', 1))`
+- `OHNE_FAKTOR = ('mu_d', 'phi')` – Was der Faktor des Verbands nicht trifft.
 
 ## Braucht
 

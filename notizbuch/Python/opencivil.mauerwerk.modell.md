@@ -1,5 +1,5 @@
 ---
-erzeugt: ea2e0306938f
+erzeugt: 0c67d528f237
 art: modul
 tags: [modul]
 ---
@@ -804,6 +804,7 @@ am Kopf in den Pfeiler ([[opencivil.mauerwerk.lasten|lasten]]).
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mauerwerk.scheibe]]
 - [[opencivil.mauerwerk.schub]]
+- [[opencivil.mauerwerk.uebersicht]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
 - [[opencivil.projekt.mauerwerk]]

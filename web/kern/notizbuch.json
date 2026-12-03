@@ -9103,6 +9103,8 @@
       "art": "modul",
       "kurz": "mit welchen Werten ihres Mauerwerks eine Wand rechnet.",
       "stichworte": [
+        "tabellenwerte",
+        "wertetitel",
         "Wandwerte",
         "quelle",
         "wandwerte",
