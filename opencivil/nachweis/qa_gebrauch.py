@@ -310,6 +310,68 @@ def betonflaechen(analyse: Querschnittsanalyse,
     return [(stoff, A) for stoff, A in flaechen.values() if A > 0.0]
 
 
+#: Wie dick der gezeichnete Querschnitt unter Zug reisst -- im Bericht.
+RISSAKTIVE_DICKE = (
+    "Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden "
+    "Rechtecks. Die Norm nimmt die kleinste Abmessung des gezogenen Teils: "
+    "bei einem Rechteck dasselbe, bei anderen Formen ist es eine Annahme.")
+
+
+def risskraft_des_querschnitts(p: Protokoll, e: Eingaben, werte: Zwischenwerte,
+                               analyse: Querschnittsanalyse, *, begrenzt: bool,
+                               referenz: str) -> Wert:
+    """
+    Rissaktive Dicke, wirksame Zugfestigkeit je Beton und die Risskraft des
+    ganzen Querschnitts, hergeleitet -- fuer die Zwaengung auf Normalkraft und
+    das sproede Versagen unter Zug
+    (:class:`~opencivil.nachweis.sproedes_versagen_zug.SproedesVersagenZugQA`).
+    ``begrenzt`` laesst bei massigen Bauteilen nur den Beton am Rand
+    mitwirken; ``referenz`` steht an der Risskraft.
+    """
+    ecken = analyse.beton_ecken
+    b = (max(pt[0] for pt, _ in ecken) - min(pt[0] for pt, _ in ecken)) * 1e-3
+    h = (max(pt[1] for pt, _ in ecken) - min(pt[1] for pt, _ in ecken)) * 1e-3
+    grenze = ""
+    if begrenzt:
+        grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0) + r";\ "
+    t = werte.laenge("t", "t", rissaktive_dicke(h=h, b=b, zug=True, begrenzt=begrenzt))
+    p.formel(t, rf"\min\left[{grenze}@b;\ @h\right]",
+             {"b": werte.laenge("b", "b", b, "Ausdehnung des Betons in y"),
+              "h": werte.laenge("h", "h", h, "Ausdehnung des Betons in z")},
+             titel=("Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm"
+                    if begrenzt else "Rissaktive Dicke: die kleinere Abmessung"),
+             name="Rissaktive Dicke des gezeichneten Querschnitts",
+             referenz=REFERENZ_RANDZONE if begrenzt else REFERENZ_DICKE)
+    k_t = beiwert_dicke(t.groesse.si)
+    flaechen = betonflaechen(analyse)
+    am_rand = (betonflaechen(analyse, randzone=DICKENGRENZE / 2.0) if begrenzt else flaechen)
+    # Erst ein Querschnitt, der irgendwo mehr als 250 mm vom Rand reicht, ist massig.
+    massig = sum(A for _, A in am_rand) < sum(A for _, A in flaechen) * (1.0 - 1e-9)
+    if massig:
+        p.erklaerung(RANDZONE)
+    glieder = []
+    for stoff, A_c in am_rand if massig else flaechen:
+        unter = Zwischenwerte(f"{werte.basis}.{kennung_aus(stoff.id)}")
+        f_ctm = e[stoff.eingabename("f_ctm")]
+        f_ct_eff = protokoll_zugfestigkeit(
+            p, unter, k_t=k_t, f_ct_eff=k_t * abs(f_ctm.groesse.si), h=t, f_ctm=f_ctm,
+            teiler=1, titel=f"Beiwert für die rissaktive Dicke, {stoff.name}")
+        flaeche = (unter.flaeche("A_c_eff", mit_index("A_{c,eff}", stoff.symbol_index), A_c,
+                                 f"Betonfläche bis 250 mm vom Rand, {stoff.name}")
+                   if massig else
+                   unter.flaeche("A_c", mit_index("A_c", stoff.symbol_index), A_c,
+                                 f"Betonfläche {stoff.name}"))
+        glieder.append((flaeche, f_ct_eff))
+    N_Riss = werte.kraft("N_Riss", "N_{Riss}",
+                         sum(A.groesse.si * f.groesse.si for A, f in glieder), "Einwirkung")
+    p.formel(N_Riss, " + ".join(f"@A{i} \\cdot @f{i}" for i in range(len(glieder))),
+             {**{f"A{i}": A for i, (A, _) in enumerate(glieder)},
+              **{f"f{i}": f for i, (_, f) in enumerate(glieder)}},
+             titel="Risskraft des ganzen Querschnitts",
+             name="Risskraft des ganzen Querschnitts", referenz=referenz)
+    return N_Riss
+
+
 class RissnormalkraftQA(Normalzwang):
     """Der ganze Querschnitt reisst: seine Risskraft gegen alle Staebe zusammen."""
 
@@ -333,15 +395,14 @@ class RissnormalkraftQA(Normalzwang):
         p.erklaerung(self.EINLEITUNG)
         p.erklaerung(
             "Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe teilen "
-            "sich seine Risskraft, jeder bis zu seiner zulässigen Spannung. Die "
-            "rissaktive Dicke t ist die kleinere Abmessung des umschreibenden "
-            "Rechtecks. Die Norm nimmt die kleinste Abmessung des gezogenen Teils: "
-            "bei einem Rechteck dasselbe, bei anderen Formen ist es eine Annahme.")
+            "sich seine Risskraft, jeder bis zu seiner zulässigen Spannung. "
+            + RISSAKTIVE_DICKE)
         if a.spannglieder:
             p.hinweis(f"{_namen(a)}: hier nicht mitgezählt – N_Riss gilt ohne Vorspannung, "
                       f"N_s,adm nur mit dem Betonstahl. Den Spannstahl mitzuzählen liesse "
                       f"{REFERENZ_SPANNSTAHL} zu; das Werkzeug tut es noch nicht.")
-        N_Riss = self._risskraft(p, e, werte)
+        N_Riss = risskraft_des_querschnitts(p, e, werte, a, begrenzt=self.begrenzt,
+                                            referenz=REFERENZ_RISSBREITE)
 
         q, herkunft, _ = a.querschnitt(e.si_nach_id(), VORGABE)
         staebe = stabangaben(a, q, herkunft)
@@ -370,52 +431,6 @@ class RissnormalkraftQA(Normalzwang):
         return self._ergebnis(
             v, f"N_s,adm = {N_s_adm_si / 1e3:.1f} kN {'≥' if v.erfuellt else '<'} "
                f"N_Riss = {N_Riss.groesse.si / 1e3:.1f} kN.")
-
-    def _risskraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte) -> Wert:
-        """Rissaktive Dicke, wirksame Zugfestigkeit je Beton und die Risskraft."""
-        ecken = self.analyse.beton_ecken
-        b = (max(pt[0] for pt, _ in ecken) - min(pt[0] for pt, _ in ecken)) * 1e-3
-        h = (max(pt[1] for pt, _ in ecken) - min(pt[1] for pt, _ in ecken)) * 1e-3
-        grenze = ""
-        if self.begrenzt:
-            grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0) + r";\ "
-        t = werte.laenge("t", "t", rissaktive_dicke(h=h, b=b, zug=True, begrenzt=self.begrenzt))
-        p.formel(t, rf"\min\left[{grenze}@b;\ @h\right]",
-                 {"b": werte.laenge("b", "b", b, "Ausdehnung des Betons in y"),
-                  "h": werte.laenge("h", "h", h, "Ausdehnung des Betons in z")},
-                 titel=("Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm"
-                        if self.begrenzt else "Rissaktive Dicke: die kleinere Abmessung"),
-                 name="Rissaktive Dicke des gezeichneten Querschnitts",
-                 referenz=REFERENZ_RANDZONE if self.begrenzt else REFERENZ_DICKE)
-        k_t = beiwert_dicke(t.groesse.si)
-        flaechen = betonflaechen(self.analyse)
-        am_rand = (betonflaechen(self.analyse, randzone=DICKENGRENZE / 2.0)
-                   if self.begrenzt else flaechen)
-        # Erst ein Querschnitt, der irgendwo mehr als 250 mm vom Rand reicht, ist massig.
-        massig = sum(A for _, A in am_rand) < sum(A for _, A in flaechen) * (1.0 - 1e-9)
-        if massig:
-            p.erklaerung(RANDZONE)
-        glieder = []
-        for stoff, A_c in am_rand if massig else flaechen:
-            unter = Zwischenwerte(f"{self.id}.{kennung_aus(stoff.id)}")
-            f_ctm = e[stoff.eingabename("f_ctm")]
-            f_ct_eff = protokoll_zugfestigkeit(
-                p, unter, k_t=k_t, f_ct_eff=k_t * abs(f_ctm.groesse.si), h=t, f_ctm=f_ctm,
-                teiler=1, titel=f"Beiwert für die rissaktive Dicke, {stoff.name}")
-            flaeche = (unter.flaeche("A_c_eff", mit_index("A_{c,eff}", stoff.symbol_index), A_c,
-                                     f"Betonfläche bis 250 mm vom Rand, {stoff.name}")
-                       if massig else
-                       unter.flaeche("A_c", mit_index("A_c", stoff.symbol_index), A_c,
-                                     f"Betonfläche {stoff.name}"))
-            glieder.append((flaeche, f_ct_eff))
-        N_Riss = werte.kraft("N_Riss", "N_{Riss}",
-                             sum(A.groesse.si * f.groesse.si for A, f in glieder), "Einwirkung")
-        p.formel(N_Riss, " + ".join(f"@A{i} \\cdot @f{i}" for i in range(len(glieder))),
-                 {**{f"A{i}": A for i, (A, _) in enumerate(glieder)},
-                  **{f"f{i}": f for i, (_, f) in enumerate(glieder)}},
-                 titel="Risskraft des ganzen Querschnitts",
-                 name="Risskraft des ganzen Querschnitts", referenz=REFERENZ_RISSBREITE)
-        return N_Riss
 
     def _ergebnis(self, ausgang: Ausgang, begruendung: str) -> Ausfuehrung:
         return Ausfuehrung({}, [self.urteil(self.d_grad, "ganzer Querschnitt", ausgang,

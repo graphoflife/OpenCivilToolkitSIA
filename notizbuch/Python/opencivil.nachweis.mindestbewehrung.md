@@ -1,5 +1,5 @@
 ---
-erzeugt: d9534d571ead
+erzeugt: 70bfd8df2749
 art: modul
 tags: [modul]
 ---
@@ -85,6 +85,19 @@ def rissnormalkraft(*, h: float, b: float, f_ctm: float, begrenzt: bool) -> Riss
 Die Kraft, die der Beton beim Reissen abgibt.
 
 Alles in SI-Basis; `h` und `b` in m, `f_ctm` in Pa, Rueckgabe in N.
+
+### protokoll_rissnormalkraft
+
+```python
+def protokoll_rissnormalkraft(p: Protokoll, e: Eingaben, werte: Zwischenwerte, g: Rissgroessen, *, begrenzt: bool, referenz: str) -> Wert
+```
+
+Rissaktive Dicke, wirksame Zugfestigkeit und die Risskraft der gezogenen
+Plattenhaelfte, hergeleitet – fuer die Zwaengung auf Normalkraft und das
+sproede Versagen unter Zug
+([[opencivil.nachweis.sproedes_versagen_zug#SproedesVersagenZug|SproedesVersagenZug]]).
+`referenz` steht an der Risskraft: sie gehoert dem Nachweis, der sie
+braucht. Zurueck kommt `N_Riss`, die Einwirkung beider.
 
 ### zulaessige_stahlspannung
 
@@ -189,7 +202,7 @@ Frage gestempelt (siehe `Nachweis.teilurteile`).
 #### Rissnormalkraft.ansatz
 
 ```python
-def ansatz(self, e: Eingaben, p: Protokoll) -> Rissgroessen
+def ansatz(self, e: Eingaben, p: Protokoll) -> Wert
 ```
 
 Die Risskraft der gezogenen Querschnittshälfte – und ihre Herleitung.
@@ -197,16 +210,8 @@ Die Risskraft der gezogenen Querschnittshälfte – und ihre Herleitung.
 #### Rissnormalkraft.eine_lage
 
 ```python
-def eine_lage(self, e: Eingaben, lage: Bewehrungslage, ansatz: Rissgroessen) -> Lagenergebnis
+def eine_lage(self, e: Eingaben, lage: Bewehrungslage, N_Riss: Wert) -> Lagenergebnis
 ```
-
-#### Rissnormalkraft._n_riss
-
-```python
-def _n_riss(self, groessen: Rissgroessen) -> Wert
-```
-
-Die Risskraft – die Einwirkung in Tabelle und Herleitung.
 
 #### Rissnormalkraft._n_s_adm
 
@@ -219,7 +224,7 @@ Was die Lage aufnimmt – der Widerstand in Tabelle und Herleitung.
 #### Rissnormalkraft.protokoll_lage
 
 ```python
-def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis, ansatz: Rissgroessen) -> None
+def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis, N_Riss: Wert) -> None
 ```
 
 ### Momentlagenergebnis
@@ -358,6 +363,7 @@ Lagen einen Stahl traegt.
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.projekt.aufbau.platte]]
 
@@ -369,8 +375,8 @@ Lagen einen Stahl traegt.
 - [[Hilfsgrösse der Nulllinie]] · `ZwaengungBiegung.protokoll_lage`
 - [[Innerer Hebelarm]] · `ZwaengungBiegung.protokoll_lage`
 - [[Nulllinie des gerissenen Querschnitts]] · `ZwaengungBiegung.protokoll_lage`
-- [[Rissaktive Plattendicke]] · `Rissnormalkraft._protokoll_ansatz`
-- [[Risskraft der gezogenen Querschnittshälfte]] · `Rissnormalkraft._protokoll_ansatz`
+- [[Rissaktive Plattendicke]] · `protokoll_rissnormalkraft`
+- [[Risskraft der gezogenen Querschnittshälfte]] · `protokoll_rissnormalkraft`
 - [[Wertigkeit im gerissenen Zustand]] · `ZwaengungBiegung._protokoll_ansatz`
 - [[Zulässige Stahlspannung (normale Anforderung)]] · `protokoll_zulaessige_stahlspannung`
 - [[Zulässige Stahlspannung (Rissbreite w_nom)]] · `protokoll_zulaessige_stahlspannung`

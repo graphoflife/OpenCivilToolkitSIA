@@ -142,10 +142,12 @@ const HILFE = {
   },
   sproede: {
     zeilen: [
-      ['Weg', 'M_Rd bei N = 0 je Richtung gegen das Rissmoment des Bruttoquerschnitts'],
+      ['Biegung', 'M_Rd bei N = 0 je Richtung gegen das Rissmoment des Bruttoquerschnitts'],
       ['Werte', 'M_Rd nach Werkstoffwahl, M_Riss mit f_ct,eff = k_t·f_ctm'],
+      ['Zug', 'der ganze Querschnitt reisst: Σ A_c·k_t·f_ctm, t = kleinere Abmessung; '
+        + 'gegen alle Stäbe mit f_yd, ohne Begrenzung auf 500 mm'],
     ],
-    formel: 'M_Rd(N = 0) ≥ M_Riss = f_ct,eff · W',
+    formel: 'M_Rd(N = 0) ≥ M_Riss = f_ct,eff · W    Σ A_s·f_yd ≥ N_Riss',
   },
   knicken: {
     zeilen: [
@@ -650,9 +652,14 @@ const ORT = {
   // Tragrichtung, dahinter steht, in welchen Richtungen -- die Zwängung auf
   // Normalkraft gilt dem ganzen Querschnitt.
   marke: () => null,
-  hinweis: (a, feld) => (feld === 'zwaengung' ? 'ganzer Querschnitt' : richtungstext(a)),
-  // Duktilität und sprödes Versagen rechnen am Querschnitt der Tragsicherheit.
-  rechenwerte: 'Gerechnet mit den Rechenwerten der Tragsicherheit.',
+  hinweis: (a, feld) => (['zwaengung', 'sproede_zug'].includes(feld)
+    ? 'ganzer Querschnitt' : richtungstext(a)),
+  // Duktilität und sprödes Versagen unter Biegung rechnen am Querschnitt der
+  // Tragsicherheit, das spröde Versagen unter Zug mit f_yd.
+  rechenwerte: {
+    duktilitaet: 'Gerechnet mit den Rechenwerten der Tragsicherheit.',
+    sproede: 'Unter Biegung mit den Rechenwerten der Tragsicherheit, unter Zug mit f_yd.',
+  },
   // Das Knicken je Fall zu seiner Zugseite -- sie steht neben dem Namen.
   // Die Spalten nennt der Kern (`QAKNICKSPALTEN`).
   knick: {

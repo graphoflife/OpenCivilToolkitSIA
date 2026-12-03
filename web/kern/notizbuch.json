@@ -211,6 +211,12 @@
       "bereich": "Platte"
     },
     {
+      "name": "Sprödes Versagen unter Zug",
+      "pfad": "Formelsammlung/Themen/Sprödes Versagen unter Zug.md",
+      "art": "thema",
+      "bereich": "Platte"
+    },
+    {
       "name": "Zwängung auf Biegung",
       "pfad": "Formelsammlung/Themen/Zwängung auf Biegung.md",
       "art": "thema",
@@ -712,6 +718,7 @@
       "themen": [
         "Zwängung auf Normalkraft",
         "Sprödes Versagen",
+        "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung",
         "Sprödes Versagen je Richtung",
         "Spannung-Dehnung-Analyse"
@@ -1129,6 +1136,7 @@
         "Verformung",
         "Duktilität",
         "Zwängung auf Normalkraft",
+        "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung"
       ]
     },
@@ -1924,6 +1932,7 @@
         "Duktilität",
         "Zwängung auf Normalkraft",
         "Sprödes Versagen",
+        "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung",
         "Stahlspannung aus Rissbreite",
         "Stahlspannung gegen Fliessen",
@@ -4396,6 +4405,7 @@
         "t"
       ],
       "themen": [
+        "Sprödes Versagen unter Zug",
         "Zwängung auf Normalkraft",
         "Spannung-Dehnung-Analyse"
       ]
@@ -4408,7 +4418,8 @@
         "h_{eff}"
       ],
       "themen": [
-        "Zwängung auf Normalkraft"
+        "Zwängung auf Normalkraft",
+        "Sprödes Versagen unter Zug"
       ]
     },
     {
@@ -4419,7 +4430,8 @@
         "N_{Riss}"
       ],
       "themen": [
-        "Zwängung auf Normalkraft"
+        "Zwängung auf Normalkraft",
+        "Sprödes Versagen unter Zug"
       ]
     },
     {
@@ -4430,6 +4442,7 @@
         "N_{Riss}"
       ],
       "themen": [
+        "Sprödes Versagen unter Zug",
         "Zwängung auf Normalkraft"
       ]
     },
@@ -5981,6 +5994,7 @@
       "themen": [
         "Zwängung auf Normalkraft",
         "Sprödes Versagen",
+        "Sprödes Versagen unter Zug",
         "Zwängung auf Biegung",
         "Sprödes Versagen je Richtung",
         "Spannung-Dehnung-Analyse"
@@ -6051,6 +6065,28 @@
       "zeichen": [],
       "themen": [
         "Holzquerschnitt"
+      ]
+    },
+    {
+      "name": "Zugwiderstand der Bewehrung",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand der Bewehrung.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd}"
+      ],
+      "themen": [
+        "Sprödes Versagen unter Zug"
+      ]
+    },
+    {
+      "name": "Zugwiderstand der Lage",
+      "pfad": "Formelsammlung/Formeln/Zugwiderstand der Lage.md",
+      "art": "formel",
+      "zeichen": [
+        "N_{Rd,2,x}"
+      ],
+      "themen": [
+        "Sprödes Versagen unter Zug"
       ]
     },
     {
@@ -9776,6 +9812,7 @@
       "stichworte": [
         "Rissgroessen",
         "rissnormalkraft",
+        "protokoll_rissnormalkraft",
         "zulaessige_stahlspannung",
         "protokoll_zulaessige_stahlspannung",
         "_protokoll_stahlspannung",
@@ -9784,7 +9821,6 @@
         "Rissnormalkraft",
         "Rissnormalkraft.ansatz",
         "Rissnormalkraft.eine_lage",
-        "Rissnormalkraft._n_riss",
         "Rissnormalkraft._n_s_adm",
         "Rissnormalkraft.protokoll_lage",
         "Momentlagenergebnis",
@@ -9839,9 +9875,9 @@
         "glieder_im_gleichgewicht",
         "_tabelle_gezogen",
         "betonflaechen",
+        "risskraft_des_querschnitts",
         "RissnormalkraftQA",
         "RissnormalkraftQA.pruefe",
-        "RissnormalkraftQA._risskraft",
         "ZwaengungBiegungQA",
         "ZwaengungBiegungQA.pruefe",
         "ZwaengungBiegungQA._an_der_grenze"
@@ -10501,6 +10537,25 @@
         "SproedesVersagen.eine_lage",
         "SproedesVersagen._m_rd",
         "SproedesVersagen.protokoll_lage"
+      ]
+    },
+    {
+      "name": "opencivil.nachweis.sproedes_versagen_zug",
+      "pfad": "Python/opencivil.nachweis.sproedes_versagen_zug.md",
+      "art": "modul",
+      "kurz": "sproedes Versagen unter Zug.",
+      "stichworte": [
+        "Zugversagen",
+        "Zuglage",
+        "Zuglage.N_Rd",
+        "SproedesVersagenZug",
+        "SproedesVersagenZug.ansatz",
+        "SproedesVersagenZug.eine_lage",
+        "SproedesVersagenZug._n_rd",
+        "SproedesVersagenZug.protokoll_lage",
+        "SproedesVersagenZugQA",
+        "SproedesVersagenZugQA.pruefe",
+        "SproedesVersagenZugQA._je_stahl"
       ]
     },
     {

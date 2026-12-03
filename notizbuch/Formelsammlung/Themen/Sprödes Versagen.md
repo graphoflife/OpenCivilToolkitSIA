@@ -31,8 +31,8 @@ Nachgewiesen wird darum, dass der Biegewiderstand ohne Normalkraft das
 [[Rissmoment des ungerissenen Querschnitts]] übertrifft (SIA 262, 4.3.1.2).
 Rechnet die Tragsicherheit mit charakteristischen Werten, heisst er
 $M_{Rk}$ statt $M_{Rd}$; die Norm stellt die Bedingung bei der
-Tragsicherheit, mit Bemessungswerten. Das und die Bedingung unter Zug sind
-offen, siehe [[TODO]].
+Tragsicherheit, mit Bemessungswerten. Das ist offen, siehe [[TODO]]. Unter
+Zug ist die Bedingung ein eigener Nachweis: [[Sprödes Versagen unter Zug]].
 
 Nicht zu verwechseln mit der [[Zwängung auf Normalkraft]] und der
 [[Zwängung auf Biegung]]: dort steht die Stahlspannung gegen ihre Grenze,

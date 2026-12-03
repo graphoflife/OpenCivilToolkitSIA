@@ -1,5 +1,5 @@
 ---
-erzeugt: 375e1a9d895d
+erzeugt: 9ef169f7c9a7
 art: modul
 tags: [modul]
 ---
@@ -524,6 +524,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.sproedes_versagen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.pfahl.achse]]
 - [[opencivil.pfahl.innen_quer]]

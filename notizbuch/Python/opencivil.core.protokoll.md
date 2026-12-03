@@ -1,5 +1,5 @@
 ---
-erzeugt: ad25f83b0fcb
+erzeugt: 945c4ca49ad1
 art: modul
 tags: [modul]
 ---
@@ -668,6 +668,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.sproedes_versagen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.notizbuch.formelseiten]]

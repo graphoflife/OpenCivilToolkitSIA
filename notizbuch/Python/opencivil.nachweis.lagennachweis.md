@@ -1,5 +1,5 @@
 ---
-erzeugt: eed3328f03ec
+erzeugt: f08c235acb3d
 art: modul
 tags: [modul]
 ---
@@ -127,3 +127,4 @@ Die Herleitung einer Lage.
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.sproedes_versagen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]

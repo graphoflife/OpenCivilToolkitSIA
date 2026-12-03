@@ -107,6 +107,33 @@ def rissnormalkraft(*, h: float, b: float, f_ctm: float,
                         N_Riss=h_eff / 2.0 * b * f_ct_eff)
 
 
+def protokoll_rissnormalkraft(p: Protokoll, e: Eingaben, werte: Zwischenwerte,
+                              g: Rissgroessen, *, begrenzt: bool, referenz: str) -> Wert:
+    """
+    Rissaktive Dicke, wirksame Zugfestigkeit und die Risskraft der gezogenen
+    Plattenhaelfte, hergeleitet -- fuer die Zwaengung auf Normalkraft und das
+    sproede Versagen unter Zug
+    (:class:`~opencivil.nachweis.sproedes_versagen_zug.SproedesVersagenZug`).
+    ``referenz`` steht an der Risskraft: sie gehoert dem Nachweis, der sie
+    braucht. Zurueck kommt ``N_Riss``, die Einwirkung beider.
+    """
+    h_eff = werte.laenge("h_eff", "h_{eff}", g.h_eff)
+    if begrenzt:
+        grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0)
+        p.formel(h_eff, rf"\min\left[{grenze};\ @h\right]", {"h": e["h"]},
+                 titel="Rissaktive Plattendicke", referenz=REFERENZ_RANDZONE)
+    else:
+        p.formel(h_eff, "@h", {"h": e["h"]}, titel="Rissaktive Plattendicke",
+                 referenz=REFERENZ_DICKE)
+    f_ct_eff = protokoll_zugfestigkeit(
+        p, werte, k_t=g.k_t, f_ct_eff=g.f_ct_eff, h=h_eff, f_ctm=e["f_ctm"], teiler=1)
+    N_Riss = werte.kraft("N_Riss", "N_{Riss}", g.N_Riss, "Einwirkung")
+    p.formel(N_Riss, r"\frac{@h_eff}{2} \cdot @b \cdot @f_ct_eff",
+             {"h_eff": h_eff, "b": e["b"], "f_ct_eff": f_ct_eff},
+             titel="Risskraft der gezogenen Querschnittshälfte", referenz=referenz)
+    return N_Riss
+
+
 def zulaessige_stahlspannung(
     *, anforderung: Rissanforderung, f_yk: float, E_s: float, f_ctm: float,
     durchmesser: float,
@@ -275,15 +302,16 @@ class Rissnormalkraft(Normalzwang, Lagennachweis):
 
     # -- Rechnen ------------------------------------------------------------
 
-    def ansatz(self, e: Eingaben, p: Protokoll) -> Rissgroessen:
+    def ansatz(self, e: Eingaben, p: Protokoll) -> Wert:
         """Die Risskraft der gezogenen Querschnittshälfte -- und ihre Herleitung."""
         groessen = rissnormalkraft(h=e.g("h").si, b=e.g("b").si, f_ctm=e.g("f_ctm").si,
                                    begrenzt=self.begrenzt)
-        self._protokoll_ansatz(p, e, groessen)
-        return groessen
+        p.titel(f"{self.THEMA} – {self.richtung.beschriftung}")
+        p.erklaerung(self.EINLEITUNG)
+        return protokoll_rissnormalkraft(p, e, Zwischenwerte(self.id), groessen,
+                                         begrenzt=self.begrenzt, referenz=REFERENZ_RISSBREITE)
 
-    def eine_lage(self, e: Eingaben, lage: Bewehrungslage,
-                  ansatz: Rissgroessen) -> Lagenergebnis:
+    def eine_lage(self, e: Eingaben, lage: Bewehrungslage, N_Riss: Wert) -> Lagenergebnis:
         erg = Lagenergebnis(lage=lage)
         posten = self.posten_je_lage[lage.nummer]
 
@@ -302,17 +330,12 @@ class Rissnormalkraft(Normalzwang, Lagennachweis):
             durchmesser=erg.durchmesser)
         erg.N_s_adm = erg.a_s * erg.sigma_s_adm
 
-        erg.ausgang = v = Vergleich(self._n_riss(ansatz), self._n_s_adm(erg))
+        erg.ausgang = v = Vergleich(N_Riss, self._n_s_adm(erg))
         erg.begruendung = (
             f"N_s,adm = {erg.a_s * 1e6:.0f} mm² · {erg.sigma_s_adm / 1e6:.0f} N/mm² "
             f"= {erg.N_s_adm / 1e3:.1f} kN {'≥' if v.erfuellt else '<'} "
-            f"N_Riss = {ansatz.N_Riss / 1e3:.1f} kN.")
+            f"N_Riss = {N_Riss.groesse.si / 1e3:.1f} kN.")
         return erg
-
-    def _n_riss(self, groessen: Rissgroessen) -> Wert:
-        """Die Risskraft -- die Einwirkung in Tabelle und Herleitung."""
-        return Zwischenwerte(self.id).kraft("N_Riss", "N_{Riss}", groessen.N_Riss,
-                                            "Einwirkung")
 
     def _n_s_adm(self, erg: Lagenergebnis) -> Wert:
         """Was die Lage aufnimmt -- der Widerstand in Tabelle und Herleitung."""
@@ -322,30 +345,8 @@ class Rissnormalkraft(Normalzwang, Lagennachweis):
 
     # -- Mitschrift ---------------------------------------------------------
 
-    def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, g: Rissgroessen) -> None:
-        werte = Zwischenwerte(self.id)
-        p.titel(f"{self.THEMA} – {self.richtung.beschriftung}")
-        p.erklaerung(self.EINLEITUNG)
-
-        h_eff = werte.laenge("h_eff", "h_{eff}", g.h_eff)
-        if self.begrenzt:
-            grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0)
-            p.formel(h_eff, rf"\min\left[{grenze};\ @h\right]", {"h": e["h"]},
-                     titel="Rissaktive Plattendicke", referenz=REFERENZ_RANDZONE)
-        else:
-            p.formel(h_eff, "@h", {"h": e["h"]}, titel="Rissaktive Plattendicke",
-                     referenz=REFERENZ_DICKE)
-
-        f_ct_eff = protokoll_zugfestigkeit(
-            p, werte, k_t=g.k_t, f_ct_eff=g.f_ct_eff, h=h_eff, f_ctm=e["f_ctm"],
-            teiler=1)
-        p.formel(self._n_riss(g), r"\frac{@h_eff}{2} \cdot @b \cdot @f_ct_eff",
-                 {"h_eff": h_eff, "b": e["b"], "f_ct_eff": f_ct_eff},
-                 titel="Risskraft der gezogenen Querschnittshälfte",
-                 referenz=REFERENZ_RISSBREITE)
-
     def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis,
-                       ansatz: Rissgroessen) -> None:
+                       N_Riss: Wert) -> None:
         nummer = erg.lage.nummer
         p.titel(f"{self.BENENNUNG} – {nummer}. Lage {self.richtung.value}", ebene=3)
 

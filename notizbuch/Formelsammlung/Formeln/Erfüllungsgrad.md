@@ -1,5 +1,5 @@
 ---
-erzeugt: f1847311dfe9
+erzeugt: 85e921ebd660
 art: formel
 tags: [formel]
 ---
@@ -47,6 +47,7 @@ $$
 - [[Duktilität]]
 - [[Zwängung auf Normalkraft]]
 - [[Sprödes Versagen]]
+- [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Biegung]]
 - [[Stahlspannung aus Rissbreite]]
 - [[Stahlspannung gegen Fliessen]]

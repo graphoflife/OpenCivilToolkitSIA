@@ -1,5 +1,5 @@
 ---
-erzeugt: 43f3d1041a23
+erzeugt: 807380bb12b5
 art: modul
 tags: [modul]
 ---
@@ -516,6 +516,7 @@ Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.sproedes_versagen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.notizbuch.formelseiten]]

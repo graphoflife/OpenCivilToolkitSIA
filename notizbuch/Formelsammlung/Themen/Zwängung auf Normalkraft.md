@@ -50,4 +50,5 @@ Rissbreite. Bei dicken Platten zählt mit der Begrenzung nur eine Randzone
 
 Ein anderer Nachweis ist das [[Sprödes Versagen|spröde Versagen]]: dort muss
 der Widerstand der Tragsicherheit die Rissbeanspruchung übertreffen. Unter
-Zug führt das Werkzeug ihn noch nicht (siehe [[TODO]]).
+Zug ist das [[Sprödes Versagen unter Zug]]: dieselbe Risskraft gegen
+$A_s \cdot f_{yd}$.

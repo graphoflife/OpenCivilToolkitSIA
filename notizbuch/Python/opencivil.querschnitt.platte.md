@@ -1,5 +1,5 @@
 ---
-erzeugt: e60a3ec4f181
+erzeugt: 0bb372757368
 art: modul
 tags: [modul]
 ---
@@ -460,6 +460,7 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.sproedes_versagen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]

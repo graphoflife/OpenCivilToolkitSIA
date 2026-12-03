@@ -1,22 +1,22 @@
 ---
-erzeugt: 95c7f171f263
+erzeugt: b67a306badac
 art: formel
 tags: [formel]
-normstelle: ["SIA 262:2025, 4.4.2.3.7", "SIA 262:2025, 4.4.1.3"]
+normstelle: ["SIA 262:2025, 4.4.1.3", "SIA 262:2025, 4.4.2.3.7"]
 ---
 > [!info] Normstellen
-> SIA 262:2025, 4.4.2.3.7 · SIA 262:2025, 4.4.1.3
-
-*In der Herleitung: «Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm»*
-
-$$
-t = \min\left[500\,\mathrm{mm};\ b;\ h\right]
-$$
+> SIA 262:2025, 4.4.1.3 · SIA 262:2025, 4.4.2.3.7
 
 *In der Herleitung: «Rissaktive Dicke: die kleinere Abmessung»*
 
 $$
 t = \min\left[b;\ h\right]
+$$
+
+*In der Herleitung: «Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm»*
+
+$$
+t = \min\left[500\,\mathrm{mm};\ b;\ h\right]
 $$
 
 *In der Herleitung: «Rissaktive Dicke unter Zug: die kleinere Abmessung»*
@@ -37,13 +37,13 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-t = \min\left[500\,\mathrm{mm};\ b;\ h\right] = \min\left[500\,\mathrm{mm};\ 800\,\mathrm{mm};\ 600\,\mathrm{mm}\right] = 500\,\mathrm{mm}
+t = \min\left[b;\ h\right] = \min\left[800\,\mathrm{mm};\ 600\,\mathrm{mm}\right] = 600\,\mathrm{mm}
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-t = \min\left[b;\ h\right] = \min\left[400\,\mathrm{mm};\ 400\,\mathrm{mm}\right] = 400\,\mathrm{mm}
+t = \min\left[500\,\mathrm{mm};\ b;\ h\right] = \min\left[500\,\mathrm{mm};\ 800\,\mathrm{mm};\ 600\,\mathrm{mm}\right] = 500\,\mathrm{mm}
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
@@ -54,11 +54,12 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.qa_gebrauch#RissnormalkraftQA._risskraft|RissnormalkraftQA._risskraft]]
+- [[opencivil.nachweis.qa_gebrauch#risskraft_des_querschnitts|risskraft_des_querschnitts]]
 - [[opencivil.spannungsanalyse.schnitt#Schnittpaar.herleitung_dicke_unter_zug|Schnittpaar.herleitung_dicke_unter_zug]]
 
 ## Themen
 
+- [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Normalkraft]]
 - [[Spannung-Dehnung-Analyse]]
 

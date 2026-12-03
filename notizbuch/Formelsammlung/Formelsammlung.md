@@ -1,5 +1,5 @@
 ---
-erzeugt: 030fa3fa9978
+erzeugt: 92e44443cf94
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -27,6 +27,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Duktilität]] · 9
 - [[Zwängung auf Normalkraft]] · 13
 - [[Sprödes Versagen]] · 4
+- [[Sprödes Versagen unter Zug]] · 10
 - [[Zwängung auf Biegung]] · 29
 - [[Stahlspannung aus Rissbreite]] · 14
 - [[Stahlspannung gegen Fliessen]] · 7
@@ -626,6 +627,8 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Wölbanteil der Kippspannung]] · $\sigma_{Dw}$
 - [[Zerlegung eines Stabs im Raum]]
 - [[Zug im Holz]]
+- [[Zugwiderstand der Bewehrung]] · $N_{Rd}$
+- [[Zugwiderstand der Lage]] · $N_{Rd,2,x}$
 - [[Zugwiderstand eines Holzquerschnitts]] · $N_{Rd}^{+}$
 - [[Zulässige Dehnung]] · $\varepsilon_{s,adm}$
 - [[Zulässige Stahlspannung]] · $\sigma_{s,adm}$
@@ -636,7 +639,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-154 von 530 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+154 von 532 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]

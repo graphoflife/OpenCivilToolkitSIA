@@ -52,6 +52,7 @@ from opencivil.nachweis.qa_verbund_stuetze import VerbundStuetzeQA
 from opencivil.nachweis.qa_knicken import KnickenQA, QAKnickfall
 from opencivil.nachweis.qa_schubfluss import Schubflussfall, SchubflussQA
 from opencivil.nachweis.richtungsnachweise import DuktilitaetQA, SproedesVersagenQA
+from opencivil.nachweis.sproedes_versagen_zug import SproedesVersagenZugQA
 from opencivil.nachweis.schiefe_biegung import SchiefeBiegung
 from opencivil.nachweis.schubwandnachweis import Schubwandnachweis, schub_belastet
 from opencivil.querschnitt.abtrennen import aus_schnitt
@@ -153,8 +154,8 @@ def _stahlbeton(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalys
     Ein Querschnitt aus Stahlbeton nach SIA 262. Biegung und Normalkraft
     immer -- ihre Eckwerte gehoeren dem Querschnitt. Querkraft und Torsion,
     sobald ein Lastfall sie hat oder die Laengszugkraft zaehlt. Duktilitaet,
-    sproedes Versagen und die Zwaengungen immer, still, wenn ausgeschaltet
-    -- wie bei der Platte. Ebenso die Stahlspannungen, sobald es Lastfaelle
+    sproedes Versagen unter Biegung und unter Zug und die Zwaengungen immer,
+    still, wenn ausgeschaltet -- wie bei der Platte. Ebenso die Stahlspannungen, sobald es Lastfaelle
     gibt (:func:`~opencivil.projekt.aufbau.kern.spannungsnachweise`), und
     das Knicken, sobald ein Fall eingeschaltet ist.
     """
@@ -175,6 +176,9 @@ def _stahlbeton(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalys
     sproede = SproedesVersagenQA(analyse)
     sproede.still = not eintrag.sproede
     aufbau.eintragen(teil, "qa_sproede", eintrag.kennung, sproede)
+    zug = SproedesVersagenZugQA(analyse)
+    zug.still = not eintrag.sproede_zug
+    aufbau.eintragen(teil, "qa_sproede_zug", eintrag.kennung, zug)
 
     zwang = RissnormalkraftQA(analyse, anforderung=eintrag.rissanforderung,
                               begrenzt=eintrag.zwaengung_begrenzt)

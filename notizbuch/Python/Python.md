@@ -1,5 +1,5 @@
 ---
-erzeugt: 06a33e9d1dcd
+erzeugt: a136648c2b5b
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -202,6 +202,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.nachweis.spannungsbegrenzung]] – Stahlspannung unter Gebrauchslasten.
     - [[opencivil.nachweis.spannungsgrenzen]] – wogegen die Stahlspannung gehalten wird.
     - [[opencivil.nachweis.sproedes_versagen]] – Mindestbewehrung gegen sprödes Versagen.
+    - [[opencivil.nachweis.sproedes_versagen_zug]] – sproedes Versagen unter Zug.
     - [[opencivil.nachweis.stabgrenzen]] – die zulaessige Stahlspannung je Stab des gezeichneten Querschnitts.
     - [[opencivil.nachweis.verformung]] – die Durchbiegung der Platte.
     - [[opencivil.nachweis.zustand2]] – Der gerissene Querschnitt, linear elastisch.

@@ -108,8 +108,8 @@ class TestVollstaendigeAblage(unittest.TestCase):
                         grund=PostenEintrag(durchmesser=26.0, abstand=150.0),
                         zulage=PostenEintrag(durchmesser=20.0, abstand=150.0)),
                     automatik_querkraft_teilungen=[150.0],
-                    sproede=True, zwaengung_biegung=True, duktilitaet=True, x_d_max=0.42,
-                    zwaengung_biegung_kriechzahl=1.2,
+                    sproede=True, sproede_zug=True, zwaengung_biegung=True, duktilitaet=True,
+                    x_d_max=0.42, zwaengung_biegung_kriechzahl=1.2,
                     tragsicherheit_wahl=RechenwahlEintrag(
                         kriechzahl=1.5, rechenarten={"b1": "parabel"},
                         werkstoffsaetze={"b1": "charakteristisch", "s2": "bemessung"}),

@@ -1,5 +1,5 @@
 ---
-erzeugt: f75edec7592a
+erzeugt: 4cef22c2e06c
 art: modul
 tags: [modul]
 ---
@@ -39,8 +39,8 @@ hatte.
 def _lagennachweise(eintrag: QuerschnittEintrag, querschnitt: Plattenquerschnitt, richtung: Richtung, nachweis: BiegungNormalkraft, aufbau: Aufbau, teil: Bauteil) -> None
 ```
 
-Die Nachweise je x-Lage: sproedes Versagen, Zwaengung auf Biegung und
-auf Normalkraft, Duktilitaet.
+Die Nachweise je x-Lage: sproedes Versagen unter Biegung und unter Zug,
+Zwaengung auf Biegung und auf Normalkraft, Duktilitaet.
 
 Die x-Lagen von unten nach oben; in die Zusammenfassung kommt die
 unguenstigere. Ausgeschaltet heisst still – gerechnet wird trotzdem,
@@ -51,7 +51,8 @@ und Duktilitaet weg** (Benutzer, 2026-10-19): sie wird nicht
 nachgewiesen und steht nicht in der Tabelle. Bis dahin bekam sie ein
 Urteil «ohne Bewehrung → kein Nachweis», das als nicht erfuellt zaehlte –
 eine Platte nur mit unterer Bewehrung galt so als nicht erfuellt. Die
-Zwaengung auf Normalkraft waehlt ihre Lagen selbst und prueft jede.
+Zwaengung auf Normalkraft und das sproede Versagen unter Zug waehlen
+ihre Lagen selbst und pruefen jede.
 
 ### _querschnitt
 
@@ -118,6 +119,7 @@ Eine Einwirkung – welche Massstaebe es gibt, prueft ihr Feld.
 - [[opencivil.nachweis.resistenzlinie]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.sproedes_versagen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]

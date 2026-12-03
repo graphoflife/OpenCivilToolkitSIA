@@ -63,11 +63,12 @@ const HILFE = {
   },
   sproede: {
     zeilen: [
-      ['Weg', 'M_Rd bei N = 0 aus der Linie der Tragsicherheit gegen Rissmoment des ungerissenen Querschnitts'],
+      ['Biegung', 'M_Rd bei N = 0 aus der Linie der Tragsicherheit gegen Rissmoment des ungerissenen Querschnitts'],
       ['Werte', 'M_Rd wie die Tragsicherheit (charakteristisch: M_Rk, gemischt: M_R), M_Riss Mittelwert (f_ctm)'],
+      ['Zug', 'je x-Lage A_s·f_yd gegen die Risskraft ihrer Hälfte, über die ganze Dicke (ohne Begrenzung auf 500 mm)'],
       ['φ', '–'],
     ],
-    formel: 'M_Rd(N_Ed = 0) ≥ M_Riss = f_ct,eff · h²·b / 6',
+    formel: 'M_Rd(N_Ed = 0) ≥ M_Riss = f_ct,eff · h²·b / 6    A_s·f_yd ≥ N_Riss = h/2 · b · f_ct,eff',
   },
   zwang: {
     zeilen: [

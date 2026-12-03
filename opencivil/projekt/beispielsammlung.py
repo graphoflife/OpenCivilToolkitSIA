@@ -62,8 +62,8 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "Jeder Nachweis der Platte auf einmal: erhöhte Anforderung an die Risse mit allen "
             "Schaltern, Bügel als Querkraftbewehrung, Knicken einer Wand, die Durchbiegung im "
             "Feld und am Kragarm, Stahlspannungen häufig und quasi-ständig, dazu vier "
-            "Spannung-Dehnung-Analysen. Nur die Zwängung aus Normalkraft geht knapp nicht "
-            "auf."), name="Decke"),
+            "Spannung-Dehnung-Analysen. Nicht auf gehen die Zwängung aus Normalkraft, knapp, "
+            "und das spröde Versagen unter Zug: oben reicht ⌀12 dafür nicht."), name="Decke"),
         Beispiel("Streifen von 500 mm", PRUEF, (
             "Eine Platte als Streifen von 500 mm: M und N gelten je Streifen, V je Meter. Die "
             "Bewehrung in x liegt aussen, die Querkraft trägt ohne Bügel. Im Feld geht sie "

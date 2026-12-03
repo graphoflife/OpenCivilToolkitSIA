@@ -1,5 +1,5 @@
 ---
-erzeugt: fee31d362693
+erzeugt: a672c83d46af
 art: modul
 tags: [modul]
 ---
@@ -228,6 +228,7 @@ Herleitung stehen und sich zurueckverfolgen lassen.
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.nachweis.querschnittsloeser]]
 - [[opencivil.nachweis.rechenwahl]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.querschnitt.platte]]
 

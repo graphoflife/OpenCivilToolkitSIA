@@ -131,8 +131,8 @@ class TestStilleNachweise(unittest.TestCase):
 
     def test_der_hinweis_steht_unter_der_tabelle(self):
         tabelle = self.antwort(self.platte())
-        stille = [h for h in tabelle["stille"]
-                  if h["nachweis"].startswith("Sprödes Versagen")]
+        # Genau dieser Nachweis: das spröde Versagen unter Zug ist ein anderer.
+        stille = [h for h in tabelle["stille"] if h["nachweis"] == "Sprödes Versagen"]
         self.assertTrue(stille, tabelle["stille"])
         self.assertEqual(len(stille), 1)          # eine Zeile, nicht zwei
         self.assertLess(float(stille[0]["grad"]), 1.0)
@@ -155,8 +155,7 @@ class TestStilleNachweise(unittest.TestCase):
         projekt = self.platte()
         projekt.querschnitt("q1").sproede = True
         tabelle = self.antwort(projekt)
-        self.assertFalse([h for h in tabelle["stille"]
-                          if h["nachweis"].startswith("Sprödes Versagen")])
+        self.assertFalse([h for h in tabelle["stille"] if h["nachweis"] == "Sprödes Versagen"])
         arten = {z["zellen"][0]["text"] for z in tabelle["zeilen"]}
         self.assertIn("Sprödes Versagen", arten)
 

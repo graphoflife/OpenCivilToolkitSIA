@@ -753,7 +753,15 @@ class Querschnittsangaben(BauteilEintrag):
     """
 
     sproede: bool = False
-    """Ob der Nachweis gegen sproedes Versagen gefuehrt wird."""
+    """Ob das sproede Versagen unter Biegung nachgewiesen wird, mit dem Rissmoment."""
+
+    sproede_zug: bool = False
+    """
+    Ob das sproede Versagen unter Zug nachgewiesen wird: ``A_s·f_yd`` gegen
+    die Risskraft -- an der Platte je x-Lage, am gezeichneten Querschnitt am
+    ganzen Querschnitt (:mod:`opencivil.nachweis.sproedes_versagen_zug`).
+    Ein eigener Schalter, Vorgabe aus (Benutzer, 2026-12-03).
+    """
 
     duktilitaet: bool = False
     """

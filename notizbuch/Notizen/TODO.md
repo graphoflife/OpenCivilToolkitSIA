@@ -2280,17 +2280,21 @@ Norm dazu sagt.
       (4.3.6.2.2). Die Bedingung 0.5 ≤ l_x/l_y ≤ 2 für Stufe 1 und 2
       (4.3.6.4.2) prüft das Werkzeug nicht, die Sicherung gegen
       Totaleinsturz (4.3.6.7) steht nur als Hinweis.
-- [ ] **Sprödes Versagen unter Zug fehlt.** Wo ein Querschnitt für die
-      Tragsicherheit zählt, muss sein Widerstand die Rissbeanspruchung
-      übertreffen, auch die auf Normalkraft (SIA 262:2025, 4.3.1.2, mit
-      `f_ct,eff` nach 4.4.1.3; ebenso 4.1.4.2.4). Geführt wird nur das
-      Rissmoment gegen `M_Rd`; die Rissnormalkraft hält das Werkzeug allein
-      gegen die zulässige Stahlspannung der Zwängung, und die liegt bei
-      normaler Anforderung bei `f_yk`, bei erhöhter für ⌀10 und ⌀12 ebenfalls
-      über `f_yd`. Beispiel: Platte h = 250 mm, C30/37, normale Anforderung,
-      `N_Riss` = 322 kN je Lage und Meter – heute genügen 644 mm²/m, mit
-      `A_s·f_yd ≥ N_Riss` brauchte es 741 mm²/m (+15 %). Vorschlag: die
-      Bedingung als eigenen Nachweis führen. Entscheid des Benutzers.
+- [x] **Sprödes Versagen unter Zug fehlte.** Erledigt (2026-12-03), siehe
+      [[Entwicklung]]. Wo ein Querschnitt für die Tragsicherheit zählt, muss
+      sein Widerstand die Rissbeanspruchung übertreffen, auch die auf
+      Normalkraft (SIA 262:2025, 4.3.1.2, mit `f_ct,eff` nach 4.4.1.3; ebenso
+      4.1.4.2.4). Entschieden (Benutzer, 2026-12-03): ein eigener Nachweis
+      mit eigenem Schalter, nach Vorgabe aus. Er hält `A_s·f_yd ≥ N_Riss`, an
+      der Platte je Lage gegen die Risskraft ihrer Hälfte, am gezeichneten
+      Querschnitt alle Stäbe gegen die des ganzen Querschnitts, immer über
+      die ganze Dicke. Beispiel: Platte h = 250 mm, C30/37, `N_Riss` = 322 kN
+      je Lage und Meter – der Zwängung bei normaler Anforderung genügen
+      644 mm²/m, hier braucht es 741 mm²/m (+15 %).
+- [ ] **Sprödes Versagen unter Zug: Spannglieder zählen nicht mit,** weder
+      ihre Vorspannung in `N_Riss` noch ihr Widerstand; ein grauer Hinweis in
+      der Herleitung sagt es. SIA 262:2025, 4.3.1.2 liesse die Vorspannung
+      zu, Spannglieder ohne Verbund nach 4.1.5.1.6. Offen, ob und wie.
 - [ ] **Gebrauch mit Mittelwerten.** Gebrauchsnachweise rechnen mit den
       Mittelwerten der Baustoffe (SIA 262:2025, 4.4.1.2). Die Stahlspannung
       nimmt als Grenze des Betons `f_ck` statt `f_cm = f_ck + 8 N/mm²`
@@ -2808,7 +2812,8 @@ Je eine Annahme eingebaut, im Code mit «nach Vorgabe, nicht nachgeschlagen».
       600 × 200 mm, Zug unten: heute t = 333 mm und `k_t` = 0.857, nach der
       Norm zählt der Steg, t = 200 mm und `k_t` = 0.909 – Rissmoment und
       Mindestbewehrung rund 6 % zu klein. Unter Zug heute `k_t` = 0.769
-      (t = 600 mm) statt 0.909. Vorschlag: `t` aus der Dicke des gezogenen
+      (t = 600 mm) statt 0.909 – das gilt für die Zwängung und seit
+      2026-12-03 auch für das spröde Versagen unter Zug. Vorschlag: `t` aus der Dicke des gezogenen
       Teils (Steg- oder Plattendicke); einfach und sicher wäre die dünnste
       Wand des Querschnitts. Entscheid des Benutzers.
 - [ ] **Wanddicke im vollen Querschnitt.** Für die Torsion zählt eine Wand

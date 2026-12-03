@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d0d656ca69b
+erzeugt: b2a5f288439a
 art: modul
 tags: [modul]
 ---
@@ -370,6 +370,7 @@ def beschreibung(self) -> str
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.sproedes_versagen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.notizbuch.formelseiten]]

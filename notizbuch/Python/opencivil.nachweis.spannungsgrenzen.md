@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d01c5c44dcf
+erzeugt: 0cf462b646c8
 art: modul
 tags: [modul]
 ---
@@ -336,6 +336,7 @@ def festlegung(cls, p: Protokoll, ort: 'Stahlspannungsort', anforderung: Rissanf
 
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.projekt.aufbau.kern]]
 

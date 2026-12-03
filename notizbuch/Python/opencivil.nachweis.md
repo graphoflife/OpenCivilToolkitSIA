@@ -1,5 +1,5 @@
 ---
-erzeugt: 42b2455c3c19
+erzeugt: 3aada76ebb83
 art: modul
 tags: [modul]
 ---
@@ -56,6 +56,7 @@ Kapitel waehlt, womit es rechnet.
 - [[opencivil.nachweis.spannungsbegrenzung]] – Stahlspannung unter Gebrauchslasten.
 - [[opencivil.nachweis.spannungsgrenzen]] – wogegen die Stahlspannung gehalten wird.
 - [[opencivil.nachweis.sproedes_versagen]] – Mindestbewehrung gegen sprödes Versagen.
+- [[opencivil.nachweis.sproedes_versagen_zug]] – sproedes Versagen unter Zug.
 - [[opencivil.nachweis.stabgrenzen]] – die zulaessige Stahlspannung je Stab des gezeichneten Querschnitts.
 - [[opencivil.nachweis.verformung]] – die Durchbiegung der Platte.
 - [[opencivil.nachweis.zustand2]] – Der gerissene Querschnitt, linear elastisch.

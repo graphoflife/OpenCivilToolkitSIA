@@ -91,7 +91,11 @@ export function nachweisKapitel(ort) {
       name: 'Sprödes Versagen', titel: 'Nachweis gegen sprödes Versagen',
       hilfe: ort.hilfe.sproede,
       inhalt: (e) => sproedeInhalt(e, ort),
-      stand: (e) => schalter(!!e.sproede),
+      // Zwei Nachweise, je mit eigenem Schalter: unter Biegung und unter Zug.
+      stand: (e) => {
+        const teile = [e.sproede ? 'M' : null, e.sproede_zug ? 'N' : null].filter(Boolean);
+        return { an: teile.length > 0, text: teile.length ? `unter ${teile.join(' und ')}` : 'aus' };
+      },
     },
     {
       schluessel: 'zwang',
@@ -188,11 +192,13 @@ function schalterZeile(eintrag, ort, {
 
 /**
  * Unter Duktilität und sprödem Versagen, wo der Ort sagt, womit sie rechnen
- * (`ort.rechenwerte`) -- beim gezeichneten Querschnitt mit den Werten der
- * Tragsicherheit. Bei der Platte steht es im Fragezeichen.
+ * (`ort.rechenwerte`, je Kapitel) -- beim gezeichneten Querschnitt mit den
+ * Werten der Tragsicherheit, unter Zug mit f_yd. Bei der Platte steht es im
+ * Fragezeichen.
  */
-function rechenwerteSatz(ort) {
-  return ort.rechenwerte ? el('p.qa-erlaeuterung', { text: ort.rechenwerte }) : null;
+function rechenwerteSatz(ort, kapitel) {
+  const satz = ort.rechenwerte?.[kapitel];
+  return satz ? el('p.qa-erlaeuterung', { text: satz }) : null;
 }
 
 /** Duktilität: ein Schalter und der Beiwert k der Grenze x/d ≤ k·435/f_yd. */
@@ -211,15 +217,20 @@ function duktilitaetInhalt(eintrag, ort) {
         beiAenderung: (v) => eintragAendern(eintrag.kennung, (e) => { e.x_d_max = v; }),
       }),
     }),
-    rechenwerteSatz(ort),
+    rechenwerteSatz(ort, 'duktilitaet'),
   ];
 }
 
-/** Sprödes Versagen: ein Schalter. */
+/**
+ * Sprödes Versagen: zwei Schalter, je ein eigener Nachweis -- unter Biegung
+ * das Rissmoment, unter Zug die Risskraft (Benutzer, 2026-12-03: ein eigener
+ * Nachweis, Vorgabe aus).
+ */
 function sproedeInhalt(eintrag, ort) {
   return [
-    schalterZeile(eintrag, ort, { feld: 'sproede', name: 'Rissmoment' }),
-    rechenwerteSatz(ort),
+    schalterZeile(eintrag, ort, { feld: 'sproede', name: 'Rissmoment (Biegung)' }),
+    schalterZeile(eintrag, ort, { feld: 'sproede_zug', name: 'Risskraft (Zug)' }),
+    rechenwerteSatz(ort, 'sproede'),
   ];
 }
 

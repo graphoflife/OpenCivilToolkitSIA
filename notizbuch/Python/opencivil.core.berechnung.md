@@ -1,5 +1,5 @@
 ---
-erzeugt: c3dc99e890a2
+erzeugt: fcc22cac4ddb
 art: modul
 tags: [modul]
 ---
@@ -517,6 +517,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.sproedes_versagen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.pfahl.achse]]

@@ -129,7 +129,7 @@ const VORRAT = {
     "web/js/mw_bild.js?v=fe6b1dd858a1",
     "web/js/mw_querlasten.js?v=8801ec2f5b9f",
     "web/js/mw_zeichnung.js?v=4120ed9ea6c1",
-    "web/js/nachweise.js?v=361da22775b2",
+    "web/js/nachweise.js?v=3673778d15fb",
     "web/js/notizbuch.js?v=5079698154ff",
     "web/js/notizbuch_seite.js?v=639209806e79",
     "web/js/offline.js?v=1b6f6c615c08",
@@ -139,7 +139,7 @@ const VORRAT = {
     "web/js/pfahl.js?v=245cc486c073",
     "web/js/platte.js?v=016db10e2ffc",
     "web/js/platte_bilder.js?v=b428a919e5d2",
-    "web/js/plattenkapitel.js?v=0138a6f99945",
+    "web/js/plattenkapitel.js?v=1f02aece0505",
     "web/js/profilwahl.js?v=509ceecac884",
     "web/js/projekte.js?v=4cf72047989c",
     "web/js/python.js?v=6bf27e517723",
@@ -159,7 +159,7 @@ const VORRAT = {
     "web/js/qa_umriss.js?v=25a6cd0ebff3",
     "web/js/qa_vorlagen.js?v=e4a52d4e623c",
     "web/js/qa_zeichnung.js?v=45399ff68f92",
-    "web/js/querschnittsanalyse.js?v=955df38c9b5a",
+    "web/js/querschnittsanalyse.js?v=d9bcd5936cb8",
     "web/js/setzung.js?v=21db1c68db33",
     "web/js/sinnbilder.js?v=8028b5f7da5e",
     "web/js/sinnbilder_boeschung.js?v=e375c2d6f083",
@@ -169,8 +169,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=3385a39c0f84",
-    "web/kern/notizbuch.json?v=edf713c2074a",
-    "web/kern/quellen.json?v=c91600f19855"
+    "web/kern/notizbuch.json?v=b0d66a104010",
+    "web/kern/quellen.json?v=33c96e6627c8"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

@@ -25,6 +25,7 @@ from opencivil.nachweis.resistenzlinie import SCHRITTE, SCHRITTE_SUCHE
 from opencivil.nachweis.verformung import Vergroesserungsfaktor, Verformung, Verformungsfall
 from opencivil.nachweis.kennzahlen import Plattenkennzahlen
 from opencivil.nachweis.sproedes_versagen import SproedesVersagen
+from opencivil.nachweis.sproedes_versagen_zug import SproedesVersagenZug
 from opencivil.nachweis.querkraft import Querkraft, Querkraftfall
 from opencivil.nachweis.querkraft_buegel import QuerkraftMitBuegeln
 from opencivil.nachweis.querkraft_ohne_buegel import QuerkraftOhneBuegel
@@ -152,8 +153,8 @@ def _lagennachweise(eintrag: QuerschnittEintrag, querschnitt: Plattenquerschnitt
                     richtung: Richtung, nachweis: BiegungNormalkraft,
                     aufbau: Aufbau, teil: Bauteil) -> None:
     """
-    Die Nachweise je x-Lage: sproedes Versagen, Zwaengung auf Biegung und
-    auf Normalkraft, Duktilitaet.
+    Die Nachweise je x-Lage: sproedes Versagen unter Biegung und unter Zug,
+    Zwaengung auf Biegung und auf Normalkraft, Duktilitaet.
 
     Die x-Lagen von unten nach oben; in die Zusammenfassung kommt die
     unguenstigere. Ausgeschaltet heisst still -- gerechnet wird trotzdem,
@@ -164,7 +165,8 @@ def _lagennachweise(eintrag: QuerschnittEintrag, querschnitt: Plattenquerschnitt
     nachgewiesen und steht nicht in der Tabelle. Bis dahin bekam sie ein
     Urteil «ohne Bewehrung → kein Nachweis», das als nicht erfuellt zaehlte --
     eine Platte nur mit unterer Bewehrung galt so als nicht erfuellt. Die
-    Zwaengung auf Normalkraft waehlt ihre Lagen selbst und prueft jede.
+    Zwaengung auf Normalkraft und das sproede Versagen unter Zug waehlen
+    ihre Lagen selbst und pruefen jede.
     """
     lagen = [l.nummer for l in querschnitt.lagen if l.richtung is richtung and l.vorhanden]
     if not lagen:
@@ -174,6 +176,9 @@ def _lagennachweise(eintrag: QuerschnittEintrag, querschnitt: Plattenquerschnitt
     sproede = SproedesVersagen(querschnitt, richtung, lagen, nachweis)
     sproede.still = not eintrag.sproede
     aufbau.eintragen(teil, "sproede", kennung_x, sproede)
+    zug = SproedesVersagenZug(querschnitt, richtung)
+    zug.still = not eintrag.sproede_zug
+    aufbau.eintragen(teil, "sproede_zug", kennung_x, zug)
 
     biegung = ZwaengungBiegung(
         querschnitt, richtung, lagen,

@@ -1,11 +1,11 @@
 ---
-erzeugt: 282f920fbaf1
+erzeugt: 7aff0f00bb1c
 art: formel
 tags: [formel]
-normstelle: "SIA 262:2025, 4.4.2.3.4, Tabelle 17"
+normstelle: ["SIA 262:2025, 4.4.2.3.4, Tabelle 17", "SIA 262:2025, 4.3.1.2"]
 ---
-> [!info] Normstelle
-> SIA 262:2025, 4.4.2.3.4, Tabelle 17
+> [!info] Normstellen
+> SIA 262:2025, 4.4.2.3.4, Tabelle 17 · SIA 262:2025, 4.3.1.2
 
 $$
 N_{Riss} = \frac{h_{eff}}{2} \cdot b \cdot f_{ct,eff}
@@ -29,11 +29,12 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.mindestbewehrung#Rissnormalkraft|Rissnormalkraft._protokoll_ansatz]]
+- [[opencivil.nachweis.mindestbewehrung#protokoll_rissnormalkraft|protokoll_rissnormalkraft]]
 
 ## Themen
 
 - [[Zwängung auf Normalkraft]]
+- [[Sprödes Versagen unter Zug]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 
@@ -42,4 +43,6 @@ $$
 Die Zugkraft, bei der eine Zwängung den Querschnitt reissen lässt: die
 wirksame Zugfestigkeit über die halbe rissaktive Dicke. Jede der beiden
 Lagen, oben und unten, übernimmt die Hälfte – die Kraft ihrer Seite. Diese
-Kraft muss die Lage aufnehmen können, siehe [[Aufnehmbare Risskraft]].
+Kraft muss die Lage aufnehmen können: bei der Zwängung mit ihrer zulässigen
+Spannung, siehe [[Aufnehmbare Risskraft]], gegen sprödes Versagen mit
+$f_{yd}$, siehe [[Zugwiderstand der Lage]].

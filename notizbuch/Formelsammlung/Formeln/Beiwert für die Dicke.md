@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a8d18f05791
+erzeugt: b032ecbab9b1
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.4.1.3, (100)"
@@ -52,6 +52,7 @@ $$
 
 - [[Zwängung auf Normalkraft]]
 - [[Sprödes Versagen]]
+- [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Biegung]]
 - [[Sprödes Versagen je Richtung]]
 - [[Spannung-Dehnung-Analyse]]

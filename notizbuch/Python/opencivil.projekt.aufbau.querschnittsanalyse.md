@@ -1,5 +1,5 @@
 ---
-erzeugt: c2d8aecf252d
+erzeugt: 2f87cf7a0b95
 art: modul
 tags: [modul]
 ---
@@ -84,8 +84,8 @@ def _stahlbeton(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalys
 Ein Querschnitt aus Stahlbeton nach SIA 262. Biegung und Normalkraft
 immer – ihre Eckwerte gehoeren dem Querschnitt. Querkraft und Torsion,
 sobald ein Lastfall sie hat oder die Laengszugkraft zaehlt. Duktilitaet,
-sproedes Versagen und die Zwaengungen immer, still, wenn ausgeschaltet
-– wie bei der Platte. Ebenso die Stahlspannungen, sobald es Lastfaelle
+sproedes Versagen unter Biegung und unter Zug und die Zwaengungen immer,
+still, wenn ausgeschaltet – wie bei der Platte. Ebenso die Stahlspannungen, sobald es Lastfaelle
 gibt ([[opencivil.projekt.aufbau.kern#spannungsnachweise|spannungsnachweise]]), und
 das Knicken, sobald ein Fall eingeschaltet ist.
 
@@ -269,6 +269,7 @@ seine Art fuer die Sorte nicht, fehlt die Wahl noch ([[opencivil.querschnitt.spa
 - [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.nachweis.schiefe_biegung]]
 - [[opencivil.nachweis.schubwandnachweis]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.kern]]

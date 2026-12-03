@@ -1,5 +1,5 @@
 ---
-erzeugt: 1e64a35645d9
+erzeugt: 03559bdf5d4f
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 2.4.2.5, (4)", "SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10"]
@@ -56,6 +56,8 @@ $$
 - [[Spannung in der Durchstanzbewehrung]]
 - [[Widerstand der Bügel]]
 - [[Widerstand der Wendel]]
+- [[Zugwiderstand der Bewehrung]]
+- [[Zugwiderstand der Lage]]
 - [[Zulässige Stahlspannung]]
 
 ## Im Code

@@ -195,7 +195,7 @@ def pruefprojekt() -> Projekt:
     p.mauerwerk("MK")
     decke = p.platte("Decke", h=300, x=[18, 12], x_zulage=[12, 0], y=[12, 12],
                      rissanforderung="erhoeht", duktilitaet=True, sproede=True,
-                     zwaengung=True, zwaengung_begrenzt=True,
+                     sproede_zug=True, zwaengung=True, zwaengung_begrenzt=True,
                      zwaengung_biegung=True)
     decke.querkraftbewehrung.durchmesser = 8.0
     decke.querkraftbewehrung.art_y = Linienart.ANZAHL
@@ -796,7 +796,7 @@ def _kastentraeger(kennung: str) -> QuerschnittsanalyseEintrag:
     a = QuerschnittsanalyseEintrag(
         kennung=kennung, name="Kastenträger",
         rechenarten={"b1": "block"},
-        laengszugkraft=True, duktilitaet=True, sproede=True,
+        laengszugkraft=True, duktilitaet=True, sproede=True, sproede_zug=True,
         rissanforderung="erhoeht", zwaengung=True, zwaengung_begrenzt=True,
         zwaengung_biegung=True, zwaengung_biegung_kriechzahl=1.0)
     a.polygon([[0, 0], [800, 0], [800, 600], [0, 600]], material="b1")

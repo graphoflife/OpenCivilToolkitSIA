@@ -1,5 +1,5 @@
 ---
-erzeugt: 16aeea49b40a
+erzeugt: 0f1567413a2c
 art: modul
 tags: [modul]
 ---
@@ -217,6 +217,19 @@ und wird dem abgezogen, in dem es liegt, wie in der Interaktion. Mit
 `randzone` (in m) nur der Beton bis zu diesem Abstand vom Rand des
 Bauteils ([[opencivil.querschnitt.randzone#flaechen_am_rand|flaechen_am_rand]]).
 
+### risskraft_des_querschnitts
+
+```python
+def risskraft_des_querschnitts(p: Protokoll, e: Eingaben, werte: Zwischenwerte, analyse: Querschnittsanalyse, *, begrenzt: bool, referenz: str) -> Wert
+```
+
+Rissaktive Dicke, wirksame Zugfestigkeit je Beton und die Risskraft des
+ganzen Querschnitts, hergeleitet – fuer die Zwaengung auf Normalkraft und
+das sproede Versagen unter Zug
+([[opencivil.nachweis.sproedes_versagen_zug#SproedesVersagenZugQA|SproedesVersagenZugQA]]).
+`begrenzt` laesst bei massigen Bauteilen nur den Beton am Rand
+mitwirken; `referenz` steht an der Risskraft.
+
 ### RissnormalkraftQA
 
 ```python
@@ -230,14 +243,6 @@ Der ganze Querschnitt reisst: seine Risskraft gegen alle Staebe zusammen.
 ```python
 def pruefe(self, e: Eingaben, p: Protokoll)
 ```
-
-#### RissnormalkraftQA._risskraft
-
-```python
-def _risskraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte) -> Wert
-```
-
-Rissaktive Dicke, wirksame Zugfestigkeit je Beton und die Risskraft.
 
 ### ZwaengungBiegungQA
 
@@ -276,6 +281,7 @@ findet, liegt jenseits der Grenze: der Stahl fliesst dort laengst.
 - `GRENZ_SCHRANKE = 1e-07` – Wann das Moment der Zwaengung auf Biegung gefunden ist: wie nahe der erste gezogene Stab seiner Grenze kommen muss, als Teil von ihr.
 - `REFERENZ_SPANNSTAHL = 'SIA 262:2025, 4.4.2.3.10'` – Wo die Norm den Spannstahl in der Rissbreite mitzaehlen laesst: sein Spannungszuwachs gegen die zulaessige Stahlspannung, seine Spannung gegen f_pd.
 - `RANDZONE = 'Massiges Bauteil: es wirkt nur der Beton bis 250 mm vom Rand mit, un…` – Was die Begrenzung fuer massige Bauteile aendert – im Bericht.
+- `RISSAKTIVE_DICKE = 'Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden…` – Wie dick der gezeichnete Querschnitt unter Zug reisst – im Bericht.
 
 ## Braucht
 
@@ -307,11 +313,12 @@ findet, liegt jenseits der Grenze: der Stahl fliesst dort laengst.
 
 ## Gebraucht von
 
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 
 ## Formeln aus diesem Modul
 
 - [[Aufnehmbare Risskraft]] · `RissnormalkraftQA.pruefe`
 - [[Moment der Bewehrung bei zulässiger Stahlspannung]] · `ZwaengungBiegungQA._protokoll_ansatz`
-- [[Rissaktive Dicke des gezeichneten Querschnitts]] · `RissnormalkraftQA._risskraft`
-- [[Risskraft des ganzen Querschnitts]] · `RissnormalkraftQA._risskraft`
+- [[Rissaktive Dicke des gezeichneten Querschnitts]] · `risskraft_des_querschnitts`
+- [[Risskraft des ganzen Querschnitts]] · `risskraft_des_querschnitts`

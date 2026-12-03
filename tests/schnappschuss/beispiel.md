@@ -1,6 +1,6 @@
 # Beispiel
 
-188 Berechnungen ausgeführt, 299 Werte bestimmt.
+191 Berechnungen ausgeführt, 303 Werte bestimmt.
 
 ## Herleitung
 
@@ -5045,6 +5045,8 @@ $$
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt (α\_eff = 0.996), ausgeschaltet. N\_s,adm = 754 mm² · 500 N/mm² = 377.0 kN \< N\_Riss = 378.3 kN.
 
+> **Hinweis:** Sprödes Versagen unter Zug – 3. Lage: nicht erfüllt (α\_eff = 0.87), ausgeschaltet. N\_Rd = 754 mm² · 435 N/mm² = 327.8 kN \< N\_Riss = 378.3 kN.
+
 **Kennzahlen**
 
 | Kennzahl | Zeichen | Wert |
@@ -5433,6 +5435,8 @@ Alle geführten Nachweise sind erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Stütze (60 %) | $\alpha_{eff,\sigma,w,x,\text{Stütze (60 \%)}}$ | $3.03$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 2. Lage x | $\alpha_{eff,SV,2,x}$ | $5.57$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 3. Lage x | $\alpha_{eff,SV,3,x}$ | $1.89$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 2. Lage x | $\alpha_{eff,SZ,2,x}$ | $2.82$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 3. Lage x | $\alpha_{eff,SZ,3,x}$ | $0.87$ |  | berechnet |
 | Erfüllungsgrad Verformung – Feld | $\alpha_{eff,w,\text{Feld}}$ | $1.17$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 2. Lage x | $\alpha_{eff,ZB,2,x}$ | $6.49$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 3. Lage x | $\alpha_{eff,ZB,3,x}$ | $2.12$ |  | berechnet |
@@ -5473,6 +5477,7 @@ Alle geführten Nachweise sind erfüllt.
 | Erfüllungsgrad sprödes Versagen – Zug oben | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.18$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug rechts | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.45$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.46$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $1.12$ |  | berechnet |
 | Erfüllungsgrad Querkraft und Torsion – Feld | $\alpha_{eff,V,\text{Feld}}$ | $1.75$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug links | $\alpha_{eff,ZB,\text{Zug links}}$ | $2.00$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug oben | $\alpha_{eff,ZB,\text{Zug oben}}$ | $1.26$ |  | berechnet |
@@ -5510,6 +5515,7 @@ Alle geführten Nachweise sind erfüllt.
 | Erfüllungsgrad sprödes Versagen – Zug oben | $\alpha_{eff,Riss,\text{Zug oben}}$ | $4.68$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug rechts | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $5.36$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $4.68$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $5.53$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug links | $\alpha_{eff,ZB,\text{Zug links}}$ | $4.58$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug oben | $\alpha_{eff,ZB,\text{Zug oben}}$ | $4.02$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug rechts | $\alpha_{eff,ZB,\text{Zug rechts}}$ | $4.58$ |  | berechnet |

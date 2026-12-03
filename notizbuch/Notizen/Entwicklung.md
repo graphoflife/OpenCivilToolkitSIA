@@ -7,6 +7,39 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Sprödes Versagen unter Zug als eigener Nachweis
+
+SIA 262:2025, 4.3.1.2 verlangt, dass der Widerstand jede Rissbeanspruchung
+übertrifft, auch die auf Normalkraft. Geführt wurde nur das Rissmoment; die
+Risskraft hielt allein die Zwängung, gegen die zulässige Spannung – bei
+normaler Anforderung `f_yk`, also 15 % weniger Bewehrung als mit `f_yd`.
+Der Benutzer hat entschieden (2026-12-03): ein eigener Nachweis mit einem
+Schalter, nach Vorgabe aus.
+
+- **Wo:** `nachweis/sproedes_versagen_zug.py`, an der Platte je Lage der
+  Tragrichtung (`SproedesVersagenZug`, ein `Lagennachweis` wie die
+  Zwängung), am gezeichneten Querschnitt alle Stäbe zusammen, jeder Stahl
+  mit seinem `f_yd` (`SproedesVersagenZugQA`). Der Schalter heisst
+  `sproede_zug` und steht im Fenster «Sprödes Versagen» als zweite Zeile,
+  «Risskraft (Zug)»; die Kachel sagt «unter M», «unter N» oder «unter M und
+  N».
+- **Geteilt mit der Zwängung:** die Risskraft. Ihre Herleitung stand in den
+  Klassen der Zwängung; sie steht jetzt in zwei Funktionen,
+  `protokoll_rissnormalkraft` (Platte) und `risskraft_des_querschnitts`
+  (gezeichneter Querschnitt), beide mit der Normstelle des Aufrufers. Die
+  Begrenzung auf 500 mm gilt nur der Zwängung: sie gehört zur Rissbreite
+  (4.4.2.3.7), hier reisst immer die ganze Dicke.
+- **`f_yd` immer,** auch wenn die Tragsicherheit charakteristisch rechnet:
+  der Widerstand ist ein Bemessungswert.
+- **Spannglieder** zählen nicht mit, weder in `N_Riss` noch im Widerstand;
+  ein grauer Hinweis sagt es, siehe [[TODO]].
+- **Ausgeschaltet** rechnet er still weiter wie jeder Nachweis und steht,
+  wenn er nicht aufgeht, grau unter der Zusammenfassung. Im Startbeispiel
+  heisst das: «Sprödes Versagen unter Zug – 3. Lage: nicht erfüllt
+  (α_eff = 0.87), ausgeschaltet», oben ⌀12@150 = 754 mm², 327.8 kN gegen
+  378.3 kN.
+- Im vollen Beispiel eingeschaltet an der Decke und am Kastenträger.
+
 ## 2026-12-03 · Knicken: Vorgabe φ = 2, ein Satz zum Kriechen
 
 Die Verformung beim Knicken (e_2d) rechnete nach Vorgabe ohne Kriechen,

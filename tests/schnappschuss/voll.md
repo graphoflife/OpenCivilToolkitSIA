@@ -1,6 +1,6 @@
 # Voll
 
-1139 Berechnungen ausgeführt, 1836 Werte bestimmt.
+1150 Berechnungen ausgeführt, 1853 Werte bestimmt.
 
 ## Herleitung
 
@@ -1215,6 +1215,76 @@ $$
 
 $$
 \alpha_{eff,SV,3,x} = \frac{M_{Rd,x}(N_{Ed} = 0)_{3}}{M_{Riss}} = \frac{78.3\,\mathrm{kNm}}{41.4\,\mathrm{kNm}} = 1.89 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+Massgebend: 3. Lage (kleinster Erfüllungsgrad).
+
+### Sprödes Versagen unter Zug – x-Richtung
+
+**Rissaktive Plattendicke** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+h_{eff} = h = 300\,\mathrm{mm}
+$$
+
+**Beiwert für die Plattendicke** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot h_{eff}} = \frac{1}{1 + 0.5 \cdot 0.3} = 0.87 \quad \left(h_{eff}\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.87 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.52\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft der gezogenen Querschnittshälfte** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+N_{Riss} = \frac{h_{eff}}{2} \cdot b \cdot f_{ct,eff} = \frac{300\,\mathrm{mm}}{2} \cdot 1000\,\mathrm{mm} \cdot 2.52\,\mathrm{N}/\mathrm{mm}^{2} = 378.3\,\mathrm{kN}
+$$
+
+#### Sprödes Versagen unter Zug – 2. Lage x
+
+**Bewehrung der Lage**
+
+$$
+A_{s,2,x} = A_{s,2,x,g} + A_{s,2,x,z} = 1696\,\mathrm{mm}^{2} + 754\,\mathrm{mm}^{2} = 2450\,\mathrm{mm}^{2}
+$$
+
+**Zugwiderstand der Lage** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+\begin{aligned}
+  N_{Rd,2,x} &= A_{s,2,x} \cdot f_{yd} \\
+  &= 2450\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 1065.4\,\mathrm{kN} \quad \ge \quad N_{Riss} = 378.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,SZ,2,x} = \frac{N_{Rd,2,x}}{N_{Riss}} = \frac{1065.4\,\mathrm{kN}}{378.3\,\mathrm{kN}} = 2.82 \quad \Rightarrow \quad \text{erfüllt}
+$$
+
+#### Sprödes Versagen unter Zug – 3. Lage x
+
+**Zugwiderstand der Lage** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+\begin{aligned}
+  N_{Rd,3,x} &= A_{s,3,x,g} \cdot f_{yd} \\
+  &= 754\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} \\
+  &= 327.8\,\mathrm{kN} \quad < \quad N_{Riss} = 378.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,SZ,3,x} = \frac{N_{Rd,3,x}}{N_{Riss}} = \frac{327.8\,\mathrm{kN}}{378.3\,\mathrm{kN}} = 0.87 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
 Massgebend: 3. Lage (kleinster Erfüllungsgrad).
@@ -7880,6 +7950,44 @@ $$
 $$
 
 Massgebend: Zug oben (kleinster Erfüllungsgrad).
+
+### Sprödes Versagen unter Zug
+
+**Rissaktive Dicke: die kleinere Abmessung** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[b;\ h\right] = \min\left[800\,\mathrm{mm};\ 600\,\mathrm{mm}\right] = 600\,\mathrm{mm}
+$$
+
+**Beiwert für die rissaktive Dicke, C30/37** *(SIA 262:2025, 4.4.1.3, (100))*
+
+$$
+k_t = \frac{1}{1 + 0.5 \cdot t} = \frac{1}{1 + 0.5 \cdot 0.6} = 0.769 \quad \left(t\ \text{in}\ \mathrm{m}\right)
+$$
+
+**Wirksame Zugfestigkeit** *(SIA 262:2025, 4.4.1.3, (99))*
+
+$$
+f_{ct,eff} = k_t \cdot f_{ctm} = 0.769 \cdot 2.9\,\mathrm{N}/\mathrm{mm}^{2} = 2.23\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Risskraft des ganzen Querschnitts** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+N_{Riss} = A_c \cdot f_{ct,eff} = 330000\,\mathrm{mm}^{2} \cdot 2.23\,\mathrm{N}/\mathrm{mm}^{2} = 736.2\,\mathrm{kN}
+$$
+
+**Zugwiderstand der Bewehrung** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+N_{Rd} = A_s \cdot f_{yd} = 2491\,\mathrm{mm}^{2} \cdot 435\,\mathrm{N}/\mathrm{mm}^{2} = 1082.9\,\mathrm{kN} \quad \ge \quad N_{Riss} = 736.2\,\mathrm{kN}
+$$
+
+**Erfüllungsgrad**
+
+$$
+\alpha_{eff,SZ} = \frac{N_{Rd}}{N_{Riss}} = \frac{1082.9\,\mathrm{kN}}{736.2\,\mathrm{kN}} = 1.47 \quad \Rightarrow \quad \text{erfüllt}
+$$
 
 ### Zwängung auf Normalkraft
 
@@ -41209,12 +41317,6 @@ $$
 t = \min\left[500\,\mathrm{mm};\ b;\ h\right]
 $$
 
-**Risskraft des ganzen Querschnitts** *(SIA 262:2025, 4.4.2.3.4, Tabelle 17)*
-
-$$
-N_{Riss} = A_c \cdot f_{ct,eff}
-$$
-
 **Linie 3: verschmiert, als Stäbe mit 150 mm Teilung**
 
 $$
@@ -41225,12 +41327,6 @@ $$
 
 $$
 N_{s,adm} = A_{s,1} \cdot \sigma_{s,adm,1} + A_{s,2} \cdot \sigma_{s,adm,2} + A_{s,3} \cdot \sigma_{s,adm,3} + A_{s,4} \cdot \sigma_{s,adm,4} + A_{s,5} \cdot \sigma_{s,adm,5}
-$$
-
-**Rissaktive Dicke: die kleinere Abmessung** *(SIA 262:2025, 4.4.1.3)*
-
-$$
-t = \min\left[b;\ h\right]
 $$
 
 **Aufnehmbare Risskraft** *(SIA 262:2025, Tabelle 17)*
@@ -41255,6 +41351,42 @@ $$
 
 $$
 M_{Riss} = f_{ct,eff} \cdot \frac{h^{2} \cdot b}{6}
+$$
+
+### Sprödes Versagen unter Zug
+
+Unter Zug reisst ein zu schwach bewehrter Querschnitt und versagt im selben Augenblick: die Kraft, die der Beton beim Reissen abgibt, kann die Bewehrung nicht übernehmen. Nachgewiesen wird darum, dass ihr Widerstand die Risskraft übertrifft – mit f\_yd, nicht mit der zulässigen Spannung der Zwängung. Die Begrenzung massiger Bauteile auf 500 mm gilt der Rissbreite (SIA 262:2025, 4.4.2.3.7), nicht dem Widerstand: hier reisst der ganze Querschnitt.
+
+Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe zusammen tragen seine Risskraft, jeder bis zu seinem f\_yd. Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden Rechtecks. Die Norm nimmt die kleinste Abmessung des gezogenen Teils: bei einem Rechteck dasselbe, bei anderen Formen ist es eine Annahme.
+
+**Rissaktive Plattendicke** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+h_{eff} = h
+$$
+
+**Zugwiderstand der Lage** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+N_{Rd,2,x} = A_{s,2,x} \cdot f_{yd}
+$$
+
+**Rissaktive Dicke: die kleinere Abmessung** *(SIA 262:2025, 4.4.1.3)*
+
+$$
+t = \min\left[b;\ h\right]
+$$
+
+**Risskraft des ganzen Querschnitts** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+N_{Riss} = A_c \cdot f_{ct,eff}
+$$
+
+**Zugwiderstand der Bewehrung** *(SIA 262:2025, 4.3.1.2)*
+
+$$
+N_{Rd} = A_s \cdot f_{yd}
 $$
 
 ### Zwängung auf Biegung
@@ -44659,6 +44791,7 @@ $$
 | Duktilität | 2. Lage | $\left(x/d\right)_{max} = 0.350$ | $\left(x/d\right)_{2} = 0.258$ | $1.36$ |
 | Risse: Zwängung Normalkraft | 3. Lage | $N_{s,adm,3,x} = 351.6\,\mathrm{kN}$ | $N_{Riss} = 378.3\,\mathrm{kN}$ | $0.93$ |
 | Sprödes Versagen | 3. Lage | $M_{Rd,x}(N_{Ed} = 0)_{3} = 78.3\,\mathrm{kNm}$ | $M_{Riss} = 41.4\,\mathrm{kNm}$ | $1.89$ |
+| Sprödes Versagen unter Zug | 3. Lage | $N_{Rd,3,x} = 327.8\,\mathrm{kN}$ | $N_{Riss} = 378.3\,\mathrm{kN}$ | $0.87$ |
 | Risse: Zwängung Biegung | 3. Lage | $M_{s,adm,3,x} = 78.7\,\mathrm{kNm}$ | $M_{Riss} = 41.4\,\mathrm{kNm}$ | $1.90$ |
 | Risse: Quasi-ständige Lastfälle | Feld (60 %) | $\sigma_{s,adm} = 381\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{s,x} = 176\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.16$ |
 | Risse: Quasi-ständige Lastfälle | Feld mit Druck (60 %) | $\sigma_{s,adm} = 381\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{s,x} = 105\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.62$ |
@@ -44673,6 +44806,8 @@ $$
 | Knicken | Wand | $N_{Rd,K} = 4452.9\,\mathrm{kN}$ | $N_{Ed} = 800.0\,\mathrm{kN}$ | $5.57$ |
 
 > **Warnung:** Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt. N\_s,adm = 754 mm² · 466 N/mm² = 351.6 kN \< N\_Riss = 378.3 kN.
+
+> **Warnung:** Sprödes Versagen unter Zug – 3. Lage: nicht erfüllt. N\_Rd = 754 mm² · 435 N/mm² = 327.8 kN \< N\_Riss = 378.3 kN.
 
 **Kennzahlen**
 
@@ -44726,6 +44861,8 @@ $$
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 1. Lage: nicht erfüllt (α\_eff = 0.99), ausgeschaltet. N\_s,adm = 262 mm² · 500 N/mm² = 130.9 kN \< N\_Riss = 131.8 kN.
 
+> **Hinweis:** Sprödes Versagen unter Zug – 1. Lage: nicht erfüllt (α\_eff = 0.86), ausgeschaltet. N\_Rd = 262 mm² · 435 N/mm² = 113.8 kN \< N\_Riss = 131.8 kN.
+
 **Kennzahlen**
 
 | Kennzahl | Zeichen | Wert |
@@ -44773,6 +44910,8 @@ $$
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt (α\_eff = 0.81), ausgeschaltet. N\_s,adm = 524 mm² · 500 N/mm² = 261.8 kN \< N\_Riss = 322.2 kN.
 
+> **Hinweis:** Sprödes Versagen unter Zug – 3. Lage: nicht erfüllt (α\_eff = 0.71), ausgeschaltet. N\_Rd = 524 mm² · 435 N/mm² = 227.7 kN \< N\_Riss = 322.2 kN.
+
 **Kennzahlen**
 
 | Kennzahl | Zeichen | Wert |
@@ -44818,6 +44957,8 @@ $$
 | Knicken | Wand | $N_{Rd,K} = 3410.9\,\mathrm{kN}$ | $N_{Ed} = 400.0\,\mathrm{kN}$ | $8.53$ |
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 2. Lage: nicht erfüllt (α\_eff = 0.91), ausgeschaltet. N\_s,adm = 524 mm² · 500 N/mm² = 261.8 kN \< N\_Riss = 287.4 kN.
+
+> **Hinweis:** Sprödes Versagen unter Zug – 2. Lage: nicht erfüllt (α\_eff = 0.79), ausgeschaltet. N\_Rd = 524 mm² · 435 N/mm² = 227.7 kN \< N\_Riss = 287.4 kN.
 
 **Kennzahlen**
 
@@ -44938,6 +45079,8 @@ $$
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt (α\_eff = 0.81), ausgeschaltet. N\_s,adm = 524 mm² · 500 N/mm² = 261.8 kN \< N\_Riss = 322.2 kN.
 
+> **Hinweis:** Sprödes Versagen unter Zug – 3. Lage: nicht erfüllt (α\_eff = 0.71), ausgeschaltet. N\_Rd = 524 mm² · 435 N/mm² = 227.7 kN \< N\_Riss = 322.2 kN.
+
 **Kennzahlen**
 
 | Kennzahl | Zeichen | Wert |
@@ -44991,6 +45134,7 @@ $$
 | Biegung und Normalkraft | Tragsicherheit, L7 bei x = 7.21 m | $M_{Rd} = 323.2\,\mathrm{kNm}$ | $M_{Ed} = 22.7\,\mathrm{kNm}$ | $14.22$ |
 | Duktilität | Zug links | $\left(x/d\right)_{max} = 0.350$ | $x/d = 0.168$ | $2.09$ |
 | Sprödes Versagen | Zug oben | $M_{Rd} = 207.6\,\mathrm{kNm}$ | $M_{Riss} = 116.7\,\mathrm{kNm}$ | $1.78$ |
+| Sprödes Versagen unter Zug | ganzer Querschnitt | $N_{Rd} = 1082.9\,\mathrm{kN}$ | $N_{Riss} = 736.2\,\mathrm{kN}$ | $1.47$ |
 | Risse: Zwängung Normalkraft | ganzer Querschnitt | $N_{s,adm} = 1032.4\,\mathrm{kN}$ | $N_{Riss} = 765.6\,\mathrm{kN}$ | $1.35$ |
 | Risse: Zwängung Biegung | Zug oben | $M_{s,adm} = 158.4\,\mathrm{kNm}$ | $M_{Riss} = 116.7\,\mathrm{kNm}$ | $1.36$ |
 | Risse: Quasi-ständige Lastfälle | Feld (60 %) | $\sigma_{s,adm,2} = 404\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 249\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.62$ |
@@ -45091,6 +45235,8 @@ $$
 | Risse: Quasi-ständige Lastfälle | Dauer | $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 65\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.65$ |
 
 > **Hinweis:** Duktilität – Zug unten: Spannstahl Y1860 in der Zugzone – die Regel gilt für Betonstahl der Klassen B und C → kein Nachweis über x/d. Umlagern nur mit einem Nachweis des Verformungsvermögens (SIA 262:2025, 4.1.4.2.6).
+
+> **Hinweis:** Sprödes Versagen unter Zug – ganzer Querschnitt: nicht erfüllt (α\_eff = 0.54), ausgeschaltet. N\_Rd = 415.2 kN \< N\_Riss = 773.3 kN.
 
 > **Hinweis:** Risse: Zwängung Normalkraft – ganzer Querschnitt: nicht erfüllt (α\_eff = 0.62), ausgeschaltet. N\_s,adm = 477.5 kN \< N\_Riss = 773.3 kN.
 
@@ -47542,6 +47688,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Stütze (60 %) | $\alpha_{eff,\sigma,w,x,\text{Stütze (60 \%)}}$ | $1.80$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 2. Lage x | $\alpha_{eff,SV,2,x}$ | $5.57$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 3. Lage x | $\alpha_{eff,SV,3,x}$ | $1.89$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 2. Lage x | $\alpha_{eff,SZ,2,x}$ | $2.82$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 3. Lage x | $\alpha_{eff,SZ,3,x}$ | $0.87$ |  | berechnet |
 | Erfüllungsgrad Verformung – Feld | $\alpha_{eff,w,\text{Feld}}$ | $1.37$ |  | berechnet |
 | Erfüllungsgrad Verformung – Kragarm | $\alpha_{eff,w,\text{Kragarm}}$ | $1.14$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 2. Lage x | $\alpha_{eff,ZB,2,x}$ | $4.66$ |  | berechnet |
@@ -47612,6 +47760,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Rand (60 %) | $\alpha_{eff,\sigma,w,x,\text{Rand (60 \%)}}$ | $3.19$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 1. Lage x | $\alpha_{eff,SV,1,x}$ | $1.88$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 4. Lage x | $\alpha_{eff,SV,4,x}$ | $1.88$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 1. Lage x | $\alpha_{eff,SZ,1,x}$ | $0.86$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 4. Lage x | $\alpha_{eff,SZ,4,x}$ | $0.86$ |  | berechnet |
 | Erfüllungsgrad Verformung – Feld | $\alpha_{eff,w,\text{Feld}}$ | $0.79$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 1. Lage x | $\alpha_{eff,ZB,1,x}$ | $2.11$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 4. Lage x | $\alpha_{eff,ZB,4,x}$ | $2.11$ |  | berechnet |
@@ -47673,6 +47823,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Feld (60 %) | $\alpha_{eff,\sigma,w,x,\text{Feld (60 \%)}}$ | $3.04$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 2. Lage x | $\alpha_{eff,SV,2,x}$ | $2.80$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 3. Lage x | $\alpha_{eff,SV,3,x}$ | $2.23$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 2. Lage x | $\alpha_{eff,SZ,2,x}$ | $1.02$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 3. Lage x | $\alpha_{eff,SZ,3,x}$ | $0.71$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 2. Lage x | $\alpha_{eff,ZB,2,x}$ | $2.26$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 3. Lage x | $\alpha_{eff,ZB,3,x}$ | $1.71$ |  | berechnet |
 | Vergrösserungsfaktor der Durchbiegung, Zug oben | $\omega_w'$ | $11.01$ |  | berechnet |
@@ -47734,6 +47886,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Rand (60 %) | $\alpha_{eff,\sigma,w,x,\text{Rand (60 \%)}}$ | $17.75$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 2. Lage x | $\alpha_{eff,SV,2,x}$ | $1.99$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 3. Lage x | $\alpha_{eff,SV,3,x}$ | $1.99$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 2. Lage x | $\alpha_{eff,SZ,2,x}$ | $0.79$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 3. Lage x | $\alpha_{eff,SZ,3,x}$ | $0.79$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 2. Lage x | $\alpha_{eff,ZB,2,x}$ | $1.88$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 3. Lage x | $\alpha_{eff,ZB,3,x}$ | $1.88$ |  | berechnet |
 | Vergrösserungsfaktor der Durchbiegung, Zug oben | $\omega_w'$ | $10.78$ |  | berechnet |
@@ -47809,6 +47963,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Feld (60 %) | $\alpha_{eff,\sigma,w,x,\text{Feld (60 \%)}}$ | $2.54$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 2. Lage x | $\alpha_{eff,SV,2,x}$ | $1.82$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 3. Lage x | $\alpha_{eff,SV,3,x}$ | $2.16$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 2. Lage x | $\alpha_{eff,SZ,2,x}$ | $1.02$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 3. Lage x | $\alpha_{eff,SZ,3,x}$ | $1.02$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 2. Lage x | $\alpha_{eff,ZB,2,x}$ | $2.05$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 3. Lage x | $\alpha_{eff,ZB,3,x}$ | $2.42$ |  | berechnet |
 | Vergrösserungsfaktor der Durchbiegung, Zug oben | $\omega_w'$ | $8.63$ |  | berechnet |
@@ -47866,6 +48022,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite x-Richtung – Feld (60 %) | $\alpha_{eff,\sigma,w,x,\text{Feld (60 \%)}}$ | $2.36$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 2. Lage x | $\alpha_{eff,SV,2,x}$ | $2.19$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – 3. Lage x | $\alpha_{eff,SV,3,x}$ | $1.54$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 2. Lage x | $\alpha_{eff,SZ,2,x}$ | $1.02$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – 3. Lage x | $\alpha_{eff,SZ,3,x}$ | $0.71$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 2. Lage x | $\alpha_{eff,ZB,2,x}$ | $2.42$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – 3. Lage x | $\alpha_{eff,ZB,3,x}$ | $1.71$ |  | berechnet |
 | Vergrösserungsfaktor der Durchbiegung, Zug oben | $\omega_w'$ | $11.01$ |  | berechnet |
@@ -47921,6 +48079,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad sprödes Versagen – Zug oben | $\alpha_{eff,Riss,\text{Zug oben}}$ | $1.78$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug rechts | $\alpha_{eff,Riss,\text{Zug rechts}}$ | $2.53$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $3.19$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $1.47$ |  | berechnet |
 | Moment der Längszugkraft um y – Feld | $\Delta M_y$ | $0$ | kNm | berechnet |
 | Moment der Längszugkraft um z – Feld | $\Delta M_z$ | $-52$ | kNm | berechnet |
 | Längszugkraft aus Querkraft und Torsion – Feld | $\Delta N$ | $664$ | kN | berechnet |
@@ -48056,6 +48215,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite – Zug (60 %) | $\alpha_{eff,\sigma,w,\text{Zug (60 \%)}}$ | $3.93$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug oben | $\alpha_{eff,Riss,\text{Zug oben}}$ | $5.37$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $5.37$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $2.12$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug oben | $\alpha_{eff,ZB,\text{Zug oben}}$ | $5.23$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug unten | $\alpha_{eff,ZB,\text{Zug unten}}$ | $5.23$ |  | berechnet |
 | Schwerpunkt, y | $y_S$ | $200$ | mm | berechnet |
@@ -48111,6 +48271,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Stahlspannung aus Rissbreite – Feld (60 %) | $\alpha_{eff,\sigma,w,\text{Feld (60 \%)}}$ | $9699.30$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug links | $\alpha_{eff,Riss,\text{Zug links}}$ | $11.59$ |  | berechnet |
 | Erfüllungsgrad sprödes Versagen – Zug unten | $\alpha_{eff,Riss,\text{Zug unten}}$ | $1.96$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $0.54$ |  | berechnet |
 | Erfüllungsgrad Querkraft und Torsion – Auflager | $\alpha_{eff,V,\text{Auflager}}$ | $1.30$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug links | $\alpha_{eff,ZB,\text{Zug links}}$ | $11.95$ |  | berechnet |
 | Erfüllungsgrad Zwängung auf Biegung – Zug oben | $\alpha_{eff,ZB,\text{Zug oben}}$ | $13.47$ |  | berechnet |
@@ -48259,6 +48420,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Grösste aufnehmbare Druckkraft | $N_{Rd}^{-}$ | $-28750$ | kN | berechnet |
 | Grösste aufnehmbare Zugkraft | $N_{Rd}^{+}$ | $0$ | kN | berechnet |
 | Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt | $\alpha_{eff,NR}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $0.00$ |  | berechnet |
 | Schwerpunkt, y | $y_S$ | $1429.3$ | mm | berechnet |
 | Schwerpunkt, z | $z_S$ | $429.3$ | mm | berechnet |
 | Fläche des Bruttoquerschnitts | $A$ | $1160000$ | mm² | berechnet |
@@ -48279,6 +48441,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Grösste aufnehmbare Druckkraft | $N_{Rd}^{-}$ | $-23200$ | kN | berechnet |
 | Grösste aufnehmbare Zugkraft | $N_{Rd}^{+}$ | $0$ | kN | berechnet |
 | Erfüllungsgrad Rissnormalkraft – ganzer Querschnitt | $\alpha_{eff,NR}$ | $0.00$ |  | berechnet |
+| Erfüllungsgrad sprödes Versagen unter Zug – ganzer Querschnitt | $\alpha_{eff,SZ}$ | $0.00$ |  | berechnet |
 | Schwerpunkt, y | $y_S$ | $1410.3$ | mm | berechnet |
 | Schwerpunkt, z | $z_S$ | $410.3$ | mm | berechnet |
 | Breite des Fundaments | $B$ | $8$ | m | Vorgabe |

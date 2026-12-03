@@ -1,5 +1,5 @@
 ---
-erzeugt: 3691681a7344
+erzeugt: b95a13a6a54c
 art: formel
 tags: [formel]
 ---
@@ -32,6 +32,7 @@ $$
 - [[Bewehrungsgehalt]]
 - [[Druckzonenhöhe aus dem Kräftegleichgewicht]]
 - [[Hilfsgrösse der Nulllinie]]
+- [[Zugwiderstand der Lage]]
 
 ## Im Code
 
@@ -42,6 +43,7 @@ $$
 - [[Verformung]]
 - [[Duktilität]]
 - [[Zwängung auf Normalkraft]]
+- [[Sprödes Versagen unter Zug]]
 - [[Zwängung auf Biegung]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->

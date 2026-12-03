@@ -1,5 +1,5 @@
 ---
-erzeugt: 94719abbece8
+erzeugt: 402046e14d76
 art: modul
 tags: [modul]
 ---
@@ -613,7 +613,8 @@ Geometrie ohne Vorgabe dahinter folgen – der Beton der Platte.
 - `zwaengung_begrenzt: bool = False` – Ob die rissaktive Dicke der Zwaengung auf Normalkraft hoechstens 500 mm betraegt.
 - `zwaengung_biegung: bool = False` – Ob die Zwaengung auf Biegung nachgewiesen wird – an der Platte je x-Lage, am gezeichneten Querschnitt je Richtung.
 - `zwaengung_biegung_kriechzahl: float = bereich(0.0, heisst='Kriechzahl φ', ab=0.0)` – Die Kriechzahl φ der Zwaengung auf Biegung: der Beton mit `E_cm/(1+φ)`, an der Platte als Wertigkeit `n = (E_s/E_cm)·(1+φ)`.
-- `sproede: bool = False` – Ob der Nachweis gegen sproedes Versagen gefuehrt wird.
+- `sproede: bool = False` – Ob das sproede Versagen unter Biegung nachgewiesen wird, mit dem Rissmoment.
+- `sproede_zug: bool = False` – Ob das sproede Versagen unter Zug nachgewiesen wird: `A_s·f_yd` gegen die Risskraft – an der Platte je x-Lage, am gezeichneten Querschnitt am ganzen Querschnitt ([[opencivil.nachweis.sproedes_versagen_zug]]). Ein eigener Schalter, Vorgabe aus (Benutzer, 2026-12-03).
 - `duktilitaet: bool = False` – Ob der Duktilitaetsnachweis gefuehrt wird. Ein Schalter fuer das Bauteil und nicht einer je Lage. An der Platte werden beide x-Lagen gerechnet – die obere traegt das Stuetz-, die untere das Feldmoment –, und in der Zusammenfassung steht die unguenstigere. Vier Schalter fuer einen Nachweis waren vier Gelegenheiten, den falschen zu vergessen; die Frage ist ohnehin, ob der Querschnitt sein Versagen ankuendigt, und die beantwortet die schlechtere Lage.
 - `x_d_max: float = x_d_grenze()` – Der Beiwert k der Grenze `x/d <= k * 435 N/mm^2 / f_yd` im Duktilitaetsnachweis. Bis 2026-11-14 war er selbst die Grenze; bei B500 sind beide gleich, darum heisst das Feld weiter so, und alte Dateien lesen sich ohne Umweg.
 - `knicken_wahl_verformung: KnickVerformungswahl = teil(KnickVerformungswahl, heisst='Knicken, Verformung (e_2d)')` – Womit die Ausmitte e_2d gerechnet wird – immer praezise ohne Vereinfachung ([[opencivil.nachweis.rechenwahl#Konstanten|VERFORMUNGSARTEN]]), Vorgabe Bemessungswerte.
