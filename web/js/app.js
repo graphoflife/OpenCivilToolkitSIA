@@ -56,12 +56,13 @@ let nachgereicht = false;
 
 function zustandsanzeige(text, art = '') {
   knoten.zustandsanzeige.textContent = text;
+  knoten.zustandsanzeige.title = text;
   knoten.zustandsanzeige.className = `zustandsanzeige ${art}`;
 }
 
 /**
- * Was oben rechts steht, und in welcher Farbe: ob eine Eingabe fehlt, wie
- * viele Nachweise nicht erfüllt sind -- und wie viele Bauteile und
+ * Was links neben «Rechnen» steht, und in welcher Farbe: ob eine Eingabe
+ * fehlt, wie viele Nachweise nicht erfüllt sind -- und wie viele Bauteile und
  * Materialien falsch sind oder wie vielen noch etwas fehlt. Was fehlt, ist
  * kein Fehler (Benutzer, 2026-11-19), aber auch nicht grün: «alle Nachweise
  * erfüllt» hiesse sonst auch, die Platte ohne Bewehrung sei nachgewiesen.

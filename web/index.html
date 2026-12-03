@@ -12,7 +12,7 @@
   <script defer src="vendor/katex/katex.min.js"></script>
   <!-- Versionsmarken: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
   <link rel="stylesheet" href="./css/10-grundlage.css?v=f496fbc524e7">
-  <link rel="stylesheet" href="./css/20-seite.css?v=c376bd18b480">
+  <link rel="stylesheet" href="./css/20-seite.css?v=c1e6482071bb">
   <link rel="stylesheet" href="./css/30-eingaben.css?v=5d4fb20d7583">
   <link rel="stylesheet" href="./css/40-bericht.css?v=8270c127ad8d">
   <link rel="stylesheet" href="./css/50-schmal.css?v=fd221b20ca93">
@@ -26,7 +26,7 @@
       "./js/ablage.js": "./js/ablage.js?v=84cbb1c2e67e",
       "./js/achsen.js": "./js/achsen.js?v=a5f20b4e355b",
       "./js/api.js": "./js/api.js?v=72c738369e99",
-      "./js/app.js": "./js/app.js?v=cfff424bbbea",
+      "./js/app.js": "./js/app.js?v=327234c6887d",
       "./js/apps.js": "./js/apps.js?v=b428ebbaf445",
       "./js/arten.js": "./js/arten.js?v=5ccba1073a48",
       "./js/balkensystem.js": "./js/balkensystem.js?v=a92f760acb7d",
@@ -190,6 +190,10 @@
 <header class="kopfleiste">
   <div class="marke">Open<span>CivilToolkit</span><em>SIA</em></div>
 
+  <!-- Was die letzte Rechnung ergab, gleich links neben «Rechnen» (Benutzer,
+       2026-12-03; bis dahin rechts neben «Öffnen»). -->
+  <div id="zustandsanzeige" class="zustandsanzeige" role="status" aria-live="polite"></div>
+
   <div class="kopf-knoepfe">
     <button id="btn-rechnen" class="knopf knopf-haupt" title="Alle Nachweise rechnen">
       Rechnen
@@ -212,7 +216,6 @@
     </button>
   </div>
 
-  <div id="zustandsanzeige" class="zustandsanzeige" role="status" aria-live="polite"></div>
   <!-- Das Zahnrad: was selten gebraucht wird, etwa alles zurücksetzen (einstellungen.js). -->
   <button id="btn-einstellungen" class="knopf kopf-einstellungen" type="button"
           title="Einstellungen – etwa alles im Browser zurücksetzen" aria-label="Einstellungen"></button>

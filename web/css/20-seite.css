@@ -22,7 +22,7 @@
 .marke span { color: #6ea8fe; }               /* CivilToolkit in angenehmem Blau */
 .marke em    { color: #ff8a7a; font-style: normal; font-weight: 800; }
 
-.kopf-knoepfe { display: flex; gap: 6px; margin-left: auto; }
+.kopf-knoepfe { display: flex; gap: 6px; }
 
 .knopf {
   padding: 6px 12px;
@@ -56,7 +56,15 @@ a.knopf { display: inline-block; text-decoration: none; }
   background: var(--schlecht-hell); border-color: var(--schlecht); color: var(--schlecht);
 }
 
-.zustandsanzeige { font-size: 12px; color: rgba(255,255,255,.75); min-width: 140px; text-align: right; }
+/* Der Stand der letzten Rechnung steht links neben «Rechnen» und schiebt
+   die Knöpfe nach rechts. Ist das Fenster schmal, bricht er um, in höchstens
+   drei Zeilen -- so viele passen in die Leiste; den ganzen Satz nennt dann
+   der Titel (app.js). */
+.zustandsanzeige {
+  margin-left: auto; min-width: 140px; text-align: right;
+  font-size: 12px; line-height: 1.25; color: rgba(255,255,255,.75);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+}
 .zustandsanzeige.ist-fehler { color: #ff9c90; font-weight: 600; }
 .zustandsanzeige.ist-gut    { color: #7ee0aa; }
 /* Das Zahnrad ganz rechts (einstellungen.js): ein Zeichen statt eines Worts. */
