@@ -28,8 +28,8 @@
  */
 
 import {
-  beschreibung, bezeichnung, erklaerung, feld, hakenSchalter, mitBild, panel, wahlBlock,
-  wahlSchalter,
+  beschreibung, bezeichnung, erklaerung, feld, hakenSchalter, mitBild, panel, vorgabefelder,
+  vorgabetitel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
@@ -184,40 +184,22 @@ const HILFE = {
 };
 
 /**
- * Die Spalten eines Lastfalls. `zweiachsig`: nur bei schiefer Biegung --
- * einachsig zählen M_z und V_y nicht, also stehen sie auch nicht da.
- * `torsion`: was eine Blechverbunddecke nicht trägt, wie M_z und V_y.
+ * Die Spalten der Fälle einer Analyse, wie der Kern sie nennt
+ * (`LASTFALLSPALTEN` und `GEBRAUCHSSPALTEN` in
+ * opencivil/projekt/qa_lastfaelle.py; bis 2026-12-03 standen sie hier):
+ * einachsig ohne M_z und V_y. Was eine Blechverbunddecke nicht trägt
+ * (5.4.1.1), steht nur, solange einer der `faelle` dort noch eine Zahl hat
+ * (`nur_mit_zahl`) -- der Kern meldet sie gelb, und hier lässt sie sich
+ * löschen.
  */
-const SPALTEN = [
-  { feld: 'N_Ed', symbol: 'N', schritt: 50, titel: 'Normalkraft in kN – Zug positiv' },
-  { feld: 'M_y_Ed', symbol: 'M_y', schritt: 10, titel: 'Moment um y in kNm – positiv: Zug unten' },
-  {
-    feld: 'M_z_Ed', symbol: 'M_z', schritt: 10, zweiachsig: true,
-    titel: 'Moment um z in kNm – positiv: Zug links',
-  },
-  {
-    feld: 'V_y_Ed', symbol: 'V_y', schritt: 10, zweiachsig: true,
-    titel: 'Querkraft in y in kN – positiv nach rechts',
-  },
-  { feld: 'V_z_Ed', symbol: 'V_z', schritt: 10, titel: 'Querkraft in z in kN – positiv nach oben' },
-  {
-    feld: 'T_Ed', symbol: 'T', schritt: 5, torsion: true,
-    titel: 'Torsion in kNm – positiv im Gegenuhrzeigersinn',
-  },
-];
+function fallspalten(klasse, analyse, faelle) {
+  return vorgabefelder(klasse, { blechverbund: imBlechverbund(analyse), einachsig: !!analyse.einachsig })
+    .filter((s) => !s.nur_mit_zahl || faelle.some((fall) => fall[s.feld]));
+}
 
-/**
- * Die Spalten der Lastfälle einer Analyse. Eine Blechverbunddecke trägt
- * nur N, M_y und V_z (5.4.1.1): M_z, V_y und T stehen bei ihr nur da,
- * solange ein Lastfall dort noch eine Zahl hat -- der Kern meldet sie gelb,
- * und hier lässt sie sich löschen.
- */
-function spalten(analyse) {
-  if (imBlechverbund(analyse)) {
-    return SPALTEN.filter((s) => !(s.zweiachsig || s.torsion)
-      || analyse.lastfaelle.some((fall) => fall[s.feld]));
-  }
-  return SPALTEN.filter((s) => !(analyse.einachsig && s.zweiachsig));
+/** Der Titel einer Spalte: was sie ist, in ihrer Einheit, und ihr Vorzeichen. */
+function spaltentitel(klasse, s) {
+  return vorgabetitel({ ...s, beschreibung: `${s.beschreibung} in ${feldangabe(klasse, s.feld).einheit}` });
 }
 
 /** Was im Verbund unter den Werten je Material steht: der Beton rechnet immer gleich. */
@@ -388,7 +370,8 @@ function richtungstext(analyse) {
  * stehen in der Überschrift des Kapitels.
  */
 function lastfallKopf(analyse) {
-  return fallkopf(spalten(analyse).map((s) => span(s.symbol)), { schmal: 3 });
+  return fallkopf(fallspalten('qalastfall', analyse, analyse.lastfaelle).map((s) => span(s.zeichen)),
+    { schmal: 3 });
 }
 
 function lastfallZeile(analyse, index) {
@@ -399,9 +382,10 @@ function lastfallZeile(analyse, index) {
     liste: { kennung: analyse.kennung, pfad: 'lastfaelle', index },
     unten: (ausHolz(analyse) && [dauerSchalter(fall, aendern)])
       || (mitDuebeln(analyse) && [duebelzeile(fall, aendern)]) || null,
-    zahlen: spalten(analyse).map((s) => zahlfeld({
-      // Eine Last, die man leert, ist keine Last.
-      wert: fall[s.feld], schritt: s.schritt, titel: s.titel, leer: 0,
+    zahlen: fallspalten('qalastfall', analyse, analyse.lastfaelle).map((s) => zahlfeld({
+      // Eine Last, die man leert, ist keine Last: das sagt der Kern (`leer`).
+      wert: fall[s.feld], schritt: s.schritt, titel: spaltentitel('qalastfall', s), leer: s.leer,
+      angabe: feldangabe('qalastfall', s.feld),
       beiAenderung: (v) => aendern((x) => { x[s.feld] = v; }),
     })),
     schmal: 3,
@@ -699,11 +683,10 @@ const ORT = {
     // auch die aus einem Balkensystem.
     aus: (a) => [...a.lastfaelle, ...stellenVon(a)],
     vorlage: 'qagebrauchsfall',
-    spalten: (a) => spalten(a).filter((s) => ['N_Ed', 'M_y_Ed', 'M_z_Ed'].includes(s.feld))
-      .map((s) => ({
-        feld: s.feld, kopf: [s.symbol, s.feld === 'N_Ed' ? 'kN' : 'kNm'],
-        schritt: s.schritt, titel: (wort) => `${s.titel}, unter ${wort}er Einwirkung`,
-      })),
+    spalten: (a, faelle) => fallspalten('qagebrauchsfall', a, faelle).map((s) => ({
+      feld: s.feld, kopf: [s.zeichen, feldangabe('qagebrauchsfall', s.feld).einheit], schritt: s.schritt,
+      titel: (wort) => `${spaltentitel('qagebrauchsfall', s)}, unter ${wort}er Einwirkung`,
+    })),
   },
 };
 

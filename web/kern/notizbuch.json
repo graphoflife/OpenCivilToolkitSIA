@@ -11816,6 +11816,18 @@
       ]
     },
     {
+      "name": "opencivil.projekt.qa_lastfaelle",
+      "pfad": "Python/opencivil.projekt.qa_lastfaelle.md",
+      "art": "modul",
+      "kurz": "die Lastfaelle einer Querschnittsanalyse und die Spalten ihrer Maske.",
+      "stichworte": [
+        "QALastfallEintrag",
+        "QAGebrauchsfallEintrag",
+        "_spalten",
+        "_gruppe"
+      ]
+    },
+    {
       "name": "opencivil.projekt.querschnittsanalyse",
       "pfad": "Python/opencivil.projekt.querschnittsanalyse.md",
       "art": "modul",
@@ -11829,8 +11841,6 @@
         "StablinieEintrag",
         "SchubwandEintrag",
         "HilfslinieEintrag",
-        "QALastfallEintrag",
-        "QAGebrauchsfallEintrag",
         "QAGebrauchswahl",
         "QAGebrauchsliste",
         "QAKnickEintrag",

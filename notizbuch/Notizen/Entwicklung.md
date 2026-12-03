@@ -7,6 +7,38 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Die Spalten eines Lastfalls kommen aus dem Kern
+
+Welche Zahlen ein Lastfall der Querschnittsanalyse zeigt – N, M_y, M_z,
+V_y, V_z und T –, mit Zeichen, Schritt und Titel, stand als Liste in
+`querschnittsanalyse.js`. Jetzt nennt sie der Kern, wie seit dem Morgen
+die von Knicken und Kippen (Benutzer, 2026-12-03). Zu sehen ist dasselbe
+wie vorher.
+
+- **Neuer Ort:** Die beiden Fälle, der der Tragsicherheit und der unter
+  Gebrauchslast, ziehen mit ihren Spalten nach
+  `opencivil/projekt/qa_lastfaelle.py`; `querschnittsanalyse.py` wird
+  dadurch 54 Zeilen kürzer (930).
+- **Die Regeln:** Einachsig ohne M_z und V_y. Eine Blechverbunddecke trägt
+  nur N, M_y und V_z (SIA 264, 5.4.1.1): M_z, V_y und T stehen bei ihr nur,
+  solange ein Fall dort eine Zahl hat, damit man sie löschen kann – neu
+  sagt das ein Merkmal des Feldes, `nur_mit_zahl`, mit der Normstelle im
+  Titel. Was sie nicht trägt, steht einmal da
+  (`NICHT_IN_DER_BLECHDECKE`); die Warnung des Aufbaus liest dasselbe.
+- **Der Gebrauch** nimmt seine Spalten aus derselben Regel, nur N und die
+  Momente. Ob M_z bei einer Blechverbunddecke steht, entscheiden jetzt die
+  Fälle des Gebrauchs selbst, nicht mehr die der Tragsicherheit.
+- **Der Titel** setzt die Maske zusammen wie bisher: was die Zahl ist, in
+  der Einheit ihres Feldes, und ihr Vorzeichen – «Normalkraft in kN – Zug
+  positiv».
+
+Im Browser geprüft an «Jeder Nachweis einmal»: Kopf und Titel der
+Lastfälle und der Stahlspannung wie vorher; bei der hinterschnittenen
+Blechdecke steht M_z, weil ein Fall dort 3 kNm hat, und ihr Titel nennt
+jetzt den Grund.
+
+Nächster Kandidat: die Spalten eines Knickfalls im Stahlbeton, in [[TODO]].
+
 ## 2026-12-03 · Die Farben der Diagramme im Stil
 
 Seit dem Aufräumen am Morgen lasen die Bilder Weiss, Schrift, Blau und

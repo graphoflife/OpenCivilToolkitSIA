@@ -38,7 +38,8 @@ WAHLEN AUSSERHALB DER BESCHREIBUNG:
 Eine Gruppe kann sich nach etwas richten, das kein Feld ihres Eintrags ist
 (:attr:`Gruppe.stellungen`): die Spalten eines Falls von Knicken und Kippen
 nach der Bauweise, die der Kern aus der Zeichnung liest, und danach, ob die
-Analyse einachsig ist. Die Maske gibt der Gruppe dann diese Werte statt des
+Analyse einachsig ist; die eines Lastfalls danach, ob sie eine
+Blechverbunddecke ist. Die Maske gibt der Gruppe dann diese Werte statt des
 Eintrags. Ja und nein heissen im Katalog «true» und «false», wie in
 JavaScript.
 
@@ -132,6 +133,13 @@ class Feld:
     hiesse dort etwas, bei einer Knicklänge etwa gehalten.
     """
 
+    nur_mit_zahl: bool = False
+    """
+    Ob die Maske die Spalte nur zeigt, solange ein Fall dort eine Zahl hat:
+    was der Eintrag nach den Wahlen nicht trägt, etwa M_z einer
+    Blechverbunddecke -- die Zahl soll sich löschen lassen.
+    """
+
     def __post_init__(self) -> None:
         if self.fest and self.bis is None:
             raise ValueError(f"Das Feld {self.kurz} ist fest, aber ohne Zahl (bis).")
@@ -169,6 +177,8 @@ class Feld:
             angabe["fest"] = True
         if self.leer is not None:
             angabe["leer"] = self.leer
+        if self.nur_mit_zahl:
+            angabe["nur_mit_zahl"] = True
         return angabe
 
 

@@ -406,7 +406,7 @@ function gebrauchsKapitel(eintrag, ort, {
   const abgeleitet = !!liste.aus_tragsicherheit;
   const faelle = liste.faelle;
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, (e) => veraenderer(e[feld]));
-  const spalten = ort.gebrauch.spalten(eintrag);
+  const spalten = ort.gebrauch.spalten(eintrag, faelle);
 
   return [
     rissanforderungZeile(eintrag, ort),

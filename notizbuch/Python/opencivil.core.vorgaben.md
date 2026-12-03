@@ -1,5 +1,5 @@
 ---
-erzeugt: d1f6045494c4
+erzeugt: c14271ccb418
 art: modul
 tags: [modul]
 ---
@@ -51,7 +51,8 @@ Zahl der Beschreibung – η_a aus der Grundlage (Benutzer, 2026-11-27).
 Eine Gruppe kann sich nach etwas richten, das kein Feld ihres Eintrags ist
 ([[opencivil.core.vorgaben#Gruppe|Gruppe.stellungen]]): die Spalten eines Falls von Knicken und Kippen
 nach der Bauweise, die der Kern aus der Zeichnung liest, und danach, ob die
-Analyse einachsig ist. Die Maske gibt der Gruppe dann diese Werte statt des
+Analyse einachsig ist; die eines Lastfalls danach, ob sie eine
+Blechverbunddecke ist. Die Maske gibt der Gruppe dann diese Werte statt des
 Eintrags. Ja und nein heissen im Katalog «true» und «false», wie in
 JavaScript.
 
@@ -99,6 +100,7 @@ Eine Zahl, die ein Nachweis liest – in der Herleitung und in der Maske.
 - `bis_satz: str = ''` – Warum die Zahl höchstens [[opencivil.core.vorgaben#Feld|bis]] ist – der Satz, mit dem die Maske eine grössere abweist.
 - `fest: bool = False` – Ob die Wahlen die Zahl auf [[opencivil.core.vorgaben#Feld|bis]] festlegen: die Maske zeigt sie grau, und die Herleitung rechnet mit ihr statt mit der Zahl der Beschreibung ([[opencivil.core.vorgaben#Feld.vorgabe|vorgabe]]).
 - `leer: Optional[float] = None` – Was ein geleertes Feld in der Maske heisst – null bei einer Last: eine Last, die man leert, ist keine. `None`: es behält seine Zahl, denn null hiesse dort etwas, bei einer Knicklänge etwa gehalten.
+- `nur_mit_zahl: bool = False` – Ob die Maske die Spalte nur zeigt, solange ein Fall dort eine Zahl hat: was der Eintrag nach den Wahlen nicht trägt, etwa M_z einer Blechverbunddecke – die Zahl soll sich löschen lassen.
 
 #### Feld.vorgabe
 
@@ -201,4 +203,5 @@ Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.pfahl.pfahl]]
+- [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.stabilitaet]]

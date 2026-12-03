@@ -1,5 +1,5 @@
 ---
-erzeugt: 0c60dd64c669
+erzeugt: 0de66a49c1f5
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -268,6 +268,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.platte]] – eine Platte, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.profile]] – ein Stahlprofil, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.projekt]] – das Projekt als Ganzes.
+    - [[opencivil.projekt.qa_lastfaelle]] – die Lastfaelle einer Querschnittsanalyse und die Spalten ihrer Maske.
     - [[opencivil.projekt.querschnittsanalyse]] – ein gezeichneter Querschnitt, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.schubfluss]] – Schnitte und Lastfaelle des Schubflusses, wie beschrieben.
     - [[opencivil.projekt.setzung]] – eine Setzungsberechnung, wie die Oberflaeche sie beschreibt.

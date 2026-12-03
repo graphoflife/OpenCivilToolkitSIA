@@ -1,5 +1,5 @@
 ---
-erzeugt: e5c740f60092
+erzeugt: dfab13cca28c
 art: modul
 tags: [modul]
 ---
@@ -125,6 +125,7 @@ gaebe es die schon, bekommt er eine Nummer dazu.
 - [[opencivil.core.wert]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aus_system]]
+- [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.stabwerk.stellen]]

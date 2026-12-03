@@ -127,7 +127,7 @@ const VORRAT = {
     "web/js/mw_bild.js?v=fe6b1dd858a1",
     "web/js/mw_querlasten.js?v=8801ec2f5b9f",
     "web/js/mw_zeichnung.js?v=4120ed9ea6c1",
-    "web/js/nachweise.js?v=d5b0dda71888",
+    "web/js/nachweise.js?v=636c345cb525",
     "web/js/notizbuch.js?v=5079698154ff",
     "web/js/notizbuch_seite.js?v=639209806e79",
     "web/js/offline.js?v=1b6f6c615c08",
@@ -157,7 +157,7 @@ const VORRAT = {
     "web/js/qa_umriss.js?v=25a6cd0ebff3",
     "web/js/qa_vorlagen.js?v=e4a52d4e623c",
     "web/js/qa_zeichnung.js?v=45399ff68f92",
-    "web/js/querschnittsanalyse.js?v=8512610ee8d1",
+    "web/js/querschnittsanalyse.js?v=bd63b7286f59",
     "web/js/setzung.js?v=21db1c68db33",
     "web/js/sinnbilder.js?v=a89e1a5781bc",
     "web/js/sinnbilder_boeschung.js?v=e375c2d6f083",
@@ -167,8 +167,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=3385a39c0f84",
-    "web/kern/notizbuch.json?v=a879550e56f1",
-    "web/kern/quellen.json?v=3875293dee96"
+    "web/kern/notizbuch.json?v=c1a43adabed5",
+    "web/kern/quellen.json?v=929f563e95bc"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

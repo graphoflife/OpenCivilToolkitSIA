@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c4c3cd3b37f
+erzeugt: 2ff448f57056
 art: modul
 tags: [modul]
 ---
@@ -668,6 +668,7 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.profile]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.schubfluss]]
 - [[opencivil.projekt.setzung]]

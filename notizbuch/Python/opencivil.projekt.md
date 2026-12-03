@@ -1,5 +1,5 @@
 ---
-erzeugt: 526f29785fea
+erzeugt: 10335413c184
 art: modul
 tags: [modul]
 ---
@@ -111,6 +111,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.platte]] – eine Platte, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.profile]] – ein Stahlprofil, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.projekt]] – das Projekt als Ganzes.
+- [[opencivil.projekt.qa_lastfaelle]] – die Lastfaelle einer Querschnittsanalyse und die Spalten ihrer Maske.
 - [[opencivil.projekt.querschnittsanalyse]] – ein gezeichneter Querschnitt, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.schubfluss]] – Schnitte und Lastfaelle des Schubflusses, wie beschrieben.
 - [[opencivil.projekt.setzung]] – eine Setzungsberechnung, wie die Oberflaeche sie beschreibt.

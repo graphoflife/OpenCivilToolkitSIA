@@ -31,6 +31,7 @@ from opencivil.projekt.querschnittsanalyse import (
     QuerschnittsanalyseEintrag, SchubwandEintrag, StabEintrag, StablinieEintrag,
 )
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
+from opencivil.projekt.qa_lastfaelle import NICHT_IN_DER_BLECHDECKE
 from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.nachweis.qa_blechverbund import (
     EINE_RICHTUNG, BlechBiegungQA, BlechSchubQA, KennzahlenBlechQA,
@@ -298,7 +299,7 @@ def _blechverbund(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanal
     if any(l.V_z for l in lastfaelle):
         aufbau.eintragen(teil, "qa_blech_schub", eintrag.kennung,
                          BlechSchubQA(analyse, lastfaelle, kennzahlen))
-    quer = [l.name for l in lastfaelle if l.M_z or l.V_y or l.T]
+    quer = [l.name for l in lastfaelle if any(getattr(l, g) for g in NICHT_IN_DER_BLECHDECKE)]
     if quer:
         aufbau.warnen(teil.raum, f"{ort_von(eintrag)}, {', '.join(quer)}: {EINE_RICHTUNG}")
     aufbau.kennzahlen_eintragen(teil, kennzahlen)

@@ -16,13 +16,11 @@ und steht in [[Entwicklung]]. Die übrigen Einträge bleiben offen, bis er
 die Liste gelesen hat (Benutzer, 2026-12-03) – erst dann gelten ihre
 Vorschläge.
 
-- [ ] **Lastfälle der Querschnittsanalyse: die Spalten in den Kern?**
-      Zeichen, Schritt und Titel von N, M, V und T eines Lastfalls stehen
-      noch in `querschnittsanalyse.js` (`SPALTEN`), wie bis 2026-12-03 die
-      von Knicken und Kippen. Vorschlag: gleich umziehen wie diese
-      (`opencivil/projekt/stabilitaet.py`, `SPALTEN`); bei der
-      Blechverbunddecke bleibt eine Spalte, solange ein Fall dort eine Zahl
-      hat – das entscheidet weiter die Maske. Vorläufig unverändert.
+- [ ] **Knicken im Stahlbeton: die Spalten in den Kern?** Kopf und Titel
+      eines Knickfalls der Querschnittsanalyse (N_Ed, M_Ed,1, l, l_cr)
+      stehen noch in `querschnittsanalyse.js` (`knick`), wie bis
+      2026-12-03 die eines Lastfalls. Vorschlag: gleich umziehen wie diese
+      (`opencivil/projekt/qa_lastfaelle.py`). Vorläufig unverändert.
 - [ ] **App-Kacheln: kürzere Namen?** In den kleineren Kacheln braucht
       «Querschnittsanalyse» drei Zeilen («Quer-schnitts-analyse»), die
       anderen höchstens zwei. Vorschlag: so lassen, die Reihe ist nur so

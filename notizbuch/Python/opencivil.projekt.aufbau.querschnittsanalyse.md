@@ -1,5 +1,5 @@
 ---
-erzeugt: 0b3cce0f4436
+erzeugt: c2d8aecf252d
 art: modul
 tags: [modul]
 ---
@@ -274,6 +274,7 @@ seine Art fuer die Sorte nicht, fehlt die Wahl noch ([[opencivil.querschnitt.spa
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.querschnitt.abtrennen]]

@@ -8,7 +8,7 @@ Stahlprofile (:mod:`opencivil.projekt.profile`), Blechverbunddecken
 Spannglieder (:mod:`opencivil.projekt.spannglieder`), Schubwaende,
 Hilfslinien, die Schnitte und Faelle des Schubflusses
 (:mod:`opencivil.projekt.schubfluss`), die Wahl der Werkstoffgesetze, die
-Lastfaelle, die Faelle von Knicken und Kippen bei Stahl und Holz
+Lastfaelle (:mod:`opencivil.projekt.qa_lastfaelle`), die Faelle von Knicken und Kippen bei Stahl und Holz
 (:mod:`opencivil.projekt.stabilitaet`), beim Holz seine Feuchteklasse und die
 Schalter der Nachweise -- als eine speicherbare
 Datenklasse, wie die Platte in :mod:`opencivil.projekt.platte`. Dazu die
@@ -30,9 +30,7 @@ y nach rechts, z nach oben, alles in Millimetern -- so, wie gezeichnet und
 eingetippt wird. Schnittgroessen in kN und kNm. Umgerechnet wird beim Bauen.
 
 VORZEICHEN DER LASTFAELLE:
-N > 0 Zug. Ein positives Moment zieht auf der negativen Seite seiner Achse:
-M_y > 0 unten (wie bei der Platte), M_z > 0 links. V_y und V_z wirken in
-Achsrichtung, T im Gegenuhrzeigersinn.
+Stehen bei den Faellen (:mod:`opencivil.projekt.qa_lastfaelle`).
 
 WAS HIER NICHT GEPRUEFT WIRD:
 Ob die Polygone sich ueberlappen, ob ein Stab im Beton liegt: das prueft der
@@ -57,7 +55,7 @@ from opencivil.projekt.eintraege import (
     kleinste_neigung, spannungsfallnamen,
 )
 from opencivil.projekt.fallnamen import Fallnamen
-from opencivil.core.einheiten import KN, KNM, MM, MM2, N_PRO_MM2, M
+from opencivil.core.einheiten import MM, MM2, N_PRO_MM2, M
 from opencivil.material.holz import Feuchteklasse
 from opencivil.projekt.lesen import (
     ProjektFehler, bereich, einer_von, je_material, materialfeld, ort_von, stoffe_des_felds, teil,
@@ -66,6 +64,7 @@ from opencivil.projekt.aus_system import AusSystemEintrag
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.netz import Netz, Ort, neue_kennung
 from opencivil.projekt.profile import ProfilEintrag
+from opencivil.projekt.qa_lastfaelle import QAGebrauchsfallEintrag, QALastfallEintrag
 from opencivil.projekt.schubfluss import SchnittEintrag, SchubflussfallEintrag
 from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.projekt.stabilitaet import QAStabilitaetEintrag
@@ -237,59 +236,6 @@ class HilfslinieEintrag(Beschreibung):
     kennung: str = ""
     von: str = ""
     bis: str = ""
-
-
-@dataclass
-class QALastfallEintrag(Beschreibung):
-    """Ein Lastfall der Querschnittsanalyse -- kN und kNm, Vorzeichen siehe oben."""
-
-    IM_ORT = "Lastfall"
-
-    name: str
-    N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
-    M_y_Ed: float = bereich(0.0, heisst="Moment M_y,Ed", einheit=KNM)
-    M_z_Ed: float = bereich(0.0, heisst="Moment M_z,Ed", einheit=KNM)
-    V_y_Ed: float = bereich(0.0, heisst="Querkraft V_y,Ed", einheit=KN)
-    V_z_Ed: float = bereich(0.0, heisst="Querkraft V_z,Ed", einheit=KN)
-    T_Ed: float = bereich(0.0, heisst="Torsion T_Ed", einheit=KNM)
-    stossartig: bool = False
-    """
-    Nur beim Holz: ob die Einwirkung stossartig ist -- dann vergroessert
-    η_t = 1.4 seine Bemessungswerte (SIA 265:2012, 2.2.6). Stahlbeton und
-    Stahl kennen das nicht; ihr Lastfall rechnet ohne.
-    """
-
-    duebelzahl: Optional[int] = bereich(None, heisst="Dübel bis zum Momentennullpunkt", ab=0)
-    """
-    Nur im Verbund mit Kopfbolzenduebeln: wie viele Duebel zwischen diesem
-    Schnitt und dem naechsten Momentennullpunkt sitzen -- ``N`` in (29),
-    SIA 264:2014. Leer: noch keine Zahl.
-    """
-
-    L_e: Optional[float] = bereich(None, heisst="Länge L_e", einheit=M, ueber=0.0)
-    """
-    Nur im Verbund mit Kopfbolzenduebeln: der Abstand der Momentennullpunkte
-    in m, fuer (29). Leer: noch keiner.
-    """
-
-    aktiv: bool = True
-
-
-@dataclass
-class QAGebrauchsfallEintrag(Beschreibung):
-    """
-    Ein Lastfall unter Gebrauchslast -- wie ein Lastfall der Tragsicherheit,
-    ohne Querkraft und Torsion: begrenzt wird die Stahlspannung, und dafuer
-    zaehlen N und die Momente. kN und kNm, Vorzeichen siehe oben.
-    """
-
-    IM_ORT = "Lastfall"
-
-    name: str
-    N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
-    M_y_Ed: float = bereich(0.0, heisst="Moment M_y,Ed", einheit=KNM)
-    M_z_Ed: float = bereich(0.0, heisst="Moment M_z,Ed", einheit=KNM)
-    aktiv: bool = True
 
 
 @dataclass

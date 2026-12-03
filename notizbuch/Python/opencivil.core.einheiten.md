@@ -1,5 +1,5 @@
 ---
-erzeugt: 9ffda1e587d0
+erzeugt: dc97e7d74dd1
 art: modul
 tags: [modul]
 ---
@@ -543,6 +543,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
+- [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.schubfluss]]
 - [[opencivil.projekt.setzung]]

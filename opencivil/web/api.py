@@ -53,6 +53,9 @@ from opencivil.projekt.aufbau.kern import kennwertbereich
 from opencivil.projekt.aus_system import Stabwahl
 from opencivil.projekt.lesen import eintragsklassen, feldangaben, katalogname, wahl_von
 from opencivil.projekt.projekt import APPLISTEN, Projekt
+from opencivil.projekt.qa_lastfaelle import (
+    GEBRAUCHSSPALTEN, LASTFALLSPALTEN, QAGebrauchsfallEintrag, QALastfallEintrag,
+)
 from opencivil.projekt.querschnittsanalyse import SCHNITTE
 from opencivil.projekt.stabilitaet import SPALTEN as STABSPALTEN, QAStabilitaetEintrag
 from opencivil.querschnitt.bauweise import BEWEHRT
@@ -232,7 +235,9 @@ def _vorgaben() -> Dict[str, List[dict]]:
                                  (FachwerkmodellEintrag, fachwerkverfahren.VORGABEN),
                                  (MauerwerkEintrag, mauerwerkswand.VORGABEN),
                                  (BoeschungEintrag, boeschungswerk.VORGABEN),
-                                 (QAStabilitaetEintrag, STABSPALTEN))}
+                                 (QAStabilitaetEintrag, STABSPALTEN),
+                                 (QALastfallEintrag, LASTFALLSPALTEN),
+                                 (QAGebrauchsfallEintrag, GEBRAUCHSSPALTEN))}
 
 
 def katalog() -> dict:

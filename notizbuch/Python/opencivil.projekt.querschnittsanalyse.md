@@ -1,5 +1,5 @@
 ---
-erzeugt: a7d278639f76
+erzeugt: b9d1d162cee1
 art: modul
 tags: [modul]
 ---
@@ -15,7 +15,7 @@ Stahlprofile ([[opencivil.projekt.profile]]), Blechverbunddecken
 Spannglieder ([[opencivil.projekt.spannglieder]]), Schubwaende,
 Hilfslinien, die Schnitte und Faelle des Schubflusses
 ([[opencivil.projekt.schubfluss]]), die Wahl der Werkstoffgesetze, die
-Lastfaelle, die Faelle von Knicken und Kippen bei Stahl und Holz
+Lastfaelle ([[opencivil.projekt.qa_lastfaelle]]), die Faelle von Knicken und Kippen bei Stahl und Holz
 ([[opencivil.projekt.stabilitaet]]), beim Holz seine Feuchteklasse und die
 Schalter der Nachweise – als eine speicherbare
 Datenklasse, wie die Platte in [[opencivil.projekt.platte]]. Dazu die
@@ -43,9 +43,7 @@ eingetippt wird. Schnittgroessen in kN und kNm. Umgerechnet wird beim Bauen.
 
 ## VORZEICHEN DER LASTFAELLE
 
-N > 0 Zug. Ein positives Moment zieht auf der negativen Seite seiner Achse:
-M_y > 0 unten (wie bei der Platte), M_z > 0 links. V_y und V_z wirken in
-Achsrichtung, T im Gegenuhrzeigersinn.
+Stehen bei den Faellen ([[opencivil.projekt.qa_lastfaelle]]).
 
 
 ## WAS HIER NICHT GEPRUEFT WIRD
@@ -181,46 +179,6 @@ Zeichenfenster zu einer Flaeche machen.
 - `kennung: str = ''`
 - `von: str = ''`
 - `bis: str = ''`
-
-### QALastfallEintrag
-
-```python
-@dataclass
-class QALastfallEintrag(Beschreibung)
-```
-
-Ein Lastfall der Querschnittsanalyse – kN und kNm, Vorzeichen siehe oben.
-
-- `IM_ORT = 'Lastfall'`
-- `name: str`
-- `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
-- `M_y_Ed: float = bereich(0.0, heisst='Moment M_y,Ed', einheit=KNM)`
-- `M_z_Ed: float = bereich(0.0, heisst='Moment M_z,Ed', einheit=KNM)`
-- `V_y_Ed: float = bereich(0.0, heisst='Querkraft V_y,Ed', einheit=KN)`
-- `V_z_Ed: float = bereich(0.0, heisst='Querkraft V_z,Ed', einheit=KN)`
-- `T_Ed: float = bereich(0.0, heisst='Torsion T_Ed', einheit=KNM)`
-- `stossartig: bool = False` – Nur beim Holz: ob die Einwirkung stossartig ist – dann vergroessert η_t = 1.4 seine Bemessungswerte (SIA 265:2012, 2.2.6). Stahlbeton und Stahl kennen das nicht; ihr Lastfall rechnet ohne.
-- `duebelzahl: Optional[int] = bereich(None, heisst='Dübel bis zum Momentennullpunkt', ab=0)` – Nur im Verbund mit Kopfbolzenduebeln: wie viele Duebel zwischen diesem Schnitt und dem naechsten Momentennullpunkt sitzen – `N` in (29), SIA 264:2014. Leer: noch keine Zahl.
-- `L_e: Optional[float] = bereich(None, heisst='Länge L_e', einheit=M, ueber=0.0)` – Nur im Verbund mit Kopfbolzenduebeln: der Abstand der Momentennullpunkte in m, fuer (29). Leer: noch keiner.
-- `aktiv: bool = True`
-
-### QAGebrauchsfallEintrag
-
-```python
-@dataclass
-class QAGebrauchsfallEintrag(Beschreibung)
-```
-
-Ein Lastfall unter Gebrauchslast – wie ein Lastfall der Tragsicherheit,
-ohne Querkraft und Torsion: begrenzt wird die Stahlspannung, und dafuer
-zaehlen N und die Momente. kN und kNm, Vorzeichen siehe oben.
-
-- `IM_ORT = 'Lastfall'`
-- `name: str`
-- `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
-- `M_y_Ed: float = bereich(0.0, heisst='Moment M_y,Ed', einheit=KNM)`
-- `M_z_Ed: float = bereich(0.0, heisst='Moment M_z,Ed', einheit=KNM)`
-- `aktiv: bool = True`
 
 ### QAGebrauchswahl
 
@@ -658,6 +616,7 @@ Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.projekt.profile]]
+- [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.schubfluss]]
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.projekt.stabilitaet]]

@@ -36,7 +36,8 @@ from typing import Any, List, Optional, Tuple
 from opencivil.core.sprache import aufgezaehlt
 from opencivil.core.wert import kennung_aus
 from opencivil.projekt.aus_system import Stabwahl
-from opencivil.projekt.querschnittsanalyse import QALastfallEintrag, QuerschnittsanalyseEintrag
+from opencivil.projekt.qa_lastfaelle import QALastfallEintrag
+from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.projekt.staebe import Querschnittsart
 from opencivil.stabwerk.stellen import Stelle, Stellenherleitung, massgebende_stellen
 

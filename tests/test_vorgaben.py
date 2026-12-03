@@ -18,6 +18,7 @@ from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import Grundlage, Pfahlart, Spitze, Tragglied, Umrechnung
 from opencivil.projekt import Projekt
+from opencivil.projekt.qa_lastfaelle import LASTFALLSPALTEN, QALastfallEintrag
 from opencivil.projekt.stabilitaet import SPALTEN, STABILE, QAStabilitaetEintrag
 from opencivil.web.api import katalog
 
@@ -203,6 +204,53 @@ class TestKnickenUndKippen(unittest.TestCase):
                        for b in ("stahl", "holz"))
         self.assertEqual(holz["L_D"], "Kipplänge: Abstand der seitlichen Halterungen")
         self.assertIn("Druckgurt", stahl["L_D"])
+
+
+class TestLastfallspalten(unittest.TestCase):
+    """
+    Die Spalten eines Lastfalls der Querschnittsanalyse kommen aus dem Kern
+    (opencivil/projekt/qa_lastfaelle.py) -- bis 2026-12-03 standen sie mit
+    Zeichen und Titel in querschnittsanalyse.js.
+    """
+
+    def spalten(self, klasse, blechverbund, einachsig):
+        gruppe, = katalog()["vorgaben"][klasse]
+        return gruppe["felder"][f"{str(blechverbund).lower()}|{str(einachsig).lower()}"]
+
+    def test_die_spalten_von_bisher(self):
+        alle = ["N_Ed", "M_y_Ed", "M_z_Ed", "V_y_Ed", "V_z_Ed", "T_Ed"]
+        for klasse, einachsig, erwartet in (
+                ("qalastfall", False, alle), ("qalastfall", True, ["N_Ed", "M_y_Ed", "V_z_Ed", "T_Ed"]),
+                ("qagebrauchsfall", False, alle[:3]), ("qagebrauchsfall", True, alle[:2])):
+            with self.subTest(klasse=klasse, einachsig=einachsig):
+                self.assertEqual([f["feld"] for f in self.spalten(klasse, False, einachsig)], erwartet)
+
+    def test_die_titel_von_bisher(self):
+        """Was sie ist, in der Einheit ihres Feldes, und ihr Vorzeichen -- wie die Maske sie zusammensetzt."""
+        einheiten = katalog()["felder"]["qalastfall"]
+        titel = [f"{f['beschreibung']} in {einheiten[f['feld']]['einheit']} – {f['hinweis']}"
+                 for f in self.spalten("qalastfall", False, False)]
+        self.assertEqual(titel, [
+            "Normalkraft in kN – Zug positiv", "Moment um y in kNm – positiv: Zug unten",
+            "Moment um z in kNm – positiv: Zug links", "Querkraft in y in kN – positiv nach rechts",
+            "Querkraft in z in kN – positiv nach oben", "Torsion in kNm – positiv im Gegenuhrzeigersinn"])
+
+    def test_die_blechverbunddecke_zeigt_den_rest_nur_mit_zahl(self):
+        """Sie trägt N, M_y und V_z (5.4.1.1): M_z, V_y und T stehen, solange ein Fall dort eine Zahl hat."""
+        for klasse, quer in (("qalastfall", {"M_z_Ed", "V_y_Ed", "T_Ed"}), ("qagebrauchsfall", {"M_z_Ed"})):
+            for einachsig in (True, False):
+                with self.subTest(klasse=klasse, einachsig=einachsig):
+                    spalten = self.spalten(klasse, True, einachsig)
+                    self.assertEqual({f["feld"] for f in spalten if f.get("nur_mit_zahl")}, quer)
+                    self.assertTrue(all("5.4.1.1" in f["referenz"] for f in spalten if f.get("nur_mit_zahl")))
+
+    def test_einheit_des_feldes_und_leer_null(self):
+        """Eine Last, die man leert, ist keine Last."""
+        felder = {f.name: f for f in dataclasses.fields(QALastfallEintrag)}
+        for spalte in LASTFALLSPALTEN[0].felder(False, False):
+            with self.subTest(feld=spalte.kurz):
+                self.assertEqual(spalte.einheit, felder[spalte.kurz].metadata["bereich"].einheit)
+                self.assertEqual(spalte.leer, 0.0)
 
 
 if __name__ == "__main__":
