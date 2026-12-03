@@ -101,9 +101,11 @@ function uebersicht(a) {
   const lasten = [
     ...z.linien.flatMap((l) => l.lasten.map((last) => {
       const la = lastart(art, last.art);
-      const wert = last.wert_b === null || last.wert_b === undefined ? `${last.wert_a}` : `${last.wert_a} … ${last.wert_b}`;
+      const wert = last.wert_b === null || last.wert_b === undefined
+        ? `${last.wert_a}` : `${last.wert_a} … ${last.wert_b}`;
       const stelle = la.verteilt ? '' : ` bei ${last.stelle} %`;
-      return lastzeile(last, `auf ${l.kennung}`, `${la.beschriftung} ${wert} ${la.einheit}${stelle}${richtung(last, la.kraft)}`);
+      return lastzeile(last, `auf ${l.kennung}`,
+        `${la.beschriftung} ${wert} ${la.einheit}${stelle}${richtung(last, la.kraft)}`);
     })),
     ...z.knotenlasten.map((p) => {
       const la = knotenlastart(art, p.art);
@@ -158,7 +160,9 @@ function materialienInhalt(system) {
   const angabe = (feldname) => feldangabe(klasse, feldname);
   const gesperrt = (stoff, kurz) => {
     const wert = stoff ? zustand.loesung?.werte?.[kennwertId(stoff, kennwerte[stoff.art][kurz])] : null;
-    return el('span.bs-gesperrt', { text: wert ? wert.wert : '–', title: 'Vom Material des Projekts – zu ändern in der App «Materialien»' });
+    return el('span.bs-gesperrt', {
+      text: wert ? wert.wert : '–', title: 'Vom Material des Projekts – zu ändern in der App «Materialien»',
+    });
   };
   const ausDemProjekt = (m, setzen) => {
     const stoff = stoffe(m.art).find((s) => s.kennung === m.stoff);
@@ -193,7 +197,9 @@ function materialienInhalt(system) {
     const zellen = m.art === 'eigen' ? eigenes(m, setzen) : ausDemProjekt(m, setzen);
     return el('tr', {}, [
       ...zellen.map((z) => el('td', {}, [z])),
-      el('td.bs-benutzt', { text: benutzt.join(', ') || '–', title: benutzt.length ? `trägt ${benutzt.join(', ')}` : 'trägt keinen Stab' }),
+      el('td.bs-benutzt', {
+        text: benutzt.join(', ') || '–', title: benutzt.length ? `trägt ${benutzt.join(', ')}` : 'trägt keinen Stab',
+      }),
       el('td', {}, [el('button.weg', { type: 'button', text: '×', title: 'Material löschen', on: { click: weg } })]),
     ]);
   };
@@ -205,7 +211,8 @@ function materialienInhalt(system) {
     }));
   });
   const kopf = [['Material'], ['Art'], ...spalten.map((k) => [k.zeichen, angabe(k.kurz).einheit]), ['trägt'], ['']];
-  const fehlt = (stoffart) => `Im Projekt gibt es ${katalog('materialarten', stoffart, 'keinen')} – anlegen in der App «Materialien»`;
+  const fehlt = (stoffart) => `Im Projekt gibt es ${katalog('materialarten', stoffart, 'keinen')} – `
+    + 'anlegen in der App «Materialien»';
   return [
     system.stabmaterialien.length ? el('div.tabelle-huelle', {}, [el('table.bs-materialien', {}, [
       el('thead', {}, [el('tr', {}, kopf.map(([text, einheit]) => el('th', {}, [
@@ -283,7 +290,9 @@ function meldungenZu(system, q) {
  */
 function umrissBild(system, q, breite, hoehe) {
   const polygone = zustand.loesung?.zeichendaten?.[system.kennung]?.umrisse?.[q.kennung] || [];
-  const svg = svgEl('svg', { viewBox: `0 0 ${breite} ${hoehe}`, width: breite, height: hoehe, class: 'bs-umriss', 'aria-hidden': 'true' });
+  const svg = svgEl('svg', {
+    viewBox: `0 0 ${breite} ${hoehe}`, width: breite, height: hoehe, class: 'bs-umriss', 'aria-hidden': 'true',
+  });
   const punkte = polygone.flat();
   if (!punkte.length) {
     const namen = q.art === 'kennwerte'
@@ -301,7 +310,8 @@ function umrissBild(system, q, breite, hoehe) {
   const rand = 3;
   const m = Math.min((breite - 2 * rand) / Math.max(y1 - y0, 1e-9), (hoehe - 2 * rand) / Math.max(z1 - z0, 1e-9));
   const [oy, oz] = [(breite - m * (y1 - y0)) / 2, (hoehe - m * (z1 - z0)) / 2];
-  const d = polygone.map((poly) => `M${poly.map(([y, z]) => `${(oy + m * (y - y0)).toFixed(1)} ${(hoehe - oz - m * (z - z0)).toFixed(1)}`).join(' L')} Z`).join(' ');
+  const ort = ([y, z]) => `${(oy + m * (y - y0)).toFixed(1)} ${(hoehe - oz - m * (z - z0)).toFixed(1)}`;
+  const d = polygone.map((poly) => `M${poly.map(ort).join(' L')} Z`).join(' ');
   svg.append(svgEl('path', { d, 'fill-rule': 'evenodd', class: 'bs-umriss-flaeche' }));
   return svg;
 }
@@ -380,7 +390,9 @@ function querschnittZeile(system, q, i) {
       }),
       werte ? el('div.bs-kennwerte', { text: werte })
         : el('div.bs-qfehler', { text: fehler?.text || `${kennwertnamen(art)}: –`, title: fehler?.text || '' }),
-      el('div.bs-benutzt', { text: `${herkunftText(system, q)} · ${benutzt.length ? `trägt ${benutzt.join(', ')}` : 'trägt keinen Stab'}` }),
+      el('div.bs-benutzt', {
+        text: `${herkunftText(system, q)} · ${benutzt.length ? `trägt ${benutzt.join(', ')}` : 'trägt keinen Stab'}`,
+      }),
     ]),
     el('button.weg', { type: 'button', text: '×', title: 'Querschnitt löschen', on: { click: weg } }),
   ]);
@@ -403,7 +415,8 @@ function querschnittFenster(system, kennung) {
   const zeilen = [
     feld('Name', namensfeld({ wert: q.name, setzen: setzen('name'), titel: 'Name des Querschnitts' })),
     wahlBlock(`${kennwertnamen(art)} aus`, wahlSchalter({
-      werte: systemkatalog(art, 'querschnittsarten').map((x) => ({ wert: x.wert, beschriftung: x.kurz, titel: x.beschriftung })),
+      werte: systemkatalog(art, 'querschnittsarten')
+        .map((x) => ({ wert: x.wert, beschriftung: x.kurz, titel: x.beschriftung })),
       gewaehlt: q.art, titel: `Woher ${kennwertnamen(art)} kommen`,
       // Jede Art hat ihre eigenen Felder: umschalten heisst nur die Art
       // setzen, und wer zurückschaltet, findet ihre alten Zahlen (Benutzer,

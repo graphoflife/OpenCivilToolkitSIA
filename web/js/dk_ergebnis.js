@@ -90,7 +90,8 @@ function skala(werte, extrem) {
 /** Die Farbe eines Werts in der Skala. */
 function farbe(wert, { weit }) {
   const t = weit > 0 ? Math.max(-1, Math.min(1, wert / weit)) : 0;
-  return `color-mix(in srgb, var(${t < 0 ? '--feld-minus' : '--feld-plus'}) ${(100 * Math.abs(t)).toFixed(1)}%, var(--feld-null))`;
+  const ton = t < 0 ? '--feld-minus' : '--feld-plus';
+  return `color-mix(in srgb, var(${ton}) ${(100 * Math.abs(t)).toFixed(1)}%, var(--feld-null))`;
 }
 
 /** Damit jedes Bild seinen Verläufen eigene Namen gibt: sie gelten im ganzen Dokument. */
@@ -282,8 +283,9 @@ function linienlager(v, decke, ergebnis) {
       return [x + r * k * nb[0], y + r * k * nb[1]];
     };
     const punkte = [am(0, 0), ...l.stufen.flatMap(([ua, ub, r]) => [am(ua, r), am(ub, r)]), am(L, 0)];
-    const titel = l.stufen.filter((s) => s[1] > s[0]).map(([ua, ub, r, m]) => `${zahlText(ua, 2)} bis ${zahlText(ub, 2)} m: `
-      + `r = ${zahlText(r, STELLEN)} kN/m${l.eingespannt ? `, m = ${zahlText(m, STELLEN)} kNm/m` : ''}`);
+    const titel = l.stufen.filter((s) => s[1] > s[0]).map(([ua, ub, r, m]) =>
+      `${zahlText(ua, 2)} bis ${zahlText(ub, 2)} m: r = ${zahlText(r, STELLEN)} kN/m`
+      + (l.eingespannt ? `, m = ${zahlText(m, STELLEN)} kNm/m` : ''));
     heraus.push(mitTitel(svgEl('path', {
       d: `${punkte.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')} Z`,
       class: 'dk-lagerverlauf',
@@ -327,7 +329,8 @@ function lagerInhalt(decke, daten, ergebnis) {
     el('div.gb-bildhuelle', {}, [bild]),
     lagertabelle(ergebnis),
     el('p.karte-hinweis', {
-      text: `Im Bild je Linienlager die Kraft r über seine Länge: ${LAGERHINWEIS[daten.verfahren] || LAGERHINWEIS.streifen} `
+      text: 'Im Bild je Linienlager die Kraft r über seine Länge: '
+        + `${LAGERHINWEIS[daten.verfahren] || LAGERHINWEIS.streifen} `
         + 'Das Moment eines eingespannten Lagers steht mit dem Vorzeichen der Platte da: negativ, wo es oben zieht.',
     }),
   ];

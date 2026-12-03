@@ -139,7 +139,10 @@ class Bruttoriss:
 
     @property
     def beschriftung(self) -> str:
-        """Die Wahl in Worten, mit der Rechenart je Beton (:meth:`~opencivil.querschnitt.gesetzwahl.Rechenwahl.beschriftung`)."""
+        """
+        Die Wahl in Worten, mit der Rechenart je Beton
+        (:meth:`~opencivil.querschnitt.gesetzwahl.Rechenwahl.beschriftung`).
+        """
         return self.wahl.beschriftung(self.betone)
 
     @property

@@ -91,7 +91,8 @@ const mitStaeben = (g) => (g?.fachwerk?.staebe.length ? g.fachwerk : null);
 const nachSimp = (x) => x?.verfahren === 'simp';
 
 /** Wie das Verfahren heisst, in Worten des Kerns: «Ground Structure». */
-const verfahrenText = (wert) => katalog('fachwerkmodell', 'verfahren').find((v) => v.wert === wert)?.beschriftung ?? wert;
+const verfahrenText = (wert) =>
+  katalog('fachwerkmodell', 'verfahren').find((v) => v.wert === wert)?.beschriftung ?? wert;
 
 /** Was die letzte Rechnung zu einem Fachwerkmodell zeichnet -- oder null. */
 const zeichendaten = (kennung) => zustand.loesung?.zeichendaten?.[kennung] || null;
@@ -100,7 +101,10 @@ const zeichendaten = (kennung) => zustand.loesung?.zeichendaten?.[kennung] || nu
 // Unter der Zeichnung
 // ===========================================================================
 
-/** Meldungen des Kerns und je Teil eine Zeile (cad_app.js): ein Klick wählt im Fenster, Lager und Last über ihren Knoten. */
+/**
+ * Meldungen des Kerns und je Teil eine Zeile (cad_app.js): ein Klick wählt im
+ * Fenster, Lager und Last über ihren Knoten.
+ */
 function liste(a) {
   const z = eintragVon(a.fw.kennung);
   if (!z) return [];

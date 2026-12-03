@@ -13,8 +13,8 @@
  * Zwei Regeln gelten wie im Kern (`opencivil/projekt/netz.py`), damit das
  * Fenster nichts anlegt, was der Kern anders sähe: eine Kennung kommt nie
  * wieder (`neueKennung`: die Zeichnung merkt sich je Vorsilbe die höchste
- * je vergebene), und genau gleiche Koordinaten sind ein Knoten. Der Kern hängt nicht von diesen Funktionen ab; sie sind
- * Eingabehilfe.
+ * je vergebene), und genau gleiche Koordinaten sind ein Knoten. Der Kern
+ * hängt nicht von diesen Funktionen ab; sie sind Eingabehilfe.
  *
  * EINE ECKE GEHÖRT IHREM ELEMENT:
  * Dass zwei Elemente sich einen Knoten teilen, ist Ablage, nicht Bedeutung.

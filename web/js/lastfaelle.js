@@ -278,9 +278,11 @@ export function punktlastFelder(a, ansicht, z, knoten, felder) {
   const lf = gezeigterLastfall(ansicht);
   if (!lf) return [lastfallText(ansicht)];
   const lasten = knoten.map((k) => z.punktlasten.find((e) => e.knoten === k && e.lastfall === lf.kennung) || null);
-  const zeilen = [lastfallText(ansicht), schalterzeile('Punktlast', jaNein(gemeinsam(lasten.map(Boolean)), (w) => a.aendern((zz) => {
+  const schalten = (w) => a.aendern((zz) => {
     for (const k of knoten) punktlastSetzen(a, ansicht, zz, k, w, lf.kennung);
-  }), `Eine Punktlast an diesem Knoten im Lastfall «${lf.name}»`))];
+  });
+  const zeilen = [lastfallText(ansicht), schalterzeile('Punktlast', jaNein(gemeinsam(lasten.map(Boolean)), schalten,
+    `Eine Punktlast an diesem Knoten im Lastfall «${lf.name}»`))];
   if (lasten.some((e) => !e)) return zeilen;
   const kennungen = lasten.map((e) => e.kennung);
   const { wert, setzen } = zugleich(a, z, 'punktlasten', kennungen);

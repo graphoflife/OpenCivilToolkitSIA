@@ -486,15 +486,17 @@ export function hilfstext(a) {
 // Zeichnen: Fangzeichen, Bezugspunkt, Bindung
 // ===========================================================================
 
+const fang = (d) => svgEl('path', { d, class: 'cad-fang' });
+
 const ZEICHEN = {
   knoten: (x, y) => svgEl('rect', { x: x - 5, y: y - 5, width: 10, height: 10, class: 'cad-fang' }),
-  mitte: (x, y) => svgEl('path', { d: `M${x} ${y - 6} L${x + 6} ${y + 5} L${x - 6} ${y + 5} Z`, class: 'cad-fang' }),
-  schnitt: (x, y) => svgEl('path', { d: `M${x - 5} ${y - 5} L${x + 5} ${y + 5} M${x + 5} ${y - 5} L${x - 5} ${y + 5}`, class: 'cad-fang' }),
-  linie: (x, y) => svgEl('path', { d: `M${x} ${y - 6} L${x + 6} ${y} L${x} ${y + 6} L${x - 6} ${y} Z`, class: 'cad-fang' }),
-  lot: (x, y) => svgEl('path', { d: `M${x - 6} ${y + 5} H${x + 6} M${x} ${y + 5} V${y - 6}`, class: 'cad-fang' }),
-  projiziert: (x, y) => svgEl('path', { d: `M${x - 6} ${y} H${x + 6} M${x} ${y - 6} V${y} M${x - 6} ${y - 6} V${y}`, class: 'cad-fang' }),
+  mitte: (x, y) => fang(`M${x} ${y - 6} L${x + 6} ${y + 5} L${x - 6} ${y + 5} Z`),
+  schnitt: (x, y) => fang(`M${x - 5} ${y - 5} L${x + 5} ${y + 5} M${x + 5} ${y - 5} L${x - 5} ${y + 5}`),
+  linie: (x, y) => fang(`M${x} ${y - 6} L${x + 6} ${y} L${x} ${y + 6} L${x - 6} ${y} Z`),
+  lot: (x, y) => fang(`M${x - 6} ${y + 5} H${x + 6} M${x} ${y + 5} V${y - 6}`),
+  projiziert: (x, y) => fang(`M${x - 6} ${y} H${x + 6} M${x} ${y - 6} V${y} M${x - 6} ${y - 6} V${y}`),
   punkt: (x, y) => svgEl('circle', { cx: x, cy: y, r: 5, class: 'cad-fang' }),
-  raster: (x, y) => svgEl('path', { d: `M${x - 5} ${y} H${x + 5} M${x} ${y - 5} V${y + 5}`, class: 'cad-fang' }),
+  raster: (x, y) => fang(`M${x - 5} ${y} H${x + 5} M${x} ${y - 5} V${y + 5}`),
 };
 
 /** Die Hilfen ins obere Bild: Fangzeichen, Bezugspunkt, Bindung, Mitte. */
@@ -519,7 +521,8 @@ export function hilfenZeichnen(a, g) {
   }
   if (pe.bezug && a.befehl) {
     const [x, y] = nachBild(v, pe.bezug);
-    g.append(svgEl('path', { d: `M${x - 7} ${y - 7} L${x + 7} ${y + 7} M${x + 7} ${y - 7} L${x - 7} ${y + 7}`, class: 'cad-bezug' }));
+    const d = `M${x - 7} ${y - 7} L${x + 7} ${y + 7} M${x + 7} ${y - 7} L${x - 7} ${y + 7}`;
+    g.append(svgEl('path', { d, class: 'cad-bezug' }));
   }
   if (pe.warten?.art === 'mitte' && pe.warten.erster) {
     const [x, y] = nachBild(v, pe.warten.erster);

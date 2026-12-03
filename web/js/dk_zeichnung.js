@@ -174,7 +174,10 @@ function unterlageLeiste(a) {
 // Der Adapter
 // ===========================================================================
 
-/** Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns. Der Beton leer heisst der erste des Projekts. */
+/**
+ * Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns. Der
+ * Beton leer heisst der erste des Projekts.
+ */
 function vorgabenNeu() {
   const vorlage = (klasse) => structuredClone(katalog('vorlagen', klasse));
   return {

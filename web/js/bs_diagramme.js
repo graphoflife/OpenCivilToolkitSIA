@@ -54,7 +54,7 @@
 
 import { api } from './api.js';
 import { karte, meldungshinweise, wahlSchalter } from './bausteine.js';
-import { imBild, kraft, moment } from './bs_symbole.js';
+import { imBild, kraft, linie as strecke, moment } from './bs_symbole.js';
 import { systemart, systemkatalog } from './bs_teile.js';
 import { nachBild } from './cad_ansicht.js';
 import { skalar } from './cad_modell.js';
@@ -137,11 +137,11 @@ function auftrag(r, s, achse) {
 }
 
 function linie(r, p, q, klasse) {
-  const [a, b] = [r.bild(p), r.bild(q)];
-  return svgEl('path', { d: `M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}`, class: klasse });
+  return strecke(r.bild(p), r.bild(q), klasse);
 }
 
-export const pfad = (punkte) => punkte.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+export const pfad = (punkte) => punkte
+  .map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
 
 function schrift(x, y, inhalt, klasse = 'bs-d-text', anker = 'middle') {
   const t = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': anker, class: klasse });
@@ -221,7 +221,9 @@ function freistellen(svg, zeilen, weg = 1) {
 export function anschreiben(svg, p, n, text, {
   punkt = false, stelle = null, klasse = '', buchstabe = 'x',
 } = {}) {
-  if (punkt) svg.append(svgEl('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3.2, class: `bs-d-extrem ${klasse}` }));
+  if (punkt) {
+    svg.append(svgEl('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3.2, class: `bs-d-extrem ${klasse}` }));
+  }
   const [x, y] = [p[0] + n[0] * 11, p[1] + n[1] * 11 + 4];
   const zeilen = [schrift(x, y, text)];
   if (stelle !== null) zeilen.push(schrift(x, y + 12, `${buchstabe} = ${fest(stelle, 2)} m`, 'bs-d-text bs-d-stelle'));
@@ -288,21 +290,24 @@ function verformungsbild(r, daten, extreme, e) {
   // Überhöht, bis die grösste Verschiebung ein Zwölftel des Systems ist.
   const faktor = groesste > 1e-12 ? (r.groesse / 12) / (groesste / 1000) : 0;
   const verschoben = (lage, u) => r.bild(lage.map((w, i) => w + (faktor * u[i]) / 1000));
-  const durchbiegungen = Object.entries(daten.staebe).flatMap(([name, s]) => e.durchbiegungen.map(({ feld, achse }) => {
-    const w = extreme[name]?.[feld];
-    if (!w) return null;
-    const [x, v] = w.massgebend;
-    return { s, x, v, g: e.groessen[feld], achse };
-  })).filter(Boolean);
+  const durchbiegungen = Object.entries(daten.staebe).flatMap(([name, s]) => e.durchbiegungen
+    .map(({ feld, achse }) => {
+      const w = extreme[name]?.[feld];
+      if (!w) return null;
+      const [x, v] = w.massgebend;
+      return { s, x, v, g: e.groessen[feld], achse };
+    })).filter(Boolean);
   const groessteW = Math.max(0, ...durchbiegungen.map((d) => Math.abs(d.v)));
   // Der Massstab unten rechts steht zuerst fest -- die Zahlen weichen ihm
   // aus --, gezeichnet wird er zuletzt, über allem.
   const massstab = schrift(BREITE - 8, r.hoehe - 8,
-    faktor ? `grösste Verschiebung ${fest(groesste, 2)} mm · überhöht ${Math.round(faktor)}-fach` : 'keine Verschiebung',
+    faktor ? `grösste Verschiebung ${fest(groesste, 2)} mm · überhöht ${Math.round(faktor)}-fach`
+      : 'keine Verschiebung',
     'bs-d-text bs-d-zusatz', 'end');
   freistellen(svg, [massstab]);
   for (const s of Object.values(daten.staebe)) {
-    svg.append(svgEl('path', { d: pfad(s.proben.map((p) => verschoben(amStab(s, p.x), p.u))), class: 'bs-d-verformt' }));
+    const d = pfad(s.proben.map((p) => verschoben(amStab(s, p.x), p.u)));
+    svg.append(svgEl('path', { d, class: 'bs-d-verformt' }));
   }
   // Nur, was zählt: ein Stab, der sich bloss mitbewegt, biegt sich kaum.
   for (const { s, x, v, g, achse } of durchbiegungen) {
@@ -314,7 +319,8 @@ function verformungsbild(r, daten, extreme, e) {
   }
   for (const w of Object.values(daten.knoten)) {
     const [x, y] = verschoben(w.lage, w.u);
-    svg.append(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.5, class: w.unbestimmt ? 'bs-d-knoten ist-unbestimmt' : 'bs-d-knoten' }));
+    const klasse = w.unbestimmt ? 'bs-d-knoten ist-unbestimmt' : 'bs-d-knoten';
+    svg.append(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.5, class: klasse }));
   }
   svg.append(massstab);
   return svg;
@@ -338,7 +344,8 @@ function lagerbild(r, daten, lagerkraefte, e) {
       const achse = g.achse && richtung(g.achse);
       const zeichen = g.moment
         ? moment(r.v, p, achse, wert, `${fest(wert, g.stellen)} ${g.einheit}`, 'bs-last bs-reaktion')
-        : kraft(p, imBild(r.v, achse), wert, 34, `${fest(Math.abs(wert), g.stellen)} ${g.einheit}`, 'bs-last bs-reaktion');
+        : kraft(p, imBild(r.v, achse), wert, 34, `${fest(Math.abs(wert), g.stellen)} ${g.einheit}`,
+          'bs-last bs-reaktion');
       svg.append(zeichen);
       freistellen(svg, [zeichen.querySelector('text')]);
     }
@@ -478,8 +485,9 @@ function diagrammKarte(kennung, system, zeile) {
   const uebersicht = (antwort.uebersicht?.faelle || []).find((f) => f.name === daten.fall);
   const extreme = uebersicht?.staebe || {};
   let svg;
-  let zeilen = (s, x) => [verschiebungText(e, verschiebungBei(s, x)),
-    `${e.durchbiegungen.map(({ feld }) => wertText(e.groessen[feld], zwischen(s.proben, x, (p) => p[feld]))).join('   ')} gegen die Sehne`];
+  const durchbiegungBei = (s, x) => e.durchbiegungen
+    .map(({ feld }) => wertText(e.groessen[feld], zwischen(s.proben, x, (p) => p[feld]))).join('   ');
+  let zeilen = (s, x) => [verschiebungText(e, verschiebungBei(s, x)), `${durchbiegungBei(s, x)} gegen die Sehne`];
   const unten = [];
   if (zeile.groesse === 'verschiebung') {
     svg = verformungsbild(r, daten, extreme, e);
@@ -494,7 +502,10 @@ function diagrammKarte(kennung, system, zeile) {
     })));
     if (lager.some((l) => l.summe)) unten.push(el('p.bs-einheiten', { text: antwort.uebersicht.summen_text }));
   } else {
-    const g = { ...e.groessen[groesse.feld], feld: groesse.feld, achse: groesse.achse, klasse: FARBEN[groesse.feld.split('_')[0]] };
+    const g = {
+      ...e.groessen[groesse.feld], feld: groesse.feld, achse: groesse.achse,
+      klasse: FARBEN[groesse.feld.split('_')[0]],
+    };
     svg = verlaufsbild(r, daten, g, extreme);
     zeilen = (s, x) => [wertText(g, zwischen(s.proben, x, (p) => p[g.feld]))];
   }
@@ -588,7 +599,9 @@ export function systemZusammenfassung(kennung) {
     karte('Grenzwerte je Fall', [
       ...meldungen,
       el('p.bs-einheiten', { text: einheitenText(e) }),
-      el('div.tabelle-huelle', {}, [el('table.bs-tabelle', {}, [el('thead', {}, [el('tr', {}, kopf)]), el('tbody', {}, zeilen)])]),
+      el('div.tabelle-huelle', {}, [
+        el('table.bs-tabelle', {}, [el('thead', {}, [el('tr', {}, kopf)]), el('tbody', {}, zeilen)]),
+      ]),
     ]),
     lagerzeilen.length ? karte('Lagerkräfte auf das Tragwerk', [
       el('div.tabelle-huelle', {}, [el('table.bs-tabelle', {}, [

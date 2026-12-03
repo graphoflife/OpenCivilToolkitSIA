@@ -1,5 +1,5 @@
 ---
-erzeugt: 253d0ffe9eb0
+erzeugt: 2e46c0818876
 art: modul
 tags: [modul]
 ---
@@ -107,7 +107,8 @@ def flaeche(self, e: int) -> float
 def linie(self, art: str, name: str) -> Optional[Linie]
 ```
 
-Die Linie `name` der Art `linienlager`, `traeger` oder `linienlast` – `None`, wenn sie keine Länge hat.
+Die Linie `name` der Art `linienlager`, `traeger` oder
+`linienlast` – `None`, wenn sie keine Länge hat.
 
 #### Netz.kanten
 

@@ -77,7 +77,8 @@ export function profilFelder(wert, setzen, info = null) {
     wahlBlock('Reihe', reihenSchalter(profil, setzen('profil'), '.cad-wahl')),
     ...groessenZeilen(profil, setzen('profil'), cadZeile),
     profil === VAR ? el('p.cad-hinweis-klein', {
-      text: 'Die gewählten sind verschiedene Profile – eine Reihe wählen, dann gilt für alle ihr kleinstes, beim Vollstahl seine Vorgabe.',
+      text: 'Die gewählten sind verschiedene Profile – eine Reihe wählen, dann gilt für alle ihr kleinstes, '
+        + 'beim Vollstahl seine Vorgabe.',
     }) : null,
     cadZeile('Stahl', materialliste({
       art: feldangabe('profil', 'stahl').stoffe, gewaehlt: wert('stahl'), setzen: setzen('stahl'),

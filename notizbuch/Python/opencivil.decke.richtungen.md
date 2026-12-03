@@ -1,5 +1,5 @@
 ---
-erzeugt: 988b65b92770
+erzeugt: 134c7b5ffd83
 art: modul
 tags: [modul]
 ---
@@ -57,7 +57,8 @@ parallel zu den meisten Metern – ein Rand quer dazu zählt mit –, über
 def raender(platten: Sequence[Platte]) -> List[Tuple[float, float]]
 ```
 
-Je Rand der Platten sein Winkel in rad und seine Länge nach aussen, in m – was in einer Fuge liegt, zählt nicht.
+Je Rand der Platten sein Winkel in rad und seine Länge nach aussen, in m –
+was in einer Fuge liegt, zählt nicht.
 
 ### gemeinsam
 

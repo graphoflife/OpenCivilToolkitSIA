@@ -1,5 +1,5 @@
 ---
-erzeugt: 3aa57056ce8e
+erzeugt: adc41cfdc797
 art: modul
 tags: [modul]
 ---
@@ -128,7 +128,8 @@ Die Rechenart je Beton in Worten ([[opencivil.querschnitt.gesetzwahl#arten_text|
 def beschriftung(self) -> str
 ```
 
-Die Wahl in Worten, mit der Rechenart je Beton ([[opencivil.querschnitt.gesetzwahl#Rechenwahl.beschriftung|beschriftung]]).
+Die Wahl in Worten, mit der Rechenart je Beton
+([[opencivil.querschnitt.gesetzwahl#Rechenwahl.beschriftung|beschriftung]]).
 
 #### Bruttoriss.modulbezug
 

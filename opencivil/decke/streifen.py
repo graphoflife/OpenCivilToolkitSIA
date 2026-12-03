@@ -318,7 +318,10 @@ class Zerlegung:
         return self._nach_name[name]
 
     def feldstreifen(self, r: Richtung) -> List[Streifen]:
-        """Die Feldstreifen in Richtung ``r`` -- je Richtung einmal gesucht: Bilder und Bericht fragen an jeder Stelle."""
+        """
+        Die Feldstreifen in Richtung ``r`` -- je Richtung einmal gesucht:
+        Bilder und Bericht fragen an jeder Stelle.
+        """
         if r not in self._feld:
             self._feld[r] = [s for s in self.streifen if s.stufe == 0 and s.richtung.parallel(r)]
         return self._feld[r]

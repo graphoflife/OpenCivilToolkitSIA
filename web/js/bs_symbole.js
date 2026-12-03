@@ -43,8 +43,10 @@ export const GROESSE = {
   blick: 6,         // Radius einer Kraft, die man von vorne sieht
 };
 
-function linie(p, q, klasse) {
-  return svgEl('path', { d: `M${p[0].toFixed(1)} ${p[1].toFixed(1)} L${q[0].toFixed(1)} ${q[1].toFixed(1)}`, class: klasse });
+/** Eine Strecke von `p` nach `q`, beide im Bild. */
+export function linie(p, q, klasse) {
+  const ort = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
+  return svgEl('path', { d: `M${ort(p)} L${ort(q)}`, class: klasse });
 }
 
 function pfadAus(punkte, klasse, zu = false) {
@@ -114,7 +116,9 @@ export function lagerSymbol(p, halt, klasse = '') {
       g.append(linie([x - h, basis + 3], [x + h, basis + 3], 'bs-boden'));
       schraffur(g, [x - h, basis + 3], [x + h, basis + 3], [0, 1]);
     }
-    if (federnd('x')) g.append(feder([x - h - 16, y], [x, y]), linie([x - h - 16, y - 6], [x - h - 16, y + 6], 'bs-boden'));
+    if (federnd('x')) {
+      g.append(feder([x - h - 16, y], [x, y]), linie([x - h - 16, y - 6], [x - h - 16, y + 6], 'bs-boden'));
+    }
   } else {
     // Hält nur in x: das Dreieck liegt links, die Rollen senkrecht.
     const basis = x - h;
@@ -172,12 +176,18 @@ export function raumlagerSymbol(p, { schieben, drehen }, unten, klasse = '') {
   } else if (drehen.includes('feder')) {
     const r = 9;
     const [a, b] = [auf(0, r), auf(-r)];
-    g.append(svgEl('path', { d: `M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r} ${r} 0 1 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`, class: 'bs-feder' }));
+    g.append(svgEl('path', {
+      d: `M${a[0].toFixed(1)} ${a[1].toFixed(1)} A${r} ${r} 0 1 1 ${b[0].toFixed(1)} ${b[1].toFixed(1)}`,
+      class: 'bs-feder',
+    }));
   }
   return g;
 }
 
-/** Ein Gelenk am Stabende: ein offener Kreis kurz vor dem Knoten, in Richtung `t` (Einheitsvektor im Bild, vom Knoten weg). */
+/**
+ * Ein Gelenk am Stabende: ein offener Kreis kurz vor dem Knoten, in Richtung `t`
+ * (Einheitsvektor im Bild, vom Knoten weg).
+ */
 export function gelenkSymbol(p, t, klasse = '') {
   const a = GROESSE.gelenkAbstand;
   return svgEl('circle', {
@@ -232,8 +242,9 @@ export function linienlagerSymbol(p, q, quer, laengs, klasse = '') {
     for (let i = 0; i < anzahl; i += 1) {
       const s = ((i + 0.5) * l) / anzahl;
       const a = [p[0] + t[0] * s - n[0] * 3, p[1] + t[1] * s - n[1] * 3];
-      if (laengs === 'fest') g.append(linie([a[0] - t[0] * 4, a[1] - t[1] * 4], [a[0] + t[0] * 4, a[1] + t[1] * 4], 'bs-laengslager'));
-      else g.append(feder([a[0] - t[0] * 6, a[1] - t[1] * 6], [a[0] + t[0] * 6, a[1] + t[1] * 6], 'bs-feder bs-laengslager'));
+      const um = (k) => [[a[0] - t[0] * k, a[1] - t[1] * k], [a[0] + t[0] * k, a[1] + t[1] * k]];
+      if (laengs === 'fest') g.append(linie(...um(4), 'bs-laengslager'));
+      else g.append(feder(...um(6), 'bs-feder bs-laengslager'));
     }
   }
   return g;
@@ -280,7 +291,8 @@ export function momentSymbol(p, wert, beschriftung, klasse = 'bs-last') {
   const punkt = (w) => [x + r * Math.cos(w), y - r * Math.sin(w)];
   const [s, e] = wert >= 0 ? [punkt(a0), punkt(a1)] : [punkt(a1), punkt(a0)];
   g.append(svgEl('path', {
-    d: `M${s[0].toFixed(1)} ${s[1].toFixed(1)} A${r} ${r} 0 1 ${wert >= 0 ? 0 : 1} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`,
+    d: `M${s[0].toFixed(1)} ${s[1].toFixed(1)} `
+      + `A${r} ${r} 0 1 ${wert >= 0 ? 0 : 1} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`,
     class: `${klasse} bs-bogen`,
   }));
   // Die Spitze tangential am Ende des Bogens.
@@ -314,7 +326,8 @@ export function streckenlast(a, b, r, la, lb, beschriftung, klasse = 'bs-last') 
     g.append(linie(ende(p, laenge), p, `${klasse} bs-lastpfeil`), spitze(p, richtung, klasse));
   }
   g.append(pfadAus(umriss, `${klasse} bs-umriss`));
-  g.append(linie(a, umriss[0], `${klasse} bs-lastpfeil`), linie(b, umriss[umriss.length - 1], `${klasse} bs-lastpfeil`));
+  g.append(linie(a, umriss[0], `${klasse} bs-lastpfeil`),
+    linie(b, umriss[umriss.length - 1], `${klasse} bs-lastpfeil`));
   // Getroffen wird das Band zwischen der Linie und den Enden der Pfeile.
   g.formen = [{ art: 'band', linie: [a, b], punkte: [a, b, umriss[umriss.length - 1], umriss[0]] }];
   if (beschriftung) {
@@ -359,7 +372,8 @@ export function blickSymbol(p, zuMir, beschriftung, klasse = 'bs-last') {
   } else {
     const k = r * 0.62;
     g.append(svgEl('path', {
-      d: `M${(x - k).toFixed(1)} ${(y - k).toFixed(1)} L${(x + k).toFixed(1)} ${(y + k).toFixed(1)} M${(x - k).toFixed(1)} ${(y + k).toFixed(1)} L${(x + k).toFixed(1)} ${(y - k).toFixed(1)}`,
+      d: `M${(x - k).toFixed(1)} ${(y - k).toFixed(1)} L${(x + k).toFixed(1)} ${(y + k).toFixed(1)} `
+        + `M${(x - k).toFixed(1)} ${(y + k).toFixed(1)} L${(x + k).toFixed(1)} ${(y - k).toFixed(1)}`,
       class: `${klasse} bs-lastpfeil`,
     }));
   }
@@ -460,7 +474,8 @@ export function momentband(v, p, q, achse, wert, beschriftung, klasse = 'bs-last
 /** Ein Knoten, dessen Drehung keine Steifigkeit hat: ein Ring mit Fragezeichen. */
 export function unbestimmtSymbol(p, titel) {
   const g = svgEl('g', { class: 'bs-unbestimmt' });
-  g.append(svgEl('circle', { cx: p[0], cy: p[1], r: 7 }), text(p[0] + 10, p[1] - 8, '?', 'bs-unbestimmt-text', 'start'));
+  g.append(svgEl('circle', { cx: p[0], cy: p[1], r: 7 }),
+    text(p[0] + 10, p[1] - 8, '?', 'bs-unbestimmt-text', 'start'));
   const t = svgEl('title');
   t.textContent = titel;
   g.append(t);

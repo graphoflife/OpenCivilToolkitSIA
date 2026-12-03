@@ -248,7 +248,10 @@ def anteil(d_1: float, d_2: float) -> float:
 
 
 def verhaeltnis(d_1: float, d_2: float) -> Optional[float]:
-    """``ψ`` ueber eine Strecke: die Spannung am anderen Ende durch die am staerker gedrueckten -- ``None`` ohne Druck."""
+    """
+    ``ψ`` ueber eine Strecke: die Spannung am anderen Ende durch die am
+    staerker gedrueckten -- ``None`` ohne Druck.
+    """
     d_1, d_2 = _null(d_1), _null(d_2)
     if min(d_1, d_2) >= 0.0:
         return None

@@ -32,7 +32,8 @@ import { eintragVon, feldangabe, katalog, zustand } from './zustand.js';
 
 /** Was die Arten heissen, je Liste -- einzeln und mehrere. */
 const NAMEN = {
-  lager: ['Lager', 'Lager'], lasten: ['Last', 'Lasten'], loecher: ['Loch', 'Löcher'], scheiben: ['Scheibe', 'Scheiben'],
+  lager: ['Lager', 'Lager'], lasten: ['Last', 'Lasten'],
+  loecher: ['Loch', 'Löcher'], scheiben: ['Scheibe', 'Scheiben'],
 };
 
 /**

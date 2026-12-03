@@ -66,19 +66,23 @@ const HILFE = {
       ['Achsen', 'x nach rechts, y nach oben, in m; Dicken und Stützen in mm'],
       ['Platte', nachFem(d)
         ? 'ein Umriss mit Dicke und Beton – E_cm, ν_c und Gewicht vom Beton, mit g = 10 m/s²'
-        : 'ein Umriss mit Dicke und Beton – E_cm und Gewicht vom Beton, mit g = 10 m/s²; ihre Streifen tragen in Richtung 1 und 2, in Grad gegen x'],
+        : 'ein Umriss mit Dicke und Beton – E_cm und Gewicht vom Beton, mit g = 10 m/s²; '
+          + 'ihre Streifen tragen in Richtung 1 und 2, in Grad gegen x'],
       ['Linienlager', 'eine Wand oder ein Rand: vertikal gehalten, eingespannt oder beides – eingespannt allein wie eine Symmetrieachse'],
       ['Stütze', nachFem(d) ? 'an einem Knoten: sie hält die Platte dort als Punkt'
         : 'an einem Knoten, b_x × b_y; die Streifen geben ihre Last über den Stützenbereich ab'],
       ['Träger', nachFem(d)
-        ? 'ein Unterzug oder ein Überzug, h_T über oder unter die Platte: die FEM rechnet ihn als Balken in der Platte. Sein M und V unter «Ergebnisse», aus Balken und Platte über seine Breite b'
-        : 'ein Unterzug oder ein Überzug: die Streifenmethode rechnet ihn als starken Streifen der Breite b in der Platte – er liegt auf Lagern, Stützen und Trägern höherer Stufe. Sein M und V unter «Ergebnisse»'],
+        ? 'ein Unterzug oder ein Überzug, h_T über oder unter die Platte: die FEM rechnet ihn als Balken '
+          + 'in der Platte. Sein M und V unter «Ergebnisse», aus Balken und Platte über seine Breite b'
+        : 'ein Unterzug oder ein Überzug: die Streifenmethode rechnet ihn als starken Streifen der Breite b '
+          + 'in der Platte – er liegt auf Lagern, Stützen und Trägern höherer Stufe. Sein M und V unter «Ergebnisse»'],
       ['Zone', nachFem(d) ? 'zählt nur in der Streifenmethode'
         : 'dort geht ihr Anteil der Last in Richtung 1, der Rest in Richtung 2'],
       ['Schnitt', 'eine Linie, längs der ein Ergebnisbild die Schnittkraft wie an einem Balken zeigt – er rechnet nicht mit'],
     ],
     formel: nachFem(d) ? 'FEM: die Platte linear elastisch, D = E_cm · h³ / (12 · (1 − ν_c²))'
-      : 'Streifenmethode: jede Last in Streifen zweier Richtungen; die Streifen tragen ohne Drillmoment, schiefe Richtungen geben in x, y ein m_xy',
+      : 'Streifenmethode: jede Last in Streifen zweier Richtungen; die Streifen tragen ohne Drillmoment, '
+        + 'schiefe Richtungen geben in x, y ein m_xy',
   }),
   verfahren: (d) => ({
     zeilen: [
@@ -92,9 +96,9 @@ const HILFE = {
     zeilen: [
       ['Fall', 'ein Lastfall oder eine Kombination – gerechnet wird jeder Fall'],
       ['Wo', 'über die ganze Platte, längs eines Schnitts oder in einem Träger – längs wie an einem Balken, positive Werte unten, die Stelle s ab seinem Anfang. Ein Schnitt zeigt die Lager, die er kreuzt, und die Träger und Bänder, durch die er läuft, als Fläche'],
-      ['M, V', nachFem(d)
-        ? 'Moment und Querkraft eines Trägers über seine ganze Breite, in kNm und kN – sein Balken und die Platte über seine Breite b zusammen'
-        : 'Moment und Querkraft eines Trägers über seine ganze Breite, in kNm und kN – wie er als Durchlaufträger gerechnet ist, auf seinen Lagern'],
+      ['M, V', 'Moment und Querkraft eines Trägers über seine ganze Breite, in kNm und kN – ' + (nachFem(d)
+        ? 'sein Balken und die Platte über seine Breite b zusammen'
+        : 'wie er als Durchlaufträger gerechnet ist, auf seinen Lagern')],
       ['m_x, m_y', nachFem(d) ? 'die Momente je Meter in x und y, positiv mit Zug unten'
         : 'die Momente je Meter in x und y, positiv mit Zug unten – bei schiefen Streifen aus m_η umgerechnet'],
       ['m_xy', nachFem(d) ? 'das Drillmoment je Meter'
@@ -107,8 +111,10 @@ const HILFE = {
         + (nachFem(d) ? '' : '; ohne die Lastverteilelemente über Stützen und Einzellasten, die im Bericht stehen')],
       ['Lager', 'je Linienlager der Verlauf seiner Kraft über die Länge; darunter je Lager die Summe, eingespannt auch sein Moment, negativ, wo es oben zieht'],
       ['Farben', nachFem(d)
-        ? 'über jedem Dreieck des Netzes linear zwischen den Werten an seinen Ecken – an einem Knoten gemittelt über die Dreiecke um ihn, ausser über Lager, Träger und Linienlasten hinweg'
-        : 'in jeder Zelle ein Verlauf – längs eines Streifens glatt, quer springen die Werte an den Grenzen der Streifen, weil jeder seinen Teil der Last trägt'],
+        ? 'über jedem Dreieck des Netzes linear zwischen den Werten an seinen Ecken – an einem Knoten gemittelt '
+          + 'über die Dreiecke um ihn, ausser über Lager, Träger und Linienlasten hinweg'
+        : 'in jeder Zelle ein Verlauf – längs eines Streifens glatt, quer springen die Werte an den Grenzen '
+          + 'der Streifen, weil jeder seinen Teil der Last trägt'],
       ['Angeschrieben', 'der grösste und der kleinste Wert, mit Punkt an seiner Stelle; über einer Zelle der Wert in ihrer Mitte'],
     ],
   }),
@@ -152,7 +158,8 @@ function liste(a) {
       [beton(p.beton), `${p.knoten.length} Ecken`, streifen ? richtungen(p) : ''].filter(Boolean).join(' · ')))],
     ['Linienlager', z.linienlager.map((l) => zeile(l.kennung, `${l.von} → ${l.bis}`, halt(l)))],
     ['Stützen', z.stuetzen.map((s) => zeile(s.kennung, `an ${s.knoten}`,
-      `${zahlText(s.b_x, 0)} × ${zahlText(s.b_y, 0)} mm${streifen && s.bereich_von_hand ? ` · Bereich ${zahlText(s.l_x, 2)} × ${zahlText(s.l_y, 2)} m` : ''}`))],
+      `${zahlText(s.b_x, 0)} × ${zahlText(s.b_y, 0)} mm`
+        + (streifen && s.bereich_von_hand ? ` · Bereich ${zahlText(s.l_x, 2)} × ${zahlText(s.l_y, 2)} m` : '')))],
     ['Träger', z.traeger.map((u) => zeile(u.kennung, `${u.von} → ${u.bis}`,
       [`b = ${zahlText(u.breite, 2)} m`, u.h_T > 0 || !streifen ? `h_T = ${zahlText(u.h_T, 0)} mm` : '',
         streifen ? `Stufe ${u.stufe}` : ''].filter(Boolean).join(' · ')))],

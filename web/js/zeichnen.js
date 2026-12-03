@@ -58,11 +58,13 @@ function stuecke(reihe, x, y) {
 
 function marke(art, [px, py], groesse, farbe) {
   const r = groesse / 2;
+  const voll = (d) => svgEl('path', { d, fill: farbe });
+  const linien = (d) => svgEl('path', { d, stroke: farbe, 'stroke-width': 1.6 });
   if (art === 's') return svgEl('rect', { x: px - r, y: py - r, width: 2 * r, height: 2 * r, fill: farbe });
-  if (art === '^') return svgEl('path', { d: `M${px} ${py - r}L${px + r} ${py + r}L${px - r} ${py + r}Z`, fill: farbe });
-  if (art === 'D') return svgEl('path', { d: `M${px} ${py - r}L${px + r} ${py}L${px} ${py + r}L${px - r} ${py}Z`, fill: farbe });
-  if (art === 'x') return svgEl('path', { d: `M${px - r} ${py - r}L${px + r} ${py + r}M${px - r} ${py + r}L${px + r} ${py - r}`, stroke: farbe, 'stroke-width': 1.6 });
-  if (art === '+') return svgEl('path', { d: `M${px - r} ${py}H${px + r}M${px} ${py - r}V${py + r}`, stroke: farbe, 'stroke-width': 1.6 });
+  if (art === '^') return voll(`M${px} ${py - r}L${px + r} ${py + r}L${px - r} ${py + r}Z`);
+  if (art === 'D') return voll(`M${px} ${py - r}L${px + r} ${py}L${px} ${py + r}L${px - r} ${py}Z`);
+  if (art === 'x') return linien(`M${px - r} ${py - r}L${px + r} ${py + r}M${px - r} ${py + r}L${px + r} ${py - r}`);
+  if (art === '+') return linien(`M${px - r} ${py}H${px + r}M${px} ${py - r}V${py + r}`);
   return svgEl('circle', { cx: px, cy: py, r: art === '.' ? Math.max(1.5, r / 2.5) : r, fill: farbe });
 }
 

@@ -193,8 +193,9 @@ export function schnittbild(s, groesse, { zeichen, einheit }) {
     if (u < -0.01 * s.L || u > 1.01 * s.L) return null;
     const am = Math.max(0, Math.min(s.L, u));
     const w = wertBei(teile, am);
-    if (w === null) return { ort: [X(am), yVerlauf], text: [`s = ${zahlText(am, 2)} m`, 'neben den Platten'] };
-    return { ort: [X(am), Y(w)], text: [`s = ${zahlText(am, 2)} m`, `${zeichen} = ${zahlText(w, STELLEN)} ${einheit}`] };
+    const stelle = `s = ${zahlText(am, 2)} m`;
+    if (w === null) return { ort: [X(am), yVerlauf], text: [stelle, 'neben den Platten'] };
+    return { ort: [X(am), Y(w)], text: [stelle, `${zeichen} = ${zahlText(w, STELLEN)} ${einheit}`] };
   });
   return huelle;
 }

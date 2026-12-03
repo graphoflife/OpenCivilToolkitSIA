@@ -203,7 +203,9 @@
 /* Die Eingabe darf schmaler werden als ihr Inhalt: eine Liste mit langem
    Text -- «noch kein Baustahl im Projekt» -- kürzt sich, statt das Fenster
    breiter zu drücken, als es ist. */
-.cad-zeile { display: grid; grid-template-columns: 74px minmax(0, auto) minmax(0, 1fr); gap: 5px; align-items: center; }
+.cad-zeile {
+  display: grid; grid-template-columns: 74px minmax(0, auto) minmax(0, 1fr); gap: 5px; align-items: center;
+}
 /* Eine Richtung des Lagers: nur ein Zeichen vor dem Schalter, eingerückt
    unter «Lager». */
 .cad-zeile.ist-richtung { grid-template-columns: 22px auto; padding-left: 8px; }
@@ -275,7 +277,9 @@
 /* Die vier Vorlagen aus Flächen, ein Name bricht, wo der Knopf zu schmal ist. */
 .cad-vorlagenknopf span { white-space: normal; text-align: center; hyphens: manual; }
 .cad-vorlagenknopf:hover { border-color: var(--blau); background: var(--blau-hell); }
-.cad-vorlagenknopf.ist-an { border-color: var(--blau); background: var(--blau-hell); color: var(--blau-tief); font-weight: 700; }
+.cad-vorlagenknopf.ist-an {
+  border-color: var(--blau); background: var(--blau-hell); color: var(--blau-tief); font-weight: 700;
+}
 .cad-vorlagenskizze {
   display: flex; justify-content: center; min-height: 140px;
   border: 1px solid var(--rand); border-radius: 5px; background: var(--flaeche);
@@ -325,7 +329,9 @@
 .cad-loch { fill: var(--flaeche); stroke: var(--mat-beton-linie); stroke-width: 1.3; stroke-dasharray: 6 3; }
 .cad-zelle { stroke: none; }
 .cad-schraffurstrich { stroke: var(--mat-wand-linie); stroke-opacity: .5; stroke-width: 1.2; }
-.cad-wand { fill: var(--mat-wand); fill-opacity: .85; stroke: var(--mat-wand-linie); stroke-opacity: .8; stroke-width: 1; }
+.cad-wand {
+  fill: var(--mat-wand); fill-opacity: .85; stroke: var(--mat-wand-linie); stroke-opacity: .8; stroke-width: 1;
+}
 .cad-wandachse { fill: none; stroke: var(--mat-wand-linie); stroke-width: 1.6; stroke-dasharray: 9 3 2 3; }
 .cad-hilfslinie { fill: none; stroke: var(--schrift-matt); stroke-width: 1; stroke-dasharray: 2 3; }
 /* Ein Schnitt: strichpunktiert wie eine Schnittlinie, aus seiner Mitte der
@@ -346,7 +352,9 @@
   fill: none; stroke: #2b8a3e; stroke-width: 1.6; stroke-dasharray: 1.5 3.5; stroke-linecap: round;
 }
 .cad-linie { fill: none; stroke: var(--mat-stahl-linie); stroke-width: 1; stroke-dasharray: 3 3; }
-.cad-linie-flaeche { fill: none; stroke: var(--mat-stahl-linie); stroke-opacity: .75; stroke-width: 4; stroke-linecap: round; }
+.cad-linie-flaeche {
+  fill: none; stroke: var(--mat-stahl-linie); stroke-opacity: .75; stroke-width: 4; stroke-linecap: round;
+}
 .cad-stab { fill: var(--mat-stahl); stroke: var(--mat-stahl-linie); stroke-width: .8; }
 /* Ein Spannglied: so gross wie seine Fläche, in der Farbe des Spannstahls. */
 .cad-spannglied { fill: var(--mat-spannstahl); stroke: var(--mat-spannstahl-linie); stroke-width: 1.2; }

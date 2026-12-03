@@ -409,7 +409,8 @@ function schubbild(daten, fall) {
     const [x0, y0] = [mx - (richtung[0] * laenge) / 2, my - (richtung[1] * laenge) / 2];
     const [x1, y1] = [mx + (richtung[0] * laenge) / 2, my + (richtung[1] * laenge) / 2];
     const winkel = Math.atan2(richtung[1], richtung[0]);
-    const spitze = (w) => `${(x1 - 9 * Math.cos(winkel + w)).toFixed(1)},${(y1 - 9 * Math.sin(winkel + w)).toFixed(1)}`;
+    const spitze = (w) =>
+      `${(x1 - 9 * Math.cos(winkel + w)).toFixed(1)},${(y1 - 9 * Math.sin(winkel + w)).toFixed(1)}`;
     const farbe = w.erfuellt !== false ? '#5b3fb8' : urteilsfarbe(false);
     g.append(
       svgEl('line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: farbe, 'stroke-width': 2.2 }),

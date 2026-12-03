@@ -1,5 +1,5 @@
 ---
-erzeugt: ba66da7e3e94
+erzeugt: 9d3ff923847f
 art: modul
 tags: [modul]
 ---
@@ -602,7 +602,8 @@ verschieden, gibt es die eine nicht: dann fragt man je Beton
 def betonkennwerte(self, beton) -> Dict[str, str]
 ```
 
-Die Kennwerte des Betongesetzes ([[opencivil.querschnitt.gesetzwahl#Werkstoffsatz.betonkennwerte|Werkstoffsatz.betonkennwerte]]) dieses Betons, mit dem Modul der Wahl.
+Die Kennwerte des Betongesetzes ([[opencivil.querschnitt.gesetzwahl#Werkstoffsatz.betonkennwerte|Werkstoffsatz.betonkennwerte]])
+dieses Betons, mit dem Modul der Wahl.
 
 #### Rechenwahl.kennwerte
 

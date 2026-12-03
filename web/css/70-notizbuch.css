@@ -108,8 +108,12 @@ details.nb-callout > summary { cursor: pointer; }
 .nb-callout-warning, .nb-callout-caution, .nb-callout-attention {
   border-left-color: var(--warn); background: var(--warn-hell);
 }
-.nb-callout-danger, .nb-callout-error, .nb-callout-bug { border-left-color: var(--schlecht); background: var(--schlecht-hell); }
-.nb-callout-success, .nb-callout-check, .nb-callout-done, .nb-callout-tip { border-left-color: var(--gut); background: var(--gut-hell); }
+.nb-callout-danger, .nb-callout-error, .nb-callout-bug {
+  border-left-color: var(--schlecht); background: var(--schlecht-hell);
+}
+.nb-callout-success, .nb-callout-check, .nb-callout-done, .nb-callout-tip {
+  border-left-color: var(--gut); background: var(--gut-hell);
+}
 .nb-callout-abstract, .nb-callout-summary, .nb-callout-quote, .nb-callout-example {
   border-left-color: var(--analyse); background: var(--flaeche-2);
 }

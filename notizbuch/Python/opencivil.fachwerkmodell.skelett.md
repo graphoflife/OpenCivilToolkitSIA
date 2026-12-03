@@ -1,5 +1,5 @@
 ---
-erzeugt: 894a6a5df4fa
+erzeugt: 7690b939e120
 art: modul
 tags: [modul]
 ---
@@ -202,7 +202,8 @@ Die Form und je Element ihre Nachbarn, soweit sie im Netz sind.
 def _daneben(n: Netz, form: Set[Platz], a: Punkt, b: Punkt) -> float
 ```
 
-Welcher Teil der Strecke `a → b` neben den Elementen `form` liegt – geprüft alle Viertel einer Netzweite.
+Welcher Teil der Strecke `a → b` neben den Elementen `form` liegt –
+geprüft alle Viertel einer Netzweite.
 
 ### _auf
 

@@ -185,7 +185,10 @@ class Einzelstab(Bewehrungselement):
 
 @dataclass(frozen=True)
 class Stabreihe(Bewehrungselement):
-    """Gleiche Staebe auf einer Linie, nach Anzahl oder Teilung (:func:`~opencivil.querschnitt.geometrie.stablinie`)."""
+    """
+    Gleiche Staebe auf einer Linie, nach Anzahl oder Teilung
+    (:func:`~opencivil.querschnitt.geometrie.stablinie`).
+    """
 
     durchmesser: float
     linie: geo.Stablinie

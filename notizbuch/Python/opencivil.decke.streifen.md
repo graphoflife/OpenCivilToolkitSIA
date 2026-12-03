@@ -1,5 +1,5 @@
 ---
-erzeugt: 686cf5a60569
+erzeugt: 873365e37915
 art: modul
 tags: [modul]
 ---
@@ -299,7 +299,8 @@ class Zerlegung
 def feldstreifen(self, r: Richtung) -> List[Streifen]
 ```
 
-Die Feldstreifen in Richtung `r` – je Richtung einmal gesucht: Bilder und Bericht fragen an jeder Stelle.
+Die Feldstreifen in Richtung `r` – je Richtung einmal gesucht:
+Bilder und Bericht fragen an jeder Stelle.
 
 #### Zerlegung.traeger
 

@@ -35,7 +35,8 @@ from opencivil.core.wert import Quelle, Wert, WertDef
 D_F_CK = WertDef("beton.f_ck", "f_{ck}", MPA, "Charakteristische Zylinderdruckfestigkeit", "SIA 262:2025, 3.1.2.2.7")
 D_GAMMA_C = WertDef("beton.gamma_c", r"\gamma_c", EINHEITSLOS, "Teilsicherheitsbeiwert Beton", "SIA 262:2025, 2.4.2.6")
 D_ETA_FC = WertDef("beton.eta_fc", r"\eta_{fc}", EINHEITSLOS, "Beiwert Festigkeitsminderung", stellen=3)
-D_F_CD = WertDef("beton.f_cd", "f_{cd}", MPA, "Bemessungswert der Betondruckfestigkeit", "SIA 262:2025, 2.4.2.3", stellen=1)
+D_F_CD = WertDef("beton.f_cd", "f_{cd}", MPA, "Bemessungswert der Betondruckfestigkeit", "SIA 262:2025, 2.4.2.3",
+                 stellen=1)
 D_B = WertDef("qs.b", "b", MM, "Querschnittsbreite", stellen=0)
 D_H = WertDef("qs.h", "h", MM, "Querschnittshoehe", stellen=0)
 D_A = WertDef("qs.A", "A", MM2, "Querschnittsflaeche", stellen=0)

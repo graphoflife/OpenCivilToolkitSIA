@@ -471,7 +471,8 @@ function bewegungsBefehl(kopie) {
             const [x, y] = nachBild(a.v, schieben(ecken[0]));
             g.append(svgEl('circle', { cx: x, cy: y, r: 3.5, class: 'cad-verschoben' }));
           } else {
-            g.append(svgEl('path', { d: pfad(a.v, ecken.map(schieben), form === 'flaeche'), class: 'cad-verschoben' }));
+            const d = pfad(a.v, ecken.map(schieben), form === 'flaeche');
+            g.append(svgEl('path', { d, class: 'cad-verschoben' }));
           }
         }
       }

@@ -316,7 +316,8 @@ function einzeilig(knoten) {
  * Fläche nach ihrer Art; die ohne Gruppe davor oder danach.
  */
 export function auswahl({ werte, gewaehlt, beiAenderung, titel }) {
-  const option = ({ wert, beschriftung }) => el('option', { value: wert, text: beschriftung, selected: wert === gewaehlt });
+  const option = ({ wert, beschriftung }) =>
+    el('option', { value: wert, text: beschriftung, selected: wert === gewaehlt });
   const kinder = [];
   for (const w of werte) {
     const letzte = kinder.at(-1);

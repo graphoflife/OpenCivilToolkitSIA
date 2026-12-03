@@ -479,7 +479,10 @@ class TestBilder(unittest.TestCase):
             self.assertEqual((m_x[1], v_x[1], m_y), (0, 0, [0, 0]))
 
     def test_eingespannt_das_moment_mit_dem_vorzeichen_der_platte(self):
-        """Kragplatte 2 m, an der Wand eingespannt: −q·L²/2 = −20 kNm/m, ob die Wand auf- oder abwärts gezeichnet ist."""
+        """
+        Kragplatte 2 m, an der Wand eingespannt: −q·L²/2 = −20 kNm/m, ob die
+        Wand auf- oder abwärts gezeichnet ist.
+        """
         for a, b in (((0, 0), (0, 1)), ((0, 1), (0, 0))):
             p = Projekt(name="Krag")
             d = p.decke("Krag", streifenbreite=0.5)

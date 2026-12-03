@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f328234b8f4
+erzeugt: c3384c392211
 art: modul
 tags: [modul]
 ---
@@ -35,7 +35,8 @@ Wie eine Richtung eines Lagers heisst: `x`, `φ`, `φ_y`.
 def _lastart(art: Lastart) -> Dict[str, Any]
 ```
 
-Eine Art einer Last auf einem Stab: wie sie heisst, ob sie verteilt liegt, ob sie eine Kraft ist, ihre Einheit.
+Eine Art einer Last auf einem Stab: wie sie heisst, ob sie verteilt liegt,
+ob sie eine Kraft ist, ihre Einheit.
 
 ### katalog
 

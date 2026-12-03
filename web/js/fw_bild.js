@@ -88,8 +88,8 @@ function lastpfeil(x, y, f) {
   const ende = [x - u[0] * PFEIL, y - u[1] * PFEIL];
   const spitze = (seite) => [x - u[0] * 9 + seite * u[1] * 4, y - u[1] * 9 - seite * u[0] * 4];
   const [l, r] = [spitze(1), spitze(-1)];
-  const d = `M${ende[0].toFixed(1)} ${ende[1].toFixed(1)} L${(x - u[0] * 8).toFixed(1)} ${(y - u[1] * 8).toFixed(1)} `
-    + `M${x.toFixed(1)} ${y.toFixed(1)} L${l[0].toFixed(1)} ${l[1].toFixed(1)} L${r[0].toFixed(1)} ${r[1].toFixed(1)} Z`;
+  const ort = ([a, b]) => `${a.toFixed(1)} ${b.toFixed(1)}`;
+  const d = `M${ort(ende)} L${ort([x - u[0] * 8, y - u[1] * 8])} M${ort([x, y])} L${ort(l)} L${ort(r)} Z`;
   return { d, ende, u };
 }
 

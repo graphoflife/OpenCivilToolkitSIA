@@ -1,5 +1,5 @@
 ---
-erzeugt: 2445fdcbf8b2
+erzeugt: 9546822dda49
 art: modul
 tags: [modul]
 ---
@@ -212,7 +212,8 @@ def stahlflaechen(self) -> Flaechen
 class Stabreihe(Bewehrungselement)
 ```
 
-Gleiche Staebe auf einer Linie, nach Anzahl oder Teilung ([[opencivil.querschnitt.geometrie#stablinie|stablinie]]).
+Gleiche Staebe auf einer Linie, nach Anzahl oder Teilung
+([[opencivil.querschnitt.geometrie#stablinie|stablinie]]).
 
 - `durchmesser: float`
 - `linie: geo.Stablinie`

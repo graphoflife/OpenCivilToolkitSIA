@@ -458,7 +458,8 @@ function zeichnen(a, g) {
       .map((x) => ({ halt: l[x.feld], n: imBild(a.v, achsen[x.achse]).r }));
     const laengs = l[linienlager.find((x) => x.achse === 'x').feld];
     if (quer.length || laengs !== 'frei') zeichen.append(linienlagerSymbol(p, q, quer, laengs));
-    const klasse = [l.querschnitt ? 'bs-stab' : 'bs-linie', fehler(l.kennung) || beweglich.has(l.kennung) ? 'ist-fehler' : ''].join(' ');
+    const klasse = [l.querschnitt ? 'bs-stab' : 'bs-linie',
+      fehler(l.kennung) || beweglich.has(l.kennung) ? 'ist-fehler' : ''].join(' ');
     linien.append(mitTitel(svgEl('path', {
       d: `M${p[0].toFixed(1)} ${p[1].toFixed(1)} L${q[0].toFixed(1)} ${q[1].toFixed(1)}`, class: klasse,
     }), texte(l.kennung)));

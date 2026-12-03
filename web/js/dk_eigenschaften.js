@@ -4,8 +4,9 @@
  * Was ein Werkzeug als Nächstes anlegt (`neuEigenschaften`) und was gewählt
  * ist (`eigenschaften`): je Knoten -- mit seiner Stütze und Punktlast --,
  * Platte -- mit der Last auf ihr --, Linienlager, Träger, Zone oder Last
- * seine Felder; ein Schnitt hat keine, nur wo sein Bild zu holen ist. Sind mehrere derselben Art gewählt, ändert das Fenster alle
- * zugleich; was sie gemeinsam haben, steht da, sonst «Var» -- wie im
+ * seine Felder; ein Schnitt hat keine, nur wo sein Bild zu holen ist. Sind
+ * mehrere derselben Art gewählt, ändert das Fenster alle zugleich; was sie
+ * gemeinsam haben, steht da, sonst «Var» -- wie im
  * Balkensystem. Eine Stütze und eine Punktlast wählt man nicht für sich:
  * sie stehen im Fenster ihres Knotens, wie ein Lager im Balkensystem -- die
  * Punktlast wie in der Wand (`punktlastFelder` in lastfaelle.js). Die
@@ -118,7 +119,8 @@ const FELDER = {
         werte: mitVar([
           {
             wert: false, beschriftung: 'automatisch',
-            titel: 'Entlang der Ränder – Platten, die aneinanderstossen, gleich, damit die Streifen über die Fuge laufen',
+            titel: 'Entlang der Ränder – Platten, die aneinanderstossen, gleich, '
+              + 'damit die Streifen über die Fuge laufen',
           },
           { wert: true, beschriftung: 'von Hand', titel: 'Richtung 1 und 2 in Grad gegen x' },
         ], vonHand),
@@ -130,7 +132,8 @@ const FELDER = {
           schritt: 15, neben, titel: 'In diese Richtung tragen die Streifen der Richtung 1 – in Grad gegen x',
         }),
         feldzeile('deckenplatte', 'richtung_2', 'Richtung 2', wert, setzen, {
-          schritt: 15, neben, titel: 'Die zweite Richtung der Streifen – in Grad gegen x, mindestens 5° neben der ersten',
+          schritt: 15, neben,
+          titel: 'Die zweite Richtung der Streifen – in Grad gegen x, mindestens 5° neben der ersten',
         }),
       ] : []),
       ...(vonHand === false ? [gewaehlteRichtungen(richtungen)] : []),
@@ -192,7 +195,10 @@ const FELDER = {
       ...masse,
       wahlBlock('Stützenbereich', wahlSchalter({
         werte: mitVar([
-          { wert: false, beschriftung: 'von selbst', titel: 'So gross wie die Stütze oder der breiteste Träger über ihr' },
+          {
+            wert: false, beschriftung: 'von selbst',
+            titel: 'So gross wie die Stütze oder der breiteste Träger über ihr',
+          },
           { wert: true, beschriftung: 'von Hand', titel: 'l_x × l_y von Hand' },
         ], vonHand),
         gewaehlt: vonHand, setzen: setzen('bereich_von_hand'),
@@ -255,7 +261,8 @@ export function stuetzeSetzen(a, z, knoten, an) {
   if (!an) z.stuetzen = z.stuetzen.filter((s) => s.knoten !== knoten);
   else if (!da) {
     z.stuetzen.push({
-      ...structuredClone(a.dk.vorgaben.stuetzen), kennung: a.modell.naechsteKennung(z, a.dk.vorsilben.stuetzen), knoten,
+      ...structuredClone(a.dk.vorgaben.stuetzen),
+      kennung: a.modell.naechsteKennung(z, a.dk.vorsilben.stuetzen), knoten,
     });
   }
 }

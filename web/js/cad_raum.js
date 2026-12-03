@@ -116,7 +116,8 @@ export function ansichtSetzen(a, name, allesZeigen) {
 /** Welche der Ansichten gerade gilt -- oder null, wenn gedreht wurde. */
 function ansichtJetzt(a) {
   const d = a.raum.drehung;
-  return ANSICHTEN.find((x) => Math.abs(x.azimut - d.azimut) < 1e-6 && Math.abs(x.hoehe - d.hoehe) < 1e-6)?.name ?? null;
+  const gleich = (x) => Math.abs(x.azimut - d.azimut) < 1e-6 && Math.abs(x.hoehe - d.hoehe) < 1e-6;
+  return ANSICHTEN.find(gleich)?.name ?? null;
 }
 
 /**
@@ -181,7 +182,8 @@ export function raumRaster(a) {
         if (Math.abs(u / fuenf - Math.round(u / fuenf)) < 1e-6) grob += d; else fein += d;
       }
     }
-    g.append(svgEl('path', { d: fein, class: 'cad-raster-fein' }), svgEl('path', { d: grob, class: 'cad-raster-grob' }));
+    g.append(svgEl('path', { d: fein, class: 'cad-raster-fein' }),
+      svgEl('path', { d: grob, class: 'cad-raster-grob' }));
   }
   // Die Achsen durch den Ursprung, über das ganze Bild.
   const o = nachBild(v, [0, 0, 0]);

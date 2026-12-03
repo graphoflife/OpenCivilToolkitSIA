@@ -191,7 +191,7 @@ function situationsbild(s, d) {
     const kurve = d.linie.map(([z, J]) => [p[0] + J * breite, y0 + z * kTiefe]);
     zeichne(
       svgEl('path', {
-        d: `M${p[0].toFixed(1)} ${p[1].toFixed(1)} ${kurve.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')} L${unten[0].toFixed(1)} ${unten[1].toFixed(1)} Z`,
+        d: `${[p, ...kurve, unten].map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')} Z`,
         class: 'sz-flaeche',
       }),
       linie([p, unten], 'gb-hilfslinie'),

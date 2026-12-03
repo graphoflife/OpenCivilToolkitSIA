@@ -308,7 +308,9 @@ export function hervorheben(a, kennungen, klasse) {
       const r = Math.max(5, (a.adapter.trefferradius?.(a, art, e) || 0) * a.v.massstab + 3);
       g.append(svgEl('circle', { cx: x, cy: y, r }));
     } else {
-      g.append(svgEl('path', { d: pfad(a.v, orte, art.form === 'flaeche'), class: art.form === 'zug' ? 'cad-offen' : '' }));
+      g.append(svgEl('path', {
+        d: pfad(a.v, orte, art.form === 'flaeche'), class: art.form === 'zug' ? 'cad-offen' : '',
+      }));
     }
   }
   return g;

@@ -49,7 +49,9 @@ a.knopf { display: inline-block; text-decoration: none; }
   padding: 3px 7px; font-size: 12px;
 }
 .knopf-zart:hover:not(:disabled) { background: var(--blau-hell); color: var(--blau-tief); }
-.knopf-gefahr:hover:not(:disabled) { background: var(--schlecht-hell); border-color: var(--schlecht); color: var(--schlecht); }
+.knopf-gefahr:hover:not(:disabled) {
+  background: var(--schlecht-hell); border-color: var(--schlecht); color: var(--schlecht);
+}
 
 .zustandsanzeige { font-size: 12px; color: rgba(255,255,255,.75); min-width: 140px; text-align: right; }
 .zustandsanzeige.ist-fehler { color: #ff9c90; font-weight: 600; }

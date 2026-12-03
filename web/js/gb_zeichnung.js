@@ -143,8 +143,9 @@ function situationsbild(g, s, fall) {
   }
 
   // -- Fundament ------------------------------------------------------------
+  const fundament = [[0, kopf], [b, kopf], sohleR, sohleL].map(px);
   zeichne(svgEl('path', {
-    d: `M${[[0, kopf], [b, kopf], sohleR, sohleL].map(px).map((p) => p.map((v) => v.toFixed(1)).join(' ')).join(' L')} Z`,
+    d: `M${fundament.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join(' L')} Z`,
     class: 'gb-fundament',
   }));
 

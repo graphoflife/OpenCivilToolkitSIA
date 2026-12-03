@@ -374,7 +374,10 @@ def _erweitert(form: Set[Platz], im_netz: Set[Platz]) -> Set[Platz]:
 
 
 def _daneben(n: Netz, form: Set[Platz], a: Punkt, b: Punkt) -> float:
-    """Welcher Teil der Strecke ``a → b`` neben den Elementen ``form`` liegt -- geprüft alle Viertel einer Netzweite."""
+    """
+    Welcher Teil der Strecke ``a → b`` neben den Elementen ``form`` liegt --
+    geprüft alle Viertel einer Netzweite.
+    """
     teile = max(1, math.ceil(4.0 * math.dist(a, b) / n.weite))
     x0, y0 = n.ursprung
     neben = 0

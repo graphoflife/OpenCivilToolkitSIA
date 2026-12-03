@@ -82,7 +82,8 @@ class TestAmRand(Fall):
     def test_ein_loch(self):
         """Ein Loch 2 × 2 m: an jedem seiner Ränder ein Band, von Wand zu Wand."""
         e, _ = self.getragen(Decke(
-            platten=[platte("P1", [(0, 0), (10, 0), (10, 3), (0, 3)]), platte("P2", [(0, 5), (10, 5), (10, 8), (0, 8)]),
+            platten=[platte("P1", [(0, 0), (10, 0), (10, 3), (0, 3)]),
+                     platte("P2", [(0, 5), (10, 5), (10, 8), (0, 8)]),
                      platte("P3", [(0, 3), (4, 3), (4, 5), (0, 5)]), platte("P4", [(6, 3), (10, 3), (10, 5), (6, 5)])],
             linienlager=rand([(0, 0), (10, 0), (10, 8), (0, 8)]), lastfaelle=last("P1", "P2", "P3", "P4")))
         self.assertEqual({(a, b) for _, a, b, _, _ in baender(e)},
@@ -229,7 +230,8 @@ class TestImProjekt(unittest.TestCase):
         aufbau = p.aufbauen()
         loesung = aufbau.werk.loese(*aufbau.materialziele(), *aufbau.ziele_von(d.kennung))
         bloecke = loesung.protokoll.alle_bloecke()
-        (tabelle,) = [b for b in bloecke if isinstance(b, TabellenBlock) and b.titel == "Bänder, von der Rechnung gelegt"]
+        (tabelle,) = [b for b in bloecke
+                      if isinstance(b, TabellenBlock) and b.titel == "Bänder, von der Rechnung gelegt"]
         self.assertEqual([[z if isinstance(z, str) else z.latex for z in zeile] for zeile in tabelle.zeilen],
                          [["B1", "(0.00, 4.50)", "(6.00, 4.50)", "1.00", "am Rand"]])
         texte = [b.text for b in bloecke if isinstance(b, TextBlock)]

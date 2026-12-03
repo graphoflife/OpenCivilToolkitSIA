@@ -76,7 +76,10 @@ def entlang(raender: Sequence[Tuple[float, float]]) -> Tuple[float, float]:
 
 
 def raender(platten: Sequence[Platte]) -> List[Tuple[float, float]]:
-    """Je Rand der Platten sein Winkel in rad und seine Länge nach aussen, in m -- was in einer Fuge liegt, zählt nicht."""
+    """
+    Je Rand der Platten sein Winkel in rad und seine Länge nach aussen, in m --
+    was in einer Fuge liegt, zählt nicht.
+    """
     je = [kanten(p) for p in platten]
     heraus = []
     for i, eigene in enumerate(je):

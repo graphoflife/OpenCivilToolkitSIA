@@ -282,7 +282,8 @@ function brandKapitel(w, daten) {
       })),
       // Ohne Anforderung bewirken die beiden nichts: sie kommen erst mit ihr.
       ...(an ? [
-        wahlBlock('Raumabschliessend', schalter(w, 'raumabschluss', 'raumabschluss', 'Ob die Wand zwei Brandabschnitte trennt')),
+        wahlBlock('Raumabschliessend',
+          schalter(w, 'raumabschluss', 'raumabschluss', 'Ob die Wand zwei Brandabschnitte trennt')),
         wahlBlock('Verputz', schalter(w, 'verputz', 'verputz', 'Ob die Wand auf beiden Seiten verputzt ist')),
       ] : []),
       ...meldungshinweise(daten?.zum_brand),
@@ -312,7 +313,8 @@ function kapitel(w) {
         dickenWahl(w),
         ...meldungshinweise(daten?.zum_mauerwerk),
         wahlBlock('Gemauert', schalter(w, 'mauerung', 'mauerung', 'Wie die Wand über ihre Dicke gemauert ist')),
-        wahlBlock('Stossfugen', schalter(w, 'stossfugen', 'stossfugen', 'Ob auch die Stossfugen ganz mit Mörtel gefüllt sind')),
+        wahlBlock('Stossfugen',
+          schalter(w, 'stossfugen', 'stossfugen', 'Ob auch die Stossfugen ganz mit Mörtel gefüllt sind')),
       ],
       fehlt: fehlendesMaterial('mauerwerk', w.material),
     }),
@@ -323,8 +325,11 @@ function kapitel(w) {
   ];
   vorgaben.vollstaendig();
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }, lastenKapitel({
-    lastenVon: (x, lf) => [...x.linienlasten, ...x.punktlasten, ...x.querlasten].filter((e) => e.lastfall === lf).length,
-    eigengewicht: { text: 'ρ · g · t_w', titel: 'Die Dichte des Mauerwerks mal g = 10 m/s² mal die Dicke der Wand, je m² Ansicht' },
+    lastenVon: (x, lf) =>
+      [...x.linienlasten, ...x.punktlasten, ...x.querlasten].filter((e) => e.lastfall === lf).length,
+    eigengewicht: {
+      text: 'ρ · g · t_w', titel: 'Die Dichte des Mauerwerks mal g = 10 m/s² mal die Dicke der Wand, je m² Ansicht',
+    },
     dazu: [QUERLASTEN],
     arten: stellungen('kombinationsarten'),
   })];

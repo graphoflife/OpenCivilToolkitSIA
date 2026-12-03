@@ -69,7 +69,10 @@ def _hat_feld(cls: type, feld: str) -> bool:
 
 
 def _lastart(art: Lastart) -> Dict[str, Any]:
-    """Eine Art einer Last auf einem Stab: wie sie heisst, ob sie verteilt liegt, ob sie eine Kraft ist, ihre Einheit."""
+    """
+    Eine Art einer Last auf einem Stab: wie sie heisst, ob sie verteilt liegt,
+    ob sie eine Kraft ist, ihre Einheit.
+    """
     return {"wert": art.value, "beschriftung": art.beschriftung, "verteilt": art.verteilt,
             "kraft": art.kraft, "einheit": EINHEIT_DER_LAST[art].beschriftung}
 

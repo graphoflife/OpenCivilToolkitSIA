@@ -36,7 +36,8 @@ const sammeln = (knoten) => {
   if (!knoten || typeof knoten !== 'object') return;
   if (knoten.art === 'wiki') links.push({ziel: knoten.ziel, anker: knoten.anker ? m.anker(knoten.anker) : null});
   if (knoten.art === 'ueberschrift') anker.push(knoten.anker);
-  if (knoten.art === 'text' && (knoten.text.includes('[[') || knoten.text.includes('$$'))) links.push({roh: knoten.text});
+  const verdaechtig = knoten.art === 'text' && (knoten.text.includes('[[') || knoten.text.includes('$$'));
+  if (verdaechtig) links.push({roh: knoten.text});
   Object.values(knoten).forEach(sammeln);
 };
 for (const [name, text] of Object.entries(JSON.parse(eingabe))) {

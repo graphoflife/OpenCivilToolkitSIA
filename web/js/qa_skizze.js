@@ -80,7 +80,9 @@ export function skizze(teile, breite, hoehe, { masse = true, flaeche = 'cad-beto
   for (const p of einStueck ? [] : teile.polygone) {
     g.append(svgEl('path', { d: pfad(v, p.punkte), class: p.aussparung ? 'cad-loch' : flaeche }));
   }
-  for (const b of teile.bleche || []) g.append(svgEl('path', { d: pfad(v, b.punkte, false), class: 'cad-profilblech' }));
+  for (const b of teile.bleche || []) {
+    g.append(svgEl('path', { d: pfad(v, b.punkte, false), class: 'cad-profilblech' }));
+  }
   for (const w of teile.schubwaende) {
     g.append(svgEl('path', {
       d: pfad(v, [w.von, w.bis], false), class: 'cad-skizze-wand',

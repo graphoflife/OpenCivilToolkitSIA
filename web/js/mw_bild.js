@@ -205,7 +205,8 @@ function querlasten(r, modell, lastfall, { frei, ersatzkraefte }) {
   if (!liste.length) return g;
   const richtungen = new Set(liste.map(richtung));
   const zuMir = richtungen.size === 1 ? [...richtungen][0] : null;
-  const [nx, ny] = [r.r - r.l, r.u - r.o].map((l, i) => Math.max(1, Math.min(QUER.je[i], Math.round(l / QUER.abstand))));
+  const anzahl = (l, i) => Math.max(1, Math.min(QUER.je[i], Math.round(l / QUER.abstand)));
+  const [nx, ny] = [r.r - r.l, r.u - r.o].map(anzahl);
   const aufFrei = (x, y) => frei.some((f) => x > f.l - QUER.frei && x < f.r + QUER.frei
     && y > f.o - QUER.frei && y < f.u + QUER.frei);
   const raster = svgEl('g');

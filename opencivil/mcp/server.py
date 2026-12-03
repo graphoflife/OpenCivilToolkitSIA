@@ -121,7 +121,10 @@ def _fehler(kennung: Any, code: int, meldung: str) -> Dict[str, Any]:
 
 
 def bedienen(eingabe: IO[bytes], ausgabe: IO[bytes]) -> None:
-    """Liest Nachrichten aus ``eingabe``, Zeile fuer Zeile, und schreibt jede Antwort als eine Zeile nach ``ausgabe``."""
+    """
+    Liest Nachrichten aus ``eingabe``, Zeile fuer Zeile, und schreibt jede
+    Antwort als eine Zeile nach ``ausgabe``.
+    """
     server = Server()
     for zeile in eingabe:
         if not zeile.strip():

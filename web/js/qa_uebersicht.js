@@ -78,7 +78,8 @@ export function uebersicht(a) {
       })],
       ['Bewehrung', z.stablinien.map((l) => {
         const info = linieninfo.get(l.kennung);
-        return element(l.kennung, linienText(l, info) || '–', info?.punkte ? `A_s ${zahlText(info.flaeche, 0)} mm²` : '');
+        return element(l.kennung, linienText(l, info) || '–',
+          info?.punkte ? `A_s ${zahlText(info.flaeche, 0)} mm²` : '');
       })],
       ['Schubwände', z.schubwaende.map((w) => {
         const info = wandinfo.get(w.kennung);

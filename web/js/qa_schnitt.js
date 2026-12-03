@@ -66,7 +66,9 @@ export function schnittBild(a, p, q, seite, klasse = '') {
   const [bx, by] = [sx - d[0] * SPITZE, sy - d[1] * SPITZE];
   const [qx, qy] = [-d[1] * (SPITZE / 2), d[0] * (SPITZE / 2)];
   g.append(
-    svgEl('path', { d: `M${x.toFixed(1)} ${y.toFixed(1)}L${bx.toFixed(1)} ${by.toFixed(1)}`, class: 'cad-schnittpfeil' }),
+    svgEl('path', {
+      d: `M${x.toFixed(1)} ${y.toFixed(1)}L${bx.toFixed(1)} ${by.toFixed(1)}`, class: 'cad-schnittpfeil',
+    }),
     svgEl('path', {
       d: `M${sx.toFixed(1)} ${sy.toFixed(1)}L${(bx + qx).toFixed(1)} ${(by + qy).toFixed(1)}`
         + `L${(bx - qx).toFixed(1)} ${(by - qy).toFixed(1)}Z`,

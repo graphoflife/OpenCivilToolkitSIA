@@ -188,7 +188,9 @@ const SCHICHTEN = {
   name: 'Schichten', titel: 'Schichten',
   hilfe: HILFE.schichten,
   inhalt: (t) => [
-    ausVersuch(t) ? el('div.leer', { text: 'R_a,k kommt aus dem Versuch: die Schichten gehen nicht in den äusseren Widerstand ein.' }) : null,
+    ausVersuch(t) ? el('div.leer', {
+      text: 'R_a,k kommt aus dem Versuch: die Schichten gehen nicht in den äusseren Widerstand ein.',
+    }) : null,
     t.schichten.length ? null : el('div.leer', { text: 'Ohne Schicht lässt sich R_a,k nicht rechnen.' }),
     ...t.schichten.map((_, i) => schichtKarte(t, i)),
     el('div.unterkapitel', {}, [

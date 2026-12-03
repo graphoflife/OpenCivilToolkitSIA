@@ -68,7 +68,8 @@ function kennwertZeile(material, vorlage) {
     angabe: vorlage.angabe,
     readonly: !schreibbar,
     titel: gesperrt ? `${festeSorte(material.art).lang} – nicht änderbar`
-      : (vorlage.berechnet && !istUeberschrieben ? 'Wird gerechnet – zum Überschreiben daneben «von Hand» wählen' : ''),
+      : (vorlage.berechnet && !istUeberschrieben
+        ? 'Wird gerechnet – zum Überschreiben daneben «von Hand» wählen' : ''),
     // Leer: die eigene Zahl weg, der Wert der Sorte gilt wieder.
     leer: null,
     beiAenderung: (neu) => eintragAendern(material.kennung, (m) => {

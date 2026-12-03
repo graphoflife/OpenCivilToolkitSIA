@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c2c322062c5
+erzeugt: eff4d9c101cb
 art: modul
 tags: [modul]
 ---
@@ -61,7 +61,8 @@ def _beginnen(self, parameter: Dict[str, Any]) -> Dict[str, Any]
 def bedienen(eingabe: IO[bytes], ausgabe: IO[bytes]) -> None
 ```
 
-Liest Nachrichten aus `eingabe`, Zeile fuer Zeile, und schreibt jede Antwort als eine Zeile nach `ausgabe`.
+Liest Nachrichten aus `eingabe`, Zeile fuer Zeile, und schreibt jede
+Antwort als eine Zeile nach `ausgabe`.
 
 ### main
 

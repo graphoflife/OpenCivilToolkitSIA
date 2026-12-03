@@ -6,9 +6,10 @@ Die Regeln, nach denen ein Blech in eine Querschnittsklasse faellt: die
 Grenzschlankheiten der Tabellen 5a (beidseitig gestuetzte Scheiben und das
 Rundrohr) und 5b (einseitig gestuetzte) mit ``ε`` -- und fuer die Klasse 4
 die mitwirkende Breite nach 4.5.3, mit den kleinsten Beulwerten der
-Tabelle 9 -- im Kasten mit dem genaueren Abminderungsfaktor (70). Woher ``α`` und ``ψ`` kommen und wo ein Blech liegt, weiss der
-Querschnitt (:mod:`opencivil.stahlbau.querschnitt`); hier stehen nur die
-Formeln der Norm, jede an einer Stelle.
+Tabelle 9 -- im Kasten mit dem genaueren Abminderungsfaktor (70). Woher
+``α`` und ``ψ`` kommen und wo ein Blech liegt, weiss der Querschnitt
+(:mod:`opencivil.stahlbau.querschnitt`); hier stehen nur die Formeln der
+Norm, jede an einer Stelle.
 
 α UND ψ:
 ``α`` ist der Anteil der Breite, der plastisch gedrueckt ist, ``ψ`` das

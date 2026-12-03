@@ -65,10 +65,14 @@
    Tabelle (Benutzer, 2026-10-24): ein Beton des Projekts mit gesperrten
    Kennwerten, ein eigenes mit Feldern -- 200000 hat gerade Platz. */
 .bs-materialien { border-collapse: collapse; font-size: 12px; margin: 2px 0 6px; width: 100%; }
-.bs-materialien th { text-align: left; font-weight: 600; color: var(--schrift-matt); padding: 2px 4px; white-space: nowrap; }
+.bs-materialien th {
+  text-align: left; font-weight: 600; color: var(--schrift-matt); padding: 2px 4px; white-space: nowrap;
+}
 .bs-materialien th .einheit { font-weight: 400; color: var(--schrift-zart); }
 .bs-materialien td { padding: 2px 4px; }
-.bs-materialien select, .bs-materialien input[type="text"] { width: 100%; min-width: 6em; padding: 2px 4px; font-size: 12px; }
+.bs-materialien select, .bs-materialien input[type="text"] {
+  width: 100%; min-width: 6em; padding: 2px 4px; font-size: 12px;
+}
 .bs-materialien .zahlfeld { width: calc(3.6em + var(--pfeilspur) + 12px); }
 .bs-materialien .bs-benutzt { max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bs-material-art { font-size: 11px; color: var(--schrift-zart); }
@@ -76,12 +80,20 @@
 .bs-knopfreihe { display: flex; flex-wrap: wrap; gap: 6px; }
 /* Ein Querschnitt als Zeile (Benutzer, 2026-10-24): links sein Bild --
    ein Knopf, der ihn im Fenster öffnet --, daneben Name, A und I. */
-.bs-qzeile { display: grid; grid-template-columns: 48px minmax(0, 1fr) 22px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rand); }
-.bs-qbild { padding: 1px; width: 48px; height: 48px; border: 1px solid var(--rand); border-radius: 6px; background: var(--flaeche); cursor: pointer; }
+.bs-qzeile {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) 22px; gap: 8px; align-items: center; padding: 6px 0;
+  border-bottom: 1px solid var(--rand);
+}
+.bs-qbild {
+  padding: 1px; width: 48px; height: 48px; border: 1px solid var(--rand); border-radius: 6px;
+  background: var(--flaeche); cursor: pointer;
+}
 .bs-qbild:hover { border-color: var(--blau); background: var(--blau-hell); }
 .bs-qmitte { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .bs-qname { font-weight: 600; }
-.bs-qmitte .bs-kennwerte, .bs-qmitte .bs-benutzt, .bs-qfehler { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bs-qmitte .bs-kennwerte, .bs-qmitte .bs-benutzt, .bs-qfehler {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 .bs-qfehler { font-size: 12px; color: var(--warn); }
 .bs-zurueck { align-self: flex-start; margin-bottom: 4px; }
 .bs-qvorlage { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
@@ -96,8 +108,12 @@
 .bs-benutzt { margin: 0; font-size: 11px; color: var(--schrift-zart); }
 /* Die Spalten fest: so stehen die Namen gleich breit untereinander, auch
    neben dem längeren Satz des Eigengewichts. */
-.bs-fall { display: grid; grid-template-columns: minmax(0, 1fr) 11.5em 22px; gap: 6px; align-items: center; margin-bottom: 4px; }
-.bs-fall-zahl { font-size: 11px; color: var(--schrift-zart); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bs-fall {
+  display: grid; grid-template-columns: minmax(0, 1fr) 11.5em 22px; gap: 6px; align-items: center; margin-bottom: 4px;
+}
+.bs-fall-zahl {
+  font-size: 11px; color: var(--schrift-zart); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 .bs-kombinationen { border-collapse: collapse; font-size: 12px; margin: 6px 0; }
 .bs-kombinationen th { text-align: left; font-weight: 600; color: var(--schrift-matt); padding: 2px 4px; }
 .bs-kombinationen td { padding: 2px 4px; }
@@ -106,7 +122,9 @@
    Mit «ch» war es schmaler -- es löst sich im Rahmen anders auf. */
 .bs-kombinationen .zahlfeld { width: calc(3.6em + var(--pfeilspur) + 12px); }
 /* Die Statik-Analyse: je Zeile oben der Fall, darunter die Grösse. */
-.bs-diagrammzeile { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-bottom: 1px solid var(--rand); }
+.bs-diagrammzeile {
+  display: flex; flex-direction: column; gap: 4px; padding: 6px 0; border-bottom: 1px solid var(--rand);
+}
 .bs-diagrammzeile-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; align-items: center; }
 .bs-diagrammzeile-kopf select { min-width: 0; }
 
@@ -157,7 +175,10 @@
 }
 .bs-zettel div:first-child { font-weight: 700; }
 .bs-tabelle { border-collapse: collapse; font-size: 12px; width: 100%; }
-.bs-tabelle th { text-align: right; font-weight: 600; color: var(--schrift-matt); padding: 3px 6px; border-bottom: 1px solid var(--rand); }
+.bs-tabelle th {
+  text-align: right; font-weight: 600; color: var(--schrift-matt); padding: 3px 6px;
+  border-bottom: 1px solid var(--rand);
+}
 .bs-tabelle th:first-child, .bs-tabelle th.bs-text { text-align: left; }
 .bs-tabelle td { padding: 3px 6px; border-bottom: 1px solid var(--rand); }
 .bs-zahl { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -183,7 +204,9 @@
 .dk-netz { fill: none; stroke: var(--schrift-zart); stroke-width: .6; stroke-linejoin: round; opacity: .7; }
 .dk-zone-grund { fill: var(--flaeche); stroke: none; }
 .dk-zone { fill: none; stroke: var(--beide); stroke-width: 1.4; stroke-dasharray: 6 3; }
-.dk-traeger-band { fill: var(--system); fill-opacity: .1; stroke: var(--system); stroke-width: .8; stroke-dasharray: 4 3; }
+.dk-traeger-band {
+  fill: var(--system); fill-opacity: .1; stroke: var(--system); stroke-width: .8; stroke-dasharray: 4 3;
+}
 .dk-traeger { fill: none; stroke: var(--system); stroke-width: 2; stroke-dasharray: 10 4; }
 /* Ein Band legt die Rechnung selbst: feiner als ein Träger, ohne Achse. */
 .dk-band { fill: var(--system); fill-opacity: .06; stroke: var(--system); stroke-width: 1; stroke-dasharray: 2 3; }
@@ -193,7 +216,9 @@
 .dk-lager.ist-frei { stroke: var(--schrift-matt); stroke-width: 1.2; stroke-dasharray: 1 3; }
 .dk-schraffur { fill: none; stroke: var(--schrift); stroke-width: 1; }
 .dk-stuetze { fill: var(--schrift); stroke: var(--flaeche); stroke-width: 1; }
-.dk-flaechenlast { fill: var(--last); fill-opacity: .1; stroke: var(--last); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.dk-flaechenlast {
+  fill: var(--last); fill-opacity: .1; stroke: var(--last); stroke-width: 1.2; stroke-dasharray: 5 3;
+}
 .dk-flaechenlast.ist-platte { stroke: none; }
 .dk-linienlast { fill: none; stroke: var(--last); stroke-width: 3; stroke-linecap: round; opacity: .85; }
 .dk-verteilflaeche { fill: none; stroke: var(--last); stroke-width: .8; stroke-dasharray: 3 2; }
@@ -201,7 +226,9 @@
 /* Ein Schnitt wie im Plan: strichpunktiert, an den Enden kräftig quer, daneben sein Name -- in
    der Farbe der Analyse, nicht im Blau der Auswahl. */
 .dk-schnitt { fill: none; stroke: var(--analyse); stroke-width: 1.6; stroke-dasharray: 14 3 2 3; }
-.dk-schnitt-ende { fill: none; stroke: var(--analyse); stroke-width: 3.2; stroke-linecap: round; pointer-events: none; }
+.dk-schnitt-ende {
+  fill: none; stroke: var(--analyse); stroke-width: 3.2; stroke-linecap: round; pointer-events: none;
+}
 .dk-platte.ist-fehler, .dk-zone.ist-fehler, .dk-traeger.ist-fehler, .dk-lager.ist-fehler,
 .dk-flaechenlast.ist-fehler, .dk-linienlast.ist-fehler, .dk-punktlast.ist-fehler,
 .dk-schnitt.ist-fehler { stroke: var(--schlecht); }
@@ -236,11 +263,15 @@
    Verlauf, über dessen Achse ein Strich, wo ein Lager steht. */
 .dk-s-achse { fill: none; stroke: var(--schrift); stroke-width: 2; }
 .dk-s-achse.ist-daneben { stroke: var(--rand-stark); stroke-width: 1; stroke-dasharray: 4 3; }
-.dk-s-traeger { fill: var(--system); fill-opacity: .12; stroke: var(--system); stroke-width: .8; stroke-dasharray: 4 3; }
+.dk-s-traeger {
+  fill: var(--system); fill-opacity: .12; stroke: var(--system); stroke-width: .8; stroke-dasharray: 4 3;
+}
 .dk-s-marke { fill: none; stroke: var(--schrift); stroke-width: 1.2; }
 .dk-s-symmetrie { fill: none; stroke: var(--schrift); stroke-width: 1.4; stroke-dasharray: 8 3 2 3; }
 .dk-s-name { font-size: 10.5px; fill: var(--schrift-matt); }
-.dk-farblegende { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--schrift-matt); margin: 4px 0; }
+.dk-farblegende {
+  display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--schrift-matt); margin: 4px 0;
+}
 .dk-farbbalken {
   flex: 0 1 220px; height: 10px; border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(16, 24, 40, .15);
 }
@@ -249,7 +280,9 @@
 .dk-unterlagewahl { align-self: center; }
 .dk-leistenzusatz { display: inline-flex; align-items: center; gap: 8px; }
 .dk-unterlagewahl .schalter { font-size: 12px; }
-.dk-legende { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--schrift-matt); margin: 4px 0; }
+.dk-legende {
+  display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--schrift-matt); margin: 4px 0;
+}
 .dk-legende-eintrag { display: inline-flex; align-items: center; gap: 5px; }
 .dk-legende-farbe {
   display: inline-block; width: 14px; height: 10px; border-radius: 2px; opacity: .75;
@@ -392,7 +425,9 @@
   fill: var(--schrift-zart); fill-opacity: .22; stroke: var(--schrift-matt); stroke-width: 1;
   stroke-dasharray: 5 3; stroke-linejoin: round;
 }
-.bo-kreis.ist-aus .bo-kreisname, .bo-kreis.ist-aus .bo-mitte { fill: var(--schrift-matt); stroke: var(--schrift-matt); }
+.bo-kreis.ist-aus .bo-kreisname, .bo-kreis.ist-aus .bo-mitte {
+  fill: var(--schrift-matt); stroke: var(--schrift-matt);
+}
 .bo-kreis.ist-aus .bo-kreisname { stroke: var(--flaeche); }
 /* Die Suchraster: das Viereck gestrichelt mit Namen, darin das Farbfeld --
    Zellen, Linien gleichen F mit ihrer Zahl und die Mittelpunkte, grau, wo

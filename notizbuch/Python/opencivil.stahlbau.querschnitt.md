@@ -1,5 +1,5 @@
 ---
-erzeugt: a84f37ebfafe
+erzeugt: 76ac29ed5575
 art: modul
 tags: [modul]
 ---
@@ -264,7 +264,8 @@ Der gedrueckte Anteil einer Strecke, deren Enden `d` von der Nulllinie liegen �
 def verhaeltnis(d_1: float, d_2: float) -> Optional[float]
 ```
 
-`ψ` ueber eine Strecke: die Spannung am anderen Ende durch die am staerker gedrueckten – `None` ohne Druck.
+`ψ` ueber eine Strecke: die Spannung am anderen Ende durch die am
+staerker gedrueckten – `None` ohne Druck.
 
 ### Stahlquerschnitt
 

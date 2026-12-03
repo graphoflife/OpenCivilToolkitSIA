@@ -42,7 +42,10 @@ class Art:
     """Was ein ebenes System von einem im Raum unterscheidet -- siehe Dateikopf."""
 
     verschiebungen: Tuple[Tuple[str, Vektor], ...]
-    """Die Achsen des Systems, entlang derer sich ein Ort verschieben kann, mit Namen -- in der Folge der Ergebnisse."""
+    """
+    Die Achsen des Systems, entlang derer sich ein Ort verschieben kann, mit
+    Namen -- in der Folge der Ergebnisse.
+    """
 
     drehungen: Tuple[Tuple[str, Vektor], ...]
     """Die Achsen, um die er sich drehen kann -- in der Ebene eine ohne Namen, ``-y``."""

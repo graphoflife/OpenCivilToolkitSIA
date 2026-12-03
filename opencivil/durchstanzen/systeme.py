@@ -147,7 +147,10 @@ class System(ABC):
 
     @abstractmethod
     def abstaende(self, d: float, d_v: float, anzahl: int) -> Tuple[float, ...]:
-        """Die Abstände einer Leiste vom Rand der gestützten Fläche an: zum ersten Element, dann von Element zu Element."""
+        """
+        Die Abstände einer Leiste vom Rand der gestützten Fläche an: zum ersten
+        Element, dann von Element zu Element.
+        """
 
     @abstractmethod
     def k_sys(self, c_v: float, d: float, ausnahme: bool) -> float:
@@ -173,7 +176,10 @@ class System(ABC):
     @property
     @abstractmethod
     def warum_keines(self) -> str:
-        """Warum es in dieser Platte keines gibt -- wenn :meth:`elemente` leer bleibt oder keine Leiste Platz findet."""
+        """
+        Warum es in dieser Platte keines gibt -- wenn :meth:`elemente` leer
+        bleibt oder keine Leiste Platz findet.
+        """
 
 
 class AncoPlus(System):

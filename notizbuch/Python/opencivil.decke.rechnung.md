@@ -1,5 +1,5 @@
 ---
-erzeugt: aa43793a8d98
+erzeugt: 49a2b3adfb42
 art: modul
 tags: [modul]
 ---
@@ -332,7 +332,8 @@ andere Seite null – dann ist es das Moment der Platte dort.
 def spitzen(stufen: Sequence[Tuple[float, float, float, float]]) -> Tuple[float, float]
 ```
 
-Aus den Stufen eines Linienlagers ([[opencivil.decke.rechnung#lagerverlauf|lagerverlauf]]): je der Wert von `r` und `m` mit dem grössten Betrag.
+Aus den Stufen eines Linienlagers ([[opencivil.decke.rechnung#lagerverlauf|lagerverlauf]]): je der Wert von
+`r` und `m` mit dem grössten Betrag.
 
 ### _schwerpunkt
 

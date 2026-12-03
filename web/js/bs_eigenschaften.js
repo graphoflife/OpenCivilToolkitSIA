@@ -90,11 +90,17 @@ function bringtMaterial(art, q) {
 function querschnittWahl(art, z, gewaehlt, setzen, material = '') {
   const nurMitMaterial = material === systemkatalog(art, 'material_des_querschnitts');
   const werte = [
-    { wert: '', beschriftung: (z.querschnitte || []).length ? '– kein Stab –' : '– kein Stab: noch kein Querschnitt –' },
+    {
+      wert: '',
+      beschriftung: (z.querschnitte || []).length ? '– kein Stab –' : '– kein Stab: noch kein Querschnitt –',
+    },
     ...(z.querschnitte || []).filter((q) => !nurMitMaterial || bringtMaterial(art, q) || q.kennung === gewaehlt)
       .map((q) => ({ wert: q.kennung, beschriftung: q.name || q.kennung })),
   ];
-  return auswahl({ werte: mitVar(werte, gewaehlt), gewaehlt, titel: 'Die Querschnitte: Knopf «Querschnitte» unter der Zeichnung', beiAenderung: setzen });
+  return auswahl({
+    werte: mitVar(werte, gewaehlt), gewaehlt, beiAenderung: setzen,
+    titel: 'Die Querschnitte: Knopf «Querschnitte» unter der Zeichnung',
+  });
 }
 
 /**
@@ -123,9 +129,13 @@ function materialWahl(art, z, bringt, gewaehlt, setzen) {
   ];
   return auswahl({
     werte: gewaehlt === VAR || werte.some((x) => x.wert === gewaehlt) ? mitVar(werte, gewaehlt)
-      : [{ wert: gewaehlt, beschriftung: werte.length ? '– Material wählen –' : '– noch kein Material im System –' }, ...werte],
+      : [{
+        wert: gewaehlt,
+        beschriftung: werte.length ? '– Material wählen –' : '– noch kein Material im System –',
+      }, ...werte],
     gewaehlt,
-    titel: 'Die Materialien: Knopf «Material» unter der Zeichnung – «gemäss Querschnitt»: der Beton der Platte oder Analyse',
+    titel: 'Die Materialien: Knopf «Material» unter der Zeichnung – «gemäss Querschnitt»: '
+      + 'der Beton der Platte oder Analyse',
     beiAenderung: setzen,
   });
 }
@@ -185,9 +195,11 @@ export function neuEigenschaften(a, werkzeug) {
     const art = a.bs.art;
     const querschnitt = vorgabeQuerschnitt(a, z);
     inhalt = [
-      cadZeile('Querschnitt', querschnittWahl(art, z, querschnitt, (w) => { v.querschnitt = w; neu(); }, vorgabeMaterial(a, z))),
+      cadZeile('Querschnitt', querschnittWahl(art, z, querschnitt, (w) => { v.querschnitt = w; neu(); },
+        vorgabeMaterial(a, z))),
       nurMitMaterialHinweis(art, z, vorgabeMaterial(a, z)),
-      querschnitt ? cadZeile('Material', materialWahl(art, z, bringtMaterial(art, z.querschnitte.find((q) => q.kennung === querschnitt)),
+      querschnitt ? cadZeile('Material', materialWahl(art, z,
+        bringtMaterial(art, z.querschnitte.find((q) => q.kennung === querschnitt)),
         vorgabeMaterial(a, z), (w) => { v.material = w; neu(); })) : null,
     ];
   } else if (werkzeug === 'last') {
@@ -198,7 +210,9 @@ export function neuEigenschaften(a, werkzeug) {
         text: 'Kein Lastfall gewählt – oben neben «Last» einen wählen.',
       }),
       wahlBlock('Art', wahlSchalter({
-        werte: systemkatalog(a.bs.art, 'lastarten').map((x) => ({ wert: x.wert, beschriftung: x.beschriftung, titel: `${x.beschriftung} in ${x.einheit}` })),
+        werte: systemkatalog(a.bs.art, 'lastarten').map((x) => ({
+          wert: x.wert, beschriftung: x.beschriftung, titel: `${x.beschriftung} in ${x.einheit}`,
+        })),
         gewaehlt: wert('art'), setzen: setzen('art'), klasse: '.ist-umbruch',
         titel: 'Verteilt liegt eine Last auf der ganzen Linie; einzeln dort, wo geklickt wird, oder an einem Knoten',
       })),
@@ -254,7 +268,9 @@ function lagerFelder(a, z, knoten) {
   const werte = [
     { wert: 'kein', beschriftung: 'kein', titel: 'Kein Lager' },
     ...systemkatalog(a.bs.art, 'lagerarten').map((x) => ({ wert: x.wert, beschriftung: x.wert })),
-    ...(art === 'eigen' ? [{ wert: 'eigen', beschriftung: 'je Richtung', titel: 'Die Richtungen darunter passen zu keiner Vorwahl' }] : []),
+    ...(art === 'eigen' ? [{
+      wert: 'eigen', beschriftung: 'je Richtung', titel: 'Die Richtungen darunter passen zu keiner Vorwahl',
+    }] : []),
   ];
   const zeilen = [wahlBlock('Lager', wahlSchalter({
     werte: mitVar(werte, art), gewaehlt: art, setzen, klasse: '.ist-umbruch',
@@ -308,7 +324,9 @@ function lagerAnLinie(a, wert, setzen) {
   const zeilen = [];
   for (const { feld, beschriftung, zeichen, titel } of systemkatalog(a.bs.art, 'linienlager')) {
     const halt = wert(feld);
-    zeilen.push(wahlBlock(beschriftung, wahlSchalter({ werte: mitVar(werte, halt), gewaehlt: halt, titel, setzen: setzen(feld) })));
+    zeilen.push(wahlBlock(beschriftung, wahlSchalter({
+      werte: mitVar(werte, halt), gewaehlt: halt, titel, setzen: setzen(feld),
+    })));
     if (halt === 'feder') {
       const angabe = feldangabe(a.bs.klassen.linie, `k_${feld}`);
       zeilen.push(cadZeile(`  k_${zeichen}`, zahlfeldMitVar({
@@ -363,7 +381,8 @@ function drehwinkelzeile(a, wert, setzen) {
   const angabe = feldangabe(a.bs.klassen.linie, 'drehung');
   return cadZeile('Drehwinkel β', zahlfeldMitVar({
     wert: wert('drehung'), schritt: 15, angabe, beiAenderung: setzen('drehung'),
-    titel: 'Wie weit der Querschnitt um die Achse des Stabs gedreht ist – er dreht y und z des Stabs, die gestrichelte Faser und die Linienlager quer',
+    titel: 'Wie weit der Querschnitt um die Achse des Stabs gedreht ist – er dreht y und z des Stabs, '
+      + 'die gestrichelte Faser und die Linienlager quer',
   }), angabe.einheit);
 }
 
@@ -443,7 +462,8 @@ function lastEigenschaften(a, z, kennungen) {
     inhalt.push(el('p.cad-hinweis-klein', { text: 'Verschiedene Arten – ihre Werte einzeln bearbeiten.' }));
   }
   if (da.length === 1) {
-    inhalt.push(el('p.cad-info', { text: da[0].knoten ? `an ${da[0].knoten}` : `auf ${a.adapter.name(a, da[0].linie.kennung)}` }));
+    const wo = da[0].knoten ? `an ${da[0].knoten}` : `auf ${a.adapter.name(a, da[0].linie.kennung)}`;
+    inhalt.push(el('p.cad-info', { text: wo }));
   }
   inhalt.push(...meldungszeilen(a, kennungen));
   const artText = (amKnoten ? knotenlastart : lastart)(a.bs.art, da[0].last.art).beschriftung;

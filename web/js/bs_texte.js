@@ -18,7 +18,8 @@ const GEMEINSAM = {
     ['Baustahl', 'einer aus dem Projekt: E = E_a und ρ_a (SIA 263:2013, 3.2.2.1)'],
   ],
   rho: ['ρ', 'für das Eigengewicht ρ · g · A, mit g = 10 m/s²'],
-  eq: ['E_eq', 'wie die Linie M–E_eq der Spannung-Dehnung-Analyse: ungerissen bis zum Rissmoment, darüber gerissen; M > 0 zieht unten – bei einer Platte immer in x-Richtung, Zug unten'],
+  eq: ['E_eq', 'wie die Linie M–E_eq der Spannung-Dehnung-Analyse: ungerissen bis zum Rissmoment, darüber '
+    + 'gerissen; M > 0 zieht unten – bei einer Platte immer in x-Richtung, Zug unten'],
 };
 
 /** Ein kleines Bild der Vorzeichen in der Ebene: Achsen, Drehsinn, ein Stab mit Faser, M > 0. */
@@ -51,8 +52,10 @@ function vorzeichenbildRaum() {
   const achse = (x, y, [dx, dy], l, name) => {
     const [ex, ey] = [x + dx * l, y + dy * l];
     const [nx, ny] = [-dy, dx];
-    const spitze = (seite) => `${(ex - dx * 6 + nx * 3.5 * seite).toFixed(1)} ${(ey - dy * 6 + ny * 3.5 * seite).toFixed(1)}`;
-    return [pfeil(`M${x} ${y} L${ex.toFixed(1)} ${ey.toFixed(1)} M${spitze(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${spitze(-1)}`),
+    const spitze = (seite) => `${(ex - dx * 6 + nx * 3.5 * seite).toFixed(1)} `
+      + `${(ey - dy * 6 + ny * 3.5 * seite).toFixed(1)}`;
+    const ende = `${ex.toFixed(1)} ${ey.toFixed(1)}`;
+    return [pfeil(`M${x} ${y} L${ende} M${spitze(1)} L${ende} L${spitze(-1)}`),
       text(ex + dx * 9 - 3, ey + dy * 9 + 4, name)];
   };
   s.append(
@@ -90,7 +93,8 @@ const TEXTE = {
   balkensystem: {
     zusatz: 'x nach rechts, z nach oben, m',
     vorzeichenbild: vorzeichenbildEben,
-    kraftrichtung: 'Positiv in Pfeilrichtung: senkrecht nach unten, quer zur gestrichelten Faser, längs vom Anfang zum Ende',
+    kraftrichtung: 'Positiv in Pfeilrichtung: senkrecht nach unten, quer zur gestrichelten Faser, '
+      + 'längs vom Anfang zum Ende',
     momentsinn: 'Ein Moment positiv im Gegenuhrzeigersinn',
     projiziert: 'Senkrecht und waagrecht je Meter Projektion statt je Meter Stab',
     gelenk: 'Kein Moment',
@@ -142,10 +146,13 @@ const TEXTE = {
   balkensystem3d: {
     zusatz: 'x und y waagrecht, z nach oben, m',
     vorzeichenbild: vorzeichenbildRaum,
-    kraftrichtung: 'Positiv in Pfeilrichtung: senkrecht nach unten, in x, y oder z des Systems, längs vom Anfang zum Ende, quer in y oder z des Stabs',
-    momentrichtung: 'Um welche Achse das Moment dreht: senkrecht nach unten, x, y oder z des Systems, längs – ein Torsionsmoment – oder quer in y oder z des Stabs',
+    kraftrichtung: 'Positiv in Pfeilrichtung: senkrecht nach unten, in x, y oder z des Systems, '
+      + 'längs vom Anfang zum Ende, quer in y oder z des Stabs',
+    momentrichtung: 'Um welche Achse das Moment dreht: senkrecht nach unten, x, y oder z des Systems, '
+      + 'längs – ein Torsionsmoment – oder quer in y oder z des Stabs',
     momentsinn: 'Ein Moment positiv im Rechtssinn um seine Drehachse',
-    projiziert: 'In einer Richtung des Systems je Meter Projektion statt je Meter Stab – wie Schnee auf einem geneigten Dach',
+    projiziert: 'In einer Richtung des Systems je Meter Projektion statt je Meter Stab – '
+      + 'wie Schnee auf einem geneigten Dach',
     gelenk: 'Keine Momente, wie ein Kugelgelenk',
     hilfe: {
       vorzeichen: {

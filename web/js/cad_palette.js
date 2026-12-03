@@ -60,7 +60,10 @@ export function cadZeile(beschriftung, eingabe, einheit = '') {
   ]);
 }
 
-/** Wie `cadZeile`, für einen Schalter -- ein «div», kein «label»: ein Klick auf den Text löste sonst die erste Stellung aus. */
+/**
+ * Wie `cadZeile`, für einen Schalter -- ein «div», kein «label»: ein Klick auf
+ * den Text löste sonst die erste Stellung aus.
+ */
 export function schalterzeile(beschriftung, schalter, zusatz = '') {
   return el('div.cad-zeile', {}, [
     el('span', { text: beschriftung }), schalter, zusatz ? el('span.einheit', { text: zusatz }) : el('span'),
@@ -207,7 +210,8 @@ export function paletteZeichnen(a) {
     pal.setzen(hilfstext(a) || a.befehl.frage(a), () => [
       ...punkteingabe(a),
       ...ebenenzeilen(a),
-      neuTeil?.inhalt.length ? el('div.cad-neu', {}, [el('div.cad-neu-titel', { text: 'Neu' }), ...neuTeil.inhalt]) : null,
+      neuTeil?.inhalt.length
+        ? el('div.cad-neu', {}, [el('div.cad-neu-titel', { text: 'Neu' }), ...neuTeil.inhalt]) : null,
     ], schluessel);
     return;
   }

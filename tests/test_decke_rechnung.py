@@ -216,7 +216,8 @@ class TestFolie31(Rechnung):
 
     def setUp(self):
         ecken = rechteck(0, 0, self.a, self.b)
-        self.e = self.gerechnet(Decke(platten=[Platte("P", ecken, 0.2, E, WICHTE)], linienlager=waende(ecken, 0, 1, 2, 3),
+        self.e = self.gerechnet(Decke(platten=[Platte("P", ecken, 0.2, E, WICHTE)],
+                                      linienlager=waende(ecken, 0, 1, 2, 3),
                                       lastfaelle=[Lastfall("q", [Flaechenlast("q", q, platte="P")])]))
         self.f = self.e.faelle[0]
 
@@ -331,7 +332,8 @@ class TestEinachsig(Rechnung):
         f = e.faelle[0]
         # Je Streifen 0.25 m der Fläche: W = Q/4 über 1 m in der Mitte des Felds.
         W = Q / 4.0
-        self.assertAlmostEqual(wert(f.durchlauftraeger["x3"].stuecke, "M", 2.0), W * 4.0 / 4.0 - W * 1.0 / 8.0, places=3)
+        self.assertAlmostEqual(wert(f.durchlauftraeger["x3"].stuecke, "M", 2.0),
+                               W * 4.0 / 4.0 - W * 1.0 / 8.0, places=3)
         element, = lastverteilelemente(e, f)
         (oben, unten), _ = element.zusatz()
         self.assertAlmostEqual(unten, Q / 8.0)
@@ -353,7 +355,8 @@ class TestEinachsig(Rechnung):
         g, nutz, uls = (e.fall(n) for n in ("G", "Q", "ULS"))
         self.assertAlmostEqual(g.summe, WICHTE * 0.2 * 8.0)
         for wand in ("W1", "W3"):
-            self.assertAlmostEqual(uls.wandkraft(wand), 1.35 * g.wandkraft(wand) + 1.5 * nutz.wandkraft(wand), places=6)
+            self.assertAlmostEqual(uls.wandkraft(wand),
+                                   1.35 * g.wandkraft(wand) + 1.5 * nutz.wandkraft(wand), places=6)
 
     def test_zone_geht_vor(self):
         """Fest je halb -- aber die Zone links gibt alles in x."""

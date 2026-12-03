@@ -247,4 +247,7 @@ class Decke:
 
     verfahren: Verfahren = Verfahren.STREIFEN
     netzweite: float = NETZWEITE
-    """Nur in der FEM: so weit liegen die Knoten ihres Netzes höchstens auseinander (:mod:`~opencivil.decke.fem.netz`)."""
+    """
+    Nur in der FEM: so weit liegen die Knoten ihres Netzes höchstens
+    auseinander (:mod:`~opencivil.decke.fem.netz`).
+    """

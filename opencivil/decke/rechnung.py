@@ -241,7 +241,10 @@ class Fallergebnis(Fall):
 @dataclass
 class Ergebnis(Faelle):
     decke: Decke
-    """Wie sie gerechnet ist -- mit den Richtungen, die ihre Platten selbst wählten, und den Bändern, die sie selbst legte."""
+    """
+    Wie sie gerechnet ist -- mit den Richtungen, die ihre Platten selbst
+    wählten, und den Bändern, die sie selbst legte.
+    """
 
     zerlegung: Zerlegung
     aufteilungen: Optional[Aufteilungen]
@@ -442,7 +445,10 @@ def gehalten(links: float, rechts: float) -> float:
 
 
 def spitzen(stufen: Sequence[Tuple[float, float, float, float]]) -> Tuple[float, float]:
-    """Aus den Stufen eines Linienlagers (:func:`lagerverlauf`): je der Wert von ``r`` und ``m`` mit dem grössten Betrag."""
+    """
+    Aus den Stufen eines Linienlagers (:func:`lagerverlauf`): je der Wert von
+    ``r`` und ``m`` mit dem grössten Betrag.
+    """
     return (max((r for _, _, r, _ in stufen), key=abs, default=0.0),
             max((m for *_, m in stufen), key=abs, default=0.0))
 

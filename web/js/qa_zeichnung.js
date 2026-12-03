@@ -600,7 +600,9 @@ function zeichnen(a, g) {
     }), texte(l.kennung)));
     const info = linieninfo.get(l.kennung);
     if (!info) continue;
-    if (!flaechig) for (const s of info.punkte) g.append(stabKreis(a, s, l.durchmesser, klassen(l.kennung, 'cad-stab')));
+    if (!flaechig) {
+      for (const s of info.punkte) g.append(stabKreis(a, s, l.durchmesser, klassen(l.kennung, 'cad-stab')));
+    }
     const beschriftung = linienText(l, info);
     if (beschriftung) {
       const [x0, y0] = nachBild(a.v, p);
@@ -766,10 +768,12 @@ function felderVon(liste, wert, setzen, info = null) {
     return [
       artWahl,
       verschmierung,
-      art === 'flaeche' && !ausStaeben ? cadZeile('A_s', zahl('flaeche', 'Stahlfläche der ganzen Linie', { schritt: 100 }), 'mm²') : null,
+      art === 'flaeche' && !ausStaeben
+        ? cadZeile('A_s', zahl('flaeche', 'Stahlfläche der ganzen Linie', { schritt: 100 }), 'mm²') : null,
       art === 'anzahl' ? cadZeile('n', zahl('anzahl', 'Anzahl Stäbe')) : null,
       art === 'teilung' ? cadZeile('s', zahl('teilung', 'Gewünschte Teilung', { schritt: 25 }), 'mm') : null,
-      art !== 'flaeche' || ausStaeben ? cadZeile('⌀', zahl('durchmesser', 'Stabdurchmesser', { stufen: durchmesser }), 'mm') : null,
+      art !== 'flaeche' || ausStaeben
+        ? cadZeile('⌀', zahl('durchmesser', 'Stabdurchmesser', { stufen: durchmesser }), 'mm') : null,
       ausStaeben ? cadZeile('s', zahl('teilung', 'Abstand der Stäbe', { schritt: 25 }), 'mm') : null,
       ausStaeben ? cadZeile('L', zahl('laenge', 'Länge, über die die Stäbe liegen – leer: die der Linie', {
         schritt: 100, leer: null, platzhalter: 'Linie',

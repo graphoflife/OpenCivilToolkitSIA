@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Aufräumen: zu lange Zeilen
+
+158 Zeilen waren länger als 119 Zeichen: 25 in Python, 25 im Stil und 108
+im JavaScript, die längste mit 214 Zeichen. Wer so eine Zeile liest, muss
+seitwärts rollen oder sieht ihr Ende nicht. Jetzt ist keine mehr länger.
+Ein Werkzeug zum Umbrechen kam nicht in Frage, denn das Werkzeug nimmt
+keine fremden Pakete. Darum ist jede Zeile von Hand umgebrochen:
+
+- Eine Regel des Stils steht in einem Block.
+- Ein Docstring hat seine eigenen Zeilen.
+- Ein langer Text ist an einer Stelle geteilt, wo der Satz eine Pause hat.
+
+Nur die Zeilen der Hilfe, `['Name', 'Erklärung']`, bleiben lang, denn sie
+sind eine Tabelle. Wo dabei etwas doppelt auffiel, steht es jetzt einmal:
+
+- Die Strecke von p nach q im Balkensystem (`linie` in `bs_symbole.js`)
+  zeichnen jetzt auch die Diagramme.
+- Die Fangzeichen des Zeichenfensters nehmen `fang`.
+- Die Hilfe zu M und V eines Trägers sagt den gemeinsamen Anfang nur
+  einmal.
+
+Auf der Seite ändert sich nichts.
+
 ## 2026-12-03 · Aufräumen: Farben aus dem Stil
 
 Die Farben der Oberfläche haben Namen im Stil (`web/css/10-grundlage.css`),

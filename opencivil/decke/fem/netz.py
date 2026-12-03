@@ -105,7 +105,10 @@ class Netz:
         return 0.5 * orientierung(a, b, c)
 
     def linie(self, art: str, name: str) -> Optional[Linie]:
-        """Die Linie ``name`` der Art ``linienlager``, ``traeger`` oder ``linienlast`` -- ``None``, wenn sie keine Länge hat."""
+        """
+        Die Linie ``name`` der Art ``linienlager``, ``traeger`` oder
+        ``linienlast`` -- ``None``, wenn sie keine Länge hat.
+        """
         return self.linien.get((art, name))
 
     def kanten(self) -> Set[Tuple[int, int]]:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3246cca23521
+erzeugt: a79c2b5763fc
 art: modul
 tags: [modul]
 ---
@@ -149,7 +149,8 @@ Wie die Höhe zustande kommt – der Titel ihrer Zeile in der Herleitung.
 def abstaende(self, d: float, d_v: float, anzahl: int) -> Tuple[float, ...]
 ```
 
-Die Abstände einer Leiste vom Rand der gestützten Fläche an: zum ersten Element, dann von Element zu Element.
+Die Abstände einer Leiste vom Rand der gestützten Fläche an: zum ersten
+Element, dann von Element zu Element.
 
 #### System.k_sys
 
@@ -205,7 +206,8 @@ Der Satz der Herleitung, der den Vorschlag und seine Regeln nennt; `wo`: «um de
 def warum_keines(self) -> str
 ```
 
-Warum es in dieser Platte keines gibt – wenn [[opencivil.durchstanzen.systeme#System.elemente|elemente]] leer bleibt oder keine Leiste Platz findet.
+Warum es in dieser Platte keines gibt – wenn [[opencivil.durchstanzen.systeme#System.elemente|elemente]] leer
+bleibt oder keine Leiste Platz findet.
 
 ### AncoPlus
 

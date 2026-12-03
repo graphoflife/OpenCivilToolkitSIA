@@ -475,7 +475,10 @@ class Rechenwahl:
         return art
 
     def betonkennwerte(self, beton) -> Dict[str, str]:
-        """Die Kennwerte des Betongesetzes (:attr:`Werkstoffsatz.betonkennwerte`) dieses Betons, mit dem Modul der Wahl."""
+        """
+        Die Kennwerte des Betongesetzes (:attr:`Werkstoffsatz.betonkennwerte`)
+        dieses Betons, mit dem Modul der Wahl.
+        """
         return {**self.satz(beton).betonkennwerte, "E_c": self.modul}
 
     def kennwerte(self, stoff) -> Dict[str, str]:
