@@ -282,8 +282,12 @@ a.knopf { display: inline-block; text-decoration: none; }
 .baum-eintrag.ist-sandbox .name     { color: var(--sandbox-tief); font-weight: 500; }
 
 /* Eine Normsorte trägt ein rotes «SIA» (Benutzer, 2026-10-16) -- sie ist
-   gesperrt und bleibt es; ein eigenes Material trägt «eigen». */
-.sia     { flex: none; font-size: 10px; font-weight: 800; letter-spacing: .4px; color: #fff;
+   gesperrt und bleibt es. Eine feste Sorte ohne Norm, das Wasser, trägt
+   ein blaues «fest»: rot ist nur «SIA» (Benutzer, 2026-12-03). Ein
+   eigenes Material trägt «eigen». */
+.sia,
+.fest    { flex: none; font-size: 10px; font-weight: 800; letter-spacing: .4px; color: #fff;
            background: var(--schlecht); border-radius: 3px; padding: 1px 5px; line-height: 1.3; }
+.fest    { background: var(--blau); }
 .eigen   { font-size: 10px; font-weight: 700; color: var(--warn);
            background: var(--warn-hell); border-radius: 4px; padding: 0 5px; }

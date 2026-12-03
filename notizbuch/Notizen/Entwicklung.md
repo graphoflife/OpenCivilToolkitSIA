@@ -99,6 +99,9 @@ Rechner, Buch, Roboter, Diskette, offener Ordner und Zahnrad; wie sie
 heissen, sagt ihr Titel. Ungespeichertes zeigt statt «Speichern •» ein
 Punkt am Zeichen. Gesetzt werden alle Zeichen an einer Stelle, aus
 `data-zeichen` in `index.html`.
+Das Wasser trägt seine Marke «fest» in Blau statt in Rot: rot ist nur
+«SIA» (Benutzer). Beide Marken baut `sortenmarke` in `material.js`, für
+die Liste links wie für den Kopf über den Kennwerten.
 
 ## 2026-12-03 · Die Spalten eines Knickfalls kommen aus dem Kern
 

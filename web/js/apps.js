@@ -22,7 +22,7 @@ import { api } from './api.js';
 import { sandboxHinweis, unfertigHinweis } from './bausteine.js';
 import { nichtsGezeichnet } from './cad_app.js';
 import { materialAnlegen, materialKopieren } from './materialwahl.js';
-import { festeSorte, materialEditor, materialHinweis } from './material.js';
+import { materialEditor, materialHinweis, sortenmarke } from './material.js';
 import { plattenEditor, plattenFenster } from './platte.js';
 import { analyseEditor, analyseFenster } from './querschnittsanalyse.js';
 import { balkensystemEditor, balkensystemFenster } from './balkensystem.js';
@@ -252,11 +252,7 @@ const MATERIAL = {
       plus: { titel: `${titel} hinzufügen`, tun: () => materialAnlegen(art) },
     })),
   name: (m) => m.name || m.sorte,
-  marke: (m) => (m.eigenstaendig
-    ? el('span.eigen', { text: 'eigen' })
-    : el('span.sia', {
-      text: festeSorte(m.art).marke, title: `${festeSorte(m.art).lang} – nicht änderbar`,
-    })),
+  marke: (m) => (m.eigenstaendig ? el('span.eigen', { text: 'eigen' }) : sortenmarke(m.art)),
   kurztext: () => '',
   loeschen: (m) => loeschenWennFrei('materialien', m, `„${m.name || m.sorte}" verwendet von`),
   kopieren: materialKopieren,

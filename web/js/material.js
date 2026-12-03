@@ -34,13 +34,23 @@ function gerechnet(id) {
 export function festeSorte(art) {
   return katalog('materialarten', art, 'aus_norm')
     ? {
-      marke: 'SIA', lang: 'Normsorte nach SIA', gross: 'Normsorte', klein: 'Normsorte',
-      grundwerte: 'Sortentabelle, Norm',
+      marke: 'SIA', stil: 'sia', lang: 'Normsorte nach SIA', gross: 'Normsorte',
+      klein: 'Normsorte', grundwerte: 'Sortentabelle, Norm',
     }
     : {
-      marke: 'fest', lang: 'Feste Sorte', gross: 'Feste Sorte', klein: 'feste Sorte',
-      grundwerte: 'Sorte, nach Vorgabe',
+      marke: 'fest', stil: 'fest', lang: 'Feste Sorte', gross: 'Feste Sorte',
+      klein: 'feste Sorte', grundwerte: 'Sorte, nach Vorgabe',
     };
+}
+
+/**
+ * Die Marke einer Sorte, die bleibt, wie sie ist -- vor ihrem Namen links
+ * und über ihren Kennwerten: «SIA» rot, «fest» blau. Rot ist nur «SIA»
+ * (Benutzer, 2026-12-03).
+ */
+export function sortenmarke(art) {
+  const fest = festeSorte(art);
+  return el(`span.${fest.stil}`, { text: fest.marke, title: `${fest.lang} – nicht änderbar` });
 }
 
 /**
@@ -155,7 +165,7 @@ export function materialEditor(material) {
   // keine Sorte; seine Vorlage zählt nur beim Anlegen.
   const kopf = gesperrt
     ? el('div.gesperrt-hinweis', {}, [
-      el('span.sia', { text: fest.marke }),
+      sortenmarke(material.art),
       el('div', { style: { flex: '1 1 220px' } }, [
         el('b', { text: `${fest.gross} ${material.sorte}` }),
         ` · ${katalog('materialarten', material.art, 'grundlagen', material.sorte)}; nicht `
