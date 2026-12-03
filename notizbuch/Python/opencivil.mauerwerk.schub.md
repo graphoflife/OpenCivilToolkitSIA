@@ -1,5 +1,5 @@
 ---
-erzeugt: 146b29bc72ac
+erzeugt: f1e19f468425
 art: modul
 tags: [modul]
 ---
@@ -14,8 +14,9 @@ nach SIA 266:2015, 4.3.2.2: die geneigte Druckstrebe ([[opencivil.mauerwerk.schu
 Gl. (13)) und das Gleiten in der Lagerfuge ([[opencivil.mauerwerk.schub#Gleiten|Gleiten]], Gl. (14)).
 Querkraft, Normalkraft und Moment am Fuss kommen aus dem Abtrag der Wand
 ([[opencivil.mauerwerk.lasten|lasten]], [[opencivil.mauerwerk.scheibe|scheibe]]);
-ohne Querkraft gibt es keinen Nachweis. Wie bei der Normalkraft lässt sich
-keiner führen, wo der Pfeiler nicht gedrückt ist (4.1.2).
+ohne Querkraft gibt es keinen Nachweis. Wie bei der Normalkraft ist er
+nicht erfüllt, rot mit dem Grad 0, wo der Pfeiler nicht gedrückt ist:
+ohne Druck trägt unbewehrtes Mauerwerk keinen Schub (4.1.2).
 
 
 ## DIE DRUCKSTREBE
@@ -55,7 +56,7 @@ class Schubnachweis(Wandnachweis)
 ```
 
 Was beide teilen: Querkraft und Normalkraft am Fuss – ohne Querkraft
-kein Nachweis, ohne Druck keiner, der sich führen lässt.
+kein Nachweis, ohne Druck einer, der nicht aufgeht.
 
 #### Schubnachweis.stelle
 

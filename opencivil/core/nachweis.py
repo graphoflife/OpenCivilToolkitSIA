@@ -137,8 +137,9 @@ class KeinVergleich:
     """
     Der Ausgang eines Falls, in dem nichts gegeneinander steht: der Nachweis
     liess sich nicht fuehren (:data:`NICHT_FUEHRBAR`) -- es fehlt der
-    Widerstand, etwa an einer Lage ohne Bewehrung --, oder es gibt nichts zu
-    begrenzen (:data:`UNBESCHRAENKT`), etwa ohne Druck beim Knicken. Was sich
+    Widerstand, etwa an einer Lage ohne Bewehrung --, es gibt nichts zu
+    begrenzen (:data:`UNBESCHRAENKT`), etwa ohne Druck beim Knicken, oder das
+    Bauteil kann gar nicht, was verlangt ist (:data:`VERFEHLT`). Was sich
     trotzdem zeigen laesst, darf mitkommen. Ein nicht fuehrbarer Fall ist
     offen, nicht verfehlt (:attr:`NachweisUrteil.offen`).
     """
@@ -147,10 +148,18 @@ class KeinVergleich:
     erfuellt: bool
     einwirkung: Optional[Wert] = None
     widerstand: Optional[Wert] = None
+    offen: bool = True
+    """Ob ein Fall, der nicht aufgeht, nur offen ist -- grau, weil etwas fehlt; sonst rot."""
 
 
 NICHT_FUEHRBAR = KeinVergleich(0.0, False)
 UNBESCHRAENKT = KeinVergleich(math.inf, True)
+
+#: Ein Fall, der ohne Vergleich nicht aufgeht: es fehlt nichts, aber das
+#: Bauteil kann nicht, was verlangt ist -- etwa Zug in unbewehrtem
+#: Mauerwerk. Rot mit dem Grad 0, nicht grau wie :data:`NICHT_FUEHRBAR`:
+#: so uebersieht man ihn nicht (Benutzer, 2026-12-03).
+VERFEHLT = KeinVergleich(0.0, False, offen=False)
 
 #: Der Grund zu :data:`UNBESCHRAENKT`, wo nichts einwirkt -- fuer jeden
 #: Nachweis derselbe Satz statt «erfüllt, ∞» (Benutzer, 2026-11-19).
@@ -492,7 +501,7 @@ class Nachweis(Berechnung):
             ziel=ziel.id, fall=fall, art=art or self.ART, langname=langname,
             begruendung=begruendung, hinweis=hinweis,
             einwirkung=ausgang.einwirkung, widerstand=ausgang.widerstand, still=still,
-            offen=ohne_vergleich and not ausgang.erfuellt)
+            offen=ohne_vergleich and not ausgang.erfuellt and ausgang.offen)
 
     @staticmethod
     def teilurteile(

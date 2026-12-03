@@ -7,8 +7,9 @@ nach SIA 266:2015, 4.3.2.2: die geneigte Druckstrebe (:class:`Schub`,
 Gl. (13)) und das Gleiten in der Lagerfuge (:class:`Gleiten`, Gl. (14)).
 Querkraft, Normalkraft und Moment am Fuss kommen aus dem Abtrag der Wand
 (:mod:`~opencivil.mauerwerk.lasten`, :mod:`~opencivil.mauerwerk.scheibe`);
-ohne Querkraft gibt es keinen Nachweis. Wie bei der Normalkraft lässt sich
-keiner führen, wo der Pfeiler nicht gedrückt ist (4.1.2).
+ohne Querkraft gibt es keinen Nachweis. Wie bei der Normalkraft ist er
+nicht erfüllt, rot mit dem Grad 0, wo der Pfeiler nicht gedrückt ist:
+ohne Druck trägt unbewehrtes Mauerwerk keinen Schub (4.1.2).
 
 DIE DRUCKSTREBE (Gl. (13)):
 Die Resultierende aus N_xd und V_d geht als Strebe durch den Pfeiler,
@@ -38,7 +39,7 @@ import math
 from typing import TYPE_CHECKING
 
 from opencivil.core.einheiten import GRAD, Groesse
-from opencivil.core.nachweis import NICHT_FUEHRBAR
+from opencivil.core.nachweis import VERFEHLT
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.mauerwerk import knicken
@@ -64,7 +65,7 @@ T_NOM_MIN = 0.25
 class Schubnachweis(Wandnachweis):
     """
     Was beide teilen: Querkraft und Normalkraft am Fuss -- ohne Querkraft
-    kein Nachweis, ohne Druck keiner, der sich führen lässt.
+    kein Nachweis, ohne Druck einer, der nicht aufgeht.
     """
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
@@ -83,9 +84,9 @@ class Schubnachweis(Wandnachweis):
             return ohne_druck
         if N.groesse.si <= NULL:
             grund = (f"Der Pfeiler {pf.name} ist nicht gedrückt: ohne Normalkraft trägt "
-                     f"unbewehrtes Mauerwerk keinen Schub – der Nachweis lässt sich nicht führen.")
+                     f"unbewehrtes Mauerwerk keinen Schub (SIA 266:2015, 4.1.2) – nicht erfüllt.")
             p.warnung(grund)
-            return Stellenausgang(stelle=s, ausgang=NICHT_FUEHRBAR, begruendung=grund)
+            return Stellenausgang(stelle=s, ausgang=VERFEHLT, begruendung=grund)
         return self.gedrueckt(p, befund, s, pf, a, zw, V, N)
 
     def gedrueckt(self, p: Protokoll, befund: "Wandbefund", s: Stelle, pf: Pfeiler, a: Abtrag,

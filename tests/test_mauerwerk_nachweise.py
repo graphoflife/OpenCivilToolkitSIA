@@ -190,15 +190,16 @@ class TestNachweise(unittest.TestCase):
                                + 1.35 * 2.7e3 * 1.5 * 2.6, delta=1)
         self.assertAlmostEqual(u.widerstand.groesse.si, 630e3, delta=50)
 
-    def test_ein_pfeiler_unter_zug_ist_nicht_gefuehrt(self):
-        """Grau, nicht rot: unbewehrtes Mauerwerk trägt keinen Zug."""
+    def test_ein_pfeiler_unter_zug_ist_nicht_erfuellt(self):
+        """Rot mit 0, nicht grau: unbewehrtes Mauerwerk trägt keinen Zug (Benutzer, 2026-12-03)."""
         p = Projekt(name="Probe")
         p.mauerwerk("MK")
         w = mit_lasten(p)
         w.punktlast(w.lastfaelle[2], (0.4, 2.7), wert=-200)
         u = urteile(p, w)["Normalkraft – P1 – GZT"]
-        self.assertTrue(u.offen)
-        self.assertFalse(u.verfehlt)
+        self.assertTrue(u.verfehlt)
+        self.assertFalse(u.offen)
+        self.assertEqual(u.gradtext(), "0.00")
         self.assertIn("Am Kopf des Pfeilers P1 drücken die Lasten nicht", u.begruendung)
 
     def test_ohne_kombination_kein_nachweis(self):

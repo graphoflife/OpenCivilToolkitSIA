@@ -1,5 +1,5 @@
 ---
-erzeugt: 43a3a0666c24
+erzeugt: 7dca1d36dc21
 art: modul
 tags: [modul]
 ---
@@ -129,8 +129,9 @@ class KeinVergleich
 
 Der Ausgang eines Falls, in dem nichts gegeneinander steht: der Nachweis
 liess sich nicht fuehren ([[opencivil.core.nachweis#Konstanten|NICHT_FUEHRBAR]]) – es fehlt der
-Widerstand, etwa an einer Lage ohne Bewehrung –, oder es gibt nichts zu
-begrenzen ([[opencivil.core.nachweis#Konstanten|UNBESCHRAENKT]]), etwa ohne Druck beim Knicken. Was sich
+Widerstand, etwa an einer Lage ohne Bewehrung –, es gibt nichts zu
+begrenzen ([[opencivil.core.nachweis#Konstanten|UNBESCHRAENKT]]), etwa ohne Druck beim Knicken, oder das
+Bauteil kann gar nicht, was verlangt ist ([[opencivil.core.nachweis#Konstanten|VERFEHLT]]). Was sich
 trotzdem zeigen laesst, darf mitkommen. Ein nicht fuehrbarer Fall ist
 offen, nicht verfehlt ([[opencivil.core.nachweis#NachweisUrteil|NachweisUrteil.offen]]).
 
@@ -138,6 +139,7 @@ offen, nicht verfehlt ([[opencivil.core.nachweis#NachweisUrteil|NachweisUrteil.o
 - `erfuellt: bool`
 - `einwirkung: Optional[Wert] = None`
 - `widerstand: Optional[Wert] = None`
+- `offen: bool = True` – Ob ein Fall, der nicht aufgeht, nur offen ist – grau, weil etwas fehlt; sonst rot.
 
 ### Fallausgang
 
@@ -464,6 +466,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 
 - `NICHT_FUEHRBAR = KeinVergleich(0.0, False)`
 - `UNBESCHRAENKT = KeinVergleich(math.inf, True)`
+- `VERFEHLT = KeinVergleich(0.0, False, offen=False)` – Ein Fall, der ohne Vergleich nicht aufgeht: es fehlt nichts, aber das Bauteil kann nicht, was verlangt ist – etwa Zug in unbewehrtem Mauerwerk. Rot mit dem Grad 0, nicht grau wie [[opencivil.core.nachweis#Konstanten|NICHT_FUEHRBAR]]: so uebersieht man ihn nicht (Benutzer, 2026-12-03).
 - `OHNE_EINWIRKUNG = 'Keine Einwirkung → kein Nachweis.'` – Der Grund zu [[opencivil.core.nachweis#Konstanten|UNBESCHRAENKT]], wo nichts einwirkt – fuer jeden Nachweis derselbe Satz statt «erfüllt, ∞» (Benutzer, 2026-11-19).
 - `Ausgang = Union[Vergleich, KeinVergleich]` – Wie ein Fall ausgeht: verglichen, oder ohne Vergleich.
 

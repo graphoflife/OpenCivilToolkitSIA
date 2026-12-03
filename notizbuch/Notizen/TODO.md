@@ -478,15 +478,6 @@ Vorschläge.
       Gl. (7) bis (10) rechnet es nicht, nur den erweiterten nach Theorie
       2. Ordnung, der immer gilt. Vorschlag: so lassen, bis du die
       Deckenverdrehung brauchst. Vorläufig: so.
-- [ ] **Mauerwerk: ein Pfeiler unter Zug – grau oder rot?** Drücken die
-      Lasten am Kopf eines Pfeilers nicht, etwa unter Windsog, steht sein
-      Nachweis grau, «nicht führbar», mit dem Satz, dass unbewehrtes
-      Mauerwerk keinen Zug trägt (4.1.2). Nach den Grundsätzen ist grau aber
-      für das, was nur fehlt. Vorschlag: rot, «nicht erfüllt» mit
-      Erfüllungsgrad 0 und demselben Satz – so übersieht man ihn nicht.
-      Vorläufig: grau. Dasselbe gilt seit Schritt 14c für Schub und
-      Gleiten: ein Pfeiler ohne Druck, etwa weil die Wand kippt, steht dort
-      grau.
 - [ ] **Mauerwerk: die Wand als Scheibe.** Wie waagrechte Lasten zu den
       Pfeilern kommen, regelt die Norm nicht; das Werkzeug rechnet nach
       Vorgabe:

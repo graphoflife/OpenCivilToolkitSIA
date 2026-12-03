@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Mauerwerk: ein Pfeiler unter Zug ist rot
+
+Drücken die Lasten am Kopf eines Pfeilers nicht, etwa unter Windsog, stand
+sein Nachweis grau, «nicht geführt» – als fehlte nur etwas. Grau ist aber
+für das, was fehlt; hier fehlt nichts, das Mauerwerk kann es nicht. Neu
+steht er rot, «nicht erfüllt», mit dem Grad 0 und demselben Satz, dass
+unbewehrtes Mauerwerk keinen Zug trägt (Benutzer, 2026-12-03). Das gilt
+für alle Nachweise, die den Zug am Kopf prüfen – Normalkraft, Schub,
+Gleiten, Querlast, Gebrauch –, und für Schub und Gleiten an einem
+Pfeiler, der am Fuss nicht gedrückt ist.
+
+- **Im Kern:** `KeinVergleich` kennt neben dem offenen Ausgang
+  (`NICHT_FUEHRBAR`, grau mit Strich) einen verfehlten, `VERFEHLT`: rot mit
+  0.00, der Grund als Hinweis in der Zusammenfassung. Ein Urteil ist offen
+  nur noch, wo sein Ausgang es sagt.
+
 ## 2026-12-03 · Der Bericht ohne Haftungsausschluss
 
 Seit Schritt 16 schloss jeder Bericht mit einem Abschnitt

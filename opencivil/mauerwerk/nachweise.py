@@ -15,8 +15,9 @@ Breite des Pfeilers als l_w. k_N kommt aus der Rechnung nach Theorie
 2. Ordnung (:mod:`~opencivil.mauerwerk.knicken`): am Kopf greift die
 Normalkraft mit der Ausmitte der Lasten an, M_d / N_Ld, wo er sich drehen
 kann, am Fuss mit der Vorgabe e_u; ein eingespannter Rand dreht sich nicht.
-Drücken die Lasten am Kopf nicht, lässt sich der Nachweis nicht führen:
-unbewehrtes Mauerwerk trägt keinen Zug (4.1.2). h_Ed nach Gl. (8)
+Drücken die Lasten am Kopf nicht, ist der Nachweis nicht erfüllt, rot mit
+dem Grad 0: unbewehrtes Mauerwerk trägt keinen Zug (4.1.2). Bis 2026-12-03
+stand er grau, als fehlte nur etwas (Benutzer). h_Ed nach Gl. (8)
 steht zur Auskunft daneben: nach h_w / h_Ed ordnet Figur 19.
 
 Trägt der Pfeiler in einer Kombination auch Schub, und steht die
@@ -44,7 +45,7 @@ from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
 from opencivil.core.einheiten import M, Groesse
 from opencivil.core.latex import als_text
 from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, Teilnachweis,
+    OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Fallbefund, Teilnachweis,
     Vergleich, grad_def,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -303,7 +304,7 @@ class Normalkraft(Wandnachweis):
 
 def zug(p: Protokoll, s: Stelle, pf: Pfeiler, a: Abtrag) -> Optional[Stellenausgang]:
     """
-    Nicht führbar, wenn die Lasten am Kopf nicht drücken -- sonst ``None``.
+    Nicht erfüllt, wenn die Lasten am Kopf nicht drücken -- sonst ``None``.
     Mit dem Eigengewicht ist N nie kleiner als N_L: das schliesst einen Zug
     am Fuss ein.
     """
@@ -311,9 +312,9 @@ def zug(p: Protokoll, s: Stelle, pf: Pfeiler, a: Abtrag) -> Optional[Stellenausg
     if N_L >= -NULL and (abs(N_L) > NULL or abs(M_d) <= NULL):
         return None
     grund = (f"Am Kopf des Pfeilers {pf.name} drücken die Lasten nicht: unbewehrtes Mauerwerk "
-             f"trägt keinen Zug (SIA 266:2015, 4.1.2) – der Nachweis lässt sich nicht führen.")
+             f"trägt keinen Zug (SIA 266:2015, 4.1.2) – nicht erfüllt.")
     p.warnung(grund)
-    return Stellenausgang(stelle=s, ausgang=NICHT_FUEHRBAR, begruendung=grund)
+    return Stellenausgang(stelle=s, ausgang=VERFEHLT, begruendung=grund)
 
 
 def ausmitten(p: Protokoll, zw: Zwischenwerte, befund: "Wandbefund", a: Abtrag,

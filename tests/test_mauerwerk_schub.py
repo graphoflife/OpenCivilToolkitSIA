@@ -177,13 +177,13 @@ class TestSchubUndGleiten(unittest.TestCase):
                 self.assertEqual(u[name].begruendung, OHNE_EINWIRKUNG)
 
     def test_ein_pfeiler_ohne_druck(self):
-        """Nur Wind, ohne lotrechte Last: grau, nicht rot -- ohne Druck kein Schub."""
+        """Nur Wind, ohne lotrechte Last: rot mit 0 -- ohne Druck kein Schub."""
         p = Projekt(name="Probe")
         w = wand_mit_wind(p)
         w.kombination("Nur Wind", (w.lastfaelle[3], 1.5))
         u = urteile(p, w)["Schub – P1 – Nur Wind"]
-        self.assertTrue(u.offen)
-        self.assertFalse(u.verfehlt)
+        self.assertTrue(u.verfehlt)
+        self.assertFalse(u.offen)
         self.assertIn("Der Pfeiler P1 ist nicht gedrückt", u.begruendung)
 
     def test_ohne_waagrechte_last_weder_schub_noch_gleiten(self):

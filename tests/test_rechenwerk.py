@@ -14,7 +14,8 @@ from opencivil.core.berechnung import (
     Prozedur, Vorgabe,
 )
 from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich, gesamturteil, grad_def,
+    NICHT_FUEHRBAR, UNBESCHRAENKT, VERFEHLT, Nachweis, NachweisUrteil, Vergleich, gesamturteil,
+    grad_def,
 )
 from opencivil.core.einheiten import (
     EINHEITSLOS, KN, KNM, M, MM, MM2, MPA, N_PRO_MM2, DimensionsFehler, Groesse,
@@ -898,6 +899,28 @@ class TestNachweis(unittest.TestCase):
         self.assertFalse(loesung.alle_nachweise_erfuellt)
         self.assertEqual(gesamturteil(loesung.gefuehrte_urteile),
                          "Nicht alle Nachweise liessen sich führen; die übrigen sind erfüllt.")
+
+    def test_verfehlt_ohne_vergleich_ist_rot(self):
+        """
+        Was das Bauteil gar nicht kann -- Zug in unbewehrtem Mauerwerk --, steht
+        rot mit 0.00, nicht grau (Benutzer, 2026-12-03); der Grund kommt als
+        Hinweis mit.
+        """
+        d = grad_def("n.zug.grad", r"\alpha_{eff}", "Erfüllungsgrad")
+
+        class Zug(Nachweis):
+            def pruefe(self, e, p):
+                return Ausfuehrung({}, [self.urteil(d, "Kopf", VERFEHLT, "Kein Druck am Kopf.")])
+
+        werk = Rechenwerk()
+        werk.registriere(Zug("n.zug", ausgaben=[d], bezuege=[]))
+        loesung = werk.loese(d.id)
+        u = loesung.urteile[0]
+        self.assertEqual((u.offen, u.verfehlt, u.erfuellt), (False, True, False))
+        self.assertEqual((u.gradtext(), u.urteilswort, u.hinweis),
+                         ("0.00", "nicht erfüllt", "Kein Druck am Kopf."))
+        self.assertEqual(gesamturteil(loesung.gefuehrte_urteile), gesamturteil([u]))
+        self.assertNotIn("führen", gesamturteil([u]))
 
     def test_gesamturteil(self):
         """Ein verfehlter macht «nicht erfüllt», ein offener nur «nicht alle geführt»."""

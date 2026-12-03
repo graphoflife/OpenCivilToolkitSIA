@@ -1,5 +1,5 @@
 ---
-erzeugt: 0dfe4204d099
+erzeugt: 303ea820c680
 art: modul
 tags: [modul]
 ---
@@ -25,8 +25,9 @@ Breite des Pfeilers als l_w. k_N kommt aus der Rechnung nach Theorie
 2. Ordnung ([[opencivil.mauerwerk.knicken|knicken]]): am Kopf greift die
 Normalkraft mit der Ausmitte der Lasten an, M_d / N_Ld, wo er sich drehen
 kann, am Fuss mit der Vorgabe e_u; ein eingespannter Rand dreht sich nicht.
-Drücken die Lasten am Kopf nicht, lässt sich der Nachweis nicht führen:
-unbewehrtes Mauerwerk trägt keinen Zug (4.1.2). h_Ed nach Gl. (8)
+Drücken die Lasten am Kopf nicht, ist der Nachweis nicht erfüllt, rot mit
+dem Grad 0: unbewehrtes Mauerwerk trägt keinen Zug (4.1.2). Bis 2026-12-03
+stand er grau, als fehlte nur etwas (Benutzer). h_Ed nach Gl. (8)
 steht zur Auskunft daneben: nach h_w / h_Ed ordnet Figur 19.
 
 Trägt der Pfeiler in einer Kombination auch Schub, und steht die
@@ -203,7 +204,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 def zug(p: Protokoll, s: Stelle, pf: Pfeiler, a: Abtrag) -> Optional[Stellenausgang]
 ```
 
-Nicht führbar, wenn die Lasten am Kopf nicht drücken – sonst `None`.
+Nicht erfüllt, wenn die Lasten am Kopf nicht drücken – sonst `None`.
 Mit dem Eigengewicht ist N nie kleiner als N_L: das schliesst einen Zug
 am Fuss ein.
 
