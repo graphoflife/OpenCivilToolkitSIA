@@ -13,8 +13,9 @@ der Zusammenfassung (:func:`angaben`).
 Gerechnet wird mit Bemessungswerten: phi_eff = arctan(tan phi_k / gamma_phi)
 und c_eff = c_k / gamma_c, undrainiert s_u,d = s_u,k / gamma_cu (SIA
 267:2013, 5.3.2.1, 5.3.2.2). Ein globaler Sicherheitsgrad wie F_stat des
-Buches kommt nicht dazu; den Widerstandsbeiwert gamma_R der Norm (8.5.2.1)
-setzen beide Nachweise 1.0 (notizbuch/Notizen/TODO.md).
+Buches kommt nicht dazu. Beide Widerstände teilt der Widerstandsbeiwert
+gamma_R der Norm (8.5.2.1, (29)), ein Feld mit der Vorgabe 1.2 (Benutzer,
+2026-12-03); bis dahin galt fest 1.0.
 
 WINKEL (Bild 9.2.15 in Lang, Huder, Amann, Puzrin: Bodenmechanik und
 Grundbau, 8. Aufl. 2007):
@@ -36,7 +37,7 @@ from opencivil.core.berechnung import Berechnung, Eingabebezug, Formel
 from opencivil.core.einheiten import EINHEITSLOS, GRAD, KN_PRO_M3, KPA, M, Groesse
 from opencivil.core.latex import als_text, angabe
 from opencivil.core.nachweis import Teilnachweis, Vergleich, grad_def
-from opencivil.core.protokoll import Abschnitt, GleichungBlock, Protokoll
+from opencivil.core.protokoll import Abschnitt, GleichungBlock, Protokoll, Zwischenwerte
 from opencivil.core.rechenobjekt import Rechenobjekt
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wert import Wert, WertDef, kennung_aus
@@ -49,6 +50,9 @@ KAP_AUFLAST = "Kap. 9.2.5"
 
 #: Die Teilfaktoren des Bodens und seine Raumlast.
 _TABELLE_1 = "SIA 267:2013, 5.3.2.2, Tabelle 1"
+
+#: Der Widerstandsbeiwert beider Widerstände, Grundbruch und Gleiten.
+REFERENZ_GAMMA_R = "SIA 267:2013, 8.5.2.1, (29), (30)"
 
 
 def _boden(verhalten: Verhalten) -> Tuple[Feld, ...]:
@@ -113,14 +117,22 @@ VORGABEN = (
              hinweis="1 bei rauer Sohle mit dem Bruch im Boden, ½ bis ⅔ bei glatter mit dem "
                      "Bruch in der Fuge; δ_k höchstens 35°"),
     ) if verhalten is Verhalten.DRAINIERT else (), nach=("verhalten",)),
+    # Eine eigene Kachel wie der Nachweis der Böschung: γ_R ändert beide
+    # Widerstände um bis zu 17 % und soll auf der Kachel stehen.
+    Gruppe("Nachweis", lambda: (
+        Feld("gamma_R", r"\gamma_R", EINHEITSLOS, "Widerstandsbeiwert des Grundbruchs und des "
+             "Gleitens", 2, REFERENZ_GAMMA_R, beschriftung="Widerstandsbeiwert", schritt=0.05,
+             hinweis="teilt den Grundbruch- und den Gleitwiderstand; in der Regel 1.0 bis 1.2, "
+                     "1.0 nur bei bewährten, zuverlässigen Verfahren"),
+    )),
 )
 
-#: Was beide Widerstände annehmen -- die Norm teilt sie noch durch gamma_R.
-OHNE_GAMMA_R = (
-    "Grundbruch- und Gleitwiderstand ohne Widerstandsbeiwert, γ_R = 1.0. SIA 267:2013 "
-    "teilt beide durch γ_R, in der Regel 1.0 bis 1.2, und lässt 1.0 bei bewährten, "
-    "zuverlässigen Verfahren zu (8.5.2.1, (29), (30)); die Tragfähigkeitsformel nennt "
-    "das Buch eine Näherung (Kap. 9.2.9).")
+#: Steht in der Herleitung, wo γ_R = 1.0 gewählt ist: die Norm lässt das nur
+#: bei bewährten Verfahren zu, und die Formel des Buches ist eine Näherung.
+MIT_GAMMA_R_EINS = (
+    "γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen Verfahren zu "
+    "(8.5.2.1), sonst gilt bis 1.2. Die Tragfähigkeitsformel nennt das Buch eine Näherung "
+    "(Kap. 9.2.9).")
 
 
 @dataclass
@@ -155,6 +167,7 @@ class Fundament(Rechenobjekt):
     alpha: Groesse
     beta: Groesse
     delta_faktor: Groesse
+    gamma_R: Groesse
     praefix: str
 
     definitionen: Dict[str, WertDef] = field(default_factory=dict, init=False)
@@ -286,11 +299,26 @@ class Fundamentnachweis(Teilnachweis):
                              rf"\alpha_{{eff,{self.ART},{als_text(k.name)}}}",
                              f"Erfüllungsgrad {self.THEMA} – {k.name}")
             for k in self.kombinationen}
+        # γ_R teilt beide Widerstände (SIA 267:2013, 8.5.2.1).
         bezuege = [Eingabebezug(n, fundament.id_von(n))
-                   for n in (*self.BODEN[fundament.verhalten], *self.MASSE)]
+                   for n in (*self.BODEN[fundament.verhalten], *self.MASSE, "gamma_R")]
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()), bezuege=bezuege,
                          titel=f"{self.THEMA} – {fundament.name}",
                          abschnitt=fundament.abschnitt)
+
+    @staticmethod
+    def geteilt(p: Protokoll, zw: Zwischenwerte, kurz: str, roh: float, vorlage: str,
+                eingaben: Dict[str, Wert], gamma_R: Wert, *, titel: str, referenz: str,
+                name: str) -> Wert:
+        """
+        Ein Widerstand ``kurz`` -- «N_Rd», «T_Rd» --, durch γ_R geteilt (SIA
+        267:2013, 8.5.2.1, (29)): ``roh`` ist er ohne, in N, und ``vorlage``
+        seine Formel ohne den Bruch.
+        """
+        R = zw.kraft(kurz, kurz.replace("_", "_{") + "}", roh / gamma_R.groesse.si, "Widerstand")
+        p.formel(R, rf"\frac{{{vorlage}}}{{@gamma_R}}", {**eingaben, "gamma_R": gamma_R},
+                 titel=titel, referenz=referenz, name=name)
+        return R
 
     def vergleichen(self, p: Protokoll, k: Kombination, E: Wert, R: Wert,
                     namen: Tuple[str, str]) -> Tuple[Vergleich, str]:
@@ -323,7 +351,7 @@ def angaben(fundament: Fundament, werte: Dict[str, Wert]) -> GleichungBlock:
                                 if n in fundament.definitionen
                                 and fundament.id_von(n) in werte)
 
-    boden = zeile(("phi_eff", "c_eff", "s_u_d", "gamma", "gamma_auftrieb"))
+    boden = zeile(("phi_eff", "c_eff", "s_u_d", "gamma", "gamma_auftrieb", "gamma_R"))
     masse = zeile(("b", "L", "t", "t1"))
     return GleichungBlock(latex=rf"\begin{{aligned}} & {boden} \\ & {masse} \end{{aligned}}",
                           titel="Angaben zum Fundament")

@@ -1,6 +1,6 @@
 # Voll
 
-1134 Berechnungen ausgeführt, 1831 Werte bestimmt.
+1139 Berechnungen ausgeführt, 1836 Werte bestimmt.
 
 ## Herleitung
 
@@ -24164,14 +24164,18 @@ $$
 \beta = 15{}^{\circ}
 $$
 
-### Grundbruch
+**Widerstandsbeiwert des Grundbruchs und des Gleitens** *(SIA 267:2013, 8.5.2.1, (29), (30))*
 
-> **Annahme:** Grundbruch- und Gleitwiderstand ohne Widerstandsbeiwert, γ\_R = 1.0. SIA 267:2013 teilt beide durch γ\_R, in der Regel 1.0 bis 1.2, und lässt 1.0 bei bewährten, zuverlässigen Verfahren zu (8.5.2.1, (29), (30)); die Tragfähigkeitsformel nennt das Buch eine Näherung (Kap. 9.2.9).
+$$
+\gamma_R = 1.2
+$$
+
+### Grundbruch
 
 **Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
 
 $$
-\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 #### Tragfähigkeitsfaktoren
@@ -24370,22 +24374,22 @@ $$
 \end{aligned}
 $$
 
-**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.3.5)*
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L = \max\left[0;\ 305.7\,\mathrm{kPa}\right] \cdot 1.6\,\mathrm{m} \cdot 4\,\mathrm{m} = 1956.7\,\mathrm{kN}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 305.7\,\mathrm{kPa}\right] \cdot 1.6\,\mathrm{m} \cdot 4\,\mathrm{m}}{1.2} = 1630.6\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-N_{Ed} = 900\,\mathrm{kN} \quad \le \quad N_{Rd} = 1956.7\,\mathrm{kN}
+N_{Ed} = 900\,\mathrm{kN} \quad \le \quad N_{Rd} = 1630.6\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GB,\text{Normal}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1956.7\,\mathrm{kN}}{900\,\mathrm{kN}} = 2.17 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GB,\text{Normal}} = \frac{N_{Rd}}{N_{Ed}} = \frac{1630.6\,\mathrm{kN}}{900\,\mathrm{kN}} = 1.81 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Grundbruch – Steil
@@ -24436,10 +24440,10 @@ $$
 
 σ\_f ist negativ: die Formel gibt keinen Widerstand, N\_Rd ist null (nach Vorgabe, nicht nachgeschlagen).
 
-**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.3.5)*
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L = \max\left[0;\ -9\,\mathrm{kPa}\right] \cdot 1.6\,\mathrm{m} \cdot 4\,\mathrm{m} = 0\,\mathrm{kN}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ -9\,\mathrm{kPa}\right] \cdot 1.6\,\mathrm{m} \cdot 4\,\mathrm{m}}{1.2} = 0\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
@@ -24481,19 +24485,19 @@ Die Kohäsion zählt in der Sohlfuge nicht: SIA 267:2013, 8.4.1.2, lässt sie nu
 **Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
 
 $$
-T_{Rd} = N_{Ed} \cdot \tan \delta_d = 900\,\mathrm{kN} \cdot \tan 18.7{}^{\circ} = 304.7\,\mathrm{kN}
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{900\,\mathrm{kN} \cdot \tan 18.7{}^{\circ}}{1.2} = 253.9\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-T_{Ed} = 120\,\mathrm{kN} \quad \le \quad T_{Rd} = 304.7\,\mathrm{kN}
+T_{Ed} = 120\,\mathrm{kN} \quad \le \quad T_{Rd} = 253.9\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GL,\text{Normal}} = \frac{T_{Rd}}{T_{Ed}} = \frac{304.7\,\mathrm{kN}}{120\,\mathrm{kN}} = 2.54 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GL,\text{Normal}} = \frac{T_{Rd}}{T_{Ed}} = \frac{253.9\,\mathrm{kN}}{120\,\mathrm{kN}} = 2.12 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Gleiten – Steil
@@ -24501,19 +24505,19 @@ $$
 **Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
 
 $$
-T_{Rd} = N_{Ed} \cdot \tan \delta_d = 150\,\mathrm{kN} \cdot \tan 18.7{}^{\circ} = 50.8\,\mathrm{kN}
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{150\,\mathrm{kN} \cdot \tan 18.7{}^{\circ}}{1.2} = 42.3\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-T_{Ed} = 300\,\mathrm{kN} \quad > \quad T_{Rd} = 50.8\,\mathrm{kN}
+T_{Ed} = 300\,\mathrm{kN} \quad > \quad T_{Rd} = 42.3\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GL,\text{Steil}} = \frac{T_{Rd}}{T_{Ed}} = \frac{50.8\,\mathrm{kN}}{300\,\mathrm{kN}} = 0.17 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\alpha_{eff,GL,\text{Steil}} = \frac{T_{Rd}}{T_{Ed}} = \frac{42.3\,\mathrm{kN}}{300\,\mathrm{kN}} = 0.14 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
 ### Grundbruch: Ufer
@@ -24614,14 +24618,18 @@ $$
 \beta = 0{}^{\circ}
 $$
 
-### Grundbruch
+**Widerstandsbeiwert des Grundbruchs und des Gleitens** *(SIA 267:2013, 8.5.2.1, (29), (30))*
 
-> **Annahme:** Grundbruch- und Gleitwiderstand ohne Widerstandsbeiwert, γ\_R = 1.0. SIA 267:2013 teilt beide durch γ\_R, in der Regel 1.0 bis 1.2, und lässt 1.0 bei bewährten, zuverlässigen Verfahren zu (8.5.2.1, (29), (30)); die Tragfähigkeitsformel nennt das Buch eine Näherung (Kap. 9.2.9).
+$$
+\gamma_R = 1.2
+$$
+
+### Grundbruch
 
 **Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
 
 $$
-\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 #### Tragfähigkeitsfaktoren
@@ -24810,22 +24818,22 @@ $$
 \end{aligned}
 $$
 
-**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.3.5)*
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L = \max\left[0;\ 276.8\,\mathrm{kPa}\right] \cdot 1.5\,\mathrm{m} \cdot 1.5\,\mathrm{m} = 622.8\,\mathrm{kN}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 276.8\,\mathrm{kPa}\right] \cdot 1.5\,\mathrm{m} \cdot 1.5\,\mathrm{m}}{1.2} = 519\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-N_{Ed} = 1200\,\mathrm{kN} \quad > \quad N_{Rd} = 622.8\,\mathrm{kN}
+N_{Ed} = 1200\,\mathrm{kN} \quad > \quad N_{Rd} = 519\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{622.8\,\mathrm{kN}}{1200\,\mathrm{kN}} = 0.52 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{519\,\mathrm{kN}}{1200\,\mathrm{kN}} = 0.43 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
 **Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k** *(SIA 267:2013, 8.4.1.1)*
@@ -24853,19 +24861,19 @@ $$
 **Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
 
 $$
-T_{Rd} = N_{Ed} \cdot \tan \delta_d = 1200\,\mathrm{kN} \cdot \tan 25.69{}^{\circ} = 577.4\,\mathrm{kN}
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{1200\,\mathrm{kN} \cdot \tan 25.69{}^{\circ}}{1.2} = 481.1\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-T_{Ed} = 100\,\mathrm{kN} \quad \le \quad T_{Rd} = 577.4\,\mathrm{kN}
+T_{Ed} = 100\,\mathrm{kN} \quad \le \quad T_{Rd} = 481.1\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{577.4\,\mathrm{kN}}{100\,\mathrm{kN}} = 5.77 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{481.1\,\mathrm{kN}}{100\,\mathrm{kN}} = 4.81 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Grundbruch: Kai
@@ -24966,14 +24974,18 @@ $$
 \beta = 0{}^{\circ}
 $$
 
-### Grundbruch
+**Widerstandsbeiwert des Grundbruchs und des Gleitens** *(SIA 267:2013, 8.5.2.1, (29), (30))*
 
-> **Annahme:** Grundbruch- und Gleitwiderstand ohne Widerstandsbeiwert, γ\_R = 1.0. SIA 267:2013 teilt beide durch γ\_R, in der Regel 1.0 bis 1.2, und lässt 1.0 bei bewährten, zuverlässigen Verfahren zu (8.5.2.1, (29), (30)); die Tragfähigkeitsformel nennt das Buch eine Näherung (Kap. 9.2.9).
+$$
+\gamma_R = 1.2
+$$
+
+### Grundbruch
 
 **Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
 
 $$
-\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 #### Tragfähigkeitsfaktoren
@@ -25162,22 +25174,22 @@ $$
 \end{aligned}
 $$
 
-**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.3.5)*
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L = \max\left[0;\ 451.1\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 20\,\mathrm{m} = 18045.2\,\mathrm{kN}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 451.1\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 20\,\mathrm{m}}{1.2} = 15037.6\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad N_{Rd} = 18045.2\,\mathrm{kN}
+N_{Ed} = 2000\,\mathrm{kN} \quad \le \quad N_{Rd} = 15037.6\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{18045.2\,\mathrm{kN}}{2000\,\mathrm{kN}} = 9.02 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{15037.6\,\mathrm{kN}}{2000\,\mathrm{kN}} = 7.52 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 **Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k** *(SIA 267:2013, 8.4.1.1)*
@@ -25207,19 +25219,19 @@ Die Kohäsion zählt in der Sohlfuge nicht: SIA 267:2013, 8.4.1.2, lässt sie nu
 **Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
 
 $$
-T_{Rd} = N_{Ed} \cdot \tan \delta_d = 2000\,\mathrm{kN} \cdot \tan 23.9{}^{\circ} = 886.2\,\mathrm{kN}
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{2000\,\mathrm{kN} \cdot \tan 23.9{}^{\circ}}{1.2} = 738.5\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-T_{Ed} = 80\,\mathrm{kN} \quad \le \quad T_{Rd} = 886.2\,\mathrm{kN}
+T_{Ed} = 80\,\mathrm{kN} \quad \le \quad T_{Rd} = 738.5\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{886.2\,\mathrm{kN}}{80\,\mathrm{kN}} = 11.08 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{738.5\,\mathrm{kN}}{80\,\mathrm{kN}} = 9.23 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Grundbruch: Seeton
@@ -25290,14 +25302,18 @@ $$
 \beta = 10{}^{\circ}
 $$
 
-### Grundbruch
+**Widerstandsbeiwert des Grundbruchs und des Gleitens** *(SIA 267:2013, 8.5.2.1, (29), (30))*
 
-> **Annahme:** Grundbruch- und Gleitwiderstand ohne Widerstandsbeiwert, γ\_R = 1.0. SIA 267:2013 teilt beide durch γ\_R, in der Regel 1.0 bis 1.2, und lässt 1.0 bei bewährten, zuverlässigen Verfahren zu (8.5.2.1, (29), (30)); die Tragfähigkeitsformel nennt das Buch eine Näherung (Kap. 9.2.9).
+$$
+\gamma_R = 1.2
+$$
+
+### Grundbruch
 
 **Tragfähigkeitsformel undrainiert** *(Kap. 9.2.17)*
 
 $$
-\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 **Formfaktor, undrainiert** *(Kap. 9.2.17)*
@@ -25348,22 +25364,22 @@ $$
 \end{aligned}
 $$
 
-**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.3.5)*
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L = \max\left[0;\ 169.3\,\mathrm{kPa}\right] \cdot 1.5\,\mathrm{m} \cdot 2\,\mathrm{m} = 508\,\mathrm{kN}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 169.3\,\mathrm{kPa}\right] \cdot 1.5\,\mathrm{m} \cdot 2\,\mathrm{m}}{1.2} = 423.4\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-N_{Ed} = 300\,\mathrm{kN} \quad \le \quad N_{Rd} = 508\,\mathrm{kN}
+N_{Ed} = 300\,\mathrm{kN} \quad \le \quad N_{Rd} = 423.4\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GB,\text{Normal}} = \frac{N_{Rd}}{N_{Ed}} = \frac{508\,\mathrm{kN}}{300\,\mathrm{kN}} = 1.69 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GB,\text{Normal}} = \frac{N_{Rd}}{N_{Ed}} = \frac{423.4\,\mathrm{kN}}{300\,\mathrm{kN}} = 1.41 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Grundbruch – Zu schräg
@@ -25377,19 +25393,19 @@ T\_Ed \> s\_u · b · L: die Last ist zu stark geneigt, der Lastneigungsfaktor i
 **Gleitwiderstand, undrainiert** *(SIA 267:2013, 8.5.2.2, (32))*
 
 $$
-T_{Rd} = b \cdot L \cdot s_{u,d} = 1.5\,\mathrm{m} \cdot 2\,\mathrm{m} \cdot 26.7\,\mathrm{kPa} = 80\,\mathrm{kN}
+T_{Rd} = \frac{b \cdot L \cdot s_{u,d}}{\gamma_R} = \frac{1.5\,\mathrm{m} \cdot 2\,\mathrm{m} \cdot 26.7\,\mathrm{kPa}}{1.2} = 66.7\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-T_{Ed} = 40\,\mathrm{kN} \quad \le \quad T_{Rd} = 80\,\mathrm{kN}
+T_{Ed} = 40\,\mathrm{kN} \quad \le \quad T_{Rd} = 66.7\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GL,\text{Normal}} = \frac{T_{Rd}}{T_{Ed}} = \frac{80\,\mathrm{kN}}{40\,\mathrm{kN}} = 2.00 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GL,\text{Normal}} = \frac{T_{Rd}}{T_{Ed}} = \frac{66.7\,\mathrm{kN}}{40\,\mathrm{kN}} = 1.67 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Gleiten – Zu schräg
@@ -25397,19 +25413,19 @@ $$
 **Gleitwiderstand, undrainiert** *(SIA 267:2013, 8.5.2.2, (32))*
 
 $$
-T_{Rd} = b \cdot L \cdot s_{u,d} = 1.5\,\mathrm{m} \cdot 2\,\mathrm{m} \cdot 26.7\,\mathrm{kPa} = 80\,\mathrm{kN}
+T_{Rd} = \frac{b \cdot L \cdot s_{u,d}}{\gamma_R} = \frac{1.5\,\mathrm{m} \cdot 2\,\mathrm{m} \cdot 26.7\,\mathrm{kPa}}{1.2} = 66.7\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-T_{Ed} = 200\,\mathrm{kN} \quad > \quad T_{Rd} = 80\,\mathrm{kN}
+T_{Ed} = 200\,\mathrm{kN} \quad > \quad T_{Rd} = 66.7\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GL,\text{Zu schräg}} = \frac{T_{Rd}}{T_{Ed}} = \frac{80\,\mathrm{kN}}{200\,\mathrm{kN}} = 0.40 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\alpha_{eff,GL,\text{Zu schräg}} = \frac{T_{Rd}}{T_{Ed}} = \frac{66.7\,\mathrm{kN}}{200\,\mathrm{kN}} = 0.33 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
 ### Grundbruch: Schacht
@@ -25480,14 +25496,18 @@ $$
 \beta = 0{}^{\circ}
 $$
 
-### Grundbruch
+**Widerstandsbeiwert des Grundbruchs und des Gleitens** *(SIA 267:2013, 8.5.2.1, (29), (30))*
 
-> **Annahme:** Grundbruch- und Gleitwiderstand ohne Widerstandsbeiwert, γ\_R = 1.0. SIA 267:2013 teilt beide durch γ\_R, in der Regel 1.0 bis 1.2, und lässt 1.0 bei bewährten, zuverlässigen Verfahren zu (8.5.2.1, (29), (30)); die Tragfähigkeitsformel nennt das Buch eine Näherung (Kap. 9.2.9).
+$$
+\gamma_R = 1.2
+$$
+
+### Grundbruch
 
 **Tragfähigkeitsformel undrainiert** *(Kap. 9.2.17)*
 
 $$
-\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 **Formfaktor, undrainiert** *(Kap. 9.2.17)*
@@ -25544,22 +25564,22 @@ $$
 \end{aligned}
 $$
 
-**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.3.5)*
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L = \max\left[0;\ 339.7\,\mathrm{kPa}\right] \cdot 1.2\,\mathrm{m} \cdot 1.2\,\mathrm{m} = 489.2\,\mathrm{kN}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 339.7\,\mathrm{kPa}\right] \cdot 1.2\,\mathrm{m} \cdot 1.2\,\mathrm{m}}{1.2} = 407.7\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-N_{Ed} = 900\,\mathrm{kN} \quad > \quad N_{Rd} = 489.2\,\mathrm{kN}
+N_{Ed} = 900\,\mathrm{kN} \quad > \quad N_{Rd} = 407.7\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{489.2\,\mathrm{kN}}{900\,\mathrm{kN}} = 0.54 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{407.7\,\mathrm{kN}}{900\,\mathrm{kN}} = 0.45 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
 ### Gleiten
@@ -25569,19 +25589,19 @@ $$
 **Gleitwiderstand, undrainiert** *(SIA 267:2013, 8.5.2.2, (32))*
 
 $$
-T_{Rd} = b \cdot L \cdot s_{u,d} = 1.2\,\mathrm{m} \cdot 1.2\,\mathrm{m} \cdot 40\,\mathrm{kPa} = 57.6\,\mathrm{kN}
+T_{Rd} = \frac{b \cdot L \cdot s_{u,d}}{\gamma_R} = \frac{1.2\,\mathrm{m} \cdot 1.2\,\mathrm{m} \cdot 40\,\mathrm{kPa}}{1.2} = 48\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-T_{Ed} = 30\,\mathrm{kN} \quad \le \quad T_{Rd} = 57.6\,\mathrm{kN}
+T_{Ed} = 30\,\mathrm{kN} \quad \le \quad T_{Rd} = 48\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{57.6\,\mathrm{kN}}{30\,\mathrm{kN}} = 1.92 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{48\,\mathrm{kN}}{30\,\mathrm{kN}} = 1.60 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Setzung: Bauwerk
@@ -43023,7 +43043,7 @@ Wird ein gesättigter Ton schnell belastet, kann das Porenwasser nicht entweiche
 **Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
 
 $$
-\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 **Tragfähigkeitsfaktor der seitlichen Auflast** *(Kap. 9.2.6)*
@@ -43170,10 +43190,10 @@ $$
 \sigma_f = c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma}
 $$
 
-**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.3.5)*
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R}
 $$
 
 **Überlagerung auf Höhe der Sohle, Lage 1: Grundwasser über der Sohle** *(Kap. 9.2.8)*
@@ -43185,7 +43205,7 @@ $$
 **Tragfähigkeitsformel undrainiert** *(Kap. 9.2.17)*
 
 $$
-\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 **Formfaktor, undrainiert** *(Kap. 9.2.17)*
@@ -43249,13 +43269,13 @@ $$
 **Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
 
 $$
-T_{Rd} = N_{Ed} \cdot \tan \delta_d
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R}
 $$
 
 **Gleitwiderstand, undrainiert** *(SIA 267:2013, 8.5.2.2, (32))*
 
 $$
-T_{Rd} = b \cdot L \cdot s_{u,d}
+T_{Rd} = \frac{b \cdot L \cdot s_{u,d}}{\gamma_R}
 $$
 
 ### Setzung
@@ -45999,7 +46019,7 @@ $$
 **Angaben zum Fundament**
 
 $$
-\begin{aligned} & \varphi_{eff} = 28.42{}^{\circ} \qquad c_{eff} = 4\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \\ & b = 1.6\,\mathrm{m} \qquad L = 4\,\mathrm{m} \qquad t = 0.8\,\mathrm{m} \qquad t_1 = 2\,\mathrm{m} \end{aligned}
+\begin{aligned} & \varphi_{eff} = 28.42{}^{\circ} \qquad c_{eff} = 4\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1.6\,\mathrm{m} \qquad L = 4\,\mathrm{m} \qquad t = 0.8\,\mathrm{m} \qquad t_1 = 2\,\mathrm{m} \end{aligned}
 $$
 
 **Tragfähigkeitsfaktoren**
@@ -46016,21 +46036,21 @@ $$
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Grundbruch | Normal | $N_{Rd} = 1956.7\,\mathrm{kN}$ | $N_{Ed} = 900.0\,\mathrm{kN}$ | $2.17$ |
+| Grundbruch | Normal | $N_{Rd} = 1630.6\,\mathrm{kN}$ | $N_{Ed} = 900.0\,\mathrm{kN}$ | $1.81$ |
 | Grundbruch | Steil | $N_{Rd} = 0.0\,\mathrm{kN}$ | $N_{Ed} = 150.0\,\mathrm{kN}$ | $0.00$ |
-| Gleiten | Normal | $T_{Rd} = 304.7\,\mathrm{kN}$ | $T_{Ed} = 120.0\,\mathrm{kN}$ | $2.54$ |
-| Gleiten | Steil | $T_{Rd} = 50.8\,\mathrm{kN}$ | $T_{Ed} = 300.0\,\mathrm{kN}$ | $0.17$ |
+| Gleiten | Normal | $T_{Rd} = 253.9\,\mathrm{kN}$ | $T_{Ed} = 120.0\,\mathrm{kN}$ | $2.12$ |
+| Gleiten | Steil | $T_{Rd} = 42.3\,\mathrm{kN}$ | $T_{Ed} = 300.0\,\mathrm{kN}$ | $0.14$ |
 
 > **Warnung:** Grundbruch – Steil: nicht erfüllt. N\_Rd = 0 kN \< N\_Ed = 150 kN.
 
-> **Warnung:** Gleiten – Steil: nicht erfüllt. T\_Rd = 50.8 kN \< T\_Ed = 300 kN.
+> **Warnung:** Gleiten – Steil: nicht erfüllt. T\_Rd = 42.3 kN \< T\_Ed = 300 kN.
 
 ### Ufer
 
 **Angaben zum Fundament**
 
 $$
-\begin{aligned} & \varphi_{eff} = 25.69{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \\ & b = 1.5\,\mathrm{m} \qquad L = 1.5\,\mathrm{m} \qquad t = 1\,\mathrm{m} \qquad t_1 = 0.4\,\mathrm{m} \end{aligned}
+\begin{aligned} & \varphi_{eff} = 25.69{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1.5\,\mathrm{m} \qquad L = 1.5\,\mathrm{m} \qquad t = 1\,\mathrm{m} \qquad t_1 = 0.4\,\mathrm{m} \end{aligned}
 $$
 
 **Tragfähigkeitsfaktoren**
@@ -46046,17 +46066,17 @@ $$
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Grundbruch | Tragsicherheit | $N_{Rd} = 622.8\,\mathrm{kN}$ | $N_{Ed} = 1200.0\,\mathrm{kN}$ | $0.52$ |
-| Gleiten | Tragsicherheit | $T_{Rd} = 577.4\,\mathrm{kN}$ | $T_{Ed} = 100.0\,\mathrm{kN}$ | $5.77$ |
+| Grundbruch | Tragsicherheit | $N_{Rd} = 519.0\,\mathrm{kN}$ | $N_{Ed} = 1200.0\,\mathrm{kN}$ | $0.43$ |
+| Gleiten | Tragsicherheit | $T_{Rd} = 481.1\,\mathrm{kN}$ | $T_{Ed} = 100.0\,\mathrm{kN}$ | $4.81$ |
 
-> **Warnung:** Grundbruch – Tragsicherheit: nicht erfüllt. N\_Rd = 622.8 kN \< N\_Ed = 1200 kN.
+> **Warnung:** Grundbruch – Tragsicherheit: nicht erfüllt. N\_Rd = 519 kN \< N\_Ed = 1200 kN.
 
 ### Kai
 
 **Angaben zum Fundament**
 
 $$
-\begin{aligned} & \varphi_{eff} = 23.9{}^{\circ} \qquad c_{eff} = 2\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \\ & b = 2\,\mathrm{m} \qquad L = 20\,\mathrm{m} \qquad t = 1.5\,\mathrm{m} \qquad t_1 = 1.5\,\mathrm{m} \end{aligned}
+\begin{aligned} & \varphi_{eff} = 23.9{}^{\circ} \qquad c_{eff} = 2\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 20\,\mathrm{m} \qquad t = 1.5\,\mathrm{m} \qquad t_1 = 1.5\,\mathrm{m} \end{aligned}
 $$
 
 **Tragfähigkeitsfaktoren**
@@ -46072,15 +46092,15 @@ $$
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Grundbruch | Tragsicherheit | $N_{Rd} = 18045.2\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $9.02$ |
-| Gleiten | Tragsicherheit | $T_{Rd} = 886.2\,\mathrm{kN}$ | $T_{Ed} = 80.0\,\mathrm{kN}$ | $11.08$ |
+| Grundbruch | Tragsicherheit | $N_{Rd} = 15037.6\,\mathrm{kN}$ | $N_{Ed} = 2000.0\,\mathrm{kN}$ | $7.52$ |
+| Gleiten | Tragsicherheit | $T_{Rd} = 738.5\,\mathrm{kN}$ | $T_{Ed} = 80.0\,\mathrm{kN}$ | $9.23$ |
 
 ### Seeton
 
 **Angaben zum Fundament**
 
 $$
-\begin{aligned} & s_{u,d} = 26.7\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \\ & b = 1.5\,\mathrm{m} \qquad L = 2\,\mathrm{m} \qquad t = 0.8\,\mathrm{m} \qquad t_1 = 0\,\mathrm{m} \end{aligned}
+\begin{aligned} & s_{u,d} = 26.7\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1.5\,\mathrm{m} \qquad L = 2\,\mathrm{m} \qquad t = 0.8\,\mathrm{m} \qquad t_1 = 0\,\mathrm{m} \end{aligned}
 $$
 
 **Tragfähigkeitsfaktoren**
@@ -46097,21 +46117,21 @@ $$
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Grundbruch | Normal | $N_{Rd} = 508.0\,\mathrm{kN}$ | $N_{Ed} = 300.0\,\mathrm{kN}$ | $1.69$ |
+| Grundbruch | Normal | $N_{Rd} = 423.4\,\mathrm{kN}$ | $N_{Ed} = 300.0\,\mathrm{kN}$ | $1.41$ |
 | Grundbruch | Zu schräg | – | – | – |
-| Gleiten | Normal | $T_{Rd} = 80.0\,\mathrm{kN}$ | $T_{Ed} = 40.0\,\mathrm{kN}$ | $2.00$ |
-| Gleiten | Zu schräg | $T_{Rd} = 80.0\,\mathrm{kN}$ | $T_{Ed} = 200.0\,\mathrm{kN}$ | $0.40$ |
+| Gleiten | Normal | $T_{Rd} = 66.7\,\mathrm{kN}$ | $T_{Ed} = 40.0\,\mathrm{kN}$ | $1.67$ |
+| Gleiten | Zu schräg | $T_{Rd} = 66.7\,\mathrm{kN}$ | $T_{Ed} = 200.0\,\mathrm{kN}$ | $0.33$ |
 
 > **Hinweis:** Grundbruch – Zu schräg: T\_Ed \> s\_u · b · L: die Last ist zu stark geneigt, der Lastneigungsfaktor ist nicht bestimmt – kein Grundbruchwiderstand.
 
-> **Warnung:** Gleiten – Zu schräg: nicht erfüllt. T\_Rd = 80 kN \< T\_Ed = 200 kN.
+> **Warnung:** Gleiten – Zu schräg: nicht erfüllt. T\_Rd = 66.7 kN \< T\_Ed = 200 kN.
 
 ### Schacht
 
 **Angaben zum Fundament**
 
 $$
-\begin{aligned} & s_{u,d} = 40\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \\ & b = 1.2\,\mathrm{m} \qquad L = 1.2\,\mathrm{m} \qquad t = 2\,\mathrm{m} \qquad t_1 = 0\,\mathrm{m} \end{aligned}
+\begin{aligned} & s_{u,d} = 40\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 1.2\,\mathrm{m} \qquad L = 1.2\,\mathrm{m} \qquad t = 2\,\mathrm{m} \qquad t_1 = 0\,\mathrm{m} \end{aligned}
 $$
 
 **Tragfähigkeitsfaktoren**
@@ -46127,10 +46147,10 @@ $$
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Grundbruch | Tragsicherheit | $N_{Rd} = 489.2\,\mathrm{kN}$ | $N_{Ed} = 900.0\,\mathrm{kN}$ | $0.54$ |
-| Gleiten | Tragsicherheit | $T_{Rd} = 57.6\,\mathrm{kN}$ | $T_{Ed} = 30.0\,\mathrm{kN}$ | $1.92$ |
+| Grundbruch | Tragsicherheit | $N_{Rd} = 407.7\,\mathrm{kN}$ | $N_{Ed} = 900.0\,\mathrm{kN}$ | $0.45$ |
+| Gleiten | Tragsicherheit | $T_{Rd} = 48.0\,\mathrm{kN}$ | $T_{Ed} = 30.0\,\mathrm{kN}$ | $1.60$ |
 
-> **Warnung:** Grundbruch – Tragsicherheit: nicht erfüllt. N\_Rd = 489.2 kN \< N\_Ed = 900 kN.
+> **Warnung:** Grundbruch – Tragsicherheit: nicht erfüllt. N\_Rd = 407.7 kN \< N\_Ed = 900 kN.
 
 ### Bauwerk
 
@@ -47091,13 +47111,14 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Kohäsion, charakteristisch | $c_k$ | $6$ | kPa | Vorgabe |
 | Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k | $k_{\delta}$ | $0.67$ |  | Vorgabe |
 | Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | Vorgabe |
+| Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
 | Raumlast des Bodens unter Auftrieb | $\gamma'$ | $11$ | kN/m³ | berechnet |
 | Partialfaktor der Kohäsion | $\gamma_c$ | $1.5$ |  | Vorgabe |
 | Partialfaktor des Reibungswinkels | $\gamma_{\varphi}$ | $1.2$ |  | Vorgabe |
 | Raumlast des Grundwassers | $\gamma_w$ | $10$ | kN/m³ | berechnet |
-| Erfüllungsgrad Gleiten – Normal | $\alpha_{eff,GL,\text{Normal}}$ | $2.54$ |  | berechnet |
-| Erfüllungsgrad Gleiten – Steil | $\alpha_{eff,GL,\text{Steil}}$ | $0.17$ |  | berechnet |
-| Erfüllungsgrad Grundbruch – Normal | $\alpha_{eff,GB,\text{Normal}}$ | $2.17$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Normal | $\alpha_{eff,GL,\text{Normal}}$ | $2.12$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Steil | $\alpha_{eff,GL,\text{Steil}}$ | $0.14$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Normal | $\alpha_{eff,GB,\text{Normal}}$ | $1.81$ |  | berechnet |
 | Erfüllungsgrad Grundbruch – Steil | $\alpha_{eff,GB,\text{Steil}}$ | $0.00$ |  | berechnet |
 | Reibungswinkel, Bemessungswert | $\varphi_{eff}$ | $28.42$ | ° | berechnet |
 | Reibungswinkel, charakteristisch | $\varphi_k$ | $33$ | ° | Vorgabe |
@@ -47112,12 +47133,13 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Kohäsion, charakteristisch | $c_k$ | $0$ | kPa | Vorgabe |
 | Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k | $k_{\delta}$ | $1$ |  | Vorgabe |
 | Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | Vorgabe |
+| Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
 | Raumlast des Bodens unter Auftrieb | $\gamma'$ | $11$ | kN/m³ | berechnet |
 | Partialfaktor der Kohäsion | $\gamma_c$ | $1.5$ |  | Vorgabe |
 | Partialfaktor des Reibungswinkels | $\gamma_{\varphi}$ | $1.2$ |  | Vorgabe |
 | Raumlast des Grundwassers | $\gamma_w$ | $10$ | kN/m³ | berechnet |
-| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $5.77$ |  | berechnet |
-| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $0.52$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $4.81$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $0.43$ |  | berechnet |
 | Reibungswinkel, Bemessungswert | $\varphi_{eff}$ | $25.69$ | ° | berechnet |
 | Reibungswinkel, charakteristisch | $\varphi_k$ | $30$ | ° | Vorgabe |
 | Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |
@@ -47131,12 +47153,13 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Kohäsion, charakteristisch | $c_k$ | $3$ | kPa | Vorgabe |
 | Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k | $k_{\delta}$ | $1$ |  | Vorgabe |
 | Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | Vorgabe |
+| Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
 | Raumlast des Bodens unter Auftrieb | $\gamma'$ | $11$ | kN/m³ | berechnet |
 | Partialfaktor der Kohäsion | $\gamma_c$ | $1.5$ |  | Vorgabe |
 | Partialfaktor des Reibungswinkels | $\gamma_{\varphi}$ | $1.2$ |  | Vorgabe |
 | Raumlast des Grundwassers | $\gamma_w$ | $10$ | kN/m³ | berechnet |
-| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $11.08$ |  | berechnet |
-| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $9.02$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $9.23$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $7.52$ |  | berechnet |
 | Reibungswinkel, Bemessungswert | $\varphi_{eff}$ | $23.9$ | ° | berechnet |
 | Reibungswinkel, charakteristisch | $\varphi_k$ | $28$ | ° | Vorgabe |
 | Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |
@@ -47147,10 +47170,11 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Breite des Fundaments | $b$ | $1.5$ | m | Vorgabe |
 | Neigung des Geländes | $\beta$ | $10$ | ° | Vorgabe |
 | Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | Vorgabe |
+| Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
 | Partialfaktor der undrainierten Scherfestigkeit | $\gamma_{cu}$ | $1.5$ |  | Vorgabe |
-| Erfüllungsgrad Gleiten – Normal | $\alpha_{eff,GL,\text{Normal}}$ | $2.00$ |  | berechnet |
-| Erfüllungsgrad Gleiten – Zu schräg | $\alpha_{eff,GL,\text{Zu schräg}}$ | $0.40$ |  | berechnet |
-| Erfüllungsgrad Grundbruch – Normal | $\alpha_{eff,GB,\text{Normal}}$ | $1.69$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Normal | $\alpha_{eff,GL,\text{Normal}}$ | $1.67$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Zu schräg | $\alpha_{eff,GL,\text{Zu schräg}}$ | $0.33$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Normal | $\alpha_{eff,GB,\text{Normal}}$ | $1.41$ |  | berechnet |
 | Erfüllungsgrad Grundbruch – Zu schräg | $\alpha_{eff,GB,\text{Zu schräg}}$ | $0.00$ |  | berechnet |
 | Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |
 | Undrainierte Scherfestigkeit, charakteristisch | $s_{u,k}$ | $40$ | kPa | Vorgabe |
@@ -47162,9 +47186,10 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Breite des Fundaments | $b$ | $1.2$ | m | Vorgabe |
 | Neigung des Geländes | $\beta$ | $0$ | ° | Vorgabe |
 | Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | Vorgabe |
+| Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
 | Partialfaktor der undrainierten Scherfestigkeit | $\gamma_{cu}$ | $1.5$ |  | Vorgabe |
-| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $1.92$ |  | berechnet |
-| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $0.54$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $1.60$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $0.45$ |  | berechnet |
 | Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |
 | Undrainierte Scherfestigkeit, charakteristisch | $s_{u,k}$ | $60$ | kPa | Vorgabe |
 | Undrainierte Scherfestigkeit, Bemessungswert | $s_{u,d}$ | $40$ | kPa | berechnet |

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3d21b414100c
+erzeugt: b371c0e76e9a
 art: modul
 tags: [modul]
 ---
@@ -17,7 +17,7 @@ Grundbruchwiderstand nach der erweiterten Tragfähigkeitsformel (Kap.
 sigma_f = c N_c s_c d_c i_c g_c b_c
         + (gamma t + q) N_q s_q d_q i_q g_q b_q
         + 1/2 gamma b N_gamma s_gamma d_gamma i_gamma g_gamma b_gamma
-N_Rd    = sigma_f · b · L
+N_Rd    = sigma_f · b · L / gamma_R
 ```
 
 und undrainiert, mit s_u (Kap. 9.2.17):
@@ -25,6 +25,9 @@ und undrainiert, mit s_u (Kap. 9.2.17):
 ```
 sigma_f = 5.1 s_u (1 + s_c + d_c - i_c - b_c - g_c) + (gamma t + q)
 ```
+
+gamma_R ist der Widerstandsbeiwert nach SIA 267:2013, 8.5.2.1, (29), in
+der Regel 1.0 bis 1.2 – ein Feld, Vorgabe 1.2 (Benutzer, 2026-12-03).
 
 Dazu der Umriss des Gleitkörpers für das Bild ([[opencivil.geotechnik.grundbruch#gleitkoerper|gleitkoerper]]) und
 die Tabelle der Faktoren für die Zusammenfassung ([[opencivil.geotechnik.grundbruch#faktortabelle|faktortabelle]]).
@@ -272,7 +275,6 @@ die Spalte der Kohäsion.
 - [[Geländeneigungsfaktor g_c]] · `Grundbruch._drainiert`
 - [[Geländeneigungsfaktor g_c]] · `Grundbruch._undrainiert`
 - [[Geländeneigungsfaktor g_q]] · `Grundbruch._drainiert`
-- [[Grundbruchwiderstand]] · `Grundbruch._widerstand`
 - [[Lastneigungsfaktor i_c]] · `Grundbruch._drainierter_fall`
 - [[Lastneigungsfaktor i_c]] · `Grundbruch._undrainierter_fall`
 - [[Lastneigungsfaktor i_q]] · `Grundbruch._drainierter_fall`

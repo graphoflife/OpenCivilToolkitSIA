@@ -581,7 +581,7 @@ class TestAngabengruppen(unittest.TestCase):
               for n in ("A", "y_S", "z_S", "I_y", "I_z", "I_yz")),
             *(f"grundbruch.g1.{n}" for n in (
                 "phi_k", "gamma_phi", "c_k", "gamma_c", "gamma", "b", "L", "t",
-                "alpha", "t1", "beta", "q_Ed", "delta_faktor")),
+                "alpha", "t1", "beta", "q_Ed", "delta_faktor", "gamma_R")),
             *(f"setzung.w1.{n}" for n in ("B", "L", "q_W", "q_E", "s_zul", "dz")),
             *(f"setzung.w1.{n}_{i}" for i in (1, 2, 3) for n in ("d", "M_E", "M_E_strich")),
             *(f"pfahl.t1.{n}" for n in (

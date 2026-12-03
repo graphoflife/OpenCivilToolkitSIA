@@ -31,11 +31,13 @@ def probe():
 
 def rechnen(kombinationen=(("K", 1000.0, 0.0),), **felder):
     """
-    Ein Fundament mit Partialfaktoren 1, wo nicht anders gesagt: phi_eff ist
-    dann phi_k, s_u,d ist s_u,k.
+    Ein Fundament mit Partialfaktoren 1 und γ_R = 1, wo nicht anders gesagt:
+    phi_eff ist dann phi_k, s_u,d ist s_u,k, und die Widerstände sind die des
+    Buches.
     """
     p = probe()
-    g = p.grundbruch("F", **{"gamma_phi": 1.0, "gamma_c": 1.0, "gamma_cu": 1.0, **felder})
+    g = p.grundbruch("F", **{"gamma_phi": 1.0, "gamma_c": 1.0, "gamma_cu": 1.0, "gamma_R": 1.0,
+                             **felder})
     for name, N, T in kombinationen:
         g.kombination(name, N_Ed=N, T_Ed=T)
     aufbau = p.aufbauen()
@@ -341,6 +343,52 @@ class TestLastneigung(unittest.TestCase):
         self.assertEqual(set(urteile), {"A", "B"})
         self.assertEqual(urteile["A"].widerstand.groesse.si, a.N_Rd)
         self.assertEqual(urteile["A"].einwirkung.groesse.si, 800e3)
+
+
+class TestWiderstandsbeiwert(unittest.TestCase):
+    """
+    γ_R teilt Grundbruch- und Gleitwiderstand (SIA 267:2013, 8.5.2.1, (29) bis
+    (32)), ein Feld mit der Vorgabe 1.2 (Benutzer, 2026-12-03).
+    """
+
+    def test_die_vorgabe_ist_1_2(self):
+        self.assertEqual(GrundbruchEintrag.neu("g1", "F").gamma_R, 1.2)
+        self.assertEqual(probe().grundbruch("F").gamma_R, 1.2)
+
+    def test_beide_widerstaende_geteilt(self):
+        """Mit 1.2 sind N_Rd und T_Rd je 1/1.2 von dem mit 1.0, drainiert wie undrainiert."""
+        for felder in ({"phi_k": 32.0, "b": 2.0, "L": 2.5, "t": 1.0, "t1": 5.0},
+                       {"verhalten": "undrainiert", "s_u": 50.0, "b": 2.0, "L": 3.0}):
+            kombination = (("K", 600.0, 40.0),)
+            eins = rechnen(kombinationen=kombination, **felder)[1]
+            gross = rechnen(kombinationen=kombination, gamma_R=1.2, **felder)[1]
+            for art in ("GB", "GL"):
+                with self.subTest(felder=felder, art=art):
+                    r_1, r_12 = (next(u for u in l.urteile if u.art == art).widerstand.groesse.si
+                                 for l in (eins, gross))
+                    self.assertGreater(r_1, 0.0)
+                    self.assertAlmostEqual(r_12, r_1 / 1.2, delta=1e-6 * r_1)
+
+    def test_die_herleitung_teilt_sichtbar(self):
+        """γ_R steht in der Formel des Widerstands und als Kasten «Nachweis»."""
+        aufbau, loesung, _ = rechnen(phi_k=30.0, gamma_R=1.2, kombinationen=(("K", 600.0, 40.0),))
+        werte = aufbau.grundbrueche["g1"].definitionen
+        self.assertIn("gamma_R", werte)
+        self.assertAlmostEqual(loesung.werte[werte["gamma_R"].id].groesse.si, 1.2)
+        self.assertFalse(any("γ_R = 1.0" in a for a in annahmen(loesung)))
+
+    def test_mit_eins_sagt_es_die_herleitung(self):
+        """γ_R = 1.0 lässt die Norm nur bei bewährten Verfahren zu -- das steht als Annahme."""
+        _, loesung, _ = rechnen(phi_k=30.0)
+        self.assertTrue(any(a.startswith("γ_R = 1.0") for a in annahmen(loesung)))
+
+    def test_unter_eins_weist_das_feld_ab(self):
+        """Das Feld nimmt nichts unter 1.0; wer es doch angibt, hält das Rechnen an."""
+        angabe = katalog()["felder"]["grundbruch"]["gamma_R"]
+        self.assertEqual(angabe["ab"], 1.0)
+        p = probe()
+        p.grundbruch("F", gamma_R=0.9).kombination("K", N_Ed=100.0)
+        self.assertIn(f"{angabe['heisst']} {angabe['verlangt']}, angegeben ist 0.9", meldung(p))
 
 
 class TestUndrainiert(unittest.TestCase):

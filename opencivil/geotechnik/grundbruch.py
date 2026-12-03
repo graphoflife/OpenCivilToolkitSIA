@@ -9,11 +9,14 @@ Grundbruchwiderstand nach der erweiterten Tragfähigkeitsformel (Kap.
     sigma_f = c N_c s_c d_c i_c g_c b_c
             + (gamma t + q) N_q s_q d_q i_q g_q b_q
             + 1/2 gamma b N_gamma s_gamma d_gamma i_gamma g_gamma b_gamma
-    N_Rd    = sigma_f · b · L
+    N_Rd    = sigma_f · b · L / gamma_R
 
 und undrainiert, mit s_u (Kap. 9.2.17)::
 
     sigma_f = 5.1 s_u (1 + s_c + d_c - i_c - b_c - g_c) + (gamma t + q)
+
+gamma_R ist der Widerstandsbeiwert nach SIA 267:2013, 8.5.2.1, (29), in
+der Regel 1.0 bis 1.2 -- ein Feld, Vorgabe 1.2 (Benutzer, 2026-12-03).
 
 Dazu der Umriss des Gleitkörpers für das Bild (:func:`gleitkoerper`) und
 die Tabelle der Faktoren für die Zusammenfassung (:func:`faktortabelle`).
@@ -58,7 +61,7 @@ from opencivil.core.latex import Mathe, Zelle, als_text, angabe, bedingung
 from opencivil.core.nachweis import Fallausgang
 from opencivil.core.protokoll import Protokoll, TabellenBlock, Zwischenwerte
 from opencivil.core.wert import Wert
-from opencivil.geotechnik.fundament import OHNE_GAMMA_R, Fundamentnachweis, Kombination
+from opencivil.geotechnik.fundament import MIT_GAMMA_R_EINS, Fundamentnachweis, Kombination
 from opencivil.geotechnik.tragfaehigkeit import KAP_FAKTOREN, tragfaehigkeitsfaktoren
 from opencivil.geotechnik.verhalten import Verhalten
 
@@ -181,7 +184,8 @@ class Grundbruch(Fundamentnachweis):
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         p.titel("Grundbruch")
-        p.annahme(OHNE_GAMMA_R)
+        if e.g("gamma_R").si <= 1.0:
+            p.annahme(MIT_GAMMA_R_EINS)
         if self.fundament.verhalten is Verhalten.UNDRAINIERT:
             befund = self._undrainiert(e, p)
         else:
@@ -204,7 +208,7 @@ class Grundbruch(Fundamentnachweis):
         p.ansatz(
             r"\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q"
             r" + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma}"
-            r" g_{\gamma} b_{\gamma} \qquad N_{Rd} = \sigma_f \cdot b \cdot L",
+            r" g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}",
             titel="Erweiterte Tragfähigkeitsformel", referenz=KAP_FORMEL,
             name="Erweiterte Tragfähigkeitsformel")
         werte = Zwischenwerte(self.id)
@@ -456,7 +460,7 @@ class Grundbruch(Fundamentnachweis):
                  titel="Bruchspannung in der Sohle", referenz=KAP_FORMEL,
                  name="Bruchspannung in der Sohle")
         erg.sigma_f = sigma_f.groesse.si
-        return self._widerstand(p, werte, erg, sigma_f, b, L, N)
+        return self._widerstand(p, werte, erg, sigma_f, b, L, N, e["gamma_R"])
 
     # -- Undrainiert --------------------------------------------------------
 
@@ -468,7 +472,7 @@ class Grundbruch(Fundamentnachweis):
             "Faktoren, sondern als Summanden in der Klammer."
         )
         p.ansatz(r"\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right)"
-                 r" + \left(\gamma t + q\right) \qquad N_{Rd} = \sigma_f \cdot b \cdot L",
+                 r" + \left(\gamma t + q\right) \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}",
                  titel="Tragfähigkeitsformel undrainiert", referenz=KAP_UNDRAINIERT,
                  name="Tragfähigkeitsformel undrainiert")
         werte = Zwischenwerte(self.id)
@@ -558,24 +562,24 @@ class Grundbruch(Fundamentnachweis):
                  titel="Bruchspannung in der Sohle, undrainiert", referenz=KAP_UNDRAINIERT,
                  name="Bruchspannung in der Sohle")
         erg.sigma_f = sigma_f.groesse.si
-        return self._widerstand(p, werte, erg, sigma_f, b, L, N)
+        return self._widerstand(p, werte, erg, sigma_f, b, L, N, e["gamma_R"])
 
     # -- Gemeinsam ----------------------------------------------------------
 
     def _widerstand(self, p: Protokoll, werte: Zwischenwerte, erg: Fallergebnis,
-                    sigma_f: Wert, b: Wert, L: Wert, N: Wert) -> Fallergebnis:
+                    sigma_f: Wert, b: Wert, L: Wert, N: Wert, gamma_R: Wert) -> Fallergebnis:
         # Ein negatives σ_f gibt keinen Widerstand, nicht einen negativen: die
         # Begrenzung auf null steht in der Formel (Benutzer, 2026-11-19). Das
         # Buch sagt dazu nichts -- nach Vorgabe, nicht nachgeschlagen.
         if sigma_f.groesse.si < 0.0:
             p.text("σ_f ist negativ: die Formel gibt keinen Widerstand, N_Rd ist null "
                    "(nach Vorgabe, nicht nachgeschlagen).")
-        N_Rd = werte.kraft("N_Rd", "N_{Rd}", max(0.0, sigma_f.groesse.si) * b.groesse.si
-                           * L.groesse.si, "Widerstand")
-        p.formel(N_Rd, r"\max\left[0;\ @sigma_f\right] \cdot @b \cdot @L",
-                 {"sigma_f": sigma_f, "b": b, "L": L},
-                 titel="Grundbruchwiderstand", referenz="Kap. 9.2.11; SIA 267:2013, 8.5.3.5",
-                 name="Grundbruchwiderstand")
+        N_Rd = self.geteilt(
+            p, werte, "N_Rd", max(0.0, sigma_f.groesse.si) * b.groesse.si * L.groesse.si,
+            r"\max\left[0;\ @sigma_f\right] \cdot @b \cdot @L",
+            {"sigma_f": sigma_f, "b": b, "L": L}, gamma_R, titel="Grundbruchwiderstand",
+            referenz="Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5",
+            name="Grundbruchwiderstand")
         erg.N_Rd = N_Rd.groesse.si
         erg.ausgang, erg.begruendung = self.vergleichen(p, erg.kombination, N, N_Rd,
                                                         ("N_Ed", "N_Rd"))

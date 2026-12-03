@@ -112,7 +112,7 @@ const VORRAT = {
     "web/js/fw_zeichnung.js?v=00fae5d17b90",
     "web/js/gb_skizze.js?v=18bc0345b26c",
     "web/js/gb_zeichnung.js?v=9fa96246a230",
-    "web/js/grundbruch.js?v=1484f761f325",
+    "web/js/grundbruch.js?v=ef5d75c718ef",
     "web/js/haftung.js?v=3843186884b2",
     "web/js/kapitel.js?v=6a5334edfc19",
     "web/js/kern.js?v=68a4e9aaa723",
@@ -161,7 +161,7 @@ const VORRAT = {
     "web/js/qa_zeichnung.js?v=45399ff68f92",
     "web/js/querschnittsanalyse.js?v=955df38c9b5a",
     "web/js/setzung.js?v=21db1c68db33",
-    "web/js/sinnbilder.js?v=b62609639554",
+    "web/js/sinnbilder.js?v=8028b5f7da5e",
     "web/js/sinnbilder_boeschung.js?v=e375c2d6f083",
     "web/js/sinnbilder_mauerwerk.js?v=7ad7af700972",
     "web/js/spannungsbild.js?v=7c181ad7b08f",
@@ -169,8 +169,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=3385a39c0f84",
-    "web/kern/notizbuch.json?v=c8f4134c1332",
-    "web/kern/quellen.json?v=5afbe6d4cfbf"
+    "web/kern/notizbuch.json?v=4d44fee450d8",
+    "web/kern/quellen.json?v=51688b152ff3"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

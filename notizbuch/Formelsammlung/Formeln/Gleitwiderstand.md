@@ -1,5 +1,5 @@
 ---
-erzeugt: f0d776f4fbe8
+erzeugt: 8595ae902519
 art: formel
 tags: [formel]
 normstelle: ["SIA 267:2013, 8.5.2.2, (31)", "SIA 267:2013, 8.5.2.2, (32)"]
@@ -10,13 +10,13 @@ normstelle: ["SIA 267:2013, 8.5.2.2, (31)", "SIA 267:2013, 8.5.2.2, (32)"]
 *In der Herleitung: «Gleitwiderstand»*
 
 $$
-T_{Rd} = N_{Ed} \cdot \tan \delta_d
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R}
 $$
 
 *In der Herleitung: «Gleitwiderstand, undrainiert»*
 
 $$
-T_{Rd} = b \cdot L \cdot s_{u,d}
+T_{Rd} = \frac{b \cdot L \cdot s_{u,d}}{\gamma_R}
 $$
 
 ## Grössen
@@ -25,6 +25,7 @@ $$
 | --- | --- | --- | --- |
 | $N_{Ed}$ | Einwirkung normal zur Sohle | kN | Zwischenwert |
 | $\delta_d$ | Sohlreibungswinkel, Bemessungswert | ° | [[Bemessungswert des Sohlreibungswinkels]] |
+| $\gamma_R$ | Widerstandsbeiwert des Grundbruchs und des Gleitens | – | Vorgabe |
 | $b$ | Breite des Fundaments | m | Vorgabe |
 | $L$ | Länge des Fundaments | m | Vorgabe |
 | $s_{u,d}$ | Undrainierte Scherfestigkeit, Bemessungswert | kPa | [[Bemessungswert der undrainierten Scherfestigkeit]] |
@@ -34,18 +35,18 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-T_{Rd} = N_{Ed} \cdot \tan \delta_d = 1500\,\mathrm{kN} \cdot \tan 27.51{}^{\circ} = 781.1\,\mathrm{kN}
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{1500\,\mathrm{kN} \cdot \tan 27.51{}^{\circ}}{1.2} = 650.9\,\mathrm{kN}
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-T_{Rd} = b \cdot L \cdot s_{u,d} = 1.5\,\mathrm{m} \cdot 2\,\mathrm{m} \cdot 26.7\,\mathrm{kPa} = 80\,\mathrm{kN}
+T_{Rd} = \frac{b \cdot L \cdot s_{u,d}}{\gamma_R} = \frac{1.5\,\mathrm{m} \cdot 2\,\mathrm{m} \cdot 26.7\,\mathrm{kPa}}{1.2} = 66.7\,\mathrm{kN}
 $$
 
 ## Im Code
 
-- [[opencivil.geotechnik.gleiten#Gleiten._widerstand|Gleiten._widerstand]]
+- [[opencivil.geotechnik.fundament#Fundamentnachweis.geteilt|Fundamentnachweis.geteilt]]
 
 ## Themen
 

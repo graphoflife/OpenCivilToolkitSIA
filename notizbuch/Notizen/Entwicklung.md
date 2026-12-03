@@ -7,6 +7,32 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Grundbruch: γ_R als Feld, Vorgabe 1.2
+
+SIA 267:2013 teilt den Grundbruch- und den Gleitwiderstand durch γ_R, in
+der Regel 1.0 bis 1.2, 1.0 nur bei bewährten, zuverlässigen Verfahren
+(8.5.2.1, (29) bis (32), am Scan geprüft). Das Werkzeug setzte bis heute
+fest 1.0 und sagte es im Bericht. Der Benutzer hat entschieden: ein Feld,
+Vorgabe 1.2 (2026-12-03). Beide Widerstände sinken damit um 17 %; im
+Startbeispiel N_Rd = 2369.8 statt 2843.8 kN, erfüllt mit 1.58 statt 1.90.
+
+- **Eine eigene Kachel «Nachweis»** wie bei der Böschung, mit γ_R auf der
+  Kachel: ein Faktor, der beide Widerstände um bis zu 17 % ändert, soll
+  man sehen, ohne ein Fenster zu öffnen. Die Hilfe der Kachel nennt die
+  zwei Bedingungen, die vorher unter den Einwirkungen standen.
+- **Eine Stelle für den Bruch:** `Fundamentnachweis.geteilt` teilt beide
+  Widerstände und schreibt die Formel mit γ_R im Nenner; beide Nachweise
+  lesen γ_R über den gemeinsamen Bezug.
+- **Mit 1.0 sagt es die Herleitung:** die Norm lässt das nur bei
+  bewährten Verfahren zu, und das Buch nennt die Formel eine Näherung
+  (Kap. 9.2.9) – eine Annahme, wie vorher der Satz zu γ_R = 1.0.
+- **Das Feld nimmt nichts unter 1.0**, wie bei der Böschung.
+- Die Beispiele halten, was ihre Beschreibung sagt: das Einzelfundament ist
+  erfüllt, «Ufer» und «Schacht» gehen weiter nicht auf.
+
+Dazu im TODO abgehakt, was schon gebaut war: das Wasser trägt «fest» in
+Blau (Commit 36785a67).
+
 ## 2026-12-03 · Beispiele für die Sandbox
 
 Oben in jeder Sandbox steht rechts «Beispiel laden …» (Benutzer,

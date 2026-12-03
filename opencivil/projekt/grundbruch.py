@@ -141,6 +141,14 @@ class GrundbruchEintrag(BauteilEintrag):
     (SIA 267:2013, 8.4.1.1).
     """
 
+    gamma_R: float = bereich(1.2, heisst="Widerstandsbeiwert γ_R", ab=1.0)
+    """
+    Teilt den Grundbruch- und den Gleitwiderstand -- SIA 267:2013, 8.5.2.1,
+    (29), (30): in der Regel 1.0 bis 1.2, 1.0 nur bei bewährten,
+    zuverlässigen Verfahren. Vorgabe 1.2, auf der sicheren Seite (Benutzer,
+    2026-12-03); bis dahin galt fest 1.0.
+    """
+
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 

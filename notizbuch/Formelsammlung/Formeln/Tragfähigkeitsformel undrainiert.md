@@ -1,5 +1,5 @@
 ---
-erzeugt: ed6adb7b3c4b
+erzeugt: 2300b297bf10
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.17"
@@ -8,7 +8,7 @@ normstelle: "Kap. 9.2.17"
 > Kap. 9.2.17
 
 $$
-\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = 5.1 \, s_u \left(1 + s_c + d_c - i_c - b_c - g_c\right) + \left(\gamma t + q\right) \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 ## Im Code

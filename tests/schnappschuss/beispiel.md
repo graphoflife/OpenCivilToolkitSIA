@@ -1,6 +1,6 @@
 # Beispiel
 
-187 Berechnungen ausgeführt, 298 Werte bestimmt.
+188 Berechnungen ausgeführt, 299 Werte bestimmt.
 
 ## Herleitung
 
@@ -1495,14 +1495,18 @@ $$
 \beta = 0{}^{\circ}
 $$
 
-### Grundbruch
+**Widerstandsbeiwert des Grundbruchs und des Gleitens** *(SIA 267:2013, 8.5.2.1, (29), (30))*
 
-> **Annahme:** Grundbruch- und Gleitwiderstand ohne Widerstandsbeiwert, γ\_R = 1.0. SIA 267:2013 teilt beide durch γ\_R, in der Regel 1.0 bis 1.2, und lässt 1.0 bei bewährten, zuverlässigen Verfahren zu (8.5.2.1, (29), (30)); die Tragfähigkeitsformel nennt das Buch eine Näherung (Kap. 9.2.9).
+$$
+\gamma_R = 1.2
+$$
+
+### Grundbruch
 
 **Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
 
 $$
-\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 #### Tragfähigkeitsfaktoren
@@ -1699,22 +1703,22 @@ $$
 \end{aligned}
 $$
 
-**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.3.5)*
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L = \max\left[0;\ 568.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 2.5\,\mathrm{m} = 2843.8\,\mathrm{kN}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 568.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 2.5\,\mathrm{m}}{1.2} = 2369.8\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-N_{Ed} = 1500\,\mathrm{kN} \quad \le \quad N_{Rd} = 2843.8\,\mathrm{kN}
+N_{Ed} = 1500\,\mathrm{kN} \quad \le \quad N_{Rd} = 2369.8\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{2843.8\,\mathrm{kN}}{1500\,\mathrm{kN}} = 1.90 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{2369.8\,\mathrm{kN}}{1500\,\mathrm{kN}} = 1.58 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 **Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k** *(SIA 267:2013, 8.4.1.1)*
@@ -1742,19 +1746,19 @@ $$
 **Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
 
 $$
-T_{Rd} = N_{Ed} \cdot \tan \delta_d = 1500\,\mathrm{kN} \cdot \tan 27.51{}^{\circ} = 781.1\,\mathrm{kN}
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R} = \frac{1500\,\mathrm{kN} \cdot \tan 27.51{}^{\circ}}{1.2} = 650.9\,\mathrm{kN}
 $$
 
 **Einwirkung gegen Widerstand**
 
 $$
-T_{Ed} = 150\,\mathrm{kN} \quad \le \quad T_{Rd} = 781.1\,\mathrm{kN}
+T_{Ed} = 150\,\mathrm{kN} \quad \le \quad T_{Rd} = 650.9\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{781.1\,\mathrm{kN}}{150\,\mathrm{kN}} = 5.21 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{650.9\,\mathrm{kN}}{150\,\mathrm{kN}} = 4.34 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Setzung: Fundament Stütze
@@ -4264,7 +4268,7 @@ Unter der Sohle bildet sich beim Grundbruch ein Gleitkörper, der den Boden seit
 **Erweiterte Tragfähigkeitsformel** *(Kap. 9.2.10)*
 
 $$
-\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 **Tragfähigkeitsfaktor der seitlichen Auflast** *(Kap. 9.2.6)*
@@ -4411,10 +4415,10 @@ $$
 \sigma_f = c_{eff} \cdot N_c \cdot s_c \cdot d_c \cdot i_c \cdot g_c \cdot b_c + \sigma_{v,0} \cdot N_q \cdot s_q \cdot d_q \cdot i_q \cdot g_q \cdot b_q + \tfrac{1}{2} \cdot \gamma_G \cdot b \cdot N_{\gamma} \cdot s_{\gamma} \cdot d_{\gamma} \cdot i_{\gamma} \cdot g_q \cdot b_{\gamma}
 $$
 
-**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.3.5)*
+**Grundbruchwiderstand** *(Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5)*
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R}
 $$
 
 ### Gleiten
@@ -4436,7 +4440,7 @@ $$
 **Gleitwiderstand** *(SIA 267:2013, 8.5.2.2, (31))*
 
 $$
-T_{Rd} = N_{Ed} \cdot \tan \delta_d
+T_{Rd} = \frac{N_{Ed} \cdot \tan \delta_d}{\gamma_R}
 $$
 
 ### Setzung
@@ -5126,7 +5130,7 @@ Kein Nachweis geführt.
 **Angaben zum Fundament**
 
 $$
-\begin{aligned} & \varphi_{eff} = 27.51{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \\ & b = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad t = 1.2\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
+\begin{aligned} & \varphi_{eff} = 27.51{}^{\circ} \qquad c_{eff} = 0\,\mathrm{kPa} \qquad \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma' = 11\,\mathrm{kN}/\mathrm{m}^{3} \qquad \gamma_R = 1.2 \\ & b = 2\,\mathrm{m} \qquad L = 2.5\,\mathrm{m} \qquad t = 1.2\,\mathrm{m} \qquad t_1 = 5\,\mathrm{m} \end{aligned}
 $$
 
 **Tragfähigkeitsfaktoren**
@@ -5142,8 +5146,8 @@ $$
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Grundbruch | Tragsicherheit | $N_{Rd} = 2843.8\,\mathrm{kN}$ | $N_{Ed} = 1500.0\,\mathrm{kN}$ | $1.90$ |
-| Gleiten | Tragsicherheit | $T_{Rd} = 781.1\,\mathrm{kN}$ | $T_{Ed} = 150.0\,\mathrm{kN}$ | $5.21$ |
+| Grundbruch | Tragsicherheit | $N_{Rd} = 2369.8\,\mathrm{kN}$ | $N_{Ed} = 1500.0\,\mathrm{kN}$ | $1.58$ |
+| Gleiten | Tragsicherheit | $T_{Rd} = 650.9\,\mathrm{kN}$ | $T_{Ed} = 150.0\,\mathrm{kN}$ | $4.34$ |
 
 ### Fundament Stütze
 
@@ -5311,12 +5315,13 @@ Alle geführten Nachweise sind erfüllt.
 | Kohäsion, charakteristisch | $c_k$ | $0$ | kPa | Vorgabe |
 | Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k | $k_{\delta}$ | $1$ |  | Vorgabe |
 | Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | Vorgabe |
+| Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
 | Raumlast des Bodens unter Auftrieb | $\gamma'$ | $11$ | kN/m³ | berechnet |
 | Partialfaktor der Kohäsion | $\gamma_c$ | $1.5$ |  | Vorgabe |
 | Partialfaktor des Reibungswinkels | $\gamma_{\varphi}$ | $1.2$ |  | Vorgabe |
 | Raumlast des Grundwassers | $\gamma_w$ | $10$ | kN/m³ | berechnet |
-| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $5.21$ |  | berechnet |
-| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $1.90$ |  | berechnet |
+| Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $4.34$ |  | berechnet |
+| Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $1.58$ |  | berechnet |
 | Reibungswinkel, Bemessungswert | $\varphi_{eff}$ | $27.51$ | ° | berechnet |
 | Reibungswinkel, charakteristisch | $\varphi_k$ | $32$ | ° | Vorgabe |
 | Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |

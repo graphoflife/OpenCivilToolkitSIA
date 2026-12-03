@@ -1,5 +1,5 @@
 ---
-erzeugt: 7cd1d43f3ea1
+erzeugt: c037700127cc
 art: modul
 tags: [modul]
 ---
@@ -20,8 +20,9 @@ der Zusammenfassung ([[opencivil.geotechnik.fundament#angaben|angaben]]).
 Gerechnet wird mit Bemessungswerten: phi_eff = arctan(tan phi_k / gamma_phi)
 und c_eff = c_k / gamma_c, undrainiert s_u,d = s_u,k / gamma_cu (SIA
 267:2013, 5.3.2.1, 5.3.2.2). Ein globaler Sicherheitsgrad wie F_stat des
-Buches kommt nicht dazu; den Widerstandsbeiwert gamma_R der Norm (8.5.2.1)
-setzen beide Nachweise 1.0 (notizbuch/Notizen/TODO.md).
+Buches kommt nicht dazu. Beide Widerstände teilt der Widerstandsbeiwert
+gamma_R der Norm (8.5.2.1, (29)), ein Feld mit der Vorgabe 1.2 (Benutzer,
+2026-12-03); bis dahin galt fest 1.0.
 
 
 ## WINKEL
@@ -84,6 +85,7 @@ eine Flüssigkeit – nur drainiert, sonst `None`.
 - `alpha: Groesse`
 - `beta: Groesse`
 - `delta_faktor: Groesse`
+- `gamma_R: Groesse`
 - `praefix: str`
 - `definitionen: Dict[str, WertDef] = field(default_factory=dict, init=False)`
 - `berechnungen: List[Berechnung] = field(default_factory=list, init=False)`
@@ -132,6 +134,17 @@ Vorbild ist [[opencivil.pfahl.achse#Achsnachweis|Achsnachweis]].
 - `BODEN: Dict[Verhalten, Tuple[str, ...]] = {}` – Was er je Verhalten vom Boden liest – drainiert anderes als undrainiert.
 - `MASSE: Tuple[str, ...] = ()` – Was er sonst vom Fundament liest, unter jedem Verhalten.
 
+#### Fundamentnachweis.geteilt
+
+```python
+@staticmethod
+def geteilt(p: Protokoll, zw: Zwischenwerte, kurz: str, roh: float, vorlage: str, eingaben: Dict[str, Wert], gamma_R: Wert, *, titel: str, referenz: str, name: str) -> Wert
+```
+
+Ein Widerstand `kurz` – «N_Rd», «T_Rd» –, durch γ_R geteilt (SIA
+267:2013, 8.5.2.1, (29)): `roh` ist er ohne, in N, und `vorlage`
+seine Formel ohne den Bruch.
+
 #### Fundamentnachweis.vergleichen
 
 ```python
@@ -158,8 +171,9 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 
 - `KAP_AUFLAST = 'Kap. 9.2.5'` – Die dauernde Auflast neben dem Fundament, Kap. 9.2.5 des Buches.
 - `_TABELLE_1 = 'SIA 267:2013, 5.3.2.2, Tabelle 1'` – Die Teilfaktoren des Bodens und seine Raumlast.
+- `REFERENZ_GAMMA_R = 'SIA 267:2013, 8.5.2.1, (29), (30)'` – Der Widerstandsbeiwert beider Widerstände, Grundbruch und Gleiten.
 - `VORGABEN = (Gruppe('Boden', _boden, nach=('verhalten',)), Gruppe('Fundament', la…` – Die Vorgaben des Grundbruchs, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]). Die Sohlreibung hängt am Reibungswinkel: undrainiert gilt sie nicht.
-- `OHNE_GAMMA_R = 'Grundbruch- und Gleitwiderstand ohne Widerstandsbeiwert, γ_R = 1.0. …` – Was beide Widerstände annehmen – die Norm teilt sie noch durch gamma_R.
+- `MIT_GAMMA_R_EINS = 'γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen V…` – Steht in der Herleitung, wo γ_R = 1.0 gewählt ist: die Norm lässt das nur bei bewährten Verfahren zu, und die Formel des Buches ist eine Näherung.
 
 ## Braucht
 
@@ -190,4 +204,6 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 - [[Bemessungswert der Kohäsion]] · `_c_eff`
 - [[Bemessungswert der undrainierten Scherfestigkeit]] · `_s_u_d`
 - [[Bemessungswert des Reibungswinkels]] · `_phi_eff`
+- [[Gleitwiderstand]] · `Fundamentnachweis.geteilt`
+- [[Grundbruchwiderstand]] · `Fundamentnachweis.geteilt`
 - [[Raumlast unter Auftrieb]] · `_gamma_auftrieb`

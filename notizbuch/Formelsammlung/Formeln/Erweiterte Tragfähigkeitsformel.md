@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ab712ede5ea
+erzeugt: dc69fd09402a
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.10"
@@ -8,7 +8,7 @@ normstelle: "Kap. 9.2.10"
 > Kap. 9.2.10
 
 $$
-\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \sigma_f \cdot b \cdot L
+\sigma_f = c \, N_c s_c d_c i_c g_c b_c + \sigma_{v,0} \, N_q s_q d_q i_q g_q b_q + \tfrac{1}{2} \gamma_G \, b \, N_{\gamma} s_{\gamma} d_{\gamma} i_{\gamma} g_{\gamma} b_{\gamma} \qquad N_{Rd} = \frac{\sigma_f \cdot b \cdot L}{\gamma_R}
 $$
 
 ## Im Code

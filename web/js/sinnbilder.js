@@ -297,6 +297,12 @@ const ZEICHEN = {
     pfade: ['M8 6h11v7H8z', 'M2.5 13h19', 'M3.5 16l2.5-3 M8 16l2.5-3 M12.5 16l2.5-3 M17 16l2.5-3',
       'M2 9.5h5 M5.3 7.8 7 9.5l-1.7 1.7'],
   },
+  // Der Nachweis des Fundaments: die Last darauf, darunter der Gleitkörper.
+  'gb-nachweis': {
+    pfade: ['M12 1.5v4.5 M10.3 4.3 12 6l1.7-1.7', 'M7 6h10v4.5H7z', 'M2.5 10.5h19',
+      'M7 10.5A7 7 0 0 0 21 10.5'],
+    strich: ['M7 10.5l5 4 5-4'],
+  },
   // Die Pressung in der Sohle: der Boden drückt von unten gegen das Fundament.
   pressung: {
     pfade: ['M4 4.5h16v5H4z', 'M4 18.5h16', 'M7 18.5v-7 M5.6 12.9 7 11.5l1.4 1.4',

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b2870c73b29
+erzeugt: 86b43d83ccaf
 art: modul
 tags: [modul]
 ---
@@ -81,6 +81,7 @@ Ein Flachfundament auf seinem Baugrund, mit seinen Einwirkungen.
 - `alpha: float = bereich(0.0, heisst='α', einheit=GRAD, ab=0.0, unter=90.0)` – Neigung der Sohle in Grad, positiv gegen T ansteigend (Bild 9.2.15).
 - `beta: float = bereich(0.0, heisst='β', einheit=GRAD, ab=0.0, unter=90.0)` – Neigung des Geländes in Grad, positiv vom Fundament weg abfallend.
 - `delta_faktor: float = bereich(1.0, heisst='δ_k/φ_k', ueber=0.0)` – Sohlreibungswinkel im Verhältnis zum Reibungswinkel, delta_k/phi_k (SIA 267:2013, 8.4.1.1).
+- `gamma_R: float = bereich(1.2, heisst='Widerstandsbeiwert γ_R', ab=1.0)` – Teilt den Grundbruch- und den Gleitwiderstand – SIA 267:2013, 8.5.2.1, (29), (30): in der Regel 1.0 bis 1.2, 1.0 nur bei bewährten, zuverlässigen Verfahren. Vorgabe 1.2, auf der sicheren Seite (Benutzer, 2026-12-03); bis dahin galt fest 1.0.
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `kombinationen: List[GrundbruchkombinationEintrag] = field(default_factory=list)`
 

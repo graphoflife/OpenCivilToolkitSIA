@@ -1,5 +1,5 @@
 ---
-erzeugt: 19f83fc40bfe
+erzeugt: b8017966b6db
 art: modul
 tags: [modul]
 ---
@@ -11,9 +11,10 @@ tags: [modul]
 
 Der Nachweis [[opencivil.geotechnik.gleiten#Gleiten|Gleiten]]: je Einwirkungskombination der
 Gleitwiderstand in der Sohle nach SIA 267:2013, 8.5.2.2 – drainiert
-T_Rd = N_Ed · tan delta_d, mit delta_k = min(k_delta · phi_k; 35°) nach
-8.4.1.1 und tan delta_d = tan delta_k / gamma_phi; undrainiert
-T_Rd = b · L · s_u,d, Gl. (32). Das Fundament und seine Bemessungswerte
+T_Rd = N_Ed · tan delta_d / gamma_R, Gl. (31), mit
+delta_k = min(k_delta · phi_k; 35°) nach 8.4.1.1 und
+tan delta_d = tan delta_k / gamma_phi; undrainiert T_Rd = b · L · s_u,d / gamma_R,
+Gl. (32). Das Fundament und seine Bemessungswerte
 stehen in [[opencivil.geotechnik.fundament|fundament]].
 
 
@@ -56,11 +57,11 @@ delta_k nach SIA 267:2013, 8.4.1.1, und daraus der Bemessungswert delta_d.
 #### Gleiten._widerstand
 
 ```python
-@staticmethod
-def _widerstand(e: Eingaben, p: Protokoll, zw: Zwischenwerte, N: Wert, delta: Optional[Wert]) -> Wert
+def _widerstand(self, e: Eingaben, p: Protokoll, zw: Zwischenwerte, N: Wert, delta: Optional[Wert]) -> Wert
 ```
 
-Drainiert die Reibung unter N, undrainiert die Scherfestigkeit auf der Sohlfläche.
+Drainiert die Reibung unter N, undrainiert die Scherfestigkeit auf der
+Sohlfläche – je durch γ_R geteilt, wie (31) und (32) es schreiben.
 
 
 ## Konstanten
@@ -84,5 +85,4 @@ Drainiert die Reibung unter N, undrainiert die Scherfestigkeit auf der Sohlfläc
 ## Formeln aus diesem Modul
 
 - [[Bemessungswert des Sohlreibungswinkels]] · `Gleiten._sohlreibung`
-- [[Gleitwiderstand]] · `Gleiten._widerstand`
 - [[Reibungswinkel der Sohlfuge]] · `Gleiten._sohlreibung`

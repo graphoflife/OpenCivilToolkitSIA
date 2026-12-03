@@ -4,9 +4,10 @@ opencivil/geotechnik/gleiten.py -- das Gleiten eines Flachfundaments in seiner S
 VERANTWORTUNG:
 Der Nachweis :class:`Gleiten`: je Einwirkungskombination der
 Gleitwiderstand in der Sohle nach SIA 267:2013, 8.5.2.2 -- drainiert
-T_Rd = N_Ed · tan delta_d, mit delta_k = min(k_delta · phi_k; 35°) nach
-8.4.1.1 und tan delta_d = tan delta_k / gamma_phi; undrainiert
-T_Rd = b · L · s_u,d, Gl. (32). Das Fundament und seine Bemessungswerte
+T_Rd = N_Ed · tan delta_d / gamma_R, Gl. (31), mit
+delta_k = min(k_delta · phi_k; 35°) nach 8.4.1.1 und
+tan delta_d = tan delta_k / gamma_phi; undrainiert T_Rd = b · L · s_u,d / gamma_R,
+Gl. (32). Das Fundament und seine Bemessungswerte
 stehen in :mod:`~opencivil.geotechnik.fundament`.
 
 EINHEITEN:
@@ -88,20 +89,19 @@ class Gleiten(Fundamentnachweis):
                    "nur zu, wo sicher ist, dass sie dauerhaft bleibt.")
         return delta_d
 
-    @staticmethod
-    def _widerstand(e: Eingaben, p: Protokoll, zw: Zwischenwerte, N: Wert,
+    def _widerstand(self, e: Eingaben, p: Protokoll, zw: Zwischenwerte, N: Wert,
                     delta: Optional[Wert]) -> Wert:
-        """Drainiert die Reibung unter N, undrainiert die Scherfestigkeit auf der Sohlfläche."""
+        """
+        Drainiert die Reibung unter N, undrainiert die Scherfestigkeit auf der
+        Sohlfläche -- je durch γ_R geteilt, wie (31) und (32) es schreiben.
+        """
         if delta is None:
             b, L, s_u = e["b"], e["L"], e["s_u_d"]
-            T_Rd = zw.kraft("T_Rd", "T_{Rd}", b.groesse.si * L.groesse.si * s_u.groesse.si,
-                            "Widerstand")
-            p.formel(T_Rd, r"@b \cdot @L \cdot @s_u", {"b": b, "L": L, "s_u": s_u},
-                     titel="Gleitwiderstand, undrainiert", referenz="SIA 267:2013, 8.5.2.2, (32)",
-                     name="Gleitwiderstand")
-            return T_Rd
-        T_Rd = zw.kraft("T_Rd", "T_{Rd}", N.groesse.si * math.tan(delta.groesse.si), "Widerstand")
-        p.formel(T_Rd, r"@N \cdot \tan @delta", {"N": N, "delta": delta},
-                 titel="Gleitwiderstand", referenz="SIA 267:2013, 8.5.2.2, (31)",
-                 name="Gleitwiderstand")
-        return T_Rd
+            return self.geteilt(p, zw, "T_Rd", b.groesse.si * L.groesse.si * s_u.groesse.si,
+                                r"@b \cdot @L \cdot @s_u", {"b": b, "L": L, "s_u": s_u},
+                                e["gamma_R"], titel="Gleitwiderstand, undrainiert",
+                                referenz="SIA 267:2013, 8.5.2.2, (32)", name="Gleitwiderstand")
+        return self.geteilt(p, zw, "T_Rd", N.groesse.si * math.tan(delta.groesse.si),
+                            r"@N \cdot \tan @delta", {"N": N, "delta": delta}, e["gamma_R"],
+                            titel="Gleitwiderstand", referenz="SIA 267:2013, 8.5.2.2, (31)",
+                            name="Gleitwiderstand")

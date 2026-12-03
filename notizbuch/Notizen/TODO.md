@@ -40,10 +40,11 @@ Vorschläge.
       bei 1366 px stünde die Leiste dann neben der Zeichnung, aber der
       Bericht hätte nur noch 300 statt 519 px. Vorschlag: so lassen, für
       langes Zeichnen das Vollbild. Vorläufig: 640 px.
-- [ ] **Wasser: «fest» statt «SIA»?** Das Wasser bleibt wie eine Normsorte,
-      wie es ist, steht aber in keiner Norm. Es heisst darum «Feste Sorte»
-      und trägt die Marke «fest», wo Normsorten «SIA» tragen. Vorschlag: so
-      lassen. Sonst etwa «Vorgabe». Vorläufig: «fest».
+- [x] **Wasser: «fest» statt «SIA»?** Erledigt (2026-12-03), siehe
+      [[Entwicklung]]. Das Wasser bleibt wie eine Normsorte, wie es ist,
+      steht aber in keiner Norm. Es heisst darum «Feste Sorte» und trägt
+      die Marke «fest», wo Normsorten «SIA» tragen. Entschieden (Benutzer,
+      2026-12-03): «fest» bleibt, aber in Blau; rot ist nur «SIA».
 - [ ] **Beim Umschalten die Zahl der anderen Stellung übernehmen?** Heute
       behält jede Stellung ihre Zahl. Vorschlag: so lassen, hin und her geht
       nichts verloren; sonst wäre eine früher eingegebene Zahl weg.
@@ -1247,13 +1248,14 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       Werkzeug hält die ganze samt Kriechen gegen L/350, strenger als jede
       Zeile ausser L/500. Vorschlag: ein Schalter 500 / 350 / 300, Vorgabe
       350. Entscheid des Benutzers.
-- [ ] **Grundbruch: ein Widerstandsbeiwert γ_R?** SIA 267:2013 teilt
-      Grundbruch- und Gleitwiderstand durch γ_R, in der Regel 1.0 bis 1.2,
-      1.0 nur bei bewährten, zuverlässigen Verfahren (8.5.2.1, (29), (30)).
-      Das Werkzeug setzt 1.0, und der Bericht sagt es; das Buch nennt die
-      Tragfähigkeitsformel selbst eine Näherung (Kap. 9.2.9), sein N_γ liegt
-      eher hoch (9.2.6). Mit γ_R = 1.2 sinken N_Rd und T_Rd um 17 %.
-      Empfehlung: ein Feld γ_R, Vorgabe 1.0. Entscheid des Benutzers.
+- [x] **Grundbruch: ein Widerstandsbeiwert γ_R?** Erledigt (2026-12-03),
+      siehe [[Entwicklung]]. SIA 267:2013 teilt Grundbruch- und
+      Gleitwiderstand durch γ_R, in der Regel 1.0 bis 1.2, 1.0 nur bei
+      bewährten, zuverlässigen Verfahren (8.5.2.1, (29), (30)). Das Werkzeug
+      setzte 1.0; das Buch nennt die Tragfähigkeitsformel selbst eine
+      Näherung (Kap. 9.2.9), sein N_γ liegt eher hoch (9.2.6). Entschieden
+      (Benutzer, 2026-12-03): ein Feld γ_R, Vorgabe 1.2 – N_Rd und T_Rd
+      sinken damit um 17 %.
 - [ ] **Grundbruch: die Raumlast unter Wasser.** Das Buch bildet γ' aus
       der gesättigten Raumlast, γ' = γ_g − γ_w (Kap. 1.4); das Werkzeug hat
       nur ein γ und nimmt es auch unter dem Wasser. Mit γ = 21 statt

@@ -1,14 +1,14 @@
 ---
-erzeugt: a1d8bcc279a9
+erzeugt: 6f287fcec290
 art: formel
 tags: [formel]
-normstelle: "Kap. 9.2.11; SIA 267:2013, 8.5.3.5"
+normstelle: "Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5"
 ---
 > [!info] Normstelle
-> Kap. 9.2.11; SIA 267:2013, 8.5.3.5
+> Kap. 9.2.11; SIA 267:2013, 8.5.2.1, (29); 8.5.3.5
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R}
 $$
 
 ## Grössen
@@ -18,18 +18,19 @@ $$
 | $\sigma_f$ | Bruchspannung in der Sohle | kPa | [[Bruchspannung in der Sohle]] |
 | $b$ | Breite des Fundaments | m | Vorgabe |
 | $L$ | Länge des Fundaments | m | Vorgabe |
+| $\gamma_R$ | Widerstandsbeiwert des Grundbruchs und des Gleitens | – | Vorgabe |
 
 ## Beispiel
 
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-N_{Rd} = \max\left[0;\ \sigma_f\right] \cdot b \cdot L = \max\left[0;\ 568.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 2.5\,\mathrm{m} = 2843.8\,\mathrm{kN}
+N_{Rd} = \frac{\max\left[0;\ \sigma_f\right] \cdot b \cdot L}{\gamma_R} = \frac{\max\left[0;\ 568.8\,\mathrm{kPa}\right] \cdot 2\,\mathrm{m} \cdot 2.5\,\mathrm{m}}{1.2} = 2369.8\,\mathrm{kN}
 $$
 
 ## Im Code
 
-- [[opencivil.geotechnik.grundbruch#Grundbruch|Grundbruch._widerstand]]
+- [[opencivil.geotechnik.fundament#Fundamentnachweis.geteilt|Fundamentnachweis.geteilt]]
 
 ## Themen
 

@@ -8,8 +8,9 @@
  *                  (Benutzer, 2026-11-25), ein Klick öffnet ihr Fenster:
  *                  Boden – drainiert oder undrainiert –, Fundament,
  *                  Gelände und Grundwasser, drainiert die Sohlreibung,
- *                  die Einwirkungen: N_Ed normal zur Sohle, T_Ed in ihrer
- *                  Richtung, je Kombination mit Schalter
+ *                  der Nachweis mit γ_R, die Einwirkungen: N_Ed normal
+ *                  zur Sohle, T_Ed in ihrer Richtung, je Kombination mit
+ *                  Schalter
  *
  * Gerechnet wird nichts: φ_eff, c_eff, γ_w und γ' – undrainiert s_u,d – unter
  * den Feldern des Bodens kommen aus der Lösung, die Widerstände rechts ebenso.
@@ -71,16 +72,21 @@ const HILFE = {
   sohlreibung: {
     zeilen: [
       ['δ_k', 'k_δ · φ_k, höchstens 35° (SIA 267:2013, 8.4.1.1)'],
-      ['undrainiert', 'gleitet das Fundament im Boden: T_Rd = b · L · s_u,d, Gl. (32) – ohne Sohlreibung'],
+      ['undrainiert', 'gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung'],
     ],
     formel: 'tan δ_d = tan δ_k / γ_φ',
+  },
+  nachweis: {
+    zeilen: [
+      ['γ_R', 'teilt beide Widerstände; in der Regel 1.0 bis 1.2, 1.0 nur bei bewährten, zuverlässigen Verfahren (SIA 267:2013, 8.5.2.1) – die Tragfähigkeitsformel ist eine Näherung (Kap. 9.2.9)'],
+      ['Grundbruch', 'N_Ed ≤ N_Rd = σ_f · b · L / γ_R (SIA 267:2013, 8.5.3.5)'],
+      ['Gleiten', 'T_Ed ≤ T_Rd = N_Ed · tan δ_d / γ_R, undrainiert b · L · s_u,d / γ_R (SIA 267:2013, 8.5.2.2)'],
+    ],
   },
   einwirkungen: {
     zeilen: [
       ['N_Ed', 'normal zur Sohle, Druck positiv; das günstige Eigengewicht von Fundament und Hinterfüllung mit γ_G,inf = 1.0 (SIA 267:2013, 8.5.2.4)'],
       ['T_Ed', 'in der Sohle, zur Seite, auf der das Gelände abfällt'],
-      ['Grundbruch', 'N_Ed ≤ N_Rd = σ_f · b · L'],
-      ['Gleiten', 'T_Ed ≤ T_Rd = N_Ed · tan δ_d, undrainiert b · L · s_u,d (SIA 267:2013, 8.5.2.2)'],
     ],
     formel: 'δ_R = arctan(T_Ed / N_Ed)',
   },
@@ -182,6 +188,9 @@ function kapitel(g) {
     }),
     gruppenkapitel(vorgaben, 'Sohlreibung', {
       zeichen: 'sohlreibung', werte: ['delta_faktor'], hilfe: HILFE.sohlreibung,
+    }),
+    gruppenkapitel(vorgaben, 'Nachweis', {
+      zeichen: 'gb-nachweis', werte: ['gamma_R'], hilfe: HILFE.nachweis,
     }),
     EINWIRKUNGEN,
   ];

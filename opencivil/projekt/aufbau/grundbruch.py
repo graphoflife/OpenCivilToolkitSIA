@@ -48,7 +48,7 @@ def bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Baut
         s_u=g("s_u"), gamma_cu=g("gamma_cu"),
         gamma=g("gamma"), wasser=wasser, q_Ed=g("q_Ed"), b=g("b"), L=g("L"),
         t1=g("t1"), t=g("t"), alpha=g("alpha"), beta=g("beta"),
-        delta_faktor=g("delta_faktor"),
+        delta_faktor=g("delta_faktor"), gamma_R=g("gamma_R"),
         praefix=f"{art.raum}.{eintrag.kennung}")
     fundament.ins_rechenwerk(aufbau.werk)
     teil = Bauteil(eintrag, art, fundament)
