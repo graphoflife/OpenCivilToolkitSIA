@@ -57,7 +57,7 @@ from opencivil.boeschung.verfahren import (
     REFERENZ_GL_19, TEILER_MIN, Lamellenverfahren, Sicherheit, begrenzte, erdbebenkraefte, ohne_reibung,
     ziehende,
 )
-from opencivil.boeschung.werk import Polygonsuchergebnis, Suchergebnis, am_rand, schnittrand
+from opencivil.boeschung.werk import Polygonsuchergebnis, Suchergebnis, am_rand, angehalten, schnittrand
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, KN_PRO_M, Groesse
 from opencivil.core.latex import Mathe, Zelle, als_text, fest
@@ -246,13 +246,13 @@ class Gelaendebruch(Teilnachweis):
         """
         name, suche = s.name, s.suche
         if not suche.mittelpunkte:
-            p.hinweis(s.grund)
+            p.warnung(s.grund)
             return Gleitausgang(fall=name, begruendung=s.grund)
         nicht = gruende(suche)
         p.text(f"Suchraster {name}: {beschreibung(s.raster)}. Es zählen {suche.zaehlen}"
                + (f"; {', '.join(nicht)}." if nicht else "."))
         if s.grund:
-            p.hinweis(s.grund)
+            p.warnung(s.grund)
             return Gleitausgang(fall=name, begruendung=s.grund)
         (xm, ym), r = suche.bester.mitte, suche.bester.r
         p.text(f"Im Raster am ungünstigsten: Mittelpunkt bei x = {ort(xm)} m, y = {ort(ym)} m, "
@@ -261,6 +261,8 @@ class Gelaendebruch(Teilnachweis):
             p.hinweis(am_rand(suche))
         if suche.gerechnet:
             p.text(f"{SUCHE} Sie rechnete {suche.gerechnet} Kreise und fand F = {_f(suche.F)}.")
+        if suche.angehalten:
+            p.hinweis(angehalten(name, suche.gerechnet, "Kreisen"))
         elif not s.raster.suchen:
             p.text("Ohne Suche: es gilt der ungünstigste Kreis des Rasters.")
         if s.schnittrand:
@@ -287,8 +289,7 @@ class Gelaendebruch(Teilnachweis):
         p.text(f"{POLYGONSUCHE} Sie rechnete {suche.gerechnet} Polygonzüge und fand "
                f"F = {_f(suche.F)}.")
         if suche.angehalten:
-            p.hinweis("Dort hielt sie an, beim Höchstwert, ehe der Simplex sich zusammenzog: ein "
-                      "etwas kleineres F ist möglich – nach Vorgabe, nicht nachgeschlagen.")
+            p.hinweis(angehalten(s.raster.name, suche.gerechnet, "Polygonzügen"))
         if s.grund:
             p.hinweis(s.grund)
             return Gleitausgang(fall=s.name, begruendung=s.grund)
@@ -301,7 +302,7 @@ class Gelaendebruch(Teilnachweis):
         p.text(_lage(k.flaeche))
         if k.koerper is None:
             grund = f"{k.wer} {k.grund}."
-            p.hinweis(grund)
+            p.warnung(grund)
             return Gleitausgang(fall=name, begruendung=grund)
         koerper, s = k.koerper, k.bemessung
         wohin = "links" if koerper.richtung < 0 else "rechts"

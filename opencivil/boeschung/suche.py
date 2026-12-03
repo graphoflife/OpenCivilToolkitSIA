@@ -30,7 +30,8 @@ immer wieder ersetzt: an der Mitte der anderen gespiegelt, weiter
 gestreckt, wo das hilft, sonst gestaucht; hilft nichts, rücken alle zum
 besten hin. Liegen die vier weniger als 5 mm auseinander, beginnt sie beim
 besten noch einmal, halb so weit, und endet, wo das nichts mehr bringt
-oder sie 400 Kreise gerechnet hat. Ein Kreis, der nicht zählt, ist für sie
+oder sie 400 Kreise gerechnet hat -- dann sagt es ein grauer Hinweis
+(:attr:`Rasterergebnis.angehalten`). Ein Kreis, der nicht zählt, ist für sie
 keiner. Warum kein Schritt Richtung um Richtung: der ungünstigste Kreis
 geht oft genau durch den Fuss der Böschung, und dort hat F einen Knick --
 wer nur x, y oder r allein ändert, verlässt diese Kreise und findet nichts
@@ -137,6 +138,11 @@ class Rasterergebnis:
     def zaehlen(self) -> int:
         """Wie viele Kreise des Rasters zählen."""
         return self.anzahl - self.ohne_koerper - self.zu_flach - self.ausgeschlossen
+
+    @property
+    def angehalten(self) -> bool:
+        """Ob die Suche bei :data:`HOECHSTENS` anhielt, ehe der Simplex sich zusammenzog."""
+        return self.gerechnet >= HOECHSTENS
 
 
 def beschreibung(raster: Suchraster) -> str:
@@ -285,7 +291,7 @@ def _weiter(erg: Rasterergebnis, bewerten: Bewertung) -> None:
     def F(p: Sequence[float]) -> Optional[float]:
         return bewerten(Gleitkreis(raster.name, (p[0], p[1]), p[2])) if p[2] > 0.0 else None
 
-    punkt, wert, gerechnet = kleinstes(F, (*kreis.mitte, kreis.r), erg.F, schritte)
+    punkt, wert, gerechnet = kleinstes(F, (*kreis.mitte, kreis.r), erg.F, schritte, hoechstens=HOECHSTENS)
     erg.gefunden = Gleitkreis(raster.name, (punkt[0], punkt[1]), punkt[2])
     erg.F, erg.gerechnet = wert, gerechnet
 

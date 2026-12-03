@@ -1,5 +1,5 @@
 ---
-erzeugt: 3aeca3623eaa
+erzeugt: 899bf5b4a3ef
 art: modul
 tags: [modul]
 ---
@@ -14,8 +14,10 @@ Boden ([[opencivil.boeschung.herleitung#schichttabelle|schichttabelle]]), ihr Gr
 ihre Gleitkreise und Gleitpolygone von Hand, die ausgeschlossenen Kreise,
 die Suchraster, die Lasten, Wände und Anker – als unendlich lange
 Böschung ihr Hang mit seinem Boden ([[opencivil.boeschung.herleitung#hangtabelle|hangtabelle]]) –, dann die
-Meldungen: rot, was falsch ist, sonst als Hinweis; die Hinweise an einem
-Raster erst bei seinem Nachweis. Zuletzt, mit Erdbeben, woher seine
+Meldungen: rot, was falsch ist, sonst als Hinweis. Was an einem Gleitkreis,
+Gleitpolygon oder Raster nicht stimmt, steht erst bei seinem Nachweis, rot
+wie hier, und nur dort – bis 2026-12-03 stand es zweimal, hier rot und
+dort grau. Zuletzt, mit Erdbeben, woher seine
 Ersatzkraft kommt ([[opencivil.boeschung.erdbeben#schreiben|schreiben]]). Dazu,
 was im Bericht über ihrer Nachweistabelle steht ([[opencivil.boeschung.herleitung#angaben|angaben]],
 [[opencivil.boeschung.herleitung#gleittabelle|gleittabelle]]). Die Lamellen je Gleitkörper und die Suchen je Raster

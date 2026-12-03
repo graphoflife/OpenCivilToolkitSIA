@@ -257,9 +257,11 @@ class TestDieZeichnung(unittest.TestCase):
         boeschungen(p)
         u = zeichnung(p, p.boeschungen[0])
         self.assertTrue(u["bereit"])
-        # Grau nur, dass der Körper, den das Suchraster fand, an den linken Rand des Schnitts reicht.
+        # Grau nur, dass der Körper, den das Suchraster fand, an den linken Rand des Schnitts reicht,
+        # und dass seine Polygonsuche beim Höchstwert anhielt.
         self.assertEqual([(m["elemente"], m["fehler"], m["text"][:40]) for m in u["meldungen"]],
-                         [(["R1"], False, "Der Gleitkörper, den das Suchraster R1 f")])
+                         [(["R1"], False, "Der Gleitkörper, den das Suchraster R1 f"),
+                          (["R1"], False, "Die Suche des Suchrasters R1 hielt nach ")])
         self.assertEqual([k["name"] for k in u["koerper"]], ["G1", "P1"])
         # Ein Viertel der Höhe von 2 bis 10 m, mindestens 2 m, unter den tiefsten Punkt.
         self.assertEqual(u["unten"], 0.0)
@@ -290,6 +292,23 @@ class TestDieZeichnung(unittest.TestCase):
         u = zeichnung(p, p.boeschung("Hang"))
         self.assertEqual([(m["text"], m["fehler"], m["unfertig"]) for m in u["meldungen"]],
                          [(KEINE_SCHICHT, False, True)])
+
+    def test_ohne_wasser_fehlt_es_nur(self):
+        """
+        Grau, und die Zeichnung kommt doch: bis 2026-12-03 wies der Dienst
+        sie ab, sobald das Wasser fehlte. Ein Beton als Wasser ist falsch, rot.
+        """
+        p = Projekt.neu("Probe")
+        boeschungen(p)
+        b = next(b for b in p.boeschungen if b.grundwasser)
+        for wasser, text, falsch in (("", "Wasser: noch kein Material gewählt.", False),
+                                     ("b1", "Wasser: «C25/30» ist keine Flüssigkeit.", True)):
+            b.wasser = wasser
+            u = zeichnung(p, b)
+            self.assertFalse(u["bereit"])
+            self.assertEqual([(m["text"], m["fehler"], m["unfertig"]) for m in u["meldungen"]],
+                             [(text, falsch, not falsch)])
+            self.assertEqual((u["flaechen"], u["koerper"]), ([], []))
 
     def test_nur_fuer_eine_boeschung(self):
         p = Projekt(name="Probe")

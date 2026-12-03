@@ -35,6 +35,7 @@ from opencivil import bewehrungssuche
 from opencivil.bericht.latex_dokument import als_tex
 from opencivil.bericht.markdown import als_markdown
 from opencivil.core.rechenwerk import Loesung, RechenwerkFehler
+from opencivil.core.sprache import satzanfang
 from opencivil.projekt import (
     BoeschungEintrag, DeckeEintrag, FachwerkmodellEintrag, Mappe, MauerwerkEintrag, Projekt,
     ProjektFehler,
@@ -45,6 +46,7 @@ from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.projekt.staebe import MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
+from opencivil.stabwerk.system import Meldung
 from opencivil.stahlprofile import lage as profillage
 from opencivil.web import (
     api, balkendaten, boeschungsdaten, deckendaten, diagrammdaten, fachwerkdaten, mauerwerkdaten,
@@ -596,20 +598,9 @@ def mauerwerk_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     """
     Was das Zeichenfenster einer Wand aus Mauerwerk unter ihre Teile legt --
     Meldungen, Pfeiler, Stuerze (:func:`mauerwerkdaten.uebersicht`). Wie beim
-    Fachwerkmodell eine eigene Anfrage nach jeder Aenderung. Fehlt der Wand
-    noch etwas, das sie gar nicht rechnen laesst -- ihr Mauerwerk --, sagt es
-    eine graue Meldung unter der Zeichnung (:func:`mauerwerkdaten.unfertig`).
+    Fachwerkmodell eine eigene Anfrage nach jeder Aenderung.
     """
-    projekt = _projekt(rumpf)
-    eintrag = projekt.bauteil(str(rumpf.get("kennung") or ""))
-    if not isinstance(eintrag, MauerwerkEintrag):
-        raise DienstFehler(400, f"'{eintrag.kennung}' ist kein Mauerwerk.")
-    aufbau = projekt.aufbauen()
-    unfertig = aufbau.unfertige.get(eintrag.kennung)
-    if unfertig is not None:
-        return {"uebersicht": mauerwerkdaten.unfertig(unfertig.grund)}
-    loesung = _bauteil_rechnen(projekt, aufbau, eintrag.kennung)
-    return {"uebersicht": endlich(mauerwerkdaten.zeichnung(aufbau, eintrag.kennung, loesung))}
+    return _zeichnung_was_fehlt(rumpf, MauerwerkEintrag, "kein Mauerwerk", mauerwerkdaten)
 
 
 def boeschung_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
@@ -619,13 +610,30 @@ def boeschung_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     (:func:`boeschungsdaten.uebersicht`). Wie bei der Wand aus Mauerwerk eine
     eigene Anfrage nach jeder Aenderung.
     """
+    return _zeichnung_was_fehlt(rumpf, BoeschungEintrag, "keine Böschung", boeschungsdaten)
+
+
+def _zeichnung_was_fehlt(rumpf: Mapping[str, Any], klasse: type, kein: str, daten: Any) -> Dict[str, Any]:
+    """
+    Die Zeichnung eines Bauteils der Art ``klasse`` -- ``kein`` sagt, was die
+    Anfrage sonst nennt -- nach ``daten``, seinem Modul mit ``zeichnung`` und
+    ``uebersicht``. Fehlt dem Bauteil noch etwas, das es gar nicht rechnen
+    laesst -- ein Material --, steht das allein in seinen Meldungen: grau,
+    rot, wo es sich widerspricht, etwa ein Beton als Wasser. Bis 2026-12-03
+    kam die Zeichnung einer Boeschung ohne Wasser gar nicht.
+    """
     projekt = _projekt(rumpf)
     eintrag = projekt.bauteil(str(rumpf.get("kennung") or ""))
-    if not isinstance(eintrag, BoeschungEintrag):
-        raise DienstFehler(400, f"'{eintrag.kennung}' ist keine Böschung.")
+    if not isinstance(eintrag, klasse):
+        raise DienstFehler(400, f"'{eintrag.kennung}' ist {kein}.")
     aufbau = projekt.aufbauen()
+    unfertig = aufbau.unfertige.get(eintrag.kennung)
+    if unfertig is not None:
+        meldung = Meldung(f"{satzanfang(unfertig.grund)}.", fehler=unfertig.falsch,
+                          unfertig=not unfertig.falsch)
+        return {"uebersicht": {**daten.uebersicht(None), "meldungen": [meldung.als_dict()]}}
     loesung = _bauteil_rechnen(projekt, aufbau, eintrag.kennung)
-    return {"uebersicht": endlich(boeschungsdaten.zeichnung(aufbau, eintrag.kennung, loesung))}
+    return {"uebersicht": endlich(daten.zeichnung(aufbau, eintrag.kennung, loesung))}
 
 
 def decke_ergebnis(rumpf: Mapping[str, Any]) -> Dict[str, Any]:

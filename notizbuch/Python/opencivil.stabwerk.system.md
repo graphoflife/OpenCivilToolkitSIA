@@ -1,5 +1,5 @@
 ---
-erzeugt: f435083ed17d
+erzeugt: 20e1395f6b33
 art: modul
 tags: [modul]
 ---
@@ -427,5 +427,5 @@ Wie u, v, w und θx, θy, θz eines Stabendes an den Unbekannten haengen.
 - [[opencivil.stabwerk3d.herleitung]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.deckendaten]]
+- [[opencivil.web.dienst]]
 - [[opencivil.web.fachwerkdaten]]
-- [[opencivil.web.mauerwerkdaten]]

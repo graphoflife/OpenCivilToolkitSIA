@@ -6626,6 +6626,7 @@
       "stichworte": [
         "Rasterergebnis",
         "Rasterergebnis.zaehlen",
+        "Rasterergebnis.angehalten",
         "beschreibung",
         "gruende",
         "anteil_in",
@@ -6749,6 +6750,7 @@
         "_rechnen",
         "_ohne_kreis",
         "_an_flaechen",
+        "angehalten",
         "schnittrand",
         "am_rand"
       ]
@@ -14027,6 +14029,7 @@
         "_fachwerkmodell",
         "mauerwerk_zeichnung",
         "boeschung_zeichnung",
+        "_zeichnung_was_fehlt",
         "decke_ergebnis",
         "balkensystem_bearbeiten",
         "_vorlagenwahl",
@@ -14117,7 +14120,6 @@
         "urteile",
         "_massgebend",
         "uebersicht",
-        "unfertig",
         "katalog"
       ]
     },

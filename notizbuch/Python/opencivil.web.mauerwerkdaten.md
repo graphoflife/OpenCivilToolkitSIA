@@ -1,5 +1,5 @@
 ---
-erzeugt: adf4161fd5dc
+erzeugt: 2853412690e2
 art: modul
 tags: [modul]
 ---
@@ -75,16 +75,8 @@ Dicke darunter noch einmal, `zum_erdbeben` die zum Erdbeben,
 in kN/m² – eine von Hand fehlt, ihre Zahl steht im Projekt;
 `pfeiler` je `{name, x0, x1, y0, y1, b}` und `stuerze` je
 `{oeffnung, sturz, x0, y0, x1, y1}` in m – leer, solange die
-Zeichnung nicht rechnet. Ohne Befund ist alles leer.
-
-### unfertig
-
-```python
-def unfertig(grund: str) -> Dict[str, Any]
-```
-
-Die Uebersicht einer Wand, die nicht rechnet, weil ihr etwas fehlt –
-`grund` ein Satzteil ohne Punkt: grau, kein Fehler (Benutzer, 2026-11-19).
+Zeichnung nicht rechnet. Ohne Befund ist alles leer, auch die
+`urteile`, die sonst [[opencivil.web.mauerwerkdaten#zeichnung|zeichnung]] dazulegt.
 
 ### katalog
 
@@ -106,7 +98,6 @@ Erdbebens.
 
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
-- [[opencivil.core.sprache]]
 - [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.nachweise]]
@@ -114,7 +105,6 @@ Erdbebens.
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.mauerwerk]]
-- [[opencivil.stabwerk.system]]
 
 ## Gebraucht von
 

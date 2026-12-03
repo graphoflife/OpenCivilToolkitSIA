@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Böschung: drei kleine Fehler
+
+- **Ohne Wasser kam keine Zeichnung.** Hat eine Böschung einen
+  Grundwasserspiegel, aber kein Wasser gewählt, wies der Dienst die
+  Anfrage ihrer Zeichnung ab: im Fenster fehlten Schichten und
+  Gleitkörper, ohne Wort. Neu fragt er wie beim Mauerwerk zuerst, ob dem
+  Bauteil etwas fehlt, und sagt es unter der Zeichnung – grau «Wasser:
+  noch kein Material gewählt.», rot «Wasser: «C25/30» ist keine
+  Flüssigkeit.». Beide Anfragen teilen sich das (`_zeichnung_was_fehlt`
+  in `dienst.py`).
+- **Die Kreissuche hielt still an.** Nach 400 Kreisen endet sie, auch wenn
+  der Simplex sich noch nicht zusammengezogen hat. Das sagt neu ein grauer
+  Hinweis am Raster und in der Herleitung, mit demselben Satz wie bei der
+  Polygonsuche (`angehalten` in `boeschung/werk.py`); deren Hinweis stand
+  bisher nur in der Herleitung und steht jetzt auch an der Zeichnung. Im
+  Prüfprojekt kommt die Kreissuche überall mit 250 bis 290 Kreisen aus;
+  die Polygonsuche des Hangs hält bei 1500 an.
+- **Rote Fehler an einem Kreis standen zweimal im Bericht**: rot bei den
+  Eingaben und grau bei seinem Nachweis. Neu steht, was an einem
+  Gleitkreis, Gleitpolygon oder Raster nicht stimmt, nur bei seinem
+  Nachweis, rot. Was keinen eigenen Nachweis hat – ein ausgeschlossener
+  Kreis, eine Last, eine Wand, ein Anker – bleibt bei den Eingaben.
+
 ## 2026-12-03 · Knicken und Kippen: die Spalten kommen aus dem Kern
 
 Welche Zahlen ein Fall von Knicken und Kippen zeigt – mit Zeichen, Einheit,

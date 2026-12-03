@@ -26,7 +26,6 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.nachweis import OHNE_EINWIRKUNG, Nachweis, NachweisUrteil
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.sprache import satzanfang
 from opencivil.mauerwerk import brand
 from opencivil.mauerwerk.modell import (
     Anforderung, Deckenauflager, Feuerwiderstand, Halterung, Kombinationsart, Mauerung,
@@ -37,7 +36,6 @@ from opencivil.mauerwerk.pruefen import UEBLICHE_DICKEN
 from opencivil.mauerwerk.werk import Wandbefund
 from opencivil.projekt import Aufbau
 from opencivil.projekt.mauerwerk import VORSILBEN
-from opencivil.stabwerk.system import Meldung
 
 def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     """
@@ -92,12 +90,13 @@ def uebersicht(befund: Optional[Wandbefund]) -> Dict[str, Any]:
     in kN/m² -- eine von Hand fehlt, ihre Zahl steht im Projekt;
     ``pfeiler`` je ``{name, x0, x1, y0, y1, b}`` und ``stuerze`` je
     ``{oeffnung, sturz, x0, y0, x1, y1}`` in m -- leer, solange die
-    Zeichnung nicht rechnet. Ohne Befund ist alles leer.
+    Zeichnung nicht rechnet. Ohne Befund ist alles leer, auch die
+    ``urteile``, die sonst :func:`zeichnung` dazulegt.
     """
     if befund is None:
         return {"bereit": False, "meldungen": [], "zum_mauerwerk": [], "zum_erdbeben": [],
                 "zum_gebrauch": [], "zum_brand": [], "brandklasse": "", "ersatzkraefte": {},
-                "pfeiler": [], "stuerze": []}
+                "pfeiler": [], "stuerze": [], "urteile": {}}
     return {
         "bereit": befund.bereit,
         "meldungen": [m.als_dict() for m in befund.alle_meldungen],
@@ -115,15 +114,6 @@ def uebersicht(befund: Optional[Wandbefund]) -> Dict[str, Any]:
                     for o in befund.wand.oeffnungen
                     if befund.gezeichnet and (s := o.sturzflaeche()) is not None],
     }
-
-
-def unfertig(grund: str) -> Dict[str, Any]:
-    """
-    Die Uebersicht einer Wand, die nicht rechnet, weil ihr etwas fehlt --
-    ``grund`` ein Satzteil ohne Punkt: grau, kein Fehler (Benutzer, 2026-11-19).
-    """
-    meldung = Meldung(f"{satzanfang(grund)}.", fehler=False, unfertig=True)
-    return {**uebersicht(None), "meldungen": [meldung.als_dict()], "urteile": {}}
 
 
 def katalog() -> Dict[str, Any]:

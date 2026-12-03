@@ -276,6 +276,21 @@ class TestNachweis(unittest.TestCase):
         self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_teilen],
                          [("Der Gleitkreis G2 schneidet das Gelände nicht.", ("G2",), True)])
 
+    def test_im_bericht_nur_bei_seinem_nachweis(self):
+        """
+        Rot und nur einmal, bei seinem Nachweis -- bis 2026-12-03 stand er
+        rot bei den Eingaben und noch einmal grau beim Nachweis.
+        """
+        p = projekt()
+        b = buch(p)
+        b.gleitkreis((4, 20), r=3)
+        a = p.aufbauen()
+        md = als_markdown(a.werk.loese(*a.materialziele(), *a.ziele_von(b.kennung)), aufbau=a)
+        satz = "Der Gleitkreis G2 schneidet das Gelände nicht."
+        self.assertEqual(md.count(satz), 1)
+        self.assertGreater(md.index(satz), md.index("#### Geländebruch – G2"))
+        self.assertIn(f"> **Warnung:** {satz}", md)
+
     def test_nur_kreise_ohne_gleitkoerper(self):
         """Schneidet keiner einen Gleitkörper, sagt der Nachweis warum -- und urteilt nicht."""
         p = projekt()

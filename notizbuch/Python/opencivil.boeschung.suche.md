@@ -1,5 +1,5 @@
 ---
-erzeugt: 3cb0cf1dd0ed
+erzeugt: 18c961463005
 art: modul
 tags: [modul]
 ---
@@ -42,7 +42,8 @@ immer wieder ersetzt: an der Mitte der anderen gespiegelt, weiter
 gestreckt, wo das hilft, sonst gestaucht; hilft nichts, rücken alle zum
 besten hin. Liegen die vier weniger als 5 mm auseinander, beginnt sie beim
 besten noch einmal, halb so weit, und endet, wo das nichts mehr bringt
-oder sie 400 Kreise gerechnet hat. Ein Kreis, der nicht zählt, ist für sie
+oder sie 400 Kreise gerechnet hat – dann sagt es ein grauer Hinweis
+([[opencivil.boeschung.suche#Rasterergebnis.angehalten|Rasterergebnis.angehalten]]). Ein Kreis, der nicht zählt, ist für sie
 keiner. Warum kein Schritt Richtung um Richtung: der ungünstigste Kreis
 geht oft genau durch den Fuss der Böschung, und dort hat F einen Knick –
 wer nur x, y oder r allein ändert, verlässt diese Kreise und findet nichts
@@ -117,6 +118,15 @@ def zaehlen(self) -> int
 ```
 
 Wie viele Kreise des Rasters zählen.
+
+#### Rasterergebnis.angehalten
+
+```python
+@property
+def angehalten(self) -> bool
+```
+
+Ob die Suche bei [[opencivil.boeschung.suche#Konstanten|HOECHSTENS]] anhielt, ehe der Simplex sich zusammenzog.
 
 ### beschreibung
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 53b4f79296c4
+erzeugt: 10ef4b74dcf1
 art: modul
 tags: [modul]
 ---
@@ -433,6 +433,16 @@ def _an_flaechen(befund: Boeschungsbefund) -> List[Meldung]
 ```
 
 Die Meldungen an den Kreisen, Polygonen und Rastern – siehe [[opencivil.boeschung.werk#Boeschungsbefund|Boeschungsbefund.zu_teilen]].
+
+### angehalten
+
+```python
+def angehalten(raster: str, n: int, was: str) -> str
+```
+
+Der Hinweis, wo eine Suche des Rasters `raster` beim Höchstwert
+anhielt, nach `n` Gleitflächen – `was` sagt welchen: «Kreisen»,
+«Polygonzügen». Der Höchstwert ist nach Vorgabe, nicht nachgeschlagen.
 
 ### schnittrand
 

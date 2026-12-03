@@ -11,8 +11,10 @@ Bishop mit Bemessungswerten F = 1.438; das Raster findet ungünstigere.
 
 import math
 import unittest
+from unittest import mock
 
 from opencivil.bericht.markdown import als_markdown
+from opencivil.boeschung import suche
 from opencivil.boeschung.isolinien import isolinien, stufen
 from opencivil.boeschung.lamellen import Gleitkoerper, gleitkoerper
 from opencivil.boeschung.modell import Boden, Boeschung, Gleitkreis, Linie, Schicht, Suchraster
@@ -337,12 +339,28 @@ class TestImProjekt(unittest.TestCase):
         self.assertTrue(m.text.startswith("Im Suchraster R1 liegt der ungünstigste Kreis am Rand: sein Mittelpunkt "
                                           "auf einer Seite des Rasters und sein Radius der grösste."))
 
+    def test_beim_hoechstwert_grau_am_raster(self):
+        """Hält die Suche beim Höchstwert an, sagt es ein Hinweis am Raster und in der Herleitung."""
+        p = projekt()
+        b = buch(p)
+        self.assertFalse(befund(p, b).raster[0].suche.angehalten)
+        with mock.patch.object(suche, "HOECHSTENS", 10):
+            a, loesung = loesen(p, b)
+            bf = loesung.befunde[a.boeschungen[b.kennung].rechnung.id]
+            self.assertEqual(bf.raster[0].suche.gerechnet, 10)
+            [m] = bf.zu_teilen
+            self.assertEqual((m.elemente, m.fehler), (("R1",), False))
+            self.assertEqual(m.text, "Die Suche des Suchrasters R1 hielt nach 10 Kreisen an, beim Höchstwert, "
+                                     "ehe der Simplex sich zusammenzog: ein etwas kleineres F ist möglich.")
+            self.assertIn(m.text, als_markdown(loesung, aufbau=a))
+
     def test_am_rand_des_schnitts_grau_am_raster(self):
         """Ein Kreis, dessen Körper 3 mm vor dem linken Ende der Schicht beginnt."""
         p = projekt()
         b = p.boeschung("Hang")
         b.schicht(GELAENDE, gamma=19.0, gamma_g=20.0, phi_k=21.0, c_k=8.0)
-        b.suchraster([(4.5, 9.5), (5.5, 10.5)], n_x=1, n_y=1, r_min=14.14, r_max=14.14, n_r=1, suchen=False)
+        b.suchraster([(4.5, 9.5), (5.5, 10.5)], n_x=1, n_y=1, r_min=14.14, r_max=14.14, n_r=1, suchen=False,
+                     polygon=False)
         text = ("Der Gleitkörper, den das Suchraster R1 fand, reicht bis an den Rand des Schnitts: dahinter "
                 "kann ein ungünstigerer liegen – die Schichten weiter zeichnen.")
         self.assertEqual([(m.text, m.elemente, m.fehler) for m in befund(p, b).zu_teilen], [(text, ("R1",), False)])

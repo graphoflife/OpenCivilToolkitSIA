@@ -520,12 +520,29 @@ def _an_flaechen(befund: Boeschungsbefund) -> List[Meldung]:
             continue
         if r.suche.am_rand:
             meldungen.append(Meldung(am_rand(r.suche), (r.raster.name,), fehler=False))
+        if r.suche.angehalten:
+            meldungen.append(Meldung(angehalten(r.raster.name, r.suche.gerechnet, "Kreisen"),
+                                     (r.raster.name,), fehler=False))
         if r.schnittrand:
             meldungen.append(Meldung(schnittrand(r), (r.raster.name,), fehler=False))
+        polygon = r.polygon.suche if r.polygon is not None else None
+        if polygon is not None and polygon.angehalten:
+            meldungen.append(Meldung(angehalten(r.raster.name, polygon.gerechnet, "Polygonzügen"),
+                                     (r.raster.name,), fehler=False))
         # Grau: der Kreis des Rasters urteilt trotzdem.
         if r.polygon is not None and r.polygon.grund:
             meldungen.append(Meldung(r.polygon.grund, (r.raster.name,), fehler=False))
     return meldungen
+
+
+def angehalten(raster: str, n: int, was: str) -> str:
+    """
+    Der Hinweis, wo eine Suche des Rasters ``raster`` beim Höchstwert
+    anhielt, nach ``n`` Gleitflächen -- ``was`` sagt welchen: «Kreisen»,
+    «Polygonzügen». Der Höchstwert ist nach Vorgabe, nicht nachgeschlagen.
+    """
+    return (f"Die Suche des Suchrasters {raster} hielt nach {n} {was} an, beim Höchstwert, ehe der "
+            f"Simplex sich zusammenzog: ein etwas kleineres F ist möglich.")
 
 
 def schnittrand(s: Suchergebnis) -> str:

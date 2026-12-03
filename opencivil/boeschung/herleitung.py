@@ -7,8 +7,10 @@ Boden (:func:`schichttabelle`), ihr Grundwasser und seine rasche Absenkung,
 ihre Gleitkreise und Gleitpolygone von Hand, die ausgeschlossenen Kreise,
 die Suchraster, die Lasten, Wände und Anker -- als unendlich lange
 Böschung ihr Hang mit seinem Boden (:func:`hangtabelle`) --, dann die
-Meldungen: rot, was falsch ist, sonst als Hinweis; die Hinweise an einem
-Raster erst bei seinem Nachweis. Zuletzt, mit Erdbeben, woher seine
+Meldungen: rot, was falsch ist, sonst als Hinweis. Was an einem Gleitkreis,
+Gleitpolygon oder Raster nicht stimmt, steht erst bei seinem Nachweis, rot
+wie hier, und nur dort -- bis 2026-12-03 stand es zweimal, hier rot und
+dort grau. Zuletzt, mit Erdbeben, woher seine
 Ersatzkraft kommt (:func:`~opencivil.boeschung.erdbeben.schreiben`). Dazu,
 was im Bericht über ihrer Nachweistabelle steht (:func:`angaben`,
 :func:`gleittabelle`). Die Lamellen je Gleitkörper und die Suchen je Raster
@@ -69,8 +71,11 @@ def schreiben(p: Protokoll, befund: Befund, basis: str) -> None:
         meldungen, beben = befund.meldungen, unendlich.ANNAHME_BEBEN
     else:
         _schnitt(p, befund.boeschung)
-        # Die grauen Hinweise an einem Raster stehen bei seinem Nachweis, nicht schon hier.
-        meldungen, beben = befund.meldungen + [m for m in befund.zu_teilen if m.fehler], erdbeben.ANNAHME
+        # Was einen Fall betrifft, steht bei seinem Nachweis, nicht schon hier.
+        faelle = {k.name for k in [*befund.kreise, *befund.polygone]} | {r.raster.name for r in befund.raster}
+        meldungen = befund.meldungen + [m for m in befund.zu_teilen
+                                        if m.fehler and not faelle.intersection(m.elemente)]
+        beben = erdbeben.ANNAHME
     for meldung in meldungen:
         (p.warnung if meldung.fehler else p.hinweis)(meldung.text)
     if befund.ersatzkraft is not None:

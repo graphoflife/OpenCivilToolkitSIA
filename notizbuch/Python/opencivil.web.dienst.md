@@ -1,5 +1,5 @@
 ---
-erzeugt: c6e27f7e6178
+erzeugt: fbc7ad5e397d
 art: modul
 tags: [modul]
 ---
@@ -376,9 +376,7 @@ def mauerwerk_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]
 
 Was das Zeichenfenster einer Wand aus Mauerwerk unter ihre Teile legt –
 Meldungen, Pfeiler, Stuerze ([[opencivil.web.mauerwerkdaten#uebersicht|mauerwerkdaten.uebersicht]]). Wie beim
-Fachwerkmodell eine eigene Anfrage nach jeder Aenderung. Fehlt der Wand
-noch etwas, das sie gar nicht rechnen laesst – ihr Mauerwerk –, sagt es
-eine graue Meldung unter der Zeichnung ([[opencivil.web.mauerwerkdaten#unfertig|mauerwerkdaten.unfertig]]).
+Fachwerkmodell eine eigene Anfrage nach jeder Aenderung.
 
 ### boeschung_zeichnung
 
@@ -390,6 +388,19 @@ Was das Zeichenfenster einer Boeschung unter und ueber ihre Linien legt –
 Meldungen, die Flaechen der Schichten und die Gleitkreise mit ihrem F
 ([[opencivil.web.boeschungsdaten#uebersicht|boeschungsdaten.uebersicht]]). Wie bei der Wand aus Mauerwerk eine
 eigene Anfrage nach jeder Aenderung.
+
+### _zeichnung_was_fehlt
+
+```python
+def _zeichnung_was_fehlt(rumpf: Mapping[str, Any], klasse: type, kein: str, daten: Any) -> Dict[str, Any]
+```
+
+Die Zeichnung eines Bauteils der Art `klasse` – `kein` sagt, was die
+Anfrage sonst nennt – nach `daten`, seinem Modul mit `zeichnung` und
+`uebersicht`. Fehlt dem Bauteil noch etwas, das es gar nicht rechnen
+laesst – ein Material –, steht das allein in seinen Meldungen: grau,
+rot, wo es sich widerspricht, etwa ein Beton als Wasser. Bis 2026-12-03
+kam die Zeichnung einer Boeschung ohne Wasser gar nicht.
 
 ### decke_ergebnis
 
@@ -527,6 +538,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.bericht.markdown]]
 - [[opencivil.bewehrungssuche]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.lesen]]
@@ -535,6 +547,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.querschnitt.widerstandsflaeche]]
+- [[opencivil.stabwerk.system]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.web.api]]
 - [[opencivil.web.balkendaten]]

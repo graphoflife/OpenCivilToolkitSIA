@@ -404,7 +404,10 @@ class TestPolygonsuche(unittest.TestCase):
             a, loesung = loesen(p, b)
             bf = loesung.befunde[a.boeschungen[b.kennung].rechnung.id]
             self.assertTrue(bf.raster[0].polygon.suche.angehalten)
-            self.assertIn("Dort hielt sie an, beim Höchstwert", als_markdown(loesung, aufbau=a))
+            n = bf.raster[0].polygon.suche.gerechnet
+            text = f"Die Suche des Suchrasters R1 hielt nach {n} Polygonzügen an, beim Höchstwert"
+            self.assertIn(text, als_markdown(loesung, aufbau=a))
+            self.assertIn(text, " ".join(m.text for m in bf.zu_teilen if not m.fehler))
 
     def test_ausgeschaltet(self):
         p = projekt()
