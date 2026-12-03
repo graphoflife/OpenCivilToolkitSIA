@@ -42,6 +42,7 @@ from opencivil.nachweis.rechenwahl import (
     FASERARTEN, RECHENARTEN, VERFORMUNGSARTEN,
 )
 from opencivil.nachweis.rissanforderung import Rissanforderung
+from opencivil.nachweis.knicken import KRIECHZAHL as KNICK_KRIECHZAHL
 from opencivil.nachweis.verformung import KRIECHZAHL as VERFORMUNG_KRIECHZAHL
 from opencivil.querschnitt.zugseite import UM_Y, Zugseite
 from opencivil.spannungsanalyse import Analyseart
@@ -606,8 +607,13 @@ class Gebrauchswahl(RechenwahlEintrag):
 
 @dataclass
 class KnickVerformungswahl(RechenwahlEintrag):
-    """Die Ausmitte e_2d beim Knicken: nur praezise ohne Vereinfachung."""
+    """
+    Die Ausmitte e_2d beim Knicken: nur praezise ohne Vereinfachung, Vorgabe
+    φ = 2 (:data:`~opencivil.nachweis.knicken.KRIECHZAHL`, Benutzer,
+    2026-12-03).
+    """
 
+    kriechzahl: float = bereich(KNICK_KRIECHZAHL, heisst="Kriechzahl φ", ab=0.0)
     rechenarten: Dict[str, Rechenart] = je_material(Rechenart.PARABEL, VERFORMUNGSARTEN)
 
 

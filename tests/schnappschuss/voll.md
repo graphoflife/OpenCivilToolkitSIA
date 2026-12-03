@@ -1973,6 +1973,8 @@ $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
 $$
 
+> **Annahme:** Die Kriechzahl φ ist eine Annahme, Vorgabe 2: sie hängt von Feuchte, Abmessungen, Betonfestigkeit und dem Alter bei Belastung ab (SIA 262:2025, 3.1.2.5.1; 3.1.2.6.2, (13)) – prüfen, ob sie zum Bauteil passt. Das Schwinden rechnet das Werkzeug nicht.
+
 #### Wie die Dehnungsebene gefunden wird
 
 **Dehnungsebene und innere Kräfte** *(SIA 262:2025, 4.3.2.3)*
@@ -3607,19 +3609,19 @@ $$
 **Rechenwahl – Verformung (e\_2d)**
 
 $$
-\varphi = 0 \qquad \text{charakteristisch}\ f_{ck},\ f_{yk} \qquad \text{Präzise ohne Vereinfachung}
+\varphi = 2 \qquad \text{charakteristisch}\ f_{ck},\ f_{yk} \qquad \text{Präzise ohne Vereinfachung}
 $$
 
 **Steifigkeit des Betons** *(SIA 262:2025, 3.1.2.6.1, (12))*
 
 $$
-E_{c,eff} = \frac{E_{cd}}{1 + \varphi} = \frac{28016\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 0} = 28016\,\mathrm{N}/\mathrm{mm}^{2} \qquad f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+E_{c,eff} = \frac{E_{cd}}{1 + \varphi} = \frac{28016\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 2} = 9339\,\mathrm{N}/\mathrm{mm}^{2} \qquad f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Werkstoffgesetze der Verformung: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe)*
 
 $$
-k_{\sigma} = \max\left(1;\ \frac{E_{c,eff}}{400 \cdot f_{ck}}\right) = \max\left(1;\ \frac{28016\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 2.33
+k_{\sigma} = \max\left(1;\ \frac{E_{c,eff}}{400 \cdot f_{ck}}\right) = \max\left(1;\ \frac{9339\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 1
 $$
 
 **Werkstoffgesetze der Verformung: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27))*
@@ -3645,6 +3647,8 @@ $$
 $$
 f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
 $$
+
+> **Annahme:** Die Kriechzahl φ ist eine Annahme, Vorgabe 2: sie hängt von Feuchte, Abmessungen, Betonfestigkeit und dem Alter bei Belastung ab (SIA 262:2025, 3.1.2.5.1; 3.1.2.6.2, (13)) – prüfen, ob sie zum Bauteil passt. Das Schwinden rechnet das Werkzeug nicht.
 
 #### Wie die Dehnungsebene gefunden wird
 
@@ -3751,33 +3755,33 @@ $$
 
 | $k$ | $e_{2d}^{(k-1)}\ [\mathrm{mm}]$ | $M_{Ed,II}^{(k)}\ [\mathrm{kNm}]$ | $\chi^{(k)}\ [\mathrm{m}^{-1}]$ | $e_{2d}^{(k)}\ [\mathrm{mm}]$ |
 | ---: | ---: | ---: | ---: | ---: |
-| $1$ | $0.00$ | $14.50$ | $0.00033$ | $0.30$ |
-| $2$ | $0.30$ | $14.68$ | $0.00033$ | $0.31$ |
-| $3$ | $0.31$ | $14.68$ | $0.00033$ | $0.31$ |
-| $4$ | $0.31$ | $14.68$ | $0.00033$ | $0.31$ |
+| $1$ | $0.00$ | $14.50$ | $0.00072$ | $0.65$ |
+| $2$ | $0.65$ | $14.89$ | $0.00074$ | $0.67$ |
+| $3$ | $0.67$ | $14.90$ | $0.00074$ | $0.67$ |
+| $4$ | $0.67$ | $14.90$ | $0.00074$ | $0.67$ |
 
 **Probe: die gefundene Ebene erzeugt die Schnittgrössen**
 
 $$
-\varepsilon_m = -0.069\,\text{‰} \qquad \chi = 0.00033\,\mathrm{m}^{-1} \qquad N_{int} = -600\,\mathrm{kN} \;\checkmark \qquad M_{int} = 14.7\,\mathrm{kNm} \;\checkmark
+\varepsilon_m = -0.1511\,\text{‰} \qquad \chi = 0.00074\,\mathrm{m}^{-1} \qquad N_{int} = -600\,\mathrm{kN} \;\checkmark \qquad M_{int} = 14.9\,\mathrm{kNm} \;\checkmark
 $$
 
 **Querschnitt am verformten System**
 
 $$
-M_{Rd,x}(N_{Ed}) = 118.3\,\mathrm{kNm} \quad \ge \quad M_{Ed,II} = 14.7\,\mathrm{kNm}
+M_{Rd,x}(N_{Ed}) = 118.3\,\mathrm{kNm} \quad \ge \quad M_{Ed,II} = 14.9\,\mathrm{kNm}
 $$
 
 **Grenzkraft des Stabes**
 
 $$
-N_{Rd,K} = 4136.4\,\mathrm{kN} \quad \ge \quad \left|N_{Ed}\right| = 600\,\mathrm{kN}
+N_{Rd,K} = 4067.1\,\mathrm{kN} \quad \ge \quad \left|N_{Ed}\right| = 600\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,K,\text{Stütze}} = \frac{N_{Rd,K}}{\left|N_{Ed}\right|} = \frac{4136.4\,\mathrm{kN}}{600\,\mathrm{kN}} = 6.89 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,K,\text{Stütze}} = \frac{N_{Rd,K}}{\left|N_{Ed}\right|} = \frac{4067.1\,\mathrm{kN}}{600\,\mathrm{kN}} = 6.78 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Vergrösserungsfaktor der Durchbiegung
@@ -4620,19 +4624,19 @@ $$
 **Rechenwahl – Verformung (e\_2d)**
 
 $$
-\varphi = 0 \qquad \text{Bemessungswerte}\ f_{cd},\ f_{yd} \qquad \text{Präzise ohne Vereinfachung}
+\varphi = 2 \qquad \text{Bemessungswerte}\ f_{cd},\ f_{yd} \qquad \text{Präzise ohne Vereinfachung}
 $$
 
 **Steifigkeit des Betons** *(SIA 262:2025, 3.1.2.6.1, (12))*
 
 $$
-E_{c,eff} = \frac{E_{cd}}{1 + \varphi} = \frac{28016\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 0} = 28016\,\mathrm{N}/\mathrm{mm}^{2} \qquad f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2}
+E_{c,eff} = \frac{E_{cd}}{1 + \varphi} = \frac{28016\,\mathrm{N}/\mathrm{mm}^{2}}{1 + 2} = 9339\,\mathrm{N}/\mathrm{mm}^{2} \qquad f_{cd} = 20\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 **Werkstoffgesetze der Verformung: Beiwert der Parabel** *(SIA 262:2025, 4.2.1.6, (27); Untergrenze 1 nach Vorgabe)*
 
 $$
-k_{\sigma} = \max\left(1;\ \frac{E_{c,eff}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{28016\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 3.5
+k_{\sigma} = \max\left(1;\ \frac{E_{c,eff}}{400 \cdot f_{cd}}\right) = \max\left(1;\ \frac{9339\,\mathrm{N}/\mathrm{mm}^{2}}{400 \cdot 20\,\mathrm{N}/\mathrm{mm}^{2}}\right) = 1.17
 $$
 
 **Werkstoffgesetze der Verformung: Beton, Parabel-Rechteck** *(SIA 262:2025, 4.2.1.5, Figur 12; 4.2.1.6, (27))*
@@ -4658,6 +4662,8 @@ $$
 $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
 $$
+
+> **Annahme:** Die Kriechzahl φ ist eine Annahme, Vorgabe 2: sie hängt von Feuchte, Abmessungen, Betonfestigkeit und dem Alter bei Belastung ab (SIA 262:2025, 3.1.2.5.1; 3.1.2.6.2, (13)) – prüfen, ob sie zum Bauteil passt. Das Schwinden rechnet das Werkzeug nicht.
 
 #### Wie die Dehnungsebene gefunden wird
 
@@ -4717,32 +4723,33 @@ $$
 
 | $k$ | $e_{2d}^{(k-1)}\ [\mathrm{mm}]$ | $M_{Ed,II}^{(k)}\ [\mathrm{kNm}]$ | $\chi^{(k)}\ [\mathrm{m}^{-1}]$ | $e_{2d}^{(k)}\ [\mathrm{mm}]$ |
 | ---: | ---: | ---: | ---: | ---: |
-| $1$ | $0.00$ | $7.50$ | $0.00026$ | $0.16$ |
-| $2$ | $0.16$ | $7.57$ | $0.00026$ | $0.17$ |
-| $3$ | $0.17$ | $7.57$ | $0.00026$ | $0.17$ |
+| $1$ | $0.00$ | $7.50$ | $0.00068$ | $0.43$ |
+| $2$ | $0.43$ | $7.67$ | $0.00069$ | $0.44$ |
+| $3$ | $0.44$ | $7.68$ | $0.00069$ | $0.44$ |
+| $4$ | $0.44$ | $7.68$ | $0.00069$ | $0.44$ |
 
 **Probe: die gefundene Ebene erzeugt die Schnittgrössen**
 
 $$
-\varepsilon_m = -0.0534\,\text{‰} \qquad \chi = 0.00026\,\mathrm{m}^{-1} \qquad N_{int} = -400\,\mathrm{kN} \;\checkmark \qquad M_{int} = 7.6\,\mathrm{kNm} \;\checkmark
+\varepsilon_m = -0.1449\,\text{‰} \qquad \chi = 0.00069\,\mathrm{m}^{-1} \qquad N_{int} = -400\,\mathrm{kN} \;\checkmark \qquad M_{int} = 7.7\,\mathrm{kNm} \;\checkmark
 $$
 
 **Querschnitt am verformten System**
 
 $$
-M_{Rd,x}(N_{Ed}) = 74.3\,\mathrm{kNm} \quad \ge \quad M_{Ed,II} = 7.6\,\mathrm{kNm}
+M_{Rd,x}(N_{Ed}) = 74.3\,\mathrm{kNm} \quad \ge \quad M_{Ed,II} = 7.7\,\mathrm{kNm}
 $$
 
 **Grenzkraft des Stabes**
 
 $$
-N_{Rd,K} = 3481.2\,\mathrm{kN} \quad \ge \quad \left|N_{Ed}\right| = 400\,\mathrm{kN}
+N_{Rd,K} = 3410.9\,\mathrm{kN} \quad \ge \quad \left|N_{Ed}\right| = 400\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,K,\text{Wand}} = \frac{N_{Rd,K}}{\left|N_{Ed}\right|} = \frac{3481.2\,\mathrm{kN}}{400\,\mathrm{kN}} = 8.70 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,K,\text{Wand}} = \frac{N_{Rd,K}}{\left|N_{Ed}\right|} = \frac{3410.9\,\mathrm{kN}}{400\,\mathrm{kN}} = 8.53 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Vergrösserungsfaktor der Durchbiegung
@@ -9445,6 +9452,8 @@ $$
 $$
 f_{yd} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad f_{yd}^{-} = 435\,\mathrm{N}/\mathrm{mm}^{2} \quad E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2} \quad \varepsilon_{ud} = 4.5\,\%
 $$
+
+> **Annahme:** Die Kriechzahl φ ist eine Annahme, Vorgabe 2: sie hängt von Feuchte, Abmessungen, Betonfestigkeit und dem Alter bei Belastung ab (SIA 262:2025, 3.1.2.5.1; 3.1.2.6.2, (13)) – prüfen, ob sie zum Bauteil passt. Das Schwinden rechnet das Werkzeug nicht.
 
 #### Knicken – Stütze, Zug unten
 
@@ -44760,7 +44769,7 @@ $$
 | Sprödes Versagen | 3. Lage | $M_{Rk,x}(N_{Ed} = 0)_{3} = 64.5\,\mathrm{kNm}$ | $M_{Riss} = 29.0\,\mathrm{kNm}$ | $2.23$ |
 | Risse: Quasi-ständige Lastfälle | Dauerlast | $\sigma_{s,adm} = 466\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{s,x} = 208\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.24$ |
 | Risse: Häufige Lastfälle | Gebrauch | $\sigma_{s,adm} = 355\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{s,x} = 331\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.07$ |
-| Knicken | Stütze | $N_{Rd,K} = 4136.4\,\mathrm{kN}$ | $N_{Ed} = 600.0\,\mathrm{kN}$ | $6.89$ |
+| Knicken | Stütze | $N_{Rd,K} = 4067.1\,\mathrm{kN}$ | $N_{Ed} = 600.0\,\mathrm{kN}$ | $6.78$ |
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 3. Lage: nicht erfüllt (α\_eff = 0.81), ausgeschaltet. N\_s,adm = 524 mm² · 500 N/mm² = 261.8 kN \< N\_Riss = 322.2 kN.
 
@@ -44806,7 +44815,7 @@ $$
 | Biegung und Normalkraft | Rand | $N_{Rd,x}(M_{Ed} = -15\,\mathrm{kNm}) = -4646.0\,\mathrm{kN}$ | $N_{Ed,x} = -100.0\,\mathrm{kN}$ | $46.46$ |
 | Querkraft | Feld | $V_{Rd,x}(M_{Ed} = 25\,\mathrm{kNm},\ N_{Ed} = 0\,\mathrm{kN}) = 150.8\,\mathrm{kN}/\mathrm{m}$ | $V_{Ed,x} = 30.0\,\mathrm{kN}/\mathrm{m}$ | $5.03$ |
 | Risse: Quasi-ständige Lastfälle | Dauerlast | $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_{s,x} = 135\,\mathrm{N}/\mathrm{mm}^{2}$ | $3.71$ |
-| Knicken | Wand | $N_{Rd,K} = 3481.2\,\mathrm{kN}$ | $N_{Ed} = 400.0\,\mathrm{kN}$ | $8.70$ |
+| Knicken | Wand | $N_{Rd,K} = 3410.9\,\mathrm{kN}$ | $N_{Ed} = 400.0\,\mathrm{kN}$ | $8.53$ |
 
 > **Hinweis:** Risse: Zwängung Normalkraft – 2. Lage: nicht erfüllt (α\_eff = 0.91), ausgeschaltet. N\_s,adm = 524 mm² · 500 N/mm² = 261.8 kN \< N\_Riss = 287.4 kN.
 
@@ -47645,7 +47654,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Bezogene Druckzonenhöhe – 2. Lage | $\left(x/d\right)_{2}$ | $0.097$ |  | berechnet |
 | Erfüllungsgrad Duktilität – 3. Lage | $\alpha_{eff,D,3}$ | $5.23$ |  | berechnet |
 | Bezogene Druckzonenhöhe – 3. Lage | $\left(x/d\right)_{3}$ | $0.067$ |  | berechnet |
-| Erfüllungsgrad Knicken – Stütze | $\alpha_{eff,K,\text{Stütze}}$ | $6.89$ |  | berechnet |
+| Erfüllungsgrad Knicken – Stütze | $\alpha_{eff,K,\text{Stütze}}$ | $6.78$ |  | berechnet |
 | Momentenwiderstand bei N\_Ed (x-Richtung) – Feld | $M_{Rk,x}(N_{Ed})_{\text{Feld}}$ | $99.3$ | kNm | berechnet |
 | Erfüllungsgrad x-Richtung – Feld | $\alpha_{eff,x,\text{Feld}}$ | $1.66$ |  | berechnet |
 | Momentenwiderstand bei N = 0, negativ (x-Richtung) | $M_{Rk,x}(N=0)^{-}$ | $-64.5$ | kNm | berechnet |
@@ -47705,7 +47714,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Bezogene Druckzonenhöhe – 2. Lage | $\left(x/d\right)_{2}$ | $0.078$ |  | berechnet |
 | Erfüllungsgrad Duktilität – 3. Lage | $\alpha_{eff,D,3}$ | $4.50$ |  | berechnet |
 | Bezogene Druckzonenhöhe – 3. Lage | $\left(x/d\right)_{3}$ | $0.078$ |  | berechnet |
-| Erfüllungsgrad Knicken – Wand | $\alpha_{eff,K,\text{Wand}}$ | $8.70$ |  | berechnet |
+| Erfüllungsgrad Knicken – Wand | $\alpha_{eff,K,\text{Wand}}$ | $8.53$ |  | berechnet |
 | Momentenwiderstand bei N\_Ed (x-Richtung) – Feld | $M_{Rd,x}(N_{Ed})_{\text{Feld}}$ | $44.9$ | kNm | berechnet |
 | Erfüllungsgrad x-Richtung – Feld | $\alpha_{eff,x,\text{Feld}}$ | $1.80$ |  | berechnet |
 | Momentenwiderstand bei N = 0, negativ (x-Richtung) | $M_{Rd,x}(N=0)^{-}$ | $-44.9$ | kNm | berechnet |

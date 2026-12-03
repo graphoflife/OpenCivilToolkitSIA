@@ -2330,12 +2330,16 @@ Norm dazu sagt.
       SIA 262:2025, Tabelle 17, aber mit `k_c` und `k` statt `k_t`, und mit
       einer anderen Begründung für die wirksame Zugzone. Ein Vergleich würde
       zeigen, ob die Zahlen zusammenpassen.
-- [ ] **Kriechen beim Knicken – Entscheid des Benutzers.** Die Vorgabe φ = 0
-      liegt auf der unsicheren Seite: SIA 262:2025, 4.3.7.2 verlangt beim
-      Druckglied das Kriechen. Die Norm setzt es über die Krümmung an –
-      (78) enthält es, sonst eine Vorkrümmung nach (80) –, das Werkzeug über
-      den Modul der Parabel, `E_c/(1+φ)`. Wege: eine Vorgabe φ > 0 oder die
-      Vorkrümmung.
+- [x] **Kriechen beim Knicken – Entscheid des Benutzers.** Erledigt
+      (2026-12-03), siehe [[Entwicklung]]. Die Vorgabe φ = 0 lag auf der
+      unsicheren Seite: SIA 262:2025, 4.3.7.2 verlangt beim Druckglied das
+      Kriechen. Die Norm setzt es über die Krümmung an – (78) enthält es,
+      sonst eine Vorkrümmung nach (80) –, das Werkzeug über den Modul der
+      Parabel, `E_c/(1+φ)`. Entschieden (Benutzer, 2026-12-03): Vorgabe
+      φ = 2, und ein Satz sagt immer, was zum Kriechen gilt – mit φ > 0,
+      dass φ eine Annahme ist, mit φ = 0, dass die Last nur kurz wirkt.
+      Offen bleibt das Schwinden: das Werkzeug rechnet es nicht, die
+      Vorkrümmung nach (80) wäre der Weg dazu.
 - [ ] **Die Handrechnung als Rechenart im Löser.** Bei der Stahlspannung
       rechnet «Handrechnung» wie die Resistenzlinie aus Handrechnung
       (Knicken und Analysen bieten sie seit 2026-10-12 nicht mehr an):

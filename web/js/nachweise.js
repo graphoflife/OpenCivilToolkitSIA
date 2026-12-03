@@ -71,7 +71,8 @@ export function nachweisKapitel(ort) {
           ['Verformung', 'e_2d immer präzise; φ und Werte nach Wahl, Vorgabe Bemessung (f_cd, f_yd)'],
           ['Widerstand', 'Rechenwahl für N_Rd(M_Ed = N_Ed·e_tot), ohne Handrechnung; '
             + 'Vorgabe 0.85·x, Bemessung'],
-          ['φ', 'je Wahl, nur präzise → E_c,eff = E_cm / (1 + φ)'],
+          ['φ', 'je Wahl, nur präzise → E_c,eff = E_cd / (1 + φ) in der Verformung, '
+            + 'E_cm / (1 + φ) im Widerstand'],
           ...ort.hilfe.knicken.zeilen,
         ],
         formel: 'α_eff = N_Rd / |N_Ed|',
@@ -246,6 +247,11 @@ function knickInhalt(eintrag, ort) {
     rechenwahlZeile('Verformung (e_2d)', eintrag.knicken_wahl_verformung,
       (veraenderer) => aendern((q) => veraenderer(q.knicken_wahl_verformung)),
       { werkstoffe: { ...ort.werkstoffe(eintrag), klasse: 'knickverformungswahl' } }),
+    // Was zum Kriechen gilt, steht immer da, mit oder ohne (Benutzer,
+    // 2026-12-03) -- der Satz kommt aus dem Kern, wie in der Herleitung.
+    el('p.hinweis', {
+      text: katalog('knicken', 'kriechen')[eintrag.knicken_wahl_verformung.kriechzahl > 0 ? 'mit' : 'ohne'],
+    }),
     rechenwahlZeile('Widerstand (N_Rd)', eintrag.knicken_wahl_widerstand,
       (veraenderer) => aendern((q) => veraenderer(q.knicken_wahl_widerstand)),
       { werkstoffe: { ...ort.werkstoffe(eintrag), klasse: 'knickwiderstandswahl' } }),

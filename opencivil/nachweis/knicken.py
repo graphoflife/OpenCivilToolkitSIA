@@ -128,8 +128,14 @@ from opencivil.querschnitt.platte import Richtung
 #: fuer den Erfuellungsgrad jedes Falls.
 REFERENZ = "SIA 262:2025, 4.3.7"
 
+#: Die Kriechzahl der Verformung, wo nichts anderes gewählt ist (Benutzer,
+#: 2026-12-03): SIA 262:2025, 4.3.7.2 verlangt das Kriechen beim Druckglied.
+#: Bis dahin galt φ = 0, auf der unsicheren Seite. Was zum Kriechen gilt,
+#: sagt die Herleitung immer (:data:`KRIECHEN`).
+KRIECHZAHL = 2.0
+
 #: Die Vorgaben der beiden Wahlen -- siehe Dateikopf.
-VERFORMUNG = Rechenwahl(arten=Rechenarten.alle(Rechenart.PARABEL))
+VERFORMUNG = Rechenwahl(kriechzahl=KRIECHZAHL, arten=Rechenarten.alle(Rechenart.PARABEL))
 WIDERSTAND = Rechenwahl(arten=Rechenarten.alle(Rechenart.BLOCK))
 
 #: Groesste Zahl an Durchlaeufen der Ausmitten-Iteration.
@@ -161,6 +167,26 @@ def verformungswahl(wahl: Rechenwahl) -> Rechenwahl:
     rechnete es mit ``E_cm``, also 20 % zu steif.
     """
     return replace(wahl, modul="E_cd")
+
+
+#: Was beim Knicken zum Kriechen dasteht -- immer, mit oder ohne (Benutzer,
+#: 2026-12-03: Vorgabe φ = 2, «aber mit Hinweis so oder so»). Dieselben Sätze
+#: in der Herleitung (:meth:`Knickverfahren.protokoll_kriechen`) und grau im
+#: Fenster des Knickens (``katalog.knicken.kriechen``). SIA 262:2025, 4.3.7.2,
+#: 3.1.2.5.1 und 3.1.2.6.2 am Scan geprüft.
+KRIECHEN = {
+    "ohne": ("Ohne Kriechen gerechnet, φ = 0: SIA 262:2025, 4.3.7.2 verlangt beim Druckglied "
+             "Kriechen und Schwinden – φ = 0 heisst, die Last wirkt nur kurz."),
+    "mit": (f"Die Kriechzahl φ ist eine Annahme, Vorgabe {KRIECHZAHL:g}: sie hängt von Feuchte, Abmessungen, "
+            "Betonfestigkeit und dem Alter bei Belastung ab (SIA 262:2025, 3.1.2.5.1; "
+            "3.1.2.6.2, (13)) – prüfen, ob sie zum Bauteil passt. Das Schwinden rechnet das "
+            "Werkzeug nicht."),
+}
+
+
+def kriechsatz(kriechzahl: float) -> str:
+    """Der Satz zum Kriechen beim Knicken, je nachdem, ob es angesetzt ist."""
+    return KRIECHEN["mit" if kriechzahl > 0.0 else "ohne"]
 
 
 #: Warum die Wahl der Verformung zaehlt -- fuer jeden Knicknachweis derselbe Satz.
@@ -331,6 +357,10 @@ class Knickverfahren(Teilnachweis):
 
     THEMA = "Knicken"
     ART = "K"
+
+    def protokoll_kriechen(self, p: Protokoll) -> None:
+        """Was zum Kriechen gilt -- als Annahme, ob es angesetzt ist oder nicht."""
+        p.annahme(kriechsatz(self.verformung.kriechzahl))
 
     def __init__(self, bauteil, faelle: Sequence[Knickfall], *, verformung: Rechenwahl,
                  widerstand: Rechenwahl, schnell: bool, bezuege: Sequence[Eingabebezug],
@@ -820,6 +850,7 @@ class Knicken(Knickverfahren):
         protokoll_gesetze(p, wahl, e, basis, titel="Werkstoffgesetze der Verformung",
                           beton=beton, posten=self.posten)
         p.erklaerung(VERFORMUNG_NACH_WAHL)
+        self.protokoll_kriechen(p)
         p.titel("Wie die Dehnungsebene gefunden wird", ebene=3)
         protokoll_verfahren(p, eps_c2d=eps_c2d, verdraengt=verdraengt, suche=suche)
         p.erklaerung(

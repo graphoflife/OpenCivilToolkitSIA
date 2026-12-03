@@ -1,5 +1,5 @@
 ---
-erzeugt: d7c9aa57d1ff
+erzeugt: 1d78d5e1d9dc
 art: modul
 tags: [modul]
 ---
@@ -254,6 +254,7 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.material.spannstahl]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.nachweis.biegung_normalkraft]]
+- [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.rissanforderung]]

@@ -7,6 +7,27 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Knicken: Vorgabe φ = 2, ein Satz zum Kriechen
+
+Die Verformung beim Knicken (e_2d) rechnete nach Vorgabe ohne Kriechen,
+φ = 0. SIA 262:2025, 4.3.7.2 verlangt beim Druckglied Kriechen und
+Schwinden; ohne sie knickt der Stab rechnerisch zu spät. Der Benutzer hat
+entschieden (2026-12-03): Vorgabe φ = 2, und ein Hinweis steht so oder so.
+
+- **Eine Stelle:** `KRIECHZAHL` in `nachweis/knicken.py` gilt für die Wahl
+  des Nachweises (`VERFORMUNG`) und für die des Projekts
+  (`KnickVerformungswahl`); vorher hatte jede ihre eigene 0.
+- **Der Satz:** `KRIECHEN` hat zwei, einen mit Kriechen – φ ist eine
+  Annahme, wovon sie abhängt (3.1.2.5.1; 3.1.2.6.2, (13)), das Schwinden
+  rechnet das Werkzeug nicht – und einen ohne – 4.3.7.2 verlangt es, φ = 0
+  heisst kurzzeitig. Die Herleitung schreibt ihn als Annahme, das Fenster
+  «Knicken» denselben Text grau unter der Wahl der Verformung, über den
+  Katalog. Platte und Querschnittsanalyse teilen beides.
+- **Zahlen:** im vollen Beispiel N_Rd,K 4136.4 → 4067.1 kN (Stütze) und
+  3481.2 → 3410.9 kN (Wand); Beispiele, die φ selbst setzen, bleiben.
+- Die Hilfe des Fensters nannte für φ nur E_cm; die Verformung rechnet seit
+  2026-11-14 mit E_cd, das steht jetzt dort.
+
 ## 2026-12-03 · 70 % und 60 % stehen als Annahme in der Herleitung
 
 Die Gebrauchsfälle aus der Tragsicherheit, «Feld (70 %)» und «Feld

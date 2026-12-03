@@ -130,6 +130,7 @@ class KnickenQA(Knickverfahren):
             protokoll_gesetze_nach_wahl(p, e, self.analyse, wahl, basis,
                                         titel=f"Werkstoffgesetze – {titel.split(' ')[0]}")
         p.erklaerung(VERFORMUNG_NACH_WAHL)
+        self.protokoll_kriechen(p)
         p.erklaerung(
             "Der Momentenwiderstand bei einer Druckkraft ist der Bruchzustand des "
             "Querschnitts in Biegerichtung, mit den Gesetzen des Widerstands – wie in "

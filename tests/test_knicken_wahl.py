@@ -17,7 +17,9 @@ from opencivil.projekt import (
     KnickEintrag, KnickVerformungswahl, KnickWiderstandswahl, Projekt, ProjektFehler,
     RechenwahlEintrag,
 )
+from opencivil.nachweis.knicken import KRIECHEN
 from opencivil.web import diagrammdaten, dienst
+from opencivil.web.api import katalog
 
 STUETZE = KnickEintrag("Stütze", N_Ed=-800.0, M_Ed_1=20.0, laenge=4.0, knicklaenge=4.0)
 
@@ -209,6 +211,32 @@ class TestVerformung(unittest.TestCase):
                 verformung=KnickVerformungswahl(werkstoffsaetze=beide(satz)))
             e_2d[satz] = loesung.befund(knicken).ergebnisse[0].e_2d
         self.assertLess(e_2d["charakteristisch"], e_2d["bemessung"])
+
+
+class TestKriechen(unittest.TestCase):
+    """
+    Die Verformung kriecht nach Vorgabe mit φ = 2 (Benutzer, 2026-12-03):
+    SIA 262:2025, 4.3.7.2 verlangt das Kriechen beim Druckglied. Was dazu
+    gilt, sagt immer ein Satz -- in der Herleitung und im Fenster derselbe.
+    """
+
+    def test_die_vorgabe_ist_2(self):
+        self.assertEqual(KnickVerformungswahl().kriechzahl, 2.0)
+        _, knicken, _ = gerechnet()
+        self.assertEqual(knicken.verformung.kriechzahl, 2.0)
+
+    def test_mit_kriechen_nennt_die_herleitung_die_annahme(self):
+        _, _, loesung = gerechnet()
+        self.assertIn(KRIECHEN["mit"], text(loesung))
+        self.assertNotIn(KRIECHEN["ohne"], text(loesung))
+
+    def test_ohne_kriechen_sagt_sie_es_auch(self):
+        _, _, loesung = gerechnet(verformung=KnickVerformungswahl(kriechzahl=0.0))
+        self.assertIn(KRIECHEN["ohne"], text(loesung))
+        self.assertNotIn(KRIECHEN["mit"], text(loesung))
+
+    def test_das_fenster_liest_dieselben_saetze(self):
+        self.assertEqual(katalog()["knicken"]["kriechen"], KRIECHEN)
 
 
 class TestDatei(unittest.TestCase):

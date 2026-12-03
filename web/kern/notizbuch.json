@@ -9705,6 +9705,7 @@
       "kurz": "Nachweis am verformten System.",
       "stichworte": [
         "verformungswahl",
+        "kriechsatz",
         "Knickfall",
         "Knickfall.kennung",
         "Durchlauf",
@@ -9714,6 +9715,7 @@
         "schiefstellung",
         "Knickstab",
         "Knickverfahren",
+        "Knickverfahren.protokoll_kriechen",
         "Knickverfahren._m_rd_symbol",
         "Knickverfahren._gleichgewicht",
         "Knickverfahren._grenzkraft",

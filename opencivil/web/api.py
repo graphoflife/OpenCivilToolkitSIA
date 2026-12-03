@@ -40,6 +40,7 @@ from opencivil.material.holz import REFERENZ_ETA_T, STOSSARTIG, TABELLE_4, Feuch
 from opencivil.material.betonstahl import STAHLSORTEN
 from opencivil.material.spannstahl import Erzeugnis, Erzeugnisart
 from opencivil.nachweis.biegung_normalkraft import Erfuellungsart
+from opencivil.nachweis.knicken import KRIECHEN
 from opencivil.nachweis.qa_blechverbund import EINE_RICHTUNG
 from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.projekt import BAUTEILE, Aufbau
@@ -280,6 +281,9 @@ def katalog() -> dict:
                    "erzeugnisquelle": a.erzeugnisquelle}
             for name, a in MATERIALARTEN.items()
         },
+        # Der graue Satz zum Kriechen im Fenster des Knickens, je nachdem, ob
+        # φ über null ist -- derselbe Wortlaut wie in der Herleitung.
+        "knicken": {"kriechen": dict(KRIECHEN)},
         "erfuellungsarten": [
             {"wert": a.value, "beschriftung": a.beschriftung} for a in Erfuellungsart
         ],

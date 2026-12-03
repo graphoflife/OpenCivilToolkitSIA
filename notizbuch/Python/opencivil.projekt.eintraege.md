@@ -1,5 +1,5 @@
 ---
-erzeugt: eb12323a995e
+erzeugt: 94719abbece8
 art: modul
 tags: [modul]
 ---
@@ -511,8 +511,11 @@ Die Stahlspannungen: praezise, mit charakteristischen Werten – die Rechenarten
 class KnickVerformungswahl(RechenwahlEintrag)
 ```
 
-Die Ausmitte e_2d beim Knicken: nur praezise ohne Vereinfachung.
+Die Ausmitte e_2d beim Knicken: nur praezise ohne Vereinfachung, Vorgabe
+φ = 2 ([[opencivil.nachweis.knicken#Konstanten|KRIECHZAHL]], Benutzer,
+2026-12-03).
 
+- `kriechzahl: float = bereich(KNICK_KRIECHZAHL, heisst='Kriechzahl φ', ab=0.0)`
 - `rechenarten: Dict[str, Rechenart] = je_material(Rechenart.PARABEL, VERFORMUNGSARTEN)`
 
 ### KnickWiderstandswahl
@@ -650,6 +653,7 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]
+- [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.nachweis.verformung]]

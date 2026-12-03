@@ -1,5 +1,5 @@
 ---
-erzeugt: b5579ae78312
+erzeugt: b0c3d556ffcd
 art: modul
 tags: [modul]
 ---
@@ -133,6 +133,14 @@ Die Wahl der Verformung, mit `E_cd = E_cm / gamma_cE`: ein Druckglied
 mit Einfluessen 2. Ordnung verformt sich mit dem Bemessungswert des
 Moduls (SIA 262:2025, 4.2.1.17, Regelwert gamma_cE = 1.2). Bis 2026-11-14
 rechnete es mit `E_cm`, also 20 % zu steif.
+
+### kriechsatz
+
+```python
+def kriechsatz(kriechzahl: float) -> str
+```
+
+Der Satz zum Kriechen beim Knicken, je nachdem, ob es angesetzt ist.
 
 ### Knickfall
 
@@ -270,6 +278,14 @@ der Querschnitt das Moment zweiter Ordnung aufnimmt.
 
 - `THEMA = 'Knicken'`
 - `ART = 'K'`
+
+#### Knickverfahren.protokoll_kriechen
+
+```python
+def protokoll_kriechen(self, p: Protokoll) -> None
+```
+
+Was zum Kriechen gilt – als Annahme, ob es angesetzt ist oder nicht.
 
 #### Knickverfahren._m_rd_symbol
 
@@ -412,7 +428,8 @@ Mit der Linie der Tragsicherheit: was das Knicken waehlt und woher sein Widersta
 ## Konstanten
 
 - `REFERENZ = 'SIA 262:2025, 4.3.7'` – Wo der Nachweis am verformten System steht – fuer ihn als Ganzes und fuer den Erfuellungsgrad jedes Falls.
-- `VERFORMUNG = Rechenwahl(arten=Rechenarten.alle(Rechenart.PARABEL))` – Die Vorgaben der beiden Wahlen – siehe Dateikopf.
+- `KRIECHZAHL = 2.0` – Die Kriechzahl der Verformung, wo nichts anderes gewählt ist (Benutzer, 2026-12-03): SIA 262:2025, 4.3.7.2 verlangt das Kriechen beim Druckglied. Bis dahin galt φ = 0, auf der unsicheren Seite. Was zum Kriechen gilt, sagt die Herleitung immer ([[opencivil.nachweis.knicken#Konstanten|KRIECHEN]]).
+- `VERFORMUNG = Rechenwahl(kriechzahl=KRIECHZAHL, arten=Rechenarten.alle(Rechenart.PA…` – Die Vorgaben der beiden Wahlen – siehe Dateikopf.
 - `WIDERSTAND = Rechenwahl(arten=Rechenarten.alle(Rechenart.BLOCK))`
 - `DURCHLAEUFE = 40` – Groesste Zahl an Durchlaeufen der Ausmitten-Iteration.
 - `SCHRANKE = 0.0001` – Wann die Iteration als eingelaufen gilt – Aenderung des Moments.
@@ -420,6 +437,7 @@ Mit der Linie der Tragsicherheit: was das Knicken waehlt und woher sein Widersta
 - `OBERGRENZE = 64.0` – Wie weit die Suche nach oben gehen darf, als Vielfaches von \|N_Ed\|. Wer einen Stab mit alpha_eff > 64 baut, hat kein Knickproblem.
 - `ALPHA_UNTEN = 1.0 / 300.0` – Riegel der Schiefstellung, SIA 262:2025, 4.1.3.2.3, (17).
 - `ALPHA_OBEN = 1.0 / 200.0`
+- `KRIECHEN = {'ohne': 'Ohne Kriechen gerechnet, φ = 0: SIA 262:2025, 4.3.7.2 verla…` – Was beim Knicken zum Kriechen dasteht – immer, mit oder ohne (Benutzer, 2026-12-03: Vorgabe φ = 2, «aber mit Hinweis so oder so»). Dieselben Sätze in der Herleitung ([[opencivil.nachweis.knicken#Knickverfahren.protokoll_kriechen|Knickverfahren.protokoll_kriechen]]) und grau im Fenster des Knickens (`katalog.knicken.kriechen`). SIA 262:2025, 4.3.7.2, 3.1.2.5.1 und 3.1.2.6.2 am Scan geprüft.
 - `VERFORMUNG_NACH_WAHL = 'Die Verformung rechnet präzise, mit der Parabel und mit dem Bemessun…` – Warum die Wahl der Verformung zaehlt – fuer jeden Knicknachweis derselbe Satz.
 
 ## Braucht
@@ -443,6 +461,8 @@ Mit der Linie der Tragsicherheit: was das Knicken waehlt und woher sein Widersta
 - [[opencivil.nachweis.qa_knicken]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
+- [[opencivil.projekt.eintraege]]
+- [[opencivil.web.api]]
 
 ## Formeln aus diesem Modul
 
