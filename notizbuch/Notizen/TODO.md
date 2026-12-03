@@ -1026,13 +1026,6 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       je Aufbau (11 ms). Vorschlag: den Befund über Anfragen hinweg merken,
       unter dem Abdruck des Systems, wie `SPEICHER` in `web/dienst.py` –
       der Aufbau bekäme ihn vom Dienst. Vorläufig: wie es ist.
-- [ ] **Die Farben der Diagramme stehen im JavaScript.** Seit 2026-12-03
-      liest jedes Bild das Weiss, die Schrift, das Blau und den Beton aus
-      dem Stil (`stilfarbe`). Was keinen Namen im Stil hat, steht weiter je
-      Bild als Konstante: das Gitter, die Teilung, Zug und Druck im
-      Spannungsbild, das Grau der Vergleichslinien (#8895a8, dreimal
-      gleich), die Farben, mit denen ein Skript zeichnet (`zeichnen.js`).
-      Vorschlag, falls es stört: eine Gruppe «Diagramme» im Stil.
 - [ ] **Bericht: die Baustoffe stehen verstreut.** Ein Baustoff steht im
       Bericht dort, wo eine Rechnung ihn zum ersten Mal braucht. Im
       Startbeispiel kommen «Beton: C30/37» und «Betonstahl: B500B» nach

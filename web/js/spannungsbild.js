@@ -42,13 +42,16 @@ const RAND = { oben: 22, rechts: 22, unten: 46, links: 74 };
 /** Wo das Feld der Dehnung endet und das der Spannung beginnt. */
 const TEILUNG_FELDER = 384;
 
-const ZUG = '#b3261e';
-const DRUCK = '#1d4ed8';
-const STAHL = '#b45309';
-const NULLLINIE = '#16794a';
-const LINIE = '#16794a';
-const VERGLEICH = '#8895a8';
-const SCHRIFT = '#1a1f27';
+/**
+ * Die Farben des Bilds aus dem Stil, gelesen, wenn es gezeichnet wird. Die
+ * Nulllinie hat die Farbe der Kurve.
+ */
+function farben() {
+  return {
+    zug: stilfarbe('zug'), druck: stilfarbe('druck'), stahl: stilfarbe('stahl'),
+    kurve: stilfarbe('kurve'), vergleich: stilfarbe('schrift-zart'),
+  };
+}
 
 /** So weit reicht der Wertebereich über den grössten Wert hinaus: Platz für seine Zahl. */
 const SPIELRAUM = 1.25;
@@ -82,7 +85,7 @@ function mitEinheit(wert, stellen, einheit) {
 /** Ein Text im Diagramm, als Formel gesetzt, mit weissem Hof. */
 function beschriftung(attribute, inhalt) {
   return formelText(svgEl('text', {
-    'font-size': SCHRIFTGROESSE, fill: SCHRIFT, ...hof(), ...attribute,
+    'font-size': SCHRIFTGROESSE, fill: stilfarbe('schrift'), ...hof(), ...attribute,
   }), inhalt);
 }
 
@@ -100,7 +103,8 @@ function mitTitel(knoten, text) {
 
 /** Die gefüllte Fläche zwischen Nulllinie und Verlauf -- Druck und Zug getrennt. */
 function verlauf(daten, x, y, punkte, hol) {
-  for (const [vorzeichen, farbe] of [[-1, DRUCK], [1, ZUG]]) {
+  const ton = farben();
+  for (const [vorzeichen, farbe] of [[-1, ton.druck], [1, ton.zug]]) {
     const teil = punkte.map((p) => (Math.sign(hol(p)) === vorzeichen ? hol(p) : 0));
     if (!teil.some((w) => w !== 0)) continue;
     const ecken = punkte.map((p, i) => `${x(teil[i]).toFixed(1)},${y(p.z).toFixed(1)}`);
@@ -152,6 +156,7 @@ function anschreiben(daten, x, feld, zettel, stellen) {
 function hoehenfeld(bild, {
   breite, rand, titel, hol, stahlHol, stellen, einheit, links, raender, werkstoff,
 }) {
+  const ton = farben();
   // Um null herum aufgespannt: eine Spannungsverteilung ohne sichtbare
   // Nulllinie sagt nicht, wo Druck aufhört und Zug anfängt.
   const werte = [...bild.flaeche.map(hol), ...bild.stahl.map(stahlHol)];
@@ -175,11 +180,11 @@ function hoehenfeld(bild, {
   if (bild.nulllinie !== null && bild.nulllinie !== undefined) {
     daten.append(svgEl('line', {
       x1: feld.links, y1: y(bild.nulllinie), x2: feld.rechts, y2: y(bild.nulllinie),
-      stroke: NULLLINIE, 'stroke-width': 1.4, 'stroke-dasharray': '6 4',
+      stroke: ton.kurve, 'stroke-width': 1.4, 'stroke-dasharray': '6 4',
     }));
     if (!links) {
       daten.append(beschriftung({
-        x: feld.rechts - 4, y: y(bild.nulllinie) - 5, 'text-anchor': 'end', fill: NULLLINIE,
+        x: feld.rechts - 4, y: y(bild.nulllinie) - 5, 'text-anchor': 'end', fill: ton.kurve,
       }, `x = ${bild.nulllinie.toFixed(0)} mm`));
     }
   }
@@ -187,17 +192,17 @@ function hoehenfeld(bild, {
   for (const lage of bild.stahl) {
     const wert = stahlHol(lage);
     daten.append(svgEl('line', {
-      x1: x(0), y1: y(lage.z), x2: x(wert), y2: y(lage.z), stroke: STAHL, 'stroke-width': 2.4,
+      x1: x(0), y1: y(lage.z), x2: x(wert), y2: y(lage.z), stroke: ton.stahl, 'stroke-width': 2.4,
     }));
     daten.append(mitTitel(svgEl('circle', {
-      cx: x(wert), cy: y(lage.z), r: 4.5, fill: STAHL, stroke: stilfarbe('flaeche'), 'stroke-width': 1.5,
+      cx: x(wert), cy: y(lage.z), r: 4.5, fill: ton.stahl, stroke: stilfarbe('flaeche'), 'stroke-width': 1.5,
     }), `${lage.name || `${lage.nummer}. Lage`} – ${lage.a_s.toFixed(0)} mm², z = ${lage.z.toFixed(0)} mm\n`
       + `ε = ${lage.eps.toFixed(3)} ‰, σ = ${lage.sigma.toFixed(0)} N/mm²\n`
       + `F = ${lage.kraft.toFixed(1)} kN`));
   }
 
   // Die Fläche am Rand: zuoberst knapp unter, zuunterst knapp über der Kante.
-  const randfarbe = (w) => (w < 0 ? DRUCK : w > 0 ? ZUG : VERGLEICH);
+  const randfarbe = (w) => (w < 0 ? ton.druck : w > 0 ? ton.zug : ton.vergleich);
   const kopf = bild.flaeche[0];
   const fuss = bild.flaeche[bild.flaeche.length - 1];
   for (const [p, wo] of [[kopf, raender[0]], [fuss, raender[1]]]) {
@@ -210,7 +215,7 @@ function hoehenfeld(bild, {
     { wert: hol(kopf), punkt: y(0), soll: y(0) + 12, farbe: randfarbe(hol(kopf)) },
     { wert: hol(fuss), punkt: y(bild.h), soll: y(bild.h) - 4, farbe: randfarbe(hol(fuss)) },
     ...bild.stahl.map((lage) => ({
-      wert: stahlHol(lage), punkt: y(lage.z), soll: y(lage.z) + 4, farbe: STAHL,
+      wert: stahlHol(lage), punkt: y(lage.z), soll: y(lage.z) + 4, farbe: ton.stahl,
     })),
   ], stellen);
   return svg;
@@ -225,6 +230,7 @@ function hoehenfeld(bild, {
  * und die Bewehrungslagen nur, wo es welche gibt.
  */
 function verteilungsbild(bild, raender, werkstoff) {
+  const ton = farben();
   const svg = svgEl('svg', {
     class: 'mn', xmlns: NR, viewBox: `0 0 ${BREITE} ${HOEHE}`, role: 'img',
     'aria-label': 'Dehnung und Spannung über die Höhe',
@@ -245,10 +251,10 @@ function verteilungsbild(bild, raender, werkstoff) {
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [flaeche(DRUCK), `Druck im ${werkstoff}`],
-      [flaeche(ZUG), `Zug im ${werkstoff}`],
-      ...(bild.stahl.length ? [[punkt(STAHL), 'Bewehrungslage']] : []),
-      [strich(NULLLINIE, { muster: '6 4', breite: 1.6 }), 'Nulllinie'],
+      [flaeche(ton.druck), `Druck im ${werkstoff}`],
+      [flaeche(ton.zug), `Zug im ${werkstoff}`],
+      ...(bild.stahl.length ? [[punkt(ton.stahl), 'Bewehrungslage']] : []),
+      [strich(ton.kurve, { muster: '6 4', breite: 1.6 }), 'Nulllinie'],
     ]),
   ]);
 }
@@ -343,7 +349,7 @@ function eckenAnschreiben(daten, feld, ecken) {
       daten.append(beschriftung({
         x: k.x, y: k.y + i * ZEILE, 'text-anchor': k.seite > 0 ? 'start' : 'end',
         'font-size': i ? SCHRIFTGROESSE - 1 : SCHRIFTGROESSE, 'font-weight': i ? 400 : 600,
-        fill: i ? SCHRIFT : farbe,
+        fill: i ? stilfarbe('schrift') : farbe,
       }, zeile));
     });
   }
@@ -381,19 +387,20 @@ function zug(daten, punkte, px, py, { farbe, breite, muster = null }) {
  * nannte die Legende Riss und Fliessbeginn auch, wo die Linie keine hatte.
  */
 function linienlegende(k, kennwert, werkstoff) {
+  const ton = farben();
   const K = k.groessen.kraft.zeichen;
   const riss = k.riss !== null;
   return legende([
-    [strich(LINIE), riss
+    [strich(ton.kurve), riss
       ? 'Querschnitt: ungerissen bis zum Riss, darüber gerissen (ohne Zugversteifung)'
       : `Querschnitt aus ${werkstoff} – ohne Beton reisst er nicht`],
     ...(riss ? [
-      [strich(VERGLEICH, { muster: '6 4', breite: 1.4 }), 'ungerissen (I), bis zum Riss'],
-      [strich(VERGLEICH, { muster: '2 3', breite: 1.4 }), 'immer gerissen, ohne f_ct (II)'],
+      [strich(ton.vergleich, { muster: '6 4', breite: 1.4 }), 'ungerissen (I), bis zum Riss'],
+      [strich(ton.vergleich, { muster: '2 3', breite: 1.4 }), 'immer gerissen, ohne f_ct (II)'],
     ] : []),
-    ...(k.sprung ? [[punkt(ZUG, { hohl: true }), 'Riss']] : []),
-    ...(k.fliessen ? [[punkt(STAHL, { hohl: true }), `${K}_y: Fliessbeginn`]] : []),
-    [punkt(LINIE, { hohl: true }), riss
+    ...(k.sprung ? [[punkt(ton.zug, { hohl: true }), 'Riss']] : []),
+    ...(k.fliessen ? [[punkt(ton.stahl, { hohl: true }), `${K}_y: Fliessbeginn`]] : []),
+    [punkt(ton.kurve, { hohl: true }), riss
       ? `${K}_${kennwert}: Ende der Linie, der Widerstand – wie in der Tragsicherheit, `
         + 'wenn sie gleich wählt'
       : `${K}_${kennwert}: Ende der Linie – eine Faser erreicht ihre Grenzdehnung`],
@@ -408,6 +415,7 @@ function linienlegende(k, kennwert, werkstoff) {
  * Beton die eine Linie bis zum Bruch, ohne Riss und ohne Gestricheltes.
  */
 function linienbild(fall) {
+  const ton = farben();
   const k = fall.kurve;
   const { kraft: K, verformung: V } = k.groessen;
   const ende = k.punkte[k.punkte.length - 1];
@@ -427,10 +435,10 @@ function linienbild(fall) {
   };
   const kraft = (p) => y(p.kraft);
   zug(daten, k.punkte, wert((p) => p.verformung_I), kraft,
-    { farbe: VERGLEICH, breite: 1.4, muster: '6 4' });
+    { farbe: ton.vergleich, breite: 1.4, muster: '6 4' });
   zug(daten, k.punkte, wert((p) => p.verformung_II), kraft,
-    { farbe: VERGLEICH, breite: 1.4, muster: '2 3' });
-  zug(daten, k.punkte, wert((p) => p.verformung), kraft, { farbe: LINIE, breite: 2.4 });
+    { farbe: ton.vergleich, breite: 1.4, muster: '2 3' });
+  zug(daten, k.punkte, wert((p) => p.verformung), kraft, { farbe: ton.kurve, breite: 2.4 });
 
   const v = (w) => mitEinheit(w, V.stellen, V.einheit);
   const f = (w) => mitEinheit(w, 1, K.einheit);
@@ -442,7 +450,7 @@ function linienbild(fall) {
   // sie bis zum Bruch reicht, sagt der Kern (`am_bruch`).
   if (ende && k.bruch) {
     ecken.push({
-      px: x(ende.verformung), py: y(ende.kraft), farbe: LINIE,
+      px: x(ende.verformung), py: y(ende.kraft), farbe: ton.kurve,
       zeilen: k.am_bruch
         ? [`${K.zeichen}_{${kennwert}} = ${f(k.bruch.kraft)}`,
           `${mitIndex(V, 'u')} = ${v(k.bruch.verformung)}`, k.bruch.massgebend]
@@ -455,7 +463,7 @@ function linienbild(fall) {
   // Widerstand der Tragsicherheit bei derselben Rechenwahl.
   if (k.fliessen) {
     ecken.push({
-      px: x(k.fliessen.verformung), py: y(k.fliessen.kraft), farbe: STAHL,
+      px: x(k.fliessen.verformung), py: y(k.fliessen.kraft), farbe: ton.stahl,
       zeilen: [`${K.zeichen}_{y} = ${f(k.fliessen.kraft)}`,
         `${mitIndex(V, 'y')} = ${v(k.fliessen.verformung)}`],
     });
@@ -463,10 +471,10 @@ function linienbild(fall) {
   // Der Riss: ein Punkt vor dem waagrechten Stück, der Name an seinem Ende.
   if (k.sprung) {
     daten.append(svgEl('circle', {
-      cx: x(k.sprung.vor), cy: y(k.sprung.kraft), r: 3, fill: ZUG,
+      cx: x(k.sprung.vor), cy: y(k.sprung.kraft), r: 3, fill: ton.zug,
     }));
     ecken.push({
-      px: x(k.sprung.nach), py: y(k.sprung.kraft), farbe: ZUG,
+      px: x(k.sprung.nach), py: y(k.sprung.kraft), farbe: ton.zug,
       zeilen: [`${K.zeichen}_{Riss} = ${f(k.sprung.kraft)}`,
         `${V.zeichen} = ${zahl(k.sprung.vor, V.stellen)} → ${v(k.sprung.nach)}`],
     });
@@ -485,6 +493,7 @@ function linienbild(fall) {
  * dem Riss, beim Fliessbeginn und am Ende.
  */
 function modulbild(fall) {
+  const ton = farben();
   const k = fall.kurve;
   const { kraft: K, modul: M } = k.groessen;
   const werte = k.punkte.flatMap((p) => [p.modul, p.modul_I, p.modul_II])
@@ -501,10 +510,10 @@ function modulbild(fall) {
   };
   const kraft = (p) => x(p.kraft);
   zug(daten, k.punkte, kraft, modul((p) => p.modul_I),
-    { farbe: VERGLEICH, breite: 1.4, muster: '6 4' });
+    { farbe: ton.vergleich, breite: 1.4, muster: '6 4' });
   zug(daten, k.punkte, kraft, modul((p) => p.modul_II),
-    { farbe: VERGLEICH, breite: 1.4, muster: '2 3' });
-  zug(daten, k.punkte, kraft, modul((p) => p.modul), { farbe: LINIE, breite: 2.4 });
+    { farbe: ton.vergleich, breite: 1.4, muster: '2 3' });
+  zug(daten, k.punkte, kraft, modul((p) => p.modul), { farbe: ton.kurve, breite: 2.4 });
 
   const f = (wert) => mitEinheit(wert, 1, K.einheit);
   // Ein Modul mit seinem Vielfachen des Bezugs, beides aus dem Kern: an den
@@ -519,7 +528,7 @@ function modulbild(fall) {
   // Das Ende zuerst: es steht am Rand, und die anderen weichen ihm aus.
   if (ende && k.bruch) {
     ecken.push({
-      px: x(ende.kraft), py: y(ende.modul), farbe: LINIE,
+      px: x(ende.kraft), py: y(ende.modul), farbe: ton.kurve,
       zeilen: k.am_bruch
         ? [`${K.zeichen}_{${kennwert}} = ${f(k.bruch.kraft)}`, `E_{eq} = ${e(amPunkt(ende))}`,
           k.bruch.massgebend]
@@ -528,7 +537,7 @@ function modulbild(fall) {
   }
   if (k.fliessen && k.fliessen.modul !== null) {
     ecken.push({
-      px: x(k.fliessen.kraft), py: y(k.fliessen.modul.wert), farbe: STAHL,
+      px: x(k.fliessen.kraft), py: y(k.fliessen.modul.wert), farbe: ton.stahl,
       zeilen: [`${K.zeichen}_{y} = ${f(k.fliessen.kraft)}`,
         `E_{eq} = ${e(k.fliessen.modul)}`],
     });
@@ -537,12 +546,12 @@ function modulbild(fall) {
   // danach -- jede mit ihrem Modul.
   if (k.sprung && k.sprung.vor !== null && k.sprung.nach !== null) {
     ecken.push({
-      px: x(k.sprung.kraft), py: y(k.sprung.nach.wert), farbe: ZUG,
+      px: x(k.sprung.kraft), py: y(k.sprung.nach.wert), farbe: ton.zug,
       zeilen: [`${K.zeichen}_{Riss} = ${f(k.sprung.kraft)}`,
         `E_{eq,II} = ${e(k.sprung.nach)}`],
     });
     ecken.push({
-      px: x(k.sprung.kraft), py: y(k.sprung.vor.wert), farbe: ZUG,
+      px: x(k.sprung.kraft), py: y(k.sprung.vor.wert), farbe: ton.zug,
       zeilen: [`E_{eq,I} = ${e(k.sprung.vor)}`],
     });
   }
@@ -551,7 +560,7 @@ function modulbild(fall) {
   if (anfang && anfang !== ende) {
     ecken.push({
       px: x(anfang.kraft), py: y(anfang.modul),
-      farbe: anfang.gerissen || k.riss === null ? LINIE : VERGLEICH,
+      farbe: anfang.gerissen || k.riss === null ? ton.kurve : ton.vergleich,
       zeilen: [`${K.zeichen} = ${f(anfang.kraft)}`, `E_{eq} = ${e(amPunkt(anfang))}`],
     });
   }

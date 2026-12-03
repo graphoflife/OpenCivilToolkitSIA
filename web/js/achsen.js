@@ -23,11 +23,6 @@ import { el, stilfarbe, svgEl } from './dom.js';
 
 export const NR = 'http://www.w3.org/2000/svg';
 
-const GITTER = '#e6e9ee';
-const NULLLINIE = '#b8c0cc';
-const TEILUNG = '#5c6773';
-const TITEL = '#1a1f27';
-const RAHMEN = '#8895a8';
 /** Wie weit ein Strich der Teilung ohne Gitter aus dem Rahmen ragt. */
 const STRICH = 4;
 
@@ -169,11 +164,16 @@ export function achsenkreuz({
   const y = (v) => feld.oben + (1 - (v - y0) / ((y1 - y0) || 1)) * feldHoehe;
 
   const svg = svgEl('svg', { ...attribute, viewBox: `0 0 ${breite} ${hoehe}` });
+  // Die Achsen nehmen die Farben der Tabellen (Benutzer, 2026-12-03).
+  const ton = {
+    rahmen: stilfarbe('schrift-zart'), gitter: stilfarbe('linie'), teilung: stilfarbe('schrift-matt'),
+    nulllinie: stilfarbe('rand-stark'), titel: stilfarbe('schrift'),
+  };
 
   if (rahmen) {
     svg.append(svgEl('rect', {
       x: feld.links, y: feld.oben, width: feldBreite, height: feldHoehe,
-      fill: 'none', stroke: RAHMEN, 'stroke-width': 1,
+      fill: 'none', stroke: ton.rahmen, 'stroke-width': 1,
     }));
   }
 
@@ -184,8 +184,8 @@ export function achsenkreuz({
     // `nurStriche`, ein kurzer Strich aus dem Rahmen. Bis 2026-11-20 las das
     // hier niemand, und `plt.grid(False)` liess das Gitter stehen.
     const linie = (achse, ganz, kurz) => svgEl('line', achse.teilung.nurStriche
-      ? { ...kurz, stroke: RAHMEN, 'stroke-width': 1 }
-      : { ...ganz, stroke: GITTER, 'stroke-width': 1 });
+      ? { ...kurz, stroke: ton.rahmen, 'stroke-width': 1 }
+      : { ...ganz, stroke: ton.gitter, 'stroke-width': 1 });
     if (xAchse.teilung) {
       for (const v of striche(xAchse.bereich, xAchse.teilung)) {
         gitter.append(linie(xAchse,
@@ -193,7 +193,7 @@ export function achsenkreuz({
           { x1: x(v), y1: feld.unten, x2: x(v), y2: feld.unten + STRICH }));
         gitter.append(text(format(xAchse)(v), {
           x: x(v), y: feld.unten + schrift.teilung + 5, 'text-anchor': 'middle',
-          'font-size': schrift.teilung, fill: TEILUNG,
+          'font-size': schrift.teilung, fill: ton.teilung,
         }));
       }
     }
@@ -204,7 +204,7 @@ export function achsenkreuz({
           { x1: feld.links - STRICH, y1: y(v), x2: feld.links, y2: y(v) }));
         gitter.append(text(format(yAchse)(v), {
           x: feld.links - 8, y: y(v) + 4, 'text-anchor': 'end',
-          'font-size': schrift.teilung, fill: TEILUNG,
+          'font-size': schrift.teilung, fill: ton.teilung,
         }));
       }
     }
@@ -216,13 +216,13 @@ export function achsenkreuz({
   if (yAchse.null && umfasstNull(yAchse.bereich)) {
     svg.append(svgEl('line', {
       x1: feld.links, y1: y(0), x2: feld.rechts, y2: y(0),
-      stroke: NULLLINIE, 'stroke-width': 1.5,
+      stroke: ton.nulllinie, 'stroke-width': 1.5,
     }));
   }
   if (xAchse.null && umfasstNull(xAchse.bereich)) {
     svg.append(svgEl('line', {
       x1: x(0), y1: feld.oben, x2: x(0), y2: feld.unten,
-      stroke: NULLLINIE, 'stroke-width': 1.5,
+      stroke: ton.nulllinie, 'stroke-width': 1.5,
     }));
   }
 
@@ -230,7 +230,7 @@ export function achsenkreuz({
   svg.append(daten);
 
   // Die Titel als Formel: «χ [1/m]», «M_Ed [kNm]».
-  const titel = { 'text-anchor': 'middle', 'font-size': schrift.titel, fill: TITEL, 'font-weight': 600 };
+  const titel = { 'text-anchor': 'middle', 'font-size': schrift.titel, fill: ton.titel, 'font-weight': 600 };
   if (xAchse.titel) {
     svg.append(formelText(svgEl('text', {
       ...titel, x: feld.links + feldBreite / 2, y: hoehe - 8,

@@ -16,8 +16,6 @@ import { achsenkreuz, legende, NR, strich } from './achsen.js';
 import { hakenSchalter } from './bausteine.js';
 import { el, stilfarbe, svgEl } from './dom.js';
 
-/** Farbe der zweiten Linie -- grün, wie für den Spannungsblock verlangt. */
-const GRUEN = '#16794a';
 
 /**
  * Schiebt Beschriftungen so weit auseinander, dass sie sich nicht überdecken.
@@ -66,6 +64,8 @@ export function beschriftungenEntzerren(zettel, abstand, oben, unten) {
  * durch den Nullpunkt.
  */
 export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}) {
+  // Die zweite Linie in der Farbe der Kurve: grün, wie für den Spannungsblock verlangt.
+  const zweiteFarbe = stilfarbe('kurve');
   const punkte = gesetz.punkte || [];
   if (!punkte.length) return el('div.leer', { text: 'Keine Kurve vorhanden.' });
 
@@ -97,7 +97,7 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
   if (zweite.length) {
     daten.append(svgEl('polyline', {
       points: zweite.map((p) => `${x(p.eps).toFixed(2)},${y(p.sigma).toFixed(2)}`).join(' '),
-      fill: 'none', stroke: GRUEN, 'stroke-width': 2,
+      fill: 'none', stroke: zweiteFarbe, 'stroke-width': 2,
       'stroke-linejoin': 'miter', 'stroke-linecap': 'butt',
     }));
   }
@@ -113,7 +113,7 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
   for (const marke of gesetz.marken || []) {
     daten.append(svgEl('line', {
       x1: x(marke.eps), y1: y(0), x2: x(marke.eps), y2: y(marke.sigma),
-      stroke: '#8895a8', 'stroke-width': 1, 'stroke-dasharray': '3 3',
+      stroke: stilfarbe('schrift-zart'), 'stroke-width': 1, 'stroke-dasharray': '3 3',
     }));
     daten.append(svgEl('circle', {
       cx: x(marke.eps), cy: y(marke.sigma), r: 3.2,
@@ -135,7 +135,7 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
     title: gesetz.zweite.beschreibung || '',
   }, [
     hakenSchalter(zeigeZweite, (an) => beiUmschalten?.(an), gesetz.zweite.titel),
-    strich(GRUEN, { breite: 2 }),
+    strich(zweiteFarbe, { breite: 2 }),
     el('span', { text: gesetz.zweite.titel }),
   ]);
 

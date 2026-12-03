@@ -130,6 +130,9 @@
   /* Beide Tragrichtungen zugleich -- und die Bügel, die quer zu beiden
      tragen: ein leuchtendes Violett. */
   --beide:        #8b5cf6;
+  /* Dasselbe Violett in der tiefen Fassung: die Pfeile des Schubflusses in
+     den Wänden eines Querschnitts. */
+  --beide-tief:   #5b3fb8;
   /* Die Schnittkräfte einer Decke in Farbe: positiv rot, negativ blau, null
      weiss. Nicht das Rot eines Fehlers: ein positives Moment ist keiner. */
   --feld-plus:    #e03131;
@@ -143,6 +146,29 @@
      kleinsten ist, nach oben weiss. Kein Rot: ein kleines F ist noch kein
      Fehler, erst eines unter γ_R. */
   --suchfeld:     #f08c00;
+
+  /* Die Diagramme (Benutzer, 2026-12-03). Ihre Achsen nehmen die Farben der
+     Tabellen: das Gitter --linie, die Nulllinie --rand-stark, Teilung und
+     Titel --schrift-matt und --schrift, der Rahmen und was nur Vergleich
+     ist --schrift-zart. Eigene Farben haben die Linien, die etwas sagen.
+     Der Widerstand, gegen den nachgewiesen wird: die Resistenzlinie der
+     Platte, die Bruchzustände einer Analyse, V_Rd,s der Bügel. */
+  --widerstand:   #1f5fa8;
+  /* Druck und Zug im Querschnitt: die Druckzone, die Spannungen im
+     Werkstoff. Ein gezogener Stab nimmt --stahl, mit dem tiefen Rand. */
+  --druck:        #1d4ed8;
+  --zug:          #b3261e;
+  --stahl-tief:   #7a3d14;
+  /* Die Kurve eines Querschnitts und ihre Nulllinie, die zweite Linie eines
+     Baustoffs: grün, wie für den Spannungsblock verlangt. */
+  --kurve:        #16794a;
+  /* Die eigene Linie des Knickens, wenn es anders wählt als die
+     Tragsicherheit; V_Rd,c der Druckdiagonale. */
+  --knicklinie:   #9a5b13;
+  --druckdiagonale: #c96a1b;
+  /* Die Linien eines Skripts ohne eigene Farbe, der Reihe nach wie bei
+     matplotlib: eine Liste, `zeichnen.js` teilt sie. */
+  --reihe: #1f77b4 #ff7f0e #2ca02c #d62728 #9467bd #8c564b #e377c2 #7f7f7f #bcbd22 #17becf;
 
   /* Akzent der Zwischenüberschriften. Eigene Variable, weil die Farben oben
      je eine Bedeutung tragen (Beton, Betonstahl, Platte) -- eine davon hier

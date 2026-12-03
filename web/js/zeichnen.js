@@ -12,14 +12,10 @@
  */
 
 import { achsenkreuz, schrittweite } from './achsen.js';
-import { el, svgEl } from './dom.js';
+import { el, stilfarbe, svgEl } from './dom.js';
 
 const BREITE = 560;
 const HOEHE = 340;
-
-/** Die Farben der Reihen ohne eigene -- dieselbe Folge wie bei matplotlib. */
-const FARBEN = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd',
-  '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'];
 
 const STRICHMUSTER = { '--': '6 4', ':': '1.5 3', '-.': '6 3 1.5 3' };
 
@@ -77,7 +73,7 @@ function legende(reihen, feld) {
   const g = svgEl('g', { transform: `translate(${feld.rechts - breite - 8} ${feld.oben + 8})` });
   g.append(svgEl('rect', {
     width: breite, height: benannt.length * zeilen + 6, rx: 4,
-    fill: 'rgba(255,255,255,.88)', stroke: '#d4d9e1',
+    fill: stilfarbe('flaeche'), 'fill-opacity': 0.88, stroke: stilfarbe('rand'),
   }));
   benannt.forEach((r, i) => {
     const mitte = 11 + i * zeilen;
@@ -92,7 +88,7 @@ function legende(reihen, feld) {
       }
       if (r.marke) g.append(marke(r.marke, [12, mitte], 6, r.farbe));
     }
-    const text = svgEl('text', { x: 24, y: mitte + 4, 'font-size': 11, fill: '#1a1f27' });
+    const text = svgEl('text', { x: 24, y: mitte + 4, 'font-size': 11, fill: stilfarbe('schrift') });
     text.textContent = r.name;
     g.append(text);
   });
@@ -106,7 +102,9 @@ function legende(reihen, feld) {
 export function bildZeichnen(bild) {
   // Jede Reihe mit ihrer Farbe -- die ohne eigene der Reihe nach.
   let naechste = 0;
-  const reihen = bild.reihen.map((r) => ({ ...r, farbe: r.farbe || FARBEN[naechste++ % FARBEN.length] }));
+  // Die Farben der Reihen ohne eigene, aus dem Stil: dieselbe Folge wie bei matplotlib.
+  const farben = stilfarbe('reihe').split(/\s+/);
+  const reihen = bild.reihen.map((r) => ({ ...r, farbe: r.farbe || farben[naechste++ % farben.length] }));
   const balken = reihen.filter((r) => r.art === 'balken');
 
   const alleX = reihen.flatMap((r) => r.x);
@@ -139,7 +137,7 @@ export function bildZeichnen(bild) {
   if (bild.titel) {
     const titel = svgEl('text', {
       x: (feld.links + feld.rechts) / 2, y: 18, 'text-anchor': 'middle',
-      'font-size': 13, 'font-weight': 600, fill: '#1a1f27',
+      'font-size': 13, 'font-weight': 600, fill: stilfarbe('schrift'),
     });
     titel.textContent = bild.titel;
     svg.append(titel);
@@ -151,7 +149,7 @@ export function bildZeichnen(bild) {
     daten.append(svgEl('line', {
       x1: senkrecht ? x(h.wert) : feld.links, x2: senkrecht ? x(h.wert) : feld.rechts,
       y1: senkrecht ? feld.oben : y(h.wert), y2: senkrecht ? feld.unten : y(h.wert),
-      stroke: h.farbe || '#5c6773', 'stroke-width': 1.2,
+      stroke: h.farbe || stilfarbe('schrift-matt'), 'stroke-width': 1.2,
       'stroke-dasharray': STRICHMUSTER[h.strich] || null,
     }));
   }

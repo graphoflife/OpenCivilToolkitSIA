@@ -7,6 +7,40 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Die Farben der Diagramme im Stil
+
+Seit dem Aufräumen am Morgen lasen die Bilder Weiss, Schrift, Blau und
+Beton aus dem Stil; was dort keinen Namen hatte, stand je Bild als
+Konstante im JavaScript. Jetzt steht jede Farbe eines Diagramms im Stil
+(Benutzer, 2026-12-03). Kein Bild hält mehr eine Farbe als Zahl.
+
+- **Die Achsen** nehmen die Farben der Tabellen: das Gitter `--linie`, die
+  Nulllinie `--rand-stark`, Teilung und Titel `--schrift-matt` und
+  `--schrift`, Rahmen und Vergleichslinien `--schrift-zart`. Sie lagen
+  schon bisher um einen Hauch daneben, etwa #1a1f27 statt #16202c.
+- **Eigene Namen** in einer Gruppe «Diagramme» haben nur die Linien, die
+  etwas sagen: `--widerstand` (Resistenzlinie, Bruchzustände, V_Rd,s der
+  Bügel), `--druck` und `--zug`, `--stahl-tief` (der Rand eines gezogenen
+  Stabs), `--kurve`, `--knicklinie`, `--druckdiagonale`, dazu
+  `--beide-tief` für die Pfeile des Schubflusses.
+- **Ein Druck, ein Stahl:** Die Druckzone im Bruchbild war #1f5fa8, der
+  Druck im Spannungsbild #1d4ed8; beide nehmen jetzt `--druck`. Ebenso die
+  Bewehrung im Spannungsbild `--stahl` statt #b45309. Der Beton im
+  Bruchbild nimmt `--mat-beton` statt #dde2e8 – ein sechster Grauton, der
+  beim Angleichen am Morgen gefehlt hatte.
+- **Die Reihe eines Skripts** steht als Liste in einer Variable, `--reihe`,
+  dieselben zehn Farben wie bei matplotlib; `zeichnen.js` teilt sie.
+- Eine Fläche mit Deckung nimmt die Farbe aus dem Stil und
+  `fill-opacity`, statt `rgba(…)` mit den Zahlen der Farbe.
+
+Gelesen wird beim Zeichnen, je Bild einmal (`farben()` in
+`spannungsbild.js` und `platte_bilder.js`), nicht beim Laden des Moduls.
+
+Im Browser geprüft an «Jeder Nachweis einmal»: alle Diagramme der Platte
+und der Querschnittsanalyse, die Kurve eines Betons, Durchstanzen,
+Grundbruch, Pfahl und ein Skript. Kein Strich und keine Fläche ohne Farbe;
+die Farben, die dastehen, sind die des Stils.
+
 ## 2026-12-03 · Ein Grau für Beton
 
 Beton stand in fünf fast gleichen Grautönen da: im Querschnitt in

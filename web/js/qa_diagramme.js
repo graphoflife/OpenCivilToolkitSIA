@@ -49,8 +49,6 @@ const BREITE = 640;
 const HOEHE = 470;
 const RAND = { oben: 22, rechts: 22, unten: 46, links: 74 };
 
-const ZUG = '#b8622a';
-const DRUCK = '#1f5fa8';
 
 /** Die drei Grössen des Interaktionsdiagramms: Achsentitel, Einheit, Feld im Lastfall. */
 const GROESSE = {
@@ -137,7 +135,7 @@ function pfad(bild, punkte, zu = true) {
 
 function text(x, y, inhalt, attribute = {}) {
   const t = svgEl('text', {
-    x: x.toFixed(1), y: y.toFixed(1), 'font-size': 11, fill: '#3b4757', ...attribute,
+    x: x.toFixed(1), y: y.toFixed(1), 'font-size': 11, fill: stilfarbe('schrift-matt'), ...attribute,
   });
   t.textContent = inhalt;
   return t;
@@ -148,7 +146,8 @@ function polygoneZeichnen(gruppe, zeichnung, bild) {
   for (const p of [...zeichnung.polygone].sort((a, b) => a.tiefe - b.tiefe)) {
     gruppe.append(svgEl('path', {
       d: pfad(bild, p.punkte),
-      fill: p.material ? '#dde2e8' : stilfarbe('flaeche'), stroke: stilfarbe('beton'), 'stroke-width': 1.2,
+      fill: p.material ? stilfarbe('mat-beton') : stilfarbe('flaeche'),
+      stroke: stilfarbe('beton'), 'stroke-width': 1.2,
       'stroke-dasharray': p.material ? null : '5 3',
     }));
   }
@@ -305,6 +304,7 @@ function querschnittbild(z) {
  * seiner Stelle gestaucht ist -- sein Titel nennt die Dehnung des Betons.
  */
 function bruchbild(daten, fall) {
+  const [zug, druck] = [stilfarbe('stahl'), stilfarbe('druck')];
   const z = daten.zeichnung;
   const b = fall.bruch;
   const { m, bild } = bildrahmen(z, BREITE, HOEHE);
@@ -319,12 +319,13 @@ function bruchbild(daten, fall) {
   for (const zone of [...b.druckzone].sort((a, c) => a.tiefe - c.tiefe)) {
     g.append(svgEl('path', {
       d: pfad(bild, zone.punkte),
-      fill: zone.material ? 'rgba(31,95,168,.22)' : stilfarbe('flaeche'), stroke: 'none',
+      fill: zone.material ? druck : stilfarbe('flaeche'), 'fill-opacity': zone.material ? 0.22 : 1,
+      stroke: 'none',
     }));
   }
   for (const l of z.flaechenlinien) {
     g.append(svgEl('path', {
-      d: pfad(bild, [l.von, l.bis], false), stroke: ZUG, 'stroke-width': 4, 'stroke-linecap': 'round',
+      d: pfad(bild, [l.von, l.bis], false), stroke: zug, 'stroke-width': 4, 'stroke-linecap': 'round',
     }));
   }
   if (b.nulllinie) {
@@ -340,7 +341,8 @@ function bruchbild(daten, fall) {
     const gezogen = s.eps > 0;
     const kreis = svgEl('circle', {
       cx: x, cy: y, r: Math.max(2.6, (m * s.d) / 2),
-      fill: gezogen ? ZUG : stilfarbe('flaeche'), stroke: gezogen ? '#7a3d14' : DRUCK, 'stroke-width': 1.4,
+      fill: gezogen ? zug : stilfarbe('flaeche'), stroke: gezogen ? stilfarbe('stahl-tief') : druck,
+      'stroke-width': 1.4,
     });
     const t = svgEl('title');
     t.textContent = `ε = ${s.eps.toFixed(2)} ‰ (${gezogen ? 'Zug' : 'Druck'})`;
@@ -357,9 +359,9 @@ function bruchbild(daten, fall) {
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [flaeche(DRUCK), `Druckzone, x = ${b.x.toFixed(1)} mm`],
-      [punkt(ZUG), 'Stab gezogen'],
-      [punkt(DRUCK, { hohl: true }), 'Stab gedrückt'],
+      [flaeche(druck), `Druckzone, x = ${b.x.toFixed(1)} mm`],
+      [punkt(zug), 'Stab gezogen'],
+      [punkt(druck, { hohl: true }), 'Stab gedrückt'],
       b.spannglieder.length ? [probe('cad-spannglied', 'stab'), 'Spannglied'] : null,
       b.d > 0 ? `d = ${b.d.toFixed(1)} mm` : null,
     ]),
@@ -408,7 +410,7 @@ function schubbild(daten, fall) {
     const winkel = Math.atan2(richtung[1], richtung[0]);
     const spitze = (w) =>
       `${(x1 - 9 * Math.cos(winkel + w)).toFixed(1)},${(y1 - 9 * Math.sin(winkel + w)).toFixed(1)}`;
-    const farbe = w.erfuellt !== false ? '#5b3fb8' : urteilsfarbe(false);
+    const farbe = w.erfuellt !== false ? stilfarbe('beide-tief') : urteilsfarbe(false);
     g.append(
       svgEl('line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: farbe, 'stroke-width': 2.2 }),
       svgEl('polygon', { points: `${x1.toFixed(1)},${y1.toFixed(1)} ${spitze(0.4)} ${spitze(-0.4)}`, fill: farbe }),
@@ -502,6 +504,7 @@ function bereich(werte, spiel = 0.08) {
  * Zwei Momente auf den Achsen bekommen denselben Massstab.
  */
 function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
+  const [bruchfarbe, blass] = [stilfarbe('widerstand'), stilfarbe('schrift-zart')];
   const wert = (f, g) => f[GROESSE[g].feld];
   const punkte = i.punkte.map((p) => [p[x], p[y]]);
   if (!punkte.length) {
@@ -537,7 +540,7 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
   });
   g.append(svgEl('polygon', {
     points: punkte.map(([a, b]) => `${sx(a).toFixed(2)},${sy(b).toFixed(2)}`).join(' '),
-    fill: 'rgba(31,95,168,.07)', stroke: '#1f5fa8', 'stroke-width': 2, 'stroke-linejoin': 'round',
+    fill: bruchfarbe, 'fill-opacity': 0.07, stroke: bruchfarbe, 'stroke-width': 2, 'stroke-linejoin': 'round',
   }));
   // Die blassen zuerst, damit die kräftigen obenauf liegen.
   for (const f of [...faelle].sort((a, b) => passt(a) - passt(b))) {
@@ -546,7 +549,7 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
       ein: [sx(wert(f, x)), sy(wert(f, y))],
       widerstand: mitWeg(f) ? [sx(f.widerstand[x]), sy(f.widerstand[y])] : null,
       // Ein Fall ohne Einwirkung hat nichts nachzuweisen: grau, mit seinem Satz.
-      farbe: drin && !f.hinweis ? urteilsfarbe(f.erfuellt) : '#8895a8',
+      farbe: drin && !f.hinweis ? urteilsfarbe(f.erfuellt) : blass,
       name: f.name,
       titel: `${f.name}\nN = ${f.N_Ed.toFixed(1)} kN, M_y = ${f.M_y_Ed.toFixed(1)} kNm, `
         + `M_z = ${f.M_z_Ed.toFixed(1)} kNm\n`
@@ -561,10 +564,10 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [strich('#1f5fa8', { breite: 2 }), einachsig ? 'Bruchzustände, Nulllinie waagrecht'
+      [strich(bruchfarbe, { breite: 2 }), einachsig ? 'Bruchzustände, Nulllinie waagrecht'
         : `Bruchzustände bei ${i.fest} = ${i.wert} ${GROESSE[i.fest].einheit}`],
       ...urteilslegende(),
-      einachsig ? null : [punkt('#8895a8', { deckung: 0.45 }),
+      einachsig ? null : [punkt(blass, { deckung: 0.45 }),
         `blass: anderes ${i.fest} – Klick legt den Schnitt durch ihn`],
       faelle.some(mitWeg) ? '– – –  Weg zum Widerstand des Nachweises' : null,
     ]),

@@ -30,14 +30,18 @@ const BREITE = 720;
 const HOEHE = 520;
 const RAND = { oben: 22, rechts: 22, unten: 46, links: 74 };
 
-/** Die Vergleichslinie: zurückhaltend, sie ist nur Vergleich. */
-const VERGLEICH = '#8895a8';
-
-/** Die massgebende Resistenzlinie -- gegen sie wird nachgewiesen. */
-const MASSGEBEND = '#1f5fa8';
-
-/** Die eigene Linie des Knickens, wenn es anders wählt als die Tragsicherheit. */
-const KNICKLINIE = '#9a5b13';
+/**
+ * Die Farben der Bilder aus dem Stil, gelesen, wenn sie gezeichnet werden:
+ * die massgebende Resistenzlinie, gegen die nachgewiesen wird; die
+ * Vergleichslinie, zurückhaltend, sie ist nur Vergleich; die eigene Linie
+ * des Knickens, wenn es anders wählt als die Tragsicherheit.
+ */
+function farben() {
+  return {
+    massgebend: stilfarbe('widerstand'), vergleich: stilfarbe('schrift-zart'),
+    knicklinie: stilfarbe('knicklinie'),
+  };
+}
 
 // ===========================================================================
 // Die Karten
@@ -438,6 +442,7 @@ export function querschnittZeichnen(eintrag, werte) {
 }
 
 export function diagrammZeichnen(linie) {
+  const ton = farben();
   const { M: gM, N: gN } = linie.groessen;
   const massgebend = linie.massgebend;
   const vergleich = linie.vergleich;
@@ -482,26 +487,26 @@ export function diagrammZeichnen(linie) {
   if (vergleich?.punkte?.length) {
     daten.append(svgEl('polygon', {
       points: zug(vergleich.punkte),
-      fill: 'none', stroke: VERGLEICH, 'stroke-width': 1.3,
+      fill: 'none', stroke: ton.vergleich, 'stroke-width': 1.3,
       'stroke-dasharray': '6 3', 'stroke-linejoin': 'round', opacity: 0.8,
     }));
   }
   if (knicklinie?.punkte?.length) {
     daten.append(svgEl('polygon', {
       points: zug(knicklinie.punkte),
-      fill: 'none', stroke: KNICKLINIE, 'stroke-width': 1.4,
+      fill: 'none', stroke: ton.knicklinie, 'stroke-width': 1.4,
       'stroke-dasharray': '2 3', 'stroke-linejoin': 'round', opacity: 0.9,
     }));
   }
   daten.append(svgEl('polygon', {
     points: zug(massgebend.punkte),
-    fill: 'rgba(31,95,168,.07)', stroke: MASSGEBEND, 'stroke-width': 2,
+    fill: ton.massgebend, 'fill-opacity': 0.07, stroke: ton.massgebend, 'stroke-width': 2,
     'stroke-linejoin': 'round',
   }));
   if (massgebend.ecken) {
     for (const p of massgebend.punkte) {
       const ecke = svgEl('circle', {
-        cx: x(p.M), cy: y(p.N), r: 3, fill: MASSGEBEND,
+        cx: x(p.M), cy: y(p.N), r: 3, fill: ton.massgebend,
         stroke: stilfarbe('flaeche'), 'stroke-width': 1.2,
       });
       const t = svgEl('title');
@@ -586,10 +591,10 @@ export function diagrammZeichnen(linie) {
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [strich(MASSGEBEND, { breite: 2 }), `Resistenzlinie: ${massgebend.beschriftung} (massgebend)`],
-      vergleich ? [strich(VERGLEICH, { muster: '6 3', breite: 1.3 }),
+      [strich(ton.massgebend, { breite: 2 }), `Resistenzlinie: ${massgebend.beschriftung} (massgebend)`],
+      vergleich ? [strich(ton.vergleich, { muster: '6 3', breite: 1.3 }),
         `${vergleich.beschriftung} (nur Vergleich)`] : null,
-      knicklinie ? [strich(KNICKLINIE, { muster: '2 3', breite: 1.4 }),
+      knicklinie ? [strich(ton.knicklinie, { muster: '2 3', breite: 1.4 }),
         `Knicken: ${knicklinie.beschriftung}`] : null,
       ...urteilslegende(),
       '– – –  gemessener Weg zur Linie',
@@ -623,6 +628,7 @@ export function diagrammZeichnen(linie) {
  * Funktion wie der Nachweis.
  */
 export function querkraftkurveZeichnen(kurve) {
+  const ton = farben();
   const { M: gM, v: gv, N: gN } = kurve.groessen;
   const aeste = kurve.aeste || [];
   const faelle = kurve.faelle || [];
@@ -664,12 +670,12 @@ export function querkraftkurveZeichnen(kurve) {
   for (const ast of aeste) {
     daten.append(svgEl('line', {
       x1: x(ast.m_Rd), y1: feld.oben, x2: x(ast.m_Rd), y2: feld.unten,
-      stroke: MASSGEBEND, 'stroke-width': 1.4, 'stroke-dasharray': '4 4', opacity: .7,
+      stroke: ton.massgebend, 'stroke-width': 1.4, 'stroke-dasharray': '4 4', opacity: .7,
     }));
     const marke = svgEl('text', {
       x: x(ast.m_Rd) + (ast.seite === 'unten' ? -6 : 6), y: feld.oben + 13,
       'text-anchor': ast.seite === 'unten' ? 'end' : 'start',
-      'font-size': 11, 'font-weight': 600, fill: MASSGEBEND,
+      'font-size': 11, 'font-weight': 600, fill: ton.massgebend,
     });
     marke.textContent = `${kurve.m_name || 'm_Rd'} = ${masszahl(ast.m_Rd, gM)}`;
     daten.append(marke);
@@ -680,7 +686,7 @@ export function querkraftkurveZeichnen(kurve) {
       if (teil.length < 2) continue;
       daten.append(svgEl('polyline', {
         points: teil.map((p) => `${x(p.M_Ed).toFixed(2)},${y(p.v_Rd).toFixed(2)}`).join(' '),
-        fill: 'none', stroke: MASSGEBEND, 'stroke-width': 2.2,
+        fill: 'none', stroke: ton.massgebend, 'stroke-width': 2.2,
         'stroke-linejoin': 'round', 'stroke-dasharray': gestrichelt ? '7 4' : null,
       }));
     }
@@ -701,14 +707,14 @@ export function querkraftkurveZeichnen(kurve) {
   for (const [p, name, oben] of marken) {
     daten.append(svgEl('circle', {
       cx: x(p.M_Ed), cy: y(p.v_Rd), r: 4,
-      fill: stilfarbe('flaeche'), stroke: MASSGEBEND, 'stroke-width': 2,
+      fill: stilfarbe('flaeche'), stroke: ton.massgebend, 'stroke-width': 2,
     }));
     const rechts = x(p.M_Ed) > feld.links + (feld.rechts - feld.links) * 0.62;
     const t = svgEl('text', {
       x: x(p.M_Ed) + (rechts ? -8 : 8),
       y: y(p.v_Rd) + (oben ? -9 : 17),
       'text-anchor': rechts ? 'end' : 'start',
-      'font-size': 11, 'font-weight': 600, fill: MASSGEBEND,
+      'font-size': 11, 'font-weight': 600, fill: ton.massgebend,
     });
     t.textContent = `${name} = ${masszahl(p.v_Rd, gv)}`;
     daten.append(t);
@@ -760,8 +766,8 @@ export function neigungskurveZeichnen(kurve) {
     return el('div.leer', { text: 'Kein Neigungsbereich.' });
   }
 
-  const BUEGEL = '#1f5fa8';
-  const DIAGONALE = '#c96a1b';
+  const BUEGEL = stilfarbe('widerstand');
+  const DIAGONALE = stilfarbe('druckdiagonale');
 
   const alleV = [0, ...punkte.map((p) => p.V_Rd_s), ...punkte.map((p) => p.V_Rd_c),
     ...faelle.map((f) => f.V_Ed)];
@@ -798,10 +804,10 @@ export function neigungskurveZeichnen(kurve) {
   for (const [a, text] of [[kurve.alpha_min, 'α_min'], [kurve.alpha_max, 'α_max']]) {
     daten.append(svgEl('line', {
       x1: x(a), y1: feld.oben, x2: x(a), y2: feld.unten,
-      stroke: '#8895a8', 'stroke-width': 1.3, 'stroke-dasharray': '4 4',
+      stroke: stilfarbe('schrift-zart'), 'stroke-width': 1.3, 'stroke-dasharray': '4 4',
     }));
     const t = svgEl('text', {
-      x: x(a) + 5, y: feld.oben + 13, 'font-size': 11, fill: '#5c6773',
+      x: x(a) + 5, y: feld.oben + 13, 'font-size': 11, fill: stilfarbe('schrift-matt'),
     });
     t.textContent = `${text} = ${masszahl(a, gAlpha)}`;
     daten.append(t);
