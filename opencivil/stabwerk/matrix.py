@@ -35,9 +35,9 @@ Die Probe ``|K · x|`` sagt, ob es wirklich eine ist.
 
 from __future__ import annotations
 
+import math
 from collections import deque
 from dataclasses import dataclass
-from operator import mul
 from typing import (
     Hashable, Iterable, List, Mapping, Optional, Sequence, Tuple, TypeVar,
 )
@@ -186,11 +186,11 @@ class Zerlegung:
                 ab = mj if mj > mi else mi
                 s = a[j - mi]
                 if ab < j:
-                    s -= sum(map(mul, u[ab - mi:j - mi], self.L[j][ab - mj:j - mj]))
+                    s -= math.sumprod(u[ab - mi:j - mi], self.L[j][ab - mj:j - mj])
                 u[j - mi] = s
                 li[j - mi] = s / self.D[j]
             kii = a[breite]
-            d = kii - sum(map(mul, u, li))
+            d = kii - math.sumprod(u, li)
             if kii <= 0.0 or d <= SCHRANKE * kii:
                 # Festgehalten: weiter zerlegt wird ohne diese Unbekannte.
                 gestrichen.add(i)
@@ -213,7 +213,7 @@ class Zerlegung:
             if i in self._gestrichen:
                 continue
             mi = erste[i]
-            y[i] = f[i] - sum(map(mul, self.L[i], y[mi:i]))
+            y[i] = f[i] - math.sumprod(self.L[i], y[mi:i])
         x = [y[i] / self.D[i] for i in range(n)]
         for r in range(n - 1, -1, -1):
             xr = x[r]

@@ -7,6 +7,16 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Der Gleichungslöser mit `math.sumprod`
+
+Die Zerlegung und das Vorwärtseinsetzen in `stabwerk/matrix.py` summieren
+ihre Produkte mit `math.sumprod` statt mit `sum(map(mul, …))` (Benutzer,
+2026-12-03). Eine Profilmatrix mit 4200 Unbekannten und Bandbreite 70
+zerlegt sich in 0.21 statt 0.36 s, die Decke 20 × 15 m nach FEM in 0.48
+statt 0.75 s; die Ergebnisse bleiben gleich bis auf 10⁻¹². Das hilft allen
+Balkensystemen und der FEM. `math.sumprod` gibt es seit Python 3.12; die
+Seite hat 3.14.
+
 ## 2026-12-03 · Zeichnung und Bilder rechnen ein Bauteil einmal
 
 Nach jeder Änderung fragen Zeichnung und Bilder eines Bauteils nacheinander

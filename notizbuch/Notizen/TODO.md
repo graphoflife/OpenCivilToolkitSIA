@@ -96,11 +96,6 @@ Vorschläge.
       beim Zeichnen 1 m und für den Bericht 0.5 m. Vorläufig: 0.5 m. Die
       Grenze von 3000 Knoten (`KNOTEN_HOECHSTENS`, nach Vorgabe) heisst auf
       der Seite etwa 9 s je Rechnung.
-- [ ] **FEM: der Gleichungslöser mit `math.sumprod`** statt
-      `sum(map(mul, …))` (`stabwerk/matrix.py`): die Zerlegung der Decke
-      20 × 15 m 0.48 statt 0.75 s, die Ergebnisse gleich bis auf 10⁻¹².
-      Vom Benutzer gewünscht (2026-12-03), als eigener Commit nach dem
-      Speicher für Zeichnung und Bilder.
 - [ ] **FEM: die Querkraft eines Trägers am Lager?** Der Balken hat je Stück
       zwischen zwei Knoten eine feste Querkraft; am Lager steht darum die
       des ersten Stücks, und die liegt zu tief: um 7 % bei 0.2 m, 12 % bei
@@ -1003,6 +998,16 @@ Vorschläge.
       Adresse anspricht. Rechtsberatung ist der Text nicht: Absicht und
       grobe Fahrlässigkeit lassen sich nicht wegbedingen (Art. 100 Abs. 1
       OR).
+- [ ] **Zahlen genau auf der Hälfte.** 26.45 kN steht im Bericht als 26.4:
+      gerundet wird die Zahl, wie der Rechner sie hält, und das ist
+      26.4499…; 20.25 hält er genau, dort geht es zur geraden Ziffer, 20.2.
+      Bis 2026-12-03 stand 26.5 und 20.3, weil die Rechnung ein wenig
+      darüber lag; seit dem Gleichungslöser mit `math.sumprod` liegt sie
+      genauer (Lagerkräfte im Prüfprojekt). Von Hand schreibt man 26.5 und
+      20.3. Gerundet wird an vielen Stellen (`:.1f` und ähnlich), nicht an
+      einer. Vorschlag: eine Funktion, die wie von Hand rundet – die Hälfte
+      nach oben, von der kürzesten Schreibweise der Zahl aus –, überall
+      genommen, als eigener Schritt. Vorläufig: wie bisher.
 
 ## Wünsche vom 2026-11-20
 

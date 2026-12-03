@@ -308,7 +308,7 @@
     "opencivil/stabwerk/__init__.py": "9c2057f190da",
     "opencivil/stabwerk/art.py": "509460824338",
     "opencivil/stabwerk/herleitung.py": "d444d89754f6",
-    "opencivil/stabwerk/matrix.py": "33f23c78fbee",
+    "opencivil/stabwerk/matrix.py": "aa14d1f73d7d",
     "opencivil/stabwerk/modell.py": "958ceec1d45d",
     "opencivil/stabwerk/querschnitte.py": "83b4f8362980",
     "opencivil/stabwerk/rechnung.py": "aa8eb16fe6dd",
