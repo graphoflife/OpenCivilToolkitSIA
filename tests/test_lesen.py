@@ -6,6 +6,7 @@ Prüfung für eine Datei wie für ein Projekt, das in Python gebaut wurde. Was
 nicht stimmt, meldet sich mit Ort und Wert; umgedeutet wird nichts.
 """
 
+import copy
 import dataclasses
 import json
 import typing
@@ -518,6 +519,98 @@ class TestNichtsStill(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "'mittel' gibt es als Rissanforderung nicht"):
             Rissanforderung("mittel")
         self.assertEqual([a.gegen_fliessen for a in Rissanforderung], [False, True, True])
+
+
+class TestRotOderGrau(unittest.TestCase):
+    """
+    Jede Regel sagt, ob ein Eintrag falsch ist oder ob ihm nur etwas fehlt
+    (Benutzer, 2026-12-03: «Rot für alle Widersprüche»). Falsch, rot, ist
+    er, wo man ändern muss, was dasteht; es fehlt, grau, wo man ergänzt.
+    Bis dahin standen nur ein Material der falschen Art und die zu dünne
+    Platte rot, alles andere grau.
+    """
+
+    def test_was_falsch_ist(self):
+        def alpha(p):
+            a = p.querschnittsanalyse("a1")
+            a.alpha_min, a.alpha_max = 50, 40
+
+        def teilung(p):
+            p.querschnitt("q1").lagen[1].grund.abstand = 0.0
+
+        def kurz(p):
+            g = p.bauteil("g1")
+            g.L = g.b / 2.0
+
+        def zweimal(p):
+            g = p.bauteil("g1")
+            g.kombinationen.append(copy.deepcopy(g.kombinationen[0]))
+
+        def eta(p):
+            t = p.bauteil("t1")
+            t.umrechnung, t.eta_a = "hand", 0.9
+
+        def gekreuzt(p):
+            p.querschnittsanalyse("a1").flaechen[0].knoten = ["K1", "K3", "K2", "K4"]
+
+        for aendern, kennung, grund in (
+                (alpha, "a1", "α_min darf nicht grösser sein als α_max"),
+                (teilung, "q1", "Teilung muss grösser als null sein"),
+                (kurz, "g1", "b ist die kürzere Seite des Fundaments"),
+                (zweimal, "g1", "«Tragsicherheit» ist als Kombination schon vergeben"),
+                (eta, "t1", "η_a = 0.9 liegt über 0.7"),
+                (gekreuzt, "a1", "Polygon 1: die Kanten 1 und 3 kreuzen sich")):
+            with self.subTest(grund):
+                p = Projekt.beispiel()
+                aendern(p)
+                self.assertIn(grund, unfertig.grund(p, kennung))
+                self.assertTrue(unfertig.falsch(p, kennung))
+
+    def test_was_nur_fehlt(self):
+        def ohne_name(p):
+            p.querschnitt("q1").name = ""
+
+        def ohne_beton(p):
+            p.querschnitt("q1").beton = ""
+
+        def ohne_schicht(p):
+            p.bauteil("t1").schichten = []
+
+        def ohne_flaeche(p):
+            p.querschnittsanalyse("a1").flaechen = []
+
+        for aendern, kennung, grund in (
+                (ohne_name, "q1", "noch kein Name"),
+                (ohne_beton, "q1", "Beton: noch kein Material gewählt"),
+                (ohne_schicht, "t1", "noch keine Schicht"),
+                (ohne_flaeche, "a1", "Es gibt kein Polygon mit Material")):
+            with self.subTest(grund):
+                p = Projekt.beispiel()
+                aendern(p)
+                self.assertIn(grund, unfertig.grund(p, kennung))
+                self.assertFalse(unfertig.falsch(p, kennung))
+
+    def test_was_auf_ein_falsches_material_wartet_steht_grau(self):
+        """Rot steht das Material bei sich; die Kopfzeile zählt den einen Fehler einmal."""
+        p = Projekt.beispiel()
+        m = p.eigener_beton()
+        m.abweichungen = {"fck": 35.0}
+        p.querschnitt("q1").beton = m.kennung
+        self.assertTrue(unfertig.falsch(p, m.kennung))
+        self.assertEqual(unfertig.grund(p, "q1"), "das Material «BE1» rechnet nicht – warum, steht bei ihm")
+        self.assertFalse(unfertig.falsch(p, "q1"))
+
+    def test_der_widerspruch_vor_dem_was_fehlt(self):
+        """
+        Eine Zeichnung ohne Polygon mit Material, deren Aussparung sich
+        kreuzt: das Bauteil nennt die Kreuzung, rot -- nicht das fehlende
+        Polygon, das unter den Meldungen der Zeichnung zuerst steht.
+        """
+        p = Projekt.beispiel()
+        f = p.querschnittsanalyse("a1").flaechen[0]
+        f.material, f.knoten = "", ["K1", "K3", "K2", "K4"]
+        self.assertIn("Aussparung 1: die Kanten 1 und 3 kreuzen sich", unfertig.grund(p, "a1"))
+        self.assertTrue(unfertig.falsch(p, "a1"))
 
 
 class TestWahlen(unittest.TestCase):

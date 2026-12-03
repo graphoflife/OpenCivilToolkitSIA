@@ -273,16 +273,16 @@ class MaterialEintrag(Beschreibung):
             if self.abweichungen or self.ueberschreibungen:
                 raise ProjektFehler(
                     f"eine Normsorte darf keine abweichenden Kennwerte haben. "
-                    f"Bitte zuerst zu einem eigenen Material machen.", wo=wo)
+                    f"Bitte zuerst zu einem eigenen Material machen.", wo=wo, falsch=True)
             if self.name and self.name != self.sorte:
                 raise ProjektFehler(
-                    f"eine unveränderte Normsorte muss '{self.sorte}' heissen.", wo=wo)
+                    f"eine unveränderte Normsorte muss '{self.sorte}' heissen.", wo=wo, falsch=True)
         elif self.anzeigename in MATERIALARTEN[self.art].sorten:
             # Sonst stuende eine abgeaenderte Festigkeit unter einer
             # Normbezeichnung im Bericht.
             raise ProjektFehler(
                 f"ein eigenes Material darf nicht wie die Normsorte "
-                f"'{self.anzeigename}' heissen.", wo=wo)
+                f"'{self.anzeigename}' heissen.", wo=wo, falsch=True)
 
 
 # ===========================================================================

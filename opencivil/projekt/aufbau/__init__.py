@@ -193,6 +193,8 @@ def _vorab_pruefen(eintrag: Any, wo: str, aufbau: Aufbau, sandboxen: Dict[str, A
     """
     for kennung in eintrag.materialien():
         stoff = aufbau.unfertige.get(kennung)
+        # Grau, auch wenn das Material falsch ist: rot steht es bei sich, und
+        # die Kopfzeile zählte den einen Fehler sonst zweimal.
         if stoff is not None:
             raise ProjektFehler(f"das Material «{stoff.name}» rechnet nicht – warum, "
                                 f"steht bei ihm.", wo=wo)
@@ -203,7 +205,8 @@ def _vorab_pruefen(eintrag: Any, wo: str, aufbau: Aufbau, sandboxen: Dict[str, A
                 raise ProjektFehler(
                     f"ein Querschnitt nimmt die {type(sandbox).BEZEICHNUNG} «{sandbox.name}». "
                     f"Sie beginnt nach jedem Laden der Seite neu, und hier rechnete es dann "
-                    f"still mit anderem – eine Kopie von ihr nehmen (⧉) und die wählen.", wo=wo)
+                    f"still mit anderem – eine Kopie von ihr nehmen (⧉) und die wählen.", wo=wo,
+                    falsch=True)
     inhalt_pruefen(eintrag, wo)
 
 

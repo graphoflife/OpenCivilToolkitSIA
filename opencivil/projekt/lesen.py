@@ -86,7 +86,12 @@ class ProjektFehler(Exception):
     ``falsch``: die Beschreibung widerspricht sich -- ein Stahl, wo ein Beton
     hingehört, eine Platte dünner, als Überdeckung und Stäbe brauchen --,
     statt dass nur etwas fehlt. Das steht rot, was nur fehlt grau (Benutzer,
-    2026-11-19).
+    2026-11-19). Falsch ist, wo man ändern muss, was dasteht: eine Zahl
+    ausserhalb ihres Bereichs (:func:`anhalten`), zwei gleiche Namen, Stäbe
+    ohne Platz. Es fehlt nur etwas, wo man ergänzt: ein Name, eine Zahl,
+    eine Schicht, eine Wahl -- auch eine neue, wo es die gewählte nicht mehr
+    gibt. Seit 2026-12-03 sagt es jede Regel (Benutzer: «Rot für alle
+    Widersprüche»); bis dahin nur einige.
     """
 
     def __init__(self, grund: str, *, wo: str = "", falsch: bool = False) -> None:
@@ -114,10 +119,12 @@ def anhalten(grund: str, wo: str) -> None:
     """
     Haelt mit ``grund`` an der Stelle ``wo`` an -- nichts, wenn ``grund``
     leer ist: was ein :class:`~opencivil.core.bereich.Bereich` abweist, als
-    :class:`ProjektFehler`.
+    :class:`ProjektFehler`, falsch: eine Zahl ausserhalb ihres Bereichs oder
+    gegen das Feld, das sie begrenzt, α_min über α_max. Keine Vorgabe liegt
+    ausserhalb ihres Bereichs; abgewiesen wird also nur, was jemand eingab.
     """
     if grund:
-        raise ProjektFehler(grund, wo=wo)
+        raise ProjektFehler(grund, wo=wo, falsch=True)
 
 
 # ===========================================================================

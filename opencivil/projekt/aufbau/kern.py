@@ -350,7 +350,7 @@ class Aufbau:
             return teil
         unfertig = self.unfertige.get(kennung)
         if unfertig is not None:
-            raise ProjektFehler(f"{unfertig.grund}.", wo=unfertig.wo)
+            raise ProjektFehler(f"{unfertig.grund}.", wo=unfertig.wo, falsch=unfertig.falsch)
         raise ProjektFehler(f"Ein Bauteil '{kennung}' gibt es im Aufbau nicht.")
 
     def bauteil_von(self, nachweis: Nachweis) -> "Bauteil":
@@ -580,7 +580,7 @@ def baustoff_bauen(eintrag: MaterialEintrag, symbol_index: str, wo: str) -> Baus
             if kurzname not in roh.definitionen:
                 raise ProjektFehler(
                     f"einen Kennwert '{kurzname}' gibt es nicht "
-                    f"({wie}). Möglich sind: {', '.join(roh.definitionen)}.", wo=wo)
+                    f"({wie}). Möglich sind: {', '.join(roh.definitionen)}.", wo=wo, falsch=True)
             anhalten(kennwertbereich(vorlagen[kurzname]).grund(zahl), wo)
     abweichungen = {
         kurzname: Groesse(zahl, roh.definition(kurzname).einheit)
@@ -639,7 +639,7 @@ def schwerer_als_wasser(gamma: float, wasser: Baustoff, aufbau: Aufbau, wo: str,
     if gamma <= gamma_w:
         raise ProjektFehler(f"{was} γ = {gamma:g} kN/m³ muss grösser sein als die des "
                             f"Wassers «{wasser.name}», γ_w = {gamma_w:g} kN/m³ – sonst ist "
-                            f"γ' nicht positiv.", wo=wo)
+                            f"γ' nicht positiv.", wo=wo, falsch=True)
 
 
 def ohne_kombination(kombinationen: Sequence[Any]) -> str:

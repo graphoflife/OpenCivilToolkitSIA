@@ -7,6 +7,43 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Rot für alle Widersprüche
+
+Jede Regel, die ein Bauteil oder Material anhält, sagt jetzt, ob es falsch
+ist oder ob ihm nur etwas fehlt (Benutzer, 2026-12-03). Bis dahin standen
+nur ein Material der falschen Art, die zu dünne Platte und die Bereiche des
+Durchstanzens rot; alles andere stand grau, auch eine Zahl, die der Kern
+abweist.
+
+- **Beispiel:** Ein Fundament mit L = 1 m und b = 2 m. Vorher stand grau
+  «Nichts zu rechnen: b ist die kürzere Seite …», und oben rechts hiess
+  es «einem Bauteil fehlt noch etwas». Jetzt ist die Meldung
+  hervorgehoben wie jeder Widerspruch, und oben rechts steht rot «alle
+  Nachweise erfüllt · ein Bauteil ist falsch». Fehlt einem Pfahl nur die
+  Schicht, bleibt es grau: «einem Bauteil fehlt noch etwas».
+- **Die Grenze:** falsch, wo man ändern muss, was dasteht – eine Zahl
+  ausserhalb ihres Bereichs oder gegen ihr Nachbarfeld (α_min über
+  α_max), zwei gleiche Fallnamen, eine Normsorte mit eigenen Werten,
+  L kleiner als b, φ_k = 0 bei drainiert, η_a über dem Grenzwert, Stäbe
+  oder ein Tragglied ohne Platz, ein Boden leichter als sein Wasser, eine
+  Zeichnung, die sich kreuzt, die Sandbox als Querschnitt, ein Kern mit
+  zwei Betonen. Es fehlt nur etwas, wo man ergänzt: ein Name, eine Zahl,
+  eine Wahl – auch eine neue, wo es die gewählte nicht mehr gibt –, eine
+  Schicht, Boden unter dem Fuss. Beschrieben an `ProjektFehler`; je Regel
+  ein Wort, `falsch=True`. Keine Vorgabe liegt ausserhalb ihres Bereichs,
+  also trifft «falsch» nie eine Zahl, die noch niemand eingab.
+- **Grau bleibt,** was nur auf ein falsches Material wartet: rot steht das
+  Material bei sich, und oben rechts zählt der eine Fehler einmal.
+- **Der Kern mit zwei Betonen** stand grau; jetzt rot wie im Balkensystem
+  Flächen aus zwei Stoffen.
+- **Eine Zeichnung mit beidem** – kein Polygon mit Material und eine
+  Aussparung, die sich kreuzt – nennt am Bauteil den Widerspruch, nicht
+  das Fehlende, das unter ihren Meldungen zuerst steht.
+
+Im Browser geprüft am Startbeispiel mit L < b am Fundament und einem Pfahl
+ohne Schicht. Gefunden, aber nicht angefasst: die Meldung zu zwei gleich
+benannten Materialien nennt Kennungen ([[TODO]]).
+
 ## 2026-12-03 · Die Baustoffe stehen im Bericht vorn
 
 Im Bericht stehen jetzt alle Baustoffe, die er braucht, vor dem ersten

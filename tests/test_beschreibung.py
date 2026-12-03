@@ -597,7 +597,8 @@ class TestMaterialsperre(unittest.TestCase):
     def test_ein_falscher_name_oeffnet_sich_und_meldet_sich_beim_rechnen(self):
         """
         Beim Öffnen zählen Kennung und Sorte; Name und Kennwerte erst beim
-        Rechnen. Dann rechnet das Material nicht, und wer es nimmt, sagt es.
+        Rechnen. Dann rechnet das Material nicht, falsch (seit 2026-12-03),
+        und wer es nimmt, sagt es, grau: falsch ist nur das Material.
         """
         for setzen, name, grund in (
                 (lambda m: setattr(m, "name", "Mein Beton"),
@@ -614,9 +615,10 @@ class TestMaterialsperre(unittest.TestCase):
                 self.assertEqual(antwort.status, 200)
                 unfertige = antwort.daten["unfertige"]
                 self.assertEqual(unfertige["materialien"]["b1"],
-                                 {"name": name, "grund": grund, "falsch": False})
-                self.assertEqual(unfertige["querschnitte"]["q1"]["grund"],
-                                 f"das Material «{name}» rechnet nicht – warum, steht bei ihm")
+                                 {"name": name, "grund": grund, "falsch": True})
+                self.assertEqual(unfertige["querschnitte"]["q1"], {
+                    "name": "Decke über EG", "falsch": False,
+                    "grund": f"das Material «{name}» rechnet nicht – warum, steht bei ihm"})
 
     def test_eine_unbekannte_sorte_haelt_das_oeffnen_auf(self):
         """Ohne Sorte keine Kennwerte -- das Material liesse sich nicht einmal zeigen."""

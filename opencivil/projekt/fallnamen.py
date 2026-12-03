@@ -84,7 +84,7 @@ class Fallnamen:
             if grund:
                 raise ProjektFehler(
                     f"{grund}. Die Nachweise legen ihre Ergebnisse unter dem "
-                    f"Fallnamen ab – zwei solche Namen ergäben eine Zeile statt zwei.", wo=wo)
+                    f"Fallnamen ab – zwei solche Namen ergäben eine Zeile statt zwei.", wo=wo, falsch=True)
 
     def _grund(self, name: str, andere: Iterable[Benannt]) -> str:
         """«Feld» ist als Verformungsfall schon vergeben -- oder leer."""

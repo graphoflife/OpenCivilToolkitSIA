@@ -56,7 +56,7 @@ const VORRAT = {
     "web/js/ablage.js?v=84cbb1c2e67e",
     "web/js/achsen.js?v=a5f20b4e355b",
     "web/js/api.js?v=72c738369e99",
-    "web/js/app.js?v=1a42ff0c4e86",
+    "web/js/app.js?v=cfff424bbbea",
     "web/js/apps.js?v=b428ebbaf445",
     "web/js/arten.js?v=5ccba1073a48",
     "web/js/balkensystem.js?v=a92f760acb7d",
@@ -168,7 +168,7 @@ const VORRAT = {
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=3385a39c0f84",
     "web/kern/notizbuch.json?v=6a7a4d14cdf4",
-    "web/kern/quellen.json?v=41040bc1fc4a"
+    "web/kern/quellen.json?v=875270d01501"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2bcc22c2a787
+erzeugt: ee29c536e8a9
 art: modul
 tags: [modul]
 ---
@@ -50,11 +50,13 @@ def kernquerschnitt(kennung: str, aufbau: Aufbau) -> Union[Kerndaten, Grund]
 
 Was ein Kern aus seiner Querschnittsanalyse nimmt – oder warum er
 nichts nehmen kann, klein beginnend: noch keine gewaehlt, eine, die es
-nicht mehr gibt oder die nicht rechnet, oder eine mit mehr als einem
-Beton – E_cm gilt nur fuer einen. Das fehlt nur. Falsch ist eine
+nicht mehr gibt oder die nicht rechnet. Das fehlt nur. Falsch ist eine
 Analyse aus Holz, Stahl oder im Verbund
 ([[opencivil.querschnitt.bauweise|bauweise]]): die Steifigkeit des Kerns
-nimmt E_cm, er ist aus Stahlbeton – und hat damit einen Beton.
+nimmt E_cm, er ist aus Stahlbeton – und hat damit einen Beton. Ebenso
+eine mit mehr als einem Beton, E_cm gilt nur fuer einen – wie die
+Flaechen aus zwei Stoffen im Balkensystem (seit 2026-12-03; bis dahin
+fehlte es nur).
 
 
 ## Konstanten

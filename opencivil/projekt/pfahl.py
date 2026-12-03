@@ -234,13 +234,13 @@ class PfahlEintrag(BauteilEintrag):
             raise ProjektFehler(
                 f"η_a = {self.eta_a:g} liegt über {self.grundlage.eta_grenze:g}, dem "
                 f"Grenzwert für «{self.grundlage.beschriftung}» ({self.grundlage.referenz}).",
-                wo=wo)
+                wo=wo, falsch=True)
         berechnung = Grundlage.BERECHNUNG
         if self.eta_tr > berechnung.eta_grenze:
             raise ProjektFehler(
                 f"η_a,tr = {self.eta_tr:g} liegt über {berechnung.eta_grenze:g}, dem "
                 f"Grenzwert für einen gerechneten Widerstand ({berechnung.referenz}); quer "
-                f"wird er immer gerechnet.", wo=wo)
+                f"wird er immer gerechnet.", wo=wo, falsch=True)
         if self.schichten_tragen:
             self._festigkeiten(wo)
         if self.bohrpfahl:
@@ -273,10 +273,10 @@ class PfahlEintrag(BauteilEintrag):
             if s.verhalten is Verhalten.DRAINIERT and s.phi_k <= 0.0:
                 raise ProjektFehler(f"drainiert braucht φ'_k über null; "
                                     f"ohne Reibung die Schicht undrainiert rechnen.",
-                                    wo=f"{wo}, Schicht {i}")
+                                    wo=f"{wo}, Schicht {i}", falsch=True)
             if s.verhalten is Verhalten.UNDRAINIERT and s.s_u <= 0.0:
                 raise ProjektFehler("undrainiert braucht s_u,k über null.",
-                                    wo=f"{wo}, Schicht {i}")
+                                    wo=f"{wo}, Schicht {i}", falsch=True)
 
     def _bewehrung(self, wo: str) -> None:
         """Die Längsstäbe müssen im Kreis Platz haben, ohne sich zu berühren."""
@@ -284,25 +284,25 @@ class PfahlEintrag(BauteilEintrag):
         if r_s <= 0.0:
             raise ProjektFehler(
                 f"die Stäbe haben keinen Platz – D/2 = {self.D / 2.0:g} mm reicht nicht "
-                f"für Überdeckung, Wendel und den halben Stab.", wo=wo)
+                f"für Überdeckung, Wendel und den halben Stab.", wo=wo, falsch=True)
         if self.n >= 2 and 2.0 * r_s * math.sin(math.pi / self.n) <= self.phi_l:
             raise ProjektFehler(
                 f"{self.n} Stäbe ⌀ {self.phi_l:g} berühren sich auf dem Kreis mit "
-                f"r_s = {r_s:g} mm.", wo=wo)
+                f"r_s = {r_s:g} mm.", wo=wo, falsch=True)
 
     def _tragglied(self, wo: str) -> None:
         """Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper liegen."""
         if self.d_a >= self.D:
             raise ProjektFehler(
                 f"das Tragglied, d_a = {self.d_a:g} mm, muss im Verpresskörper liegen, "
-                f"D = {self.D:g} mm.", wo=wo)
+                f"D = {self.D:g} mm.", wo=wo, falsch=True)
         if self.tragglied is Tragglied.ROHR:
             if 2.0 * self.t_r >= self.d_a:
                 raise ProjektFehler(f"die Wand t = {self.t_r:g} mm ist zu dick für ein Rohr "
-                                    f"mit d_a = {self.d_a:g} mm.", wo=wo)
+                                    f"mit d_a = {self.d_a:g} mm.", wo=wo, falsch=True)
             if self.dt >= self.t_r:
                 raise ProjektFehler(f"die Abrostung Δt = {self.dt:g} mm frisst die ganze "
-                                    f"Wand t = {self.t_r:g} mm.", wo=wo)
+                                    f"Wand t = {self.t_r:g} mm.", wo=wo, falsch=True)
         elif 2.0 * self.dt >= self.d_a:
             raise ProjektFehler(f"die Abrostung Δt = {self.dt:g} mm frisst den ganzen Stab "
-                                f"⌀ {self.d_a:g} mm.", wo=wo)
+                                f"⌀ {self.d_a:g} mm.", wo=wo, falsch=True)

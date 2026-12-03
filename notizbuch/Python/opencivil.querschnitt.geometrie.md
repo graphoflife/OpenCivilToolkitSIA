@@ -1,5 +1,5 @@
 ---
-erzeugt: db1435c6f689
+erzeugt: b9bc1537b63d
 art: modul
 tags: [modul]
 ---
@@ -55,6 +55,8 @@ class GeometrieFehler(ValueError)
 
 Eine Zeichnung, aus der sich nichts rechnen laesst – mit dem Grund und
 den Elementen, die er betrifft. Das Zeichenfenster faerbt sie ein.
+`falsch`, wenn sie sich widerspricht; sonst fehlt ihr nur etwas, etwa
+ein Polygon mit Material ([[opencivil.querschnitt.analyse#Meldung|fehler]]).
 
 ### Flaechenwerte
 

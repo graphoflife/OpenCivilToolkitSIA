@@ -61,25 +61,34 @@ function zustandsanzeige(text, art = '') {
 
 /**
  * Was oben rechts steht, und in welcher Farbe: ob eine Eingabe fehlt, wie
- * viele Nachweise nicht erfüllt sind -- und wie vielen Bauteilen und
- * Materialien noch etwas fehlt. Das ist kein Fehler (Benutzer, 2026-11-19),
- * aber auch nicht grün: «alle Nachweise erfüllt» hiesse sonst auch, die
- * Platte ohne Bewehrung sei nachgewiesen.
+ * viele Nachweise nicht erfüllt sind -- und wie viele Bauteile und
+ * Materialien falsch sind oder wie vielen noch etwas fehlt. Was fehlt, ist
+ * kein Fehler (Benutzer, 2026-11-19), aber auch nicht grün: «alle Nachweise
+ * erfüllt» hiesse sonst auch, die Platte ohne Bewehrung sei nachgewiesen.
+ * Was falsch ist, steht rot wie ein Nachweis, der nicht aufgeht (Benutzer,
+ * 2026-12-03); bis dahin hiess es auch dort «fehlt noch etwas».
  *
  * Die Sandboxen zählen nicht mit, wie im Bericht und unter «Gesamt»: was
  * dort ausprobiert wird, ist nicht das Projekt.
  */
 function stand(antwort) {
-  const zahl = (listen) => listen.reduce((n, liste) => n
-    + Object.keys(antwort.unfertige?.[liste] || {}).filter((k) => !istSandbox(k)).length, 0);
-  const teile = zahl(ARTEN.map((a) => a.liste));
-  const stoffe = zahl(['materialien']);
-  const wem = [
-    teile && (teile === 1 ? 'einem Bauteil' : `${teile} Bauteilen`),
-    stoffe && (stoffe === 1 ? 'einem Material' : `${stoffe} Materialien`),
-  ].filter(Boolean);
-  const dazu = wem.length ? ` · ${wem.join(' und ')} fehlt noch etwas` : '';
-  const gut = wem.length ? '' : 'ist-gut';
+  const zahl = (listen, falsch) => listen.reduce((n, liste) => n
+    + Object.entries(antwort.unfertige?.[liste] || {})
+      .filter(([k, u]) => !istSandbox(k) && Boolean(u.falsch) === falsch).length, 0);
+  const wieviele = (n, eins, viele) => (n === 1 ? eins : `${n} ${viele}`);
+  const bauteile = ARTEN.map((a) => a.liste);
+  const [teileFalsch, stoffeFalsch] = [zahl(bauteile, true), zahl(['materialien'], true)];
+  const [teileOffen, stoffeOffen] = [zahl(bauteile, false), zahl(['materialien'], false)];
+  const falsch = [teileFalsch && wieviele(teileFalsch, 'ein Bauteil', 'Bauteile'),
+    stoffeFalsch && wieviele(stoffeFalsch, 'ein Material', 'Materialien')].filter(Boolean);
+  const wem = [teileOffen && wieviele(teileOffen, 'einem Bauteil', 'Bauteilen'),
+    stoffeOffen && wieviele(stoffeOffen, 'einem Material', 'Materialien')].filter(Boolean);
+  const dazu = [
+    falsch.length && `${falsch.join(' und ')} ${teileFalsch + stoffeFalsch === 1 ? 'ist' : 'sind'} falsch`,
+    wem.length && `${wem.join(' und ')} fehlt noch etwas`,
+  ].filter(Boolean).map((satz) => ` · ${satz}`).join('');
+  // Rot, was falsch ist oder nicht aufgeht; ohne Farbe, wo nur etwas fehlt.
+  const farbe = (rot, offen) => (rot ? 'ist-fehler' : offen ? '' : 'ist-gut');
   const fehlt = antwort.fehlende.filter((f) => !inSandbox(f.id)).length;
   if (fehlt || antwort.nicht_berechenbar.some((s) => !inSandbox(s.ziel))) {
     return [`${fehlt === 1 ? 'Eine Eingabe fehlt' : `${fehlt} Eingaben fehlen`}${dazu}`, 'ist-fehler'];
@@ -94,10 +103,10 @@ function stand(antwort) {
     const text = [durchgefallen && anzahl(durchgefallen, 'nicht erfüllt'),
       offen && anzahl(offen, 'nicht geführt')].filter(Boolean).join(', ')
       || 'alle Nachweise erfüllt';
-    return [`${text}${dazu}`, durchgefallen ? 'ist-fehler' : offen ? '' : gut];
+    return [`${text}${dazu}`, farbe(durchgefallen || falsch.length, offen || wem.length)];
   }
   const werte = Object.keys(antwort.werte).filter((w) => !inSandbox(w)).length;
-  return [`${werte} Werte bestimmt${dazu}`, gut];
+  return [`${werte} Werte bestimmt${dazu}`, farbe(falsch.length, wem.length)];
 }
 
 /**

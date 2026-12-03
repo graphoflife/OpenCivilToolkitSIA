@@ -682,6 +682,18 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         self.assertEqual(d["richtungen"], [])
         self.assertEqual(list(d["grundrisse"]), [h.geschosse[0].kern])
 
+    def test_ein_kern_mit_zwei_betonen_ist_falsch(self):
+        """
+        E_cm gilt nur für einen Beton: rot, wie Flächen aus zwei Stoffen im
+        Balkensystem (seit 2026-12-03; bis dahin grau, als fehlte nur etwas).
+        """
+        p, h = haus()
+        p.querschnittsanalysen[0].flaechen[1].material = p.beton("C30/37").kennung
+        d = self.ansicht(p, h)
+        self.assertEqual({(k["fehler"], k["grund"]) for k in d["kerne"]}, {(
+            True, "die Querschnittsanalyse «Kern» hat mehr als einen Beton («C25/30», «C30/37») – "
+                  "für E_cm braucht es genau einen")})
+
     def test_die_massen_auch_ohne_rechnung(self):
         """Wer Geschosse eingibt, sieht ihre Massen, auch bevor ein Kern gewählt ist."""
         p = Projekt(name="Probe")

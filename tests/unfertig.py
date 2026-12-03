@@ -14,12 +14,24 @@ def grund(projekt, kennung: str) -> str:
     Warum ``kennung`` nicht rechnet. Rechnet es doch, scheitert der Test:
     dann prüft er nicht mehr, was er sagt.
     """
+    return _unfertig(projekt, kennung).grund
+
+
+def falsch(projekt, kennung: str) -> bool:
+    """
+    Ob ``kennung`` nicht rechnet, weil es falsch ist -- rot --, und nicht,
+    weil ihm nur etwas fehlt. Rechnet es doch, scheitert der Test.
+    """
+    return _unfertig(projekt, kennung).falsch
+
+
+def _unfertig(projekt, kennung: str):
     aufbau = projekt.aufbauen()
     unfertig = aufbau.unfertige.get(kennung)
     if unfertig is None:
         raise AssertionError(f"'{kennung}' rechnet -- gebaut sind {sorted(aufbau.teile)}, "
                              f"Warnungen: {aufbau.warnungen}")
-    return unfertig.grund
+    return unfertig
 
 
 def meldung(projekt) -> str:

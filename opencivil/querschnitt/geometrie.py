@@ -52,11 +52,14 @@ class GeometrieFehler(ValueError):
     """
     Eine Zeichnung, aus der sich nichts rechnen laesst -- mit dem Grund und
     den Elementen, die er betrifft. Das Zeichenfenster faerbt sie ein.
+    ``falsch``, wenn sie sich widerspricht; sonst fehlt ihr nur etwas, etwa
+    ein Polygon mit Material (:attr:`~opencivil.querschnitt.analyse.Meldung.fehler`).
     """
 
-    def __init__(self, text: str, elemente: Sequence[str] = ()) -> None:
+    def __init__(self, text: str, elemente: Sequence[str] = (), *, falsch: bool = True) -> None:
         super().__init__(text)
         self.elemente = tuple(elemente)
+        self.falsch = falsch
 
 
 # ===========================================================================

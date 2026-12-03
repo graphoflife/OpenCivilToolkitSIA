@@ -370,7 +370,7 @@ Vorschläge.
       Dicke für den nächsten Bereich fragt nicht: einen Bereich gibt es da
       noch nicht. Vorschlag: so lassen, bis es jemand vermisst. Vorläufig:
       so.
-- [ ] **Rot, was falsch ist: die übrigen Regeln.** Seit 2026-12-03 kann
+- [x] **Rot, was falsch ist: die übrigen Regeln.** Seit 2026-12-03 kann
       ein Fehler sagen, dass sich der Eintrag widerspricht und nicht nur
       etwas fehlt (`ProjektFehler(…, falsch=True)`); dann steht «Nichts zu
       rechnen» hervorgehoben statt grau. So gekennzeichnet sind bisher ein
@@ -381,6 +381,23 @@ Vorschläge.
       ein Wort im Code; welche falsch sind, wäre einmal durchzugehen. Auch
       die Kopfzeile oben rechts sagt bei einem falschen Bauteil noch
       «einem Bauteil fehlt noch etwas».
+      Erledigt (2026-12-03), so gewünscht: jede Regel sagt es. Falsch, rot,
+      ist ein Eintrag, wo man ändern muss, was dasteht – eine Zahl
+      ausserhalb ihres Bereichs, α_min über α_max, zwei gleiche Fallnamen,
+      L kleiner als b, η_a über dem Grenzwert, Stäbe ohne Platz, eine
+      Zeichnung, die sich kreuzt, ein Kern mit zwei Betonen. Es fehlt,
+      grau, wo man ergänzt – ein Name, eine Zahl, eine Wahl, eine Schicht.
+      Die Kopfzeile sagt rot «ein Bauteil ist falsch», neben «einem
+      Bauteil fehlt noch etwas». Zwei gleich benannte Materialien standen
+      nie grau: sie halten das ganze Projekt an, rot (nächster Punkt).
+- [ ] **Zwei gleich benannte Materialien: die Meldung nennt Kennungen.**
+      Heissen zwei Materialien gleich – nur aus einer Datei möglich, das
+      Namensfeld weist es ab –, hält das ganze Projekt an: «Der Name 'Mein
+      Beton' ist zweimal vergeben (b77 und b78). …». «b77» und «b78» sind
+      Kennungen, die der Benutzer nirgends sieht (`Projekt.regeln` in
+      `projekt/projekt.py`). Vorschlag: die Klammer weglassen; und
+      vielleicht nur die beiden Materialien anhalten, rot, statt das ganze
+      Projekt. Gesehen am 2026-12-03.
 - [ ] **Mauerwerk: die Dichte je Sorte.** Für das Eigengewicht nimmt jede
       Sorte eine Zeile der SIA 261:2020, Anhang A, Tabelle 28 – die der
       gelochten Steine ihrer Art: Backstein 13, Zementstein und

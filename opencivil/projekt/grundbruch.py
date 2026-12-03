@@ -182,10 +182,10 @@ class GrundbruchEintrag(BauteilEintrag):
         if self.L < self.b:
             raise ProjektFehler(
                 f"b ist die kürzere Seite des Fundaments – die Länge L = {self.L:g} m "
-                f"muss mindestens so gross sein wie die Breite b = {self.b:g} m.", wo=wo)
+                f"muss mindestens so gross sein wie die Breite b = {self.b:g} m.", wo=wo, falsch=True)
         # Wie beim Pfahl, je Schicht (``PfahlEintrag._festigkeiten``).
         if self.drainiert and self.phi_k <= 0.0:
             raise ProjektFehler(f"drainiert braucht φ_k über null; ohne Reibung "
-                                f"undrainiert rechnen, mit s_u,k.", wo=wo)
+                                f"undrainiert rechnen, mit s_u,k.", wo=wo, falsch=True)
         if self.verhalten is Verhalten.UNDRAINIERT and self.s_u <= 0.0:
-            raise ProjektFehler("undrainiert braucht s_u,k über null.", wo=wo)
+            raise ProjektFehler("undrainiert braucht s_u,k über null.", wo=wo, falsch=True)

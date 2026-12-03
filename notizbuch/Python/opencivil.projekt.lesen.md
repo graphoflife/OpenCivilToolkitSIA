@@ -1,5 +1,5 @@
 ---
-erzeugt: 22b59f024ef8
+erzeugt: 443fa5deba3c
 art: modul
 tags: [modul]
 ---
@@ -91,7 +91,12 @@ Stelle brauchte, schnitt ihn wieder heraus.
 `falsch`: die Beschreibung widerspricht sich – ein Stahl, wo ein Beton
 hingehört, eine Platte dünner, als Überdeckung und Stäbe brauchen –,
 statt dass nur etwas fehlt. Das steht rot, was nur fehlt grau (Benutzer,
-2026-11-19).
+2026-11-19). Falsch ist, wo man ändern muss, was dasteht: eine Zahl
+ausserhalb ihres Bereichs ([[opencivil.projekt.lesen#anhalten|anhalten]]), zwei gleiche Namen, Stäbe
+ohne Platz. Es fehlt nur etwas, wo man ergänzt: ein Name, eine Zahl,
+eine Schicht, eine Wahl – auch eine neue, wo es die gewählte nicht mehr
+gibt. Seit 2026-12-03 sagt es jede Regel (Benutzer: «Rot für alle
+Widersprüche»); bis dahin nur einige.
 
 #### ProjektFehler.grund_bei
 
@@ -111,7 +116,9 @@ def anhalten(grund: str, wo: str) -> None
 
 Haelt mit `grund` an der Stelle `wo` an – nichts, wenn `grund`
 leer ist: was ein [[opencivil.core.bereich#Bereich|Bereich]] abweist, als
-[[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]].
+[[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]], falsch: eine Zahl ausserhalb ihres Bereichs oder
+gegen das Feld, das sie begrenzt, α_min über α_max. Keine Vorgabe liegt
+ausserhalb ihres Bereichs; abgewiesen wird also nur, was jemand eingab.
 
 ### einer_von
 

@@ -90,7 +90,7 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittsanalyseEintrag,
     try:
         analyse = _analyse(eintrag, aufbau.baustoffe, praefix=f"{art.raum}.{eintrag.kennung}")
     except GeometrieFehler as fehler:
-        raise ProjektFehler(str(fehler), wo=ort_von(eintrag)) from None
+        raise ProjektFehler(str(fehler), wo=ort_von(eintrag), falsch=fehler.falsch) from None
     analyse.ins_rechenwerk(aufbau.werk)
     teil = Bauteil(eintrag, art, analyse)
     if analyse.bauweise is not Bauweise.STAHLBETON:

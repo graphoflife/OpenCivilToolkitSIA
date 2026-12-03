@@ -97,7 +97,10 @@ Kopie der Datei mit der Endung `.mjs`.
   - was 2D und 3D gemeinsam haben, sieht in beiden gleich aus;
   - was nur fehlt, steht grau, auch wo die Rechnung ohne es anhält; rot ist,
     was falsch ist, etwa ein Stahl, wo ein Beton hingehört (Benutzer,
-    2026-11-19);
+    2026-11-19). Die Grenze: falsch, wo man ändern muss, was dasteht; es
+    fehlt, wo man ergänzt. Jede Regel sagt es selbst, `falsch=True` an
+    ihrem `ProjektFehler` (Benutzer: «Rot für alle Widersprüche»,
+    2026-12-03);
   - eine Meldung nennt Namen, nie interne Kennungen wie 'b9';
   - ohne Einwirkung steht «Keine Einwirkung → kein Nachweis.», nicht
     «erfüllt, ∞».

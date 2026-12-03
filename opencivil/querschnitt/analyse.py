@@ -496,8 +496,11 @@ class Querschnittsanalyse(Rechenobjekt):
             spannglieder=[{"name": g.name, "kennung": g.kennung, "lage": g.von,
                            "durchmesser": g.durchmesser} for g in spannglieder])
         if not self.zeichnung.gueltig:
-            erste = self.zeichnung.meldungen[0]
-            raise GeometrieFehler(erste.text, erste.elemente)
+            # Was falsch ist, vor dem, was nur fehlt: so nennt das Bauteil den
+            # Widerspruch, rot, und nicht das fehlende Polygon davor.
+            meldungen = self.zeichnung.meldungen
+            erste = next((m for m in meldungen if m.fehler), meldungen[0])
+            raise GeometrieFehler(erste.text, erste.elemente, falsch=erste.fehler)
         self.eltern = self.zeichnung.eltern
         self.brutto = self.zeichnung.brutto
         self.bewehrungselemente: List[Bewehrungselement] = (

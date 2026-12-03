@@ -96,11 +96,13 @@ def kernquerschnitt(kennung: str, aufbau: Aufbau) -> Union[Kerndaten, Grund]:
     """
     Was ein Kern aus seiner Querschnittsanalyse nimmt -- oder warum er
     nichts nehmen kann, klein beginnend: noch keine gewaehlt, eine, die es
-    nicht mehr gibt oder die nicht rechnet, oder eine mit mehr als einem
-    Beton -- E_cm gilt nur fuer einen. Das fehlt nur. Falsch ist eine
+    nicht mehr gibt oder die nicht rechnet. Das fehlt nur. Falsch ist eine
     Analyse aus Holz, Stahl oder im Verbund
     (:mod:`~opencivil.querschnitt.bauweise`): die Steifigkeit des Kerns
-    nimmt E_cm, er ist aus Stahlbeton -- und hat damit einen Beton.
+    nimmt E_cm, er ist aus Stahlbeton -- und hat damit einen Beton. Ebenso
+    eine mit mehr als einem Beton, E_cm gilt nur fuer einen -- wie die
+    Flaechen aus zwei Stoffen im Balkensystem (seit 2026-12-03; bis dahin
+    fehlte es nur).
     """
     if not kennung:
         return Grund("noch keine Querschnittsanalyse gewählt")
@@ -119,7 +121,7 @@ def kernquerschnitt(kennung: str, aufbau: Aufbau) -> Union[Kerndaten, Grund]:
     if len(betone) > 1:
         namen = "», «".join(b.name for b in betone)
         return Grund(f"die Querschnittsanalyse «{analyse.name}» hat mehr als einen Beton "
-                     f"(«{namen}») – für E_cm braucht es genau einen")
+                     f"(«{namen}») – für E_cm braucht es genau einen", falsch=True)
     beton, = betone
     z = analyse.zeichnung
     return Kerndaten(kennung=kennung, analyse=analyse.name, beton=beton.name,
