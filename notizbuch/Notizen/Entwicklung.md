@@ -7,6 +7,27 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Durchstanzen: nur zählende Leisten in (68)
+
+An einer langen Seite der gestützten Fläche zählt der Nachweisschnitt nur
+1.5·d_v von jeder Ecke her (Figur 23a). In ΣA_sw nach Gl. (68) zählten
+aber alle Leisten, auch die, die den Schnitt dort queren, wo er nicht
+zählt. Neu zählen nur die übrigen (Benutzer, 2026-12-03); die anderen
+stehen trotzdem, denn zwei Leisten stehen höchstens e_max auseinander
+(5.5.3.9). Beispiel: der Stützenkopf 1200 × 1200 mm der Tests – an seiner
+Stufe zählen 16 der 24 Leisten, V_Rd,s ist 983.5 statt 1475 kN; nötig sind
+weiterhin 33.9 kN, der Vorschlag bleibt 24 × ancoPLUS DX3-0175.
+
+- **Welche zählt:** Wo eine Leiste den inneren Schnitt quert, 0.5·d_v vor
+  dem Rand der gestützten Fläche, sagt der Schnitt selbst, ob er dort
+  zählt (`schnitt.zaehlt_bei`, mit derselben Regel wie seine Teilstücke).
+  So gilt es an Stütze, Stahlpilz und Stufe gleich, auch für einen Schnitt
+  zum Plattenrand.
+- **Herleitung:** n_L in der Formel für ΣA_sw sind die zählenden Leisten;
+  ein Satz sagt, wie viele von allen.
+- **Bild:** Eine Leiste, die nicht zählt, steht im Grundriss blass, ihre
+  Anker hohl; die Legende sagt, wie viele zählen.
+
 ## 2026-12-03 · Mauerwerk: Schub und Gleiten an beiden Enden
 
 Schub und Gleiten prüften einen Pfeiler nur am Fuss, wo das Moment eines

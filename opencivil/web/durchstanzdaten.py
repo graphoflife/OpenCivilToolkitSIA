@@ -137,12 +137,16 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Optional[Dict[s
 
 
 def _leisten(pruefung: Optional[Leistenpruefung]) -> Optional[Dict[str, Any]]:
-    """Eine Durchstanzbewehrung im Grundriss: je Leiste Ansatz und Anker, der äussere Schnitt."""
+    """
+    Eine Durchstanzbewehrung im Grundriss: je Leiste Ansatz und Anker und ob
+    sie in (68) zählt, der äussere Schnitt.
+    """
     if pruefung is None:
         return None
     v = pruefung.vorschlag
     return {"leisten": [{"wurzel": punkte([l.wurzel], MM)[0],
-                         "anker": punkte(l.anker(v.radien), MM)} for l in v.leisten],
+                         "anker": punkte(l.anker(v.radien), MM), "zaehlt": l.zaehlt}
+                        for l in v.leisten],
             "aussen": _linien(pruefung.aussen.schnitt)}
 
 
@@ -340,8 +344,11 @@ def _leistenzeilen(b: Leistenpruefung, titel: str, vom: str, ix: str = "") -> Li
     """
     v = b.vorschlag
     abstaende = r"\,/\,".join(Groesse.aus_si(x, MM).formatiert(0) for x in v.abstaende)
+    nicht = len(v.leisten) - v.zaehlend
     return [
         zeile(f"{titel}: {v.name} im Abstand ", Mathe(rf"{abstaende}\,\mathrm{{mm}}"), f" {vom}."),
+        *([zeile(f"Davon zählen {v.zaehlend} in (68); die übrigen {nicht}, blass, queren den "
+                 f"Schnitt, wo er nicht zählt (Figur 23a).")] if nicht else []),
         zeile("Äusserer Schnitt (orange) im Abstand ",
               zahlformel(rf"0.5 \cdot d_{{v,out{ix}}}", b.aussen.d_v / 2, MM, 0),
               f" um die äussersten {v.system.ELEMENT}: ",

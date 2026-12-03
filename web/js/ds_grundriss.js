@@ -132,15 +132,19 @@ function pilzTeile(pilz, px) {
  * Eine Durchstanzbewehrung -- an der Stütze oder an der Stufe eines Bereichs:
  * je Leiste eine Linie vom Rand der gestützten Fläche bis zum letzten Anker,
  * die Anker als Punkte, und der äussere Schnitt um sie (Figur 26) -- was
- * nicht zählt, gestrichelt.
+ * nicht zählt, gestrichelt. Eine Leiste, die in (68) nicht zählt (Figur 23a),
+ * steht blass, ihre Anker hohl.
  */
 function leistenTeile(b, px) {
   const teile = b.aussen.map((l) => linie(px(l.punkte), l.zaehlt ? 'ds-aussen' : 'ds-aussen-nicht'));
   for (const l of b.leisten) {
     const punkte = px([l.wurzel, ...l.anker]);
-    teile.push(linie(punkte, 'ds-leiste'));
+    const nicht = l.zaehlt ? '' : ' ds-nicht';
+    teile.push(linie(punkte, `ds-leiste${nicht}`));
     for (const [x, y] of punkte.slice(1)) {
-      teile.push(svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, class: 'ds-anker' }));
+      teile.push(svgEl('circle', {
+        cx: x.toFixed(1), cy: y.toFixed(1), r: 2.6, class: `ds-anker${nicht}`,
+      }));
     }
   }
   return teile;

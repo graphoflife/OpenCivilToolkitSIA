@@ -52,7 +52,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Iterator, List, Optional, Sequence, Tuple, Union
 
 from opencivil.querschnitt.geometrie import (
-    TOLERANZ, abstand_zur_strecke, flaeche, konvexe_huelle,
+    TOLERANZ, abstand_zur_strecke, flaeche, konvexe_huelle, naechster_auf_strecke,
 )
 
 Punkt = Tuple[float, float]
@@ -95,16 +95,19 @@ class Strecke:
     def laenge(self) -> float:
         return math.dist(self.a, self.b)
 
+    def zaehlt_bei(self, s: float, L: Optional[float] = None) -> bool:
+        """Ob die Strecke ``s`` von ``a`` her zählt -- ``L`` ihre Länge, wo sie schon bekannt ist."""
+        return s <= self.zaehlt_a or (self.laenge if L is None else L) - s <= self.zaehlt_b
+
     def teile(self) -> Iterator[Tuple[Punkt, Punkt, bool]]:
         """Die Teilstücke, je mit Anfang, Ende und ob es neben einer Ecke liegt und darum zählt."""
         L = self.laenge
         n = max(1, math.ceil(L / TEILSTUECK))
         for i in range(n):
             s0, s1 = L * i / n, L * (i + 1) / n
-            s = 0.5 * (s0 + s1)
             yield (_auf(self.a, self.b, s0 / L if L else 0.0),
                    _auf(self.a, self.b, s1 / L if L else 0.0),
-                   s <= self.zaehlt_a or L - s <= self.zaehlt_b)
+                   self.zaehlt_bei(0.5 * (s0 + s1), L))
 
     def punkte(self) -> List[Punkt]:
         return [self.a, self.b]
@@ -144,6 +147,26 @@ Stueck = Union[Strecke, Bogen]
 
 def _auf(a: Punkt, b: Punkt, t: float) -> Punkt:
     return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+
+def zaehlt_bei(stuecke: Sequence[Stueck], p: Punkt) -> bool:
+    """
+    Ob der Schnitt dort zählt, wo er ``p`` am nächsten kommt: auf einer
+    Strecke nach ihrer Eckenregel (Figur 23), auf einem Bogen immer.
+    """
+    naechst, zaehlt = math.inf, True
+    for st in stuecke:
+        if isinstance(st, Strecke):
+            q = naechster_auf_strecke(p, st.a, st.b)
+            abstand, hier = math.dist(p, q), st.zaehlt_bei(math.dist(st.a, q))
+        else:
+            w = (math.atan2(p[1] - st.mitte[1], p[0] - st.mitte[0]) - st.von) % (2.0 * math.pi)
+            abstand = (abs(math.dist(p, st.mitte) - st.radius) if w <= st.bis - st.von
+                       else min(math.dist(p, st.punkt(st.von)), math.dist(p, st.punkt(st.bis))))
+            hier = True
+        if abstand < naechst:
+            naechst, zaehlt = abstand, hier
+    return zaehlt
 
 
 @dataclass(frozen=True)

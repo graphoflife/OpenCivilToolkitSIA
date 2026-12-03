@@ -28400,6 +28400,10 @@ Vorgabe, nicht nachgeschlagen). Zwei Leisten stehen beim zweiten Anker höchsten
 Die Anker sind aus B500B: in (67) und (69) gilt ihre Fliessgrenze, nicht die der Biegebewehrung
 (4.3.6.5.4).
 
+Von einer langen Seite zählt der Nachweisschnitt nur 1.5·d_v von jeder Ecke her (Figur 23a); ebenso
+zählen nur die Leisten, die ihn dort queren. Die übrigen stehen trotzdem, denn zwei Leisten stehen
+höchstens e_max auseinander (5.5.3.9).
+
 Angerechnet werden die Anker zwischen 0.35·d_v und d_v vom Rand der gestützten Fläche: 2 je Leiste.
 
 Mehr als 2·k_r und 3.5 in Gleichung (70) lässt 4.3.6.5.9 nur für Systeme zu, deren gleichwertige

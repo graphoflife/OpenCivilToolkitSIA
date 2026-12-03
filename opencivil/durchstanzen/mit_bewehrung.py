@@ -380,6 +380,7 @@ def _suchen(n: "Durchstanzen", werte: _Werte, ort: Ort) -> Optional[Leistenpruef
     return bemessen(
         system=system, d=g.d.groesse.si, d_v=ort.pruefung.d_v, d_v_out=werte.d_v_out.groesse.si,
         h_A=werte.h_A.groesse.si, r_2_zu=ort.r_zu, umriss=ort.umriss,
+        innen=ort.pruefung.auswertung.kandidat.stuecke,
         raender=s.flaeche.raender(g.masse), aussparungen=s.aussparungen, schatten=ort.schatten,
         achse=s.flaeche.achse(g.masse),
         ueberdeckung=e.g("c").si, pruefen=pruefen,
@@ -426,8 +427,15 @@ def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte:
               "phi": phi},
              titel="Spannung in der Durchstanzbewehrung", referenz="SIA 262:2025, 4.3.6.5.4, (69)",
              name="Spannung in der Durchstanzbewehrung")
-    leisten = w.zahl(f"{k}n_L", "n_L", len(vorschlag.leisten), stellen=0)
+    leisten = w.zahl(f"{k}n_L", "n_L", vorschlag.zaehlend, stellen=0)
     im_bereich = w.zahl(f"{k}n_A", "n_A", vorschlag.anrechenbar, stellen=0)
+    p.erklaerung(f"Von einer langen Seite zählt der Nachweisschnitt nur 1.5·d_v von jeder Ecke "
+                 f"her (Figur 23a); ebenso zählen nur die {system.LEISTEN}, die ihn dort queren. "
+                 f"Die übrigen stehen trotzdem, denn zwei {system.LEISTEN} stehen höchstens e_max "
+                 f"auseinander (5.5.3.9).")
+    if vorschlag.zaehlend < len(vorschlag.leisten):
+        p.text(f"Von den {len(vorschlag.leisten)} {system.LEISTEN} queren {vorschlag.zaehlend} "
+               f"den Nachweisschnitt, wo er zählt: n_L = {vorschlag.zaehlend}.")
     p.erklaerung(f"Angerechnet werden die {system.ELEMENT} zwischen 0.35·d_v und d_v vom Rand "
                  f"der gestützten Fläche: {vorschlag.anrechenbar} je Leiste.")
     A_sw = w.wert(f"{k}A_sw", r"\sum A_{sw}", Groesse.aus_si(pruefung.A_sw, MM2), 0,

@@ -19,6 +19,7 @@ from opencivil.core.nachweis import OHNE_EINWIRKUNG
 from opencivil.durchstanzen import produkte
 from opencivil.durchstanzen.bewehrung import (
     Leiste, Vorschlag, aeussere_kandidaten, anrechenbar, bemessen, leisten_anordnen, setzen,
+    vor_dem_schnitt,
 )
 from opencivil.durchstanzen.flaeche import Lage, Stuetzenform
 from opencivil.durchstanzen.pruefung import beiwert_k_e, kreisdurchmesser, spannung, tabelle_21
@@ -436,11 +437,29 @@ class TestAnordnung(unittest.TestCase):
         v = bemessen(system=Durchstanzsystem.ANCOPLUS.regeln,
                      d=d, d_v=d_v, d_v_out=d - 0.030, h_A=0.215,
                      r_2_zu=lambda r: kandidaten_stuetze(rund, r, 1e9)[0].stuecke,
-                     umriss=rund.umriss(), raender=(), aussparungen=(), schatten=(),
+                     umriss=rund.umriss(), innen=kandidaten_stuetze(rund, d_v / 2, 1e9)[0].stuecke,
+                     raender=(), aussparungen=(), schatten=(),
                      achse=(0.0, 0.0), ueberdeckung=0.030, pruefen=Reicht).vorschlag
         zweite = [l.anker(v.radien)[1] for l in v.leisten]
         abstaende = [math.dist(zweite[i - 1], zweite[i]) for i in range(len(zweite))]
         self.assertLessEqual(max(abstaende), 1.5 * d_v + 1e-9)
+
+    def test_nur_leisten_vor_zaehlenden_teilen_zaehlen(self):
+        """
+        Eine Stütze 400 × 2000 mm, d_v = 200 mm: vom Schnitt zählen an den
+        langen Seiten nur je 300 mm von den Ecken her (Figur 23a). Je lange
+        Seite stehen 8 Leisten, 2000/7 mm auseinander; die 4 mittleren queren
+        den Schnitt, wo er nicht zählt -- sie stehen, zählen aber nicht in (68).
+        """
+        lang = Stuetzenflaeche(((-0.2, -1.0), (0.2, -1.0), (0.2, 1.0), (-0.2, 1.0)))
+        d_v = 0.2
+        alle = leisten_anordnen(kandidaten_stuetze(lang, 0.3, 1.5 * d_v)[0].stuecke, 0.3, 0.3)
+        innen = kandidaten_stuetze(lang, d_v / 2, 1.5 * d_v)[0].stuecke
+        nicht = [l.wurzel for l in vor_dem_schnitt(alle, innen, d_v / 2) if not l.zaehlt]
+        self.assertEqual(len(nicht), 8)
+        for x, y in nicht:
+            self.assertAlmostEqual(abs(x), 0.2)
+            self.assertLess(abs(y), 0.5)
 
     def test_tabelle_21(self):
         """Unter d = 140 mm nichts; eine Grenze gehört zur Zeile darunter."""

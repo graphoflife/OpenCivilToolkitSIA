@@ -576,6 +576,8 @@
 .ds-achse { fill: none; stroke: var(--schrift-matt); stroke-width: 1.2; }
 .ds-leiste { fill: none; stroke: var(--schrift); stroke-width: 2.4; stroke-linecap: round; opacity: .55; }
 .ds-anker { fill: var(--schrift); stroke: #fff; stroke-width: .8; }
+.ds-leiste.ds-nicht { opacity: .2; }
+.ds-anker.ds-nicht { fill: none; stroke: var(--schrift); stroke-width: 1; opacity: .5; }
 .ds-aussen { fill: none; stroke: var(--last); stroke-width: 1.8; stroke-linejoin: round; }
 .ds-aussen-nicht { fill: none; stroke: var(--last); stroke-width: 1.1; stroke-dasharray: 5 4; opacity: .7; }
 .ds-pilzflaeche { fill: rgba(73, 80, 87, .08); stroke: var(--schrift-zart); stroke-width: 1; stroke-dasharray: 3 3; }

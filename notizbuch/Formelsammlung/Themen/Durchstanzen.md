@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c410c52d963
+erzeugt: 10f462b996a3
 art: thema
 tags: [thema]
 ---
@@ -19,6 +19,8 @@ m\_sd kommt aus der ganzen Auflagerkraft V\_d: Die Momente im Stützstreifen ent
 Vorgeschlagen wird ancoPLUS von AncoTech: 16 × ancoPLUS DX5-0215 – Anker ⌀10 aus B500B mit h\_A = 215 mm, vom Rand der gestützten Fläche 85 / 135 / 135 / 170 / 170 mm. Die Abstände sind die der Typen «D» nach dem Gutachten des Herstellers: 0.375·d zum ersten Anker, bis zum dritten 0.60·d, danach 0.75·d (AncoTech, Gutachten Muttoni / Fernández Ruiz 2007 (07-A05-R1c) und Preisliste ancoPLUS, nach Vorgabe, nicht nachgeschlagen). Zwei Leisten stehen beim zweiten Anker höchstens 1.5·d\_v auseinander (5.5.3.9).
 
 Die Anker sind aus B500B: in (67) und (69) gilt ihre Fliessgrenze, nicht die der Biegebewehrung (4.3.6.5.4).
+
+Von einer langen Seite zählt der Nachweisschnitt nur 1.5·d\_v von jeder Ecke her (Figur 23a); ebenso zählen nur die Leisten, die ihn dort queren. Die übrigen stehen trotzdem, denn zwei Leisten stehen höchstens e\_max auseinander (5.5.3.9).
 
 Angerechnet werden die Anker zwischen 0.35·d\_v und d\_v vom Rand der gestützten Fläche: 2 je Leiste.
 

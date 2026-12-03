@@ -1,5 +1,5 @@
 ---
-erzeugt: 746a8f1879dd
+erzeugt: 0aecd03ce7b7
 art: modul
 tags: [modul]
 ---
@@ -62,7 +62,8 @@ Was der Grundriss einer Stelle braucht – `None`, wenn ihr Nachweis nicht gelau
 def _leisten(pruefung: Optional[Leistenpruefung]) -> Optional[Dict[str, Any]]
 ```
 
-Eine Durchstanzbewehrung im Grundriss: je Leiste Ansatz und Anker, der äussere Schnitt.
+Eine Durchstanzbewehrung im Grundriss: je Leiste Ansatz und Anker und ob
+sie in (68) zählt, der äussere Schnitt.
 
 ### _mit_schnitt
 

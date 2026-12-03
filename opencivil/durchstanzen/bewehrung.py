@@ -20,6 +20,13 @@ Grundriss der Herstellerunterlagen, für Bügel ebenso; die Abstände der
 Elemente sind die des Systems (:mod:`.systeme`). Wo hier «Anker» steht, ist
 jedes Element gemeint, auch ein Bügelschenkel.
 
+WELCHE LEISTEN ZÄHLEN (Gleichung (68)):
+An einer langen Seite der gestützten Fläche zählt der Nachweisschnitt nur
+1.5·d_v von jeder Ecke her (Figur 23a). Ebenso zählt in (68) nur eine
+Leiste, die ihn dort quert, wo er zählt (:func:`vor_dem_schnitt`; Benutzer,
+2026-12-03). Die übrigen stehen trotzdem: zwei Leisten stehen höchstens
+e_max auseinander (5.5.3.9). Bis dahin zählten alle.
+
 AN RÄNDERN UND AUSSPARUNGEN (:func:`setzen`):
 Eine Leiste ist ein Stahlstück vom Rand der gestützten Fläche bis zu ihrem
 letzten Anker: sie darf weder über den Plattenrand noch durch eine
@@ -63,7 +70,7 @@ from typing import TYPE_CHECKING, Callable, List, Optional, Sequence, Tuple
 from opencivil.durchstanzen import produkte
 from opencivil.durchstanzen.schnitt import (
     Bogen, Halbebene, Kandidat, Nachweisschnitt, Punkt, Schatten, Strecke, Stuetzenflaeche,
-    Stueck, kandidaten_stuetze, nachweisschnitt,
+    Stueck, kandidaten_stuetze, nachweisschnitt, zaehlt_bei,
 )
 from opencivil.querschnitt.geometrie import (
     abstand_strecke_polygon, abstand_strecke_rand, konvexe_huelle, lage,
@@ -96,11 +103,16 @@ class Leiste:
     wurzel: Punkt
     richtung: Punkt
     anzahl: int = 0
+    zaehlt: bool = True
+    """Ob sie den inneren Schnitt quert, wo er zählt -- nur dann zählt sie in (68)."""
+
+    def bei(self, r: float) -> Punkt:
+        """Wo sie im Abstand ``r`` vom Rand der gestützten Fläche liegt."""
+        return (self.wurzel[0] + r * self.richtung[0], self.wurzel[1] + r * self.richtung[1])
 
     def anker(self, radien: Sequence[float]) -> List[Punkt]:
         """Die Anker im Abstand ``radien`` vom Rand der gestützten Fläche, so viele sie trägt."""
-        return [(self.wurzel[0] + r * self.richtung[0], self.wurzel[1] + r * self.richtung[1])
-                for r in (radien[:self.anzahl] if self.anzahl else radien)]
+        return [self.bei(r) for r in (radien[:self.anzahl] if self.anzahl else radien)]
 
 
 def _normale(a: Punkt, b: Punkt) -> Punkt:
@@ -137,6 +149,16 @@ def leisten_anordnen(stuecke: Sequence[Stueck], r_2: float, e_max: float) -> Lis
         gesehen.append(p)
         leisten.append(Leiste((p[0] - r_2 * r[0], p[1] - r_2 * r[1]), r))
     return leisten
+
+
+def vor_dem_schnitt(leisten: Sequence[Leiste], innen: Sequence[Stueck],
+                    abstand: float) -> List[Leiste]:
+    """
+    Die Leisten, je mit ``zaehlt``: ob sie den inneren Schnitt ``innen``, der
+    ``abstand`` vor dem Rand der gestützten Fläche liegt, dort queren, wo er
+    zählt (siehe Dateikopf).
+    """
+    return [replace(l, zaehlt=zaehlt_bei(innen, l.bei(abstand))) for l in leisten]
 
 
 def setzen(leisten: Sequence[Leiste], radien: Sequence[float], angerechnet: int, *,
@@ -218,9 +240,14 @@ class Vorschlag:
         return tuple(accumulate(self.abstaende))
 
     @property
+    def zaehlend(self) -> int:
+        """Wie viele Leisten den inneren Schnitt queren, wo er zählt -- nur sie zählen in (68)."""
+        return sum(1 for l in self.leisten if l.zaehlt)
+
+    @property
     def A_sw(self) -> float:
-        """Die anrechenbare Durchstanzbewehrung: Leisten mal Anker im Bereich mal Fläche."""
-        return len(self.leisten) * self.anrechenbar * self.typ.flaeche
+        """Die anrechenbare Durchstanzbewehrung: zählende Leisten mal Anker im Bereich mal Fläche."""
+        return self.zaehlend * self.anrechenbar * self.typ.flaeche
 
     @property
     def gruppen(self) -> List[Tuple[int, int]]:
@@ -253,6 +280,7 @@ def mindestens(radien: Sequence[float], d_v: float, kuerzeste: int) -> int:
 
 def bemessen(*, system: "System", d: float, d_v: float, d_v_out: float, h_A: float,
              r_2_zu: Callable[[float], Sequence[Stueck]], umriss: Sequence[Punkt],
+             innen: Sequence[Stueck],
              raender: Sequence[Halbebene], aussparungen: Sequence[Sequence[Punkt]],
              schatten: Sequence[Schatten], achse: Punkt, ueberdeckung: float,
              pruefen: Callable[[Vorschlag], "Leistenpruefung"],
@@ -265,7 +293,9 @@ def bemessen(*, system: "System", d: float, d_v: float, d_v_out: float, h_A: flo
     kein Durchmesser trägt, stehen die Leisten dichter (:data:`DICHTEN`).
     ``pruefen`` rechnet die Prüfung eines Vorschlags (:mod:`.mit_bewehrung`);
     ``r_2_zu(r)`` gibt den geschlossenen Schnitt im Abstand r um die gestützte
-    Fläche; ``schatten`` sind die Schatten der Aussparungen am inneren Schnitt
+    Fläche, ``innen`` den inneren Nachweisschnitt, 0.5·d_v vor ihr -- vor
+    welchen seiner Teile eine Leiste zählt (:func:`vor_dem_schnitt`);
+    ``schatten`` sind die Schatten der Aussparungen am inneren Schnitt
     (:func:`~.schnitt.schatten_am_schnitt`); ``hindernisse`` und
     ``innerhalb`` die Bereiche, ausserhalb und innerhalb derer die Leisten
     bleiben (:func:`setzen`).
@@ -305,9 +335,14 @@ def bemessen(*, system: "System", d: float, d_v: float, d_v_out: float, h_A: flo
         return pruefen(Vorschlag(system, typ, h_A, folge, leisten, anrechenbar(radien, d_v),
                                  aussen(leisten, radien)))
 
+    def anordnen(dichte: float) -> List[Leiste]:
+        return vor_dem_schnitt(leisten_anordnen(r_2_zu(r_2), r_2,
+                                                dichte * produkte.TANGENTIAL * d_v),
+                               innen, 0.5 * d_v)
+
     bester = None
     for dichte in DICHTEN:
-        alle = leisten_anordnen(r_2_zu(r_2), r_2, dichte * produkte.TANGENTIAL * d_v)
+        alle = anordnen(dichte)
         for typ in typen:
             for anzahl in system.ANZAHLEN:
                 pruefung = versuch(alle, typ, anzahl)
@@ -319,5 +354,4 @@ def bemessen(*, system: "System", d: float, d_v: float, d_v_out: float, h_A: flo
                 bester = pruefung
     if bester is not None:
         return bester
-    dichteste = leisten_anordnen(r_2_zu(r_2), r_2, DICHTEN[-1] * produkte.TANGENTIAL * d_v)
-    return versuch(dichteste, typen[-1], system.ANZAHLEN[-1])
+    return versuch(anordnen(DICHTEN[-1]), typen[-1], system.ANZAHLEN[-1])

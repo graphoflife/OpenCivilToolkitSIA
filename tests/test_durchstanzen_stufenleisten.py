@@ -82,6 +82,18 @@ class TestAmStuetzenkopf(unittest.TestCase):
             for anker in l.anker(v.radien):
                 self.assertLess(lage(anker, kopf), 0)
 
+    def test_nur_16_leisten_zaehlen(self):
+        """
+        Der Schnitt an der Stufe zählt nur 1.5 · d_v von den Ecken des Kopfs
+        her (Figur 23a): die 8 Leisten 120 mm neben der Mitte der Seiten
+        stehen, zählen aber nicht -- 16 von 24 tragen 983.5 statt 1475 kN.
+        """
+        v = self.leisten.vorschlag
+        self.assertEqual(v.zaehlend, 16)
+        for l in v.leisten:
+            self.assertEqual(l.zaehlt, min(abs(l.wurzel[0]), abs(l.wurzel[1])) > 0.2, l.wurzel)
+        self.assertAlmostEqual(self.leisten.V_Rd_s, 983.5e3, delta=100)
+
     def test_so_hoch_wie_die_platte(self):
         """240 − 30 − 30 = 180 mm Platz: ancoPLUS 175 mm hoch -- im Kopf an der Stütze 255."""
         self.assertAlmostEqual(self.leisten.vorschlag.h_A, 0.175)
@@ -102,6 +114,8 @@ class TestAmStuetzenkopf(unittest.TestCase):
         self.assertIn("Vorgeschlagen wird ancoPLUS von AncoTech an der Stufe von Bereich B1: "
                       "24 × ancoPLUS DX3-0175", t)
         self.assertIn("In (69) gilt dasselbe ψ wie für V_Rd,c an der Stufe", t)
+        self.assertIn("Von den 24 Leisten queren 16 den Nachweisschnitt, wo er zählt: n_L = 16.",
+                      t)
         self.assertIn("Ausserhalb der Durchstanzbewehrung an der Stufe von Bereich B1", t)
         self.assertNotIn("zählen die Leisten an der Stütze nicht", t)
 
@@ -116,10 +130,13 @@ class TestAmStuetzenkopf(unittest.TestCase):
     def test_grundriss(self):
         s = situation(self.aufbau, self.p.durchstanzstellen[0].kennung, self.loesung)
         self.assertEqual(len(s["stufen"][0]["leisten"]["leisten"]), 24)
+        self.assertEqual(sum(l["zaehlt"] for l in s["stufen"][0]["leisten"]["leisten"]), 16)
         self.assertTrue(s["stufen"][0]["leisten"]["aussen"])
         zeilen = legende(self.p)
         self.assertTrue(any(z.startswith("Durchstanzbewehrung an der Stufe von Bereich B1: "
                                          "24 × ancoPLUS DX3-0175") for z in zeilen))
+        self.assertIn("Davon zählen 16 in (68); die übrigen 8, blass, queren den Schnitt, wo er "
+                      "nicht zählt (Figur 23a).", zeilen)
         self.assertTrue(zeilen[-1].startswith("Alle Nachweise erfüllt"))
 
 

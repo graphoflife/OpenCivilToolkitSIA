@@ -1,5 +1,5 @@
 ---
-erzeugt: 5596fda41ccc
+erzeugt: 3c5105d24ac5
 art: modul
 tags: [modul]
 ---
@@ -86,6 +86,14 @@ null, sonst unbegrenzt.
 def laenge(self) -> float
 ```
 
+#### Strecke.zaehlt_bei
+
+```python
+def zaehlt_bei(self, s: float, L: Optional[float]=None) -> bool
+```
+
+Ob die Strecke `s` von `a` her zählt – `L` ihre Länge, wo sie schon bekannt ist.
+
 #### Strecke.teile
 
 ```python
@@ -138,6 +146,15 @@ def teile(self) -> Iterator[Tuple[Punkt, Punkt, bool]]
 ```python
 def punkte(self, schritte: int=16) -> List[Punkt]
 ```
+
+### zaehlt_bei
+
+```python
+def zaehlt_bei(stuecke: Sequence[Stueck], p: Punkt) -> bool
+```
+
+Ob der Schnitt dort zählt, wo er `p` am nächsten kommt: auf einer
+Strecke nach ihrer Eckenregel (Figur 23), auf einem Bogen immer.
 
 ### Halbebene
 

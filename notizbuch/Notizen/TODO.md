@@ -372,14 +372,6 @@ Vorschläge.
       Beispiel: Kopf 1200 × 1200 mm mit 320 mm, Platte 240 mm,
       V_d = 400 kN – 24 ancoPLUS DX3-0175 um den Kopf, 175 mm hoch. Nach
       Vorgabe, nicht nachgeschlagen. Vorschlag: so lassen. Vorläufig: so.
-- [ ] **Leisten an langen Seiten zählen ganz.** In (68) zählen alle
-      Leisten, auch die vor Teilen des inneren Schnitts, die nach Figur 23a
-      nicht zählen, weiter als 1.5·d_v von einer Ecke. Am Kopf oben stehen
-      16 der 24 Leisten vor zählenden Teilen; sie tragen 1475 kN, nötig
-      sind 33.9 kN. Die Norm begrenzt ΣA_sw nur im Abstand, 0.35·d_v bis
-      d_v (4.3.6.5.4); dasselbe gilt seit jeher an grossen Stützen.
-      Vorschlag: nur Leisten vor zählenden Teilen anrechnen, die übrigen
-      stehen trotzdem (5.5.3.9) – das liegt sicher. Vorläufig: alle zählen.
 - [ ] **Keine eigenen Leisten auf der Gegenseite und durch verschiedene
       Dicken.** Dort liegt der Schnitt im Bereich oder läuft an keiner
       Stufe entlang, an der eine Leiste ansetzen könnte; ein Hinweis sagt,

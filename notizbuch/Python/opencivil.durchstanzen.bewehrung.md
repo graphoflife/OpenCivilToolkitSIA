@@ -1,5 +1,5 @@
 ---
-erzeugt: fe61714de2a6
+erzeugt: e239298495ae
 art: modul
 tags: [modul]
 ---
@@ -28,6 +28,16 @@ gleichmässig so viele wie nötig, auf den Rundungen ebenso. Das ist der
 Grundriss der Herstellerunterlagen, für Bügel ebenso; die Abstände der
 Elemente sind die des Systems ([[opencivil.durchstanzen.systeme|.systeme]]). Wo hier «Anker» steht, ist
 jedes Element gemeint, auch ein Bügelschenkel.
+
+
+## WELCHE LEISTEN ZÄHLEN
+
+(Gleichung (68))
+An einer langen Seite der gestützten Fläche zählt der Nachweisschnitt nur
+1.5·d_v von jeder Ecke her (Figur 23a). Ebenso zählt in (68) nur eine
+Leiste, die ihn dort quert, wo er zählt ([[opencivil.durchstanzen.bewehrung#vor_dem_schnitt|vor_dem_schnitt]]; Benutzer,
+2026-12-03). Die übrigen stehen trotzdem: zwei Leisten stehen höchstens
+e_max auseinander (5.5.3.9). Bis dahin zählten alle.
 
 
 ## AN RÄNDERN UND AUSSPARUNGEN ([[opencivil.durchstanzen.bewehrung#setzen|setzen]])
@@ -83,6 +93,15 @@ und wie viele Anker sie trägt – null heisst: so viele, wie es Abstände gibt.
 - `wurzel: Punkt`
 - `richtung: Punkt`
 - `anzahl: int = 0`
+- `zaehlt: bool = True` – Ob sie den inneren Schnitt quert, wo er zählt – nur dann zählt sie in (68).
+
+#### Leiste.bei
+
+```python
+def bei(self, r: float) -> Punkt
+```
+
+Wo sie im Abstand `r` vom Rand der gestützten Fläche liegt.
 
 #### Leiste.anker
 
@@ -108,6 +127,16 @@ def leisten_anordnen(stuecke: Sequence[Stueck], r_2: float, e_max: float) -> Lis
 
 Die Leisten um eine gestützte Fläche – `stuecke` ist der geschlossene
 Schnitt im Abstand `r_2` um sie (siehe Dateikopf).
+
+### vor_dem_schnitt
+
+```python
+def vor_dem_schnitt(leisten: Sequence[Leiste], innen: Sequence[Stueck], abstand: float) -> List[Leiste]
+```
+
+Die Leisten, je mit `zaehlt`: ob sie den inneren Schnitt `innen`, der
+`abstand` vor dem Rand der gestützten Fläche liegt, dort queren, wo er
+zählt (siehe Dateikopf).
 
 ### setzen
 
@@ -159,6 +188,15 @@ def radien(self) -> Tuple[float, ...]
 
 Die Abstände der Anker vom Rand der gestützten Fläche.
 
+#### Vorschlag.zaehlend
+
+```python
+@property
+def zaehlend(self) -> int
+```
+
+Wie viele Leisten den inneren Schnitt queren, wo er zählt – nur sie zählen in (68).
+
 #### Vorschlag.A_sw
 
 ```python
@@ -166,7 +204,7 @@ Die Abstände der Anker vom Rand der gestützten Fläche.
 def A_sw(self) -> float
 ```
 
-Die anrechenbare Durchstanzbewehrung: Leisten mal Anker im Bereich mal Fläche.
+Die anrechenbare Durchstanzbewehrung: zählende Leisten mal Anker im Bereich mal Fläche.
 
 #### Vorschlag.gruppen
 
@@ -207,7 +245,7 @@ und wenigstens so viele, wie die kürzeste Leiste des Systems hat.
 ### bemessen
 
 ```python
-def bemessen(*, system: 'System', d: float, d_v: float, d_v_out: float, h_A: float, r_2_zu: Callable[[float], Sequence[Stueck]], umriss: Sequence[Punkt], raender: Sequence[Halbebene], aussparungen: Sequence[Sequence[Punkt]], schatten: Sequence[Schatten], achse: Punkt, ueberdeckung: float, pruefen: Callable[[Vorschlag], 'Leistenpruefung'], hindernisse: Sequence[Sequence[Punkt]]=(), innerhalb: Sequence[Sequence[Punkt]]=()) -> Optional['Leistenpruefung']
+def bemessen(*, system: 'System', d: float, d_v: float, d_v_out: float, h_A: float, r_2_zu: Callable[[float], Sequence[Stueck]], umriss: Sequence[Punkt], innen: Sequence[Stueck], raender: Sequence[Halbebene], aussparungen: Sequence[Sequence[Punkt]], schatten: Sequence[Schatten], achse: Punkt, ueberdeckung: float, pruefen: Callable[[Vorschlag], 'Leistenpruefung'], hindernisse: Sequence[Sequence[Punkt]]=(), innerhalb: Sequence[Sequence[Punkt]]=()) -> Optional['Leistenpruefung']
 ```
 
 Die kleinste Bewehrung des Systems, die reicht, mit ihrer Prüfung: der
@@ -216,7 +254,9 @@ kleinste Zahl Anker je Leiste, mit der der äussere Schnitt hält. Erst wenn
 kein Durchmesser trägt, stehen die Leisten dichter ([[opencivil.durchstanzen.bewehrung#Konstanten|DICHTEN]]).
 `pruefen` rechnet die Prüfung eines Vorschlags ([[opencivil.durchstanzen.mit_bewehrung|.mit_bewehrung]]);
 `r_2_zu(r)` gibt den geschlossenen Schnitt im Abstand r um die gestützte
-Fläche; `schatten` sind die Schatten der Aussparungen am inneren Schnitt
+Fläche, `innen` den inneren Nachweisschnitt, 0.5·d_v vor ihr – vor
+welchen seiner Teile eine Leiste zählt ([[opencivil.durchstanzen.bewehrung#vor_dem_schnitt|vor_dem_schnitt]]);
+`schatten` sind die Schatten der Aussparungen am inneren Schnitt
 ([[opencivil.durchstanzen.schnitt#schatten_am_schnitt|schatten_am_schnitt]]); `hindernisse` und
 `innerhalb` die Bereiche, ausserhalb und innerhalb derer die Leisten
 bleiben ([[opencivil.durchstanzen.bewehrung#setzen|setzen]]).
