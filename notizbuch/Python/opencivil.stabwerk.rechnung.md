@@ -1,5 +1,5 @@
 ---
-erzeugt: 4d95eed927d6
+erzeugt: 2648e9626ac0
 art: modul
 tags: [modul]
 ---
@@ -307,6 +307,21 @@ def rechnen_und_schreiben(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 Die Steifigkeiten in die Staebe, das System gerechnet, die Herleitung
 geschrieben. Haelt eine Meldung der Beschreibung die Rechnung auf –
 oder ein E_eq, das es nicht gibt –, bleibt es bei ihr.
+
+#### Stabwerksrechnung._geloest
+
+```python
+def _geloest(self, gerechnet: System) -> Ergebnis
+```
+
+Das System `gerechnet` nach der Steifigkeitsmethode geloest – einmal,
+solange es dasselbe bleibt. Eine Querschnittsanalyse, die ihre
+Nachweise aus diesem System nimmt, liest es schon beim Bauen
+([[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]]); der
+Lauf, der danach die Herleitung schreibt, loeste es bis 2026-12-03 ein
+zweites Mal. Beide Laeufe gehoeren zum selben Aufbau und damit zu
+diesem Objekt; ein neuer Aufbau rechnet neu. Das Ergebnis aendert
+niemand: wer Meldungen davorsetzt, nimmt eine neue Liste.
 
 #### Stabwerksrechnung._ohne_modul
 

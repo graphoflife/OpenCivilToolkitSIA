@@ -6,9 +6,11 @@ was am Ort steht, wenn etwas fehlt.
 """
 
 import unittest
+from unittest import mock
 
 from opencivil.projekt import Projekt
 from opencivil.projekt.aus_system import Stabwahl
+from opencivil.stabwerk import system as stabwerk_system
 from opencivil.stabwerk.stellen import IN_DER_ANALYSE
 from opencivil.web import dienst
 from tests.traeger import traeger
@@ -207,6 +209,25 @@ class TestAmOrt(unittest.TestCase):
         p, a, _ = mit_system()
         a.aus_system.stabwahl = Stabwahl.GEWAEHLT
         self.assertEqual(aus_dem_system(p, a).hinweise, ["Noch kein Stab gewählt."])
+
+
+class TestEinmalGeloest(unittest.TestCase):
+    def test_das_system_einmal_je_aufbau(self):
+        """
+        Die Analyse liest das System schon beim Bauen, der Lauf danach
+        schreibt seine Herleitung -- gelöst wird es einmal, nicht zweimal
+        (bis 2026-12-03).
+        """
+        p, a, s = mit_system()
+        with mock.patch("opencivil.stabwerk.rechnung.rechnen",
+                        wraps=stabwerk_system.rechnen) as geloest:
+            aufbau = p.aufbauen()
+            self.assertEqual(geloest.call_count, 1)
+            loesung = aufbau.werk.loese(*aufbau.berichtsziele())
+        self.assertEqual(geloest.call_count, 1)
+        befund = loesung.befund(aufbau.bauteil(s.kennung).objekt.rechnung.id)
+        self.assertEqual([f.name for f in befund.ergebnis.faelle], ["G", "GZT"])
+        self.assertEqual(len(aufbau.bauteil(a.kennung).aus_system.stellen), 2)
 
 
 class TestZwischenspeicher(unittest.TestCase):

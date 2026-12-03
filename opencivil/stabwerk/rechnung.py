@@ -322,6 +322,9 @@ class Stabwerksrechnung(Rechenobjekt):
         """Je eigenes Material die Wert-IDs seiner :attr:`MATERIALKENNWERTE`."""
 
         self.steifigkeiten: List[Steifigkeit] = []
+        self._zuletzt: Optional[Tuple[System, Ergebnis]] = None
+        """Das System, zuletzt geloest, und sein Ergebnis (:meth:`_geloest`)."""
+
         self._aufbauen()
 
     # -- Rechenwerk ------------------------------------------------------------
@@ -526,11 +529,26 @@ class Stabwerksrechnung(Rechenobjekt):
         if any(m.haelt_an for m in meldungen):
             ergebnis = Ergebnis(self.ART, meldungen=meldungen)
         else:
-            ergebnis = rechnen(gerechnet, self.ART)
-            ergebnis.meldungen[:0] = meldungen
+            geloest = self._geloest(gerechnet)
+            ergebnis = replace(geloest, meldungen=[*meldungen, *geloest.meldungen])
         befund = Systembefund(gerechnet, ergebnis, eigengewicht=eigen)
         self._schreiben(p, befund)
         return Ausfuehrung({}, befund=befund)
+
+    def _geloest(self, gerechnet: System) -> Ergebnis:
+        """
+        Das System ``gerechnet`` nach der Steifigkeitsmethode geloest -- einmal,
+        solange es dasselbe bleibt. Eine Querschnittsanalyse, die ihre
+        Nachweise aus diesem System nimmt, liest es schon beim Bauen
+        (:meth:`~opencivil.projekt.aufbau.kern.Aufbau.befund_im_aufbau`); der
+        Lauf, der danach die Herleitung schreibt, loeste es bis 2026-12-03 ein
+        zweites Mal. Beide Laeufe gehoeren zum selben Aufbau und damit zu
+        diesem Objekt; ein neuer Aufbau rechnet neu. Das Ergebnis aendert
+        niemand: wer Meldungen davorsetzt, nimmt eine neue Liste.
+        """
+        if self._zuletzt is None or self._zuletzt[0] != gerechnet:
+            self._zuletzt = (gerechnet, rechnen(gerechnet, self.ART))
+        return self._zuletzt[1]
 
     def _ohne_modul(self, e: Eingaben) -> List[Meldung]:
         """

@@ -7,6 +7,24 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Aufräumen: ein Balkensystem wird einmal gelöst
+
+Nimmt eine Querschnittsanalyse ihre Nachweise aus einem Balkensystem
+(Schritt 12), liest sie dessen Befund schon beim Bauen
+(`Aufbau.befund_im_aufbau`, ohne Herleitung); der Lauf danach, der die
+Herleitung schreibt, löste das System ein zweites Mal. Neu merkt sich die
+Rechnung des Systems ihr letztes Ergebnis zusammen mit dem System, aus dem
+es kam (`Stabwerksrechnung._geloest`): ist das System gleich, nimmt der
+zweite Lauf dasselbe Ergebnis. Das gilt je Aufbau – ein neuer rechnet neu.
+Die Meldungen der Beschreibung setzt die Rechnung jetzt vor eine neue
+Liste, statt sie in das Ergebnis zu schreiben; sonst stünden sie beim
+zweiten Mal doppelt da. Ein Test zählt die Lösungen.
+
+Ehrlich zur Wirkung: im Prüfprojekt löst sich das räumliche System des
+Kastenträgers in 11 ms. Von den 118 ms, die das Lesen beim Bauen kostet,
+sind die übrigen die Querschnittswerte, die das System braucht – die
+rechnet der Aufbau weiterhin vorab, bei jeder Anfrage (siehe [[TODO]]).
+
 ## 2026-12-03 · Aufräumen: ein Sinnbild war doppelt vergeben
 
 Zwei Zeichen hiessen `cad-schnitt`: der Schnitt der Querschnittsanalyse

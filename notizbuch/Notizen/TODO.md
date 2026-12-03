@@ -1010,6 +1010,16 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
 
 ## Offen
 
+- [ ] **Aufbau: eine Analyse aus dem System rechnet bei jeder Anfrage
+      vor.** Nimmt eine Querschnittsanalyse ihre Nachweise aus einem
+      Balkensystem, rechnet der Aufbau dessen Befund samt den
+      Querschnittswerten, die es braucht, ohne Herleitung vorab – bei jeder
+      Anfrage, auch wenn sich nichts geändert hat. Im Prüfprojekt «jeder
+      Nachweis» 118 ms von 296 ms des Aufbaus, auf der Seite etwa dreimal
+      so viel. Das System selbst löst sich seit 2026-12-03 nur noch einmal
+      je Aufbau (11 ms). Vorschlag: den Befund über Anfragen hinweg merken,
+      unter dem Abdruck des Systems, wie `SPEICHER` in `web/dienst.py` –
+      der Aufbau bekäme ihn vom Dienst. Vorläufig: wie es ist.
 - [ ] **Meldungen als Hinweise: vier Kopien.** Seit 2026-11-27 macht
       `meldungshinweise` in `web/js/bausteine.js` aus den Meldungen des
       Kerns die Hinweise einer Karte (das Fachwerkmodell nimmt es). Dieselben
