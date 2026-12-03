@@ -592,7 +592,12 @@ class TestMaterialsperre(unittest.TestCase):
         projekt.materialien.append(MaterialEintrag("b2", "beton", "C30/37", "C30/37"))
         with self.assertRaises(ProjektFehler) as ctx:
             projekt.aufbauen()
-        self.assertIn("zweimal vergeben", str(ctx.exception))
+        # Ohne die Kennungen «(b1 und b2)»: die sieht der Benutzer nirgends.
+        self.assertEqual(str(ctx.exception),
+                         "Der Name «C30/37» ist zweimal vergeben. Materialnamen müssen "
+                         "eindeutig sein, sonst lässt sich im Bericht nicht erkennen, "
+                         "welches gemeint ist.")
+        self.assertTrue(ctx.exception.falsch)
 
     def test_ein_falscher_name_oeffnet_sich_und_meldet_sich_beim_rechnen(self):
         """

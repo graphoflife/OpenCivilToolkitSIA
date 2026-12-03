@@ -888,16 +888,19 @@ class Projekt(Beschreibung):
             m.sorte_pruefen()
 
     def regeln(self, wo: str) -> None:
-        """Die Namen der Materialien, vor dem Rechnen -- je Material einer."""
-        gesehen: Dict[str, str] = {}
+        """
+        Die Namen der Materialien, vor dem Rechnen -- je Material einer. Die
+        Meldung nennt nur den Namen: bis 2026-12-03 standen die Kennungen
+        dabei, «(b77 und b78)», die der Benutzer nirgends sieht.
+        """
+        gesehen = set()
         for m in self.materialien:
             if m.anzeigename in gesehen:
                 raise ProjektFehler(
-                    f"Der Name '{m.anzeigename}' ist zweimal vergeben "
-                    f"({gesehen[m.anzeigename]} und {m.kennung}). Materialnamen "
+                    f"Der Name «{m.anzeigename}» ist zweimal vergeben. Materialnamen "
                     f"müssen eindeutig sein, sonst lässt sich im Bericht nicht "
-                    f"erkennen, welches gemeint ist.")
-            gesehen[m.anzeigename] = m.kennung
+                    f"erkennen, welches gemeint ist.", falsch=True)
+            gesehen.add(m.anzeigename)
 
     def inhalt_pruefen(self) -> None:
         """

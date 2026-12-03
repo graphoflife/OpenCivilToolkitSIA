@@ -390,7 +390,7 @@ Vorschläge.
       Die Kopfzeile sagt rot «ein Bauteil ist falsch», neben «einem
       Bauteil fehlt noch etwas». Zwei gleich benannte Materialien standen
       nie grau: sie halten das ganze Projekt an, rot (nächster Punkt).
-- [ ] **Zwei gleich benannte Materialien: die Meldung nennt Kennungen.**
+- [x] **Zwei gleich benannte Materialien: die Meldung nennt Kennungen.**
       Heissen zwei Materialien gleich – nur aus einer Datei möglich, das
       Namensfeld weist es ab –, hält das ganze Projekt an: «Der Name 'Mein
       Beton' ist zweimal vergeben (b77 und b78). …». «b77» und «b78» sind
@@ -398,6 +398,8 @@ Vorschläge.
       `projekt/projekt.py`). Vorschlag: die Klammer weglassen; und
       vielleicht nur die beiden Materialien anhalten, rot, statt das ganze
       Projekt. Gesehen am 2026-12-03.
+      Erledigt (2026-12-03), so gewünscht: «Der Name «Mein Beton» ist
+      zweimal vergeben. …», ohne Klammer. Das ganze Projekt hält weiter an.
 - [ ] **Mauerwerk: die Dichte je Sorte.** Für das Eigengewicht nimmt jede
       Sorte eine Zeile der SIA 261:2020, Anhang A, Tabelle 28 – die der
       gelochten Steine ihrer Art: Backstein 13, Zementstein und

@@ -254,7 +254,7 @@ class TestWerkzeuge(unittest.TestCase):
         self.gut("material_anlegen", art="beton", sorte="C35/45")
         meldung = self.schlecht("eintrag_aendern", eintrag="C35/45",
                                 aenderungen=[{"pfad": "/name", "wert": "C25/30"}])
-        self.assertIn("Der Name 'C25/30' ist zweimal vergeben", meldung)
+        self.assertIn("Der Name «C25/30» ist zweimal vergeben", meldung)
         self.assertIn("C35/45 (b2, Beton)", self.gut("eintraege", app="materialien"))
 
     def test_pfade_in_listen(self):

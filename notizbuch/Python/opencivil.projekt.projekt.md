@@ -1,5 +1,5 @@
 ---
-erzeugt: 97925e697d41
+erzeugt: 6270f4d07d8c
 art: modul
 tags: [modul]
 ---
@@ -634,7 +634,9 @@ korrigieren lassen.
 def regeln(self, wo: str) -> None
 ```
 
-Die Namen der Materialien, vor dem Rechnen – je Material einer.
+Die Namen der Materialien, vor dem Rechnen – je Material einer. Die
+Meldung nennt nur den Namen: bis 2026-12-03 standen die Kennungen
+dabei, «(b77 und b78)», die der Benutzer nirgends sieht.
 
 #### Projekt.inhalt_pruefen
 

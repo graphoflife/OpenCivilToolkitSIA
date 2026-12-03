@@ -7,6 +7,17 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Ein doppelter Materialname ohne Kennungen
+
+Heissen zwei Materialien gleich – das geht nur über eine Datei, das
+Namensfeld weist es ab –, hält das ganze Projekt an. Die Meldung nannte
+dazu die Kennungen: «Der Name 'Mein Beton' ist zweimal vergeben (b77 und
+b78). …». Die sieht der Benutzer nirgends. Jetzt: «Der Name «Mein Beton»
+ist zweimal vergeben. …» (Benutzer, 2026-12-03: «Nummern weg»). Nur die
+beiden Materialien anzuhalten statt des ganzen Projekts war die andere
+Wahl; nicht gewählt. Die Regel sagt dazu selbst, dass sie ein Widerspruch
+ist (`falsch=True`), wie jede andere.
+
 ## 2026-12-03 · Der Befund eines Systems bleibt gemerkt
 
 Nimmt eine Querschnittsanalyse ihre Lastfälle aus einem Balkensystem,
