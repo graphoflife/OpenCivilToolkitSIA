@@ -1,5 +1,5 @@
 ---
-erzeugt: 73823ef51156
+erzeugt: ad25f83b0fcb
 art: modul
 tags: [modul]
 ---
@@ -335,7 +335,7 @@ kostet nichts.
 #### Protokoll.nach_abschnitten
 
 ```python
-def nach_abschnitten(self) -> List[Block]
+def nach_abschnitten(self, vorn: Sequence[str]=()) -> List[Block]
 ```
 
 Dieselben Bloecke, aber je Abschnitt an einem Stueck.
@@ -353,6 +353,11 @@ also nur, was ohnehin nur der Darstellung dient.
 
 Eroeffnet wird ein Abschnitt von einem Titel mit Namensraum; alles
 davor (und jeder Titel ohne Namensraum) gehoert zum laufenden.
+
+`vorn` nennt Abschnitte, die vor allen anderen stehen, in dieser
+Folge – im Bericht die Baustoffe, vor dem ersten Bauteil wie in einer
+Berechnung von Hand (Benutzer, 2026-12-03). Bis dahin stand ein
+Baustoff dort, wo eine Rechnung ihn zum ersten Mal brauchte.
 
 #### Protokoll.gleichungen
 

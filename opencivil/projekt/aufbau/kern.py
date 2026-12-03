@@ -390,7 +390,9 @@ class Aufbau:
     def berichtsziele(self) -> List[str]:
         """
         Was im Bericht steht: Nachweise und was die Bauteile sonst rechnen --
-        ohne die Baustoffkennwerte, die niemand braucht. Was ein Bauteil vor
+        ohne die Baustoffkennwerte, die niemand braucht. Die gebrauchten
+        stellt der Bericht vor das erste Bauteil (:meth:`geordnete_baustoffe`,
+        :func:`~opencivil.bericht.gliederung.bericht`). Was ein Bauteil vor
         seinen Nachweisen herleitet (:attr:`Bauteil.vorab`), steht vor dem
         ersten davon: so oeffnet es seinen Abschnitt nicht vor den Bauteilen,
         die vor ihm stehen (:meth:`~opencivil.core.protokoll.Protokoll.nach_abschnitten`).
@@ -427,11 +429,20 @@ class Aufbau:
 
         Die Reihenfolge bestimmt zugleich den Aufbau der Herleitung: der Loeser
         arbeitet die Ziele der Reihe nach ab, und das Protokoll folgt ihm. So
-        stehen im Bericht erst die Baustoffe und dann die Bauteile.
+        stehen erst die Baustoffe da und dann die Bauteile; der Bericht, der
+        ohne die ungebrauchten rechnet (:meth:`berichtsziele`), stellt sie
+        selbst nach vorn.
+        """
+        return [d.id for s in self.geordnete_baustoffe() for d in s.definitionen.values()]
+
+    def geordnete_baustoffe(self) -> List[Baustoff]:
+        """
+        Die Baustoffe in der Folge der Arten, Beton zuerst, dann die Staehle
+        (:data:`~opencivil.material.arten.MATERIALARTEN`), je Art wie in der
+        Beschreibung -- so stehen sie in Herleitung und Bericht.
         """
         folge = list(MATERIALARTEN)
-        stoffe = sorted(self.baustoffe.values(), key=lambda s: folge.index(s.art.value))
-        return [d.id for s in stoffe for d in s.definitionen.values()]
+        return sorted(self.baustoffe.values(), key=lambda s: folge.index(s.art.value))
 
 
 @dataclass(frozen=True)

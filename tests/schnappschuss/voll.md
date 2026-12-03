@@ -4,6 +4,470 @@
 
 ## Herleitung
 
+### Beton: C30/37
+
+**Charakteristische Zylinderdruckfestigkeit** *(SIA 262:2025, 3.1.2.2.1, Tabelle 3)*
+
+$$
+f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Beiwert zur Berücksichtigung der Festigkeitsminderung** *(SIA 262:2025, 4.2.1.2, (26))*
+
+$$
+\eta_{fc} = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck}}\right)^{1/3};\ 1.0\right] = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] = 1
+$$
+
+**Beiwert für die Dauer der Einwirkung** *(SIA 262:2025, 4.2.1.3)*
+
+$$
+\eta_t = 1
+$$
+
+**Teilsicherheitsbeiwert für Beton** *(SIA 262:2025, 2.4.2.6)*
+
+$$
+\gamma_c = 1.5
+$$
+
+**Bemessungswert der Betondruckfestigkeit** *(SIA 262:2025, 2.4.2.3, (2))*
+
+$$
+f_{cd} = \frac{\eta_{fc} \cdot \eta_t \cdot f_{ck}}{\gamma_c} = \frac{1 \cdot 1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} = 20\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Dehnung am Ende des ansteigenden Astes** *(SIA 262:2025, 4.2.1.4, Tabelle 8)*
+
+$$
+\varepsilon_{c1d} = 2\,\text{‰}
+$$
+
+**Bruchdehnung des Betons** *(SIA 262:2025, 4.2.1.4, Tabelle 8)*
+
+$$
+\varepsilon_{c2d} = 3.5\,\text{‰}
+$$
+
+**Beiwert des Elastizitätsmoduls je nach Gestein** *(SIA 262:2025, 3.1.2.3.3, (10))*
+
+$$
+k_E = 10000
+$$
+
+**Mittelwert der Zylinderdruckfestigkeit** *(SIA 262:2025, 3.1.2.2.2, (6))*
+
+$$
+f_{cm} = f_{ck} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 30\,\mathrm{N}/\mathrm{mm}^{2} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 38\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Mittelwert des Elastizitätsmoduls** *(SIA 262:2025, 3.1.2.3.3, (10))*
+
+$$
+E_{cm} = k_E \cdot \sqrt[3]{f_{cm}} = 10000 \cdot \sqrt[3]{38} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{cm}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+$$
+
+**Bemessungswert der Schubspannungsgrenze** *(SIA 262:2025, 2.4.2.4, (3))*
+
+$$
+\tau_{cd} = \frac{0.3 \cdot \sqrt{f_{ck}}}{\gamma_c} = \frac{0.3 \cdot \sqrt{30}}{1.5} = 1.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+$$
+
+**Mittelwert der Zugfestigkeit** *(SIA 262:2025, 3.1.2.2.4, Tabelle 3)*
+
+$$
+f_{ctm} = 2.9\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Teilsicherheitsbeiwert für den Elastizitätsmodul, Druckglieder mit Einflüssen 2. Ordnung** *(SIA 262:2025, 4.2.1.17)*
+
+$$
+\gamma_{cE} = 1.2
+$$
+
+**Bemessungswert des Elastizitätsmoduls** *(SIA 262:2025, 4.2.1.15, (33))*
+
+$$
+E_{cd} = \frac{E_{cm}}{\gamma_{cE}} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1.2} = 28016\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Dichte des Stahlbetons**
+
+$$
+\rho_{sb} = 2500\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Querdehnungszahl des Betons** *(SIA 262:2025, 3.1.2.3.5)*
+
+$$
+\nu_c = 0.2
+$$
+
+**Mittelwert des Schubmoduls**
+
+$$
+G_{cm} = \frac{E_{cm}}{2 \cdot \left(1 + \nu_c\right)} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{2 \cdot \left(1 + 0.2\right)} = 14008\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+### Betonstahl: B500B
+
+**Elastizitätsmodul des Betonstahls** *(SIA 262:2025, 3.2.2.4)*
+
+$$
+E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Charakteristische Fliessgrenze** *(SIA 262:2025, 3.2.2.2, Tabelle 5)*
+
+$$
+f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Teilsicherheitsbeiwert für Betonstahl** *(SIA 262:2025, 2.4.2.6)*
+
+$$
+\gamma_s = 1.15
+$$
+
+**Bemessungswert der Fliessgrenze** *(SIA 262:2025, 2.4.2.5, (4))*
+
+$$
+f_{yd} = \frac{f_{yk}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Charakteristische Fliessgrenze auf Druck** *(SIA 262:2025, 4.2.2.2, Figur 16)*
+
+$$
+f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Fliessgrenze auf Druck** *(SIA 262:2025, 2.4.2.5, (4))*
+
+$$
+f_{yd}^{-} = \frac{f_{yk}^{-}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Dehnung bei Höchstlast** *(SIA 262:2025, 4.2.2.1, Tabelle 9)*
+
+$$
+\varepsilon_{ud} = 4.5\,\%
+$$
+
+### Baustahl: S355
+
+**Streckgrenze** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
+
+$$
+f_{y,\text{S355}} = 355\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Streckgrenze für 40 mm \< t ≤ 100 mm** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
+
+$$
+f_{y,\text{S355}}^{t>40} = 335\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Fliessschubspannung** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
+
+$$
+\tau_{y,\text{S355}} = 205\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Fliessschubspannung für 40 mm \< t ≤ 100 mm** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
+
+$$
+\tau_{y,\text{S355}}^{t>40} = 193\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise** *(SIA 263:2013, 4.1.3)*
+
+$$
+\gamma_{M1,\text{S355}} = 1.05
+$$
+
+**Elastizitätsmodul des Baustahls** *(SIA 263:2013, 3.2.2.1)*
+
+$$
+E_{a,\text{S355}} = 210000\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubmodul des Baustahls** *(SIA 263:2013, 3.2.2.1)*
+
+$$
+G_{a,\text{S355}} = 81000\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Streckgrenze** *(SIA 263:2013, 4.1.1, (1); 4.1.3)*
+
+$$
+f_{yd,\text{S355}} = \frac{f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 338\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Fliessdehnung des Baustahls** *(SIA 263:2013, 3.2.2.4)*
+
+$$
+\varepsilon_{y,\text{S355}} = \frac{f_{y,\text{S355}}}{E_{a,\text{S355}}} = \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}} = 1.69\,\text{‰}
+$$
+
+**Grenzdehnung des Baustahls** *(SIA 263:2013, 3.2.2.4; als Grenzdehnung nach Vorgabe)*
+
+$$
+\varepsilon_{ud,\text{S355}} = 15 \cdot \varepsilon_{y,\text{S355}} = 15 \cdot 1.69\,\text{‰} = 25.4\,\text{‰}
+$$
+
+> **Hinweis:** Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. Die Linie endet bei 15 Fliessdehnungen – so weit dehnen sich die Sorten der Tabelle 1 nach 3.2.2.4 mindestens.
+
+**Dichte des Baustahls** *(SIA 263:2013, 3.2.2.1)*
+
+$$
+\rho_{a,\text{S355}} = 7850\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+### Baustahl: S460
+
+**Streckgrenze** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
+
+$$
+f_{y,\text{S460}} = 460\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Streckgrenze für 40 mm \< t ≤ 100 mm** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
+
+$$
+f_{y,\text{S460}}^{t>40} = 430\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Fliessschubspannung** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
+
+$$
+\tau_{y,\text{S460}} = 265\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Fliessschubspannung für 40 mm \< t ≤ 100 mm** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
+
+$$
+\tau_{y,\text{S460}}^{t>40} = 248\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise** *(SIA 263:2013, 4.1.3)*
+
+$$
+\gamma_{M1,\text{S460}} = 1.05
+$$
+
+**Elastizitätsmodul des Baustahls** *(SIA 263:2013, 3.2.2.1)*
+
+$$
+E_{a,\text{S460}} = 210000\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+### Spannstahl: Y1860
+
+**Zugfestigkeit** *(SIA 262:2025, 3.3.2.2, Tabelle 7)*
+
+$$
+f_{pk} = 1860\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Fliessgrenze (0.1-%-Dehngrenze)** *(SIA 262:2025, 3.3.2.2, Tabelle 7)*
+
+$$
+f_{p0.1k} = 1600\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Teilsicherheitsbeiwert für Spannstahl** *(SIA 262:2025, 2.4.2.6)*
+
+$$
+\gamma_s = 1.15
+$$
+
+**Bemessungswert der Fliessgrenze** *(SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10)*
+
+$$
+f_{pd} = \frac{f_{p0.1k}}{\gamma_s} = \frac{1600\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 1391\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Elastizitätsmodul von Drähten und Stäben** *(SIA 262:2025, 3.3.2.4.1)*
+
+$$
+E_p = 200000\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Elastizitätsmodul von Litzen** *(SIA 262:2025, 3.3.2.4.2)*
+
+$$
+E_p^{\mathrm{Litze}} = 195000\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Bruchdehnung** *(SIA 262:2025, 4.2.3.1, Tabelle 10; 4.2.3.6)*
+
+$$
+\varepsilon_{ud} = 2\,\%
+$$
+
+### Holz: GL24h
+
+**Bemessungswert der Biegefestigkeit** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{m,d} = 16\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Zugfestigkeit in Faserrichtung** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{t,0,d} = 12\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Druckfestigkeit in Faserrichtung** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{c,0,d} = 14.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Schubfestigkeit** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{v,d} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Biegefestigkeit, kennzeichnend** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
+
+$$
+f_{m,k} = 24\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckfestigkeit in Faserrichtung, kennzeichnend** *(SIA 265:2012, Anhang B, Tabellen 43 und 44)*
+
+$$
+f_{c,0,k} = 24\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Elastizitätsmodul in Faserrichtung, 5%-Fraktil** *(SIA 265:2012, Anhang B, Tabellen 43 und 44)*
+
+$$
+E_{0,05} = 9400\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+### Profilblechstahl: SE 350 G
+
+**Streckgrenze des Profilblechstahls** *(SIA 264:2014, 3.3.1, Tabelle 1)*
+
+$$
+f_{yp} = 350\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Widerstandsbeiwert des Profilblechstahls** *(SIA 264:2014, 4.1.5)*
+
+$$
+\gamma_{ap} = 1.05
+$$
+
+### Flüssigkeit: Wasser
+
+**Dichte der Flüssigkeit**
+
+$$
+\rho_{fl} = 1000\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
+**Erdbeschleunigung**
+
+$$
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+$$
+
+**Raumlast der Flüssigkeit**
+
+$$
+\gamma_{fl} = \rho_{fl} \cdot g = 1000\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+$$
+
+### Mauerwerk: MK
+
+**Druckfestigkeit senkrecht zu den Lagerfugen, kennzeichnend** *(SIA 266:2015, 3.1.3.3, Tabelle 1)*
+
+$$
+f_{xk} = 7\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Widerstandsbeiwert des Mauerwerks** *(SIA 266:2015, 4.2.1.1)*
+
+$$
+\gamma_M = 2
+$$
+
+**Bemessungswert der Druckfestigkeit senkrecht zu den Lagerfugen** *(SIA 266:2015, 4.2.1.1, Gl. (3))*
+
+$$
+f_{xd} = \frac{f_{xk}}{\gamma_M} = \frac{7\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 3.5\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckfestigkeit senkrecht zu den Stossfugen, kennzeichnend** *(SIA 266:2015, 4.2.1.1, Tabelle 7; γ\_M · f\_yd)*
+
+$$
+f_{yk} = 2.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen** *(SIA 266:2015, 4.2.1.1, Gl. (3))*
+
+$$
+f_{yd} = \frac{f_{yk}}{\gamma_M} = \frac{2.2\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 1.1\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert, kennzeichnend** *(SIA 266:2015, 4.2.1.1, Tabelle 7; γ\_M · f\_yd)*
+
+$$
+f_{yk,v} = 3.2\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert** *(SIA 266:2015, 4.2.1.1, Gl. (3))*
+
+$$
+f_{yd,v} = \frac{f_{yk,v}}{\gamma_M} = \frac{3.2\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 1.6\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend** *(SIA 266:2015, 3.1.4.1)*
+
+$$
+E_{xk} = 1000 \cdot f_{xk} = 1000 \cdot 7\,\mathrm{N}/\mathrm{mm}^{2} = 7000\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen** *(SIA 266:2015, 4.2.1.4, Gl. (5))*
+
+$$
+E_{xd} = \frac{E_{xk}}{\gamma_M} = \frac{7000\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 3500\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Schubmodul, kennzeichnend** *(SIA 266:2015, 3.1.4.1, Gl. (2))*
+
+$$
+G_k = 0.4 \cdot E_{xk} = 0.4 \cdot 7000\,\mathrm{N}/\mathrm{mm}^{2} = 2800\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert des Schubmoduls** *(SIA 266:2015, Tabelle 7; Gl. (2) und (5))*
+
+$$
+G_d = \frac{G_k}{\gamma_M} = \frac{2800\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 1400\,\mathrm{N}/\mathrm{mm}^{2}
+$$
+
+**Bemessungswert des Reibungsbeiwerts in den Lagerfugen** *(SIA 266:2015, 4.2.1.3)*
+
+$$
+\mu_d = 0.6
+$$
+
+**Endkriechwert, Richtwert** *(SIA 266:2015, 3.1.4.2, Tabelle 2)*
+
+$$
+\varphi = 1.5
+$$
+
+**Dichte für das Eigengewicht** *(SIA 261:2020, Anhang A, Tabelle 28; mit g = 10 m/s², nach Vorgabe)*
+
+$$
+\rho = 1800\,\mathrm{kg}/\mathrm{m}^{3}
+$$
+
 ### Plattenanalyse: Decke
 
 **Plattendicke**
@@ -1779,154 +2243,6 @@ $$
   &= \min\left[207\,\mathrm{kN}/\mathrm{m};\ 210.4\,\mathrm{kN}/\mathrm{m}\right] \\
   &= 207\,\mathrm{kN}/\mathrm{m}
 \end{aligned}
-$$
-
-### Beton: C30/37
-
-**Charakteristische Zylinderdruckfestigkeit** *(SIA 262:2025, 3.1.2.2.1, Tabelle 3)*
-
-$$
-f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Beiwert zur Berücksichtigung der Festigkeitsminderung** *(SIA 262:2025, 4.2.1.2, (26))*
-
-$$
-\eta_{fc} = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck}}\right)^{1/3};\ 1.0\right] = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] = 1
-$$
-
-**Beiwert für die Dauer der Einwirkung** *(SIA 262:2025, 4.2.1.3)*
-
-$$
-\eta_t = 1
-$$
-
-**Teilsicherheitsbeiwert für Beton** *(SIA 262:2025, 2.4.2.6)*
-
-$$
-\gamma_c = 1.5
-$$
-
-**Bemessungswert der Betondruckfestigkeit** *(SIA 262:2025, 2.4.2.3, (2))*
-
-$$
-f_{cd} = \frac{\eta_{fc} \cdot \eta_t \cdot f_{ck}}{\gamma_c} = \frac{1 \cdot 1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} = 20\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Dehnung am Ende des ansteigenden Astes** *(SIA 262:2025, 4.2.1.4, Tabelle 8)*
-
-$$
-\varepsilon_{c1d} = 2\,\text{‰}
-$$
-
-**Bruchdehnung des Betons** *(SIA 262:2025, 4.2.1.4, Tabelle 8)*
-
-$$
-\varepsilon_{c2d} = 3.5\,\text{‰}
-$$
-
-**Beiwert des Elastizitätsmoduls je nach Gestein** *(SIA 262:2025, 3.1.2.3.3, (10))*
-
-$$
-k_E = 10000
-$$
-
-**Mittelwert der Zylinderdruckfestigkeit** *(SIA 262:2025, 3.1.2.2.2, (6))*
-
-$$
-f_{cm} = f_{ck} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 30\,\mathrm{N}/\mathrm{mm}^{2} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 38\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Mittelwert des Elastizitätsmoduls** *(SIA 262:2025, 3.1.2.3.3, (10))*
-
-$$
-E_{cm} = k_E \cdot \sqrt[3]{f_{cm}} = 10000 \cdot \sqrt[3]{38} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{cm}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
-$$
-
-**Bemessungswert der Schubspannungsgrenze** *(SIA 262:2025, 2.4.2.4, (3))*
-
-$$
-\tau_{cd} = \frac{0.3 \cdot \sqrt{f_{ck}}}{\gamma_c} = \frac{0.3 \cdot \sqrt{30}}{1.5} = 1.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
-$$
-
-**Mittelwert der Zugfestigkeit** *(SIA 262:2025, 3.1.2.2.4, Tabelle 3)*
-
-$$
-f_{ctm} = 2.9\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Teilsicherheitsbeiwert für den Elastizitätsmodul, Druckglieder mit Einflüssen 2. Ordnung** *(SIA 262:2025, 4.2.1.17)*
-
-$$
-\gamma_{cE} = 1.2
-$$
-
-**Bemessungswert des Elastizitätsmoduls** *(SIA 262:2025, 4.2.1.15, (33))*
-
-$$
-E_{cd} = \frac{E_{cm}}{\gamma_{cE}} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1.2} = 28016\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Dichte des Stahlbetons**
-
-$$
-\rho_{sb} = 2500\,\mathrm{kg}/\mathrm{m}^{3}
-$$
-
-**Querdehnungszahl des Betons** *(SIA 262:2025, 3.1.2.3.5)*
-
-$$
-\nu_c = 0.2
-$$
-
-**Mittelwert des Schubmoduls**
-
-$$
-G_{cm} = \frac{E_{cm}}{2 \cdot \left(1 + \nu_c\right)} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{2 \cdot \left(1 + 0.2\right)} = 14008\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-### Betonstahl: B500B
-
-**Elastizitätsmodul des Betonstahls** *(SIA 262:2025, 3.2.2.4)*
-
-$$
-E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Charakteristische Fliessgrenze** *(SIA 262:2025, 3.2.2.2, Tabelle 5)*
-
-$$
-f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Teilsicherheitsbeiwert für Betonstahl** *(SIA 262:2025, 2.4.2.6)*
-
-$$
-\gamma_s = 1.15
-$$
-
-**Bemessungswert der Fliessgrenze** *(SIA 262:2025, 2.4.2.5, (4))*
-
-$$
-f_{yd} = \frac{f_{yk}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Charakteristische Fliessgrenze auf Druck** *(SIA 262:2025, 4.2.2.2, Figur 16)*
-
-$$
-f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert der Fliessgrenze auf Druck** *(SIA 262:2025, 2.4.2.5, (4))*
-
-$$
-f_{yd}^{-} = \frac{f_{yk}^{-}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert der Dehnung bei Höchstlast** *(SIA 262:2025, 4.2.2.1, Tabelle 9)*
-
-$$
-\varepsilon_{ud} = 4.5\,\%
 $$
 
 ### Plattenanalyse: Dach
@@ -11132,50 +11448,6 @@ $$
 T_{Rd} = 165.6\,\mathrm{kNm}
 $$
 
-### Spannstahl: Y1860
-
-**Zugfestigkeit** *(SIA 262:2025, 3.3.2.2, Tabelle 7)*
-
-$$
-f_{pk} = 1860\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Fliessgrenze (0.1-%-Dehngrenze)** *(SIA 262:2025, 3.3.2.2, Tabelle 7)*
-
-$$
-f_{p0.1k} = 1600\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Teilsicherheitsbeiwert für Spannstahl** *(SIA 262:2025, 2.4.2.6)*
-
-$$
-\gamma_s = 1.15
-$$
-
-**Bemessungswert der Fliessgrenze** *(SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10)*
-
-$$
-f_{pd} = \frac{f_{p0.1k}}{\gamma_s} = \frac{1600\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 1391\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Elastizitätsmodul von Drähten und Stäben** *(SIA 262:2025, 3.3.2.4.1)*
-
-$$
-E_p = 200000\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Elastizitätsmodul von Litzen** *(SIA 262:2025, 3.3.2.4.2)*
-
-$$
-E_p^{\mathrm{Litze}} = 195000\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert der Bruchdehnung** *(SIA 262:2025, 4.2.3.1, Tabelle 10; 4.2.3.6)*
-
-$$
-\varepsilon_{ud} = 2\,\%
-$$
-
 ### Querschnittsanalyse: Winkelwand
 
 **Fläche und Schwerpunkt eines Polygons (Satz von Gauss)**
@@ -13317,76 +13589,6 @@ $$
 \alpha_{eff,\text{Gehalten}} = \frac{M_{Rd}}{M_{Ed}} = \frac{938.3\,\mathrm{kNm}}{300\,\mathrm{kNm}} = 3.13 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
-### Baustahl: S355
-
-**Streckgrenze** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
-
-$$
-f_{y,\text{S355}} = 355\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Streckgrenze für 40 mm \< t ≤ 100 mm** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
-
-$$
-f_{y,\text{S355}}^{t>40} = 335\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Fliessschubspannung** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
-
-$$
-\tau_{y,\text{S355}} = 205\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Fliessschubspannung für 40 mm \< t ≤ 100 mm** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
-
-$$
-\tau_{y,\text{S355}}^{t>40} = 193\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise** *(SIA 263:2013, 4.1.3)*
-
-$$
-\gamma_{M1,\text{S355}} = 1.05
-$$
-
-**Elastizitätsmodul des Baustahls** *(SIA 263:2013, 3.2.2.1)*
-
-$$
-E_{a,\text{S355}} = 210000\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Schubmodul des Baustahls** *(SIA 263:2013, 3.2.2.1)*
-
-$$
-G_{a,\text{S355}} = 81000\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert der Streckgrenze** *(SIA 263:2013, 4.1.1, (1); 4.1.3)*
-
-$$
-f_{yd,\text{S355}} = \frac{f_{y,\text{S355}}}{\gamma_{M1,\text{S355}}} = \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{1.05} = 338\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Fliessdehnung des Baustahls** *(SIA 263:2013, 3.2.2.4)*
-
-$$
-\varepsilon_{y,\text{S355}} = \frac{f_{y,\text{S355}}}{E_{a,\text{S355}}} = \frac{355\,\mathrm{N}/\mathrm{mm}^{2}}{210000\,\mathrm{N}/\mathrm{mm}^{2}} = 1.69\,\text{‰}
-$$
-
-**Grenzdehnung des Baustahls** *(SIA 263:2013, 3.2.2.4; als Grenzdehnung nach Vorgabe)*
-
-$$
-\varepsilon_{ud,\text{S355}} = 15 \cdot \varepsilon_{y,\text{S355}} = 15 \cdot 1.69\,\text{‰} = 25.4\,\text{‰}
-$$
-
-> **Hinweis:** Nach Vorgabe, nicht nachgeschlagen: die Norm nennt keine Grenzdehnung. Die Linie endet bei 15 Fliessdehnungen – so weit dehnen sich die Sorten der Tabelle 1 nach 3.2.2.4 mindestens.
-
-**Dichte des Baustahls** *(SIA 263:2013, 3.2.2.1)*
-
-$$
-\rho_{a,\text{S355}} = 7850\,\mathrm{kg}/\mathrm{m}^{3}
-$$
-
 ### Querschnittsanalyse: Verbundträger
 
 **Fläche und Schwerpunkt eines Polygons (Satz von Gauss)**
@@ -14134,44 +14336,6 @@ $$
   &= \frac{4 \cdot 2888.1\,\cdot 10^{6}\,\mathrm{mm}^{4} - 2955.7\,\cdot 10^{6}\,\mathrm{mm}^{4}}{3} \\
   &= 2865.6\,\cdot 10^{6}\,\mathrm{mm}^{4}
 \end{aligned}
-$$
-
-### Baustahl: S460
-
-**Streckgrenze** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
-
-$$
-f_{y,\text{S460}} = 460\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Streckgrenze für 40 mm \< t ≤ 100 mm** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
-
-$$
-f_{y,\text{S460}}^{t>40} = 430\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Fliessschubspannung** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
-
-$$
-\tau_{y,\text{S460}} = 265\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Fliessschubspannung für 40 mm \< t ≤ 100 mm** *(SIA 263:2013, 3.2.2.3, Tabelle 1)*
-
-$$
-\tau_{y,\text{S460}}^{t>40} = 248\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise** *(SIA 263:2013, 4.1.3)*
-
-$$
-\gamma_{M1,\text{S460}} = 1.05
-$$
-
-**Elastizitätsmodul des Baustahls** *(SIA 263:2013, 3.2.2.1)*
-
-$$
-E_{a,\text{S460}} = 210000\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ### Querschnittsanalyse: Verbundträger mit Dübeln
@@ -17516,20 +17680,6 @@ $$
 \end{aligned}
 $$
 
-### Profilblechstahl: SE 350 G
-
-**Streckgrenze des Profilblechstahls** *(SIA 264:2014, 3.3.1, Tabelle 1)*
-
-$$
-f_{yp} = 350\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Widerstandsbeiwert des Profilblechstahls** *(SIA 264:2014, 4.1.5)*
-
-$$
-\gamma_{ap} = 1.05
-$$
-
 ### Querschnittsanalyse: Hinterschnittene Blechdecke
 
 **Fläche und Schwerpunkt eines Polygons (Satz von Gauss)**
@@ -18994,50 +19144,6 @@ $$
 
 $$
 T_{Rd} = \eta_w \cdot f_{v,d} \cdot W_T = 0.8 \cdot 1.8\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2637.7\,\mathrm{cm}^{3} = 3.8\,\mathrm{kNm}
-$$
-
-### Holz: GL24h
-
-**Bemessungswert der Biegefestigkeit** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
-
-$$
-f_{m,d} = 16\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert der Zugfestigkeit in Faserrichtung** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
-
-$$
-f_{t,0,d} = 12\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert der Druckfestigkeit in Faserrichtung** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
-
-$$
-f_{c,0,d} = 14.5\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert der Schubfestigkeit** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
-
-$$
-f_{v,d} = 1.8\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Biegefestigkeit, kennzeichnend** *(SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7)*
-
-$$
-f_{m,k} = 24\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Druckfestigkeit in Faserrichtung, kennzeichnend** *(SIA 265:2012, Anhang B, Tabellen 43 und 44)*
-
-$$
-f_{c,0,k} = 24\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Elastizitätsmodul in Faserrichtung, 5%-Fraktil** *(SIA 265:2012, Anhang B, Tabellen 43 und 44)*
-
-$$
-E_{0,05} = 9400\,\mathrm{N}/\mathrm{mm}^{2}
 $$
 
 ### Durchstanzen: Innenstütze
@@ -24410,26 +24516,6 @@ $$
 \alpha_{eff,GL,\text{Steil}} = \frac{T_{Rd}}{T_{Ed}} = \frac{50.8\,\mathrm{kN}}{300\,\mathrm{kN}} = 0.17 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
-### Flüssigkeit: Wasser
-
-**Dichte der Flüssigkeit**
-
-$$
-\rho_{fl} = 1000\,\mathrm{kg}/\mathrm{m}^{3}
-$$
-
-**Erdbeschleunigung**
-
-$$
-g = 10\,\mathrm{m}/\mathrm{s}^{2}
-$$
-
-**Raumlast der Flüssigkeit**
-
-$$
-\gamma_{fl} = \rho_{fl} \cdot g = 1000\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 10\,\mathrm{kN}/\mathrm{m}^{3}
-$$
-
 ### Grundbruch: Ufer
 
 **Reibungswinkel, charakteristisch**
@@ -29697,92 +29783,6 @@ $$
 Grund- und Aufriss sind regelmässig, wie angegeben, und das Gewicht nimmt nach oben nicht zu (16.5.1.3, 16.5.1.4).
 
 Nicht zulässig – Antwortspektrenverfahren (16.5.3.1): in y ist T₁ \> 4·T\_C (39).
-
-### Mauerwerk: MK
-
-**Druckfestigkeit senkrecht zu den Lagerfugen, kennzeichnend** *(SIA 266:2015, 3.1.3.3, Tabelle 1)*
-
-$$
-f_{xk} = 7\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Widerstandsbeiwert des Mauerwerks** *(SIA 266:2015, 4.2.1.1)*
-
-$$
-\gamma_M = 2
-$$
-
-**Bemessungswert der Druckfestigkeit senkrecht zu den Lagerfugen** *(SIA 266:2015, 4.2.1.1, Gl. (3))*
-
-$$
-f_{xd} = \frac{f_{xk}}{\gamma_M} = \frac{7\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 3.5\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Druckfestigkeit senkrecht zu den Stossfugen, kennzeichnend** *(SIA 266:2015, 4.2.1.1, Tabelle 7; γ\_M · f\_yd)*
-
-$$
-f_{yk} = 2.2\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen** *(SIA 266:2015, 4.2.1.1, Gl. (3))*
-
-$$
-f_{yd} = \frac{f_{yk}}{\gamma_M} = \frac{2.2\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 1.1\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert, kennzeichnend** *(SIA 266:2015, 4.2.1.1, Tabelle 7; γ\_M · f\_yd)*
-
-$$
-f_{yk,v} = 3.2\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert** *(SIA 266:2015, 4.2.1.1, Gl. (3))*
-
-$$
-f_{yd,v} = \frac{f_{yk,v}}{\gamma_M} = \frac{3.2\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 1.6\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend** *(SIA 266:2015, 3.1.4.1)*
-
-$$
-E_{xk} = 1000 \cdot f_{xk} = 1000 \cdot 7\,\mathrm{N}/\mathrm{mm}^{2} = 7000\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen** *(SIA 266:2015, 4.2.1.4, Gl. (5))*
-
-$$
-E_{xd} = \frac{E_{xk}}{\gamma_M} = \frac{7000\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 3500\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Schubmodul, kennzeichnend** *(SIA 266:2015, 3.1.4.1, Gl. (2))*
-
-$$
-G_k = 0.4 \cdot E_{xk} = 0.4 \cdot 7000\,\mathrm{N}/\mathrm{mm}^{2} = 2800\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert des Schubmoduls** *(SIA 266:2015, Tabelle 7; Gl. (2) und (5))*
-
-$$
-G_d = \frac{G_k}{\gamma_M} = \frac{2800\,\mathrm{N}/\mathrm{mm}^{2}}{2} = 1400\,\mathrm{N}/\mathrm{mm}^{2}
-$$
-
-**Bemessungswert des Reibungsbeiwerts in den Lagerfugen** *(SIA 266:2015, 4.2.1.3)*
-
-$$
-\mu_d = 0.6
-$$
-
-**Endkriechwert, Richtwert** *(SIA 266:2015, 3.1.4.2, Tabelle 2)*
-
-$$
-\varphi = 1.5
-$$
-
-**Dichte für das Eigengewicht** *(SIA 261:2020, Anhang A, Tabelle 28; mit g = 10 m/s², nach Vorgabe)*
-
-$$
-\rho = 1800\,\mathrm{kg}/\mathrm{m}^{3}
-$$
 
 ### Mauerwerk: Wand aus Kalksandstein
 

@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Die Baustoffe stehen im Bericht vorn
+
+Im Bericht stehen jetzt alle Baustoffe, die er braucht, vor dem ersten
+Bauteil, wie in einer statischen Berechnung von Hand (Benutzer,
+2026-12-03). Vorher stand ein Baustoff dort, wo eine Rechnung ihn zum
+ersten Mal brauchte.
+
+- **Beispiel:** Im Startbeispiel begann die Herleitung mit der Platte
+  «Decke über EG»; «Beton: C30/37» und «Betonstahl: B500B» kamen danach,
+  das «Wasser» erst nach dem Grundbruch. Jetzt beginnt sie mit Beton,
+  Betonstahl und Wasser, dann folgt die Platte. In «Jeder Nachweis
+  einmal» stehen alle acht Baustoffe vorn, vom Beton bis zum Mauerwerk.
+- **Wie:** Der Bericht rechnet weiter nur die Kennwerte, die er braucht
+  (`berichtsziele`), und ordnet danach die Abschnitte:
+  `Protokoll.nach_abschnitten(vorn)` stellt die genannten zuerst, in der
+  Folge der Arten wie bei `materialziele` (`Aufbau.geordnete_baustoffe`).
+  Am Inhalt ändert sich nichts: der Schnappschuss hat dieselben Zeilen,
+  nur anders geordnet.
+
 ## 2026-12-03 · Das Feld h weist eine zu dünne Platte ab
 
 Beim Durchstanzen fragen die Felder der Dicke – die der Platte und die

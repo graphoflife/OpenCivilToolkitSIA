@@ -260,6 +260,37 @@ class TestAbschnittsordnung(unittest.TestCase):
         p.text("zwei")
         self.assertEqual(p.nach_abschnitten(), p.bloecke)
 
+    def test_was_vorn_steht_kommt_zuerst(self):
+        p = self.protokoll()
+        p.titel("Betonstahl: B500B", raum="betonstahl.s1")
+        p.text("f_sd")
+        # Was das Protokoll nicht kennt («holz.h1»), überspringt es.
+        bloecke = p.nach_abschnitten(vorn=["betonstahl.s1", "beton.b1", "holz.h1"])
+        titel = [b.text for b in bloecke if isinstance(b, TitelBlock) and b.raum]
+        texte = [b.text for b in bloecke if isinstance(b, TextBlock)]
+        self.assertEqual(titel, ["Betonstahl: B500B", "Beton: C30/37", "Platte A", "Platte B"])
+        self.assertEqual(texte[:3], ["f_sd", "f_cd", "A: Biegung"])
+
+
+class TestBaustoffeVorn(unittest.TestCase):
+    """
+    Im Bericht stehen die Baustoffe vor dem ersten Bauteil, wie in einer
+    Berechnung von Hand (Benutzer, 2026-12-03). Vorher stand jeder dort, wo
+    eine Rechnung ihn zum ersten Mal brauchte: im Beispiel der Beton nach
+    der ersten Platte, das Wasser erst nach dem Grundbruch.
+    """
+
+    def test_die_herleitung_beginnt_mit_den_baustoffen(self):
+        from opencivil.bericht.gliederung import bericht
+        from opencivil.projekt import Projekt
+
+        aufbau = Projekt.beispiel().aufbauen()
+        loesung = aufbau.werk.loese(*aufbau.berichtsziele())
+        titel = [b.text for b in bericht(loesung, aufbau=aufbau).nach_abschnitten()
+                 if isinstance(b, TitelBlock) and b.raum]
+        self.assertEqual(titel[:5], ["Herleitung", "Beton: C30/37", "Betonstahl: B500B",
+                                     "Flüssigkeit: Wasser", "Plattenanalyse: Decke über EG"])
+
 
 class TestStilleNachweiseImBericht(unittest.TestCase):
     """

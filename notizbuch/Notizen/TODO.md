@@ -1032,7 +1032,7 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       je Aufbau (11 ms). Vorschlag: den Befund über Anfragen hinweg merken,
       unter dem Abdruck des Systems, wie `SPEICHER` in `web/dienst.py` –
       der Aufbau bekäme ihn vom Dienst. Vorläufig: wie es ist.
-- [ ] **Bericht: die Baustoffe stehen verstreut.** Ein Baustoff steht im
+- [x] **Bericht: die Baustoffe stehen verstreut.** Ein Baustoff steht im
       Bericht dort, wo eine Rechnung ihn zum ersten Mal braucht. Im
       Startbeispiel kommen «Beton: C30/37» und «Betonstahl: B500B» nach
       der Platte, vor der Querschnittsanalyse. In «Jeder Nachweis einmal»
@@ -1041,6 +1041,10 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       Vorschlag: Alle Baustoffe, die der Bericht braucht, kommen nach vorn,
       vor das erste Bauteil – wie in einer statischen Berechnung von Hand.
       Frage an den Benutzer: so umstellen?
+      Erledigt (2026-12-03), so gewünscht: der Bericht stellt alle
+      Baustoffe, die er braucht, vor das erste Bauteil, in der Folge der
+      Arten – Beton, Betonstahl, Baustahl, Spannstahl, Holz, Profilblech,
+      Flüssigkeit, Mauerwerk.
 - [x] **Meldungen als Hinweise: vier Kopien.** Seit 2026-11-27 macht
       `meldungshinweise` in `web/js/bausteine.js` aus den Meldungen des
       Kerns die Hinweise einer Karte (das Fachwerkmodell nimmt es). Dieselben

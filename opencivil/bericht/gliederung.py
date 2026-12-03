@@ -54,15 +54,18 @@ def bericht(
     Der vollstaendige Bericht einer Loesung; ``titel`` wird sein Kopftitel.
 
     Mit ``aufbau`` stehen die Nachweise je Platte da, samt Angaben und
-    Bewehrung -- wie auf dem Bildschirm. Ohne (ein Rechenwerk, das keine
-    Platten kennt) in einer Tabelle ohne Plattenueberschrift.
+    Bewehrung -- wie auf dem Bildschirm --, und die Herleitung beginnt mit
+    den Baustoffen, die sie braucht, vor dem ersten Bauteil (Benutzer,
+    2026-12-03). Ohne (ein Rechenwerk, das keine Platten kennt) in einer
+    Tabelle ohne Plattenueberschrift.
     """
     p = Protokoll(titel)
     p.text(f"{len(loesung.reihenfolge)} Berechnungen ausgeführt, "
            f"{len(loesung.werte)} Werte bestimmt.")
     if not loesung.protokoll.ist_leer:
         _abschnitt(p, "Herleitung")
-        p.anfuegen(*loesung.protokoll.nach_abschnitten())
+        vorn = [s.id for s in aufbau.geordnete_baustoffe()] if aufbau is not None else []
+        p.anfuegen(*loesung.protokoll.nach_abschnitten(vorn))
     # Nur, was dieser Lauf rechnet: die ganze Formelsammlung steht in der
     # Oberflaeche, hier die Formeln und Erklaerungen zu diesem Bericht.
     themen = formelsammlung(loesung.protokoll)

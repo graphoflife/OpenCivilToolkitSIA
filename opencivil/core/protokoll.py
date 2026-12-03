@@ -419,7 +419,7 @@ class Protokoll:
         """
         return list(self.bloecke)
 
-    def nach_abschnitten(self) -> List[Block]:
+    def nach_abschnitten(self, vorn: Sequence[str] = ()) -> List[Block]:
         """
         Dieselben Bloecke, aber je Abschnitt an einem Stueck.
 
@@ -436,6 +436,11 @@ class Protokoll:
 
         Eroeffnet wird ein Abschnitt von einem Titel mit Namensraum; alles
         davor (und jeder Titel ohne Namensraum) gehoert zum laufenden.
+
+        ``vorn`` nennt Abschnitte, die vor allen anderen stehen, in dieser
+        Folge -- im Bericht die Baustoffe, vor dem ersten Bauteil wie in einer
+        Berechnung von Hand (Benutzer, 2026-12-03). Bis dahin stand ein
+        Baustoff dort, wo eine Rechnung ihn zum ersten Mal brauchte.
         """
         teile: Dict[str, List[Block]] = {}
         reihenfolge: List[str] = []
@@ -451,6 +456,7 @@ class Protokoll:
                 reihenfolge.append(raum)
             teile[raum].append(block)
 
+        reihenfolge = [r for r in vorn if r in teile] + [r for r in reihenfolge if r not in vorn]
         return [block for r in reihenfolge for block in teile[r]]
 
     def gleichungen(self) -> List[GleichungBlock]:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 08043deee154
+erzeugt: d7807e2b8685
 art: modul
 tags: [modul]
 ---
@@ -47,8 +47,10 @@ def bericht(loesung: Loesung, *, titel: str='Berechnung', aufbau: Optional['Aufb
 Der vollstaendige Bericht einer Loesung; `titel` wird sein Kopftitel.
 
 Mit `aufbau` stehen die Nachweise je Platte da, samt Angaben und
-Bewehrung – wie auf dem Bildschirm. Ohne (ein Rechenwerk, das keine
-Platten kennt) in einer Tabelle ohne Plattenueberschrift.
+Bewehrung – wie auf dem Bildschirm –, und die Herleitung beginnt mit
+den Baustoffen, die sie braucht, vor dem ersten Bauteil (Benutzer,
+2026-12-03). Ohne (ein Rechenwerk, das keine Platten kennt) in einer
+Tabelle ohne Plattenueberschrift.
 
 ### _abschnitt
 

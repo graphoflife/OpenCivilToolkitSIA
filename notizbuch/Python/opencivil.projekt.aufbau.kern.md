@@ -1,5 +1,5 @@
 ---
-erzeugt: 1bec3e6362e8
+erzeugt: 9f6576532c92
 art: modul
 tags: [modul]
 ---
@@ -357,7 +357,9 @@ def berichtsziele(self) -> List[str]
 ```
 
 Was im Bericht steht: Nachweise und was die Bauteile sonst rechnen –
-ohne die Baustoffkennwerte, die niemand braucht. Was ein Bauteil vor
+ohne die Baustoffkennwerte, die niemand braucht. Die gebrauchten
+stellt der Bericht vor das erste Bauteil ([[opencivil.projekt.aufbau.kern#Aufbau.geordnete_baustoffe|geordnete_baustoffe]],
+[[opencivil.bericht.gliederung#bericht|bericht]]). Was ein Bauteil vor
 seinen Nachweisen herleitet ([[opencivil.projekt.aufbau.kern#Bauteil|Bauteil.vorab]]), steht vor dem
 ersten davon: so oeffnet es seinen Abschnitt nicht vor den Bauteilen,
 die vor ihm stehen ([[opencivil.core.protokoll#Protokoll.nach_abschnitten|nach_abschnitten]]).
@@ -389,7 +391,19 @@ leere Felder, obwohl die Sorte alles hergibt.
 
 Die Reihenfolge bestimmt zugleich den Aufbau der Herleitung: der Loeser
 arbeitet die Ziele der Reihe nach ab, und das Protokoll folgt ihm. So
-stehen im Bericht erst die Baustoffe und dann die Bauteile.
+stehen erst die Baustoffe da und dann die Bauteile; der Bericht, der
+ohne die ungebrauchten rechnet ([[opencivil.projekt.aufbau.kern#Aufbau.berichtsziele|berichtsziele]]), stellt sie
+selbst nach vorn.
+
+#### Aufbau.geordnete_baustoffe
+
+```python
+def geordnete_baustoffe(self) -> List[Baustoff]
+```
+
+Die Baustoffe in der Folge der Arten, Beton zuerst, dann die Staehle
+([[opencivil.material.arten#Konstanten|MATERIALARTEN]]), je Art wie in der
+Beschreibung – so stehen sie in Herleitung und Bericht.
 
 ### Unfertiges
 

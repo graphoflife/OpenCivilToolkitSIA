@@ -31,6 +31,109 @@
 187 Berechnungen ausgeführt, 298 Werte bestimmt.
 
 \section{Herleitung}
+\subsection{Beton: C30/37}
+\noindent\textbf{Charakteristische Zylinderdruckfestigkeit} \hfill \normref{SIA 262:2025, 3.1.2.2.1, Tabelle 3}
+\begin{equation*}
+f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Beiwert zur Berücksichtigung der Festigkeitsminderung} \hfill \normref{SIA 262:2025, 4.2.1.2, (26)}
+\begin{equation*}
+\eta_{fc} = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck}}\right)^{1/3};\ 1.0\right] = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] = 1
+\end{equation*}
+\noindent\textbf{Beiwert für die Dauer der Einwirkung} \hfill \normref{SIA 262:2025, 4.2.1.3}
+\begin{equation*}
+\eta_t = 1
+\end{equation*}
+\noindent\textbf{Teilsicherheitsbeiwert für Beton} \hfill \normref{SIA 262:2025, 2.4.2.6}
+\begin{equation*}
+\gamma_c = 1.5
+\end{equation*}
+\noindent\textbf{Bemessungswert der Betondruckfestigkeit} \hfill \normref{SIA 262:2025, 2.4.2.3, (2)}
+\begin{equation*}
+f_{cd} = \frac{\eta_{fc} \cdot \eta_t \cdot f_{ck}}{\gamma_c} = \frac{1 \cdot 1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} = 20\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Dehnung am Ende des ansteigenden Astes} \hfill \normref{SIA 262:2025, 4.2.1.4, Tabelle 8}
+\begin{equation*}
+\varepsilon_{c1d} = 2\,\text{‰}
+\end{equation*}
+\noindent\textbf{Bruchdehnung des Betons} \hfill \normref{SIA 262:2025, 4.2.1.4, Tabelle 8}
+\begin{equation*}
+\varepsilon_{c2d} = 3.5\,\text{‰}
+\end{equation*}
+\noindent\textbf{Beiwert des Elastizitätsmoduls je nach Gestein} \hfill \normref{SIA 262:2025, 3.1.2.3.3, (10)}
+\begin{equation*}
+k_E = 10000
+\end{equation*}
+\noindent\textbf{Mittelwert der Zylinderdruckfestigkeit} \hfill \normref{SIA 262:2025, 3.1.2.2.2, (6)}
+\begin{equation*}
+f_{cm} = f_{ck} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 30\,\mathrm{N}/\mathrm{mm}^{2} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 38\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Mittelwert des Elastizitätsmoduls} \hfill \normref{SIA 262:2025, 3.1.2.3.3, (10)}
+\begin{equation*}
+E_{cm} = k_E \cdot \sqrt[3]{f_{cm}} = 10000 \cdot \sqrt[3]{38} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{cm}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+\end{equation*}
+\noindent\textbf{Bemessungswert der Schubspannungsgrenze} \hfill \normref{SIA 262:2025, 2.4.2.4, (3)}
+\begin{equation*}
+\tau_{cd} = \frac{0.3 \cdot \sqrt{f_{ck}}}{\gamma_c} = \frac{0.3 \cdot \sqrt{30}}{1.5} = 1.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
+\end{equation*}
+\noindent\textbf{Mittelwert der Zugfestigkeit} \hfill \normref{SIA 262:2025, 3.1.2.2.4, Tabelle 3}
+\begin{equation*}
+f_{ctm} = 2.9\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Teilsicherheitsbeiwert für den Elastizitätsmodul, Druckglieder mit Einflüssen 2. Ordnung} \hfill \normref{SIA 262:2025, 4.2.1.17}
+\begin{equation*}
+\gamma_{cE} = 1.2
+\end{equation*}
+\noindent\textbf{Bemessungswert des Elastizitätsmoduls} \hfill \normref{SIA 262:2025, 4.2.1.15, (33)}
+\begin{equation*}
+E_{cd} = \frac{E_{cm}}{\gamma_{cE}} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1.2} = 28016\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Dichte des Stahlbetons}
+\begin{equation*}
+\rho_{sb} = 2500\,\mathrm{kg}/\mathrm{m}^{3}
+\end{equation*}
+\subsection{Betonstahl: B500B}
+\noindent\textbf{Elastizitätsmodul des Betonstahls} \hfill \normref{SIA 262:2025, 3.2.2.4}
+\begin{equation*}
+E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Charakteristische Fliessgrenze} \hfill \normref{SIA 262:2025, 3.2.2.2, Tabelle 5}
+\begin{equation*}
+f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Teilsicherheitsbeiwert für Betonstahl} \hfill \normref{SIA 262:2025, 2.4.2.6}
+\begin{equation*}
+\gamma_s = 1.15
+\end{equation*}
+\noindent\textbf{Bemessungswert der Fliessgrenze} \hfill \normref{SIA 262:2025, 2.4.2.5, (4)}
+\begin{equation*}
+f_{yd} = \frac{f_{yk}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Charakteristische Fliessgrenze auf Druck} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
+\begin{equation*}
+f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Bemessungswert der Fliessgrenze auf Druck} \hfill \normref{SIA 262:2025, 2.4.2.5, (4)}
+\begin{equation*}
+f_{yd}^{-} = \frac{f_{yk}^{-}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
+\end{equation*}
+\noindent\textbf{Bemessungswert der Dehnung bei Höchstlast} \hfill \normref{SIA 262:2025, 4.2.2.1, Tabelle 9}
+\begin{equation*}
+\varepsilon_{ud} = 4.5\,\%
+\end{equation*}
+\subsection{Flüssigkeit: Wasser}
+\noindent\textbf{Dichte der Flüssigkeit}
+\begin{equation*}
+\rho_{fl} = 1000\,\mathrm{kg}/\mathrm{m}^{3}
+\end{equation*}
+\noindent\textbf{Erdbeschleunigung}
+\begin{equation*}
+g = 10\,\mathrm{m}/\mathrm{s}^{2}
+\end{equation*}
+\noindent\textbf{Raumlast der Flüssigkeit}
+\begin{equation*}
+\gamma_{fl} = \rho_{fl} \cdot g = 1000\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 10\,\mathrm{kN}/\mathrm{m}^{3}
+\end{equation*}
 \subsection{Plattenanalyse: Decke über EG}
 \noindent\textbf{Plattendicke}
 \begin{equation*}
@@ -509,96 +612,6 @@ k_d^{-} = \frac{1}{1 + \varepsilon_v^{-} \cdot d^{-} \cdot k_g} = \frac{1}{1 + 2
   &= \min\left[162.9\,\mathrm{kN}/\mathrm{m};\ 164.5\,\mathrm{kN}/\mathrm{m}\right] \\
   &= 162.9\,\mathrm{kN}/\mathrm{m}
 \end{aligned}
-\end{equation*}
-\subsection{Beton: C30/37}
-\noindent\textbf{Charakteristische Zylinderdruckfestigkeit} \hfill \normref{SIA 262:2025, 3.1.2.2.1, Tabelle 3}
-\begin{equation*}
-f_{ck} = 30\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Beiwert zur Berücksichtigung der Festigkeitsminderung} \hfill \normref{SIA 262:2025, 4.2.1.2, (26)}
-\begin{equation*}
-\eta_{fc} = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{f_{ck}}\right)^{1/3};\ 1.0\right] = \min\left[\left(\frac{40\,\mathrm{N}/\mathrm{mm}^{2}}{30\,\mathrm{N}/\mathrm{mm}^{2}}\right)^{1/3};\ 1.0\right] = 1
-\end{equation*}
-\noindent\textbf{Beiwert für die Dauer der Einwirkung} \hfill \normref{SIA 262:2025, 4.2.1.3}
-\begin{equation*}
-\eta_t = 1
-\end{equation*}
-\noindent\textbf{Teilsicherheitsbeiwert für Beton} \hfill \normref{SIA 262:2025, 2.4.2.6}
-\begin{equation*}
-\gamma_c = 1.5
-\end{equation*}
-\noindent\textbf{Bemessungswert der Betondruckfestigkeit} \hfill \normref{SIA 262:2025, 2.4.2.3, (2)}
-\begin{equation*}
-f_{cd} = \frac{\eta_{fc} \cdot \eta_t \cdot f_{ck}}{\gamma_c} = \frac{1 \cdot 1 \cdot 30\,\mathrm{N}/\mathrm{mm}^{2}}{1.5} = 20\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Dehnung am Ende des ansteigenden Astes} \hfill \normref{SIA 262:2025, 4.2.1.4, Tabelle 8}
-\begin{equation*}
-\varepsilon_{c1d} = 2\,\text{‰}
-\end{equation*}
-\noindent\textbf{Bruchdehnung des Betons} \hfill \normref{SIA 262:2025, 4.2.1.4, Tabelle 8}
-\begin{equation*}
-\varepsilon_{c2d} = 3.5\,\text{‰}
-\end{equation*}
-\noindent\textbf{Beiwert des Elastizitätsmoduls je nach Gestein} \hfill \normref{SIA 262:2025, 3.1.2.3.3, (10)}
-\begin{equation*}
-k_E = 10000
-\end{equation*}
-\noindent\textbf{Mittelwert der Zylinderdruckfestigkeit} \hfill \normref{SIA 262:2025, 3.1.2.2.2, (6)}
-\begin{equation*}
-f_{cm} = f_{ck} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 30\,\mathrm{N}/\mathrm{mm}^{2} + 8\,\mathrm{N}/\mathrm{mm}^{2} = 38\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Mittelwert des Elastizitätsmoduls} \hfill \normref{SIA 262:2025, 3.1.2.3.3, (10)}
-\begin{equation*}
-E_{cm} = k_E \cdot \sqrt[3]{f_{cm}} = 10000 \cdot \sqrt[3]{38} = 33620\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{cm}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
-\end{equation*}
-\noindent\textbf{Bemessungswert der Schubspannungsgrenze} \hfill \normref{SIA 262:2025, 2.4.2.4, (3)}
-\begin{equation*}
-\tau_{cd} = \frac{0.3 \cdot \sqrt{f_{ck}}}{\gamma_c} = \frac{0.3 \cdot \sqrt{30}}{1.5} = 1.1\,\mathrm{N}/\mathrm{mm}^{2} \quad \left(f_{ck}\ \text{in}\ \mathrm{N}/\mathrm{mm}^{2}\right)
-\end{equation*}
-\noindent\textbf{Mittelwert der Zugfestigkeit} \hfill \normref{SIA 262:2025, 3.1.2.2.4, Tabelle 3}
-\begin{equation*}
-f_{ctm} = 2.9\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Teilsicherheitsbeiwert für den Elastizitätsmodul, Druckglieder mit Einflüssen 2. Ordnung} \hfill \normref{SIA 262:2025, 4.2.1.17}
-\begin{equation*}
-\gamma_{cE} = 1.2
-\end{equation*}
-\noindent\textbf{Bemessungswert des Elastizitätsmoduls} \hfill \normref{SIA 262:2025, 4.2.1.15, (33)}
-\begin{equation*}
-E_{cd} = \frac{E_{cm}}{\gamma_{cE}} = \frac{33620\,\mathrm{N}/\mathrm{mm}^{2}}{1.2} = 28016\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Dichte des Stahlbetons}
-\begin{equation*}
-\rho_{sb} = 2500\,\mathrm{kg}/\mathrm{m}^{3}
-\end{equation*}
-\subsection{Betonstahl: B500B}
-\noindent\textbf{Elastizitätsmodul des Betonstahls} \hfill \normref{SIA 262:2025, 3.2.2.4}
-\begin{equation*}
-E_s = 200000\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Charakteristische Fliessgrenze} \hfill \normref{SIA 262:2025, 3.2.2.2, Tabelle 5}
-\begin{equation*}
-f_{yk} = 500\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Teilsicherheitsbeiwert für Betonstahl} \hfill \normref{SIA 262:2025, 2.4.2.6}
-\begin{equation*}
-\gamma_s = 1.15
-\end{equation*}
-\noindent\textbf{Bemessungswert der Fliessgrenze} \hfill \normref{SIA 262:2025, 2.4.2.5, (4)}
-\begin{equation*}
-f_{yd} = \frac{f_{yk}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Charakteristische Fliessgrenze auf Druck} \hfill \normref{SIA 262:2025, 4.2.2.2, Figur 16}
-\begin{equation*}
-f_{yk}^{-} = 500\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Bemessungswert der Fliessgrenze auf Druck} \hfill \normref{SIA 262:2025, 2.4.2.5, (4)}
-\begin{equation*}
-f_{yd}^{-} = \frac{f_{yk}^{-}}{\gamma_s} = \frac{500\,\mathrm{N}/\mathrm{mm}^{2}}{1.15} = 435\,\mathrm{N}/\mathrm{mm}^{2}
-\end{equation*}
-\noindent\textbf{Bemessungswert der Dehnung bei Höchstlast} \hfill \normref{SIA 262:2025, 4.2.2.1, Tabelle 9}
-\begin{equation*}
-\varepsilon_{ud} = 4.5\,\%
 \end{equation*}
 \subsection{Querschnittsanalyse: Unterzug}
 \noindent\textbf{Fläche und Schwerpunkt eines Polygons (Satz von Gauss)}
@@ -1346,19 +1359,6 @@ T_{Ed} = 150\,\mathrm{kN} \quad \le \quad T_{Rd} = 781.1\,\mathrm{kN}
 \noindent\textbf{Erfüllungsgrad}
 \begin{equation*}
 \alpha_{eff,GL,\text{Tragsicherheit}} = \frac{T_{Rd}}{T_{Ed}} = \frac{781.1\,\mathrm{kN}}{150\,\mathrm{kN}} = 5.21 \quad \Rightarrow \quad \text{erfüllt}
-\end{equation*}
-\subsection{Flüssigkeit: Wasser}
-\noindent\textbf{Dichte der Flüssigkeit}
-\begin{equation*}
-\rho_{fl} = 1000\,\mathrm{kg}/\mathrm{m}^{3}
-\end{equation*}
-\noindent\textbf{Erdbeschleunigung}
-\begin{equation*}
-g = 10\,\mathrm{m}/\mathrm{s}^{2}
-\end{equation*}
-\noindent\textbf{Raumlast der Flüssigkeit}
-\begin{equation*}
-\gamma_{fl} = \rho_{fl} \cdot g = 1000\,\mathrm{kg}/\mathrm{m}^{3} \cdot 10\,\mathrm{m}/\mathrm{s}^{2} = 10\,\mathrm{kN}/\mathrm{m}^{3}
 \end{equation*}
 \subsection{Setzung: Fundament Stütze}
 \noindent\textbf{Breite des Fundaments}
