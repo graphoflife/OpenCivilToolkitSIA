@@ -1,5 +1,5 @@
 ---
-erzeugt: f1e19f468425
+erzeugt: 32086cad0c00
 art: modul
 tags: [modul]
 ---
@@ -12,11 +12,21 @@ tags: [modul]
 Je Pfeiler und Kombination die beiden Bedingungen des einfachen Nachweises
 nach SIA 266:2015, 4.3.2.2: die geneigte Druckstrebe ([[opencivil.mauerwerk.schub#Schub|Schub]],
 Gl. (13)) und das Gleiten in der Lagerfuge ([[opencivil.mauerwerk.schub#Gleiten|Gleiten]], Gl. (14)).
-Querkraft, Normalkraft und Moment am Fuss kommen aus dem Abtrag der Wand
-([[opencivil.mauerwerk.lasten|lasten]], [[opencivil.mauerwerk.scheibe|scheibe]]);
-ohne Querkraft gibt es keinen Nachweis. Wie bei der Normalkraft ist er
-nicht erfüllt, rot mit dem Grad 0, wo der Pfeiler nicht gedrückt ist:
-ohne Druck trägt unbewehrtes Mauerwerk keinen Schub (4.1.2).
+Die Querkraft und je Ende des Pfeilers Normalkraft und Moment kommen aus
+dem Abtrag der Wand ([[opencivil.mauerwerk.lasten|lasten]],
+[[opencivil.mauerwerk.scheibe|scheibe]]); ohne Querkraft gibt es keinen
+Nachweis. Wie bei der Normalkraft ist er nicht erfüllt, rot mit dem Grad 0,
+wo der Pfeiler nicht gedrückt ist: ohne Druck trägt unbewehrtes Mauerwerk
+keinen Schub (4.1.2).
+
+
+## AN BEIDEN ENDEN
+
+Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkraft und
+ihrem Moment ([[opencivil.mauerwerk.nachweise#enden|enden]]), und das
+strengere Ende urteilt (Benutzer, 2026-12-03). Am Fuss ist die Normalkraft
+am grössten; am Kopf fehlt ihr das Gewicht des Pfeilers, und im Rahmen mit
+dem starren Teil ist das Moment dort oft fast so gross wie am Fuss.
 
 
 ## DIE DRUCKSTREBE
@@ -24,16 +34,17 @@ ohne Druck trägt unbewehrtes Mauerwerk keinen Schub (4.1.2).
 (Gl. (13))
 Die Resultierende aus N_xd und V_d geht als Strebe durch den Pfeiler,
 geneigt um tan α = V_d / N_xd. Geneigt trägt das Mauerwerk nur f_yd
-(Figur 7), am Fuss auf der gedrückten Länge l_2 = l_w − 2 · M_z2d / N_xd:
-N_xd ≤ f_yd · l_2 · t · cos² α. Steht die Normalkraft quer zur Wand
-ausmittig, gilt 4.3.3.1: die Strebe trägt nur auf der Dicke
-t_nom = t_w − 2 · e_z, mit e_z der grössten Ausmitte der verformten Wand
-unter N_xd auf der Länge l_2 (4.3.1.3, [[opencivil.mauerwerk.knicken|knicken]]);
-findet die Wand dort kein Gleichgewicht, gilt vereinfacht
-t_nom = 0.25 · t_w. Die Norm verlangt mit t_nom den Nachweis nach Figur 9
-(Gl. (18)); das Werkzeug rechnet ihn mit dem einfachen der Gl. (13), denn
-der erweiterte nach 4.3.2.3 legt der Strebe nur Druck zu (Gl. (15)) – nach
-Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
+(Figur 7), an jedem Ende auf der gedrückten Länge
+l_2 = l_w − 2 · M_z2d / N_xd: N_xd ≤ f_yd · l_2 · t · cos² α. Steht die
+Normalkraft quer zur Wand ausmittig, gilt 4.3.3.1: die Strebe trägt nur auf
+der Dicke t_nom = t_w − 2 · e_z, mit e_z der grössten Ausmitte der
+verformten Wand unter N_xd auf der Länge l_2 (4.3.1.3,
+[[opencivil.mauerwerk.knicken|knicken]]); findet die Wand dort kein
+Gleichgewicht, gilt vereinfacht t_nom = 0.25 · t_w. Die Norm verlangt mit
+t_nom den Nachweis nach Figur 9 (Gl. (18)); das Werkzeug rechnet ihn mit
+dem einfachen der Gl. (13), denn der erweiterte nach 4.3.2.3 legt der
+Strebe nur Druck zu (Gl. (15)) – nach Vorgabe, nicht nachgeschlagen, auf
+der sicheren Seite.
 
 
 ## DAS GLEITEN
@@ -55,8 +66,9 @@ SI-Basis.
 class Schubnachweis(Wandnachweis)
 ```
 
-Was beide teilen: Querkraft und Normalkraft am Fuss – ohne Querkraft
-kein Nachweis, ohne Druck einer, der nicht aufgeht.
+Was beide teilen: die Querkraft – ohne sie kein Nachweis – und die
+beiden Enden des Pfeilers, je mit ihrer Normalkraft: ohne Druck ein
+Nachweis, der nicht aufgeht.
 
 #### Schubnachweis.stelle
 
@@ -67,10 +79,21 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 #### Schubnachweis.gedrueckt
 
 ```python
-def gedrueckt(self, p: Protokoll, befund: 'Wandbefund', s: Stelle, pf: Pfeiler, a: Abtrag, zw: Zwischenwerte, V: Wert, N: Wert) -> Stellenausgang
+def gedrueckt(self, p: Protokoll, befund: 'Wandbefund', s: Stelle, pf: Pfeiler, a: Abtrag, zw: Zwischenwerte, V: Wert) -> Stellenausgang
 ```
 
-Der Nachweis eines gedrückten Pfeilers mit Querkraft.
+Der Nachweis eines Pfeilers mit Querkraft, an dessen Kopf die Lasten drücken.
+
+#### Schubnachweis.beide_enden
+
+```python
+def beide_enden(self, p: Protokoll, s: Stelle, pf: Pfeiler, a: Abtrag, zw: Zwischenwerte, pruefen: Callable[[Ende, Zwischenwerte, Wert], Bedingung]) -> Stellenausgang
+```
+
+Fuss und Kopf, je unter eigenem Titel: `pruefen` gibt die Bedingung
+eines gedrückten Endes, aus seinen Zwischenwerten und seiner
+Normalkraft, und die strengere urteilt. Ist ein Ende nicht gedrückt,
+ist der Nachweis nicht erfüllt.
 
 ### Schub
 
@@ -93,14 +116,22 @@ def ansatz(self, p: Protokoll, befund: 'Wandbefund') -> None
 #### Schub.gedrueckt
 
 ```python
-def gedrueckt(self, p: Protokoll, befund: 'Wandbefund', s: Stelle, pf: Pfeiler, a: Abtrag, zw: Zwischenwerte, V: Wert, N: Wert) -> Stellenausgang
+def gedrueckt(self, p: Protokoll, befund: 'Wandbefund', s: Stelle, pf: Pfeiler, a: Abtrag, zw: Zwischenwerte, V: Wert) -> Stellenausgang
 ```
+
+#### Schub._strebe
+
+```python
+def _strebe(self, p: Protokoll, befund: 'Wandbefund', pf: Pfeiler, ende: Ende, zw: Zwischenwerte, V: Wert, N: Wert, e_o: Optional[Wert], e_u: Optional[Wert]) -> Bedingung
+```
+
+Die Druckstrebe an einem gedrückten Ende.
 
 #### Schub._dicke
 
 ```python
 @staticmethod
-def _dicke(p: Protokoll, zw: Zwischenwerte, befund: 'Wandbefund', a: Abtrag, pf: Pfeiler, N: Wert, l_2: Wert) -> Wert
+def _dicke(p: Protokoll, zw: Zwischenwerte, befund: 'Wandbefund', ende: Ende, N: Wert, l_2: Wert, e_o: Optional[Wert], e_u: Optional[Wert]) -> Wert
 ```
 
 t_nom: auf dieser Dicke trägt die Strebe – t_w, wo die Normalkraft mittig steht.
@@ -126,8 +157,17 @@ def ansatz(self, p: Protokoll, befund: 'Wandbefund') -> None
 #### Gleiten.gedrueckt
 
 ```python
-def gedrueckt(self, p: Protokoll, befund: 'Wandbefund', s: Stelle, pf: Pfeiler, a: Abtrag, zw: Zwischenwerte, V: Wert, N: Wert) -> Stellenausgang
+def gedrueckt(self, p: Protokoll, befund: 'Wandbefund', s: Stelle, pf: Pfeiler, a: Abtrag, zw: Zwischenwerte, V: Wert) -> Stellenausgang
 ```
+
+#### Gleiten._reibung
+
+```python
+@staticmethod
+def _reibung(p: Protokoll, ende: Ende, zw: Zwischenwerte, V: Wert, N: Wert, mu: Wert) -> Bedingung
+```
+
+Das Gleiten an einem gedrückten Ende.
 
 
 ## Konstanten
@@ -136,6 +176,7 @@ def gedrueckt(self, p: Protokoll, befund: 'Wandbefund', s: Stelle, pf: Pfeiler, 
 - `REFERENZ_GL_14 = 'SIA 266:2015, 4.3.2.2, Gl. (14)'`
 - `REFERENZ_T_NOM = 'SIA 266:2015, 4.3.3.1'`
 - `T_NOM_MIN = 0.25` – So dünn rechnet eine Wand mit ausmittiger Normalkraft höchstens, in Dicken – 4.3.3.1.
+- `ENDEN = 'Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkr…` – Was beide Nachweise über die Enden des Pfeilers sagen, in eigenen Worten.
 
 ## Braucht
 
@@ -156,6 +197,6 @@ def gedrueckt(self, p: Protokoll, befund: 'Wandbefund', s: Stelle, pf: Pfeiler, 
 ## Formeln aus diesem Modul
 
 - [[Dicke einer Schubwand mit ausmittiger Normalkraft]] · `Schub._dicke`
-- [[Neigung der Druckstrebe in einem Pfeiler]] · `Schub.gedrueckt`
-- [[Widerstand der Druckstrebe in einem Pfeiler]] · `Schub.gedrueckt`
-- [[Widerstand eines Pfeilers gegen Gleiten]] · `Gleiten.gedrueckt`
+- [[Neigung der Druckstrebe in einem Pfeiler]] · `Schub._strebe`
+- [[Widerstand der Druckstrebe in einem Pfeiler]] · `Schub._strebe`
+- [[Widerstand eines Pfeilers gegen Gleiten]] · `Gleiten._reibung`

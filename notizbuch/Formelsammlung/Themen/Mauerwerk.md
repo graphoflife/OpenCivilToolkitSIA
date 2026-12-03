@@ -1,10 +1,10 @@
 ---
-erzeugt: fde159a4d941
+erzeugt: 27d53372438b
 art: thema
 tags: [thema]
 ---
 > [!abstract] Mauerwerk
-> 40 Formeln, in der Folge, in der gerechnet wird.
+> 39 Formeln, in der Folge, in der gerechnet wird.
 
 ## Was die Rechnung dazu sagt
 
@@ -12,9 +12,9 @@ Unter der Normalkraft biegt sich eine Wand aus, und die Ausmitte wächst. Der Pf
 
 Ein Sturz liegt an seinen Enden auf dem Mauerwerk auf und drückt es dort auf der Fläche A\_0 = a · t\_w. Liegt die Fläche mitten in einer grösseren, verteilt sich der Druck, und das Mauerwerk trägt mehr; am Rand der Öffnung kann er das nicht.
 
-Die Querkraft geht mit der Normalkraft als geneigte Druckstrebe durch den Pfeiler. Geneigt trägt Mauerwerk nur f\_yd (Figur 7), und am Fuss nur auf der gedrückten Länge l\_2, wo die Resultierende hinkommt. Darum vergleicht der Nachweis Normalkräfte: je schräger die Strebe, desto weniger Normalkraft trägt sie.
+Die Querkraft geht mit der Normalkraft als geneigte Druckstrebe durch den Pfeiler. Geneigt trägt Mauerwerk nur f\_yd (Figur 7), und an seinen Enden nur auf der gedrückten Länge l\_2, wo die Resultierende hinkommt. Darum vergleicht der Nachweis Normalkräfte: je schräger die Strebe, desto weniger Normalkraft trägt sie. Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkraft und ihrem Moment: am Kopf fehlt der Normalkraft das Gewicht des Pfeilers, und im Rahmen mit dem starren Teil über den Öffnungen ist das Moment dort oft fast so gross wie am Fuss. Das strengere Ende urteilt.
 
-Steiler als arctan μ\_d kann die Druckstrebe nicht stehen: sonst gleitet der Pfeiler in einer Lagerfuge. Die Reibung trägt μ\_d · N\_xd.
+Steiler als arctan μ\_d kann die Druckstrebe nicht stehen: sonst gleitet der Pfeiler in einer Lagerfuge. Die Reibung trägt μ\_d · N\_xd. Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkraft und ihrem Moment: am Kopf fehlt der Normalkraft das Gewicht des Pfeilers, und im Rahmen mit dem starren Teil über den Öffnungen ist das Moment dort oft fast so gross wie am Fuss. Das strengere Ende urteilt.
 
 Quer zu ihrer Ebene trägt eine Wand aus unbewehrtem Mauerwerk über Druckgewölbe: lotrecht zwischen Kopf und Fuss mit ihrer Normalkraft, und waagrecht zwischen gehaltenen Rändern (Figur 11). Das lotrechte Gewölbe ist die verformte Wand: die Querlast gibt ihr eine Ausmitte dazu, und wie bei der Normalkraft darf diese nirgends über die Grenze der Figur 4.
 
@@ -52,7 +52,7 @@ Das Moment in der Wandebene dehnt einen Rand am Fuss des Pfeilers, die Normalkra
 14. [[Bezugswert der Knicklänge einer Wand]]
 15. [[Normalkraftwiderstand eines Pfeilers aus Mauerwerk]]
 16. [[Erfüllungsgrad]]
-17. [[Gedrückte Länge am Fuss eines Pfeilers]]
+17. [[Gedrückte Länge eines Pfeilers]]
 18. [[Fläche des Auflagers]]
 19. [[Beiwert der Teilflächenpressung im Mauerwerk]]
 20. [[Widerstand eines Sturzauflagers]]
@@ -73,9 +73,8 @@ Das Moment in der Wandebene dehnt einen Rand am Fuss des Pfeilers, die Normalkra
 35. [[Querlastwiderstand einer Wand aus Mauerwerk]]
 36. [[Beiwert der Rissbreite einer Wand aus Mauerwerk]]
 37. [[Rechnerische Rissbreite einer Wand aus Mauerwerk]]
-38. [[Moment am Kopf eines Pfeilers aus Mauerwerk]]
-39. [[Stockwerksverschiebung einer Wand aus Mauerwerk]]
-40. [[Randzugdehnung einer Wand aus Mauerwerk]]
+38. [[Stockwerksverschiebung einer Wand aus Mauerwerk]]
+39. [[Randzugdehnung einer Wand aus Mauerwerk]]
 
 <!-- Ab hier von Hand: bleibt beim Neuerzeugen erhalten -->
 

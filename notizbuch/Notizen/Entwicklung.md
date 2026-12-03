@@ -7,6 +7,42 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Mauerwerk: Schub und Gleiten an beiden Enden
+
+Schub und Gleiten prüften einen Pfeiler nur am Fuss, wo das Moment eines
+Kragarms am grössten ist. Im Rahmen mit dem starren Teil über den
+Öffnungen ist das Moment am Kopf aber fast so gross, und dort fehlt der
+Normalkraft das Gewicht des Pfeilers. Neu prüfen beide Fuss und Kopf, je
+mit ihrer Normalkraft und ihrem Moment, und das strengere Ende urteilt
+(Benutzer, 2026-12-03). Beispiel: die Wand der Tests, 6 × 2.7 m ohne
+Öffnung, 40 kN/m Auflast und 150 kN Wind an der Krone – am Fuss trägt die
+Reibung 0.6 · 291 = 175 kN, am Kopf, ohne das Gewicht der Wand, nur
+0.6 · 240 = 144 kN: die Wand gleitet unter der Decke, Grad 0.96 statt
+1.16.
+
+- **Lastabtrag:** je Pfeiler neu `N_o`, die Normalkraft am Kopf, und
+  `M_zo`, das Moment in der Wandebene dort. N_o ist, was von oben in den
+  Pfeiler geht: das Eigengewicht wird dafür am Kopf jedes Pfeilers
+  geteilt, und eine Kraft zählt am Kopf, wo sie dort oder darüber in den
+  Pfeiler geht. Was ein tieferer Sturz abgibt, kommt erst darunter dazu.
+- **Scheibe:** `antworten` gibt je Pfeiler eine `Antwort` mit V, N und den
+  Momenten an Fuss und Kopf; dazwischen wirkt nur V. `koepfe` steht jetzt
+  im Modell, denn Lastabtrag, Scheibe, Herleitung und Gebrauch brauchen
+  es.
+- **Gl. (17):** Die Normalkraft unter Schub nimmt die kürzere gedrückte
+  Länge der beiden Enden, mit N_xd am Fuss – nach Vorgabe, auf der
+  sicheren Seite; offen in [[TODO]].
+- **Gebrauch:** Die Stockwerksverschiebung liest das Moment am Kopf aus
+  der Scheibe, statt es selbst aus M_z − V · h zu rechnen: die Regel steht
+  so an einer Stelle. Die Formelseiten «Moment am Kopf eines Pfeilers»
+  und «Gedrückte Länge am Fuss eines Pfeilers» fallen weg; ihre Theorie
+  steht jetzt bei der Stockwerksverschiebung und bei «Gedrückte Länge
+  eines Pfeilers».
+- In der Herleitung hat jedes Ende einen eigenen Abschnitt, am Kopf mit
+  «o» im Index (N_xd,o, l_2,o), wie die Ausmitte e_o; unter «Beide Enden»
+  stehen die Bedingungen und welche massgebend ist. Das Urteil nennt das
+  Ende vorn: «Am Kopf: V_Rd = 144 kN < V_d = 150 kN.»
+
 ## 2026-12-03 · Mauerwerk: ein Pfeiler unter Zug ist rot
 
 Drücken die Lasten am Kopf eines Pfeilers nicht, etwa unter Windsog, stand

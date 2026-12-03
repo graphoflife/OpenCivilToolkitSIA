@@ -29919,7 +29919,7 @@ Die Lastfälle charakteristisch, die Kombinationen mit ihren Beiwerten.
 
 #### In der Ebene der Wand
 
-Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffnungen ist sie starr – Stürze, Mauerwerk und Decke –, und dort greifen die Lasten an. Jeder Pfeiler ist am Fuss der Wand eingespannt und oben an den starren Teil angeschlossen, am oberen Rand der höchsten Öffnung neben ihm; Brüstungen zählen nicht. Er wirkt ungerissen, mit E\_xd · I auf Biegung, G\_d · A / 1.2 auf Schub und E\_xd · A längs. Steht nur ein Pfeiler da, ist er ein Kragarm; mit mehreren kippt die Wand, und die Pfeiler bekommen dazu Normalkräfte – sie stehen schon in der Normalkraft am Fuss. Die lotrechten Lasten stehen nicht immer über der Mitte der Pfeiler, die sie tragen; ihr Moment M\_v um diese Mitten gleicht der starre Teil aus und gibt es den Pfeilern nach ihrer Biegesteifigkeit, je b³, an den Fuss.
+Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffnungen ist sie starr – Stürze, Mauerwerk und Decke –, und dort greifen die Lasten an. Jeder Pfeiler ist am Fuss der Wand eingespannt und oben an den starren Teil angeschlossen, am oberen Rand der höchsten Öffnung neben ihm; Brüstungen zählen nicht. Er wirkt ungerissen, mit E\_xd · I auf Biegung, G\_d · A / 1.2 auf Schub und E\_xd · A längs. Steht nur ein Pfeiler da, ist er ein Kragarm; mit mehreren kippt die Wand, und die Pfeiler bekommen dazu Normalkräfte – sie stehen schon in der Normalkraft am Fuss. Die lotrechten Lasten stehen nicht immer über der Mitte der Pfeiler, die sie tragen; ihr Moment M\_v um diese Mitten gleicht der starre Teil aus und gibt es den Pfeilern nach ihrer Biegesteifigkeit, je b³, an Fuss und Kopf. Am Kopf ist das Moment das am Fuss weniger V · h\_P. Die Normalkraft am Kopf ist, was von oben in den Pfeiler geht: sein eigenes Gewicht kommt erst darunter dazu, ebenso, was der Sturz einer tieferen Öffnung abgibt.
 
 > **Annahme:** Wie die Wand als Scheibe trägt, regelt die Norm nicht; so verteilt das Werkzeug die waagrechten Lasten nach Vorgabe, nicht nachgeschlagen.
 
@@ -29964,6 +29964,24 @@ Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffnungen ist 
 | P2 | $0.03$ | $0.89$ | $0.25$ | $8.41$ | $0.00$ | $1.62$ | $0.74$ | $1.00$ | $13.53$ | $1.00$ |
 | P3 | $0.02$ | $0.65$ | $0.18$ | $6.63$ | $0.00$ | $1.18$ | $0.54$ | $0.73$ | $10.61$ | $0.73$ |
 | P4 | $0.00$ | $0.11$ | $0.03$ | $1.50$ | $0.00$ | $0.20$ | $0.09$ | $0.12$ | $2.36$ | $0.12$ |
+
+**Moment in der Wandebene am Kopf der Pfeiler, ebenso gezählt, in kNm**
+
+|  | Eigengewicht | Auflast | Nutzlast | Wind | Erdbeben | GZT | GZT günstig | GZG quasi-ständig | GZT Wind | GZT Erdbeben |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| P1 | $0.02$ | $0.45$ | $0.13$ | $-4.78$ | $0.00$ | $0.83$ | $0.38$ | $0.51$ | $-6.70$ | $0.51$ |
+| P2 | $0.03$ | $0.89$ | $0.25$ | $-7.94$ | $0.00$ | $1.62$ | $0.74$ | $1.00$ | $-10.99$ | $1.00$ |
+| P3 | $0.02$ | $0.65$ | $0.18$ | $-6.29$ | $0.00$ | $1.18$ | $0.54$ | $0.73$ | $-8.76$ | $0.73$ |
+| P4 | $0.00$ | $0.11$ | $0.03$ | $-1.44$ | $0.00$ | $0.20$ | $0.09$ | $0.12$ | $-2.04$ | $0.12$ |
+
+**Normalkraft am Kopf der Pfeiler, Druck positiv, in kN**
+
+|  | Eigengewicht | Auflast | Nutzlast | Wind | Erdbeben | GZT | GZT günstig | GZG quasi-ständig | GZT Wind | GZT Erdbeben |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| P1 | $2.5$ | $52.0$ | $19.5$ | $-5.8$ | $0.0$ | $102.8$ | $43.6$ | $60.3$ | $45.8$ | $60.3$ |
+| P2 | $4.0$ | $94.0$ | $31.5$ | $-1.9$ | $0.0$ | $179.5$ | $78.4$ | $107.4$ | $95.2$ | $107.4$ |
+| P3 | $3.4$ | $82.0$ | $27.0$ | $3.7$ | $0.0$ | $155.8$ | $68.3$ | $93.5$ | $91.0$ | $93.5$ |
+| P4 | $1.5$ | $32.0$ | $12.0$ | $3.9$ | $0.0$ | $63.2$ | $26.8$ | $37.1$ | $39.4$ | $37.1$ |
 
 #### Quer zur Wand
 
@@ -30202,6 +30220,8 @@ $$
 
 Der Pfeiler trägt auch Schub, und die Normalkraft steht quer zur Wand ausmittig: statt Gl. (11) gilt Gl. (17), mit der gedrückten Länge l\_2 statt l\_w (4.3.3.1).
 
+> **Annahme:** Die gedrückte Länge gilt an Fuss und Kopf, je mit ihrem N\_xd und M\_z2d; es zählt die kürzere, mit N\_xd am Fuss – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
+
 **Moment in der Wandebene am Fuss des Pfeilers, aus dem Lastabtrag – sein Betrag**
 
 $$
@@ -30213,6 +30233,26 @@ $$
 $$
 l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 800\,\mathrm{mm} - \frac{2 \cdot 8\,\mathrm{kNm}}{51.1\,\mathrm{kN}} = 487\,\mathrm{mm}
 $$
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 45.8\,\mathrm{kN}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 6.7\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 800\,\mathrm{mm} - \frac{2 \cdot 6.7\,\mathrm{kNm}}{45.8\,\mathrm{kN}} = 508\,\mathrm{mm}
+$$
+
+Es zählt die kürzere gedrückte Länge, die am Fuss.
 
 **Bezugswert der Knicklänge** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
 
@@ -30464,6 +30504,8 @@ $$
 
 Der Pfeiler trägt auch Schub, und die Normalkraft steht quer zur Wand ausmittig: statt Gl. (11) gilt Gl. (17), mit der gedrückten Länge l\_2 statt l\_w (4.3.3.1).
 
+> **Annahme:** Die gedrückte Länge gilt an Fuss und Kopf, je mit ihrem N\_xd und M\_z2d; es zählt die kürzere, mit N\_xd am Fuss – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
+
 **Moment in der Wandebene am Fuss des Pfeilers, aus dem Lastabtrag – sein Betrag**
 
 $$
@@ -30475,6 +30517,26 @@ $$
 $$
 l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 1000\,\mathrm{mm} - \frac{2 \cdot 13.53\,\mathrm{kNm}}{101.8\,\mathrm{kN}} = 734\,\mathrm{mm}
 $$
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 95.2\,\mathrm{kN}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 10.99\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 1000\,\mathrm{mm} - \frac{2 \cdot 10.99\,\mathrm{kNm}}{95.2\,\mathrm{kN}} = 769\,\mathrm{mm}
+$$
+
+Es zählt die kürzere gedrückte Länge, die am Fuss.
 
 **Bezugswert der Knicklänge** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
 
@@ -30726,6 +30788,8 @@ $$
 
 Der Pfeiler trägt auch Schub, und die Normalkraft steht quer zur Wand ausmittig: statt Gl. (11) gilt Gl. (17), mit der gedrückten Länge l\_2 statt l\_w (4.3.3.1).
 
+> **Annahme:** Die gedrückte Länge gilt an Fuss und Kopf, je mit ihrem N\_xd und M\_z2d; es zählt die kürzere, mit N\_xd am Fuss – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
+
 **Moment in der Wandebene am Fuss des Pfeilers, aus dem Lastabtrag – sein Betrag**
 
 $$
@@ -30737,6 +30801,26 @@ $$
 $$
 l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 900\,\mathrm{mm} - \frac{2 \cdot 10.61\,\mathrm{kNm}}{97\,\mathrm{kN}} = 681\,\mathrm{mm}
 $$
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 91\,\mathrm{kN}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 8.76\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 900\,\mathrm{mm} - \frac{2 \cdot 8.76\,\mathrm{kNm}}{91\,\mathrm{kN}} = 708\,\mathrm{mm}
+$$
+
+Es zählt die kürzere gedrückte Länge, die am Fuss.
 
 **Bezugswert der Knicklänge** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
 
@@ -30988,6 +31072,8 @@ $$
 
 Der Pfeiler trägt auch Schub, und die Normalkraft steht quer zur Wand ausmittig: statt Gl. (11) gilt Gl. (17), mit der gedrückten Länge l\_2 statt l\_w (4.3.3.1).
 
+> **Annahme:** Die gedrückte Länge gilt an Fuss und Kopf, je mit ihrem N\_xd und M\_z2d; es zählt die kürzere, mit N\_xd am Fuss – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
+
 **Moment in der Wandebene am Fuss des Pfeilers, aus dem Lastabtrag – sein Betrag**
 
 $$
@@ -30999,6 +31085,26 @@ $$
 $$
 l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 500\,\mathrm{mm} - \frac{2 \cdot 2.36\,\mathrm{kNm}}{42.7\,\mathrm{kN}} = 389\,\mathrm{mm}
 $$
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 39.4\,\mathrm{kN}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 2.04\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 500\,\mathrm{mm} - \frac{2 \cdot 2.04\,\mathrm{kNm}}{39.4\,\mathrm{kN}} = 396\,\mathrm{mm}
+$$
+
+Es zählt die kürzere gedrückte Länge, die am Fuss.
 
 **Bezugswert der Knicklänge** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
 
@@ -32160,7 +32266,7 @@ $$
 
 ### Schub
 
-> **Annahme:** N\_xd, V\_d und M\_z2d gelten am Fuss des Pfeilers. Steht die Normalkraft quer zur Wand ausmittig, rechnet das Werkzeug den einfachen Nachweis der Gl. (13) mit der Dicke t\_nom nach 4.3.3.1 statt mit Figur 9: der erweiterte Nachweis nach 4.3.2.3 legt der Strebe nur Druck zu – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
+> **Annahme:** Steht die Normalkraft quer zur Wand ausmittig, rechnet das Werkzeug den einfachen Nachweis der Gl. (13) mit der Dicke t\_nom nach 4.3.3.1 statt mit Figur 9: der erweiterte Nachweis nach 4.3.2.3 legt der Strebe nur Druck zu – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
 
 #### Schub – P1 – GZT Wind
 
@@ -32169,6 +32275,26 @@ $$
 $$
 V_d = 7\,\mathrm{kN}
 $$
+
+**Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag**
+
+$$
+M_d = 1.04\,\mathrm{kNm}
+$$
+
+**Normalkraft aus den Lasten allein, ohne das Eigengewicht der Wand, aus dem Lastabtrag**
+
+$$
+N_{Ld} = 43.4\,\mathrm{kN}
+$$
+
+**Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen**
+
+$$
+e_o = \frac{M_d}{N_{Ld}} = \frac{1.04\,\mathrm{kNm}}{43.4\,\mathrm{kN}} = 24\,\mathrm{mm}
+$$
+
+##### Am Fuss
 
 **Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
 
@@ -32194,24 +32320,6 @@ $$
 l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 800\,\mathrm{mm} - \frac{2 \cdot 8\,\mathrm{kNm}}{51.1\,\mathrm{kN}} = 487\,\mathrm{mm}
 $$
 
-**Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag**
-
-$$
-M_d = 1.04\,\mathrm{kNm}
-$$
-
-**Normalkraft aus den Lasten allein, ohne das Eigengewicht der Wand, aus dem Lastabtrag**
-
-$$
-N_{Ld} = 43.4\,\mathrm{kN}
-$$
-
-**Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen**
-
-$$
-e_o = \frac{M_d}{N_{Ld}} = \frac{1.04\,\mathrm{kNm}}{43.4\,\mathrm{kN}} = 24\,\mathrm{mm}
-$$
-
 **Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
 
 $$
@@ -32234,11 +32342,69 @@ $$
 \end{aligned}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 45.8\,\mathrm{kN}
+$$
+
+**Neigung der Druckstrebe gegen die Lotrechte, in Grad** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\alpha_o = \arctan\frac{V_d}{N_{xd,o}} = \arctan\frac{7\,\mathrm{kN}}{45.8\,\mathrm{kN}} = 8.7{}^{\circ}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 6.7\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 800\,\mathrm{mm} - \frac{2 \cdot 6.7\,\mathrm{kNm}}{45.8\,\mathrm{kN}} = 508\,\mathrm{mm}
+$$
+
+**Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
+
+$$
+e_{z,o} = 24\,\mathrm{mm}
+$$
+
+**Dicke, auf der die Strebe trägt** *(SIA 266:2015, 4.3.3.1)*
+
+$$
+t_{nom,o} = t_w - 2 \cdot e_{z,o} = 175\,\mathrm{mm} - 2 \cdot 24\,\mathrm{mm} = 127\,\mathrm{mm}
+$$
+
+**Widerstand der Druckstrebe** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\begin{aligned}
+  N_{Rd,o} &= f_{yd} \cdot l_{2,o} \cdot t_{nom,o} \cdot \cos^{2} \alpha_o \\
+  &= 1.36\,\mathrm{N}/\mathrm{mm}^{2} \cdot 508\,\mathrm{mm} \cdot 127\,\mathrm{mm} \cdot \cos^{2} 8.7{}^{\circ} \\
+  &= 85.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Beide Enden
+
+**Druckstrebe am Fuss**
 
 $$
 N_{xd} = 51.1\,\mathrm{kN} \quad \le \quad N_{Rd} = 82.6\,\mathrm{kN}
 $$
+
+**Druckstrebe am Kopf**
+
+$$
+N_{xd,o} = 45.8\,\mathrm{kN} \quad \le \quad N_{Rd,o} = 85.7\,\mathrm{kN}
+$$
+
+Massgebend ist «Druckstrebe am Fuss».
 
 **Erfüllungsgrad**
 
@@ -32253,6 +32419,26 @@ $$
 $$
 V_d = 11.7\,\mathrm{kN}
 $$
+
+**Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag**
+
+$$
+M_d = 1.68\,\mathrm{kNm}
+$$
+
+**Normalkraft aus den Lasten allein, ohne das Eigengewicht der Wand, aus dem Lastabtrag**
+
+$$
+N_{Ld} = 91.2\,\mathrm{kN}
+$$
+
+**Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen**
+
+$$
+e_o = \frac{M_d}{N_{Ld}} = \frac{1.68\,\mathrm{kNm}}{91.2\,\mathrm{kN}} = 18.4\,\mathrm{mm}
+$$
+
+##### Am Fuss
 
 **Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
 
@@ -32278,24 +32464,6 @@ $$
 l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 1000\,\mathrm{mm} - \frac{2 \cdot 13.53\,\mathrm{kNm}}{101.8\,\mathrm{kN}} = 734\,\mathrm{mm}
 $$
 
-**Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag**
-
-$$
-M_d = 1.68\,\mathrm{kNm}
-$$
-
-**Normalkraft aus den Lasten allein, ohne das Eigengewicht der Wand, aus dem Lastabtrag**
-
-$$
-N_{Ld} = 91.2\,\mathrm{kN}
-$$
-
-**Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen**
-
-$$
-e_o = \frac{M_d}{N_{Ld}} = \frac{1.68\,\mathrm{kNm}}{91.2\,\mathrm{kN}} = 18.4\,\mathrm{mm}
-$$
-
 **Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
 
 $$
@@ -32318,11 +32486,69 @@ $$
 \end{aligned}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 95.2\,\mathrm{kN}
+$$
+
+**Neigung der Druckstrebe gegen die Lotrechte, in Grad** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\alpha_o = \arctan\frac{V_d}{N_{xd,o}} = \arctan\frac{11.7\,\mathrm{kN}}{95.2\,\mathrm{kN}} = 7{}^{\circ}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 10.99\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 1000\,\mathrm{mm} - \frac{2 \cdot 10.99\,\mathrm{kNm}}{95.2\,\mathrm{kN}} = 769\,\mathrm{mm}
+$$
+
+**Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
+
+$$
+e_{z,o} = 18.4\,\mathrm{mm}
+$$
+
+**Dicke, auf der die Strebe trägt** *(SIA 266:2015, 4.3.3.1)*
+
+$$
+t_{nom,o} = t_w - 2 \cdot e_{z,o} = 175\,\mathrm{mm} - 2 \cdot 18.4\,\mathrm{mm} = 138.2\,\mathrm{mm}
+$$
+
+**Widerstand der Druckstrebe** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\begin{aligned}
+  N_{Rd,o} &= f_{yd} \cdot l_{2,o} \cdot t_{nom,o} \cdot \cos^{2} \alpha_o \\
+  &= 1.36\,\mathrm{N}/\mathrm{mm}^{2} \cdot 769\,\mathrm{mm} \cdot 138.2\,\mathrm{mm} \cdot \cos^{2} 7{}^{\circ} \\
+  &= 142.3\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Beide Enden
+
+**Druckstrebe am Fuss**
 
 $$
 N_{xd} = 101.8\,\mathrm{kN} \quad \le \quad N_{Rd} = 136.1\,\mathrm{kN}
 $$
+
+**Druckstrebe am Kopf**
+
+$$
+N_{xd,o} = 95.2\,\mathrm{kN} \quad \le \quad N_{Rd,o} = 142.3\,\mathrm{kN}
+$$
+
+Massgebend ist «Druckstrebe am Fuss».
 
 **Erfüllungsgrad**
 
@@ -32337,6 +32563,26 @@ $$
 $$
 V_d = 9.2\,\mathrm{kN}
 $$
+
+**Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag**
+
+$$
+M_d = 1.44\,\mathrm{kNm}
+$$
+
+**Normalkraft aus den Lasten allein, ohne das Eigengewicht der Wand, aus dem Lastabtrag**
+
+$$
+N_{Ld} = 87.6\,\mathrm{kN}
+$$
+
+**Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen**
+
+$$
+e_o = \frac{M_d}{N_{Ld}} = \frac{1.44\,\mathrm{kNm}}{87.6\,\mathrm{kN}} = 16.4\,\mathrm{mm}
+$$
+
+##### Am Fuss
 
 **Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
 
@@ -32362,24 +32608,6 @@ $$
 l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 900\,\mathrm{mm} - \frac{2 \cdot 10.61\,\mathrm{kNm}}{97\,\mathrm{kN}} = 681\,\mathrm{mm}
 $$
 
-**Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag**
-
-$$
-M_d = 1.44\,\mathrm{kNm}
-$$
-
-**Normalkraft aus den Lasten allein, ohne das Eigengewicht der Wand, aus dem Lastabtrag**
-
-$$
-N_{Ld} = 87.6\,\mathrm{kN}
-$$
-
-**Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen**
-
-$$
-e_o = \frac{M_d}{N_{Ld}} = \frac{1.44\,\mathrm{kNm}}{87.6\,\mathrm{kN}} = 16.4\,\mathrm{mm}
-$$
-
 **Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
 
 $$
@@ -32402,11 +32630,69 @@ $$
 \end{aligned}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 91\,\mathrm{kN}
+$$
+
+**Neigung der Druckstrebe gegen die Lotrechte, in Grad** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\alpha_o = \arctan\frac{V_d}{N_{xd,o}} = \arctan\frac{9.2\,\mathrm{kN}}{91\,\mathrm{kN}} = 5.8{}^{\circ}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 8.76\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 900\,\mathrm{mm} - \frac{2 \cdot 8.76\,\mathrm{kNm}}{91\,\mathrm{kN}} = 708\,\mathrm{mm}
+$$
+
+**Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
+
+$$
+e_{z,o} = 16.4\,\mathrm{mm}
+$$
+
+**Dicke, auf der die Strebe trägt** *(SIA 266:2015, 4.3.3.1)*
+
+$$
+t_{nom,o} = t_w - 2 \cdot e_{z,o} = 175\,\mathrm{mm} - 2 \cdot 16.4\,\mathrm{mm} = 142.1\,\mathrm{mm}
+$$
+
+**Widerstand der Druckstrebe** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\begin{aligned}
+  N_{Rd,o} &= f_{yd} \cdot l_{2,o} \cdot t_{nom,o} \cdot \cos^{2} \alpha_o \\
+  &= 1.36\,\mathrm{N}/\mathrm{mm}^{2} \cdot 708\,\mathrm{mm} \cdot 142.1\,\mathrm{mm} \cdot \cos^{2} 5.8{}^{\circ} \\
+  &= 135.4\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Beide Enden
+
+**Druckstrebe am Fuss**
 
 $$
 N_{xd} = 97\,\mathrm{kN} \quad \le \quad N_{Rd} = 130.5\,\mathrm{kN}
 $$
+
+**Druckstrebe am Kopf**
+
+$$
+N_{xd,o} = 91\,\mathrm{kN} \quad \le \quad N_{Rd,o} = 135.4\,\mathrm{kN}
+$$
+
+Massgebend ist «Druckstrebe am Fuss».
 
 **Erfüllungsgrad**
 
@@ -32421,6 +32707,26 @@ $$
 $$
 V_d = 2.1\,\mathrm{kN}
 $$
+
+**Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag**
+
+$$
+M_d = 0.64\,\mathrm{kNm}
+$$
+
+**Normalkraft aus den Lasten allein, ohne das Eigengewicht der Wand, aus dem Lastabtrag**
+
+$$
+N_{Ld} = 37.9\,\mathrm{kN}
+$$
+
+**Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen**
+
+$$
+e_o = \frac{M_d}{N_{Ld}} = \frac{0.64\,\mathrm{kNm}}{37.9\,\mathrm{kN}} = 16.9\,\mathrm{mm}
+$$
+
+##### Am Fuss
 
 **Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
 
@@ -32446,24 +32752,6 @@ $$
 l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 500\,\mathrm{mm} - \frac{2 \cdot 2.36\,\mathrm{kNm}}{42.7\,\mathrm{kN}} = 389\,\mathrm{mm}
 $$
 
-**Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag**
-
-$$
-M_d = 0.64\,\mathrm{kNm}
-$$
-
-**Normalkraft aus den Lasten allein, ohne das Eigengewicht der Wand, aus dem Lastabtrag**
-
-$$
-N_{Ld} = 37.9\,\mathrm{kN}
-$$
-
-**Ausmitte am Kopf – sie bleibt, wenn die Lasten wachsen**
-
-$$
-e_o = \frac{M_d}{N_{Ld}} = \frac{0.64\,\mathrm{kNm}}{37.9\,\mathrm{kN}} = 16.9\,\mathrm{mm}
-$$
-
 **Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
 
 $$
@@ -32486,11 +32774,69 @@ $$
 \end{aligned}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 39.4\,\mathrm{kN}
+$$
+
+**Neigung der Druckstrebe gegen die Lotrechte, in Grad** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\alpha_o = \arctan\frac{V_d}{N_{xd,o}} = \arctan\frac{2.1\,\mathrm{kN}}{39.4\,\mathrm{kN}} = 3{}^{\circ}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 2.04\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 500\,\mathrm{mm} - \frac{2 \cdot 2.04\,\mathrm{kNm}}{39.4\,\mathrm{kN}} = 396\,\mathrm{mm}
+$$
+
+**Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
+
+$$
+e_{z,o} = 16.9\,\mathrm{mm}
+$$
+
+**Dicke, auf der die Strebe trägt** *(SIA 266:2015, 4.3.3.1)*
+
+$$
+t_{nom,o} = t_w - 2 \cdot e_{z,o} = 175\,\mathrm{mm} - 2 \cdot 16.9\,\mathrm{mm} = 141.2\,\mathrm{mm}
+$$
+
+**Widerstand der Druckstrebe** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\begin{aligned}
+  N_{Rd,o} &= f_{yd} \cdot l_{2,o} \cdot t_{nom,o} \cdot \cos^{2} \alpha_o \\
+  &= 1.36\,\mathrm{N}/\mathrm{mm}^{2} \cdot 396\,\mathrm{mm} \cdot 141.2\,\mathrm{mm} \cdot \cos^{2} 3{}^{\circ} \\
+  &= 75.9\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Beide Enden
+
+**Druckstrebe am Fuss**
 
 $$
 N_{xd} = 42.7\,\mathrm{kN} \quad \le \quad N_{Rd} = 74.6\,\mathrm{kN}
 $$
+
+**Druckstrebe am Kopf**
+
+$$
+N_{xd,o} = 39.4\,\mathrm{kN} \quad \le \quad N_{Rd,o} = 75.9\,\mathrm{kN}
+$$
+
+Massgebend ist «Druckstrebe am Fuss».
 
 **Erfüllungsgrad**
 
@@ -32508,16 +32854,18 @@ $$
 V_d = 7\,\mathrm{kN}
 $$
 
-**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
-
-$$
-N_{xd} = 51.1\,\mathrm{kN}
-$$
-
 **Bemessungswert des Reibungsbeiwerts in den Lagerfugen, aus dem Mauerwerk** *(SIA 266:2015, 4.2.1.3)*
 
 $$
 \mu_d = 0.6
+$$
+
+##### Am Fuss
+
+**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd} = 51.1\,\mathrm{kN}
 $$
 
 **Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
@@ -32526,16 +32874,40 @@ $$
 V_{Rd} = \mu_d \cdot N_{xd} = 0.6 \cdot 51.1\,\mathrm{kN} = 30.7\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 45.8\,\mathrm{kN}
+$$
+
+**Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
+
+$$
+V_{Rd,o} = \mu_d \cdot N_{xd,o} = 0.6 \cdot 45.8\,\mathrm{kN} = 27.5\,\mathrm{kN}
+$$
+
+##### Beide Enden
+
+**Gleiten am Fuss**
 
 $$
 V_d = 7\,\mathrm{kN} \quad \le \quad V_{Rd} = 30.7\,\mathrm{kN}
 $$
 
+**Gleiten am Kopf**
+
+$$
+V_d = 7\,\mathrm{kN} \quad \le \quad V_{Rd,o} = 27.5\,\mathrm{kN}
+$$
+
+Massgebend ist «Gleiten am Kopf».
+
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,G,\text{P1 – GZT Wind}} = \frac{V_{Rd}}{V_d} = \frac{30.7\,\mathrm{kN}}{7\,\mathrm{kN}} = 4.38 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,G,\text{P1 – GZT Wind}} = \frac{V_{Rd,o}}{V_d} = \frac{27.5\,\mathrm{kN}}{7\,\mathrm{kN}} = 3.93 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Gleiten – P2 – GZT Wind
@@ -32546,16 +32918,18 @@ $$
 V_d = 11.7\,\mathrm{kN}
 $$
 
-**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
-
-$$
-N_{xd} = 101.8\,\mathrm{kN}
-$$
-
 **Bemessungswert des Reibungsbeiwerts in den Lagerfugen, aus dem Mauerwerk** *(SIA 266:2015, 4.2.1.3)*
 
 $$
 \mu_d = 0.6
+$$
+
+##### Am Fuss
+
+**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd} = 101.8\,\mathrm{kN}
 $$
 
 **Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
@@ -32564,16 +32938,40 @@ $$
 V_{Rd} = \mu_d \cdot N_{xd} = 0.6 \cdot 101.8\,\mathrm{kN} = 61.1\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 95.2\,\mathrm{kN}
+$$
+
+**Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
+
+$$
+V_{Rd,o} = \mu_d \cdot N_{xd,o} = 0.6 \cdot 95.2\,\mathrm{kN} = 57.1\,\mathrm{kN}
+$$
+
+##### Beide Enden
+
+**Gleiten am Fuss**
 
 $$
 V_d = 11.7\,\mathrm{kN} \quad \le \quad V_{Rd} = 61.1\,\mathrm{kN}
 $$
 
+**Gleiten am Kopf**
+
+$$
+V_d = 11.7\,\mathrm{kN} \quad \le \quad V_{Rd,o} = 57.1\,\mathrm{kN}
+$$
+
+Massgebend ist «Gleiten am Kopf».
+
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,G,\text{P2 – GZT Wind}} = \frac{V_{Rd}}{V_d} = \frac{61.1\,\mathrm{kN}}{11.7\,\mathrm{kN}} = 5.23 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,G,\text{P2 – GZT Wind}} = \frac{V_{Rd,o}}{V_d} = \frac{57.1\,\mathrm{kN}}{11.7\,\mathrm{kN}} = 4.89 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Gleiten – P3 – GZT Wind
@@ -32584,16 +32982,18 @@ $$
 V_d = 9.2\,\mathrm{kN}
 $$
 
-**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
-
-$$
-N_{xd} = 97\,\mathrm{kN}
-$$
-
 **Bemessungswert des Reibungsbeiwerts in den Lagerfugen, aus dem Mauerwerk** *(SIA 266:2015, 4.2.1.3)*
 
 $$
 \mu_d = 0.6
+$$
+
+##### Am Fuss
+
+**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd} = 97\,\mathrm{kN}
 $$
 
 **Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
@@ -32602,16 +33002,40 @@ $$
 V_{Rd} = \mu_d \cdot N_{xd} = 0.6 \cdot 97\,\mathrm{kN} = 58.2\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 91\,\mathrm{kN}
+$$
+
+**Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
+
+$$
+V_{Rd,o} = \mu_d \cdot N_{xd,o} = 0.6 \cdot 91\,\mathrm{kN} = 54.6\,\mathrm{kN}
+$$
+
+##### Beide Enden
+
+**Gleiten am Fuss**
 
 $$
 V_d = 9.2\,\mathrm{kN} \quad \le \quad V_{Rd} = 58.2\,\mathrm{kN}
 $$
 
+**Gleiten am Kopf**
+
+$$
+V_d = 9.2\,\mathrm{kN} \quad \le \quad V_{Rd,o} = 54.6\,\mathrm{kN}
+$$
+
+Massgebend ist «Gleiten am Kopf».
+
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,G,\text{P3 – GZT Wind}} = \frac{V_{Rd}}{V_d} = \frac{58.2\,\mathrm{kN}}{9.2\,\mathrm{kN}} = 6.31 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,G,\text{P3 – GZT Wind}} = \frac{V_{Rd,o}}{V_d} = \frac{54.6\,\mathrm{kN}}{9.2\,\mathrm{kN}} = 5.92 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Gleiten – P4 – GZT Wind
@@ -32622,16 +33046,18 @@ $$
 V_d = 2.1\,\mathrm{kN}
 $$
 
-**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
-
-$$
-N_{xd} = 42.7\,\mathrm{kN}
-$$
-
 **Bemessungswert des Reibungsbeiwerts in den Lagerfugen, aus dem Mauerwerk** *(SIA 266:2015, 4.2.1.3)*
 
 $$
 \mu_d = 0.6
+$$
+
+##### Am Fuss
+
+**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd} = 42.7\,\mathrm{kN}
 $$
 
 **Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
@@ -32640,16 +33066,40 @@ $$
 V_{Rd} = \mu_d \cdot N_{xd} = 0.6 \cdot 42.7\,\mathrm{kN} = 25.6\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 39.4\,\mathrm{kN}
+$$
+
+**Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
+
+$$
+V_{Rd,o} = \mu_d \cdot N_{xd,o} = 0.6 \cdot 39.4\,\mathrm{kN} = 23.6\,\mathrm{kN}
+$$
+
+##### Beide Enden
+
+**Gleiten am Fuss**
 
 $$
 V_d = 2.1\,\mathrm{kN} \quad \le \quad V_{Rd} = 25.6\,\mathrm{kN}
 $$
 
+**Gleiten am Kopf**
+
+$$
+V_d = 2.1\,\mathrm{kN} \quad \le \quad V_{Rd,o} = 23.6\,\mathrm{kN}
+$$
+
+Massgebend ist «Gleiten am Kopf».
+
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,G,\text{P4 – GZT Wind}} = \frac{V_{Rd}}{V_d} = \frac{25.6\,\mathrm{kN}}{2.1\,\mathrm{kN}} = 12.21 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,G,\text{P4 – GZT Wind}} = \frac{V_{Rd,o}}{V_d} = \frac{23.6\,\mathrm{kN}}{2.1\,\mathrm{kN}} = 11.27 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Querlast
@@ -34807,7 +35257,7 @@ Die Lastfälle charakteristisch, die Kombinationen mit ihren Beiwerten.
 
 #### In der Ebene der Wand
 
-Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffnungen ist sie starr – Stürze, Mauerwerk und Decke –, und dort greifen die Lasten an. Jeder Pfeiler ist am Fuss der Wand eingespannt und oben an den starren Teil angeschlossen, am oberen Rand der höchsten Öffnung neben ihm; Brüstungen zählen nicht. Er wirkt ungerissen, mit E\_xd · I auf Biegung, G\_d · A / 1.2 auf Schub und E\_xd · A längs. Steht nur ein Pfeiler da, ist er ein Kragarm; mit mehreren kippt die Wand, und die Pfeiler bekommen dazu Normalkräfte – sie stehen schon in der Normalkraft am Fuss. Die lotrechten Lasten stehen nicht immer über der Mitte der Pfeiler, die sie tragen; ihr Moment M\_v um diese Mitten gleicht der starre Teil aus und gibt es den Pfeilern nach ihrer Biegesteifigkeit, je b³, an den Fuss.
+Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffnungen ist sie starr – Stürze, Mauerwerk und Decke –, und dort greifen die Lasten an. Jeder Pfeiler ist am Fuss der Wand eingespannt und oben an den starren Teil angeschlossen, am oberen Rand der höchsten Öffnung neben ihm; Brüstungen zählen nicht. Er wirkt ungerissen, mit E\_xd · I auf Biegung, G\_d · A / 1.2 auf Schub und E\_xd · A längs. Steht nur ein Pfeiler da, ist er ein Kragarm; mit mehreren kippt die Wand, und die Pfeiler bekommen dazu Normalkräfte – sie stehen schon in der Normalkraft am Fuss. Die lotrechten Lasten stehen nicht immer über der Mitte der Pfeiler, die sie tragen; ihr Moment M\_v um diese Mitten gleicht der starre Teil aus und gibt es den Pfeilern nach ihrer Biegesteifigkeit, je b³, an Fuss und Kopf. Am Kopf ist das Moment das am Fuss weniger V · h\_P. Die Normalkraft am Kopf ist, was von oben in den Pfeiler geht: sein eigenes Gewicht kommt erst darunter dazu, ebenso, was der Sturz einer tieferen Öffnung abgibt.
 
 > **Annahme:** Wie die Wand als Scheibe trägt, regelt die Norm nicht; so verteilt das Werkzeug die waagrechten Lasten nach Vorgabe, nicht nachgeschlagen.
 
@@ -34834,6 +35284,18 @@ Die waagrechten Lasten nimmt die Wand als Scheibe auf. Über den Öffnungen ist 
 |  | Eigengewicht | Auflast | Nutzlast | Erddruck | GZT | GZT günstig | GZG quasi-ständig |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | P1 | $0.00$ | $0.00$ | $0.00$ | $39.00$ | $52.65$ | $0.00$ | $39.00$ |
+
+**Moment in der Wandebene am Kopf der Pfeiler, ebenso gezählt, in kNm**
+
+|  | Eigengewicht | Auflast | Nutzlast | Erddruck | GZT | GZT günstig | GZG quasi-ständig |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| P1 | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $0.00$ | $0.00$ |
+
+**Normalkraft am Kopf der Pfeiler, Druck positiv, in kN**
+
+|  | Eigengewicht | Auflast | Nutzlast | Erddruck | GZT | GZT günstig | GZG quasi-ständig |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| P1 | $0.0$ | $60.0$ | $20.0$ | $0.0$ | $111.0$ | $48.0$ | $66.0$ |
 
 ### Normalkraft
 
@@ -34893,6 +35355,8 @@ $$
 
 Der Pfeiler trägt auch Schub, und die Normalkraft steht quer zur Wand ausmittig: statt Gl. (11) gilt Gl. (17), mit der gedrückten Länge l\_2 statt l\_w (4.3.3.1).
 
+> **Annahme:** Die gedrückte Länge gilt an Fuss und Kopf, je mit ihrem N\_xd und M\_z2d; es zählt die kürzere, mit N\_xd am Fuss – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
+
 **Moment in der Wandebene am Fuss des Pfeilers, aus dem Lastabtrag – sein Betrag**
 
 $$
@@ -34904,6 +35368,26 @@ $$
 $$
 l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 2000\,\mathrm{mm} - \frac{2 \cdot 52.65\,\mathrm{kNm}}{130\,\mathrm{kN}} = 1190\,\mathrm{mm}
 $$
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 111\,\mathrm{kN}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 0\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 2000\,\mathrm{mm} - \frac{2 \cdot 0\,\mathrm{kNm}}{111\,\mathrm{kN}} = 2000\,\mathrm{mm}
+$$
+
+Es zählt die kürzere gedrückte Länge, die am Fuss.
 
 **Bezugswert der Knicklänge** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
 
@@ -35011,7 +35495,7 @@ $$
 
 ### Schub
 
-> **Annahme:** N\_xd, V\_d und M\_z2d gelten am Fuss des Pfeilers. Steht die Normalkraft quer zur Wand ausmittig, rechnet das Werkzeug den einfachen Nachweis der Gl. (13) mit der Dicke t\_nom nach 4.3.3.1 statt mit Figur 9: der erweiterte Nachweis nach 4.3.2.3 legt der Strebe nur Druck zu – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
+> **Annahme:** Steht die Normalkraft quer zur Wand ausmittig, rechnet das Werkzeug den einfachen Nachweis der Gl. (13) mit der Dicke t\_nom nach 4.3.3.1 statt mit Figur 9: der erweiterte Nachweis nach 4.3.2.3 legt der Strebe nur Druck zu – nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.
 
 #### Schub – P1 – GZT
 
@@ -35019,30 +35503,6 @@ $$
 
 $$
 V_d = 20.2\,\mathrm{kN}
-$$
-
-**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
-
-$$
-N_{xd} = 130\,\mathrm{kN}
-$$
-
-**Neigung der Druckstrebe gegen die Lotrechte, in Grad** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
-
-$$
-\alpha = \arctan\frac{V_d}{N_{xd}} = \arctan\frac{20.2\,\mathrm{kN}}{130\,\mathrm{kN}} = 8.9{}^{\circ}
-$$
-
-**Moment in der Wandebene am Fuss des Pfeilers, aus dem Lastabtrag – sein Betrag**
-
-$$
-M_{z2d} = 52.65\,\mathrm{kNm}
-$$
-
-**Gedrückte Länge am Fuss** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
-
-$$
-l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 2000\,\mathrm{mm} - \frac{2 \cdot 52.65\,\mathrm{kNm}}{130\,\mathrm{kN}} = 1190\,\mathrm{mm}
 $$
 
 **Moment der Ausmitten der Lasten am Kopf, aus dem Lastabtrag**
@@ -35069,6 +35529,32 @@ $$
 e_u = 0\,\mathrm{mm}
 $$
 
+##### Am Fuss
+
+**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd} = 130\,\mathrm{kN}
+$$
+
+**Neigung der Druckstrebe gegen die Lotrechte, in Grad** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\alpha = \arctan\frac{V_d}{N_{xd}} = \arctan\frac{20.2\,\mathrm{kN}}{130\,\mathrm{kN}} = 8.9{}^{\circ}
+$$
+
+**Moment in der Wandebene am Fuss des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d} = 52.65\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Fuss** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_2 = l_w - \frac{2 \cdot M_{z2d}}{N_{xd}} = 2000\,\mathrm{mm} - \frac{2 \cdot 52.65\,\mathrm{kNm}}{130\,\mathrm{kN}} = 1190\,\mathrm{mm}
+$$
+
 **Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
 
 $$
@@ -35091,11 +35577,69 @@ $$
 \end{aligned}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 111\,\mathrm{kN}
+$$
+
+**Neigung der Druckstrebe gegen die Lotrechte, in Grad** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\alpha_o = \arctan\frac{V_d}{N_{xd,o}} = \arctan\frac{20.2\,\mathrm{kN}}{111\,\mathrm{kN}} = 10.3{}^{\circ}
+$$
+
+**Moment in der Wandebene am Kopf des Pfeilers, aus dem Lastabtrag – sein Betrag**
+
+$$
+M_{z2d,o} = 0\,\mathrm{kNm}
+$$
+
+**Gedrückte Länge am Kopf** *(SIA 266:2015, 4.3.3.1, Gl. (17))*
+
+$$
+l_{2,o} = l_w - \frac{2 \cdot M_{z2d,o}}{N_{xd,o}} = 2000\,\mathrm{mm} - \frac{2 \cdot 0\,\mathrm{kNm}}{111\,\mathrm{kN}} = 2000\,\mathrm{mm}
+$$
+
+**Grösste Ausmitte der verformten Wand unter N\_xd, auf der Länge l\_2 nach Theorie 2. Ordnung gerechnet** *(SIA 266:2015, 4.3.1.1, Figur 3)*
+
+$$
+e_{z,o} = 45\,\mathrm{mm}
+$$
+
+**Dicke, auf der die Strebe trägt** *(SIA 266:2015, 4.3.3.1)*
+
+$$
+t_{nom,o} = t_w - 2 \cdot e_{z,o} = 150\,\mathrm{mm} - 2 \cdot 45\,\mathrm{mm} = 60\,\mathrm{mm}
+$$
+
+**Widerstand der Druckstrebe** *(SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8)*
+
+$$
+\begin{aligned}
+  N_{Rd,o} &= f_{yd} \cdot l_{2,o} \cdot t_{nom,o} \cdot \cos^{2} \alpha_o \\
+  &= 1.1\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2000\,\mathrm{mm} \cdot 60\,\mathrm{mm} \cdot \cos^{2} 10.3{}^{\circ} \\
+  &= 127.7\,\mathrm{kN}
+\end{aligned}
+$$
+
+##### Beide Enden
+
+**Druckstrebe am Fuss**
 
 $$
 N_{xd} = 130\,\mathrm{kN} \quad > \quad N_{Rd} = 76.7\,\mathrm{kN}
 $$
+
+**Druckstrebe am Kopf**
+
+$$
+N_{xd,o} = 111\,\mathrm{kN} \quad \le \quad N_{Rd,o} = 127.7\,\mathrm{kN}
+$$
+
+Massgebend ist «Druckstrebe am Fuss».
 
 **Erfüllungsgrad**
 
@@ -35113,16 +35657,18 @@ $$
 V_d = 20.2\,\mathrm{kN}
 $$
 
-**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
-
-$$
-N_{xd} = 130\,\mathrm{kN}
-$$
-
 **Bemessungswert des Reibungsbeiwerts in den Lagerfugen, aus dem Mauerwerk** *(SIA 266:2015, 4.2.1.3)*
 
 $$
 \mu_d = 0.6
+$$
+
+##### Am Fuss
+
+**Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd} = 130\,\mathrm{kN}
 $$
 
 **Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
@@ -35131,16 +35677,40 @@ $$
 V_{Rd} = \mu_d \cdot N_{xd} = 0.6 \cdot 130\,\mathrm{kN} = 78\,\mathrm{kN}
 $$
 
-**Einwirkung gegen Widerstand**
+##### Am Kopf
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{xd,o} = 111\,\mathrm{kN}
+$$
+
+**Widerstand gegen Gleiten: Gl. (14), V\_d / N\_xd ≤ μ\_d, nach V\_d aufgelöst** *(SIA 266:2015, 4.3.2.2, Gl. (14))*
+
+$$
+V_{Rd,o} = \mu_d \cdot N_{xd,o} = 0.6 \cdot 111\,\mathrm{kN} = 66.6\,\mathrm{kN}
+$$
+
+##### Beide Enden
+
+**Gleiten am Fuss**
 
 $$
 V_d = 20.2\,\mathrm{kN} \quad \le \quad V_{Rd} = 78\,\mathrm{kN}
 $$
 
+**Gleiten am Kopf**
+
+$$
+V_d = 20.2\,\mathrm{kN} \quad \le \quad V_{Rd,o} = 66.6\,\mathrm{kN}
+$$
+
+Massgebend ist «Gleiten am Kopf».
+
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,G,\text{P1 – GZT}} = \frac{V_{Rd}}{V_d} = \frac{78\,\mathrm{kN}}{20.2\,\mathrm{kN}} = 3.85 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,G,\text{P1 – GZT}} = \frac{V_{Rd,o}}{V_d} = \frac{66.6\,\mathrm{kN}}{20.2\,\mathrm{kN}} = 3.29 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Rissbreite
@@ -35243,22 +35813,16 @@ $$
 V = 15\,\mathrm{kN}
 $$
 
-**Moment in der Wandebene am Fuss des Pfeilers, aus der Scheibe – positiv, wenn es die Resultierende nach rechts schiebt**
+**Moment in der Wandebene am Kopf des Pfeilers, M\_z − V · h, aus der Scheibe – positiv, wenn es die Resultierende nach rechts schiebt**
 
 $$
-M_z = 39\,\mathrm{kNm}
+M_{z1} = 0\,\mathrm{kNm}
 $$
 
 **Höhe des Pfeilers bis zum starren Teil über den Öffnungen**
 
 $$
 h = 2.6\,\mathrm{m}
-$$
-
-**Moment in der Wandebene am Kopf des Pfeilers**
-
-$$
-M_{z1} = M_z - V \cdot h = 39\,\mathrm{kNm} - 15\,\mathrm{kN} \cdot 2.6\,\mathrm{m} = 0\,\mathrm{kNm}
 $$
 
 **Stockwerksverschiebung, Betrag** *(SIA 266:2015, 4.4.2.2, Gl. (22), Figur 13; SIA 266:2015, 4.2.2.1)*
@@ -43190,9 +43754,9 @@ Unter der Normalkraft biegt sich eine Wand aus, und die Ausmitte wächst. Der Pf
 
 Ein Sturz liegt an seinen Enden auf dem Mauerwerk auf und drückt es dort auf der Fläche A\_0 = a · t\_w. Liegt die Fläche mitten in einer grösseren, verteilt sich der Druck, und das Mauerwerk trägt mehr; am Rand der Öffnung kann er das nicht.
 
-Die Querkraft geht mit der Normalkraft als geneigte Druckstrebe durch den Pfeiler. Geneigt trägt Mauerwerk nur f\_yd (Figur 7), und am Fuss nur auf der gedrückten Länge l\_2, wo die Resultierende hinkommt. Darum vergleicht der Nachweis Normalkräfte: je schräger die Strebe, desto weniger Normalkraft trägt sie.
+Die Querkraft geht mit der Normalkraft als geneigte Druckstrebe durch den Pfeiler. Geneigt trägt Mauerwerk nur f\_yd (Figur 7), und an seinen Enden nur auf der gedrückten Länge l\_2, wo die Resultierende hinkommt. Darum vergleicht der Nachweis Normalkräfte: je schräger die Strebe, desto weniger Normalkraft trägt sie. Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkraft und ihrem Moment: am Kopf fehlt der Normalkraft das Gewicht des Pfeilers, und im Rahmen mit dem starren Teil über den Öffnungen ist das Moment dort oft fast so gross wie am Fuss. Das strengere Ende urteilt.
 
-Steiler als arctan μ\_d kann die Druckstrebe nicht stehen: sonst gleitet der Pfeiler in einer Lagerfuge. Die Reibung trägt μ\_d · N\_xd.
+Steiler als arctan μ\_d kann die Druckstrebe nicht stehen: sonst gleitet der Pfeiler in einer Lagerfuge. Die Reibung trägt μ\_d · N\_xd. Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkraft und ihrem Moment: am Kopf fehlt der Normalkraft das Gewicht des Pfeilers, und im Rahmen mit dem starren Teil über den Öffnungen ist das Moment dort oft fast so gross wie am Fuss. Das strengere Ende urteilt.
 
 Quer zu ihrer Ebene trägt eine Wand aus unbewehrtem Mauerwerk über Druckgewölbe: lotrecht zwischen Kopf und Fuss mit ihrer Normalkraft, und waagrecht zwischen gehaltenen Rändern (Figur 11). Das lotrechte Gewölbe ist die verformte Wand: die Querlast gibt ihr eine Ausmitte dazu, und wie bei der Normalkraft darf diese nirgends über die Grenze der Figur 4.
 
@@ -43396,12 +43960,6 @@ $$
 
 $$
 r = \left(1 + \varphi\right) \cdot k_r \cdot \frac{N_m \cdot h_0}{E_{xk} \cdot l_w \cdot t_w}
-$$
-
-**Moment in der Wandebene am Kopf des Pfeilers**
-
-$$
-M_{z1} = M_z - V \cdot h
 $$
 
 **Stockwerksverschiebung, Betrag** *(SIA 266:2015, 4.4.2.2, Gl. (22), Figur 13; SIA 266:2015, 4.2.2.1)*
@@ -45235,10 +45793,10 @@ $$
 | Schub | P2 – GZT Wind | $N_{Rd} = 136.1\,\mathrm{kN}$ | $N_{xd} = 101.8\,\mathrm{kN}$ | $1.34$ |
 | Schub | P3 – GZT Wind | $N_{Rd} = 130.5\,\mathrm{kN}$ | $N_{xd} = 97.0\,\mathrm{kN}$ | $1.35$ |
 | Schub | P4 – GZT Wind | $N_{Rd} = 74.6\,\mathrm{kN}$ | $N_{xd} = 42.7\,\mathrm{kN}$ | $1.75$ |
-| Gleiten | P1 – GZT Wind | $V_{Rd} = 30.7\,\mathrm{kN}$ | $V_d = 7.0\,\mathrm{kN}$ | $4.38$ |
-| Gleiten | P2 – GZT Wind | $V_{Rd} = 61.1\,\mathrm{kN}$ | $V_d = 11.7\,\mathrm{kN}$ | $5.23$ |
-| Gleiten | P3 – GZT Wind | $V_{Rd} = 58.2\,\mathrm{kN}$ | $V_d = 9.2\,\mathrm{kN}$ | $6.31$ |
-| Gleiten | P4 – GZT Wind | $V_{Rd} = 25.6\,\mathrm{kN}$ | $V_d = 2.1\,\mathrm{kN}$ | $12.21$ |
+| Gleiten | P1 – GZT Wind | $V_{Rd,o} = 27.5\,\mathrm{kN}$ | $V_d = 7.0\,\mathrm{kN}$ | $3.93$ |
+| Gleiten | P2 – GZT Wind | $V_{Rd,o} = 57.1\,\mathrm{kN}$ | $V_d = 11.7\,\mathrm{kN}$ | $4.89$ |
+| Gleiten | P3 – GZT Wind | $V_{Rd,o} = 54.6\,\mathrm{kN}$ | $V_d = 9.2\,\mathrm{kN}$ | $5.92$ |
+| Gleiten | P4 – GZT Wind | $V_{Rd,o} = 23.6\,\mathrm{kN}$ | $V_d = 2.1\,\mathrm{kN}$ | $11.27$ |
 | Querlast | P1 – GZT Wind | $p_{Rd,v} = 2.31\,\mathrm{kN}/\mathrm{m}^{2}$ | $p_d = 1.50\,\mathrm{kN}/\mathrm{m}^{2}$ | $1.54$ |
 | Querlast | P1 – GZT Erdbeben | $p_{Rd,v} = 3.12\,\mathrm{kN}/\mathrm{m}^{2}$ | $p_d = 0.97\,\mathrm{kN}/\mathrm{m}^{2}$ | $3.22$ |
 | Querlast | P2 – GZT Wind | $p_{Rd,v} = 3.03\,\mathrm{kN}/\mathrm{m}^{2}$ | $p_d = 1.50\,\mathrm{kN}/\mathrm{m}^{2}$ | $2.02$ |
@@ -45381,14 +45939,14 @@ $$
 | Normalkraft | P1 – GZT | $N_{xRd} = 249.8\,\mathrm{kN}$ | $N_{xd} = 130.0\,\mathrm{kN}$ | $1.92$ |
 | Normalkraft | P1 – GZT günstig | $N_{xRd} = 419.8\,\mathrm{kN}$ | $N_{xd} = 59.2\,\mathrm{kN}$ | $7.09$ |
 | Schub | P1 – GZT | $N_{Rd} = 76.7\,\mathrm{kN}$ | $N_{xd} = 130.0\,\mathrm{kN}$ | $0.59$ |
-| Gleiten | P1 – GZT | $V_{Rd} = 78.0\,\mathrm{kN}$ | $V_d = 20.2\,\mathrm{kN}$ | $3.85$ |
+| Gleiten | P1 – GZT | $V_{Rd,o} = 66.6\,\mathrm{kN}$ | $V_d = 20.2\,\mathrm{kN}$ | $3.29$ |
 | Rissbreite | P1 – GZG quasi-ständig | $r_{zul} = 0.05\,\mathrm{mm}$ | $r = 0.054\,\mathrm{mm}$ | $0.93$ |
 | Stockwerksverschiebung | P1 – GZG quasi-ständig | $v_{zul} = 0.78\,\mathrm{mm}$ | $v = 0.45\,\mathrm{mm}$ | $1.72$ |
 | Randdehnung | P1 – GZG quasi-ständig | $\varepsilon_{zul} = 0.1\,\text{‰}$ | $\varepsilon_{x,max} = 0.044\,\text{‰}$ | $2.27$ |
 | Mindestdicke | Wand | $t_w = 150\,\mathrm{mm}$ | $t_S = 150\,\mathrm{mm}$ | $1.00$ |
 | Überbindemass | Wand | $\ddot{u} = 150\,\mathrm{mm}$ | $\ddot{u}_{min} = 60\,\mathrm{mm}$ | $2.50$ |
 
-> **Warnung:** Schub – P1 – GZT: nicht erfüllt. N\_Rd = 76.7 kN \< N\_xd = 130 kN.
+> **Warnung:** Schub – P1 – GZT: nicht erfüllt. Am Fuss: N\_Rd = 76.7 kN \< N\_xd = 130 kN.
 
 > **Warnung:** Rissbreite – P1 – GZG quasi-ständig: nicht erfüllt. r\_zul = 0.05 mm \< r = 0.054 mm.
 
@@ -46582,10 +47140,10 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Feuerwiderstand – P2 – GZG quasi-ständig | $\alpha_{eff,F,\text{P2 – GZG quasi-ständig}}$ | $1.52$ |  | berechnet |
 | Erfüllungsgrad Feuerwiderstand – P3 – GZG quasi-ständig | $\alpha_{eff,F,\text{P3 – GZG quasi-ständig}}$ | $1.52$ |  | berechnet |
 | Erfüllungsgrad Feuerwiderstand – P4 – GZG quasi-ständig | $\alpha_{eff,F,\text{P4 – GZG quasi-ständig}}$ | $1.52$ |  | berechnet |
-| Erfüllungsgrad Gleiten – P1 – GZT Wind | $\alpha_{eff,G,\text{P1 – GZT Wind}}$ | $4.38$ |  | berechnet |
-| Erfüllungsgrad Gleiten – P2 – GZT Wind | $\alpha_{eff,G,\text{P2 – GZT Wind}}$ | $5.23$ |  | berechnet |
-| Erfüllungsgrad Gleiten – P3 – GZT Wind | $\alpha_{eff,G,\text{P3 – GZT Wind}}$ | $6.31$ |  | berechnet |
-| Erfüllungsgrad Gleiten – P4 – GZT Wind | $\alpha_{eff,G,\text{P4 – GZT Wind}}$ | $12.21$ |  | berechnet |
+| Erfüllungsgrad Gleiten – P1 – GZT Wind | $\alpha_{eff,G,\text{P1 – GZT Wind}}$ | $3.93$ |  | berechnet |
+| Erfüllungsgrad Gleiten – P2 – GZT Wind | $\alpha_{eff,G,\text{P2 – GZT Wind}}$ | $4.89$ |  | berechnet |
+| Erfüllungsgrad Gleiten – P3 – GZT Wind | $\alpha_{eff,G,\text{P3 – GZT Wind}}$ | $5.92$ |  | berechnet |
+| Erfüllungsgrad Gleiten – P4 – GZT Wind | $\alpha_{eff,G,\text{P4 – GZT Wind}}$ | $11.27$ |  | berechnet |
 | Erfüllungsgrad Mindestdicke – Wand | $\alpha_{eff,t,\text{Wand}}$ | $1.17$ |  | berechnet |
 | Erfüllungsgrad Normalkraft – P1 – GZT | $\alpha_{eff,N,\text{P1 – GZT}}$ | $2.92$ |  | berechnet |
 | Erfüllungsgrad Normalkraft – P1 – GZT Erdbeben | $\alpha_{eff,N,\text{P1 – GZT Erdbeben}}$ | $4.90$ |  | berechnet |
@@ -46676,7 +47234,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erdbeschleunigung | $g$ | $10$ | m/s² | Vorgabe |
 | Schichthöhe | $h_0$ | $200$ | mm | Vorgabe |
 | Länge eines Steins | $l_{St}$ | $300$ | mm | Vorgabe |
-| Erfüllungsgrad Gleiten – P1 – GZT | $\alpha_{eff,G,\text{P1 – GZT}}$ | $3.85$ |  | berechnet |
+| Erfüllungsgrad Gleiten – P1 – GZT | $\alpha_{eff,G,\text{P1 – GZT}}$ | $3.29$ |  | berechnet |
 | Erfüllungsgrad Mindestdicke – Wand | $\alpha_{eff,t,\text{Wand}}$ | $1.00$ |  | berechnet |
 | Erfüllungsgrad Normalkraft – P1 – GZT | $\alpha_{eff,N,\text{P1 – GZT}}$ | $1.92$ |  | berechnet |
 | Erfüllungsgrad Normalkraft – P1 – GZT günstig | $\alpha_{eff,N,\text{P1 – GZT günstig}}$ | $7.09$ |  | berechnet |

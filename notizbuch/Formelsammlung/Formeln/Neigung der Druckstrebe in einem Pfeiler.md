@@ -1,5 +1,5 @@
 ---
-erzeugt: 4e07ee3a5063
+erzeugt: 6132d7a249c3
 art: formel
 tags: [formel]
 normstelle: "SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8"
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.mauerwerk.schub#Schub.gedrueckt|Schub.gedrueckt]]
+- [[opencivil.mauerwerk.schub#Schub._strebe|Schub._strebe]]
 
 ## Themen
 

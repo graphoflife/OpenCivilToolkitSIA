@@ -2564,8 +2564,8 @@
       ]
     },
     {
-      "name": "Gedrückte Länge am Fuss eines Pfeilers",
-      "pfad": "Formelsammlung/Formeln/Gedrückte Länge am Fuss eines Pfeilers.md",
+      "name": "Gedrückte Länge eines Pfeilers",
+      "pfad": "Formelsammlung/Formeln/Gedrückte Länge eines Pfeilers.md",
       "art": "formel",
       "zeichen": [
         "l_2"
@@ -3627,17 +3627,6 @@
       ],
       "themen": [
         "Verbundstütze"
-      ]
-    },
-    {
-      "name": "Moment am Kopf eines Pfeilers aus Mauerwerk",
-      "pfad": "Formelsammlung/Formeln/Moment am Kopf eines Pfeilers aus Mauerwerk.md",
-      "art": "formel",
-      "zeichen": [
-        "M_{z1}"
-      ],
-      "themen": [
-        "Mauerwerk"
       ]
     },
     {
@@ -9159,6 +9148,7 @@
         "leer",
         "kombinieren",
         "_Wand",
+        "_Wand.am_kopf",
         "_Wand.sturz_unter",
         "_Wand.pfeiler_bei",
         "_Wand.stuecke",
@@ -9245,7 +9235,8 @@
         "Wand.schiebende",
         "Wand.quer_belastete",
         "Wand.im_erdbeben",
-        "pfeiler"
+        "pfeiler",
+        "koepfe"
       ]
     },
     {
@@ -9258,6 +9249,11 @@
         "Stelle.name",
         "Stelle.kennung",
         "Bedingung",
+        "Ende",
+        "Ende.titel",
+        "Ende.zwischenwerte",
+        "Ende.zeichen",
+        "enden",
         "Stellenausgang",
         "Wandnachweis",
         "Wandnachweis.pruefe",
@@ -9275,6 +9271,7 @@
         "ausmittig",
         "knicken_unter",
         "gedrueckte_laenge",
+        "kuerzere_laenge",
         "normalkraft_in_halber_hoehe",
         "_kopf",
         "wo",
@@ -9361,9 +9358,9 @@
       "kurz": "wie die waagrechten Lasten einer Wand zu ihren Pfeilern kommen.",
       "stichworte": [
         "starr_ab",
-        "koepfe",
         "Steifigkeit",
         "steifigkeit",
+        "Antwort",
         "antworten",
         "anteile",
         "abtragen"
@@ -9378,13 +9375,16 @@
         "Schubnachweis",
         "Schubnachweis.stelle",
         "Schubnachweis.gedrueckt",
+        "Schubnachweis.beide_enden",
         "Schub",
         "Schub.ansatz",
         "Schub.gedrueckt",
+        "Schub._strebe",
         "Schub._dicke",
         "Gleiten",
         "Gleiten.ansatz",
-        "Gleiten.gedrueckt"
+        "Gleiten.gedrueckt",
+        "Gleiten._reibung"
       ]
     },
     {

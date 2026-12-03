@@ -1,5 +1,5 @@
 ---
-erzeugt: 303ea820c680
+erzeugt: 170c380b0f1a
 art: modul
 tags: [modul]
 ---
@@ -32,8 +32,11 @@ steht zur Auskunft daneben: nach h_w / h_Ed ordnet Figur 19.
 
 Trägt der Pfeiler in einer Kombination auch Schub, und steht die
 Normalkraft quer zur Wand ausmittig, gilt Gl. (17) (4.3.3.1): l_w wird zur
-gedrückten Länge l_2 = l_w − 2 · M_z2d / N_xd ([[opencivil.mauerwerk.nachweise#gedrueckte_laenge|gedrueckte_laenge]]).
-Den Schub selbst weist [[opencivil.mauerwerk.schub|schub]] nach.
+gedrückten Länge l_2 = l_w − 2 · M_z2d / N_xd ([[opencivil.mauerwerk.nachweise#gedrueckte_laenge|gedrueckte_laenge]]),
+an Fuss und Kopf je mit ihrem N_xd und M_z2d ([[opencivil.mauerwerk.nachweise#enden|enden]]). Es zählt die
+kürzere, mit N_xd am Fuss – nach Vorgabe, nicht nachgeschlagen, auf der
+sicheren Seite. Den Schub selbst weist [[opencivil.mauerwerk.schub|schub]]
+nach, ebenso an beiden Enden.
 
 
 ## DIE TEILFLÄCHEN
@@ -93,6 +96,54 @@ ihre Einheit.
 - `vergleich: Vergleich`
 - `namen: Tuple[str, str]`
 - `einheit: str = 'mm'`
+- `wo: str = ''` – Wo sie gilt, etwa «am Kopf» – vorn im Satz des Urteils, leer ohne.
+
+### Ende
+
+```python
+@dataclass(frozen=True)
+class Ende
+```
+
+Ein Ende eines Pfeilers in der Wandebene ([[opencivil.mauerwerk.nachweise#enden|enden]]): wo, seine
+Normalkraft und sein Moment, in N und N·m. Am Kopf tragen Kennungen und
+Zeichen ein «o», wie die Ausmitte e_o.
+
+- `wo: str` – «am Fuss» oder «am Kopf».
+- `N: float`
+- `M_z: float`
+- `oben: bool = False`
+
+#### Ende.titel
+
+```python
+@property
+def titel(self) -> str
+```
+
+#### Ende.zwischenwerte
+
+```python
+def zwischenwerte(self, zw: Zwischenwerte) -> Zwischenwerte
+```
+
+Die Zwischenwerte dieses Endes: am Fuss die der Stelle, am Kopf eigene darunter.
+
+#### Ende.zeichen
+
+```python
+def zeichen(self, symbol: str) -> str
+```
+
+Ein Zeichen an diesem Ende: am Kopf wird «N_{xd}» zu «N_{xd,o}», «l_2» zu «l_{2,o}».
+
+### enden
+
+```python
+def enden(a: Abtrag, pf: Pfeiler) -> Tuple[Ende, Ende]
+```
+
+Fuss und Kopf eines Pfeilers, je mit Normalkraft und Moment aus dem Abtrag.
 
 ### Stellenausgang
 
@@ -237,12 +288,23 @@ k_N der Wand und ihr Zustand unter `N` auf der Länge `l` in m ([[opencivil.maue
 ### gedrueckte_laenge
 
 ```python
-def gedrueckte_laenge(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler, N: Wert, l_w: Wert) -> Wert
+def gedrueckte_laenge(p: Protokoll, zw: Zwischenwerte, pf: Pfeiler, ende: Ende, N: Wert, l_w: Wert) -> Wert
 ```
 
-l_2 = l_w − 2 · M_z2d / N_xd: so lang ist der Pfeiler am Fuss gedrückt,
-wenn die Resultierende um M_z2d / N_xd neben seiner Mitte steht. Der
-Betrag von M_z2d, denn es zählt nicht, nach welcher Seite.
+l_2 = l_w − 2 · M_z2d / N_xd: so lang ist der Pfeiler an einem Ende
+gedrückt, wenn die Resultierende um M_z2d / N_xd neben seiner Mitte
+steht – `N` die Normalkraft dort. Der Betrag von M_z2d, denn es zählt
+nicht, nach welcher Seite.
+
+### kuerzere_laenge
+
+```python
+def kuerzere_laenge(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler, N: Wert, l_w: Wert) -> Wert
+```
+
+Gl. (17) an beiden Enden ([[opencivil.mauerwerk.nachweise#enden|enden]]): l_2 am Fuss mit `N`, der
+Normalkraft dort, am Kopf mit seiner eigenen – die kürzere zählt. Ist
+der Kopf nicht gedrückt, trägt er nichts: l_2 = 0.
 
 ### normalkraft_in_halber_hoehe
 
@@ -345,7 +407,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - [[Beiwert der Teilflächenpressung im Mauerwerk]] · `Teilflaechen.stelle`
 - [[Bezugswert der Knicklänge einer Wand]] · `Normalkraft.stelle`
 - [[Fläche des Auflagers]] · `Teilflaechen.stelle`
-- [[Gedrückte Länge am Fuss eines Pfeilers]] · `gedrueckte_laenge`
+- [[Gedrückte Länge eines Pfeilers]] · `gedrueckte_laenge`
 - [[Gleichgewicht der verformten Wand – Ausmitte der Last und Auslenkung w]] · `Normalkraft.ansatz`
 - [[Grenze der Ausmitte einer Wand aus Mauerwerk]] · `Normalkraft.ansatz`
 - [[Krümmung einer Wand aus Mauerwerk]] · `Normalkraft.ansatz`

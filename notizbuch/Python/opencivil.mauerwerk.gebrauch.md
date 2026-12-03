@@ -1,5 +1,5 @@
 ---
-erzeugt: 86f4424dd758
+erzeugt: be485cda94e1
 art: modul
 tags: [modul]
 ---
@@ -46,7 +46,7 @@ endet, lässt sich der Nachweis nicht führen.
 
 (4.4.2.2, Gl. (22) und (23), Figur 13)
 Je Pfeiler aus der Scheibe ([[opencivil.mauerwerk.scheibe|scheibe]]) V, N und
-das Moment am Fuss M_z; am Kopf wirkt M_z1 = M_z − V · h. In beiden
+die Momente am Fuss, M_z, und am Kopf, M_z1 = M_z − V · h. In beiden
 Gleichungen gelten die Breite des Pfeilers als l_w und seine Höhe bis zum
 starren Teil über den Öffnungen als h – nach Vorgabe, nicht nachgeschlagen,
 wie in der Scheibe. Die Grenze der Verschiebung misst sich an der Höhe der
@@ -181,7 +181,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 def _scheibe(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler, hoehe: float) -> List[Wert]
 ```
 
-V und M_z des Pfeilers aus der Scheibe, dazu seine Höhe – in die Herleitung.
+V und das Moment am Kopf des Pfeilers aus der Scheibe, dazu seine Höhe – in die Herleitung.
 
 
 ## Konstanten
@@ -205,7 +205,6 @@ V und M_z des Pfeilers aus der Scheibe, dazu seine Höhe – in die Herleitung.
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.querlast]]
-- [[opencivil.mauerwerk.scheibe]]
 - [[opencivil.mauerwerk.werk]]
 
 ## Gebraucht von
@@ -216,7 +215,6 @@ V und M_z des Pfeilers aus der Scheibe, dazu seine Höhe – in die Herleitung.
 
 - [[Beiwert der Rissbreite einer Wand aus Mauerwerk]] · `Rissbreite.stelle`
 - [[Bezugswert der Knicklänge einer Wand]] · `Rissbreite.stelle`
-- [[Moment am Kopf eines Pfeilers aus Mauerwerk]] · `Stockwerksverschiebung.stelle`
 - [[Randzugdehnung einer Wand aus Mauerwerk]] · `Randdehnung.stelle`
 - [[Rechnerische Rissbreite einer Wand aus Mauerwerk]] · `Rissbreite.stelle`
 - [[Stockwerksverschiebung einer Wand aus Mauerwerk]] · `Stockwerksverschiebung.stelle`

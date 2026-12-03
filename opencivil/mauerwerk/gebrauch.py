@@ -31,7 +31,7 @@ endet, lässt sich der Nachweis nicht führen.
 
 DIE VERFORMUNG IN DER WANDEBENE (4.4.2.2, Gl. (22) und (23), Figur 13):
 Je Pfeiler aus der Scheibe (:mod:`~opencivil.mauerwerk.scheibe`) V, N und
-das Moment am Fuss M_z; am Kopf wirkt M_z1 = M_z − V · h. In beiden
+die Momente am Fuss, M_z, und am Kopf, M_z1 = M_z − V · h. In beiden
 Gleichungen gelten die Breite des Pfeilers als l_w und seine Höhe bis zum
 starren Teil über den Öffnungen als h -- nach Vorgabe, nicht nachgeschlagen,
 wie in der Scheibe. Die Grenze der Verschiebung misst sich an der Höhe der
@@ -52,13 +52,12 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
-from opencivil.mauerwerk.modell import Pfeiler
+from opencivil.mauerwerk.modell import Pfeiler, koepfe
 from opencivil.mauerwerk.nachweise import (
     NULL, Stelle, Stellenausgang, Wandnachweis, ausmitten, normalkraft_in_halber_hoehe,
     ohne_einwirkung, pfeiler_von, wo, zug,
 )
 from opencivil.mauerwerk.querlast import einwirkungen, einzugsbreite
-from opencivil.mauerwerk.scheibe import koepfe
 
 if TYPE_CHECKING:
     from opencivil.mauerwerk.werk import Wandbefund
@@ -234,11 +233,7 @@ class Stockwerksverschiebung(_Gebrauchsnachweis):
             return ohne_einwirkung(p, s)
         r = befund.wand.flaeche
         hoehe = koepfe(r, befund.wand.oeffnungen, befund.pfeiler)[pf.name] - r.y0
-        V, M_z, h = _scheibe(p, zw, a, pf, hoehe)
-        M_z1 = zw.moment("M_z1", "M_{z1}", M_z.groesse.si - V.groesse.si * hoehe,
-                         "Moment in der Wandebene am Kopf des Pfeilers", stellen=2)
-        p.formel(M_z1, r"@M - @V \cdot @h", {"M": M_z, "V": V, "h": h},
-                 name="Moment am Kopf eines Pfeilers aus Mauerwerk")
+        V, M_z1, h = _scheibe(p, zw, a, pf, hoehe)
         l_w, t_w, E, G, phi = self.werte(zw, befund, pf)
         biegen = (6.0 * M_z1.groesse.si * hoehe ** 2 + 4.0 * V.groesse.si * hoehe ** 3) \
             / (E.groesse.si * pf.b ** 3 * befund.t)
@@ -312,12 +307,13 @@ class Randdehnung(_Gebrauchsnachweis):
 
 def _scheibe(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler,
              hoehe: float) -> List[Wert]:
-    """V und M_z des Pfeilers aus der Scheibe, dazu seine Höhe -- in die Herleitung."""
+    """V und das Moment am Kopf des Pfeilers aus der Scheibe, dazu seine Höhe -- in die Herleitung."""
     V = zw.kraft("V", "V", a.V[pf.name], "Querkraft des Pfeilers")
     p.wert(V, titel="Querkraft des Pfeilers, aus der Scheibe – nach rechts positiv")
-    M_z = zw.moment("M_z", "M_z", a.M_z[pf.name], "Moment in der Wandebene am Fuss", stellen=2)
-    p.wert(M_z, titel="Moment in der Wandebene am Fuss des Pfeilers, aus der Scheibe – positiv, "
-                      "wenn es die Resultierende nach rechts schiebt")
+    M_z1 = zw.moment("M_z1", "M_{z1}", a.M_zo[pf.name],
+                     "Moment in der Wandebene am Kopf des Pfeilers", stellen=2)
+    p.wert(M_z1, titel="Moment in der Wandebene am Kopf des Pfeilers, M_z − V · h, aus der "
+                       "Scheibe – positiv, wenn es die Resultierende nach rechts schiebt")
     h = zw.wert("h", "h", Groesse.aus_si(hoehe, M), 2, "Höhe des Pfeilers")
     p.wert(h, titel="Höhe des Pfeilers bis zum starren Teil über den Öffnungen")
-    return [V, M_z, h]
+    return [V, M_z1, h]

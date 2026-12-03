@@ -53,7 +53,7 @@ Geprüft wird in :mod:`~opencivil.mauerwerk.konstruktion` und
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Callable, List, Mapping, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.wahl import Wahl
 from opencivil.decke.geometrie import Punkt
@@ -618,3 +618,16 @@ def pfeiler(wand: Rechteck, oeffnungen: Sequence[Oeffnung]) -> List[Pfeiler]:
                                     am_rand(links, x, "x1"), am_rand(namen, x0, "x0")))
         x, links = max(x, x1), namen
     return ergebnis
+
+
+def koepfe(flaeche: Rechteck, oeffnungen: Sequence[Oeffnung],
+           alle: Sequence[Pfeiler]) -> Dict[str, float]:
+    """
+    Je Pfeiler die Höhe seines Kopfs, in m: der obere Rand der höchsten
+    Öffnung neben ihm -- ohne eine die Krone der Wand. Darüber ist die Wand
+    starr (:mod:`~opencivil.mauerwerk.scheibe`), und was darüber liegt, kommt
+    am Kopf in den Pfeiler (:mod:`~opencivil.mauerwerk.lasten`).
+    """
+    oben = {o.name: o.rechteck.y1 for o in oeffnungen if o.rechteck is not None}
+    return {p.name: max((oben[n] for n in (*p.links, *p.rechts) if n in oben),
+                        default=flaeche.y1) for p in alle}

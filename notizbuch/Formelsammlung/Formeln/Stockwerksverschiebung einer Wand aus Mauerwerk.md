@@ -1,5 +1,5 @@
 ---
-erzeugt: feb91b37788d
+erzeugt: 4f8f26ca7c54
 art: formel
 tags: [formel]
 normstelle: "SIA 266:2015, 4.4.2.2, Gl. (22), Figur 13; SIA 266:2015, 4.2.2.1"
@@ -18,7 +18,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $\varphi$ | Endkriechwert | – | Zwischenwert |
-| $M_{z1}$ | Moment in der Wandebene am Kopf des Pfeilers | kNm | [[Moment am Kopf eines Pfeilers aus Mauerwerk]] |
+| $M_{z1}$ | Moment in der Wandebene am Kopf des Pfeilers | kNm | Zwischenwert |
 | $h$ | Höhe des Pfeilers | m | Zwischenwert |
 | $V$ | Querkraft des Pfeilers | kN | Zwischenwert |
 | $E_{xk}$ | Elastizitätsmodul der Wand | N/mm² | Zwischenwert |
@@ -52,6 +52,17 @@ $$
 
 Wie weit sich der Kopf des Pfeilers gegen seinen Fuss verschiebt: die
 Biegung unter $V$ und $M_{z1}$ und die Verformung auf Schub.
+
+$M_{z1}$ ist das Moment am Kopf des Pfeilers. Es kommt aus der Scheibe:
+dort ist es das Moment am Fuss weniger $V \cdot h$, denn dazwischen wirkt
+nur die Querkraft.
+
+- Ein Pfeiler, über dem keine Öffnung liegt, ist ein Kragarm:
+  $M_z = V \cdot h$ und $M_{z1} = 0$.
+- Hält der starre Teil über den Öffnungen die Köpfe fest, dreht er sie
+  zurück, und $M_{z1}$ wirkt gegen $V \cdot h$. Ist der Pfeiler oben und
+  unten eingespannt, ist $M_{z1} = -V \cdot h/2$: Gl. (22) gibt dann die
+  Biegung $V h^3/(E_{xk} l_w^3 t_w)$, ein Viertel der des Kragarms.
 
 - Biegung: Mit $I = t_w \cdot l_w^3/12$ geben $V h^3/(3 E I)$ und
   $M_{z1} h^2/(2 E I)$ zusammen

@@ -513,12 +513,18 @@ Vorschläge.
       e_z ist die grösste Ausmitte der verformten Wand unter N_xd. Den
       erweiterten Nachweis nach 4.3.2.3 rechnet es nicht. Vorschlag: so
       lassen; Figur 9 käme in einem eigenen Schritt. Vorläufig: so.
-- [ ] **Mauerwerk: Schub nur am Fuss der Pfeiler?** Druckstrebe, Gleiten
-      und die Normalkraft unter Schub rechnen am Fuss, wo das Moment eines
-      Kragarms am grössten ist. Im Rahmen mit dem starren Teil ist das
-      Moment am Kopf aber fast so gross (51.8 und 48.2 kNm im Beispiel
-      oben), und dort fehlt N das Gewicht des Pfeilers. Vorschlag: beide
-      Enden prüfen, je mit ihrem N und M. Vorläufig: nur der Fuss.
+- [ ] **Mauerwerk: was am Kopf nach Vorgabe gilt.** Seit 2026-12-03
+      prüfen Schub und Gleiten Fuss und Kopf. Drei Regeln dazu stehen
+      nicht in der Norm: Am Kopf zählt, was von oben in den Pfeiler geht –
+      was der Sturz einer tieferen Öffnung abgibt, kommt erst darunter
+      dazu. Gl. (17) nimmt die kürzere gedrückte Länge der beiden Enden,
+      mit N_xd am Fuss. Eine Wand ohne Öffnung rechnet eine waagrechte Last
+      unter der Krone am Kopf, als griffe sie dort an: 10 kN auf 1.2 m einer
+      2.5 m hohen Wand geben dort −13 kNm. Die beiden letzten liegen auf
+      der sicheren Seite. Dazu prüft die Randdehnung weiter nur den Fuss,
+      obwohl am Kopf die Normalkraft kleiner ist. Vorschlag: die drei
+      Regeln so lassen, die Randdehnung auch an beiden Enden prüfen.
+      Vorläufig: so.
 - [ ] **Mauerwerk: Gl. (17) nur mit ausmittiger Normalkraft.** Steht die
       Normalkraft quer zur Wand mittig, bleibt die Normalkraft bei Gl. (11)
       mit der ganzen Länge l_w; das Moment in der Ebene prüft dann die

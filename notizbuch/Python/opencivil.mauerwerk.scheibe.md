@@ -1,5 +1,5 @@
 ---
-erzeugt: 40634204a985
+erzeugt: 8d75c646cbce
 art: modul
 tags: [modul]
 ---
@@ -11,7 +11,7 @@ tags: [modul]
 
 Die Wand als Scheibe unter Lasten in ihrer Ebene ([[opencivil.mauerwerk.scheibe#abtragen|abtragen]]): je
 Pfeiler die Querkraft, die Normalkraft, die das Kippen der Wand in ihm
-weckt, und das Moment in der Wandebene an seinem Fuss – in den Abtrag der
+weckt, und das Moment in der Wandebene an Fuss und Kopf – in den Abtrag der
 lotrechten Lasten ([[opencivil.mauerwerk.lasten#Abtrag|Abtrag]]), dazu das
 Moment, mit dem diese neben den Mitten der Pfeiler stehen. Die Norm regelt
 das nicht; so rechnet das Werkzeug (nach Vorgabe, nicht nachgeschlagen):
@@ -22,14 +22,15 @@ das nicht; so rechnet das Werkzeug (nach Vorgabe, nicht nachgeschlagen):
   [[opencivil.mauerwerk.pruefen#lasten_pruefen|lasten_pruefen]] nicht zu
   ([[opencivil.mauerwerk.scheibe#starr_ab|starr_ab]]).
 - Jeder Pfeiler ist am Fuss der Wand eingespannt und oben an den starren
-  Teil angeschlossen ([[opencivil.mauerwerk.scheibe#koepfe|koepfe]]): am oberen Rand der höchsten Öffnung
-  neben ihm, ohne Öffnung an der Krone. Eine Brüstung zählt nicht.
+  Teil angeschlossen ([[opencivil.mauerwerk.modell#koepfe|koepfe]]): am
+  oberen Rand der höchsten Öffnung neben ihm, ohne Öffnung an der Krone.
+  Eine Brüstung zählt nicht.
 - Ein Pfeiler wirkt ungerissen mit seiner Steifigkeit auf Biegung,
   E_xd · I, auf Schub, G_d · A / 1.2, und längs, E_xd · A, mit A = b · t_w
   ([[opencivil.mauerwerk.scheibe#steifigkeit|steifigkeit]]).
 - Das Moment M_v der lotrechten Lasten neben den Mitten der Pfeiler gleicht
   der starre Teil aus: er gibt es den Pfeilern nach ihrer Biegesteifigkeit,
-  je b³, an den Fuss ([[opencivil.mauerwerk.scheibe#anteile|anteile]]). Die Normalkräfte des Lastabtrags
+  je b³, an Fuss und Kopf ([[opencivil.mauerwerk.scheibe#anteile|anteile]]). Die Normalkräfte des Lastabtrags
   bleiben, und das Gleichgewicht stimmt: ein Weg, den das Mauerwerk gehen
   kann, nicht der einzige.
 
@@ -44,8 +45,9 @@ Steifigkeit eines Balkens mit Schubverformung, unten eingespannt.
 ## VORZEICHEN
 
 Kräfte nach rechts und oben positiv, Drehungen im Gegenuhrzeigersinn; die
-Normalkraft eines Pfeilers Druck positiv, das Moment an seinem Fuss
-positiv, wenn es die Resultierende nach rechts schiebt.
+Normalkraft eines Pfeilers Druck positiv, die Momente an Fuss und Kopf
+positiv, wenn sie die Resultierende nach rechts schieben. Dazwischen wirkt
+nur die Querkraft: am Kopf ist das Moment das am Fuss weniger V · h_P.
 
 
 ## EINHEITEN
@@ -61,15 +63,6 @@ def starr_ab(flaeche: Rechteck, oeffnungen: Sequence[Oeffnung]) -> float
 ```
 
 Ab welcher Höhe die Wand starr ist, in m: über der höchsten Öffnung – ohne eine ganz.
-
-### koepfe
-
-```python
-def koepfe(flaeche: Rechteck, oeffnungen: Sequence[Oeffnung], pfeiler: Sequence[Pfeiler]) -> Dict[str, float]
-```
-
-Je Pfeiler die Höhe seines Kopfs, in m: der obere Rand der höchsten
-Öffnung neben ihm – ohne eine die Krone der Wand.
 
 ### Steifigkeit
 
@@ -94,14 +87,28 @@ def steifigkeit(b: float, h: float, t: float, E: float, G: float) -> Steifigkeit
 
 Ein Pfeiler `b` breit, `h` hoch und `t` dick – ein Balken mit Schubverformung.
 
+### Antwort
+
+```python
+class Antwort(NamedTuple)
+```
+
+Was die waagrechten Lasten einem Pfeiler geben, in N und N·m – siehe Dateikopf.
+
+- `V: float`
+- `N: float`
+- `M_u: float` – Das Moment in der Wandebene am Fuss.
+- `M_o: float` – Das Moment in der Wandebene am Kopf.
+
 ### antworten
 
 ```python
-def antworten(pfeiler: Sequence[Pfeiler], koepfe_: Dict[str, float], y0: float, lasten: Sequence[Wandlast], E: float, G: float, t: float) -> Dict[str, Tuple[float, float, float]]
+def antworten(pfeiler: Sequence[Pfeiler], koepfe_: Dict[str, float], y0: float, lasten: Sequence[Wandlast], E: float, G: float, t: float) -> Dict[str, Antwort]
 ```
 
-Je Pfeiler `(V, N, M_z)` unter den waagrechten Lasten `lasten` –
-`koepfe_` nach [[opencivil.mauerwerk.scheibe#koepfe|koepfe]], `y0` der Fuss der Wand. Siehe Dateikopf.
+Je Pfeiler seine [[opencivil.mauerwerk.scheibe#Antwort|Antwort]] auf die waagrechten Lasten `lasten` –
+`koepfe_` nach [[opencivil.mauerwerk.modell#koepfe|koepfe]], `y0` der
+Fuss der Wand. Siehe Dateikopf.
 
 ### anteile
 
@@ -135,7 +142,6 @@ N/m², `t` ihre Dicke in m.
 
 ## Gebraucht von
 
-- [[opencivil.mauerwerk.gebrauch]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.pruefen]]
 - [[opencivil.mauerwerk.werk]]

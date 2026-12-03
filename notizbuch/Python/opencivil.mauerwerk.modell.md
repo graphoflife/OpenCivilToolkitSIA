@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a063bcebab8
+erzeugt: ea2e0306938f
 art: modul
 tags: [modul]
 ---
@@ -769,6 +769,17 @@ def pfeiler(wand: Rechteck, oeffnungen: Sequence[Oeffnung]) -> List[Pfeiler]
 
 Die Pfeiler der Wand, von links nach rechts – P1, P2 … (Dateikopf).
 Gezählt werden nur Öffnungen, die Rechtecke sind.
+
+### koepfe
+
+```python
+def koepfe(flaeche: Rechteck, oeffnungen: Sequence[Oeffnung], alle: Sequence[Pfeiler]) -> Dict[str, float]
+```
+
+Je Pfeiler die Höhe seines Kopfs, in m: der obere Rand der höchsten
+Öffnung neben ihm – ohne eine die Krone der Wand. Darüber ist die Wand
+starr ([[opencivil.mauerwerk.scheibe|scheibe]]), und was darüber liegt, kommt
+am Kopf in den Pfeiler ([[opencivil.mauerwerk.lasten|lasten]]).
 
 
 ## Konstanten

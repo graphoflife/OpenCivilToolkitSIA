@@ -1,5 +1,5 @@
 ---
-erzeugt: ec22b94e3b18
+erzeugt: 74269674ad03
 art: formel
 tags: [formel]
 normstelle: "SIA 266:2015, 4.3.2.2, Gl. (13), Figur 7 und 8"
@@ -18,7 +18,7 @@ $$
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
 | $f_{yd}$ | Druckfestigkeit der Wand parallel zu den Lagerfugen | N/mm² | Zwischenwert |
-| $l_2$ | Gedrückte Länge am Fuss | mm | [[Gedrückte Länge am Fuss eines Pfeilers]] |
+| $l_2$ | Gedrückte Länge am Fuss | mm | [[Gedrückte Länge eines Pfeilers]] |
 | $t_{nom}$ | Dicke, auf der die Strebe trägt | mm | [[Dicke einer Schubwand mit ausmittiger Normalkraft]] |
 | $\alpha$ | Neigung der Druckstrebe | ° | [[Neigung der Druckstrebe in einem Pfeiler]] |
 
@@ -36,7 +36,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.mauerwerk.schub#Schub.gedrueckt|Schub.gedrueckt]]
+- [[opencivil.mauerwerk.schub#Schub._strebe|Schub._strebe]]
 
 ## Themen
 

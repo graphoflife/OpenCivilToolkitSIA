@@ -22,8 +22,11 @@ steht zur Auskunft daneben: nach h_w / h_Ed ordnet Figur 19.
 
 Trägt der Pfeiler in einer Kombination auch Schub, und steht die
 Normalkraft quer zur Wand ausmittig, gilt Gl. (17) (4.3.3.1): l_w wird zur
-gedrückten Länge l_2 = l_w − 2 · M_z2d / N_xd (:func:`gedrueckte_laenge`).
-Den Schub selbst weist :mod:`~opencivil.mauerwerk.schub` nach.
+gedrückten Länge l_2 = l_w − 2 · M_z2d / N_xd (:func:`gedrueckte_laenge`),
+an Fuss und Kopf je mit ihrem N_xd und M_z2d (:func:`enden`). Es zählt die
+kürzere, mit N_xd am Fuss -- nach Vorgabe, nicht nachgeschlagen, auf der
+sicheren Seite. Den Schub selbst weist :mod:`~opencivil.mauerwerk.schub`
+nach, ebenso an beiden Enden.
 
 DIE TEILFLÄCHEN (4.2.1.2, Gl. (4)):
 Unter jedem Auflager eines Sturzes R_d gegen R_Rd = k_m · f_xd · A_0 mit
@@ -102,6 +105,49 @@ class Bedingung:
     vergleich: Vergleich
     namen: Tuple[str, str]
     einheit: str = "mm"
+    wo: str = ""
+    """Wo sie gilt, etwa «am Kopf» -- vorn im Satz des Urteils, leer ohne."""
+
+
+@dataclass(frozen=True)
+class Ende:
+    """
+    Ein Ende eines Pfeilers in der Wandebene (:func:`enden`): wo, seine
+    Normalkraft und sein Moment, in N und N·m. Am Kopf tragen Kennungen und
+    Zeichen ein «o», wie die Ausmitte e_o.
+    """
+
+    wo: str
+    """«am Fuss» oder «am Kopf»."""
+
+    N: float
+    M_z: float
+    oben: bool = False
+
+    @property
+    def titel(self) -> str:
+        return self.wo[:1].upper() + self.wo[1:]
+
+    def zwischenwerte(self, zw: Zwischenwerte) -> Zwischenwerte:
+        """Die Zwischenwerte dieses Endes: am Fuss die der Stelle, am Kopf eigene darunter."""
+        return Zwischenwerte(f"{zw.basis}.o") if self.oben else zw
+
+    def zeichen(self, symbol: str) -> str:
+        """Ein Zeichen an diesem Ende: am Kopf wird «N_{xd}» zu «N_{xd,o}», «l_2» zu «l_{2,o}»."""
+        if not self.oben:
+            return symbol
+        if symbol.endswith("}") and "_{" in symbol:
+            return symbol[:-1] + ",o}"
+        if "_" in symbol:
+            name, index = symbol.split("_", 1)
+            return f"{name}_{{{index},o}}"
+        return f"{symbol}_o"
+
+
+def enden(a: Abtrag, pf: Pfeiler) -> Tuple[Ende, Ende]:
+    """Fuss und Kopf eines Pfeilers, je mit Normalkraft und Moment aus dem Abtrag."""
+    return (Ende("am Fuss", a.N[pf.name], a.M_z[pf.name]),
+            Ende("am Kopf", a.N_o[pf.name], a.M_zo[pf.name], oben=True))
 
 
 @dataclass(kw_only=True)
@@ -179,8 +225,9 @@ class Wandnachweis(Teilnachweis):
         if len(bedingungen) > 1:
             p.text(f"Massgebend ist «{b.titel}».")
         b.vergleich.zeile(p, self.d_ausnutzung[s.name])
+        satz = self.satz(b.vergleich, b.namen, b.einheit)
         return Stellenausgang(stelle=s, ausgang=b.vergleich,
-                              begruendung=self.satz(b.vergleich, b.namen, b.einheit))
+                              begruendung=f"{b.wo[:1].upper()}{b.wo[1:]}: {satz}" if b.wo else satz)
 
     @staticmethod
     def satz(v: Vergleich, namen: Sequence[str], einheit: str = "kN") -> str:
@@ -265,7 +312,10 @@ class Normalkraft(Wandnachweis):
             p.text("Der Pfeiler trägt auch Schub, und die Normalkraft steht quer zur Wand "
                    "ausmittig: statt Gl. (11) gilt Gl. (17), mit der gedrückten Länge l_2 statt "
                    "l_w (4.3.3.1).")
-            l = gedrueckte_laenge(p, zw, a, pf, N, l_w)
+            p.annahme("Die gedrückte Länge gilt an Fuss und Kopf, je mit ihrem N_xd und M_z2d; "
+                      "es zählt die kürzere, mit N_xd am Fuss – nach Vorgabe, nicht "
+                      "nachgeschlagen, auf der sicheren Seite.")
+            l = kuerzere_laenge(p, zw, a, pf, N, l_w)
             if l.groesse.si <= 0.0:
                 p.text("l_2 ≤ 0: die Resultierende liegt ausserhalb des Pfeilers – er kippt.")
                 N_xRd = zw.kraft("N_xRd", "N_{xRd}", 0.0, "Normalkraftwiderstand des Pfeilers")
@@ -299,7 +349,6 @@ class Normalkraft(Wandnachweis):
         v = self.vergleichen(p, N, N_xRd, self.d_ausnutzung[s.name])
         return Stellenausgang(stelle=s, ausgang=v, begruendung=self.satz(v, ("N_xd", "N_xRd")),
                               knicken=erg)
-
 
 
 def zug(p: Protokoll, s: Stelle, pf: Pfeiler, a: Abtrag) -> Optional[Stellenausgang]:
@@ -347,22 +396,44 @@ def knicken_unter(befund: "Wandbefund", l: float, N: float, e_o: Optional[Wert],
                        N / (l * t * w.f_xd * 1e6))
 
 
-def gedrueckte_laenge(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler, N: Wert,
+def gedrueckte_laenge(p: Protokoll, zw: Zwischenwerte, pf: Pfeiler, ende: Ende, N: Wert,
                       l_w: Wert) -> Wert:
     """
-    l_2 = l_w − 2 · M_z2d / N_xd: so lang ist der Pfeiler am Fuss gedrückt,
-    wenn die Resultierende um M_z2d / N_xd neben seiner Mitte steht. Der
-    Betrag von M_z2d, denn es zählt nicht, nach welcher Seite.
+    l_2 = l_w − 2 · M_z2d / N_xd: so lang ist der Pfeiler an einem Ende
+    gedrückt, wenn die Resultierende um M_z2d / N_xd neben seiner Mitte
+    steht -- ``N`` die Normalkraft dort. Der Betrag von M_z2d, denn es zählt
+    nicht, nach welcher Seite.
     """
-    M_z = zw.moment("M_z2d", "M_{z2d}", abs(a.M_z[pf.name]),
-                    "Moment in der Wandebene am Fuss, Betrag", stellen=2)
-    p.wert(M_z, titel="Moment in der Wandebene am Fuss des Pfeilers, aus dem Lastabtrag – sein "
-                      "Betrag")
-    l_2 = zw.laenge("l_2", "l_2", pf.b - 2.0 * M_z.groesse.si / N.groesse.si,
-                    "Gedrückte Länge am Fuss", stellen=0)
+    M_z = zw.moment("M_z2d", ende.zeichen("M_{z2d}"), abs(ende.M_z),
+                    f"Moment in der Wandebene {ende.wo}, Betrag", stellen=2)
+    p.wert(M_z, titel=f"Moment in der Wandebene {ende.wo} des Pfeilers, aus dem Lastabtrag – "
+                      f"sein Betrag")
+    l_2 = zw.laenge("l_2", ende.zeichen("l_2"), pf.b - 2.0 * M_z.groesse.si / N.groesse.si,
+                    f"Gedrückte Länge {ende.wo}", stellen=0)
     p.formel(l_2, r"@l - \frac{2 \cdot @M}{@N}", {"l": l_w, "M": M_z, "N": N},
-             referenz=REFERENZ_GL_17, name="Gedrückte Länge am Fuss eines Pfeilers")
+             referenz=REFERENZ_GL_17, name="Gedrückte Länge eines Pfeilers")
     return l_2
+
+
+def kuerzere_laenge(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler, N: Wert,
+                    l_w: Wert) -> Wert:
+    """
+    Gl. (17) an beiden Enden (:func:`enden`): l_2 am Fuss mit ``N``, der
+    Normalkraft dort, am Kopf mit seiner eigenen -- die kürzere zählt. Ist
+    der Kopf nicht gedrückt, trägt er nichts: l_2 = 0.
+    """
+    fuss, kopf = enden(a, pf)
+    unten = gedrueckte_laenge(p, zw, pf, fuss, N, l_w)
+    zw_o = kopf.zwischenwerte(zw)
+    N_o = zw_o.kraft("N_xd", kopf.zeichen("N_{xd}"), kopf.N, "Normalkraft am Kopf des Pfeilers")
+    p.wert(N_o, titel="Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag")
+    if N_o.groesse.si <= NULL:
+        p.text("Am Kopf ist der Pfeiler nicht gedrückt: dort trägt er nichts.")
+        return zw_o.laenge("l_2", kopf.zeichen("l_2"), 0.0, "Gedrückte Länge am Kopf")
+    oben = gedrueckte_laenge(p, zw_o, pf, kopf, N_o, l_w)
+    l, ende = min((unten, fuss), (oben, kopf), key=lambda x: x[0].groesse.si)
+    p.text(f"Es zählt die kürzere gedrückte Länge, die {ende.wo}.")
+    return l
 
 
 def normalkraft_in_halber_hoehe(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler,

@@ -1,5 +1,5 @@
 ---
-erzeugt: e12954124419
+erzeugt: ccb0b1b7c3f7
 art: formel
 tags: [formel]
 normstelle: "SIA 266:2015, 4.3.2.2, Gl. (14)"
@@ -30,7 +30,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.mauerwerk.schub#Gleiten.gedrueckt|Gleiten.gedrueckt]]
+- [[opencivil.mauerwerk.schub#Gleiten._reibung|Gleiten._reibung]]
 
 ## Themen
 

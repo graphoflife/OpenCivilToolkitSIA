@@ -1,5 +1,5 @@
 ---
-erzeugt: 3fbc63f1b8bf
+erzeugt: c9ae4f24644c
 art: modul
 tags: [modul]
 ---
@@ -111,7 +111,8 @@ Kräfte der Sturzauflager.
 def _scheibe(p: Protokoll, befund: 'Wandbefund', kopf: List[str], faelle: Dict[str, Abtrag]) -> None
 ```
 
-Was die waagrechten Lasten den Pfeilern geben: Querkraft, Normalkraft und Moment am Fuss.
+Was die waagrechten Lasten den Pfeilern geben: Querkraft, Normalkraft und
+die Momente an Fuss und Kopf – dazu die Normalkraft am Kopf.
 
 ### _tabelle
 

@@ -4,7 +4,7 @@ opencivil/mauerwerk/scheibe.py -- wie die waagrechten Lasten einer Wand zu ihren
 VERANTWORTUNG:
 Die Wand als Scheibe unter Lasten in ihrer Ebene (:func:`abtragen`): je
 Pfeiler die Querkraft, die Normalkraft, die das Kippen der Wand in ihm
-weckt, und das Moment in der Wandebene an seinem Fuss -- in den Abtrag der
+weckt, und das Moment in der Wandebene an Fuss und Kopf -- in den Abtrag der
 lotrechten Lasten (:class:`~opencivil.mauerwerk.lasten.Abtrag`), dazu das
 Moment, mit dem diese neben den Mitten der Pfeiler stehen. Die Norm regelt
 das nicht; so rechnet das Werkzeug (nach Vorgabe, nicht nachgeschlagen):
@@ -15,14 +15,15 @@ das nicht; so rechnet das Werkzeug (nach Vorgabe, nicht nachgeschlagen):
   :func:`~opencivil.mauerwerk.pruefen.lasten_pruefen` nicht zu
   (:func:`starr_ab`).
 - Jeder Pfeiler ist am Fuss der Wand eingespannt und oben an den starren
-  Teil angeschlossen (:func:`koepfe`): am oberen Rand der höchsten Öffnung
-  neben ihm, ohne Öffnung an der Krone. Eine Brüstung zählt nicht.
+  Teil angeschlossen (:func:`~opencivil.mauerwerk.modell.koepfe`): am
+  oberen Rand der höchsten Öffnung neben ihm, ohne Öffnung an der Krone.
+  Eine Brüstung zählt nicht.
 - Ein Pfeiler wirkt ungerissen mit seiner Steifigkeit auf Biegung,
   E_xd · I, auf Schub, G_d · A / 1.2, und längs, E_xd · A, mit A = b · t_w
   (:func:`steifigkeit`).
 - Das Moment M_v der lotrechten Lasten neben den Mitten der Pfeiler gleicht
   der starre Teil aus: er gibt es den Pfeilern nach ihrer Biegesteifigkeit,
-  je b³, an den Fuss (:func:`anteile`). Die Normalkräfte des Lastabtrags
+  je b³, an Fuss und Kopf (:func:`anteile`). Die Normalkräfte des Lastabtrags
   bleiben, und das Gleichgewicht stimmt: ein Weg, den das Mauerwerk gehen
   kann, nicht der einzige.
 
@@ -35,8 +36,9 @@ Steifigkeit eines Balkens mit Schubverformung, unten eingespannt.
 
 VORZEICHEN:
 Kräfte nach rechts und oben positiv, Drehungen im Gegenuhrzeigersinn; die
-Normalkraft eines Pfeilers Druck positiv, das Moment an seinem Fuss
-positiv, wenn es die Resultierende nach rechts schiebt.
+Normalkraft eines Pfeilers Druck positiv, die Momente an Fuss und Kopf
+positiv, wenn sie die Resultierende nach rechts schieben. Dazwischen wirkt
+nur die Querkraft: am Kopf ist das Moment das am Fuss weniger V · h_P.
 
 EINHEITEN:
 SI: N, m und N·m.
@@ -45,10 +47,10 @@ SI: N, m und N·m.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Sequence, Tuple
+from typing import Dict, NamedTuple, Sequence
 
 from opencivil.mauerwerk.lasten import Abtrag
-from opencivil.mauerwerk.modell import Oeffnung, Pfeiler, Rechteck, Wandlast
+from opencivil.mauerwerk.modell import Oeffnung, Pfeiler, Rechteck, Wandlast, koepfe
 from opencivil.stabwerk.matrix import Profilmatrix, Zerlegung
 
 #: Um so viel ist die Fläche, die auf Schub wirkt, kleiner als A: ein Rechteck, A / 1.2.
@@ -58,17 +60,6 @@ SCHUBFLAECHE = 1.2
 def starr_ab(flaeche: Rechteck, oeffnungen: Sequence[Oeffnung]) -> float:
     """Ab welcher Höhe die Wand starr ist, in m: über der höchsten Öffnung -- ohne eine ganz."""
     return max((o.rechteck.y1 for o in oeffnungen if o.rechteck is not None), default=flaeche.y0)
-
-
-def koepfe(flaeche: Rechteck, oeffnungen: Sequence[Oeffnung],
-           pfeiler: Sequence[Pfeiler]) -> Dict[str, float]:
-    """
-    Je Pfeiler die Höhe seines Kopfs, in m: der obere Rand der höchsten
-    Öffnung neben ihm -- ohne eine die Krone der Wand.
-    """
-    oben = {o.name: o.rechteck.y1 for o in oeffnungen if o.rechteck is not None}
-    return {p.name: max((oben[n] for n in (*p.links, *p.rechts) if n in oben),
-                        default=flaeche.y1) for p in pfeiler}
 
 
 @dataclass(frozen=True)
@@ -92,12 +83,25 @@ def steifigkeit(b: float, h: float, t: float, E: float, G: float) -> Steifigkeit
                        pp=(4.0 + phi) * EI / (h * (1.0 + phi)), a=E * b * t / h)
 
 
+class Antwort(NamedTuple):
+    """Was die waagrechten Lasten einem Pfeiler geben, in N und N·m -- siehe Dateikopf."""
+
+    V: float
+    N: float
+    M_u: float
+    """Das Moment in der Wandebene am Fuss."""
+
+    M_o: float
+    """Das Moment in der Wandebene am Kopf."""
+
+
 def antworten(pfeiler: Sequence[Pfeiler], koepfe_: Dict[str, float], y0: float,
               lasten: Sequence[Wandlast], E: float, G: float,
-              t: float) -> Dict[str, Tuple[float, float, float]]:
+              t: float) -> Dict[str, Antwort]:
     """
-    Je Pfeiler ``(V, N, M_z)`` unter den waagrechten Lasten ``lasten`` --
-    ``koepfe_`` nach :func:`koepfe`, ``y0`` der Fuss der Wand. Siehe Dateikopf.
+    Je Pfeiler seine :class:`Antwort` auf die waagrechten Lasten ``lasten`` --
+    ``koepfe_`` nach :func:`~opencivil.mauerwerk.modell.koepfe`, ``y0`` der
+    Fuss der Wand. Siehe Dateikopf.
     """
     # Bezogen auf die Mitte der Pfeiler am Fuss: u = U − Θ · a, w = W + Θ · c.
     x_r = sum((p.x0 + p.x1) / 2.0 for p in pfeiler) / len(pfeiler)
@@ -121,7 +125,7 @@ def antworten(pfeiler: Sequence[Pfeiler], koepfe_: Dict[str, float], y0: float,
     for name, a, c, k in teile:
         u, w = U - Theta * a, W + Theta * c
         V, M = k.uu * u + k.up * Theta, k.up * u + k.pp * Theta
-        ergebnis[name] = (V, -k.a * w, a * V - M)
+        ergebnis[name] = Antwort(V, -k.a * w, a * V - M, -M)
     return ergebnis
 
 
@@ -144,13 +148,14 @@ def abtragen(abtrag: Abtrag, flaeche: Rechteck, oeffnungen: Sequence[Oeffnung],
         return
     for name, anteil in anteile(pfeiler).items():
         abtrag.M_z[name] += anteil * abtrag.M_v
+        abtrag.M_zo[name] += anteil * abtrag.M_v
     schieben = [last for last in lasten if last.H]
     if not schieben:
         return
-    for name, (V, N, M_z) in antworten(pfeiler, koepfe(flaeche, oeffnungen, pfeiler), flaeche.y0,
-                                       schieben, E, G, t).items():
-        abtrag.V[name] += V
-        abtrag.N[name] += N
-        abtrag.N_L[name] += N
-        abtrag.N_H[name] += N
-        abtrag.M_z[name] += M_z
+    for name, r in antworten(pfeiler, koepfe(flaeche, oeffnungen, pfeiler), flaeche.y0,
+                             schieben, E, G, t).items():
+        abtrag.V[name] += r.V
+        for normalkraft in (abtrag.N, abtrag.N_o, abtrag.N_L, abtrag.N_H):
+            normalkraft[name] += r.N
+        abtrag.M_z[name] += r.M_u
+        abtrag.M_zo[name] += r.M_o

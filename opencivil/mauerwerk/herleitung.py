@@ -29,9 +29,9 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import aufgezaehlt
 from opencivil.mauerwerk.kennwerte import REFERENZ_VERBAND, Wandwerte, quelle
 from opencivil.mauerwerk.lasten import SEITEN, Abtrag
-from opencivil.mauerwerk.modell import Kombinationsart, Pfeiler, Wand
+from opencivil.mauerwerk.modell import Kombinationsart, Pfeiler, Wand, koepfe
 from opencivil.mauerwerk.querlast import erdbeben_schreiben
-from opencivil.mauerwerk.scheibe import anteile, koepfe
+from opencivil.mauerwerk.scheibe import anteile
 
 if TYPE_CHECKING:
     from opencivil.mauerwerk.werk import Wandbefund
@@ -68,7 +68,10 @@ SCHEIBE = (
     "Kragarm; mit mehreren kippt die Wand, und die Pfeiler bekommen dazu Normalkräfte – sie "
     "stehen schon in der Normalkraft am Fuss. Die lotrechten Lasten stehen nicht immer über der "
     "Mitte der Pfeiler, die sie tragen; ihr Moment M_v um diese Mitten gleicht der starre Teil "
-    "aus und gibt es den Pfeilern nach ihrer Biegesteifigkeit, je b³, an den Fuss.")
+    "aus und gibt es den Pfeilern nach ihrer Biegesteifigkeit, je b³, an Fuss und Kopf. Am Kopf "
+    "ist das Moment das am Fuss weniger V · h_P. Die Normalkraft am Kopf ist, was von oben in "
+    "den Pfeiler geht: sein eigenes Gewicht kommt erst darunter dazu, ebenso, was der Sturz "
+    "einer tieferen Öffnung abgibt.")
 
 #: Woher die Regeln der Scheibe kommen.
 SCHEIBE_ANNAHME = ("Wie die Wand als Scheibe trägt, regelt die Norm nicht; so verteilt das "
@@ -250,7 +253,10 @@ def _lasten(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> None
 
 def _scheibe(p: Protokoll, befund: "Wandbefund", kopf: List[str],
              faelle: Dict[str, Abtrag]) -> None:
-    """Was die waagrechten Lasten den Pfeilern geben: Querkraft, Normalkraft und Moment am Fuss."""
+    """
+    Was die waagrechten Lasten den Pfeilern geben: Querkraft, Normalkraft und
+    die Momente an Fuss und Kopf -- dazu die Normalkraft am Kopf.
+    """
     w = befund.wand
     p.titel("In der Ebene der Wand", ebene=3)
     p.text(SCHEIBE)
@@ -275,6 +281,10 @@ def _scheibe(p: Protokoll, befund: "Wandbefund", kopf: List[str],
     _tabelle(p, kopf, faelle, [(n, lambda a, n=n: a.M_z[n]) for n in namen], 1e-3, 2,
              "Moment in der Wandebene am Fuss der Pfeiler, positiv, wenn es die Resultierende "
              "nach rechts schiebt, in kNm")
+    _tabelle(p, kopf, faelle, [(n, lambda a, n=n: a.M_zo[n]) for n in namen], 1e-3, 2,
+             "Moment in der Wandebene am Kopf der Pfeiler, ebenso gezählt, in kNm")
+    _tabelle(p, kopf, faelle, [(n, lambda a, n=n: a.N_o[n]) for n in namen], 1e-3, 1,
+             "Normalkraft am Kopf der Pfeiler, Druck positiv, in kN")
 
 
 def _tabelle(p: Protokoll, kopf: List[str], faelle: Dict[str, Abtrag],

@@ -1,5 +1,5 @@
 ---
-erzeugt: cedbb1d65719
+erzeugt: 030fa3fa9978
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -82,7 +82,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 **Mauerwerk**
 
-- [[Mauerwerk]] · 40
+- [[Mauerwerk]] · 39
 
 **Decken**
 
@@ -305,7 +305,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Formfaktor s_q]] · $s_q$
 - [[Formfaktor s_γ]] · $s_{\gamma}$
 - [[Gebetteter Pfahl]]
-- [[Gedrückte Länge am Fuss eines Pfeilers]] · $l_2$
+- [[Gedrückte Länge eines Pfeilers]] · $l_2$
 - [[Geländebruch, Grenzzustand Typ 3]]
 - [[Geländeneigungsfaktor g_c]] · $g_c$
 - [[Geländeneigungsfaktor g_q]] · $g_q$
@@ -405,7 +405,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Mittleres Moment im Stützstreifen]] · $m_{sd,x}$
 - [[Mitwirkende Breite eines Blechs]]
 - [[Moment 2. Ordnung einer Verbundstütze]] · $M_{y,Ed,II}$
-- [[Moment am Kopf eines Pfeilers aus Mauerwerk]] · $M_{z1}$
 - [[Moment aus der Vorspannung]] · $M_{p,y}$
 - [[Moment der Bewehrung bei zulässiger Stahlspannung]]
 - [[Momente der Platte nach Kirchhoff]]
@@ -637,7 +636,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 
 ## Normstelle fehlt noch
 
-155 von 531 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
+154 von 530 Formeln haben im Code keine Normstelle – meist Geometrie oder Mechanik ohne Normbezug, oder eine Festlegung nach Vorgabe. Wo eine Norm oder das Buch die Formel regelt, wird die Stelle dort nachgeschlagen und im Code eingetragen, an der genannten Stelle – von dort kommt sie in Bericht und Notizbuch.
 
 - [[Achsen eines Stabs im Raum]] · [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 - [[Äquivalenter E-Modul eines Stabs]] · [[opencivil.spannungsanalyse.modul#ModulProzedur|ModulProzedur._schreiben]]
@@ -726,7 +725,6 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Kürzester Abstand zur Resistenzlinie]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Längere Seite eines Rechtecks]] · [[opencivil.stabwerk.querschnitte#_seiten|_seiten]]
 - [[Mittelwert des Schubmoduls]] · [[opencivil.material.beton]]
-- [[Moment am Kopf eines Pfeilers aus Mauerwerk]] · [[opencivil.mauerwerk.gebrauch#Stockwerksverschiebung.stelle|Stockwerksverschiebung.stelle]]
 - [[Momente der Platte nach Kirchhoff]] · [[opencivil.decke.fem.herleitung#_ansaetze|_ansaetze]]
 - [[Momentengleichgewicht um die halbe Höhe]] · [[opencivil.nachweis.handrechnung#Handrechnung._halbe_hoehe|Handrechnung._halbe_hoehe]]
 - [[Momentenwiderstand bei reiner Biegung]] · [[opencivil.nachweis.handrechnung#Handrechnung._bei_n_null|Handrechnung._bei_n_null]]

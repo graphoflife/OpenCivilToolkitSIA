@@ -1,5 +1,5 @@
 ---
-erzeugt: 194c66158637
+erzeugt: a49ac57fa497
 art: modul
 tags: [modul]
 ---
@@ -40,6 +40,11 @@ Eine Kombination summiert die Lastfälle mit ihren Beiwerten
 - In der Ebene der Wand erreicht eine Last den Pfeiler, wo sie über ihm
   liegt, von einem Sturz in der Mitte seines Auflagers: ihr Hebel zur
   Mitte des Pfeilers, über alle Pfeiler summiert, ist das Moment M_v.
+- Am Kopf eines Pfeilers – am oberen Rand der höchsten Öffnung neben ihm
+  ([[opencivil.mauerwerk.modell#koepfe|koepfe]]) – kommt an, was von oben in
+  ihn geht: N_o. Sein eigenes Gewicht kommt erst darunter dazu, ebenso, was
+  der Sturz einer tieferen Öffnung oder eine tiefer gesetzte Last abgibt.
+  Für die Ausmitte quer zur Wand wirkt dagegen jede Last am Kopf, wie oben.
 
 Die Lasten selbst beschreibt [[opencivil.mauerwerk.modell|modell]].
 
@@ -58,18 +63,21 @@ class Abtrag
 ```
 
 Was ein Fall den Pfeilern und Stürzen gibt: je Pfeiler die Normalkraft
-am Fuss `N`, die der Lasten allein `N_L` und das Moment ihrer
-Ausmitten `M`; je Sturzauflager `(Öffnung, Seite)` die Kraft `R`,
-und was neben den Pfeilern in den Fuss geht (`unten`). In der Ebene
-der Wand `M_v`, wie weit die Lasten neben den Mitten der Pfeiler
-stehen, und je Pfeiler die Querkraft `V`, nach rechts positiv, was die
-waagrechten Lasten zu seiner Normalkraft geben, `N_H` – schon in
-`N` und `N_L` –, und das Moment an seinem Fuss `M_z`. Beide
-Momente sind positiv, wenn sie die Resultierende nach rechts schieben.
+am Fuss `N`, am Kopf `N_o` – was von oben in ihn geht –, die der
+Lasten allein `N_L` und das Moment ihrer Ausmitten `M`; je
+Sturzauflager `(Öffnung, Seite)` die Kraft `R`, und was neben den
+Pfeilern in den Fuss geht (`unten`). In der Ebene der Wand `M_v`, wie
+weit die Lasten neben den Mitten der Pfeiler stehen, und je Pfeiler die
+Querkraft `V`, nach rechts positiv, was die waagrechten Lasten zu
+seiner Normalkraft geben, `N_H` – schon in `N`, `N_o` und
+`N_L` –, und das Moment an seinem Fuss `M_z` und an seinem Kopf
+`M_zo`. Die Momente sind positiv, wenn sie die Resultierende nach
+rechts schieben.
 Quer zur Wand je m² `p`, von Hand, positiv zur Seite, von der aus man
 die Ansicht sieht, und `p_E` aus dem Erdbeben, ein Betrag.
 
 - `N: Dict[str, float] = field(default_factory=dict)`
+- `N_o: Dict[str, float] = field(default_factory=dict)`
 - `N_L: Dict[str, float] = field(default_factory=dict)`
 - `M: Dict[str, float] = field(default_factory=dict)`
 - `R: Dict[Tuple[str, str], float] = field(default_factory=dict)`
@@ -78,6 +86,7 @@ die Ansicht sieht, und `p_E` aus dem Erdbeben, ein Betrag.
 - `V: Dict[str, float] = field(default_factory=dict)`
 - `N_H: Dict[str, float] = field(default_factory=dict)`
 - `M_z: Dict[str, float] = field(default_factory=dict)`
+- `M_zo: Dict[str, float] = field(default_factory=dict)`
 - `p: float = 0.0`
 - `p_E: float = 0.0`
 
@@ -112,6 +121,15 @@ class _Wand
 ```
 
 Die Wand, wie der Abtrag sie braucht: ihre Pfeiler und die Stürze über den Öffnungen.
+
+#### _Wand.am_kopf
+
+```python
+def am_kopf(self, p: Pfeiler, y: float) -> bool
+```
+
+Ob eine Kraft, die bei `y` in den Pfeiler `p` geht, am Kopf oder
+darüber ankommt – ein Sturz gibt seine knapp unter seiner Unterkante ab.
 
 #### _Wand.sturz_unter
 

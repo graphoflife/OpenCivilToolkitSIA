@@ -33,6 +33,11 @@ Eine Kombination summiert die Lastfälle mit ihren Beiwerten
 - In der Ebene der Wand erreicht eine Last den Pfeiler, wo sie über ihm
   liegt, von einem Sturz in der Mitte seines Auflagers: ihr Hebel zur
   Mitte des Pfeilers, über alle Pfeiler summiert, ist das Moment M_v.
+- Am Kopf eines Pfeilers -- am oberen Rand der höchsten Öffnung neben ihm
+  (:func:`~opencivil.mauerwerk.modell.koepfe`) -- kommt an, was von oben in
+  ihn geht: N_o. Sein eigenes Gewicht kommt erst darunter dazu, ebenso, was
+  der Sturz einer tieferen Öffnung oder eine tiefer gesetzte Last abgibt.
+  Für die Ausmitte quer zur Wand wirkt dagegen jede Last am Kopf, wie oben.
 
 Die Lasten selbst beschreibt :mod:`~opencivil.mauerwerk.modell`.
 
@@ -45,7 +50,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
-from opencivil.mauerwerk.modell import TOLERANZ, Oeffnung, Pfeiler, Rechteck, Wandlast
+from opencivil.mauerwerk.modell import (
+    TOLERANZ, Oeffnung, Pfeiler, Rechteck, Wandlast, koepfe,
+)
 
 #: Die beiden Auflager eines Sturzes.
 SEITEN = ("links", "rechts")
@@ -55,19 +62,22 @@ SEITEN = ("links", "rechts")
 class Abtrag:
     """
     Was ein Fall den Pfeilern und Stürzen gibt: je Pfeiler die Normalkraft
-    am Fuss ``N``, die der Lasten allein ``N_L`` und das Moment ihrer
-    Ausmitten ``M``; je Sturzauflager ``(Öffnung, Seite)`` die Kraft ``R``,
-    und was neben den Pfeilern in den Fuss geht (``unten``). In der Ebene
-    der Wand ``M_v``, wie weit die Lasten neben den Mitten der Pfeiler
-    stehen, und je Pfeiler die Querkraft ``V``, nach rechts positiv, was die
-    waagrechten Lasten zu seiner Normalkraft geben, ``N_H`` -- schon in
-    ``N`` und ``N_L`` --, und das Moment an seinem Fuss ``M_z``. Beide
-    Momente sind positiv, wenn sie die Resultierende nach rechts schieben.
+    am Fuss ``N``, am Kopf ``N_o`` -- was von oben in ihn geht --, die der
+    Lasten allein ``N_L`` und das Moment ihrer Ausmitten ``M``; je
+    Sturzauflager ``(Öffnung, Seite)`` die Kraft ``R``, und was neben den
+    Pfeilern in den Fuss geht (``unten``). In der Ebene der Wand ``M_v``, wie
+    weit die Lasten neben den Mitten der Pfeiler stehen, und je Pfeiler die
+    Querkraft ``V``, nach rechts positiv, was die waagrechten Lasten zu
+    seiner Normalkraft geben, ``N_H`` -- schon in ``N``, ``N_o`` und
+    ``N_L`` --, und das Moment an seinem Fuss ``M_z`` und an seinem Kopf
+    ``M_zo``. Die Momente sind positiv, wenn sie die Resultierende nach
+    rechts schieben.
     Quer zur Wand je m² ``p``, von Hand, positiv zur Seite, von der aus man
     die Ansicht sieht, und ``p_E`` aus dem Erdbeben, ein Betrag.
     """
 
     N: Dict[str, float] = field(default_factory=dict)
+    N_o: Dict[str, float] = field(default_factory=dict)
     N_L: Dict[str, float] = field(default_factory=dict)
     M: Dict[str, float] = field(default_factory=dict)
     R: Dict[Tuple[str, str], float] = field(default_factory=dict)
@@ -76,12 +86,13 @@ class Abtrag:
     V: Dict[str, float] = field(default_factory=dict)
     N_H: Dict[str, float] = field(default_factory=dict)
     M_z: Dict[str, float] = field(default_factory=dict)
+    M_zo: Dict[str, float] = field(default_factory=dict)
     p: float = 0.0
     p_E: float = 0.0
 
     def je_pfeiler(self) -> Tuple[Dict[str, float], ...]:
         """Was je Pfeiler eine Zahl hat -- die eine Liste, die :func:`kombinieren` summiert."""
-        return self.N, self.N_L, self.M, self.V, self.N_H, self.M_z
+        return self.N, self.N_o, self.N_L, self.M, self.V, self.N_H, self.M_z, self.M_zo
 
 
 def leer(pfeiler: Sequence[Pfeiler], oeffnungen: Sequence[Oeffnung]) -> Abtrag:
@@ -128,6 +139,15 @@ class _Wand:
         self.grenzen = sorted(x for x in grenzen
                               if flaeche.x0 - TOLERANZ <= x <= flaeche.x1 + TOLERANZ)
         """Wo sich zwischen Wandenden, Öffnungen und Stürzen etwas ändert, von links nach rechts."""
+        self.kopf = koepfe(flaeche, oeffnungen, pfeiler)
+        """Je Pfeiler die Höhe seines Kopfs."""
+
+    def am_kopf(self, p: Pfeiler, y: float) -> bool:
+        """
+        Ob eine Kraft, die bei ``y`` in den Pfeiler ``p`` geht, am Kopf oder
+        darüber ankommt -- ein Sturz gibt seine knapp unter seiner Unterkante ab.
+        """
+        return y >= self.kopf[p.name] - 3 * TOLERANZ
 
     def sturz_unter(self, x0: float, x1: float, y: float) -> Optional[Tuple[Oeffnung, Rechteck]]:
         """Der höchste Sturz unter ``y``, der von ``x0`` bis ``x1`` ganz durchgeht, oder keiner."""
@@ -162,6 +182,10 @@ class _Wand:
             hoehen = {self.flaeche.y0, self.flaeche.y1}
             hoehen |= {y for r in offen for y in (r.y0, r.y1)}
             hoehen |= {r.y1 for o, r in self.stuerze if r.x0 - o.a < mitte < r.x1 + o.a}
+            p = self.pfeiler_bei(a, b)
+            if p is not None:
+                # Am Kopf geteilt: was darüber liegt, kommt dort an (N_o).
+                hoehen.add(self.kopf[p.name])
             stufen = sorted(y for y in hoehen if self.flaeche.y0 <= y <= self.flaeche.y1)
             for unten, oben in zip(stufen, stufen[1:]):
                 if any(r.y0 - TOLERANZ <= unten and oben <= r.y1 + TOLERANZ for r in offen):
@@ -189,6 +213,8 @@ def abtragen(flaeche: Rechteck, oeffnungen: Sequence[Oeffnung], pfeiler: Sequenc
                 abtrag.unten += Q
             else:
                 abtrag.N[p.name] += Q
+                if wand.am_kopf(p, y):
+                    abtrag.N_o[p.name] += Q
                 abtrag.M_v += Q * ((x0 + x1) - (p.x0 + p.x1)) / 2
                 if last:
                     abtrag.N_L[p.name] += Q
