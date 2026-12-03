@@ -1,5 +1,5 @@
 ---
-erzeugt: f3bb98788d81
+erzeugt: e2dcbd496d73
 art: modul
 tags: [modul]
 ---
@@ -46,6 +46,13 @@ seine Schnittkräfte: dann trägt nur die Platte. Quer wird an [[opencivil.decke
 gleich verteilten Stellen gemittelt, längs an beiden Enden jedes Stücks
 und in seiner Mitte.
 
+Die Querkraft des Balkens ist je Stück eine Zahl, die in seiner Mitte: die
+Last kommt über die Platte an seinen Knoten an. Am Lager stünde darum die
+des ersten Stücks, um die halbe Last auf ihm zu tief. Dort wird sie aus den
+zwei Stücken daneben linear bis zum Lager verlängert (Benutzer,
+2026-12-03) – bei gleichmässiger Last genau, mit einer Einzellast am
+Knoten zwischen den beiden um ihre Hälfte zu gross ([[opencivil.decke.fem.auswertung#steigungen|steigungen]]).
+
 ## Inhalt
 
 ### gemischt
@@ -80,7 +87,8 @@ Betrag ist am grössten an einer Ecke.
 def bild(ergebnis: Femergebnis, fall: Femfall) -> Bild
 ```
 
-Je Dreieck des Netzes eine Zelle, mit den Werten in ihrem Schwerpunkt und ihrem Gefälle – gesucht wird an [[opencivil.decke.fem.auswertung#proben|proben]].
+Je Dreieck des Netzes eine Zelle, mit den Werten in ihrem Schwerpunkt und
+ihrem Gefälle – gesucht wird an [[opencivil.decke.fem.auswertung#proben|proben]].
 
 ### verlauf
 
@@ -89,6 +97,17 @@ def verlauf(ergebnis: Femergebnis, fall: Femfall, a: Punkt, b: Punkt) -> Verlauf
 ```
 
 Der Verlauf längs des Schnitts von `a` nach `b` – ohne Länge leer.
+
+### steigungen
+
+```python
+def steigungen(balken: Sequence[Balkenwerte], lager: Sequence[Lagerstelle]) -> Dict[Balkenwerte, float]
+```
+
+Wie die Querkraft des Balkens in einem Stück an einem Lager steigt, in
+N/m: die Gerade durch seine Mitte und die des Stücks daneben – nur wo
+jenes ohne Lücke anschliesst und dort kein Lager steht. Die übrigen
+Stücke fehlen: ihre Querkraft ist fest.
 
 ### traeger
 

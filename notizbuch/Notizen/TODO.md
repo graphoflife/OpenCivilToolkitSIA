@@ -96,14 +96,6 @@ Vorschläge.
       beim Zeichnen 1 m und für den Bericht 0.5 m. Vorläufig: 0.5 m. Die
       Grenze von 3000 Knoten (`KNOTEN_HOECHSTENS`, nach Vorgabe) heisst auf
       der Seite etwa 9 s je Rechnung.
-- [ ] **FEM: die Querkraft eines Trägers am Lager?** Der Balken hat je Stück
-      zwischen zwei Knoten eine feste Querkraft; am Lager steht darum die
-      des ersten Stücks, und die liegt zu tief: um 7 % bei 0.2 m, 12 % bei
-      0.4 m (Träger 4 m, gleichmässige Last). Auch der Ort im Bericht ist
-      der Anfang des Stücks: T4 im Beispiel hat V = −116.1 kN bei u = 4.00 m,
-      die Stütze steht bei 4.50 m. Vorschlag: die Querkraft am Lager aus den
-      zwei Stücken daneben linear bis zum Lager verlängern – bei
-      gleichmässiger Last ist das genau. Vorläufig: das erste Stück.
 - [ ] **FEM: die Stütze als Punkt?** Sie hält die Platte nur in ihrer Mitte;
       b_x und b_y rechnen nicht mit. Über ihr wachsen die Momente mit
       feinerem Netz ohne Grenze – der Bericht sagt es in einem Hinweis.

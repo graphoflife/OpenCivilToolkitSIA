@@ -7,6 +7,27 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · FEM: die Querkraft eines Trägers am Lager
+
+Der Balken eines Trägers hat je Stück zwischen zwei Knoten eine feste
+Querkraft, die in seiner Mitte: die Last kommt über die Platte an seinen
+Knoten an. Am Lager stand darum die des ersten Stücks, um die halbe Last
+auf ihm zu tief, und als Ort der Anfang des Stücks. Neu wird sie dort aus
+den zwei Stücken daneben linear bis zum Lager verlängert (Benutzer,
+2026-12-03); bei gleichmässiger Last ist das genau. Beispiel: T4 im
+Prüfprojekt, Netzweite 0.5 m – V = −132.4 kN bei u = 4.50 m an der Stütze,
+vorher −116.1 kN bei 4.00 m; die Stütze trägt 260.4 kN, je Seite also etwa
+die Hälfte. Am Plattenstreifen der Tests liegt V am Lager mit dem Netz
+0.2 m 2 % unter q·b·L/2, vorher 7 %.
+
+- **Wo:** `steigungen` in `decke/fem/auswertung.py`, je Stück an einem
+  Lager die Gerade durch seine Mitte und die des Stücks daneben – nur wo
+  jenes ohne Lücke anschliesst und zwischen beiden kein Lager steht. Ein
+  Lager, das nicht senkrecht hält, zählt nicht.
+- **Grenze:** Mit einer Einzellast am Knoten zwischen den beiden Stücken
+  ist V am Lager um ihre Hälfte zu gross, auf der sicheren Seite.
+- **Herleitung:** Ein Satz unter dem Ansatz des Trägers sagt es.
+
 ## 2026-12-03 · Der Gleichungslöser mit `math.sumprod`
 
 Die Zerlegung und das Vorwärtseinsetzen in `stabwerk/matrix.py` summieren

@@ -40261,7 +40261,7 @@ $$
 \begin{aligned} & EI = E_{cm} \cdot b \cdot \frac{(h + h_T)^3 - h^3}{12} \\ & M = M_{\mathrm{Balken}} + b \cdot \bar{m}_t \qquad V = V_{\mathrm{Balken}} + b \cdot \bar{v}_t \end{aligned}
 $$
 
-Der Balken ist so steif wie das Rechteck b × (h + h\_T) ohne den Teil, den die Platte schon trägt. M und V des Trägers sind die des Balkens und die der Platte über seine Breite: b mal das Mittel von m\_t und v\_t quer zu ihm, in seiner Richtung (nach Vorgabe, nicht nachgeschlagen).
+Der Balken ist so steif wie das Rechteck b × (h + h\_T) ohne den Teil, den die Platte schon trägt. M und V des Trägers sind die des Balkens und die der Platte über seine Breite: b mal das Mittel von m\_t und v\_t quer zu ihm, in seiner Richtung (nach Vorgabe, nicht nachgeschlagen). Die Querkraft des Balkens ist je Stück zwischen zwei Knoten fest; an einem Lager ist sie aus den zwei Stücken daneben linear bis zu ihm verlängert.
 
 **Erforderliche Biegewiderstände, linearisierte Fliessbedingung** *(SIA 262:2025, 4.3.2.6, (34))*
 
@@ -40314,7 +40314,7 @@ Gesucht an jedem Knoten des Netzes: über ein Dreieck ist jede Grösse linear, d
 | T1 | $-5.7$ | $5.00$ | $58.3$ | $2.50$ | $-45.0$ | $5.00$ |
 | T2 | $-6.9$ | $5.00$ | $56.5$ | $2.50$ | $-52.6$ | $5.00$ |
 | T3 | $-5.4$ | $5.00$ | $58.2$ | $2.50$ | $-45.1$ | $5.00$ |
-| T4 | $-94.3$ | $4.50$ | $50.2$ | $7.00$ | $-116.1$ | $4.00$ |
+| T4 | $-94.3$ | $4.50$ | $50.2$ | $7.00$ | $-132.4$ | $4.50$ |
 
 u misst längs des Trägers ab seinem Anfang. V ist die Querkraft mit dem grössten Betrag, positiv, wo das Moment längs u wächst.
 

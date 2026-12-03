@@ -15,12 +15,13 @@ from opencivil.decke import geometrie as geo
 from opencivil.decke import lasten
 from opencivil.decke.fem import auswertung
 from opencivil.decke.fem.element import Dreieck, steifigkeit_der_platte, steifigkeit_des_traegers
-from opencivil.decke.fem.rechnung import KNOTEN_HOECHSTENS, rechnen
+from opencivil.decke.fem.rechnung import KNOTEN_HOECHSTENS, Balkenwerte, rechnen
 from opencivil.decke.modell import (
     Decke, Flaechenlast, Lastfall, Linienlager, Platte, Traeger, Verfahren, Zone,
 )
 from opencivil.decke.rechnung import rechnen as nach_streifen
 from opencivil.decke.rechnung import spitzen
+from opencivil.decke.schnitt import Lagerstelle
 from opencivil.projekt import Projekt
 from opencivil.web import api
 from tests.test_decke_projekt import bilder, mit_lasten, zeichnung
@@ -195,19 +196,20 @@ class TestTraeger(unittest.TestCase):
     q·b·L/2 = 8 kN, ob mit Steg oder ohne. Mit h_T = 300 mm trägt der Balken
     davon den Anteil EI_T/(EI_T + b·E·h³/12), EI_T = E·b·((h + h_T)³ − h³)/12.
 
-    Die Querkraft des Balkens ist je Stück gleich, die in seiner Mitte: am
-    Lager steht darum die des ersten Stücks, mit dem Netz 0.2 m 7 % unter
-    q·b·L/2 -- mit 0.4 m 12 %, mit 0.1 m 3.5 % (offen in TODO).
+    Die Querkraft des Balkens ist je Stück gleich, die in seiner Mitte; am
+    Lager ist sie aus den zwei Stücken daneben verlängert (Benutzer,
+    2026-12-03). So liegt V dort mit dem Netz 0.2 m 2 % unter q·b·L/2, mit
+    0.4 m 3 % -- mit der des ersten Stücks waren es 7 % und 12 %.
     """
 
     @staticmethod
-    def gerechnet(h_T):
+    def gerechnet(h_T, netzweite=0.2):
         ecken = rechteck(4.0, 0.4)
         return rechnen(Decke(
             platten=[platte(ecken, nu=0.0)],
             linienlager=[Linienlager("A", (0.0, 0.0), (0.0, 0.4)), Linienlager("B", (4.0, 0.0), (4.0, 0.4))],
             traeger=[Traeger("T", (0.0, 0.2), (4.0, 0.2), 0.4, hoehe=h_T)],
-            lastfaelle=gleichmaessig(), netzweite=0.2))
+            lastfaelle=gleichmaessig(), netzweite=netzweite))
 
     def test_ueber_die_ganze_breite(self):
         for h_T in (0.0, 0.3):
@@ -219,6 +221,39 @@ class TestTraeger(unittest.TestCase):
                 self.assertAlmostEqual(mitte.M / 8e3, 1.0, delta=0.015)
                 self.assertAlmostEqual(v.proben[0][1].V / 8e3, 1.0, delta=0.08)
                 self.assertAlmostEqual(v.proben[-1][1].V / -8e3, 1.0, delta=0.08)
+
+    def test_am_lager_verlaengert(self):
+        """
+        Die Querkraft des Balkens am Lager: die Gerade durch die Mitten der
+        zwei Stücke daneben, bei u = 0 -- dazu die Platte über die Breite.
+        """
+        for netzweite in (0.2, 0.4):
+            e = self.gerechnet(0.3, netzweite)
+            (u,) = e.decke.traeger
+            f = e.fall("q")
+            a, b = sorted(f.traeger["T"], key=lambda x: x.u_p)[:2]
+            m_a, m_b = 0.5 * (a.u_p + a.u_q), 0.5 * (b.u_p + b.u_q)
+            am_lager = a.V + (a.V - b.V) / (m_a - m_b) * (0.0 - m_a)
+            v = auswertung.traeger(e, f, u)
+            s, kraefte = v.proben[0]
+            ohne_balken = kraefte.V - a.V - (a.V - b.V) / (m_a - m_b) * (s - m_a)
+            with self.subTest(netzweite=netzweite):
+                self.assertAlmostEqual(kraefte.V, am_lager + ohne_balken, delta=1.0)
+                self.assertAlmostEqual(kraefte.V / 8e3, 1.0, delta=0.035)
+                self.assertAlmostEqual(v.proben[-1][1].V / -8e3, 1.0, delta=0.035)
+
+    def test_steigung_nur_am_lager(self):
+        """
+        Lager bei 0 und 1 m, Stücke je 0.5 m bis 1.5 m: die zwei im Feld
+        teilen ihre Gerade; das hinter dem Lager bei 1 m hat keinen Nachbarn
+        ohne Lager dazwischen; ein Lager, das nicht senkrecht hält, zählt nicht.
+        """
+        stuecke = [Balkenwerte(0.0, 0.5, 0.0, 0.0, 6.0), Balkenwerte(0.5, 1.0, 0.0, 0.0, 2.0),
+                   Balkenwerte(1.0, 1.5, 0.0, 0.0, -3.0)]
+        lager = [Lagerstelle(0.0, "linienlager", "A"), Lagerstelle(1.0, "stuetze", "S"),
+                 Lagerstelle(1.5, "linienlager", "B", vertikal=False)]
+        self.assertEqual(auswertung.steigungen(stuecke, lager),
+                         {stuecke[0]: -8.0, stuecke[1]: -8.0})
 
     def test_der_balken_traegt_nach_seiner_steifigkeit(self):
         e = self.gerechnet(0.3)

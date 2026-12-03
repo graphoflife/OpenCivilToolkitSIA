@@ -169,7 +169,8 @@ def _ansaetze(p: Protokoll, e: Femergebnis) -> None:
         p.text("Der Balken ist so steif wie das Rechteck b × (h + h_T) ohne den Teil, den die Platte schon "
                "trägt. M und V des Trägers sind die des Balkens und die der Platte über seine Breite: "
                "b mal das Mittel von m_t und v_t quer zu ihm, in seiner Richtung (nach Vorgabe, nicht "
-               "nachgeschlagen).")
+               "nachgeschlagen). Die Querkraft des Balkens ist je Stück zwischen zwei Knoten fest; an "
+               "einem Lager ist sie aus den zwei Stücken daneben linear bis zu ihm verlängert.")
     p.ansatz(FLIESSBEDINGUNG, titel="Erforderliche Biegewiderstände, linearisierte Fliessbedingung",
              referenz="SIA 262:2025, 4.3.2.6, (34)", name="Linearisierte Fliessbedingung")
     if decke.stuetzen:
