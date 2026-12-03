@@ -358,7 +358,7 @@
     "opencivil/web/pfahldaten.py": "8793463d41b7",
     "opencivil/web/server.py": "68457855e765",
     "opencivil/web/setzungsdaten.py": "c8e0b5502a35",
-    "opencivil/web/speicher.py": "64b97bc14b50",
+    "opencivil/web/speicher.py": "47a9445ed1e3",
     "opencivil/web/systemkatalog.py": "82128d34f3c0",
     "opencivil/web/uebersetzt.py": "24187cc05d8c",
     "opencivil/web/umschlag.py": "b6ba95862f54",

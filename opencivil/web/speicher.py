@@ -61,7 +61,10 @@ gerechnet.
 from __future__ import annotations
 
 import json
-from typing import TYPE_CHECKING, Any, Callable, Dict, Generic, Mapping, Optional, Sequence, Tuple, TypeVar
+from typing import (
+    TYPE_CHECKING, Any, Callable, Dict, Generic, Iterable, Mapping, Optional, Sequence, Tuple,
+    TypeVar,
+)
 
 from opencivil.projekt import BAUTEILE
 
@@ -71,9 +74,14 @@ if TYPE_CHECKING:
 #: Was ein Speicher je Bauteil aufbewahrt -- eine Loesung oder Zeichendaten.
 T = TypeVar("T")
 
-#: Wie viele Bauteile hoechstens aufbewahrt werden. Ein Projekt mit mehr
-#: Platten als das laeuft nicht langsamer als ohne Speicher -- es gewinnt nur
-#: nichts mehr. Die Grenze ist gegen ein Gedaechtnis, das nie kleiner wird.
+#: Wie viele Bauteile ein Speicher wenigstens aufbewahrt -- und hoechstens,
+#: bis :meth:`Ergebnisspeicher.aufraeumen` ihn auf die Bauteile eines
+#: Projekts einstellt: dann haben alle Platz. Bis 2026-12-03 blieb es bei
+#: dieser Zahl, und ein Projekt mit mehr Bauteilen verdraengte bei jeder
+#: Rechnung eines das naechste und traf nie: «Jeder Nachweis einmal», 63
+#: Bauteile mit Nachweisen, rechnete warm 12.6 s statt 0.4 s (Benutzer:
+#: «So viele wie Bauteile»). Eine Grenze bleibt, gegen ein Gedaechtnis, das
+#: nie kleiner wird: was ein verlassenes Projekt zuruecklaesst.
 PLAETZE = 32
 
 
@@ -126,7 +134,7 @@ class Ergebnisspeicher(Generic[T]):
 
     def __init__(self, plaetze: int = PLAETZE) -> None:
         self._eintraege: Dict[Tuple[str, str], Tuple[str, T]] = {}
-        self._plaetze = plaetze
+        self._mindestens = self._plaetze = plaetze
         self.treffer = 0
         self.fehlgriffe = 0
 
@@ -140,19 +148,26 @@ class Ergebnisspeicher(Generic[T]):
 
     def merken(self, projekt: str, kennung: str, stempel: str, teil: T) -> None:
         platz = (projekt, kennung)
-        if platz in self._eintraege:
-            del self._eintraege[platz]
-        elif len(self._eintraege) >= self._plaetze:
-            # Der aelteste geht. Ein Wörterbuch behaelt seine Reihenfolge,
-            # also ist das der erste Schluessel.
+        self._eintraege.pop(platz, None)
+        # Die aeltesten gehen, bis er Platz hat -- nach einem grossen Projekt
+        # mehr als einer. Ein Woerterbuch behaelt seine Reihenfolge, also ist
+        # das der erste Schluessel.
+        while len(self._eintraege) >= self._plaetze:
             del self._eintraege[next(iter(self._eintraege))]
         self._eintraege[platz] = (stempel, teil)
 
-    def aufraeumen(self, projekt: str, kennungen) -> None:
-        """Eintraege zu geloeschten Bauteilen des Projekts wegwerfen -- die anderer Projekte bleiben."""
+    def aufraeumen(self, projekt: str, kennungen: Iterable[str]) -> None:
+        """
+        Stellt den Speicher auf die Bauteile ``kennungen`` des Projekts ein:
+        die Eintraege geloeschter wirft er weg -- die anderer Projekte
+        bleiben --, und er macht Platz fuer alle, nie fuer weniger, als er
+        bei seiner Geburt hatte. Wer ihn je Rechnung fuer alle Bauteile
+        fuellt, ruft das vorher; sonst verdraengte eines das andere.
+        """
         behalten = set(kennungen)
         for platz in [p for p in self._eintraege if p[0] == projekt and p[1] not in behalten]:
             del self._eintraege[platz]
+        self._plaetze = max(self._mindestens, len(behalten))
 
     def leeren(self) -> None:
         self._eintraege.clear()
@@ -169,7 +184,8 @@ class Befundvorrat:
     braucht (:attr:`~opencivil.projekt.aufbau.kern.Aufbau.vorrat`): aus
     ``speicher``, solange der Abdruck des Bauteils derselbe ist, sonst
     gerechnet und dort gemerkt. Die Beschreibung bildet er erst, wenn einer
-    fragt -- die meisten Projekte fragen nach keinem.
+    fragt -- die meisten Projekte fragen nach keinem --, und dann stellt er
+    auch den Speicher auf das Projekt ein (:meth:`Ergebnisspeicher.aufraeumen`).
     """
 
     def __init__(self, speicher: Ergebnisspeicher[Any], projekt: "Projekt") -> None:
@@ -180,6 +196,8 @@ class Befundvorrat:
     def __call__(self, kennung: str, rechnen: Callable[[], Any]) -> Any:
         if self._beschreibung is None:
             self._beschreibung = self._projekt.als_dict()
+            self._speicher.aufraeumen(self._projekt.name,
+                                      [e.kennung for e in self._projekt.bauteile()])
         stempel = abdruck_von(self._projekt, self._beschreibung, kennung)
         befund = self._speicher.hole(self._projekt.name, kennung, stempel)
         if befund is None:

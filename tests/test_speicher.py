@@ -14,6 +14,7 @@ import copy
 import dataclasses
 import json
 import unittest
+from unittest import mock
 
 from opencivil.core.rechenwerk import Loesung
 from opencivil.projekt import KnickEintrag, Projekt, QuerschnittEintrag
@@ -226,6 +227,18 @@ class TestWasUebernommenWird(unittest.TestCase):
         rechnen(beschreibung, frisch=False)
         self.assertEqual(dienst.SPEICHER.treffer, 0)
         self.assertEqual(dienst.SPEICHER.fehlgriffe, 9)
+
+    def test_mehr_bauteile_als_plaetze_werden_uebernommen(self):
+        """
+        Neun Bauteile in einem Speicher mit vier Plätzen: die Rechnung stellt
+        ihn auf das Projekt ein, und das zweite Mal kommen alle neun aus ihm.
+        """
+        beschreibung = projekt_mit_zwei_platten()
+        with mock.patch.object(dienst, "SPEICHER", speicher.Ergebnisspeicher(plaetze=4)):
+            rechnen(beschreibung, frisch=True)
+            dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+            rechnen(beschreibung, frisch=False)
+            self.assertEqual((dienst.SPEICHER.treffer, dienst.SPEICHER.fehlgriffe), (9, 0))
 
     def test_eine_geloeschte_platte_raeumt_ihren_platz(self):
         beschreibung = projekt_mit_zwei_platten()
@@ -508,6 +521,32 @@ class TestPlaetze(unittest.TestCase):
         self.assertEqual(s.belegt, 2)
         self.assertIsNone(s.hole("P", "q0", "a"))
         self.assertIsNotNone(s.hole("P", "q4", "a"))
+
+    def test_ein_projekt_hat_platz_fuer_alle_seine_bauteile(self):
+        """
+        Mehr Bauteile als Plätze: bis 2026-12-03 verdrängte eines das
+        andere, und eine Rechnung traf nie.
+        """
+        s = speicher.Ergebnisspeicher(plaetze=2)
+        kennungen = [f"q{i}" for i in range(5)]
+        s.aufraeumen("P", kennungen)
+        for kennung in kennungen:
+            s.merken("P", kennung, "a", Loesung())
+        self.assertEqual(s.belegt, 5)
+        self.assertTrue(all(s.hole("P", k, "a") is not None for k in kennungen))
+
+    def test_nach_einem_grossen_projekt_wird_er_wieder_klein(self):
+        """Ein kleines Projekt nimmt nur so viele Plätze, wie er bei der Geburt hatte."""
+        s = speicher.Ergebnisspeicher(plaetze=2)
+        gross = [f"q{i}" for i in range(5)]
+        s.aufraeumen("Gross", gross)
+        for kennung in gross:
+            s.merken("Gross", kennung, "a", Loesung())
+        s.aufraeumen("Klein", ["q1"])
+        s.merken("Klein", "q1", "a", Loesung())
+        self.assertEqual(s.belegt, 2)
+        self.assertIsNotNone(s.hole("Klein", "q1", "a"))
+        self.assertIsNotNone(s.hole("Gross", "q4", "a"))     # der jüngste bleibt
 
     def test_aufraeumen_laesst_die_anderen_projekte(self):
         """Eine gelöschte Platte im einen Projekt nimmt dem anderen seine nicht."""

@@ -1,5 +1,5 @@
 ---
-erzeugt: 59caf7dac8c1
+erzeugt: 901700a43f44
 art: modul
 tags: [modul]
 ---
@@ -137,10 +137,14 @@ def merken(self, projekt: str, kennung: str, stempel: str, teil: T) -> None
 #### Ergebnisspeicher.aufraeumen
 
 ```python
-def aufraeumen(self, projekt: str, kennungen) -> None
+def aufraeumen(self, projekt: str, kennungen: Iterable[str]) -> None
 ```
 
-Eintraege zu geloeschten Bauteilen des Projekts wegwerfen – die anderer Projekte bleiben.
+Stellt den Speicher auf die Bauteile `kennungen` des Projekts ein:
+die Eintraege geloeschter wirft er weg – die anderer Projekte
+bleiben –, und er macht Platz fuer alle, nie fuer weniger, als er
+bei seiner Geburt hatte. Wer ihn je Rechnung fuer alle Bauteile
+fuellt, ruft das vorher; sonst verdraengte eines das andere.
 
 #### Ergebnisspeicher.leeren
 
@@ -165,13 +169,14 @@ Woher der Aufbau einer Anfrage die Befunde nimmt, die er schon beim Bauen
 braucht ([[opencivil.projekt.aufbau.kern#Aufbau|vorrat]]): aus
 `speicher`, solange der Abdruck des Bauteils derselbe ist, sonst
 gerechnet und dort gemerkt. Die Beschreibung bildet er erst, wenn einer
-fragt – die meisten Projekte fragen nach keinem.
+fragt – die meisten Projekte fragen nach keinem –, und dann stellt er
+auch den Speicher auf das Projekt ein ([[opencivil.web.speicher#Ergebnisspeicher.aufraeumen|Ergebnisspeicher.aufraeumen]]).
 
 
 ## Konstanten
 
 - `T = TypeVar('T')` – Was ein Speicher je Bauteil aufbewahrt – eine Loesung oder Zeichendaten.
-- `PLAETZE = 32` – Wie viele Bauteile hoechstens aufbewahrt werden. Ein Projekt mit mehr Platten als das laeuft nicht langsamer als ohne Speicher – es gewinnt nur nichts mehr. Die Grenze ist gegen ein Gedaechtnis, das nie kleiner wird.
+- `PLAETZE = 32` – Wie viele Bauteile ein Speicher wenigstens aufbewahrt – und hoechstens, bis [[opencivil.web.speicher#Ergebnisspeicher.aufraeumen|Ergebnisspeicher.aufraeumen]] ihn auf die Bauteile eines Projekts einstellt: dann haben alle Platz. Bis 2026-12-03 blieb es bei dieser Zahl, und ein Projekt mit mehr Bauteilen verdraengte bei jeder Rechnung eines das naechste und traf nie: «Jeder Nachweis einmal», 63 Bauteile mit Nachweisen, rechnete warm 12.6 s statt 0.4 s (Benutzer: «So viele wie Bauteile»). Eine Grenze bleibt, gegen ein Gedaechtnis, das nie kleiner wird: was ein verlassenes Projekt zuruecklaesst.
 
 ## Braucht
 

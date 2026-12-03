@@ -1054,7 +1054,7 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       Erledigt (2026-12-03), so gewünscht: `BEFUNDE` im Dienst, der Aufbau
       fragt ihn über `Aufbau.vorrat`. Der Aufbau von «jeder Nachweis»
       dauert warm 178 statt 297 ms.
-- [ ] **Zwischenspeicher: 32 Plätze, und ein grosses Projekt trifft nie.**
+- [x] **Zwischenspeicher: 32 Plätze, und ein grosses Projekt trifft nie.**
       Der Dienst merkt sich je Bauteil seine Lösung (`SPEICHER` in
       `web/dienst.py`), höchstens 32, und wirft den ältesten hinaus. Hat
       ein Projekt mehr Bauteile – «Jeder Nachweis einmal» hat 63, die
@@ -1064,6 +1064,9 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       etwa dreimal so viel. Vorschlag: so viele Plätze, wie das Projekt
       Bauteile hat – die gelöschten räumt der Speicher schon weg. Frage an
       den Benutzer: so ändern?
+      Erledigt (2026-12-03), so gewünscht: so viele Plätze wie Bauteile,
+      nie weniger als 32. Warm 0.4 statt 12.6 s, auf der Seite 3.6 statt
+      25 s; der Speicher hält dafür 29 statt 6.5 MB.
 - [x] **Bericht: die Baustoffe stehen verstreut.** Ein Baustoff steht im
       Bericht dort, wo eine Rechnung ihn zum ersten Mal braucht. Im
       Startbeispiel kommen «Beton: C30/37» und «Betonstahl: B500B» nach

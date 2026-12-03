@@ -7,6 +7,31 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Der Speicher fasst das ganze Projekt
+
+Der Dienst merkt sich je Bauteil sein Ergebnis bis zur nächsten Rechnung,
+in höchstens 32 Plätzen; der älteste ging, wenn sie voll waren. Hatte ein
+Projekt mehr Bauteile, verdrängte bei jeder Rechnung eines das nächste,
+und keines kam je aus dem Speicher (Benutzer, 2026-12-03: «So viele wie
+Bauteile»).
+
+- **Beispiel:** «Jeder Nachweis einmal», 76 Bauteile mit den Sandboxen,
+  63 davon mit Nachweisen. Eine Rechnung ohne Änderung dauerte warm
+  12.6 s, auf der Seite 25 s. Jetzt 0.4 s, auf der Seite 3.6 s – dort bei
+  ausgeblendetem Browser gemessen, vorher und nachher gleich. Der Speicher
+  hält dafür 29 statt 6.5 MB.
+- **Wie:** `Ergebnisspeicher.aufraeumen` stellt den Speicher auf die
+  Bauteile eines Projekts ein: es wirft die gelöschten weg wie bisher und
+  macht Platz für alle übrigen, nie für weniger als bei seiner Geburt.
+  Wer einen Speicher je Rechnung für alle Bauteile füllt, ruft es vorher:
+  die Lösungen und die Spannungsbilder schon bisher, die Befunde beim
+  Bauen neu (`Befundvorrat`). Die Diagramme und die Lösungen ohne
+  Herleitung füllt eine Anfrage je Bauteil; sie behalten ihre 32 und 4.
+- **Zurück:** Nach einem grossen Projekt wird der Speicher wieder klein:
+  `merken` wirft die ältesten hinaus, bis er Platz hat, nicht nur einen.
+  Wer zwischen zwei grossen Projekten einer Mappe wechselt, rechnet nach
+  dem Wechsel einmal alles – wie vorher schon bei jedem.
+
 ## 2026-12-03 · Ein doppelter Materialname ohne Kennungen
 
 Heissen zwei Materialien gleich – das geht nur über eine Datei, das
