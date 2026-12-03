@@ -186,6 +186,11 @@ Vorschläge.
       die das Werkzeug rechnet; bei 0.2 m sind es 1250. Die Form wächst im
       Bild sichtbar, und «Anhalten» liest das Fachwerk jederzeit aus ihr.
       Vorschlag: 0.2 m; wer es feiner will, stellt 0.1 m. Vorläufig: 0.2 m.
+      Wohin die Zeit geht (gemessen am 2026-12-03): Ein Schritt bei 0.2 m
+      dauert ohne Browser 24 ms. Gut die Hälfte davon braucht die Zerlegung
+      der Steifigkeitsmatrix (`Zerlegung` in `stabwerk/matrix.py`). Einen
+      einfachen Weg, sie ohne fremde Pakete schneller zu machen, gibt es
+      nicht; kürzer würde es nur mit weniger Schritten.
 - [ ] **SIMP: «Zug nur waagrecht und senkrecht» nur bei der Ground
       Structure?** Die Form kennt keine Richtung des Zugs. Bei SIMP fehlt
       der Schalter; war er an, sagt ein grauer Satz, dass er nur bei der
@@ -1033,6 +1038,15 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       Spannungsbild, das Grau der Vergleichslinien (#8895a8, dreimal
       gleich), die Farben, mit denen ein Skript zeichnet (`zeichnen.js`).
       Vorschlag, falls es stört: eine Gruppe «Diagramme» im Stil.
+- [ ] **Bericht: die Baustoffe stehen verstreut.** Ein Baustoff steht im
+      Bericht dort, wo eine Rechnung ihn zum ersten Mal braucht. Im
+      Startbeispiel kommen «Beton: C30/37» und «Betonstahl: B500B» nach
+      der Platte, vor der Querschnittsanalyse. In «Jeder Nachweis einmal»
+      stehen die Baustoffe über den ganzen Bericht verteilt, der Spannstahl
+      und der Baustahl etwa erst nach mehreren Querschnittsanalysen.
+      Vorschlag: Alle Baustoffe, die der Bericht braucht, kommen nach vorn,
+      vor das erste Bauteil – wie in einer statischen Berechnung von Hand.
+      Frage an den Benutzer: so umstellen?
 - [x] **Meldungen als Hinweise: vier Kopien.** Seit 2026-11-27 macht
       `meldungshinweise` in `web/js/bausteine.js` aus den Meldungen des
       Kerns die Hinweise einer Karte (das Fachwerkmodell nimmt es). Dieselben
