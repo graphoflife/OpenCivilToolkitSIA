@@ -14,8 +14,8 @@
 .bs-linie { fill: none; stroke: var(--schrift-matt); stroke-width: 1.3; stroke-dasharray: 7 4; }
 .ist-fehler.bs-stab, .ist-fehler.bs-linie { stroke: var(--schlecht); }
 .bs-faser { stroke: var(--schrift-matt); stroke-width: 1; stroke-dasharray: 4 3; }
-.bs-gelenk { fill: #fff; stroke: var(--schrift); stroke-width: 1.4; }
-.bs-dreieck { fill: #fff; stroke: var(--schrift); stroke-width: 1.3; }
+.bs-gelenk { fill: var(--flaeche); stroke: var(--schrift); stroke-width: 1.4; }
+.bs-dreieck { fill: var(--flaeche); stroke: var(--schrift); stroke-width: 1.3; }
 .bs-boden { fill: none; stroke: var(--schrift); stroke-width: 1.3; }
 .bs-einspannung { fill: none; stroke: var(--schrift); stroke-width: 2.6; }
 .bs-schraffur { stroke: var(--schrift-matt); stroke-width: 1; }
@@ -29,7 +29,7 @@
 .bs-klein { stroke-width: 1; }
 .bs-lasttext {
   font-size: 11px; font-weight: 600; fill: var(--last);
-  paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round;
+  paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round;
 }
 /* Eine gewählte Last steht blau, wie jede Auswahl -- ihre Zahl behält den
    weissen Rand. */
@@ -43,7 +43,7 @@
 /* Im Raum: eine Kraft, die man von vorne sieht, als Kreis -- weiss gefüllt,
    damit der Punkt oder das Kreuz darin klar steht --, ein Moment als Pfeil
    mit zwei Spitzen. */
-.bs-blick { fill: #fff; stroke-width: 1.2; }
+.bs-blick { fill: var(--flaeche); stroke-width: 1.2; }
 .bs-momentpfeil { stroke-width: 1.5; }
 .bs-unbestimmt circle { fill: none; stroke: var(--warn); stroke-width: 1.6; stroke-dasharray: 2 2; }
 .bs-unbestimmt-text { font-size: 12px; font-weight: 700; fill: var(--warn); }
@@ -128,27 +128,27 @@
 .bs-d-flaeche { stroke: none; fill: var(--verlauf); fill-opacity: .18; }
 .bs-d-kurve { fill: none; stroke: var(--verlauf); stroke-width: 1.6; }
 .bs-d-verformt { fill: none; stroke: var(--blau); stroke-width: 2; }
-.bs-d-knoten { fill: #fff; stroke: var(--blau); stroke-width: 1.2; }
+.bs-d-knoten { fill: var(--flaeche); stroke: var(--blau); stroke-width: 1.2; }
 .bs-d-knoten.ist-unbestimmt { stroke: var(--warn); stroke-dasharray: 2 2; }
 .bs-d-text {
   font-size: 13px; fill: var(--schrift);
-  paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round;
+  paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round;
 }
 .bs-d-zusatz { fill: var(--schrift-matt); }
 /* Ein Extremwert: ein Punkt in der Farbe seiner Kurve, darunter klein die Stelle. */
-.bs-d-extrem { fill: var(--verlauf); stroke: #fff; stroke-width: 1.2; }
+.bs-d-extrem { fill: var(--verlauf); stroke: var(--flaeche); stroke-width: 1.2; }
 /* Über einem Diagramm im Raum die Wahl der Ansicht -- klein, im Kopf der Karte. */
 .bs-d-ansicht { min-height: 22px; }
 .bs-d-ansicht .schalter-halb { padding: 0 6px; font-size: 11px; letter-spacing: 0; white-space: nowrap; }
 .bs-d-stelle { font-size: 10.5px; fill: var(--schrift-matt); }
-.bs-d-marke { fill: var(--blau); stroke: #fff; stroke-width: 1.5; pointer-events: none; }
+.bs-d-marke { fill: var(--blau); stroke: var(--flaeche); stroke-width: 1.5; pointer-events: none; }
 /* Die Lagerkräfte grün -- nur ihre Striche: die Zahl behält ihren weissen
    Rand, sonst verschwimmt sie (bis 2026-10-24 bekam auch er die Farbe). Im
    verkleinerten Diagramm so gross wie dessen übrige Zahlen. */
-.bs-reaktion:not(text) { stroke: #16794a; }
+.bs-reaktion:not(text) { stroke: var(--lagerkraft); }
 .bs-diagramm .bs-lasttext { font-size: 13px; }
-.bs-reaktion.bs-spitze { fill: #16794a; }
-.bs-reaktion.bs-lasttext { fill: #16794a; }
+.bs-reaktion.bs-spitze { fill: var(--lagerkraft); }
+.bs-reaktion.bs-lasttext { fill: var(--lagerkraft); }
 .bs-zettel {
   position: absolute; z-index: 5; pointer-events: none; min-width: 150px; max-width: 240px;
   padding: 5px 8px; border: 1px solid var(--rand-stark); border-radius: 6px;
@@ -171,7 +171,7 @@
    gestrichelt, die Träger in der Farbe der Systeme. Ein Linienlager
    kräftig, eingespannt schraffiert, ohne vertikalen Halt strichpunktiert
    wie eine Symmetrieachse; eines, das nichts hält, fein gepunktet. */
-.dk-platte-flaeche { fill: #f6f7f9; stroke: none; }
+.dk-platte-flaeche { fill: var(--flaeche-bauteil); stroke: none; }
 .dk-platte { fill: none; stroke: var(--schrift); stroke-width: 1.6; stroke-linejoin: round; }
 .dk-anteil { stroke: none; fill-opacity: .5; }
 .dk-unterlage.ist-veraltet { opacity: .4; }
@@ -208,7 +208,7 @@
 .dk-stuetze.ist-fehler { fill: var(--schlecht); }
 .dk-name {
   font-size: 11px; fill: var(--schrift-matt); text-anchor: middle; dominant-baseline: middle;
-  paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none;
+  paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round; pointer-events: none;
 }
 .dk-name.ist-klein { font-size: 10px; text-anchor: start; }
 .dk-name.ist-links { text-anchor: end; }
@@ -221,12 +221,12 @@
    Verläufe der Linienlager dunkel und blass, daneben ihre Zahlen. Unter
    dem Bild die Skala der Farben. */
 .dk-zelle { stroke-width: .6; }
-.dk-extrem { stroke: #fff; stroke-width: 1.5; }
+.dk-extrem { stroke: var(--flaeche); stroke-width: 1.5; }
 .dk-extrem.ist-plus { fill: var(--feld-plus); }
 .dk-extrem.ist-minus { fill: var(--feld-minus); }
 .dk-extremtext, .dk-lagertext {
   font-size: 11.5px; font-weight: 600; fill: var(--schrift); dominant-baseline: middle;
-  paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none;
+  paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round; pointer-events: none;
 }
 .dk-lagerverlauf {
   fill: var(--schrift); fill-opacity: .12; stroke: var(--schrift); stroke-width: 1.2; stroke-linejoin: round;
@@ -262,7 +262,7 @@
    Löcher weiss und gestrichelt -- ihr Rand ist noch Material. Die Lager
    mit Dreieck und Grund, die Lasten als Pfeile in der Farbe der Lasten.
    Rot, was der Kern beanstandet. */
-.fw-scheibe-flaeche { fill: #f6f7f9; stroke: none; }
+.fw-scheibe-flaeche { fill: var(--flaeche-bauteil); stroke: none; }
 .fw-scheibe { fill: none; stroke: var(--schrift); stroke-width: 1.6; stroke-linejoin: round; }
 .fw-loch-flaeche { fill: var(--flaeche); stroke: none; }
 .fw-loch { fill: none; stroke: var(--schrift); stroke-width: 1.2; stroke-dasharray: 6 3; stroke-linejoin: round; }
@@ -455,17 +455,17 @@
 .gb-bild { display: block; width: 100%; height: auto; }
 .gb-text {
   font-size: 13px; fill: var(--schrift);
-  paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round;
+  paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round;
 }
 .gb-index { font-size: 10px; }
 .gb-zart { fill: var(--schrift-matt); }
 .gb-gelaende { fill: none; stroke: var(--schrift); stroke-width: 1.6; }
 .gb-schraffur { fill: none; stroke: var(--schrift-zart); stroke-width: 1; }
 .gb-fundament { fill: #dfe3e8; stroke: var(--schrift); stroke-width: 1.8; stroke-linejoin: round; }
-.gb-wasser { fill: none; stroke: #1c7ed6; stroke-width: 1.4; stroke-dasharray: 9 5; }
-.gb-wasser-kurz { stroke: #1c7ed6; stroke-width: 1.3; }
-.gb-wasserzeichen { fill: none; stroke: #1c7ed6; stroke-width: 1.3; }
-.gb-wassertext { fill: #1864ab; }
+.gb-wasser { fill: none; stroke: var(--wasser); stroke-width: 1.4; stroke-dasharray: 9 5; }
+.gb-wasser-kurz { stroke: var(--wasser); stroke-width: 1.3; }
+.gb-wasserzeichen { fill: none; stroke: var(--wasser); stroke-width: 1.3; }
+.gb-wassertext { fill: var(--wasser-tief); }
 .bo-absenkung { stroke-dasharray: 2 4; }
 .gb-gleitkoerper { fill: none; stroke: var(--system); stroke-width: 1.4; stroke-dasharray: 5 4; }
 .gb-hilfslinie { fill: none; stroke: var(--schrift-matt); stroke-width: 1; stroke-dasharray: 4 3; }
@@ -508,7 +508,7 @@
 .sz-flaeche { fill: rgba(112, 72, 232, .10); stroke: none; }
 .sz-linie { fill: none; stroke: var(--system); stroke-width: 1.8; }
 .sz-linientext { fill: var(--system); font-size: 12px; }
-.sz-punkt { fill: var(--system); stroke: #fff; stroke-width: 1.2; }
+.sz-punkt { fill: var(--system); stroke: var(--flaeche); stroke-width: 1.2; }
 .sz-punkttext { fill: var(--system); font-weight: 700; }
 
 /* Erdbeben: je Richtung die Ansicht mit den Kräften, auf jeder Decke ihre
@@ -523,7 +523,7 @@
 .eb-fuss { fill: var(--last); font-weight: 600; }
 .eb-teilnummer {
   font-size: 11px; font-weight: 700;
-  paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round;
+  paint-order: stroke; stroke: var(--flaeche); stroke-width: 3px; stroke-linejoin: round;
 }
 .eb-teile { border-collapse: collapse; font-size: 12px; margin-top: 6px; }
 .eb-teile th, .eb-teile td { padding: 2px 8px; text-align: right; white-space: nowrap; }
@@ -544,7 +544,7 @@
 /* Der Querschnitt (pf_querschnitt.js): die Wendel als Ring, so dick wie ihr
    Stab; gestrichelt der Durchmesser nach der Abrostung. */
 .pf-wendel { fill: none; stroke: var(--schrift); }
-.pf-abrostung { fill: none; stroke: #fff; stroke-width: 1.2; stroke-dasharray: 4 3; }
+.pf-abrostung { fill: none; stroke: var(--flaeche); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .pf-mantel { fill: rgba(112, 72, 232, .14); stroke: var(--system); stroke-width: 1.2; }
 .pf-widerstand { fill: var(--system); font-size: 12px; }
 .pf-spitze .gb-pfeil-schaft { stroke: var(--system); stroke-width: 1.6; }
@@ -569,13 +569,13 @@
 .ds-jenseits { fill: var(--flaeche-2); stroke: none; }
 .ds-rand { fill: none; stroke: var(--schrift); stroke-width: 1.8; }
 .ds-stuetze { fill: #dfe3e8; stroke: var(--schrift); stroke-width: 1.8; stroke-linejoin: round; }
-.ds-aussparung { fill: #fff; stroke: var(--schrift); stroke-width: 1.4; stroke-linejoin: round; }
+.ds-aussparung { fill: var(--flaeche); stroke: var(--schrift); stroke-width: 1.4; stroke-linejoin: round; }
 .ds-aussparung-kreuz { fill: none; stroke: var(--schrift-zart); stroke-width: 1; pointer-events: none; }
 .ds-schnitt { fill: none; stroke: var(--system); stroke-width: 2.2; stroke-linejoin: round; }
 .ds-schnitt-nicht { fill: none; stroke: var(--system); stroke-width: 1.2; stroke-dasharray: 5 4; opacity: .7; }
 .ds-achse { fill: none; stroke: var(--schrift-matt); stroke-width: 1.2; }
 .ds-leiste { fill: none; stroke: var(--schrift); stroke-width: 2.4; stroke-linecap: round; opacity: .55; }
-.ds-anker { fill: var(--schrift); stroke: #fff; stroke-width: .8; }
+.ds-anker { fill: var(--schrift); stroke: var(--flaeche); stroke-width: .8; }
 .ds-leiste.ds-nicht { opacity: .2; }
 .ds-anker.ds-nicht { fill: none; stroke: var(--schrift); stroke-width: 1; opacity: .5; }
 .ds-aussen { fill: none; stroke: var(--last); stroke-width: 1.8; stroke-linejoin: round; }

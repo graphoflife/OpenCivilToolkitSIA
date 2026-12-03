@@ -1020,6 +1020,19 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       je Aufbau (11 ms). Vorschlag: den Befund über Anfragen hinweg merken,
       unter dem Abdruck des Systems, wie `SPEICHER` in `web/dienst.py` –
       der Aufbau bekäme ihn vom Dienst. Vorläufig: wie es ist.
+- [ ] **Beton im Bild: fünf fast gleiche Grautöne.** Ein Querschnitt
+      zeichnet Beton in `--mat-beton` (#d8dde3), die Platte in #eceff4,
+      Fundament und Stütze in #dfe3e8, die Ansicht beim Durchstanzen in
+      #e9ecef, der Verpresskörper des Pfahls in #eceff2. Ein Ton für alle
+      wäre einheitlicher; die Bilder würden sich dabei um einen Hauch
+      ändern. Frage an den Benutzer: angleichen?
+- [ ] **Die Farben der Diagramme stehen im JavaScript.** Seit 2026-12-03
+      liest jedes Bild das Weiss, die Schrift, das Blau und den Beton aus
+      dem Stil (`stilfarbe`). Was keinen Namen im Stil hat, steht weiter je
+      Bild als Konstante: das Gitter, die Teilung, Zug und Druck im
+      Spannungsbild, das Grau der Vergleichslinien (#8895a8, dreimal
+      gleich), die Farben, mit denen ein Skript zeichnet (`zeichnen.js`).
+      Vorschlag, falls es stört: eine Gruppe «Diagramme» im Stil.
 - [x] **Meldungen als Hinweise: vier Kopien.** Seit 2026-11-27 macht
       `meldungshinweise` in `web/js/bausteine.js` aus den Meldungen des
       Kerns die Hinweise einer Karte (das Fachwerkmodell nimmt es). Dieselben

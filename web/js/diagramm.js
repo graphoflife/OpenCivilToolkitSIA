@@ -14,7 +14,7 @@
 
 import { achsenkreuz, legende, NR, strich } from './achsen.js';
 import { hakenSchalter } from './bausteine.js';
-import { el, svgEl } from './dom.js';
+import { el, stilfarbe, svgEl } from './dom.js';
 
 /** Farbe der zweiten Linie -- grün, wie für den Spannungsblock verlangt. */
 const GRUEN = '#16794a';
@@ -105,7 +105,7 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
   // Kurve
   daten.append(svgEl('polyline', {
     points: punkte.map((p) => `${x(p.eps).toFixed(2)},${y(p.sigma).toFixed(2)}`).join(' '),
-    fill: 'none', stroke: '#1f6feb', 'stroke-width': 2.2,
+    fill: 'none', stroke: stilfarbe('blau'), 'stroke-width': 2.2,
     'stroke-linejoin': 'round', 'stroke-linecap': 'round',
   }));
 
@@ -117,11 +117,11 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
     }));
     daten.append(svgEl('circle', {
       cx: x(marke.eps), cy: y(marke.sigma), r: 3.2,
-      fill: '#fff', stroke: '#1f6feb', 'stroke-width': 1.6,
+      fill: stilfarbe('flaeche'), stroke: stilfarbe('blau'), 'stroke-width': 1.6,
     }));
     const t = svgEl('text', {
       x: x(marke.eps), y: y(marke.sigma) + (marke.sigma < 0 ? 15 : -8),
-      'text-anchor': 'middle', 'font-size': 10.5, fill: '#0d4ba8', 'font-weight': 600,
+      'text-anchor': 'middle', 'font-size': 10.5, fill: stilfarbe('blau-tief'), 'font-weight': 600,
     });
     t.textContent = marke.text;
     daten.append(t);
@@ -142,7 +142,7 @@ export function kurveZeichnen(gesetz, { zeigeZweite = true, beiUmschalten } = {}
   return el('div.diagramm-huelle', {}, [
     svg,
     legende([
-      [strich('#1f6feb'), gesetz.titel],
+      [strich(stilfarbe('blau')), gesetz.titel],
       schalter,
       zeigeZweite && gesetz.zweite.beschreibung
         ? el('span', {

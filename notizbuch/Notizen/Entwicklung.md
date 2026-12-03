@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Aufräumen: Farben aus dem Stil
+
+Die Farben der Oberfläche haben Namen im Stil (`web/css/10-grundlage.css`),
+und `stilfarbe` in `dom.js` liest sie für die Bilder, die ihre Farbe als
+Attribut setzen. Trotzdem stand vieles noch als Zahl da: das Weiss unter
+Namen und Punkten 44-mal, die helle Fläche der Platte und der Scheibe
+doppelt, das Blau des Wassers und das Grün der Lagerkräfte je dreimal, in
+den Diagrammen die Schriftfarben und das Blau der Werkstoffkurve. Neu
+heissen `--flaeche-bauteil`, `--wasser`, `--wasser-tief` und
+`--lagerkraft`; das Weiss ist `--flaeche`, im Bild `stilfarbe('flaeche')`.
+Die Widerstandslinie v_Rd der Platte nimmt `MASSGEBEND` statt fünfmal
+dieselbe Zahl, die Schubwände im Schubfluss das Violett der Bügel.
+
+Auf der Seite ändert sich nichts: jeder Wert ist derselbe, im Browser
+an Platte, Querschnittsanalyse, Werkstoff, Balkensystem und Decke
+nachgezählt. Ein Test wacht, dass jeder Name, den eine Regel oder ein
+Bild liest, im Stil steht – ein falscher gäbe still eine schwarze Fläche.
+Was noch als Zahl im JavaScript steht und warum, sagt das [[TODO]].
+
 ## 2026-12-03 · Aufräumen: Zeichnen ohne Oberfläche an einer Stelle
 
 Decke, Mauerwerk, Fachwerkmodell und Böschung werden in der Ebene x, y in

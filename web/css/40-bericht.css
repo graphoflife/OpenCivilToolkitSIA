@@ -63,7 +63,7 @@
 .vorschau-bild {
   display: flex; align-items: center; justify-content: center;
   height: 70px; overflow: hidden; border-radius: 4px;
-  background: #fff; border: 1px solid var(--rand);
+  background: var(--flaeche); border: 1px solid var(--rand);
 }
 .vorschau-bild svg { display: block; width: 100%; height: 100%; pointer-events: none; }
 .vorschau-leer { font-size: 18px; color: var(--schrift-zart); }

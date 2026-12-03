@@ -1,6 +1,7 @@
 """Tests für den Rechendienst, den Server und die Brücke zu Pyodide."""
 
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -333,6 +334,23 @@ class TestBruecke(unittest.TestCase):
         for blatt in bruecke.stilblaetter():
             with self.subTest(blatt=blatt.name):
                 self.assertRegex(blatt.name, r"^\d\d-[a-z]+\.css$")
+
+    def test_jeder_name_aus_dem_stil_steht_dort(self):
+        """
+        Was eine Regel mit ``var(--name)`` nimmt und eine Zeichnung mit
+        ``stilfarbe('name')`` liest, steht im Stil -- oder das JavaScript
+        setzt es selbst, wie die Höhe des Zeichenfensters. Ein Name, den es
+        nirgends gibt, gäbe still nichts: eine schwarze Fläche, einen Strich,
+        der fehlt.
+        """
+        stil = "\n".join(b.read_text(encoding="utf-8") for b in bruecke.stilblaetter())
+        skripte = "\n".join(p.read_text(encoding="utf-8")
+                            for p in sorted((bruecke.WURZEL / "web" / "js").glob("*.js")))
+        bekannt = set(re.findall(r"(--[\w-]+)\s*:", stil)) | set(re.findall(r"'(--[\w-]+)'", skripte))
+        genommen = set(re.findall(r"var\((--[\w-]+)", stil))
+        gelesen = {f"--{name}" for name in re.findall(r"stilfarbe\('([\w-]+)'\)", skripte)}
+        self.assertGreater(len(gelesen), 5)
+        self.assertEqual(sorted((genommen | gelesen) - bekannt), [])
 
     def test_marken_schreiben_laesst_den_rest_der_seite(self):
         kopf = f"<head>\n  {bruecke.ANFANG}\n"

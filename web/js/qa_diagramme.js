@@ -41,7 +41,7 @@ import { karte, wahlSchalter } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import { mitTitel } from './cad_app.js';
 import {
-  el, leerzustand, svgEl, zahlfeld,
+  el, leerzustand, stilfarbe, svgEl, zahlfeld,
 } from './dom.js';
 import { aendern, ansichtVon, zustand } from './zustand.js';
 
@@ -51,7 +51,6 @@ const RAND = { oben: 22, rechts: 22, unten: 46, links: 74 };
 
 const ZUG = '#b8622a';
 const DRUCK = '#1f5fa8';
-const VIOLETT = '#8b5cf6';
 
 /** Die drei Grössen des Interaktionsdiagramms: Achsentitel, Einheit, Feld im Lastfall. */
 const GROESSE = {
@@ -152,7 +151,7 @@ function polygoneZeichnen(gruppe, zeichnung, bild) {
   for (const p of [...zeichnung.polygone].sort((a, b) => a.tiefe - b.tiefe)) {
     gruppe.append(svgEl('path', {
       d: pfad(bild, p.punkte),
-      fill: p.material ? '#dde2e8' : '#fff', stroke: '#7b8794', 'stroke-width': 1.2,
+      fill: p.material ? '#dde2e8' : stilfarbe('flaeche'), stroke: stilfarbe('beton'), 'stroke-width': 1.2,
       'stroke-dasharray': p.material ? null : '5 3',
     }));
   }
@@ -323,7 +322,7 @@ function bruchbild(daten, fall) {
   for (const zone of [...b.druckzone].sort((a, c) => a.tiefe - c.tiefe)) {
     g.append(svgEl('path', {
       d: pfad(bild, zone.punkte),
-      fill: zone.material ? 'rgba(31,95,168,.22)' : '#fff', stroke: 'none',
+      fill: zone.material ? 'rgba(31,95,168,.22)' : stilfarbe('flaeche'), stroke: 'none',
     }));
   }
   for (const l of z.flaechenlinien) {
@@ -334,16 +333,17 @@ function bruchbild(daten, fall) {
   if (b.nulllinie) {
     const [[x0, y0], [x1, y1]] = b.nulllinie.map(bild);
     g.append(svgEl('line', {
-      x1: x0, y1: y0, x2: x1, y2: y1, stroke: '#16202c', 'stroke-width': 1.6, 'stroke-dasharray': '8 4',
+      x1: x0, y1: y0, x2: x1, y2: y1, stroke: stilfarbe('schrift'), 'stroke-width': 1.6,
+      'stroke-dasharray': '8 4',
     }));
-    g.append(text(x1 + 4, y1 - 5, 'Nulllinie', { 'font-weight': 600, fill: '#16202c' }));
+    g.append(text(x1 + 4, y1 - 5, 'Nulllinie', { 'font-weight': 600, fill: stilfarbe('schrift') }));
   }
   for (const s of b.staebe) {
     const [x, y] = bild([s.y, s.z]);
     const gezogen = s.eps > 0;
     const kreis = svgEl('circle', {
       cx: x, cy: y, r: Math.max(2.6, (m * s.d) / 2),
-      fill: gezogen ? ZUG : '#fff', stroke: gezogen ? '#7a3d14' : DRUCK, 'stroke-width': 1.4,
+      fill: gezogen ? ZUG : stilfarbe('flaeche'), stroke: gezogen ? '#7a3d14' : DRUCK, 'stroke-width': 1.4,
     });
     const t = svgEl('title');
     t.textContent = `ε = ${s.eps.toFixed(2)} ‰ (${gezogen ? 'Zug' : 'Druck'})`;
@@ -391,7 +391,7 @@ function schubbild(daten, fall) {
       [w.von[0] + n[0], w.von[1] + n[1]], [w.bis[0] + n[0], w.bis[1] + n[1]],
       [w.bis[0] - n[0], w.bis[1] - n[1]], [w.von[0] - n[0], w.von[1] - n[1]],
     ];
-    const farbe = w.erfuellt !== false ? VIOLETT : urteilsfarbe(false);
+    const farbe = w.erfuellt !== false ? stilfarbe('beide') : urteilsfarbe(false);
     g.append(svgEl('path', {
       d: pfad(bild, ecken), fill: farbe, 'fill-opacity': 0.14, stroke: farbe, 'stroke-opacity': 0.6,
     }));
@@ -419,7 +419,7 @@ function schubbild(daten, fall) {
     const quer = [-richtung[1], richtung[0]];
     const t = text(mx + quer[0] * 14, my + quer[1] * 14 + 4, `${Math.abs(w.q).toFixed(1)}`, {
       'text-anchor': 'middle', 'font-weight': 600, fill: farbe,
-      'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3,
+      'paint-order': 'stroke', stroke: stilfarbe('flaeche'), 'stroke-width': 3,
     });
     g.append(t);
   }

@@ -31,7 +31,7 @@ import {
 } from './achsen.js';
 import { karte } from './bausteine.js';
 import { beschriftungenEntzerren } from './diagramm.js';
-import { el, svgEl } from './dom.js';
+import { el, stilfarbe, svgEl } from './dom.js';
 import { span } from './mathe.js';
 
 /** Dieselbe Grösse und derselbe Rand wie das M-N-Interaktionsdiagramm. */
@@ -54,7 +54,7 @@ const SCHRIFT = '#1a1f27';
 const SPIELRAUM = 1.25;
 
 /** Weiss hinterlegt, damit eine Zahl auch über einem Strich lesbar bleibt. */
-const HOF = { 'paint-order': 'stroke', stroke: '#fff', 'stroke-width': 3 };
+const hof = () => ({ 'paint-order': 'stroke', stroke: stilfarbe('flaeche'), 'stroke-width': 3 });
 
 /** Die Schrift der Zahlen und Namen im Diagramm -- wie im M-N-Diagramm. */
 const SCHRIFTGROESSE = 11;
@@ -82,7 +82,7 @@ function mitEinheit(wert, stellen, einheit) {
 /** Ein Text im Diagramm, als Formel gesetzt, mit weissem Hof. */
 function beschriftung(attribute, inhalt) {
   return formelText(svgEl('text', {
-    'font-size': SCHRIFTGROESSE, fill: SCHRIFT, ...HOF, ...attribute,
+    'font-size': SCHRIFTGROESSE, fill: SCHRIFT, ...hof(), ...attribute,
   }), inhalt);
 }
 
@@ -190,7 +190,7 @@ function hoehenfeld(bild, {
       x1: x(0), y1: y(lage.z), x2: x(wert), y2: y(lage.z), stroke: STAHL, 'stroke-width': 2.4,
     }));
     daten.append(mitTitel(svgEl('circle', {
-      cx: x(wert), cy: y(lage.z), r: 4.5, fill: STAHL, stroke: '#fff', 'stroke-width': 1.5,
+      cx: x(wert), cy: y(lage.z), r: 4.5, fill: STAHL, stroke: stilfarbe('flaeche'), 'stroke-width': 1.5,
     }), `${lage.name || `${lage.nummer}. Lage`} – ${lage.a_s.toFixed(0)} mm², z = ${lage.z.toFixed(0)} mm\n`
       + `ε = ${lage.eps.toFixed(3)} ‰, σ = ${lage.sigma.toFixed(0)} N/mm²\n`
       + `F = ${lage.kraft.toFixed(1)} kN`));
@@ -202,7 +202,8 @@ function hoehenfeld(bild, {
   const fuss = bild.flaeche[bild.flaeche.length - 1];
   for (const [p, wo] of [[kopf, raender[0]], [fuss, raender[1]]]) {
     daten.append(mitTitel(svgEl('circle', {
-      cx: x(hol(p)), cy: y(p.z), r: 3.5, fill: randfarbe(hol(p)), stroke: '#fff', 'stroke-width': 1.2,
+      cx: x(hol(p)), cy: y(p.z), r: 3.5, fill: randfarbe(hol(p)),
+      stroke: stilfarbe('flaeche'), 'stroke-width': 1.2,
     }), `${werkstoff} am Rand ${wo}: ${zahl(hol(p), stellen)} ${einheit}`));
   }
   anschreiben(daten, x, feld, [
@@ -336,7 +337,7 @@ function eckenAnschreiben(daten, feld, ecken) {
     }
     gesetzt.push(k);
     daten.append(mitTitel(svgEl('circle', {
-      cx: px, cy: py, r: 4.5, fill: '#fff', stroke: farbe, 'stroke-width': 2,
+      cx: px, cy: py, r: 4.5, fill: stilfarbe('flaeche'), stroke: farbe, 'stroke-width': 2,
     }), zeilen.map((z) => z.replace(/_\{([^}]*)\}/g, '_$1')).join('\n')));
     zeilen.forEach((zeile, i) => {
       daten.append(beschriftung({

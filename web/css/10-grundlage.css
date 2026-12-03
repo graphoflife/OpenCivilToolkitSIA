@@ -22,6 +22,10 @@
   --grund:        #eef1f5;
   --flaeche:      #ffffff;
   --flaeche-2:    #f2f5f9;
+  /* Ein Bauteil in der Ebene, von oben oder von vorn: die Platte einer
+     Decke, die Scheibe eines Fachwerkmodells. Hell, damit Lasten und Namen
+     darauf zu lesen sind. */
+  --flaeche-bauteil: #f6f7f9;
   /* Der Grund eines Panels: grau genug, dass es sich von der weissen Tafel
      abhebt und die weissen Karten darin hervortreten. */
   --panel:        #eceff4;
@@ -103,6 +107,12 @@
   --system:       #7048e8;
   /* Die Lasten im Balkensystem: kräftig, aber nicht das Rot eines Fehlers. */
   --last:         #c2410c;
+  /* Die Lagerkräfte in den Bildern der Schnittkräfte. */
+  --lagerkraft:   #16794a;
+  /* Das Wasser im Baugrund: der Spiegel blau, seine Schrift in der tiefen
+     Fassung. */
+  --wasser:       #1c7ed6;
+  --wasser-tief:  #1864ab;
 
   /* Die Tragrichtungen: x kräftig orange, y kräftig gelb -- so gelb, dass es
      auf Weiss noch zu sehen ist. Dieselben Farben an den Lagen, an den

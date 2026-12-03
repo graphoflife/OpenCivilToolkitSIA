@@ -277,7 +277,7 @@ export function querschnittZeichnen(eintrag, werte) {
 
   svg.append(svgEl('rect', {
     x: x(0), y: y(0), width: b * massstab, height: zeichenHoehe,
-    fill: '#eceff4', stroke: '#7b8794', 'stroke-width': 1.6,
+    fill: '#eceff4', stroke: stilfarbe('beton'), 'stroke-width': 1.6,
   }));
 
   // Dieselben Farben wie die Lagen in der Maske -- aus dem Stil. Die
@@ -285,6 +285,7 @@ export function querschnittZeichnen(eintrag, werte) {
   const farbe = { x: stilfarbe('richtung-x'), y: stilfarbe('richtung-y') };
   const schrift = { x: stilfarbe('richtung-x-tief'), y: stilfarbe('richtung-y-tief') };
   const violett = stilfarbe('beide');
+  const papier = stilfarbe('flaeche');
   const zettel = [];
   // Schon gezeichnete Stäbe, in Millimetern -- damit die nächste Reihe weiss,
   // wem sie ausweichen muss.
@@ -338,7 +339,7 @@ export function querschnittZeichnen(eintrag, werte) {
       gesetzt.push({ mm: stelle, y: y(z), r });
       svg.append(svgEl('circle', {
         cx: x(stelle), cy: y(z), r,
-        fill: farbe.x, stroke: '#fff', 'stroke-width': 0.6,
+        fill: farbe.x, stroke: papier, 'stroke-width': 0.6,
         opacity: bew.art === 'zulage' ? 0.75 : 1,
       }));
     }
@@ -393,22 +394,22 @@ export function querschnittZeichnen(eintrag, werte) {
   // Höhenmass links
   svg.append(svgEl('line', {
     x1: RAND.links - 16, y1: y(0), x2: RAND.links - 16, y2: y(h),
-    stroke: '#56657a', 'stroke-width': 1,
+    stroke: stilfarbe('schrift-matt'), 'stroke-width': 1,
   }));
   for (const [wert, text] of [[0, 'OK'], [h, 'UK']]) {
     svg.append(svgEl('line', {
       x1: RAND.links - 21, y1: y(wert), x2: RAND.links - 11, y2: y(wert),
-      stroke: '#56657a', 'stroke-width': 1,
+      stroke: stilfarbe('schrift-matt'), 'stroke-width': 1,
     }));
     const m = svgEl('text', {
       x: RAND.links - 25, y: y(wert) + 4, 'text-anchor': 'end',
-      'font-size': 10.5, fill: '#56657a',
+      'font-size': 10.5, fill: stilfarbe('schrift-matt'),
     });
     m.textContent = text;
     svg.append(m);
   }
   const masstext = svgEl('text', {
-    x: 14, y: RAND.oben + zeichenHoehe / 2, 'font-size': 11, fill: '#16202c',
+    x: 14, y: RAND.oben + zeichenHoehe / 2, 'font-size': 11, fill: stilfarbe('schrift'),
     'font-weight': 600, 'text-anchor': 'middle',
     transform: `rotate(-90 14 ${RAND.oben + zeichenHoehe / 2})`,
   });
@@ -417,7 +418,7 @@ export function querschnittZeichnen(eintrag, werte) {
 
   const breitentext = svgEl('text', {
     x: RAND.links + (b * massstab) / 2, y: HOEHE - 12,
-    'text-anchor': 'middle', 'font-size': 11, fill: '#16202c', 'font-weight': 600,
+    'text-anchor': 'middle', 'font-size': 11, fill: stilfarbe('schrift'), 'font-weight': 600,
   });
   breitentext.textContent = mass('b', eintrag.werte.b);
   svg.append(breitentext);
@@ -501,7 +502,7 @@ export function diagrammZeichnen(linie) {
     for (const p of massgebend.punkte) {
       const ecke = svgEl('circle', {
         cx: x(p.M), cy: y(p.N), r: 3, fill: MASSGEBEND,
-        stroke: '#fff', 'stroke-width': 1.2,
+        stroke: stilfarbe('flaeche'), 'stroke-width': 1.2,
       });
       const t = svgEl('title');
       t.textContent = `${p.name}\nM = ${masszahl(p.M, gM)}, N = ${masszahl(p.N, gN)}`;
@@ -548,7 +549,7 @@ export function diagrammZeichnen(linie) {
     // Erster Punkt: klein und hohl -- die Einwirkung vor der Verformung.
     daten.append(svgEl('circle', {
       cx: eins[0], cy: eins[1], r: 3.5,
-      fill: '#fff', stroke: farbe, 'stroke-width': 1.6,
+      fill: stilfarbe('flaeche'), stroke: farbe, 'stroke-width': 1.6,
     }));
 
     // Zweiter: gefüllte Raute, das ist die massgebende Einwirkung.
@@ -557,7 +558,7 @@ export function diagrammZeichnen(linie) {
       points: [[zwei[0], zwei[1] - s], [zwei[0] + s, zwei[1]],
         [zwei[0], zwei[1] + s], [zwei[0] - s, zwei[1]]]
         .map((q) => q.map((v) => v.toFixed(2)).join(',')).join(' '),
-      fill: farbe, stroke: '#fff', 'stroke-width': 2,
+      fill: farbe, stroke: stilfarbe('flaeche'), 'stroke-width': 2,
     });
     const kt = svgEl('title');
     kt.textContent =
@@ -571,7 +572,7 @@ export function diagrammZeichnen(linie) {
     // Dritter: der Widerstandspunkt, wie bei den Kombinationen hohl.
     daten.append(svgEl('circle', {
       cx: drei[0], cy: drei[1], r: 4.5,
-      fill: '#fff', stroke: farbe, 'stroke-width': 1.8,
+      fill: stilfarbe('flaeche'), stroke: farbe, 'stroke-width': 1.8,
     }));
 
     const marke = svgEl('text', {
@@ -653,7 +654,7 @@ export function querkraftkurveZeichnen(kurve) {
   for (const [m, text] of [[mMin, 'Zug oben'], [mMax, 'Zug unten']]) {
     const t = svgEl('text', {
       x: x(m / 2), y: feld.unten - 7, 'text-anchor': 'middle',
-      'font-size': 11, fill: '#8895a8',
+      'font-size': 11, fill: stilfarbe('schrift-zart'),
     });
     t.textContent = text;
     daten.append(t);
@@ -663,12 +664,12 @@ export function querkraftkurveZeichnen(kurve) {
   for (const ast of aeste) {
     daten.append(svgEl('line', {
       x1: x(ast.m_Rd), y1: feld.oben, x2: x(ast.m_Rd), y2: feld.unten,
-      stroke: '#1f5fa8', 'stroke-width': 1.4, 'stroke-dasharray': '4 4', opacity: .7,
+      stroke: MASSGEBEND, 'stroke-width': 1.4, 'stroke-dasharray': '4 4', opacity: .7,
     }));
     const marke = svgEl('text', {
       x: x(ast.m_Rd) + (ast.seite === 'unten' ? -6 : 6), y: feld.oben + 13,
       'text-anchor': ast.seite === 'unten' ? 'end' : 'start',
-      'font-size': 11, 'font-weight': 600, fill: '#1f5fa8',
+      'font-size': 11, 'font-weight': 600, fill: MASSGEBEND,
     });
     marke.textContent = `${kurve.m_name || 'm_Rd'} = ${masszahl(ast.m_Rd, gM)}`;
     daten.append(marke);
@@ -679,7 +680,7 @@ export function querkraftkurveZeichnen(kurve) {
       if (teil.length < 2) continue;
       daten.append(svgEl('polyline', {
         points: teil.map((p) => `${x(p.M_Ed).toFixed(2)},${y(p.v_Rd).toFixed(2)}`).join(' '),
-        fill: 'none', stroke: '#1f5fa8', 'stroke-width': 2.2,
+        fill: 'none', stroke: MASSGEBEND, 'stroke-width': 2.2,
         'stroke-linejoin': 'round', 'stroke-dasharray': gestrichelt ? '7 4' : null,
       }));
     }
@@ -700,14 +701,14 @@ export function querkraftkurveZeichnen(kurve) {
   for (const [p, name, oben] of marken) {
     daten.append(svgEl('circle', {
       cx: x(p.M_Ed), cy: y(p.v_Rd), r: 4,
-      fill: '#fff', stroke: '#1f5fa8', 'stroke-width': 2,
+      fill: stilfarbe('flaeche'), stroke: MASSGEBEND, 'stroke-width': 2,
     }));
     const rechts = x(p.M_Ed) > feld.links + (feld.rechts - feld.links) * 0.62;
     const t = svgEl('text', {
       x: x(p.M_Ed) + (rechts ? -8 : 8),
       y: y(p.v_Rd) + (oben ? -9 : 17),
       'text-anchor': rechts ? 'end' : 'start',
-      'font-size': 11, 'font-weight': 600, fill: '#1f5fa8',
+      'font-size': 11, 'font-weight': 600, fill: MASSGEBEND,
     });
     t.textContent = `${name} = ${masszahl(p.v_Rd, gv)}`;
     daten.append(t);
@@ -792,7 +793,7 @@ export function neigungskurveZeichnen(kurve) {
     x: x(kurve.alpha_min), y: feld.oben,
     width: Math.max(0, x(kurve.alpha_max) - x(kurve.alpha_min)),
     height: feld.unten - feld.oben,
-    fill: '#1f6feb', opacity: 0.05,
+    fill: stilfarbe('blau'), opacity: 0.05,
   }));
   for (const [a, text] of [[kurve.alpha_min, 'α_min'], [kurve.alpha_max, 'α_max']]) {
     daten.append(svgEl('line', {
@@ -835,7 +836,7 @@ export function neigungskurveZeichnen(kurve) {
   if (drin.length > 1) {
     daten.append(svgEl('polyline', {
       points: drin.map((p) => `${x(p.alpha).toFixed(2)},${y(p.V_Rd).toFixed(2)}`).join(' '),
-      fill: 'none', stroke: '#16202c', 'stroke-width': 3.2,
+      fill: 'none', stroke: stilfarbe('schrift'), 'stroke-width': 3.2,
       'stroke-linejoin': 'round', opacity: 0.85,
     }));
   }

@@ -285,12 +285,13 @@ export function bemessungspunkt(daten, {
       }),
       svgEl('circle', {
         cx: widerstand[0], cy: widerstand[1], r: 3.5,
-        fill: '#fff', stroke: farbe, 'stroke-width': 1.6, opacity: deckung,
+        fill: stilfarbe('flaeche'), stroke: farbe, 'stroke-width': 1.6, opacity: deckung,
       }),
     );
   }
   const kreis = svgEl('circle', {
-    cx: ein[0], cy: ein[1], r: 6, fill: farbe, stroke: '#fff', 'stroke-width': 2, opacity: deckung,
+    cx: ein[0], cy: ein[1], r: 6, fill: farbe, stroke: stilfarbe('flaeche'), 'stroke-width': 2,
+    opacity: deckung,
   });
   const hinweis = svgEl('title');
   hinweis.textContent = titel;
@@ -332,7 +333,7 @@ export function strich(farbe, { muster = null, breite = 2.2 } = {}) {
 
 /** Ein Punkt für die Legende: gefüllt, oder hohl wie ein Widerstand; `deckung` macht ihn blass. */
 export function punkt(farbe, { hohl = false, deckung = 1 } = {}) {
-  const stil = hohl ? { background: '#fff', border: `2px solid ${farbe}`, boxSizing: 'border-box' }
+  const stil = hohl ? { background: 'var(--flaeche)', border: `2px solid ${farbe}`, boxSizing: 'border-box' }
     : { background: farbe };
   return el('i', { style: { ...stil, opacity: String(deckung) } });
 }
