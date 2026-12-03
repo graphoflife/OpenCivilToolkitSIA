@@ -1,5 +1,5 @@
 ---
-erzeugt: 7dca1d36dc21
+erzeugt: 375e1a9d895d
 art: modul
 tags: [modul]
 ---
@@ -210,6 +210,7 @@ und mitgelesen werden.
 - `still: bool = False` – Ob dieses Urteil aus einem ausgeschalteten Nachweis stammt. Es zaehlt dann nicht in der Zusammenfassung und nicht im Gesamturteil – sichtbar wird es nur als Hinweis darunter, und auch nur, wenn es nicht aufgeht.
 - `raum: str = ''` – Namensraum des Nachweises, der dieses Urteil gefaellt hat. Wird von [[opencivil.core.nachweis#Nachweis.rechne|Nachweis.rechne]] gesetzt, nicht beim Erzeugen – so kann kein Nachweis ihn vergessen oder falsch angeben. Die Oberflaeche gruppiert danach; ohne ihn muesste sie aus dem Anzeigetext zurueckschliessen, welche Platte gemeint ist, und das geht schief, sobald zwei Platten dieselben Richtungen tragen.
 - `offen: bool = False` – Ob sich der Nachweis nicht fuehren liess: nichts steht gegeneinander, weil etwas fehlt ([[opencivil.core.nachweis#Konstanten|NICHT_FUEHRBAR]]) – kein Produkt passt in die Platte, auf der gezogenen Seite liegt keine Bewehrung. Ein offenes Urteil ist nicht erfuellt, aber auch nicht verfehlt: es steht grau, mit «–» statt des Grads, und zaehlt nicht zu den nicht erfuellten (Benutzer, 2026-11-27; bis dahin rot mit 0.00). Gesetzt von [[opencivil.core.nachweis#Nachweis.urteil|Nachweis.urteil]].
+- `ohne_nachweis: bool = False` – Ob es nichts nachzuweisen gab: nichts wirkt ein, oder nichts, was der Widerstand begrenzt – kein Druck beim Knicken ([[opencivil.core.nachweis#Konstanten|UNBESCHRAENKT]]). Der Satz dazu steht als [[opencivil.core.nachweis#NachweisUrteil|hinweis]] unter der Tabelle, «Keine Einwirkung → kein Nachweis.»; in ihr steht ein Strich statt des Grads und «kein Nachweis» statt «erfüllt», weder grün noch grau. Bis 2026-12-03 stand dort «∞» und «erfüllt», gegen die Regel vom 2026-11-19. Es zaehlt weiter als erfuellt: am Gesamturteil aendert es nichts. Gesetzt von [[opencivil.core.nachweis#Nachweis.urteil|Nachweis.urteil]].
 
 #### NachweisUrteil.meldenswert
 
@@ -245,7 +246,8 @@ Ob der Nachweis gefuehrt wurde und nicht aufgeht – rot; ein offener ist es nic
 def urteilswort(self) -> str
 ```
 
-«erfüllt», «nicht erfüllt» oder «nicht geführt» – an jeder Stelle dasselbe Wort.
+«erfüllt», «nicht erfüllt», «nicht geführt» oder «kein Nachweis» – an
+jeder Stelle dasselbe Wort.
 
 #### NachweisUrteil.gradtext
 
@@ -253,7 +255,8 @@ def urteilswort(self) -> str
 def gradtext(self, *, latex: bool=False) -> str
 ```
 
-Der Erfuellungsgrad als Text – siehe [[opencivil.core.wert#grad_als_text|grad_als_text]]; offen ein Strich.
+Der Erfuellungsgrad als Text – siehe [[opencivil.core.wert#grad_als_text|grad_als_text]]; offen
+und ohne Nachweis ein Strich.
 
 ### gesamturteil
 

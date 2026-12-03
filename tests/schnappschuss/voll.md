@@ -45063,9 +45063,9 @@ $$
 | Biegung und Normalkraft | Beulen | $M_{Rd} = 198.1\,\mathrm{kNm}$ | $M_{Ed} = 50.0\,\mathrm{kNm}$ | $3.96$ |
 | Biegung und Normalkraft | Druck | $N_{Rd}^{-} = -4943.2\,\mathrm{kN}$ | $N_{Ed} = -4000.0\,\mathrm{kN}$ | $1.24$ |
 | Querkraft | Feld | $V_{z,Rd} = 1636.8\,\mathrm{kN}$ | $V_{z,Ed} = 900.0\,\mathrm{kN}$ | $1.82$ |
-| Querkraft | Druck mit Biegung | – | – | $\infty$ |
-| Querkraft | Beulen | – | – | $\infty$ |
-| Querkraft | Druck | – | – | $\infty$ |
+| Querkraft | Druck mit Biegung | – | – | – |
+| Querkraft | Beulen | – | – | – |
+| Querkraft | Druck | – | – | – |
 | Knicken und Kippen | Feld | $M_{Rd} = 729.3\,\mathrm{kNm}$ | $M_{Ed} = 300.7\,\mathrm{kNm}$ | $2.43$ |
 | Knicken und Kippen | Druck mit Biegung | $M_{Rd} = 372.4\,\mathrm{kNm}$ | $M_{Ed} = 100.0\,\mathrm{kNm}$ | $3.72$ |
 | Knicken und Kippen | Beulen | $M_{Rd} = 32.3\,\mathrm{kNm}$ | $M_{Ed} = 30.0\,\mathrm{kNm}$ | $1.08$ |
@@ -45110,8 +45110,8 @@ $$
 | Schub und Torsion | Feld | $\tau_{Rd} = 1.18\,\mathrm{N}/\mathrm{mm}^{2}$ | $\tau_d = 0.94\,\mathrm{N}/\mathrm{mm}^{2}$ | $1.25$ |
 | Schub und Torsion | Druck mit Biegung | $\eta f_{v,d} = 1.44\,\mathrm{N}/\mathrm{mm}^{2}$ | $\tau_{z,d} = 0.70\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.05$ |
 | Schub und Torsion | Stoss | $\eta f_{v,d} = 2.02\,\mathrm{N}/\mathrm{mm}^{2}$ | $\tau_{tor,d} = 0.76\,\mathrm{N}/\mathrm{mm}^{2}$ | $2.66$ |
-| Schub und Torsion | Zug | – | – | $\infty$ |
-| Schub und Torsion | Druck | – | – | $\infty$ |
+| Schub und Torsion | Zug | – | – | – |
+| Schub und Torsion | Druck | – | – | – |
 | Knicken und Kippen | Stütze | $N_{K,z,Rd} = -346.1\,\mathrm{kN}$ | $N_{Ed} = -300.0\,\mathrm{kN}$ | $1.15$ |
 | Knicken und Kippen | Druck | $N_{K,z,Rd} = -346.1\,\mathrm{kN}$ | $N_{Ed} = -300.0\,\mathrm{kN}$ | $1.15$ |
 | Knicken und Kippen | Träger | $M_{y,Rd} = 76.5\,\mathrm{kNm}$ | $M_{y,Ed} = 40.0\,\mathrm{kNm}$ | $1.91$ |
@@ -45154,10 +45154,10 @@ $$
 | Biegung und Normalkraft | Zu viel Druck | $N_{pl,Rd}^{-} = -9752.7\,\mathrm{kN}$ | $N_{Ed} = -20000.0\,\mathrm{kN}$ | $0.49$ |
 | Querkraft | Feld | $V_{z,Rd} = 942.5\,\mathrm{kN}$ | $V_{z,Ed} = 150.0\,\mathrm{kN}$ | $6.28$ |
 | Querkraft | Stütze | $V_{z,Rd} = 942.5\,\mathrm{kN}$ | $V_{z,Ed} = 500.0\,\mathrm{kN}$ | $1.88$ |
-| Querkraft | Druck mit Biegung | – | – | $\infty$ |
-| Querkraft | Zug | – | – | $\infty$ |
-| Querkraft | Druck | – | – | $\infty$ |
-| Querkraft | Zu viel Druck | – | – | $\infty$ |
+| Querkraft | Druck mit Biegung | – | – | – |
+| Querkraft | Zug | – | – | – |
+| Querkraft | Druck | – | – | – |
+| Querkraft | Zu viel Druck | – | – | – |
 
 > **Hinweis:** Biegung und Normalkraft – Druck mit Biegung: x\_p/h liegt über 0.4, wo Figur 1 endet: dort rechnet das Werkzeug den Biegewiderstand nicht (nach Vorgabe, nicht nachgeschlagen).
 
@@ -45208,12 +45208,12 @@ $$
 | Verdübelung | Weit gespannt | $\eta = 1.143$ | $\eta_{min} = 1.000$ | $1.14$ |
 | Biegung und Normalkraft | Zug | $N_{pl,Rd}^{+} = 3096.1\,\mathrm{kN}$ | $N_{Ed} = 500.0\,\mathrm{kN}$ | $6.19$ |
 | Querkraft | Feld | $V_{z,Rd} = 834.3\,\mathrm{kN}$ | $V_{z,Ed} = 100.0\,\mathrm{kN}$ | $8.34$ |
-| Querkraft | Feld, zu wenig Dübel | – | – | $\infty$ |
+| Querkraft | Feld, zu wenig Dübel | – | – | – |
 | Querkraft | Stütze | $V_{z,Rd} = 834.3\,\mathrm{kN}$ | $V_{z,Ed} = 200.0\,\mathrm{kN}$ | $4.17$ |
-| Querkraft | Ohne Zahl | – | – | $\infty$ |
-| Querkraft | Ohne L\_e | – | – | $\infty$ |
-| Querkraft | Weit gespannt | – | – | $\infty$ |
-| Querkraft | Zug | – | – | $\infty$ |
+| Querkraft | Ohne Zahl | – | – | – |
+| Querkraft | Ohne L\_e | – | – | – |
+| Querkraft | Weit gespannt | – | – | – |
+| Querkraft | Zug | – | – | – |
 | Verbundstütze | Als Stütze | – | – | – |
 
 > **Hinweis:** Verdübelung – Ohne Zahl: Für diesen Lastfall fehlt noch die Zahl der Dübel bis zum Momentennullpunkt – Biegung und Normalkraft rechnen mit voller Verdübelung.
@@ -45304,7 +45304,7 @@ $$
 | Verbundstütze | Zweiachsig | $\alpha_M = 0.9$ | $\sum \frac{M_{Ed,II}}{\mu_d\, M_{pl,Rd}} = 0.792$ | $1.14$ |
 | Verbundstütze | Zentrisch | $N_{K,y,Rd} = -7839.7\,\mathrm{kN}$ | $N_{Ed} = -5000.0\,\mathrm{kN}$ | $1.57$ |
 | Verbundstütze | Um y gehalten | $N_{K,z,Rd} = -6557.5\,\mathrm{kN}$ | $N_{Ed} = -5000.0\,\mathrm{kN}$ | $1.31$ |
-| Verbundstütze | Ohne Druck | – | – | $\infty$ |
+| Verbundstütze | Ohne Druck | – | – | – |
 | Verbundstütze | Knicklänge zu lang | – | – | – |
 | Verbundstütze | Zu schlank | – | – | – |
 | Verbundstütze | Knickt aus | $N_{cr,eff,y} = -5577.5\,\mathrm{kN}$ | $N_{Ed} = -9000.0\,\mathrm{kN}$ | $0.62$ |
@@ -45385,10 +45385,10 @@ $$
 | Längsschub | Feld | $V_{L,Rd} = 30.0\,\mathrm{kN}$ | $V_{z,Ed} = 20.0\,\mathrm{kN}$ | $1.50$ |
 | Querkraft | Stütze ohne Bewehrung | $V_{Rd} = 45.3\,\mathrm{kN}$ | $V_{z,Ed} = 25.0\,\mathrm{kN}$ | $1.81$ |
 | Längsschub | Stütze ohne Bewehrung | $V_{L,Rd} = 30.0\,\mathrm{kN}$ | $V_{z,Ed} = 25.0\,\mathrm{kN}$ | $1.20$ |
-| Querkraft | Druck | – | – | $\infty$ |
-| Längsschub | Druck | – | – | $\infty$ |
-| Querkraft | Zug | – | – | $\infty$ |
-| Längsschub | Zug | – | – | $\infty$ |
+| Querkraft | Druck | – | – | – |
+| Längsschub | Druck | – | – | – |
+| Querkraft | Zug | – | – | – |
+| Längsschub | Zug | – | – | – |
 
 > **Hinweis:** Querkraft – Druck, Längsschub – Druck, Querkraft – Zug, Längsschub – Zug: Keine Einwirkung → kein Nachweis.
 
@@ -45430,8 +45430,8 @@ $$
 | Längsschub | Stütze | $V_{L,Rd} = 36.5\,\mathrm{kN}$ | $V_{z,Ed} = 30.0\,\mathrm{kN}$ | $1.22$ |
 | Querkraft | Feld | – | – | – |
 | Längsschub | Feld | $V_{L,Rd} = 36.5\,\mathrm{kN}$ | $V_{z,Ed} = 20.0\,\mathrm{kN}$ | $1.83$ |
-| Querkraft | Schief | – | – | $\infty$ |
-| Längsschub | Schief | – | – | $\infty$ |
+| Querkraft | Schief | – | – | – |
+| Längsschub | Schief | – | – | – |
 
 > **Hinweis:** Querkraft – Stütze, Querkraft – Feld: d\_p über 150 mm: für die Querkraft gilt SIA 262, das rechnet das Werkzeug für die Decke noch nicht.
 
@@ -45814,10 +45814,10 @@ $$
 | Normalkraftniveau | P2 – GZT Erdbeben | $n_{Rd} = 0.20$ | $n_d = 0.219$ | $0.91$ |
 | Normalkraftniveau | P3 – GZT Erdbeben | $n_{Rd} = 0.20$ | $n_d = 0.212$ | $0.94$ |
 | Normalkraftniveau | P4 – GZT Erdbeben | $n_{Rd} = 0.20$ | $n_d = 0.155$ | $1.29$ |
-| Rissbreite | P1 – GZG quasi-ständig | – | – | $\infty$ |
-| Rissbreite | P2 – GZG quasi-ständig | – | – | $\infty$ |
-| Rissbreite | P3 – GZG quasi-ständig | – | – | $\infty$ |
-| Rissbreite | P4 – GZG quasi-ständig | – | – | $\infty$ |
+| Rissbreite | P1 – GZG quasi-ständig | – | – | – |
+| Rissbreite | P2 – GZG quasi-ständig | – | – | – |
+| Rissbreite | P3 – GZG quasi-ständig | – | – | – |
+| Rissbreite | P4 – GZG quasi-ständig | – | – | – |
 | Mindestdicke | Wand | $t_w = 175\,\mathrm{mm}$ | $t_S = 150\,\mathrm{mm}$ | $1.17$ |
 | Überbindemass | Wand | $\ddot{u}_q = 60\,\mathrm{mm}$ | $\ddot{u}_{q,min} = 40\,\mathrm{mm}$ | $1.50$ |
 | Feuerwiderstand | P1 – GZG quasi-ständig | $t_w = 175\,\mathrm{mm}$ | $t_F = 115\,\mathrm{mm}$ | $1.52$ |
@@ -45874,7 +45874,7 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Normalkraft | P1 – GZT | $N_{xRd} = 630.0\,\mathrm{kN}$ | $N_{xd} = 180.7\,\mathrm{kN}$ | $3.49$ |
 | Normalkraft | P1 – GZT günstig | $N_{xRd} = 630.0\,\mathrm{kN}$ | $N_{xd} = 80.4\,\mathrm{kN}$ | $7.83$ |
-| Rissbreite | P1 – GZG quasi-ständig | – | – | $\infty$ |
+| Rissbreite | P1 – GZG quasi-ständig | – | – | – |
 | Mindestdicke | Wand | $t_w = 150\,\mathrm{mm}$ | $t_{min} = 115\,\mathrm{mm}$ | $1.30$ |
 | Überbindemass | Wand | $\ddot{u} = 150\,\mathrm{mm}$ | $\ddot{u}_{min} = 60\,\mathrm{mm}$ | $2.50$ |
 
@@ -45907,7 +45907,7 @@ $$
 | Normalkraft | P1 – GZT günstig | $N_{xRd} = 1249.5\,\mathrm{kN}$ | $N_{xd} = 73.9\,\mathrm{kN}$ | $16.90$ |
 | Normalkraft | P1 – GZT Wind | $N_{xRd} = 1249.5\,\mathrm{kN}$ | $N_{xd} = 92.4\,\mathrm{kN}$ | $13.52$ |
 | Querlast | P1 – GZT Wind | $p_{Rd} = 14.46\,\mathrm{kN}/\mathrm{m}^{2}$ | $p_d = 1.50\,\mathrm{kN}/\mathrm{m}^{2}$ | $9.64$ |
-| Rissbreite | P1 – GZG quasi-ständig | – | – | $\infty$ |
+| Rissbreite | P1 – GZG quasi-ständig | – | – | – |
 | Mindestdicke | Wand | $t_w = 175\,\mathrm{mm}$ | $t_{min} = 115\,\mathrm{mm}$ | $1.52$ |
 | Überbindemass | Wand | $\ddot{u}_q = 60\,\mathrm{mm}$ | $\ddot{u}_{q,min} = 40\,\mathrm{mm}$ | $1.50$ |
 | Deckeneinbindung | Wand | $a_D = 125\,\mathrm{mm}$ | $a_{D,min} = 120\,\mathrm{mm}$ | $1.04$ |

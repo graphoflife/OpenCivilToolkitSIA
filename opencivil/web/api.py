@@ -854,6 +854,8 @@ def zusammenfassungen(loesung: Loesung, aufbau: Aufbau) -> dict:
                     "zellen": [zelle_dict(c) for c in zellen],
                     "erfuellt": z.urteil.erfuellt,
                     "offen": z.urteil.offen,
+                    # Nichts nachzuweisen: neutral, der Satz steht darunter.
+                    "ohne_nachweis": z.urteil.ohne_nachweis,
                     "begruendung": z.urteil.begruendung,
                     # Nur was die Pruefung ausdruecklich meldet -- siehe
                     # NachweisUrteil.hinweis.

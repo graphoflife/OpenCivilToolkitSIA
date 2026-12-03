@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Ohne Einwirkung: ein Strich statt «∞, erfüllt»
+
+Ein Lastfall ohne Last – in der Querschnittsanalyse etwa «Leer» mit
+N = M = 0 – stand in der Zusammenfassung als «–  –  ∞  erfüllt», grün,
+und darunter der Satz «Keine Einwirkung → kein Nachweis.». Das widersprach
+der Regel vom 2026-11-19. Neu trägt das Urteil das Merkmal
+`ohne_nachweis` (gesetzt in `Nachweis.urteil`, wo nichts gegeneinander
+steht und doch nichts fehlt, `UNBESCHRAENKT`): in der Tabelle steht ein
+Strich, die Zeile ist weder grün noch grau, die Konsole schreibt «kein
+Nachweis»; der Satz darunter bleibt. Es zählt weiter als erfüllt, am
+Gesamturteil ändert sich nichts. Das gilt für jeden Nachweis, nicht nur
+für Biegung und Normalkraft: im Prüfprojekt 27 Zeilen, etwa die Querkraft
+in einem Lastfall nur mit Druck. Die Textfassung des Berichts schrieb dort
+bisher wörtlich «\infty». Die Zeichnung der Mauerwerkswand fragt dasselbe
+Merkmal statt eines unendlichen Grads.
+
 ## 2026-12-03 · Mauerwerk: die Werte des Gebrauchs über den Nachweisen
 
 Die Tabelle über den Nachweisen einer Wand zeigte nur die Bemessungswerte

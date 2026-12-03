@@ -199,8 +199,12 @@ def _groesse(wert: Optional[Wert]) -> Zelle:
 
 
 def _grad(urteil: NachweisUrteil) -> Zelle:
-    """Der Erfuellungsgrad -- liess sich der Nachweis nicht fuehren, ein Strich wie in _groesse."""
-    return urteil.gradtext() if urteil.offen else Mathe(urteil.gradtext(latex=True))
+    """
+    Der Erfuellungsgrad -- liess sich der Nachweis nicht fuehren oder gab es
+    nichts nachzuweisen, ein Strich wie in _groesse.
+    """
+    strich = urteil.offen or urteil.ohne_nachweis
+    return urteil.gradtext() if strich else Mathe(urteil.gradtext(latex=True))
 
 
 def nachweistabelle(bauteil: Bauteil) -> TabellenBlock:

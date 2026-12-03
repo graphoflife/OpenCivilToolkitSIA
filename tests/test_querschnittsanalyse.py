@@ -786,11 +786,27 @@ class TestFaelleOhneBruchzustand(unittest.TestCase):
         cls.faelle = {f["name"]: f for f in d.daten["diagramme"]["faelle"]}
 
     def test_ohne_einwirkung_steht_er_mit_seinem_satz_in_der_zusammenfassung(self):
+        """
+        Mit dem Satz darunter, und in der Zeile ein Strich statt «∞» und neutral
+        statt grün -- bis 2026-12-03 stand dort «∞, erfüllt». Erfüllt bleibt
+        er: das Gesamturteil zählt ihn mit.
+        """
         antwort = dienst.rechnen({"projekt": self.projekt})
-        zeilen = {z["bezeichnung"]: z for z in antwort["zusammenfassungen"]["a1"]["zeilen"]}
+        tabelle = antwort["zusammenfassungen"]["a1"]
+        zeilen = {z["bezeichnung"]: z for z in tabelle["zeilen"]}
         leer = zeilen["Biegung und Normalkraft – Leer"]
         self.assertTrue(leer["erfuellt"])
+        self.assertTrue(leer["ohne_nachweis"])
+        self.assertEqual(leer["zellen"][tabelle["grad_spalte"]], {"text": "–"})
         self.assertEqual(leer["hinweis"], "Keine Einwirkung → kein Nachweis.")
+        self.assertIn("Biegung und Normalkraft – Leer: Keine Einwirkung → kein Nachweis.",
+                      tabelle["hinweise"])
+        self.assertFalse(zeilen["Biegung und Normalkraft – Feld"]["ohne_nachweis"])
+
+    def test_in_der_konsole_kein_nachweis(self):
+        konsole = Projekt.aus_dict(self.projekt).rechnen().zusammenfassung()
+        zeile = next(z for z in konsole.splitlines() if " Leer " in z)
+        self.assertTrue(zeile.rstrip().endswith("–  kein Nachweis"), zeile)
 
     def test_das_diagramm_sagt_den_satz_statt_eines_grades(self):
         self.assertEqual(self.faelle["Leer"]["hinweis"], "Keine Einwirkung → kein Nachweis.")

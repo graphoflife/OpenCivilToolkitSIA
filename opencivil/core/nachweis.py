@@ -331,6 +331,18 @@ class NachweisUrteil:
     bis dahin rot mit 0.00). Gesetzt von :meth:`Nachweis.urteil`.
     """
 
+    ohne_nachweis: bool = False
+    """
+    Ob es nichts nachzuweisen gab: nichts wirkt ein, oder nichts, was der
+    Widerstand begrenzt -- kein Druck beim Knicken (:data:`UNBESCHRAENKT`).
+    Der Satz dazu steht als :attr:`hinweis` unter der Tabelle, «Keine
+    Einwirkung → kein Nachweis.»; in ihr steht ein Strich statt des Grads
+    und «kein Nachweis» statt «erfüllt», weder grün noch grau. Bis
+    2026-12-03 stand dort «∞» und «erfüllt», gegen die Regel vom 2026-11-19.
+    Es zaehlt weiter als erfuellt: am Gesamturteil aendert es nichts.
+    Gesetzt von :meth:`Nachweis.urteil`.
+    """
+
     @property
     def meldenswert(self) -> bool:
         """
@@ -354,14 +366,22 @@ class NachweisUrteil:
 
     @property
     def urteilswort(self) -> str:
-        """«erfüllt», «nicht erfüllt» oder «nicht geführt» -- an jeder Stelle dasselbe Wort."""
+        """
+        «erfüllt», «nicht erfüllt», «nicht geführt» oder «kein Nachweis» -- an
+        jeder Stelle dasselbe Wort.
+        """
         if self.offen:
             return "nicht geführt"
+        if self.ohne_nachweis:
+            return "kein Nachweis"
         return "erfüllt" if self.erfuellt else "nicht erfüllt"
 
     def gradtext(self, *, latex: bool = False) -> str:
-        """Der Erfuellungsgrad als Text -- siehe :func:`grad_als_text`; offen ein Strich."""
-        if self.offen:
+        """
+        Der Erfuellungsgrad als Text -- siehe :func:`grad_als_text`; offen
+        und ohne Nachweis ein Strich.
+        """
+        if self.offen or self.ohne_nachweis:
             return r"\text{–}" if latex else "–"
         return grad_als_text(self.erfuellungsgrad.si, self.erfuellt, latex=latex)
 
@@ -501,7 +521,8 @@ class Nachweis(Berechnung):
             ziel=ziel.id, fall=fall, art=art or self.ART, langname=langname,
             begruendung=begruendung, hinweis=hinweis,
             einwirkung=ausgang.einwirkung, widerstand=ausgang.widerstand, still=still,
-            offen=ohne_vergleich and not ausgang.erfuellt and ausgang.offen)
+            offen=ohne_vergleich and not ausgang.erfuellt and ausgang.offen,
+            ohne_nachweis=ohne_vergleich and ausgang.erfuellt)
 
     @staticmethod
     def teilurteile(

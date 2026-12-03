@@ -1,5 +1,5 @@
 ---
-erzeugt: 72cfee622c52
+erzeugt: 276880f7df96
 art: modul
 tags: [modul]
 ---
@@ -134,7 +134,8 @@ Feste Stellenzahl – in einer Spalte steht immer dieselbe Groesse.
 def _grad(urteil: NachweisUrteil) -> Zelle
 ```
 
-Der Erfuellungsgrad – liess sich der Nachweis nicht fuehren, ein Strich wie in _groesse.
+Der Erfuellungsgrad – liess sich der Nachweis nicht fuehren oder gab es
+nichts nachzuweisen, ein Strich wie in _groesse.
 
 ### nachweistabelle
 

@@ -21,7 +21,6 @@ In m, wie im Zeichenfenster; die ueblichen Dicken in mm, wie das Feld.
 
 from __future__ import annotations
 
-import math
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.nachweis import OHNE_EINWIRKUNG, Nachweis, NachweisUrteil
@@ -71,7 +70,7 @@ def _massgebend(liste: Sequence[Tuple[NachweisUrteil, Stelle]]) -> Dict[str, str
     """Das Urteil, das an einem Ort gilt -- siehe :func:`urteile`."""
     u, s = min(liste, key=lambda e: (0 if e[0].verfehlt else 1 if e[0].offen else 2,
                                       e[0].erfuellungsgrad.si))
-    if not u.offen and not math.isfinite(u.erfuellungsgrad.si):
+    if u.ohne_nachweis:
         return {"zustand": "ohne", "grad": "", "titel": OHNE_EINWIRKUNG}
     wo = f" – {s.kombination}" if s.kombination else ""
     return {"zustand": "verfehlt" if u.verfehlt else "offen" if u.offen else "erfuellt",

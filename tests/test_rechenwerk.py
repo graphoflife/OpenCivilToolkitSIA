@@ -877,7 +877,8 @@ class TestNachweis(unittest.TestCase):
         """
         Grau mit Strich statt rot mit 0.00 (Benutzer, 2026-11-27): wo etwas
         fehlt, ist nichts falsch -- nachgewiesen ist es aber auch nicht. Ohne
-        Einwirkung (unbeschränkt) ist ein Nachweis erfüllt, nicht offen.
+        Einwirkung (unbeschränkt) ist ein Nachweis erfüllt, nicht offen; er
+        heisst «kein Nachweis», mit einem Strich statt «∞» (2026-12-03).
         """
         d_leer = grad_def("n.leer.grad", r"\alpha_{eff}", "Erfüllungsgrad")
         d_frei = grad_def("n.frei.grad", r"\alpha_{eff}", "Erfüllungsgrad")
@@ -895,7 +896,8 @@ class TestNachweis(unittest.TestCase):
         self.assertEqual((leer.offen, leer.verfehlt, leer.erfuellt), (True, False, False))
         self.assertEqual((leer.gradtext(), leer.gradtext(latex=True), leer.urteilswort),
                          ("–", r"\text{–}", "nicht geführt"))
-        self.assertEqual((frei.offen, frei.erfuellt, frei.urteilswort), (False, True, "erfüllt"))
+        self.assertEqual((frei.offen, frei.erfuellt, frei.ohne_nachweis, frei.urteilswort,
+                          frei.gradtext()), (False, True, True, "kein Nachweis", "–"))
         self.assertFalse(loesung.alle_nachweise_erfuellt)
         self.assertEqual(gesamturteil(loesung.gefuehrte_urteile),
                          "Nicht alle Nachweise liessen sich führen; die übrigen sind erfüllt.")

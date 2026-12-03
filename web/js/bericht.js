@@ -533,7 +533,7 @@ function augentabelle(tabelle, verfolgen, augenTitel) {
   }, [augenbild()])]);
 
   const urteil = (zeile) => {
-    if (zeile.erfuellt === undefined) return '';
+    if (zeile.erfuellt === undefined || zeile.ohne_nachweis) return '';
     if (zeile.offen) return 'ist-offen';
     return zeile.erfuellt ? 'ist-gut' : 'ist-schlecht';
   };
