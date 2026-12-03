@@ -141,6 +141,23 @@ class Gebrauchsfall:
         return kennung_aus(self.name)
 
 
+def aus_der_tragsicherheit(anteil: float) -> str:
+    """
+    Was hinter einem Lastfall «Feld (70 %)» steckt -- eine Annahme, die der
+    Bericht nennt, wo solche Fälle laut mitrechnen (Benutzer, 2026-12-03:
+    70 % und 60 % bleiben, aber ausdrücklich). SIA 260:2013, 4.4.4.4 an der
+    Textschicht des Scans geprüft; die Zahlen des Beispiels mit γ_G = 1.35,
+    γ_Q = 1.5 und ψ für Wohnen, wie im TODO hergeleitet.
+    """
+    return (f"Die Lastfälle mit «({anteil:g} %)» im Namen sind die Kombinationen der "
+            f"Tragsicherheit mit {anteil:g} % ihrer Schnittgrössen – eine Annahme des "
+            "Werkzeugs, keine Kombination nach SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt "
+            "der Anteil von Eigenlast, Nutzlast und ihren Beiwerten ψ ab (Anhang A, Tabelle 2): "
+            "mit γ_G = 1.35 und γ_Q = 1.5 etwa bei Wohnen, g = 5 und q = 2 kN/m², 62 % häufig "
+            "und 57 % quasi-ständig, unter Eigenlast allein 74 %. Der Anteil lässt sich je "
+            "Bauteil ändern; eigene Gebrauchsfälle stehen daneben.")
+
+
 # ===========================================================================
 # Was jede Stahlspannung festlegt
 # ===========================================================================
@@ -582,6 +599,7 @@ class Spannungsbegrenzung(Teilnachweis):
         grenze: Type[Spannungsgrenze],
         anforderung: Rissanforderung,
         wahl: Rechenwahl = VORGABE,
+        anteil: Optional[float] = None,
     ) -> None:
         if not faelle:
             raise ValueError("Ohne Lastfall gibt es nichts zu begrenzen.")
@@ -591,6 +609,9 @@ class Spannungsbegrenzung(Teilnachweis):
         self.grenze = grenze
         self.anforderung = anforderung
         self.wahl = wahl
+        #: Mit welchem Anteil in % Fälle aus der Tragsicherheit laut
+        #: mitrechnen -- ``None``, wo keiner es tut. Die Herleitung nennt ihn.
+        self.anteil = anteil
 
         basis = ort.basis(grenze)
         self.d_ausnutzung: Dict[str, WertDef] = {
@@ -707,6 +728,8 @@ class Spannungsbegrenzung(Teilnachweis):
         g, ort, wahl = self.grenze, self.ort, self.wahl
         p.titel(f"Stahlspannung unter {g.einwirkung} Einwirkung{ort.titelzusatz}")
         p.erklaerung(f"{g.einleitung} {ort.messung}")
+        if self.anteil is not None:
+            p.annahme(aus_der_tragsicherheit(self.anteil))
         phi = protokoll_rechenwahl(p, wahl, self.id, ort.baustoffe)
         ort.protokoll_vor_den_grenzen(p, e, zustand, wahl, phi, self.id)
         grenzen = g.bestimmen(ort, zustand, e, p, self.anforderung, self.id)

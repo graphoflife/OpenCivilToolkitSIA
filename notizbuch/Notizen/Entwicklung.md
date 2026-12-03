@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · 70 % und 60 % stehen als Annahme in der Herleitung
+
+Die Gebrauchsfälle aus der Tragsicherheit, «Feld (70 %)» und «Feld
+(60 %)», nehmen einen festen Anteil der Kombination. Nach SIA 260:2013,
+4.4.4.4 hängt er von Eigenlast, Nutzlast und ψ ab: bei Wohnen etwa 62 % und
+57 %, unter Eigenlast allein 74 % – 60 % liegen dort zu tief. Der Benutzer
+hat entschieden (2026-12-03): die Anteile bleiben, der Bericht nennt sie
+ausdrücklich.
+
+- **Wo:** am Anfang jeder Stahlspannung, in der solche Fälle laut
+  mitrechnen, eine Annahme (`aus_der_tragsicherheit`): was der Anteil ist,
+  dass er keine Kombination der Norm ist, ein Beispiel mit den Zahlen nach
+  SIA 260, und dass er sich je Bauteil ändern lässt. Platte und
+  gezeichneter Querschnitt teilen den Nachweis, also beide.
+- **Still bleibt still:** rechnen die Fälle nur leise mit, steht keine
+  Annahme da – sie stehen dann auch nicht in der Tabelle.
+- Den Anteil reicht `_gebrauchsfaelle` mit den Fällen an den Nachweis,
+  dort, wo auch entschieden wird, welche Fälle laut sind.
+
 ## 2026-12-03 · Grundbruch: γ_R als Feld, Vorgabe 1.2
 
 SIA 267:2013 teilt den Grundbruch- und den Gleitwiderstand durch γ_R, in

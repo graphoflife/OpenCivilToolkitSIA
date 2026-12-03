@@ -1,5 +1,5 @@
 ---
-erzeugt: 666bdfbd80e8
+erzeugt: 57bd900d28bf
 art: modul
 tags: [modul]
 ---
@@ -121,6 +121,18 @@ seinen [[opencivil.querschnitt.analyse#Lastfall|Lastfall]].
 @property
 def kennung(self) -> str
 ```
+
+### aus_der_tragsicherheit
+
+```python
+def aus_der_tragsicherheit(anteil: float) -> str
+```
+
+Was hinter einem Lastfall «Feld (70 %)» steckt – eine Annahme, die der
+Bericht nennt, wo solche Fälle laut mitrechnen (Benutzer, 2026-12-03:
+70 % und 60 % bleiben, aber ausdrücklich). SIA 260:2013, 4.4.4.4 an der
+Textschicht des Scans geprüft; die Zahlen des Beispiels mit γ_G = 1.35,
+γ_Q = 1.5 und ψ für Wohnen, wie im TODO hergeleitet.
 
 ### protokoll_festlegungen
 

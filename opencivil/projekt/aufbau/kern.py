@@ -778,12 +778,13 @@ def spannungsnachweise(eintrag, ort: Stahlspannungsort, kombinationen: Sequence[
             ("spannung", eintrag.haeufig, GrenzeGegenFliessen)):
         if not grenze.gilt_bei(eintrag.rissanforderung):
             continue
-        faelle, laute = _gebrauchsfaelle(kombinationen, liste, fall)
+        faelle, laute, anteil = _gebrauchsfaelle(kombinationen, liste, fall)
         if not faelle:
             continue
         spannung = Spannungsbegrenzung(ort, faelle, grenze=grenze,
                                        anforderung=eintrag.rissanforderung,
-                                       wahl=liste.wahl.wahl(stoffe_von(aufbau, ort.baustoffe)))
+                                       wahl=liste.wahl.wahl(stoffe_von(aufbau, ort.baustoffe)),
+                                       anteil=anteil)
         spannung.stillstellen([f.name for f in faelle], laute)
         aufbau.eintragen(teil, f"{praefix}{feld}", kennung, spannung)
 
@@ -791,9 +792,11 @@ def spannungsnachweise(eintrag, ort: Stahlspannungsort, kombinationen: Sequence[
 def _gebrauchsfaelle(
     kombinationen: Sequence[Any], liste: Gebrauchsliste,
     fall: Callable[[str, Any, float], Any],
-) -> Tuple[List[Any], List[str]]:
+) -> Tuple[List[Any], List[str], Optional[float]]:
     """
-    Die Lastfaelle eines Stahlspannungsnachweises -- und welche laut sind.
+    Die Lastfaelle eines Stahlspannungsnachweises -- welche laut sind, und
+    mit welchem Anteil abgeleitete laut mitrechnen (sonst ``None``): den
+    nennt die Herleitung als Annahme.
 
     Einmal fuer die haeufigen, einmal fuer die quasi-staendigen; beide
     Listen werden gleich gebildet und unterscheiden sich nur im Anteil.
@@ -835,7 +838,8 @@ def _gebrauchsfaelle(
     laute = [f.name for f in eigen]
     if liste.aus_tragsicherheit:
         laute += [f.name for f in abgeleitet]
-    return abgeleitet + eigen, laute
+    anteil = liste.anteil if liste.aus_tragsicherheit and abgeleitet else None
+    return abgeleitet + eigen, laute, anteil
 
 
 def knickfall(k: KnickEintrag, klasse: type = Knickfall, **mehr: Any) -> Knickfall:

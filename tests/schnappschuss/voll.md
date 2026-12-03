@@ -1383,6 +1383,8 @@ Massgebend: 3. Lage (kleinster Erfüllungsgrad).
 
 ### Stahlspannung unter quasi-ständiger Einwirkung – x-Richtung
 
+> **Annahme:** Die Lastfälle mit «(60 %)» im Namen sind die Kombinationen der Tragsicherheit mit 60 % ihrer Schnittgrössen – eine Annahme des Werkzeugs, keine Kombination nach SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt der Anteil von Eigenlast, Nutzlast und ihren Beiwerten ψ ab (Anhang A, Tabelle 2): mit γ\_G = 1.35 und γ\_Q = 1.5 etwa bei Wohnen, g = 5 und q = 2 kN/m², 62 % häufig und 57 % quasi-ständig, unter Eigenlast allein 74 %. Der Anteil lässt sich je Bauteil ändern; eigene Gebrauchsfälle stehen daneben.
+
 **Rechenwahl**
 
 $$
@@ -1582,6 +1584,8 @@ $$
 $$
 
 ### Stahlspannung unter häufiger Einwirkung – x-Richtung
+
+> **Annahme:** Die Lastfälle mit «(70 %)» im Namen sind die Kombinationen der Tragsicherheit mit 70 % ihrer Schnittgrössen – eine Annahme des Werkzeugs, keine Kombination nach SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt der Anteil von Eigenlast, Nutzlast und ihren Beiwerten ψ ab (Anhang A, Tabelle 2): mit γ\_G = 1.35 und γ\_Q = 1.5 etwa bei Wohnen, g = 5 und q = 2 kN/m², 62 % häufig und 57 % quasi-ständig, unter Eigenlast allein 74 %. Der Anteil lässt sich je Bauteil ändern; eigene Gebrauchsfälle stehen daneben.
 
 **Rechenwahl**
 
@@ -8381,6 +8385,8 @@ $$
 Massgebend: Zug oben (kleinster Erfüllungsgrad).
 
 ### Stahlspannung unter quasi-ständiger Einwirkung
+
+> **Annahme:** Die Lastfälle mit «(60 %)» im Namen sind die Kombinationen der Tragsicherheit mit 60 % ihrer Schnittgrössen – eine Annahme des Werkzeugs, keine Kombination nach SIA 260:2013 (4.4.4.4, (21), (22)). Dort hängt der Anteil von Eigenlast, Nutzlast und ihren Beiwerten ψ ab (Anhang A, Tabelle 2): mit γ\_G = 1.35 und γ\_Q = 1.5 etwa bei Wohnen, g = 5 und q = 2 kN/m², 62 % häufig und 57 % quasi-ständig, unter Eigenlast allein 74 %. Der Anteil lässt sich je Bauteil ändern; eigene Gebrauchsfälle stehen daneben.
 
 **Rechenwahl**
 

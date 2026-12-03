@@ -231,6 +231,26 @@ class TestStahlspannung(unittest.TestCase):
         # Bei normaler Anforderung ist die Grenze f_yk.
         self.assertAlmostEqual(urteil.widerstand.groesse.si, F_YK, delta=1.0)
 
+    def test_die_herleitung_nennt_den_anteil(self):
+        """
+        Rechnen Fälle aus der Tragsicherheit laut mit, nennt die Herleitung
+        ihren Anteil als Annahme -- keine Kombination nach SIA 260
+        (Benutzer, 2026-12-03). Still bleibt sie still.
+        """
+        from opencivil.core.protokoll import HinweisArt, HinweisBlock
+
+        def annahmen(loesung):
+            return [b.text for b in loesung.protokoll.bloecke
+                    if isinstance(b, HinweisBlock) and b.art is HinweisArt.ANNAHME
+                    and "«(60 %)»" in b.text]
+
+        p, a = rechteck()
+        self.assertEqual(annahmen(rechnen(p)[1]), [])
+        a.quasistaendig.aus_tragsicherheit = True
+        [satz] = annahmen(rechnen(p)[1])
+        self.assertIn("mit 60 % ihrer Schnittgrössen", satz)
+        self.assertIn("SIA 260:2013 (4.4.4.4", satz)
+
     def test_ohne_zug_ist_nichts_zu_begrenzen(self):
         p, a = rechteck()
         a.quasistaendig.lastfall("Druck", N_Ed=-500.0)

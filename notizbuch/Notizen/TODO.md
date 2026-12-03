@@ -2307,7 +2307,10 @@ Norm dazu sagt.
       fiktive Durchmesser einer verschmierten Linie im gezeichneten
       Querschnitt bei 150 mm Teilung (`nachweis/stabgrenzen.py`). Beides
       bestätigen lassen.
-- [ ] **60 % und 70 % liegen teils auf der unsicheren Seite.** Die Gebrauchs-
+- [x] **60 % und 70 % liegen teils auf der unsicheren Seite.** Erledigt
+      (2026-12-03), siehe [[Entwicklung]]. Entschieden (Benutzer,
+      2026-12-03): die Anteile bleiben, die Herleitung nennt sie als
+      Annahme, wo Fälle aus der Tragsicherheit laut mitrechnen. Die Gebrauchs-
       fälle aus der Tragsicherheit nehmen 70 % (häufig) und 60 %
       (quasi-ständig) ihrer Last. Mit den Kombinationen nach SIA 260:2013,
       4.4.4.4, den Beiwerten ψ aus Anhang A, Tabelle 2, sowie γ_G = 1.35

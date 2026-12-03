@@ -1,5 +1,5 @@
 ---
-erzeugt: 005a4515cf67
+erzeugt: e9580f5eb0e4
 art: modul
 tags: [modul]
 ---
@@ -658,10 +658,12 @@ beim gezeichneten Querschnitt. Bis 2026-10-17 stand sie zweimal da.
 ### _gebrauchsfaelle
 
 ```python
-def _gebrauchsfaelle(kombinationen: Sequence[Any], liste: Gebrauchsliste, fall: Callable[[str, Any, float], Any]) -> Tuple[List[Any], List[str]]
+def _gebrauchsfaelle(kombinationen: Sequence[Any], liste: Gebrauchsliste, fall: Callable[[str, Any, float], Any]) -> Tuple[List[Any], List[str], Optional[float]]
 ```
 
-Die Lastfaelle eines Stahlspannungsnachweises – und welche laut sind.
+Die Lastfaelle eines Stahlspannungsnachweises – welche laut sind, und
+mit welchem Anteil abgeleitete laut mitrechnen (sonst `None`): den
+nennt die Herleitung als Annahme.
 
 Einmal fuer die haeufigen, einmal fuer die quasi-staendigen; beide
 Listen werden gleich gebildet und unterscheiden sich nur im Anteil.
