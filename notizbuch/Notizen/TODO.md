@@ -84,18 +84,11 @@ Vorschläge.
       zählt nie zum abgetrennten Teil. Sie bestimmt, welcher Teil getönt
       ist und welche Fläche A′ dasteht. Vorschlag: so lassen. Vorläufig:
       links.
-- [ ] **FEM: Netzweite 0.5 m als Vorgabe?** Gemessen auf der Seite
-      (Python im Browser), je Rechnung der Decke: das Beispiel «Kolloquium 4
-      nach FEM», 9 × 5.5 m, 0.3 s bei 0.5 m; eine Decke von 20 × 15 m 3 s
-      bei 0.5 m (1394 Knoten) und 0.4 s bei 1 m. Nach jeder Änderung rechnet
-      die Seite die Decke heute zwei- bis dreimal (Zeichnung,
-      Zusammenfassung, Bilder), bei 20 × 15 m also 6 bis 10 s. Mit 1 m
-      wird es ungenau: die gelenkige Platte 6 × 4 m biegt sich nach Navier
-      um 10 % weniger als richtig (bei 0.5 m 2.6 %, bei 0.25 m 0.6 %), die
-      Momente um 2 % (0.7 %). Vorschlag: 0.5 m lassen; für grosse Decken
-      beim Zeichnen 1 m und für den Bericht 0.5 m. Vorläufig: 0.5 m. Die
-      Grenze von 3000 Knoten (`KNOTEN_HOECHSTENS`, nach Vorgabe) heisst auf
-      der Seite etwa 9 s je Rechnung.
+- [ ] **FEM: höchstens 3000 Knoten** (`KNOTEN_HOECHSTENS`, nach Vorgabe,
+      nicht nachgeschlagen): auf der Seite etwa 9 s je Rechnung. Wer die
+      Netzweite feiner wählt, liest am Ort, ab welcher Weite die Decke
+      rechnet – bei «Kolloquium 4 nach FEM» 0.15 m. Vorschlag: so lassen.
+      Vorläufig: 3000.
 - [ ] **FEM: die Stütze als Punkt?** Sie hält die Platte nur in ihrer Mitte;
       b_x und b_y rechnen nicht mit. Über ihr wachsen die Momente mit
       feinerem Netz ohne Grenze – der Bericht sagt es in einem Hinweis.

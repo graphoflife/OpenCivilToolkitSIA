@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · FEM: die Netzweite bleibt wählbar
+
+Gefragt war, ob 0.5 m als Netzweite bleibt. Der Benutzer will sie wählen
+können (2026-12-03): das Feld «Netzweite» unter «Verfahren» gibt es schon,
+Vorgabe 0.5 m. Gebaut wurde darum nichts. Gemessen an «Kolloquium 4 nach
+FEM», 9 × 5.5 m, je Rechnung ohne Herleitung: 1 m 79 Knoten in 0.04 s,
+0.5 m 232 in 0.08 s, 0.25 m 903 in 0.46 s; 0.1 m gäbe 5716 Knoten, und
+die Decke sagt am Ort, sie rechne ab 0.15 m. Mit 1 m biegt sich die
+gelenkige Platte 6 × 4 m nach Navier um 10 % weniger als richtig, mit
+0.5 m um 2.6 %. Seit heute rechnet die Seite eine Decke nach einer
+Änderung zweimal statt zwei- bis dreimal, und der Gleichungslöser ist
+schneller.
+
 ## 2026-12-03 · Decke: die erforderlichen Biegewiderstände als Bild
 
 Die erforderlichen Biegewiderstände standen in beiden Verfahren nur im
