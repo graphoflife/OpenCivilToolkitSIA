@@ -33,7 +33,7 @@ export const SCHNITT = { liste: 'schnitte', klasse: 'schnitt', form: 'linie', vo
 
 /** Das Werkzeug, in der Leiste vor dem Hilfspunkt. */
 export const SCHNITTWERKZEUG = {
-  name: 'schnitt', text: 'Schnitt', zeichen: 'cad-schnitt', taste: 'x', form: 'linie',
+  name: 'schnitt', text: 'Schnitt', zeichen: 'cad-schubschnitt', taste: 'x', form: 'linie',
   titel: 'Schnitt: eine Strecke quer durch den Querschnitt – der Pfeil zeigt auf den Teil, '
     + 'durch dessen Rand der Schubfluss geht',
 };

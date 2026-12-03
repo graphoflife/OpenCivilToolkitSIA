@@ -10,6 +10,7 @@ ohne Zeichen. Wo es beim Laden nicht geht, prueft es dieser Test.
 
 import re
 import unittest
+from collections import Counter
 from pathlib import Path
 
 from opencivil.bericht.zusammenfassung import ANGABEN
@@ -65,12 +66,23 @@ class TestSinnbilder(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         """Die Zeichen aus sinnbilder.js und aus den Dateien der Apps daneben, sinnbilder_*.js."""
-        cls.vorhanden = set()
+        cls.namen = []
         for pfad in sorted(JS.glob("sinnbilder*.js")):
             quelltext = pfad.read_text(encoding="utf-8")
             tabelle = quelltext[quelltext.index("const ZEICHEN = {"):]
             tabelle = tabelle[:tabelle.index("\n};\n")]
-            cls.vorhanden |= set(re.findall(r"^  '?([a-z0-9_-]+)'?: \{", tabelle, flags=re.M))
+            cls.namen += re.findall(r"^  '?([a-z0-9_-]+)'?: \{", tabelle, flags=re.M)
+        cls.vorhanden = set(cls.namen)
+
+    def test_kein_zeichen_zweimal(self):
+        """
+        Steht ein Name zweimal in einer Tabelle, gilt in JavaScript wortlos
+        das zweite Zeichen: so zeigte der Schnitt der Querschnittsanalyse bis
+        2026-12-03 das Zeichen des Schnitts einer Decke.
+        """
+        doppelt = sorted(name for name, zahl in Counter(self.namen).items() if zahl > 1)
+        self.assertGreater(len(self.namen), 100)
+        self.assertEqual(doppelt, [])
 
     def test_jedes_genannte_zeichen_gibt_es(self):
         """

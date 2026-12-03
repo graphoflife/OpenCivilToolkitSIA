@@ -465,9 +465,9 @@ const ZEICHEN = {
     strich: ['M12 5a7 7 0 1 1 0 14a7 7 0 1 1 0-14'],
     voll: [[12, 12, 2]],
   },
-  // Ein Schnitt: ein Querschnitt, strichpunktiert die Strecke quer durch ihn,
-  // aus ihrer Mitte der Pfeil zum Teil, den sie abtrennt.
-  'cad-schnitt': {
+  // Ein Schnitt für den Schubfluss: ein Querschnitt, strichpunktiert die
+  // Strecke quer durch ihn, aus ihrer Mitte der Pfeil zum Teil, den sie abtrennt.
+  'cad-schubschnitt': {
     pfade: ['M5 4h14v16H5z', 'M2.5 13h3 M7.5 13h2 M11.5 13h1 M14.5 13h2 M18.5 13h3',
       'M12 12V6.5 M10.3 8.2L12 6.5l1.7 1.7'],
   },

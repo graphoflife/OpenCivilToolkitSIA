@@ -7,6 +7,16 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Aufräumen: ein Sinnbild war doppelt vergeben
+
+Zwei Zeichen hiessen `cad-schnitt`: der Schnitt der Querschnittsanalyse
+(seit 2026-11-27, ein Querschnitt mit dem Pfeil zum abgetrennten Teil)
+und der Schnitt einer Decke (seit 2026-11-16, eine Linie mit dem Verlauf
+darunter). In einer Tabelle von JavaScript gilt wortlos das zweite – der
+Knopf «Schnitt» der Querschnittsanalyse zeigte also das Bild der Decke.
+Das erste heisst neu `cad-schubschnitt`. Ein Test zählt jetzt die Namen
+aller `sinnbilder*.js`, statt sie nur zu sammeln: ein doppelter fällt auf.
+
 ## 2026-12-03 · Böschung: die Namen im Bild weichen einander aus
 
 Im Zeichenfenster des Beispiels «Ufer» stand der Name der Schicht S1 auf
