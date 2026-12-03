@@ -206,7 +206,7 @@ function aufbauen(skript) {
 
   const wurzel = el('div.py-app', {}, [
     panel({ schluessel: 'python/Skript', titel: 'Skript', zusatz: 'Python im Browser' }, [
-      sandboxHinweis(skript),
+      sandboxHinweis(skript, { liste: 'skripte', titel: 'Python', zeichen: 'python' }),
       el('div.py-kopf', {}, [name, ausfuehrenKnopf, abbrechenKnopf]),
       el('div.py-editor', {}, [nummern, code]),
       el('p.py-tipp', {

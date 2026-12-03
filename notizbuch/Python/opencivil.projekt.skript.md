@@ -1,5 +1,5 @@
 ---
-erzeugt: 308d34166e1b
+erzeugt: bd7dc0d36ed2
 art: modul
 tags: [modul]
 ---
@@ -56,4 +56,5 @@ Ein neues Skript, mit der [[opencivil.projekt.skript#Konstanten|VORLAGE]] darin.
 
 - [[opencivil.projekt]]
 - [[opencivil.projekt.beispiele]]
+- [[opencivil.projekt.beispiele_einfach]]
 - [[opencivil.projekt.projekt]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0de66a49c1f5
+erzeugt: 06a33e9d1dcd
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -247,8 +247,10 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
     - [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
+    - [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.
     - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
     - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
+    - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
     - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.

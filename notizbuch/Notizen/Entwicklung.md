@@ -7,6 +7,44 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Beispiele für die Sandbox
+
+Oben in jeder Sandbox steht rechts «Beispiel laden …» (Benutzer,
+2026-12-03: je App einige Beispiele, die zusammen fast alles zeigen, was
+sie kann, mit Beschreibung). Das Fenster nennt je Beispiel seinen Titel,
+in zwei, drei Sätzen, was es zeigt, und welche Sandboxen anderer Apps es
+mit füllt; «Laden» legt es in die Sandbox. Es sind 69 in den dreizehn
+Apps, von zwei bei den 3D-Balkensystemen bis zwölf bei der
+Querschnittsanalyse, dazu vier Skripte für Python.
+
+- **Gebaut, wo schon gerechnet wird:** Die Beispiele kommen aus dem
+  Startbeispiel, aus «Jeder Nachweis einmal» und, wo beide nichts Passendes
+  hatten, aus `beispiele_einfach.py`: ein Durchlaufträger, ein Rahmen im
+  Raum, ein Stützenkopf, ein Turm und die Skripte. Was in der Sandbox
+  rechnet, prüft so auch der Schnappschuss des Berichts. Die Liste mit
+  Titel und Beschreibung steht in `beispielsammlung.py`, das Laden
+  ebenda; `beispiele.js` zeigt nur das Fenster.
+- **Was ein Beispiel braucht, kommt mit:** Ein Kastenträger nimmt seine
+  Schnittkräfte aus einem 3D-Balkensystem, ein Gebäude seinen Kern aus
+  einer Querschnittsanalyse. Jede App hat nur eine Sandbox, also kommt das
+  Gebrauchte in die Sandbox seiner App und ersetzt, was dort stand. Das
+  Fenster sagt es vor dem Laden, die Meldung danach. Welche es sind, rechnet
+  der Kern aus den Bezügen (`bezuege_von`), nicht eine Liste von Hand.
+- **Materialien:** Ein Beispiel nimmt ein gleiches Material des Projekts;
+  fehlt es, kommt eine Kopie dazu, etwa C30/37 in ein neues Projekt. Heisst
+  schon ein anderes Material so, lädt es nicht und sagt, man solle
+  umbenennen.
+- **Verweise umgeschrieben:** Jeder Text und jeder Schlüssel des Eintrags,
+  der gleich der Kennung eines Materials oder Bauteils der Quelle ist, wird
+  zur Kennung im Projekt. Das geht, weil eine Kennung im Projekt nur einmal
+  vorkommt und die inneren Kennungen gross geschrieben sind (L1, P2).
+  `test_beispielsammlung.py` lädt jedes Beispiel in ein neues Projekt und
+  vergleicht 453 Urteile mit der Quelle, bei Balkensystem, Decke und
+  Fachwerk die Zeichnung; alle gleich.
+- **Prüfprojekt:** «Jeder Nachweis einmal» ohne die gesuchten Fachwerke
+  heisst `pruefprojekt()`. Daraus lädt die Sandbox; die Fachwerke sucht man
+  dort selbst mit «Fachwerk suchen», das gehört zum Beispiel.
+
 ## 2026-12-03 · Das Wasser einer Böschung bleibt, solange sie es braucht
 
 Eine Böschung mit Grundwasserspiegel rechnet mit dem Wasser des Projekts,

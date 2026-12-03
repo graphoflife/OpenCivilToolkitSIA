@@ -1,5 +1,5 @@
 ---
-erzeugt: 10335413c184
+erzeugt: b52768c86bb1
 art: modul
 tags: [modul]
 ---
@@ -90,8 +90,10 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
 - [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
+- [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.
 - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
 - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
+- [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
 - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.

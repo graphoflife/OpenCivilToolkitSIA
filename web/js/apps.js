@@ -216,7 +216,7 @@ function bauteil(name, {
     kopieren: (e) => kopieren(zeile, e),
     zuruecksetzen: (e) => zuruecksetzen(zeile, e),
     hinweis: () => a.bezeichnung,
-    editor: mitHinweis(a.liste, editor, leer),
+    editor: mitHinweis(a, editor, leer),
     fenster,
     karten,
     uebersicht,
@@ -225,16 +225,17 @@ function bauteil(name, {
 }
 
 /**
- * Die Eingaben eines Eintrags aus ``liste`` -- und darüber, was ihm noch
- * fehlt, dort, wo man es nachträgt (Benutzer, 2026-11-19): einem Material
- * wie einem Bauteil. Bei der Sandbox zuoberst, wozu sie da ist. Zeigt der
+ * Die Eingaben eines Eintrags einer App -- `app` mit ihrer Liste im Projekt,
+ * ihrem Titel und Zeichen -- und darüber, was ihm noch fehlt, dort, wo man
+ * es nachträgt (Benutzer, 2026-11-19): einem Material wie einem Bauteil.
+ * Bei der Sandbox zuoberst, wozu sie da ist, mit ihren Beispielen. Zeigt der
  * Editor selbst, dass noch nichts da ist (`leer`), schweigt der Hinweis:
  * bis 2026-11-21 stand über einer leeren Zeichnung «Nichts zu rechnen: noch
  * nichts gezeichnet.» und unter ihr «Noch nichts gezeichnet: Polygon P, …».
  */
-function mitHinweis(liste, editor, leer = () => false) {
-  return (behaelter, e) => ersetzen(behaelter, sandboxHinweis(e),
-    leer(e) ? null : unfertigHinweis(zustand.loesung?.unfertige?.[liste]?.[e.kennung]),
+function mitHinweis(app, editor, leer = () => false) {
+  return (behaelter, e) => ersetzen(behaelter, sandboxHinweis(e, app),
+    leer(e) ? null : unfertigHinweis(zustand.loesung?.unfertige?.[app.liste]?.[e.kennung]),
     ...editor(e));
 }
 
@@ -260,7 +261,8 @@ const MATERIAL = {
   loeschen: (m) => loeschenWennFrei('materialien', m, `„${m.name || m.sorte}" verwendet von`),
   kopieren: materialKopieren,
   hinweis: materialHinweis,
-  editor: mitHinweis('materialien', materialEditor),
+  // Die Materialien haben keine Sandbox, also auch keine Beispiele.
+  editor: mitHinweis({ liste: 'materialien' }, materialEditor),
 };
 
 /**

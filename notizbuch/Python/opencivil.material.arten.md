@@ -1,5 +1,5 @@
 ---
-erzeugt: ca62e798d4aa
+erzeugt: 611e0efeb930
 art: modul
 tags: [modul]
 ---
@@ -157,6 +157,7 @@ beide nehmen das Wort der Art, `kein_wort` im Katalog.
 - [[opencivil.notizbuch.formelseiten]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

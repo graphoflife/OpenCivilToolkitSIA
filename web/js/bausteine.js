@@ -10,6 +10,7 @@
  */
 
 import { api } from './api.js';
+import { beispieleZeigen } from './beispiele.js';
 import {
   auswahl, el, melden, undListe, zahlfeld,
 } from './dom.js';
@@ -181,13 +182,25 @@ export function sandboxName(eintrag) {
     : {};
 }
 
-/** Über den Eingaben der Sandbox: wozu sie da ist -- sonst nichts. */
-export function sandboxHinweis(eintrag) {
+/**
+ * Über den Eingaben der Sandbox: wozu sie da ist, und rechts ein Knopf, der
+ * ein Beispiel ihrer App in sie lädt (Benutzer, 2026-12-03) -- `app` sagt
+ * welcher: ihre Liste im Projekt, ihr Titel und ihr Zeichen.
+ */
+export function sandboxHinweis(eintrag, app) {
   return istSandbox(eintrag.kennung)
     ? el('div.hinweis.hinweis-sandbox', {}, [
-      el('b', { text: 'Sandbox: ' }),
-      'zum Ausprobieren. Sie steht nicht im Bericht und beginnt nach jedem Laden der Seite neu – '
-        + 'was bleiben soll, kopieren (⧉).',
+      el('span', {}, [
+        el('b', { text: 'Sandbox: ' }),
+        'zum Ausprobieren. Sie steht nicht im Bericht und beginnt nach jedem Laden der Seite neu – '
+          + 'was bleiben soll, kopieren (⧉).',
+      ]),
+      el('button.knopf', {
+        type: 'button',
+        text: 'Beispiel laden …',
+        title: 'Ein Beispiel in die Sandbox laden – zu jedem steht, was es zeigt',
+        on: { click: () => beispieleZeigen(app) },
+      }),
     ])
     : null;
 }

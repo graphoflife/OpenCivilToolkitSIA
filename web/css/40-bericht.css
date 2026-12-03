@@ -121,8 +121,18 @@
 }
 .meldungsgruppe-zeilen { display: flex; flex-direction: column; gap: 1px; }
 .hinweis-warnung { border-left-color: var(--warn); background: var(--warn-hell); }
-.hinweis-sandbox { border-left-color: var(--sandbox); background: var(--sandbox-hell); }
+/* Die Sandbox: links wozu sie da ist, rechts «Beispiel laden …»
+   (beispiele.js); ist es schmal, rutscht der Knopf unter den Satz. */
+.hinweis-sandbox {
+  border-left-color: var(--sandbox); background: var(--sandbox-hell);
+  display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap;
+}
+.hinweis-sandbox > span { flex: 1 1 260px; }
 .hinweis-sandbox b { color: var(--sandbox-tief); }
+.hinweis-sandbox .knopf {
+  margin-left: auto; padding: 4px 12px; font-weight: 500;
+  border-color: var(--sandbox); color: var(--sandbox-tief);
+}
 
 /* Ein Tabellenblock sieht aus wie ein Gleichungsblock -- gleicher Rahmen,
    gleiche Kopfzeile, gleiche Kopierknöpfe. Es ist dieselbe Art Aussage. */

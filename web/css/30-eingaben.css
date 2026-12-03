@@ -155,6 +155,16 @@ dialog.dialogfenster.haftung { width: min(560px, calc(100vw - 24px)); }
 }
 .rueckfrage-erklaerung { font-size: 12.5px; color: var(--schrift-matt); }
 .rueckfrage-fuss { display: flex; justify-content: flex-end; margin-top: 12px; }
+/* Die Beispiele einer Sandbox (beispiele.js): je Beispiel der Titel mit
+   «Laden», darunter was es zeigt und welche Sandboxen es mit füllt. */
+dialog.dialogfenster.beispielwahl { width: min(640px, calc(100vw - 24px)); }
+.beispiel { padding: 10px 0; }
+.beispiel + .beispiel { border-top: 1px solid var(--rand); }
+.beispiel:first-child { padding-top: 0; }
+.beispiel-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.beispiel-titel { font-size: 13.5px; }
+.beispiel-text { margin: 4px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--schrift-matt); }
+.beispiel-dazu { margin: 4px 0 0; font-size: 12px; color: var(--sandbox-tief); }
 .materialwahl .unterkapitel + .unterkapitel { margin-top: 12px; }
 .materialwahl-text { margin: 2px 0 8px; font-size: 12.5px; color: var(--schrift-matt); }
 .materialwahl-zeile { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

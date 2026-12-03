@@ -1,5 +1,5 @@
 ---
-erzeugt: 443fa5deba3c
+erzeugt: 13937e50026a
 art: modul
 tags: [modul]
 ---
@@ -581,6 +581,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]

@@ -40,6 +40,7 @@ from opencivil.projekt import (
     Aufbau, BoeschungEintrag, DeckeEintrag, FachwerkmodellEintrag, Mappe, MauerwerkEintrag,
     Projekt, ProjektFehler,
 )
+from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.lesen import inhalt_pruefen, ort_von
 from opencivil.projekt.mappe import projekt_aus_datei
@@ -161,6 +162,29 @@ def sandbox_zuruecksetzen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     """
     projekt = _projekt(rumpf)
     return {"eintrag": projekt.sandbox_zuruecksetzen(str(rumpf.get("liste") or "")).als_dict()}
+
+
+def sandboxbeispiele(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+    """
+    Die Beispiele der Sandbox einer App: ``{liste}`` hinein, je Beispiel
+    Titel, Beschreibung und die Apps, deren Sandbox es mit fuellt, hinaus
+    (:func:`~opencivil.projekt.beispielsammlung.angebot`).
+    """
+    return {"beispiele": beispielsammlung.angebot(str(rumpf.get("liste") or ""))}
+
+
+def sandboxbeispiel_laden(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+    """
+    Ein Beispiel in die Sandbox: ``{projekt, liste, titel}`` hinein; je App
+    ihre neue Sandbox, die Materialien, die das Projekt dafuer neu bekam, und
+    die vergebenen Nummern hinaus (:func:`~opencivil.projekt.beispielsammlung.laden`).
+    """
+    projekt = _projekt(rumpf)
+    geladen = beispielsammlung.laden(projekt, str(rumpf.get("liste") or ""),
+                                     str(rumpf.get("titel") or ""))
+    return {"sandboxen": {app: e.als_dict() for app, e in geladen.sandboxen.items()},
+            "materialien": [m.als_dict() for m in geladen.materialien],
+            "vergeben": projekt.vergeben}
 
 
 def rechnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
@@ -875,6 +899,8 @@ ANFRAGEN: Dict[str, Callable[[Mapping[str, Any]], Dict[str, Any]]] = {
     "pruefen": pruefen,
     "mappe_oeffnen": mappe_oeffnen,
     "sandbox_zuruecksetzen": sandbox_zuruecksetzen,
+    "sandboxbeispiele": sandboxbeispiele,
+    "sandboxbeispiel_laden": sandboxbeispiel_laden,
     "verweise": verweise,
     "fallname": fallname,
     "eintrag_pruefen": eintrag_pruefen,

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6270f4d07d8c
+erzeugt: 26faca670dc7
 art: modul
 tags: [modul]
 ---
@@ -768,7 +768,9 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.beispiele_boeschung]]
+- [[opencivil.projekt.beispiele_einfach]]
 - [[opencivil.projekt.beispiele_mauerwerk]]
+- [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.mappe]]
 - [[opencivil.web.api]]

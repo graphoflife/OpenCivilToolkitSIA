@@ -1,5 +1,5 @@
 ---
-erzeugt: 6e5996dac612
+erzeugt: 16eb5b523176
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,9 @@ Das Beispiel, mit dem die Oberflaeche startet ([[opencivil.projekt.beispiele#bei
 Pruefprojekt, das jeden Nachweis einmal laut fuehrt ([[opencivil.projekt.beispiele#jeder_nachweis|jeder_nachweis]]).
 Beide sind ueber die Fassade des Projekts gebaut, wie ein Benutzer es in
 Python taete; aus ihnen stammen der Schnappschuss des Berichts und die
-Formelsammlung. [[opencivil.projekt.projekt#Projekt|Projekt.beispiel <opencivil.projekt.projekt.Projekt.beispiel>]]
+Formelsammlung – und die meisten Beispiele der Sandbox
+([[opencivil.projekt.beispielsammlung|beispielsammlung]]), dort ohne die gesuchten
+Fachwerke ([[opencivil.projekt.beispiele#pruefprojekt|pruefprojekt]]). [[opencivil.projekt.projekt#Projekt|Projekt.beispiel <opencivil.projekt.projekt.Projekt.beispiel>]]
 und [[opencivil.projekt.projekt#Projekt|Projekt.jeder_nachweis <opencivil.projekt.projekt.Projekt.jeder_nachweis>]]
 fuehren hierher. Bis 2026-11-10 standen sie in der Klasse des Projekts, die
 damit fast neunhundert Zeilen hatte.
@@ -39,12 +41,24 @@ Einträge von Hand, die hier vorher standen, änderte sich der Bericht.
 def jeder_nachweis() -> Projekt
 ```
 
-Jeder Nachweis einmal laut – und die Fälle, die das Beispiel nie zeigt.
+Jeder Nachweis einmal laut – und die Fälle, die das Beispiel nie zeigt:
+das [[opencivil.projekt.beispiele#pruefprojekt|pruefprojekt]] mit den Fachwerken der Wandscheiben, wie
+«Fachwerk suchen» sie findet.
 
 Zusammen mit [[opencivil.projekt.beispiele#beispiel|beispiel]] führt es jeden Nachweis einmal laut; ein
 Test wacht darüber. Aus den beiden stammen der Schnappschuss des
 Berichts und die Formelsammlung der Oberfläche – darum steht es hier
 und nicht bei den Tests.
+
+### pruefprojekt
+
+```python
+def pruefprojekt() -> Projekt
+```
+
+«Jeder Nachweis einmal», die Fachwerke der Wandscheiben noch nicht
+gesucht. Daraus lädt die Sandbox die meisten ihrer Beispiele: die Suche
+dauert mit SIMP Sekunden, und dort soll man ihr zusehen.
 
 Erhöhte Anforderung mit allen Schaltern und begrenzter rissaktiver
 Dicke, häufige und quasi-ständige Lastfälle abgeleitet und eigene, Bügel
@@ -88,11 +102,11 @@ def _fachwerkmodell(p: Projekt) -> None
 ```
 
 Eine Wandscheibe 6 × 3 m mit einer Türe, links fest, rechts auf einem
-Rollenlager, oben zwei Lasten – eine schräg. Mit dem Fachwerk, das die
-Suche im Raster von 1 m findet, wie nach «Fachwerk suchen»; dieselbe
-Wand noch einmal mit «Zug nur waagrecht und senkrecht», im Raster von
-0.5 m: mit 1 m ginge so kein Fachwerk auf. Und ein drittes Mal nach dem
-Verfahren SIMP, im Netz von 0.2 m.
+Rollenlager, oben zwei Lasten – eine schräg. Gesucht im Raster von 1 m;
+dieselbe Wand noch einmal mit «Zug nur waagrecht und senkrecht», im
+Raster von 0.5 m: mit 1 m ginge so kein Fachwerk auf. Und ein drittes Mal
+nach dem Verfahren SIMP, im Netz von 0.2 m. Ihre Fachwerke sucht erst
+[[opencivil.projekt.beispiele#jeder_nachweis|jeder_nachweis]].
 
 ### _fachwerk_der_wandscheibe
 
@@ -318,6 +332,10 @@ Dazu ein Stab: Druck und Biegung mit Knicken und Kippen nach (37), Druck
 allein nach (29), stossartig Biegung allein nach (38), mit k_m \< 1.
 
 
+## Konstanten
+
+- `WANDSCHEIBEN = (('Wandscheibe mit Türe', 'gs'), ('Wandscheibe, Zug waagrecht und sen…` – Die drei Wandscheiben des Fachwerkmodells, je mit ihrem Namen und wie sie gesucht wird ([[opencivil.projekt.beispiele#_wandscheibe|_wandscheibe]]).
+
 ## Braucht
 
 - [[opencivil.decke.feld]]
@@ -342,4 +360,5 @@ allein nach (29), stossartig Biegung allein nach (38), mit k_m \< 1.
 
 ## Gebraucht von
 
+- [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.projekt]]

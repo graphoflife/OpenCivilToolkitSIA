@@ -6,7 +6,9 @@ Das Beispiel, mit dem die Oberflaeche startet (:func:`beispiel`), und das
 Pruefprojekt, das jeden Nachweis einmal laut fuehrt (:func:`jeder_nachweis`).
 Beide sind ueber die Fassade des Projekts gebaut, wie ein Benutzer es in
 Python taete; aus ihnen stammen der Schnappschuss des Berichts und die
-Formelsammlung. :meth:`Projekt.beispiel <opencivil.projekt.projekt.Projekt.beispiel>`
+Formelsammlung -- und die meisten Beispiele der Sandbox
+(:mod:`~opencivil.projekt.beispielsammlung`), dort ohne die gesuchten
+Fachwerke (:func:`pruefprojekt`). :meth:`Projekt.beispiel <opencivil.projekt.projekt.Projekt.beispiel>`
 und :meth:`Projekt.jeder_nachweis <opencivil.projekt.projekt.Projekt.jeder_nachweis>`
 fuehren hierher. Bis 2026-11-10 standen sie in der Klasse des Projekts, die
 damit fast neunhundert Zeilen hatte.
@@ -148,12 +150,26 @@ def beispiel() -> Projekt:
 
 def jeder_nachweis() -> Projekt:
     """
-    Jeder Nachweis einmal laut -- und die Fälle, die das Beispiel nie zeigt.
+    Jeder Nachweis einmal laut -- und die Fälle, die das Beispiel nie zeigt:
+    das :func:`pruefprojekt` mit den Fachwerken der Wandscheiben, wie
+    «Fachwerk suchen» sie findet.
 
     Zusammen mit :func:`beispiel` führt es jeden Nachweis einmal laut; ein
     Test wacht darüber. Aus den beiden stammen der Schnappschuss des
     Berichts und die Formelsammlung der Oberfläche -- darum steht es hier
     und nicht bei den Tests.
+    """
+    p = pruefprojekt()
+    for f, (_, art) in zip(p.fachwerkmodelle, WANDSCHEIBEN):
+        f.fachwerk = copy.deepcopy(_fachwerk_der_wandscheibe(art))
+    return p
+
+
+def pruefprojekt() -> Projekt:
+    """
+    «Jeder Nachweis einmal», die Fachwerke der Wandscheiben noch nicht
+    gesucht. Daraus lädt die Sandbox die meisten ihrer Beispiele: die Suche
+    dauert mit SIMP Sekunden, und dort soll man ihr zusehen.
 
     Erhöhte Anforderung mit allen Schaltern und begrenzter rissaktiver
     Dicke, häufige und quasi-ständige Lastfälle abgeleitet und eigene, Bügel
@@ -405,21 +421,24 @@ def _decken(p: Projekt) -> None:
         fem.diagramm(q_d, groesse, "T4")
 
 
+#: Die drei Wandscheiben des Fachwerkmodells, je mit ihrem Namen und wie sie
+#: gesucht wird (:func:`_wandscheibe`).
+WANDSCHEIBEN = (("Wandscheibe mit Türe", "gs"),
+                ("Wandscheibe, Zug waagrecht und senkrecht", "zug"),
+                ("Wandscheibe mit Türe, SIMP", "simp"))
+
+
 def _fachwerkmodell(p: Projekt) -> None:
     """
     Eine Wandscheibe 6 × 3 m mit einer Türe, links fest, rechts auf einem
-    Rollenlager, oben zwei Lasten -- eine schräg. Mit dem Fachwerk, das die
-    Suche im Raster von 1 m findet, wie nach «Fachwerk suchen»; dieselbe
-    Wand noch einmal mit «Zug nur waagrecht und senkrecht», im Raster von
-    0.5 m: mit 1 m ginge so kein Fachwerk auf. Und ein drittes Mal nach dem
-    Verfahren SIMP, im Netz von 0.2 m.
+    Rollenlager, oben zwei Lasten -- eine schräg. Gesucht im Raster von 1 m;
+    dieselbe Wand noch einmal mit «Zug nur waagrecht und senkrecht», im
+    Raster von 0.5 m: mit 1 m ginge so kein Fachwerk auf. Und ein drittes Mal
+    nach dem Verfahren SIMP, im Netz von 0.2 m. Ihre Fachwerke sucht erst
+    :func:`jeder_nachweis`.
     """
-    for name, art in (("Wandscheibe mit Türe", "gs"),
-                      ("Wandscheibe, Zug waagrecht und senkrecht", "zug"),
-                      ("Wandscheibe mit Türe, SIMP", "simp")):
-        f = p.fachwerkmodell(name)
-        _wandscheibe(f, art)
-        f.fachwerk = copy.deepcopy(_fachwerk_der_wandscheibe(art))
+    for name, art in WANDSCHEIBEN:
+        _wandscheibe(p.fachwerkmodell(name), art)
 
 
 @lru_cache(maxsize=None)

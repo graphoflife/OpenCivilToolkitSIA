@@ -11258,6 +11258,7 @@
       "stichworte": [
         "beispiel",
         "jeder_nachweis",
+        "pruefprojekt",
         "_decken",
         "_fachwerkmodell",
         "_fachwerk_der_wandscheibe",
@@ -11289,6 +11290,19 @@
       ]
     },
     {
+      "name": "opencivil.projekt.beispiele_einfach",
+      "pfad": "Python/opencivil.projekt.beispiele_einfach.md",
+      "art": "modul",
+      "kurz": "was nur die Sandbox lädt.",
+      "stichworte": [
+        "einfache",
+        "_durchlauftraeger",
+        "_rahmen_im_raum",
+        "_stuetzenkopf",
+        "_turm"
+      ]
+    },
+    {
       "name": "opencivil.projekt.beispiele_mauerwerk",
       "pfad": "Python/opencivil.projekt.beispiele_mauerwerk.md",
       "art": "modul",
@@ -11310,6 +11324,23 @@
         "rohr",
         "blechdecke",
         "hinterschnittene_blechdecke"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.beispielsammlung",
+      "pfad": "Python/opencivil.projekt.beispielsammlung.md",
+      "art": "modul",
+      "kurz": "Beispiele zum Laden in die Sandbox.",
+      "stichworte": [
+        "Beispiel",
+        "angebot",
+        "Geladen",
+        "laden",
+        "_teile",
+        "_materialien",
+        "_ohne_kennung",
+        "_texte",
+        "_umschreiben"
       ]
     },
     {
@@ -14027,6 +14058,8 @@
         "pruefen",
         "mappe_oeffnen",
         "sandbox_zuruecksetzen",
+        "sandboxbeispiele",
+        "sandboxbeispiel_laden",
         "rechnen",
         "_stromabwaerts",
         "_analysen",

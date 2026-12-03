@@ -1,5 +1,5 @@
 ---
-erzeugt: fe4bd7e4bfe4
+erzeugt: 157f8160c45a
 art: modul
 tags: [modul]
 ---
@@ -129,6 +129,26 @@ def sandbox_zuruecksetzen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
 ↺ an der Sandbox einer App: `{projekt, liste}` hinein, die frische
 Sandbox hinaus – mit ihrer Kennung, an ihrem Platz
 ([[opencivil.projekt.projekt#Projekt.sandbox_zuruecksetzen|sandbox_zuruecksetzen]]).
+
+### sandboxbeispiele
+
+```python
+def sandboxbeispiele(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+```
+
+Die Beispiele der Sandbox einer App: `{liste}` hinein, je Beispiel
+Titel, Beschreibung und die Apps, deren Sandbox es mit fuellt, hinaus
+([[opencivil.projekt.beispielsammlung#angebot|angebot]]).
+
+### sandboxbeispiel_laden
+
+```python
+def sandboxbeispiel_laden(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+```
+
+Ein Beispiel in die Sandbox: `{projekt, liste, titel}` hinein; je App
+ihre neue Sandbox, die Materialien, die das Projekt dafuer neu bekam, und
+die vergebenen Nummern hinaus ([[opencivil.projekt.beispielsammlung#laden|laden]]).
 
 ### rechnen
 
@@ -572,6 +592,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.sprache]]
 - [[opencivil.projekt]]
+- [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.mappe]]

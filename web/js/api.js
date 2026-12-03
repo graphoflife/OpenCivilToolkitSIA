@@ -167,6 +167,14 @@ export const api = {
   mappeOeffnen: (mappe, frisch = false) => ruf('mappe_oeffnen', { mappe, frisch }),
   /** Die Sandbox der Liste `liste`, frisch -- mit ihrer Kennung, an ihrem Platz. */
   sandboxZuruecksetzen: (projekt, liste) => ruf('sandbox_zuruecksetzen', { projekt, liste }),
+  /** Die Beispiele der Sandbox einer App: je Titel, Beschreibung und welche Sandboxen es mit füllt. */
+  sandboxbeispiele: (liste) => ruf('sandboxbeispiele', { liste }),
+  /**
+   * Das Beispiel `titel` in die Sandbox der Liste `liste`: je App die neue
+   * Sandbox, die neuen Materialien und die vergebenen Nummern.
+   */
+  sandboxbeispielLaden: (projekt, liste, titel) => ruf('sandboxbeispiel_laden',
+    { projekt, liste, titel }),
   /** Die Bauteile, die auf diese Kennung zeigen -- als Material oder als Querschnitt. */
   verweise: (projekt, kennung) => ruf('verweise', { projekt, kennung }),
   /**
