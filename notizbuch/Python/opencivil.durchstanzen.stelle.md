@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a082cb4296f
+erzeugt: 98a4c153b3f5
 art: modul
 tags: [modul]
 ---
@@ -185,6 +185,28 @@ def eingaben_fuer(flaeche: GestuetzteFlaeche, stufe: Naeherungsstufe, ke: KeArt)
 
 Die Kurznamen, die der Nachweis liest: die Masse der gestützten Fläche,
 was die wirksame Stufe liest und was k_e liest – je ohne Doppel.
+
+### statische_hoehen
+
+```python
+def statische_hoehen(h: float, c: float, phi: Mapping[Richtung, float], aussen: Richtung) -> Dict[Richtung, float]
+```
+
+Die statischen Höhen der beiden Lagen der Zugbewehrung (SIA 262:2025,
+4.3.6.2.1): die äussere liegt c und ihren halben Durchmesser tief, die
+innere dazu um den ganzen der äusseren – in der Einheit, die alle Längen
+teilen. Die Herleitung schreibt die Formeln dazu
+([[opencivil.durchstanzen.nachweis#Durchstanzen|.nachweis.Durchstanzen._statische_hoehe]]); die Beschreibung
+prüft mit denselben Zahlen, dass d über null liegt
+([[opencivil.projekt.durchstanzen#DurchstanzEintrag.regeln|opencivil.projekt.durchstanzen.DurchstanzEintrag.regeln]]).
+
+### mittlere_hoehe
+
+```python
+def mittlere_hoehe(lagen: Mapping[Richtung, float]) -> float
+```
+
+d, das Mittel der statischen Höhen der beiden Lagen (4.3.6.2.1).
 
 ### _platte
 

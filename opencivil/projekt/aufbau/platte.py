@@ -235,7 +235,8 @@ def _querschnitt(
     if stapel > eintrag.h:
         raise ProjektFehler(
             f"Überdeckungen und Lagen ergeben zusammen {stapel:g} mm – mehr als "
-            f"die Dicke h = {eintrag.h:g} mm; die oberen und unteren Lagen kreuzten sich.", wo=wo)
+            f"die Dicke h = {eintrag.h:g} mm; die oberen und unteren Lagen kreuzten sich.", wo=wo,
+            falsch=True)
 
     buegel = eintrag.querkraftbewehrung
     # Jede Zahl in der Einheit ihres Feldes.

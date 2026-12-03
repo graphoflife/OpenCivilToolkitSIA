@@ -205,6 +205,31 @@ class TestWasNichtGeht(unittest.TestCase):
         p = projekt(b_x=400, b_y=400, V_d=300.0)
         p.durchstanzstellen[0].plattenbereich([[0, -500], [800, -500], [800, 500], [0, 500]], 360.0)
         self.assertIn("Bereich B1 schneidet die Stütze", meldung(p))
+        self.assertTrue(p.aufbauen().unfertige[p.durchstanzstellen[0].kennung].falsch)
+
+    def test_zu_duenne_platte(self):
+        """
+        Überdeckung und Stäbe brauchen im Mittel 30 + ¾ · 16 + ¼ · 16 = 46 mm:
+        bei 46 mm läge d auf null. Das ist falsch, nicht unfertig, und steht
+        rot (Benutzer, 2026-12-03). Bis dahin kam ein negatives V_Rd,c heraus.
+        """
+        p = projekt(h=46.0, V_d=300.0)
+        self.assertEqual(meldung(p), "Durchstanzen 'S': die Platte ist mit h = 46 mm zu dünn – "
+                                     "Überdeckung und Stäbe brauchen im Mittel 46 mm, d wäre 0 mm. "
+                                     "Sie muss dicker sein als 46 mm.")
+        self.assertTrue(p.aufbauen().unfertige[p.durchstanzstellen[0].kennung].falsch)
+        p.durchstanzstellen[0].h = 47.0
+        p.durchstanzstellen[0].regeln("hier")       # d = 1 mm hält die Regel nicht auf
+
+    def test_zu_duenner_bereich(self):
+        """
+        Ein Bereich hat das d der Platte, um den Unterschied der Dicke
+        verschoben: er braucht dieselben 46 mm. Bis 2026-12-03 stand um die
+        Stütze «erfüllt, ∞».
+        """
+        self.assertIn("Bereich B1 ist mit h = 40 mm zu dünn – Überdeckung und Stäbe brauchen im "
+                      "Mittel 46 mm, d wäre −6 mm. Er muss dicker sein als 46 mm.",
+                      meldung(mit_bereich(h_B=40.0)))
 
 
 class TestWasDieOberflaecheSieht(unittest.TestCase):

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8178862720b0
+erzeugt: 77681b0d53c1
 art: modul
 tags: [modul]
 ---
@@ -145,6 +145,20 @@ def materialien(self) -> List[str]
 
 Die Materialien, auf die die Stelle zeigt: Beton und Betonstahl.
 
+#### DurchstanzEintrag.regeln
+
+```python
+def regeln(self, wo: str) -> None
+```
+
+Die Platte und jeder Bereich sind dicker, als Überdeckung und Stäbe
+im Mittel brauchen: sonst läge d dort nicht über null, und heraus käme
+ein negativer Widerstand oder um die Stütze «erfüllt, ∞» (Benutzer,
+2026-12-03). Ein Bereich hat das d der Platte, verschoben um den
+Unterschied der Dicke ([[opencivil.durchstanzen.bereiche#d_bei|d_bei]]):
+er braucht also so viel wie sie. Das ist falsch, nicht unfertig – es
+steht rot.
+
 #### DurchstanzEintrag.netz
 
 ```python
@@ -168,6 +182,14 @@ def plattenbereich(self, punkte: Sequence[Sequence[float]], h: float, seite: Sei
 ```
 
 Ein Plattenbereich aus seinen Ecken `[x, y]` und seiner Dicke, in mm.
+
+### _mm
+
+```python
+def _mm(laenge: float) -> str
+```
+
+Eine Länge in mm auf eine Stelle, negativ mit «−».
 
 
 ## Konstanten

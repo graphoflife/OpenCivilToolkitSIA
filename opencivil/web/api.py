@@ -753,10 +753,12 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
         ergebnis["zuordnung"] = zuordnung(aufbau)
         # Je Material und Bauteil, dem noch etwas fehlt, was -- unter seiner
         # Liste wie in der Zuordnung. Die Oberflaeche sagt es an seiner
-        # Stelle, nicht nur in der Herleitung (Benutzer, 2026-11-19).
+        # Stelle, nicht nur in der Herleitung (Benutzer, 2026-11-19), rot,
+        # wo es falsch ist.
         ergebnis["unfertige"] = {liste: {} for liste in ergebnis["zuordnung"]}
         for kennung, u in aufbau.unfertige.items():
-            ergebnis["unfertige"][u.liste][kennung] = {"name": u.name, "grund": u.grund}
+            ergebnis["unfertige"][u.liste][kennung] = {"name": u.name, "grund": u.grund,
+                                                       "falsch": u.falsch}
     return ergebnis
 
 

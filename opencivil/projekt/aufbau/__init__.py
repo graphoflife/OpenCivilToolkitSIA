@@ -126,7 +126,7 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False) -> Aufbau:
             inhalt_pruefen(eintrag, wo)
             aufbau.baustoffe[eintrag.kennung] = baustoff_bauen(eintrag, index, wo)
         except ProjektFehler as fehler:
-            aufbau.unfertig("materialien", eintrag, wo, fehler.grund_bei(wo),
+            aufbau.unfertig("materialien", eintrag, wo, fehler,
                             raum=f"{eintrag.art}.{eintrag.kennung}")
     # Vor den Bauteilen, mit den Ueberschreibungen: so kann ein Bauteil schon
     # beim Bauen nach einem Kennwert fragen (:func:`~.kern.kennwert`) -- der
@@ -146,8 +146,7 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False) -> Aufbau:
                 _vorab_pruefen(eintrag, wo, aufbau, sandboxen)
                 aufbau.teile[eintrag.kennung] = art.bauen(art, eintrag, aufbau)
             except ProjektFehler as fehler:
-                aufbau.unfertig(art.liste, eintrag, wo, fehler.grund_bei(wo),
-                                raum=_raum(art, eintrag))
+                aufbau.unfertig(art.liste, eintrag, wo, fehler, raum=_raum(art, eintrag))
     # Der zweite Gang: was erst geht, wenn alle gebaut sind -- die Nachweise
     # einer Analyse, deren Lastfaelle aus einem Balkensystem kommen.
     for art in BAUTEILE:
@@ -162,8 +161,7 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False) -> Aufbau:
                 art.danach(art, eintrag, teil, aufbau)
             except ProjektFehler as fehler:
                 del aufbau.teile[eintrag.kennung]
-                aufbau.unfertig(art.liste, eintrag, wo, fehler.grund_bei(wo),
-                                raum=_raum(art, eintrag))
+                aufbau.unfertig(art.liste, eintrag, wo, fehler, raum=_raum(art, eintrag))
     # Die Hinweise in der Folge des Projekts, wie ohne den zweiten Gang: die
     # Materialien, dann die Bauteile, je Eintrag in der Folge ihres Entstehens.
     folge = {raum: i for i, raum in enumerate(

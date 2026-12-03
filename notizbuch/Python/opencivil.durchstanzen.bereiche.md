@@ -1,5 +1,5 @@
 ---
-erzeugt: 066dae0f93af
+erzeugt: 82db5655c17a
 art: modul
 tags: [modul]
 ---
@@ -156,6 +156,16 @@ Was von einem Schnitt an einer Stelle zählt, in m, und das d dort –
 - `d: float`
 - `u_red: float`
 
+### d_bei
+
+```python
+def d_bei(h: float, h_platte: float, d_platte: float) -> float
+```
+
+Die statische Höhe, wo die Platte `h` dick ist: d der Platte, verschoben
+um den Unterschied der Dicke – die Zugbewehrung liegt überall gleich tief.
+In der Einheit, die alle drei teilen.
+
 ### Dicken
 
 ```python
@@ -201,7 +211,7 @@ def h_von(self, bereich: Optional[Plattenbereich]) -> float
 def d_von(self, bereich: Optional[Plattenbereich]) -> float
 ```
 
-Die statische Höhe im Bereich: d der Platte, verschoben um den Unterschied der Dicke.
+Die statische Höhe im Bereich ([[opencivil.durchstanzen.bereiche#d_bei|d_bei]]).
 
 #### Dicken.versatz
 

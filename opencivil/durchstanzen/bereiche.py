@@ -127,6 +127,15 @@ class Anteil:
     u_red: float
 
 
+def d_bei(h: float, h_platte: float, d_platte: float) -> float:
+    """
+    Die statische Höhe, wo die Platte ``h`` dick ist: d der Platte, verschoben
+    um den Unterschied der Dicke -- die Zugbewehrung liegt überall gleich tief.
+    In der Einheit, die alle drei teilen.
+    """
+    return d_platte + h - h_platte
+
+
 @dataclass(frozen=True)
 class Dicken:
     """
@@ -174,8 +183,8 @@ class Dicken:
         return self.h if bereich is None else bereich.h
 
     def d_von(self, bereich: Optional[Plattenbereich]) -> float:
-        """Die statische Höhe im Bereich: d der Platte, verschoben um den Unterschied der Dicke."""
-        return self.d + self.h_von(bereich) - self.h
+        """Die statische Höhe im Bereich (:func:`d_bei`)."""
+        return d_bei(self.h_von(bereich), self.h, self.d)
 
     def versatz(self, bereich: Optional[Plattenbereich]) -> Versatz:
         """Wie weit Druck- und Zugseite des Bereichs gegenüber der Platte versetzt sind."""

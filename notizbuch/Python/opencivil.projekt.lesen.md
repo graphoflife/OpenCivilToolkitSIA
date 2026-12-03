@@ -1,5 +1,5 @@
 ---
-erzeugt: 196935a41f64
+erzeugt: 6e919b830bbd
 art: modul
 tags: [modul]
 ---
@@ -87,6 +87,11 @@ beides: «Platte 'Decke': noch keine Bewehrung.»
 
 Bis 2026-11-20 stand der Ort nur im Text, und wer den Grund an seiner
 Stelle brauchte, schnitt ihn wieder heraus.
+
+`falsch`: die Beschreibung widerspricht sich – ein Stahl, wo ein Beton
+hingehört, eine Platte dünner, als Überdeckung und Stäbe brauchen –,
+statt dass nur etwas fehlt. Das steht rot, was nur fehlt grau (Benutzer,
+2026-11-19).
 
 #### ProjektFehler.grund_bei
 

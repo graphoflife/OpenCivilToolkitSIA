@@ -438,6 +438,19 @@ class TestNichtsStill(unittest.TestCase):
         p.querschnitt("q1").beton = "s1"
         self.assertIn("Beton: «B500B» ist kein Beton", self.fehler(p))
 
+    def test_falsch_oder_nur_fehlt(self):
+        """
+        Ein Stahl, wo ein Beton hingehört, widerspricht sich: die Antwort sagt
+        es mit «falsch», und die Seite zeigt es rot. Ein Material, das noch
+        fehlt, steht grau (Benutzer, 2026-11-19).
+        """
+        for beton, falsch in (("s1", True), ("", False)):
+            with self.subTest(beton=beton):
+                p = Projekt.beispiel()
+                p.querschnitt("q1").beton = beton
+                antwort = dienst.bearbeite("rechnen", {"projekt": p.als_dict()})
+                self.assertIs(antwort.daten["unfertige"]["querschnitte"]["q1"]["falsch"], falsch)
+
     def test_ein_kennwert_den_es_nicht_gibt(self):
         """Eine Abweichung «fck» fiel still weg -- gerechnet wurde mit der Sorte."""
         p = Projekt.beispiel()

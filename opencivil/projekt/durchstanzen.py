@@ -30,12 +30,14 @@ from dataclasses import dataclass, field
 from typing import List, Sequence
 
 from opencivil.core.einheiten import KN, KN_PRO_M2, KNM_PRO_M, M, MM
-from opencivil.durchstanzen.bereiche import Seite
+from opencivil.durchstanzen.bereiche import Seite, d_bei
 from opencivil.durchstanzen.flaeche import Lage, Stuetzenform
-from opencivil.durchstanzen.stelle import KeArt, Naeherungsstufe, Plattenart
+from opencivil.durchstanzen.stelle import (
+    KeArt, Naeherungsstufe, Plattenart, mittlere_hoehe, statische_hoehen,
+)
 from opencivil.durchstanzen.systeme import Durchstanzsystem
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.lesen import bereich
+from opencivil.projekt.lesen import ProjektFehler, bereich
 from opencivil.projekt.netz import Netz, neue_kennung
 from opencivil.querschnitt.platte import UEBERDECKUNG, Richtung
 
@@ -170,6 +172,28 @@ class DurchstanzEintrag(BauteilEintrag):
         """Die Materialien, auf die die Stelle zeigt: Beton und Betonstahl."""
         return [k for k in (self.beton, self.stahl) if k]
 
+    def regeln(self, wo: str) -> None:
+        """
+        Die Platte und jeder Bereich sind dicker, als Überdeckung und Stäbe
+        im Mittel brauchen: sonst läge d dort nicht über null, und heraus käme
+        ein negativer Widerstand oder um die Stütze «erfüllt, ∞» (Benutzer,
+        2026-12-03). Ein Bereich hat das d der Platte, verschoben um den
+        Unterschied der Dicke (:func:`~opencivil.durchstanzen.bereiche.d_bei`):
+        er braucht also so viel wie sie. Das ist falsch, nicht unfertig -- es
+        steht rot.
+        """
+        d = mittlere_hoehe(statische_hoehen(
+            self.h, self.c, {Richtung.X: self.phi_x, Richtung.Y: self.phi_y}, self.aussen))
+        tiefe = self.h - d
+        for name, h, er in (("die Platte", self.h, "Sie"),
+                            *((f"Bereich {b.kennung}", b.h, "Er") for b in self.plattenbereiche)):
+            d_h = d_bei(h, self.h, d)
+            if d_h <= 0.0:
+                raise ProjektFehler(
+                    f"{name} ist mit h = {h:g} mm zu dünn – Überdeckung und Stäbe brauchen im "
+                    f"Mittel {_mm(tiefe)} mm, d wäre {_mm(d_h)} mm. {er} muss dicker sein als "
+                    f"{_mm(tiefe)} mm.", wo=wo, falsch=True)
+
     def netz(self) -> Netz:
         """Die Knoten, mit dem Zusammenführen gleicher Koordinaten -- wie im Zeichenfenster."""
         return Netz(self, lambda k, x, y: GrundrissknotenEintrag(kennung=k, x=x, y=y),
@@ -195,3 +219,8 @@ class DurchstanzEintrag(BauteilEintrag):
             knoten=[netz.an(x, y) for x, y in punkte], h=h, seite=seite)
         self.plattenbereiche.append(eintrag)
         return eintrag
+
+
+def _mm(laenge: float) -> str:
+    """Eine Länge in mm auf eine Stelle, negativ mit «−»."""
+    return f"{round(laenge, 1) + 0.0:g}".replace("-", "−")

@@ -173,20 +173,22 @@ class Aufbau:
         """Ein Hinweis zum Eintrag mit dem Namensraum ``raum`` (:class:`Warnung`)."""
         self.warnungen.append(Warnung(raum, text))
 
-    def unfertig(self, liste: str, eintrag: Any, wo: str, grund: str, *, raum: str) -> None:
+    def unfertig(self, liste: str, eintrag: Any, wo: str, fehler: ProjektFehler, *,
+                 raum: str) -> None:
         """
         Ein Bauteil oder Material, dem noch etwas fehlt: es rechnet nicht,
         das Projekt schon, und ein Hinweis sagt, was fehlt -- ein unfertiger
         Zustand ist kein Fehler des Projekts (Benutzer, 2026-11-19). Bis
         dahin hielten eine Platte ohne Bewehrung, ein Pfahl ohne Schicht und
         eine halbfertige Zeichnung alles auf. ``liste`` ist seine Liste im
-        Projekt; ``grund`` ein Satzteil («noch keine Bewehrung») oder ein
-        Satz, ohne Punkt; ``raum`` sein Namensraum, «beton.b1». Eine
-        Baufunktion meldet es, indem sie einen :class:`ProjektFehler` wirft
-        (:func:`~opencivil.projekt.aufbau.aufbauen`).
+        Projekt; ``fehler``, was die Baufunktion geworfen hat
+        (:func:`~opencivil.projekt.aufbau.aufbauen`): sein Grund an der Stelle
+        ``wo`` (:meth:`~opencivil.projekt.lesen.ProjektFehler.grund_bei`) und
+        ob er falsch ist; ``raum`` sein Namensraum, «beton.b1».
         """
         name = getattr(eintrag, "anzeigename", eintrag.name)
-        self.unfertige[eintrag.kennung] = Unfertiges(liste, name, wo, grund)
+        grund = fehler.grund_bei(wo)
+        self.unfertige[eintrag.kennung] = Unfertiges(liste, name, wo, grund, fehler.falsch)
         self.warnen(raum, f"{wo}: {grund} → nichts zu rechnen.")
 
     def ohne_nachweis(self, teil: "Bauteil", wo: str, grund: str) -> None:
@@ -437,13 +439,15 @@ class Unfertiges:
     """
     Ein Bauteil oder Material, dem noch etwas fehlt -- seine Liste im
     Projekt, sein Name, wie es in Meldungen heisst, und was
-    (:meth:`Aufbau.unfertig`).
+    (:meth:`Aufbau.unfertig`). ``falsch``: es fehlt nicht nur etwas, es
+    widerspricht sich (:class:`~opencivil.projekt.lesen.ProjektFehler`).
     """
 
     liste: str
     name: str
     wo: str
     grund: str
+    falsch: bool = False
 
     @property
     def meldung(self) -> str:
@@ -595,7 +599,7 @@ def material(baustoffe: Mapping[str, Baustoff], kennung: str, art: Union[str, Se
     grund = materialgrund(kennung, None if gefunden is None
                           else (gefunden.art.value, gefunden.name), art)
     if grund:
-        raise ProjektFehler(f"{feld}: {grund.text}.", wo=wo)
+        raise ProjektFehler(f"{feld}: {grund.text}.", wo=wo, falsch=grund.falsch)
     return gefunden
 
 

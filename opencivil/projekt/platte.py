@@ -407,7 +407,7 @@ class QuerschnittEintrag(Querschnittsangaben):
             raise ProjektFehler(
                 f"die Überdeckungen ergeben zusammen {zusammen:g} mm "
                 f"und lassen in einer {self.h:g} mm dicken Platte keinen Platz für "
-                f"Bewehrung.", wo=wo)
+                f"Bewehrung.", wo=wo, falsch=True)
 
     def fallnamen(self) -> List[Fallnamen]:
         """

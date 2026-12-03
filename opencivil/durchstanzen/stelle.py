@@ -37,7 +37,7 @@ SI-Basis.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Sequence, Tuple
+from typing import Dict, List, Mapping, Sequence, Tuple
 
 from opencivil.core.berechnung import Berechnung
 from opencivil.core.einheiten import KN, KN_PRO_M2, KNM_PRO_M, M, MM, Groesse
@@ -157,6 +157,25 @@ def eingaben_fuer(flaeche: GestuetzteFlaeche, stufe: Naeherungsstufe, ke: KeArt)
     """
     return tuple(dict.fromkeys((*VOR_DEN_MASSEN, *flaeche.masse, *NACH_DEN_MASSEN,
                                 *wirksame_stufe(flaeche, stufe).eingaben, *ke.eingaben)))
+
+
+def statische_hoehen(h: float, c: float, phi: Mapping[Richtung, float],
+                     aussen: Richtung) -> Dict[Richtung, float]:
+    """
+    Die statischen Höhen der beiden Lagen der Zugbewehrung (SIA 262:2025,
+    4.3.6.2.1): die äussere liegt c und ihren halben Durchmesser tief, die
+    innere dazu um den ganzen der äusseren -- in der Einheit, die alle Längen
+    teilen. Die Herleitung schreibt die Formeln dazu
+    (:meth:`.nachweis.Durchstanzen._statische_hoehe`); die Beschreibung
+    prüft mit denselben Zahlen, dass d über null liegt
+    (:meth:`opencivil.projekt.durchstanzen.DurchstanzEintrag.regeln`).
+    """
+    return {r: h - c - (0.0 if r is aussen else phi[aussen]) - phi[r] / 2.0 for r in Richtung}
+
+
+def mittlere_hoehe(lagen: Mapping[Richtung, float]) -> float:
+    """d, das Mittel der statischen Höhen der beiden Lagen (4.3.6.2.1)."""
+    return (lagen[Richtung.X] + lagen[Richtung.Y]) / 2.0
 
 
 # ===========================================================================

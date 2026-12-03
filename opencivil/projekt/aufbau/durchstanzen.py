@@ -41,12 +41,13 @@ def _ecken(eintrag: DurchstanzEintrag, knoten: List[str], name: str) -> List[Tup
     wo = ort_von(eintrag)
     fehlt = [k for k in knoten if k not in lage]
     if fehlt:
-        raise ProjektFehler(f"{name}: die Knoten {', '.join(fehlt)} gibt es nicht.", wo=wo)
+        raise ProjektFehler(f"{name}: die Knoten {', '.join(fehlt)} gibt es nicht.", wo=wo,
+                            falsch=True)
     punkte = [lage[k] for k in knoten]
     try:
         polygon_pruefen(punkte, name)
     except GeometrieFehler as fehler:
-        raise ProjektFehler(str(fehler), wo=wo) from None
+        raise ProjektFehler(str(fehler), wo=wo, falsch=True) from None
     return punkte
 
 
@@ -68,13 +69,13 @@ def bereiche(eintrag: DurchstanzEintrag, flaeche: GestuetzteFlaeche,
     try:
         verschachteln([b.ecken for b in ergebnis], [b.titel for b in ergebnis])
     except GeometrieFehler as fehler:
-        raise ProjektFehler(str(fehler), wo=wo) from None
+        raise ProjektFehler(str(fehler), wo=wo, falsch=True) from None
     if flaeche.hat_form:
         umriss = flaeche.umriss(masse, 0.0)
         for b in ergebnis:
             if beziehung(umriss, b.ecken) not in (Beziehung.ERSTES_IM_ZWEITEN, Beziehung.GETRENNT):
                 raise ProjektFehler(f"{b.titel} schneidet die Stütze: ein Bereich umschliesst sie "
-                                    f"ganz oder liegt neben ihr.", wo=wo)
+                                    f"ganz oder liegt neben ihr.", wo=wo, falsch=True)
     return ergebnis
 
 

@@ -297,6 +297,7 @@ class TestVollstaendigeAblage(unittest.TestCase):
         self.assertEqual(meldung(projekt), (
             "Platte 'Decke über EG': Überdeckungen und Lagen ergeben zusammen 108 mm – "
             "mehr als die Dicke h = 80 mm; die oberen und unteren Lagen kreuzten sich."))
+        self.assertTrue(projekt.aufbauen().unfertige["q1"].falsch)
         q.h = 108.0         # Sie berühren sich: das geht noch.
         self.assertNotIn("q1", projekt.aufbauen().unfertige)
 
@@ -612,7 +613,8 @@ class TestMaterialsperre(unittest.TestCase):
                 antwort = dienst.bearbeite("rechnen", {"projekt": roh})
                 self.assertEqual(antwort.status, 200)
                 unfertige = antwort.daten["unfertige"]
-                self.assertEqual(unfertige["materialien"]["b1"], {"name": name, "grund": grund})
+                self.assertEqual(unfertige["materialien"]["b1"],
+                                 {"name": name, "grund": grund, "falsch": False})
                 self.assertEqual(unfertige["querschnitte"]["q1"]["grund"],
                                  f"das Material «{name}» rechnet nicht – warum, steht bei ihm")
 

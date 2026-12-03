@@ -82,12 +82,18 @@ class ProjektFehler(Exception):
 
     Bis 2026-11-20 stand der Ort nur im Text, und wer den Grund an seiner
     Stelle brauchte, schnitt ihn wieder heraus.
+
+    ``falsch``: die Beschreibung widerspricht sich -- ein Stahl, wo ein Beton
+    hingehört, eine Platte dünner, als Überdeckung und Stäbe brauchen --,
+    statt dass nur etwas fehlt. Das steht rot, was nur fehlt grau (Benutzer,
+    2026-11-19).
     """
 
-    def __init__(self, grund: str, *, wo: str = "") -> None:
+    def __init__(self, grund: str, *, wo: str = "", falsch: bool = False) -> None:
         super().__init__(f"{wo}: {grund}" if wo else grund)
         self.grund = grund
         self.wo = wo
+        self.falsch = falsch
 
     def grund_bei(self, wo: str) -> str:
         """

@@ -276,7 +276,8 @@ class TestApiAbbildung(unittest.TestCase):
         """
         Ein Bauteil, dem noch etwas fehlt, kommt mit Name und Grund unter
         seiner Liste an, wie in der Zuordnung -- die Oberfläche zeigt es an
-        seiner Stelle (Benutzer, 2026-11-19). Jede Liste ist da, auch leer.
+        seiner Stelle (Benutzer, 2026-11-19), grau: es ist nicht falsch.
+        Jede Liste ist da, auch leer.
         """
         p = dienst.bearbeite("beispiel", {}).daten
         platte = next(q for q in p["querschnitte"] if q["kennung"] == "q1")
@@ -286,7 +287,8 @@ class TestApiAbbildung(unittest.TestCase):
         self.assertEqual(antwort.status, 200)
         unfertige = antwort.daten["unfertige"]
         self.assertEqual(unfertige["querschnitte"],
-                         {"q1": {"name": "Decke über EG", "grund": "noch keine Bewehrung"}})
+                         {"q1": {"name": "Decke über EG", "grund": "noch keine Bewehrung",
+                                 "falsch": False}})
         self.assertNotIn("q1", antwort.daten["zuordnung"]["querschnitte"])
         self.assertEqual(set(unfertige), set(antwort.daten["zuordnung"]))
 

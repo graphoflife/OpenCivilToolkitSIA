@@ -293,14 +293,18 @@ export function bildDer(k) {
 /**
  * Was einem Bauteil noch fehlt, an seiner Stelle: über seinem Editor und in
  * der Zusammenfassung. `unfertig` ist sein Eintrag in `loesung.unfertige`
- * (Name und Grund) oder nichts -- dann auch kein Hinweis. Ein unfertiger
- * Zustand ist kein Fehler des Projekts (Benutzer, 2026-11-19): er sagt, was
- * fehlt, und der Rest rechnet weiter. Darum steht er grau wie jede Meldung,
- * der nur etwas fehlt; bis 2026-11-21 stand er gelb wie eine Warnung.
+ * (Name, Grund und ob er falsch ist) oder nichts -- dann auch kein Hinweis.
+ * Ein unfertiger Zustand ist kein Fehler des Projekts (Benutzer, 2026-11-19):
+ * er sagt, was fehlt, und der Rest rechnet weiter. Darum steht er grau wie
+ * jede Meldung, der nur etwas fehlt; bis 2026-11-21 stand er gelb wie eine
+ * Warnung. Widerspricht sich der Eintrag (`falsch`) -- ein Stahl, wo ein
+ * Beton hingehört, eine Platte dünner, als ihre Bewehrung braucht --, steht
+ * er wie jede Meldung von etwas Falschem (`meldungshinweise`).
  */
 export function unfertigHinweis(unfertig) {
   return unfertig
-    ? el('div.hinweis', {}, [el('b', { text: 'Nichts zu rechnen: ' }), `${unfertig.grund}.`])
+    ? el(unfertig.falsch ? 'div.hinweis.hinweis-warnung' : 'div.hinweis', {},
+      [el('b', { text: 'Nichts zu rechnen: ' }), `${unfertig.grund}.`])
     : null;
 }
 

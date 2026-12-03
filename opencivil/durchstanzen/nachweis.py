@@ -98,7 +98,7 @@ from opencivil.durchstanzen.schnitt import (
     Auswertung, Punkt, nachweisschnitt, schatten_am_schnitt,
 )
 from opencivil.durchstanzen.stelle import (
-    Durchstanzstelle, KeArt, Naeherungsstufe, wirksame_stufe,
+    Durchstanzstelle, KeArt, Naeherungsstufe, mittlere_hoehe, statische_hoehen, wirksame_stufe,
 )
 from opencivil.durchstanzen.stufen import Bereichswerte, Stufe, Stufenwerte, Stuetzenhoehe
 from opencivil.nachweis.querkraft_ohne_buegel import beiwert_k_g
@@ -414,26 +414,23 @@ class Stuetzenrechnung:
     def _statische_hoehe(self, e: Eingaben, p: Protokoll,
                          w: Zwischenwerte) -> Tuple[Wert, Dict[Richtung, Wert]]:
         """Die statischen Höhen der beiden Lagen in der Platte und ihr Mittel d (4.3.6.2.1)."""
-        s = self.stelle
-        h, c = e.g("h").si, e.g("c").si
-        phi = {Richtung.X: e.g("phi_x").si, Richtung.Y: e.g("phi_y").si}
-        aussen, innen = s.aussen, s.aussen.gegenrichtung
+        aussen = self.stelle.aussen
+        si = statische_hoehen(e.g("h").si, e.g("c").si,
+                              {Richtung.X: e.g("phi_x").si, Richtung.Y: e.g("phi_y").si}, aussen)
         hoehen: Dict[Richtung, Wert] = {}
         for r in (Richtung.X, Richtung.Y):
             k = r.value
             if r is aussen:
-                si = h - c - phi[r] / 2.0
                 vorlage = rf"@h - @c - \frac{{@phi_{k}}}{{2}}"
             else:
-                si = h - c - phi[aussen] - phi[r] / 2.0
                 vorlage = rf"@h - @c - @phi_{aussen.value} - \frac{{@phi_{k}}}{{2}}"
-            hoehen[r] = w.laenge(f"d_{k}", f"d_{k}", si)
+            hoehen[r] = w.laenge(f"d_{k}", f"d_{k}", si[r])
             lage = "äusseren" if r is aussen else "inneren"
             p.formel(hoehen[r], vorlage, {"h": e["h"], "c": e["c"], "phi_x": e["phi_x"],
                                           "phi_y": e["phi_y"]},
                      titel=f"Statische Höhe der Lage in {k} ({'aussen' if r is aussen else 'innen'})",
                      name=f"Statische Höhe der {lage} Lage")
-        d = w.laenge("d", "d", (hoehen[Richtung.X].groesse.si + hoehen[Richtung.Y].groesse.si) / 2.0)
+        d = w.laenge("d", "d", mittlere_hoehe({r: v.groesse.si for r, v in hoehen.items()}))
         p.formel(d, r"\frac{@d_x + @d_y}{2}", {"d_x": hoehen[Richtung.X], "d_y": hoehen[Richtung.Y]},
                  titel="Mittlere statische Höhe der beiden Lagen der Zugbewehrung",
                  referenz="SIA 262:2025, 4.3.6.2.1")

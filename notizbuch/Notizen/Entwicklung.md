@@ -7,6 +7,34 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Zu dünne Platte: eine Meldung statt einer Zahl
+
+Eine Durchstanzstelle nahm eine Platte, die dünner ist, als Überdeckung und
+Stäbe brauchen: mit h = 40 mm, c = 30 mm und ⌀16 in beiden Lagen wurde
+d = −6 mm und V_Rd,c negativ; ein Bereich von 40 mm in einer Platte von
+240 mm gab um die Stütze «erfüllt, ∞». Neu rechnet die Stelle dann nicht
+und sagt hervorgehoben, wer zu dünn ist (Benutzer, 2026-12-03): «Nichts zu
+rechnen: Bereich B1 ist mit h = 40 mm zu dünn – Überdeckung und Stäbe
+brauchen im Mittel 46 mm, d wäre −6 mm. Er muss dicker sein als 46 mm.»
+
+Vorgeschlagen war, dass schon das Feld h die Zahl abweist. Die Grenze hängt
+aber an vier Feldern – c, ⌀_x, ⌀_y und welche Lage aussen liegt –, und das
+Feld müsste dafür den Kern fragen oder die Regel ein zweites Mal kennen.
+Geprüft wird darum vor dem Rechnen, an einer Stelle
+(`DurchstanzEintrag.regeln`), mit denselben Zahlen wie die Herleitung
+(`statische_hoehen`, `d_bei`): so fängt die Regel auch ein grösseres c oder
+dickere Stäbe. Ein Bereich hat das d der Platte, um den Unterschied der
+Dicke verschoben; er braucht also gleich viel wie sie.
+
+Hervorgehoben statt grau steht es, weil ein `ProjektFehler` neu `falsch`
+trägt, wo sich der Eintrag widerspricht, statt dass nur etwas fehlt. Die
+Antwort gibt es unter `unfertige` weiter, und «Nichts zu rechnen» steht dann
+wie jede Meldung von etwas Falschem. So gekennzeichnet sind auch ein
+Material der falschen Art – «Beton: «B500B» ist kein Beton» stand bis heute
+grau –, die zu dünne Platte der App Platte (Überdeckungen, gekreuzte Lagen)
+und die Bereiche des Durchstanzens, die sich überlappen oder die Stütze
+schneiden. Die übrigen Regeln stehen noch grau (TODO).
+
 ## 2026-12-03 · FEM: die Netzweite bleibt wählbar
 
 Gefragt war, ob 0.5 m als Netzweite bleibt. Der Benutzer will sie wählen

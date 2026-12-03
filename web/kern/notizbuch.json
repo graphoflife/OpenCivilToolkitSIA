@@ -7751,6 +7751,7 @@
         "Plattenbereich.enthaelt",
         "Versatz",
         "Anteil",
+        "d_bei",
         "Dicken",
         "Dicken.aussen",
         "Dicken.vorfahren",
@@ -8118,6 +8119,8 @@
         "KeArt.eingaben",
         "wirksame_stufe",
         "eingaben_fuer",
+        "statische_hoehen",
+        "mittlere_hoehe",
         "_platte",
         "_durchstanzbewehrung",
         "_einwirkung",
@@ -11395,9 +11398,11 @@
         "DurchstanzEintrag",
         "DurchstanzEintrag.neu",
         "DurchstanzEintrag.materialien",
+        "DurchstanzEintrag.regeln",
         "DurchstanzEintrag.netz",
         "DurchstanzEintrag.aussparung",
-        "DurchstanzEintrag.plattenbereich"
+        "DurchstanzEintrag.plattenbereich",
+        "_mm"
       ]
     },
     {

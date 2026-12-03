@@ -1,5 +1,5 @@
 ---
-erzeugt: 701b6044eb99
+erzeugt: 1bec3e6362e8
 art: modul
 tags: [modul]
 ---
@@ -90,7 +90,7 @@ Ein Hinweis zum Eintrag mit dem Namensraum `raum` ([[opencivil.projekt.aufbau.ke
 #### Aufbau.unfertig
 
 ```python
-def unfertig(self, liste: str, eintrag: Any, wo: str, grund: str, *, raum: str) -> None
+def unfertig(self, liste: str, eintrag: Any, wo: str, fehler: ProjektFehler, *, raum: str) -> None
 ```
 
 Ein Bauteil oder Material, dem noch etwas fehlt: es rechnet nicht,
@@ -98,10 +98,10 @@ das Projekt schon, und ein Hinweis sagt, was fehlt – ein unfertiger
 Zustand ist kein Fehler des Projekts (Benutzer, 2026-11-19). Bis
 dahin hielten eine Platte ohne Bewehrung, ein Pfahl ohne Schicht und
 eine halbfertige Zeichnung alles auf. `liste` ist seine Liste im
-Projekt; `grund` ein Satzteil («noch keine Bewehrung») oder ein
-Satz, ohne Punkt; `raum` sein Namensraum, «beton.b1». Eine
-Baufunktion meldet es, indem sie einen [[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]] wirft
-([[opencivil.projekt.aufbau#aufbauen|aufbauen]]).
+Projekt; `fehler`, was die Baufunktion geworfen hat
+([[opencivil.projekt.aufbau#aufbauen|aufbauen]]): sein Grund an der Stelle
+`wo` ([[opencivil.projekt.lesen#ProjektFehler.grund_bei|grund_bei]]) und
+ob er falsch ist; `raum` sein Namensraum, «beton.b1».
 
 #### Aufbau.ohne_nachweis
 
@@ -400,12 +400,14 @@ class Unfertiges
 
 Ein Bauteil oder Material, dem noch etwas fehlt – seine Liste im
 Projekt, sein Name, wie es in Meldungen heisst, und was
-([[opencivil.projekt.aufbau.kern#Aufbau.unfertig|Aufbau.unfertig]]).
+([[opencivil.projekt.aufbau.kern#Aufbau.unfertig|Aufbau.unfertig]]). `falsch`: es fehlt nicht nur etwas, es
+widerspricht sich ([[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]]).
 
 - `liste: str`
 - `name: str`
 - `wo: str`
 - `grund: str`
+- `falsch: bool = False`
 
 #### Unfertiges.meldung
 

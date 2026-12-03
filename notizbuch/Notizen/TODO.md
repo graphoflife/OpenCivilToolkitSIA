@@ -357,14 +357,17 @@ Vorschläge.
       Stufe entlang, an der eine Leiste ansetzen könnte; ein Hinweis sagt,
       dass das Werkzeug dort keine vorschlägt. Vorschlag: so lassen, bis
       jemand es braucht. Vorläufig: so.
-- [ ] **Aufräumen: eine Platte oder ein Bereich dünner als die
-      Bewehrung tief liegt.** Gefunden beim Bau von Schritt 13c, nicht
-      behoben. Heute nimmt das Werkzeug eine Platte mit h = 40 mm an,
-      obwohl c und die Stäbe tiefer liegen: d wird −6 mm, und V_Rd,c ist
-      negativ. Ebenso einen Bereich mit 40 mm in einer Platte von 240 mm –
-      um die Stütze steht dann «erfüllt, ∞». Vorschlag: die Felder h der
-      Platte und des Bereichs weisen eine Dicke ab, bei der d nicht über
-      null liegt, rot und mit dem Namen. Vorläufig: nicht geprüft.
+- [ ] **Rot, was falsch ist: die übrigen Regeln.** Seit 2026-12-03 kann
+      ein Fehler sagen, dass sich der Eintrag widerspricht und nicht nur
+      etwas fehlt (`ProjektFehler(…, falsch=True)`); dann steht «Nichts zu
+      rechnen» hervorgehoben statt grau. So gekennzeichnet sind bisher ein
+      Material der falschen Art, die zu dünne Platte (Platte und
+      Durchstanzen) und die Bereiche des Durchstanzens. Die übrigen Regeln,
+      die einen Widerspruch melden – etwa zwei gleich benannte Materialien
+      oder α_min über α_max aus einer Datei –, stehen noch grau. Je Regel
+      ein Wort im Code; welche falsch sind, wäre einmal durchzugehen. Auch
+      die Kopfzeile oben rechts sagt bei einem falschen Bauteil noch
+      «einem Bauteil fehlt noch etwas».
 - [ ] **Mauerwerk: die Dichte je Sorte.** Für das Eigengewicht nimmt jede
       Sorte eine Zeile der SIA 261:2020, Anhang A, Tabelle 28 – die der
       gelochten Steine ihrer Art: Backstein 13, Zementstein und
