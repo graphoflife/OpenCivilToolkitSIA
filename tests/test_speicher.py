@@ -18,6 +18,7 @@ import unittest
 from opencivil.core.rechenwerk import Loesung
 from opencivil.projekt import KnickEintrag, Projekt, QuerschnittEintrag
 from opencivil.web import dienst, speicher
+from tests.test_decke_projekt import bilder, mit_lasten, zeichnung
 
 
 def projekt_mit_zwei_platten() -> dict:
@@ -140,6 +141,45 @@ class TestDasselbeErgebnis(unittest.TestCase):
             # Der Textvergleich umfasst das ganze Protokoll samt Reihenfolge
             # der Blöcke: daran hängt der Bericht.
             rechnen(beschreibung, frisch=False)
+
+
+class TestOhneHerleitung(unittest.TestCase):
+    """
+    Zeichnung und Bilder einer Decke fragen nach einer Änderung nacheinander
+    nach ihr, oft vor der Rechnung des ganzen Projekts: gerechnet wird sie
+    dann einmal, ohne Herleitung.
+    """
+
+    def setUp(self):
+        dienst.SPEICHER.leeren()
+        dienst.OHNE_HERLEITUNG.leeren()
+
+    def zaehler(self):
+        return dienst.OHNE_HERLEITUNG.treffer, dienst.OHNE_HERLEITUNG.fehlgriffe
+
+    def test_die_bilder_nehmen_die_rechnung_der_zeichnung(self):
+        p = mit_lasten()
+        zeichnung(p)
+        warm = bilder(p, "GZT")
+        self.assertEqual(self.zaehler(), (1, 1))
+        dienst.OHNE_HERLEITUNG.leeren()
+        self.assertEqual(als_text(warm), als_text(bilder(p, "GZT")))
+
+    def test_nach_einer_aenderung_neu(self):
+        p = mit_lasten()
+        zeichnung(p)
+        p.decken[0].platten[0].h = 220.0
+        bilder(p, "GZT")
+        self.assertEqual(self.zaehler(), (0, 2))
+
+    def test_nicht_in_den_speicher_der_rechnung(self):
+        """Die Rechnung braucht die Herleitung: sie rechnet selbst und legt sie ab."""
+        p = mit_lasten()
+        zeichnung(p)
+        self.assertEqual(dienst.SPEICHER.belegt, 0)
+        antwort = dienst.bearbeite("rechnen", {"projekt": p.als_dict()})
+        self.assertEqual(antwort.status, 200)
+        self.assertGreater(dienst.SPEICHER.belegt, 0)
 
 
 class TestWasUebernommenWird(unittest.TestCase):

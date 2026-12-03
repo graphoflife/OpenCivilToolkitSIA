@@ -63,6 +63,12 @@ SPEICHER: speicher.Ergebnisspeicher[Loesung] = speicher.Ergebnisspeicher()
 #: unter demselben Abdruck wie seine Loesung (:func:`_analysen`).
 ANALYSEN: speicher.Ergebnisspeicher[list] = speicher.Ergebnisspeicher()
 
+#: Und fuer die Loesung eines Bauteils ohne Herleitung (:func:`_bauteil_rechnen`):
+#: Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach demselben
+#: Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige Plaetze -- gefragt
+#: wird nach dem, das gerade offen ist.
+OHNE_HERLEITUNG: speicher.Ergebnisspeicher[Loesung] = speicher.Ergebnisspeicher(plaetze=4)
+
 #: Und fuer die Diagramme einer Querschnittsanalyse, unter ihrem Abdruck und
 #: dem Schnitt (:func:`analysediagramme`). Die Oberflaeche fragt nach jeder
 #: Aenderung am Projekt neu, gleich wo; ob sich fuer diese Analyse etwas
@@ -253,15 +259,21 @@ def _abdruck(projekt: Projekt, beschreibung: Mapping[str, Any], aufbau, kennung:
 
 def _bauteil_rechnen(projekt: Projekt, aufbau, kennung: str) -> Loesung:
     """
-    Ein Bauteil gerechnet: aus dem Zwischenspeicher, wenn er es zu genau
-    dieser Beschreibung noch hat -- nach einer Rechnung ist das der Fall --,
-    sonst dieses eine, ohne Herleitung: wer hier fragt, will Werte und
-    Bilder, und die Zeichnung fragt nach jeder Eingabe.
+    Ein Bauteil gerechnet: aus einem Zwischenspeicher, wenn er es zu genau
+    dieser Beschreibung noch hat -- nach einer Rechnung oder einer Anfrage
+    hier --, sonst dieses eine, ohne Herleitung: wer hier fragt, will Werte
+    und Bilder, und die Zeichnung fragt nach jeder Eingabe. In
+    :data:`SPEICHER` kommt es nicht: daraus setzt die Rechnung das Protokoll
+    zusammen, und dem fehlte dann die Herleitung.
     """
-    teil = SPEICHER.hole(projekt.name, kennung,
-                         _abdruck(projekt, projekt.als_dict(), aufbau, kennung))
-    if teil is None:
-        return aufbau.werk.loese(*aufbau.materialziele(), *aufbau.ziele_von(kennung), ohne_herleitung=True)
+    stempel = _abdruck(projekt, projekt.als_dict(), aufbau, kennung)
+    for vorrat in (SPEICHER, OHNE_HERLEITUNG):
+        teil = vorrat.hole(projekt.name, kennung, stempel)
+        if teil is not None:
+            return teil
+    teil = aufbau.werk.loese(*aufbau.materialziele(), *aufbau.ziele_von(kennung),
+                             ohne_herleitung=True)
+    OHNE_HERLEITUNG.merken(projekt.name, kennung, stempel, teil)
     return teil
 
 

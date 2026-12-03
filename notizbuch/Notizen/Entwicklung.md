@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Zeichnung und Bilder rechnen ein Bauteil einmal
+
+Nach jeder Änderung fragen Zeichnung und Bilder eines Bauteils nacheinander
+nach ihm, oft bevor das ganze Projekt gerechnet ist, und jede Anfrage
+rechnete es neu. Neu merkt sich der Dienst diese Rechnung ohne Herleitung
+(`OHNE_HERLEITUNG` in `web/dienst.py`, vier Plätze, unter demselben Abdruck
+wie der Speicher der Rechnung; Benutzer, 2026-12-03). Beispiel: eine Decke
+nach FEM, 20 × 15 m mit Netzweite 0.5 m, rechnete nach einer Änderung zwei-
+bis dreimal je etwa 3 s auf der Seite, jetzt zweimal – für Zeichnung und
+Bilder und für die Rechnung, die die Herleitung braucht. Das gilt in jeder
+App. In den Speicher der Rechnung kommt sie nicht: aus ihm setzt die
+Rechnung das Protokoll zusammen.
+
 ## 2026-12-03 · Durchstanzen: der äussere Schnitt mit dem d jeder Stelle
 
 Der äussere Nachweisschnitt der Leisten (4.3.6.5.10, Figur 26) rechnete

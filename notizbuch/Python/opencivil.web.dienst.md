@@ -1,5 +1,5 @@
 ---
-erzeugt: 9497f4724e58
+erzeugt: c6e27f7e6178
 art: modul
 tags: [modul]
 ---
@@ -187,10 +187,12 @@ Bauteil, dem noch etwas fehlt, sagt der Fehler, was ([[opencivil.projekt.aufbau.
 def _bauteil_rechnen(projekt: Projekt, aufbau, kennung: str) -> Loesung
 ```
 
-Ein Bauteil gerechnet: aus dem Zwischenspeicher, wenn er es zu genau
-dieser Beschreibung noch hat – nach einer Rechnung ist das der Fall –,
-sonst dieses eine, ohne Herleitung: wer hier fragt, will Werte und
-Bilder, und die Zeichnung fragt nach jeder Eingabe.
+Ein Bauteil gerechnet: aus einem Zwischenspeicher, wenn er es zu genau
+dieser Beschreibung noch hat – nach einer Rechnung oder einer Anfrage
+hier –, sonst dieses eine, ohne Herleitung: wer hier fragt, will Werte
+und Bilder, und die Zeichnung fragt nach jeder Eingabe. In
+[[opencivil.web.dienst#Konstanten|SPEICHER]] kommt es nicht: daraus setzt die Rechnung das Protokoll
+zusammen, und dem fehlte dann die Herleitung.
 
 ### bericht
 
@@ -514,6 +516,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 
 - `SPEICHER = speicher.Ergebnisspeicher()` – Das Gedaechtnis zwischen zwei Anfragen – siehe [[opencivil.web.speicher]]. Im Modul und damit im Prozess: beim Server die laufende Sitzung, im Browser der offene Reiter.
 - `ANALYSEN = speicher.Ergebnisspeicher()` – Dasselbe fuer die Zeichendaten der Spannung-Dehnung-Analysen, je Bauteil unter demselben Abdruck wie seine Loesung ([[opencivil.web.dienst#_analysen|_analysen]]).
+- `OHNE_HERLEITUNG = speicher.Ergebnisspeicher(plaetze=4)` – Und fuer die Loesung eines Bauteils ohne Herleitung ([[opencivil.web.dienst#_bauteil_rechnen|_bauteil_rechnen]]): Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach demselben Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige Plaetze – gefragt wird nach dem, das gerade offen ist.
 - `DIAGRAMME = speicher.Ergebnisspeicher()` – Und fuer die Diagramme einer Querschnittsanalyse, unter ihrem Abdruck und dem Schnitt ([[opencivil.web.dienst#analysediagramme|analysediagramme]]). Die Oberflaeche fragt nach jeder Aenderung am Projekt neu, gleich wo; ob sich fuer diese Analyse etwas geaendert hat, entscheidet erst der Abdruck hier.
 - `BLECHMASSE = ('h', 'rippen', 'h_p', 'b_s', 'b_o', 'b_u', 'A_p')` – Was die Skizze einer Blechverbunddecke von ihrer Wahl liest: ihre Masse.
 - `ANFRAGEN = {'katalog': katalog, 'beispiel': beispiel, 'pruefen': pruefen, 'mappe…` – Name der Anfrage -> Funktion. Diese Namen sind der ganze Vertrag zwischen Oberflaeche und Kern; beide Huellen reichen sie unveraendert durch.

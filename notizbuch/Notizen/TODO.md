@@ -96,15 +96,11 @@ Vorschläge.
       beim Zeichnen 1 m und für den Bericht 0.5 m. Vorläufig: 0.5 m. Die
       Grenze von 3000 Knoten (`KNOTEN_HOECHSTENS`, nach Vorgabe) heisst auf
       der Seite etwa 9 s je Rechnung.
-- [ ] **FEM: schneller rechnen?** Zwei Wege, unabhängig vom Plan:
-      (a) Zeichnung und Bilder fragen nacheinander nach derselben Decke, und
-      jede rechnet sie neu (`_bauteil_rechnen` in `web/dienst.py` merkt
-      sich nichts) – ein kleiner Speicher dafür spart eine der zwei oder drei
-      Rechnungen, in jeder App. (b) Der Gleichungslöser
-      (`stabwerk/matrix.py`) mit `math.sumprod` statt `sum(map(mul, …))`:
-      die Zerlegung der Decke 20 × 15 m 0.48 statt 0.75 s, die Ergebnisse
-      gleich bis auf 10⁻¹². Vorschlag: beides, je als eigener Commit.
-      Vorläufig: nichts davon.
+- [ ] **FEM: der Gleichungslöser mit `math.sumprod`** statt
+      `sum(map(mul, …))` (`stabwerk/matrix.py`): die Zerlegung der Decke
+      20 × 15 m 0.48 statt 0.75 s, die Ergebnisse gleich bis auf 10⁻¹².
+      Vom Benutzer gewünscht (2026-12-03), als eigener Commit nach dem
+      Speicher für Zeichnung und Bilder.
 - [ ] **FEM: die Querkraft eines Trägers am Lager?** Der Balken hat je Stück
       zwischen zwei Knoten eine feste Querkraft; am Lager steht darum die
       des ersten Stücks, und die liegt zu tief: um 7 % bei 0.2 m, 12 % bei
