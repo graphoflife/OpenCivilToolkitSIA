@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Böschung: die Namen im Bild weichen einander aus
+
+Im Zeichenfenster des Beispiels «Ufer» stand der Name der Schicht S1 auf
+dem Zeichen der Absenkung AS1: S1 steht 14 px unter der Mitte der
+Böschung, und die Absenkung geht auf y = 1 m genau dort durch. Neu kennt
+jede Linie mehrere Stellen für ihren Namen – die Mitte ihrer längsten
+Strecke, weiter aussen auf ihr, dann die Mitten der übrigen –, und ein
+Name nimmt die erste, an der er keinen schon gesetzten berührt
+(`freieStelle`, `bo_bild.js`). Die Schichten setzen zuerst, dann das
+Wasser: das Zeichen von AS1 rückt nach links. Wie gross ein Name ist,
+schätzt die Zeichnung aus der Zahl seiner Zeichen. Auf der Karte unter
+«Diagramme», im grösseren Massstab, bleibt alles in der Mitte.
+
 ## 2026-12-03 · Ohne Einwirkung: ein Strich statt «∞, erfüllt»
 
 Ein Lastfall ohne Last – in der Querschnittsanalyse etwa «Leer» mit

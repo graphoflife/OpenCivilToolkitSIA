@@ -77,17 +77,44 @@ function ortVon(lagen, knoten) {
   return punkte.some((p) => !p) || punkte.length < 2 ? null : punkte;
 }
 
-/** Die Mitte der längsten Strecke einer Linie, im Bild -- dort steht ihr Name. */
-function mitteImBild(v, punkte) {
+/**
+ * Wo auf einer Linie ihr Name stehen kann, im Bild, die liebste Stelle
+ * zuerst: die Mitte ihrer längsten Strecke, dann weiter aussen auf dieser,
+ * dann die Mitten der übrigen Strecken, die längeren zuerst.
+ */
+function stellenImBild(v, punkte) {
   const bild = punkte.map((p) => nachBild(v, p));
-  let best = [bild[0], bild[0]];
-  for (let i = 1; i < bild.length; i += 1) {
-    const [a, b] = [bild[i - 1], bild[i]];
-    if (Math.hypot(b[0] - a[0], b[1] - a[1]) > Math.hypot(best[1][0] - best[0][0], best[1][1] - best[0][1])) {
-      best = [a, b];
-    }
-  }
-  return [(best[0][0] + best[1][0]) / 2, (best[0][1] + best[1][1]) / 2];
+  const laenge = ([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const strecken = bild.slice(1).map((b, i) => [bild[i], b]).sort((s, t) => laenge(t) - laenge(s));
+  const auf = ([a, b], t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  return [...[0.5, 0.3, 0.7, 0.15, 0.85].map((t) => auf(strecken[0], t)),
+    ...strecken.slice(1).map((s) => auf(s, 0.5))];
+}
+
+/** So weit unter seiner Linie steht der Name einer Schicht und eines Gleitpolygons -- px. */
+const UNTER_DER_LINIE = 14;
+
+/**
+ * Wie viel Platz ein Name an der Stelle `[x, y]` seiner Linie braucht, in
+ * px, links, oben, rechts, unten -- geschätzt aus der Zahl seiner Zeichen:
+ * der einer Schicht steht unter ihrer Linie, das Zeichen des Wassers auf
+ * seiner, rechts davon sein Name (wasserzeichen, gb_skizze.js).
+ */
+const schichtkasten = (name) => ([x, y]) => [x - 2, y + UNTER_DER_LINIE - 8,
+  x + 6 * name.length + 2, y + UNTER_DER_LINIE + 8];
+const wasserkasten = (name) => ([x, y]) => [x - 9, y - 15, x + 14 + 7.5 * name.length, y + 10];
+
+/**
+ * Die erste der `stellen`, an der ein Name mit dem Kasten `kasten(stelle)`
+ * keinen schon gesetzten berührt -- sonst die erste. Sein Kasten kommt zu
+ * den gesetzten (`belegt`): so steht der Name einer Schicht nicht auf dem
+ * Zeichen einer Absenkung, die unter der Mitte der Böschung durchgeht.
+ */
+function freieStelle(stellen, kasten, belegt) {
+  const frei = (k) => belegt.every((b) => k[2] < b[0] || k[0] > b[2] || k[3] < b[1] || k[1] > b[3]);
+  const stelle = stellen.find((s) => frei(kasten(s))) ?? stellen[0];
+  belegt.push(kasten(stelle));
+  return stelle;
 }
 
 /**
@@ -234,8 +261,8 @@ function ankerbild(v, modell, lagen, { fehler, texte }) {
 
 /** Der Name eines Gleitpolygons, unter der Mitte der längsten Strecke seines Zugs `punkte`. */
 function polygonname(v, punkte, name) {
-  const [x, y] = mitteImBild(v, punkte);
-  return text(x, y + 14, name, 'bo-kreisname');
+  const [[x, y]] = stellenImBild(v, punkte);
+  return text(x, y + UNTER_DER_LINIE, name, 'bo-kreisname');
 }
 
 /** Der Mittelpunkt `m` eines Kreises als Kreuz, daneben sein Name. */
@@ -433,13 +460,14 @@ export function boeschung(v, modell, {
   }
   const linien = svgEl('g');
   const namen = svgEl('g', { class: 'dk-namen' });
+  const belegt = [];
   for (const s of modell.schichten || []) {
     const punkte = ortVon(lagen, s.knoten);
     if (!punkte) continue;
     linien.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse('bo-linie', s.kennung) }),
       [`Schicht ${s.kennung}: ${worte.boden(s)}`, ...texte(s.kennung)]));
-    const [x, y] = mitteImBild(v, punkte);
-    namen.append(text(x, y + 14, s.kennung, 'dk-name ist-klein'));
+    const [x, y] = freieStelle(stellenImBild(v, punkte), schichtkasten(s.kennung), belegt);
+    namen.append(text(x, y + UNTER_DER_LINIE, s.kennung, 'dk-name ist-klein'));
   }
   const wasser = svgEl('g');
   for (const [liste, grund, wort] of [['grundwasser', 'gb-wasser bo-wasser', 'Grundwasserspiegel'],
@@ -449,7 +477,8 @@ export function boeschung(v, modell, {
       if (!punkte) continue;
       wasser.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse(grund, w.kennung) }),
         [`${wort} ${w.kennung}`, ...texte(w.kennung)]));
-      wasser.append(wasserzeichen(mitteImBild(v, punkte), w.kennung));
+      wasser.append(wasserzeichen(freieStelle(stellenImBild(v, punkte), wasserkasten(w.kennung), belegt),
+        w.kennung));
     }
   }
   const suche = rasterbild(v, modell, lagen, {
