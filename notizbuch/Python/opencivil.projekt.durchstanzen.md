@@ -1,5 +1,5 @@
 ---
-erzeugt: 77681b0d53c1
+erzeugt: 8282476e0f6f
 art: modul
 tags: [modul]
 ---
@@ -73,7 +73,7 @@ Knoten, seine Dicke und auf welcher Seite der Platte seine Stufe liegt.
 
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
-- `h: float = bereich(360.0, heisst='Dicke h', einheit=MM, ueber=0.0)`
+- `h: float = bereich(360.0, heisst='Dicke h', einheit=MM, ueber=0.0, fragt=True)`
 - `seite: Seite = Seite.STUETZE`
 
 ### DurchstanzEintrag
@@ -93,7 +93,7 @@ Eine Durchstanzstelle – siehe Dateikopf.
 - `plattenart: Plattenart = Plattenart.DECKE` – Decke: Zugbewehrung oben; Bodenplatte: unten, gegen die Bodenpressung.
 - `beton: str = ''` – Kennung des Betons.
 - `stahl: str = ''` – Kennung des Betonstahls der Biegebewehrung.
-- `h: float = bereich(280.0, heisst='Plattendicke h', einheit=MM, ueber=0.0)`
+- `h: float = bereich(280.0, heisst='Plattendicke h', einheit=MM, ueber=0.0, fragt=…`
 - `c: float = bereich(UEBERDECKUNG, heisst='Überdeckung c_nom', einheit=MM, ab=0.0)` – Die Überdeckung auf der Zugseite: oben bei der Decke, unten bei der Bodenplatte.
 - `c_v: float = bereich(30.0, heisst='Abstand der Verankerung c_v', einheit=MM, ab=0.…` – Der Abstand der Verankerung der Durchstanzbewehrung – der Köpfe der Anker, der Biegung der Bügel – von der Oberfläche der Druckseite (SIA 262:2025, Figur 26).
 - `system: Durchstanzsystem = Durchstanzsystem.ANCOPLUS` – Woraus die Durchstanzbewehrung besteht, wo es eine braucht: ancoPLUS, HALFEN HDB oder Bügel.
@@ -157,7 +157,9 @@ ein negativer Widerstand oder um die Stütze «erfüllt, ∞» (Benutzer,
 2026-12-03). Ein Bereich hat das d der Platte, verschoben um den
 Unterschied der Dicke ([[opencivil.durchstanzen.bereiche#d_bei|d_bei]]):
 er braucht also so viel wie sie. Das ist falsch, nicht unfertig – es
-steht rot.
+steht rot. Die Felder der Dicke fragen danach schon, bevor sie eine
+Zahl nehmen (`fragt`, Benutzer, 2026-12-03); ändert man danach c
+oder einen Durchmesser, sagt es die Meldung.
 
 #### DurchstanzEintrag.netz
 

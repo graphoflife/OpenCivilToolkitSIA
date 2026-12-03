@@ -73,7 +73,7 @@ class PlattenbereichEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
-    h: float = bereich(360.0, heisst="Dicke h", einheit=MM, ueber=0.0)
+    h: float = bereich(360.0, heisst="Dicke h", einheit=MM, ueber=0.0, fragt=True)
     seite: Seite = Seite.STUETZE
 
 
@@ -97,7 +97,7 @@ class DurchstanzEintrag(BauteilEintrag):
     stahl: str = ""
     """Kennung des Betonstahls der Biegebewehrung."""
 
-    h: float = bereich(280.0, heisst="Plattendicke h", einheit=MM, ueber=0.0)
+    h: float = bereich(280.0, heisst="Plattendicke h", einheit=MM, ueber=0.0, fragt=True)
     c: float = bereich(UEBERDECKUNG, heisst="Überdeckung c_nom", einheit=MM, ab=0.0)
     """Die Überdeckung auf der Zugseite: oben bei der Decke, unten bei der Bodenplatte."""
 
@@ -180,7 +180,9 @@ class DurchstanzEintrag(BauteilEintrag):
         2026-12-03). Ein Bereich hat das d der Platte, verschoben um den
         Unterschied der Dicke (:func:`~opencivil.durchstanzen.bereiche.d_bei`):
         er braucht also so viel wie sie. Das ist falsch, nicht unfertig -- es
-        steht rot.
+        steht rot. Die Felder der Dicke fragen danach schon, bevor sie eine
+        Zahl nehmen (``fragt``, Benutzer, 2026-12-03); ändert man danach c
+        oder einen Durchmesser, sagt es die Meldung.
         """
         d = mittlere_hoehe(statische_hoehen(
             self.h, self.c, {Richtung.X: self.phi_x, Richtung.Y: self.phi_y}, self.aussen))

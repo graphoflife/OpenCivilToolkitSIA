@@ -190,7 +190,8 @@ def bereich(vorgabe: Any = dataclasses.MISSING, *, heisst: str,
             unter: Optional[float] = None, bis_feld: Optional[str] = None,
             unter_feld: Optional[str] = None, bis_faktor: float = 1.0,
             quer_zu: Optional[Tuple[str, float]] = None,
-            fabrik: Optional[Callable[[], Any]] = None, zeichen: Optional[str] = None) -> Any:
+            fabrik: Optional[Callable[[], Any]] = None, zeichen: Optional[str] = None,
+            fragt: bool = False) -> Any:
     """
     Ein Feld, dessen Zahl in einem :class:`Bereich` liegen muss -- eine
     Kriechzahl ab null etwa. Bei einer Liste von Zahlen gilt er fuer jede,
@@ -200,6 +201,12 @@ def bereich(vorgabe: Any = dataclasses.MISSING, *, heisst: str,
     (:attr:`Bereich.bis_offen`) -- wie ``bis`` und ``unter``. ``zeichen``
     steht in einer engen Maske statt des Namens, der dann ihr Titel ist:
     «h_p» statt «Höhe der Rippe h_p» (:func:`feldangaben`).
+
+    ``fragt``: die Maske fragt den Kern, bevor sie eine Zahl nimmt, und
+    weist eine ab, mit der sich der Eintrag widerspräche
+    (:func:`~opencivil.web.dienst.eintrag_pruefen`) -- für eine Zahl, die
+    eine Regel über mehrere Felder begrenzt (``regeln``), etwa die Dicke
+    einer Platte, die Überdeckung und Stäbe fassen muss.
     """
     metadata: Dict[str, Any] = {
         "bereich": Bereich(heisst, einheit, ueber=ueber, ab=ab, bis=bis, unter=unter,
@@ -207,6 +214,8 @@ def bereich(vorgabe: Any = dataclasses.MISSING, *, heisst: str,
                            bis_offen=unter_feld is not None, quer_zu=quer_zu)}
     if zeichen is not None:
         metadata["zeichen"] = zeichen
+    if fragt:
+        metadata["fragt"] = True
     if fabrik is not None:
         return dataclasses.field(default_factory=fabrik, metadata=metadata)
     return dataclasses.field(default=vorgabe, metadata=metadata)
@@ -247,6 +256,8 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]:
     Nimmt ein Feld ein Material (:func:`materialfeld`), steht dort, welche
     Arten: ``stoffe``. Hat es ein Zeichen fuer eine enge Maske
     (:func:`bereich`), steht es dort mit seinem Namen: ``zeichen``, ``heisst``.
+    Fragt es den Kern, bevor es eine Zahl nimmt (:func:`bereich`), steht
+    dort ``fragt``.
 
     Haelt ein Feld je Material eine Wahl (:func:`je_material`), steht dort,
     was ein Material ohne eigene waehlt: ``vorgabe`` -- und ist die Wahl
@@ -270,6 +281,8 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]:
             angabe["stoffe"] = list(f.metadata["stoffe"])
         if "zeichen" in f.metadata:
             angabe.update(zeichen=f.metadata["zeichen"], heisst=b.heisst)
+        if f.metadata.get("fragt"):
+            angabe["fragt"] = True
         if "je_material" in f.metadata:
             angabe["vorgabe"] = f.metadata["je_material"]
             if "wahl" in f.metadata:

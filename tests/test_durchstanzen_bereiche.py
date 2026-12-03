@@ -17,6 +17,8 @@ import unittest
 
 from opencivil.durchstanzen.bereiche import Dicken, Plattenbereich, Seite
 from opencivil.projekt import Projekt
+from opencivil.web import dienst
+from opencivil.web.api import katalog
 from opencivil.web.durchstanzdaten import situation
 from tests.test_durchstanzen import F_YD, E_S, MIT, TAU_CD, projekt, rechnen, texte
 from tests.test_durchstanzen_kennzahl import kennzahl
@@ -230,6 +232,55 @@ class TestWasNichtGeht(unittest.TestCase):
         self.assertIn("Bereich B1 ist mit h = 40 mm zu dünn – Überdeckung und Stäbe brauchen im "
                       "Mittel 46 mm, d wäre −6 mm. Er muss dicker sein als 46 mm.",
                       meldung(mit_bereich(h_B=40.0)))
+
+
+class TestDasFeldFragt(unittest.TestCase):
+    """
+    Die Felder der Dicke fragen den Kern, bevor sie eine Zahl nehmen
+    (Benutzer, 2026-12-03): ``eintrag_pruefen`` im Dienst sagt, was sich dann
+    widerspräche -- dieselbe Regel wie vor dem Rechnen. Ändert man danach c
+    oder einen Durchmesser, sagt es die Meldung am Ort.
+    """
+
+    def frage(self, p, aendern):
+        """Was der Kern sagt, wenn ``aendern`` die Stelle von ``p`` so änderte."""
+        eintrag = p.durchstanzstellen[0].als_dict()
+        aendern(eintrag)
+        antwort = dienst.bearbeite("eintrag_pruefen", {"projekt": p.als_dict(), "eintrag": eintrag})
+        self.assertEqual(antwort.status, 200, antwort.daten)
+        return antwort.daten["grund"]
+
+    def test_welche_felder_fragen(self):
+        felder = katalog()["felder"]
+        self.assertTrue(felder["durchstanz"]["h"]["fragt"])
+        self.assertTrue(felder["plattenbereich"]["h"]["fragt"])
+        self.assertNotIn("fragt", felder["durchstanz"]["c"])
+
+    def test_eine_zu_duenne_platte(self):
+        self.assertEqual(self.frage(mit_bereich(), lambda d: d.update(h=40.0)),
+                         "Die Platte ist mit h = 40 mm zu dünn – Überdeckung und Stäbe brauchen "
+                         "im Mittel 46 mm, d wäre −6 mm. Sie muss dicker sein als 46 mm")
+        self.assertEqual(self.frage(mit_bereich(), lambda d: d.update(h=47.0)), "")
+
+    def test_ein_zu_duenner_bereich(self):
+        def duenner(d):
+            d["plattenbereiche"][0]["h"] = 40.0
+        self.assertTrue(self.frage(mit_bereich(), duenner).startswith(
+            "Bereich B1 ist mit h = 40 mm zu dünn"))
+
+    def test_nur_was_die_aenderung_bringt(self):
+        """
+        Ist der Bereich schon zu dünn, nimmt die Platte eine Dicke, die passt
+        -- den Bereich sagt die Meldung am Ort --, aber keine zu dünne.
+        """
+        p = mit_bereich(h_B=40.0)
+        self.assertEqual(self.frage(p, lambda d: d.update(h=250.0)), "")
+        self.assertTrue(self.frage(p, lambda d: d.update(h=30.0)).startswith(
+            "Die Platte ist mit h = 30 mm zu dünn"))
+
+    def test_was_nur_fehlt_zaehlt_nicht(self):
+        """Ohne Namen rechnet die Stelle nicht, aber das ist grau, kein Widerspruch."""
+        self.assertEqual(self.frage(mit_bereich(), lambda d: d.update(name="")), "")
 
 
 class TestWasDieOberflaecheSieht(unittest.TestCase):

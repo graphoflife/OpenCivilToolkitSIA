@@ -1,5 +1,5 @@
 ---
-erzeugt: eada4bb4a8e5
+erzeugt: 22b59f024ef8
 art: modul
 tags: [modul]
 ---
@@ -187,7 +187,7 @@ Was ein Material im Feld `feld` ([[opencivil.projekt.lesen#je_material|je_materi
 ### bereich
 
 ```python
-def bereich(vorgabe: Any=dataclasses.MISSING, *, heisst: str, einheit: Optional[Einheit]=None, ueber: Optional[float]=None, ab: Optional[float]=None, bis: Optional[float]=None, unter: Optional[float]=None, bis_feld: Optional[str]=None, unter_feld: Optional[str]=None, bis_faktor: float=1.0, quer_zu: Optional[Tuple[str, float]]=None, fabrik: Optional[Callable[[], Any]]=None, zeichen: Optional[str]=None) -> Any
+def bereich(vorgabe: Any=dataclasses.MISSING, *, heisst: str, einheit: Optional[Einheit]=None, ueber: Optional[float]=None, ab: Optional[float]=None, bis: Optional[float]=None, unter: Optional[float]=None, bis_feld: Optional[str]=None, unter_feld: Optional[str]=None, bis_faktor: float=1.0, quer_zu: Optional[Tuple[str, float]]=None, fabrik: Optional[Callable[[], Any]]=None, zeichen: Optional[str]=None, fragt: bool=False) -> Any
 ```
 
 Ein Feld, dessen Zahl in einem [[opencivil.core.bereich#Bereich|Bereich]] liegen muss – eine
@@ -198,6 +198,12 @@ uebersteigt, `unter_feld` eines, unter dessen Zahl sie bleibt
 ([[opencivil.core.bereich#Bereich|Bereich.bis_offen]]) – wie `bis` und `unter`. `zeichen`
 steht in einer engen Maske statt des Namens, der dann ihr Titel ist:
 «h_p» statt «Höhe der Rippe h_p» ([[opencivil.projekt.lesen#feldangaben|feldangaben]]).
+
+`fragt`: die Maske fragt den Kern, bevor sie eine Zahl nimmt, und
+weist eine ab, mit der sich der Eintrag widerspräche
+([[opencivil.web.dienst#eintrag_pruefen|eintrag_pruefen]]) – für eine Zahl, die
+eine Regel über mehrere Felder begrenzt (`regeln`), etwa die Dicke
+einer Platte, die Überdeckung und Stäbe fassen muss.
 
 ### als_groesse
 
@@ -238,6 +244,8 @@ kennt erst die Maske.
 Nimmt ein Feld ein Material ([[opencivil.projekt.lesen#materialfeld|materialfeld]]), steht dort, welche
 Arten: `stoffe`. Hat es ein Zeichen fuer eine enge Maske
 ([[opencivil.projekt.lesen#bereich|bereich]]), steht es dort mit seinem Namen: `zeichen`, `heisst`.
+Fragt es den Kern, bevor es eine Zahl nimmt ([[opencivil.projekt.lesen#bereich|bereich]]), steht
+dort `fragt`.
 
 Haelt ein Feld je Material eine Wahl ([[opencivil.projekt.lesen#je_material|je_material]]), steht dort,
 was ein Material ohne eigene waehlt: `vorgabe` – und ist die Wahl

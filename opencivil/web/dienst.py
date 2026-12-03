@@ -41,7 +41,7 @@ from opencivil.projekt import (
     ProjektFehler,
 )
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
-from opencivil.projekt.lesen import inhalt_pruefen
+from opencivil.projekt.lesen import inhalt_pruefen, ort_von
 from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.projekt.staebe import MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
@@ -440,6 +440,41 @@ def fallname(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     raise DienstFehler(400, f"Einen Fall {index + 1} unter '{pfad}' hat {bauteil.name} nicht.")
 
 
+def eintrag_pruefen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+    """
+    Was sich an einem Bauteil widerspräche, wenn ein Feld es so änderte:
+    ``{projekt, eintrag}`` hinein -- das Projekt, wie es ist, und das
+    Bauteil mit der neuen Zahl --, ``{grund}`` hinaus, leer, wenn nichts
+    Neues. Was nur fehlt, zählt nicht, nur ein Widerspruch (``falsch``), und
+    nur einer, den die Änderung bringt: stand derselbe schon vorher da, sagt
+    ihn die Meldung am Ort. Ein Feld, das fragt (``fragt`` in
+    :func:`~opencivil.projekt.lesen.feldangaben`), nimmt seine Zahl erst
+    danach; die Regel ist dieselbe wie vor dem Rechnen
+    (:func:`~opencivil.projekt.lesen.inhalt_pruefen`), wie beim Namen eines
+    Falls (:func:`fallname`).
+    """
+    roh = rumpf.get("eintrag")
+    if not isinstance(roh, dict):
+        raise DienstFehler(400, "Es fehlt das geänderte Bauteil.")
+    alt = _projekt(rumpf).bauteil(str(roh.get("kennung") or ""))
+    wo = ort_von(alt)
+    try:
+        neu = type(alt).aus_dict(roh, wo)
+    except ProjektFehler as fehler:
+        return {"grund": satzanfang(fehler.grund_bei(wo))}
+    grund = _widerspruch(neu, wo)
+    return {"grund": "" if grund == _widerspruch(alt, wo) else grund}
+
+
+def _widerspruch(eintrag: Any, wo: str) -> str:
+    """Womit sich ``eintrag`` widerspricht -- leer, wenn nichts, auch wenn ihm nur etwas fehlt."""
+    try:
+        inhalt_pruefen(eintrag, wo)
+    except ProjektFehler as fehler:
+        return satzanfang(fehler.grund_bei(wo)) if fehler.falsch else ""
+    return ""
+
+
 def geometrie(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     """
     Was das Zeichenfenster einer Querschnittsanalyse zeigt -- ohne Nachweise.
@@ -835,6 +870,7 @@ ANFRAGEN: Dict[str, Callable[[Mapping[str, Any]], Dict[str, Any]]] = {
     "sandbox_zuruecksetzen": sandbox_zuruecksetzen,
     "verweise": verweise,
     "fallname": fallname,
+    "eintrag_pruefen": eintrag_pruefen,
     "rechnen": rechnen,
     "bericht": bericht,
     "bewehrung_suchen": bewehrung_suchen,

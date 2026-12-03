@@ -361,6 +361,15 @@ Vorschläge.
       Stufe entlang, an der eine Leiste ansetzen könnte; ein Hinweis sagt,
       dass das Werkzeug dort keine vorschlägt. Vorschlag: so lassen, bis
       jemand es braucht. Vorläufig: so.
+- [ ] **Ein Feld fragt den Kern: auch anderswo?** Seit 2026-12-03 fragen
+      die Dicken des Durchstanzens – die der Platte und die eines Bereichs
+      – den Kern, bevor sie eine Zahl nehmen, und weisen eine zu dünne
+      Platte ab (`fragt` am Feld, Dienst `eintrag_pruefen`). Dieselbe Frage
+      könnten dort c und die Durchmesser stellen, ebenso die Dicke einer
+      Platte in der App «Platten», die ihre Überdeckungen fassen muss. Die
+      Dicke für den nächsten Bereich fragt nicht: einen Bereich gibt es da
+      noch nicht. Vorschlag: so lassen, bis es jemand vermisst. Vorläufig:
+      so.
 - [ ] **Rot, was falsch ist: die übrigen Regeln.** Seit 2026-12-03 kann
       ein Fehler sagen, dass sich der Eintrag widerspricht und nicht nur
       etwas fehlt (`ProjektFehler(…, falsch=True)`); dann steht «Nichts zu

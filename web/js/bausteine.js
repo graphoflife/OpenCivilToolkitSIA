@@ -9,6 +9,7 @@
  * ohnehin niemandem im Besonderen gehören.
  */
 
+import { api } from './api.js';
 import {
   auswahl, el, melden, undListe, zahlfeld,
 } from './dom.js';
@@ -446,19 +447,38 @@ function vorgabewert(f, eintrag) {
 }
 
 /**
+ * Was sich am Bauteil `eintrag` widerspräche, wenn `aenderung` es so änderte
+ * -- der Satz des Kerns, leer, wenn nichts Neues (`eintrag_pruefen` im
+ * Dienst). Dieselbe Regel wie vor dem Rechnen; antwortet der Kern nicht,
+ * gilt die Zahl: vor dem Rechnen prüft er ohnehin.
+ */
+export async function kernFragt(eintrag, aenderung) {
+  const kopie = structuredClone(eintrag);
+  aenderung(kopie);
+  try {
+    return (await api.eintragPruefen(zustand.projekt, kopie)).grund;
+  } catch {
+    return '';
+  }
+}
+
+/**
  * Ein Feld der Vorgaben als Zeile: die Beschriftung mit dem Zeichen, Einheit
  * und Grenzen aus dem Katalog (`katalog.felder[klasse]`) -- in welcher
  * Einheit der Kern eine Zahl meint, steht an ihrem Feld im Kern und nur dort.
  * Begrenzen die Wahlen die Zahl enger (`bis`), weist das Feld eine grössere
- * mit dem Satz des Kerns ab; legen sie sie fest, steht sie grau da.
+ * mit dem Satz des Kerns ab; legen sie sie fest, steht sie grau da. Fragt es
+ * den Kern (`fragt`), nimmt es eine Zahl erst nach seiner Antwort.
  */
 function vorgabezeile(klasse, eintrag, f, aendern) {
   const angabe = feldangabe(klasse, f.feld);
   const titel = vorgabetitel(f);
+  const aenderung = (v) => (x) => { x[f.feld] = v; };
   return feld([`${f.beschriftung} `, span(f.zeichen)], zahlfeld({
     wert: vorgabewert(f, eintrag), schritt: f.schritt, titel, readonly: f.fest,
     angabe: f.bis === undefined ? angabe : { ...angabe, bis_wahl: { zahl: f.bis, satz: f.bis_satz } },
-    beiAenderung: (v) => aendern((x) => { x[f.feld] = v; }),
+    beiAenderung: (v) => aendern(aenderung(v)),
+    pruefen: angabe.fragt ? (v) => kernFragt(eintrag, aenderung(v)) : null,
   }), angabe.einheit || '', titel);
 }
 

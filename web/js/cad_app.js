@@ -33,7 +33,7 @@
  */
 
 import {
-  VAR, gemeinsam, klappgruppe, mitVar, wahlSchalter,
+  VAR, gemeinsam, kernFragt, klappgruppe, mitVar, wahlSchalter,
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import { imSpiel } from './cad_auswahl.js';
@@ -372,20 +372,24 @@ function eckenEigenschaften(a, z, schluessel) {
 /**
  * Die gewählten Einträge einer Liste, zum Ändern zugleich: `wert(feld)` ist,
  * was sie gemeinsam haben, sonst VAR; `setzen(feld)(w)` schreibt in alle --
- * `dazu(e, feld, zz)` darf an jedem mehr ändern.
+ * `dazu(e, feld, zz)` darf an jedem mehr ändern. `pruefen(feld)(w)` fragt
+ * den Kern, was sich an der Zeichnung `z` dann widerspräche (`kernFragt`),
+ * für ein Feld, das fragt.
  */
 export function zugleich(a, z, liste, kennungen, dazu = () => {}) {
   const gewaehlt = z[liste].filter((e) => kennungen.includes(e.kennung));
+  const aenderung = (feld, w) => (zz) => {
+    for (const e of zz[liste]) {
+      if (!kennungen.includes(e.kennung)) continue;
+      e[feld] = w;
+      dazu(e, feld, zz);
+    }
+  };
   return {
     gewaehlt,
     wert: (feld) => gemeinsam(gewaehlt.map((e) => e[feld])),
-    setzen: (feld) => (w) => a.aendern((zz) => {
-      for (const e of zz[liste]) {
-        if (!kennungen.includes(e.kennung)) continue;
-        e[feld] = w;
-        dazu(e, feld, zz);
-      }
-    }),
+    setzen: (feld) => (w) => a.aendern(aenderung(feld, w)),
+    pruefen: (feld) => (w) => kernFragt(z, aenderung(feld, w)),
   };
 }
 

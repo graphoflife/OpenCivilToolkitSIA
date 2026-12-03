@@ -213,6 +213,9 @@ function engste(wahl, ...grenzen) {
  * 37.5° still auf 38°, bis 2026-11-19 hielt eine Stelle von 150 % erst beim
  * Rechnen ihr Bauteil an. Ebenso gegen ein anderes Feld, das es begrenzt --
  * α_min nicht über α_max --, wenn `neben` den Eintrag mit dessen Zahl gibt.
+ * Begrenzt eine Regel über mehrere Felder die Zahl (`fragt` im Katalog),
+ * fragt das Feld mit `pruefen` den Kern, bevor es sie nimmt: eine Platte,
+ * die Überdeckung und Stäbe nicht fasst, weist es mit seinem Satz ab.
  *
  * @param {number[]} [stufen]  erlaubte Werte; sonst wird `schritt` verwendet
  * @param {number|null} [leer] was ein geleertes Feld meldet; fehlt es, bleibt
@@ -221,10 +224,13 @@ function engste(wahl, ...grenzen) {
  * @param {Object} [angabe]    was der Kern über das Feld weiss: Grenzen, ganz
  * @param {Object} [neben]     der Eintrag des Feldes, für die Grenze gegen ein
  *                             anderes Feld (`grenzeVerletzt`)
+ * @param {Function} [pruefen] fragt den Kern nach einer Zahl: ein Versprechen
+ *                             mit dem Satz, warum er sie abwiese, leer, wenn er
+ *                             sie nimmt (`kernFragt` in bausteine.js)
  */
 export function zahlfeld({
   wert, schritt = 1, stufen, min, max, beiAenderung, titel, readonly, leer, platzhalter,
-  angabe = {}, neben = {},
+  angabe = {}, neben = {}, pruefen = null,
 }) {
   const unten = engste(Math.max,
     min ?? angabe.ab ?? (angabe.ueber === undefined ? undefined : angabe.ueber + schritt),
@@ -232,8 +238,8 @@ export function zahlfeld({
   const oben = engste(Math.min,
     max ?? angabe.bis ?? (angabe.unter === undefined ? undefined : angabe.unter - schritt),
     grenzeNeben(angabe.bis_feld, neben, -schritt), angabe.bis_wahl?.zahl);
-  const uebernehmen = (neu, getippt = String(neu)) => {
-    const grund = neu === null ? '' : grenzeVerletzt(angabe, neu, neben);
+  const uebernehmen = async (neu, getippt = String(neu)) => {
+    const grund = neu === null ? '' : grenzeVerletzt(angabe, neu, neben) || (pruefen ? await pruefen(neu) : '');
     if (!grund) {
       beiAenderung(neu);
       return;

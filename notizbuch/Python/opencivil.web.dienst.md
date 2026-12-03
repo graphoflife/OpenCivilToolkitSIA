@@ -1,5 +1,5 @@
 ---
-erzeugt: fbc7ad5e397d
+erzeugt: 3f5c1d0afd1f
 art: modul
 tags: [modul]
 ---
@@ -264,6 +264,31 @@ hinein – das Bauteil, die Liste darin (`knickfaelle`,
 leer, wenn er darf. Das Namensfeld fragt, bevor es einen Namen
 uebernimmt; die Regel ist dieselbe wie vor dem Rechnen
 ([[opencivil.projekt.fallnamen|fallnamen]]).
+
+### eintrag_pruefen
+
+```python
+def eintrag_pruefen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+```
+
+Was sich an einem Bauteil widerspräche, wenn ein Feld es so änderte:
+`{projekt, eintrag}` hinein – das Projekt, wie es ist, und das
+Bauteil mit der neuen Zahl –, `{grund}` hinaus, leer, wenn nichts
+Neues. Was nur fehlt, zählt nicht, nur ein Widerspruch (`falsch`), und
+nur einer, den die Änderung bringt: stand derselbe schon vorher da, sagt
+ihn die Meldung am Ort. Ein Feld, das fragt (`fragt` in
+[[opencivil.projekt.lesen#feldangaben|feldangaben]]), nimmt seine Zahl erst
+danach; die Regel ist dieselbe wie vor dem Rechnen
+([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]), wie beim Namen eines
+Falls ([[opencivil.web.dienst#fallname|fallname]]).
+
+### _widerspruch
+
+```python
+def _widerspruch(eintrag: Any, wo: str) -> str
+```
+
+Womit sich `eintrag` widerspricht – leer, wenn nichts, auch wenn ihm nur etwas fehlt.
 
 ### geometrie
 

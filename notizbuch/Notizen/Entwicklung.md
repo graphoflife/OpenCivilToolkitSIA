@@ -7,6 +7,35 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Das Feld h weist eine zu dünne Platte ab
+
+Beim Durchstanzen fragen die Felder der Dicke – die der Platte und die
+eines gewählten Bereichs im Zeichenfenster – jetzt den Rechenkern, bevor
+sie eine Zahl nehmen (Benutzer, 2026-12-03). Vorher nahm das Feld jede Zahl
+über null, und erst die rote Meldung «Nichts zu rechnen» sagte, dass die
+Platte zu dünn ist.
+
+- **Beispiel:** Innenstütze, c = 35 mm, ⌀16 in beiden Lagen. Tippt man
+  h = 45, bleibt 280 stehen, und unten erscheint rot: «Die Platte ist mit
+  h = 45 mm zu dünn – Überdeckung und Stäbe brauchen im Mittel 51 mm,
+  d wäre −6 mm. Sie muss dicker sein als 51 mm: 45 ist nicht übernommen.»
+  Ein Bereich mit 40 mm ebenso, mit «Bereich B1 ist …».
+- **Wie:** Ein Feld kann im Kern `fragt` tragen (`bereich(…, fragt=True)`,
+  im Katalog bei seinen Angaben). Das Zahlenfeld schickt dann den
+  geänderten Eintrag an den neuen Dienst `eintrag_pruefen`; der prüft ihn
+  wie vor dem Rechnen (`inhalt_pruefen`) und nennt einen Widerspruch –
+  nicht, was nur fehlt, und nicht einen, der schon vorher bestand. So
+  steht die Regel weiter nur in `DurchstanzEintrag.regeln`. Vorbild war
+  das Namensfeld eines Falls, das schon so fragt (`fallname`). Die Antwort
+  kommt in etwa 50 ms.
+- **Die Meldung bleibt:** Ändert man danach c oder einen Durchmesser,
+  sagt die Meldung am Ort, dass die Platte zu dünn ist.
+
+Im Browser geprüft an «Jeder Nachweis einmal» mit einem Bereich um die
+Innenstütze: 45 mm abgewiesen, 300 mm genommen; im Zeichenfenster 40 mm
+abgewiesen, 380 mm genommen. Offen, ob mehr Felder fragen sollen: in
+[[TODO]].
+
 ## 2026-12-03 · Die Randdehnung an beiden Enden
 
 Die Randzugdehnung einer Mauerwerkswand nach SIA 266, Gl. (23) prüfte nur

@@ -175,6 +175,11 @@ export const api = {
    */
   fallname: (projekt, kennung, pfad, index, name) =>
     ruf('fallname', { projekt, kennung, pfad, index, name }),
+  /**
+   * Was sich am Bauteil widerspräche, wenn ein Feld es so änderte -- `{grund}`,
+   * leer, wenn nichts Neues: `eintrag` ist das Bauteil mit der neuen Zahl.
+   */
+  eintragPruefen: (projekt, eintrag) => ruf('eintrag_pruefen', { projekt, eintrag }),
   /** Ohne `ziele` alles; mit `ziele` genau diese samt dem, was sie brauchen. */
   rechnen: (projekt, ziele) => ruf('rechnen', { projekt, ziele }),
   /** M-V-Kurven für selbst gewählte Normalkräfte: {Kennung: N_Ed in kN}. */
