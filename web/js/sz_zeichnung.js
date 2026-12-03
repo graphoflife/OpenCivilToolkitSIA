@@ -20,7 +20,7 @@
  */
 
 import { karte } from './bausteine.js';
-import { el, svgEl } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 import {
   BREITE, legende, linie, mass, pfeil, schraffur, text, textzeile, zahl,
 } from './gb_skizze.js';
@@ -190,10 +190,7 @@ function situationsbild(s, d) {
     const breite = Math.max(40, rechts - 150 - p[0]);
     const kurve = d.linie.map(([z, J]) => [p[0] + J * breite, y0 + z * kTiefe]);
     zeichne(
-      svgEl('path', {
-        d: `${[p, ...kurve, unten].map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')} Z`,
-        class: 'sz-flaeche',
-      }),
+      svgEl('path', { d: `${wegDurch([p, ...kurve, unten])} Z`, class: 'sz-flaeche' }),
       linie([p, unten], 'gb-hilfslinie'),
       linie(kurve, 'sz-linie'),
       svgEl('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3.5, class: 'sz-punkt' }),

@@ -24,7 +24,7 @@
  */
 
 import { skalar } from './cad_modell.js';
-import { svgEl } from './dom.js';
+import { svgEl, wegDurch } from './dom.js';
 
 /**
  * Eine leere Ansicht: noch nie gemessen, noch nie eingepasst. `grenzen`:
@@ -120,10 +120,7 @@ export function einpassen(v, umriss, { rand = 46 } = {}) {
 
 /** Ein Pfad durch Weltpunkte, als SVG-Anweisung. */
 export function pfad(v, punkte, zu = true) {
-  return punkte.map((p, i) => {
-    const [x, y] = nachBild(v, p);
-    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(' ') + (zu && punkte.length > 2 ? ' Z' : '');
+  return wegDurch(punkte.map((p) => nachBild(v, p))) + (zu && punkte.length > 2 ? ' Z' : '');
 }
 
 export function text(x, y, inhalt, klasse, anker = 'middle') {

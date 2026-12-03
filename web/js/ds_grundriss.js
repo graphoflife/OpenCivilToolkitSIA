@@ -22,7 +22,7 @@
  */
 
 import { karte } from './bausteine.js';
-import { el, svgEl } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 import { ansichtKarte } from './ds_ansicht.js';
 import { BREITE, legende, linie, text } from './gb_skizze.js';
 import { zustand } from './zustand.js';
@@ -30,12 +30,6 @@ import { zustand } from './zustand.js';
 /** So hoch wird das Bild höchstens und mindestens, in px. */
 const HOEHE = [260, 520];
 const RAND = 18;
-
-/** `[x, y]` -> «M… L…», geschlossen oder offen. */
-function pfadVon(punkte, zu) {
-  const d = punkte.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
-  return zu ? `${d} Z` : d;
-}
 
 /**
  * Was vom Rechteck `sicht` jenseits eines Plattenrands liegt: das Rechteck,
@@ -73,7 +67,7 @@ export function grundrissTeile(s, bild, sicht, aussparungen = s.aussparungen,
   for (const b of bereiche) teile.push(...bereichTeile(b, bild));
   for (const r of s.raender) {
     const aussen = jenseits(sicht, r);
-    if (aussen.length >= 3) teile.push(svgEl('path', { d: pfadVon(px(aussen), true), class: 'ds-jenseits' }));
+    if (aussen.length >= 3) teile.push(svgEl('path', { d: `${wegDurch(px(aussen))} Z`, class: 'ds-jenseits' }));
   }
   for (const r of s.raender) {
     const t = [-Math.sin(r.richtung), Math.cos(r.richtung)];
@@ -84,7 +78,7 @@ export function grundrissTeile(s, bild, sicht, aussparungen = s.aussparungen,
     ]), 'ds-rand'));
   }
   for (const a of aussparungen) teile.push(...aussparungTeile(px(a)));
-  teile.push(svgEl('path', { d: pfadVon(px(s.umriss), true), class: 'ds-stuetze' }));
+  teile.push(svgEl('path', { d: `${wegDurch(px(s.umriss))} Z`, class: 'ds-stuetze' }));
   if (s.pilz) teile.push(...pilzTeile(s.pilz, px));
   for (const b of [s.leisten, ...s.stufen.map((st) => st.leisten)]) {
     if (b) teile.push(...leistenTeile(b, px));
@@ -116,13 +110,13 @@ export function bereichTeile(b, bild) {
     x: (x + 5).toFixed(1), y: (y + 13).toFixed(1), class: 'ds-bereich-text',
   });
   schrift.textContent = `${b.name} · h = ${b.h} mm`;
-  return [svgEl('path', { d: pfadVon(punkte, true), class: 'ds-bereich' }), schrift];
+  return [svgEl('path', { d: `${wegDurch(punkte)} Z`, class: 'ds-bereich' }), schrift];
 }
 
 /** Der Stahlpilz: seine Stege, seine gestützte Fläche und der Schnitt um sie. */
 function pilzTeile(pilz, px) {
   return [
-    svgEl('path', { d: pfadVon(px(pilz.umriss), true), class: 'ds-pilzflaeche' }),
+    svgEl('path', { d: `${wegDurch(px(pilz.umriss))} Z`, class: 'ds-pilzflaeche' }),
     ...pilz.stege.map((steg) => linie(px(steg), 'ds-steg')),
     ...pilz.schnitt.map((l) => linie(px(l.punkte), l.zaehlt ? 'ds-pilzschnitt' : 'ds-pilzschnitt-nicht')),
   ];
@@ -156,7 +150,7 @@ export function aussparungTeile(punkte, klasse = '') {
   const ys = punkte.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   return [
-    svgEl('path', { d: pfadVon(punkte, true), class: `ds-aussparung ${klasse}` }),
+    svgEl('path', { d: `${wegDurch(punkte)} Z`, class: `ds-aussparung ${klasse}` }),
     svgEl('path', {
       d: `M${x0.toFixed(1)} ${y0.toFixed(1)} L${x1.toFixed(1)} ${y1.toFixed(1)} `
         + `M${x0.toFixed(1)} ${y1.toFixed(1)} L${x1.toFixed(1)} ${y0.toFixed(1)}`,

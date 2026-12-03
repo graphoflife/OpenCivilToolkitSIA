@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Aufräumen: ein Weg durch Punkte an einer Stelle
+
+Zieht eine Zeichnung eine Linie oder eine Fläche durch Punkte, braucht sie
+die Anweisung eines SVG-Pfads: «M x y L x y …». Diese baute jede Zeichnung
+selbst, an neunzehn Stellen. Geschrieben war sie jedes Mal etwas anders,
+teils als eigene Funktion mit eigenem Namen: `pfad`, `pfadVon`, `pfadAus`
+oder `strecke`. Jetzt baut sie `wegDurch` in `dom.js`. Wer die Fläche
+schliesst, hängt « Z» an. Die Ansichten mit Massstab (`pfad` in
+`cad_ansicht.js` und `qa_diagramme.js`) rechnen zuerst ihre Punkte ins
+Bild und geben sie dann an `wegDurch`.
+
+Nur das Bild einer Profilreihe im Schalter (`profilwahl.js`) baut seinen
+Pfad noch selbst: Es rundet auf zwei Stellen, weil es nur 24 Punkte gross
+ist.
+
+Auf der Seite ändert sich nichts. Geprüft ist das im Browser an jeder App
+von «Jeder Nachweis einmal»: Kein Pfad enthält «NaN», und die Konsole
+meldet nichts.
+
 ## 2026-12-03 · Aufräumen: zu lange Zeilen
 
 158 Zeilen waren länger als 119 Zeichen: 25 in Python, 25 im Stil und 108

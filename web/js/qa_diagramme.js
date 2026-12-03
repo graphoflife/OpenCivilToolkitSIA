@@ -41,7 +41,7 @@ import { karte, wahlSchalter } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import { mitTitel } from './cad_app.js';
 import {
-  el, leerzustand, stilfarbe, svgEl, zahlfeld,
+  el, leerzustand, stilfarbe, svgEl, wegDurch, zahlfeld,
 } from './dom.js';
 import { aendern, ansichtVon, zustand } from './zustand.js';
 
@@ -132,10 +132,7 @@ function bildrahmen(zeichnung, breite, hoehe, rand = 34) {
 }
 
 function pfad(bild, punkte, zu = true) {
-  return punkte.map((p, i) => {
-    const [x, y] = bild(p);
-    return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
-  }).join(' ') + (zu ? ' Z' : '');
+  return wegDurch(punkte.map((p) => bild(p))) + (zu ? ' Z' : '');
 }
 
 function text(x, y, inhalt, attribute = {}) {

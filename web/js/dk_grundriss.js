@@ -42,7 +42,7 @@ import {
 } from './cad_ansicht.js';
 import { mitTitel, umrissVon } from './cad_app.js';
 import { flaecheVon, innen } from './cad_modell.js';
-import { el, svgEl } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 
 /** So klein wird eine Stütze im Bild höchstens, in px -- sonst verschwände sie beim Herauszoomen. */
 const STUETZE_MINDESTENS = 7;
@@ -148,7 +148,7 @@ function schraffur(p, q) {
     for (const seite of [1, -1]) {
       const a = [m[0] + n[0] * 2.5 * seite, m[1] + n[1] * 2.5 * seite];
       const b = [a[0] + (n[0] * 5 - t[0] * 4) * seite, a[1] + (n[1] * 5 - t[1] * 4) * seite];
-      teile.push(`M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}`);
+      teile.push(wegDurch([a, b]));
     }
   }
   return teile.join(' ');

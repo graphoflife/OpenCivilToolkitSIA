@@ -59,7 +59,7 @@ import { systemart, systemkatalog } from './bs_teile.js';
 import { nachBild } from './cad_ansicht.js';
 import { skalar } from './cad_modell.js';
 import { ANSICHTEN, achsenkreuz, basisAus } from './cad_raum.js';
-import { el, leerzustand, svgEl } from './dom.js';
+import { el, leerzustand, svgEl, wegDurch } from './dom.js';
 import { antwortZu } from './fallantwort.js';
 import { fallname, ohneFall } from './lastfaelle.js';
 import { aendern, eintragVon, zustand } from './zustand.js';
@@ -139,9 +139,6 @@ function auftrag(r, s, achse) {
 function linie(r, p, q, klasse) {
   return strecke(r.bild(p), r.bild(q), klasse);
 }
-
-export const pfad = (punkte) => punkte
-  .map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
 
 function schrift(x, y, inhalt, klasse = 'bs-d-text', anker = 'middle') {
   const t = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': anker, class: klasse });
@@ -252,8 +249,10 @@ function verlaufsbild(r, daten, g, extreme) {
     };
     const basis = s.proben.map((p) => r.bild(amStab(s, p.x)));
     const kurve = s.proben.map((p) => ordinate(p.x, p[g.feld]));
-    svg.append(svgEl('path', { d: `${pfad([...kurve, ...basis.reverse()])} Z`, class: `bs-d-flaeche ${g.klasse}` }));
-    svg.append(svgEl('path', { d: pfad(kurve), class: `bs-d-kurve ${g.klasse}` }));
+    svg.append(svgEl('path', {
+      d: `${wegDurch([...kurve, ...basis.reverse()])} Z`, class: `bs-d-flaeche ${g.klasse}`,
+    }));
+    svg.append(svgEl('path', { d: wegDurch(kurve), class: `bs-d-kurve ${g.klasse}` }));
     const e = extreme[name]?.[g.feld];
     const spitzen = e ? [e.groesst, e.kleinst] : [];
     const zaehlt = (v) => Math.abs(v) >= groesste * 0.01;
@@ -306,7 +305,7 @@ function verformungsbild(r, daten, extreme, e) {
     'bs-d-text bs-d-zusatz', 'end');
   freistellen(svg, [massstab]);
   for (const s of Object.values(daten.staebe)) {
-    const d = pfad(s.proben.map((p) => verschoben(amStab(s, p.x), p.u)));
+    const d = wegDurch(s.proben.map((p) => verschoben(amStab(s, p.x), p.u)));
     svg.append(svgEl('path', { d, class: 'bs-d-verformt' }));
   }
   // Nur, was zählt: ein Stab, der sich bloss mitbewegt, biegt sich kaum.

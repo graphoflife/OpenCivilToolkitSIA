@@ -52,7 +52,7 @@ import {
 } from './cad_ansicht.js';
 import { streckenlast } from './bs_symbole.js';
 import { mitTitel, umrissVon } from './cad_app.js';
-import { el, svgEl } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 import { wasserzeichen } from './gb_skizze.js';
 
 /** Wie viele Farben die Schichten haben -- die siebte nimmt wieder die erste. */
@@ -67,9 +67,6 @@ const ROHE_WORTE = { boden: () => '', lastart: (w) => w, widerstand: (w) => w };
 
 /** Eine Zahl mit dem Minus der Schrift: «−12.5». */
 const mitMinus = (wert, stellen) => zahlText(wert, stellen).replace('-', '−');
-
-/** Eine Strecke von `p` nach `q`, im Bild. */
-const strecke = (p, q) => `M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
 
 /** Die Orte einer Linie, in m -- null, wenn einer ihrer Knoten fehlt. */
 function ortVon(lagen, knoten) {
@@ -248,9 +245,11 @@ function ankerbild(v, modell, lagen, { fehler, texte }) {
       const s = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
       const n = [(-(q[1] - p[1]) / l) * ANKERKOPF, ((q[0] - p[0]) / l) * ANKERKOPF];
       const oben = n[1] > 0 ? [-n[0], -n[1]] : n;
-      teil.append(svgEl('path', { d: strecke(p, s), class: 'bo-ankerfrei' }),
-        svgEl('path', { d: strecke(s, q), class: 'bo-verankerung' }),
-        svgEl('path', { d: strecke([p[0] - n[0], p[1] - n[1]], [p[0] + n[0], p[1] + n[1]]), class: 'bo-ankerkopf' }),
+      teil.append(svgEl('path', { d: wegDurch([p, s]), class: 'bo-ankerfrei' }),
+        svgEl('path', { d: wegDurch([s, q]), class: 'bo-verankerung' }),
+        svgEl('path', {
+          d: wegDurch([[p[0] - n[0], p[1] - n[1]], [p[0] + n[0], p[1] + n[1]]]), class: 'bo-ankerkopf',
+        }),
         text((p[0] + s[0]) / 2 + 2.2 * oben[0], (p[1] + s[1]) / 2 + 2.2 * oben[1] + 3.5, z.kennung,
           `bo-teilname${rot}`));
     }

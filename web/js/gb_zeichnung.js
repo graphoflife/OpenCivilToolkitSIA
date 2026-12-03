@@ -15,7 +15,7 @@
  */
 
 import { karte } from './bausteine.js';
-import { auswahl, el, svgEl } from './dom.js';
+import { auswahl, el, svgEl, wegDurch } from './dom.js';
 import {
   BREITE, bogen, legende, linie, mass, pfeil, schraffur, text, textzeile, wasserzeichen, zahl,
 } from './gb_skizze.js';
@@ -144,10 +144,7 @@ function situationsbild(g, s, fall) {
 
   // -- Fundament ------------------------------------------------------------
   const fundament = [[0, kopf], [b, kopf], sohleR, sohleL].map(px);
-  zeichne(svgEl('path', {
-    d: `M${fundament.map((p) => p.map((v) => v.toFixed(1)).join(' ')).join(' L')} Z`,
-    class: 'gb-fundament',
-  }));
+  zeichne(svgEl('path', { d: `${wegDurch(fundament)} Z`, class: 'gb-fundament' }));
 
   // -- Masse: b über allem, t links am Fundament, t₁ rechts -----------------
   zeichne(

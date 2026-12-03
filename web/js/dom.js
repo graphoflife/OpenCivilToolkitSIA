@@ -69,6 +69,15 @@ export function svgEl(name, attribute = {}) {
 }
 
 /**
+ * Der Weg durch `punkte`, je `[x, y]` im Bild, als `d` eines SVG-Pfads:
+ * offen; wer ihn schliesst, hängt « Z» an. Bis 2026-12-03 baute jede
+ * Zeichnung ihn selbst, an neunzehn Stellen.
+ */
+export function wegDurch(punkte) {
+  return punkte.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
+}
+
+/**
  * Eine Farbe aus dem Stil, etwa `stilfarbe('richtung-x')` für `--richtung-x`.
  *
  * Für die Zeichnungen, die ihre Farben als SVG-Attribut setzen: sie nehmen

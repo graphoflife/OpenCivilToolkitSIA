@@ -72,7 +72,7 @@ import {
 import {
   knotenlastart, lagertext, lastart, lastrichtung, lastVon, raeumlich, systemart, systemkatalog, systemliste,
 } from './bs_teile.js';
-import { el, melden, svgEl } from './dom.js';
+import { el, melden, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
 import { ausVorlage, eintragVon, neueKennung, zustand } from './zustand.js';
 
@@ -460,9 +460,7 @@ function zeichnen(a, g) {
     if (quer.length || laengs !== 'frei') zeichen.append(linienlagerSymbol(p, q, quer, laengs));
     const klasse = [l.querschnitt ? 'bs-stab' : 'bs-linie',
       fehler(l.kennung) || beweglich.has(l.kennung) ? 'ist-fehler' : ''].join(' ');
-    linien.append(mitTitel(svgEl('path', {
-      d: `M${p[0].toFixed(1)} ${p[1].toFixed(1)} L${q[0].toFixed(1)} ${q[1].toFixed(1)}`, class: klasse,
-    }), texte(l.kennung)));
+    linien.append(mitTitel(svgEl('path', { d: wegDurch([p, q]), class: klasse }), texte(l.kennung)));
     if (!l.querschnitt) continue;
     // Die Faser nur, wo ihre Seite im Bild liegt -- nicht von vorne gesehen.
     const seite = achsen ? imBild(a.v, achsen.z) : null;

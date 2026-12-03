@@ -8,7 +8,7 @@
  * (pf_zeichnung.js) zeichnen mit denselben.
  */
 
-import { el, svgEl } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 import { span } from './mathe.js';
 
 /** Wie breit die Bilder gezeichnet werden, in px -- die Hülle skaliert sie. */
@@ -39,10 +39,7 @@ export function gruppe(klasse, kinder) {
 }
 
 export function linie(punkte, klasse) {
-  return svgEl('path', {
-    d: punkte.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' '),
-    class: klasse,
-  });
+  return svgEl('path', { d: wegDurch(punkte), class: klasse });
 }
 
 /** Ein Pfeil von `von` nach `bis`, die Spitze bei `bis`. */
@@ -61,9 +58,7 @@ export function pfeil(von, bis, klasse) {
   ];
   return gruppe(klasse, [
     linie([von, [x2 - ux * s * 0.8, y2 - uy * s * 0.8]], 'gb-pfeil-schaft'),
-    svgEl('path', {
-      d: `M${spitze.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join(' L')} Z`, class: 'gb-pfeil-spitze',
-    }),
+    svgEl('path', { d: `${wegDurch(spitze)} Z`, class: 'gb-pfeil-spitze' }),
   ]);
 }
 

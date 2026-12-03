@@ -49,7 +49,7 @@ import { mitTitel } from './cad_app.js';
 import { innen } from './cad_modell.js';
 import { grundrissBild } from './dk_grundriss.js';
 import { schnittbild } from './dk_schnitt.js';
-import { el, leerzustand, svgEl } from './dom.js';
+import { el, leerzustand, svgEl, wegDurch } from './dom.js';
 import { antwortZu } from './fallantwort.js';
 import { fallname, ohneFall } from './lastfaelle.js';
 import { katalog, zustand } from './zustand.js';
@@ -287,7 +287,7 @@ function linienlager(v, decke, ergebnis) {
       `${zahlText(ua, 2)} bis ${zahlText(ub, 2)} m: r = ${zahlText(r, STELLEN)} kN/m`
       + (l.eingespannt ? `, m = ${zahlText(m, STELLEN)} kNm/m` : ''));
     heraus.push(mitTitel(svgEl('path', {
-      d: `${punkte.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ')} Z`,
+      d: `${wegDurch(punkte)} Z`,
       class: 'dk-lagerverlauf',
     }), [`Linienlager ${l.name}`, ...titel]));
     // Hinter dem Verlauf, in der Mitte des Lagers: so weit draussen, wie er höchstens absteht.

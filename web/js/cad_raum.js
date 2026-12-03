@@ -24,7 +24,7 @@ import { wahlSchalter } from './bausteine.js';
 import {
   blickrichtung, nachBild, nachWelt, rasterschritt, richtungImBild, text,
 } from './cad_ansicht.js';
-import { el, svgEl } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 
 /** Die Arbeitsebenen: die Achse, die auf ihr senkrecht steht, und wie sie heissen. */
 export const EBENEN = [
@@ -178,7 +178,7 @@ export function raumRaster(a) {
       const fuenf = schritt * 5;
       for (let u = Math.ceil(k0 / schritt) * schritt; u <= k1; u += schritt) {
         const [p, q] = umgekehrt ? [punkt(l0, u), punkt(l1, u)] : [punkt(u, l0), punkt(u, l1)];
-        const d = `M${p[0].toFixed(1)} ${p[1].toFixed(1)} L${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+        const d = wegDurch([p, q]);
         if (Math.abs(u / fuenf - Math.round(u / fuenf)) < 1e-6) grob += d; else fein += d;
       }
     }

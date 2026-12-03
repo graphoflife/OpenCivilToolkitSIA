@@ -20,7 +20,7 @@
 
 import { karte } from './bausteine.js';
 import { mitTitel } from './cad_app.js';
-import { el, svgEl } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 import {
   BREITE, legende, linie, schraffur, text, zahl,
 } from './gb_skizze.js';
@@ -43,8 +43,7 @@ const MIT_WERT = 24;
 
 /** Eine geschlossene Fläche durch `punkte` in px. */
 function flaeche(punkte, klasse) {
-  const d = punkte.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
-  return svgEl('path', { d: `${d} Z`, class: klasse });
+  return svgEl('path', { d: `${wegDurch(punkte)} Z`, class: klasse });
 }
 
 /** Die Grenzen eines Umrisses, in mm: [x links, x rechts, y unten, y oben]. */

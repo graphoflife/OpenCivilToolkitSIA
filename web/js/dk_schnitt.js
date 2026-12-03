@@ -26,10 +26,10 @@
  * den Zeiger wird zwischen den dichten Proben nur gerade verbunden.
  */
 
-import { anschreiben, pfad, zeigerEinrichten } from './bs_diagramme.js';
+import { anschreiben, zeigerEinrichten } from './bs_diagramme.js';
 import { lagerSymbol } from './bs_symbole.js';
 import { zahlText } from './cad_ansicht.js';
-import { el, svgEl } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 
 const BREITE = 640;
 /** Platz links und rechts der Achse, in Bildpunkten: für die Werte an den Enden. */
@@ -55,7 +55,7 @@ function schrift([x, y], inhalt, klasse, anker = 'middle') {
   return t;
 }
 
-const strich = (p, q, klasse) => svgEl('path', { d: pfad([p, q]), class: klasse });
+const strich = (p, q, klasse) => svgEl('path', { d: wegDurch([p, q]), class: klasse });
 
 /**
  * Die Lager an derselben Stelle als eines -- wo der Schnitt durch eine Ecke
@@ -164,9 +164,9 @@ export function schnittbild(s, groesse, { zeichen, einheit }) {
     if (!proben.length) continue;
     const kurve = proben.map(([u, w]) => [X(u), Y(w)]);
     svg.append(svgEl('path', {
-      d: `${pfad([[X(proben[0][0]), yVerlauf], ...kurve, [X(proben[proben.length - 1][0]), yVerlauf]])} Z`,
+      d: `${wegDurch([[X(proben[0][0]), yVerlauf], ...kurve, [X(proben[proben.length - 1][0]), yVerlauf]])} Z`,
       class: `bs-d-flaeche ${klasse}`,
-    }), svgEl('path', { d: pfad(kurve), class: `bs-d-kurve ${klasse}` }));
+    }), svgEl('path', { d: wegDurch(kurve), class: `bs-d-kurve ${klasse}` }));
   }
 
   // Angeschrieben, was zählt: die Enden jedes Stücks, dann die Extremwerte im Feld.

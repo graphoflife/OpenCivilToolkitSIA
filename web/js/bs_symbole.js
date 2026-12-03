@@ -29,7 +29,7 @@
 
 import { blickrichtung, richtungImBild, text } from './cad_ansicht.js';
 import { skalar } from './cad_modell.js';
-import { svgEl } from './dom.js';
+import { svgEl, wegDurch } from './dom.js';
 
 /** Wie gross die Zeichen sind, in Bildpunkten. */
 export const GROESSE = {
@@ -45,13 +45,11 @@ export const GROESSE = {
 
 /** Eine Strecke von `p` nach `q`, beide im Bild. */
 export function linie(p, q, klasse) {
-  const ort = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
-  return svgEl('path', { d: `M${ort(p)} L${ort(q)}`, class: klasse });
+  return svgEl('path', { d: wegDurch([p, q]), class: klasse });
 }
 
 function pfadAus(punkte, klasse, zu = false) {
-  const d = punkte.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ') + (zu ? ' Z' : '');
-  return svgEl('path', { d, class: klasse });
+  return svgEl('path', { d: wegDurch(punkte) + (zu ? ' Z' : ''), class: klasse });
 }
 
 /** Eine Schraffur unter einer Grundlinie von p nach q, auf der Seite `n` (Einheitsvektor im Bild). */
