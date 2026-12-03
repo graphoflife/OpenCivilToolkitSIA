@@ -1,5 +1,5 @@
 ---
-erzeugt: 0f3260f54276
+erzeugt: 7a766c7a869c
 art: modul
 tags: [modul]
 ---
@@ -151,7 +151,7 @@ Eine Kombination der Wand: wie in der Decke, dazu wofür sie gilt.
 
 ```python
 @dataclass
-class MauerwerkEintrag(MitFaellen, BauteilEintrag)
+class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag)
 ```
 
 Eine Wand aus Mauerwerk. Ohne Regeln, die das ganze Projekt aufhielten:
@@ -162,6 +162,8 @@ Bauteile rechnen weiter.
 - `STAMM = 'Wand'`
 - `ERSTE_MATERIALIEN = {'material': 'mauerwerk'}`
 - `KOMBINATION = WandkombinationEintrag`
+- `KNOTEN = WandknotenEintrag`
+- `VORSILBEN = VORSILBEN`
 - `kennung: str`
 - `name: str`
 - `material: str = materialfeld('mauerwerk')`
@@ -218,12 +220,6 @@ def lagen(self) -> dict
 ```
 
 Kennung -> `(x, y)` jedes Knotens, in m.
-
-#### MauerwerkEintrag.netz
-
-```python
-def netz(self) -> Netz
-```
 
 #### MauerwerkEintrag.wand
 
@@ -291,7 +287,6 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 
 ## Konstanten
 
-- `Ort = Union[str, Sequence[float]]` – Ein Ort im Baukasten: die Kennung eines Knotens oder `(x, y)` in m.
 - `VORSILBEN = {'waende': 'W', 'oeffnungen': 'O', 'linienlasten': 'LL', 'punktlasten…` – Womit die Kennungen der Teile einer Wand beginnen – die Lasten wie in der Decke.
 - `PSI_2 = 0.3` – Der Beiwert der Nutzlast in der quasi-ständigen Kombination einer frischen Wand: ψ_2 für Wohn- und Büroflächen, Kategorie A und B.
 - `REFERENZ_PSI_2 = 'SIA 260:2013, Anhang A, Tabelle 2'`

@@ -1,5 +1,5 @@
 ---
-erzeugt: 10d0b7a06197
+erzeugt: 2a960063452c
 art: modul
 tags: [modul]
 ---
@@ -188,7 +188,7 @@ nicht gibt: dann ist es keines, das die Suche schrieb.
 
 ```python
 @dataclass
-class FachwerkmodellEintrag(BauteilEintrag)
+class FachwerkmodellEintrag(ZeichnungInDerEbene, BauteilEintrag)
 ```
 
 Ein Fachwerkmodell: eine Scheibe aus Umrissen und Löchern an Lagern,
@@ -198,6 +198,8 @@ weiter.
 
 - `BEZEICHNUNG = 'Fachwerkmodell'`
 - `STAMM = 'Fachwerkmodell'`
+- `KNOTEN = ScheibenknotenEintrag`
+- `VORSILBEN = VORSILBEN`
 - `kennung: str`
 - `name: str`
 - `knoten: List[ScheibenknotenEintrag] = field(default_factory=list)`
@@ -222,12 +224,6 @@ def lagen(self) -> dict
 ```
 
 Kennung -> `(x, y)` jedes Knotens, in m.
-
-#### FachwerkmodellEintrag.netz
-
-```python
-def netz(self) -> Netz
-```
 
 #### FachwerkmodellEintrag.scheibe
 
@@ -274,7 +270,6 @@ feines Netz [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]].
 
 ## Konstanten
 
-- `Ort = Union[str, Sequence[float]]` – Ein Ort im Baukasten: die Kennung eines Knotens oder `(x, y)` in m.
 - `VORSILBEN = {'scheiben': 'S', 'loecher': 'L', 'lager': 'A', 'lasten': 'F'}` – Womit die Kennungen der Teile eines Fachwerkmodells beginnen – «A» wie Auflager.
 
 ## Braucht

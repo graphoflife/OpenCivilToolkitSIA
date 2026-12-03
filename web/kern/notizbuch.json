@@ -11341,7 +11341,6 @@
         "BoeschungEintrag",
         "BoeschungEintrag.lagen",
         "BoeschungEintrag.mit_wasser",
-        "BoeschungEintrag.netz",
         "BoeschungEintrag.unendlich_lang",
         "BoeschungEintrag.schicht",
         "BoeschungEintrag.grundwasserspiegel",
@@ -11377,7 +11376,6 @@
         "DeckeEintrag.materialien",
         "DeckeEintrag.lagen",
         "DeckeEintrag.schnittlinien",
-        "DeckeEintrag.netz",
         "DeckeEintrag.platte",
         "DeckeEintrag.lager",
         "DeckeEintrag.stuetze",
@@ -11492,7 +11490,6 @@
         "GefundenesFachwerk.ergebnis",
         "FachwerkmodellEintrag",
         "FachwerkmodellEintrag.lagen",
-        "FachwerkmodellEintrag.netz",
         "FachwerkmodellEintrag.scheibe",
         "FachwerkmodellEintrag.loch",
         "FachwerkmodellEintrag.lager_setzen",
@@ -11649,7 +11646,6 @@
         "MauerwerkEintrag.materialien",
         "MauerwerkEintrag.frische_faelle",
         "MauerwerkEintrag.lagen",
-        "MauerwerkEintrag.netz",
         "MauerwerkEintrag.wand",
         "MauerwerkEintrag.oeffnung",
         "MauerwerkEintrag.linienlast",
@@ -11672,7 +11668,11 @@
         "_kennungen",
         "Netz",
         "Netz.an",
-        "Netz.lage"
+        "Netz.lage",
+        "ZeichnungInDerEbene",
+        "ZeichnungInDerEbene.netz",
+        "ZeichnungInDerEbene._knoten",
+        "ZeichnungInDerEbene._anlegen"
       ]
     },
     {

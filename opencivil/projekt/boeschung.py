@@ -96,7 +96,7 @@ Auswahl nach Vorgabe, nicht nachgeschlagen: ein Beispiel, das man ändert.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, List, Sequence, Union
+from typing import Any, List, Sequence
 
 from opencivil.boeschung.erdbeben import Erdbeben, Verhaltensbeiwert
 from opencivil.boeschung.modell import Boeschungsart, Lastart, Wandwiderstand
@@ -107,10 +107,7 @@ from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbe
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.lesen import bereich, einer_von, lesen, materialfeld, teil
-from opencivil.projekt.netz import Netz, neue_kennung
-
-#: Ein Ort im Baukasten: die Kennung eines Knotens oder ``(x, y)`` in m.
-Ort = Union[str, Sequence[float]]
+from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 
 #: Womit die Kennungen der Teile einer Böschung beginnen.
 VORSILBEN = {"schichten": "S", "grundwasser": "W", "absenkung": "AS", "gleitkreise": "G", "polygone": "P",
@@ -292,7 +289,7 @@ class BoeschungsankerEintrag(Beschreibung):
 
 
 @dataclass
-class BoeschungEintrag(BauteilEintrag):
+class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag):
     """
     Eine Böschung im Schnitt. Ohne Regeln, die das ganze Projekt aufhielten:
     was ihrer Zeichnung fehlt, steht in ihren Meldungen, und die anderen
@@ -302,6 +299,8 @@ class BoeschungEintrag(BauteilEintrag):
     BEZEICHNUNG = "Böschung"
     STAMM = "Böschung"
     ERSTE_MATERIALIEN = {"wasser": "fluessigkeit"}
+    KNOTEN = BoeschungsknotenEintrag
+    VORSILBEN = VORSILBEN
 
     kennung: str
     name: str
@@ -362,20 +361,6 @@ class BoeschungEintrag(BauteilEintrag):
         return bool(self.grundwasser)
 
     # -- Zeichnen ohne Oberfläche -------------------------------------------
-
-    def netz(self) -> Netz:
-        return Netz(self, neu=lambda kennung, x, y: BoeschungsknotenEintrag(kennung, x, y),
-                    achsen=("x", "y"))
-
-    def _knoten(self, netz: Netz, ort: Ort) -> str:
-        return ort if isinstance(ort, str) else netz.an(float(ort[0]), float(ort[1]))
-
-    def _anlegen(self, liste: str, cls: type, felder: dict, wo: str) -> Any:
-        eintrag = lesen(cls, felder, f"Böschung '{self.name}': {wo}",
-                        cls(kennung=neue_kennung(self, VORSILBEN[liste],
-                                                 (e.kennung for e in getattr(self, liste)))))
-        getattr(self, liste).append(eintrag)
-        return eintrag
 
     def unendlich_lang(self, **felder: Any) -> HangEintrag:
         """

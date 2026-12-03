@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Aufräumen: Zeichnen ohne Oberfläche an einer Stelle
+
+Decke, Mauerwerk, Fachwerkmodell und Böschung werden in der Ebene x, y in
+Metern gezeichnet, auch aus Python ohne Oberfläche (`decke.platte(...)`).
+Die drei Helfer dafür – das Netz der Knoten, ein Ort als Knoten, ein neues
+Element mit der nächsten Kennung – standen in jeder der vier Klassen
+wörtlich gleich. Jetzt erben alle vier sie von `ZeichnungInDerEbene`
+(`projekt/netz.py`) und nennen nur noch die Klasse ihrer Knoten und die
+Vorsilben ihrer Listen. Ebenso stand die Art `Ort` – eine Kennung oder
+Koordinaten – sechsmal gleich da; sie steht jetzt neben dem Netz.
+
+Zwei kleine Unterschiede: ein Ort mit drei Koordinaten in der Ebene
+meldet jetzt, dass ein Knoten hier zwei hat, statt die dritte still
+wegzulassen; und eine Meldung nennt ein Bauteil ohne Namen nach seiner
+Kennung, «Decke e2», statt «Decke ''». Auf der Seite ändert sich nichts.
+
 ## 2026-12-03 · Aufräumen: Meldungen als Hinweise an einer Stelle
 
 Aus den Meldungen des Kerns macht `meldungshinweise` (`bausteine.js`) die

@@ -1,5 +1,5 @@
 ---
-erzeugt: 39fe846297f5
+erzeugt: 311509715651
 art: modul
 tags: [modul]
 ---
@@ -307,7 +307,7 @@ Verankerungskörpers (`bis`) – im Schnitt eine Reihe, s auseinander.
 
 ```python
 @dataclass
-class BoeschungEintrag(BauteilEintrag)
+class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag)
 ```
 
 Eine Böschung im Schnitt. Ohne Regeln, die das ganze Projekt aufhielten:
@@ -317,6 +317,8 @@ Bauteile rechnen weiter.
 - `BEZEICHNUNG = 'Böschung'`
 - `STAMM = 'Böschung'`
 - `ERSTE_MATERIALIEN = {'wasser': 'fluessigkeit'}`
+- `KNOTEN = BoeschungsknotenEintrag`
+- `VORSILBEN = VORSILBEN`
 - `kennung: str`
 - `name: str`
 - `art: Boeschungsart = Boeschungsart.BELIEBIG` – Gezeichnet oder unendlich lang – was die andere Art braucht, bleibt und wartet.
@@ -363,12 +365,6 @@ def mit_wasser(self) -> bool
 ```
 
 Ob sie Wasser braucht: gezeichnet mit Grundwasserspiegel, unendlich lang mit hangparallelem Wasser.
-
-#### BoeschungEintrag.netz
-
-```python
-def netz(self) -> Netz
-```
 
 #### BoeschungEintrag.unendlich_lang
 
@@ -467,7 +463,6 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 
 ## Konstanten
 
-- `Ort = Union[str, Sequence[float]]` – Ein Ort im Baukasten: die Kennung eines Knotens oder `(x, y)` in m.
 - `VORSILBEN = {'schichten': 'S', 'grundwasser': 'W', 'absenkung': 'AS', 'gleitkreis…` – Womit die Kennungen der Teile einer Böschung beginnen.
 - `HOECHSTENS = 30` – Wie viele Mittelpunkte je Richtung und Radien ein Suchraster höchstens hat – siehe Dateikopf.
 

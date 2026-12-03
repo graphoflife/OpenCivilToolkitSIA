@@ -34,9 +34,15 @@ from __future__ import annotations
 
 import dataclasses
 import re
-from typing import Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Tuple
+from typing import (Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence,
+                    Tuple, Union)
 
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.lesen import ProjektFehler, lesen, ort_von
+
+#: Ein Ort beim Zeichnen ohne Oberflaeche: die Kennung eines Knotens oder
+#: seine Koordinaten, in den Achsen und der Einheit des Bauteils -- ``(x, y)``
+#: in m in der Decke, ``(y, z)`` in mm im Querschnitt.
+Ort = Union[str, Sequence[float]]
 
 #: Wie eine Kennung gebaut ist, die :func:`neue_kennung` vergibt: Vorsilbe und Nummer, ``LF3``.
 _GEBAUT = re.compile(r"(\D+)(\d+)")
@@ -156,3 +162,37 @@ class Netz:
     def lage(self, kennung: str) -> Optional[Tuple[float, ...]]:
         """Wo der Knoten liegt -- ``None``, wenn es ihn nicht gibt."""
         return self._lage.get(kennung)
+
+
+class ZeichnungInDerEbene:
+    """
+    Zeichnen ohne Oberflaeche fuer ein Bauteil, das in der Ebene ``x``, ``y``
+    in m gezeichnet wird: Decke, Mauerwerk, Fachwerkmodell und Boeschung.
+    Bis 2026-12-03 stand das in jeder der vier Klassen woertlich gleich.
+    """
+
+    KNOTEN: type
+    """Die Klasse der Knoten -- gebaut aus Kennung, ``x`` und ``y``."""
+
+    VORSILBEN: Mapping[str, str]
+    """Je Liste die Vorsilbe ihrer Kennungen, etwa ``{"platten": "P"}``."""
+
+    def netz(self) -> Netz:
+        """Die Knoten zum Weiterzeichnen: gleiche Koordinaten sind ein Knoten."""
+        return Netz(self, neu=self.KNOTEN, achsen=("x", "y"))
+
+    def _knoten(self, netz: Netz, ort: Ort) -> str:
+        """Die Kennung des Knotens an ``ort`` -- angelegt, wenn dort noch keiner liegt."""
+        return ort if isinstance(ort, str) else netz.an(*ort)
+
+    def _anlegen(self, liste: str, cls: type, felder: Mapping[str, Any], wo: str) -> Any:
+        """
+        Ein neues Element der Liste ``liste`` mit der naechsten Kennung,
+        gelesen aus ``felder`` wie aus der Datei, und angehaengt. Eine Meldung
+        nennt das Bauteil und ``wo``: «Decke 'EG': Platte».
+        """
+        eintrag = lesen(cls, felder, f"{ort_von(self)}: {wo}",
+                        cls(kennung=neue_kennung(self, self.VORSILBEN[liste],
+                                                 (e.kennung for e in getattr(self, liste)))))
+        getattr(self, liste).append(eintrag)
+        return eintrag

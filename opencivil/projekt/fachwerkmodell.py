@@ -42,18 +42,15 @@ Modell und Verfahren gehört (:mod:`opencivil.fachwerkmodell.suche`).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, List, Optional, Sequence, Union
+from typing import Any, List, Optional, Sequence
 
 from opencivil.core.einheiten import KN, M, PROZENT
 from opencivil.fachwerkmodell.modell import Halt
 from opencivil.fachwerkmodell.suche import Fachwerk, Suchergebnis
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.lesen import ProjektFehler, bereich, lesen, teil
-from opencivil.projekt.netz import Netz, neue_kennung
-
-#: Ein Ort im Baukasten: die Kennung eines Knotens oder ``(x, y)`` in m.
-Ort = Union[str, Sequence[float]]
+from opencivil.projekt.lesen import ProjektFehler, bereich, teil
+from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 
 #: Womit die Kennungen der Teile eines Fachwerkmodells beginnen -- «A» wie Auflager.
 VORSILBEN = {"scheiben": "S", "loecher": "L", "lager": "A", "lasten": "F"}
@@ -178,7 +175,7 @@ class GefundenesFachwerk(Beschreibung):
 
 
 @dataclass
-class FachwerkmodellEintrag(BauteilEintrag):
+class FachwerkmodellEintrag(ZeichnungInDerEbene, BauteilEintrag):
     """
     Ein Fachwerkmodell: eine Scheibe aus Umrissen und Löchern an Lagern,
     mit Punktlasten. Ohne Regeln, die das ganze Projekt aufhielten: was
@@ -188,6 +185,8 @@ class FachwerkmodellEintrag(BauteilEintrag):
 
     BEZEICHNUNG = "Fachwerkmodell"
     STAMM = "Fachwerkmodell"
+    KNOTEN = ScheibenknotenEintrag
+    VORSILBEN = VORSILBEN
 
     kennung: str
     name: str
@@ -229,20 +228,6 @@ class FachwerkmodellEintrag(BauteilEintrag):
         return {k.kennung: (k.x, k.y) for k in self.knoten}
 
     # -- Zeichnen ohne Oberfläche -------------------------------------------
-
-    def netz(self) -> Netz:
-        return Netz(self, neu=lambda kennung, x, y: ScheibenknotenEintrag(kennung, x, y),
-                    achsen=("x", "y"))
-
-    def _knoten(self, netz: Netz, ort: Ort) -> str:
-        return ort if isinstance(ort, str) else netz.an(float(ort[0]), float(ort[1]))
-
-    def _anlegen(self, liste: str, cls: type, felder: dict, wo: str) -> Any:
-        eintrag = lesen(cls, felder, f"Fachwerkmodell '{self.name}': {wo}",
-                        cls(kennung=neue_kennung(self, VORSILBEN[liste],
-                                                 (e.kennung for e in getattr(self, liste)))))
-        getattr(self, liste).append(eintrag)
-        return eintrag
 
     def scheibe(self, ecken: Sequence[Ort]) -> ScheibeEintrag:
         """Ein Umriss der Scheibe mit diesen Ecken."""

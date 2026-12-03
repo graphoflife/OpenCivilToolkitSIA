@@ -1,5 +1,5 @@
 ---
-erzeugt: 0b1c2766a42b
+erzeugt: 53110389cfe1
 art: modul
 tags: [modul]
 ---
@@ -118,9 +118,49 @@ def lage(self, kennung: str) -> Optional[Tuple[float, ...]]
 
 Wo der Knoten liegt – `None`, wenn es ihn nicht gibt.
 
+### ZeichnungInDerEbene
+
+```python
+class ZeichnungInDerEbene
+```
+
+Zeichnen ohne Oberflaeche fuer ein Bauteil, das in der Ebene `x`, `y`
+in m gezeichnet wird: Decke, Mauerwerk, Fachwerkmodell und Boeschung.
+Bis 2026-12-03 stand das in jeder der vier Klassen woertlich gleich.
+
+- `KNOTEN: type` – Die Klasse der Knoten – gebaut aus Kennung, `x` und `y`.
+- `VORSILBEN: Mapping[str, str]` – Je Liste die Vorsilbe ihrer Kennungen, etwa `{"platten": "P"}`.
+
+#### ZeichnungInDerEbene.netz
+
+```python
+def netz(self) -> Netz
+```
+
+Die Knoten zum Weiterzeichnen: gleiche Koordinaten sind ein Knoten.
+
+#### ZeichnungInDerEbene._knoten
+
+```python
+def _knoten(self, netz: Netz, ort: Ort) -> str
+```
+
+Die Kennung des Knotens an `ort` – angelegt, wenn dort noch keiner liegt.
+
+#### ZeichnungInDerEbene._anlegen
+
+```python
+def _anlegen(self, liste: str, cls: type, felder: Mapping[str, Any], wo: str) -> Any
+```
+
+Ein neues Element der Liste `liste` mit der naechsten Kennung,
+gelesen aus `felder` wie aus der Datei, und angehaengt. Eine Meldung
+nennt das Bauteil und `wo`: «Decke 'EG': Platte».
+
 
 ## Konstanten
 
+- `Ort = Union[str, Sequence[float]]` – Ein Ort beim Zeichnen ohne Oberflaeche: die Kennung eines Knotens oder seine Koordinaten, in den Achsen und der Einheit des Bauteils – `(x, y)` in m in der Decke, `(y, z)` in mm im Querschnitt.
 - `_GEBAUT = re.compile('(\\D+)(\\d+)')` – Wie eine Kennung gebaut ist, die [[opencivil.projekt.netz#neue_kennung|neue_kennung]] vergibt: Vorsilbe und Nummer, `LF3`.
 
 ## Braucht

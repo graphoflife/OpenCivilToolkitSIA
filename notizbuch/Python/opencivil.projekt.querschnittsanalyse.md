@@ -1,5 +1,5 @@
 ---
-erzeugt: 1b4b3a991c35
+erzeugt: a7d278639f76
 art: modul
 tags: [modul]
 ---
@@ -645,7 +645,6 @@ Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 ## Konstanten
 
 - `SCHNITTE = range(1, 9)` – Schnitte eines Buegels durch eine Schubwand: so viele Schenkel kreuzen sie.
-- `Ort = Union[str, Sequence[float]]` – Ein Punkt in mm – oder die Kennung eines Knotens, der dort liegt.
 
 ## Braucht
 

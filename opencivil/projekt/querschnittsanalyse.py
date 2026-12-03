@@ -44,7 +44,7 @@ der Platte (:meth:`QuerschnittEintrag.regeln`).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, ClassVar, Dict, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, ClassVar, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.querschnitt.gesetzwahl import Rechenart, Werkstoffsatz
 from opencivil.nachweis.rechenwahl import FASERARTEN
@@ -64,7 +64,7 @@ from opencivil.projekt.lesen import (
 )
 from opencivil.projekt.aus_system import AusSystemEintrag
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
-from opencivil.projekt.netz import Netz, neue_kennung
+from opencivil.projekt.netz import Netz, Ort, neue_kennung
 from opencivil.projekt.profile import ProfilEintrag
 from opencivil.projekt.schubfluss import SchnittEintrag, SchubflussfallEintrag
 from opencivil.projekt.spannglieder import SpanngliedEintrag
@@ -77,9 +77,6 @@ from opencivil.verbund import duebel as vd
 
 #: Schnitte eines Buegels durch eine Schubwand: so viele Schenkel kreuzen sie.
 SCHNITTE = range(1, 9)
-
-#: Ein Punkt in mm -- oder die Kennung eines Knotens, der dort liegt.
-Ort = Union[str, Sequence[float]]
 
 
 def _punkt(roh: Any, wo: str) -> List[float]:

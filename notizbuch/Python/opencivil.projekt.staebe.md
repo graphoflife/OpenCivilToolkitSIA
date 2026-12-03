@@ -1,5 +1,5 @@
 ---
-erzeugt: d41bf4e67c76
+erzeugt: dfa03f4d2325
 art: modul
 tags: [modul]
 ---
@@ -494,7 +494,6 @@ Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird.
 
 ## Konstanten
 
-- `Ort = Union[str, Sequence[float]]` – Ein Punkt in m – oder die Kennung eines Knotens, der dort liegt.
 - `Punkt = Tuple[float, ...]` – Ein Punkt in m, mit so vielen Koordinaten, wie das System Achsen hat.
 - `E_MODULE = ('e0', 'e_eq')` – Womit ein Stab rechnet, der das Material seines Querschnitts nimmt: E₀, das E_cm des Betons, den der Querschnitt mitbringt, oder das E_eq der Platte oder Querschnittsanalyse bei N und M (Benutzer, 2026-10-24). Einen E-Modul von Hand hat ein Querschnitt nicht mehr – den hat ein eigenes Material.
 - `MATERIAL_DES_QUERSCHNITTS = 'querschnitt'` – Das Material einer Linie, das ihr Querschnitt mitbringt: der Beton der Platte oder der Querschnittsanalyse (Benutzer, 2026-10-23). Es kann keine Kennung eines Materials sein – die beginnen mit «M» und einer Zahl.

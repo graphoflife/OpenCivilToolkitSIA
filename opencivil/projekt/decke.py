@@ -44,7 +44,7 @@ Umgerechnet wird beim Bauen.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M2, M, MM, PROZENT
 from opencivil.decke.fem.rechnung import BILDGROESSEN
@@ -54,10 +54,7 @@ from opencivil.decke.modell import BANDBREITE, NETZWEITE, VERTEILBREITE, Aufteil
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von
 from opencivil.projekt.lesen import ProjektFehler, bereich, einer_von, lesen
-from opencivil.projekt.netz import Netz, neue_kennung
-
-#: Ein Ort im Baukasten: die Kennung eines Knotens oder ``(x, y)`` in m.
-Ort = Union[str, Sequence[float]]
+from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 
 #: Was ein Ergebnisbild zeigt: eine Schnittkraft der Platte, in der FEM auch
 #: die Durchbiegung, einen erforderlichen Biegewiderstand, die Lagerkraefte
@@ -277,7 +274,7 @@ class DeckendiagrammEintrag(Beschreibung):
 
 
 @dataclass
-class DeckeEintrag(MitFaellen, BauteilEintrag):
+class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     """
     Eine Decke aus Platten auf Linienlagern und Stützen, mit Trägern und
     Zonen, und ihren Lasten, Lastfällen und Kombinationen, gerechnet nach
@@ -292,6 +289,8 @@ class DeckeEintrag(MitFaellen, BauteilEintrag):
 
     BEZEICHNUNG = "Decke"
     STAMM = "Decke"
+    KNOTEN = DeckenknotenEintrag
+    VORSILBEN = VORSILBEN
 
     kennung: str
     name: str
@@ -338,20 +337,6 @@ class DeckeEintrag(MitFaellen, BauteilEintrag):
                 if s.von in lagen and s.bis in lagen]
 
     # -- Zeichnen ohne Oberflaeche --------------------------------------------
-
-    def netz(self) -> Netz:
-        return Netz(self, neu=lambda kennung, x, y: DeckenknotenEintrag(kennung, x, y),
-                    achsen=("x", "y"))
-
-    def _knoten(self, netz: Netz, ort: Ort) -> str:
-        return ort if isinstance(ort, str) else netz.an(float(ort[0]), float(ort[1]))
-
-    def _anlegen(self, liste: str, cls: type, felder: dict, wo: str) -> Any:
-        eintrag = lesen(cls, felder, f"Decke '{self.name}': {wo}",
-                        cls(kennung=neue_kennung(self, VORSILBEN[liste],
-                                                 (e.kennung for e in getattr(self, liste)))))
-        getattr(self, liste).append(eintrag)
-        return eintrag
 
     def platte(self, ecken: Sequence[Ort], *, beton: Any, **felder: Any) -> DeckenplatteEintrag:
         """Eine Platte mit diesen Ecken und dem Beton ``beton`` (Eintrag oder Kennung)."""

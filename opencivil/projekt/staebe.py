@@ -33,7 +33,7 @@ from __future__ import annotations
 import copy
 import math
 from dataclasses import dataclass, field, replace
-from typing import Any, ClassVar, Dict, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, ClassVar, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import KN, KNM
 from opencivil.core.wahl import Wahl
@@ -44,14 +44,11 @@ from opencivil.projekt.lesen import (
     ProjektFehler, bereich, einer_von, element_ort, je_material, teil,
 )
 from opencivil.querschnitt.gesetzwahl import Rechenart, Werkstoffsatz
-from opencivil.projekt.netz import Netz, neue_kennung
+from opencivil.projekt.netz import Netz, Ort, neue_kennung
 from opencivil.stahlprofile import tabelle
 from opencivil.stabwerk import querschnitte as qs
 from opencivil.stabwerk.modell import Lastart
 from opencivil.stabwerk.stabquerschnitt import Kennwert
-
-#: Ein Punkt in m -- oder die Kennung eines Knotens, der dort liegt.
-Ort = Union[str, Sequence[float]]
 
 #: Ein Punkt in m, mit so vielen Koordinaten, wie das System Achsen hat.
 Punkt = Tuple[float, ...]

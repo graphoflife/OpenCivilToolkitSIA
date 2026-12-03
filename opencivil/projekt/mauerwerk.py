@@ -32,7 +32,7 @@ von Hand, in kN/m². Umgerechnet wird beim Bauen.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, List, Sequence, Union
+from typing import Any, List, Sequence
 
 from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, M, MM
 from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
@@ -44,11 +44,8 @@ from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import (
     LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von,
 )
-from opencivil.projekt.lesen import bereich, lesen, materialfeld
-from opencivil.projekt.netz import Netz, neue_kennung
-
-#: Ein Ort im Baukasten: die Kennung eines Knotens oder ``(x, y)`` in m.
-Ort = Union[str, Sequence[float]]
+from opencivil.projekt.lesen import bereich, materialfeld
+from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 
 #: Womit die Kennungen der Teile einer Wand beginnen -- die Lasten wie in der Decke.
 VORSILBEN = {"waende": "W", "oeffnungen": "O", "linienlasten": "LL", "punktlasten": "PL",
@@ -152,7 +149,7 @@ class WandkombinationEintrag(LastkombinationEintrag):
 
 
 @dataclass
-class MauerwerkEintrag(MitFaellen, BauteilEintrag):
+class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     """
     Eine Wand aus Mauerwerk. Ohne Regeln, die das ganze Projekt aufhielten:
     was ihrer Zeichnung fehlt, steht in ihren Meldungen, und die anderen
@@ -163,6 +160,8 @@ class MauerwerkEintrag(MitFaellen, BauteilEintrag):
     STAMM = "Wand"
     ERSTE_MATERIALIEN = {"material": "mauerwerk"}
     KOMBINATION = WandkombinationEintrag
+    KNOTEN = WandknotenEintrag
+    VORSILBEN = VORSILBEN
 
     kennung: str
     name: str
@@ -234,20 +233,6 @@ class MauerwerkEintrag(MitFaellen, BauteilEintrag):
         return {k.kennung: (k.x, k.y) for k in self.knoten}
 
     # -- Zeichnen ohne Oberfläche -------------------------------------------
-
-    def netz(self) -> Netz:
-        return Netz(self, neu=lambda kennung, x, y: WandknotenEintrag(kennung, x, y),
-                    achsen=("x", "y"))
-
-    def _knoten(self, netz: Netz, ort: Ort) -> str:
-        return ort if isinstance(ort, str) else netz.an(float(ort[0]), float(ort[1]))
-
-    def _anlegen(self, liste: str, cls: type, felder: dict, wo: str) -> Any:
-        eintrag = lesen(cls, felder, f"Mauerwerk '{self.name}': {wo}",
-                        cls(kennung=neue_kennung(self, VORSILBEN[liste],
-                                                 (e.kennung for e in getattr(self, liste)))))
-        getattr(self, liste).append(eintrag)
-        return eintrag
 
     def wand(self, ecken: Sequence[Ort]) -> WandEintrag:
         """Der Umriss der Wand mit diesen Ecken."""

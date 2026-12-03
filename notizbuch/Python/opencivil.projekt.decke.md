@@ -1,5 +1,5 @@
 ---
-erzeugt: cb8c28149c4e
+erzeugt: a51248f83f52
 art: modul
 tags: [modul]
 ---
@@ -278,7 +278,7 @@ rechts stehen.
 
 ```python
 @dataclass
-class DeckeEintrag(MitFaellen, BauteilEintrag)
+class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag)
 ```
 
 Eine Decke aus Platten auf Linienlagern und Stützen, mit Trägern und
@@ -293,6 +293,8 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 
 - `BEZEICHNUNG = 'Decke'`
 - `STAMM = 'Decke'`
+- `KNOTEN = DeckenknotenEintrag`
+- `VORSILBEN = VORSILBEN`
 - `kennung: str`
 - `name: str`
 - `knoten: List[DeckenknotenEintrag] = field(default_factory=list)`
@@ -339,12 +341,6 @@ def schnittlinien(self) -> List[Tuple[str, Punkt, Punkt]]
 ```
 
 Je Schnitt seine Kennung und seine Enden, in m – einer, dem ein Knoten fehlt, nicht.
-
-#### DeckeEintrag.netz
-
-```python
-def netz(self) -> Netz
-```
 
 #### DeckeEintrag.platte
 
@@ -447,7 +443,6 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 
 ## Konstanten
 
-- `Ort = Union[str, Sequence[float]]` – Ein Ort im Baukasten: die Kennung eines Knotens oder `(x, y)` in m.
 - `PLATTENGROESSEN = (*BILDGROESSEN, 'lager')` – Was ein Ergebnisbild zeigt: eine Schnittkraft der Platte, in der FEM auch die Durchbiegung, einen erforderlichen Biegewiderstand, die Lagerkraefte – oder Moment und Querkraft eines ganzen Trägers.
 - `DIAGRAMMGROESSEN = (*PLATTENGROESSEN, *BALKENGROESSEN)`
 - `VORSILBEN = {'platten': 'P', 'linienlager': 'L', 'stuetzen': 'S', 'traeger': 'T',…` – Womit die Kennungen der Teile einer Decke beginnen.
