@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a0465525a7d
+erzeugt: 2722ce97f031
 art: modul
 tags: [modul]
 ---
@@ -14,8 +14,9 @@ Brücke ([[opencivil.web.bruecke]]) schreibt ihn in `web/index.html`: in
 den Ladeschirm Urheber, Adresse und den kurzen Satz, nach ihm den ganzen
 Text mit seiner Fassung – für das Fenster beim ersten Öffnen und für
 «Über» (`web/js/haftung.js`). So steht er da, bevor der Rechenkern
-geladen ist. Der Bericht schliesst mit Urheber und kurzem Satz
-([[opencivil.bericht.gliederung]]): er geht oft an Dritte.
+geladen ist. In den Bericht kommt er nicht (Benutzer, 2026-12-03): vom
+2026-12-02 an schloss jeder Bericht mit Urheber und kurzem Satz, einen
+Tag lang.
 
 
 ## DIE FASSUNG
@@ -53,23 +54,14 @@ def fassung() -> str
 
 Die Marke des ganzen Textes: die ersten zwölf Zeichen von SHA-256 über alles, was hier steht.
 
-### schlusssatz
-
-```python
-def schlusssatz() -> str
-```
-
-Was am Schluss des Berichts steht: womit und von wem gerechnet, dazu der kurze Satz.
-
 
 ## Konstanten
 
 - `URHEBER = 'Stefan Beeler'` – Von wem das Werkzeug ist, und die Adresse dafür.
 - `EMAIL = 'beelerst@pm.me'`
-- `KURZ = 'Ein Prototyp ohne Gewähr: die Verantwortung für die Ergebnisse trägt…` – Der kurze Satz: im Ladeschirm und am Schluss des Berichts.
+- `KURZ = 'Ein Prototyp ohne Gewähr: die Verantwortung für die Ergebnisse trägt…` – Der kurze Satz: im Ladeschirm, unter Urheber und Adresse.
 - `ABSAETZE = ('OpenCivilToolkitSIA ist ein unentgeltlicher Prototyp und noch in En…` – Der ganze Haftungsausschluss, Absatz um Absatz – in eigenen Worten, wie im Plan vom 2026-11-27.
 
 ## Gebraucht von
 
-- [[opencivil.bericht.gliederung]]
 - [[opencivil.web.bruecke]]

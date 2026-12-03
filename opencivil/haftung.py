@@ -7,8 +7,9 @@ Brücke (:mod:`opencivil.web.bruecke`) schreibt ihn in ``web/index.html``: in
 den Ladeschirm Urheber, Adresse und den kurzen Satz, nach ihm den ganzen
 Text mit seiner Fassung -- für das Fenster beim ersten Öffnen und für
 «Über» (``web/js/haftung.js``). So steht er da, bevor der Rechenkern
-geladen ist. Der Bericht schliesst mit Urheber und kurzem Satz
-(:mod:`opencivil.bericht.gliederung`): er geht oft an Dritte.
+geladen ist. In den Bericht kommt er nicht (Benutzer, 2026-12-03): vom
+2026-12-02 an schloss jeder Bericht mit Urheber und kurzem Satz, einen
+Tag lang.
 
 DIE FASSUNG:
 Eine Marke über alles, was hier steht (:func:`fassung`). Wer «Verstanden»
@@ -39,7 +40,7 @@ import hashlib
 URHEBER = "Stefan Beeler"
 EMAIL = "beelerst@pm.me"
 
-#: Der kurze Satz: im Ladeschirm und am Schluss des Berichts.
+#: Der kurze Satz: im Ladeschirm, unter Urheber und Adresse.
 KURZ = "Ein Prototyp ohne Gewähr: die Verantwortung für die Ergebnisse trägt, wer sie verwendet."
 
 #: Der ganze Haftungsausschluss, Absatz um Absatz -- in eigenen Worten, wie im Plan vom 2026-11-27.
@@ -59,8 +60,3 @@ def fassung() -> str:
     """Die Marke des ganzen Textes: die ersten zwölf Zeichen von SHA-256 über alles, was hier steht."""
     text = "\n".join((URHEBER, EMAIL, KURZ, *ABSAETZE))
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
-
-
-def schlusssatz() -> str:
-    """Was am Schluss des Berichts steht: womit und von wem gerechnet, dazu der kurze Satz."""
-    return f"Gerechnet mit OpenCivilToolkitSIA von {URHEBER}, {EMAIL}. {KURZ}"

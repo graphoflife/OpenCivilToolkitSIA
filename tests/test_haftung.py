@@ -1,6 +1,7 @@
 """
 Der Haftungsausschluss (opencivil/haftung.py): eine Stelle im Kern, von der
-Brücke in die Seite geschrieben, am Schluss jedes Berichts.
+Brücke in die Seite geschrieben. In den Bericht kommt er nicht (Benutzer,
+2026-12-03).
 """
 
 import re
@@ -10,10 +11,6 @@ from pathlib import Path
 from unittest import mock
 
 from opencivil import haftung
-from opencivil.bericht.konsole import als_text
-from opencivil.bericht.latex_dokument import als_tex
-from opencivil.bericht.markdown import als_markdown
-from opencivil.projekt import Projekt
 from opencivil.web import bruecke
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -33,16 +30,11 @@ class TestText(unittest.TestCase):
 
     def test_in_der_schrift_der_oberflaeche(self):
         """Der Gedankenstrich, nie «--»; keine doppelten Leerschläge."""
-        for satz in (haftung.KURZ, haftung.schlusssatz(), *haftung.ABSAETZE):
+        for satz in (haftung.KURZ, *haftung.ABSAETZE):
             with self.subTest(satz=satz[:30]):
                 self.assertNotIn("--", satz)
                 self.assertNotIn("  ", satz)
                 self.assertTrue(satz.endswith("."))
-
-    def test_der_schlusssatz_nennt_urheber_adresse_und_den_kurzen_satz(self):
-        satz = haftung.schlusssatz()
-        for teil in (haftung.URHEBER, haftung.EMAIL, haftung.KURZ):
-            self.assertIn(teil, satz)
 
 
 class TestSeite(unittest.TestCase):
@@ -109,27 +101,6 @@ class TestNichtsAnFremdeServer(unittest.TestCase):
             for adresse in re.findall(r"https?://[^\s'\"`)]+", text):
                 with self.subTest(datei=datei.name, adresse=adresse):
                     self.assertIn(adresse, self.NAMENSRAEUME)
-
-
-class TestBericht(unittest.TestCase):
-    """Ein Bericht geht oft an Dritte: er schliesst mit Urheber und dem kurzen Satz."""
-
-    @classmethod
-    def setUpClass(cls):
-        projekt = Projekt.beispiel()
-        cls.aufbau = projekt.aufbauen()
-        cls.loesung = cls.aufbau.werk.loese(*cls.aufbau.berichtsziele())
-
-    def test_jede_darstellung_endet_mit_dem_satz(self):
-        satz = haftung.schlusssatz()
-        markdown = als_markdown(self.loesung, aufbau=self.aufbau)
-        self.assertTrue(markdown.rstrip().endswith(satz), markdown[-200:])
-        self.assertIn("## Haftungsausschluss", markdown)
-        text = als_text(self.loesung, aufbau=self.aufbau)
-        self.assertIn(haftung.KURZ, " ".join(text.split()))
-        tex = als_tex(self.loesung, aufbau=self.aufbau)
-        self.assertIn(haftung.EMAIL, tex)
-        self.assertLess(tex.index(haftung.EMAIL), tex.index(r"\end{document}"))
 
 
 if __name__ == "__main__":

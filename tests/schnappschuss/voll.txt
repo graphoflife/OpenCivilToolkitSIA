@@ -32701,10 +32701,3 @@ Werte
     Bemessungswert der Fliessgrenze                                                           f_{pd}                                                                       1391  N/mm²     berechnet
     Zugfestigkeit                                                                             f_{pk}                                                                       1860  N/mm²     Vorgabe
     Teilsicherheitsbeiwert für Spannstahl                                                     \gamma_s                                                                     1.15            Vorgabe
-
-====================================================================================================
-Haftungsausschluss
-====================================================================================================
-
-Gerechnet mit OpenCivilToolkitSIA von Stefan Beeler, beelerst@pm.me. Ein Prototyp ohne Gewähr: die
-Verantwortung für die Ergebnisse trägt, wer sie verwendet.

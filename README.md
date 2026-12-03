@@ -45,8 +45,7 @@ ohne fremden Dienst auskommt; dazu numpy und pandas für die App «Python».
 Ein Prototyp von Stefan Beeler, beelerst@pm.me, ohne Gewähr: die
 Verantwortung für die Ergebnisse trägt, wer sie verwendet. Den ganzen
 Haftungsausschluss zeigt die Seite beim ersten Öffnen und unter «Über»;
-er steht an einer Stelle, `opencivil/haftung.py`, und jeder Bericht
-schliesst mit dem kurzen Satz daraus.
+er steht an einer Stelle, `opencivil/haftung.py`.
 
 ## Lizenz
 
@@ -365,7 +364,7 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `bericht/` | der Bericht als Blöcke (`gliederung`), gesetzt als Konsolentext, LaTeX-Dokument (PDF, sobald eine TeX-Maschine da ist) und Markdown; die Zusammenfassung je Platte |
 | `projekt/` | speicherbare Projektbeschreibung (`eintraege`, `platte`, `querschnittsanalyse`, `balkensystem`, `balkensystem3d`, `grundbruch`, `setzung`, `pfahl`, `erdbeben`, `skript`, `projekt`), was eine Datei von früher anders schreibt (`frueher`), und was daraus gebaut wird (`aufbau`) |
 | `ergebnis.py` | ein gerechnetes Projekt: Zusammenfassung, Bericht, LaTeX, Markdown, Analysen |
-| `haftung.py` | von wem das Werkzeug ist und der Haftungsausschluss, an einer Stelle: Seite, Ladeschirm und Bericht lesen ihn hier |
+| `haftung.py` | von wem das Werkzeug ist und der Haftungsausschluss, an einer Stelle: Seite und Ladeschirm lesen ihn hier |
 | `notizbuch/` | das Notizbuch: Formel-, Themen- und Python-Seiten für Obsidian und die Dokumentation der Seite (`formelseiten`, `bibliothek`), geschrieben ohne Handgeschriebenes anzufassen (`tresor`) |
 | `web/bruecke.py` | was der Browser lädt: das Verzeichnis und das Paket des Kerns, die Seiten des Notizbuchs, die Versionsmarken, der Haftungsausschluss in der Seite |
 | `web/api.py` | Lösung, Mitschrift und Zusammenfassung als JSON |

@@ -7,6 +7,15 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Der Bericht ohne Haftungsausschluss
+
+Seit Schritt 16 schloss jeder Bericht mit einem Abschnitt
+«Haftungsausschluss»: Urheber, Adresse und der kurze Satz. Der Benutzer
+will ihn dort nicht (2026-12-03, auf die Frage aus Schritt 16): der
+Bericht endet wieder mit den fehlenden Eingaben. Seite, Ladeschirm und
+«Über» zeigen den Haftungsausschluss weiter; `haftung.schlusssatz` fiel
+weg, denn nur der Bericht brauchte ihn.
+
 ## 2026-12-03 · Lizenz MIT
 
 Das Repo steht unter der MIT-Lizenz (Benutzer, 2026-12-03), Datei
@@ -44,7 +53,8 @@ schliesst mit Urheber und kurzem Satz.
   Adressen fremder Server; ausser den Namensräumen von SVG und MathML
   steht keine darin.
 - **Offen** (TODO): ob der Satz im Bericht bleibt und welche Lizenz das
-  Repo bekommt.
+  Repo bekommt. Entschieden am 2026-12-03: kein Satz im Bericht, Lizenz MIT
+  (die beiden Einträge darüber).
 
 ## 2026-12-02 · Böschung: unendlich lange Böschung (Schritt 15g)
 
