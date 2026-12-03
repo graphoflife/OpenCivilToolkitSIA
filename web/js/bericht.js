@@ -257,7 +257,7 @@ function herleitung(gesamt) {
   if (verfolgung && !verfolgung.loesung) return leerzustand('rechnet …', verfolgung.name);
   const loesung = verfolgung?.loesung || gesamt;
   if (!loesung.protokoll?.length) {
-    return leerzustand('Noch nichts gerechnet.', 'Oben «Rechnen».');
+    return leerzustand('Noch nichts gerechnet.', 'Oben rechts der blaue Knopf «Rechnen».');
   }
   const leer = !verfolgung && ohneAuswahl();
   if (leer) return leer;
@@ -775,7 +775,7 @@ export function berichtZeichnen(behaelter, { verfolgen }) {
   if (!loesung) {
     // Ein anderes Projekt zeigt nicht die Zahlen des vorigen (`projektSetzen`).
     return ersetzen(behaelter, fehler, zustand.rechnetGerade ? leerzustand('rechnet …')
-      : leerzustand('Noch nichts gerechnet.', 'Oben «Rechnen».'));
+      : leerzustand('Noch nichts gerechnet.', 'Oben rechts der blaue Knopf «Rechnen».'));
   }
   return ersetzen(behaelter, fehler, sicht());
 }

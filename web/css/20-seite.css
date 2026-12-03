@@ -67,11 +67,20 @@ a.knopf { display: inline-block; text-decoration: none; }
 }
 .zustandsanzeige.ist-fehler { color: #ff9c90; font-weight: 600; }
 .zustandsanzeige.ist-gut    { color: #7ee0aa; }
-/* Das Zahnrad ganz rechts (einstellungen.js): ein Zeichen statt eines Worts. */
-.kopfleiste .kopf-einstellungen {
-  display: inline-flex; align-items: center; justify-content: center; padding: 4px 6px;
+/* Die Knöpfe oben rechts tragen ein Zeichen statt eines Worts (Benutzer,
+   2026-12-03): Rechnen, Dokumentation, KI-Agenten, Speichern, Öffnen und
+   das Zahnrad. «Rechnen» bleibt blau und etwas breiter. «Speichern» trägt
+   einen Punkt, solange seit der letzten Datei etwas geändert ist (app.js). */
+.kopfleiste .kopf-zeichen {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 9px;
 }
-.kopf-einstellungen .sinnbild { width: 19px; height: 19px; }
+.kopfleiste .knopf-haupt.kopf-zeichen { padding: 6px 16px; margin-right: 6px; }
+.kopf-zeichen .sinnbild { width: 20px; height: 20px; }
+.kopfleiste .kopf-zeichen.ist-ungespeichert::after {
+  content: ''; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px;
+  border-radius: 50%; background: #ffb454; box-shadow: 0 0 0 2px var(--blau-leiste);
+}
 
 /* -------------------------------------------------------------- Raster -- */
 

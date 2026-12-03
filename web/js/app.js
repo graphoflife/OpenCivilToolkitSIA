@@ -30,6 +30,7 @@ import { fensterEinrichten } from './fenster.js';
 import { haftungEinrichten } from './haftung.js';
 import { notizbuchEinrichten } from './notizbuch.js';
 import { offlineEinrichten } from './offline.js';
+import { sinnbild } from './sinnbilder.js';
 
 const knoten = {};
 let rechenUhr = null;
@@ -586,7 +587,10 @@ function allesZeichnen(was) {
       !eigen && Boolean(zustand.loesung) && eingabe !== geliefert);
   }
 
-  knoten.btnSpeichern.textContent = zustand.ungespeichert ? 'Speichern •' : 'Speichern';
+  // Ein Punkt am Zeichen, solange seit der letzten Datei etwas geändert ist.
+  knoten.btnSpeichern.classList.toggle('ist-ungespeichert', zustand.ungespeichert);
+  knoten.btnSpeichern.title = zustand.ungespeichert
+    ? `${knoten.speichernTitel} · seit der letzten Datei geändert` : knoten.speichernTitel;
   for (const k of knoten.reiterKnoepfe) {
     k.classList.toggle('ist-aktiv', k.dataset.reiter === zustand.reiter);
   }
@@ -640,11 +644,16 @@ async function starten() {
     btnRechnen: document.getElementById('btn-rechnen'),
     btnSpeichern: document.getElementById('btn-speichern'),
     btnOeffnen: document.getElementById('btn-oeffnen'),
+    speichernTitel: document.getElementById('btn-speichern').title,
     // Nur die Reiter der Berechnung -- die Tafelwahl unten sieht gleich aus,
     // trägt aber kein `data-reiter` und setzte den Reiter sonst auf nichts.
     reiterKnoepfe: [...document.querySelectorAll('#reiter .reiter-knopf')],
   });
 
+  // Die Knöpfe oben rechts: je ein Zeichen statt eines Worts (index.html).
+  for (const k of document.querySelectorAll('.kopfleiste [data-zeichen]')) {
+    k.append(sinnbild(k.dataset.zeichen));
+  }
   knoten.btnRechnen.addEventListener('click', () => rechnen());
   knoten.btnSpeichern.addEventListener('click', speichern);
   knoten.btnOeffnen.addEventListener('click', oeffnen);

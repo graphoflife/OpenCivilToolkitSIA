@@ -292,7 +292,7 @@ verwirft er nicht still. Python-Skripte der App «Python» führt er nicht aus.
 
 Schritt für Schritt – für Claude Code, die Claude-App und andere Programme –
 steht es im Notizbuch, [Anleitungen/KI-Agenten](notizbuch/Anleitungen/KI-Agenten.md).
-Auf der Seite öffnet es der Knopf «KI-Agenten» oben.
+Auf der Seite öffnet es der Knopf «KI-Agenten» oben rechts, der Roboter.
 
 ## Notizbuch und Obsidian
 

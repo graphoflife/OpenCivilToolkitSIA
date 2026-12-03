@@ -12,10 +12,10 @@
   <script defer src="vendor/katex/katex.min.js"></script>
   <!-- Versionsmarken: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
   <link rel="stylesheet" href="./css/10-grundlage.css?v=8f108aa44efd">
-  <link rel="stylesheet" href="./css/20-seite.css?v=c1e6482071bb">
+  <link rel="stylesheet" href="./css/20-seite.css?v=40e892f06c42">
   <link rel="stylesheet" href="./css/30-eingaben.css?v=f3b79f8f03c1">
   <link rel="stylesheet" href="./css/40-bericht.css?v=58e5c65fafcd">
-  <link rel="stylesheet" href="./css/50-schmal.css?v=fd221b20ca93">
+  <link rel="stylesheet" href="./css/50-schmal.css?v=23494b1865c9">
   <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=db90813cf4c3">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=573f05bdf891">
   <link rel="stylesheet" href="./css/80-skizzen.css?v=6edad3badb43">
@@ -26,13 +26,13 @@
       "./js/ablage.js": "./js/ablage.js?v=84cbb1c2e67e",
       "./js/achsen.js": "./js/achsen.js?v=a5f20b4e355b",
       "./js/api.js": "./js/api.js?v=72c738369e99",
-      "./js/app.js": "./js/app.js?v=327234c6887d",
+      "./js/app.js": "./js/app.js?v=861b31b26901",
       "./js/apps.js": "./js/apps.js?v=b428ebbaf445",
       "./js/arten.js": "./js/arten.js?v=5ccba1073a48",
       "./js/balkensystem.js": "./js/balkensystem.js?v=a92f760acb7d",
       "./js/baum.js": "./js/baum.js?v=97b983cbbf34",
       "./js/bausteine.js": "./js/bausteine.js?v=73bd9fa15830",
-      "./js/bericht.js": "./js/bericht.js?v=051e3fb5061d",
+      "./js/bericht.js": "./js/bericht.js?v=494ca913fb35",
       "./js/bewehrungssuche.js": "./js/bewehrungssuche.js?v=2582eafd0f54",
       "./js/bo_bild.js": "./js/bo_bild.js?v=35ed1e7d5437",
       "./js/bo_hang.js": "./js/bo_hang.js?v=636549da5157",
@@ -70,7 +70,7 @@
       "./js/eb_verlauf.js": "./js/eb_verlauf.js?v=99d04e28147b",
       "./js/eb_zeichnung.js": "./js/eb_zeichnung.js?v=ee4e558053b0",
       "./js/editor.js": "./js/editor.js?v=97f3abad7a0d",
-      "./js/einstellungen.js": "./js/einstellungen.js?v=ae5306c23d34",
+      "./js/einstellungen.js": "./js/einstellungen.js?v=87b2677a1a6f",
       "./js/erdbeben.js": "./js/erdbeben.js?v=4c32355702da",
       "./js/fachwerkmodell.js": "./js/fachwerkmodell.js?v=4c5601a04d23",
       "./js/faelle.js": "./js/faelle.js?v=885d9e2cebcf",
@@ -130,7 +130,7 @@
       "./js/qa_zeichnung.js": "./js/qa_zeichnung.js?v=45399ff68f92",
       "./js/querschnittsanalyse.js": "./js/querschnittsanalyse.js?v=955df38c9b5a",
       "./js/setzung.js": "./js/setzung.js?v=21db1c68db33",
-      "./js/sinnbilder.js": "./js/sinnbilder.js?v=a89e1a5781bc",
+      "./js/sinnbilder.js": "./js/sinnbilder.js?v=b62609639554",
       "./js/sinnbilder_boeschung.js": "./js/sinnbilder_boeschung.js?v=e375c2d6f083",
       "./js/sinnbilder_mauerwerk.js": "./js/sinnbilder_mauerwerk.js?v=7ad7af700972",
       "./js/spannungsbild.js": "./js/spannungsbild.js?v=7c181ad7b08f",
@@ -196,30 +196,29 @@
   <div id="zustandsanzeige" class="zustandsanzeige" role="status" aria-live="polite"></div>
 
   <div class="kopf-knoepfe">
-    <button id="btn-rechnen" class="knopf knopf-haupt" title="Alle Nachweise rechnen">
-      Rechnen
-    </button>
-    <button id="btn-dokumentation" class="knopf" aria-pressed="false"
-            title="Formelsammlung, Python-Doku und Notizen – das Notizbuch">
-      Dokumentation
-    </button>
+    <!-- Je ein Zeichen statt eines Worts (Benutzer, 2026-12-03): app.js setzt
+         es aus data-zeichen. Wie der Knopf heisst, sagen Titel und
+         aria-label. -->
+    <button id="btn-rechnen" class="knopf knopf-haupt kopf-zeichen" data-zeichen="rechnen"
+            aria-label="Rechnen" title="Rechnen – alle Nachweise"></button>
+    <button id="btn-dokumentation" class="knopf kopf-zeichen" data-zeichen="dokumentation"
+            aria-pressed="false" aria-label="Dokumentation"
+            title="Dokumentation – Formelsammlung, Python-Doku und Notizen: das Notizbuch"></button>
     <!-- Öffnet im Notizbuch die Seite, die data-seite nennt (notizbuch.js). -->
-    <button id="btn-ki" class="knopf" aria-pressed="false" data-seite="KI-Agenten"
-            title="Schritt für Schritt: eine KI über MCP mit dem Werkzeug arbeiten lassen">
-      KI-Agenten
-    </button>
-    <button id="btn-speichern" class="knopf"
-            title="Alle Projekte als .json-Datei herunterladen (im Browser liegen sie ohnehin)">
-      Speichern
-    </button>
-    <button id="btn-oeffnen" class="knopf" title="Projekte aus einer .json-Datei öffnen – sie ersetzen die hier oder kommen dazu">
-      Öffnen
-    </button>
+    <button id="btn-ki" class="knopf kopf-zeichen" data-zeichen="ki-agenten"
+            aria-pressed="false" data-seite="KI-Agenten" aria-label="KI-Agenten"
+            title="KI-Agenten – Schritt für Schritt eine KI über MCP mit dem Werkzeug arbeiten lassen"></button>
+    <button id="btn-speichern" class="knopf kopf-zeichen" data-zeichen="speichern"
+            aria-label="Speichern"
+            title="Speichern – alle Projekte als .json-Datei herunterladen (im Browser liegen sie ohnehin)"></button>
+    <button id="btn-oeffnen" class="knopf kopf-zeichen" data-zeichen="oeffnen"
+            aria-label="Öffnen"
+            title="Öffnen – Projekte aus einer .json-Datei, sie ersetzen die hier oder kommen dazu"></button>
   </div>
 
   <!-- Das Zahnrad: was selten gebraucht wird -- hell oder dunkel, alles
        zurücksetzen (einstellungen.js). -->
-  <button id="btn-einstellungen" class="knopf kopf-einstellungen" type="button"
+  <button id="btn-einstellungen" class="knopf kopf-zeichen" type="button" data-zeichen="einstellungen"
           title="Einstellungen – hell oder dunkel, alles im Browser zurücksetzen"
           aria-label="Einstellungen"></button>
 </header>

@@ -43,6 +43,11 @@ Im Zeichenfenster stehen Rückgängig, Wiederholen, Alles zeigen und
 Vollbild in einer eigenen Gruppe oben rechts, so hoch wie ein Werkzeug und
 in Petrol (`--ansicht`); zu viele Werkzeuge brechen nur links um. In einem
 Fenster unter 520 px Breite stehen die vier zu zweit übereinander.
+Die Knöpfe der Kopfleiste tragen je ein Zeichen statt eines Worts:
+Rechner, Buch, Roboter, Diskette, offener Ordner und Zahnrad; wie sie
+heissen, sagt ihr Titel. Ungespeichertes zeigt statt «Speichern •» ein
+Punkt am Zeichen. Gesetzt werden alle Zeichen an einer Stelle, aus
+`data-zeichen` in `index.html`.
 
 ## 2026-12-03 · Die Spalten eines Knickfalls kommen aus dem Kern
 

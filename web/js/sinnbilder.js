@@ -191,6 +191,36 @@ const ZEICHEN = {
       + '2.5 10.6 5 10.1 5.8 8.4 4.3 6.3 6.3 4.3 8.4 5.8z'],
     kreise: [[12, 12, 3]],
   },
+  // -- Die Knöpfe der Kopfleiste: ein Zeichen statt eines Worts (Benutzer,
+  //    2026-12-03); wie sie heissen, sagt ihr Titel. ----------------------
+
+  // Ein Taschenrechner: Anzeige und sechs Tasten -- alle Nachweise rechnen.
+  rechnen: {
+    pfade: ['M6 2.5h12a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 20V4'
+      + 'A1.5 1.5 0 0 1 6 2.5z', 'M8 6h8v3.5H8z'],
+    voll: [[8.5, 13.5, 1.1], [12, 13.5, 1.1], [15.5, 13.5, 1.1],
+      [8.5, 17.5, 1.1], [12, 17.5, 1.1], [15.5, 17.5, 1.1]],
+  },
+  // Ein offenes Buch: die Dokumentation, das Notizbuch.
+  dokumentation: {
+    pfade: ['M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2', 'M12 6.5c2-1.5 5-2 9-2v14c-4 0-7 .5-9 2',
+      'M12 6.5v14'],
+  },
+  // Ein Roboter mit Antenne: die Anleitung, wie eine KI mit dem Werkzeug arbeitet.
+  'ki-agenten': {
+    pfade: ['M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z',
+      'M12 8V5', 'M10 17h4', 'M2 12.5v3 M22 12.5v3'],
+    voll: [[12, 3.6, 1.3], [9.5, 13, 1.4], [14.5, 13, 1.4]],
+  },
+  // Eine Diskette: alle Projekte in eine Datei.
+  speichern: {
+    pfade: ['M5 3.5h11.5l4 4V19a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19V5A1.5 1.5 0 0 1 5 3.5z',
+      'M7.5 3.5V8h7V3.5', 'M7 20.5v-6h10v6'],
+  },
+  // Ein offener Ordner: Projekte aus einer Datei holen.
+  oeffnen: {
+    pfade: ['M3.5 18.5v-13H9l2 2.5h7.5v2.5', 'M3.5 18.5l3-8h15l-3 8z'],
+  },
   // Über und Haftung: ein i im Kreis -- was man wissen muss, bevor man rechnet.
   haftung: {
     pfade: ['M12 10.5v7'],

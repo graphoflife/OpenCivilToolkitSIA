@@ -14,11 +14,12 @@ KI.
 > deinem Rechner. Die beiden teilen keinen Speicher; die Datei trägt die
 > Projekte hin und her:
 >
-> 1. Hier oben «Speichern»: der Browser legt alle Projekte als `.json`-Datei
->    ab, etwa `OCT Projekt.json` im Ordner «Downloads».
+> 1. Hier oben «Speichern», die Diskette: der Browser legt alle Projekte
+>    als `.json`-Datei ab, etwa `OCT Projekt.json` im Ordner «Downloads».
 > 2. Die KI öffnet die Datei, ändert, rechnet und speichert.
-> 3. Hier oben «Öffnen» und dieselbe Datei wählen, dann «Alles ersetzen» –
->    oder «Hinzufügen», dann kommen ihre Projekte zu denen hier dazu.
+> 3. Hier oben «Öffnen», der offene Ordner, und dieselbe Datei wählen,
+>    dann «Alles ersetzen» – oder «Hinzufügen», dann kommen ihre Projekte
+>    zu denen hier dazu.
 >
 > Ohne Datei geht es auch: die KI legt eine neue an.
 

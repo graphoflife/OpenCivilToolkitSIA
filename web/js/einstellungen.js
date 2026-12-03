@@ -22,7 +22,6 @@ import { dialogFenster, rueckfrage } from './fenster.js';
 import { allesZuruecksetzen, gerettete } from './ablage.js';
 import { zweiSchalter } from './bausteine.js';
 import { darstellung, darstellungWaehlen } from './darstellung.js';
-import { sinnbild } from './sinnbilder.js';
 import { aendern, zustand } from './zustand.js';
 
 /**
@@ -30,7 +29,6 @@ import { aendern, zustand } from './zustand.js';
  * @param speichern  was «Speichern» daneben tut -- dieselbe Funktion, keine zweite
  */
 export function einstellungenEinrichten(knopf, { speichern }) {
-  knopf.append(sinnbild('einstellungen'));
   knopf.addEventListener('click', () => einstellungenZeigen(speichern));
 }
 
