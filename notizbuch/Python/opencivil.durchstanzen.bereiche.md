@@ -1,5 +1,5 @@
 ---
-erzeugt: e79b6ac77366
+erzeugt: 066dae0f93af
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,9 @@ tags: [modul]
 Ein [[opencivil.durchstanzen.bereiche#Plattenbereich|Plattenbereich]] – sein Umriss, seine Dicke und auf welcher
 Seite der Platte seine Stufe liegt – und was die Stelle von allen zusammen
 wissen muss ([[opencivil.durchstanzen.bereiche#Dicken|Dicken]]): welche Bereiche die Stütze umschliessen, was
-jenseits einer Stufe liegt, welche statische Höhe wo gilt. Die Platte
+jenseits einer Stufe liegt, welche statische Höhe wo gilt, auch an einem
+Punkt ([[opencivil.durchstanzen.bereiche#Dicken.an|Dicken.an]]), und wie viel von einem Schnitt an welcher Stelle
+zählt ([[opencivil.durchstanzen.bereiche#Anteil|Anteil]]). Die Platte
 behält ihre Dicke h; ein Bereich gilt in seinem Umriss statt ihr, dicker
 oder dünner. Bereiche dürfen ineinander liegen – es gilt der innerste –,
 aber sich nicht teilweise überdecken und die Stütze nicht schneiden; das
@@ -140,6 +142,20 @@ Die Summe ist, um wie viel er dicker ist als die Platte.
 - `druck: float = 0.0`
 - `zug: float = 0.0`
 
+### Anteil
+
+```python
+@dataclass(frozen=True)
+class Anteil
+```
+
+Was von einem Schnitt an einer Stelle zählt, in m, und das d dort –
+`wo` ist der Bereich, `None` die Platte ([[opencivil.durchstanzen.bereiche#Dicken.anteile|Dicken.anteile]]).
+
+- `wo: Optional[Plattenbereich]`
+- `d: float`
+- `u_red: float`
+
 ### Dicken
 
 ```python
@@ -154,6 +170,8 @@ Die Platte und ihre Bereiche: wo welche Dicke gilt – siehe Dateikopf.
 - `d: float`
 - `bereiche: Tuple[Plattenbereich, ...] = ()`
 - `eltern: Dict[str, Optional[Plattenbereich]] = field(init=False, repr=False, compare=False)` – Je Bereich der kleinste, der ihn ganz enthält; `None`: die Platte.
+- `innen_zuerst: Tuple[Plattenbereich, ...] = field(init=False, repr=False, compare=False)` – Die Bereiche, der kleinste zuerst: der erste, in dem ein Punkt liegt, ist sein innerster.
+- `ausdehnung: Dict[str, Grenzen] = field(init=False, repr=False, compare=False)` – Je Bereich, wie weit er reicht – was ausserhalb liegt, liegt nicht in ihm.
 
 #### Dicken.aussen
 
@@ -224,6 +242,44 @@ liegt. Die Druckseite ist dabei dieselbe: eine Stufe auf der
 Gegenseite versetzt nur die Zugseite. Nach Vorgabe, nicht
 nachgeschlagen ([[opencivil.durchstanzen.stufen|.stufen]]).
 
+#### Dicken.innerster
+
+```python
+def innerster(self, p: Punkt) -> Optional[Plattenbereich]
+```
+
+Der innerste Bereich, in dem `p` liegt – auf seinem Rand zählt als darin; `None`: keiner.
+
+#### Dicken.wirksam_an
+
+```python
+def wirksam_an(self, p: Punkt, innerster: Optional[Plattenbereich]) -> Optional[Plattenbereich]
+```
+
+Wessen d an `p` gilt, wo `innerster` der innerste Bereich um `p`
+ist: ein Bereich, der auf der Gegenseite dicker ist, nur wo er
+mindestens d/2 über `p` hinausreicht – sonst endet der Riss jenseits
+seiner Stufe ([[opencivil.durchstanzen.bereiche#Dicken.wirksam|wirksam]]). `None`: das d der Platte.
+
+#### Dicken.an
+
+```python
+def an(self, p: Punkt) -> Optional[Plattenbereich]
+```
+
+Wessen d an `p` gilt – [[opencivil.durchstanzen.bereiche#Dicken.wirksam_an|wirksam_an]] mit dem innersten Bereich dort.
+
+#### Dicken.anteile
+
+```python
+def anteile(self, laengen: Iterable[Tuple[Optional[Plattenbereich], float]]) -> Tuple[Anteil, ...]
+```
+
+Was von einem Schnitt je Stelle zählt, aus seinen Stücken – je mit
+ihrer Stelle und Länge –, mit dem d der Stelle: die Platte zuerst,
+dann die Bereiche nach ihrem Namen. Wo fast nichts zählt, fällt die
+Stelle weg.
+
 
 ## Konstanten
 
@@ -240,6 +296,7 @@ nachgeschlagen ([[opencivil.durchstanzen.stufen|.stufen]]).
 - [[opencivil.durchstanzen.herleitung]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.durchstanzen.pruefung]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.stufenleisten]]

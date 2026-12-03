@@ -410,6 +410,25 @@ def in_huelle(punkte: Sequence[Punkt], huelle: Sequence[Punkt]) -> List[Punkt]:
     return teil
 
 
+Grenzen = Tuple[float, float, float, float]
+"""
+Wie weit Punkte reichen, ``(x_min, y_min, x_max, y_max)``: das kleinste
+achsenparallele Rechteck um sie.
+"""
+
+
+def grenzen(punkte: Sequence[Punkt]) -> Grenzen:
+    """Wie weit die Punkte reichen -- ``(x_min, y_min, x_max, y_max)``."""
+    xs, ys = [p[0] for p in punkte], [p[1] for p in punkte]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def in_grenzen(p: Punkt, g: Grenzen) -> bool:
+    """Ob ``p`` in den Grenzen liegt -- auf ihrem Rand zählt als darin."""
+    return (g[0] - TOLERANZ <= p[0] <= g[2] + TOLERANZ
+            and g[1] - TOLERANZ <= p[1] <= g[3] + TOLERANZ)
+
+
 # ===========================================================================
 # Wie Polygone zueinander liegen
 # ===========================================================================

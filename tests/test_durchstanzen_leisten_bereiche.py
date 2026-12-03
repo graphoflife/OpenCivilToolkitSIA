@@ -5,7 +5,8 @@ Bereich um sie, so hoch, wie er dick ist, und bleiben c_nom vor seiner Stufe
 und ausserhalb der übrigen Bereiche; passt keine, sagt es die Herleitung. Der
 Schnitt durch verschiedene Dicken behält sein Urteil, die Leisten zählen dort
 nicht; die Leisten an den Stufen prüft tests.test_durchstanzen_stufenleisten.
-Dazu, was die Ansicht der Leiste zeigt.
+Dazu der äussere Schnitt mit dem d jeder Stelle und was die Ansicht der
+Leiste zeigt.
 
 Das Beispiel des Plans vom 2026-11-27 (tests.test_durchstanzen_bereiche) mit
 V_d = 400 kN: um die Stütze hält es ohne Bewehrung nicht (335.4 kN), an der
@@ -19,11 +20,16 @@ from opencivil.durchstanzen.pruefung import spannung
 from opencivil.querschnitt.geometrie import abstand_strecke_polygon, abstand_strecke_rand, lage
 from opencivil.web import dienst
 from opencivil.web.durchstanzdaten import situation
-from tests.test_durchstanzen import E_S, F_YD, MIT, projekt, rechnen, texte
-from tests.test_durchstanzen_bereiche import mit_bereich, quadrat
+from tests.test_durchstanzen import E_S, F_YD, MIT, TAU_CD, projekt, rechnen, texte
+from tests.test_durchstanzen_bereiche import k_r, mit_bereich, quadrat
 from tests.test_durchstanzen_weg import STREIFEN, WEG, mit_streifen
 
 C_NOM = 0.030
+
+#: Wie tief die Anker auf der Druckseite verankert sind, die Vorgabe.
+C_V = 0.030
+
+AUSSEN = "ausserhalb der Durchstanzbewehrung"
 
 #: Vier dünnere Bereiche rund um die Stütze 400 × 400 mm, je 50 mm vor ihr, in mm.
 RING = ([[-650, -650], [-250, -650], [-250, 650], [-650, 650]],
@@ -178,6 +184,61 @@ class TestDanebenEinHindernis(unittest.TestCase):
         self.assertAlmostEqual(f[WEG].erfuellungsgrad.si, 269.2 / 420.0, delta=1e-3)
         self.assertIn("Am Schnitt durch verschiedene Dicken zählen die Leisten an der Stütze "
                       "nicht", texte(self.loesung))
+
+
+class TestAeussererSchnittJeStelle(unittest.TestCase):
+    """
+    Der äussere Schnitt der Leisten trägt je Stelle mit k_r und
+    d_v,out = d − c_v ihres d (Benutzer, 2026-12-03).
+    """
+
+    def von_hand(self, leisten):
+        """V_Rd,c,out = Σ k_r(d_i) · τ_cd · (d_i − c_v) · k_e · u_red,i."""
+        k_e = leisten.aussen.k_e
+        return sum(k_r(a.d) * TAU_CD * 1e6 * (a.d - C_V) * k_e * a.u_red
+                   for a in leisten.anteile)
+
+    def test_ganz_in_der_platte(self):
+        """
+        Kopf 900 × 900 mm: der äussere Schnitt liegt ganz in der Platte, mit
+        d = 194 mm und d_v,out = 164 mm -- 389.1 kN statt 448.3 kN mit d an
+        der Stütze; ausserhalb der Leisten hält es nicht mehr.
+        """
+        _, loesung, befund, _ = rechnen(mit_bereich(V_d=400.0, halb=450.0))
+        l = befund.leisten
+        self.assertEqual([(a.wo, round(a.d, 3)) for a in l.anteile], [(None, 0.194)])
+        self.assertAlmostEqual(l.anteile[0].u_red, l.aussen.u_red, places=9)
+        self.assertAlmostEqual(l.V_Rd_c_aussen, self.von_hand(l), delta=5.0)
+        self.assertAlmostEqual(l.V_Rd_c_aussen / 1e3, 389.1, delta=0.05)
+        f = faelle(loesung)[AUSSEN]
+        self.assertFalse(f.erfuellt)
+        self.assertAlmostEqual(f.erfuellungsgrad.si, l.V_Rd_c_aussen / 400e3, delta=1e-3)
+        t = texte(loesung)
+        self.assertIn("Der äussere Schnitt läuft durch Stellen verschiedener Dicke", t)
+        for titel in ("Wirksame statische Höhe in der Platte, bis zur Verankerung auf der "
+                      "Druckseite", "Beiwert k_r in der Platte, mit dem d dort",
+                      "Durchstanzwiderstand im äusseren Nachweisschnitt: die Summe der Stellen"):
+            self.assertIn(titel, t)
+
+    def test_zwei_stellen(self):
+        """Kopf 960 × 960 mm: ein Stück des äusseren Schnitts liegt im Kopf, mit d = 274 mm."""
+        _, loesung, befund, _ = rechnen(mit_bereich(V_d=400.0, halb=480.0))
+        l = befund.leisten
+        self.assertEqual([(a.wo and a.wo.name, round(a.d, 3)) for a in l.anteile],
+                         [(None, 0.194), ("B1", 0.274)])
+        self.assertAlmostEqual(sum(a.u_red for a in l.anteile), l.aussen.u_red, places=9)
+        self.assertAlmostEqual(l.V_Rd_c_aussen, self.von_hand(l), delta=5.0)
+        t = texte(loesung)
+        self.assertIn("Was vom äusseren Schnitt im Bereich B1 zählt", t)
+        self.assertIn("Beiwert k_r im Bereich B1, mit dem d dort", t)
+
+    def test_ganz_im_kopf_wie_bisher(self):
+        """Kopf 1200 × 1200 mm: der Schnitt liegt ganz im Kopf, mit d an der Stütze."""
+        _, loesung, befund, _ = rechnen(mit_bereich(V_d=400.0))
+        l = befund.leisten
+        self.assertEqual([(a.wo.name, round(a.d, 3)) for a in l.anteile], [("B1", 0.274)])
+        self.assertAlmostEqual(l.V_Rd_c_aussen / 1e3, 465.7, delta=0.05)
+        self.assertNotIn("Der äussere Schnitt läuft durch Stellen", texte(loesung))
 
 
 class TestAnsicht(unittest.TestCase):

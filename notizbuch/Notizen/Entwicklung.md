@@ -7,6 +7,33 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Durchstanzen: der äussere Schnitt mit dem d jeder Stelle
+
+Der äussere Nachweisschnitt der Leisten (4.3.6.5.10, Figur 26) rechnete
+mit d_v,out = d an der Stütze − c_v, auch wo er über die Stufe eines
+Stützenkopfs hinaus in die dünnere Platte reicht. Neu trägt jedes Stück
+mit dem d seiner Stelle (Benutzer, 2026-12-03): mit k_r und
+d_v,out = d − c_v dort, wie der Schnitt durch verschiedene Dicken.
+Beispiel: Kopf 900 × 900 mm mit 320 mm in einer Platte von 240 mm,
+V_d = 400 kN – der äussere Schnitt liegt ganz in der Platte; mit d = 194
+statt 274 mm trägt er 389.1 statt 448.3 kN, und ausserhalb der Leisten
+hält es nicht mehr (0.97). Am Kopf 1200 × 1200 mm liegt er ganz im Kopf
+und bleibt bei 465.7 kN.
+
+- **Wessen d gilt:** Jedes Stück, das zählt, fragt an seiner Mitte die
+  Platte (`Dicken.an`): das d des innersten Bereichs dort, auf der
+  Gegenseite nur, wo er noch d/2 weiter reicht. Dieselbe Regel nimmt der
+  Schnitt durch verschiedene Dicken, der sie bisher in `weg.py` selbst
+  hatte; ebenso die Summe je Stelle (`widerstand_der_stellen`).
+- **Was bleibt:** Lage des Schnitts und die Regel der Figur 26 rechnen mit
+  d_v,out der Leisten, k_e gilt für den ganzen Schnitt, massgebend bleibt
+  der kürzeste Schnitt – nach Vorgabe, nicht nachgeschlagen, im TODO.
+- **Herleitung:** Läuft der Schnitt durch eine Stelle mit anderem d als an
+  der Stütze, steht je Stelle d_v,out, ihr Teil des Schnitts, k_r und ihr
+  Widerstand, dann die Summe; sonst wie bisher.
+- **Bereiche weit draussen** gehen in den äusseren Schnitt ein; darum nennt
+  die Herleitung unter «Plattenbereiche» jetzt die Dicke aller Bereiche.
+
 ## 2026-12-03 · Durchstanzen: nur zählende Leisten in (68)
 
 An einer langen Seite der gestützten Fläche zählt der Nachweisschnitt nur

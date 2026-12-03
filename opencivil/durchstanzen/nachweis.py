@@ -362,14 +362,15 @@ class Stuetzenrechnung:
         stuetze = f.form.flaeche(masse)
         hoehe = stufen.an_der_stuetze(dicken, stuetze)
         nah, fern = weg.neben(dicken, hoehe.um, stuetze)
-        werte = stufen.bereiche_schreiben(p, w, e, dicken, hoehe, d, hoehen, nah)
+        werte = stufen.bereiche_schreiben(p, w, e, dicken, hoehe, d, hoehen)
         if fern:
             einer = len(fern) == 1
             p.hinweis(f"{aufgezaehlt([b.titel for b in fern])} lieg{'t' if einer else 'en'} mehr "
                       f"als {weg.REICHWEITE:g}·d neben der Stütze"
                       f"{' und den Bereichen um sie' if hoehe.um else ''}: so weit draussen wird "
-                      f"kein Schnitt um sie massgebend, {'er geht' if einer else 'sie gehen'} "
-                      f"nicht ein – nach Vorgabe, nicht nachgeschlagen.")
+                      f"kein Schnitt ohne Durchstanzbewehrung massgebend, in diese Schnitte "
+                      f"{'geht er' if einer else 'gehen sie'} nicht ein – nach Vorgabe, nicht "
+                      f"nachgeschlagen.")
         return dicken, hoehe, werte, nah
 
     def _widerstand(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, g: Stuetzenschnitt,
@@ -828,7 +829,7 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
         return mit_bewehrung.Platz(
             g.bereiche.dicken[um[0].name] if um else e["h"], um,
             tuple(b for b in self.stelle.bereiche if b not in g.hoehe.um),
-            g.dicken.aussen(um[0]) if um else None)
+            g.dicken.aussen(um[0]) if um else None, g.dicken, g.bereiche)
 
     def _ohne_eigene(self, p: Protokoll, weitere: List[NachweisUrteil], *,
                      an_der_stuetze: bool) -> None:
@@ -895,7 +896,8 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
         if not v.erfuellt and f.vorschlag:
             platz = self._platz(e, g)
             urteile, leisten, pilz = mit_bewehrung.nachweisen(self, e, p, w, Grundlage(
-                innen=g.innen, d=g.d, d_v=g.d_v, k_e=g.k_e, k_r=r.k_r, tau_cd=r.tau_cd, u=g.u,
+                innen=g.innen, d=g.d, d_v=g.d_v, k_e=g.k_e, k_r=r.k_r, k_g=r.k_g,
+                tau_cd=r.tau_cd, u=g.u,
                 psi=psi, V_d=V_d, V_Rd_c=V_Rd_c, masse=g.masse, umriss=umriss), platz)
             self._ohne_eigene(p, ohne_eigene, an_der_stuetze=leisten is not None)
             # Der Grad ohne Bewehrung bleibt ein Wert der Herleitung, ohne Urteil.

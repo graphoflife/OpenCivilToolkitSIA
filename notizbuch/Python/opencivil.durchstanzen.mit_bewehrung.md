@@ -1,5 +1,5 @@
 ---
-erzeugt: 40eb4589b91a
+erzeugt: 2e80ab446af4
 art: modul
 tags: [modul]
 ---
@@ -30,7 +30,12 @@ aus dem Gutachten, wie 4.3.6.5.9 es zulässt, bei HDB und Bügeln die 2 selbst.
 ## IM ÄUSSEREN SCHNITT
 
 d_v,out reicht von der Zugbewehrung bis zur Verankerung der Anker auf der
-Druckseite: d − c_v (Figur 26). k_e gilt je Schnitt (4.3.6.5.10 verweist
+Druckseite: d − c_v (Figur 26). Läuft der Schnitt durch Plattenbereiche,
+trägt jedes Stück mit k_r und d_v,out = d − c_v seiner Stelle, auch wo dort
+keine Anker stehen ([[opencivil.durchstanzen.pruefung#widerstand_der_stellen|.pruefung.widerstand_der_stellen]]); er liegt aber
+0.5·d_v,out um die Anker, mit d_v,out, wo sie stehen, und so zählt auch die
+Regel der Geraden (Figur 26) – nach Vorgabe, nicht nachgeschlagen. k_e gilt
+je Schnitt (4.3.6.5.10 verweist
 auf 4.3.6.2.3): die Näherung der gestützten Fläche oder (57) mit der Fläche
 und dem Schwerpunkt des äusseren Schnitts – wie die Regel der Stelle es sagt
 ([[opencivil.durchstanzen.pruefung#KeRegel|.pruefung.KeRegel]]). Bis 2026-11-14 galt aussen das
@@ -85,6 +90,7 @@ zeigt.
 - `d_v: Wert`
 - `k_e: Wert`
 - `k_r: Wert`
+- `k_g: Wert`
 - `tau_cd: Wert`
 - `u: Wert`
 - `psi: Wert`
@@ -108,6 +114,8 @@ Dicke, wo sie stehen, `innerhalb` der Bereich, in dem sie stehen, und
 - `innerhalb: Tuple[Plattenbereich, ...] = ()`
 - `hindernisse: Tuple[Plattenbereich, ...] = ()`
 - `jenseits: Optional[Plattenbereich] = None` – Was jenseits der Stufe von `innerhalb` liegt – `None`: die Platte. Fürs Bild.
+- `dicken: Optional[Dicken] = None` – Wo welche Dicke gilt: der äussere Schnitt zählt je Stelle mit ihrem d.
+- `werte: Optional[Bereichswerte] = None` – Wie die Herleitung die Bereiche zeigt – mit `dicken` gesetzt, ohne Bereiche keine.
 
 #### Platz.mit_bereichen
 
@@ -171,6 +179,15 @@ Herleitung. f_yd und E_s sind die des Stahls der Anker.
 - `h_A: Wert`
 - `d_v_out: Wert`
 - `platz: Platz`
+
+#### _Werte.anteile
+
+```python
+def anteile(self, a: Auswertung) -> Tuple[Anteil, ...]
+```
+
+Was vom äusseren Schnitt `a` je Stelle zählt, mit ihrem d – ohne
+Plattenbereiche alles mit dem d des Orts.
 
 ### nachweisen
 
@@ -322,6 +339,7 @@ Schritten wie um die Stütze, ohne Leisten oder mit Leisten um ihn.
 - [[opencivil.durchstanzen.produkte]]
 - [[opencivil.durchstanzen.pruefung]]
 - [[opencivil.durchstanzen.schnitt]]
+- [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.systeme]]
 - [[opencivil.querschnitt.geometrie]]
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c5105d24ac5
+erzeugt: 80d0f0b3d38e
 art: modul
 tags: [modul]
 ---
@@ -418,6 +418,7 @@ viel von ihm zählt – in der Reihe der Stücke.
 - `schwerpunkt: Punkt`
 - `linien: Tuple[Linienzug, ...]`
 - `je_stueck: Tuple[float, ...] = ()`
+- `je_stelle: Tuple[Tuple[Any, float], ...] = ()` – Wo [[opencivil.durchstanzen.schnitt#auswerten|auswerten]] gesagt ist, wessen d an einem Punkt gilt: die zählenden Teile der Reihe nach, je mit ihrer Stelle und Länge – eine Stelle kann mehrmals vorkommen ([[opencivil.durchstanzen.bereiche#Dicken.anteile|.bereiche.Dicken.anteile]]).
 
 #### Auswertung.u
 
@@ -429,11 +430,13 @@ def u(self) -> float
 ### auswerten
 
 ```python
-def auswerten(kandidat: Kandidat, *, d_v: float, achse: Punkt, aussparungen: Sequence[Sequence[Punkt]]=()) -> Auswertung
+def auswerten(kandidat: Kandidat, *, d_v: float, achse: Punkt, aussparungen: Sequence[Sequence[Punkt]]=(), stelle: Optional[Callable[[Punkt], Any]]=None) -> Auswertung
 ```
 
 Welche Teile des Kandidaten zählen – in der Platte, neben einer Ecke und
-nicht hinter einer Aussparung, die näher als 5·d_v liegt.
+nicht hinter einer Aussparung, die näher als 5·d_v liegt. `stelle` sagt,
+wessen d an einem Punkt gilt ([[opencivil.durchstanzen.bereiche#Dicken.an|.bereiche.Dicken.an]]): dann steht in
+[[opencivil.durchstanzen.schnitt#Auswertung|Auswertung.je_stelle]], wie viel wo zählt.
 
 ### _vereinfacht
 
@@ -480,12 +483,12 @@ def u(self) -> float
 ### nachweisschnitt
 
 ```python
-def nachweisschnitt(kandidaten: Sequence[Kandidat], *, d_v: float, achse: Punkt, aussparungen: Sequence[Sequence[Punkt]]=()) -> Nachweisschnitt
+def nachweisschnitt(kandidaten: Sequence[Kandidat], *, d_v: float, achse: Punkt, aussparungen: Sequence[Sequence[Punkt]]=(), stelle: Optional[Callable[[Punkt], Any]]=None) -> Nachweisschnitt
 ```
 
 Alle Kandidaten ausgewertet; es gilt der mit der kleinsten wirksamen Länge
 (Figur 22d). Sind zwei gleich lang – die Stütze steht am Rand –, heisst
-er nach dem, der zum Rand läuft.
+er nach dem, der zum Rand läuft. `stelle` wie in [[opencivil.durchstanzen.schnitt#auswerten|auswerten]].
 
 
 ## Konstanten

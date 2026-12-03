@@ -1,5 +1,5 @@
 ---
-erzeugt: ccf2c4c4e554
+erzeugt: 0aa3363fdf2c
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,10 @@ tags: [modul]
 Die Schritte, die jeder Schnitt durchläuft – was von ihm nicht zählt, k_e
 nach (57), der wirksame Umfang, die Querkraft und der Widerstand (58) –, einmal
 geschrieben: für den Schnitt um die Stütze ([[opencivil.durchstanzen.nachweis|.nachweis]]), um die
-äussersten Anker und um einen Stahlpilz ([[opencivil.durchstanzen.mit_bewehrung|.mit_bewehrung]]). Die Zahlen
+äussersten Anker und um einen Stahlpilz ([[opencivil.durchstanzen.mit_bewehrung|.mit_bewehrung]]). Läuft ein
+Schnitt durch Stellen verschiedener Dicke, stehen (58) und (59) je Stelle
+([[opencivil.durchstanzen.herleitung#stellen|stellen]]): am Schnitt durch verschiedene Dicken ([[opencivil.durchstanzen.weg|.weg]]) und im
+äusseren Schnitt der Leisten, der durch Plattenbereiche läuft. Die Zahlen
 kommen aus der [[opencivil.durchstanzen.pruefung#Schnittpruefung|Schnittpruefung]], sie werden hier nicht
 gerechnet. Weil es dieselben Formeln sind, hat jede in der Formelsammlung
 eine Seite, gleich an welchem Schnitt sie steht.
@@ -147,6 +150,27 @@ def widerstand(p: Protokoll, w: Zwischenwerte, s: Schnittpruefung, *, ix: Index,
 V_Rd,c nach (58) an diesem Schnitt – ein Zwischenwert, oder `ergebnis`
 belegt, wo V_Rd,c selbst ein Wert des Rechenwerks ist: die Kennzahl
 ([[opencivil.durchstanzen.kennzahl|.kennzahl]]).
+
+### stellen
+
+```python
+def stellen(p: Protokoll, w: Zwischenwerte, e: Eingaben, anteile: Sequence[Anteil], *, ix: Index, d: Wert, h_B: Dict[str, Wert], psi: Wert, k_g: Wert, tau_cd: Wert, k_e: Wert, schnitt: str, titel: str, referenz: str, c_v: Optional[Wert]=None) -> Wert
+```
+
+Der Widerstand eines Schnitts durch verschiedene Dicken
+([[opencivil.durchstanzen.pruefung#widerstand_der_stellen|.pruefung.widerstand_der_stellen]]): je Stelle (58) mit k_r (59)
+und d_v ihres d – d_v = d, im äusseren Schnitt der Leisten d − `c_v`
+(Figur 26) –, dann die Summe. `d` ist das d der Platte, `h_B` sind
+die Dicken der Bereiche; `schnitt` nennt ihn in den Titeln je Stelle:
+«Schnitt», «äusseren Schnitt».
+
+### _anteil
+
+```python
+def _anteil(p: Protokoll, w: Zwischenwerte, e: Eingaben, a: Anteil, *, ix: Index, d: Wert, h_B: Dict[str, Wert], psi: Wert, k_g: Wert, tau_cd: Wert, k_e: Wert, schnitt: str, referenz: str, c_v: Optional[Wert]) -> Wert
+```
+
+Was der Schnitt an einer Stelle trägt: (58) mit ihrem d und ihrem Teil des Schnitts.
 
 
 ## Konstanten

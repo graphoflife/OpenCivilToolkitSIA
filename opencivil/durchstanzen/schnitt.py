@@ -49,7 +49,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Callable, Iterator, List, Optional, Sequence, Tuple, Union
+from typing import Any, Callable, Iterator, List, Optional, Sequence, Tuple, Union
 
 from opencivil.querschnitt.geometrie import (
     TOLERANZ, abstand_zur_strecke, flaeche, konvexe_huelle, naechster_auf_strecke,
@@ -535,6 +535,12 @@ class Auswertung:
     schwerpunkt: Punkt
     linien: Tuple[Linienzug, ...]
     je_stueck: Tuple[float, ...] = ()
+    je_stelle: Tuple[Tuple[Any, float], ...] = ()
+    """
+    Wo :func:`auswerten` gesagt ist, wessen d an einem Punkt gilt: die
+    zählenden Teile der Reihe nach, je mit ihrer Stelle und Länge -- eine
+    Stelle kann mehrmals vorkommen (:meth:`.bereiche.Dicken.anteile`).
+    """
 
     @property
     def u(self) -> float:
@@ -542,16 +548,20 @@ class Auswertung:
 
 
 def auswerten(kandidat: Kandidat, *, d_v: float, achse: Punkt,
-              aussparungen: Sequence[Sequence[Punkt]] = ()) -> Auswertung:
+              aussparungen: Sequence[Sequence[Punkt]] = (),
+              stelle: Optional[Callable[[Punkt], Any]] = None) -> Auswertung:
     """
     Welche Teile des Kandidaten zählen -- in der Platte, neben einer Ecke und
-    nicht hinter einer Aussparung, die näher als 5·d_v liegt.
+    nicht hinter einer Aussparung, die näher als 5·d_v liegt. ``stelle`` sagt,
+    wessen d an einem Punkt gilt (:meth:`.bereiche.Dicken.an`): dann steht in
+    :attr:`Auswertung.je_stelle`, wie viel wo zählt.
     """
     schatten_ = schatten_am_schnitt(aussparungen, kandidat.stuecke, d_v=d_v, achse=achse)
     in_platte = an_ecken = hinter = 0.0
     sx = sy = s_l = 0.0
     linien: List[Linienzug] = []
     je_stueck: List[float] = []
+    laeufe: List[List[Any]] = []
     for stueck in kandidat.stuecke:
         lauf: List[Punkt] = []
         zaehlt_lauf: Optional[bool] = None
@@ -574,6 +584,12 @@ def auswerten(kandidat: Kandidat, *, d_v: float, achse: Punkt,
                 sy += l * m[1]
                 s_l += l
                 gezaehlt += l
+                if stelle is not None:
+                    wo = stelle(m)
+                    if laeufe and laeufe[-1][0] is wo:
+                        laeufe[-1][1] += l
+                    else:
+                        laeufe.append([wo, l])
             if not drin:
                 if lauf:
                     linien.append(Linienzug(tuple(lauf), bool(zaehlt_lauf)))
@@ -592,7 +608,7 @@ def auswerten(kandidat: Kandidat, *, d_v: float, achse: Punkt,
     schwerpunkt = (sx / s_l, sy / s_l) if s_l > 0.0 else achse
     return Auswertung(kandidat, in_platte, an_ecken, hinter, A, max(0.0, ohne), schwerpunkt,
                       tuple(Linienzug(tuple(_vereinfacht(l.punkte)), l.zaehlt) for l in linien),
-                      tuple(je_stueck))
+                      tuple(je_stueck), tuple((wo, l) for wo, l in laeufe))
 
 
 def _vereinfacht(punkte: Sequence[Punkt], toleranz: float = 2e-4) -> List[Punkt]:
@@ -662,13 +678,14 @@ class Nachweisschnitt:
 
 
 def nachweisschnitt(kandidaten: Sequence[Kandidat], *, d_v: float, achse: Punkt,
-                    aussparungen: Sequence[Sequence[Punkt]] = ()) -> Nachweisschnitt:
+                    aussparungen: Sequence[Sequence[Punkt]] = (),
+                    stelle: Optional[Callable[[Punkt], Any]] = None) -> Nachweisschnitt:
     """
     Alle Kandidaten ausgewertet; es gilt der mit der kleinsten wirksamen Länge
     (Figur 22d). Sind zwei gleich lang -- die Stütze steht am Rand --, heisst
-    er nach dem, der zum Rand läuft.
+    er nach dem, der zum Rand läuft. ``stelle`` wie in :func:`auswerten`.
     """
-    alle = tuple(auswerten(k, d_v=d_v, achse=achse, aussparungen=aussparungen)
+    alle = tuple(auswerten(k, d_v=d_v, achse=achse, aussparungen=aussparungen, stelle=stelle)
                  for k in kandidaten)
     kuerzeste = min(a.u for a in alle)
     massgebend = max((a for a in alle if a.u <= kuerzeste + 1e-6), key=lambda a: a.kandidat.raender)

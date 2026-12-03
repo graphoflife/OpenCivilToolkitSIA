@@ -28,7 +28,9 @@ DIE GLEICHUNGEN (SIA 262:2025)::
     σ_sd     = E_s·ψ/6 · (1 + f_ctm/f_yd · d/⌀_sw) ≤ f_yd   (69)
     ΣA_sw · k_e · f_yd ≥ V_d / 2                            (67)
 
-Im äusseren Schnitt (4.3.6.5.10) gilt (58) mit d_v,out. Die Anker stehen
+Im äusseren Schnitt (4.3.6.5.10) gilt (58) mit d_v,out = d − c_v; geht er
+durch Plattenbereiche, je Stelle mit ihrem d (:func:`widerstand_der_stellen`,
+nach Vorgabe, nicht nachgeschlagen). Die Anker stehen
 senkrecht, sin β = 1. η ist 1, solange die Köpfe auf der Druckseite
 höchstens d_v/6 tief liegen, sonst 0.7 (5.5.3.11). k_e nach (57) gilt je
 Schnitt, mit dessen Fläche und Schwerpunkt; die Näherung nach 4.3.6.2.5
@@ -50,9 +52,10 @@ from __future__ import annotations
 import math
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Optional, Tuple
+from typing import Optional, Sequence, Tuple
 
 from opencivil.durchstanzen import produkte
+from opencivil.durchstanzen.bereiche import Anteil
 from opencivil.durchstanzen.bewehrung import Vorschlag
 from opencivil.durchstanzen.produkte import Stahlpilz
 from opencivil.durchstanzen.schnitt import Auswertung, Nachweisschnitt, Punkt
@@ -184,6 +187,18 @@ def widerstand(k_r: float, tau_cd: float, d_v: float, u: float) -> float:
     return k_r * tau_cd * d_v * u
 
 
+def widerstand_der_stellen(anteile: Sequence[Anteil], *, psi: float, k_g: float, tau_cd: float,
+                           k_e: float, c_v: float = 0.0) -> float:
+    """
+    (58) über einen Schnitt durch verschiedene Dicken: je Stelle k_r (59)
+    mit ihrem d und d_v = d − ``c_v`` -- am Schnitt durch verschiedene Dicken
+    d_v = d (:mod:`.weg`), im äusseren Schnitt der Leisten d_v,out
+    (Figur 26). k_e gilt für den ganzen Schnitt.
+    """
+    return sum((widerstand(beiwert_k_r(psi, a.d, k_g), tau_cd, a.d - c_v, k_e * a.u_red)
+                for a in anteile), 0.0)
+
+
 def druckdiagonale(k_sys: float, k_r: float, tau_cd: float, d_v: float, u: float) -> float:
     """Gleichung (70), mit dem Faktor des Produkts anstelle der 2 (4.3.6.5.9)."""
     return min(k_sys * k_r, produkte.GRENZE) * tau_cd * d_v * u
@@ -269,15 +284,24 @@ class Schnittpruefung(Schnittlast):
 class Leistenpruefung:
     """
     Eine Durchstanzbewehrung an ihrem Ort und die Nachweise mit ihr
-    (4.3.6.5.1): ``innen`` ist der Schnitt um die gestützte Fläche -- Stütze
-    oder Pilz --, ``aussen`` der um die äussersten Anker.
+    (4.3.6.5.1): ``innen`` ist der Schnitt um die gestützte Fläche -- Stütze,
+    Pilz oder Stufe --, ``aussen`` der um die äussersten Anker, mit d_v,out,
+    wo die Leisten stehen: in diesem Abstand liegt er um sie.
     """
 
     vorschlag: Vorschlag
     innen: Schnittpruefung
     aussen: Schnittpruefung
+    anteile: Tuple[Anteil, ...]
+    """Was vom äusseren Schnitt je Stelle zählt, mit ihrem d -- ohne Plattenbereiche eine."""
+
     k_r: float
+    psi: float
+    k_g: float
     tau_cd: float
+    c_v: float
+    """Wie tief die Anker auf der Druckseite verankert sind: aussen gilt d_v,out = d − c_v."""
+
     sigma_sd: float
     f_yd: float
     """Die Fliessgrenze der Anker (4.3.6.5.4)."""
@@ -319,7 +343,9 @@ class Leistenpruefung:
 
     @property
     def V_Rd_c_aussen(self) -> float:
-        return self.aussen.V_Rd_c(self.k_r, self.tau_cd)
+        """(58) im äusseren Schnitt, je Stelle mit k_r und d_v,out = d − c_v ihres d (4.3.6.5.10)."""
+        return widerstand_der_stellen(self.anteile, psi=self.psi, k_g=self.k_g,
+                                      tau_cd=self.tau_cd, k_e=self.aussen.k_e, c_v=self.c_v)
 
     @property
     def traegt(self) -> bool:

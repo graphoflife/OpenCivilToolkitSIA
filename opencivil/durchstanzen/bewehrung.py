@@ -65,7 +65,7 @@ import math
 from collections import Counter
 from dataclasses import dataclass, replace
 from itertools import accumulate
-from typing import TYPE_CHECKING, Callable, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Any, Callable, List, Optional, Sequence, Tuple
 
 from opencivil.durchstanzen import produkte
 from opencivil.durchstanzen.schnitt import (
@@ -285,7 +285,8 @@ def bemessen(*, system: "System", d: float, d_v: float, d_v_out: float, h_A: flo
              schatten: Sequence[Schatten], achse: Punkt, ueberdeckung: float,
              pruefen: Callable[[Vorschlag], "Leistenpruefung"],
              hindernisse: Sequence[Sequence[Punkt]] = (),
-             innerhalb: Sequence[Sequence[Punkt]] = ()) -> Optional["Leistenpruefung"]:
+             innerhalb: Sequence[Sequence[Punkt]] = (),
+             stelle: Optional[Callable[[Punkt], Any]] = None) -> Optional["Leistenpruefung"]:
     """
     Die kleinste Bewehrung des Systems, die reicht, mit ihrer Prüfung: der
     kleinste Durchmesser, mit dem die Bewehrung trägt (66, 67), und dazu die
@@ -298,7 +299,8 @@ def bemessen(*, system: "System", d: float, d_v: float, d_v_out: float, h_A: flo
     ``schatten`` sind die Schatten der Aussparungen am inneren Schnitt
     (:func:`~.schnitt.schatten_am_schnitt`); ``hindernisse`` und
     ``innerhalb`` die Bereiche, ausserhalb und innerhalb derer die Leisten
-    bleiben (:func:`setzen`).
+    bleiben (:func:`setzen`); ``stelle`` sagt, wessen d an einem Punkt gilt
+    -- damit zählt der äussere Schnitt je Stelle (:meth:`.bereiche.Dicken.an`).
 
     Reicht nichts, kommt der stärkste Versuch zurück -- die dichtesten Leisten
     mit dem grössten Durchmesser und neun Ankern --, und seine Prüfung sagt,
@@ -318,7 +320,7 @@ def bemessen(*, system: "System", d: float, d_v: float, d_v_out: float, h_A: flo
         if schluessel not in gerechnet:
             gerechnet[schluessel] = nachweisschnitt(
                 aeussere_kandidaten(leisten, radien, umriss, raender, d_v_out),
-                d_v=d_v_out, achse=achse, aussparungen=aussparungen)
+                d_v=d_v_out, achse=achse, aussparungen=aussparungen, stelle=stelle)
         return gerechnet[schluessel]
 
     def versuch(alle: Sequence[Leiste], typ: produkte.Element,

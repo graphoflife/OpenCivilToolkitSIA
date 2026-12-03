@@ -21,7 +21,12 @@ aus dem Gutachten, wie 4.3.6.5.9 es zulässt, bei HDB und Bügeln die 2 selbst.
 
 IM ÄUSSEREN SCHNITT:
 d_v,out reicht von der Zugbewehrung bis zur Verankerung der Anker auf der
-Druckseite: d − c_v (Figur 26). k_e gilt je Schnitt (4.3.6.5.10 verweist
+Druckseite: d − c_v (Figur 26). Läuft der Schnitt durch Plattenbereiche,
+trägt jedes Stück mit k_r und d_v,out = d − c_v seiner Stelle, auch wo dort
+keine Anker stehen (:func:`.pruefung.widerstand_der_stellen`); er liegt aber
+0.5·d_v,out um die Anker, mit d_v,out, wo sie stehen, und so zählt auch die
+Regel der Geraden (Figur 26) -- nach Vorgabe, nicht nachgeschlagen. k_e gilt
+je Schnitt (4.3.6.5.10 verweist
 auf 4.3.6.2.3): die Näherung der gestützten Fläche oder (57) mit der Fläche
 und dem Schwerpunkt des äusseren Schnitts -- wie die Regel der Stelle es sagt
 (:class:`.pruefung.KeRegel`). Bis 2026-11-14 galt aussen das
@@ -66,7 +71,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import satzanfang
 from opencivil.core.wert import Wert, WertDef
 from opencivil.durchstanzen import herleitung, produkte
-from opencivil.durchstanzen.bereiche import Plattenbereich
+from opencivil.durchstanzen.bereiche import Anteil, Dicken, Plattenbereich
 from opencivil.durchstanzen.bewehrung import Vorschlag, bemessen
 from opencivil.durchstanzen.herleitung import Index
 from opencivil.durchstanzen.produkte import Stahlpilz
@@ -76,9 +81,10 @@ from opencivil.durchstanzen.pruefung import (
     minderung, spannung, tabelle_21,
 )
 from opencivil.durchstanzen.schnitt import (
-    ECKENBEREICH, Punkt, Schatten, Stueck, Stuetzenflaeche, kandidaten_stuetze,
+    ECKENBEREICH, Auswertung, Punkt, Schatten, Stueck, Stuetzenflaeche, kandidaten_stuetze,
     nachweisschnitt, schatten_am_schnitt,
 )
+from opencivil.durchstanzen.stufen import Bereichswerte
 from opencivil.querschnitt.geometrie import konvexe_huelle
 
 if TYPE_CHECKING:
@@ -108,6 +114,7 @@ class Grundlage:
     d_v: Wert
     k_e: Wert
     k_r: Wert
+    k_g: Wert
     tau_cd: Wert
     u: Wert
     psi: Wert
@@ -132,6 +139,12 @@ class Platz:
     hindernisse: Tuple[Plattenbereich, ...] = ()
     jenseits: Optional[Plattenbereich] = None
     """Was jenseits der Stufe von ``innerhalb`` liegt -- ``None``: die Platte. Fürs Bild."""
+
+    dicken: Optional[Dicken] = None
+    """Wo welche Dicke gilt: der äussere Schnitt zählt je Stelle mit ihrem d."""
+
+    werte: Optional[Bereichswerte] = None
+    """Wie die Herleitung die Bereiche zeigt -- mit ``dicken`` gesetzt, ohne Bereiche keine."""
 
     @property
     def mit_bereichen(self) -> bool:
@@ -202,6 +215,15 @@ class _Werte:
     h_A: Wert
     d_v_out: Wert
     platz: Platz
+
+    def anteile(self, a: Auswertung) -> Tuple[Anteil, ...]:
+        """
+        Was vom äusseren Schnitt ``a`` je Stelle zählt, mit ihrem d -- ohne
+        Plattenbereiche alles mit dem d des Orts.
+        """
+        if self.platz.dicken is None:
+            return (Anteil(None, self.g.d.groesse.si, a.u),)
+        return self.platz.dicken.anteile(a.je_stelle)
 
 
 # ===========================================================================
@@ -368,11 +390,12 @@ def _suchen(n: "Durchstanzen", werte: _Werte, ort: Ort) -> Optional[Leistenpruef
     eta = minderung(werte.c_v, ort.pruefung.d_v)
 
     def pruefen(vorschlag: Vorschlag) -> Leistenpruefung:
+        aussen = Schnittpruefung(vorschlag.aussen, g.innen.regel, e.g("V_d").si, e.g("q_d").si,
+                                 d_v=werte.d_v_out.groesse.si)
         return Leistenpruefung(
-            vorschlag, ort.pruefung,
-            Schnittpruefung(vorschlag.aussen, g.innen.regel, e.g("V_d").si, e.g("q_d").si,
-                            d_v=werte.d_v_out.groesse.si),
-            k_r=g.k_r.groesse.si, tau_cd=g.tau_cd.groesse.si,
+            vorschlag, ort.pruefung, aussen, werte.anteile(aussen.auswertung),
+            k_r=g.k_r.groesse.si, psi=g.psi.groesse.si, k_g=g.k_g.groesse.si,
+            tau_cd=g.tau_cd.groesse.si, c_v=werte.c_v,
             sigma_sd=spannung(werte.E_s.groesse.si, g.psi.groesse.si, werte.f_ctm.groesse.si,
                               werte.f_yd.groesse.si, g.d.groesse.si, vorschlag.typ.durchmesser),
             f_yd=werte.f_yd.groesse.si, k_sys=k_sys, eta=eta)
@@ -385,7 +408,8 @@ def _suchen(n: "Durchstanzen", werte: _Werte, ort: Ort) -> Optional[Leistenpruef
         achse=s.flaeche.achse(g.masse),
         ueberdeckung=e.g("c").si, pruefen=pruefen,
         hindernisse=[b.ecken for b in werte.platz.hindernisse],
-        innerhalb=[b.ecken for b in werte.platz.innerhalb])
+        innerhalb=[b.ecken for b in werte.platz.innerhalb],
+        stelle=None if werte.platz.dicken is None else werte.platz.dicken.an)
 
 
 def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort,
@@ -511,16 +535,29 @@ def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte:
                    f"höchstens 1.5·d_v,out von jedem Ende (Figur 26).",
         ecken_referenz="SIA 262:2025, 4.3.6.5.10, Figur 26")
     k_e = herleitung.k_e(p, w, aussen, ix=ix, an_der_stuetze=g.k_e)
-    u = herleitung.wirksam(p, w, k_e, u_red, ix=ix,
-                           titel="Wirksamer Umfang des äusseren Nachweisschnitts")
+    bereiche = werte.platz.werte
+    je_stelle = bereiche is not None and any(abs(a.d - g.d.groesse.si) > 1e-9
+                                             for a in pruefung.anteile)
+    u = None if je_stelle else herleitung.wirksam(
+        p, w, k_e, u_red, ix=ix, titel="Wirksamer Umfang des äusseren Nachweisschnitts")
     V_d_out = herleitung.querkraft(
         p, w, e, aussen, ix=ix,
         titel_last=f"{n.stelle.plattenart.last} innerhalb des äusseren Schnitts",
         titel="Querkraft im äusseren Nachweisschnitt")
-    V_Rd_out = herleitung.widerstand(
-        p, w, aussen, ix=ix, k_r=g.k_r, tau_cd=g.tau_cd, d_v=werte.d_v_out, u=u,
-        titel="Durchstanzwiderstand im äusseren Nachweisschnitt",
-        referenz="SIA 262:2025, 4.3.6.5.10, (58)")
+    titel = "Durchstanzwiderstand im äusseren Nachweisschnitt"
+    if je_stelle:
+        p.erklaerung(f"Der äussere Schnitt läuft durch Stellen verschiedener Dicke: jedes Stück "
+                     f"trägt mit k_r und d_v,out = d − c_v seiner Stelle, auch wo dort keine "
+                     f"{system.ELEMENT} stehen; k_e gilt für den ganzen Schnitt – nach Vorgabe, "
+                     f"nicht nachgeschlagen.")
+        V_Rd_out = herleitung.stellen(
+            p, w, e, pruefung.anteile, ix=ix, d=bereiche.d, h_B=bereiche.dicken, psi=g.psi,
+            k_g=g.k_g, tau_cd=g.tau_cd, k_e=k_e, schnitt="äusseren Schnitt", titel=titel,
+            referenz="SIA 262:2025, 4.3.6.5.10", c_v=e["c_v"])
+    else:
+        V_Rd_out = herleitung.widerstand(
+            p, w, aussen, ix=ix, k_r=g.k_r, tau_cd=g.tau_cd, d_v=werte.d_v_out, u=u, titel=titel,
+            referenz="SIA 262:2025, 4.3.6.5.10, (58)")
     v_a = Vergleich(V_d_out, V_Rd_out)
     v_a.bedingung(p, "Querkraft gegen den Widerstand ausserhalb der Bewehrung")
     v_a.zeile(p, ziel_aussen)

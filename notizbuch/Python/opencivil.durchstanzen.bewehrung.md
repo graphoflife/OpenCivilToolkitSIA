@@ -1,5 +1,5 @@
 ---
-erzeugt: e239298495ae
+erzeugt: ec2f2e5d12d0
 art: modul
 tags: [modul]
 ---
@@ -245,7 +245,7 @@ und wenigstens so viele, wie die kürzeste Leiste des Systems hat.
 ### bemessen
 
 ```python
-def bemessen(*, system: 'System', d: float, d_v: float, d_v_out: float, h_A: float, r_2_zu: Callable[[float], Sequence[Stueck]], umriss: Sequence[Punkt], innen: Sequence[Stueck], raender: Sequence[Halbebene], aussparungen: Sequence[Sequence[Punkt]], schatten: Sequence[Schatten], achse: Punkt, ueberdeckung: float, pruefen: Callable[[Vorschlag], 'Leistenpruefung'], hindernisse: Sequence[Sequence[Punkt]]=(), innerhalb: Sequence[Sequence[Punkt]]=()) -> Optional['Leistenpruefung']
+def bemessen(*, system: 'System', d: float, d_v: float, d_v_out: float, h_A: float, r_2_zu: Callable[[float], Sequence[Stueck]], umriss: Sequence[Punkt], innen: Sequence[Stueck], raender: Sequence[Halbebene], aussparungen: Sequence[Sequence[Punkt]], schatten: Sequence[Schatten], achse: Punkt, ueberdeckung: float, pruefen: Callable[[Vorschlag], 'Leistenpruefung'], hindernisse: Sequence[Sequence[Punkt]]=(), innerhalb: Sequence[Sequence[Punkt]]=(), stelle: Optional[Callable[[Punkt], Any]]=None) -> Optional['Leistenpruefung']
 ```
 
 Die kleinste Bewehrung des Systems, die reicht, mit ihrer Prüfung: der
@@ -259,7 +259,8 @@ welchen seiner Teile eine Leiste zählt ([[opencivil.durchstanzen.bewehrung#vor_
 `schatten` sind die Schatten der Aussparungen am inneren Schnitt
 ([[opencivil.durchstanzen.schnitt#schatten_am_schnitt|schatten_am_schnitt]]); `hindernisse` und
 `innerhalb` die Bereiche, ausserhalb und innerhalb derer die Leisten
-bleiben ([[opencivil.durchstanzen.bewehrung#setzen|setzen]]).
+bleiben ([[opencivil.durchstanzen.bewehrung#setzen|setzen]]); `stelle` sagt, wessen d an einem Punkt gilt
+– damit zählt der äussere Schnitt je Stelle ([[opencivil.durchstanzen.bereiche#Dicken.an|.bereiche.Dicken.an]]).
 
 Reicht nichts, kommt der stärkste Versuch zurück – die dichtesten Leisten
 mit dem grössten Durchmesser und neun Ankern –, und seine Prüfung sagt,

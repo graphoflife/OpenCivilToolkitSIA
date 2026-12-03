@@ -157,6 +157,29 @@ class TestVerschachtelt(unittest.TestCase):
         self.assertAlmostEqual(dicken.versatz(b1).zug, 0.04)
         self.assertAlmostEqual(dicken.d_von(b1), 0.274)
 
+    def test_wessen_d_an_einem_punkt(self):
+        """
+        B1 zur Stütze hin gilt überall in ihm; B2 auf der Gegenseite, d = 234 mm,
+        nur wo er noch d/2 = 117 mm weiter reicht -- sonst das d der Platte.
+        """
+        b2 = Plattenbereich("B2", tuple(map(tuple, quadrat(1.0))), 0.28, Seite.GEGENSEITE)
+        b1 = Plattenbereich("B1", tuple(map(tuple, quadrat(0.6))), 0.32, Seite.STUETZE)
+        dicken = Dicken(0.24, 0.194, (b1, b2))
+        self.assertIs(dicken.an((0.0, 0.0)), b1)
+        self.assertIs(dicken.an((0.59, 0.0)), b1)
+        self.assertIs(dicken.an((0.8, 0.0)), b2)
+        self.assertIsNone(dicken.an((0.95, 0.0)))
+        self.assertIsNone(dicken.an((1.5, 0.0)))
+
+    def test_anteile_je_stelle(self):
+        """Was je Stelle zählt, mit ihrem d: die Platte zuerst, fast nichts fällt weg."""
+        b2 = Plattenbereich("B2", tuple(map(tuple, quadrat(1.0))), 0.28, Seite.GEGENSEITE)
+        b1 = Plattenbereich("B1", tuple(map(tuple, quadrat(0.6))), 0.32, Seite.STUETZE)
+        dicken = Dicken(0.24, 0.194, (b1, b2))
+        anteile = dicken.anteile([(b2, 0.3), (None, 0.5), (b2, 0.1), (b1, 1e-9)])
+        self.assertEqual([(a.wo and a.wo.name, round(a.d, 3), round(a.u_red, 3))
+                          for a in anteile], [(None, 0.194, 0.5), ("B2", 0.234, 0.4)])
+
 
 class TestWasNichtGeht(unittest.TestCase):
 

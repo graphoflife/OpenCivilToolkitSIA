@@ -1,5 +1,5 @@
 ---
-erzeugt: 40d27b836044
+erzeugt: db1435c6f689
 art: modul
 tags: [modul]
 ---
@@ -280,6 +280,22 @@ def in_huelle(punkte: Sequence[Punkt], huelle: Sequence[Punkt]) -> List[Punkt]
 Der Teil des Polygons in der konvexen `huelle` (gegen den
 Uhrzeigersinn, [[opencivil.querschnitt.geometrie#konvexe_huelle|konvexe_huelle]]) – je Seite der Huelle
 [[opencivil.querschnitt.geometrie#abgeschnitten|abgeschnitten]]; leer, wo nichts darin liegt.
+
+### grenzen
+
+```python
+def grenzen(punkte: Sequence[Punkt]) -> Grenzen
+```
+
+Wie weit die Punkte reichen – `(x_min, y_min, x_max, y_max)`.
+
+### in_grenzen
+
+```python
+def in_grenzen(p: Punkt, g: Grenzen) -> bool
+```
+
+Ob `p` in den Grenzen liegt – auf ihrem Rand zählt als darin.
 
 ### Beziehung
 

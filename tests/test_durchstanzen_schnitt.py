@@ -86,6 +86,23 @@ class TestWand(unittest.TestCase):
         self.assertAlmostEqual(n.u, 3 * D_V + math.pi * D_V / 4, places=3)
 
 
+class TestJeStelle(unittest.TestCase):
+    def test_wie_viel_wo_zaehlt(self):
+        """
+        Wer sagt, wessen d an einem Punkt gilt, bekommt den Schnitt je Stelle:
+        rechts der Stütze die Seite und zwei Viertelkreise, 0.4 + π·d_v/2.
+        """
+        stuetze = rechteck(0.4, 0.4)
+        n = nachweisschnitt(kandidaten_stuetze(stuetze, D_V / 2, 1.5 * D_V, ()), d_v=D_V,
+                            achse=stuetze.achse,
+                            stelle=lambda p: "rechts" if p[0] > 0.2 else "links")
+        je = n.massgebend.je_stelle
+        self.assertAlmostEqual(sum(l for _, l in je), n.u, places=9)
+        self.assertAlmostEqual(sum(l for wo, l in je if wo == "rechts"),
+                               0.4 + math.pi * D_V / 2, places=3)
+        self.assertEqual(schnitt(stuetze).massgebend.je_stelle, ())
+
+
 class TestAussparung(unittest.TestCase):
     AUSSPARUNG = [(0.5, -0.2), (0.9, -0.2), (0.9, 0.2), (0.5, 0.2)]
 

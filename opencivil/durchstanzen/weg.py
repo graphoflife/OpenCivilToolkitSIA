@@ -17,7 +17,9 @@ DER WIDERSTAND::
 
 über die Stellen i mit eigenem d -- die Platte und jeder Bereich, durch den
 der Schnitt läuft: (58) je Stelle, k_r,i nach (59) mit ihrem d und dem ψ der
-Stütze (:mod:`.stufen`), k_e des ganzen Schnitts.
+Stütze (:mod:`.stufen`), k_e des ganzen Schnitts -- wie im äusseren Schnitt
+der Leisten (:func:`.pruefung.widerstand_der_stellen`). Wessen d an einem
+Punkt gilt, sagt :meth:`.bereiche.Dicken.an`.
 
 NACH VORGABE, NICHT NACHGESCHLAGEN -- die Norm regelt diese Schnitte nicht
 im Einzelnen:
@@ -56,15 +58,18 @@ from opencivil.core.berechnung import Eingaben
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import herleitung
-from opencivil.durchstanzen.bereiche import Dicken, Plattenbereich
+from opencivil.durchstanzen.bereiche import Anteil, Dicken, Plattenbereich
 from opencivil.durchstanzen.herleitung import Index
-from opencivil.durchstanzen.pruefung import KeRegel, Schnittlast, beiwert_k_r
+from opencivil.durchstanzen.pruefung import (
+    KeRegel, Schnittlast, beiwert_k_r, widerstand_der_stellen,
+)
 from opencivil.durchstanzen.schnitt import (
     ECKENBEREICH, Halbebene, Nachweisschnitt, Punkt, Schatten, Strecke, Stuetzenflaeche,
     auswerten, kandidat_ring,
 )
 from opencivil.querschnitt.geometrie import (
-    TOLERANZ, abstand_zum_rand, abstand_zur_strecke, flaeche, lage, naechster_auf_strecke,
+    TOLERANZ, Grenzen, abstand_zum_rand, abstand_zur_strecke, flaeche, grenzen, in_grenzen, lage,
+    naechster_auf_strecke,
 )
 
 #: In wie viele Richtungen die Strahlen von der Stützenachse gehen -- je 5°.
@@ -98,8 +103,6 @@ Stelle = Optional[Plattenbereich]
 Schluessel = Tuple[Stelle, bool]
 """Was an einem Punkt gilt: wessen d und ob ein Schnitt dort zählt."""
 
-Box = Tuple[float, float, float, float]
-
 
 # ===========================================================================
 # Was an einem Punkt gilt
@@ -120,11 +123,8 @@ class Karte:
         self.stuetze = stuetze
         self.achse = stuetze.achse
         self.raender = tuple(raender)
-        self.aussparungen = tuple((_box(a), tuple(a)) for a in aussparungen)
+        self.aussparungen = tuple((grenzen(a), tuple(a)) for a in aussparungen)
         self.schatten = tuple(schatten)
-        # Der kleinste zuerst: der erste, in dem ein Punkt liegt, ist der innerste.
-        self.bereiche = tuple(sorted(dicken.bereiche, key=lambda b: abs(flaeche(b.ecken))))
-        self.boxen: Dict[str, Box] = {b.name: _box(b.ecken) for b in dicken.bereiche}
         self.druck: Dict[str, float] = {b.name: dicken.versatz(b).druck for b in dicken.bereiche}
         kern = list(stuetze.kern)
         self.seiten: Tuple[Tuple[Punkt, Punkt], ...] = (
@@ -133,18 +133,6 @@ class Karte:
 
     def in_der_platte(self, p: Punkt) -> bool:
         return all(h.enthaelt(p) for h in self.raender)
-
-    def innerster(self, p: Punkt) -> Stelle:
-        """Der innerste Bereich, in dem ``p`` liegt -- auf seinem Rand zählt als darin."""
-        for b in self.bereiche:
-            if _in_box(p, self.boxen[b.name]) and lage(p, b.ecken) >= 0:
-                return b
-        return None
-
-    def wo(self, p: Punkt, innerster: Stelle) -> Stelle:
-        """Wessen d an ``p`` gilt: ein Bereich auf der Gegenseite nur, wo er d/2 weiter reicht."""
-        return self.dicken.wirksam(
-            innerster, lambda d, b: abstand_zum_rand(p, b.ecken) >= d / 2.0 - TOLERANZ)
 
     def abstand_zur_stuetze(self, p: Punkt) -> float:
         kern = self.stuetze.kern
@@ -170,22 +158,22 @@ class Karte:
         """
         if not self.in_der_platte(p):
             return None, False
-        innen = self.innerster(p)
-        wo = self.wo(p, innen)
+        innen = self.dicken.innerster(p)
+        wo = self.dicken.wirksam_an(p, innen)
         d = self.dicken.d_von(wo)
         halb = d / 2.0 - TOLERANZ
         if self.abstand_zur_stuetze(p) < halb:
             return None
         druck = 0.0 if innen is None else self.druck[innen.name]
-        for b in self.bereiche:
+        for b in self.dicken.bereiche:
             if (self.druck[b.name] > druck + TOLERANZ
-                    and _abstand_zur_box(p, self.boxen[b.name]) < halb
+                    and _abstand_zu_grenzen(p, self.dicken.ausdehnung[b.name]) < halb
                     and lage(p, b.ecken) < 0 and abstand_zum_rand(p, b.ecken) < halb):
                 return None
         zaehlt = (self.neben_ecke(p, d)
                   and not any(s.enthaelt(math.atan2(p[1] - self.achse[1], p[0] - self.achse[0]))
                               for s in self.schatten)
-                  and not any(_in_box(p, box) and lage(p, a) >= 0 for box, a in self.aussparungen))
+                  and not any(in_grenzen(p, g) and lage(p, a) >= 0 for g, a in self.aussparungen))
         return wo, zaehlt
 
     def stueckschluessel(self, p: Punkt) -> Tuple[Stelle, bool]:
@@ -194,24 +182,14 @@ class Karte:
         die Regel der Ecken es zählen lässt. Platte, Aussparungen und Schatten
         prüft die Auswertung selbst (:func:`.schnitt.auswerten`).
         """
-        wo = self.wo(p, self.innerster(p))
+        wo = self.dicken.an(p)
         return wo, self.neben_ecke(p, self.dicken.d_von(wo))
 
 
-def _box(punkte: Sequence[Punkt]) -> Box:
-    xs, ys = [p[0] for p in punkte], [p[1] for p in punkte]
-    return min(xs), min(ys), max(xs), max(ys)
-
-
-def _in_box(p: Punkt, box: Box) -> bool:
-    return (box[0] - TOLERANZ <= p[0] <= box[2] + TOLERANZ
-            and box[1] - TOLERANZ <= p[1] <= box[3] + TOLERANZ)
-
-
-def _abstand_zur_box(p: Punkt, box: Box) -> float:
-    """Wie weit ``p`` vom Rechteck ``box`` liegt -- höchstens so weit wie vom Polygon darin."""
-    dx = max(box[0] - p[0], 0.0, p[0] - box[2])
-    dy = max(box[1] - p[1], 0.0, p[1] - box[3])
+def _abstand_zu_grenzen(p: Punkt, g: Grenzen) -> float:
+    """Wie weit ``p`` ausserhalb der Grenzen liegt -- höchstens so weit wie vom Polygon darin."""
+    dx = max(g[0] - p[0], 0.0, p[0] - g[2])
+    dy = max(g[1] - p[1], 0.0, p[1] - g[3])
     return math.hypot(dx, dy)
 
 
@@ -257,32 +235,22 @@ class Knoten:
 
 
 @dataclass(frozen=True)
-class Wegstelle:
-    """Wie viel vom Schnitt an einer Stelle zählt, und ihr d -- in m."""
-
-    wo: Stelle
-    d: float
-    u_red: float
-
-
-@dataclass(frozen=True)
 class Wegschnitt:
     """
     Der gefundene Schnitt, genau ausgewertet: was an ihm von der Last abhängt
-    und je Stelle, was von ihm zählt -- die Platte zuerst, dann die Bereiche
-    nach ihrem Namen.
+    und je Stelle, was von ihm zählt (:meth:`.bereiche.Dicken.anteile`).
     """
 
     last: Schnittlast
-    stellen: Tuple[Wegstelle, ...]
+    stellen: Tuple[Anteil, ...]
 
     #: Wo er liegt, für Sätze: «der Schnitt durch verschiedene Dicken».
     wo = NAME
 
     def V_Rd_c(self, psi: float, k_g: float, tau_cd: float) -> float:
         """Der Widerstand, still -- siehe Dateikopf."""
-        return tau_cd * self.last.k_e * sum(beiwert_k_r(psi, s.d, k_g) * s.d * s.u_red
-                                            for s in self.stellen)
+        return widerstand_der_stellen(self.stellen, psi=psi, k_g=k_g, tau_cd=tau_cd,
+                                      k_e=self.last.k_e)
 
 
 class Netz:
@@ -412,19 +380,11 @@ class Netz:
         kandidat = kandidat_ring(f"Schnitt {NAME}", stuecke, self.karte.raender)
         a = auswerten(kandidat, d_v=self.d_v, achse=self.karte.achse,
                       aussparungen=[x for _, x in self.karte.aussparungen])
-        je: Dict[Optional[str], float] = {}
-        nach_name: Dict[Optional[str], Stelle] = {}
-        for wo, laenge in zip(stellen, a.je_stueck):
-            schluessel = None if wo is None else wo.name
-            je[schluessel] = je.get(schluessel, 0.0) + laenge
-            nach_name[schluessel] = wo
-        dicken = self.karte.dicken
-        gezaehlt = [Wegstelle(nach_name[n], dicken.d_von(nach_name[n]), je[n])
-                    for n in sorted(je, key=lambda n: (n is not None, n or "")) if je[n] > 1e-6]
+        gezaehlt = self.karte.dicken.anteile(zip(stellen, a.je_stueck))
         if len({round(s.d, 9) for s in gezaehlt}) < 2:
             return None
         last = Schnittlast(Nachweisschnitt(a, (a,)), self.regel, self.V_d, self.q_d)
-        return Wegschnitt(last, tuple(gezaehlt))
+        return Wegschnitt(last, gezaehlt)
 
 
 def _strahl(karte: Karte, winkel: float, weit: float, schritt: float) -> List[Knoten]:
@@ -541,39 +501,11 @@ def schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, ws: Wegschnitt, *, d:
                    "liegt, mit d_v der Stelle – wie um die Stütze.",
         ecken_referenz="SIA 262:2025, 4.3.6.2.3, Figur 23a")
     k_e = herleitung.k_e(p, w, ws.last, ix=INDEX, an_der_stuetze=k_e_stuetze)
-    teile = {f"V_{i}": _stelle_schreiben(p, w, e, s, d=d, h_B=h_B, psi=psi, k_g=k_g,
-                                         tau_cd=tau_cd, k_e=k_e)
-             for i, s in enumerate(ws.stellen)}
-    V_Rd_c = w.kraft(INDEX.name("V_Rd_c"), INDEX.symbol("V", "Rd", "c"),
-                     sum(t.groesse.si for t in teile.values()),
-                     f"Durchstanzwiderstand am Schnitt {NAME}")
-    p.formel(V_Rd_c, " + ".join(f"@{n}" for n in teile), teile,
-             titel=f"Durchstanzwiderstand am Schnitt {NAME}: die Summe der Stellen",
-             referenz=REFERENZ, name="Durchstanzwiderstand durch verschiedene Dicken")
+    V_Rd_c = herleitung.stellen(p, w, e, ws.stellen, ix=INDEX, d=d, h_B=h_B, psi=psi, k_g=k_g,
+                                tau_cd=tau_cd, k_e=k_e, schnitt="Schnitt",
+                                titel=f"Durchstanzwiderstand am Schnitt {NAME}",
+                                referenz=REFERENZ)
     V = herleitung.querkraft(p, w, e, ws.last, ix=INDEX, V_d=V_d,
                              titel_last=f"{last} innerhalb des Schnitts {NAME}",
                              titel=f"Querkraft im Schnitt {NAME}")
     return V, V_Rd_c
-
-
-def _stelle_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, s: Wegstelle, *, d: Wert,
-                      h_B: Dict[str, Wert], psi: Wert, k_g: Wert, tau_cd: Wert,
-                      k_e: Wert) -> Wert:
-    """Was der Schnitt an einer Stelle trägt: (58) mit ihrem d und ihrem Teil des Schnitts."""
-    ix = Index(f"W,{'Pl' if s.wo is None else s.wo.name}")
-    wo = "in der Platte" if s.wo is None else f"im {s.wo.titel}"
-    d_s = d if s.wo is None else herleitung.d_im_bereich(
-        p, w, e, h_B, d, s.wo, ix.name("d"), ix.symbol("d"), titel="Statische Höhe",
-        referenz=REFERENZ)
-    u_red = w.laenge(ix.name("u_red"), ix.symbol("u", "red"), s.u_red, stellen=0)
-    p.wert(u_red, titel=f"Was vom Schnitt {wo} zählt", referenz=REFERENZ)
-    u = herleitung.wirksam(p, w, k_e, u_red, ix=ix, titel=f"Wirksamer Umfang {wo}")
-    k_r = herleitung.k_r(p, w, psi, d_s, k_g, ix=ix, titel=f"Beiwert k_r {wo}, mit dem d dort")
-    V = w.kraft(ix.name("V_Rd_c"), ix.symbol("V", "Rd", "c"),
-                k_r.groesse.si * tau_cd.groesse.si * d_s.groesse.si * u.groesse.si,
-                f"Durchstanzwiderstand {wo}")
-    p.formel(V, r"@k_r \cdot @tau_cd \cdot @d_v \cdot @u",
-             {"k_r": k_r, "tau_cd": tau_cd, "d_v": d_s, "u": u},
-             titel=f"Durchstanzwiderstand {wo}", referenz="SIA 262:2025, 4.3.6.3.1, (58)",
-             name="Durchstanzwiderstand ohne Durchstanzbewehrung")
-    return V

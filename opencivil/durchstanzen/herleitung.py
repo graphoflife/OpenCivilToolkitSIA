@@ -5,7 +5,10 @@ VERANTWORTUNG:
 Die Schritte, die jeder Schnitt durchläuft -- was von ihm nicht zählt, k_e
 nach (57), der wirksame Umfang, die Querkraft und der Widerstand (58) --, einmal
 geschrieben: für den Schnitt um die Stütze (:mod:`.nachweis`), um die
-äussersten Anker und um einen Stahlpilz (:mod:`.mit_bewehrung`). Die Zahlen
+äussersten Anker und um einen Stahlpilz (:mod:`.mit_bewehrung`). Läuft ein
+Schnitt durch Stellen verschiedener Dicke, stehen (58) und (59) je Stelle
+(:func:`stellen`): am Schnitt durch verschiedene Dicken (:mod:`.weg`) und im
+äusseren Schnitt der Leisten, der durch Plattenbereiche läuft. Die Zahlen
 kommen aus der :class:`~.pruefung.Schnittpruefung`, sie werden hier nicht
 gerechnet. Weil es dieselben Formeln sind, hat jede in der Formelsammlung
 eine Seite, gleich an welchem Schnitt sie steht.
@@ -22,13 +25,13 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Dict, Optional
+from typing import Dict, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import M2, MM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef
-from opencivil.durchstanzen.bereiche import Plattenbereich
+from opencivil.durchstanzen.bereiche import Anteil, Plattenbereich
 from opencivil.durchstanzen.pruefung import (
     K_R_GRENZE, KeNaeherung, Schnittlast, Schnittpruefung, beiwert_k_r, kreisdurchmesser,
 )
@@ -235,3 +238,57 @@ def widerstand(p: Protokoll, w: Zwischenwerte, s: Schnittpruefung, *, ix: Index,
              {"k_r": k_r, "tau_cd": tau_cd, "d_v": d_v, "u": u}, titel=titel, referenz=referenz,
              name="Durchstanzwiderstand ohne Durchstanzbewehrung")
     return V_Rd_c
+
+
+def stellen(p: Protokoll, w: Zwischenwerte, e: Eingaben, anteile: Sequence[Anteil], *,
+            ix: Index, d: Wert, h_B: Dict[str, Wert], psi: Wert, k_g: Wert, tau_cd: Wert,
+            k_e: Wert, schnitt: str, titel: str, referenz: str,
+            c_v: Optional[Wert] = None) -> Wert:
+    """
+    Der Widerstand eines Schnitts durch verschiedene Dicken
+    (:func:`.pruefung.widerstand_der_stellen`): je Stelle (58) mit k_r (59)
+    und d_v ihres d -- d_v = d, im äusseren Schnitt der Leisten d − ``c_v``
+    (Figur 26) --, dann die Summe. ``d`` ist das d der Platte, ``h_B`` sind
+    die Dicken der Bereiche; ``schnitt`` nennt ihn in den Titeln je Stelle:
+    «Schnitt», «äusseren Schnitt».
+    """
+    teile = {f"V_{i}": _anteil(p, w, e, a, ix=ix, d=d, h_B=h_B, psi=psi, k_g=k_g,
+                               tau_cd=tau_cd, k_e=k_e, schnitt=schnitt, referenz=referenz,
+                               c_v=c_v)
+             for i, a in enumerate(anteile)}
+    V = w.kraft(ix.name("V_Rd_c"), ix.symbol("V", "Rd", "c"),
+                sum(t.groesse.si for t in teile.values()), titel)
+    p.formel(V, " + ".join(f"@{n}" for n in teile), teile,
+             titel=f"{titel}: die Summe der Stellen", referenz=referenz,
+             name="Durchstanzwiderstand durch verschiedene Dicken")
+    return V
+
+
+def _anteil(p: Protokoll, w: Zwischenwerte, e: Eingaben, a: Anteil, *, ix: Index, d: Wert,
+            h_B: Dict[str, Wert], psi: Wert, k_g: Wert, tau_cd: Wert, k_e: Wert, schnitt: str,
+            referenz: str, c_v: Optional[Wert]) -> Wert:
+    """Was der Schnitt an einer Stelle trägt: (58) mit ihrem d und ihrem Teil des Schnitts."""
+    ix = Index(f"{ix.zeichen},{'Pl' if a.wo is None else a.wo.name}", ix.vorsilbe)
+    wo = "in der Platte" if a.wo is None else f"im {a.wo.titel}"
+    d_s = d if a.wo is None else d_im_bereich(
+        p, w, e, h_B, d, a.wo, ix.name("d"), ix.symbol("d"), titel="Statische Höhe",
+        referenz=referenz)
+    d_v = d_s
+    if c_v is not None:
+        d_v = w.laenge(ix.name("d_v"), ix.symbol("d", "v"), d_s.groesse.si - c_v.groesse.si)
+        p.formel(d_v, "@d - @c_v", {"d": d_s, "c_v": c_v},
+                 titel=f"Wirksame statische Höhe {wo}, bis zur Verankerung auf der Druckseite",
+                 referenz="SIA 262:2025, 4.3.6.5.10, Figur 26",
+                 name="Wirksame statische Höhe im äusseren Nachweisschnitt")
+    u_red = w.laenge(ix.name("u_red"), ix.symbol("u", "red"), a.u_red, stellen=0)
+    p.wert(u_red, titel=f"Was vom {schnitt} {wo} zählt", referenz=referenz)
+    u = wirksam(p, w, k_e, u_red, ix=ix, titel=f"Wirksamer Umfang {wo}")
+    k_r_dort = k_r(p, w, psi, d_s, k_g, ix=ix, titel=f"Beiwert k_r {wo}, mit dem d dort")
+    V = w.kraft(ix.name("V_Rd_c"), ix.symbol("V", "Rd", "c"),
+                k_r_dort.groesse.si * tau_cd.groesse.si * d_v.groesse.si * u.groesse.si,
+                f"Durchstanzwiderstand {wo}")
+    p.formel(V, r"@k_r \cdot @tau_cd \cdot @d_v \cdot @u",
+             {"k_r": k_r_dort, "tau_cd": tau_cd, "d_v": d_v, "u": u},
+             titel=f"Durchstanzwiderstand {wo}", referenz="SIA 262:2025, 4.3.6.3.1, (58)",
+             name="Durchstanzwiderstand ohne Durchstanzbewehrung")
+    return V

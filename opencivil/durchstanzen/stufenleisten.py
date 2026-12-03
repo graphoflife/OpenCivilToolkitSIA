@@ -104,7 +104,7 @@ def nachweisen(n: "Durchstanzen", e: Eingaben, p: Protokoll, w: Zwischenwerte,
                                         d_v=st.d, achse=f.achse(g.masse))),
               n.d_stufenleisten[b.name], ZU_69,
               d_v=sw.d_v, k_e=sw.k_e, u=sw.u, V_d=sw.V, V_Rd_c=sw.V_Rd_c)
-    grundlage = Grundlage(innen=st.pruefung, d=sw.d, d_v=sw.d_v, k_e=sw.k_e, k_r=sw.k_r,
+    grundlage = Grundlage(innen=st.pruefung, d=sw.d, d_v=sw.d_v, k_e=sw.k_e, k_r=sw.k_r, k_g=r.k_g,
                           tau_cd=r.tau_cd, u=sw.u, psi=r.psi, V_d=sw.V, V_Rd_c=sw.V_Rd_c,
                           masse=g.masse, umriss=huelle)
     return am_ort(n, e, p, w, grundlage, _platz(e, g, st), ort)
@@ -120,5 +120,6 @@ def _platz(e: Eingaben, g: "Stuetzenschnitt", st: Stufe) -> Platz:
     fremd = tuple(x for x in dicken.bereiche
                   if x != b and x not in dicken.vorfahren(b) and b not in dicken.vorfahren(x))
     if jenseits is None:
-        return Platz(e["h"], (), fremd)
-    return Platz(g.bereiche.dicken[jenseits.name], (jenseits,), fremd, dicken.aussen(jenseits))
+        return Platz(e["h"], (), fremd, None, dicken, g.bereiche)
+    return Platz(g.bereiche.dicken[jenseits.name], (jenseits,), fremd, dicken.aussen(jenseits),
+                 dicken, g.bereiche)

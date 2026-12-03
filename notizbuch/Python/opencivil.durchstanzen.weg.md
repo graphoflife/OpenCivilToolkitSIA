@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d4b82019417
+erzeugt: 3355fddf564d
 art: modul
 tags: [modul]
 ---
@@ -28,7 +28,9 @@ V_Rd,c,W = τ_cd · k_e · Σ k_r,i · d_v,i · u_red,i
 
 über die Stellen i mit eigenem d – die Platte und jeder Bereich, durch den
 der Schnitt läuft: (58) je Stelle, k_r,i nach (59) mit ihrem d und dem ψ der
-Stütze ([[opencivil.durchstanzen.stufen|.stufen]]), k_e des ganzen Schnitts.
+Stütze ([[opencivil.durchstanzen.stufen|.stufen]]), k_e des ganzen Schnitts – wie im äusseren Schnitt
+der Leisten ([[opencivil.durchstanzen.pruefung#widerstand_der_stellen|.pruefung.widerstand_der_stellen]]). Wessen d an einem
+Punkt gilt, sagt [[opencivil.durchstanzen.bereiche#Dicken.an|.bereiche.Dicken.an]].
 
 
 ## NACH VORGABE, NICHT NACHGESCHLAGEN
@@ -80,22 +82,6 @@ genaue Auswertung misst sie am gefundenen Schnitt neu.
 def in_der_platte(self, p: Punkt) -> bool
 ```
 
-#### Karte.innerster
-
-```python
-def innerster(self, p: Punkt) -> Stelle
-```
-
-Der innerste Bereich, in dem `p` liegt – auf seinem Rand zählt als darin.
-
-#### Karte.wo
-
-```python
-def wo(self, p: Punkt, innerster: Stelle) -> Stelle
-```
-
-Wessen d an `p` gilt: ein Bereich auf der Gegenseite nur, wo er d/2 weiter reicht.
-
 #### Karte.abstand_zur_stuetze
 
 ```python
@@ -129,13 +115,13 @@ Was ein Stück des gefundenen Schnitts an `p` braucht: wessen d und ob
 die Regel der Ecken es zählen lässt. Platte, Aussparungen und Schatten
 prüft die Auswertung selbst ([[opencivil.durchstanzen.schnitt#auswerten|.schnitt.auswerten]]).
 
-### _abstand_zur_box
+### _abstand_zu_grenzen
 
 ```python
-def _abstand_zur_box(p: Punkt, box: Box) -> float
+def _abstand_zu_grenzen(p: Punkt, g: Grenzen) -> float
 ```
 
-Wie weit `p` vom Rechteck `box` liegt – höchstens so weit wie vom Polygon darin.
+Wie weit `p` ausserhalb der Grenzen liegt – höchstens so weit wie vom Polygon darin.
 
 ### reichweite
 
@@ -169,19 +155,6 @@ Ein Punkt auf einem Strahl, wo eine neue Stelle beginnt.
 - `d: float`
 - `zaehlt: bool`
 
-### Wegstelle
-
-```python
-@dataclass(frozen=True)
-class Wegstelle
-```
-
-Wie viel vom Schnitt an einer Stelle zählt, und ihr d – in m.
-
-- `wo: Stelle`
-- `d: float`
-- `u_red: float`
-
 ### Wegschnitt
 
 ```python
@@ -190,11 +163,10 @@ class Wegschnitt
 ```
 
 Der gefundene Schnitt, genau ausgewertet: was an ihm von der Last abhängt
-und je Stelle, was von ihm zählt – die Platte zuerst, dann die Bereiche
-nach ihrem Namen.
+und je Stelle, was von ihm zählt ([[opencivil.durchstanzen.bereiche#Dicken.anteile|.bereiche.Dicken.anteile]]).
 
 - `last: Schnittlast`
-- `stellen: Tuple[Wegstelle, ...]`
+- `stellen: Tuple[Anteil, ...]`
 - `wo = NAME` – Wo er liegt, für Sätze: «der Schnitt durch verschiedene Dicken».
 
 #### Wegschnitt.V_Rd_c
@@ -311,14 +283,6 @@ Stütze, dazu je Stelle ihr Teil des Widerstands: zurück kommen die
 Querkraft in ihm und sein Widerstand. `d` ist das d der Platte, `h_B`
 sind die Dicken der Bereiche, `V_d` die Stützenkraft, wo es nicht die
 eingegebene ist (die Kennzahl).
-
-### _stelle_schreiben
-
-```python
-def _stelle_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, s: Wegstelle, *, d: Wert, h_B: Dict[str, Wert], psi: Wert, k_g: Wert, tau_cd: Wert, k_e: Wert) -> Wert
-```
-
-Was der Schnitt an einer Stelle trägt: (58) mit ihrem d und ihrem Teil des Schnitts.
 
 
 ## Konstanten

@@ -316,8 +316,9 @@ Vorschläge.
       Vorgabe, nicht nachgeschlagen, je mit dem Vorschlag «so lassen»:
       - 72 Strahlen von der Stützenachse, je 5°, bis 4·d der Platte über
         die Stütze und die Bereiche um sie hinaus, abgetastet alle 0.1·d
-        des dünnsten Teils; weiter draussen geht ein Bereich nicht ein, ein
-        Hinweis sagt es;
+        des dünnsten Teils; weiter draussen geht ein Bereich nicht in die
+        Schnitte ohne Durchstanzbewehrung ein, ein Hinweis sagt es – in den
+        äusseren Schnitt der Leisten geht er ein;
       - der Schnitt hält an jeder Stelle 0.5·d_v ihres d von der Stütze und
         von jedem Bereich, der auf der Druckseite weiter vorsteht;
       - in einen dünneren Bereich darf er gleich an dessen Rand, wo dort
@@ -352,13 +353,20 @@ Vorschläge.
       175 mm in der Platte; neben einem dünneren Streifen 100 mm vor der
       Stütze fällt die Leiste zum Streifen hin weg. Nach Vorgabe, nicht
       nachgeschlagen. Vorschlag: so lassen. Vorläufig: so.
-- [ ] **Leisten im Stützenkopf: der äussere Schnitt.** Er rechnet mit
-      d_v,out = d an der Stütze − c_v, auch wo er über die Stufe hinaus in
-      die dünnere Platte reicht; dort prüft der Schnitt an der Stufe
-      (Figur 24a) die Platte. Im Beispiel liegt er ganz im Kopf: Anker bis
-      260 mm, der Schnitt 122 mm weiter, die Stufe bei 400 mm. Nach
-      Vorgabe, nicht nachgeschlagen. Vorschlag: mit dem kleinsten d entlang
-      des Schnitts rechnen, das liegt sicher. Vorläufig: d an der Stütze.
+- [ ] **Leisten mit Plattenbereichen: der äussere Schnitt je Stelle.**
+      Jedes Stück des äusseren Schnitts trägt mit k_r und
+      d_v,out = d − c_v seiner Stelle, auch wo dort keine Leisten stehen
+      (Benutzer, 2026-12-03). Selbst festgelegt, nach Vorgabe, nicht
+      nachgeschlagen:
+      - wo der Schnitt liegt und was nach Figur 26 von einer Geraden
+        zählt, rechnet mit d_v,out der Leisten, d an der Stütze − c_v;
+      - k_e gilt für den ganzen Schnitt;
+      - massgebend bleibt der kürzeste Schnitt, auch wo ein längerer durch
+        dünnere Stellen weniger trüge;
+      - auch Bereiche weiter als 4·d draussen gehen ein.
+      Beispiel: Kopf 900 × 900 mm mit 320 mm, Platte 240 mm,
+      V_d = 400 kN – der Schnitt liegt ganz in der Platte und trägt 389.1
+      statt 448.3 kN. Vorschlag: so lassen. Vorläufig: so.
 - [ ] **Mit Plattenbereichen kein Stahlpilz.** Reicht die erste
       Druckdiagonale mit Leisten nicht, sucht das Werkzeug mit Bereichen
       keinen Pilz; ein Hinweis sagt es. Der Pilz rechnet mit der Dicke der

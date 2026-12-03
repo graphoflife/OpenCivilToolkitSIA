@@ -1,5 +1,5 @@
 ---
-erzeugt: a599fb9e0a9a
+erzeugt: d699c544bfec
 art: modul
 tags: [modul]
 ---
@@ -155,11 +155,12 @@ zählen je 1.5·d von ihren Ecken.
 class Bereichswerte
 ```
 
-Was die Herleitung von den Bereichen um die Stütze zeigt: je Bereich
-seine Dicke als Wert, d an der Stütze und, wo es nicht das der Platte
-ist, d für ψ mit den beiden Lagen.
+Was die Herleitung von den Bereichen zeigt: je Bereich seine Dicke als
+Wert, d der Platte, d an der Stütze und, wo es nicht das der Platte ist,
+d für ψ mit den beiden Lagen.
 
 - `dicken: Dict[str, Wert]`
+- `d: Wert`
 - `d_S: Wert`
 - `d_psi: Optional[Wert] = None`
 - `lagen_psi: Optional[Dict[Richtung, Wert]] = None`
@@ -186,12 +187,13 @@ für den Vergleich und für die Leisten an der Stufe ([[opencivil.durchstanzen.s
 ### bereiche_schreiben
 
 ```python
-def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dicken, hoehe: Stuetzenhoehe, d: Wert, lagen: Dict[Richtung, Wert], neben: Sequence[Plattenbereich]=()) -> Bereichswerte
+def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dicken, hoehe: Stuetzenhoehe, d: Wert, lagen: Dict[Richtung, Wert]) -> Bereichswerte
 ```
 
-Die Bereiche um die Stütze und die `neben` ihr, durch die ein Schnitt
-laufen kann ([[opencivil.durchstanzen.weg|.weg]]), je mit ihrer Dicke; die statische Höhe an der
-Stütze und die, mit der ψ rechnet. `d` und `lagen` sind die der Platte.
+Die Bereiche je mit ihrer Dicke, die um die Stütze zuerst – auch die
+übrigen, denn der äussere Schnitt von Leisten kann durch jeden laufen
+([[opencivil.durchstanzen.mit_bewehrung|.mit_bewehrung]]) –; die statische Höhe an der Stütze und die, mit
+der ψ rechnet. `d` und `lagen` sind die der Platte.
 
 ### rotation_schreiben
 
@@ -240,5 +242,6 @@ Der Vergleich an der Stufe – sein Urteil gibt der Nachweis.
 ## Gebraucht von
 
 - [[opencivil.durchstanzen.kennzahl]]
+- [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.nachweis]]
 - [[opencivil.durchstanzen.stufenleisten]]

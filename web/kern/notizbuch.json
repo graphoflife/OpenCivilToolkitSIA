@@ -7749,6 +7749,7 @@
         "Plattenbereich.huelle",
         "Plattenbereich.enthaelt",
         "Versatz",
+        "Anteil",
         "Dicken",
         "Dicken.aussen",
         "Dicken.vorfahren",
@@ -7757,7 +7758,11 @@
         "Dicken.versatz",
         "Dicken.dicker",
         "Dicken.um",
-        "Dicken.wirksam"
+        "Dicken.wirksam",
+        "Dicken.innerster",
+        "Dicken.wirksam_an",
+        "Dicken.an",
+        "Dicken.anteile"
       ]
     },
     {
@@ -7867,7 +7872,9 @@
         "wirksam",
         "querkraft",
         "k_r",
-        "widerstand"
+        "widerstand",
+        "stellen",
+        "_anteil"
       ]
     },
     {
@@ -7908,6 +7915,7 @@
         "Ort",
         "Ort.anhang",
         "_Werte",
+        "_Werte.anteile",
         "nachweisen",
         "am_ort",
         "_werte",
@@ -8006,6 +8014,7 @@
         "KeExzentrizitaet.e_u",
         "KeExzentrizitaet.k_e",
         "widerstand",
+        "widerstand_der_stellen",
         "druckdiagonale",
         "spannung",
         "Schnittlast",
@@ -8214,17 +8223,14 @@
       "stichworte": [
         "Karte",
         "Karte.in_der_platte",
-        "Karte.innerster",
-        "Karte.wo",
         "Karte.abstand_zur_stuetze",
         "Karte.neben_ecke",
         "Karte.schluessel",
         "Karte.stueckschluessel",
-        "_abstand_zur_box",
+        "_abstand_zu_grenzen",
         "reichweite",
         "neben",
         "Knoten",
-        "Wegstelle",
         "Wegschnitt",
         "Wegschnitt.V_Rd_c",
         "Netz",
@@ -8237,8 +8243,7 @@
         "_strahl",
         "_dreieck",
         "_geteilt",
-        "schreiben",
-        "_stelle_schreiben"
+        "schreiben"
       ]
     },
     {
@@ -12183,6 +12188,8 @@
         "abgeschnitten",
         "konvexe_huelle",
         "in_huelle",
+        "grenzen",
+        "in_grenzen",
         "Beziehung",
         "_ganz_in",
         "beziehung",

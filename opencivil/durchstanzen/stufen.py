@@ -185,12 +185,13 @@ def _innerhalb(bereich: Plattenbereich, d: float, stuetze: Stuetzenflaeche,
 @dataclass(frozen=True)
 class Bereichswerte:
     """
-    Was die Herleitung von den Bereichen um die Stütze zeigt: je Bereich
-    seine Dicke als Wert, d an der Stütze und, wo es nicht das der Platte
-    ist, d für ψ mit den beiden Lagen.
+    Was die Herleitung von den Bereichen zeigt: je Bereich seine Dicke als
+    Wert, d der Platte, d an der Stütze und, wo es nicht das der Platte ist,
+    d für ψ mit den beiden Lagen.
     """
 
     dicken: Dict[str, Wert]
+    d: Wert
     d_S: Wert
     d_psi: Optional[Wert] = None
     lagen_psi: Optional[Dict[Richtung, Wert]] = None
@@ -214,15 +215,16 @@ class Stufenwerte:
 
 
 def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dicken,
-                       hoehe: Stuetzenhoehe, d: Wert, lagen: Dict[Richtung, Wert],
-                       neben: Sequence[Plattenbereich] = ()) -> Bereichswerte:
+                       hoehe: Stuetzenhoehe, d: Wert, lagen: Dict[Richtung, Wert]
+                       ) -> Bereichswerte:
     """
-    Die Bereiche um die Stütze und die ``neben`` ihr, durch die ein Schnitt
-    laufen kann (:mod:`.weg`), je mit ihrer Dicke; die statische Höhe an der
-    Stütze und die, mit der ψ rechnet. ``d`` und ``lagen`` sind die der Platte.
+    Die Bereiche je mit ihrer Dicke, die um die Stütze zuerst -- auch die
+    übrigen, denn der äussere Schnitt von Leisten kann durch jeden laufen
+    (:mod:`.mit_bewehrung`) --; die statische Höhe an der Stütze und die, mit
+    der ψ rechnet. ``d`` und ``lagen`` sind die der Platte.
     """
     p.titel("Plattenbereiche", ebene=3)
-    alle = (*hoehe.um, *neben)
+    alle = (*hoehe.um, *(b for b in dicken.bereiche if b not in hoehe.um))
     werte = {b.name: w.laenge(f"h_{b.name}", f"h_{{{b.name}}}", b.h, f"Dicke im {b.titel}",
                               stellen=0) for b in alle}
     for b in alle:
@@ -236,7 +238,7 @@ def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dick
                    f"als {wo} um ihn.")
     if not hoehe.um:
         p.text("Die Stütze steht in keinem Plattenbereich: an ihr gilt d der Platte.")
-        return Bereichswerte(werte, d)
+        return Bereichswerte(werte, d, d)
     innerster = hoehe.um[0]
     if hoehe.wirksam is not innerster:
         p.erklaerung(
@@ -248,7 +250,7 @@ def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dick
     d_S = herleitung.d_im_bereich(p, w, e, werte, d, hoehe.wirksam, "d_S", "d_S",
                                   titel="Statische Höhe an der Stütze", referenz=REFERENZ)
     if hoehe.rotation is None:
-        return Bereichswerte(werte, d_S)
+        return Bereichswerte(werte, d, d_S)
     d_psi = d_S if hoehe.rotation is hoehe.wirksam else herleitung.d_im_bereich(
         p, w, e, werte, d, hoehe.rotation, "d_psi", r"d_{\psi}",
         titel="Statische Höhe für die Plattenrotation", referenz=REFERENZ)
@@ -256,7 +258,7 @@ def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dick
         p, w, e, werte, lagen[r], hoehe.rotation, f"d_{r.value}_psi", rf"d_{{{r.value},\psi}}",
         titel=f"Statische Höhe der Lage in {r.value} für die Plattenrotation", referenz=REFERENZ)
         for r in (Richtung.X, Richtung.Y)}
-    return Bereichswerte(werte, d_S, d_psi, lagen_psi)
+    return Bereichswerte(werte, d, d_S, d_psi, lagen_psi)
 
 
 def rotation_schreiben(p: Protokoll, hoehe: Stuetzenhoehe) -> None:
