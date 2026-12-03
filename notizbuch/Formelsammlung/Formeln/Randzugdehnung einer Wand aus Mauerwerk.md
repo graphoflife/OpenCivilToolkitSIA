@@ -1,5 +1,5 @@
 ---
-erzeugt: 2b3c38a147ea
+erzeugt: f31553ed2669
 art: formel
 tags: [formel]
 normstelle: "SIA 266:2015, 4.4.2.2, Gl. (23), Figur 13; SIA 266:2015, 4.2.2.1"
@@ -38,7 +38,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.mauerwerk.gebrauch#Randdehnung.stelle|Randdehnung.stelle]]
+- [[opencivil.mauerwerk.gebrauch#Randdehnung._dehnung|Randdehnung._dehnung]]
 
 ## Themen
 

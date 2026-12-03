@@ -37,6 +37,12 @@ starren Teil über den Öffnungen als h -- nach Vorgabe, nicht nachgeschlagen,
 wie in der Scheibe. Die Grenze der Verschiebung misst sich an der Höhe der
 Wand h_w: über dem Pfeiler ist sie starr.
 
+Gl. (23) gibt die Randzugdehnung am Fuss, mit M_z1 + V · h. Das Werkzeug
+prüft sie auch am Kopf, mit M_z1 und der Normalkraft dort, der das Gewicht
+des Pfeilers fehlt, und das strengere Ende urteilt (Benutzer, 2026-12-03)
+-- nach Vorgabe, nicht nachgeschlagen, wie bei Schub und Gleiten
+(:func:`~opencivil.mauerwerk.nachweise.enden`).
+
 EINHEITEN:
 SI-Basis.
 """
@@ -47,15 +53,15 @@ import math
 from typing import TYPE_CHECKING, List, Optional
 
 from opencivil.core.einheiten import M, Groesse
-from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT
+from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
 from opencivil.mauerwerk.modell import Pfeiler, koepfe
 from opencivil.mauerwerk.nachweise import (
-    NULL, Stelle, Stellenausgang, Wandnachweis, ausmitten, normalkraft_in_halber_hoehe,
-    ohne_einwirkung, pfeiler_von, wo, zug,
+    AN_BEIDEN_ENDEN, NULL, Bedingung, Ende, Stelle, Stellenausgang, Wandnachweis, ausmitten,
+    enden, normalkraft_in_halber_hoehe, ohne_einwirkung, pfeiler_von, wo, zug,
 )
 from opencivil.mauerwerk.querlast import einwirkungen, einzugsbreite
 
@@ -264,45 +270,61 @@ class Randdehnung(_Gebrauchsnachweis):
 
     def ansatz(self, p: Protokoll, befund: "Wandbefund") -> None:
         p.erklaerung(
-            "Das Moment in der Wandebene dehnt einen Rand am Fuss des Pfeilers, die Normalkraft "
-            "drückt ihn zusammen. Bleibt mehr Dehnung, als Tabelle 8 zulässt, reisst die "
-            "Lagerfuge dort auf.")
-        p.annahme("Die Breite des Pfeilers gilt als l_w, M_z1 + V · h ist das Moment an seinem "
-                  "Fuss – nach Vorgabe, nicht nachgeschlagen.")
+            "Das Moment in der Wandebene dehnt einen Rand des Pfeilers, die Normalkraft drückt "
+            "ihn zusammen. Bleibt mehr Dehnung, als Tabelle 8 zulässt, reisst die Lagerfuge dort "
+            "auf. " + AN_BEIDEN_ENDEN)
+        p.annahme("Die Breite des Pfeilers gilt als l_w. Gl. (23) nennt nur den Fuss, mit dem "
+                  "Moment M_z1 + V · h; am Kopf gilt sie mit M_z1 und der Normalkraft dort – "
+                  "nach Vorgabe, nicht nachgeschlagen.")
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         pf = pfeiler_von(befund, s.ort)
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
         p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
-        if abs(a.M_z[pf.name]) <= NULL:
+        if all(abs(ende.M_z) <= NULL for ende in enden(a, pf)):
             return ohne_einwirkung(p, s)
-        M_z = zw.moment("M_z", "M_z", abs(a.M_z[pf.name]),
-                        "Moment in der Wandebene am Fuss, Betrag", stellen=2)
-        p.wert(M_z, titel="Moment in der Wandebene am Fuss des Pfeilers, M_z1 + V · h, aus der "
-                          "Scheibe – sein Betrag")
-        N = zw.kraft("N_x", "N_x", a.N[pf.name], "Normalkraft am Fuss des Pfeilers")
-        p.wert(N, titel="Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag")
-        l_w, t_w, E, _, phi = self.werte(zw, befund, pf)
-        flaeche = E.groesse.si * pf.b * befund.t
-        eps = zw.dehnung("eps", r"\varepsilon_{x,max}", (1.0 + phi.groesse.si) * (
-            6.0 * M_z.groesse.si / (flaeche * pf.b) - N.groesse.si / flaeche),
-            "Randzugdehnung am Fuss", stellen=3)
+        werte = self.werte(zw, befund, pf)
+        eps_zul = zw.dehnung("eps_zul", r"\varepsilon_{zul}", befund.wand.anforderung.epsilon,
+                             "Grösste Randzugdehnung", stellen=1)
+        bedingungen: List[Bedingung] = []
+        for ende in enden(a, pf):
+            p.titel(ende.titel, ebene=4)
+            eps = self._dehnung(p, ende, ende.zwischenwerte(zw), werte)
+            if eps.groesse.si > 0.0:
+                bedingungen.append(Bedingung(f"Randzugdehnung {ende.wo}", Vergleich(eps, eps_zul),
+                                             ("ε_x,max", "ε_zul"), "‰", ende.wo))
+            else:
+                p.text(f"Der Rand bleibt {ende.wo} gedrückt.")
+        p.titel("Beide Enden", ebene=4)
+        if not bedingungen:
+            grund = "Der Rand bleibt an beiden Enden gedrückt, keine Zugdehnung."
+            p.text(grund)
+            return Stellenausgang(stelle=s, ausgang=UNBESCHRAENKT, begruendung=grund)
+        self.grenze(p, befund, eps_zul, "Grösste Randzugdehnung")
+        return self.strengste(p, s, bedingungen)
+
+    @staticmethod
+    def _dehnung(p: Protokoll, ende: Ende, zw: Zwischenwerte, werte: List[Wert]) -> Wert:
+        """ε_x,max nach Gl. (23) an einem Ende, mit dem Betrag seines Moments."""
+        l_w, t_w, E, _, phi = werte
+        M_z = zw.moment("M_z", ende.zeichen("M_z"), abs(ende.M_z),
+                        f"Moment in der Wandebene {ende.wo}, Betrag", stellen=2)
+        p.wert(M_z, titel=f"Moment in der Wandebene {ende.wo} des Pfeilers, "
+                          f"{'M_z1' if ende.oben else 'M_z1 + V · h'}, aus der Scheibe – sein "
+                          f"Betrag")
+        N = zw.kraft("N_x", ende.zeichen("N_x"), ende.N, f"Normalkraft {ende.wo} des Pfeilers")
+        p.wert(N, titel=f"Normalkraft {ende.wo} des Pfeilers, aus dem Lastabtrag")
+        l, flaeche = l_w.groesse.si, E.groesse.si * l_w.groesse.si * t_w.groesse.si
+        eps = zw.dehnung("eps", ende.zeichen(r"\varepsilon_{x,max}"), (1.0 + phi.groesse.si) * (
+            6.0 * M_z.groesse.si / (flaeche * l) - N.groesse.si / flaeche),
+            f"Randzugdehnung {ende.wo}", stellen=3)
         p.formel(eps, r"\left(1 + @phi\right) \cdot \left(\frac{6 \cdot @M}{@E \cdot @l^{2} "
                       r"\cdot @t} - \frac{@N}{@E \cdot @l \cdot @t}\right)",
                  {"phi": phi, "M": M_z, "N": N, "E": E, "l": l_w, "t": t_w},
                  referenz=f"{REFERENZ_GL_23}; {REFERENZ_DAUER}",
                  name="Randzugdehnung einer Wand aus Mauerwerk")
-        if eps.groesse.si <= 0.0:
-            grund = "Der Rand bleibt gedrückt, keine Zugdehnung."
-            p.text(grund)
-            return Stellenausgang(stelle=s, ausgang=UNBESCHRAENKT, begruendung=grund)
-        eps_zul = self.grenze(p, befund, zw.dehnung(
-            "eps_zul", r"\varepsilon_{zul}", befund.wand.anforderung.epsilon,
-            "Grösste Randzugdehnung", stellen=1), "Grösste Randzugdehnung")
-        v = self.vergleichen(p, eps, eps_zul, self.d_ausnutzung[s.name])
-        return Stellenausgang(stelle=s, ausgang=v,
-                              begruendung=self.satz(v, ("ε_x,max", "ε_zul"), "‰"))
+        return eps
 
 
 def _scheibe(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: Pfeiler,

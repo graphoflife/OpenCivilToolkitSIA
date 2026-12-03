@@ -493,17 +493,16 @@ Vorschläge.
       erweiterten Nachweis nach 4.3.2.3 rechnet es nicht. Vorschlag: so
       lassen; Figur 9 käme in einem eigenen Schritt. Vorläufig: so.
 - [ ] **Mauerwerk: was am Kopf nach Vorgabe gilt.** Seit 2026-12-03
-      prüfen Schub und Gleiten Fuss und Kopf. Drei Regeln dazu stehen
-      nicht in der Norm: Am Kopf zählt, was von oben in den Pfeiler geht –
-      was der Sturz einer tieferen Öffnung abgibt, kommt erst darunter
-      dazu. Gl. (17) nimmt die kürzere gedrückte Länge der beiden Enden,
-      mit N_xd am Fuss. Eine Wand ohne Öffnung rechnet eine waagrechte Last
-      unter der Krone am Kopf, als griffe sie dort an: 10 kN auf 1.2 m einer
-      2.5 m hohen Wand geben dort −13 kNm. Die beiden letzten liegen auf
-      der sicheren Seite. Dazu prüft die Randdehnung weiter nur den Fuss,
-      obwohl am Kopf die Normalkraft kleiner ist. Vorschlag: die drei
-      Regeln so lassen, die Randdehnung auch an beiden Enden prüfen.
-      Vorläufig: so.
+      prüfen Schub, Gleiten und Randdehnung Fuss und Kopf – die
+      Randdehnung auf Wunsch des Benutzers vom selben Tag, obwohl Gl. (23)
+      nur den Fuss nennt. Drei Regeln dazu stehen nicht in der Norm: Am
+      Kopf zählt, was von oben in den Pfeiler geht – was der Sturz einer
+      tieferen Öffnung abgibt, kommt erst darunter dazu. Gl. (17) nimmt
+      die kürzere gedrückte Länge der beiden Enden, mit N_xd am Fuss. Eine
+      Wand ohne Öffnung rechnet eine waagrechte Last unter der Krone am
+      Kopf, als griffe sie dort an: 10 kN auf 1.2 m einer 2.5 m hohen Wand
+      geben dort −13 kNm. Die beiden letzten liegen auf der sicheren
+      Seite. Vorschlag: die drei Regeln so lassen. Vorläufig: so.
 - [ ] **Mauerwerk: Gl. (17) nur mit ausmittiger Normalkraft.** Steht die
       Normalkraft quer zur Wand mittig, bleibt die Normalkraft bei Gl. (11)
       mit der ganzen Länge l_w; das Moment in der Ebene prüft dann die

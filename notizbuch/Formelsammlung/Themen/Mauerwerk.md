@@ -1,5 +1,5 @@
 ---
-erzeugt: 27d53372438b
+erzeugt: f08a449fe55e
 art: thema
 tags: [thema]
 ---
@@ -32,7 +32,7 @@ Liegt eine Decke nur auf einem Teil einer Aussenwand, etwa hinter einer Dämmung
 
 Was die Wand in ihrer Ebene schiebt, verschiebt ihre Krone gegen den Fuss: jeder Pfeiler biegt sich unter der Querkraft und dem Moment an seinem Kopf, und er verformt sich auf Schub.
 
-Das Moment in der Wandebene dehnt einen Rand am Fuss des Pfeilers, die Normalkraft drückt ihn zusammen. Bleibt mehr Dehnung, als Tabelle 8 zulässt, reisst die Lagerfuge dort auf.
+Das Moment in der Wandebene dehnt einen Rand des Pfeilers, die Normalkraft drückt ihn zusammen. Bleibt mehr Dehnung, als Tabelle 8 zulässt, reisst die Lagerfuge dort auf. Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkraft und ihrem Moment: am Kopf fehlt der Normalkraft das Gewicht des Pfeilers, und im Rahmen mit dem starren Teil über den Öffnungen ist das Moment dort oft fast so gross wie am Fuss. Das strengere Ende urteilt.
 
 ## Formeln
 

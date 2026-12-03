@@ -1,5 +1,5 @@
 ---
-erzeugt: be485cda94e1
+erzeugt: 2db3c88466f3
 art: modul
 tags: [modul]
 ---
@@ -51,6 +51,12 @@ Gleichungen gelten die Breite des Pfeilers als l_w und seine Höhe bis zum
 starren Teil über den Öffnungen als h – nach Vorgabe, nicht nachgeschlagen,
 wie in der Scheibe. Die Grenze der Verschiebung misst sich an der Höhe der
 Wand h_w: über dem Pfeiler ist sie starr.
+
+Gl. (23) gibt die Randzugdehnung am Fuss, mit M_z1 + V · h. Das Werkzeug
+prüft sie auch am Kopf, mit M_z1 und der Normalkraft dort, der das Gewicht
+des Pfeilers fehlt, und das strengere Ende urteilt (Benutzer, 2026-12-03)
+– nach Vorgabe, nicht nachgeschlagen, wie bei Schub und Gleiten
+([[opencivil.mauerwerk.nachweise#enden|enden]]).
 
 
 ## EINHEITEN
@@ -175,6 +181,15 @@ def ansatz(self, p: Protokoll, befund: 'Wandbefund') -> None
 def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgang
 ```
 
+#### Randdehnung._dehnung
+
+```python
+@staticmethod
+def _dehnung(p: Protokoll, ende: Ende, zw: Zwischenwerte, werte: List[Wert]) -> Wert
+```
+
+ε_x,max nach Gl. (23) an einem Ende, mit dem Betrag seines Moments.
+
 ### _scheibe
 
 ```python
@@ -215,6 +230,6 @@ V und das Moment am Kopf des Pfeilers aus der Scheibe, dazu seine Höhe – in d
 
 - [[Beiwert der Rissbreite einer Wand aus Mauerwerk]] · `Rissbreite.stelle`
 - [[Bezugswert der Knicklänge einer Wand]] · `Rissbreite.stelle`
-- [[Randzugdehnung einer Wand aus Mauerwerk]] · `Randdehnung.stelle`
+- [[Randzugdehnung einer Wand aus Mauerwerk]] · `Randdehnung._dehnung`
 - [[Rechnerische Rissbreite einer Wand aus Mauerwerk]] · `Rissbreite.stelle`
 - [[Stockwerksverschiebung einer Wand aus Mauerwerk]] · `Stockwerksverschiebung.stelle`

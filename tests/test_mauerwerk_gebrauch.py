@@ -2,7 +2,8 @@
 Die Wand aus Mauerwerk, Schritt 14e: im Gebrauch. Der Beiwert k_r der
 Rissbreite gegen die Kurven der Figur 12 der SIA 266:2015, die Rissbreite
 nach Gl. (21), Stockwerksverschiebung und Randdehnung nach Gl. (22) und
-(23) gegen die Handrechnung, die Richtwerte der Tabelle 8, welche
+(23) gegen die Handrechnung -- die Randdehnung an Fuss und Kopf --, die
+Richtwerte der Tabelle 8, welche
 Kombinationen in welche Nachweise gehen und was die Oberfläche davon zeigt.
 """
 
@@ -47,6 +48,32 @@ def kellerwand(p, H=15.0, e=45.0, **felder):
     w.punktlast(erddruck, (2, 2.6), wert=0, H=H)
     gzg.faktoren[erddruck.kennung] = 1.0
     return w
+
+
+def mit_tuere(p, H=15.0):
+    """
+    Die Kellerwand, 4 m breit, mit einer Türe von 1 bis 3 m, 2.1 m hoch: zwei
+    Pfeiler, je 1 m breit, tragen mit dem starren Teil darüber als Rahmen.
+    Nur 15 kN/m Auflast und ``H`` in kN an der Krone, in «GZG quasi-ständig».
+    """
+    p.mauerwerk("MK")
+    w = p.wand("Kellerwand", t=150, anforderung="hoch")
+    w.wand(rechteck(0, 0, 4, 2.6))
+    w.oeffnung(rechteck(1, 0, 3, 2.1))
+    gzg = w.frische_faelle()
+    w.linienlast(w.lastfaelle[1], (0, 2.6), (4, 2.6), wert=15, e=0)
+    erddruck = w.lastfall("Erddruck")
+    w.punktlast(erddruck, (4, 2.6), wert=0, H=H)
+    gzg.faktoren[erddruck.kennung] = 1.0
+    return w
+
+
+def randdehnung(N, M, l):
+    """
+    ε_x,max nach Gl. (23) in der Kellerwand, 150 mm dick: (1 + φ) · (6 · |M| /
+    (E_xk · l² · t_w) − N / (E_xk · l · t_w)) -- in N, N·m und m.
+    """
+    return (1 + PHI) * (6 * abs(M) / (E_XK * l * l * 0.15) - N / (E_XK * l * 0.15))
 
 
 def k_r_bei(x, e_u, e_o, ht=15.0):
@@ -165,7 +192,10 @@ class TestRissbreite(unittest.TestCase):
 
 
 class TestVerformungen(unittest.TestCase):
-    """SIA 266:2015, Gl. (22) und (23): der Pfeiler ohne Öffnung ist ein Kragarm, M_z1 = 0."""
+    """
+    SIA 266:2015, Gl. (22) und (23): ohne Öffnung ist der Pfeiler ein
+    Kragarm, M_z1 = 0 -- mit einer Türe tragen zwei Pfeiler als Rahmen.
+    """
 
     def test_die_stockwerksverschiebung(self):
         """
@@ -180,19 +210,54 @@ class TestVerformungen(unittest.TestCase):
         self.assertAlmostEqual(u.erfuellungsgrad.si, 0.0003 * 2.6 / v, places=3)
 
     def test_die_randdehnung(self):
-        """ε = 2.5 · [6 · 39 kNm/(E_xk · (2 m)² · 0.15 m) − 80.0 kN/(E_xk · 2 m · 0.15 m)]."""
+        """
+        ε = 2.5 · [6 · 39 kNm/(E_xk · (2 m)² · 0.15 m) − 80.0 kN/(E_xk · 2 m ·
+        0.15 m)]. Am Kopf greift H an, ohne Moment: der Rand bleibt dort
+        gedrückt, und der Fuss urteilt.
+        """
         p = Projekt("Gebrauch")
         w = kellerwand(p)
-        eps = (1 + PHI) * (6 * 15e3 * 2.6 / (E_XK * 4 * 0.15) - N_FUSS / (E_XK * 2 * 0.15))
         u = urteile(p, w)["Randdehnung – P1 – GZG quasi-ständig"]
-        self.assertAlmostEqual(u.erfuellungsgrad.si, 0.1e-3 / eps, places=3)
+        self.assertAlmostEqual(u.erfuellungsgrad.si, 0.1e-3 / randdehnung(N_FUSS, 15e3 * 2.6, 2),
+                               places=3)
+        self.assertTrue(u.begruendung.startswith("Am Fuss: ε_zul = 0.1 ‰ ≥ "), u.begruendung)
+
+    def test_die_randdehnung_am_kopf(self):
+        """
+        Der Rahmen gibt jedem Pfeiler V = 7.5 kN, am Fuss M_z = 8.29 kNm, am
+        Kopf M_z1 = −7.46 kNm; dort fehlt der Normalkraft das Gewicht des
+        Pfeilers, 18 kN/m³ · 1 m · 0.15 m · 2.1 m = 5.67 kN. P1, auf der Seite,
+        die der Rahmen entlastet: am Fuss ε = 2.5 · (6 · 8.29 kNm − 30.90 kN ·
+        1 m)/(E_xk · (1 m)² · 0.15 m) = 0.045 ‰, am Kopf 2.5 · (6 · 7.46 −
+        25.23)/(…) = 0.047 ‰ -- der Kopf urteilt, mit dem Grad 0.1/0.047 = 2.15.
+        """
+        p = Projekt("Gebrauch")
+        w = mit_tuere(p)
+        a = befund(p, w).kombinationen["GZG quasi-ständig"]
+        u = urteile(p, w)
+        self.assertAlmostEqual(a.M_z["P1"], 8.29e3, delta=5)
+        self.assertAlmostEqual(a.M_zo["P1"], -7.46e3, delta=5)
+        for pf in ("P1", "P2"):
+            with self.subTest(pfeiler=pf):
+                self.assertAlmostEqual(a.N[pf] - a.N_o[pf], 5.67e3, delta=0.1)
+                fuss = randdehnung(a.N[pf], a.M_z[pf], 1)
+                kopf = randdehnung(a.N_o[pf], a.M_zo[pf], 1)
+                self.assertGreater(kopf, fuss)
+                urteil = u[f"Randdehnung – {pf} – GZG quasi-ständig"]
+                self.assertAlmostEqual(urteil.erfuellungsgrad.si, 0.1e-3 / kopf, places=3)
+                self.assertTrue(urteil.begruendung.startswith("Am Kopf: ε_zul = 0.1 ‰ ≥ "),
+                                urteil.begruendung)
+        self.assertAlmostEqual(u["Randdehnung – P1 – GZG quasi-ständig"].erfuellungsgrad.si,
+                               2.15, delta=0.005)
 
     def test_gedrueckt_keine_zugdehnung(self):
-        """Wenig Schub, viel Auflast: der Rand bleibt gedrückt."""
+        """Wenig Schub, viel Auflast: der Rand bleibt gedrückt, an beiden Enden."""
         p = Projekt("Gebrauch")
         w = kellerwand(p, H=2.0)
         u = urteile(p, w)["Randdehnung – P1 – GZG quasi-ständig"]
         self.assertTrue(math.isinf(u.erfuellungsgrad.si))
+        self.assertEqual(u.begruendung,
+                         "Der Rand bleibt an beiden Enden gedrückt, keine Zugdehnung.")
 
 
 class TestKombinationen(unittest.TestCase):

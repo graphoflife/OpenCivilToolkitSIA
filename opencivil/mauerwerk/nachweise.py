@@ -150,6 +150,14 @@ def enden(a: Abtrag, pf: Pfeiler) -> Tuple[Ende, Ende]:
             Ende("am Kopf", a.N_o[pf.name], a.M_zo[pf.name], oben=True))
 
 
+#: Was ein Nachweis an beiden Enden (:func:`enden`) über sie sagt, in eigenen Worten.
+AN_BEIDEN_ENDEN = (
+    "Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkraft und ihrem Moment: "
+    "am Kopf fehlt der Normalkraft das Gewicht des Pfeilers, und im Rahmen mit dem starren Teil "
+    "über den Öffnungen ist das Moment dort oft fast so gross wie am Fuss. Das strengere Ende "
+    "urteilt.")
+
+
 @dataclass(kw_only=True)
 class Stellenausgang(Fallausgang):
     """Wie eine Stelle ausging -- und welche, für das Bild der Wand."""

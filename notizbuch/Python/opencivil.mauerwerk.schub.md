@@ -1,5 +1,5 @@
 ---
-erzeugt: 32086cad0c00
+erzeugt: d3d7985a52d2
 art: modul
 tags: [modul]
 ---
@@ -176,7 +176,6 @@ Das Gleiten an einem gedrückten Ende.
 - `REFERENZ_GL_14 = 'SIA 266:2015, 4.3.2.2, Gl. (14)'`
 - `REFERENZ_T_NOM = 'SIA 266:2015, 4.3.3.1'`
 - `T_NOM_MIN = 0.25` – So dünn rechnet eine Wand mit ausmittiger Normalkraft höchstens, in Dicken – 4.3.3.1.
-- `ENDEN = 'Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkr…` – Was beide Nachweise über die Enden des Pfeilers sagen, in eigenen Worten.
 
 ## Braucht
 

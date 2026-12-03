@@ -55,8 +55,8 @@ from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
 from opencivil.mauerwerk.modell import Pfeiler
 from opencivil.mauerwerk.nachweise import (
-    NULL, Bedingung, Ende, Stelle, Stellenausgang, Wandnachweis, ausmitten, ausmittig, enden,
-    gedrueckte_laenge, knicken_unter, ohne_einwirkung, pfeiler_von, zug,
+    AN_BEIDEN_ENDEN, NULL, Bedingung, Ende, Stelle, Stellenausgang, Wandnachweis, ausmitten,
+    ausmittig, enden, gedrueckte_laenge, knicken_unter, ohne_einwirkung, pfeiler_von, zug,
 )
 
 if TYPE_CHECKING:
@@ -69,13 +69,6 @@ REFERENZ_T_NOM = "SIA 266:2015, 4.3.3.1"
 
 #: So dünn rechnet eine Wand mit ausmittiger Normalkraft höchstens, in Dicken -- 4.3.3.1.
 T_NOM_MIN = 0.25
-
-#: Was beide Nachweise über die Enden des Pfeilers sagen, in eigenen Worten.
-ENDEN = ("Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkraft und ihrem "
-         "Moment: am Kopf fehlt der Normalkraft das Gewicht des Pfeilers, und im Rahmen mit dem "
-         "starren Teil über den Öffnungen ist das Moment dort oft fast so gross wie am Fuss. Das "
-         "strengere Ende urteilt.")
-
 
 class Schubnachweis(Wandnachweis):
     """
@@ -141,7 +134,7 @@ class Schub(Schubnachweis):
             "Die Querkraft geht mit der Normalkraft als geneigte Druckstrebe durch den Pfeiler. "
             "Geneigt trägt Mauerwerk nur f_yd (Figur 7), und an seinen Enden nur auf der "
             "gedrückten Länge l_2, wo die Resultierende hinkommt. Darum vergleicht der Nachweis "
-            "Normalkräfte: je schräger die Strebe, desto weniger Normalkraft trägt sie. " + ENDEN)
+            "Normalkräfte: je schräger die Strebe, desto weniger Normalkraft trägt sie. " + AN_BEIDEN_ENDEN)
         p.annahme("Steht die Normalkraft quer zur Wand ausmittig, rechnet das Werkzeug den "
                   "einfachen Nachweis der Gl. (13) mit der Dicke t_nom nach 4.3.3.1 statt mit "
                   "Figur 9: der erweiterte Nachweis nach 4.3.2.3 legt der Strebe nur Druck zu – "
@@ -223,7 +216,7 @@ class Gleiten(Schubnachweis):
     def ansatz(self, p: Protokoll, befund: "Wandbefund") -> None:
         p.erklaerung(
             "Steiler als arctan μ_d kann die Druckstrebe nicht stehen: sonst gleitet der "
-            "Pfeiler in einer Lagerfuge. Die Reibung trägt μ_d · N_xd. " + ENDEN)
+            "Pfeiler in einer Lagerfuge. Die Reibung trägt μ_d · N_xd. " + AN_BEIDEN_ENDEN)
 
     def gedrueckt(self, p: Protokoll, befund: "Wandbefund", s: Stelle, pf: Pfeiler, a: Abtrag,
                   zw: Zwischenwerte, V: Wert) -> Stellenausgang:

@@ -35855,9 +35855,11 @@ $$
 
 ### Randdehnung
 
-> **Annahme:** Die Breite des Pfeilers gilt als l\_w, M\_z1 + V · h ist das Moment an seinem Fuss – nach Vorgabe, nicht nachgeschlagen.
+> **Annahme:** Die Breite des Pfeilers gilt als l\_w. Gl. (23) nennt nur den Fuss, mit dem Moment M\_z1 + V · h; am Kopf gilt sie mit M\_z1 und der Normalkraft dort – nach Vorgabe, nicht nachgeschlagen.
 
 #### Randdehnung – P1 – GZG quasi-ständig
+
+##### Am Fuss
 
 **Moment in der Wandebene am Fuss des Pfeilers, M\_z1 + V · h, aus der Scheibe – sein Betrag**
 
@@ -35881,13 +35883,41 @@ $$
 \end{aligned}
 $$
 
+##### Am Kopf
+
+**Moment in der Wandebene am Kopf des Pfeilers, M\_z1, aus der Scheibe – sein Betrag**
+
+$$
+M_{z,o} = 0\,\mathrm{kNm}
+$$
+
+**Normalkraft am Kopf des Pfeilers, aus dem Lastabtrag**
+
+$$
+N_{x,o} = 66\,\mathrm{kN}
+$$
+
+**Randzugdehnung am Kopf** *(SIA 266:2015, 4.4.2.2, Gl. (23), Figur 13; SIA 266:2015, 4.2.2.1)*
+
+$$
+\begin{aligned}
+  \varepsilon_{x,max,o} &= \left(1 + \varphi\right) \cdot \left(\frac{6 \cdot M_{z,o}}{E_{xk} \cdot l_w^{2} \cdot t_w} - \frac{N_{x,o}}{E_{xk} \cdot l_w \cdot t_w}\right) \\
+  &= \left(1 + 1.5\right) \cdot \left(\frac{6 \cdot 0\,\mathrm{kNm}}{7000\,\mathrm{N}/\mathrm{mm}^{2} \cdot \left(2000\,\mathrm{mm}\right)^{2} \cdot 150\,\mathrm{mm}} - \frac{66\,\mathrm{kN}}{7000\,\mathrm{N}/\mathrm{mm}^{2} \cdot 2000\,\mathrm{mm} \cdot 150\,\mathrm{mm}}\right) \\
+  &= -0.079\,\text{‰}
+\end{aligned}
+$$
+
+Der Rand bleibt am Kopf gedrückt.
+
+##### Beide Enden
+
 **Grösste Randzugdehnung, Anforderung hoch** *(SIA 266:2015, 4.2.2.2, Tabelle 8)*
 
 $$
 \varepsilon_{zul} = 0.1\,\text{‰}
 $$
 
-**Einwirkung gegen Widerstand**
+**Randzugdehnung am Fuss**
 
 $$
 \varepsilon_{x,max} = 0.044\,\text{‰} \quad \le \quad \varepsilon_{zul} = 0.1\,\text{‰}
@@ -43768,7 +43798,7 @@ Steht die Normalkraft ausserhalb des Kerns, öffnet sich die Lagerfuge auf der a
 
 Was die Wand in ihrer Ebene schiebt, verschiebt ihre Krone gegen den Fuss: jeder Pfeiler biegt sich unter der Querkraft und dem Moment an seinem Kopf, und er verformt sich auf Schub.
 
-Das Moment in der Wandebene dehnt einen Rand am Fuss des Pfeilers, die Normalkraft drückt ihn zusammen. Bleibt mehr Dehnung, als Tabelle 8 zulässt, reisst die Lagerfuge dort auf.
+Das Moment in der Wandebene dehnt einen Rand des Pfeilers, die Normalkraft drückt ihn zusammen. Bleibt mehr Dehnung, als Tabelle 8 zulässt, reisst die Lagerfuge dort auf. Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkraft und ihrem Moment: am Kopf fehlt der Normalkraft das Gewicht des Pfeilers, und im Rahmen mit dem starren Teil über den Öffnungen ist das Moment dort oft fast so gross wie am Fuss. Das strengere Ende urteilt.
 
 Eine tragende Wand aus Mauerwerk braucht eine kleinste Dicke, absolut und im Verhältnis zur Höhe des Stockwerks; eine, die Schub in ihrer Ebene trägt, eine grössere.
 

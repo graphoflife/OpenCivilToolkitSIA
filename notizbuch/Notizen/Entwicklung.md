@@ -7,6 +7,30 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Die Randdehnung an beiden Enden
+
+Die Randzugdehnung einer Mauerwerkswand nach SIA 266, Gl. (23) prüfte nur
+den Fuss eines Pfeilers. Jetzt prüft sie auch den Kopf, wie seit dem Morgen
+Schub und Gleiten, und das strengere Ende urteilt (Benutzer, 2026-12-03).
+
+- **Warum:** Am Kopf fehlt der Normalkraft das Gewicht des Pfeilers, und
+  unter dem starren Teil über einer Öffnung ist das Moment dort fast so
+  gross wie am Fuss. Beispiel im Test: eine Kellerwand mit Türe, Pfeiler
+  1 m breit, 15 kN/m Auflast und 15 kN Erddruck. Vorher stand am linken
+  Pfeiler ε_x,max = 0.045 ‰, Grad 2.23 (Fuss); jetzt urteilt der Kopf mit
+  0.047 ‰, Grad 2.15.
+- **Nach Vorgabe:** Gl. (23) nennt nur den Fuss, mit M_z1 + V · h. Am Kopf
+  gilt sie mit M_z1 und der Normalkraft dort; das sagt die Annahme der
+  Herleitung und der Kopf von `gebrauch.py`.
+- **Die Herleitung** hat wie beim Schub je einen Abschnitt «Am Fuss» und
+  «Am Kopf», dazu «Beide Enden» mit dem Richtwert der Tabelle 8 und dem
+  Vergleich. Am Kopf tragen die Zeichen ein «o»: M_z,o, N_x,o,
+  ε_x,max,o. Das Urteil nennt das Ende: «Am Kopf: ε_zul = 0.1 ‰ ≥
+  ε_x,max = 0.047 ‰.»
+- **Ein Satz an einer Stelle:** Was Schub, Gleiten und Randdehnung über
+  die beiden Enden erklären, steht als `AN_BEIDEN_ENDEN` neben `enden()`
+  in `mauerwerk/nachweise.py`, nicht mehr in `schub.py`.
+
 ## 2026-12-03 · Die Spalten eines Lastfalls kommen aus dem Kern
 
 Welche Zahlen ein Lastfall der Querschnittsanalyse zeigt – N, M_y, M_z,
