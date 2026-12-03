@@ -1,5 +1,5 @@
 ---
-erzeugt: 29faf4857275
+erzeugt: d1f6045494c4
 art: modul
 tags: [modul]
 ---
@@ -46,6 +46,16 @@ sie grau in der Maske, und die Herleitung rechnet mit ihr statt mit der
 Zahl der Beschreibung – η_a aus der Grundlage (Benutzer, 2026-11-27).
 
 
+## WAHLEN AUSSERHALB DER BESCHREIBUNG
+
+Eine Gruppe kann sich nach etwas richten, das kein Feld ihres Eintrags ist
+([[opencivil.core.vorgaben#Gruppe|Gruppe.stellungen]]): die Spalten eines Falls von Knicken und Kippen
+nach der Bauweise, die der Kern aus der Zeichnung liest, und danach, ob die
+Analyse einachsig ist. Die Maske gibt der Gruppe dann diese Werte statt des
+Eintrags. Ja und nein heissen im Katalog «true» und «false», wie in
+JavaScript.
+
+
 ## WIEDERHOLTE GRUPPEN
 
 Die Schichten unter einem Fundament oder an einem Pfahl haben je dieselben
@@ -88,6 +98,7 @@ Eine Zahl, die ein Nachweis liest – in der Herleitung und in der Maske.
 - `bis: Optional[float] = None` – Wie gross die Zahl nach den Wahlen höchstens ist, in [[opencivil.core.vorgaben#Feld|einheit]] – wo das enger ist als die Grenze ihres Feldes. Die Maske weist eine grössere ab und sagt [[opencivil.core.vorgaben#Feld|bis_satz]]; im Kern prüft die Beschreibung selbst (`regeln`), denn nur sie weiss, ob die Zahl gilt.
 - `bis_satz: str = ''` – Warum die Zahl höchstens [[opencivil.core.vorgaben#Feld|bis]] ist – der Satz, mit dem die Maske eine grössere abweist.
 - `fest: bool = False` – Ob die Wahlen die Zahl auf [[opencivil.core.vorgaben#Feld|bis]] festlegen: die Maske zeigt sie grau, und die Herleitung rechnet mit ihr statt mit der Zahl der Beschreibung ([[opencivil.core.vorgaben#Feld.vorgabe|vorgabe]]).
+- `leer: Optional[float] = None` – Was ein geleertes Feld in der Maske heisst – null bei einer Last: eine Last, die man leert, ist keine. `None`: es behält seine Zahl, denn null hiesse dort etwas, bei einer Knicklänge etwa gehalten.
 
 #### Feld.vorgabe
 
@@ -114,7 +125,7 @@ def als_dict(self) -> Dict[str, Any]
 ```
 
 Was die Maske von ihm braucht – «#» steht dort für die Schicht ihrer
-Karte. `bis` mit seinem Satz und `fest` nur, wo es sie gibt.
+Karte. `bis` mit seinem Satz, `fest` und `leer` nur, wo es sie gibt.
 
 ### Gruppe
 
@@ -128,6 +139,16 @@ Ein Kasten der Herleitung, eine Kachel der Maske.
 - `titel: str`
 - `felder: Callable[..., Sequence[Feld]]` – Die Felder, die gelten, in ihrer Folge – aus den Stellungen der Wahlen in [[opencivil.core.vorgaben#Gruppe|nach]].
 - `nach: Tuple[str, ...] = ()` – Nach welchen Wahlen sie sich richtet: die Namen ihrer Felder in der Beschreibung.
+- `stellungen: Tuple[Tuple[str, Tuple[Any, ...]], ...] = ()` – Je Wahl in [[opencivil.core.vorgaben#Gruppe|nach]], die kein Feld der Beschreibung ist, was sie annehmen kann – siehe Dateikopf. Die übrigen kennt die Beschreibung ([[opencivil.core.vorgaben#Gruppe.aus_der_beschreibung|aus_der_beschreibung]]).
+
+#### Gruppe.aus_der_beschreibung
+
+```python
+@property
+def aus_der_beschreibung(self) -> Tuple[str, ...]
+```
+
+Die Wahlen in [[opencivil.core.vorgaben#Gruppe|nach]], deren Stellungen die Beschreibung kennt.
 
 #### Gruppe.fuer
 
@@ -145,8 +166,17 @@ def als_dict(self, stellungen: Mapping[str, Sequence[Any]]) -> Dict[str, Any]
 ```
 
 Für die Maske: je Stellung der Wahlen die Felder, unter den Werten der
-Wahlen mit «\|» dazwischen – ohne Wahl unter «». `stellungen` sagt
-je Wahl, welche Werte sie annehmen kann.
+Wahlen mit «\|» dazwischen – ohne Wahl unter «», ja und nein als
+«true» und «false». `stellungen` sagt je Wahl aus der Beschreibung
+([[opencivil.core.vorgaben#Gruppe.aus_der_beschreibung|aus_der_beschreibung]]), welche Werte sie annehmen kann.
+
+### _schluessel
+
+```python
+def _schluessel(wert: Any) -> str
+```
+
+Wie eine Stellung im Katalog heisst: ihr Wert – ja und nein wie in JavaScript.
 
 
 ## Konstanten
@@ -171,3 +201,4 @@ je Wahl, welche Werte sie annehmen kann.
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.pfahl.pfahl]]
+- [[opencivil.projekt.stabilitaet]]

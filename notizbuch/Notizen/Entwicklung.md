@@ -7,6 +7,30 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Knicken und Kippen: die Spalten kommen aus dem Kern
+
+Welche Zahlen ein Fall von Knicken und Kippen zeigt – mit Zeichen, Einheit,
+Schritt und Titel –, stand bis heute in `qa_stabilitaet.js`, als Liste mit
+Merkern wie «nur Verbund» und «nicht beim Holz». Das widersprach «Felder,
+Gruppen und Zeichen einer Maske kommen aus dem Kern». Neu baut
+`opencivil/projekt/stabilitaet.py` die Spalten je Bauweise und danach, ob
+die Analyse einachsig ist (`SPALTEN`), und die Maske fragt sie über
+`vorgabefelder` ab wie die Felder der Vorlagen. Zu sehen ist dasselbe wie
+vorher: beim Stahl N, L_K,y, L_K,z, L_D, M_y, ψ_y, M_z, ψ_z; beim Holz ohne
+ψ; im Verbund mit N_G/N und L statt L_D.
+
+Die Einheit einer Spalte nimmt der Kern aus dem Feld des Eintrags, nicht
+aus einer zweiten Angabe: ändert sich die Einheit eines Feldes, folgt der
+Kopf. Neu kennt ein `Feld` auch `leer`, die Zahl, die ein geleertes Feld
+annimmt – bei den Lasten null, denn eine Last, die man leert, ist keine
+Last. Eine Länge, ein Anteil oder ein ψ behält dagegen seine Zahl, denn
+null heisst dort etwas: gehalten, nichts ständig, ein dreieckiges Moment.
+
+Damit der Katalog die Spalten aller Fälle kennt, ohne dass die
+Beschreibung eine Wahl «Bauweise» hat, kann eine `Gruppe` ihre Stellungen
+selbst nennen (`stellungen`): die Bauweise kommt aus dem gezeichneten
+Querschnitt, nicht aus einem Feld.
+
 ## 2026-12-03 · Zu dünne Platte: eine Meldung statt einer Zahl
 
 Eine Durchstanzstelle nahm eine Platte, die dünner ist, als Überdeckung und

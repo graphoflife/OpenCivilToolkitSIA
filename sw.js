@@ -152,7 +152,7 @@ const VORRAT = {
     "web/js/qa_schubfluss.js?v=691bdb0f56b2",
     "web/js/qa_skizze.js?v=8bbc9eeb4669",
     "web/js/qa_spannglied.js?v=1f795516a90f",
-    "web/js/qa_stabilitaet.js?v=5ddf2651a727",
+    "web/js/qa_stabilitaet.js?v=5321f16c98da",
     "web/js/qa_uebersicht.js?v=c3b2a2bfaa06",
     "web/js/qa_umriss.js?v=25a6cd0ebff3",
     "web/js/qa_vorlagen.js?v=e4a52d4e623c",
@@ -167,8 +167,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=da6e8eec5dc8",
     "web/js/zustand.js?v=3385a39c0f84",
-    "web/kern/notizbuch.json?v=28a6084675aa",
-    "web/kern/quellen.json?v=5b0ab4df3080"
+    "web/kern/notizbuch.json?v=abd72f37b754",
+    "web/kern/quellen.json?v=6ae08aea979a"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

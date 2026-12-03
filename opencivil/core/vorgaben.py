@@ -34,6 +34,14 @@ Satz des Feldes. Legen die Wahlen die Zahl fest (:attr:`Feld.fest`), steht
 sie grau in der Maske, und die Herleitung rechnet mit ihr statt mit der
 Zahl der Beschreibung -- η_a aus der Grundlage (Benutzer, 2026-11-27).
 
+WAHLEN AUSSERHALB DER BESCHREIBUNG:
+Eine Gruppe kann sich nach etwas richten, das kein Feld ihres Eintrags ist
+(:attr:`Gruppe.stellungen`): die Spalten eines Falls von Knicken und Kippen
+nach der Bauweise, die der Kern aus der Zeichnung liest, und danach, ob die
+Analyse einachsig ist. Die Maske gibt der Gruppe dann diese Werte statt des
+Eintrags. Ja und nein heissen im Katalog «true» und «false», wie in
+JavaScript.
+
 WIEDERHOLTE GRUPPEN:
 Die Schichten unter einem Fundament oder an einem Pfahl haben je dieselben
 Felder: eine Gruppe als Vorlage, je Schicht mit ihrer Nummer
@@ -117,6 +125,13 @@ class Feld:
     Beschreibung (:meth:`vorgabe`).
     """
 
+    leer: Optional[float] = None
+    """
+    Was ein geleertes Feld in der Maske heisst -- null bei einer Last: eine
+    Last, die man leert, ist keine. ``None``: es behält seine Zahl, denn null
+    hiesse dort etwas, bei einer Knicklänge etwa gehalten.
+    """
+
     def __post_init__(self) -> None:
         if self.fest and self.bis is None:
             raise ValueError(f"Das Feld {self.kurz} ist fest, aber ohne Zahl (bis).")
@@ -142,7 +157,7 @@ class Feld:
     def als_dict(self) -> Dict[str, Any]:
         """
         Was die Maske von ihm braucht -- «#» steht dort für die Schicht ihrer
-        Karte. ``bis`` mit seinem Satz und ``fest`` nur, wo es sie gibt.
+        Karte. ``bis`` mit seinem Satz, ``fest`` und ``leer`` nur, wo es sie gibt.
         """
         beschreibung = self.beschreibung.replace("#", SCHICHT)
         angabe = {"feld": self.kurz, "zeichen": self.zeichen,
@@ -152,6 +167,8 @@ class Feld:
             angabe.update(bis=self.bis, bis_satz=self.bis_satz)
         if self.fest:
             angabe["fest"] = True
+        if self.leer is not None:
+            angabe["leer"] = self.leer
         return angabe
 
 
@@ -166,6 +183,19 @@ class Gruppe:
     nach: Tuple[str, ...] = ()
     """Nach welchen Wahlen sie sich richtet: die Namen ihrer Felder in der Beschreibung."""
 
+    stellungen: Tuple[Tuple[str, Tuple[Any, ...]], ...] = ()
+    """
+    Je Wahl in :attr:`nach`, die kein Feld der Beschreibung ist, was sie
+    annehmen kann -- siehe Dateikopf. Die übrigen kennt die Beschreibung
+    (:attr:`aus_der_beschreibung`).
+    """
+
+    @property
+    def aus_der_beschreibung(self) -> Tuple[str, ...]:
+        """Die Wahlen in :attr:`nach`, deren Stellungen die Beschreibung kennt."""
+        eigene = dict(self.stellungen)
+        return tuple(n for n in self.nach if n not in eigene)
+
     def fuer(self, objekt: Any) -> Tuple[Feld, ...]:
         """
         Die Felder, die für ``objekt`` gelten -- eine Beschreibung oder ihre
@@ -176,9 +206,16 @@ class Gruppe:
     def als_dict(self, stellungen: Mapping[str, Sequence[Any]]) -> Dict[str, Any]:
         """
         Für die Maske: je Stellung der Wahlen die Felder, unter den Werten der
-        Wahlen mit «|» dazwischen -- ohne Wahl unter «». ``stellungen`` sagt
-        je Wahl, welche Werte sie annehmen kann.
+        Wahlen mit «|» dazwischen -- ohne Wahl unter «», ja und nein als
+        «true» und «false». ``stellungen`` sagt je Wahl aus der Beschreibung
+        (:attr:`aus_der_beschreibung`), welche Werte sie annehmen kann.
         """
+        alle = {**stellungen, **dict(self.stellungen)}
         return {"titel": self.titel, "nach": list(self.nach), "felder": {
-            "|".join(str(w) for w in werte): [f.als_dict() for f in self.felder(*werte)]
-            for werte in itertools.product(*(stellungen[n] for n in self.nach))}}
+            "|".join(_schluessel(w) for w in werte): [f.als_dict() for f in self.felder(*werte)]
+            for werte in itertools.product(*(alle[n] for n in self.nach))}}
+
+
+def _schluessel(wert: Any) -> str:
+    """Wie eine Stellung im Katalog heisst: ihr Wert -- ja und nein wie in JavaScript."""
+    return str(wert).lower() if isinstance(wert, bool) else str(wert)

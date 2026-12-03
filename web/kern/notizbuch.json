@@ -7155,8 +7155,10 @@
         "Feld.nummeriert",
         "Feld.als_dict",
         "Gruppe",
+        "Gruppe.aus_der_beschreibung",
         "Gruppe.fuer",
-        "Gruppe.als_dict"
+        "Gruppe.als_dict",
+        "_schluessel"
       ]
     },
     {
@@ -11914,7 +11916,9 @@
         "_psi",
         "_laenge",
         "QAStabilitaetEintrag",
-        "QAStabilitaetEintrag.stabfall"
+        "QAStabilitaetEintrag.stabfall",
+        "_spalte",
+        "_spalten"
       ]
     },
     {

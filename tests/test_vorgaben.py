@@ -5,11 +5,12 @@ Herleitung zeigt sie in ihren Kästen, die Maske in ihren Karten. Bis
 erschien dort nie, und die Zeichen liefen auseinander.
 """
 
+import dataclasses
 import itertools
 import unittest
 
 from opencivil.core.berechnung import Vorgabe
-from opencivil.core.einheiten import M
+from opencivil.core.einheiten import EINHEITSLOS, M
 from opencivil.core.vorgaben import Feld, Gruppe, mit_index
 from opencivil.durchstanzen.flaeche import Lage, Stuetzenform
 from opencivil.durchstanzen.stelle import KeArt, Naeherungsstufe, Plattenart
@@ -17,6 +18,7 @@ from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import Grundlage, Pfahlart, Spitze, Tragglied, Umrechnung
 from opencivil.projekt import Projekt
+from opencivil.projekt.stabilitaet import SPALTEN, STABILE, QAStabilitaetEintrag
 from opencivil.web.api import katalog
 
 
@@ -60,6 +62,18 @@ class TestBausteine(unittest.TestCase):
         self.assertEqual([f.kurz for f in gruppe.fuer(eintrag)], ["a"])
         self.assertEqual(Feld("b", "b", M, "Dicke der #").nummeriert(3).beschreibung,
                          "Dicke der Schicht 3")
+
+    def test_ja_und_nein_wie_in_javascript(self):
+        """
+        Eine Wahl, die kein Feld des Eintrags ist, bringt ihre Stellungen mit;
+        ja und nein heissen im Katalog wie in JavaScript, «true» und «false».
+        """
+        gruppe = Gruppe("Fall", lambda einachsig: (
+            Feld("a", "a", M, "Ein Mass"), *(() if einachsig else (Feld("b", "b", M, "Noch eins"),))),
+            nach=("einachsig",), stellungen=(("einachsig", (True, False)),))
+        self.assertEqual(gruppe.aus_der_beschreibung, ())
+        self.assertEqual({w: [f["feld"] for f in fs] for w, fs in gruppe.als_dict({})["felder"].items()},
+                         {"true": ["a"], "false": ["a", "b"]})
 
 
 class TestMaskeWieHerleitung(unittest.TestCase):
@@ -149,6 +163,46 @@ class TestMaskeWieHerleitung(unittest.TestCase):
                 w = p.wand("Wand", t=175, **felder)
                 self.assertEqual(maske("mauerwerk", w.als_dict()), erwartet)
                 self.assertEqual(herleitung(p.aufbauen().mauerwerke[w.kennung]), erwartet)
+
+
+class TestKnickenUndKippen(unittest.TestCase):
+    """
+    Die Spalten eines Falls von Knicken und Kippen kommen aus dem Kern
+    (opencivil/projekt/stabilitaet.py), je Bauweise und Biegung -- bis
+    2026-12-03 standen sie mit Zeichen und Titel in qa_stabilitaet.js.
+    """
+
+    def spalten(self, bauweise, einachsig):
+        gruppe, = katalog()["vorgaben"]["qastabilitaet"]
+        return gruppe["felder"][f"{bauweise}|{str(einachsig).lower()}"]
+
+    def test_je_bauweise_die_spalten_von_bisher(self):
+        stahl = ["N_Ed", "L_K_y", "L_K_z", "L_D", "M_y_Ed", "psi_y"]
+        holz = ["N_Ed", "L_K_y", "L_K_z", "L_D", "M_y_Ed"]
+        verbund = ["N_Ed", "staendig", "L_K_y", "L_K_z", "L", "M_y_Ed", "psi_y"]
+        for bauweise, einachsig, erwartet in (
+                ("stahl", True, stahl), ("stahl", False, stahl + ["M_z_Ed", "psi_z"]),
+                ("holz", True, holz), ("holz", False, holz + ["M_z_Ed"]),
+                ("verbund", True, verbund), ("verbund", False, verbund + ["M_z_Ed", "psi_z"])):
+            with self.subTest(bauweise=bauweise, einachsig=einachsig):
+                self.assertEqual([f["feld"] for f in self.spalten(bauweise, einachsig)], erwartet)
+
+    def test_einheit_des_feldes_und_leer_nur_bei_lasten(self):
+        """Jede Spalte ist ein Feld des Falls, in seiner Einheit; geleert heisst nur eine Last null."""
+        felder = {f.name: f for f in dataclasses.fields(QAStabilitaetEintrag)}
+        for bauweise in STABILE:
+            for spalte in SPALTEN[0].felder(bauweise, False):
+                with self.subTest(bauweise=bauweise.value, feld=spalte.kurz):
+                    self.assertEqual(spalte.einheit,
+                                     felder[spalte.kurz].metadata["bereich"].einheit or EINHEITSLOS)
+                    self.assertEqual(spalte.leer,
+                                     0.0 if spalte.kurz in ("N_Ed", "M_y_Ed", "M_z_Ed") else None)
+
+    def test_das_holz_hat_seine_kipplaenge(self):
+        stahl, holz = ({f["feld"]: f["beschreibung"] for f in self.spalten(b, True)}
+                       for b in ("stahl", "holz"))
+        self.assertEqual(holz["L_D"], "Kipplänge: Abstand der seitlichen Halterungen")
+        self.assertIn("Druckgurt", stahl["L_D"])
 
 
 if __name__ == "__main__":

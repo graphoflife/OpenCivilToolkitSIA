@@ -7,14 +7,16 @@
  * SIA 264, 5.3 -- davor die Kriechzahl des Betons, je Fall dazu der
  * ständige Anteil der Normalkraft und die Länge der Stütze statt der
  * Kipplänge. Die Fälle stehen in derselben Liste der Analyse
- * (`stabilitaetsfaelle`); welche Felder ein Fall zeigt, richtet sich nach
- * der Bauweise, die der Kern nennt.
+ * (`stabilitaetsfaelle`); welche Felder ein Fall zeigt, mit Zeichen,
+ * Einheit und Titel, sagt der Kern nach der Bauweise (`stabspalten`).
  *
  * Gerechnet wird nichts: was einem Fall fehlt oder warum ein Querschnitt
  * keine Verbundstütze ist, sagt der Kern im Fall und in der Herleitung.
  */
 
-import { feld, mitBild, wahlBlock, wahlSchalter } from './bausteine.js';
+import {
+  feld, mitBild, vorgabefelder, vorgabetitel, wahlBlock, wahlSchalter,
+} from './bausteine.js';
 import { text } from './cad_ansicht.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
@@ -23,7 +25,7 @@ import { span } from './mathe.js';
 import {
   HOLZ_RECHNET, ausHolz, biegungsWahl, dauerSchalter, imVerbund,
 } from './qa_fallteile.js';
-import { knickkurvenVon } from './qa_zeichnung.js';
+import { bauweiseVon, knickkurvenVon } from './qa_zeichnung.js';
 import {
   ausVorlage, eintragAendern, feldangabe, katalog,
 } from './zustand.js';
@@ -74,51 +76,18 @@ const VERBUND_RECHNET = 'Als Verbundstütze rechnet ein einziges I-Profil oder R
 
 /**
  * Die Spalten eines Falls, auf einer Zeile von N bis ψ (Benutzer,
- * 2026-11-27; bis dahin in zwei Zeilen). Im schmalen Fenster brechen sie vor
- * den Momenten um: oben die Druckkraft und die Längen, unten die Momente mit
- * ihrem ψ (`obenSpalten`). Einachsig ohne M_z und ψ_z, beim Holz ohne ψ
- * (`ohneHolz`) und mit dem Titel `titelHolz`; im Verbund mit dem ständigen
- * Anteil und der Länge der Stütze (`nurVerbund`), ohne Kipplänge
- * (`ohneVerbund`). Eine Last, die man leert, ist keine Last; eine Länge, ein
- * Anteil oder ein ψ behält den bisherigen Wert, denn null heisst dort
- * etwas: gehalten, nichts ständig, ein dreieckiges Moment.
+ * 2026-11-27; bis dahin in zwei Zeilen), je mit Zeichen, Schritt, Titel und
+ * dem, was ein geleertes Feld heisst: wie der Kern sie für die Bauweise und
+ * die Biegung der Analyse nennt (`SPALTEN` in opencivil/projekt/stabilitaet.py).
+ * Bis 2026-12-03 standen sie hier. Im schmalen Fenster brechen sie vor den
+ * Momenten um: oben die Druckkraft und die Längen, unten die Momente mit
+ * ihrem ψ (`obenSpalten`).
  */
-const STABSPALTEN = [
-  { feld: 'N_Ed', kopf: ['N_{Ed}', 'kN'], schritt: 50, leer: 0, titel: 'Normalkraft in kN – Druck negativ' },
-  {
-    feld: 'staendig', kopf: ['N_{G}/N', '%'], schritt: 10, nurVerbund: true,
-    titel: 'Ständiger Anteil der Normalkraft N_G,Ed/N_Ed in % – er kriecht (SIA 264, (19))',
-  },
-  { feld: 'L_K_y', kopf: ['L_{K,y}', 'm'], schritt: 0.5, titel: 'Knicklänge um y in m – null: gehalten' },
-  { feld: 'L_K_z', kopf: ['L_{K,z}', 'm'], schritt: 0.5, titel: 'Knicklänge um z in m – null: gehalten' },
-  {
-    feld: 'L_D', kopf: ['L_D', 'm'], schritt: 0.5, ohneVerbund: true,
-    titel: 'Kipplänge in m: Abstand der Punkte, an denen der Druckgurt seitlich gehalten ist – null: gehalten',
-    titelHolz: 'Kipplänge in m: Abstand der seitlichen Halterungen – null: gehalten',
-  },
-  {
-    feld: 'L', kopf: ['L', 'm'], schritt: 0.5, nurVerbund: true,
-    titel: 'Länge der Stütze in m, zwischen ihren seitlich gehaltenen Enden – für k (24) und die Imperfektion',
-  },
-  {
-    feld: 'M_y_Ed', kopf: ['M_{y,Ed}', 'kNm'], schritt: 10, leer: 0,
-    titel: 'Grösstes Moment 1. Ordnung um y im Stab, in kNm – positiv: Zug unten',
-  },
-  {
-    feld: 'psi_y', kopf: [String.raw`\psi_y`], schritt: 0.25, ohneHolz: true,
-    titel: 'Verhältnis der Endmomente um y, −1 bis 1 – konstantes Moment, Querlast oder verschieblich: 1. '
-      + 'Die Vorgabe 1 ist der ungünstigste Wert',
-  },
-  {
-    feld: 'M_z_Ed', kopf: ['M_{z,Ed}', 'kNm'], schritt: 10, leer: 0, zweiachsig: true,
-    titel: 'Grösstes Moment 1. Ordnung um z im Stab, in kNm – positiv: Zug links',
-  },
-  {
-    feld: 'psi_z', kopf: [String.raw`\psi_z`], schritt: 0.25, zweiachsig: true, ohneHolz: true,
-    titel: 'Verhältnis der Endmomente um z, −1 bis 1 – konstantes Moment, Querlast oder verschieblich: 1. '
-      + 'Die Vorgabe 1 ist der ungünstigste Wert',
-  },
-];
+function stabspalten(analyse) {
+  return vorgabefelder('qastabilitaet', {
+    bauweise: bauweiseVon(analyse.kennung), einachsig: !!analyse.einachsig,
+  });
+}
 
 /**
  * So viele Zahlen fasst ein Fall auf einer Zeile -- das breite Fenster ist
@@ -126,15 +95,6 @@ const STABSPALTEN = [
  * auch im breiten Fenster vor den Momenten um.
  */
 const IN_EINER_ZEILE = 8;
-
-function stabspalten(analyse) {
-  const holz = ausHolz(analyse);
-  const verbund = imVerbund(analyse);
-  return STABSPALTEN
-    .filter((s) => !(analyse.einachsig && s.zweiachsig) && !(holz && s.ohneHolz)
-      && !(verbund ? s.ohneVerbund : s.nurVerbund))
-    .map((s) => (holz && s.titelHolz ? { ...s, titel: s.titelHolz } : s));
-}
 
 /** Wie viele Spalten im schmalen Fenster nebeneinander stehen: die Druckkraft und die Längen. */
 function obenSpalten(analyse) {
@@ -173,7 +133,8 @@ function stabilitaetsAngaben(analyse) {
       ? psiSchema(verbund ? 'SIA 264, (24), mit ω nach SIA 263, 5.1.9.1'
         : 'SIA 263, 5.1.9.1 und Anhang B.6')
       : null,
-    faelle.length ? fallkopf(spalten.map((s) => s.kopf), { spalten: nebeneinander, schmal }) : null,
+    faelle.length ? fallkopf(spalten.map((s) => [s.zeichen, feldangabe('qastabilitaet', s.feld).einheit]),
+      { spalten: nebeneinander, schmal }) : null,
     ...(faelle.length
       ? faelle.map((_, i) => stabilitaetsZeile(analyse, i, nebeneinander, schmal))
       : [el('div.leer', { text: 'Ohne Fall kein Nachweis.' })]),
@@ -275,7 +236,7 @@ function stabilitaetsZeile(analyse, index, spalten, schmal) {
     liste: { kennung: analyse.kennung, pfad: 'stabilitaetsfaelle', index },
     unten: ausHolz(analyse) ? [dauerSchalter(fall, aendern)] : null,
     zahlen: stabspalten(analyse).map((s) => zahlfeld({
-      wert: fall[s.feld], schritt: s.schritt, titel: s.titel, leer: s.leer,
+      wert: fall[s.feld], schritt: s.schritt, titel: vorgabetitel(s), leer: s.leer,
       angabe: feldangabe('qastabilitaet', s.feld),
       beiAenderung: (v) => aendern((x) => { x[s.feld] = v; }),
     })),

@@ -54,6 +54,7 @@ from opencivil.projekt.aus_system import Stabwahl
 from opencivil.projekt.lesen import eintragsklassen, feldangaben, katalogname, wahl_von
 from opencivil.projekt.projekt import APPLISTEN, Projekt
 from opencivil.projekt.querschnittsanalyse import SCHNITTE
+from opencivil.projekt.stabilitaet import SPALTEN as STABSPALTEN, QAStabilitaetEintrag
 from opencivil.querschnitt.bauweise import BEWEHRT
 from opencivil.querschnitt import profilblech
 from opencivil.querschnitt.platte import BREITE_Y_MM
@@ -218,7 +219,8 @@ def _vorgaben() -> Dict[str, List[dict]]:
     Stellung der Wahlen, nach denen sie sich richten, mit den Werten, die die
     Beschreibung fuer diese Wahlen kennt.
     """
-    return {katalogname(cls): [g.als_dict({n: wahl_von(cls, n) for n in g.nach}) for g in gruppen]
+    return {katalogname(cls): [g.als_dict({n: wahl_von(cls, n) for n in g.aus_der_beschreibung})
+                               for g in gruppen]
             for cls, gruppen in ((DurchstanzEintrag, stelle.VORGABEN),
                                  (GrundbruchEintrag, fundament.VORGABEN),
                                  (SetzungEintrag, setzung.VORGABEN),
@@ -229,7 +231,8 @@ def _vorgaben() -> Dict[str, List[dict]]:
                                  (GeschossEintrag, ersatzkraft.JE_GESCHOSS),
                                  (FachwerkmodellEintrag, fachwerkverfahren.VORGABEN),
                                  (MauerwerkEintrag, mauerwerkswand.VORGABEN),
-                                 (BoeschungEintrag, boeschungswerk.VORGABEN))}
+                                 (BoeschungEintrag, boeschungswerk.VORGABEN),
+                                 (QAStabilitaetEintrag, STABSPALTEN))}
 
 
 def katalog() -> dict:

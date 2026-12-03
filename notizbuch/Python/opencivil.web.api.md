@@ -1,5 +1,5 @@
 ---
-erzeugt: f4b9af698893
+erzeugt: 4b9b396c331d
 art: modul
 tags: [modul]
 ---
@@ -276,6 +276,7 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.setzung]]
+- [[opencivil.projekt.stabilitaet]]
 - [[opencivil.querschnitt.bauweise]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.gesetzwahl]]

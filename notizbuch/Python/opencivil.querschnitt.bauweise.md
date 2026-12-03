@@ -1,5 +1,5 @@
 ---
-erzeugt: a8e43004e86b
+erzeugt: 600c41a6c357
 art: modul
 tags: [modul]
 ---
@@ -107,6 +107,7 @@ nicht.»
 
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.projekt.stabilitaet]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.spannungsanalyse.analysen]]
 - [[opencivil.spannungsanalyse.modul]]

@@ -16,12 +16,13 @@ und steht in [[Entwicklung]]. Die übrigen Einträge bleiben offen, bis er
 die Liste gelesen hat (Benutzer, 2026-12-03) – erst dann gelten ihre
 Vorschläge.
 
-- [ ] **Knicken und Kippen: die Spalten in den Kern?** Zeichen, Einheiten
-      und Titel der Felder stehen noch in `qa_stabilitaet.js`. Das
-      widerspricht «Felder, Gruppen und Zeichen einer Maske kommen aus dem
-      Kern». Vorschlag: als eigener kleiner Schritt nach dem Plan; in
-      Schritt 5 blieb es liegen, weil dort nur die Vorlagen umzogen.
-      Vorläufig unverändert.
+- [ ] **Lastfälle der Querschnittsanalyse: die Spalten in den Kern?**
+      Zeichen, Schritt und Titel von N, M, V und T eines Lastfalls stehen
+      noch in `querschnittsanalyse.js` (`SPALTEN`), wie bis 2026-12-03 die
+      von Knicken und Kippen. Vorschlag: gleich umziehen wie diese
+      (`opencivil/projekt/stabilitaet.py`, `SPALTEN`); bei der
+      Blechverbunddecke bleibt eine Spalte, solange ein Fall dort eine Zahl
+      hat – das entscheidet weiter die Maske. Vorläufig unverändert.
 - [ ] **App-Kacheln: kürzere Namen?** In den kleineren Kacheln braucht
       «Querschnittsanalyse» drei Zeilen («Quer-schnitts-analyse»), die
       anderen höchstens zwei. Vorschlag: so lassen, die Reihe ist nur so

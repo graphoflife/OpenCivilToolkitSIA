@@ -1,5 +1,5 @@
 ---
-erzeugt: 52a8bba1dd9d
+erzeugt: 3ced2272850c
 art: modul
 tags: [modul]
 ---
@@ -31,6 +31,14 @@ neben ihr.
 (Anhang B.6) – dieselben Endmomente. Mit Querlast oder bei einem
 verschieblichen Stab gilt `ω = 1` (5.1.10.3): dann ist ψ eins. Das Holz
 rechnet ohne ψ, dafuer mit «stossartig» (SIA 265:2012, 2.2.6).
+
+
+## DIE SPALTEN DER MASKE
+
+Welche Zahlen ein Fall zeigt, mit Zeichen, Schritt und Titel, sagt
+[[opencivil.projekt.stabilitaet#Konstanten|SPALTEN]] – je Bauweise und danach, ob die Analyse einachsig ist
+([[opencivil.core.vorgaben]]). Bis 2026-12-03 standen sie in
+`qa_stabilitaet.js`.
 
 ## Inhalt
 
@@ -86,14 +94,44 @@ def stabfall(self) -> Stabfall
 
 Der Fall in SI, aus der Einheit seiner Felder.
 
+### _spalte
+
+```python
+def _spalte(kurz: str, zeichen: str, beschreibung: str, schritt: float, hinweis: str='', *, referenz: str='', leer: Optional[float]=None) -> Feld
+```
+
+Eine Spalte, in der Einheit ihres Feldes – der, in der die Maske die Zahl zeigt.
+
+### _spalten
+
+```python
+def _spalten(bauweise: Bauweise, einachsig: bool) -> Tuple[Feld, ...]
+```
+
+Die Spalten eines Falls, auf einer Zeile von N bis ψ: einachsig ohne M_z
+und ψ_z, beim Holz ohne ψ, im Verbund mit dem ständigen Anteil und der
+Länge der Stütze statt der Kipplänge. Eine Last, die man leert, ist keine
+Last; eine Länge, ein Anteil oder ein ψ behält seine Zahl, denn null
+heisst dort etwas: gehalten, nichts ständig, ein dreieckiges Moment.
+
+
+## Konstanten
+
+- `STABILE = (Bauweise.STAHL, Bauweise.HOLZ, Bauweise.VERBUND)` – Die Bauweisen, deren Stab knickt und kippt – je mit eigener Kachel.
+- `GEHALTEN = 'null: gehalten'` – Was hinter einer Knick- oder Kipplänge steht.
+- `PSI_HINWEIS = 'konstantes Moment, Querlast oder verschieblich: 1. Die Vorgabe 1 ist…` – Was hinter ψ steht ([[opencivil.projekt.stabilitaet#_psi|_psi]]).
+- `SPALTEN = (Gruppe('Fall', _spalten, nach=('bauweise', 'einachsig'), stellungen=…` – Die Spalten eines Falls je Bauweise und danach, ob die Analyse einachsig ist – die Maske gibt beides aus der Analyse (`qa_stabilitaet.js`).
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.vorgaben]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.querschnitt.bauweise]]
 - [[opencivil.stahlbau.stabilitaet]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.web.api]]
