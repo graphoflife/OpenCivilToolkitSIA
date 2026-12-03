@@ -360,6 +360,13 @@ class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag):
             return self.hang.grundwasser is Hangwasser.HANGPARALLEL
         return bool(self.grundwasser)
 
+    def materialien(self) -> List[str]:
+        """
+        Das Wasser nur, wo es wirkt: gezeichnet mit Grundwasserspiegel, als
+        unendlich lange Böschung mit hangparallelem Wasser (:meth:`mit_wasser`).
+        """
+        return [self.wasser] if self.mit_wasser and self.wasser else []
+
     # -- Zeichnen ohne Oberfläche -------------------------------------------
 
     def unendlich_lang(self, **felder: Any) -> HangEintrag:

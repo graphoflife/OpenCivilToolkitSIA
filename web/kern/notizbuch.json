@@ -11343,6 +11343,7 @@
         "BoeschungEintrag",
         "BoeschungEintrag.lagen",
         "BoeschungEintrag.mit_wasser",
+        "BoeschungEintrag.materialien",
         "BoeschungEintrag.unendlich_lang",
         "BoeschungEintrag.schicht",
         "BoeschungEintrag.grundwasserspiegel",

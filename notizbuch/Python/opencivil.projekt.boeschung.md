@@ -1,5 +1,5 @@
 ---
-erzeugt: 311509715651
+erzeugt: 747d9d51036c
 art: modul
 tags: [modul]
 ---
@@ -365,6 +365,15 @@ def mit_wasser(self) -> bool
 ```
 
 Ob sie Wasser braucht: gezeichnet mit Grundwasserspiegel, unendlich lang mit hangparallelem Wasser.
+
+#### BoeschungEintrag.materialien
+
+```python
+def materialien(self) -> List[str]
+```
+
+Das Wasser nur, wo es wirkt: gezeichnet mit Grundwasserspiegel, als
+unendlich lange Böschung mit hangparallelem Wasser ([[opencivil.projekt.boeschung#BoeschungEintrag.mit_wasser|mit_wasser]]).
 
 #### BoeschungEintrag.unendlich_lang
 

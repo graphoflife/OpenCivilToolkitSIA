@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Das Wasser einer Böschung bleibt, solange sie es braucht
+
+Eine Böschung mit Grundwasserspiegel rechnet mit dem Wasser des Projekts,
+meldete es aber nicht, wenn das Projekt vor dem Löschen fragte, wer darauf
+zeigt: ihr fehlte `materialien()`. So liess sich «Wasser» löschen, und die
+nächste Rechnung der Böschung zeigte ins Leere – in «Jeder Nachweis
+einmal» bei «Hang», «Ufer» und den beiden Hängen ohne Ende. Jetzt hält sie
+es fest, wo es wirkt: gezeichnet mit Grundwasserspiegel, unendlich lang mit
+hangparallelem Wasser (`mit_wasser`), so wie der Grundbruch nur drainiert.
+Eine trockene Böschung hält es nicht. Nebenbei: Rechnet das Wasser selbst
+nicht, sagt die Böschung das jetzt wie Grundbruch und Pfahl, statt «das
+gewählte Material gibt es nicht mehr».
+
 ## 2026-12-03 · Hell oder dunkel
 
 Unter dem Zahnrad oben rechts steht neu «Darstellung» mit dem Schalter

@@ -10,6 +10,7 @@ scheiterte am Verweis ins Leere.
 import unittest
 
 from opencivil.projekt import Projekt
+from opencivil.projekt.lesen import ProjektFehler
 from opencivil.web import dienst
 
 
@@ -40,6 +41,46 @@ class TestVerweise(unittest.TestCase):
                       antwort.daten["verweise"])
         ohne = dienst.bearbeite("verweise", {"projekt": p.als_dict()})
         self.assertEqual(ohne.status, 400)
+
+
+class TestWasserDerBoeschung(unittest.TestCase):
+    """
+    Eine Böschung braucht ihr Wasser nur, wo es wirkt. Bis 2026-12-03 meldete
+    sie es nie: das Wasser liess sich löschen, während Böschungen mit
+    Grundwasserspiegel darauf zeigten, und ihre nächste Rechnung zeigte ins
+    Leere.
+    """
+
+    def test_nur_mit_grundwasser(self):
+        """Gezeichnet mit Grundwasserspiegel, unendlich lang mit hangparallelem Wasser."""
+        p = Projekt(name="Probe")
+        wasser = p.fluessigkeit().kennung
+        b = p.boeschung("Hang")
+        b.schicht([(0, 0), (10, 0)])
+        self.assertEqual(b.wasser, wasser)
+        self.assertEqual(b.materialien(), [])
+        b.grundwasserspiegel([(0, -1), (10, -1)])
+        self.assertEqual(b.materialien(), [wasser])
+        b.unendlich_lang()
+        self.assertEqual(b.materialien(), [])
+        b.unendlich_lang(grundwasser="hangparallel")
+        self.assertEqual(b.materialien(), [wasser])
+
+    def test_das_wasser_bleibt(self):
+        """Die Böschung mit Grundwasser hält es fest, die trockene nicht -- auch über den Dienst."""
+        p = Projekt(name="Probe")
+        wasser = p.fluessigkeit().kennung
+        p.boeschung("Trocken").schicht([(0, 0), (10, 0)])
+        nass = p.boeschung("Nass")
+        nass.schicht([(0, 0), (10, 0)])
+        nass.grundwasserspiegel([(0, -1), (10, -1)])
+        self.assertEqual(p.verweise(wasser), [nass])
+        antwort = dienst.bearbeite("verweise", {"projekt": p.als_dict(), "kennung": wasser})
+        self.assertEqual(antwort.daten["verweise"], [{"kennung": nass.kennung, "name": "Nass"}])
+        with self.assertRaises(ProjektFehler) as fehler:
+            p.eintrag_loeschen(wasser)
+        self.assertEqual(str(fehler.exception),
+                         "Material 'Wasser': bleibt, solange noch darauf zeigt: Böschung 'Nass'.")
 
 
 if __name__ == "__main__":
