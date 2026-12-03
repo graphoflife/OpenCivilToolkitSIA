@@ -1,5 +1,5 @@
 ---
-erzeugt: acfe19ea0ea6
+erzeugt: d7c9aa57d1ff
 art: modul
 tags: [modul]
 ---
@@ -267,6 +267,7 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
+- [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.grundbruch]]

@@ -21,7 +21,9 @@
  * dazu bildet der Kern, sobald der Nachweis läuft.
  */
 
-import { erklaerung, feld, hakenSchalter, mitBild, wahlSchalter } from './bausteine.js';
+import {
+  erklaerung, feld, hakenSchalter, mitBild, spaltentitel, vorgabefelder, wahlSchalter,
+} from './bausteine.js';
 import { el, zahlfeld } from './dom.js';
 import {
   anfuegenKnopf, fallkopf, fallzeile, formelkopf,
@@ -227,8 +229,9 @@ function sproedeInhalt(eintrag, ort) {
  * Tragrichtung, und in y wäre die Breite der Platte die Länge. Der
  * gezeichnete Querschnitt wählt je Fall die Zugseite, zu der sich der Stab
  * biegt -- `ort.knick.richtung` baut die Auswahl; sie steht oben neben dem
- * Namen, die vier Zahlen bleiben darunter. `ort.knick` sagt auch die Köpfe
- * und Titel der Spalten.
+ * Namen, die vier Zahlen bleiben darunter. Die Spalten mit Zeichen, Schritt
+ * und Titel nennt der Kern (`knickspalten` in opencivil/projekt/eintraege.py;
+ * bis 2026-12-03 standen sie in `ort.knick`).
  */
 function knickInhalt(eintrag, ort) {
   const faelle = eintrag.knickfaelle || [];
@@ -247,7 +250,8 @@ function knickInhalt(eintrag, ort) {
       (veraenderer) => aendern((q) => veraenderer(q.knicken_wahl_widerstand)),
       { werkstoffe: { ...ort.werkstoffe(eintrag), klasse: 'knickwiderstandswahl' } }),
     faelle.length ? fehltHinweis(knick.fehlt(eintrag)) : null,
-    faelle.length ? fallkopf(knick.kopf) : null,
+    faelle.length ? fallkopf(vorgabefelder(knick.vorlage, {})
+      .map((s) => [s.zeichen, feldangabe(knick.vorlage, s.feld).einheit])) : null,
     ...(faelle.length
       ? faelle.map((_, i) => knickZeile(eintrag, ort, i))
       : [el('div.leer', { text: knick.leer })]),
@@ -261,12 +265,12 @@ function knickInhalt(eintrag, ort) {
 function knickZeile(eintrag, ort, index) {
   const k = (eintrag.knickfaelle || [])[index];
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, (e) => veraenderer(e.knickfaelle[index]));
-  const titel = ort.knick.titel;
+  const { vorlage } = ort.knick;
   // Eine Länge null gibt es nicht -- geleert bleibt der bisherige Wert.
-  const zahl = (feld, schritt) => zahlfeld({
-    wert: k[feld], schritt, titel: titel[feld], angabe: feldangabe(ort.knick.vorlage, feld),
-    beiAenderung: (v) => aendern((x) => { x[feld] = v; }),
-  });
+  const zahlen = vorgabefelder(vorlage, {}).map((s) => zahlfeld({
+    wert: k[s.feld], schritt: s.schritt, titel: spaltentitel(vorlage, s), angabe: feldangabe(vorlage, s.feld),
+    beiAenderung: (v) => aendern((x) => { x[s.feld] = v; }),
+  }));
 
   // Beim gezeichneten Querschnitt steht die Zugseite oben neben dem Namen:
   // «Zug unten» braucht mehr Platz als eine Zahl.
@@ -275,7 +279,7 @@ function knickZeile(eintrag, ort, index) {
     fall: k, aendern, was: 'Knicknachweis', nameTitel: 'Bezeichnung des Knicknachweises',
     liste: { kennung: eintrag.kennung, pfad: 'knickfaelle', index },
     oben: richtung ? richtung(k, (wert) => aendern((x) => { x.richtung = wert; })) : null,
-    zahlen: [zahl('N_Ed', 50), zahl('M_Ed_1', 10), zahl('laenge', 0.5), zahl('knicklaenge', 0.5)],
+    zahlen,
     entfernenTitel: 'Knicknachweis entfernen',
     entfernen: () => eintragAendern(eintrag.kennung, (e) => { e.knickfaelle.splice(index, 1); }),
   });

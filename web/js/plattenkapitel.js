@@ -175,16 +175,9 @@ export const PLATTE = {
   // Womit Duktilität und sprödes Versagen rechnen, steht im Fragezeichen:
   // die beiden rechnen hier verschieden.
   rechenwerte: null,
-  // Das Knicken: nur in x.
+  // Das Knicken: nur in x. Die Spalten nennt der Kern (`KNICKSPALTEN`).
   knick: {
     vorlage: 'knick',
-    kopf: [['N_{Ed,x}', 'kN'], ['M_{Ed,1,x}', 'kNm'], ['l', 'm'], ['l_{cr}', 'm']],
-    titel: {
-      N_Ed: 'Druckkraft in kN – negativ, in x-Richtung',
-      M_Ed_1: 'Moment 1. Ordnung in kNm, um die y-Achse (Tragrichtung x)',
-      laenge: 'Höhe des Druckglieds in m, bei mehreren übereinander die ganze – bestimmt die Schiefstellung',
-      knicklaenge: 'Knicklänge in m',
-    },
     richtung: null,
     leer: 'Kein Knicknachweis (nur x).',
     fehlt: ohneX,

@@ -18,11 +18,12 @@ from __future__ import annotations
 import functools
 import inspect
 from dataclasses import KW_ONLY, MISSING, asdict, dataclass, field, fields
-from typing import Any, ClassVar, Dict, Iterable, List, Mapping, Optional
+from typing import Any, ClassVar, Dict, Iterable, List, Mapping, Optional, Tuple
 
 from opencivil.core.einheiten import (
     GRAD, KN, KN_PRO_M, KNM, M, MM, PROMILLE, PROZENT,
 )
+from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.nachweis.biegung_normalkraft import Erfuellungsart
@@ -354,6 +355,35 @@ class KnickEintrag(Beschreibung):
     aktiv: bool = True
     """Ob der Fall gerechnet wird. Ausgeschaltet bleibt er stehen -- eine
     geloeschte Zeile muesste man neu eintippen, um sie wieder anzusehen."""
+
+
+def knickspalten(*, richtung: str, druck: str, moment: str) -> Tuple[Gruppe, ...]:
+    """
+    Die Spalten eines Knickfalls (:class:`KnickEintrag`) als Gruppe der
+    Maske: Druckkraft, Moment 1. Ordnung, Hoehe und Knicklaenge, mit
+    Zeichen, Schritt und Titel, in der Einheit ihres Feldes. ``richtung``
+    haengt an die Zeichen der Kraefte («,x» bei der Platte), ``druck`` und
+    ``moment`` sagen hinter N und M, wie sie gemeint sind. Eine Zahl, die man
+    leert, behaelt ihren Wert: eine Laenge null gibt es nicht. Bis
+    2026-12-03 standen die Spalten in ``plattenkapitel.js`` und
+    ``querschnittsanalyse.js``.
+    """
+    einheit = {f.name: f.metadata["bereich"].einheit for f in fields(KnickEintrag)
+               if "bereich" in f.metadata}
+    spalten = (
+        Feld("N_Ed", f"N_{{Ed{richtung}}}", einheit["N_Ed"], "Druckkraft", schritt=50, hinweis=druck),
+        Feld("M_Ed_1", f"M_{{Ed,1{richtung}}}", einheit["M_Ed_1"], "Moment 1. Ordnung", schritt=10,
+             hinweis=moment),
+        Feld("laenge", "l", einheit["laenge"], "Höhe des Druckglieds", schritt=0.5,
+             hinweis="bei mehreren übereinander die ganze; sie bestimmt die Schiefstellung"),
+        Feld("knicklaenge", "l_{cr}", einheit["knicklaenge"], "Knicklänge", schritt=0.5),
+    )
+    return (Gruppe("Knickfall", lambda: spalten),)
+
+
+#: Die Spalten eines Knickfalls der Platte: nur in x -- siehe :class:`KnickEintrag`.
+KNICKSPALTEN = knickspalten(richtung=",x", druck="negativ, in x-Richtung",
+                            moment="um die y-Achse (Tragrichtung x)")
 
 
 @dataclass

@@ -28,8 +28,8 @@
  */
 
 import {
-  beschreibung, bezeichnung, erklaerung, feld, hakenSchalter, mitBild, panel, vorgabefelder,
-  vorgabetitel, wahlBlock, wahlSchalter,
+  beschreibung, bezeichnung, erklaerung, feld, hakenSchalter, mitBild, panel, spaltentitel,
+  vorgabefelder, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
@@ -195,11 +195,6 @@ const HILFE = {
 function fallspalten(klasse, analyse, faelle) {
   return vorgabefelder(klasse, { blechverbund: imBlechverbund(analyse), einachsig: !!analyse.einachsig })
     .filter((s) => !s.nur_mit_zahl || faelle.some((fall) => fall[s.feld]));
-}
-
-/** Der Titel einer Spalte: was sie ist, in ihrer Einheit, und ihr Vorzeichen. */
-function spaltentitel(klasse, s) {
-  return vorgabetitel({ ...s, beschreibung: `${s.beschreibung} in ${feldangabe(klasse, s.feld).einheit}` });
 }
 
 /** Was im Verbund unter den Werten je Material steht: der Beton rechnet immer gleich. */
@@ -659,15 +654,9 @@ const ORT = {
   // Duktilität und sprödes Versagen rechnen am Querschnitt der Tragsicherheit.
   rechenwerte: 'Gerechnet mit den Rechenwerten der Tragsicherheit.',
   // Das Knicken je Fall zu seiner Zugseite -- sie steht neben dem Namen.
+  // Die Spalten nennt der Kern (`QAKNICKSPALTEN`).
   knick: {
     vorlage: 'qaknick',
-    kopf: [['N_{Ed}', 'kN'], ['M_{Ed,1}', 'kNm'], ['l', 'm'], ['l_{cr}', 'm']],
-    titel: {
-      N_Ed: 'Druckkraft in kN – negativ',
-      M_Ed_1: 'Moment 1. Ordnung in kNm – es zieht die gewählte Seite',
-      laenge: 'Höhe des Druckglieds in m, bei mehreren übereinander die ganze – bestimmt die Schiefstellung',
-      knicklaenge: 'Knicklänge in m',
-    },
     richtung: (k, setzen) => zugseitenWahl(
       k.richtung, setzen, 'Zugseite: die Seite, zu der sich der Stab biegt'),
     leer: 'Kein Knicknachweis.',

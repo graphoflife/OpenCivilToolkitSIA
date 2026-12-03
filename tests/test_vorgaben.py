@@ -18,7 +18,9 @@ from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import Grundlage, Pfahlart, Spitze, Tragglied, Umrechnung
 from opencivil.projekt import Projekt
+from opencivil.projekt.eintraege import KNICKSPALTEN, KnickEintrag
 from opencivil.projekt.qa_lastfaelle import LASTFALLSPALTEN, QALastfallEintrag
+from opencivil.projekt.querschnittsanalyse import QAKNICKSPALTEN
 from opencivil.projekt.stabilitaet import SPALTEN, STABILE, QAStabilitaetEintrag
 from opencivil.web.api import katalog
 
@@ -251,6 +253,55 @@ class TestLastfallspalten(unittest.TestCase):
             with self.subTest(feld=spalte.kurz):
                 self.assertEqual(spalte.einheit, felder[spalte.kurz].metadata["bereich"].einheit)
                 self.assertEqual(spalte.leer, 0.0)
+
+
+class TestKnickspalten(unittest.TestCase):
+    """
+    Die Spalten eines Knickfalls, der Platte und der Querschnittsanalyse,
+    kommen aus dem Kern (``knickspalten`` in opencivil/projekt/eintraege.py)
+    -- bis 2026-12-03 standen sie mit Köpfen und Titeln in
+    plattenkapitel.js und querschnittsanalyse.js.
+    """
+
+    def spalten(self, klasse):
+        gruppe, = katalog()["vorgaben"][klasse]
+        return gruppe["felder"][""]
+
+    def test_die_spalten_von_bisher(self):
+        """Dieselben Köpfe wie vorher: bei der Platte mit der Richtung x."""
+        einheiten = katalog()["felder"]
+        for klasse, kraefte in (("knick", ["N_{Ed,x}", "M_{Ed,1,x}"]), ("qaknick", ["N_{Ed}", "M_{Ed,1}"])):
+            with self.subTest(klasse=klasse):
+                spalten = self.spalten(klasse)
+                self.assertEqual([f["feld"] for f in spalten], ["N_Ed", "M_Ed_1", "laenge", "knicklaenge"])
+                self.assertEqual([[f["zeichen"], einheiten[klasse][f["feld"]]["einheit"]] for f in spalten],
+                                 [[kraefte[0], "kN"], [kraefte[1], "kNm"], ["l", "m"], ["l_{cr}", "m"]])
+                self.assertEqual([f["schritt"] for f in spalten], [50, 10, 0.5, 0.5])
+
+    def test_die_titel(self):
+        """Wie die Maske sie zusammensetzt (`spaltentitel` in bausteine.js)."""
+        einheiten = katalog()["felder"]
+        hoehe = ("Höhe des Druckglieds in m – bei mehreren übereinander die ganze; sie bestimmt "
+                 "die Schiefstellung")
+        for klasse, erwartet in (
+                ("knick", ["Druckkraft in kN – negativ, in x-Richtung",
+                           "Moment 1. Ordnung in kNm – um die y-Achse (Tragrichtung x)", hoehe, "Knicklänge in m"]),
+                ("qaknick", ["Druckkraft in kN – negativ", "Moment 1. Ordnung in kNm – es zieht die gewählte Seite",
+                             hoehe, "Knicklänge in m"])):
+            with self.subTest(klasse=klasse):
+                titel = [" – ".join(filter(None, [f"{f['beschreibung']} in "
+                                                  f"{einheiten[klasse][f['feld']]['einheit']}", f["hinweis"]]))
+                         for f in self.spalten(klasse)]
+                self.assertEqual(titel, erwartet)
+
+    def test_einheit_des_feldes_und_kein_leer(self):
+        """Eine Länge null gibt es nicht: eine geleerte Zahl behält ihren Wert."""
+        felder = {f.name: f for f in dataclasses.fields(KnickEintrag)}
+        for gruppen in (KNICKSPALTEN, QAKNICKSPALTEN):
+            for spalte in gruppen[0].felder():
+                with self.subTest(feld=spalte.kurz):
+                    self.assertEqual(spalte.einheit, felder[spalte.kurz].metadata["bereich"].einheit)
+                    self.assertIsNone(spalte.leer)
 
 
 if __name__ == "__main__":

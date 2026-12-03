@@ -52,7 +52,7 @@ from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.projekt.eintraege import (
     HAEUFIG_ANTEIL, QUASISTAENDIG_ANTEIL, Beschreibung, Gebrauchsliste, Gebrauchswahl,
     JeMaterial, KnickEintrag, Querschnittsangaben, SpannungsfallEintrag, groesste_neigung,
-    kleinste_neigung, spannungsfallnamen,
+    kleinste_neigung, knickspalten, spannungsfallnamen,
 )
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.core.einheiten import MM, MM2, N_PRO_MM2, M
@@ -270,6 +270,10 @@ class QAKnickEintrag(KnickEintrag):
     """
 
     richtung: Zugseite = Zugseite.UNTEN
+
+
+#: Die Spalten eines Knickfalls hier: das Moment zieht die gewaehlte Zugseite.
+QAKNICKSPALTEN = knickspalten(richtung="", druck="negativ", moment="es zieht die gewählte Seite")
 
 
 @dataclass

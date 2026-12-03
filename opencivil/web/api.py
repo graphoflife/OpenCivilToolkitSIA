@@ -56,7 +56,8 @@ from opencivil.projekt.projekt import APPLISTEN, Projekt
 from opencivil.projekt.qa_lastfaelle import (
     GEBRAUCHSSPALTEN, LASTFALLSPALTEN, QAGebrauchsfallEintrag, QALastfallEintrag,
 )
-from opencivil.projekt.querschnittsanalyse import SCHNITTE
+from opencivil.projekt.eintraege import KNICKSPALTEN, KnickEintrag
+from opencivil.projekt.querschnittsanalyse import QAKNICKSPALTEN, SCHNITTE, QAKnickEintrag
 from opencivil.projekt.stabilitaet import SPALTEN as STABSPALTEN, QAStabilitaetEintrag
 from opencivil.querschnitt.bauweise import BEWEHRT
 from opencivil.querschnitt import profilblech
@@ -235,6 +236,8 @@ def _vorgaben() -> Dict[str, List[dict]]:
                                  (FachwerkmodellEintrag, fachwerkverfahren.VORGABEN),
                                  (MauerwerkEintrag, mauerwerkswand.VORGABEN),
                                  (BoeschungEintrag, boeschungswerk.VORGABEN),
+                                 (KnickEintrag, KNICKSPALTEN),
+                                 (QAKnickEintrag, QAKNICKSPALTEN),
                                  (QAStabilitaetEintrag, STABSPALTEN),
                                  (QALastfallEintrag, LASTFALLSPALTEN),
                                  (QAGebrauchsfallEintrag, GEBRAUCHSSPALTEN))}

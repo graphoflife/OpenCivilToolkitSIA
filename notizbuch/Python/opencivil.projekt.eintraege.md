@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ff448f57056
+erzeugt: c134b79c2f77
 art: modul
 tags: [modul]
 ---
@@ -296,6 +296,21 @@ in y waere die Breite der Platte die Laenge.
 - `laenge: float = bereich(3.0, heisst='Höhe des Druckglieds', einheit=M, ueber=0.0)` – Hoehe des Druckglieds in m, bei mehreren uebereinander ihre ganze Hoehe (SIA 262:2025, 4.1.3.2.3) – sie bestimmt die Schiefstellung. Bis 2026-11-14 hiess sie Systemlaenge; bis 2026-10-16 rechnete eine Laenge von null und hiess «erfuellt».
 - `knicklaenge: float = bereich(3.0, heisst='Knicklänge', einheit=M, ueber=0.0)` – Knicklaenge in m.
 - `aktiv: bool = True` – Ob der Fall gerechnet wird. Ausgeschaltet bleibt er stehen – eine geloeschte Zeile muesste man neu eintippen, um sie wieder anzusehen.
+
+### knickspalten
+
+```python
+def knickspalten(*, richtung: str, druck: str, moment: str) -> Tuple[Gruppe, ...]
+```
+
+Die Spalten eines Knickfalls ([[opencivil.projekt.eintraege#KnickEintrag|KnickEintrag]]) als Gruppe der
+Maske: Druckkraft, Moment 1. Ordnung, Hoehe und Knicklaenge, mit
+Zeichen, Schritt und Titel, in der Einheit ihres Feldes. `richtung`
+haengt an die Zeichen der Kraefte («,x» bei der Platte), `druck` und
+`moment` sagen hinter N und M, wie sie gemeint sind. Eine Zahl, die man
+leert, behaelt ihren Wert: eine Laenge null gibt es nicht. Bis
+2026-12-03 standen die Spalten in `plattenkapitel.js` und
+`querschnittsanalyse.js`.
 
 ### VerformungsfallEintrag
 
@@ -623,12 +638,14 @@ Eine zu pruefende Schnittgroessenkombination.
 
 ## Konstanten
 
+- `KNICKSPALTEN = knickspalten(richtung=',x', druck='negativ, in x-Richtung', moment='u…` – Die Spalten eines Knickfalls der Platte: nur in x – siehe [[opencivil.projekt.eintraege#KnickEintrag|KnickEintrag]].
 - `HAEUFIG_ANTEIL = 70.0` – Anteil der Tragsicherheitseinwirkungen, der als haeufiger Lastfall gilt – in Prozent, wie die Maske ihn zeigt. Eine Vorgabe, einstellbar je Platte.
 - `QUASISTAENDIG_ANTEIL = 60.0` – Dasselbe fuer die quasi-staendigen Lastfaelle.
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.vorgaben]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.biegung_normalkraft]]
@@ -676,3 +693,4 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.projekt.stabilitaet]]
 - [[opencivil.projekt.staebe]]
+- [[opencivil.web.api]]

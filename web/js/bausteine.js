@@ -438,6 +438,15 @@ export function vorgabetitel(f) {
 }
 
 /**
+ * Der Titel einer Spalte von Fällen der Klasse `klasse`: was sie ist, in der
+ * Einheit ihres Feldes, und wie sie gemeint ist -- «Druckkraft in kN –
+ * negativ».
+ */
+export function spaltentitel(klasse, s) {
+  return vorgabetitel({ ...s, beschreibung: `${s.beschreibung} in ${feldangabe(klasse, s.feld).einheit}` });
+}
+
+/**
  * Die Zahl eines Feldes der Vorgaben, die gilt: die des Eintrags -- oder,
  * legen die Wahlen sie fest (`fest`, opencivil/core/vorgaben.py), ihre
  * Grenze, etwa η_a aus der Grundlage eines Pfahls.

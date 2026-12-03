@@ -7,6 +7,30 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Die Spalten eines Knickfalls kommen aus dem Kern
+
+Welche Zahlen ein Knickfall zeigt – N_Ed, M_Ed,1, l und l_cr –, mit
+Zeichen, Schritt und Titel, stand in der Oberfläche: bei der Platte in
+`plattenkapitel.js`, bei der Querschnittsanalyse in
+`querschnittsanalyse.js` (Benutzer, 2026-12-03: «Nur die Knickfälle»).
+Jetzt nennt sie der Kern, wie seit dem Morgen die eines Lastfalls.
+
+- **Beide auf einmal:** Gewünscht war die Querschnittsanalyse. Ihr
+  Knickfall und der der Platte laufen aber durch dieselbe Maske
+  (`knickInhalt` in `nachweise.js`); nur einer aus dem Kern hätte zwei
+  Wege für dieselbe Sache gelassen. `knickspalten` in
+  `projekt/eintraege.py` baut sie, mit «,x» an den Zeichen der Platte
+  (`KNICKSPALTEN`) und der Zugseite bei der Analyse (`QAKNICKSPALTEN`).
+- **Zu sehen** ist dasselbe, bis auf zwei Satzzeichen in Titeln, weil
+  jetzt eine Regel sie setzt («Beschreibung in Einheit – Hinweis»,
+  `spaltentitel` in `bausteine.js`, vorher in `querschnittsanalyse.js`):
+  «Moment 1. Ordnung in kNm – um die y-Achse (Tragrichtung x)» statt
+  mit Komma, und «Höhe des Druckglieds in m – bei mehreren übereinander
+  die ganze; sie bestimmt die Schiefstellung».
+- **Geprüft** im Browser an «Jeder Nachweis einmal»: dieselben Köpfe bei
+  der Platte «Decke» und der Analyse «Stütze», der Pfeil an N_Ed ändert
+  um 50 kN.
+
 ## 2026-12-03 · Der Speicher fasst das ganze Projekt
 
 Der Dienst merkt sich je Bauteil sein Ergebnis bis zur nächsten Rechnung,

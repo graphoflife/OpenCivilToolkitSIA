@@ -16,11 +16,14 @@ und steht in [[Entwicklung]]. Die übrigen Einträge bleiben offen, bis er
 die Liste gelesen hat (Benutzer, 2026-12-03) – erst dann gelten ihre
 Vorschläge.
 
-- [ ] **Knicken im Stahlbeton: die Spalten in den Kern?** Kopf und Titel
+- [x] **Knicken im Stahlbeton: die Spalten in den Kern?** Kopf und Titel
       eines Knickfalls der Querschnittsanalyse (N_Ed, M_Ed,1, l, l_cr)
       stehen noch in `querschnittsanalyse.js` (`knick`), wie bis
       2026-12-03 die eines Lastfalls. Vorschlag: gleich umziehen wie diese
       (`opencivil/projekt/qa_lastfaelle.py`). Vorläufig unverändert.
+      Erledigt (2026-12-03), so gewünscht: `knickspalten` in
+      `projekt/eintraege.py` nennt sie, für die Platte und die Analyse –
+      beide liefen durch dieselbe Maske. Zwei Titel ändern ein Satzzeichen.
 - [ ] **App-Kacheln: kürzere Namen?** In den kleineren Kacheln braucht
       «Querschnittsanalyse» drei Zeilen («Quer-schnitts-analyse»), die
       anderen höchstens zwei. Vorschlag: so lassen, die Reihe ist nur so
@@ -361,7 +364,7 @@ Vorschläge.
       Stufe entlang, an der eine Leiste ansetzen könnte; ein Hinweis sagt,
       dass das Werkzeug dort keine vorschlägt. Vorschlag: so lassen, bis
       jemand es braucht. Vorläufig: so.
-- [ ] **Ein Feld fragt den Kern: auch anderswo?** Seit 2026-12-03 fragen
+- [x] **Ein Feld fragt den Kern: auch anderswo?** Seit 2026-12-03 fragen
       die Dicken des Durchstanzens – die der Platte und die eines Bereichs
       – den Kern, bevor sie eine Zahl nehmen, und weisen eine zu dünne
       Platte ab (`fragt` am Feld, Dienst `eintrag_pruefen`). Dieselbe Frage
@@ -369,7 +372,8 @@ Vorschläge.
       Platte in der App «Platten», die ihre Überdeckungen fassen muss. Die
       Dicke für den nächsten Bereich fragt nicht: einen Bereich gibt es da
       noch nicht. Vorschlag: so lassen, bis es jemand vermisst. Vorläufig:
-      so.
+      so. Entschieden (2026-12-03): so lassen, bis es jemand vermisst
+      (Benutzer: «Nur die Knickfälle»).
 - [x] **Rot, was falsch ist: die übrigen Regeln.** Seit 2026-12-03 kann
       ein Fehler sagen, dass sich der Eintrag widerspricht und nicht nur
       etwas fehlt (`ProjektFehler(…, falsch=True)`); dann steht «Nichts zu

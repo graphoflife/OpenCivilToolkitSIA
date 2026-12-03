@@ -1,5 +1,5 @@
 ---
-erzeugt: b9d1d162cee1
+erzeugt: 66b06e12f525
 art: modul
 tags: [modul]
 ---
@@ -603,6 +603,7 @@ Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 ## Konstanten
 
 - `SCHNITTE = range(1, 9)` – Schnitte eines Buegels durch eine Schubwand: so viele Schenkel kreuzen sie.
+- `QAKNICKSPALTEN = knickspalten(richtung='', druck='negativ', moment='es zieht die gewäh…` – Die Spalten eines Knickfalls hier: das Moment zieht die gewaehlte Zugseite.
 
 ## Braucht
 
