@@ -39,6 +39,10 @@ Am selben Tag, je mit eigenem Commit: die farbigen Linien unter der
 Kopfleiste sind weg (eine blaue über die ganze Breite und je Tafel eine
 graue, kupferne und blaue). Der Stand der Rechnung, etwa «2 Nachweise nicht
 erfüllt …», steht jetzt links neben «Rechnen», in höchstens drei Zeilen.
+Im Zeichenfenster stehen Rückgängig, Wiederholen, Alles zeigen und
+Vollbild in einer eigenen Gruppe oben rechts, so hoch wie ein Werkzeug und
+in Petrol (`--ansicht`); zu viele Werkzeuge brechen nur links um. In einem
+Fenster unter 520 px Breite stehen die vier zu zweit übereinander.
 
 ## 2026-12-03 · Die Spalten eines Knickfalls kommen aus dem Kern
 

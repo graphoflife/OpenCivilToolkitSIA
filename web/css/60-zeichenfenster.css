@@ -75,10 +75,17 @@
   container: cad / inline-size;
 }
 
-/* Oben wenige Knöpfe: zeichnen, zurück, alles zeigen, Vollbild. */
+/* Oben links die Werkzeuge, oben rechts Rückgängig, Wiederholen, Alles
+   zeigen und Vollbild. Passen die Werkzeuge nicht in eine Zeile, brechen nur
+   sie um; die vier bleiben oben rechts (Benutzer, 2026-12-03). Ein Werkzeug
+   mit einem Wort in einer Zeile ist so hoch wie die vier. */
 .cad-knoepfe {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
+  --cad-knopfhoehe: 40px;
+  display: flex; align-items: flex-start; gap: 6px;
   padding: 4px 5px; background: var(--flaeche-2); border-bottom: 1px solid var(--rand);
+}
+.cad-werkzeuge {
+  flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
 }
 .cad-knopf {
   display: inline-flex; align-items: center; gap: 4px;
@@ -94,7 +101,8 @@
    Ansicht in einer Zeile. */
 .cad-knopf .sinnbild { width: 17px; height: 17px; flex: none; stroke-width: 1.8; }
 .cad-knopf.ist-gross {
-  flex-direction: column; gap: 1px; min-width: 60px; padding: 3px 5px 2px; font-size: 10.5px;
+  flex-direction: column; justify-content: center; gap: 1px;
+  min-width: 60px; min-height: var(--cad-knopfhoehe); padding: 3px 5px 2px; font-size: 10.5px;
 }
 .cad-knopf.ist-gross .sinnbild { width: 20px; height: 20px; }
 /* Ein langer Name bricht in zwei Zeilen, an einem Leerzeichen oder einem
@@ -102,7 +110,6 @@
 .cad-knopf.ist-gross .cad-text {
   max-width: 13ch; white-space: normal; text-align: center; hyphens: manual; line-height: 1.15;
 }
-.cad-luecke { flex: 1; }
 /* Im Raum die Ansichten: 3D, x-y, x-z, y-z. */
 .cad-ansichten { display: inline-flex; align-self: center; margin-left: 4px; }
 .cad-ansichten .schalter { min-height: 24px; }
@@ -110,11 +117,26 @@
 /* «x-y» bricht sonst am Bindestrich um, wo es eng wird -- auch in der
    Wahl der Arbeitsebene in der Seitenleiste. */
 .cad-wahl .schalter-halb { white-space: nowrap; }
-/* Rückgängig, Wiederholen, Alles zeigen und Vollbild: klein, zu zweit
-   übereinander -- was sie tun, sagt ihr Titel. */
-.cad-ansicht { display: grid; grid-template-columns: repeat(2, auto); gap: 1px 2px; }
-.cad-ansicht .cad-knopf { padding: 1px 4px; }
-.cad-ansicht .sinnbild { width: 15px; height: 15px; }
+/* Rückgängig, Wiederholen, Alles zeigen und Vollbild: nur ihr Zeichen, so
+   gross wie das eines Werkzeugs, in einem Quadrat von dessen Höhe -- was sie
+   tun, sagt ihr Titel. Ihr Petrol hebt sie von den Werkzeugen ab: sie
+   zeichnen nichts. Ist das Fenster schmal, etwa auf dem Handy, stehen sie zu
+   zweit übereinander, damit den Werkzeugen Platz bleibt. */
+.cad-ansicht { flex: none; display: grid; grid-auto-flow: column; gap: 2px; }
+.cad-ansicht .cad-knopf {
+  justify-content: center; width: var(--cad-knopfhoehe); height: var(--cad-knopfhoehe); padding: 0;
+  border-color: color-mix(in srgb, var(--ansicht) 35%, transparent);
+  background: var(--ansicht-hell); color: var(--ansicht-tief);
+}
+.cad-ansicht .cad-knopf:hover:not(:disabled) {
+  border-color: var(--ansicht); background: color-mix(in srgb, var(--ansicht) 14%, var(--ansicht-hell));
+  color: var(--ansicht-tief);
+}
+.cad-ansicht .cad-knopf.ist-an { border-color: var(--ansicht); background: var(--ansicht); color: #fff; }
+.cad-ansicht .sinnbild { width: 20px; height: 20px; }
+@container cad (max-width: 519px) {
+  .cad-ansicht { grid-auto-flow: row; grid-template-columns: repeat(2, auto); }
+}
 
 /* Die Zeichnung und daneben die Seitenleiste mit den Feldern des
    Werkzeugs, der Auswahl oder des Zeigers (Benutzer, 2026-11-27; bis dahin

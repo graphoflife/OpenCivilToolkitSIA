@@ -58,6 +58,13 @@
      Textkasten, Schalter. Dunkel genug, dass man auf einen Blick sieht, wo
      etwas einzugeben ist -- der zarte Rand davor ging auf Weiss unter. */
   --eingabe-rand: #7a93c0;
+  /* Was die Ansicht steuert, statt zu zeichnen -- Rückgängig, Wiederholen,
+     Alles zeigen und Vollbild oben rechts im Zeichenfenster: Petrol, damit
+     es sich von den blauen Werkzeugen abhebt (Benutzer, 2026-12-03).
+     Kräftig unter weisser Schrift, tief als Schrift auf dem hellen Grund. */
+  --ansicht:      #0e7c86;
+  --ansicht-tief: #0b5e66;
+  --ansicht-hell: #e3f3f4;
 
   --gut:          #16794a;
   --gut-hell:     #e4f4ec;
@@ -290,6 +297,9 @@
     --blau-leiste:  #12325c;
     --blau-zart:    #121a26;
     --eingabe-rand: #4b6795;
+    --ansicht:      #0e7c86;
+    --ansicht-tief: #5cc8d0;
+    --ansicht-hell: #12292d;
 
     --gut:          #3fb37a;
     --gut-hell:     #11271c;

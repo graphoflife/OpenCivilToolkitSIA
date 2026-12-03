@@ -478,8 +478,9 @@ function leisteBauen(a) {
     k.dataset.werkzeug = w.name;
     return k;
   });
-  // Rückgängig und die Ansicht nur als Zeichen, zu zweit übereinander: so
-  // stehen die Werkzeuge mit ihren Wörtern in einer Zeile.
+  // Rückgängig und die Ansicht nur als Zeichen, rechts in einer eigenen
+  // Gruppe: zu viele Werkzeuge für eine Zeile brechen links um, die Gruppe
+  // bleibt oben rechts (Benutzer, 2026-12-03).
   const rueck = knopf('cad-rueckgaengig', '', 'Rückgängig (Strg+Z)', () => zurueck(a));
   const vor = knopf('cad-wiederholen', '', 'Wiederholen (Strg+Y)', () => vorwaerts(a));
   const alles = knopf('cad-alles', '', 'Alles zeigen (F)', () => allesZeigen(a));
@@ -491,7 +492,7 @@ function leisteBauen(a) {
   // Wahl des Lastfalls. Sie füllt es selbst, so oft sich etwas ändert.
   const zusatz = a.adapter.leisteZusatz?.(a) || null;
   return [
-    ...werkzeuge, zusatz, ansichten?.knoten, el('span.cad-luecke'),
+    el('div.cad-werkzeuge', {}, [...werkzeuge, zusatz, ansichten?.knoten]),
     el('div.cad-ansicht', {}, [rueck, vor, alles, gross]),
   ];
 }

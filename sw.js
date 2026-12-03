@@ -44,12 +44,12 @@ const VORRAT = {
     "web/favicon.svg"
   ],
   "dateien": [
-    "web/css/10-grundlage.css?v=c0f97a2aecae",
+    "web/css/10-grundlage.css?v=8f108aa44efd",
     "web/css/20-seite.css?v=c1e6482071bb",
     "web/css/30-eingaben.css?v=f3b79f8f03c1",
     "web/css/40-bericht.css?v=58e5c65fafcd",
     "web/css/50-schmal.css?v=fd221b20ca93",
-    "web/css/60-zeichenfenster.css?v=c049f349c020",
+    "web/css/60-zeichenfenster.css?v=db90813cf4c3",
     "web/css/70-notizbuch.css?v=573f05bdf891",
     "web/css/80-skizzen.css?v=6edad3badb43",
     "web/css/90-python.css?v=bec24d055c16",
@@ -79,7 +79,7 @@ const VORRAT = {
     "web/js/cad_auswahl.js?v=3a4dbb892982",
     "web/js/cad_befehle.js?v=45df1834edf8",
     "web/js/cad_eingabe.js?v=66c000c875b7",
-    "web/js/cad_fenster.js?v=e5f5259d72f4",
+    "web/js/cad_fenster.js?v=6b6725688c9c",
     "web/js/cad_modell.js?v=19a8ce37ff81",
     "web/js/cad_palette.js?v=a239cc396576",
     "web/js/cad_raum.js?v=38dacdb9ed9b",
