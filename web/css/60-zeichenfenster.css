@@ -314,9 +314,9 @@
    Stahl rot, Schubwände gelb (2026-10-24); gewählt blau, eine Meldung rot.
    Was beim Zeichnen hilft -- Fang, Mitte, die gewählte Kante --, ist
    orange. */
-.cad-raster-fein { stroke: #f0f2f6; stroke-width: 1; }
-.cad-raster-grob { stroke: #e0e5ec; stroke-width: 1; }
-.cad-achse { stroke: #b9c3d1; stroke-width: 1; }
+.cad-raster-fein { stroke: var(--raster-fein); stroke-width: 1; }
+.cad-raster-grob { stroke: var(--raster-grob); stroke-width: 1; }
+.cad-achse { stroke: var(--achse); stroke-width: 1; }
 .cad-achstext { font-size: 11px; font-weight: 600; fill: var(--schrift-zart); }
 /* Im Raum unten links die Achsen, wie sie im Bild liegen. */
 .cad-achsenpfeil { stroke: var(--schrift-matt); stroke-width: 1.4; }
@@ -452,7 +452,7 @@
   border: 1px solid var(--schlecht); border-left-width: 4px; border-radius: 5px;
   background: var(--schlecht-hell); color: var(--schlecht); cursor: pointer;
 }
-.qa-meldung:hover { background: #fbd9d6; }
+.qa-meldung:hover { background: var(--schlecht-mittel); }
 .qa-meldung.ist-hinweis { border-color: var(--rand-stark); background: var(--flaeche-2); color: var(--schrift-matt); }
 /* Zwei Spalten -- A, y_S, z_S und die Trägheitsmomente --, die Ziffern
    rechtsbündig untereinander. */

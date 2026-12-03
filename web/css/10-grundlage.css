@@ -16,6 +16,11 @@
    der Reihenfolge ihrer Nummern ein, und die Reihenfolge gehört zum Stil:
    bei gleicher Spezifität gewinnt, was später steht. Bis 2026-11-20 stand
    alles in einer Datei, stil.css.
+
+   Zwei Darstellungen, hell und dunkel (darstellung.js): jede Farbe steht
+   unten in :root und gleich darunter mit ihrem dunklen Wert. Wer eine Farbe
+   dazunimmt, gibt ihr beide (test_darstellung.py); die Blätter danach
+   nennen keine Farbe, die dunkel anders sein müsste, nur die Namen.
    ========================================================================== */
 
 :root {
@@ -37,6 +42,9 @@
   --schrift:      #16202c;
   --schrift-matt: #56657a;
   --schrift-zart: #8895a8;
+  /* Schrift auf einer hellen, kräftigen Farbe, etwa dem Gelb der y-Richtung:
+     dunkel, auch in der dunklen Darstellung. */
+  --schrift-auf-hell: #16202c;
 
   --blau:         #1f6feb;
   --blau-tief:    #0d4ba8;
@@ -61,6 +69,10 @@
   --haken-gut:      #2f9e44;
   --haken-schlecht: #e5484d;
   --schlecht-hell:#fdeceb;
+  /* Eine rote Meldung unter der Maus: etwas kräftiger als --schlecht-hell. */
+  --schlecht-mittel: #fbd9d6;
+  /* Ein ausgeschalteter Nachweis, der nicht aufginge: leiser als ein Urteil. */
+  --schlecht-still:  #9a6a68;
   --warn:         #8a6100;
   --warn-hell:    #fdf4e0;
   /* Die Sandbox zuoberst in jeder Liste (Benutzer, 2026-11-20): leicht
@@ -94,6 +106,26 @@
   --mat-holz-linie:     #9c6b30;
   --mat-profilblech:       #d9dee6;
   --mat-profilblech-linie: #5b6b80;
+  /* Das Raster im Zeichenfenster, fein und grob, und seine Achsen. */
+  --raster-fein: #f0f2f6;
+  --raster-grob: #e0e5ec;
+  --achse:       #b9c3d1;
+  /* Die Schichten des Baugrunds, je eine eigene helle Fläche: in der
+     Böschung bis zu sechs, in der Setzung zwei im Wechsel. */
+  --boden-0: #f3ead2;
+  --boden-1: #e6dccb;
+  --boden-2: #dfe5d3;
+  --boden-3: #eadbd0;
+  --boden-4: #dde3e9;
+  --boden-5: #e8e0ec;
+  --band-0:  #f4efe4;
+  --band-1:  #e9e2d2;
+  /* Die Fläche unter einer Last in der Setzung, ein Hauch ihrer Farbe. */
+  --lastflaeche: #fbe6dc;
+  /* Ein Stahlpilz und ein Plattenbereich beim Durchstanzen: grau, mit
+     einem dunkleren Rand. */
+  --umriss:         #495057;
+  --umriss-flaeche: #868e96;
   /* Ein Schnitt für den Schubfluss, in keiner Farbe eines Materials (2026-11-27). */
   --schnitt:            #0b7285;
   /* Die Schnitte an den Stufen der Plattenbereiche beim Durchstanzen, der
@@ -111,6 +143,14 @@
   --last:         #c2410c;
   /* Die Lagerkräfte in den Bildern der Schnittkräfte. */
   --lagerkraft:   #16794a;
+  /* Die Verläufe der Schnittkräfte (80-skizzen.css), je Grösse in ihrer
+     Farbe, im Balkensystem, in der Decke und im Pfahl dieselbe; M nimmt
+     --system, w --blau. */
+  --verlauf-n:    #1f5fa8;
+  --verlauf-v:    #0d9488;
+  --verlauf-phi:  #b45309;
+  --verlauf-t:    #7b4fa0;
+  --verlauf-p:    #8a6d3b;
   /* Das Wasser im Baugrund: der Spiegel blau, seine Schrift in der tiefen
      Fassung. */
   --wasser:       #1c7ed6;
@@ -216,6 +256,130 @@
   /* Der Umschalter am unteren Rand -- am Schreibtisch gibt es ihn nicht,
      also nimmt er dort auch keine Hoehe. */
   --wahlhoehe: 0px;
+}
+
+/* Die dunkle Darstellung (Benutzer, 2026-12-03), unter dem Zahnrad gewählt
+   (darstellung.js): dieselben Namen, dunkle Werte. Flächen werden dunkel,
+   Schrift hell; was eine Farbe sagt, bleibt -- Beton grau, Betonstahl
+   kupfer, erfüllt grün --, nur heller, damit es auf dem dunklen Grund zu
+   lesen ist. Ein Material im Bild wird eine dunkle Fläche mit heller Linie.
+   Weisse Schrift auf kräftiger Farbe und die Kopfleiste bleiben, wie sie
+   sind. Nur am Bildschirm: gedruckt wird hell. */
+@media screen {
+  :root[data-darstellung="dunkel"] {
+    color-scheme: dark;
+
+    --grund:        #0d1117;
+    --flaeche:      #161b22;
+    --flaeche-2:    #1c232c;
+    --flaeche-bauteil: #1f2630;
+    --panel:        #10151b;
+    --rand:         #2d3640;
+    --rand-stark:   #46525f;
+    --linie:        #232b35;
+    --schrift:      #d8dee7;
+    --schrift-matt: #9ba7b6;
+    --schrift-zart: #6f7c8c;
+    --schrift-auf-hell: #16202c;
+
+    /* Das Blau bleibt: weisse Schrift darauf, etwa auf «Rechnen», braucht
+       es so tief. Als Schrift steht --blau-tief. */
+    --blau:         #1f6feb;
+    --blau-tief:    #7cb4ff;
+    --blau-hell:    #152a47;
+    --blau-leiste:  #12325c;
+    --blau-zart:    #121a26;
+    --eingabe-rand: #4b6795;
+
+    --gut:          #3fb37a;
+    --gut-hell:     #11271c;
+    --schlecht:     #e5534b;
+    --schlecht-mittel: #4a2224;
+    --schlecht-still:  #c48d8a;
+    --haken-gut:      #2f9e44;
+    --haken-schlecht: #e5484d;
+    --schlecht-hell:#351a1b;
+    --warn:         #d9a93a;
+    --warn-hell:    #2d2410;
+    --sandbox:      #c9a227;
+    --sandbox-rand: #5b4c1e;
+    --sandbox-hell: #282210;
+    --sandbox-tief: #e6c65e;
+
+    --beton:        #8d98a5;
+    --stahl:        #d27a42;
+    --mat-beton:          #3a424d;
+    --mat-stahl:          #74383b;
+    --mat-stahl-linie:    #ea8c8e;
+    --mat-wand:           #5a4c1d;
+    --mat-wand-linie:     #dcb53c;
+    --mat-baustahl:       #233f5e;
+    --mat-baustahl-linie: #7db1e8;
+    --mat-spannstahl:       #4a2f57;
+    --mat-spannstahl-linie: #c690e2;
+    --mat-holz:           #51402b;
+    --mat-holz-linie:     #d3a468;
+    --mat-profilblech:       #343c48;
+    --mat-profilblech-linie: #9daabb;
+    --raster-fein: #1b222b;
+    --raster-grob: #262e38;
+    --achse:       #4c5968;
+    --boden-0: #39331f;
+    --boden-1: #3a3127;
+    --boden-2: #2e3727;
+    --boden-3: #3b2d26;
+    --boden-4: #2a333c;
+    --boden-5: #342c3a;
+    --band-0:  #2e2a20;
+    --band-1:  #39331f;
+    --lastflaeche: #3d2518;
+    --umriss:         #adb5bd;
+    --umriss-flaeche: #868e96;
+    --schnitt:            #2bbfd4;
+    --stufe-0:            #51cf66;
+    --stufe-1:            #3bc9db;
+    --stufe-2:            #e0915f;
+    --weg:                #4dabf7;
+    --analyse:      #2ec4b6;
+    --system:       #9b7bfa;
+    --last:         #f2814a;
+    --lagerkraft:   #3fb37a;
+    --verlauf-n:    #64a3ec;
+    --verlauf-v:    #2ec4b6;
+    --verlauf-phi:  #e8913f;
+    --verlauf-t:    #b58ddb;
+    --verlauf-p:    #cba76c;
+    --wasser:       #4dabf7;
+    --wasser-tief:  #74c0fc;
+
+    --richtung-x:      #f76707;
+    --richtung-x-hell: #3a2313;
+    --richtung-x-tief: #ff9548;
+    --richtung-y:      #eab308;
+    --richtung-y-hell: #342b0b;
+    --richtung-y-tief: #f2c94c;
+    --beide:        #8b5cf6;
+    --beide-tief:   #b59dfc;
+    /* Null ist die Platte selbst: das Farbfeld läuft ins Dunkle aus. */
+    --feld-plus:    #e03131;
+    --feld-minus:   #339af0;
+    --feld-null:    #1f2630;
+    --feld-plus-tief:  #ff7070;
+    --feld-minus-tief: #74c0fc;
+    --suchfeld:     #f08c00;
+
+    --widerstand:   #64a3ec;
+    --druck:        #6b93f5;
+    --zug:          #f26b61;
+    --stahl-tief:   #e8a477;
+    --kurve:        #3fb37a;
+    --knicklinie:   #e0a454;
+    --druckdiagonale: #f0924c;
+    --reihe: #1f77b4 #ff7f0e #2ca02c #d62728 #9467bd #8c564b #e377c2 #7f7f7f #bcbd22 #17becf;
+
+    --unterakzent:  #4f6079;
+    --schatten:     0 1px 2px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35);
+  }
 }
 
 /* Die Schrift: JetBrains Mono, mitgeliefert wie KaTeX (web/vendor/), damit

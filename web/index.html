@@ -11,14 +11,14 @@
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
   <script defer src="vendor/katex/katex.min.js"></script>
   <!-- Versionsmarken: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-  <link rel="stylesheet" href="./css/10-grundlage.css?v=f496fbc524e7">
+  <link rel="stylesheet" href="./css/10-grundlage.css?v=c0f97a2aecae">
   <link rel="stylesheet" href="./css/20-seite.css?v=c1e6482071bb">
-  <link rel="stylesheet" href="./css/30-eingaben.css?v=5d4fb20d7583">
-  <link rel="stylesheet" href="./css/40-bericht.css?v=8270c127ad8d">
+  <link rel="stylesheet" href="./css/30-eingaben.css?v=f3b79f8f03c1">
+  <link rel="stylesheet" href="./css/40-bericht.css?v=58e5c65fafcd">
   <link rel="stylesheet" href="./css/50-schmal.css?v=fd221b20ca93">
-  <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=18dff570cd78">
+  <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=c049f349c020">
   <link rel="stylesheet" href="./css/70-notizbuch.css?v=573f05bdf891">
-  <link rel="stylesheet" href="./css/80-skizzen.css?v=419eb97c753a">
+  <link rel="stylesheet" href="./css/80-skizzen.css?v=6edad3badb43">
   <link rel="stylesheet" href="./css/90-python.css?v=bec24d055c16">
   <script type="importmap">
   {
@@ -54,6 +54,7 @@
       "./js/cad_palette.js": "./js/cad_palette.js?v=a239cc396576",
       "./js/cad_raum.js": "./js/cad_raum.js?v=38dacdb9ed9b",
       "./js/cad_verlauf.js": "./js/cad_verlauf.js?v=7603b772b8be",
+      "./js/darstellung.js": "./js/darstellung.js?v=23b2a92f2ce4",
       "./js/decke.js": "./js/decke.js?v=377205fc7b1f",
       "./js/diagramm.js": "./js/diagramm.js?v=058655bb856a",
       "./js/dk_eigenschaften.js": "./js/dk_eigenschaften.js?v=9c82c8dcdeed",
@@ -69,7 +70,7 @@
       "./js/eb_verlauf.js": "./js/eb_verlauf.js?v=99d04e28147b",
       "./js/eb_zeichnung.js": "./js/eb_zeichnung.js?v=ee4e558053b0",
       "./js/editor.js": "./js/editor.js?v=97f3abad7a0d",
-      "./js/einstellungen.js": "./js/einstellungen.js?v=780d2d359a44",
+      "./js/einstellungen.js": "./js/einstellungen.js?v=ae5306c23d34",
       "./js/erdbeben.js": "./js/erdbeben.js?v=4c32355702da",
       "./js/fachwerkmodell.js": "./js/fachwerkmodell.js?v=4c5601a04d23",
       "./js/faelle.js": "./js/faelle.js?v=885d9e2cebcf",
@@ -216,9 +217,11 @@
     </button>
   </div>
 
-  <!-- Das Zahnrad: was selten gebraucht wird, etwa alles zurücksetzen (einstellungen.js). -->
+  <!-- Das Zahnrad: was selten gebraucht wird -- hell oder dunkel, alles
+       zurücksetzen (einstellungen.js). -->
   <button id="btn-einstellungen" class="knopf kopf-einstellungen" type="button"
-          title="Einstellungen – etwa alles im Browser zurücksetzen" aria-label="Einstellungen"></button>
+          title="Einstellungen – hell oder dunkel, alles im Browser zurücksetzen"
+          aria-label="Einstellungen"></button>
 </header>
 
 <main class="raster" id="raster">

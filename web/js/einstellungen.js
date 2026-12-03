@@ -3,11 +3,15 @@
  *
  * Was selten gebraucht wird und nicht aus Versehen geschehen soll, steht
  * hinter dem Zahnrad, in einem Fenster über der ganzen Seite -- nicht offen
- * in der Kopfleiste (Benutzer, 2026-11-22). Heute ist es eines: alles
- * zurücksetzen, was die Seite im Browser abgelegt hat
- * (`allesZuruecksetzen`, ablage.js). Das Fenster sagt, was dabei weggeht,
- * mit den Namen der Projekte; wer etwas behalten will, speichert es im
- * selben Fenster als Datei. Zurückgesetzt wird erst nach einer Rückfrage.
+ * in der Kopfleiste (Benutzer, 2026-11-22). Heute sind es zwei Dinge:
+ *
+ *   1. Die Darstellung, hell oder dunkel (darstellung.js; Benutzer,
+ *      2026-12-03).
+ *   2. Alles zurücksetzen, was die Seite im Browser abgelegt hat
+ *      (`allesZuruecksetzen`, ablage.js). Das Fenster sagt, was dabei
+ *      weggeht, mit den Namen der Projekte; wer etwas behalten will,
+ *      speichert es im selben Fenster als Datei. Zurückgesetzt wird erst
+ *      nach einer Rückfrage.
  *
  * Das Fenster braucht den Kern nicht: es geht auch auf, wenn er nicht
  * startet -- gerade dann kann ein Neubeginn helfen.
@@ -16,8 +20,10 @@
 import { el, undListe } from './dom.js';
 import { dialogFenster, rueckfrage } from './fenster.js';
 import { allesZuruecksetzen, gerettete } from './ablage.js';
+import { zweiSchalter } from './bausteine.js';
+import { darstellung, darstellungWaehlen } from './darstellung.js';
 import { sinnbild } from './sinnbilder.js';
-import { zustand } from './zustand.js';
+import { aendern, zustand } from './zustand.js';
 
 /**
  * @param knopf      das Zahnrad in der Kopfleiste
@@ -34,6 +40,10 @@ function einstellungenZeigen(speichern) {
     zeichen: 'einstellungen',
     klasse: '.einstellungen',
     inhalt: (schliessen) => [
+      el('h3', { text: 'Darstellung' }),
+      el('p', { text: 'Die Seite hell oder dunkel. Die Wahl bleibt in diesem Browser, '
+        + 'bis du sie änderst.' }),
+      darstellungWahl(),
       el('h3', { text: 'Alles zurücksetzen' }),
       el('p', { text: wasWeggeht() }),
       el('p', {
@@ -61,6 +71,32 @@ function einstellungenZeigen(speichern) {
 }
 
 /**
+ * Hell oder dunkel: ein Schalter, der nach jedem Umschalten neu steht. Mit
+ * ihm zeichnet die ganze Seite neu -- die Diagramme lesen ihre Farben beim
+ * Zeichnen aus dem Stil (`stilfarbe`, dom.js) und behielten sonst die alten.
+ */
+function darstellungWahl() {
+  const platz = el('div.einstellungen-knoepfe');
+  const schalterZeigen = () => {
+    const schalter = zweiSchalter({
+      stellungen: [['hell', 'hell'], ['dunkel', 'dunkel']],
+      gewaehlt: darstellung(),
+      titel: 'Die Seite hell oder dunkel – Klicken schaltet um',
+      setzen: (wert) => {
+        darstellungWaehlen(wert);
+        schalterZeigen().focus();
+        // Ohne Kern ist noch nichts gezeichnet, was seine Farben festhält.
+        if (zustand.mappe) aendern();
+      },
+    });
+    platz.replaceChildren(schalter);
+    return schalter;
+  };
+  schalterZeigen();
+  return platz;
+}
+
+/**
  * Was weggeht, mit Namen: «die 2 Projekte «Wohnhaus» und «Halle» mit ihren
  * Sandboxen, einen aufbewahrten Stand und …».
  */
@@ -74,9 +110,9 @@ function wasWeggeht() {
   if (n === 1) aufbewahrt = ', einen aufbewahrten Stand';
   else if (n) aufbewahrt = `, ${n} aufbewahrte Stände`;
   return `Löscht alles, was diese Seite in deinem Browser abgelegt hat: ${projekte}${aufbewahrt} `
-    + 'und die Einstellungen der Oberfläche, etwa wo die Werkzeuge im Zeichenfenster stehen '
-    + 'und welche Bereiche zugeklappt sind. Danach beginnt die Seite wie beim ersten Besuch, '
-    + 'mit dem Beispiel.';
+    + 'und die Einstellungen der Oberfläche, etwa die Darstellung, wo die Werkzeuge im '
+    + 'Zeichenfenster stehen und welche Bereiche zugeklappt sind. Danach beginnt die Seite '
+    + 'wie beim ersten Besuch, hell und mit dem Beispiel.';
 }
 
 async function zuruecksetzenFragen() {

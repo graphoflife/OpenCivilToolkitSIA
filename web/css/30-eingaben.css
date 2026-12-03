@@ -139,6 +139,7 @@ dialog.dialogfenster .fenster-kopf { top: 0; }
 /* Die Einstellungen hinter dem Zahnrad (einstellungen.js): je Abschnitt ein
    Titel, was er bewirkt, darunter seine Knöpfe. */
 .einstellungen h3 { margin: 0 0 6px; font-size: 13px; }
+.einstellungen h3:not(:first-child) { margin-top: 18px; }
 .einstellungen p { margin: 0 0 10px; font-size: 13px; }
 .einstellungen-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
 /* Der Haftungsausschluss, beim ersten Öffnen und unter «Über» (haftung.js). */
@@ -250,7 +251,7 @@ dialog.dialogfenster.haftung { width: min(560px, calc(100vw - 24px)); }
    wie beim Lastfall. Die Hälfte sagt es selbst, nicht die Karte, in der sie
    steht: sonst färbte eine y-Lage jeden anderen Schalter darin mit. */
 .schalter-halb.ist-x.ist-an     { background: var(--richtung-x); color: #fff; }
-.schalter-halb.ist-y.ist-an     { background: var(--richtung-y); color: var(--schrift); }
+.schalter-halb.ist-y.ist-an     { background: var(--richtung-y); color: var(--schrift-auf-hell); }
 .schalter-halb.ist-beide.ist-an { background: var(--beide); color: #fff; }
 /* Viele Stellungen brechen um, lange stehen untereinander -- je eine Zeile. */
 .schalter.ist-umbruch { flex-wrap: wrap; }

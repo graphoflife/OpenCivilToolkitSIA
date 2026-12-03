@@ -136,13 +136,13 @@
    Balkensystem, im Schnitt durch die Decke und über die Tiefe des Pfahls.
    Fläche, Kurve, Extremwert und Grenze nehmen sie. Bis 2026-11-20 stand
    sie je Grösse und Teil in einer eigenen Regel, 25-mal. */
-.bs-d-n { --verlauf: #1f5fa8; }
-.bs-d-v { --verlauf: #0d9488; }
+.bs-d-n { --verlauf: var(--verlauf-n); }
+.bs-d-v { --verlauf: var(--verlauf-v); }
 .bs-d-m { --verlauf: var(--system); }
-.bs-d-phi { --verlauf: #b45309; }
-.bs-d-t { --verlauf: #7b4fa0; }
+.bs-d-phi { --verlauf: var(--verlauf-phi); }
+.bs-d-t { --verlauf: var(--verlauf-t); }
 .bs-d-w, .pf-d-w { --verlauf: var(--blau); }
-.pf-d-p { --verlauf: #8a6d3b; }
+.pf-d-p { --verlauf: var(--verlauf-p); }
 .bs-d-flaeche { stroke: none; fill: var(--verlauf); fill-opacity: .18; }
 .bs-d-kurve { fill: none; stroke: var(--verlauf); stroke-width: 1.6; }
 .bs-d-verformt { fill: none; stroke: var(--blau); stroke-width: 2; }
@@ -390,12 +390,12 @@
    Farbe, damit zwischen zwei Streifen keine Fuge bleibt; blass, solange sie
    zu einer früheren Zeichnung gehören. Darüber die Linien der Oberkanten. */
 .bo-schicht { stroke-width: .8; stroke-linejoin: round; }
-.bo-schicht.ist-farbe-0 { fill: #f3ead2; stroke: #f3ead2; }
-.bo-schicht.ist-farbe-1 { fill: #e6dccb; stroke: #e6dccb; }
-.bo-schicht.ist-farbe-2 { fill: #dfe5d3; stroke: #dfe5d3; }
-.bo-schicht.ist-farbe-3 { fill: #eadbd0; stroke: #eadbd0; }
-.bo-schicht.ist-farbe-4 { fill: #dde3e9; stroke: #dde3e9; }
-.bo-schicht.ist-farbe-5 { fill: #e8e0ec; stroke: #e8e0ec; }
+.bo-schicht.ist-farbe-0 { fill: var(--boden-0); stroke: var(--boden-0); }
+.bo-schicht.ist-farbe-1 { fill: var(--boden-1); stroke: var(--boden-1); }
+.bo-schicht.ist-farbe-2 { fill: var(--boden-2); stroke: var(--boden-2); }
+.bo-schicht.ist-farbe-3 { fill: var(--boden-3); stroke: var(--boden-3); }
+.bo-schicht.ist-farbe-4 { fill: var(--boden-4); stroke: var(--boden-4); }
+.bo-schicht.ist-farbe-5 { fill: var(--boden-5); stroke: var(--boden-5); }
 .bo-flaechen.ist-alt { opacity: .45; }
 .bo-linie { fill: none; stroke: var(--schrift); stroke-width: 1.6; stroke-linejoin: round; }
 .bo-linie.ist-fehler, .bo-wasser.ist-fehler { stroke: var(--schlecht); }
@@ -533,14 +533,14 @@
    Bausteine -- Text, Pfeile, Masse, Fundament -- teilt sie mit dem
    Grundbruch (gb_skizze.js). */
 .sz-schicht { stroke: none; }
-.sz-schicht-0 { fill: #f4efe4; }
-.sz-schicht-1 { fill: #e9e2d2; }
+.sz-schicht-0 { fill: var(--band-0); }
+.sz-schicht-1 { fill: var(--band-1); }
 .sz-strich { fill: none; stroke: var(--schrift-matt); stroke-width: 1; }
 .sz-name { font-weight: 600; }
 .sz-setzung { fill: var(--schrift); font-weight: 600; }
-.sz-lastflaeche { fill: #fbe6dc; stroke: var(--last); stroke-width: 1.2; }
+.sz-lastflaeche { fill: var(--lastflaeche); stroke: var(--last); stroke-width: 1.2; }
 .sz-lastlinie { fill: none; stroke: var(--last); stroke-width: 3; }
-.sz-flaeche { fill: rgba(112, 72, 232, .10); stroke: none; }
+.sz-flaeche { fill: color-mix(in srgb, var(--system) 10%, transparent); stroke: none; }
 .sz-linie { fill: none; stroke: var(--system); stroke-width: 1.8; }
 .sz-linientext { fill: var(--system); font-size: 12px; }
 .sz-punkt { fill: var(--system); stroke: var(--flaeche); stroke-width: 1.2; }
@@ -580,7 +580,7 @@
    Stab; gestrichelt der Durchmesser nach der Abrostung. */
 .pf-wendel { fill: none; stroke: var(--schrift); }
 .pf-abrostung { fill: none; stroke: var(--flaeche); stroke-width: 1.2; stroke-dasharray: 4 3; }
-.pf-mantel { fill: rgba(112, 72, 232, .14); stroke: var(--system); stroke-width: 1.2; }
+.pf-mantel { fill: color-mix(in srgb, var(--system) 14%, transparent); stroke: var(--system); stroke-width: 1.2; }
 .pf-widerstand { fill: var(--system); font-size: 12px; }
 .pf-spitze .gb-pfeil-schaft { stroke: var(--system); stroke-width: 1.6; }
 .pf-spitze .gb-pfeil-spitze { fill: var(--system); }
@@ -615,13 +615,17 @@
 .ds-anker.ds-nicht { fill: none; stroke: var(--schrift); stroke-width: 1; opacity: .5; }
 .ds-aussen { fill: none; stroke: var(--last); stroke-width: 1.8; stroke-linejoin: round; }
 .ds-aussen-nicht { fill: none; stroke: var(--last); stroke-width: 1.1; stroke-dasharray: 5 4; opacity: .7; }
-.ds-pilzflaeche { fill: rgba(73, 80, 87, .08); stroke: var(--schrift-zart); stroke-width: 1; stroke-dasharray: 3 3; }
-.ds-steg { fill: none; stroke: #495057; stroke-width: 4; stroke-linecap: square; }
+.ds-pilzflaeche {
+  fill: color-mix(in srgb, var(--umriss) 8%, transparent);
+  stroke: var(--schrift-zart); stroke-width: 1; stroke-dasharray: 3 3;
+}
+.ds-steg { fill: none; stroke: var(--umriss); stroke-width: 4; stroke-linecap: square; }
 .ds-pilzschnitt { fill: none; stroke: var(--system); stroke-width: 1.8; stroke-linejoin: round; }
 .ds-pilzschnitt-nicht { fill: none; stroke: var(--system); stroke-width: 1.1; stroke-dasharray: 5 4; opacity: .7; }
 /* Ein Plattenbereich: getönt, ineinander liegende dunkler; oben links Name und Dicke. */
 .ds-bereich {
-  fill: #868e96; fill-opacity: .13; stroke: #495057; stroke-width: 1.2; stroke-linejoin: round;
+  fill: var(--umriss-flaeche); fill-opacity: .13; stroke: var(--umriss); stroke-width: 1.2;
+  stroke-linejoin: round;
 }
 .ds-bereich-text { font-size: 11px; fill: var(--schrift-matt); pointer-events: none; }
 /* Der Schnitt an einer Stufe, je in seiner Farbe; gestrichelt, was nicht zählt. */
@@ -642,7 +646,7 @@
 .ds-kante { fill: none; stroke: var(--schrift); stroke-width: 1.6; }
 .ds-bruch { fill: none; stroke: var(--schrift); stroke-width: 1; stroke-linejoin: round; }
 .ds-achslinie { fill: none; stroke: var(--schrift-matt); stroke-width: 1; stroke-dasharray: 10 3 2 3; }
-.ds-pilz { fill: #868e96; stroke: #495057; stroke-width: 1.2; }
+.ds-pilz { fill: var(--umriss-flaeche); stroke: var(--umriss); stroke-width: 1.2; }
 .ds-zone { fill: var(--system); fill-opacity: .1; stroke: none; }
 .ds-biegestab { fill: none; stroke: var(--mat-stahl-linie); }
 .ds-biegepunkt { fill: var(--mat-stahl-linie); stroke: none; }

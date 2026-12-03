@@ -7,6 +7,39 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-03 · Hell oder dunkel
+
+Unter dem Zahnrad oben rechts steht neu «Darstellung» mit dem Schalter
+[hell | dunkel] (Benutzer, 2026-12-03). Hell bleibt die Vorgabe; die Wahl
+gilt im Browser, bis man sie ändert, und «Alles zurücksetzen» nimmt sie
+mit.
+
+- **Eine Liste, zwei Werte:** Jede Farbe steht in `:root` von
+  `10-grundlage.css` und gleich darunter mit ihrem dunklen Wert, unter
+  `:root[data-darstellung="dunkel"]`. Den Schalter setzt `darstellung.js`
+  an `<html>`. Was eine Farbe sagt, bleibt: Beton grau, Betonstahl
+  kupfer, erfüllt grün, nur heller. Ein Material im Bild wird eine dunkle
+  Fläche mit heller Linie. `test_darstellung.py` verlangt zu jeder Farbe
+  den dunklen Wert; sonst stünde eine helle Fläche still auf dem dunklen
+  Grund.
+- **Feste Farben bekamen Namen:** das Raster des Zeichenfensters, die
+  Verläufe der Schnittkräfte, die Bodenschichten von Böschung und
+  Setzung, Stahlpilz und Plattenbereich, die gedämpfte rote Schrift. Hell
+  sehen sie aus wie vorher. Weisse Schrift auf kräftigen Farben und die
+  Kopfleiste bleiben in beiden Darstellungen.
+- **Neu zeichnen:** Die Diagramme lesen ihre Farben beim Zeichnen
+  (`stilfarbe`) und halten sie im SVG fest. Darum zeichnet das Umschalten
+  die ganze Seite neu.
+- **Nur am Bildschirm:** gedruckt wird hell.
+- **Geprüft** an «Jeder Nachweis einmal», App für App, mit einer Messung
+  des Kontrasts aller Schrift. Gefunden und behoben: die helle Schrift
+  auf dem gelben y-Schalter, jetzt `--schrift-auf-hell`.
+
+Am selben Tag, je mit eigenem Commit: die farbigen Linien unter der
+Kopfleiste sind weg (eine blaue über die ganze Breite und je Tafel eine
+graue, kupferne und blaue). Der Stand der Rechnung, etwa «2 Nachweise nicht
+erfüllt …», steht jetzt links neben «Rechnen», in höchstens drei Zeilen.
+
 ## 2026-12-03 · Die Spalten eines Knickfalls kommen aus dem Kern
 
 Welche Zahlen ein Knickfall zeigt – N_Ed, M_Ed,1, l und l_cr –, mit
