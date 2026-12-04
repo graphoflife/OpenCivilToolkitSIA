@@ -34,15 +34,27 @@ def archiv_mit(dateien):
 class TestErlaubt(unittest.TestCase):
 
     def test_die_erlaubte_datei_steht_fest(self):
-        """Adresse, Name und Prüfsumme passen zueinander; geladen wird nur bei Astral."""
+        """
+        Adresse, Name und Prüfsumme passen zueinander; geladen wird nur bei
+        Astral und, für Windows, bei python.org -- je System genau die Datei,
+        die der Benutzer erlaubt hat.
+        """
+        quellen = {
+            laufzeit.PBS: ("https://github.com/astral-sh/python-build-standalone/releases/download/",
+                           "cpython-{}+"),
+            laufzeit.PYTHON_ORG: ("https://www.python.org/ftp/python/", "python-{}-embed-"),
+        }
+        self.assertEqual(sorted(laufzeit.LAUFZEITEN),
+                         ["linux-x86_64", "mac-arm64", "mac-x86_64", "windows-x86_64"])
         for system, eintrag in laufzeit.LAUFZEITEN.items():
             with self.subTest(system=system):
+                adresse, name = quellen[eintrag.herkunft]
                 self.assertRegex(eintrag.sha256, r"^[0-9a-f]{64}$")
-                self.assertTrue(eintrag.adresse.startswith(
-                    "https://github.com/astral-sh/python-build-standalone/releases/download/"))
+                self.assertTrue(eintrag.adresse.startswith(adresse))
                 self.assertTrue(eintrag.adresse.endswith(eintrag.datei.replace("+", "%2B")))
-                self.assertIn(f"cpython-{eintrag.python}+", eintrag.datei)
+                self.assertIn(name.format(eintrag.python), eintrag.datei)
                 self.assertRegex(eintrag.python, r"^3\.14\.\d+$")
+        self.assertEqual(laufzeit.LAUFZEITEN["windows-x86_64"].herkunft, laufzeit.PYTHON_ORG)
 
     def test_ein_unbekanntes_system(self):
         with self.assertRaisesRegex(laufzeit.LaufzeitFehler, "Für «amiga» ist kein Python"):

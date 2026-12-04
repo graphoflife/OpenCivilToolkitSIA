@@ -36,8 +36,23 @@ Quelle und Grösse. Erlaubt (Benutzer, 2026-12-04): Python 3.14.10 für
 Linux aus python-build-standalone,
 `cpython-3.14.10+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz`,
 36.9 MB, einmal auf diesen Rechner und bei jeder Freigabe auf den
-Linux-Rechner von GitHub (`werkzeug/laufzeit.py`). Noch zu fragen: Python
-für Windows und Mac (Schritt 5, geladen von den Rechnern von GitHub).
+Linux-Rechner von GitHub (`werkzeug/laufzeit.py`). Ebenso erlaubt
+(Benutzer, 2026-12-04, für Schritt 5), je einmal auf diesen Rechner und bei
+jeder Freigabe auf die Rechner von GitHub – eingetragen in
+`werkzeug/laufzeit.py`, auf diesen Rechner geladen am 2026-12-04:
+
+- Windows: `python-3.14.10-embed-amd64.zip` von python.org,
+  <https://www.python.org/ftp/python/3.14.10/python-3.14.10-embed-amd64.zip>,
+  12.6 MB, SHA-256
+  `90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159`;
+- Mac mit Apple-Chip:
+  `cpython-3.14.10+20261201-aarch64-apple-darwin-install_only_stripped.tar.gz`
+  aus python-build-standalone 20261201, 26.9 MB, SHA-256
+  `3106ec6408d5b9ebbb759ca09a1206e5191223d571af57de5fb34fe8c30fa703`;
+- Mac mit Intel:
+  `cpython-3.14.10+20261201-x86_64-apple-darwin-install_only_stripped.tar.gz`,
+  ebenda, 27.1 MB, SHA-256
+  `644e71fbc22f61118444e0efaa3a20ef1d427c4ebe345916acded7f02f44d8ad`.
 
 - [ ] **Die Seite aus dem Zweig `freigabe`,** vor der ersten Freigabe: der
       Benutzer stellt auf GitHub unter Settings → Pages → «Build and
