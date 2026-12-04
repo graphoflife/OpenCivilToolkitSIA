@@ -5,6 +5,38 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Plan vom 2026-12-04: vier Sprachen, eine App, Datenfassungen
+
+Vom Benutzer am 2026-12-04 freigegeben, mit den Empfehlungen: die Seite im
+Netz nur bei einer Freigabe (Zweig `freigabe`), GitHub Actions nur für
+Freigaben, auf Englisch nur Startseite, «KI-Agenten» und Übersicht der
+Bibliothek, und zuerst Datenfassungen, Freigabe und App, danach die
+Sprachen. Ausserdem gilt, was der Plan «selbst festgelegt» nennt, unter
+anderem: Dezimalpunkt in jeder Sprache, die deutsche Fassung ist
+massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
+«nur melden», vorerst ohne Signatur, der Haftungsausschluss sagt weiter
+«Prototyp».
+
+- [ ] 1 Datenfassungen: jede Datei trägt ihre Nummer, alte gehen auf
+- [ ] 2 Fassungen und Freigabe (`opencivil/fassung.py`, Zweig `freigabe`,
+      `.github/workflows/freigabe.yml`)
+- [ ] 3 Die App für Linux (`opencivil/app/`, Python mitgeliefert)
+- [ ] 4 Updates von GitHub
+- [ ] 5 Windows und Mac → **Fassung 1.0**
+- [ ] 6 Sprachen: Gerüst und Lexikon
+- [ ] 7 Oberfläche und Meldungen in vier Sprachen
+- [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.1**
+- [ ] 9 Formelsammlung und Dokumentation auf Englisch → **Fassung 1.2**
+- [ ] 10 Claude live im offenen Fenster → **Fassung 1.3**
+
+Jeder Download braucht vorher die Erlaubnis des Benutzers, mit Datei,
+Quelle und Grösse: Python 3.14 für Linux (Schritt 3), für Windows und Mac
+(Schritt 5, geladen von den Rechnern von GitHub). Für Schritt 2 stellt der
+Benutzer in den Einstellungen des Repos die Quelle der Seite auf den Zweig
+`freigabe` um.
+
+---
+
 ## Fragen an den Benutzer – Plan vom 2026-11-27
 
 Der Benutzer will den Plan vom 2026-11-27 ganz abgearbeitet haben und die
