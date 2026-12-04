@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d92170b099a
+erzeugt: 5bfc9aa7d4f5
 art: modul
 tags: [modul]
 ---
@@ -77,10 +77,11 @@ python3 -m opencivil.web.server --port 8080
 ### bericht_mit_pdf
 
 ```python
-def bericht_mit_pdf(rumpf: dict) -> dienst.Antwort
+def bericht_mit_pdf(rumpf: dict, ordner: Optional[Path]=None) -> dienst.Antwort
 ```
 
-Der Bericht des Dienstes, zusaetzlich auf die Platte gelegt und uebersetzt.
+Der Bericht des Dienstes, zusaetzlich auf die Platte gelegt und uebersetzt
+– in `ordner`, sonst [[opencivil.web.server#Konstanten|AUSGABE_ORDNER]].
 
 Das `.tex` stammt unveraendert aus [[opencivil.web.dienst#bericht|opencivil.web.dienst.bericht]] –
 hier kommt nur dazu, was ein Browser nicht kann.

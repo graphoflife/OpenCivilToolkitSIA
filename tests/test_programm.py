@@ -15,6 +15,7 @@ import sys
 import tempfile
 import threading
 import time
+import types
 import unittest
 import urllib.error
 import urllib.request
@@ -24,6 +25,7 @@ from unittest import mock
 from opencivil.programm import fenster, pfade, starter
 from opencivil.programm.anwesenheit import Anwesenheit
 from opencivil.programm.arbeitsstand import Arbeitsstand
+from opencivil.projekt import Projekt
 from opencivil.projekt.datei import als_text
 from opencivil.projekt.datenfassung import DATENFASSUNG
 
@@ -247,8 +249,8 @@ class TestProgramm(unittest.TestCase):
         self._ordner = tempfile.TemporaryDirectory()
         self.ordner = Path(self._ordner.name)
         anwesenheit = Anwesenheit(warten=0.5, nachlauf=0.3, stille=60)
-        self.arbeitsstand = Arbeitsstand(self.ordner / "Arbeitsstand.json")
-        self.programm = starter.Programm(0, anwesenheit, self.arbeitsstand)
+        self.programm = starter.Programm(0, anwesenheit, dokumente=self.ordner / "Dokumente")
+        self.arbeitsstand = self.programm.arbeitsstand
         self.adresse = self.programm.adresse
         self.enterContext(mock.patch.object(starter, "TAKT_S", 0.05))
         self.enterContext(mock.patch("builtins.print"))
@@ -287,6 +289,18 @@ class TestProgramm(unittest.TestCase):
         self.assertEqual(fragen(self.adresse + "programm/arbeitsstand"),
                          (200, {"roh": als_text(mappe)}))
 
+    def test_ein_bericht_kommt_in_die_dokumente(self):
+        """Nicht in den Ordner des Programms: den ersetzt ein Update."""
+        ohne_tex = types.SimpleNamespace(hat_pdf=False, pdf_pfad=None, maschine="",
+                                         meldung="Kein TeX im Test.")
+        with mock.patch("opencivil.web.server.uebersetze", return_value=ohne_tex):
+            status, antwort = fragen(self.adresse + "api/bericht",
+                                     {"projekt": Projekt.beispiel().als_dict()})
+        self.assertEqual(status, 200)
+        abgelegt = Path(antwort["tex_pfad"])
+        self.assertEqual(abgelegt.parent, self.ordner / "Dokumente" / starter.BERICHTE)
+        self.assertEqual(abgelegt.read_text(encoding="utf-8"), antwort["tex"])
+
     def test_was_nicht_taugt(self):
         status, antwort = fragen(self.adresse + "programm/hier", {"seite": ""})
         self.assertEqual((status, antwort["fehler"]), (400, "Welche Seite? Im Rumpf fehlt «seite»."))
@@ -312,8 +326,7 @@ class TestEndet(unittest.TestCase):
     def test_was_endet_nimmt_nichts_mehr_an(self):
         """Nach dem Ja von «verlassen» bekommt jede Seite und jedes Fenster ein Nein."""
         ordner = self.enterContext(tempfile.TemporaryDirectory())
-        programm = starter.Programm(0, Anwesenheit(warten=0),
-                                    Arbeitsstand(Path(ordner) / "Arbeitsstand.json"))
+        programm = starter.Programm(0, Anwesenheit(warten=0), dokumente=Path(ordner))
         self.addCleanup(programm.server.server_close)
         self.assertTrue(programm.anwesenheit.verlassen())
         with mock.patch.object(fenster, "oeffnen") as oeffnen:

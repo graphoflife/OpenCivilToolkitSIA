@@ -7,7 +7,9 @@ VERANTWORTUNG:
 (:class:`Programm`), oeffnet ein Fenster (:mod:`opencivil.programm.fenster`)
 und endet, wenn keines mehr offen ist
 (:mod:`opencivil.programm.anwesenheit`). Den Arbeitsstand legt die Seite
-ueber ihn auf die Platte (:mod:`opencivil.programm.arbeitsstand`).
+ueber ihn auf die Platte (:mod:`opencivil.programm.arbeitsstand`), in den
+Ordner des Benutzers fuer seine Dokumente (:func:`pfade.dokumente`) --
+dorthin auch einen Bericht mit PDF, nicht ins Programm.
 
 EINMAL JE BENUTZER:
 Laeuft das Programm schon, startet ein zweiter Aufruf keinen zweiten Server:
@@ -41,8 +43,11 @@ from opencivil.programm import fenster, pfade
 from opencivil.programm.anwesenheit import Anwesenheit, seite_von
 from opencivil.programm.arbeitsstand import DATEINAME, Arbeitsstand
 from opencivil.web.dienst import Antwort
-from opencivil.web.server import binden
+from opencivil.web.server import bericht_mit_pdf, binden
 from opencivil.web.umschlag import fehlerdaten
+
+#: Der Ordner fuer Berichte mit PDF, in den Dokumenten des Benutzers.
+BERICHTE = "Berichte"
 
 #: Wie das Programm sich nennt, wenn ein zweiter Start fragt, wer da laeuft.
 NAME = "OpenCivilToolkitSIA"
@@ -73,14 +78,15 @@ _DIREKT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 class Programm:
     """
     Das laufende Programm: der Server mit seinen Wegen, wer gerade
-    hinschaut, und der Arbeitsstand -- ohne einen eigenen der in den
-    Dokumenten des Benutzers.
+    hinschaut, und was es in ``dokumente`` ablegt -- ohne einen eigenen
+    Ordner im Ordner des Benutzers fuer seine Dokumente.
     """
 
     def __init__(self, port: int, anwesenheit: Optional[Anwesenheit] = None,
-                 arbeitsstand: Optional[Arbeitsstand] = None) -> None:
+                 dokumente: Optional[Path] = None) -> None:
         self.anwesenheit = anwesenheit or Anwesenheit()
-        self.arbeitsstand = arbeitsstand or Arbeitsstand(pfade.dokumente() / DATEINAME)
+        self.dokumente = dokumente or pfade.dokumente()
+        self.arbeitsstand = Arbeitsstand(self.dokumente / DATEINAME)
         self.server = binden(port, wege={
             ("GET", "/programm/"): self.steckbrief,
             ("POST", "/programm/hier"): self.hier,
@@ -88,6 +94,7 @@ class Programm:
             ("POST", "/programm/fenster"): self.neues_fenster,
             ("GET", "/programm/arbeitsstand"): self.arbeitsstand.lesen,
             ("POST", "/programm/arbeitsstand"): self.arbeitsstand.ablegen,
+            ("POST", "/api/bericht"): self.bericht,
         })
         self.adresse = f"http://127.0.0.1:{self.server.server_address[1]}/"
 
@@ -96,6 +103,10 @@ class Programm:
     def steckbrief(self, _rumpf: Any = None) -> Antwort:
         """Wer hier laeuft, und wo sein Arbeitsstand liegt -- fuer die Seite und einen zweiten Start."""
         return Antwort({"programm": NAME, "arbeitsstand": str(self.arbeitsstand.pfad)})
+
+    def bericht(self, rumpf: Any) -> Antwort:
+        """Ein Bericht mit PDF, in den Dokumenten -- nicht im Ordner des Programms, den ein Update ersetzt."""
+        return bericht_mit_pdf(rumpf, self.dokumente / BERICHTE)
 
     def hier(self, rumpf: Any) -> Antwort:
         """Eine Seite meldet sich: sie ist offen."""

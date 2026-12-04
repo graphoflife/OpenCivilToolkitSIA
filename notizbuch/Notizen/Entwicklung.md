@@ -90,6 +90,10 @@ auf dem eigenen Rechner, mit eigenem Python und dem Zugang für Claude.
   Stelle** (`opencivil/projekt/datei.py`), für MCP und den Arbeitsstand:
   erst ganz daneben, dann an ihren Ort, damit ein Abbruch die alte nicht
   zerstört.
+- **Ein Bericht mit PDF kommt im Programm in die Dokumente**,
+  `Dokumente/OpenCivil/Berichte`, nicht in den Ordner des Programms, den
+  ein Update ersetzt (`Programm.bericht`). Die Seite selbst ruft diesen
+  Weg heute nicht auf; er steht für Werkzeuge daneben bereit.
 
 ## 2026-12-04 · Fassungen und Freigabe
 

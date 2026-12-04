@@ -1,5 +1,5 @@
 ---
-erzeugt: 015fc3f426de
+erzeugt: f171834b5a8f
 art: modul
 tags: [modul]
 ---
@@ -14,7 +14,9 @@ tags: [modul]
 ([[opencivil.programm.starter#Programm|Programm]]), oeffnet ein Fenster ([[opencivil.programm.fenster]])
 und endet, wenn keines mehr offen ist
 ([[opencivil.programm.anwesenheit]]). Den Arbeitsstand legt die Seite
-ueber ihn auf die Platte ([[opencivil.programm.arbeitsstand]]).
+ueber ihn auf die Platte ([[opencivil.programm.arbeitsstand]]), in den
+Ordner des Benutzers fuer seine Dokumente ([[opencivil.programm.pfade#dokumente|pfade.dokumente]]) –
+dorthin auch einen Bericht mit PDF, nicht ins Programm.
 
 
 ## EINMAL JE BENUTZER
@@ -42,8 +44,8 @@ class Programm
 ```
 
 Das laufende Programm: der Server mit seinen Wegen, wer gerade
-hinschaut, und der Arbeitsstand – ohne einen eigenen der in den
-Dokumenten des Benutzers.
+hinschaut, und was es in `dokumente` ablegt – ohne einen eigenen
+Ordner im Ordner des Benutzers fuer seine Dokumente.
 
 #### Programm.steckbrief
 
@@ -52,6 +54,14 @@ def steckbrief(self, _rumpf: Any=None) -> Antwort
 ```
 
 Wer hier laeuft, und wo sein Arbeitsstand liegt – fuer die Seite und einen zweiten Start.
+
+#### Programm.bericht
+
+```python
+def bericht(self, rumpf: Any) -> Antwort
+```
+
+Ein Bericht mit PDF, in den Dokumenten – nicht im Ordner des Programms, den ein Update ersetzt.
 
 #### Programm.hier
 
@@ -113,6 +123,7 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 
 ## Konstanten
 
+- `BERICHTE = 'Berichte'` – Der Ordner fuer Berichte mit PDF, in den Dokumenten des Benutzers.
 - `NAME = 'OpenCivilToolkitSIA'` – Wie das Programm sich nennt, wenn ein zweiter Start fragt, wer da laeuft.
 - `PORT = 8262` – Der Port des Programms – 262 wie die SIA 262.
 - `ANKLOPFEN_S = 15.0` – So lange klopft ein zweiter Start beim laufenden Programm an, das vielleicht eben erst startet oder gerade endet, in Sekunden.

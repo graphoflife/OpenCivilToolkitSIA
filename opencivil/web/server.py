@@ -107,9 +107,10 @@ mimetypes.add_type("text/markdown; charset=utf-8", ".md")
 # ===========================================================================
 
 
-def bericht_mit_pdf(rumpf: dict) -> dienst.Antwort:
+def bericht_mit_pdf(rumpf: dict, ordner: Optional[Path] = None) -> dienst.Antwort:
     """
-    Der Bericht des Dienstes, zusaetzlich auf die Platte gelegt und uebersetzt.
+    Der Bericht des Dienstes, zusaetzlich auf die Platte gelegt und uebersetzt
+    -- in ``ordner``, sonst :data:`AUSGABE_ORDNER`.
 
     Das ``.tex`` stammt unveraendert aus :func:`opencivil.web.dienst.bericht` --
     hier kommt nur dazu, was ein Browser nicht kann.
@@ -118,7 +119,7 @@ def bericht_mit_pdf(rumpf: dict) -> dienst.Antwort:
     if antwort.ist_fehler or not rumpf.get("pdf", True):
         return antwort
 
-    pfad = (AUSGABE_ORDNER / antwort.daten["dateiname"]).with_suffix(".tex")
+    pfad = ((ordner or AUSGABE_ORDNER) / antwort.daten["dateiname"]).with_suffix(".tex")
     pfad.parent.mkdir(parents=True, exist_ok=True)
     pfad.write_text(antwort.daten["tex"], encoding="utf-8")
 
