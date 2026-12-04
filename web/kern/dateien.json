@@ -113,7 +113,7 @@
     "opencivil/geotechnik/tragfaehigkeit.py": "4aeebb65799d",
     "opencivil/geotechnik/verhalten.py": "8151776d9b75",
     "opencivil/geotechnik/wasser.py": "7c859e141be3",
-    "opencivil/haftung.py": "5084e4ed80cc",
+    "opencivil/haftung.py": "87d5b469de0c",
     "opencivil/holzbau/__init__.py": "a2c301f91ccf",
     "opencivil/holzbau/gleichungen.py": "c885e30c74af",
     "opencivil/holzbau/querschnitt.py": "8e4987116f72",

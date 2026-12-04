@@ -28,8 +28,10 @@ Der letzte Absatz sagt, dass Eingaben den eigenen Rechner nicht verlassen.
 Geprüft am 2026-12-02 (``web/js/api.js``): die Seite fragt einmal, ob unter
 ``api/katalog`` ein Server antwortet, mit leerem Inhalt; antwortet keiner --
 auf GitHub Pages nie --, rechnet Python im Browser. Projekte gehen nur an
-einen Server, den man selbst mit ``start_ui.py`` gestartet hat. Ändert sich
-das, muss der Absatz mit.
+einen Server, den man selbst mit ``start_ui.py`` gestartet hat. Das
+Programm fragt GitHub nach neuen Fassungen (:mod:`opencivil.programm.freigaben`),
+ohne etwas von dem, was man eingegeben hat: darum «nichts davon» (Benutzer,
+2026-12-04). Ändert sich das, muss der Absatz mit.
 """
 
 from __future__ import annotations
@@ -52,7 +54,7 @@ ABSAETZE = (
     "Massgebend sind die Normen und Quellen im Original; die Verweise im Werkzeug ersetzen sie nicht.",
     "Jede Haftung für Schäden aus der Nutzung ist ausgeschlossen, soweit das Gesetz es zulässt.",
     "Was man eingibt, verlässt den eigenen Rechner nicht: die Seite rechnet im Browser oder mit einem "
-    "Server, den man selbst gestartet hat, und schickt nichts an fremde Server.",
+    "Server, den man selbst gestartet hat, und schickt nichts davon an fremde Server.",
 )
 
 

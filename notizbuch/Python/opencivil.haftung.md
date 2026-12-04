@@ -1,5 +1,5 @@
 ---
-erzeugt: 2722ce97f031
+erzeugt: 533f7abece07
 art: modul
 tags: [modul]
 ---
@@ -41,8 +41,10 @@ Der letzte Absatz sagt, dass Eingaben den eigenen Rechner nicht verlassen.
 Geprüft am 2026-12-02 (`web/js/api.js`): die Seite fragt einmal, ob unter
 `api/katalog` ein Server antwortet, mit leerem Inhalt; antwortet keiner –
 auf GitHub Pages nie –, rechnet Python im Browser. Projekte gehen nur an
-einen Server, den man selbst mit `start_ui.py` gestartet hat. Ändert sich
-das, muss der Absatz mit.
+einen Server, den man selbst mit `start_ui.py` gestartet hat. Das
+Programm fragt GitHub nach neuen Fassungen ([[opencivil.programm.freigaben]]),
+ohne etwas von dem, was man eingegeben hat: darum «nichts davon» (Benutzer,
+2026-12-04). Ändert sich das, muss der Absatz mit.
 
 ## Inhalt
 

@@ -50,7 +50,8 @@ für Windows und Mac (Schritt 5, geladen von den Rechnern von GitHub).
       hat mit «ok, mach weiter» geantwortet). Das Zip eines Updates hat
       damit 6.6 MB statt 20 MB; das Paket der Kernquellen bleibt darin.
 
-- [ ] **Ein zweiter Faktor für das GitHub-Konto** (Benutzer): was er
+- [ ] **Ein zweiter Faktor für das GitHub-Konto** (Benutzer, Empfehlung
+      am 2026-12-04 angenommen; offen, bis er sagt, dass er an ist): was er
       freigibt, holt sich danach jedes Programm mit «automatisch». Auf
       GitHub unter Settings → Password and authentication →
       Two-factor authentication.
@@ -58,18 +59,6 @@ für Windows und Mac (Schritt 5, geladen von den Rechnern von GitHub).
       «Jetzt prüfen», holen, neu starten, zurückwählen. Bis dahin geprüft
       gegen eine nachgebaute Freigabe; dass das Python des Pakets GitHub
       über TLS erreicht und die Liste liest, am 2026-12-04.
-- [ ] **Der Haftungsausschluss und GitHub** (Frage an den Benutzer, der
-      Text ist seiner): er sagt, die Seite «schickt nichts an fremde
-      Server». Was man eingibt, stimmt weiter; das Programm fragt aber,
-      ausser bei «aus», GitHub nach neuen Fassungen. Vorschlag: «… und
-      schickt nichts davon an fremde Server». Eine Änderung lässt jeden
-      ihn neu bestätigen.
-- [ ] **Zwei Knöpfe reden im Programm vom Browser** (gefunden 2026-12-04,
-      Aufräumen zur Wahl): «Speichern» sagt «im Browser liegen sie
-      ohnehin», das Zahnrad «hell oder dunkel, alles im Browser
-      zurücksetzen» (`web/index.html`). Im Programm liegt der Arbeitsstand
-      in den Dokumenten, und die Einstellungen haben dazu Menü, Claude und
-      Updates.
 
 - [ ] **Das Paket für Linux einmal von Hand** (Benutzer): auspacken,
       `./OpenCivil`, im Fenster «Willkommen» beides einschalten, Claude

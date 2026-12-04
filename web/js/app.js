@@ -722,6 +722,12 @@ async function starten() {
     const programm = kern.art === 'server' ? await programmEinrichten() : null;
     if (programm) {
       aufDiePlatte(programm.arbeitsstand);
+      // Die Knöpfe oben sagen, was im Programm gilt, nicht was im Browser.
+      knoten.speichernTitel = 'Speichern – alle Projekte als .json-Datei herunterladen '
+        + `(der Arbeitsstand liegt ohnehin in ${programm.arbeitsstand})`;
+      knoten.btnSpeichern.title = knoten.speichernTitel;
+      document.getElementById('btn-einstellungen').title = 'Einstellungen – hell oder dunkel, '
+        + 'im Menü und in Claude, neue Fassungen, alles zurücksetzen';
       einrichtungAnbieten(bestaetigt);
     }
 

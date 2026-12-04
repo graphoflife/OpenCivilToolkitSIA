@@ -65,6 +65,14 @@ Wunsch von selbst.
   Benutzerordner). Das Python des Pakets erreicht GitHub über TLS und
   liest die Liste der Freigaben; gegen eine echte Freigabe geht es erst
   nach der ersten.
+- **Der Haftungsausschluss** sagt jetzt, die Seite «schickt nichts davon
+  an fremde Server» (Benutzer, 2026-12-04): die Frage nach Fassungen geht
+  an GitHub, aber nichts von dem, was man eingibt. Mit dem neuen Wort
+  bestätigt ihn jeder einmal neu.
+- **Im Programm sagen die Knöpfe oben, was dort gilt** (Benutzer,
+  2026-12-04): «Speichern» nennt die Datei des Arbeitsstands statt «im
+  Browser liegen sie ohnehin», das Zahnrad nennt Menü, Claude und neue
+  Fassungen.
 
 ---
 
