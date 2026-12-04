@@ -1,5 +1,5 @@
 ---
-erzeugt: 8140a2edbea8
+erzeugt: 722d6feafa23
 art: modul
 tags: [modul]
 ---
@@ -41,6 +41,19 @@ Der Server bindet sich nur an 127.0.0.1. Er ist ein Arbeitsgeraet fuer den
 eigenen Rechner, nicht fuer ein Netz. Ausgeliefert werden nur die in
 [[opencivil.web.server#Konstanten|OEFFENTLICH]] genannten Ordner, und Pfadausbrueche sind geprueft.
 
+Andere Webseiten im selben Browser kommen nicht an ihn heran
+([[opencivil.web.server#abgewiesen|abgewiesen]]): eine Anfrage unter einem anderen Namen als 127.0.0.1
+oder localhost weist er ab – sonst gaebe sich eine fremde Seite, deren
+Name auf 127.0.0.1 zeigt, als diese aus –, und ein POST einer anderen
+Seite ebenso: sonst liesse jede Webseite ihn einen Bericht schreiben und
+TeX laufen.
+
+
+## PORT
+
+Ist der gewuenschte Port besetzt, nimmt er den naechsten freien
+([[opencivil.web.server#binden|binden]]) und sagt, welchen.
+
 
 ## AUFRUF
 
@@ -81,6 +94,30 @@ Die Adresse kommt verschluesselt: «Statische Höhe.md» als
 `Statische%20H%C3%B6he.md`. Erst entschluesselt, dann geprueft – sonst
 fiele ein `%2E%2E` an der Pruefung auf `..` vorbei.
 
+### abgewiesen
+
+```python
+def abgewiesen(adresse: str, methode: str, kopf: Mapping[str, str]) -> str
+```
+
+Warum eine Anfrage abgewiesen wird – leer, wenn sie darf. `adresse`
+ist die, an die der Server gebunden ist, `kopf` die Kopfzeilen der
+Anfrage.
+
+Hoert er nur auf dem eigenen Rechner, muss die Anfrage ihn unter einem
+seiner Namen meinen ([[opencivil.web.server#Konstanten|EIGENE_NAMEN]]). Ein POST muss von seiner
+eigenen Seite kommen: Browser nennen die Herkunft (`Origin`), und die
+muss die Adresse sein, unter der er gefragt wird. Wo sie fehlt, fragt
+kein Browser – etwa ein Skript auf dem Rechner, das ohnehin alles kann.
+
+### _hostname
+
+```python
+def _hostname(host: str) -> str
+```
+
+«127.0.0.1:8080» -> «127.0.0.1», «[::1]:8080» -> «::1».
+
 ### Handler
 
 ```python
@@ -89,6 +126,14 @@ class Handler(BaseHTTPRequestHandler)
 
 - `server_version = 'OpenCivilToolkitSIA'`
 - `protocol_version = 'HTTP/1.1'`
+
+#### Handler._darf
+
+```python
+def _darf(self) -> bool
+```
+
+Weist ab, was nicht darf ([[opencivil.web.server#abgewiesen|abgewiesen]]) – True, wenn die Anfrage darf.
 
 #### Handler.do_GET
 
@@ -108,11 +153,32 @@ def do_POST(self) -> None
 def log_message(self, format: str, *args: Any) -> None
 ```
 
+### Server
+
+```python
+class Server(ThreadingHTTPServer)
+```
+
+- `allow_reuse_address = os.name != 'nt'`
+
+### binden
+
+```python
+def binden(port: int, adresse: str='127.0.0.1', versuche: int=AUSWEICHEN) -> Server
+```
+
+Der Server am Port `port` – ist er besetzt, am naechsten freien,
+hoechstens `versuche` weiter. `server_address` sagt, an welchem.
+
 ### starten
 
 ```python
-def starten(port: int=8080, adresse: str='127.0.0.1') -> None
+def starten(port: int=8080, adresse: str='127.0.0.1', bereit: Callable[[str], None] | None=None) -> None
 ```
+
+Startet den Server und laeuft, bis er beendet wird. `bereit` bekommt
+die Adresse, sobald er seinen Port hat – der kann nach dem Ausweichen
+ein anderer sein als `port`.
 
 
 ## Konstanten
@@ -121,6 +187,8 @@ def starten(port: int=8080, adresse: str='127.0.0.1') -> None
 - `AUSGABE_ORDNER = WURZEL / 'ausgabe'`
 - `OEFFENTLICH = ('web', 'opencivil', 'notizbuch')` – Was aus dem Projektverzeichnis ins Netz darf. `opencivil` muss dabei sein: das Notizbuch verweist je Modul auf seinen Quelltext; `notizbuch` zeigt die Oberflaeche unter «Dokumentation».
 - `OEFFENTLICHE_DATEIEN = ('index.html', 'favicon.ico')` – Einzelne Dateien im Wurzelverzeichnis, die ebenfalls ausgeliefert werden.
+- `EIGENE_NAMEN = ('127.0.0.1', 'localhost', '::1')` – Unter welchen Namen der Server erreichbar ist, solange er nur auf dem eigenen Rechner hoert.
+- `AUSWEICHEN = 20` – Wie viele Ports nach dem gewuenschten er versucht, wenn dieser besetzt ist.
 
 ## Braucht
 

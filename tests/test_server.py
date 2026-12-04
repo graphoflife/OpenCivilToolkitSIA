@@ -1,0 +1,105 @@
+"""
+Der lokale Server (opencivil/web/server.py), wirklich gestartet: wer ihn
+fragen darf, und dass er ausweicht, wenn sein Port besetzt ist.
+
+Andere Webseiten im selben Browser kommen nicht an ihn heran: eine Anfrage
+unter fremdem Namen -- eine Seite, deren Name auf 127.0.0.1 zeigt -- weist
+er ab, und ebenso einen POST, der von einer anderen Seite kommt.
+"""
+
+import http.client
+import json
+import socket
+import threading
+import unittest
+
+from opencivil.web import server
+
+
+class TestWerDarf(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.server = server.binden(0)
+        cls.port = cls.server.server_address[1]
+        cls.faden = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.faden.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def fragen(self, methode, pfad, kopf=None, rumpf=None):
+        verbindung = http.client.HTTPConnection("127.0.0.1", self.port, timeout=30)
+        try:
+            daten = None if rumpf is None else json.dumps(rumpf).encode("utf-8")
+            verbindung.request(methode, pfad, body=daten, headers=kopf or {})
+            antwort = verbindung.getresponse()
+            return antwort.status, antwort.read()
+        finally:
+            verbindung.close()
+
+    def test_die_eigene_seite_darf(self):
+        for host in (f"127.0.0.1:{self.port}", f"localhost:{self.port}", "localhost"):
+            with self.subTest(host=host):
+                status, _ = self.fragen("GET", "/web/", {"Host": host})
+                self.assertEqual(status, 200)
+
+    def test_ein_fremder_name_wird_abgewiesen(self):
+        status, rumpf = self.fragen("GET", "/web/", {"Host": f"boese.example:{self.port}"})
+        self.assertEqual(status, 403)
+        self.assertIn("nicht unter «boese.example", json.loads(rumpf)["fehler"])
+
+    def test_ein_post_einer_anderen_seite_wird_abgewiesen(self):
+        kopf = {"Host": f"127.0.0.1:{self.port}", "Origin": "https://boese.example",
+                "Content-Type": "text/plain"}
+        status, rumpf = self.fragen("POST", "/api/katalog", kopf, {})
+        self.assertEqual(status, 403)
+        self.assertIn("einer anderen Seite (https://boese.example)", json.loads(rumpf)["fehler"])
+
+    def test_ein_post_der_eigenen_seite_darf(self):
+        for herkunft in (f"http://127.0.0.1:{self.port}", None):
+            with self.subTest(herkunft=herkunft):
+                kopf = {"Host": f"127.0.0.1:{self.port}", "Content-Type": "application/json"}
+                if herkunft:
+                    kopf["Origin"] = herkunft
+                status, _ = self.fragen("POST", "/api/katalog", kopf, {})
+                self.assertEqual(status, 200)
+
+    def test_namen_mit_port_und_klammern(self):
+        self.assertEqual(server._hostname("[::1]:8080"), "::1")
+        self.assertEqual(server._hostname("[::1]"), "::1")
+        self.assertEqual(server._hostname("LocalHost:8080"), "localhost")
+        self.assertEqual(server.abgewiesen("0.0.0.0", "GET", {"Host": "rechner.lan:8080"}), "",
+                         "Wer ausdrücklich ins Netz bindet, prüft keine Namen.")
+
+
+class TestAusweichen(unittest.TestCase):
+
+    def test_ist_der_port_besetzt_nimmt_er_den_naechsten(self):
+        with socket.socket() as besetzt:
+            besetzt.bind(("127.0.0.1", 0))
+            besetzt.listen()
+            port = besetzt.getsockname()[1]
+            try:
+                ausweich = server.binden(port, versuche=5)
+            except SystemExit:
+                self.skipTest("Auch die Ports danach sind besetzt.")
+            try:
+                self.assertNotEqual(ausweich.server_address[1], port)
+                self.assertLess(ausweich.server_address[1], port + 5)
+            finally:
+                ausweich.server_close()
+
+    def test_sind_alle_besetzt_sagt_er_welche(self):
+        with socket.socket() as besetzt:
+            besetzt.bind(("127.0.0.1", 0))
+            besetzt.listen()
+            port = besetzt.getsockname()[1]
+            with self.assertRaisesRegex(SystemExit, f"Die Ports {port} bis {port} sind alle besetzt"):
+                server.binden(port, versuche=1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -24,11 +24,11 @@ def main() -> None:
     )
     argumente = zerleger.parse_args()
 
-    if not argumente.kein_browser:
-        adresse = f"http://{argumente.adresse}:{argumente.port}"
+    def browser_oeffnen(adresse: str) -> None:
         threading.Timer(0.8, lambda: webbrowser.open(adresse)).start()
 
-    starten(argumente.port, argumente.adresse)
+    starten(argumente.port, argumente.adresse,
+            bereit=None if argumente.kein_browser else browser_oeffnen)
 
 
 if __name__ == "__main__":

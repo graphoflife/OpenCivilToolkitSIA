@@ -21,6 +21,16 @@ auf dem eigenen Rechner, mit eigenem Python und dem Zugang für Claude.
   gelöscht. Warum 3.14: dieselbe Fassung wie Pyodide auf der Seite (3.14.2)
   – was hier gerechnet wird, rechnet dort gleich; der neueste Stand wegen
   der Korrekturen dazwischen. Alle Tests laufen auch unter ihm.
+- **Der lokale Server lässt andere Webseiten nicht an sich heran**
+  (`server.abgewiesen`): unter einem fremden Namen weist er jede Anfrage
+  ab – sonst gäbe sich eine Seite, deren Name auf 127.0.0.1 zeigt, als
+  die eigene aus –, und einen POST einer anderen Seite ebenso. Bis dahin
+  hätte jede Webseite im selben Browser ihn einen Bericht schreiben und
+  TeX laufen lassen können. Die App braucht es erst recht: sie legt den
+  Arbeitsstand über ihn auf die Platte.
+- **Ist der Port besetzt, weicht der Server aus** (`server.binden`), bis 20
+  Ports weiter, und sagt, wo er läuft; `start_ui.py` öffnet den Browser
+  erst dann, an der richtigen Adresse.
 
 ## 2026-12-04 · Fassungen und Freigabe
 

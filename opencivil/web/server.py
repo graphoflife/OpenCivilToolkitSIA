@@ -28,6 +28,17 @@ Der Server bindet sich nur an 127.0.0.1. Er ist ein Arbeitsgeraet fuer den
 eigenen Rechner, nicht fuer ein Netz. Ausgeliefert werden nur die in
 :data:`OEFFENTLICH` genannten Ordner, und Pfadausbrueche sind geprueft.
 
+Andere Webseiten im selben Browser kommen nicht an ihn heran
+(:func:`abgewiesen`): eine Anfrage unter einem anderen Namen als 127.0.0.1
+oder localhost weist er ab -- sonst gaebe sich eine fremde Seite, deren
+Name auf 127.0.0.1 zeigt, als diese aus --, und ein POST einer anderen
+Seite ebenso: sonst liesse jede Webseite ihn einen Bericht schreiben und
+TeX laufen.
+
+PORT:
+Ist der gewuenschte Port besetzt, nimmt er den naechsten freien
+(:func:`binden`) und sagt, welchen.
+
 AUFRUF::
 
     python3 start_ui.py
@@ -37,12 +48,15 @@ AUFRUF::
 
 from __future__ import annotations
 
+import errno
+import ipaddress
 import json
 import mimetypes
+import os
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Mapping
 from urllib.parse import unquote, urlparse
 
 from opencivil.bericht.latex_dokument import finde_tex_maschine, uebersetze
@@ -59,6 +73,13 @@ OEFFENTLICH = ("web", "opencivil", "notizbuch")
 
 #: Einzelne Dateien im Wurzelverzeichnis, die ebenfalls ausgeliefert werden.
 OEFFENTLICHE_DATEIEN = ("index.html", "favicon.ico")
+
+#: Unter welchen Namen der Server erreichbar ist, solange er nur auf dem eigenen
+#: Rechner hoert.
+EIGENE_NAMEN = ("127.0.0.1", "localhost", "::1")
+
+#: Wie viele Ports nach dem gewuenschten er versucht, wenn dieser besetzt ist.
+AUSWEICHEN = 20
 
 # application/wasm ist nicht bloss Kosmetik: ohne diesen Typ verweigert
 # WebAssembly.instantiateStreaming den Dienst und Pyodide faellt auf einen
@@ -140,6 +161,46 @@ def aufloesen(pfad: str) -> Path | None:
 
 
 # ===========================================================================
+# Wer darf
+# ===========================================================================
+
+
+def abgewiesen(adresse: str, methode: str, kopf: Mapping[str, str]) -> str:
+    """
+    Warum eine Anfrage abgewiesen wird -- leer, wenn sie darf. ``adresse``
+    ist die, an die der Server gebunden ist, ``kopf`` die Kopfzeilen der
+    Anfrage.
+
+    Hoert er nur auf dem eigenen Rechner, muss die Anfrage ihn unter einem
+    seiner Namen meinen (:data:`EIGENE_NAMEN`). Ein POST muss von seiner
+    eigenen Seite kommen: Browser nennen die Herkunft (``Origin``), und die
+    muss die Adresse sein, unter der er gefragt wird. Wo sie fehlt, fragt
+    kein Browser -- etwa ein Skript auf dem Rechner, das ohnehin alles kann.
+    """
+    host = kopf.get("Host") or ""
+    if _loopback(adresse) and _hostname(host) not in EIGENE_NAMEN:
+        return f"Nur unter {EIGENE_NAMEN[0]} oder {EIGENE_NAMEN[1]} erreichbar, nicht unter «{host}»."
+    herkunft = kopf.get("Origin")
+    if methode == "POST" and herkunft is not None and herkunft != f"http://{host}":
+        return f"Anfragen einer anderen Seite ({herkunft}) nimmt der Server nicht an."
+    return ""
+
+
+def _loopback(adresse: str) -> bool:
+    try:
+        return ipaddress.ip_address(adresse).is_loopback
+    except ValueError:
+        return adresse == "localhost"
+
+
+def _hostname(host: str) -> str:
+    """«127.0.0.1:8080» -> «127.0.0.1», «[::1]:8080» -> «::1»."""
+    if host.startswith("["):
+        return host[1:host.find("]")].lower()
+    return host.rsplit(":", 1)[0].lower()
+
+
+# ===========================================================================
 # HTTP
 # ===========================================================================
 
@@ -167,7 +228,16 @@ class Handler(BaseHTTPRequestHandler):
 
     # -- Verteilung ---------------------------------------------------------
 
+    def _darf(self) -> bool:
+        """Weist ab, was nicht darf (:func:`abgewiesen`) -- True, wenn die Anfrage darf."""
+        grund = abgewiesen(self.server.server_address[0], self.command, self.headers)
+        if grund:
+            self._fehler(403, grund)
+        return not grund
+
     def do_GET(self) -> None:  # noqa: N802
+        if not self._darf():
+            return
         pfad = urlparse(self.path).path
         try:
             if pfad.startswith("/api/"):
@@ -178,6 +248,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._fehler(500, str(exc), traceback.format_exc())
 
     def do_POST(self) -> None:  # noqa: N802
+        if not self._darf():
+            return
         pfad = urlparse(self.path).path
         if not pfad.startswith("/api/"):
             return self._fehler(404, f"Unbekannter Endpunkt: POST {pfad}")
@@ -226,12 +298,42 @@ class Handler(BaseHTTPRequestHandler):
             super().log_message(format, *args)
 
 
-def starten(port: int = 8080, adresse: str = "127.0.0.1") -> None:
+class Server(ThreadingHTTPServer):
+    # Unter Windows liesse SO_REUSEADDR einen zweiten Server an denselben
+    # Port -- das Ausweichen fiele nie auf. Anderswo erlaubt es nur, einen
+    # eben beendeten Port gleich wieder zu nehmen.
+    allow_reuse_address = os.name != "nt"
+
+
+def binden(port: int, adresse: str = "127.0.0.1", versuche: int = AUSWEICHEN) -> Server:
+    """
+    Der Server am Port ``port`` -- ist er besetzt, am naechsten freien,
+    hoechstens ``versuche`` weiter. ``server_address`` sagt, an welchem.
+    """
+    for kandidat in range(port, port + versuche):
+        try:
+            return Server((adresse, kandidat), Handler)
+        except OSError as fehler:
+            if fehler.errno != errno.EADDRINUSE or port == 0:
+                raise
+    raise SystemExit(f"Die Ports {port} bis {port + versuche - 1} sind alle besetzt.")
+
+
+def starten(port: int = 8080, adresse: str = "127.0.0.1",
+            bereit: Callable[[str], None] | None = None) -> None:
+    """
+    Startet den Server und laeuft, bis er beendet wird. ``bereit`` bekommt
+    die Adresse, sobald er seinen Port hat -- der kann nach dem Ausweichen
+    ein anderer sein als ``port``.
+    """
     if not (WURZEL / "web").is_dir():
         raise SystemExit(f"Der Ordner der Oberfläche fehlt: {WURZEL / 'web'}")
 
-    server = ThreadingHTTPServer((adresse, port), Handler)
-    print(f"OpenCivilToolkitSIA – Oberfläche läuft auf http://{adresse}:{port}")
+    server = binden(port, adresse)
+    url = f"http://{adresse}:{server.server_address[1]}"
+    print(f"OpenCivilToolkitSIA – Oberfläche läuft auf {url}")
+    if bereit is not None:
+        bereit(url)
     if finde_tex_maschine() is None:
         print("Hinweis: keine TeX-Maschine gefunden, der Bericht bleibt beim .tex.")
     print("Beenden mit Strg+C.")
