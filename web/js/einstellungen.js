@@ -21,7 +21,7 @@
 
 import { el, undListe } from './dom.js';
 import { dialogFenster, rueckfrage } from './fenster.js';
-import { allesZuruecksetzen, gerettete } from './ablage.js';
+import { allesZuruecksetzen, arbeitsstandAufDerPlatte, gerettete } from './ablage.js';
 import { zweiSchalter } from './bausteine.js';
 import { darstellung, darstellungWaehlen } from './darstellung.js';
 import { fassungszeile } from './fassung.js';
@@ -101,7 +101,8 @@ function darstellungWahl() {
 
 /**
  * Was weggeht, mit Namen: «die 2 Projekte «Wohnhaus» und «Halle» mit ihren
- * Sandboxen, einen aufbewahrten Stand und …».
+ * Sandboxen, einen aufbewahrten Stand und …». Im Programm liegen die Projekte
+ * nicht im Browser, sondern in der Datei des Arbeitsstands: dann nennt es sie.
  */
 function wasWeggeht() {
   const namen = (zustand.mappe?.projekte ?? []).map((p) => `«${p.name}»`);
@@ -109,13 +110,18 @@ function wasWeggeht() {
   if (namen.length === 1) projekte = `das Projekt ${namen[0]} mit seinen Sandboxen`;
   else if (namen.length) projekte = `die ${namen.length} Projekte ${undListe(namen)} mit ihren Sandboxen`;
   const n = gerettete().length;
-  let aufbewahrt = '';
-  if (n === 1) aufbewahrt = ', einen aufbewahrten Stand';
-  else if (n) aufbewahrt = `, ${n} aufbewahrte Stände`;
-  return `Löscht alles, was diese Seite in deinem Browser abgelegt hat: ${projekte}${aufbewahrt} `
-    + 'und die Einstellungen der Oberfläche, etwa die Darstellung, wo die Werkzeuge im '
-    + 'Zeichenfenster stehen und welche Bereiche zugeklappt sind. Danach beginnt die Seite '
-    + 'wie beim ersten Besuch, hell und mit dem Beispiel.';
+  const aufbewahrt = [];
+  if (n === 1) aufbewahrt.push('einen aufbewahrten Stand');
+  else if (n) aufbewahrt.push(`${n} aufbewahrte Stände`);
+  const einstellungen = 'die Einstellungen der Oberfläche, etwa die Darstellung, wo die '
+    + 'Werkzeuge im Zeichenfenster stehen und welche Bereiche zugeklappt sind';
+  const datei = arbeitsstandAufDerPlatte();
+  const was = datei
+    ? `Löscht den Arbeitsstand in ${datei}: ${projekte}. Dazu alles, was diese Seite in `
+      + `deinem Browser abgelegt hat: ${undListe([...aufbewahrt, einstellungen])}.`
+    : `Löscht alles, was diese Seite in deinem Browser abgelegt hat: `
+      + `${undListe([projekte, ...aufbewahrt, einstellungen])}.`;
+  return `${was} Danach beginnt die Seite wie beim ersten Besuch, hell und mit dem Beispiel.`;
 }
 
 async function zuruecksetzenFragen() {
@@ -129,7 +135,9 @@ async function zuruecksetzenFragen() {
     wahlen: [{
       wert: 'zuruecksetzen',
       knopf: 'Zurücksetzen',
-      erklaerung: 'Alles im Browser geht weg; die Seite beginnt neu, mit dem Beispiel.',
+      erklaerung: arbeitsstandAufDerPlatte()
+        ? 'Der Arbeitsstand und alles im Browser gehen weg; die Seite beginnt neu, mit dem Beispiel.'
+        : 'Alles im Browser geht weg; die Seite beginnt neu, mit dem Beispiel.',
       gefahr: true,
     }],
   });

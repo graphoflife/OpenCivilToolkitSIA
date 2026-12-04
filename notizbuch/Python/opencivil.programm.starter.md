@@ -1,5 +1,5 @@
 ---
-erzeugt: 7231ca8f1523
+erzeugt: 015fc3f426de
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,8 @@ tags: [modul]
 ([[opencivil.web.server]]) mit den Wegen des Programms
 ([[opencivil.programm.starter#Programm|Programm]]), oeffnet ein Fenster ([[opencivil.programm.fenster]])
 und endet, wenn keines mehr offen ist
-([[opencivil.programm.anwesenheit]]).
+([[opencivil.programm.anwesenheit]]). Den Arbeitsstand legt die Seite
+ueber ihn auf die Platte ([[opencivil.programm.arbeitsstand]]).
 
 
 ## EINMAL JE BENUTZER
@@ -40,7 +41,9 @@ besetzt, nimmt der Server den naechsten freien
 class Programm
 ```
 
-Das laufende Programm: der Server mit seinen Wegen, und wer gerade hinschaut.
+Das laufende Programm: der Server mit seinen Wegen, wer gerade
+hinschaut, und der Arbeitsstand – ohne einen eigenen der in den
+Dokumenten des Benutzers.
 
 #### Programm.steckbrief
 
@@ -48,7 +51,7 @@ Das laufende Programm: der Server mit seinen Wegen, und wer gerade hinschaut.
 def steckbrief(self, _rumpf: Any=None) -> Antwort
 ```
 
-Wer hier laeuft – fuer einen zweiten Start, der fragt.
+Wer hier laeuft, und wo sein Arbeitsstand liegt – fuer die Seite und einen zweiten Start.
 
 #### Programm.hier
 
@@ -81,14 +84,6 @@ def betreiben(self, ordner: Path, *, mit_fenster: bool=True) -> None
 ```
 
 Bedient die Oberflaeche, bis kein Fenster mehr offen ist – oder Strg+C.
-
-### _seite
-
-```python
-def _seite(rumpf: Any) -> Optional[str]
-```
-
-Die Kennung der Seite aus `{"seite": …}` – `None`, wenn keine taugt.
 
 ### sperren
 
@@ -130,6 +125,7 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 ## Braucht
 
 - [[opencivil.programm.anwesenheit]]
+- [[opencivil.programm.arbeitsstand]]
 - [[opencivil.programm.fenster]]
 - [[opencivil.programm.pfade]]
 - [[opencivil.web.dienst]]

@@ -1,0 +1,90 @@
+---
+erzeugt: 1ebcb7fd08df
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/projekt/datei.py
+> eine Projektdatei auf der Platte.
+> Paket [[opencivil.projekt]] · [Quelltext](../../opencivil/projekt/datei.py)
+
+## VERANTWORTUNG
+
+Wie eine Mappe in ihrer Datei steht ([[opencivil.projekt.datei#als_text|als_text]]), wie sie geschrieben
+wird, ohne dass ein Abbruch die alte zerstoert ([[opencivil.projekt.datei#schreiben|schreiben]]), und dass
+eine Datei einer anderen Datenfassung vorher beiseitegelegt wird
+([[opencivil.projekt.datei#sichern|sichern]]). Fuer den Zugang ueber MCP ([[opencivil.mcp.sitzung]])
+und den Arbeitsstand des Programms ([[opencivil.programm.arbeitsstand]]).
+
+Was nicht geht, sagt ein [[opencivil.projekt.datei#DateiFehler|DateiFehler]], in einem Satz fuer den
+Benutzer.
+
+## Inhalt
+
+### DateiFehler
+
+```python
+class DateiFehler(Exception)
+```
+
+Eine Datei laesst sich nicht schreiben oder nicht sichern – ein Satz, der so zurueckgeht.
+
+### als_text
+
+```python
+def als_text(mappe: Mapping[str, Any]) -> str
+```
+
+Eine Mappe (`Mappe.als_dict()`), wie sie in ihrer Datei steht:
+eingerueckt, damit sie sich lesen und in einer Versionsverwaltung
+vergleichen laesst, Umlaute wie sie sind, am Schluss ein Zeilenende.
+
+### sichern
+
+```python
+def sichern(ziel: Path, *, alles: bool=False) -> Optional[Path]
+```
+
+Legt eine Projektdatei einer aelteren Datenfassung beiseite, bevor sie
+ueberschrieben wird: «Halle.json» bleibt als «Halle (Datenfassung 0).json»
+– eine aeltere Fassung des Werkzeugs oeffnet sie noch. Steht dort schon
+eine andere Sicherung, bleibt auch sie: die neue heisst dann «Halle
+(Datenfassung 0) 2.json». `None`, wo nichts zu sichern ist – keine
+Datei, kein JSON-Objekt, schon die Datenfassung von heute. Eine Datei
+einer neueren Datenfassung – oder mit einer, die es nicht gibt –
+ueberschreibt diese Fassung nicht, wie sie sie auch nicht oeffnet
+([[opencivil.projekt.datenfassung#datenfassung_von|datenfassung_von]]).
+
+Mit `alles` weist es nichts ab und laesst nichts weg: jede Datei, die
+nicht in der Datenfassung von heute dasteht, bleibt daneben – auch eine
+neuere, als «Halle (Datenfassung 2).json», und eine, die keine
+Projektdatei ist, als «Halle (unlesbar).json». Fuer eine Datei, die
+niemand ausdruecklich ueberschreibt: den Arbeitsstand des Programms.
+
+### _bezeichnung
+
+```python
+def _bezeichnung(ziel: Path, inhalt: bytes, alles: bool) -> Optional[str]
+```
+
+Was in der Klammer der Sicherung von `inhalt` steht – `None`, wo keine noetig ist.
+
+### schreiben
+
+```python
+def schreiben(ziel: Path, text: str) -> None
+```
+
+Schreibt `text` nach `ziel`, als UTF-8: erst ganz daneben, dann an
+seinen Ort. Bricht etwas ab, bleibt die alte Datei heil.
+
+
+## Braucht
+
+- [[opencivil.projekt.datenfassung]]
+- [[opencivil.projekt.lesen]]
+
+## Gebraucht von
+
+- [[opencivil.mcp.sitzung]]
+- [[opencivil.mcp.werkzeuge]]
+- [[opencivil.programm.arbeitsstand]]

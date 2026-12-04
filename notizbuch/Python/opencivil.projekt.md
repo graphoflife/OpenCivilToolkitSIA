@@ -1,5 +1,5 @@
 ---
-erzeugt: 230faa2c2b67
+erzeugt: c5bb13bba928
 art: modul
 tags: [modul]
 ---
@@ -96,6 +96,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
 - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
+- [[opencivil.projekt.datei]] – eine Projektdatei auf der Platte.
 - [[opencivil.projekt.datenfassung]] – in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.
 - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.durchstanzen]] – ein Durchstanznachweis, wie die Oberflaeche ihn beschreibt.

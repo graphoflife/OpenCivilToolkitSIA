@@ -174,7 +174,8 @@ export function horchen(rueckruf) {
  * gewaehlt, gesichert)` -- die Projekte, die Stelle des gezeigten und ob
  * dieser Stand als Datei auf der Platte liegt.
  *
- * Eingehängt wird von `app.js` das Ablegen im Browser. Hier steht nur der
+ * Eingehängt wird von `app.js` das Ablegen aus ablage.js -- im Browser oder,
+ * im Programm auf dem eigenen Rechner, auf der Platte. Hier steht nur der
  * Haken, damit dieser Baustein nichts von der Ablage wissen muss -- und damit
  * es genau eine Stelle gibt, an der eine Änderung vorbeikommt.
  */

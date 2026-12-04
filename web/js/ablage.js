@@ -9,6 +9,9 @@
  *      also zugehen. Das ist kein Speichern im eigentlichen Sinn -- es ist
  *      das Netz darunter. Dazu, welches Projekt gezeigt war. Die Sandboxen
  *      beginnen beim Laden der Seite trotzdem neu (Benutzer, 2026-11-20).
+ *      Im Programm auf dem eigenen Rechner liegt die Mappe statt dessen als
+ *      Datei auf der Platte (`aufDiePlatte`, programm.js); der Browser
+ *      merkt sich nur noch, welches Projekt gezeigt war und ob gesichert.
  *   2. Als Datei auf die Platte, über den Download des Browsers.
  *   3. Von der Platte zurück, über einen Dateiwähler. Eine Datei aus einer
  *      älteren Fassung bringt der Kern in die Form von heute und sagt, was
@@ -37,6 +40,7 @@
  */
 
 import { api } from './api.js';
+import { arbeitsstandAblegen, arbeitsstandLesen, arbeitsstandLoeschen } from './programm.js';
 
 const SCHLUESSEL = 'opencivil.mappe';
 
@@ -60,28 +64,51 @@ const GERETTET = 'opencivil.projekt.unlesbar';
  */
 const nichtAufbewahrt = [];
 
+/**
+ * Im Programm (`aufDiePlatte`) der Pfad des Arbeitsstands auf der Platte --
+ * sonst leer: der Arbeitsstand liegt im Browser.
+ */
+let platte = '';
+
+/**
+ * Ab jetzt liegt der Arbeitsstand auf der Platte, in der Datei `pfad` des
+ * Programms auf dem eigenen Rechner -- app.js sagt es, bevor es ihn holt.
+ */
+export function aufDiePlatte(pfad) {
+  platte = pfad;
+}
+
+/** Wo der Arbeitsstand auf der Platte liegt -- leer, wenn er im Browser liegt. */
+export function arbeitsstandAufDerPlatte() {
+  return platte;
+}
+
 // ===========================================================================
 // Browser
 // ===========================================================================
 
 /**
- * Legt die Mappe im Browser ab, mit der Stelle des gezeigten Projekts
- * (`gewaehlt`). Scheitert still -- es ist nur das Netz.
+ * Legt die Mappe ab, mit der Stelle des gezeigten Projekts (`gewaehlt`):
+ * im Browser, im Programm auf der Platte. Scheitert still -- es ist nur das
+ * Netz.
  *
  * `gesichert` merkt sich, ob dieser Stand schon als Datei auf der Platte liegt.
  * Dadurch stimmt der Punkt am Speichern-Knopf auch nach einem Neuladen noch:
  * ohne diese Notiz sähe jeder frisch geöffnete Tab so aus, als wäre alles
  * gesichert -- und das wäre schlicht gelogen.
  */
-export function imBrowserAblegen(mappe, gewaehlt, gesichert) {
+export function ablegen(mappe, gewaehlt, gesichert) {
   if (zurueckgesetzt || nichtAufbewahrt.length) return false;
+  if (platte) arbeitsstandAblegen(mappe);
   try {
-    localStorage.setItem(SCHLUESSEL, JSON.stringify({ gesichert, gewaehlt, mappe }));
+    localStorage.setItem(SCHLUESSEL, JSON.stringify(
+      platte ? { gesichert, gewaehlt } : { gesichert, gewaehlt, mappe }));
     localStorage.removeItem(FRUEHER);
     return true;
   } catch (fehler) {
-    // Privater Modus oder voller Speicher. Kein Grund, die Arbeit anzuhalten;
-    // auf die Platte kommt es ohnehin erst mit "Speichern".
+    // Privater Modus oder voller Speicher. Kein Grund, die Arbeit anzuhalten:
+    // als Datei kommt sie mit "Speichern" auf die Platte, im Programm schon
+    // vorher als Arbeitsstand.
     console.warn('Ablegen im Browser nicht möglich:', fehler);
     return false;
   }
@@ -98,7 +125,7 @@ export function imBrowserAblegen(mappe, gewaehlt, gesichert) {
  * @returns {{roh: string, mappe?: Object, gewaehlt?: number, gesichert?: boolean,
  *   fehler?: string}|null}
  */
-export function ausDemBrowser() {
+function ausDemBrowser() {
   let roh;
   let frueher = false;
   try {
@@ -152,15 +179,18 @@ export function schonBenutzt() {
 let zurueckgesetzt = false;
 
 /**
- * Nimmt alles weg, was die Seite im Browser abgelegt hat, und lädt sie neu:
- * sie beginnt wie beim ersten Besuch, mit dem Beispiel (das Zahnrad,
- * einstellungen.js). Bis dahin legt sie nichts mehr ab -- sonst brächte die
- * nächste Änderung den alten Stand zurück. Den Vorrat für den Betrieb ohne
- * Netz (sw.js) lässt es stehen: er ist das Programm, nicht die Arbeit.
+ * Nimmt alles weg, was die Seite im Browser abgelegt hat -- im Programm auch
+ * den Arbeitsstand auf der Platte --, und lädt sie neu: sie beginnt wie beim
+ * ersten Besuch, mit dem Beispiel (das Zahnrad, einstellungen.js). Bis dahin
+ * legt sie nichts mehr ab -- sonst brächte die nächste Änderung den alten
+ * Stand zurück. Den Vorrat für den Betrieb ohne Netz (sw.js) lässt es
+ * stehen: er ist das Programm, nicht die Arbeit.
  */
-export function allesZuruecksetzen() {
+export async function allesZuruecksetzen() {
   zurueckgesetzt = true;
   nichtAufbewahrt.length = 0;
+  // Erst wenn er weg ist: sonst holte ihn die neu geladene Seite zurück.
+  if (platte) await arbeitsstandLoeschen();
   try {
     for (const schluessel of Object.keys(localStorage)) {
       if (schluessel.startsWith(VORSILBE)) localStorage.removeItem(schluessel);
@@ -231,8 +261,9 @@ export function geretteteHerunterladen(eintrag) {
   let name = '';
   try {
     const inhalt = JSON.parse(eintrag.roh);
-    // Bis 2026-11-20 lag ein einzelnes Projekt unter `projekt` (FRUEHER).
-    const mappe = inhalt?.mappe ?? inhalt?.projekt;
+    // Bis 2026-11-20 lag ein einzelnes Projekt unter `projekt` (FRUEHER); von
+    // der Platte kommt die Mappe allein.
+    const mappe = inhalt?.mappe ?? inhalt?.projekt ?? inhalt;
     if (mappe !== undefined) text = JSON.stringify(mappe, null, 2);
     name = (mappe?.projekte?.[0] ?? mappe)?.name || '';
   } catch {
@@ -263,15 +294,17 @@ export function geretteteVerwerfen(eintrag) {
  * Holt die Mappe, mit der die Oberfläche startet, und welches ihrer
  * Projekte gezeigt war.
  *
- * Erst der Browser, sonst das Beispiel. Lässt sich das Abgelegte nicht
- * öffnen, wird es aufbewahrt (`gerettete`), bevor das Beispiel kommt -- die
- * Oberfläche zeigt es an, solange es da ist. Ebenso, wo der Kern es beim
- * Öffnen angepasst hat: dann mit seinen Sätzen. Jede Sandbox beginnt neu.
+ * Erst was abgelegt ist -- im Browser, im Programm auf der Platte --, sonst
+ * das Beispiel. Lässt sich das Abgelegte nicht öffnen, wird es aufbewahrt
+ * (`gerettete`), bevor das Beispiel kommt -- die Oberfläche zeigt es an,
+ * solange es da ist. Ebenso, wo der Kern es beim Öffnen angepasst hat: dann
+ * mit seinen Sätzen. Jede Sandbox beginnt neu. Wirft nur, wenn sich der
+ * Arbeitsstand auf der Platte nicht lesen lässt.
  *
  * @returns {Promise<{mappe: Object, gewaehlt: number, gesichert: boolean}>}
  */
 export async function mappeHolen() {
-  const abgelegt = ausDemBrowser();
+  const abgelegt = platte ? await vonDerPlatte() : ausDemBrowser();
   if (!abgelegt) return beispiel();
   let grund = abgelegt.fehler;
   if (!grund) {
@@ -291,6 +324,22 @@ export async function mappeHolen() {
   }
   retten(abgelegt.roh, { grund });
   return beispiel();
+}
+
+/**
+ * Was im Programm auf der Platte liegt, wie `ausDemBrowser`: der Rohtext der
+ * Datei, die Mappe darin und, aus dem Browser, welches Projekt gezeigt war
+ * und ob gesichert -- oder null, wenn es noch keinen Arbeitsstand gibt.
+ */
+async function vonDerPlatte() {
+  const roh = await arbeitsstandLesen();
+  if (roh === null) return null;
+  const { gewaehlt, gesichert } = ausDemBrowser() ?? {};
+  try {
+    return { roh, mappe: JSON.parse(roh), gewaehlt, gesichert: !!gesichert };
+  } catch (fehler) {
+    return { roh, fehler: `Kein lesbares JSON (${fehler.message}).` };
+  }
 }
 
 /** Die Mappe mit dem Beispiel des Kerns -- der Start, wenn nichts abgelegt ist. */
@@ -333,7 +382,7 @@ export function alsDateiSichern(mappe, gewaehlt) {
   // weg mit dem Stand vor einer Anpassung: liess er sich nicht aufbewahren,
   // hielte er sonst die Ablage an.
   gerettete().filter((e) => e.angepasst).forEach(geretteteVerwerfen);
-  imBrowserAblegen(mappe, gewaehlt, true);
+  ablegen(mappe, gewaehlt, true);
   return name;
 }
 

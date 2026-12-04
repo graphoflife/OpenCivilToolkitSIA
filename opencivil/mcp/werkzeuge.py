@@ -27,6 +27,7 @@ from opencivil.mcp.sitzung import (
     liste_von, schreiben, unbekannt,
 )
 from opencivil.projekt import ProjektFehler
+from opencivil.projekt.datei import DateiFehler
 from opencivil.projekt.lesen import feldangaben, feldtypen, katalogname, ort_von
 from opencivil.projekt.projekt import APPLISTEN
 from opencivil.web.api import klassen
@@ -60,7 +61,7 @@ class Werkzeug:
         try:
             _pruefen(self, argumente)
             return _ergebnis(self.tun(sitzung, **argumente))
-        except (Werkzeugfehler, ProjektFehler) as fehler:
+        except (Werkzeugfehler, ProjektFehler, DateiFehler) as fehler:
             return _ergebnis(str(fehler), fehler=True)
         except Exception as fehler:  # noqa: BLE001 -- wie dienst.bearbeite: nichts bricht stumm
             traceback.print_exc()

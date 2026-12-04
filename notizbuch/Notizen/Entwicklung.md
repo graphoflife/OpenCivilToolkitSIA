@@ -59,6 +59,37 @@ auf dem eigenen Rechner, mit eigenem Python und dem Zugang für Claude.
   Verbindung als nächster benutzte. Eingebaut mit dem Abweisen fremder
   Seiten; aufgefallen, weil die Seite neben `start_ui.py` nun
   `programm/hier` fragt und eine 404 bekommt.
+- **Im Programm liegt der Arbeitsstand auf der Platte**
+  (`opencivil/programm/arbeitsstand.py`, `web/js/ablage.js`): als
+  gewöhnliche Projektdatei `Arbeitsstand.json` im Ordner «OpenCivil» unter
+  den Dokumenten – welcher Ordner das ist, sagt `user-dirs.dirs`, sonst
+  `~/Documents`. Der Browser merkt sich nur noch, welches Projekt gezeigt
+  war und ob gespeichert ist. So geht die Arbeit nicht verloren, wenn
+  jemand die Daten des Browsers löscht, und Claude öffnet dieselbe Datei.
+  Neben `start_ui.py` und auf der Seite im Netz bleibt alles im Browser.
+  - **Reihenfolge:** jede Ablage trägt die Kennung ihrer Seite und eine
+    steigende Nummer; was nach einer neueren ankommt, gilt nicht. Die Seite
+    schickt immer nur eine, und nur die neueste wartet; was beim Schliessen
+    noch wartet, geht mit `keepalive` mit.
+  - **Sicherung:** was nicht in der Datenfassung von heute dasteht, bleibt
+    daneben, bevor die Seite die Datei überschreibt – «Arbeitsstand
+    (Datenfassung 0).json», «… (Datenfassung 2).json» nach dem Wechsel
+    zurück auf eine frühere Fassung, «… (unlesbar).json». Abgewiesen wird
+    nichts: sonst käme keine Änderung mehr auf die Platte, ohne dass es
+    jemand merkte. Speichern über MCP weist eine neuere Datei weiter ab.
+    Lässt sich die Datei gar nicht lesen, etwa ohne Recht dazu, startet die
+    Seite nicht und überschreibt nichts.
+  - **«Alles zurücksetzen»** löscht im Programm auch die Datei und nennt
+    sie im Text; die Sicherungen bleiben.
+  - Im Browser geprüft, mit einem leeren Benutzerordner: eine Änderung
+    steht in der Datei; von aussen geändert, ist sie nach dem Neuladen da;
+    eine Datei ohne Nummer und eine der Datenfassung 2 bleiben daneben,
+    die zweite mit dem Hinweis in der Seite; nach dem Zurücksetzen kommt
+    das Beispiel. Neben `start_ui.py` bleibt die Mappe im Browser.
+- **Wie eine Projektdatei geschrieben und gesichert wird, steht an einer
+  Stelle** (`opencivil/projekt/datei.py`), für MCP und den Arbeitsstand:
+  erst ganz daneben, dann an ihren Ort, damit ein Abbruch die alte nicht
+  zerstört.
 
 ## 2026-12-04 · Fassungen und Freigabe
 

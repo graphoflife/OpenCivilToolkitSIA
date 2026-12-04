@@ -33,7 +33,7 @@ from __future__ import annotations
 
 import threading
 import time
-from typing import Callable, Dict
+from typing import Any, Callable, Dict, Optional
 
 #: So lange wartet das Programm auf die Seite eines neuen Fensters, in Sekunden.
 WARTEN_S = 120.0
@@ -93,3 +93,12 @@ class Anwesenheit:
 
     def _frist(self, dauer: float) -> None:
         self._bis = max(self._bis, self._uhr() + dauer)
+
+
+def seite_von(rumpf: Any) -> Optional[str]:
+    """
+    Die Kennung der Seite in einer Anfrage ``{"seite": …}`` -- ``None``, wenn
+    keine taugt. Jede Seite waehlt ihre selbst (``web/js/programm.js``).
+    """
+    seite = rumpf.get("seite") if isinstance(rumpf, dict) else None
+    return seite if isinstance(seite, str) and 0 < len(seite) <= 100 else None

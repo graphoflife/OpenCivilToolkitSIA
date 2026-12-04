@@ -1,5 +1,5 @@
 ---
-erzeugt: 0414b917742f
+erzeugt: ddbc1c5e98d3
 art: modul
 tags: [modul]
 ---
@@ -82,6 +82,15 @@ def verlassen(self) -> bool
 
 Ob keine Seite mehr offen ist und keine Frist mehr laeuft – dann fuer immer.
 
+### seite_von
+
+```python
+def seite_von(rumpf: Any) -> Optional[str]
+```
+
+Die Kennung der Seite in einer Anfrage `{"seite": …}` – `None`, wenn
+keine taugt. Jede Seite waehlt ihre selbst (`web/js/programm.js`).
+
 
 ## Konstanten
 
@@ -91,4 +100,5 @@ Ob keine Seite mehr offen ist und keine Frist mehr laeuft – dann fuer immer.
 
 ## Gebraucht von
 
+- [[opencivil.programm.arbeitsstand]]
 - [[opencivil.programm.starter]]

@@ -2,8 +2,9 @@
 Das Programm auf dem eigenen Rechner (opencivil/programm): es läuft einmal je
 Benutzer, öffnet sein Fenster und endet, wenn keines mehr offen ist.
 
-Geprüft wird in einem leeren Zustandsordner, nie im echten, und ohne ein
-Fenster zu öffnen: wo das Programm eines öffnete, fängt der Test den Aufruf ab.
+Geprüft wird in leeren Ordnern – für den Zustand, die Einstellungen und den
+Arbeitsstand –, nie in den echten, und ohne ein Fenster zu öffnen: wo das
+Programm eines öffnete, fängt der Test den Aufruf ab.
 """
 
 import json
@@ -22,6 +23,9 @@ from unittest import mock
 
 from opencivil.programm import fenster, pfade, starter
 from opencivil.programm.anwesenheit import Anwesenheit
+from opencivil.programm.arbeitsstand import Arbeitsstand
+from opencivil.projekt.datei import als_text
+from opencivil.projekt.datenfassung import DATENFASSUNG
 
 WURZEL = Path(__file__).resolve().parents[1]
 
@@ -120,6 +124,23 @@ class TestFenster(unittest.TestCase):
 
 class TestPfade(unittest.TestCase):
 
+    def test_die_dokumente_nach_user_dirs(self):
+        with tempfile.TemporaryDirectory() as ordner:
+            einstellungen = Path(ordner)
+            umgebung = {"XDG_CONFIG_HOME": str(einstellungen)}
+            with mock.patch.dict(os.environ, umgebung):
+                self.assertEqual(pfade.dokumente(), Path.home() / "Documents/OpenCivil")
+                for zeile, ordner_der_dokumente in (
+                        ('XDG_DOCUMENTS_DIR="$HOME/Dokumente"', Path.home() / "Dokumente"),
+                        ('XDG_DOCUMENTS_DIR="/daten/Schriften"', Path("/daten/Schriften")),
+                        # Abgeschaltet: kein eigener Ordner, kein neuer «Documents».
+                        ('XDG_DOCUMENTS_DIR="$HOME"', Path.home())):
+                    with self.subTest(zeile=zeile):
+                        (einstellungen / "user-dirs.dirs").write_text(
+                            f'# von xdg-user-dirs-update\nXDG_DESKTOP_DIR="$HOME/Schreibtisch"\n'
+                            f'{zeile}\n', encoding="utf-8")
+                        self.assertEqual(pfade.dokumente(), ordner_der_dokumente / "OpenCivil")
+
     def test_xdg(self):
         with mock.patch.dict(os.environ, {"XDG_STATE_HOME": "/zustand"}):
             self.assertEqual(pfade.zustand(), Path("/zustand/OpenCivil"))
@@ -143,6 +164,82 @@ class TestSperre(unittest.TestCase):
             zweite.close()
 
 
+class TestArbeitsstand(unittest.TestCase):
+    """Der Arbeitsstand auf der Platte, ohne Server: was die Seite schickt, und was daraus wird."""
+
+    MAPPE = {"datenfassung": DATENFASSUNG, "projekte": [{"name": "Halle"}]}
+
+    def setUp(self):
+        self._ordner = tempfile.TemporaryDirectory()
+        self.pfad = Path(self._ordner.name) / "Dokumente" / "OpenCivil" / "Arbeitsstand.json"
+        self.arbeitsstand = Arbeitsstand(self.pfad)
+
+    def tearDown(self):
+        self._ordner.cleanup()
+
+    def ablegen(self, mappe, nummer, seite="a"):
+        antwort = self.arbeitsstand.ablegen({"mappe": mappe, "seite": seite, "nummer": nummer})
+        return antwort.status, antwort.daten
+
+    def test_hin_und_zurueck(self):
+        self.assertEqual(self.arbeitsstand.lesen().daten, {"roh": None})
+        self.assertEqual(self.ablegen(self.MAPPE, 1), (200, {"abgelegt": True}))
+        # Eine gewöhnliche Projektdatei, wie «Speichern» sie schreibt.
+        self.assertEqual(self.pfad.read_text(encoding="utf-8"), als_text(self.MAPPE))
+        self.assertEqual(self.arbeitsstand.lesen().daten, {"roh": als_text(self.MAPPE)})
+
+    def test_kein_stand_ueberschreibt_einen_spaeteren(self):
+        spaeter = {**self.MAPPE, "projekte": [{"name": "Halle 2"}]}
+        self.ablegen(spaeter, 2)
+        self.assertEqual(self.ablegen(self.MAPPE, 1), (200, {"abgelegt": False}))
+        self.assertEqual(self.pfad.read_text(encoding="utf-8"), als_text(spaeter))
+        # Eine andere Seite zählt für sich.
+        self.assertEqual(self.ablegen(self.MAPPE, 1, seite="b"), (200, {"abgelegt": True}))
+
+    def test_loeschen(self):
+        self.ablegen(self.MAPPE, 1)
+        self.assertEqual(self.ablegen(None, 2), (200, {"abgelegt": True}))
+        self.assertFalse(self.pfad.exists())
+        # Was vor dem Löschen geschickt wurde und danach ankommt, bringt ihn nicht zurück.
+        self.assertEqual(self.ablegen(self.MAPPE, 1), (200, {"abgelegt": False}))
+        self.assertFalse(self.pfad.exists())
+
+    def test_eine_aeltere_datenfassung_bleibt_als_sicherung(self):
+        self.pfad.parent.mkdir(parents=True)
+        alt = '{"projekte": [{"name": "Halle"}]}'
+        self.pfad.write_text(alt, encoding="utf-8")
+        self.ablegen(self.MAPPE, 1)
+        sicherung = self.pfad.with_name("Arbeitsstand (Datenfassung 0).json")
+        self.assertEqual(sicherung.read_text(encoding="utf-8"), alt)
+
+    def test_was_diese_fassung_nicht_oeffnet_bleibt_daneben(self):
+        """
+        Eine neuere Datenfassung, etwa nach dem Wechsel zurück auf eine frühere
+        Fassung, und was sich nicht lesen lässt: es bleibt daneben, und der
+        Arbeitsstand nimmt weiter an, was die Seite ablegt.
+        """
+        neuer = json.dumps({"datenfassung": DATENFASSUNG + 1, "projekte": []})
+        for nummer, (inhalt, sicherung) in enumerate((
+                (neuer, f"Arbeitsstand (Datenfassung {DATENFASSUNG + 1}).json"),
+                ("{nicht fertig", "Arbeitsstand (unlesbar).json"),
+                ('{"datenfassung": "zwei"}', "Arbeitsstand (unlesbar) 2.json")), start=1):
+            with self.subTest(sicherung=sicherung):
+                self.pfad.parent.mkdir(parents=True, exist_ok=True)
+                self.pfad.write_text(inhalt, encoding="utf-8")
+                self.assertEqual(self.ablegen(self.MAPPE, nummer), (200, {"abgelegt": True}))
+                self.assertEqual(self.pfad.with_name(sicherung).read_text(encoding="utf-8"),
+                                 inhalt)
+                self.assertEqual(self.pfad.read_text(encoding="utf-8"), als_text(self.MAPPE))
+
+    def test_was_nicht_taugt(self):
+        for rumpf in ({"seite": "a", "nummer": 1}, {"mappe": [], "seite": "a", "nummer": 1},
+                      {"mappe": None, "seite": "a", "nummer": True},
+                      {"mappe": None, "seite": "", "nummer": 1}, []):
+            with self.subTest(rumpf=rumpf):
+                self.assertEqual(self.arbeitsstand.ablegen(rumpf).status, 400)
+        self.assertFalse(self.pfad.exists())
+
+
 class TestProgramm(unittest.TestCase):
     """Das Programm im selben Prozess, mit kurzen Fristen und ohne Fenster."""
 
@@ -150,7 +247,8 @@ class TestProgramm(unittest.TestCase):
         self._ordner = tempfile.TemporaryDirectory()
         self.ordner = Path(self._ordner.name)
         anwesenheit = Anwesenheit(warten=0.5, nachlauf=0.3, stille=60)
-        self.programm = starter.Programm(0, anwesenheit)
+        self.arbeitsstand = Arbeitsstand(self.ordner / "Arbeitsstand.json")
+        self.programm = starter.Programm(0, anwesenheit, self.arbeitsstand)
         self.adresse = self.programm.adresse
         self.enterContext(mock.patch.object(starter, "TAKT_S", 0.05))
         self.enterContext(mock.patch("builtins.print"))
@@ -171,11 +269,23 @@ class TestProgramm(unittest.TestCase):
     def test_es_endet_mit_der_letzten_seite(self):
         hinweis = self.ordner / starter.ADRESSE
         self.assertEqual(json.loads(hinweis.read_text(encoding="utf-8"))["adresse"], self.adresse)
-        self.assertEqual(fragen(self.adresse + "programm/"), (200, {"programm": starter.NAME}))
+        self.assertEqual(fragen(self.adresse + "programm/"), (200, self.steckbrief()))
         self.assertEqual(fragen(self.adresse + "programm/weg", {"seite": "a"}), (200, {}))
         self.faden.join(5)
         self.assertFalse(self.faden.is_alive())
         self.assertFalse(hinweis.exists())
+
+    def steckbrief(self):
+        return {"programm": starter.NAME, "arbeitsstand": str(self.arbeitsstand.pfad)}
+
+    def test_der_arbeitsstand_ueber_den_server(self):
+        mappe = {"datenfassung": DATENFASSUNG, "projekte": []}
+        self.assertEqual(fragen(self.adresse + "programm/arbeitsstand"), (200, {"roh": None}))
+        self.assertEqual(fragen(self.adresse + "programm/arbeitsstand",
+                                {"mappe": mappe, "seite": "a", "nummer": 1}),
+                         (200, {"abgelegt": True}))
+        self.assertEqual(fragen(self.adresse + "programm/arbeitsstand"),
+                         (200, {"roh": als_text(mappe)}))
 
     def test_was_nicht_taugt(self):
         status, antwort = fragen(self.adresse + "programm/hier", {"seite": ""})
@@ -187,7 +297,7 @@ class TestProgramm(unittest.TestCase):
     def test_ein_neues_fenster(self):
         with mock.patch.object(fenster, "oeffnen") as oeffnen:
             self.assertEqual(fragen(self.adresse + "programm/fenster", {}),
-                             (200, {"programm": starter.NAME}))
+                             (200, self.steckbrief()))
         oeffnen.assert_called_once_with(self.adresse + "web/")
         fragen(self.adresse + "programm/weg", {"seite": "a"})
         # Es wartet auf die Seite des neuen Fensters -- bis die Frist um ist.
@@ -201,7 +311,9 @@ class TestEndet(unittest.TestCase):
 
     def test_was_endet_nimmt_nichts_mehr_an(self):
         """Nach dem Ja von «verlassen» bekommt jede Seite und jedes Fenster ein Nein."""
-        programm = starter.Programm(0, Anwesenheit(warten=0))
+        ordner = self.enterContext(tempfile.TemporaryDirectory())
+        programm = starter.Programm(0, Anwesenheit(warten=0),
+                                    Arbeitsstand(Path(ordner) / "Arbeitsstand.json"))
         self.addCleanup(programm.server.server_close)
         self.assertTrue(programm.anwesenheit.verlassen())
         with mock.patch.object(fenster, "oeffnen") as oeffnen:
@@ -216,7 +328,8 @@ class TestStarter(unittest.TestCase):
     def setUp(self):
         self._ordner = tempfile.TemporaryDirectory()
         heim = Path(self._ordner.name)
-        self.umgebung = {**os.environ, "HOME": str(heim), "XDG_STATE_HOME": str(heim / "zustand")}
+        self.umgebung = {**os.environ, "HOME": str(heim), "XDG_STATE_HOME": str(heim / "zustand"),
+                         "XDG_CONFIG_HOME": str(heim / "einstellungen")}
         self.hinweis = heim / "zustand" / "OpenCivil" / starter.ADRESSE
         self.laufende = []
 

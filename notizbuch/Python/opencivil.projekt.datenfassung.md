@@ -1,5 +1,5 @@
 ---
-erzeugt: 7b24e2605df5
+erzeugt: 8d12abbe3eb5
 art: modul
 tags: [modul]
 ---
@@ -77,6 +77,16 @@ def wohin(self, pfad: str) -> Optional[str]
 
 Wo der Wert an `pfad` nach dem Schritt steht – `None`, wo er nicht bleibt.
 
+### angegebene_datenfassung
+
+```python
+def angegebene_datenfassung(roh: Any) -> int
+```
+
+Die Datenfassung, die eine Datei angibt, 0, wo keine dasteht – auch eine
+neuere, als diese Fassung liest. Eine, die es nicht gibt, sagt ein
+[[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]].
+
 ### datenfassung_von
 
 ```python
@@ -113,6 +123,6 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 
 ## Gebraucht von
 
-- [[opencivil.mcp.sitzung]]
+- [[opencivil.projekt.datei]]
 - [[opencivil.projekt.mappe]]
 - [[opencivil.web.bruecke]]

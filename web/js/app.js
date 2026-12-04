@@ -15,7 +15,7 @@ import {
 } from './zustand.js';
 import {
   alsDateiSichern, ausDateiLaden, gerettete, geretteteHerunterladen, geretteteVerwerfen,
-  imBrowserAblegen, mappeHolen,
+  ablegen, aufDiePlatte, mappeHolen,
 } from './ablage.js';
 import { el, inhaltMarkieren, melden } from './dom.js';
 import { baumZeichnen } from './baum.js';
@@ -691,7 +691,7 @@ async function starten() {
   // Ein Klick in ein Feld markiert seinen Inhalt -- Tippen ersetzt ihn.
   inhaltMarkieren();
   fensterEinrichten(knoten.fenster);
-  ablageEinrichten(imBrowserAblegen);
+  ablageEinrichten(ablegen);
   horchen(allesZeichnen);
   // Die Konsole meldet, wenn ein Lauf etwas ergab -- gerechnet wird dabei nichts.
   konsoleVerbinden(() => aendern());
@@ -714,8 +714,10 @@ async function starten() {
     const kern = await kernBereitstellen(ladeanzeige);
     knoten.kernanzeige.textContent = kern.beschriftung;
     offlineEinrichten(kern.art === 'pyodide');
-    // Im Programm auf dem eigenen Rechner: es bleibt, solange die Seite offen ist.
-    if (kern.art === 'server') programmEinrichten();
+    // Im Programm auf dem eigenen Rechner: es bleibt, solange die Seite offen
+    // ist, und der Arbeitsstand liegt auf der Platte.
+    const programm = kern.art === 'server' ? await programmEinrichten() : null;
+    if (programm) aufDiePlatte(programm.arbeitsstand);
 
     const [katalog, abgelegt] = await Promise.all([api.katalog(), mappeHolen()]);
     const { mappe, gewaehlt, gesichert } = abgelegt;

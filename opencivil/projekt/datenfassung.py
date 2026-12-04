@@ -107,10 +107,11 @@ DATENFASSUNG = len(UEBERGAENGE)
 _UNERWARTET = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)
 
 
-def datenfassung_von(roh: Any) -> int:
+def angegebene_datenfassung(roh: Any) -> int:
     """
-    Die Datenfassung einer Datei, 0, wo keine dasteht. Eine aus einer
-    neueren Fassung des Werkzeugs geht nicht auf: die Meldung sagt es.
+    Die Datenfassung, die eine Datei angibt, 0, wo keine dasteht -- auch eine
+    neuere, als diese Fassung liest. Eine, die es nicht gibt, sagt ein
+    :class:`ProjektFehler`.
     """
     if not isinstance(roh, Mapping) or "datenfassung" not in roh:
         return 0
@@ -118,6 +119,15 @@ def datenfassung_von(roh: Any) -> int:
     if not isinstance(zahl, int) or isinstance(zahl, bool) or zahl < 1:
         raise ProjektFehler(f"'datenfassung' ist eine ganze Zahl ab 1, nicht "
                             f"{json.dumps(zahl, ensure_ascii=False)}.")
+    return zahl
+
+
+def datenfassung_von(roh: Any) -> int:
+    """
+    Die Datenfassung einer Datei, 0, wo keine dasteht. Eine aus einer
+    neueren Fassung des Werkzeugs geht nicht auf: die Meldung sagt es.
+    """
+    zahl = angegebene_datenfassung(roh)
     if zahl > DATENFASSUNG:
         raise ProjektFehler(f"Diese Datei stammt aus einer neueren Fassung des Werkzeugs: sie hat "
                             f"die Datenfassung {zahl}, diese Fassung liest bis {DATENFASSUNG}. "

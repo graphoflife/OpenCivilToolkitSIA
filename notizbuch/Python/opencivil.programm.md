@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f5031c66419
+erzeugt: 4f152d74ee76
 art: modul
 tags: [modul]
 ---
@@ -34,6 +34,7 @@ python3 -m opencivil.programm
 
 - [[opencivil.programm.__main__]] – startet das Programm: `python3 -m opencivil.programm`.
 - [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
+- [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
 - [[opencivil.programm.fenster]] – das Fenster des Programms.
 - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
 - [[opencivil.programm.starter]] – das Programm starten.

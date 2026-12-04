@@ -1,5 +1,5 @@
 ---
-erzeugt: 29419340fba7
+erzeugt: 93ce5fe5da93
 art: modul
 tags: [modul]
 ---
@@ -618,5 +618,6 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 ## Gebraucht von
 
 - [[opencivil.mcp.sitzung]]
+- [[opencivil.programm.arbeitsstand]]
 - [[opencivil.programm.starter]]
 - [[opencivil.web.server]]

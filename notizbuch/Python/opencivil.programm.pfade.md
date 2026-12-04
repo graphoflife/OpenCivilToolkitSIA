@@ -1,5 +1,5 @@
 ---
-erzeugt: 56949a4afd4e
+erzeugt: 0a1349ea4eb0
 art: modul
 tags: [modul]
 ---
@@ -23,6 +23,27 @@ def zustand() -> Path
 
 Was das Programm ueber sich selbst festhaelt – ob und wo es laeuft:
 `$XDG_STATE_HOME/OpenCivil`, sonst `~/.local/state/OpenCivil`.
+
+### dokumente
+
+```python
+def dokumente() -> Path
+```
+
+Was dem Benutzer gehoert, etwa der Arbeitsstand: der Ordner «OpenCivil»
+unter seinen Dokumenten. Welcher Ordner das ist, sagt
+`XDG_DOCUMENTS_DIR` in `user-dirs.dirs` – auf einem deutschen
+Linux meist «Dokumente» –, sonst `~/Documents`.
+
+### _benutzerordner
+
+```python
+def _benutzerordner(variable: str, vorgabe: str) -> Path
+```
+
+Ein Ordner aus `user-dirs.dirs` – dort steht er als `"$HOME/…"` oder
+als absoluter Pfad. Nur `"$HOME"` heisst: abgeschaltet, er ist der
+Benutzerordner selbst (so liest es auch GLib). Fehlt er, `~/vorgabe`.
 
 ### xdg
 

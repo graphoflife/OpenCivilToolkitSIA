@@ -24,18 +24,15 @@ from __future__ import annotations
 
 import copy
 import difflib
-import itertools
 import json
-import os
-import shutil
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, NamedTuple, Optional, Tuple
 
 from opencivil.projekt import Mappe, Projekt, ProjektFehler
+from opencivil.projekt import datei
 from opencivil.projekt.aufbau import BAUTEILE
-from opencivil.projekt.datenfassung import DATENFASSUNG, datenfassung_von
 from opencivil.projekt.eintraege import BauteilEintrag, MaterialEintrag
 from opencivil.projekt.lesen import ort_von
 from opencivil.projekt.netz import von_hand
@@ -120,17 +117,16 @@ class Sitzung:
         ohne ``pfad`` in ihre Datei. Eine andere, die es schon gibt, nur mit
         ``ueberschreiben``. Steht dort eine Datei einer aelteren Datenfassung,
         bleibt sie als Sicherung daneben, eine einer neueren bleibt, wie sie
-        ist (:func:`sichern`); zurueck kommen die Datei und, wo es eine gibt,
-        die Sicherung.
+        ist (:func:`opencivil.projekt.datei.sichern`); zurueck kommen die
+        Datei und, wo es eine gibt, die Sicherung.
         """
         mappe = self.offen()
         ziel = dateipfad(pfad) if pfad else self.pfad
         if ziel is None:
             raise Werkzeugfehler("Wohin? Die Mappe ist neu und hat noch keine Datei – pfad angeben.")
         ueberschreiben = ueberschreiben or ziel == self.pfad
-        sicherung = sichern(ziel) if ueberschreiben else None
-        schreiben(ziel, json.dumps(mappe.als_dict(), indent=2, ensure_ascii=False) + "\n",
-                  ueberschreiben=ueberschreiben)
+        sicherung = datei.sichern(ziel) if ueberschreiben else None
+        schreiben(ziel, datei.als_text(mappe.als_dict()), ueberschreiben=ueberschreiben)
         self.pfad, self.ungespeichert = ziel, False
         return ziel, sicherung
 
@@ -318,64 +314,14 @@ def dateipfad(pfad: str) -> Path:
     return Path(pfad).expanduser().resolve()
 
 
-def sichern(ziel: Path) -> Optional[Path]:
-    """
-    Legt eine Projektdatei einer aelteren Datenfassung beiseite, bevor sie
-    ueberschrieben wird: «Halle.json» bleibt als «Halle (Datenfassung 0).json»
-    -- eine aeltere Fassung des Werkzeugs oeffnet sie noch. Steht dort schon
-    eine andere Sicherung, bleibt auch sie: die neue heisst dann «Halle
-    (Datenfassung 0) 2.json». ``None``, wo nichts zu sichern ist -- keine
-    Datei, kein JSON-Objekt, schon die Datenfassung von heute. Eine Datei
-    einer neueren Datenfassung -- oder mit einer, die es nicht gibt --
-    ueberschreibt diese Fassung nicht, wie sie sie auch nicht oeffnet
-    (:func:`~opencivil.projekt.datenfassung.datenfassung_von`).
-    """
-    try:
-        inhalt = ziel.read_bytes()
-        roh = json.loads(inhalt.decode("utf-8"))
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-        return None
-    if not isinstance(roh, dict):
-        return None
-    try:
-        fassung = datenfassung_von(roh)
-    except ProjektFehler as fehler:
-        raise Werkzeugfehler(f"{ziel}: {fehler} Überschrieben wird sie nicht.") from None
-    if fassung == DATENFASSUNG:
-        return None
-    for nummer in itertools.count(1):
-        sicherung = ziel.with_name(f"{ziel.stem} (Datenfassung {fassung})"
-                                   f"{f' {nummer}' if nummer > 1 else ''}{ziel.suffix}")
-        if not sicherung.exists():
-            break
-        if sicherung.read_bytes() == inhalt:
-            return sicherung
-    try:
-        shutil.copy2(ziel, sicherung)
-    except OSError as fehler:
-        raise Werkzeugfehler(f"{ziel} stammt aus der Datenfassung {fassung} und liesse sich "
-                             f"nicht sichern ({fehler.strerror}) – nichts geschrieben.") from None
-    return sicherung
-
-
 def schreiben(ziel: Path, text: str, *, ueberschreiben: bool = False) -> None:
     """
-    Schreibt ``text`` nach ``ziel`` -- eine Datei, die es schon gibt, nur mit
-    ``ueberschreiben``. Erst ganz daneben, dann an ihren Ort: bricht etwas
-    ab, bleibt die alte Datei heil.
+    Schreibt ``text`` nach ``ziel`` (:func:`opencivil.projekt.datei.schreiben`)
+    -- eine Datei, die es schon gibt, nur mit ``ueberschreiben``.
     """
-    if ziel.is_dir():
-        raise Werkzeugfehler(f"{ziel} ist ein Ordner – einen Dateinamen angeben.")
-    if ziel.exists() and not ueberschreiben:
+    if ziel.is_file() and not ueberschreiben:
         raise Werkzeugfehler(f"{ziel} gibt es schon. Überschreiben nur mit ueberschreiben: true.")
-    zwischen = ziel.with_name(f".{ziel.name}.entsteht")
-    try:
-        ziel.parent.mkdir(parents=True, exist_ok=True)
-        zwischen.write_text(text, encoding="utf-8")
-        os.replace(zwischen, ziel)
-    except OSError as fehler:
-        zwischen.unlink(missing_ok=True)
-        raise Werkzeugfehler(f"{ziel} lässt sich nicht schreiben: {fehler.strerror}.") from None
+    datei.schreiben(ziel, text)
 
 
 def _rechnet(projekt: Projekt) -> bool:

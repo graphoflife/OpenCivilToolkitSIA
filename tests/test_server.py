@@ -73,7 +73,11 @@ class TestWerDarf(unittest.TestCase):
             self.assertEqual((antwort.status, antwort.getheader("Connection")), (404, "close"))
             verbindung.request("POST", "/api/katalog", body=b"{}",
                                headers={"Host": f"127.0.0.1:{self.port}"})
-            self.assertEqual(verbindung.getresponse().status, 200)
+            antwort = verbindung.getresponse()
+            # Ganz lesen: wer mit Ungelesenem schliesst, setzt die Verbindung
+            # zurueck, und der Server meldet es mit einem Traceback.
+            antwort.read()
+            self.assertEqual(antwort.status, 200)
         finally:
             verbindung.close()
 

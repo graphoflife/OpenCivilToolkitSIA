@@ -1,5 +1,5 @@
 ---
-erzeugt: 54e7a5fb67c5
+erzeugt: 811d6f758ecb
 art: modul
 tags: [modul]
 ---
@@ -106,8 +106,8 @@ Schreibt die Mappe, wie «Speichern» der Seite, mit den Sandboxen –
 ohne `pfad` in ihre Datei. Eine andere, die es schon gibt, nur mit
 `ueberschreiben`. Steht dort eine Datei einer aelteren Datenfassung,
 bleibt sie als Sicherung daneben, eine einer neueren bleibt, wie sie
-ist ([[opencivil.mcp.sitzung#sichern|sichern]]); zurueck kommen die Datei und, wo es eine gibt,
-die Sicherung.
+ist ([[opencivil.projekt.datei#sichern|opencivil.projekt.datei.sichern]]); zurueck kommen die
+Datei und, wo es eine gibt, die Sicherung.
 
 #### Sitzung.offen
 
@@ -240,31 +240,14 @@ def dateipfad(pfad: str) -> Path
 
 Ein Pfad, wie ein Werkzeug ihn bekommt – `~` und Relatives vom Arbeitsverzeichnis aus aufgeloest.
 
-### sichern
-
-```python
-def sichern(ziel: Path) -> Optional[Path]
-```
-
-Legt eine Projektdatei einer aelteren Datenfassung beiseite, bevor sie
-ueberschrieben wird: «Halle.json» bleibt als «Halle (Datenfassung 0).json»
-– eine aeltere Fassung des Werkzeugs oeffnet sie noch. Steht dort schon
-eine andere Sicherung, bleibt auch sie: die neue heisst dann «Halle
-(Datenfassung 0) 2.json». `None`, wo nichts zu sichern ist – keine
-Datei, kein JSON-Objekt, schon die Datenfassung von heute. Eine Datei
-einer neueren Datenfassung – oder mit einer, die es nicht gibt –
-ueberschreibt diese Fassung nicht, wie sie sie auch nicht oeffnet
-([[opencivil.projekt.datenfassung#datenfassung_von|datenfassung_von]]).
-
 ### schreiben
 
 ```python
 def schreiben(ziel: Path, text: str, *, ueberschreiben: bool=False) -> None
 ```
 
-Schreibt `text` nach `ziel` – eine Datei, die es schon gibt, nur mit
-`ueberschreiben`. Erst ganz daneben, dann an ihren Ort: bricht etwas
-ab, bleibt die alte Datei heil.
+Schreibt `text` nach `ziel` ([[opencivil.projekt.datei#schreiben|opencivil.projekt.datei.schreiben]])
+– eine Datei, die es schon gibt, nur mit `ueberschreiben`.
 
 ### _rechnet
 
@@ -284,7 +267,7 @@ Ob der Kern das Projekt aufbauen kann – ohne Fehler, der alles anhaelt.
 
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
-- [[opencivil.projekt.datenfassung]]
+- [[opencivil.projekt.datei]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.netz]]

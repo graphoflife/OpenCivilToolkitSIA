@@ -1,5 +1,5 @@
 ---
-erzeugt: 4438a60f1b10
+erzeugt: bc98e830215a
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -230,6 +230,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
 - [[opencivil.programm]] – das Programm auf dem eigenen Rechner.
     - [[opencivil.programm.__main__]] – startet das Programm: `python3 -m opencivil.programm`.
     - [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
+    - [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
     - [[opencivil.programm.fenster]] – das Fenster des Programms.
     - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
     - [[opencivil.programm.starter]] – das Programm starten.
@@ -262,6 +263,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
     - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
+    - [[opencivil.projekt.datei]] – eine Projektdatei auf der Platte.
     - [[opencivil.projekt.datenfassung]] – in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.
     - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.durchstanzen]] – ein Durchstanznachweis, wie die Oberflaeche ihn beschreibt.

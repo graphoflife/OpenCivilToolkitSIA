@@ -6,7 +6,8 @@ VERANTWORTUNG:
 (:mod:`opencivil.web.server`) mit den Wegen des Programms
 (:class:`Programm`), oeffnet ein Fenster (:mod:`opencivil.programm.fenster`)
 und endet, wenn keines mehr offen ist
-(:mod:`opencivil.programm.anwesenheit`).
+(:mod:`opencivil.programm.anwesenheit`). Den Arbeitsstand legt die Seite
+ueber ihn auf die Platte (:mod:`opencivil.programm.arbeitsstand`).
 
 EINMAL JE BENUTZER:
 Laeuft das Programm schon, startet ein zweiter Aufruf keinen zweiten Server:
@@ -37,7 +38,8 @@ from pathlib import Path
 from typing import Any, BinaryIO, Optional, Sequence
 
 from opencivil.programm import fenster, pfade
-from opencivil.programm.anwesenheit import Anwesenheit
+from opencivil.programm.anwesenheit import Anwesenheit, seite_von
+from opencivil.programm.arbeitsstand import DATEINAME, Arbeitsstand
 from opencivil.web.dienst import Antwort
 from opencivil.web.server import binden
 from opencivil.web.umschlag import fehlerdaten
@@ -69,34 +71,42 @@ _DIREKT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 class Programm:
-    """Das laufende Programm: der Server mit seinen Wegen, und wer gerade hinschaut."""
+    """
+    Das laufende Programm: der Server mit seinen Wegen, wer gerade
+    hinschaut, und der Arbeitsstand -- ohne einen eigenen der in den
+    Dokumenten des Benutzers.
+    """
 
-    def __init__(self, port: int, anwesenheit: Optional[Anwesenheit] = None) -> None:
+    def __init__(self, port: int, anwesenheit: Optional[Anwesenheit] = None,
+                 arbeitsstand: Optional[Arbeitsstand] = None) -> None:
         self.anwesenheit = anwesenheit or Anwesenheit()
+        self.arbeitsstand = arbeitsstand or Arbeitsstand(pfade.dokumente() / DATEINAME)
         self.server = binden(port, wege={
             ("GET", "/programm/"): self.steckbrief,
             ("POST", "/programm/hier"): self.hier,
             ("POST", "/programm/weg"): self.weg,
             ("POST", "/programm/fenster"): self.neues_fenster,
+            ("GET", "/programm/arbeitsstand"): self.arbeitsstand.lesen,
+            ("POST", "/programm/arbeitsstand"): self.arbeitsstand.ablegen,
         })
         self.adresse = f"http://127.0.0.1:{self.server.server_address[1]}/"
 
     # -- Wege ---------------------------------------------------------------
 
     def steckbrief(self, _rumpf: Any = None) -> Antwort:
-        """Wer hier laeuft -- fuer einen zweiten Start, der fragt."""
-        return Antwort({"programm": NAME})
+        """Wer hier laeuft, und wo sein Arbeitsstand liegt -- fuer die Seite und einen zweiten Start."""
+        return Antwort({"programm": NAME, "arbeitsstand": str(self.arbeitsstand.pfad)})
 
     def hier(self, rumpf: Any) -> Antwort:
         """Eine Seite meldet sich: sie ist offen."""
-        seite = _seite(rumpf)
+        seite = seite_von(rumpf)
         if seite is None:
             return _ohne_seite()
         return self.steckbrief() if self.anwesenheit.hier(seite) else _endet()
 
     def weg(self, rumpf: Any) -> Antwort:
         """Eine Seite meldet sich ab."""
-        seite = _seite(rumpf)
+        seite = seite_von(rumpf)
         if seite is None:
             return _ohne_seite()
         self.anwesenheit.weg(seite)
@@ -114,29 +124,25 @@ class Programm:
     def betreiben(self, ordner: Path, *, mit_fenster: bool = True) -> None:
         """Bedient die Oberflaeche, bis kein Fenster mehr offen ist -- oder Strg+C."""
         hinweis = ordner / ADRESSE
-        # Zuerst: ``shutdown`` wartet auf diesen Faden und kaeme ohne ihn nie zurueck.
-        threading.Thread(target=self.server.serve_forever, daemon=True).start()
-        try:
+        with self.server:
+            # Vor der ersten Antwort: wer das Programm erreicht hat, findet es auch.
             hinweis.write_text(json.dumps({"adresse": self.adresse, "prozess": os.getpid()}),
                                encoding="utf-8")
-            print(f"{NAME} – Oberfläche läuft auf {self.adresse}", flush=True)
-            if mit_fenster:
-                self.neues_fenster()
-            while not self.anwesenheit.verlassen():
-                time.sleep(TAKT_S)
-            print("Kein Fenster mehr offen – beendet.", flush=True)
-        except KeyboardInterrupt:
-            print("\nBeendet.", flush=True)
-        finally:
-            self.server.shutdown()
-            self.server.server_close()
-            hinweis.unlink(missing_ok=True)
-
-
-def _seite(rumpf: Any) -> Optional[str]:
-    """Die Kennung der Seite aus ``{"seite": …}`` -- ``None``, wenn keine taugt."""
-    seite = rumpf.get("seite") if isinstance(rumpf, dict) else None
-    return seite if isinstance(seite, str) and 0 < len(seite) <= 100 else None
+            # Erst mit diesem Faden beginnt, was ``finally`` aufraeumt: ``shutdown``
+            # wartet auf ihn und kaeme ohne ihn nie zurueck.
+            threading.Thread(target=self.server.serve_forever, daemon=True).start()
+            try:
+                print(f"{NAME} – Oberfläche läuft auf {self.adresse}", flush=True)
+                if mit_fenster:
+                    self.neues_fenster()
+                while not self.anwesenheit.verlassen():
+                    time.sleep(TAKT_S)
+                print("Kein Fenster mehr offen – beendet.", flush=True)
+            except KeyboardInterrupt:
+                print("\nBeendet.", flush=True)
+            finally:
+                self.server.shutdown()
+                hinweis.unlink(missing_ok=True)
 
 
 def _ohne_seite() -> Antwort:

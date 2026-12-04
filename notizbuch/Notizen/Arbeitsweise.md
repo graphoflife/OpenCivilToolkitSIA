@@ -288,10 +288,12 @@ was daran hängt, geschieht nicht. Ein Bildschirmfoto erzwingt ein Bild
 (2026-12-04).
 
 Das Programm (`python3 -m opencivil.programm`) nur mit einem leeren
-Zustandsordner prüfen, `XDG_STATE_HOME` im Scratchpad, mit `--kein-fenster`
-und auf Port 8082 – nie mit dem Ordner des Benutzers, nie auf seinem Port
-8262 und nie mit einem Fenster in seinem Chrome. Es endet von selbst, gut
-15 s nachdem die Seite gegangen ist.
+Benutzerordner prüfen: `HOME`, `XDG_STATE_HOME` und `XDG_CONFIG_HOME` im
+Scratchpad – sonst legte die Seite ihren Arbeitsstand in die echten
+Dokumente –, mit `--kein-fenster` und auf Port 8082; nie mit den Ordnern
+des Benutzers, nie auf seinem Port 8262 und nie mit einem Fenster in seinem
+Chrome. Es endet von selbst, gut 15 s nachdem die Seite gegangen ist.
+Danach den Speicher der Seite auf Port 8082 leeren.
 
 ## Wohin welche Notiz gehört
 

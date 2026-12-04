@@ -10,6 +10,7 @@ folgen mit ihren Paketen.
 from __future__ import annotations
 
 import os
+import re
 from pathlib import Path
 
 #: Der Name des Ordners, den das Programm an jedem seiner Orte anlegt.
@@ -22,6 +23,36 @@ def zustand() -> Path:
     ``$XDG_STATE_HOME/OpenCivil``, sonst ``~/.local/state/OpenCivil``.
     """
     return xdg("XDG_STATE_HOME", ".local/state") / NAME
+
+
+def dokumente() -> Path:
+    """
+    Was dem Benutzer gehoert, etwa der Arbeitsstand: der Ordner «OpenCivil»
+    unter seinen Dokumenten. Welcher Ordner das ist, sagt
+    ``XDG_DOCUMENTS_DIR`` in ``user-dirs.dirs`` -- auf einem deutschen
+    Linux meist «Dokumente» --, sonst ``~/Documents``.
+    """
+    return _benutzerordner("XDG_DOCUMENTS_DIR", "Documents") / NAME
+
+
+def _benutzerordner(variable: str, vorgabe: str) -> Path:
+    """
+    Ein Ordner aus ``user-dirs.dirs`` -- dort steht er als ``"$HOME/…"`` oder
+    als absoluter Pfad. Nur ``"$HOME"`` heisst: abgeschaltet, er ist der
+    Benutzerordner selbst (so liest es auch GLib). Fehlt er, ``~/vorgabe``.
+    """
+    try:
+        text = (xdg("XDG_CONFIG_HOME", ".config") / "user-dirs.dirs").read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        text = ""
+    treffer = re.search(rf'^{variable}="([^"]*)"\s*$', text, re.MULTILINE)
+    if treffer:
+        wert = treffer.group(1)
+        if wert == "$HOME" or wert.startswith("$HOME/"):
+            return Path.home() / wert[len("$HOME/"):]
+        if os.path.isabs(wert):
+            return Path(wert)
+    return Path.home() / vorgabe
 
 
 def xdg(variable: str, vorgabe: str) -> Path:

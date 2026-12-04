@@ -9,6 +9,10 @@
  *
  * Neben `start_ui.py` antwortet auf die erste Meldung niemand -- dann tut die
  * Seite nichts weiter.
+ *
+ * Im Programm liegt auch der Arbeitsstand nicht im Browser, sondern als Datei
+ * (opencivil/programm/arbeitsstand.py). Hier steht, wie er hin- und
+ * zurückkommt; wann, sagt ablage.js.
  */
 
 /** Das Projektverzeichnis, von dieser Datei aus gesehen (web/js/ -> ../../). */
@@ -26,12 +30,16 @@ const SEITE = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}
 
 const RUMPF = JSON.stringify({ seite: SEITE });
 
+/** Eine Ablage bis zu dieser Grösse überlebt, dass die Seite geht (`keepalive`, höchstens 64 KiB). */
+const KEEPALIVE_BYTES = 60_000;
+
+/** Was das Programm über sich sagt, wenn die Seite sich meldet -- null, wo keines antwortet. */
 async function melden() {
   try {
     const antwort = await fetch(new URL('programm/hier', WURZEL), { method: 'POST', body: RUMPF });
-    return antwort.ok;
+    return antwort.ok ? await antwort.json() : null;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -39,15 +47,94 @@ async function melden() {
  * Meldet die Seite beim Programm an, wenn eines sie zeigt, und hält sie
  * angemeldet, bis sie geht.
  *
- * @returns {Promise<boolean>} ob ein Programm die Seite zeigt
+ * @returns {Promise<{programm: string, arbeitsstand: string}|null>} was das
+ *   Programm über sich sagt, mit dem Pfad des Arbeitsstands -- null, wenn
+ *   keines die Seite zeigt
  */
 export async function programmEinrichten() {
-  if (!(await melden())) return false;
+  const steckbrief = await melden();
+  if (!steckbrief) return null;
   setInterval(melden, TAKT_MS);
   // Beim Schliessen und Neuladen. Ein Beacon kommt auch noch an, wenn die
   // Seite schon weg ist.
-  addEventListener('pagehide', () => navigator.sendBeacon(new URL('programm/weg', WURZEL), RUMPF));
+  addEventListener('pagehide', () => {
+    // Wartet noch eine Ablage, geht sie jetzt -- später ginge sie nie mehr.
+    if (wartet) senden(wartet);
+    wartet = null;
+    navigator.sendBeacon(new URL('programm/weg', WURZEL), RUMPF);
+  });
   // Zurück aus dem Zwischenspeicher des Browsers: wieder da.
   addEventListener('pageshow', (ereignis) => { if (ereignis.persisted) melden(); });
-  return true;
+  return steckbrief;
+}
+
+// ===========================================================================
+// Der Arbeitsstand
+// ===========================================================================
+
+/**
+ * Der Arbeitsstand auf der Platte, als Text, wie er dasteht -- `null`, wo es
+ * noch keinen gibt. Wirft, wenn er sich nicht lesen lässt: dann darf ihn die
+ * Seite auch nicht überschreiben.
+ *
+ * @returns {Promise<string|null>}
+ */
+export async function arbeitsstandLesen() {
+  let antwort;
+  try {
+    antwort = await fetch(new URL('programm/arbeitsstand', WURZEL), { cache: 'no-store' });
+  } catch (ursache) {
+    throw new Error(`Der Arbeitsstand ist nicht erreichbar: ${ursache.message}`);
+  }
+  const daten = await antwort.json();
+  if (!antwort.ok) throw new Error(daten.fehler);
+  return daten.roh;
+}
+
+/** Wie viele Ablagen diese Seite gemacht hat: das Programm nimmt keine ältere nach einer neueren. */
+let nummer = 0;
+
+/** Die neueste Ablage, solange eine frühere noch unterwegs ist -- sonst null. */
+let wartet = null;
+let unterwegs = false;
+
+/**
+ * Legt die Mappe als Arbeitsstand auf die Platte. Immer nur eine Ablage ist
+ * unterwegs; was während ihr kommt, wartet, und nur das Neueste.
+ */
+export function arbeitsstandAblegen(mappe) {
+  wartet = { mappe, nummer: ++nummer, seite: SEITE };
+  if (!unterwegs) abarbeiten();
+}
+
+/** Löscht den Arbeitsstand («Alles zurücksetzen») -- erfüllt, wenn das Programm es getan hat. */
+export async function arbeitsstandLoeschen() {
+  wartet = null;
+  await senden({ mappe: null, nummer: ++nummer, seite: SEITE });
+}
+
+async function abarbeiten() {
+  unterwegs = true;
+  while (wartet) {
+    const ablage = wartet;
+    wartet = null;
+    await senden(ablage);
+  }
+  unterwegs = false;
+}
+
+/**
+ * Schickt eine Ablage. Scheitert sie, sagt es nur die Konsole: es ist das
+ * Netz darunter, gespeichert wird mit «Speichern» -- wie im Browser.
+ */
+async function senden(ablage) {
+  const rumpf = new TextEncoder().encode(JSON.stringify(ablage));
+  try {
+    const antwort = await fetch(new URL('programm/arbeitsstand', WURZEL), {
+      method: 'POST', body: rumpf, keepalive: rumpf.length <= KEEPALIVE_BYTES,
+    });
+    if (!antwort.ok) console.warn('Arbeitsstand nicht abgelegt:', (await antwort.json()).fehler);
+  } catch (fehler) {
+    console.warn('Arbeitsstand nicht abgelegt:', fehler);
+  }
 }
