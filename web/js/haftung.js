@@ -14,11 +14,12 @@
  * bei jedem Öffnen.
  *
  * «Über» in der Fussleiste zeigt dasselbe jederzeit, zum Schliessen wie
- * jedes Fenster.
+ * jedes Fenster, dazu die Fassung und was sie neu bringt (fassung.js).
  */
 
 import { el } from './dom.js';
 import { dialogFenster } from './fenster.js';
+import { fassungszeile, wasNeuIst } from './fassung.js';
 
 /** Welche Fassung bestätigt ist. */
 const BESTAETIGT = 'opencivil.haftung';
@@ -44,50 +45,59 @@ function merken(fassung) {
   }
 }
 
-/** Das Fenster, das nur «Verstanden» schliesst -- solange die Fassung der Seite nicht bestätigt ist. */
+/**
+ * Das Fenster, das nur «Verstanden» schliesst -- solange die Fassung der
+ * Seite nicht bestätigt ist. Erfüllt, sobald sie es ist.
+ */
 function fragen(vorlage) {
   const fassung = vorlage.dataset.fassung;
-  if (bestaetigt(fassung)) return;
-  let verstanden = false;
-  const dialog = dialogFenster({
-    titel: 'OpenCivilToolkitSIA',
-    zusatz: 'vor dem ersten Gebrauch',
-    zeichen: 'haftung',
-    klasse: '.haftung',
-    zwingend: true,
-    inhalt: (schliessen) => [
-      ...text(vorlage),
-      el('div.haftung-knoepfe', {}, [el('button.knopf.knopf-haupt', {
-        type: 'button',
-        text: 'Verstanden',
-        on: {
-          click: () => {
-            verstanden = true;
-            merken(fassung);
-            schliessen();
-          },
-        },
-      })]),
-    ],
-  });
-  // Zweimal Esc schliesst ein Fenster im Browser auch gegen seinen Willen: dann kommt es wieder.
-  dialog.addEventListener('close', () => {
-    if (!verstanden) fragen(vorlage);
+  if (bestaetigt(fassung)) return Promise.resolve();
+  return new Promise((erfuellen) => {
+    const zeigen = () => {
+      let verstanden = false;
+      const dialog = dialogFenster({
+        titel: 'OpenCivilToolkitSIA',
+        zusatz: 'vor dem ersten Gebrauch',
+        zeichen: 'haftung',
+        klasse: '.haftung',
+        zwingend: true,
+        inhalt: (schliessen) => [
+          ...text(vorlage),
+          el('div.haftung-knoepfe', {}, [el('button.knopf.knopf-haupt', {
+            type: 'button',
+            text: 'Verstanden',
+            on: {
+              click: () => {
+                verstanden = true;
+                merken(fassung);
+                schliessen();
+              },
+            },
+          })]),
+        ],
+      });
+      // Zweimal Esc schliesst ein Fenster im Browser auch gegen seinen Willen: dann kommt es wieder.
+      dialog.addEventListener('close', () => (verstanden ? erfuellen() : zeigen()));
+    };
+    zeigen();
   });
 }
 
 /**
  * Einmal beim Start, vor dem Kern: fragt, wenn nötig, und legt «Über» auf
- * `knopf`. Ohne Vorlage -- eine Seite ohne Brücke -- geschieht nichts.
+ * `knopf`. Gibt ein Versprechen zurück, erfüllt, sobald der
+ * Haftungsausschluss bestätigt ist -- gleich, wenn er es schon war. Ohne
+ * Vorlage -- eine Seite ohne Brücke -- geschieht nichts, und es ist
+ * gleich erfüllt.
  */
 export function haftungEinrichten(knopf) {
   const vorlage = document.getElementById('haftung');
-  if (!vorlage) return;
+  if (!vorlage) return Promise.resolve();
   knopf.addEventListener('click', () => dialogFenster({
     titel: 'Über OpenCivilToolkitSIA',
     zeichen: 'haftung',
     klasse: '.haftung',
-    inhalt: () => text(vorlage),
+    inhalt: () => [fassungszeile(), ...text(vorlage), wasNeuIst()].filter(Boolean),
   }));
-  fragen(vorlage);
+  return fragen(vorlage);
 }

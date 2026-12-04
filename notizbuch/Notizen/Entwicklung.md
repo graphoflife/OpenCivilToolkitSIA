@@ -7,6 +7,69 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-04 · Fassungen und Freigabe
+
+Schritt 2 des Plans vom 2026-12-04, siehe [[TODO]]: das Werkzeug hat eine
+Nummer, und die Seite im Netz ändert sich nur noch mit einer Freigabe
+(Benutzer, 2026-12-04). Wie man freigibt, steht in [[Arbeitsweise]].
+
+- **Die Nummer steht an einer Stelle,** `FASSUNG` in `opencivil/fassung.py`.
+  Sie nennt die zuletzt freigegebene Fassung, vor der ersten `None`, und
+  wird im Commit der Freigabe gesetzt; dazwischen bleibt sie stehen. Ein
+  Merker «in Arbeit» hätte je Freigabe einen zweiten Commit verlangt, den
+  man vergisst. Die Marke einer Freigabe hat immer drei Zahlen, `v1.1.0`
+  für «1.1»: so hat jede Fassung genau einen Namen, und der Ablauf auf
+  GitHub prüft, dass Marke und Nummer zusammenpassen.
+- **Was neu ist, steht in vier Sprachen in einer Datei,** `fassungen/1.1.md`:
+  GitHub zeigt sie wörtlich als Text der Freigabe, die Seite den deutschen
+  Abschnitt. Darum ist ihre Form streng (`neu_lesen`): je Sprache ein
+  Abschnitt, je Satz eine Zeile – ein Umbruch mitten im Satz wäre auf
+  GitHub ein Umbruch im Text. Und reiner Text: «*», «<», «@», «#» und
+  ihresgleichen deutet GitHub als Markdown, als HTML oder als Erwähnung,
+  die Seite zeigt sie, wie sie dastehen. «_» innerhalb eines Zeichens wie
+  «a_min» deutet GitHub nicht und bleibt erlaubt.
+- **Auf der Seite:** «Über» nennt zuoberst Fassung und Datenfassung, mit dem
+  Weg zu allen Freigaben, und zuunterst, was neu ist; die Einstellungen
+  haben einen Abschnitt «Fassung». Nach einer Freigabe zeigt die Seite
+  einmal «Neu in Fassung 1.1», aber nur wer sie schon benutzt hat, und erst
+  wenn der Haftungsausschluss bestätigt ist: zwei Fenster übereinander
+  wären eines zu viel. Als gesehen gilt die Fassung erst, wenn ihr Fenster
+  aufgeht – wer vor «Verstanden» neu lädt, verpasst es sonst. Die Brücke schreibt alles als Vorlage in
+  `web/index.html`, wie den Haftungsausschluss – es steht da, auch wenn der
+  Kern nicht startet. MCP nennt die Fassung in `initialize`, vor der ersten
+  «0».
+- **Der Ablauf auf GitHub,** `.github/workflows/freigabe.yml`, läuft nur bei
+  einer Marke: Quellen holen, die Marke prüfen (`werkzeug/freigabe.py`),
+  alle Tests, das Programm packen und ausgepackt starten
+  (`werkzeug/paket.py`), die Freigabe anlegen. Ohne fremde Bausteine, auch
+  ohne `actions/checkout`: das Repo ist öffentlich, `git fetch` genügt. Den
+  Schlüssel des Ablaufs bekommt nur der letzte Schritt; die Tests laufen
+  ohne ihn. Je Marke ein Lauf: in einer gemeinsamen Gruppe verwürfe GitHub
+  eine wartende Freigabe, sobald eine dritte Marke kommt.
+- **Die Seite schiebt der Ablauf nicht:** was ein Workflow mit seinem
+  Schlüssel in einen Zweig schiebt, baut GitHub Pages nicht neu – so steht
+  es in der Hilfe von GitHub. Den Zweig `freigabe` schiebt darum, wer
+  freigibt, von hier aus, sobald der Ablauf grün ist. Ein eigener
+  Schlüssel im Repo könnte es selbst, wäre aber ein Geheimnis mehr, das
+  jemand verwalten und erneuern muss.
+- **Das Programm als Zip** (`werkzeug/paket.py`): Kern, Oberfläche,
+  Notizbuch, `start_ui.py` und MCP, ohne Tests und Werkzeuge, 20 MB. Was
+  hineinkommt, sagt Git: was `.gitignore` ausnimmt, bleibt draussen, auch
+  wenn es daliegt. Pyodide und das Paket der Kernquellen müssen mit, anders
+  als im Plan: die App «Python» rechnet immer im Browser, auch neben dem
+  lokalen Server, damit keine Webseite Code auf dem Rechner ausführt. Ein
+  Helfer fand es in der Durchsicht; wie ein Update trotzdem klein bleibt,
+  ist offen in [[TODO]]. Dieselben Dateien geben Byte für Byte dasselbe
+  Zip, daneben `SHA256SUMS`. `--pruefen` packt es in einem leeren Ordner
+  aus und startet die Oberfläche; gefragt wird die Adresse, die sie selbst
+  nennt, so antwortet kein fremder Server an ihrer Stelle. Jede Datei, die
+  die Seite zum Starten braucht, muss da sein (`bruecke.vorrat()`, dieselbe
+  Liste wie für den Service Worker), das Beispiel muss rechnen, MCP muss
+  sich melden – alles aus dem ausgepackten Ordner: fehlt dem Paket eine
+  Datei, fällt es dort auf.
+- **Ausprobieren ohne Freigabe:** eine Marke `probe-…` lässt den Ablauf
+  alles tun ausser der Freigabe.
+
 ## 2026-12-04 · Datenfassungen: alte Dateien gehen immer auf
 
 Der Benutzer (2026-12-04): das Werkzeug ist kein Prototyp mehr. Ändert eine

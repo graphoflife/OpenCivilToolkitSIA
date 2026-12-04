@@ -8702,6 +8702,21 @@
       ]
     },
     {
+      "name": "opencivil.fassung",
+      "pfad": "Python/opencivil.fassung.md",
+      "art": "modul",
+      "kurz": "welche Fassung des Werkzeugs das ist, und was jede neu bringt.",
+      "stichworte": [
+        "zahlen",
+        "marke",
+        "aus_marke",
+        "neu_datei",
+        "neu_lesen",
+        "neu_text",
+        "neu"
+      ]
+    },
+    {
       "name": "opencivil.geotechnik",
       "pfad": "Python/opencivil.geotechnik.md",
       "art": "modul",
@@ -14168,6 +14183,9 @@
         "haftung",
         "haftung_stimmt",
         "haftung_schreiben",
+        "fassungsvorlage",
+        "fassung_stimmt",
+        "fassung_schreiben",
         "vorrat",
         "fremdmarke",
         "vorrat_marken",

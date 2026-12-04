@@ -16,7 +16,11 @@ technisches Beiwerk darf englisch bleiben (`Groesse`, `Nachweis` neben
 - Nach **jeder** abgeschlossenen Änderung ein Commit, nicht gesammelt am Ende
   einer Sitzung. Die Commits sind das Rückfallnetz des Benutzers; grosse
   Sammel-Commits nehmen es ihm. Nicht vorher fragen – das ist bewilligt.
-- Danach Push nach `origin/main`. Ein Push veröffentlicht die Seite.
+- Danach Push nach `origin/main`. Die Seite im Netz kommt aus dem Zweig
+  `freigabe` und ändert sich nur mit einer Freigabe (Benutzer, 2026-12-04;
+  unten, «Fassung freigeben»). Bis der Benutzer die Quelle der Seite auf
+  den Zweig umgestellt hat – offen in [[TODO]] –, veröffentlicht noch jeder
+  Push.
 - Beim Push meldet sich Git mit dem Zugang an, den es in `~/.git-credentials`
   hält (seit 2026-11-22). Das Programm `gh` ist ein Snap und startet in der
   Claude-App nicht, weder in der Shell noch im Terminal der App; die Meldung
@@ -81,8 +85,8 @@ Nummer (von vor dem 2026-12-04) weiter aufgehen sollen: dann braucht der
 - Repo: <https://github.com/graphoflife/OpenCivilToolkitSIA>, öffentlich,
   Branch `main`.
 - Seite: <https://graphoflife.github.io/OpenCivilToolkitSIA/>. GitHub Pages
-  liefert direkt vom Branch aus dem Wurzelverzeichnis, ohne Actions-Bau; nach
-  dem Push dauert es etwa 20 s.
+  liefert direkt vom Zweig `freigabe` aus dem Wurzelverzeichnis, ohne
+  Actions-Bau; nach dem Push des Zweigs dauert es etwa 20 s.
 - Dort rechnet Python in Pyodide: die Seite lädt die `.py`-Dateien aus
   `opencivil/` in einem Stück, `web/kern/quellen.json`, das die Brücke
   schreibt. `.nojekyll` bleibt liegen – ohne die Datei machte GitHub aus jeder
@@ -92,8 +96,60 @@ Nummer (von vor dem 2026-12-04) weiter aufgehen sollen: dann braucht der
 - Pyodide liegt im Repo statt auf einem CDN, Pages baut vom Branch statt über
   Actions. So hat es der Benutzer am 2026-09-11 entschieden, nachdem er die
   Alternativen gesehen hatte. Nicht ohne Rückfrage umstellen.
+- GitHub Actions nur für Freigaben (Benutzer, 2026-12-04):
+  `.github/workflows/freigabe.yml` läuft bei einer Marke `v…` oder
+  `probe-…`, sonst nie, und ohne fremde Bausteine – kein `uses:`, nur
+  Befehle und die Werkzeuge im Repo. `tests/test_fassung.py` wacht über
+  beides.
 - Keine fremden Pakete. Was fehlt, wird selbst geschrieben; ein Download
   braucht die ausdrückliche Erlaubnis des Benutzers, Datei für Datei.
+
+## Fassung freigeben
+
+Eine Fassung gibt es nur, wenn der Benutzer sie freigibt («Fassung 1.1
+freigeben»); vorschlagen darf Claude sie (Benutzer, 2026-12-04). Die Nummer
+steht an einer Stelle, `FASSUNG` in `opencivil/fassung.py`: 1.0, 1.1 und so
+fort, eine reine Korrektur 1.0.1. Sie nennt die zuletzt freigegebene
+Fassung und bleibt bis zur nächsten stehen; die Datenfassung kann
+dazwischen steigen. Freigegeben wird immer aus `main`: 1.0.1 heisst, seit
+1.0 kamen nur Korrekturen; bringt `main` Neues, ist es 1.1.
+
+Vor der ersten Freigabe muss die Seite aus dem Zweig `freigabe` kommen
+([[TODO]]): sonst veröffentlichte schon der Push in Schritt 4 die neue
+Nummer, bevor der Ablauf sie geprüft hat. So geht eine Freigabe:
+
+1. «Was ist neu» schreiben, aus [[Entwicklung]] seit der letzten Freigabe,
+   in einfacher Sprache: `fassungen/1.1.md`, je Sprache ein Abschnitt
+   `## Deutsch`, `## English`, `## Français`, `## Italiano`, darin je Satz
+   eine Zeile `- …`. GitHub zeigt die Datei wörtlich, die Seite den
+   Abschnitt ihrer Sprache. Dem Benutzer zeigen; weiter erst nach seinem
+   Ja.
+2. `FASSUNG = "1.1"` setzen.
+3. Wie vor jedem Commit, dazu `python3 werkzeug/freigabe.py pruefen v1.1.0`.
+4. Commit «Fassung 1.1», die Marke setzen, beides pushen:
+   `git tag -a v1.1.0 -m "Fassung 1.1"`, dann
+   `git push --atomic origin main v1.1.0`. Die Marke hat immer drei
+   Zahlen. Atomar: nimmt GitHub `main` nicht an, etwa weil dort schon
+   Neueres liegt, kommt auch die Marke nicht an – sonst gäbe es eine
+   Freigabe aus einem Commit, der nie auf `main` landet.
+5. Den Ablauf «Freigabe» auf GitHub abwarten. Er prüft die Marke, lässt
+   alle Tests laufen, packt das Programm (`werkzeug/paket.py`), startet es
+   ausgepackt und legt die Freigabe an: «Was ist neu», das Zip und seine
+   Prüfsumme. Ohne `gh` fragt man GitHub mit
+   `curl -s "https://api.github.com/repos/graphoflife/OpenCivilToolkitSIA/actions/runs?per_page=3"`.
+6. Ist er grün, die Seite nachziehen:
+   `git push origin "v1.1.0^{commit}:refs/heads/freigabe"`. Das tut der
+   Ablauf nicht selbst: was ein Workflow mit seinem Schlüssel in einen
+   Zweig schiebt, baut GitHub Pages nicht neu. Nach etwa 20 s nennt die
+   Seite unter «Über» die neue Fassung, und wer sie schon benutzt hat,
+   sieht einmal, was neu ist.
+7. Scheitert der Ablauf, ist nichts veröffentlicht: beheben, die Marke
+   löschen (`git push origin :refs/tags/v1.1.0`, `git tag -d v1.1.0`) und
+   neu setzen.
+
+Den Ablauf ausprobieren, ohne etwas freizugeben: eine Marke `probe-…`,
+etwa `probe-2026-12-04`, lässt ihn alles tun ausser der Freigabe. Danach
+die Marke wieder löschen.
 
 ## Grundsätze des Codes
 
@@ -222,6 +278,11 @@ Nach jeder Prüfung im Browser den gespeicherten Projektstand des Benutzers
 wiederherstellen. Gesichert wird schon vor einem Neustart des Servers:
 `preview_start` öffnet die Seite mit dem Stand des Benutzers, und die legt
 ihn mit neuen Feldern gleich wieder ab (2026-11-28, mit `aus_system`).
+
+Ist der Bereich des Browsers verborgen, zeichnet die Seite nicht: ein
+geschlossenes Fenster meldet sein «close» erst mit dem nächsten Bild, und
+was daran hängt, geschieht nicht. Ein Bildschirmfoto erzwingt ein Bild
+(2026-12-04).
 
 ## Wohin welche Notiz gehört
 

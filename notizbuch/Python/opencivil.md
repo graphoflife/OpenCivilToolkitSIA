@@ -1,5 +1,5 @@
 ---
-erzeugt: 9e51bba3dce1
+erzeugt: 3f3665b5824a
 art: modul
 tags: [modul]
 ---
@@ -58,6 +58,7 @@ alldem die Formelsammlung und diese Seiten.
 - [[opencivil.erdbeben]] – Erdbeben nach SIA 261:2020, Kapitel 16.
 - [[opencivil.ergebnis]] – ein gerechnetes Projekt, wie man es ohne Oberflaeche braucht.
 - [[opencivil.fachwerkmodell]] – Fachwerkmodelle einer Scheibe, eben.
+- [[opencivil.fassung]] – welche Fassung des Werkzeugs das ist, und was jede neu bringt.
 - [[opencivil.geotechnik]] – Nachweise im Baugrund.
 - [[opencivil.haftung]] – wer das Werkzeug gemacht hat und was es nicht verspricht.
 - [[opencivil.holzbau]] – ein gezeichneter Querschnitt aus Holz nach SIA 265:2012.

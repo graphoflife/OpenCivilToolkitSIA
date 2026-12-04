@@ -1,5 +1,5 @@
 ---
-erzeugt: 352e1c2b03b2
+erzeugt: b89e2b2266b1
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -108,6 +108,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.fachwerkmodell.suche]] – das leichteste Fachwerk, Runde um Runde.
     - [[opencivil.fachwerkmodell.verfahren]] – wie ein Fachwerk gesucht wird.
     - [[opencivil.fachwerkmodell.werk]] – das Fachwerkmodell im Rechenwerk.
+  - [[opencivil.fassung]] – welche Fassung des Werkzeugs das ist, und was jede neu bringt.
 - [[opencivil.geotechnik]] – Nachweise im Baugrund.
     - [[opencivil.geotechnik.fundament]] – ein Flachfundament auf seinem Baugrund.
     - [[opencivil.geotechnik.gleiten]] – das Gleiten eines Flachfundaments in seiner Sohle.

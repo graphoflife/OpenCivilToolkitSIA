@@ -11,6 +11,11 @@ auseinanderlaufen.
 
 **<https://graphoflife.github.io/OpenCivilToolkitSIA/>**
 
+Die Seite zeigt nur freigegebene Fassungen; was auf `main` dazukommt,
+erscheint dort mit der nächsten Freigabe. «Über» nennt die Fassung. Alle
+Fassungen, je mit dem, was sie neu bringt, und dem Programm zum
+Herunterladen: <https://github.com/graphoflife/OpenCivilToolkitSIA/releases>.
+
 Dort rechnet **Python**, nicht JavaScript: die Seite startet Pyodide und lädt
 genau die `.py`-Dateien aus `opencivil/`, die auf dem Rechner auch laufen – in
 einem Stück, `web/kern/quellen.json`. Keine

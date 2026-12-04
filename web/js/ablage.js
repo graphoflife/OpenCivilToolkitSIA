@@ -135,6 +135,19 @@ export function ausDemBrowser() {
  */
 const VORSILBE = 'opencivil.';
 
+/**
+ * Ob die Seite in diesem Browser schon etwas abgelegt hat -- ein Projekt,
+ * eine Einstellung, eine Bestätigung: ob jemand sie hier schon benutzt hat
+ * (fassung.js).
+ */
+export function schonBenutzt() {
+  try {
+    return Object.keys(localStorage).some((schluessel) => schluessel.startsWith(VORSILBE));
+  } catch {
+    return false;
+  }
+}
+
 /** Gesetzt, sobald zurückgesetzt ist: bis zum Neuladen legt die Seite nichts mehr ab. */
 let zurueckgesetzt = false;
 

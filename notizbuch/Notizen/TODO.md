@@ -18,7 +18,7 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 «Prototyp».
 
 - [x] 1 Datenfassungen: jede Datei trägt ihre Nummer, alte gehen auf
-- [ ] 2 Fassungen und Freigabe (`opencivil/fassung.py`, Zweig `freigabe`,
+- [x] 2 Fassungen und Freigabe (`opencivil/fassung.py`, Zweig `freigabe`,
       `.github/workflows/freigabe.yml`)
 - [ ] 3 Die App für Linux (`opencivil/app/`, Python mitgeliefert)
 - [ ] 4 Updates von GitHub
@@ -31,9 +31,23 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 
 Jeder Download braucht vorher die Erlaubnis des Benutzers, mit Datei,
 Quelle und Grösse: Python 3.14 für Linux (Schritt 3), für Windows und Mac
-(Schritt 5, geladen von den Rechnern von GitHub). Für Schritt 2 stellt der
-Benutzer in den Einstellungen des Repos die Quelle der Seite auf den Zweig
-`freigabe` um.
+(Schritt 5, geladen von den Rechnern von GitHub).
+
+- [ ] **Die Seite aus dem Zweig `freigabe`,** vor der ersten Freigabe: der
+      Benutzer stellt auf GitHub unter Settings → Pages → «Build and
+      deployment» die Quelle von `main` auf `freigabe` um, Ordner
+      «/ (root)». Den Zweig gibt es seit 2026-12-04, auf dem Stand von
+      Schritt 2. Bis dahin veröffentlicht jeder Push nach `main` die Seite
+      (Schritt 2, [[Arbeitsweise]]).
+- [ ] **Wie gross ein Update ist** (Schritte 3 und 4): das Programm-Zip hat
+      20 MB statt der 5 MB im Plan, denn Pyodide und das Paket der
+      Kernquellen müssen mit – die App «Python» rechnet immer im Browser,
+      auch neben dem lokalen Server, damit keine Webseite Code auf dem
+      Rechner ausführt (`web/js/konsole.js`). Vorschlag für Schritt 3:
+      Pyodide kommt mit dem ganzen Paket, wie Python, und nicht mit jedem
+      Update; das Paket der Kernquellen baut der lokale Server aus den
+      mitgelieferten Quellen. Dann bleibt ein Update bei etwa 5 MB. Den
+      Benutzer fragen.
 
 - [ ] **Dateien von vor dem 2026-11-25 gehen nicht auf** – schon vor den
       Datenfassungen nicht: der Werkstoffsatz gilt seit 2026-11-20 je

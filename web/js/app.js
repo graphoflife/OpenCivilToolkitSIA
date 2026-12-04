@@ -28,6 +28,7 @@ import { editorZeichnen } from './editor.js';
 import { einstellungenEinrichten } from './einstellungen.js';
 import { fensterEinrichten } from './fenster.js';
 import { haftungEinrichten } from './haftung.js';
+import { neuNachFreigabe } from './fassung.js';
 import { notizbuchEinrichten } from './notizbuch.js';
 import { offlineEinrichten } from './offline.js';
 import { sinnbild } from './sinnbilder.js';
@@ -703,8 +704,9 @@ async function starten() {
   // Ebenso vor dem Kern: startet er nicht, kann ein Neubeginn helfen.
   einstellungenEinrichten(document.getElementById('btn-einstellungen'), { speichern });
   // Und der Haftungsausschluss: er steht in der Seite, und wer sie zum ersten
-  // Mal öffnet, liest ihn, während Python lädt.
-  haftungEinrichten(document.getElementById('btn-ueber'));
+  // Mal öffnet, liest ihn, während Python lädt. Ist er bestätigt, nach einer
+  // Freigabe einmal, was neu ist.
+  neuNachFreigabe(haftungEinrichten(document.getElementById('btn-ueber')));
 
   try {
     // Erst den Kern -- ohne ihn lässt sich nicht einmal die Beschreibung prüfen.

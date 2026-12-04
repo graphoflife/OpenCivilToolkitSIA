@@ -1,5 +1,5 @@
 ---
-erzeugt: 2c292f4997ce
+erzeugt: 4a87ad7cec1c
 art: modul
 tags: [modul]
 ---
@@ -108,6 +108,14 @@ seiner Fassung ([[opencivil.web.bruecke#haftung|haftung]]). Die Oberflaeche lies
 (`web/js/haftung.js`) und fragt den Kern nicht danach.
 
 
+## UND DIE FASSUNG
+
+Ebenso die Nummer der Fassung ([[opencivil.fassung]]) mit der
+Datenfassung, und nach einer Freigabe, was sie neu bringt
+([[opencivil.web.bruecke#fassungsvorlage|fassungsvorlage]]): «Über» und die Einstellungen zeigen sie, auch
+wenn der Kern nicht startet (`web/js/fassung.js`).
+
+
 ## WARUM ALLE DATEIEN UND NICHT NUR DIE GEBRAUCHTEN
 
 Man koennte die Liste auf das beschraenken, was [[opencivil.web.dienst]]
@@ -120,7 +128,7 @@ Kilobyte sind der bessere Handel.
 
 
 ```
-python3 -m opencivil.web.bruecke    # schreibt web/kern/, Marken und Haftung in web/index.html, sw.js
+python3 -m opencivil.web.bruecke    # schreibt web/kern/, Marken, Haftung und Fassung in web/index.html, sw.js
 ```
 
 ## Inhalt
@@ -339,6 +347,34 @@ def haftung_schreiben(seite: Path | None=None) -> Path
 
 Ersetzt Urheber und Haftungsausschluss in der Seite; alles ausserhalb ihrer Kommentare bleibt.
 
+### fassungsvorlage
+
+```python
+def fassungsvorlage() -> str
+```
+
+Die Fassung als Vorlage, die die Seite nicht zeigt, bis
+`web/js/fassung.js` ihre Teile in «Über» und die Einstellungen legt:
+die Zeile mit Fassung, Datenfassung und dem Weg zu allen Freigaben, nach
+einer Freigabe dazu, was sie neu bringt – auf Deutsch, bis die Seite
+andere Sprachen kann (Plan vom 2026-12-04, Schritt 7).
+
+### fassung_stimmt
+
+```python
+def fassung_stimmt() -> bool
+```
+
+Ob die Fassung in der Seite dem Kern entspricht.
+
+### fassung_schreiben
+
+```python
+def fassung_schreiben(seite: Path | None=None) -> Path
+```
+
+Ersetzt die Fassung in der Seite; alles ausserhalb ihrer Kommentare bleibt.
+
 ### vorrat
 
 ```python
@@ -426,10 +462,15 @@ bricht es ab – still nichts zu schreiben hiesse, das Alte bliebe stehen.
 - `URHEBER_ENDE = '<!-- Ende des Urhebers -->'`
 - `HAFTUNG_ANFANG = f'<!-- Haftungsausschluss: {_GESCHRIEBEN} -->'`
 - `HAFTUNG_ENDE = '<!-- Ende des Haftungsausschlusses -->'`
+- `FASSUNG_ANFANG = f'<!-- Fassung: {_GESCHRIEBEN} -->'`
+- `FASSUNG_ENDE = '<!-- Ende der Fassung -->'`
+- `DATENFASSUNG_ERKLAERT = 'Die Form, in der Projekte gespeichert werden. Eine Datei aus einer ä…` – Was «Datenfassung» heisst – für wen mit der Maus darauf zeigt.
 - `HINWEIS = "Erzeugt von opencivil/web/bruecke.py. Nicht von Hand ändern -- nach …` – Was in der Liste und im Paket obenan steht.
 
 ## Braucht
 
+- [[opencivil.fassung]]
 - [[opencivil.haftung]]
 - [[opencivil.notizbuch.erzeugen]]
 - [[opencivil.notizbuch.tresor]]
+- [[opencivil.projekt.datenfassung]]

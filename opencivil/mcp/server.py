@@ -20,14 +20,16 @@ import sys
 import traceback
 from typing import IO, Any, Callable, Dict, Optional
 
+from opencivil.fassung import FASSUNG
 from opencivil.mcp.sitzung import Sitzung
 from opencivil.mcp.werkzeuge import WERKZEUGE
 
 #: Die Fassungen des Protokolls, die der Server spricht, die neueste zuerst.
 FASSUNGEN = ("2025-06-18", "2025-03-26", "2024-11-05")
 
-#: Was ``initialize`` ueber den Server sagt.
-SERVER = {"name": "opencivil", "title": "OpenCivilToolkitSIA", "version": "1"}
+#: Was ``initialize`` ueber den Server sagt -- mit der Fassung des Werkzeugs
+#: (:mod:`opencivil.fassung`), vor der ersten Freigabe «0».
+SERVER = {"name": "opencivil", "title": "OpenCivilToolkitSIA", "version": FASSUNG or "0"}
 
 #: Was eine KI vor dem ersten Werkzeug wissen sollte -- ``instructions`` von ``initialize``.
 ANLEITUNG = """\

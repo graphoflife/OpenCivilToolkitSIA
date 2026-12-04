@@ -1,0 +1,73 @@
+# Die Freigabe einer Fassung. Wann und wie man freigibt, steht im Notizbuch,
+# Notizen/Arbeitsweise.md, «Fassung freigeben».
+#
+# Läuft nur bei einer Marke: v1.1.0 gibt die Fassung 1.1 frei, probe-…
+# probiert den Ablauf aus, ohne etwas freizugeben. GitHub Actions nur für
+# Freigaben (Benutzer, 2026-12-04): ein gewöhnlicher Push lässt nichts laufen.
+#
+# Ohne fremde Bausteine: kein «uses:», nur die Befehle hier und die Werkzeuge
+# im Repo; tests/test_fassung.py wacht darüber. Python, Node, Git und gh sind
+# auf den Rechnern von GitHub schon da.
+#
+# Die Seite im Netz schiebt dieser Ablauf nicht: was ein Workflow mit seinem
+# Schlüssel in einen Zweig schiebt, baut GitHub Pages nicht neu. Den Zweig
+# «freigabe» schiebt, wer freigibt, sobald der Ablauf grün ist.
+
+name: Freigabe
+
+on:
+  push:
+    tags: ["v*", "probe-*"]
+
+permissions:
+  contents: write
+
+# Je Marke eine Gruppe: wird dieselbe Marke neu gesetzt, während ihr Lauf
+# noch geht, gilt der neue. Verschiedene Marken warten nicht aufeinander --
+# in einer gemeinsamen Gruppe verwürfe GitHub eine wartende Freigabe, sobald
+# eine dritte Marke kommt.
+concurrency:
+  group: freigabe-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  freigabe:
+    name: Prüfen, packen, freigeben
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MARKE: ${{ github.ref_name }}
+    steps:
+      - name: Die Quellen der Marke holen
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_REF}"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+          git log -1 --format='%H %s'
+
+      - name: Was auf dem Rechner ist
+        run: |
+          python3 --version
+          node --version
+          gh --version | head -n 1
+
+      - name: Passt die Marke zur Fassung?
+        run: python3 werkzeug/freigabe.py pruefen "$MARKE"
+
+      - name: Alle Tests
+        run: python3 -m tests.alle
+
+      - name: Das Programm packen und ausgepackt starten
+        run: python3 werkzeug/paket.py --ziel paket --pruefen
+
+      - name: Die Freigabe auf GitHub
+        if: startsWith(github.ref_name, 'v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 werkzeug/freigabe.py notizen "$MARKE" > notizen.md
+          gh release create "$MARKE" paket/OpenCivil-Programm.zip paket/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$(python3 werkzeug/freigabe.py titel "$MARKE")" \
+            --notes-file notizen.md

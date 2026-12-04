@@ -13,7 +13,7 @@
   <!-- Versionsmarken: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
   <link rel="stylesheet" href="./css/10-grundlage.css?v=8f108aa44efd">
   <link rel="stylesheet" href="./css/20-seite.css?v=b2798e1d3b26">
-  <link rel="stylesheet" href="./css/30-eingaben.css?v=27f159bde40b">
+  <link rel="stylesheet" href="./css/30-eingaben.css?v=72d9ee8f27c1">
   <link rel="stylesheet" href="./css/40-bericht.css?v=fd1dc298e957">
   <link rel="stylesheet" href="./css/50-schmal.css?v=23494b1865c9">
   <link rel="stylesheet" href="./css/60-zeichenfenster.css?v=db90813cf4c3">
@@ -23,10 +23,10 @@
   <script type="importmap">
   {
     "imports": {
-      "./js/ablage.js": "./js/ablage.js?v=bddc4b7738de",
+      "./js/ablage.js": "./js/ablage.js?v=1cb396ae0937",
       "./js/achsen.js": "./js/achsen.js?v=a5f20b4e355b",
       "./js/api.js": "./js/api.js?v=aff30f333a88",
-      "./js/app.js": "./js/app.js?v=008e0ee5739b",
+      "./js/app.js": "./js/app.js?v=2c98a1bf876a",
       "./js/apps.js": "./js/apps.js?v=d1aa813f3d39",
       "./js/arten.js": "./js/arten.js?v=5ccba1073a48",
       "./js/balkensystem.js": "./js/balkensystem.js?v=a92f760acb7d",
@@ -71,11 +71,12 @@
       "./js/eb_verlauf.js": "./js/eb_verlauf.js?v=99d04e28147b",
       "./js/eb_zeichnung.js": "./js/eb_zeichnung.js?v=ee4e558053b0",
       "./js/editor.js": "./js/editor.js?v=97f3abad7a0d",
-      "./js/einstellungen.js": "./js/einstellungen.js?v=87b2677a1a6f",
+      "./js/einstellungen.js": "./js/einstellungen.js?v=ac1f2e03e8c3",
       "./js/erdbeben.js": "./js/erdbeben.js?v=4c32355702da",
       "./js/fachwerkmodell.js": "./js/fachwerkmodell.js?v=4c5601a04d23",
       "./js/faelle.js": "./js/faelle.js?v=885d9e2cebcf",
       "./js/fallantwort.js": "./js/fallantwort.js?v=cab91f08ea3e",
+      "./js/fassung.js": "./js/fassung.js?v=6d15155067cc",
       "./js/fenster.js": "./js/fenster.js?v=fea9cd66752a",
       "./js/fw_bild.js": "./js/fw_bild.js?v=2a2a881eab45",
       "./js/fw_suche.js": "./js/fw_suche.js?v=08c6baa9beb7",
@@ -83,7 +84,7 @@
       "./js/gb_skizze.js": "./js/gb_skizze.js?v=18bc0345b26c",
       "./js/gb_zeichnung.js": "./js/gb_zeichnung.js?v=9fa96246a230",
       "./js/grundbruch.js": "./js/grundbruch.js?v=ef5d75c718ef",
-      "./js/haftung.js": "./js/haftung.js?v=3843186884b2",
+      "./js/haftung.js": "./js/haftung.js?v=83ea6ba9aad2",
       "./js/kapitel.js": "./js/kapitel.js?v=6a5334edfc19",
       "./js/kern.js": "./js/kern.js?v=68a4e9aaa723",
       "./js/kern_arbeiter.js": "./js/kern_arbeiter.js?v=ee8603262c6b",
@@ -139,8 +140,8 @@
       "./js/variablen.js": "./js/variablen.js?v=7d43b6f38cd9",
       "./js/zeichnen.js": "./js/zeichnen.js?v=c8061ef1dbc1",
       "./js/zustand.js": "./js/zustand.js?v=3385a39c0f84",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=f7eace6c7d8e",
-      "./kern/quellen.json": "./kern/quellen.json?v=4fdc6fc9daa7"
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=e4f99a06f777",
+      "./kern/quellen.json": "./kern/quellen.json?v=147da74bf74d"
     }
   }
   </script>
@@ -188,6 +189,15 @@
   <p>Was man eingibt, verlässt den eigenen Rechner nicht: die Seite rechnet im Browser oder mit einem Server, den man selbst gestartet hat, und schickt nichts an fremde Server.</p>
 </template>
 <!-- Ende des Haftungsausschlusses -->
+
+<!-- Die Fassung, aus opencivil/fassung.py und fassungen/: fassung.js legt sie
+     in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
+     was neu ist. -->
+<!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
+<template id="fassung" data-fassung="">
+  <p class="fassung-zeile">Noch keine Fassung freigegeben · <span title="Die Form, in der Projekte gespeichert werden. Eine Datei aus einer älteren Datenfassung geht auf; eine aus einer neueren braucht eine neuere Fassung des Werkzeugs.">Datenfassung 1</span></p>
+</template>
+<!-- Ende der Fassung -->
 
 <header class="kopfleiste">
   <div class="marke">Open<span>CivilToolkit</span><em>SIA</em></div>

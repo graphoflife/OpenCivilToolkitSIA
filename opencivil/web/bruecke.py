@@ -86,6 +86,12 @@ kurzen Satz (:func:`urheber`), nach ihm den ganzen Text als Vorlage mit
 seiner Fassung (:func:`haftung`). Die Oberflaeche liest ihn dort
 (``web/js/haftung.js``) und fragt den Kern nicht danach.
 
+UND DIE FASSUNG:
+Ebenso die Nummer der Fassung (:mod:`opencivil.fassung`) mit der
+Datenfassung, und nach einer Freigabe, was sie neu bringt
+(:func:`fassungsvorlage`): «Über» und die Einstellungen zeigen sie, auch
+wenn der Kern nicht startet (``web/js/fassung.js``).
+
 WARUM ALLE DATEIEN UND NICHT NUR DIE GEBRAUCHTEN:
 Man koennte die Liste auf das beschraenken, was :mod:`opencivil.web.dienst`
 einbindet. Dann muesste die Regel aber bei jeder neuen Einbindung nachgezogen
@@ -94,7 +100,7 @@ Kilobyte sind der bessere Handel.
 
 AUFRUF::
 
-    python3 -m opencivil.web.bruecke    # schreibt web/kern/, Marken und Haftung in web/index.html, sw.js
+    python3 -m opencivil.web.bruecke    # schreibt web/kern/, Marken, Haftung und Fassung in web/index.html, sw.js
 """
 
 from __future__ import annotations
@@ -106,8 +112,10 @@ import json
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+from opencivil import fassung as fassungsmodul
 from opencivil import haftung as haftungstext
 from opencivil.notizbuch import erzeugen, tresor
+from opencivil.projekt.datenfassung import DATENFASSUNG
 
 WURZEL = Path(__file__).resolve().parents[2]
 PAKET = WURZEL / "opencivil"
@@ -143,6 +151,14 @@ URHEBER_ANFANG = f"<!-- Urheber: {_GESCHRIEBEN} -->"
 URHEBER_ENDE = "<!-- Ende des Urhebers -->"
 HAFTUNG_ANFANG = f"<!-- Haftungsausschluss: {_GESCHRIEBEN} -->"
 HAFTUNG_ENDE = "<!-- Ende des Haftungsausschlusses -->"
+# Und zwischen diesen die Fassung (:mod:`opencivil.fassung`).
+FASSUNG_ANFANG = f"<!-- Fassung: {_GESCHRIEBEN} -->"
+FASSUNG_ENDE = "<!-- Ende der Fassung -->"
+
+#: Was «Datenfassung» heisst -- für wen mit der Maus darauf zeigt.
+DATENFASSUNG_ERKLAERT = ("Die Form, in der Projekte gespeichert werden. Eine Datei aus einer "
+                         "älteren Datenfassung geht auf; eine aus einer neueren braucht eine "
+                         "neuere Fassung des Werkzeugs.")
 
 
 def kerndateien() -> List[str]:
@@ -394,6 +410,48 @@ def haftung_schreiben(seite: Path | None = None) -> Path:
     return _einsetzen(ziel, HAFTUNG_ANFANG, HAFTUNG_ENDE, haftung())
 
 
+def fassungsvorlage() -> str:
+    """
+    Die Fassung als Vorlage, die die Seite nicht zeigt, bis
+    ``web/js/fassung.js`` ihre Teile in «Über» und die Einstellungen legt:
+    die Zeile mit Fassung, Datenfassung und dem Weg zu allen Freigaben, nach
+    einer Freigabe dazu, was sie neu bringt -- auf Deutsch, bis die Seite
+    andere Sprachen kann (Plan vom 2026-12-04, Schritt 7).
+    """
+    e = html.escape
+    nummer = fassungsmodul.FASSUNG
+    daten = f'<span title="{e(DATENFASSUNG_ERKLAERT)}">Datenfassung {DATENFASSUNG}</span>'
+    if nummer is None:
+        zeile = f"Noch keine Fassung freigegeben · {daten}"
+    else:
+        zeile = (f'Fassung {e(nummer)} · {daten} · <a href="{e(fassungsmodul.FREIGABEN)}" '
+                 'target="_blank" rel="noopener">alle Fassungen</a>')
+    zeilen = [f'<template id="fassung" data-fassung="{e(nummer or "")}">',
+              f'  <p class="fassung-zeile">{zeile}</p>']
+    if nummer is not None:
+        zeilen += [
+            '  <div class="fassung-neu">',
+            f"    <h3>Neu in Fassung {e(nummer)}</h3>",
+            "    <ul>",
+            *(f"      <li>{e(satz)}</li>" for satz in fassungsmodul.neu(nummer)["de"]),
+            "    </ul>",
+            "  </div>",
+        ]
+    zeilen.append("</template>")
+    return "".join(f"{zeile}\n" for zeile in zeilen)
+
+
+def fassung_stimmt() -> bool:
+    """Ob die Fassung in der Seite dem Kern entspricht."""
+    return _zerlegen(SEITE, FASSUNG_ANFANG, FASSUNG_ENDE)[1] == fassungsvorlage()
+
+
+def fassung_schreiben(seite: Path | None = None) -> Path:
+    """Ersetzt die Fassung in der Seite; alles ausserhalb ihrer Kommentare bleibt."""
+    return _einsetzen(Path(seite) if seite is not None else SEITE, FASSUNG_ANFANG, FASSUNG_ENDE,
+                      fassungsvorlage())
+
+
 def vorrat() -> dict:
     """
     Was der Service Worker in seinen Speicher legt, damit die Seite auch ohne
@@ -498,6 +556,11 @@ if __name__ == "__main__":
           f"{len(tafeldateien())} Dateien")
     haftung_schreiben()
     print(f"{seite.relative_to(WURZEL)}: Haftungsausschluss in der Fassung {haftungstext.fassung()}")
+    fassung_schreiben()
+    print(f"{seite.relative_to(WURZEL)}: "
+          + (f"Fassung {fassungsmodul.FASSUNG}" if fassungsmodul.FASSUNG
+             else "noch keine Fassung freigegeben")
+          + f", Datenfassung {DATENFASSUNG}")
     sw = vorrat_schreiben()
     print(f"{sw.relative_to(WURZEL)}: Vorrat aus "
           f"{len(stilblaetter()) + len(tafeldateien())} Dateien mit Marke "

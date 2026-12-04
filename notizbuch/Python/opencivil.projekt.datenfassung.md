@@ -1,5 +1,5 @@
 ---
-erzeugt: a43d649627a3
+erzeugt: 7b24e2605df5
 art: modul
 tags: [modul]
 ---
@@ -115,3 +115,4 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.projekt.mappe]]
+- [[opencivil.web.bruecke]]
