@@ -1,0 +1,39 @@
+---
+erzeugt: 6f5031c66419
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/programm/__init__.py
+> das Programm auf dem eigenen Rechner.
+> Paket [[opencivil]] · [Quelltext](../../opencivil/programm/__init__.py)
+
+## VERANTWORTUNG
+
+Was die Oberflaeche braucht, um als Programm zu laufen, das man aus dem Menue
+startet: ein eigenes Fenster ([[opencivil.programm.fenster]]), ein
+laufendes Programm je Benutzer, das sich beendet, wenn kein Fenster mehr offen
+ist ([[opencivil.programm.starter]], [[opencivil.programm.anwesenheit]]),
+und seine Ordner im Benutzerordner ([[opencivil.programm.pfade]]).
+
+Gerechnet wird hier nichts: das Programm ist der Server der Oberflaeche
+([[opencivil.web.server]]) mit einigen Wegen mehr.
+
+WARUM «PROGRAMM»:
+Im Plan hiess es «die App». Im Code heissen aber schon Platte, Durchstanzen
+und die anderen so – daher hier «Programm», wie das Zip einer Freigabe.
+
+
+## AUFRUF
+
+
+```
+python3 -m opencivil.programm
+```
+
+## Module
+
+- [[opencivil.programm.__main__]] – startet das Programm: `python3 -m opencivil.programm`.
+- [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
+- [[opencivil.programm.fenster]] – das Fenster des Programms.
+- [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
+- [[opencivil.programm.starter]] – das Programm starten.

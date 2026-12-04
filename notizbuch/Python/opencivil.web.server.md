@@ -1,5 +1,5 @@
 ---
-erzeugt: 722d6feafa23
+erzeugt: 7d92170b099a
 art: modul
 tags: [modul]
 ---
@@ -53,6 +53,14 @@ TeX laufen.
 
 Ist der gewuenschte Port besetzt, nimmt er den naechsten freien
 ([[opencivil.web.server#binden|binden]]) und sagt, welchen.
+
+
+## WEITERE WEGE
+
+Was er neben den Dateien und dem Rechendienst beantwortet, bekommt er beim
+Start ([[opencivil.web.server#Server|Server.wege]]) – das Programm auf dem eigenen Rechner
+([[opencivil.programm]]) haengt so seine an. Der Server selbst weiss
+nichts davon.
 
 
 ## AUFRUF
@@ -135,6 +143,16 @@ def _darf(self) -> bool
 
 Weist ab, was nicht darf ([[opencivil.web.server#abgewiesen|abgewiesen]]) – True, wenn die Anfrage darf.
 
+#### Handler._weg
+
+```python
+def _weg(self, pfad: str) -> Optional[Weg]
+```
+
+Wer die Anfrage beantwortet: ein Weg des Servers ([[opencivil.web.server#Server|Server.wege]])
+oder unter `/api/` der Rechendienst – `None` fuer alles andere,
+bei GET eine Datei.
+
 #### Handler.do_GET
 
 ```python
@@ -159,12 +177,14 @@ def log_message(self, format: str, *args: Any) -> None
 class Server(ThreadingHTTPServer)
 ```
 
+Die Dateien der Oberflaeche, der Rechendienst und die [[opencivil.web.server#Server|wege]] dazu.
+
 - `allow_reuse_address = os.name != 'nt'`
 
 ### binden
 
 ```python
-def binden(port: int, adresse: str='127.0.0.1', versuche: int=AUSWEICHEN) -> Server
+def binden(port: int, adresse: str='127.0.0.1', versuche: int=AUSWEICHEN, wege: Optional[Mapping[Tuple[str, str], Weg]]=None) -> Server
 ```
 
 Der Server am Port `port` – ist er besetzt, am naechsten freien,
@@ -189,9 +209,14 @@ ein anderer sein als `port`.
 - `OEFFENTLICHE_DATEIEN = ('index.html', 'favicon.ico')` – Einzelne Dateien im Wurzelverzeichnis, die ebenfalls ausgeliefert werden.
 - `EIGENE_NAMEN = ('127.0.0.1', 'localhost', '::1')` – Unter welchen Namen der Server erreichbar ist, solange er nur auf dem eigenen Rechner hoert.
 - `AUSWEICHEN = 20` – Wie viele Ports nach dem gewuenschten er versucht, wenn dieser besetzt ist.
+- `Weg = Callable[[Any], dienst.Antwort]` – Ein Weg neben dem Rechendienst ([[opencivil.web.server#Server|Server.wege]]): bekommt den Rumpf der Anfrage als JSON – bei GET `{}` – und antwortet wie der Dienst.
 
 ## Braucht
 
 - [[opencivil.bericht.latex_dokument]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.umschlag]]
+
+## Gebraucht von
+
+- [[opencivil.programm.starter]]

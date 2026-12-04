@@ -1,0 +1,141 @@
+---
+erzeugt: 7231ca8f1523
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/programm/starter.py
+> das Programm starten.
+> Paket [[opencivil.programm]] · [Quelltext](../../opencivil/programm/starter.py)
+
+## VERANTWORTUNG
+
+`python3 -m opencivil.programm` startet den Server der Oberflaeche
+([[opencivil.web.server]]) mit den Wegen des Programms
+([[opencivil.programm.starter#Programm|Programm]]), oeffnet ein Fenster ([[opencivil.programm.fenster]])
+und endet, wenn keines mehr offen ist
+([[opencivil.programm.anwesenheit]]).
+
+
+## EINMAL JE BENUTZER
+
+Laeuft das Programm schon, startet ein zweiter Aufruf keinen zweiten Server:
+er bittet den laufenden um ein neues Fenster ([[opencivil.programm.starter#anklopfen|anklopfen]]). Wer laeuft,
+haelt eine Sperre auf eine Datei im Zustandsordner ([[opencivil.programm.starter#sperren|sperren]]) und
+schreibt seine Adresse daneben. Die Sperre loest das System, wenn der Prozess
+endet – auch nach einem Absturz bleibt keine stehen.
+
+
+## PORT
+
+[[opencivil.programm.starter#Konstanten|PORT]], immer derselbe: was die Seite sich merkt, legt der Browser je
+Adresse ab, und unter einer anderen faende sie es nicht wieder. Ist er
+besetzt, nimmt der Server den naechsten freien
+([[opencivil.web.server#binden|opencivil.web.server.binden]]).
+
+## Inhalt
+
+### Programm
+
+```python
+class Programm
+```
+
+Das laufende Programm: der Server mit seinen Wegen, und wer gerade hinschaut.
+
+#### Programm.steckbrief
+
+```python
+def steckbrief(self, _rumpf: Any=None) -> Antwort
+```
+
+Wer hier laeuft – fuer einen zweiten Start, der fragt.
+
+#### Programm.hier
+
+```python
+def hier(self, rumpf: Any) -> Antwort
+```
+
+Eine Seite meldet sich: sie ist offen.
+
+#### Programm.weg
+
+```python
+def weg(self, rumpf: Any) -> Antwort
+```
+
+Eine Seite meldet sich ab.
+
+#### Programm.neues_fenster
+
+```python
+def neues_fenster(self, _rumpf: Any=None) -> Antwort
+```
+
+Oeffnet ein Fenster – beim Start, und fuer jeden weiteren.
+
+#### Programm.betreiben
+
+```python
+def betreiben(self, ordner: Path, *, mit_fenster: bool=True) -> None
+```
+
+Bedient die Oberflaeche, bis kein Fenster mehr offen ist – oder Strg+C.
+
+### _seite
+
+```python
+def _seite(rumpf: Any) -> Optional[str]
+```
+
+Die Kennung der Seite aus `{"seite": …}` – `None`, wenn keine taugt.
+
+### sperren
+
+```python
+def sperren(pfad: Path) -> Optional[BinaryIO]
+```
+
+Die Sperre des laufenden Programms: die Datei `pfad`, offen und gesperrt
+– `None`, wenn ein anderer Prozess sie haelt. Sie gilt, bis die Datei
+zu ist oder der Prozess endet.
+
+### anklopfen
+
+```python
+def anklopfen(ordner: Path, *, mit_fenster: bool=True) -> Optional[str]
+```
+
+Die Adresse des laufenden Programms, das auf Wunsch ein neues Fenster
+oeffnet – `None`, wenn keines antwortet.
+
+### main
+
+```python
+def main(argumente: Optional[Sequence[str]]=None) -> None
+```
+
+
+## Konstanten
+
+- `NAME = 'OpenCivilToolkitSIA'` – Wie das Programm sich nennt, wenn ein zweiter Start fragt, wer da laeuft.
+- `PORT = 8262` – Der Port des Programms – 262 wie die SIA 262.
+- `ANKLOPFEN_S = 15.0` – So lange klopft ein zweiter Start beim laufenden Programm an, das vielleicht eben erst startet oder gerade endet, in Sekunden.
+- `TAKT_S = 1.0` – Wie oft das Programm nachsieht, ob noch ein Fenster offen ist.
+- `SPERRE = 'laeuft.lock'` – Die Datei im Zustandsordner, auf die das laufende Programm seine Sperre haelt.
+- `ADRESSE = 'laeuft.json'` – Die Datei daneben, in der steht, wo es laeuft.
+- `EIGENE_ADRESSE = re.compile('http://127\\.0\\.0\\.1:\\d+/')` – Was in [[opencivil.programm.starter#Konstanten|ADRESSE]] als Adresse taugt: nur eine auf diesem Rechner.
+- `_DIREKT = urllib.request.build_opener(urllib.request.ProxyHandler({}))` – Ohne Proxy: eine Anfrage an 127.0.0.1 geht nie ueber einen.
+
+## Braucht
+
+- [[opencivil.programm.anwesenheit]]
+- [[opencivil.programm.fenster]]
+- [[opencivil.programm.pfade]]
+- [[opencivil.web.dienst]]
+- [[opencivil.web.server]]
+- [[opencivil.web.umschlag]]
+
+## Gebraucht von
+
+- [[opencivil.programm.__main__]]

@@ -1,0 +1,263 @@
+"""
+Das Programm auf dem eigenen Rechner (opencivil/programm): es läuft einmal je
+Benutzer, öffnet sein Fenster und endet, wenn keines mehr offen ist.
+
+Geprüft wird in einem leeren Zustandsordner, nie im echten, und ohne ein
+Fenster zu öffnen: wo das Programm eines öffnete, fängt der Test den Aufruf ab.
+"""
+
+import json
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+from unittest import mock
+
+from opencivil.programm import fenster, pfade, starter
+from opencivil.programm.anwesenheit import Anwesenheit
+
+WURZEL = Path(__file__).resolve().parents[1]
+
+#: Ohne Proxy, wie das Programm selbst fragt.
+DIREKT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
+def fragen(adresse, rumpf=None, herkunft=None):
+    """Status und Antwort einer Anfrage -- mit ``rumpf`` als POST."""
+    kopf = {"Origin": herkunft} if herkunft else {}
+    daten = None if rumpf is None else json.dumps(rumpf).encode("utf-8")
+    try:
+        with DIREKT.open(urllib.request.Request(adresse, data=daten, headers=kopf), timeout=5) as a:
+            return a.status, json.load(a)
+    except urllib.error.HTTPError as fehler:
+        return fehler.code, json.load(fehler)
+
+
+class TestAnwesenheit(unittest.TestCase):
+    """Die drei Fristen, mit einer Uhr, die der Test stellt."""
+
+    def setUp(self):
+        self.jetzt = 0.0
+        self.anwesenheit = Anwesenheit(warten=60, nachlauf=10, stille=300, uhr=lambda: self.jetzt)
+
+    def warten(self, sekunden):
+        self.jetzt += sekunden
+        return self.anwesenheit.verlassen()
+
+    def test_wartet_auf_die_erste_seite(self):
+        self.assertFalse(self.warten(59))
+        self.assertTrue(self.warten(1))
+
+    def test_eine_offene_seite_haelt_es(self):
+        self.anwesenheit.hier("a")
+        for _ in range(5):
+            self.assertFalse(self.warten(299))
+            self.anwesenheit.hier("a")
+
+    def test_nach_der_letzten_seite_ein_nachlauf(self):
+        self.anwesenheit.hier("a")
+        self.anwesenheit.hier("b")
+        self.anwesenheit.weg("a")
+        self.assertFalse(self.warten(100))
+        self.anwesenheit.weg("b")
+        self.assertFalse(self.warten(9))
+        self.assertTrue(self.warten(1))
+
+    def test_ist_die_seite_da_ist_das_warten_um(self):
+        """Wer gleich nach dem Start schliesst, wartet nur den Nachlauf -- nicht, bis die Frist um ist."""
+        self.anwesenheit.hier("a")
+        self.anwesenheit.weg("a")
+        self.assertFalse(self.warten(9))
+        self.assertTrue(self.warten(1))
+
+    def test_neu_laden(self):
+        """Die Seite geht und kommt gleich wieder -- als eine neue."""
+        self.anwesenheit.hier("alt")
+        self.anwesenheit.weg("alt")
+        self.assertFalse(self.warten(2))
+        self.anwesenheit.hier("neu")
+        self.assertFalse(self.warten(200))
+
+    def test_eine_stumme_seite_gilt_als_zu(self):
+        self.anwesenheit.hier("a")
+        self.assertFalse(self.warten(299))
+        self.assertTrue(self.warten(1))
+
+    def test_ein_neues_fenster_wird_erwartet(self):
+        self.assertFalse(self.warten(50))
+        self.assertTrue(self.anwesenheit.erwarten())
+        self.assertFalse(self.warten(59))
+        self.assertTrue(self.warten(1))
+
+    def test_zu_ist_zu(self):
+        self.assertTrue(self.warten(60))
+        self.assertFalse(self.anwesenheit.erwarten())
+        self.assertFalse(self.anwesenheit.hier("spaet"))
+        self.assertTrue(self.warten(0))
+
+
+class TestFenster(unittest.TestCase):
+
+    def test_chromium_bekommt_ein_eigenes_fenster(self):
+        da = {"chromium": "/usr/bin/chromium", "brave": "/snap/bin/brave"}
+        self.assertEqual(fenster.befehl("http://127.0.0.1:8262/web/", da.get),
+                         ["/usr/bin/chromium", "--app=http://127.0.0.1:8262/web/"])
+
+    def test_sonst_der_standardbrowser(self):
+        self.assertIsNone(fenster.befehl("http://127.0.0.1:8262/web/", {}.get))
+        with mock.patch.object(fenster, "befehl", return_value=None), \
+                mock.patch("webbrowser.open") as standard:
+            fenster.oeffnen("http://127.0.0.1:8262/web/")
+        standard.assert_called_once_with("http://127.0.0.1:8262/web/")
+
+
+class TestPfade(unittest.TestCase):
+
+    def test_xdg(self):
+        with mock.patch.dict(os.environ, {"XDG_STATE_HOME": "/zustand"}):
+            self.assertEqual(pfade.zustand(), Path("/zustand/OpenCivil"))
+        # Ein relativer Pfad zählt nicht, wie die Spezifikation es will.
+        for wert in ("", "relativ"):
+            with self.subTest(wert=wert), mock.patch.dict(os.environ, {"XDG_STATE_HOME": wert}):
+                self.assertEqual(pfade.zustand(), Path.home() / ".local/state/OpenCivil")
+
+
+class TestSperre(unittest.TestCase):
+
+    def test_nur_einer_haelt_sie(self):
+        with tempfile.TemporaryDirectory() as ordner:
+            pfad = Path(ordner) / "neu" / starter.SPERRE
+            erste = starter.sperren(pfad)
+            self.assertIsNotNone(erste)
+            self.assertIsNone(starter.sperren(pfad))
+            erste.close()
+            zweite = starter.sperren(pfad)
+            self.assertIsNotNone(zweite)
+            zweite.close()
+
+
+class TestProgramm(unittest.TestCase):
+    """Das Programm im selben Prozess, mit kurzen Fristen und ohne Fenster."""
+
+    def setUp(self):
+        self._ordner = tempfile.TemporaryDirectory()
+        self.ordner = Path(self._ordner.name)
+        anwesenheit = Anwesenheit(warten=0.5, nachlauf=0.3, stille=60)
+        self.programm = starter.Programm(0, anwesenheit)
+        self.adresse = self.programm.adresse
+        self.enterContext(mock.patch.object(starter, "TAKT_S", 0.05))
+        self.enterContext(mock.patch("builtins.print"))
+        self.faden = threading.Thread(
+            target=self.programm.betreiben, args=(self.ordner,), kwargs={"mit_fenster": False})
+        self.faden.start()
+        # Die Seite meldet sich, bevor das Programm vergeblich wartet.
+        self.assertEqual(fragen(self.adresse + "programm/hier", {"seite": "a"})[0], 200)
+
+    def tearDown(self):
+        try:
+            fragen(self.adresse + "programm/weg", {"seite": "a"})
+        except OSError:
+            pass        # schon zu
+        self.faden.join(10)
+        self._ordner.cleanup()
+
+    def test_es_endet_mit_der_letzten_seite(self):
+        hinweis = self.ordner / starter.ADRESSE
+        self.assertEqual(json.loads(hinweis.read_text(encoding="utf-8"))["adresse"], self.adresse)
+        self.assertEqual(fragen(self.adresse + "programm/"), (200, {"programm": starter.NAME}))
+        self.assertEqual(fragen(self.adresse + "programm/weg", {"seite": "a"}), (200, {}))
+        self.faden.join(5)
+        self.assertFalse(self.faden.is_alive())
+        self.assertFalse(hinweis.exists())
+
+    def test_was_nicht_taugt(self):
+        status, antwort = fragen(self.adresse + "programm/hier", {"seite": ""})
+        self.assertEqual((status, antwort["fehler"]), (400, "Welche Seite? Im Rumpf fehlt «seite»."))
+        # Eine andere Webseite kommt nicht heran.
+        status, _ = fragen(self.adresse + "programm/fenster", {}, herkunft="http://boese.example")
+        self.assertEqual(status, 403)
+
+    def test_ein_neues_fenster(self):
+        with mock.patch.object(fenster, "oeffnen") as oeffnen:
+            self.assertEqual(fragen(self.adresse + "programm/fenster", {}),
+                             (200, {"programm": starter.NAME}))
+        oeffnen.assert_called_once_with(self.adresse + "web/")
+        fragen(self.adresse + "programm/weg", {"seite": "a"})
+        # Es wartet auf die Seite des neuen Fensters -- bis die Frist um ist.
+        self.faden.join(0.3)
+        self.assertTrue(self.faden.is_alive())
+        self.faden.join(5)
+        self.assertFalse(self.faden.is_alive())
+
+
+class TestEndet(unittest.TestCase):
+
+    def test_was_endet_nimmt_nichts_mehr_an(self):
+        """Nach dem Ja von «verlassen» bekommt jede Seite und jedes Fenster ein Nein."""
+        programm = starter.Programm(0, Anwesenheit(warten=0))
+        self.addCleanup(programm.server.server_close)
+        self.assertTrue(programm.anwesenheit.verlassen())
+        with mock.patch.object(fenster, "oeffnen") as oeffnen:
+            self.assertEqual(programm.neues_fenster().status, 503)
+        oeffnen.assert_not_called()
+        self.assertEqual(programm.hier({"seite": "a"}).status, 503)
+
+
+class TestStarter(unittest.TestCase):
+    """``python3 -m opencivil.programm``, wie aus dem Menü -- nur ohne Fenster."""
+
+    def setUp(self):
+        self._ordner = tempfile.TemporaryDirectory()
+        heim = Path(self._ordner.name)
+        self.umgebung = {**os.environ, "HOME": str(heim), "XDG_STATE_HOME": str(heim / "zustand")}
+        self.hinweis = heim / "zustand" / "OpenCivil" / starter.ADRESSE
+        self.laufende = []
+
+    def tearDown(self):
+        for prozess in self.laufende:
+            if prozess.poll() is None:
+                prozess.kill()
+            prozess.wait(10)
+            prozess.stdout.close()
+        self._ordner.cleanup()
+
+    def starten(self):
+        prozess = subprocess.Popen(
+            [sys.executable, "-m", "opencivil.programm", "--kein-fenster", "--port", "0"],
+            cwd=WURZEL, env=self.umgebung, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, encoding="utf-8")
+        self.laufende.append(prozess)
+        return prozess
+
+    def test_einmal_je_benutzer(self):
+        erster = self.starten()
+        zeile = erster.stdout.readline()
+        self.assertIn("Oberfläche läuft auf http://127.0.0.1:", zeile)
+        adresse = zeile.split()[-1]
+
+        zweiter = self.starten()
+        ausgabe, _ = zweiter.communicate(timeout=30)
+        self.assertEqual((zweiter.returncode, ausgabe),
+                         (0, f"{starter.NAME} läuft schon auf {adresse}\n"))
+
+        # Wie beim Abmelden vom Rechner: es räumt auf.
+        erster.send_signal(signal.SIGTERM)
+        self.assertEqual(erster.wait(10), 0)
+        self.assertFalse(self.hinweis.exists())
+
+        # Danach ist der nächste wieder der erste.
+        dritter = self.starten()
+        self.assertIn("Oberfläche läuft auf", dritter.stdout.readline())
+        dritter.send_signal(signal.SIGTERM)
+        self.assertEqual(dritter.wait(10), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

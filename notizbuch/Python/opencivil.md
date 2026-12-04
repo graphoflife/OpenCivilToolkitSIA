@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f3665b5824a
+erzeugt: a39577994cbd
 art: modul
 tags: [modul]
 ---
@@ -69,6 +69,7 @@ alldem die Formelsammlung und diese Seiten.
 - [[opencivil.nachweis]] – die Nachweise der Platte und des gezeichneten Querschnitts.
 - [[opencivil.notizbuch]] – das Notizbuch: Formelsammlung und Python-Doku als Markdown.
 - [[opencivil.pfahl]] – ein Einzelpfahl nach SIA 267:2013, Kapitel 9.
+- [[opencivil.programm]] – das Programm auf dem eigenen Rechner.
 - [[opencivil.projekt]] – Serialisierbare Beschreibung eines ganzen Projekts.
 - [[opencivil.querschnitt]] – die Querschnitte: die Platte und der gezeichnete.
 - [[opencivil.spannungsanalyse]] – den Querschnitt ansehen, ohne ihn nachzuweisen.

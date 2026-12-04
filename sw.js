@@ -56,7 +56,7 @@ const VORRAT = {
     "web/js/ablage.js?v=1cb396ae0937",
     "web/js/achsen.js?v=a5f20b4e355b",
     "web/js/api.js?v=aff30f333a88",
-    "web/js/app.js?v=2c98a1bf876a",
+    "web/js/app.js?v=1c83d5c2b5e7",
     "web/js/apps.js?v=d1aa813f3d39",
     "web/js/arten.js?v=5ccba1073a48",
     "web/js/balkensystem.js?v=a92f760acb7d",
@@ -142,6 +142,7 @@ const VORRAT = {
     "web/js/platte_bilder.js?v=b428a919e5d2",
     "web/js/plattenkapitel.js?v=ffa99fdc7201",
     "web/js/profilwahl.js?v=509ceecac884",
+    "web/js/programm.js?v=9068c5f77905",
     "web/js/projekte.js?v=c28580ca4efd",
     "web/js/python.js?v=6bf27e517723",
     "web/js/qa_aktionen.js?v=71af5696e4f9",
@@ -170,8 +171,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=3385a39c0f84",
-    "web/kern/notizbuch.json?v=385fea1e1e8c",
-    "web/kern/quellen.json?v=4f92794c7a6f"
+    "web/kern/notizbuch.json?v=c88a986f7a9c",
+    "web/kern/quellen.json?v=78b9a30683e0"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

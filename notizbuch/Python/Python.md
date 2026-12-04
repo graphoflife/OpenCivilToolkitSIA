@@ -1,5 +1,5 @@
 ---
-erzeugt: b89e2b2266b1
+erzeugt: 4438a60f1b10
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -227,6 +227,12 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.pfahl.quer]] – der äussere Widerstand eines Pfahls quer zu seiner Achse.
     - [[opencivil.pfahl.steifigkeit]] – wie steif ein Pfahl im Boden steht, und wie er sich verformt.
     - [[opencivil.pfahl.uebersicht]] – was über der Nachweistabelle eines Pfahls steht.
+- [[opencivil.programm]] – das Programm auf dem eigenen Rechner.
+    - [[opencivil.programm.__main__]] – startet das Programm: `python3 -m opencivil.programm`.
+    - [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
+    - [[opencivil.programm.fenster]] – das Fenster des Programms.
+    - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
+    - [[opencivil.programm.starter]] – das Programm starten.
 - [[opencivil.projekt]] – Serialisierbare Beschreibung eines ganzen Projekts.
   - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.
       - [[opencivil.projekt.aufbau.aus_system]] – die Lastfaelle einer Querschnittsanalyse aus einem Balkensystem.

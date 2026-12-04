@@ -11082,6 +11082,71 @@
       ]
     },
     {
+      "name": "opencivil.programm",
+      "pfad": "Python/opencivil.programm.md",
+      "art": "modul",
+      "kurz": "das Programm auf dem eigenen Rechner.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.programm.__main__",
+      "pfad": "Python/opencivil.programm.__main__.md",
+      "art": "modul",
+      "kurz": "startet das Programm: ``python3 -m opencivil.programm``.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.programm.anwesenheit",
+      "pfad": "Python/opencivil.programm.anwesenheit.md",
+      "art": "modul",
+      "kurz": "ob noch ein Fenster offen ist.",
+      "stichworte": [
+        "Anwesenheit",
+        "Anwesenheit.hier",
+        "Anwesenheit.weg",
+        "Anwesenheit.erwarten",
+        "Anwesenheit.verlassen"
+      ]
+    },
+    {
+      "name": "opencivil.programm.fenster",
+      "pfad": "Python/opencivil.programm.fenster.md",
+      "art": "modul",
+      "kurz": "das Fenster des Programms.",
+      "stichworte": [
+        "befehl",
+        "oeffnen"
+      ]
+    },
+    {
+      "name": "opencivil.programm.pfade",
+      "pfad": "Python/opencivil.programm.pfade.md",
+      "art": "modul",
+      "kurz": "wo das Programm seine Dateien hat.",
+      "stichworte": [
+        "zustand",
+        "xdg"
+      ]
+    },
+    {
+      "name": "opencivil.programm.starter",
+      "pfad": "Python/opencivil.programm.starter.md",
+      "art": "modul",
+      "kurz": "das Programm starten.",
+      "stichworte": [
+        "Programm",
+        "Programm.steckbrief",
+        "Programm.hier",
+        "Programm.weg",
+        "Programm.neues_fenster",
+        "Programm.betreiben",
+        "_seite",
+        "sperren",
+        "anklopfen",
+        "main"
+      ]
+    },
+    {
       "name": "opencivil.projekt",
       "pfad": "Python/opencivil.projekt.md",
       "art": "modul",
@@ -14408,6 +14473,7 @@
         "_hostname",
         "Handler",
         "Handler._darf",
+        "Handler._weg",
         "Handler.do_GET",
         "Handler.do_POST",
         "Handler.log_message",

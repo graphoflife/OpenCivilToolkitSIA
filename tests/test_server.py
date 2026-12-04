@@ -58,6 +58,25 @@ class TestWerDarf(unittest.TestCase):
         self.assertEqual(status, 403)
         self.assertIn("einer anderen Seite (https://boese.example)", json.loads(rumpf)["fehler"])
 
+    def test_nach_einem_nein_ist_die_verbindung_zu(self):
+        """
+        Der Rumpf eines abgewiesenen POST bleibt ungelesen. Die Verbindung geht
+        zu -- sonst laese der Server ihn als nächste Anfrage, und wer die
+        Verbindung als nächster benutzte, bekäme deren Antwort.
+        """
+        verbindung = http.client.HTTPConnection("127.0.0.1", self.port, timeout=30)
+        try:
+            verbindung.request("POST", "/programm/hier", body=b'{"seite": "a"}',
+                               headers={"Host": f"127.0.0.1:{self.port}"})
+            antwort = verbindung.getresponse()
+            antwort.read()
+            self.assertEqual((antwort.status, antwort.getheader("Connection")), (404, "close"))
+            verbindung.request("POST", "/api/katalog", body=b"{}",
+                               headers={"Host": f"127.0.0.1:{self.port}"})
+            self.assertEqual(verbindung.getresponse().status, 200)
+        finally:
+            verbindung.close()
+
     def test_ein_post_der_eigenen_seite_darf(self):
         for herkunft in (f"http://127.0.0.1:{self.port}", None):
             with self.subTest(herkunft=herkunft):

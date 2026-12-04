@@ -287,6 +287,12 @@ geschlossenes Fenster meldet sein «close» erst mit dem nächsten Bild, und
 was daran hängt, geschieht nicht. Ein Bildschirmfoto erzwingt ein Bild
 (2026-12-04).
 
+Das Programm (`python3 -m opencivil.programm`) nur mit einem leeren
+Zustandsordner prüfen, `XDG_STATE_HOME` im Scratchpad, mit `--kein-fenster`
+und auf Port 8082 – nie mit dem Ordner des Benutzers, nie auf seinem Port
+8262 und nie mit einem Fenster in seinem Chrome. Es endet von selbst, gut
+15 s nachdem die Seite gegangen ist.
+
 ## Wohin welche Notiz gehört
 
 - Was gebaut wurde und warum: [[Entwicklung]], neueste Einträge oben.

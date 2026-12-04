@@ -31,6 +31,7 @@ import { haftungEinrichten } from './haftung.js';
 import { neuNachFreigabe } from './fassung.js';
 import { notizbuchEinrichten } from './notizbuch.js';
 import { offlineEinrichten } from './offline.js';
+import { programmEinrichten } from './programm.js';
 import { sinnbild } from './sinnbilder.js';
 
 const knoten = {};
@@ -713,6 +714,8 @@ async function starten() {
     const kern = await kernBereitstellen(ladeanzeige);
     knoten.kernanzeige.textContent = kern.beschriftung;
     offlineEinrichten(kern.art === 'pyodide');
+    // Im Programm auf dem eigenen Rechner: es bleibt, solange die Seite offen ist.
+    if (kern.art === 'server') programmEinrichten();
 
     const [katalog, abgelegt] = await Promise.all([api.katalog(), mappeHolen()]);
     const { mappe, gewaehlt, gesichert } = abgelegt;

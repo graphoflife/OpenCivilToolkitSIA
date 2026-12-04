@@ -35,6 +35,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional
 
+WURZEL = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(WURZEL))
+
+from opencivil.programm.pfade import xdg  # noqa: E402 -- erst nach dem Pfad
+
 
 @dataclass(frozen=True)
 class Laufzeit:
@@ -70,8 +75,7 @@ class LaufzeitFehler(Exception):
 
 def vorrat() -> Path:
     """Wo geladene Pythons liegen: ``$XDG_CACHE_HOME/opencivil-bau``, sonst ``~/.cache/…``."""
-    basis = os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache"
-    return Path(basis) / "opencivil-bau"
+    return xdg("XDG_CACHE_HOME", ".cache") / "opencivil-bau"
 
 
 def laufzeit(system: str) -> Laufzeit:

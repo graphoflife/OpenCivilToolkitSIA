@@ -31,6 +31,34 @@ auf dem eigenen Rechner, mit eigenem Python und dem Zugang für Claude.
 - **Ist der Port besetzt, weicht der Server aus** (`server.binden`), bis 20
   Ports weiter, und sagt, wo er läuft; `start_ui.py` öffnet den Browser
   erst dann, an der richtigen Adresse.
+- **Der Starter** (`python3 -m opencivil.programm`): der Server der
+  Oberfläche mit einigen Wegen mehr (`Server.wege`), auf Port 8262, mit
+  eigenem Fenster. Das Paket heisst «programm», nicht «app» wie im Plan:
+  «App» heissen im Code schon Platte, Durchstanzen und die anderen.
+  - **Ein eigenes Fenster** mit Chrome, Chromium, Edge oder Brave
+    (`--app`), im gewohnten Profil des Browsers; sonst ein Reiter des
+    Standardbrowsers. Ein eigenes Profil hätte ein Chromium als Snap gar
+    nicht anlegen dürfen.
+  - **Einmal je Benutzer:** wer läuft, hält eine Sperre (`flock`) im
+    Zustandsordner, `~/.local/state/OpenCivil`, und schreibt seine Adresse
+    daneben. Ein zweiter Start bittet ihn um ein neues Fenster, statt einen
+    zweiten Server zu starten. Die Sperre löst das System, auch nach einem
+    Absturz.
+  - **Ohne Fenster endet es** (`anwesenheit.py`): jede Seite meldet sich
+    alle 30 s und beim Gehen ab (`web/js/programm.js`). Nach der letzten
+    Abmeldung bleibt es 15 s – wer neu lädt, ist gleich wieder da –, eine
+    Seite ohne Meldung gilt nach 5 min als zu: im Hintergrund drosseln
+    Browser ihre Uhr bis auf einmal je Minute. Was endet, nimmt nichts mehr
+    an; ein zweiter Start im selben Augenblick startet danach ein neues.
+  - Im Browser geprüft: die Seite meldet sich, neu Laden hält das Programm,
+    16 s nach dem Gehen endet es; neben `start_ui.py` antwortet niemand,
+    und die Seite rechnet wie zuvor.
+- **Nach einer Fehlerantwort schliesst der Server die Verbindung.** Der
+  Rumpf eines abgewiesenen POST lag sonst noch in der Leitung, der Server
+  las ihn als nächste Anfrage, und deren Antwort 400 bekam, wer die
+  Verbindung als nächster benutzte. Eingebaut mit dem Abweisen fremder
+  Seiten; aufgefallen, weil die Seite neben `start_ui.py` nun
+  `programm/hier` fragt und eine 404 bekommt.
 
 ## 2026-12-04 · Fassungen und Freigabe
 

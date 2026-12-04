@@ -20,7 +20,7 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 - [x] 1 Datenfassungen: jede Datei trägt ihre Nummer, alte gehen auf
 - [x] 2 Fassungen und Freigabe (`opencivil/fassung.py`, Zweig `freigabe`,
       `.github/workflows/freigabe.yml`)
-- [ ] 3 Die App für Linux (`opencivil/app/`, Python mitgeliefert)
+- [ ] 3 Die App für Linux (`opencivil/programm/`, Python mitgeliefert)
 - [ ] 4 Updates von GitHub
 - [ ] 5 Windows und Mac → **Fassung 1.0**
 - [ ] 6 Sprachen: Gerüst und Lexikon
