@@ -254,12 +254,39 @@ class TestFreigabe(unittest.TestCase):
             freigabe.pruefen("probe-2026-12-04")
 
     def test_titel_und_notizen(self):
-        """Der Titel in keiner Sprache; der Text ist die Datei, wörtlich."""
+        """Der Titel in keiner Sprache; der Text ist die Datei, wörtlich, darunter je Sprache, wie man installiert."""
         with freigegeben("1.1"):
             self.assertEqual(freigabe.titel("v1.1.0"), "OpenCivilToolkitSIA 1.1")
-            self.assertEqual(freigabe.notizen("v1.1.0"), BEISPIEL)
+            text = freigabe.notizen("v1.1.0")
             with self.assertRaises(freigabe.FreigabeFehler):
                 freigabe.notizen("v1.0.0")
+        datei, schluss = text.split("\n\n---\n\n")
+        self.assertEqual(datei, BEISPIEL.rstrip("\n"))
+        zeilen = schluss.splitlines()
+        self.assertEqual(len(zeilen), len(fassung.SPRACHEN))
+        for zeile, sprache in zip(zeilen, fassung.SPRACHEN):
+            with self.subTest(sprache=sprache):
+                self.assertIn(f"<{fassung.REPO}/blob/v1.1.0/notizbuch/Anleitungen/Installation.md>",
+                              zeile)
+                self.assertTrue(zeile.endswith(freigabe.NICHT_VON_HAND[sprache]))
+        self.assertEqual(set(freigabe.INSTALLIEREN), set(fassung.SPRACHEN))
+        self.assertEqual(set(freigabe.NICHT_VON_HAND), set(fassung.SPRACHEN))
+
+    def test_die_pruefsummen_nur_fuer_eine_ganze_freigabe(self):
+        """Genau das Programm und das Paket jedes Systems -- sonst keine Prüfsummen und keine Freigabe."""
+        dateien = [paketordner.ZIP, *(art.datei for art in freigabe_systeme())]
+        with tempfile.TemporaryDirectory() as ordner:
+            ordner = Path(ordner)
+            for nummer, name in enumerate(dateien):
+                (ordner / name).write_bytes(bytes([nummer]))
+            summen = freigabe.summen(ordner).read_text(encoding="utf-8").splitlines()
+            self.assertEqual([z.split("  ")[1] for z in summen], sorted(dateien))
+            (ordner / paketordner.SUMMEN).unlink()
+            (ordner / dateien[1]).unlink()
+            (ordner / "OpenCivil-Alt.zip").write_bytes(b"")
+            with self.assertRaisesRegex(freigabe.FreigabeFehler, f"es fehlt {dateien[1]}; "
+                                                                 f"zu viel ist OpenCivil-Alt.zip"):
+                freigabe.summen(ordner)
 
     def test_die_befehlszeile_sagt_was_fehlt(self):
         fehler = io.StringIO()
@@ -272,6 +299,23 @@ def _schluessel_von_on(text):
     """Die Schlüssel unter «on:» eines Ablaufs, ohne Kommentare -- ein YAML-Leser fehlt der Standardbibliothek."""
     block = re.search(r"^on:\n((?:[ \t]+.*\n|\n)*)", text, re.M)
     return re.findall(r"^[ \t]*([\w-]+):", block.group(1) if block else "", re.M)
+
+
+def freigabe_systeme():
+    """Die Pakete je System, wie werkzeug/systempaket.py sie kennt."""
+    return skript("paket").systempaket.SYSTEME.values()
+
+
+def _teile(text):
+    """Die Teile unter «jobs:» eines Ablaufs, nach Namen -- ohne YAML-Leser: die Einrückung sagt es."""
+    teile = re.split(r"^  ([\w-]+):\n", text.split("\njobs:\n", 1)[1], flags=re.M)
+    return dict(zip(teile[1::2], teile[2::2]))
+
+
+def _schritte(teil):
+    """Was vor den Schritten eines Teils steht, und je Schritt sein Text."""
+    kopf, *schritte = re.split(r"^      - (?=name:)", teil, flags=re.M)
+    return kopf, schritte
 
 
 class TestAblauf(unittest.TestCase):
@@ -294,33 +338,72 @@ class TestAblauf(unittest.TestCase):
                 self.assertEqual(re.findall(r"^\s*(?:-\s*)?uses\s*:.*$", text, re.M), [])
 
     def test_freigegeben_wird_nur_bei_einer_marke_v(self):
-        """Eine Probe läuft durch bis vor die Freigabe -- die gibt es nur bei «v…»."""
+        """Eine Probe läuft durch bis vor die Freigabe -- jeder Befehl an die Freigabe nur bei «v…»."""
         self.assertIn(f'tags: ["v*", "{freigabe.PROBE}*"]', self.freigabe)
-        schritt = self.freigabe.split("- name: Die Freigabe auf GitHub")[1]
-        self.assertIn("if: startsWith(github.ref_name, 'v')", schritt)
+        nur_v = "if: startsWith(github.ref_name, 'v')"
+        teile = _teile(self.freigabe)
+        for name, teil in teile.items():
+            kopf, schritte = _schritte(teil)
+            for schritt in schritte:
+                if "gh release" in schritt:
+                    with self.subTest(teil=name, schritt=schritt.splitlines()[0]):
+                        self.assertTrue(nur_v in kopf or nur_v in schritt)
         self.assertEqual(self.freigabe.count("gh release create"), 1)
+        self.assertIn("--draft --verify-tag", self.freigabe)
+        # Veröffentlicht wird erst, wenn jeder Rechner grün ist.
+        self.assertEqual(self.freigabe.count("--draft=false"), 1)
+        self.assertIn("--draft=false", teile["freigeben"])
+        self.assertIn("needs: pruefen", teile["freigeben"])
 
     def test_der_schluessel_nur_wo_er_gebraucht_wird(self):
-        """Die Tests laufen ohne ihn: nur der Schritt der Freigabe bekommt ihn."""
-        self.assertEqual(self.freigabe.count("github.token"), 1)
-        self.assertIn("GH_TOKEN: ${{ github.token }}",
-                      self.freigabe.split("- name: Die Freigabe auf GitHub")[1])
+        """Kein Test und kein Paket sieht ihn: nur die Schritte, die mit der Freigabe sprechen."""
+        self.assertNotIn("github.token", self.freigabe.split("\njobs:\n")[0])
+        for name, teil in _teile(self.freigabe).items():
+            kopf, schritte = _schritte(teil)
+            self.assertNotIn("github.token", kopf)
+            for schritt in schritte:
+                if "github.token" in schritt:
+                    with self.subTest(teil=name, schritt=schritt.splitlines()[0]):
+                        self.assertIn("GH_TOKEN: ${{ github.token }}", schritt)
+                        self.assertIn("gh release", schritt)
+                        for befehl in ("tests.alle", "werkzeug/paket.py", "laufzeit.py"):
+                            self.assertNotIn(befehl, schritt)
 
-    def test_die_befehle_gibt_es(self):
-        for skriptdatei in set(re.findall(r"python3 (werkzeug/\w+\.py)", self.freigabe)):
+    def test_je_system_ein_rechner(self):
+        """Jedes Paket packt, prüft und lädt ein Rechner seines Systems; das Programm als Zip der für Linux."""
+        matrix = {treffer.group(1): dict(re.findall(r"^ {12}([\w-]+): (.*)$", treffer.group(2), re.M))
+                  for treffer in re.finditer(r"^ {10}- system: (\S+)\n((?: {12}[\w-]+: .*\n)+)",
+                                             self.freigabe, re.M)}
+        systeme = {art.schluessel: art for art in freigabe_systeme()}
+        self.assertEqual(sorted(matrix), sorted(systeme))
+        hochgeladen = []
+        for schluessel, art in systeme.items():
+            with self.subTest(system=schluessel):
+                dateien = matrix[schluessel]["hochladen"].split()
+                self.assertIn(art.datei, dateien)
+                hochgeladen += dateien
+        self.assertEqual(sorted(hochgeladen), sorted([paketordner.ZIP, *(a.datei for a in systeme.values())]))
+        self.assertIn(paketordner.ZIP, matrix["linux-x86_64"]["hochladen"].split())
+        self.assertEqual(self.freigabe.count("--system ${{ matrix.system }}"), 2)
+
+    def test_die_befehle_gibt_es_und_melden_sich(self):
+        """Was scheitern kann, meldet sich als Anmerkung (werkzeug/anmerken.py)."""
+        for skriptdatei in set(re.findall(r"(werkzeug/\w+\.py)", self.freigabe)):
             with self.subTest(skript=skriptdatei):
                 self.assertTrue((WURZEL / skriptdatei).is_file())
-        self.assertIn("python3 -m tests.alle", self.freigabe)
         for was in re.findall(r"werkzeug/freigabe\.py (\w+)", self.freigabe):
             with self.subTest(was=was):
-                self.assertIn(was, ("pruefen", "titel", "notizen"))
-        linux = skript("paket").systempaket.SYSTEME["linux-x86_64"]
-        for datei in (paketordner.ZIP, linux.datei, paketordner.SUMMEN):
-            self.assertIn(f"paket/{datei}", self.freigabe)
-        self.assertIn(f"--system {linux.schluessel}", self.freigabe)
+                self.assertIn(was, ("pruefen", "titel", "notizen", "summen"))
         # Das Python des Pakets kommt vor den Tests: dann prüfen auch sie das Paket.
         self.assertLess(self.freigabe.index("werkzeug/laufzeit.py holen"),
-                        self.freigabe.index("python3 -m tests.alle"))
+                        self.freigabe.index("-m tests.alle"))
+        for name, teil in _teile(self.freigabe).items():
+            for schritt in _schritte(teil)[1]:
+                for befehl in ("-m tests.alle", "werkzeug/paket.py", "laufzeit.py holen",
+                               "freigabe.py pruefen", "freigabe.py summen"):
+                    if befehl in schritt:
+                        with self.subTest(teil=name, befehl=befehl):
+                            self.assertIn("werkzeug/anmerken.py", schritt)
 
 
 if __name__ == "__main__":

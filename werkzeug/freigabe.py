@@ -4,10 +4,17 @@ werkzeug/freigabe.py -- was der Ablauf «Freigabe» auf GitHub prüft und schrei
     python3 werkzeug/freigabe.py pruefen v1.1.0    # passt alles zur Marke?
     python3 werkzeug/freigabe.py titel v1.1.0      # «OpenCivilToolkitSIA 1.1»
     python3 werkzeug/freigabe.py notizen v1.1.0    # der Text der Freigabe: was neu ist
+    python3 werkzeug/freigabe.py summen paket      # SHA256SUMS, wenn jedes Paket da ist
 
 Der Ablauf steht in ``.github/workflows/freigabe.yml``; wann und wie man
 freigibt, im Notizbuch, ``Notizen/Arbeitsweise.md``, «Fassung freigeben».
 Die Nummer und was jede Fassung neu bringt, liest :mod:`opencivil.fassung`.
+
+DER TEXT DER FREIGABE:
+Die Datei, die sagt, was die Fassung neu bringt, wörtlich; darunter je
+Sprache, wie man installiert (:data:`INSTALLIEREN`) und, solange es gilt,
+dass niemand die Pakete für Windows und den Mac von Hand ausprobiert hat
+(:data:`NICHT_VON_HAND`).
 
 EINE PROBE:
 Eine Marke ``probe-…`` lässt den Ablauf alles tun ausser der Freigabe
@@ -25,11 +32,43 @@ from typing import List
 
 WURZEL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WURZEL))
+# Die anderen Werkzeuge, nach allem anderen: keines verdeckt so ein Modul.
+if str(WURZEL / "werkzeug") not in sys.path:
+    sys.path.append(str(WURZEL / "werkzeug"))
 
 from opencivil import fassung  # noqa: E402 -- erst nach dem Pfad
+from opencivil.programm import paketordner  # noqa: E402
 
 #: Womit eine Marke beginnt, die den Ablauf nur ausprobiert.
 PROBE = "probe-"
+
+#: Je Sprache, wie man installiert: unter dem, was neu ist, auf der Seite
+#: der Freigabe -- dort liegen sechs Dateien, und das Programm als Zip ist
+#: nur das Update. Die Anleitung gibt es auf Deutsch.
+INSTALLIEREN = {
+    "de": "Installieren: das Paket für das eigene System laden und auspacken, wie die "
+          "Anleitung es zeigt: {anleitung} «OpenCivil-Programm.zip» holt das Programm "
+          "später selbst, als Update.",
+    "en": "To install, download and unpack the package for your system, as the guide (in "
+          "German) shows: {anleitung} The program fetches “OpenCivil-Programm.zip” itself "
+          "later, as an update.",
+    "fr": "Pour installer, téléchargez et décompressez le paquet de votre système, comme le "
+          "montre le guide (en allemand) : {anleitung} Le programme télécharge lui-même "
+          "« OpenCivil-Programm.zip » plus tard, comme mise à jour.",
+    "it": "Per installare, scaricate e decomprimete il pacchetto del vostro sistema, come "
+          "mostra la guida (in tedesco): {anleitung} Il programma scarica da sé "
+          "«OpenCivil-Programm.zip» più tardi, come aggiornamento.",
+}
+
+#: Je Sprache, solange niemand die Pakete für Windows und den Mac von Hand
+#: ausprobiert hat: geprüft haben sie bis dahin nur die Rechner von GitHub
+#: (Plan vom 2026-12-04, Schritt 5). Hat es jemand getan, fällt es weg.
+NICHT_VON_HAND = {
+    "de": "Windows und Mac: automatisch geprüft, noch nicht von Hand.",
+    "en": "Windows and Mac: checked automatically, not yet by hand.",
+    "fr": "Windows et Mac : vérifiés automatiquement, pas encore à la main.",
+    "it": "Windows e Mac: verificati automaticamente, non ancora a mano.",
+}
 
 
 class FreigabeFehler(Exception):
@@ -81,18 +120,49 @@ def titel(marke: str) -> str:
 
 
 def notizen(marke: str) -> str:
-    """Der Text der Freigabe: die Datei, die sagt, was die Fassung neu bringt, wörtlich."""
+    """
+    Der Text der Freigabe: die Datei, die sagt, was die Fassung neu bringt,
+    wörtlich, darunter je Sprache, wie man installiert (Dateikopf).
+    """
+    import liesmich
+
     nummer = _fassung_der_marke(marke)
     try:
-        return fassung.neu_text(nummer)
+        text = fassung.neu_text(nummer)
     except ValueError as fehler:
         raise FreigabeFehler(str(fehler)) from None
+    anleitung = f"<{fassung.REPO}/blob/{marke}/{liesmich.ANLEITUNG}>"
+    return text.rstrip("\n") + "\n\n---\n\n" + "".join(
+        f"- {INSTALLIEREN[sprache].format(anleitung=anleitung)} {NICHT_VON_HAND[sprache]}\n"
+        for sprache in fassung.SPRACHEN)
+
+
+def summen(ordner: Path) -> Path:
+    """
+    Schreibt :data:`~paketordner.SUMMEN` für die Freigabe in ``ordner`` und
+    gibt die Datei zurück. Dort liegen genau das Programm und das Paket
+    jedes Systems -- fehlt eines oder liegt eines zu viel, bricht es ab,
+    statt eine halbe Freigabe zu veröffentlichen.
+    """
+    import paketinhalt
+    import systempaket
+
+    erwartet = {paketordner.ZIP, *(art.datei for art in systempaket.SYSTEME.values())}
+    da = {p.name for p in ordner.iterdir() if p.is_file()} if ordner.is_dir() else set()
+    if da != erwartet:
+        teile = ([f"es fehlt {', '.join(sorted(erwartet - da))}"] if erwartet - da else []) \
+            + ([f"zu viel ist {', '.join(sorted(da - erwartet))}"] if da - erwartet else [])
+        raise FreigabeFehler(f"In {ordner} liegt nicht, was die Freigabe braucht: {'; '.join(teile)}.")
+    return paketinhalt.summen(ordner)
 
 
 def main(argumente: List[str] | None = None) -> int:
     leser = argparse.ArgumentParser(description="Prüft und schreibt, was eine Freigabe braucht.")
-    leser.add_argument("was", choices=("pruefen", "titel", "notizen"))
-    leser.add_argument("marke", help="etwa v1.1.0, zum Ausprobieren probe-…")
+    befehle = leser.add_subparsers(dest="was", required=True)
+    for was in ("pruefen", "titel", "notizen"):
+        befehle.add_parser(was).add_argument("marke", help="etwa v1.1.0, zum Ausprobieren probe-…")
+    befehle.add_parser("summen").add_argument("ordner", type=Path,
+                                              help="wo das Programm und die Pakete liegen")
     gelesen = leser.parse_args(argumente)
     try:
         if gelesen.was == "pruefen":
@@ -100,8 +170,10 @@ def main(argumente: List[str] | None = None) -> int:
                 print(satz)
         elif gelesen.was == "titel":
             print(titel(gelesen.marke))
-        else:
+        elif gelesen.was == "notizen":
             sys.stdout.write(notizen(gelesen.marke))
+        else:
+            print(summen(gelesen.ordner).read_text(encoding="utf-8"), end="")
     except FreigabeFehler as fehler:
         print(f"Freigabe: {fehler}", file=sys.stderr)
         return 1

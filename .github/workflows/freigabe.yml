@@ -6,8 +6,22 @@
 # Freigaben (Benutzer, 2026-12-04): ein gewöhnlicher Push lässt nichts laufen.
 #
 # Ohne fremde Bausteine: kein «uses:», nur die Befehle hier und die Werkzeuge
-# im Repo; tests/test_fassung.py wacht darüber. Python, Node, Git und gh sind
-# auf den Rechnern von GitHub schon da.
+# im Repo; tests/test_fassung.py wacht darüber. Python, Git und gh sind auf
+# den Rechnern von GitHub schon da.
+#
+# Drei Teile:
+# 1. «marke»: passt die Marke zur Fassung? Bei v… legt er die Freigabe als
+#    Entwurf an – den sieht nur, wer am Repo schreibt.
+# 2. «pruefen», je System ein Rechner: alle Tests, dann das Paket seines
+#    Systems packen und ausgepackt starten. Bei v… lädt er es zum Entwurf:
+#    ohne «uses:» gibt es zwischen den Rechnern keine andere Ablage. Das
+#    Programm als Zip lädt nur der für Linux – eine andere zlib packte es
+#    anders.
+# 3. «freigeben», nur bei v… und nur, wenn jeder Rechner grün ist: die
+#    Prüfsummen dazu, dann ist die Freigabe veröffentlicht.
+#
+# Was scheitert, steht als Anmerkung auf der Seite des Laufs
+# (werkzeug/anmerken.py): das Protokoll liest nur, wer angemeldet ist.
 #
 # Die Seite im Netz schiebt dieser Ablauf nicht: was ein Workflow mit seinem
 # Schlüssel in einen Zweig schiebt, baut GitHub Pages nicht neu. Den Zweig
@@ -30,13 +44,16 @@ concurrency:
   group: freigabe-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  MARKE: ${{ github.ref_name }}
+  # Unter Windows läse Python sonst in der Kodierung des Systems.
+  PYTHONUTF8: "1"
+
 jobs:
-  freigabe:
-    name: Prüfen, packen, freigeben
+  marke:
+    name: Die Marke
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    env:
-      MARKE: ${{ github.ref_name }}
+    timeout-minutes: 10
     steps:
       - name: Die Quellen der Marke holen
         run: |
@@ -46,34 +63,121 @@ jobs:
           test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
           git log -1 --format='%H %s'
 
-      - name: Was auf dem Rechner ist
-        run: |
-          python3 --version
-          node --version
-          gh --version | head -n 1
-
       - name: Passt die Marke zur Fassung?
-        run: python3 werkzeug/freigabe.py pruefen "$MARKE"
+        run: python3 werkzeug/anmerken.py "Die Marke" python3 werkzeug/freigabe.py pruefen "$MARKE"
 
-      # Das Python des Pakets für Linux, mit fester Prüfsumme (werkzeug/laufzeit.py).
-      # Vor den Tests: dann prüfen auch sie das Paket.
-      - name: Das Python für das Paket holen
-        run: python3 werkzeug/laufzeit.py holen
-
-      - name: Alle Tests
-        run: python3 -m tests.alle
-
-      - name: Das Programm und das Paket für Linux packen und ausgepackt starten
-        run: python3 werkzeug/paket.py --ziel paket --system linux-x86_64 --pruefen
-
-      - name: Die Freigabe auf GitHub
+      # Ein Entwurf aus einem früheren Lauf derselben Marke geht weg; ist sie
+      # schon freigegeben, bricht es ab.
+      - name: Der Entwurf der Freigabe
         if: startsWith(github.ref_name, 'v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          if entwurf=$(gh release view "$MARKE" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null); then
+            if [ "$entwurf" != true ]; then
+              echo "::error title=Die Marke::$MARKE ist schon freigegeben."
+              exit 1
+            fi
+            gh release delete "$MARKE" --yes --repo "$GITHUB_REPOSITORY"
+          fi
           python3 werkzeug/freigabe.py notizen "$MARKE" > notizen.md
-          gh release create "$MARKE" paket/OpenCivil-Linux.tar.gz \
-            paket/OpenCivil-Programm.zip paket/SHA256SUMS \
-            --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title "$(python3 werkzeug/freigabe.py titel "$MARKE")" \
-            --notes-file notizen.md
+          gh release create "$MARKE" --draft --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "$(python3 werkzeug/freigabe.py titel "$MARKE")" --notes-file notizen.md
+
+  pruefen:
+    name: ${{ matrix.titel }}
+    needs: marke
+    strategy:
+      # Scheitert einer, laufen die anderen weiter: so sagt eine Probe alles auf einmal.
+      fail-fast: false
+      matrix:
+        include:
+          - system: linux-x86_64
+            titel: Linux
+            rechner: ubuntu-24.04
+            python: python3
+            hochladen: OpenCivil-Linux.tar.gz OpenCivil-Programm.zip
+          - system: windows-x86_64
+            titel: Windows
+            rechner: windows-2025
+            python: python
+            hochladen: OpenCivil-Windows.zip
+          - system: mac-arm64
+            titel: macOS mit Apple-Chip
+            rechner: macos-15
+            python: python3
+            hochladen: OpenCivil-Mac.zip
+          - system: mac-x86_64
+            titel: macOS mit Intel-Prozessor
+            rechner: macos-15-intel
+            python: python3
+            hochladen: OpenCivil-Mac-Intel.zip
+    runs-on: ${{ matrix.rechner }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      PY: ${{ matrix.python }}
+    steps:
+      # Unter Windows ohne dessen Zeilenenden: jede Datei, wie sie im Repo steht.
+      - name: Die Quellen der Marke holen
+        run: |
+          git config --global core.autocrlf false
+          git init --quiet .
+          git fetch --quiet --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_REF}"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+          git log -1 --format='%H %s'
+
+      - name: Was auf dem Rechner ist
+        run: |
+          "$PY" -c "import platform, sys; print(sys.version); print(platform.platform(), platform.machine())"
+          git --version
+          gh --version | head -n 1
+
+      # Das Python des Pakets, mit fester Prüfsumme (werkzeug/laufzeit.py).
+      # Vor den Tests: dann prüfen auch sie das Paket.
+      - name: Das Python für das Paket holen
+        run: >-
+          "$PY" werkzeug/anmerken.py "Das Python holen"
+          "$PY" werkzeug/laufzeit.py holen --system ${{ matrix.system }}
+
+      - name: Alle Tests
+        run: '"$PY" werkzeug/anmerken.py "Alle Tests" "$PY" -m tests.alle'
+
+      - name: Packen und ausgepackt starten
+        run: >-
+          "$PY" werkzeug/anmerken.py "Packen und starten"
+          "$PY" werkzeug/paket.py --ziel paket --system ${{ matrix.system }} --pruefen
+
+      - name: Zum Entwurf der Freigabe
+        if: startsWith(github.ref_name, 'v')
+        working-directory: paket
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$MARKE" ${{ matrix.hochladen }} --clobber --repo "$GITHUB_REPOSITORY"
+
+  freigeben:
+    name: Freigeben
+    needs: pruefen
+    if: startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Die Quellen der Marke holen
+        run: |
+          git init --quiet .
+          git fetch --quiet --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" "${GITHUB_REF}"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}"
+
+      # Nur die Pakete: SHA256SUMS aus einem früheren Versuch entsteht neu.
+      - name: Die Prüfsummen und die Freigabe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$MARKE" --dir paket --pattern 'OpenCivil-*' --repo "$GITHUB_REPOSITORY"
+          python3 werkzeug/anmerken.py "Die Prüfsummen" python3 werkzeug/freigabe.py summen paket
+          gh release upload "$MARKE" paket/SHA256SUMS --clobber --repo "$GITHUB_REPOSITORY"
+          gh release edit "$MARKE" --draft=false --repo "$GITHUB_REPOSITORY"
