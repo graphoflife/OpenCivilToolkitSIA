@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ad65642da73
+erzeugt: de169d0ec548
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -235,11 +235,14 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
     - [[opencivil.programm.fenster]] – das Fenster des Programms.
     - [[opencivil.programm.freigaben]] – welche Freigaben es auf GitHub gibt, und eine laden.
+    - [[opencivil.programm.menue]] – der Eintrag des Programms im Menue, je System.
     - [[opencivil.programm.merken]] – kleine JSON-Dateien, die sich das Programm merkt.
     - [[opencivil.programm.paketordner]] – wie das Paket des Programms aufgebaut ist.
     - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
     - [[opencivil.programm.sperre]] – was nur einer zugleich tun darf.
     - [[opencivil.programm.starter]] – das Programm starten.
+    - [[opencivil.programm.system]] – auf welchem System das Programm laeuft.
+    - [[opencivil.programm.windows]] – was das Programm nur unter Windows braucht.
 - [[opencivil.projekt]] – Serialisierbare Beschreibung eines ganzen Projekts.
   - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.
       - [[opencivil.projekt.aufbau.aus_system]] – die Lastfaelle einer Querschnittsanalyse aus einem Balkensystem.

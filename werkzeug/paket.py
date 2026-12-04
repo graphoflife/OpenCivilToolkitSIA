@@ -45,7 +45,7 @@ Alles, was es auf einem Rechner ohne Python braucht, in einem Ordner
 :data:`OBEN` (:func:`packen_linux`), so aufgebaut, wie
 :mod:`opencivil.programm.paketordner` es beschreibt: die Starter
 ``OpenCivil`` und ``opencivil-mcp`` und ``start.py``, das sie aufrufen, aus
-``werkzeug/linux/``; ``LIESMICH.txt``, der Abschnitt «Linux» der Anleitung
+``werkzeug/starter/``; ``LIESMICH.txt``, der Abschnitt «Linux» der Anleitung
 im Notizbuch (:mod:`liesmich`); das Zeichen für das Menü; das Python aus
 dem geprüften Archiv im Vorrat (:mod:`laufzeit`), ohne was das Programm nie
 braucht (:data:`WEG`); Pyodide unter ``pyodide/``; das Programm wie im Zip
@@ -97,7 +97,8 @@ sys.path.append(str(WURZEL / "werkzeug"))
 import laufzeit  # noqa: E402 -- erst nach dem Pfad
 import liesmich  # noqa: E402
 from opencivil import fassung  # noqa: E402
-from opencivil.programm import NAME, einrichtung, merken, paketordner  # noqa: E402
+from opencivil.programm import NAME, merken, paketordner  # noqa: E402
+from opencivil.programm import menue as programm_menue  # noqa: E402
 from opencivil.programm.paketordner import OBEN, SUMMEN, ZIP  # noqa: E402
 from opencivil.projekt.datenfassung import DATENFASSUNG  # noqa: E402
 from opencivil.web.bruecke import fremdmarke  # noqa: E402
@@ -122,7 +123,7 @@ SYSTEM = "linux-x86_64"
 #: Woher Starter und ``start.py`` des Pakets kommen; die Starter sind
 #: ausführbar. Wie sie heissen und wo das Programm neben ihnen liegt, weiss das
 #: Programm selbst: daran erkennt es sein Paket (:func:`paketordner.paket`).
-LINUX_DATEIEN = WURZEL / "werkzeug" / "linux"
+LINUX_DATEIEN = WURZEL / "werkzeug" / "starter"
 STARTER = (paketordner.STARTER, paketordner.MCP_STARTER)
 
 #: Die Zeit jeder Datei im Paket für Linux: dieselbe wie im Zip, 1980-01-01.
@@ -447,7 +448,7 @@ def packen_linux(ziel: Path, wurzel: Path = WURZEL, vorrat: Optional[Path] = Non
         eintraege[name] = (0o755 if name in STARTER else 0o644,
                            (LINUX_DATEIEN / name).read_bytes(), "")
     eintraege["LIESMICH.txt"] = (0o644, _liesmich(wurzel, "Linux", python).encode("utf-8"), "")
-    eintraege[paketordner.ZEICHEN] = (0o644, (wurzel / "web" / "favicon.svg").read_bytes(), "")
+    eintraege[paketordner.ZEICHEN["linux"]] = (0o644, (wurzel / "web" / "favicon.svg").read_bytes(), "")
     eintraege[paketordner.MITGEBRACHT] = (0o644, _json(mitgebracht(wurzel)), "")
 
     ziel.mkdir(parents=True, exist_ok=True)
@@ -603,7 +604,7 @@ def _programm(paket: Path, heim: Path, umgebung: dict) -> List[str]:
         if eingerichtet.get("paket") != str(paket.resolve()):
             raise PaketFehler(f"Das Programm erkennt sein Paket nicht: es nennt "
                               f"{eingerichtet.get('paket')}, nicht {paket.resolve()}.")
-        menue = heim / ".local" / "share" / "applications" / einrichtung.MENUEDATEI
+        menue = heim / ".local" / "share" / "applications" / programm_menue.MENUEDATEI
         starter = f"TryExec={paket.resolve() / paketordner.STARTER}\n"
         if starter not in (menue.read_text(encoding="utf-8") if menue.is_file() else ""):
             raise PaketFehler(f"Im Menü steht kein Eintrag für {paket.resolve()}: {menue}.")

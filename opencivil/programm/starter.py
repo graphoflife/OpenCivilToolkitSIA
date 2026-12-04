@@ -55,12 +55,12 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Optional, Sequence
 
-from opencivil.programm import NAME, fenster, pfade
+from opencivil.programm import NAME, fenster, pfade, windows
 from opencivil.programm.aktualisieren import Aktualisierung
 from opencivil.programm.anwesenheit import Anwesenheit, seite_von
 from opencivil.programm.arbeitsstand import DATEINAME, Arbeitsstand
 from opencivil.programm.einrichtung import Einrichtung
-from opencivil.programm.paketordner import CODE, PYODIDE, PYODIDE_ADRESSE, paket
+from opencivil.programm.paketordner import CODE, PYODIDE, PYODIDE_ADRESSE, START, paket
 from opencivil.programm.sperre import sperren
 from opencivil.web.dienst import Antwort
 from opencivil.web.server import bericht_mit_pdf, binden
@@ -261,11 +261,18 @@ def protokollieren(pfad: Path) -> None:
     datei = os.open(pfad, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
     if os.fstat(datei).st_size > PROTOKOLL_BYTES:
         os.ftruncate(datei, 0)
-    sys.stdout.flush()
-    sys.stderr.flush()
-    os.dup2(datei, sys.stdout.fileno())
-    os.dup2(datei, sys.stderr.fileno())
-    os.close(datei)
+    if sys.stdout is None or sys.stderr is None:
+        # Ohne Konsole -- unter Windows aus dem Startmenue, mit pythonw --
+        # gibt es keine Kanaele, die sich umleiten liessen: Python schreibt
+        # gleich in die Datei.
+        sys.stdout = sys.stderr = open(datei, "w", encoding="utf-8", errors="replace",
+                                       buffering=1)
+    else:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os.dup2(datei, sys.stdout.fileno())
+        os.dup2(datei, sys.stderr.fileno())
+        os.close(datei)
     print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} – {NAME} startet, Prozess {os.getpid()}",
           flush=True)
 
@@ -282,12 +289,20 @@ def main(argumente: Optional[Sequence[str]] = None) -> None:
                                f"Terminal – für den Start aus dem Menü")
     gewaehlt = zerleger.parse_args(argumente)
     mit_fenster = not gewaehlt.kein_fenster
-    # Endet die Sitzung, kommt SIGTERM: aufraeumen wie nach Strg+C.
-    signal.signal(signal.SIGTERM, signal.default_int_handler)
+    # Endet die Sitzung, kommt SIGTERM -- unter Windows, mit einer Konsole,
+    # Strg+Pause: aufraeumen wie nach Strg+C.
+    for zeichen in (signal.SIGTERM, getattr(signal, "SIGBREAK", None)):
+        if zeichen is not None:
+            signal.signal(zeichen, signal.default_int_handler)
 
     ordner = pfade.zustand()
     if gewaehlt.protokoll:
         protokollieren(ordner / PROTOKOLL)
+    eigenes = paket()
+    if eigenes is not None and windows.hat_herkunft(eigenes / START):
+        # Einmal gefragt, ob es laufen darf, ist genug (windows.py, «Die Marke»).
+        print(f"{windows.herkunft_entfernen(eigenes)} Dateien des Pakets sind nicht mehr als "
+              f"«aus dem Internet» markiert.", flush=True)
     frist = time.monotonic() + ANKLOPFEN_S
     while True:
         sperre = sperren(ordner / SPERRE)

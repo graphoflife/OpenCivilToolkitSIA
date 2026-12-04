@@ -2,16 +2,18 @@
 opencivil/programm/einrichtung.py -- das Programm im Menue und in Claude Desktop.
 
 VERANTWORTUNG:
-Was das Paket fuer Linux (``werkzeug/paket.py``) auf dem Rechner einrichtet,
-damit man es findet: einen Eintrag im Menue der Programme und den Zugang fuer
+Was das Paket (``werkzeug/paket.py``) auf dem Rechner einrichtet, damit
+man es findet: einen Eintrag im Menue der Programme -- wie er je System
+aussieht, sagt :mod:`~opencivil.programm.menue` -- und den Zugang fuer
 Claude Desktop. Beides nur auf Wunsch -- beim ersten Start fragt die Seite
 einmal, in den Einstellungen schaltet man um (``web/js/einrichtung.js``) --
 und nur aus dem Paket: nur dort gibt es Starter, auf die ein Eintrag zeigen
-kann (:func:`~opencivil.programm.paketordner.paket`). Fuer Claude Code nennt es die Zeile, die den Zugang
-eintraegt; dessen Einstellungen fasst das Programm nicht an.
+kann (:func:`~opencivil.programm.paketordner.paket`). Fuer Claude Code
+nennt es die Zeile, die den Zugang eintraegt; dessen Einstellungen fasst
+das Programm nicht an.
 
 Was eingerichtet ist, steht in den Dateien selbst und nicht in einer Liste
-daneben: ob das Programm im Menue steht, sagt dessen Datei, ob Claude es
+daneben: ob das Programm im Menue steht, sagt dessen Eintrag, ob Claude es
 kennt, die Einstellungen von Claude. Selbst merkt sich das Programm nur, ob
 es beim ersten Start schon gefragt hat.
 
@@ -21,43 +23,42 @@ Das Programm aendert darin nur seinen Zugang -- «opencivil» unter
 die Datei daneben (:func:`~opencivil.projekt.datei.beiseitelegen`), und die
 neue behaelt ihre Rechte. Was es darin nicht lesen kann, aendert es nicht.
 
+DER ZUGANG JE SYSTEM:
+Unter Linux und macOS startet Claude den Starter ``opencivil-mcp`` des
+Pakets. Unter Windows startet es das Python des Pakets mit seinen
+Argumenten (:func:`~opencivil.programm.paketordner.aufruf`): einen Starter
+``.cmd`` startete nicht jedes Programm ohne eine Konsole dazwischen.
+
 UMGEZOGEN:
 Liegt das Paket nicht mehr, wo es beim Einrichten lag, zeigen seine Eintraege
 ins Leere: das Menue blendet seinen aus, Claude findet den Zugang nicht. Beim
 Start zieht das Programm sie nach (:meth:`Einrichtung.nachziehen`) -- nur
-seine eigenen, und nur, wo es ihr Ziel nicht mehr gibt: ein zweites Paket,
+seine eigenen, und nur, wo es ihr Paket nicht mehr gibt: ein zweites Paket,
 das noch daliegt, behaelt sie.
 """
 
 from __future__ import annotations
 
 import json
-import re
 import shlex
+import subprocess
 from dataclasses import dataclass, field
-from pathlib import Path
+from pathlib import Path, PurePath
 from typing import Any, Dict, List, Optional, Tuple
 
+from opencivil.core.sprache import satzanfang
 from opencivil.mcp.server import SERVER
-from opencivil.programm import NAME, merken, pfade
-from opencivil.programm.paketordner import MCP_STARTER, STARTER, ZEICHEN
+from opencivil.programm import NAME, menue, merken, paketordner, pfade, system
+from opencivil.programm.menue import Menue, paket_aus, verwaist
 from opencivil.projekt.datei import DateiFehler, beiseitelegen, schreiben
 from opencivil.web.dienst import Antwort
 from opencivil.web.umschlag import fehlerdaten
 
-#: Die Datei des Eintrags im Menue, unter ``$XDG_DATA_HOME/applications``: mit
-#: der Adresse des Repos davor, wie die Desktop Entry Specification es
-#: empfiehlt -- so heisst keine andere.
-MENUEDATEI = "io.github.graphoflife.OpenCivilToolkitSIA.desktop"
-
 #: Wie der Zugang in den Einstellungen von Claude heisst: wie er sich selbst.
 ZUGANG = SERVER["name"]
 
-
-def claude_code_zeile(mcp: str) -> str:
-    """Die Zeile, die den Zugang ``mcp`` in Claude Code eintraegt -- fuer alle Projekte."""
-    return f"claude mcp add --scope user {ZUGANG} -- {shlex.quote(mcp)}"
-
+#: Die Einstellungen von Claude Desktop, in ihrem Ordner.
+CLAUDE_DATEI = "claude_desktop_config.json"
 
 #: Was in der Klammer steht, wenn die Einstellungen von Claude beiseitegelegt werden.
 VORHER = "vor OpenCivil"
@@ -66,38 +67,74 @@ VORHER = "vor OpenCivil"
 NEU_STARTEN = "Claude Desktop ganz beenden und neu starten, damit es gilt."
 
 
+def claude_datei(welches: str) -> Path:
+    """
+    Wo Claude Desktop auf dem System ``welches`` seine Einstellungen hat.
+    Unter Windows hat Claude aus dem Microsoft Store einen eigenen Ordner
+    unter ``%LOCALAPPDATA%\\Packages`` -- nach Vorgabe, nicht nachgeschlagen:
+    gibt es ihn, gilt er.
+    """
+    if welches == system.WINDOWS:
+        pakete = pfade.aus_umgebung("LOCALAPPDATA", "AppData/Local") / "Packages"
+        for ordner in sorted(pakete.glob("Claude_*")) if pakete.is_dir() else ():
+            if (ordner / "LocalCache" / "Roaming" / "Claude").is_dir():
+                return ordner / "LocalCache" / "Roaming" / "Claude" / CLAUDE_DATEI
+        return pfade.aus_umgebung("APPDATA", "AppData/Roaming") / "Claude" / CLAUDE_DATEI
+    if welches == system.MAC:
+        return Path.home() / "Library" / "Application Support" / "Claude" / CLAUDE_DATEI
+    return pfade.aus_umgebung("XDG_CONFIG_HOME", ".config") / "Claude" / CLAUDE_DATEI
+
+
+def zugang_fuer(paket: PurePath, welches: str) -> Dict[str, Any]:
+    """Wie Claude den Zugang des Pakets in ``paket`` startet (Dateikopf, «Der Zugang je System»)."""
+    if welches == system.WINDOWS:
+        befehl, *argumente = paketordner.aufruf(paket, "opencivil.mcp",
+                                                paketordner.PYTHON[system.WINDOWS])
+        return {"command": befehl, "args": argumente}
+    return {"command": str(paket / paketordner.MCP_STARTER)}
+
+
+def claude_code_zeile(paket: PurePath, welches: str) -> str:
+    """Die Zeile, die den Zugang in Claude Code eintraegt -- fuer alle Projekte, in einem Terminal des Systems."""
+    zugang = zugang_fuer(paket, welches)
+    befehl = [zugang["command"], *zugang.get("args", [])]
+    gesetzt = subprocess.list2cmdline(befehl) if welches == system.WINDOWS else shlex.join(befehl)
+    return f"claude mcp add --scope user {ZUGANG} -- {gesetzt}"
+
+
 @dataclass
 class Einrichtung:
     """
-    Was das Paket in ``paket`` einrichtet, und wo: den Eintrag im Menue
-    (``menue``), den Zugang in den Einstellungen von Claude Desktop
-    (``claude``), und wo es sich merkt, ob es gefragt hat
-    (``einstellungen``). Die Orte nach XDG gibt :meth:`fuer`; ein Test nimmt
-    leere Ordner.
+    Was das Paket in ``paket`` auf dem System ``welches`` einrichtet, und wo:
+    den Eintrag im Menue (``menue``), den Zugang in den Einstellungen von
+    Claude Desktop (``claude``), und wo es sich merkt, ob es gefragt hat
+    (``einstellungen``). Die Orte des Systems gibt :meth:`fuer`; ein Test
+    nimmt leere Ordner.
     """
 
     paket: Path
-    menue: Path
+    menue: Menue
     claude: Path
     einstellungen: Path
+    welches: str = system.LINUX
     #: Was :meth:`nachziehen` beim Start nachgezogen hat, bis die Seite es gezeigt hat.
     nachgezogen: List[str] = field(default_factory=list)
 
     @classmethod
     def fuer(cls, paket: Path) -> "Einrichtung":
-        return cls(paket,
-                   menue=pfade.xdg("XDG_DATA_HOME", ".local/share") / "applications" / MENUEDATEI,
-                   claude=(pfade.xdg("XDG_CONFIG_HOME", ".config") / "Claude"
-                           / "claude_desktop_config.json"),
-                   einstellungen=pfade.einstellungen() / pfade.EINSTELLUNGEN)
+        welches = system.welches()
+        return cls(paket, menue=menue.fuer(welches), claude=claude_datei(welches),
+                   einstellungen=pfade.einstellungen() / pfade.EINSTELLUNGEN, welches=welches)
 
-    @property
-    def starter(self) -> str:
-        return str(self.paket / STARTER)
+    def _zugang_paket(self, zugang: Any) -> Optional[Path]:
+        """Das Paket, dessen Zugang ``zugang`` startet -- ``None``, wo er von keinem ist."""
+        befehl = _befehl(zugang)
+        relativ = (paketordner.PYTHON[system.WINDOWS] if self.welches == system.WINDOWS
+                   else paketordner.MCP_STARTER)
+        return paket_aus(type(self.paket)(befehl), relativ) if befehl else None
 
-    @property
-    def mcp(self) -> str:
-        return str(self.paket / MCP_STARTER)
+    def _zugang(self) -> Dict[str, Any]:
+        return zugang_fuer(self.paket, self.welches)
 
     # -- Wege des Programms ---------------------------------------------------
 
@@ -134,7 +171,7 @@ class Einrichtung:
             "gefragt": merken.lesen(self.einstellungen).get("gefragt") is True,
             "menue": self._menue_stand(),
             "claude": self._claude_stand(),
-            "claude_code": claude_code_zeile(self.mcp),
+            "claude_code": claude_code_zeile(self.paket, self.welches),
             "nachgezogen": list(self.nachgezogen),
         }
 
@@ -147,31 +184,31 @@ class Einrichtung:
         haelt sie fuer die Seite fest (:attr:`nachgezogen`).
         """
         saetze = []
-        ziel = self._menue_ziel()
-        if ziel is not None and ziel != self.starter and _verwaist(ziel, STARTER):
+        ziel = self.menue.ziel()
+        if ziel is not None and ziel != self.paket and verwaist(ziel):
             try:
-                schreiben(self.menue, _desktop(self.paket))
+                self.menue.schreiben(self.paket)
             except DateiFehler as fehler:
-                saetze.append(f"Der Eintrag im Menü zeigt noch auf {ziel}: {fehler}")
+                saetze.append(f"Der Eintrag {self.menue.wo} zeigt noch auf {ziel}: {fehler}")
             else:
-                saetze.append(f"Der Eintrag im Menü zeigt jetzt hierher; das Programm lag "
-                              f"vorher in {Path(ziel).parent}.")
+                saetze.append(f"Der Eintrag {self.menue.wo} zeigt jetzt hierher; das Programm "
+                              f"lag vorher in {ziel}.")
         try:
             roh, einstellungen = self._claude_lesen()
         except DateiFehler:
             roh, einstellungen = None, {}
         zugang = einstellungen.get("mcpServers", {}).get(ZUGANG)
-        ziel = _befehl(zugang)
-        if ziel is not None and ziel != self.mcp and _verwaist(ziel, MCP_STARTER):
-            # Nur den Befehl: was der Benutzer dazugeschrieben hat, etwa «env», bleibt.
-            einstellungen["mcpServers"][ZUGANG] = {**zugang, "command": self.mcp}
+        ziel = self._zugang_paket(zugang)
+        if ziel is not None and ziel != self.paket and verwaist(ziel):
+            # Nur wie er startet: was der Benutzer dazugeschrieben hat, etwa «env», bleibt.
+            einstellungen["mcpServers"][ZUGANG] = {**zugang, **self._zugang()}
             try:
                 self._claude_schreiben(roh, einstellungen)
             except DateiFehler as fehler:
                 saetze.append(f"Der Zugang für Claude Desktop zeigt noch auf {ziel}: {fehler}")
             else:
                 saetze.append(f"Der Zugang für Claude Desktop zeigt jetzt hierher; das Programm "
-                              f"lag vorher in {Path(ziel).parent}. {NEU_STARTEN}")
+                              f"lag vorher in {ziel}. {NEU_STARTEN}")
         self.nachgezogen = saetze
         return saetze
 
@@ -184,35 +221,26 @@ class Einrichtung:
 
     # -- Das Menue -----------------------------------------------------------
 
-    def _menue_ziel(self) -> Optional[str]:
-        """Der Starter, auf den der Eintrag im Menue zeigt -- ``None`` ohne Eintrag."""
-        try:
-            text = self.menue.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            return None
-        treffer = re.search(r"^TryExec=(.*)$", text, re.MULTILINE)
-        return _desktop_lesen(treffer.group(1)) if treffer else None
-
     def _menue_stand(self) -> Dict[str, Any]:
-        ziel = self._menue_ziel()
-        if ziel == self.starter:
-            return _stand(True, f"«{NAME}» steht im Menü der Programme.")
+        wo = self.menue.wo
+        beschriftung = {"titel": self.menue.titel, "wahl": f"Das Programm {wo} eintragen"}
+        ziel = self.menue.ziel()
+        if ziel == self.paket:
+            return _stand(True, f"«{NAME}» steht {wo}.", **beschriftung)
         if ziel is None:
-            return _stand(False, "Nicht im Menü der Programme.")
-        return _stand(False, f"Im Menü steht das Programm aus {Path(ziel).parent}; «ja» "
-                             f"lässt den Eintrag hierher zeigen.")
+            return _stand(False, f"Nicht {wo}.", **beschriftung)
+        return _stand(False, f"{satzanfang(wo)} steht das Programm aus {ziel}; «ja» lässt den "
+                             f"Eintrag hierher zeigen.", **beschriftung)
 
     def _menue(self, an: bool) -> str:
         if an:
-            schreiben(self.menue, _desktop(self.paket))
-            return f"Eingetragen in {self.menue}."
-        if self._menue_ziel() != self.starter:
-            return "Im Menü steht dieses Programm nicht – der Eintrag bleibt, wie er ist."
-        try:
-            self.menue.unlink(missing_ok=True)
-        except OSError as fehler:
-            raise DateiFehler(f"{self.menue} lässt sich nicht löschen: {fehler.strerror}.") from None
-        return f"Ausgetragen: {self.menue} ist gelöscht."
+            self.menue.schreiben(self.paket)
+            return f"Eingetragen in {self.menue.datei}."
+        if self.menue.ziel() != self.paket:
+            return (f"{satzanfang(self.menue.wo)} steht dieses Programm nicht – der Eintrag "
+                    f"bleibt, wie er ist.")
+        self.menue.loeschen()
+        return f"Ausgetragen: {self.menue.datei} ist gelöscht."
 
     # -- Claude Desktop ------------------------------------------------------
 
@@ -247,28 +275,30 @@ class Einrichtung:
         return sicherung
 
     def _claude_stand(self) -> Dict[str, Any]:
+        beschriftung = {"titel": "Mit Claude Desktop",
+                        "wahl": "Claude Desktop mit dem Programm rechnen lassen, über MCP"}
         if not self.claude.parent.is_dir():
             return _stand(False, "Claude Desktop ist auf diesem Rechner nicht eingerichtet.",
-                          geht=False)
+                          geht=False, **beschriftung)
         try:
             _, einstellungen = self._claude_lesen()
         except DateiFehler as fehler:
-            return _stand(False, str(fehler), geht=False, falsch=True)
+            return _stand(False, str(fehler), geht=False, falsch=True, **beschriftung)
         zugang = einstellungen.get("mcpServers", {}).get(ZUGANG)
-        if _befehl(zugang) == self.mcp:
+        if self._zugang_paket(zugang) == self.paket:
             return _stand(True, "Claude Desktop rechnet mit dem Programm, auch wenn kein "
-                                "Fenster offen ist.")
+                                "Fenster offen ist.", **beschriftung)
         if zugang is None:
-            return _stand(False, "Claude Desktop kennt das Programm nicht.")
+            return _stand(False, "Claude Desktop kennt das Programm nicht.", **beschriftung)
         return _stand(False, f"In Claude Desktop heisst schon ein Zugang «{ZUGANG}»: "
-                             f"{_zeile(zugang)}. «ja» lässt ihn hierher zeigen.")
+                             f"{_zeile(zugang)}. «ja» lässt ihn hierher zeigen.", **beschriftung)
 
     def _claude(self, an: bool) -> str:
         roh, einstellungen = self._claude_lesen()
         zugaenge = einstellungen.setdefault("mcpServers", {})
         if an:
-            zugaenge[ZUGANG] = {"command": self.mcp}
-        elif _befehl(zugaenge.get(ZUGANG)) == self.mcp:
+            zugaenge[ZUGANG] = self._zugang()
+        elif self._zugang_paket(zugaenge.get(ZUGANG)) == self.paket:
             del zugaenge[ZUGANG]
         else:
             return "Claude Desktop kennt dieses Programm nicht – die Einstellungen bleiben, wie sie sind."
@@ -278,19 +308,15 @@ class Einrichtung:
         return f"{'Eingetragen' if an else 'Ausgetragen'}.{vorher} {NEU_STARTEN}"
 
 
-def _stand(an: bool, satz: str, *, geht: bool = True, falsch: bool = False) -> Dict[str, Any]:
+def _stand(an: bool, satz: str, *, titel: str, wahl: str, geht: bool = True,
+           falsch: bool = False) -> Dict[str, Any]:
     """
     Wie ein Eintrag steht: ob er auf dieses Programm zeigt, ob er sich
     umschalten laesst, ein Satz dazu, und ob der Satz sagt, dass etwas falsch
-    ist -- dann zeigt ihn die Seite rot.
+    ist -- dann zeigt ihn die Seite rot. Dazu, wie der Schalter heisst und
+    was er waehlt.
     """
-    return {"an": an, "geht": geht, "satz": satz, "falsch": falsch}
-
-
-def _verwaist(ziel: str, name: str) -> bool:
-    """Ob ``ziel`` der Starter ``name`` eines Pakets ist, das es dort nicht mehr gibt."""
-    pfad = Path(ziel)
-    return pfad.is_absolute() and pfad.name == name and not pfad.exists()
+    return {"an": an, "geht": geht, "satz": satz, "falsch": falsch, "titel": titel, "wahl": wahl}
 
 
 # ===========================================================================
@@ -310,56 +336,3 @@ def _zeile(zugang: Any) -> str:
     if _befehl(zugang) is None or not isinstance(argumente, (list, type(None))):
         return json.dumps(zugang, ensure_ascii=False)
     return shlex.join([_befehl(zugang), *(str(a) for a in argumente or ())])
-
-
-# ===========================================================================
-# Der Eintrag im Menue: eine .desktop-Datei
-# ===========================================================================
-
-
-def _desktop(paket: Path) -> str:
-    """
-    Der Eintrag im Menue fuer das Paket in ``paket``, nach der Desktop Entry
-    Specification 1.5. Aus dem Menue startet das Programm ohne Terminal: was
-    es meldet, kommt darum in sein Protokoll (``--protokoll``). Mit
-    ``TryExec`` blendet das Menue den Eintrag aus, sobald der Starter nicht
-    mehr dort liegt.
-    """
-    starter = paket / STARTER
-    zeilen = {
-        "Type": "Application",
-        "Version": "1.5",
-        "Name": NAME,
-        "GenericName": "Tragwerksnachweise nach SIA",
-        "Comment": "Bemessung nach SIA 262 und SIA 267, jede Rechnung mit ihrer Herleitung",
-        "Exec": f"{_desktop_befehl(starter)} --protokoll",
-        "TryExec": _desktop_wert(str(starter)),
-        "Icon": _desktop_wert(str(paket / ZEICHEN)),
-        "Terminal": "false",
-        "StartupNotify": "false",
-        "Categories": "Science;Engineering;",
-        "Keywords": "SIA;Statik;Bemessung;Stahlbeton;Geotechnik;",
-    }
-    return "[Desktop Entry]\n" + "".join(f"{k}={v}\n" for k, v in zeilen.items())
-
-
-def _desktop_wert(text: str) -> str:
-    """Ein Wert der Art «string»: Rueckstrich, Zeilenwechsel und Tabulator mit Escape."""
-    return text.translate({ord("\\"): "\\\\", ord("\n"): "\\n", ord("\t"): "\\t", ord("\r"): "\\r"})
-
-
-def _desktop_lesen(wert: str) -> str:
-    """Ein Wert der Art «string», wie er war (:func:`_desktop_wert`)."""
-    escapes = {"s": " ", "n": "\n", "t": "\t", "r": "\r"}
-    return re.sub(r"\\(.)", lambda t: escapes.get(t.group(1), t.group(1)), wert)
-
-
-def _desktop_befehl(pfad: Path) -> str:
-    """
-    Ein Programm fuer «Exec»: in Anfuehrungszeichen, darin «"», «`», «$» und
-    der Rueckstrich mit einem Rueckstrich davor, darueber die Escapes von
-    :func:`_desktop_wert`, und «%» doppelt. Ein Pfad mit Leerzeichen,
-    Anfuehrungszeichen oder Prozent startet so, wie er ist.
-    """
-    gequotet = '"' + re.sub(r'(["`$\\])', r"\\\1", str(pfad)) + '"'
-    return _desktop_wert(gequotet).replace("%", "%%")

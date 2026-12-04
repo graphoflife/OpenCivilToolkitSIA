@@ -1,5 +1,5 @@
 ---
-erzeugt: 26e9f9923ac6
+erzeugt: 5bd927cf1923
 art: modul
 tags: [modul]
 ---
@@ -44,11 +44,14 @@ python3 -m opencivil.programm
 - [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
 - [[opencivil.programm.fenster]] – das Fenster des Programms.
 - [[opencivil.programm.freigaben]] – welche Freigaben es auf GitHub gibt, und eine laden.
+- [[opencivil.programm.menue]] – der Eintrag des Programms im Menue, je System.
 - [[opencivil.programm.merken]] – kleine JSON-Dateien, die sich das Programm merkt.
 - [[opencivil.programm.paketordner]] – wie das Paket des Programms aufgebaut ist.
 - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
 - [[opencivil.programm.sperre]] – was nur einer zugleich tun darf.
 - [[opencivil.programm.starter]] – das Programm starten.
+- [[opencivil.programm.system]] – auf welchem System das Programm laeuft.
+- [[opencivil.programm.windows]] – was das Programm nur unter Windows braucht.
 
 ## Konstanten
 
@@ -58,4 +61,5 @@ python3 -m opencivil.programm
 
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.freigaben]]
+- [[opencivil.programm.menue]]
 - [[opencivil.programm.starter]]

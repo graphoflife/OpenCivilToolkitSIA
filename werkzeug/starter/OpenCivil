@@ -2,5 +2,11 @@
 # OpenCivilToolkitSIA: öffnet das Programm in einem eigenen Fenster. Läuft es
 # schon, öffnet es nur ein neues Fenster; es endet, wenn keines mehr offen ist.
 # Mit dem Python dieses Ordners, ohne PYTHONPATH und ohne Pakete des Benutzers.
-hier=$(dirname "$(readlink -f "$0")")
+# Für Linux und macOS; ist der Starter verknüpft, gilt der Ordner, auf den er zeigt.
+ich=$0
+while [ -L "$ich" ]; do
+  ziel=$(readlink "$ich")
+  case $ziel in /*) ich=$ziel ;; *) ich=$(dirname -- "$ich")/$ziel ;; esac
+done
+hier=$(CDPATH= cd -- "$(dirname -- "$ich")" && pwd -P) || exit 1
 exec "$hier/python/bin/python3" -I -X utf8 "$hier/start.py" opencivil.programm "$@"

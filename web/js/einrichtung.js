@@ -17,11 +17,11 @@ import { kopiereText } from './mathe.js';
 import { programmAendern, programmLesen } from './programm.js';
 import { aktualisierungAnbieten, aktualisierungWahl } from './aktualisierung.js';
 
-/** Die Einträge, in dieser Reihenfolge, mit dem, was ihr Schalter wählt. */
-const EINTRAEGE = [
-  ['menue', 'Im Menü der Programme', 'Das Programm im Menü der Programme eintragen'],
-  ['claude', 'Mit Claude Desktop', 'Claude Desktop mit dem Programm rechnen lassen, über MCP'],
-];
+/**
+ * Die Einträge, in dieser Reihenfolge. Wie ihr Schalter heisst und was er
+ * wählt, sagt das Programm: das Menü heisst auf jedem System anders.
+ */
+const EINTRAEGE = ['menue', 'claude'];
 
 /**
  * Der Abschnitt der Einstellungen. Was darin steht, kommt vom Programm: bis
@@ -98,19 +98,19 @@ function zeigen(platz, stand, meldung = null) {
   if (!stand.paket) {
     platz.replaceChildren(el('p', {
       text: 'Das Programm läuft aus dem Quellcode. Ins Menü und in Claude Desktop trägt sich '
-        + 'das Paket für Linux ein; Claude Code findet das Programm im Repo über .mcp.json.',
+        + 'das Paket des Programms ein; Claude Code findet es im Repo über .mcp.json.',
     }));
     return;
   }
   platz.replaceChildren(
     el('p', { text: `Das Programm liegt in ${stand.paket}.` }),
-    ...EINTRAEGE.map(([name, titel, wahl]) => el('div.einrichtung-eintrag', {}, [
-      el('span', { text: titel }),
+    ...EINTRAEGE.map((name) => el('div.einrichtung-eintrag', {}, [
+      el('span', { text: stand[name].titel }),
       zweiSchalter({
         stellungen: [['nein', 'nein'], ['ja', 'ja']],
         gewaehlt: stand[name].an ? 'ja' : 'nein',
         aus: !stand[name].geht,
-        titel: `${wahl} – Klicken schaltet um`,
+        titel: `${stand[name].wahl} – Klicken schaltet um`,
         setzen: (wert) => umschalten(platz, name, wert === 'ja'),
       }),
       el(`p${stand[name].falsch ? '.einrichtung-falsch' : ''}`, { text: stand[name].satz }),
@@ -155,6 +155,5 @@ async function umschalten(platz, name, an) {
     zeigen(platz, antwort, { name, text: antwort.meldung });
   }
   // Der Schalter ist neu: der Fokus bleibt, wo geklickt wurde.
-  platz.querySelectorAll('.einrichtung-eintrag .schalter')[EINTRAEGE.findIndex(([n]) => n === name)]
-    ?.focus();
+  platz.querySelectorAll('.einrichtung-eintrag .schalter')[EINTRAEGE.indexOf(name)]?.focus();
 }

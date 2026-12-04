@@ -6,23 +6,26 @@ Der Ordner, den ``werkzeug/paket.py`` packt und ein Benutzer auspackt, von
 hier aus gelesen::
 
     OpenCivil/
-      OpenCivil, opencivil-mcp   die Starter (:data:`STARTER`, :data:`MCP_STARTER`)
-      start.py                   was sie aufrufen: waehlt die Fassung und startet sie
-      OpenCivil.svg              das Zeichen im Menue (:data:`ZEICHEN`)
+      start.py                   was die Starter aufrufen (:data:`START`): waehlt die Fassung
+      OpenCivil, opencivil-mcp   die Starter unter Linux und macOS (:data:`STARTER`, :data:`MCP_STARTER`)
+      OpenCivil.command          ... auf dem Mac der fuer den Doppelklick im Finder
+      OpenCivil.cmd, opencivil-mcp.cmd   ... unter Windows
+      OpenCivil.svg              das Zeichen im Menue -- .ico unter Windows, .icns auf dem Mac (:data:`ZEICHEN`)
       paket.json                 was das Paket mitbringt (:data:`MITGEBRACHT`)
-      python/                    das Python des Pakets
+      python/                    das Python des Pakets (:data:`PYTHON`)
       pyodide/                   Pyodide, fuer die App «Python» im Browser
       programm/
         1.0/                     je Fassung das Programm: opencivil/, web/ ...
           fassung.json           was diese Fassung braucht (:data:`BRAUCHT`)
         1.2/                     ... eine geholte
         aktuell                  welche startet (:data:`AKTUELL`)
+        .sperre-1.2              wer sie laufen laesst, sperrt das (:func:`sperrdatei`)
 
 Python und Pyodide kommen nur mit dem ganzen Paket, ein Update bringt nur
-eine Fassung des Programms (Benutzer, 2026-12-04): knapp 7 statt 20 MB. Was eine
-Fassung braucht, steht in ihrem ``fassung.json``; was das Paket
+eine Fassung des Programms (Benutzer, 2026-12-04): knapp 7 statt 20 MB. Was
+eine Fassung braucht, steht in ihrem ``fassung.json``; was das Paket
 mitbringt, in ``paket.json`` daneben -- passt beides nicht, braucht es das
-ganze Paket neu.
+ganze Paket neu. Das Programm ist auf jedem System dasselbe.
 
 WELCHE FASSUNG STARTET:
 die in ``programm/aktuell``, sonst die neueste (:func:`aktuelle`). Das
@@ -34,21 +37,26 @@ ausgepackt irgendwo liegt.
 
 WAS LAEUFT:
 ``start.py`` haelt, solange eine Fassung laeuft, eine geteilte Sperre auf
-ihren Ordner. Geloescht wird eine Fassung nur mit :func:`weglegen`, und nur,
-wenn niemand sie haelt: ein Prozess, der laeuft, laedt seine Module erst,
-wenn er sie braucht, und faende sie sonst nicht mehr -- Claude Desktop haelt
-den Zugang fuer MCP tagelang offen.
+ihre Sperrdatei (:func:`sperrdatei`; wie unter Windows, sagt
+:mod:`~opencivil.programm.sperre`). Geloescht wird eine Fassung nur mit
+:func:`weglegen`, und nur, wenn niemand sie haelt: ein Prozess, der laeuft,
+laedt seine Module erst, wenn er sie braucht, und faende sie sonst nicht
+mehr -- Claude Desktop haelt den Zugang fuer MCP tagelang offen. Die
+Sperrdatei liegt neben der Fassung und nicht in ihr: unter Windows liesse
+sich ein Ordner nicht umbenennen, in dem eine Datei offen ist.
 """
 
 from __future__ import annotations
 
-import fcntl
 import os
 import shutil
-from pathlib import Path
+import time
+from pathlib import Path, PurePath
 from typing import List, Optional
 
 from opencivil import fassung
+from opencivil.programm import system
+from opencivil.programm.sperre import sperren
 
 #: Was eine Freigabe zum Holen hat: das Programm als Zip -- das Update -- und
 #: die Pruefsummen daneben. Im Zip wie im Paket liegt alles in :data:`OBEN`.
@@ -56,10 +64,25 @@ ZIP = "OpenCivil-Programm.zip"
 SUMMEN = "SHA256SUMS"
 OBEN = "OpenCivil"
 
-#: Die beiden Starter des Pakets, das Zeichen fuer das Menue und der Ordner der Fassungen.
+#: Was jedes Paket hat und die Starter aufrufen; daran erkennt das Programm sein Paket.
+START = "start.py"
+
+#: Die Starter unter Linux und macOS: das Programm und der Zugang fuer MCP.
+#: Unter Windows startet das Programm aus dem Menue und fuer Claude sein
+#: Python selbst (:func:`aufruf`); die Starter dort sind fuer den Doppelklick.
 STARTER = "OpenCivil"
 MCP_STARTER = "opencivil-mcp"
-ZEICHEN = "OpenCivil.svg"
+
+#: Je System das Zeichen fuer das Menue, in dem Format, das das Menue liest.
+ZEICHEN = {system.LINUX: "OpenCivil.svg", system.WINDOWS: "OpenCivil.ico",
+           system.MAC: "OpenCivil.icns"}
+
+#: Je System, wo im Paket das Python liegt -- unter Windows dazu das ohne Konsole.
+PYTHON = {system.LINUX: "python/bin/python3", system.WINDOWS: "python/python.exe",
+          system.MAC: "python/bin/python3"}
+PYTHON_OHNE_KONSOLE = "python/pythonw.exe"
+
+#: Der Ordner der Fassungen.
 PROGRAMM = "programm"
 
 #: Die Datei unter :data:`PROGRAMM`, die sagt, welche Fassung startet.
@@ -84,6 +107,10 @@ CODE = Path(__file__).resolve().parents[2]
 #: ersten Freigabe. Jede freigegebene ist neuer.
 OHNE_NUMMER = "0.0"
 
+#: So lange versucht es unter Windows, einen Ordner umzubenennen, den ein
+#: Virenscanner eben liest, in Sekunden.
+UMBENENNEN_S = 10.0
+
 
 def ordnername(nummer: Optional[str]) -> str:
     """Der Ordner einer Fassung unter :data:`PROGRAMM`: ihre Nummer, ohne eine :data:`OHNE_NUMMER`."""
@@ -94,13 +121,23 @@ def paket(code: Path = CODE) -> Optional[Path]:
     """
     Der Ordner des Pakets, aus dem das Programm laeuft -- ``None`` aus dem
     Quellcode. Im Paket ist der Code eine Fassung unter :data:`PROGRAMM`,
-    und neben diesem liegen die beiden Starter.
+    und neben diesem liegt :data:`START`.
     """
     ordner = code.parent.parent
     if (_nummer(code.name) is not None and code.parent.name == PROGRAMM
-            and all((ordner / s).is_file() for s in (STARTER, MCP_STARTER))):
+            and (ordner / START).is_file()):
         return ordner
     return None
+
+
+def aufruf(paket: PurePath, modul: str, python: str) -> List[str]:
+    """
+    Wie die Starter ``modul`` aus dem Paket in ``paket`` starten: mit dem
+    Python unter ``python`` (:data:`PYTHON`, :data:`PYTHON_OHNE_KONSOLE`),
+    abgeschirmt, und :data:`START`. Unter Windows startet so das Menue das
+    Programm und Claude den Zugang fuer MCP.
+    """
+    return [str(paket.joinpath(*python.split("/"))), "-I", "-X", "utf8", str(paket / START), modul]
 
 
 def fassungen(paket: Path) -> List[str]:
@@ -129,29 +166,55 @@ def aktuelle(paket: Path) -> Optional[str]:
     return vorhanden[-1] if vorhanden else None
 
 
+def sperrdatei(ordner: Path) -> Path:
+    """Die Datei, die ``start.py`` gesperrt haelt, solange die Fassung in ``ordner`` laeuft."""
+    return ordner.with_name(f".sperre-{ordner.name}")
+
+
 def weglegen(ordner: Path) -> bool:
     """
     Loescht die Fassung in ``ordner`` -- nur, wenn kein Prozess sie laufen
     laesst, also niemand die geteilte Sperre von ``start.py`` haelt. Unter
-    der eigenen, ausschliesslichen Sperre bekommt sie zuerst einen Namen,
-    der keine Fassung ist: ein ``start.py``, das eben nach ihr greift, findet
-    sie danach nicht mehr und waehlt neu. Gibt zurueck, ob sie weg ist.
+    der eigenen bekommt sie zuerst einen Namen, der keine Fassung ist: ein
+    ``start.py``, das eben nach ihr greift, findet sie danach nicht mehr
+    und waehlt neu. Gibt zurueck, ob sie weg ist.
     """
-    try:
-        sperre = os.open(ordner, os.O_RDONLY | os.O_DIRECTORY)
-    except OSError:
+    if not ordner.is_dir():
+        return False
+    sperre = sperren(sperrdatei(ordner))
+    if sperre is None:              # sie laeuft
         return False
     weg = ordner.with_name(f".weg-{ordner.name}")
     try:
-        fcntl.flock(sperre, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        shutil.rmtree(weg, ignore_errors=True)      # was ein Abbruch liegen liess
-        os.rename(ordner, weg)
-    except OSError:                 # auch BlockingIOError: sie laeuft
+        with sperre:
+            shutil.rmtree(weg, ignore_errors=True)      # was ein Abbruch liegen liess
+            umbenennen(ordner, weg)
+    except OSError:
         return False
-    finally:
-        os.close(sperre)
+    try:
+        sperrdatei(ordner).unlink(missing_ok=True)
+    except OSError:                 # unter Windows: eben greift ein start.py danach
+        pass
     shutil.rmtree(weg, ignore_errors=True)
     return True
+
+
+def umbenennen(alt: Path, neu: Path) -> None:
+    """
+    Benennt ``alt`` in ``neu`` um. Unter Windows haelt ein Virenscanner
+    eine Datei, die eben erst entstanden ist, oft noch einen Augenblick
+    offen, und solange geht es nicht: dort versucht es es
+    :data:`UMBENENNEN_S` lang.
+    """
+    frist = time.monotonic() + UMBENENNEN_S
+    while True:
+        try:
+            os.rename(alt, neu)
+            return
+        except PermissionError:
+            if os.name != "nt" or time.monotonic() > frist:
+                raise
+        time.sleep(0.2)
 
 
 def _nummer(name: str) -> Optional[tuple]:

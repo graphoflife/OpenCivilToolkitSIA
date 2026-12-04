@@ -1,5 +1,5 @@
 ---
-erzeugt: 4acab82b1f2f
+erzeugt: 1daa6fcd79aa
 art: modul
 tags: [modul]
 ---
@@ -9,16 +9,18 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Was das Paket fuer Linux (`werkzeug/paket.py`) auf dem Rechner einrichtet,
-damit man es findet: einen Eintrag im Menue der Programme und den Zugang fuer
+Was das Paket (`werkzeug/paket.py`) auf dem Rechner einrichtet, damit
+man es findet: einen Eintrag im Menue der Programme – wie er je System
+aussieht, sagt [[opencivil.programm.menue|menue]] – und den Zugang fuer
 Claude Desktop. Beides nur auf Wunsch – beim ersten Start fragt die Seite
 einmal, in den Einstellungen schaltet man um (`web/js/einrichtung.js`) –
 und nur aus dem Paket: nur dort gibt es Starter, auf die ein Eintrag zeigen
-kann ([[opencivil.programm.paketordner#paket|paket]]). Fuer Claude Code nennt es die Zeile, die den Zugang
-eintraegt; dessen Einstellungen fasst das Programm nicht an.
+kann ([[opencivil.programm.paketordner#paket|paket]]). Fuer Claude Code
+nennt es die Zeile, die den Zugang eintraegt; dessen Einstellungen fasst
+das Programm nicht an.
 
 Was eingerichtet ist, steht in den Dateien selbst und nicht in einer Liste
-daneben: ob das Programm im Menue steht, sagt dessen Datei, ob Claude es
+daneben: ob das Programm im Menue steht, sagt dessen Eintrag, ob Claude es
 kennt, die Einstellungen von Claude. Selbst merkt sich das Programm nur, ob
 es beim ersten Start schon gefragt hat.
 
@@ -31,23 +33,50 @@ die Datei daneben ([[opencivil.projekt.datei#beiseitelegen|beiseitelegen]]), und
 neue behaelt ihre Rechte. Was es darin nicht lesen kann, aendert es nicht.
 
 
+## DER ZUGANG JE SYSTEM
+
+Unter Linux und macOS startet Claude den Starter `opencivil-mcp` des
+Pakets. Unter Windows startet es das Python des Pakets mit seinen
+Argumenten ([[opencivil.programm.paketordner#aufruf|aufruf]]): einen Starter
+`.cmd` startete nicht jedes Programm ohne eine Konsole dazwischen.
+
+
 ## UMGEZOGEN
 
 Liegt das Paket nicht mehr, wo es beim Einrichten lag, zeigen seine Eintraege
 ins Leere: das Menue blendet seinen aus, Claude findet den Zugang nicht. Beim
 Start zieht das Programm sie nach ([[opencivil.programm.einrichtung#Einrichtung.nachziehen|Einrichtung.nachziehen]]) – nur
-seine eigenen, und nur, wo es ihr Ziel nicht mehr gibt: ein zweites Paket,
+seine eigenen, und nur, wo es ihr Paket nicht mehr gibt: ein zweites Paket,
 das noch daliegt, behaelt sie.
 
 ## Inhalt
 
+### claude_datei
+
+```python
+def claude_datei(welches: str) -> Path
+```
+
+Wo Claude Desktop auf dem System `welches` seine Einstellungen hat.
+Unter Windows hat Claude aus dem Microsoft Store einen eigenen Ordner
+unter `%LOCALAPPDATA%\Packages` – nach Vorgabe, nicht nachgeschlagen:
+gibt es ihn, gilt er.
+
+### zugang_fuer
+
+```python
+def zugang_fuer(paket: PurePath, welches: str) -> Dict[str, Any]
+```
+
+Wie Claude den Zugang des Pakets in `paket` startet (Dateikopf, «Der Zugang je System»).
+
 ### claude_code_zeile
 
 ```python
-def claude_code_zeile(mcp: str) -> str
+def claude_code_zeile(paket: PurePath, welches: str) -> str
 ```
 
-Die Zeile, die den Zugang `mcp` in Claude Code eintraegt – fuer alle Projekte.
+Die Zeile, die den Zugang in Claude Code eintraegt – fuer alle Projekte, in einem Terminal des Systems.
 
 ### Einrichtung
 
@@ -56,16 +85,17 @@ Die Zeile, die den Zugang `mcp` in Claude Code eintraegt – fuer alle Projekte.
 class Einrichtung
 ```
 
-Was das Paket in `paket` einrichtet, und wo: den Eintrag im Menue
-(`menue`), den Zugang in den Einstellungen von Claude Desktop
-(`claude`), und wo es sich merkt, ob es gefragt hat
-(`einstellungen`). Die Orte nach XDG gibt [[opencivil.programm.einrichtung#Einrichtung.fuer|fuer]]; ein Test nimmt
-leere Ordner.
+Was das Paket in `paket` auf dem System `welches` einrichtet, und wo:
+den Eintrag im Menue (`menue`), den Zugang in den Einstellungen von
+Claude Desktop (`claude`), und wo es sich merkt, ob es gefragt hat
+(`einstellungen`). Die Orte des Systems gibt [[opencivil.programm.einrichtung#Einrichtung.fuer|fuer]]; ein Test
+nimmt leere Ordner.
 
 - `paket: Path`
-- `menue: Path`
+- `menue: Menue`
 - `claude: Path`
 - `einstellungen: Path`
+- `welches: str = system.LINUX`
 - `nachgezogen: List[str] = field(default_factory=list)` – Was [[opencivil.programm.einrichtung#Einrichtung.nachziehen|nachziehen]] beim Start nachgezogen hat, bis die Seite es gezeigt hat.
 
 #### Einrichtung.fuer
@@ -75,19 +105,13 @@ leere Ordner.
 def fuer(cls, paket: Path) -> 'Einrichtung'
 ```
 
-#### Einrichtung.starter
+#### Einrichtung._zugang_paket
 
 ```python
-@property
-def starter(self) -> str
+def _zugang_paket(self, zugang: Any) -> Optional[Path]
 ```
 
-#### Einrichtung.mcp
-
-```python
-@property
-def mcp(self) -> str
-```
+Das Paket, dessen Zugang `zugang` startet – `None`, wo er von keinem ist.
 
 #### Einrichtung.zeigen
 
@@ -136,14 +160,6 @@ def _gezeigt(self, gezeigt: bool) -> str
 
 Ob die Seite beim Start gefragt hat – dann fragt sie nicht wieder, und das Nachgezogene ist gesagt.
 
-#### Einrichtung._menue_ziel
-
-```python
-def _menue_ziel(self) -> Optional[str]
-```
-
-Der Starter, auf den der Eintrag im Menue zeigt – `None` ohne Eintrag.
-
 #### Einrichtung._claude_lesen
 
 ```python
@@ -165,20 +181,13 @@ Schreibt die Einstellungen von Claude, die alte Datei vorher daneben – gibt di
 ### _stand
 
 ```python
-def _stand(an: bool, satz: str, *, geht: bool=True, falsch: bool=False) -> Dict[str, Any]
+def _stand(an: bool, satz: str, *, titel: str, wahl: str, geht: bool=True, falsch: bool=False) -> Dict[str, Any]
 ```
 
 Wie ein Eintrag steht: ob er auf dieses Programm zeigt, ob er sich
 umschalten laesst, ein Satz dazu, und ob der Satz sagt, dass etwas falsch
-ist – dann zeigt ihn die Seite rot.
-
-### _verwaist
-
-```python
-def _verwaist(ziel: str, name: str) -> bool
-```
-
-Ob `ziel` der Starter `name` eines Pakets ist, das es dort nicht mehr gibt.
+ist – dann zeigt ihn die Seite rot. Dazu, wie der Schalter heisst und
+was er waehlt.
 
 ### _befehl
 
@@ -196,60 +205,24 @@ def _zeile(zugang: Any) -> str
 
 Ein Zugang, wie er in einem Terminal stuende: das Programm mit seinen Argumenten.
 
-### _desktop
-
-```python
-def _desktop(paket: Path) -> str
-```
-
-Der Eintrag im Menue fuer das Paket in `paket`, nach der Desktop Entry
-Specification 1.5. Aus dem Menue startet das Programm ohne Terminal: was
-es meldet, kommt darum in sein Protokoll (`--protokoll`). Mit
-`TryExec` blendet das Menue den Eintrag aus, sobald der Starter nicht
-mehr dort liegt.
-
-### _desktop_wert
-
-```python
-def _desktop_wert(text: str) -> str
-```
-
-Ein Wert der Art «string»: Rueckstrich, Zeilenwechsel und Tabulator mit Escape.
-
-### _desktop_lesen
-
-```python
-def _desktop_lesen(wert: str) -> str
-```
-
-Ein Wert der Art «string», wie er war ([[opencivil.programm.einrichtung#_desktop_wert|_desktop_wert]]).
-
-### _desktop_befehl
-
-```python
-def _desktop_befehl(pfad: Path) -> str
-```
-
-Ein Programm fuer «Exec»: in Anfuehrungszeichen, darin «"», «`», «\$» und
-der Rueckstrich mit einem Rueckstrich davor, darueber die Escapes von
-[[opencivil.programm.einrichtung#_desktop_wert|_desktop_wert]], und «%» doppelt. Ein Pfad mit Leerzeichen,
-Anfuehrungszeichen oder Prozent startet so, wie er ist.
-
 
 ## Konstanten
 
-- `MENUEDATEI = 'io.github.graphoflife.OpenCivilToolkitSIA.desktop'` – Die Datei des Eintrags im Menue, unter `$XDG_DATA_HOME/applications`: mit der Adresse des Repos davor, wie die Desktop Entry Specification es empfiehlt – so heisst keine andere.
 - `ZUGANG = SERVER['name']` – Wie der Zugang in den Einstellungen von Claude heisst: wie er sich selbst.
+- `CLAUDE_DATEI = 'claude_desktop_config.json'` – Die Einstellungen von Claude Desktop, in ihrem Ordner.
 - `VORHER = 'vor OpenCivil'` – Was in der Klammer steht, wenn die Einstellungen von Claude beiseitegelegt werden.
 - `NEU_STARTEN = 'Claude Desktop ganz beenden und neu starten, damit es gilt.'` – Was ein Eintrag bei Claude braucht, damit es gilt.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.mcp.server]]
 - [[opencivil.programm]]
+- [[opencivil.programm.menue]]
 - [[opencivil.programm.merken]]
 - [[opencivil.programm.paketordner]]
 - [[opencivil.programm.pfade]]
+- [[opencivil.programm.system]]
 - [[opencivil.projekt.datei]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.umschlag]]

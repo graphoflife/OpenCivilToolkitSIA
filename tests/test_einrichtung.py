@@ -1,22 +1,35 @@
 """
-Das Programm im Menü und in Claude Desktop (opencivil/programm/einrichtung.py).
+Das Programm im Menü und in Claude Desktop (opencivil/programm/einrichtung.py
+und menue.py), für Linux, Windows und macOS.
 
 Geprüft wird nur in leeren Ordnern: nie im echten Menü, nie in den echten
 Einstellungen von Claude. Das Paket liegt dafür an einem Ort mit allem, was
 ein Pfad haben kann und eine Zeile im Menü zerbräche: Leerzeichen,
-Anführungszeichen, «$», «`», «%» und ein Rückstrich.
+Anführungszeichen, «$», «`», «%» und ein Rückstrich. Die Verknüpfung im
+Startmenü von Windows schreibt hier ein Ersatz; die echte prüfen die Rechner
+von GitHub.
 """
 
 import json
+import os
+import plistlib
 import re
+import shlex
 import stat
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from opencivil.programm import NAME
-from opencivil.programm.einrichtung import MENUEDATEI, ZUGANG, Einrichtung
-from opencivil.programm.paketordner import MCP_STARTER, PROGRAMM, STARTER, ZEICHEN
+from opencivil.programm import NAME, menue, system, windows
+from opencivil.programm.einrichtung import (
+    ZUGANG, Einrichtung, claude_code_zeile, claude_datei, zugang_fuer,
+)
+from opencivil.programm.menue import MENUEDATEI, LinuxMenue, MacMenue, WindowsMenue
+from opencivil.programm.paketordner import (
+    MCP_STARTER, PROGRAMM, PYTHON, PYTHON_OHNE_KONSOLE, START, STARTER, ZEICHEN,
+)
 
 WURZEL = Path(__file__).resolve().parents[1]
 
@@ -56,12 +69,28 @@ def zeile(text, schluessel):
 
 
 def paket_anlegen(ordner):
-    """Ein Paket, wie werkzeug/paket.py es auspackt: die Starter und daneben eine Fassung des Programms."""
+    """Ein Paket, wie werkzeug/paket.py es auspackt: start.py, die Starter und daneben eine Fassung des Programms."""
     (ordner / PROGRAMM / "1.0" / "opencivil").mkdir(parents=True)
+    (ordner / START).write_text("", encoding="utf-8")
     for name in (STARTER, MCP_STARTER):
         (ordner / name).write_text("#!/bin/sh\n", encoding="utf-8")
         (ordner / name).chmod(0o755)
     return ordner
+
+
+class Verknuepfungen:
+    """Ersatz für die Verknüpfungen von Windows: was geschrieben ist, je Datei."""
+
+    def __init__(self):
+        self.da = {}
+
+    def schreiben(self, datei, ziel, argumente, ordner, zeichen, beschreibung):
+        datei.parent.mkdir(parents=True, exist_ok=True)
+        datei.write_bytes(b"lnk")
+        self.da[datei] = (ziel, argumente, ordner, zeichen, beschreibung)
+
+    def lesen(self, datei):
+        return self.da[datei][:2] if datei.is_file() and datei in self.da else None
 
 
 class EinrichtungTest(unittest.TestCase):
@@ -75,7 +104,7 @@ class EinrichtungTest(unittest.TestCase):
         self.einrichtung = self.neu(self.paket)
 
     def neu(self, paket):
-        return Einrichtung(paket, menue=self.ordner / "applications" / MENUEDATEI,
+        return Einrichtung(paket, menue=LinuxMenue(self.ordner / "applications" / MENUEDATEI),
                            claude=self.claude,
                            einstellungen=self.ordner / "config" / "OpenCivil" / "einstellungen.json")
 
@@ -88,42 +117,46 @@ class EinrichtungTest(unittest.TestCase):
 class TestMenue(EinrichtungTest):
 
     def test_eintragen_und_austragen(self):
+        datei = self.einrichtung.menue.datei
         self.assertEqual(self.einrichtung.stand()["menue"],
                          {"an": False, "geht": True, "falsch": False,
-                          "satz": "Nicht im Menü der Programme."})
+                          "satz": "Nicht im Menü der Programme.",
+                          "titel": "Im Menü der Programme",
+                          "wahl": "Das Programm im Menü der Programme eintragen"})
         daten = self.aendern({"menue": True})
-        self.assertEqual(daten["meldung"], f"Eingetragen in {self.einrichtung.menue}.")
+        self.assertEqual(daten["meldung"], f"Eingetragen in {datei}.")
         self.assertEqual(daten["menue"]["satz"], f"«{NAME}» steht im Menü der Programme.")
         self.assertTrue(daten["menue"]["an"])
-        self.assertTrue(self.einrichtung.menue.is_file())
+        self.assertTrue(datei.is_file())
 
         daten = self.aendern({"menue": False})
-        self.assertEqual(daten["meldung"], f"Ausgetragen: {self.einrichtung.menue} ist gelöscht.")
+        self.assertEqual(daten["meldung"], f"Ausgetragen: {datei} ist gelöscht.")
         self.assertFalse(daten["menue"]["an"])
-        self.assertFalse(self.einrichtung.menue.exists())
+        self.assertFalse(datei.exists())
 
     def test_der_eintrag_startet_das_paket_wie_es_liegt(self):
         """Wie ein Menü die Zeilen liest: erst die Escapes, dann «%%», dann die Anführungszeichen."""
         self.aendern({"menue": True})
-        text = self.einrichtung.menue.read_text(encoding="utf-8")
+        text = self.einrichtung.menue.datei.read_text(encoding="utf-8")
         self.assertTrue(text.startswith("[Desktop Entry]\nType=Application\n"))
         self.assertEqual(zeile(text, "Name"), NAME)
         befehl = wert_lesen(zeile(text, "Exec")).replace("%%", "%")
         self.assertEqual(argumente(befehl), [str(self.paket / STARTER), "--protokoll"])
         self.assertEqual(wert_lesen(zeile(text, "TryExec")), str(self.paket / STARTER))
-        self.assertEqual(wert_lesen(zeile(text, "Icon")), str(self.paket / ZEICHEN))
+        self.assertEqual(wert_lesen(zeile(text, "Icon")), str(self.paket / ZEICHEN["linux"]))
 
     def test_den_eintrag_eines_anderen_pakets_traegt_es_nicht_aus(self):
         anderes = paket_anlegen(self.ordner / "anderes" / "OpenCivil")
         self.neu(anderes).aendern({"menue": True})
-        vorher = self.einrichtung.menue.read_bytes()
+        vorher = self.einrichtung.menue.datei.read_bytes()
         stand = self.einrichtung.stand()["menue"]
         self.assertFalse(stand["an"])
-        self.assertEqual(stand["satz"], f"Im Menü steht das Programm aus {anderes}; «ja» lässt den "
-                                        f"Eintrag hierher zeigen.")
+        self.assertEqual(stand["satz"], f"Im Menü der Programme steht das Programm aus {anderes}; «ja» "
+                                        f"lässt den Eintrag hierher zeigen.")
         self.assertEqual(self.aendern({"menue": False})["meldung"],
-                         "Im Menü steht dieses Programm nicht – der Eintrag bleibt, wie er ist.")
-        self.assertEqual(self.einrichtung.menue.read_bytes(), vorher)
+                         "Im Menü der Programme steht dieses Programm nicht – der Eintrag bleibt, "
+                         "wie er ist.")
+        self.assertEqual(self.einrichtung.menue.datei.read_bytes(), vorher)
         # «ja» lässt ihn hierher zeigen.
         self.assertTrue(self.aendern({"menue": True})["menue"]["an"])
 
@@ -145,7 +178,9 @@ class TestClaude(EinrichtungTest):
         self.claude.parent.rmdir()
         self.assertEqual(self.einrichtung.stand()["claude"],
                          {"an": False, "geht": False, "falsch": False,
-                          "satz": "Claude Desktop ist auf diesem Rechner nicht eingerichtet."})
+                          "satz": "Claude Desktop ist auf diesem Rechner nicht eingerichtet.",
+                          "titel": "Mit Claude Desktop",
+                          "wahl": "Claude Desktop mit dem Programm rechnen lassen, über MCP"})
         daten = self.aendern({"claude": True}, 409)
         self.assertEqual(daten["fehler"], "Claude Desktop ist auf diesem Rechner nicht eingerichtet.")
         self.assertFalse(self.claude.parent.exists())
@@ -178,7 +213,8 @@ class TestClaude(EinrichtungTest):
         sicherung = self.claude.with_name("claude_desktop_config (vor OpenCivil).json")
         self.assertEqual(sicherung.read_bytes(), vorher)
         # Was nur der Besitzer lesen durfte -- hier ein Schlüssel --, bleibt so.
-        for datei in (self.claude, sicherung):
+        # (Windows kennt diese Rechte nicht.)
+        for datei in (self.claude, sicherung) if os.name != "nt" else ():
             self.assertEqual(stat.S_IMODE(datei.stat().st_mode), 0o600)
 
         # Austragen nimmt nur den eigenen Zugang; die Sicherung davor kommt daneben.
@@ -217,7 +253,8 @@ class TestClaude(EinrichtungTest):
                 stand = self.einrichtung.stand()["claude"]
                 satz = (f"In {self.claude} steht nicht, was Claude Desktop dort erwartet – das "
                         f"Programm ändert die Datei nicht.")
-                self.assertEqual(stand, {"an": False, "geht": False, "falsch": True, "satz": satz})
+                self.assertEqual({k: stand[k] for k in ("an", "geht", "falsch", "satz")},
+                                 {"an": False, "geht": False, "falsch": True, "satz": satz})
                 self.assertEqual(self.aendern({"claude": True}, 409)["fehler"], satz)
                 self.assertEqual(self.claude.read_bytes(), vorher)
                 self.assertEqual(self.sicherungen(), [])
@@ -238,14 +275,15 @@ class TestNachziehen(EinrichtungTest):
         self.claude.write_text(json.dumps(daten), encoding="utf-8")
 
     def umziehen(self):
-        (self.alt / STARTER).rename(self.alt / "weg")
-        (self.alt / MCP_STARTER).unlink()
+        for name in (START, STARTER, MCP_STARTER):
+            (self.alt / name).unlink()
 
     def test_was_ins_leere_zeigt_zeigt_hierher(self):
         self.umziehen()
         saetze = self.einrichtung.nachziehen()
         self.assertEqual(saetze, [
-            f"Der Eintrag im Menü zeigt jetzt hierher; das Programm lag vorher in {self.alt}.",
+            f"Der Eintrag im Menü der Programme zeigt jetzt hierher; das Programm lag vorher in "
+            f"{self.alt}.",
             f"Der Zugang für Claude Desktop zeigt jetzt hierher; das Programm lag vorher in "
             f"{self.alt}. Claude Desktop ganz beenden und neu starten, damit es gilt.",
         ])
@@ -259,10 +297,10 @@ class TestNachziehen(EinrichtungTest):
         self.assertEqual(self.aendern({"gezeigt": True})["nachgezogen"], [])
 
     def test_ein_paket_das_noch_daliegt_behaelt_seine(self):
-        menue, claude = self.einrichtung.menue.read_bytes(), self.claude.read_bytes()
+        datei = self.einrichtung.menue.datei
+        menue_, claude = datei.read_bytes(), self.claude.read_bytes()
         self.assertEqual(self.einrichtung.nachziehen(), [])
-        self.assertEqual((self.einrichtung.menue.read_bytes(), self.claude.read_bytes()),
-                         (menue, claude))
+        self.assertEqual((datei.read_bytes(), self.claude.read_bytes()), (menue_, claude))
 
     def test_was_nicht_von_einem_paket_ist_bleibt(self):
         self.umziehen()
@@ -293,7 +331,152 @@ class TestGefragt(EinrichtungTest):
                 self.assertEqual(self.aendern(rumpf, 400)["fehler"],
                                  "Erwartet ist eines von «menue», «claude» und «gezeigt», mit true "
                                  "oder false.")
-        self.assertFalse(self.einrichtung.menue.exists())
+        self.assertFalse(self.einrichtung.menue.datei.exists())
+
+
+class TestWindows(unittest.TestCase):
+    """Das Startmenü und Claude unter Windows, mit einem Ersatz für die Verknüpfungen."""
+
+    def setUp(self):
+        self.ordner = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.paket = paket_anlegen(self.ordner / "Mein Werk" / "OpenCivil")
+        self.verknuepfungen = Verknuepfungen()
+        self.enterContext(mock.patch.object(windows, "verknuepfung_schreiben",
+                                            self.verknuepfungen.schreiben))
+        self.enterContext(mock.patch.object(windows, "verknuepfung_lesen",
+                                            self.verknuepfungen.lesen))
+        self.claude = self.ordner / "Roaming" / "Claude" / "claude_desktop_config.json"
+        self.claude.parent.mkdir(parents=True)
+        self.menue = WindowsMenue(self.ordner / "Start Menu" / "Programs" / f"{NAME}.lnk")
+        self.einrichtung = self.neu(self.paket)
+
+    def neu(self, paket):
+        return Einrichtung(paket, menue=self.menue, claude=self.claude,
+                           einstellungen=self.ordner / "Roaming" / "OpenCivil" / "e.json",
+                           welches=system.WINDOWS)
+
+    def befehl(self, paket, python, modul):
+        return [str(paket / python), "-I", "-X", "utf8", str(paket / START), modul]
+
+    def test_im_startmenue(self):
+        stand = self.einrichtung.stand()["menue"]
+        self.assertEqual((stand["titel"], stand["satz"]), ("Im Startmenü", "Nicht im Startmenü."))
+        daten = self.einrichtung.aendern({"menue": True}).daten
+        self.assertEqual(daten["menue"]["satz"], f"«{NAME}» steht im Startmenü.")
+        # Das Python ohne Konsole, aufgerufen wie von den Startern.
+        ziel, argumente, ordner, zeichen, _ = self.verknuepfungen.da[self.menue.datei]
+        befehl = self.befehl(self.paket, PYTHON_OHNE_KONSOLE, "opencivil.programm")
+        self.assertEqual(ziel, befehl[0])
+        self.assertEqual(argumente, subprocess.list2cmdline([*befehl[1:], "--protokoll"]))
+        self.assertEqual((ordner, zeichen), (str(self.paket), str(self.paket / ZEICHEN["windows"])))
+        daten = self.einrichtung.aendern({"menue": False}).daten
+        self.assertEqual(daten["meldung"], f"Ausgetragen: {self.menue.datei} ist gelöscht.")
+        self.assertFalse(self.menue.datei.exists())
+
+    def test_claude_startet_das_python_des_pakets(self):
+        daten = self.einrichtung.aendern({"claude": True}).daten
+        self.assertTrue(daten["claude"]["an"])
+        befehl = self.befehl(self.paket, PYTHON["windows"], "opencivil.mcp")
+        self.assertEqual(json.loads(self.claude.read_text(encoding="utf-8")),
+                         {"mcpServers": {ZUGANG: {"command": befehl[0], "args": befehl[1:]}}})
+        self.assertEqual(daten["claude_code"], f"claude mcp add --scope user {ZUGANG} -- "
+                                               f"{subprocess.list2cmdline(befehl)}")
+        self.assertIn('"', daten["claude_code"])         # «Mein Werk» hat ein Leerzeichen
+
+    def test_umgezogen(self):
+        self.einrichtung.aendern({"menue": True})
+        self.einrichtung.aendern({"claude": True})
+        neues = paket_anlegen(self.ordner / "Programme" / "OpenCivil")
+        (self.paket / START).unlink()
+        saetze = self.neu(neues).nachziehen()
+        self.assertEqual(len(saetze), 2, saetze)
+        self.assertTrue(saetze[0].startswith("Der Eintrag im Startmenü zeigt jetzt hierher"))
+        self.assertEqual(self.verknuepfungen.da[self.menue.datei][0],
+                         str(neues / PYTHON_OHNE_KONSOLE))
+        befehl = self.befehl(neues, PYTHON["windows"], "opencivil.mcp")
+        self.assertEqual(json.loads(self.claude.read_text(encoding="utf-8"))["mcpServers"][ZUGANG],
+                         {"command": befehl[0], "args": befehl[1:]})
+
+
+class TestMac(unittest.TestCase):
+    """Auf dem Mac: ein kleines Programm unter ~/Applications, das den Starter ruft."""
+
+    def setUp(self):
+        self.ordner = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.paket = paket_anlegen(self.ordner / 'Mein "Werk" $HOME `x` 100% a\\b' / "OpenCivil")
+        (self.paket / ZEICHEN["mac"]).write_bytes(b"icns")
+        # Der Starter sagt, wie er gerufen wurde.
+        (self.paket / STARTER).write_text('#!/bin/sh\nprintf "%s\\n" "$0" "$@"\n',
+                                          encoding="utf-8")
+        self.menue = MacMenue(self.ordner / "Applications" / f"{NAME}.app")
+        self.einrichtung = Einrichtung(self.paket, menue=self.menue,
+                                       claude=self.ordner / "Claude" / "claude_desktop_config.json",
+                                       einstellungen=self.ordner / "e.json", welches=system.MAC)
+
+    def test_ein_programm_im_ordner_programme(self):
+        stand = self.einrichtung.stand()["menue"]
+        self.assertEqual((stand["titel"], stand["satz"]),
+                         ("Im Ordner Programme", "Nicht im Ordner Programme."))
+        self.assertTrue(self.einrichtung.aendern({"menue": True}).daten["menue"]["an"])
+        inhalt = self.menue.datei / "Contents"
+        info = plistlib.loads((inhalt / "Info.plist").read_bytes())
+        self.assertEqual((info["CFBundleExecutable"], info["CFBundleIconFile"], info["LSUIElement"]),
+                         (NAME, ZEICHEN["mac"], True))
+        self.assertEqual((inhalt / "Resources" / ZEICHEN["mac"]).read_bytes(), b"icns")
+        # Ein zweites Mal ersetzt es, ohne Reste daneben.
+        self.assertTrue(self.einrichtung.aendern({"menue": True}).daten["menue"]["an"])
+        self.assertEqual(sorted(p.name for p in self.menue.datei.parent.iterdir()),
+                         [f"{NAME}.app"])
+        self.assertEqual(self.einrichtung.aendern({"menue": False}).daten["meldung"],
+                         f"Ausgetragen: {self.menue.datei} ist gelöscht.")
+        self.assertFalse(self.menue.datei.exists())
+
+    @unittest.skipIf(os.name == "nt", "ein Skript für sh")
+    def test_das_skript_startet_den_starter_wie_er_liegt(self):
+        self.einrichtung.aendern({"menue": True})
+        skript = self.menue.datei / "Contents" / "MacOS" / NAME
+        self.assertTrue(os.access(skript, os.X_OK))
+        lauf = subprocess.run([str(skript)], capture_output=True, text=True, timeout=30)
+        self.assertEqual(lauf.stdout.splitlines(), [str(self.paket / STARTER), "--protokoll"])
+
+    def test_claude_startet_den_starter(self):
+        self.assertEqual(zugang_fuer(self.paket, system.MAC),
+                         {"command": str(self.paket / MCP_STARTER)})
+        self.assertEqual(claude_code_zeile(self.paket, system.MAC),
+                         f"claude mcp add --scope user {ZUGANG} -- "
+                         f"{shlex.quote(str(self.paket / MCP_STARTER))}")
+
+
+class TestOrte(unittest.TestCase):
+    """Wo Menü und Claude je System liegen -- in leeren Ordnern."""
+
+    def setUp(self):
+        self.heim = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(mock.patch.object(Path, "home", return_value=self.heim))
+
+    def test_je_system(self):
+        umgebung = {"XDG_DATA_HOME": str(self.heim / "daten"), "XDG_CONFIG_HOME": str(self.heim / "k"),
+                    "APPDATA": str(self.heim / "Roaming"), "LOCALAPPDATA": str(self.heim / "Local")}
+        with mock.patch.dict(os.environ, umgebung):
+            self.assertEqual(menue.fuer(system.LINUX).datei,
+                             self.heim / "daten" / "applications" / MENUEDATEI)
+            self.assertEqual(menue.fuer(system.WINDOWS).datei,
+                             self.heim / "Roaming" / "Microsoft" / "Windows" / "Start Menu"
+                             / "Programs" / f"{NAME}.lnk")
+            self.assertEqual(menue.fuer(system.MAC).datei,
+                             self.heim / "Applications" / f"{NAME}.app")
+            self.assertEqual(claude_datei(system.LINUX),
+                             self.heim / "k" / "Claude" / "claude_desktop_config.json")
+            self.assertEqual(claude_datei(system.MAC),
+                             self.heim / "Library" / "Application Support" / "Claude"
+                             / "claude_desktop_config.json")
+            self.assertEqual(claude_datei(system.WINDOWS),
+                             self.heim / "Roaming" / "Claude" / "claude_desktop_config.json")
+            # Claude aus dem Microsoft Store hat seinen eigenen Ordner.
+            store = self.heim / "Local" / "Packages" / "Claude_abc" / "LocalCache" / "Roaming"
+            (store / "Claude").mkdir(parents=True)
+            self.assertEqual(claude_datei(system.WINDOWS),
+                             store / "Claude" / "claude_desktop_config.json")
 
 
 if __name__ == "__main__":

@@ -23,10 +23,11 @@ import urllib.request
 from pathlib import Path
 from unittest import mock
 
-from opencivil.programm import fenster, pfade, starter
+from opencivil.programm import fenster, pfade, starter, system, windows
 from opencivil.programm.anwesenheit import Anwesenheit
 from opencivil.programm.arbeitsstand import Arbeitsstand
-from opencivil.programm.einrichtung import MENUEDATEI, Einrichtung
+from opencivil.programm.einrichtung import Einrichtung
+from opencivil.programm.menue import MENUEDATEI, LinuxMenue
 from opencivil.projekt import Projekt
 from opencivil.projekt.datei import als_text
 from opencivil.projekt.datenfassung import DATENFASSUNG
@@ -35,6 +36,11 @@ WURZEL = Path(__file__).resolve().parents[1]
 
 #: Ohne Proxy, wie das Programm selbst fragt.
 DIREKT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+#: Wie das System das Programm beenden lässt, etwa beim Abmelden: mit SIGTERM,
+#: unter Windows mit Strg+Pause an seine eigene Prozessgruppe.
+BEENDEN = getattr(signal, "CTRL_BREAK_EVENT", signal.SIGTERM)
+GRUPPE = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {}
 
 
 def fragen(adresse, rumpf=None, herkunft=None):
@@ -123,10 +129,29 @@ class TestAnwesenheit(unittest.TestCase):
 
 class TestFenster(unittest.TestCase):
 
+    def als(self, welches):
+        return mock.patch.object(system, "welches", return_value=welches)
+
     def test_chromium_bekommt_ein_eigenes_fenster(self):
         da = {"chromium": "/usr/bin/chromium", "brave": "/snap/bin/brave"}
-        self.assertEqual(fenster.befehl("http://127.0.0.1:8262/web/", da.get),
-                         ["/usr/bin/chromium", "--app=http://127.0.0.1:8262/web/"])
+        with self.als(system.LINUX):
+            self.assertEqual(fenster.befehl("http://127.0.0.1:8262/web/", da.get),
+                             ["/usr/bin/chromium", "--app=http://127.0.0.1:8262/web/"])
+
+    def test_unter_windows_edge_wo_kein_chrome_ist(self):
+        edge = str(Path("C:/Programme (x86)") / "Microsoft" / "Edge" / "Application" / "msedge.exe")
+        with self.als(system.WINDOWS), \
+                mock.patch.dict(os.environ, {"ProgramFiles(x86)": "C:/Programme (x86)"}):
+            self.assertEqual(fenster.befehl("http://127.0.0.1:8262/web/", {edge: edge}.get),
+                             [edge, "--app=http://127.0.0.1:8262/web/"])
+
+    def test_auf_dem_mac_ueber_open(self):
+        chrome = "/Applications/Google Chrome.app"
+        with self.als(system.MAC):
+            self.assertEqual(fenster.befehl("http://127.0.0.1:8262/web/", {chrome: chrome}.get),
+                             ["open", "-n", "-a", chrome, "--args",
+                              "--app=http://127.0.0.1:8262/web/"])
+            self.assertIsNone(fenster.befehl("http://127.0.0.1:8262/web/", {}.get))
 
     def test_sonst_der_standardbrowser(self):
         self.assertIsNone(fenster.befehl("http://127.0.0.1:8262/web/", {}.get))
@@ -156,12 +181,28 @@ class TestPfade(unittest.TestCase):
                         self.assertEqual(pfade.dokumente(), ordner_der_dokumente / "OpenCivil")
 
     def test_xdg(self):
-        with mock.patch.dict(os.environ, {"XDG_STATE_HOME": "/zustand"}):
-            self.assertEqual(pfade.zustand(), Path("/zustand/OpenCivil"))
+        absolut = str(Path("/zustand").resolve())
+        with mock.patch.dict(os.environ, {"XDG_STATE_HOME": absolut}):
+            self.assertEqual(pfade.zustand(), Path(absolut) / "OpenCivil")
         # Ein relativer Pfad zählt nicht, wie die Spezifikation es will.
         for wert in ("", "relativ"):
             with self.subTest(wert=wert), mock.patch.dict(os.environ, {"XDG_STATE_HOME": wert}):
                 self.assertEqual(pfade.zustand(), Path.home() / ".local/state/OpenCivil")
+
+    def test_windows_und_mac(self):
+        heim = Path("/heim").resolve()
+        umgebung = {"APPDATA": str(heim / "Roaming"), "LOCALAPPDATA": str(heim / "Local")}
+        with mock.patch.object(Path, "home", return_value=heim), \
+                mock.patch.dict(os.environ, umgebung):
+            with mock.patch.object(system, "welches", return_value=system.WINDOWS), \
+                    mock.patch.object(windows, "dokumente", return_value=heim / "OneDrive" / "Dok"):
+                self.assertEqual((pfade.zustand(), pfade.einstellungen(), pfade.dokumente()),
+                                 (heim / "Local" / "OpenCivil", heim / "Roaming" / "OpenCivil",
+                                  heim / "OneDrive" / "Dok" / "OpenCivil"))
+            with mock.patch.object(system, "welches", return_value=system.MAC):
+                mac = heim / "Library" / "Application Support" / "OpenCivil"
+                self.assertEqual((pfade.zustand(), pfade.einstellungen(), pfade.dokumente()),
+                                 (mac, mac, heim / "Documents" / "OpenCivil"))
 
 
 class TestSperre(unittest.TestCase):
@@ -172,10 +213,10 @@ class TestSperre(unittest.TestCase):
             erste = starter.sperren(pfad)
             self.assertIsNotNone(erste)
             self.assertIsNone(starter.sperren(pfad))
-            erste.close()
-            zweite = starter.sperren(pfad)
-            self.assertIsNotNone(zweite)
-            zweite.close()
+            erste.freigeben()
+            with starter.sperren(pfad) as zweite:
+                self.assertIsNotNone(zweite)
+            self.assertIsNotNone(starter.sperren(pfad))
 
 
 class TestArbeitsstand(unittest.TestCase):
@@ -363,7 +404,7 @@ class TestEinrichtung(unittest.TestCase):
         ordner = Path(self.enterContext(tempfile.TemporaryDirectory()))
         for name in ("alt", "neu"):
             (ordner / name / "programm").mkdir(parents=True)
-        einrichtung = Einrichtung(ordner / "neu", menue=ordner / "applications" / MENUEDATEI,
+        einrichtung = Einrichtung(ordner / "neu", menue=LinuxMenue(ordner / "applications" / MENUEDATEI),
                                   claude=ordner / "Claude" / "claude_desktop_config.json",
                                   einstellungen=ordner / "OpenCivil" / "einstellungen.json")
         # Eingetragen hat es das Paket in «alt»; das liegt nicht mehr dort.
@@ -371,8 +412,8 @@ class TestEinrichtung(unittest.TestCase):
                     einrichtung.einstellungen).aendern({"menue": True})
         programm = starter.Programm(0, Anwesenheit(warten=0.5, nachlauf=0.3, stille=60),
                                     dokumente=ordner / "Dokumente", einrichtung=einrichtung)
-        satz = (f"Der Eintrag im Menü zeigt jetzt hierher; das Programm lag vorher in "
-                f"{ordner / 'alt'}.")
+        satz = (f"Der Eintrag im Menü der Programme zeigt jetzt hierher; das Programm lag "
+                f"vorher in {ordner / 'alt'}.")
         self.enterContext(mock.patch.object(starter, "TAKT_S", 0.05))
         gemeldet = self.enterContext(mock.patch("builtins.print"))
         faden = threading.Thread(target=programm.betreiben, args=(ordner,),
@@ -385,7 +426,7 @@ class TestEinrichtung(unittest.TestCase):
             self.assertTrue(stand["menue"]["an"])
             status, stand = fragen(programm.adresse + "programm/einrichtung", {"menue": False})
             self.assertEqual((status, stand["menue"]["an"]), (200, False))
-            self.assertFalse(einrichtung.menue.exists())
+            self.assertFalse(einrichtung.menue.datei.exists())
         finally:
             faden.join(10)
         self.assertIn(mock.call(satz, flush=True), gemeldet.call_args_list)
@@ -411,10 +452,15 @@ class TestStarter(unittest.TestCase):
     def setUp(self):
         self._ordner = tempfile.TemporaryDirectory()
         heim = Path(self._ordner.name)
-        self.umgebung = {**os.environ, "HOME": str(heim), "XDG_STATE_HOME": str(heim / "zustand"),
+        self.umgebung = {**os.environ, "HOME": str(heim), "USERPROFILE": str(heim),
+                         "XDG_STATE_HOME": str(heim / "zustand"), "LOCALAPPDATA": str(heim / "zustand"),
                          "XDG_CONFIG_HOME": str(heim / "einstellungen"),
+                         "APPDATA": str(heim / "einstellungen"),
                          "XDG_DATA_HOME": str(heim / "daten")}
-        self.hinweis = heim / "zustand" / "OpenCivil" / starter.ADRESSE
+        # Wo es auf diesem System seinen Zustand hat -- auf dem Mac unter ~/Library.
+        with mock.patch.dict(os.environ, self.umgebung):
+            self.hinweis = pfade.zustand() / starter.ADRESSE
+        self.assertTrue(self.hinweis.is_relative_to(heim))
         self.laufende = []
 
     def tearDown(self):
@@ -429,7 +475,7 @@ class TestStarter(unittest.TestCase):
         prozess = subprocess.Popen(
             [sys.executable, "-m", "opencivil.programm", "--kein-fenster", "--port", "0", *mehr],
             cwd=WURZEL, env=self.umgebung, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-            text=True, encoding="utf-8")
+            text=True, encoding="utf-8", **GRUPPE)
         self.laufende.append(prozess)
         return prozess
 
@@ -445,14 +491,14 @@ class TestStarter(unittest.TestCase):
                          (0, f"{starter.NAME} läuft schon auf {adresse}\n"))
 
         # Wie beim Abmelden vom Rechner: es räumt auf.
-        erster.send_signal(signal.SIGTERM)
+        erster.send_signal(BEENDEN)
         self.assertEqual(erster.wait(10), 0)
         self.assertFalse(self.hinweis.exists())
 
         # Danach ist der nächste wieder der erste.
         dritter = self.starten()
         self.assertIn("Oberfläche läuft auf", dritter.stdout.readline())
-        dritter.send_signal(signal.SIGTERM)
+        dritter.send_signal(BEENDEN)
         self.assertEqual(dritter.wait(10), 0)
 
     def test_eine_neue_fassung_loest_es_ab(self):
@@ -480,7 +526,7 @@ class TestStarter(unittest.TestCase):
             self.assertLess(time.monotonic(), frist, "Das Programm meldet sich nicht.")
             self.assertIsNone(prozess.poll())
             time.sleep(0.1)
-        prozess.send_signal(signal.SIGTERM)
+        prozess.send_signal(BEENDEN)
         self.assertEqual(prozess.wait(10), 0)
         self.assertEqual(prozess.stdout.read(), "")
         zeilen = protokoll.read_text(encoding="utf-8").splitlines()

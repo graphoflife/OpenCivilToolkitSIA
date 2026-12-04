@@ -130,7 +130,8 @@ def schreiben(ziel: Path, text: str) -> None:
         zwischen.unlink(missing_ok=True)
         neu = os.open(zwischen, os.O_WRONLY | os.O_CREAT | os.O_EXCL,
                       0o666 if rechte is None else rechte)
-        with open(neu, "w", encoding="utf-8") as datei:
+        # Zeilenenden wie geschrieben, auch unter Windows: dieselbe Datei auf jedem System.
+        with open(neu, "w", encoding="utf-8", newline="") as datei:
             if rechte is not None:
                 # Noch leer: ganz die Rechte der alten, auch wo die umask mehr naehme.
                 os.chmod(zwischen, rechte)

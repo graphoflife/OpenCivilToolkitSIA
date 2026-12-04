@@ -102,7 +102,7 @@ const VORRAT = {
     "web/js/eb_verlauf.js?v=99d04e28147b",
     "web/js/eb_zeichnung.js?v=ee4e558053b0",
     "web/js/editor.js?v=97f3abad7a0d",
-    "web/js/einrichtung.js?v=85f34aa2c9d3",
+    "web/js/einrichtung.js?v=58140ba0af68",
     "web/js/einstellungen.js?v=33ba9c999b3c",
     "web/js/erdbeben.js?v=4c32355702da",
     "web/js/fachwerkmodell.js?v=4c5601a04d23",
@@ -173,8 +173,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=2e9942ff4986",
-    "web/kern/notizbuch.json?v=e0e333ba478b",
-    "web/kern/quellen.json?v=a5f7e60e1b0c"
+    "web/kern/notizbuch.json?v=7725ff252303",
+    "web/kern/quellen.json?v=45344d9c885f"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

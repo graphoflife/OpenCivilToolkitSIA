@@ -40,7 +40,7 @@ from typing import Dict, List, Optional
 WURZEL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WURZEL))
 
-from opencivil.programm.pfade import xdg  # noqa: E402 -- erst nach dem Pfad
+from opencivil.programm.pfade import aus_umgebung  # noqa: E402 -- erst nach dem Pfad
 
 
 #: Woher ein Python kommt, in Worten: für das LIESMICH des Pakets.
@@ -100,7 +100,7 @@ class LaufzeitFehler(Exception):
 
 def vorrat() -> Path:
     """Wo geladene Pythons liegen: ``$XDG_CACHE_HOME/opencivil-bau``, sonst ``~/.cache/…``."""
-    return xdg("XDG_CACHE_HOME", ".cache") / "opencivil-bau"
+    return aus_umgebung("XDG_CACHE_HOME", ".cache") / "opencivil-bau"
 
 
 def laufzeit(system: str) -> Laufzeit:

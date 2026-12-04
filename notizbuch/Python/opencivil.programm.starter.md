@@ -1,5 +1,5 @@
 ---
-erzeugt: 01733885e7d4
+erzeugt: de7e619dc39a
 art: modul
 tags: [modul]
 ---
@@ -183,6 +183,7 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 - [[opencivil.programm.paketordner]]
 - [[opencivil.programm.pfade]]
 - [[opencivil.programm.sperre]]
+- [[opencivil.programm.windows]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.server]]
 - [[opencivil.web.umschlag]]

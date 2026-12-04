@@ -182,7 +182,8 @@ class TestLinux(unittest.TestCase):
                          if n.startswith(f"{oben}/{paketordner.PYODIDE}/") and e.isfile())
         self.assertEqual(pyodide, [d[len(paket.PYODIDE):] for d in paket.dateien()
                                    if d.startswith(paket.PYODIDE)])
-        for datei in (paketordner.ZEICHEN, paketordner.MITGEBRACHT, "LIESMICH.txt", "start.py"):
+        for datei in (paketordner.ZEICHEN["linux"], paketordner.MITGEBRACHT, "LIESMICH.txt",
+                      "start.py"):
             with self.subTest(datei=datei):
                 self.assertTrue(self.eintraege[f"{oben}/{datei}"].isfile())
         self.assertEqual({(e.mtime, e.uid, e.gid, e.uname, e.gname)

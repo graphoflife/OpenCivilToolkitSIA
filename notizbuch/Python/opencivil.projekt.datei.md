@@ -1,5 +1,5 @@
 ---
-erzeugt: f7a52ccb592e
+erzeugt: 1cd85a32b734
 art: modul
 tags: [modul]
 ---
@@ -107,4 +107,5 @@ kein anderer.
 - [[opencivil.programm.aktualisieren]]
 - [[opencivil.programm.arbeitsstand]]
 - [[opencivil.programm.einrichtung]]
+- [[opencivil.programm.menue]]
 - [[opencivil.programm.merken]]

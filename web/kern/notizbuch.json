@@ -11167,27 +11167,22 @@
       "art": "modul",
       "kurz": "das Programm im Menue und in Claude Desktop.",
       "stichworte": [
+        "claude_datei",
+        "zugang_fuer",
         "claude_code_zeile",
         "Einrichtung",
         "Einrichtung.fuer",
-        "Einrichtung.starter",
-        "Einrichtung.mcp",
+        "Einrichtung._zugang_paket",
         "Einrichtung.zeigen",
         "Einrichtung.aendern",
         "Einrichtung.stand",
         "Einrichtung.nachziehen",
         "Einrichtung._gezeigt",
-        "Einrichtung._menue_ziel",
         "Einrichtung._claude_lesen",
         "Einrichtung._claude_schreiben",
         "_stand",
-        "_verwaist",
         "_befehl",
-        "_zeile",
-        "_desktop",
-        "_desktop_wert",
-        "_desktop_lesen",
-        "_desktop_befehl"
+        "_zeile"
       ]
     },
     {
@@ -11197,7 +11192,10 @@
       "kurz": "das Fenster des Programms.",
       "stichworte": [
         "befehl",
-        "oeffnen"
+        "oeffnen",
+        "_finden",
+        "_windows",
+        "_mac"
       ]
     },
     {
@@ -11224,6 +11222,37 @@
       ]
     },
     {
+      "name": "opencivil.programm.menue",
+      "pfad": "Python/opencivil.programm.menue.md",
+      "art": "modul",
+      "kurz": "der Eintrag des Programms im Menue, je System.",
+      "stichworte": [
+        "Menue",
+        "Menue.ziel",
+        "Menue.schreiben",
+        "Menue.loeschen",
+        "fuer",
+        "paket_aus",
+        "verwaist",
+        "LinuxMenue",
+        "LinuxMenue.ziel",
+        "LinuxMenue.schreiben",
+        "desktop",
+        "_desktop_wert",
+        "_desktop_lesen",
+        "_desktop_befehl",
+        "WindowsMenue",
+        "WindowsMenue.ziel",
+        "WindowsMenue.schreiben",
+        "MacMenue",
+        "MacMenue.skript",
+        "MacMenue.ziel",
+        "MacMenue.schreiben",
+        "MacMenue.loeschen",
+        "_info"
+      ]
+    },
+    {
       "name": "opencivil.programm.merken",
       "pfad": "Python/opencivil.programm.merken.md",
       "art": "modul",
@@ -11242,9 +11271,12 @@
       "stichworte": [
         "ordnername",
         "paket",
+        "aufruf",
         "fassungen",
         "aktuelle",
+        "sperrdatei",
         "weglegen",
+        "umbenennen",
         "_nummer"
       ]
     },
@@ -11257,8 +11289,9 @@
         "zustand",
         "einstellungen",
         "dokumente",
+        "_mac",
         "_benutzerordner",
-        "xdg"
+        "aus_umgebung"
       ]
     },
     {
@@ -11267,6 +11300,8 @@
       "art": "modul",
       "kurz": "was nur einer zugleich tun darf.",
       "stichworte": [
+        "Sperre",
+        "Sperre.freigeben",
         "sperren"
       ]
     },
@@ -11287,6 +11322,34 @@
         "anklopfen",
         "protokollieren",
         "main"
+      ]
+    },
+    {
+      "name": "opencivil.programm.system",
+      "pfad": "Python/opencivil.programm.system.md",
+      "art": "modul",
+      "kurz": "auf welchem System das Programm laeuft.",
+      "stichworte": [
+        "welches"
+      ]
+    },
+    {
+      "name": "opencivil.programm.windows",
+      "pfad": "Python/opencivil.programm.windows.md",
+      "art": "modul",
+      "kurz": "was das Programm nur unter Windows braucht.",
+      "stichworte": [
+        "dokumente",
+        "herkunft_entfernen",
+        "hat_herkunft",
+        "verknuepfung_schreiben",
+        "verknuepfung_lesen",
+        "_com",
+        "_Objekt",
+        "_Objekt.erzeugen",
+        "_Objekt.rufen",
+        "_Objekt.abfragen",
+        "_Objekt.freigeben"
       ]
     },
     {

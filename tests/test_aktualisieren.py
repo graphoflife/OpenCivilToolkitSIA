@@ -6,7 +6,6 @@ die der Test will. Das Paket liegt in einem leeren Ordner, wie
 tests/test_paketordner.py es anlegt; was das Programm sich merkt, auch.
 """
 
-import fcntl
 import hashlib
 import io
 import json
@@ -29,6 +28,7 @@ from opencivil import fassung
 from opencivil.programm import freigaben, pfade
 from opencivil.programm.aktualisieren import ZUSTAND, Aktualisierung, unpassend
 from opencivil.programm.freigaben import Freigabe, FreigabeFehler, Quelle
+from opencivil.programm.sperre import sperren
 from opencivil.programm.paketordner import (
     AKTUELL, BRAUCHT, MITGEBRACHT, OBEN, PROGRAMM, SUMMEN, ZIP, fassungen,
 )
@@ -349,8 +349,7 @@ class TestHolen(AktualisierungTest):
     def test_ein_zweites_holen_wartet_nicht(self):
         self.github.freigabe("1.1")
         self.aendern({"pruefen": True})
-        with open(self.paket / PROGRAMM / ".holt", "ab") as sperre:
-            fcntl.flock(sperre, fcntl.LOCK_EX)
+        with sperren(self.paket / PROGRAMM / ".holt"):
             self.assertIn("Eben holt schon jemand", self.aendern({"holen": "1.1"}, 409)["fehler"])
 
 
@@ -366,13 +365,13 @@ class TestAufraeumen(AktualisierungTest):
         self.assertEqual(self.programm(), ["1.0", "1.1", AKTUELL])
 
     def test_was_laeuft_bleibt(self):
-        laeuft = os.open(self.paket / PROGRAMM / "0.0", os.O_RDONLY | os.O_DIRECTORY)
+        laeuft = start_laden(self.paket).halten("0.0")
         self.addCleanup(os.close, laeuft)
-        fcntl.flock(laeuft, fcntl.LOCK_SH)
         self.github.freigabe("1.1")
         self.aendern({"pruefen": True})
         self.aendern({"holen": "1.1"})
-        self.assertEqual(self.programm(), ["0.0", "1.0", "1.1", AKTUELL])
+        # Neben der Fassung, die läuft, ihre Sperre; die von 0.9 ist mit ihr gegangen.
+        self.assertEqual(self.programm(), [".sperre-0.0", "0.0", "1.0", "1.1", AKTUELL])
 
 
 class TestZurueck(AktualisierungTest):

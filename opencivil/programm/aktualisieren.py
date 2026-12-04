@@ -46,7 +46,6 @@ gesagt hat, wann, und welche Fassung schon angesagt ist, im Zustand
 
 from __future__ import annotations
 
-import os
 import re
 import shutil
 import stat
@@ -65,7 +64,7 @@ from opencivil.programm.freigaben import (
 )
 from opencivil.programm.paketordner import (
     AKTUELL, BRAUCHT, MITGEBRACHT, OBEN, PROGRAMM, SUMMEN, ZIP, aktuelle, fassungen, ordnername,
-    weglegen,
+    umbenennen, weglegen,
 )
 from opencivil.programm.sperre import sperren
 from opencivil.projekt.datei import DateiFehler, schreiben
@@ -304,7 +303,7 @@ class Aktualisierung:
             ziel = self.programm / nummer
             if ziel.exists() and not weglegen(ziel):    # halb, sonst stuende sie in fassungen()
                 raise AktualisierungsFehler(f"{ziel} liegt im Weg und lässt sich nicht löschen.")
-            os.rename(neu, ziel)
+            umbenennen(neu, ziel)
         except OSError as fehler:
             raise AktualisierungsFehler(f"{satzanfang(_genannt(nummer))} lässt sich nicht ins "
                                         f"Paket legen: {fehler.strerror or fehler}.") from None
