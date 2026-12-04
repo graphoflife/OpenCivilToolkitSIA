@@ -35,8 +35,9 @@ fällt es hier auf und nicht erst bei dem, der es geladen hat.
 DAS PAKET FÜR LINUX:
 Alles, was es auf einem Rechner ohne Python braucht, in einem Ordner
 :data:`OBEN` (:func:`packen_linux`): die Starter ``OpenCivil`` und
-``opencivil-mcp``, ``start.py``, das sie aufrufen, und ``LIESMICH.txt`` aus
-``werkzeug/linux/``; das Python aus dem geprüften Archiv im Vorrat
+``opencivil-mcp`` und ``start.py``, das sie aufrufen, aus ``werkzeug/linux/``;
+``LIESMICH.txt``, der Abschnitt «Linux» der Anleitung im Notizbuch
+(:mod:`liesmich`); das Python aus dem geprüften Archiv im Vorrat
 (:mod:`laufzeit`), ohne was das Programm nie braucht (:data:`WEG`); das
 Programm wie im Zip unter ``programm/``. Fehlt das Python im Vorrat, sagt
 der Fehler, wie man es holt -- geladen wird hier nichts. Byte für Byte
@@ -82,6 +83,7 @@ sys.path.insert(0, str(WURZEL))
 sys.path.append(str(WURZEL / "werkzeug"))
 
 import laufzeit  # noqa: E402 -- erst nach dem Pfad
+import liesmich  # noqa: E402
 from opencivil import fassung  # noqa: E402
 from opencivil.programm import einrichtung  # noqa: E402
 
@@ -104,7 +106,7 @@ ZEIT = (1980, 1, 1, 0, 0, 0)
 LINUX = "OpenCivil-Linux.tar.gz"
 SYSTEM = "linux-x86_64"
 
-#: Woher Starter, ``start.py`` und LIESMICH des Pakets kommen; die Starter sind
+#: Woher Starter und ``start.py`` des Pakets kommen; die Starter sind
 #: ausführbar. Wie sie heissen und wo das Programm neben ihnen liegt, weiss das
 #: Programm selbst: daran erkennt es sein Paket (:func:`einrichtung.paket`).
 LINUX_DATEIEN = WURZEL / "werkzeug" / "linux"
@@ -374,8 +376,7 @@ def packen_linux(ziel: Path, wurzel: Path = WURZEL, vorrat: Optional[Path] = Non
     for name in (*STARTER, "start.py"):
         eintraege[name] = (0o755 if name in STARTER else 0o644,
                            (LINUX_DATEIEN / name).read_bytes(), "")
-    liesmich = (LINUX_DATEIEN / "LIESMICH.txt").read_text(encoding="utf-8")
-    eintraege["LIESMICH.txt"] = (0o644, liesmich.replace("{python}", python).encode("utf-8"), "")
+    eintraege["LIESMICH.txt"] = (0o644, _liesmich(wurzel, "Linux", python).encode("utf-8"), "")
 
     ziel.mkdir(parents=True, exist_ok=True)
     pfad = ziel / LINUX
@@ -418,6 +419,21 @@ def _python(archiv: Path) -> Iterator[Tuple[str, Eintrag]]:
     if "bin/python3" not in gefunden:
         raise PaketFehler(f"In {archiv.name} liegt kein python/bin/python3.")
     yield from sorted(gefunden.items())
+
+
+def _liesmich(wurzel: Path, system: str, python: str) -> str:
+    """
+    Das LIESMICH des Pakets für ``system``: sein Abschnitt der Anleitung im
+    Notizbuch (:mod:`liesmich`), am Ende, welches Python im Paket ist.
+    """
+    schluss = (f"Python {python} stammt aus python-build-standalone (Astral), ohne pip,\n"
+               f"Tk und die Dateien zum Bauen. Die Lizenz des Werkzeugs: "
+               f"{einrichtung.PROGRAMM}/LICENSE.")
+    try:
+        return liesmich.als_text(liesmich.lesen(wurzel), system, f"{einrichtung.NAME} für {system}",
+                                 schluss)
+    except liesmich.LiesmichFehler as fehler:
+        raise PaketFehler(str(fehler)) from None
 
 
 def _tar_schreiben(pfad: Path, eintraege: Dict[str, Eintrag]) -> None:

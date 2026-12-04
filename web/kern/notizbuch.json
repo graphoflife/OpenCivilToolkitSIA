@@ -9,6 +9,11 @@
       "art": "notiz"
     },
     {
+      "name": "Installation",
+      "pfad": "Anleitungen/Installation.md",
+      "art": "notiz"
+    },
+    {
       "name": "KI-Agenten",
       "pfad": "Anleitungen/KI-Agenten.md",
       "art": "notiz"
@@ -11125,6 +11130,7 @@
       "art": "modul",
       "kurz": "das Programm im Menue und in Claude Desktop.",
       "stichworte": [
+        "claude_code_zeile",
         "paket",
         "Einrichtung",
         "Einrichtung.fuer",

@@ -7,6 +7,31 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-04 · Installieren, je System
+
+Wunsch des Benutzers: wer auf der Seite im Netz die Dokumentation öffnet,
+sieht oben, wie man das Werkzeug auf seinem System installiert.
+
+- **Oben auf der Startseite** steht je System eine Zeile – Linux, Windows,
+  macOS –, ihr Name führt zum Abschnitt der neuen Seite [[Installation]]:
+  im Browser, als Programm, aus dem Quellcode, und für Linux auch Starten,
+  Einrichten, wo die Arbeit liegt, Claude und Entfernen.
+- **Ehrlich über den Stand:** Windows und macOS haben noch kein Programm –
+  dort steht, was bis dahin geht. Die Seite der Freigaben ist verlinkt mit
+  dem Satz, dass noch keine Fassung freigegeben ist, solange dort keine
+  steht: so stimmt die Seite vor und nach der ersten Freigabe.
+- **Das LIESMICH im Paket ist der Abschnitt «Linux» der Anleitung**
+  (`werkzeug/liesmich.py`), als Text: so steht die Anleitung an einer
+  Stelle, und das Paket für Windows und Mac bekommt sein LIESMICH aus
+  seinem Abschnitt. `werkzeug/linux/LIESMICH.txt` ist weg. Was im Text kein
+  Ziel hat – ein Link ins Notizbuch, ein Bild, eine Formel –, hält den Bau
+  an und nennt die Zeile, statt halb ins Paket zu kommen.
+- **Was die Anleitung zum Abschreiben zeigt, kommt aus dem Code**
+  (`tests/test_liesmich.py`): die Zeile für Claude Code
+  (`einrichtung.claude_code_zeile`, die das Programm auch selbst zeigt), die
+  Namen der Dateien einer Freigabe und die Ordner des Programms. Ändert sich
+  einer im Code, fällt es dort auf.
+
 ## 2026-12-04 · Die App für Linux
 
 Schritt 3 des Plans vom 2026-12-04, siehe [[TODO]]: das Werkzeug als App

@@ -31,6 +31,10 @@ CPython rund 25 ms; im Browser ist es etwa das Anderthalbfache.
 
 ## Auf dem eigenen Rechner
 
+Als Programm mit allem, was es braucht, oder aus dem Quellcode – je System
+Schritt für Schritt: [Installation](notizbuch/Anleitungen/Installation.md).
+Aus dem Quellcode genügt ein Python ab 3.11:
+
 ```bash
 python3 start_ui.py          # Oberfläche auf http://127.0.0.1:8080
 python3 demo_material.py     # Kern allein: Kennwerte, Rückverfolgung, Überschreiben

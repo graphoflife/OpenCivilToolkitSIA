@@ -1,5 +1,5 @@
 ---
-erzeugt: 30508d4bfd64
+erzeugt: cc501daf8768
 art: modul
 tags: [modul]
 ---
@@ -40,6 +40,14 @@ seine eigenen, und nur, wo es ihr Ziel nicht mehr gibt: ein zweites Paket,
 das noch daliegt, behaelt sie.
 
 ## Inhalt
+
+### claude_code_zeile
+
+```python
+def claude_code_zeile(mcp: str) -> str
+```
+
+Die Zeile, die den Zugang `mcp` in Claude Code eintraegt – fuer alle Projekte.
 
 ### paket
 

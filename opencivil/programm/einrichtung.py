@@ -58,6 +58,12 @@ MENUEDATEI = "io.github.graphoflife.OpenCivilToolkitSIA.desktop"
 #: Wie der Zugang in den Einstellungen von Claude heisst: wie er sich selbst.
 ZUGANG = SERVER["name"]
 
+
+def claude_code_zeile(mcp: str) -> str:
+    """Die Zeile, die den Zugang ``mcp`` in Claude Code eintraegt -- fuer alle Projekte."""
+    return f"claude mcp add --scope user {ZUGANG} -- {shlex.quote(mcp)}"
+
+
 #: Was in der Klammer steht, wenn die Einstellungen von Claude beiseitegelegt werden.
 VORHER = "vor OpenCivil"
 
@@ -145,7 +151,7 @@ class Einrichtung:
             "gefragt": self._gemerkt().get("gefragt") is True,
             "menue": self._menue_stand(),
             "claude": self._claude_stand(),
-            "claude_code": f"claude mcp add --scope user {ZUGANG} -- {shlex.quote(self.mcp)}",
+            "claude_code": claude_code_zeile(self.mcp),
             "nachgezogen": list(self.nachgezogen),
         }
 

@@ -227,7 +227,7 @@
     "opencivil/programm/__main__.py": "55bcf26e4795",
     "opencivil/programm/anwesenheit.py": "590d83f2deaf",
     "opencivil/programm/arbeitsstand.py": "227d5eada44e",
-    "opencivil/programm/einrichtung.py": "21ca593dd9d4",
+    "opencivil/programm/einrichtung.py": "79a0ae131c55",
     "opencivil/programm/fenster.py": "a4e2c0a03017",
     "opencivil/programm/pfade.py": "c2b0cf22d58d",
     "opencivil/programm/starter.py": "a2b69ae7192f",
