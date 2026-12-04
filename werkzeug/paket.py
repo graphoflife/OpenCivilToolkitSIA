@@ -1,8 +1,9 @@
 """
-werkzeug/paket.py -- das Programm als Zip, mit Prüfsumme.
+werkzeug/paket.py -- das Programm als Zip, das Paket für Linux, mit Prüfsummen.
 
     python3 werkzeug/paket.py                       # dist/OpenCivil-Programm.zip und dist/SHA256SUMS
-    python3 werkzeug/paket.py --ziel paket --pruefen
+    python3 werkzeug/paket.py --linux               # dazu dist/OpenCivil-Linux.tar.gz
+    python3 werkzeug/paket.py --ziel paket --linux --pruefen
 
 WAS HINEINKOMMT:
 Was das Werkzeug auf dem eigenen Rechner braucht (:data:`INHALT`): den
@@ -31,32 +32,56 @@ Zugang für MCP, der sich mit Namen und Fassung meldet. Beide laufen aus
 dem ausgepackten Ordner, nicht aus dem Repo: fehlt dem Paket eine Datei,
 fällt es hier auf und nicht erst bei dem, der es geladen hat.
 
-Kein fremdes Paket: ``zipfile``, ``hashlib``, ``subprocess`` und
-``urllib`` aus der Standardbibliothek, dazu ``git``.
+DAS PAKET FÜR LINUX:
+Alles, was es auf einem Rechner ohne Python braucht, in einem Ordner
+:data:`OBEN` (:func:`packen_linux`): die Starter ``OpenCivil`` und
+``opencivil-mcp``, ``start.py``, das sie aufrufen, und ``LIESMICH.txt`` aus
+``werkzeug/linux/``; das Python aus dem geprüften Archiv im Vorrat
+(:mod:`laufzeit`), ohne was das Programm nie braucht (:data:`WEG`); das
+Programm wie im Zip unter ``programm/``. Fehlt das Python im Vorrat, sagt
+der Fehler, wie man es holt -- geladen wird hier nichts. Byte für Byte
+gleich wie das Zip: sortiert, mit fester Zeit, Besitzer 0, festen Rechten,
+gzip ohne Namen und Zeit. ``--pruefen`` packt es in einem leeren Ordner aus
+und startet die Starter, wie ein Benutzer: das Programm ohne Fenster in
+einem leeren Benutzerordner -- die Seite geht auf, das Beispiel rechnet,
+der Arbeitsstand liegt in den Dokumenten dieses Benutzers, es endet sauber
+--, den Zugang für MCP aus einem anderen Ordner; das Python nennt seine
+Fassung.
+
+Kein fremdes Paket: ``zipfile``, ``tarfile``, ``gzip``, ``hashlib``,
+``subprocess`` und ``urllib`` aus der Standardbibliothek, dazu ``git``.
 """
 
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
+import io
 import json
 import os
+import posixpath
 import re
+import signal
 import socket
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import urllib.parse
 import urllib.request
 import zipfile
-from pathlib import Path
-from typing import Any, List
+from pathlib import Path, PurePosixPath
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 WURZEL = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WURZEL))
+# Die anderen Werkzeuge, nach allem anderen: keines verdeckt so ein Modul.
+sys.path.append(str(WURZEL / "werkzeug"))
 
-from opencivil import fassung  # noqa: E402 -- erst nach dem Pfad
+import laufzeit  # noqa: E402 -- erst nach dem Pfad
+from opencivil import fassung  # noqa: E402
 
 #: Was ins Paket kommt, vom Projektverzeichnis aus: ganze Ordner und einzelne Dateien.
 INHALT = ("opencivil", "web", "notizbuch", "index.html", "start_ui.py", ".mcp.json",
@@ -72,6 +97,30 @@ OBEN = "OpenCivil"
 
 #: Die Zeit jeder Datei im Zip -- die früheste, die das Format kennt.
 ZEIT = (1980, 1, 1, 0, 0, 0)
+
+#: Das Paket für Linux, und für welches System sein Python ist (:data:`laufzeit.LAUFZEITEN`).
+LINUX = "OpenCivil-Linux.tar.gz"
+SYSTEM = "linux-x86_64"
+
+#: Woher Starter, ``start.py`` und LIESMICH des Pakets kommen; die Starter sind ausführbar.
+LINUX_DATEIEN = WURZEL / "werkzeug" / "linux"
+STARTER = ("OpenCivil", "opencivil-mcp")
+
+#: Die Zeit jeder Datei im Paket für Linux: dieselbe wie im Zip, 1980-01-01.
+TAR_ZEIT = 315532800
+
+#: Python, Hauptfassung: der Ordner seiner Bibliothek heisst danach.
+_KURZ = ".".join(laufzeit.laufzeit(SYSTEM).python.split(".")[:2])
+
+#: Was vom Python wegfällt, vom Ordner ``python/`` aus: was das Programm nie
+#: braucht -- Dateien zum Bauen und Einbetten, Tk, pip, IDLE, Terminfo. Das
+#: Programm selbst ist fest gebunden; ``libpython`` braucht es nicht.
+WEG = ("include/", "share/", "lib/pkgconfig/", "lib/libpython3", "lib/libtcl", "lib/itcl",
+       "lib/tcl", "lib/tk", "lib/thread", f"lib/python{_KURZ}/site-packages/pip",
+       f"lib/python{_KURZ}/ensurepip/", f"lib/python{_KURZ}/idlelib/",
+       f"lib/python{_KURZ}/tkinter/", f"lib/python{_KURZ}/turtledemo/",
+       f"lib/python{_KURZ}/lib-dynload/_tkinter.", f"lib/python{_KURZ}/config-{_KURZ}-",
+       "bin/idle3", "bin/pip", "bin/pydoc3", "bin/python3-config", f"bin/python{_KURZ}-config")
 
 #: So lange darf die Oberfläche zum Starten brauchen, so lange eine Anfrage.
 START_S = 60.0
@@ -115,8 +164,15 @@ def packen(ziel: Path, wurzel: Path = WURZEL) -> Path:
             info.external_attr = 0o100644 << 16
             info.compress_type = zipfile.ZIP_DEFLATED
             archiv.writestr(info, (wurzel / name).read_bytes(), compresslevel=9)
-    (ziel / SUMMEN).write_text(f"{pruefsumme(zip_pfad)}  {ZIP}\n", encoding="utf-8")
+    summen(ziel)
     return zip_pfad
+
+
+def summen(ziel: Path) -> None:
+    """Schreibt :data:`SUMMEN` für die Pakete, die in ``ziel`` liegen -- Zip und Linux."""
+    (ziel / SUMMEN).write_text("".join(f"{pruefsumme(ziel / name)}  {name}\n"
+                                       for name in (ZIP, LINUX) if (ziel / name).is_file()),
+                               encoding="utf-8")
 
 
 def pruefsumme(pfad: Path) -> str:
@@ -135,11 +191,7 @@ def pruefen(zip_pfad: Path) -> List[str]:
     :class:`PaketFehler` ab.
     """
     zip_pfad = Path(zip_pfad)
-    erwartet = f"{pruefsumme(zip_pfad)}  {zip_pfad.name}"
-    summen = zip_pfad.with_name(SUMMEN)
-    if not summen.is_file() or erwartet not in summen.read_text(encoding="utf-8").splitlines():
-        raise PaketFehler(f"{summen.name} nennt nicht die Prüfsumme von {zip_pfad.name}.")
-    geprueft = [f"Prüfsumme von {zip_pfad.name} stimmt."]
+    geprueft = [_summe_pruefen(zip_pfad)]
     with tempfile.TemporaryDirectory(prefix="opencivil-paket-") as ordner:
         with zipfile.ZipFile(zip_pfad) as archiv:
             fremd = [n for n in archiv.namelist() if not n.startswith(f"{OBEN}/")]
@@ -148,8 +200,17 @@ def pruefen(zip_pfad: Path) -> List[str]:
             archiv.extractall(ordner)
         programm = Path(ordner) / OBEN
         geprueft += _oberflaeche(programm)
-        geprueft += _mcp(programm)
+        geprueft += _mcp([sys.executable, "-E", "-s", "-m", "opencivil.mcp"], programm)
     return geprueft
+
+
+def _summe_pruefen(pfad: Path) -> str:
+    """Steht die Prüfsumme von ``pfad`` in :data:`SUMMEN` daneben? Sonst :class:`PaketFehler`."""
+    erwartet = f"{pruefsumme(pfad)}  {pfad.name}"
+    liste = pfad.with_name(SUMMEN)
+    if not liste.is_file() or erwartet not in liste.read_text(encoding="utf-8").splitlines():
+        raise PaketFehler(f"{liste.name} nennt nicht die Prüfsumme von {pfad.name}.")
+    return f"Prüfsumme von {pfad.name} stimmt."
 
 
 def _umgebung() -> dict:
@@ -249,8 +310,8 @@ def _holen(adresse: str, rumpf: Any = None) -> bytes:
         raise PaketFehler(f"{adresse}: {fehler}") from None
 
 
-def _mcp(programm: Path) -> List[str]:
-    """Der Zugang für MCP aus dem ausgepackten Programm: ``initialize`` und die Werkzeuge."""
+def _mcp(befehl: List[str], ordner: Path, umgebung: Optional[dict] = None) -> List[str]:
+    """Der Zugang für MCP, gestartet mit ``befehl`` in ``ordner``: ``initialize`` und die Werkzeuge."""
     nachrichten = [
         {"jsonrpc": "2.0", "id": 1, "method": "initialize",
          "params": {"protocolVersion": "2025-06-18", "capabilities": {},
@@ -260,7 +321,7 @@ def _mcp(programm: Path) -> List[str]:
     ]
     try:
         lauf = subprocess.run(
-            [sys.executable, "-E", "-s", "-m", "opencivil.mcp"], cwd=programm, env=_umgebung(),
+            befehl, cwd=ordner, env=umgebung or _umgebung(),
             input="".join(json.dumps(n) + "\n" for n in nachrichten),
             capture_output=True, text=True, encoding="utf-8", timeout=ANFRAGE_S)
     except subprocess.TimeoutExpired:
@@ -280,10 +341,189 @@ def _mcp(programm: Path) -> List[str]:
             f"{info['version']}, mit {len(werkzeuge)} Werkzeugen."]
 
 
+# ===========================================================================
+# Das Paket für Linux
+# ===========================================================================
+
+#: Ein Eintrag im Paket: Rechte, Inhalt und, bei einer Verknüpfung, wohin sie zeigt.
+Eintrag = Tuple[int, bytes, str]
+
+
+def packen_linux(ziel: Path, wurzel: Path = WURZEL, vorrat: Optional[Path] = None) -> Path:
+    """
+    Schreibt :data:`LINUX` nach ``ziel``, :data:`SUMMEN` daneben, und gibt das
+    Paket zurück. Das Python kommt aus dem Archiv in ``vorrat``, sonst aus
+    dem Vorrat von :mod:`laufzeit`.
+    """
+    python = laufzeit.laufzeit(SYSTEM).python
+    try:
+        archiv = laufzeit.archiv(SYSTEM, vorrat)
+    except laufzeit.LaufzeitFehler as fehler:
+        raise PaketFehler(str(fehler)) from None
+    if archiv is None:
+        raise PaketFehler(f"Das Python für {SYSTEM} liegt nicht im Vorrat: zuerst "
+                          f"'python3 werkzeug/laufzeit.py holen'.")
+    eintraege: Dict[str, Eintrag] = {f"python/{name}": eintrag
+                                     for name, eintrag in _python(archiv)}
+    for name in dateien(wurzel):
+        eintraege[f"programm/{name}"] = (0o644, (wurzel / name).read_bytes(), "")
+    for name in (*STARTER, "start.py"):
+        eintraege[name] = (0o755 if name in STARTER else 0o644,
+                           (LINUX_DATEIEN / name).read_bytes(), "")
+    liesmich = (LINUX_DATEIEN / "LIESMICH.txt").read_text(encoding="utf-8")
+    eintraege["LIESMICH.txt"] = (0o644, liesmich.replace("{python}", python).encode("utf-8"), "")
+
+    ziel.mkdir(parents=True, exist_ok=True)
+    pfad = ziel / LINUX
+    _tar_schreiben(pfad, eintraege)
+    summen(ziel)
+    return pfad
+
+
+def _python(archiv: Path) -> Iterator[Tuple[str, Eintrag]]:
+    """
+    Das Python aus dem Archiv, ohne :data:`WEG`, mit Namen vom Ordner
+    ``python/`` aus. Was nicht dorthin gehört -- ein Pfad hinaus, eine
+    Verknüpfung ins Leere oder hinaus, etwas anderes als Datei, Ordner oder
+    Verknüpfung --, bricht ab.
+    """
+    gefunden: Dict[str, Eintrag] = {}
+    with tarfile.open(archiv, "r:gz") as quelle:
+        for teil in quelle:
+            teile = PurePosixPath(teil.name).parts
+            if not teile or teile[0] != "python" or ".." in teile or teil.name.startswith("/"):
+                raise PaketFehler(f"{archiv.name}: {teil.name!r} liegt nicht unter python/.")
+            name = "/".join(teile[1:])
+            if teil.isdir() or not name or name.startswith(WEG):
+                continue
+            if teil.issym():
+                ziel = posixpath.normpath(posixpath.join(posixpath.dirname(name), teil.linkname))
+                if teil.linkname.startswith("/") or ziel == ".." or ziel.startswith("../"):
+                    raise PaketFehler(f"{archiv.name}: {name} zeigt hinaus, auf {teil.linkname}.")
+                gefunden[name] = (0o777, b"", teil.linkname)
+            elif teil.isfile():
+                inhalt = quelle.extractfile(teil).read()
+                gefunden[name] = (0o755 if teil.mode & 0o111 else 0o644, inhalt, "")
+            else:
+                raise PaketFehler(f"{archiv.name}: {name} ist weder Datei noch Ordner noch "
+                                  f"Verknüpfung.")
+    for name, (_, _, verknuepft) in gefunden.items():
+        if verknuepft and posixpath.normpath(posixpath.join(posixpath.dirname(name),
+                                                            verknuepft)) not in gefunden:
+            raise PaketFehler(f"{archiv.name}: {name} zeigt auf {verknuepft}, das fehlt.")
+    if "bin/python3" not in gefunden:
+        raise PaketFehler(f"In {archiv.name} liegt kein python/bin/python3.")
+    yield from sorted(gefunden.items())
+
+
+def _tar_schreiben(pfad: Path, eintraege: Dict[str, Eintrag]) -> None:
+    """Die Einträge unter :data:`OBEN`, mit ihren Ordnern, sortiert, mit fester Zeit und Besitzer 0."""
+    alle: Dict[str, Optional[Eintrag]] = {f"{OBEN}/{name}": eintrag
+                                          for name, eintrag in eintraege.items()}
+    for name in list(alle):
+        for ordner in PurePosixPath(name).parents:
+            if str(ordner) != ".":
+                alle.setdefault(str(ordner), None)
+    with open(pfad, "wb") as roh, \
+            gzip.GzipFile(filename="", mode="wb", fileobj=roh, compresslevel=9, mtime=0) as gz, \
+            tarfile.open(fileobj=gz, mode="w", format=tarfile.PAX_FORMAT) as tar:
+        for name in sorted(alle):
+            info = tarfile.TarInfo(name)
+            info.mtime = TAR_ZEIT
+            eintrag = alle[name]
+            if eintrag is None:
+                info.type, info.mode = tarfile.DIRTYPE, 0o755
+                tar.addfile(info)
+                continue
+            info.mode, inhalt, verknuepft = eintrag
+            if verknuepft:
+                info.type, info.linkname = tarfile.SYMTYPE, verknuepft
+                tar.addfile(info)
+            else:
+                info.size = len(inhalt)
+                tar.addfile(info, io.BytesIO(inhalt))
+
+
+def pruefen_linux(tar_pfad: Path) -> List[str]:
+    """
+    Prüft das Paket für Linux neben seinen Prüfsummen und startet es
+    ausgepackt, in einem leeren Benutzerordner -- gibt zurück, was geprüft
+    ist; was nicht stimmt, bricht mit :class:`PaketFehler` ab.
+    """
+    tar_pfad = Path(tar_pfad)
+    geprueft = [_summe_pruefen(tar_pfad)]
+    with tempfile.TemporaryDirectory(prefix="opencivil-linux-") as ordner:
+        with tarfile.open(tar_pfad, "r:gz") as tar:
+            fremd = [n for n in tar.getnames() if n != OBEN and not n.startswith(f"{OBEN}/")]
+            if fremd:
+                raise PaketFehler(f"Im Paket liegt etwas ausserhalb von «{OBEN}/»: {fremd[0]}.")
+            tar.extractall(Path(ordner) / "aus", filter="data")
+        paket = Path(ordner) / "aus" / OBEN
+        heim = Path(ordner) / "heim"
+        heim.mkdir()
+        umgebung = {**_umgebung(), "HOME": str(heim),
+                    **{variable: str(heim / unter) for variable, unter in (
+                        ("XDG_CONFIG_HOME", ".config"), ("XDG_STATE_HOME", ".local/state"),
+                        ("XDG_DATA_HOME", ".local/share"), ("XDG_CACHE_HOME", ".cache"))}}
+        geprueft.append(_python_im_paket(paket, umgebung))
+        geprueft += _programm(paket, heim, umgebung)
+        geprueft += _mcp([str(paket / "opencivil-mcp")], heim, umgebung)
+    return geprueft
+
+
+def _python_im_paket(paket: Path, umgebung: dict) -> str:
+    """Das Python des Pakets läuft und hat die Fassung aus :mod:`laufzeit`."""
+    erwartet = laufzeit.laufzeit(SYSTEM).python
+    lauf = subprocess.run([str(paket / "python" / "bin" / "python3"), "-I", "-c",
+                           "import sys; print(sys.version.split()[0])"],
+                          env=umgebung, capture_output=True, text=True, timeout=ANFRAGE_S)
+    if lauf.stdout.strip() != erwartet:
+        raise PaketFehler(f"Das Python im Paket ist nicht {erwartet}: "
+                          f"{(lauf.stdout + lauf.stderr).strip()}")
+    return f"Das Python im Paket läuft: {erwartet}."
+
+
+def _programm(paket: Path, heim: Path, umgebung: dict) -> List[str]:
+    """
+    Startet ``OpenCivil --kein-fenster`` wie ein Benutzer, ohne Fenster: die
+    Seite geht auf und rechnet, der Arbeitsstand liegt in den Dokumenten von
+    ``heim``, auf SIGTERM endet es sauber.
+    """
+    protokoll = heim / "programm.txt"
+    with open(protokoll, "wb") as ausgabe:
+        prozess = subprocess.Popen(
+            [str(paket / "OpenCivil"), "--kein-fenster", "--port", str(_freier_port())],
+            cwd=heim, env=umgebung, stdout=ausgabe, stderr=subprocess.STDOUT)
+    try:
+        basis = _warten(prozess, protokoll)
+        try:
+            gefragt = _fragen(basis)
+            steckbrief = json.loads(_holen(urllib.parse.urljoin(basis, "programm/")))
+        except (PaketFehler, OSError, ValueError, KeyError, IndexError) as fehler:
+            raise PaketFehler(f"Das Programm antwortet nicht wie erwartet: {fehler}\n"
+                              f"Es schrieb:\n{_gelesen(protokoll)}") from None
+        erwartet = str(heim / "Documents" / "OpenCivil" / "Arbeitsstand.json")
+        if steckbrief.get("arbeitsstand") != erwartet:
+            raise PaketFehler(f"Der Arbeitsstand läge in {steckbrief.get('arbeitsstand')}, "
+                              f"nicht in {erwartet}.")
+        prozess.send_signal(signal.SIGTERM)
+        if prozess.wait(timeout=START_S) != 0:
+            raise PaketFehler(f"Das Programm endet nicht sauber:\n{_gelesen(protokoll)}")
+    finally:
+        if prozess.poll() is None:
+            prozess.kill()
+            prozess.wait()
+    return [gefragt.replace("Die Oberfläche startet", "Das Programm startet"),
+            "Es legt den Arbeitsstand in die Dokumente des Benutzers und endet sauber."]
+
+
 def main(argumente: List[str] | None = None) -> int:
-    leser = argparse.ArgumentParser(description="Das Programm als Zip, mit Prüfsumme.")
+    leser = argparse.ArgumentParser(description="Das Programm als Zip, das Paket für Linux, "
+                                                "mit Prüfsummen.")
     leser.add_argument("--ziel", type=Path, default=WURZEL / "dist",
-                       help="wohin Zip und Prüfsummen kommen (Vorgabe: dist/)")
+                       help="wohin Pakete und Prüfsummen kommen (Vorgabe: dist/)")
+    leser.add_argument("--linux", action="store_true",
+                       help="dazu das Paket für Linux, mit Python und Startern")
     leser.add_argument("--pruefen", action="store_true",
                        help="danach auspacken und starten: Oberfläche und MCP")
     gelesen = leser.parse_args(argumente)
@@ -291,8 +531,12 @@ def main(argumente: List[str] | None = None) -> int:
         zip_pfad = packen(gelesen.ziel)
         print(f"{zip_pfad}: {len(dateien())} Dateien, {zip_pfad.stat().st_size / 1e6:.1f} MB, "
               f"SHA-256 {pruefsumme(zip_pfad)}")
+        tar_pfad = packen_linux(gelesen.ziel) if gelesen.linux else None
+        if tar_pfad:
+            print(f"{tar_pfad}: {tar_pfad.stat().st_size / 1e6:.1f} MB, "
+                  f"SHA-256 {pruefsumme(tar_pfad)}")
         if gelesen.pruefen:
-            for satz in pruefen(zip_pfad):
+            for satz in pruefen(zip_pfad) + (pruefen_linux(tar_pfad) if tar_pfad else []):
                 print(satz)
     except PaketFehler as fehler:
         print(f"Paket: {fehler}", file=sys.stderr)

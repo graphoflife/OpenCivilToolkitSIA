@@ -1,11 +1,17 @@
 """
-Das Programm als Zip (werkzeug/paket.py): was hineinkommt und was nicht,
-dass es Byte für Byte gleich herauskommt, und dass es ausgepackt startet --
-Oberfläche und MCP, aus dem ausgepackten Ordner.
+Das Programm als Zip und das Paket für Linux (werkzeug/paket.py): was
+hineinkommt und was nicht, dass es Byte für Byte gleich herauskommt, und
+dass es ausgepackt startet -- Oberfläche und MCP, aus dem ausgepackten
+Ordner.
+
+Das Paket für Linux braucht das Python im Vorrat (werkzeug/laufzeit.py);
+fehlt es, laufen seine Tests nicht -- kein Test lädt etwas. Der Ablauf
+«Freigabe» holt es vor den Tests.
 """
 
 import shutil
 import subprocess
+import tarfile
 import tempfile
 import unittest
 import zipfile
@@ -113,6 +119,80 @@ class TestZip(unittest.TestCase):
             luecke = paket.packen(self.ordner / "vier")
         with self.assertRaisesRegex(paket.PaketFehler, r"web/vendor/pyodide/pyodide\.mjs: HTTP Error 404"):
             paket.pruefen(luecke)
+
+
+
+@unittest.skipIf(paket.laufzeit.archiv(paket.SYSTEM) is None,
+                 "Das Python für das Paket liegt nicht im Vorrat: 'python3 werkzeug/laufzeit.py holen'.")
+class TestLinux(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls._ordner = tempfile.TemporaryDirectory()
+        cls.ordner = Path(cls._ordner.name)
+        cls.tar = paket.packen_linux(cls.ordner / "eins")
+        with tarfile.open(cls.tar) as archiv:
+            cls.eintraege = {e.name: e for e in archiv.getmembers()}
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._ordner.cleanup()
+
+    def test_byte_fuer_byte_gleich(self):
+        zweites = paket.packen_linux(self.ordner / "zwei")
+        self.assertEqual(zweites.read_bytes(), self.tar.read_bytes())
+
+    def test_was_im_paket_liegt(self):
+        oben = paket.OBEN
+        namen = list(self.eintraege)
+        self.assertEqual(namen, sorted(namen))
+        self.assertTrue(all(n == oben or n.startswith(f"{oben}/") for n in namen))
+        for starter in paket.STARTER:
+            with self.subTest(starter=starter):
+                self.assertEqual(self.eintraege[f"{oben}/{starter}"].mode, 0o755)
+        self.assertTrue(self.eintraege[f"{oben}/python/bin/python3"].issym())
+        programm = sorted(n[len(f"{oben}/programm/"):] for n, e in self.eintraege.items()
+                          if n.startswith(f"{oben}/programm/") and e.isfile())
+        self.assertEqual(programm, paket.dateien())
+        self.assertEqual({(e.mtime, e.uid, e.gid, e.uname, e.gname)
+                          for e in self.eintraege.values()}, {(paket.TAR_ZEIT, 0, 0, "", "")})
+
+    def test_vom_python_faellt_weg_was_das_programm_nie_braucht(self):
+        python = [n[len(f"{paket.OBEN}/python/"):] for n in self.eintraege
+                  if n.startswith(f"{paket.OBEN}/python/")]
+        self.assertEqual([n for n in python if n.startswith(paket.WEG)], [])
+        for bleibt in ("bin/python3", "lib/python3.14/json/__init__.py",
+                       "lib/python3.14/lib-dynload/_dbm.cpython-314-x86_64-linux-gnu.so"):
+            with self.subTest(bleibt=bleibt):
+                self.assertIn(bleibt, python)
+
+    def test_liesmich_nennt_das_python(self):
+        with tarfile.open(self.tar) as archiv:
+            text = archiv.extractfile(f"{paket.OBEN}/LIESMICH.txt").read().decode("utf-8")
+        self.assertIn(f"Python {paket.laufzeit.laufzeit(paket.SYSTEM).python}", text)
+        self.assertNotIn("{python}", text)
+
+    def test_ausgepackt_startet_es(self):
+        """Das Python, das Programm ohne Fenster in einem leeren Benutzerordner, MCP."""
+        geprueft = paket.pruefen_linux(self.tar)
+        self.assertEqual(len(geprueft), 5, geprueft)
+        self.assertIn("Das Python im Paket läuft", geprueft[1])
+        self.assertIn("Das Programm startet", geprueft[2])
+        self.assertIn("Arbeitsstand in die Dokumente", geprueft[3])
+        self.assertIn("Der Zugang für MCP meldet sich", geprueft[4])
+
+    def test_ohne_python_im_vorrat_sagt_es_wie_man_es_holt(self):
+        with tempfile.TemporaryDirectory() as leer, \
+                self.assertRaisesRegex(paket.PaketFehler, "laufzeit.py holen"):
+            paket.packen_linux(Path(leer) / "ziel", vorrat=Path(leer))
+
+    def test_beide_pruefsummen_stehen_daneben(self):
+        ziel = self.ordner / "drei"
+        zip_pfad = paket.packen(ziel)
+        tar_pfad = paket.packen_linux(ziel)
+        self.assertEqual((ziel / paket.SUMMEN).read_text(encoding="utf-8"),
+                         f"{paket.pruefsumme(zip_pfad)}  {paket.ZIP}\n"
+                         f"{paket.pruefsumme(tar_pfad)}  {paket.LINUX}\n")
 
 
 if __name__ == "__main__":

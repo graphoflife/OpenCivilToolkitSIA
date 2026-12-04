@@ -55,11 +55,16 @@ jobs:
       - name: Passt die Marke zur Fassung?
         run: python3 werkzeug/freigabe.py pruefen "$MARKE"
 
+      # Das Python des Pakets für Linux, mit fester Prüfsumme (werkzeug/laufzeit.py).
+      # Vor den Tests: dann prüfen auch sie das Paket.
+      - name: Das Python für das Paket holen
+        run: python3 werkzeug/laufzeit.py holen
+
       - name: Alle Tests
         run: python3 -m tests.alle
 
-      - name: Das Programm packen und ausgepackt starten
-        run: python3 werkzeug/paket.py --ziel paket --pruefen
+      - name: Das Programm und das Paket für Linux packen und ausgepackt starten
+        run: python3 werkzeug/paket.py --ziel paket --linux --pruefen
 
       - name: Die Freigabe auf GitHub
         if: startsWith(github.ref_name, 'v')
@@ -67,7 +72,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 werkzeug/freigabe.py notizen "$MARKE" > notizen.md
-          gh release create "$MARKE" paket/OpenCivil-Programm.zip paket/SHA256SUMS \
+          gh release create "$MARKE" paket/OpenCivil-Linux.tar.gz \
+            paket/OpenCivil-Programm.zip paket/SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "$(python3 werkzeug/freigabe.py titel "$MARKE")" \
             --notes-file notizen.md

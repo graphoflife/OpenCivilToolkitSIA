@@ -94,6 +94,30 @@ auf dem eigenen Rechner, mit eigenem Python und dem Zugang für Claude.
   `Dokumente/OpenCivil/Berichte`, nicht in den Ordner des Programms, den
   ein Update ersetzt (`Programm.bericht`). Die Seite selbst ruft diesen
   Weg heute nicht auf; er steht für Werkzeuge daneben bereit.
+- **Das Paket für Linux** (`python3 werkzeug/paket.py --linux`):
+  `OpenCivil-Linux.tar.gz`, 36 MB, ausgepackt 86 MB – ein Ordner
+  «OpenCivil» mit den Startern `OpenCivil` und `opencivil-mcp`, dem Python
+  3.14.10 und unter `programm/` dem Programm wie im Zip. Starter, `start.py`
+  und LIESMICH liegen in `werkzeug/linux/`.
+  - **Vom Python fällt weg, was das Programm nie braucht:** Dateien zum
+    Bauen und Einbetten, Tk, pip, IDLE, Terminfo und `libpython` – das
+    Programm ist fest gebunden. 46 statt 108 MB; alle Tests laufen auch
+    mit diesem Python.
+  - **Nichts von aussen:** die Starter rufen Python mit `-I` auf, ohne
+    PYTHONPATH, ohne Pakete des Benutzers und ohne den Ordner, in dem es
+    startet; `start.py` setzt nur `programm/` in den Pfad. Der Zugang für
+    MCP behält den Ordner, in dem er startet: dort gelten relative Pfade.
+  - **Geprüft** wird es ausgepackt, in einem leeren Benutzerordner, wie ein
+    Benutzer es startet: das Python nennt seine Fassung, das Programm geht
+    ohne Fenster auf, rechnet das Beispiel, legt den Arbeitsstand in die
+    Dokumente dieses Benutzers und endet sauber; MCP meldet sich. Byte für
+    Byte gleich wie das Zip. Der Ablauf «Freigabe» holt das Python vor den
+    Tests – dann prüfen auch sie das Paket – und legt es zur Freigabe.
+  - **Ein Doppelklick startet es unter Linux nicht überall:** viele
+    Dateimanager öffnen ein Skript nur als Text. Das LIESMICH sagt darum:
+    im Terminal `./OpenCivil` oder mit der rechten Maustaste «Als Programm
+    ausführen». Danach soll es im Menü stehen – das kommt mit dem
+    Einrichten.
 
 ## 2026-12-04 · Fassungen und Freigabe
 

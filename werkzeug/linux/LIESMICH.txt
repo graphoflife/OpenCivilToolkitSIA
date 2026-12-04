@@ -1,0 +1,50 @@
+OpenCivilToolkitSIA für Linux
+=============================
+
+Bemessung nach SIA 262:2025 und SIA 267:2013, jede Rechnung mit ihrer
+Herleitung. Das Paket bringt mit, was es braucht, auch Python {python}:
+installiert sein muss nichts.
+
+
+Starten
+-------
+
+1. Den Ordner «OpenCivil» dorthin legen, wo er bleiben soll, etwa in den
+   Benutzerordner.
+2. Im Ordner ein Terminal öffnen und ./OpenCivil eingeben – oder im
+   Dateimanager mit der rechten Maustaste auf «OpenCivil» und «Als Programm
+   ausführen». Ein Doppelklick öffnet die Datei in vielen Dateimanagern nur
+   als Text.
+3. Das Programm öffnet sich in einem eigenen Fenster, mit Chrome, Chromium,
+   Edge oder Brave, sonst im Standardbrowser. Ist das letzte Fenster zu,
+   endet es nach einigen Sekunden.
+
+
+Wo die Arbeit liegt
+-------------------
+
+Der Arbeitsstand liegt in «Dokumente/OpenCivil/Arbeitsstand.json», einer
+gewöhnlichen Projektdatei; «Speichern» und «Öffnen» bleiben, wie sie sind.
+Ein Bericht mit PDF kommt nach «Dokumente/OpenCivil/Berichte».
+
+
+Mit Claude
+----------
+
+Der Zugang für MCP ist «opencivil-mcp» in diesem Ordner. Für Claude Code,
+mit dem Pfad dieses Ordners:
+
+    claude mcp add opencivil -- /Pfad/zu/OpenCivil/opencivil-mcp
+
+
+Prüfsumme
+---------
+
+Die Prüfsumme des Pakets steht in SHA256SUMS auf der Seite der Freigabe.
+Liegen beide im selben Ordner:
+
+    sha256sum -c SHA256SUMS --ignore-missing
+
+
+Python {python} stammt aus python-build-standalone (Astral), ohne pip,
+Tk und die Dateien zum Bauen. Die Lizenz des Werkzeugs: programm/LICENSE.

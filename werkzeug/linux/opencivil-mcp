@@ -1,0 +1,6 @@
+#!/bin/sh
+# Der Zugang für MCP von OpenCivilToolkitSIA: Claude und andere Programme
+# rechnen damit, über stdin und stdout. Der Ordner, in dem er startet, bleibt:
+# ein relativer Pfad gilt von dort aus.
+hier=$(dirname "$(readlink -f "$0")")
+exec "$hier/python/bin/python3" -I -X utf8 "$hier/start.py" opencivil.mcp "$@"

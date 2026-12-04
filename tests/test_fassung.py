@@ -314,8 +314,11 @@ class TestAblauf(unittest.TestCase):
             with self.subTest(was=was):
                 self.assertIn(was, ("pruefen", "titel", "notizen"))
         paket = skript("paket")
-        for datei in (paket.ZIP, paket.SUMMEN):
+        for datei in (paket.ZIP, paket.LINUX, paket.SUMMEN):
             self.assertIn(f"paket/{datei}", self.freigabe)
+        # Das Python des Pakets kommt vor den Tests: dann prüfen auch sie das Paket.
+        self.assertLess(self.freigabe.index("werkzeug/laufzeit.py holen"),
+                        self.freigabe.index("python3 -m tests.alle"))
 
 
 if __name__ == "__main__":
