@@ -116,8 +116,43 @@ auf dem eigenen Rechner, mit eigenem Python und dem Zugang für Claude.
   - **Ein Doppelklick startet es unter Linux nicht überall:** viele
     Dateimanager öffnen ein Skript nur als Text. Das LIESMICH sagt darum:
     im Terminal `./OpenCivil` oder mit der rechten Maustaste «Als Programm
-    ausführen». Danach soll es im Menü stehen – das kommt mit dem
-    Einrichten.
+    ausführen». Danach steht es auf Wunsch im Menü.
+- **Ins Menü und in Claude Desktop, nur aus dem Paket**
+  (`opencivil/programm/einrichtung.py`, `web/js/einrichtung.js`): beim
+  ersten Start fragt das Programm einmal, im Fenster «Willkommen», ob es
+  sich ins Menü der Programme eintragen und mit Claude Desktop verbinden
+  soll; derselbe Abschnitt «Programm» steht in den Einstellungen. Jeder
+  Schalter wirkt sofort und sagt, was er getan hat; für Claude Code steht
+  die Zeile zum Kopieren daneben. Aus dem Quellcode richtet es nichts ein:
+  dort gibt es keinen Starter, auf den ein Eintrag zeigen könnte.
+  - **Was eingerichtet ist, steht in den Dateien selbst:** ob das Programm
+    im Menü steht, sagt `io.github.graphoflife.OpenCivilToolkitSIA.desktop`
+    unter `~/.local/share/applications`, ob Claude es kennt, dessen
+    Einstellungen. Gemerkt wird nur, ob es gefragt hat
+    (`~/.config/OpenCivil/einstellungen.json`).
+  - **Die Einstellungen von Claude:** nur der eigene Eintrag «opencivil»,
+    alles andere bleibt; die alte Datei liegt daneben, «claude_desktop_config
+    (vor OpenCivil).json», und die neue behält ihre Rechte – darin können
+    Schlüssel stehen. Was kein JSON-Objekt ist, ändert es nicht und sagt es
+    rot; ohne den Ordner `~/.config/Claude` steht der Schalter still.
+  - **Umgezogen:** wird der Ordner verschoben, zeigen beide Einträge ins
+    Leere – das Menü blendet seinen aus (`TryExec`). Der nächste Start zieht
+    sie nach, nur die eigenen und nur, wo das Ziel fehlt, und sagt es
+    einmal.
+  - **Aus dem Menü startet es mit `--protokoll`:** was es meldet, kommt nach
+    `~/.local/state/OpenCivil/protokoll.txt`; über 1 MB beginnt die Datei
+    beim nächsten Start leer.
+  - **`datei.schreiben` behält die Rechte** einer Datei, von Anfang an, und
+    `datei.beiseitelegen` legt für die Claude-Einstellung und für
+    Projektdateien nach derselben Regel daneben.
+  - Im Browser geprüft, an einem ausgepackten Paket in einem Ordner mit
+    Leerzeichen, mit leerem Benutzerordner und einer erfundenen
+    Claude-Einstellung: «Willkommen» kommt einmal; Menü und Claude ein und
+    aus, danach steht die Claude-Einstellung wie vorher, die Sicherung
+    Byte für Byte gleich; der Eintrag startet MCP so, wie Claude Desktop es
+    täte; `desktop-file-validate` nimmt den Menüeintrag an; nach dem
+    Verschieben zeigen beide hierher. Die Paketprüfung trägt das Programm
+    bei jeder Freigabe in ein leeres Menü ein.
 
 ## 2026-12-04 · Fassungen und Freigabe
 

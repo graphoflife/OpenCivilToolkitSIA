@@ -9,7 +9,14 @@ und endet, wenn keines mehr offen ist
 (:mod:`opencivil.programm.anwesenheit`). Den Arbeitsstand legt die Seite
 ueber ihn auf die Platte (:mod:`opencivil.programm.arbeitsstand`), in den
 Ordner des Benutzers fuer seine Dokumente (:func:`pfade.dokumente`) --
-dorthin auch einen Bericht mit PDF, nicht ins Programm.
+dorthin auch einen Bericht mit PDF, nicht ins Programm. Aus seinem Paket
+traegt es sich auf Wunsch ins Menue und in Claude Desktop ein
+(:mod:`opencivil.programm.einrichtung`).
+
+AUS DEM MENUE:
+startet es ohne Terminal; was es meldet, ginge verloren. Mit
+``--protokoll`` kommt es in eine Datei im Zustandsordner
+(:func:`protokollieren`) -- so startet es der Eintrag im Menue.
 
 EINMAL JE BENUTZER:
 Laeuft das Programm schon, startet ein zweiter Aufruf keinen zweiten Server:
@@ -33,24 +40,23 @@ import json
 import os
 import re
 import signal
+import sys
 import threading
 import time
 import urllib.request
 from pathlib import Path
 from typing import Any, BinaryIO, Optional, Sequence
 
-from opencivil.programm import fenster, pfade
+from opencivil.programm import NAME, fenster, pfade
 from opencivil.programm.anwesenheit import Anwesenheit, seite_von
 from opencivil.programm.arbeitsstand import DATEINAME, Arbeitsstand
+from opencivil.programm.einrichtung import Einrichtung, paket
 from opencivil.web.dienst import Antwort
 from opencivil.web.server import bericht_mit_pdf, binden
 from opencivil.web.umschlag import fehlerdaten
 
 #: Der Ordner fuer Berichte mit PDF, in den Dokumenten des Benutzers.
 BERICHTE = "Berichte"
-
-#: Wie das Programm sich nennt, wenn ein zweiter Start fragt, wer da laeuft.
-NAME = "OpenCivilToolkitSIA"
 
 #: Der Port des Programms -- 262 wie die SIA 262.
 PORT = 8262
@@ -68,6 +74,11 @@ SPERRE = "laeuft.lock"
 #: Die Datei daneben, in der steht, wo es laeuft.
 ADRESSE = "laeuft.json"
 
+#: Wohin es mit ``--protokoll`` meldet, auch daneben -- und ab welcher Groesse
+#: das Protokoll beim naechsten Start leer beginnt.
+PROTOKOLL = "protokoll.txt"
+PROTOKOLL_BYTES = 1_000_000
+
 #: Was in :data:`ADRESSE` als Adresse taugt: nur eine auf diesem Rechner.
 EIGENE_ADRESSE = re.compile(r"http://127\.0\.0\.1:\d+/")
 
@@ -79,15 +90,22 @@ class Programm:
     """
     Das laufende Programm: der Server mit seinen Wegen, wer gerade
     hinschaut, und was es in ``dokumente`` ablegt -- ohne einen eigenen
-    Ordner im Ordner des Benutzers fuer seine Dokumente.
+    Ordner im Ordner des Benutzers fuer seine Dokumente. Was es im Menue und
+    in Claude einrichtet, sagt ``einrichtung``; fehlt sie, nimmt es die
+    seines Pakets (:func:`~opencivil.programm.einrichtung.paket`) -- aus dem
+    Quellcode richtet es nichts ein.
     """
 
     def __init__(self, port: int, anwesenheit: Optional[Anwesenheit] = None,
-                 dokumente: Optional[Path] = None) -> None:
+                 dokumente: Optional[Path] = None,
+                 einrichtung: Optional[Einrichtung] = None) -> None:
         self.anwesenheit = anwesenheit or Anwesenheit()
         self.dokumente = dokumente or pfade.dokumente()
         self.arbeitsstand = Arbeitsstand(self.dokumente / DATEINAME)
-        self.server = binden(port, wege={
+        if einrichtung is None and (ordner := paket()) is not None:
+            einrichtung = Einrichtung.fuer(ordner)
+        self.einrichtung = einrichtung
+        wege = {
             ("GET", "/programm/"): self.steckbrief,
             ("POST", "/programm/hier"): self.hier,
             ("POST", "/programm/weg"): self.weg,
@@ -95,7 +113,12 @@ class Programm:
             ("GET", "/programm/arbeitsstand"): self.arbeitsstand.lesen,
             ("POST", "/programm/arbeitsstand"): self.arbeitsstand.ablegen,
             ("POST", "/api/bericht"): self.bericht,
-        })
+            ("GET", "/programm/einrichtung"): _ohne_paket,
+        }
+        if einrichtung:
+            wege[("GET", "/programm/einrichtung")] = einrichtung.zeigen
+            wege[("POST", "/programm/einrichtung")] = einrichtung.aendern
+        self.server = binden(port, wege=wege)
         self.adresse = f"http://127.0.0.1:{self.server.server_address[1]}/"
 
     # -- Wege ---------------------------------------------------------------
@@ -135,6 +158,8 @@ class Programm:
     def betreiben(self, ordner: Path, *, mit_fenster: bool = True) -> None:
         """Bedient die Oberflaeche, bis kein Fenster mehr offen ist -- oder Strg+C."""
         hinweis = ordner / ADRESSE
+        # Bevor eine Seite fragt, was eingerichtet ist.
+        nachgezogen = self.einrichtung.nachziehen() if self.einrichtung else []
         with self.server:
             # Vor der ersten Antwort: wer das Programm erreicht hat, findet es auch.
             hinweis.write_text(json.dumps({"adresse": self.adresse, "prozess": os.getpid()}),
@@ -144,6 +169,8 @@ class Programm:
             threading.Thread(target=self.server.serve_forever, daemon=True).start()
             try:
                 print(f"{NAME} – Oberfläche läuft auf {self.adresse}", flush=True)
+                for satz in nachgezogen:
+                    print(satz, flush=True)
                 if mit_fenster:
                     self.neues_fenster()
                 while not self.anwesenheit.verlassen():
@@ -154,6 +181,11 @@ class Programm:
             finally:
                 self.server.shutdown()
                 hinweis.unlink(missing_ok=True)
+
+
+def _ohne_paket(_rumpf: Any = None) -> Antwort:
+    """Aus dem Quellcode richtet sich das Programm nicht ein: der Weg sagt nur das."""
+    return Antwort({"paket": None})
 
 
 def _ohne_seite() -> Antwort:
@@ -206,6 +238,27 @@ def anklopfen(ordner: Path, *, mit_fenster: bool = True) -> Optional[str]:
     return adresse if isinstance(daten, dict) and daten.get("programm") == NAME else None
 
 
+def protokollieren(pfad: Path) -> None:
+    """
+    Leitet alles, was das Programm meldet, in die Datei ``pfad`` -- auch was
+    Python bei einem Absturz schreibt. Jeder Start haengt an, mit Zeit und
+    Prozess; ab :data:`PROTOKOLL_BYTES` beginnt sie leer. Kuerzen, nicht
+    loeschen: ein laufendes Programm schreibt sonst in eine Datei, die es
+    nicht mehr gibt.
+    """
+    pfad.parent.mkdir(parents=True, exist_ok=True)
+    datei = os.open(pfad, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    if os.fstat(datei).st_size > PROTOKOLL_BYTES:
+        os.ftruncate(datei, 0)
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os.dup2(datei, sys.stdout.fileno())
+    os.dup2(datei, sys.stderr.fileno())
+    os.close(datei)
+    print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} – {NAME} startet, Prozess {os.getpid()}",
+          flush=True)
+
+
 def main(argumente: Optional[Sequence[str]] = None) -> None:
     zerleger = argparse.ArgumentParser(
         prog="python3 -m opencivil.programm",
@@ -213,12 +266,17 @@ def main(argumente: Optional[Sequence[str]] = None) -> None:
     zerleger.add_argument("--port", type=int, default=PORT)
     zerleger.add_argument("--kein-fenster", action="store_true",
                           help="kein Fenster öffnen, nur den Server – etwa für eine Prüfung")
+    zerleger.add_argument("--protokoll", action="store_true",
+                          help=f"was es meldet, nach {PROTOKOLL} im Zustandsordner statt ins "
+                               f"Terminal – für den Start aus dem Menü")
     gewaehlt = zerleger.parse_args(argumente)
     mit_fenster = not gewaehlt.kein_fenster
     # Endet die Sitzung, kommt SIGTERM: aufraeumen wie nach Strg+C.
     signal.signal(signal.SIGTERM, signal.default_int_handler)
 
     ordner = pfade.zustand()
+    if gewaehlt.protokoll:
+        protokollieren(ordner / PROTOKOLL)
     frist = time.monotonic() + ANKLOPFEN_S
     while True:
         sperre = sperren(ordner / SPERRE)

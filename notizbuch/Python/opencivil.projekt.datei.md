@@ -1,5 +1,5 @@
 ---
-erzeugt: 1ebcb7fd08df
+erzeugt: 0fdf7ab271ff
 art: modul
 tags: [modul]
 ---
@@ -12,8 +12,10 @@ tags: [modul]
 Wie eine Mappe in ihrer Datei steht ([[opencivil.projekt.datei#als_text|als_text]]), wie sie geschrieben
 wird, ohne dass ein Abbruch die alte zerstoert ([[opencivil.projekt.datei#schreiben|schreiben]]), und dass
 eine Datei einer anderen Datenfassung vorher beiseitegelegt wird
-([[opencivil.projekt.datei#sichern|sichern]]). Fuer den Zugang ueber MCP ([[opencivil.mcp.sitzung]])
-und den Arbeitsstand des Programms ([[opencivil.programm.arbeitsstand]]).
+([[opencivil.projekt.datei#sichern|sichern]], [[opencivil.projekt.datei#beiseitelegen|beiseitelegen]]). Fuer den Zugang ueber MCP
+([[opencivil.mcp.sitzung]]) und das Programm: seinen Arbeitsstand
+([[opencivil.programm.arbeitsstand]]) und was es in fremde Dateien
+eintraegt ([[opencivil.programm.einrichtung]]).
 
 Was nicht geht, sagt ein [[opencivil.projekt.datei#DateiFehler|DateiFehler]], in einem Satz fuer den
 Benutzer.
@@ -60,6 +62,18 @@ neuere, als «Halle (Datenfassung 2).json», und eine, die keine
 Projektdatei ist, als «Halle (unlesbar).json». Fuer eine Datei, die
 niemand ausdruecklich ueberschreibt: den Arbeitsstand des Programms.
 
+### beiseitelegen
+
+```python
+def beiseitelegen(ziel: Path, inhalt: bytes, bezeichnung: str) -> Path
+```
+
+Legt `ziel` mit seinem `inhalt` daneben, als «Halle (bezeichnung).json»;
+steht dort schon eine andere Kopie, als «Halle (bezeichnung) 2.json» und so
+fort. Eine gleiche wird nicht verdoppelt: dann ist sie die Sicherung. Gibt
+die Sicherung zurueck; laesst sie sich nicht anlegen, sagt es ein
+[[opencivil.projekt.datei#DateiFehler|DateiFehler]] – dann darf auch nichts geschrieben werden.
+
 ### _bezeichnung
 
 ```python
@@ -75,7 +89,10 @@ def schreiben(ziel: Path, text: str) -> None
 ```
 
 Schreibt `text` nach `ziel`, als UTF-8: erst ganz daneben, dann an
-seinen Ort. Bricht etwas ab, bleibt die alte Datei heil.
+seinen Ort. Bricht etwas ab, bleibt die alte Datei heil. Die neue hat die
+Rechte der alten, von Anfang an: was nur ihr Besitzer lesen durfte – in
+den Einstellungen von Claude etwa ein Schluessel –, liest auch danach
+kein anderer.
 
 
 ## Braucht
@@ -88,3 +105,4 @@ seinen Ort. Bricht etwas ab, bleibt die alte Datei heil.
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.programm.arbeitsstand]]
+- [[opencivil.programm.einrichtung]]

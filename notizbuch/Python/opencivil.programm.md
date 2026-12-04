@@ -1,5 +1,5 @@
 ---
-erzeugt: 4f152d74ee76
+erzeugt: d1676be9cc18
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,10 @@ Was die Oberflaeche braucht, um als Programm zu laufen, das man aus dem Menue
 startet: ein eigenes Fenster ([[opencivil.programm.fenster]]), ein
 laufendes Programm je Benutzer, das sich beendet, wenn kein Fenster mehr offen
 ist ([[opencivil.programm.starter]], [[opencivil.programm.anwesenheit]]),
-und seine Ordner im Benutzerordner ([[opencivil.programm.pfade]]).
+den Arbeitsstand als Datei ([[opencivil.programm.arbeitsstand]]), seine
+Ordner im Benutzerordner ([[opencivil.programm.pfade]]) und, aus seinem
+Paket, den Eintrag ins Menue und in Claude Desktop
+([[opencivil.programm.einrichtung]]).
 
 Gerechnet wird hier nichts: das Programm ist der Server der Oberflaeche
 ([[opencivil.web.server]]) mit einigen Wegen mehr.
@@ -35,6 +38,16 @@ python3 -m opencivil.programm
 - [[opencivil.programm.__main__]] – startet das Programm: `python3 -m opencivil.programm`.
 - [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
 - [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
+- [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
 - [[opencivil.programm.fenster]] – das Fenster des Programms.
 - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
 - [[opencivil.programm.starter]] – das Programm starten.
+
+## Konstanten
+
+- `NAME = 'OpenCivilToolkitSIA'` – Wie das Programm sich nennt: im Menue, und wenn ein zweiter Start fragt, wer da laeuft.
+
+## Gebraucht von
+
+- [[opencivil.programm.einrichtung]]
+- [[opencivil.programm.starter]]

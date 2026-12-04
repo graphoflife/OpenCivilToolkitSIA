@@ -5,8 +5,10 @@ VERANTWORTUNG:
 Wie eine Mappe in ihrer Datei steht (:func:`als_text`), wie sie geschrieben
 wird, ohne dass ein Abbruch die alte zerstoert (:func:`schreiben`), und dass
 eine Datei einer anderen Datenfassung vorher beiseitegelegt wird
-(:func:`sichern`). Fuer den Zugang ueber MCP (:mod:`opencivil.mcp.sitzung`)
-und den Arbeitsstand des Programms (:mod:`opencivil.programm.arbeitsstand`).
+(:func:`sichern`, :func:`beiseitelegen`). Fuer den Zugang ueber MCP
+(:mod:`opencivil.mcp.sitzung`) und das Programm: seinen Arbeitsstand
+(:mod:`opencivil.programm.arbeitsstand`) und was es in fremde Dateien
+eintraegt (:mod:`opencivil.programm.einrichtung`).
 
 Was nicht geht, sagt ein :class:`DateiFehler`, in einem Satz fuer den
 Benutzer.
@@ -18,6 +20,7 @@ import itertools
 import json
 import os
 import shutil
+import stat
 from pathlib import Path
 from typing import Any, Mapping, Optional
 
@@ -63,8 +66,17 @@ def sichern(ziel: Path, *, alles: bool = False) -> Optional[Path]:
     except OSError:
         return None
     bezeichnung = _bezeichnung(ziel, inhalt, alles)
-    if bezeichnung is None:
-        return None
+    return None if bezeichnung is None else beiseitelegen(ziel, inhalt, bezeichnung)
+
+
+def beiseitelegen(ziel: Path, inhalt: bytes, bezeichnung: str) -> Path:
+    """
+    Legt ``ziel`` mit seinem ``inhalt`` daneben, als «Halle (bezeichnung).json»;
+    steht dort schon eine andere Kopie, als «Halle (bezeichnung) 2.json» und so
+    fort. Eine gleiche wird nicht verdoppelt: dann ist sie die Sicherung. Gibt
+    die Sicherung zurueck; laesst sie sich nicht anlegen, sagt es ein
+    :class:`DateiFehler` -- dann darf auch nichts geschrieben werden.
+    """
     for nummer in itertools.count(1):
         sicherung = ziel.with_name(f"{ziel.stem} ({bezeichnung})"
                                    f"{f' {nummer}' if nummer > 1 else ''}{ziel.suffix}")
@@ -100,14 +112,29 @@ def _bezeichnung(ziel: Path, inhalt: bytes, alles: bool) -> Optional[str]:
 def schreiben(ziel: Path, text: str) -> None:
     """
     Schreibt ``text`` nach ``ziel``, als UTF-8: erst ganz daneben, dann an
-    seinen Ort. Bricht etwas ab, bleibt die alte Datei heil.
+    seinen Ort. Bricht etwas ab, bleibt die alte Datei heil. Die neue hat die
+    Rechte der alten, von Anfang an: was nur ihr Besitzer lesen durfte -- in
+    den Einstellungen von Claude etwa ein Schluessel --, liest auch danach
+    kein anderer.
     """
     if ziel.is_dir():
         raise DateiFehler(f"{ziel} ist ein Ordner – einen Dateinamen angeben.")
     zwischen = ziel.with_name(f".{ziel.name}.entsteht")
     try:
+        rechte: Optional[int] = stat.S_IMODE(ziel.stat().st_mode)
+    except OSError:
+        rechte = None               # eine neue Datei: wie jede, abzueglich der umask
+    try:
         ziel.parent.mkdir(parents=True, exist_ok=True)
-        zwischen.write_text(text, encoding="utf-8")
+        # Was ein Abbruch liegen liess, hat vielleicht andere Rechte: weg damit.
+        zwischen.unlink(missing_ok=True)
+        neu = os.open(zwischen, os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+                      0o666 if rechte is None else rechte)
+        with open(neu, "w", encoding="utf-8") as datei:
+            if rechte is not None:
+                # Noch leer: ganz die Rechte der alten, auch wo die umask mehr naehme.
+                os.chmod(zwischen, rechte)
+            datei.write(text)
         os.replace(zwischen, ziel)
     except OSError as fehler:
         zwischen.unlink(missing_ok=True)

@@ -25,6 +25,15 @@ def zustand() -> Path:
     return xdg("XDG_STATE_HOME", ".local/state") / NAME
 
 
+def einstellungen() -> Path:
+    """
+    Was sich das Programm fuer den Benutzer merkt, etwa ob es beim ersten
+    Start schon gefragt hat: ``$XDG_CONFIG_HOME/OpenCivil``, sonst
+    ``~/.config/OpenCivil``.
+    """
+    return xdg("XDG_CONFIG_HOME", ".config") / NAME
+
+
 def dokumente() -> Path:
     """
     Was dem Benutzer gehoert, etwa der Arbeitsstand: der Ordner «OpenCivil»

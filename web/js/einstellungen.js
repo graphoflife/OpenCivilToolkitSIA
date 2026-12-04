@@ -3,13 +3,15 @@
  *
  * Was selten gebraucht wird und nicht aus Versehen geschehen soll, steht
  * hinter dem Zahnrad, in einem Fenster über der ganzen Seite -- nicht offen
- * in der Kopfleiste (Benutzer, 2026-11-22). Heute sind es drei Dinge:
+ * in der Kopfleiste (Benutzer, 2026-11-22). Heute sind es vier Dinge:
  *
  *   1. Welche Fassung die Seite ist, mit dem Weg zu allen Freigaben
  *      (fassung.js; Plan vom 2026-12-04, Schritt 2).
  *   2. Die Darstellung, hell oder dunkel (darstellung.js; Benutzer,
  *      2026-12-03).
- *   3. Alles zurücksetzen, was die Seite im Browser abgelegt hat
+ *   3. Nur im Programm: ob es im Menü steht und Claude Desktop mit ihm
+ *      rechnet (einrichtung.js; Plan vom 2026-12-04, Schritt 3).
+ *   4. Alles zurücksetzen, was die Seite im Browser abgelegt hat
  *      (`allesZuruecksetzen`, ablage.js). Das Fenster sagt, was dabei
  *      weggeht, mit den Namen der Projekte; wer etwas behalten will,
  *      speichert es im selben Fenster als Datei. Zurückgesetzt wird erst
@@ -24,7 +26,9 @@ import { dialogFenster, rueckfrage } from './fenster.js';
 import { allesZuruecksetzen, arbeitsstandAufDerPlatte, gerettete } from './ablage.js';
 import { zweiSchalter } from './bausteine.js';
 import { darstellung, darstellungWaehlen } from './darstellung.js';
+import { einrichtungAbschnitt } from './einrichtung.js';
 import { fassungszeile } from './fassung.js';
+import { imProgramm } from './programm.js';
 import { aendern, zustand } from './zustand.js';
 
 /**
@@ -47,6 +51,7 @@ function einstellungenZeigen(speichern) {
       el('p', { text: 'Die Seite hell oder dunkel. Die Wahl bleibt in diesem Browser, '
         + 'bis du sie änderst.' }),
       darstellungWahl(),
+      ...(imProgramm() ? [el('h3', { text: 'Programm' }), einrichtungAbschnitt()] : []),
       el('h3', { text: 'Alles zurücksetzen' }),
       el('p', { text: wasWeggeht() }),
       el('p', {

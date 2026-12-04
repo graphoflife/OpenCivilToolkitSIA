@@ -46,7 +46,7 @@ const VORRAT = {
   "dateien": [
     "web/css/10-grundlage.css?v=8f108aa44efd",
     "web/css/20-seite.css?v=b2798e1d3b26",
-    "web/css/30-eingaben.css?v=72d9ee8f27c1",
+    "web/css/30-eingaben.css?v=83c4098a2905",
     "web/css/40-bericht.css?v=fd1dc298e957",
     "web/css/50-schmal.css?v=23494b1865c9",
     "web/css/60-zeichenfenster.css?v=db90813cf4c3",
@@ -56,7 +56,7 @@ const VORRAT = {
     "web/js/ablage.js?v=0f46d913d5f6",
     "web/js/achsen.js?v=a5f20b4e355b",
     "web/js/api.js?v=aff30f333a88",
-    "web/js/app.js?v=c312df006d14",
+    "web/js/app.js?v=1c731a601191",
     "web/js/apps.js?v=d1aa813f3d39",
     "web/js/arten.js?v=5ccba1073a48",
     "web/js/balkensystem.js?v=a92f760acb7d",
@@ -101,7 +101,8 @@ const VORRAT = {
     "web/js/eb_verlauf.js?v=99d04e28147b",
     "web/js/eb_zeichnung.js?v=ee4e558053b0",
     "web/js/editor.js?v=97f3abad7a0d",
-    "web/js/einstellungen.js?v=060db2133ef2",
+    "web/js/einrichtung.js?v=be6b6cc4a7a3",
+    "web/js/einstellungen.js?v=5dffd57ef1d1",
     "web/js/erdbeben.js?v=4c32355702da",
     "web/js/fachwerkmodell.js?v=4c5601a04d23",
     "web/js/faelle.js?v=885d9e2cebcf",
@@ -142,7 +143,7 @@ const VORRAT = {
     "web/js/platte_bilder.js?v=b428a919e5d2",
     "web/js/plattenkapitel.js?v=ffa99fdc7201",
     "web/js/profilwahl.js?v=509ceecac884",
-    "web/js/programm.js?v=0f1fbd3ee359",
+    "web/js/programm.js?v=fb0e2c19b4e5",
     "web/js/projekte.js?v=c28580ca4efd",
     "web/js/python.js?v=6bf27e517723",
     "web/js/qa_aktionen.js?v=71af5696e4f9",
@@ -171,8 +172,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=2e9942ff4986",
-    "web/kern/notizbuch.json?v=98d1794cd34f",
-    "web/kern/quellen.json?v=51e731d9a419"
+    "web/kern/notizbuch.json?v=149b7000432f",
+    "web/kern/quellen.json?v=e6f06f7f9f15"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

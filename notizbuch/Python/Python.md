@@ -1,5 +1,5 @@
 ---
-erzeugt: bc98e830215a
+erzeugt: 98b8a682067f
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -231,6 +231,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.programm.__main__]] – startet das Programm: `python3 -m opencivil.programm`.
     - [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
     - [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
+    - [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
     - [[opencivil.programm.fenster]] – das Fenster des Programms.
     - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
     - [[opencivil.programm.starter]] – das Programm starten.

@@ -44,8 +44,9 @@ gleich wie das Zip: sortiert, mit fester Zeit, Besitzer 0, festen Rechten,
 gzip ohne Namen und Zeit. ``--pruefen`` packt es in einem leeren Ordner aus
 und startet die Starter, wie ein Benutzer: das Programm ohne Fenster in
 einem leeren Benutzerordner -- die Seite geht auf, das Beispiel rechnet,
-der Arbeitsstand liegt in den Dokumenten dieses Benutzers, es endet sauber
---, den Zugang für MCP aus einem anderen Ordner; das Python nennt seine
+der Arbeitsstand liegt in den Dokumenten dieses Benutzers, es erkennt sein
+Paket und trägt sich ins Menü dieses Benutzers ein, es endet sauber --,
+den Zugang für MCP aus einem anderen Ordner; das Python nennt seine
 Fassung.
 
 Kein fremdes Paket: ``zipfile``, ``tarfile``, ``gzip``, ``hashlib``,
@@ -82,6 +83,7 @@ sys.path.append(str(WURZEL / "werkzeug"))
 
 import laufzeit  # noqa: E402 -- erst nach dem Pfad
 from opencivil import fassung  # noqa: E402
+from opencivil.programm import einrichtung  # noqa: E402
 
 #: Was ins Paket kommt, vom Projektverzeichnis aus: ganze Ordner und einzelne Dateien.
 INHALT = ("opencivil", "web", "notizbuch", "index.html", "start_ui.py", ".mcp.json",
@@ -102,9 +104,11 @@ ZEIT = (1980, 1, 1, 0, 0, 0)
 LINUX = "OpenCivil-Linux.tar.gz"
 SYSTEM = "linux-x86_64"
 
-#: Woher Starter, ``start.py`` und LIESMICH des Pakets kommen; die Starter sind ausführbar.
+#: Woher Starter, ``start.py`` und LIESMICH des Pakets kommen; die Starter sind
+#: ausführbar. Wie sie heissen und wo das Programm neben ihnen liegt, weiss das
+#: Programm selbst: daran erkennt es sein Paket (:func:`einrichtung.paket`).
 LINUX_DATEIEN = WURZEL / "werkzeug" / "linux"
-STARTER = ("OpenCivil", "opencivil-mcp")
+STARTER = (einrichtung.STARTER, einrichtung.MCP_STARTER)
 
 #: Die Zeit jeder Datei im Paket für Linux: dieselbe wie im Zip, 1980-01-01.
 TAR_ZEIT = 315532800
@@ -366,7 +370,7 @@ def packen_linux(ziel: Path, wurzel: Path = WURZEL, vorrat: Optional[Path] = Non
     eintraege: Dict[str, Eintrag] = {f"python/{name}": eintrag
                                      for name, eintrag in _python(archiv)}
     for name in dateien(wurzel):
-        eintraege[f"programm/{name}"] = (0o644, (wurzel / name).read_bytes(), "")
+        eintraege[f"{einrichtung.PROGRAMM}/{name}"] = (0o644, (wurzel / name).read_bytes(), "")
     for name in (*STARTER, "start.py"):
         eintraege[name] = (0o755 if name in STARTER else 0o644,
                            (LINUX_DATEIEN / name).read_bytes(), "")
@@ -467,7 +471,7 @@ def pruefen_linux(tar_pfad: Path) -> List[str]:
                         ("XDG_DATA_HOME", ".local/share"), ("XDG_CACHE_HOME", ".cache"))}}
         geprueft.append(_python_im_paket(paket, umgebung))
         geprueft += _programm(paket, heim, umgebung)
-        geprueft += _mcp([str(paket / "opencivil-mcp")], heim, umgebung)
+        geprueft += _mcp([str(paket / einrichtung.MCP_STARTER)], heim, umgebung)
     return geprueft
 
 
@@ -487,18 +491,21 @@ def _programm(paket: Path, heim: Path, umgebung: dict) -> List[str]:
     """
     Startet ``OpenCivil --kein-fenster`` wie ein Benutzer, ohne Fenster: die
     Seite geht auf und rechnet, der Arbeitsstand liegt in den Dokumenten von
-    ``heim``, auf SIGTERM endet es sauber.
+    ``heim``, das Programm erkennt sein Paket und trägt sich in das Menü von
+    ``heim`` ein, auf SIGTERM endet es sauber.
     """
     protokoll = heim / "programm.txt"
     with open(protokoll, "wb") as ausgabe:
         prozess = subprocess.Popen(
-            [str(paket / "OpenCivil"), "--kein-fenster", "--port", str(_freier_port())],
+            [str(paket / einrichtung.STARTER), "--kein-fenster", "--port", str(_freier_port())],
             cwd=heim, env=umgebung, stdout=ausgabe, stderr=subprocess.STDOUT)
     try:
         basis = _warten(prozess, protokoll)
         try:
             gefragt = _fragen(basis)
             steckbrief = json.loads(_holen(urllib.parse.urljoin(basis, "programm/")))
+            eingerichtet = json.loads(_holen(urllib.parse.urljoin(basis, "programm/einrichtung"),
+                                             {"menue": True}))
         except (PaketFehler, OSError, ValueError, KeyError, IndexError) as fehler:
             raise PaketFehler(f"Das Programm antwortet nicht wie erwartet: {fehler}\n"
                               f"Es schrieb:\n{_gelesen(protokoll)}") from None
@@ -506,6 +513,13 @@ def _programm(paket: Path, heim: Path, umgebung: dict) -> List[str]:
         if steckbrief.get("arbeitsstand") != erwartet:
             raise PaketFehler(f"Der Arbeitsstand läge in {steckbrief.get('arbeitsstand')}, "
                               f"nicht in {erwartet}.")
+        if eingerichtet.get("paket") != str(paket.resolve()):
+            raise PaketFehler(f"Das Programm erkennt sein Paket nicht: es nennt "
+                              f"{eingerichtet.get('paket')}, nicht {paket.resolve()}.")
+        menue = heim / ".local" / "share" / "applications" / einrichtung.MENUEDATEI
+        starter = f"TryExec={paket.resolve() / einrichtung.STARTER}\n"
+        if starter not in (menue.read_text(encoding="utf-8") if menue.is_file() else ""):
+            raise PaketFehler(f"Im Menü steht kein Eintrag für {paket.resolve()}: {menue}.")
         prozess.send_signal(signal.SIGTERM)
         if prozess.wait(timeout=START_S) != 0:
             raise PaketFehler(f"Das Programm endet nicht sauber:\n{_gelesen(protokoll)}")
@@ -514,7 +528,8 @@ def _programm(paket: Path, heim: Path, umgebung: dict) -> List[str]:
             prozess.kill()
             prozess.wait()
     return [gefragt.replace("Die Oberfläche startet", "Das Programm startet"),
-            "Es legt den Arbeitsstand in die Dokumente des Benutzers und endet sauber."]
+            "Es legt den Arbeitsstand in die Dokumente des Benutzers, trägt sich auf Wunsch "
+            "in sein Menü ein und endet sauber."]
 
 
 def main(argumente: List[str] | None = None) -> int:

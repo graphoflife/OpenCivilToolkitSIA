@@ -11120,6 +11120,36 @@
       ]
     },
     {
+      "name": "opencivil.programm.einrichtung",
+      "pfad": "Python/opencivil.programm.einrichtung.md",
+      "art": "modul",
+      "kurz": "das Programm im Menue und in Claude Desktop.",
+      "stichworte": [
+        "paket",
+        "Einrichtung",
+        "Einrichtung.fuer",
+        "Einrichtung.starter",
+        "Einrichtung.mcp",
+        "Einrichtung.zeigen",
+        "Einrichtung.aendern",
+        "Einrichtung.stand",
+        "Einrichtung.nachziehen",
+        "Einrichtung._gemerkt",
+        "Einrichtung._gezeigt",
+        "Einrichtung._menue_ziel",
+        "Einrichtung._claude_lesen",
+        "Einrichtung._claude_schreiben",
+        "_stand",
+        "_verwaist",
+        "_befehl",
+        "_zeile",
+        "_desktop",
+        "_desktop_wert",
+        "_desktop_lesen",
+        "_desktop_befehl"
+      ]
+    },
+    {
       "name": "opencivil.programm.fenster",
       "pfad": "Python/opencivil.programm.fenster.md",
       "art": "modul",
@@ -11136,6 +11166,7 @@
       "kurz": "wo das Programm seine Dateien hat.",
       "stichworte": [
         "zustand",
+        "einstellungen",
         "dokumente",
         "_benutzerordner",
         "xdg"
@@ -11154,8 +11185,10 @@
         "Programm.weg",
         "Programm.neues_fenster",
         "Programm.betreiben",
+        "_ohne_paket",
         "sperren",
         "anklopfen",
+        "protokollieren",
         "main"
       ]
     },
@@ -11657,6 +11690,7 @@
         "DateiFehler",
         "als_text",
         "sichern",
+        "beiseitelegen",
         "_bezeichnung",
         "schreiben"
       ]

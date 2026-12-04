@@ -1,5 +1,5 @@
 ---
-erzeugt: 0a1349ea4eb0
+erzeugt: ae11cdc27d1a
 art: modul
 tags: [modul]
 ---
@@ -23,6 +23,16 @@ def zustand() -> Path
 
 Was das Programm ueber sich selbst festhaelt – ob und wo es laeuft:
 `$XDG_STATE_HOME/OpenCivil`, sonst `~/.local/state/OpenCivil`.
+
+### einstellungen
+
+```python
+def einstellungen() -> Path
+```
+
+Was sich das Programm fuer den Benutzer merkt, etwa ob es beim ersten
+Start schon gefragt hat: `$XDG_CONFIG_HOME/OpenCivil`, sonst
+`~/.config/OpenCivil`.
 
 ### dokumente
 
@@ -62,4 +72,5 @@ es will.
 
 ## Gebraucht von
 
+- [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.starter]]

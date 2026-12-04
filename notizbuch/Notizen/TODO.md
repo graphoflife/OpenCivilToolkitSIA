@@ -20,7 +20,8 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 - [x] 1 Datenfassungen: jede Datei trägt ihre Nummer, alte gehen auf
 - [x] 2 Fassungen und Freigabe (`opencivil/fassung.py`, Zweig `freigabe`,
       `.github/workflows/freigabe.yml`)
-- [ ] 3 Die App für Linux (`opencivil/programm/`, Python mitgeliefert)
+- [x] 3 Die App für Linux (`opencivil/programm/`, Python mitgeliefert,
+      `werkzeug/paket.py --linux`)
 - [ ] 4 Updates von GitHub
 - [ ] 5 Windows und Mac → **Fassung 1.0**
 - [ ] 6 Sprachen: Gerüst und Lexikon
@@ -43,15 +44,24 @@ für Windows und Mac (Schritt 5, geladen von den Rechnern von GitHub).
       «/ (root)». Den Zweig gibt es seit 2026-12-04, auf dem Stand von
       Schritt 2. Bis dahin veröffentlicht jeder Push nach `main` die Seite
       (Schritt 2, [[Arbeitsweise]]).
-- [ ] **Wie gross ein Update ist** (Schritte 3 und 4): das Programm-Zip hat
+- [ ] **Wie gross ein Update ist** (Schritt 4): das Programm-Zip hat
       20 MB statt der 5 MB im Plan, denn Pyodide und das Paket der
       Kernquellen müssen mit – die App «Python» rechnet immer im Browser,
       auch neben dem lokalen Server, damit keine Webseite Code auf dem
-      Rechner ausführt (`web/js/konsole.js`). Vorschlag für Schritt 3:
+      Rechner ausführt (`web/js/konsole.js`). Vorschlag für Schritt 4:
       Pyodide kommt mit dem ganzen Paket, wie Python, und nicht mit jedem
       Update; das Paket der Kernquellen baut der lokale Server aus den
       mitgelieferten Quellen. Dann bleibt ein Update bei etwa 5 MB. Den
       Benutzer fragen.
+
+- [ ] **Das Paket für Linux einmal von Hand** (Benutzer): auspacken,
+      `./OpenCivil`, im Fenster «Willkommen» beides einschalten, Claude
+      Desktop ganz beenden und neu starten. Dann aus dem Menü starten, und
+      in Claude Desktop unter Einstellungen → Entwickler steht «opencivil».
+      Geprüft ist es nur in leeren Ordnern: ob das Menü von GNOME den
+      Eintrag gleich zeigt und ob Claude Desktop einen fremden Eintrag in
+      seiner Datei behält, wenn es sie selbst schreibt, zeigt erst der echte
+      Rechner.
 
 - [ ] **Dateien von vor dem 2026-11-25 gehen nicht auf** – schon vor den
       Datenfassungen nicht: der Werkstoffsatz gilt seit 2026-11-20 je

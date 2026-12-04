@@ -10,6 +10,7 @@ Programm eines öffnete, fängt der Test den Aufruf ab.
 import json
 import os
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -25,6 +26,7 @@ from unittest import mock
 from opencivil.programm import fenster, pfade, starter
 from opencivil.programm.anwesenheit import Anwesenheit
 from opencivil.programm.arbeitsstand import Arbeitsstand
+from opencivil.programm.einrichtung import MENUEDATEI, Einrichtung
 from opencivil.projekt import Projekt
 from opencivil.projekt.datei import als_text
 from opencivil.projekt.datenfassung import DATENFASSUNG
@@ -301,6 +303,11 @@ class TestProgramm(unittest.TestCase):
         self.assertEqual(abgelegt.parent, self.ordner / "Dokumente" / starter.BERICHTE)
         self.assertEqual(abgelegt.read_text(encoding="utf-8"), antwort["tex"])
 
+    def test_aus_dem_quellcode_richtet_es_nichts_ein(self):
+        self.assertIsNone(self.programm.einrichtung)
+        self.assertEqual(fragen(self.adresse + "programm/einrichtung"), (200, {"paket": None}))
+        self.assertEqual(fragen(self.adresse + "programm/einrichtung", {"menue": True})[0], 404)
+
     def test_was_nicht_taugt(self):
         status, antwort = fragen(self.adresse + "programm/hier", {"seite": ""})
         self.assertEqual((status, antwort["fehler"]), (400, "Welche Seite? Im Rumpf fehlt «seite»."))
@@ -319,6 +326,41 @@ class TestProgramm(unittest.TestCase):
         self.assertTrue(self.faden.is_alive())
         self.faden.join(5)
         self.assertFalse(self.faden.is_alive())
+
+
+class TestEinrichtung(unittest.TestCase):
+    """Aus einem Paket: die Einrichtung über den Server, und beim Start zieht es nach."""
+
+    def test_ein_umgezogenes_paket(self):
+        ordner = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        for name in ("alt", "neu"):
+            (ordner / name / "programm").mkdir(parents=True)
+        einrichtung = Einrichtung(ordner / "neu", menue=ordner / "applications" / MENUEDATEI,
+                                  claude=ordner / "Claude" / "claude_desktop_config.json",
+                                  einstellungen=ordner / "OpenCivil" / "einstellungen.json")
+        # Eingetragen hat es das Paket in «alt»; das liegt nicht mehr dort.
+        Einrichtung(ordner / "alt", einrichtung.menue, einrichtung.claude,
+                    einrichtung.einstellungen).aendern({"menue": True})
+        programm = starter.Programm(0, Anwesenheit(warten=0.5, nachlauf=0.3, stille=60),
+                                    dokumente=ordner / "Dokumente", einrichtung=einrichtung)
+        satz = (f"Der Eintrag im Menü zeigt jetzt hierher; das Programm lag vorher in "
+                f"{ordner / 'alt'}.")
+        self.enterContext(mock.patch.object(starter, "TAKT_S", 0.05))
+        gemeldet = self.enterContext(mock.patch("builtins.print"))
+        faden = threading.Thread(target=programm.betreiben, args=(ordner,),
+                                 kwargs={"mit_fenster": False})
+        faden.start()
+        try:
+            status, stand = fragen(programm.adresse + "programm/einrichtung")
+            self.assertEqual((status, stand["paket"], stand["nachgezogen"]),
+                             (200, str(ordner / "neu"), [satz]))
+            self.assertTrue(stand["menue"]["an"])
+            status, stand = fragen(programm.adresse + "programm/einrichtung", {"menue": False})
+            self.assertEqual((status, stand["menue"]["an"]), (200, False))
+            self.assertFalse(einrichtung.menue.exists())
+        finally:
+            faden.join(10)
+        self.assertIn(mock.call(satz, flush=True), gemeldet.call_args_list)
 
 
 class TestEndet(unittest.TestCase):
@@ -342,7 +384,8 @@ class TestStarter(unittest.TestCase):
         self._ordner = tempfile.TemporaryDirectory()
         heim = Path(self._ordner.name)
         self.umgebung = {**os.environ, "HOME": str(heim), "XDG_STATE_HOME": str(heim / "zustand"),
-                         "XDG_CONFIG_HOME": str(heim / "einstellungen")}
+                         "XDG_CONFIG_HOME": str(heim / "einstellungen"),
+                         "XDG_DATA_HOME": str(heim / "daten")}
         self.hinweis = heim / "zustand" / "OpenCivil" / starter.ADRESSE
         self.laufende = []
 
@@ -354,9 +397,9 @@ class TestStarter(unittest.TestCase):
             prozess.stdout.close()
         self._ordner.cleanup()
 
-    def starten(self):
+    def starten(self, *mehr):
         prozess = subprocess.Popen(
-            [sys.executable, "-m", "opencivil.programm", "--kein-fenster", "--port", "0"],
+            [sys.executable, "-m", "opencivil.programm", "--kein-fenster", "--port", "0", *mehr],
             cwd=WURZEL, env=self.umgebung, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, encoding="utf-8")
         self.laufende.append(prozess)
@@ -383,6 +426,29 @@ class TestStarter(unittest.TestCase):
         self.assertIn("Oberfläche läuft auf", dritter.stdout.readline())
         dritter.send_signal(signal.SIGTERM)
         self.assertEqual(dritter.wait(10), 0)
+
+    def test_mit_protokoll(self):
+        """
+        Wie aus dem Menü: was es meldet, kommt in die Datei, nicht ins
+        Terminal. Ist sie zu gross geworden, beginnt sie leer.
+        """
+        protokoll = self.hinweis.with_name(starter.PROTOKOLL)
+        protokoll.parent.mkdir(parents=True)
+        protokoll.write_bytes(b"x" * (starter.PROTOKOLL_BYTES + 1))
+        prozess = self.starten("--protokoll")
+        frist = time.monotonic() + 30
+        while "Oberfläche läuft auf" not in (protokoll.read_text(encoding="utf-8")
+                                              if protokoll.exists() else ""):
+            self.assertLess(time.monotonic(), frist, "Das Programm meldet sich nicht.")
+            self.assertIsNone(prozess.poll())
+            time.sleep(0.1)
+        prozess.send_signal(signal.SIGTERM)
+        self.assertEqual(prozess.wait(10), 0)
+        self.assertEqual(prozess.stdout.read(), "")
+        zeilen = protokoll.read_text(encoding="utf-8").splitlines()
+        self.assertRegex(zeilen[0], rf"^\d{{4}}-\d\d-\d\d \d\d:\d\d:\d\d – {starter.NAME} "
+                                    rf"startet, Prozess {prozess.pid}$")
+        self.assertEqual(zeilen[-1], "Beendet.")
 
 
 if __name__ == "__main__":

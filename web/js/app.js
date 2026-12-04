@@ -32,6 +32,7 @@ import { neuNachFreigabe } from './fassung.js';
 import { notizbuchEinrichten } from './notizbuch.js';
 import { offlineEinrichten } from './offline.js';
 import { programmEinrichten } from './programm.js';
+import { einrichtungAnbieten } from './einrichtung.js';
 import { sinnbild } from './sinnbilder.js';
 
 const knoten = {};
@@ -707,7 +708,8 @@ async function starten() {
   // Und der Haftungsausschluss: er steht in der Seite, und wer sie zum ersten
   // Mal öffnet, liest ihn, während Python lädt. Ist er bestätigt, nach einer
   // Freigabe einmal, was neu ist.
-  neuNachFreigabe(haftungEinrichten(document.getElementById('btn-ueber')));
+  const bestaetigt = haftungEinrichten(document.getElementById('btn-ueber'));
+  neuNachFreigabe(bestaetigt);
 
   try {
     // Erst den Kern -- ohne ihn lässt sich nicht einmal die Beschreibung prüfen.
@@ -715,9 +717,13 @@ async function starten() {
     knoten.kernanzeige.textContent = kern.beschriftung;
     offlineEinrichten(kern.art === 'pyodide');
     // Im Programm auf dem eigenen Rechner: es bleibt, solange die Seite offen
-    // ist, und der Arbeitsstand liegt auf der Platte.
+    // ist, und der Arbeitsstand liegt auf der Platte. Beim ersten Start aus
+    // seinem Paket fragt es, ob es sich ins Menü und in Claude einträgt.
     const programm = kern.art === 'server' ? await programmEinrichten() : null;
-    if (programm) aufDiePlatte(programm.arbeitsstand);
+    if (programm) {
+      aufDiePlatte(programm.arbeitsstand);
+      einrichtungAnbieten(bestaetigt);
+    }
 
     const [katalog, abgelegt] = await Promise.all([api.katalog(), mappeHolen()]);
     const { mappe, gewaehlt, gesichert } = abgelegt;

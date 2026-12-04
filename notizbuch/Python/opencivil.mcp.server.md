@@ -1,5 +1,5 @@
 ---
-erzeugt: 11999691c786
+erzeugt: cb1a15988b2c
 art: modul
 tags: [modul]
 ---
@@ -88,3 +88,4 @@ def main() -> None
 ## Gebraucht von
 
 - [[opencivil.mcp.__main__]]
+- [[opencivil.programm.einrichtung]]

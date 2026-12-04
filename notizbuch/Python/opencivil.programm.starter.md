@@ -1,5 +1,5 @@
 ---
-erzeugt: f171834b5a8f
+erzeugt: 84bffee22b3a
 art: modul
 tags: [modul]
 ---
@@ -16,7 +16,16 @@ und endet, wenn keines mehr offen ist
 ([[opencivil.programm.anwesenheit]]). Den Arbeitsstand legt die Seite
 ueber ihn auf die Platte ([[opencivil.programm.arbeitsstand]]), in den
 Ordner des Benutzers fuer seine Dokumente ([[opencivil.programm.pfade#dokumente|pfade.dokumente]]) –
-dorthin auch einen Bericht mit PDF, nicht ins Programm.
+dorthin auch einen Bericht mit PDF, nicht ins Programm. Aus seinem Paket
+traegt es sich auf Wunsch ins Menue und in Claude Desktop ein
+([[opencivil.programm.einrichtung]]).
+
+
+## AUS DEM MENUE
+
+startet es ohne Terminal; was es meldet, ginge verloren. Mit
+`--protokoll` kommt es in eine Datei im Zustandsordner
+([[opencivil.programm.starter#protokollieren|protokollieren]]) – so startet es der Eintrag im Menue.
 
 
 ## EINMAL JE BENUTZER
@@ -45,7 +54,10 @@ class Programm
 
 Das laufende Programm: der Server mit seinen Wegen, wer gerade
 hinschaut, und was es in `dokumente` ablegt – ohne einen eigenen
-Ordner im Ordner des Benutzers fuer seine Dokumente.
+Ordner im Ordner des Benutzers fuer seine Dokumente. Was es im Menue und
+in Claude einrichtet, sagt `einrichtung`; fehlt sie, nimmt es die
+seines Pakets ([[opencivil.programm.einrichtung#paket|paket]]) – aus dem
+Quellcode richtet es nichts ein.
 
 #### Programm.steckbrief
 
@@ -95,6 +107,14 @@ def betreiben(self, ordner: Path, *, mit_fenster: bool=True) -> None
 
 Bedient die Oberflaeche, bis kein Fenster mehr offen ist – oder Strg+C.
 
+### _ohne_paket
+
+```python
+def _ohne_paket(_rumpf: Any=None) -> Antwort
+```
+
+Aus dem Quellcode richtet sich das Programm nicht ein: der Weg sagt nur das.
+
 ### sperren
 
 ```python
@@ -114,6 +134,18 @@ def anklopfen(ordner: Path, *, mit_fenster: bool=True) -> Optional[str]
 Die Adresse des laufenden Programms, das auf Wunsch ein neues Fenster
 oeffnet – `None`, wenn keines antwortet.
 
+### protokollieren
+
+```python
+def protokollieren(pfad: Path) -> None
+```
+
+Leitet alles, was das Programm meldet, in die Datei `pfad` – auch was
+Python bei einem Absturz schreibt. Jeder Start haengt an, mit Zeit und
+Prozess; ab [[opencivil.programm.starter#Konstanten|PROTOKOLL_BYTES]] beginnt sie leer. Kuerzen, nicht
+loeschen: ein laufendes Programm schreibt sonst in eine Datei, die es
+nicht mehr gibt.
+
 ### main
 
 ```python
@@ -124,19 +156,22 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 ## Konstanten
 
 - `BERICHTE = 'Berichte'` – Der Ordner fuer Berichte mit PDF, in den Dokumenten des Benutzers.
-- `NAME = 'OpenCivilToolkitSIA'` – Wie das Programm sich nennt, wenn ein zweiter Start fragt, wer da laeuft.
 - `PORT = 8262` – Der Port des Programms – 262 wie die SIA 262.
 - `ANKLOPFEN_S = 15.0` – So lange klopft ein zweiter Start beim laufenden Programm an, das vielleicht eben erst startet oder gerade endet, in Sekunden.
 - `TAKT_S = 1.0` – Wie oft das Programm nachsieht, ob noch ein Fenster offen ist.
 - `SPERRE = 'laeuft.lock'` – Die Datei im Zustandsordner, auf die das laufende Programm seine Sperre haelt.
 - `ADRESSE = 'laeuft.json'` – Die Datei daneben, in der steht, wo es laeuft.
+- `PROTOKOLL = 'protokoll.txt'` – Wohin es mit `--protokoll` meldet, auch daneben – und ab welcher Groesse das Protokoll beim naechsten Start leer beginnt.
+- `PROTOKOLL_BYTES = 1000000`
 - `EIGENE_ADRESSE = re.compile('http://127\\.0\\.0\\.1:\\d+/')` – Was in [[opencivil.programm.starter#Konstanten|ADRESSE]] als Adresse taugt: nur eine auf diesem Rechner.
 - `_DIREKT = urllib.request.build_opener(urllib.request.ProxyHandler({}))` – Ohne Proxy: eine Anfrage an 127.0.0.1 geht nie ueber einen.
 
 ## Braucht
 
+- [[opencivil.programm]]
 - [[opencivil.programm.anwesenheit]]
 - [[opencivil.programm.arbeitsstand]]
+- [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.fenster]]
 - [[opencivil.programm.pfade]]
 - [[opencivil.web.dienst]]

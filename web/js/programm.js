@@ -12,7 +12,9 @@
  *
  * Im Programm liegt auch der Arbeitsstand nicht im Browser, sondern als Datei
  * (opencivil/programm/arbeitsstand.py). Hier steht, wie er hin- und
- * zurückkommt; wann, sagt ablage.js.
+ * zurückkommt; wann, sagt ablage.js. Ebenso, wie die Seite fragt und ändert,
+ * was das Programm im Menü und in Claude eingerichtet hat
+ * (opencivil/programm/einrichtung.py); wie es aussieht, sagt einrichtung.js.
  */
 
 /** Das Projektverzeichnis, von dieser Datei aus gesehen (web/js/ -> ../../). */
@@ -33,6 +35,14 @@ const RUMPF = JSON.stringify({ seite: SEITE });
 /** Eine Ablage bis zu dieser Grösse überlebt, dass die Seite geht (`keepalive`, höchstens 64 KiB). */
 const KEEPALIVE_BYTES = 60_000;
 
+/** Was das Programm beim Anmelden über sich gesagt hat -- null, solange keines die Seite zeigt. */
+let steckbrief = null;
+
+/** Ob ein Programm die Seite zeigt -- erst, wenn es sich gemeldet hat (`programmEinrichten`). */
+export function imProgramm() {
+  return steckbrief !== null;
+}
+
 /** Was das Programm über sich sagt, wenn die Seite sich meldet -- null, wo keines antwortet. */
 async function melden() {
   try {
@@ -52,7 +62,7 @@ async function melden() {
  *   keines die Seite zeigt
  */
 export async function programmEinrichten() {
-  const steckbrief = await melden();
+  steckbrief = await melden();
   if (!steckbrief) return null;
   setInterval(melden, TAKT_MS);
   // Beim Schliessen und Neuladen. Ein Beacon kommt auch noch an, wenn die
@@ -137,4 +147,29 @@ async function senden(ablage) {
   } catch (fehler) {
     console.warn('Arbeitsstand nicht abgelegt:', fehler);
   }
+}
+
+// ===========================================================================
+// Im Menü und in Claude
+// ===========================================================================
+
+/**
+ * Was das Programm im Menü und in Claude eingerichtet hat, je Eintrag in
+ * einem Satz -- `{paket: null}`, wenn es aus dem Quellcode läuft.
+ */
+export async function einrichtungLesen() {
+  const antwort = await fetch(new URL('programm/einrichtung', WURZEL), { cache: 'no-store' });
+  return antwort.json();
+}
+
+/**
+ * Trägt ein oder aus -- `{menue: true}`, `{claude: false}` -- oder sagt dem
+ * Programm, dass die Seite beim Start gefragt hat (`{gezeigt: true}`). Gibt
+ * den neuen Stand mit `meldung` zurück, was geschehen ist, sonst `fehler`.
+ */
+export async function einrichtungAendern(was) {
+  const antwort = await fetch(new URL('programm/einrichtung', WURZEL), {
+    method: 'POST', body: JSON.stringify(was),
+  });
+  return antwort.json();
 }
