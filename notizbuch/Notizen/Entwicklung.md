@@ -7,6 +7,21 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-04 · Die App für Linux
+
+Schritt 3 des Plans vom 2026-12-04, siehe [[TODO]]: das Werkzeug als App
+auf dem eigenen Rechner, mit eigenem Python und dem Zugang für Claude.
+
+- **Python kommt mit** (`werkzeug/laufzeit.py`): 3.14.10 aus
+  python-build-standalone, die schlanke Fassung ohne Angaben für einen
+  Debugger, 36.9 MB. Datei, Adresse und Prüfsumme stehen fest im Repo; der
+  Benutzer hat den Download erlaubt, einmal hier und bei jeder Freigabe auf
+  dem Linux-Rechner von GitHub. Geladen wird nur mit `holen`, in einen
+  Vorrat ausserhalb des Repos, und was die Prüfsumme nicht trifft, wird
+  gelöscht. Warum 3.14: dieselbe Fassung wie Pyodide auf der Seite (3.14.2)
+  – was hier gerechnet wird, rechnet dort gleich; der neueste Stand wegen
+  der Korrekturen dazwischen. Alle Tests laufen auch unter ihm.
+
 ## 2026-12-04 · Fassungen und Freigabe
 
 Schritt 2 des Plans vom 2026-12-04, siehe [[TODO]]: das Werkzeug hat eine

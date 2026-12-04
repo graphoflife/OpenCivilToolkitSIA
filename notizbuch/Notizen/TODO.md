@@ -30,8 +30,12 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 - [ ] 10 Claude live im offenen Fenster → **Fassung 1.3**
 
 Jeder Download braucht vorher die Erlaubnis des Benutzers, mit Datei,
-Quelle und Grösse: Python 3.14 für Linux (Schritt 3), für Windows und Mac
-(Schritt 5, geladen von den Rechnern von GitHub).
+Quelle und Grösse. Erlaubt (Benutzer, 2026-12-04): Python 3.14.10 für
+Linux aus python-build-standalone,
+`cpython-3.14.10+20261201-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz`,
+36.9 MB, einmal auf diesen Rechner und bei jeder Freigabe auf den
+Linux-Rechner von GitHub (`werkzeug/laufzeit.py`). Noch zu fragen: Python
+für Windows und Mac (Schritt 5, geladen von den Rechnern von GitHub).
 
 - [ ] **Die Seite aus dem Zweig `freigabe`,** vor der ersten Freigabe: der
       Benutzer stellt auf GitHub unter Settings → Pages → «Build and

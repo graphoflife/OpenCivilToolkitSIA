@@ -102,7 +102,10 @@ Nummer (von vor dem 2026-12-04) weiter aufgehen sollen: dann braucht der
   Befehle und die Werkzeuge im Repo. `tests/test_fassung.py` wacht über
   beides.
 - Keine fremden Pakete. Was fehlt, wird selbst geschrieben; ein Download
-  braucht die ausdrückliche Erlaubnis des Benutzers, Datei für Datei.
+  braucht die ausdrückliche Erlaubnis des Benutzers, Datei für Datei. Was
+  er erlaubt hat, steht mit Adresse und Prüfsumme in
+  `werkzeug/laufzeit.py`; eine andere Datei dort braucht eine neue
+  Erlaubnis.
 
 ## Fassung freigeben
 
