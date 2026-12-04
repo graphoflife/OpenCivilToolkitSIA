@@ -68,7 +68,13 @@ Nummer, und die Seite im Netz ändert sich nur noch mit einer Freigabe
   sich melden – alles aus dem ausgepackten Ordner: fehlt dem Paket eine
   Datei, fällt es dort auf.
 - **Ausprobieren ohne Freigabe:** eine Marke `probe-…` lässt den Ablauf
-  alles tun ausser der Freigabe.
+  alles tun ausser der Freigabe. Die erste Probe, `probe-2026-12-04` auf
+  dem Commit dieses Schritts, war grün: Quellen holen 2 s, Marke prüfen
+  2 s, alle Tests 374 s auf dem Rechner `ubuntu-24.04` von GitHub, packen
+  und ausgepackt starten 6 s, die Freigabe übersprungen. Die Marke ist
+  wieder gelöscht.
+- **Der Zweig `freigabe`** steht auf dem Stand dieses Schritts. Die Seite
+  kommt daraus, sobald der Benutzer Pages umgestellt hat ([[TODO]]).
 
 ## 2026-12-04 · Datenfassungen: alte Dateien gehen immer auf
 
