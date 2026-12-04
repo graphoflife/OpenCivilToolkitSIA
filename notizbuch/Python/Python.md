@@ -1,5 +1,5 @@
 ---
-erzeugt: d016e4b3fecd
+erzeugt: 3ad65642da73
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -229,12 +229,16 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.pfahl.uebersicht]] – was über der Nachweistabelle eines Pfahls steht.
 - [[opencivil.programm]] – das Programm auf dem eigenen Rechner.
     - [[opencivil.programm.__main__]] – startet das Programm: `python3 -m opencivil.programm`.
+    - [[opencivil.programm.aktualisieren]] – neue Fassungen des Programms holen.
     - [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
     - [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
     - [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
     - [[opencivil.programm.fenster]] – das Fenster des Programms.
+    - [[opencivil.programm.freigaben]] – welche Freigaben es auf GitHub gibt, und eine laden.
+    - [[opencivil.programm.merken]] – kleine JSON-Dateien, die sich das Programm merkt.
     - [[opencivil.programm.paketordner]] – wie das Paket des Programms aufgebaut ist.
     - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
+    - [[opencivil.programm.sperre]] – was nur einer zugleich tun darf.
     - [[opencivil.programm.starter]] – das Programm starten.
 - [[opencivil.projekt]] – Serialisierbare Beschreibung eines ganzen Projekts.
   - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.

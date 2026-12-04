@@ -7,6 +7,67 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-04 · Updates von GitHub
+
+Schritt 4 des Plans: das Programm holt neue Fassungen von GitHub, auf
+Wunsch von selbst.
+
+- **Ein Schalter mit drei Stellungen,** in den Einstellungen unter
+  «Updates» und im Fenster «Willkommen»: automatisch, nur melden, aus.
+  Vorgabe ist «nur melden»: ein laufendes Projekt soll seine Zahlen nicht
+  ändern, ohne dass man es weiss (Plan, Punkt 13). Gefragt wird beim
+  Start, höchstens einmal je Kalendertag dieses Rechners, nie beim
+  allerersten Start – dann fragt die Seite erst, wie es sein soll.
+  «Jetzt prüfen» fragt in jeder Stellung, auch bei «aus». Eine neue
+  Fassung sagt ein Fenster einmal an, mit dem, was sie neu bringt.
+- **An GitHub geht nur die Frage** nach den Freigaben, mit dem Absender
+  `OpenCivilToolkitSIA/<Fassung>`; GitHub sieht die IP-Adresse. Die Seite
+  sagt es neben dem Schalter.
+- **Was GitHub sagt, sind Daten** (`opencivil/programm/freigaben.py`):
+  eine Freigabe zählt nur mit einer Marke `v…`, nicht als Entwurf oder
+  Vorabfassung, und nur mit Zip und Prüfsummen. Die Adresse einer Datei
+  baut das Programm selbst, statt sie aus der Antwort zu nehmen; eine
+  Umleitung führt nie weg von https; jede Datei hat eine Höchstgrösse.
+  Bricht eine Verbindung ab, gibt `read` still weniger zurück – das
+  Programm merkt es an der angekündigten Länge.
+- **Holen** (`opencivil/programm/aktualisieren.py`): das Zip laden, gegen
+  seine Prüfsumme prüfen, in einen versteckten Ordner auspacken – nur
+  gewöhnliche Dateien unter `OpenCivil/`, kein `..`, keine Verknüpfung –,
+  die Nummer darin mit der Freigabe vergleichen und prüfen, ob die Fassung
+  zum Paket passt (Python und Pyodide). Erst dann bekommt der Ordner
+  seinen Namen, und `programm/aktuell` nennt ihn. Was dazwischen abbricht,
+  lässt die Fassungen im Paket, wie sie waren. Eine Sperre
+  (`programm/.holt`) hält zwei Holende auseinander.
+- **Passt eine Fassung nicht zum Paket,** braucht sie also ein neueres
+  Python oder Pyodide, sagt es die Seite mit dem Grund und dem Link zur
+  Seite der Freigaben: dann braucht es das ganze Paket.
+- **Ab dem nächsten Start:** eine Fassung läuft, bis alle Fenster zu sind.
+  Ein zweiter Start nennt dem laufenden Programm den Ordner seines Codes;
+  ist es ein anderer und dort keine Seite mehr offen – etwa in den
+  Sekunden nach dem letzten Fenster –, endet das laufende sofort, und der
+  zweite Start übernimmt (`Anwesenheit.abtreten`). Sonst öffnet es ein
+  Fenster wie bisher.
+- **Zurück:** jede Fassung im Paket lässt sich für den nächsten Start
+  wählen. «automatisch» holt nur, was neuer ist als die neueste im Paket –
+  sonst holte es die eben verlassene gleich wieder. Hat die gewählte eine
+  kleinere Datenfassung als eine andere im Paket, warnt ein Satz: was die
+  neuere schon umgeschrieben hat, öffnet die ältere nicht.
+- **Aufgeräumt wird beim Holen:** es bleiben die neue, die bisher gewählte
+  und die laufende Fassung. Die anderen gehen, wenn niemand sie sperrt
+  (`paketordner.weglegen`, statt `in_gebrauch`): erst umbenannt, dann
+  gelöscht – so sieht ein halb gelöschter Ordner nie wie eine Fassung aus.
+- **Nebenbei:** die JSON-Dateien des Programms liest und ergänzt
+  `programm/merken.py`, die Sperre steht in `programm/sperre.py`. Das
+  Paket für Linux bringt `programm/aktuell` mit: über ein altes
+  ausgepackt, startet ein neues Paket so seine eigene Fassung.
+- **Geprüft** gegen eine nachgebaute Freigabe auf diesem Rechner
+  (`tests/test_aktualisieren.py`, und im Browser in einem leeren
+  Benutzerordner). Das Python des Pakets erreicht GitHub über TLS und
+  liest die Liste der Freigaben; gegen eine echte Freigabe geht es erst
+  nach der ersten.
+
+---
+
 ## 2026-12-04 · Das Paket: jede Fassung in ihrem Ordner
 
 Vorarbeit für die Updates (Schritt 4 des Plans): ein Update legt eine
@@ -21,7 +82,7 @@ neue Fassung neben die alte, und Pyodide kommt nur mit dem ganzen Paket.
   wer einen Ordner austauscht, mischt ihm alte und neue Module.
 - **`start.py` wählt die Fassung** und hält, solange sie läuft, eine
   geteilte Sperre auf ihren Ordner; gelöscht wird nur, was niemand sperrt
-  (`paketordner.in_gebrauch`). `start.py` kommt nur mit dem ganzen Paket,
+  (heute `paketordner.weglegen`). `start.py` kommt nur mit dem ganzen Paket,
   nie mit einem Update: seine Regel steht darum zweimal, dort und in
   `paketordner.aktuelle`, und `tests/test_paketordner.py` hält beide
   gleich.

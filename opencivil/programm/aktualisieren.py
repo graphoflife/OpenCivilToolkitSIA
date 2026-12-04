@@ -1,0 +1,535 @@
+"""
+opencivil/programm/aktualisieren.py -- neue Fassungen des Programms holen.
+
+VERANTWORTUNG:
+Was die Einstellungen unter «Updates» zeigen und tun
+(``web/js/aktualisierung.js``): fragen, ob es auf GitHub eine neuere
+Fassung gibt (:mod:`~opencivil.programm.freigaben`), sie holen und ins
+Paket legen (:meth:`Aktualisierung.holen`), und waehlen, welche Fassung
+beim naechsten Start laeuft (:meth:`Aktualisierung.waehlen`). Nur aus dem
+Paket (:func:`~opencivil.programm.paketordner.paket`): aus dem Quellcode
+kommt Neues mit «git pull».
+
+WIE OFT:
+Der Schalter «Updates» hat drei Stellungen (:data:`MODI`): «automatisch»
+holt eine neue Fassung von selbst, «melden» sagt sie einmal an, «aus»
+fragt GitHub nie. Gefragt wird, wenn die Seite startet, hoechstens einmal
+am Tag -- nicht beim allerersten Start, an dem sie erst fragt, wie es sein
+soll --, und wann immer jemand «Jetzt pruefen» klickt.
+
+EINE FASSUNG HOLEN:
+Erst die Pruefsummen der Freigabe, dann ihr Zip, mit einer Obergrenze.
+Stimmt seine Pruefsumme, kommt es in einen Ordner neben den Fassungen, der
+keine ist (``.neu-1.2``): nur Dateien, nur unter «OpenCivil/», nichts
+hinaus (:func:`auspacken`). Nennt sein ``fassung.json`` die Fassung der
+Marke und passt es zum Paket -- dasselbe Python, dasselbe Pyodide
+(:func:`unpassend`) --, bekommt der Ordner den Namen der Fassung, und
+``programm/aktuell`` nennt sie: sie gilt ab dem naechsten Start. Die vorige
+bleibt bis zum naechsten Update; was aelter ist und nicht laeuft, geht weg
+(:func:`~opencivil.programm.paketordner.weglegen`). Bricht etwas ab, laeuft
+alles weiter wie zuvor; was halb daliegt, raeumt das naechste Holen weg.
+Passt eine Fassung nicht zum Paket, merkt sich das Programm das: es laedt
+sie nicht jeden Tag neu, und die Seite sagt, dass es das ganze Paket neu
+braucht.
+
+ZURUECK:
+Jede Fassung, die im Paket liegt, laesst sich fuer den naechsten Start
+waehlen. Von selbst holt das Programm danach nur, was neuer ist als die
+neueste im Paket: wer zurueckgeht, bleibt dort, bis eine neuere kommt.
+
+WAS ES SICH MERKT:
+Die Stellung des Schalters steht in den Einstellungen des Programms
+(:data:`~opencivil.programm.pfade.EINSTELLUNGEN`), was GitHub zuletzt
+gesagt hat, wann, und welche Fassung schon angesagt ist, im Zustand
+(:data:`ZUSTAND`). Ohne ihn fragte jeder Start von neuem.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import shutil
+import stat
+import threading
+import zipfile
+from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path, PurePosixPath
+from typing import Any, Callable, Dict, List, Optional
+
+from opencivil import fassung
+from opencivil.core.sprache import satzanfang
+from opencivil.programm import merken, pfade
+from opencivil.programm.freigaben import (
+    GITHUB, Freigabe, FreigabeFehler, Quelle, freigaben, laden, text,
+)
+from opencivil.programm.paketordner import (
+    AKTUELL, BRAUCHT, MITGEBRACHT, OBEN, PROGRAMM, SUMMEN, ZIP, aktuelle, fassungen, ordnername,
+    weglegen,
+)
+from opencivil.programm.sperre import sperren
+from opencivil.projekt.datei import DateiFehler, schreiben
+from opencivil.web.dienst import Antwort
+from opencivil.web.umschlag import fehlerdaten
+
+#: Die Stellungen des Schalters «Updates», und welche gilt, bis jemand waehlt.
+MODI = ("automatisch", "melden", "aus")
+VORGABE = "melden"
+
+#: Was sich das Programm ueber die Freigaben merkt, im Zustandsordner.
+ZUSTAND = "aktualisierung.json"
+
+#: Wer gerade eine Fassung holt, haelt diese Datei unter ``programm/`` gesperrt.
+HOLT = ".holt"
+
+#: So gross duerfen Zip und Pruefsummen hoechstens sein, so gross das Programm ausgepackt.
+ZIP_BYTES = 200_000_000
+SUMMEN_BYTES = 100_000
+AUSGEPACKT_BYTES = 1_000_000_000
+
+#: So viele Freigaben merkt sich das Programm, die neuesten.
+GEMERKT = 10
+
+
+class AktualisierungsFehler(Exception):
+    """Eine Fassung laesst sich nicht holen oder waehlen -- mit dem Satz, der sagt, warum."""
+
+
+def _jetzt() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class Aktualisierung:
+    """
+    Die Updates des Pakets in ``paket``: die Stellung des Schalters steht in
+    ``einstellungen``, was GitHub gesagt hat, in ``zustand``. Die Orte nach
+    XDG gibt :meth:`fuer`; ein Test nimmt leere Ordner, eine nachgebaute
+    :class:`~opencivil.programm.freigaben.Quelle` und eine Uhr, die er
+    stellt. ``laeuft`` ist die Fassung dieses Prozesses.
+    """
+
+    def __init__(self, paket: Path, einstellungen: Path, zustand: Path, *,
+                 quelle: Quelle = GITHUB, laeuft: Optional[str] = None,
+                 uhr: Callable[[], datetime] = _jetzt) -> None:
+        self.paket, self.einstellungen, self.zustand = paket, einstellungen, zustand
+        self.quelle, self.uhr = quelle, uhr
+        self.laeuft = laeuft or ordnername(fassung.FASSUNG)
+        #: Die Fassung, die eben im Hintergrund kommt (:meth:`_im_hintergrund`).
+        self._laedt: Optional[str] = None
+        self._schloss = threading.Lock()
+
+    @classmethod
+    def fuer(cls, paket: Path) -> "Aktualisierung":
+        return cls(paket, einstellungen=pfade.einstellungen() / pfade.EINSTELLUNGEN,
+                   zustand=pfade.zustand() / ZUSTAND)
+
+    @property
+    def programm(self) -> Path:
+        return self.paket / PROGRAMM
+
+    # -- Wege des Programms ---------------------------------------------------
+
+    def zeigen(self, _rumpf: Any = None) -> Antwort:
+        """Welche Fassung laeuft und startet, was GitHub gesagt hat, was neu ist (:meth:`stand`)."""
+        return Antwort(self.stand())
+
+    def aendern(self, rumpf: Any) -> Antwort:
+        """
+        Eines von: ``{"modus": "automatisch"}`` stellt den Schalter;
+        ``{"pruefen": true}`` fragt GitHub jetzt, ``{"beim_start": true}``
+        nur, wenn es faellig ist; ``{"holen": "1.2"}`` holt eine Fassung,
+        ``{"waehlen": "1.1"}`` waehlt eine fuer den naechsten Start;
+        ``{"angesagt": "1.2"}`` haelt fest, dass die Seite sie angesagt hat.
+        Die Antwort ist der neue Stand, dazu in ``meldung``, was geschehen ist.
+        """
+        taten = {"modus": (lambda w: w in MODI, self._modus),
+                 "pruefen": (lambda w: w is True, self._pruefen),
+                 "beim_start": (lambda w: w is True, self._beim_start),
+                 "holen": (_ist_nummer, self.holen),
+                 "waehlen": (_ist_nummer, self.waehlen),
+                 "angesagt": (_ist_nummer, self._angesagt)}
+        was, wert = next(iter(rumpf.items())) if isinstance(rumpf, dict) and len(rumpf) == 1 else ("", None)
+        if was not in taten or not taten[was][0](wert):
+            return Antwort(fehlerdaten(
+                "Erwartet ist eines von «modus» mit «automatisch», «melden» oder «aus», "
+                "«pruefen» oder «beim_start» mit true, «holen», «waehlen» oder «angesagt» "
+                "mit der Nummer einer Fassung."), 400)
+        try:
+            meldung = taten[was][1](wert)
+        except (AktualisierungsFehler, DateiFehler, FreigabeFehler) as fehler:
+            return Antwort(fehlerdaten(str(fehler)), 409)
+        return Antwort({**self.stand(), "meldung": meldung})
+
+    def stand(self) -> Dict[str, Any]:
+        """
+        Fuer die Seite: der Schalter (``modus``), welche Fassung laeuft und
+        welche beim naechsten Start (``laeuft``, ``startet``), welche im
+        Paket liegen, mit ihrem Namen (``fassungen``), was die neueren bringen, von der
+        neuesten an (``neu``), welche sich holen laesst (``holen``) und
+        welche eben kommt (``laedt``), in Saetzen, wie es steht (``saetze``),
+        ob es das ganze Paket neu braucht (``paket_neu``) und welche Fassung
+        die Seite beim Start einmal ansagt (``ansagen``).
+        """
+        with self._schloss:
+            gemerkt = merken.lesen(self.zustand)
+            laedt = self._laedt
+        modus = self.modus()
+        startet = aktuelle(self.paket)
+        neuere = self._neuere(gemerkt)
+        grund = self._unpassend(gemerkt, neuere)
+        neueste = neuere[0].fassung if neuere else None
+        ansagen = None
+        if (neueste and modus != "aus" and gemerkt.get("angesagt") != neueste
+                and (grund or modus == "melden")):
+            ansagen = neueste
+        saetze = [f"Es läuft {_genannt(self.laeuft)}." if startet in (None, self.laeuft) else
+                  f"Es läuft {_genannt(self.laeuft)}; beim nächsten Start {_genannt(startet)}."]
+        saetze.append(self._github_satz(gemerkt, neueste, grund, laedt))
+        return {
+            "paket": str(self.paket),
+            "modus": modus,
+            "laeuft": self.laeuft,
+            "startet": startet,
+            "fassungen": [{"fassung": name, "name": satzanfang(_genannt(name))}
+                          for name in fassungen(self.paket)],
+            "neu": [{"fassung": f.fassung, "saetze": list(f.neu)} for f in neuere],
+            "holen": neueste if grund is None and laedt is None else None,
+            "laedt": laedt,
+            "saetze": saetze,
+            "paket_neu": grund is not None,
+            "freigaben": fassung.FREIGABEN,
+            "ansagen": ansagen,
+        }
+
+    def modus(self) -> str:
+        """Die Stellung des Schalters «Updates»."""
+        modus = merken.lesen(self.einstellungen).get("updates")
+        return modus if modus in MODI else VORGABE
+
+    # -- Fragen --------------------------------------------------------------
+
+    def pruefen(self) -> None:
+        """Fragt GitHub nach den Freigaben und merkt sich die Antwort -- oder, dass keine kam."""
+        wann = self.uhr().isoformat(timespec="seconds")
+        try:
+            gefunden = freigaben(self.quelle)
+        except FreigabeFehler as fehler:
+            self._merken(geprueft=wann, fehler=str(fehler))
+            return
+        self._merken(geprueft=wann, fehler=None,
+                     freigaben=[asdict(f) for f in gefunden[:GEMERKT]])
+
+    def _pruefen(self, _wert: bool) -> str:
+        self.pruefen()
+        return ""
+
+    def _beim_start(self, _wert: bool) -> str:
+        """Wenn die Seite startet: fragen, wenn es faellig ist, und bei «automatisch» holen."""
+        modus = self.modus()
+        if modus != "aus" and self._faellig():
+            self.pruefen()
+        if modus == "automatisch":
+            self._im_hintergrund()
+        return ""
+
+    def _faellig(self) -> bool:
+        """Ob heute noch nicht gefragt ist -- nach der Uhr dieses Rechners."""
+        geprueft = _zeit(merken.lesen(self.zustand).get("geprueft"))
+        return geprueft is None or geprueft.astimezone().date() != self.uhr().astimezone().date()
+
+    def _modus(self, modus: str) -> str:
+        merken.ergaenzen(self.einstellungen, updates=modus)
+        if modus == "automatisch":
+            self._im_hintergrund()
+        return ""
+
+    def _angesagt(self, nummer: str) -> str:
+        self._merken(angesagt=nummer)
+        return ""
+
+    # -- Holen ---------------------------------------------------------------
+
+    def holen(self, nummer: str) -> str:
+        """
+        Holt die Fassung ``nummer`` ins Paket und waehlt sie fuer den
+        naechsten Start; liegt sie schon dort, waehlt es sie nur. Gibt in
+        einem Satz zurueck, was geschehen ist.
+        """
+        if nummer in fassungen(self.paket):
+            return self.waehlen(nummer)
+        freigabe = next((f for f in _gemerkte(merken.lesen(self.zustand)) if f.fassung == nummer),
+                        None)
+        if freigabe is None:
+            raise AktualisierungsFehler(f"Von einer Fassung {nummer} weiss das Programm nichts – "
+                                        f"zuerst «Jetzt prüfen».")
+        sperre = sperren(self.programm / HOLT)
+        if sperre is None:
+            raise AktualisierungsFehler("Eben holt schon jemand eine Fassung – gleich nochmals.")
+        with sperre:
+            # Was ein Abbruch halb liegen liess -- nur, wer holt, legt es an.
+            for muster in (".laden-*", ".neu-*", ".weg-*"):
+                for rest in self.programm.glob(muster):
+                    _loeschen(rest)
+            vorher = aktuelle(self.paket)
+            self._ins_paket(freigabe)
+        for name in fassungen(self.paket):
+            if name not in (nummer, vorher, self.laeuft):
+                weglegen(self.programm / name)
+        return (f"{satzanfang(_genannt(nummer))} ist geholt. Sie läuft, sobald das Programm neu "
+                f"startet: alle seine Fenster schliessen und es wieder öffnen.")
+
+    def _ins_paket(self, freigabe: Freigabe) -> None:
+        """Laedt, prueft und packt die Fassung aus, gibt ihr den Namen und waehlt sie."""
+        nummer = freigabe.fassung
+        zip_pfad = self.programm / f".laden-{nummer}.zip"
+        neu = self.programm / f".neu-{nummer}"
+        try:
+            summen = text(self.quelle.datei(freigabe.marke, SUMMEN), SUMMEN_BYTES)
+            with open(zip_pfad, "wb") as senke:
+                summe = laden(self.quelle.datei(freigabe.marke, ZIP), senke, ZIP_BYTES)
+            if summe != _summe(summen, ZIP):
+                raise AktualisierungsFehler(
+                    f"Das Programm der Fassung {nummer} kam anders an, als seine Prüfsumme sagt "
+                    f"– nichts geändert. Später nochmals.")
+            braucht = auspacken(zip_pfad, neu)
+            if braucht.get("fassung") != nummer:
+                raise AktualisierungsFehler(f"Im Zip der Fassung {nummer} liegt nicht Fassung "
+                                            f"{nummer} – nichts geändert.")
+            mitgebracht = merken.lesen(self.paket / MITGEBRACHT)
+            grund = unpassend(braucht, mitgebracht)
+            if grund is not None:
+                self._merken(unpassend={"fassung": nummer, "paket": mitgebracht, "grund": grund})
+                raise AktualisierungsFehler(f"{satzanfang(_genannt(nummer))} braucht ein neues "
+                                            f"Paket: {grund}.")
+            ziel = self.programm / nummer
+            if ziel.exists() and not weglegen(ziel):    # halb, sonst stuende sie in fassungen()
+                raise AktualisierungsFehler(f"{ziel} liegt im Weg und lässt sich nicht löschen.")
+            os.rename(neu, ziel)
+        except OSError as fehler:
+            raise AktualisierungsFehler(f"{satzanfang(_genannt(nummer))} lässt sich nicht ins "
+                                        f"Paket legen: {fehler.strerror or fehler}.") from None
+        finally:
+            _loeschen(zip_pfad)
+            _loeschen(neu)
+        schreiben(self.programm / AKTUELL, nummer + "\n")
+
+    def _im_hintergrund(self) -> None:
+        """Holt bei «automatisch» die neueste Fassung, die sich holen laesst, in einem eigenen Faden."""
+        nummer = self.stand()["holen"]
+        with self._schloss:
+            if nummer is None or self._laedt is not None:
+                return
+            self._laedt = nummer
+        threading.Thread(target=self._still_holen, args=(nummer,), daemon=True).start()
+
+    def _still_holen(self, nummer: str) -> None:
+        """Was dabei schiefgeht, steht im Protokoll; der naechste Start versucht es wieder."""
+        try:
+            print(self.holen(nummer), flush=True)
+        except (AktualisierungsFehler, DateiFehler, FreigabeFehler) as fehler:
+            print(f"Fassung {nummer} kam nicht: {fehler}", flush=True)
+        finally:
+            with self._schloss:
+                self._laedt = None
+
+    # -- Waehlen -------------------------------------------------------------
+
+    def waehlen(self, nummer: str) -> str:
+        """
+        Waehlt eine Fassung im Paket fuer den naechsten Start. Kennt sie eine
+        aeltere Datenfassung als eine andere im Paket, sagt der Satz, was das
+        fuer gespeicherte Dateien heisst.
+        """
+        vorhanden = fassungen(self.paket)
+        if nummer not in vorhanden:
+            raise AktualisierungsFehler(f"{satzanfang(_genannt(nummer))} liegt nicht im Paket.")
+        schreiben(self.programm / AKTUELL, nummer + "\n")
+        satz = f"Beim nächsten Start läuft {_genannt(nummer)}."
+        datenfassungen = {name: merken.lesen(self.programm / name / BRAUCHT).get("datenfassung")
+                          for name in vorhanden}
+        eigene = datenfassungen[nummer]
+        hoechste = max((d for d in datenfassungen.values() if isinstance(d, int)), default=None)
+        if isinstance(eigene, int) and hoechste is not None and eigene < hoechste:
+            satz += (f" Sie kennt Datenfassung {eigene}: was eine neuere Fassung schon in "
+                     f"Datenfassung {hoechste} gespeichert hat, öffnet sie nicht. Eine Datei, "
+                     f"die beim Umschreiben daneben gesichert wurde, schon.")
+        return satz
+
+    # -- Was das Programm sich merkt -----------------------------------------
+
+    def _merken(self, **werte: Any) -> None:
+        with self._schloss:
+            merken.ergaenzen(self.zustand, **werte)
+
+    def _neuere(self, gemerkt: Dict[str, Any]) -> List[Freigabe]:
+        """Die Freigaben, die neuer sind als die neueste Fassung im Paket, die neueste zuerst."""
+        vorhanden = fassungen(self.paket)
+        grenze = fassung.zahlen(vorhanden[-1]) if vorhanden else (-1, -1, -1)
+        return [f for f in _gemerkte(gemerkt) if fassung.zahlen(f.fassung) > grenze]
+
+    def _unpassend(self, gemerkt: Dict[str, Any], neuere: List[Freigabe]) -> Optional[str]:
+        """Warum die neueste nicht zum Paket passt -- wenn das Holen es so gesagt hat, mit diesem Paket."""
+        unpassend = gemerkt.get("unpassend")
+        if (not neuere or not isinstance(unpassend, dict)
+                or unpassend.get("fassung") != neuere[0].fassung
+                or unpassend.get("paket") != merken.lesen(self.paket / MITGEBRACHT)
+                or not isinstance(unpassend.get("grund"), str)):
+            return None
+        return unpassend["grund"]
+
+    def _github_satz(self, gemerkt: Dict[str, Any], neueste: Optional[str],
+                     grund: Optional[str], laedt: Optional[str]) -> str:
+        """
+        Was GitHub zuletzt gesagt hat, in einem Satz. Wann es fragt, sagt die
+        Seite beim Schalter.
+        """
+        if laedt is not None:
+            return f"{satzanfang(_genannt(laedt))} wird eben geholt …"
+        if grund is not None:
+            return (f"{satzanfang(_genannt(neueste))} ist da, braucht aber ein neues Paket: "
+                    f"{grund}. Das ganze Paket neu laden, von der Seite der Freigaben.")
+        geprueft = _zeit(gemerkt.get("geprueft"))
+        if geprueft is None:
+            return "Noch nicht nach neuen Fassungen gefragt."
+        wann = f"Gefragt {_wann(geprueft, self.uhr())}"
+        if isinstance(gemerkt.get("fehler"), str):
+            return f"{wann} – {gemerkt['fehler']}"
+        if neueste is not None:
+            return f"{wann}: {_genannt(neueste)} ist da."
+        bekannt = _gemerkte(gemerkt)
+        if not bekannt:
+            return f"{wann}: noch keine Fassung freigegeben."
+        return f"{wann}: {_genannt(bekannt[0].fassung)} ist die neueste."
+
+
+# ===========================================================================
+# Das Zip einer Fassung
+# ===========================================================================
+
+
+def auspacken(zip_pfad: Path, ziel: Path) -> Dict[str, Any]:
+    """
+    Packt das Programm im Zip nach ``ziel`` aus und gibt zurueck, was es
+    braucht (``fassung.json``). Nur gewoehnliche Dateien unter
+    :data:`~opencivil.programm.paketordner.OBEN` kommen heraus, keine
+    Verknuepfung, kein Pfad hinaus; was anderes darin liegt, bricht ab.
+    """
+    try:
+        archiv = zipfile.ZipFile(zip_pfad)
+    except zipfile.BadZipFile:
+        raise AktualisierungsFehler("Das Zip des Programms ist beschädigt.") from None
+    with archiv:
+        eintraege = archiv.infolist()
+        if sum(e.file_size for e in eintraege) > AUSGEPACKT_BYTES:
+            raise AktualisierungsFehler("Das Programm wäre ausgepackt grösser als erwartet.")
+        ziel.mkdir()
+        for eintrag in eintraege:
+            teile = _im_programm(eintrag)
+            if eintrag.is_dir() or not teile:
+                continue
+            pfad = ziel.joinpath(*teile)
+            try:
+                pfad.parent.mkdir(parents=True, exist_ok=True)
+                with archiv.open(eintrag) as quelle, open(pfad, "xb") as senke:
+                    shutil.copyfileobj(quelle, senke)
+            except (zipfile.BadZipFile, EOFError, FileExistsError, NotADirectoryError):
+                raise AktualisierungsFehler(f"Das Zip des Programms ist beschädigt, bei "
+                                            f"«{eintrag.filename}».") from None
+    if not (ziel / "opencivil").is_dir():
+        raise AktualisierungsFehler("Im Zip liegt kein Programm.")
+    return merken.lesen(ziel / BRAUCHT)
+
+
+def _im_programm(eintrag: zipfile.ZipInfo) -> tuple:
+    """Wohin ein Eintrag des Zips gehoert, unter :data:`OBEN` -- oder es bricht ab."""
+    name = eintrag.filename
+    teile = PurePosixPath(name).parts
+    art = stat.S_IFMT(eintrag.external_attr >> 16)
+    if (name.startswith("/") or "\\" in name or not teile or teile[0] != OBEN
+            or any(t == ".." or ":" in t for t in teile)
+            or art not in (0, stat.S_IFREG, stat.S_IFDIR)):
+        raise AktualisierungsFehler(f"Im Zip liegt etwas, das nicht ins Programm gehört: «{name}».")
+    return teile[1:]
+
+
+def unpassend(braucht: Dict[str, Any], mitgebracht: Dict[str, Any]) -> Optional[str]:
+    """
+    Warum eine Fassung, die ``braucht``, nicht zum Paket passt, das
+    ``mitgebracht`` hat -- ``None``, wo sie passt: dasselbe Python bis auf
+    die letzte Zahl, dasselbe Pyodide.
+    """
+    python = ".".join(str(mitgebracht.get("python", "")).split(".")[:2])
+    if braucht.get("python") != python:
+        return (f"sie rechnet mit Python {braucht.get('python')}, im Paket ist "
+                f"{f'Python {python}' if python else 'keines genannt'}")
+    if braucht.get("pyodide") != mitgebracht.get("pyodide"):
+        return "sie braucht für die App «Python» ein anderes Pyodide, als im Paket liegt"
+    return None
+
+
+def _summe(summen: str, name: str) -> str:
+    """Die Pruefsumme von ``name`` in einer Liste, wie ``sha256sum`` sie schreibt."""
+    for zeile in summen.splitlines():
+        teile = zeile.split()
+        if len(teile) == 2 and teile[1].lstrip("*") == name and re.fullmatch(r"[0-9a-f]{64}", teile[0]):
+            return teile[0]
+    raise AktualisierungsFehler(f"In «{SUMMEN}» fehlt die Prüfsumme von «{name}».")
+
+
+def _loeschen(pfad: Path) -> None:
+    if pfad.is_dir() and not pfad.is_symlink():
+        shutil.rmtree(pfad, ignore_errors=True)
+    else:
+        pfad.unlink(missing_ok=True)
+
+
+# ===========================================================================
+# Was das Programm sich merkt, gelesen
+# ===========================================================================
+
+
+def _gemerkte(gemerkt: Dict[str, Any]) -> List[Freigabe]:
+    """Die Freigaben, die sich das Programm gemerkt hat, die neueste zuerst -- was nicht taugt, nicht."""
+    gefunden = []
+    liste = gemerkt.get("freigaben")
+    for eintrag in liste if isinstance(liste, list) else ():
+        neu = eintrag.get("neu") if isinstance(eintrag, dict) else None
+        if not isinstance(neu, list) or not all(isinstance(s, str) for s in neu):
+            continue
+        try:
+            freigabe = Freigabe(eintrag["fassung"], eintrag["marke"], tuple(neu))
+            if fassung.marke(freigabe.fassung) != freigabe.marke:
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        gefunden.append(freigabe)
+    return sorted(gefunden, key=lambda f: fassung.zahlen(f.fassung), reverse=True)
+
+
+def _ist_nummer(wert: Any) -> bool:
+    try:
+        return isinstance(wert, str) and bool(fassung.zahlen(wert))
+    except ValueError:
+        return False
+
+
+def _zeit(wert: Any) -> Optional[datetime]:
+    """Eine Zeit, wie das Programm sie ablegt -- ``None``, wo keine taugt."""
+    try:
+        zeit = datetime.fromisoformat(wert) if isinstance(wert, str) else None
+    except ValueError:
+        return None
+    return zeit if zeit is not None and zeit.tzinfo is not None else None
+
+
+def _wann(zeit: datetime, jetzt: datetime) -> str:
+    """«heute um 10:05», sonst «am 4.12.2026 um 10:05» -- in der Zeit dieses Rechners."""
+    hier = zeit.astimezone()
+    if hier.date() == jetzt.astimezone().date():
+        return f"heute um {hier:%H:%M}"
+    return f"am {hier.day}.{hier.month}.{hier.year} um {hier:%H:%M}"
+
+
+def _genannt(nummer: str) -> str:
+    """«Fassung 1.2» -- die ohne Nummer, von vor der ersten Freigabe, in Worten."""
+    return "die Fassung von vor der ersten Freigabe" if nummer == ordnername(None) else f"Fassung {nummer}"

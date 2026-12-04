@@ -140,16 +140,22 @@ dialog.dialogfenster .fenster-kopf { top: 0; }
    Titel, was er bewirkt, darunter seine Knöpfe. */
 .einstellungen h3 { margin: 0 0 6px; font-size: 13px; }
 .einstellungen h3:not(:first-child) { margin-top: 18px; }
-.einstellungen p { margin: 0 0 10px; font-size: 13px; }
+/* Ein Pfad, auch in einer Meldung, bricht in Handybreite um. */
+.einstellungen p { margin: 0 0 10px; font-size: 13px; overflow-wrap: anywhere; }
 .einstellungen-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Das Programm im Menü und in Claude (einrichtung.js): je Eintrag sein Titel
-   und Schalter in einer Zeile, darunter, wie er steht, und was der letzte
-   Klick bewirkt hat; zuletzt die Zeile für Claude Code zum Kopieren. */
+/* Das Programm im Menü und in Claude (einrichtung.js), neue Fassungen
+   (aktualisierung.js): je Eintrag sein Titel und Schalter in einer Zeile,
+   darunter, wie er steht, und was der letzte Klick bewirkt hat; zuletzt die
+   Zeile für Claude Code zum Kopieren. Bleibt dem Titel neben dem Schalter
+   kein Platz, etwa in Handybreite bei drei Stellungen, steht der Schalter
+   darunter, rechts wie sonst. */
 .einrichtung-eintrag {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px;
+  display: flex; flex-wrap: wrap; gap: 4px 10px;
   align-items: center; margin: 0 0 12px; font-size: 13px;
 }
-.einrichtung-eintrag p { grid-column: 1 / -1; margin: 0; color: var(--schrift-matt); }
+.einrichtung-eintrag > span { flex: 1 1 8em; }
+.einrichtung-eintrag > .schalter { margin-left: auto; }
+.einrichtung-eintrag p { flex: 1 0 100%; margin: 0; color: var(--schrift-matt); }
 .einrichtung p.einrichtung-meldung { color: var(--schrift); }
 .einrichtung p.einrichtung-falsch { color: var(--schlecht); }
 .einrichtung-zeile { display: flex; gap: 8px; align-items: center; margin: 0 0 10px; }
@@ -157,6 +163,10 @@ dialog.dialogfenster .fenster-kopf { top: 0; }
   flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 12px;
   padding: 4px 6px; border-radius: 4px; background: var(--flaeche-2);
 }
+/* Neue Fassungen (aktualisierung.js): je neuere, was sie bringt. */
+.aktualisierung-neu p { margin: 0 0 4px; }
+.aktualisierung-neu ul { margin: 0 0 10px; padding-left: 20px; font-size: 13px; line-height: 1.5; }
+.aktualisierung .einstellungen-knoepfe { margin: 0 0 12px; }
 /* Der Haftungsausschluss, beim ersten Öffnen und unter «Über» (haftung.js). */
 dialog.dialogfenster.haftung { width: min(560px, calc(100vw - 24px)); }
 .haftung h3 { margin: 14px 0 6px; font-size: 13px; }

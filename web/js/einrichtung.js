@@ -3,7 +3,8 @@
  *
  * Nur im Programm (programm.js): ein Abschnitt der Einstellungen, und beim
  * ersten Start aus dem Paket einmal von selbst ein Fenster «Willkommen» mit
- * demselben Abschnitt. Was eingerichtet ist und was ein Klick bewirkt hat,
+ * demselben Abschnitt, dazu der Schalter für neue Fassungen
+ * (aktualisierung.js). Was eingerichtet ist und was ein Klick bewirkt hat,
  * sagt das Programm in Sätzen (opencivil/programm/einrichtung.py); hier
  * steht nur, wie es aussieht. Ein Klick wirkt sofort -- auch im Fenster
  * «Willkommen» gibt es nichts, was erst «Fertig» täte.
@@ -13,7 +14,8 @@ import { el, melden } from './dom.js';
 import { dialogFenster } from './fenster.js';
 import { zweiSchalter } from './bausteine.js';
 import { kopiereText } from './mathe.js';
-import { einrichtungAendern, einrichtungLesen } from './programm.js';
+import { programmAendern, programmLesen } from './programm.js';
+import { aktualisierungAnbieten, aktualisierungWahl } from './aktualisierung.js';
 
 /** Die Einträge, in dieser Reihenfolge, mit dem, was ihr Schalter wählt. */
 const EINTRAEGE = [
@@ -27,7 +29,7 @@ const EINTRAEGE = [
  */
 export function einrichtungAbschnitt() {
   const platz = el('div.einrichtung', {}, [el('p', { text: 'Frage das Programm …' })]);
-  einrichtungLesen().then((stand) => zeigen(platz, stand)).catch((fehler) => {
+  programmLesen('einrichtung').then((stand) => zeigen(platz, stand)).catch((fehler) => {
     platz.replaceChildren(el('p.einrichtung-falsch', {
       text: `Das Programm antwortet nicht: ${fehler.message}`,
     }));
@@ -37,21 +39,25 @@ export function einrichtungAbschnitt() {
 
 /**
  * Beim Start im Programm aus seinem Paket: hat es noch nie gefragt, das
- * Fenster «Willkommen»; hat es seine Einträge nachgezogen, weil das Paket
- * umgezogen ist, sagt es das. Beides einmal -- das Programm merkt sich, dass
- * es gezeigt ist -- und erst, wenn `bestaetigt` erfüllt ist, der
- * Haftungsausschluss also bestätigt.
+ * Fenster «Willkommen», mit dem Menü, Claude und den neuen Fassungen; hat
+ * es seine Einträge nachgezogen, weil das Paket umgezogen ist, sagt es das.
+ * Beides einmal -- das Programm merkt sich, dass es gezeigt ist -- und erst,
+ * wenn `bestaetigt` erfüllt ist, der Haftungsausschluss also bestätigt.
+ * Erst wer gefragt ist, wie neue Fassungen kommen sollen, bekommt sie
+ * angesagt (aktualisierung.js).
  */
 export async function einrichtungAnbieten(bestaetigt) {
   let stand;
   try {
-    stand = await einrichtungLesen();
+    stand = await programmLesen('einrichtung');
   } catch {
     return;
   }
-  if (!stand.paket || (stand.gefragt && !stand.nachgezogen.length)) return;
+  if (!stand.paket) return;
+  if (stand.gefragt) aktualisierungAnbieten(bestaetigt);
+  if (stand.gefragt && !stand.nachgezogen.length) return;
   await bestaetigt;
-  einrichtungAendern({ gezeigt: true });
+  programmAendern('einrichtung', { gezeigt: true });
   if (!stand.gefragt) {
     dialogFenster({
       titel: 'Willkommen',
@@ -66,6 +72,7 @@ export async function einrichtungAnbieten(bestaetigt) {
               + 'sofort; ändern lässt es sich jederzeit unter Einstellungen, beim Zahnrad oben rechts.',
           }),
           platz,
+          aktualisierungWahl(),
           el('div.einstellungen-knoepfe', {}, [el('button.knopf.knopf-haupt', {
             type: 'button', text: 'Fertig', on: { click: schliessen },
           })]),
@@ -131,14 +138,14 @@ function zeigen(platz, stand, meldung = null) {
 async function umschalten(platz, name, an) {
   let antwort;
   try {
-    antwort = await einrichtungAendern({ [name]: an });
+    antwort = await programmAendern('einrichtung', { [name]: an });
   } catch (fehler) {
     antwort = { fehler: `Das Programm antwortet nicht: ${fehler.message}` };
   }
   if (antwort.fehler) {
     let stand;
     try {
-      stand = await einrichtungLesen();
+      stand = await programmLesen('einrichtung');
     } catch {
       platz.replaceChildren(el('p.einrichtung-falsch', { text: antwort.fehler }));
       return;

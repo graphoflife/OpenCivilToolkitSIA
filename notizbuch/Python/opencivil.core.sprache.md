@@ -1,5 +1,5 @@
 ---
-erzeugt: 2698de581b74
+erzeugt: 0c2d38331274
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,8 @@ Der Satzteil mit grossem Anfang: «an der Stufe von …» – «An der Stufe von
 - [[opencivil.mauerwerk.pruefen]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.nachweis.qa_verbund_werte]]
+- [[opencivil.programm.aktualisieren]]
+- [[opencivil.programm.freigaben]]
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.frueher]]

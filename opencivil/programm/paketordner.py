@@ -19,7 +19,7 @@ hier aus gelesen::
         aktuell                  welche startet (:data:`AKTUELL`)
 
 Python und Pyodide kommen nur mit dem ganzen Paket, ein Update bringt nur
-eine Fassung des Programms (Benutzer, 2026-12-04: 5 statt 20 MB). Was eine
+eine Fassung des Programms (Benutzer, 2026-12-04): knapp 7 statt 20 MB. Was eine
 Fassung braucht, steht in ihrem ``fassung.json``; was das Paket
 mitbringt, in ``paket.json`` daneben -- passt beides nicht, braucht es das
 ganze Paket neu.
@@ -34,21 +34,27 @@ ausgepackt irgendwo liegt.
 
 WAS LAEUFT:
 ``start.py`` haelt, solange eine Fassung laeuft, eine geteilte Sperre auf
-ihren Ordner. Wer eine Fassung loeschen will, fragt :func:`in_gebrauch`:
-ein Prozess, der laeuft, laedt seine Module erst, wenn er sie braucht, und
-faende sie sonst nicht mehr -- Claude Desktop haelt den Zugang fuer MCP
-tagelang offen.
+ihren Ordner. Geloescht wird eine Fassung nur mit :func:`weglegen`, und nur,
+wenn niemand sie haelt: ein Prozess, der laeuft, laedt seine Module erst,
+wenn er sie braucht, und faende sie sonst nicht mehr -- Claude Desktop haelt
+den Zugang fuer MCP tagelang offen.
 """
 
 from __future__ import annotations
 
 import fcntl
-import json
 import os
+import shutil
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 
 from opencivil import fassung
+
+#: Was eine Freigabe zum Holen hat: das Programm als Zip -- das Update -- und
+#: die Pruefsummen daneben. Im Zip wie im Paket liegt alles in :data:`OBEN`.
+ZIP = "OpenCivil-Programm.zip"
+SUMMEN = "SHA256SUMS"
+OBEN = "OpenCivil"
 
 #: Die beiden Starter des Pakets, das Zeichen fuer das Menue und der Ordner der Fassungen.
 STARTER = "OpenCivil"
@@ -123,32 +129,29 @@ def aktuelle(paket: Path) -> Optional[str]:
     return vorhanden[-1] if vorhanden else None
 
 
-def in_gebrauch(ordner: Path) -> bool:
+def weglegen(ordner: Path) -> bool:
     """
-    Ob ein Prozess die Fassung in ``ordner`` laufen laesst -- er haelt dann
-    die geteilte Sperre, die ``start.py`` nimmt. Ein Ordner, den es nicht
-    gibt, ist es nicht.
+    Loescht die Fassung in ``ordner`` -- nur, wenn kein Prozess sie laufen
+    laesst, also niemand die geteilte Sperre von ``start.py`` haelt. Unter
+    der eigenen, ausschliesslichen Sperre bekommt sie zuerst einen Namen,
+    der keine Fassung ist: ein ``start.py``, das eben nach ihr greift, findet
+    sie danach nicht mehr und waehlt neu. Gibt zurueck, ob sie weg ist.
     """
     try:
         sperre = os.open(ordner, os.O_RDONLY | os.O_DIRECTORY)
     except OSError:
         return False
+    weg = ordner.with_name(f".weg-{ordner.name}")
     try:
         fcntl.flock(sperre, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        return True
+        shutil.rmtree(weg, ignore_errors=True)      # was ein Abbruch liegen liess
+        os.rename(ordner, weg)
+    except OSError:                 # auch BlockingIOError: sie laeuft
+        return False
     finally:
         os.close(sperre)
-    return False
-
-
-def lesen(pfad: Path) -> Dict[str, Any]:
-    """:data:`MITGEBRACHT` oder :data:`BRAUCHT` -- leer, wo die Datei fehlt oder nichts Lesbares enthaelt."""
-    try:
-        daten = json.loads(pfad.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return daten if isinstance(daten, dict) else {}
+    shutil.rmtree(weg, ignore_errors=True)
+    return True
 
 
 def _nummer(name: str) -> Optional[tuple]:

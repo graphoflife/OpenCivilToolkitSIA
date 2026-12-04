@@ -1,5 +1,5 @@
 ---
-erzeugt: 8c035aafe272
+erzeugt: 070ef183c4a3
 art: modul
 tags: [modul]
 ---
@@ -125,5 +125,7 @@ Was die Fassung neu bringt, je Sprache – aus [[opencivil.fassung#neu_text|neu_
 ## Gebraucht von
 
 - [[opencivil.mcp.server]]
+- [[opencivil.programm.aktualisieren]]
+- [[opencivil.programm.freigaben]]
 - [[opencivil.programm.paketordner]]
 - [[opencivil.web.bruecke]]

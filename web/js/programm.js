@@ -14,7 +14,9 @@
  * (opencivil/programm/arbeitsstand.py). Hier steht, wie er hin- und
  * zurückkommt; wann, sagt ablage.js. Ebenso, wie die Seite fragt und ändert,
  * was das Programm im Menü und in Claude eingerichtet hat
- * (opencivil/programm/einrichtung.py); wie es aussieht, sagt einrichtung.js.
+ * (opencivil/programm/einrichtung.py) und wie es neue Fassungen holt
+ * (opencivil/programm/aktualisieren.py); wie es aussieht, sagen
+ * einrichtung.js und aktualisierung.js.
  */
 
 /** Das Projektverzeichnis, von dieser Datei aus gesehen (web/js/ -> ../../). */
@@ -150,25 +152,27 @@ async function senden(ablage) {
 }
 
 // ===========================================================================
-// Im Menü und in Claude
+// Im Menü und in Claude, neue Fassungen
 // ===========================================================================
 
 /**
- * Was das Programm im Menü und in Claude eingerichtet hat, je Eintrag in
- * einem Satz -- `{paket: null}`, wenn es aus dem Quellcode läuft.
+ * Was das Programm unter `programm/<weg>` sagt -- `einrichtung`: was es im
+ * Menü und in Claude eingerichtet hat; `aktualisierung`: welche Fassung
+ * läuft und was GitHub zuletzt gesagt hat. Je Eintrag in Sätzen; `{paket:
+ * null}`, wenn es aus dem Quellcode läuft.
  */
-export async function einrichtungLesen() {
-  const antwort = await fetch(new URL('programm/einrichtung', WURZEL), { cache: 'no-store' });
+export async function programmLesen(weg) {
+  const antwort = await fetch(new URL(`programm/${weg}`, WURZEL), { cache: 'no-store' });
   return antwort.json();
 }
 
 /**
- * Trägt ein oder aus -- `{menue: true}`, `{claude: false}` -- oder sagt dem
- * Programm, dass die Seite beim Start gefragt hat (`{gezeigt: true}`). Gibt
- * den neuen Stand mit `meldung` zurück, was geschehen ist, sonst `fehler`.
+ * Ändert, was unter `programm/<weg>` steht -- etwa `{menue: true}` für die
+ * Einrichtung, `{holen: '1.2'}` für die Aktualisierung. Gibt den neuen
+ * Stand mit `meldung` zurück, was geschehen ist, sonst `fehler`.
  */
-export async function einrichtungAendern(was) {
-  const antwort = await fetch(new URL('programm/einrichtung', WURZEL), {
+export async function programmAendern(weg, was) {
+  const antwort = await fetch(new URL(`programm/${weg}`, WURZEL), {
     method: 'POST', body: JSON.stringify(was),
   });
   return antwort.json();

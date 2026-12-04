@@ -76,6 +76,17 @@ class Anwesenheit:
             self._seiten.pop(seite, None)
             self._frist(self._nachlauf)
 
+    def abtreten(self) -> bool:
+        """
+        Ein anderes Programm will laufen: ist keine Seite offen, endet dieses
+        jetzt, auch in einer Frist -- True. Sonst bleibt es, und die Seiten
+        darin auch.
+        """
+        with self._schloss:
+            self._aufraeumen()
+            self._zu = self._zu or not self._seiten
+            return self._zu
+
     def erwarten(self) -> bool:
         """Ein neues Fenster geht auf: das Programm wartet auf seine Seite -- False, wenn es schon endet."""
         with self._schloss:
@@ -86,10 +97,14 @@ class Anwesenheit:
     def verlassen(self) -> bool:
         """Ob keine Seite mehr offen ist und keine Frist mehr laeuft -- dann fuer immer."""
         with self._schloss:
-            jetzt = self._uhr()
-            self._seiten = {s: t for s, t in self._seiten.items() if jetzt - t < self._stille}
-            self._zu = self._zu or (not self._seiten and jetzt >= self._bis)
+            self._aufraeumen()
+            self._zu = self._zu or (not self._seiten and self._uhr() >= self._bis)
             return self._zu
+
+    def _aufraeumen(self) -> None:
+        """Vergisst die Seiten, die zu lange geschwiegen haben."""
+        jetzt = self._uhr()
+        self._seiten = {s: t for s, t in self._seiten.items() if jetzt - t < self._stille}
 
     def _frist(self, dauer: float) -> None:
         self._bis = max(self._bis, self._uhr() + dauer)

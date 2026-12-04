@@ -21,7 +21,7 @@ Pyodide kommt nicht ins Zip, nur ins ganze Paket, wie das Python (Benutzer,
 2026-12-04): es ist 21 von 29 MB der Oberfläche und ändert sich selten. Das
 Paket der Kernquellen kommt mit -- die App «Python» rechnet immer im
 Browser, auch neben dem lokalen Server (``web/js/konsole.js``), mit dem
-Pyodide des Pakets. Was ein Update holt, ist darum etwa 5 MB gross;
+Pyodide des Pakets. Was ein Update holt, ist darum knapp 7 MB gross;
 braucht eine Fassung ein anderes Pyodide oder Python, sagt es
 ``fassung.json``, und es braucht das ganze Paket neu.
 
@@ -49,7 +49,8 @@ Alles, was es auf einem Rechner ohne Python braucht, in einem Ordner
 im Notizbuch (:mod:`liesmich`); das Zeichen für das Menü; das Python aus
 dem geprüften Archiv im Vorrat (:mod:`laufzeit`), ohne was das Programm nie
 braucht (:data:`WEG`); Pyodide unter ``pyodide/``; das Programm wie im Zip
-unter ``programm/<Fassung>/``; ``paket.json``, was es mitbringt
+unter ``programm/<Fassung>/``, und ``programm/aktuell``, das es nennt;
+``paket.json``, was es mitbringt
 (:func:`mitgebracht`). Fehlt das Python im Vorrat, sagt der Fehler, wie man
 es holt -- geladen wird hier nichts. Byte für Byte
 gleich wie das Zip: sortiert, mit fester Zeit, Besitzer 0, festen Rechten,
@@ -96,7 +97,8 @@ sys.path.append(str(WURZEL / "werkzeug"))
 import laufzeit  # noqa: E402 -- erst nach dem Pfad
 import liesmich  # noqa: E402
 from opencivil import fassung  # noqa: E402
-from opencivil.programm import NAME, einrichtung, paketordner  # noqa: E402
+from opencivil.programm import NAME, einrichtung, merken, paketordner  # noqa: E402
+from opencivil.programm.paketordner import OBEN, SUMMEN, ZIP  # noqa: E402
 from opencivil.projekt.datenfassung import DATENFASSUNG  # noqa: E402
 from opencivil.web.bruecke import fremdmarke  # noqa: E402
 
@@ -109,11 +111,6 @@ OHNE = ("notizbuch/.obsidian/",)
 
 #: Wo Pyodide im Repo liegt: es kommt nur ins ganze Paket, nicht ins Zip.
 PYODIDE = f"{paketordner.PYODIDE_ADRESSE}/"
-
-#: Wie Zip und Prüfsummen heissen, und der Ordner, in dem im Zip alles liegt.
-ZIP = "OpenCivil-Programm.zip"
-SUMMEN = "SHA256SUMS"
-OBEN = "OpenCivil"
 
 #: Die Zeit jeder Datei im Zip -- die früheste, die das Format kennt.
 ZEIT = (1980, 1, 1, 0, 0, 0)
@@ -204,7 +201,7 @@ def mitgebracht(wurzel: Path = WURZEL) -> Dict[str, Any]:
 
 
 def _json(daten: Dict[str, Any]) -> bytes:
-    return (json.dumps(daten, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    return merken.als_text(daten).encode("utf-8")
 
 
 def packen(ziel: Path, wurzel: Path = WURZEL) -> Path:
@@ -261,7 +258,7 @@ def pruefen(zip_pfad: Path) -> List[str]:
 
 def _braucht_pruefen(ausgepackt: Path) -> str:
     """Das ausgepackte Programm sagt, was es braucht -- wie beim Packen -- und bringt kein Pyodide mit."""
-    gelesen = paketordner.lesen(ausgepackt / paketordner.BRAUCHT)
+    gelesen = merken.lesen(ausgepackt / paketordner.BRAUCHT)
     if gelesen != braucht():
         raise PaketFehler(f"{paketordner.BRAUCHT} sagt {gelesen}, erwartet ist {braucht()}.")
     if (ausgepackt / PYODIDE).exists():
@@ -440,9 +437,12 @@ def packen_linux(ziel: Path, wurzel: Path = WURZEL, vorrat: Optional[Path] = Non
         if name.startswith(PYODIDE):
             eintraege[f"{paketordner.PYODIDE}/{name[len(PYODIDE):]}"] = (
                 0o644, (wurzel / name).read_bytes(), "")
-    fassungsordner = f"{paketordner.PROGRAMM}/{paketordner.ordnername(fassung.FASSUNG)}"
+    nummer = paketordner.ordnername(fassung.FASSUNG)
     for name, inhalt in programm(wurzel).items():
-        eintraege[f"{fassungsordner}/{name}"] = (0o644, inhalt, "")
+        eintraege[f"{paketordner.PROGRAMM}/{nummer}/{name}"] = (0o644, inhalt, "")
+    # Wer ein neues Paket über ein altes auspackt, startet so das neue -- auch
+    # wenn im alten ein Update oder «zurück» eine andere Fassung gewählt hatte.
+    eintraege[f"{paketordner.PROGRAMM}/{paketordner.AKTUELL}"] = (0o644, f"{nummer}\n".encode(), "")
     for name in (*STARTER, "start.py"):
         eintraege[name] = (0o755 if name in STARTER else 0o644,
                            (LINUX_DATEIEN / name).read_bytes(), "")

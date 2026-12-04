@@ -11100,6 +11100,41 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.programm.aktualisieren",
+      "pfad": "Python/opencivil.programm.aktualisieren.md",
+      "art": "modul",
+      "kurz": "neue Fassungen des Programms holen.",
+      "stichworte": [
+        "AktualisierungsFehler",
+        "Aktualisierung",
+        "Aktualisierung.fuer",
+        "Aktualisierung.programm",
+        "Aktualisierung.zeigen",
+        "Aktualisierung.aendern",
+        "Aktualisierung.stand",
+        "Aktualisierung.modus",
+        "Aktualisierung.pruefen",
+        "Aktualisierung._beim_start",
+        "Aktualisierung._faellig",
+        "Aktualisierung.holen",
+        "Aktualisierung._ins_paket",
+        "Aktualisierung._im_hintergrund",
+        "Aktualisierung._still_holen",
+        "Aktualisierung.waehlen",
+        "Aktualisierung._neuere",
+        "Aktualisierung._unpassend",
+        "Aktualisierung._github_satz",
+        "auspacken",
+        "_im_programm",
+        "unpassend",
+        "_summe",
+        "_gemerkte",
+        "_zeit",
+        "_wann",
+        "_genannt"
+      ]
+    },
+    {
       "name": "opencivil.programm.anwesenheit",
       "pfad": "Python/opencivil.programm.anwesenheit.md",
       "art": "modul",
@@ -11108,8 +11143,10 @@
         "Anwesenheit",
         "Anwesenheit.hier",
         "Anwesenheit.weg",
+        "Anwesenheit.abtreten",
         "Anwesenheit.erwarten",
         "Anwesenheit.verlassen",
+        "Anwesenheit._aufraeumen",
         "seite_von"
       ]
     },
@@ -11139,7 +11176,6 @@
         "Einrichtung.aendern",
         "Einrichtung.stand",
         "Einrichtung.nachziehen",
-        "Einrichtung._gemerkt",
         "Einrichtung._gezeigt",
         "Einrichtung._menue_ziel",
         "Einrichtung._claude_lesen",
@@ -11165,6 +11201,40 @@
       ]
     },
     {
+      "name": "opencivil.programm.freigaben",
+      "pfad": "Python/opencivil.programm.freigaben.md",
+      "art": "modul",
+      "kurz": "welche Freigaben es auf GitHub gibt, und eine laden.",
+      "stichworte": [
+        "FreigabeFehler",
+        "Freigabe",
+        "Quelle",
+        "Quelle.datei",
+        "freigaben",
+        "_freigabe",
+        "laden",
+        "text",
+        "_ganz",
+        "_oeffner",
+        "_tls",
+        "_Umleitung",
+        "_Umleitung.redirect_request",
+        "_name",
+        "_grund"
+      ]
+    },
+    {
+      "name": "opencivil.programm.merken",
+      "pfad": "Python/opencivil.programm.merken.md",
+      "art": "modul",
+      "kurz": "kleine JSON-Dateien, die sich das Programm merkt.",
+      "stichworte": [
+        "lesen",
+        "ergaenzen",
+        "als_text"
+      ]
+    },
+    {
       "name": "opencivil.programm.paketordner",
       "pfad": "Python/opencivil.programm.paketordner.md",
       "art": "modul",
@@ -11174,8 +11244,7 @@
         "paket",
         "fassungen",
         "aktuelle",
-        "in_gebrauch",
-        "lesen",
+        "weglegen",
         "_nummer"
       ]
     },
@@ -11193,6 +11262,15 @@
       ]
     },
     {
+      "name": "opencivil.programm.sperre",
+      "pfad": "Python/opencivil.programm.sperre.md",
+      "art": "modul",
+      "kurz": "was nur einer zugleich tun darf.",
+      "stichworte": [
+        "sperren"
+      ]
+    },
+    {
       "name": "opencivil.programm.starter",
       "pfad": "Python/opencivil.programm.starter.md",
       "art": "modul",
@@ -11206,7 +11284,6 @@
         "Programm.neues_fenster",
         "Programm.betreiben",
         "_ohne_paket",
-        "sperren",
         "anklopfen",
         "protokollieren",
         "main"

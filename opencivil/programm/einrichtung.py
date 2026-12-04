@@ -39,7 +39,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from opencivil.mcp.server import SERVER
-from opencivil.programm import NAME, pfade
+from opencivil.programm import NAME, merken, pfade
 from opencivil.programm.paketordner import MCP_STARTER, STARTER, ZEICHEN
 from opencivil.projekt.datei import DateiFehler, beiseitelegen, schreiben
 from opencivil.web.dienst import Antwort
@@ -89,7 +89,7 @@ class Einrichtung:
                    menue=pfade.xdg("XDG_DATA_HOME", ".local/share") / "applications" / MENUEDATEI,
                    claude=(pfade.xdg("XDG_CONFIG_HOME", ".config") / "Claude"
                            / "claude_desktop_config.json"),
-                   einstellungen=pfade.einstellungen() / "einstellungen.json")
+                   einstellungen=pfade.einstellungen() / pfade.EINSTELLUNGEN)
 
     @property
     def starter(self) -> str:
@@ -131,7 +131,7 @@ class Einrichtung:
         """
         return {
             "paket": str(self.paket),
-            "gefragt": self._gemerkt().get("gefragt") is True,
+            "gefragt": merken.lesen(self.einstellungen).get("gefragt") is True,
             "menue": self._menue_stand(),
             "claude": self._claude_stand(),
             "claude_code": claude_code_zeile(self.mcp),
@@ -175,17 +175,9 @@ class Einrichtung:
         self.nachgezogen = saetze
         return saetze
 
-    def _gemerkt(self) -> Dict[str, Any]:
-        """Was sich das Programm gemerkt hat -- leer, wo nichts oder nichts Lesbares dasteht."""
-        try:
-            gemerkt = json.loads(self.einstellungen.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            return {}
-        return gemerkt if isinstance(gemerkt, dict) else {}
-
     def _gezeigt(self, gezeigt: bool) -> str:
         """Ob die Seite beim Start gefragt hat -- dann fragt sie nicht wieder, und das Nachgezogene ist gesagt."""
-        schreiben(self.einstellungen, _json({**self._gemerkt(), "gefragt": gezeigt}))
+        merken.ergaenzen(self.einstellungen, gefragt=gezeigt)
         if gezeigt:
             self.nachgezogen = []
         return ""
@@ -251,7 +243,7 @@ class Einrichtung:
     def _claude_schreiben(self, roh: Optional[bytes], einstellungen: Dict[str, Any]) -> Optional[Path]:
         """Schreibt die Einstellungen von Claude, die alte Datei vorher daneben -- gibt die Sicherung zurueck."""
         sicherung = None if roh is None else beiseitelegen(self.claude, roh, VORHER)
-        schreiben(self.claude, _json(einstellungen))
+        schreiben(self.claude, merken.als_text(einstellungen))
         return sicherung
 
     def _claude_stand(self) -> Dict[str, Any]:
@@ -299,10 +291,6 @@ def _verwaist(ziel: str, name: str) -> bool:
     """Ob ``ziel`` der Starter ``name`` eines Pakets ist, das es dort nicht mehr gibt."""
     pfad = Path(ziel)
     return pfad.is_absolute() and pfad.name == name and not pfad.exists()
-
-
-def _json(daten: Dict[str, Any]) -> str:
-    return json.dumps(daten, indent=2, ensure_ascii=False) + "\n"
 
 
 # ===========================================================================

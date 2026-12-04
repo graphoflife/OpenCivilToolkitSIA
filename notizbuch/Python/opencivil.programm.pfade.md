@@ -1,5 +1,5 @@
 ---
-erzeugt: ae11cdc27d1a
+erzeugt: f0e448258c1d
 art: modul
 tags: [modul]
 ---
@@ -69,8 +69,10 @@ es will.
 ## Konstanten
 
 - `NAME = 'OpenCivil'` – Der Name des Ordners, den das Programm an jedem seiner Orte anlegt.
+- `EINSTELLUNGEN = 'einstellungen.json'` – Was der Benutzer eingestellt hat, im Ordner [[opencivil.programm.pfade#einstellungen|einstellungen]]: ob das Programm beim ersten Start gefragt hat, wie Updates kommen.
 
 ## Gebraucht von
 
+- [[opencivil.programm.aktualisieren]]
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.starter]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 93b46ab88ecf
+erzeugt: 4acab82b1f2f
 art: modul
 tags: [modul]
 ---
@@ -128,14 +128,6 @@ Zieht die Eintraege eines umgezogenen Pakets hierher nach (Dateikopf,
 «Umgezogen»). Gibt in Saetzen zurueck, was es nachgezogen hat, und
 haelt sie fuer die Seite fest ([[opencivil.programm.einrichtung#Einrichtung|nachgezogen]]).
 
-#### Einrichtung._gemerkt
-
-```python
-def _gemerkt(self) -> Dict[str, Any]
-```
-
-Was sich das Programm gemerkt hat – leer, wo nichts oder nichts Lesbares dasteht.
-
 #### Einrichtung._gezeigt
 
 ```python
@@ -255,6 +247,7 @@ Anfuehrungszeichen oder Prozent startet so, wie er ist.
 
 - [[opencivil.mcp.server]]
 - [[opencivil.programm]]
+- [[opencivil.programm.merken]]
 - [[opencivil.programm.paketordner]]
 - [[opencivil.programm.pfade]]
 - [[opencivil.projekt.datei]]

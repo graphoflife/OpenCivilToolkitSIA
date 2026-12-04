@@ -104,6 +104,16 @@ class TestAnwesenheit(unittest.TestCase):
         self.assertFalse(self.warten(59))
         self.assertTrue(self.warten(1))
 
+    def test_ein_anderes_programm_loest_es_ab(self):
+        """Ohne offene Seite tritt es ab, auch in einer Frist; mit einer bleibt es."""
+        self.anwesenheit.hier("a")
+        self.assertFalse(self.anwesenheit.abtreten())
+        self.assertTrue(self.anwesenheit.hier("a"))
+        self.anwesenheit.weg("a")
+        self.assertTrue(self.anwesenheit.abtreten())
+        self.assertTrue(self.anwesenheit.verlassen())
+        self.assertFalse(self.anwesenheit.hier("b"))
+
     def test_zu_ist_zu(self):
         self.assertTrue(self.warten(60))
         self.assertFalse(self.anwesenheit.erwarten())
@@ -303,10 +313,13 @@ class TestProgramm(unittest.TestCase):
         self.assertEqual(abgelegt.parent, self.ordner / "Dokumente" / starter.BERICHTE)
         self.assertEqual(abgelegt.read_text(encoding="utf-8"), antwort["tex"])
 
-    def test_aus_dem_quellcode_richtet_es_nichts_ein(self):
+    def test_aus_dem_quellcode_richtet_es_nichts_ein_und_holt_nichts(self):
         self.assertIsNone(self.programm.einrichtung)
-        self.assertEqual(fragen(self.adresse + "programm/einrichtung"), (200, {"paket": None}))
-        self.assertEqual(fragen(self.adresse + "programm/einrichtung", {"menue": True})[0], 404)
+        self.assertIsNone(self.programm.aktualisierung)
+        for weg, rumpf in (("einrichtung", {"menue": True}), ("aktualisierung", {"pruefen": True})):
+            with self.subTest(weg=weg):
+                self.assertEqual(fragen(self.adresse + f"programm/{weg}"), (200, {"paket": None}))
+                self.assertEqual(fragen(self.adresse + f"programm/{weg}", rumpf)[0], 404)
 
     def test_was_nicht_taugt(self):
         status, antwort = fragen(self.adresse + "programm/hier", {"seite": ""})
@@ -324,6 +337,21 @@ class TestProgramm(unittest.TestCase):
         # Es wartet auf die Seite des neuen Fensters -- bis die Frist um ist.
         self.faden.join(0.3)
         self.assertTrue(self.faden.is_alive())
+        self.faden.join(5)
+        self.assertFalse(self.faden.is_alive())
+
+
+    def test_ein_anderes_programm_klopft_an(self):
+        """
+        Eine neue Fassung startet: ist ein Fenster offen, bekommt sie eines
+        von diesem Programm; sonst endet es, und sie übernimmt.
+        """
+        with mock.patch.object(fenster, "oeffnen") as oeffnen:
+            self.assertEqual(fragen(self.adresse + "programm/fenster", {"code": "/anderswo"}),
+                             (200, self.steckbrief()))
+            oeffnen.assert_called_once_with(self.adresse + "web/")
+            fragen(self.adresse + "programm/weg", {"seite": "a"})
+            self.assertEqual(fragen(self.adresse + "programm/fenster", {"code": "/anderswo"})[0], 503)
         self.faden.join(5)
         self.assertFalse(self.faden.is_alive())
 
@@ -426,6 +454,16 @@ class TestStarter(unittest.TestCase):
         self.assertIn("Oberfläche läuft auf", dritter.stdout.readline())
         dritter.send_signal(signal.SIGTERM)
         self.assertEqual(dritter.wait(10), 0)
+
+    def test_eine_neue_fassung_loest_es_ab(self):
+        """Klopft ein Programm aus einem anderen Ordner an, endet das laufende ohne Fenster."""
+        erster = self.starten()
+        self.assertIn("Oberfläche läuft auf", erster.stdout.readline())
+        with mock.patch.object(starter, "CODE", Path("/anderswo")):
+            self.assertIsNone(starter.anklopfen(self.hinweis.parent))
+        self.assertEqual(erster.wait(10), 0)
+        # Davor steht im Protokoll des Servers die Anfrage, die es abwies.
+        self.assertTrue(erster.stdout.read().endswith("\nKein Fenster mehr offen – beendet.\n"))
 
     def test_mit_protokoll(self):
         """

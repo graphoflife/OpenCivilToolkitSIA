@@ -1,5 +1,5 @@
 ---
-erzeugt: 8df2f2144610
+erzeugt: 26e9f9923ac6
 art: modul
 tags: [modul]
 ---
@@ -16,7 +16,9 @@ ist ([[opencivil.programm.starter]], [[opencivil.programm.anwesenheit]]),
 den Arbeitsstand als Datei ([[opencivil.programm.arbeitsstand]]), seine
 Ordner im Benutzerordner ([[opencivil.programm.pfade]]) und, aus seinem
 Paket, den Eintrag ins Menue und in Claude Desktop
-([[opencivil.programm.einrichtung]]).
+([[opencivil.programm.einrichtung]]) und neue Fassungen von GitHub
+([[opencivil.programm.aktualisieren]], [[opencivil.programm.freigaben]]).
+Wie das Paket aufgebaut ist, sagt [[opencivil.programm.paketordner]].
 
 Gerechnet wird hier nichts: das Programm ist der Server der Oberflaeche
 ([[opencivil.web.server]]) mit einigen Wegen mehr.
@@ -36,12 +38,16 @@ python3 -m opencivil.programm
 ## Module
 
 - [[opencivil.programm.__main__]] – startet das Programm: `python3 -m opencivil.programm`.
+- [[opencivil.programm.aktualisieren]] – neue Fassungen des Programms holen.
 - [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
 - [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
 - [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
 - [[opencivil.programm.fenster]] – das Fenster des Programms.
+- [[opencivil.programm.freigaben]] – welche Freigaben es auf GitHub gibt, und eine laden.
+- [[opencivil.programm.merken]] – kleine JSON-Dateien, die sich das Programm merkt.
 - [[opencivil.programm.paketordner]] – wie das Paket des Programms aufgebaut ist.
 - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
+- [[opencivil.programm.sperre]] – was nur einer zugleich tun darf.
 - [[opencivil.programm.starter]] – das Programm starten.
 
 ## Konstanten
@@ -51,4 +57,5 @@ python3 -m opencivil.programm
 ## Gebraucht von
 
 - [[opencivil.programm.einrichtung]]
+- [[opencivil.programm.freigaben]]
 - [[opencivil.programm.starter]]

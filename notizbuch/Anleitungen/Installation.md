@@ -70,10 +70,27 @@ oder Brave, sonst im Standardbrowser. Ist das letzte Fenster zu, endet es
 nach einigen Sekunden.
 
 Beim ersten Start fragt es, ob es sich ins Menü der Programme eintragen und
-mit Claude Desktop verbinden soll. Danach startet man es aus dem Menü. Ändern
-lässt sich beides in den Einstellungen, beim Zahnrad oben rechts. Wird der
+mit Claude Desktop verbinden soll, und wie neue Fassungen kommen sollen.
+Danach startet man es aus dem Menü. Ändern lässt sich alles in den
+Einstellungen, beim Zahnrad oben rechts. Wird der
 Ordner verschoben, zieht das Programm seine Einträge nach, sobald es einmal
 mit `./OpenCivil` aus dem neuen Ort gestartet ist.
+
+### Neue Fassungen
+
+Ob das Programm neue Fassungen von GitHub holt, steht in den Einstellungen
+unter «Updates»: automatisch, nur melden oder aus – zu Beginn «nur melden».
+Ausser bei «aus» fragt es beim Start, höchstens einmal am Tag; «Jetzt
+prüfen» fragt sofort. An GitHub geht nur diese Frage, keine Projektdaten.
+Eine neue Fassung läuft ab dem nächsten Start: alle Fenster des Programms
+schliessen und es wieder öffnen. Die vorige bleibt bis zum nächsten Update,
+und die Einstellungen wählen sie wieder.
+
+Braucht eine Fassung ein neueres Python, sagt es das Programm: dann das
+ganze Paket neu laden, das Programm und Claude Desktop schliessen, den
+Ordner «OpenCivil» löschen und das neue Paket an dieselbe Stelle auspacken.
+Die Arbeit liegt nicht darin, und die Einträge im Menü und in Claude zeigen
+weiter auf das Programm.
 
 ### Wo die Arbeit liegt
 

@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 from opencivil.programm.paketordner import (
-    AKTUELL, MCP_STARTER, PROGRAMM, STARTER, aktuelle, fassungen, in_gebrauch, paket,
+    AKTUELL, MCP_STARTER, PROGRAMM, STARTER, aktuelle, fassungen, paket, weglegen,
 )
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -125,30 +125,43 @@ class TestWelcheStartet(unittest.TestCase):
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
         try:
             self.assertEqual(lauf.stdout.readline().strip(), "1.2")
-            self.assertTrue(in_gebrauch(ausgepackt / PROGRAMM / "1.2"))
-            self.assertFalse(in_gebrauch(ausgepackt / PROGRAMM / "1.0"))
+            # Was läuft, lässt sich nicht weglegen; was nicht läuft, schon.
+            self.assertFalse(weglegen(ausgepackt / PROGRAMM / "1.2"))
+            self.assertTrue(weglegen(ausgepackt / PROGRAMM / "1.0"))
         finally:
             lauf.stdin.close()
             self.assertEqual(lauf.wait(timeout=30), 0)
             lauf.stdout.close()
-        self.assertFalse(in_gebrauch(ausgepackt / PROGRAMM / "1.2"))
+        self.assertEqual(fassungen(ausgepackt), ["1.2"])
+        self.assertTrue(weglegen(ausgepackt / PROGRAMM / "1.2"))
+        self.assertEqual(sorted(p.name for p in (ausgepackt / PROGRAMM).iterdir()), [])
 
 
-class TestInGebrauch(unittest.TestCase):
+class TestWeglegen(unittest.TestCase):
 
     def test_frei_gesperrt_und_weg(self):
         with tempfile.TemporaryDirectory() as ordner:
             fassung = Path(ordner) / "1.0"
-            self.assertFalse(in_gebrauch(fassung))
-            fassung.mkdir()
-            self.assertFalse(in_gebrauch(fassung))
+            self.assertFalse(weglegen(fassung))
+            (fassung / "opencivil").mkdir(parents=True)
             sperre = os.open(fassung, os.O_RDONLY | os.O_DIRECTORY)
             try:
                 fcntl.flock(sperre, fcntl.LOCK_SH)
-                self.assertTrue(in_gebrauch(fassung))
+                self.assertFalse(weglegen(fassung))
+                self.assertTrue((fassung / "opencivil").is_dir())
             finally:
                 os.close(sperre)
-            self.assertFalse(in_gebrauch(fassung))
+            # Was ein früherer Versuch liegen liess, stört nicht.
+            (Path(ordner) / ".weg-1.0" / "alt").mkdir(parents=True)
+            self.assertTrue(weglegen(fassung))
+            self.assertEqual(list(Path(ordner).iterdir()), [])
+
+    def test_start_py_greift_nicht_ins_leere(self):
+        """Wer eine Fassung weglegt, sperrt sie vorher: start.py wählt danach neu."""
+        with tempfile.TemporaryDirectory() as ordner:
+            ausgepackt = paket_anlegen(Path(ordner) / "OpenCivil", "1.0", "1.2")
+            self.assertTrue(weglegen(ausgepackt / PROGRAMM / "1.2"))
+            self.assertEqual(start_laden(ausgepackt).gewaehlt(), "1.0")
 
 
 if __name__ == "__main__":

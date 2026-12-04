@@ -1,5 +1,5 @@
 ---
-erzeugt: ccdfcbd531e6
+erzeugt: 01733885e7d4
 art: modul
 tags: [modul]
 ---
@@ -18,7 +18,8 @@ ueber ihn auf die Platte ([[opencivil.programm.arbeitsstand]]), in den
 Ordner des Benutzers fuer seine Dokumente ([[opencivil.programm.pfade#dokumente|pfade.dokumente]]) –
 dorthin auch einen Bericht mit PDF, nicht ins Programm. Aus seinem Paket
 traegt es sich auf Wunsch ins Menue und in Claude Desktop ein
-([[opencivil.programm.einrichtung]]).
+([[opencivil.programm.einrichtung]]) und holt neue Fassungen
+([[opencivil.programm.aktualisieren]]).
 
 
 ## AUS DEM MENUE
@@ -32,9 +33,19 @@ startet es ohne Terminal; was es meldet, ginge verloren. Mit
 
 Laeuft das Programm schon, startet ein zweiter Aufruf keinen zweiten Server:
 er bittet den laufenden um ein neues Fenster ([[opencivil.programm.starter#anklopfen|anklopfen]]). Wer laeuft,
-haelt eine Sperre auf eine Datei im Zustandsordner ([[opencivil.programm.starter#sperren|sperren]]) und
-schreibt seine Adresse daneben. Die Sperre loest das System, wenn der Prozess
-endet – auch nach einem Absturz bleibt keine stehen.
+haelt eine Sperre auf eine Datei im Zustandsordner
+([[opencivil.programm.sperre#sperren|sperren]]) und schreibt seine Adresse
+daneben.
+
+
+## EINE NEUE FASSUNG
+
+Eine geholte Fassung laeuft ab dem naechsten Start. Wer das letzte Fenster
+schliesst und das Programm gleich wieder oeffnet, traefe aber noch das alte,
+das ein paar Sekunden nachlaeuft. Darum nennt ein zweiter Start beim
+Anklopfen seinen Code ([[opencivil.programm.paketordner#Konstanten|CODE]]): ist
+es ein anderer und kein Fenster mehr offen, endet das laufende Programm
+sofort, und der zweite Start uebernimmt.
 
 
 ## PORT
@@ -55,9 +66,10 @@ class Programm
 Das laufende Programm: der Server mit seinen Wegen, wer gerade
 hinschaut, und was es in `dokumente` ablegt – ohne einen eigenen
 Ordner im Ordner des Benutzers fuer seine Dokumente. Was es im Menue und
-in Claude einrichtet, sagt `einrichtung`; fehlt sie, nimmt es die
-seines Pakets ([[opencivil.programm.paketordner#paket|paket]]) – aus dem
-Quellcode richtet es nichts ein. Pyodide liegt im Paket neben den
+in Claude einrichtet, sagt `einrichtung`, wie es neue Fassungen holt,
+`aktualisierung`; fehlen sie, nimmt es die seines Pakets
+([[opencivil.programm.paketordner#paket|paket]]) – aus dem Quellcode
+richtet es nichts ein und holt nichts. Pyodide liegt im Paket neben den
 Fassungen des Programms, nicht in ihnen: der Server liefert es von dort.
 
 #### Programm.steckbrief
@@ -95,10 +107,12 @@ Eine Seite meldet sich ab.
 #### Programm.neues_fenster
 
 ```python
-def neues_fenster(self, _rumpf: Any=None) -> Antwort
+def neues_fenster(self, rumpf: Any=None) -> Antwort
 ```
 
-Oeffnet ein Fenster – beim Start, und fuer jeden weiteren.
+Oeffnet ein Fenster – beim Start, und fuer jeden weiteren. Klopft ein
+Programm mit anderem Code an (`{"code": …}`, Dateikopf, «Eine neue
+Fassung») und ist kein Fenster mehr offen, endet dieses statt dessen.
 
 #### Programm.betreiben
 
@@ -116,16 +130,6 @@ def _ohne_paket(_rumpf: Any=None) -> Antwort
 
 Aus dem Quellcode richtet sich das Programm nicht ein: der Weg sagt nur das.
 
-### sperren
-
-```python
-def sperren(pfad: Path) -> Optional[BinaryIO]
-```
-
-Die Sperre des laufenden Programms: die Datei `pfad`, offen und gesperrt
-– `None`, wenn ein anderer Prozess sie haelt. Sie gilt, bis die Datei
-zu ist oder der Prozess endet.
-
 ### anklopfen
 
 ```python
@@ -133,7 +137,8 @@ def anklopfen(ordner: Path, *, mit_fenster: bool=True) -> Optional[str]
 ```
 
 Die Adresse des laufenden Programms, das auf Wunsch ein neues Fenster
-oeffnet – `None`, wenn keines antwortet.
+oeffnet – `None`, wenn keines antwortet, oder wenn es abtritt, weil
+dieser Start ein anderes Programm ist.
 
 ### protokollieren
 
@@ -170,12 +175,14 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 ## Braucht
 
 - [[opencivil.programm]]
+- [[opencivil.programm.aktualisieren]]
 - [[opencivil.programm.anwesenheit]]
 - [[opencivil.programm.arbeitsstand]]
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.fenster]]
 - [[opencivil.programm.paketordner]]
 - [[opencivil.programm.pfade]]
+- [[opencivil.programm.sperre]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.server]]
 - [[opencivil.web.umschlag]]

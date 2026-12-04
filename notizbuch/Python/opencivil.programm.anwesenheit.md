@@ -1,5 +1,5 @@
 ---
-erzeugt: ddbc1c5e98d3
+erzeugt: c53720896569
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,16 @@ def weg(self, seite: str) -> None
 
 Die Seite `seite` geht. War sie die letzte, bleibt das Programm noch den Nachlauf lang.
 
+#### Anwesenheit.abtreten
+
+```python
+def abtreten(self) -> bool
+```
+
+Ein anderes Programm will laufen: ist keine Seite offen, endet dieses
+jetzt, auch in einer Frist – True. Sonst bleibt es, und die Seiten
+darin auch.
+
 #### Anwesenheit.erwarten
 
 ```python
@@ -81,6 +91,14 @@ def verlassen(self) -> bool
 ```
 
 Ob keine Seite mehr offen ist und keine Frist mehr laeuft – dann fuer immer.
+
+#### Anwesenheit._aufraeumen
+
+```python
+def _aufraeumen(self) -> None
+```
+
+Vergisst die Seiten, die zu lange geschwiegen haben.
 
 ### seite_von
 

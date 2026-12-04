@@ -1,5 +1,5 @@
 ---
-erzeugt: 7853f29a0d12
+erzeugt: 8f9f57c5c941
 art: modul
 tags: [modul]
 ---
@@ -28,7 +28,7 @@ OpenCivil/
 ```
 
 Python und Pyodide kommen nur mit dem ganzen Paket, ein Update bringt nur
-eine Fassung des Programms (Benutzer, 2026-12-04: 5 statt 20 MB). Was eine
+eine Fassung des Programms (Benutzer, 2026-12-04): knapp 7 statt 20 MB. Was eine
 Fassung braucht, steht in ihrem `fassung.json`; was das Paket
 mitbringt, in `paket.json` daneben – passt beides nicht, braucht es das
 ganze Paket neu.
@@ -47,10 +47,10 @@ ausgepackt irgendwo liegt.
 ## WAS LAEUFT
 
 `start.py` haelt, solange eine Fassung laeuft, eine geteilte Sperre auf
-ihren Ordner. Wer eine Fassung loeschen will, fragt [[opencivil.programm.paketordner#in_gebrauch|in_gebrauch]]:
-ein Prozess, der laeuft, laedt seine Module erst, wenn er sie braucht, und
-faende sie sonst nicht mehr – Claude Desktop haelt den Zugang fuer MCP
-tagelang offen.
+ihren Ordner. Geloescht wird eine Fassung nur mit [[opencivil.programm.paketordner#weglegen|weglegen]], und nur,
+wenn niemand sie haelt: ein Prozess, der laeuft, laedt seine Module erst,
+wenn er sie braucht, und faende sie sonst nicht mehr – Claude Desktop haelt
+den Zugang fuer MCP tagelang offen.
 
 ## Inhalt
 
@@ -90,23 +90,17 @@ Die Fassung, die startet: die in [[opencivil.programm.paketordner#Konstanten|AKT
 sonst die neueste – `None`, wo keine liegt. Dieselbe Regel wie in
 `start.py`.
 
-### in_gebrauch
+### weglegen
 
 ```python
-def in_gebrauch(ordner: Path) -> bool
+def weglegen(ordner: Path) -> bool
 ```
 
-Ob ein Prozess die Fassung in `ordner` laufen laesst – er haelt dann
-die geteilte Sperre, die `start.py` nimmt. Ein Ordner, den es nicht
-gibt, ist es nicht.
-
-### lesen
-
-```python
-def lesen(pfad: Path) -> Dict[str, Any]
-```
-
-[[opencivil.programm.paketordner#Konstanten|MITGEBRACHT]] oder [[opencivil.programm.paketordner#Konstanten|BRAUCHT]] – leer, wo die Datei fehlt oder nichts Lesbares enthaelt.
+Loescht die Fassung in `ordner` – nur, wenn kein Prozess sie laufen
+laesst, also niemand die geteilte Sperre von `start.py` haelt. Unter
+der eigenen, ausschliesslichen Sperre bekommt sie zuerst einen Namen,
+der keine Fassung ist: ein `start.py`, das eben nach ihr greift, findet
+sie danach nicht mehr und waehlt neu. Gibt zurueck, ob sie weg ist.
 
 ### _nummer
 
@@ -119,6 +113,9 @@ Die Zahlen einer Fassung, wenn `name` eine ist – sonst `None`.
 
 ## Konstanten
 
+- `ZIP = 'OpenCivil-Programm.zip'` – Was eine Freigabe zum Holen hat: das Programm als Zip – das Update – und die Pruefsummen daneben. Im Zip wie im Paket liegt alles in [[opencivil.programm.paketordner#Konstanten|OBEN]].
+- `SUMMEN = 'SHA256SUMS'`
+- `OBEN = 'OpenCivil'`
 - `STARTER = 'OpenCivil'` – Die beiden Starter des Pakets, das Zeichen fuer das Menue und der Ordner der Fassungen.
 - `MCP_STARTER = 'opencivil-mcp'`
 - `ZEICHEN = 'OpenCivil.svg'`
@@ -137,5 +134,7 @@ Die Zahlen einer Fassung, wenn `name` eine ist – sonst `None`.
 
 ## Gebraucht von
 
+- [[opencivil.programm.aktualisieren]]
 - [[opencivil.programm.einrichtung]]
+- [[opencivil.programm.freigaben]]
 - [[opencivil.programm.starter]]

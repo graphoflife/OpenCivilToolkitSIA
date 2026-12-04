@@ -16,6 +16,10 @@ from pathlib import Path
 #: Der Name des Ordners, den das Programm an jedem seiner Orte anlegt.
 NAME = "OpenCivil"
 
+#: Was der Benutzer eingestellt hat, im Ordner :func:`einstellungen`: ob das
+#: Programm beim ersten Start gefragt hat, wie Updates kommen.
+EINSTELLUNGEN = "einstellungen.json"
+
 
 def zustand() -> Path:
     """

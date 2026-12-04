@@ -11,7 +11,8 @@ ueber ihn auf die Platte (:mod:`opencivil.programm.arbeitsstand`), in den
 Ordner des Benutzers fuer seine Dokumente (:func:`pfade.dokumente`) --
 dorthin auch einen Bericht mit PDF, nicht ins Programm. Aus seinem Paket
 traegt es sich auf Wunsch ins Menue und in Claude Desktop ein
-(:mod:`opencivil.programm.einrichtung`).
+(:mod:`opencivil.programm.einrichtung`) und holt neue Fassungen
+(:mod:`opencivil.programm.aktualisieren`).
 
 AUS DEM MENUE:
 startet es ohne Terminal; was es meldet, ginge verloren. Mit
@@ -21,9 +22,17 @@ startet es ohne Terminal; was es meldet, ginge verloren. Mit
 EINMAL JE BENUTZER:
 Laeuft das Programm schon, startet ein zweiter Aufruf keinen zweiten Server:
 er bittet den laufenden um ein neues Fenster (:func:`anklopfen`). Wer laeuft,
-haelt eine Sperre auf eine Datei im Zustandsordner (:func:`sperren`) und
-schreibt seine Adresse daneben. Die Sperre loest das System, wenn der Prozess
-endet -- auch nach einem Absturz bleibt keine stehen.
+haelt eine Sperre auf eine Datei im Zustandsordner
+(:func:`~opencivil.programm.sperre.sperren`) und schreibt seine Adresse
+daneben.
+
+EINE NEUE FASSUNG:
+Eine geholte Fassung laeuft ab dem naechsten Start. Wer das letzte Fenster
+schliesst und das Programm gleich wieder oeffnet, traefe aber noch das alte,
+das ein paar Sekunden nachlaeuft. Darum nennt ein zweiter Start beim
+Anklopfen seinen Code (:data:`~opencivil.programm.paketordner.CODE`): ist
+es ein anderer und kein Fenster mehr offen, endet das laufende Programm
+sofort, und der zweite Start uebernimmt.
 
 PORT:
 :data:`PORT`, immer derselbe: was die Seite sich merkt, legt der Browser je
@@ -35,7 +44,6 @@ besetzt, nimmt der Server den naechsten freien
 from __future__ import annotations
 
 import argparse
-import fcntl
 import json
 import os
 import re
@@ -45,13 +53,15 @@ import threading
 import time
 import urllib.request
 from pathlib import Path
-from typing import Any, BinaryIO, Optional, Sequence
+from typing import Any, Optional, Sequence
 
 from opencivil.programm import NAME, fenster, pfade
+from opencivil.programm.aktualisieren import Aktualisierung
 from opencivil.programm.anwesenheit import Anwesenheit, seite_von
 from opencivil.programm.arbeitsstand import DATEINAME, Arbeitsstand
 from opencivil.programm.einrichtung import Einrichtung
-from opencivil.programm.paketordner import PYODIDE, PYODIDE_ADRESSE, paket
+from opencivil.programm.paketordner import CODE, PYODIDE, PYODIDE_ADRESSE, paket
+from opencivil.programm.sperre import sperren
 from opencivil.web.dienst import Antwort
 from opencivil.web.server import bericht_mit_pdf, binden
 from opencivil.web.umschlag import fehlerdaten
@@ -92,22 +102,26 @@ class Programm:
     Das laufende Programm: der Server mit seinen Wegen, wer gerade
     hinschaut, und was es in ``dokumente`` ablegt -- ohne einen eigenen
     Ordner im Ordner des Benutzers fuer seine Dokumente. Was es im Menue und
-    in Claude einrichtet, sagt ``einrichtung``; fehlt sie, nimmt es die
-    seines Pakets (:func:`~opencivil.programm.paketordner.paket`) -- aus dem
-    Quellcode richtet es nichts ein. Pyodide liegt im Paket neben den
+    in Claude einrichtet, sagt ``einrichtung``, wie es neue Fassungen holt,
+    ``aktualisierung``; fehlen sie, nimmt es die seines Pakets
+    (:func:`~opencivil.programm.paketordner.paket`) -- aus dem Quellcode
+    richtet es nichts ein und holt nichts. Pyodide liegt im Paket neben den
     Fassungen des Programms, nicht in ihnen: der Server liefert es von dort.
     """
 
     def __init__(self, port: int, anwesenheit: Optional[Anwesenheit] = None,
                  dokumente: Optional[Path] = None,
-                 einrichtung: Optional[Einrichtung] = None) -> None:
+                 einrichtung: Optional[Einrichtung] = None,
+                 aktualisierung: Optional[Aktualisierung] = None) -> None:
         self.anwesenheit = anwesenheit or Anwesenheit()
         self.dokumente = dokumente or pfade.dokumente()
         self.arbeitsstand = Arbeitsstand(self.dokumente / DATEINAME)
         ordner = paket()
-        if einrichtung is None and ordner is not None:
-            einrichtung = Einrichtung.fuer(ordner)
+        if ordner is not None:
+            einrichtung = einrichtung or Einrichtung.fuer(ordner)
+            aktualisierung = aktualisierung or Aktualisierung.fuer(ordner)
         self.einrichtung = einrichtung
+        self.aktualisierung = aktualisierung
         wege = {
             ("GET", "/programm/"): self.steckbrief,
             ("POST", "/programm/hier"): self.hier,
@@ -116,11 +130,11 @@ class Programm:
             ("GET", "/programm/arbeitsstand"): self.arbeitsstand.lesen,
             ("POST", "/programm/arbeitsstand"): self.arbeitsstand.ablegen,
             ("POST", "/api/bericht"): self.bericht,
-            ("GET", "/programm/einrichtung"): _ohne_paket,
         }
-        if einrichtung:
-            wege[("GET", "/programm/einrichtung")] = einrichtung.zeigen
-            wege[("POST", "/programm/einrichtung")] = einrichtung.aendern
+        for weg, teil in (("einrichtung", einrichtung), ("aktualisierung", aktualisierung)):
+            wege[("GET", f"/programm/{weg}")] = teil.zeigen if teil else _ohne_paket
+            if teil:
+                wege[("POST", f"/programm/{weg}")] = teil.aendern
         self.server = binden(port, wege=wege, ordner={PYODIDE_ADRESSE: ordner / PYODIDE}
                              if ordner is not None else None)
         self.adresse = f"http://127.0.0.1:{self.server.server_address[1]}/"
@@ -150,8 +164,15 @@ class Programm:
         self.anwesenheit.weg(seite)
         return Antwort({})
 
-    def neues_fenster(self, _rumpf: Any = None) -> Antwort:
-        """Oeffnet ein Fenster -- beim Start, und fuer jeden weiteren."""
+    def neues_fenster(self, rumpf: Any = None) -> Antwort:
+        """
+        Oeffnet ein Fenster -- beim Start, und fuer jeden weiteren. Klopft ein
+        Programm mit anderem Code an (``{"code": …}``, Dateikopf, «Eine neue
+        Fassung») und ist kein Fenster mehr offen, endet dieses statt dessen.
+        """
+        code = rumpf.get("code") if isinstance(rumpf, dict) else None
+        if isinstance(code, str) and code != str(CODE) and self.anwesenheit.abtreten():
+            return _endet()
         if not self.anwesenheit.erwarten():
             return _endet()
         fenster.oeffnen(self.adresse + "web/")
@@ -205,26 +226,11 @@ def _endet() -> Antwort:
 # ===========================================================================
 
 
-def sperren(pfad: Path) -> Optional[BinaryIO]:
-    """
-    Die Sperre des laufenden Programms: die Datei ``pfad``, offen und gesperrt
-    -- ``None``, wenn ein anderer Prozess sie haelt. Sie gilt, bis die Datei
-    zu ist oder der Prozess endet.
-    """
-    pfad.parent.mkdir(parents=True, exist_ok=True)
-    datei = open(pfad, "ab")
-    try:
-        fcntl.flock(datei, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        datei.close()
-        return None
-    return datei
-
-
 def anklopfen(ordner: Path, *, mit_fenster: bool = True) -> Optional[str]:
     """
     Die Adresse des laufenden Programms, das auf Wunsch ein neues Fenster
-    oeffnet -- ``None``, wenn keines antwortet.
+    oeffnet -- ``None``, wenn keines antwortet, oder wenn es abtritt, weil
+    dieser Start ein anderes Programm ist.
     """
     try:
         adresse = json.loads((ordner / ADRESSE).read_text(encoding="utf-8"))["adresse"]
@@ -232,7 +238,8 @@ def anklopfen(ordner: Path, *, mit_fenster: bool = True) -> Optional[str]:
         return None
     if not isinstance(adresse, str) or not EIGENE_ADRESSE.fullmatch(adresse):
         return None
-    anfrage = (urllib.request.Request(adresse + "programm/fenster", data=b"{}", method="POST")
+    rumpf = json.dumps({"code": str(CODE)}).encode("utf-8")
+    anfrage = (urllib.request.Request(adresse + "programm/fenster", data=rumpf, method="POST")
                if mit_fenster else urllib.request.Request(adresse + "programm/"))
     try:
         with _DIREKT.open(anfrage, timeout=2) as antwort:

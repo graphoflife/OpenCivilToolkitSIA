@@ -1,5 +1,5 @@
 ---
-erzeugt: 0fdf7ab271ff
+erzeugt: f7a52ccb592e
 art: modul
 tags: [modul]
 ---
@@ -104,5 +104,7 @@ kein anderer.
 
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]
+- [[opencivil.programm.aktualisieren]]
 - [[opencivil.programm.arbeitsstand]]
 - [[opencivil.programm.einrichtung]]
+- [[opencivil.programm.merken]]

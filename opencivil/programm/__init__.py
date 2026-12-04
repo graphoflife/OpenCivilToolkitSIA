@@ -9,7 +9,9 @@ ist (:mod:`opencivil.programm.starter`, :mod:`opencivil.programm.anwesenheit`),
 den Arbeitsstand als Datei (:mod:`opencivil.programm.arbeitsstand`), seine
 Ordner im Benutzerordner (:mod:`opencivil.programm.pfade`) und, aus seinem
 Paket, den Eintrag ins Menue und in Claude Desktop
-(:mod:`opencivil.programm.einrichtung`).
+(:mod:`opencivil.programm.einrichtung`) und neue Fassungen von GitHub
+(:mod:`opencivil.programm.aktualisieren`, :mod:`opencivil.programm.freigaben`).
+Wie das Paket aufgebaut ist, sagt :mod:`opencivil.programm.paketordner`.
 
 Gerechnet wird hier nichts: das Programm ist der Server der Oberflaeche
 (:mod:`opencivil.web.server`) mit einigen Wegen mehr.

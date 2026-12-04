@@ -1,0 +1,329 @@
+---
+erzeugt: 951564db260c
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/programm/aktualisieren.py
+> neue Fassungen des Programms holen.
+> Paket [[opencivil.programm]] · [Quelltext](../../opencivil/programm/aktualisieren.py)
+
+## VERANTWORTUNG
+
+Was die Einstellungen unter «Updates» zeigen und tun
+(`web/js/aktualisierung.js`): fragen, ob es auf GitHub eine neuere
+Fassung gibt ([[opencivil.programm.freigaben|freigaben]]), sie holen und ins
+Paket legen ([[opencivil.programm.aktualisieren#Aktualisierung.holen|Aktualisierung.holen]]), und waehlen, welche Fassung
+beim naechsten Start laeuft ([[opencivil.programm.aktualisieren#Aktualisierung.waehlen|Aktualisierung.waehlen]]). Nur aus dem
+Paket ([[opencivil.programm.paketordner#paket|paket]]): aus dem Quellcode
+kommt Neues mit «git pull».
+
+
+## WIE OFT
+
+Der Schalter «Updates» hat drei Stellungen ([[opencivil.programm.aktualisieren#Konstanten|MODI]]): «automatisch»
+holt eine neue Fassung von selbst, «melden» sagt sie einmal an, «aus»
+fragt GitHub nie. Gefragt wird, wenn die Seite startet, hoechstens einmal
+am Tag – nicht beim allerersten Start, an dem sie erst fragt, wie es sein
+soll –, und wann immer jemand «Jetzt pruefen» klickt.
+
+
+## EINE FASSUNG HOLEN
+
+Erst die Pruefsummen der Freigabe, dann ihr Zip, mit einer Obergrenze.
+Stimmt seine Pruefsumme, kommt es in einen Ordner neben den Fassungen, der
+keine ist (`.neu-1.2`): nur Dateien, nur unter «OpenCivil/», nichts
+hinaus ([[opencivil.programm.aktualisieren#auspacken|auspacken]]). Nennt sein `fassung.json` die Fassung der
+Marke und passt es zum Paket – dasselbe Python, dasselbe Pyodide
+([[opencivil.programm.aktualisieren#unpassend|unpassend]]) –, bekommt der Ordner den Namen der Fassung, und
+`programm/aktuell` nennt sie: sie gilt ab dem naechsten Start. Die vorige
+bleibt bis zum naechsten Update; was aelter ist und nicht laeuft, geht weg
+([[opencivil.programm.paketordner#weglegen|weglegen]]). Bricht etwas ab, laeuft
+alles weiter wie zuvor; was halb daliegt, raeumt das naechste Holen weg.
+Passt eine Fassung nicht zum Paket, merkt sich das Programm das: es laedt
+sie nicht jeden Tag neu, und die Seite sagt, dass es das ganze Paket neu
+braucht.
+
+
+## ZURUECK
+
+Jede Fassung, die im Paket liegt, laesst sich fuer den naechsten Start
+waehlen. Von selbst holt das Programm danach nur, was neuer ist als die
+neueste im Paket: wer zurueckgeht, bleibt dort, bis eine neuere kommt.
+
+
+## WAS ES SICH MERKT
+
+Die Stellung des Schalters steht in den Einstellungen des Programms
+([[opencivil.programm.pfade#Konstanten|EINSTELLUNGEN]]), was GitHub zuletzt
+gesagt hat, wann, und welche Fassung schon angesagt ist, im Zustand
+([[opencivil.programm.aktualisieren#Konstanten|ZUSTAND]]). Ohne ihn fragte jeder Start von neuem.
+
+## Inhalt
+
+### AktualisierungsFehler
+
+```python
+class AktualisierungsFehler(Exception)
+```
+
+Eine Fassung laesst sich nicht holen oder waehlen – mit dem Satz, der sagt, warum.
+
+### Aktualisierung
+
+```python
+class Aktualisierung
+```
+
+Die Updates des Pakets in `paket`: die Stellung des Schalters steht in
+`einstellungen`, was GitHub gesagt hat, in `zustand`. Die Orte nach
+XDG gibt [[opencivil.programm.aktualisieren#Aktualisierung.fuer|fuer]]; ein Test nimmt leere Ordner, eine nachgebaute
+[[opencivil.programm.freigaben#Quelle|Quelle]] und eine Uhr, die er
+stellt. `laeuft` ist die Fassung dieses Prozesses.
+
+#### Aktualisierung.fuer
+
+```python
+@classmethod
+def fuer(cls, paket: Path) -> 'Aktualisierung'
+```
+
+#### Aktualisierung.programm
+
+```python
+@property
+def programm(self) -> Path
+```
+
+#### Aktualisierung.zeigen
+
+```python
+def zeigen(self, _rumpf: Any=None) -> Antwort
+```
+
+Welche Fassung laeuft und startet, was GitHub gesagt hat, was neu ist ([[opencivil.programm.aktualisieren#Aktualisierung.stand|stand]]).
+
+#### Aktualisierung.aendern
+
+```python
+def aendern(self, rumpf: Any) -> Antwort
+```
+
+Eines von: `{"modus": "automatisch"}` stellt den Schalter;
+`{"pruefen": true}` fragt GitHub jetzt, `{"beim_start": true}`
+nur, wenn es faellig ist; `{"holen": "1.2"}` holt eine Fassung,
+`{"waehlen": "1.1"}` waehlt eine fuer den naechsten Start;
+`{"angesagt": "1.2"}` haelt fest, dass die Seite sie angesagt hat.
+Die Antwort ist der neue Stand, dazu in `meldung`, was geschehen ist.
+
+#### Aktualisierung.stand
+
+```python
+def stand(self) -> Dict[str, Any]
+```
+
+Fuer die Seite: der Schalter (`modus`), welche Fassung laeuft und
+welche beim naechsten Start (`laeuft`, `startet`), welche im
+Paket liegen, mit ihrem Namen (`fassungen`), was die neueren bringen, von der
+neuesten an (`neu`), welche sich holen laesst (`holen`) und
+welche eben kommt (`laedt`), in Saetzen, wie es steht (`saetze`),
+ob es das ganze Paket neu braucht (`paket_neu`) und welche Fassung
+die Seite beim Start einmal ansagt (`ansagen`).
+
+#### Aktualisierung.modus
+
+```python
+def modus(self) -> str
+```
+
+Die Stellung des Schalters «Updates».
+
+#### Aktualisierung.pruefen
+
+```python
+def pruefen(self) -> None
+```
+
+Fragt GitHub nach den Freigaben und merkt sich die Antwort – oder, dass keine kam.
+
+#### Aktualisierung._beim_start
+
+```python
+def _beim_start(self, _wert: bool) -> str
+```
+
+Wenn die Seite startet: fragen, wenn es faellig ist, und bei «automatisch» holen.
+
+#### Aktualisierung._faellig
+
+```python
+def _faellig(self) -> bool
+```
+
+Ob heute noch nicht gefragt ist – nach der Uhr dieses Rechners.
+
+#### Aktualisierung.holen
+
+```python
+def holen(self, nummer: str) -> str
+```
+
+Holt die Fassung `nummer` ins Paket und waehlt sie fuer den
+naechsten Start; liegt sie schon dort, waehlt es sie nur. Gibt in
+einem Satz zurueck, was geschehen ist.
+
+#### Aktualisierung._ins_paket
+
+```python
+def _ins_paket(self, freigabe: Freigabe) -> None
+```
+
+Laedt, prueft und packt die Fassung aus, gibt ihr den Namen und waehlt sie.
+
+#### Aktualisierung._im_hintergrund
+
+```python
+def _im_hintergrund(self) -> None
+```
+
+Holt bei «automatisch» die neueste Fassung, die sich holen laesst, in einem eigenen Faden.
+
+#### Aktualisierung._still_holen
+
+```python
+def _still_holen(self, nummer: str) -> None
+```
+
+Was dabei schiefgeht, steht im Protokoll; der naechste Start versucht es wieder.
+
+#### Aktualisierung.waehlen
+
+```python
+def waehlen(self, nummer: str) -> str
+```
+
+Waehlt eine Fassung im Paket fuer den naechsten Start. Kennt sie eine
+aeltere Datenfassung als eine andere im Paket, sagt der Satz, was das
+fuer gespeicherte Dateien heisst.
+
+#### Aktualisierung._neuere
+
+```python
+def _neuere(self, gemerkt: Dict[str, Any]) -> List[Freigabe]
+```
+
+Die Freigaben, die neuer sind als die neueste Fassung im Paket, die neueste zuerst.
+
+#### Aktualisierung._unpassend
+
+```python
+def _unpassend(self, gemerkt: Dict[str, Any], neuere: List[Freigabe]) -> Optional[str]
+```
+
+Warum die neueste nicht zum Paket passt – wenn das Holen es so gesagt hat, mit diesem Paket.
+
+#### Aktualisierung._github_satz
+
+```python
+def _github_satz(self, gemerkt: Dict[str, Any], neueste: Optional[str], grund: Optional[str], laedt: Optional[str]) -> str
+```
+
+Was GitHub zuletzt gesagt hat, in einem Satz. Wann es fragt, sagt die
+Seite beim Schalter.
+
+### auspacken
+
+```python
+def auspacken(zip_pfad: Path, ziel: Path) -> Dict[str, Any]
+```
+
+Packt das Programm im Zip nach `ziel` aus und gibt zurueck, was es
+braucht (`fassung.json`). Nur gewoehnliche Dateien unter
+[[opencivil.programm.paketordner#Konstanten|OBEN]] kommen heraus, keine
+Verknuepfung, kein Pfad hinaus; was anderes darin liegt, bricht ab.
+
+### _im_programm
+
+```python
+def _im_programm(eintrag: zipfile.ZipInfo) -> tuple
+```
+
+Wohin ein Eintrag des Zips gehoert, unter [[opencivil.programm.paketordner#Konstanten|OBEN]] – oder es bricht ab.
+
+### unpassend
+
+```python
+def unpassend(braucht: Dict[str, Any], mitgebracht: Dict[str, Any]) -> Optional[str]
+```
+
+Warum eine Fassung, die `braucht`, nicht zum Paket passt, das
+`mitgebracht` hat – `None`, wo sie passt: dasselbe Python bis auf
+die letzte Zahl, dasselbe Pyodide.
+
+### _summe
+
+```python
+def _summe(summen: str, name: str) -> str
+```
+
+Die Pruefsumme von `name` in einer Liste, wie `sha256sum` sie schreibt.
+
+### _gemerkte
+
+```python
+def _gemerkte(gemerkt: Dict[str, Any]) -> List[Freigabe]
+```
+
+Die Freigaben, die sich das Programm gemerkt hat, die neueste zuerst – was nicht taugt, nicht.
+
+### _zeit
+
+```python
+def _zeit(wert: Any) -> Optional[datetime]
+```
+
+Eine Zeit, wie das Programm sie ablegt – `None`, wo keine taugt.
+
+### _wann
+
+```python
+def _wann(zeit: datetime, jetzt: datetime) -> str
+```
+
+«heute um 10:05», sonst «am 4.12.2026 um 10:05» – in der Zeit dieses Rechners.
+
+### _genannt
+
+```python
+def _genannt(nummer: str) -> str
+```
+
+«Fassung 1.2» – die ohne Nummer, von vor der ersten Freigabe, in Worten.
+
+
+## Konstanten
+
+- `MODI = ('automatisch', 'melden', 'aus')` – Die Stellungen des Schalters «Updates», und welche gilt, bis jemand waehlt.
+- `VORGABE = 'melden'`
+- `ZUSTAND = 'aktualisierung.json'` – Was sich das Programm ueber die Freigaben merkt, im Zustandsordner.
+- `HOLT = '.holt'` – Wer gerade eine Fassung holt, haelt diese Datei unter `programm/` gesperrt.
+- `ZIP_BYTES = 200000000` – So gross duerfen Zip und Pruefsummen hoechstens sein, so gross das Programm ausgepackt.
+- `SUMMEN_BYTES = 100000`
+- `AUSGEPACKT_BYTES = 1000000000`
+- `GEMERKT = 10` – So viele Freigaben merkt sich das Programm, die neuesten.
+
+## Braucht
+
+- [[opencivil.core.sprache]]
+- [[opencivil.fassung]]
+- [[opencivil.programm.freigaben]]
+- [[opencivil.programm.merken]]
+- [[opencivil.programm.paketordner]]
+- [[opencivil.programm.pfade]]
+- [[opencivil.programm.sperre]]
+- [[opencivil.projekt.datei]]
+- [[opencivil.web.dienst]]
+- [[opencivil.web.umschlag]]
+
+## Gebraucht von
+
+- [[opencivil.programm.starter]]

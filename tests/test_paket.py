@@ -171,9 +171,13 @@ class TestLinux(unittest.TestCase):
         programm = sorted(n[len(fassung_im_paket):] for n, e in self.eintraege.items()
                           if n.startswith(fassung_im_paket) and e.isfile())
         self.assertEqual(programm, list(paket.programm()))
+        aktuell = f"{oben}/{paketordner.PROGRAMM}/{paketordner.AKTUELL}"
         self.assertEqual([n for n, e in self.eintraege.items() if e.isfile()
                           and n.startswith(f"{oben}/{paketordner.PROGRAMM}/")
-                          and not n.startswith(fassung_im_paket)], [])
+                          and not n.startswith(fassung_im_paket)], [aktuell])
+        with tarfile.open(self.tar) as archiv:
+            self.assertEqual(archiv.extractfile(aktuell).read().decode("utf-8"),
+                             f"{paketordner.ordnername(fassung.FASSUNG)}\n")
         pyodide = sorted(n[len(f"{oben}/{paketordner.PYODIDE}/"):] for n, e in self.eintraege.items()
                          if n.startswith(f"{oben}/{paketordner.PYODIDE}/") and e.isfile())
         self.assertEqual(pyodide, [d[len(paket.PYODIDE):] for d in paket.dateien()
