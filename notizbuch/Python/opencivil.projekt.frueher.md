@@ -1,20 +1,27 @@
 ---
-erzeugt: b82cadd8fed2
+erzeugt: 511f45b87853
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/projekt/frueher.py
-> was eine Projektdatei von frueher anders schreibt.
+> der Uebergang 0 → 1: Dateien von vor dem 2026-12-04.
 > Paket [[opencivil.projekt]] · [Quelltext](../../opencivil/projekt/frueher.py)
 
 ## VERANTWORTUNG
 
-Alte Speicherstaende muessen nicht weiter gehen (Benutzer, 2026-10-11). Wo
-sich eine alte Angabe ohne Rueckfrage in die neue Form bringen laesst und
-dasselbe rechnet, liest das Projekt sie trotzdem
-([[opencivil.projekt.projekt#Projekt.aus_dict|aus_dict]]): vor dem strengen
-Lesen nimmt es sie heraus, danach setzt es sie in der neuen Form ein – mit
-denselben Methoden, mit denen man ein Projekt in Python baut.
+Bis 2026-12-04 trug eine Projektdatei keine Datenfassung, und alte
+Speicherstaende mussten nicht weiter gehen (Benutzer, 2026-10-11). Wo sich
+eine alte Angabe ohne Rueckfrage in die neue Form bringen liess und dasselbe
+rechnete, las das Projekt sie trotzdem. Das ist seither der Uebergang
+0 → 1 ([[opencivil.projekt.frueher#bis_datenfassung_1|bis_datenfassung_1]], [[opencivil.projekt.datenfassung|datenfassung]]):
+ein einzelnes Projekt, wie bis 2026-11-20 gespeichert, wird eine Mappe mit
+ihm, und jedes Projekt kommt durch die Umbauten unten. Vor dem strengen
+Lesen nehmen sie heraus, was alt ist; danach setzen sie es in der neuen Form
+ein – mit denselben Methoden, mit denen man ein Projekt in Python baut, und
+mit einem Satz je Umbau, was er angepasst hat.
+
+Damit liest der Uebergang mit dem Code von heute: er darf nur der letzte
+sein ([[opencivil.projekt.datenfassung#Uebergang|mit_heutigem_code]]).
 
 
 ## DAS WASSER (2026-11-27)
@@ -90,13 +97,14 @@ beim Lesen.
 ### wasser_einsetzen
 
 ```python
-def wasser_einsetzen(projekt: 'Projekt', alte: List[Alt]) -> None
+def wasser_einsetzen(projekt: Projekt, alte: List[Alt]) -> List[str]
 ```
 
 Je Zahl eine Fluessigkeit, die so viel wiegt: zu 10 kN/m³, der Vorgabe
 von damals, das Wasser – das des Projekts, wenn es schon eines hat –,
 zu einer anderen eine eigene Fluessigkeit mit der Dichte dazu. Jeder
-Eintrag nimmt die seine; so rechnet die Datei wie zuvor.
+Eintrag nimmt die seine; so rechnet die Datei wie zuvor. Je Eintrag ein
+Satz, welche.
 
 ### _alt
 
@@ -109,10 +117,11 @@ Ob ein Eintrag noch eine Zahl `gamma_w` hat und keine Fluessigkeit.
 ### umrechnung_setzen
 
 ```python
-def umrechnung_setzen(roh: Any) -> Any
+def umrechnung_setzen(roh: Any) -> Tuple[Any, List[str]]
 ```
 
-`roh` mit dem Schalter η_a an jedem Pfahl, der keinen hat – siehe Dateikopf.
+`roh` mit dem Schalter η_a an jedem Pfahl, der keinen hat – siehe
+Dateikopf –, und je Pfahl ein Satz, wie er steht.
 
 ### _umrechnung
 
@@ -126,13 +135,22 @@ die Grundlage keine ist: das meldet dann das Lesen.
 ### spannungen_als_faktoren
 
 ```python
-def spannungen_als_faktoren(roh: Any) -> Any
+def spannungen_als_faktoren(roh: Any) -> Tuple[Any, List[str]]
 ```
 
 `roh` mit Faktoren statt der Spannungen der Spannglieder – siehe
-Dateikopf. Was sich nicht umrechnen laesst, weil der Spannstahl fehlt
-oder eine Spannung keine Zahl ist, bleibt stehen und meldet sich beim
-Lesen.
+Dateikopf –, und je Glied mit einer Spannung als Zahl ein Satz, welcher
+Faktor sie ist. Was sich nicht umrechnen laesst, weil der Spannstahl
+fehlt oder eine Spannung keine Zahl ist, bleibt stehen und meldet sich
+beim Lesen.
+
+### _faktorsatz
+
+```python
+def _faktorsatz(alt: Any, neu: Any) -> str
+```
+
+Was aus den Spannungen eines Glieds geworden ist – leer, wo keine eine Zahl war.
 
 ### _zugfestigkeiten
 
@@ -153,19 +171,22 @@ Ein Glied mit Faktoren statt Spannungen – `glied` selbst, wo das nicht geht.
 ### traeger_umbenennen
 
 ```python
-def traeger_umbenennen(roh: Any) -> Any
+def traeger_umbenennen(roh: Any) -> Tuple[Any, List[str]]
 ```
 
-`roh` mit Traegern statt Unterzuegen in jeder Decke – siehe Dateikopf.
+`roh` mit Traegern statt Unterzuegen in jeder Decke – siehe
+Dateikopf –, und je Decke mit Unterzuegen ein Satz, wie sie nun heissen;
+eine ohne sagt nichts.
 
 ### _traeger
 
 ```python
-def _traeger(decke: Any) -> Any
+def _traeger(decke: Any) -> Tuple[Any, Dict[str, str]]
 ```
 
-Eine Decke mit `traeger` statt `unterzuege` – `decke` selbst, wo
-sie keine solche Liste hat oder schon beide: das meldet dann das Lesen.
+Eine Decke mit `traeger` statt `unterzuege`, dazu die neuen Namen
+der Kennungen – `decke` selbst, wo sie keine solche Liste hat oder
+schon beide: das meldet dann das Lesen.
 
 ### waende_heraus
 
@@ -175,29 +196,32 @@ def waende_heraus(roh: Any) -> Tuple[Any, List[Waende]]
 
 `roh` ohne die Waende der Gebaeude, mit `kern` statt `waende` als
 Grundschwingzeit und dem η_EI der Waende in jedem Geschoss, dazu je
-Gebaeude mit Waenden, die eine Analyse haben, wo es steht und welche –
-siehe Dateikopf. Was sich nicht so lesen laesst, bleibt stehen und
-meldet sich beim Lesen.
+Gebaeude mit Waenden, wo es steht, welche eine Analyse haben und wie
+viele keine – siehe Dateikopf. Gehen die Waende eines Gebaeudes nicht
+ohne Rueckfrage in einen Kern, sagt ein Fehler, warum ([[opencivil.projekt.frueher#_waende|_waende]]).
 
 ### _waende
 
 ```python
-def _waende(gebaeude: Any, analysen: AbstractSet[Any]) -> Optional[Tuple[Any, List[Wand]]]
+def _waende(gebaeude: Any, analysen: AbstractSet[Any]) -> Optional[Tuple[Any, List[Wand], int]]
 ```
 
-Das gemeinsame η_EI der Waende eines Gebaeudes und je Wand mit Analyse,
-was der Kern von ihr braucht – `None`, wo es keine Waende hat oder
-sie nicht ohne Rueckfrage in einen Kern gehen.
+Das gemeinsame η_EI der Waende eines Gebaeudes, je Wand mit Analyse,
+was der Kern von ihr braucht, und wie viele keine haben – `None`, wo
+es keine Waende hat. Gehen sie nicht ohne Rueckfrage in einen Kern –
+verschiedene η_EI, eine Analyse, die es nicht gibt –, sagt ein Fehler,
+warum: die Datei geht dann nicht auf.
 
 ### kern_einsetzen
 
 ```python
-def kern_einsetzen(projekt: 'Projekt', alte: List[Waende]) -> None
+def kern_einsetzen(projekt: Projekt, alte: List[Waende]) -> List[str]
 ```
 
 Je Gebaeude mit Waenden von frueher ein Kern aus ihnen, den jedes
 Geschoss nimmt – eine neue Analyse «Kern …» mit dem Namen des
-Gebaeudes, siehe Dateikopf.
+Gebaeudes, siehe Dateikopf –, und je Gebaeude die Saetze, was aus
+seinen Waenden geworden ist.
 
 ### _kopieren
 
@@ -217,6 +241,30 @@ def _ohne(felder: Mapping[str, Any], *weg: str) -> Dict[str, Any]
 
 Die Felder eines Elements ohne seine Kennung und ohne `weg`.
 
+### bis_datenfassung_1
+
+```python
+def bis_datenfassung_1(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Der Uebergang 0 → 1 ([[opencivil.projekt.datenfassung|datenfassung]]): eine Datei
+von vor dem 2026-12-04, wie sie bis dahin aufging. Ein einzelnes
+Projekt, wie bis 2026-11-20 gespeichert, wird eine Mappe mit ihm; jedes
+Projekt kommt durch die Umbauten oben. Je Umbau ein Satz, mit dem
+Projekt davor: «Projekt 'Halle', Grundbruch 'A': statt γ_w …».
+
+### _projekt
+
+```python
+def _projekt(roh: Any) -> Tuple[Any, List[str]]
+```
+
+Ein Projekt von vor dem 2026-12-04 in der Form der Datenfassung 1, mit
+den Saetzen seiner Umbauten – `roh` selbst, wo es keinen braucht.
+Setzt einer etwas ins gelesene Projekt ein, wird es einmal gelesen und
+neu geschrieben. Laesst es sich nicht lesen, bleibt es, wie die Umbauten
+es lassen: das Lesen der Mappe meldet den Fehler dann mit seinem Ort.
+
 
 ## Konstanten
 
@@ -224,20 +272,28 @@ Die Felder eines Elements ohne seine Kennung und ohne `weg`.
 - `Alt = Tuple[str, int, float]` – Wo ein Eintrag mit einer alten Zahl stand: Liste, Stelle, Zahl in kN/m³.
 - `_ETA_A_BIS_DAHIN = 0.7` – η_a eines Pfahls ohne Zahl in der Datei, bis 2026-11-27.
 - `_SPANNUNGEN = ('sigma_p0', 'sigma_pinf')` – Was ein Spannglied bis 2026-11-27 statt seiner Faktoren hatte.
+- `_ZEICHEN = (('sigma_p0', 'anteil_p0', 'σ_p0', 'σ_p0/f_pk'), ('sigma_pinf', 'ante…` – Je Spannung von frueher ihr Faktor und wie beide in einem Satz heissen.
 - `_ABSTAND = 1000.0` – So weit liegen die Waende von frueher im Kern auseinander, in mm: sie beruehren sich nicht und bleiben getrennte Teile.
 - `Wand = Tuple[str, bool, int]` – Je Wand von frueher mit Analyse: deren Kennung, ob sie um 90 Grad gedreht lag, und wie oft sie zaehlte.
-- `Waende = Tuple[int, List[Wand]]` – Ein Gebaeude mit Waenden von frueher: seine Stelle in der Liste und seine Waende.
+- `Waende = Tuple[int, List[Wand], int]` – Ein Gebaeude mit Waenden von frueher: seine Stelle in der Liste, seine Waende mit Analyse und wie viele ohne wegfallen.
+- `VERBLEIB = (('^(?!projekte\\[)', 'projekte[0].'), ('\\.(grundbrueche|pfaehle)\\[…` – Wohin ein Wert einer Datei von vor dem 2026-12-04 geht, wo nicht an dieselbe Stelle – fuer [[opencivil.projekt.datenfassung#Uebergang|verbleib]]. Ein einzelnes Projekt wird das erste der Mappe; die Werte, die die Umbauten oben umrechnen oder weglassen, bleiben nicht, und ihre Saetze sagen es; die Unterzuege einer Decke heissen Traeger, ihre Zaehlung U wird die der Traeger.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.fluessigkeit]]
 - [[opencivil.material.spannstahl]]
 - [[opencivil.pfahl.pfahl]]
+- [[opencivil.projekt.decke]]
+- [[opencivil.projekt.erdbeben]]
+- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.spannglieder]]
 - [[opencivil.querschnitt.spannglieder]]
 
 ## Gebraucht von
 
-- [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.datenfassung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 83e08301ce2b
+erzeugt: 5fa09b5fca7e
 art: modul
 tags: [modul]
 ---
@@ -16,12 +16,15 @@ jedes heisst anders. Am Namen erkennt man ein Projekt in der Oberflaeche, in
 Meldungen und im Zwischenspeicher des Dienstes ([[opencivil.web.speicher]]).
 
 
-## EINE DATEI, ZWEI FORMEN
+## MIT IHRER DATENFASSUNG
 
-Seit 2026-11-20 schreibt die Oberflaeche `{"projekte": [...]}`. Eine Datei
-mit einem einzelnen Projekt, wie sie bis dahin geschrieben wurde, oeffnet als
-Mappe mit diesem einen. Umgeschrieben werden muss dafuer nichts: jedes
-Projekt steht in der Mappe so da wie vorher allein.
+Seit 2026-12-04 schreibt die Mappe die Nummer ihrer Form mit:
+`{"datenfassung": 1, "projekte": [...]}` ([[opencivil.projekt.datenfassung|.datenfassung]]).
+[[opencivil.projekt.mappe#Mappe.aus_dict|Mappe.aus_dict]] liest nur die Form von heute, das Gegenstueck zu
+[[opencivil.projekt.mappe#Mappe.als_dict|Mappe.als_dict]]; eine Datei, wie sie auch frueher gespeichert sein
+mag, oeffnet [[opencivil.projekt.mappe#Mappe.oeffnen|Mappe.oeffnen]] – und sagt, was dabei angepasst ist.
+Eine Datei mit einem einzelnen Projekt, wie bis 2026-11-20 gespeichert,
+wird so eine Mappe mit diesem einen.
 
 ## Inhalt
 
@@ -34,27 +37,9 @@ def projekt_aus_datei(roh: Any) -> Projekt
 Ein Projekt, wie es in einer Datei steht: erkannt ([[opencivil.projekt.mappe#Konstanten|KENNFELDER]]),
 gelesen und geprueft – durch denselben Leser wie alles andere
 ([[opencivil.projekt.lesen]]), nicht durch eine zweite Pruefung in
-JavaScript. Alte Formate liest er nicht; eine solche Datei nennt das
-erste Feld, das er nicht kennt.
-
-### _wer
-
-```python
-def _wer(roh: Any, i: int) -> str
-```
-
-Wie das Projekt an Stelle `i` in Meldungen heisst: «Projekt 'Halle'», ohne Namen «Projekt 2».
-
-### _im
-
-```python
-@contextmanager
-def _im(wer: str) -> Iterator[None]
-```
-
-Ein Fehler darin nennt sein Projekt zuerst – «Projekt 'Halle', Platte
-'Decke': …»: in einer Mappe steht eine Platte 'Decke' vielleicht in
-jedem Projekt. Wo der Ort schon das Projekt ist, steht es einmal.
+JavaScript. Er liest nur die Form von heute: eine aeltere bringt vorher
+[[opencivil.projekt.mappe#Mappe.oeffnen|Mappe.oeffnen]] hoch, und eine fremde Datei nennt das erste Feld,
+das er nicht kennt.
 
 ### Mappe
 
@@ -90,6 +75,29 @@ es aus. Ein leerer Name hiesse in der Oberflaeche ein leerer Knopf.
 def als_dict(self) -> Dict[str, Any]
 ```
 
+#### Mappe.form
+
+```python
+@staticmethod
+def form() -> Dict[str, Dict[str, Any]]
+```
+
+Die Form einer gespeicherten Mappe von heute, Pfad fuer Pfad
+([[opencivil.projekt.lesen#dateiform|dateiform]]) – je Datenfassung
+eingefroren ([[opencivil.projekt.datenfassung|datenfassung]]).
+
+#### Mappe.oeffnen
+
+```python
+@classmethod
+def oeffnen(cls, roh: Any) -> Tuple['Mappe', List[str]]
+```
+
+Eine Mappe aus einer Datei, aus welcher Datenfassung auch immer:
+hochgebracht ([[opencivil.projekt.datenfassung#hochbringen|hochbringen]]),
+gelesen und geprueft – dazu die Saetze, was dabei angepasst ist,
+keine, wo die Datei schon in der Form von heute dasteht.
+
 #### Mappe.aus_dict
 
 ```python
@@ -97,9 +105,9 @@ def als_dict(self) -> Dict[str, Any]
 def aus_dict(cls, roh: Any) -> 'Mappe'
 ```
 
-Eine Mappe aus der Datei, gelesen und geprueft. Ohne `projekte` ist
-es ein einzelnes Projekt, wie bis 2026-11-20 gespeichert – die Mappe
-hat dann dieses eine, und seine Meldungen lauten wie damals.
+Eine Mappe in der Form von heute, gelesen und geprueft – das
+Gegenstueck zu [[opencivil.projekt.mappe#Mappe.als_dict|als_dict]]. Eine Datei einer aelteren
+Datenfassung oeffnet [[opencivil.projekt.mappe#Mappe.oeffnen|oeffnen]].
 
 
 ## Konstanten
@@ -109,10 +117,12 @@ hat dann dieses eine, und seine Meldungen lauten wie damals.
 ## Braucht
 
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.datenfassung]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.projekt]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt]]
+- [[opencivil.projekt.projekt]]
 - [[opencivil.web.dienst]]

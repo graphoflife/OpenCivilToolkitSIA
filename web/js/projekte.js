@@ -104,9 +104,11 @@ async function entfernen(p) {
  * Öffnet eine Datei mit Projekten (ablage.js, `ausDateiLaden`): fragt, ob
  * sie die bisherigen ersetzen oder hinter ihnen dazukommen. Ein Name, den es
  * schon gibt, bekommt dann eine Nummer: «Halle» wird «Halle 2». Gezeigt wird
- * das erste aus der Datei.
+ * das erste aus der Datei. Stammt sie aus einer älteren Fassung, steht in
+ * der Frage, was der Kern beim Öffnen angepasst hat; die Datei selbst bleibt,
+ * wie sie ist.
  */
-export async function dateiAufnehmen({ mappe, datei }) {
+export async function dateiAufnehmen({ mappe, datei, angepasst = [] }) {
   const namen = (projekte) => undListe(projekte.map((p) => `«${p.name}»`));
   const zahl = mappe.projekte.length;
   const wie = await rueckfrage({
@@ -114,7 +116,11 @@ export async function dateiAufnehmen({ mappe, datei }) {
     zeichen: 'projekte',
     zusatz: datei,
     text: `Darin ${zahl === 1 ? 'steht ein Projekt' : `stehen ${zahl} Projekte`}: `
-      + `${namen(mappe.projekte)}.`,
+      + `${namen(mappe.projekte)}.${angepasst.length
+        ? ' Die Datei stammt aus einer älteren Fassung; beim Öffnen angepasst – die Datei '
+          + 'selbst bleibt, wie sie ist:'
+        : ''}`,
+    liste: angepasst,
     wahlen: [{
       wert: 'ersetzen',
       knopf: 'Alles ersetzen',
@@ -128,7 +134,9 @@ export async function dateiAufnehmen({ mappe, datei }) {
     }],
   });
   if (wie === 'ersetzen') {
-    projektSetzen(mappe.projekte[0], { mappe, ungespeichert: false });
+    // Angepasst steht nicht mehr da, was in der Datei steht: der Punkt am
+    // Speichern-Knopf sagt es.
+    projektSetzen(mappe.projekte[0], { mappe, ungespeichert: angepasst.length > 0 });
     melden(`«${datei}» geöffnet: ${namen(mappe.projekte)}.`);
   } else if (wie === 'hinzufuegen') {
     const vergeben = new Set(zustand.mappe.projekte.map((p) => p.name));

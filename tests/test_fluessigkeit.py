@@ -13,6 +13,7 @@ from opencivil.core.einheiten import KG_PRO_M3, KN_PRO_M3
 from opencivil.material.arten import MATERIALARTEN, keines
 from opencivil.projekt import Projekt, ProjektFehler
 from opencivil.projekt.aufbau.kern import kennwert
+from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
 
 
@@ -145,7 +146,10 @@ def von_frueher(projekt, *zahlen):
 
 
 class TestVonFrueher(unittest.TestCase):
-    """Eine Datei mit der Zahl γ_w öffnet sich und rechnet wie zuvor."""
+    """
+    Eine Datei mit der Zahl γ_w öffnet sich und rechnet wie zuvor -- durch
+    den Übergang 0 → 1, der sagt, welches Material jetzt gewählt ist.
+    """
 
     def projekt(self):
         p = Projekt(name="Probe")
@@ -160,16 +164,18 @@ class TestVonFrueher(unittest.TestCase):
         return p
 
     def test_zehn_wird_das_wasser(self):
-        p = Projekt.aus_dict(von_frueher(self.projekt(), 10.0, 10, 10.0))
+        p, saetze = alt_oeffnen(von_frueher(self.projekt(), 10.0, 10, 10.0))
         wasser = [m for m in p.materialien if m.art.value == "fluessigkeit"]
         self.assertEqual([(m.kennung, m.anzeigename, m.ist_normsorte) for m in wasser],
                          [("fl1", "Wasser", True)])
         self.assertEqual([e.wasser for e in p.grundbrueche + p.pfaehle], ["fl1"] * 3)
         self.assertEqual(dict(p.aufbauen().unfertige), {})
+        self.assertIn("Projekt 'Probe', Grundbruch 'A': statt γ_w = 10 kN/m³ ist jetzt das "
+                      "Material «Wasser» gewählt.", saetze)
 
     def test_eine_andere_zahl_wird_eine_eigene_fluessigkeit(self):
         """9.81 kN/m³ ist mit g = 10 m/s² eine Dichte von 981 kg/m³; gleiche Zahlen teilen sie."""
-        p = Projekt.aus_dict(von_frueher(self.projekt(), 9.81, 10.0, 9.81))
+        p, saetze = alt_oeffnen(von_frueher(self.projekt(), 9.81, 10.0, 9.81))
         namen = {m.kennung: m for m in p.materialien if m.art.value == "fluessigkeit"}
         a, b = p.grundbrueche
         eigen = namen[a.wasser]
@@ -178,12 +184,14 @@ class TestVonFrueher(unittest.TestCase):
         self.assertEqual(p.pfaehle[0].wasser, a.wasser)
         self.assertEqual(len(namen), 2)
         self.assertAlmostEqual(raumlast(p, a.wasser), 9.81)
+        self.assertIn("Projekt 'Probe', Pfahl 'P': statt γ_w = 9.81 kN/m³ ist jetzt das Material "
+                      "«FL1» gewählt, eine eigene Flüssigkeit mit 981 kg/m³.", saetze)
 
     def test_ein_wasser_im_projekt_wird_genommen(self):
         roh = von_frueher(self.projekt(), 10.0, 10.0, 10.0)
         roh["materialien"].append({"kennung": "fl7", "art": "fluessigkeit", "sorte": "Wasser",
                                    "name": "Wasser", "eigenstaendig": False})
-        p = Projekt.aus_dict(roh)
+        p, _ = alt_oeffnen(roh)
         self.assertEqual([m.kennung for m in p.materialien if m.art.value == "fluessigkeit"],
                          ["fl7"])
         self.assertEqual({e.wasser for e in p.grundbrueche + p.pfaehle}, {"fl7"})
@@ -191,7 +199,7 @@ class TestVonFrueher(unittest.TestCase):
     def test_was_keine_zahl_ist_meldet_sich(self):
         with self.assertRaisesRegex(ProjektFehler, "Grundbruch 'A': ein Feld 'gamma_w' gibt es "
                                                    "nicht"):
-            Projekt.aus_dict(von_frueher(self.projekt(), "zehn", 10.0, 10.0))
+            alt_oeffnen(von_frueher(self.projekt(), "zehn", 10.0, 10.0))
 
     def test_eine_neue_datei_bleibt_wie_sie_ist(self):
         p = self.projekt()

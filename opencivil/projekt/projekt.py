@@ -18,9 +18,10 @@ from __future__ import annotations
 
 import copy
 import json
+import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
 
 from opencivil.querschnitt.platte import LAGENZAHL, Richtung
 from opencivil.querschnitt.vorlagen import rechteck_der_skripte
@@ -37,10 +38,6 @@ from opencivil.projekt.eintraege import Beschreibung, MaterialEintrag, erstes_ma
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
-from opencivil.projekt.frueher import (
-    gamma_w_heraus, kern_einsetzen, spannungen_als_faktoren, traeger_umbenennen, umrechnung_setzen,
-    waende_heraus, wasser_einsetzen,
-)
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
 from opencivil.projekt.lesen import (
@@ -924,33 +921,40 @@ class Projekt(Beschreibung):
     # -- Speichern ----------------------------------------------------------
 
     def speichern(self, pfad: str | Path) -> Path:
+        """
+        Schreibt das Projekt als Projektdatei, wie «Speichern» der
+        Oberflaeche: eine Mappe mit ihm allein, mit ihrer Datenfassung
+        (:mod:`~opencivil.projekt.datenfassung`) -- geprueft wie beim Lesen
+        (:meth:`~opencivil.projekt.mappe.Mappe.pruefen`): was hier
+        gespeichert ist, geht auch wieder auf.
+        """
+        from opencivil.projekt.mappe import Mappe
+
+        mappe = Mappe([self])
+        mappe.pruefen()
         ziel = Path(pfad)
         ziel.parent.mkdir(parents=True, exist_ok=True)
-        ziel.write_text(
-            json.dumps(self.als_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+        ziel.write_text(json.dumps(mappe.als_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
         return ziel
 
     @classmethod
     def laden(cls, pfad: str | Path) -> "Projekt":
-        return cls.aus_dict(json.loads(Path(pfad).read_text(encoding="utf-8")))
+        """
+        Das Projekt einer Projektdatei mit einem einzigen, aus jeder
+        Datenfassung (:meth:`~opencivil.projekt.mappe.Mappe.oeffnen`). Was
+        dabei an einer aelteren angepasst ist, sagt eine Warnung; die Datei
+        selbst bleibt, wie sie ist.
+        """
+        from opencivil.projekt.mappe import Mappe
 
-    @classmethod
-    def aus_dict(cls, roh: Mapping[str, Any], wo: Optional[str] = None) -> "Projekt":
-        """
-        Ein Projekt aus der Datei, gelesen und geprueft. Was eine Datei von
-        frueher anders schreibt, bringt :mod:`~opencivil.projekt.frueher` in
-        die neue Form: die Zahl γ_w von Grundbruch und Pfahl wird ein Wasser,
-        die Spannungen eines Spannglieds werden Faktoren, ein Pfahl bekommt
-        den Schalter fuer η_a, die Waende eines Gebaeudes werden ein Kern,
-        und die Unterzuege einer Decke heissen Traeger.
-        """
-        roh = traeger_umbenennen(umrechnung_setzen(roh))
-        roh, alte = gamma_w_heraus(spannungen_als_faktoren(roh))
-        roh, waende = waende_heraus(roh)
-        projekt = super().aus_dict(roh, wo)
-        wasser_einsetzen(projekt, alte)
-        kern_einsetzen(projekt, waende)
-        return projekt
+        mappe, angepasst = Mappe.oeffnen(json.loads(Path(pfad).read_text(encoding="utf-8")))
+        if len(mappe.projekte) > 1:
+            raise ProjektFehler(f"In {pfad} stehen {len(mappe.projekte)} Projekte – Projekt.laden "
+                                f"liest eine Datei mit einem; alle öffnet Mappe.oeffnen.")
+        if angepasst:
+            warnings.warn(f"{pfad} stammt aus einer älteren Fassung; beim Öffnen angepasst:\n"
+                          + "\n".join(f"- {satz}" for satz in angepasst), stacklevel=2)
+        return mappe.projekte[0]
 
     # -- Startpunkt ---------------------------------------------------------
 

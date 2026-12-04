@@ -1,5 +1,5 @@
 ---
-erzeugt: 26faca670dc7
+erzeugt: 072003b55989
 art: modul
 tags: [modul]
 ---
@@ -665,6 +665,12 @@ dem [[opencivil.projekt.aufbau.kern#Aufbau|Aufbau]], der dabei herauskommt.
 def speichern(self, pfad: str | Path) -> Path
 ```
 
+Schreibt das Projekt als Projektdatei, wie «Speichern» der
+Oberflaeche: eine Mappe mit ihm allein, mit ihrer Datenfassung
+([[opencivil.projekt.datenfassung|datenfassung]]) – geprueft wie beim Lesen
+([[opencivil.projekt.mappe#Mappe.pruefen|pruefen]]): was hier
+gespeichert ist, geht auch wieder auf.
+
 #### Projekt.laden
 
 ```python
@@ -672,19 +678,10 @@ def speichern(self, pfad: str | Path) -> Path
 def laden(cls, pfad: str | Path) -> 'Projekt'
 ```
 
-#### Projekt.aus_dict
-
-```python
-@classmethod
-def aus_dict(cls, roh: Mapping[str, Any], wo: Optional[str]=None) -> 'Projekt'
-```
-
-Ein Projekt aus der Datei, gelesen und geprueft. Was eine Datei von
-frueher anders schreibt, bringt [[opencivil.projekt.frueher|frueher]] in
-die neue Form: die Zahl γ_w von Grundbruch und Pfahl wird ein Wasser,
-die Spannungen eines Spannglieds werden Faktoren, ein Pfahl bekommt
-den Schalter fuer η_a, die Waende eines Gebaeudes werden ein Kern,
-und die Unterzuege einer Decke heissen Traeger.
+Das Projekt einer Projektdatei mit einem einzigen, aus jeder
+Datenfassung ([[opencivil.projekt.mappe#Mappe.oeffnen|oeffnen]]). Was
+dabei an einer aelteren angepasst ist, sagt eine Warnung; die Datei
+selbst bleibt, wie sie ist.
 
 #### Projekt.neu
 
@@ -746,9 +743,9 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.fachwerkmodell]]
-- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.mappe]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.projekt.pfahl]]

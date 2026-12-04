@@ -66,7 +66,8 @@ import enum
 import functools
 import math
 import typing
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Tuple
+from contextlib import contextmanager
+from typing import Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Tuple
 
 from opencivil.core.bereich import Bereich
 from opencivil.core.einheiten import EINHEITSLOS, Einheit, Groesse
@@ -349,6 +350,63 @@ def _feldtyp(typ: Any, f: dataclasses.Field) -> Dict[str, Any]:
     return {"art": _BLAETTER.get(innen, "wert")}
 
 
+#: Wie ein Pfad in :func:`dateiform` durch eine Liste und eine Zuordnung geht.
+_WEG = {"optional": "", "liste": "[]", "zuordnung": "{}"}
+
+
+def dateiform(cls: type, vor: str = "") -> Dict[str, Dict[str, Any]]:
+    """
+    Was in einer Datei unter einem Eintrag der Klasse ``cls`` stehen darf,
+    Pfad fuer Pfad, vor jedem ``vor``: ``querschnitte[].h`` ist
+    ``{"art": "zahl", "einheit": "mm"}``. Je Feld die Art wie bei
+    :func:`feldtypen`, die Stellungen einer Wahl, die Einheit einer Zahl
+    und, wo ein Feld je Material waehlt, was ein Material ohne eigene waehlt
+    -- es steht nicht fuer jedes Material in der Datei. Nennt eine Klasse,
+    was ihre Felder je Art annehmen (``wortschatz``, etwa
+    :meth:`~opencivil.projekt.eintraege.MaterialEintrag.wortschatz`), steht
+    es dort unter ``je_art``.
+
+    Fuer die Datenfassungen (:mod:`~opencivil.projekt.datenfassung`): nicht
+    dazu gehoeren Beschriftungen, Grenzen und die Vorgaben der Felder -- sie
+    aendern nicht, was in einer Datei steht, die jedes Feld ausschreibt.
+    """
+    typen, bereiche = _typen(cls), _bereiche(cls)
+    form: Dict[str, Dict[str, Any]] = {}
+    for f in dataclasses.fields(cls):
+        pfad = vor + f.name
+        form[pfad] = angabe = _form(typen[f.name], f)
+        b = bereiche.get(f.name)
+        if b is not None and b.einheit is not None and b.einheit.name not in ("", "-"):
+            angabe["einheit"] = b.einheit.name
+        if "je_material" in f.metadata:
+            angabe["je_material"] = getattr(f.metadata["je_material"], "value",
+                                            f.metadata["je_material"])
+        art, innen = _art(typen[f.name])
+        while art in _WEG:
+            pfad += _WEG[art]
+            art, innen = _art(innen)
+        if art == "eintrag":
+            form.update(dateiform(innen, pfad + "."))
+    wortschatz = getattr(cls, "wortschatz", None)
+    for feld, je_art in (wortschatz() if wortschatz else {}).items():
+        form[vor + feld]["je_art"] = je_art
+    return form
+
+
+def _form(typ: Any, f: dataclasses.Field) -> Dict[str, Any]:
+    """Die Art eines Feldes fuer :func:`dateiform` -- wie bei :func:`feldtypen`, ohne Klassen und Stoffe."""
+    art, innen = _art(typ)
+    if art == "optional":
+        return {**_form(innen, f), "leer": True}
+    if art in ("liste", "zuordnung"):
+        return {"art": art, "von": _form(innen, f)}
+    if art == "eintrag":
+        return {"art": "eintrag"}
+    if _ist_wahl(innen):
+        return {"art": "wahl", "wahl": [m.value for m in f.metadata.get("wahl") or innen]}
+    return {"art": _BLAETTER.get(innen, "wert")}
+
+
 @functools.lru_cache(maxsize=None)
 def _bereiche(cls: type) -> Dict[str, Bereich]:
     """Die Bereiche der Felder einer Klasse, nach Feldnamen -- je Klasse einmal."""
@@ -503,6 +561,37 @@ def ort(cls: type, roh: Any) -> str:
     if not isinstance(roh, Mapping):
         return bezeichnung
     return _benannt(bezeichnung, roh.get("name"), roh.get("kennung")) or bezeichnung
+
+
+def projekt_ort(roh: Any, i: int) -> str:
+    """
+    Wie das Projekt an Stelle ``i`` einer Mappe in Meldungen heisst, aus der
+    Datei: «Projekt 'Halle'», ohne Namen «Projekt 2». Fuer die Fehler der
+    Mappe (:mod:`~opencivil.projekt.mappe`) und die Saetze eines Uebergangs
+    (:mod:`~opencivil.projekt.datenfassung`).
+    """
+    name = roh.get("name") if isinstance(roh, Mapping) else None
+    return _benannt("Projekt", name, None) or f"Projekt {i + 1}"
+
+
+@contextmanager
+def im_projekt(wer: str) -> Iterator[None]:
+    """
+    Ein Fehler darin nennt sein Projekt zuerst -- «Projekt 'Halle', Platte
+    'Decke': …»: in einer Mappe steht eine Platte 'Decke' vielleicht in
+    jedem Projekt. Wo der Ort schon das Projekt ist, steht es einmal.
+    ``wer`` wie :func:`projekt_ort`.
+    """
+    try:
+        yield
+    except ProjektFehler as fehler:
+        wo = fehler.wo
+        for eigen in (wer, "Projekt"):
+            if wo == eigen or wo.startswith(f"{eigen}, "):
+                raise ProjektFehler(fehler.grund, wo=wer + wo[len(eigen):],
+                                    falsch=fehler.falsch) from None
+        raise ProjektFehler(fehler.grund, wo=f"{wer}, {wo}" if wo else wer,
+                            falsch=fehler.falsch) from None
 
 
 def ort_von(eintrag: Any) -> str:

@@ -6,8 +6,10 @@ als Text, also gerundet. Ein Umbau, der verspricht, keine Zahl zu ändern,
 soll das auf die letzte Stelle belegen. Hier wird darum für die beiden
 Prüfprojekte jeder Wert und jedes Urteil der Berichtsziele abgelegt, dazu die
 ganze Antwort des Dienstes «rechnen» -- mit den Linien und Bildern, die der
-Bericht nicht zeigt -- und der Katalog. Ein zweiter Lauf sagt, was sich
-bewegt hat::
+Bericht nicht zeigt -- und der Katalog. Ebenso für jedes Projekt im Archiv
+der Datenfassungen (``tests/datenfassungen/archiv/``), geöffnet wie eine
+Datei: so belegt ein neuer Übergang, dass er keine Zahl einer alten Datei
+umdeutet. Ein zweiter Lauf sagt, was sich bewegt hat::
 
     python3 werkzeug/werteabdruck.py --schreiben     # vor dem Umbau
     python3 werkzeug/werteabdruck.py --vergleichen   # danach
@@ -22,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Tuple
@@ -31,15 +34,27 @@ sys.path.insert(0, str(WURZEL))
 
 ORDNER = WURZEL / "ausgabe" / "werteabdruck"
 
+#: Dateien jeder Datenfassung, je in ihrem Ordner <n>/ -- siehe tests/test_datenfassungen.py.
+ARCHIV = WURZEL / "tests" / "datenfassungen" / "archiv"
+
 #: So viele Abweichungen stehen je Datei da; die Zahl aller kommt dazu.
 ZEIGEN = 30
 
 
 def _projekte() -> Dict[str, Any]:
-    """Dieselben Projekte wie der Schnappschuss."""
-    from opencivil.projekt import Projekt
+    """
+    Dieselben Projekte wie der Schnappschuss, dazu die des Archivs: je Datei
+    jedes Projekt, «archiv-0-mappe-2026-11-26-1» das erste der Datei
+    ``0/mappe-2026-11-26.json``.
+    """
+    from opencivil.projekt import Mappe, Projekt
 
-    return {"beispiel": Projekt.beispiel(), "voll": Projekt.jeder_nachweis()}
+    projekte = {"beispiel": Projekt.beispiel(), "voll": Projekt.jeder_nachweis()}
+    for datei in sorted(ARCHIV.glob("*/*.json")):
+        mappe, _ = Mappe.oeffnen(json.loads(datei.read_text(encoding="utf-8")))
+        for i, projekt in enumerate(mappe.projekte, 1):
+            projekte[f"archiv-{datei.parent.name}-{datei.stem}-{i}"] = projekt
+    return projekte
 
 
 def _dienst(name: str, rumpf: dict) -> Any:
@@ -93,8 +108,13 @@ def _unterschiede(alt: Any, neu: Any, pfad: str = "") -> Iterator[Tuple[str, Any
             yield f"{pfad} (Länge)", len(alt), len(neu)
         for i, (a, n) in enumerate(zip(alt, neu)):
             yield from _unterschiede(a, n, f"{pfad}[{i}]")
-    elif type(alt) is not type(neu) or alt != neu:
+    elif type(alt) is not type(neu) or alt != neu and not _beide_nan(alt, neu):
         yield pfad, alt, neu
+
+
+def _beide_nan(alt: Any, neu: Any) -> bool:
+    """NaN ist sich selbst nicht gleich -- im Abdruck steht es aber für denselben Wert."""
+    return isinstance(alt, float) and math.isnan(alt) and math.isnan(neu)
 
 
 def _kurz(wert: Any) -> str:

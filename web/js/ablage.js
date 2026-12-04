@@ -2,21 +2,21 @@
  * ablage.js -- Wo die Eingaben bleiben.
  *
  * Drei Wege, und alle drei mit derselben Beschreibung: dem JSON, das
- * `Mappe.als_dict()` im Kern liefert -- alle Projekte zusammen,
- * `{projekte: [...]}`.
+ * `Mappe.als_dict()` im Kern liefert -- alle Projekte zusammen, mit der
+ * Nummer ihrer Form: `{datenfassung: 1, projekte: [...]}`.
  *
  *   1. Im Browser. Jede Änderung landet im localStorage, das Fenster darf
  *      also zugehen. Das ist kein Speichern im eigentlichen Sinn -- es ist
  *      das Netz darunter. Dazu, welches Projekt gezeigt war. Die Sandboxen
  *      beginnen beim Laden der Seite trotzdem neu (Benutzer, 2026-11-20).
  *   2. Als Datei auf die Platte, über den Download des Browsers.
- *   3. Von der Platte zurück, über einen Dateiwähler. Eine Datei mit einem
- *      einzelnen Projekt, wie bis 2026-11-20 gespeichert, liest der Kern als
- *      Mappe mit diesem einen.
+ *   3. Von der Platte zurück, über einen Dateiwähler. Eine Datei aus einer
+ *      älteren Fassung bringt der Kern in die Form von heute und sagt, was
+ *      er dabei angepasst hat (`Mappe.oeffnen`, datenfassung.py).
  *
  * GEPRÜFT WIRD IM KERN:
  * Was aus der Ablage oder von der Platte kommt, geht durch
- * `api.mappeOeffnen()` -- also durch `Mappe.aus_dict()` in Python. Damit
+ * `api.mappeOeffnen()` -- also durch `Mappe.oeffnen()` in Python. Damit
  * greifen dieselben Prüfungen wie überall sonst. Eine zweite, nachgebaute
  * Prüfung in JavaScript gäbe es hier fast geschenkt, und sie wäre genau
  * darum falsch: sie würde irgendwann von der echten abweichen.
@@ -28,6 +28,12 @@
  * eigenem Schlüssel aufbewahrt, bis der Benutzer ihn herunterlädt oder
  * verwirft (`gerettete`). Bis 2026-10-17 hiess es hier «Nicht gelöscht», und
  * die erste Änderung löschte ihn doch.
+ *
+ * WAS DER KERN ANGEPASST HAT, BLEIBT AUCH:
+ * Stammt der abgelegte Stand aus einer älteren Datenfassung, und hat der
+ * Kern beim Öffnen etwas angepasst, bleibt der Stand davor ebenso
+ * aufbewahrt, mit den Sätzen des Kerns (`angepasst`) -- bis der Benutzer
+ * speichert oder ihn verwirft (seit 2026-12-04).
  */
 
 import { api } from './api.js';
@@ -41,7 +47,10 @@ const SCHLUESSEL = 'opencivil.mappe';
  */
 const FRUEHER = 'opencivil.projekt';
 
-/** Die Stände, die sich nicht öffnen liessen -- eine Liste, als Rohtext. */
+/**
+ * Die Stände, die sich nicht öffnen liessen, und die vor einer Anpassung --
+ * eine Liste, als Rohtext.
+ */
 const GERETTET = 'opencivil.projekt.unlesbar';
 
 /**
@@ -67,8 +76,7 @@ const nichtAufbewahrt = [];
 export function imBrowserAblegen(mappe, gewaehlt, gesichert) {
   if (zurueckgesetzt || nichtAufbewahrt.length) return false;
   try {
-    localStorage.setItem(SCHLUESSEL, JSON.stringify(
-      { fassung: 1, gesichert, gewaehlt, mappe }));
+    localStorage.setItem(SCHLUESSEL, JSON.stringify({ gesichert, gewaehlt, mappe }));
     localStorage.removeItem(FRUEHER);
     return true;
   } catch (fehler) {
@@ -167,13 +175,14 @@ function aufbewahrte() {
 }
 
 /**
- * Bewahrt einen Stand auf, der sich nicht öffnen liess -- bevor irgendetwas
- * seinen Platz überschreibt. Derselbe Rohtext steht nur einmal da. Gelingt
- * es nicht, bleibt er im Speicher der Seite, und die Ablage schreibt nichts
- * mehr, bis er verworfen ist.
+ * Bewahrt einen Stand auf, der sich nicht öffnen liess -- `grund` sagt,
+ * warum -- oder den der Kern beim Öffnen angepasst hat -- `angepasst` sagt,
+ * was --, bevor irgendetwas seinen Platz überschreibt. Derselbe Rohtext
+ * steht nur einmal da. Gelingt es nicht, bleibt er im Speicher der Seite,
+ * und die Ablage schreibt nichts mehr, bis er verworfen ist.
  */
-function retten(roh, grund) {
-  const eintrag = { zeit: new Date().toISOString(), grund, roh };
+function retten(roh, { grund = '', angepasst = null }) {
+  const eintrag = { zeit: new Date().toISOString(), grund, roh, ...(angepasst && { angepasst }) };
   try {
     const liste = aufbewahrte();
     if (liste.some((e) => e.roh === roh)) return;
@@ -185,10 +194,12 @@ function retten(roh, grund) {
 }
 
 /**
- * Die Stände, die sich nicht öffnen liessen, älteste zuerst. `aufbewahrt`
- * sagt, ob einer im Browser liegt oder nur in dieser Seite.
+ * Die Stände, die sich nicht öffnen liessen oder angepasst wurden, älteste
+ * zuerst. `aufbewahrt` sagt, ob einer im Browser liegt oder nur in dieser
+ * Seite; `angepasst`, wo es ihn gibt, was der Kern angepasst hat.
  *
- * @returns {Array<{zeit: string, grund: string, roh: string, aufbewahrt: boolean}>}
+ * @returns {Array<{zeit: string, grund: string, roh: string, aufbewahrt: boolean,
+ *   angepasst?: string[]}>}
  */
 export function gerettete() {
   return [
@@ -197,17 +208,26 @@ export function gerettete() {
   ];
 }
 
-/** Bietet einen geretteten Stand als Datei an -- unverändert, wie er dalag. */
+/**
+ * Bietet einen geretteten Stand als Datei an, die «Öffnen» wieder liest:
+ * die Mappe darin, wie sie dalag, ohne was nur die Ablage braucht (welches
+ * Projekt gezeigt war, ob gesichert). Ist er kein JSON, kommt der Rohtext.
+ */
 export function geretteteHerunterladen(eintrag) {
+  let text = eintrag.roh;
   let name = '';
   try {
     const inhalt = JSON.parse(eintrag.roh);
-    name = (inhalt?.mappe?.projekte?.[0] ?? inhalt?.projekt ?? inhalt)?.name || '';
+    // Bis 2026-11-20 lag ein einzelnes Projekt unter `projekt` (FRUEHER).
+    const mappe = inhalt?.mappe ?? inhalt?.projekt;
+    if (mappe !== undefined) text = JSON.stringify(mappe, null, 2);
+    name = (mappe?.projekte?.[0] ?? mappe)?.name || '';
   } catch {
-    /* kein JSON: dann ohne Namen */
+    /* kein JSON: der Rohtext, ohne Namen */
   }
   const zeit = eintrag.zeit.slice(0, 16).replace(/[-:T]/g, '');
-  herunterladen(eintrag.roh, `${dateiname(name)}-unlesbar-${zeit}.json`);
+  const wie = eintrag.angepasst ? 'vor-anpassung' : 'unlesbar';
+  herunterladen(text, `${dateiname(name)}-${wie}-${zeit}.json`);
 }
 
 /** Verwirft einen geretteten Stand -- danach darf die Ablage wieder schreiben. */
@@ -232,7 +252,8 @@ export function geretteteVerwerfen(eintrag) {
  *
  * Erst der Browser, sonst das Beispiel. Lässt sich das Abgelegte nicht
  * öffnen, wird es aufbewahrt (`gerettete`), bevor das Beispiel kommt -- die
- * Oberfläche zeigt es an, solange es da ist. Jede Sandbox beginnt neu.
+ * Oberfläche zeigt es an, solange es da ist. Ebenso, wo der Kern es beim
+ * Öffnen angepasst hat: dann mit seinen Sätzen. Jede Sandbox beginnt neu.
  *
  * @returns {Promise<{mappe: Object, gewaehlt: number, gesichert: boolean}>}
  */
@@ -242,24 +263,27 @@ export async function mappeHolen() {
   let grund = abgelegt.fehler;
   if (!grund) {
     try {
-      const { mappe } = await api.mappeOeffnen(abgelegt.mappe, true);
+      const { mappe, angepasst } = await api.mappeOeffnen(abgelegt.mappe, true);
       const { gewaehlt } = abgelegt;
+      if (angepasst.length) retten(abgelegt.roh, { angepasst });
       return {
         mappe,
         gewaehlt: Number.isInteger(gewaehlt) && gewaehlt < mappe.projekte.length ? gewaehlt : 0,
-        gesichert: abgelegt.gesichert,
+        // Angepasst ist der Stand nicht mehr der, der auf der Platte liegt.
+        gesichert: abgelegt.gesichert && !angepasst.length,
       };
     } catch (fehler) {
       grund = fehler.message;
     }
   }
-  retten(abgelegt.roh, grund);
+  retten(abgelegt.roh, { grund });
   return beispiel();
 }
 
 /** Die Mappe mit dem Beispiel des Kerns -- der Start, wenn nichts abgelegt ist. */
 async function beispiel() {
-  return { mappe: { projekte: [await api.beispiel()] }, gewaehlt: 0, gesichert: true };
+  const { mappe } = await api.beispiel();
+  return { mappe, gewaehlt: 0, gesichert: true };
 }
 
 // ===========================================================================
@@ -278,7 +302,8 @@ export function dateiname(name) {
 
 /**
  * Bietet die Mappe als .json zum Herunterladen an: mit einem Projekt unter
- * seinem Namen, mit mehreren als «Projekte 2026-11-20».
+ * seinem Namen, mit mehreren als «Projekte 2026-11-20». Ein Stand vor einer
+ * Anpassung des Kerns ist damit nicht mehr nötig: er geht weg.
  *
  * Eingerückt geschrieben: die Datei soll sich lesen und in einer Versions-
  * verwaltung vernünftig vergleichen lassen, nicht bloss klein sein.
@@ -291,7 +316,10 @@ export function alsDateiSichern(mappe, gewaehlt) {
   const name = herunterladen(JSON.stringify(mappe, null, 2),
     `${dateiname(projekte.length === 1 ? projekte[0].name : `Projekte ${datum}`)}.json`);
   // Dieser Stand liegt jetzt auf der Platte -- das merkt sich die Ablage, damit
-  // der Punkt am Speichern-Knopf auch morgen noch die Wahrheit sagt.
+  // der Punkt am Speichern-Knopf auch morgen noch die Wahrheit sagt. Erst
+  // weg mit dem Stand vor einer Anpassung: liess er sich nicht aufbewahren,
+  // hielte er sonst die Ablage an.
+  gerettete().filter((e) => e.angepasst).forEach(geretteteVerwerfen);
   imBrowserAblegen(mappe, gewaehlt, true);
   return name;
 }
@@ -313,9 +341,10 @@ function herunterladen(text, name) {
 
 /**
  * Lässt eine Datei wählen und gibt die geprüfte Mappe zurück, mit dem Namen
- * der Datei.
+ * der Datei und dem, was der Kern beim Öffnen angepasst hat.
  *
- * @returns {Promise<{mappe: Object, datei: string}|null>} null, wenn abgebrochen wurde
+ * @returns {Promise<{mappe: Object, datei: string, angepasst: string[]}|null>}
+ *   null, wenn abgebrochen wurde
  */
 export function ausDateiLaden() {
   return new Promise((erfuellen, ablehnen) => {
@@ -331,8 +360,8 @@ export function ausDateiLaden() {
       try {
         const roh = JSON.parse(await datei.text());
         // Die Sandboxen wie gespeichert; fehlt eine, legt der Kern sie an.
-        const { mappe } = await api.mappeOeffnen(roh);
-        erfuellen({ mappe, datei: datei.name });
+        const { mappe, angepasst } = await api.mappeOeffnen(roh);
+        erfuellen({ mappe, datei: datei.name, angepasst });
       } catch (fehler) {
         ablehnen(new Error(
           `«${datei.name}» ist keine brauchbare Projektdatei: ${fehler.message}`));

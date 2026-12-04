@@ -1,5 +1,5 @@
 ---
-erzeugt: cb445d416439
+erzeugt: e2b0cb4d9f15
 art: modul
 tags: [modul]
 ---
@@ -30,6 +30,16 @@ def ueberblick(sitzung: Sitzung) -> str
 ```
 
 Die Mappe in einer Zeile: ihre Datei, ihre Projekte, welches gewaehlt ist.
+
+### angepasst
+
+```python
+def angepasst(saetze: Sequence[str]) -> str
+```
+
+Was das Oeffnen an einer Datei einer aelteren Datenfassung angepasst hat,
+je Satz eine Zeile – leer, wo nichts. Gespeichert wird in der Form von
+heute; die alte Datei bleibt dabei als Sicherung.
 
 ### eintraege
 

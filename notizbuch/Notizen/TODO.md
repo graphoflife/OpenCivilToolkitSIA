@@ -17,7 +17,7 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 «nur melden», vorerst ohne Signatur, der Haftungsausschluss sagt weiter
 «Prototyp».
 
-- [ ] 1 Datenfassungen: jede Datei trägt ihre Nummer, alte gehen auf
+- [x] 1 Datenfassungen: jede Datei trägt ihre Nummer, alte gehen auf
 - [ ] 2 Fassungen und Freigabe (`opencivil/fassung.py`, Zweig `freigabe`,
       `.github/workflows/freigabe.yml`)
 - [ ] 3 Die App für Linux (`opencivil/app/`, Python mitgeliefert)
@@ -34,6 +34,17 @@ Quelle und Grösse: Python 3.14 für Linux (Schritt 3), für Windows und Mac
 (Schritt 5, geladen von den Rechnern von GitHub). Für Schritt 2 stellt der
 Benutzer in den Einstellungen des Repos die Quelle der Seite auf den Zweig
 `freigabe` um.
+
+- [ ] **Dateien von vor dem 2026-11-25 gehen nicht auf** – schon vor den
+      Datenfassungen nicht: der Werkstoffsatz gilt seit 2026-11-20 je
+      Material (`werkstoffsatz` → `werkstoffsaetze`), die Rechenart seit
+      2026-11-25 je Beton (`rechenart` → `rechenarten`). Zwei Umbauten mehr
+      im Übergang 0 → 1 öffneten auch sie. Frage an den Benutzer, ob er
+      solche Dateien hat. Kommen sie dazu, gehört auch der Schalter
+      «Richtungen von Hand» der Deckenplatte (seit 2026-11-26) mit einem
+      Satz in den Übergang: heute setzt ihn still das Lesen
+      (`DeckenplatteEintrag.ergaenzt`), das ihn für Eingaben ohne Maske
+      weiter braucht.
 
 ---
 

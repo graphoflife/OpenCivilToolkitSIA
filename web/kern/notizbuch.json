@@ -9579,6 +9579,7 @@
       "stichworte": [
         "arten",
         "ueberblick",
+        "angepasst",
         "eintraege",
         "rechnung",
         "_stand",
@@ -9627,6 +9628,7 @@
         "datei_form",
         "unbekannt",
         "dateipfad",
+        "sichern",
         "schreiben",
         "_rechnet"
       ]
@@ -11554,6 +11556,18 @@
       ]
     },
     {
+      "name": "opencivil.projekt.datenfassung",
+      "pfad": "Python/opencivil.projekt.datenfassung.md",
+      "art": "modul",
+      "kurz": "in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.",
+      "stichworte": [
+        "Uebergang",
+        "Uebergang.wohin",
+        "datenfassung_von",
+        "hochbringen"
+      ]
+    },
+    {
       "name": "opencivil.projekt.decke",
       "pfad": "Python/opencivil.projekt.decke.md",
       "art": "modul",
@@ -11630,6 +11644,7 @@
         "MaterialEintrag",
         "MaterialEintrag.anzeigename",
         "MaterialEintrag.ist_normsorte",
+        "MaterialEintrag.wortschatz",
         "MaterialEintrag.sorte_pruefen",
         "MaterialEintrag.regeln",
         "kleinste_neigung",
@@ -11731,7 +11746,7 @@
       "name": "opencivil.projekt.frueher",
       "pfad": "Python/opencivil.projekt.frueher.md",
       "art": "modul",
-      "kurz": "was eine Projektdatei von frueher anders schreibt.",
+      "kurz": "der Uebergang 0 → 1: Dateien von vor dem 2026-12-04.",
       "stichworte": [
         "gamma_w_heraus",
         "wasser_einsetzen",
@@ -11739,6 +11754,7 @@
         "umrechnung_setzen",
         "_umrechnung",
         "spannungen_als_faktoren",
+        "_faktorsatz",
         "_zugfestigkeiten",
         "_faktoren",
         "traeger_umbenennen",
@@ -11747,7 +11763,9 @@
         "_waende",
         "kern_einsetzen",
         "_kopieren",
-        "_ohne"
+        "_ohne",
+        "bis_datenfassung_1",
+        "_projekt"
       ]
     },
     {
@@ -11786,6 +11804,8 @@
         "als_groesse",
         "feldangaben",
         "feldtypen",
+        "dateiform",
+        "_form",
         "_bereiche",
         "katalogname",
         "eintragsklassen",
@@ -11794,6 +11814,8 @@
         "_wert_lesen",
         "_zahl_lesen",
         "ort",
+        "projekt_ort",
+        "im_projekt",
         "ort_von",
         "element_ort",
         "_ort",
@@ -11821,12 +11843,12 @@
       "kurz": "mehrere Projekte in einer Datei.",
       "stichworte": [
         "projekt_aus_datei",
-        "_wer",
-        "_im",
         "Mappe",
         "Mappe.pruefen",
         "Mappe._zwischen_pruefen",
         "Mappe.als_dict",
+        "Mappe.form",
+        "Mappe.oeffnen",
         "Mappe.aus_dict"
       ]
     },
@@ -12010,7 +12032,6 @@
         "Projekt.aufbauen",
         "Projekt.speichern",
         "Projekt.laden",
-        "Projekt.aus_dict",
         "Projekt.neu",
         "Projekt.beispiel",
         "Projekt.jeder_nachweis"

@@ -1,5 +1,5 @@
 ---
-erzeugt: 157f8160c45a
+erzeugt: ef0ce9cf8b5e
 art: modul
 tags: [modul]
 ---
@@ -95,7 +95,8 @@ Normsorten, Kennwertvorlagen und Einheiten – alles, was fest steht.
 def beispiel(rumpf: Mapping[str, Any]) -> Dict[str, Any]
 ```
 
-Das Beispielprojekt, mit dem eine leere Oberflaeche startet – mit den Sandboxen.
+Die Mappe, mit der eine leere Oberflaeche startet: das Beispielprojekt
+mit den Sandboxen, mit der Datenfassung von heute.
 
 ### pruefen
 
@@ -103,8 +104,8 @@ Das Beispielprojekt, mit dem eine leere Oberflaeche startet – mit den Sandboxe
 def pruefen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
 ```
 
-Prueft ein Projekt, wie es in einer Datei steht, und gibt es aufgeraeumt
-zurueck ([[opencivil.projekt.mappe#projekt_aus_datei|projekt_aus_datei]]).
+Prueft ein Projekt, wie es in einer Mappe von heute steht, und gibt es
+aufgeraeumt zurueck ([[opencivil.projekt.mappe#projekt_aus_datei|projekt_aus_datei]]).
 
 ### mappe_oeffnen
 
@@ -116,9 +117,9 @@ Eine Mappe, wie die Oberflaeche sie zeigt – die Projekte, die sie im
 Browser ablegt, speichert und oeffnet: geprueft, aufgeraeumt und in jedem
 Projekt mit allen Sandboxen. Mit `frisch` beginnt jede Sandbox neu, wie
 beim Laden der Seite; sonst stehen sie da, wie gespeichert (Benutzer,
-2026-11-20). Eine Datei mit einem einzelnen Projekt, wie bis 2026-11-20
-gespeichert, kommt als Mappe mit diesem einen zurueck
-([[opencivil.projekt.mappe#Mappe.aus_dict|aus_dict]]).
+2026-11-20). Eine Datei einer aelteren Datenfassung kommt in der Form
+von heute zurueck, und `angepasst` sagt, was dabei angepasst ist
+([[opencivil.projekt.mappe#Mappe.oeffnen|oeffnen]]).
 
 ### sandbox_zuruecksetzen
 

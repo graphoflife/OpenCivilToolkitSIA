@@ -1,5 +1,5 @@
 ---
-erzeugt: c374da43aeda
+erzeugt: fa6419a1a984
 art: modul
 tags: [modul]
 ---
@@ -63,7 +63,7 @@ mit ihrem JSON-Schema, in derselben Folge.
 ### datei_oeffnen
 
 ```python
-@werkzeug('Projektdatei öffnen', 'Öffnet eine Projektdatei (eine Mappe mit einem oder mehreren Projekten) wie «Öffnen» der Seite: geprüft, mit den Sandboxen, wie gespeichert. Danach ist das erste Projekt gewählt; in ihm arbeiten alle anderen Werkzeuge.', pfad=DATEI, verwerfen=VERWERFEN)
+@werkzeug('Projektdatei öffnen', 'Öffnet eine Projektdatei (eine Mappe mit einem oder mehreren Projekten) wie «Öffnen» der Seite: geprüft, mit den Sandboxen, wie gespeichert. Eine Datei aus einer älteren Fassung bringt es in die heutige Form und sagt, was es dabei angepasst hat. Danach ist das erste Projekt gewählt; in ihm arbeiten alle anderen Werkzeuge.', pfad=DATEI, verwerfen=VERWERFEN)
 def datei_oeffnen(sitzung: Sitzung, pfad: str, verwerfen: bool=False) -> str
 ```
 
@@ -77,7 +77,7 @@ def datei_neu(sitzung: Sitzung, verwerfen: bool=False) -> str
 ### datei_speichern
 
 ```python
-@werkzeug('Projektdatei speichern', 'Schreibt die Mappe mit allen Projekten und ihren Sandboxen, wie «Speichern» der Seite – ohne pfad in die offene Datei.', pfad=_text('Wohin – ohne Angabe in die offene Datei.'), ueberschreiben=UEBERSCHREIBEN)
+@werkzeug('Projektdatei speichern', 'Schreibt die Mappe mit allen Projekten und ihren Sandboxen, wie «Speichern» der Seite – ohne pfad in die offene Datei. Steht dort eine Datei aus einer älteren Fassung, bleibt sie als Sicherung daneben.', pfad=_text('Wohin – ohne Angabe in die offene Datei.'), ueberschreiben=UEBERSCHREIBEN)
 def datei_speichern(sitzung: Sitzung, pfad: str='', ueberschreiben: bool=False) -> str
 ```
 

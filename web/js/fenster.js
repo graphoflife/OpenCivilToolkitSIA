@@ -122,16 +122,17 @@ export function dialogFenster({
 
 /**
  * Fragt, bevor etwas geschieht, das sich nicht zurücknehmen lässt: über den
- * Knöpfen `text`, je Wahl ein Knopf mit dem, was er bewirkt, daneben. Gibt
- * den `wert` der gewählten zurück -- null, wenn das Fenster ohne Wahl zuging
- * (Abbrechen, Esc, daneben geklickt).
+ * Knöpfen `text`, darunter, wo es eine gibt, die `liste` als Aufzählung, je
+ * Wahl ein Knopf mit dem, was er bewirkt, daneben. Gibt den `wert` der
+ * gewählten zurück -- null, wenn das Fenster ohne Wahl zuging (Abbrechen,
+ * Esc, daneben geklickt).
  *
- * @param {{titel: string, zeichen: string, zusatz?: string, text: string,
+ * @param {{titel: string, zeichen: string, zusatz?: string, text: string, liste?: string[],
  *   wahlen: Array<{wert: string, knopf: string, erklaerung: string, gefahr?: boolean}>}} frage
  * @returns {Promise<string|null>}
  */
 export function rueckfrage({
-  titel, zeichen, zusatz, text, wahlen,
+  titel, zeichen, zusatz, text, liste = [], wahlen,
 }) {
   return new Promise((erfuellen) => {
     let gewaehlt = null;
@@ -142,6 +143,9 @@ export function rueckfrage({
       klasse: '.rueckfrage',
       inhalt: (schliessen) => [
         el('p.rueckfrage-text', { text }),
+        ...(liste.length
+          ? [el('ul.rueckfrage-liste', {}, liste.map((zeile) => el('li', { text: zeile })))]
+          : []),
         ...wahlen.map((w) => el('div.rueckfrage-wahl', {}, [
           el(`button.knopf${w.gefahr ? '.knopf-gefahr' : '.knopf-haupt'}`, {
             type: 'button',

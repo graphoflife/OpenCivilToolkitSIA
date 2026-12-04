@@ -1,13 +1,20 @@
 """
-opencivil/projekt/frueher.py -- was eine Projektdatei von frueher anders schreibt.
+opencivil/projekt/frueher.py -- der Uebergang 0 → 1: Dateien von vor dem 2026-12-04.
 
 VERANTWORTUNG:
-Alte Speicherstaende muessen nicht weiter gehen (Benutzer, 2026-10-11). Wo
-sich eine alte Angabe ohne Rueckfrage in die neue Form bringen laesst und
-dasselbe rechnet, liest das Projekt sie trotzdem
-(:meth:`~opencivil.projekt.projekt.Projekt.aus_dict`): vor dem strengen
-Lesen nimmt es sie heraus, danach setzt es sie in der neuen Form ein -- mit
-denselben Methoden, mit denen man ein Projekt in Python baut.
+Bis 2026-12-04 trug eine Projektdatei keine Datenfassung, und alte
+Speicherstaende mussten nicht weiter gehen (Benutzer, 2026-10-11). Wo sich
+eine alte Angabe ohne Rueckfrage in die neue Form bringen liess und dasselbe
+rechnete, las das Projekt sie trotzdem. Das ist seither der Uebergang
+0 → 1 (:func:`bis_datenfassung_1`, :mod:`~opencivil.projekt.datenfassung`):
+ein einzelnes Projekt, wie bis 2026-11-20 gespeichert, wird eine Mappe mit
+ihm, und jedes Projekt kommt durch die Umbauten unten. Vor dem strengen
+Lesen nehmen sie heraus, was alt ist; danach setzen sie es in der neuen Form
+ein -- mit denselben Methoden, mit denen man ein Projekt in Python baut, und
+mit einem Satz je Umbau, was er angepasst hat.
+
+Damit liest der Uebergang mit dem Code von heute: er darf nur der letzte
+sein (:attr:`~opencivil.projekt.datenfassung.Uebergang.mit_heutigem_code`).
 
 DAS WASSER (2026-11-27):
 Bis dahin hatten Grundbruch und Pfahl je eine Zahl ``gamma_w``, die Raumlast
@@ -63,17 +70,23 @@ from __future__ import annotations
 
 import itertools
 import re
-from typing import TYPE_CHECKING, AbstractSet, Any, Dict, List, Mapping, Optional, Tuple
+from typing import AbstractSet, Any, Dict, List, Mapping, Optional, Tuple
 
+from opencivil.core.sprache import aufgezaehlt
 from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoffart
 from opencivil.material.fluessigkeit import ERSTE_FLUESSIGKEIT, FLUESSIGKEITSSORTEN
 from opencivil.material.spannstahl import SPANNSTAHLSORTEN
 from opencivil.pfahl.pfahl import Grundlage, Umrechnung
+from opencivil.projekt.decke import DeckeEintrag
+from opencivil.projekt.erdbeben import ErdbebenEintrag
+from opencivil.projekt.lesen import (
+    ProjektFehler, element_ort, im_projekt, ort, ort_von, projekt_ort,
+)
+from opencivil.projekt.pfahl import PfahlEintrag
+from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
+from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.querschnitt.spannglieder import ANTEIL_SPANNEN
-
-if TYPE_CHECKING:
-    from opencivil.projekt.projekt import Projekt
 
 #: Die Listen, deren Eintraege bis 2026-11-27 ein ``gamma_w`` hatten.
 _MIT_WASSER = ("grundbrueche", "pfaehle")
@@ -105,15 +118,17 @@ def gamma_w_heraus(roh: Any) -> Tuple[Any, List[Alt]]:
     return (neu if alte else roh), alte
 
 
-def wasser_einsetzen(projekt: "Projekt", alte: List[Alt]) -> None:
+def wasser_einsetzen(projekt: Projekt, alte: List[Alt]) -> List[str]:
     """
     Je Zahl eine Fluessigkeit, die so viel wiegt: zu 10 kN/m³, der Vorgabe
     von damals, das Wasser -- das des Projekts, wenn es schon eines hat --,
     zu einer anderen eine eigene Fluessigkeit mit der Dichte dazu. Jeder
-    Eintrag nimmt die seine; so rechnet die Datei wie zuvor.
+    Eintrag nimmt die seine; so rechnet die Datei wie zuvor. Je Eintrag ein
+    Satz, welche.
     """
     wasser = FLUESSIGKEITSSORTEN[ERSTE_FLUESSIGKEIT].rho_fl
-    je_zahl: Dict[float, str] = {}
+    je_zahl: Dict[float, Tuple[str, str]] = {}
+    saetze = []
     for liste, i, zahl in alte:
         if zahl not in je_zahl:
             dichte = round(zahl * 1000.0 / ERDBESCHLEUNIGUNG.si, 6)
@@ -122,11 +137,17 @@ def wasser_einsetzen(projekt: "Projekt", alte: List[Alt]) -> None:
                            if m.art is Baustoffart.FLUESSIGKEIT and m.ist_normsorte
                            and m.sorte == ERSTE_FLUESSIGKEIT), None)
                 da = da or projekt.fluessigkeit(ERSTE_FLUESSIGKEIT)
+                welches = f"«{da.anzeigename}» gewählt"
             else:
                 da = projekt.eigene_fluessigkeit(ERSTE_FLUESSIGKEIT)
                 da.abweichungen["rho_fl"] = dichte
-            je_zahl[zahl] = da.kennung
-        getattr(projekt, liste)[i].wasser = je_zahl[zahl]
+                welches = f"«{da.anzeigename}» gewählt, eine eigene Flüssigkeit mit {dichte:g} kg/m³"
+            je_zahl[zahl] = da.kennung, welches
+        eintrag = getattr(projekt, liste)[i]
+        eintrag.wasser, welches = je_zahl[zahl]
+        saetze.append(f"{ort_von(eintrag)}: statt γ_w = {zahl:g} kN/m³ ist jetzt das Material "
+                      f"{welches}.")
+    return saetze
 
 
 def _alt(eintrag: Any) -> bool:
@@ -144,11 +165,21 @@ def _zahl(wert: Any) -> bool:
 _ETA_A_BIS_DAHIN = 0.7
 
 
-def umrechnung_setzen(roh: Any) -> Any:
-    """``roh`` mit dem Schalter η_a an jedem Pfahl, der keinen hat -- siehe Dateikopf."""
+def umrechnung_setzen(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    ``roh`` mit dem Schalter η_a an jedem Pfahl, der keinen hat -- siehe
+    Dateikopf --, und je Pfahl ein Satz, wie er steht.
+    """
     if not isinstance(roh, Mapping) or not isinstance(roh.get("pfaehle"), list):
-        return roh
-    return {**roh, "pfaehle": [_umrechnung(t) for t in roh["pfaehle"]]}
+        return roh, []
+    pfaehle, saetze = [], []
+    for pfahl in roh["pfaehle"]:
+        neu = _umrechnung(pfahl)
+        if neu is not pfahl:
+            saetze.append(f"{ort(PfahlEintrag, pfahl)}: η_a = {neu['eta_a']:g} – der neue "
+                          f"Schalter für η_a steht auf «{Umrechnung(neu['umrechnung']).beschriftung}».")
+        pfaehle.append(neu)
+    return {**roh, "pfaehle": pfaehle}, saetze
 
 
 def _umrechnung(pfahl: Any) -> Any:
@@ -163,6 +194,8 @@ def _umrechnung(pfahl: Any) -> Any:
     except ValueError:
         return pfahl
     eta = pfahl.get("eta_a", _ETA_A_BIS_DAHIN)
+    if not _zahl(eta):
+        return pfahl
     wahl = Umrechnung.GRUNDLAGE if eta == grenze else Umrechnung.HAND
     return {**pfahl, "umrechnung": wahl.value, "eta_a": eta}
 
@@ -171,23 +204,45 @@ def _umrechnung(pfahl: Any) -> Any:
 _SPANNUNGEN = ("sigma_p0", "sigma_pinf")
 
 
-def spannungen_als_faktoren(roh: Any) -> Any:
+def spannungen_als_faktoren(roh: Any) -> Tuple[Any, List[str]]:
     """
     ``roh`` mit Faktoren statt der Spannungen der Spannglieder -- siehe
-    Dateikopf. Was sich nicht umrechnen laesst, weil der Spannstahl fehlt
-    oder eine Spannung keine Zahl ist, bleibt stehen und meldet sich beim
-    Lesen.
+    Dateikopf --, und je Glied mit einer Spannung als Zahl ein Satz, welcher
+    Faktor sie ist. Was sich nicht umrechnen laesst, weil der Spannstahl
+    fehlt oder eine Spannung keine Zahl ist, bleibt stehen und meldet sich
+    beim Lesen.
     """
     if not isinstance(roh, Mapping) or not isinstance(roh.get("querschnittsanalysen"), list):
-        return roh
+        return roh, []
     f_pk = _zugfestigkeiten(roh.get("materialien"))
-    analysen = []
+    analysen, saetze = [], []
     for a in roh["querschnittsanalysen"]:
         glieder = a.get("spannglieder") if isinstance(a, Mapping) else None
         if isinstance(glieder, list):
-            a = {**a, "spannglieder": [_faktoren(g, f_pk) for g in glieder]}
+            neue = [_faktoren(g, f_pk) for g in glieder]
+            wo = ort(QuerschnittsanalyseEintrag, a)
+            for i, (alt, neu) in enumerate(zip(glieder, neue)):
+                satz = _faktorsatz(alt, neu)
+                if satz:
+                    saetze.append(f"{element_ort(alt, SpanngliedEintrag, wo, 'spannglieder', i)}: "
+                                  f"{satz}")
+            a = {**a, "spannglieder": neue}
         analysen.append(a)
-    return {**roh, "querschnittsanalysen": analysen}
+    return {**roh, "querschnittsanalysen": analysen}, saetze
+
+
+def _faktorsatz(alt: Any, neu: Any) -> str:
+    """Was aus den Spannungen eines Glieds geworden ist -- leer, wo keine eine Zahl war."""
+    if neu is alt:
+        return ""
+    teile = [f"statt {zeichen} = {alt[spannung]:g} N/mm² gilt jetzt {faktor} = {neu[anteil]:g}"
+             for spannung, anteil, zeichen, faktor in _ZEICHEN if _zahl(alt.get(spannung))]
+    return f"{' und '.join(teile)}." if teile else ""
+
+
+#: Je Spannung von frueher ihr Faktor und wie beide in einem Satz heissen.
+_ZEICHEN = (("sigma_p0", "anteil_p0", "σ_p0", "σ_p0/f_pk"),
+            ("sigma_pinf", "anteil_pinf", "σ_p∞", "σ_p∞/σ_p0"))
 
 
 def _zugfestigkeiten(materialien: Any) -> Dict[str, float]:
@@ -228,21 +283,34 @@ def _faktoren(glied: Any, f_pk: Mapping[str, float]) -> Any:
 _UNTERZUEGE, _TRAEGER = ("unterzuege", "U"), ("traeger", "T")
 
 
-def traeger_umbenennen(roh: Any) -> Any:
-    """``roh`` mit Traegern statt Unterzuegen in jeder Decke -- siehe Dateikopf."""
-    if not isinstance(roh, Mapping) or not isinstance(roh.get("decken"), list):
-        return roh
-    return {**roh, "decken": [_traeger(d) for d in roh["decken"]]}
-
-
-def _traeger(decke: Any) -> Any:
+def traeger_umbenennen(roh: Any) -> Tuple[Any, List[str]]:
     """
-    Eine Decke mit ``traeger`` statt ``unterzuege`` -- ``decke`` selbst, wo
-    sie keine solche Liste hat oder schon beide: das meldet dann das Lesen.
+    ``roh`` mit Traegern statt Unterzuegen in jeder Decke -- siehe
+    Dateikopf --, und je Decke mit Unterzuegen ein Satz, wie sie nun heissen;
+    eine ohne sagt nichts.
+    """
+    if not isinstance(roh, Mapping) or not isinstance(roh.get("decken"), list):
+        return roh, []
+    decken, saetze = [], []
+    for decke in roh["decken"]:
+        neu, namen = _traeger(decke)
+        if neu is not decke and decke.get(_UNTERZUEGE[0]):
+            umbenannt = [f"{a} wird {n}" for a, n in namen.items()]
+            saetze.append(f"{ort(DeckeEintrag, decke)}: die Unterzüge heissen jetzt Träger"
+                          + (f" – {aufgezaehlt(umbenannt)}." if umbenannt else "."))
+        decken.append(neu)
+    return {**roh, "decken": decken}, saetze
+
+
+def _traeger(decke: Any) -> Tuple[Any, Dict[str, str]]:
+    """
+    Eine Decke mit ``traeger`` statt ``unterzuege``, dazu die neuen Namen
+    der Kennungen -- ``decke`` selbst, wo sie keine solche Liste hat oder
+    schon beide: das meldet dann das Lesen.
     """
     (alt, u), (neu, t) = _UNTERZUEGE, _TRAEGER
     if not isinstance(decke, Mapping) or not isinstance(decke.get(alt), list) or neu in decke:
-        return decke
+        return decke, {}
     kennungen = {e.get("kennung") for liste in decke.values() if isinstance(liste, list)
                  for e in liste if isinstance(e, Mapping) and isinstance(e.get("kennung"), str)}
     alte = [e.get("kennung") for e in decke[alt] if isinstance(e, Mapping)]
@@ -262,7 +330,7 @@ def _traeger(decke: Any) -> Any:
     if isinstance(zaehlung, Mapping) and _zahl(zaehlung.get(u)):
         bisher = zaehlung[t] if _zahl(zaehlung.get(t)) else 0
         heraus["vergeben"] = {**{k: v for k, v in zaehlung.items() if k != u}, t: max(zaehlung[u], bisher)}
-    return heraus
+    return heraus, namen
 
 
 #: So weit liegen die Waende von frueher im Kern auseinander, in mm: sie
@@ -273,17 +341,18 @@ _ABSTAND = 1000.0
 #: lag, und wie oft sie zaehlte.
 Wand = Tuple[str, bool, int]
 
-#: Ein Gebaeude mit Waenden von frueher: seine Stelle in der Liste und seine Waende.
-Waende = Tuple[int, List[Wand]]
+#: Ein Gebaeude mit Waenden von frueher: seine Stelle in der Liste, seine
+#: Waende mit Analyse und wie viele ohne wegfallen.
+Waende = Tuple[int, List[Wand], int]
 
 
 def waende_heraus(roh: Any) -> Tuple[Any, List[Waende]]:
     """
     ``roh`` ohne die Waende der Gebaeude, mit ``kern`` statt ``waende`` als
     Grundschwingzeit und dem η_EI der Waende in jedem Geschoss, dazu je
-    Gebaeude mit Waenden, die eine Analyse haben, wo es steht und welche --
-    siehe Dateikopf. Was sich nicht so lesen laesst, bleibt stehen und
-    meldet sich beim Lesen.
+    Gebaeude mit Waenden, wo es steht, welche eine Analyse haben und wie
+    viele keine -- siehe Dateikopf. Gehen die Waende eines Gebaeudes nicht
+    ohne Rueckfrage in einen Kern, sagt ein Fehler, warum (:func:`_waende`).
     """
     if not isinstance(roh, Mapping) or not isinstance(roh.get("erdbeben"), list):
         return roh, []
@@ -296,46 +365,70 @@ def waende_heraus(roh: Any) -> Tuple[Any, List[Waende]]:
             e = {**e, "schwingzeit": "kern"}
         gelesen = _waende(e, analysen)
         if gelesen is not None:
-            eta, waende = gelesen
+            eta, waende, ohne = gelesen
             e = {k: v for k, v in e.items() if k != "waende"}
             if waende and isinstance(e.get("geschosse"), list):
                 e["geschosse"] = [{**g, "eta_EI": eta} if isinstance(g, Mapping) else g
                                   for g in e["geschosse"]]
-            if waende:
-                alte.append((i, waende))
+            if waende or ohne:
+                alte.append((i, waende, ohne))
         gebaeude.append(e)
     return {**roh, "erdbeben": gebaeude}, alte
 
 
-def _waende(gebaeude: Any, analysen: AbstractSet[Any]) -> Optional[Tuple[Any, List[Wand]]]:
+def _waende(gebaeude: Any, analysen: AbstractSet[Any]) -> Optional[Tuple[Any, List[Wand], int]]:
     """
-    Das gemeinsame η_EI der Waende eines Gebaeudes und je Wand mit Analyse,
-    was der Kern von ihr braucht -- ``None``, wo es keine Waende hat oder
-    sie nicht ohne Rueckfrage in einen Kern gehen.
+    Das gemeinsame η_EI der Waende eines Gebaeudes, je Wand mit Analyse,
+    was der Kern von ihr braucht, und wie viele keine haben -- ``None``, wo
+    es keine Waende hat. Gehen sie nicht ohne Rueckfrage in einen Kern --
+    verschiedene η_EI, eine Analyse, die es nicht gibt --, sagt ein Fehler,
+    warum: die Datei geht dann nicht auf.
     """
-    waende = gebaeude.get("waende") if isinstance(gebaeude, Mapping) else None
-    if not isinstance(waende, list) or not all(isinstance(w, Mapping) for w in waende):
+    if not isinstance(gebaeude, Mapping) or "waende" not in gebaeude:
         return None
+    wo, waende = ort(ErdbebenEintrag, gebaeude), gebaeude["waende"]
+    unlesbar = ProjektFehler("die Wände von früher lassen sich nicht lesen.", wo=wo, falsch=True)
+    if not isinstance(waende, list) or not all(isinstance(w, Mapping) for w in waende):
+        raise unlesbar
     mit = [w for w in waende if w.get("analyse")]
+    for w in mit:
+        if w["analyse"] not in analysen:
+            raise ProjektFehler(f"die Wand '{w.get('name', '?')}' nimmt eine Querschnittsanalyse, "
+                                f"die es nicht gibt – aus ihr lässt sich kein Kern bauen.", wo=wo)
     etas = [w.get("eta_EI", 0.5) for w in mit]
     anzahlen = [w.get("n", 1) for w in mit]
-    if (not all(_zahl(eta) for eta in etas) or len(set(etas)) > 1
-            or any(w["analyse"] not in analysen or w.get("lage", "0") not in ("0", "90")
-                   for w in mit)
+    if (not all(_zahl(eta) for eta in etas)
+            or any(w.get("lage", "0") not in ("0", "90") for w in mit)
             or not all(_zahl(n) and n >= 1 and n == int(n) for n in anzahlen)):
-        return None
+        raise unlesbar
+    if len(set(etas)) > 1:
+        raise ProjektFehler(f"die Wände haben verschiedene η_EI "
+                            f"({aufgezaehlt([f'{eta:g}' for eta in sorted(set(etas))])}), ein Kern "
+                            f"hat eines je Geschoss – in der Datei allen Wänden dasselbe geben.",
+                            wo=wo, falsch=True)
     return (etas[0] if etas else None,
-            [(w["analyse"], w.get("lage", "0") == "90", int(n)) for w, n in zip(mit, anzahlen)])
+            [(w["analyse"], w.get("lage", "0") == "90", int(n)) for w, n in zip(mit, anzahlen)],
+            len(waende) - len(mit))
 
 
-def kern_einsetzen(projekt: "Projekt", alte: List[Waende]) -> None:
+def kern_einsetzen(projekt: Projekt, alte: List[Waende]) -> List[str]:
     """
     Je Gebaeude mit Waenden von frueher ein Kern aus ihnen, den jedes
     Geschoss nimmt -- eine neue Analyse «Kern …» mit dem Namen des
-    Gebaeudes, siehe Dateikopf.
+    Gebaeudes, siehe Dateikopf --, und je Gebaeude die Saetze, was aus
+    seinen Waenden geworden ist.
     """
-    for i, waende in alte:
+    saetze = []
+    for i, waende, ohne in alte:
         gebaeude = projekt.erdbeben[i]
+        if ohne:
+            saetze.append(f"{ort_von(gebaeude)}: "
+                          + ("1 Wand ohne Querschnittsanalyse ist weggefallen – sie trug"
+                             if ohne == 1 else
+                             f"{ohne} Wände ohne Querschnittsanalyse sind weggefallen – sie trugen")
+                          + " nichts bei.")
+        if not waende:
+            continue
         namen = {a.name for a in projekt.querschnittsanalysen}
         name = next(n for n in itertools.chain([f"Kern {gebaeude.name}"],
                                                (f"Kern {gebaeude.name} {k}"
@@ -350,6 +443,10 @@ def kern_einsetzen(projekt: "Projekt", alte: List[Waende]) -> None:
         projekt.querschnittsanalysen.append(kern)
         for g in gebaeude.geschosse:
             g.kern = kern.kennung
+        woraus = "der Wand" if sum(n for _, _, n in waende) == 1 else "den Wänden"
+        saetze.append(f"{ort_von(gebaeude)}: aus {woraus} ist der Kern «{name}» geworden, eine "
+                      f"neue Querschnittsanalyse; jedes Geschoss nimmt ihn.")
+    return saetze
 
 
 def _kopieren(wand: QuerschnittsanalyseEintrag, kern: QuerschnittsanalyseEintrag,
@@ -360,7 +457,16 @@ def _kopieren(wand: QuerschnittsanalyseEintrag, kern: QuerschnittsanalyseEintrag
     zurueck, wo sie rechts endet, in mm.
     """
     orte = {k.kennung: ((-k.z, k.y) if gedreht else (k.y, k.z)) for k in wand.knoten}
-    ecken = [orte[k] for f in wand.flaechen for k in f.knoten]
+
+    def da(*knoten: Any) -> bool:
+        """
+        Ob es jeden Knoten gibt: ein Element mit einem, den es nicht gibt,
+        rechnete schon in der Wand nicht mit -- die Analyse sagt es dort.
+        """
+        return all(isinstance(k, str) and k in orte for k in knoten)
+
+    flaechen = [f for f in wand.flaechen if da(*f.knoten)]
+    ecken = [orte[k] for f in flaechen for k in f.knoten]
     if not ecken:
         return links
     dy, dz = links - min(y for y, _ in ecken), -min(z for _, z in ecken)
@@ -369,15 +475,87 @@ def _kopieren(wand: QuerschnittsanalyseEintrag, kern: QuerschnittsanalyseEintrag
         y, z = orte[knoten]
         return [y + dy, z + dz]
 
-    for f in wand.flaechen:
+    for f in flaechen:
         kern.polygon([hin(k) for k in f.knoten], material=f.material).ueberdeckung = f.ueberdeckung
     for s in wand.staebe:
-        kern.stab(*hin(s.knoten), **_ohne(s.als_dict(), "knoten"))
+        if da(s.knoten):
+            kern.stab(*hin(s.knoten), **_ohne(s.als_dict(), "knoten"))
     for linie in wand.stablinien:
-        kern.stablinie(hin(linie.von), hin(linie.bis), **_ohne(linie.als_dict(), "von", "bis"))
+        if da(linie.von, linie.bis):
+            kern.stablinie(hin(linie.von), hin(linie.bis), **_ohne(linie.als_dict(), "von", "bis"))
     return max(y for y, _ in ecken) + dy
 
 
 def _ohne(felder: Mapping[str, Any], *weg: str) -> Dict[str, Any]:
     """Die Felder eines Elements ohne seine Kennung und ohne ``weg``."""
     return {k: v for k, v in felder.items() if k not in ("kennung", *weg)}
+
+
+# ===========================================================================
+# Der Uebergang
+# ===========================================================================
+
+
+def bis_datenfassung_1(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Der Uebergang 0 → 1 (:mod:`~opencivil.projekt.datenfassung`): eine Datei
+    von vor dem 2026-12-04, wie sie bis dahin aufging. Ein einzelnes
+    Projekt, wie bis 2026-11-20 gespeichert, wird eine Mappe mit ihm; jedes
+    Projekt kommt durch die Umbauten oben. Je Umbau ein Satz, mit dem
+    Projekt davor: «Projekt 'Halle', Grundbruch 'A': statt γ_w …».
+    """
+    if not isinstance(roh, Mapping):
+        return roh, []
+    if "projekte" not in roh:
+        roh = {"projekte": [roh]}
+    if not isinstance(roh["projekte"], list):
+        return roh, []
+    projekte, saetze = [], []
+    for i, eintrag in enumerate(roh["projekte"]):
+        with im_projekt(projekt_ort(eintrag, i)):
+            neu, gesagt = _projekt(eintrag)
+        projekte.append(neu)
+        saetze += [f"{projekt_ort(eintrag, i)}, {satz}" for satz in gesagt]
+    return {**roh, "projekte": projekte}, saetze
+
+
+def _projekt(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    Ein Projekt von vor dem 2026-12-04 in der Form der Datenfassung 1, mit
+    den Saetzen seiner Umbauten -- ``roh`` selbst, wo es keinen braucht.
+    Setzt einer etwas ins gelesene Projekt ein, wird es einmal gelesen und
+    neu geschrieben. Laesst es sich nicht lesen, bleibt es, wie die Umbauten
+    es lassen: das Lesen der Mappe meldet den Fehler dann mit seinem Ort.
+    """
+    saetze: List[str] = []
+    for umbau in (umrechnung_setzen, traeger_umbenennen, spannungen_als_faktoren):
+        roh, gesagt = umbau(roh)
+        saetze += gesagt
+    roh, alte = gamma_w_heraus(roh)
+    roh, waende = waende_heraus(roh)
+    if not (alte or waende):
+        return roh, saetze
+    try:
+        projekt = Projekt.aus_dict(roh)
+    except ProjektFehler:
+        return roh, saetze
+    saetze += wasser_einsetzen(projekt, alte) + kern_einsetzen(projekt, waende)
+    return projekt.als_dict(), saetze
+
+
+#: Wohin ein Wert einer Datei von vor dem 2026-12-04 geht, wo nicht an
+#: dieselbe Stelle -- fuer :attr:`~opencivil.projekt.datenfassung.Uebergang.verbleib`.
+#: Ein einzelnes Projekt wird das erste der Mappe; die Werte, die die
+#: Umbauten oben umrechnen oder weglassen, bleiben nicht, und ihre Saetze
+#: sagen es; die Unterzuege einer Decke heissen Traeger, ihre Zaehlung U
+#: wird die der Traeger.
+VERBLEIB: Tuple[Tuple[str, Optional[str]], ...] = (
+    (r"^(?!projekte\[)", "projekte[0]."),
+    (r"\.(grundbrueche|pfaehle)\[\d+\]\.gamma_w$", None),
+    (r"\.spannglieder\[\d+\]\.sigma_p(0|inf)$", None),
+    (r"\.decken\[\d+\]\.unterzuege\[\d+\]\.kennung$", None),
+    (r"\.decken\[\d+\]\.diagramme\[\d+\]\.schnitt$", None),
+    (r"(\.decken\[\d+\]\.vergeben)\.U$", r"\1.T"),
+    (r"(\.decken\[\d+\])\.unterzuege\[", r"\1.traeger["),
+    (r"\.erdbeben\[\d+\]\.(waende\[|schwingzeit$)", None),
+)

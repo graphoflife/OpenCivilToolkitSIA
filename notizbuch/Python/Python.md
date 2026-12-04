@@ -1,5 +1,5 @@
 ---
-erzeugt: 40a95f10dcbf
+erzeugt: 352e1c2b03b2
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -255,6 +255,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
     - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
+    - [[opencivil.projekt.datenfassung]] – in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.
     - [[opencivil.projekt.decke]] – eine Stahlbetondecke, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.durchstanzen]] – ein Durchstanznachweis, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.eintraege]] – die Teile einer Projektbeschreibung.
@@ -262,7 +263,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.fachwerkmodell]] – ein Fachwerkmodell, wie die Oberfläche es beschreibt.
     - [[opencivil.projekt.faelle]] – Lastfaelle und Kombinationen eines Bauteils.
     - [[opencivil.projekt.fallnamen]] – Die Namen der Faelle eines Bauteils – je Liste verschieden, auch als Kennung.
-    - [[opencivil.projekt.frueher]] – was eine Projektdatei von frueher anders schreibt.
+    - [[opencivil.projekt.frueher]] – der Uebergang 0 → 1: Dateien von vor dem 2026-12-04.
     - [[opencivil.projekt.grundbruch]] – ein Grundbruchnachweis, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.lesen]] – was in einer Projektdatei stehen darf, und wie es gelesen wird.
     - [[opencivil.projekt.mappe]] – mehrere Projekte in einer Datei.

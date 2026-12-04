@@ -250,7 +250,7 @@ function spaeterRechnen() {
 function speichern() {
   try {
     const name = alsDateiSichern(zustand.mappe, zustand.mappe.projekte.indexOf(zustand.projekt));
-    aendern({ ungespeichert: false });
+    aendern({ ungespeichert: false, gerettet: gerettete() });
     melden(`${name} gespeichert.`);
   } catch (fehler) {
     melden(fehler.message, true);
@@ -533,19 +533,31 @@ function rechtsZeichnen() {
       },
     });
   }
-  // Über allem, in beiden Sichten: ein Stand, der sich nicht öffnen liess.
+  // Über allem, in beiden Sichten: ein Stand, der sich nicht öffnen liess
+  // oder den der Kern angepasst hat.
   knoten.bericht.prepend(...zustand.gerettet.map(geretteterStand));
 }
 
 /**
- * Ein Stand, der sich beim Start nicht öffnen liess: warum, und was damit
- * geschehen soll. Er bleibt aufbewahrt, bis er verworfen ist.
+ * Ein Stand, der sich beim Start nicht öffnen liess -- warum, und was damit
+ * geschehen soll; er bleibt aufbewahrt, bis er verworfen ist. Oder einer aus
+ * einer älteren Datenfassung, den der Kern angepasst hat: was, und dass der
+ * Stand davor aufbewahrt ist, bis gespeichert oder verworfen.
  */
 function geretteterStand(eintrag) {
   const wann = new Date(eintrag.zeit).toLocaleString('de-CH');
-  return el('div.hinweis.hinweis-warnung', {}, [
-    el('b', { text: 'Abgelegter Stand nicht geöffnet: ' }),
-    `${eintrag.grund} Er ist aufbewahrt (${wann}); gezeigt wird das Beispiel. `,
+  const kopf = eintrag.angepasst
+    ? [
+      el('b', { text: 'Aus einer älteren Fassung, beim Öffnen angepasst:' }),
+      el('ul', {}, eintrag.angepasst.map((satz) => el('li', { text: satz }))),
+      `Der Stand davor ist aufbewahrt (${wann}), bis du speicherst oder ihn verwirfst. `,
+    ]
+    : [
+      el('b', { text: 'Abgelegter Stand nicht geöffnet: ' }),
+      `${eintrag.grund} Er ist aufbewahrt (${wann}); gezeigt wird das Beispiel. `,
+    ];
+  return el(eintrag.angepasst ? 'div.hinweis' : 'div.hinweis.hinweis-warnung', {}, [
+    ...kopf,
     eintrag.aufbewahrt
       ? ''
       : 'Der Browser hat keinen Platz, ihn abzulegen – bis er heruntergeladen '

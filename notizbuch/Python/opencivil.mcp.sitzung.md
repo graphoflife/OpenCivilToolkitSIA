@@ -1,5 +1,5 @@
 ---
-erzeugt: a862b1436cee
+erzeugt: 54e7a5fb67c5
 art: modul
 tags: [modul]
 ---
@@ -80,11 +80,13 @@ Die offene Mappe, das gewaehlte Projekt darin, die Datei dazu.
 #### Sitzung.oeffnen
 
 ```python
-def oeffnen(self, pfad: str, *, verwerfen: bool=False) -> None
+def oeffnen(self, pfad: str, *, verwerfen: bool=False) -> List[str]
 ```
 
 Oeffnet eine Projektdatei wie «Öffnen» der Seite (Dienst
 `mappe_oeffnen`): geprueft, mit den Sandboxen, wie gespeichert.
+Gibt zurueck, was dabei angepasst ist, wo die Datei aus einer
+aelteren Datenfassung stammt.
 
 #### Sitzung.neu
 
@@ -97,12 +99,15 @@ Eine neue Mappe mit einem neuen Projekt, noch ohne Datei.
 #### Sitzung.speichern
 
 ```python
-def speichern(self, pfad: str='', *, ueberschreiben: bool=False) -> Path
+def speichern(self, pfad: str='', *, ueberschreiben: bool=False) -> Tuple[Path, Optional[Path]]
 ```
 
 Schreibt die Mappe, wie «Speichern» der Seite, mit den Sandboxen –
 ohne `pfad` in ihre Datei. Eine andere, die es schon gibt, nur mit
-`ueberschreiben`.
+`ueberschreiben`. Steht dort eine Datei einer aelteren Datenfassung,
+bleibt sie als Sicherung daneben, eine einer neueren bleibt, wie sie
+ist ([[opencivil.mcp.sitzung#sichern|sichern]]); zurueck kommen die Datei und, wo es eine gibt,
+die Sicherung.
 
 #### Sitzung.offen
 
@@ -235,6 +240,22 @@ def dateipfad(pfad: str) -> Path
 
 Ein Pfad, wie ein Werkzeug ihn bekommt – `~` und Relatives vom Arbeitsverzeichnis aus aufgeloest.
 
+### sichern
+
+```python
+def sichern(ziel: Path) -> Optional[Path]
+```
+
+Legt eine Projektdatei einer aelteren Datenfassung beiseite, bevor sie
+ueberschrieben wird: «Halle.json» bleibt als «Halle (Datenfassung 0).json»
+– eine aeltere Fassung des Werkzeugs oeffnet sie noch. Steht dort schon
+eine andere Sicherung, bleibt auch sie: die neue heisst dann «Halle
+(Datenfassung 0) 2.json». `None`, wo nichts zu sichern ist – keine
+Datei, kein JSON-Objekt, schon die Datenfassung von heute. Eine Datei
+einer neueren Datenfassung – oder mit einer, die es nicht gibt –
+ueberschreibt diese Fassung nicht, wie sie sie auch nicht oeffnet
+([[opencivil.projekt.datenfassung#datenfassung_von|datenfassung_von]]).
+
 ### schreiben
 
 ```python
@@ -263,6 +284,7 @@ Ob der Kern das Projekt aufbauen kann – ohne Fehler, der alles anhaelt.
 
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.datenfassung]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.netz]]

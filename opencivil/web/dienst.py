@@ -124,16 +124,19 @@ def katalog(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
 
 
 def beispiel(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-    """Das Beispielprojekt, mit dem eine leere Oberflaeche startet -- mit den Sandboxen."""
+    """
+    Die Mappe, mit der eine leere Oberflaeche startet: das Beispielprojekt
+    mit den Sandboxen, mit der Datenfassung von heute.
+    """
     projekt = Projekt.beispiel()
     projekt.sandboxen_anlegen()
-    return projekt.als_dict()
+    return {"mappe": Mappe([projekt]).als_dict()}
 
 
 def pruefen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     """
-    Prueft ein Projekt, wie es in einer Datei steht, und gibt es aufgeraeumt
-    zurueck (:func:`~opencivil.projekt.mappe.projekt_aus_datei`).
+    Prueft ein Projekt, wie es in einer Mappe von heute steht, und gibt es
+    aufgeraeumt zurueck (:func:`~opencivil.projekt.mappe.projekt_aus_datei`).
     """
     return {"projekt": projekt_aus_datei(rumpf.get("projekt")).als_dict()}
 
@@ -144,14 +147,14 @@ def mappe_oeffnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     Browser ablegt, speichert und oeffnet: geprueft, aufgeraeumt und in jedem
     Projekt mit allen Sandboxen. Mit ``frisch`` beginnt jede Sandbox neu, wie
     beim Laden der Seite; sonst stehen sie da, wie gespeichert (Benutzer,
-    2026-11-20). Eine Datei mit einem einzelnen Projekt, wie bis 2026-11-20
-    gespeichert, kommt als Mappe mit diesem einen zurueck
-    (:meth:`~opencivil.projekt.mappe.Mappe.aus_dict`).
+    2026-11-20). Eine Datei einer aelteren Datenfassung kommt in der Form
+    von heute zurueck, und ``angepasst`` sagt, was dabei angepasst ist
+    (:meth:`~opencivil.projekt.mappe.Mappe.oeffnen`).
     """
-    mappe = Mappe.aus_dict(rumpf.get("mappe"))
+    mappe, angepasst = Mappe.oeffnen(rumpf.get("mappe"))
     for projekt in mappe.projekte:
         projekt.sandboxen_anlegen(frisch=bool(rumpf.get("frisch")))
-    return {"mappe": mappe.als_dict()}
+    return {"mappe": mappe.als_dict(), "angepasst": angepasst}
 
 
 def sandbox_zuruecksetzen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:

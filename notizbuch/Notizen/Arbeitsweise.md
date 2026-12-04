@@ -43,6 +43,39 @@ Minuten.
 JavaScript hat keinen Bauschritt. Seine Syntax prüft `node --check` über eine
 Kopie der Datei mit der Endung `.mjs`.
 
+## Ändert sich, was gespeichert wird
+
+Jede gespeicherte Datei trägt ihre Datenfassung, heute 1
+(`opencivil/projekt/datenfassung.py`; Benutzer, 2026-12-04). Eine Datei
+jeder älteren geht auf, und keine Zahl darin wird umgedeutet. Wird
+`tests.test_datenfassungen` rot, weil sich die gespeicherte Form geändert
+hat – ein Feld neu, weg oder umbenannt, eine Stellung eines Schalters, eine
+Einheit –, dann:
+
+1. Mit dem Code von vorher: `python3 werkzeug/werteabdruck.py --schreiben`.
+2. Einen Übergang an `UEBERGAENGE` anhängen; die Datenfassung ist die Zahl
+   der Übergänge. Er nimmt eine Datei der alten Form, gibt sie in der neuen
+   zurück und sagt je Anpassung einen Satz («statt γ_w = 10 kN/m³ ist jetzt
+   das Material «Wasser» gewählt»). Was nicht bleibt, wo es stand, nennt
+   sein `verbleib`.
+3. `python3 werkzeug/werteabdruck.py --vergleichen`: das Archiv rechnet wie
+   vorher, ausser wo ein Übergang es sagt.
+4. `python3 -m tests.test_datenfassungen --uebernehmen`: friert die neue
+   Form ein, legt die Beispiele ins Archiv und hält fest, wie die alten
+   Dateien des Archivs aufgehen und was das Öffnen ihnen sagt. Vorher
+   lesen, was der Test als geändert meldet.
+
+Auch eine geänderte Bedeutung bei gleicher Form zählt, etwa ein Feld, das
+anders gerechnet wird: der Formtest sieht sie nicht, die Datenfassung
+steigt trotzdem. Eine andere Vorgabe für ein Feld, das alten Dateien
+fehlt, meldet der Test der hochgebrachten Dateien. Skripte der App
+«Python» gehören nicht dazu.
+
+Nur der letzte Übergang darf mit dem Code von heute lesen; ein Test wacht
+darüber. Vor dem ersten Übergang 1 → 2 den Benutzer fragen, ob Dateien ohne
+Nummer (von vor dem 2026-12-04) weiter aufgehen sollen: dann braucht der
+Übergang 0 → 1 eigenen Code für die Form von damals.
+
 ## Veröffentlichung
 
 - Repo: <https://github.com/graphoflife/OpenCivilToolkitSIA>, öffentlich,
@@ -68,8 +101,9 @@ Kopie der Datei mit der Endung `.mjs`.
 - Jede Regel steht an genau einer Stelle.
 - Die Oberfläche rechnet nichts, was in eine Rechnung eingeht.
 - Die Zahlen des Benutzers werden nie still umgedeutet.
-- Das Werkzeug ist ein Prototyp: alte Speicherstände müssen nicht weiter
-  funktionieren (Benutzer, 2026-10-11).
+- Alte Speicherstände gehen auf, über die Übergänge ihrer Datenfassung
+  (Benutzer, 2026-12-04; ersetzt «Prototyp: alte Speicherstände müssen
+  nicht weiter funktionieren» vom 2026-10-11).
 - Eine Kennung wird nie wieder vergeben; wer auf eine gelöschte zeigt, sagt
   es am Ort (Benutzer, 2026-11-19).
 

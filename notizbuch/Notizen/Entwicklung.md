@@ -7,6 +7,67 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-04 · Datenfassungen: alte Dateien gehen immer auf
+
+Der Benutzer (2026-12-04): das Werkzeug ist kein Prototyp mehr. Ändert eine
+neue Fassung, wie gespeichert wird, braucht es einen festen Weg für die
+alten Daten. Schritt 1 des Plans vom 2026-12-04, siehe [[TODO]].
+
+- **Die Nummer steht in der Mappe**, `{"datenfassung": 1, "projekte": […]}`
+  (`opencivil/projekt/datenfassung.py`); eine Datei ohne Nummer hat die 0.
+  Die Datenfassung ist die Zahl der Übergänge. Jeder bringt eine Datei eine
+  Nummer weiter und sagt in Sätzen, was er angepasst hat.
+- **Der Übergang 0 → 1 ist der Leser von gestern.** Die fünf Umbauten vom
+  2026-11-27 (`frueher.py`) liefen bis heute in `Projekt.aus_dict`, bei
+  jedem Lesen, auch einer Datei von heute, und schwiegen. Jetzt laufen sie
+  einmal, beim Öffnen einer alten Datei, und jeder sagt, was er tat. Danach
+  lesen Mappe und Projekt nur noch streng: eine Mappe ohne die Nummer von
+  heute weist `Mappe.aus_dict` ab, öffnen tut sie `Mappe.oeffnen`.
+- **Was der Benutzer sieht:** Öffnet er eine alte Datei, sagt das Fenster,
+  was angepasst ist, etwa «Grundbruch 'Fundament Stütze': statt γ_w =
+  10 kN/m³ ist jetzt das Material «Wasser» gewählt.» Ein alter Stand im
+  Browser steht danach rechts mit denselben Sätzen und bleibt aufbewahrt,
+  bis er speichert oder ihn verwirft – wie ein unlesbarer. Über MCP bleibt
+  eine überschriebene alte Datei als «Name (Datenfassung 0).json» daneben,
+  eine zweite, andere als «… 2.json»; eine aus einer neueren Fassung öffnet
+  und überschreibt diese Fassung nicht. Ein aufbewahrter Stand lädt als
+  Mappe herunter, die «Öffnen» wieder liest, und ein angepasster Stand
+  gilt als ungespeichert.
+- **Zwei Tests machen daraus eine Pipeline** (`tests/test_datenfassungen.py`,
+  der Ablauf steht in [[Arbeitsweise]]):
+  - Die gespeicherte Form liegt je Datenfassung eingefroren unter
+    `tests/datenfassungen/form/`: je Pfad die Art, die Stellungen eines
+    Schalters, die Einheit und die Vorgaben je Material, dazu die Sorten
+    und Kennwerte der Materialien. Beschriftungen und Grenzen gehören nicht
+    dazu, sie werden übersetzt. Ändert sich die Form ohne neue Nummer, wird
+    der Test rot und listet, was weg, neu und anders ist.
+  - Das Archiv, `tests/datenfassungen/archiv/<n>/`: eine echte Datei vom
+    2026-11-26, geschrieben in einem Arbeitsbaum jenes Stands, und die
+    Beispiele von heute. Jede Datei geht auf und baut, jeder Wert bleibt –
+    ausser ein Übergang sagt, wohin er ging (`verbleib`) –, eine Zählung
+    der Kennungen sinkt nie, und die Sätze beim Öffnen stehen fest in
+    `angepasst.txt`. `werkzeug/werteabdruck.py` rechnet die Projekte des
+    Archivs mit.
+  - Wie eine alte Datei heute aufgeht, liegt ganz unter
+    `tests/datenfassungen/hochgebracht/` und wird genau verglichen. Erst
+    das fängt einen Übergang, der eine Wahl umstellt (ein «von Hand» zu
+    «Kern»), und eine geänderte Vorgabe für ein Feld, das der alten Datei
+    fehlt: die Prüfung je Wert sah beides nicht – eine Durchsicht hat es
+    mit einem absichtlich verdorbenen Übergang gezeigt.
+- **Nur der letzte Übergang darf den Code von heute nehmen**, ein Test wacht
+  darüber: sonst schriebe 0 → 1 nach dem nächsten Umbau Daten der neuen
+  Form unter der Nummer 1.
+- **Was nicht aufgeht, sagt warum:** Wände mit verschiedenem η_EI oder
+  einer Analyse, die es nicht gibt, nennen den Grund statt «ein Feld
+  'waende' gibt es nicht», und eine Datei, die so nie gespeichert wurde,
+  meldet sich mit einem Satz statt einer Ausnahme von Python.
+  `Projekt.speichern` prüft wie das Lesen, und `Projekt.laden` warnt, was
+  es angepasst hat.
+- **Dateien von vor dem 2026-11-25 gehen nicht auf**, schon gestern nicht:
+  `werkstoffsatz` und `rechenart` gelten seither je Material. Offen in
+  [[TODO]].
+- Nebenbei: der Werteabdruck meldete NaN gegen NaN als Abweichung.
+
 ## 2026-12-03 · Konstruktive Regeln der Platte
 
 Die Bewehrungssuche kannte die konstruktiven Regeln nicht: bei h = 200 mm

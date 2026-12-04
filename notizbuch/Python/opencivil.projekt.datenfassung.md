@@ -1,0 +1,117 @@
+---
+erzeugt: a43d649627a3
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/projekt/datenfassung.py
+> in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.
+> Paket [[opencivil.projekt]] · [Quelltext](../../opencivil/projekt/datenfassung.py)
+
+## VERANTWORTUNG
+
+Eine gespeicherte Mappe traegt die Nummer ihrer Form, ihre Datenfassung:
+`{"datenfassung": 1, "projekte": [...]}`. Aendert sich, wie gespeichert
+wird – ein Feld kommt dazu oder heisst anders, eine Zahl wird eine Wahl
+–, steigt die Nummer, und ein Uebergang bringt eine Datei der vorigen Form
+in die neue ([[opencivil.projekt.datenfassung#Konstanten|UEBERGAENGE]]). [[opencivil.projekt.datenfassung#hochbringen|hochbringen]] nimmt eine Datei so
+Schritt fuer Schritt bis heute. Jeder Schritt sagt in Saetzen, was er
+angepasst hat, und deutet keine Zahl um. Eine Datei aus einer neueren
+Fassung des Werkzeugs geht nicht auf ([[opencivil.projekt.datenfassung#datenfassung_von|datenfassung_von]]).
+
+Seit 2026-12-04: das Werkzeug ist kein Prototyp mehr, bei dem alte
+Speicherstaende nicht weiter gehen muessen (Benutzer, 2026-12-04; die Regel
+galt seit 2026-10-11). Was davor gespeichert ist, traegt keine Nummer –
+Datenfassung 0.
+
+
+## EINE NEUE FORM, SCHRITT FUER SCHRITT
+
+1. `tests/test_datenfassungen.py` vergleicht die Form von heute
+   ([[opencivil.projekt.lesen#dateiform|dateiform]]) mit der eingefrorenen
+   ihrer Datenfassung und haelt an, wo sie abweicht.
+2. Noch mit dem Code von vorher: `werkzeug/werteabdruck.py --schreiben`.
+3. Ein Uebergang kommt ans Ende von [[opencivil.projekt.datenfassung#Konstanten|UEBERGAENGE]]; ihre Zahl ist die
+   Nummer ([[opencivil.projekt.datenfassung#Konstanten|DATENFASSUNG]]). Er arbeitet auf der rohen Datei und nimmt
+   nichts vom Modell von heute – sonst schriebe er spaeter eine neuere
+   Form unter seiner Nummer.
+4. `werkzeug/werteabdruck.py --vergleichen`: die Zahlen der Dateien im
+   Archiv bleiben.
+5. `python3 -m tests.test_datenfassungen --uebernehmen` friert die neue
+   Form ein, legt die Beispiele in ihr ins Archiv und haelt fest, wie die
+   alten Dateien des Archivs nun aufgehen.
+
+Auch eine andere Bedeutung bei gleicher Form zaehlt, etwa eine Zahl in
+einer anderen Einheit: die Form kennt nur die Einheit, die ein Feld nennt.
+
+
+## NUR DER LETZTE UEBERGANG DARF MIT DEM CODE VON HEUTE LESEN
+
+Der Uebergang 0 → 1 ist der Leser, wie er bis 2026-12-04 alte Dateien
+oeffnete ([[opencivil.projekt.frueher#bis_datenfassung_1|bis_datenfassung_1]]): er liest
+mit dem Modell von heute und schreibt, was es schreibt. Mit einer
+Datenfassung 2 schriebe er deren Form unter der Nummer 1. Ein Test haelt
+darum an, sobald ein Uebergang so liest ([[opencivil.projekt.datenfassung#Uebergang|Uebergang.mit_heutigem_code]])
+und nicht der letzte ist. Dann entscheidet der Benutzer, ob Dateien ohne
+Nummer weiter aufgehen (Plan vom 2026-12-04, Punkt 19).
+
+## Inhalt
+
+### Uebergang
+
+```python
+@dataclass(frozen=True)
+class Uebergang
+```
+
+Der Schritt von einer Datenfassung zur naechsten.
+
+- `schritt: Callable[[Any], Tuple[Any, List[str]]]` – Nimmt eine Datei der vorigen Datenfassung, roh, und gibt sie in der neuen Form zurueck, mit Saetzen fuer den Benutzer, was er angepasst hat. Die Nummer setzt [[opencivil.projekt.datenfassung#hochbringen|hochbringen]].
+- `verbleib: Verbleib = ()` – Wohin ein Wert der alten Datei geht, wo nicht an dieselbe Stelle: je ein Muster fuer seinen Pfad (`projekte[0].querschnitte[1].h`) und was an dessen Stelle tritt – `None`, wo der Schritt ihn umrechnet oder weglaesst; seine Saetze sagen es dann. Darueber wacht `tests/test_datenfassungen.py`: jeder andere Wert steht danach noch da, und eine Zaehlung der Kennungen (`vergeben`) steigt hoechstens – eine Kennung wird nie wieder vergeben.
+- `mit_heutigem_code: bool = False` – Ob er mit dem Modell von heute liest – dann darf er nur der letzte sein (Dateikopf).
+
+#### Uebergang.wohin
+
+```python
+def wohin(self, pfad: str) -> Optional[str]
+```
+
+Wo der Wert an `pfad` nach dem Schritt steht – `None`, wo er nicht bleibt.
+
+### datenfassung_von
+
+```python
+def datenfassung_von(roh: Any) -> int
+```
+
+Die Datenfassung einer Datei, 0, wo keine dasteht. Eine aus einer
+neueren Fassung des Werkzeugs geht nicht auf: die Meldung sagt es.
+
+### hochbringen
+
+```python
+def hochbringen(roh: Any) -> Tuple[Any, List[str]]
+```
+
+`roh` in der Form von heute, dazu die Saetze der Uebergaenge, die es
+brauchte – keine, wo die Datei schon so dasteht. Was keine Mappe ist,
+kommt, wie es ist: das sagt dann das Lesen. Scheitert ein Uebergang an
+einer Datei, die so nie geschrieben wurde, sagt es ein
+[[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]] statt einer Ausnahme von Python.
+
+
+## Konstanten
+
+- `Verbleib = Tuple[Tuple[str, Optional[str]], ...]` – Wohin ein Wert geht: je ein Muster fuer seinen Pfad und was an dessen Stelle tritt, `None`, wo er nicht bleibt ([[opencivil.projekt.datenfassung#Uebergang|Uebergang.verbleib]]).
+- `UEBERGAENGE = (Uebergang(frueher.bis_datenfassung_1, frueher.VERBLEIB, mit_heutigem…` – Die Uebergaenge, der erste von Datenfassung 0 nach 1.
+- `DATENFASSUNG = len(UEBERGAENGE)` – Die Datenfassung von heute – so viele Uebergaenge gibt es.
+- `_UNERWARTET = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)` – Was ein Uebergang an einer Datei wirft, die so nie geschrieben wurde – von Hand veraendert etwa, mit einer Liste, wo ein Text steht.
+
+## Braucht
+
+- [[opencivil.projekt.frueher]]
+- [[opencivil.projekt.lesen]]
+
+## Gebraucht von
+
+- [[opencivil.mcp.sitzung]]
+- [[opencivil.projekt.mappe]]

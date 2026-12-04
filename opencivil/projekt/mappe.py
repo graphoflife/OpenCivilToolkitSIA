@@ -8,21 +8,24 @@ die Mappe prueft nur, was zwischen ihnen gilt: es gibt mindestens eines, und
 jedes heisst anders. Am Namen erkennt man ein Projekt in der Oberflaeche, in
 Meldungen und im Zwischenspeicher des Dienstes (:mod:`opencivil.web.speicher`).
 
-EINE DATEI, ZWEI FORMEN:
-Seit 2026-11-20 schreibt die Oberflaeche ``{"projekte": [...]}``. Eine Datei
-mit einem einzelnen Projekt, wie sie bis dahin geschrieben wurde, oeffnet als
-Mappe mit diesem einen. Umgeschrieben werden muss dafuer nichts: jedes
-Projekt steht in der Mappe so da wie vorher allein.
+MIT IHRER DATENFASSUNG:
+Seit 2026-12-04 schreibt die Mappe die Nummer ihrer Form mit:
+``{"datenfassung": 1, "projekte": [...]}`` (:mod:`.datenfassung`).
+:meth:`Mappe.aus_dict` liest nur die Form von heute, das Gegenstueck zu
+:meth:`Mappe.als_dict`; eine Datei, wie sie auch frueher gespeichert sein
+mag, oeffnet :meth:`Mappe.oeffnen` -- und sagt, was dabei angepasst ist.
+Eine Datei mit einem einzelnen Projekt, wie bis 2026-11-20 gespeichert,
+wird so eine Mappe mit diesem einen.
 """
 
 from __future__ import annotations
 
-from contextlib import contextmanager
 from dataclasses import dataclass, field
-from typing import Any, Dict, Iterator, List, Mapping
+from typing import Any, Dict, List, Mapping, Tuple
 
 from opencivil.projekt.aufbau import BAUTEILE
-from opencivil.projekt.lesen import ProjektFehler, ort
+from opencivil.projekt.datenfassung import DATENFASSUNG, datenfassung_von, hochbringen
+from opencivil.projekt.lesen import ProjektFehler, dateiform, im_projekt, projekt_ort
 from opencivil.projekt.projekt import Projekt
 
 #: Woran ein Projekt in einer Datei zu erkennen ist -- mindestens eines davon
@@ -37,8 +40,9 @@ def projekt_aus_datei(roh: Any) -> Projekt:
     Ein Projekt, wie es in einer Datei steht: erkannt (:data:`KENNFELDER`),
     gelesen und geprueft -- durch denselben Leser wie alles andere
     (:mod:`opencivil.projekt.lesen`), nicht durch eine zweite Pruefung in
-    JavaScript. Alte Formate liest er nicht; eine solche Datei nennt das
-    erste Feld, das er nicht kennt.
+    JavaScript. Er liest nur die Form von heute: eine aeltere bringt vorher
+    :meth:`Mappe.oeffnen` hoch, und eine fremde Datei nennt das erste Feld,
+    das er nicht kennt.
     """
     if not isinstance(roh, Mapping):
         raise ProjektFehler("Die Beschreibung muss ein JSON-Objekt sein.")
@@ -48,29 +52,6 @@ def projekt_aus_datei(roh: Any) -> Projekt:
     projekt = Projekt.aus_dict(roh)
     projekt.pruefen()
     return projekt
-
-
-def _wer(roh: Any, i: int) -> str:
-    """Wie das Projekt an Stelle ``i`` in Meldungen heisst: «Projekt 'Halle'», ohne Namen «Projekt 2»."""
-    benannt = ort(Projekt, roh)
-    return benannt if benannt != "Projekt" else f"Projekt {i + 1}"
-
-
-@contextmanager
-def _im(wer: str) -> Iterator[None]:
-    """
-    Ein Fehler darin nennt sein Projekt zuerst -- «Projekt 'Halle', Platte
-    'Decke': …»: in einer Mappe steht eine Platte 'Decke' vielleicht in
-    jedem Projekt. Wo der Ort schon das Projekt ist, steht es einmal.
-    """
-    try:
-        yield
-    except ProjektFehler as fehler:
-        wo = fehler.wo
-        for eigen in (wer, "Projekt"):
-            if wo == eigen or wo.startswith(f"{eigen}, "):
-                raise ProjektFehler(fehler.grund, wo=wer + wo[len(eigen):]) from None
-        raise ProjektFehler(fehler.grund, wo=f"{wer}, {wo}" if wo else wer) from None
 
 
 @dataclass
@@ -84,7 +65,7 @@ class Mappe:
     def pruefen(self) -> None:
         """Prueft jedes Projekt (:meth:`Projekt.pruefen`) und was zwischen ihnen gilt."""
         for i, projekt in enumerate(self.projekte):
-            with _im(_wer({"name": projekt.name}, i)):
+            with im_projekt(projekt_ort({"name": projekt.name}, i)):
                 projekt.pruefen()
         self._zwischen_pruefen()
 
@@ -108,26 +89,51 @@ class Mappe:
     # -- Datei --------------------------------------------------------------
 
     def als_dict(self) -> Dict[str, Any]:
-        return {"projekte": [p.als_dict() for p in self.projekte]}
+        return {"datenfassung": DATENFASSUNG, "projekte": [p.als_dict() for p in self.projekte]}
+
+    @staticmethod
+    def form() -> Dict[str, Dict[str, Any]]:
+        """
+        Die Form einer gespeicherten Mappe von heute, Pfad fuer Pfad
+        (:func:`~opencivil.projekt.lesen.dateiform`) -- je Datenfassung
+        eingefroren (:mod:`~opencivil.projekt.datenfassung`).
+        """
+        return {"datenfassung": {"art": "ganz"},
+                "projekte": {"art": "liste", "von": {"art": "eintrag"}},
+                **dateiform(Projekt, "projekte[].")}
+
+    @classmethod
+    def oeffnen(cls, roh: Any) -> Tuple["Mappe", List[str]]:
+        """
+        Eine Mappe aus einer Datei, aus welcher Datenfassung auch immer:
+        hochgebracht (:func:`~opencivil.projekt.datenfassung.hochbringen`),
+        gelesen und geprueft -- dazu die Saetze, was dabei angepasst ist,
+        keine, wo die Datei schon in der Form von heute dasteht.
+        """
+        roh, angepasst = hochbringen(roh)
+        return cls.aus_dict(roh), angepasst
 
     @classmethod
     def aus_dict(cls, roh: Any) -> "Mappe":
         """
-        Eine Mappe aus der Datei, gelesen und geprueft. Ohne ``projekte`` ist
-        es ein einzelnes Projekt, wie bis 2026-11-20 gespeichert -- die Mappe
-        hat dann dieses eine, und seine Meldungen lauten wie damals.
+        Eine Mappe in der Form von heute, gelesen und geprueft -- das
+        Gegenstueck zu :meth:`als_dict`. Eine Datei einer aelteren
+        Datenfassung oeffnet :meth:`oeffnen`.
         """
-        if not (isinstance(roh, Mapping) and "projekte" in roh):
-            return cls([projekt_aus_datei(roh)])
+        if not isinstance(roh, Mapping):
+            raise ProjektFehler("Die Beschreibung muss ein JSON-Objekt sein.")
+        if datenfassung_von(roh) != DATENFASSUNG:
+            raise ProjektFehler(f"Die Mappe hat nicht die Datenfassung {DATENFASSUNG} – eine Datei "
+                                f"einer älteren öffnet Mappe.oeffnen.")
         for schluessel in roh:
-            if schluessel != "projekte":
-                raise ProjektFehler(f"Neben der Liste 'projekte' steht nichts, "
+            if schluessel not in ("datenfassung", "projekte"):
+                raise ProjektFehler(f"Neben der Datenfassung und der Liste 'projekte' steht nichts, "
                                     f"auch kein Feld '{schluessel}'.")
-        if not isinstance(roh["projekte"], list):
+        if not isinstance(roh.get("projekte"), list):
             raise ProjektFehler("'projekte' muss eine Liste von Projekten sein.")
         projekte = []
         for i, eintrag in enumerate(roh["projekte"]):
-            with _im(_wer(eintrag, i)):
+            with im_projekt(projekt_ort(eintrag, i)):
                 projekte.append(projekt_aus_datei(eintrag))
         mappe = cls(projekte)
         mappe._zwischen_pruefen()

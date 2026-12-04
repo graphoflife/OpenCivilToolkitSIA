@@ -1,0 +1,148 @@
+"""
+opencivil/projekt/datenfassung.py -- in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.
+
+VERANTWORTUNG:
+Eine gespeicherte Mappe traegt die Nummer ihrer Form, ihre Datenfassung:
+``{"datenfassung": 1, "projekte": [...]}``. Aendert sich, wie gespeichert
+wird -- ein Feld kommt dazu oder heisst anders, eine Zahl wird eine Wahl
+--, steigt die Nummer, und ein Uebergang bringt eine Datei der vorigen Form
+in die neue (:data:`UEBERGAENGE`). :func:`hochbringen` nimmt eine Datei so
+Schritt fuer Schritt bis heute. Jeder Schritt sagt in Saetzen, was er
+angepasst hat, und deutet keine Zahl um. Eine Datei aus einer neueren
+Fassung des Werkzeugs geht nicht auf (:func:`datenfassung_von`).
+
+Seit 2026-12-04: das Werkzeug ist kein Prototyp mehr, bei dem alte
+Speicherstaende nicht weiter gehen muessen (Benutzer, 2026-12-04; die Regel
+galt seit 2026-10-11). Was davor gespeichert ist, traegt keine Nummer --
+Datenfassung 0.
+
+EINE NEUE FORM, SCHRITT FUER SCHRITT:
+1. ``tests/test_datenfassungen.py`` vergleicht die Form von heute
+   (:func:`~opencivil.projekt.lesen.dateiform`) mit der eingefrorenen
+   ihrer Datenfassung und haelt an, wo sie abweicht.
+2. Noch mit dem Code von vorher: ``werkzeug/werteabdruck.py --schreiben``.
+3. Ein Uebergang kommt ans Ende von :data:`UEBERGAENGE`; ihre Zahl ist die
+   Nummer (:data:`DATENFASSUNG`). Er arbeitet auf der rohen Datei und nimmt
+   nichts vom Modell von heute -- sonst schriebe er spaeter eine neuere
+   Form unter seiner Nummer.
+4. ``werkzeug/werteabdruck.py --vergleichen``: die Zahlen der Dateien im
+   Archiv bleiben.
+5. ``python3 -m tests.test_datenfassungen --uebernehmen`` friert die neue
+   Form ein, legt die Beispiele in ihr ins Archiv und haelt fest, wie die
+   alten Dateien des Archivs nun aufgehen.
+
+Auch eine andere Bedeutung bei gleicher Form zaehlt, etwa eine Zahl in
+einer anderen Einheit: die Form kennt nur die Einheit, die ein Feld nennt.
+
+NUR DER LETZTE UEBERGANG DARF MIT DEM CODE VON HEUTE LESEN:
+Der Uebergang 0 → 1 ist der Leser, wie er bis 2026-12-04 alte Dateien
+oeffnete (:func:`~opencivil.projekt.frueher.bis_datenfassung_1`): er liest
+mit dem Modell von heute und schreibt, was es schreibt. Mit einer
+Datenfassung 2 schriebe er deren Form unter der Nummer 1. Ein Test haelt
+darum an, sobald ein Uebergang so liest (:attr:`Uebergang.mit_heutigem_code`)
+und nicht der letzte ist. Dann entscheidet der Benutzer, ob Dateien ohne
+Nummer weiter aufgehen (Plan vom 2026-12-04, Punkt 19).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import dataclass
+from typing import Any, Callable, List, Mapping, Optional, Tuple
+
+from opencivil.projekt import frueher
+from opencivil.projekt.lesen import ProjektFehler
+
+#: Wohin ein Wert geht: je ein Muster fuer seinen Pfad und was an dessen
+#: Stelle tritt, ``None``, wo er nicht bleibt (:attr:`Uebergang.verbleib`).
+Verbleib = Tuple[Tuple[str, Optional[str]], ...]
+
+
+@dataclass(frozen=True)
+class Uebergang:
+    """Der Schritt von einer Datenfassung zur naechsten."""
+
+    schritt: Callable[[Any], Tuple[Any, List[str]]]
+    """
+    Nimmt eine Datei der vorigen Datenfassung, roh, und gibt sie in der
+    neuen Form zurueck, mit Saetzen fuer den Benutzer, was er angepasst hat.
+    Die Nummer setzt :func:`hochbringen`.
+    """
+
+    verbleib: Verbleib = ()
+    """
+    Wohin ein Wert der alten Datei geht, wo nicht an dieselbe Stelle: je ein
+    Muster fuer seinen Pfad (``projekte[0].querschnitte[1].h``) und was an
+    dessen Stelle tritt -- ``None``, wo der Schritt ihn umrechnet oder
+    weglaesst; seine Saetze sagen es dann. Darueber wacht
+    ``tests/test_datenfassungen.py``: jeder andere Wert steht danach noch da,
+    und eine Zaehlung der Kennungen (``vergeben``) steigt hoechstens -- eine
+    Kennung wird nie wieder vergeben.
+    """
+
+    mit_heutigem_code: bool = False
+    """Ob er mit dem Modell von heute liest -- dann darf er nur der letzte sein (Dateikopf)."""
+
+    def wohin(self, pfad: str) -> Optional[str]:
+        """Wo der Wert an ``pfad`` nach dem Schritt steht -- ``None``, wo er nicht bleibt."""
+        for muster, ersatz in self.verbleib:
+            if re.search(muster, pfad):
+                if ersatz is None:
+                    return None
+                pfad = re.sub(muster, ersatz, pfad)
+        return pfad
+
+
+#: Die Uebergaenge, der erste von Datenfassung 0 nach 1.
+UEBERGAENGE: Tuple[Uebergang, ...] = (
+    Uebergang(frueher.bis_datenfassung_1, frueher.VERBLEIB, mit_heutigem_code=True),
+)
+
+#: Die Datenfassung von heute -- so viele Uebergaenge gibt es.
+DATENFASSUNG = len(UEBERGAENGE)
+
+#: Was ein Uebergang an einer Datei wirft, die so nie geschrieben wurde --
+#: von Hand veraendert etwa, mit einer Liste, wo ein Text steht.
+_UNERWARTET = (ArithmeticError, AttributeError, LookupError, TypeError, ValueError)
+
+
+def datenfassung_von(roh: Any) -> int:
+    """
+    Die Datenfassung einer Datei, 0, wo keine dasteht. Eine aus einer
+    neueren Fassung des Werkzeugs geht nicht auf: die Meldung sagt es.
+    """
+    if not isinstance(roh, Mapping) or "datenfassung" not in roh:
+        return 0
+    zahl = roh["datenfassung"]
+    if not isinstance(zahl, int) or isinstance(zahl, bool) or zahl < 1:
+        raise ProjektFehler(f"'datenfassung' ist eine ganze Zahl ab 1, nicht "
+                            f"{json.dumps(zahl, ensure_ascii=False)}.")
+    if zahl > DATENFASSUNG:
+        raise ProjektFehler(f"Diese Datei stammt aus einer neueren Fassung des Werkzeugs: sie hat "
+                            f"die Datenfassung {zahl}, diese Fassung liest bis {DATENFASSUNG}. "
+                            f"Bitte das Werkzeug aktualisieren.")
+    return zahl
+
+
+def hochbringen(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    ``roh`` in der Form von heute, dazu die Saetze der Uebergaenge, die es
+    brauchte -- keine, wo die Datei schon so dasteht. Was keine Mappe ist,
+    kommt, wie es ist: das sagt dann das Lesen. Scheitert ein Uebergang an
+    einer Datei, die so nie geschrieben wurde, sagt es ein
+    :class:`ProjektFehler` statt einer Ausnahme von Python.
+    """
+    angepasst: List[str] = []
+    for nach in range(datenfassung_von(roh) + 1, DATENFASSUNG + 1):
+        try:
+            roh, saetze = UEBERGAENGE[nach - 1].schritt(roh)
+        except _UNERWARTET as fehler:
+            raise ProjektFehler(f"Die Datei lässt sich nicht in die Form von heute bringen: der "
+                                f"Schritt von Datenfassung {nach - 1} zu {nach} scheitert an ihr "
+                                f"({type(fehler).__name__}: {fehler}).") from fehler
+        if not isinstance(roh, Mapping):
+            break
+        roh = {**roh, "datenfassung": nach}
+        angepasst += saetze
+    return roh, angepasst

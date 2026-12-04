@@ -10,7 +10,7 @@ Kern dazu sagt (:func:`rechnung`).
 
 from __future__ import annotations
 
-from typing import Any, Dict, Iterable, List, Mapping
+from typing import Any, Dict, Iterable, List, Mapping, Sequence
 
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.mcp.sitzung import LISTEN, Sitzung, kennung_im_raum, name_von
@@ -38,6 +38,19 @@ def ueberblick(sitzung: Sitzung) -> str:
     projekte = ", ".join(f"«{p.name}»" + (" (gewählt)" if i == sitzung.gewaehlt else "")
                          for i, p in enumerate(mappe.projekte))
     return f"Mappe: {datei}{stand}. {_zahl(len(mappe.projekte), 'Projekt', 'Projekte')}: {projekte}."
+
+
+def angepasst(saetze: Sequence[str]) -> str:
+    """
+    Was das Oeffnen an einer Datei einer aelteren Datenfassung angepasst hat,
+    je Satz eine Zeile -- leer, wo nichts. Gespeichert wird in der Form von
+    heute; die alte Datei bleibt dabei als Sicherung.
+    """
+    if not saetze:
+        return ""
+    return ("\n\nDie Datei stammt aus einer älteren Fassung. Beim Öffnen angepasst – "
+            "gespeichert wird in der heutigen Form, die alte Datei bleibt dann als Sicherung:\n"
+            + "\n".join(f"- {satz}" for satz in saetze))
 
 
 def eintraege(sitzung: Sitzung, listen: Iterable[str]) -> str:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 13937e50026a
+erzeugt: cb1260061269
 art: modul
 tags: [modul]
 ---
@@ -278,6 +278,34 @@ steht). `leer`, wo statt eines Wertes auch keiner stehen darf;
 `stoffe` bei der Kennung eines Materials, welche Arten das Feld nimmt
 ([[opencivil.projekt.lesen#materialfeld|materialfeld]]). Einheit und Grenzen sagt [[opencivil.projekt.lesen#feldangaben|feldangaben]].
 
+### dateiform
+
+```python
+def dateiform(cls: type, vor: str='') -> Dict[str, Dict[str, Any]]
+```
+
+Was in einer Datei unter einem Eintrag der Klasse `cls` stehen darf,
+Pfad fuer Pfad, vor jedem `vor`: `querschnitte[].h` ist
+`{"art": "zahl", "einheit": "mm"}`. Je Feld die Art wie bei
+[[opencivil.projekt.lesen#feldtypen|feldtypen]], die Stellungen einer Wahl, die Einheit einer Zahl
+und, wo ein Feld je Material waehlt, was ein Material ohne eigene waehlt
+– es steht nicht fuer jedes Material in der Datei. Nennt eine Klasse,
+was ihre Felder je Art annehmen (`wortschatz`, etwa
+[[opencivil.projekt.eintraege#MaterialEintrag.wortschatz|wortschatz]]), steht
+es dort unter `je_art`.
+
+Fuer die Datenfassungen ([[opencivil.projekt.datenfassung|datenfassung]]): nicht
+dazu gehoeren Beschriftungen, Grenzen und die Vorgaben der Felder – sie
+aendern nicht, was in einer Datei steht, die jedes Feld ausschreibt.
+
+### _form
+
+```python
+def _form(typ: Any, f: dataclasses.Field) -> Dict[str, Any]
+```
+
+Die Art eines Feldes fuer [[opencivil.projekt.lesen#dateiform|dateiform]] – wie bei [[opencivil.projekt.lesen#feldtypen|feldtypen]], ohne Klassen und Stoffe.
+
 ### _bereiche
 
 ```python
@@ -366,6 +394,29 @@ def ort(cls: type, roh: Any) -> str
 
 Wie ein Eintrag fuer sich in Meldungen heisst: «Platte 'Decke'», ohne
 Namen mit seiner Kennung, sonst nur seine Art.
+
+### projekt_ort
+
+```python
+def projekt_ort(roh: Any, i: int) -> str
+```
+
+Wie das Projekt an Stelle `i` einer Mappe in Meldungen heisst, aus der
+Datei: «Projekt 'Halle'», ohne Namen «Projekt 2». Fuer die Fehler der
+Mappe ([[opencivil.projekt.mappe|mappe]]) und die Saetze eines Uebergangs
+([[opencivil.projekt.datenfassung|datenfassung]]).
+
+### im_projekt
+
+```python
+@contextmanager
+def im_projekt(wer: str) -> Iterator[None]
+```
+
+Ein Fehler darin nennt sein Projekt zuerst – «Projekt 'Halle', Platte
+'Decke': …»: in einer Mappe steht eine Platte 'Decke' vielleicht in
+jedem Projekt. Wo der Ort schon das Projekt ist, steht es einmal.
+`wer` wie [[opencivil.projekt.lesen#projekt_ort|projekt_ort]].
 
 ### ort_von
 
@@ -552,6 +603,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 ## Konstanten
 
 - `_BLAETTER = {bool: 'ja/nein', int: 'ganz', float: 'zahl', str: 'text'}` – Wie ein Blatt in [[opencivil.projekt.lesen#feldtypen|feldtypen]] heisst, nach seinem Typ.
+- `_WEG = {'optional': '', 'liste': '[]', 'zuordnung': '{}'}` – Wie ein Pfad in [[opencivil.projekt.lesen#dateiform|dateiform]] durch eine Liste und eine Zuordnung geht.
 - `_KEINE = object()` – Ein Feld ohne Vorgabe.
 
 ## Braucht
@@ -584,6 +636,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.boeschung]]
+- [[opencivil.projekt.datenfassung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
@@ -591,6 +644,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.fallnamen]]
+- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.mappe]]
 - [[opencivil.projekt.mauerwerk]]

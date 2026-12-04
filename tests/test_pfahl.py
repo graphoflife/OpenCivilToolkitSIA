@@ -16,6 +16,7 @@ from opencivil.pfahl import buch
 from opencivil.projekt import PfahlEintrag, Projekt, ProjektFehler
 from opencivil.web import dienst
 from opencivil.web.api import katalog
+from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
 
 #: f_yd von B500B in N/mm², f_cd von C30/37, E_s -- die Handrechnung nimmt sie so.
@@ -326,9 +327,12 @@ class TestEintrag(unittest.TestCase):
                 del t["eta_a"]
             else:
                 t["eta_a"] = eta
-        wieder = Projekt.aus_dict(roh)
+        wieder, saetze = alt_oeffnen(roh)
         self.assertEqual([(t.umrechnung, t.eta_a) for t in wieder.pfaehle],
                          [(wahl, eta) for _, _, wahl, eta in faelle])
+        self.assertEqual(saetze[0], "Projekt 'Probe', Pfahl 'P0': η_a = 0.6 – der neue Schalter "
+                                    "für η_a steht auf «von Hand».")
+        self.assertEqual(len(saetze), len(faelle))
 
     def test_hin_und_zurueck(self):
         p = beispiel_17_15()

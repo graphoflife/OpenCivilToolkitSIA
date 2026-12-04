@@ -1,0 +1,28 @@
+== 0/mappe-2026-11-26.json (Datenfassung 0)
+- Projekt 'OCT Projekt', Pfahl 'Sandbox': η_a = 0.7 – der neue Schalter für η_a steht auf «aus der Grundlage».
+- Projekt 'OCT Projekt', Pfahl 'Pfahl Stütze': η_a = 0.7 – der neue Schalter für η_a steht auf «aus der Grundlage».
+- Projekt 'OCT Projekt', Grundbruch 'Sandbox': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'OCT Projekt', Grundbruch 'Fundament Stütze': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'OCT Projekt', Pfahl 'Sandbox': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'OCT Projekt', Pfahl 'Pfahl Stütze': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'OCT Projekt', Erdbeben 'Sandbox': 1 Wand ohne Querschnittsanalyse ist weggefallen – sie trug nichts bei.
+- Projekt 'OCT Projekt', Erdbeben 'Wohnhaus': aus den Wänden ist der Kern «Kern Wohnhaus» geworden, eine neue Querschnittsanalyse; jedes Geschoss nimmt ihn.
+- Projekt 'Jeder Nachweis einmal', Pfahl 'Kies, örtlich': η_a = 0.7 – der neue Schalter für η_a steht auf «aus der Grundlage».
+- Projekt 'Jeder Nachweis einmal', Pfahl 'Ton, undrainiert': η_a = 0.7 – der neue Schalter für η_a steht auf «aus der Grundlage».
+- Projekt 'Jeder Nachweis einmal', Pfahl 'Mikropfahl, Versuch': η_a = 1 – der neue Schalter für η_a steht auf «aus der Grundlage».
+- Projekt 'Jeder Nachweis einmal', Pfahl 'Mikropfahl, Stab': η_a = 0.9 – der neue Schalter für η_a steht auf «aus der Grundlage».
+- Projekt 'Jeder Nachweis einmal', Decke 'Kolloquium 4': die Unterzüge heissen jetzt Träger – U1 wird T1, U2 wird T2, U3 wird T3 und U4 wird T4.
+- Projekt 'Jeder Nachweis einmal', Grundbruch 'Hang': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'Jeder Nachweis einmal', Grundbruch 'Ufer': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'Jeder Nachweis einmal', Grundbruch 'Kai': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'Jeder Nachweis einmal', Grundbruch 'Seeton': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'Jeder Nachweis einmal', Grundbruch 'Schacht': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'Jeder Nachweis einmal', Pfahl 'Kies, örtlich': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'Jeder Nachweis einmal', Pfahl 'Ton, undrainiert': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'Jeder Nachweis einmal', Pfahl 'Mikropfahl, Versuch': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'Jeder Nachweis einmal', Pfahl 'Mikropfahl, Stab': statt γ_w = 10 kN/m³ ist jetzt das Material «Wasser» gewählt.
+- Projekt 'Jeder Nachweis einmal', Erdbeben 'Turm': aus der Wand ist der Kern «Kern Turm» geworden, eine neue Querschnittsanalyse; jedes Geschoss nimmt ihn.
+- Projekt 'Jeder Nachweis einmal', Erdbeben 'Wand ohne Querschnitt': 1 Wand ohne Querschnittsanalyse ist weggefallen – sie trug nichts bei.
+
+== 1/beispiele.json (Datenfassung 1)
+- (nichts angepasst)

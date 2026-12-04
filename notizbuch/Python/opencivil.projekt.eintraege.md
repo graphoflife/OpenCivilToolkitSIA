@@ -1,5 +1,5 @@
 ---
-erzeugt: 402046e14d76
+erzeugt: b21cc572c69e
 art: modul
 tags: [modul]
 ---
@@ -212,6 +212,19 @@ def anzeigename(self) -> str
 @property
 def ist_normsorte(self) -> bool
 ```
+
+#### MaterialEintrag.wortschatz
+
+```python
+@staticmethod
+def wortschatz() -> Dict[str, Dict[str, Any]]
+```
+
+Was die Felder eines Materials in einer Datei nennen, je Materialart:
+die Namen der Sorten und je Kennwert, den eine Abweichung oder
+Ueberschreibung nennt, seine Einheit – fuer die Form der Datei
+([[opencivil.projekt.lesen#dateiform|dateiform]]). Hiesse ein Kennwert
+anders, ginge eine alte Abweichung nicht mehr auf.
 
 #### MaterialEintrag.sorte_pruefen
 

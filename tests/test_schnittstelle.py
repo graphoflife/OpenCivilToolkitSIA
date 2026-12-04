@@ -278,7 +278,7 @@ class TestApiAbbildung(unittest.TestCase):
         seiner Stelle (Benutzer, 2026-11-19), grau: es ist nicht falsch.
         Jede Liste ist da, auch leer.
         """
-        p = dienst.bearbeite("beispiel", {}).daten
+        p = dienst.bearbeite("beispiel", {}).daten["mappe"]["projekte"][0]
         platte = next(q for q in p["querschnitte"] if q["kennung"] == "q1")
         for lage in platte["lagen"]:
             lage["grund"]["durchmesser"] = lage["zulage"]["durchmesser"] = 0.0

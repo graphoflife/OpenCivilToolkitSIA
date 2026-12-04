@@ -18,6 +18,7 @@ from pathlib import Path
 from opencivil.mcp.ausgabe import _stand
 from opencivil.mcp.server import FASSUNGEN, Server
 from opencivil.mcp.werkzeuge import WERKZEUGE
+from opencivil.projekt.datenfassung import DATENFASSUNG
 
 WURZEL = Path(__file__).resolve().parents[1]
 
@@ -214,6 +215,55 @@ class TestWerkzeuge(unittest.TestCase):
         self.gut("datei_speichern")         # die eigene: ohne Rückfrage
         self.assertEqual(json.loads(fremd.read_text(encoding="utf-8"))["projekte"][0]
                          ["querschnitte"][1]["h"], 280)
+
+    def test_eine_datei_von_frueher_bleibt_als_sicherung(self):
+        """
+        Eine Datei ohne Datenfassung, wie bis 2026-12-04: datei_oeffnen sagt,
+        was es angepasst hat, datei_speichern schreibt die Form von heute und
+        lässt die alte daneben -- eine ältere Fassung des Werkzeugs öffnet sie.
+        """
+        alt = WURZEL / "tests" / "datenfassungen" / "archiv" / "0" / "mappe-2026-11-26.json"
+        datei = self.ordner / "Halle.json"
+        datei.write_bytes(alt.read_bytes())
+        text = self.gut("datei_oeffnen", pfad=str(datei), verwerfen=True)
+        self.assertIn("Die Datei stammt aus einer älteren Fassung. Beim Öffnen angepasst", text)
+        self.assertIn("\n- Projekt 'OCT Projekt', Grundbruch 'Fundament Stütze': statt γ_w = 10 kN/m³ "
+                      "ist jetzt das Material «Wasser» gewählt.\n", text)
+        sicherung = self.ordner / "Halle (Datenfassung 0).json"
+        self.assertEqual(self.gut("datei_speichern"),
+                         f"Gespeichert: {datei}. Die Datei, die dort stand, stammt aus einer älteren "
+                         f"Fassung; sie bleibt als Sicherung: {sicherung}.")
+        self.assertEqual(sicherung.read_bytes(), alt.read_bytes())
+        self.assertEqual(json.loads(datei.read_text(encoding="utf-8"))["datenfassung"], DATENFASSUNG)
+        self.assertEqual(self.gut("datei_speichern"), f"Gespeichert: {datei}.")
+
+    def test_eine_andere_alte_datei_bekommt_ihre_eigene_sicherung(self):
+        """Steht dort schon eine Sicherung einer anderen Datei, bleibt sie, und die neue zählt weiter."""
+        from opencivil.projekt import Projekt
+
+        datei = self.ordner / "Halle.json"
+        erste, zweite = (json.dumps(Projekt.neu(name).als_dict()) for name in ("Halle", "Hof"))
+        for inhalt, nummer in ((erste, ""), (erste, ""), (zweite, " 2")):
+            datei.write_text(inhalt, encoding="utf-8")
+            self.gut("datei_oeffnen", pfad=str(datei), verwerfen=True)
+            sicherung = self.ordner / f"Halle (Datenfassung 0){nummer}.json"
+            self.assertIn(f"als Sicherung: {sicherung}.", self.gut("datei_speichern"))
+            self.assertEqual(sicherung.read_text(encoding="utf-8"), inhalt)
+        self.assertEqual(sorted(p.name for p in self.ordner.iterdir()),
+                         ["Halle (Datenfassung 0) 2.json", "Halle (Datenfassung 0).json",
+                          "Halle.json"])
+
+    def test_eine_datei_aus_einer_neueren_fassung_bleibt_wie_sie_ist(self):
+        """Diese Fassung öffnet sie nicht und überschreibt sie nicht, auch nicht auf Wunsch."""
+        neuer = self.ordner / "neuer.json"
+        inhalt = json.dumps({"datenfassung": DATENFASSUNG + 1, "projekte": []})
+        neuer.write_text(inhalt, encoding="utf-8")
+        self.assertIn("Diese Datei stammt aus einer neueren Fassung des Werkzeugs",
+                      self.schlecht("datei_oeffnen", pfad=str(neuer), verwerfen=True))
+        self.assertIn("Überschrieben wird sie nicht.",
+                      self.schlecht("datei_speichern", pfad=str(neuer), ueberschreiben=True))
+        self.assertEqual(neuer.read_text(encoding="utf-8"), inhalt)
+        self.assertEqual([p.name for p in self.ordner.iterdir()], ["neuer.json"])
 
     def test_projekte(self):
         self.assertIn("«Projekt 2»", self.gut("projekt_anlegen"))

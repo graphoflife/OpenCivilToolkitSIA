@@ -94,7 +94,7 @@ class TestDienst(unittest.TestCase):
 
     def test_katalog_und_beispiel_brauchen_keinen_rumpf(self):
         self.assertIn("betonsorten", dienst.bearbeite("katalog").daten)
-        self.assertTrue(dienst.bearbeite("beispiel").daten["materialien"])
+        self.assertTrue(dienst.bearbeite("beispiel").daten["mappe"]["projekte"][0]["materialien"])
 
     def test_bericht_schreibt_nichts(self):
         antwort = dienst.bearbeite("bericht", self.rumpf())

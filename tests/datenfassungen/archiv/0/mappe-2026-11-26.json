@@ -1,0 +1,7144 @@
+{
+  "projekte": [
+    {
+      "name": "OCT Projekt",
+      "materialien": [
+        {
+          "kennung": "b1",
+          "art": "beton",
+          "sorte": "C30/37",
+          "name": "C30/37",
+          "eigenstaendig": false,
+          "abweichungen": {},
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "s1",
+          "art": "betonstahl",
+          "sorte": "B500B",
+          "name": "B500B",
+          "eigenstaendig": false,
+          "abweichungen": {},
+          "ueberschreibungen": {}
+        }
+      ],
+      "querschnitte": [
+        {
+          "vergeben": {},
+          "kennung": "q2",
+          "name": "Sandbox",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 300.0,
+          "b": 1000.0,
+          "ueberdeckung_unten": 30.0,
+          "ueberdeckung_oben": 30.0,
+          "d_max": 32.0,
+          "einlagenhoehe": 0.0,
+          "querkraftbewehrung": {
+            "durchmesser": 0.0,
+            "abstand_x": 200.0,
+            "abstand_y": 200.0,
+            "anzahl_y": 5.0,
+            "art_y": "teilung",
+            "alpha_min": 30,
+            "alpha_max": 45
+          },
+          "querkraftkurve_normalkraft": null,
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "verformung": {
+            "kriechzahl": 2.0,
+            "faelle": []
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": [],
+          "automatik_modus": "grund_ohne_zulage_mit",
+          "automatik_dicke": false,
+          "automatik_y_wie_x": false,
+          "automatik_teilungen": [
+            150.0
+          ],
+          "automatik_mindestdurchmesser": 10.0,
+          "automatik_grenze": {
+            "grund": {
+              "durchmesser": 30.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            },
+            "zulage": {
+              "durchmesser": 0.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            }
+          },
+          "automatik_mindestdicke": 150.0,
+          "automatik_querkraft": false,
+          "automatik_querkraft_teilungen": [
+            100.0,
+            150.0,
+            200.0
+          ],
+          "lagen": [
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            }
+          ],
+          "richtung_lage1": "y",
+          "richtung_lage4": "y",
+          "kombinationen": [
+            {
+              "name": "Einwirkung 1",
+              "M_Ed": 0.0,
+              "N_Ed": 0.0,
+              "V_Ed": 0.0,
+              "art": "automatisch",
+              "aktiv": true
+            }
+          ],
+          "tragsicherheit_wahl": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          }
+        },
+        {
+          "vergeben": {},
+          "kennung": "q1",
+          "name": "Decke über EG",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 300.0,
+          "b": 1000.0,
+          "ueberdeckung_unten": 30.0,
+          "ueberdeckung_oben": 30.0,
+          "d_max": 32.0,
+          "einlagenhoehe": 0.0,
+          "querkraftbewehrung": {
+            "durchmesser": 0.0,
+            "abstand_x": 200.0,
+            "abstand_y": 200.0,
+            "anzahl_y": 5.0,
+            "art_y": "teilung",
+            "alpha_min": 30,
+            "alpha_max": 45
+          },
+          "querkraftkurve_normalkraft": null,
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "verformung": {
+            "kriechzahl": 2.0,
+            "faelle": [
+              {
+                "name": "Feld",
+                "w": 3.5,
+                "laenge": 6.0,
+                "zugseite": "unten",
+                "aktiv": true
+              }
+            ]
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": [],
+          "automatik_modus": "grund_ohne_zulage_mit",
+          "automatik_dicke": false,
+          "automatik_y_wie_x": false,
+          "automatik_teilungen": [
+            150.0
+          ],
+          "automatik_mindestdurchmesser": 10.0,
+          "automatik_grenze": {
+            "grund": {
+              "durchmesser": 30.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            },
+            "zulage": {
+              "durchmesser": 0.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            }
+          },
+          "automatik_mindestdicke": 150.0,
+          "automatik_querkraft": false,
+          "automatik_querkraft_teilungen": [
+            100.0,
+            150.0,
+            200.0
+          ],
+          "lagen": [
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 18.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            }
+          ],
+          "richtung_lage1": "y",
+          "richtung_lage4": "y",
+          "kombinationen": [
+            {
+              "name": "Feld",
+              "M_Ed": 100.0,
+              "N_Ed": 0.0,
+              "V_Ed": 0.0,
+              "art": "automatisch",
+              "aktiv": true
+            },
+            {
+              "name": "Feld mit Druck",
+              "M_Ed": 100.0,
+              "N_Ed": -300.0,
+              "V_Ed": 0.0,
+              "art": "automatisch",
+              "aktiv": true
+            },
+            {
+              "name": "Stütze",
+              "M_Ed": -50.0,
+              "N_Ed": 0.0,
+              "V_Ed": 0.0,
+              "art": "automatisch",
+              "aktiv": true
+            }
+          ],
+          "tragsicherheit_wahl": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          }
+        }
+      ],
+      "querschnittsanalysen": [
+        {
+          "vergeben": {},
+          "kennung": "a3",
+          "name": "Sandbox",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "knoten": [],
+          "flaechen": [],
+          "staebe": [],
+          "stablinien": [],
+          "schubwaende": [],
+          "hilfslinien": [],
+          "werkstoffsaetze": {},
+          "rechenarten": {},
+          "lastfaelle": [],
+          "einachsig": false,
+          "alpha_min": 30,
+          "alpha_max": 45,
+          "laengszugkraft": false,
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": []
+        },
+        {
+          "vergeben": {
+            "F": 1,
+            "K": 8,
+            "L": 6
+          },
+          "kennung": "a1",
+          "name": "Unterzug",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "y": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K2",
+              "y": 300.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K3",
+              "y": 300.0,
+              "z": 600.0
+            },
+            {
+              "kennung": "K4",
+              "y": 0.0,
+              "z": 600.0
+            },
+            {
+              "kennung": "K5",
+              "y": 50.0,
+              "z": 50.0
+            },
+            {
+              "kennung": "K6",
+              "y": 250.0,
+              "z": 50.0
+            },
+            {
+              "kennung": "K7",
+              "y": 50.0,
+              "z": 550.0
+            },
+            {
+              "kennung": "K8",
+              "y": 250.0,
+              "z": 550.0
+            }
+          ],
+          "flaechen": [
+            {
+              "kennung": "F1",
+              "knoten": [
+                "K1",
+                "K2",
+                "K3",
+                "K4"
+              ],
+              "material": "b1",
+              "ueberdeckung": 0.0
+            }
+          ],
+          "staebe": [],
+          "stablinien": [
+            {
+              "kennung": "L1",
+              "von": "K5",
+              "bis": "K6",
+              "art": "anzahl",
+              "durchmesser": 20.0,
+              "flaeche": 1000.0,
+              "verschmiert": "flaeche",
+              "laenge": null,
+              "anzahl": 3.0,
+              "teilung": 150.0,
+              "starteisen": true,
+              "endeisen": true,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L2",
+              "von": "K7",
+              "bis": "K8",
+              "art": "anzahl",
+              "durchmesser": 12.0,
+              "flaeche": 1000.0,
+              "verschmiert": "flaeche",
+              "laenge": null,
+              "anzahl": 2.0,
+              "teilung": 150.0,
+              "starteisen": true,
+              "endeisen": true,
+              "stahl": "s1"
+            }
+          ],
+          "schubwaende": [
+            {
+              "kennung": "L3",
+              "von": "K5",
+              "bis": "K6",
+              "dicke": 100.0,
+              "durchmesser": 10.0,
+              "teilung": 150.0,
+              "schnitte": 1,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L4",
+              "von": "K6",
+              "bis": "K8",
+              "dicke": 100.0,
+              "durchmesser": 10.0,
+              "teilung": 150.0,
+              "schnitte": 1,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L5",
+              "von": "K8",
+              "bis": "K7",
+              "dicke": 100.0,
+              "durchmesser": 10.0,
+              "teilung": 150.0,
+              "schnitte": 1,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L6",
+              "von": "K7",
+              "bis": "K5",
+              "dicke": 100.0,
+              "durchmesser": 10.0,
+              "teilung": 150.0,
+              "schnitte": 1,
+              "stahl": "s1"
+            }
+          ],
+          "hilfslinien": [],
+          "werkstoffsaetze": {},
+          "rechenarten": {},
+          "lastfaelle": [
+            {
+              "name": "Feld",
+              "N_Ed": 0.0,
+              "M_y_Ed": 150.0,
+              "M_z_Ed": 0.0,
+              "V_y_Ed": 0.0,
+              "V_z_Ed": 150.0,
+              "T_Ed": 15.0,
+              "aktiv": true
+            }
+          ],
+          "einachsig": false,
+          "alpha_min": 30,
+          "alpha_max": 45,
+          "laengszugkraft": false,
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": []
+        },
+        {
+          "vergeben": {
+            "F": 1,
+            "K": 8,
+            "L": 2
+          },
+          "kennung": "a2",
+          "name": "Tragwand 5000 × 250",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "y": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K2",
+              "y": 5000.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K3",
+              "y": 5000.0,
+              "z": 250.0
+            },
+            {
+              "kennung": "K4",
+              "y": 0.0,
+              "z": 250.0
+            },
+            {
+              "kennung": "K5",
+              "y": 50.0,
+              "z": 50.0
+            },
+            {
+              "kennung": "K6",
+              "y": 4950.0,
+              "z": 50.0
+            },
+            {
+              "kennung": "K7",
+              "y": 50.0,
+              "z": 200.0
+            },
+            {
+              "kennung": "K8",
+              "y": 4950.0,
+              "z": 200.0
+            }
+          ],
+          "flaechen": [
+            {
+              "kennung": "F1",
+              "knoten": [
+                "K1",
+                "K2",
+                "K3",
+                "K4"
+              ],
+              "material": "b1",
+              "ueberdeckung": 0.0
+            }
+          ],
+          "staebe": [],
+          "stablinien": [
+            {
+              "kennung": "L1",
+              "von": "K5",
+              "bis": "K6",
+              "art": "teilung",
+              "durchmesser": 12.0,
+              "flaeche": 1000.0,
+              "verschmiert": "flaeche",
+              "laenge": null,
+              "anzahl": 5.0,
+              "teilung": 150.0,
+              "starteisen": true,
+              "endeisen": true,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L2",
+              "von": "K7",
+              "bis": "K8",
+              "art": "teilung",
+              "durchmesser": 12.0,
+              "flaeche": 1000.0,
+              "verschmiert": "flaeche",
+              "laenge": null,
+              "anzahl": 5.0,
+              "teilung": 150.0,
+              "starteisen": true,
+              "endeisen": true,
+              "stahl": "s1"
+            }
+          ],
+          "schubwaende": [],
+          "hilfslinien": [],
+          "werkstoffsaetze": {},
+          "rechenarten": {},
+          "lastfaelle": [],
+          "einachsig": false,
+          "alpha_min": 30,
+          "alpha_max": 45,
+          "laengszugkraft": false,
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": []
+        }
+      ],
+      "balkensysteme": [
+        {
+          "vergeben": {
+            "M": 1,
+            "LF": 3,
+            "LK": 2
+          },
+          "kennung": "r2",
+          "name": "Sandbox",
+          "knoten": [],
+          "linien": [],
+          "lager": [],
+          "knotenlasten": [],
+          "stabmaterialien": [
+            {
+              "kennung": "M1",
+              "art": "beton",
+              "stoff": "b1",
+              "name": "",
+              "E": 32075.0,
+              "rho": 2500.0
+            }
+          ],
+          "querschnitte": [],
+          "lastfaelle": [
+            {
+              "kennung": "LF1",
+              "name": "Eigengewicht",
+              "eigengewicht": true
+            },
+            {
+              "kennung": "LF2",
+              "name": "Auflast",
+              "eigengewicht": false
+            },
+            {
+              "kennung": "LF3",
+              "name": "Nutzlast",
+              "eigengewicht": false
+            }
+          ],
+          "kombinationen": [
+            {
+              "kennung": "LK1",
+              "name": "GZT",
+              "faktoren": {
+                "LF1": 1.35,
+                "LF2": 1.35,
+                "LF3": 1.5
+              }
+            },
+            {
+              "kennung": "LK2",
+              "name": "GZG",
+              "faktoren": {
+                "LF1": 1.0,
+                "LF2": 1.0,
+                "LF3": 1.0
+              }
+            }
+          ],
+          "diagramme": [
+            {
+              "fall": "LK1",
+              "groesse": "M"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "V"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "N"
+            },
+            {
+              "fall": "LK2",
+              "groesse": "verschiebung"
+            }
+          ],
+          "beschreibung": ""
+        },
+        {
+          "vergeben": {
+            "M": 1,
+            "Q": 2,
+            "L": 3,
+            "K": 4,
+            "A": 2,
+            "LF": 3,
+            "P": 2,
+            "LK": 2
+          },
+          "kennung": "r1",
+          "name": "Rahmen",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "x": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K2",
+              "x": 0.0,
+              "z": 4.0
+            },
+            {
+              "kennung": "K3",
+              "x": 6.0,
+              "z": 4.0
+            },
+            {
+              "kennung": "K4",
+              "x": 6.0,
+              "z": 0.0
+            }
+          ],
+          "linien": [
+            {
+              "kennung": "L1",
+              "von": "K1",
+              "bis": "K2",
+              "querschnitt": "Q1",
+              "material": "M1",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P2",
+                  "lastfall": "LF3",
+                  "art": "linienlast",
+                  "richtung": "waagrecht",
+                  "wert_a": 3.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            },
+            {
+              "kennung": "L2",
+              "von": "K2",
+              "bis": "K3",
+              "querschnitt": "Q2",
+              "material": "M1",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P1",
+                  "lastfall": "LF2",
+                  "art": "linienlast",
+                  "richtung": "senkrecht",
+                  "wert_a": 20.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            },
+            {
+              "kennung": "L3",
+              "von": "K3",
+              "bis": "K4",
+              "querschnitt": "Q1",
+              "material": "M1",
+              "gelenk_anfang": true,
+              "gelenk_ende": false,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            }
+          ],
+          "lager": [
+            {
+              "kennung": "A1",
+              "knoten": "K1",
+              "x": "fest",
+              "k_x": 0.0,
+              "z": "fest",
+              "k_z": 0.0,
+              "phi": "fest",
+              "k_phi": 0.0
+            },
+            {
+              "kennung": "A2",
+              "knoten": "K4",
+              "x": "fest",
+              "k_x": 0.0,
+              "z": "fest",
+              "k_z": 0.0,
+              "phi": "frei",
+              "k_phi": 0.0
+            }
+          ],
+          "knotenlasten": [],
+          "stabmaterialien": [
+            {
+              "kennung": "M1",
+              "art": "beton",
+              "stoff": "b1",
+              "name": "",
+              "E": 32075.0,
+              "rho": 2500.0
+            }
+          ],
+          "querschnitte": [
+            {
+              "kennung": "Q1",
+              "name": "Stütze 300×300",
+              "art": "vorlage",
+              "vorlage": "rechteck",
+              "masse": {
+                "b": 300.0,
+                "h": 300.0
+              },
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q2",
+              "name": "Unterzug",
+              "art": "analyse",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "a1",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            }
+          ],
+          "lastfaelle": [
+            {
+              "kennung": "LF1",
+              "name": "Eigengewicht",
+              "eigengewicht": true
+            },
+            {
+              "kennung": "LF2",
+              "name": "Auflast",
+              "eigengewicht": false
+            },
+            {
+              "kennung": "LF3",
+              "name": "Wind",
+              "eigengewicht": false
+            }
+          ],
+          "kombinationen": [
+            {
+              "kennung": "LK1",
+              "name": "GZT",
+              "faktoren": {
+                "LF1": 1.35,
+                "LF2": 1.35,
+                "LF3": 1.5
+              }
+            },
+            {
+              "kennung": "LK2",
+              "name": "GZG",
+              "faktoren": {
+                "LF1": 1.0,
+                "LF2": 1.0,
+                "LF3": 1.0
+              }
+            }
+          ],
+          "diagramme": [
+            {
+              "fall": "LK1",
+              "groesse": "M"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "V"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "N"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "lagerkraefte"
+            },
+            {
+              "fall": "LK2",
+              "groesse": "verschiebung"
+            }
+          ],
+          "beschreibung": ""
+        }
+      ],
+      "balkensysteme3d": [
+        {
+          "vergeben": {
+            "M": 1,
+            "LF": 3,
+            "LK": 2
+          },
+          "kennung": "u1",
+          "name": "Sandbox",
+          "knoten": [],
+          "linien": [],
+          "lager": [],
+          "knotenlasten": [],
+          "stabmaterialien": [
+            {
+              "kennung": "M1",
+              "art": "beton",
+              "stoff": "b1",
+              "name": "",
+              "E": 32075.0,
+              "rho": 2500.0,
+              "G": 13365.0
+            }
+          ],
+          "querschnitte": [],
+          "lastfaelle": [
+            {
+              "kennung": "LF1",
+              "name": "Eigengewicht",
+              "eigengewicht": true
+            },
+            {
+              "kennung": "LF2",
+              "name": "Auflast",
+              "eigengewicht": false
+            },
+            {
+              "kennung": "LF3",
+              "name": "Nutzlast",
+              "eigengewicht": false
+            }
+          ],
+          "kombinationen": [
+            {
+              "kennung": "LK1",
+              "name": "GZT",
+              "faktoren": {
+                "LF1": 1.35,
+                "LF2": 1.35,
+                "LF3": 1.5
+              }
+            },
+            {
+              "kennung": "LK2",
+              "name": "GZG",
+              "faktoren": {
+                "LF1": 1.0,
+                "LF2": 1.0,
+                "LF3": 1.0
+              }
+            }
+          ],
+          "diagramme": [
+            {
+              "fall": "LK1",
+              "groesse": "M_y"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "M_z"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "N"
+            },
+            {
+              "fall": "LK2",
+              "groesse": "verschiebung"
+            }
+          ],
+          "beschreibung": ""
+        }
+      ],
+      "decken": [
+        {
+          "vergeben": {
+            "LF": 3,
+            "LK": 1
+          },
+          "kennung": "e1",
+          "name": "Sandbox",
+          "knoten": [],
+          "platten": [],
+          "linienlager": [],
+          "stuetzen": [],
+          "unterzuege": [],
+          "zonen": [],
+          "flaechenlasten": [],
+          "linienlasten": [],
+          "punktlasten": [],
+          "schnitte": [],
+          "lastfaelle": [
+            {
+              "kennung": "LF1",
+              "name": "Eigengewicht",
+              "eigengewicht": true
+            },
+            {
+              "kennung": "LF2",
+              "name": "Auflast",
+              "eigengewicht": false
+            },
+            {
+              "kennung": "LF3",
+              "name": "Nutzlast",
+              "eigengewicht": false
+            }
+          ],
+          "kombinationen": [
+            {
+              "kennung": "LK1",
+              "name": "GZT",
+              "faktoren": {
+                "LF1": 1.35,
+                "LF2": 1.35,
+                "LF3": 1.5
+              }
+            }
+          ],
+          "diagramme": [
+            {
+              "fall": "LK1",
+              "groesse": "m_x",
+              "schnitt": ""
+            },
+            {
+              "fall": "LK1",
+              "groesse": "m_y",
+              "schnitt": ""
+            },
+            {
+              "fall": "LK1",
+              "groesse": "v_0",
+              "schnitt": ""
+            },
+            {
+              "fall": "LK1",
+              "groesse": "lager",
+              "schnitt": ""
+            }
+          ],
+          "streifenbreite": 0.25,
+          "aufteilung": "automatisch",
+          "anteil": 50.0,
+          "bandbreite": 1.0,
+          "beschreibung": ""
+        }
+      ],
+      "durchstanzstellen": [
+        {
+          "vergeben": {},
+          "kennung": "d1",
+          "name": "Sandbox",
+          "plattenart": "decke",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 280.0,
+          "c": 30.0,
+          "c_v": 30.0,
+          "D_max": 32.0,
+          "phi_x": 16.0,
+          "s_x": 150.0,
+          "phi_y": 16.0,
+          "s_y": 150.0,
+          "aussen": "x",
+          "form": "rechteck",
+          "lage": "innen",
+          "b_x": 300.0,
+          "b_y": 300.0,
+          "D": 300.0,
+          "t": 250.0,
+          "a_x": 0.0,
+          "a_y": 0.0,
+          "stufe": "2",
+          "l_x": 7.0,
+          "l_y": 7.0,
+          "r_sx": 1.5,
+          "r_sy": 1.5,
+          "m_sdx": 0.0,
+          "m_sdy": 0.0,
+          "V_d": 0.0,
+          "q_d": 0.0,
+          "ke": "naeherung",
+          "e_x": 0.0,
+          "e_y": 0.0,
+          "beschreibung": "",
+          "knoten": [],
+          "aussparungen": []
+        }
+      ],
+      "grundbrueche": [
+        {
+          "vergeben": {},
+          "kennung": "g2",
+          "name": "Sandbox",
+          "verhalten": "drainiert",
+          "phi_k": 30.0,
+          "gamma_phi": 1.2,
+          "c_k": 0.0,
+          "gamma_c": 1.5,
+          "s_u": 50.0,
+          "gamma_cu": 1.5,
+          "gamma": 21.0,
+          "gamma_w": 10.0,
+          "q_Ed": 0.0,
+          "b": 1.0,
+          "L": 1.0,
+          "t1": 0.0,
+          "t": 0.0,
+          "alpha": 0.0,
+          "beta": 0.0,
+          "delta_faktor": 1.0,
+          "beschreibung": "",
+          "kombinationen": [
+            {
+              "name": "Kombination 1",
+              "N_Ed": 1000.0,
+              "T_Ed": 200.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "g1",
+          "name": "Fundament Stütze",
+          "verhalten": "drainiert",
+          "phi_k": 32.0,
+          "gamma_phi": 1.2,
+          "c_k": 0.0,
+          "gamma_c": 1.5,
+          "s_u": 50.0,
+          "gamma_cu": 1.5,
+          "gamma": 21.0,
+          "gamma_w": 10.0,
+          "q_Ed": 0.0,
+          "b": 2.0,
+          "L": 2.5,
+          "t1": 5.0,
+          "t": 1.2,
+          "alpha": 0.0,
+          "beta": 0.0,
+          "delta_faktor": 1.0,
+          "beschreibung": "",
+          "kombinationen": [
+            {
+              "name": "Tragsicherheit",
+              "N_Ed": 1500.0,
+              "T_Ed": 150.0,
+              "aktiv": true
+            }
+          ]
+        }
+      ],
+      "setzungen": [
+        {
+          "vergeben": {},
+          "kennung": "w2",
+          "name": "Sandbox",
+          "B": 1.0,
+          "L": 1.0,
+          "steifigkeit": "starr",
+          "q_W": 0.0,
+          "q_E": 0.0,
+          "s_zul": 20.0,
+          "dz": 0.5,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Schicht 1",
+              "d": 2.0,
+              "M_E": 20.0,
+              "M_E_strich": 60.0
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "w1",
+          "name": "Fundament Stütze",
+          "B": 2.0,
+          "L": 2.5,
+          "steifigkeit": "starr",
+          "q_W": 24.0,
+          "q_E": 196.0,
+          "s_zul": 25.0,
+          "dz": 0.5,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Kies, sandig",
+              "d": 2.0,
+              "M_E": 60.0,
+              "M_E_strich": 180.0
+            },
+            {
+              "name": "Silt, tonig",
+              "d": 3.0,
+              "M_E": 15.0,
+              "M_E_strich": 45.0
+            },
+            {
+              "name": "Moräne",
+              "d": 4.0,
+              "M_E": 100.0,
+              "M_E_strich": 250.0
+            }
+          ]
+        }
+      ],
+      "pfaehle": [
+        {
+          "vergeben": {},
+          "kennung": "t2",
+          "name": "Sandbox",
+          "art": "bohrpfahl",
+          "beton": "b1",
+          "stahl": "s1",
+          "D": 900.0,
+          "L": 10.0,
+          "t_K": 1.0,
+          "t_w": 0.0,
+          "gamma_w": 10.0,
+          "grundlage": "berechnung",
+          "eta_a": 0.7,
+          "R_ak": 1000.0,
+          "R_ak_zug": 500.0,
+          "spitze": "rechnen",
+          "abscheren": "oertlich",
+          "q_b": 2000.0,
+          "eta_i": 0.8,
+          "n": 12,
+          "phi_l": 20.0,
+          "c": 75.0,
+          "phi_w": 10.0,
+          "s_w": 150.0,
+          "tragglied": "rohr",
+          "d_a": 114.3,
+          "t_r": 10.0,
+          "dt": 0.0,
+          "kopf": "frei",
+          "t_red": 2.0,
+          "eta_tr": 0.7,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Schicht 1",
+              "d": 20.0,
+              "gamma": 20.0,
+              "verhalten": "drainiert",
+              "phi_k": 30.0,
+              "c_k": 0.0,
+              "s_u": 50.0,
+              "mantel": "rechnen",
+              "q_s": 50.0,
+              "K": 0.5,
+              "delta_faktor": 1.0,
+              "alpha": 0.6,
+              "E_s": 30.0
+            }
+          ],
+          "kombinationen": [
+            {
+              "name": "Kombination 1",
+              "N_Ed": 1000.0,
+              "H_Ed": 0.0,
+              "M_Ed": 0.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "t1",
+          "name": "Pfahl Stütze",
+          "art": "bohrpfahl",
+          "beton": "b1",
+          "stahl": "s1",
+          "D": 900.0,
+          "L": 12.0,
+          "t_K": 1.5,
+          "t_w": 3.0,
+          "gamma_w": 10.0,
+          "grundlage": "berechnung",
+          "eta_a": 0.7,
+          "R_ak": 1000.0,
+          "R_ak_zug": 500.0,
+          "spitze": "rechnen",
+          "abscheren": "oertlich",
+          "q_b": 2000.0,
+          "eta_i": 0.8,
+          "n": 12,
+          "phi_l": 20.0,
+          "c": 75.0,
+          "phi_w": 10.0,
+          "s_w": 150.0,
+          "tragglied": "rohr",
+          "d_a": 114.3,
+          "t_r": 10.0,
+          "dt": 0.0,
+          "kopf": "frei",
+          "t_red": 2.0,
+          "eta_tr": 0.7,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Auffüllung",
+              "d": 2.0,
+              "gamma": 19.0,
+              "verhalten": "drainiert",
+              "phi_k": 30.0,
+              "c_k": 0.0,
+              "s_u": 50.0,
+              "mantel": "eingeben",
+              "q_s": 0.0,
+              "K": 0.5,
+              "delta_faktor": 1.0,
+              "alpha": 0.6,
+              "E_s": 10.0
+            },
+            {
+              "name": "Kies, sandig",
+              "d": 6.0,
+              "gamma": 21.0,
+              "verhalten": "drainiert",
+              "phi_k": 34.0,
+              "c_k": 0.0,
+              "s_u": 50.0,
+              "mantel": "rechnen",
+              "q_s": 50.0,
+              "K": 0.44,
+              "delta_faktor": 1.0,
+              "alpha": 0.6,
+              "E_s": 60.0
+            },
+            {
+              "name": "Moräne",
+              "d": 15.0,
+              "gamma": 22.0,
+              "verhalten": "drainiert",
+              "phi_k": 36.0,
+              "c_k": 5.0,
+              "s_u": 50.0,
+              "mantel": "rechnen",
+              "q_s": 50.0,
+              "K": 0.41,
+              "delta_faktor": 1.0,
+              "alpha": 0.6,
+              "E_s": 120.0
+            }
+          ],
+          "kombinationen": [
+            {
+              "name": "Tragsicherheit",
+              "N_Ed": 2000.0,
+              "H_Ed": 100.0,
+              "M_Ed": 0.0,
+              "aktiv": true
+            }
+          ]
+        }
+      ],
+      "erdbeben": [
+        {
+          "vergeben": {},
+          "kennung": "h2",
+          "name": "Sandbox",
+          "zone": "Z1b",
+          "baugrund": "C",
+          "bauwerksklasse": "I",
+          "q_x": 1.5,
+          "q_y": 1.5,
+          "schwingzeit": "waende",
+          "T1_x": 0.5,
+          "T1_y": 0.5,
+          "grundriss_regelmaessig": true,
+          "aufriss_regelmaessig": true,
+          "beschreibung": "",
+          "geschosse": [
+            {
+              "name": "Geschoss 1",
+              "h": 3.0,
+              "G_k": 0.0,
+              "Q_k": 0.0,
+              "psi_2": 0.3
+            }
+          ],
+          "waende": [
+            {
+              "name": "Wand 1",
+              "analyse": "",
+              "lage": "0",
+              "n": 1,
+              "eta_EI": 0.5
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "h1",
+          "name": "Wohnhaus",
+          "zone": "Z1b",
+          "baugrund": "C",
+          "bauwerksklasse": "I",
+          "q_x": 1.5,
+          "q_y": 1.5,
+          "schwingzeit": "waende",
+          "T1_x": 0.5,
+          "T1_y": 0.5,
+          "grundriss_regelmaessig": true,
+          "aufriss_regelmaessig": true,
+          "beschreibung": "",
+          "geschosse": [
+            {
+              "name": "EG",
+              "h": 3.0,
+              "G_k": 2500.0,
+              "Q_k": 800.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "1. OG",
+              "h": 3.0,
+              "G_k": 2500.0,
+              "Q_k": 800.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "2. OG",
+              "h": 3.0,
+              "G_k": 2500.0,
+              "Q_k": 800.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "Dach",
+              "h": 3.0,
+              "G_k": 2000.0,
+              "Q_k": 0.0,
+              "psi_2": 0.3
+            }
+          ],
+          "waende": [
+            {
+              "name": "Wände in x",
+              "analyse": "a2",
+              "lage": "0",
+              "n": 2,
+              "eta_EI": 0.5
+            },
+            {
+              "name": "Wände in y",
+              "analyse": "a2",
+              "lage": "90",
+              "n": 2,
+              "eta_EI": 0.5
+            }
+          ]
+        }
+      ],
+      "skripte": [
+        {
+          "kennung": "p2",
+          "name": "Sandbox",
+          "code": "# Python im Browser: die Standardbibliothek, numpy, pandas und opencivil.\n# Strg+Enter führt aus; die Variablen stehen rechts.\nimport zeichnen as plt\n\nx = [i / 10 for i in range(31)]\ny = [v ** 2 for v in x]\n\nplt.plot(x, y, label=\"y = x²\")\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.grid()\nplt.legend()\n"
+        },
+        {
+          "kennung": "p1",
+          "name": "Skript 1",
+          "code": "# Python im Browser: die Standardbibliothek, numpy, pandas und opencivil.\n# Strg+Enter führt aus; die Variablen stehen rechts.\nimport zeichnen as plt\n\nx = [i / 10 for i in range(31)]\ny = [v ** 2 for v in x]\n\nplt.plot(x, y, label=\"y = x²\")\nplt.xlabel(\"x\")\nplt.ylabel(\"y\")\nplt.grid()\nplt.legend()\n"
+        }
+      ],
+      "sandboxen": {
+        "querschnitte": "q2",
+        "querschnittsanalysen": "a3",
+        "balkensysteme": "r2",
+        "balkensysteme3d": "u1",
+        "decken": "e1",
+        "durchstanzstellen": "d1",
+        "grundbrueche": "g2",
+        "setzungen": "w2",
+        "pfaehle": "t2",
+        "erdbeben": "h2",
+        "skripte": "p2"
+      },
+      "vergeben": {
+        "b": 1,
+        "s": 1,
+        "q": 2,
+        "a": 3,
+        "r": 2,
+        "g": 2,
+        "w": 2,
+        "t": 2,
+        "h": 2,
+        "p": 2,
+        "u": 1,
+        "e": 1,
+        "d": 1
+      }
+    },
+    {
+      "name": "Jeder Nachweis einmal",
+      "materialien": [
+        {
+          "kennung": "b1",
+          "art": "beton",
+          "sorte": "C30/37",
+          "name": "C30/37",
+          "eigenstaendig": false,
+          "abweichungen": {},
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "s1",
+          "art": "betonstahl",
+          "sorte": "B500B",
+          "name": "B500B",
+          "eigenstaendig": false,
+          "abweichungen": {},
+          "ueberschreibungen": {}
+        },
+        {
+          "kennung": "st1",
+          "art": "baustahl",
+          "sorte": "S355",
+          "name": "S355",
+          "eigenstaendig": false,
+          "abweichungen": {},
+          "ueberschreibungen": {}
+        }
+      ],
+      "querschnitte": [
+        {
+          "vergeben": {},
+          "kennung": "q1",
+          "name": "Decke",
+          "rissanforderung": "erhoeht",
+          "zwaengung": true,
+          "zwaengung_begrenzt": true,
+          "zwaengung_biegung": true,
+          "zwaengung_biegung_kriechzahl": 2.0,
+          "sproede": true,
+          "duktilitaet": true,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 2.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 300.0,
+          "b": 1000.0,
+          "ueberdeckung_unten": 30.0,
+          "ueberdeckung_oben": 30.0,
+          "d_max": 32.0,
+          "einlagenhoehe": 0.0,
+          "querkraftbewehrung": {
+            "durchmesser": 8.0,
+            "abstand_x": 200.0,
+            "abstand_y": 200.0,
+            "anzahl_y": 5.0,
+            "art_y": "anzahl",
+            "alpha_min": 30,
+            "alpha_max": 45
+          },
+          "querkraftkurve_normalkraft": null,
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": true,
+            "faelle": [
+              {
+                "name": "Gebrauch",
+                "M_Ed": 90.0,
+                "N_Ed": 0.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 2.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": true,
+            "faelle": [
+              {
+                "name": "Dauerlast",
+                "M_Ed": 70.0,
+                "N_Ed": 0.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 2.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "verformung": {
+            "kriechzahl": 2.0,
+            "faelle": [
+              {
+                "name": "Feld",
+                "w": 3.0,
+                "laenge": 6.0,
+                "zugseite": "unten",
+                "aktiv": true
+              },
+              {
+                "name": "Kragarm",
+                "w": 0.8,
+                "laenge": 2.5,
+                "zugseite": "oben",
+                "aktiv": true
+              }
+            ]
+          },
+          "knickfaelle": [
+            {
+              "name": "Wand",
+              "N_Ed": -800,
+              "M_Ed_1": 20,
+              "laenge": 3.0,
+              "knicklaenge": 3.0,
+              "aktiv": true
+            }
+          ],
+          "spannungsfaelle": [
+            {
+              "name": "Biegung mit Druck",
+              "art": "moment_kruemmung",
+              "richtung": "x",
+              "N_Ed": -300.0,
+              "M_Ed": 0.0,
+              "eps_oben": -1.0,
+              "eps_unten": 2.0,
+              "kriechzahl": 2.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {},
+              "aktiv": true
+            },
+            {
+              "name": "Zug mit Moment",
+              "art": "normalkraft_dehnung",
+              "richtung": "x",
+              "N_Ed": 0.0,
+              "M_Ed": 30.0,
+              "eps_oben": -1.0,
+              "eps_unten": 2.0,
+              "kriechzahl": 1.0,
+              "werkstoffsaetze": {
+                "b1": "charakteristisch",
+                "s1": "charakteristisch"
+              },
+              "rechenarten": {
+                "b1": "block"
+              },
+              "aktiv": true
+            },
+            {
+              "name": "Biegesteifigkeit",
+              "art": "moment_emodul",
+              "richtung": "x",
+              "N_Ed": 0.0,
+              "M_Ed": 0.0,
+              "eps_oben": -1.0,
+              "eps_unten": 2.0,
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {
+                "b1": "charakteristisch",
+                "s1": "charakteristisch"
+              },
+              "rechenarten": {},
+              "aktiv": true
+            },
+            {
+              "name": "Dehnsteifigkeit",
+              "art": "normalkraft_emodul",
+              "richtung": "x",
+              "N_Ed": 0.0,
+              "M_Ed": 30.0,
+              "eps_oben": -1.0,
+              "eps_unten": 2.0,
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {
+                "b1": "charakteristisch",
+                "s1": "charakteristisch"
+              },
+              "rechenarten": {},
+              "aktiv": true
+            }
+          ],
+          "automatik_modus": "grund_ohne_zulage_mit",
+          "automatik_dicke": false,
+          "automatik_y_wie_x": false,
+          "automatik_teilungen": [
+            150.0
+          ],
+          "automatik_mindestdurchmesser": 10.0,
+          "automatik_grenze": {
+            "grund": {
+              "durchmesser": 30.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            },
+            "zulage": {
+              "durchmesser": 0.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            }
+          },
+          "automatik_mindestdicke": 150.0,
+          "automatik_querkraft": false,
+          "automatik_querkraft_teilungen": [
+            100.0,
+            150.0,
+            200.0
+          ],
+          "lagen": [
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 18.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            }
+          ],
+          "richtung_lage1": "y",
+          "richtung_lage4": "y",
+          "kombinationen": [
+            {
+              "name": "Feld",
+              "M_Ed": 150,
+              "N_Ed": 0.0,
+              "V_Ed": 80,
+              "art": "automatisch",
+              "aktiv": true
+            },
+            {
+              "name": "Feld mit Druck",
+              "M_Ed": 120,
+              "N_Ed": -300,
+              "V_Ed": 0.0,
+              "art": "automatisch",
+              "aktiv": true
+            },
+            {
+              "name": "Stütze",
+              "M_Ed": -60,
+              "N_Ed": 0.0,
+              "V_Ed": 60,
+              "art": "automatisch",
+              "aktiv": true
+            }
+          ],
+          "tragsicherheit_wahl": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          }
+        },
+        {
+          "vergeben": {},
+          "kennung": "q2",
+          "name": "Dach",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 200.0,
+          "b": 500.0,
+          "ueberdeckung_unten": 30.0,
+          "ueberdeckung_oben": 30.0,
+          "d_max": 32.0,
+          "einlagenhoehe": 40.0,
+          "querkraftbewehrung": {
+            "durchmesser": 0.0,
+            "abstand_x": 200.0,
+            "abstand_y": 200.0,
+            "anzahl_y": 5.0,
+            "art_y": "teilung",
+            "alpha_min": 30,
+            "alpha_max": 45
+          },
+          "querkraftkurve_normalkraft": null,
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [
+              {
+                "name": "Dauerlast",
+                "M_Ed": 20.0,
+                "N_Ed": 0.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 2.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "verformung": {
+            "kriechzahl": 1.5,
+            "faelle": [
+              {
+                "name": "Feld",
+                "w": 2.0,
+                "laenge": 5.0,
+                "zugseite": "unten",
+                "aktiv": true
+              }
+            ]
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": [],
+          "automatik_modus": "grund_ohne_zulage_mit",
+          "automatik_dicke": false,
+          "automatik_y_wie_x": false,
+          "automatik_teilungen": [
+            150.0
+          ],
+          "automatik_mindestdurchmesser": 10.0,
+          "automatik_grenze": {
+            "grund": {
+              "durchmesser": 30.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            },
+            "zulage": {
+              "durchmesser": 0.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            }
+          },
+          "automatik_mindestdicke": 150.0,
+          "automatik_querkraft": false,
+          "automatik_querkraft_teilungen": [
+            100.0,
+            150.0,
+            200.0
+          ],
+          "lagen": [
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 8.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 8.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            }
+          ],
+          "richtung_lage1": "x",
+          "richtung_lage4": "x",
+          "kombinationen": [
+            {
+              "name": "Feld",
+              "M_Ed": 40,
+              "N_Ed": 0.0,
+              "V_Ed": 40,
+              "art": "automatisch",
+              "aktiv": true
+            },
+            {
+              "name": "Rand",
+              "M_Ed": 10,
+              "N_Ed": 0.0,
+              "V_Ed": 30,
+              "art": "automatisch",
+              "aktiv": true
+            }
+          ],
+          "tragsicherheit_wahl": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          }
+        },
+        {
+          "vergeben": {},
+          "kennung": "q3",
+          "name": "Parabel",
+          "rissanforderung": "erhoeht",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": true,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {
+              "b1": "charakteristisch",
+              "s1": "charakteristisch"
+            },
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {
+              "b1": "parabel"
+            }
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 250.0,
+          "b": 1000.0,
+          "ueberdeckung_unten": 30.0,
+          "ueberdeckung_oben": 30.0,
+          "d_max": 32.0,
+          "einlagenhoehe": 0.0,
+          "querkraftbewehrung": {
+            "durchmesser": 0.0,
+            "abstand_x": 200.0,
+            "abstand_y": 200.0,
+            "anzahl_y": 5.0,
+            "art_y": "teilung",
+            "alpha_min": 30,
+            "alpha_max": 45
+          },
+          "querkraftkurve_normalkraft": null,
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [
+              {
+                "name": "Gebrauch",
+                "M_Ed": 45.0,
+                "N_Ed": 0.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 2.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [
+              {
+                "name": "Dauerlast",
+                "M_Ed": 30.0,
+                "N_Ed": 0.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 1.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {
+                "b1": "block"
+              }
+            }
+          },
+          "verformung": {
+            "kriechzahl": 2.0,
+            "faelle": []
+          },
+          "knickfaelle": [
+            {
+              "name": "Stütze",
+              "N_Ed": -600,
+              "M_Ed_1": 10,
+              "laenge": 3.0,
+              "knicklaenge": 3.0,
+              "aktiv": true
+            }
+          ],
+          "spannungsfaelle": [],
+          "automatik_modus": "grund_ohne_zulage_mit",
+          "automatik_dicke": false,
+          "automatik_y_wie_x": false,
+          "automatik_teilungen": [
+            150.0
+          ],
+          "automatik_mindestdurchmesser": 10.0,
+          "automatik_grenze": {
+            "grund": {
+              "durchmesser": 30.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            },
+            "zulage": {
+              "durchmesser": 0.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            }
+          },
+          "automatik_mindestdicke": 150.0,
+          "automatik_querkraft": false,
+          "automatik_querkraft_teilungen": [
+            100.0,
+            150.0,
+            200.0
+          ],
+          "lagen": [
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            }
+          ],
+          "richtung_lage1": "y",
+          "richtung_lage4": "y",
+          "kombinationen": [
+            {
+              "name": "Feld",
+              "M_Ed": 60,
+              "N_Ed": -200,
+              "V_Ed": 50,
+              "art": "automatisch",
+              "aktiv": true
+            }
+          ],
+          "tragsicherheit_wahl": {
+            "kriechzahl": 1.0,
+            "werkstoffsaetze": {
+              "b1": "charakteristisch",
+              "s1": "charakteristisch"
+            },
+            "rechenarten": {
+              "b1": "parabel"
+            }
+          }
+        },
+        {
+          "vergeben": {},
+          "kennung": "q4",
+          "name": "Block",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 220.0,
+          "b": 1000.0,
+          "ueberdeckung_unten": 30.0,
+          "ueberdeckung_oben": 30.0,
+          "d_max": 32.0,
+          "einlagenhoehe": 0.0,
+          "querkraftbewehrung": {
+            "durchmesser": 0.0,
+            "abstand_x": 200.0,
+            "abstand_y": 200.0,
+            "anzahl_y": 5.0,
+            "art_y": "teilung",
+            "alpha_min": 30,
+            "alpha_max": 45
+          },
+          "querkraftkurve_normalkraft": null,
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [
+              {
+                "name": "Dauerlast",
+                "M_Ed": 12.0,
+                "N_Ed": 0.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {
+                "b1": "handrechnung"
+              }
+            }
+          },
+          "verformung": {
+            "kriechzahl": 2.0,
+            "faelle": []
+          },
+          "knickfaelle": [
+            {
+              "name": "Wand",
+              "N_Ed": -400,
+              "M_Ed_1": 5,
+              "laenge": 2.5,
+              "knicklaenge": 2.5,
+              "aktiv": true
+            }
+          ],
+          "spannungsfaelle": [],
+          "automatik_modus": "grund_ohne_zulage_mit",
+          "automatik_dicke": false,
+          "automatik_y_wie_x": false,
+          "automatik_teilungen": [
+            150.0
+          ],
+          "automatik_mindestdurchmesser": 10.0,
+          "automatik_grenze": {
+            "grund": {
+              "durchmesser": 30.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            },
+            "zulage": {
+              "durchmesser": 0.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            }
+          },
+          "automatik_mindestdicke": 150.0,
+          "automatik_querkraft": false,
+          "automatik_querkraft_teilungen": [
+            100.0,
+            150.0,
+            200.0
+          ],
+          "lagen": [
+            {
+              "grund": {
+                "durchmesser": 8.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 8.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            }
+          ],
+          "richtung_lage1": "y",
+          "richtung_lage4": "y",
+          "kombinationen": [
+            {
+              "name": "Feld",
+              "M_Ed": 25,
+              "N_Ed": 0.0,
+              "V_Ed": 30,
+              "art": "automatisch",
+              "aktiv": true
+            },
+            {
+              "name": "Rand",
+              "M_Ed": -15,
+              "N_Ed": -100,
+              "V_Ed": 0.0,
+              "art": "M_konstant",
+              "aktiv": true
+            }
+          ],
+          "tragsicherheit_wahl": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {
+              "b1": "block"
+            }
+          }
+        },
+        {
+          "vergeben": {},
+          "kennung": "q5",
+          "name": "Ohne x",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 250.0,
+          "b": 1000.0,
+          "ueberdeckung_unten": 30.0,
+          "ueberdeckung_oben": 30.0,
+          "d_max": 32.0,
+          "einlagenhoehe": 0.0,
+          "querkraftbewehrung": {
+            "durchmesser": 0.0,
+            "abstand_x": 200.0,
+            "abstand_y": 200.0,
+            "anzahl_y": 5.0,
+            "art_y": "teilung",
+            "alpha_min": 30,
+            "alpha_max": 45
+          },
+          "querkraftkurve_normalkraft": null,
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "verformung": {
+            "kriechzahl": 2.0,
+            "faelle": [
+              {
+                "name": "Feld",
+                "w": 2.0,
+                "laenge": 4.0,
+                "zugseite": "unten",
+                "aktiv": true
+              }
+            ]
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": [],
+          "automatik_modus": "grund_ohne_zulage_mit",
+          "automatik_dicke": false,
+          "automatik_y_wie_x": false,
+          "automatik_teilungen": [
+            150.0
+          ],
+          "automatik_mindestdurchmesser": 10.0,
+          "automatik_grenze": {
+            "grund": {
+              "durchmesser": 30.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            },
+            "zulage": {
+              "durchmesser": 0.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            }
+          },
+          "automatik_mindestdicke": 150.0,
+          "automatik_querkraft": false,
+          "automatik_querkraft_teilungen": [
+            100.0,
+            150.0,
+            200.0
+          ],
+          "lagen": [
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            }
+          ],
+          "richtung_lage1": "y",
+          "richtung_lage4": "y",
+          "kombinationen": [
+            {
+              "name": "Feld",
+              "M_Ed": 30,
+              "N_Ed": 0.0,
+              "V_Ed": 20,
+              "art": "automatisch",
+              "aktiv": true
+            }
+          ],
+          "tragsicherheit_wahl": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          }
+        },
+        {
+          "vergeben": {},
+          "kennung": "q6",
+          "name": "Konsole",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 250.0,
+          "b": 1000.0,
+          "ueberdeckung_unten": 30.0,
+          "ueberdeckung_oben": 30.0,
+          "d_max": 32.0,
+          "einlagenhoehe": 0.0,
+          "querkraftbewehrung": {
+            "durchmesser": 0.0,
+            "abstand_x": 200.0,
+            "abstand_y": 200.0,
+            "anzahl_y": 5.0,
+            "art_y": "teilung",
+            "alpha_min": 30,
+            "alpha_max": 45
+          },
+          "querkraftkurve_normalkraft": null,
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "verformung": {
+            "kriechzahl": 2.0,
+            "faelle": []
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": [],
+          "automatik_modus": "grund_ohne_zulage_mit",
+          "automatik_dicke": false,
+          "automatik_y_wie_x": false,
+          "automatik_teilungen": [
+            150.0
+          ],
+          "automatik_mindestdurchmesser": 10.0,
+          "automatik_grenze": {
+            "grund": {
+              "durchmesser": 30.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            },
+            "zulage": {
+              "durchmesser": 0.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            }
+          },
+          "automatik_mindestdicke": 150.0,
+          "automatik_querkraft": false,
+          "automatik_querkraft_teilungen": [
+            100.0,
+            150.0,
+            200.0
+          ],
+          "lagen": [
+            {
+              "grund": {
+                "durchmesser": 40.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            }
+          ],
+          "richtung_lage1": "y",
+          "richtung_lage4": "y",
+          "kombinationen": [
+            {
+              "name": "Feld",
+              "M_Ed": 40,
+              "N_Ed": 0.0,
+              "V_Ed": 50,
+              "art": "automatisch",
+              "aktiv": true
+            },
+            {
+              "name": "Schräg",
+              "M_Ed": 30,
+              "N_Ed": -500,
+              "V_Ed": 0.0,
+              "art": "naechster_Punkt",
+              "aktiv": true
+            }
+          ],
+          "tragsicherheit_wahl": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          }
+        },
+        {
+          "vergeben": {},
+          "kennung": "q7",
+          "name": "Gemischt",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 250.0,
+          "b": 1000.0,
+          "ueberdeckung_unten": 30.0,
+          "ueberdeckung_oben": 30.0,
+          "d_max": 32.0,
+          "einlagenhoehe": 0.0,
+          "querkraftbewehrung": {
+            "durchmesser": 0.0,
+            "abstand_x": 200.0,
+            "abstand_y": 200.0,
+            "anzahl_y": 5.0,
+            "art_y": "teilung",
+            "alpha_min": 30,
+            "alpha_max": 45
+          },
+          "querkraftkurve_normalkraft": null,
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [
+              {
+                "name": "Dauerlast",
+                "M_Ed": 25.0,
+                "N_Ed": 0.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {
+                "b1": "bemessung"
+              },
+              "rechenarten": {}
+            }
+          },
+          "verformung": {
+            "kriechzahl": 2.0,
+            "faelle": []
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": [
+            {
+              "name": "Gemischt",
+              "art": "moment_kruemmung",
+              "richtung": "x",
+              "N_Ed": 0.0,
+              "M_Ed": 0.0,
+              "eps_oben": -1.0,
+              "eps_unten": 2.0,
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {
+                "b1": "charakteristisch"
+              },
+              "rechenarten": {},
+              "aktiv": true
+            }
+          ],
+          "automatik_modus": "grund_ohne_zulage_mit",
+          "automatik_dicke": false,
+          "automatik_y_wie_x": false,
+          "automatik_teilungen": [
+            150.0
+          ],
+          "automatik_mindestdurchmesser": 10.0,
+          "automatik_grenze": {
+            "grund": {
+              "durchmesser": 30.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            },
+            "zulage": {
+              "durchmesser": 0.0,
+              "abstand": 150.0,
+              "anzahl": 5.0,
+              "art": "teilung"
+            }
+          },
+          "automatik_mindestdicke": 150.0,
+          "automatik_querkraft": false,
+          "automatik_querkraft_teilungen": [
+            100.0,
+            150.0,
+            200.0
+          ],
+          "lagen": [
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 12.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            },
+            {
+              "grund": {
+                "durchmesser": 10.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "zulage": {
+                "durchmesser": 0.0,
+                "abstand": 150.0,
+                "anzahl": 5.0,
+                "art": "teilung"
+              },
+              "unguenstig": true
+            }
+          ],
+          "richtung_lage1": "y",
+          "richtung_lage4": "y",
+          "kombinationen": [
+            {
+              "name": "Feld",
+              "M_Ed": 50,
+              "N_Ed": 0.0,
+              "V_Ed": 40,
+              "art": "automatisch",
+              "aktiv": true
+            }
+          ],
+          "tragsicherheit_wahl": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {
+              "b1": "charakteristisch"
+            },
+            "rechenarten": {}
+          }
+        }
+      ],
+      "querschnittsanalysen": [
+        {
+          "vergeben": {
+            "F": 2,
+            "K": 21,
+            "L": 8,
+            "S": 1
+          },
+          "kennung": "a1",
+          "name": "Kastenträger",
+          "rissanforderung": "erhoeht",
+          "zwaengung": true,
+          "zwaengung_begrenzt": true,
+          "zwaengung_biegung": true,
+          "zwaengung_biegung_kriechzahl": 1.0,
+          "sproede": true,
+          "duktilitaet": true,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "y": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K2",
+              "y": 800.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K3",
+              "y": 800.0,
+              "z": 600.0
+            },
+            {
+              "kennung": "K4",
+              "y": 0.0,
+              "z": 600.0
+            },
+            {
+              "kennung": "K5",
+              "y": 150.0,
+              "z": 150.0
+            },
+            {
+              "kennung": "K6",
+              "y": 650.0,
+              "z": 150.0
+            },
+            {
+              "kennung": "K7",
+              "y": 650.0,
+              "z": 450.0
+            },
+            {
+              "kennung": "K8",
+              "y": 150.0,
+              "z": 450.0
+            },
+            {
+              "kennung": "K9",
+              "y": 50.0,
+              "z": 50.0
+            },
+            {
+              "kennung": "K10",
+              "y": 750.0,
+              "z": 50.0
+            },
+            {
+              "kennung": "K11",
+              "y": 60.0,
+              "z": 550.0
+            },
+            {
+              "kennung": "K12",
+              "y": 740.0,
+              "z": 550.0
+            },
+            {
+              "kennung": "K13",
+              "y": 40.0,
+              "z": 150.0
+            },
+            {
+              "kennung": "K14",
+              "y": 40.0,
+              "z": 450.0
+            },
+            {
+              "kennung": "K15",
+              "y": 110.0,
+              "z": 150.0
+            },
+            {
+              "kennung": "K16",
+              "y": 110.0,
+              "z": 450.0
+            },
+            {
+              "kennung": "K17",
+              "y": 760.0,
+              "z": 300.0
+            },
+            {
+              "kennung": "K18",
+              "y": 75.0,
+              "z": 75.0
+            },
+            {
+              "kennung": "K19",
+              "y": 725.0,
+              "z": 75.0
+            },
+            {
+              "kennung": "K20",
+              "y": 725.0,
+              "z": 525.0
+            },
+            {
+              "kennung": "K21",
+              "y": 75.0,
+              "z": 525.0
+            }
+          ],
+          "flaechen": [
+            {
+              "kennung": "F1",
+              "knoten": [
+                "K1",
+                "K2",
+                "K3",
+                "K4"
+              ],
+              "material": "b1",
+              "ueberdeckung": 0.0
+            },
+            {
+              "kennung": "F2",
+              "knoten": [
+                "K5",
+                "K6",
+                "K7",
+                "K8"
+              ],
+              "material": "",
+              "ueberdeckung": 0.0
+            }
+          ],
+          "staebe": [
+            {
+              "kennung": "S1",
+              "knoten": "K17",
+              "durchmesser": 20.0,
+              "stahl": "s1"
+            }
+          ],
+          "stablinien": [
+            {
+              "kennung": "L1",
+              "von": "K9",
+              "bis": "K10",
+              "art": "teilung",
+              "durchmesser": 16.0,
+              "flaeche": 1000.0,
+              "verschmiert": "flaeche",
+              "laenge": null,
+              "anzahl": 5.0,
+              "teilung": 150.0,
+              "starteisen": true,
+              "endeisen": true,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L2",
+              "von": "K11",
+              "bis": "K12",
+              "art": "anzahl",
+              "durchmesser": 12.0,
+              "flaeche": 1000.0,
+              "verschmiert": "flaeche",
+              "laenge": null,
+              "anzahl": 4.0,
+              "teilung": 150.0,
+              "starteisen": false,
+              "endeisen": false,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L3",
+              "von": "K13",
+              "bis": "K14",
+              "art": "flaeche",
+              "durchmesser": 16.0,
+              "flaeche": 400.0,
+              "verschmiert": "flaeche",
+              "laenge": null,
+              "anzahl": 5.0,
+              "teilung": 150.0,
+              "starteisen": true,
+              "endeisen": true,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L4",
+              "von": "K15",
+              "bis": "K16",
+              "art": "flaeche",
+              "durchmesser": 10.0,
+              "flaeche": 1000.0,
+              "verschmiert": "staebe",
+              "laenge": null,
+              "anzahl": 5.0,
+              "teilung": 200.0,
+              "starteisen": true,
+              "endeisen": true,
+              "stahl": "s1"
+            }
+          ],
+          "schubwaende": [
+            {
+              "kennung": "L5",
+              "von": "K18",
+              "bis": "K19",
+              "dicke": 150.0,
+              "durchmesser": 10.0,
+              "teilung": 150.0,
+              "schnitte": 1,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L6",
+              "von": "K19",
+              "bis": "K20",
+              "dicke": 150.0,
+              "durchmesser": 10.0,
+              "teilung": 150.0,
+              "schnitte": 1,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L7",
+              "von": "K20",
+              "bis": "K21",
+              "dicke": 150.0,
+              "durchmesser": 10.0,
+              "teilung": 150.0,
+              "schnitte": 1,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L8",
+              "von": "K21",
+              "bis": "K18",
+              "dicke": 150.0,
+              "durchmesser": 10.0,
+              "teilung": 150.0,
+              "schnitte": 1,
+              "stahl": "s1"
+            }
+          ],
+          "hilfslinien": [],
+          "werkstoffsaetze": {},
+          "rechenarten": {
+            "b1": "block"
+          },
+          "lastfaelle": [
+            {
+              "name": "Feld",
+              "N_Ed": 0.0,
+              "M_y_Ed": 300.0,
+              "M_z_Ed": 0.0,
+              "V_y_Ed": 0.0,
+              "V_z_Ed": 250.0,
+              "T_Ed": 60.0,
+              "aktiv": true
+            },
+            {
+              "name": "Schief",
+              "N_Ed": -1500.0,
+              "M_y_Ed": 250.0,
+              "M_z_Ed": 150.0,
+              "V_y_Ed": 100.0,
+              "V_z_Ed": 0.0,
+              "T_Ed": 0.0,
+              "aktiv": true
+            }
+          ],
+          "einachsig": false,
+          "alpha_min": 30,
+          "alpha_max": 45,
+          "laengszugkraft": true,
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": true,
+            "faelle": [
+              {
+                "name": "Dauer",
+                "N_Ed": -300.0,
+                "M_y_Ed": 120.0,
+                "M_z_Ed": 60.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [
+              {
+                "name": "Häufig schief",
+                "N_Ed": -500.0,
+                "M_y_Ed": 200.0,
+                "M_z_Ed": 100.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": [
+            {
+              "name": "Schnitt",
+              "art": "schnittgroessen",
+              "richtung": "unten",
+              "N_Ed": -500.0,
+              "M_Ed": 200.0,
+              "eps_oben": -1.0,
+              "eps_unten": 2.0,
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {},
+              "aktiv": true
+            },
+            {
+              "name": "Seitlich",
+              "art": "moment_kruemmung",
+              "richtung": "links",
+              "N_Ed": -500.0,
+              "M_Ed": 0.0,
+              "eps_oben": -1.0,
+              "eps_unten": 2.0,
+              "kriechzahl": 1.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {},
+              "aktiv": true
+            },
+            {
+              "name": "Zugsteifigkeit",
+              "art": "normalkraft_emodul",
+              "richtung": "unten",
+              "N_Ed": 0.0,
+              "M_Ed": -50.0,
+              "eps_oben": -1.0,
+              "eps_unten": 2.0,
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {
+                "b1": "charakteristisch",
+                "s1": "charakteristisch"
+              },
+              "rechenarten": {
+                "b1": "block"
+              },
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {
+            "F": 1,
+            "K": 8,
+            "L": 2
+          },
+          "kennung": "a2",
+          "name": "Stütze",
+          "rissanforderung": "normal",
+          "zwaengung": true,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 1.5,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "y": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K2",
+              "y": 400.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K3",
+              "y": 400.0,
+              "z": 400.0
+            },
+            {
+              "kennung": "K4",
+              "y": 0.0,
+              "z": 400.0
+            },
+            {
+              "kennung": "K5",
+              "y": 50.0,
+              "z": 50.0
+            },
+            {
+              "kennung": "K6",
+              "y": 350.0,
+              "z": 50.0
+            },
+            {
+              "kennung": "K7",
+              "y": 50.0,
+              "z": 350.0
+            },
+            {
+              "kennung": "K8",
+              "y": 350.0,
+              "z": 350.0
+            }
+          ],
+          "flaechen": [
+            {
+              "kennung": "F1",
+              "knoten": [
+                "K1",
+                "K2",
+                "K3",
+                "K4"
+              ],
+              "material": "b1",
+              "ueberdeckung": 0.0
+            }
+          ],
+          "staebe": [],
+          "stablinien": [
+            {
+              "kennung": "L1",
+              "von": "K5",
+              "bis": "K6",
+              "art": "anzahl",
+              "durchmesser": 20.0,
+              "flaeche": 1000.0,
+              "verschmiert": "flaeche",
+              "laenge": null,
+              "anzahl": 3.0,
+              "teilung": 150.0,
+              "starteisen": true,
+              "endeisen": true,
+              "stahl": "s1"
+            },
+            {
+              "kennung": "L2",
+              "von": "K7",
+              "bis": "K8",
+              "art": "anzahl",
+              "durchmesser": 20.0,
+              "flaeche": 1000.0,
+              "verschmiert": "flaeche",
+              "laenge": null,
+              "anzahl": 3.0,
+              "teilung": 150.0,
+              "starteisen": true,
+              "endeisen": true,
+              "stahl": "s1"
+            }
+          ],
+          "schubwaende": [],
+          "hilfslinien": [],
+          "werkstoffsaetze": {
+            "b1": "charakteristisch",
+            "s1": "charakteristisch"
+          },
+          "rechenarten": {},
+          "lastfaelle": [
+            {
+              "name": "Druck",
+              "N_Ed": -2500.0,
+              "M_y_Ed": 120.0,
+              "M_z_Ed": 0.0,
+              "V_y_Ed": 0.0,
+              "V_z_Ed": 0.0,
+              "T_Ed": 0.0,
+              "aktiv": true
+            },
+            {
+              "name": "Zug",
+              "N_Ed": 400.0,
+              "M_y_Ed": 0.0,
+              "M_z_Ed": 0.0,
+              "V_y_Ed": 0.0,
+              "V_z_Ed": 0.0,
+              "T_Ed": 0.0,
+              "aktiv": true
+            }
+          ],
+          "einachsig": true,
+          "alpha_min": 30,
+          "alpha_max": 45,
+          "laengszugkraft": false,
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [
+              {
+                "name": "Dauer",
+                "N_Ed": -600.0,
+                "M_y_Ed": 80.0,
+                "M_z_Ed": 0.0,
+                "aktiv": true
+              }
+            ],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "knickfaelle": [
+            {
+              "name": "Stütze",
+              "N_Ed": -1500.0,
+              "M_Ed_1": 30.0,
+              "laenge": 4.0,
+              "knicklaenge": 4.0,
+              "aktiv": true,
+              "richtung": "unten"
+            },
+            {
+              "name": "Seitlich",
+              "N_Ed": -1200.0,
+              "M_Ed_1": 10.0,
+              "laenge": 5.0,
+              "knicklaenge": 3.5,
+              "aktiv": true,
+              "richtung": "links"
+            }
+          ],
+          "spannungsfaelle": [
+            {
+              "name": "Randdehnungen",
+              "art": "dehnungen",
+              "richtung": "oben",
+              "N_Ed": 0.0,
+              "M_Ed": 0.0,
+              "eps_oben": -2.0,
+              "eps_unten": 5.0,
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {},
+              "aktiv": true
+            },
+            {
+              "name": "Biegesteifigkeit",
+              "art": "moment_emodul",
+              "richtung": "oben",
+              "N_Ed": -800.0,
+              "M_Ed": 0.0,
+              "eps_oben": -1.0,
+              "eps_unten": 2.0,
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {
+                "b1": "charakteristisch",
+                "s1": "charakteristisch"
+              },
+              "rechenarten": {},
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {
+            "F": 1,
+            "K": 6
+          },
+          "kennung": "a3",
+          "name": "Winkelwand",
+          "rissanforderung": "normal",
+          "zwaengung": false,
+          "zwaengung_begrenzt": false,
+          "zwaengung_biegung": false,
+          "zwaengung_biegung_kriechzahl": 0.0,
+          "sproede": false,
+          "duktilitaet": false,
+          "x_d_max": 0.35,
+          "knicken_wahl_verformung": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "knicken_wahl_widerstand": {
+            "kriechzahl": 0.0,
+            "werkstoffsaetze": {},
+            "rechenarten": {}
+          },
+          "k_c": 0.55,
+          "beschreibung": "",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "y": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K2",
+              "y": 4000.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K3",
+              "y": 4000.0,
+              "z": 250.0
+            },
+            {
+              "kennung": "K4",
+              "y": 250.0,
+              "z": 250.0
+            },
+            {
+              "kennung": "K5",
+              "y": 250.0,
+              "z": 2000.0
+            },
+            {
+              "kennung": "K6",
+              "y": 0.0,
+              "z": 2000.0
+            }
+          ],
+          "flaechen": [
+            {
+              "kennung": "F1",
+              "knoten": [
+                "K1",
+                "K2",
+                "K3",
+                "K4",
+                "K5",
+                "K6"
+              ],
+              "material": "b1",
+              "ueberdeckung": 0.0
+            }
+          ],
+          "staebe": [],
+          "stablinien": [],
+          "schubwaende": [],
+          "hilfslinien": [],
+          "werkstoffsaetze": {},
+          "rechenarten": {},
+          "lastfaelle": [],
+          "einachsig": false,
+          "alpha_min": 30,
+          "alpha_max": 45,
+          "laengszugkraft": false,
+          "quasistaendig": {
+            "anteil": 60.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "haeufig": {
+            "anteil": 70.0,
+            "aus_tragsicherheit": false,
+            "faelle": [],
+            "wahl": {
+              "kriechzahl": 0.0,
+              "werkstoffsaetze": {},
+              "rechenarten": {}
+            }
+          },
+          "knickfaelle": [],
+          "spannungsfaelle": []
+        }
+      ],
+      "balkensysteme": [
+        {
+          "vergeben": {
+            "M": 3,
+            "Q": 20,
+            "L": 9,
+            "K": 10,
+            "A": 2,
+            "LF": 2,
+            "P": 9,
+            "LK": 1
+          },
+          "kennung": "r1",
+          "name": "Alles einmal",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "x": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K2",
+              "x": 8.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K3",
+              "x": 8.0,
+              "z": 3.0
+            },
+            {
+              "kennung": "K4",
+              "x": 12.0,
+              "z": 5.0
+            },
+            {
+              "kennung": "K5",
+              "x": 12.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K6",
+              "x": 15.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K7",
+              "x": 17.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K8",
+              "x": 17.0,
+              "z": -1.0
+            },
+            {
+              "kennung": "K9",
+              "x": 15.0,
+              "z": 2.0
+            },
+            {
+              "kennung": "K10",
+              "x": 17.0,
+              "z": 2.0
+            }
+          ],
+          "linien": [
+            {
+              "kennung": "L1",
+              "von": "K1",
+              "bis": "K2",
+              "querschnitt": "Q1",
+              "material": "M1",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "feder",
+              "k_quer": 20000.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P1",
+                  "lastfall": "LF1",
+                  "art": "linienlast",
+                  "richtung": "senkrecht",
+                  "wert_a": 5.0,
+                  "wert_b": 15.0,
+                  "stelle": 50.0,
+                  "projiziert": false
+                },
+                {
+                  "kennung": "P2",
+                  "lastfall": "LF1",
+                  "art": "linienmoment",
+                  "richtung": "senkrecht",
+                  "wert_a": 2.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            },
+            {
+              "kennung": "L2",
+              "von": "K2",
+              "bis": "K3",
+              "querschnitt": "Q2",
+              "material": "M1",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P7",
+                  "lastfall": "LF2",
+                  "art": "einzellast",
+                  "richtung": "quer",
+                  "wert_a": 8.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            },
+            {
+              "kennung": "L3",
+              "von": "K3",
+              "bis": "K4",
+              "querschnitt": "Q5",
+              "material": "M1",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P3",
+                  "lastfall": "LF1",
+                  "art": "linienlast",
+                  "richtung": "senkrecht",
+                  "wert_a": 4.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                },
+                {
+                  "kennung": "P6",
+                  "lastfall": "LF2",
+                  "art": "linienlast",
+                  "richtung": "senkrecht",
+                  "wert_a": 3.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": true
+                }
+              ]
+            },
+            {
+              "kennung": "L4",
+              "von": "K4",
+              "bis": "K5",
+              "querschnitt": "Q3",
+              "material": "M2",
+              "gelenk_anfang": true,
+              "gelenk_ende": true,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            },
+            {
+              "kennung": "L5",
+              "von": "K5",
+              "bis": "K6",
+              "querschnitt": "Q11",
+              "material": "M2",
+              "gelenk_anfang": true,
+              "gelenk_ende": false,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P8",
+                  "lastfall": "LF2",
+                  "art": "moment",
+                  "richtung": "senkrecht",
+                  "wert_a": 4.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            },
+            {
+              "kennung": "L6",
+              "von": "K6",
+              "bis": "K7",
+              "querschnitt": "Q7",
+              "material": "M3",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "fest",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P4",
+                  "lastfall": "LF1",
+                  "art": "linienlast",
+                  "richtung": "senkrecht",
+                  "wert_a": 10.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            },
+            {
+              "kennung": "L7",
+              "von": "K7",
+              "bis": "K8",
+              "querschnitt": "",
+              "material": "",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "fest",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            },
+            {
+              "kennung": "L8",
+              "von": "K6",
+              "bis": "K9",
+              "querschnitt": "Q4",
+              "material": "M2",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            },
+            {
+              "kennung": "L9",
+              "von": "K9",
+              "bis": "K10",
+              "querschnitt": "Q10",
+              "material": "querschnitt",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            }
+          ],
+          "lager": [
+            {
+              "kennung": "A1",
+              "knoten": "K1",
+              "x": "fest",
+              "k_x": 0.0,
+              "z": "feder",
+              "k_z": 50000.0,
+              "phi": "feder",
+              "k_phi": 10000.0
+            },
+            {
+              "kennung": "A2",
+              "knoten": "K5",
+              "x": "fest",
+              "k_x": 0.0,
+              "z": "fest",
+              "k_z": 0.0,
+              "phi": "frei",
+              "k_phi": 0.0
+            }
+          ],
+          "knotenlasten": [
+            {
+              "kennung": "P5",
+              "knoten": "K3",
+              "lastfall": "LF1",
+              "art": "moment",
+              "richtung": "senkrecht",
+              "wert": 5.0
+            },
+            {
+              "kennung": "P9",
+              "knoten": "K3",
+              "lastfall": "LF2",
+              "art": "kraft",
+              "richtung": "waagrecht",
+              "wert": 10.0
+            }
+          ],
+          "stabmaterialien": [
+            {
+              "kennung": "M1",
+              "art": "beton",
+              "stoff": "b1",
+              "name": "",
+              "E": 32075.0,
+              "rho": 2500.0
+            },
+            {
+              "kennung": "M2",
+              "art": "baustahl",
+              "stoff": "st1",
+              "name": "",
+              "E": 32075.0,
+              "rho": 2500.0
+            },
+            {
+              "kennung": "M3",
+              "art": "eigen",
+              "stoff": "",
+              "name": "Fundamentbeton",
+              "E": 15000.0,
+              "rho": 2500.0
+            }
+          ],
+          "querschnitte": [
+            {
+              "kennung": "Q1",
+              "name": "Balken 300×500",
+              "art": "vorlage",
+              "vorlage": "rechteck",
+              "masse": {
+                "b": 300.0,
+                "h": 500.0
+              },
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q2",
+              "name": "Rundstütze",
+              "art": "vorlage",
+              "vorlage": "kreis",
+              "masse": {
+                "d": 400.0
+              },
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q3",
+              "name": "Rohr",
+              "art": "vorlage",
+              "vorlage": "kreisring",
+              "masse": {
+                "D": 168.3,
+                "t": 10.0
+              },
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q4",
+              "name": "Hohlprofil",
+              "art": "vorlage",
+              "vorlage": "rechteckrohr",
+              "masse": {
+                "b": 200.0,
+                "h": 300.0,
+                "t": 12.5
+              },
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q5",
+              "name": "Plattenbalken",
+              "art": "vorlage",
+              "vorlage": "t",
+              "masse": {
+                "b": 1200.0,
+                "h": 600.0,
+                "b_w": 300.0,
+                "h_f": 200.0
+              },
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q6",
+              "name": "Walzprofil",
+              "art": "vorlage",
+              "vorlage": "doppel_t",
+              "masse": {
+                "b": 300.0,
+                "h": 300.0,
+                "t_f": 19.0,
+                "t_w": 11.0
+              },
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q7",
+              "name": "Fundamentbalken",
+              "art": "vorlage",
+              "vorlage": "trapez",
+              "masse": {
+                "b_o": 600.0,
+                "b_u": 400.0,
+                "h": 500.0
+              },
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q8",
+              "name": "Von Hand",
+              "art": "kennwerte",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {
+                "A": 15000.0,
+                "I": 120.0
+              },
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q9",
+              "name": "Deckenstreifen",
+              "art": "platte",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "q1",
+              "analyse": "",
+              "e_modul": "e_eq",
+              "eq": {
+                "N": 0.0,
+                "M": 20.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q10",
+              "name": "Kasten",
+              "art": "analyse",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "a1",
+              "e_modul": "e_eq",
+              "eq": {
+                "N": -100.0,
+                "M": 200.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q11",
+              "name": "Träger",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "HEB 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q12",
+              "name": "HEA 200 um y",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "HEA 200",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q13",
+              "name": "HEA 200 um z",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "HEA 200",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "z"
+            },
+            {
+              "kennung": "Q14",
+              "name": "UPE 200 um y",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "UPE 200",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q15",
+              "name": "UPE 200 um z",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "UPE 200",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "z"
+            },
+            {
+              "kennung": "Q16",
+              "name": "UNP 200 um y",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "UNP 200",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q17",
+              "name": "UNP 200 um z",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "UNP 200",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "z"
+            },
+            {
+              "kennung": "Q18",
+              "name": "RRK 200 x 100 x 8 um y",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "RRK 200 x 100 x 8",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            },
+            {
+              "kennung": "Q19",
+              "name": "RRK 200 x 100 x 8 um z",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "RRK 200 x 100 x 8",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "z"
+            },
+            {
+              "kennung": "Q20",
+              "name": "Rundrohr",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "ROR 219.1 x 8",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "z"
+            }
+          ],
+          "lastfaelle": [
+            {
+              "kennung": "LF1",
+              "name": "Eigengewicht",
+              "eigengewicht": true
+            },
+            {
+              "kennung": "LF2",
+              "name": "Schnee und Wind",
+              "eigengewicht": false
+            }
+          ],
+          "kombinationen": [
+            {
+              "kennung": "LK1",
+              "name": "Tragsicherheit",
+              "faktoren": {
+                "LF1": 1.35,
+                "LF2": 1.5
+              }
+            }
+          ],
+          "diagramme": [
+            {
+              "fall": "LK1",
+              "groesse": "N"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "V"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "M"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "verschiebung"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "verdrehung"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "lagerkraefte"
+            },
+            {
+              "fall": "LF2",
+              "groesse": "M"
+            }
+          ],
+          "beschreibung": ""
+        },
+        {
+          "vergeben": {
+            "Q": 1,
+            "M": 1,
+            "L": 1,
+            "K": 2,
+            "A": 2,
+            "LF": 1,
+            "P": 1
+          },
+          "kennung": "r2",
+          "name": "Beweglich",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "x": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K2",
+              "x": 5.0,
+              "z": 0.0
+            }
+          ],
+          "linien": [
+            {
+              "kennung": "L1",
+              "von": "K1",
+              "bis": "K2",
+              "querschnitt": "Q1",
+              "material": "M1",
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer": "frei",
+              "k_quer": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P1",
+                  "lastfall": "LF1",
+                  "art": "linienlast",
+                  "richtung": "senkrecht",
+                  "wert_a": 10.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            }
+          ],
+          "lager": [
+            {
+              "kennung": "A1",
+              "knoten": "K1",
+              "x": "frei",
+              "k_x": 0.0,
+              "z": "fest",
+              "k_z": 0.0,
+              "phi": "frei",
+              "k_phi": 0.0
+            },
+            {
+              "kennung": "A2",
+              "knoten": "K2",
+              "x": "frei",
+              "k_x": 0.0,
+              "z": "fest",
+              "k_z": 0.0,
+              "phi": "frei",
+              "k_phi": 0.0
+            }
+          ],
+          "knotenlasten": [],
+          "stabmaterialien": [
+            {
+              "kennung": "M1",
+              "art": "beton",
+              "stoff": "b1",
+              "name": "",
+              "E": 32075.0,
+              "rho": 2500.0
+            }
+          ],
+          "querschnitte": [
+            {
+              "kennung": "Q1",
+              "name": "Rechteck",
+              "art": "vorlage",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              },
+              "achse": "y"
+            }
+          ],
+          "lastfaelle": [
+            {
+              "kennung": "LF1",
+              "name": "Last",
+              "eigengewicht": false
+            }
+          ],
+          "kombinationen": [],
+          "diagramme": [],
+          "beschreibung": ""
+        }
+      ],
+      "balkensysteme3d": [
+        {
+          "vergeben": {
+            "M": 3,
+            "Q": 5,
+            "L": 9,
+            "K": 8,
+            "A": 3,
+            "LF": 2,
+            "P": 11,
+            "LK": 1
+          },
+          "kennung": "u1",
+          "name": "Raumrahmen",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K2",
+              "x": 0.0,
+              "y": 0.0,
+              "z": 3.0
+            },
+            {
+              "kennung": "K3",
+              "x": 6.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K4",
+              "x": 6.0,
+              "y": 0.0,
+              "z": 3.0
+            },
+            {
+              "kennung": "K5",
+              "x": 0.0,
+              "y": 4.0,
+              "z": 0.0
+            },
+            {
+              "kennung": "K6",
+              "x": 0.0,
+              "y": 4.0,
+              "z": 3.0
+            },
+            {
+              "kennung": "K7",
+              "x": 6.0,
+              "y": 2.0,
+              "z": 4.0
+            },
+            {
+              "kennung": "K8",
+              "x": -2.0,
+              "y": 4.0,
+              "z": 3.0
+            }
+          ],
+          "linien": [
+            {
+              "kennung": "L1",
+              "von": "K1",
+              "bis": "K2",
+              "querschnitt": "Q1",
+              "material": "M1",
+              "drehung": 0.0,
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer_y": "frei",
+              "k_quer_y": 0.0,
+              "quer_z": "frei",
+              "k_quer_z": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            },
+            {
+              "kennung": "L2",
+              "von": "K3",
+              "bis": "K4",
+              "querschnitt": "Q2",
+              "material": "M2",
+              "drehung": 90.0,
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer_y": "frei",
+              "k_quer_y": 0.0,
+              "quer_z": "frei",
+              "k_quer_z": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            },
+            {
+              "kennung": "L3",
+              "von": "K5",
+              "bis": "K6",
+              "querschnitt": "Q3",
+              "material": "M3",
+              "drehung": 0.0,
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer_y": "frei",
+              "k_quer_y": 0.0,
+              "quer_z": "frei",
+              "k_quer_z": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            },
+            {
+              "kennung": "L4",
+              "von": "K2",
+              "bis": "K4",
+              "querschnitt": "Q2",
+              "material": "M2",
+              "drehung": 0.0,
+              "gelenk_anfang": false,
+              "gelenk_ende": true,
+              "quer_y": "frei",
+              "k_quer_y": 0.0,
+              "quer_z": "frei",
+              "k_quer_z": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P1",
+                  "lastfall": "LF1",
+                  "art": "linienlast",
+                  "richtung": "senkrecht",
+                  "wert_a": 8.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                },
+                {
+                  "kennung": "P2",
+                  "lastfall": "LF2",
+                  "art": "linienlast",
+                  "richtung": "z",
+                  "wert_a": 5.0,
+                  "wert_b": 10.0,
+                  "stelle": 50.0,
+                  "projiziert": false
+                },
+                {
+                  "kennung": "P6",
+                  "lastfall": "LF2",
+                  "art": "moment",
+                  "richtung": "laengs",
+                  "wert_a": 2.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            },
+            {
+              "kennung": "L5",
+              "von": "K2",
+              "bis": "K6",
+              "querschnitt": "Q1",
+              "material": "M1",
+              "drehung": 30.0,
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer_y": "frei",
+              "k_quer_y": 0.0,
+              "quer_z": "frei",
+              "k_quer_z": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P3",
+                  "lastfall": "LF2",
+                  "art": "linienlast",
+                  "richtung": "quer_y",
+                  "wert_a": 3.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                },
+                {
+                  "kennung": "P7",
+                  "lastfall": "LF2",
+                  "art": "linienmoment",
+                  "richtung": "x",
+                  "wert_a": 1.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            },
+            {
+              "kennung": "L6",
+              "von": "K4",
+              "bis": "K7",
+              "querschnitt": "Q2",
+              "material": "M2",
+              "drehung": 0.0,
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer_y": "frei",
+              "k_quer_y": 0.0,
+              "quer_z": "frei",
+              "k_quer_z": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": [
+                {
+                  "kennung": "P4",
+                  "lastfall": "LF2",
+                  "art": "linienlast",
+                  "richtung": "senkrecht",
+                  "wert_a": 4.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": true
+                },
+                {
+                  "kennung": "P5",
+                  "lastfall": "LF2",
+                  "art": "einzellast",
+                  "richtung": "quer_z",
+                  "wert_a": 6.0,
+                  "wert_b": null,
+                  "stelle": 100.0,
+                  "projiziert": false
+                }
+              ]
+            },
+            {
+              "kennung": "L7",
+              "von": "K6",
+              "bis": "K4",
+              "querschnitt": "Q5",
+              "material": "querschnitt",
+              "drehung": 0.0,
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer_y": "frei",
+              "k_quer_y": 0.0,
+              "quer_z": "frei",
+              "k_quer_z": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            },
+            {
+              "kennung": "L8",
+              "von": "K6",
+              "bis": "K8",
+              "querschnitt": "Q4",
+              "material": "querschnitt",
+              "drehung": 0.0,
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer_y": "frei",
+              "k_quer_y": 0.0,
+              "quer_z": "frei",
+              "k_quer_z": 0.0,
+              "laengs": "frei",
+              "k_laengs": 0.0,
+              "lasten": []
+            },
+            {
+              "kennung": "L9",
+              "von": "K1",
+              "bis": "K3",
+              "querschnitt": "Q1",
+              "material": "M1",
+              "drehung": 0.0,
+              "gelenk_anfang": false,
+              "gelenk_ende": false,
+              "quer_y": "frei",
+              "k_quer_y": 0.0,
+              "quer_z": "feder",
+              "k_quer_z": 20000.0,
+              "laengs": "feder",
+              "k_laengs": 5000.0,
+              "lasten": [
+                {
+                  "kennung": "P8",
+                  "lastfall": "LF2",
+                  "art": "einzellast",
+                  "richtung": "laengs",
+                  "wert_a": 12.0,
+                  "wert_b": null,
+                  "stelle": 50.0,
+                  "projiziert": false
+                }
+              ]
+            }
+          ],
+          "lager": [
+            {
+              "kennung": "A1",
+              "knoten": "K1",
+              "x": "fest",
+              "k_x": 0.0,
+              "y": "fest",
+              "k_y": 0.0,
+              "z": "fest",
+              "k_z": 0.0,
+              "phi_x": "fest",
+              "k_phi_x": 0.0,
+              "phi_y": "fest",
+              "k_phi_y": 0.0,
+              "phi_z": "fest",
+              "k_phi_z": 0.0
+            },
+            {
+              "kennung": "A2",
+              "knoten": "K3",
+              "x": "fest",
+              "k_x": 0.0,
+              "y": "fest",
+              "k_y": 0.0,
+              "z": "fest",
+              "k_z": 0.0,
+              "phi_x": "frei",
+              "k_phi_x": 0.0,
+              "phi_y": "frei",
+              "k_phi_y": 0.0,
+              "phi_z": "feder",
+              "k_phi_z": 5000.0
+            },
+            {
+              "kennung": "A3",
+              "knoten": "K5",
+              "x": "feder",
+              "k_x": 10000.0,
+              "y": "fest",
+              "k_y": 0.0,
+              "z": "fest",
+              "k_z": 0.0,
+              "phi_x": "frei",
+              "k_phi_x": 0.0,
+              "phi_y": "frei",
+              "k_phi_y": 0.0,
+              "phi_z": "frei",
+              "k_phi_z": 0.0
+            }
+          ],
+          "knotenlasten": [
+            {
+              "kennung": "P9",
+              "knoten": "K6",
+              "lastfall": "LF2",
+              "art": "kraft",
+              "richtung": "x",
+              "wert": 5.0
+            },
+            {
+              "kennung": "P10",
+              "knoten": "K4",
+              "lastfall": "LF2",
+              "art": "kraft",
+              "richtung": "y",
+              "wert": 3.0
+            },
+            {
+              "kennung": "P11",
+              "knoten": "K2",
+              "lastfall": "LF1",
+              "art": "moment",
+              "richtung": "z",
+              "wert": 4.0
+            }
+          ],
+          "stabmaterialien": [
+            {
+              "kennung": "M1",
+              "art": "beton",
+              "stoff": "b1",
+              "name": "",
+              "E": 32075.0,
+              "rho": 2500.0,
+              "G": 13365.0
+            },
+            {
+              "kennung": "M2",
+              "art": "baustahl",
+              "stoff": "st1",
+              "name": "",
+              "E": 32075.0,
+              "rho": 2500.0,
+              "G": 13365.0
+            },
+            {
+              "kennung": "M3",
+              "art": "eigen",
+              "stoff": "",
+              "name": "Brettschichtholz",
+              "E": 11500.0,
+              "rho": 480.0,
+              "G": 650.0
+            }
+          ],
+          "querschnitte": [
+            {
+              "kennung": "Q1",
+              "name": "Balken 300×500",
+              "art": "vorlage",
+              "vorlage": "rechteck",
+              "masse": {
+                "b": 300.0,
+                "h": 500.0
+              },
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              }
+            },
+            {
+              "kennung": "Q2",
+              "name": "Stütze",
+              "art": "profil",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "HEB 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              }
+            },
+            {
+              "kennung": "Q3",
+              "name": "Holzstütze",
+              "art": "kennwerte",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {
+                "A": 40000.0,
+                "I_y": 133.3,
+                "I_z": 133.3,
+                "I_T": 225.0
+              },
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              }
+            },
+            {
+              "kennung": "Q4",
+              "name": "Deckenstreifen",
+              "art": "platte",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "q1",
+              "analyse": "",
+              "e_modul": "e_eq",
+              "eq": {
+                "N": 0.0,
+                "M": 20.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              }
+            },
+            {
+              "kennung": "Q5",
+              "name": "Kasten",
+              "art": "analyse",
+              "vorlage": "rechteck",
+              "masse": {},
+              "kennwerte": {},
+              "profil": "IPE 300",
+              "platte": "",
+              "analyse": "a1",
+              "e_modul": "e0",
+              "eq": {
+                "N": 0.0,
+                "M": 0.0,
+                "kriechzahl": 0.0,
+                "werkstoffsaetze": {},
+                "rechenarten": {}
+              }
+            }
+          ],
+          "lastfaelle": [
+            {
+              "kennung": "LF1",
+              "name": "Eigengewicht",
+              "eigengewicht": true
+            },
+            {
+              "kennung": "LF2",
+              "name": "Nutzlast und Wind",
+              "eigengewicht": false
+            }
+          ],
+          "kombinationen": [
+            {
+              "kennung": "LK1",
+              "name": "Tragsicherheit",
+              "faktoren": {
+                "LF1": 1.35,
+                "LF2": 1.5
+              }
+            }
+          ],
+          "diagramme": [
+            {
+              "fall": "LK1",
+              "groesse": "N"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "V_y"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "V_z"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "T"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "M_y"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "M_z"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "verschiebung"
+            },
+            {
+              "fall": "LK1",
+              "groesse": "lagerkraefte"
+            },
+            {
+              "fall": "LF2",
+              "groesse": "T"
+            }
+          ],
+          "beschreibung": ""
+        }
+      ],
+      "decken": [
+        {
+          "vergeben": {
+            "K": 15,
+            "P": 1,
+            "L": 1,
+            "S": 3,
+            "U": 4,
+            "LF": 1
+          },
+          "kennung": "e1",
+          "name": "Kolloquium 4",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "kennung": "K2",
+              "x": 9.0,
+              "y": 0.0
+            },
+            {
+              "kennung": "K3",
+              "x": 9.0,
+              "y": 5.5
+            },
+            {
+              "kennung": "K4",
+              "x": 0.0,
+              "y": 5.5
+            },
+            {
+              "kennung": "K5",
+              "x": 0.5,
+              "y": 5.0
+            },
+            {
+              "kennung": "K6",
+              "x": 0.5,
+              "y": 0.0
+            },
+            {
+              "kennung": "K7",
+              "x": 0.5,
+              "y": 5.5
+            },
+            {
+              "kennung": "K8",
+              "x": 4.5,
+              "y": 5.0
+            },
+            {
+              "kennung": "K9",
+              "x": 4.5,
+              "y": 0.0
+            },
+            {
+              "kennung": "K10",
+              "x": 4.5,
+              "y": 5.5
+            },
+            {
+              "kennung": "K11",
+              "x": 8.5,
+              "y": 5.0
+            },
+            {
+              "kennung": "K12",
+              "x": 8.5,
+              "y": 0.0
+            },
+            {
+              "kennung": "K13",
+              "x": 8.5,
+              "y": 5.5
+            },
+            {
+              "kennung": "K14",
+              "x": 0.0,
+              "y": 5.0
+            },
+            {
+              "kennung": "K15",
+              "x": 9.0,
+              "y": 5.0
+            }
+          ],
+          "platten": [
+            {
+              "kennung": "P1",
+              "knoten": [
+                "K1",
+                "K2",
+                "K3",
+                "K4"
+              ],
+              "h": 240.0,
+              "beton": "b1",
+              "richtungen_von_hand": false,
+              "richtung_1": 0.0,
+              "richtung_2": 90.0,
+              "lasten": [
+                {
+                  "lastfall": "LF1",
+                  "wert": 18.6
+                }
+              ]
+            }
+          ],
+          "linienlager": [
+            {
+              "kennung": "L1",
+              "von": "K1",
+              "bis": "K2",
+              "vertikal": true,
+              "eingespannt": false
+            }
+          ],
+          "stuetzen": [
+            {
+              "kennung": "S1",
+              "knoten": "K5",
+              "b_x": 300.0,
+              "b_y": 300.0,
+              "bereich_von_hand": false,
+              "l_x": 1.0,
+              "l_y": 1.0
+            },
+            {
+              "kennung": "S2",
+              "knoten": "K8",
+              "b_x": 300.0,
+              "b_y": 300.0,
+              "bereich_von_hand": false,
+              "l_x": 1.0,
+              "l_y": 1.0
+            },
+            {
+              "kennung": "S3",
+              "knoten": "K11",
+              "b_x": 300.0,
+              "b_y": 300.0,
+              "bereich_von_hand": false,
+              "l_x": 1.0,
+              "l_y": 1.0
+            }
+          ],
+          "unterzuege": [
+            {
+              "kennung": "U1",
+              "von": "K6",
+              "bis": "K7",
+              "breite": 1.0,
+              "stufe": 2
+            },
+            {
+              "kennung": "U2",
+              "von": "K9",
+              "bis": "K10",
+              "breite": 1.0,
+              "stufe": 2
+            },
+            {
+              "kennung": "U3",
+              "von": "K12",
+              "bis": "K13",
+              "breite": 1.0,
+              "stufe": 2
+            },
+            {
+              "kennung": "U4",
+              "von": "K14",
+              "bis": "K15",
+              "breite": 1.0,
+              "stufe": 1
+            }
+          ],
+          "zonen": [],
+          "flaechenlasten": [],
+          "linienlasten": [],
+          "punktlasten": [],
+          "schnitte": [],
+          "lastfaelle": [
+            {
+              "kennung": "LF1",
+              "name": "q_d",
+              "eigengewicht": false
+            }
+          ],
+          "kombinationen": [],
+          "diagramme": [
+            {
+              "fall": "LF1",
+              "groesse": "m_x",
+              "schnitt": ""
+            },
+            {
+              "fall": "LF1",
+              "groesse": "m_y",
+              "schnitt": ""
+            },
+            {
+              "fall": "LF1",
+              "groesse": "lager",
+              "schnitt": ""
+            },
+            {
+              "fall": "LF1",
+              "groesse": "M",
+              "schnitt": "U4"
+            },
+            {
+              "fall": "LF1",
+              "groesse": "V",
+              "schnitt": "U4"
+            }
+          ],
+          "streifenbreite": 0.25,
+          "aufteilung": "fest",
+          "anteil": 30.0,
+          "bandbreite": 1.0,
+          "beschreibung": ""
+        },
+        {
+          "vergeben": {
+            "K": 20,
+            "P": 3,
+            "L": 9,
+            "S": 1,
+            "Z": 1,
+            "LF": 3,
+            "LK": 1,
+            "LL": 1,
+            "FL": 1,
+            "PL": 1
+          },
+          "kennung": "e2",
+          "name": "Jede Wahl",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "kennung": "K2",
+              "x": 6.0,
+              "y": 0.0
+            },
+            {
+              "kennung": "K3",
+              "x": 6.0,
+              "y": 4.0
+            },
+            {
+              "kennung": "K4",
+              "x": 0.0,
+              "y": 4.0
+            },
+            {
+              "kennung": "K5",
+              "x": 6.0,
+              "y": 7.0
+            },
+            {
+              "kennung": "K6",
+              "x": 3.0,
+              "y": 7.0
+            },
+            {
+              "kennung": "K7",
+              "x": 0.0,
+              "y": 7.0
+            },
+            {
+              "kennung": "K8",
+              "x": 2.0,
+              "y": 0.0
+            },
+            {
+              "kennung": "K9",
+              "x": 2.0,
+              "y": 4.0
+            },
+            {
+              "kennung": "K10",
+              "x": 9.0,
+              "y": 0.0
+            },
+            {
+              "kennung": "K11",
+              "x": 13.0,
+              "y": 0.0
+            },
+            {
+              "kennung": "K12",
+              "x": 14.0,
+              "y": 3.0
+            },
+            {
+              "kennung": "K13",
+              "x": 10.0,
+              "y": 3.0
+            },
+            {
+              "kennung": "K14",
+              "x": 1.0,
+              "y": 6.5
+            },
+            {
+              "kennung": "K15",
+              "x": 5.0,
+              "y": 6.5
+            },
+            {
+              "kennung": "K16",
+              "x": 3.0,
+              "y": 1.0
+            },
+            {
+              "kennung": "K17",
+              "x": 5.0,
+              "y": 1.0
+            },
+            {
+              "kennung": "K18",
+              "x": 5.0,
+              "y": 3.0
+            },
+            {
+              "kennung": "K19",
+              "x": 3.0,
+              "y": 3.0
+            },
+            {
+              "kennung": "K20",
+              "x": 12.5,
+              "y": 2.0
+            }
+          ],
+          "platten": [
+            {
+              "kennung": "P1",
+              "knoten": [
+                "K1",
+                "K2",
+                "K3",
+                "K4"
+              ],
+              "h": 220.0,
+              "beton": "b1",
+              "richtungen_von_hand": false,
+              "richtung_1": 0.0,
+              "richtung_2": 90.0,
+              "lasten": []
+            },
+            {
+              "kennung": "P2",
+              "knoten": [
+                "K4",
+                "K3",
+                "K5",
+                "K6",
+                "K7"
+              ],
+              "h": 280.0,
+              "beton": "b1",
+              "richtungen_von_hand": false,
+              "richtung_1": 0.0,
+              "richtung_2": 90.0,
+              "lasten": [
+                {
+                  "lastfall": "LF2",
+                  "wert": 1.5
+                }
+              ]
+            },
+            {
+              "kennung": "P3",
+              "knoten": [
+                "K10",
+                "K11",
+                "K12",
+                "K13"
+              ],
+              "h": 200.0,
+              "beton": "b1",
+              "richtungen_von_hand": true,
+              "richtung_1": 0.0,
+              "richtung_2": 71.56505117707799,
+              "lasten": []
+            }
+          ],
+          "linienlager": [
+            {
+              "kennung": "L1",
+              "von": "K1",
+              "bis": "K2",
+              "vertikal": true,
+              "eingespannt": false
+            },
+            {
+              "kennung": "L2",
+              "von": "K2",
+              "bis": "K3",
+              "vertikal": true,
+              "eingespannt": true
+            },
+            {
+              "kennung": "L3",
+              "von": "K1",
+              "bis": "K7",
+              "vertikal": true,
+              "eingespannt": false
+            },
+            {
+              "kennung": "L4",
+              "von": "K7",
+              "bis": "K6",
+              "vertikal": true,
+              "eingespannt": false
+            },
+            {
+              "kennung": "L5",
+              "von": "K6",
+              "bis": "K5",
+              "vertikal": false,
+              "eingespannt": true
+            },
+            {
+              "kennung": "L6",
+              "von": "K10",
+              "bis": "K11",
+              "vertikal": true,
+              "eingespannt": false
+            },
+            {
+              "kennung": "L7",
+              "von": "K11",
+              "bis": "K12",
+              "vertikal": true,
+              "eingespannt": false
+            },
+            {
+              "kennung": "L8",
+              "von": "K12",
+              "bis": "K13",
+              "vertikal": true,
+              "eingespannt": false
+            },
+            {
+              "kennung": "L9",
+              "von": "K13",
+              "bis": "K10",
+              "vertikal": true,
+              "eingespannt": false
+            }
+          ],
+          "stuetzen": [
+            {
+              "kennung": "S1",
+              "knoten": "K5",
+              "b_x": 400.0,
+              "b_y": 250.0,
+              "bereich_von_hand": true,
+              "l_x": 1.2,
+              "l_y": 0.8
+            }
+          ],
+          "unterzuege": [],
+          "zonen": [
+            {
+              "kennung": "Z1",
+              "knoten": [
+                "K1",
+                "K8",
+                "K9",
+                "K4"
+              ],
+              "anteil": 100.0
+            }
+          ],
+          "flaechenlasten": [
+            {
+              "kennung": "FL1",
+              "lastfall": "LF3",
+              "knoten": [
+                "K16",
+                "K17",
+                "K18",
+                "K19"
+              ],
+              "wert": 5.0
+            }
+          ],
+          "linienlasten": [
+            {
+              "kennung": "LL1",
+              "lastfall": "LF2",
+              "von": "K14",
+              "bis": "K15",
+              "wert": 8.0
+            }
+          ],
+          "punktlasten": [
+            {
+              "kennung": "PL1",
+              "lastfall": "LF3",
+              "knoten": "K20",
+              "wert": 30.0,
+              "l_x": 1.0,
+              "l_y": 1.0
+            }
+          ],
+          "schnitte": [],
+          "lastfaelle": [
+            {
+              "kennung": "LF1",
+              "name": "Eigengewicht",
+              "eigengewicht": true
+            },
+            {
+              "kennung": "LF2",
+              "name": "Auflast",
+              "eigengewicht": false
+            },
+            {
+              "kennung": "LF3",
+              "name": "Nutzlast",
+              "eigengewicht": false
+            }
+          ],
+          "kombinationen": [
+            {
+              "kennung": "LK1",
+              "name": "GZT",
+              "faktoren": {
+                "LF1": 1.35,
+                "LF2": 1.35,
+                "LF3": 1.5
+              }
+            }
+          ],
+          "diagramme": [
+            {
+              "fall": "LK1",
+              "groesse": "m_x",
+              "schnitt": ""
+            },
+            {
+              "fall": "LK1",
+              "groesse": "m_y",
+              "schnitt": ""
+            },
+            {
+              "fall": "LK1",
+              "groesse": "m_xy",
+              "schnitt": ""
+            },
+            {
+              "fall": "LK1",
+              "groesse": "v_x",
+              "schnitt": ""
+            },
+            {
+              "fall": "LK1",
+              "groesse": "v_y",
+              "schnitt": ""
+            },
+            {
+              "fall": "LK1",
+              "groesse": "v_0",
+              "schnitt": ""
+            },
+            {
+              "fall": "LK1",
+              "groesse": "lager",
+              "schnitt": ""
+            }
+          ],
+          "streifenbreite": 0.5,
+          "aufteilung": "automatisch",
+          "anteil": 50.0,
+          "bandbreite": 1.0,
+          "beschreibung": ""
+        }
+      ],
+      "durchstanzstellen": [
+        {
+          "vergeben": {},
+          "kennung": "d1",
+          "name": "Innenstütze",
+          "plattenart": "decke",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 280.0,
+          "c": 30.0,
+          "c_v": 30.0,
+          "D_max": 32.0,
+          "phi_x": 16.0,
+          "s_x": 150.0,
+          "phi_y": 16.0,
+          "s_y": 150.0,
+          "aussen": "x",
+          "form": "rechteck",
+          "lage": "innen",
+          "b_x": 400.0,
+          "b_y": 400.0,
+          "D": 300.0,
+          "t": 250.0,
+          "a_x": 0.0,
+          "a_y": 0.0,
+          "stufe": "2",
+          "l_x": 7.0,
+          "l_y": 7.0,
+          "r_sx": 1.5,
+          "r_sy": 1.5,
+          "m_sdx": 0.0,
+          "m_sdy": 0.0,
+          "V_d": 900.0,
+          "q_d": 14.0,
+          "ke": "naeherung",
+          "e_x": 0.0,
+          "e_y": 0.0,
+          "beschreibung": "",
+          "knoten": [],
+          "aussparungen": []
+        },
+        {
+          "vergeben": {},
+          "kennung": "d2",
+          "name": "Mit Stahlpilz",
+          "plattenart": "decke",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 280.0,
+          "c": 30.0,
+          "c_v": 30.0,
+          "D_max": 32.0,
+          "phi_x": 16.0,
+          "s_x": 150.0,
+          "phi_y": 16.0,
+          "s_y": 150.0,
+          "aussen": "x",
+          "form": "rechteck",
+          "lage": "innen",
+          "b_x": 400.0,
+          "b_y": 400.0,
+          "D": 300.0,
+          "t": 250.0,
+          "a_x": 0.0,
+          "a_y": 0.0,
+          "stufe": "2",
+          "l_x": 7.0,
+          "l_y": 7.0,
+          "r_sx": 1.5,
+          "r_sy": 1.5,
+          "m_sdx": 0.0,
+          "m_sdy": 0.0,
+          "V_d": 1000.0,
+          "q_d": 0.0,
+          "ke": "naeherung",
+          "e_x": 0.0,
+          "e_y": 0.0,
+          "beschreibung": "",
+          "knoten": [],
+          "aussparungen": []
+        },
+        {
+          "vergeben": {},
+          "kennung": "d3",
+          "name": "Randstütze",
+          "plattenart": "decke",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 300.0,
+          "c": 30.0,
+          "c_v": 30.0,
+          "D_max": 32.0,
+          "phi_x": 16.0,
+          "s_x": 150.0,
+          "phi_y": 16.0,
+          "s_y": 150.0,
+          "aussen": "x",
+          "form": "rund",
+          "lage": "rand",
+          "b_x": 300.0,
+          "b_y": 300.0,
+          "D": 450.0,
+          "t": 250.0,
+          "a_x": 0.0,
+          "a_y": 100.0,
+          "stufe": "2",
+          "l_x": 7.0,
+          "l_y": 7.0,
+          "r_sx": 1.5,
+          "r_sy": 1.5,
+          "m_sdx": 0.0,
+          "m_sdy": 0.0,
+          "V_d": 500.0,
+          "q_d": 12.0,
+          "ke": "exzentrizitaet",
+          "e_x": 0.0,
+          "e_y": 80.0,
+          "beschreibung": "",
+          "knoten": [],
+          "aussparungen": []
+        },
+        {
+          "vergeben": {},
+          "kennung": "d4",
+          "name": "Eckstütze",
+          "plattenart": "decke",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 280.0,
+          "c": 30.0,
+          "c_v": 30.0,
+          "D_max": 32.0,
+          "phi_x": 16.0,
+          "s_x": 150.0,
+          "phi_y": 16.0,
+          "s_y": 150.0,
+          "aussen": "x",
+          "form": "rechteck",
+          "lage": "ecke",
+          "b_x": 300.0,
+          "b_y": 300.0,
+          "D": 300.0,
+          "t": 250.0,
+          "a_x": 0.0,
+          "a_y": 0.0,
+          "stufe": "2",
+          "l_x": 7.0,
+          "l_y": 7.0,
+          "r_sx": 1.5,
+          "r_sy": 1.5,
+          "m_sdx": 0.0,
+          "m_sdy": 0.0,
+          "V_d": 80.0,
+          "q_d": 0.0,
+          "ke": "naeherung",
+          "e_x": 0.0,
+          "e_y": 0.0,
+          "beschreibung": "",
+          "knoten": [],
+          "aussparungen": []
+        },
+        {
+          "vergeben": {},
+          "kennung": "d5",
+          "name": "Randstütze in Stufe 3",
+          "plattenart": "decke",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 280.0,
+          "c": 30.0,
+          "c_v": 30.0,
+          "D_max": 32.0,
+          "phi_x": 16.0,
+          "s_x": 150.0,
+          "phi_y": 16.0,
+          "s_y": 150.0,
+          "aussen": "x",
+          "form": "rechteck",
+          "lage": "rand",
+          "b_x": 300.0,
+          "b_y": 300.0,
+          "D": 300.0,
+          "t": 250.0,
+          "a_x": 0.0,
+          "a_y": 0.0,
+          "stufe": "3",
+          "l_x": 7.0,
+          "l_y": 7.0,
+          "r_sx": 0.8,
+          "r_sy": 0.4,
+          "m_sdx": 40.0,
+          "m_sdy": 60.0,
+          "V_d": 150.0,
+          "q_d": 0.0,
+          "ke": "naeherung",
+          "e_x": 0.0,
+          "e_y": 0.0,
+          "beschreibung": "",
+          "knoten": [],
+          "aussparungen": []
+        },
+        {
+          "vergeben": {
+            "A": 1,
+            "K": 4
+          },
+          "kennung": "d6",
+          "name": "Ovalstütze",
+          "plattenart": "bodenplatte",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 400.0,
+          "c": 40.0,
+          "c_v": 30.0,
+          "D_max": 32.0,
+          "phi_x": 20.0,
+          "s_x": 150.0,
+          "phi_y": 20.0,
+          "s_y": 150.0,
+          "aussen": "x",
+          "form": "oval",
+          "lage": "innen",
+          "b_x": 1200.0,
+          "b_y": 300.0,
+          "D": 300.0,
+          "t": 250.0,
+          "a_x": 0.0,
+          "a_y": 0.0,
+          "stufe": "3",
+          "l_x": 7.0,
+          "l_y": 7.0,
+          "r_sx": 2.0,
+          "r_sy": 1.6,
+          "m_sdx": 180.0,
+          "m_sdy": 150.0,
+          "V_d": 1400.0,
+          "q_d": 150.0,
+          "ke": "naeherung",
+          "e_x": 0.0,
+          "e_y": 0.0,
+          "beschreibung": "",
+          "knoten": [
+            {
+              "kennung": "K1",
+              "x": 700.0,
+              "y": 300.0
+            },
+            {
+              "kennung": "K2",
+              "x": 1000.0,
+              "y": 300.0
+            },
+            {
+              "kennung": "K3",
+              "x": 1000.0,
+              "y": 600.0
+            },
+            {
+              "kennung": "K4",
+              "x": 700.0,
+              "y": 600.0
+            }
+          ],
+          "aussparungen": [
+            {
+              "kennung": "A1",
+              "knoten": [
+                "K1",
+                "K2",
+                "K3",
+                "K4"
+              ]
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "d7",
+          "name": "Wandende",
+          "plattenart": "decke",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 280.0,
+          "c": 30.0,
+          "c_v": 30.0,
+          "D_max": 32.0,
+          "phi_x": 16.0,
+          "s_x": 150.0,
+          "phi_y": 16.0,
+          "s_y": 150.0,
+          "aussen": "x",
+          "form": "rechteck",
+          "lage": "wandende",
+          "b_x": 300.0,
+          "b_y": 300.0,
+          "D": 300.0,
+          "t": 250.0,
+          "a_x": 0.0,
+          "a_y": 0.0,
+          "stufe": "2",
+          "l_x": 7.0,
+          "l_y": 7.0,
+          "r_sx": 1.5,
+          "r_sy": 1.5,
+          "m_sdx": 0.0,
+          "m_sdy": 0.0,
+          "V_d": 400.0,
+          "q_d": 0.0,
+          "ke": "naeherung",
+          "e_x": 0.0,
+          "e_y": 0.0,
+          "beschreibung": "",
+          "knoten": [],
+          "aussparungen": []
+        },
+        {
+          "vergeben": {},
+          "kennung": "d8",
+          "name": "Wandecke",
+          "plattenart": "decke",
+          "beton": "b1",
+          "stahl": "s1",
+          "h": 280.0,
+          "c": 30.0,
+          "c_v": 30.0,
+          "D_max": 32.0,
+          "phi_x": 16.0,
+          "s_x": 150.0,
+          "phi_y": 16.0,
+          "s_y": 150.0,
+          "aussen": "x",
+          "form": "rechteck",
+          "lage": "wandecke",
+          "b_x": 300.0,
+          "b_y": 300.0,
+          "D": 300.0,
+          "t": 250.0,
+          "a_x": 0.0,
+          "a_y": 0.0,
+          "stufe": "2",
+          "l_x": 7.0,
+          "l_y": 7.0,
+          "r_sx": 1.5,
+          "r_sy": 1.5,
+          "m_sdx": 0.0,
+          "m_sdy": 0.0,
+          "V_d": 300.0,
+          "q_d": 0.0,
+          "ke": "naeherung",
+          "e_x": 0.0,
+          "e_y": 0.0,
+          "beschreibung": "",
+          "knoten": [],
+          "aussparungen": []
+        }
+      ],
+      "grundbrueche": [
+        {
+          "vergeben": {},
+          "kennung": "g1",
+          "name": "Hang",
+          "verhalten": "drainiert",
+          "phi_k": 33.0,
+          "gamma_phi": 1.2,
+          "c_k": 6.0,
+          "gamma_c": 1.5,
+          "s_u": 50.0,
+          "gamma_cu": 1.5,
+          "gamma": 21.0,
+          "gamma_w": 10.0,
+          "q_Ed": 10.0,
+          "b": 1.6,
+          "L": 4.0,
+          "t1": 2.0,
+          "t": 0.8,
+          "alpha": 5.0,
+          "beta": 15.0,
+          "delta_faktor": 0.67,
+          "beschreibung": "",
+          "kombinationen": [
+            {
+              "name": "Normal",
+              "N_Ed": 900.0,
+              "T_Ed": 120.0,
+              "aktiv": true
+            },
+            {
+              "name": "Steil",
+              "N_Ed": 150.0,
+              "T_Ed": 300.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "g2",
+          "name": "Ufer",
+          "verhalten": "drainiert",
+          "phi_k": 30.0,
+          "gamma_phi": 1.2,
+          "c_k": 0.0,
+          "gamma_c": 1.5,
+          "s_u": 50.0,
+          "gamma_cu": 1.5,
+          "gamma": 21.0,
+          "gamma_w": 10.0,
+          "q_Ed": 0.0,
+          "b": 1.5,
+          "L": 1.5,
+          "t1": 0.4,
+          "t": 1.0,
+          "alpha": 0.0,
+          "beta": 0.0,
+          "delta_faktor": 1.0,
+          "beschreibung": "",
+          "kombinationen": [
+            {
+              "name": "Tragsicherheit",
+              "N_Ed": 1200.0,
+              "T_Ed": 100.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "g3",
+          "name": "Kai",
+          "verhalten": "drainiert",
+          "phi_k": 28.0,
+          "gamma_phi": 1.2,
+          "c_k": 3.0,
+          "gamma_c": 1.5,
+          "s_u": 50.0,
+          "gamma_cu": 1.5,
+          "gamma": 21.0,
+          "gamma_w": 10.0,
+          "q_Ed": 0.0,
+          "b": 2.0,
+          "L": 20.0,
+          "t1": 1.5,
+          "t": 1.5,
+          "alpha": 0.0,
+          "beta": 0.0,
+          "delta_faktor": 1.0,
+          "beschreibung": "",
+          "kombinationen": [
+            {
+              "name": "Tragsicherheit",
+              "N_Ed": 2000.0,
+              "T_Ed": 80.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "g4",
+          "name": "Seeton",
+          "verhalten": "undrainiert",
+          "phi_k": 30.0,
+          "gamma_phi": 1.2,
+          "c_k": 0.0,
+          "gamma_c": 1.5,
+          "s_u": 40.0,
+          "gamma_cu": 1.5,
+          "gamma": 21.0,
+          "gamma_w": 10.0,
+          "q_Ed": 0.0,
+          "b": 1.5,
+          "L": 2.0,
+          "t1": 0.0,
+          "t": 0.8,
+          "alpha": 4.0,
+          "beta": 10.0,
+          "delta_faktor": 1.0,
+          "beschreibung": "",
+          "kombinationen": [
+            {
+              "name": "Normal",
+              "N_Ed": 300.0,
+              "T_Ed": 40.0,
+              "aktiv": true
+            },
+            {
+              "name": "Zu schräg",
+              "N_Ed": 300.0,
+              "T_Ed": 200.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "g5",
+          "name": "Schacht",
+          "verhalten": "undrainiert",
+          "phi_k": 30.0,
+          "gamma_phi": 1.2,
+          "c_k": 0.0,
+          "gamma_c": 1.5,
+          "s_u": 60.0,
+          "gamma_cu": 1.5,
+          "gamma": 21.0,
+          "gamma_w": 10.0,
+          "q_Ed": 0.0,
+          "b": 1.2,
+          "L": 1.2,
+          "t1": 0.0,
+          "t": 2.0,
+          "alpha": 0.0,
+          "beta": 0.0,
+          "delta_faktor": 1.0,
+          "beschreibung": "",
+          "kombinationen": [
+            {
+              "name": "Tragsicherheit",
+              "N_Ed": 900.0,
+              "T_Ed": 30.0,
+              "aktiv": true
+            }
+          ]
+        }
+      ],
+      "setzungen": [
+        {
+          "vergeben": {},
+          "kennung": "w1",
+          "name": "Bauwerk",
+          "B": 8.0,
+          "L": 15.0,
+          "steifigkeit": "starr",
+          "q_W": 0.0,
+          "q_E": 60.0,
+          "s_zul": 20.0,
+          "dz": 1.0,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Kiessand",
+              "d": 5.0,
+              "M_E": 1000.0,
+              "M_E_strich": 3000.0
+            },
+            {
+              "name": "Ton",
+              "d": 4.0,
+              "M_E": 4.0,
+              "M_E_strich": 24.0
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "w2",
+          "name": "Damm",
+          "B": 6.0,
+          "L": 40.0,
+          "steifigkeit": "schlaff",
+          "q_W": 20.0,
+          "q_E": 80.0,
+          "s_zul": 120.0,
+          "dz": 0.5,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Auffüllung",
+              "d": 1.5,
+              "M_E": 8.0,
+              "M_E_strich": 30.0
+            },
+            {
+              "name": "Seeton",
+              "d": 6.0,
+              "M_E": 5.0,
+              "M_E_strich": 25.0
+            },
+            {
+              "name": "Ton",
+              "d": 4.0,
+              "M_E": 7.0,
+              "M_E_strich": 35.0
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "w3",
+          "name": "Ohne Schicht",
+          "B": 1.0,
+          "L": 1.0,
+          "steifigkeit": "starr",
+          "q_W": 0.0,
+          "q_E": 0.0,
+          "s_zul": 20.0,
+          "dz": 0.5,
+          "beschreibung": "",
+          "schichten": []
+        }
+      ],
+      "pfaehle": [
+        {
+          "vergeben": {},
+          "kennung": "t1",
+          "name": "Kies, örtlich",
+          "art": "bohrpfahl",
+          "beton": "b1",
+          "stahl": "s1",
+          "D": 900.0,
+          "L": 12.0,
+          "t_K": 1.0,
+          "t_w": 4.0,
+          "gamma_w": 10.0,
+          "grundlage": "berechnung",
+          "eta_a": 0.7,
+          "R_ak": 1000.0,
+          "R_ak_zug": 500.0,
+          "spitze": "rechnen",
+          "abscheren": "oertlich",
+          "q_b": 2000.0,
+          "eta_i": 0.8,
+          "n": 12,
+          "phi_l": 20.0,
+          "c": 75.0,
+          "phi_w": 10.0,
+          "s_w": 150.0,
+          "tragglied": "rohr",
+          "d_a": 114.3,
+          "t_r": 10.0,
+          "dt": 0.0,
+          "kopf": "frei",
+          "t_red": 2.0,
+          "eta_tr": 0.7,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Auffüllung",
+              "d": 2.5,
+              "gamma": 19.0,
+              "verhalten": "drainiert",
+              "phi_k": 30.0,
+              "c_k": 0.0,
+              "s_u": 50.0,
+              "mantel": "eingeben",
+              "q_s": 0.0,
+              "K": 0.5,
+              "delta_faktor": 1.0,
+              "alpha": 0.6,
+              "E_s": 8.0
+            },
+            {
+              "name": "Kies, sandig",
+              "d": 7.0,
+              "gamma": 21.0,
+              "verhalten": "drainiert",
+              "phi_k": 34.0,
+              "c_k": 0.0,
+              "s_u": 50.0,
+              "mantel": "rechnen",
+              "q_s": 50.0,
+              "K": 0.44,
+              "delta_faktor": 1.0,
+              "alpha": 0.6,
+              "E_s": 50.0
+            },
+            {
+              "name": "Moräne",
+              "d": 20.0,
+              "gamma": 22.0,
+              "verhalten": "drainiert",
+              "phi_k": 36.0,
+              "c_k": 5.0,
+              "s_u": 50.0,
+              "mantel": "rechnen",
+              "q_s": 50.0,
+              "K": 0.6,
+              "delta_faktor": 0.8,
+              "alpha": 0.6,
+              "E_s": 100.0
+            }
+          ],
+          "kombinationen": [
+            {
+              "name": "Druck",
+              "N_Ed": 2000.0,
+              "H_Ed": 150.0,
+              "M_Ed": 80.0,
+              "aktiv": true
+            },
+            {
+              "name": "Zug",
+              "N_Ed": -300.0,
+              "H_Ed": 0.0,
+              "M_Ed": 0.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "t2",
+          "name": "Ton, undrainiert",
+          "art": "bohrpfahl",
+          "beton": "b1",
+          "stahl": "s1",
+          "D": 1200.0,
+          "L": 15.0,
+          "t_K": 0.5,
+          "t_w": 1.0,
+          "gamma_w": 10.0,
+          "grundlage": "berechnung",
+          "eta_a": 0.7,
+          "R_ak": 1000.0,
+          "R_ak_zug": 500.0,
+          "spitze": "rechnen",
+          "abscheren": "allgemein",
+          "q_b": 2000.0,
+          "eta_i": 0.8,
+          "n": 16,
+          "phi_l": 26.0,
+          "c": 75.0,
+          "phi_w": 10.0,
+          "s_w": 150.0,
+          "tragglied": "rohr",
+          "d_a": 114.3,
+          "t_r": 10.0,
+          "dt": 0.0,
+          "kopf": "eingespannt",
+          "t_red": 2.0,
+          "eta_tr": 0.7,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Seeton",
+              "d": 8.0,
+              "gamma": 18.0,
+              "verhalten": "undrainiert",
+              "phi_k": 30.0,
+              "c_k": 0.0,
+              "s_u": 25.0,
+              "mantel": "rechnen",
+              "q_s": 50.0,
+              "K": 0.5,
+              "delta_faktor": 1.0,
+              "alpha": 0.6,
+              "E_s": 6.0
+            },
+            {
+              "name": "Ton, steif",
+              "d": 20.0,
+              "gamma": 20.0,
+              "verhalten": "undrainiert",
+              "phi_k": 30.0,
+              "c_k": 0.0,
+              "s_u": 110.0,
+              "mantel": "rechnen",
+              "q_s": 50.0,
+              "K": 0.5,
+              "delta_faktor": 1.0,
+              "alpha": 0.9,
+              "E_s": 40.0
+            }
+          ],
+          "kombinationen": [
+            {
+              "name": "Druck",
+              "N_Ed": 6000.0,
+              "H_Ed": 300.0,
+              "M_Ed": 200.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "t3",
+          "name": "Mikropfahl, Versuch",
+          "art": "mikropfahl",
+          "beton": "",
+          "stahl": "s1",
+          "D": 200.0,
+          "L": 8.0,
+          "t_K": 0.5,
+          "t_w": 0.0,
+          "gamma_w": 10.0,
+          "grundlage": "statisch",
+          "eta_a": 1.0,
+          "R_ak": 900.0,
+          "R_ak_zug": 700.0,
+          "spitze": "rechnen",
+          "abscheren": "oertlich",
+          "q_b": 2000.0,
+          "eta_i": 0.9,
+          "n": 12,
+          "phi_l": 20.0,
+          "c": 75.0,
+          "phi_w": 10.0,
+          "s_w": 150.0,
+          "tragglied": "rohr",
+          "d_a": 88.9,
+          "t_r": 8.0,
+          "dt": 1.0,
+          "kopf": "frei",
+          "t_red": 2.0,
+          "eta_tr": 0.7,
+          "beschreibung": "",
+          "schichten": [],
+          "kombinationen": [
+            {
+              "name": "Druck",
+              "N_Ed": 450.0,
+              "H_Ed": 0.0,
+              "M_Ed": 0.0,
+              "aktiv": true
+            },
+            {
+              "name": "Zug",
+              "N_Ed": -380.0,
+              "H_Ed": 0.0,
+              "M_Ed": 0.0,
+              "aktiv": true
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "t4",
+          "name": "Mikropfahl, Stab",
+          "art": "mikropfahl",
+          "beton": "",
+          "stahl": "s1",
+          "D": 150.0,
+          "L": 6.0,
+          "t_K": 0.0,
+          "t_w": 10.0,
+          "gamma_w": 10.0,
+          "grundlage": "erfahrung",
+          "eta_a": 0.9,
+          "R_ak": 1000.0,
+          "R_ak_zug": 500.0,
+          "spitze": "eingeben",
+          "abscheren": "oertlich",
+          "q_b": 2500.0,
+          "eta_i": 0.8,
+          "n": 12,
+          "phi_l": 20.0,
+          "c": 75.0,
+          "phi_w": 10.0,
+          "s_w": 150.0,
+          "tragglied": "stab",
+          "d_a": 40.0,
+          "t_r": 10.0,
+          "dt": 2.0,
+          "kopf": "frei",
+          "t_red": 2.0,
+          "eta_tr": 0.7,
+          "beschreibung": "",
+          "schichten": [
+            {
+              "name": "Kies",
+              "d": 12.0,
+              "gamma": 21.0,
+              "verhalten": "drainiert",
+              "phi_k": 35.0,
+              "c_k": 0.0,
+              "s_u": 50.0,
+              "mantel": "eingeben",
+              "q_s": 120.0,
+              "K": 0.5,
+              "delta_faktor": 1.0,
+              "alpha": 0.6,
+              "E_s": 80.0
+            }
+          ],
+          "kombinationen": [
+            {
+              "name": "Zug",
+              "N_Ed": -150.0,
+              "H_Ed": 5.0,
+              "M_Ed": 0.0,
+              "aktiv": true
+            }
+          ]
+        }
+      ],
+      "erdbeben": [
+        {
+          "vergeben": {},
+          "kennung": "h1",
+          "name": "Lager, von Hand",
+          "zone": "Z3b",
+          "baugrund": "E",
+          "bauwerksklasse": "III",
+          "q_x": 2.0,
+          "q_y": 1.5,
+          "schwingzeit": "hand",
+          "T1_x": 0.05,
+          "T1_y": 1.2,
+          "grundriss_regelmaessig": false,
+          "aufriss_regelmaessig": true,
+          "beschreibung": "",
+          "geschosse": [
+            {
+              "name": "Halle",
+              "h": 5.0,
+              "G_k": 1200.0,
+              "Q_k": 2000.0,
+              "psi_2": 0.8
+            },
+            {
+              "name": "Dach",
+              "h": 4.0,
+              "G_k": 3000.0,
+              "Q_k": 0.0,
+              "psi_2": 0.3
+            }
+          ],
+          "waende": []
+        },
+        {
+          "vergeben": {},
+          "kennung": "h2",
+          "name": "Turm",
+          "zone": "Z2",
+          "baugrund": "D",
+          "bauwerksklasse": "I",
+          "q_x": 3.0,
+          "q_y": 3.0,
+          "schwingzeit": "waende",
+          "T1_x": 0.5,
+          "T1_y": 0.5,
+          "grundriss_regelmaessig": true,
+          "aufriss_regelmaessig": true,
+          "beschreibung": "",
+          "geschosse": [
+            {
+              "name": "1. OG",
+              "h": 3.0,
+              "G_k": 600.0,
+              "Q_k": 200.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "2. OG",
+              "h": 3.0,
+              "G_k": 600.0,
+              "Q_k": 200.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "3. OG",
+              "h": 3.0,
+              "G_k": 600.0,
+              "Q_k": 200.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "4. OG",
+              "h": 3.0,
+              "G_k": 600.0,
+              "Q_k": 200.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "5. OG",
+              "h": 3.0,
+              "G_k": 600.0,
+              "Q_k": 200.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "6. OG",
+              "h": 3.0,
+              "G_k": 600.0,
+              "Q_k": 200.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "7. OG",
+              "h": 3.0,
+              "G_k": 600.0,
+              "Q_k": 200.0,
+              "psi_2": 0.3
+            },
+            {
+              "name": "8. OG",
+              "h": 3.0,
+              "G_k": 600.0,
+              "Q_k": 200.0,
+              "psi_2": 0.3
+            }
+          ],
+          "waende": [
+            {
+              "name": "Kern",
+              "analyse": "a3",
+              "lage": "0",
+              "n": 1,
+              "eta_EI": 0.4
+            }
+          ]
+        },
+        {
+          "vergeben": {},
+          "kennung": "h3",
+          "name": "Wand ohne Querschnitt",
+          "zone": "Z1b",
+          "baugrund": "C",
+          "bauwerksklasse": "I",
+          "q_x": 1.5,
+          "q_y": 1.5,
+          "schwingzeit": "waende",
+          "T1_x": 0.5,
+          "T1_y": 0.5,
+          "grundriss_regelmaessig": true,
+          "aufriss_regelmaessig": true,
+          "beschreibung": "",
+          "geschosse": [
+            {
+              "name": "EG",
+              "h": 3.0,
+              "G_k": 1000.0,
+              "Q_k": 0.0,
+              "psi_2": 0.3
+            }
+          ],
+          "waende": [
+            {
+              "name": "Wand 1",
+              "analyse": "",
+              "lage": "0",
+              "n": 1,
+              "eta_EI": 0.5
+            }
+          ]
+        }
+      ],
+      "skripte": [],
+      "sandboxen": {},
+      "vergeben": {
+        "b": 1,
+        "s": 1,
+        "st": 1,
+        "q": 7,
+        "a": 3,
+        "r": 2,
+        "u": 1,
+        "e": 2,
+        "d": 8,
+        "g": 5,
+        "w": 3,
+        "t": 4,
+        "h": 3
+      }
+    }
+  ]
+}

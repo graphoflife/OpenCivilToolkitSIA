@@ -253,6 +253,20 @@ class MaterialEintrag(Beschreibung):
     def ist_normsorte(self) -> bool:
         return not self.eigenstaendig
 
+    @staticmethod
+    def wortschatz() -> Dict[str, Dict[str, Any]]:
+        """
+        Was die Felder eines Materials in einer Datei nennen, je Materialart:
+        die Namen der Sorten und je Kennwert, den eine Abweichung oder
+        Ueberschreibung nennt, seine Einheit -- fuer die Form der Datei
+        (:func:`~opencivil.projekt.lesen.dateiform`). Hiesse ein Kennwert
+        anders, ginge eine alte Abweichung nicht mehr auf.
+        """
+        kennwerte = {art: {v.kurzname: v.einheit.name for v in m.vorlagen}
+                     for art, m in MATERIALARTEN.items()}
+        return {"sorte": {art: list(m.sorten) for art, m in MATERIALARTEN.items()},
+                "abweichungen": kennwerte, "ueberschreibungen": kennwerte}
+
     def sorte_pruefen(self) -> None:
         """
         Die Sorte -- schon beim Oeffnen: aus ihr kommen die Kennwerte, ohne

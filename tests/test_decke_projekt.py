@@ -15,6 +15,7 @@ from opencivil.projekt.aufbau.decke import modell_von
 from opencivil.projekt.decke import DeckenplatteEintrag
 from opencivil.projekt.lesen import feldangaben
 from opencivil.web import dienst
+from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
 
 
@@ -102,8 +103,10 @@ class TestBeschreibung(unittest.TestCase):
         alt["diagramme"][-1]["schnitt"] = "U1"
         alt["vergeben"]["U"] = 3
         del alt["vergeben"]["T"]
-        gelesen = Projekt.aus_dict(roh)
+        gelesen, saetze = alt_oeffnen(roh)
         self.assertEqual(Projekt.aus_dict(gelesen.als_dict()), gelesen)
+        self.assertEqual(saetze, ["Projekt 'Decke', Decke 'Zwei Felder': die Unterzüge heissen jetzt "
+                                  "Träger – U1 wird T1."])
         neu = gelesen.decken[0]
         self.assertEqual([t.kennung for t in neu.traeger], ["T1"])
         self.assertEqual(neu.diagramme[-1].schnitt, "T1")
@@ -117,8 +120,11 @@ class TestBeschreibung(unittest.TestCase):
         alt["unterzuege"] = alt.pop("traeger")
         alt["unterzuege"][0]["kennung"] = "U1"
         alt["zonen"][0]["kennung"] = "T1"
-        neu = Projekt.aus_dict(roh).decken[0]
+        gelesen, saetze = alt_oeffnen(roh)
+        neu = gelesen.decken[0]
         self.assertEqual(([t.kennung for t in neu.traeger], [z.kennung for z in neu.zonen]), (["U1"], ["T1"]))
+        self.assertEqual(saetze, ["Projekt 'Decke', Decke 'Zwei Felder': die Unterzüge heissen jetzt "
+                                  "Träger."])
 
     def test_neu_hat_die_lastfaelle_eines_frischen_balkensystems_ohne_gzg(self):
         """

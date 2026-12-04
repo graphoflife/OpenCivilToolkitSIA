@@ -20,6 +20,7 @@ daten/
 
 # Ist-Fassung eines abweichenden Berichts, zum Ansehen neben der Soll-Fassung.
 tests/schnappschuss/*.ist
+tests/datenfassungen/*.ist
 
 # Wie lange jede Testdatei zuletzt brauchte -- nur für die Reihenfolge in tests/alle.py.
 tests/.dauern.json

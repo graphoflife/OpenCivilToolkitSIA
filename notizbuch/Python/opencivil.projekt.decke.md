@@ -1,5 +1,5 @@
 ---
-erzeugt: a51248f83f52
+erzeugt: 90771e52e1cd
 art: modul
 tags: [modul]
 ---
@@ -465,5 +465,6 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.decke]]
 - [[opencivil.projekt.beispiele]]
+- [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

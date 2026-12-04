@@ -57,6 +57,7 @@ from opencivil.querschnitt.spannglieder import (
 from opencivil.querschnitt.werkstoffgesetz import Spannstahlgesetz
 from opencivil.web import api, dienst
 from tests import unfertig
+from tests.frueher import alt_oeffnen
 
 F_PD = 1600e6 / 1.15
 SIGMA_PINF = 0.85 * 0.70 * 1860e6
@@ -628,17 +629,20 @@ class TestEintrag(unittest.TestCase):
 class TestVonFrueher(unittest.TestCase):
     """
     Eine Datei von vor 2026-11-27, mit den Spannungen σ_p0 und σ_p∞ in N/mm²
-    statt der Faktoren, öffnet sich und rechnet wie zuvor
-    (opencivil.projekt.frueher).
+    statt der Faktoren, öffnet sich und rechnet wie zuvor -- durch den
+    Übergang 0 → 1 (opencivil.projekt.frueher).
     """
 
     def alt(self, sigma_p0, sigma_pinf, **spannstahl) -> Projekt:
+        return self.alt_mit_saetzen(sigma_p0, sigma_pinf, **spannstahl)[0]
+
+    def alt_mit_saetzen(self, sigma_p0, sigma_pinf, **spannstahl):
         roh = copy.deepcopy(projekt().als_dict())
         next(m for m in roh["materialien"] if m["kennung"] == "sp1").update(spannstahl)
         g = roh["querschnittsanalysen"][0]["spannglieder"][0]
         del g["anteil_p0"], g["anteil_pinf"]
         g["sigma_p0"], g["sigma_pinf"] = sigma_p0, sigma_pinf
-        return Projekt.aus_dict(roh)
+        return alt_oeffnen(roh)
 
     def spannungen(self, p: Projekt):
         e = p.rechnen()
@@ -646,15 +650,23 @@ class TestVonFrueher(unittest.TestCase):
                      for k in ("sigma_p0", "sigma_pinf"))
 
     def test_leer_wird_die_vorgabe(self):
-        g = self.alt(None, None).querschnittsanalysen[0].spannglieder[0]
+        """Ohne einen Satz: an der Vorgabe hat sich nichts geändert."""
+        p, saetze = self.alt_mit_saetzen(None, None)
+        g = p.querschnittsanalysen[0].spannglieder[0]
         self.assertEqual((g.anteil_p0, g.anteil_pinf), (ANTEIL_SPANNEN, ANTEIL_NACH_VERLUSTEN))
+        self.assertEqual(saetze, [])
 
     def test_eine_zahl_wird_ihr_faktor(self):
         """1350 und 1100 N/mm² bei f_pk = 1860: k_p0 = 0.7258…, dieselben Spannungen."""
-        p = self.alt(1350.0, 1100.0)
+        p, saetze = self.alt_mit_saetzen(1350.0, 1100.0)
         self.assertAlmostEqual(p.querschnittsanalysen[0].spannglieder[0].anteil_p0, 1350.0 / 1860.0)
         for ist, soll in zip(self.spannungen(p), (1350.0, 1100.0)):
             self.assertAlmostEqual(ist, soll)
+        name = p.querschnittsanalysen[0].name
+        self.assertEqual(saetze, [
+            f"Projekt '{p.name}', Querschnittsanalyse '{name}', Spannglied 1: statt σ_p0 = 1350 "
+            f"N/mm² gilt jetzt σ_p0/f_pk = 0.725806 und statt σ_p∞ = 1100 N/mm² gilt jetzt "
+            f"σ_p∞/σ_p0 = 0.814815."])
 
     def test_sigma_pinf_allein_misst_sich_an_der_vorgabe(self):
         """Leer war σ_p0 = 0.70 · 1860 = 1302: σ_p∞ = 1000 gibt k_p∞ = 1000/1302."""

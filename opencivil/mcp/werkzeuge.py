@@ -117,12 +117,13 @@ AUSGABE = _text("In diese Datei schreiben, statt den Text zurückzugeben.")
 
 @werkzeug("Projektdatei öffnen",
           "Öffnet eine Projektdatei (eine Mappe mit einem oder mehreren Projekten) wie «Öffnen» "
-          "der Seite: geprüft, mit den Sandboxen, wie gespeichert. Danach ist das erste Projekt "
-          "gewählt; in ihm arbeiten alle anderen Werkzeuge.",
+          "der Seite: geprüft, mit den Sandboxen, wie gespeichert. Eine Datei aus einer älteren "
+          "Fassung bringt es in die heutige Form und sagt, was es dabei angepasst hat. Danach ist "
+          "das erste Projekt gewählt; in ihm arbeiten alle anderen Werkzeuge.",
           pfad=DATEI, verwerfen=VERWERFEN)
 def datei_oeffnen(sitzung: Sitzung, pfad: str, verwerfen: bool = False) -> str:
-    sitzung.oeffnen(pfad, verwerfen=verwerfen)
-    return f"Geöffnet. {ausgabe.ueberblick(sitzung)}"
+    angepasst = sitzung.oeffnen(pfad, verwerfen=verwerfen)
+    return f"Geöffnet. {ausgabe.ueberblick(sitzung)}" + ausgabe.angepasst(angepasst)
 
 
 @werkzeug("Neue Projektdatei",
@@ -136,10 +137,14 @@ def datei_neu(sitzung: Sitzung, verwerfen: bool = False) -> str:
 
 @werkzeug("Projektdatei speichern",
           "Schreibt die Mappe mit allen Projekten und ihren Sandboxen, wie «Speichern» der Seite "
-          "– ohne pfad in die offene Datei.",
+          "– ohne pfad in die offene Datei. Steht dort eine Datei aus einer älteren Fassung, "
+          "bleibt sie als Sicherung daneben.",
           pfad=_text("Wohin – ohne Angabe in die offene Datei."), ueberschreiben=UEBERSCHREIBEN)
 def datei_speichern(sitzung: Sitzung, pfad: str = "", ueberschreiben: bool = False) -> str:
-    return f"Gespeichert: {sitzung.speichern(pfad, ueberschreiben=ueberschreiben)}."
+    ziel, sicherung = sitzung.speichern(pfad, ueberschreiben=ueberschreiben)
+    return f"Gespeichert: {ziel}." + (
+        f" Die Datei, die dort stand, stammt aus einer älteren Fassung; sie bleibt als "
+        f"Sicherung: {sicherung}." if sicherung else "")
 
 
 @werkzeug("Projekte", "Die Projekte der Mappe und welches gewählt ist.", lesend=True)

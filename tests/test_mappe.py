@@ -2,21 +2,25 @@
 Mehrere Projekte in einer Datei -- die Mappe.
 
 Gerechnet wird je Projekt; die Mappe prüft, was zwischen ihnen gilt, und
-liest eine Datei mit einem einzelnen Projekt, wie sie bis 2026-11-20
+öffnet eine Datei mit einem einzelnen Projekt, wie sie bis 2026-11-20
 geschrieben wurde, als Mappe mit diesem einen.
 """
 
 import copy
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.projekt import Mappe, Projekt, ProjektFehler
+from opencivil.projekt.datenfassung import DATENFASSUNG
 from opencivil.web import api, dienst
 
 
 def zwei() -> dict:
     """Das Beispiel und ein neues Projekt «Halle»."""
-    return {"projekte": [Projekt.beispiel().als_dict(), Projekt.neu("Halle").als_dict()]}
+    return Mappe([Projekt.beispiel(), Projekt.neu("Halle")]).als_dict()
 
 
 class TestLesen(unittest.TestCase):
@@ -25,9 +29,11 @@ class TestLesen(unittest.TestCase):
         self.assertEqual(Mappe.aus_dict(roh).als_dict(), roh)
 
     def test_ein_einzelnes_projekt_ist_eine_mappe_mit_ihm(self):
-        """So stehen die Dateien bis 2026-11-20 da -- und die Ablage im Browser."""
+        """So stehen die Dateien bis 2026-11-20 da -- ohne Datenfassung, wie alle bis 2026-12-04."""
         alt = Projekt.beispiel().als_dict()
-        self.assertEqual(Mappe.aus_dict(alt).als_dict(), {"projekte": [alt]})
+        mappe, angepasst = Mappe.oeffnen(alt)
+        self.assertEqual(mappe.als_dict(), {"datenfassung": DATENFASSUNG, "projekte": [alt]})
+        self.assertEqual(angepasst, [])
 
     def test_jedes_projekt_heisst_anders(self):
         roh = zwei()
@@ -44,7 +50,7 @@ class TestLesen(unittest.TestCase):
 
     def test_mindestens_ein_projekt(self):
         with self.assertRaisesRegex(ProjektFehler, "kein Projekt"):
-            Mappe.aus_dict({"projekte": []})
+            Mappe.aus_dict({"datenfassung": DATENFASSUNG, "projekte": []})
 
     def test_ein_fehler_nennt_sein_projekt(self):
         """In jedem Projekt steht vielleicht eine Platte «Decke» -- welche ist gemeint?"""
@@ -64,7 +70,7 @@ class TestLesen(unittest.TestCase):
         with self.assertRaisesRegex(ProjektFehler, "'auswahl'"):
             Mappe.aus_dict(roh)
         with self.assertRaisesRegex(ProjektFehler, "Liste"):
-            Mappe.aus_dict({"projekte": {"name": "Halle"}})
+            Mappe.aus_dict({"datenfassung": DATENFASSUNG, "projekte": {"name": "Halle"}})
 
     def test_pruefen_wie_beim_lesen(self):
         """Was in Python gebaut ist, geht durch dieselbe Prüfung."""
@@ -97,6 +103,38 @@ class TestNeuesProjekt(unittest.TestCase):
         projekt = Projekt.neu()
         projekt.sandboxen_anlegen()
         self.assertEqual(api.katalog()["neu"]["projekte"], projekt.als_dict())
+
+
+class TestProjektdatei(unittest.TestCase):
+    """``Projekt.speichern`` und ``Projekt.laden``: eine Mappe mit einem Projekt."""
+
+    def setUp(self):
+        ordner = tempfile.TemporaryDirectory()
+        self.addCleanup(ordner.cleanup)
+        self.datei = Path(ordner.name) / "halle.json"
+
+    def test_hin_und_zurueck(self):
+        projekt = Projekt.beispiel()
+        projekt.speichern(self.datei)
+        self.assertEqual(json.loads(self.datei.read_text(encoding="utf-8"))["datenfassung"],
+                         DATENFASSUNG)
+        self.assertEqual(Projekt.laden(self.datei), projekt)
+
+    def test_was_nicht_aufginge_wird_nicht_gespeichert(self):
+        with self.assertRaisesRegex(ProjektFehler, "braucht einen Namen"):
+            Projekt.neu(" ").speichern(self.datei)
+        self.assertFalse(self.datei.exists())
+
+    def test_eine_aeltere_sagt_was_angepasst_ist(self):
+        """Ein Pfahl ohne den Schalter für η_a, wie vor dem 2026-11-27: eine Warnung sagt es."""
+        alt = Projekt.neu("Halle")
+        alt.pfahl("P", stahl="")
+        roh = alt.als_dict()
+        del roh["pfaehle"][0]["umrechnung"]
+        self.datei.write_text(json.dumps(roh), encoding="utf-8")
+        with self.assertWarnsRegex(UserWarning, "stammt aus einer älteren Fassung; beim Öffnen "
+                                                "angepasst:\n- Projekt 'Halle', Pfahl 'P': η_a"):
+            Projekt.laden(self.datei)
 
 
 class TestDienst(unittest.TestCase):
