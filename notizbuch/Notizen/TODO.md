@@ -21,10 +21,16 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 - [x] 2 Fassungen und Freigabe (`opencivil/fassung.py`, Zweig `freigabe`,
       `.github/workflows/freigabe.yml`)
 - [x] 3 Die App für Linux (`opencivil/programm/`, Python mitgeliefert,
-      `werkzeug/paket.py --linux`)
+      `werkzeug/paket.py`)
 - [x] 4 Updates von GitHub (`opencivil/programm/aktualisieren.py`,
       `freigaben.py`)
 - [ ] 5 Windows und Mac → **Fassung 1.0**
+  - [x] das Python je System, erlaubt und geprüft
+  - [x] das Programm unter Windows und auf dem Mac
+  - [x] die Pakete je System, mit Zeichen und LIESMICH
+        (`werkzeug/paket.py --alle`)
+  - [ ] geprüft auf den Rechnern von GitHub (`freigabe.yml`)
+  - [ ] Anleitung und Notizbuch nachgeführt
 - [ ] 6 Sprachen: Gerüst und Lexikon
 - [ ] 7 Oberfläche und Meldungen in vier Sprachen
 - [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.1**

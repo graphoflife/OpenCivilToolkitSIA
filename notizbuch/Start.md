@@ -5,12 +5,9 @@ Obsidian liest ihn als Tresor, und GitHub zeigt die Dateien als Text.
 
 ## Installieren
 
-- [[Installation#Linux|Linux]] – das Programm: auspacken und starten, Python
+- [[Installation#Linux|Linux]], [[Installation#Windows|Windows]] und
+  [[Installation#macOS|macOS]] – das Programm: auspacken und starten, Python
   ist dabei.
-- [[Installation#Windows|Windows]] – noch ohne Programm: im Browser oder aus
-  dem Quellcode.
-- [[Installation#macOS|macOS]] – noch ohne Programm: im Browser oder aus dem
-  Quellcode.
 
 [[Installation#Im Browser|Im Browser]] rechnet das Werkzeug auf jedem System,
 ohne Installation. Auf dem eigenen Rechner – als Programm oder aus dem
@@ -20,8 +17,8 @@ Entfernen: [[Installation]].
 ## Was wo steht
 
 - **Anleitungen**
-  - [[Installation]] – im Browser, als Programm für Linux oder aus dem
-    Quellcode, je System Schritt für Schritt.
+  - [[Installation]] – im Browser, als Programm für Linux, Windows und
+    macOS oder aus dem Quellcode, je System Schritt für Schritt.
   - [[KI-Agenten]] – Schritt für Schritt: eine KI über MCP mit dem Werkzeug
     arbeiten lassen, in Claude Code, der Claude-App oder einem anderen
     Programm.

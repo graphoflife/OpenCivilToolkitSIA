@@ -16,6 +16,7 @@ from unittest import mock
 
 from opencivil import fassung
 from opencivil.mcp import server
+from opencivil.programm import paketordner
 from opencivil.projekt.datenfassung import DATENFASSUNG
 from opencivil.web import bruecke
 from tests.skripte import skript
@@ -313,9 +314,10 @@ class TestAblauf(unittest.TestCase):
         for was in re.findall(r"werkzeug/freigabe\.py (\w+)", self.freigabe):
             with self.subTest(was=was):
                 self.assertIn(was, ("pruefen", "titel", "notizen"))
-        paket = skript("paket")
-        for datei in (paket.ZIP, paket.LINUX, paket.SUMMEN):
+        linux = skript("paket").systempaket.SYSTEME["linux-x86_64"]
+        for datei in (paketordner.ZIP, linux.datei, paketordner.SUMMEN):
             self.assertIn(f"paket/{datei}", self.freigabe)
+        self.assertIn(f"--system {linux.schluessel}", self.freigabe)
         # Das Python des Pakets kommt vor den Tests: dann prüfen auch sie das Paket.
         self.assertLess(self.freigabe.index("werkzeug/laufzeit.py holen"),
                         self.freigabe.index("python3 -m tests.alle"))

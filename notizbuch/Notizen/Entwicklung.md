@@ -7,6 +7,60 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-04 · Windows und Mac: das Programm und die Pakete
+
+Schritt 5 des Plans, ohne Windows und ohne Mac auf diesem Rechner: was nur
+dort geht, prüfen die Rechner von GitHub (Plan, Antwort 3).
+
+- **Das Python je System,** je Datei vom Benutzer erlaubt und mit fester
+  Prüfsumme (`werkzeug/laufzeit.py`): unter Windows das eingebettete
+  Python von python.org – vom Herausgeber signiert, das gibt weniger
+  Warnungen –, auf dem Mac python-build-standalone für Apple-Chip und
+  Intel. Überall 3.14.10: das Programm ist auf jedem System dasselbe Zip,
+  also braucht es überall dieselbe Hauptfassung
+  (`paketinhalt.python_kurz`).
+- **Das Programm kennt drei Systeme** (`opencivil/programm/system.py`):
+  - Ordner nach der Regel des Systems (`pfade.py`): unter Windows die
+    Einstellungen in `%APPDATA%`, die mit dem Benutzer wandern, der
+    Zustand in `%LOCALAPPDATA%`; auf dem Mac beides in
+    `~/Library/Application Support/OpenCivil`.
+  - Die Sperre einer Fassung liegt neben ihr, `programm/.sperre-<Fassung>`,
+    nicht mehr in ihr: Windows benennt keinen Ordner um, in dem eine Datei
+    offen ist. Windows sperrt nur Bytes, je eines für einen: jeder
+    Prozess hält ein eigenes, wer weglegt, alle.
+  - Ins Menü: unter Windows eine Verknüpfung im Startmenü, auf dem Mac ein
+    Programm im Ordner «Programme» des Benutzers (`menue.py`).
+  - Claude Desktop startet unter Windows das Python des Pakets selbst,
+    nicht den Starter `.cmd`: der bräuchte eine Konsole.
+  - Was ein Browser als «aus dem Internet» markiert, verliert die Marke
+    beim ersten Start: sonst prüfte das System jede Bibliothek des Python
+    einzeln und hielte jede an.
+- **Je System ein Paket** (`werkzeug/paket.py --alle`, das Ganze in
+  `werkzeug/systempaket.py`): für Linux ein tar.gz, für Windows und den
+  Mac ein Zip – beide packen das System selbst aus. Ein Zip kennt keine
+  Verknüpfung, die überall ankäme: auf dem Mac wird das Python darin zur
+  Datei. Die Starter haben unter Windows dessen Zeilenenden.
+  Programm 6.7 MB, die Pakete 32–36 MB.
+- **Das Zeichen** für Startmenü und Dock entsteht beim Packen aus
+  `web/favicon.svg`, als `.ico` und `.icns` (`werkzeug/zeichen.py`): ohne
+  fremdes Paket gezeichnet, mit geglätteten Kanten. Es zeichnet nur, was
+  das Zeichen braucht, und bricht bei allem anderen ab – ein Bild, das
+  still anders aussähe als die Seite, gibt es nicht.
+- **Das LIESMICH** jedes Pakets ist der Abschnitt seines Systems in der
+  Anleitung «Installation», dazu «Auf jedem System» (`werkzeug/liesmich.py`):
+  was für alle gilt, steht einmal.
+- **Byte für Byte gleich** bleibt jedes Paket. Die Pakete packt zlib auf
+  Stufe 6 statt 9: 4 statt 10 Sekunden, für ein halbes Prozent Grösse.
+- **Die Probe** (`werkzeug/paketprobe.py`) packt ein Paket nur auf seinem
+  System aus und startet es in einem leeren Benutzerordner: das Python,
+  der Doppelklick, der Eintrag im Menü, der Zugang für MCP, wie Claude
+  ihn startet. Die Einstellungen von Claude erfindet sie und prüft, dass
+  das Programm sie nur ergänzt und vorher daneben legt. Auf einem anderen
+  System sagt sie, wo das Paket startet, statt still nichts zu prüfen. Die
+  Tests je Paket stehen in eigenen Dateien und laufen gleichzeitig.
+
+---
+
 ## 2026-12-04 · Updates von GitHub
 
 Schritt 4 des Plans: das Programm holt neue Fassungen von GitHub, auf

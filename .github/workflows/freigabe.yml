@@ -64,7 +64,7 @@ jobs:
         run: python3 -m tests.alle
 
       - name: Das Programm und das Paket für Linux packen und ausgepackt starten
-        run: python3 werkzeug/paket.py --ziel paket --linux --pruefen
+        run: python3 werkzeug/paket.py --ziel paket --system linux-x86_64 --pruefen
 
       - name: Die Freigabe auf GitHub
         if: startsWith(github.ref_name, 'v')
