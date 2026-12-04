@@ -12,10 +12,18 @@ Kern, die Oberfläche, das Notizbuch für Formelsammlung und Dokumentation,
 die Lizenz. Je Datei, wie Git sie kennt: was ``.gitignore`` ausnimmt --
 Protokolle, Berichte, was Python ablegt --, kommt nicht hinein, auch wenn
 es daliegt. Nicht hinein kommen die Tests und die Werkzeuge und die
-Arbeitsdateien von Obsidian (:data:`OHNE`). Pyodide und das Paket der
-Kernquellen kommen mit: die App «Python» rechnet immer im Browser, auch
-neben dem lokalen Server (``web/js/konsole.js``). Alles liegt im Zip in
-einem Ordner, :data:`OBEN`.
+Arbeitsdateien von Obsidian (:data:`OHNE`). Alles liegt im Zip in einem
+Ordner, :data:`OBEN`, dazu ``fassung.json``: was diese Fassung braucht
+(:func:`braucht`).
+
+DAS ZIP IST DAS UPDATE:
+Pyodide kommt nicht ins Zip, nur ins ganze Paket, wie das Python (Benutzer,
+2026-12-04): es ist 21 von 29 MB der Oberfläche und ändert sich selten. Das
+Paket der Kernquellen kommt mit -- die App «Python» rechnet immer im
+Browser, auch neben dem lokalen Server (``web/js/konsole.js``), mit dem
+Pyodide des Pakets. Was ein Update holt, ist darum etwa 5 MB gross;
+braucht eine Fassung ein anderes Pyodide oder Python, sagt es
+``fassung.json``, und es braucht das ganze Paket neu.
 
 BYTE FÜR BYTE GLEICH:
 Dieselben Dateien geben dasselbe Zip: sortiert, mit fester Zeit und
@@ -34,13 +42,16 @@ fällt es hier auf und nicht erst bei dem, der es geladen hat.
 
 DAS PAKET FÜR LINUX:
 Alles, was es auf einem Rechner ohne Python braucht, in einem Ordner
-:data:`OBEN` (:func:`packen_linux`): die Starter ``OpenCivil`` und
-``opencivil-mcp`` und ``start.py``, das sie aufrufen, aus ``werkzeug/linux/``;
-``LIESMICH.txt``, der Abschnitt «Linux» der Anleitung im Notizbuch
-(:mod:`liesmich`); das Python aus dem geprüften Archiv im Vorrat
-(:mod:`laufzeit`), ohne was das Programm nie braucht (:data:`WEG`); das
-Programm wie im Zip unter ``programm/``. Fehlt das Python im Vorrat, sagt
-der Fehler, wie man es holt -- geladen wird hier nichts. Byte für Byte
+:data:`OBEN` (:func:`packen_linux`), so aufgebaut, wie
+:mod:`opencivil.programm.paketordner` es beschreibt: die Starter
+``OpenCivil`` und ``opencivil-mcp`` und ``start.py``, das sie aufrufen, aus
+``werkzeug/linux/``; ``LIESMICH.txt``, der Abschnitt «Linux» der Anleitung
+im Notizbuch (:mod:`liesmich`); das Zeichen für das Menü; das Python aus
+dem geprüften Archiv im Vorrat (:mod:`laufzeit`), ohne was das Programm nie
+braucht (:data:`WEG`); Pyodide unter ``pyodide/``; das Programm wie im Zip
+unter ``programm/<Fassung>/``; ``paket.json``, was es mitbringt
+(:func:`mitgebracht`). Fehlt das Python im Vorrat, sagt der Fehler, wie man
+es holt -- geladen wird hier nichts. Byte für Byte
 gleich wie das Zip: sortiert, mit fester Zeit, Besitzer 0, festen Rechten,
 gzip ohne Namen und Zeit. ``--pruefen`` packt es in einem leeren Ordner aus
 und startet die Starter, wie ein Benutzer: das Programm ohne Fenster in
@@ -85,7 +96,9 @@ sys.path.append(str(WURZEL / "werkzeug"))
 import laufzeit  # noqa: E402 -- erst nach dem Pfad
 import liesmich  # noqa: E402
 from opencivil import fassung  # noqa: E402
-from opencivil.programm import einrichtung  # noqa: E402
+from opencivil.programm import NAME, einrichtung, paketordner  # noqa: E402
+from opencivil.projekt.datenfassung import DATENFASSUNG  # noqa: E402
+from opencivil.web.bruecke import fremdmarke  # noqa: E402
 
 #: Was ins Paket kommt, vom Projektverzeichnis aus: ganze Ordner und einzelne Dateien.
 INHALT = ("opencivil", "web", "notizbuch", "index.html", "start_ui.py", ".mcp.json",
@@ -93,6 +106,9 @@ INHALT = ("opencivil", "web", "notizbuch", "index.html", "start_ui.py", ".mcp.js
 
 #: Was in diesen Ordnern nicht hineinkommt: die Einstellungen von Obsidian.
 OHNE = ("notizbuch/.obsidian/",)
+
+#: Wo Pyodide im Repo liegt: es kommt nur ins ganze Paket, nicht ins Zip.
+PYODIDE = f"{paketordner.PYODIDE_ADRESSE}/"
 
 #: Wie Zip und Prüfsummen heissen, und der Ordner, in dem im Zip alles liegt.
 ZIP = "OpenCivil-Programm.zip"
@@ -108,9 +124,9 @@ SYSTEM = "linux-x86_64"
 
 #: Woher Starter und ``start.py`` des Pakets kommen; die Starter sind
 #: ausführbar. Wie sie heissen und wo das Programm neben ihnen liegt, weiss das
-#: Programm selbst: daran erkennt es sein Paket (:func:`einrichtung.paket`).
+#: Programm selbst: daran erkennt es sein Paket (:func:`paketordner.paket`).
 LINUX_DATEIEN = WURZEL / "werkzeug" / "linux"
-STARTER = (einrichtung.STARTER, einrichtung.MCP_STARTER)
+STARTER = (paketordner.STARTER, paketordner.MCP_STARTER)
 
 #: Die Zeit jeder Datei im Paket für Linux: dieselbe wie im Zip, 1980-01-01.
 TAR_ZEIT = 315532800
@@ -159,17 +175,49 @@ def dateien(wurzel: Path = WURZEL) -> List[str]:
                    if d and not d.startswith(OHNE) and (wurzel / d).is_file()})
 
 
+def programm(wurzel: Path = WURZEL) -> Dict[str, bytes]:
+    """
+    Das Programm, wie es ins Zip und unter ``programm/<Fassung>/`` ins Paket
+    kommt: die :func:`dateien` ohne Pyodide, dazu ``fassung.json``
+    (:func:`braucht`) -- Pfad -> Inhalt, sortiert.
+    """
+    inhalt = {name: (wurzel / name).read_bytes() for name in dateien(wurzel)
+              if not name.startswith(PYODIDE)}
+    inhalt[paketordner.BRAUCHT] = _json(braucht(wurzel))
+    return dict(sorted(inhalt.items()))
+
+
+def braucht(wurzel: Path = WURZEL) -> Dict[str, Any]:
+    """
+    Was die Fassung braucht (:data:`paketordner.BRAUCHT`): ihre Nummer und
+    Datenfassung, die Hauptfassung des Python und die Marke des Pyodide, mit
+    denen sie geprüft ist.
+    """
+    return {"fassung": paketordner.ordnername(fassung.FASSUNG), "datenfassung": DATENFASSUNG,
+            "python": _KURZ, "pyodide": fremdmarke(wurzel / PYODIDE)}
+
+
+def mitgebracht(wurzel: Path = WURZEL) -> Dict[str, Any]:
+    """Was das Paket mitbringt (:data:`paketordner.MITGEBRACHT`): System, Python und Pyodide."""
+    return {"system": SYSTEM, "python": laufzeit.laufzeit(SYSTEM).python,
+            "pyodide": fremdmarke(wurzel / PYODIDE)}
+
+
+def _json(daten: Dict[str, Any]) -> bytes:
+    return (json.dumps(daten, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
 def packen(ziel: Path, wurzel: Path = WURZEL) -> Path:
     """Schreibt :data:`ZIP` und :data:`SUMMEN` nach ``ziel`` und gibt das Zip zurück."""
     ziel.mkdir(parents=True, exist_ok=True)
     zip_pfad = ziel / ZIP
     with zipfile.ZipFile(zip_pfad, "w") as archiv:
-        for name in dateien(wurzel):
+        for name, inhalt in programm(wurzel).items():
             info = zipfile.ZipInfo(f"{OBEN}/{name}", ZEIT)
             info.create_system = 3                # Unix: dann gelten die Rechte darunter
             info.external_attr = 0o100644 << 16
             info.compress_type = zipfile.ZIP_DEFLATED
-            archiv.writestr(info, (wurzel / name).read_bytes(), compresslevel=9)
+            archiv.writestr(info, inhalt, compresslevel=9)
     summen(ziel)
     return zip_pfad
 
@@ -204,10 +252,22 @@ def pruefen(zip_pfad: Path) -> List[str]:
             if fremd:
                 raise PaketFehler(f"Im Zip liegt etwas ausserhalb von «{OBEN}/»: {fremd[0]}.")
             archiv.extractall(ordner)
-        programm = Path(ordner) / OBEN
-        geprueft += _oberflaeche(programm)
-        geprueft += _mcp([sys.executable, "-E", "-s", "-m", "opencivil.mcp"], programm)
+        ausgepackt = Path(ordner) / OBEN
+        geprueft.append(_braucht_pruefen(ausgepackt))
+        geprueft += _oberflaeche(ausgepackt)
+        geprueft += _mcp([sys.executable, "-E", "-s", "-m", "opencivil.mcp"], ausgepackt)
     return geprueft
+
+
+def _braucht_pruefen(ausgepackt: Path) -> str:
+    """Das ausgepackte Programm sagt, was es braucht -- wie beim Packen -- und bringt kein Pyodide mit."""
+    gelesen = paketordner.lesen(ausgepackt / paketordner.BRAUCHT)
+    if gelesen != braucht():
+        raise PaketFehler(f"{paketordner.BRAUCHT} sagt {gelesen}, erwartet ist {braucht()}.")
+    if (ausgepackt / PYODIDE).exists():
+        raise PaketFehler(f"Im Programm liegt {PYODIDE} – das kommt nur mit dem ganzen Paket.")
+    return (f"Das Programm ist Fassung {gelesen['fassung']}, ohne Pyodide, und braucht Python "
+            f"{gelesen['python']}.")
 
 
 def _summe_pruefen(pfad: Path) -> str:
@@ -246,7 +306,7 @@ def _oberflaeche(programm: Path) -> List[str]:
         try:
             basis = _warten(server, protokoll)
             try:
-                return [_fragen(basis)]
+                return [_fragen(basis, ohne=PYODIDE)]
             except (PaketFehler, OSError, ValueError, KeyError, IndexError) as fehler:
                 raise PaketFehler(f"Die Oberfläche antwortet nicht wie erwartet: {fehler}\n"
                                   f"Sie schrieb:\n{_gelesen(protokoll)}") from None
@@ -259,8 +319,11 @@ def _oberflaeche(programm: Path) -> List[str]:
                 server.wait()
 
 
-def _fragen(basis: str) -> str:
-    """Die Seite mit ihrer Fassung, jede Datei, die sie zum Starten braucht, das Beispiel gerechnet."""
+def _fragen(basis: str, ohne: str = "") -> str:
+    """
+    Die Seite mit ihrer Fassung, jede Datei, die sie zum Starten braucht --
+    ausser denen unter ``ohne`` --, das Beispiel gerechnet.
+    """
     from opencivil.web import bruecke
 
     if b"url=web/" not in _holen(basis):
@@ -269,8 +332,10 @@ def _fragen(basis: str) -> str:
     if vorlage.encode("utf-8") not in _holen(urllib.parse.urljoin(basis, "web/")):
         raise PaketFehler("Die Oberfläche trägt nicht die Fassung des Kerns.")
     vorrat = bruecke.vorrat()
-    noetig = [*vorrat["seiten"], *vorrat["dateien"],
-              *(datei for ordner in vorrat["fremd"].values() for datei in ordner["dateien"])]
+    noetig = [pfad for pfad in [*vorrat["seiten"], *vorrat["dateien"],
+                                *(datei for ordner in vorrat["fremd"].values()
+                                  for datei in ordner["dateien"])]
+              if not (ohne and pfad.startswith(ohne))]
     for pfad in noetig:
         _holen(urllib.parse.urljoin(basis, pfad))
     mappe = json.loads(_holen(urllib.parse.urljoin(basis, "api/beispiel")))["mappe"]
@@ -372,11 +437,18 @@ def packen_linux(ziel: Path, wurzel: Path = WURZEL, vorrat: Optional[Path] = Non
     eintraege: Dict[str, Eintrag] = {f"python/{name}": eintrag
                                      for name, eintrag in _python(archiv)}
     for name in dateien(wurzel):
-        eintraege[f"{einrichtung.PROGRAMM}/{name}"] = (0o644, (wurzel / name).read_bytes(), "")
+        if name.startswith(PYODIDE):
+            eintraege[f"{paketordner.PYODIDE}/{name[len(PYODIDE):]}"] = (
+                0o644, (wurzel / name).read_bytes(), "")
+    fassungsordner = f"{paketordner.PROGRAMM}/{paketordner.ordnername(fassung.FASSUNG)}"
+    for name, inhalt in programm(wurzel).items():
+        eintraege[f"{fassungsordner}/{name}"] = (0o644, inhalt, "")
     for name in (*STARTER, "start.py"):
         eintraege[name] = (0o755 if name in STARTER else 0o644,
                            (LINUX_DATEIEN / name).read_bytes(), "")
     eintraege["LIESMICH.txt"] = (0o644, _liesmich(wurzel, "Linux", python).encode("utf-8"), "")
+    eintraege[paketordner.ZEICHEN] = (0o644, (wurzel / "web" / "favicon.svg").read_bytes(), "")
+    eintraege[paketordner.MITGEBRACHT] = (0o644, _json(mitgebracht(wurzel)), "")
 
     ziel.mkdir(parents=True, exist_ok=True)
     pfad = ziel / LINUX
@@ -427,11 +499,10 @@ def _liesmich(wurzel: Path, system: str, python: str) -> str:
     Notizbuch (:mod:`liesmich`), am Ende, welches Python im Paket ist.
     """
     schluss = (f"Python {python} stammt aus python-build-standalone (Astral), ohne pip,\n"
-               f"Tk und die Dateien zum Bauen. Die Lizenz des Werkzeugs: "
-               f"{einrichtung.PROGRAMM}/LICENSE.")
+               f"Tk und die Dateien zum Bauen. Die Lizenz des Werkzeugs steht in der Datei\n"
+               f"LICENSE jeder Fassung unter {paketordner.PROGRAMM}/.")
     try:
-        return liesmich.als_text(liesmich.lesen(wurzel), system, f"{einrichtung.NAME} für {system}",
-                                 schluss)
+        return liesmich.als_text(liesmich.lesen(wurzel), system, f"{NAME} für {system}", schluss)
     except liesmich.LiesmichFehler as fehler:
         raise PaketFehler(str(fehler)) from None
 
@@ -487,7 +558,7 @@ def pruefen_linux(tar_pfad: Path) -> List[str]:
                         ("XDG_DATA_HOME", ".local/share"), ("XDG_CACHE_HOME", ".cache"))}}
         geprueft.append(_python_im_paket(paket, umgebung))
         geprueft += _programm(paket, heim, umgebung)
-        geprueft += _mcp([str(paket / einrichtung.MCP_STARTER)], heim, umgebung)
+        geprueft += _mcp([str(paket / paketordner.MCP_STARTER)], heim, umgebung)
     return geprueft
 
 
@@ -513,7 +584,7 @@ def _programm(paket: Path, heim: Path, umgebung: dict) -> List[str]:
     protokoll = heim / "programm.txt"
     with open(protokoll, "wb") as ausgabe:
         prozess = subprocess.Popen(
-            [str(paket / einrichtung.STARTER), "--kein-fenster", "--port", str(_freier_port())],
+            [str(paket / paketordner.STARTER), "--kein-fenster", "--port", str(_freier_port())],
             cwd=heim, env=umgebung, stdout=ausgabe, stderr=subprocess.STDOUT)
     try:
         basis = _warten(prozess, protokoll)
@@ -533,7 +604,7 @@ def _programm(paket: Path, heim: Path, umgebung: dict) -> List[str]:
             raise PaketFehler(f"Das Programm erkennt sein Paket nicht: es nennt "
                               f"{eingerichtet.get('paket')}, nicht {paket.resolve()}.")
         menue = heim / ".local" / "share" / "applications" / einrichtung.MENUEDATEI
-        starter = f"TryExec={paket.resolve() / einrichtung.STARTER}\n"
+        starter = f"TryExec={paket.resolve() / paketordner.STARTER}\n"
         if starter not in (menue.read_text(encoding="utf-8") if menue.is_file() else ""):
             raise PaketFehler(f"Im Menü steht kein Eintrag für {paket.resolve()}: {menue}.")
         prozess.send_signal(signal.SIGTERM)

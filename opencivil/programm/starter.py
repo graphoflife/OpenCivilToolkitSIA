@@ -50,7 +50,8 @@ from typing import Any, BinaryIO, Optional, Sequence
 from opencivil.programm import NAME, fenster, pfade
 from opencivil.programm.anwesenheit import Anwesenheit, seite_von
 from opencivil.programm.arbeitsstand import DATEINAME, Arbeitsstand
-from opencivil.programm.einrichtung import Einrichtung, paket
+from opencivil.programm.einrichtung import Einrichtung
+from opencivil.programm.paketordner import PYODIDE, PYODIDE_ADRESSE, paket
 from opencivil.web.dienst import Antwort
 from opencivil.web.server import bericht_mit_pdf, binden
 from opencivil.web.umschlag import fehlerdaten
@@ -92,8 +93,9 @@ class Programm:
     hinschaut, und was es in ``dokumente`` ablegt -- ohne einen eigenen
     Ordner im Ordner des Benutzers fuer seine Dokumente. Was es im Menue und
     in Claude einrichtet, sagt ``einrichtung``; fehlt sie, nimmt es die
-    seines Pakets (:func:`~opencivil.programm.einrichtung.paket`) -- aus dem
-    Quellcode richtet es nichts ein.
+    seines Pakets (:func:`~opencivil.programm.paketordner.paket`) -- aus dem
+    Quellcode richtet es nichts ein. Pyodide liegt im Paket neben den
+    Fassungen des Programms, nicht in ihnen: der Server liefert es von dort.
     """
 
     def __init__(self, port: int, anwesenheit: Optional[Anwesenheit] = None,
@@ -102,7 +104,8 @@ class Programm:
         self.anwesenheit = anwesenheit or Anwesenheit()
         self.dokumente = dokumente or pfade.dokumente()
         self.arbeitsstand = Arbeitsstand(self.dokumente / DATEINAME)
-        if einrichtung is None and (ordner := paket()) is not None:
+        ordner = paket()
+        if einrichtung is None and ordner is not None:
             einrichtung = Einrichtung.fuer(ordner)
         self.einrichtung = einrichtung
         wege = {
@@ -118,7 +121,8 @@ class Programm:
         if einrichtung:
             wege[("GET", "/programm/einrichtung")] = einrichtung.zeigen
             wege[("POST", "/programm/einrichtung")] = einrichtung.aendern
-        self.server = binden(port, wege=wege)
+        self.server = binden(port, wege=wege, ordner={PYODIDE_ADRESSE: ordner / PYODIDE}
+                             if ordner is not None else None)
         self.adresse = f"http://127.0.0.1:{self.server.server_address[1]}/"
 
     # -- Wege ---------------------------------------------------------------

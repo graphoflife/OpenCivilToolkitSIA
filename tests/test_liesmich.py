@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from opencivil.programm import arbeitsstand, einrichtung, pfade, starter
+from opencivil.programm import arbeitsstand, einrichtung, paketordner, pfade, starter
 from tests.skripte import skript
 
 liesmich = skript("liesmich")
@@ -26,11 +26,11 @@ class TestAnleitung(unittest.TestCase):
         cls.anleitung = liesmich.lesen(paket.WURZEL)
 
     def test_die_zeile_fuer_claude_code_ist_die_des_programms(self):
-        mcp = f"/Pfad/zu/{paket.OBEN}/{einrichtung.MCP_STARTER}"
+        mcp = f"/Pfad/zu/{paket.OBEN}/{paketordner.MCP_STARTER}"
         self.assertIn(einrichtung.claude_code_zeile(mcp), self.anleitung)
 
     def test_die_dateien_der_freigabe_heissen_wie_beim_packen(self):
-        for name in (paket.LINUX, paket.SUMMEN, f"./{einrichtung.STARTER}", einrichtung.MCP_STARTER):
+        for name in (paket.LINUX, paket.SUMMEN, f"./{paketordner.STARTER}", paketordner.MCP_STARTER):
             with self.subTest(name=name):
                 self.assertIn(name, self.anleitung)
 

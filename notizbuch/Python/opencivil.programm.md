@@ -1,5 +1,5 @@
 ---
-erzeugt: d1676be9cc18
+erzeugt: 8df2f2144610
 art: modul
 tags: [modul]
 ---
@@ -40,6 +40,7 @@ python3 -m opencivil.programm
 - [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
 - [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
 - [[opencivil.programm.fenster]] – das Fenster des Programms.
+- [[opencivil.programm.paketordner]] – wie das Paket des Programms aufgebaut ist.
 - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
 - [[opencivil.programm.starter]] – das Programm starten.
 

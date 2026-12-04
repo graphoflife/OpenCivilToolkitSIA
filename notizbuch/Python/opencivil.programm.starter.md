@@ -1,5 +1,5 @@
 ---
-erzeugt: 84bffee22b3a
+erzeugt: ccdfcbd531e6
 art: modul
 tags: [modul]
 ---
@@ -56,8 +56,9 @@ Das laufende Programm: der Server mit seinen Wegen, wer gerade
 hinschaut, und was es in `dokumente` ablegt – ohne einen eigenen
 Ordner im Ordner des Benutzers fuer seine Dokumente. Was es im Menue und
 in Claude einrichtet, sagt `einrichtung`; fehlt sie, nimmt es die
-seines Pakets ([[opencivil.programm.einrichtung#paket|paket]]) – aus dem
-Quellcode richtet es nichts ein.
+seines Pakets ([[opencivil.programm.paketordner#paket|paket]]) – aus dem
+Quellcode richtet es nichts ein. Pyodide liegt im Paket neben den
+Fassungen des Programms, nicht in ihnen: der Server liefert es von dort.
 
 #### Programm.steckbrief
 
@@ -173,6 +174,7 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 - [[opencivil.programm.arbeitsstand]]
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.fenster]]
+- [[opencivil.programm.paketordner]]
 - [[opencivil.programm.pfade]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.server]]

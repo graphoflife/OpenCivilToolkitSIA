@@ -43,7 +43,9 @@ WEITERE WEGE:
 Was er neben den Dateien und dem Rechendienst beantwortet, bekommt er beim
 Start (:attr:`Server.wege`) -- das Programm auf dem eigenen Rechner
 (:mod:`opencivil.programm`) haengt so seine an. Der Server selbst weiss
-nichts davon.
+nichts davon. Ebenso, wenn eine Adresse auf einen Ordner ausserhalb der
+Wurzel zeigt (:attr:`Server.ordner`): im Paket des Programms liegt Pyodide
+neben dem Programm, nicht darin.
 
 AUFRUF::
 
@@ -138,14 +140,16 @@ def bericht_mit_pdf(rumpf: dict, ordner: Optional[Path] = None) -> dienst.Antwor
 # ===========================================================================
 
 
-def aufloesen(pfad: str) -> Path | None:
+def aufloesen(pfad: str, ordner: Optional[Mapping[str, Path]] = None) -> Path | None:
     """
     Wandelt eine Adresse in eine Datei -- oder ``None``, wenn sie nicht darf.
 
     Erlaubt ist nur, was in :data:`OEFFENTLICH` und
     :data:`OEFFENTLICHE_DATEIEN` steht. Alles andere im Projektverzeichnis --
     ``daten/``, ``.git/``, ``tests/`` -- bleibt draussen, auch wenn der Server
-    ohnehin nur auf 127.0.0.1 horcht.
+    ohnehin nur auf 127.0.0.1 horcht. Beginnt die Adresse mit einem Schluessel
+    von ``ordner``, etwa ``web/vendor/pyodide``, liegt die Datei in dessen
+    Ordner statt unter der Wurzel -- mit denselben Pruefungen.
 
     Die Adresse kommt verschluesselt: «Statische Höhe.md» als
     ``Statische%20H%C3%B6he.md``. Erst entschluesselt, dann geprueft -- sonst
@@ -160,10 +164,16 @@ def aufloesen(pfad: str) -> Path | None:
             len(teile) == 1 and teile[0] in OEFFENTLICHE_DATEIEN):
         return None
 
-    ziel = (WURZEL / Path(*teile)).resolve()
+    basis = WURZEL
+    for adresse, woanders in (ordner or {}).items():
+        vorne = adresse.split("/")
+        if teile[:len(vorne)] == vorne:
+            basis, teile = woanders, teile[len(vorne):] or ["index.html"]
+            break
+    ziel = (basis / Path(*teile)).resolve()
     # Guertel und Hosenträger: auch nach dem Aufloesen von Verknuepfungen muss
-    # die Datei noch unterhalb der Wurzel liegen.
-    if not ziel.is_relative_to(WURZEL.resolve()):
+    # die Datei noch unterhalb ihrer Wurzel liegen.
+    if not ziel.is_relative_to(basis.resolve()):
         return None
     if ziel.is_dir():
         # /web/ meint /web/index.html -- so haelt es auch GitHub Pages.
@@ -300,7 +310,7 @@ class Handler(BaseHTTPRequestHandler):
     # -- Statische Dateien --------------------------------------------------
 
     def _statisch(self, pfad: str) -> None:
-        ziel = aufloesen(pfad)
+        ziel = aufloesen(pfad, self.server.ordner)
         if ziel is None:
             return self._fehler(404, f"Nicht gefunden: {pfad}")
 
@@ -313,7 +323,7 @@ class Handler(BaseHTTPRequestHandler):
         # zwischenspeichern. Ausgenommen ist, was sich nie aendert: die
         # mitgelieferten Fremdpakete (KaTeX samt Schriften, Pyodide)
         # -- 13 MB bei jedem Neuladen waeren laestig.
-        unveraenderlich = "web/vendor/" in ziel.as_posix()
+        unveraenderlich = unquote(pfad).lstrip("/").startswith("web/vendor/")
         self.send_header(
             "Cache-Control", "max-age=86400" if unveraenderlich else "no-cache")
         self.end_headers()
@@ -334,15 +344,20 @@ class Server(ThreadingHTTPServer):
     allow_reuse_address = os.name != "nt"
 
     def __init__(self, adresse: Tuple[str, int],
-                 wege: Optional[Mapping[Tuple[str, str], Weg]] = None) -> None:
+                 wege: Optional[Mapping[Tuple[str, str], Weg]] = None,
+                 ordner: Optional[Mapping[str, Path]] = None) -> None:
         super().__init__(adresse, Handler)
         #: Was er neben den Dateien und dem Rechendienst beantwortet, je
         #: Methode und Pfad, etwa ``("POST", "/programm/hier")``.
         self.wege: Dict[Tuple[str, str], Weg] = dict(wege or {})
+        #: Adressen, deren Dateien ausserhalb der Wurzel liegen, etwa
+        #: ``{"web/vendor/pyodide": Path(".../pyodide")}`` (:func:`aufloesen`).
+        self.ordner: Dict[str, Path] = dict(ordner or {})
 
 
 def binden(port: int, adresse: str = "127.0.0.1", versuche: int = AUSWEICHEN,
-           wege: Optional[Mapping[Tuple[str, str], Weg]] = None) -> Server:
+           wege: Optional[Mapping[Tuple[str, str], Weg]] = None,
+           ordner: Optional[Mapping[str, Path]] = None) -> Server:
     """
     Der Server am Port ``port`` -- ist er besetzt, am naechsten freien,
     hoechstens ``versuche`` weiter. ``server_address`` sagt, an welchem.
@@ -351,7 +366,7 @@ def binden(port: int, adresse: str = "127.0.0.1", versuche: int = AUSWEICHEN,
         raise SystemExit(f"Der Ordner der Oberfläche fehlt: {WURZEL / 'web'}")
     for kandidat in range(port, port + versuche):
         try:
-            return Server((adresse, kandidat), wege)
+            return Server((adresse, kandidat), wege, ordner)
         except OSError as fehler:
             if fehler.errno != errno.EADDRINUSE or port == 0:
                 raise

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5bfc9aa7d4f5
+erzeugt: ae341dff0c03
 art: modul
 tags: [modul]
 ---
@@ -60,7 +60,9 @@ Ist der gewuenschte Port besetzt, nimmt er den naechsten freien
 Was er neben den Dateien und dem Rechendienst beantwortet, bekommt er beim
 Start ([[opencivil.web.server#Server|Server.wege]]) – das Programm auf dem eigenen Rechner
 ([[opencivil.programm]]) haengt so seine an. Der Server selbst weiss
-nichts davon.
+nichts davon. Ebenso, wenn eine Adresse auf einen Ordner ausserhalb der
+Wurzel zeigt ([[opencivil.web.server#Server|Server.ordner]]): im Paket des Programms liegt Pyodide
+neben dem Programm, nicht darin.
 
 
 ## AUFRUF
@@ -89,7 +91,7 @@ hier kommt nur dazu, was ein Browser nicht kann.
 ### aufloesen
 
 ```python
-def aufloesen(pfad: str) -> Path | None
+def aufloesen(pfad: str, ordner: Optional[Mapping[str, Path]]=None) -> Path | None
 ```
 
 Wandelt eine Adresse in eine Datei – oder `None`, wenn sie nicht darf.
@@ -97,7 +99,9 @@ Wandelt eine Adresse in eine Datei – oder `None`, wenn sie nicht darf.
 Erlaubt ist nur, was in [[opencivil.web.server#Konstanten|OEFFENTLICH]] und
 [[opencivil.web.server#Konstanten|OEFFENTLICHE_DATEIEN]] steht. Alles andere im Projektverzeichnis –
 `daten/`, `.git/`, `tests/` – bleibt draussen, auch wenn der Server
-ohnehin nur auf 127.0.0.1 horcht.
+ohnehin nur auf 127.0.0.1 horcht. Beginnt die Adresse mit einem Schluessel
+von `ordner`, etwa `web/vendor/pyodide`, liegt die Datei in dessen
+Ordner statt unter der Wurzel – mit denselben Pruefungen.
 
 Die Adresse kommt verschluesselt: «Statische Höhe.md» als
 `Statische%20H%C3%B6he.md`. Erst entschluesselt, dann geprueft – sonst
@@ -185,7 +189,7 @@ Die Dateien der Oberflaeche, der Rechendienst und die [[opencivil.web.server#Ser
 ### binden
 
 ```python
-def binden(port: int, adresse: str='127.0.0.1', versuche: int=AUSWEICHEN, wege: Optional[Mapping[Tuple[str, str], Weg]]=None) -> Server
+def binden(port: int, adresse: str='127.0.0.1', versuche: int=AUSWEICHEN, wege: Optional[Mapping[Tuple[str, str], Weg]]=None, ordner: Optional[Mapping[str, Path]]=None) -> Server
 ```
 
 Der Server am Port `port` – ist er besetzt, am naechsten freien,

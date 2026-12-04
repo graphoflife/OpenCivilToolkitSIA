@@ -15,9 +15,8 @@ import unittest
 from pathlib import Path
 
 from opencivil.programm import NAME
-from opencivil.programm.einrichtung import (
-    MCP_STARTER, MENUEDATEI, PROGRAMM, STARTER, ZUGANG, Einrichtung, paket,
-)
+from opencivil.programm.einrichtung import MENUEDATEI, ZUGANG, Einrichtung
+from opencivil.programm.paketordner import MCP_STARTER, PROGRAMM, STARTER, ZEICHEN
 
 WURZEL = Path(__file__).resolve().parents[1]
 
@@ -57,27 +56,12 @@ def zeile(text, schluessel):
 
 
 def paket_anlegen(ordner):
-    """Ein Paket, wie werkzeug/paket.py es auspackt: die Starter und daneben das Programm."""
-    (ordner / PROGRAMM).mkdir(parents=True)
+    """Ein Paket, wie werkzeug/paket.py es auspackt: die Starter und daneben eine Fassung des Programms."""
+    (ordner / PROGRAMM / "1.0" / "opencivil").mkdir(parents=True)
     for name in (STARTER, MCP_STARTER):
         (ordner / name).write_text("#!/bin/sh\n", encoding="utf-8")
         (ordner / name).chmod(0o755)
     return ordner
-
-
-class TestPaket(unittest.TestCase):
-
-    def test_aus_dem_quellcode_kein_paket(self):
-        self.assertIsNone(paket())
-        self.assertIsNone(paket(WURZEL))
-
-    def test_im_paket(self):
-        with tempfile.TemporaryDirectory() as ordner:
-            ausgepackt = paket_anlegen(Path(ordner) / "OpenCivil")
-            self.assertEqual(paket(ausgepackt / PROGRAMM), ausgepackt)
-            # Ohne einen der Starter ist es keines.
-            (ausgepackt / MCP_STARTER).unlink()
-            self.assertIsNone(paket(ausgepackt / PROGRAMM))
 
 
 class EinrichtungTest(unittest.TestCase):
@@ -127,9 +111,7 @@ class TestMenue(EinrichtungTest):
         befehl = wert_lesen(zeile(text, "Exec")).replace("%%", "%")
         self.assertEqual(argumente(befehl), [str(self.paket / STARTER), "--protokoll"])
         self.assertEqual(wert_lesen(zeile(text, "TryExec")), str(self.paket / STARTER))
-        self.assertEqual(wert_lesen(zeile(text, "Icon")),
-                         str(self.paket / PROGRAMM / "web" / "favicon.svg"))
-        self.assertTrue((WURZEL / "web" / "favicon.svg").is_file())
+        self.assertEqual(wert_lesen(zeile(text, "Icon")), str(self.paket / ZEICHEN))
 
     def test_den_eintrag_eines_anderen_pakets_traegt_es_nicht_aus(self):
         anderes = paket_anlegen(self.ordner / "anderes" / "OpenCivil")

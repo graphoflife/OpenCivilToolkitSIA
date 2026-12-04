@@ -1,5 +1,5 @@
 ---
-erzeugt: cc501daf8768
+erzeugt: 93b46ab88ecf
 art: modul
 tags: [modul]
 ---
@@ -14,7 +14,7 @@ damit man es findet: einen Eintrag im Menue der Programme und den Zugang fuer
 Claude Desktop. Beides nur auf Wunsch – beim ersten Start fragt die Seite
 einmal, in den Einstellungen schaltet man um (`web/js/einrichtung.js`) –
 und nur aus dem Paket: nur dort gibt es Starter, auf die ein Eintrag zeigen
-kann ([[opencivil.programm.einrichtung#paket|paket]]). Fuer Claude Code nennt es die Zeile, die den Zugang
+kann ([[opencivil.programm.paketordner#paket|paket]]). Fuer Claude Code nennt es die Zeile, die den Zugang
 eintraegt; dessen Einstellungen fasst das Programm nicht an.
 
 Was eingerichtet ist, steht in den Dateien selbst und nicht in einer Liste
@@ -48,16 +48,6 @@ def claude_code_zeile(mcp: str) -> str
 ```
 
 Die Zeile, die den Zugang `mcp` in Claude Code eintraegt – fuer alle Projekte.
-
-### paket
-
-```python
-def paket(code: Path=Path(__file__).resolve().parents[2]) -> Optional[Path]
-```
-
-Der Ordner des Pakets, aus dem das Programm laeuft – `None` aus dem
-Quellcode. Im Paket liegt der Code (`code`, der Ordner mit
-`opencivil`) im Ordner [[opencivil.programm.einrichtung#Konstanten|PROGRAMM]], daneben die beiden Starter.
 
 ### Einrichtung
 
@@ -256,9 +246,6 @@ Anfuehrungszeichen oder Prozent startet so, wie er ist.
 
 ## Konstanten
 
-- `STARTER = 'OpenCivil'` – Die beiden Starter des Pakets und der Ordner des Programms daneben – so legt `werkzeug/paket.py` sie an.
-- `MCP_STARTER = 'opencivil-mcp'`
-- `PROGRAMM = 'programm'`
 - `MENUEDATEI = 'io.github.graphoflife.OpenCivilToolkitSIA.desktop'` – Die Datei des Eintrags im Menue, unter `$XDG_DATA_HOME/applications`: mit der Adresse des Repos davor, wie die Desktop Entry Specification es empfiehlt – so heisst keine andere.
 - `ZUGANG = SERVER['name']` – Wie der Zugang in den Einstellungen von Claude heisst: wie er sich selbst.
 - `VORHER = 'vor OpenCivil'` – Was in der Klammer steht, wenn die Einstellungen von Claude beiseitegelegt werden.
@@ -268,6 +255,7 @@ Anfuehrungszeichen oder Prozent startet so, wie er ist.
 
 - [[opencivil.mcp.server]]
 - [[opencivil.programm]]
+- [[opencivil.programm.paketordner]]
 - [[opencivil.programm.pfade]]
 - [[opencivil.projekt.datei]]
 - [[opencivil.web.dienst]]

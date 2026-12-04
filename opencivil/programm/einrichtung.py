@@ -7,7 +7,7 @@ damit man es findet: einen Eintrag im Menue der Programme und den Zugang fuer
 Claude Desktop. Beides nur auf Wunsch -- beim ersten Start fragt die Seite
 einmal, in den Einstellungen schaltet man um (``web/js/einrichtung.js``) --
 und nur aus dem Paket: nur dort gibt es Starter, auf die ein Eintrag zeigen
-kann (:func:`paket`). Fuer Claude Code nennt es die Zeile, die den Zugang
+kann (:func:`~opencivil.programm.paketordner.paket`). Fuer Claude Code nennt es die Zeile, die den Zugang
 eintraegt; dessen Einstellungen fasst das Programm nicht an.
 
 Was eingerichtet ist, steht in den Dateien selbst und nicht in einer Liste
@@ -40,15 +40,10 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from opencivil.mcp.server import SERVER
 from opencivil.programm import NAME, pfade
+from opencivil.programm.paketordner import MCP_STARTER, STARTER, ZEICHEN
 from opencivil.projekt.datei import DateiFehler, beiseitelegen, schreiben
 from opencivil.web.dienst import Antwort
 from opencivil.web.umschlag import fehlerdaten
-
-#: Die beiden Starter des Pakets und der Ordner des Programms daneben -- so
-#: legt ``werkzeug/paket.py`` sie an.
-STARTER = "OpenCivil"
-MCP_STARTER = "opencivil-mcp"
-PROGRAMM = "programm"
 
 #: Die Datei des Eintrags im Menue, unter ``$XDG_DATA_HOME/applications``: mit
 #: der Adresse des Repos davor, wie die Desktop Entry Specification es
@@ -69,18 +64,6 @@ VORHER = "vor OpenCivil"
 
 #: Was ein Eintrag bei Claude braucht, damit es gilt.
 NEU_STARTEN = "Claude Desktop ganz beenden und neu starten, damit es gilt."
-
-
-def paket(code: Path = Path(__file__).resolve().parents[2]) -> Optional[Path]:
-    """
-    Der Ordner des Pakets, aus dem das Programm laeuft -- ``None`` aus dem
-    Quellcode. Im Paket liegt der Code (``code``, der Ordner mit
-    ``opencivil``) im Ordner :data:`PROGRAMM`, daneben die beiden Starter.
-    """
-    ordner = code.parent
-    if code.name == PROGRAMM and all((ordner / s).is_file() for s in (STARTER, MCP_STARTER)):
-        return ordner
-    return None
 
 
 @dataclass
@@ -363,7 +346,7 @@ def _desktop(paket: Path) -> str:
         "Comment": "Bemessung nach SIA 262 und SIA 267, jede Rechnung mit ihrer Herleitung",
         "Exec": f"{_desktop_befehl(starter)} --protokoll",
         "TryExec": _desktop_wert(str(starter)),
-        "Icon": _desktop_wert(str(paket / PROGRAMM / "web" / "favicon.svg")),
+        "Icon": _desktop_wert(str(paket / ZEICHEN)),
         "Terminal": "false",
         "StartupNotify": "false",
         "Categories": "Science;Engineering;",

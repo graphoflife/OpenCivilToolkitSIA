@@ -11131,7 +11131,6 @@
       "kurz": "das Programm im Menue und in Claude Desktop.",
       "stichworte": [
         "claude_code_zeile",
-        "paket",
         "Einrichtung",
         "Einrichtung.fuer",
         "Einrichtung.starter",
@@ -11163,6 +11162,21 @@
       "stichworte": [
         "befehl",
         "oeffnen"
+      ]
+    },
+    {
+      "name": "opencivil.programm.paketordner",
+      "pfad": "Python/opencivil.programm.paketordner.md",
+      "art": "modul",
+      "kurz": "wie das Paket des Programms aufgebaut ist.",
+      "stichworte": [
+        "ordnername",
+        "paket",
+        "fassungen",
+        "aktuelle",
+        "in_gebrauch",
+        "lesen",
+        "_nummer"
       ]
     },
     {

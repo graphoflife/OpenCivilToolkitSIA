@@ -9,6 +9,7 @@ fehlt es, laufen seine Tests nicht -- kein Test lädt etwas. Der Ablauf
 «Freigabe» holt es vor den Tests.
 """
 
+import json
 import shutil
 import subprocess
 import tarfile
@@ -18,6 +19,8 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
+from opencivil import fassung
+from opencivil.programm import paketordner
 from tests.skripte import skript
 
 paket = skript("paket")
@@ -89,8 +92,20 @@ class TestZip(unittest.TestCase):
         with zipfile.ZipFile(self.zip) as archiv:
             namen = archiv.namelist()
             self.assertEqual(namen, sorted(namen))
-            self.assertEqual(namen, [f"{paket.OBEN}/{d}" for d in paket.dateien()])
+            self.assertEqual(namen, [f"{paket.OBEN}/{d}" for d in paket.programm()])
             self.assertEqual({i.date_time for i in archiv.infolist()}, {paket.ZEIT})
+
+    def test_ohne_pyodide_mit_dem_was_die_fassung_braucht(self):
+        """Pyodide kommt nur mit dem ganzen Paket: ein Update bringt das Programm allein."""
+        with zipfile.ZipFile(self.zip) as archiv:
+            namen = archiv.namelist()
+            braucht = json.loads(archiv.read(f"{paket.OBEN}/{paketordner.BRAUCHT}"))
+        self.assertEqual([n for n in namen if paket.PYODIDE in n], [])
+        self.assertTrue(any(d.startswith(paket.PYODIDE) for d in paket.dateien()))
+        self.assertEqual(braucht, paket.braucht())
+        self.assertEqual(set(braucht), {"fassung", "datenfassung", "python", "pyodide"})
+        self.assertEqual(braucht["fassung"], paketordner.ordnername(fassung.FASSUNG))
+        self.assertLess(self.zip.stat().st_size, 10e6)
 
     def test_die_pruefsumme_steht_daneben(self):
         summen = (self.zip.parent / paket.SUMMEN).read_text(encoding="utf-8")
@@ -99,10 +114,11 @@ class TestZip(unittest.TestCase):
     def test_ausgepackt_startet_es(self):
         """Die Oberfläche geht auf, hat jede Datei zum Starten und rechnet das Beispiel; MCP meldet sich."""
         geprueft = paket.pruefen(self.zip)
-        self.assertEqual(len(geprueft), 3, geprueft)
-        self.assertIn("Die Oberfläche startet", geprueft[1])
-        self.assertIn("Dateien zum Starten", geprueft[1])
-        self.assertIn("Der Zugang für MCP meldet sich", geprueft[2])
+        self.assertEqual(len(geprueft), 4, geprueft)
+        self.assertIn("ohne Pyodide", geprueft[1])
+        self.assertIn("Die Oberfläche startet", geprueft[2])
+        self.assertIn("Dateien zum Starten", geprueft[2])
+        self.assertIn("Der Zugang für MCP meldet sich", geprueft[3])
 
     def test_eine_falsche_pruefsumme_faellt_auf(self):
         (self.ordner / "drei").mkdir()
@@ -114,10 +130,10 @@ class TestZip(unittest.TestCase):
     def test_eine_fehlende_datei_der_seite_faellt_auf(self):
         """Fehlt, was die Seite zum Starten lädt, startet sie zwar -- die Prüfung nennt die Datei."""
         alle = paket.dateien()
-        ohne = [d for d in alle if d != "web/vendor/pyodide/pyodide.mjs"]
+        ohne = [d for d in alle if d != "web/vendor/katex/katex.min.js"]
         with mock.patch.object(paket, "dateien", lambda wurzel=paket.WURZEL: ohne):
             luecke = paket.packen(self.ordner / "vier")
-        with self.assertRaisesRegex(paket.PaketFehler, r"web/vendor/pyodide/pyodide\.mjs: HTTP Error 404"):
+        with self.assertRaisesRegex(paket.PaketFehler, r"web/vendor/katex/katex\.min\.js: HTTP Error 404"):
             paket.pruefen(luecke)
 
 
@@ -151,9 +167,20 @@ class TestLinux(unittest.TestCase):
             with self.subTest(starter=starter):
                 self.assertEqual(self.eintraege[f"{oben}/{starter}"].mode, 0o755)
         self.assertTrue(self.eintraege[f"{oben}/python/bin/python3"].issym())
-        programm = sorted(n[len(f"{oben}/programm/"):] for n, e in self.eintraege.items()
-                          if n.startswith(f"{oben}/programm/") and e.isfile())
-        self.assertEqual(programm, paket.dateien())
+        fassung_im_paket = f"{oben}/{paketordner.PROGRAMM}/{paketordner.ordnername(fassung.FASSUNG)}/"
+        programm = sorted(n[len(fassung_im_paket):] for n, e in self.eintraege.items()
+                          if n.startswith(fassung_im_paket) and e.isfile())
+        self.assertEqual(programm, list(paket.programm()))
+        self.assertEqual([n for n, e in self.eintraege.items() if e.isfile()
+                          and n.startswith(f"{oben}/{paketordner.PROGRAMM}/")
+                          and not n.startswith(fassung_im_paket)], [])
+        pyodide = sorted(n[len(f"{oben}/{paketordner.PYODIDE}/"):] for n, e in self.eintraege.items()
+                         if n.startswith(f"{oben}/{paketordner.PYODIDE}/") and e.isfile())
+        self.assertEqual(pyodide, [d[len(paket.PYODIDE):] for d in paket.dateien()
+                                   if d.startswith(paket.PYODIDE)])
+        for datei in (paketordner.ZEICHEN, paketordner.MITGEBRACHT, "LIESMICH.txt", "start.py"):
+            with self.subTest(datei=datei):
+                self.assertTrue(self.eintraege[f"{oben}/{datei}"].isfile())
         self.assertEqual({(e.mtime, e.uid, e.gid, e.uname, e.gname)
                           for e in self.eintraege.values()}, {(paket.TAR_ZEIT, 0, 0, "", "")})
 
@@ -165,6 +192,25 @@ class TestLinux(unittest.TestCase):
                        "lib/python3.14/lib-dynload/_dbm.cpython-314-x86_64-linux-gnu.so"):
             with self.subTest(bleibt=bleibt):
                 self.assertIn(bleibt, python)
+
+    def test_was_das_paket_mitbringt_passt_zu_dem_was_die_fassung_braucht(self):
+        with tarfile.open(self.tar) as archiv:
+            mitgebracht = json.loads(archiv.extractfile(
+                f"{paket.OBEN}/{paketordner.MITGEBRACHT}").read())
+        self.assertEqual(mitgebracht, paket.mitgebracht())
+        braucht = paket.braucht()
+        self.assertEqual(mitgebracht["pyodide"], braucht["pyodide"])
+        self.assertTrue(mitgebracht["python"].startswith(braucht["python"] + "."))
+
+    def test_das_programm_ist_im_zip_dasselbe(self):
+        """Was ein Update bringt, ist Byte für Byte die Fassung im ganzen Paket."""
+        zip_pfad = paket.packen(self.ordner / "fuenf")
+        fassung_im_paket = f"{paket.OBEN}/{paketordner.PROGRAMM}/{paketordner.ordnername(fassung.FASSUNG)}/"
+        with zipfile.ZipFile(zip_pfad) as archiv, tarfile.open(self.tar) as tar:
+            for name in paket.programm():
+                with self.subTest(name=name):
+                    self.assertEqual(archiv.read(f"{paket.OBEN}/{name}"),
+                                     tar.extractfile(fassung_im_paket + name).read())
 
     def test_liesmich_nennt_das_python(self):
         with tarfile.open(self.tar) as archiv:

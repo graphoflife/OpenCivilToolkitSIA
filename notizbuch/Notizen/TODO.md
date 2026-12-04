@@ -44,15 +44,10 @@ für Windows und Mac (Schritt 5, geladen von den Rechnern von GitHub).
       «/ (root)». Den Zweig gibt es seit 2026-12-04, auf dem Stand von
       Schritt 2. Bis dahin veröffentlicht jeder Push nach `main` die Seite
       (Schritt 2, [[Arbeitsweise]]).
-- [ ] **Wie gross ein Update ist** (Schritt 4): das Programm-Zip hat
-      20 MB statt der 5 MB im Plan, denn Pyodide und das Paket der
-      Kernquellen müssen mit – die App «Python» rechnet immer im Browser,
-      auch neben dem lokalen Server, damit keine Webseite Code auf dem
-      Rechner ausführt (`web/js/konsole.js`). Vorschlag für Schritt 4:
-      Pyodide kommt mit dem ganzen Paket, wie Python, und nicht mit jedem
-      Update; das Paket der Kernquellen baut der lokale Server aus den
-      mitgelieferten Quellen. Dann bleibt ein Update bei etwa 5 MB. Den
-      Benutzer fragen.
+- [x] **Wie gross ein Update ist** (Schritt 4): Pyodide kommt nur mit
+      dem ganzen Paket, wie Python (Vorschlag vom 2026-12-04, der Benutzer
+      hat mit «ok, mach weiter» geantwortet). Das Zip eines Updates hat
+      damit 6.6 MB statt 20 MB; das Paket der Kernquellen bleibt darin.
 
 - [ ] **Das Paket für Linux einmal von Hand** (Benutzer): auspacken,
       `./OpenCivil`, im Fenster «Willkommen» beides einschalten, Claude

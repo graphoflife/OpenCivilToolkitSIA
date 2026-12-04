@@ -7,6 +7,33 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-04 · Das Paket: jede Fassung in ihrem Ordner
+
+Vorarbeit für die Updates (Schritt 4 des Plans): ein Update legt eine
+neue Fassung neben die alte, und Pyodide kommt nur mit dem ganzen Paket.
+
+- **Jede Fassung in ihrem Ordner** (`opencivil/programm/paketordner.py`):
+  `programm/1.0/`, `programm/1.2/` …, daneben `programm/aktuell`, das sagt,
+  welche startet – fehlt es, die neueste. Bis heute lag das Programm direkt
+  in `programm/`; eine Freigabe in dieser Form gab es nie. Warum Ordner
+  statt Austauschen: ein laufender Prozess lädt seine Module erst, wenn er
+  sie braucht, und Claude Desktop hält den Zugang für MCP tagelang offen –
+  wer einen Ordner austauscht, mischt ihm alte und neue Module.
+- **`start.py` wählt die Fassung** und hält, solange sie läuft, eine
+  geteilte Sperre auf ihren Ordner; gelöscht wird nur, was niemand sperrt
+  (`paketordner.in_gebrauch`). `start.py` kommt nur mit dem ganzen Paket,
+  nie mit einem Update: seine Regel steht darum zweimal, dort und in
+  `paketordner.aktuelle`, und `tests/test_paketordner.py` hält beide
+  gleich.
+- **Pyodide liegt neben den Fassungen,** unter `pyodide/`; der Server des
+  Programms liefert es unter seiner alten Adresse (`Server.ordner`). Das
+  Zip, das ein Update holt, hat damit 6.6 statt 20 MB. Was eine Fassung
+  braucht, sagt ihr `fassung.json` (Nummer, Datenfassung, Python, Marke
+  des Pyodide); was das Paket mitbringt, `paket.json`. Passt beides nicht,
+  braucht es das ganze Paket neu.
+- **Das Zeichen im Menü** liegt am Rand des Pakets (`OpenCivil.svg`), nicht
+  in einer Fassung: die könnte ein Update löschen.
+
 ## 2026-12-04 · Installieren, je System
 
 Wunsch des Benutzers: wer auf der Seite im Netz die Dokumentation öffnet,

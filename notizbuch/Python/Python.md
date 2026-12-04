@@ -1,5 +1,5 @@
 ---
-erzeugt: 98b8a682067f
+erzeugt: d016e4b3fecd
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -233,6 +233,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
     - [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
     - [[opencivil.programm.fenster]] – das Fenster des Programms.
+    - [[opencivil.programm.paketordner]] – wie das Paket des Programms aufgebaut ist.
     - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
     - [[opencivil.programm.starter]] – das Programm starten.
 - [[opencivil.projekt]] – Serialisierbare Beschreibung eines ganzen Projekts.

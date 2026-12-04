@@ -211,6 +211,24 @@ class TestServerHuelle(unittest.TestCase):
             with self.subTest(pfad=pfad):
                 self.assertIsNotNone(server.aufloesen(pfad))
 
+    def test_eine_adresse_kann_auf_einen_ordner_daneben_zeigen(self):
+        """Im Paket liegt Pyodide neben dem Programm: dieselben Prüfungen, eine andere Wurzel."""
+        with tempfile.TemporaryDirectory() as ordner:
+            pyodide = Path(ordner) / "pyodide"
+            pyodide.mkdir()
+            (pyodide / "pyodide.mjs").write_text("x", encoding="utf-8")
+            (Path(ordner) / "geheim.txt").write_text("x", encoding="utf-8")
+            daneben = {"web/vendor/pyodide": pyodide}
+            self.assertEqual(server.aufloesen("/web/vendor/pyodide/pyodide.mjs", daneben),
+                             (pyodide / "pyodide.mjs").resolve())
+            for pfad in ("/web/vendor/pyodide/../geheim.txt", "/web/vendor/pyodide/%2E%2E/geheim.txt",
+                         "/web/vendor/pyodide/fehlt.mjs", "/web/vendor/pyodide/"):
+                with self.subTest(pfad=pfad):
+                    self.assertIsNone(server.aufloesen(pfad, daneben))
+            # Was nicht darunter liegt, kommt wie immer aus der Wurzel.
+            self.assertEqual(server.aufloesen("/web/index.html", daneben),
+                             server.aufloesen("/web/index.html"))
+
     def test_das_notizbuch_wird_ausgeliefert(self):
         """Auch Namen mit Leerzeichen und Umlaut -- der Browser schickt sie verschluesselt."""
         self.assertIsNotNone(server.aufloesen("/notizbuch/Start.md"))
