@@ -258,7 +258,10 @@ def protokollieren(pfad: Path) -> None:
     nicht mehr gibt.
     """
     pfad.parent.mkdir(parents=True, exist_ok=True)
-    datei = os.open(pfad, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    # Unter Windows binär: sonst machte das System aus jedem Zeilenende, das
+    # Python schon als \r\n schreibt, noch einmal eines -- \r\r\n.
+    datei = os.open(pfad, os.O_WRONLY | os.O_CREAT | os.O_APPEND | getattr(os, "O_BINARY", 0),
+                    0o600)
     if os.fstat(datei).st_size > PROTOKOLL_BYTES:
         os.ftruncate(datei, 0)
     if sys.stdout is None or sys.stderr is None:

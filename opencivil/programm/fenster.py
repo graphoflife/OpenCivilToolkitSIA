@@ -28,7 +28,7 @@ import shutil
 import subprocess
 import threading
 import webbrowser
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Callable, List, Optional
 
 from opencivil.programm import system
@@ -99,6 +99,10 @@ def _windows() -> List[str]:
 
 
 def _mac() -> List[str]:
-    """Die Browser als Programme, fuer alle und fuer diesen Benutzer."""
+    """
+    Die Browser als Programme, fuer alle und fuer diesen Benutzer -- Pfade
+    des Mac, mit «/», auch wo ein Test die Regel auf einem anderen System prueft.
+    """
+    heim = PurePosixPath(Path.home().as_posix())
     return [str(ordner / name) for name in MAC
-            for ordner in (Path("/Applications"), Path.home() / "Applications")]
+            for ordner in (PurePosixPath("/Applications"), heim / "Applications")]

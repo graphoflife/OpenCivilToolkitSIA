@@ -227,7 +227,10 @@ class TestSperre(unittest.TestCase):
             erste.freigeben()
             with starter.sperren(pfad) as zweite:
                 self.assertIsNotNone(zweite)
-            self.assertIsNotNone(starter.sperren(pfad))
+            # Und wieder frei -- freigegeben, sonst bliebe die Datei offen, und
+            # Windows löschte den Ordner nicht.
+            with starter.sperren(pfad) as dritte:
+                self.assertIsNotNone(dritte)
 
 
 class TestArbeitsstand(unittest.TestCase):
@@ -250,8 +253,9 @@ class TestArbeitsstand(unittest.TestCase):
     def test_hin_und_zurueck(self):
         self.assertEqual(self.arbeitsstand.lesen().daten, {"roh": None})
         self.assertEqual(self.ablegen(self.MAPPE, 1), (200, {"abgelegt": True}))
-        # Eine gewöhnliche Projektdatei, wie «Speichern» sie schreibt.
-        self.assertEqual(self.pfad.read_text(encoding="utf-8"), als_text(self.MAPPE))
+        # Eine gewöhnliche Projektdatei, wie «Speichern» sie schreibt -- Byte
+        # für Byte, auch unter Windows: dieselbe Datei auf jedem System.
+        self.assertEqual(self.pfad.read_bytes(), als_text(self.MAPPE).encode("utf-8"))
         self.assertEqual(self.arbeitsstand.lesen().daten, {"roh": als_text(self.MAPPE)})
 
     def test_kein_stand_ueberschreibt_einen_spaeteren(self):
@@ -545,6 +549,8 @@ class TestStarter(unittest.TestCase):
         prozess.send_signal(BEENDEN)
         self.assertEqual(prozess.wait(10), 0)
         self.assertEqual(prozess.stdout.read(), "")
+        # Je Zeile ein Zeilenende -- unter Windows \r\n, nie \r\r\n.
+        self.assertNotIn(b"\r\r", protokoll.read_bytes())
         zeilen = protokoll.read_text(encoding="utf-8").splitlines()
         self.assertRegex(zeilen[0], rf"^\d{{4}}-\d\d-\d\d \d\d:\d\d:\d\d – {starter.NAME} "
                                     rf"startet, Prozess {prozess.pid}$")

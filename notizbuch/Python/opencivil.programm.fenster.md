@@ -1,5 +1,5 @@
 ---
-erzeugt: c30e67f69c06
+erzeugt: bec12d4bc332
 art: modul
 tags: [modul]
 ---
@@ -73,7 +73,8 @@ Wo unter Windows Chrome, Chromium, Edge und Brave liegen – fuer alle oder nur 
 def _mac() -> List[str]
 ```
 
-Die Browser als Programme, fuer alle und fuer diesen Benutzer.
+Die Browser als Programme, fuer alle und fuer diesen Benutzer – Pfade
+des Mac, mit «/», auch wo ein Test die Regel auf einem anderen System prueft.
 
 
 ## Konstanten

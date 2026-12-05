@@ -58,6 +58,34 @@ dort geht, prüfen die Rechner von GitHub (Plan, Antwort 3).
   das Programm sie nur ergänzt und vorher daneben legt. Auf einem anderen
   System sagt sie, wo das Paket startet, statt still nichts zu prüfen. Die
   Tests je Paket stehen in eigenen Dateien und laufen gleichzeitig.
+- **Die Freigabe auf vier Rechnern von GitHub**
+  (`.github/workflows/freigabe.yml`): je System ein Rechner – Linux,
+  Windows, Mac mit Apple-Chip, Mac mit Intel – holt das Python, lässt alle
+  Tests laufen, packt sein Paket und startet es ausgepackt.
+  - Ohne fremde Bausteine gibt es zwischen den Rechnern keine Ablage. Die
+    Pakete gehen darum über einen Entwurf der Freigabe, den nur sieht, wer
+    am Repo schreibt; erst wenn alle grün sind, kommen die Prüfsummen dazu,
+    und die Freigabe ist veröffentlicht. Das Programm als Zip lädt nur der
+    Rechner für Linux: eine andere zlib packte es mit anderen Bytes.
+  - Das Protokoll eines Laufs liest nur, wer angemeldet ist. Was scheitert,
+    schreibt `werkzeug/anmerken.py` darum als Anmerkung, die jeder liest –
+    je Fehler eine, die letzte nennt alle übrigen mit Namen. Eine Prüfung
+    läuft auch nach einer, die scheiterte: so sagt ein Lauf alles auf
+    einmal.
+  - Unter «Was ist neu» steht je Sprache, wie man installiert, und dass
+    Windows und Mac noch niemand von Hand geprüft hat (`NICHT_VON_HAND`
+    in `werkzeug/freigabe.py`, offen in [[TODO]]).
+  - Was die Probeläufe fanden, im Programm: unter Windows ein doppeltes
+    Zeilenende im Protokoll und ein `\r` vor jedem Zeilenende einer
+    Projektdatei – `os.open` öffnet dort im Textmodus, wenn man nicht
+    `O_BINARY` sagt; und ein Server, der beim Start den Namen des Rechners
+    im DNS nachschlug (`HTTPServer.server_bind`), auf dem Mac mit Intel so
+    lange, dass das Programm endete, bevor die erste Seite kam. Der Rest
+    waren Tests, die nur unter Linux galten: Regeln für Linux, die mit den
+    Ordnern des Rechners prüften; Pfade, die der Mac unter `/private` und
+    Windows mit kurzem Namen auflöst; ein Ordner mit «"» im Namen, den es
+    unter Windows nicht gibt; eine Sperre, die offen blieb, wo Windows
+    keine offene Datei löscht.
 
 ---
 

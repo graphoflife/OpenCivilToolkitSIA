@@ -1,5 +1,5 @@
 ---
-erzeugt: ae341dff0c03
+erzeugt: 3a0394bc7c7e
 art: modul
 tags: [modul]
 ---
@@ -185,6 +185,18 @@ class Server(ThreadingHTTPServer)
 Die Dateien der Oberflaeche, der Rechendienst und die [[opencivil.web.server#Server|wege]] dazu.
 
 - `allow_reuse_address = os.name != 'nt'`
+
+#### Server.server_bind
+
+```python
+def server_bind(self) -> None
+```
+
+Bindet an den Port, ohne den Namen des Rechners zu erfragen:
+`HTTPServer` schluege ihn mit `socket.getfqdn` im DNS nach – auf
+manchem Mac Sekunden, beim ersten Server eines Prozesses, und auf den
+Rechnern von GitHub mit Intel so lange, dass das Programm endete,
+bevor die erste Seite kam. Gebraucht wird der Name nirgends.
 
 ### binden
 

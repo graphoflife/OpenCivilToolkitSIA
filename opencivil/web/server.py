@@ -61,6 +61,7 @@ import ipaddress
 import json
 import mimetypes
 import os
+import socketserver
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -353,6 +354,17 @@ class Server(ThreadingHTTPServer):
         #: Adressen, deren Dateien ausserhalb der Wurzel liegen, etwa
         #: ``{"web/vendor/pyodide": Path(".../pyodide")}`` (:func:`aufloesen`).
         self.ordner: Dict[str, Path] = dict(ordner or {})
+
+    def server_bind(self) -> None:
+        """
+        Bindet an den Port, ohne den Namen des Rechners zu erfragen:
+        ``HTTPServer`` schluege ihn mit ``socket.getfqdn`` im DNS nach -- auf
+        manchem Mac Sekunden, beim ersten Server eines Prozesses, und auf den
+        Rechnern von GitHub mit Intel so lange, dass das Programm endete,
+        bevor die erste Seite kam. Gebraucht wird der Name nirgends.
+        """
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
 
 def binden(port: int, adresse: str = "127.0.0.1", versuche: int = AUSWEICHEN,

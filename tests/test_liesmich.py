@@ -19,8 +19,10 @@ liesmich = systempaket.liesmich
 
 HEIM = Path("/home/benutzer")
 
-#: Wohin die Ordner von Windows im Test zeigen; die Anleitung schreibt sie «%APPDATA%\…».
-WINDOWS_ORDNER = {"APPDATA": "/APPDATA", "LOCALAPPDATA": "/LOCALAPPDATA"}
+#: Wohin die Ordner von Windows im Test zeigen -- absolut auf jedem System,
+#: das prüft, unter Windows mit Laufwerk; die Anleitung schreibt sie «%APPDATA%\…».
+WINDOWS_ORDNER = {variable: str(Path(f"/{variable}").resolve())
+                  for variable in ("APPDATA", "LOCALAPPDATA")}
 
 
 def wie_geschrieben(pfad: Path) -> str:
@@ -57,10 +59,15 @@ class TestAnleitung(unittest.TestCase):
                     self.assertIn(name, self.text(art.abschnitt))
 
     def test_die_ordner_des_programms_heissen_wie_im_code(self):
-        """Je System, ohne XDG-Variablen, wie auf einem gewöhnlichen Rechner."""
+        """
+        Je System, ohne XDG-Variablen, wie auf einem gewöhnlichen Rechner. Den
+        Benutzerordner sagt der Test selbst: unter Windows fragte Python sonst
+        USERPROFILE, nicht HOME.
+        """
         gemeinsam = self.text(liesmich.GEMEINSAM)
         for art in systempaket.SYSTEME.values():
-            with mock.patch.dict(os.environ, {"HOME": str(HEIM), **WINDOWS_ORDNER}, clear=True), \
+            with mock.patch.dict(os.environ, WINDOWS_ORDNER, clear=True), \
+                    mock.patch.object(Path, "home", return_value=HEIM), \
                     mock.patch.object(system, "welches", return_value=art.welches):
                 ordner = {pfade.einstellungen(), pfade.zustand()}
                 protokoll = pfade.zustand() / starter.PROTOKOLL

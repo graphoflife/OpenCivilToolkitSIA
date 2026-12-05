@@ -1,6 +1,7 @@
 """
 Der lokale Server (opencivil/web/server.py), wirklich gestartet: wer ihn
-fragen darf, und dass er ausweicht, wenn sein Port besetzt ist.
+fragen darf, dass er ausweicht, wenn sein Port besetzt ist, und dass er
+dabei nicht im DNS nachschlägt.
 
 Andere Webseiten im selben Browser kommen nicht an ihn heran: eine Anfrage
 unter fremdem Namen -- eine Seite, deren Name auf 127.0.0.1 zeigt -- weist
@@ -12,6 +13,7 @@ import json
 import socket
 import threading
 import unittest
+from unittest import mock
 
 from opencivil.web import server
 
@@ -122,6 +124,13 @@ class TestAusweichen(unittest.TestCase):
             port = besetzt.getsockname()[1]
             with self.assertRaisesRegex(SystemExit, f"Die Ports {port} bis {port} sind alle besetzt"):
                 server.binden(port, versuche=1)
+
+    def test_ohne_den_namen_des_rechners(self):
+        """Den schlüge HTTPServer im DNS nach -- auf manchem Mac Sekunden lang."""
+        with mock.patch.object(socket, "getfqdn", side_effect=AssertionError("im DNS gefragt")):
+            gebunden = server.binden(0)
+        gebunden.server_close()
+        self.assertEqual((gebunden.server_name, gebunden.server_port), gebunden.server_address)
 
 
 if __name__ == "__main__":

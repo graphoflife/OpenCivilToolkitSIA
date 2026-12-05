@@ -128,9 +128,10 @@ def schreiben(ziel: Path, text: str) -> None:
         ziel.parent.mkdir(parents=True, exist_ok=True)
         # Was ein Abbruch liegen liess, hat vielleicht andere Rechte: weg damit.
         zwischen.unlink(missing_ok=True)
-        neu = os.open(zwischen, os.O_WRONLY | os.O_CREAT | os.O_EXCL,
+        # Zeilenenden wie geschrieben, auch unter Windows: dieselbe Datei auf
+        # jedem System. Dafür binär -- sonst setzte Windows vor jedes \n ein \r.
+        neu = os.open(zwischen, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_BINARY", 0),
                       0o666 if rechte is None else rechte)
-        # Zeilenenden wie geschrieben, auch unter Windows: dieselbe Datei auf jedem System.
         with open(neu, "w", encoding="utf-8", newline="") as datei:
             if rechte is not None:
                 # Noch leer: ganz die Rechte der alten, auch wo die umask mehr naehme.
