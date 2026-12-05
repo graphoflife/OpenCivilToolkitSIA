@@ -24,13 +24,13 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
       `werkzeug/paket.py`)
 - [x] 4 Updates von GitHub (`opencivil/programm/aktualisieren.py`,
       `freigaben.py`)
-- [ ] 5 Windows und Mac → **Fassung 1.0**
-  - [x] das Python je System, erlaubt und geprüft
-  - [x] das Programm unter Windows und auf dem Mac
-  - [x] die Pakete je System, mit Zeichen und LIESMICH
-        (`werkzeug/paket.py --alle`)
-  - [ ] geprüft auf den Rechnern von GitHub (`freigabe.yml`)
-  - [ ] Anleitung und Notizbuch nachgeführt
+- [x] 5 Windows und Mac (das Python je System, `opencivil/programm/system.py`,
+      `werkzeug/systempaket.py`; am 2026-12-05 grün auf den vier Rechnern
+      von GitHub: alle Tests, packen, ausgepackt starten)
+- [ ] **Fassung 1.0** – vorgeschlagen am 2026-12-05. Freigegeben wird sie,
+      wenn der Benutzer es sagt, nach «Fassung freigeben» in
+      [[Arbeitsweise]]; vorher kommt die Seite aus dem Zweig `freigabe`
+      (unten).
 - [ ] 6 Sprachen: Gerüst und Lexikon
 - [ ] 7 Oberfläche und Meldungen in vier Sprachen
 - [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.1**
@@ -110,6 +110,16 @@ jeder Freigabe auf die Rechner von GitHub – eingetragen in
       - Claude Desktop aus dem Microsoft Store: liegen seine Einstellungen
         unter `%LOCALAPPDATA%\Packages\Claude_…`
         (`einrichtung.claude_datei`, nach Vorgabe, nicht nachgeschlagen)?
+
+- [ ] **Frage an den Benutzer: die Markierung «aus dem Internet»**
+      (2026-12-05). Unter Windows und auf dem Mac nimmt das Programm beim
+      ersten Start seinem Ordner die Markierung, mit der ein Browser alles
+      Geladene versieht – erst nachdem der Benutzer die Warnung des Systems
+      bestätigt hat (`windows.herkunft_entfernen`,
+      `werkzeug/starter/OpenCivil.command`). Ohne das prüfte das System
+      jede Bibliothek des Python einzeln und hielte jede an, und Windows
+      fragte wieder. Die Anleitung sagt es. Empfehlung: so lassen – ein
+      Installationsprogramm legt seine Dateien auch ohne Markierung ab.
 
 - [ ] **Dateien von vor dem 2026-11-25 gehen nicht auf** – schon vor den
       Datenfassungen nicht: der Werkstoffsatz gilt seit 2026-11-20 je
