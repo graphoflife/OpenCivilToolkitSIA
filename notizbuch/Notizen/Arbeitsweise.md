@@ -18,9 +18,9 @@ technisches Beiwerk darf englisch bleiben (`Groesse`, `Nachweis` neben
   Sammel-Commits nehmen es ihm. Nicht vorher fragen – das ist bewilligt.
 - Danach Push nach `origin/main`. Die Seite im Netz kommt aus dem Zweig
   `freigabe` und ändert sich nur mit einer Freigabe (Benutzer, 2026-12-04;
-  unten, «Fassung freigeben»). Bis der Benutzer die Quelle der Seite auf
-  den Zweig umgestellt hat – offen in [[TODO]] –, veröffentlicht noch jeder
-  Push.
+  unten, «Fassung freigeben»); umgestellt hat er am 2026-12-05. Ein Push
+  nach `main` veröffentlicht also nichts: was neu ist, sieht man im Netz
+  erst mit der nächsten Freigabe, vorher nur auf diesem Rechner.
 - Beim Push meldet sich Git mit dem Zugang an, den es in `~/.git-credentials`
   hält (seit 2026-11-22). Das Programm `gh` ist ein Snap und startet in der
   Claude-App nicht, weder in der Shell noch im Terminal der App; die Meldung
@@ -117,8 +117,8 @@ Fassung und bleibt bis zur nächsten stehen; die Datenfassung kann
 dazwischen steigen. Freigegeben wird immer aus `main`: 1.0.1 heisst, seit
 1.0 kamen nur Korrekturen; bringt `main` Neues, ist es 1.1.
 
-Vor der ersten Freigabe muss die Seite aus dem Zweig `freigabe` kommen
-([[TODO]]): sonst veröffentlichte schon der Push in Schritt 4 die neue
+Die Seite kommt aus dem Zweig `freigabe`, nicht aus `main` (seit
+2026-12-05): sonst veröffentlichte schon der Push in Schritt 4 die neue
 Nummer, bevor der Ablauf sie geprüft hat. So geht eine Freigabe:
 
 1. «Was ist neu» schreiben, aus [[Entwicklung]] seit der letzten Freigabe,
@@ -271,6 +271,10 @@ die Marke wieder löschen.
   Hauptachsen – ist |I_yz| grösser als 5 % von min(I_y; I_z), sagt es ein
   Hinweis; der Querschnitt wird nicht von selbst auf seine Hauptachsen
   gedreht. Die 5 % bleiben.
+- **Die Markierung «aus dem Internet»** (Benutzer, 2026-12-05): unter
+  Windows und auf dem Mac nimmt das Programm sie seinem Ordner beim ersten
+  Start – erst nachdem der Benutzer die Warnung des Systems bestätigt hat.
+  Sonst prüfte das System jede Bibliothek des Python einzeln.
 
 ## Berichten und fragen
 

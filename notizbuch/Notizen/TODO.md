@@ -27,10 +27,9 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 - [x] 5 Windows und Mac (das Python je System, `opencivil/programm/system.py`,
       `werkzeug/systempaket.py`; am 2026-12-05 grün auf den vier Rechnern
       von GitHub: alle Tests, packen, ausgepackt starten)
-- [ ] **Fassung 1.0** – vorgeschlagen am 2026-12-05. Freigegeben wird sie,
-      wenn der Benutzer es sagt, nach «Fassung freigeben» in
-      [[Arbeitsweise]]; vorher kommt die Seite aus dem Zweig `freigabe`
-      (unten).
+- [ ] **Fassung 1.0** – vom Benutzer am 2026-12-05 gewünscht, nach
+      «Fassung freigeben» in [[Arbeitsweise]]. «Was ist neu»
+      (`fassungen/1.0.md`) liegt ihm vor; weiter erst nach seinem Ja.
 - [ ] 6 Sprachen: Gerüst und Lexikon
 - [ ] 7 Oberfläche und Meldungen in vier Sprachen
 - [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.1**
@@ -60,22 +59,11 @@ jeder Freigabe auf die Rechner von GitHub – eingetragen in
   ebenda, 27.1 MB, SHA-256
   `644e71fbc22f61118444e0efaa3a20ef1d427c4ebe345916acded7f02f44d8ad`.
 
-- [ ] **Die Seite aus dem Zweig `freigabe`,** vor der ersten Freigabe: der
-      Benutzer stellt auf GitHub unter Settings → Pages → «Build and
-      deployment» die Quelle von `main` auf `freigabe` um, Ordner
-      «/ (root)». Den Zweig gibt es seit 2026-12-04, auf dem Stand von
-      Schritt 2. Bis dahin veröffentlicht jeder Push nach `main` die Seite
-      (Schritt 2, [[Arbeitsweise]]).
 - [x] **Wie gross ein Update ist** (Schritt 4): Pyodide kommt nur mit
       dem ganzen Paket, wie Python (Vorschlag vom 2026-12-04, der Benutzer
       hat mit «ok, mach weiter» geantwortet). Das Zip eines Updates hat
       damit 6.6 MB statt 20 MB; das Paket der Kernquellen bleibt darin.
 
-- [ ] **Ein zweiter Faktor für das GitHub-Konto** (Benutzer, Empfehlung
-      am 2026-12-04 angenommen; offen, bis er sagt, dass er an ist): was er
-      freigibt, holt sich danach jedes Programm mit «automatisch». Auf
-      GitHub unter Settings → Password and authentication →
-      Two-factor authentication.
 - [ ] **Updates einmal gegen GitHub selbst,** nach der ersten Freigabe:
       «Jetzt prüfen», holen, neu starten, zurückwählen. Bis dahin geprüft
       gegen eine nachgebaute Freigabe; dass das Python des Pakets GitHub
@@ -110,16 +98,6 @@ jeder Freigabe auf die Rechner von GitHub – eingetragen in
       - Claude Desktop aus dem Microsoft Store: liegen seine Einstellungen
         unter `%LOCALAPPDATA%\Packages\Claude_…`
         (`einrichtung.claude_datei`, nach Vorgabe, nicht nachgeschlagen)?
-
-- [ ] **Frage an den Benutzer: die Markierung «aus dem Internet»**
-      (2026-12-05). Unter Windows und auf dem Mac nimmt das Programm beim
-      ersten Start seinem Ordner die Markierung, mit der ein Browser alles
-      Geladene versieht – erst nachdem der Benutzer die Warnung des Systems
-      bestätigt hat (`windows.herkunft_entfernen`,
-      `werkzeug/starter/OpenCivil.command`). Ohne das prüfte das System
-      jede Bibliothek des Python einzeln und hielte jede an, und Windows
-      fragte wieder. Die Anleitung sagt es. Empfehlung: so lassen – ein
-      Installationsprogramm legt seine Dateien auch ohne Markierung ab.
 
 - [ ] **Dateien von vor dem 2026-11-25 gehen nicht auf** – schon vor den
       Datenfassungen nicht: der Werkstoffsatz gilt seit 2026-11-20 je
