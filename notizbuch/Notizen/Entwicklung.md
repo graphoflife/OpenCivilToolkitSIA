@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-05 · Fassung 1.0
+
+Die erste freigegebene Fassung (Benutzer, 2026-12-05), nach «Fassung
+freigeben» in [[Arbeitsweise]].
+
+- **«Was ist neu»** in vier Sprachen, `fassungen/1.0.md`: GitHub zeigt die
+  Datei als Text der Freigabe, darunter je Sprache, wie man installiert;
+  die Seite zeigt den deutschen Teil einmal jedem, der sie schon benutzt
+  hat. Auf der Freigabe liegen die vier Pakete, das Programm als Zip für
+  Updates und `SHA256SUMS`, alles geprüft auf den vier Rechnern von GitHub.
+- **Die Seite im Netz** kommt seit dem 2026-12-05 aus dem Zweig
+  `freigabe` (vom Benutzer umgestellt) und steht jetzt auf 1.0. Vorher
+  vermisste der Benutzer dort die Anleitung «Installation»: der Zweig
+  stand auf dem Stand von Schritt 2, als es sie noch nicht gab.
+- **Der Link «alle Fassungen»** in «Über» ist die erste Adresse eines
+  fremden Servers in der Seite, und der Test des Haftungsausschlusses
+  schlug an. Ein Link, der erst mit einem Klick aufgeht, schickt nichts
+  von dem, was man eingibt: der Absatz bleibt, und niemand muss ihn neu
+  bestätigen. Der Test lässt nur Links auf die Seite des Werkzeugs bei
+  GitHub zu, in einem neuen Fenster und ohne Referrer.
+
+---
+
 ## 2026-12-04 · Windows und Mac: das Programm und die Pakete
 
 Schritt 5 des Plans, ohne Windows und ohne Mac auf diesem Rechner: was nur

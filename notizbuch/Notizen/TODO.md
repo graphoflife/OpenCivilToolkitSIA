@@ -27,9 +27,8 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
 - [x] 5 Windows und Mac (das Python je System, `opencivil/programm/system.py`,
       `werkzeug/systempaket.py`; am 2026-12-05 grün auf den vier Rechnern
       von GitHub: alle Tests, packen, ausgepackt starten)
-- [ ] **Fassung 1.0** – vom Benutzer am 2026-12-05 gewünscht, nach
-      «Fassung freigeben» in [[Arbeitsweise]]. «Was ist neu»
-      (`fassungen/1.0.md`) liegt ihm vor; weiter erst nach seinem Ja.
+- [x] **Fassung 1.0**, freigegeben am 2026-12-05 (`v1.0.0`), die Seite
+      im Netz nachgezogen
 - [ ] 6 Sprachen: Gerüst und Lexikon
 - [ ] 7 Oberfläche und Meldungen in vier Sprachen
 - [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.1**
