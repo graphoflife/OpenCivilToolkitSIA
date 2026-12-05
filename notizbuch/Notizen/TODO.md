@@ -90,6 +90,27 @@ jeder Freigabe auf die Rechner von GitHub – eingetragen in
       seiner Datei behält, wenn es sie selbst schreibt, zeigt erst der echte
       Rechner.
 
+- [ ] **Die Pakete für Windows und den Mac einmal von Hand** – bis dahin
+      geprüft nur von den Rechnern von GitHub, ohne Bildschirm. Solange es
+      niemand getan hat, sagt es die Seite der Freigabe
+      (`NICHT_VON_HAND` in `werkzeug/freigabe.py`, danach dort löschen).
+      Zu sehen ist dabei:
+      - die Warnungen beim ersten Start und ihre Knöpfe, wie die Anleitung
+        sie nennt (nach Vorgabe, nicht nachgeschlagen): unter Windows
+        «Der Computer wurde durch Windows geschützt», «Weitere
+        Informationen», «Trotzdem ausführen» und «Möchten Sie diese Datei
+        ausführen?»; auf macOS 15 «Fertig», dann unter «Datenschutz &
+        Sicherheit» «Dennoch öffnen»;
+      - ob «Alle extrahieren» unter Windows die Namen mit Umlauten richtig
+        auspackt, etwa die Seiten der Formelsammlung;
+      - der Eintrag im Startmenü und im Ordner Programme, mit Zeichen,
+        und dass er ohne Konsole und ohne Terminal startet;
+      - die Zeile für Claude Code unter Windows in cmd – und ob PowerShell
+        das «--» darin verschluckt; dann gehörte das in die Anleitung;
+      - Claude Desktop aus dem Microsoft Store: liegen seine Einstellungen
+        unter `%LOCALAPPDATA%\Packages\Claude_…`
+        (`einrichtung.claude_datei`, nach Vorgabe, nicht nachgeschlagen)?
+
 - [ ] **Dateien von vor dem 2026-11-25 gehen nicht auf** – schon vor den
       Datenfassungen nicht: der Werkstoffsatz gilt seit 2026-11-20 je
       Material (`werkstoffsatz` → `werkstoffsaetze`), die Rechenart seit

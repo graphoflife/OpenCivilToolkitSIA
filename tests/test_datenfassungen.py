@@ -107,7 +107,7 @@ def angepasst_als_text() -> str:
     teile = []
     for fassung, datei in archivdateien():
         _, saetze = Mappe.oeffnen(roh(datei))
-        teile.append(f"== {datei.relative_to(ARCHIV)} (Datenfassung {fassung})\n"
+        teile.append(f"== {datei.relative_to(ARCHIV).as_posix()} (Datenfassung {fassung})\n"
                      + "".join(f"- {satz}\n" for satz in saetze or ["(nichts angepasst)"]))
     return "\n".join(teile)
 

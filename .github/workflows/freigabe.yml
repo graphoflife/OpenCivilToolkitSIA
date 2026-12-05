@@ -143,10 +143,15 @@ jobs:
           "$PY" werkzeug/anmerken.py "Das Python holen"
           "$PY" werkzeug/laufzeit.py holen --system ${{ matrix.system }}
 
+      # Die Prüfungen laufen auch nach einer, die scheiterte: so sagt ein Lauf
+      # alles auf einmal. Zum Entwurf kommt das Paket trotzdem nur, wenn jeder
+      # Schritt davor gelang -- ohne eigene Bedingung gilt success().
       - name: Alle Tests
+        if: ${{ !cancelled() }}
         run: '"$PY" werkzeug/anmerken.py "Alle Tests" "$PY" -m tests.alle'
 
       - name: Packen und ausgepackt starten
+        if: ${{ !cancelled() }}
         run: >-
           "$PY" werkzeug/anmerken.py "Packen und starten"
           "$PY" werkzeug/paket.py --ziel paket --system ${{ matrix.system }} --pruefen

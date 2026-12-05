@@ -37,10 +37,19 @@ WURZEL = Path(__file__).resolve().parents[1]
 #: Ohne Proxy, wie das Programm selbst fragt.
 DIREKT = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
+#: So lange darf ein Start höchstens brauchen: auf einem langsamen Rechner
+#: von GitHub, der neben anderen Tests alle Dateien erst übersetzt, über 30 s.
+START_S = 120
+
 #: Wie das System das Programm beenden lässt, etwa beim Abmelden: mit SIGTERM,
 #: unter Windows mit Strg+Pause an seine eigene Prozessgruppe.
 BEENDEN = getattr(signal, "CTRL_BREAK_EVENT", signal.SIGTERM)
 GRUPPE = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {}
+
+
+def als(welches):
+    """Solange gilt das System ``welches`` -- seine Regeln gelten auf jedem Rechner, der prüft."""
+    return mock.patch.object(system, "welches", return_value=welches)
 
 
 def fragen(adresse, rumpf=None, herkunft=None):
@@ -129,25 +138,22 @@ class TestAnwesenheit(unittest.TestCase):
 
 class TestFenster(unittest.TestCase):
 
-    def als(self, welches):
-        return mock.patch.object(system, "welches", return_value=welches)
-
     def test_chromium_bekommt_ein_eigenes_fenster(self):
         da = {"chromium": "/usr/bin/chromium", "brave": "/snap/bin/brave"}
-        with self.als(system.LINUX):
+        with als(system.LINUX):
             self.assertEqual(fenster.befehl("http://127.0.0.1:8262/web/", da.get),
                              ["/usr/bin/chromium", "--app=http://127.0.0.1:8262/web/"])
 
     def test_unter_windows_edge_wo_kein_chrome_ist(self):
         edge = str(Path("C:/Programme (x86)") / "Microsoft" / "Edge" / "Application" / "msedge.exe")
-        with self.als(system.WINDOWS), \
+        with als(system.WINDOWS), \
                 mock.patch.dict(os.environ, {"ProgramFiles(x86)": "C:/Programme (x86)"}):
             self.assertEqual(fenster.befehl("http://127.0.0.1:8262/web/", {edge: edge}.get),
                              [edge, "--app=http://127.0.0.1:8262/web/"])
 
     def test_auf_dem_mac_ueber_open(self):
         chrome = "/Applications/Google Chrome.app"
-        with self.als(system.MAC):
+        with als(system.MAC):
             self.assertEqual(fenster.befehl("http://127.0.0.1:8262/web/", {chrome: chrome}.get),
                              ["open", "-n", "-a", chrome, "--args",
                               "--app=http://127.0.0.1:8262/web/"])
@@ -164,14 +170,17 @@ class TestFenster(unittest.TestCase):
 class TestPfade(unittest.TestCase):
 
     def test_die_dokumente_nach_user_dirs(self):
+        """Unter Linux: wo xdg-user-dirs die Dokumente hinlegt."""
         with tempfile.TemporaryDirectory() as ordner:
             einstellungen = Path(ordner)
             umgebung = {"XDG_CONFIG_HOME": str(einstellungen)}
-            with mock.patch.dict(os.environ, umgebung):
+            with als(system.LINUX), mock.patch.dict(os.environ, umgebung):
                 self.assertEqual(pfade.dokumente(), Path.home() / "Documents/OpenCivil")
+                # Absolut auf jedem System, das prüft -- unter Windows mit Laufwerk.
+                anderswo = Path("/daten/Schriften").resolve()
                 for zeile, ordner_der_dokumente in (
                         ('XDG_DOCUMENTS_DIR="$HOME/Dokumente"', Path.home() / "Dokumente"),
-                        ('XDG_DOCUMENTS_DIR="/daten/Schriften"', Path("/daten/Schriften")),
+                        (f'XDG_DOCUMENTS_DIR="{anderswo}"', anderswo),
                         # Abgeschaltet: kein eigener Ordner, kein neuer «Documents».
                         ('XDG_DOCUMENTS_DIR="$HOME"', Path.home())):
                     with self.subTest(zeile=zeile):
@@ -181,25 +190,27 @@ class TestPfade(unittest.TestCase):
                         self.assertEqual(pfade.dokumente(), ordner_der_dokumente / "OpenCivil")
 
     def test_xdg(self):
+        """Unter Linux nach der Spezifikation von XDG."""
         absolut = str(Path("/zustand").resolve())
-        with mock.patch.dict(os.environ, {"XDG_STATE_HOME": absolut}):
-            self.assertEqual(pfade.zustand(), Path(absolut) / "OpenCivil")
-        # Ein relativer Pfad zählt nicht, wie die Spezifikation es will.
-        for wert in ("", "relativ"):
-            with self.subTest(wert=wert), mock.patch.dict(os.environ, {"XDG_STATE_HOME": wert}):
-                self.assertEqual(pfade.zustand(), Path.home() / ".local/state/OpenCivil")
+        with als(system.LINUX):
+            with mock.patch.dict(os.environ, {"XDG_STATE_HOME": absolut}):
+                self.assertEqual(pfade.zustand(), Path(absolut) / "OpenCivil")
+            # Ein relativer Pfad zählt nicht, wie die Spezifikation es will.
+            for wert in ("", "relativ"):
+                with self.subTest(wert=wert), mock.patch.dict(os.environ, {"XDG_STATE_HOME": wert}):
+                    self.assertEqual(pfade.zustand(), Path.home() / ".local/state/OpenCivil")
 
     def test_windows_und_mac(self):
         heim = Path("/heim").resolve()
         umgebung = {"APPDATA": str(heim / "Roaming"), "LOCALAPPDATA": str(heim / "Local")}
         with mock.patch.object(Path, "home", return_value=heim), \
                 mock.patch.dict(os.environ, umgebung):
-            with mock.patch.object(system, "welches", return_value=system.WINDOWS), \
+            with als(system.WINDOWS), \
                     mock.patch.object(windows, "dokumente", return_value=heim / "OneDrive" / "Dok"):
                 self.assertEqual((pfade.zustand(), pfade.einstellungen(), pfade.dokumente()),
                                  (heim / "Local" / "OpenCivil", heim / "Roaming" / "OpenCivil",
                                   heim / "OneDrive" / "Dok" / "OpenCivil"))
-            with mock.patch.object(system, "welches", return_value=system.MAC):
+            with als(system.MAC):
                 mac = heim / "Library" / "Application Support" / "OpenCivil"
                 self.assertEqual((pfade.zustand(), pfade.einstellungen(), pfade.dokumente()),
                                  (mac, mac, heim / "Documents" / "OpenCivil"))
@@ -410,7 +421,7 @@ class TestEinrichtung(unittest.TestCase):
         # Eingetragen hat es das Paket in «alt»; das liegt nicht mehr dort.
         Einrichtung(ordner / "alt", einrichtung.menue, einrichtung.claude,
                     einrichtung.einstellungen).aendern({"menue": True})
-        programm = starter.Programm(0, Anwesenheit(warten=0.5, nachlauf=0.3, stille=60),
+        programm = starter.Programm(0, Anwesenheit(warten=5, nachlauf=0.3, stille=60),
                                     dokumente=ordner / "Dokumente", einrichtung=einrichtung)
         satz = (f"Der Eintrag im Menü der Programme zeigt jetzt hierher; das Programm lag "
                 f"vorher in {ordner / 'alt'}.")
@@ -419,6 +430,9 @@ class TestEinrichtung(unittest.TestCase):
         faden = threading.Thread(target=programm.betreiben, args=(ordner,),
                                  kwargs={"mit_fenster": False})
         faden.start()
+        # Eine Seite ist da, bis der Test sie gehen lässt: so endet das Programm
+        # nicht zwischen zwei Fragen, auch auf einem langsamen Rechner.
+        self.assertEqual(fragen(programm.adresse + "programm/hier", {"seite": "a"})[0], 200)
         try:
             status, stand = fragen(programm.adresse + "programm/einrichtung")
             self.assertEqual((status, stand["paket"], stand["nachgezogen"]),
@@ -428,6 +442,7 @@ class TestEinrichtung(unittest.TestCase):
             self.assertEqual((status, stand["menue"]["an"]), (200, False))
             self.assertFalse(einrichtung.menue.datei.exists())
         finally:
+            fragen(programm.adresse + "programm/weg", {"seite": "a"})
             faden.join(10)
         self.assertIn(mock.call(satz, flush=True), gemeldet.call_args_list)
 
@@ -520,10 +535,11 @@ class TestStarter(unittest.TestCase):
         protokoll.parent.mkdir(parents=True)
         protokoll.write_bytes(b"x" * (starter.PROTOKOLL_BYTES + 1))
         prozess = self.starten("--protokoll")
-        frist = time.monotonic() + 30
-        while "Oberfläche läuft auf" not in (protokoll.read_text(encoding="utf-8")
-                                              if protokoll.exists() else ""):
-            self.assertLess(time.monotonic(), frist, "Das Programm meldet sich nicht.")
+        frist = time.monotonic() + START_S
+        while "Oberfläche läuft auf" not in (geschrieben := (protokoll.read_text(encoding="utf-8")
+                                                             if protokoll.exists() else "")):
+            self.assertLess(time.monotonic(), frist,
+                            f"Das Programm meldet sich nicht. Im Protokoll steht:\n{geschrieben[-2000:]}")
             self.assertIsNone(prozess.poll())
             time.sleep(0.1)
         prozess.send_signal(BEENDEN)

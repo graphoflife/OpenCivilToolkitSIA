@@ -53,10 +53,20 @@ class TestAnmerkungen(unittest.TestCase):
         self.assertEqual(len(gefunden[0]), anmerken.ZEICHEN + 1)
 
     def test_hoechstens_so_viele_wie_github_zeigt(self):
-        gefunden = anmerken.anmerkungen("".join(f"{'=' * 70}\nFAIL: test_{i}\n" for i in range(15)))
+        gefunden = anmerken.anmerkungen("".join(f"{'=' * 70}\nFAIL: test_{i}\nAssertionError\n"
+                                                for i in range(15)))
         self.assertEqual(len(gefunden), anmerken.HOECHSTENS)
-        self.assertEqual(gefunden[-2], "FAIL: test_8")
-        self.assertIn("6 weitere Fehler", gefunden[-1])
+        self.assertEqual(gefunden[-2], "FAIL: test_8\nAssertionError")
+        # Die letzte nennt die übrigen, je mit ihrer ersten Zeile.
+        self.assertEqual(gefunden[-1], "\n".join(["… und 6 weitere Fehler:",
+                                                  *(f"FAIL: test_{i}" for i in range(9, 15))]))
+
+    def test_auch_die_liste_der_uebrigen_hat_ihre_grenze(self):
+        gefunden = anmerken.anmerkungen("".join(f"{'=' * 70}\nERROR: test_{i:04d} (tests.test_x)\n"
+                                                for i in range(1000)))
+        self.assertTrue(gefunden[-1].startswith("… und 991 weitere Fehler:\nERROR: test_0009 "))
+        self.assertTrue(gefunden[-1].endswith("…"))
+        self.assertEqual(len(gefunden[-1]), anmerken.ZEICHEN + 1)
 
     def test_die_zeile_fuer_github(self):
         self.assertEqual(anmerken.zeile("Alle: Tests, 100%", "a\nb 5%\r"),

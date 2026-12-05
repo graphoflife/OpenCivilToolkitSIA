@@ -4,10 +4,9 @@ und menue.py), für Linux, Windows und macOS.
 
 Geprüft wird nur in leeren Ordnern: nie im echten Menü, nie in den echten
 Einstellungen von Claude. Das Paket liegt dafür an einem Ort mit allem, was
-ein Pfad haben kann und eine Zeile im Menü zerbräche: Leerzeichen,
-Anführungszeichen, «$», «`», «%» und ein Rückstrich. Die Verknüpfung im
-Startmenü von Windows schreibt hier ein Ersatz; die echte prüfen die Rechner
-von GitHub.
+ein Pfad haben kann und eine Zeile im Menü zerbräche (:data:`SELTSAM`). Die
+Verknüpfung im Startmenü von Windows schreibt hier ein Ersatz; die echte
+prüfen die Rechner von GitHub.
 """
 
 import json
@@ -32,6 +31,12 @@ from opencivil.programm.paketordner import (
 )
 
 WURZEL = Path(__file__).resolve().parents[1]
+
+#: Der Ort des Pakets: Leerzeichen, Anführungszeichen, «$», «`», «%» und ein
+#: Rückstrich -- unter Windows, wo kein Name «"» oder «\» haben kann, dafür
+#: «&», «^», «!», «%» und Klammern, die eine Zeile für cmd zerbrächen.
+SELTSAM = ("Mein Werk & Co ^x! %USERPROFILE% (100%) ä" if os.name == "nt"
+           else 'Mein "Werk" $HOME `x` 100% a\\b')
 
 
 def wert_lesen(wert):
@@ -98,7 +103,7 @@ class EinrichtungTest(unittest.TestCase):
 
     def setUp(self):
         self.ordner = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.paket = paket_anlegen(self.ordner / 'Mein "Werk" $HOME `x` 100% a\\b' / "OpenCivil")
+        self.paket = paket_anlegen(self.ordner / SELTSAM / "OpenCivil")
         self.claude = self.ordner / "config" / "Claude" / "claude_desktop_config.json"
         self.claude.parent.mkdir(parents=True)
         self.einrichtung = self.neu(self.paket)
@@ -403,7 +408,7 @@ class TestMac(unittest.TestCase):
 
     def setUp(self):
         self.ordner = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        self.paket = paket_anlegen(self.ordner / 'Mein "Werk" $HOME `x` 100% a\\b' / "OpenCivil")
+        self.paket = paket_anlegen(self.ordner / SELTSAM / "OpenCivil")
         (self.paket / ZEICHEN["mac"]).write_bytes(b"icns")
         # Der Starter sagt, wie er gerufen wurde.
         (self.paket / STARTER).write_text('#!/bin/sh\nprintf "%s\\n" "$0" "$@"\n',

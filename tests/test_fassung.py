@@ -369,6 +369,22 @@ class TestAblauf(unittest.TestCase):
                         for befehl in ("tests.alle", "werkzeug/paket.py", "laufzeit.py"):
                             self.assertNotIn(befehl, schritt)
 
+    def test_eine_probe_sagt_alles_auf_einmal(self):
+        """
+        Scheitert eine Prüfung, laufen die übrigen trotzdem; zum Entwurf kommt
+        nur, was alle bestanden hat -- ohne Bedingung über den Stand gilt success().
+        """
+        weiter = "if: ${{ !cancelled() }}"
+        geprueft = []
+        for schritt in _schritte(_teile(self.freigabe)["pruefen"])[1]:
+            with self.subTest(schritt=schritt.splitlines()[0]):
+                if "gh release" in schritt:
+                    self.assertNotRegex(schritt, r"always\(\)|failure\(\)|cancelled\(\)")
+                elif "-m tests.alle" in schritt or "werkzeug/paket.py" in schritt:
+                    self.assertIn(weiter, schritt)
+                    geprueft.append(schritt)
+        self.assertEqual(len(geprueft), 2)
+
     def test_je_system_ein_rechner(self):
         """Jedes Paket packt, prüft und lädt ein Rechner seines Systems; das Programm als Zip der für Linux."""
         matrix = {treffer.group(1): dict(re.findall(r"^ {12}([\w-]+): (.*)$", treffer.group(2), re.M))

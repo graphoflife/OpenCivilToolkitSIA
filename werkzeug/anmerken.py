@@ -12,7 +12,9 @@ liest man auch ohne Anmeldung, was fehlt (``.github/workflows/freigabe.yml``).
 Eine Anmerkung ist bei unittest jeder Block «ERROR:» oder «FAIL:» mit
 seinem Traceback, sonst das Ende der Ausgabe. Höchstens :data:`HOECHSTENS`
 je Befehl -- mehr zeigt GitHub je Schritt nicht --, jede höchstens
-:data:`ZEICHEN` Zeichen lang.
+:data:`ZEICHEN` Zeichen lang. Sind es mehr Fehler, nennt die letzte die
+übrigen mit ihrer ersten Zeile: so weiss man nach einem Lauf, was alles
+scheitert, auch ohne das Protokoll.
 
 Kein fremdes Paket: ``subprocess`` und ``re`` aus der Standardbibliothek.
 """
@@ -39,10 +41,13 @@ def anmerkungen(ausgabe: str) -> List[str]:
     """Woran ein Befehl scheiterte, aus dem, was er schrieb: je Fehler von unittest ein Text, sonst das Ende."""
     bloecke = [_SCHLUSS.split(teil)[0].strip() for teil in _BLOCK.split(ausgabe)]
     fehler = [b for b in bloecke if b.startswith(("ERROR:", "FAIL:"))] or [ausgabe.strip()]
-    if len(fehler) > HOECHSTENS:
-        fehler = fehler[:HOECHSTENS - 1] + [f"… und {len(fehler) - HOECHSTENS + 1} weitere Fehler: "
-                                            f"das Protokoll des Laufs nennt sie."]
-    return [f if len(f) <= ZEICHEN else "…" + f[-ZEICHEN:] for f in fehler]
+    gekuerzt = [f if len(f) <= ZEICHEN else "…" + f[-ZEICHEN:] for f in fehler[:HOECHSTENS]]
+    if len(fehler) <= HOECHSTENS:
+        return gekuerzt
+    weitere = fehler[HOECHSTENS - 1:]
+    liste = "\n".join([f"… und {len(weitere)} weitere Fehler:",
+                       *(f.partition("\n")[0] for f in weitere)])
+    return gekuerzt[:-1] + [liste if len(liste) <= ZEICHEN else liste[:ZEICHEN] + "…"]
 
 
 def zeile(titel: str, text: str) -> str:

@@ -38,7 +38,10 @@ class TestEineSitzung(unittest.TestCase):
     def setUpClass(cls):
         ordner = tempfile.TemporaryDirectory()
         cls.addClassCleanup(ordner.cleanup)
-        cls.datei = Path(ordner.name, "probe.json")
+        # Aufgelöst, wie der Zugang einen Pfad nennt: auf dem Mac liegt /var
+        # unter /private, unter Windows hat der Ordner der Zwischendateien
+        # einen kurzen Namen (RUNNER~1).
+        cls.datei = Path(ordner.name).resolve() / "probe.json"
         nachrichten = [
             anfrage(1, "initialize", protocolVersion="2025-03-26", capabilities={},
                     clientInfo={"name": "test", "version": "0"}),
@@ -150,7 +153,7 @@ class TestWerkzeuge(unittest.TestCase):
         self.v.werkzeug("eintrag_anlegen", app="querschnitte")
         ordner = tempfile.TemporaryDirectory()
         self.addCleanup(ordner.cleanup)
-        self.ordner = Path(ordner.name)
+        self.ordner = Path(ordner.name).resolve()   # wie der Zugang ihn nennt (oben)
 
     def gut(self, werkzeug, **argumente):
         text, fehler = self.v.werkzeug(werkzeug, **argumente)

@@ -124,9 +124,10 @@ Nummer, bevor der Ablauf sie geprüft hat. So geht eine Freigabe:
 1. «Was ist neu» schreiben, aus [[Entwicklung]] seit der letzten Freigabe,
    in einfacher Sprache: `fassungen/1.1.md`, je Sprache ein Abschnitt
    `## Deutsch`, `## English`, `## Français`, `## Italiano`, darin je Satz
-   eine Zeile `- …`. GitHub zeigt die Datei wörtlich, die Seite den
-   Abschnitt ihrer Sprache. Dem Benutzer zeigen; weiter erst nach seinem
-   Ja.
+   eine Zeile `- …`. GitHub zeigt die Datei wörtlich, darunter je
+   Sprache, wie man installiert (`werkzeug/freigabe.py`); die Seite zeigt
+   den Abschnitt ihrer Sprache. Dem Benutzer zeigen; weiter erst nach
+   seinem Ja.
 2. `FASSUNG = "1.1"` setzen.
 3. Wie vor jedem Commit, dazu `python3 werkzeug/freigabe.py pruefen v1.1.0`.
 4. Commit «Fassung 1.1», die Marke setzen, beides pushen:
@@ -135,20 +136,29 @@ Nummer, bevor der Ablauf sie geprüft hat. So geht eine Freigabe:
    Zahlen. Atomar: nimmt GitHub `main` nicht an, etwa weil dort schon
    Neueres liegt, kommt auch die Marke nicht an – sonst gäbe es eine
    Freigabe aus einem Commit, der nie auf `main` landet.
-5. Den Ablauf «Freigabe» auf GitHub abwarten. Er prüft die Marke, lässt
-   alle Tests laufen, packt das Programm (`werkzeug/paket.py`), startet es
-   ausgepackt und legt die Freigabe an: «Was ist neu», das Zip und seine
-   Prüfsumme. Ohne `gh` fragt man GitHub mit
-   `curl -s "https://api.github.com/repos/graphoflife/OpenCivilToolkitSIA/actions/runs?per_page=3"`.
+5. Den Ablauf «Freigabe» auf GitHub abwarten. Er prüft die Marke und legt
+   die Freigabe als Entwurf an. Dann nimmt sich je ein Rechner Linux,
+   Windows, den Mac mit Apple-Chip und den mit Intel vor: alle Tests, das
+   Paket seines Systems packen und ausgepackt starten
+   (`werkzeug/paket.py`), es zum Entwurf laden. Sind alle grün, kommen die
+   Prüfsummen dazu, und die Freigabe ist veröffentlicht: «Was ist neu»,
+   die vier Pakete, das Programm als Zip für Updates und `SHA256SUMS`.
+   Ohne `gh` fragt man GitHub mit
+   `curl -s "https://api.github.com/repos/graphoflife/OpenCivilToolkitSIA/actions/workflows/freigabe.yml/runs?per_page=3"`;
+   die Teile eines Laufs nennt `…/actions/runs/<Lauf>/jobs`. Das
+   Protokoll liest nur, wer angemeldet ist; was scheitert, steht darum
+   als Anmerkung, die jeder liest: `…/check-runs/<Teil>/annotations`.
 6. Ist er grün, die Seite nachziehen:
    `git push origin "v1.1.0^{commit}:refs/heads/freigabe"`. Das tut der
    Ablauf nicht selbst: was ein Workflow mit seinem Schlüssel in einen
    Zweig schiebt, baut GitHub Pages nicht neu. Nach etwa 20 s nennt die
    Seite unter «Über» die neue Fassung, und wer sie schon benutzt hat,
    sieht einmal, was neu ist.
-7. Scheitert der Ablauf, ist nichts veröffentlicht: beheben, die Marke
-   löschen (`git push origin :refs/tags/v1.1.0`, `git tag -d v1.1.0`) und
-   neu setzen.
+7. Scheitert der Ablauf, ist nichts veröffentlicht – es bleibt ein
+   Entwurf, den nur sieht, wer am Repo schreibt, und der nächste Lauf
+   derselben Marke ersetzt ihn: beheben, die Marke löschen
+   (`git push origin :refs/tags/v1.1.0`, `git tag -d v1.1.0`) und neu
+   setzen.
 
 Den Ablauf ausprobieren, ohne etwas freizugeben: eine Marke `probe-…`,
 etwa `probe-2026-12-04`, lässt ihn alles tun ausser der Freigabe. Danach
