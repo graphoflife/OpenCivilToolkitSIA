@@ -1,5 +1,5 @@
 ---
-erzeugt: 070ef183c4a3
+erzeugt: 20ee13610cc3
 art: modul
 tags: [modul]
 ---
@@ -111,7 +111,7 @@ Was die Fassung neu bringt, je Sprache – aus [[opencivil.fassung#neu_text|neu_
 
 ## Konstanten
 
-- `FASSUNG = None` – Die zuletzt freigegebene Fassung – `None` vor der ersten.
+- `FASSUNG = '1.0'` – Die zuletzt freigegebene Fassung – `None` vor der ersten.
 - `REPO = 'https://github.com/graphoflife/OpenCivilToolkitSIA'` – Wo das Werkzeug liegt, und seine Freigaben mit allem zum Herunterladen.
 - `FREIGABEN = f'{REPO}/releases'`
 - `ORDNER = Path(__file__).resolve().parents[1] / 'fassungen'` – Was jede Fassung neu bringt: `fassungen/1.1.md` und so fort.

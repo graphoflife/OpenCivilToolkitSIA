@@ -184,7 +184,8 @@ class TestSeite(unittest.TestCase):
             block = bruecke.fassungsvorlage()
         self.assertIn('<template id="fassung" data-fassung="1.1">', block)
         self.assertIn(f'<p class="fassung-zeile">Fassung 1.1 · <span title="', block)
-        self.assertIn(f'<a href="{fassung.FREIGABEN}" target="_blank" rel="noopener">', block)
+        self.assertIn(f'<a href="{fassung.FREIGABEN}" target="_blank" rel="noopener noreferrer">',
+                      block)
         self.assertIn("<h3>Neu in Fassung 1.1</h3>", block)
         self.assertIn("<li>Die Seite sagt, welche Fassung sie ist.</li>", block)
         self.assertIn("<li>Ein &quot;Zeichen&quot; mehr.</li>", block)

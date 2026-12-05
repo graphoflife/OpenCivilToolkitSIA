@@ -424,8 +424,10 @@ def fassungsvorlage() -> str:
     if nummer is None:
         zeile = f"Noch keine Fassung freigegeben · {daten}"
     else:
+        # Ein Link, der erst mit einem Klick aufgeht und nicht sagt, von wo:
+        # er schickt nichts (opencivil/haftung.py, «Was man eingibt»).
         zeile = (f'Fassung {e(nummer)} · {daten} · <a href="{e(fassungsmodul.FREIGABEN)}" '
-                 'target="_blank" rel="noopener">alle Fassungen</a>')
+                 'target="_blank" rel="noopener noreferrer">alle Fassungen</a>')
     zeilen = [f'<template id="fassung" data-fassung="{e(nummer or "")}">',
               f'  <p class="fassung-zeile">{zeile}</p>']
     if nummer is not None:

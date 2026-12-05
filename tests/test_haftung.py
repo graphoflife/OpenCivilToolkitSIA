@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from opencivil import haftung
+from opencivil import fassung, haftung
 from opencivil.web import bruecke
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -84,11 +84,18 @@ class TestNichtsAnFremdeServer(unittest.TestCase):
     """
     Der letzte Absatz sagt, dass Eingaben den eigenen Rechner nicht verlassen.
     Darüber wacht dieser Test: keine Adresse eines fremden Servers in der
-    Oberfläche -- nur die Namensräume von SVG und MathML, die nichts holen.
+    Oberfläche -- nur die Namensräume von SVG und MathML, die nichts holen,
+    und Links auf die Seite des Werkzeugs bei GitHub (:data:`LINK`).
     Schlägt er an, muss der Absatz mit (opencivil/haftung.py).
     """
 
     NAMENSRAEUME = {"http://www.w3.org/2000/svg", "http://www.w3.org/1998/Math/MathML"}
+
+    #: Ein Link auf die Seite des Werkzeugs bei GitHub, etwa «alle Fassungen»
+    #: in «Über»: er holt nichts und schickt nichts -- erst ein Klick öffnet
+    #: ihn, in einem neuen Fenster und ohne zu sagen, von welcher Seite er kommt.
+    LINK = re.compile(rf'<a href="({re.escape(fassung.REPO)}(?:/[^"]*)?)" target="_blank" '
+                      rf'rel="noopener noreferrer">')
 
     def test_keine_fremde_adresse_im_code_der_seite(self):
         dateien = [*sorted((WURZEL / "web" / "js").glob("*.js")), *sorted((WURZEL / "web" / "css").glob("*.css")),
@@ -98,9 +105,21 @@ class TestNichtsAnFremdeServer(unittest.TestCase):
             # Kommentare zählen nicht: sie holen nichts.
             text = re.sub(r"/\*.*?\*/|<!--.*?-->", "", text, flags=re.S)
             text = re.sub(r"^\s*//.*$", "", text, flags=re.M)
+            links = set(self.LINK.findall(text))
             for adresse in re.findall(r"https?://[^\s'\"`)]+", text):
                 with self.subTest(datei=datei.name, adresse=adresse):
-                    self.assertIn(adresse, self.NAMENSRAEUME)
+                    self.assertIn(adresse, self.NAMENSRAEUME | links)
+
+    def test_ein_link_nur_auf_die_seite_des_werkzeugs(self):
+        """Nicht auf eine andere Seite, und nicht so, dass er sagt, woher er kommt."""
+        gut = f'<a href="{fassung.FREIGABEN}" target="_blank" rel="noopener noreferrer">'
+        self.assertEqual(self.LINK.findall(gut), [fassung.FREIGABEN])
+        for schlecht in (gut.replace(fassung.REPO, "https://example.com/x"),
+                         gut.replace(fassung.REPO, fassung.REPO + "-anders"),
+                         gut.replace(" noreferrer", ""),
+                         gut.replace(' target="_blank"', "")):
+            with self.subTest(link=schlecht):
+                self.assertEqual(self.LINK.findall(schlecht), [])
 
 
 if __name__ == "__main__":

@@ -31,7 +31,10 @@ auf GitHub Pages nie --, rechnet Python im Browser. Projekte gehen nur an
 einen Server, den man selbst mit ``start_ui.py`` gestartet hat. Das
 Programm fragt GitHub nach neuen Fassungen (:mod:`opencivil.programm.freigaben`),
 ohne etwas von dem, was man eingegeben hat: darum «nichts davon» (Benutzer,
-2026-12-04). Ändert sich das, muss der Absatz mit.
+2026-12-04). Ein Link auf die Seite des Werkzeugs bei GitHub, etwa «alle
+Fassungen» in «Über», geht erst mit einem Klick auf, in einem neuen Fenster
+und ohne zu sagen, von welcher Seite er kommt: auch er schickt nichts davon
+(2026-12-05, mit der Fassung 1.0). Ändert sich das, muss der Absatz mit.
 """
 
 from __future__ import annotations

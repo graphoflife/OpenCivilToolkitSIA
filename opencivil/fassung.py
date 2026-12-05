@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 #: Die zuletzt freigegebene Fassung -- ``None`` vor der ersten.
-FASSUNG: Optional[str] = None
+FASSUNG: Optional[str] = "1.0"
 
 #: Wo das Werkzeug liegt, und seine Freigaben mit allem zum Herunterladen.
 REPO = "https://github.com/graphoflife/OpenCivilToolkitSIA"

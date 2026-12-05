@@ -144,7 +144,7 @@
       "./js/zeichnen.js": "./js/zeichnen.js?v=c8061ef1dbc1",
       "./js/zustand.js": "./js/zustand.js?v=2e9942ff4986",
       "./kern/notizbuch.json": "./kern/notizbuch.json?v=94c62b28099e",
-      "./kern/quellen.json": "./kern/quellen.json?v=4e52e657f550"
+      "./kern/quellen.json": "./kern/quellen.json?v=d4cd82caf2b0"
     }
   }
   </script>
@@ -197,8 +197,19 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="">
-  <p class="fassung-zeile">Noch keine Fassung freigegeben · <span title="Die Form, in der Projekte gespeichert werden. Eine Datei aus einer älteren Datenfassung geht auf; eine aus einer neueren braucht eine neuere Fassung des Werkzeugs.">Datenfassung 1</span></p>
+<template id="fassung" data-fassung="1.0">
+  <p class="fassung-zeile">Fassung 1.0 · <span title="Die Form, in der Projekte gespeichert werden. Eine Datei aus einer älteren Datenfassung geht auf; eine aus einer neueren braucht eine neuere Fassung des Werkzeugs.">Datenfassung 1</span> · <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a></p>
+  <div class="fassung-neu">
+    <h3>Neu in Fassung 1.0</h3>
+    <ul>
+      <li>Die erste freigegebene Fassung: die Seite ändert sich ab jetzt nur mit einer neuen Fassung, und «Über» nennt ihre Nummer.</li>
+      <li>OpenCivilToolkitSIA gibt es jetzt auch als Programm für Linux, Windows und macOS, mit eigenem Python – herunterladen, auspacken, starten; wie, sagt die Anleitung «Installation» im Notizbuch.</li>
+      <li>Das Programm öffnet sich in einem eigenen Fenster und legt den Arbeitsstand in den Ordner OpenCivil unter den Dokumenten statt in den Browser.</li>
+      <li>Auf Wunsch trägt es sich bei Claude ein: Claude kann dann über MCP Projekte öffnen, ändern und rechnen.</li>
+      <li>Neue Fassungen holt das Programm von GitHub, auf Wunsch von selbst, und es kann zur vorigen zurück.</li>
+      <li>Jede gespeicherte Datei trägt ihre Datenfassung: spätere Fassungen öffnen sie weiter, ohne eine Zahl darin umzudeuten.</li>
+    </ul>
+  </div>
 </template>
 <!-- Ende der Fassung -->
 
