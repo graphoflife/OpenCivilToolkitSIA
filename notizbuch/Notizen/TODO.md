@@ -33,8 +33,9 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 1.1 Stahl über 40 mm in der Querschnittsanalyse: f_y^{t>40} nach der
       Dickenregel des Stahlbaus, eine Funktion für beide (2026-12-10;
       Tabelle 1 am Seitenbild geprüft)
-- [ ] 1.2 Die Bewehrungssuche verschluckt Fehler (`laengs.py`,
-      `bewertung.py`, `spannungsanalyse/analysen.py`)
+- [x] 1.2 Die Bewehrungssuche verschluckt Fehler (`laengs.py`,
+      `bewertung.py`, `spannungsanalyse/analysen.py`); dazu rechnet der
+      Teillauf des Auges keine Bilder mehr (2026-12-10)
 - [ ] 1.3 Antworten des Kerns landen im richtigen Projekt (`kernAntwort`)
 - [ ] 1.4 Balkensystem:
   - [ ] `vergeben` nach dem Teilen

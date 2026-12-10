@@ -19,6 +19,7 @@ from opencivil.bewehrungssuche.laengs import _stahlflaeche, _ueber_grenze
 from opencivil.projekt import (
     KnickEintrag, ObergrenzeEintrag, PostenEintrag, Projekt,
 )
+from opencivil.projekt.lesen import ProjektFehler
 from opencivil.web import dienst
 
 
@@ -301,6 +302,38 @@ class TestEineBewehrungDieNichtPasst(unittest.TestCase):
         bewertung = bewerte(self.zu_dick())
         self.assertEqual(bewertung.abstand(), math.inf)
         self.assertIn("die oberen und unteren Lagen kreuzten sich", bewertung.fehler)
+
+
+class TestFehlerKommenAn(unittest.TestCase):
+    """
+    Was das Projekt abweist, ist ein Nein mit seinem Grund; ein Fehler des
+    Programms kommt an, wie er ist (2026-12-10). Bis dahin wurde jede
+    Ausnahme ein Nein, und rechnete kein Schritt, riet die Suche zu einer
+    dickeren Platte.
+    """
+
+    def test_ein_fehler_des_programms_ist_kein_nein(self):
+        with mock.patch.object(Projekt, "aufbauen", side_effect=ZeroDivisionError("kaputt")):
+            with self.assertRaises(ZeroDivisionError):
+                bewerte(Projekt.beispiel())
+
+    def test_was_das_projekt_abweist_ist_ein_nein_mit_grund(self):
+        fehler = ProjektFehler("zwei Materialien heissen «C30/37».")
+        with mock.patch.object(Projekt, "aufbauen", side_effect=fehler):
+            bewertung = bewerte(Projekt.beispiel())
+        self.assertEqual(bewertung.abstand(), math.inf)
+        self.assertIn("zwei Materialien", bewertung.fehler)
+
+    def test_rechnet_kein_schritt_sagt_die_suche_den_grund(self):
+        grund = "Platte 'Decke': die oberen und unteren Lagen kreuzten sich."
+        nein = suche.Bewertung(math.inf, 0.0, "", 0, grund)
+        with mock.patch("opencivil.bewehrungssuche.laengs.bewerte", return_value=nein):
+            ergebnis = suche.suche(Projekt.beispiel(), "q1", modus=suche.Suchmodus.GRUND_OHNE)
+        self.assertFalse(ergebnis.gefunden)
+        self.assertTrue(ergebnis.loesungen)
+        for loesung in ergebnis.loesungen:
+            self.assertEqual(loesung.begruendung, grund)
+        self.assertNotIn("dickere Platte", ergebnis.begruendung)
 
 
 class TestDieEbeneAufDerDieSucheStehenblieb(unittest.TestCase):

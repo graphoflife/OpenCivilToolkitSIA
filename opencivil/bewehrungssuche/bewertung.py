@@ -101,18 +101,24 @@ def bewerte(projekt) -> Bewertung:
     hiesse dem Benutzer Bewehrung aufzudraengen, die er nicht verlangt hat.
     Der Duktilitaetsnachweis faellt so von selbst heraus:
     :func:`arbeitskopie` schaltet ihn ab.
+
+    Eine Bewehrung, die das Projekt abweist, ist ein Nein mit seinem Grund,
+    kein Absturz: eine Platte, die nicht gebaut wird -- etwa ganz ohne
+    Stahl --, oder eine Beschreibung, die nicht stimmt. Gezaehlt haette sie
+    sonst so viel wie eine, deren Nachweise alle bei null stehen. Jeder
+    andere Fehler ist einer des Programms und kommt an, wie er ist; bis
+    2026-12-10 wurde auch er ein Nein, und die Suche riet zu einer dickeren
+    Platte.
     """
+    # Erst hier: das Paket projekt laedt beim Import die Suche.
+    from opencivil.projekt.lesen import ProjektFehler
     try:
         aufbau = projekt.aufbauen(schnell=True)
-        # Eine Platte, die nicht gebaut wird -- etwa ganz ohne Stahl --, ist
-        # ein Nein wie ein Fehler. Gezaehlt haette sie sonst so viel wie eine,
-        # deren Nachweise alle bei null stehen.
-        for unfertig in aufbau.unfertige.values():
-            return Bewertung(math.inf, 0.0, "", 0, unfertig.meldung)
-        loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele(),
-                                    ohne_herleitung=True)
-    except Exception as fehler:      # Eine unmoegliche Bewehrung ist kein
-        return Bewertung(math.inf, 0.0, "", 0, str(fehler))  # Absturz, sondern ein Nein.
+    except ProjektFehler as fehler:
+        return Bewertung(math.inf, 0.0, "", 0, str(fehler))
+    for unfertig in aufbau.unfertige.values():
+        return Bewertung(math.inf, 0.0, "", 0, unfertig.meldung)
+    loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele(), ohne_herleitung=True)
 
     zaehlt = [u for u in loesung.urteile if not u.still]
     rueckstand, schlechtester, name = 0.0, math.inf, ""
@@ -127,9 +133,9 @@ def bewerte(projekt) -> Bewertung:
 def vorab_pruefen(projekt, kennung: str) -> None:
     """
     Was an der Platte nicht stimmen kann, meldet sich vor der Suche -- als
-    Fehler und nicht als «nicht gefunden». In der Bewertung wird jede
-    Ausnahme ein Nein (:func:`bewerte`); eine Platte mit h = 0 hiess dort,
-    keine Bewehrung reiche. Geprueft wird, was die Suche rechnet: die Platte
+    Fehler und nicht als «nicht gefunden». In der Bewertung wird, was das
+    Projekt abweist, ein Nein (:func:`bewerte`); eine Platte mit h = 0
+    hiess dort, keine Bewehrung reiche. Geprueft wird, was die Suche rechnet: die Platte
     mit den Materialien (``Projekt.nur``), Form und Inhalt -- gebaut wird
     nicht, eine Platte ohne Bewehrung darf ihre Suche haben.
     """

@@ -759,9 +759,7 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
         ergebnis["kennzahlen"] = kennzahltabellen(aufbau, loesung)
         ergebnis["schubfluesse"] = schubflusstabellen(aufbau, loesung)
         ergebnis["produkte"] = produkttabellen(aufbau, loesung)
-        # Je Hinweis der Namensraum seines Eintrags: die Oberflaeche grenzt
-        # ihn ein wie alles andere (kern.Warnung).
-        ergebnis["warnungen"] = [w._asdict() for w in aufbau.warnungen]
+        ergebnis["warnungen"] = warnungen(aufbau)
         # Je Bauteil, dem fuer jeden Nachweis noch etwas fehlt, was -- die
         # Zusammenfassung sagt es an seiner Stelle (Benutzer, 2026-11-19).
         ergebnis["ohne_nachweis"] = {k: t.ohne_nachweis for k, t in aufbau.teile.items() if t.ohne_nachweis}
@@ -775,6 +773,14 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
             ergebnis["unfertige"][u.liste][kennung] = {"name": u.name, "grund": u.grund,
                                                        "falsch": u.falsch}
     return ergebnis
+
+
+def warnungen(aufbau: Aufbau) -> List[dict]:
+    """
+    Die Hinweise des Aufbaus, je mit dem Namensraum seines Eintrags: die
+    Oberflaeche grenzt ihn ein wie alles andere (:class:`~opencivil.projekt.aufbau.kern.Warnung`).
+    """
+    return [w._asdict() for w in aufbau.warnungen]
 
 
 def kennzahltabellen(aufbau: Aufbau, loesung: Loesung) -> dict:

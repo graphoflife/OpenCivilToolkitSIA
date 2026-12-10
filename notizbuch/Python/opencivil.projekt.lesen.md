@@ -1,5 +1,5 @@
 ---
-erzeugt: 0ffd4473c7d7
+erzeugt: 6c80f304f8f5
 art: modul
 tags: [modul]
 ---
@@ -613,6 +613,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 
 ## Gebraucht von
 
+- [[opencivil.bewehrungssuche.bewertung]]
 - [[opencivil.mcp.ausgabe]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]

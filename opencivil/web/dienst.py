@@ -211,9 +211,12 @@ def rechnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
         # Teillauf darf den Speicher weder fuellen noch benutzen -- er rechnet
         # absichtlich nicht alles, und ein halbes Ergebnis als ganzes
         # aufzubewahren waere der Weg zu Zahlen, die niemand erklaeren kann.
-        # Dazu die Kurzform: das Auge zeigt sie ueber der Herleitung.
+        # Aus demselben Grund keine Bilder und Tabellen: das Auge zeigt die
+        # Herleitung, ihre Warnungen und darueber die Kurzform. Bis
+        # 2026-12-10 rechnete er auch die Bilder, mit den Werten, die er
+        # hatte, und eine Analyse ohne ihre Werte hiess «keine Bewehrung».
         loesung = aufbau.werk.loese(*gewaehlt)
-        return {**api.loesung_dict(loesung, aufbau),
+        return {**api.loesung_dict(loesung), "warnungen": api.warnungen(aufbau),
                 "kurzform": api.kurzform_liste(loesung.protokoll, gewaehlt)}
 
     beschreibung = projekt.als_dict()

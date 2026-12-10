@@ -189,12 +189,7 @@ def analysen(aufbau: "Aufbau", loesung: "Loesung", protokoll: Optional[Protokoll
             for fall, wahl in faelle:
                 schluessel = (fall.richtung, wahl)
                 if schluessel not in paare:
-                    try:
-                        paare[schluessel] = art.paar(teil, fall.richtung, wert, wahl)
-                    except KeyError:
-                        # Ein Wert wurde nicht gerechnet -- etwa in einer
-                        # Richtung ohne Bewehrung. Dann gibt es nichts auszuwerten.
-                        paare[schluessel] = None
+                    paare[schluessel] = art.paar(teil, fall.richtung, wert, wahl)
                 paar = paare[schluessel]
                 analyse = Analyse(fall=fall, art=fall.art, richtung=fall.richtung,
                                   richtung_text=art.richtung_text(fall.richtung),

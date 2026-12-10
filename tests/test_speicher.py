@@ -262,6 +262,19 @@ class TestWasUebernommenWird(unittest.TestCase):
         self.assertEqual(dienst.SPEICHER.belegt, 0)
         self.assertEqual(dienst.ANALYSEN.belegt, 0)
 
+    def test_eine_rueckverfolgung_rechnet_keine_bilder(self):
+        """
+        Das Auge zeigt die Herleitung, ihre Warnungen und die Kurzform. Bis
+        2026-12-10 rechnete der Teillauf auch Bilder und Tabellen, mit den
+        Werten, die er hatte -- einer Analyse fehlte dann angeblich die
+        Bewehrung, weil ihr E_s fehlte.
+        """
+        antwort = dienst.bearbeite("rechnen", {
+            "projekt": projekt_mit_analysen(), "ziele": ["querschnitt.q1.h"]})
+        self.assertEqual(antwort.status, 200, antwort.daten)
+        self.assertLessEqual({"protokoll", "warnungen", "kurzform", "fehlende"}, set(antwort.daten))
+        self.assertFalse({"spannungsanalysen", "zeichendaten", "linien"} & set(antwort.daten))
+
 
 class TestAnalysenAusDemSpeicher(unittest.TestCase):
     """

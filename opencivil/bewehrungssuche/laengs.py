@@ -431,6 +431,12 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
         setzen()
 
         if bester is None or bester[0] >= bewertung.abstand(erwartet):
+            # Rechnet schon der Stand nicht, sagt sein Grund, warum es nicht
+            # weitergeht. Bis 2026-12-10 hiess es dann «Mehr Stahl hilft
+            # nicht: «» bleibt bei 0.00 → dickere Platte».
+            if bewertung.fehler:
+                loesung.begruendung = bewertung.fehler
+                return loesung
             # Verbot die Obergrenze oder der lichte Abstand einen Schritt,
             # liegt es an ihnen: der verbotene haette helfen koennen, auch
             # wenn die erlaubten -- etwa in der anderen Lage -- es nicht tun.
@@ -439,7 +445,7 @@ def _eine_teilung(projekt, kennung: str, teilung: float,
                                      f"({REFERENZ_ABSTAND})"] if zu_eng else [])
             if bester is None or gesperrt:
                 ausgeschoepft = "; ".join(gesperrt) or "alle Durchmesser ausgeschöpft"
-                loesung.begruendung = bewertung.fehler or (
+                loesung.begruendung = (
                     f"{ausgeschoepft[0].upper()}{ausgeschoepft[1:]}; schlechtester Grad "
                     f"{bewertung.grad:.2f} ({bewertung.nachweis}).")
                 return loesung

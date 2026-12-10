@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d78d5e1d9dc
+erzeugt: d97f36dbcb0d
 art: modul
 tags: [modul]
 ---
@@ -139,6 +139,15 @@ Vollstaendige Abbildung eines Rechenlaufs. `spannungsanalysen` sind die
 Zeichendaten der Analysen, wo der Aufrufer sie schon hat – aus dem
 Zwischenspeicher ([[opencivil.web.dienst#rechnen|opencivil.web.dienst.rechnen]]); sonst werden sie
 hier gerechnet.
+
+### warnungen
+
+```python
+def warnungen(aufbau: Aufbau) -> List[dict]
+```
+
+Die Hinweise des Aufbaus, je mit dem Namensraum seines Eintrags: die
+Oberflaeche grenzt ihn ein wie alles andere ([[opencivil.projekt.aufbau.kern#Warnung|Warnung]]).
 
 ### kennzahltabellen
 

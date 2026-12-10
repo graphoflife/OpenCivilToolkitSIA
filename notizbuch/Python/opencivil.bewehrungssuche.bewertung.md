@@ -1,5 +1,5 @@
 ---
-erzeugt: a5c3047a834c
+erzeugt: c8a4917b4ee6
 art: modul
 tags: [modul]
 ---
@@ -82,6 +82,14 @@ hiesse dem Benutzer Bewehrung aufzudraengen, die er nicht verlangt hat.
 Der Duktilitaetsnachweis faellt so von selbst heraus:
 [[opencivil.bewehrungssuche.bewertung#arbeitskopie|arbeitskopie]] schaltet ihn ab.
 
+Eine Bewehrung, die das Projekt abweist, ist ein Nein mit seinem Grund,
+kein Absturz: eine Platte, die nicht gebaut wird – etwa ganz ohne
+Stahl –, oder eine Beschreibung, die nicht stimmt. Gezaehlt haette sie
+sonst so viel wie eine, deren Nachweise alle bei null stehen. Jeder
+andere Fehler ist einer des Programms und kommt an, wie er ist; bis
+2026-12-10 wurde auch er ein Nein, und die Suche riet zu einer dickeren
+Platte.
+
 ### vorab_pruefen
 
 ```python
@@ -89,9 +97,9 @@ def vorab_pruefen(projekt, kennung: str) -> None
 ```
 
 Was an der Platte nicht stimmen kann, meldet sich vor der Suche – als
-Fehler und nicht als «nicht gefunden». In der Bewertung wird jede
-Ausnahme ein Nein ([[opencivil.bewehrungssuche.bewertung#bewerte|bewerte]]); eine Platte mit h = 0 hiess dort,
-keine Bewehrung reiche. Geprueft wird, was die Suche rechnet: die Platte
+Fehler und nicht als «nicht gefunden». In der Bewertung wird, was das
+Projekt abweist, ein Nein ([[opencivil.bewehrungssuche.bewertung#bewerte|bewerte]]); eine Platte mit h = 0
+hiess dort, keine Bewehrung reiche. Geprueft wird, was die Suche rechnet: die Platte
 mit den Materialien (`Projekt.nur`), Form und Inhalt – gebaut wird
 nicht, eine Platte ohne Bewehrung darf ihre Suche haben.
 
@@ -182,6 +190,7 @@ Ob in einer x-Lage zwei Staebe naeher liegen als der kleinste lichte Abstand.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.nachweis.konstruktive_regeln]]
+- [[opencivil.projekt.lesen]]
 - [[opencivil.querschnitt.platte]]
 
 ## Gebraucht von

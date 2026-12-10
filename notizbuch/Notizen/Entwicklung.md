@@ -35,6 +35,20 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     eines Gesetzes gleich (`gesetzwerte`); vorher hatte jede ihre eigene.
   - Ein Test rechnete einen Vollstahl 200 × 400 mm mit 355. Er rechnet
     jetzt mit 335, weil der Vollstahl 200 mm dick ist.
+- **1.2 Die Bewehrungssuche sagt, warum sie nicht weiterkommt.**
+  - Vorher: Liess sich schon der Ausgangsstand nicht rechnen und half kein
+    Schritt, stand da «Mehr Stahl hilft nicht: «» bleibt bei 0.00 →
+    dickere Platte oder festerer Beton.» Jetzt steht der Grund da, etwa
+    «Platte 'Decke': die oberen und unteren Lagen kreuzten sich.»
+  - Ein Fehler des Programms während der Suche wurde ein stilles Nein.
+    Jetzt kommt er als Fehler an. Nur was das Projekt selbst abweist,
+    bleibt ein Nein mit seinem Grund.
+  - Das Auge (ein einzelner Nachweis in der Herleitung) rechnete auch alle
+    Bilder und Tabellen, mit dem halben Ergebnis, das es hat. Einer
+    Spannungsanalyse fehlte dort E_s, und sie hiess «ohne Bewehrung»; ein
+    `except KeyError` verbarg das. Jetzt rechnet das Auge nur, was es
+    zeigt: Herleitung, Warnungen und Kurzform. Das `except KeyError` ist
+    weg.
 
 ---
 
