@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, Iterable, List, Mapping, Sequence
 
+from opencivil.core.nachweis import Stand
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.mcp.sitzung import LISTEN, Sitzung, kennung_im_raum, name_von
 from opencivil.projekt import Projekt
@@ -113,14 +114,13 @@ def _bauteil(e: Any, zusammenfassung: Any, urteile: List[dict], hinweise: List[d
 def _stand(urteile: List[dict]) -> str:
     """
     «3 Nachweise, alle erfüllt», «1 von 4 Nachweisen nicht erfüllt, 1 nicht
-    geführt», «kein Nachweis» -- was sich nicht fuehren liess, zaehlt fuer
-    sich (``offen``).
+    geführt», «kein Nachweis» -- je Stand, der nicht aufgeht, seine Zahl
+    mit seinem Wort (:class:`~opencivil.core.nachweis.Stand`).
     """
     if not urteile:
         return "kein Nachweis"
-    offen = sum(u["offen"] for u in urteile)
-    teile = [(n, wort) for n, wort in ((sum(not u["erfuellt"] for u in urteile) - offen,
-                                        "nicht erfüllt"), (offen, "nicht geführt")) if n]
+    staende = [Stand(u["stand"]) for u in urteile]
+    teile = [(staende.count(s), s.wort) for s in Stand if not s.erfuellt and s in staende]
     if not teile:
         return f"{_zahl(len(urteile), 'Nachweis', 'Nachweise')}, " + (
             "erfüllt" if len(urteile) == 1 else "alle erfüllt")

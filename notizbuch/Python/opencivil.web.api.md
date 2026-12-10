@@ -1,5 +1,5 @@
 ---
-erzeugt: d97f36dbcb0d
+erzeugt: d77fdee1bf0c
 art: modul
 tags: [modul]
 ---
@@ -196,7 +196,7 @@ Je Platte die Nachweistabelle – Zeilen **und** ihr LaTeX.
 Was darin steht, darueber und darunter, baut
 [[opencivil.bericht.zusammenfassung]] – dieselben Stuecke, die auch
 im Bericht stehen. Hier werden sie nur abgebildet; die Oberflaeche faerbt
-ein, was `erfuellt` sagt, und haengt die Begruendung als Tooltip an die
+ein, was `stand` sagt, und haengt die Begruendung als Tooltip an die
 Zeile.
 
 ### zuordnung

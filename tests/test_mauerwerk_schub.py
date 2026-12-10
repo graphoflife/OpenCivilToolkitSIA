@@ -212,7 +212,7 @@ class TestSchubUndGleiten(unittest.TestCase):
         u = urteile(p, wand_mit_wind(p))["Gleiten – P1 – GZT Wind"]
         self.assertAlmostEqual(u.einwirkung.groesse.si, V_WIND, delta=1)
         self.assertAlmostEqual(u.widerstand.groesse.si, 0.6 * 240e3, delta=1)
-        self.assertTrue(u.verfehlt)
+        self.assertEqual(u.stand, "verfehlt")
         self.assertTrue(u.begruendung.startswith("Am Kopf: V_Rd = "), u.begruendung)
 
     def test_ausmittig_eine_duennere_strebe(self):
@@ -229,8 +229,8 @@ class TestSchubUndGleiten(unittest.TestCase):
         p = Projekt(name="Probe")
         u = urteile(p, wand_mit_wind(p, H=400))
         self.assertEqual(u["Schub – P1 – GZT Wind"].widerstand.groesse.si, 0.0)
-        self.assertTrue(u["Schub – P1 – GZT Wind"].verfehlt)
-        self.assertTrue(u["Gleiten – P1 – GZT Wind"].verfehlt)
+        self.assertEqual(u["Schub – P1 – GZT Wind"].stand, "verfehlt")
+        self.assertEqual(u["Gleiten – P1 – GZT Wind"].stand, "verfehlt")
 
     def test_nur_wo_eine_last_schiebt(self):
         """Im GZT ohne Wind kein Schub und kein Gleiten -- die Normalkraft schon."""
@@ -256,8 +256,7 @@ class TestSchubUndGleiten(unittest.TestCase):
         w = wand_mit_wind(p)
         w.kombination("Nur Wind", (w.lastfaelle[3], 1.5))
         u = urteile(p, w)["Schub – P1 – Nur Wind"]
-        self.assertTrue(u.verfehlt)
-        self.assertFalse(u.offen)
+        self.assertEqual(u.stand, "verfehlt")
         self.assertIn("Der Pfeiler P1 ist am Fuss nicht gedrückt", u.begruendung)
 
     def test_ohne_waagrechte_last_weder_schub_noch_gleiten(self):

@@ -1,5 +1,5 @@
 ---
-erzeugt: dbfed9157a86
+erzeugt: 0170f73d7fc9
 art: modul
 tags: [modul]
 ---
@@ -45,20 +45,11 @@ def urteile(nachweise: Sequence[Nachweis], alle: Sequence[NachweisUrteil]) -> Di
 ```
 
 Je Pfeiler und Sturzauflager («O1 links») das Urteil, das an ihm gilt:
-das ungünstigste über seine Nachweise und Kombinationen – ein
-verfehltes vor einem offenen, ein offenes vor dem kleinsten Grad. Je Ort
-`{zustand, grad, titel}`: `zustand` ist `verfehlt`, `offen`,
-`erfuellt` oder `ohne` – keine Kombination wirkt dort ein –,
-`titel` sagt in Worten, welcher Nachweis in welcher Kombination –
-ein Nachweis der ganzen Wand steht unter «Wand», ohne Kombination.
-
-### _massgebend
-
-```python
-def _massgebend(liste: Sequence[Tuple[NachweisUrteil, Stelle]]) -> Dict[str, str]
-```
-
-Das Urteil, das an einem Ort gilt – siehe [[opencivil.web.mauerwerkdaten#urteile|urteile]].
+das massgebende über seine Nachweise und Kombinationen
+([[opencivil.core.nachweis#massgebend|massgebend]]), als Bild
+([[opencivil.web.anzeige#urteilsbild|urteilsbild]]): sein Titel sagt, welcher
+Nachweis in welcher Kombination – ein Nachweis der ganzen Wand steht
+unter «Wand», ohne Kombination.
 
 ### uebersicht
 
@@ -100,11 +91,11 @@ Erdbebens.
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.modell]]
-- [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.pruefen]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.mauerwerk]]
+- [[opencivil.web.anzeige]]
 
 ## Gebraucht von
 

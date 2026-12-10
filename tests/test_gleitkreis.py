@@ -259,7 +259,7 @@ class TestNachweis(unittest.TestCase):
         b = buch(p, gamma_R=1.5)
         u = urteile(p, b)["Geländebruch – G1"]
         self.assertAlmostEqual(u.erfuellungsgrad.si, F(koerper(BUCH, KREIS), BISHOP, BEMESSUNG) / 1.5, places=6)
-        self.assertTrue(u.verfehlt)
+        self.assertEqual(u.stand, "verfehlt")
 
     def test_nach_fellenius(self):
         p = projekt()
@@ -298,7 +298,7 @@ class TestNachweis(unittest.TestCase):
         b.schicht(GELAENDE)
         b.gleitkreis((4, 20), r=3)
         u = urteile(p, b)["Geländebruch – G1"]
-        self.assertTrue(u.offen)
+        self.assertEqual(u.stand, "offen")
         self.assertEqual(u.begruendung, "Der Gleitkreis G1 schneidet das Gelände nicht.")
 
     def test_ohne_einwirkung(self):
@@ -309,7 +309,7 @@ class TestNachweis(unittest.TestCase):
         b.gleitkreis((0, 3), r=5)
         u = urteile(p, b)["Geländebruch – G1"]
         self.assertEqual(u.begruendung, "Keine Einwirkung → kein Nachweis.")
-        self.assertFalse(u.verfehlt)
+        self.assertNotEqual(u.stand, "verfehlt")
 
     def test_ohne_kreis_kein_nachweis(self):
         p = projekt()
@@ -354,8 +354,10 @@ class TestDieZeichnung(unittest.TestCase):
         self.assertAlmostEqual(k["linie"][-1][0], 23.50, delta=0.01)
         self.assertEqual(len(k["lamellen"]), 22)
         self.assertTrue(all(unten < oben for _, unten, oben in k["lamellen"]))
-        self.assertAlmostEqual(k["F"], 1.687, delta=0.001)
-        self.assertEqual((k["grad"], k["erfuellt"]), (k["F"], True))
+        self.assertAlmostEqual(befund(p, p.boeschungen[0]).kreise[0].bemessung.F, 1.687, delta=0.001)
+        self.assertEqual((k["wert"], k["zustand"], k["text"]), (
+            "F = 1.69", "erfuellt",
+            "F = 1.69 mit den Bemessungswerten der Festigkeit, Erfüllungsgrad F / γ_R = 1.69 – erfüllt."))
 
     def test_ohne_gleitkoerper_nur_die_meldung(self):
         p = projekt()
@@ -371,7 +373,8 @@ class TestDieZeichnung(unittest.TestCase):
         b.schicht([(-10, 0), (10, 0)])
         b.gleitkreis((0, 3), r=5)
         [k] = zeichnung(p, b)["koerper"]
-        self.assertEqual((k["F"], k["grad"], k["erfuellt"]), (None, None, True))
+        self.assertEqual((k["wert"], k["zustand"], k["text"]),
+                         ("keine Einwirkung", "ohne", "Keine Einwirkung → kein Nachweis."))
 
     def test_der_katalog(self):
         k = api.katalog()

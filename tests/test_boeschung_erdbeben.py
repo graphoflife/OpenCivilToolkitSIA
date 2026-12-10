@@ -247,16 +247,15 @@ class TestPruefprojekt(unittest.TestCase):
         _, u = self.uebersicht("Ufer")
         self.assertEqual(u["meldungen"], [])
         [g1] = u["koerper"]
-        self.assertAlmostEqual(g1["F"], 1.216, delta=0.001)
-        self.assertIsNone(g1["massgebend"])
+        self.assertEqual(g1["wert"], "F = 1.22")
+        self.assertNotIn("Es zählt", g1["text"])
 
     def test_der_hang_im_erdbeben(self):
         """Der Kreis 1.30 und das Polygon 1.20, beide im Erdbeben mit den veränderlichen Lasten."""
         _, u = self.uebersicht("Hang im Erdbeben")
         g1, p1 = u["koerper"]
-        self.assertAlmostEqual(g1["F"], 1.296, delta=0.001)
-        self.assertAlmostEqual(p1["F"], 1.199, delta=0.001)
-        self.assertEqual(g1["massgebend"], "im Erdbeben, mit den veränderlichen Lasten ψ_2-fach")
+        self.assertEqual((g1["wert"], p1["wert"]), ("F = 1.3", "F = 1.2"))
+        self.assertIn("Es zählt der Lastfall im Erdbeben, mit den veränderlichen Lasten ψ_2-fach.", g1["text"])
 
     def test_herleitung(self):
         a = self.p.aufbauen()

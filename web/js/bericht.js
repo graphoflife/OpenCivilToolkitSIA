@@ -543,15 +543,11 @@ function augentabelle(tabelle, verfolgen, augenTitel) {
     on: { click: () => verfolgen(zeile.ziel, zeile.bezeichnung) },
   }, [augenbild()])]);
 
-  const urteil = (zeile) => {
-    if (zeile.erfuellt === undefined || zeile.ohne_nachweis) return '';
-    if (zeile.offen) return 'ist-offen';
-    return zeile.erfuellt ? 'ist-gut' : 'ist-schlecht';
-  };
   return el('table.augen-tabelle', {}, [
     el('thead', {}, [el('tr', {}, [...reihe(tabelle.kopf, 'th'), el('th')])]),
     el('tbody', {}, tabelle.zeilen.map((zeile) => el('tr', {
-      class: urteil(zeile),
+      // Die Farbe nach dem Stand des Urteils -- eine Zeile ohne Urteil hat keinen.
+      class: zeile.stand ? `ist-${zeile.stand}` : '',
       title: zeile.begruendung || zeile.erklaerung || '',
     }, [...reihe(zeile.zellen, 'td'), zeile.ziel ? auge(zeile) : el('td')]))),
   ]);

@@ -101,9 +101,9 @@ function stand(antwort) {
   const urteile = antwort.urteile.filter((u) => !inSandbox(u.raum));
   if (urteile.length) {
     // Was sich nicht führen liess, zählt für sich und ohne Rot: es fehlt
-    // etwas, falsch ist nichts (NachweisUrteil.offen im Kern).
-    const offen = urteile.filter((u) => u.offen).length;
-    const durchgefallen = urteile.filter((u) => !u.erfuellt && !u.offen).length;
+    // etwas, falsch ist nichts (Stand.OFFEN im Kern).
+    const [offen, durchgefallen] = ['offen', 'verfehlt']
+      .map((stand) => urteile.filter((u) => u.stand === stand).length);
     const anzahl = (n, wort) => `${n === 1 ? 'ein Nachweis' : `${n} Nachweise`} ${wort}`;
     const text = [durchgefallen && anzahl(durchgefallen, 'nicht erfüllt'),
       offen && anzahl(offen, 'nicht geführt')].filter(Boolean).join(', ')

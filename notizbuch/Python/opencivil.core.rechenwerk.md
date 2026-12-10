@@ -1,5 +1,5 @@
 ---
-erzeugt: 960a68b7fbdb
+erzeugt: f888743b437d
 art: modul
 tags: [modul]
 ---
@@ -100,7 +100,8 @@ Ein Ziel liess sich nicht aufloesen, mit Begruendung.
 def _gesammelt(urteile: Sequence[NachweisUrteil]) -> List[NachweisUrteil]
 ```
 
-Teilurteile derselben Frage auf das schlechteste zusammenziehen.
+Teilurteile derselben Frage auf das massgebende zusammenziehen
+([[opencivil.core.nachweis#massgebend|massgebend]]).
 
 Gesammelt wird je Namensraum, also je Nachweis: die vier Lagen des
 Duktilitaetsnachweises sind vier Antworten auf dieselbe Frage, die drei
@@ -211,7 +212,7 @@ Ohne die stillen: sie sind ausgeschaltet und zaehlen nicht mit.
 
 Sonst staende oben rechts «nicht erfuellt» wegen eines Nachweises,
 den niemand fuehrt – und man faende in der Tabelle nichts dazu. Ein
-offener ([[opencivil.core.nachweis#NachweisUrteil|offen]]) ist
+offener ([[opencivil.core.nachweis#Stand|OFFEN]]) ist
 nicht erfuellt: was sich nicht fuehren liess, ist nicht nachgewiesen.
 
 #### Loesung.kette

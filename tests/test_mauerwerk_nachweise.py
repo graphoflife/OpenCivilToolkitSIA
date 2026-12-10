@@ -197,8 +197,7 @@ class TestNachweise(unittest.TestCase):
         w = mit_lasten(p)
         w.punktlast(w.lastfaelle[2], (0.4, 2.7), wert=-200)
         u = urteile(p, w)["Normalkraft – P1 – GZT"]
-        self.assertTrue(u.verfehlt)
-        self.assertFalse(u.offen)
+        self.assertEqual(u.stand, "verfehlt")
         self.assertEqual(u.gradtext(), "0.00")
         self.assertIn("Am Kopf des Pfeilers P1 drücken die Lasten nicht", u.begruendung)
 

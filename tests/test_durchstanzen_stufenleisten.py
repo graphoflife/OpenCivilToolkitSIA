@@ -174,7 +174,7 @@ class TestKeinPlatz(unittest.TestCase):
         _, loesung, befund, _ = rechnen(in_b2(450.0))
         f = faelle(loesung)
         for fall in AN_DER_STUFE:
-            self.assertTrue(f[fall].offen, fall)
+            self.assertEqual(f[fall].stand, "offen", fall)
             self.assertEqual(f[fall].begruendung,
                              "Bereich B2 ist zu klein für Leisten an der Stufe von Bereich B1.")
         self.assertIsNone(befund.stufen[0].leisten)

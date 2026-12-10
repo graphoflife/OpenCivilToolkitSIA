@@ -310,6 +310,37 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Durchstanzen, das in Metern rechnet, ein Mikrometer ist.
   - Schon erledigt waren das Ableitbare in `apps.js` (die Zeilen baut
     `bauteil()` aus ARTEN) und der Kopf von `lesen.py` (mit 1.11).
+- **3.1 Urteil als Stand.**
+  - Ein Urteil trägt seinen Stand: erfüllt, nicht erfüllt, nicht geführt
+    oder kein Nachweis, je mit Wort, Strich und Rang (`Stand` in
+    `core/nachweis.py`). Er ersetzt drei Schalter (`erfuellt`, `offen`,
+    `ohne_nachweis`), die auch Mischungen erlaubten, die es nicht gibt;
+    acht Stellen setzten den Stand bisher selbst daraus zusammen. Der
+    Dienst schickt `stand`, Seite und Zugang für Claude lesen ihn.
+  - «Massgebend» hat eine Regel, `massgebend`: zuerst der Stand – nicht
+    erfüllt vor nicht geführt vor erfüllt vor kein Nachweis –, dann der
+    kleinste Grad. So ordnete bisher nur das Mauerwerk; sonst zählte der
+    Grad allein, und ein nicht geführter Teil, Grad 0, verdeckte einen
+    verfehlten. Zu sehen im Prüfprojekt, Beispiel «Spannbeton»: in der
+    Übersicht stand bei der Duktilität grau «Zug unten – Spannstahl in der
+    Zugzone», jetzt rot «Zug rechts – 0.71». Nach rechts zieht nur
+    Betonstahl, und x/d = 0.49 geht über die Grenze 0.35. Das Gesamturteil
+    sagte schon vorher «nicht erfüllt»; der Text des Beispiels sagt es nun
+    auch.
+  - Die Böschung urteilt nicht mehr selbst. Die Zeichnung rechnete F / γ_R
+    und ein eigenes Urteil: ein Gleitkörper, den Wände und Anker allein
+    halten, stand dort grün «erfüllt», im Bericht seit 2026-12-03 «kein
+    Nachweis». Farbe, Beschriftung und Satz kommen jetzt aus dem Urteil des
+    Kerns (`_urteil` in `boeschungsdaten.py`); der gehaltene Körper steht
+    neutral wie im Bericht, und die Legende heisst «Gleitfläche, kein
+    Nachweis» statt «Gleitfläche ohne Einwirkung». Im Satz steht der Grad
+    wie im Bericht mit zwei Stellen: «F / γ_R = 1.30» statt «1.3».
+  - Ein Bild färbt nach `urteilsbild` in `web/anzeige.py`. Im Mauerwerk
+    steht darum an einem Pfeiler ohne Einwirkung «P1 · –» statt «P1»,
+    wie der Strich in der Tabelle.
+  - `knapp` in `core/einheiten.py` schreibt eine Zahl ohne nachlaufende
+    Nullen, wie `zahlText` der Seite; `Groesse.formatiert` und die
+    Beschriftung der Böschung rechnen darüber.
 
 ---
 

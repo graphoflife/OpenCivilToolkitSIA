@@ -7,7 +7,8 @@ ihre Meldungen, ob sie rechnet, die Flaechen ihrer Schichten -- wie weit
 eine Schicht hinunter reicht, weiss der Kern
 (:meth:`~opencivil.boeschung.modell.Boeschung.flaechen`); die Seite fuellt
 sie nur -- und je Gleitkreis und Gleitpolygon sein Gleitkoerper als
-Linienzug mit den Grenzen seiner Lamellen, F und der Erfuellungsgrad; je
+Linienzug mit den Grenzen seiner Lamellen, F und sein Urteil, wie der
+Gelaendebruch es faellt, als Satz (:func:`_urteil`); je
 Suchraster das kleinste F jedes Mittelpunkts, die Isolinien dazu, der Kreis,
 den die Suche fand, und das Gleitpolygon seiner Polygonsuche; je
 ausgeschlossener Kreis der Umriss seines Gleitkoerpers; je Last das Gelaende
@@ -24,9 +25,10 @@ In m, wie im Zeichenfenster.
 from __future__ import annotations
 
 import math
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Mapping, Optional, Sequence, Union
 
 from opencivil.boeschung.erdbeben import Erdbeben, Verhaltensbeiwert
+from opencivil.boeschung.halt import Haltekraft
 from opencivil.boeschung.isolinien import isolinien, stufen
 from opencivil.boeschung.lamellen import Gleitkoerper
 from opencivil.boeschung.modell import (
@@ -36,6 +38,8 @@ from opencivil.boeschung.suche import beschreibung
 from opencivil.boeschung.unendlich import Hangbefund, Hangwasser
 from opencivil.boeschung.verfahren import KREISVERFAHREN
 from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis, Suchergebnis
+from opencivil.core.einheiten import knapp
+from opencivil.core.nachweis import NachweisUrteil
 from opencivil.core.rechenwerk import Loesung
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Aufbau
@@ -54,8 +58,12 @@ SKALA = 2.0
 
 
 def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
-    """Was die Zeichnung einer Böschung unter ihre Linien legt -- auch wenn sie nicht rechnet."""
-    return uebersicht(loesung.befunde.get(aufbau.boeschungen[kennung].rechnung.id))
+    """
+    Was die Zeichnung einer Böschung unter ihre Linien legt -- auch wenn sie
+    nicht rechnet --, mit den Urteilen ihres Geländebruchs.
+    """
+    urteile = {u.fall: u for u in aufbau.urteile_von(kennung, loesung.urteile)}
+    return uebersicht(loesung.befunde.get(aufbau.boeschungen[kennung].rechnung.id), urteile)
 
 
 #: Was die Zeichnung einer Böschung bekommt, solange es nichts Gezeichnetes zu füllen gibt.
@@ -63,7 +71,8 @@ LEER: Dict[str, Any] = {"unten": None, "flaechen": [], "koerper": [], "raster": 
                         "ausgeschlossen": [], "lasten": [], "hang": None}
 
 
-def uebersicht(befund: Union[Boeschungsbefund, Hangbefund, None]) -> Dict[str, Any]:
+def uebersicht(befund: Union[Boeschungsbefund, Hangbefund, None],
+               urteile: Mapping[str, NachweisUrteil]) -> Dict[str, Any]:
     """
     ``bereit``: ob die Böschung rechnet; ``meldungen`` je ``{text, elemente,
     fehler, unfertig}``, auch die der Kreise; ``flaechen`` je ``{schicht,
@@ -75,12 +84,12 @@ def uebersicht(befund: Union[Boeschungsbefund, Hangbefund, None]) -> Dict[str, A
     bis zum :data:`SKALA`-fachen, höchstens zum grössten -- None ohne zwei
     verschiedene Werte; ``ausgeschlossen`` je ausgeschlossener Kreis mit
     Gleitkörper ``{name, umriss}``; ``hang`` nur als unendlich lange
-    Böschung (:func:`_hang`), dann alles Gezeichnete leer. Ohne Befund ist
-    alles leer.
+    Böschung (:func:`_hang`), dann alles Gezeichnete leer. ``urteile`` sind
+    die des Geländebruchs nach ihrem Fall. Ohne Befund ist alles leer.
     """
     if isinstance(befund, Hangbefund):
         return {**LEER, "bereit": befund.bereit, "meldungen": [m.als_dict() for m in befund.meldungen],
-                "hang": _hang(befund)}
+                "hang": _hang(befund, urteile)}
     if befund is None or not befund.gezeichnet:
         return {**LEER, "bereit": False, "meldungen": [m.als_dict() for m in befund.meldungen] if befund else []}
     unten = _unten(befund.boeschung)
@@ -93,9 +102,9 @@ def uebersicht(befund: Union[Boeschungsbefund, Hangbefund, None]) -> Dict[str, A
         "unten": unten,
         "flaechen": [{"schicht": f.schicht, "ecken": [list(p) for p in f.ecken]}
                      for f in befund.boeschung.flaechen(unten)],
-        "koerper": [_koerper(befund, k) for k in [*befund.kreise, *befund.polygone]
+        "koerper": [_koerper(befund, k, urteile[k.name]) for k in [*befund.kreise, *befund.polygone]
                     if k.koerper is not None],
-        "raster": [_raster(befund, s, w, skala) for s, w in zip(befund.raster, werte)],
+        "raster": [_raster(befund, s, w, skala, urteile) for s, w in zip(befund.raster, werte)],
         "skala": skala,
         "ausgeschlossen": [{"name": k.name, "umriss": _umriss(befund.boeschung, k.koerper)}
                            for k in befund.ausgeschlossen if k.koerper is not None],
@@ -104,21 +113,46 @@ def uebersicht(befund: Union[Boeschungsbefund, Hangbefund, None]) -> Dict[str, A
     }
 
 
-def _hang(befund: Hangbefund) -> Optional[Dict[str, Any]]:
+def _hang(befund: Hangbefund, urteile: Mapping[str, NachweisUrteil]) -> Optional[Dict[str, Any]]:
     """
-    Wie sicher der Hang ist -- None, solange er nicht rechnet: ``F`` mit
-    Bemessungswerten, ``grad`` = F / γ_R und ob er ``erfuellt`` ist, ``F_k``
-    mit charakteristischen Werten im selben Lastfall, und ``massgebend``, in
-    welchem Lastfall er zählt, in Worten -- None, wo es nur einen gibt. Etwas
-    treibt ihn immer: er ist geneigt, und sein Boden wiegt.
+    Wie sicher der Hang ist -- None, solange er nicht rechnet: sein Urteil
+    wie das eines Gleitkörpers (:func:`_urteil`), im Satz dazu F mit
+    charakteristischen Werten im selben Lastfall. Etwas treibt ihn immer: er
+    ist geneigt, und sein Boden wiegt.
     """
     erg = befund.ergebnis
     if erg is None:
         return None
     s = erg.bemessung
-    grad = s.F / befund.gamma_R
-    return {"F": s.F, "grad": grad, "erfuellt": grad >= 1.0, "F_k": erg.charakteristisch.F,
-            "massgebend": erg.lastfall(s) if len(erg.lastfaelle) > 1 else None}
+    urteil = _urteil(urteile[erg.name], s.F, erg.lastfall(s) if len(erg.lastfaelle) > 1 else None, ())
+    return {**urteil, "text": f"{urteil['text']} Mit charakteristischen Werten der Festigkeit "
+                              f"F = {knapp(erg.charakteristisch.F, 2)}."}
+
+
+def _urteil(u: NachweisUrteil, F: float, lastfall: Optional[str],
+            halt: Sequence[Haltekraft]) -> Dict[str, str]:
+    """
+    Wie der Geländebruch einen Gleitkörper oder den Hang beurteilt:
+    ``zustand``, der Stand seines Urteils
+    (:class:`~opencivil.core.nachweis.Stand`), für die Farbe, und ``text``
+    als Satz -- F mit den Bemessungswerten der Festigkeit, Erfüllungsgrad
+    und Urteil, welcher Lastfall zählt, wo es nicht der erste ist; ohne
+    Grad der Hinweis des Urteils, warum --, dazu, wer ihn hält.
+
+    Bis 2026-12-10 rechnete die Seite das Urteil selbst, aus F / γ_R: wo
+    Wände und Anker allein hielten, stand im Bild «erfüllt», im Bericht
+    «kein Nachweis».
+    """
+    if u.stand.strich:
+        satz = u.hinweis
+    else:
+        zaehlt = f" Es zählt der Lastfall {lastfall}." if lastfall else ""
+        satz = (f"F = {knapp(F, 2)} mit den Bemessungswerten der Festigkeit, Erfüllungsgrad "
+                f"F / γ_R = {u.gradtext()} – {u.stand.wort}.{zaehlt}")
+    if halt:
+        satz += " Es halten " + ", ".join(
+            f"{h.name} mit ΔR_d = {knapp(h.delta_R, 1).replace('-', '−')} kN/m" for h in halt) + "."
+    return {"zustand": u.stand.value, "text": satz}
 
 
 def _last(b: Boeschung, l: Last) -> Dict[str, Any]:
@@ -134,34 +168,33 @@ def _last(b: Boeschung, l: Last) -> Dict[str, Any]:
     return {"name": l.name, "linie": [[von, b.gelaende(von, rechts=True)], *oben, [bis, b.gelaende(bis)]]}
 
 
-def _koerper(befund: Boeschungsbefund, k: Gleitergebnis) -> Dict[str, Any]:
+def _koerper(befund: Boeschungsbefund, k: Gleitergebnis, u: NachweisUrteil) -> Dict[str, Any]:
     """
     Ein Gleitkreis oder Gleitpolygon mit Gleitkörper: ``name``; beim Kreis
     ``mitte`` und ``r`` in m, beim Polygon None; ``linie``, die Gleitfläche
     als Linienzug von ihrem linken Ende zum rechten, in m; ``lamellen``, die
-    Grenzen zwischen ihnen je ``[x, y unten, y oben]``; ``F`` nach dem
-    Verfahren mit Bemessungswerten -- None, wo nichts treibt oder Wände und
-    Anker allein halten (``gehalten``) --, ``grad`` = F / γ_R und ob er
-    ``erfuellt`` ist; ``halt`` je Wand und Anker, die ihn halten, ``{name,
-    ort, delta_R}`` mit ``ort``, wo die Gleitfläche sie kreuzt, in m, und
-    ΔR_d in kN/m; ``massgebend``, in welchem Lastfall er zählt, in Worten
-    -- None im ersten, ohne Erdbeben und mit allen Lasten.
+    Grenzen zwischen ihnen je ``[x, y unten, y oben]``; ``halt`` je Wand und
+    Anker, die ihn halten, ``{name, ort, delta_R}`` mit ``ort``, wo die
+    Gleitfläche sie kreuzt, in m, und ΔR_d in kN/m; ``wert``, F neben
+    seinem Namen -- «gehalten», wo Wände und Anker allein halten, «keine
+    Einwirkung», wo nichts treibt --, und ``u``, sein Urteil
+    (:func:`_urteil`), mit dem Lastfall, in dem er zählt, wo es nicht der
+    erste ist, ohne Erdbeben und mit allen Lasten.
     """
     koerper, s, b, rechner = k.koerper, k.bemessung, befund.boeschung, befund.rechner
     grenzen: List[List[float]] = []
     for l in koerper.lamellen[1:]:
         x = l.x - l.b / 2.0
         grenzen.append([x, koerper.unten(x), b.gelaende(x)])
-    endlich = not math.isinf(s.F)
-    grad = s.F / befund.gamma_R if endlich else None
     kreis = k.flaeche if isinstance(k.flaeche, Gleitkreis) else None
+    halt = [h for h in k.halt if not h.grund and h.kreuzung is not None]
+    wert = (f"F = {knapp(s.F, 2)}" if not math.isinf(s.F)
+            else "gehalten" if s.gehalten else "keine Einwirkung")
+    lastfall = rechner.lastfall(s.faktoren) if s.faktoren != rechner.faelle[0] else None
     return {"name": k.name, "mitte": list(kreis.mitte) if kreis else None,
             "r": kreis.r if kreis else None, "linie": _linie(koerper), "lamellen": grenzen,
-            "F": s.F if endlich else None, "grad": grad, "gehalten": s.gehalten,
-            "erfuellt": grad is None or grad >= 1.0,
-            "halt": [{"name": h.name, "ort": list(h.kreuzung), "delta_R": h.delta_R}
-                     for h in k.halt if not h.grund and h.kreuzung is not None],
-            "massgebend": rechner.lastfall(s.faktoren) if s.faktoren != rechner.faelle[0] else None}
+            "halt": [{"name": h.name, "ort": list(h.kreuzung), "delta_R": h.delta_R} for h in halt],
+            "wert": wert, **_urteil(u, s.F, lastfall, halt)}
 
 
 def _linie(k: Gleitkoerper) -> List[List[float]]:
@@ -186,15 +219,15 @@ def _endlich(werte: List[List[Optional[float]]]) -> List[List[Optional[float]]]:
 
 
 def _raster(befund: Boeschungsbefund, s: Suchergebnis, werte: List[List[Optional[float]]],
-            skala: Optional[List[float]]) -> Dict[str, Any]:
+            skala: Optional[List[float]], urteile: Mapping[str, NachweisUrteil]) -> Dict[str, Any]:
     """
     Ein Suchraster: ``name``; ``text``, was es rechnet und wie viele Kreise
     zählen; ``punkte`` die Mittelpunkte ``[j][i]`` in m und ``werte`` je
     das kleinste F seiner Radien -- None, wo keiner zählt oder nichts
     treibt; ``isolinien`` je Stufe der ``skala`` ``{F, linien}``;
-    ``kreis``, den die Suche fand, wie bei :func:`_koerper` -- None, wo
-    keiner zählt --, ebenso ``polygon``, das Gleitpolygon seiner
-    Polygonsuche; ``ausschluss`` ``{mitte, r}``,
+    ``kreis``, den die Suche fand, wie bei :func:`_koerper`, mit dem Urteil
+    des Rasters -- None, wo keiner zählt --, ebenso ``polygon``, das
+    Gleitpolygon seiner Polygonsuche; ``ausschluss`` ``{mitte, r}``,
     der Gleitkreis, der ihn ausschliesst
     (:func:`~opencivil.boeschung.suche.ausschliessend`) -- None, wo keiner taugt;
     ``rand``: ob der ungünstigste Kreis des Rasters an dessen Rand liegt.
@@ -210,8 +243,9 @@ def _raster(befund: Boeschungsbefund, s: Suchergebnis, werte: List[List[Optional
     return {"name": s.raster.name, "text": text,
             "punkte": [[list(p) for p in reihe] for reihe in suche.mittelpunkte], "werte": werte,
             "isolinien": linien,
-            "kreis": _koerper(befund, s.kreis) if s.zaehlt else None,
-            "polygon": _koerper(befund, s.polygon.polygon) if s.polygon and s.polygon.zaehlt else None,
+            "kreis": _koerper(befund, s.kreis, urteile[s.name]) if s.zaehlt else None,
+            "polygon": (_koerper(befund, s.polygon.polygon, urteile[s.polygon.name])
+                        if s.polygon and s.polygon.zaehlt else None),
             "ausschluss": {"mitte": list(aus.mitte), "r": aus.r} if aus else None,
             "rand": bool(suche.am_rand)}
 

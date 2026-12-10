@@ -1,5 +1,5 @@
 ---
-erzeugt: 3596580fce6d
+erzeugt: 530500d50a8e
 art: modul
 tags: [modul]
 ---
@@ -246,3 +246,4 @@ Stück mit seiner Festigkeit, charakteristisch.
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.werk]]
+- [[opencivil.web.boeschungsdaten]]

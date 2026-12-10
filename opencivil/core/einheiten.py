@@ -446,6 +446,15 @@ def fest(zahl: float, stellen: int) -> str:
     return text[1:] if text.startswith("-") and not text.strip("-0.") else text
 
 
+def knapp(zahl: float, stellen: int) -> str:
+    """
+    Wie :func:`fest`, ohne nachlaufende Nullen: 18.70 als «18.7», 2.00 als
+    «2» -- wie :meth:`Groesse.formatiert` und ``zahlText`` der Seite.
+    """
+    text = fest(zahl, stellen)
+    return text.rstrip("0").rstrip(".") if "." in text else text
+
+
 class Groesse:
     """
     Ein physikalischer Zahlenwert mit Dimension.
@@ -609,8 +618,7 @@ class Groesse:
         wert = self.in_einheit(ziel)
         if math.isnan(wert):
             return "–"
-        text = fest(wert, max(stellen, 0))
-        return text.rstrip("0").rstrip(".") if "." in text else text
+        return knapp(wert, max(stellen, 0))
 
     def als_latex(self, stellen: int = 2, einheit_: Optional[Einheit] = None) -> str:
         """Formatierter Zahlenwert samt Einheit als LaTeX-Fragment -- ohne Zahl ein Strich."""

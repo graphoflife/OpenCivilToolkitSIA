@@ -51,7 +51,7 @@ def kleinster_grad(h):
     p.stahl("B500B")
     decke = p.platte("Decke", h=h, x=[14, 12], y=[10, 10])
     decke.einwirkung("Feld", M_Ed=80, V_Ed=70)
-    return min(u.erfuellungsgrad.si for u in p.rechnen().urteile if not u.offen)
+    return min(u.erfuellungsgrad.si for u in p.rechnen().urteile if u.stand != "offen")
 
 
 dicken = list(range(200, 321, 20))

@@ -5,8 +5,9 @@ VERANTWORTUNG:
 Die Berechnung, die einen Vergleich zieht und ein Urteil faellt
 (:class:`Nachweis`), und was sie dafuer braucht: den Vergleich selbst mit
 Erfuellungsgrad und Zeile der Herleitung (:class:`Vergleich`,
-:class:`KeinVergleich` fuer Faelle ohne Vergleich), das Urteil
-(:class:`NachweisUrteil`, :class:`Fallausgang`), die Definition eines
+:class:`KeinVergleich` fuer Faelle ohne Vergleich), das Urteil mit seinem
+Stand (:class:`NachweisUrteil`, :class:`Stand`, :class:`Fallausgang`), das
+massgebende von mehreren (:func:`massgebend`), die Definition eines
 Erfuellungsgrads (:func:`grad_def`) und den Befund eines Nachweises, der je
 Fall rechnet (:class:`Fallbefund`).
 
@@ -27,6 +28,7 @@ from opencivil.core import latex as tex
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, BerechnungsFehler, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef, grad_als_text
 
 
@@ -51,6 +53,73 @@ def grad_def(id: str, symbol: str, beschreibung: str, referenz: str = "") -> Wer
     return WertDef(id=id, symbol=symbol, einheit=EINHEITSLOS,
                    beschreibung=beschreibung, referenz=referenz,
                    erfuellungsgrad=True)
+
+
+class Stand(Wahl):
+    """
+    Wie ein Nachweis ausging: einer von vier Staenden, je mit seinem Wort,
+    ob statt des Grads ein Strich steht, und seinem Rang -- von mehreren
+    Urteilen ist das mit dem kleinsten massgebend (:func:`massgebend`). Der
+    Text des Stands geht so an die Oberflaeche, ``"verfehlt"``, und ihre
+    Klassen heissen nach ihm, ``ist-verfehlt``.
+
+    Bis 2026-12-10 trug ein Urteil dafuer drei Schalter, ``erfuellt``,
+    ``offen`` und ``ohne_nachweis``. Sie liessen Unmoegliches zu, und jede
+    Stelle, die ein Urteil las, setzte den Stand selbst daraus zusammen --
+    die Mauerwerk-App mit eigener Rangfolge, die Zeichnung der Boeschung
+    aus eigener Rechnung.
+    """
+
+    VERFEHLT = "verfehlt"
+    """Gefuehrt und nicht aufgegangen: rot."""
+
+    OFFEN = "offen"
+    """
+    Nicht gefuehrt: nichts steht gegeneinander, weil etwas fehlt
+    (:data:`NICHT_FUEHRBAR`) -- kein Produkt passt in die Platte, auf der
+    gezogenen Seite liegt keine Bewehrung. Nicht erfuellt, aber auch nicht
+    verfehlt: grau, mit «–» statt des Grads (Benutzer, 2026-11-27; bis
+    dahin rot mit 0.00).
+    """
+
+    ERFUELLT = "erfuellt"
+    """Gefuehrt und aufgegangen: gruen."""
+
+    OHNE = "ohne"
+    """
+    Nichts nachzuweisen: nichts wirkt ein, oder nichts, was der Widerstand
+    begrenzt -- kein Druck beim Knicken (:data:`UNBESCHRAENKT`). Der Satz
+    dazu steht als Hinweis unter der Tabelle, «Keine Einwirkung → kein
+    Nachweis.»; in ihr ein Strich statt des Grads, weder gruen noch grau.
+    Bis 2026-12-03 stand dort «∞» und «erfüllt», gegen die Regel vom
+    2026-11-19. Es zaehlt als erfuellt: am Gesamturteil aendert es nichts.
+    """
+
+    @property
+    def wort(self) -> str:
+        """«nicht erfüllt», «nicht geführt», «erfüllt» oder «kein Nachweis» -- an jeder Stelle dasselbe."""
+        return {Stand.VERFEHLT: "nicht erfüllt", Stand.OFFEN: "nicht geführt",
+                Stand.ERFUELLT: "erfüllt", Stand.OHNE: "kein Nachweis"}[self]
+
+    @property
+    def erfuellt(self) -> bool:
+        """Ob er aufgeht: erfuellt, oder es gab nichts nachzuweisen -- was sich nicht fuehren liess, nicht."""
+        return self in (Stand.ERFUELLT, Stand.OHNE)
+
+    @property
+    def strich(self) -> bool:
+        """Ob statt des Grads ein Strich steht: wo nichts gegeneinander stand."""
+        return self in (Stand.OFFEN, Stand.OHNE)
+
+    @property
+    def rang(self) -> int:
+        """Wie schwer er wiegt, 0 am schwersten -- die Folge oben."""
+        return [*Stand].index(self)
+
+    @staticmethod
+    def verglichen(erfuellt: bool) -> "Stand":
+        """Der Stand eines Vergleichs: erfuellt oder verfehlt."""
+        return Stand.ERFUELLT if erfuellt else Stand.VERFEHLT
 
 
 @dataclass(frozen=True)
@@ -89,6 +158,10 @@ class Vergleich:
     @property
     def erfuellt(self) -> bool:
         return self.grad >= 1.0 if self.entscheid is None else self.entscheid
+
+    @property
+    def stand(self) -> Stand:
+        return Stand.verglichen(self.erfuellt)
 
     def benannt(self, *, einwirkung: Optional[Wert] = None,
                 widerstand: Optional[Wert] = None) -> "Vergleich":
@@ -135,31 +208,36 @@ class Vergleich:
 @dataclass(frozen=True)
 class KeinVergleich:
     """
-    Der Ausgang eines Falls, in dem nichts gegeneinander steht: der Nachweis
-    liess sich nicht fuehren (:data:`NICHT_FUEHRBAR`) -- es fehlt der
-    Widerstand, etwa an einer Lage ohne Bewehrung --, es gibt nichts zu
-    begrenzen (:data:`UNBESCHRAENKT`), etwa ohne Druck beim Knicken, oder das
-    Bauteil kann gar nicht, was verlangt ist (:data:`VERFEHLT`). Was sich
-    trotzdem zeigen laesst, darf mitkommen. Ein nicht fuehrbarer Fall ist
-    offen, nicht verfehlt (:attr:`NachweisUrteil.offen`).
+    Der Ausgang eines Falls, in dem nichts gegeneinander steht, mit seinem
+    Stand: der Nachweis liess sich nicht fuehren (:data:`NICHT_FUEHRBAR`) --
+    es fehlt der Widerstand, etwa an einer Lage ohne Bewehrung --, es gibt
+    nichts zu begrenzen (:data:`UNBESCHRAENKT`), etwa ohne Druck beim
+    Knicken, oder das Bauteil kann gar nicht, was verlangt ist
+    (:data:`VERFEHLT`). Was sich trotzdem zeigen laesst, darf mitkommen.
+    Der Grad folgt aus dem Stand: unbeschraenkt, wo er aufgeht, sonst null.
     """
 
-    grad: float
-    erfuellt: bool
+    stand: Stand
     einwirkung: Optional[Wert] = None
     widerstand: Optional[Wert] = None
-    offen: bool = True
-    """Ob ein Fall, der nicht aufgeht, nur offen ist -- grau, weil etwas fehlt; sonst rot."""
+
+    @property
+    def grad(self) -> float:
+        return math.inf if self.stand.erfuellt else 0.0
+
+    @property
+    def erfuellt(self) -> bool:
+        return self.stand.erfuellt
 
 
-NICHT_FUEHRBAR = KeinVergleich(0.0, False)
-UNBESCHRAENKT = KeinVergleich(math.inf, True)
+NICHT_FUEHRBAR = KeinVergleich(Stand.OFFEN)
+UNBESCHRAENKT = KeinVergleich(Stand.OHNE)
 
 #: Ein Fall, der ohne Vergleich nicht aufgeht: es fehlt nichts, aber das
 #: Bauteil kann nicht, was verlangt ist -- etwa Zug in unbewehrtem
 #: Mauerwerk. Rot mit dem Grad 0, nicht grau wie :data:`NICHT_FUEHRBAR`:
 #: so uebersieht man ihn nicht (Benutzer, 2026-12-03).
-VERFEHLT = KeinVergleich(0.0, False, offen=False)
+VERFEHLT = KeinVergleich(Stand.VERFEHLT)
 
 #: Der Grund zu :data:`UNBESCHRAENKT`, wo nichts einwirkt -- fuer jeden
 #: Nachweis derselbe Satz statt «erfüllt, ∞» (Benutzer, 2026-11-19).
@@ -212,7 +290,9 @@ class NachweisUrteil:
     und mitgelesen werden.
     """
 
-    erfuellt: bool
+    stand: Stand
+    """Wie er ausging -- gesetzt von :meth:`Nachweis.urteil` aus dem Ausgang."""
+
     erfuellungsgrad: Groesse
     name: str = ""
     """
@@ -321,27 +401,10 @@ class NachweisUrteil:
     Richtungen tragen.
     """
 
-    offen: bool = False
-    """
-    Ob sich der Nachweis nicht fuehren liess: nichts steht gegeneinander, weil
-    etwas fehlt (:data:`NICHT_FUEHRBAR`) -- kein Produkt passt in die Platte,
-    auf der gezogenen Seite liegt keine Bewehrung. Ein offenes Urteil ist
-    nicht erfuellt, aber auch nicht verfehlt: es steht grau, mit «–» statt des
-    Grads, und zaehlt nicht zu den nicht erfuellten (Benutzer, 2026-11-27;
-    bis dahin rot mit 0.00). Gesetzt von :meth:`Nachweis.urteil`.
-    """
-
-    ohne_nachweis: bool = False
-    """
-    Ob es nichts nachzuweisen gab: nichts wirkt ein, oder nichts, was der
-    Widerstand begrenzt -- kein Druck beim Knicken (:data:`UNBESCHRAENKT`).
-    Der Satz dazu steht als :attr:`hinweis` unter der Tabelle, «Keine
-    Einwirkung → kein Nachweis.»; in ihr steht ein Strich statt des Grads
-    und «kein Nachweis» statt «erfüllt», weder grün noch grau. Bis
-    2026-12-03 stand dort «∞» und «erfüllt», gegen die Regel vom 2026-11-19.
-    Es zaehlt weiter als erfuellt: am Gesamturteil aendert es nichts.
-    Gesetzt von :meth:`Nachweis.urteil`.
-    """
+    @property
+    def erfuellt(self) -> bool:
+        """Ob er aufgeht -- auch ohne Nachweis; ein offener nicht (:attr:`Stand.erfuellt`)."""
+        return self.stand.erfuellt
 
     @property
     def meldenswert(self) -> bool:
@@ -349,7 +412,7 @@ class NachweisUrteil:
         Ob dieses stille Urteil einen Hinweis wert ist.
 
         Nur was still ist und nicht aufgeht -- und nur, wenn sich der Nachweis
-        fuehren liess (:attr:`verfehlt`). Ein offener (etwa an einer
+        fuehren liess (:attr:`Stand.VERFEHLT`). Ein offener (etwa an einer
         unbewehrten Lage) gibt keine Auskunft ueber die Bewehrung, sondern
         darueber, dass es keine gibt.
 
@@ -357,36 +420,19 @@ class NachweisUrteil:
         Konsolenbericht und LaTeX-Dokument stellen dieselbe Frage, und drei
         Antworten darauf waeren drei Gelegenheiten, auseinanderzulaufen.
         """
-        return self.still and self.verfehlt
-
-    @property
-    def verfehlt(self) -> bool:
-        """Ob der Nachweis gefuehrt wurde und nicht aufgeht -- rot; ein offener ist es nicht."""
-        return not self.erfuellt and not self.offen
-
-    @property
-    def urteilswort(self) -> str:
-        """
-        «erfüllt», «nicht erfüllt», «nicht geführt» oder «kein Nachweis» -- an
-        jeder Stelle dasselbe Wort.
-        """
-        if self.offen:
-            return "nicht geführt"
-        if self.ohne_nachweis:
-            return "kein Nachweis"
-        return "erfüllt" if self.erfuellt else "nicht erfüllt"
+        return self.still and self.stand is Stand.VERFEHLT
 
     def gradtext(self, *, latex: bool = False) -> str:
         """
         Der Erfuellungsgrad als Text -- siehe :func:`grad_als_text`; offen
-        und ohne Nachweis ein Strich.
+        und ohne Nachweis ein Strich (:attr:`Stand.strich`).
         """
-        if self.offen or self.ohne_nachweis:
+        if self.stand.strich:
             return r"\text{–}" if latex else "–"
         return grad_als_text(self.erfuellungsgrad.si, self.erfuellt, latex=latex)
 
     def __str__(self) -> str:
-        urteil = "NICHT erfüllt" if self.verfehlt else self.urteilswort
+        urteil = "NICHT erfüllt" if self.stand is Stand.VERFEHLT else self.stand.wort
         return f"{self.name}: {urteil} (Erfüllungsgrad {self.gradtext()})"
 
 
@@ -394,16 +440,31 @@ def gesamturteil(urteile: Sequence[NachweisUrteil]) -> str:
     """
     Das Urteil ueber mehrere Nachweise als Satz -- in Bericht und Konsole
     derselbe: ein verfehlter macht «nicht erfüllt»; offene
-    (:attr:`NachweisUrteil.offen`) sagen, dass sich nicht alle fuehren liessen.
+    (:attr:`Stand.OFFEN`) sagen, dass sich nicht alle fuehren liessen.
     """
-    offen = sum(u.offen for u in urteile)
-    if any(u.verfehlt for u in urteile):
+    staende = [u.stand for u in urteile]
+    offen = staende.count(Stand.OFFEN)
+    if Stand.VERFEHLT in staende:
         return "Mindestens ein Nachweis ist nicht erfüllt."
-    if urteile and offen == len(urteile):
+    if staende and offen == len(staende):
         return "Kein Nachweis liess sich führen."
     if offen:
         return "Nicht alle Nachweise liessen sich führen; die übrigen sind erfüllt."
     return "Alle geführten Nachweise sind erfüllt."
+
+
+def massgebend(urteile: Iterable[NachweisUrteil]) -> Optional[NachweisUrteil]:
+    """
+    Das Urteil, das von mehreren gilt: das mit dem kleinsten Rang seines
+    Stands (:attr:`Stand.rang`) -- ein verfehltes vor einem offenen, vor
+    einem erfuellten, vor einem ohne Nachweis --, im selben Stand das mit
+    dem kleinsten Grad, bei gleichem das erste. None ohne eines.
+
+    Bis 2026-12-10 ordnete nur die Mauerwerk-App nach dem Stand; der Rest
+    nahm den kleinsten Grad, und ein offenes Urteil, Grad null, verdeckte
+    dort ein verfehltes.
+    """
+    return min(urteile, key=lambda u: (u.stand.rang, u.erfuellungsgrad.si), default=None)
 
 
 class Nachweis(Berechnung):
@@ -475,19 +536,6 @@ class Nachweis(Berechnung):
         """Ob dieser Fall nur mitrechnet: einzeln oder mit dem ganzen Nachweis."""
         return self.still or schluessel in self.stille_faelle
 
-    @staticmethod
-    def massgebend(
-        urteile: Sequence[NachweisUrteil],
-    ) -> List[NachweisUrteil]:
-        """
-        Von mehreren Teilurteilen das schlechteste -- als Liste.
-
-        Wer eine Tabelle baut, meint dieses eine; leer bleibt leer.
-        """
-        if not urteile:
-            return []
-        return [min(urteile, key=lambda u: u.erfuellungsgrad.si)]
-
     def protokoll_massgebend(self, p: Protokoll,
                              urteile: Sequence[NachweisUrteil]) -> None:
         """
@@ -497,9 +545,8 @@ class Nachweis(Berechnung):
         muesste man die Zahlen der Herleitung selbst vergleichen, um zu wissen,
         welcher dort gelandet ist.
         """
-        massgebend = self.massgebend(urteile)
-        if len(urteile) >= 2 and massgebend:
-            p.text(f"Massgebend: {massgebend[0].fall} (kleinster Erfüllungsgrad).")
+        if len(urteile) >= 2:
+            p.text(f"Massgebend: {massgebend(urteile).fall} (kleinster Erfüllungsgrad).")
 
     def urteil(self, ziel: WertDef, fall: str, ausgang: Ausgang, begruendung: str, *,
                hinweis: str = "", art: str = "", langname: str = "",
@@ -513,16 +560,13 @@ class Nachweis(Berechnung):
         erklaert sich nicht von selbst. Bis 2026-10-25 baute jeder Nachweis
         sein Urteil selbst, und «nicht fuehrbar» stand auf vier Arten da.
         """
-        ohne_vergleich = isinstance(ausgang, KeinVergleich)
-        if not hinweis and ohne_vergleich:
+        if not hinweis and isinstance(ausgang, KeinVergleich):
             hinweis = begruendung
         return NachweisUrteil(
-            erfuellt=ausgang.erfuellt, erfuellungsgrad=Groesse(ausgang.grad, EINHEITSLOS),
+            stand=ausgang.stand, erfuellungsgrad=Groesse(ausgang.grad, EINHEITSLOS),
             ziel=ziel.id, fall=fall, art=art or self.ART, langname=langname,
             begruendung=begruendung, hinweis=hinweis,
-            einwirkung=ausgang.einwirkung, widerstand=ausgang.widerstand, still=still,
-            offen=ohne_vergleich and not ausgang.erfuellt and ausgang.offen,
-            ohne_nachweis=ohne_vergleich and ausgang.erfuellt)
+            einwirkung=ausgang.einwirkung, widerstand=ausgang.widerstand, still=still)
 
     @staticmethod
     def teilurteile(

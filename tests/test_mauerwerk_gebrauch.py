@@ -143,7 +143,7 @@ class TestRissbreite(unittest.TestCase):
         r = (1 + PHI) * gebrauch.k_r(0.3) * N_MITTE * 0.2 / (E_XK * 2 * 0.15)
         u = urteile(p, w)["Rissbreite – P1 – GZG quasi-ständig"]
         self.assertAlmostEqual(u.erfuellungsgrad.si, 0.05e-3 / r, places=3)
-        self.assertTrue(u.verfehlt)
+        self.assertEqual(u.stand, "verfehlt")
 
     def test_die_normale_anforderung(self):
         p = Projekt("Gebrauch")
@@ -165,7 +165,7 @@ class TestRissbreite(unittest.TestCase):
         w = kellerwand(p, e=20.0)
         u = urteile(p, w)["Rissbreite – P1 – GZG quasi-ständig"]
         self.assertTrue(math.isinf(u.erfuellungsgrad.si))
-        self.assertFalse(u.verfehlt or u.offen)
+        self.assertTrue(u.erfuellt)
 
     def test_mit_der_querlast_der_kombination(self):
         """
@@ -182,13 +182,13 @@ class TestRissbreite(unittest.TestCase):
                 w.kombinationen[-1].faktoren[quer.kennung] = 1.0
                 u = urteile(p, w)["Rissbreite – P1 – GZG quasi-ständig"]
                 self.assertEqual(math.isfinite(u.erfuellungsgrad.si), riss)
-                self.assertFalse(u.verfehlt or u.offen)
+                self.assertTrue(u.erfuellt)
 
     def test_ueber_figur_3_nicht_fuehrbar(self):
         """60 mm sind 0.4 · t_w, über 0.375 · t_w."""
         p = Projekt("Gebrauch")
         w = kellerwand(p, e=60.0)
-        self.assertTrue(urteile(p, w)["Rissbreite – P1 – GZG quasi-ständig"].offen)
+        self.assertEqual(urteile(p, w)["Rissbreite – P1 – GZG quasi-ständig"].stand, "offen")
 
 
 class TestVerformungen(unittest.TestCase):

@@ -424,7 +424,7 @@ class TestDieZeichnung(unittest.TestCase):
         self.assertAlmostEqual(von, min(w for reihe in r["werte"] for w in reihe if w is not None), places=9)
         self.assertLessEqual(bis, SKALA * von + 1e-9)
         self.assertTrue(all(von < s["F"] < bis and s["linien"] for s in r["isolinien"]))
-        self.assertAlmostEqual(r["kreis"]["F"], 1.147, delta=1e-3)
+        self.assertEqual(r["kreis"]["wert"], "F = 1.15")
         self.assertEqual(r["ausschluss"], {"mitte": [1.03, 9.43], "r": 9.48})
         self.assertFalse(r["rand"])
 

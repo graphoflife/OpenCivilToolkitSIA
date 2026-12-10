@@ -1,5 +1,5 @@
 ---
-erzeugt: 2b840b7d152f
+erzeugt: 3fdb6fa62c53
 art: modul
 tags: [modul]
 ---
@@ -14,7 +14,8 @@ ihre Meldungen, ob sie rechnet, die Flaechen ihrer Schichten – wie weit
 eine Schicht hinunter reicht, weiss der Kern
 ([[opencivil.boeschung.modell#Boeschung.flaechen|flaechen]]); die Seite fuellt
 sie nur – und je Gleitkreis und Gleitpolygon sein Gleitkoerper als
-Linienzug mit den Grenzen seiner Lamellen, F und der Erfuellungsgrad; je
+Linienzug mit den Grenzen seiner Lamellen, F und sein Urteil, wie der
+Gelaendebruch es faellt, als Satz ([[opencivil.web.boeschungsdaten#_urteil|_urteil]]); je
 Suchraster das kleinste F jedes Mittelpunkts, die Isolinien dazu, der Kreis,
 den die Suche fand, und das Gleitpolygon seiner Polygonsuche; je
 ausgeschlossener Kreis der Umriss seines Gleitkoerpers; je Last das Gelaende
@@ -37,12 +38,13 @@ In m, wie im Zeichenfenster.
 def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]
 ```
 
-Was die Zeichnung einer Böschung unter ihre Linien legt – auch wenn sie nicht rechnet.
+Was die Zeichnung einer Böschung unter ihre Linien legt – auch wenn sie
+nicht rechnet –, mit den Urteilen ihres Geländebruchs.
 
 ### uebersicht
 
 ```python
-def uebersicht(befund: Union[Boeschungsbefund, Hangbefund, None]) -> Dict[str, Any]
+def uebersicht(befund: Union[Boeschungsbefund, Hangbefund, None], urteile: Mapping[str, NachweisUrteil]) -> Dict[str, Any]
 ```
 
 `bereit`: ob die Böschung rechnet; `meldungen` je ``{text, elemente,
@@ -55,20 +57,36 @@ Suchraster ([[opencivil.web.boeschungsdaten#_raster|_raster]]) und
 bis zum [[opencivil.web.boeschungsdaten#Konstanten|SKALA]]-fachen, höchstens zum grössten – None ohne zwei
 verschiedene Werte; `ausgeschlossen` je ausgeschlossener Kreis mit
 Gleitkörper `{name, umriss}`; `hang` nur als unendlich lange
-Böschung ([[opencivil.web.boeschungsdaten#_hang|_hang]]), dann alles Gezeichnete leer. Ohne Befund ist
-alles leer.
+Böschung ([[opencivil.web.boeschungsdaten#_hang|_hang]]), dann alles Gezeichnete leer. `urteile` sind
+die des Geländebruchs nach ihrem Fall. Ohne Befund ist alles leer.
 
 ### _hang
 
 ```python
-def _hang(befund: Hangbefund) -> Optional[Dict[str, Any]]
+def _hang(befund: Hangbefund, urteile: Mapping[str, NachweisUrteil]) -> Optional[Dict[str, Any]]
 ```
 
-Wie sicher der Hang ist – None, solange er nicht rechnet: `F` mit
-Bemessungswerten, `grad` = F / γ_R und ob er `erfuellt` ist, `F_k`
-mit charakteristischen Werten im selben Lastfall, und `massgebend`, in
-welchem Lastfall er zählt, in Worten – None, wo es nur einen gibt. Etwas
-treibt ihn immer: er ist geneigt, und sein Boden wiegt.
+Wie sicher der Hang ist – None, solange er nicht rechnet: sein Urteil
+wie das eines Gleitkörpers ([[opencivil.web.boeschungsdaten#_urteil|_urteil]]), im Satz dazu F mit
+charakteristischen Werten im selben Lastfall. Etwas treibt ihn immer: er
+ist geneigt, und sein Boden wiegt.
+
+### _urteil
+
+```python
+def _urteil(u: NachweisUrteil, F: float, lastfall: Optional[str], halt: Sequence[Haltekraft]) -> Dict[str, str]
+```
+
+Wie der Geländebruch einen Gleitkörper oder den Hang beurteilt:
+`zustand`, der Stand seines Urteils
+([[opencivil.core.nachweis#Stand|Stand]]), für die Farbe, und `text`
+als Satz – F mit den Bemessungswerten der Festigkeit, Erfüllungsgrad
+und Urteil, welcher Lastfall zählt, wo es nicht der erste ist; ohne
+Grad der Hinweis des Urteils, warum –, dazu, wer ihn hält.
+
+Bis 2026-12-10 rechnete die Seite das Urteil selbst, aus F / γ_R: wo
+Wände und Anker allein hielten, stand im Bild «erfüllt», im Bericht
+«kein Nachweis».
 
 ### _last
 
@@ -82,19 +100,19 @@ rechts, in m, so weit der Schnitt reicht – leer neben ihm.
 ### _koerper
 
 ```python
-def _koerper(befund: Boeschungsbefund, k: Gleitergebnis) -> Dict[str, Any]
+def _koerper(befund: Boeschungsbefund, k: Gleitergebnis, u: NachweisUrteil) -> Dict[str, Any]
 ```
 
 Ein Gleitkreis oder Gleitpolygon mit Gleitkörper: `name`; beim Kreis
 `mitte` und `r` in m, beim Polygon None; `linie`, die Gleitfläche
 als Linienzug von ihrem linken Ende zum rechten, in m; `lamellen`, die
-Grenzen zwischen ihnen je `[x, y unten, y oben]`; `F` nach dem
-Verfahren mit Bemessungswerten – None, wo nichts treibt oder Wände und
-Anker allein halten (`gehalten`) –, `grad` = F / γ_R und ob er
-`erfuellt` ist; `halt` je Wand und Anker, die ihn halten, ``{name,
-ort, delta_R}` mit `ort``, wo die Gleitfläche sie kreuzt, in m, und
-ΔR_d in kN/m; `massgebend`, in welchem Lastfall er zählt, in Worten
-– None im ersten, ohne Erdbeben und mit allen Lasten.
+Grenzen zwischen ihnen je `[x, y unten, y oben]`; `halt` je Wand und
+Anker, die ihn halten, `{name, ort, delta_R}` mit `ort`, wo die
+Gleitfläche sie kreuzt, in m, und ΔR_d in kN/m; `wert`, F neben
+seinem Namen – «gehalten», wo Wände und Anker allein halten, «keine
+Einwirkung», wo nichts treibt –, und `u`, sein Urteil
+([[opencivil.web.boeschungsdaten#_urteil|_urteil]]), mit dem Lastfall, in dem er zählt, wo es nicht der
+erste ist, ohne Erdbeben und mit allen Lasten.
 
 ### _linie
 
@@ -125,16 +143,16 @@ Die Werte eines Rasters, None auch, wo nichts treibt.
 ### _raster
 
 ```python
-def _raster(befund: Boeschungsbefund, s: Suchergebnis, werte: List[List[Optional[float]]], skala: Optional[List[float]]) -> Dict[str, Any]
+def _raster(befund: Boeschungsbefund, s: Suchergebnis, werte: List[List[Optional[float]]], skala: Optional[List[float]], urteile: Mapping[str, NachweisUrteil]) -> Dict[str, Any]
 ```
 
 Ein Suchraster: `name`; `text`, was es rechnet und wie viele Kreise
 zählen; `punkte` die Mittelpunkte `[j][i]` in m und `werte` je
 das kleinste F seiner Radien – None, wo keiner zählt oder nichts
 treibt; `isolinien` je Stufe der `skala` `{F, linien}`;
-`kreis`, den die Suche fand, wie bei [[opencivil.web.boeschungsdaten#_koerper|_koerper]] – None, wo
-keiner zählt –, ebenso `polygon`, das Gleitpolygon seiner
-Polygonsuche; `ausschluss` `{mitte, r}`,
+`kreis`, den die Suche fand, wie bei [[opencivil.web.boeschungsdaten#_koerper|_koerper]], mit dem Urteil
+des Rasters – None, wo keiner zählt –, ebenso `polygon`, das
+Gleitpolygon seiner Polygonsuche; `ausschluss` `{mitte, r}`,
 der Gleitkreis, der ihn ausschliesst
 ([[opencivil.boeschung.suche#ausschliessend|ausschliessend]]) – None, wo keiner taugt;
 `rand`: ob der ungünstigste Kreis des Rasters an dessen Rand liegt.
@@ -174,6 +192,7 @@ einer Böschung und ob Wasser im Hang strömt.
 ## Braucht
 
 - [[opencivil.boeschung.erdbeben]]
+- [[opencivil.boeschung.halt]]
 - [[opencivil.boeschung.isolinien]]
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
@@ -181,6 +200,8 @@ einer Böschung und ob Wasser im Hang strömt.
 - [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
+- [[opencivil.core.einheiten]]
+- [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt]]

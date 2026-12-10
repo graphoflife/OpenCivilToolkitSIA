@@ -1,5 +1,5 @@
 ---
-erzeugt: 09fbe708690e
+erzeugt: da2431720539
 art: modul
 tags: [modul]
 ---
@@ -105,6 +105,7 @@ Mantel und Fuss, die Bemessungswerte, quer je Kombination, der entscheidende Fal
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
+- [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.innen]]

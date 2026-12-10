@@ -33,6 +33,7 @@ from opencivil.projekt import Projekt
 from opencivil.projekt.aufbau.boeschung import boeschung_von
 from opencivil.projekt.beispiele_boeschung import boeschungen
 from opencivil.projekt.lesen import ProjektFehler
+from opencivil.core.einheiten import knapp
 from opencivil.web import dienst
 
 JANBU = Lamellenverfahren.JANBU
@@ -340,7 +341,7 @@ class TestImProjekt(unittest.TestCase):
         b.schicht(GELAENDE)
         b.gleitpolygon([(0, 0), (5, -1), (3, -2), (8, 5)])
         u = urteile(p, b)["Geländebruch – P1"]
-        self.assertTrue(u.offen)
+        self.assertEqual(u.stand, "offen")
         self.assertTrue(u.begruendung.startswith("Das Gleitpolygon P1 läuft bei x = 5.00 m zurück"))
 
     def test_ein_polygon_auf_einen_knoten_der_fehlt(self):
@@ -363,7 +364,7 @@ class TestImProjekt(unittest.TestCase):
         self.assertEqual((k["name"], k["mitte"], k["r"]), ("P1", None, None))
         self.assertEqual(k["linie"], [[0, 0.0], [14, 5.0]])
         self.assertTrue(all(unten < oben for _, unten, oben in k["lamellen"]))
-        self.assertAlmostEqual(k["F"], sicherheit(koerper(BUCH, KEIL), JANBU, BEMESSUNG).F, places=9)
+        self.assertEqual(k["wert"], f"F = {knapp(sicherheit(koerper(BUCH, KEIL), JANBU, BEMESSUNG).F, 2)}")
 
 
 class TestPolygonsuche(unittest.TestCase):

@@ -126,7 +126,7 @@ class TestZuKlein(unittest.TestCase):
         self.assertIsNone(self.befund.leisten)
         f = faelle(self.loesung)
         for fall in MIT:
-            self.assertTrue(f[fall].offen, fall)
+            self.assertEqual(f[fall].stand, "offen", fall)
             self.assertEqual(f[fall].begruendung,
                              "Bereich B1 ist zu klein für Leisten an der Stütze.")
         t = texte(self.loesung)

@@ -13,6 +13,7 @@ Dazu die Zellen einer Zeile -- Text oder Formel, wie in den Tabellen der
 Herleitung (:func:`zelle_dict`). Aus ihnen bestehen die Legenden der
 Situationsbilder (:func:`zeile`, :func:`zahlformel`): die Zahlen, ihr
 Vergleich und das Urteil kommen aus dem Kern, die Oberflaeche setzt sie nur.
+Ein Urteil fuer die Farbe eines Bilds gibt :func:`urteilsbild`.
 
 BIS 2026-11-10 standen die Einheiten der Anzeige auf drei Wegen da: als
 Groesse nur fuer die Linien der Diagramme, sonst als nackte Faktoren -- und
@@ -23,10 +24,11 @@ Bauen. Die Legenden baute das JS selbst, samt Urteil und Normstelle.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Iterable, List, Optional, Sequence
+from typing import Dict, Iterable, List, Optional, Sequence
 
 from opencivil.core.einheiten import Einheit, Groesse
 from opencivil.core.latex import Mathe, Zelle, vergleichszeichen
+from opencivil.core.nachweis import NachweisUrteil, Stand
 
 
 def zahl(si_wert: Optional[float], einheit: Einheit) -> Optional[float]:
@@ -100,4 +102,16 @@ def urteil(links: str, soll: str, rechts: str, erfuellt: bool, grad: str) -> Lis
     nicht auf, steht sein Gegenteil da; ``grad`` der Erfuellungsgrad in LaTeX.
     """
     return [Mathe(f"{links} {vergleichszeichen(soll, erfuellt)} {rechts}"),
-            f" – {'erfüllt' if erfuellt else 'nicht erfüllt'}, ", Mathe(rf"\alpha = {grad}")]
+            f" – {Stand.verglichen(erfuellt).wort}, ", Mathe(rf"\alpha = {grad}")]
+
+
+def urteilsbild(u: NachweisUrteil, wer: str) -> Dict[str, str]:
+    """
+    Ein Urteil, wie ein Bild es zeigt: ``zustand``, sein Stand
+    (:class:`~opencivil.core.nachweis.Stand`), fuer die Farbe; ``grad`` als
+    Text, ein Strich, wo keiner gilt; ``titel`` in Worten, wer wie ausging,
+    «Druck – GZT 1: erfüllt, 1.85» -- ohne Nachweis sein Hinweis, etwa
+    «Keine Einwirkung → kein Nachweis.».
+    """
+    titel = u.hinweis if u.stand is Stand.OHNE else f"{wer}: {u.stand.wort}, {u.gradtext()}"
+    return {"zustand": u.stand.value, "grad": u.gradtext(), "titel": titel}

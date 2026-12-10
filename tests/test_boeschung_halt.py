@@ -288,7 +288,8 @@ class TestBericht(unittest.TestCase):
         self.assertEqual(u["lasten"], [{"name": "L1", "linie": [[0.0, 0.0], [3.0, 1.875]]},
                                        {"name": "L2", "linie": [[10.0, 5.0], [16.0, 5.0]]}])
         k = u["koerper"][0]
-        self.assertEqual(k["massgebend"], "ohne die veränderlichen Lasten")
+        self.assertIn("Es zählt der Lastfall ohne die veränderlichen Lasten. Es halten WA1 mit ΔR_d = 20 kN/m, "
+                      "A1 mit", k["text"])
         self.assertEqual([h["name"] for h in k["halt"]], ["WA1", "A1"])
         self.assertEqual(k["halt"][0]["delta_R"], 20.0)
         self.assertAlmostEqual(k["halt"][0]["ort"][1], -0.82, places=2)
@@ -303,9 +304,8 @@ class TestBericht(unittest.TestCase):
         u = dienst.ANFRAGEN["zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["zeichnung"]
         self.assertEqual(u["meldungen"], [])
         g1, r1 = u["koerper"][0], u["raster"][0]["kreis"]
-        self.assertAlmostEqual(g1["F"], 2.153, delta=0.001)
+        self.assertEqual((g1["wert"], r1["wert"]), ("F = 2.15", "F = 1.82"))
         self.assertEqual([h["name"] for h in g1["halt"]], ["WA1", "A1"])
-        self.assertAlmostEqual(r1["F"], 1.821, delta=0.001)
         self.assertAlmostEqual(r1["halt"][0]["ort"][1], -6.0, delta=0.01)
 
 

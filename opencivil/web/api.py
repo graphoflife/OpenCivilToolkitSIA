@@ -722,10 +722,8 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
                 "raum": u.raum,
                 "art": u.art,
                 "fall": u.fall,
-                "erfuellt": u.erfuellt,
-                # Liess sich nicht fuehren: grau, zaehlt nicht als «nicht
-                # erfuellt» -- siehe NachweisUrteil.offen.
-                "offen": u.offen,
+                # Wie er ausging: verfehlt, offen, erfuellt oder ohne -- siehe Stand.
+                "stand": u.stand.value,
                 # Einzige Kennzahl: Widerstand/Einwirkung, ab 1 erfuellt.
                 "erfuellungsgrad": u.gradtext(),
                 "erfuellungsgrad_zahl": u.erfuellungsgrad.si,
@@ -853,7 +851,7 @@ def zusammenfassungen(loesung: Loesung, aufbau: Aufbau) -> dict:
     Was darin steht, darueber und darunter, baut
     :mod:`opencivil.bericht.zusammenfassung` -- dieselben Stuecke, die auch
     im Bericht stehen. Hier werden sie nur abgebildet; die Oberflaeche faerbt
-    ein, was ``erfuellt`` sagt, und haengt die Begruendung als Tooltip an die
+    ein, was ``stand`` sagt, und haengt die Begruendung als Tooltip an die
     Zeile.
     """
     ergebnis: Dict[str, Any] = {}
@@ -870,10 +868,8 @@ def zusammenfassungen(loesung: Loesung, aufbau: Aufbau) -> dict:
             "zeilen": [
                 {
                     "zellen": [zelle_dict(c) for c in zellen],
-                    "erfuellt": z.urteil.erfuellt,
-                    "offen": z.urteil.offen,
-                    # Nichts nachzuweisen: neutral, der Satz steht darunter.
-                    "ohne_nachweis": z.urteil.ohne_nachweis,
+                    # Wie er ausging -- danach faerbt die Seite die Zeile.
+                    "stand": z.urteil.stand.value,
                     "begruendung": z.urteil.begruendung,
                     # Nur was die Pruefung ausdruecklich meldet -- siehe
                     # NachweisUrteil.hinweis.

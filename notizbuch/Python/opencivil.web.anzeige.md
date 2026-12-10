@@ -1,5 +1,5 @@
 ---
-erzeugt: 87caea7db384
+erzeugt: d6b0008185a2
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,7 @@ Dazu die Zellen einer Zeile – Text oder Formel, wie in den Tabellen der
 Herleitung ([[opencivil.web.anzeige#zelle_dict|zelle_dict]]). Aus ihnen bestehen die Legenden der
 Situationsbilder ([[opencivil.web.anzeige#zeile|zeile]], [[opencivil.web.anzeige#zahlformel|zahlformel]]): die Zahlen, ihr
 Vergleich und das Urteil kommen aus dem Kern, die Oberflaeche setzt sie nur.
+Ein Urteil fuer die Farbe eines Bilds gibt [[opencivil.web.anzeige#urteilsbild|urteilsbild]].
 
 BIS 2026-11-10 standen die Einheiten der Anzeige auf drei Wegen da: als
 Groesse nur fuer die Linien der Diagramme, sonst als nackte Faktoren – und
@@ -128,11 +129,24 @@ Ein Vergleich mit seinem Urteil, als Teile einer Zeile:
 `rechts` in LaTeX, `soll` das Zeichen, das gelten muss – geht er
 nicht auf, steht sein Gegenteil da; `grad` der Erfuellungsgrad in LaTeX.
 
+### urteilsbild
+
+```python
+def urteilsbild(u: NachweisUrteil, wer: str) -> Dict[str, str]
+```
+
+Ein Urteil, wie ein Bild es zeigt: `zustand`, sein Stand
+([[opencivil.core.nachweis#Stand|Stand]]), fuer die Farbe; `grad` als
+Text, ein Strich, wo keiner gilt; `titel` in Worten, wer wie ausging,
+«Druck – GZT 1: erfüllt, 1.85» – ohne Nachweis sein Hinweis, etwa
+«Keine Einwirkung → kein Nachweis.».
+
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
+- [[opencivil.core.nachweis]]
 
 ## Gebraucht von
 
@@ -144,6 +158,7 @@ nicht auf, steht sein Gegenteil da; `grad` der Erfuellungsgrad in LaTeX.
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.grundbruchdaten]]
+- [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.werkstoffkurven]]

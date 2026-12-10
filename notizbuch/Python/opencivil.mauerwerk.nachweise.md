@@ -1,5 +1,5 @@
 ---
-erzeugt: 74e4c53dde8c
+erzeugt: 5b34b4cfc026
 art: modul
 tags: [modul]
 ---
@@ -400,7 +400,6 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mauerwerk.schub]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
-- [[opencivil.web.mauerwerkdaten]]
 
 ## Formeln aus diesem Modul
 

@@ -39,6 +39,13 @@ def uebersicht(p, b):
     return dienst.ANFRAGEN["zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["zeichnung"]
 
 
+def hang(p, b):
+    """Was der Hang ``b`` ergab: F je Lastfall, im ungünstigsten mit Bemessungswerten."""
+    a = p.aufbauen()
+    loesung = a.werk.loese(*a.materialziele(), *a.ziele_von(b.kennung))
+    return loesung.befunde[a.boeschungen[b.kennung].rechnung.id].ergebnis
+
+
 class TestLamelle(unittest.TestCase):
     """Eine Lamelle genügt: F gegen die geschlossenen Formeln des Buchs."""
 
@@ -184,7 +191,7 @@ class TestProjekt(unittest.TestCase):
         b.unendlich_lang(alpha=20.0, t=3.0, phi_k=30.0)
         u = uebersicht(p, b)
         self.assertTrue(u["bereit"])
-        self.assertAlmostEqual(u["hang"]["F"], math.tan(grad(30)) / 1.2 / math.tan(grad(20)))
+        self.assertAlmostEqual(hang(p, b).bemessung.F, math.tan(grad(30)) / 1.2 / math.tan(grad(20)))
         self.assertEqual({k: u[k] for k in LEER if k != "hang"}, {k: v for k, v in LEER.items() if k != "hang"})
 
     def test_die_zeichnung_wartet(self):
@@ -224,17 +231,20 @@ class TestPruefprojekt(unittest.TestCase):
 
     def test_wie_im_buch(self):
         """Mit charakteristischen Werten 0.83, mit Bemessungswerten 0.69 -- nicht erfüllt."""
-        u = uebersicht(self.p, self.eintrag("Hang ohne Ende"))
+        b = self.eintrag("Hang ohne Ende")
+        u = uebersicht(self.p, b)
         self.assertEqual(u["meldungen"], [])
-        self.assertAlmostEqual(u["hang"]["F_k"], 0.831, delta=0.001)
-        self.assertAlmostEqual(u["hang"]["F"], 0.692, delta=0.001)
-        self.assertFalse(u["hang"]["erfuellt"])
-        self.assertIsNone(u["hang"]["massgebend"])
+        erg = hang(self.p, b)
+        self.assertAlmostEqual(erg.charakteristisch.F, 0.831, delta=0.001)
+        self.assertAlmostEqual(erg.bemessung.F, 0.692, delta=0.001)
+        self.assertEqual((u["hang"]["zustand"], u["hang"]["text"]), (
+            "verfehlt", "F = 0.69 mit den Bemessungswerten der Festigkeit, Erfüllungsgrad F / γ_R = 0.69 – "
+                        "nicht erfüllt. Mit charakteristischen Werten der Festigkeit F = 0.83."))
 
     def test_im_erdbeben(self):
-        u = uebersicht(self.p, self.eintrag("Hang ohne Ende im Erdbeben"))
-        self.assertAlmostEqual(u["hang"]["F"], 1.188, delta=0.001)
-        self.assertEqual(u["hang"]["massgebend"], "im Erdbeben")
+        b = self.eintrag("Hang ohne Ende im Erdbeben")
+        self.assertAlmostEqual(hang(self.p, b).bemessung.F, 1.188, delta=0.001)
+        self.assertIn("Es zählt der Lastfall im Erdbeben.", uebersicht(self.p, b)["hang"]["text"])
 
     def test_herleitung(self):
         a = self.p.aufbauen()

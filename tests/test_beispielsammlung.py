@@ -53,7 +53,7 @@ def gerechnet(projekt):
     urteile = {}
     for u in antwort.daten["urteile"]:
         urteile.setdefault(u["raum"].split(".")[1], []).append(
-            (u["name"], u["erfuellungsgrad"], u["erfuellt"], u["offen"], u["begruendung"]))
+            (u["name"], u["erfuellungsgrad"], u["stand"], u["begruendung"]))
     return urteile, antwort.daten["zeichendaten"]
 
 
@@ -97,10 +97,9 @@ def wie_in_der_quelle(test, listen):
                     if app in OHNE_NACHWEISE:
                         test.assertEqual(zeichnungen_ist[neu], zeichnungen_soll[alt])
                 eigene = urteile_ist.get(geladen.sandboxen[liste].kennung, [])
-                test.assertEqual(
-                    sorted(name for name, _, erfuellt, offen, _ in eigene if not (erfuellt or offen)),
-                    sorted(b.verfehlt), "was nicht aufgeht")
-                test.assertEqual(sorted(name for name, _, _, offen, _ in eigene if offen),
+                test.assertEqual(sorted(name for name, _, stand, _ in eigene if stand == "verfehlt"),
+                                 sorted(b.verfehlt), "was nicht aufgeht")
+                test.assertEqual(sorted(name for name, _, stand, _ in eigene if stand == "offen"),
                                  sorted(b.grau), "was grau bleibt")
 
 
@@ -232,15 +231,15 @@ class TestWasDieEinfachenSagen(unittest.TestCase):
         aendern(sandbox)
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
         self.assertEqual(antwort.status, 200, antwort.daten)
-        urteile = {u["name"]: u["erfuellt"] for u in antwort.daten["urteile"]}
+        urteile = {u["name"]: u["stand"] for u in antwort.daten["urteile"]}
         return urteile, json.dumps(antwort.daten["zeichendaten"][sandbox.kennung],
                                    ensure_ascii=False)
 
     def test_stuetzenkopf(self):
         """Mit dem Kopf hält die Platte ohne Durchstanzbewehrung, ohne ihn braucht sie welche."""
         mit, _ = self.rechnen("durchstanzstellen", "Stützenkopf")
-        self.assertEqual(mit, {"Durchstanzen – ohne Durchstanzbewehrung": True,
-                               "Durchstanzen – an der Stufe von Bereich B1": True})
+        self.assertEqual(mit, {"Durchstanzen – ohne Durchstanzbewehrung": "erfuellt",
+                               "Durchstanzen – an der Stufe von Bereich B1": "erfuellt"})
         ohne, _ = self.rechnen("durchstanzstellen", "Stützenkopf",
                                lambda kopf: kopf.plattenbereiche.clear())
         self.assertIn("Durchstanzen – mit Durchstanzbewehrung", ohne)
@@ -248,8 +247,8 @@ class TestWasDieEinfachenSagen(unittest.TestCase):
     def test_turm(self):
         """In y gilt das Ersatzkraftverfahren nicht mehr; ein Hinweis nennt die Achsen."""
         urteile, zeichnung = self.rechnen("erdbeben", "Turm")
-        self.assertEqual(urteile, {"Ersatzkraftverfahren – Richtung x": True,
-                                   "Ersatzkraftverfahren – Richtung y": False})
+        self.assertEqual(urteile, {"Ersatzkraftverfahren – Richtung x": "erfuellt",
+                                   "Ersatzkraftverfahren – Richtung y": "verfehlt"})
         self.assertIn("keine Hauptachsen", zeichnung)
 
 

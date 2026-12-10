@@ -796,13 +796,12 @@ class TestFaelleOhneBruchzustand(unittest.TestCase):
         tabelle = antwort["zusammenfassungen"]["a1"]
         zeilen = {z["bezeichnung"]: z for z in tabelle["zeilen"]}
         leer = zeilen["Biegung und Normalkraft – Leer"]
-        self.assertTrue(leer["erfuellt"])
-        self.assertTrue(leer["ohne_nachweis"])
+        self.assertEqual(leer["stand"], "ohne")
         self.assertEqual(leer["zellen"][tabelle["grad_spalte"]], {"text": "–"})
         self.assertEqual(leer["hinweis"], "Keine Einwirkung → kein Nachweis.")
         self.assertIn("Biegung und Normalkraft – Leer: Keine Einwirkung → kein Nachweis.",
                       tabelle["hinweise"])
-        self.assertFalse(zeilen["Biegung und Normalkraft – Feld"]["ohne_nachweis"])
+        self.assertNotEqual(zeilen["Biegung und Normalkraft – Feld"]["stand"], "ohne")
 
     def test_in_der_konsole_kein_nachweis(self):
         konsole = Projekt.aus_dict(self.projekt).rechnen().zusammenfassung()

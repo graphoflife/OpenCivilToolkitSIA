@@ -169,7 +169,8 @@ ZEICHNUNGEN: Dict[str, Zeichnung] = {
     GRUNDBRUCH.name: Zeichnung(grundbruchdaten.situation),
     SETZUNG.name: Zeichnung(setzungsdaten.situation),
     PFAHL.name: Zeichnung(pfahldaten.situation),
-    BOESCHUNG.name: Zeichnung(boeschungsdaten.zeichnung, _leer(boeschungsdaten.uebersicht)),
+    BOESCHUNG.name: Zeichnung(boeschungsdaten.zeichnung,
+                              _leer(lambda befund: boeschungsdaten.uebersicht(befund, {}))),
     ERDBEBEN.name: Zeichnung(erdbebendaten.ansicht),
 }
 

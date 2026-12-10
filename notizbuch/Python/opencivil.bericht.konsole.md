@@ -1,5 +1,5 @@
 ---
-erzeugt: 7eff8f9e9df1
+erzeugt: 298b3ce7fe9a
 art: modul
 tags: [modul]
 ---
@@ -116,6 +116,7 @@ Schreibt den Bericht auf die Konsole (oder einen anderen Datenstrom).
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.core.latex]]
+- [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.wert]]

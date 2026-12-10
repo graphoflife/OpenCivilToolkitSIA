@@ -13,8 +13,8 @@ import unittest
 from opencivil.core.berechnung import Ausfuehrung, BerechnungsFehler, Eingabebezug
 from opencivil.core.einheiten import EINHEITSLOS, KNM, M, Groesse
 from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, UNBESCHRAENKT, VERFEHLT, Nachweis, NachweisUrteil, Vergleich, gesamturteil,
-    grad_def,
+    NICHT_FUEHRBAR, UNBESCHRAENKT, VERFEHLT, Nachweis, NachweisUrteil, Stand, Vergleich,
+    gesamturteil, grad_def, massgebend,
 )
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.rechenwerk import Rechenwerk
@@ -158,11 +158,11 @@ class TestNachweis(unittest.TestCase):
         werk.registriere(Leer("n.leer", ausgaben=[d_leer, d_frei], bezuege=[]))
         loesung = werk.loese(d_leer.id, d_frei.id)
         leer, frei = loesung.urteile
-        self.assertEqual((leer.offen, leer.verfehlt, leer.erfuellt), (True, False, False))
-        self.assertEqual((leer.gradtext(), leer.gradtext(latex=True), leer.urteilswort),
+        self.assertEqual((leer.stand, leer.erfuellt), (Stand.OFFEN, False))
+        self.assertEqual((leer.gradtext(), leer.gradtext(latex=True), leer.stand.wort),
                          ("–", r"\text{–}", "nicht geführt"))
-        self.assertEqual((frei.offen, frei.erfuellt, frei.ohne_nachweis, frei.urteilswort,
-                          frei.gradtext()), (False, True, True, "kein Nachweis", "–"))
+        self.assertEqual((frei.stand, frei.erfuellt, frei.stand.wort, frei.gradtext()),
+                         (Stand.OHNE, True, "kein Nachweis", "–"))
         self.assertFalse(loesung.alle_nachweise_erfuellt)
         self.assertEqual(gesamturteil(loesung.gefuehrte_urteile),
                          "Nicht alle Nachweise liessen sich führen; die übrigen sind erfüllt.")
@@ -183,18 +183,18 @@ class TestNachweis(unittest.TestCase):
         werk.registriere(Zug("n.zug", ausgaben=[d], bezuege=[]))
         loesung = werk.loese(d.id)
         u = loesung.urteile[0]
-        self.assertEqual((u.offen, u.verfehlt, u.erfuellt), (False, True, False))
-        self.assertEqual((u.gradtext(), u.urteilswort, u.hinweis),
+        self.assertEqual((u.stand, u.erfuellt), (Stand.VERFEHLT, False))
+        self.assertEqual((u.gradtext(), u.stand.wort, u.hinweis),
                          ("0.00", "nicht erfüllt", "Kein Druck am Kopf."))
         self.assertEqual(gesamturteil(loesung.gefuehrte_urteile), gesamturteil([u]))
         self.assertNotIn("führen", gesamturteil([u]))
 
     def test_gesamturteil(self):
         """Ein verfehlter macht «nicht erfüllt», ein offener nur «nicht alle geführt»."""
-        erfuellt = NachweisUrteil(True, Groesse(1.2, EINHEITSLOS))
-        verfehlt = NachweisUrteil(False, Groesse(0.8, EINHEITSLOS))
-        offen = NachweisUrteil(False, Groesse(0.0, EINHEITSLOS), offen=True)
-        self.assertEqual((verfehlt.urteilswort, str(verfehlt)),
+        erfuellt = NachweisUrteil(Stand.ERFUELLT, Groesse(1.2, EINHEITSLOS))
+        verfehlt = NachweisUrteil(Stand.VERFEHLT, Groesse(0.8, EINHEITSLOS))
+        offen = NachweisUrteil(Stand.OFFEN, Groesse(0.0, EINHEITSLOS))
+        self.assertEqual((verfehlt.stand.wort, str(verfehlt)),
                          ("nicht erfüllt", ": NICHT erfüllt (Erfüllungsgrad 0.80)"))
         for urteile, satz in (
                 ([erfuellt], "Alle geführten Nachweise sind erfüllt."),
@@ -204,6 +204,49 @@ class TestNachweis(unittest.TestCase):
                 ([offen, offen], "Kein Nachweis liess sich führen.")):
             with self.subTest(satz=satz):
                 self.assertEqual(gesamturteil(urteile), satz)
+
+    def test_massgebend_nach_stand_dann_grad(self):
+        """
+        Ein verfehltes vor einem offenen, obwohl dessen Grad null ist, vor
+        einem erfuellten, vor einem ohne Nachweis; im selben Stand der
+        kleinste Grad, bei gleichem das erste.
+        """
+        def urteil(stand, grad):
+            return NachweisUrteil(stand, Groesse(grad, EINHEITSLOS))
+
+        offen, verfehlt = urteil(Stand.OFFEN, 0.0), urteil(Stand.VERFEHLT, 0.8)
+        knapp, reichlich = urteil(Stand.ERFUELLT, 1.1), urteil(Stand.ERFUELLT, 2.0)
+        ohne, auch_knapp = urteil(Stand.OHNE, math.inf), urteil(Stand.ERFUELLT, 1.1)
+        self.assertIs(massgebend([reichlich, offen, verfehlt, knapp, ohne]), verfehlt)
+        self.assertIs(massgebend([reichlich, ohne, offen, knapp]), offen)
+        self.assertIs(massgebend([ohne, reichlich, knapp, auch_knapp]), knapp)
+        self.assertIsNone(massgebend([]))
+
+    def test_das_bild_eines_urteils(self):
+        """
+        Die Farbe eines Bilds ist sein Stand; ohne Nachweis sagt der Titel
+        den Grund, nicht «kein Nachweis, –».
+        """
+        from opencivil.web.anzeige import urteilsbild
+
+        def bild(stand, grad, hinweis=""):
+            return urteilsbild(NachweisUrteil(stand, Groesse(grad, EINHEITSLOS), hinweis=hinweis),
+                               "Normalkraft – GZT")
+
+        self.assertEqual(bild(Stand.VERFEHLT, 0.8), {
+            "zustand": "verfehlt", "grad": "0.80", "titel": "Normalkraft – GZT: nicht erfüllt, 0.80"})
+        self.assertEqual(bild(Stand.OFFEN, 0.0), {
+            "zustand": "offen", "grad": "–", "titel": "Normalkraft – GZT: nicht geführt, –"})
+        self.assertEqual(bild(Stand.OHNE, math.inf, "Keine Einwirkung → kein Nachweis."), {
+            "zustand": "ohne", "grad": "–", "titel": "Keine Einwirkung → kein Nachweis."})
+
+    def test_ein_stand_je_ausgang(self):
+        """Ohne Vergleich folgt der Grad aus dem Stand; ein Vergleich ist erfuellt oder verfehlt."""
+        self.assertEqual([(k.stand, k.grad) for k in (NICHT_FUEHRBAR, UNBESCHRAENKT, VERFEHLT)],
+                         [(Stand.OFFEN, 0.0), (Stand.OHNE, math.inf), (Stand.VERFEHLT, 0.0)])
+        self.assertEqual([(s.value, s.wort, s.erfuellt, s.strich) for s in Stand], [
+            ("verfehlt", "nicht erfüllt", False, False), ("offen", "nicht geführt", False, True),
+            ("erfuellt", "erfüllt", True, False), ("ohne", "kein Nachweis", True, True)])
 
 
 class TestStillstellen(unittest.TestCase):

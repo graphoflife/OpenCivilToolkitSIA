@@ -27,6 +27,7 @@ from opencivil.core.protokoll import (
     TextBlock, TitelBlock, darstellen,
 )
 from opencivil.core.latex import Mathe, Zelle
+from opencivil.core.nachweis import Stand
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.wert import Wert
 
@@ -175,7 +176,7 @@ def zusammenfassung(zusammenfassung: "Zusammenfassung") -> str:
                 zeilen=[[z.nachweis, z.fall or "–",
                          _wert_text(z.widerstand), _wert_text(z.einwirkung),
                          z.urteil.gradtext(),
-                         "NICHT ERFÜLLT" if z.urteil.verfehlt else z.urteil.urteilswort]
+                         "NICHT ERFÜLLT" if z.urteil.stand is Stand.VERFEHLT else z.urteil.stand.wort]
                         for z in bauteil.zeilen],
                 ausrichtung="llrrrl")
             zeilen += _tabelle_zeilen(tabelle, 2)

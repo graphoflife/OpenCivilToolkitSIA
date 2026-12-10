@@ -77,7 +77,13 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 ### Phase 3 – Kern: eine Stelle je Regel
 
-- [ ] 3.1 Urteil als `Stand`; die Böschung urteilt nicht mehr selbst
+- [x] 3.1 Urteil als `Stand`; die Böschung urteilt nicht mehr selbst
+      (2026-12-10; «massgebend» erst nach dem Stand, dann nach dem Grad:
+      im Beispiel «Spannbeton» steht die Duktilität jetzt rot)
+  - [ ] Frage an den Benutzer: ein Gleitkörper, den Wände und Anker
+        allein halten, steht in Zeichnung und Bericht als «kein Nachweis»,
+        neutral. Bis 2026-12-10 stand er in der Zeichnung grün «erfüllt».
+        Soll er in beiden «erfüllt, ∞» heissen?
 - [ ] 3.2 `Lastfallnachweis(Teilnachweis)` für die qa-Nachweise
 - [ ] 3.3 Die massgebende Querschnittsklasse einmal
 - [ ] 3.4 Formeln aus ihren Konstanten (Knicken, Kippen, Pfähle)
@@ -118,6 +124,10 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [ ] 5.2 «+», Kopieren und Löschen über den Kern
 - [ ] 5.3 Querschnittsanalyse: alle Elementarten wie `qa_umriss.js`
 - [ ] 5.4 Interaktionsdiagramm: Grössen aus dem Kern
+  - [ ] Die Diagramme der Platte und der Querschnittsanalyse schreiben
+        «erfüllt» und «NICHT erfüllt» selbst, aus `erfuellt` je Fall
+        (`diagrammdaten.py`, `platte_bilder.js`, `qa_diagramme.js`). Ihre
+        Punkte sollen Stand und Wort aus dem Kern tragen (gefunden mit 3.1).
 - [ ] 5.5 Teile der gezeichneten Apps aus einer Tafel
 - [ ] 5.6 Erdbeben-Verlauf aus dem Kern
 - [ ] 5.7 Balkensystem:

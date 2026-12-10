@@ -44,7 +44,7 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
 from opencivil.core.berechnung import Berechnung, Eingaben
-from opencivil.core.nachweis import NachweisUrteil
+from opencivil.core.nachweis import NachweisUrteil, massgebend
 from opencivil.core.einheiten import Groesse
 from opencivil.core.protokoll import Protokoll, StillesProtokoll
 from opencivil.core.wert import FehlendeEingabe, Quelle, Wert, WertDef
@@ -92,7 +92,8 @@ class NichtBerechenbar:
 
 def _gesammelt(urteile: Sequence[NachweisUrteil]) -> List[NachweisUrteil]:
     """
-    Teilurteile derselben Frage auf das schlechteste zusammenziehen.
+    Teilurteile derselben Frage auf das massgebende zusammenziehen
+    (:func:`~opencivil.core.nachweis.massgebend`).
 
     Gesammelt wird je Namensraum, also je Nachweis: die vier Lagen des
     Duktilitaetsnachweises sind vier Antworten auf dieselbe Frage, die drei
@@ -113,8 +114,8 @@ def _gesammelt(urteile: Sequence[NachweisUrteil]) -> List[NachweisUrteil]:
         if u.raum not in platz:
             platz[u.raum] = len(heraus)
             heraus.append(u)
-        elif u.erfuellungsgrad.si < heraus[platz[u.raum]].erfuellungsgrad.si:
-            heraus[platz[u.raum]] = u
+        else:
+            heraus[platz[u.raum]] = massgebend((heraus[platz[u.raum]], u))
     return heraus
 
 
@@ -216,7 +217,7 @@ class Loesung:
 
         Sonst staende oben rechts «nicht erfuellt» wegen eines Nachweises,
         den niemand fuehrt -- und man faende in der Tabelle nichts dazu. Ein
-        offener (:attr:`~opencivil.core.nachweis.NachweisUrteil.offen`) ist
+        offener (:attr:`~opencivil.core.nachweis.Stand.OFFEN`) ist
         nicht erfuellt: was sich nicht fuehren liess, ist nicht nachgewiesen.
         """
         return all(u.erfuellt for u in self.gefuehrte_urteile)

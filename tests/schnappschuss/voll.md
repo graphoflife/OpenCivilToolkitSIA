@@ -11258,7 +11258,7 @@ $$
 \alpha_{eff,x/d,\text{Zug rechts}} = \frac{\left(x/d\right)_{max}}{x/d} = \frac{0.35}{0.492} = 0.71 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
-Massgebend: Zug unten (kleinster Erfüllungsgrad).
+Massgebend: Zug rechts (kleinster Erfüllungsgrad).
 
 **Spannung im ungerissenen Querschnitt**
 
@@ -46122,12 +46122,12 @@ $$
 | Biegung und Normalkraft | Feld | $M_{Rd} = 879.4\,\mathrm{kNm}$ | $M_{Ed} = 600.0\,\mathrm{kNm}$ | $1.47$ |
 | Biegung und Normalkraft | Auflager | $M_{Rd} = 879.4\,\mathrm{kNm}$ | $M_{Ed} = 150.0\,\mathrm{kNm}$ | $5.86$ |
 | Querkraft und Torsion | Auflager | $V_{Rd} = 276.0\,\mathrm{kN}$ | $V_{Ed} = 212.9\,\mathrm{kN}$ | $1.30$ |
-| Duktilität | Zug unten | – | – | – |
+| Duktilität | Zug rechts | $\left(x/d\right)_{max} = 0.350$ | $x/d = 0.492$ | $0.71$ |
 | Sprödes Versagen | Zug unten | $M_{Rd} = 879.4\,\mathrm{kNm}$ | $M_{Riss} = 449.3\,\mathrm{kNm}$ | $1.96$ |
 | Risse: Zwängung Biegung | Zug unten | $M_{s,adm} = 949.2\,\mathrm{kNm}$ | $M_{Riss} = 449.3\,\mathrm{kNm}$ | $2.11$ |
 | Risse: Quasi-ständige Lastfälle | Dauer | $\sigma_{s,adm} = 500\,\mathrm{N}/\mathrm{mm}^{2}$ | $\sigma_s = 65\,\mathrm{N}/\mathrm{mm}^{2}$ | $7.65$ |
 
-> **Hinweis:** Duktilität – Zug unten: Spannstahl Y1860 in der Zugzone – die Regel gilt für Betonstahl der Klassen B und C → kein Nachweis über x/d. Umlagern nur mit einem Nachweis des Verformungsvermögens (SIA 262:2025, 4.1.4.2.6).
+> **Warnung:** Duktilität – Zug rechts: nicht erfüllt. x/d = 0.492 gegen 0.350.
 
 > **Hinweis:** Sprödes Versagen unter Zug – ganzer Querschnitt: nicht erfüllt (α\_eff = 0.54), ausgeschaltet. N\_Rd = 415.2 kN \< N\_Riss = 773.3 kN.
 

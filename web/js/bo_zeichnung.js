@@ -63,7 +63,7 @@ import {
 } from './cad_app.js';
 import { rechteckBefehl } from './cad_befehle.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
-import { boeschung, kreisText } from './bo_bild.js';
+import { boeschung } from './bo_bild.js';
 import { el } from './dom.js';
 import {
   eintragVon, feldangabe, katalog, zustand,
@@ -529,7 +529,7 @@ function kreisEigenschaften(a, z, kennungen) {
         werte: mitVar(ZWECK, zweck), gewaehlt: zweck, setzen: setzen('ausschliessen'),
         titel: 'Ob der Kreis nachgewiesen wird oder die Suche der Suchraster begrenzt',
       })),
-      kern ? el('p.cad-hinweis-klein', { text: kreisText(kern) }) : null,
+      kern ? el('p.cad-hinweis-klein', { text: kern.text }) : null,
       zweck === true ? el('p.cad-hinweis-klein', {
         text: 'Nicht nachgewiesen: jeder Gleitkörper eines Suchrasters, der zur Hälfte oder mehr in seinem '
           + 'liegt, fällt aus der Suche.',
@@ -549,7 +549,7 @@ function polygonEigenschaften(a, z, kennungen) {
   return {
     titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Gleitpolygone`,
     inhalt: [
-      kern ? el('p.cad-hinweis-klein', { text: kreisText(kern) }) : null,
+      kern ? el('p.cad-hinweis-klein', { text: kern.text }) : null,
       ...meldungszeilen(a, kennungen),
       el('p.cad-hinweis-klein', { text: 'Gerechnet nach Janbu. Die Punkte verschiebt man mit V.' }),
     ].filter(Boolean),
@@ -573,10 +573,10 @@ function rasterEigenschaften(a, z, kennungen) {
       kern?.text ? el('p.cad-hinweis-klein', { text: kern.text }) : null,
       kern?.kreis ? el('p.cad-hinweis-klein', {
         text: `Der ungünstigste Kreis: Mittelpunkt (${zahlText(kern.kreis.mitte[0], 2)}, `
-          + `${zahlText(kern.kreis.mitte[1], 2)}), r = ${zahlText(kern.kreis.r, 2)} m. ${kreisText(kern.kreis)}`,
+          + `${zahlText(kern.kreis.mitte[1], 2)}), r = ${zahlText(kern.kreis.r, 2)} m. ${kern.kreis.text}`,
       }) : null,
       kern?.polygon ? el('p.cad-hinweis-klein', {
-        text: `Das ungünstigste Gleitpolygon von dort aus, nach Janbu: ${kreisText(kern.polygon)}`,
+        text: `Das ungünstigste Gleitpolygon von dort aus, nach Janbu: ${kern.polygon.text}`,
       }) : null,
       aus ? el('button.knopf.knopf-klein', {
         type: 'button', text: 'Diesen Kreis ausschliessen',

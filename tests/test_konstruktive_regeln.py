@@ -163,7 +163,7 @@ class TestNachweis(unittest.TestCase):
         _, loesung = rechnen(p)
         urteil = next(u for u in loesung.urteile if u.name == THEMA + "Lichter Abstand 2. Lage")
         self.assertFalse(urteil.erfuellt)
-        self.assertFalse(urteil.offen)
+        self.assertNotEqual(urteil.stand, "offen")
         self.assertEqual(urteil.erfuellungsgrad.si, 0.0)
         fall = next(f for f in befund(p).ergebnisse
                     if f.regel == "Lichter Abstand" and f.lage == 2)

@@ -109,7 +109,7 @@ class TestDeckeneinbindung(unittest.TestCase):
         p = Projekt(name="Probe")
         w = wand(p, t=175, decke="teilweise", a_D=200)
         u = urteile(p, w)["Deckeneinbindung – Wand"]
-        self.assertTrue(u.offen)
+        self.assertEqual(u.stand, "offen")
         self.assertIn("grösser als die Wand dick ist", u.begruendung)
 
     def test_nur_bei_teilweise_eingebundener_decke(self):
@@ -229,7 +229,7 @@ class TestFeuerwiderstand(unittest.TestCase):
         p = Projekt(name="Probe")
         w = wand(p, hoehe=3.0, t=100, feuerwiderstand="30")
         u = urteile(p, w)[self.NAME]
-        self.assertTrue(u.offen)
+        self.assertEqual(u.stand, "offen")
         self.assertIn("Tabelle 10 nicht", u.begruendung)
 
     def test_eine_unbelastete_wand(self):

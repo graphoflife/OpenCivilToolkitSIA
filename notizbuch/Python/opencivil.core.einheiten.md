@@ -1,5 +1,5 @@
 ---
-erzeugt: 01039206b0e8
+erzeugt: 2649bb08af1e
 art: modul
 tags: [modul]
 ---
@@ -169,6 +169,15 @@ Eine Zahl mit fester Stellenzahl, fuer Tabellenspalten – ohne «-0.0».
 Was auf null rundet, hat kein Vorzeichen; ein Minus vor einer Null sieht
 nach etwas aus, das es nicht gibt. Die Regel gilt fuer jede Zahl, die
 dasteht: auch [[opencivil.core.einheiten#Groesse.formatiert|Groesse.formatiert]] rundet hierueber.
+
+### knapp
+
+```python
+def knapp(zahl: float, stellen: int) -> str
+```
+
+Wie [[opencivil.core.einheiten#fest|fest]], ohne nachlaufende Nullen: 18.70 als «18.7», 2.00 als
+«2» – wie [[opencivil.core.einheiten#Groesse.formatiert|Groesse.formatiert]] und `zahlText` der Seite.
 
 ### Groesse
 
@@ -598,6 +607,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.api]]
 - [[opencivil.web.balkendaten]]
+- [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]

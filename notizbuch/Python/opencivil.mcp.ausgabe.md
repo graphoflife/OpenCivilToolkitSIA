@@ -1,5 +1,5 @@
 ---
-erzeugt: e2b0cb4d9f15
+erzeugt: 7174ae4299fd
 art: modul
 tags: [modul]
 ---
@@ -68,8 +68,8 @@ def _stand(urteile: List[dict]) -> str
 ```
 
 «3 Nachweise, alle erfüllt», «1 von 4 Nachweisen nicht erfüllt, 1 nicht
-geführt», «kein Nachweis» – was sich nicht fuehren liess, zaehlt fuer
-sich (`offen`).
+geführt», «kein Nachweis» – je Stand, der nicht aufgeht, seine Zahl
+mit seinem Wort ([[opencivil.core.nachweis#Stand|Stand]]).
 
 ### _je_eintrag
 
@@ -82,6 +82,7 @@ Urteile oder Hinweise nach dem Eintrag, dem ihr Namensraum gehoert (`raum`).
 
 ## Braucht
 
+- [[opencivil.core.nachweis]]
 - [[opencivil.material.arten]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.projekt]]

@@ -102,21 +102,17 @@ const zeichendaten = (kennung) => zustand.loesung?.zeichendaten?.[kennung] || nu
 // Unter der Zeichnung
 // ===========================================================================
 
-/** F, wie der Kern es fand -- leer ohne Gleitkörper. */
-const fWert = (k) => {
-  if (!k) return '';
-  if (k.F !== null) return `F = ${zahlText(k.F, 2)}`;
-  return k.gehalten ? 'gehalten' : 'keine Einwirkung';
-};
-
 /** Eine Strecke von Knoten zu Knoten in der Liste: «von K1 bis K2». */
 const strecke = (e) => `von ${e.von} bis ${e.bis}`;
 
-/** Rechts in der Zeile eines Gleitkreises: F -- oder dass er ausschliesst. */
-const kreisWert = (a, k) => (k.ausschliessen ? 'ausgeschlossen' : fWert(koerperVomKern(a, k.kennung)));
+/**
+ * Rechts in der Zeile eines Gleitkreises: F, wie der Kern es neben den Namen
+ * setzt -- leer ohne Gleitkörper --, oder dass er ausschliesst.
+ */
+const kreisWert = (a, k) => (k.ausschliessen ? 'ausgeschlossen' : koerperVomKern(a, k.kennung)?.wert || '');
 
 /** Rechts in der Zeile eines Suchrasters: F des Kreises, den es fand, dazu das seines Gleitpolygons. */
-const rasterWert = (kern) => [fWert(kern?.kreis), kern?.polygon ? `Polygon ${fWert(kern.polygon)}` : '']
+const rasterWert = (kern) => [kern?.kreis?.wert, kern?.polygon ? `Polygon ${kern.polygon.wert}` : '']
   .filter(Boolean).join(', ');
 
 /**
@@ -138,7 +134,7 @@ function liste(a) {
         kennung: k.kennung, was: `r = ${zahlText(k.r, 2)} m`, wert: kreisWert(a, k),
       }))],
       ['Gleitpolygone', b.polygone.map((z) => zeile({
-        kennung: z.kennung, was: punkte(z), wert: fWert(koerperVomKern(a, z.kennung)),
+        kennung: z.kennung, was: punkte(z), wert: koerperVomKern(a, z.kennung)?.wert || '',
       }))],
       ['Suchraster', b.raster.map((r) => zeile({
         kennung: r.kennung, was: `${r.n_x} × ${r.n_y} Mittelpunkte, ${r.n_r} ${r.n_r === 1 ? 'Radius' : 'Radien'}`,

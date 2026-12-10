@@ -22,7 +22,6 @@
 import {
   karte, meldungshinweise, mitBild, wahlBlock, wahlSchalter,
 } from './bausteine.js';
-import { kreisText } from './bo_bild.js';
 import { bodenFelder, bodenText, zahlzeile } from './bo_zeichnung.js';
 import { zahlText } from './cad_ansicht.js';
 import { el, svgEl } from './dom.js';
@@ -71,11 +70,8 @@ function stroemung(von, [cx, cy], l) {
     linie([spitze(0.45), bis, spitze(-0.45)], 'gb-wasserzeichen')]);
 }
 
-/** Wie es um den Hang steht, für die Farbe der Gleitfläche: erfüllt, nicht erfüllt -- oder noch nicht gerechnet. */
-const urteil = (kern) => {
-  if (!kern) return 'ist-ohne';
-  return kern.erfuellt ? 'ist-erfuellt' : 'ist-verfehlt';
-};
+/** Wie es um den Hang steht, für die Farbe der Gleitfläche: der Stand seines Urteils -- grau, solange er nicht rechnet. */
+const urteil = (kern) => `ist-${kern?.zustand || 'ohne'}`;
 
 /**
  * Der Hang als Skizze -- `hang` wie im Projekt, `kern` sein Ergebnis vom
@@ -136,13 +132,12 @@ export function hangBild(hang, kern) {
 }
 
 /**
- * Was der Kern zum Hang sagt, in Sätzen: F und der Erfüllungsgrad wie bei
- * einem Gleitkörper (`kreisText`), dazu F mit charakteristischen Werten --
- * oder dass er noch nicht rechnet.
+ * Was der Kern zum Hang sagt, in Sätzen: F, Erfüllungsgrad und Urteil wie
+ * bei einem Gleitkörper, dazu F mit charakteristischen Werten -- oder dass
+ * er noch nicht rechnet.
  */
 export function hangText(kern) {
-  if (!kern) return 'Noch kein Ergebnis: der Hang rechnet, sobald nichts mehr fehlt.';
-  return `${kreisText(kern)} Mit charakteristischen Werten der Festigkeit F = ${zahlText(kern.F_k, 2)}.`;
+  return kern ? kern.text : 'Noch kein Ergebnis: der Hang rechnet, sobald nichts mehr fehlt.';
 }
 
 /** Was die Linien der Skizze heissen und der Boden des Hangs, dazu der Satz des Kerns. */

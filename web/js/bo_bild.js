@@ -115,40 +115,6 @@ function freieStelle(stellen, kasten, belegt) {
 }
 
 /**
- * Wie es um einen Gleitkörper des Kerns steht: erfüllt -- auch, wo Wände
- * und Anker ihn allein halten --, nicht erfüllt, oder ohne Einwirkung.
- */
-const urteilVon = (k) => {
-  if (k.F === null) return k.gehalten ? 'erfuellt' : 'ohne';
-  return k.erfuellt ? 'erfuellt' : 'verfehlt';
-};
-
-/** Wer einen Gleitkörper hält, als Satz -- leer ohne Wand und Anker, die es tun. */
-const haltSatz = (k) => (k.halt?.length
-  ? ` Es halten ${k.halt.map((h) => `${h.name} mit ΔR_d = ${mitMinus(h.delta_R, 1)} kN/m`).join(', ')}.` : '');
-
-/**
- * Was der Kern zu einem Gleitkreis oder Gleitpolygon mit Gleitkörper sagt,
- * in einem Satz -- im Fenster wie im Titel seiner Gleitfläche: dazu, welcher
- * Lastfall zählt, wo es nicht der erste ist, und wer ihn hält.
- */
-export function kreisText(k) {
-  if (k.F === null && k.gehalten) {
-    return `Wände und Anker halten allein, was den Gleitkörper treibt – erfüllt.${haltSatz(k)}`;
-  }
-  if (k.F === null) return 'Nichts treibt den Gleitkörper: Keine Einwirkung → kein Nachweis.';
-  const ohne = k.massgebend ? ` Es zählt der Lastfall ${k.massgebend}.` : '';
-  return `F = ${zahlText(k.F, 2)} mit den Bemessungswerten der Festigkeit, Erfüllungsgrad `
-    + `F / γ_R = ${zahlText(k.grad, 2)} – ${k.erfuellt ? 'erfüllt' : 'nicht erfüllt'}.${ohne}${haltSatz(k)}`;
-}
-
-/** F als Wort neben dem Namen eines Kreises: «F = 1.16» -- «gehalten» oder «keine Einwirkung». */
-const fWort = (k) => {
-  if (k.F !== null) return `F = ${zahlText(k.F, 2)}`;
-  return k.gehalten ? 'gehalten' : 'keine Einwirkung';
-};
-
-/**
  * Ein Gleitkörper des Kerns `k`: die Grenzen seiner Lamellen, beim Kreis
  * die Radien zu seinen Enden, die Gleitfläche, darauf ein Punkt, wo sie
  * eine Wand oder einen Anker kreuzt, der hält, mit ΔR_d.
@@ -287,10 +253,10 @@ function kreisbild(v, modell, lagen, {
     const aus = Boolean(kreis.ausschliessen);
     const k = aus ? null : alle.find((x) => x.name === kreis.kennung);
     const koerper = aus ? ausgeschlossen.find((x) => x.name === kreis.kennung) : null;
-    const urteil = fehler(kreis.kennung) ? 'fehler' : (aus && 'aus') || (k && urteilVon(k)) || 'offen';
+    const urteil = fehler(kreis.kennung) ? 'fehler' : (aus && 'aus') || (k && k.zustand) || 'offen';
     const teil = svgEl('g', { class: `bo-kreis ist-${urteil}${(k || koerper) && alt ? ' ist-alt' : ''}` });
     const titel = [`Gleitkreis ${kreis.kennung}, r = ${zahlText(kreis.r, 2)} m`,
-      ...(aus ? ['Schliesst aus: nicht nachgewiesen, begrenzt die Suche'] : []), ...(k ? [kreisText(k)] : []),
+      ...(aus ? ['Schliesst aus: nicht nachgewiesen, begrenzt die Suche'] : []), ...(k ? [k.text] : []),
       ...texte(kreis.kennung)];
     if (koerper) {
       teil.append(mitTitel(svgEl('path', { d: pfad(v, koerper.umriss), class: 'bo-ausgeschlossen' }), titel));
@@ -302,7 +268,7 @@ function kreisbild(v, modell, lagen, {
       }), titel));
     }
     if (k) teil.append(gleitkoerper(v, k, titel));
-    const name = (aus && `${kreis.kennung} · ausgeschlossen`) || (k && `${kreis.kennung} · ${fWort(k)}`)
+    const name = (aus && `${kreis.kennung} · ausgeschlossen`) || (k && `${kreis.kennung} · ${k.wert}`)
       || kreis.kennung;
     teil.append(...mittelpunkt(v, m, name));
     g.append(teil);
@@ -323,12 +289,12 @@ function polygonbild(v, modell, lagen, {
     const punkte = ortVon(lagen, zug.knoten);
     if (!punkte) continue;
     const k = koerper.find((x) => x.name === zug.kennung);
-    const urteil = fehler(zug.kennung) ? 'fehler' : (k && urteilVon(k)) || 'offen';
+    const urteil = fehler(zug.kennung) ? 'fehler' : (k && k.zustand) || 'offen';
     const teil = svgEl('g', { class: `bo-kreis ist-${urteil}${k && alt ? ' ist-alt' : ''}` });
-    const titel = [`Gleitpolygon ${zug.kennung}, nach Janbu`, ...(k ? [kreisText(k)] : []), ...texte(zug.kennung)];
+    const titel = [`Gleitpolygon ${zug.kennung}, nach Janbu`, ...(k ? [k.text] : []), ...texte(zug.kennung)];
     teil.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: 'bo-kreisumriss' }), titel));
     if (k) teil.append(gleitkoerper(v, k, titel));
-    teil.append(polygonname(v, punkte, k ? `${zug.kennung} · ${fWort(k)}` : zug.kennung));
+    teil.append(polygonname(v, punkte, k ? `${zug.kennung} · ${k.wert}` : zug.kennung));
     g.append(teil);
   }
   return g;
@@ -414,16 +380,16 @@ function rasterbild(v, modell, lagen, {
     }
     const k = kern?.kreis;
     if (k) {
-      const teil = svgEl('g', { class: `bo-kreis ist-${urteilVon(k)}${alt ? ' ist-alt' : ''}` });
+      const teil = svgEl('g', { class: `bo-kreis ist-${k.zustand}${alt ? ' ist-alt' : ''}` });
       teil.append(gleitkoerper(v, k, [`Der ungünstigste Kreis des Suchrasters ${r.kennung}, `
-        + `r = ${zahlText(k.r, 2)} m`, kreisText(k)]), ...mittelpunkt(v, k.mitte, `${r.kennung} · ${fWort(k)}`));
+        + `r = ${zahlText(k.r, 2)} m`, k.text]), ...mittelpunkt(v, k.mitte, `${r.kennung} · ${k.wert}`));
       oben.append(teil);
     }
     const z = kern?.polygon;
     if (z) {
-      const teil = svgEl('g', { class: `bo-kreis ist-${urteilVon(z)}${alt ? ' ist-alt' : ''}` });
+      const teil = svgEl('g', { class: `bo-kreis ist-${z.zustand}${alt ? ' ist-alt' : ''}` });
       teil.append(gleitkoerper(v, z, [`Das ungünstigste Gleitpolygon vom Kreis des Suchrasters ${r.kennung} aus, `
-        + 'nach Janbu', kreisText(z)]), polygonname(v, z.linie, `${z.name} · ${fWort(z)}`));
+        + 'nach Janbu', z.text]), polygonname(v, z.linie, `${z.name} · ${z.wert}`));
       oben.append(teil);
     }
   }
@@ -568,8 +534,8 @@ export function boeschungLegende(modell, worte, daten) {
     (modell.waende || []).length ? probe(svgEl('path', { d: 'M13 1v12', class: 'bo-wand' }), 'Wand') : null,
     (modell.anker || []).length ? probe(ankerprobe(), 'Anker, kräftig sein Verankerungskörper') : null,
     ...[['erfuellt', 'Gleitfläche, erfüllt'], ['verfehlt', 'Gleitfläche, nicht erfüllt'],
-      ['ohne', 'Gleitfläche ohne Einwirkung']]
-      .filter(([urteil]) => koerper.some((k) => urteilVon(k) === urteil))
+      ['ohne', 'Gleitfläche, kein Nachweis']]
+      .filter(([urteil]) => koerper.some((k) => k.zustand === urteil))
       .map(([urteil, wort]) => {
         const g = svgEl('g', { class: `bo-kreis ist-${urteil}` });
         g.append(svgEl('path', { d: 'M1 3Q13 17 25 5', class: 'bo-gleitflaeche' }));

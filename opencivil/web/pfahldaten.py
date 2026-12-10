@@ -30,6 +30,7 @@ from typing import Any, Dict, List, Optional
 
 from opencivil.core.einheiten import KN, KNM, KPA, MM, MRAD, fest
 from opencivil.core.latex import Mathe
+from opencivil.core.nachweis import massgebend
 from opencivil.core.rechenwerk import Loesung
 from opencivil.pfahl.aussen import Aussenbefund
 from opencivil.pfahl.innen import Innenbefund, bewehrungsradius, nach_abrostung
@@ -200,8 +201,8 @@ def _legende(aussen: Aussenbefund, innen: Innenbefund, quer: Optional[Querbefund
             teile += ["; " if teile else "Quer, ", f"in «{name}» ", kn("R_{tr,d}", f.R_trd),
                       f" ({f.bruch.was})"]
         zeilen.append(zeile(*teile, "."))
-    if urteile:
-        u = min(urteile, key=lambda x: x.erfuellungsgrad.si)
-        zeilen.append(zeile(f"Massgebend: {u.langname}, {u.fall} – {u.urteilswort}, ",
+    u = massgebend(urteile)
+    if u is not None:
+        zeilen.append(zeile(f"Massgebend: {u.langname}, {u.fall} – {u.stand.wort}, ",
                             Mathe(rf"\alpha = {u.gradtext(latex=True)}"), "."))
     return zeilen

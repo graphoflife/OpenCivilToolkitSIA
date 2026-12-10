@@ -21,20 +21,20 @@ In m, wie im Zeichenfenster; die ueblichen Dicken in mm, wie das Feld.
 
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence
 
-from opencivil.core.nachweis import OHNE_EINWIRKUNG, Nachweis, NachweisUrteil
+from opencivil.core.nachweis import Nachweis, NachweisUrteil, massgebend
 from opencivil.core.rechenwerk import Loesung
 from opencivil.mauerwerk import brand
 from opencivil.mauerwerk.modell import (
     Anforderung, Deckenauflager, Feuerwiderstand, Halterung, Kombinationsart, Mauerung,
     Querlastart, Raumabschluss, Seitenrand, Stossfugen, Sturzart, Verhaltensbeiwert, Verputz,
 )
-from opencivil.mauerwerk.nachweise import Stelle
 from opencivil.mauerwerk.pruefen import UEBLICHE_DICKEN
 from opencivil.mauerwerk.werk import Wandbefund
 from opencivil.projekt import Aufbau
 from opencivil.projekt.mauerwerk import VORSILBEN
+from opencivil.web.anzeige import urteilsbild
 
 def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     """
@@ -50,32 +50,24 @@ def urteile(nachweise: Sequence[Nachweis],
             alle: Sequence[NachweisUrteil]) -> Dict[str, Dict[str, str]]:
     """
     Je Pfeiler und Sturzauflager («O1 links») das Urteil, das an ihm gilt:
-    das ungünstigste über seine Nachweise und Kombinationen -- ein
-    verfehltes vor einem offenen, ein offenes vor dem kleinsten Grad. Je Ort
-    ``{zustand, grad, titel}``: ``zustand`` ist ``verfehlt``, ``offen``,
-    ``erfuellt`` oder ``ohne`` -- keine Kombination wirkt dort ein --,
-    ``titel`` sagt in Worten, welcher Nachweis in welcher Kombination --
-    ein Nachweis der ganzen Wand steht unter «Wand», ohne Kombination.
+    das massgebende über seine Nachweise und Kombinationen
+    (:func:`~opencivil.core.nachweis.massgebend`), als Bild
+    (:func:`~opencivil.web.anzeige.urteilsbild`): sein Titel sagt, welcher
+    Nachweis in welcher Kombination -- ein Nachweis der ganzen Wand steht
+    unter «Wand», ohne Kombination.
     """
     stellen = {(n.id, s.name): s for n in nachweise for s in n.stellen}
-    je_ort: Dict[str, List[Tuple[NachweisUrteil, Stelle]]] = {}
+    je_ort: Dict[str, List[NachweisUrteil]] = {}
     for u in alle:
         s = stellen.get((u.raum, u.fall))
         if s is not None:
-            je_ort.setdefault(s.ort, []).append((u, s))
-    return {ort: _massgebend(liste) for ort, liste in je_ort.items()}
-
-
-def _massgebend(liste: Sequence[Tuple[NachweisUrteil, Stelle]]) -> Dict[str, str]:
-    """Das Urteil, das an einem Ort gilt -- siehe :func:`urteile`."""
-    u, s = min(liste, key=lambda e: (0 if e[0].verfehlt else 1 if e[0].offen else 2,
-                                      e[0].erfuellungsgrad.si))
-    if u.ohne_nachweis:
-        return {"zustand": "ohne", "grad": "", "titel": OHNE_EINWIRKUNG}
-    wo = f" – {s.kombination}" if s.kombination else ""
-    return {"zustand": "verfehlt" if u.verfehlt else "offen" if u.offen else "erfuellt",
-            "grad": u.gradtext(),
-            "titel": f"{u.langname}{wo}: {u.urteilswort}, {u.gradtext()}"}
+            je_ort.setdefault(s.ort, []).append(u)
+    bilder = {}
+    for ort, liste in je_ort.items():
+        u = massgebend(liste)
+        kombination = stellen[(u.raum, u.fall)].kombination
+        bilder[ort] = urteilsbild(u, f"{u.langname} – {kombination}" if kombination else u.langname)
+    return bilder
 
 
 def uebersicht(befund: Optional[Wandbefund]) -> Dict[str, Any]:

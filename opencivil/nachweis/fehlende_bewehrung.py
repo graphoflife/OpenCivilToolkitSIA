@@ -28,7 +28,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben
-from opencivil.core.nachweis import KeinVergleich, Nachweis, NachweisUrteil, grad_def
+from opencivil.core.nachweis import KeinVergleich, Nachweis, NachweisUrteil, Stand, grad_def
 from opencivil.core.einheiten import Einheit, Groesse
 from opencivil.core.latex import als_text
 from opencivil.core.protokoll import Protokoll
@@ -119,7 +119,7 @@ class FehlendeBewehrung(Nachweis):
             # null nicht ausreicht. Auch eine Einwirkung von null geht nicht
             # auf -- es fehlt die Bewehrung, nicht die Last.
             ausgang = KeinVergleich(
-                0.0, False,
+                Stand.OFFEN,
                 einwirkung=WertDef(
                     id=f"{self.id}.{fall.kennung}.Ed",
                     symbol=fall.einwirkung_symbol,

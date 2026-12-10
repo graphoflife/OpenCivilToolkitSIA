@@ -1,5 +1,5 @@
 ---
-erzeugt: 0aecd03ce7b7
+erzeugt: 877881bc7b02
 art: modul
 tags: [modul]
 ---
@@ -138,7 +138,7 @@ Bewehrung der Vergleich mit seinem Urteil, sonst was ohne sie fehlt, der
 Pilz und die Leisten mit ihren Schnitten – und das Urteil über alle. Passt
 kein Produkt, sagt die letzte Zeile das statt eines Grads, mit jedem Grund
 einmal: die Nachweise mit Bewehrung sind dann nicht geführt
-([[opencivil.core.nachweis#NachweisUrteil|NachweisUrteil.offen]]). Ohne Stützenkraft steht statt des
+([[opencivil.core.nachweis#Stand|OFFEN]]). Ohne Stützenkraft steht statt des
 Vergleichs der Satz aller Nachweise ohne Einwirkung. Mit Plattenbereichen
 je Stufe ihr Schnitt und, wo sie welche hat, ihre Leisten, und die Zahlen
 stehen je Schnitt.
@@ -187,7 +187,7 @@ Schnitt durch verschiedene Dicken.
 def _gesamt(urteile: Sequence[NachweisUrteil]) -> Tuple[bool, str]
 ```
 
-Ob alle geführten Urteile aufgehen, und ihr kleinster Grad in LaTeX.
+Ob alle geführten Urteile aufgehen, und der Grad des massgebenden in LaTeX.
 
 ### _kraft
 

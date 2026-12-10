@@ -36,6 +36,7 @@ from opencivil.bericht.zusammenfassung import (
     produkte, schubfluss, stiller_hinweis, zusammenfassen,
 )
 from opencivil.core.latex import Mathe
+from opencivil.core.nachweis import Stand
 from opencivil.core.protokoll import Block, HinweisArt, HinweisBlock, Protokoll, TabellenBlock
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.wert import Wert
@@ -124,7 +125,7 @@ def _nachweise(p: Protokoll, zusammenfassung: Zusammenfassung,
         for text in hinweise(bauteil):
             p.hinweis(text)
         for zeile in bauteil.zeilen:
-            if zeile.urteil.verfehlt and not zeile.urteil.hinweis:
+            if zeile.urteil.stand is Stand.VERFEHLT and not zeile.urteil.hinweis:
                 p.warnung(f"{zeile.bezeichnung}: nicht erfüllt. "
                           f"{zeile.urteil.begruendung}".rstrip())
         for zeile in bauteil.stille:

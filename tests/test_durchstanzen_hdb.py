@@ -134,8 +134,8 @@ class TestKeinHdbPasst(unittest.TestCase):
         self.assertEqual(len(self.loesung.urteile), 4)
         for u in self.loesung.urteile:
             with self.subTest(fall=u.fall):
-                self.assertEqual((u.offen, u.gradtext(), u.hinweis),
-                                 (True, "–", "Kein HALFEN HDB passt in diese Platte."))
+                self.assertEqual((u.stand, u.gradtext(), u.hinweis),
+                                 ("offen", "–", "Kein HALFEN HDB passt in diese Platte."))
         self.assertFalse(self.loesung.alle_nachweise_erfuellt)
 
     def test_die_legende_sagt_warum(self):

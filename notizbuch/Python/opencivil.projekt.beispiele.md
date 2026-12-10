@@ -1,5 +1,5 @@
 ---
-erzeugt: 16eb5b523176
+erzeugt: e492795309a0
 art: modul
 tags: [modul]
 ---
@@ -290,7 +290,8 @@ Spanngliedern aus Y1860, je eines in jedem Gesetz: vier Litzen mit
 Vordehnung und Verbund, die Faktoren der Spannungen nach Vorgabe; eines
 ohne Verbund mit eingegebener Fläche, 280 mm² wie zwei Litzen ⌀15.3, und
 eigenen Faktoren; zwei schlaff mit Restfestigkeit. Die
-Duktilität sieht Spannstahl in der Zugzone, sprödes Versagen und
+Duktilität sieht unten und links Spannstahl in der Zugzone, nach rechts
+nur Betonstahl, und dort geht x/d über die Grenze; sprödes Versagen und
 Zwängung messen am Rissmoment mit Vorspannung, die Stahlspannung gilt
 dem Betonstahl, und die Linie beginnt bei der Krümmung, die die
 Vorspannung allein weckt. Am Auflager trägt das erste Glied, um 5°

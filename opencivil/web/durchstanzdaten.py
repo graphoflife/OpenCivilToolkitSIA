@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, KN, MM, Groesse
 from opencivil.core.latex import Mathe
-from opencivil.core.nachweis import OHNE_EINWIRKUNG, NachweisUrteil
+from opencivil.core.nachweis import OHNE_EINWIRKUNG, NachweisUrteil, Stand, massgebend
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import weg
@@ -275,13 +275,13 @@ def _legende(befund: Durchstanzbefund, urteile: Sequence[NachweisUrteil],
     Pilz und die Leisten mit ihren Schnitten -- und das Urteil über alle. Passt
     kein Produkt, sagt die letzte Zeile das statt eines Grads, mit jedem Grund
     einmal: die Nachweise mit Bewehrung sind dann nicht geführt
-    (:attr:`NachweisUrteil.offen`). Ohne Stützenkraft steht statt des
+    (:attr:`~opencivil.core.nachweis.Stand.OFFEN`). Ohne Stützenkraft steht statt des
     Vergleichs der Satz aller Nachweise ohne Einwirkung. Mit Plattenbereichen
     je Stufe ihr Schnitt und, wo sie welche hat, ihre Leisten, und die Zahlen
     stehen je Schnitt.
     """
     innen, b, pilz = befund.innen, befund.leisten, befund.pilz
-    gefuehrt = [u for u in urteile if not u.offen]
+    gefuehrt = [u for u in urteile if u.stand is not Stand.OFFEN]
     zeilen = [
         zeile("Nachweisschnitt im Abstand ", zahlformel("d_v/2", innen.d_v / 2, MM, 0),
               " um die gestützte Fläche; wirksam ",
@@ -328,7 +328,7 @@ def _legende(befund: Durchstanzbefund, urteile: Sequence[NachweisUrteil],
             zeilen += _leistenzeilen(
                 x.leisten, f"Durchstanzbewehrung an der Stufe von {bereich.titel}",
                 "von der Stufe", f",{bereich.name}")
-    offen = [u for u in urteile if u.offen]
+    offen = [u for u in urteile if u.stand is Stand.OFFEN]
     if offen:
         gruende = " ".join(dict.fromkeys(u.hinweis for u in offen))
         zeilen.append(zeile(f"{gruende} Die Nachweise mit Durchstanzbewehrung sind darum nicht "
@@ -383,7 +383,7 @@ def _gesamtzeile(urteile: Sequence[NachweisUrteil]) -> list:
     sich nicht alle führen, sagt die Zeile davor warum, und hier steht «die
     übrigen» -- bis 2026-11-28 stand dann «Alle Nachweise erfüllt».
     """
-    gefuehrt = [u for u in urteile if not u.offen]
+    gefuehrt = [u for u in urteile if u.stand is not Stand.OFFEN]
     erfuellt, grad = _gesamt(gefuehrt)
     text = ("Nicht alle Nachweise erfüllt" if not erfuellt
             else "Die übrigen Nachweise erfüllt" if len(gefuehrt) < len(urteile)
@@ -418,9 +418,8 @@ def _stufenzeilen(befund: Durchstanzbefund) -> List[list]:
 
 
 def _gesamt(urteile: Sequence[NachweisUrteil]) -> Tuple[bool, str]:
-    """Ob alle geführten Urteile aufgehen, und ihr kleinster Grad in LaTeX."""
-    return (all(u.erfuellt for u in urteile),
-            min(urteile, key=lambda u: u.erfuellungsgrad.si).gradtext(latex=True))
+    """Ob alle geführten Urteile aufgehen, und der Grad des massgebenden in LaTeX."""
+    return all(u.erfuellt for u in urteile), massgebend(urteile).gradtext(latex=True)
 
 
 def _kraft(si_wert: float) -> str:

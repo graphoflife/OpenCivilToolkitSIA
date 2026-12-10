@@ -122,9 +122,10 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "Ein Träger 400 × 800 mm mit drei Spanngliedern aus Y1860: vier Litzen im Verbund, "
             "eines ohne Verbund mit eingegebener Fläche und eigenen Faktoren der Vorspannung, "
             "zwei schlaffe mit Restfestigkeit. Am Auflager trägt das um 5° geneigte Glied die "
-            "Querkraft mit, das um −4° geneigte wirkt ihr entgegen. Die Duktilität bleibt "
-            "grau: mit Spannstahl in der Zugzone gilt die Regel über x/d nicht."),
-                 grau=("Duktilität – Zug unten",)),
+            "Querkraft mit, das um −4° geneigte wirkt ihr entgegen. Bei der Duktilität gilt die "
+            "Regel über x/d nicht, wo Spannstahl in der Zugzone liegt, unten und links. Nach "
+            "rechts zieht nur Betonstahl: dort geht x/d = 0.49 über die Grenze 0.35."),
+                 verfehlt=("Duktilität – Zug rechts",)),
         Beispiel("Stahlträger", PRUEF, (
             "Ein IPE 600 aus S355 nach SIA 263 in jeder Querschnittsklasse: im Feld plastisch "
             "und schief, mit einer Querkraft, die dem Steg Fläche nimmt; mit mehr Druck "

@@ -229,7 +229,7 @@ class TestQuerlastnachweis(unittest.TestCase):
                 w = schmale_wand(p, **felder)
                 w.kombination("Nur Wind", (w.lastfaelle[3], 1.5))
                 u = urteile(p, w)["Querlast – P1 – Nur Wind"]
-                self.assertEqual((u.erfuellt, u.verfehlt), (erfuellt, not erfuellt))
+                self.assertEqual(u.stand, "erfuellt" if erfuellt else "verfehlt")
 
     def test_eine_querlast_ohne_lastfall(self):
         """Sie bleibt weg, grau, und sagt es mit ihrem Namen."""

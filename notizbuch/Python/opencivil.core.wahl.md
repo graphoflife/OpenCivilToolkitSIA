@@ -1,5 +1,5 @@
 ---
-erzeugt: 24bcbc25cedf
+erzeugt: 688bf16219e1
 art: modul
 tags: [modul]
 ---
@@ -36,6 +36,7 @@ Eine Wahl: das Mitglied ist sein Text.
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
+- [[opencivil.core.nachweis]]
 - [[opencivil.decke.modell]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.flaeche]]

@@ -177,17 +177,17 @@ class TestStilleNachweise(unittest.TestCase):
         Eine Funktion, die immer LaTeX lieferte, schrieb im Hinweis wörtlich
         «α_eff = \\infty».
         """
-        from opencivil.core.nachweis import NachweisUrteil
+        from opencivil.core.nachweis import NachweisUrteil, Stand
         from opencivil.core.einheiten import EINHEITSLOS, Groesse
 
         unendlich = NachweisUrteil(
-            name="Probe", erfuellt=True,
+            name="Probe", stand=Stand.ERFUELLT,
             erfuellungsgrad=Groesse(float("inf"), EINHEITSLOS))
         self.assertEqual(unendlich.gradtext(latex=True), r"\infty")
         self.assertEqual(unendlich.gradtext(), "∞")
 
         endlich = NachweisUrteil(
-            name="Probe", erfuellt=True,
+            name="Probe", stand=Stand.ERFUELLT,
             erfuellungsgrad=Groesse(2.345, EINHEITSLOS))
         self.assertEqual(endlich.gradtext(), "2.35")
         self.assertEqual(endlich.gradtext(latex=True), "2.35")
@@ -430,7 +430,7 @@ class TestAngabengruppen(unittest.TestCase):
         self.assertEqual(len(tabelle["zeilen"]), 5)
         for zeile in tabelle["zeilen"]:
             self.assertEqual(len(zeile["zellen"]), len(tabelle["kopf"]))
-            self.assertIn("erfuellt", zeile)
+            self.assertIn("stand", zeile)
         self.assertTrue(tabelle["latex"].startswith(r"\begin{tabular}"))
         # Welche Spalte eingefaerbt wird, sagt der Kern -- die Oberflaeche
         # soll es nicht aus der Kopfzeile erraten muessen.
@@ -724,7 +724,7 @@ class TestQuerkraftbewehrungInDerAusgabe(unittest.TestCase):
             "rechnen", {"projekt": Projekt.beispiel().als_dict()})
         zeilen = antwort.daten["zusammenfassungen"]["q1"]["zeilen"]
         self.assertTrue(zeilen)
-        self.assertFalse([z for z in zeilen if z["erfuellt"] and z["hinweis"]])
+        self.assertFalse([z for z in zeilen if z["stand"] == "erfuellt" and z["hinweis"]])
 
 
 class TestOhneBewehrungInX(unittest.TestCase):
@@ -759,7 +759,7 @@ class TestOhneBewehrungInX(unittest.TestCase):
                   if "Rd,x" in z["zellen"][2]["mathe"]]
         self.assertEqual(len(zeilen), 3)          # drei Kombinationen
         for zeile in zeilen:
-            self.assertEqual((zeile["erfuellt"], zeile["offen"]), (False, True))
+            self.assertEqual(zeile["stand"], "offen")
             self.assertEqual(zeile["zellen"][4], {"text": "–"})
             self.assertIn("0.0", zeile["zellen"][2]["mathe"])    # M_Rd = 0
             self.assertIn("Keine Bewehrung in x-Richtung", zeile["hinweis"])
