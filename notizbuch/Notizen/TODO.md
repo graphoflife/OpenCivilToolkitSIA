@@ -5,6 +5,125 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Umbau: Befunde der Strukturdurchsicht vom 2026-12-10
+
+Zwei Durchsichten des Aufbaus, nicht der Richtigkeit:
+
+- die Schritte 1–5 mit Fassung 1.0;
+- die drei Wochen seit 2026-11-19, in neun Bereichen.
+
+Vom Benutzer am 2026-12-10 freigegeben, vor Schritt 6 (Sprachen): was
+doppelt steht, würde sonst viermal übersetzt.
+
+Entschieden dabei (Benutzer, 2026-12-10):
+
+- Alte Punkte kommen nur mit, wo eine neue Durchsicht sie wiederfand,
+  dazu die kleinen.
+- Der PDF-Weg des Servers fällt weg.
+- «+» ohne nötiges Material legt an und meldet grau, was fehlt.
+- Ein Material ist nur dort vor dem Löschen geschützt, wo es wirkt.
+- Python-Skripte nehmen ohne Angabe das erste passende Material, wie die
+  Oberfläche.
+
+Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
+ändert sich nur, wo ein Punkt es sagt, und die Datenfassung bleibt 1.
+
+### Phase 1 – Fehler, die man merkt
+
+- [ ] 1.1 Stahl über 40 mm in der Querschnittsanalyse: f_y^{t>40} nach der
+      Dickenregel des Stahlbaus, eine Funktion für beide
+- [ ] 1.2 Die Bewehrungssuche verschluckt Fehler (`laengs.py`,
+      `bewertung.py`, `spannungsanalyse/analysen.py`)
+- [ ] 1.3 Antworten des Kerns landen im richtigen Projekt (`kernAntwort`)
+- [ ] 1.4 Balkensystem:
+  - [ ] `vergeben` nach dem Teilen
+  - [ ] neue Kennungen der Lasten beim Kopieren
+- [ ] 1.5 Eine Anfrage `zeichnung` für alle Zeichenfenster; Unfertiges grau
+- [ ] 1.6 Anfragen mit Unterschrift: Fehlendes und Unbekanntes → 400
+- [ ] 1.7 Zugang für Claude: die Apps aus `BAUTEILE`
+- [ ] 1.8 Reihenfolge im Bericht wie im Baum (`Bauteilart.felder`)
+- [ ] 1.9 Bauweise der Querschnittsanalyse: die Antwort trägt ihre Kapitel
+- [ ] 1.10 `teillauf`: ein Fehler ist nicht immer «Fall gelöscht»
+- [ ] 1.11 Alte Deckenplatten: «Richtungen von Hand» im Übergang 0 → 1
+
+### Phase 2 – Löschen und Kleines
+
+- [ ] 2.1 «Noch keine Fassung» löschen (`OHNE_NUMMER`, `ordnername`)
+- [ ] 2.2 Den PDF-Weg des Servers entfernen
+- [ ] 2.3 `_form` aus `_feldtyp` ableiten
+- [ ] 2.4 Kleineres aus Fassung 1.0:
+  - [ ] `datei.schreiben`
+  - [ ] `als_text`
+  - [ ] `pruefsumme`
+  - [ ] `freigaben._name`
+  - [ ] Vorsilben
+  - [ ] `CFBundleShortVersionString`
+- [ ] 2.5 Tests:
+  - [ ] `test_rechenwerk.py` teilen
+  - [ ] Sinnbilder
+  - [ ] Startbeispiel
+  - [ ] Texte der Beispiele
+- [ ] 2.6 Kleine alte Punkte vom 2026-11-15/19
+
+### Phase 3 – Kern: eine Stelle je Regel
+
+- [ ] 3.1 Urteil als `Stand`; die Böschung urteilt nicht mehr selbst
+- [ ] 3.2 `Lastfallnachweis(Teilnachweis)` für die qa-Nachweise
+- [ ] 3.3 Die massgebende Querschnittsklasse einmal
+- [ ] 3.4 Formeln aus ihren Konstanten (Knicken, Kippen, Pfähle)
+- [ ] 3.5 Sprödes Versagen unter Zug: eine Basisklasse
+- [ ] 3.6 Werkstoffe:
+  - [ ] Rollen an der Materialart
+  - [ ] Gesetze einmal
+  - [ ] `baue`
+- [ ] 3.7 Profilform als Objekt; der Flachstahl einheitlich
+- [ ] 3.8 Materialfelder überall; Löschschutz nur, wo es wirkt
+- [ ] 3.9 Fabriken des Projekts: `_anlegen`, `baukasten.py`
+- [ ] 3.10 Erdbeben-Standort einmal
+- [ ] 3.11 Boden einmal (`Festigkeitswerte`, `lagen()`)
+- [ ] 3.12 Ebene Geometrie einmal (`core/ebene.py`)
+- [ ] 3.13 Stabwerk: eine Herleitung, ein Paket
+- [ ] 3.14 Durchstanzen: `rotation.py`, `_leisten_schreiben` geteilt
+- [ ] 3.15 Elemente der Querschnittsanalyse aus einer Tafel
+- [ ] 3.16 `lesen.py` teilen
+
+### Phase 4 – Dienst und Bericht
+
+- [ ] 4.1 Eine Zusammenfassung (`karten()`)
+- [ ] 4.2 `api.py` teilen; `stellungen` einmal
+- [ ] 4.3 `dienst.py`: Zwischenspeicher nach `speicher.py`
+
+### Phase 5 – Seite: der Kern sagt, die Seite zeigt
+
+- [ ] 5.1 Zahlfelder fragen den Kern
+- [ ] 5.2 «+», Kopieren und Löschen über den Kern
+- [ ] 5.3 Querschnittsanalyse: alle Elementarten wie `qa_umriss.js`
+- [ ] 5.4 Interaktionsdiagramm: Grössen aus dem Kern
+- [ ] 5.5 Teile der gezeichneten Apps aus einer Tafel
+- [ ] 5.6 Erdbeben-Verlauf aus dem Kern
+- [ ] 5.7 Balkensystem:
+  - [ ] Werkstoffe
+  - [ ] Lastregeln
+  - [ ] Vorsilben
+  - [ ] eben oder räumlich
+- [ ] 5.8 Bildgeometrie einmal (`achsen.js`)
+- [ ] 5.9 Hilfetexte und Namensregeln einmal
+- [ ] 5.10 Einstellungen des Programms: je Tat ein Weg
+
+### Phase 6 – Dateien an ihren Nähten
+
+- [ ] `bausteine.js` → `maske.js`
+- [ ] `sinnbilder.js` je App
+- [ ] `stahlprofile/tabelle.py` → `zeilen.py`
+- [ ] `analyse.py` → `zeichnung.py`
+- [ ] Die CSS der Bausteine in ein eigenes Blatt
+
+### Phase 7 – Programm je System
+
+- [ ] 7.1 Betriebssystem als Objekt, mit einer Probe auf GitHub
+
+---
+
 ## Plan vom 2026-12-04: vier Sprachen, eine App, Datenfassungen
 
 Vom Benutzer am 2026-12-04 freigegeben, mit den Empfehlungen: die Seite im
