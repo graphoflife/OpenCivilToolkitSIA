@@ -495,7 +495,7 @@ class JeMaterial:
         ``stoffe`` nach ihrer Kennung im Projekt: je Baustoff sein Wertesatz,
         je Beton seine Rechenart; ein Stahl hat keine. Das Holz hat keinen
         Wertesatz -- SIA 265:2012 nennt nur Bemessungswerte
-        (:data:`~opencivil.querschnitt.gesetzwahl.HOLZKENNWERTE`) --, und
+        (:func:`~opencivil.querschnitt.werkstoffe.kennwerte`) --, und
         ohne das Feld ``holzrechnungen`` rechnet es linear. Welche Arten einen
         Satz haben, sagt das Register (:attr:`~opencivil.material.arten.Materialart.mit_satz`).
         """

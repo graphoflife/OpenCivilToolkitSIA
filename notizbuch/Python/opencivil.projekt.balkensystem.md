@@ -1,5 +1,5 @@
 ---
-erzeugt: 6dd6ec1d7c80
+erzeugt: fad95bd4709f
 art: modul
 tags: [modul]
 ---
@@ -383,7 +383,7 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 - `EIGENES_MATERIAL = {k.kurzname: wert for k, wert in zip((E_MODUL, DICHTE, SCHUBMODUL), s…` – Womit ein eigenes Material anfaengt: mit den Werten des ersten Betons eines Projekts ([[opencivil.material.beton#Konstanten|ERSTER_BETON]], C25/30), aus seiner Vorlage gerechnet – E = E_cm, ρ = ρ_sb, im Raum G = G_cm – und gerundet wie im Bericht (Benutzer, 2026-11-20; bis dahin die Werte eines Baustahls, E = 200 000 N/mm² und ρ = 7850 kg/m³).
 - `EINHEIT_DER_LAST = {Lastart.LINIENLAST: KN_PRO_M, Lastart.EINZELLAST: KN, Lastart.MOMENT…` – Die Einheit jeder Last auf einem Stab in der Beschreibung, nach ihrer Art; an einem Knoten die derselben Last auf einem Stab ([[opencivil.projekt.balkensystem#Knotenlastart.einheit|Knotenlastart.einheit]]). Umgerechnet wird beim Bauen, mit diesen.
 - `KNOTENRICHTUNGEN = (Lastrichtung.SENKRECHT, Lastrichtung.WAAGRECHT)` – Wohin eine Kraft an einem Knoten zeigt – nur senkrecht oder waagrecht.
-- `STABMATERIALARTEN = (*(art.value for art in STABKENNWERTE), 'eigen')` – Was ein Material des Systems ist: ein Beton, Baustahl oder Holz des Projekts – E und Dichte von ihm, nicht zu aendern – oder ein eigenes mit E und Dichte von Hand (Benutzer, 2026-10-24; Baustahl seit 2026-11-15). Betonstahl ist keines: aus ihm ist kein Stab. Welche Arten des Projekts es gibt, sagen die Kennwerte, die ein Stab aus ihnen nimmt.
+- `STABMATERIALARTEN = (*(art.value for art in STABARTEN), 'eigen')` – Was ein Material des Systems ist: ein Beton, Baustahl oder Holz des Projekts – E und Dichte von ihm, nicht zu aendern – oder ein eigenes mit E und Dichte von Hand (Benutzer, 2026-10-24; Baustahl seit 2026-11-15). Betonstahl ist keines: aus ihm ist kein Stab ([[opencivil.stabwerk.rechnung#Konstanten|STABARTEN]]).
 - `DIAGRAMMGROESSEN = ('N', 'V', 'M', 'verschiebung', 'verdrehung', 'lagerkraefte')` – Was ein Diagramm der Statik-Analyse zeigt: je Stab den Verlauf einer Schnittgroesse oder der Verdrehung, das verschobene System oder die Lagerkraefte. N, V, M wie im Raum und in der Tabelle der Grenzwerte – bis 2026-11-19 stand M zuerst.
 - `LAGERARTEN = {'gelenkig': ('fest', 'fest', 'frei'), 'verschieblich': ('frei', 'fes…` – Die Vorwahlen eines Lagers – je Richtung frei oder fest.
 

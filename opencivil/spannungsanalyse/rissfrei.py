@@ -35,6 +35,7 @@ from typing import TYPE_CHECKING, Callable, Dict, Mapping, Tuple
 
 from opencivil.core.latex import ohne_namen_im_index
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoff, Baustoffart, mit_index
 from opencivil.material.betonstahl import FLIESSDEHNUNG
 from opencivil.nachweis.querschnittsloeser import Faserloeser
@@ -50,10 +51,6 @@ from opencivil.spannungsanalyse.schnitt import AmSchnitt, Zerlegung, zerlegung
 if TYPE_CHECKING:
     from opencivil.core.wert import Wert
     from opencivil.spannungsanalyse.linie import Linie
-
-
-#: Je Art der Kennwert, an dessen Modul sich ``E_eq`` misst.
-_MODUL = {Baustoffart.BAUSTAHL: "E_a", Baustoffart.HOLZ: "E_0_mean"}
 
 
 @dataclass(frozen=True)
@@ -144,7 +141,7 @@ class RissfreiesPaar(AmSchnitt):
     def modulbezug(self) -> Modulbezug:
         """Der Querschnitt selbst, mit dem Modul seines ersten Materials."""
         stoff = self.gruppen[0].stoff
-        kurzname = _MODUL[stoff.art]
+        kurzname = rollen(stoff.art).modul
         zeichen = ohne_namen_im_index(stoff.definition(kurzname).symbol)
         text = zeichen.replace("{", "").replace("}", "")
         return Modulbezug(
@@ -271,5 +268,5 @@ def rissfreies_paar(analyse: Querschnittsanalyse, seite: Zugseite, wert: Callabl
             I_yz=wert(analyse.id_von("I_yz")), ecken=(), biegung=analyse.biegung),
         A=wert(analyse.id_von("A")),
         gruppen=gruppen, gesetze=tuple(q.werkstoffe[w].gesetz for w in folge),
-        E=wert(erstes.id_von(_MODUL[erstes.art])),
+        E=wert(erstes.id_von(rollen(erstes.art).modul)),
         ids={"A": analyse.id_von("A"), "I": analyse.id_von("I_y" if um_y else "I_z")})

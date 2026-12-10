@@ -64,7 +64,7 @@ from opencivil.querschnitt.fasern import FASERN
 from opencivil.querschnitt.gesetzwahl import Rechenart, Rechenwahl, Werkstoffsatz, betongesetz
 from opencivil.querschnitt.interaktion import Bewehrung, Querschnitt, Teil, Werkstoff
 from opencivil.querschnitt.lagenaufbau import Postenbezug
-from opencivil.querschnitt.werkstoffe import gesetzwerte
+from opencivil.querschnitt.werkstoffe import gesetzwerte, kennwerte, kennzahlen, stoffgesetz
 from opencivil.querschnitt.werkstoffgesetz import Gesetz, Stahlgesetz, StahlNurZug
 from opencivil.querschnitt.zugseite import Zugseite
 
@@ -159,17 +159,12 @@ def stahllagen(posten: Sequence[Postenbezug], wahl: Rechenwahl,
     seinen Eingaben (``Eingaben.si_nach_id`` ueber :func:`lagenbezuege`), in
     der Spannung-Dehnung-Analyse aus der Loesung.
     """
-    gesetze: Dict[str, Stahlgesetz] = {}
+    gesetze: Dict[str, Gesetz] = {}
     lagen = []
     for q in posten:
         stahl = q.lage.stahl
         if stahl.id not in gesetze:
-            satz = wahl.satz(stahl)
-            gesetze[stahl.id] = Stahlgesetz(
-                E_s=wert(stahl.id_von("E_s")),
-                f_yd=abs(wert(stahl.id_von(satz.stahl))),
-                f_yd_druck=abs(wert(stahl.id_von(satz.stahl_druck))),
-                eps_ud=abs(wert(stahl.id_von("eps_ud"))))
+            gesetze[stahl.id] = stoffgesetz(stahl, kennzahlen(stahl, wahl, wert), wahl)
         lagen.append(Stahllage(
             a_s=wert(q.as_def.id), z=wert(q.z_def.id), stahl=gesetze[stahl.id],
             sorte=kennung_aus(stahl.id), stahlname=stahl.name, nummer=q.lage.nummer,
@@ -328,7 +323,7 @@ def protokoll_gesetze(p: Protokoll, wahl: Rechenwahl, e: Eingaben, basis: str, *
             "Bewehrung weggelassen, die Bewehrung jeder Seite zu einer Lage in "
             "ihrem Schwerpunkt zusammengefasst, und der Beton auch dort gezählt, "
             "wo der Stahl liegt.")
-    werte = {rolle: e[name] for rolle, name in wahl.betonkennwerte(beton).items()}
+    werte = {rolle: e[name] for rolle, name in kennwerte(beton, wahl).items()}
     werte["E_c"] = wirksamer_modul_wert(werte["E_c"], wahl.kriechzahl, basis)
     g.beton.protokoll(p, werte, titel=titel, basis=basis)
 
@@ -337,7 +332,7 @@ def protokoll_gesetze(p: Protokoll, wahl: Rechenwahl, e: Eingaben, basis: str, *
     for stahl in sorten:
         g.stahl(gesetz_von[kennung_aus(stahl.id)]).protokoll(
             p, {rolle: e[stahl.eingabename(name)]
-                for rolle, name in wahl.satz(stahl).stahlkennwerte.items()},
+                for rolle, name in kennwerte(stahl, wahl).items()},
             titel=titel if len(sorten) == 1 else f"{titel}, {stahl.name}")
 
 

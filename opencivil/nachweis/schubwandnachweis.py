@@ -337,7 +337,8 @@ class Schubwandnachweis(Nachweis):
             k, index = g.kennung, glieder.index(g)
             A_p = e[f"A_p__{k}"]
             if g.verbund is Verbund.MIT:
-                spannung = e[g.stahl.eingabename(self.analyse.wahl.satz(g.stahl).spannstahl)]
+                spannung = e[g.stahl.eingabename(
+                    self.analyse.wahl.satz(g.stahl).festigkeit(g.stahl.art))]
                 wie = "mit Verbund bis zur Fliessgrenze"
             else:
                 spannung = e[f"sigma_p0__{k}"]

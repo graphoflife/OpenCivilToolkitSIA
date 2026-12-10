@@ -4,8 +4,9 @@ opencivil/material/arten.py -- die Materialarten des Projekts, je eine Zeile.
 VERANTWORTUNG:
 Was Projekt, Aufbau und Oberflaeche ueber eine Materialart wissen muessen:
 ihre Sorten und Kennwerte, wie ein Material entsteht, womit seine Kennung
-und der Name eines eigenen beginnen, worauf die Kennwerte stehen, ob sie
-einen Wertesatz hat und wie ein Satz sie nennt. Die Oberflaeche liest
+und der Name eines eigenen beginnen, worauf die Kennwerte stehen, welcher
+Kennwert welche Rolle spielt (:class:`Rollen`) -- daraus, ob sie einen
+Wertesatz hat -- und wie ein Satz sie nennt. Die Oberflaeche liest
 dasselbe aus dem Katalog (``materialarten``).
 
 Bis 2026-11-15 stand das an sieben Stellen je von Hand, als Zuordnung von
@@ -41,6 +42,52 @@ from opencivil.material.spannstahl import (
     SPANNSTAHL_VORLAGEN, SPANNSTAHLSORTEN, TABELLE_7, Erzeugnis, spannstahl,
     spannstahlsorten_zum_anlegen,
 )
+
+
+@dataclass(frozen=True)
+class Rollen:
+    """
+    Welcher Kennwert einer Materialart welche Rolle spielt -- die eine Stelle
+    dafuer. Ein Stab nimmt daraus Modul, Schubmodul und Dichte
+    (:mod:`opencivil.stabwerk.rechnung`), der Verbund Modul und Beiwert, das
+    Gesetz des Querschnitts Modul und Festigkeit, diese im Wertesatz
+    (:mod:`opencivil.querschnitt.werkstoffe`). Leer, wo keine Rechnung die
+    Rolle fragt; einen Beiwert hat, wer eine Festigkeit hat. Bis 2026-12-11
+    stand das je von Hand in sieben Tabellen: im Stabwerk, im Verbund, in der
+    rissfreien Analyse, am Wertesatz, in der Rechenwahl und in den Linien der
+    Seite.
+    """
+
+    modul: str = ""
+    """
+    Der Elastizitaetsmodul: ein Stab rechnet ungerissen, beim Beton also mit
+    dem Mittelwert ``E_cm`` (SIA 262:2025, 4.1.4.1.3), beim Holz mit dem
+    Mittelwert in Faserrichtung (SIA 265:2012, 2.1.5).
+    """
+
+    schubmodul: str = ""
+    """Der Schubmodul -- fuer die Torsion eines Stabs im Raum."""
+
+    dichte: str = ""
+    """
+    Woraus das Eigengewicht eines Stabs wird: beim Beton die Dichte des
+    Stahlbetons (Benutzer, 2026-10-23), beim Holz die aus der mittleren
+    Raumlast nach SIA 261.
+    """
+
+    festigkeit: Tuple[str, ...] = ()
+    """
+    Wo das Plateau des Gesetzes liegt: der Bemessungswert und der
+    charakteristische -- zwischen beiden waehlt der Wertesatz
+    (:class:`~opencivil.querschnitt.gesetzwahl.Werkstoffsatz`). Ohne hat die
+    Art keinen Satz (:attr:`Materialart.mit_satz`).
+    """
+
+    druckfestigkeit: Tuple[str, ...] = ()
+    """Dasselbe auf Druck, wo es eigens steht: beim Betonstahl."""
+
+    beiwert: str = ""
+    """Der Widerstandsbeiwert zwischen den beiden Werten der Festigkeit."""
 
 
 @dataclass(frozen=True)
@@ -82,14 +129,8 @@ class Materialart:
     erzeugnisquelle: str = ""
     """Wo die Erzeugnisse stehen."""
 
-    mit_satz: bool = True
-    """
-    Ob ein Material dieser Art mit Bemessungswerten oder charakteristischen
-    rechnen kann -- ob die Rechenwahl ihm einen Wertesatz gibt
-    (:class:`~opencivil.querschnitt.gesetzwahl.Werkstoffsatz`). Das Holz hat
-    keinen: SIA 265:2012 nennt nur Bemessungswerte. Eine Fluessigkeit traegt
-    nichts. Bis 2026-11-27 nahmen zwei Stellen je von Hand das Holz aus.
-    """
+    rollen: Rollen = Rollen()
+    """Welcher Kennwert welche Rolle spielt."""
 
     aus_norm: bool = True
     """
@@ -109,6 +150,23 @@ class Materialart:
     @property
     def titel(self) -> str:
         return self.art.beschriftung
+
+    @property
+    def mit_satz(self) -> bool:
+        """
+        Ob ein Material dieser Art mit Bemessungswerten oder charakteristischen
+        rechnen kann -- ob die Rechenwahl ihm einen Wertesatz gibt
+        (:class:`~opencivil.querschnitt.gesetzwahl.Werkstoffsatz`): wenn seine
+        Festigkeit beide hat (:attr:`Rollen.festigkeit`). Das Holz hat keinen
+        Satz: SIA 265:2012 nennt nur Bemessungswerte. Eine Fluessigkeit traegt
+        nichts. Bis 2026-11-27 nahmen zwei Stellen je von Hand das Holz aus,
+        bis 2026-12-11 stand es als eigener Schalter neben den Rollen.
+        """
+        return bool(self.rollen.festigkeit)
+
+    def zeichen(self, kurzname: str) -> str:
+        """Das Formelzeichen eines Kennwerts, wie seine Vorlage es nennt: ``f_{yd}``."""
+        return next(v.symbol for v in self.vorlagen if v.kurzname == kurzname)
 
     def grundlage_von(self, sorte: str) -> str:
         """Worauf die Kennwerte der Normsorte ``sorte`` stehen -- ihre eigene oder die der Art."""
@@ -152,37 +210,55 @@ class Materialart:
 MATERIALARTEN: Dict[str, Materialart] = {a.art.value: a for a in (
     Materialart(Baustoffart.BETON, BETONSORTEN, BETON_VORLAGEN, beton,
                 tuple(betonsorten_zum_anlegen()), kennung="b", eigene="BE",
-                grundlage="Kennwerte nach SIA 262:2025, die Dichten und k_E nach Vorgabe"),
+                grundlage="Kennwerte nach SIA 262:2025, die Dichten und k_E nach Vorgabe",
+                rollen=Rollen(modul="E_cm", schubmodul="G_cm", dichte="rho_sb",
+                              festigkeit=("f_cd", "f_ck"), beiwert="gamma_c")),
     Materialart(Baustoffart.BETONSTAHL, STAHLSORTEN, STAHL_VORLAGEN, betonstahl,
                 tuple(stahlsorten_zum_anlegen()), kennung="s", eigene="S",
                 grundlage="Kennwerte nach SIA 262:2025, die Dichte nach Vorgabe",
-                grundlagen={s: v.grundlage for s, v in STAHLSORTEN.items() if v.grundlage}),
+                grundlagen={s: v.grundlage for s, v in STAHLSORTEN.items() if v.grundlage},
+                rollen=Rollen(modul="E_s", festigkeit=("f_yd", "f_yk"),
+                              druckfestigkeit=("f_yd_druck", "f_yk_druck"), beiwert="gamma_s")),
     Materialart(Baustoffart.BAUSTAHL, BAUSTAHLSORTEN, BAUSTAHL_VORLAGEN, baustahl,
                 tuple(baustahlsorten_zum_anlegen()), kennung="st", eigene="ST",
-                grundlage="Kennwerte nach SIA 263:2013"),
+                grundlage="Kennwerte nach SIA 263:2013",
+                rollen=Rollen(modul="E_a", schubmodul="G_a", dichte="rho_a",
+                              festigkeit=("f_yd", "f_y"), beiwert="gamma_M1")),
     Materialart(Baustoffart.SPANNSTAHL, SPANNSTAHLSORTEN, SPANNSTAHL_VORLAGEN, spannstahl,
                 tuple(spannstahlsorten_zum_anlegen()), kennung="sp", eigene="SP",
                 grundlage="Kennwerte nach SIA 262:2025",
                 erzeugnisse={s: v.erzeugnisse for s, v in SPANNSTAHLSORTEN.items()},
-                erzeugnisquelle=TABELLE_7),
+                erzeugnisquelle=TABELLE_7,
+                rollen=Rollen(modul="E_p", festigkeit=("f_pd", "f_p01k"), beiwert="gamma_s")),
     Materialart(Baustoffart.HOLZ, HOLZSORTEN, HOLZ_VORLAGEN, holz,
                 tuple(holzsorten_zum_anlegen()), kennung="h", eigene="H",
                 grundlage=("Bemessungswerte nach SIA 265:2012 für Feuchteklasse 1, "
                            "die Dichte nach SIA 261:2020"),
-                mit_satz=False, geschlecht="n"),
+                rollen=Rollen(modul="E_0_mean", schubmodul="G_mean", dichte="rho_mean"),
+                geschlecht="n"),
     Materialart(Baustoffart.PROFILBLECH, PROFILBLECHSORTEN, PROFILBLECH_VORLAGEN, profilblech,
                 tuple(profilblechsorten_zum_anlegen()), kennung="pb", eigene="PB",
-                grundlage="Kennwerte nach SIA 264:2014, E_a nach SIA 263:2013"),
+                grundlage="Kennwerte nach SIA 264:2014, E_a nach SIA 263:2013",
+                rollen=Rollen(modul="E_a", festigkeit=("f_ypd", "f_yp"), beiwert="gamma_ap")),
     Materialart(Baustoffart.FLUESSIGKEIT, FLUESSIGKEITSSORTEN, FLUESSIGKEIT_VORLAGEN,
                 fluessigkeit, tuple(fluessigkeitssorten_zum_anlegen()), kennung="fl",
                 eigene="FL", grundlage="Dichte nach Vorgabe, die Raumlast mit g = 10 m/s²",
-                mit_satz=False, aus_norm=False, geschlecht="f"),
+                aus_norm=False, geschlecht="f"),
     Materialart(Baustoffart.MAUERWERK, MAUERWERKSSORTEN, MAUERWERK_VORLAGEN, mauerwerk,
                 tuple(mauerwerkssorten_zum_anlegen()), kennung="mw", eigene="MW",
                 grundlage=("Kennwerte des Standardmauerwerks nach SIA 266:2015, die Dichte "
                            "nach Vorgabe"),
-                mit_satz=False, geschlecht="n"),
+                geschlecht="n"),
 )}
+
+#: Dieselben Zeilen nach ihrer Art -- fuer wen einen Baustoff hat statt des
+#: Namens seiner Art.
+JE_ART: Dict[Baustoffart, Materialart] = {a.art: a for a in MATERIALARTEN.values()}
+
+
+def rollen(art: Baustoffart) -> Rollen:
+    """Welcher Kennwert einer Art welche Rolle spielt (:class:`Rollen`)."""
+    return JE_ART[art].rollen
 
 
 def keines(arten: Sequence[str]) -> str:

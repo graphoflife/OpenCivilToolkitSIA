@@ -1,5 +1,5 @@
 ---
-erzeugt: d170a570b2ef
+erzeugt: 576472430690
 art: modul
 tags: [modul]
 ---
@@ -84,7 +84,8 @@ Derselbe als Zahl: Spannungen in N/mm², Beiwerte rein.
 def E(self, g: int) -> float
 ```
 
-Der Elastizitaetsmodul der Gruppe `g` in N/mm²: `E_a`, `E_cm` oder `E_s`.
+Der Elastizitaetsmodul der Gruppe `g` in N/mm²: `E_a`, `E_cm` oder
+`E_s` ([[opencivil.material.arten#Rollen|modul]]).
 
 #### Verbundwerte.gamma
 
@@ -92,7 +93,9 @@ Der Elastizitaetsmodul der Gruppe `g` in N/mm²: `E_a`, `E_cm` oder `E_s`.
 def gamma(self, g: int) -> float
 ```
 
-Der Beiwert der Gruppe `g` – eins mit charakteristischen Werten.
+Der Beiwert der Gruppe `g` ([[opencivil.material.arten#Rollen|beiwert]]) –
+beim Baustahl `γ_M1`, im Verbund `γ_a` genannt; eins mit
+charakteristischen Werten.
 
 #### Verbundwerte.kennwert
 
@@ -205,8 +208,6 @@ hierher.
 - `REFERENZ_FESTIGKEIT = 'SIA 264:2014, 4.1.3, (1); 4.1.5; 4.3.2.1; 5.1.2.1'`
 - `BETON_FAKTOR = 0.85` – Der Umrechnungsfaktor der Betondruckfestigkeit im plastischen Widerstand (5.1.2.1).
 - `_KENNWERTE = {Baustoffart.BAUSTAHL: KENNWERTE, Baustoffart.BETON: ('f_ck', 'gamma_…` – Was je Material gelesen wird, nach seiner Art.
-- `MODUL = {Baustoffart.BAUSTAHL: 'E_a', Baustoffart.BETON: 'E_cm', Baustoffart.…` – Der Elastizitaetsmodul je Art.
-- `_GAMMA = {Baustoffart.BAUSTAHL: 'gamma_M1', Baustoffart.BETON: 'gamma_c', Baus…` – Der Beiwert je Art – beim Baustahl `γ_M1`, im Verbund `γ_a` genannt.
 - `_ANSATZ = {Baustoffart.BAUSTAHL: ('f_{yd} = \\frac{f_y}{\\gamma_a}', 'f_{yd} = …` – Je Art der Teil des Ansatzes, mit und ohne Beiwert.
 - `_ZEICHEN = {Baustoffart.BAUSTAHL: ('f_y in der Dicke der Gruppe', 'γ_a = γ_M1 de…` – Je Art, was in der Tabelle der Festigkeiten `f_k` und `γ` sind.
 - `SPANNUNG = '\\ [\\mathrm{N}/\\mathrm{mm}^2]'`
@@ -220,6 +221,7 @@ hierher.
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
+- [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.querschnitt.gesetzwahl]]

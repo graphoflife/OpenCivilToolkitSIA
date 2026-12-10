@@ -44,6 +44,7 @@ from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import aufgezaehlt
 from opencivil.core.wert import Wert
+from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoffart
 from opencivil.nachweis.qa_stahl_werte import KENNWERTE, Stahlwerte
 from opencivil.querschnitt.gesetzwahl import Rechenwahl, Werkstoffsatz
@@ -64,13 +65,6 @@ _KENNWERTE = {
     Baustoffart.BETONSTAHL: ("f_yk", "f_yk_druck", "gamma_s", "f_yd", "f_yd_druck"),
     Baustoffart.PROFILBLECH: ("f_yp", "gamma_ap"),
 }
-
-#: Der Elastizitaetsmodul je Art.
-MODUL = {Baustoffart.BAUSTAHL: "E_a", Baustoffart.BETON: "E_cm", Baustoffart.BETONSTAHL: "E_s"}
-
-#: Der Beiwert je Art -- beim Baustahl ``γ_M1``, im Verbund ``γ_a`` genannt.
-_GAMMA = {Baustoffart.BAUSTAHL: "gamma_M1", Baustoffart.BETON: "gamma_c",
-          Baustoffart.BETONSTAHL: "gamma_s", Baustoffart.PROFILBLECH: "gamma_ap"}
 
 #: Je Art der Teil des Ansatzes, mit und ohne Beiwert.
 _ANSATZ = {
@@ -114,7 +108,8 @@ class Verbundwerte:
         self.e = e
         self.beton_faktor = beton_faktor
         self.stahl = Stahlwerte(verbund.stahl, e, wahl)
-        self.bemessung = [wahl.satz(g.stoff) is Werkstoffsatz.BEMESSUNG for g in verbund.gruppen]
+        self.saetze = [wahl.satz(g.stoff) for g in verbund.gruppen]
+        self.bemessung = [satz is Werkstoffsatz.BEMESSUNG for satz in self.saetze]
 
     def wert(self, g: int, kurz: str) -> Wert:
         """Ein Kennwert des Materials der Gruppe ``g``, unter seinem Namen -- ohne die Dicke."""
@@ -126,12 +121,19 @@ class Verbundwerte:
         return si if kurz.startswith("gamma") else si / 1e6
 
     def E(self, g: int) -> float:
-        """Der Elastizitaetsmodul der Gruppe ``g`` in N/mm²: ``E_a``, ``E_cm`` oder ``E_s``."""
-        return self.zahl(g, MODUL[self.verbund.art(g)])
+        """
+        Der Elastizitaetsmodul der Gruppe ``g`` in N/mm²: ``E_a``, ``E_cm`` oder
+        ``E_s`` (:attr:`~opencivil.material.arten.Rollen.modul`).
+        """
+        return self.zahl(g, rollen(self.verbund.art(g)).modul)
 
     def gamma(self, g: int) -> float:
-        """Der Beiwert der Gruppe ``g`` -- eins mit charakteristischen Werten."""
-        return self.zahl(g, _GAMMA[self.verbund.art(g)]) if self.bemessung[g] else 1.0
+        """
+        Der Beiwert der Gruppe ``g`` (:attr:`~opencivil.material.arten.Rollen.beiwert`) --
+        beim Baustahl ``γ_M1``, im Verbund ``γ_a`` genannt; eins mit
+        charakteristischen Werten.
+        """
+        return self.zahl(g, rollen(self.verbund.art(g)).beiwert) if self.bemessung[g] else 1.0
 
     def kennwert(self, g: int) -> float:
         """
@@ -141,8 +143,7 @@ class Verbundwerte:
         art = self.verbund.art(g)
         if art is Baustoffart.BAUSTAHL:
             return self.stahl.zahl(g, "f_y")
-        return self.zahl(g, {Baustoffart.BETON: "f_ck", Baustoffart.PROFILBLECH: "f_yp"}
-                         .get(art, "f_yk"))
+        return self.zahl(g, Werkstoffsatz.CHARAKTERISTISCH.festigkeit(art))
 
     @cached_property
     def festigkeiten(self) -> List[Tuple[float, float]]:
@@ -157,8 +158,8 @@ class Verbundwerte:
             elif art is Baustoffart.PROFILBLECH:
                 werte.append((self.zahl(g, "f_yp") / self.gamma(g), 0.0))
             else:
-                zug, druck = ("f_yd", "f_yd_druck") if self.bemessung[g] else ("f_yk", "f_yk_druck")
-                werte.append((self.zahl(g, zug), self.zahl(g, druck)))
+                satz = self.saetze[g]
+                werte.append((self.zahl(g, satz.stahl), self.zahl(g, satz.stahl_druck)))
         return werte
 
     @cached_property
@@ -169,7 +170,7 @@ class Verbundwerte:
             art = self.verbund.art(g)
             werte.append(self.kennwert(g) if art is Baustoffart.BAUSTAHL else
                          self.beton_faktor * self.zahl(g, "f_ck") if art is Baustoffart.BETON else
-                         self.zahl(g, "f_yk_druck"))
+                         self.zahl(g, Werkstoffsatz.CHARAKTERISTISCH.stahl_druck))
         return werte
 
     @property

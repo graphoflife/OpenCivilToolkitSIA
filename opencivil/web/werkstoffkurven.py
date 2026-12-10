@@ -3,10 +3,11 @@ opencivil/web/werkstoffkurven.py -- die Spannung-Dehnung-Linie je Material, als 
 
 VERANTWORTUNG:
 Was der Reiter «Diagramme» unter «Werkstoffgesetze» zeichnet: je Material
-seine Linie, aus denselben Gesetzen, mit denen der Querschnitt rechnet
-(:mod:`opencivil.querschnitt.werkstoffgesetz`), in ‰ und N/mm². Welche Art
-welche Linie hat, steht in :data:`KURVEN` -- eine neue Materialart ohne
-Linie faellt im Test auf, nicht erst beim Rechnen.
+seine Linie, aus denselben Gesetzen, mit denen der Querschnitt rechnet --
+gebaut an derselben Stelle (:func:`~opencivil.querschnitt.werkstoffe.stoffgesetz`),
+in ‰ und N/mm². Welche Art welche Linie hat, steht in :data:`KURVEN` -- eine
+neue Materialart ohne Linie faellt im Test auf, nicht erst beim Rechnen. Bis
+2026-12-11 baute jede Linie ihr Gesetz aus Kennwerten, die sie selbst nannte.
 
 Bis 2026-11-26 stand das in :mod:`opencivil.web.diagrammdaten`, das damit
 an tausend Zeilen kam.
@@ -14,19 +15,30 @@ an tausend Zeilen kam.
 
 from __future__ import annotations
 
+from functools import partial
 from typing import Callable, Dict, Optional
 
 from opencivil.core.einheiten import N_PRO_MM2, PROMILLE
 from opencivil.core.rechenwerk import Loesung
-from opencivil.material.basis import Baustoffart
+from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.material.spannstahl import SPANNSTAHLSORTEN, Erzeugnisart
 from opencivil.projekt import Aufbau
-from opencivil.querschnitt.werkstoffgesetz import (
-    BLOCKANTEIL, Baustahlgesetz, Betongesetz, Holzgesetz, HolzPlastisch, Profilblechgesetz,
-    Spannstahlgesetz,
-    Spannungsblock, Stahlgesetz,
+from opencivil.querschnitt.gesetzwahl import (
+    Holzrechnung, Holzrechnungen, Rechenart, Rechenarten, Rechenwahl,
 )
+from opencivil.querschnitt.werkstoffe import kennwerte, stoffgesetz
+from opencivil.querschnitt.werkstoffgesetz import BLOCKANTEIL, Betongesetz, Gesetz, Stahlgesetz
 from opencivil.web.anzeige import zahl
+
+#: Womit die Linien rechnen: mit Bemessungswerten, der Beton als Parabel
+#: ohne Kriechen, das Holz linear -- dazu je eine zweite Linie: der Beton als
+#: Spannungsblock, das Holz auf Druck elastisch-plastisch.
+LINIE = Rechenwahl(arten=Rechenarten.alle(Rechenart.PARABEL))
+BLOCK = Rechenwahl(arten=Rechenarten.alle(Rechenart.BLOCK))
+PLASTISCH = Rechenwahl(holz=Holzrechnungen.alle(Holzrechnung.PLASTISCH))
+
+#: Der Wert eines Kennwerts in SI -- ``None``, wo die Loesung ihn nicht hat.
+Kennwert = Callable[[str], Optional[float]]
 
 
 def werkstoffgesetze(aufbau: Aufbau, loesung: Loesung) -> dict:
@@ -53,11 +65,11 @@ def werkstoffgesetze(aufbau: Aufbau, loesung: Loesung) -> dict:
     ergebnis: Dict[str, dict] = {}
 
     for kennung, stoff in aufbau.baustoffe.items():
-        def wert(kurzname: str) -> Optional[float]:
-            eintrag = loesung.werte.get(stoff.definitionen[kurzname].id)
+        def wert(kurzname: str, stoff: Baustoff = stoff) -> Optional[float]:
+            eintrag = loesung.werte.get(stoff.id_von(kurzname))
             return eintrag.groesse.si if eintrag else None
 
-        eintrag = KURVEN[stoff.art](wert, stoff.sorte)
+        eintrag = KURVEN[stoff.art](stoff, wert)
         if eintrag:
             eintrag["name"] = stoff.name
             eintrag["art"] = stoff.art.value
@@ -65,22 +77,28 @@ def werkstoffgesetze(aufbau: Aufbau, loesung: Loesung) -> dict:
     return ergebnis
 
 
-def _betonkurve(wert, sorte: str, schritte: int = 80) -> Optional[dict]:
+def _gesetz(stoff: Baustoff, wert: Kennwert, wahl: Rechenwahl = LINIE) -> Optional[Gesetz]:
+    """
+    Das Gesetz eines Materials, wie der Querschnitt es baut -- ``None``,
+    solange einer seiner Kennwerte fehlt: dann hat es noch keine Linie.
+    """
+    werte = {rolle: wert(k) for rolle, k in kennwerte(stoff, wahl).items()}
+    return None if None in werte.values() else stoffgesetz(stoff, werte, wahl)
+
+
+def _betonkurve(stoff: Baustoff, wert: Kennwert, schritte: int = 80) -> Optional[dict]:
     """
     Parabel-Rechteck-Beziehung, von null bis zur Bruchdehnung -- mit
     Bemessungswerten, ohne Kriechen, gebaut wie in jeder Rechnung: der
     Beiwert aus ``E_cm`` (:meth:`Betongesetz.mit_modul`).
     """
-    f_cd, eps_c1d = wert("f_cd"), wert("eps_c1d")
-    eps_c2d, E_cm = wert("eps_c2d"), wert("E_cm")
-    if None in (f_cd, eps_c1d, eps_c2d, E_cm):
+    gesetz = _gesetz(stoff, wert)
+    if gesetz is None:
         return None
-
-    gesetz = Betongesetz.mit_modul(f_c=abs(f_cd), E_c=abs(E_cm), eps_c1d=abs(eps_c1d),
-                                   eps_c2d=abs(eps_c2d))
+    f_cd, eps_c1d, eps_c2d = gesetz.f_cd, gesetz.eps_c1d, gesetz.eps_c2d
     punkte = []
     for i in range(schritte + 1):
-        eps = -abs(eps_c2d) * i / schritte
+        eps = -eps_c2d * i / schritte
         punkte.append({"eps": zahl(eps, PROMILLE), "sigma": zahl(gesetz.spannung(eps), N_PRO_MM2)})
 
     return {
@@ -90,16 +108,14 @@ def _betonkurve(wert, sorte: str, schritte: int = 80) -> Optional[dict]:
         "titel": "Beton – Parabel-Rechteck-Beziehung",
         "referenz": Betongesetz.REFERENZ,
         "marken": [
-            {"eps": zahl(-abs(eps_c1d), PROMILLE), "sigma": zahl(-abs(f_cd), N_PRO_MM2),
-             "text": "ε_c1d"},
-            {"eps": zahl(-abs(eps_c2d), PROMILLE), "sigma": zahl(-abs(f_cd), N_PRO_MM2),
-             "text": "ε_c2d"},
+            {"eps": zahl(-eps_c1d, PROMILLE), "sigma": zahl(-f_cd, N_PRO_MM2), "text": "ε_c1d"},
+            {"eps": zahl(-eps_c2d, PROMILLE), "sigma": zahl(-f_cd, N_PRO_MM2), "text": "ε_c2d"},
         ],
-        "zweite": _spannungsblock(abs(f_cd), abs(eps_c2d)),
+        "zweite": _spannungsblock(stoff, wert),
     }
 
 
-def _spannungsblock(f_cd: float, eps_c2d: float) -> dict:
+def _spannungsblock(stoff: Baustoff, wert: Kennwert) -> dict:
     """
     Der vereinfachte, rechteckige Spannungsverlauf.
 
@@ -109,12 +125,12 @@ def _spannungsblock(f_cd: float, eps_c2d: float) -> dict:
     Beide Bilder gehoeren zusammen, und genau deshalb steht die Stufe hier neben
     der Parabel: man sieht, was man aufgibt, wenn man von Hand rechnet.
     """
-    block = Spannungsblock(f_cd=f_cd, eps_c2d=eps_c2d)
+    block = _gesetz(stoff, wert, BLOCK)
     ecken = [
         (0.0, 0.0),
         (-block.eps_knick, 0.0),
         (-block.eps_knick, -block.f_cd),
-        (-eps_c2d, -block.f_cd),
+        (-block.eps_c2d, -block.f_cd),
     ]
     return {
         "punkte": [{"eps": zahl(e, PROMILLE), "sigma": zahl(s, N_PRO_MM2)} for e, s in ecken],
@@ -126,39 +142,19 @@ def _spannungsblock(f_cd: float, eps_c2d: float) -> dict:
     }
 
 
-def _stahlkurve(wert, sorte: str) -> Optional[dict]:
-    """Betonstahl: bilinear, auf Zug und Druck getrennt begrenzt."""
-    E_s, f_yd = wert("E_s"), wert("f_yd")
-    f_yd_druck, eps_ud = wert("f_yd_druck"), wert("eps_ud")
-    if None in (E_s, f_yd, f_yd_druck, eps_ud):
-        return None
-    return _knickkurve(Stahlgesetz(E_s=E_s, f_yd=f_yd, f_yd_druck=abs(f_yd_druck), eps_ud=abs(eps_ud)),
-                       "Betonstahl – bilineare Beziehung")
-
-
-def _baustahlkurve(wert, sorte: str) -> Optional[dict]:
-    """Baustahl: elastisch -- ideal plastisch, in Zug und Druck gleich, mit ``f_yd = f_y / gamma_M1``."""
-    E_a, f_yd, eps_ud = wert("E_a"), wert("f_yd"), wert("eps_ud")
-    if None in (E_a, f_yd, eps_ud):
-        return None
-    return _knickkurve(Baustahlgesetz.gleich(E_a, f_yd, eps_ud), "Baustahl – elastisch-plastisch")
-
-
-def _profilblechkurve(wert, sorte: str) -> Optional[dict]:
-    """Profilblechstahl: wie der Baustahl, mit ``f_ypd = f_yp / gamma_ap``."""
-    E_a, f_ypd, eps_ud = wert("E_a"), wert("f_ypd"), wert("eps_ud")
-    if None in (E_a, f_ypd, eps_ud):
-        return None
-    return _knickkurve(Profilblechgesetz.gleich(E_a, f_ypd, eps_ud),
-                       "Profilblechstahl – elastisch-plastisch", fliessen="ε_ypd")
-
-
-def _knickkurve(gesetz: Stahlgesetz, titel: str, fliessen: str = "ε_yd") -> dict:
+def _knickkurve(stoff: Baustoff, wert: Kennwert, *, titel: str,
+                fliessen: str = "ε_yd") -> Optional[dict]:
     """
-    Eine Linie ohne Verfestigung, aus ihrem Gesetz. Fuenf Eckpunkte genuegen
-    -- dazwischen ist sie gerade, und mehr Punkte wuerden nur vortaeuschen,
-    dass etwas gekruemmt waere.
+    Eine Linie ohne Verfestigung, aus ihrem Gesetz: der Betonstahl bilinear,
+    auf Zug und Druck getrennt begrenzt; Baustahl und Profilblechstahl
+    elastisch -- ideal plastisch, in Zug und Druck gleich, mit
+    ``f_yd = f_y / gamma_M1`` und ``f_ypd = f_yp / gamma_ap``. Fuenf
+    Eckpunkte genuegen -- dazwischen ist sie gerade, und mehr Punkte wuerden
+    nur vortaeuschen, dass etwas gekruemmt waere.
     """
+    gesetz: Optional[Stahlgesetz] = _gesetz(stoff, wert)
+    if gesetz is None:
+        return None
     f, f_druck, eps_ud = gesetz.f_yd, gesetz.f_yd_druck, gesetz.eps_ud
     eps_yd = gesetz.eps_yd
     ecken = [(-eps_ud, -f_druck), (-f_druck / gesetz.E_s, -f_druck), (0.0, 0.0), (eps_yd, f), (eps_ud, f)]
@@ -175,18 +171,18 @@ def _knickkurve(gesetz: Stahlgesetz, titel: str, fliessen: str = "ε_yd") -> dic
     }
 
 
-def _spannstahlkurve(wert, sorte: str) -> Optional[dict]:
+def _spannstahlkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
     """
     Spannstahl: Figur 17, nur auf Zug -- mit dem Modul der Draehte und
     Staebe. Hat die Sorte auch Litzen (Tabelle 7), sagt der Hinweis, dass
     sie flacher ansteigen (195 statt 200 GPa) und wo sie zu fliessen beginnen.
     """
-    E_p, E_litze, f_pd, eps_ud = wert("E_p"), wert("E_p_litze"), wert("f_pd"), wert("eps_ud")
-    if None in (E_p, E_litze, f_pd, eps_ud):
+    gesetz, E_litze = _gesetz(stoff, wert), wert("E_p_litze")
+    if gesetz is None or E_litze is None:
         return None
-    gesetz = Spannstahlgesetz(E_p=E_p, f_pd=f_pd, eps_ud=eps_ud)
+    E_p, f_pd, eps_ud = gesetz.E_p, gesetz.f_pd, gesetz.eps_ud
     ecken = [(0.0, 0.0), (gesetz.eps_pd, f_pd), (eps_ud, f_pd)]
-    litzen = any(e.art is Erzeugnisart.LITZE for e in SPANNSTAHLSORTEN[sorte].erzeugnisse)
+    litzen = any(e.art is Erzeugnisart.LITZE for e in SPANNSTAHLSORTEN[stoff.sorte].erzeugnisse)
     return {
         "punkte": [{"eps": zahl(e, PROMILLE), "sigma": zahl(s, N_PRO_MM2)} for e, s in ecken],
         "x_titel": "ε [‰]",
@@ -205,17 +201,16 @@ def _spannstahlkurve(wert, sorte: str) -> Optional[dict]:
     }
 
 
-def _holzkurve(wert, sorte: str) -> Optional[dict]:
+def _holzkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
     """
     Holz: linear bis zum Bruch, auf Zug wie auf Druck (SIA 265:2012,
     3.1.2.1) -- und als zweite Linie der Druck elastisch-plastisch (3.1.2.2),
     bis zur Grenzstauchung nach Vorgabe.
     """
-    E, f_t, f_c, eps_cu = wert("E_0_mean"), wert("f_t_0_d"), wert("f_c_0_d"), wert("eps_cu")
-    if None in (E, f_t, f_c, eps_cu):
+    linear, plastisch = _gesetz(stoff, wert), _gesetz(stoff, wert, PLASTISCH)
+    if linear is None:
         return None
-    linear = Holzgesetz(E=E, f_t=f_t, f_c=f_c)
-    plastisch = HolzPlastisch(E=E, f_t=f_t, f_c=f_c, eps_cu=eps_cu)
+    f_t, f_c = linear.f_t, linear.f_c
 
     def linie(ecken):
         return [{"eps": zahl(e, PROMILLE), "sigma": zahl(s, N_PRO_MM2)} for e, s in ecken]
@@ -241,18 +236,19 @@ def _holzkurve(wert, sorte: str) -> Optional[dict]:
     }
 
 
-#: Je Materialart ihre Spannung-Dehnung-Linie, aus den Kennwerten einer
-#: Loesung -- wo es eines gibt, ein Gesetz des Querschnitts -- und der Sorte:
-#: beim Spannstahl sagt sie, ob es Litzen gibt. Eine Fluessigkeit traegt
-#: nichts und hat keine; ein Mauerwerk auch nicht -- SIA 266:2015 nennt fuer
-#: seine Nachweise keine Linie.
-KURVEN: Dict[Baustoffart, Callable[[Callable[[str], Optional[float]], str], Optional[dict]]] = {
+#: Je Materialart ihre Spannung-Dehnung-Linie, aus dem Material und den
+#: Kennwerten einer Loesung: wo es eines gibt, ein Gesetz des Querschnitts.
+#: Beim Spannstahl sagt die Sorte, ob es Litzen gibt. Eine Fluessigkeit
+#: traegt nichts und hat keine; ein Mauerwerk auch nicht -- SIA 266:2015
+#: nennt fuer seine Nachweise keine Linie.
+KURVEN: Dict[Baustoffart, Callable[[Baustoff, Kennwert], Optional[dict]]] = {
     Baustoffart.BETON: _betonkurve,
-    Baustoffart.BETONSTAHL: _stahlkurve,
-    Baustoffart.BAUSTAHL: _baustahlkurve,
+    Baustoffart.BETONSTAHL: partial(_knickkurve, titel="Betonstahl – bilineare Beziehung"),
+    Baustoffart.BAUSTAHL: partial(_knickkurve, titel="Baustahl – elastisch-plastisch"),
     Baustoffart.SPANNSTAHL: _spannstahlkurve,
     Baustoffart.HOLZ: _holzkurve,
-    Baustoffart.PROFILBLECH: _profilblechkurve,
-    Baustoffart.FLUESSIGKEIT: lambda wert, sorte: None,
-    Baustoffart.MAUERWERK: lambda wert, sorte: None,
+    Baustoffart.PROFILBLECH: partial(_knickkurve, titel="Profilblechstahl – elastisch-plastisch",
+                                     fliessen="ε_ypd"),
+    Baustoffart.FLUESSIGKEIT: lambda stoff, wert: None,
+    Baustoffart.MAUERWERK: lambda stoff, wert: None,
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: b21cc572c69e
+erzeugt: 027936001f9a
 art: modul
 tags: [modul]
 ---
@@ -417,9 +417,9 @@ Womit an einem Bauteil aus diesen Baustoffen gerechnet wird –
 `stoffe` nach ihrer Kennung im Projekt: je Baustoff sein Wertesatz,
 je Beton seine Rechenart; ein Stahl hat keine. Das Holz hat keinen
 Wertesatz – SIA 265:2012 nennt nur Bemessungswerte
-([[opencivil.querschnitt.gesetzwahl#Konstanten|HOLZKENNWERTE]]) –, und
+([[opencivil.querschnitt.werkstoffe#kennwerte|kennwerte]]) –, und
 ohne das Feld `holzrechnungen` rechnet es linear. Welche Arten einen
-Satz haben, sagt das Register ([[opencivil.material.arten#Materialart|mit_satz]]).
+Satz haben, sagt das Register ([[opencivil.material.arten#Materialart.mit_satz|mit_satz]]).
 
 ### SpannungsfallEintrag
 

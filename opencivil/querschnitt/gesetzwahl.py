@@ -54,9 +54,10 @@ schlicht ``R`` (nach Vorgabe, nicht nachgeschlagen).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Dict, FrozenSet, Mapping, Sequence, Tuple
+from typing import Any, FrozenSet, Mapping, Sequence, Tuple
 
 from opencivil.core.wahl import Wahl
+from opencivil.material.arten import JE_ART, rollen
 from opencivil.material.basis import Baustoffart
 from opencivil.querschnitt.werkstoffgesetz import (
     BLOCKANTEIL, Betongesetz, BetonUngerissen, Gesetz, Holzgesetz, HolzPlastisch, Spannungsblock,
@@ -110,111 +111,44 @@ class Werkstoffsatz(Wahl):
         """Der Index an einem Widerstand: ``M_{Rd}`` oder ``M_{Rk}``."""
         return "Rd" if self is Werkstoffsatz.BEMESSUNG else "Rk"
 
-    @property
-    def stahl_druck(self) -> str:
-        """Kurzname der Stahlfestigkeit auf Druck -- dort beginnt das Plateau."""
-        return "f_yd_druck" if self is Werkstoffsatz.BEMESSUNG else "f_yk_druck"
+    def aus(self, paar: Sequence[str]) -> str:
+        """Aus einem Paar -- Bemessungswert, charakteristischer -- der dieses Satzes."""
+        return paar[0] if self is Werkstoffsatz.BEMESSUNG else paar[1]
 
-    @property
-    def stahl(self) -> str:
-        """Kurzname der Stahlfestigkeit -- dort beginnt das Fliessplateau."""
-        return "f_yd" if self is Werkstoffsatz.BEMESSUNG else "f_yk"
+    def festigkeit(self, art: Baustoffart) -> str:
+        """
+        Der Kurzname der Festigkeit, an der das Plateau eines Baustoffs dieser
+        Art liegt -- ``f_cd`` oder ``f_ck`` beim Beton, ``f_yd`` oder ``f_y``
+        beim Baustahl, ``f_pd`` oder ``f_p01k`` beim Spannstahl
+        (:attr:`~opencivil.material.arten.Rollen.festigkeit`). Bis 2026-12-11
+        stand je Art ein eigenes Merkmal hier.
+        """
+        return self.aus(rollen(art).festigkeit)
 
     @property
     def beton(self) -> str:
-        """Kurzname der Betonfestigkeit -- dort endet der Anstieg im Druck."""
-        return "f_cd" if self is Werkstoffsatz.BEMESSUNG else "f_ck"
+        """Die des Betons (:meth:`festigkeit`) -- dort endet der Anstieg im Druck."""
+        return self.festigkeit(Baustoffart.BETON)
+
+    @property
+    def stahl(self) -> str:
+        """Die des Betonstahls (:meth:`festigkeit`) -- dort beginnt das Fliessplateau."""
+        return self.festigkeit(Baustoffart.BETONSTAHL)
+
+    @property
+    def stahl_druck(self) -> str:
+        """Die des Betonstahls auf Druck -- dort beginnt das Plateau."""
+        return self.aus(rollen(Baustoffart.BETONSTAHL).druckfestigkeit)
 
     @property
     def stahl_zeichen(self) -> str:
         """Das Formelzeichen dazu, fuer die Herleitung -- ``f_{yd}``."""
-        return "f_{yd}" if self is Werkstoffsatz.BEMESSUNG else "f_{yk}"
-
-    @property
-    def stahl_druck_zeichen(self) -> str:
-        """Das Zeichen des Plateaus auf Druck -- ``f_{yd}^{-}``."""
-        return f"{self.stahl_zeichen}^{{-}}"
+        return JE_ART[Baustoffart.BETONSTAHL].zeichen(self.stahl)
 
     @property
     def beton_zeichen(self) -> str:
         """Das Formelzeichen dazu, fuer die Herleitung -- ``f_{cd}``."""
-        return "f_{cd}" if self is Werkstoffsatz.BEMESSUNG else "f_{ck}"
-
-    @property
-    def betonkennwerte(self) -> Dict[str, str]:
-        """
-        Je Rolle eines Betongesetzes
-        (:data:`~opencivil.querschnitt.werkstoffgesetz.Werte`) der Kurzname
-        seines Kennwerts in diesem Satz -- ``E_c`` als ``E_cm``, ohne Kriechen.
-        """
-        return {"f_c": self.beton, "E_c": "E_cm", "eps_c1d": "eps_c1d", "eps_c2d": "eps_c2d"}
-
-    @property
-    def stahlkennwerte(self) -> Dict[str, str]:
-        """Dasselbe fuer ein Stahlgesetz."""
-        return {"f_s": self.stahl, "f_s_druck": self.stahl_druck, "E_s": "E_s",
-                "eps_ud": "eps_ud"}
-
-    @property
-    def baustahl(self) -> str:
-        """
-        Kurzname der Streckgrenze des Baustahls -- dort beginnt sein Plateau:
-        ``f_yd = f_y/γ_M1`` oder ``f_y`` (SIA 263:2013, 4.1.1).
-        """
-        return "f_yd" if self is Werkstoffsatz.BEMESSUNG else "f_y"
-
-    @property
-    def baustahlkennwerte(self) -> Dict[str, str]:
-        """Dasselbe fuer das Gesetz des Baustahls, in Zug und Druck dieselbe Streckgrenze."""
-        return {"f_s": self.baustahl, "E_s": "E_a", "eps_ud": "eps_ud"}
-
-    @property
-    def profilblech(self) -> str:
-        """
-        Kurzname der Streckgrenze des Profilblechstahls -- dort beginnt sein
-        Plateau: ``f_ypd = f_yp/γ_ap`` oder ``f_yp`` (SIA 264:2014, 4.1.3).
-        """
-        return "f_ypd" if self is Werkstoffsatz.BEMESSUNG else "f_yp"
-
-    @property
-    def profilblechkennwerte(self) -> Dict[str, str]:
-        """Dasselbe fuer das Gesetz des Profilblechstahls -- wie beim Baustahl."""
-        return {"f_s": self.profilblech, "E_s": "E_a", "eps_ud": "eps_ud"}
-
-    @property
-    def spannstahl(self) -> str:
-        """
-        Kurzname der Fliessgrenze des Spannstahls -- dort beginnt sein Plateau:
-        ``f_pd`` oder ``f_p01k`` (SIA 262:2025, Figur 17).
-        """
-        return "f_pd" if self is Werkstoffsatz.BEMESSUNG else "f_p01k"
-
-    def festigkeit(self, art: Baustoffart) -> str:
-        """
-        Der Kurzname der Festigkeit, deren Plateau dieser Satz waehlt, je Art
-        des Baustoffs -- ``f_cd`` oder ``f_ck`` beim Beton, ``f_yd`` oder
-        ``f_y`` beim Baustahl. Das Holz hat keinen Satz (:data:`HOLZKENNWERTE`);
-        fuer den Titel des Schalters (:mod:`opencivil.web.api`, ``satztitel``).
-        """
-        return {Baustoffart.BETON: self.beton, Baustoffart.BETONSTAHL: self.stahl,
-                Baustoffart.SPANNSTAHL: self.spannstahl, Baustoffart.BAUSTAHL: self.baustahl,
-                Baustoffart.PROFILBLECH: self.profilblech}[art]
-
-    @property
-    def spannstahlkennwerte(self) -> Dict[str, str]:
-        """
-        Dasselbe fuer das Gesetz des Spannstahls, mit dem Modul der Draehte und
-        Staebe -- ein Spannglied aus Litzen nimmt seinen eigenen
-        (:mod:`opencivil.querschnitt.spannglieder`).
-        """
-        return {"f_p": self.spannstahl, "E_p": "E_p", "eps_ud": "eps_ud"}
-
-
-#: Je Rolle der Gesetze des Holzes der Kurzname seines Kennwerts -- die
-#: Bemessungswerte in Faserrichtung und der mittlere Modul (SIA 265:2012,
-#: Tabellen 6 und 7), dazu die Grenzstauchung des elastisch-plastischen
-#: (:class:`~opencivil.querschnitt.werkstoffgesetz.HolzPlastisch`).
-HOLZKENNWERTE = {"f_t": "f_t_0_d", "f_c": "f_c_0_d", "E": "E_0_mean", "eps_cu": "eps_cu"}
+        return JE_ART[Baustoffart.BETON].zeichen(self.beton)
 
 
 class Holzrechnung(Wahl):
@@ -473,31 +407,6 @@ class Rechenwahl:
         if art is None:
             raise ValueError("Die Betone rechnen verschieden – die Rechenart je Beton erfragen.")
         return art
-
-    def betonkennwerte(self, beton) -> Dict[str, str]:
-        """
-        Die Kennwerte des Betongesetzes (:attr:`Werkstoffsatz.betonkennwerte`)
-        dieses Betons, mit dem Modul der Wahl.
-        """
-        return {**self.satz(beton).betonkennwerte, "E_c": self.modul}
-
-    def kennwerte(self, stoff) -> Dict[str, str]:
-        """
-        Je Rolle des Gesetzes eines Baustoffs der Kurzname seines Kennwerts --
-        nach der Art des Baustoffs, die eine Stelle dafuer: Beton
-        (:meth:`betonkennwerte`), Betonstahl, Spannstahl, Baustahl und Holz.
-        Das Holz kennt keinen Wertesatz: SIA 265:2012 nennt nur
-        Bemessungswerte (:data:`HOLZKENNWERTE`).
-        """
-        if stoff.art is Baustoffart.BETON:
-            return self.betonkennwerte(stoff)
-        if stoff.art is Baustoffart.HOLZ:
-            return HOLZKENNWERTE
-        satz = self.satz(stoff)
-        return {Baustoffart.SPANNSTAHL: satz.spannstahlkennwerte,
-                Baustoffart.BAUSTAHL: satz.baustahlkennwerte,
-                Baustoffart.PROFILBLECH: satz.profilblechkennwerte,
-                Baustoffart.BETONSTAHL: satz.stahlkennwerte}[stoff.art]
 
     @property
     def index(self) -> str:

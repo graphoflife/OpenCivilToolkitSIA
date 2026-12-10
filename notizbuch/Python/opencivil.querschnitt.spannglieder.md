@@ -1,5 +1,5 @@
 ---
-erzeugt: bd382251f232
+erzeugt: fe7392ae66b1
 art: modul
 tags: [modul]
 ---
@@ -624,6 +624,7 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 - [[opencivil.material.spannstahl]]
 - [[opencivil.querschnitt.bewehrungselemente]]
 - [[opencivil.querschnitt.interaktion]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
 
 ## Gebraucht von

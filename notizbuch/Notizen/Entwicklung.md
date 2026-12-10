@@ -421,6 +421,23 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Notizbuch. Seit beide Nachweise dieselbe Zeile schreiben, hätte es sonst
     «Aufnehmbare Risskraft» hinter «Zugwiderstand der Bewehrung» versteckt.
   - Der Bericht ist derselbe.
+- **3.6 (a) Rollen der Kennwerte, Gesetze an einer Stelle** (2026-12-11).
+  - Jede Materialart sagt selbst, welcher Kennwert welche Rolle spielt
+    (`Rollen` in `material/arten.py`): Modul, Schubmodul, Dichte,
+    Festigkeit je Wertesatz, beim Betonstahl die auf Druck, und der
+    Beiwert. Daraus lesen der Stab im Balkensystem, der Verbund, die
+    rissfreie Analyse und der Wertesatz. Bisher stand das je von Hand in
+    sieben Tabellen.
+  - Ob eine Art einen Wertesatz hat, folgt aus ihrer Festigkeit: ein
+    Schalter weniger, der hätte abweichen können.
+  - Die Gesetze der Werkstoffe baut eine Stelle (`kennwerte` und
+    `stoffgesetz` in `querschnitt/werkstoffe.py`): der gezeichnete
+    Querschnitt, die Lagen der Platte, die Spannglieder und die Linien im
+    Reiter «Diagramme». Vorher nannte jede dieser Stellen die Kennwerte
+    selbst, und der Wertesatz trug je Art eine eigene Liste.
+  - Ein Test prüft die Rollen: jede nennt einen Kennwert ihrer Art, und
+    aus ihnen baut sich das Gesetz jeder Art.
+  - Bericht und Linien sind dieselben.
 
 ---
 

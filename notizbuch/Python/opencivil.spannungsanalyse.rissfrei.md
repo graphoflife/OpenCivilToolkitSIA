@@ -1,5 +1,5 @@
 ---
-erzeugt: 559be3e4803c
+erzeugt: da69841e0443
 art: modul
 tags: [modul]
 ---
@@ -181,15 +181,12 @@ Das Paar eines gezeichneten Querschnitts ohne Beton in einer Zugrichtung.
 `wert` liefert zu einer Wert-ID die Zahl in SI, aus einer Loesung.
 
 
-## Konstanten
-
-- `_MODUL = {Baustoffart.BAUSTAHL: 'E_a', Baustoffart.HOLZ: 'E_0_mean'}` – Je Art der Kennwert, an dessen Modul sich `E_eq` misst.
-
 ## Braucht
 
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
+- [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.betonstahl]]
 - [[opencivil.nachweis.querschnittsloeser]]

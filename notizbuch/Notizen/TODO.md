@@ -89,8 +89,8 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 3.4 Formeln aus ihren Konstanten (Knicken, Kippen, Pfähle)
 - [x] 3.5 Sprödes Versagen unter Zug: eine Basisklasse
 - [ ] 3.6 Werkstoffe:
-  - [ ] Rollen an der Materialart
-  - [ ] Gesetze einmal
+  - [x] Rollen an der Materialart
+  - [x] Gesetze einmal
   - [ ] `baue`
 - [ ] 3.7 Profilform als Objekt; der Flachstahl einheitlich
 - [ ] 3.8 Materialfelder überall; Löschschutz nur, wo es wirkt

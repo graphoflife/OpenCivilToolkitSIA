@@ -58,7 +58,7 @@ from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, Mi
 from opencivil.projekt.lesen import bereich, einer_von
 from opencivil.projekt.staebe import MitStaeben, Querschnittsart, StabquerschnittBasis
 from opencivil.stabwerk.modell import Lastart, Lastrichtung
-from opencivil.stabwerk.rechnung import DICHTE, E_MODUL, SCHUBMODUL, STABKENNWERTE
+from opencivil.stabwerk.rechnung import DICHTE, E_MODUL, SCHUBMODUL, STABARTEN
 from opencivil.stabwerk.stabquerschnitt import EBEN
 from opencivil.stahlprofile import lage as profillage
 
@@ -72,7 +72,7 @@ HALT = ("frei", "fest", "feder")
 #: eines Baustahls, E = 200 000 N/mm² und ρ = 7850 kg/m³).
 EIGENES_MATERIAL = {
     k.kurzname: wert for k, wert in zip((E_MODUL, DICHTE, SCHUBMODUL), sortenwerte(
-        ERSTER_BETON, [k.je_stoff[Baustoffart.BETON] for k in (E_MODUL, DICHTE, SCHUBMODUL)]).values())
+        ERSTER_BETON, [k.von(Baustoffart.BETON) for k in (E_MODUL, DICHTE, SCHUBMODUL)]).values())
 }
 
 #: Die Einheit jeder Last auf einem Stab in der Beschreibung, nach ihrer
@@ -152,9 +152,9 @@ class Profilachse(Wahl):
 #: Was ein Material des Systems ist: ein Beton, Baustahl oder Holz des Projekts --
 #: E und Dichte von ihm, nicht zu aendern -- oder ein eigenes mit E und
 #: Dichte von Hand (Benutzer, 2026-10-24; Baustahl seit 2026-11-15).
-#: Betonstahl ist keines: aus ihm ist kein Stab. Welche Arten des Projekts
-#: es gibt, sagen die Kennwerte, die ein Stab aus ihnen nimmt.
-STABMATERIALARTEN = (*(art.value for art in STABKENNWERTE), "eigen")
+#: Betonstahl ist keines: aus ihm ist kein Stab
+#: (:data:`~opencivil.stabwerk.rechnung.STABARTEN`).
+STABMATERIALARTEN = (*(art.value for art in STABARTEN), "eigen")
 
 #: Was ein Diagramm der Statik-Analyse zeigt: je Stab den Verlauf einer
 #: Schnittgroesse oder der Verdrehung, das verschobene System oder die

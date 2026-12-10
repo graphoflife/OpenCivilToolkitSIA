@@ -68,6 +68,7 @@ from opencivil.core.einheiten import (
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Rechenobjekt
 from opencivil.core.wert import Quelle, WertDef
+from opencivil.material.arten import rollen
 from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff, Baustoffart, mit_index
 from opencivil.stabwerk import herleitung
 from opencivil.stabwerk.modell import Lastart, Lastrichtung, Stablast, System
@@ -79,45 +80,45 @@ from opencivil.stabwerk.system import Ergebnis, Fall, Meldung, rechnen
 from opencivil.stabwerk.verlauf import Stabverlauf, verlaeufe
 
 
+#: Woraus ein Stab sein kann. Betonstahl ist keines; welche Kennwerte er
+#: von seinem Baustoff nimmt, sagen die Rollen der Art
+#: (:class:`~opencivil.material.arten.Rollen`).
+STABARTEN = (Baustoffart.BETON, Baustoffart.BAUSTAHL, Baustoffart.HOLZ)
+
+
 @dataclass(frozen=True)
 class Materialkennwert:
     """
-    Ein Kennwert, den ein Stab von seinem Material nimmt: je Art des
-    Baustoffs, welcher es ist, und wie er bei einem eigenen Material von
-    Hand heisst -- ``kurzname`` ist auch sein Feld dort.
+    Ein Kennwert, den ein Stab von seinem Material nimmt: welche Rolle er
+    spielt (:class:`~opencivil.material.arten.Rollen`), und wie er bei einem
+    eigenen Material von Hand heisst -- ``kurzname`` ist auch sein Feld dort.
+    Bis 2026-12-11 stand hier je Art, welcher Kennwert es ist.
     """
 
     kurzname: str
     symbol: str
     einheit: Einheit
     beschreibung: str
-    je_stoff: Mapping[Baustoffart, str]
+    rolle: str
+    """Das Feld der Rollen: ``modul``, ``dichte`` oder ``schubmodul``."""
+
+    def von(self, art: Baustoffart) -> str:
+        """Der Kurzname des Kennwerts bei einem Baustoff der Art: ``E_cm`` beim Beton."""
+        return getattr(rollen(art), self.rolle)
 
 
-#: Beim Beton ``E_cm`` -- die Analyse rechnet in der Regel ungerissen
-#: (SIA 262:2025, 4.1.4.1.3), mit dem Mittelwert --, beim Baustahl ``E_a``,
-#: beim Holz der Mittelwert in Faserrichtung (SIA 265:2012, 2.1.5).
-E_MODUL = Materialkennwert("E", "E", N_PRO_MM2, "E-Modul",
-                           {Baustoffart.BETON: "E_cm", Baustoffart.BAUSTAHL: "E_a",
-                            Baustoffart.HOLZ: "E_0_mean"})
+E_MODUL = Materialkennwert("E", "E", N_PRO_MM2, "E-Modul", "modul")
 
-#: Fuer das Eigengewicht: beim Beton die Dichte des Stahlbetons (Benutzer,
-#: 2026-10-23), beim Holz die aus der mittleren Raumlast nach SIA 261.
-DICHTE = Materialkennwert("rho", r"\rho", KG_PRO_M3, "Dichte",
-                          {Baustoffart.BETON: "rho_sb", Baustoffart.BAUSTAHL: "rho_a",
-                           Baustoffart.HOLZ: "rho_mean"})
+#: Fuer das Eigengewicht.
+DICHTE = Materialkennwert("rho", r"\rho", KG_PRO_M3, "Dichte", "dichte")
 
-#: Fuer die Torsion, nur im Raum: ``G_cm`` des Betons, ``G_a`` des Baustahls,
-#: der Mittelwert ``G_mean`` des Holzes.
-SCHUBMODUL = Materialkennwert("G", "G", N_PRO_MM2, "Schubmodul",
-                              {Baustoffart.BETON: "G_cm", Baustoffart.BAUSTAHL: "G_a",
-                               Baustoffart.HOLZ: "G_mean"})
+#: Fuer die Torsion, nur im Raum.
+SCHUBMODUL = Materialkennwert("G", "G", N_PRO_MM2, "Schubmodul", "schubmodul")
 
 
 def stoffkennwerte(kennwerte: Sequence[Materialkennwert]) -> Dict[Baustoffart, Dict[str, str]]:
-    """Je Art des Baustoffs, welche seiner Kennwerte ein Stab nimmt: ``{BETON: {"E": "E_cm"}}``."""
-    return {art: {k.kurzname: k.je_stoff[art] for k in kennwerte}
-            for art in kennwerte[0].je_stoff}
+    """Je Art eines Stabs, welche Kennwerte seines Baustoffs er nimmt: ``{BETON: {"E": …}}``."""
+    return {art: {k.kurzname: k.von(art) for k in kennwerte} for art in STABARTEN}
 
 
 #: Welche Kennwerte eines Baustoffs ein Stab in der Ebene aus ihm nimmt.
@@ -411,7 +412,7 @@ class Stabwerksrechnung(Rechenobjekt):
         je Material.
         """
         if m.stoff is not None:
-            return {k.kurzname: m.stoff.id_von(k.je_stoff[m.stoff.art])
+            return {k.kurzname: m.stoff.id_von(k.von(m.stoff.art))
                     for k in self.MATERIALKENNWERTE}
         if m.kennung not in self.materialwerte:
             ids = {}

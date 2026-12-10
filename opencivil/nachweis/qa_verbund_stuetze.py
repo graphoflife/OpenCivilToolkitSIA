@@ -35,12 +35,13 @@ from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
+from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoffart
 from opencivil.nachweis.lastfallnachweis import Lastfallnachweis, einwirkungstabelle
 from opencivil.nachweis.qa_stahl_stabilitaet import protokoll_abminderung, protokoll_omega
 from opencivil.nachweis.qa_verbund_kennzahlen import ANSATZ_14, NAME_14, REFERENZ_14, verbund_von
 from opencivil.nachweis.qa_verbund_werte import (
-    BETON_FAKTOR, MODUL, SPANNUNG, Verbundwerte, stoffbezuege,
+    BETON_FAKTOR, SPANNUNG, Verbundwerte, stoffbezuege,
 )
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.stahlbau import stabilitaet as st
@@ -96,7 +97,7 @@ class VerbundStuetzeQA(Lastfallnachweis):
                  kriechzahl: float) -> None:
         self.kriechzahl = kriechzahl
         self.verbund = verbund_von(analyse)
-        moduln = [g.stoff.bezug(MODUL[g.stoff.art]) for g in self.verbund.gruppen
+        moduln = [g.stoff.bezug(rollen(g.stoff.art).modul) for g in self.verbund.gruppen
                   if g.stoff.art is not Baustoffart.BAUSTAHL]
         super().__init__(analyse, faelle, bezuege=stoffbezuege(self.verbund) + moduln,
                          referenz=REFERENZ)
@@ -171,7 +172,7 @@ class _Querschnitt:
             zaehler[w.art] = zaehler.get(w.art, 0) + 1
             nummer = f",{zaehler[w.art]}" if je_art[w.art] > 1 else ""
             self.kuerzel[w.gruppe] = f"{_KUERZEL[w.art]}{nummer}"
-        self.E: Dict[int, Wert] = {w.gruppe: werte.wert(w.gruppe, MODUL[w.art])
+        self.E: Dict[int, Wert] = {w.gruppe: werte.wert(w.gruppe, rollen(w.art).modul)
                                    for w in s.werkstoffe}
         self.I: Dict[Tuple[int, str], Wert] = {
             (w.gruppe, a): self.z.wert(f"I_{a}_{w.gruppe}", rf"I_{{{self.kuerzel[w.gruppe]},{a}}}",

@@ -2,13 +2,18 @@
 opencivil/querschnitt/werkstoffe.py -- die Baustoffe eines Querschnitts als Werkstoffe der Interaktion.
 
 VERANTWORTUNG:
-Aus einem Baustoff und einer Rechenwahl wird hier der Werkstoff, mit dem die
-Interaktion rechnet (:func:`werkstoff`), und sein Gesetz schreibt sich mit
-seinen Werten in die Herleitung (:func:`gesetzwerte`,
-:func:`gesetz_protokollieren`) -- fuer den gezeichneten Querschnitt
-(:mod:`opencivil.querschnitt.analyse`), seine Spannungen und den Pfahl.
-Welche Kennwerte die Nachweise dafuer lesen, sagt :data:`KENNWERTE`. Bis
-2026-12-10 stand das in :mod:`opencivil.querschnitt.analyse`.
+Das Gesetz eines Baustoffs, die eine Stelle, die es baut: welcher Kennwert
+in welche Rolle des Gesetzes geht (:func:`kennwerte`) und das Gesetz daraus
+(:func:`stoffgesetz`) -- fuer den gezeichneten Querschnitt, die Lagen der Platte,
+die Spannglieder und die Linien der Seite. Aus einem Baustoff und einer
+Rechenwahl wird hier auch der Werkstoff, mit dem die Interaktion rechnet
+(:func:`werkstoff`), und sein Gesetz schreibt sich mit seinen Werten in die
+Herleitung (:func:`gesetzwerte`, :func:`gesetz_protokollieren`) -- fuer den
+gezeichneten Querschnitt (:mod:`opencivil.querschnitt.analyse`), seine
+Spannungen und den Pfahl. Welche Kennwerte die Nachweise dafuer lesen, sagt
+:data:`KENNWERTE`. Bis 2026-12-10 stand das in
+:mod:`opencivil.querschnitt.analyse`; bis 2026-12-11 bauten die Linien der
+Seite, die Lagen der Platte und die Spannglieder ihre Gesetze selbst.
 
 BAUSTAHL IN EINER DICKE:
 Ein Baustahl rechnet mit der Spalte von SIA 263:2013, Tabelle 1, die zur
@@ -25,18 +30,21 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Callable, Dict, Optional, Tuple
+from typing import Callable, Dict, Mapping, Optional, Tuple, TypeVar
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, kennung_aus
+from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.material.baustahl import DICK_AB
 from opencivil.querschnitt.gesetzwahl import Rechenwahl, Werkstoffsatz, betongesetz, holzgesetz
 from opencivil.querschnitt.interaktion import Werkstoff
 from opencivil.querschnitt.werkstoffgesetz import (
-    Baustahlgesetz, Gesetz, Profilblechgesetz, Stahlgesetz,
+    Baustahlgesetz, Gesetz, Profilblechgesetz, Spannstahlgesetz, Stahlgesetz,
 )
+
+T = TypeVar("T")
 
 #: Die Kennwerte, die die Nachweise eines Werkstoffs lesen -- je Art alle, die
 #: eine der Wahlen braucht. Das Rechenwerk rechnet sie ohnehin. Aus ``E_cm``
@@ -51,6 +59,69 @@ KENNWERTE = {
     Baustoffart.HOLZ: ("f_t_0_d", "f_c_0_d", "E_0_mean", "eps_cu"),
     Baustoffart.PROFILBLECH: ("f_yp", "f_ypd", "E_a", "eps_ud"),
 }
+
+
+def kennwerte(stoff: Baustoff, wahl: Rechenwahl) -> Dict[str, str]:
+    """
+    Je Rolle des Gesetzes eines Baustoffs
+    (:data:`~opencivil.querschnitt.werkstoffgesetz.Werte`) der Kurzname seines
+    Kennwerts -- die eine Stelle dafuer. Modul und Festigkeit sagen die Rollen
+    seiner Art (:class:`~opencivil.material.arten.Rollen`), die Festigkeit im
+    Wertesatz des Baustoffs; der Beton haengt am Modul der Wahl
+    (:attr:`~opencivil.querschnitt.gesetzwahl.Rechenwahl.modul`), ohne
+    Kriechen. Das Holz kennt keinen Wertesatz: SIA 265:2012 nennt nur
+    Bemessungswerte, in Faserrichtung (Tabellen 6 und 7); dazu die
+    Grenzstauchung des elastisch-plastischen
+    (:class:`~opencivil.querschnitt.werkstoffgesetz.HolzPlastisch`). Bis
+    2026-12-11 stand das je Art am Wertesatz und in der Rechenwahl.
+    """
+    art, r, satz = stoff.art, rollen(stoff.art), wahl.satz(stoff)
+    if art is Baustoffart.BETON:
+        return {"f_c": satz.festigkeit(art), "E_c": wahl.modul, "eps_c1d": "eps_c1d",
+                "eps_c2d": "eps_c2d"}
+    if art is Baustoffart.HOLZ:
+        return {"f_t": "f_t_0_d", "f_c": "f_c_0_d", "E": r.modul, "eps_cu": "eps_cu"}
+    if art is Baustoffart.SPANNSTAHL:
+        return {"f_p": satz.festigkeit(art), "E_p": r.modul, "eps_ud": "eps_ud"}
+    stahl = {"f_s": satz.festigkeit(art), "E_s": r.modul, "eps_ud": "eps_ud"}
+    if r.druckfestigkeit:
+        stahl["f_s_druck"] = satz.aus(r.druckfestigkeit)
+    return stahl
+
+
+def kennzahlen(stoff: Baustoff, wahl: Rechenwahl, wert: Callable[[str], T]) -> Dict[str, T]:
+    """
+    Je Rolle des Gesetzes, was ``wert`` zur Wert-ID ihres Kennwerts
+    (:func:`kennwerte`) liefert: die Zahl in SI fuer :func:`stoffgesetz`, einen
+    Wert fuer die Herleitung.
+    """
+    return {rolle: wert(stoff.id_von(k)) for rolle, k in kennwerte(stoff, wahl).items()}
+
+
+def stoffgesetz(stoff: Baustoff, werte: Mapping[str, float], wahl: Rechenwahl, *,
+                ungerissen: bool = False) -> Gesetz:
+    """
+    Das Gesetz eines Baustoffs aus den Zahlen seiner Rollen
+    (:func:`kennzahlen`), in SI. Der Beton nach seiner Rechenart, ``ungerissen``
+    linear (:func:`~opencivil.querschnitt.gesetzwahl.betongesetz`); das Holz,
+    wie die Wahl es sagt (:func:`~opencivil.querschnitt.gesetzwahl.holzgesetz`);
+    der Betonstahl bilinear, auf Zug und Druck getrennt begrenzt; Baustahl und
+    Profilblechstahl elastisch-plastisch, in Zug und Druck gleich; der
+    Spannstahl nach Figur 17 -- ein Spannglied haengt seine Vordehnung daran.
+    """
+    w = {rolle: abs(zahl) for rolle, zahl in werte.items()}
+    art = stoff.art
+    if art is Baustoffart.BETON:
+        return betongesetz(wahl, wahl.art_von(stoff), ungerissen=ungerissen, **w)
+    if art is Baustoffart.HOLZ:
+        return holzgesetz(wahl.holz_von(stoff), **w)
+    if art is Baustoffart.SPANNSTAHL:
+        return Spannstahlgesetz(E_p=w["E_p"], f_pd=w["f_p"], eps_ud=w["eps_ud"])
+    if art is Baustoffart.BETONSTAHL:
+        return Stahlgesetz(E_s=w["E_s"], f_yd=w["f_s"], f_yd_druck=w["f_s_druck"],
+                           eps_ud=w["eps_ud"])
+    klasse = {Baustoffart.BAUSTAHL: Baustahlgesetz, Baustoffart.PROFILBLECH: Profilblechgesetz}
+    return klasse[art].gleich(E_a=w["E_s"], f_yd=w["f_s"], eps_ud=w["eps_ud"])
 
 
 @dataclass(frozen=True)
@@ -101,66 +172,48 @@ def werkstoff(gruppe: Gruppe, wert: Callable[[str], float], wahl: Rechenwahl, *,
     baut, fuer den gezeichneten Querschnitt und den Pfahl. ``wert`` liefert
     zu einer Wert-ID die Zahl in SI.
 
-    Beton: das Gesetz seiner Rechenart, gebaut wie bei der Platte
-    (:func:`~opencivil.querschnitt.gesetzwahl.betongesetz`), der Beiwert der
-    Parabel also aus ``E_cm/(1+phi)`` -- oder, ``ungerissen``, linear in
-    Druck und Zug mit demselben Modul, aus derselben Stelle; gedrueckt bis
-    ``-eps_c2d`` samt Punkt C, verdraengt von den Staeben. Betonstahl: bilinear,
-    ``±eps_ud``. Baustahl: elastisch-plastisch, in Zug und Druck gleich,
-    ``±eps_ud``, in der Dicke seiner Gruppe. Holz: in Faserrichtung linear bis
-    zum Bruch oder, wie die Wahl es sagt, auf Druck elastisch-plastisch bis
-    ``-eps_cu`` (:func:`~opencivil.querschnitt.gesetzwahl.holzgesetz`). Der
-    Wertesatz bestimmt, wo die Plateaus liegen (``f_cd`` oder ``f_ck``,
-    ``f_yd`` oder ``f_yk``, beim Baustahl ``f_yd`` oder ``f_y``); Moduln und
-    Dehnungsgrenzen bleiben
-    (:class:`~opencivil.querschnitt.gesetzwahl.Werkstoffsatz`). Das Holz hat
-    keinen: SIA 265:2012 nennt nur Bemessungswerte. Welche Kennwerte ein
-    Gesetz nimmt, sagt :meth:`~opencivil.querschnitt.gesetzwahl.Rechenwahl.kennwerte`.
-    Jeder Werkstoff traegt das Wort seiner Art, fuer die Namen seiner Grenzen.
+    Das Gesetz kommt von :func:`stoffgesetz`: der Beton gedrueckt bis
+    ``-eps_c2d`` samt Punkt C, verdraengt von den Staeben; jeder Stahl bis
+    ``±eps_ud``, der Baustahl in der Dicke seiner Gruppe; das Holz bis zu
+    seiner Grenzstauchung und Zugdehnung. Der Wertesatz bestimmt, wo die
+    Plateaus liegen; Moduln und Dehnungsgrenzen bleiben
+    (:class:`~opencivil.querschnitt.gesetzwahl.Werkstoffsatz`). Jeder
+    Werkstoff ausser dem Betonstahl traegt das Wort seiner Art, fuer die
+    Namen seiner Grenzen -- ein Stab bleibt «Stahl».
 
     Bis 2026-10-16 baute die Spannung-Dehnung-Analyse ihre Werkstoffe
     selbst, und der Bruchzustand nahm den Beiwert der Parabel aus ``E_cd``.
     """
     stoff = gruppe.stoff
-    w = lambda k: abs(wert(stoff.id_von(k)))
-    satz = wahl.satz(stoff)
+    werte = {rolle: abs(zahl) for rolle, zahl in kennzahlen(stoff, wahl, wert).items()}
+    if gruppe.dick:
+        f_y, teiler = _streckgrenze_dick(stoff, wahl)
+        werte["f_s"] = abs(wert(stoff.id_von(f_y))) / (
+            abs(wert(stoff.id_von(teiler))) if teiler is not None else 1.0)
+    gesetz = stoffgesetz(stoff, werte, wahl, ungerissen=ungerissen)
     if stoff.art is Baustoffart.BETON:
-        eps_c1d, eps_c2d = w("eps_c1d"), w("eps_c2d")
-        gesetz = betongesetz(wahl, wahl.art_von(stoff), f_c=w(satz.beton), E_c=w(wahl.modul),
-                             eps_c1d=eps_c1d, eps_c2d=eps_c2d, ungerissen=ungerissen)
-        return Werkstoff(gruppe.name, gesetz, -eps_c2d, math.inf,
-                         c_punkt=(eps_c1d, eps_c2d), verdraengbar=True, wort=stoff.art.beschriftung)
-    k = wahl.kennwerte(stoff)
-    if stoff.art in (Baustoffart.BAUSTAHL, Baustoffart.PROFILBLECH):
-        art = Baustahlgesetz if stoff.art is Baustoffart.BAUSTAHL else Profilblechgesetz
-        f_yd = w(k["f_s"])
-        if gruppe.dick:
-            f_y, teiler = _streckgrenze_dick(stoff, wahl)
-            f_yd = w(f_y) / (w(teiler) if teiler is not None else 1.0)
-        gesetz = art.gleich(E_a=w(k["E_s"]), f_yd=f_yd, eps_ud=w(k["eps_ud"]))
-        return Werkstoff(gruppe.name, gesetz, -gesetz.eps_ud, gesetz.eps_ud,
+        return Werkstoff(gruppe.name, gesetz, -werte["eps_c2d"], math.inf,
+                         c_punkt=(werte["eps_c1d"], werte["eps_c2d"]), verdraengbar=True,
                          wort=stoff.art.beschriftung)
     if stoff.art is Baustoffart.HOLZ:
-        gesetz = holzgesetz(wahl.holz_von(stoff), E=w(k["E"]), f_t=w(k["f_t"]), f_c=w(k["f_c"]),
-                            eps_cu=w(k["eps_cu"]))
         return Werkstoff(gruppe.name, gesetz, -gesetz.grenzstauchung, gesetz.eps_t,
                          wort=stoff.art.beschriftung)
-    gesetz = Stahlgesetz(E_s=w("E_s"), f_yd=w(satz.stahl),
-                         f_yd_druck=w(satz.stahl_druck), eps_ud=w("eps_ud"))
-    return Werkstoff(gruppe.name, gesetz, -gesetz.eps_ud, gesetz.eps_ud)
+    if stoff.art is Baustoffart.BETONSTAHL:
+        return Werkstoff(gruppe.name, gesetz, -gesetz.eps_ud, gesetz.eps_ud)
+    return Werkstoff(gruppe.name, gesetz, -gesetz.eps_ud, gesetz.eps_ud,
+                     wort=stoff.art.beschriftung)
 
 
 def gesetzwerte(p: Protokoll, wert: Callable[[str], Wert], gruppe: Gruppe, wahl: Rechenwahl,
                 basis: str) -> Dict[str, Wert]:
     """
-    Je Rolle des Gesetzes einer Gruppe ihr Wert
-    (:meth:`~opencivil.querschnitt.gesetzwahl.Rechenwahl.kennwerte`) --
+    Je Rolle des Gesetzes einer Gruppe ihr Wert (:func:`kennzahlen`) --
     ``wert`` liefert ihn zu einer Wert-ID. Beim Baustahl ueber 40 mm die
     Streckgrenze der rechten Spalte, als Bemessungswert vorher in ``p``
     hergeleitet, unter ``basis``.
     """
     stoff = gruppe.stoff
-    werte = {rolle: wert(stoff.id_von(k)) for rolle, k in wahl.kennwerte(stoff).items()}
+    werte = kennzahlen(stoff, wahl, wert)
     if not gruppe.dick:
         return werte
     kurz, teiler = _streckgrenze_dick(stoff, wahl)

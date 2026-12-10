@@ -1,5 +1,5 @@
 ---
-erzeugt: b49a3001963d
+erzeugt: b7e9a5e456e4
 art: modul
 tags: [modul]
 ---
@@ -9,13 +9,18 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Aus einem Baustoff und einer Rechenwahl wird hier der Werkstoff, mit dem die
-Interaktion rechnet ([[opencivil.querschnitt.werkstoffe#werkstoff|werkstoff]]), und sein Gesetz schreibt sich mit
-seinen Werten in die Herleitung ([[opencivil.querschnitt.werkstoffe#gesetzwerte|gesetzwerte]],
-[[opencivil.querschnitt.werkstoffe#gesetz_protokollieren|gesetz_protokollieren]]) – fuer den gezeichneten Querschnitt
-([[opencivil.querschnitt.analyse]]), seine Spannungen und den Pfahl.
-Welche Kennwerte die Nachweise dafuer lesen, sagt [[opencivil.querschnitt.werkstoffe#Konstanten|KENNWERTE]]. Bis
-2026-12-10 stand das in [[opencivil.querschnitt.analyse]].
+Das Gesetz eines Baustoffs, die eine Stelle, die es baut: welcher Kennwert
+in welche Rolle des Gesetzes geht ([[opencivil.querschnitt.werkstoffe#kennwerte|kennwerte]]) und das Gesetz daraus
+([[opencivil.querschnitt.werkstoffe#stoffgesetz|stoffgesetz]]) – fuer den gezeichneten Querschnitt, die Lagen der Platte,
+die Spannglieder und die Linien der Seite. Aus einem Baustoff und einer
+Rechenwahl wird hier auch der Werkstoff, mit dem die Interaktion rechnet
+([[opencivil.querschnitt.werkstoffe#werkstoff|werkstoff]]), und sein Gesetz schreibt sich mit seinen Werten in die
+Herleitung ([[opencivil.querschnitt.werkstoffe#gesetzwerte|gesetzwerte]], [[opencivil.querschnitt.werkstoffe#gesetz_protokollieren|gesetz_protokollieren]]) – fuer den
+gezeichneten Querschnitt ([[opencivil.querschnitt.analyse]]), seine
+Spannungen und den Pfahl. Welche Kennwerte die Nachweise dafuer lesen, sagt
+[[opencivil.querschnitt.werkstoffe#Konstanten|KENNWERTE]]. Bis 2026-12-10 stand das in
+[[opencivil.querschnitt.analyse]]; bis 2026-12-11 bauten die Linien der
+Seite, die Lagen der Platte und die Spannglieder ihre Gesetze selbst.
 
 
 ## BAUSTAHL IN EINER DICKE
@@ -30,6 +35,48 @@ Stahlbau desselben Querschnitts mit `f_y^{t>40}`. Die Grenzdehnung bleibt
 die des Materials, aus `f_y` (nach Vorgabe, nicht nachgeschlagen).
 
 ## Inhalt
+
+### kennwerte
+
+```python
+def kennwerte(stoff: Baustoff, wahl: Rechenwahl) -> Dict[str, str]
+```
+
+Je Rolle des Gesetzes eines Baustoffs
+([[opencivil.querschnitt.werkstoffgesetz#Konstanten|Werte]]) der Kurzname seines
+Kennwerts – die eine Stelle dafuer. Modul und Festigkeit sagen die Rollen
+seiner Art ([[opencivil.material.arten#Rollen|Rollen]]), die Festigkeit im
+Wertesatz des Baustoffs; der Beton haengt am Modul der Wahl
+([[opencivil.querschnitt.gesetzwahl#Rechenwahl|modul]]), ohne
+Kriechen. Das Holz kennt keinen Wertesatz: SIA 265:2012 nennt nur
+Bemessungswerte, in Faserrichtung (Tabellen 6 und 7); dazu die
+Grenzstauchung des elastisch-plastischen
+([[opencivil.querschnitt.werkstoffgesetz#HolzPlastisch|HolzPlastisch]]). Bis
+2026-12-11 stand das je Art am Wertesatz und in der Rechenwahl.
+
+### kennzahlen
+
+```python
+def kennzahlen(stoff: Baustoff, wahl: Rechenwahl, wert: Callable[[str], T]) -> Dict[str, T]
+```
+
+Je Rolle des Gesetzes, was `wert` zur Wert-ID ihres Kennwerts
+([[opencivil.querschnitt.werkstoffe#kennwerte|kennwerte]]) liefert: die Zahl in SI fuer [[opencivil.querschnitt.werkstoffe#stoffgesetz|stoffgesetz]], einen
+Wert fuer die Herleitung.
+
+### stoffgesetz
+
+```python
+def stoffgesetz(stoff: Baustoff, werte: Mapping[str, float], wahl: Rechenwahl, *, ungerissen: bool=False) -> Gesetz
+```
+
+Das Gesetz eines Baustoffs aus den Zahlen seiner Rollen
+([[opencivil.querschnitt.werkstoffe#kennzahlen|kennzahlen]]), in SI. Der Beton nach seiner Rechenart, `ungerissen`
+linear ([[opencivil.querschnitt.gesetzwahl#betongesetz|betongesetz]]); das Holz,
+wie die Wahl es sagt ([[opencivil.querschnitt.gesetzwahl#holzgesetz|holzgesetz]]);
+der Betonstahl bilinear, auf Zug und Druck getrennt begrenzt; Baustahl und
+Profilblechstahl elastisch-plastisch, in Zug und Druck gleich; der
+Spannstahl nach Figur 17 – ein Spannglied haengt seine Vordehnung daran.
 
 ### Gruppe
 
@@ -99,22 +146,14 @@ Ein Baustoff als Werkstoff der Interaktion – die eine Stelle, die ihn
 baut, fuer den gezeichneten Querschnitt und den Pfahl. `wert` liefert
 zu einer Wert-ID die Zahl in SI.
 
-Beton: das Gesetz seiner Rechenart, gebaut wie bei der Platte
-([[opencivil.querschnitt.gesetzwahl#betongesetz|betongesetz]]), der Beiwert der
-Parabel also aus `E_cm/(1+phi)` – oder, `ungerissen`, linear in
-Druck und Zug mit demselben Modul, aus derselben Stelle; gedrueckt bis
-`-eps_c2d` samt Punkt C, verdraengt von den Staeben. Betonstahl: bilinear,
-`±eps_ud`. Baustahl: elastisch-plastisch, in Zug und Druck gleich,
-`±eps_ud`, in der Dicke seiner Gruppe. Holz: in Faserrichtung linear bis
-zum Bruch oder, wie die Wahl es sagt, auf Druck elastisch-plastisch bis
-`-eps_cu` ([[opencivil.querschnitt.gesetzwahl#holzgesetz|holzgesetz]]). Der
-Wertesatz bestimmt, wo die Plateaus liegen (`f_cd` oder `f_ck`,
-`f_yd` oder `f_yk`, beim Baustahl `f_yd` oder `f_y`); Moduln und
-Dehnungsgrenzen bleiben
-([[opencivil.querschnitt.gesetzwahl#Werkstoffsatz|Werkstoffsatz]]). Das Holz hat
-keinen: SIA 265:2012 nennt nur Bemessungswerte. Welche Kennwerte ein
-Gesetz nimmt, sagt [[opencivil.querschnitt.gesetzwahl#Rechenwahl.kennwerte|kennwerte]].
-Jeder Werkstoff traegt das Wort seiner Art, fuer die Namen seiner Grenzen.
+Das Gesetz kommt von [[opencivil.querschnitt.werkstoffe#stoffgesetz|stoffgesetz]]: der Beton gedrueckt bis
+`-eps_c2d` samt Punkt C, verdraengt von den Staeben; jeder Stahl bis
+`±eps_ud`, der Baustahl in der Dicke seiner Gruppe; das Holz bis zu
+seiner Grenzstauchung und Zugdehnung. Der Wertesatz bestimmt, wo die
+Plateaus liegen; Moduln und Dehnungsgrenzen bleiben
+([[opencivil.querschnitt.gesetzwahl#Werkstoffsatz|Werkstoffsatz]]). Jeder
+Werkstoff ausser dem Betonstahl traegt das Wort seiner Art, fuer die
+Namen seiner Grenzen – ein Stab bleibt «Stahl».
 
 Bis 2026-10-16 baute die Spannung-Dehnung-Analyse ihre Werkstoffe
 selbst, und der Bruchzustand nahm den Beiwert der Parabel aus `E_cd`.
@@ -125,8 +164,7 @@ selbst, und der Bruchzustand nahm den Beiwert der Parabel aus `E_cd`.
 def gesetzwerte(p: Protokoll, wert: Callable[[str], Wert], gruppe: Gruppe, wahl: Rechenwahl, basis: str) -> Dict[str, Wert]
 ```
 
-Je Rolle des Gesetzes einer Gruppe ihr Wert
-([[opencivil.querschnitt.gesetzwahl#Rechenwahl.kennwerte|kennwerte]]) –
+Je Rolle des Gesetzes einer Gruppe ihr Wert ([[opencivil.querschnitt.werkstoffe#kennzahlen|kennzahlen]]) –
 `wert` liefert ihn zu einer Wert-ID. Beim Baustahl ueber 40 mm die
 Streckgrenze der rechten Spalte, als Bemessungswert vorher in `p`
 hergeleitet, unter `basis`.
@@ -144,6 +182,7 @@ es gebaut ist ([[opencivil.querschnitt.werkstoffe#werkstoff|werkstoff]], [[openc
 
 ## Konstanten
 
+- `T = TypeVar('T')`
 - `KENNWERTE = {Baustoffart.BETON: ('f_ck', 'f_cd', 'eps_c1d', 'eps_c2d', 'f_ctm', '…` – Die Kennwerte, die die Nachweise eines Werkstoffs lesen – je Art alle, die eine der Wahlen braucht. Das Rechenwerk rechnet sie ohnehin. Aus `E_cm` entsteht der Beiwert der Parabel, wie bei der Platte, beim Knicken aus `E_cd`; der Gebrauchszustand rechnet mit `E_cm/(1+phi)`. Der Baustahl liest dazu, was ein Teil ueber 40 mm braucht ([[opencivil.querschnitt.werkstoffe#Gruppe|Gruppe]]).
 
 ## Braucht
@@ -151,6 +190,7 @@ es gebaut ist ([[opencivil.querschnitt.werkstoffe#werkstoff|werkstoff]], [[openc
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
+- [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.baustahl]]
 - [[opencivil.querschnitt.gesetzwahl]]
@@ -164,6 +204,8 @@ es gebaut ist ([[opencivil.querschnitt.werkstoffe#werkstoff|werkstoff]], [[openc
 - [[opencivil.pfahl.innen_quer]]
 - [[opencivil.pfahl.quer]]
 - [[opencivil.querschnitt.analyse]]
+- [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.spannungsanalyse.rissfrei]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.verbund.querschnitt]]
+- [[opencivil.web.werkstoffkurven]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: d77fdee1bf0c
+erzeugt: a6adb428a4e7
 art: modul
 tags: [modul]
 ---
@@ -38,7 +38,7 @@ def _satztitel() -> Dict[str, str]
 Je Art mit Wertesatz der Titel seines Schalters, mit den Zeichen ihrer
 Festigkeit: «Bemessungswert f_cd oder charakteristischer f_ck». Holz und
 Fluessigkeit stehen nicht da – sie haben keinen Satz
-([[opencivil.material.arten#Materialart|mit_satz]]), und so haben
+([[opencivil.material.arten#Materialart.mit_satz|mit_satz]]), und so haben
 sie keinen Schalter. Bis 2026-11-26 standen zwei Titel in der
 Oberflaeche, und jeder Stahl hiess «f_yd oder f_yk», auch der Baustahl
 und der Spannstahl.

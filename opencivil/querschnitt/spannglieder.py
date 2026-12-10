@@ -96,6 +96,7 @@ from opencivil.querschnitt.bewehrungselemente import (
     MM, Bewehrungselement, Flaechen, Verdraengt, quadrate,
 )
 from opencivil.querschnitt.interaktion import Bewehrung, Werkstoff
+from opencivil.querschnitt.werkstoffe import kennwerte, kennzahlen, stoffgesetz
 from opencivil.querschnitt.werkstoffgesetz import (
     RUNDUNG, Gesetz, Spannstahlgesetz, Werte, _gebaut,
 )
@@ -667,9 +668,8 @@ class Spannglieder(Prozedur):
                 heraus.append(Werkstoff(g.name, FesteSpannung(sigma=sigma if vordehnung else 0.0),
                                         -math.inf, math.inf, grenzname=g.name))
                 continue
-            w = lambda k, s=g.stahl: abs(wert(s.id_von(k)))
-            stahl = Spannstahlgesetz(E_p=w(g.art.modul),
-                                     f_pd=w(wahl.satz(g.stahl).spannstahl), eps_ud=w("eps_ud"))
+            stahl = stoffgesetz(g.stahl, {**kennzahlen(g.stahl, wahl, wert),
+                                          "E_p": wert(g.stahl.id_von(g.art.modul))}, wahl)
             eps_p = wert(self.d[g.kennung]["eps_p"].id)
             gesetz = (VorgedehnterSpannstahl(stahl=stahl, eps_p=eps_p) if vordehnung
                       else Restfestigkeit(stahl=stahl, eps_p=eps_p, sigma_pinf=sigma))
@@ -686,8 +686,7 @@ class Spannglieder(Prozedur):
         """
         for g, w in zip(self.glieder, werkstoffe):
             stoff = g.stahl
-            kurz = {"f_p": wahl.satz(stoff).spannstahl, "E_p": g.art.modul,
-                    "eps_ud": "eps_ud"}
+            kurz = {**kennwerte(stoff, wahl), "E_p": g.art.modul}
             werte = {rolle: e[stoff.eingabename(k)] for rolle, k in kurz.items()}
             werte.update({rolle: e[f"{rolle}__{g.kennung}"] for rolle in ("eps_p", "sigma_pinf")})
             w.gesetz.protokoll(p, {r: werte[r] for r in w.gesetz.ROLLEN}, titel=titel(g),

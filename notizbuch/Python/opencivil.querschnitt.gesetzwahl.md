@@ -1,5 +1,5 @@
 ---
-erzeugt: 395b0bb32cec
+erzeugt: 5a18fc43e0de
 art: modul
 tags: [modul]
 ---
@@ -128,23 +128,25 @@ def widerstandsindex(self) -> str
 
 Der Index an einem Widerstand: `M_{Rd}` oder `M_{Rk}`.
 
-#### Werkstoffsatz.stahl_druck
+#### Werkstoffsatz.aus
 
 ```python
-@property
-def stahl_druck(self) -> str
+def aus(self, paar: Sequence[str]) -> str
 ```
 
-Kurzname der Stahlfestigkeit auf Druck – dort beginnt das Plateau.
+Aus einem Paar – Bemessungswert, charakteristischer – der dieses Satzes.
 
-#### Werkstoffsatz.stahl
+#### Werkstoffsatz.festigkeit
 
 ```python
-@property
-def stahl(self) -> str
+def festigkeit(self, art: Baustoffart) -> str
 ```
 
-Kurzname der Stahlfestigkeit – dort beginnt das Fliessplateau.
+Der Kurzname der Festigkeit, an der das Plateau eines Baustoffs dieser
+Art liegt – `f_cd` oder `f_ck` beim Beton, `f_yd` oder `f_y`
+beim Baustahl, `f_pd` oder `f_p01k` beim Spannstahl
+([[opencivil.material.arten#Rollen|festigkeit]]). Bis 2026-12-11
+stand je Art ein eigenes Merkmal hier.
 
 #### Werkstoffsatz.beton
 
@@ -153,7 +155,25 @@ Kurzname der Stahlfestigkeit – dort beginnt das Fliessplateau.
 def beton(self) -> str
 ```
 
-Kurzname der Betonfestigkeit – dort endet der Anstieg im Druck.
+Die des Betons ([[opencivil.querschnitt.gesetzwahl#Werkstoffsatz.festigkeit|festigkeit]]) – dort endet der Anstieg im Druck.
+
+#### Werkstoffsatz.stahl
+
+```python
+@property
+def stahl(self) -> str
+```
+
+Die des Betonstahls ([[opencivil.querschnitt.gesetzwahl#Werkstoffsatz.festigkeit|festigkeit]]) – dort beginnt das Fliessplateau.
+
+#### Werkstoffsatz.stahl_druck
+
+```python
+@property
+def stahl_druck(self) -> str
+```
+
+Die des Betonstahls auf Druck – dort beginnt das Plateau.
 
 #### Werkstoffsatz.stahl_zeichen
 
@@ -164,15 +184,6 @@ def stahl_zeichen(self) -> str
 
 Das Formelzeichen dazu, fuer die Herleitung – `f_{yd}`.
 
-#### Werkstoffsatz.stahl_druck_zeichen
-
-```python
-@property
-def stahl_druck_zeichen(self) -> str
-```
-
-Das Zeichen des Plateaus auf Druck – `f_{yd}^{-}`.
-
 #### Werkstoffsatz.beton_zeichen
 
 ```python
@@ -181,96 +192,6 @@ def beton_zeichen(self) -> str
 ```
 
 Das Formelzeichen dazu, fuer die Herleitung – `f_{cd}`.
-
-#### Werkstoffsatz.betonkennwerte
-
-```python
-@property
-def betonkennwerte(self) -> Dict[str, str]
-```
-
-Je Rolle eines Betongesetzes
-([[opencivil.querschnitt.werkstoffgesetz#Konstanten|Werte]]) der Kurzname
-seines Kennwerts in diesem Satz – `E_c` als `E_cm`, ohne Kriechen.
-
-#### Werkstoffsatz.stahlkennwerte
-
-```python
-@property
-def stahlkennwerte(self) -> Dict[str, str]
-```
-
-Dasselbe fuer ein Stahlgesetz.
-
-#### Werkstoffsatz.baustahl
-
-```python
-@property
-def baustahl(self) -> str
-```
-
-Kurzname der Streckgrenze des Baustahls – dort beginnt sein Plateau:
-`f_yd = f_y/γ_M1` oder `f_y` (SIA 263:2013, 4.1.1).
-
-#### Werkstoffsatz.baustahlkennwerte
-
-```python
-@property
-def baustahlkennwerte(self) -> Dict[str, str]
-```
-
-Dasselbe fuer das Gesetz des Baustahls, in Zug und Druck dieselbe Streckgrenze.
-
-#### Werkstoffsatz.profilblech
-
-```python
-@property
-def profilblech(self) -> str
-```
-
-Kurzname der Streckgrenze des Profilblechstahls – dort beginnt sein
-Plateau: `f_ypd = f_yp/γ_ap` oder `f_yp` (SIA 264:2014, 4.1.3).
-
-#### Werkstoffsatz.profilblechkennwerte
-
-```python
-@property
-def profilblechkennwerte(self) -> Dict[str, str]
-```
-
-Dasselbe fuer das Gesetz des Profilblechstahls – wie beim Baustahl.
-
-#### Werkstoffsatz.spannstahl
-
-```python
-@property
-def spannstahl(self) -> str
-```
-
-Kurzname der Fliessgrenze des Spannstahls – dort beginnt sein Plateau:
-`f_pd` oder `f_p01k` (SIA 262:2025, Figur 17).
-
-#### Werkstoffsatz.festigkeit
-
-```python
-def festigkeit(self, art: Baustoffart) -> str
-```
-
-Der Kurzname der Festigkeit, deren Plateau dieser Satz waehlt, je Art
-des Baustoffs – `f_cd` oder `f_ck` beim Beton, `f_yd` oder
-`f_y` beim Baustahl. Das Holz hat keinen Satz ([[opencivil.querschnitt.gesetzwahl#Konstanten|HOLZKENNWERTE]]);
-fuer den Titel des Schalters ([[opencivil.web.api]], `satztitel`).
-
-#### Werkstoffsatz.spannstahlkennwerte
-
-```python
-@property
-def spannstahlkennwerte(self) -> Dict[str, str]
-```
-
-Dasselbe fuer das Gesetz des Spannstahls, mit dem Modul der Draehte und
-Staebe – ein Spannglied aus Litzen nimmt seinen eigenen
-([[opencivil.querschnitt.spannglieder]]).
 
 ### Holzrechnung
 
@@ -596,27 +517,6 @@ einem Beton immer, in der Platte etwa. Rechnen mehrere Betone
 verschieden, gibt es die eine nicht: dann fragt man je Beton
 ([[opencivil.querschnitt.gesetzwahl#Rechenwahl.art_von|art_von]]), und hier zu fragen ist ein Fehler im Programm.
 
-#### Rechenwahl.betonkennwerte
-
-```python
-def betonkennwerte(self, beton) -> Dict[str, str]
-```
-
-Die Kennwerte des Betongesetzes ([[opencivil.querschnitt.gesetzwahl#Werkstoffsatz.betonkennwerte|Werkstoffsatz.betonkennwerte]])
-dieses Betons, mit dem Modul der Wahl.
-
-#### Rechenwahl.kennwerte
-
-```python
-def kennwerte(self, stoff) -> Dict[str, str]
-```
-
-Je Rolle des Gesetzes eines Baustoffs der Kurzname seines Kennwerts –
-nach der Art des Baustoffs, die eine Stelle dafuer: Beton
-([[opencivil.querschnitt.gesetzwahl#Rechenwahl.betonkennwerte|betonkennwerte]]), Betonstahl, Spannstahl, Baustahl und Holz.
-Das Holz kennt keinen Wertesatz: SIA 265:2012 nennt nur
-Bemessungswerte ([[opencivil.querschnitt.gesetzwahl#Konstanten|HOLZKENNWERTE]]).
-
 #### Rechenwahl.index
 
 ```python
@@ -704,12 +604,12 @@ der Wahl ([[opencivil.querschnitt.gesetzwahl#Rechenwahl|Rechenwahl.modul]]), ohn
 
 ## Konstanten
 
-- `HOLZKENNWERTE = {'f_t': 'f_t_0_d', 'f_c': 'f_c_0_d', 'E': 'E_0_mean', 'eps_cu': 'eps_…` – Je Rolle der Gesetze des Holzes der Kurzname seines Kennwerts – die Bemessungswerte in Faserrichtung und der mittlere Modul (SIA 265:2012, Tabellen 6 und 7), dazu die Grenzstauchung des elastisch-plastischen ([[opencivil.querschnitt.werkstoffgesetz#HolzPlastisch|HolzPlastisch]]).
 - `REFERENZ_KRIECHEN = 'SIA 262:2025, 3.1.2.6.1, (12)'` – Die Kriechdehnung ist `phi` mal die elastische; zusammen `(1 + phi)` mal, und daraus folgt der wirksame Modul.
 
 ## Braucht
 
 - [[opencivil.core.wahl]]
+- [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
 
@@ -749,3 +649,4 @@ der Wahl ([[opencivil.querschnitt.gesetzwahl#Rechenwahl|Rechenwahl.modul]]), ohn
 - [[opencivil.spannungsanalyse.rissfrei]]
 - [[opencivil.spannungsanalyse.schnitt]]
 - [[opencivil.web.api]]
+- [[opencivil.web.werkstoffkurven]]

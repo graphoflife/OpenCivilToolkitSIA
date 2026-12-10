@@ -1,5 +1,5 @@
 ---
-erzeugt: 3bf192524c45
+erzeugt: b14bed0a7ead
 art: modul
 tags: [modul]
 ---
@@ -10,10 +10,11 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Was der Reiter «Diagramme» unter «Werkstoffgesetze» zeichnet: je Material
-seine Linie, aus denselben Gesetzen, mit denen der Querschnitt rechnet
-([[opencivil.querschnitt.werkstoffgesetz]]), in ‰ und N/mm². Welche Art
-welche Linie hat, steht in [[opencivil.web.werkstoffkurven#Konstanten|KURVEN]] – eine neue Materialart ohne
-Linie faellt im Test auf, nicht erst beim Rechnen.
+seine Linie, aus denselben Gesetzen, mit denen der Querschnitt rechnet –
+gebaut an derselben Stelle ([[opencivil.querschnitt.werkstoffe#stoffgesetz|stoffgesetz]]),
+in ‰ und N/mm². Welche Art welche Linie hat, steht in [[opencivil.web.werkstoffkurven#Konstanten|KURVEN]] – eine
+neue Materialart ohne Linie faellt im Test auf, nicht erst beim Rechnen. Bis
+2026-12-11 baute jede Linie ihr Gesetz aus Kennwerten, die sie selbst nannte.
 
 Bis 2026-11-26 stand das in [[opencivil.web.diagrammdaten]], das damit
 an tausend Zeilen kam.
@@ -45,10 +46,19 @@ das Bild nicht zeigt – beim Spannstahl der flachere Anstieg der Litzen –,
 und eine `zweite` Linie, die ein Schalter zeigt: beim Beton den
 Spannungsblock, beim Holz den Druck elastisch-plastisch.
 
+### _gesetz
+
+```python
+def _gesetz(stoff: Baustoff, wert: Kennwert, wahl: Rechenwahl=LINIE) -> Optional[Gesetz]
+```
+
+Das Gesetz eines Materials, wie der Querschnitt es baut – `None`,
+solange einer seiner Kennwerte fehlt: dann hat es noch keine Linie.
+
 ### _betonkurve
 
 ```python
-def _betonkurve(wert, sorte: str, schritte: int=80) -> Optional[dict]
+def _betonkurve(stoff: Baustoff, wert: Kennwert, schritte: int=80) -> Optional[dict]
 ```
 
 Parabel-Rechteck-Beziehung, von null bis zur Bruchdehnung – mit
@@ -58,7 +68,7 @@ Beiwert aus `E_cm` ([[opencivil.querschnitt.werkstoffgesetz#Betongesetz.mit_modu
 ### _spannungsblock
 
 ```python
-def _spannungsblock(f_cd: float, eps_c2d: float) -> dict
+def _spannungsblock(stoff: Baustoff, wert: Kennwert) -> dict
 ```
 
 Der vereinfachte, rechteckige Spannungsverlauf.
@@ -69,44 +79,23 @@ Handrechnung zugrunde liegt – dort als Druckzone der Hoehe `0.85 x`.
 Beide Bilder gehoeren zusammen, und genau deshalb steht die Stufe hier neben
 der Parabel: man sieht, was man aufgibt, wenn man von Hand rechnet.
 
-### _stahlkurve
-
-```python
-def _stahlkurve(wert, sorte: str) -> Optional[dict]
-```
-
-Betonstahl: bilinear, auf Zug und Druck getrennt begrenzt.
-
-### _baustahlkurve
-
-```python
-def _baustahlkurve(wert, sorte: str) -> Optional[dict]
-```
-
-Baustahl: elastisch – ideal plastisch, in Zug und Druck gleich, mit `f_yd = f_y / gamma_M1`.
-
-### _profilblechkurve
-
-```python
-def _profilblechkurve(wert, sorte: str) -> Optional[dict]
-```
-
-Profilblechstahl: wie der Baustahl, mit `f_ypd = f_yp / gamma_ap`.
-
 ### _knickkurve
 
 ```python
-def _knickkurve(gesetz: Stahlgesetz, titel: str, fliessen: str='ε_yd') -> dict
+def _knickkurve(stoff: Baustoff, wert: Kennwert, *, titel: str, fliessen: str='ε_yd') -> Optional[dict]
 ```
 
-Eine Linie ohne Verfestigung, aus ihrem Gesetz. Fuenf Eckpunkte genuegen
-– dazwischen ist sie gerade, und mehr Punkte wuerden nur vortaeuschen,
-dass etwas gekruemmt waere.
+Eine Linie ohne Verfestigung, aus ihrem Gesetz: der Betonstahl bilinear,
+auf Zug und Druck getrennt begrenzt; Baustahl und Profilblechstahl
+elastisch – ideal plastisch, in Zug und Druck gleich, mit
+`f_yd = f_y / gamma_M1` und `f_ypd = f_yp / gamma_ap`. Fuenf
+Eckpunkte genuegen – dazwischen ist sie gerade, und mehr Punkte wuerden
+nur vortaeuschen, dass etwas gekruemmt waere.
 
 ### _spannstahlkurve
 
 ```python
-def _spannstahlkurve(wert, sorte: str) -> Optional[dict]
+def _spannstahlkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]
 ```
 
 Spannstahl: Figur 17, nur auf Zug – mit dem Modul der Draehte und
@@ -116,7 +105,7 @@ sie flacher ansteigen (195 statt 200 GPa) und wo sie zu fliessen beginnen.
 ### _holzkurve
 
 ```python
-def _holzkurve(wert, sorte: str) -> Optional[dict]
+def _holzkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]
 ```
 
 Holz: linear bis zum Bruch, auf Zug wie auf Druck (SIA 265:2012,
@@ -126,7 +115,11 @@ bis zur Grenzstauchung nach Vorgabe.
 
 ## Konstanten
 
-- `KURVEN = {Baustoffart.BETON: _betonkurve, Baustoffart.BETONSTAHL: _stahlkurve,…` – Je Materialart ihre Spannung-Dehnung-Linie, aus den Kennwerten einer Loesung – wo es eines gibt, ein Gesetz des Querschnitts – und der Sorte: beim Spannstahl sagt sie, ob es Litzen gibt. Eine Fluessigkeit traegt nichts und hat keine; ein Mauerwerk auch nicht – SIA 266:2015 nennt fuer seine Nachweise keine Linie.
+- `LINIE = Rechenwahl(arten=Rechenarten.alle(Rechenart.PARABEL))` – Womit die Linien rechnen: mit Bemessungswerten, der Beton als Parabel ohne Kriechen, das Holz linear – dazu je eine zweite Linie: der Beton als Spannungsblock, das Holz auf Druck elastisch-plastisch.
+- `BLOCK = Rechenwahl(arten=Rechenarten.alle(Rechenart.BLOCK))`
+- `PLASTISCH = Rechenwahl(holz=Holzrechnungen.alle(Holzrechnung.PLASTISCH))`
+- `Kennwert = Callable[[str], Optional[float]]` – Der Wert eines Kennwerts in SI – `None`, wo die Loesung ihn nicht hat.
+- `KURVEN = {Baustoffart.BETON: _betonkurve, Baustoffart.BETONSTAHL: partial(_kni…` – Je Materialart ihre Spannung-Dehnung-Linie, aus dem Material und den Kennwerten einer Loesung: wo es eines gibt, ein Gesetz des Querschnitts. Beim Spannstahl sagt die Sorte, ob es Litzen gibt. Eine Fluessigkeit traegt nichts und hat keine; ein Mauerwerk auch nicht – SIA 266:2015 nennt fuer seine Nachweise keine Linie.
 
 ## Braucht
 
@@ -135,6 +128,8 @@ bis zur Grenzstauchung nach Vorgabe.
 - [[opencivil.material.basis]]
 - [[opencivil.material.spannstahl]]
 - [[opencivil.projekt]]
+- [[opencivil.querschnitt.gesetzwahl]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
 - [[opencivil.web.anzeige]]
 

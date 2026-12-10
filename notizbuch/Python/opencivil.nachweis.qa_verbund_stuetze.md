@@ -1,5 +1,5 @@
 ---
-erzeugt: ec1d4d469a63
+erzeugt: 1a9650c0f423
 art: modul
 tags: [modul]
 ---
@@ -181,6 +181,7 @@ def _zweiachsig(self, teile: Dict[str, Tuple[Wert, Wert, Wert]]) -> None
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
+- [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl_stabilitaet]]

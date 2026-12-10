@@ -1,5 +1,5 @@
 ---
-erzeugt: 2648e9626ac0
+erzeugt: e8839ef2a229
 art: modul
 tags: [modul]
 ---
@@ -81,15 +81,24 @@ mit Meldung und keine Ausnahme: der Rest des Projekts rechnet weiter.
 class Materialkennwert
 ```
 
-Ein Kennwert, den ein Stab von seinem Material nimmt: je Art des
-Baustoffs, welcher es ist, und wie er bei einem eigenen Material von
-Hand heisst – `kurzname` ist auch sein Feld dort.
+Ein Kennwert, den ein Stab von seinem Material nimmt: welche Rolle er
+spielt ([[opencivil.material.arten#Rollen|Rollen]]), und wie er bei einem
+eigenen Material von Hand heisst – `kurzname` ist auch sein Feld dort.
+Bis 2026-12-11 stand hier je Art, welcher Kennwert es ist.
 
 - `kurzname: str`
 - `symbol: str`
 - `einheit: Einheit`
 - `beschreibung: str`
-- `je_stoff: Mapping[Baustoffart, str]`
+- `rolle: str` – Das Feld der Rollen: `modul`, `dichte` oder `schubmodul`.
+
+#### Materialkennwert.von
+
+```python
+def von(self, art: Baustoffart) -> str
+```
+
+Der Kurzname des Kennwerts bei einem Baustoff der Art: `E_cm` beim Beton.
 
 ### stoffkennwerte
 
@@ -97,7 +106,7 @@ Hand heisst – `kurzname` ist auch sein Feld dort.
 def stoffkennwerte(kennwerte: Sequence[Materialkennwert]) -> Dict[Baustoffart, Dict[str, str]]
 ```
 
-Je Art des Baustoffs, welche seiner Kennwerte ein Stab nimmt: `{BETON: {"E": "E_cm"}}`.
+Je Art eines Stabs, welche Kennwerte seines Baustoffs er nimmt: `{BETON: {"E": …}}`.
 
 ### Steifigkeitsformel
 
@@ -391,9 +400,10 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 
 ## Konstanten
 
-- `E_MODUL = Materialkennwert('E', 'E', N_PRO_MM2, 'E-Modul', {Baustoffart.BETON: …` – Beim Beton `E_cm` – die Analyse rechnet in der Regel ungerissen (SIA 262:2025, 4.1.4.1.3), mit dem Mittelwert –, beim Baustahl `E_a`, beim Holz der Mittelwert in Faserrichtung (SIA 265:2012, 2.1.5).
-- `DICHTE = Materialkennwert('rho', '\\rho', KG_PRO_M3, 'Dichte', {Baustoffart.BE…` – Fuer das Eigengewicht: beim Beton die Dichte des Stahlbetons (Benutzer, 2026-10-23), beim Holz die aus der mittleren Raumlast nach SIA 261.
-- `SCHUBMODUL = Materialkennwert('G', 'G', N_PRO_MM2, 'Schubmodul', {Baustoffart.BETO…` – Fuer die Torsion, nur im Raum: `G_cm` des Betons, `G_a` des Baustahls, der Mittelwert `G_mean` des Holzes.
+- `STABARTEN = (Baustoffart.BETON, Baustoffart.BAUSTAHL, Baustoffart.HOLZ)` – Woraus ein Stab sein kann. Betonstahl ist keines; welche Kennwerte er von seinem Baustoff nimmt, sagen die Rollen der Art ([[opencivil.material.arten#Rollen|Rollen]]).
+- `E_MODUL = Materialkennwert('E', 'E', N_PRO_MM2, 'E-Modul', 'modul')`
+- `DICHTE = Materialkennwert('rho', '\\rho', KG_PRO_M3, 'Dichte', 'dichte')` – Fuer das Eigengewicht.
+- `SCHUBMODUL = Materialkennwert('G', 'G', N_PRO_MM2, 'Schubmodul', 'schubmodul')` – Fuer die Torsion, nur im Raum.
 - `STABKENNWERTE = stoffkennwerte((E_MODUL, DICHTE))` – Welche Kennwerte eines Baustoffs ein Stab in der Ebene aus ihm nimmt.
 - `QUERSCHNITTE = 'Stabquerschnitte'` – Die Themen der Formelsammlung: was am Querschnitt haengt, und die Rechnung.
 - `STEIFIGKEITSMETHODE = 'Steifigkeitsmethode'`
@@ -406,6 +416,7 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.wert]]
+- [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.herleitung]]
