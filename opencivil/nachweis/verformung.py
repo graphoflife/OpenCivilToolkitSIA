@@ -50,9 +50,8 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
-from opencivil.core.nachweis import Fallausgang, Teilnachweis, Vergleich, grad_def
+from opencivil.core.nachweis import Fallausgang, Teilnachweis, Vergleich, grade_je_fall
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
-from opencivil.core.latex import als_text
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Kennzahl, Wert, WertDef, kennung_aus
 from opencivil.querschnitt.lagenaufbau import Postenbezug, lage_aus_posten, protokoll_lage
@@ -249,12 +248,7 @@ class Verformung(Teilnachweis):
                        and any(f.zugseite == seite for f in self.faelle)]
 
         basis = f"{querschnitt.id}.nachweis.verformung"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(
-                f"{basis}.{f.kennung}.erfuellungsgrad",
-                rf"\alpha_{{eff,w,{als_text(f.name)}}}",
-                f"Erfüllungsgrad Verformung – {f.name}")
-            for f in self.faelle}
+        self.d_ausnutzung = grade_je_fall(basis, self.faelle, "eff,w", "Erfüllungsgrad Verformung")
         super().__init__(
             basis,
             ausgaben=list(self.d_ausnutzung.values()),

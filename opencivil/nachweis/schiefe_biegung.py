@@ -37,10 +37,10 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.nachweis import (
-    OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Nachweis, NachweisUrteil, Vergleich, grad_def,
+    OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Nachweis, NachweisUrteil, Vergleich, grade_je_fall,
 )
 from opencivil.core.einheiten import KN, Groesse, fest
-from opencivil.core.latex import Mathe, als_text
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
@@ -133,13 +133,9 @@ class SchiefeBiegung(Nachweis):
         """Der Nachweis der Schubwaende, wenn die Laengszugkraft zaehlt."""
 
         basis = f"{analyse.id}.nachweis.mn"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Biegung und Normalkraft – {f.name}",
-                             "SIA 262:2025, 4.3.2.3")
-            for f in self.lastfaelle
-        }
+        self.d_ausnutzung = grade_je_fall(basis, self.lastfaelle, "eff",
+                                          "Erfüllungsgrad Biegung und Normalkraft",
+                                          "SIA 262:2025, 4.3.2.3")
         self.d_eckwerte = {
             "N_Rd_zug": WertDef(f"{basis}.N_Rd_zug", "N_{Rd}^{+}", KN,
                                 "Grösste aufnehmbare Zugkraft", stellen=1),

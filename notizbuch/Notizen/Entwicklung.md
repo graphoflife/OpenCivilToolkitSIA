@@ -341,6 +341,12 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - `knapp` in `core/einheiten.py` schreibt eine Zahl ohne nachlaufende
     Nullen, wie `zahlText` der Seite; `Groesse.formatiert` und die
     Beschriftung der Böschung rechnen darüber.
+- **3.2 Lastfallnachweis.**
+  - Wie der Erfüllungsgrad eines Falls heisst – Kennung, Zeichen, Text –,
+    steht einmal, in `fallgrad` und `grade_je_fall` (`core/nachweis.py`).
+    Bisher schrieb jeder Nachweis, der je Lastfall, Kombination, Seite oder
+    Stelle urteilt, das Muster selbst, an 28 Stellen. Die Grade heissen
+    wie vorher.
 
 ---
 

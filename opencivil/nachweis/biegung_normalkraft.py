@@ -47,7 +47,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
-from opencivil.core.nachweis import Fallausgang, Nachweis, NachweisUrteil, Vergleich, grad_def
+from opencivil.core.nachweis import Fallausgang, Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.einheiten import KN, KNM, Groesse
 from opencivil.core.latex import als_text, angabe
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
@@ -310,15 +310,9 @@ class BiegungNormalkraft(Nachweis):
         r = richtung.value
         idx = wahl.index
         basis = f"{querschnitt.id}.nachweis.mn.{r}"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            k.name: grad_def(
-                f"{basis}.{k.kennung}.erfuellungsgrad",
-                rf"\alpha_{{eff,{r},{als_text(k.name)}}}",
-                f"Erfüllungsgrad {richtung.beschriftung} – {k.name}",
-                "SIA 262:2025, 4.3.2.3",
-            )
-            for k in self.kombinationen
-        }
+        self.d_ausnutzung = grade_je_fall(
+            basis, self.kombinationen, f"eff,{r}", f"Erfüllungsgrad {richtung.beschriftung}",
+            "SIA 262:2025, 4.3.2.3")
         # Momentenwiderstand bei der tatsaechlich wirkenden Normalkraft, je
         # Kombination. Der Querkraftnachweis braucht genau diesen Wert -- bei
         # Druck liegt er deutlich ueber dem bei N = 0.

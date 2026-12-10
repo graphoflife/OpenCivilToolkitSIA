@@ -38,9 +38,8 @@ from dataclasses import dataclass
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Befundbezug, Eingabebezug, Eingaben
-from opencivil.core.nachweis import Fallausgang, Teilnachweis, grad_def
+from opencivil.core.nachweis import Fallausgang, Teilnachweis, grade_je_fall
 from opencivil.core.einheiten import KN, KN_PRO_M, KNM, MM, Groesse
-from opencivil.core.latex import als_text
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.querschnitt.lagenaufbau import (
@@ -219,15 +218,9 @@ class Querkraft(Teilnachweis):
 
         r = richtung.value
         basis = f"{querschnitt.id}.nachweis.querkraft.{r}"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(
-                f"{basis}.{f.kennung}.erfuellungsgrad",
-                rf"\alpha_{{eff,V,{r},{als_text(f.name)}}}",
-                f"Erfüllungsgrad Querkraft {richtung.beschriftung} – {f.name}",
-                self.REFERENZ,
-            )
-            for f in self.faelle
-        }
+        self.d_ausnutzung = grade_je_fall(
+            basis, self.faelle, f"eff,V,{r}",
+            f"Erfüllungsgrad Querkraft {richtung.beschriftung}", self.REFERENZ)
         self.d_v_rd: Dict[str, WertDef] = {
             f.name: WertDef(
                 id=f"{basis}.{f.kennung}.v_Rd",

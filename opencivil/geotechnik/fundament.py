@@ -35,8 +35,8 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Berechnung, Eingabebezug, Formel
 from opencivil.core.einheiten import EINHEITSLOS, GRAD, KN_PRO_M3, KPA, M, Groesse
-from opencivil.core.latex import als_text, angabe
-from opencivil.core.nachweis import Teilnachweis, Vergleich, grad_def
+from opencivil.core.latex import angabe
+from opencivil.core.nachweis import Teilnachweis, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Abschnitt, GleichungBlock, Protokoll, Zwischenwerte
 from opencivil.core.rechenobjekt import Rechenobjekt
 from opencivil.core.vorgaben import Feld, Gruppe
@@ -294,11 +294,8 @@ class Fundamentnachweis(Teilnachweis):
         self.fundament = fundament
         self.kombinationen = list(kombinationen)
         basis = f"{fundament.id}.nachweis.{self.FELD}"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            k.name: grad_def(f"{basis}.{k.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{self.ART},{als_text(k.name)}}}",
-                             f"Erfüllungsgrad {self.THEMA} – {k.name}")
-            for k in self.kombinationen}
+        self.d_ausnutzung = grade_je_fall(basis, self.kombinationen, f"eff,{self.ART}",
+                                          f"Erfüllungsgrad {self.THEMA}")
         # γ_R teilt beide Widerstände (SIA 267:2013, 8.5.2.1).
         bezuege = [Eingabebezug(n, fundament.id_von(n))
                    for n in (*self.BODEN[fundament.verhalten], *self.MASSE, "gamma_R")]

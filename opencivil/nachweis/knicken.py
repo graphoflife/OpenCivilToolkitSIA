@@ -101,17 +101,17 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field, replace
-from typing import Callable, Dict, List, Optional, Sequence
+from typing import Callable, List, Optional, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
 from opencivil.core.nachweis import (
-    UNBESCHRAENKT, Fallausgang, NachweisUrteil, Teilnachweis, Vergleich, grad_def,
+    UNBESCHRAENKT, Fallausgang, NachweisUrteil, Teilnachweis, Vergleich, grade_je_fall,
 )
 from opencivil.core.einheiten import KN, KNM, M, Groesse
-from opencivil.core.latex import Mathe, angabe, als_text, bedingung
+from opencivil.core.latex import Mathe, angabe, bedingung
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.suche import ILLINOIS, Suche
-from opencivil.core.wert import Wert, WertDef, kennung_aus
+from opencivil.core.wert import Wert, kennung_aus
 from opencivil.nachweis.biegung_normalkraft import Linienquelle
 from opencivil.nachweis.querschnittsloeser import (
     Faserloeser, protokoll_verfahren, protokoll_wirksamer_modul,
@@ -392,11 +392,8 @@ class Knickverfahren(Teilnachweis):
         rechnet und nur wissen muss, ob es aufgeht.
         """
         basis = f"{bauteil.id}.nachweis.knicken"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,K,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Knicken – {f.name}", REFERENZ)
-            for f in self.faelle}
+        self.d_ausnutzung = grade_je_fall(basis, self.faelle, "eff,K", "Erfüllungsgrad Knicken",
+                                          REFERENZ)
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()), bezuege=bezuege,
                          befunde=befunde, titel=f"Knicknachweis – {bauteil.name}",
                          referenz=REFERENZ, abschnitt=bauteil.abschnitt)

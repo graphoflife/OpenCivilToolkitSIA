@@ -1,5 +1,5 @@
 ---
-erzeugt: 90455be50c20
+erzeugt: cc3379ecf1ea
 art: modul
 tags: [modul]
 ---
@@ -48,6 +48,27 @@ Die Definition eines Erfuellungsgrads – fuer jeden Nachweis dieselbe.
 Frueher legte jeder Nachweis seine eigene an, mit eigener Stellenzahl, und
 die Werttabelle rundete an [[opencivil.core.wert#grad_als_text|grad_als_text]] vorbei: dort stand 0.996
 als «1», neben «nicht erfuellt».
+
+### fallgrad
+
+```python
+def fallgrad(basis: str, kennung: str, name: str, zeichen: str, beschreibung: str, referenz: str='', *, endung: str='erfuellungsgrad') -> WertDef
+```
+
+Der Erfuellungsgrad eines Falls, nach einem Muster fuer jeden Nachweis,
+der je Fall urteilt – je Lastfall, Kombination, Seite oder Stelle: die
+Kennung `<basis>.<kennung>.<endung>`, das Zeichen
+`alpha_{<zeichen>,<name>}`, der Text «\<beschreibung> – \<name>».
+
+### grade_je_fall
+
+```python
+def grade_je_fall(basis: str, faelle: Iterable[Any], zeichen: str, beschreibung: str, referenz: str='', *, endung: str='erfuellungsgrad') -> Dict[str, WertDef]
+```
+
+Je Fall sein Erfuellungsgrad ([[opencivil.core.nachweis#fallgrad|fallgrad]]), unter seinem Namen –
+ein Fall hat `name` und `kennung`. Bis 2026-12-10 schrieb jeder
+Nachweis das Muster selbst, an 28 Stellen.
 
 ### Stand
 

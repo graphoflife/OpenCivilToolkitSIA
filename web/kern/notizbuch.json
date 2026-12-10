@@ -7084,6 +7084,8 @@
       "stichworte": [
         "Fallbefund",
         "grad_def",
+        "fallgrad",
+        "grade_je_fall",
         "Stand",
         "Stand.wort",
         "Stand.erfuellt",

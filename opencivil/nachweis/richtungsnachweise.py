@@ -27,8 +27,8 @@ from __future__ import annotations
 from typing import Callable, Dict, Optional
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben
-from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Teilnachweis, Vergleich, grad_def
-from opencivil.core.latex import als_text, angabe, vergleich
+from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Teilnachweis, Vergleich, fallgrad
+from opencivil.core.latex import angabe, vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import WertDef, kennung_aus
 from opencivil.material.basis import Baustoffart
@@ -55,9 +55,7 @@ def grade_je_seite(basis: str, symbol: str, beschreibung: str, referenz: str,
     je Seite urteilen: ``alpha_{eff,<symbol>,<Seite>}``.
     """
     namen = [seite.beschriftung for seite in analyse.zugseiten]
-    return {name: grad_def(f"{basis}.{kennung_aus(name)}.erfuellungsgrad",
-                           rf"\alpha_{{eff,{symbol},{als_text(name)}}}",
-                           f"{beschreibung} – {name}", referenz)
+    return {name: fallgrad(basis, kennung_aus(name), name, f"eff,{symbol}", beschreibung, referenz)
             for name in namen}
 
 

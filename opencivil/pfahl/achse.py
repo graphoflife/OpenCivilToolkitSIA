@@ -14,13 +14,12 @@ SI-Basis.
 
 from __future__ import annotations
 
-from typing import Dict, List, Sequence
+from typing import List, Sequence
 
 from opencivil.core.berechnung import Eingabebezug
-from opencivil.core.latex import als_text
-from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grad_def
+from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import Wert
 from opencivil.pfahl.pfahl import Kombination, Pfahl
 
 
@@ -42,11 +41,8 @@ class Achsnachweis(Nachweis):
             raise ValueError("Ein Pfahlnachweis braucht mindestens eine Kombination.")
         self.pfahl = pfahl
         self.kombinationen = list(kombinationen)
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            k.name: grad_def(f"{basis}.{k.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{self.INDEX},{als_text(k.name)}}}",
-                             f"Erfüllungsgrad {self.WORT} – {k.name}")
-            for k in self.kombinationen}
+        self.d_ausnutzung = grade_je_fall(basis, self.kombinationen, f"eff,{self.INDEX}",
+                                          f"Erfüllungsgrad {self.WORT}")
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          bezuege=list(bezuege), titel=f"{self.TITEL} – {pfahl.name}",
                          abschnitt=pfahl.abschnitt)

@@ -1,5 +1,5 @@
 ---
-erzeugt: c880cd8af5f7
+erzeugt: 72b7b939d00e
 art: modul
 tags: [modul]
 ---
@@ -246,7 +246,6 @@ herleitet.
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
-- [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]

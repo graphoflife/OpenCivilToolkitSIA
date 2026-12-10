@@ -42,9 +42,11 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben
-from opencivil.core.nachweis import NICHT_FUEHRBAR, Nachweis, NachweisUrteil, Vergleich, grad_def
+from opencivil.core.nachweis import (
+    NICHT_FUEHRBAR, Nachweis, NachweisUrteil, Vergleich, grade_je_fall,
+)
 from opencivil.core.einheiten import GRAD, KN, KNM, MM, Groesse, fest
-from opencivil.core.latex import Mathe, als_text
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef, grad_als_text
 from opencivil.querschnitt import schubwaende as sw
@@ -143,13 +145,9 @@ class Schubwandnachweis(Nachweis):
         self.geneigte = [g for g in analyse.spannglieder if geneigt(g)]
 
         basis = f"{analyse.id}.nachweis.vt"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,V,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Querkraft und Torsion – {f.name}",
-                             sw.REFERENZ_TORSION)
-            for f in self.lastfaelle if schub_belastet(analyse.biegung, f)
-        }
+        self.d_ausnutzung = grade_je_fall(
+            basis, [f for f in self.lastfaelle if schub_belastet(analyse.biegung, f)], "eff,V",
+            "Erfüllungsgrad Querkraft und Torsion", sw.REFERENZ_TORSION)
         self.d_laengszug: Dict[str, Dict[str, WertDef]] = {}
         if mit_laengszug:
             for f in self.lastfaelle:

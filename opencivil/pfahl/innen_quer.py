@@ -57,10 +57,10 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
 from opencivil.core.einheiten import GRAD, M, Groesse, fest
-from opencivil.core.latex import Mathe, als_text
-from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grad_def
+from opencivil.core.latex import Mathe
+from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Kurz, Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import Wert
 from opencivil.nachweis.querkraft_buegel import REFERENZ_DIAGONALE
 from opencivil.pfahl.innen import WAHL, Innenbefund, biegewiderstand, querschnitt
 from opencivil.pfahl.pfahl import Kombination, Pfahl
@@ -176,16 +176,10 @@ class InnererQuerwiderstand(Nachweis):
             raise ValueError("Der innere Widerstand quer braucht eine Kombination, die den "
                              "Pfahl quer belastet.")
         basis = f"{pfahl.id}.nachweis.innen_quer"
-        self.d_biegung: Dict[str, WertDef] = {
-            k.name: grad_def(f"{basis}.{k.kennung}.biegung",
-                             rf"\alpha_{{eff,M,{als_text(k.name)}}}",
-                             f"Erfüllungsgrad Biegung im Pfahl – {k.name}")
-            for k in self.kombinationen}
-        self.d_querkraft: Dict[str, WertDef] = {
-            k.name: grad_def(f"{basis}.{k.kennung}.querkraft",
-                             rf"\alpha_{{eff,V,{als_text(k.name)}}}",
-                             f"Erfüllungsgrad Querkraft im Pfahl – {k.name}")
-            for k in self.kombinationen}
+        self.d_biegung = grade_je_fall(basis, self.kombinationen, "eff,M",
+                                       "Erfüllungsgrad Biegung im Pfahl", endung="biegung")
+        self.d_querkraft = grade_je_fall(basis, self.kombinationen, "eff,V",
+                                         "Erfüllungsgrad Querkraft im Pfahl", endung="querkraft")
         namen = pfahl.kurznamen("Querschnitt") + (["D"] if pfahl.bohrpfahl else [])
         super().__init__(basis, ausgaben=[*self.d_biegung.values(), *self.d_querkraft.values()],
                          bezuege=[Eingabebezug(n, pfahl.id_von(n)) for n in namen]

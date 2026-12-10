@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b34b4cfc026
+erzeugt: fd1c8eccc36d
 art: modul
 tags: [modul]
 ---
@@ -383,7 +383,6 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
-- [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]

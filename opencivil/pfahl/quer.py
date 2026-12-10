@@ -45,10 +45,9 @@ from typing import Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
 from opencivil.core.einheiten import KN_PRO_M, M, Groesse, fest
-from opencivil.core.latex import Mathe, als_text
-from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grad_def
+from opencivil.core.latex import Mathe
+from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import WertDef
 from opencivil.pfahl import buch
 from opencivil.pfahl.erdwiderstand import Bruch, Erdwiderstand, Festigkeit, Linie, brueche
 from opencivil.pfahl.innen import Innenbefund, biegewiderstand, querschnitt
@@ -102,16 +101,10 @@ class AeussererQuerwiderstand(Nachweis):
             raise ValueError("Der äussere Widerstand quer braucht eine Kombination, die den "
                              "Pfahl quer belastet.")
         basis = f"{pfahl.id}.nachweis.quer"
-        self.d_quer: Dict[str, WertDef] = {
-            k.name: grad_def(f"{basis}.{k.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,tr,{als_text(k.name)}}}",
-                             f"Erfüllungsgrad äusserer Widerstand quer – {k.name}")
-            for k in self.kombinationen if k.H_Ed.si != 0.0}
-        self.d_bettung: Dict[str, WertDef] = {
-            k.name: grad_def(f"{basis}.{k.kennung}.bettung",
-                             rf"\alpha_{{eff,E,{als_text(k.name)}}}",
-                             f"Erfüllungsgrad Bettungskraft – {k.name}")
-            for k in self.kombinationen}
+        self.d_quer = grade_je_fall(basis, [k for k in self.kombinationen if k.H_Ed.si != 0.0],
+                                    "eff,tr", "Erfüllungsgrad äusserer Widerstand quer")
+        self.d_bettung = grade_je_fall(basis, self.kombinationen, "eff,E",
+                                       "Erfüllungsgrad Bettungskraft", endung="bettung")
         namen = ["D", "L", "t_K", "t_w", "gamma_w", "eta_i", "eta_tr"]
         for i, s in enumerate(pfahl.schichten, start=1):
             namen += [f"d_{i}", f"gamma_{i}"] + (

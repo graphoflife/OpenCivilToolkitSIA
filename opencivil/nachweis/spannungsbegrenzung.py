@@ -82,16 +82,16 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Dict, List, Optional, Protocol, Sequence, Tuple, Type
+from typing import List, Optional, Protocol, Sequence, Tuple, Type
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.nachweis import (
-    Fallausgang, Fallbefund, NachweisUrteil, Teilnachweis, Vergleich, grad_def,
+    Fallausgang, Fallbefund, NachweisUrteil, Teilnachweis, Vergleich, grade_je_fall,
 )
 from opencivil.core.einheiten import KN, KNM, Groesse
-from opencivil.core.latex import als_text, angabe, bedingung, vergleich
+from opencivil.core.latex import angabe, bedingung, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef, kennung_aus
+from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoff
 from opencivil.material.betonstahl import FLIESSDEHNUNG
 from opencivil.nachweis.mindestbewehrung import (
@@ -614,15 +614,9 @@ class Spannungsbegrenzung(Teilnachweis):
         self.anteil = anteil
 
         basis = ort.basis(grenze)
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(
-                f"{basis}.{f.kennung}.erfuellungsgrad",
-                rf"\alpha_{{eff,{grenze.symbolteil}{ort.zeichen},{als_text(f.name)}}}",
-                f"Erfüllungsgrad {grenze.thema}{ort.beschriftung} – {f.name}",
-                grenze.referenz,
-            )
-            for f in self.faelle
-        }
+        self.d_ausnutzung = grade_je_fall(
+            basis, self.faelle, f"eff,{grenze.symbolteil}{ort.zeichen}",
+            f"Erfüllungsgrad {grenze.thema}{ort.beschriftung}", grenze.referenz)
         # Was die Grenze braucht, kann schon dastehen -- E_s und f_yk braucht
         # auch das Werkstoffgesetz. Dieselbe Zahl unter zwei Namen zu fuehren
         # hiesse, sie zweimal zu lesen.

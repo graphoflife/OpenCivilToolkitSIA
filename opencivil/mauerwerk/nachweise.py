@@ -42,14 +42,13 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Dict, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
 from opencivil.core.einheiten import M, Groesse
-from opencivil.core.latex import als_text
 from opencivil.core.nachweis import (
-    OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Fallbefund, Teilnachweis,
-    Vergleich, grad_def,
+    OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Fallbefund, Teilnachweis, Vergleich,
+    grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef, kennung_aus
@@ -182,11 +181,8 @@ class Wandnachweis(Teilnachweis):
         self.wand = wand
         self.stellen = list(stellen)
         basis = f"{wand.id}.nachweis.{self.FELD}"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            s.name: grad_def(f"{basis}.{s.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{self.ART},{als_text(s.name)}}}",
-                             f"Erfüllungsgrad {self.LANGNAME} – {s.name}")
-            for s in self.stellen}
+        self.d_ausnutzung = grade_je_fall(basis, self.stellen, f"eff,{self.ART}",
+                                          f"Erfüllungsgrad {self.LANGNAME}")
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          befunde=[Befundbezug("wand", wand.rechnung.id)],
                          titel=f"{self.LANGNAME} – {wand.name}", abschnitt=wand.abschnitt())

@@ -55,6 +55,30 @@ def grad_def(id: str, symbol: str, beschreibung: str, referenz: str = "") -> Wer
                    erfuellungsgrad=True)
 
 
+def fallgrad(basis: str, kennung: str, name: str, zeichen: str, beschreibung: str,
+             referenz: str = "", *, endung: str = "erfuellungsgrad") -> WertDef:
+    """
+    Der Erfuellungsgrad eines Falls, nach einem Muster fuer jeden Nachweis,
+    der je Fall urteilt -- je Lastfall, Kombination, Seite oder Stelle: die
+    Kennung ``<basis>.<kennung>.<endung>``, das Zeichen
+    ``alpha_{<zeichen>,<name>}``, der Text «<beschreibung> – <name>».
+    """
+    return grad_def(f"{basis}.{kennung}.{endung}", rf"\alpha_{{{zeichen},{tex.als_text(name)}}}",
+                    f"{beschreibung} – {name}", referenz)
+
+
+def grade_je_fall(basis: str, faelle: Iterable[Any], zeichen: str, beschreibung: str,
+                  referenz: str = "", *, endung: str = "erfuellungsgrad") -> Dict[str, WertDef]:
+    """
+    Je Fall sein Erfuellungsgrad (:func:`fallgrad`), unter seinem Namen --
+    ein Fall hat ``name`` und ``kennung``. Bis 2026-12-10 schrieb jeder
+    Nachweis das Muster selbst, an 28 Stellen.
+    """
+    return {f.name: fallgrad(basis, f.kennung, f.name, zeichen, beschreibung, referenz,
+                             endung=endung)
+            for f in faelle}
+
+
 class Stand(Wahl):
     """
     Wie ein Nachweis ausging: einer von vier Staenden, je mit seinem Wort,

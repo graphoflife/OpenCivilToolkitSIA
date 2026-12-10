@@ -39,7 +39,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Tuple, Union
+from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple, Union
 
 from opencivil.boeschung import unendlich
 from opencivil.boeschung.halt import (
@@ -60,12 +60,12 @@ from opencivil.boeschung.verfahren import (
 from opencivil.boeschung.werk import Polygonsuchergebnis, Suchergebnis, am_rand, angehalten, schnittrand
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, KN_PRO_M, Groesse, fest
-from opencivil.core.latex import Mathe, Zelle, als_text
+from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.nachweis import (
-    OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, Teilnachweis, Vergleich, grad_def,
+    OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, Teilnachweis, Vergleich, fallgrad,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import WertDef, kennung_aus
+from opencivil.core.wert import kennung_aus
 
 if TYPE_CHECKING:
     from opencivil.boeschung.rechner import Rechner
@@ -128,11 +128,9 @@ class Gelaendebruch(Teilnachweis):
         self.objekt = objekt
         self.faelle = list(faelle)
         basis = f"{objekt.id}.nachweis.{self.FELD}"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            name: grad_def(f"{basis}.{kennung_aus(name)}.erfuellungsgrad",
-                           rf"\alpha_{{eff,GB,{als_text(name)}}}",
-                           f"Erfüllungsgrad Geländebruch – {name}", REFERENZ_GL_19)
-            for name in self.faelle}
+        self.d_ausnutzung = {name: fallgrad(basis, kennung_aus(name), name, "eff,GB",
+                                            "Erfüllungsgrad Geländebruch", REFERENZ_GL_19)
+                             for name in self.faelle}
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          befunde=[Befundbezug("boeschung", objekt.rechnung.id)],
                          titel=f"{self.LANGNAME} – {objekt.name}", abschnitt=objekt.abschnitt())

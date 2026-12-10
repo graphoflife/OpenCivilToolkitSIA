@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e4dc95d978a
+erzeugt: 789e51cc7edf
 art: modul
 tags: [modul]
 ---
@@ -46,7 +46,6 @@ Je Kombination ihre Normalkraft gegen den Widerstand ihrer Richtung.
 ## Braucht
 
 - [[opencivil.core.berechnung]]
-- [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]

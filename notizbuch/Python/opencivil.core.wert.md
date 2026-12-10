@@ -1,5 +1,5 @@
 ---
-erzeugt: 054f5bce8b32
+erzeugt: f327958b1451
 art: modul
 tags: [modul]
 ---
@@ -380,7 +380,6 @@ def beschreibung(self) -> str
 - [[opencivil.pfahl.innen]]
 - [[opencivil.pfahl.innen_quer]]
 - [[opencivil.pfahl.pfahl]]
-- [[opencivil.pfahl.quer]]
 - [[opencivil.pfahl.steifigkeit]]
 - [[opencivil.pfahl.uebersicht]]
 - [[opencivil.projekt.aufbau.aus_system]]
