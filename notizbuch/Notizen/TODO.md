@@ -58,7 +58,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 ### Phase 2 – Löschen und Kleines
 
-- [ ] 2.1 «Noch keine Fassung» löschen (`OHNE_NUMMER`, `ordnername`)
+- [x] 2.1 «Noch keine Fassung» löschen (`OHNE_NUMMER`, `ordnername`) (2026-12-10)
 - [ ] 2.2 Den PDF-Weg des Servers entfernen
 - [ ] 2.3 `_form` aus `_feldtyp` ableiten
 - [ ] 2.4 Kleineres aus Fassung 1.0:

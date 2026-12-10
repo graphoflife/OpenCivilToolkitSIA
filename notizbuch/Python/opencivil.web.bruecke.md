@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a87ad7cec1c
+erzeugt: 4e022c3244dd
 art: modul
 tags: [modul]
 ---
@@ -111,7 +111,7 @@ seiner Fassung ([[opencivil.web.bruecke#haftung|haftung]]). Die Oberflaeche lies
 ## UND DIE FASSUNG
 
 Ebenso die Nummer der Fassung ([[opencivil.fassung]]) mit der
-Datenfassung, und nach einer Freigabe, was sie neu bringt
+Datenfassung, und was sie neu bringt
 ([[opencivil.web.bruecke#fassungsvorlage|fassungsvorlage]]): «Über» und die Einstellungen zeigen sie, auch
 wenn der Kern nicht startet (`web/js/fassung.js`).
 
@@ -355,8 +355,8 @@ def fassungsvorlage() -> str
 
 Die Fassung als Vorlage, die die Seite nicht zeigt, bis
 `web/js/fassung.js` ihre Teile in «Über» und die Einstellungen legt:
-die Zeile mit Fassung, Datenfassung und dem Weg zu allen Freigaben, nach
-einer Freigabe dazu, was sie neu bringt – auf Deutsch, bis die Seite
+die Zeile mit Fassung, Datenfassung und dem Weg zu allen Freigaben, dazu
+was die Fassung neu bringt – auf Deutsch, bis die Seite
 andere Sprachen kann (Plan vom 2026-12-04, Schritt 7).
 
 ### fassung_stimmt

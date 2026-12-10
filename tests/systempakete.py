@@ -140,7 +140,7 @@ class PaketTest(unittest.TestCase):
 
     def test_die_fassung_ist_das_programm_im_zip(self):
         """Was ein Update bringt, ist Byte für Byte die Fassung im ganzen Paket; «aktuell» wählt sie."""
-        nummer = paketordner.ordnername(fassung.FASSUNG)
+        nummer = fassung.FASSUNG
         programm = self.unter(paketordner.PROGRAMM)
         self.assertEqual(programm.pop(paketordner.AKTUELL), f"{nummer}\n".encode())
         self.assertGleicheDateien(programm, {f"{nummer}/{n}": d for n, d in inhalt.programm().items()})

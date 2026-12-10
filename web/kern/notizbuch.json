@@ -11130,8 +11130,7 @@
         "_summe",
         "_gemerkte",
         "_zeit",
-        "_wann",
-        "_genannt"
+        "_wann"
       ]
     },
     {
@@ -11269,7 +11268,6 @@
       "art": "modul",
       "kurz": "wie das Paket des Programms aufgebaut ist.",
       "stichworte": [
-        "ordnername",
         "paket",
         "aufruf",
         "fassungen",

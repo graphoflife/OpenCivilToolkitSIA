@@ -106,7 +106,7 @@ class TestZip(unittest.TestCase):
         self.assertTrue(any(d.startswith(inhalt.PYODIDE) for d in inhalt.dateien()))
         self.assertEqual(braucht, inhalt.braucht())
         self.assertEqual(set(braucht), {"fassung", "datenfassung", "python", "pyodide"})
-        self.assertEqual(braucht["fassung"], paketordner.ordnername(fassung.FASSUNG))
+        self.assertEqual(braucht["fassung"], fassung.FASSUNG)
         self.assertLess(self.zip.stat().st_size, 10e6)
 
     def test_die_pruefsumme_steht_daneben(self):

@@ -88,7 +88,7 @@ seiner Fassung (:func:`haftung`). Die Oberflaeche liest ihn dort
 
 UND DIE FASSUNG:
 Ebenso die Nummer der Fassung (:mod:`opencivil.fassung`) mit der
-Datenfassung, und nach einer Freigabe, was sie neu bringt
+Datenfassung, und was sie neu bringt
 (:func:`fassungsvorlage`): «Über» und die Einstellungen zeigen sie, auch
 wenn der Kern nicht startet (``web/js/fassung.js``).
 
@@ -414,32 +414,28 @@ def fassungsvorlage() -> str:
     """
     Die Fassung als Vorlage, die die Seite nicht zeigt, bis
     ``web/js/fassung.js`` ihre Teile in «Über» und die Einstellungen legt:
-    die Zeile mit Fassung, Datenfassung und dem Weg zu allen Freigaben, nach
-    einer Freigabe dazu, was sie neu bringt -- auf Deutsch, bis die Seite
+    die Zeile mit Fassung, Datenfassung und dem Weg zu allen Freigaben, dazu
+    was die Fassung neu bringt -- auf Deutsch, bis die Seite
     andere Sprachen kann (Plan vom 2026-12-04, Schritt 7).
     """
     e = html.escape
     nummer = fassungsmodul.FASSUNG
     daten = f'<span title="{e(DATENFASSUNG_ERKLAERT)}">Datenfassung {DATENFASSUNG}</span>'
-    if nummer is None:
-        zeile = f"Noch keine Fassung freigegeben · {daten}"
-    else:
-        # Ein Link, der erst mit einem Klick aufgeht und nicht sagt, von wo:
-        # er schickt nichts (opencivil/haftung.py, «Was man eingibt»).
-        zeile = (f'Fassung {e(nummer)} · {daten} · <a href="{e(fassungsmodul.FREIGABEN)}" '
-                 'target="_blank" rel="noopener noreferrer">alle Fassungen</a>')
-    zeilen = [f'<template id="fassung" data-fassung="{e(nummer or "")}">',
-              f'  <p class="fassung-zeile">{zeile}</p>']
-    if nummer is not None:
-        zeilen += [
-            '  <div class="fassung-neu">',
-            f"    <h3>Neu in Fassung {e(nummer)}</h3>",
-            "    <ul>",
-            *(f"      <li>{e(satz)}</li>" for satz in fassungsmodul.neu(nummer)["de"]),
-            "    </ul>",
-            "  </div>",
-        ]
-    zeilen.append("</template>")
+    # Ein Link, der erst mit einem Klick aufgeht und nicht sagt, von wo:
+    # er schickt nichts (opencivil/haftung.py, «Was man eingibt»).
+    zeile = (f'Fassung {e(nummer)} · {daten} · <a href="{e(fassungsmodul.FREIGABEN)}" '
+             'target="_blank" rel="noopener noreferrer">alle Fassungen</a>')
+    zeilen = [
+        f'<template id="fassung" data-fassung="{e(nummer)}">',
+        f'  <p class="fassung-zeile">{zeile}</p>',
+        '  <div class="fassung-neu">',
+        f"    <h3>Neu in Fassung {e(nummer)}</h3>",
+        "    <ul>",
+        *(f"      <li>{e(satz)}</li>" for satz in fassungsmodul.neu(nummer)["de"]),
+        "    </ul>",
+        "  </div>",
+        "</template>",
+    ]
     return "".join(f"{zeile}\n" for zeile in zeilen)
 
 
@@ -559,10 +555,8 @@ if __name__ == "__main__":
     haftung_schreiben()
     print(f"{seite.relative_to(WURZEL)}: Haftungsausschluss in der Fassung {haftungstext.fassung()}")
     fassung_schreiben()
-    print(f"{seite.relative_to(WURZEL)}: "
-          + (f"Fassung {fassungsmodul.FASSUNG}" if fassungsmodul.FASSUNG
-             else "noch keine Fassung freigegeben")
-          + f", Datenfassung {DATENFASSUNG}")
+    print(f"{seite.relative_to(WURZEL)}: Fassung {fassungsmodul.FASSUNG}, "
+          f"Datenfassung {DATENFASSUNG}")
     sw = vorrat_schreiben()
     print(f"{sw.relative_to(WURZEL)}: Vorrat aus "
           f"{len(stilblaetter()) + len(tafeldateien())} Dateien mit Marke "

@@ -17,7 +17,6 @@ from unittest import mock
 from opencivil import fassung
 from opencivil.mcp import server
 from opencivil.programm import paketordner
-from opencivil.projekt.datenfassung import DATENFASSUNG
 from opencivil.web import bruecke
 from tests.skripte import skript
 
@@ -61,9 +60,8 @@ def freigegeben(nummer, text=BEISPIEL):
 
 class TestNummer(unittest.TestCase):
 
-    def test_die_nummer_ist_eine_fassung_oder_noch_keine(self):
-        if fassung.FASSUNG is not None:
-            fassung.zahlen(fassung.FASSUNG)
+    def test_die_nummer_ist_eine_fassung(self):
+        fassung.zahlen(fassung.FASSUNG)
 
     def test_marke_und_fassung_gehen_ineinander_ueber(self):
         for nummer, marke in (("1.0", "v1.0.0"), ("1.1", "v1.1.0"), ("1.0.1", "v1.0.1"),
@@ -146,8 +144,7 @@ class TestWasNeuIst(unittest.TestCase):
                 fassung.neu(datei.stem)
 
     def test_die_freigegebene_fassung_sagt_was_sie_neu_bringt(self):
-        if fassung.FASSUNG is not None:
-            self.assertTrue(fassung.neu(fassung.FASSUNG)["de"])
+        self.assertTrue(fassung.neu(fassung.FASSUNG)["de"])
 
     def test_ohne_datei_sagt_es_welche(self):
         with freigegeben("1.1", text=None), self.assertRaisesRegex(
@@ -168,15 +165,6 @@ class TestSeite(unittest.TestCase):
             bruecke.fassung_stimmt(),
             "Die Fassung in web/index.html passt nicht mehr zu opencivil/fassung.py. "
             "Bitte 'python3 -m opencivil.web.bruecke' laufen lassen.")
-
-    def test_vor_der_ersten_freigabe(self):
-        with mock.patch.object(fassung, "FASSUNG", None):
-            block = bruecke.fassungsvorlage()
-        self.assertIn('<template id="fassung" data-fassung="">', block)
-        self.assertIn("Noch keine Fassung freigegeben · ", block)
-        self.assertIn(f">Datenfassung {DATENFASSUNG}</span>", block)
-        self.assertNotIn("<a ", block)
-        self.assertNotIn("fassung-neu", block)
 
     def test_nach_einer_freigabe(self):
         """Nummer, Weg zu allen Freigaben und was neu ist -- vorerst auf Deutsch."""
@@ -210,7 +198,7 @@ class TestSeite(unittest.TestCase):
         self.assertEqual(seite.count('<template id="fassung"'), 1)
 
     def test_mcp_nennt_die_fassung(self):
-        self.assertEqual(server.SERVER["version"], fassung.FASSUNG or "0")
+        self.assertEqual(server.SERVER["version"], fassung.FASSUNG)
 
 
 class TestFreigabe(unittest.TestCase):
@@ -231,11 +219,6 @@ class TestFreigabe(unittest.TestCase):
                 freigabe.pruefen("v1.2.0")
             with self.assertRaisesRegex(freigabe.FreigabeFehler, "keine Marke einer Freigabe"):
                 freigabe.pruefen("v1.1")
-
-    def test_vor_der_ersten_freigabe_gibt_keine_marke_frei(self):
-        with mock.patch.object(fassung, "FASSUNG", None), self.assertRaisesRegex(
-                freigabe.FreigabeFehler, "nennt aber noch keine.$"):
-            freigabe.pruefen("v1.0.0")
 
     def test_ohne_was_neu_ist_keine_freigabe(self):
         with freigegeben("1.1", text=None), self.assertRaisesRegex(

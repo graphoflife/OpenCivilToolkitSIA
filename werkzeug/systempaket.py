@@ -165,7 +165,7 @@ def inhalt(art: System, wurzel: Path = WURZEL, vorrat: Optional[Path] = None) ->
             raise PaketFehler(f"In {archiv.name} liegt kein {python}: die Starter rufen es.")
     for name, daten in paketinhalt.pyodide(wurzel).items():
         eintraege[f"{paketordner.PYODIDE}/{name}"] = (0o644, daten, "")
-    nummer = paketordner.ordnername(fassung.FASSUNG)
+    nummer = fassung.FASSUNG
     for name, daten in paketinhalt.programm(wurzel).items():
         eintraege[f"{paketordner.PROGRAMM}/{nummer}/{name}"] = (0o644, daten, "")
     # Wer ein neues Paket über ein altes auspackt, startet so das neue -- auch

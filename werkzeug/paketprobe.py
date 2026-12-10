@@ -513,7 +513,7 @@ def _fragen(basis: str, ohne: str = "") -> str:
 
     if b"url=web/" not in _holen(basis):
         raise PaketFehler("Die Startseite führt nicht zur Oberfläche weiter.")
-    vorlage = f'<template id="fassung" data-fassung="{fassung.FASSUNG or ""}">'
+    vorlage = f'<template id="fassung" data-fassung="{fassung.FASSUNG}">'
     if vorlage.encode("utf-8") not in _holen(urllib.parse.urljoin(basis, "web/")):
         raise PaketFehler("Die Oberfläche trägt nicht die Fassung des Kerns.")
     vorrat = bruecke.vorrat()
@@ -593,7 +593,7 @@ def _mcp(befehl: List[str], ordner: Path, umgebung: Dict[str, str],
     except (KeyError, ValueError) as fehler:
         raise PaketFehler(f"Der Zugang für MCP antwortet nicht wie erwartet ({fehler}):\n"
                           f"{lauf.stdout.strip()}\n{lauf.stderr.strip()}") from None
-    if info.get("version") != (fassung.FASSUNG or "0"):
+    if info.get("version") != fassung.FASSUNG:
         raise PaketFehler(f"Der Zugang für MCP nennt die Fassung «{info.get('version')}».")
     if not werkzeuge:
         raise PaketFehler("Der Zugang für MCP nennt keine Werkzeuge.")

@@ -57,13 +57,12 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Dict, List, Optional
 
 from opencivil import fassung
-from opencivil.core.sprache import satzanfang
 from opencivil.programm import merken, pfade
 from opencivil.programm.freigaben import (
     GITHUB, Freigabe, FreigabeFehler, Quelle, freigaben, laden, text,
 )
 from opencivil.programm.paketordner import (
-    AKTUELL, BRAUCHT, MITGEBRACHT, OBEN, PROGRAMM, SUMMEN, ZIP, aktuelle, fassungen, ordnername,
+    AKTUELL, BRAUCHT, MITGEBRACHT, OBEN, PROGRAMM, SUMMEN, ZIP, aktuelle, fassungen,
     umbenennen, weglegen,
 )
 from opencivil.programm.sperre import sperren
@@ -112,7 +111,7 @@ class Aktualisierung:
                  uhr: Callable[[], datetime] = _jetzt) -> None:
         self.paket, self.einstellungen, self.zustand = paket, einstellungen, zustand
         self.quelle, self.uhr = quelle, uhr
-        self.laeuft = laeuft or ordnername(fassung.FASSUNG)
+        self.laeuft = laeuft or fassung.FASSUNG
         #: Die Fassung, die eben im Hintergrund kommt (:meth:`_im_hintergrund`).
         self._laedt: Optional[str] = None
         self._schloss = threading.Lock()
@@ -181,15 +180,15 @@ class Aktualisierung:
         if (neueste and modus != "aus" and gemerkt.get("angesagt") != neueste
                 and (grund or modus == "melden")):
             ansagen = neueste
-        saetze = [f"Es läuft {_genannt(self.laeuft)}." if startet in (None, self.laeuft) else
-                  f"Es läuft {_genannt(self.laeuft)}; beim nächsten Start {_genannt(startet)}."]
+        saetze = [f"Es läuft Fassung {self.laeuft}." if startet in (None, self.laeuft) else
+                  f"Es läuft Fassung {self.laeuft}; beim nächsten Start Fassung {startet}."]
         saetze.append(self._github_satz(gemerkt, neueste, grund, laedt))
         return {
             "paket": str(self.paket),
             "modus": modus,
             "laeuft": self.laeuft,
             "startet": startet,
-            "fassungen": [{"fassung": name, "name": satzanfang(_genannt(name))}
+            "fassungen": [{"fassung": name, "name": f"Fassung {name}"}
                           for name in fassungen(self.paket)],
             "neu": [{"fassung": f.fassung, "saetze": list(f.neu)} for f in neuere],
             "holen": neueste if grund is None and laedt is None else None,
@@ -274,7 +273,7 @@ class Aktualisierung:
         for name in fassungen(self.paket):
             if name not in (nummer, vorher, self.laeuft):
                 weglegen(self.programm / name)
-        return (f"{satzanfang(_genannt(nummer))} ist geholt. Sie läuft, sobald das Programm neu "
+        return (f"Fassung {nummer} ist geholt. Sie läuft, sobald das Programm neu "
                 f"startet: alle seine Fenster schliessen und es wieder öffnen.")
 
     def _ins_paket(self, freigabe: Freigabe) -> None:
@@ -298,14 +297,14 @@ class Aktualisierung:
             grund = unpassend(braucht, mitgebracht)
             if grund is not None:
                 self._merken(unpassend={"fassung": nummer, "paket": mitgebracht, "grund": grund})
-                raise AktualisierungsFehler(f"{satzanfang(_genannt(nummer))} braucht ein neues "
+                raise AktualisierungsFehler(f"Fassung {nummer} braucht ein neues "
                                             f"Paket: {grund}.")
             ziel = self.programm / nummer
             if ziel.exists() and not weglegen(ziel):    # halb, sonst stuende sie in fassungen()
                 raise AktualisierungsFehler(f"{ziel} liegt im Weg und lässt sich nicht löschen.")
             umbenennen(neu, ziel)
         except OSError as fehler:
-            raise AktualisierungsFehler(f"{satzanfang(_genannt(nummer))} lässt sich nicht ins "
+            raise AktualisierungsFehler(f"Fassung {nummer} lässt sich nicht ins "
                                         f"Paket legen: {fehler.strerror or fehler}.") from None
         finally:
             _loeschen(zip_pfad)
@@ -341,9 +340,9 @@ class Aktualisierung:
         """
         vorhanden = fassungen(self.paket)
         if nummer not in vorhanden:
-            raise AktualisierungsFehler(f"{satzanfang(_genannt(nummer))} liegt nicht im Paket.")
+            raise AktualisierungsFehler(f"Fassung {nummer} liegt nicht im Paket.")
         schreiben(self.programm / AKTUELL, nummer + "\n")
-        satz = f"Beim nächsten Start läuft {_genannt(nummer)}."
+        satz = f"Beim nächsten Start läuft Fassung {nummer}."
         datenfassungen = {name: merken.lesen(self.programm / name / BRAUCHT).get("datenfassung")
                           for name in vorhanden}
         eigene = datenfassungen[nummer]
@@ -383,9 +382,9 @@ class Aktualisierung:
         Seite beim Schalter.
         """
         if laedt is not None:
-            return f"{satzanfang(_genannt(laedt))} wird eben geholt …"
+            return f"Fassung {laedt} wird eben geholt …"
         if grund is not None:
-            return (f"{satzanfang(_genannt(neueste))} ist da, braucht aber ein neues Paket: "
+            return (f"Fassung {neueste} ist da, braucht aber ein neues Paket: "
                     f"{grund}. Das ganze Paket neu laden, von der Seite der Freigaben.")
         geprueft = _zeit(gemerkt.get("geprueft"))
         if geprueft is None:
@@ -394,11 +393,11 @@ class Aktualisierung:
         if isinstance(gemerkt.get("fehler"), str):
             return f"{wann} – {gemerkt['fehler']}"
         if neueste is not None:
-            return f"{wann}: {_genannt(neueste)} ist da."
+            return f"{wann}: Fassung {neueste} ist da."
         bekannt = _gemerkte(gemerkt)
         if not bekannt:
             return f"{wann}: noch keine Fassung freigegeben."
-        return f"{wann}: {_genannt(bekannt[0].fassung)} ist die neueste."
+        return f"{wann}: Fassung {bekannt[0].fassung} ist die neueste."
 
 
 # ===========================================================================
@@ -528,7 +527,3 @@ def _wann(zeit: datetime, jetzt: datetime) -> str:
         return f"heute um {hier:%H:%M}"
     return f"am {hier.day}.{hier.month}.{hier.year} um {hier:%H:%M}"
 
-
-def _genannt(nummer: str) -> str:
-    """«Fassung 1.2» -- die ohne Nummer, von vor der ersten Freigabe, in Worten."""
-    return "die Fassung von vor der ersten Freigabe" if nummer == ordnername(None) else f"Fassung {nummer}"

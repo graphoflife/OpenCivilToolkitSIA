@@ -103,18 +103,9 @@ PYODIDE_ADRESSE = "web/vendor/pyodide"
 #: Der Ordner mit ``opencivil/`` -- im Repo das Repo, im Paket eine Fassung.
 CODE = Path(__file__).resolve().parents[2]
 
-#: Wie eine Fassung heisst, die noch keine Nummer hat: ein Paket von vor der
-#: ersten Freigabe. Jede freigegebene ist neuer.
-OHNE_NUMMER = "0.0"
-
 #: So lange versucht es unter Windows, einen Ordner umzubenennen, den ein
 #: Virenscanner eben liest, in Sekunden.
 UMBENENNEN_S = 10.0
-
-
-def ordnername(nummer: Optional[str]) -> str:
-    """Der Ordner einer Fassung unter :data:`PROGRAMM`: ihre Nummer, ohne eine :data:`OHNE_NUMMER`."""
-    return nummer or OHNE_NUMMER
 
 
 def paket(code: Path = CODE) -> Optional[Path]:

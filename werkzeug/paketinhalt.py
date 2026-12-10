@@ -127,7 +127,7 @@ def braucht(wurzel: Path = WURZEL) -> Dict[str, Any]:
     Datenfassung, die Hauptfassung des Python und die Marke des Pyodide, mit
     denen sie geprüft ist.
     """
-    return {"fassung": paketordner.ordnername(fassung.FASSUNG), "datenfassung": DATENFASSUNG,
+    return {"fassung": fassung.FASSUNG, "datenfassung": DATENFASSUNG,
             "python": python_kurz(), "pyodide": fremdmarke(wurzel / PYODIDE)}
 
 

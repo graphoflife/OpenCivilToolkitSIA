@@ -209,6 +209,17 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     und 90°. Vorher wählte eine solche Platte selbst.
   - Im Archiv der Datenfassungen hat die Datei vom 2026-11-26 den Schalter
     schon: es bleibt, wie es war. Den neuen Satz prüft der Test der Decke.
+- **2.1 Es gibt immer eine Fassung.**
+  - Bis zur Freigabe von 1.0 konnte die Nummer fehlen, und jede Stelle, die
+    sie zeigt, hatte einen eigenen Fall dafür: «Noch keine Fassung
+    freigegeben» in «Über», ein Ordner «0.0» im Paket, die Fassung «0» im
+    Zugang für Claude, «die Fassung von vor der ersten Freigabe» beim
+    Update, eine Freigabe, die «noch keine» meldet.
+  - Jetzt ist `FASSUNG` immer eine Nummer. Weg sind `OHNE_NUMMER`,
+    `ordnername`, die Fälle in Brücke, Freigabe, Probe des Pakets, Zugang
+    für Claude und Update, und zwei Tests für die Zeit vor 1.0. Das Update
+    nennt jede Fassung «Fassung 1.2»; ein Ordner «0.0» aus einem Paket von
+    vor 1.0 hiesse nun «Fassung 0.0».
 
 ---
 

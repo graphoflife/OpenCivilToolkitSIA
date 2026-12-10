@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f6c8eb4a710
+erzeugt: dc0d4ff43a99
 art: modul
 tags: [modul]
 ---
@@ -59,14 +59,6 @@ Sperrdatei liegt neben der Fassung und nicht in ihr: unter Windows liesse
 sich ein Ordner nicht umbenennen, in dem eine Datei offen ist.
 
 ## Inhalt
-
-### ordnername
-
-```python
-def ordnername(nummer: Optional[str]) -> str
-```
-
-Der Ordner einer Fassung unter [[opencivil.programm.paketordner#Konstanten|PROGRAMM]]: ihre Nummer, ohne eine [[opencivil.programm.paketordner#Konstanten|OHNE_NUMMER]].
 
 ### paket
 
@@ -165,7 +157,6 @@ Die Zahlen einer Fassung, wenn `name` eine ist – sonst `None`.
 - `PYODIDE = 'pyodide'` – Wo Pyodide im Paket liegt, und unter welcher Adresse die Seite es sucht.
 - `PYODIDE_ADRESSE = 'web/vendor/pyodide'`
 - `CODE = Path(__file__).resolve().parents[2]` – Der Ordner mit `opencivil/` – im Repo das Repo, im Paket eine Fassung.
-- `OHNE_NUMMER = '0.0'` – Wie eine Fassung heisst, die noch keine Nummer hat: ein Paket von vor der ersten Freigabe. Jede freigegebene ist neuer.
 - `UMBENENNEN_S = 10.0` – So lange versucht es unter Windows, einen Ordner umzubenennen, den ein Virenscanner eben liest, in Sekunden.
 
 ## Braucht

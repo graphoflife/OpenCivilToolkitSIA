@@ -45,7 +45,7 @@ from typing import Any, BinaryIO, List, Optional, Tuple
 from opencivil import fassung
 from opencivil.core.sprache import satzanfang
 from opencivil.programm import NAME
-from opencivil.programm.paketordner import SUMMEN, ZIP, ordnername
+from opencivil.programm.paketordner import SUMMEN, ZIP
 
 
 class FreigabeFehler(Exception):
@@ -79,7 +79,7 @@ GITHUB = Quelle(
     dateien=f"{fassung.FREIGABEN}/download")
 
 #: Wer fragt: das Programm und seine Fassung -- GitHub will einen Absender.
-ABSENDER = f"{NAME}/{ordnername(fassung.FASSUNG)}"
+ABSENDER = f"{NAME}/{fassung.FASSUNG}"
 
 #: So lange wartet das Programm auf jede Antwort, in Sekunden, und so gross darf die Liste sein.
 WARTEN_S = 30.0

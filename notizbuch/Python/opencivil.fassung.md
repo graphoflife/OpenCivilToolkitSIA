@@ -1,5 +1,5 @@
 ---
-erzeugt: 20ee13610cc3
+erzeugt: fb9ba6f238b9
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,8 @@ Die Nummer der Fassung steht hier und nur hier (Plan vom 2026-12-04,
 Schritt 2): «1.0», «1.1», eine reine Korrektur «1.0.1». Sie nennt die
 zuletzt freigegebene Fassung. Gesetzt wird sie im Commit einer Freigabe,
 und bis zur nächsten bleibt sie stehen – was dazwischen auf `main`
-dazukommt, ist noch keine Fassung. Vor der ersten Freigabe ist sie `None`.
+dazukommt, ist noch keine Fassung. Bis zur ersten Freigabe, 1.0 am
+2026-12-05, war sie `None`.
 
 Die Brücke ([[opencivil.web.bruecke]]) schreibt sie in `web/index.html`,
 für «Über» und die Einstellungen; der MCP-Zugang nennt sie in
@@ -111,7 +112,7 @@ Was die Fassung neu bringt, je Sprache – aus [[opencivil.fassung#neu_text|neu_
 
 ## Konstanten
 
-- `FASSUNG = '1.0'` – Die zuletzt freigegebene Fassung – `None` vor der ersten.
+- `FASSUNG = '1.0'` – Die zuletzt freigegebene Fassung.
 - `REPO = 'https://github.com/graphoflife/OpenCivilToolkitSIA'` – Wo das Werkzeug liegt, und seine Freigaben mit allem zum Herunterladen.
 - `FREIGABEN = f'{REPO}/releases'`
 - `ORDNER = Path(__file__).resolve().parents[1] / 'fassungen'` – Was jede Fassung neu bringt: `fassungen/1.1.md` und so fort.

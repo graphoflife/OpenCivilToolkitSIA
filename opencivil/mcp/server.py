@@ -30,8 +30,8 @@ from opencivil.projekt.aufbau import BAUTEILE
 FASSUNGEN = ("2025-06-18", "2025-03-26", "2024-11-05")
 
 #: Was ``initialize`` ueber den Server sagt -- mit der Fassung des Werkzeugs
-#: (:mod:`opencivil.fassung`), vor der ersten Freigabe «0».
-SERVER = {"name": "opencivil", "title": "OpenCivilToolkitSIA", "version": FASSUNG or "0"}
+#: (:mod:`opencivil.fassung`).
+SERVER = {"name": "opencivil", "title": "OpenCivilToolkitSIA", "version": FASSUNG}
 
 #: Was eine KI vor dem ersten Werkzeug wissen sollte -- ``instructions`` von
 #: ``initialize``. Die Apps kommen aus :data:`BAUTEILE`: bis 2026-12-10 stand

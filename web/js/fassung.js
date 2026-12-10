@@ -28,12 +28,12 @@ function teil(auswahl) {
   return vorlage?.content.querySelector(auswahl)?.cloneNode(true) ?? null;
 }
 
-/** «Fassung 1.1 · Datenfassung 1 · alle Fassungen» -- vor der ersten Freigabe ohne Nummer. */
+/** «Fassung 1.1 · Datenfassung 1 · alle Fassungen». */
 export function fassungszeile() {
   return teil('.fassung-zeile');
 }
 
-/** «Neu in Fassung 1.1» mit seinen Sätzen -- null vor der ersten Freigabe. */
+/** «Neu in Fassung 1.1» mit seinen Sätzen. */
 export function wasNeuIst() {
   return teil('.fassung-neu');
 }

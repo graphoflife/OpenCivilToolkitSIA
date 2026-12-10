@@ -6,7 +6,8 @@ Die Nummer der Fassung steht hier und nur hier (Plan vom 2026-12-04,
 Schritt 2): «1.0», «1.1», eine reine Korrektur «1.0.1». Sie nennt die
 zuletzt freigegebene Fassung. Gesetzt wird sie im Commit einer Freigabe,
 und bis zur nächsten bleibt sie stehen -- was dazwischen auf ``main``
-dazukommt, ist noch keine Fassung. Vor der ersten Freigabe ist sie ``None``.
+dazukommt, ist noch keine Fassung. Bis zur ersten Freigabe, 1.0 am
+2026-12-05, war sie ``None``.
 
 Die Brücke (:mod:`opencivil.web.bruecke`) schreibt sie in ``web/index.html``,
 für «Über» und die Einstellungen; der MCP-Zugang nennt sie in
@@ -34,10 +35,10 @@ from __future__ import annotations
 import re
 import unicodedata
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Tuple
 
-#: Die zuletzt freigegebene Fassung -- ``None`` vor der ersten.
-FASSUNG: Optional[str] = "1.0"
+#: Die zuletzt freigegebene Fassung.
+FASSUNG = "1.0"
 
 #: Wo das Werkzeug liegt, und seine Freigaben mit allem zum Herunterladen.
 REPO = "https://github.com/graphoflife/OpenCivilToolkitSIA"

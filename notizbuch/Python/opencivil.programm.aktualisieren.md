@@ -1,5 +1,5 @@
 ---
-erzeugt: 951564db260c
+erzeugt: f8832e04a5de
 art: modul
 tags: [modul]
 ---
@@ -291,14 +291,6 @@ def _wann(zeit: datetime, jetzt: datetime) -> str
 
 «heute um 10:05», sonst «am 4.12.2026 um 10:05» – in der Zeit dieses Rechners.
 
-### _genannt
-
-```python
-def _genannt(nummer: str) -> str
-```
-
-«Fassung 1.2» – die ohne Nummer, von vor der ersten Freigabe, in Worten.
-
 
 ## Konstanten
 
@@ -313,7 +305,6 @@ def _genannt(nummer: str) -> str
 
 ## Braucht
 
-- [[opencivil.core.sprache]]
 - [[opencivil.fassung]]
 - [[opencivil.programm.freigaben]]
 - [[opencivil.programm.merken]]

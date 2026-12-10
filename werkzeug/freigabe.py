@@ -88,7 +88,7 @@ def _fassung_der_marke(marke: str) -> str:
     if nummer != fassung.FASSUNG:
         raise FreigabeFehler(
             f"Die Marke {marke} gibt die Fassung {nummer} frei, opencivil/fassung.py nennt aber "
-            + (f"{fassung.FASSUNG}." if fassung.FASSUNG else "noch keine."))
+            f"{fassung.FASSUNG}.")
     return nummer
 
 
@@ -100,13 +100,11 @@ def pruefen(marke: str) -> List[str]:
         geprueft = [f"{marke} ist eine Probe: freigegeben wird nichts."]
     else:
         geprueft = [f"Die Marke {marke} passt zur Fassung {_fassung_der_marke(marke)}."]
-    if fassung.FASSUNG is not None:
-        try:
-            saetze = fassung.neu(fassung.FASSUNG)
-        except ValueError as fehler:
-            raise FreigabeFehler(str(fehler)) from None
-        geprueft.append(f"Was Fassung {fassung.FASSUNG} neu bringt, steht in "
-                        f"{len(saetze)} Sprachen da.")
+    try:
+        saetze = fassung.neu(fassung.FASSUNG)
+    except ValueError as fehler:
+        raise FreigabeFehler(str(fehler)) from None
+    geprueft.append(f"Was Fassung {fassung.FASSUNG} neu bringt, steht in {len(saetze)} Sprachen da.")
     if not bruecke.fassung_stimmt():
         raise FreigabeFehler("Die Fassung in web/index.html passt nicht zu opencivil/fassung.py: "
                              "'python3 -m opencivil.web.bruecke' laufen lassen.")
