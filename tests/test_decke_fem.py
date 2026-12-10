@@ -354,8 +354,8 @@ class TestSeite(unittest.TestCase):
     def setUpClass(cls):
         cls.projekt = mit_lasten()
         cls.projekt.decken[0].verfahren = Verfahren.FEM
-        cls.uebersicht = zeichnung(cls.projekt).daten["uebersicht"]
-        cls.e = bilder(cls.projekt, "GZT").daten["ergebnis"]
+        cls.uebersicht = zeichnung(cls.projekt).daten["zeichnung"]
+        cls.e = bilder(cls.projekt, "GZT").daten["im_fall"]
 
     def test_die_uebersicht(self):
         u = self.uebersicht
@@ -398,7 +398,7 @@ class TestSeite(unittest.TestCase):
         self.assertEqual((t["kennung"], t["L"]), ("T1", 3.0))
 
     def test_die_streifenmethode_hat_keine_durchbiegung(self):
-        self.assertNotIn("w", bilder(mit_lasten(), "GZT").daten["ergebnis"]["werte"])
+        self.assertNotIn("w", bilder(mit_lasten(), "GZT").daten["im_fall"]["werte"])
         groessen = {g["wert"]: g["verfahren"] for g in api.katalog()["decke"]["diagrammgroessen"]}
         self.assertEqual(groessen["w"], ["fem"])
         self.assertEqual(groessen["m_x"], ["streifen", "fem"])

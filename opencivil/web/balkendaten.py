@@ -268,7 +268,7 @@ def faelle(befund: Optional[Systembefund]) -> List[str]:
     return [f.name for f in befund.ergebnis.faelle] if befund is not None else []
 
 
-def umrisse(system: Stabwerksrechnung, loesung: Any) -> Dict[str, List[List[List[float]]]]:
+def umrisse(system: Stabwerksrechnung) -> Dict[str, List[List[List[float]]]]:
     """
     Je Querschnitt eines Systems sein Umriss in mm, fuer das Bildchen in
     seiner Zeile (Benutzer, 2026-10-24) -- ihn kennt jeder Querschnitt selbst
@@ -276,7 +276,7 @@ def umrisse(system: Stabwerksrechnung, loesung: Any) -> Dict[str, List[List[List
     Ein Querschnitt, der nicht geht, hat keinen.
     """
     return {q.kennung: [[[round(y, 1), round(z, 1)] for y, z in p]
-                        for p in ([] if q.fehler else q.umriss(loesung))]
+                        for p in ([] if q.fehler else q.umriss())]
             for q in system.querschnitte}
 
 

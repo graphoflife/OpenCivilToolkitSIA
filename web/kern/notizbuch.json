@@ -13753,12 +13753,12 @@
         "AusBauteil",
         "AusBauteil.bauteil",
         "AusBauteil.modulfrage",
+        "AusBauteil.umriss",
         "AusPlatte",
+        "AusPlatte.streifen",
         "AusPlatte.flaechenwerte",
-        "AusPlatte.umriss",
         "AusAnalyse",
         "AusAnalyse.flaechenwerte",
-        "AusAnalyse.umriss",
         "_stellen"
       ]
     },
@@ -14581,16 +14581,10 @@
         "_widerspruch",
         "geometrie",
         "analysediagramme",
+        "zeichnung",
         "_balkensystem",
-        "balkensystem_verlauf",
-        "decke_zeichnung",
-        "fachwerk_zeichnung",
         "fachwerk_suchen",
         "_fachwerkmodell",
-        "mauerwerk_zeichnung",
-        "boeschung_zeichnung",
-        "_zeichnung_was_fehlt",
-        "decke_ergebnis",
         "balkensystem_bearbeiten",
         "_vorlagenwahl",
         "vorlage",
@@ -14805,10 +14799,15 @@
       "art": "modul",
       "kurz": "was die Oberflaeche je Bauteil zeichnet, nach seiner Art.",
       "stichworte": [
+        "Fallbilder",
+        "Zeichnung",
+        "_leer",
         "_balkensystem",
+        "_balkensystem_leer",
         "_platte",
         "_analyse",
-        "zeichendaten"
+        "zeichendaten",
+        "unfertig"
       ]
     },
     {

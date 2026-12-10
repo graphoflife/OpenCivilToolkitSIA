@@ -36,10 +36,7 @@ from opencivil.bericht.latex_dokument import als_tex
 from opencivil.bericht.markdown import als_markdown
 from opencivil.core.rechenwerk import Loesung, RechenwerkFehler
 from opencivil.core.sprache import satzanfang
-from opencivil.projekt import (
-    Aufbau, BoeschungEintrag, DeckeEintrag, FachwerkmodellEintrag, Mappe, MauerwerkEintrag,
-    Projekt, ProjektFehler,
-)
+from opencivil.projekt import Aufbau, FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
 from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.lesen import inhalt_pruefen, ort_von
@@ -47,15 +44,9 @@ from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.projekt.staebe import MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
-from opencivil.stabwerk.system import Meldung
 from opencivil.stahlprofile import lage as profillage
-from opencivil.web import (
-    api, balkendaten, boeschungsdaten, deckendaten, diagrammdaten, fachwerkdaten, mauerwerkdaten,
-    speicher,
-    zeichengeometrie,
-)
+from opencivil.web import api, diagrammdaten, fachwerkdaten, speicher, zeichendaten, zeichengeometrie
 from opencivil.web.umschlag import endlich, fehlerdaten, umschlag
-from opencivil.web.zeichendaten import ZEICHENDATEN
 
 #: Das Gedaechtnis zwischen zwei Anfragen -- siehe :mod:`opencivil.web.speicher`.
 #: Im Modul und damit im Prozess: beim Server die laufende Sitzung, im Browser
@@ -563,6 +554,54 @@ def analysediagramme(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     return {"diagramme": daten}
 
 
+def zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+    """
+    Was ein Zeichenfenster nach jeder Aenderung unter seine Teile legt: die
+    Zeichendaten des Bauteils ``kennung``, wie sie auch die Rechnung bringt
+    (:mod:`opencivil.web.zeichendaten`) -- ohne auf die Rechnung des ganzen
+    Projekts zu warten. Gerechnet wird das eine Bauteil, aus dem
+    Zwischenspeicher, wenn er es zu dieser Beschreibung noch hat.
+
+    Fehlt ihm etwas, ohne das es gar nicht gebaut wird -- ein Material --,
+    ist das keine falsche Anfrage: dann ist die Zeichnung leer, und ihre
+    Meldung sagt es, grau, rot, wo es sich widerspricht
+    (:func:`~opencivil.web.zeichendaten.unfertig`). Bis 2026-12-10 hatte
+    jedes Zeichenfenster seine eigene Anfrage; die der Decke, des
+    Fachwerkmodells und des Balkensystems antworteten dann mit einem
+    Fehler, und er stand rot.
+
+    Mit ``fall`` kommen die Bilder in diesem Fall dazu, ``im_fall`` -- gross,
+    und nur gebraucht, wenn jemand hinsieht: die Verlaeufe eines
+    Balkensystems, Schnittkraefte und Lager einer Decke. Rechnet das Bauteil
+    nicht, gibt es keine. Einen Fall, den es nicht gibt, weist die Anfrage
+    ab, ebenso einen Fall bei einem Bauteil, das gar nicht gebaut ist: das
+    Bild sagt dann, warum.
+    """
+    projekt = _projekt(rumpf)
+    kennung = projekt.bauteil(str(rumpf.get("kennung") or "")).kennung
+    fall = str(rumpf.get("fall") or "")
+    aufbau = _aufbauen(projekt)
+    fehlt = aufbau.unfertige.get(kennung)
+    if fehlt is not None and not fall:
+        return {"zeichnung": zeichendaten.unfertig(fehlt), "im_fall": None}
+    teil = aufbau.bauteil(kennung)
+    loesung = _bauteil_rechnen(projekt, aufbau, kennung)
+    art = zeichendaten.ZEICHNUNGEN[teil.art.name]
+    daten = endlich(art.daten(aufbau, kennung, loesung))
+    if not fall:
+        return {"zeichnung": daten, "im_fall": None}
+    if art.im_fall is None:
+        raise DienstFehler(400, f"«{teil.eintrag.name}» hat keine Bilder je Fall.")
+    befund = loesung.befunde.get(teil.objekt.rechnung.id)
+    gerechnet = art.im_fall.faelle(befund)
+    if not gerechnet:
+        return {"zeichnung": daten, "im_fall": None}
+    if fall not in gerechnet:
+        raise DienstFehler(400, f"Einen Fall «{fall}» gibt es in «{teil.eintrag.name}» nicht. "
+                                f"Gerechnet sind: {', '.join(gerechnet)}.")
+    return {"zeichnung": daten, "im_fall": endlich(art.im_fall.bilder(teil, befund, fall))}
+
+
 def _balkensystem(projekt: Projekt, rumpf: Mapping[str, Any]) -> MitStaeben:
     """Ein Balkensystem, eben oder im Raum -- beide bedienen dieselben Anfragen."""
     kennung = str(rumpf.get("kennung") or "")
@@ -570,76 +609,6 @@ def _balkensystem(projekt: Projekt, rumpf: Mapping[str, Any]) -> MitStaeben:
     if not isinstance(eintrag, MitStaeben):
         raise DienstFehler(400, f"'{kennung}' ist kein Balkensystem.")
     return eintrag
-
-
-def balkensystem_verlauf(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-    """
-    Die Bilder eines Balkensystems in einem Fall: je Stab die
-    Schnittgroessen und die Verschiebung, je Knoten seine Verschiebung. Eine eigene Anfrage wie die
-    Diagramme der Querschnittsanalyse -- gross, und nur gebraucht, wenn
-    jemand hinsieht. Gerechnet wird aus dem Zwischenspeicher, wenn er das
-    System zu dieser Beschreibung noch hat.
-
-    Ein System, das sich nicht rechnen laesst, ist keine falsche Anfrage:
-    dann ist ``verlauf`` leer, und die Uebersicht sagt warum. Ohne ``fall``
-    kommen nur die Zeichendaten des Systems (:mod:`opencivil.web.zeichendaten`)
-    -- was das Zeichenfenster nach jeder Aenderung braucht: Meldungen, Knoten
-    ohne Drehsteifigkeit, was sich bewegt, die Achsen der Linien.
-    """
-    projekt = _projekt(rumpf)
-    eintrag = _balkensystem(projekt, rumpf)
-    aufbau = _aufbauen(projekt)
-    teil = aufbau.bauteil(eintrag.kennung)
-    loesung = _bauteil_rechnen(projekt, aufbau, eintrag.kennung)
-    daten = endlich(ZEICHENDATEN[teil.art.name](aufbau, eintrag.kennung, loesung))
-    befund = loesung.befunde.get(teil.objekt.rechnung.id)
-    fall = str(rumpf.get("fall") or "")
-    gerechnet = balkendaten.faelle(befund)
-    if not fall or not gerechnet:
-        return {"verlauf": None, **daten}
-    if fall not in gerechnet:
-        raise DienstFehler(400, f"Einen Fall «{fall}» gibt es in «{eintrag.name}» nicht. "
-                                f"Gerechnet sind: {', '.join(gerechnet)}.")
-    return {"verlauf": endlich(balkendaten.verlauf(befund, fall)), **daten}
-
-
-def _decke(projekt: Projekt, rumpf: Mapping[str, Any]) -> DeckeEintrag:
-    kennung = str(rumpf.get("kennung") or "")
-    eintrag = projekt.bauteil(kennung)
-    if not isinstance(eintrag, DeckeEintrag):
-        raise DienstFehler(400, f"'{kennung}' ist keine Decke.")
-    return eintrag
-
-
-def decke_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-    """
-    Was das Zeichenfenster einer Decke unter ihre Teile legt -- die Streifen,
-    wie die Last auf die Richtungen geht, die Meldungen
-    (:func:`deckendaten.uebersicht`). Eine eigene Anfrage wie die Uebersicht
-    des Balkensystems: gebraucht nach jeder Aenderung, ohne auf die Rechnung
-    des ganzen Projekts zu warten. Gerechnet wird die eine Decke, aus dem
-    Zwischenspeicher, wenn er sie zu dieser Beschreibung noch hat.
-    """
-    projekt = _projekt(rumpf)
-    kennung = _decke(projekt, rumpf).kennung
-    aufbau = _aufbauen(projekt)
-    loesung = _bauteil_rechnen(projekt, aufbau, kennung)
-    return {"uebersicht": endlich(deckendaten.zeichnung(aufbau, kennung, loesung))}
-
-
-def fachwerk_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-    """
-    Was das Zeichenfenster eines Fachwerkmodells unter seine Teile legt --
-    seine Meldungen (:func:`fachwerkdaten.uebersicht`). Wie bei der Decke
-    eine eigene Anfrage, gebraucht nach jeder Aenderung; gerechnet wird das
-    eine Modell, aus dem Zwischenspeicher, wenn er es zu dieser
-    Beschreibung noch hat.
-    """
-    projekt = _projekt(rumpf)
-    kennung = _fachwerkmodell(projekt, rumpf).kennung
-    aufbau = _aufbauen(projekt)
-    loesung = _bauteil_rechnen(projekt, aufbau, kennung)
-    return {"uebersicht": endlich(fachwerkdaten.zeichnung(aufbau, kennung, loesung))}
 
 
 def fachwerk_suchen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
@@ -664,77 +633,6 @@ def _fachwerkmodell(projekt: Projekt, rumpf: Mapping[str, Any]) -> Fachwerkmodel
     if not isinstance(eintrag, FachwerkmodellEintrag):
         raise DienstFehler(400, f"'{kennung}' ist kein Fachwerkmodell.")
     return eintrag
-
-
-def mauerwerk_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-    """
-    Was das Zeichenfenster einer Wand aus Mauerwerk unter ihre Teile legt --
-    Meldungen, Pfeiler, Stuerze (:func:`mauerwerkdaten.uebersicht`). Wie beim
-    Fachwerkmodell eine eigene Anfrage nach jeder Aenderung.
-    """
-    return _zeichnung_was_fehlt(rumpf, MauerwerkEintrag, "kein Mauerwerk", mauerwerkdaten)
-
-
-def boeschung_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-    """
-    Was das Zeichenfenster einer Boeschung unter und ueber ihre Linien legt --
-    Meldungen, die Flaechen der Schichten und die Gleitkreise mit ihrem F
-    (:func:`boeschungsdaten.uebersicht`). Wie bei der Wand aus Mauerwerk eine
-    eigene Anfrage nach jeder Aenderung.
-    """
-    return _zeichnung_was_fehlt(rumpf, BoeschungEintrag, "keine Böschung", boeschungsdaten)
-
-
-def _zeichnung_was_fehlt(rumpf: Mapping[str, Any], klasse: type, kein: str, daten: Any) -> Dict[str, Any]:
-    """
-    Die Zeichnung eines Bauteils der Art ``klasse`` -- ``kein`` sagt, was die
-    Anfrage sonst nennt -- nach ``daten``, seinem Modul mit ``zeichnung`` und
-    ``uebersicht``. Fehlt dem Bauteil noch etwas, das es gar nicht rechnen
-    laesst -- ein Material --, steht das allein in seinen Meldungen: grau,
-    rot, wo es sich widerspricht, etwa ein Beton als Wasser. Bis 2026-12-03
-    kam die Zeichnung einer Boeschung ohne Wasser gar nicht.
-    """
-    projekt = _projekt(rumpf)
-    eintrag = projekt.bauteil(str(rumpf.get("kennung") or ""))
-    if not isinstance(eintrag, klasse):
-        raise DienstFehler(400, f"'{eintrag.kennung}' ist {kein}.")
-    aufbau = _aufbauen(projekt)
-    unfertig = aufbau.unfertige.get(eintrag.kennung)
-    if unfertig is not None:
-        meldung = Meldung(f"{satzanfang(unfertig.grund)}.", fehler=unfertig.falsch,
-                          unfertig=not unfertig.falsch)
-        return {"uebersicht": {**daten.uebersicht(None), "meldungen": [meldung.als_dict()]}}
-    loesung = _bauteil_rechnen(projekt, aufbau, eintrag.kennung)
-    return {"uebersicht": endlich(daten.zeichnung(aufbau, eintrag.kennung, loesung))}
-
-
-def decke_ergebnis(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-    """
-    Die Bilder einer Decke in einem Fall: Momente und Querkraefte in Zellen,
-    ihre groessten Werte, die Kraefte der Lager und die Verlaeufe laengs der
-    Schnitte (:func:`deckendaten.ergebnis`).
-    Eine eigene Anfrage wie der Verlauf des Balkensystems -- gross, und nur
-    gebraucht, wenn jemand hinsieht.
-
-    Eine Decke, die sich nicht rechnen laesst, ist keine falsche Anfrage:
-    dann ist ``ergebnis`` leer, und die Uebersicht sagt warum.
-    """
-    projekt = _projekt(rumpf)
-    decke = _decke(projekt, rumpf)
-    kennung = decke.kennung
-    aufbau = _aufbauen(projekt)
-    loesung = _bauteil_rechnen(projekt, aufbau, kennung)
-    befund = loesung.befunde.get(aufbau.decken[kennung].rechnung.id)
-    uebersicht = endlich(deckendaten.uebersicht(befund))
-    fall = str(rumpf.get("fall") or "")
-    gerechnet = deckendaten.faelle(befund)
-    if not fall or not gerechnet:
-        return {"ergebnis": None, "uebersicht": uebersicht}
-    if fall not in gerechnet:
-        raise DienstFehler(400, f"Einen Fall «{fall}» gibt es in «{projekt.bauteil(kennung).name}» "
-                                f"nicht. Gerechnet sind: {', '.join(gerechnet)}.")
-    return {"ergebnis": endlich(deckendaten.ergebnis(befund, fall, decke.schnittlinien())),
-            "uebersicht": uebersicht}
 
 
 def balkensystem_bearbeiten(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
@@ -915,14 +813,9 @@ ANFRAGEN: Dict[str, Callable[[Mapping[str, Any]], Dict[str, Any]]] = {
     "bewehrung_suchen": bewehrung_suchen,
     "geometrie": geometrie,
     "analysediagramme": analysediagramme,
-    "balkensystem_verlauf": balkensystem_verlauf,
+    "zeichnung": zeichnung,
     "balkensystem_bearbeiten": balkensystem_bearbeiten,
-    "decke_zeichnung": decke_zeichnung,
-    "decke_ergebnis": decke_ergebnis,
-    "fachwerk_zeichnung": fachwerk_zeichnung,
     "fachwerk_suchen": fachwerk_suchen,
-    "mauerwerk_zeichnung": mauerwerk_zeichnung,
-    "boeschung_zeichnung": boeschung_zeichnung,
     "vorlage": vorlage,
     "vorlage_einsetzen": vorlage_einsetzen,
 }

@@ -161,8 +161,13 @@ class Stabquerschnitt(ABC):
                       kennwerte: Sequence[Kennwert] = EBEN) -> Tuple[List[Berechnung], Werte]:
         """Die Berechnungen fuer die ``kennwerte`` -- und je Kennwert seine Wert-ID."""
 
-    def umriss(self, loesung: Any) -> Umriss:
-        """Sein Umriss in mm, fuer das Bildchen seiner Zeile -- ohne einen leer."""
+    def umriss(self) -> Umriss:
+        """
+        Sein Umriss in mm, fuer das Bildchen seiner Zeile -- ohne einen leer.
+        Er steht fest, sobald der Querschnitt gebaut ist: bis 2026-12-10 las
+        der Streifen einer Platte seine Masse aus der Loesung, und einer
+        Antwort aus dem Zwischenspeicher, der sie fehlten, fehlte das Bild.
+        """
         return []
 
     def _wert(self, definieren: Definieren, kurz: str, symbol: str, einheit: Einheit,
@@ -230,7 +235,7 @@ class NachVorlage(Stabquerschnitt):
                                        kennwerte, self.traegheit)
         return berechnungen + formeln, werte
 
-    def umriss(self, loesung: Any) -> Umriss:
+    def umriss(self) -> Umriss:
         """
         Der Umriss der Vorlage -- um z gebogen liegt das Profil im ebenen
         Rahmen, das Bild dreht sich darum um 90°. Bis 2026-11-19 stand ein
@@ -273,6 +278,12 @@ class AusBauteil(Stabquerschnitt):
     baut ihre Berechnungen selbst ein.
     """
 
+    flaechen: Tuple[Sequence[Tuple[float, float]], ...] = ()
+    """
+    Die Polygone seiner Flaechen, in mm, fuer das Bild -- Aussparungen mit,
+    das Bild fuellt gerade-ungerade. Leer, solange das Bauteil nicht gebaut ist.
+    """
+
     @property
     def bauteil(self) -> str:
         return self.bezug
@@ -281,21 +292,22 @@ class AusBauteil(Stabquerschnitt):
     def modulfrage(self) -> Optional[Any]:
         return self.eq
 
+    def umriss(self) -> Umriss:
+        return list(self.flaechen)
+
 
 @dataclass(frozen=True, kw_only=True)
 class AusPlatte(AusBauteil):
     """Der Streifen ``b × h`` einer Platte -- ``quelle`` sind ``b`` und ``h``."""
 
+    @staticmethod
+    def streifen(b: Groesse, h: Groesse) -> Tuple[Sequence[Tuple[float, float]], ...]:
+        """Die Flaechen des Streifens ``b × h``, fuer :attr:`flaechen`."""
+        return tuple(RECHTECK.umriss({"b": b.in_einheit(MM), "h": h.in_einheit(MM)}))
+
     def flaechenwerte(self, definieren: Definieren, abschnitt: Abschnitt, index: str,
                       kennwerte: Sequence[Kennwert] = EBEN) -> Tuple[List[Berechnung], Werte]:
         return self._formeln(RECHTECK, self.quelle, definieren, abschnitt, index, kennwerte)
-
-    def umriss(self, loesung: Any) -> Umriss:
-        werte = [loesung.werte.get(self.quelle[k]) for k in ("b", "h")]
-        if not all(werte):
-            return []
-        b, h = (w.groesse.in_einheit(MM) for w in werte)
-        return RECHTECK.umriss({"b": b, "h": h})
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -306,8 +318,6 @@ class AusAnalyse(AusBauteil):
     ``I_yz`` dazu (:data:`DEVIATIONSMOMENT`).
     """
 
-    flaechen: Tuple[Sequence[Tuple[float, float]], ...] = ()
-    """Die Polygone ihrer Flaechen, in mm -- Aussparungen mit, das Bild fuellt gerade-ungerade."""
 
     def flaechenwerte(self, definieren: Definieren, abschnitt: Abschnitt, index: str,
                       kennwerte: Sequence[Kennwert] = EBEN) -> Tuple[List[Berechnung], Werte]:
@@ -317,9 +327,6 @@ class AusAnalyse(AusBauteil):
             id=d.id, ausgabe=d, funktion=_derselbe, eingaben={"wert": self.quelle[k.kurzname]},
             titel=f"{k.beschreibung}, «{self.name}» (Bruttoquerschnitt der {self.herkunft})",
             abschnitt=abschnitt))
-
-    def umriss(self, loesung: Any) -> Umriss:
-        return list(self.flaechen)
 
 
 def _derselbe(wert: Groesse) -> Groesse:

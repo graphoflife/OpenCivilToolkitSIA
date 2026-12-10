@@ -48,7 +48,7 @@
  * den Kern (Anfrage `balkensystem_bearbeiten`): dabei entstehen Lastwerte --
  * der Wert einer Trapezlast am Schnitt, gespiegelte Stellen. Die Meldungen,
  * die Knoten ohne Drehsteifigkeit und was sich bewegt, wenn das System
- * beweglich ist, kommen vom Kern (Anfrage `balkensystem_verlauf`) und gelten
+ * beweglich ist, kommen vom Kern (Anfrage `zeichnung`) und gelten
  * nur, solange die Zeichnung dieselbe ist, nach der gefragt wurde. Gezeichnet
  * wird hier -- auch die Länge eines Lastpfeils, die nur dem Auge dient.
  */
@@ -75,7 +75,7 @@ import {
 } from './bs_teile.js';
 import { el, melden, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
-import { ausVorlage, eintragVon, kernAntwort, zustand } from './zustand.js';
+import { ausVorlage, eintragVon, kernAntwort } from './zustand.js';
 
 /** Meter statt Millimeter, zwei Werkzeuge, ein Rahmen hängt an seinen Knoten. */
 const EINSTELLUNG = {
@@ -139,8 +139,8 @@ function vorgabenNeu() {
  * Was der Adapter eines Systems über die gemeinsame Grundlage hinaus weiss
  * (cad_app.js). `raum`: ob es im Raum liegt; `klassen`: unter welchem Namen
  * die Vorlagen seiner Teile stehen; `achsen`: je Linie ihre Achsen vom Kern.
- * Ihn fragt der Adapter nach dem System (Anfrage `balkensystem_verlauf`);
- * die Achsen gelten, bis die nächste Antwort neue bringt -- auch wenn sich
+ * Von der Zeichnung, die das Fenster beim Kern holt, nimmt er die
+ * Übersicht; die Achsen gelten, bis die nächste Antwort neue bringt -- auch wenn sich
  * die Zeichnung inzwischen geändert hat: so springt die Faser nicht bei
  * jeder Eingabe weg und wieder her.
  */
@@ -177,10 +177,9 @@ function adapter(kennung) {
       rahmen: lastenRahmen,
     },
     umriss: () => umriss(eintragVon(kennung), achsen),
-    fragen: () => api.balkensystemVerlauf(zustand.projekt, kennung),
-    nehmen: (_, antwort) => {
-      if (antwort.achsen) bs.achsen = antwort.achsen;
-      return antwort.uebersicht;
+    nehmen: (_, { zeichnung }) => {
+      if (zeichnung.achsen) bs.achsen = zeichnung.achsen;
+      return zeichnung.uebersicht;
     },
     eigenschaften,
     neuEigenschaften,

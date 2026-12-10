@@ -42,7 +42,7 @@
  * Gleitkörper sie halten und mit wie viel -- so, wie der Kern es fand.
  *
  * WAS DER KERN SAGT:
- * Anfrage `boeschung_zeichnung`: die Meldungen, je Schicht ihre Fläche --
+ * Anfrage `zeichnung`: die Meldungen, je Schicht ihre Fläche --
  * wie weit sie hinunter reicht, weiss nur er --, je Gleitkreis und
  * Gleitpolygon sein Gleitkörper mit F und je Suchraster sein Farbfeld, der
  * Kreis, den es fand, und das Gleitpolygon seiner Polygonsuche. Sie gelten
@@ -53,7 +53,6 @@
  * Grenzen der Felder sagt der Kern (`katalog.felder`).
  */
 
-import { api } from './api.js';
 import {
   VAR, mitVar, verhaltenSchalter, wahlBlock, wahlSchalter,
 } from './bausteine.js';
@@ -182,8 +181,7 @@ function vorgabenNeu() {
 
 /**
  * Was der Adapter einer Böschung über die gemeinsame Grundlage hinaus weiss
- * (cad_app.js). Den Kern fragt er nach der Zeichnung (Anfrage
- * `boeschung_zeichnung`).
+ * (cad_app.js).
  */
 function adapter(kennung) {
   const bo = { kennung, vorgaben: vorgabenNeu(), vorsilben: katalog('boeschung', 'vorsilben') };
@@ -200,8 +198,6 @@ function adapter(kennung) {
     flaecheAnlegen: listeAnlegen,
     zeichnen,
     umriss: () => umrissVon((eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [30, 15]]),
-    fragen: () => api.boeschungZeichnung(zustand.projekt, kennung),
-    nehmen: (_, antwort) => antwort.uebersicht,
     eigenschaften,
     neuEigenschaften,
   };

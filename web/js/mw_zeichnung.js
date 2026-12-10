@@ -18,7 +18,7 @@
  * das nur über den Öffnungen zu und sagt es sonst rot.
  *
  * WAS DER KERN SAGT:
- * Anfrage `mauerwerk_zeichnung`: die Meldungen, je Öffnung die Fläche ihres
+ * Anfrage `zeichnung`: die Meldungen, je Öffnung die Fläche ihres
  * Sturzes, die Pfeiler und je Pfeiler und Sturzauflager das Urteil, das an
  * ihm gilt. Sie gelten nur, solange die Zeichnung dieselbe ist, nach der
  * gefragt wurde; bis die nächste Antwort da ist, steht die letzte blass.
@@ -27,7 +27,6 @@
  * Grenzen der Felder sagt der Kern (`katalog.felder`).
  */
 
-import { api } from './api.js';
 import {
   mitBild, mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
@@ -129,8 +128,7 @@ function vorgabenNeu() {
 
 /**
  * Was der Adapter einer Wand über die gemeinsame Grundlage hinaus weiss
- * (cad_app.js). Den Kern fragt er nach der Zeichnung (Anfrage
- * `mauerwerk_zeichnung`).
+ * (cad_app.js).
  */
 function adapter(kennung) {
   const mw = {
@@ -159,8 +157,6 @@ function adapter(kennung) {
     trefferradius: (a, art) => (art.liste === 'linienlasten' ? PFEIL.linie / a.v.massstab : 0),
     umriss: () => umrissVon(
       (eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [6, 3]]),
-    fragen: () => api.mauerwerkZeichnung(zustand.projekt, kennung),
-    nehmen: (_, antwort) => antwort.uebersicht,
     eigenschaften,
     neuEigenschaften,
   };

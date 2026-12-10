@@ -77,10 +77,10 @@ def befund(p, w):
 
 def zeichnung(p, w):
     """Was die Oberfläche unter die Zeichnung der Wand legt."""
-    antwort = dienst.bearbeite("mauerwerk_zeichnung",
+    antwort = dienst.bearbeite("zeichnung",
                                {"projekt": p.als_dict(), "kennung": w.kennung})
     assert antwort.status == 200, antwort.daten
-    return antwort.daten["uebersicht"]
+    return antwort.daten["zeichnung"]
 
 
 class TestMaterial(unittest.TestCase):
@@ -271,7 +271,7 @@ class TestMauerwerkUndDicke(unittest.TestCase):
 
 
 class TestDieZeichnung(unittest.TestCase):
-    """Die Anfrage `mauerwerk_zeichnung`: was die Oberfläche unter die Teile legt."""
+    """Die Anfrage `zeichnung` einer Wand: was die Oberfläche unter die Teile legt."""
 
     def test_die_wand_des_beispiels(self):
         p = Projekt(name="Probe")

@@ -1,5 +1,5 @@
 ---
-erzeugt: 88a3293b419b
+erzeugt: 3c7e1644dd23
 art: modul
 tags: [modul]
 ---
@@ -164,7 +164,7 @@ Die Namen der gerechneten Faelle, Lastfaelle zuerst.
 ### umrisse
 
 ```python
-def umrisse(system: Stabwerksrechnung, loesung: Any) -> Dict[str, List[List[List[float]]]]
+def umrisse(system: Stabwerksrechnung) -> Dict[str, List[List[List[float]]]]
 ```
 
 Je Querschnitt eines Systems sein Umriss in mm, fuer das Bildchen in
@@ -217,6 +217,5 @@ fuer eine Linie ohne Stab, in den Koordinaten der Zeichnung
 ## Gebraucht von
 
 - [[opencivil.web.api]]
-- [[opencivil.web.dienst]]
 - [[opencivil.web.systemkatalog]]
 - [[opencivil.web.zeichendaten]]

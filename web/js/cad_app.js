@@ -32,6 +32,7 @@
  * Liste und das schwebende Fenster, die heutige Seitenleiste.
  */
 
+import { api } from './api.js';
 import {
   VAR, gemeinsam, kernFragt, klappgruppe, mitVar, wahlSchalter,
 } from './bausteine.js';
@@ -50,11 +51,13 @@ import {
 /**
  * Die Zeichenfenster einer App. `praefix` trennt sie von denen anderer
  * Apps, `teile(kennung)` liefert, was der Adapter darüber hinaus weiss --
- * Einstellung, Arten, Zeichnen, Seitenleiste (cad_fenster.js) und
- * was sie den Kern fragt, wenn sie fragt (`fragen`, siehe `kernFragen`).
- * `einrichten(a)`
- * hängt an das Fenster, was die App an ihm braucht. Wer eine Kennung
- * vergisst (`ansichtVergessen`), vergisst auch ihr Fenster.
+ * Einstellung, Arten, Zeichnen, Seitenleiste (cad_fenster.js). Den Kern
+ * fragt das Fenster nach der Zeichnung seines Eintrags (`zeichnung`, siehe
+ * `kernFragen`); fragt eine App anderes (`fragen`) oder nimmt sie nur einen
+ * Teil der Antwort (`nehmen`), sagt sie es -- `fragen: null`, wenn sie gar
+ * nicht fragt. `einrichten(a)` hängt an das Fenster, was die App an ihm
+ * braucht. Wer eine Kennung vergisst (`ansichtVergessen`), vergisst auch
+ * ihr Fenster.
  */
 export function cadApp(praefix, teile, einrichten = () => {}) {
   const schluessel = (kennung) => `${praefix}:${kennung}`;
@@ -70,6 +73,8 @@ export function cadApp(praefix, teile, einrichten = () => {}) {
         gezeichnet: listeMarkieren,
         geaendert: kernFragen,
         kern: { gefragt: null, antwort: null, fehler: null },
+        fragen: () => api.zeichnung(zustand.projekt, kennung),
+        nehmen: (_, antwort) => antwort.zeichnung,
         aufgeklappt: new Set(),
         ...teile(kennung),
       };
@@ -95,7 +100,7 @@ export function cadApp(praefix, teile, einrichten = () => {}) {
  */
 function kernFragen(a) {
   const {
-    kern: k, fragen, nehmen = (_, antwort) => antwort, beantwortet = () => {},
+    kern: k, fragen, nehmen, beantwortet = () => {},
   } = a.adapter;
   if (!fragen || !a.adapter.zeichnung()) return;
   const jetzt = zustand.fassung;

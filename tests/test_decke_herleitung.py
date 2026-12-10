@@ -89,8 +89,8 @@ class TestKolloquium4(unittest.TestCase):
 
     def test_dieselben_zahlen_wie_im_bild(self):
         """Die grössten Schnittkräfte stehen im Bericht wie im Bild, am selben Ort."""
-        bild = dienst.bearbeite("decke_ergebnis", {"projekt": PROJEKT.als_dict(), "kennung": kennung("Kolloquium 4"),
-                                                   "fall": "q_d"}).daten["ergebnis"]["extreme"]
+        bild = dienst.bearbeite("zeichnung", {"projekt": PROJEKT.als_dict(), "kennung": kennung("Kolloquium 4"),
+                                                   "fall": "q_d"}).daten["im_fall"]["extreme"]
         zeilen = self.zeilen("Schnittkräfte der Platte, je Meter")
         self.assertEqual([g for g, *_ in SCHNITTKRAEFTE], list(GROESSEN))
         for (groesse, *_), zeile in zip(SCHNITTKRAEFTE, zeilen):

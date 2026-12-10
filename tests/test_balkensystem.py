@@ -243,8 +243,8 @@ class TestGrenzwerteAmBildschirm(unittest.TestCase):
         # Ohne Last längs verschiebt sich der Träger nur quer -- so weit, wie
         # er sich gegen die Sehne durchbiegt. Der Bericht nennt dieselbe Stelle.
         w = fall["grenzen"]["w"]["massgebend"]
-        verlauf = dienst.bearbeite("balkensystem_verlauf",
-                                   {"projekt": d, "kennung": "r1", "fall": "G"}).daten["verlauf"]
+        verlauf = dienst.bearbeite("zeichnung",
+                                   {"projekt": d, "kennung": "r1", "fall": "G"}).daten["im_fall"]
         self.assertAlmostEqual(verlauf["groesste_verschiebung"], w["wert"], places=9)
         self.assertIn(f"L1, w = {w['wert']:.2f} mm bei x = 3.00 m", str(traeger().rechnen().bericht()))
 
@@ -261,9 +261,9 @@ class TestAchsenVomKern(unittest.TestCase):
         s = p.balkensystem("Linien")
         for von, bis in linien:
             s.linie(von, bis)
-        antwort = dienst.bearbeite("balkensystem_verlauf", {"projekt": p.als_dict(), "kennung": s.kennung})
+        antwort = dienst.bearbeite("zeichnung", {"projekt": p.als_dict(), "kennung": s.kennung})
         self.assertEqual(antwort.status, 200)
-        return antwort.daten["achsen"]
+        return antwort.daten["zeichnung"]["achsen"]
 
     def test_die_faser_liegt_rechts_der_laufrichtung(self):
         """In den Koordinaten der Zeichnung, [x, z] -- auch für eine Linie ohne Stab."""
@@ -586,9 +586,9 @@ class TestRechnen(unittest.TestCase):
         self.assertFalse(uebersicht["gueltig"])
         self.assertIn("beweglich", uebersicht["meldungen"][0]["text"])
         self.assertTrue(uebersicht["beweglich"])
-        verlauf = dienst.bearbeite("balkensystem_verlauf",
+        verlauf = dienst.bearbeite("zeichnung",
                                    {"projekt": p.als_dict(), "kennung": "r1", "fall": "G"})
-        self.assertEqual((verlauf.status, verlauf.daten["verlauf"]), (200, None))
+        self.assertEqual((verlauf.status, verlauf.daten["im_fall"]), (200, None))
 
     def test_unbestimmte_drehung(self):
         """Ein Fachwerkknoten: alle Stäbe gelenkig, die Drehung ist gestrichen."""
@@ -599,9 +599,9 @@ class TestRechnen(unittest.TestCase):
         s.linie((6, 0), (3, 3), querschnitt=q, material="M1", gelenk_ende=True)
         e = p.rechnen()
         self.assertEqual(e.balkensystem("r1").ergebnis.unbestimmt(), ["K3"])
-        antwort = dienst.bearbeite("balkensystem_verlauf",
+        antwort = dienst.bearbeite("zeichnung",
                                    {"projekt": p.als_dict(), "kennung": "r1", "fall": "G"})
-        knoten = antwort.daten["verlauf"]["knoten"]["K3"]
+        knoten = antwort.daten["im_fall"]["knoten"]["K3"]
         self.assertTrue(knoten["unbestimmt"])
         self.assertIsNone(knoten["phi"])
 
@@ -677,11 +677,11 @@ class TestZwischenspeicher(unittest.TestCase):
         d = self.beschreibung()
         self.rechnen(d, frisch=True)
         dienst.SPEICHER.treffer = 0
-        antwort = dienst.bearbeite("balkensystem_verlauf",
+        antwort = dienst.bearbeite("zeichnung",
                                    {"projekt": d, "kennung": "r1", "fall": "G"})
         self.assertEqual(antwort.status, 200)
         self.assertEqual(dienst.SPEICHER.treffer, 1)
-        self.assertIn("L1", antwort.daten["verlauf"]["staebe"])
+        self.assertIn("L1", antwort.daten["im_fall"]["staebe"])
 
 
 class TestBearbeiten(unittest.TestCase):
@@ -709,10 +709,10 @@ class TestBearbeiten(unittest.TestCase):
             "projekt": d, "kennung": "r1", "aktion": "teilen", "linie": "L1", "anteil": 0.5})
         knoten = {k["kennung"]: (k["x"], k["z"]) for k in antwort.daten["balkensystem"]["knoten"]}
         self.assertEqual(knoten["K3"], (3.0, 0.0))
-        antwort = dienst.bearbeite("balkensystem_verlauf", {"projekt": d, "kennung": "r1"})
+        antwort = dienst.bearbeite("zeichnung", {"projekt": d, "kennung": "r1"})
         self.assertEqual(antwort.status, 200)
-        self.assertIsNone(antwort.daten["verlauf"])
-        self.assertTrue(antwort.daten["uebersicht"]["gueltig"])
+        self.assertIsNone(antwort.daten["im_fall"])
+        self.assertTrue(antwort.daten["zeichnung"]["uebersicht"]["gueltig"])
 
     def test_falsche_anfragen(self):
         d = traeger().als_dict()

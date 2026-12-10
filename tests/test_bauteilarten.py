@@ -19,7 +19,7 @@ from opencivil.projekt import Projekt
 from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.eintraege import BauteilEintrag
 from opencivil.web.api import katalog
-from opencivil.web.zeichendaten import ZEICHENDATEN
+from opencivil.web.zeichendaten import ZEICHNUNGEN
 
 WURZEL = Path(__file__).resolve().parents[1]
 JS = WURZEL / "web" / "js"
@@ -31,7 +31,7 @@ class TestJedeArtIstVerzeichnet(unittest.TestCase):
         self.assertEqual(set(ANGABEN), {a.name for a in BAUTEILE})
 
     def test_was_die_oberflaeche_zeichnet(self):
-        self.assertEqual(set(ZEICHENDATEN), {a.name for a in BAUTEILE})
+        self.assertEqual(set(ZEICHNUNGEN), {a.name for a in BAUTEILE})
 
 
 class TestVertraege(unittest.TestCase):

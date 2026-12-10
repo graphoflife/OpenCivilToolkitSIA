@@ -1,5 +1,5 @@
 ---
-erzeugt: e47b44ee512a
+erzeugt: cae48883169f
 art: modul
 tags: [modul]
 ---
@@ -132,10 +132,13 @@ Die Berechnungen fuer die `kennwerte` – und je Kennwert seine Wert-ID.
 #### Stabquerschnitt.umriss
 
 ```python
-def umriss(self, loesung: Any) -> Umriss
+def umriss(self) -> Umriss
 ```
 
 Sein Umriss in mm, fuer das Bildchen seiner Zeile – ohne einen leer.
+Er steht fest, sobald der Querschnitt gebaut ist: bis 2026-12-10 las
+der Streifen einer Platte seine Masse aus der Loesung, und einer
+Antwort aus dem Zwischenspeicher, der sie fehlten, fehlte das Bild.
 
 #### Stabquerschnitt._formeln
 
@@ -178,7 +181,7 @@ def flaechenwerte(self, definieren: Definieren, abschnitt: Abschnitt, index: str
 #### NachVorlage.umriss
 
 ```python
-def umriss(self, loesung: Any) -> Umriss
+def umriss(self) -> Umriss
 ```
 
 Der Umriss der Vorlage – um z gebogen liegt das Profil im ebenen
@@ -214,6 +217,7 @@ Aus einem Bauteil des Projekts – seine Werte gehen ein, und er kann ein E_eq h
 - `bezug: str` – Die Kennung der Platte oder Analyse.
 - `quelle: Mapping[str, str] = field(default_factory=dict)` – Die Wert-IDs, aus denen er rechnet.
 - `eq: Optional[Any] = None` – Die Frage nach seinem E_eq ([[opencivil.spannungsanalyse.modul#Modulfrage|Modulfrage]]) – sie gilt fuer die Staebe, die sein Material nehmen; `None`: E_cm. Sie baut ihre Berechnungen selbst ein.
+- `flaechen: Tuple[Sequence[Tuple[float, float]], ...] = ()` – Die Polygone seiner Flaechen, in mm, fuer das Bild – Aussparungen mit, das Bild fuellt gerade-ungerade. Leer, solange das Bauteil nicht gebaut ist.
 
 #### AusBauteil.bauteil
 
@@ -229,6 +233,12 @@ def bauteil(self) -> str
 def modulfrage(self) -> Optional[Any]
 ```
 
+#### AusBauteil.umriss
+
+```python
+def umriss(self) -> Umriss
+```
+
 ### AusPlatte
 
 ```python
@@ -238,16 +248,19 @@ class AusPlatte(AusBauteil)
 
 Der Streifen `b × h` einer Platte – `quelle` sind `b` und `h`.
 
+#### AusPlatte.streifen
+
+```python
+@staticmethod
+def streifen(b: Groesse, h: Groesse) -> Tuple[Sequence[Tuple[float, float]], ...]
+```
+
+Die Flaechen des Streifens `b × h`, fuer [[opencivil.stabwerk.stabquerschnitt#AusPlatte|flaechen]].
+
 #### AusPlatte.flaechenwerte
 
 ```python
 def flaechenwerte(self, definieren: Definieren, abschnitt: Abschnitt, index: str, kennwerte: Sequence[Kennwert]=EBEN) -> Tuple[List[Berechnung], Werte]
-```
-
-#### AusPlatte.umriss
-
-```python
-def umriss(self, loesung: Any) -> Umriss
 ```
 
 ### AusAnalyse
@@ -261,18 +274,10 @@ Der Bruttoquerschnitt einer Querschnittsanalyse – `quelle` je
 Kennwert, `I` ist `I_y`. Mit `I_y` und `I_z` gefragt, gibt er
 `I_yz` dazu ([[opencivil.stabwerk.stabquerschnitt#Konstanten|DEVIATIONSMOMENT]]).
 
-- `flaechen: Tuple[Sequence[Tuple[float, float]], ...] = ()` – Die Polygone ihrer Flaechen, in mm – Aussparungen mit, das Bild fuellt gerade-ungerade.
-
 #### AusAnalyse.flaechenwerte
 
 ```python
 def flaechenwerte(self, definieren: Definieren, abschnitt: Abschnitt, index: str, kennwerte: Sequence[Kennwert]=EBEN) -> Tuple[List[Berechnung], Werte]
-```
-
-#### AusAnalyse.umriss
-
-```python
-def umriss(self, loesung: Any) -> Umriss
 ```
 
 ### _stellen

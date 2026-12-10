@@ -56,11 +56,11 @@ def mit_lasten() -> Projekt:
 
 
 def zeichnung(p: Projekt, kennung: str = "e1"):
-    return dienst.bearbeite("decke_zeichnung", {"projekt": p.als_dict(), "kennung": kennung})
+    return dienst.bearbeite("zeichnung", {"projekt": p.als_dict(), "kennung": kennung})
 
 
 def bilder(p: Projekt, fall: str = "", kennung: str = "e1"):
-    return dienst.bearbeite("decke_ergebnis", {"projekt": p.als_dict(), "kennung": kennung, "fall": fall})
+    return dienst.bearbeite("zeichnung", {"projekt": p.als_dict(), "kennung": kennung, "fall": fall})
 
 
 class TestBeschreibung(unittest.TestCase):
@@ -246,7 +246,7 @@ class TestRichtungen(unittest.TestCase):
         p = zwei_felder()
         platte = p.decken[0].platten[1]
         platte.richtungen_von_hand, platte.richtung_1, platte.richtung_2 = True, 30.0, 120.0
-        self.assertEqual(zeichnung(p).daten["uebersicht"]["von_selbst"], {"P1": [0.0, 90.0]})
+        self.assertEqual(zeichnung(p).daten["zeichnung"]["von_selbst"], {"P1": [0.0, 90.0]})
 
 
 class TestLasten(unittest.TestCase):
@@ -295,7 +295,7 @@ class TestLasten(unittest.TestCase):
             ("Kombination «GZT»: ein Beiwert gehört zu einem Lastfall, den es nicht gibt – "
              "er zählt nicht.", False)])
         self.assertNotIn("PL2", [l.name for lf in decke.lastfaelle for l in lf.lasten])
-        self.assertTrue(zeichnung(p).daten["uebersicht"]["gerechnet"])
+        self.assertTrue(zeichnung(p).daten["zeichnung"]["gerechnet"])
 
     def test_gleiche_namen_halten_die_decke_auf(self):
         """Mit denselben Worten wie im Balkensystem -- die Regel steht an einer Stelle."""
@@ -315,7 +315,7 @@ class TestLasten(unittest.TestCase):
 
     def test_die_probe_je_fall(self):
         """Je Fall tragen die Lager die ganze Last; eine Kombination ist die Summe ihrer Fälle mal Beiwert."""
-        faelle = {f["name"]: f for f in zeichnung(mit_lasten()).daten["uebersicht"]["faelle"]}
+        faelle = {f["name"]: f for f in zeichnung(mit_lasten()).daten["zeichnung"]["faelle"]}
         self.assertEqual(list(faelle),
                          ["Eigengewicht", "Auflast", "Nutzlast", "GZT", "GZT günstig"])
         # 4 · 3 · 0.20 · 25 + 4 · 3 · 0.25 · 25 kN; 1.5 · 12 + 8 · 2; 3 · 4 + 20.
@@ -333,7 +333,7 @@ class TestLasten(unittest.TestCase):
         p = mit_lasten()
         p.decken[0].flaechenlasten[0].knoten[1:3] = [p.decken[0].netz().an(9.0, 0.5),
                                                      p.decken[0].netz().an(9.0, 2.5)]
-        faelle = {f["name"]: f for f in zeichnung(p).daten["uebersicht"]["faelle"]}
+        faelle = {f["name"]: f for f in zeichnung(p).daten["zeichnung"]["faelle"]}
         # Von x = 8 bis 9 liegt sie neben den Platten: 3 kN/m² · 1 m · 2 m.
         self.assertAlmostEqual(faelle["Nutzlast"]["daneben"], 6.0, places=6)
         self.assertAlmostEqual(faelle["GZT"]["daneben"], 1.5 * 6.0, places=6)
@@ -356,17 +356,7 @@ class TestZeichnung(unittest.TestCase):
         self.assertTrue(bild["anteile"] and all(0.0 <= a["anteil"] <= 100.0 for a in bild["anteile"]))
         self.assertEqual({g["richtung"] for g in bild["grenzen"]}, {1, 2})
         # Die eigene Anfrage des Zeichenfensters sagt dasselbe.
-        self.assertEqual(zeichnung(zwei_felder()).daten["uebersicht"], bild)
-
-    def test_nur_fuer_eine_decke(self):
-        """Die Übersicht wie die Bilder eines Falls."""
-        p = zwei_felder()
-        p.balkensystem("Träger")
-        for anfrage, antwort in (("zeichnung", zeichnung(p, "r1")),
-                                 ("bilder", bilder(p, "GZT", "r1"))):
-            with self.subTest(anfrage=anfrage):
-                self.assertEqual((antwort.status, antwort.daten["fehler"]),
-                                 (400, "'r1' ist keine Decke."))
+        self.assertEqual(zeichnung(zwei_felder()).daten["zeichnung"], bild)
 
     def test_ohne_platte_wird_nichts_gerechnet(self):
         """
@@ -378,7 +368,7 @@ class TestZeichnung(unittest.TestCase):
         p.decke("Leer").standardfaelle()
         antwort = zeichnung(p)
         self.assertEqual(antwort.status, 200)
-        uebersicht = antwort.daten["uebersicht"]
+        uebersicht = antwort.daten["zeichnung"]
         self.assertFalse(uebersicht["gerechnet"])
         self.assertEqual(uebersicht["meldungen"], [
             {"text": "Noch keine Platte – mit «Platte» zeichnen.", "elemente": [], "fehler": False,
@@ -387,7 +377,7 @@ class TestZeichnung(unittest.TestCase):
     def test_die_meldung_nennt_die_kennung_im_projekt(self):
         p = zwei_felder()
         p.decken[0].platte([(10, 0), (12, 0), (12, 2), (10, 2)], beton="b1", h=200)
-        meldungen = zeichnung(p).daten["uebersicht"]["meldungen"]
+        meldungen = zeichnung(p).daten["zeichnung"]["meldungen"]
         ohne = [m for m in meldungen if "trägt keine Richtung" in m["text"]]
         self.assertEqual([m["elemente"] for m in ohne], [["P3"]])
 
@@ -408,7 +398,7 @@ class TestZeichnung(unittest.TestCase):
                 p.decken[0].platten[1].beton = wahl
                 antwort = zeichnung(p)
                 self.assertEqual(antwort.status, 200)
-                uebersicht = antwort.daten["uebersicht"]
+                uebersicht = antwort.daten["zeichnung"]
                 self.assertFalse(uebersicht["gerechnet"])
                 self.assertEqual([(m["text"], m["elemente"], m["fehler"], m["unfertig"])
                                   for m in uebersicht["meldungen"]],
@@ -421,7 +411,7 @@ class TestBilder(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.antwort = bilder(mit_lasten(), "GZT")
-        cls.e = cls.antwort.daten["ergebnis"]
+        cls.e = cls.antwort.daten["im_fall"]
 
     def test_die_zellen_decken_die_platten(self):
         self.assertEqual(self.antwort.status, 200)
@@ -452,7 +442,7 @@ class TestBilder(unittest.TestCase):
         self.assertLess(self.e["extreme"]["m_x"]["kleinst"]["wert"], 0.0)
 
     def test_die_lager_tragen_die_last(self):
-        faelle = {f["name"]: f for f in self.antwort.daten["uebersicht"]["faelle"]}
+        faelle = {f["name"]: f for f in self.antwort.daten["zeichnung"]["faelle"]}
         stuetzen = sum(s["F"] for s in self.e["stuetzen"])
         waende = sum(l["F"] for l in self.e["linienlager"])
         self.assertAlmostEqual(stuetzen + waende, faelle["GZT"]["lager"], places=3)
@@ -476,7 +466,7 @@ class TestBilder(unittest.TestCase):
         d.lager((0, 0), (0, 1))
         d.lager((4, 0), (4, 1))
         d.plattenlast(d.lastfall("q"), "P1", 10.0)
-        e = bilder(p, "q").daten["ergebnis"]
+        e = bilder(p, "q").daten["im_fall"]
         self.assertEqual(len(e["mitten"]), len(e["zellen"]))
         g = e["gefaelle"]
         for (x, _), m_x, v_x, m_y in zip(e["mitten"], g["m_x"], g["v_x"], g["m_y"]):
@@ -496,7 +486,7 @@ class TestBilder(unittest.TestCase):
             d.lager(a, b, eingespannt=True)
             fall = d.lastfall("q")
             d.plattenlast(fall, "P1", 10.0)
-            (wand,) = bilder(p, "q").daten["ergebnis"]["linienlager"]
+            (wand,) = bilder(p, "q").daten["im_fall"]["linienlager"]
             self.assertTrue(wand["eingespannt"])
             self.assertAlmostEqual(wand["F"], 20.0, places=6)
             self.assertAlmostEqual(wand["m_max"], -20.0, places=6)
@@ -509,7 +499,7 @@ class TestBilder(unittest.TestCase):
         """
         p = beispiele.jeder_nachweis()
         k4 = next(d for d in p.decken if d.name == "Kolloquium 4")
-        e = bilder(p, "q_d", k4.kennung).daten["ergebnis"]
+        e = bilder(p, "q_d", k4.kennung).daten["im_fall"]
         self.assertEqual(e["extreme"]["m_x"]["kleinst"], {"wert": -60.121, "ort": [4.5, 5.0]})
         self.assertEqual(e["extreme"]["m_y"]["groesst"]["wert"], 123.728)
         self.assertEqual(e["extreme"]["m_y"]["groesst"]["ort"][0], 4.5)
@@ -521,8 +511,8 @@ class TestBilder(unittest.TestCase):
     def test_ohne_fall_nur_die_uebersicht(self):
         antwort = bilder(mit_lasten())
         self.assertEqual(antwort.status, 200)
-        self.assertIsNone(antwort.daten["ergebnis"])
-        self.assertTrue(antwort.daten["uebersicht"]["gerechnet"])
+        self.assertIsNone(antwort.daten["im_fall"])
+        self.assertTrue(antwort.daten["zeichnung"]["gerechnet"])
 
     def test_ein_fall_den_es_nicht_gibt(self):
         antwort = bilder(mit_lasten(), "GZX")

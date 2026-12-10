@@ -85,8 +85,8 @@ def urteile(p, b):
 
 
 def zeichnung(p, b):
-    """Was die Anfrage `boeschung_zeichnung` der Oberfläche gibt."""
-    return dienst.ANFRAGEN["boeschung_zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["uebersicht"]
+    """Was die Anfrage `zeichnung` der Oberfläche zu einer Böschung gibt."""
+    return dienst.ANFRAGEN["zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["zeichnung"]
 
 
 class TestGleitkoerper(unittest.TestCase):

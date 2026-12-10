@@ -35,7 +35,7 @@
  * darunter: neben den Lagern deckten sie einander, wo zwei Lager nahe
  * beisammen liegen, und am Rand liefen sie aus dem Bild.
  *
- * Die Bilder kommen aus einer eigenen Anfrage (`decke_ergebnis`), erst wenn
+ * Die Bilder kommen mit der Zeichnung in einem Fall (Anfrage `zeichnung`), erst wenn
  * jemand sie sehen will (fallantwort.js). Gerechnet wird hier nichts: Werte,
  * Extremstellen und Lagerkräfte kommen fertig aus dem Kern
  * (opencivil/web/deckendaten.py); hier stehen nur Lagen fürs Auge -- auf
@@ -372,9 +372,9 @@ function ergebnisKarte(kennung, decke, daten, zeile) {
     return karte(titel, [leerzustand(`${groesse.titel} gibt es nur in der ${namen.join(' und der ')}.`,
       `Unter «Verfahren» die ${namen[0]} wählen oder unter «Ergebnisse», was das Bild zeigt.`)]);
   }
-  const eintrag = antwortZu(kennung, fall, (f) => api.deckeErgebnis(zustand.projekt, kennung, f));
+  const eintrag = antwortZu(kennung, fall, (f) => api.zeichnung(zustand.projekt, kennung, f));
   if (eintrag.fehler) return karte(`${titel} – ${fall}`, [el('p.hinweis.hinweis-warnung', { text: eintrag.fehler })]);
-  const ergebnis = (eintrag.daten || eintrag.alt)?.ergebnis;
+  const ergebnis = (eintrag.daten || eintrag.alt)?.im_fall;
   if (!ergebnis) return karte(`${titel} – ${fall}`, [leerzustand('Bild wird gerechnet …')]);
   let inhalt;
   if (zeile.groesse === 'lager') inhalt = lagerInhalt(decke, daten, ergebnis);

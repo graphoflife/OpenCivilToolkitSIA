@@ -29,8 +29,8 @@ def einfeld() -> Projekt:
 
 def bild(p: Projekt, fall: str = "q", kennung: str = "e1"):
     """Das Bild des Falls, wie die Oberfläche es bekommt."""
-    antwort = dienst.bearbeite("decke_ergebnis", {"projekt": p.als_dict(), "kennung": kennung, "fall": fall})
-    return antwort.daten["ergebnis"]
+    antwort = dienst.bearbeite("zeichnung", {"projekt": p.als_dict(), "kennung": kennung, "fall": fall})
+    return antwort.daten["im_fall"]
 
 
 def schnitte(p: Projekt, fall: str = "q"):

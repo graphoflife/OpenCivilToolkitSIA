@@ -1,5 +1,5 @@
 ---
-erzeugt: 8ac0cd2c0e8a
+erzeugt: 6f9d2b4f97dc
 art: modul
 tags: [modul]
 ---
@@ -764,4 +764,5 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.zeichendaten]]
 - [[opencivil.web.zeichengeometrie]]

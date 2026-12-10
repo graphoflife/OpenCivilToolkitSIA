@@ -284,7 +284,7 @@ class TestBericht(unittest.TestCase):
     def test_zeichnung(self):
         """Die Last liegt auf dem Gelände unter ihr; am Gleitkörper, wer ihn hält, mit ΔR_d."""
         p, b = projekt()
-        u = dienst.ANFRAGEN["boeschung_zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["uebersicht"]
+        u = dienst.ANFRAGEN["zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["zeichnung"]
         self.assertEqual(u["lasten"], [{"name": "L1", "linie": [[0.0, 0.0], [3.0, 1.875]]},
                                        {"name": "L2", "linie": [[10.0, 5.0], [16.0, 5.0]]}])
         k = u["koerper"][0]
@@ -300,7 +300,7 @@ class TestBericht(unittest.TestCase):
         p.fluessigkeit()
         boeschungen(p)
         b = p.boeschungen[2]
-        u = dienst.ANFRAGEN["boeschung_zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["uebersicht"]
+        u = dienst.ANFRAGEN["zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["zeichnung"]
         self.assertEqual(u["meldungen"], [])
         g1, r1 = u["koerper"][0], u["raster"][0]["kreis"]
         self.assertAlmostEqual(g1["F"], 2.153, delta=0.001)

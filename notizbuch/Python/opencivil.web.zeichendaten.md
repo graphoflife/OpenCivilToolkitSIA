@@ -1,5 +1,5 @@
 ---
-erzeugt: 972b21ceb53b
+erzeugt: d88a5bbd2818
 art: modul
 tags: [modul]
 ---
@@ -9,18 +9,63 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Je Bauteilart ([[opencivil.projekt.aufbau#Konstanten|BAUTEILE]]) die Funktion,
-die aus Aufbau und Loesung die Zeichendaten eines Eintrags macht. Die
-Bilder der Platte kommen anders, aus den Linien und Kurven der Antwort und
-aus eigenen Anfragen – sie bekommt hier nur, was sie bei ihrer Bewehrung
-sagt; ebenso die Querschnittsanalyse nur, was sie aus einem Balkensystem
-nimmt. Die
-Schnittstelle legt sie unter einem Schluessel ab, `zeichendaten[kennung]`
-([[opencivil.web.zeichendaten#zeichendaten|zeichendaten]]). Fehlt hier eine Art, meldet sich das beim Laden –
-nicht erst als leeres Bild. Bis 2026-11-10 stand je Art ein eigener
-Schluessel in der Antwort.
+Je Bauteilart ([[opencivil.projekt.aufbau#Konstanten|BAUTEILE]]) ihre
+[[opencivil.web.zeichendaten#Zeichnung|Zeichnung]]: was aus Aufbau und Loesung die Zeichendaten eines
+Eintrags macht, was sie zeigen, solange ihm noch etwas fehlt, und wo es sie
+gibt, die Bilder in einem Fall. Die Bilder der Platte kommen anders, aus
+den Linien und Kurven der Antwort und aus eigenen Anfragen – sie bekommt
+hier nur, was sie bei ihrer Bewehrung sagt; ebenso die Querschnittsanalyse
+nur, was sie aus einem Balkensystem nimmt.
+
+Die Rechnung legt die Zeichendaten jedes Bauteils unter seiner Kennung ab,
+`zeichendaten[kennung]` ([[opencivil.web.zeichendaten#zeichendaten|zeichendaten]]); ein Zeichenfenster fragt
+nach jeder Aenderung nach seinen ([[opencivil.web.dienst#zeichnung|opencivil.web.dienst.zeichnung]]).
+Fehlt hier eine Art, meldet sich das beim Laden – nicht erst als leeres
+Bild. Bis 2026-11-10 stand je Art ein eigener Schluessel in der Antwort,
+bis 2026-12-10 hatte jedes Zeichenfenster seine eigene Anfrage, und nur
+zwei davon zeigten grau, was fehlt.
 
 ## Inhalt
+
+### Fallbilder
+
+```python
+@dataclass(frozen=True)
+class Fallbilder
+```
+
+Die Bilder eines Bauteils in einem Fall – gross, und nur gebraucht,
+wenn jemand hinsieht. `faelle`: aus seinem Befund, welche Faelle
+gerechnet sind, keiner, wenn es nicht rechnet; `bilder`: die in einem
+davon.
+
+- `faelle: Callable[[Any], List[str]]`
+- `bilder: Callable[[Bauteil, Any, str], Dict[str, Any]]`
+
+### Zeichnung
+
+```python
+@dataclass(frozen=True)
+class Zeichnung
+```
+
+Was die Oberflaeche von einem Bauteil einer Art zeichnet. `daten`: aus
+Aufbau und Loesung, auch wenn es nicht rechnet. `leer`: solange ihm
+etwas fehlt, ohne das es gar nicht gebaut wird, etwa ein Material –
+dieselben Schluessel, leer, darin nur die Meldungen, die das sagen
+([[opencivil.web.zeichendaten#unfertig|unfertig]]). `im_fall`: wo es sie gibt, die Bilder in einem Fall.
+
+- `daten: Callable[[Aufbau, str, Loesung], Dict[str, Any]]`
+- `leer: Callable[[Meldungen], Dict[str, Any]] = _nur_meldungen`
+- `im_fall: Optional[Fallbilder] = None`
+
+### _leer
+
+```python
+def _leer(uebersicht: Callable[[None], Dict[str, Any]]) -> Callable[[Meldungen], Dict[str, Any]]
+```
+
+Die Uebersicht ohne Befund – alles leer –, darin die Meldungen, warum.
 
 ### _balkensystem
 
@@ -31,6 +76,17 @@ def _balkensystem(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, A
 Eben wie im Raum: die knappe Uebersicht, je Querschnitt sein Umriss und
 die Achse, um die sich sein Profil biegt, und je Linie ihre Achsen, die
 die Oberflaeche nicht selbst legt – auch wenn das System nicht rechnet.
+
+### _balkensystem_leer
+
+```python
+def _balkensystem_leer(meldungen: Meldungen) -> Dict[str, Any]
+```
+
+Die Uebersicht eines Systems ohne Befund, darin die Meldungen. Ohne
+Achsen: das Fenster behaelt die der letzten Antwort, und die Faser
+springt nicht weg, solange etwa ein Material fehlt. Die Umrisse nimmt es
+aus der Rechnung.
 
 ### _platte
 
@@ -66,16 +122,32 @@ def zeichendaten(aufbau: Aufbau, loesung: Loesung) -> Dict[str, Any]
 
 Je Bauteil, nach Kennung, seine Zeichendaten.
 
+### unfertig
+
+```python
+def unfertig(fehlt: Unfertiges) -> Dict[str, Any]
+```
+
+Die Zeichendaten eines Bauteils, dem etwas fehlt, ohne das es nicht
+gebaut wird: leer, darin nur, was fehlt – grau, rot, wo es sich
+widerspricht, etwa ein Beton als Wasser.
+
 
 ## Konstanten
 
-- `ZEICHENDATEN = {PLATTE.name: _platte, ANALYSE.name: _analyse, BALKENSYSTEM.name: _ba…` – Je Bauteilart, nach ihrem Namen, was die Oberflaeche von einem Eintrag zeichnet. Bis 2026-12-03 stand bei der Platte `None`: ihre Bilder kommen anders, und gesagt hatte sie hier nichts.
+- `Meldungen = List[Dict[str, Any]]` – Die Meldungen einer Zeichnung, je `{text, elemente, fehler, unfertig}`.
+- `_VERLAEUFE = Fallbilder(balkendaten.faelle, lambda teil, befund, fall: balkendaten…` – Die Verlaeufe eines Balkensystems in einem Fall, eben wie im Raum.
+- `_DECKENBILDER = Fallbilder(deckendaten.faelle, lambda teil, befund, fall: deckendaten…` – Die Bilder einer Decke in einem Fall, auch laengs ihrer Schnitte.
+- `ZEICHNUNGEN = {PLATTE.name: Zeichnung(_platte), ANALYSE.name: Zeichnung(_analyse), …` – Je Bauteilart, nach ihrem Namen, was die Oberflaeche von einem Eintrag zeichnet. Bis 2026-12-03 stand bei der Platte `None`: ihre Bilder kommen anders, und gesagt hatte sie hier nichts.
 
 ## Braucht
 
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.stabwerk.system]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]

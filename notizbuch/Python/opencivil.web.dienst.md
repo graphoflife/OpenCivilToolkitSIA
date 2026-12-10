@@ -1,5 +1,5 @@
 ---
-erzeugt: 700f1ebe19e0
+erzeugt: d5b279017dc0
 art: modul
 tags: [modul]
 ---
@@ -347,6 +347,33 @@ sie zu genau dieser Beschreibung noch hat – nach einer Rechnung ist das
 der Fall. Sonst wird das eine Bauteil gerechnet. Die Diagramme selbst
 kommen aus [[opencivil.web.dienst#Konstanten|DIAGRAMME]], solange Abdruck und Schnitt dieselben sind.
 
+### zeichnung
+
+```python
+def zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+```
+
+Was ein Zeichenfenster nach jeder Aenderung unter seine Teile legt: die
+Zeichendaten des Bauteils `kennung`, wie sie auch die Rechnung bringt
+([[opencivil.web.zeichendaten]]) – ohne auf die Rechnung des ganzen
+Projekts zu warten. Gerechnet wird das eine Bauteil, aus dem
+Zwischenspeicher, wenn er es zu dieser Beschreibung noch hat.
+
+Fehlt ihm etwas, ohne das es gar nicht gebaut wird – ein Material –,
+ist das keine falsche Anfrage: dann ist die Zeichnung leer, und ihre
+Meldung sagt es, grau, rot, wo es sich widerspricht
+([[opencivil.web.zeichendaten#unfertig|unfertig]]). Bis 2026-12-10 hatte
+jedes Zeichenfenster seine eigene Anfrage; die der Decke, des
+Fachwerkmodells und des Balkensystems antworteten dann mit einem
+Fehler, und er stand rot.
+
+Mit `fall` kommen die Bilder in diesem Fall dazu, `im_fall` – gross,
+und nur gebraucht, wenn jemand hinsieht: die Verlaeufe eines
+Balkensystems, Schnittkraefte und Lager einer Decke. Rechnet das Bauteil
+nicht, gibt es keine. Einen Fall, den es nicht gibt, weist die Anfrage
+ab, ebenso einen Fall bei einem Bauteil, das gar nicht gebaut ist: das
+Bild sagt dann, warum.
+
 ### _balkensystem
 
 ```python
@@ -354,49 +381,6 @@ def _balkensystem(projekt: Projekt, rumpf: Mapping[str, Any]) -> MitStaeben
 ```
 
 Ein Balkensystem, eben oder im Raum – beide bedienen dieselben Anfragen.
-
-### balkensystem_verlauf
-
-```python
-def balkensystem_verlauf(rumpf: Mapping[str, Any]) -> Dict[str, Any]
-```
-
-Die Bilder eines Balkensystems in einem Fall: je Stab die
-Schnittgroessen und die Verschiebung, je Knoten seine Verschiebung. Eine eigene Anfrage wie die
-Diagramme der Querschnittsanalyse – gross, und nur gebraucht, wenn
-jemand hinsieht. Gerechnet wird aus dem Zwischenspeicher, wenn er das
-System zu dieser Beschreibung noch hat.
-
-Ein System, das sich nicht rechnen laesst, ist keine falsche Anfrage:
-dann ist `verlauf` leer, und die Uebersicht sagt warum. Ohne `fall`
-kommen nur die Zeichendaten des Systems ([[opencivil.web.zeichendaten]])
-– was das Zeichenfenster nach jeder Aenderung braucht: Meldungen, Knoten
-ohne Drehsteifigkeit, was sich bewegt, die Achsen der Linien.
-
-### decke_zeichnung
-
-```python
-def decke_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]
-```
-
-Was das Zeichenfenster einer Decke unter ihre Teile legt – die Streifen,
-wie die Last auf die Richtungen geht, die Meldungen
-([[opencivil.web.deckendaten#uebersicht|deckendaten.uebersicht]]). Eine eigene Anfrage wie die Uebersicht
-des Balkensystems: gebraucht nach jeder Aenderung, ohne auf die Rechnung
-des ganzen Projekts zu warten. Gerechnet wird die eine Decke, aus dem
-Zwischenspeicher, wenn er sie zu dieser Beschreibung noch hat.
-
-### fachwerk_zeichnung
-
-```python
-def fachwerk_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]
-```
-
-Was das Zeichenfenster eines Fachwerkmodells unter seine Teile legt –
-seine Meldungen ([[opencivil.web.fachwerkdaten#uebersicht|fachwerkdaten.uebersicht]]). Wie bei der Decke
-eine eigene Anfrage, gebraucht nach jeder Aenderung; gerechnet wird das
-eine Modell, aus dem Zwischenspeicher, wenn er es zu dieser
-Beschreibung noch hat.
 
 ### fachwerk_suchen
 
@@ -419,55 +403,6 @@ def _fachwerkmodell(projekt: Projekt, rumpf: Mapping[str, Any]) -> Fachwerkmodel
 ```
 
 Das Fachwerkmodell, das `kennung` nennt – sonst ist die Anfrage falsch.
-
-### mauerwerk_zeichnung
-
-```python
-def mauerwerk_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]
-```
-
-Was das Zeichenfenster einer Wand aus Mauerwerk unter ihre Teile legt –
-Meldungen, Pfeiler, Stuerze ([[opencivil.web.mauerwerkdaten#uebersicht|mauerwerkdaten.uebersicht]]). Wie beim
-Fachwerkmodell eine eigene Anfrage nach jeder Aenderung.
-
-### boeschung_zeichnung
-
-```python
-def boeschung_zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]
-```
-
-Was das Zeichenfenster einer Boeschung unter und ueber ihre Linien legt –
-Meldungen, die Flaechen der Schichten und die Gleitkreise mit ihrem F
-([[opencivil.web.boeschungsdaten#uebersicht|boeschungsdaten.uebersicht]]). Wie bei der Wand aus Mauerwerk eine
-eigene Anfrage nach jeder Aenderung.
-
-### _zeichnung_was_fehlt
-
-```python
-def _zeichnung_was_fehlt(rumpf: Mapping[str, Any], klasse: type, kein: str, daten: Any) -> Dict[str, Any]
-```
-
-Die Zeichnung eines Bauteils der Art `klasse` – `kein` sagt, was die
-Anfrage sonst nennt – nach `daten`, seinem Modul mit `zeichnung` und
-`uebersicht`. Fehlt dem Bauteil noch etwas, das es gar nicht rechnen
-laesst – ein Material –, steht das allein in seinen Meldungen: grau,
-rot, wo es sich widerspricht, etwa ein Beton als Wasser. Bis 2026-12-03
-kam die Zeichnung einer Boeschung ohne Wasser gar nicht.
-
-### decke_ergebnis
-
-```python
-def decke_ergebnis(rumpf: Mapping[str, Any]) -> Dict[str, Any]
-```
-
-Die Bilder einer Decke in einem Fall: Momente und Querkraefte in Zellen,
-ihre groessten Werte, die Kraefte der Lager und die Verlaeufe laengs der
-Schnitte ([[opencivil.web.deckendaten#ergebnis|deckendaten.ergebnis]]).
-Eine eigene Anfrage wie der Verlauf des Balkensystems – gross, und nur
-gebraucht, wenn jemand hinsieht.
-
-Eine Decke, die sich nicht rechnen laesst, ist keine falsche Anfrage:
-dann ist `ergebnis` leer, und die Uebersicht sagt warum.
 
 ### balkensystem_bearbeiten
 
@@ -601,15 +536,10 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.querschnitt.widerstandsflaeche]]
-- [[opencivil.stabwerk.system]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.web.api]]
-- [[opencivil.web.balkendaten]]
-- [[opencivil.web.boeschungsdaten]]
-- [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.fachwerkdaten]]
-- [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.speicher]]
 - [[opencivil.web.umschlag]]
 - [[opencivil.web.zeichendaten]]

@@ -120,7 +120,7 @@ class TestMaterialien(unittest.TestCase):
         p.balkensysteme[0].stabmaterialien[0].stoff = "b7"
         self.assertEqual(self.meldungen(p), ["L1 nimmt einen Beton des Projekts, aber das gewählte "
                                              "Material gibt es nicht mehr – eines wählen."])
-        antwort = dienst.bearbeite("balkensystem_verlauf", {"projekt": p.als_dict(), "kennung": "r1"})
+        antwort = dienst.bearbeite("zeichnung", {"projekt": p.als_dict(), "kennung": "r1"})
         self.assertEqual(antwort.status, 200)
 
     def test_baustahl_des_projekts(self):

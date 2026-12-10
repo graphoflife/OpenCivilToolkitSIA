@@ -2,32 +2,81 @@
 opencivil/web/zeichendaten.py -- was die Oberflaeche je Bauteil zeichnet, nach seiner Art.
 
 VERANTWORTUNG:
-Je Bauteilart (:data:`~opencivil.projekt.aufbau.BAUTEILE`) die Funktion,
-die aus Aufbau und Loesung die Zeichendaten eines Eintrags macht. Die
-Bilder der Platte kommen anders, aus den Linien und Kurven der Antwort und
-aus eigenen Anfragen -- sie bekommt hier nur, was sie bei ihrer Bewehrung
-sagt; ebenso die Querschnittsanalyse nur, was sie aus einem Balkensystem
-nimmt. Die
-Schnittstelle legt sie unter einem Schluessel ab, ``zeichendaten[kennung]``
-(:func:`zeichendaten`). Fehlt hier eine Art, meldet sich das beim Laden --
-nicht erst als leeres Bild. Bis 2026-11-10 stand je Art ein eigener
-Schluessel in der Antwort.
+Je Bauteilart (:data:`~opencivil.projekt.aufbau.BAUTEILE`) ihre
+:class:`Zeichnung`: was aus Aufbau und Loesung die Zeichendaten eines
+Eintrags macht, was sie zeigen, solange ihm noch etwas fehlt, und wo es sie
+gibt, die Bilder in einem Fall. Die Bilder der Platte kommen anders, aus
+den Linien und Kurven der Antwort und aus eigenen Anfragen -- sie bekommt
+hier nur, was sie bei ihrer Bewehrung sagt; ebenso die Querschnittsanalyse
+nur, was sie aus einem Balkensystem nimmt.
+
+Die Rechnung legt die Zeichendaten jedes Bauteils unter seiner Kennung ab,
+``zeichendaten[kennung]`` (:func:`zeichendaten`); ein Zeichenfenster fragt
+nach jeder Aenderung nach seinen (:func:`opencivil.web.dienst.zeichnung`).
+Fehlt hier eine Art, meldet sich das beim Laden -- nicht erst als leeres
+Bild. Bis 2026-11-10 stand je Art ein eigener Schluessel in der Antwort,
+bis 2026-12-10 hatte jedes Zeichenfenster seine eigene Anfrage, und nur
+zwei davon zeigten grau, was fehlt.
 """
 
 from __future__ import annotations
 
-from typing import Any, Callable, Dict
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, List, Optional
 
 from opencivil.core.rechenwerk import Loesung
-from opencivil.projekt import Aufbau
+from opencivil.core.sprache import satzanfang
+from opencivil.projekt import Aufbau, Bauteil
 from opencivil.projekt.aufbau import (
     ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN,
     FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG,
 )
+from opencivil.projekt.aufbau.kern import Unfertiges
+from opencivil.stabwerk.system import Meldung
 from opencivil.web import (
     balkendaten, boeschungsdaten, deckendaten, durchstanzdaten, erdbebendaten, fachwerkdaten,
     grundbruchdaten, mauerwerkdaten, pfahldaten, setzungsdaten,
 )
+
+#: Die Meldungen einer Zeichnung, je ``{text, elemente, fehler, unfertig}``.
+Meldungen = List[Dict[str, Any]]
+
+
+def _nur_meldungen(meldungen: Meldungen) -> Dict[str, Any]:
+    return {"meldungen": meldungen}
+
+
+@dataclass(frozen=True)
+class Fallbilder:
+    """
+    Die Bilder eines Bauteils in einem Fall -- gross, und nur gebraucht,
+    wenn jemand hinsieht. ``faelle``: aus seinem Befund, welche Faelle
+    gerechnet sind, keiner, wenn es nicht rechnet; ``bilder``: die in einem
+    davon.
+    """
+
+    faelle: Callable[[Any], List[str]]
+    bilder: Callable[[Bauteil, Any, str], Dict[str, Any]]
+
+
+@dataclass(frozen=True)
+class Zeichnung:
+    """
+    Was die Oberflaeche von einem Bauteil einer Art zeichnet. ``daten``: aus
+    Aufbau und Loesung, auch wenn es nicht rechnet. ``leer``: solange ihm
+    etwas fehlt, ohne das es gar nicht gebaut wird, etwa ein Material --
+    dieselben Schluessel, leer, darin nur die Meldungen, die das sagen
+    (:func:`unfertig`). ``im_fall``: wo es sie gibt, die Bilder in einem Fall.
+    """
+
+    daten: Callable[[Aufbau, str, Loesung], Dict[str, Any]]
+    leer: Callable[[Meldungen], Dict[str, Any]] = _nur_meldungen
+    im_fall: Optional[Fallbilder] = None
+
+
+def _leer(uebersicht: Callable[[None], Dict[str, Any]]) -> Callable[[Meldungen], Dict[str, Any]]:
+    """Die Uebersicht ohne Befund -- alles leer --, darin die Meldungen, warum."""
+    return lambda meldungen: {**uebersicht(None), "meldungen": meldungen}
 
 
 def _balkensystem(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
@@ -39,9 +88,28 @@ def _balkensystem(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, A
     teil = aufbau.teile[kennung]
     system = teil.objekt
     return {"uebersicht": balkendaten.uebersicht(loesung.befunde.get(system.rechnung.id)),
-            "umrisse": balkendaten.umrisse(system, loesung),
+            "umrisse": balkendaten.umrisse(system),
             "biegeachsen": balkendaten.biegeachsen(teil.eintrag),
             "achsen": balkendaten.stabachsen(system)}
+
+
+def _balkensystem_leer(meldungen: Meldungen) -> Dict[str, Any]:
+    """
+    Die Uebersicht eines Systems ohne Befund, darin die Meldungen. Ohne
+    Achsen: das Fenster behaelt die der letzten Antwort, und die Faser
+    springt nicht weg, solange etwa ein Material fehlt. Die Umrisse nimmt es
+    aus der Rechnung.
+    """
+    return {"uebersicht": {**balkendaten.uebersicht(None), "meldungen": meldungen}}
+
+
+#: Die Verlaeufe eines Balkensystems in einem Fall, eben wie im Raum.
+_VERLAEUFE = Fallbilder(balkendaten.faelle,
+                        lambda teil, befund, fall: balkendaten.verlauf(befund, fall))
+
+#: Die Bilder einer Decke in einem Fall, auch laengs ihrer Schnitte.
+_DECKENBILDER = Fallbilder(deckendaten.faelle, lambda teil, befund, fall: deckendaten.ergebnis(
+    befund, fall, teil.eintrag.schnittlinien()))
 
 
 def _platte(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
@@ -89,23 +157,23 @@ def _analyse(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
 #: Je Bauteilart, nach ihrem Namen, was die Oberflaeche von einem Eintrag
 #: zeichnet. Bis 2026-12-03 stand bei der Platte ``None``: ihre Bilder kommen
 #: anders, und gesagt hatte sie hier nichts.
-ZEICHENDATEN: Dict[str, Callable[[Aufbau, str, Loesung], Any]] = {
-    PLATTE.name: _platte,
-    ANALYSE.name: _analyse,
-    BALKENSYSTEM.name: _balkensystem,
-    BALKENSYSTEM3D.name: _balkensystem,
-    DECKE.name: deckendaten.zeichnung,
-    DURCHSTANZEN.name: durchstanzdaten.situation,
-    FACHWERKMODELL.name: fachwerkdaten.zeichnung,
-    MAUERWERK.name: mauerwerkdaten.zeichnung,
-    GRUNDBRUCH.name: grundbruchdaten.situation,
-    SETZUNG.name: setzungsdaten.situation,
-    PFAHL.name: pfahldaten.situation,
-    BOESCHUNG.name: boeschungsdaten.zeichnung,
-    ERDBEBEN.name: erdbebendaten.ansicht,
+ZEICHNUNGEN: Dict[str, Zeichnung] = {
+    PLATTE.name: Zeichnung(_platte),
+    ANALYSE.name: Zeichnung(_analyse),
+    BALKENSYSTEM.name: Zeichnung(_balkensystem, _balkensystem_leer, _VERLAEUFE),
+    BALKENSYSTEM3D.name: Zeichnung(_balkensystem, _balkensystem_leer, _VERLAEUFE),
+    DECKE.name: Zeichnung(deckendaten.zeichnung, _leer(deckendaten.uebersicht), _DECKENBILDER),
+    DURCHSTANZEN.name: Zeichnung(durchstanzdaten.situation),
+    FACHWERKMODELL.name: Zeichnung(fachwerkdaten.zeichnung, _leer(fachwerkdaten.uebersicht)),
+    MAUERWERK.name: Zeichnung(mauerwerkdaten.zeichnung, _leer(mauerwerkdaten.uebersicht)),
+    GRUNDBRUCH.name: Zeichnung(grundbruchdaten.situation),
+    SETZUNG.name: Zeichnung(setzungsdaten.situation),
+    PFAHL.name: Zeichnung(pfahldaten.situation),
+    BOESCHUNG.name: Zeichnung(boeschungsdaten.zeichnung, _leer(boeschungsdaten.uebersicht)),
+    ERDBEBEN.name: Zeichnung(erdbebendaten.ansicht),
 }
 
-_ohne = {a.name for a in BAUTEILE} - set(ZEICHENDATEN)
+_ohne = {a.name for a in BAUTEILE} - set(ZEICHNUNGEN)
 if _ohne:
     raise RuntimeError(f"zeichendaten.py: fuer {', '.join(sorted(_ohne))} steht nicht, was "
                        f"gezeichnet wird.")
@@ -113,5 +181,16 @@ if _ohne:
 
 def zeichendaten(aufbau: Aufbau, loesung: Loesung) -> Dict[str, Any]:
     """Je Bauteil, nach Kennung, seine Zeichendaten."""
-    return {kennung: ZEICHENDATEN[teil.art.name](aufbau, kennung, loesung)
+    return {kennung: ZEICHNUNGEN[teil.art.name].daten(aufbau, kennung, loesung)
             for kennung, teil in aufbau.teile.items()}
+
+
+def unfertig(fehlt: Unfertiges) -> Dict[str, Any]:
+    """
+    Die Zeichendaten eines Bauteils, dem etwas fehlt, ohne das es nicht
+    gebaut wird: leer, darin nur, was fehlt -- grau, rot, wo es sich
+    widerspricht, etwa ein Beton als Wasser.
+    """
+    art = next(a for a in BAUTEILE if a.liste == fehlt.liste)
+    meldung = Meldung(f"{satzanfang(fehlt.grund)}.", fehler=fehlt.falsch, unfertig=not fehlt.falsch)
+    return ZEICHNUNGEN[art.name].leer([meldung.als_dict()])

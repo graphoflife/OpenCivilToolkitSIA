@@ -19,7 +19,7 @@
  * Platte im Fenster der Platte.
  *
  * WAS DARUNTER LIEGT:
- * Was der Kern zur Zeichnung sagt (Anfrage `decke_zeichnung`): wie die Last
+ * Was der Kern zur Zeichnung sagt (Anfrage `zeichnung`): wie die Last
  * auf die zwei Richtungen geht, oder wo die Streifen laufen -- umzuschalten
  * in der Leiste. Bis die Antwort auf die letzte Änderung da ist, bleibt die
  * vorige blass stehen, statt bei jedem Strich zu flackern. Die Meldungen
@@ -29,7 +29,6 @@
  * `dk_grundriss.js`. Gerechnet wird hier nichts.
  */
 
-import { api } from './api.js';
 import { wahlSchalter } from './bausteine.js';
 import {
   cadApp, cadBereichMitListe, frischeAntwort, listeZeichnen, meldungenJe, teilname, umrissVon,
@@ -42,7 +41,7 @@ import { el } from './dom.js';
 import {
   aktiverLastfall, lastfallFuerNeue, lastfallLeiste, punktlastSetzen,
 } from './lastfaelle.js';
-import { eintragVon, katalog, zustand } from './zustand.js';
+import { eintragVon, katalog } from './zustand.js';
 
 /** Was die Arten heissen, je Liste -- einzeln und mehrere. */
 const NAMEN = {
@@ -195,9 +194,8 @@ function vorgabenNeu() {
 
 /**
  * Was der Adapter einer Decke über die gemeinsame Grundlage hinaus weiss
- * (cad_app.js). Den Kern fragt er nach der Zeichnung (Anfrage
- * `decke_zeichnung`); zu seinen Meldungen nimmt er die des Lastfalls, den
- * das Fenster zeigt.
+ * (cad_app.js). Zu den Meldungen der Zeichnung nimmt er die des
+ * Lastfalls, den das Fenster zeigt.
  */
 function adapter(kennung) {
   const dk = {
@@ -225,8 +223,6 @@ function adapter(kennung) {
     waehlbar: (art, e) => !['stuetzen', 'punktlasten'].includes(art.liste)
       && (!LASTLISTEN.includes(art.liste) || e.lastfall === aktiverLastfall(dk)),
     umriss: () => umrissVon((eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [10, 8]]),
-    fragen: () => api.deckeZeichnung(zustand.projekt, kennung),
-    nehmen: (_, antwort) => antwort.uebersicht,
     meldungen: deckenmeldungen,
     eigenschaften,
     neuEigenschaften,

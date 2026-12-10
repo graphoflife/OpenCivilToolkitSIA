@@ -222,20 +222,16 @@ export const api = {
       projekt, kennung, wahl, ursprung, material, stahl,
     }),
   /**
-   * Ein Balkensystem: ohne `fall` die Übersicht -- Meldungen, Knoten ohne
-   * Drehsteifigkeit, was sich bewegt --, mit `fall` dazu dessen Verläufe.
+   * Was ein Zeichenfenster unter seine Teile legt (`zeichnung`): dieselben
+   * Zeichendaten wie in der Rechnung, nur für dieses Bauteil -- leer, mit
+   * dem, was fehlt, solange ihm etwas fehlt. Mit `fall` dazu die Bilder in
+   * diesem Fall (`im_fall`): die Verläufe eines Balkensystems, die
+   * Schnittkräfte und Lager einer Decke.
    */
-  balkensystemVerlauf: (projekt, kennung, fall = '') =>
-    ruf('balkensystem_verlauf', { projekt, kennung, fall }),
+  zeichnung: (projekt, kennung, fall = '') => ruf('zeichnung', { projekt, kennung, fall }),
   /** Teilt Linien oder kehrt sie um -- `auftrag` = {aktion, linie, anteil|punkt|stelle} oder {aktion, linien}. */
   balkensystemBearbeiten: (projekt, kennung, auftrag) =>
     ruf('balkensystem_bearbeiten', { projekt, kennung, ...auftrag }),
-  /** Was das Zeichenfenster einer Decke unter ihre Teile legt: Streifen, Aufteilung, Meldungen. */
-  deckeZeichnung: (projekt, kennung) => ruf('decke_zeichnung', { projekt, kennung }),
-  /** Die Bilder einer Decke in einem Fall: Momente und Querkräfte in Zellen, die grössten Werte, die Lager. */
-  deckeErgebnis: (projekt, kennung, fall) => ruf('decke_ergebnis', { projekt, kennung, fall }),
-  /** Was das Zeichenfenster eines Fachwerkmodells unter seine Teile legt: die Meldungen, ob es bereit ist. */
-  fachwerkZeichnung: (projekt, kennung) => ruf('fachwerk_zeichnung', { projekt, kennung }),
   /**
    * Eine Runde der Suche nach einem Fachwerk: den Zustand der letzten hinein
    * -- null für die erste --, den nächsten, das Fachwerk und den Stand heraus.
@@ -243,10 +239,6 @@ export const api = {
   fachwerkSuchen: (projekt, kennung, zustand, abschliessen = false) => ruf('fachwerk_suchen', {
     projekt, kennung, zustand, abschliessen,
   }),
-  /** Was das Zeichenfenster einer Wand unter die Teile legt: Meldungen, Pfeiler, Stürze. */
-  mauerwerkZeichnung: (projekt, kennung) => ruf('mauerwerk_zeichnung', { projekt, kennung }),
-  /** Was das Zeichenfenster einer Böschung unter ihre Linien legt: Meldungen und die Flächen der Schichten. */
-  boeschungZeichnung: (projekt, kennung) => ruf('boeschung_zeichnung', { projekt, kennung }),
 };
 
 export { KernFehler };

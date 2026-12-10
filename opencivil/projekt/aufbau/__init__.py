@@ -25,7 +25,7 @@ Bauteile durchgeht, geht diese Liste durch. Gebaut wird je Eintrag ein
 Was Bericht und Oberflaeche je Art brauchen, kennt der Kern nicht; es steht
 in ihren Schichten, je an einer Stelle: was ueber der Nachweistabelle steht
 (:data:`~opencivil.bericht.zusammenfassung.ANGABEN`), was gezeichnet wird
-(:data:`~opencivil.web.zeichendaten.ZEICHENDATEN`), in der Oberflaeche ihr
+(:data:`~opencivil.web.zeichendaten.ZEICHNUNGEN`), in der Oberflaeche ihr
 Eintrag in arten.js und ihre Zeile in apps.js mit Editor und Karten. Fehlt
 eine neue Art dort, meldet es sich -- beim Laden oder in
 tests/test_bauteilarten.py; ihre Vorlage im Katalog entsteht von selbst.

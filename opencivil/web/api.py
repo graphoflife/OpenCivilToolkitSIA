@@ -753,8 +753,8 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
             else diagrammdaten.spannungsanalysen(aufbau, loesung))
         ergebnis["zusammenfassungen"] = zusammenfassungen(loesung, aufbau)
         # Je Bauteil, was seine Bilder vom Kern brauchen -- nach seiner Art
-        # (zeichendaten.py). Die Verlaeufe eines Balkensystems holt eine
-        # eigene Anfrage (dienst.balkensystem_verlauf).
+        # (zeichendaten.py). Die Bilder in einem Fall holt eine eigene
+        # Anfrage (dienst.zeichnung).
         ergebnis["zeichendaten"] = endlich(zeichendaten(aufbau, loesung))
         ergebnis["kennzahlen"] = kennzahltabellen(aufbau, loesung)
         ergebnis["schubfluesse"] = schubflusstabellen(aufbau, loesung)

@@ -195,7 +195,7 @@ class TestDienst(unittest.TestCase):
         self.assertEqual(erste["abdruck"], daten["abdruck"])
         roh = self.p.als_dict()
         roh["fachwerkmodelle"][0]["fachwerk"] = daten["gefunden"]
-        u = dienst.bearbeite("fachwerk_zeichnung", {"projekt": roh, "kennung": "f1"}).daten["uebersicht"]
+        u = dienst.bearbeite("zeichnung", {"projekt": roh, "kennung": "f1"}).daten["zeichnung"]
         self.assertEqual(u["stand"], "gefunden")
         self.assertIn(ANGEHALTEN[Verfahren.SIMP].format(n=1), [m["text"] for m in u["zum_fachwerk"]])
 

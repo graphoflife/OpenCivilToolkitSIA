@@ -321,6 +321,7 @@ def stabquerschnitt_von(q: StabquerschnittBasis, aufbau: Aufbau, wo: str) -> Sta
         return AusPlatte(kennung=q.kennung, name=q.name, herkunft=f"Platte «{bauteil.name}»",
                          bezug=q.bezug,
                          quelle={"b": bauteil.id_von("b"), "h": bauteil.id_von("h")},
+                         flaechen=AusPlatte.streifen(bauteil.b, bauteil.h),
                          eq=_modulfrage(q, ModulAusPlatte(bauteil),
                                         stoffe_von(aufbau, bauteil.baustoffe)))
     analyse = bauteil

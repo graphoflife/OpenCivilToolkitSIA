@@ -41,7 +41,8 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 1.4 Balkensystem (2026-12-10):
   - [x] `vergeben` nach dem Teilen
   - [x] neue Kennungen der Lasten beim Kopieren
-- [ ] 1.5 Eine Anfrage `zeichnung` für alle Zeichenfenster; Unfertiges grau
+- [x] 1.5 Eine Anfrage `zeichnung` für alle Zeichenfenster; Unfertiges grau
+      (2026-12-10; dazu der Umriss eines Deckenstreifens ohne Lösung)
 - [ ] 1.6 Anfragen mit Unterschrift: Fehlendes und Unbekanntes → 400
 - [ ] 1.7 Zugang für Claude: die Apps aus `BAUTEILE`
 - [ ] 1.8 Reihenfolge im Bericht wie im Baum (`Bauteilart.felder`)

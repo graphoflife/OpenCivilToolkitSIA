@@ -73,6 +73,31 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     traf beide. Jetzt bekommt jede eine neue, im Versuch P5.
   - Die Arten der Elemente und die Zählung der Lasten stehen jetzt in
     `bs_teile.js`, damit ein Test das Kopieren ohne Browser prüft.
+- **1.5 Eine Anfrage für alle Zeichenfenster.**
+  - Vorher: Jedes Zeichenfenster hatte seine eigene Anfrage an den Kern,
+    sechs im Ganzen, und jede behandelte ein unfertiges Bauteil auf ihre
+    Weise. Bei Decke, Fachwerkmodell und Balkensystem kam dann ein Fehler
+    zurück, und das Fenster zeigte rot «Die Zeichnung ist nicht geprüft:
+    …». Beispiel: eine Decke mit einem Beton, der nicht rechnet. Jetzt
+    steht dort grau «Das Material «C30/37» rechnet nicht – warum, steht
+    bei ihm.», wie schon bei Böschung und Mauerwerk. Was falsch ist, etwa
+    eine Rasterweite unter null, steht rot.
+  - Jetzt fragt jedes Zeichenfenster mit `zeichnung`: Projekt, Kennung
+    und, wo es Bilder je Fall gibt, der Fall. Was eine Art bekommt, steht
+    in `ZEICHNUNGEN` (`zeichendaten.py`): ihre Daten, ihre leere Form für
+    ein unfertiges Bauteil und ihre Bilder je Fall, die Verläufe eines
+    Balkensystems und die Bilder einer Decke.
+  - Weg sind sechs Anfragen im Dienst und fünf Funktionen in `api.js`. Die
+    Fenster brauchen dafür keinen eigenen Code mehr: `cadApp` fragt von
+    selbst, das Durchstanzen fragt gar nicht, die Querschnittsanalyse auf
+    ihre Weise.
+  - Ein Fall bei einem Bauteil, das nicht gebaut ist, bleibt eine
+    abgewiesene Anfrage mit dem Grund; das Diagramm zeigt ihn, wie vorher.
+  - Dabei gefunden: Der Umriss eines Deckenstreifens im Balkensystem kam
+    aus der Lösung. Kam die Antwort aus dem Zwischenspeicher, fehlten ihr
+    Breite und Höhe der Platte, und der Umriss war leer. Zu sehen war das
+    nicht, weil die Zeile das Bild aus der Rechnung nimmt. Jetzt entsteht
+    der Umriss mit dem Querschnitt, wie bei einem aus einer Analyse.
 
 ---
 

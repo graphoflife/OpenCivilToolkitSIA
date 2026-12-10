@@ -6,7 +6,7 @@
  * Linienlager mit ihrem Zeichen, die Stützen und die Schnitte -- wie im
  * Plan strichpunktiert, an den Enden ein Strich quer und ihr Name -- und
  * darunter, was der
- * Kern dazu sagt (`daten`, die Antwort auf `decke_zeichnung`): in der
+ * Kern dazu sagt (`daten`, seine Antwort auf die Anfrage `zeichnung`): in der
  * Streifenmethode, wie die Last auf die zwei Richtungen geht oder wo die
  * Streifen verlaufen, in der FEM das Netz. Beide Bilder rufen dieselbe
  * Funktion, jedes mit seiner Ansicht `v` (cad_ansicht.js).

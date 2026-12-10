@@ -51,8 +51,8 @@ def gesucht(p: Projekt, kennung: str = "f1") -> dict:
 
 
 def uebersicht(p: Projekt, kennung: str = "f1") -> dict:
-    antwort = dienst.bearbeite("fachwerk_zeichnung", {"projekt": p.als_dict(), "kennung": kennung})
-    return antwort.daten["uebersicht"]
+    antwort = dienst.bearbeite("zeichnung", {"projekt": p.als_dict(), "kennung": kennung})
+    return antwort.daten["zeichnung"]
 
 
 def befund_von(p: Projekt, kennung: str = "f1"):
@@ -287,9 +287,9 @@ class TestAblage(unittest.TestCase):
         f = p.fachwerkmodelle[0]
         roh = p.als_dict()
         roh["fachwerkmodelle"][0]["fachwerk"] = daten["gefunden"]
-        u = dienst.bearbeite("fachwerk_zeichnung", {"projekt": roh, "kennung": f.kennung})
-        self.assertEqual(u.daten["uebersicht"]["stand"], "gefunden")
-        self.assertEqual(u.daten["uebersicht"]["abdruck"], daten["abdruck"])
+        u = dienst.bearbeite("zeichnung", {"projekt": roh, "kennung": f.kennung})
+        self.assertEqual(u.daten["zeichnung"]["stand"], "gefunden")
+        self.assertEqual(u.daten["zeichnung"]["abdruck"], daten["abdruck"])
 
     def test_veraltet_nach_einer_aenderung(self):
         for aendern in (lambda f: setattr(f, "rasterweite", 0.25), lambda f: setattr(f, "w_Z", 2.0),

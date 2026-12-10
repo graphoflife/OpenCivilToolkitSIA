@@ -1,5 +1,5 @@
 ---
-erzeugt: c631bf51abf3
+erzeugt: f7ef58aa5734
 art: modul
 tags: [modul]
 ---
@@ -34,7 +34,7 @@ Bauteile durchgeht, geht diese Liste durch. Gebaut wird je Eintrag ein
 Was Bericht und Oberflaeche je Art brauchen, kennt der Kern nicht; es steht
 in ihren Schichten, je an einer Stelle: was ueber der Nachweistabelle steht
 ([[opencivil.bericht.zusammenfassung#Konstanten|ANGABEN]]), was gezeichnet wird
-([[opencivil.web.zeichendaten#Konstanten|ZEICHENDATEN]]), in der Oberflaeche ihr
+([[opencivil.web.zeichendaten#Konstanten|ZEICHNUNGEN]]), in der Oberflaeche ihr
 Eintrag in arten.js und ihre Zeile in apps.js mit Editor und Karten. Fehlt
 eine neue Art dort, meldet es sich – beim Laden oder in
 tests/test_bauteilarten.py; ihre Vorlage im Katalog entsteht von selbst.

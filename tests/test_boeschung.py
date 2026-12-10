@@ -37,8 +37,8 @@ def meldungen(*schichten, grundwasser=()):
 
 
 def zeichnung(p, b):
-    """Was die Anfrage `boeschung_zeichnung` der Oberfläche gibt."""
-    return dienst.ANFRAGEN["boeschung_zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["uebersicht"]
+    """Was die Anfrage `zeichnung` der Oberfläche zu einer Böschung gibt."""
+    return dienst.ANFRAGEN["zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["zeichnung"]
 
 
 class TestLinie(unittest.TestCase):
@@ -249,7 +249,7 @@ class TestAufbau(unittest.TestCase):
 
 
 class TestDieZeichnung(unittest.TestCase):
-    """Die Anfrage `boeschung_zeichnung`: was die Oberfläche unter die Linien legt."""
+    """Die Anfrage `zeichnung` einer Böschung: was die Oberfläche unter die Linien legt."""
 
     def test_der_hang_des_beispiels(self):
         p = Projekt(name="Probe")
@@ -309,14 +309,6 @@ class TestDieZeichnung(unittest.TestCase):
             self.assertEqual([(m["text"], m["fehler"], m["unfertig"]) for m in u["meldungen"]],
                              [(text, falsch, not falsch)])
             self.assertEqual((u["flaechen"], u["koerper"]), ([], []))
-
-    def test_nur_fuer_eine_boeschung(self):
-        p = Projekt(name="Probe")
-        p.boeschung("Hang")
-        w = p.wand("Wand")
-        with self.assertRaises(dienst.DienstFehler) as fehler:
-            dienst.ANFRAGEN["boeschung_zeichnung"]({"projekt": p.als_dict(), "kennung": w.kennung})
-        self.assertEqual(fehler.exception.status, 400)
 
 
 if __name__ == "__main__":

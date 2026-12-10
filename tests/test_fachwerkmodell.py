@@ -44,7 +44,7 @@ def texte(modell: Modell):
 
 
 def zeichnung(p: Projekt, kennung: str = "f1"):
-    return dienst.bearbeite("fachwerk_zeichnung", {"projekt": p.als_dict(), "kennung": kennung})
+    return dienst.bearbeite("zeichnung", {"projekt": p.als_dict(), "kennung": kennung})
 
 
 class TestBeschreibung(unittest.TestCase):
@@ -227,12 +227,12 @@ class TestRechnung(unittest.TestCase):
 
 
 class TestZeichnung(unittest.TestCase):
-    """Was die Oberfläche beim Zeichnen vom Kern bekommt (Anfrage `fachwerk_zeichnung`)."""
+    """Was die Oberfläche beim Zeichnen vom Kern bekommt (Anfrage `zeichnung`)."""
 
     def test_bereit(self):
         antwort = zeichnung(wandscheibe())
         self.assertEqual(antwort.status, 200)
-        uebersicht = antwort.daten["uebersicht"]
+        uebersicht = antwort.daten["zeichnung"]
         self.assertEqual(len(uebersicht.pop("abdruck")), 16)
         self.assertEqual(uebersicht, {
             "bereit": True, "verfahren": "ground_structure", "stand": "keines", "fachwerk": None,
@@ -242,24 +242,17 @@ class TestZeichnung(unittest.TestCase):
     def test_unfertig(self):
         p = Projekt(name="Fachwerk")
         p.fachwerkmodell("Leer")
-        uebersicht = zeichnung(p).daten["uebersicht"]
+        uebersicht = zeichnung(p).daten["zeichnung"]
         self.assertFalse(uebersicht["bereit"])
         self.assertEqual([m["text"] for m in uebersicht["meldungen"]], [
             "Noch keine Scheibe – ihren Umriss zeichnen.",
             "Noch kein Lager – die Scheibe an einem Punkt halten.",
             "Keine Last → kein Fachwerk."])
 
-    def test_nur_fuer_ein_fachwerkmodell(self):
-        p = wandscheibe()
-        decke = p.decke("Decke")
-        antwort = zeichnung(p, decke.kennung)
-        self.assertEqual(antwort.status, 400)
-        self.assertIn(f"'{decke.kennung}' ist kein Fachwerkmodell.", str(antwort.daten))
-
     def test_das_beispiel_rechnet(self):
         p = beispiele.jeder_nachweis()
         f = next(x for x in p.fachwerkmodelle if x.name == "Wandscheibe mit Türe")
-        self.assertTrue(zeichnung(p, f.kennung).daten["uebersicht"]["bereit"])
+        self.assertTrue(zeichnung(p, f.kennung).daten["zeichnung"]["bereit"])
 
 
 class TestKatalog(unittest.TestCase):

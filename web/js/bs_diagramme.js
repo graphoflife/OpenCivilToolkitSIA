@@ -44,7 +44,7 @@
  * (`zeigerEinrichten`) teilt das Bild längs eines Schnitts durch eine Decke
  * (dk_schnitt.js): es zeigt seine Grösse wie an einem Balken.
  *
- * Die Verläufe kommen aus einer eigenen Anfrage (`balkensystem_verlauf`),
+ * Die Verläufe kommen mit der Zeichnung in einem Fall (Anfrage `zeichnung`),
  * erst wenn jemand sie sehen will (fallantwort.js) -- wie die Diagramme der
  * Querschnittsanalyse. Gerechnet wird hier nichts: die Werte kommen fertig
  * aus dem Kern, mit den Extremstellen, den Grenzwerten über alle Stäbe und
@@ -472,16 +472,15 @@ function diagrammKarte(kennung, system, zeile) {
     return karte(titel, [leerzustand(ohneFall(zeile),
       'Unter «Statik-Analyse» einen Lastfall oder eine Kombination wählen.')]);
   }
-  const eintrag = antwortZu(kennung, fall,
-    (f) => api.balkensystemVerlauf(zustand.projekt, kennung, f));
+  const eintrag = antwortZu(kennung, fall, (f) => api.zeichnung(zustand.projekt, kennung, f));
   if (eintrag.fehler) return karte(`${titel} – ${fall}`, [el('p.hinweis.hinweis-warnung', { text: eintrag.fehler })]);
   const antwort = eintrag.daten || eintrag.alt;
-  const daten = antwort?.verlauf;
+  const daten = antwort?.im_fall;
   if (!daten) return karte(`${titel} – ${fall}`, [leerzustand('Diagramm wird gerechnet …')]);
   const raum = e.achsen.length === 3;
   const ansicht = ANSICHTEN.find((x) => x.name === ansichten.get(zeile)) || ANSICHTEN[0];
   const r = bildrahmen(daten.staebe, raum ? basisAus(ansicht) : null, e.achsen);
-  const uebersicht = (antwort.uebersicht?.faelle || []).find((f) => f.name === daten.fall);
+  const uebersicht = antwort.zeichnung.uebersicht.faelle.find((f) => f.name === daten.fall);
   const extreme = uebersicht?.staebe || {};
   let svg;
   const durchbiegungBei = (s, x) => e.durchbiegungen

@@ -473,10 +473,10 @@ class TestFuerDieOberflaeche(unittest.TestCase):
                          {"stab": "L1", "x": extrem["kleinst"][0], "wert": extrem["kleinst"][1]})
 
     def test_verlauf_im_raum(self):
-        antwort = dienst.bearbeite("balkensystem_verlauf",
+        antwort = dienst.bearbeite("zeichnung",
                                    {"projekt": im_projekt().als_dict(), "kennung": "u1", "fall": "P"})
         self.assertEqual(antwort.status, 200)
-        verlauf = antwort.daten["verlauf"]
+        verlauf = antwort.daten["im_fall"]
         stab = verlauf["staebe"]["L1"]
         self.assertEqual((stab["L"], stab["anfang"]), (4.0, [0.0, 0.0, 0.0]))
         self.assertEqual(stab["achsen"]["z"], [0.0, 0.0, -1.0])
@@ -488,7 +488,7 @@ class TestFuerDieOberflaeche(unittest.TestCase):
         knoten = verlauf["knoten"]["K2"]
         self.assertEqual(knoten["lage"], [4.0, 0.0, 0.0])
         self.assertEqual(len(knoten["phi"]), 3)
-        self.assertIn("L1", antwort.daten["achsen"])
+        self.assertIn("L1", antwort.daten["zeichnung"]["achsen"])
 
     def test_teilen_mit_einem_punkt_im_raum(self):
         d = im_projekt().als_dict()

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2853412690e2
+erzeugt: dbfed9157a86
 art: modul
 tags: [modul]
 ---
@@ -109,5 +109,4 @@ Erdbebens.
 ## Gebraucht von
 
 - [[opencivil.web.api]]
-- [[opencivil.web.dienst]]
 - [[opencivil.web.zeichendaten]]

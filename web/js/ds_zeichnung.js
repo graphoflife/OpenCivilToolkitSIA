@@ -120,6 +120,8 @@ function adapter(kennung) {
     zeichnen: (a, g) => zeichnen(a, g, kennung),
     fangpunkte: () => (situationVon(kennung)?.umriss || []).map((p) => ({ p })),
     umriss: () => umriss(kennung),
+    // Den Grundriss liest es aus der letzten Lösung (`situationVon`), fragen muss es nicht.
+    fragen: null,
     eigenschaften,
     neuEigenschaften,
   };

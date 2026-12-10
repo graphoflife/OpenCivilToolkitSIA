@@ -114,7 +114,7 @@ def urteile(p, b):
 
 
 def zeichnung(p, b):
-    return dienst.ANFRAGEN["boeschung_zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["uebersicht"]
+    return dienst.ANFRAGEN["zeichnung"]({"projekt": p.als_dict(), "kennung": b.kennung})["zeichnung"]
 
 
 class TestJanbu(unittest.TestCase):

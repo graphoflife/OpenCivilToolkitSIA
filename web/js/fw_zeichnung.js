@@ -9,7 +9,7 @@
  * Schalter, der sie an- und abstellt.
  *
  * WAS DER KERN SAGT:
- * Anfrage `fachwerk_zeichnung`: die Meldungen -- ein Lager neben der
+ * Anfrage `zeichnung`: die Meldungen -- ein Lager neben der
  * Scheibe, eine Scheibe, die sich noch bewegen kann. Sie gelten nur,
  * solange die Zeichnung dieselbe ist, nach der gefragt wurde.
  *
@@ -17,7 +17,6 @@
  * Grenzen der Felder sagt der Kern (`katalog.felder`).
  */
 
-import { api } from './api.js';
 import {
   gemeinsam, mitBild, mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
@@ -28,7 +27,7 @@ import {
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
 import { scheibe } from './fw_bild.js';
-import { eintragVon, feldangabe, katalog, zustand } from './zustand.js';
+import { eintragVon, feldangabe, katalog } from './zustand.js';
 
 /** Was die Arten heissen, je Liste -- einzeln und mehrere. */
 const NAMEN = {
@@ -96,8 +95,7 @@ function vorgabenNeu() {
 
 /**
  * Was der Adapter eines Fachwerkmodells über die gemeinsame Grundlage
- * hinaus weiss (cad_app.js). Den Kern fragt er nach der Zeichnung (Anfrage
- * `fachwerk_zeichnung`).
+ * hinaus weiss (cad_app.js).
  */
 function adapter(kennung) {
   const fw = { kennung, vorgaben: vorgabenNeu(), vorsilben: katalog('fachwerkmodell', 'vorsilben') };
@@ -113,8 +111,6 @@ function adapter(kennung) {
     zeichnen,
     waehlbar: (art) => !['lager', 'lasten'].includes(art.liste),
     umriss: () => umrissVon((eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [6, 3]]),
-    fragen: () => api.fachwerkZeichnung(zustand.projekt, kennung),
-    nehmen: (_, antwort) => antwort.uebersicht,
     // Unter der Zeichnung auch, was zum Fachwerk zu sagen ist: wo noch keines gesucht ist, welche Last offen bleibt.
     meldungen: (_, antwort) => [...antwort.meldungen, ...antwort.zum_fachwerk],
     eigenschaften,

@@ -239,8 +239,8 @@ class TestPruefprojekt(unittest.TestCase):
 
     def uebersicht(self, name):
         b = next(b for b in self.p.boeschungen if b.name == name)
-        return b, dienst.ANFRAGEN["boeschung_zeichnung"]({"projekt": self.p.als_dict(),
-                                                          "kennung": b.kennung})["uebersicht"]
+        return b, dienst.ANFRAGEN["zeichnung"]({"projekt": self.p.als_dict(),
+                                                "kennung": b.kennung})["zeichnung"]
 
     def test_das_ufer(self):
         """Nach der Absenkung F = 1.22 -- ohne sie wären es 2.18."""
