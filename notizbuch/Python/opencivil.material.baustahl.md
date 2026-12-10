@@ -1,5 +1,5 @@
 ---
-erzeugt: 6b39e86f5344
+erzeugt: cd586d8032a2
 art: modul
 tags: [modul]
 ---
@@ -98,6 +98,7 @@ Erzeugt einen Baustahl aus der Sortentabelle.
 - `BAUSTAHLSORTEN = {'S235': Baustahlsorte(235.0, 135.0, 360.0, 215.0, 124.0, 340.0), 'S2…` – Baustahlsorten nach SIA 263:2013, Tabelle 1.
 - `ERSTER_BAUSTAHL = 'S235'` – Womit ein neuer Baustahl anfaengt: die Folge der Tabelle.
 - `DICK = 'für 40 mm < t ≤ 100 mm'` – Was ueber 40 mm Dicke gilt, steht unter demselben Zeichen mit `t>40` oben.
+- `DICK_AB = 40.0` – Ab welcher Dicke die rechte Spalte von Tabelle 1 gilt, in mm. Welche Dicke ein gezeichnetes Teil hat, sagt [[opencivil.querschnitt.analyse#Flaechenteil.dicke|dicke]].
 - `DUKTILITAET = 15.0` – Wie viele Fliessdehnungen weit die Linie reicht: das Verhaeltnis von Bruch- zu Fliessdehnung, das SIA 263:2013, 3.2.2.4 fuer die plastischen Verfahren mindestens verlangt – als Grenzdehnung nach Vorgabe, nicht nachgeschlagen.
 - `BAUSTAHL_VORLAGEN = (_tabellenwert('f_y', 'f_y', 'Streckgrenze'), _tabellenwert('tau_y', …`
 
@@ -112,6 +113,8 @@ Erzeugt einen Baustahl aus der Sortentabelle.
 - [[opencivil.material.arten]]
 - [[opencivil.material.profilblech]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.querschnitt.analyse]]
+- [[opencivil.querschnitt.werkstoffe]]
 
 ## Formeln aus diesem Modul
 

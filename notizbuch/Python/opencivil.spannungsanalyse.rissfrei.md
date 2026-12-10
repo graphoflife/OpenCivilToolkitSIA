@@ -1,5 +1,5 @@
 ---
-erzeugt: 5552f3b096f8
+erzeugt: 559be3e4803c
 art: modul
 tags: [modul]
 ---
@@ -59,8 +59,8 @@ seine Traegheitsmomente fuer den Modul und was die Herleitung braucht.
 - `zerlegung: Zerlegung` – Derselbe Zustand in jeder Richtung – fuer die kippende Nulllinie.
 - `brutto: Bruttoquerschnitt` – Die Traegheitsmomente des Querschnitts mit der Wahl der Biegung – ohne Ecken: er reisst nicht.
 - `A: float` – Flaeche des Querschnitts, m².
-- `stoffe: Tuple[Baustoff, ...]` – Die Materialien der Flaechen, jedes einmal – zuerst das mit der groessten Flaeche.
-- `gesetze: Tuple[Gesetz, ...]` – Je Material sein Gesetz, wie die Wahl es will.
+- `gruppen: Tuple[Gruppe, ...]` – Die Materialien der Flaechen, jedes einmal, ein Baustahl in jeder Dicke ([[opencivil.querschnitt.werkstoffe#Gruppe|Gruppe]]) – zuerst das mit der groessten Flaeche.
+- `gesetze: Tuple[Gesetz, ...]` – Je Gruppe ihr Gesetz, wie die Wahl es will.
 - `E: float` – Der Modul des ersten Materials, Pa – Massstab des aequivalenten Moduls.
 - `ids: Mapping[str, str] = field(default_factory=dict)` – Kurzname -> Wert-ID der Eingaben, fuer die Herleitung: A und I.
 - `OHNE_FLIESSEN = 'Bis zum Bruch fliesst keine Faser: der Querschnitt bleibt linear, bi…`
@@ -117,6 +117,15 @@ def rechenart(self) -> str
 ```
 
 Wie das Holz rechnet, in Worten – beim Baustahl gibt es nichts zu waehlen.
+
+#### RissfreiesPaar.stoffe
+
+```python
+@property
+def stoffe(self) -> Tuple[Baustoff, ...]
+```
+
+Die Materialien selbst, jedes einmal – in der Folge der Gruppen.
 
 #### RissfreiesPaar.beschriftung
 
@@ -187,6 +196,7 @@ Das Paar eines gezeichneten Querschnitts ohne Beton in einer Zugrichtung.
 - [[opencivil.nachweis.rissgroessen]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.gesetzwahl]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
 - [[opencivil.querschnitt.zugseite]]
 - [[opencivil.spannungsanalyse.linie]]

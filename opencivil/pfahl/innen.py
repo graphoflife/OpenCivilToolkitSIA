@@ -46,7 +46,9 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.pfahl.achse import Achsnachweis
 from opencivil.pfahl.pfahl import ETA_I_REGEL, Kombination, Pfahl, Tragglied
-from opencivil.querschnitt.analyse import KENNWERTE, gesetz_protokollieren, werkstoff
+from opencivil.querschnitt.werkstoffe import (
+    KENNWERTE, Gruppe, gesetz_protokollieren, werkstoff,
+)
 from opencivil.querschnitt.gesetzwahl import Rechenart, Rechenarten, Rechenwahl
 from opencivil.querschnitt.interaktion import Bewehrung, Querschnitt, Teil, Werkstoff
 from opencivil.querschnitt.vorlagen import KREISECKEN, kreispunkte
@@ -186,9 +188,9 @@ class InnererWiderstand(Achsnachweis):
         p.titel("Querschnitt", ebene=3)
         masse, A_s, A_c = (self._bohrpfahl(e, p, werte) if f.bohrpfahl
                            else self._mikropfahl(e, p, werte))
-        werkstoffe = [werkstoff(s, e.si_nach_id(), WAHL) for s in f.stoffe]
+        werkstoffe = [werkstoff(Gruppe(s), e.si_nach_id(), WAHL) for s in f.stoffe]
         for s, w in zip(f.stoffe, werkstoffe):
-            gesetz_protokollieren(p, e, s, w.gesetz, WAHL, self.id)
+            gesetz_protokollieren(p, e, Gruppe(s), w.gesetz, WAHL, self.id)
         q = querschnitt(masse, werkstoffe)
         R_mat = self._normalkraft(p, werte, q, werkstoffe, A_s, A_c, zug=False)
         R_mat_zug = self._normalkraft(p, werte, q, werkstoffe, A_s, A_c, zug=True)

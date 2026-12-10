@@ -1,5 +1,5 @@
 ---
-erzeugt: 993787f57da5
+erzeugt: 054f5bce8b32
 art: modul
 tags: [modul]
 ---
@@ -390,6 +390,7 @@ def beschreibung(self) -> str
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.spannglieder]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
 - [[opencivil.spannungsanalyse.herleitung]]
 - [[opencivil.spannungsanalyse.linie]]

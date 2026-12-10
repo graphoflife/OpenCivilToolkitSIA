@@ -93,6 +93,11 @@ def _tabellenwert(kurzname: str, symbol: str, beschreibung: str) -> KennwertVorl
 #: Was ueber 40 mm Dicke gilt, steht unter demselben Zeichen mit ``t>40`` oben.
 DICK = "für 40 mm < t ≤ 100 mm"
 
+#: Ab welcher Dicke die rechte Spalte von Tabelle 1 gilt, in mm. Welche Dicke
+#: ein gezeichnetes Teil hat, sagt
+#: :attr:`~opencivil.querschnitt.analyse.Flaechenteil.dicke`.
+DICK_AB = 40.0
+
 #: Wie viele Fliessdehnungen weit die Linie reicht: das Verhaeltnis von
 #: Bruch- zu Fliessdehnung, das SIA 263:2013, 3.2.2.4 fuer die plastischen
 #: Verfahren mindestens verlangt -- als Grenzdehnung nach Vorgabe, nicht

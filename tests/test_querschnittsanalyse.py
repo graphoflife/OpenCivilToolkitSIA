@@ -181,6 +181,7 @@ from opencivil.querschnitt.gesetzwahl import (
     Rechenart, Rechenarten, Rechenwahl, Werkstoffsatz, Wertesaetze,
 )
 from opencivil.nachweis.rechenwahl import Betonkennwerte, gesetze
+from opencivil.querschnitt.werkstoffe import Gruppe
 from opencivil.web import dienst
 
 
@@ -349,7 +350,7 @@ class TestGesetzeWieDiePlatte(unittest.TestCase):
                                                 arten=Rechenarten.alle(art)), Betonkennwerte(
                         f_c=w(satz.beton), E_c=w("E_cm"), eps_c1d=w("eps_c1d"),
                         eps_c2d=w("eps_c2d"))).beton
-                    self.assertEqual(werkstoffe[index(stoff)].gesetz, platte)
+                    self.assertEqual(werkstoffe[index(Gruppe(stoff))].gesetz, platte)
 
 
 class TestSchub(unittest.TestCase):

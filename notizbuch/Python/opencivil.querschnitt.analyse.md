@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ca81b28984c
+erzeugt: 64b0af915ad8
 art: modul
 tags: [modul]
 ---
@@ -45,46 +45,6 @@ def _zehntel(x: float) -> str
 ```
 
 Eine Zahl auf eine Stelle – mit `+ 0.0`: ein Profil um die Mitte hat sonst y_S = -0.0.
-
-### werkstoff
-
-```python
-def werkstoff(stoff: Baustoff, wert: Callable[[str], float], wahl: Rechenwahl, *, ungerissen: bool=False) -> Werkstoff
-```
-
-Ein Baustoff als Werkstoff der Interaktion – die eine Stelle, die ihn
-baut, fuer den gezeichneten Querschnitt und den Pfahl. `wert` liefert
-zu einer Wert-ID die Zahl in SI.
-
-Beton: das Gesetz seiner Rechenart, gebaut wie bei der Platte
-([[opencivil.querschnitt.gesetzwahl#betongesetz|betongesetz]]), der Beiwert der
-Parabel also aus `E_cm/(1+phi)` – oder, `ungerissen`, linear in
-Druck und Zug mit demselben Modul, aus derselben Stelle; gedrueckt bis
-`-eps_c2d` samt Punkt C, verdraengt von den Staeben. Betonstahl: bilinear,
-`±eps_ud`. Baustahl: elastisch-plastisch, in Zug und Druck gleich,
-`±eps_ud`. Holz: in Faserrichtung linear bis zum Bruch oder, wie die
-Wahl es sagt, auf Druck elastisch-plastisch bis `-eps_cu`
-([[opencivil.querschnitt.gesetzwahl#holzgesetz|holzgesetz]]). Der Wertesatz
-bestimmt, wo die Plateaus liegen (`f_cd` oder `f_ck`, `f_yd` oder
-`f_yk`, beim Baustahl `f_yd` oder `f_y`); Moduln und
-Dehnungsgrenzen bleiben
-([[opencivil.querschnitt.gesetzwahl#Werkstoffsatz|Werkstoffsatz]]). Das Holz hat
-keinen: SIA 265:2012 nennt nur Bemessungswerte. Welche Kennwerte ein
-Gesetz nimmt, sagt [[opencivil.querschnitt.gesetzwahl#Rechenwahl.kennwerte|kennwerte]].
-Jeder Werkstoff traegt das Wort seiner Art, fuer die Namen seiner Grenzen.
-
-Bis 2026-10-16 baute die Spannung-Dehnung-Analyse ihre Werkstoffe
-selbst, und der Bruchzustand nahm den Beiwert der Parabel aus `E_cd`.
-
-### gesetz_protokollieren
-
-```python
-def gesetz_protokollieren(p: Protokoll, e: Eingaben, stoff: Baustoff, gesetz: Gesetz, wahl: Rechenwahl, basis: str) -> None
-```
-
-Das Gesetz eines Baustoffs in die Herleitung, mit den Kennwerten, aus
-denen es gebaut ist ([[opencivil.querschnitt.analyse#werkstoff|werkstoff]]) – gelesen aus `e` unter
-[[opencivil.material.basis#Baustoff.eingabename|eingabename]].
 
 ### Lastfall
 
@@ -136,6 +96,42 @@ def herkunft(self) -> str
 ```
 
 Was es ist, wenn mehr als ein Polygon: beim Stahlprofil «HEB 300» – so steht es im Bericht.
+
+#### Flaechenteil.bleche
+
+```python
+@property
+def bleche(self) -> Tuple[Blech, ...]
+```
+
+Die Bleche eines Stahlprofils ([[opencivil.stahlprofile.bleche#bleche|bleche]]) – sonst keine.
+
+#### Flaechenteil.dicke
+
+```python
+@property
+def dicke(self) -> float
+```
+
+Die Dicke in mm, nach der ein Baustahl seine Spalte von SIA 263:2013,
+Tabelle 1 waehlt: die seines dicksten Blechs bei einem Profil, bei
+einem Vollstahl – ohne Bleche – und einer frei gezeichneten Flaeche
+die kleinste Breite ([[opencivil.querschnitt.geometrie#kleinste_breite|kleinste_breite]]).
+Nach Vorgabe, nicht nachgeschlagen: das ganze Profil rechnet so mit
+der Fliessgrenze seines dicksten Blechs, und eine freie Flaeche nie
+mit einer zu grossen. Ueber 40 mm gelten die Werte der rechten
+Spalte, auch ueber 100 mm, wo die Tabelle endet. Die eine Stelle
+dafuer, fuer den Querschnitt und den Stahlbau; bis 2026-12-10 kannte
+nur der Stahlbau sie.
+
+#### Flaechenteil.gruppe
+
+```python
+@property
+def gruppe(self) -> Optional[Gruppe]
+```
+
+Womit es rechnet ([[opencivil.querschnitt.werkstoffe#Gruppe|Gruppe]]) – ohne Material keine.
 
 ### Wandangabe
 
@@ -312,16 +308,17 @@ def baustoffe(self) -> List[Baustoff]
 Jeder Baustoff, den die Analyse benutzt: erst die der Flaechen, dann
 die Staehle, zuletzt der Spannstahl.
 
-#### Querschnittsanalyse.baustoffe_mit_werkstoff
+#### Querschnittsanalyse.gruppen
 
 ```python
 @property
-def baustoffe_mit_werkstoff(self) -> List[Baustoff]
+def gruppen(self) -> List[Gruppe]
 ```
 
-Die Baustoffe mit je einem Werkstoff im Querschnitt – alle ausser dem
-Spannstahl: jedes Spannglied hat seinen eigenen, nach diesen
-([[opencivil.querschnitt.analyse#Querschnittsanalyse.werkstoffe|werkstoffe]]).
+Die Gruppen mit je einem Werkstoff im Querschnitt ([[opencivil.querschnitt.analyse#Querschnittsanalyse.werkstoffe|werkstoffe]]),
+in der Folge von [[opencivil.querschnitt.analyse#Querschnittsanalyse.baustoffe|baustoffe]]: je Baustoff eine, ein Baustahl in
+jeder Dicke, in der er gezeichnet ist ([[opencivil.querschnitt.analyse#Flaechenteil.gruppe|Flaechenteil.gruppe]]) –
+ausser dem Spannstahl: jedes Spannglied hat seinen eigenen, nach diesen.
 
 #### Querschnittsanalyse.aufbau_protokollieren
 
@@ -383,11 +380,12 @@ def kennwert(self, e: Eingaben, stoff: Baustoff, kennwert: str) -> float
 #### Querschnittsanalyse.werkstoffe
 
 ```python
-def werkstoffe(self, wert: Callable[[str], float], wahl: Rechenwahl, *, ungerissen: bool=False) -> Tuple[List[Werkstoff], Callable[[Baustoff], int]]
+def werkstoffe(self, wert: Callable[[str], float], wahl: Rechenwahl, *, ungerissen: bool=False) -> Tuple[List[Werkstoff], Callable[[Gruppe], int]]
 ```
 
-Die Werkstoffe des Querschnitts, je Baustoff einer ([[opencivil.querschnitt.analyse#werkstoff|werkstoff]]),
-danach je Spannglied seiner
+Die Werkstoffe des Querschnitts, je Gruppe einer ([[opencivil.querschnitt.analyse#Querschnittsanalyse.gruppen|gruppen]],
+[[opencivil.querschnitt.werkstoffe#werkstoff|werkstoff]]), danach je
+Spannglied seiner
 ([[opencivil.querschnitt.spannglieder#Spannglieder.werkstoffe|werkstoffe]]).
 `wert` liefert zu einer Wert-ID die Zahl in SI; `wahl` ist die
 Rechenwahl: im Bruchzustand die der Analyse ([[opencivil.querschnitt.analyse#Querschnittsanalyse|wahl]]), fuer
@@ -445,7 +443,7 @@ Bewehrung das Element, aus dem sie stammt.
 #### Querschnittsanalyse.geometrie
 
 ```python
-def geometrie(self, index_von: Callable[[Baustoff], int]) -> Tuple[List[Teil], List[Bewehrung], List[Bewehrungselement]]
+def geometrie(self, index_von: Callable[[Gruppe], int]) -> Tuple[List[Teil], List[Bewehrung], List[Bewehrungselement]]
 ```
 
 Polygone und Bewehrung in Metern, mit den Werkstoffen als Index –
@@ -500,10 +498,6 @@ def beton_ecken(self) -> List[Tuple[Punkt, Baustoff]]
 Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 
 
-## Konstanten
-
-- `KENNWERTE = {Baustoffart.BETON: ('f_ck', 'f_cd', 'eps_c1d', 'eps_c2d', 'f_ctm', '…` – Die Kennwerte, die die Nachweise eines Werkstoffs lesen – je Art alle, die eine der Wahlen braucht. Das Rechenwerk rechnet sie ohnehin. Aus `E_cm` entsteht der Beiwert der Parabel, wie bei der Platte, beim Knicken aus `E_cd`; der Gebrauchszustand rechnet mit `E_cm/(1+phi)`.
-
 ## Braucht
 
 - [[opencivil.core.berechnung]]
@@ -513,6 +507,7 @@ Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 - [[opencivil.core.rechenobjekt]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
+- [[opencivil.material.baustahl]]
 - [[opencivil.querschnitt.bauweise]]
 - [[opencivil.querschnitt.bewehrungselemente]]
 - [[opencivil.querschnitt.biegung]]
@@ -524,8 +519,10 @@ Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 - [[opencivil.querschnitt.schubwaende]]
 - [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.querschnitt.torsion]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
 - [[opencivil.querschnitt.zugseite]]
+- [[opencivil.stahlprofile.bleche]]
 - [[opencivil.stahlprofile.lage]]
 
 ## Gebraucht von
@@ -552,9 +549,6 @@ Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.stabgrenzen]]
-- [[opencivil.pfahl.innen]]
-- [[opencivil.pfahl.innen_quer]]
-- [[opencivil.pfahl.quer]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.spannungsanalyse.analysen]]
 - [[opencivil.spannungsanalyse.rissfrei]]

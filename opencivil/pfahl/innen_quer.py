@@ -65,7 +65,7 @@ from opencivil.nachweis.querkraft_buegel import REFERENZ_DIAGONALE
 from opencivil.pfahl.innen import WAHL, Innenbefund, biegewiderstand, querschnitt
 from opencivil.pfahl.pfahl import Kombination, Pfahl
 from opencivil.pfahl.steifigkeit import Steifigkeitsbefund, Verlauf
-from opencivil.querschnitt.analyse import KENNWERTE, werkstoff
+from opencivil.querschnitt.werkstoffe import KENNWERTE, Gruppe, werkstoff
 from opencivil.querschnitt.fachwerk import (
     ALPHA_MAX, ALPHA_MIN, K_C, REFERENZ_ALPHA_MAX, REFERENZ_ALPHA_MIN, REFERENZ_K_C, fachwerk,
     guenstigste,
@@ -214,7 +214,7 @@ class InnererQuerwiderstand(Nachweis):
             schub = self._fachwerk(e, p, werte, innen, bereiche)
         else:
             schub = dict.fromkeys((False, True), self._tragglied(e, p, werte, innen))
-        q = querschnitt(innen.masse, [werkstoff(s, e.si_nach_id(), WAHL)
+        q = querschnitt(innen.masse, [werkstoff(Gruppe(s), e.si_nach_id(), WAHL)
                                       for s in self.pfahl.stoffe])
         befund = Innenquerbefund()
         urteile: List[NachweisUrteil] = []

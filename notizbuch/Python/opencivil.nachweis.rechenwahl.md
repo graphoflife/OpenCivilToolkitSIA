@@ -1,5 +1,5 @@
 ---
-erzeugt: 65c9c1ff0d30
+erzeugt: c00d61115226
 art: modul
 tags: [modul]
 ---
@@ -295,6 +295,7 @@ ersten Lage.
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.interaktion]]
 - [[opencivil.querschnitt.lagenaufbau]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
 - [[opencivil.querschnitt.zugseite]]
 

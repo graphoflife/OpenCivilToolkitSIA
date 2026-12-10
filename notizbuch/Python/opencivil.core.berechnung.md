@@ -1,5 +1,5 @@
 ---
-erzeugt: a3d7a174fc07
+erzeugt: e3a4ed0cb526
 art: modul
 tags: [modul]
 ---
@@ -533,6 +533,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.spannglieder]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]

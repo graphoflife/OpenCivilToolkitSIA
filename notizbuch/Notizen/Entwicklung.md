@@ -7,6 +7,37 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-10 · Umbau nach der Strukturdurchsicht
+
+Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
+2026-12-10». Hier steht je Punkt, was er geändert hat.
+
+- **1.1 Baustahl über 40 mm im gezeichneten Querschnitt.**
+  - Vorher: Der Stahlbau rechnete ein Blech über 40 mm mit der rechten
+    Spalte von SIA 263, Tabelle 1. Der Querschnitt desselben Blechs
+    rechnete mit f_y, also in der Interaktion, den Spannungen und beim
+    Knicken.
+  - Beispiel: Ein Flachstahl 200 × 50 aus S355 trug in der M-N-Linie mit
+    355/1.05 = 338 N/mm². Jetzt trägt er mit 335/1.05 = 319 N/mm², wie im
+    Stahlbau.
+  - Die Dicke eines gezeichneten Teils steht jetzt an einer Stelle,
+    `Flaechenteil.dicke`:
+    - bei einem Profil das dickste Blech;
+    - sonst die kleinste Breite der Fläche.
+  - Der Baustahl in einer Dicke ist eine `Gruppe`, für den Querschnitt und
+    den Stahlbau. Ein dickes Blech hat darum sein eigenes Werkstoffgesetz,
+    «S355, t > 40 mm».
+  - In der Herleitung steht f_yd^{t>40} = f_y^{t>40}/γ_M1. Das ist kein
+    Kennwert am Material: ein neuer Kennwert hätte die Datenfassung
+    geändert.
+  - Die Werkstoffe zogen dafür aus `analyse.py` nach
+    `querschnitt/werkstoffe.py`. Dort bauen jetzt drei Stellen die Werte
+    eines Gesetzes gleich (`gesetzwerte`); vorher hatte jede ihre eigene.
+  - Ein Test rechnete einen Vollstahl 200 × 400 mm mit 355. Er rechnet
+    jetzt mit 335, weil der Vollstahl 200 mm dick ist.
+
+---
+
 ## 2026-12-05 · Fassung 1.0
 
 Die erste freigegebene Fassung (Benutzer, 2026-12-05), nach «Fassung

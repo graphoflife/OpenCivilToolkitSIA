@@ -1,5 +1,5 @@
 ---
-erzeugt: 66975a6e2e15
+erzeugt: 7d60c2bf761d
 art: modul
 tags: [modul]
 ---
@@ -243,6 +243,7 @@ Ob Beton im I-Profil den Flansch innen, den Steg beidseits deckt – siehe Datei
 - [[opencivil.querschnitt.bewehrungselemente]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.plastisch]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.stahlbau.klasse]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.stahlprofile.bleche]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7f34bc39d22c
+erzeugt: cab441b74fc3
 art: modul
 tags: [modul]
 ---
@@ -483,5 +483,6 @@ d null, ohne Beton beides null.
 - [[opencivil.querschnitt.plastisch]]
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.querschnitt.spannglieder]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.widerstandsflaeche]]
 - [[opencivil.spannungsanalyse.schnitt]]

@@ -87,8 +87,9 @@ from opencivil.querschnitt.analyse import Flaechenteil
 from opencivil.querschnitt.bewehrungselemente import Bewehrungselement
 from opencivil.querschnitt.geometrie import Punkt
 from opencivil.querschnitt.plastisch import Linie, Starrplastisch, Stueck, stuecke
+from opencivil.querschnitt.werkstoffe import Gruppe
 from opencivil.stahlbau import klasse as kl
-from opencivil.stahlbau.querschnitt import Blechzustand, Gruppe, Stahlquerschnitt, Teil
+from opencivil.stahlbau.querschnitt import Blechzustand, Stahlquerschnitt, Teil
 from opencivil.stahlprofile import tabelle
 from opencivil.stahlprofile.bleche import Blech, Halterung
 from opencivil.stahlprofile.formen import I_PROFIL, RECHTECKROHR_GERUNDET, RUNDROHR

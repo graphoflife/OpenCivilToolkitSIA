@@ -1,5 +1,5 @@
 ---
-erzeugt: de169d0ec548
+erzeugt: a95fcc397f0a
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -319,6 +319,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.querschnitt.spannglieder]] – Spannglieder im gezeichneten Querschnitt.
     - [[opencivil.querschnitt.torsion]] – das Torsionstraegheitsmoment eines gezeichneten Querschnitts.
     - [[opencivil.querschnitt.vorlagen]] – Querschnitte zum Anfangen.
+    - [[opencivil.querschnitt.werkstoffe]] – die Baustoffe eines Querschnitts als Werkstoffe der Interaktion.
     - [[opencivil.querschnitt.werkstoffgesetz]] – Spannungs-Dehnungs-Beziehungen.
     - [[opencivil.querschnitt.widerstandsflaeche]] – die Flaeche aller Bruchzustaende, geschnitten.
     - [[opencivil.querschnitt.zugseite]] – welche Seite ein Moment zieht.

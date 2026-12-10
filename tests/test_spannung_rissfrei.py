@@ -21,12 +21,13 @@ f_c,0,d = 12, E_0,mean = 11 000 N/mm².
   N = -299.9 kN und M = 16.47 + 15.21 + 27.71 = 59.4 kNm.
 * N-eps auf Zug: N_Rd = 8 · 80 000 = 640 kN.
 
-Baustahl S355 mit Bemessungswerten: f_yd = 355 / 1.05 = 338.1 N/mm²,
-E_a = 210 000 N/mm².
+Baustahl S355 mit Bemessungswerten, 200 mm dick -- ueber 40 mm gilt die
+rechte Spalte von SIA 263:2013, Tabelle 1 (seit 2026-12-10, vorher hier
+mit 355): f_yd = 335 / 1.05 = 319.0 N/mm², E_a = 210 000 N/mm².
 
-* M_el = 338.1 · 5.333 · 10⁶ = 1 803 kNm, M_pl = 338.1 · 200 · 400² / 4
-  = 2 705 kNm. Die Linie endet bei der Grenzdehnung kurz vor M_pl.
-* N_pl = 338.1 · 80 000 = 27 048 kN.
+* M_el = 319.0 · 5.333 · 10⁶ = 1 702 kNm, M_pl = 319.0 · 200 · 400² / 4
+  = 2 552 kNm. Die Linie endet bei der Grenzdehnung kurz vor M_pl.
+* N_pl = 319.0 · 80 000 = 25 524 kN.
 
 Der aequivalente Modul ist, solange keine Faser fliesst, der Modul des
 Materials -- bis auf die Fasern: gerechnet wird je Streifen in seiner
@@ -44,7 +45,7 @@ from opencivil.web.api import katalog
 RECHTECK = [[0, 0], [200, 0], [200, 400], [0, 400]]
 BLECH = [[50, 100], [150, 100], [150, 300], [50, 300]]
 W = 200 * 400 ** 2 / 6 * 1e-9
-F_YD = 355e6 / 1.05
+F_YD = 335e6 / 1.05
 
 
 def projekt(material, holz="linear"):
@@ -146,7 +147,7 @@ class TestStahl(unittest.TestCase):
         self.assertAlmostEqual(linie.fliessen.kraft / (F_YD * W), 1.0, delta=1e-3)
         M_pl = F_YD * 200 * 400 ** 2 / 4 * 1e-9
         self.assertTrue(0.99 * M_pl < linie.bruch.kraft < M_pl)
-        self.assertTrue(linie.bruch.massgebend.startswith("Baustahl S355, Rand "))
+        self.assertTrue(linie.bruch.massgebend.startswith("Baustahl S355, t > 40 mm, Rand "))
 
     def test_n_pl(self):
         self.assertAlmostEqual(self.faelle["Zug"].kurve.bruch.kraft / (F_YD * 0.08), 1.0,

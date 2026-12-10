@@ -48,7 +48,7 @@ from opencivil.projekt.aufbau.querschnittsanalyse import ohne_nachweise
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.bauweise import Bauweise
 from opencivil.stahlbau import klasse as kl
-from opencivil.stahlbau.querschnitt import kleinste_breite
+from opencivil.querschnitt.geometrie import kleinste_breite
 from opencivil.stahlbau.schub import kritisch, tau_beulen
 from opencivil.stahlprofile.bleche import Halterung, bleche
 from opencivil.stahlprofile.lage import Profillage

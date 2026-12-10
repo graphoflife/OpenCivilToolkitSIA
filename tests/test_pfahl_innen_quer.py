@@ -16,7 +16,7 @@ from opencivil.pfahl.innen_quer import (
     STUETZSTELLEN, anteil, gezogen, stuetzstellen, zwischen,
 )
 from opencivil.projekt import Projekt
-from opencivil.querschnitt.analyse import werkstoff
+from opencivil.querschnitt.werkstoffe import Gruppe, werkstoff
 from opencivil.web import dienst
 
 
@@ -66,7 +66,7 @@ def schnitt(aufbau, loesung):
     """Der Querschnitt, wie der Nachweis ihn biegt: Bemessungswerte, Beton als Parabel."""
     pfahl = aufbau.bauteil("t1").objekt
     masse = loesung.befunde["pfahl.t1.nachweis.innen"].masse
-    return querschnitt(masse, [werkstoff(s, lambda kid: loesung.werte[kid].groesse.si, WAHL)
+    return querschnitt(masse, [werkstoff(Gruppe(s), lambda kid: loesung.werte[kid].groesse.si, WAHL)
                                for s in pfahl.stoffe]), masse
 
 

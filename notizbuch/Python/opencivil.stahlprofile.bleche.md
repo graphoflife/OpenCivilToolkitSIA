@@ -1,5 +1,5 @@
 ---
-erzeugt: 1727a3e9f8fd
+erzeugt: 38e99ea076b6
 art: modul
 tags: [modul]
 ---
@@ -184,6 +184,7 @@ Die Bleche des Profils, wo es in der Zeichnung liegt – siehe Dateikopf.
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]
 - [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.nachweis.qa_verbund_werte]]
+- [[opencivil.querschnitt.analyse]]
 - [[opencivil.stahlbau.klasse]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.stahlbau.schub]]

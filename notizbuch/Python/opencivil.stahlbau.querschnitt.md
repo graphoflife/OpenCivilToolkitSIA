@@ -1,5 +1,5 @@
 ---
-erzeugt: 76ac29ed5575
+erzeugt: a1e3d629401a
 art: modul
 tags: [modul]
 ---
@@ -14,7 +14,7 @@ Was die Kennzahlen eines Stahlquerschnitts
 ohne Rechenwerk und ohne Herleitung, in mm und N/mm²:
 
 * die Teile, nach Baustahl und Dicke in Gruppen – je Gruppe eine
-  Fliessgrenze ([[opencivil.stahlbau.querschnitt#Gruppe|Gruppe]]);
+  Fliessgrenze ([[opencivil.querschnitt.werkstoffe#Gruppe|Gruppe]]);
 * je Beanspruchung – Druck, Biegung zu einer Seite oder ein Lastfall – den
   Zustand jedes Blechs, plastisch `α` und elastisch `ψ`, je an einer
   Nulllinie ([[opencivil.querschnitt.plastisch#Linie|Linie]]), und daraus seine Klasse
@@ -35,13 +35,9 @@ Aussparung den Stahl darum weg, und ein Polygon aus anderem Stahl ersetzt ihn
 dort. Ein Polygon aus anderem Werkstoff – im Verbund der Beton – ist fuer
 den Stahl eine Aussparung. Mit einem Gewicht dazwischen faellt ein Teil eines
 Blechs nur anteilig weg: so mindert die Querkraft den Steg
-([[opencivil.stahlbau.querschnitt#Stahlquerschnitt.mit|Stahlquerschnitt.mit]]). Die Dicke eines Profils ist die seines dicksten
-Blechs, die eines Vollstahls – ohne Bleche – und einer frei gezeichneten
-Flaeche ihre kleinste Breite, die ihrer konvexen Huelle. Nach Vorgabe, nicht
-nachgeschlagen: das ganze Profil
-rechnet so mit der Fliessgrenze seines dicksten Blechs, und eine freie
-Flaeche nie mit einer zu grossen. Ueber 40 mm gelten die Werte der rechten
-Spalte von Tabelle 1, auch ueber 100 mm, wo die Tabelle endet.
+([[opencivil.stahlbau.querschnitt#Stahlquerschnitt.mit|Stahlquerschnitt.mit]]). In welcher Dicke ein Teil rechnet, sagt
+[[opencivil.querschnitt.analyse#Flaechenteil.dicke|dicke]] – fuer den
+gezeichneten Querschnitt ebenso.
 
 
 ## HAUPTACHSEN
@@ -81,33 +77,6 @@ def normale(seite: Zugseite) -> Tuple[float, float]
 ```
 
 Die Richtung zur gezogenen Seite – genau 0 oder ±1.
-
-### Gruppe
-
-```python
-@dataclass(frozen=True)
-class Gruppe
-```
-
-Ein Baustahl in einer Dicke: alle Teile, die mit derselben Fliessgrenze rechnen.
-
-- `stoff: Baustoff`
-- `dick: bool`
-
-#### Gruppe.name
-
-```python
-@property
-def name(self) -> str
-```
-
-#### Gruppe.kennwert
-
-```python
-def kennwert(self, kurz: str) -> str
-```
-
-Der Kennwert in dieser Dicke: `f_y` oder `f_y_dick`.
 
 ### Teil
 
@@ -225,22 +194,6 @@ def moment(self, f: Sequence[float]) -> Tuple[float, int]
 
 Das Moment, bei dem die erste Faser die Spannung ihrer Gruppe erreicht,
 in N·mm, und die Gruppe, in der sie liegt: `min f_g I/z_g`.
-
-### kleinste_breite
-
-```python
-def kleinste_breite(punkte: Sequence[Punkt]) -> float
-```
-
-Die kleinste Breite eines Polygons – die seiner konvexen Huelle, quer zu einer ihrer Kanten.
-
-### _huelle
-
-```python
-def _huelle(punkte: Sequence[Punkt]) -> List[Punkt]
-```
-
-Die konvexe Huelle, linksherum (Andrew).
 
 ### _null
 
@@ -421,7 +374,6 @@ def _elastisch_gedrueckt(blech: Blech, linie: Linie) -> Tuple[Optional[float], b
 
 ## Konstanten
 
-- `DICK_AB = 40.0` – Ab welcher Dicke die rechte Spalte von Tabelle 1 gilt, in mm.
 - `TOLERANZ = 0.001` – Wie nah an einer Nulllinie ein Punkt auf ihr liegt, in mm.
 
 ## Braucht
@@ -430,6 +382,7 @@ def _elastisch_gedrueckt(blech: Blech, linie: Linie) -> Tuple[Optional[float], b
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.plastisch]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.zugseite]]
 - [[opencivil.stahlbau.klasse]]
 - [[opencivil.stahlprofile.bleche]]

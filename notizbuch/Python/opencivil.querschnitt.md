@@ -1,5 +1,5 @@
 ---
-erzeugt: e4865e9131e8
+erzeugt: ebdf5773d7a8
 art: modul
 tags: [modul]
 ---
@@ -34,6 +34,7 @@ schiefer Biegung, Querkraft und Torsion auf Schubwaende.
 - [[opencivil.querschnitt.spannglieder]] – Spannglieder im gezeichneten Querschnitt.
 - [[opencivil.querschnitt.torsion]] – das Torsionstraegheitsmoment eines gezeichneten Querschnitts.
 - [[opencivil.querschnitt.vorlagen]] – Querschnitte zum Anfangen.
+- [[opencivil.querschnitt.werkstoffe]] – die Baustoffe eines Querschnitts als Werkstoffe der Interaktion.
 - [[opencivil.querschnitt.werkstoffgesetz]] – Spannungs-Dehnungs-Beziehungen.
 - [[opencivil.querschnitt.widerstandsflaeche]] – die Flaeche aller Bruchzustaende, geschnitten.
 - [[opencivil.querschnitt.zugseite]] – welche Seite ein Moment zieht.

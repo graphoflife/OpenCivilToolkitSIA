@@ -1,5 +1,5 @@
 ---
-erzeugt: 8b725544dd7a
+erzeugt: 546ad8afbe50
 art: modul
 tags: [modul]
 ---
@@ -685,6 +685,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.spannglieder]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
 - [[opencivil.spannungsanalyse.analysen]]
 - [[opencivil.spannungsanalyse.herleitung]]

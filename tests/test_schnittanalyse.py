@@ -25,6 +25,7 @@ from opencivil.projekt.querschnittsanalyse import (
     QASpannungsfallEintrag, QuerschnittsanalyseEintrag,
 )
 from opencivil.spannungsanalyse import schnittpaar
+from opencivil.querschnitt.werkstoffe import Gruppe
 from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.web import dienst
 from tests.unfertig import meldung
@@ -374,9 +375,9 @@ class TestZweiBetoneZweiRechenarten(unittest.TestCase):
         self.assertIs(analyse.wahl.art_von(stoffe["b2"]), Rechenart.PARABEL)
         wert = lambda kid: self.loesung.werte[kid].groesse.si
         werkstoffe, index = analyse.werkstoffe(wert, analyse.wahl)
-        self.assertIsInstance(werkstoffe[index(stoffe["b1"])].gesetz, Spannungsblock)
-        self.assertIsInstance(werkstoffe[index(stoffe["b2"])].gesetz, Betongesetz)
-        self.assertNotIsInstance(werkstoffe[index(stoffe["b2"])].gesetz, Spannungsblock)
+        self.assertIsInstance(werkstoffe[index(Gruppe(stoffe["b1"]))].gesetz, Spannungsblock)
+        self.assertIsInstance(werkstoffe[index(Gruppe(stoffe["b2"]))].gesetz, Betongesetz)
+        self.assertNotIsInstance(werkstoffe[index(Gruppe(stoffe["b2"]))].gesetz, Spannungsblock)
 
     def test_das_bild_nennt_beide(self):
         fall, = dienst.rechnen({"projekt": self.projekt.als_dict()})["spannungsanalysen"]["a1"]

@@ -1,5 +1,5 @@
 ---
-erzeugt: b9bc1537b63d
+erzeugt: d9343db68324
 art: modul
 tags: [modul]
 ---
@@ -272,6 +272,14 @@ def konvexe_huelle(punkte: Sequence[Punkt]) -> Tuple[Punkt, ...]
 ```
 
 Die konvexe Hülle gegen den Uhrzeigersinn – bei weniger als drei Ecken die Punkte selbst.
+
+### kleinste_breite
+
+```python
+def kleinste_breite(punkte: Sequence[Punkt]) -> float
+```
+
+Die kleinste Breite eines Polygons – die seiner konvexen Huelle, quer zu einer ihrer Kanten.
 
 ### in_huelle
 

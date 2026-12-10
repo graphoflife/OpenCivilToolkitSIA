@@ -1,5 +1,5 @@
 ---
-erzeugt: 359688d0a589
+erzeugt: 3da45d893fc9
 art: modul
 tags: [modul]
 ---
@@ -22,7 +22,7 @@ R_mat,d ist der Widerstand des Querschnitts nach SIA 262, gleichmässig
 gestaucht oder gedehnt – der Bruchzustand derselben Interaktion, mit der
 die Querschnittsanalyse rechnet
 ([[opencivil.querschnitt.interaktion#Querschnitt.reine_normalkraft|reine_normalkraft]]),
-mit denselben Werkstoffen ([[opencivil.querschnitt.analyse#werkstoff|werkstoff]]).
+mit denselben Werkstoffen ([[opencivil.querschnitt.werkstoffe#werkstoff|werkstoff]]).
 Ganz gedrückt endet der Beton dort bei −ε_c1d, und der Stahl mit ihm.
 
 
@@ -182,10 +182,10 @@ R_i,d = η_i · R_mat,d (50).
 - [[opencivil.core.wert]]
 - [[opencivil.pfahl.achse]]
 - [[opencivil.pfahl.pfahl]]
-- [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.interaktion]]
 - [[opencivil.querschnitt.vorlagen]]
+- [[opencivil.querschnitt.werkstoffe]]
 
 ## Gebraucht von
 

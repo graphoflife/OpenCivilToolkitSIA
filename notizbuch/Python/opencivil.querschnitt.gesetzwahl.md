@@ -1,5 +1,5 @@
 ---
-erzeugt: 9d3ff923847f
+erzeugt: 395b0bb32cec
 art: modul
 tags: [modul]
 ---
@@ -739,6 +739,7 @@ der Wahl ([[opencivil.querschnitt.gesetzwahl#Rechenwahl|Rechenwahl.modul]]), ohn
 - [[opencivil.projekt.schubfluss]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.querschnitt.analyse]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.spannungsanalyse.analysen]]
 - [[opencivil.spannungsanalyse.bild]]
 - [[opencivil.spannungsanalyse.linie]]

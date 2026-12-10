@@ -398,6 +398,17 @@ def konvexe_huelle(punkte: Sequence[Punkt]) -> Tuple[Punkt, ...]:
     return tuple(unten[:-1] + oben[:-1])
 
 
+def kleinste_breite(punkte: Sequence[Punkt]) -> float:
+    """Die kleinste Breite eines Polygons -- die seiner konvexen Huelle, quer zu einer ihrer Kanten."""
+    huelle = konvexe_huelle(punkte)
+    beste = math.inf
+    for a, b in zip(huelle, huelle[1:] + huelle[:1]):
+        laenge = math.dist(a, b)
+        if laenge > 0.0:
+            beste = min(beste, max(abs(_kreuz(a, b, q)) / laenge for q in huelle))
+    return beste
+
+
 def in_huelle(punkte: Sequence[Punkt], huelle: Sequence[Punkt]) -> List[Punkt]:
     """
     Der Teil des Polygons in der konvexen ``huelle`` (gegen den

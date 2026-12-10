@@ -1,5 +1,5 @@
 ---
-erzeugt: 0d0a520de1db
+erzeugt: f5f08e7c98ec
 art: modul
 tags: [modul]
 ---
@@ -232,9 +232,9 @@ In jeder Tiefe \|V\| gegen V_Rd – massgebend die knappste.
 - [[opencivil.pfahl.innen]]
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.pfahl.steifigkeit]]
-- [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.fachwerk]]
 - [[opencivil.querschnitt.interaktion]]
+- [[opencivil.querschnitt.werkstoffe]]
 
 ## Gebraucht von
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: c5e34bc2dc58
+erzeugt: 2521073bb191
 art: modul
 tags: [modul]
 ---
@@ -150,9 +150,9 @@ In jeder Tiefe der Verläufe die Bettungskraft gegen p_E,d – massgebend die kn
 - [[opencivil.pfahl.innen]]
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.pfahl.steifigkeit]]
-- [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.interaktion]]
+- [[opencivil.querschnitt.werkstoffe]]
 
 ## Gebraucht von
 

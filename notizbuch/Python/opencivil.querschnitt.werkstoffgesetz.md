@@ -1,5 +1,5 @@
 ---
-erzeugt: a935190f078a
+erzeugt: b028dc4992d6
 art: modul
 tags: [modul]
 ---
@@ -728,6 +728,7 @@ Ergebnis unendlich, was die Auswertung sauber ueberspringt.
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.interaktion]]
 - [[opencivil.querschnitt.spannglieder]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.spannungsanalyse.bild]]
 - [[opencivil.spannungsanalyse.linie]]
 - [[opencivil.spannungsanalyse.riss]]

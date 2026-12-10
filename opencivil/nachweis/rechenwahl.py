@@ -64,6 +64,7 @@ from opencivil.querschnitt.fasern import FASERN
 from opencivil.querschnitt.gesetzwahl import Rechenart, Rechenwahl, Werkstoffsatz, betongesetz
 from opencivil.querschnitt.interaktion import Bewehrung, Querschnitt, Teil, Werkstoff
 from opencivil.querschnitt.lagenaufbau import Postenbezug
+from opencivil.querschnitt.werkstoffe import gesetzwerte
 from opencivil.querschnitt.werkstoffgesetz import Gesetz, Stahlgesetz, StahlNurZug
 from opencivil.querschnitt.zugseite import Zugseite
 
@@ -352,18 +353,17 @@ def protokoll_gesetze_nach_wahl(p: Protokoll, e: Eingaben, analyse: Querschnitts
     gezeichneten Querschnitts.
     """
     phi = Zwischenwerte(basis).zahl("phi", r"\varphi", wahl.kriechzahl, stellen=2)
-    werkstoffe, index = analyse.werkstoffe(e.si_nach_id(), wahl)
-    for stoff in analyse.baustoffe_mit_werkstoff:
-        unter = f"{basis}.{kennung_aus(stoff.id)}"
-        werte = {rolle: e[stoff.eingabename(name)]
-                 for rolle, name in wahl.kennwerte(stoff).items()}
+    werkstoffe, _ = analyse.werkstoffe(e.si_nach_id(), wahl)
+    for gruppe, werkstoff in zip(analyse.gruppen, werkstoffe):
+        stoff = gruppe.stoff
+        unter = f"{basis}.{gruppe.kennung}"
+        werte = gesetzwerte(p, e.nach_id(), gruppe, wahl, unter)
         if stoff.art is Baustoffart.BETON:
             if wahl.art_von(stoff).mit_kriechzahl:
                 protokoll_wirksamer_modul(p, werte["E_c"], phi, unter,
                                           titel=f"Wirksamer Elastizitätsmodul {stoff.name}")
             werte["E_c"] = wirksamer_modul_wert(werte["E_c"], wahl.kriechzahl, unter)
-        werkstoffe[index(stoff)].gesetz.protokoll(p, werte, titel=f"{titel}, {stoff.name}",
-                                                  basis=unter)
+        werkstoff.gesetz.protokoll(p, werte, titel=f"{titel}, {gruppe.name}", basis=unter)
     analyse.gliedgesetze_protokollieren(p, e, werkstoffe, wahl, basis=basis,
                                         titel=lambda g: f"{titel}, {g.name}")
 

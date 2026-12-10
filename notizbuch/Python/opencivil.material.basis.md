@@ -1,5 +1,5 @@
 ---
-erzeugt: 3f1b69a63aea
+erzeugt: 20600b91340d
 art: modul
 tags: [modul]
 ---
@@ -286,6 +286,7 @@ Giesst aus den Vorlagen ein Material mit eigenem Namensraum.
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.querschnitt.spannglieder]]
+- [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.spannungsanalyse.riss]]
 - [[opencivil.spannungsanalyse.rissfrei]]

@@ -54,7 +54,7 @@ from opencivil.pfahl.erdwiderstand import Bruch, Erdwiderstand, Festigkeit, Lini
 from opencivil.pfahl.innen import Innenbefund, biegewiderstand, querschnitt
 from opencivil.pfahl.pfahl import Kombination, Kopf, Pfahl
 from opencivil.pfahl.steifigkeit import Steifigkeitsbefund, Verlauf
-from opencivil.querschnitt.analyse import KENNWERTE, werkstoff
+from opencivil.querschnitt.werkstoffe import KENNWERTE, Gruppe, werkstoff
 from opencivil.querschnitt.gesetzwahl import (
     Rechenart, Rechenarten, Rechenwahl, Werkstoffsatz, Wertesaetze,
 )
@@ -143,7 +143,7 @@ class AeussererQuerwiderstand(Nachweis):
         steifigkeit: Steifigkeitsbefund = e.befund("steifigkeit")
         verlaeufe = {v.name: v for v in steifigkeit.verlaeufe}
         innen: Innenbefund = e.befund("innen")
-        q = querschnitt(innen.masse, [werkstoff(s, e.si_nach_id(), WAHL_BRUCH)
+        q = querschnitt(innen.masse, [werkstoff(Gruppe(s), e.si_nach_id(), WAHL_BRUCH)
                                       for s in self.pfahl.stoffe])
         befund = Querbefund()
         urteile: List[NachweisUrteil] = []

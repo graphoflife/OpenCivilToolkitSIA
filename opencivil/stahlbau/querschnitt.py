@@ -26,13 +26,9 @@ Aussparung den Stahl darum weg, und ein Polygon aus anderem Stahl ersetzt ihn
 dort. Ein Polygon aus anderem Werkstoff -- im Verbund der Beton -- ist fuer
 den Stahl eine Aussparung. Mit einem Gewicht dazwischen faellt ein Teil eines
 Blechs nur anteilig weg: so mindert die Querkraft den Steg
-(:meth:`Stahlquerschnitt.mit`). Die Dicke eines Profils ist die seines dicksten
-Blechs, die eines Vollstahls -- ohne Bleche -- und einer frei gezeichneten
-Flaeche ihre kleinste Breite, die ihrer konvexen Huelle. Nach Vorgabe, nicht
-nachgeschlagen: das ganze Profil
-rechnet so mit der Fliessgrenze seines dicksten Blechs, und eine freie
-Flaeche nie mit einer zu grossen. Ueber 40 mm gelten die Werte der rechten
-Spalte von Tabelle 1, auch ueber 100 mm, wo die Tabelle endet.
+(:meth:`Stahlquerschnitt.mit`). In welcher Dicke ein Teil rechnet, sagt
+:attr:`~opencivil.querschnitt.analyse.Flaechenteil.dicke` -- fuer den
+gezeichneten Querschnitt ebenso.
 
 HAUPTACHSEN:
 y und z gelten als Hauptachsen, wie im Balkensystem
@@ -64,17 +60,15 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
-from opencivil.material.basis import Baustoff, Baustoffart
+from opencivil.material.basis import Baustoffart
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.analyse import Flaechenteil
+from opencivil.querschnitt.werkstoffe import Gruppe
 from opencivil.querschnitt.geometrie import Punkt
 from opencivil.querschnitt.plastisch import Linie, Starrplastisch, Stueck, stuecke
 from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.stahlbau import klasse as kl
-from opencivil.stahlprofile.bleche import Blech, Halterung, bleche
-
-#: Ab welcher Dicke die rechte Spalte von Tabelle 1 gilt, in mm.
-DICK_AB = 40.0
+from opencivil.stahlprofile.bleche import Blech, Halterung
 
 #: Wie nah an einer Nulllinie ein Punkt auf ihr liegt, in mm.
 TOLERANZ = 1e-3
@@ -83,22 +77,6 @@ TOLERANZ = 1e-3
 def normale(seite: Zugseite) -> Tuple[float, float]:
     """Die Richtung zur gezogenen Seite -- genau 0 oder ±1."""
     return float(round(math.cos(seite.psi))), float(round(math.sin(seite.psi)))
-
-
-@dataclass(frozen=True)
-class Gruppe:
-    """Ein Baustahl in einer Dicke: alle Teile, die mit derselben Fliessgrenze rechnen."""
-
-    stoff: Baustoff
-    dick: bool
-
-    @property
-    def name(self) -> str:
-        return f"{self.stoff.name}, t > 40 mm" if self.dick else self.stoff.name
-
-    def kennwert(self, kurz: str) -> str:
-        """Der Kennwert in dieser Dicke: ``f_y`` oder ``f_y_dick``."""
-        return f"{kurz}_dick" if self.dick else kurz
 
 
 @dataclass(frozen=True)
@@ -200,34 +178,6 @@ class Elastisch:
         return min((f[g] * self.I / z, g) for g, z in enumerate(self.abstaende) if z > 0.0)
 
 
-def kleinste_breite(punkte: Sequence[Punkt]) -> float:
-    """Die kleinste Breite eines Polygons -- die seiner konvexen Huelle, quer zu einer ihrer Kanten."""
-    huelle = _huelle(punkte)
-    beste = math.inf
-    for a, b in zip(huelle, huelle[1:] + huelle[:1]):
-        laenge = math.dist(a, b)
-        if laenge > 0.0:
-            beste = min(beste, max(abs(_kreuz(a, b, q)) / laenge for q in huelle))
-    return beste
-
-
-def _kreuz(o: Punkt, a: Punkt, b: Punkt) -> float:
-    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-
-
-def _huelle(punkte: Sequence[Punkt]) -> List[Punkt]:
-    """Die konvexe Huelle, linksherum (Andrew)."""
-    sortiert = sorted(set(punkte))
-    unten: List[Punkt] = []
-    oben: List[Punkt] = []
-    for liste, folge in ((unten, sortiert), (oben, sortiert[::-1])):
-        for q in folge:
-            while len(liste) >= 2 and _kreuz(liste[-2], liste[-1], q) <= 0.0:
-                liste.pop()
-            liste.append(q)
-    return unten[:-1] + oben[:-1]
-
-
 def _auf(n: Tuple[float, float], p: Punkt) -> float:
     return n[0] * p[0] + n[1] * p[1]
 
@@ -272,16 +222,14 @@ class Stahlquerschnitt:
             if f.stoff is None or f.stoff.art is not Baustoffart.BAUSTAHL:
                 continue
             teil_von[i] = len(self.teile)
-            platten = tuple(bleche(f.profil)) if f.profil is not None else ()
-            dicke = max(b.t for b in platten) if platten else kleinste_breite(f.punkte)
-            gruppe = Gruppe(f.stoff, dicke > DICK_AB)
+            gruppe = f.gruppe
             if gruppe not in self.gruppen:
                 self.gruppen.append(gruppe)
             gruppe_von[i] = self.gruppen.index(gruppe)
             innen = sum(geo.flaechenwerte(flaechen[k].punkte).A
                         for k, e in enumerate(eltern) if e == i)
-            self.teile.append(Teil(f, gruppe_von[i], dicke,
-                                   geo.flaechenwerte(f.punkte).A - innen, platten))
+            self.teile.append(Teil(f, gruppe_von[i], f.dicke,
+                                   geo.flaechenwerte(f.punkte).A - innen, f.bleche))
         self.stuecke = stuecke([f.punkte for f in flaechen], eltern, gruppe_von, teil_von)
 
     def mit(self, zusatz: Sequence[Stueck]) -> "Stahlquerschnitt":

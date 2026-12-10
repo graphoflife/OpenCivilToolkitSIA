@@ -30,8 +30,9 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 ### Phase 1 – Fehler, die man merkt
 
-- [ ] 1.1 Stahl über 40 mm in der Querschnittsanalyse: f_y^{t>40} nach der
-      Dickenregel des Stahlbaus, eine Funktion für beide
+- [x] 1.1 Stahl über 40 mm in der Querschnittsanalyse: f_y^{t>40} nach der
+      Dickenregel des Stahlbaus, eine Funktion für beide (2026-12-10;
+      Tabelle 1 am Seitenbild geprüft)
 - [ ] 1.2 Die Bewehrungssuche verschluckt Fehler (`laengs.py`,
       `bewertung.py`, `spannungsanalyse/analysen.py`)
 - [ ] 1.3 Antworten des Kerns landen im richtigen Projekt (`kernAntwort`)
@@ -2704,7 +2705,9 @@ Je eine Annahme eingebaut, im Code mit «nach Vorgabe, nicht nachgeschlagen».
       - Die Dicke, nach der Tabelle 1 die Fliessgrenze wählt: ein Profil
         rechnet ganz mit der seines dicksten Blechs, eine frei gezeichnete
         Fläche mit ihrer kleinsten Breite. Über 100 mm gilt weiter die
-        rechte Spalte, wo die Tabelle endet.
+        rechte Spalte, wo die Tabelle endet. Seit 2026-12-10 gilt dieselbe
+        Regel in der Querschnittsanalyse (`Flaechenteil.dicke`): in der
+        Interaktion, den Spannungen und beim Knicken.
       - Die Schubflächen: (41a) gilt für das I in Stegrichtung; für die
         anderen verweist 5.1.4.1 auf SN EN 1993-1-1, die nicht vorliegt.
         Eingebaut wie in den Excel-Dateien des Benutzers: das U in

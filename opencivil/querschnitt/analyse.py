@@ -53,98 +53,24 @@ from opencivil.querschnitt.fachwerk import REFERENZ_ALPHA_MAX, REFERENZ_ALPHA_MI
 from opencivil.querschnitt.schubwaende import Wand
 from opencivil.querschnitt.schubwaende import zellen as zellen_finden
 from opencivil.querschnitt.fasern import FASERN
-from opencivil.querschnitt.gesetzwahl import Rechenwahl, betongesetz, holzgesetz
+from opencivil.querschnitt.gesetzwahl import Rechenwahl
 from opencivil.querschnitt.spannglieder import Spannglied, Spannglieder
 from opencivil.querschnitt.torsion import torsion
-from opencivil.querschnitt.werkstoffgesetz import (
-    Baustahlgesetz, Gesetz, Profilblechgesetz, Stahlgesetz,
+from opencivil.querschnitt.werkstoffe import (
+    KENNWERTE, Gruppe, gesetz_protokollieren, werkstoff,
 )
+from opencivil.querschnitt.werkstoffgesetz import Stahlgesetz
 from opencivil.querschnitt.zugseite import Zugseite
+from opencivil.material.baustahl import DICK_AB
+from opencivil.stahlprofile import bleche as profilbleche
 from opencivil.stahlprofile import lage as profillage
+from opencivil.stahlprofile.bleche import Blech
 from opencivil.stahlprofile.lage import Profillage
-
-#: Die Kennwerte, die die Nachweise eines Werkstoffs lesen -- je Art alle, die
-#: eine der Wahlen braucht. Das Rechenwerk rechnet sie ohnehin. Aus ``E_cm``
-#: entsteht der Beiwert der Parabel, wie bei der Platte, beim Knicken aus
-#: ``E_cd``; der Gebrauchszustand rechnet mit ``E_cm/(1+phi)``.
-KENNWERTE = {
-    Baustoffart.BETON: ("f_ck", "f_cd", "eps_c1d", "eps_c2d", "f_ctm", "E_cm", "E_cd"),
-    Baustoffart.BETONSTAHL: ("f_yk", "f_yd", "f_yk_druck", "f_yd_druck", "E_s", "eps_ud"),
-    Baustoffart.SPANNSTAHL: ("f_pk", "f_p01k", "f_pd", "E_p", "E_p_litze", "eps_ud"),
-    Baustoffart.BAUSTAHL: ("f_y", "f_yd", "E_a", "eps_ud"),
-    Baustoffart.HOLZ: ("f_t_0_d", "f_c_0_d", "E_0_mean", "eps_cu"),
-    Baustoffart.PROFILBLECH: ("f_yp", "f_ypd", "E_a", "eps_ud"),
-}
 
 
 def _zehntel(x: float) -> str:
     """Eine Zahl auf eine Stelle -- mit ``+ 0.0``: ein Profil um die Mitte hat sonst y_S = -0.0."""
     return f"{round(x, 1) + 0.0:.1f}"
-
-
-def werkstoff(stoff: Baustoff, wert: Callable[[str], float], wahl: Rechenwahl, *,
-              ungerissen: bool = False) -> Werkstoff:
-    """
-    Ein Baustoff als Werkstoff der Interaktion -- die eine Stelle, die ihn
-    baut, fuer den gezeichneten Querschnitt und den Pfahl. ``wert`` liefert
-    zu einer Wert-ID die Zahl in SI.
-
-    Beton: das Gesetz seiner Rechenart, gebaut wie bei der Platte
-    (:func:`~opencivil.querschnitt.gesetzwahl.betongesetz`), der Beiwert der
-    Parabel also aus ``E_cm/(1+phi)`` -- oder, ``ungerissen``, linear in
-    Druck und Zug mit demselben Modul, aus derselben Stelle; gedrueckt bis
-    ``-eps_c2d`` samt Punkt C, verdraengt von den Staeben. Betonstahl: bilinear,
-    ``±eps_ud``. Baustahl: elastisch-plastisch, in Zug und Druck gleich,
-    ``±eps_ud``. Holz: in Faserrichtung linear bis zum Bruch oder, wie die
-    Wahl es sagt, auf Druck elastisch-plastisch bis ``-eps_cu``
-    (:func:`~opencivil.querschnitt.gesetzwahl.holzgesetz`). Der Wertesatz
-    bestimmt, wo die Plateaus liegen (``f_cd`` oder ``f_ck``, ``f_yd`` oder
-    ``f_yk``, beim Baustahl ``f_yd`` oder ``f_y``); Moduln und
-    Dehnungsgrenzen bleiben
-    (:class:`~opencivil.querschnitt.gesetzwahl.Werkstoffsatz`). Das Holz hat
-    keinen: SIA 265:2012 nennt nur Bemessungswerte. Welche Kennwerte ein
-    Gesetz nimmt, sagt :meth:`~opencivil.querschnitt.gesetzwahl.Rechenwahl.kennwerte`.
-    Jeder Werkstoff traegt das Wort seiner Art, fuer die Namen seiner Grenzen.
-
-    Bis 2026-10-16 baute die Spannung-Dehnung-Analyse ihre Werkstoffe
-    selbst, und der Bruchzustand nahm den Beiwert der Parabel aus ``E_cd``.
-    """
-    w = lambda k: abs(wert(stoff.id_von(k)))
-    satz = wahl.satz(stoff)
-    if stoff.art is Baustoffart.BETON:
-        eps_c1d, eps_c2d = w("eps_c1d"), w("eps_c2d")
-        gesetz = betongesetz(wahl, wahl.art_von(stoff), f_c=w(satz.beton), E_c=w(wahl.modul),
-                             eps_c1d=eps_c1d, eps_c2d=eps_c2d, ungerissen=ungerissen)
-        return Werkstoff(stoff.name, gesetz, -eps_c2d, math.inf,
-                         c_punkt=(eps_c1d, eps_c2d), verdraengbar=True, wort=stoff.art.beschriftung)
-    k = wahl.kennwerte(stoff)
-    if stoff.art in (Baustoffart.BAUSTAHL, Baustoffart.PROFILBLECH):
-        art = Baustahlgesetz if stoff.art is Baustoffart.BAUSTAHL else Profilblechgesetz
-        gesetz = art.gleich(E_a=w(k["E_s"]), f_yd=w(k["f_s"]), eps_ud=w(k["eps_ud"]))
-        return Werkstoff(stoff.name, gesetz, -gesetz.eps_ud, gesetz.eps_ud,
-                         wort=stoff.art.beschriftung)
-    if stoff.art is Baustoffart.HOLZ:
-        gesetz = holzgesetz(wahl.holz_von(stoff), E=w(k["E"]), f_t=w(k["f_t"]), f_c=w(k["f_c"]),
-                            eps_cu=w(k["eps_cu"]))
-        return Werkstoff(stoff.name, gesetz, -gesetz.grenzstauchung, gesetz.eps_t,
-                         wort=stoff.art.beschriftung)
-    gesetz = Stahlgesetz(E_s=w("E_s"), f_yd=w(satz.stahl),
-                         f_yd_druck=w(satz.stahl_druck), eps_ud=w("eps_ud"))
-    return Werkstoff(stoff.name, gesetz, -gesetz.eps_ud, gesetz.eps_ud)
-
-
-def gesetz_protokollieren(p: Protokoll, e: Eingaben, stoff: Baustoff, gesetz: Gesetz,
-                          wahl: Rechenwahl, basis: str) -> None:
-    """
-    Das Gesetz eines Baustoffs in die Herleitung, mit den Kennwerten, aus
-    denen es gebaut ist (:func:`werkstoff`) -- gelesen aus ``e`` unter
-    :meth:`~opencivil.material.basis.Baustoff.eingabename`.
-    """
-    satz = wahl.satz(stoff)
-    gesetz.protokoll(p, {rolle: e[stoff.eingabename(name)]
-                         for rolle, name in wahl.kennwerte(stoff).items()},
-                     titel=f"Werkstoffgesetz {stoff.name}, {satz.beschriftung}",
-                     basis=f"{basis}.{kennung_aus(stoff.id)}")
 
 
 @dataclass(frozen=True)
@@ -184,6 +110,35 @@ class Flaechenteil:
     def herkunft(self) -> str:
         """Was es ist, wenn mehr als ein Polygon: beim Stahlprofil «HEB 300» -- so steht es im Bericht."""
         return self.profil.beschreibung if self.profil is not None else ""
+
+    @property
+    def bleche(self) -> Tuple[Blech, ...]:
+        """Die Bleche eines Stahlprofils (:func:`~opencivil.stahlprofile.bleche.bleche`) -- sonst keine."""
+        return tuple(profilbleche.bleche(self.profil)) if self.profil is not None else ()
+
+    @property
+    def dicke(self) -> float:
+        """
+        Die Dicke in mm, nach der ein Baustahl seine Spalte von SIA 263:2013,
+        Tabelle 1 waehlt: die seines dicksten Blechs bei einem Profil, bei
+        einem Vollstahl -- ohne Bleche -- und einer frei gezeichneten Flaeche
+        die kleinste Breite (:func:`~opencivil.querschnitt.geometrie.kleinste_breite`).
+        Nach Vorgabe, nicht nachgeschlagen: das ganze Profil rechnet so mit
+        der Fliessgrenze seines dicksten Blechs, und eine freie Flaeche nie
+        mit einer zu grossen. Ueber 40 mm gelten die Werte der rechten
+        Spalte, auch ueber 100 mm, wo die Tabelle endet. Die eine Stelle
+        dafuer, fuer den Querschnitt und den Stahlbau; bis 2026-12-10 kannte
+        nur der Stahlbau sie.
+        """
+        platten = self.bleche
+        return max(b.t for b in platten) if platten else geo.kleinste_breite(self.punkte)
+
+    @property
+    def gruppe(self) -> Optional[Gruppe]:
+        """Womit es rechnet (:class:`~opencivil.querschnitt.werkstoffe.Gruppe`) -- ohne Material keine."""
+        if self.stoff is None:
+            return None
+        return Gruppe(self.stoff, self.stoff.art is Baustoffart.BAUSTAHL and self.dicke > DICK_AB)
 
 
 @dataclass(frozen=True)
@@ -622,13 +577,20 @@ class Querschnittsanalyse(Rechenobjekt):
         return list(gesehen.values())
 
     @property
-    def baustoffe_mit_werkstoff(self) -> List[Baustoff]:
+    def gruppen(self) -> List[Gruppe]:
         """
-        Die Baustoffe mit je einem Werkstoff im Querschnitt -- alle ausser dem
-        Spannstahl: jedes Spannglied hat seinen eigenen, nach diesen
-        (:meth:`werkstoffe`).
+        Die Gruppen mit je einem Werkstoff im Querschnitt (:meth:`werkstoffe`),
+        in der Folge von :attr:`baustoffe`: je Baustoff eine, ein Baustahl in
+        jeder Dicke, in der er gezeichnet ist (:attr:`Flaechenteil.gruppe`) --
+        ausser dem Spannstahl: jedes Spannglied hat seinen eigenen, nach diesen.
         """
-        return [s for s in self.baustoffe if s.art is not Baustoffart.SPANNSTAHL]
+        gesehen: Dict[Tuple[str, bool], Gruppe] = {}
+        for g in ([f.gruppe for f in self.flaechen]
+                  + [Gruppe(e.stahl) for e in self.bewehrungselemente]
+                  + [Gruppe(w.stahl) for w in self.waende if w.stahl is not None]):
+            if g is not None:
+                gesehen.setdefault((g.stoff.id, g.dick), g)
+        return list(gesehen.values())
 
     # -- Herleitung des Querschnitts -------------------------------------------
 
@@ -811,31 +773,30 @@ class Querschnittsanalyse(Rechenobjekt):
         Der Baustoff hinter einem Werkstoff des Querschnitts (:meth:`werkstoffe`)
         -- bei dem eines Spannglieds sein Spannstahl.
         """
-        stoffe = self.baustoffe_mit_werkstoff
-        return stoffe[w] if w < len(stoffe) else self.spannglieder[w - len(stoffe)].stahl
+        gruppen = self.gruppen
+        return gruppen[w].stoff if w < len(gruppen) else self.spannglieder[w - len(gruppen)].stahl
 
     def kennwert(self, e: Eingaben, stoff: Baustoff, kennwert: str) -> float:
         return e.g(stoff.eingabename(kennwert)).si
 
     def werkstoffe(self, wert: Callable[[str], float], wahl: Rechenwahl, *,
                    ungerissen: bool = False,
-                   ) -> Tuple[List[Werkstoff], Callable[[Baustoff], int]]:
+                   ) -> Tuple[List[Werkstoff], Callable[[Gruppe], int]]:
         """
-        Die Werkstoffe des Querschnitts, je Baustoff einer (:func:`werkstoff`),
-        danach je Spannglied seiner
+        Die Werkstoffe des Querschnitts, je Gruppe einer (:attr:`gruppen`,
+        :func:`~opencivil.querschnitt.werkstoffe.werkstoff`), danach je
+        Spannglied seiner
         (:meth:`~opencivil.querschnitt.spannglieder.Spannglieder.werkstoffe`).
         ``wert`` liefert zu einer Wert-ID die Zahl in SI; ``wahl`` ist die
         Rechenwahl: im Bruchzustand die der Analyse (:attr:`wahl`), fuer
         Spannungen und Knicken die des Kapitels.
         """
-        liste: List[Werkstoff] = []
-        index: Dict[str, int] = {}
-        for stoff in self.baustoffe_mit_werkstoff:
-            liste.append(werkstoff(stoff, wert, wahl, ungerissen=ungerissen))
-            index[stoff.id] = len(liste) - 1
+        gruppen = self.gruppen
+        liste = [werkstoff(g, wert, wahl, ungerissen=ungerissen) for g in gruppen]
+        index = {(g.stoff.id, g.dick): i for i, g in enumerate(gruppen)}
         if self.glieder is not None:
             liste += self.glieder.werkstoffe(wert, wahl)
-        return liste, (lambda stoff: index[stoff.id])
+        return liste, (lambda g: index[(g.stoff.id, g.dick)])
 
     def querschnitt(self, wert: Callable[[str], float], wahl: Rechenwahl, *,
                     ungerissen: bool = False,
@@ -861,10 +822,9 @@ class Querschnittsanalyse(Rechenobjekt):
         jedes schreibt sich selbst, mit den Werten darin. Ohne Kriechen: die
         Parabel haengt hier an ``E_cm``.
         """
-        werkstoffe, index = self.werkstoffe(e.si_nach_id(), self.wahl)
-        for stoff in self.baustoffe_mit_werkstoff:
-            gesetz_protokollieren(p, e, stoff, werkstoffe[index(stoff)].gesetz,
-                                  self.wahl, basis)
+        werkstoffe, _ = self.werkstoffe(e.si_nach_id(), self.wahl)
+        for gruppe, w in zip(self.gruppen, werkstoffe):
+            gesetz_protokollieren(p, e, gruppe, w.gesetz, self.wahl, basis)
         self.gliedgesetze_protokollieren(
             p, e, werkstoffe, self.wahl, basis=basis,
             titel=lambda g: f"Werkstoffgesetz {g.name}, {self.wahl.satz(g.stahl).beschriftung}")
@@ -875,7 +835,7 @@ class Querschnittsanalyse(Rechenobjekt):
         """Die Gesetze der Spannglieder -- ``werkstoffe`` die von :meth:`werkstoffe`."""
         if self.glieder is not None:
             self.glieder.gesetze_protokollieren(
-                p, e, wahl, werkstoffe[len(self.baustoffe_mit_werkstoff):], titel=titel,
+                p, e, wahl, werkstoffe[len(self.gruppen):], titel=titel,
                 basis=basis)
 
     def grundbezuege(self) -> List[Eingabebezug]:
@@ -907,7 +867,7 @@ class Querschnittsanalyse(Rechenobjekt):
 
     # -- Fuer die Nachweise: Geometrie in Metern ------------------------------------
 
-    def geometrie(self, index_von: Callable[[Baustoff], int],
+    def geometrie(self, index_von: Callable[[Gruppe], int],
                   ) -> Tuple[List[Teil], List[Bewehrung], List[Bewehrungselement]]:
         """
         Polygone und Bewehrung in Metern, mit den Werkstoffen als Index --
@@ -919,18 +879,18 @@ class Querschnittsanalyse(Rechenobjekt):
         """
         mm = MM.faktor   # was in mm steht, in m
         teile = [Teil(punkte=tuple((y * mm, z * mm) for y, z in f.punkte),
-                      werkstoff=index_von(f.stoff) if f.stoff is not None else None,
+                      werkstoff=index_von(f.gruppe) if f.gruppe is not None else None,
                       eltern=self.eltern[i])
                  for i, f in enumerate(self.flaechen)]
 
         def verdraengt(p: Punkt) -> Optional[int]:
             beton = self.beton_an(p)
-            return index_von(beton) if beton is not None else None
+            return index_von(Gruppe(beton)) if beton is not None else None
 
         bewehrung: List[Bewehrung] = []
         herkunft: List[Bewehrungselement] = []
-        erstes_glied = len(self.baustoffe_mit_werkstoff)
-        for g, stahl in ([(g, index_von(g.stahl)) for g in self.bewehrungselemente]
+        erstes_glied = len(self.gruppen)
+        for g, stahl in ([(g, index_von(Gruppe(g.stahl))) for g in self.bewehrungselemente]
                          + [(g, erstes_glied + i) for i, g in enumerate(self.spannglieder)]):
             stuecke = g.als_bewehrung(stahl, verdraengt)
             bewehrung += stuecke
