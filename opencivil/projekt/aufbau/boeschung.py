@@ -37,6 +37,9 @@ from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
+#: Das Feld ihres Nachweises (:attr:`~opencivil.projekt.aufbau.Bauteilart.felder`).
+FELDER = (Gelaendebruch.FELD,)
+
 #: Warum die Böschung noch keinen Nachweis führt, solange weder Gleitfläche noch Suchraster gezeichnet ist.
 OHNE_KREIS = ("noch kein Gleitkreis, kein Gleitpolygon und kein Suchraster – einen Kreis mit dem "
               "Werkzeug «Gleitkreis», ein Polygon mit «Gleitpolygon» oder ein Raster mit «Suchraster» "

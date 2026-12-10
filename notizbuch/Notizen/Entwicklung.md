@@ -127,6 +127,27 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     für «app» annimmt: «Platte, Querschnittsanalyse, Balkensystem, …,
     Böschung und Erdbeben». Statt zweier Normen steht «nach den Normen
     des SIA», wie im Bericht. Ein Test prüft, dass jede App darin steht.
+- **1.8 Der Bericht ordnet die Bauteile wie der Baum.**
+  - Vorher ging die Herleitung im heruntergeladenen Bericht Feld für Feld
+    durch eine Liste von 57 Nachweisfeldern im Kern. Jede neue App war dort
+    hinten angehängt. Im vollen Beispiel stand darum das Mauerwerk nach dem
+    Erdbeben und jedes Balkensystem, jede Decke und jedes Fachwerkmodell am
+    Ende. Auch Platten und Analysen gerieten durcheinander: q6 und q7 vor
+    q5, weil q5 keinen Biegenachweis führt.
+  - Jetzt nennt jede App ihre Felder selbst (`FELDER` in ihrem Modul,
+    `Bauteilart.felder`). Ein Bauteil hält seine Nachweise in deren Folge,
+    und der Bericht geht Bauteil für Bauteil wie der Baum und die
+    Herleitung der Seite: Platte, Analyse, Balkensystem, …, Böschung,
+    Erdbeben. Die Liste von Hand ist weg.
+  - Im Bericht bewegen sich nur ganze Abschnitte; keine Zahl und keine
+    Zeile ändert sich. Ausnahme: In «Verwendete Formeln» des vollen
+    Beispiels stehen fünf Formeln unter einem anderen Thema, etwa das
+    Parabel-Rechteck unter «Werkstoffgesetze der Verformung» statt unter
+    «Werkstoffgesetze». Die Sammlung nennt jede Formel nur einmal, beim
+    Thema, das sie zuerst braucht. Die Formelsammlung der Seite rechnete
+    schon vorher Bauteil für Bauteil und bleibt gleich.
+  - Neue Prüfungen: die Abschnitte stehen wie im Baum, jedes Feld gehört
+    einer App, und `nachweise` in `arten.js` stimmt mit dem Kern überein.
 
 ---
 

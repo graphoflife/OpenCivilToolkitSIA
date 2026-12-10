@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f9d2b4f97dc
+erzeugt: d2f569916228
 art: modul
 tags: [modul]
 ---
@@ -64,7 +64,6 @@ Was beim Zusammenbauen eines Projekts entsteht.
 - `warnungen: List[Warnung] = field(default_factory=list)` – Was beim Aufbau auffiel, je Eintrag ([[opencivil.projekt.aufbau.kern#Aufbau.warnen|warnen]]).
 - `befunde: Dict[str, Any] = field(default_factory=dict)` – Was [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] schon geholt hat, je Bauteil.
 - `vorrat: Optional[Befundquelle] = None` – Woher [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] einen Befund nimmt, den ein frueherer Aufbau gerechnet hat, solange das Bauteil und was es liest dasselbe ist – der Dienst merkt ihn sich zwischen zwei Anfragen ([[opencivil.web.speicher#Befundvorrat|Befundvorrat]]). Ohne rechnet jeder Aufbau ihn neu.
-- `NACHWEISFELDER = ('nachweise', 'querkraft', 'duktilitaet', 'fehlende', 'rissnormalkraf…` – Die Felder, in denen die Nachweise stehen – die eine Stelle, an der ein neuer Nachweis eingetragen wird. Alle sind nach Kennung geschluesselt (`q1` oder `q1.x` – die Richtung steht noch im Schluessel der Platte, damit Wert-IDs in abgelegten Berichten nicht wechseln) und alle tragen Nachweise mit `d_ausnutzung`. Ihre Reihenfolge ist die der Herleitung: in ihr rechnet ein Bauteil seine Nachweise ([[opencivil.projekt.aufbau.kern#Bauteil.ziele|Bauteil.ziele]]). `fehlende` rechnet nichts: eine Richtung ohne Bewehrung mit Einwirkungen bekommt so eine Zeile mit Erfuellungsgrad null statt gar keiner.
 
 #### Aufbau.befund_im_aufbau
 
@@ -238,23 +237,9 @@ def feld(self, feld: str) -> Dict[str, Nachweis]
 
 Die Nachweise eines Feldes, nach ihrem Schluessel – eine Sicht auf
 die Bauteile, in ihrer Folge. Bis 2026-10-25 stand jedes Feld als
-eigenes Woerterbuch im Aufbau, neben den Nachweisen der Bauteile.
-
-#### Aufbau.nachweise_je_feld
-
-```python
-def nachweise_je_feld(self)
-```
-
-Alle Nachweise, Feld fuer Feld und in der Reihenfolge der Liste.
-
-#### Aufbau.alle_nachweise
-
-```python
-def alle_nachweise(self)
-```
-
-Jeden Nachweis einmal, in derselben Reihenfolge wie im Protokoll.
+eigenes Woerterbuch im Aufbau, neben den Nachweisen der Bauteile. Ein
+Feld, das keine Art fuehrt ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.felder]]), meldet sie,
+statt still ein leeres Verzeichnis zu geben.
 
 #### Aufbau.alle_nachweisziele
 
@@ -282,7 +267,8 @@ das der groessere Teil der ganzen Rechnung. Exakt und nicht
 genaehert: gezaehlt wird dasselbe wie vorher.
 
 Jeder Nachweis geht hier durch, auch die, die nie still sind – ein
-Weg zum Anmelden, nicht zwei.
+Weg zum Anmelden, nicht zwei. Darum haelt sich hier die Folge von
+[[opencivil.projekt.aufbau.kern#Bauteil|Bauteil.nachweise]].
 
 #### Aufbau.kennzahlen_eintragen
 
@@ -342,7 +328,7 @@ Die Rechenziele Bauteil fuer Bauteil, in der Reihenfolge von
 [[opencivil.projekt.aufbau.kern#Aufbau.bauteile|bauteile]].
 
 Die Oberflaeche geht darueber, um je Bauteil zwischenzuspeichern
-([[opencivil.web.dienst#_stromabwaerts|opencivil.web.dienst._stromabwaerts]]); [[opencivil.projekt.aufbau.kern#Aufbau.alle_ziele|alle_ziele]]
+([[opencivil.web.dienst#_stromabwaerts|opencivil.web.dienst._stromabwaerts]]); [[opencivil.projekt.aufbau.kern#Aufbau.berichtsziele|berichtsziele]]
 haengt sie aneinander. Vorher bildete jede der beiden die Folge
 selbst, und dass sie gleich war, stand nur im Docstring.
 
@@ -353,8 +339,8 @@ def alle_ziele(self) -> List[str]
 ```
 
 Was ein vollstaendiger Lauf rechnet, in der Reihenfolge der Herleitung:
-erst die Baustoffe, dann Platte fuer Platte ihre Eckwerte und
-Nachweise. Wer ohne Oberflaeche rechnet, bekommt so denselben Bericht.
+erst die Baustoffe, dann Bauteil fuer Bauteil ([[opencivil.projekt.aufbau.kern#Aufbau.berichtsziele|berichtsziele]]).
+Wer ohne Oberflaeche rechnet, bekommt so denselben Bericht.
 
 #### Aufbau.berichtsziele
 
@@ -362,13 +348,16 @@ Nachweise. Wer ohne Oberflaeche rechnet, bekommt so denselben Bericht.
 def berichtsziele(self) -> List[str]
 ```
 
-Was im Bericht steht: Nachweise und was die Bauteile sonst rechnen –
-ohne die Baustoffkennwerte, die niemand braucht. Die gebrauchten
+Was im Bericht steht: was die Bauteile rechnen, Bauteil fuer Bauteil
+wie im Baum und in der Herleitung der Seite ([[opencivil.projekt.aufbau.kern#Aufbau.ziele_je_bauteil|ziele_je_bauteil]])
+– ohne die Baustoffkennwerte, die niemand braucht. Die gebrauchten
 stellt der Bericht vor das erste Bauteil ([[opencivil.projekt.aufbau.kern#Aufbau.geordnete_baustoffe|geordnete_baustoffe]],
-[[opencivil.bericht.gliederung#bericht|bericht]]). Was ein Bauteil vor
-seinen Nachweisen herleitet ([[opencivil.projekt.aufbau.kern#Bauteil|Bauteil.vorab]]), steht vor dem
-ersten davon: so oeffnet es seinen Abschnitt nicht vor den Bauteilen,
-die vor ihm stehen ([[opencivil.core.protokoll#Protokoll.nach_abschnitten|nach_abschnitten]]).
+[[opencivil.bericht.gliederung#bericht|bericht]]).
+
+Bis 2026-12-10 ging er Feld fuer Feld durch die Nachweise aller
+Bauteile. Das Mauerwerk stand in der Herleitung darum nach dem
+Erdbeben und jedes Balkensystem am Ende, anders als im Baum und auf
+der Seite.
 
 #### Aufbau.urteile_von
 
@@ -452,7 +441,7 @@ steht hier – niemand muss es aus einer Kennung wie «q1.x» zurueckgewinnen.
 - `art: 'Bauteilart'`
 - `objekt: Any` – Der Plattenquerschnitt, die Querschnittsanalyse oder das Balkensystem.
 - `vorab: List[str] = field(default_factory=list)` – Was es vor seinen Nachweisen herleitet: bei einer Analyse die Stellen eines Balkensystems, die ihre Lastfaelle sind ([[opencivil.projekt.aufbau.kern#Bauteil|aus_system]]).
-- `nachweise: List[Tuple[str, str, Nachweis]] = field(default_factory=list)` – Feld, Schluessel und Nachweis, angemeldet ueber [[opencivil.projekt.aufbau.kern#Aufbau.eintragen|Aufbau.eintragen]].
+- `nachweise: List[Tuple[str, str, Nachweis]] = field(default_factory=list)` – Feld, Schluessel und Nachweis, angemeldet ueber [[opencivil.projekt.aufbau.kern#Aufbau.eintragen|Aufbau.eintragen]]: in der Folge der Felder seiner Art ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart.felder]]), der seiner Herleitung, und im selben Feld in der Folge der Anmeldung.
 - `weitere_ziele: List[str] = field(default_factory=list)` – Was es ausser seinen Nachweisen rechnet – ein Balkensystem seine Querschnitte und sich.
 - `kennzahlen: List[Kennzahl] = field(default_factory=list)` – Was es beschreibt, gleich welche Lastfaelle es gibt, in der Folge der Zusammenfassung – jede so, wie ihr Erzeuger sie nennt.
 - `ohne_nachweis: str = ''` – Warum es keinen seiner Nachweise fuehrt – leer, wenn nichts fehlt ([[opencivil.projekt.aufbau.kern#Aufbau.ohne_nachweis|Aufbau.ohne_nachweis]]).
@@ -496,9 +485,8 @@ Seine Nachweise in einem Feld des [[opencivil.projekt.aufbau.kern#Aufbau|Aufbau]
 def ziele(self) -> List[str]
 ```
 
-Was ein Lauf fuer dieses Bauteil rechnet: was es vorab herleitet, die
-Nachweise in der Folge von [[opencivil.projekt.aufbau.kern#Aufbau|Aufbau.NACHWEISFELDER]], dann die
-weiteren Ziele.
+Was ein Lauf fuer dieses Bauteil rechnet: was es vorab herleitet, seine
+Nachweise ([[opencivil.projekt.aufbau.kern#Bauteil|nachweise]]), dann die weiteren Ziele.
 
 ### kennwertbereich
 

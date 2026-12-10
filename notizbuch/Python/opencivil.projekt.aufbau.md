@@ -1,5 +1,5 @@
 ---
-erzeugt: e16757c627fe
+erzeugt: 5f4a57cd3381
 art: modul
 tags: [modul]
 ---
@@ -27,8 +27,9 @@ Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Decke, Durchstanzen,
 Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erdbeben haben je einen
 Steckbrief
 ([[opencivil.projekt.aufbau#Bauteilart|Bauteilart]]) in [[opencivil.projekt.aufbau#Konstanten|BAUTEILE]] – Liste in der Datei, Klasse der
-Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion. Wer alle
-Bauteile durchgeht, geht diese Liste durch. Gebaut wird je Eintrag ein
+Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion, die Felder ihrer
+Nachweise. Wer alle Bauteile durchgeht, geht diese Liste durch, auch der
+Bericht. Gebaut wird je Eintrag ein
 [[opencivil.projekt.aufbau.kern#Bauteil|Bauteil]], das seine Nachweise, Ziele und Bezuege selbst fuehrt.
 
 Was Bericht und Oberflaeche je Art brauchen, kennt der Kern nicht; es steht
@@ -156,6 +157,7 @@ Oberflaeche, siehe Dateikopf.
 - `bereich: str` – Wie ihr Abschnitt in der Formelsammlung heisst.
 - `bauen: Callable[['Bauteilart', Any, Aufbau], Bauteil]` – Aus dem Eintrag das Bauteil – Objekt und Nachweise, angemeldet im Werk. Wo es nichts zu rechnen gibt, wirft sie einen [[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]] mit dem Grund: eine Querschnittsanalyse, in der noch nichts gezeichnet ist. Bis 2026-11-20 gaben drei Baufunktionen dafuer `None` zurueck.
 - `danach: Optional[Callable[['Bauteilart', Any, Bauteil, Aufbau], None]] = None` – Was sie baut, wenn alle Bauteile gebaut sind – oder nichts. Die Querschnittsanalyse baut hier ihre Nachweise: ein Balkensystem liest ihre Werte, und ihre Lastfaelle koennen aus ihm kommen ([[opencivil.projekt.aufbau.querschnittsanalyse#danach|danach]]). Wirft sie einen [[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]], rechnet das Bauteil nicht, wie beim Bauen.
+- `felder: Tuple[str, ...] = ()` – Die Felder des [[opencivil.projekt.aufbau.kern#Aufbau|Aufbau]], in denen ihre Nachweise stehen, in der Folge ihrer Herleitung: so rechnet ein Bauteil seine Nachweise ([[opencivil.projekt.aufbau.kern#Bauteil|Bauteil.nachweise]]), so stehen sie in Herleitung und Bericht. Jedes Feld gehoert einer Art, und jeder Nachweis darin traegt `d_ausnutzung`. Wer keine eigenen Nachweise fuehrt – Balkensystem, Decke, Fachwerkmodell –, hat keine. Bis 2026-12-10 standen alle Felder in einer Liste im Aufbau, die Felder jeder neuen App hinten angehaengt; der Bericht folgte dieser Liste statt dem Baum.
 
 
 ## Konstanten

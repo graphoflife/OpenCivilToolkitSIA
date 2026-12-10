@@ -25,6 +25,10 @@ from opencivil.projekt.aufbau.kern import (
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
+#: Die Felder ihrer Nachweise, in der Folge der Herleitung
+#: (:attr:`~opencivil.projekt.aufbau.Bauteilart.felder`).
+FELDER = ("grundbruch", "gleiten")
+
 
 def bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Bauteil:
     """

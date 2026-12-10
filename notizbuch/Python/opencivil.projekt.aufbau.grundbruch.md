@@ -1,5 +1,5 @@
 ---
-erzeugt: 9f525d877708
+erzeugt: 5d0ba6ce13b6
 art: modul
 tags: [modul]
 ---
@@ -28,6 +28,10 @@ Jede Zahl in der Einheit ihres Feldes ([[opencivil.projekt.lesen#als_groesse|als
 – bis 2026-10-18 stand sie hier ein zweites Mal. Das Wasser nur
 drainiert: undrainiert wirkt es nicht.
 
+
+## Konstanten
+
+- `FELDER = ('grundbruch', 'gleiten')` – Die Felder ihrer Nachweise, in der Folge der Herleitung ([[opencivil.projekt.aufbau#Bauteilart|felder]]).
 
 ## Braucht
 

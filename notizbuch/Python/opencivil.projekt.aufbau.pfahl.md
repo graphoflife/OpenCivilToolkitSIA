@@ -1,5 +1,5 @@
 ---
-erzeugt: 387e66fc4412
+erzeugt: d7fdc0f8300f
 art: modul
 tags: [modul]
 ---
@@ -30,6 +30,10 @@ quer, sobald eine Kombination quer belastet: beide lesen ihre Verläufe
 und den Querschnitt des inneren Widerstands. Jede Zahl in der Einheit ihres Feldes
 ([[opencivil.projekt.lesen#als_groesse|als_groesse]]).
 
+
+## Konstanten
+
+- `FELDER = ('pfahl_aussen', 'pfahl_innen', 'pfahl_quer', 'pfahl_innen_quer')` – Die Felder ihrer Nachweise, in der Folge der Herleitung ([[opencivil.projekt.aufbau#Bauteilart|felder]]): laengs, dann quer, je aussen und innen.
 
 ## Braucht
 

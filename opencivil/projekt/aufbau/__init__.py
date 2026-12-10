@@ -18,8 +18,9 @@ Platte, Querschnittsanalyse, 2D- und 3D-Balkensystem, Decke, Durchstanzen,
 Fachwerkmodell, Mauerwerk, Grundbruch, Setzung, Pfahl, Böschung und Erdbeben haben je einen
 Steckbrief
 (:class:`Bauteilart`) in :data:`BAUTEILE` -- Liste in der Datei, Klasse der
-Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion. Wer alle
-Bauteile durchgeht, geht diese Liste durch. Gebaut wird je Eintrag ein
+Eintraege, Vorsilbe der Kennungen, Namensraum, Baufunktion, die Felder ihrer
+Nachweise. Wer alle Bauteile durchgeht, geht diese Liste durch, auch der
+Bericht. Gebaut wird je Eintrag ein
 :class:`Bauteil`, das seine Nachweise, Ziele und Bezuege selbst fuehrt.
 
 Was Bericht und Oberflaeche je Art brauchen, kennt der Kern nicht; es steht
@@ -264,13 +265,25 @@ class Bauteilart:
     einen :class:`ProjektFehler`, rechnet das Bauteil nicht, wie beim Bauen.
     """
 
+    felder: Tuple[str, ...] = ()
+    """
+    Die Felder des :class:`Aufbau`, in denen ihre Nachweise stehen, in der
+    Folge ihrer Herleitung: so rechnet ein Bauteil seine Nachweise
+    (:attr:`Bauteil.nachweise`), so stehen sie in Herleitung und Bericht.
+    Jedes Feld gehoert einer Art, und jeder Nachweis darin traegt
+    ``d_ausnutzung``. Wer keine eigenen Nachweise fuehrt -- Balkensystem,
+    Decke, Fachwerkmodell --, hat keine. Bis 2026-12-10 standen alle Felder in
+    einer Liste im Aufbau, die Felder jeder neuen App hinten angehaengt; der
+    Bericht folgte dieser Liste statt dem Baum.
+    """
+
 
 PLATTE = Bauteilart("platte", "querschnitte", QuerschnittEintrag, "q",
-                    "querschnitt", "Platte", platte.bauen)
+                    "querschnitt", "Platte", platte.bauen, felder=platte.FELDER)
 ANALYSE = Bauteilart("querschnittsanalyse", "querschnittsanalysen",
                      QuerschnittsanalyseEintrag, "a", "querschnittsanalyse",
                      "Querschnittsanalyse", querschnittsanalyse.bauen,
-                     danach=querschnittsanalyse.danach)
+                     danach=querschnittsanalyse.danach, felder=querschnittsanalyse.FELDER)
 BALKENSYSTEM = Bauteilart("balkensystem", "balkensysteme", BalkensystemEintrag, "r",
                           "balkensystem", "Balkensysteme", balkensystem.bauen)
 #: Die Kennungen u1, u2 ...: «r» tragen die Rahmen in der Ebene.
@@ -279,27 +292,30 @@ BALKENSYSTEM3D = Bauteilart("balkensystem3d", "balkensysteme3d", Balkensystem3dE
 #: Die Kennungen e1, e2 ...: «d» tragen schon die Durchstanzstellen.
 DECKE = Bauteilart("decke", "decken", DeckeEintrag, "e", "decke", "Decken", decke.bauen)
 GRUNDBRUCH = Bauteilart("grundbruch", "grundbrueche", GrundbruchEintrag, "g",
-                        "grundbruch", "Grundbruch", grundbruch.bauen)
+                        "grundbruch", "Grundbruch", grundbruch.bauen,
+                        felder=grundbruch.FELDER)
 #: Die Kennungen w1, w2 ...: «s» tragen schon die Betonstaehle.
 SETZUNG = Bauteilart("setzung", "setzungen", SetzungEintrag, "w", "setzung", "Setzung",
-                     setzung.bauen)
+                     setzung.bauen, felder=setzung.FELDER)
 DURCHSTANZEN = Bauteilart("durchstanzen", "durchstanzstellen", DurchstanzEintrag, "d",
-                          "durchstanzen", "Durchstanzen", durchstanzen.bauen)
+                          "durchstanzen", "Durchstanzen", durchstanzen.bauen,
+                          felder=durchstanzen.FELDER)
 #: Die Kennungen f1, f2 ...: die Fluessigkeiten tragen «fl», das verwechselt sich nicht.
 FACHWERKMODELL = Bauteilart("fachwerkmodell", "fachwerkmodelle", FachwerkmodellEintrag, "f",
                             "fachwerkmodell", "Fachwerkmodelle", fachwerkmodell.bauen)
 #: Die Kennungen m1, m2 ...: die Mauerwerke unter den Materialien tragen «mw», das
 #: verwechselt sich nicht (:func:`~opencivil.projekt.netz.nummer`).
 MAUERWERK = Bauteilart("mauerwerk", "mauerwerke", MauerwerkEintrag, "m", "mauerwerk",
-                       "Mauerwerk", mauerwerk.bauen)
+                       "Mauerwerk", mauerwerk.bauen, felder=mauerwerk.FELDER)
 #: Die Kennungen t1, t2 ...: «p» tragen schon die Skripte.
-PFAHL = Bauteilart("pfahl", "pfaehle", PfahlEintrag, "t", "pfahl", "Pfähle", pfahl.bauen)
+PFAHL = Bauteilart("pfahl", "pfaehle", PfahlEintrag, "t", "pfahl", "Pfähle", pfahl.bauen,
+                   felder=pfahl.FELDER)
 #: Die Kennungen n1, n2 ...: «b» tragen schon die Betone -- n wie Neigung.
 BOESCHUNG = Bauteilart("boeschung", "boeschungen", BoeschungEintrag, "n", "boeschung",
-                       "Böschungen", boeschung.bauen)
+                       "Böschungen", boeschung.bauen, felder=boeschung.FELDER)
 #: Die Kennungen h1, h2 ...: «e» tragen schon die Decken -- h wie Haus.
 ERDBEBEN = Bauteilart("erdbeben", "erdbeben", ErdbebenEintrag, "h", "erdbeben", "Erdbeben",
-                      erdbeben.bauen)
+                      erdbeben.bauen, felder=erdbeben.FELDER)
 
 #: Die Bauteilarten, in der Reihenfolge von Baum, Bericht und Rechnung -- ein
 #: Balkensystem liest Werte der Platten und Analysen, also kommt es nach

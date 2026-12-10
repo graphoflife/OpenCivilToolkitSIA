@@ -1,5 +1,5 @@
 ---
-erzeugt: 71a34e763afc
+erzeugt: b346bbd9963b
 art: modul
 tags: [modul]
 ---
@@ -25,6 +25,10 @@ steht das Fundament allein da, wie ein Grundbruch ohne Kombination.
 Jede Zahl in der Einheit ihres Feldes
 ([[opencivil.projekt.lesen#als_groesse|als_groesse]]).
 
+
+## Konstanten
+
+- `FELDER = ('setzung',)` – Das Feld ihres Nachweises ([[opencivil.projekt.aufbau#Bauteilart|felder]]).
 
 ## Braucht
 

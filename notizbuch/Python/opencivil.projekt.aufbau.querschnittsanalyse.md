@@ -1,5 +1,5 @@
 ---
-erzeugt: 2f87cf7a0b95
+erzeugt: 9fdffdc16fc1
 art: modul
 tags: [modul]
 ---
@@ -246,6 +246,7 @@ seine Art fuer die Sorte nicht, fehlt die Wahl noch ([[opencivil.querschnitt.spa
 
 ## Konstanten
 
+- `FELDER = ('qa_biegung', 'qa_schub', 'qa_duktilitaet', 'qa_sproede', 'qa_sproed…` – Die Felder ihrer Nachweise, in der Folge der Herleitung ([[opencivil.projekt.aufbau#Bauteilart|felder]]): erst die des Stahlbetons, dann je Bauweise die ihren.
 - `_NACH_BAUWEISE = {Bauweise.STAHLBETON: _stahlbeton, Bauweise.STAHL: _stahl, Bauweise.V…` – Je Bauweise, wer ihre Nachweise und Kennzahlen anmeldet – eine Stelle statt einer Kette von Abfragen.
 
 ## Braucht

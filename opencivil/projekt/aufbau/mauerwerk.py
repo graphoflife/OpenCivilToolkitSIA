@@ -62,6 +62,12 @@ from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
+#: Die Felder ihrer Nachweise, in der Folge der Herleitung
+#: (:attr:`~opencivil.projekt.aufbau.Bauteilart.felder`) -- wie in :func:`_nachweise`.
+FELDER = ("mw_normalkraft", "mw_teilflaechen", "mw_schub", "mw_gleiten", "mw_querlast",
+          "mw_normalkraftniveau", "mw_rissbreite", "mw_verschiebung", "mw_randdehnung",
+          "mw_mindestdicke", "mw_ueberbindemass", "mw_deckeneinbindung", "mw_feuerwiderstand")
+
 #: Warum eine Wand keinen Nachweis führt: ihre Zeichnung rechnet nicht, oder es fehlt
 #: eine Kombination.
 OHNE_WAND = "noch keine Wand – ihren Umriss im Zeichenfenster zeichnen"

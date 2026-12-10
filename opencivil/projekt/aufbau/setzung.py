@@ -20,6 +20,9 @@ from opencivil.projekt.aufbau.kern import Aufbau, Bauteil
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
+#: Das Feld ihres Nachweises (:attr:`~opencivil.projekt.aufbau.Bauteilart.felder`).
+FELDER = ("setzung",)
+
 
 def bauen(art: "Bauteilart", eintrag: SetzungEintrag, aufbau: Aufbau) -> Bauteil:
     """

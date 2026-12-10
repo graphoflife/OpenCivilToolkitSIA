@@ -1,5 +1,5 @@
 ---
-erzeugt: ee29c536e8a9
+erzeugt: 00469eb996db
 art: modul
 tags: [modul]
 ---
@@ -61,6 +61,7 @@ fehlte es nur).
 
 ## Konstanten
 
+- `FELDER = ('erdbeben',)` – Das Feld ihres Nachweises ([[opencivil.projekt.aufbau#Bauteilart|felder]]).
 - `Kernbefund = Optional[Union[Kerndaten, Grund]]` – Was ein Geschoss von seinem Kern weiss: was er gibt, warum er nichts gibt – oder nichts, wo kein Geschoss einen Kern hat.
 
 ## Braucht

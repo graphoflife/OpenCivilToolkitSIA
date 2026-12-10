@@ -29,6 +29,11 @@ from opencivil.projekt.aufbau.kern import (
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
+#: Die Felder ihrer Nachweise, in der Folge der Herleitung
+#: (:attr:`~opencivil.projekt.aufbau.Bauteilart.felder`): laengs, dann quer,
+#: je aussen und innen.
+FELDER = ("pfahl_aussen", "pfahl_innen", "pfahl_quer", "pfahl_innen_quer")
+
 
 def bauen(art: "Bauteilart", eintrag: PfahlEintrag, aufbau: Aufbau) -> Bauteil:
     """

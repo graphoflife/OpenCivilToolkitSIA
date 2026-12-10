@@ -31,6 +31,9 @@ from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
+#: Das Feld ihres Nachweises (:attr:`~opencivil.projekt.aufbau.Bauteilart.felder`).
+FELDER = ("durchstanzen",)
+
 #: mm in m.
 MM = 1e-3
 

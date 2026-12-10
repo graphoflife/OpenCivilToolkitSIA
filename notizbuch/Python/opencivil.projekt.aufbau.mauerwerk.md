@@ -1,5 +1,5 @@
 ---
-erzeugt: b72c0d2095d5
+erzeugt: 8dc9edc01ccc
 art: modul
 tags: [modul]
 ---
@@ -85,6 +85,7 @@ Brand (Dateikopf). Ein Nachweis ohne Stelle fehlt.
 
 ## Konstanten
 
+- `FELDER = ('mw_normalkraft', 'mw_teilflaechen', 'mw_schub', 'mw_gleiten', 'mw_q…` – Die Felder ihrer Nachweise, in der Folge der Herleitung ([[opencivil.projekt.aufbau#Bauteilart|felder]]) – wie in [[opencivil.projekt.aufbau.mauerwerk#_nachweise|_nachweise]].
 - `OHNE_WAND = 'noch keine Wand – ihren Umriss im Zeichenfenster zeichnen'` – Warum eine Wand keinen Nachweis führt: ihre Zeichnung rechnet nicht, oder es fehlt eine Kombination.
 - `FALSCH_GEZEICHNET = 'an der Zeichnung stimmt etwas nicht – siehe die Meldungen der Wand'`
 - `OHNE_KOMBINATION = 'noch keine Kombination – unter «Lastkombinationen» eine anlegen'`

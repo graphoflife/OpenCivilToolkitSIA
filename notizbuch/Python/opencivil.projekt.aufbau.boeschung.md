@@ -1,5 +1,5 @@
 ---
-erzeugt: ab8baea4456d
+erzeugt: 85cbf184a944
 art: modul
 tags: [modul]
 ---
@@ -74,6 +74,7 @@ braucht, was für das Erdbeben gewählt ist, nur mit Erdbeben.
 
 ## Konstanten
 
+- `FELDER = (Gelaendebruch.FELD,)` – Das Feld ihres Nachweises ([[opencivil.projekt.aufbau#Bauteilart|felder]]).
 - `OHNE_KREIS = 'noch kein Gleitkreis, kein Gleitpolygon und kein Suchraster – einen …` – Warum die Böschung noch keinen Nachweis führt, solange weder Gleitfläche noch Suchraster gezeichnet ist.
 - `NUR_AUSSCHLUESSE = 'jeder Gleitkreis schliesst aus, und es gibt weder Gleitpolygon noch …` – Ebenso, wenn jeder Gleitkreis ausschliesst.
 

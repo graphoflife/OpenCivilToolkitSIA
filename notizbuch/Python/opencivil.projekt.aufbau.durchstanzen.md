@@ -1,5 +1,5 @@
 ---
-erzeugt: 4b2b52c1f922
+erzeugt: 1f48b8bd7268
 art: modul
 tags: [modul]
 ---
@@ -56,6 +56,7 @@ Feldes ([[opencivil.projekt.lesen#als_groesse|als_groesse]]).
 
 ## Konstanten
 
+- `FELDER = ('durchstanzen',)` – Das Feld ihres Nachweises ([[opencivil.projekt.aufbau#Bauteilart|felder]]).
 - `MM = 0.001` – mm in m.
 
 ## Braucht

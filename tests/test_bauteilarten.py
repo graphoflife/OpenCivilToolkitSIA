@@ -29,6 +29,13 @@ class TestJedeArtIstVerzeichnet(unittest.TestCase):
     def test_was_ueber_der_nachweistabelle_steht(self):
         """Auch eine Art ohne Nachweise steht da -- mit ``None``."""
         self.assertEqual(set(ANGABEN), {a.name for a in BAUTEILE})
+        self.assertEqual({a.name for a in BAUTEILE if ANGABEN[a.name] is None},
+                         {a.name for a in BAUTEILE if not a.felder})
+
+    def test_jedes_nachweisfeld_gehoert_einer_art(self):
+        """Sonst faende ``Aufbau.feld`` die Nachweise zweier Arten unter einem Namen."""
+        felder = [f for a in BAUTEILE for f in a.felder]
+        self.assertEqual(len(felder), len(set(felder)))
 
     def test_was_die_oberflaeche_zeichnet(self):
         self.assertEqual(set(ZEICHNUNGEN), {a.name for a in BAUTEILE})

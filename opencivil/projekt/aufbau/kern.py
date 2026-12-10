@@ -138,32 +138,6 @@ class Aufbau:
     Aufbau ihn neu.
     """
 
-
-    #: Die Felder, in denen die Nachweise stehen -- die eine Stelle, an der
-    #: ein neuer Nachweis eingetragen wird. Alle sind nach Kennung
-    #: geschluesselt (``q1`` oder ``q1.x`` -- die Richtung steht noch im
-    #: Schluessel der Platte, damit Wert-IDs in abgelegten Berichten nicht
-    #: wechseln) und alle tragen Nachweise mit ``d_ausnutzung``. Ihre
-    #: Reihenfolge ist die der Herleitung: in ihr rechnet ein Bauteil seine
-    #: Nachweise (:meth:`Bauteil.ziele`). ``fehlende`` rechnet nichts: eine
-    #: Richtung ohne Bewehrung mit Einwirkungen bekommt so eine Zeile mit
-    #: Erfuellungsgrad null statt gar keiner.
-    NACHWEISFELDER = ("nachweise", "querkraft", "duktilitaet", "fehlende",
-                      "rissnormalkraft", "sproede", "sproede_zug", "zwaengung_biegung",
-                      "spannung_riss", "spannung", "verformung", "knicken", "konstruktion",
-                      "qa_biegung", "qa_schub", "qa_duktilitaet", "qa_sproede", "qa_sproede_zug",
-                      "qa_rissnormalkraft", "qa_zwaengung_biegung", "qa_spannung_riss",
-                      "qa_spannung", "qa_knicken", "qa_stahl", "qa_stahl_schub",
-                      "qa_stahl_stabilitaet", "qa_verbund", "qa_verbund_schub",
-                      "qa_verbund_stuetze", "qa_blech", "qa_blech_schub", "qa_holz",
-                      "qa_holz_schub", "qa_holz_stabilitaet",
-                      "durchstanzen", "grundbruch", "gleiten", "setzung", "pfahl_aussen",
-                      "pfahl_innen", "pfahl_quer", "pfahl_innen_quer", "erdbeben",
-                      "mw_normalkraft", "mw_teilflaechen", "mw_schub", "mw_gleiten",
-                      "mw_querlast", "mw_normalkraftniveau", "mw_rissbreite", "mw_verschiebung",
-                      "mw_randdehnung", "mw_mindestdicke", "mw_ueberbindemass",
-                      "mw_deckeneinbindung", "mw_feuerwiderstand", "gelaendebruch")
-
     # -- Die Objekte je Bauteilart: Sichten auf die Bauteile --------------
     #
     # Bis 2026-10-25 legte jede Baufunktion ihr Objekt ein zweites Mal ab, in
@@ -298,25 +272,19 @@ class Aufbau:
         """
         Die Nachweise eines Feldes, nach ihrem Schluessel -- eine Sicht auf
         die Bauteile, in ihrer Folge. Bis 2026-10-25 stand jedes Feld als
-        eigenes Woerterbuch im Aufbau, neben den Nachweisen der Bauteile.
+        eigenes Woerterbuch im Aufbau, neben den Nachweisen der Bauteile. Ein
+        Feld, das keine Art fuehrt (:attr:`Bauteilart.felder`), meldet sie,
+        statt still ein leeres Verzeichnis zu geben.
         """
-        if feld not in self.NACHWEISFELDER:
-            raise ValueError(f"'{feld}' steht nicht in Aufbau.NACHWEISFELDER.")
+        # Hier und nicht oben: die Steckbriefe bauen auf diesem Modul auf.
+        from opencivil.projekt.aufbau import BAUTEILE
+        if not any(feld in art.felder for art in BAUTEILE):
+            raise ValueError(f"Ein Nachweisfeld '{feld}' führt keine Bauteilart.")
         return {s: n for teil in self.teile.values() for f, s, n in teil.nachweise if f == feld}
-
-    def nachweise_je_feld(self):
-        """Alle Nachweise, Feld fuer Feld und in der Reihenfolge der Liste."""
-        for feld in self.NACHWEISFELDER:
-            yield feld, self.feld(feld)
-
-    def alle_nachweise(self):
-        """Jeden Nachweis einmal, in derselben Reihenfolge wie im Protokoll."""
-        for _, eintraege in self.nachweise_je_feld():
-            yield from eintraege.values()
 
     def alle_nachweisziele(self) -> List[str]:
         """Jeden Nachweis als Ziel -- auch einen ohne Lastfall, der nur fuer sein Bild rechnet."""
-        return [n.id for n in self.alle_nachweise()]
+        return [n.id for teil in self.bauteile() for _, _, n in teil.nachweise]
 
     def eintragen(self, teil: "Bauteil", feld: str, schluessel: str,
                   nachweis: Nachweis) -> None:
@@ -333,18 +301,20 @@ class Aufbau:
         genaehert: gezaehlt wird dasselbe wie vorher.
 
         Jeder Nachweis geht hier durch, auch die, die nie still sind -- ein
-        Weg zum Anmelden, nicht zwei.
+        Weg zum Anmelden, nicht zwei. Darum haelt sich hier die Folge von
+        :attr:`Bauteil.nachweise`.
         """
-        if feld not in self.NACHWEISFELDER:
-            # Sonst waere der Nachweis angemeldet, aber kein Ziel: niemand
-            # rechnete ihn, und er fehlte in jeder Tabelle -- still.
+        felder = teil.art.felder
+        if feld not in felder:
             raise ValueError(
-                f"'{feld}' steht nicht in Aufbau.NACHWEISFELDER. Ein Nachweis "
-                f"in diesem Feld waere kein Ziel und fehlte still.")
+                f"Ein Nachweisfeld '{feld}' führt die Bauteilart '{teil.art.name}' nicht – "
+                f"ihre Felder (Bauteilart.felder) ordnen Herleitung und Bericht.")
         if self.schnell and nachweis.still:
             return
         self.werk.registriere(nachweis)
         teil.nachweise.append((feld, schluessel, nachweis))
+        # Python sortiert stabil: im selben Feld bleibt die Folge der Anmeldung.
+        teil.nachweise.sort(key=lambda e: felder.index(e[0]))
 
     def kennzahlen_eintragen(self, teil: "Bauteil", prozedur: Kennzahlprozedur) -> None:
         """
@@ -395,7 +365,7 @@ class Aufbau:
         :meth:`bauteile`.
 
         Die Oberflaeche geht darueber, um je Bauteil zwischenzuspeichern
-        (:func:`opencivil.web.dienst._stromabwaerts`); :meth:`alle_ziele`
+        (:func:`opencivil.web.dienst._stromabwaerts`); :meth:`berichtsziele`
         haengt sie aneinander. Vorher bildete jede der beiden die Folge
         selbst, und dass sie gleich war, stand nur im Docstring.
         """
@@ -404,32 +374,25 @@ class Aufbau:
     def alle_ziele(self) -> List[str]:
         """
         Was ein vollstaendiger Lauf rechnet, in der Reihenfolge der Herleitung:
-        erst die Baustoffe, dann Platte fuer Platte ihre Eckwerte und
-        Nachweise. Wer ohne Oberflaeche rechnet, bekommt so denselben Bericht.
+        erst die Baustoffe, dann Bauteil fuer Bauteil (:meth:`berichtsziele`).
+        Wer ohne Oberflaeche rechnet, bekommt so denselben Bericht.
         """
-        ziele = self.materialziele()
-        for _, eigene in self.ziele_je_bauteil():
-            ziele += eigene
-        return ziele
+        return self.materialziele() + self.berichtsziele()
 
     def berichtsziele(self) -> List[str]:
         """
-        Was im Bericht steht: Nachweise und was die Bauteile sonst rechnen --
-        ohne die Baustoffkennwerte, die niemand braucht. Die gebrauchten
+        Was im Bericht steht: was die Bauteile rechnen, Bauteil fuer Bauteil
+        wie im Baum und in der Herleitung der Seite (:meth:`ziele_je_bauteil`)
+        -- ohne die Baustoffkennwerte, die niemand braucht. Die gebrauchten
         stellt der Bericht vor das erste Bauteil (:meth:`geordnete_baustoffe`,
-        :func:`~opencivil.bericht.gliederung.bericht`). Was ein Bauteil vor
-        seinen Nachweisen herleitet (:attr:`Bauteil.vorab`), steht vor dem
-        ersten davon: so oeffnet es seinen Abschnitt nicht vor den Bauteilen,
-        die vor ihm stehen (:meth:`~opencivil.core.protokoll.Protokoll.nach_abschnitten`).
+        :func:`~opencivil.bericht.gliederung.bericht`).
+
+        Bis 2026-12-10 ging er Feld fuer Feld durch die Nachweise aller
+        Bauteile. Das Mauerwerk stand in der Herleitung darum nach dem
+        Erdbeben und jedes Balkensystem am Ende, anders als im Baum und auf
+        der Seite.
         """
-        besitzer = {n.id: teil.kennung for teil in self.bauteile() for _, _, n in teil.nachweise}
-        offen = {teil.kennung: teil.vorab for teil in self.bauteile()}
-        ziele: List[str] = []
-        for nachweis in self.alle_nachweise():
-            ziele += offen.pop(besitzer[nachweis.id], [])
-            ziele.append(nachweis.id)
-        return (ziele + [z for vorab in offen.values() for z in vorab]
-                + [z for teil in self.bauteile() for z in teil.weitere_ziele])
+        return [ziel for _, eigene in self.ziele_je_bauteil() for ziel in eigene]
 
     def urteile_von(self, kennung: str, urteile: Iterable[NachweisUrteil],
                     ) -> List[NachweisUrteil]:
@@ -514,7 +477,11 @@ class Bauteil:
     """
 
     nachweise: List[Tuple[str, str, Nachweis]] = field(default_factory=list)
-    """Feld, Schluessel und Nachweis, angemeldet ueber :meth:`Aufbau.eintragen`."""
+    """
+    Feld, Schluessel und Nachweis, angemeldet ueber :meth:`Aufbau.eintragen`:
+    in der Folge der Felder seiner Art (:attr:`Bauteilart.felder`), der seiner
+    Herleitung, und im selben Feld in der Folge der Anmeldung.
+    """
 
     weitere_ziele: List[str] = field(default_factory=list)
     """Was es ausser seinen Nachweisen rechnet -- ein Balkensystem seine Querschnitte und sich."""
@@ -560,14 +527,10 @@ class Bauteil:
 
     def ziele(self) -> List[str]:
         """
-        Was ein Lauf fuer dieses Bauteil rechnet: was es vorab herleitet, die
-        Nachweise in der Folge von :attr:`Aufbau.NACHWEISFELDER`, dann die
-        weiteren Ziele.
+        Was ein Lauf fuer dieses Bauteil rechnet: was es vorab herleitet, seine
+        Nachweise (:attr:`nachweise`), dann die weiteren Ziele.
         """
-        folge = {feld: i for i, feld in enumerate(Aufbau.NACHWEISFELDER)}
-        return (self.vorab
-                + [n.id for _, _, n in sorted(self.nachweise, key=lambda e: folge[e[0]])]
-                + self.weitere_ziele)
+        return self.vorab + [n.id for _, _, n in self.nachweise] + self.weitere_ziele
 
 
 # ===========================================================================

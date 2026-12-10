@@ -72,6 +72,15 @@ from opencivil.projekt.aufbau.kern import (
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
+#: Die Felder ihrer Nachweise, in der Folge der Herleitung
+#: (:attr:`~opencivil.projekt.aufbau.Bauteilart.felder`): erst die des
+#: Stahlbetons, dann je Bauweise die ihren.
+FELDER = ("qa_biegung", "qa_schub", "qa_duktilitaet", "qa_sproede", "qa_sproede_zug",
+          "qa_rissnormalkraft", "qa_zwaengung_biegung", "qa_spannung_riss", "qa_spannung",
+          "qa_knicken", "qa_stahl", "qa_stahl_schub", "qa_stahl_stabilitaet", "qa_verbund",
+          "qa_verbund_schub", "qa_verbund_stuetze", "qa_blech", "qa_blech_schub", "qa_holz",
+          "qa_holz_schub", "qa_holz_stabilitaet")
+
 
 def bauen(art: "Bauteilart", eintrag: QuerschnittsanalyseEintrag,
           aufbau: Aufbau) -> Bauteil:

@@ -1,5 +1,5 @@
 ---
-erzeugt: eb8556424d7e
+erzeugt: 2eec0784e0e7
 art: modul
 tags: [modul]
 ---
@@ -103,6 +103,10 @@ def _kombination(eintrag: KombinationEintrag) -> Schnittgroessen
 
 Eine Einwirkung – welche Massstaebe es gibt, prueft ihr Feld.
 
+
+## Konstanten
+
+- `FELDER = ('nachweise', 'querkraft', 'duktilitaet', 'fehlende', 'rissnormalkraf…` – Die Felder ihrer Nachweise, in der Folge der Herleitung ([[opencivil.projekt.aufbau#Bauteilart|felder]]). Der Schluessel ist die Kennung, `q1` oder je Richtung `q1.x` – die Richtung steht noch darin, damit Wert-IDs in abgelegten Berichten nicht wechseln. `fehlende` rechnet nichts: eine Richtung ohne Bewehrung mit Einwirkungen bekommt so eine Zeile mit Erfuellungsgrad null statt gar keiner.
 
 ## Braucht
 

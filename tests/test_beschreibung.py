@@ -9,7 +9,7 @@ from pathlib import Path
 from opencivil.core.einheiten import N_PRO_MM2
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.projekt import (
-    Aufbau, GebrauchsfallEintrag, Gebrauchsliste, KnickEintrag, KombinationEintrag, LageEintrag,
+    GebrauchsfallEintrag, Gebrauchsliste, KnickEintrag, KombinationEintrag, LageEintrag,
     MaterialEintrag, ObergrenzeEintrag, PostenEintrag, Projekt, ProjektFehler,
     QuerkraftbewehrungEintrag, QuerschnittEintrag, RechenwahlEintrag, KnickVerformungswahl,
     KnickWiderstandswahl, SpannungsfallEintrag, VerformungEintrag, VerformungsfallEintrag,
@@ -700,10 +700,8 @@ class TestNurDieTragrichtungX(unittest.TestCase):
 
     def test_in_y_entsteht_kein_nachweis(self):
         aufbau = Projekt.beispiel().aufbauen()
-        for feld in Aufbau.NACHWEISFELDER:
-            with self.subTest(feld=feld):
-                self.assertFalse([s for s in aufbau.feld(feld)
-                                  if s.endswith(".y")])
+        self.assertEqual([s for teil in aufbau.bauteile() for _, s, _ in teil.nachweise
+                          if s.endswith(".y")], [])
 
     def test_ohne_kombination_bleibt_es_stumm(self):
         """
@@ -757,9 +755,9 @@ class TestUnbenutztesMaterial(unittest.TestCase):
 
 class TestNachweisfelder(unittest.TestCase):
     """
-    Die eine Liste, aus der Rechenziele, Aufteilen und Zwischenspeichern
-    folgen. Stimmt sie nicht, fällt ein Nachweis stillschweigend aus allen
-    dreien heraus.
+    Die Felder je Bauteilart (``Bauteilart.felder``), aus denen Rechenziele,
+    Aufteilen und Zwischenspeichern folgen. Stimmen sie nicht, fällt ein
+    Nachweis aus allen dreien heraus oder steht am falschen Ort.
     """
 
     def aufbau(self):
@@ -775,17 +773,16 @@ class TestNachweisfelder(unittest.TestCase):
 
     def test_ein_feld_ausserhalb_der_liste_scheitert_laut(self):
         """
-        Die andere Richtung: ein Nachweis, der in einem Feld landet, das die
-        Liste nicht kennt, waere kein Ziel und fehlte still in jeder Tabelle.
-        Das Anmelden weist ihn darum zurueck.
+        Ein Nachweis in einem Feld, das seine Art nicht fuehrt, stuende
+        ausserhalb der Folge von Herleitung und Bericht. Das Anmelden weist
+        ihn darum zurueck -- hier ein Nachweis der Platte im Feld einer Analyse.
         """
-        from unittest import mock
-
-        ohne_knicken = tuple(f for f in Aufbau.NACHWEISFELDER if f != "knicken")
-        with mock.patch.object(Aufbau, "NACHWEISFELDER", ohne_knicken):
-            with self.assertRaises(ValueError) as fehler:
-                self.aufbau()
-        self.assertIn("'knicken'", str(fehler.exception))
+        aufbau = self.aufbau()
+        teil = aufbau.bauteil("q1")
+        _, schluessel, nachweis = teil.nachweise[0]
+        with self.assertRaises(ValueError) as fehler:
+            aufbau.eintragen(teil, "qa_knicken", schluessel, nachweis)
+        self.assertIn("'qa_knicken' führt die Bauteilart 'platte' nicht", str(fehler.exception))
 
     def test_jeder_nachweis_gehoert_zu_genau_einem_bauteil(self):
         """Sonst käme ein Ergebnis beim Zwischenspeichern doppelt oder gar nicht -- auch ein System."""

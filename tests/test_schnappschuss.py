@@ -116,15 +116,36 @@ class TestSchnappschuss(unittest.TestCase):
         müssen sie darum jeden Nachweis einmal **laut** führen -- kommt ein
         neuer dazu, schlägt dieser Test an, bis ein Projekt ihn zeigt.
         """
-        from opencivil.projekt import Aufbau
+        from opencivil.projekt.aufbau import BAUTEILE
 
         gezeigt = set()
         for aufbau, loesung in _gerechnet().values():
-            for feld, eintraege in aufbau.nachweise_je_feld():
-                raeume = {n.id for n in eintraege.values()}
-                if any(not u.still for u in loesung.urteile if u.raum in raeume):
-                    gezeigt.add(feld)
-        self.assertEqual(set(Aufbau.NACHWEISFELDER) - gezeigt, set())
+            laut = {u.raum for u in loesung.urteile if not u.still}
+            gezeigt |= {feld for teil in aufbau.bauteile() for feld, _, n in teil.nachweise
+                        if n.id in laut}
+        self.assertEqual({feld for art in BAUTEILE for feld in art.felder} - gezeigt, set())
+
+    def test_die_bauteile_stehen_wie_im_baum(self):
+        """
+        Die Herleitung geht die Bauteile durch wie Baum und Seite: Art fuer
+        Art in der Folge von BAUTEILE, darin wie im Projekt. Bis 2026-12-10
+        ging sie Feld fuer Feld durch die Nachweise -- das Mauerwerk stand
+        nach dem Erdbeben, jedes Balkensystem am Ende, und eine Platte ohne
+        Biegenachweis nach den Platten mit. Ein Bauteil, das nichts herleitet
+        (ohne Kombination), hat keinen Abschnitt.
+        """
+        from opencivil.core.protokoll import TitelBlock
+
+        for name, (aufbau, loesung) in _gerechnet().items():
+            raeume = [t.raum for t in aufbau.bauteile()]
+            folge = []
+            for block in loesung.protokoll.nach_abschnitten():
+                if isinstance(block, TitelBlock) and block.raum in raeume \
+                        and block.raum not in folge:
+                    folge.append(block.raum)
+            with self.subTest(projekt=name):
+                self.assertGreater(len(folge), len(raeume) * 0.9)
+                self.assertEqual(folge, [r for r in raeume if r in folge])
 
     def test_nur_gewoehnliches_latex(self):
         """

@@ -45,6 +45,16 @@ from opencivil.projekt.aufbau.kern import (
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
+#: Die Felder ihrer Nachweise, in der Folge der Herleitung
+#: (:attr:`~opencivil.projekt.aufbau.Bauteilart.felder`). Der Schluessel ist
+#: die Kennung, ``q1`` oder je Richtung ``q1.x`` -- die Richtung steht noch
+#: darin, damit Wert-IDs in abgelegten Berichten nicht wechseln. ``fehlende``
+#: rechnet nichts: eine Richtung ohne Bewehrung mit Einwirkungen bekommt so
+#: eine Zeile mit Erfuellungsgrad null statt gar keiner.
+FELDER = ("nachweise", "querkraft", "duktilitaet", "fehlende", "rissnormalkraft", "sproede",
+          "sproede_zug", "zwaengung_biegung", "spannung_riss", "spannung", "verformung",
+          "knicken", "konstruktion")
+
 
 def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bauteil:
     """
