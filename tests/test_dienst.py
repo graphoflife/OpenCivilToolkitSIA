@@ -6,7 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from opencivil.projekt import Projekt
+from opencivil.projekt import Projekt, ProjektFehler
+from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.web import bruecke, dienst, server
 
 
@@ -113,21 +114,20 @@ class TestDienst(unittest.TestCase):
         self.assertIn("| Nachweis | Bezeichnung | Widerstand | Einwirkung |",
                       daten["markdown"])
 
-    def test_pruefen_meldet_kaputte_beschreibung(self):
+    def test_eine_datei_meldet_kaputte_beschreibung(self):
         """Beim Öffnen die Form -- zwei gleiche Kennungen; zwei gleiche Namen erst beim Rechnen."""
         kaputt = Projekt.beispiel().als_dict()
         kaputt["materialien"][0]["kennung"] = kaputt["materialien"][1]["kennung"]
-        antwort = dienst.bearbeite("pruefen", {"projekt": kaputt})
-        self.assertEqual(antwort.status, 400)
-        self.assertIn("dieselbe Kennung", antwort.daten["fehler"])
+        with self.assertRaisesRegex(ProjektFehler, "dieselbe Kennung"):
+            projekt_aus_datei(kaputt)
 
         gleich = Projekt.beispiel().als_dict()
         gleich["materialien"][0]["name"] = gleich["materialien"][1]["name"]
-        self.assertEqual(dienst.bearbeite("pruefen", {"projekt": gleich}).status, 200)
+        projekt_aus_datei(gleich)
         antwort = dienst.bearbeite("rechnen", {"projekt": gleich})
         self.assertEqual(antwort.status, 400)
 
-    def test_pruefen_weist_fremde_dateien_ab(self):
+    def test_fremde_dateien_gehen_nicht_auf(self):
         """
         Projekt.aus_dict ist mit Absicht nachsichtig und macht aus jedem dict
         notfalls ein leeres Projekt. Beim Öffnen einer Datei wäre das fatal:
@@ -135,15 +135,12 @@ class TestDienst(unittest.TestCase):
         ersetzen.
         """
         for fremd in ({}, {"foo": 1}, {"einkaufsliste": ["Brot"]}, [1, 2, 3], "text", None):
-            with self.subTest(fremd=fremd):
-                antwort = dienst.bearbeite("pruefen", {"projekt": fremd})
-                self.assertEqual(antwort.status, 400)
+            with self.subTest(fremd=fremd), self.assertRaises(ProjektFehler):
+                projekt_aus_datei(fremd)
 
-    def test_pruefen_nimmt_auch_unvollstaendiges(self):
+    def test_auch_unvollstaendiges_geht_auf(self):
         """Ein Projekt ohne Querschnitte ist erlaubt -- man fängt ja irgendwo an."""
-        antwort = dienst.bearbeite("pruefen", {"projekt": {"name": "Leer"}})
-        self.assertEqual(antwort.status, 200)
-        self.assertEqual(antwort.daten["projekt"]["name"], "Leer")
+        self.assertEqual(projekt_aus_datei({"name": "Leer"}).name, "Leer")
 
     def test_fehler_bringt_den_dienst_nicht_um(self):
         """Auch Unerwartetes kommt als Antwort zurueck, nicht als Ausnahme."""

@@ -1,0 +1,149 @@
+"""
+opencivil/web/anfrage.py -- Was eine Anfrage an den Rechendienst nimmt.
+
+VERANTWORTUNG:
+Eine Anfrage ist eine Funktion mit Unterschrift (:class:`Anfrage`): ihre
+Parameter sind die Felder des Rumpfs, ihre Typen sagen, was darin stehen
+darf, und ein Parameter ohne Vorgabe muss kommen. Gelesen wird der Rumpf
+einmal, hier. Fehlt ein Feld, kennt die Anfrage eines nicht oder hat eines
+die falsche Art, ist die Anfrage falsch: der Dienst antwortet mit 400 und
+sagt, was nicht passt.
+
+WARUM:
+Bis 2026-12-10 las jede Anfrage ihren Rumpf selbst, mit ``rumpf.get(...) or
+...``. Ohne «projekt» rechnete der Dienst still ein leeres Projekt und
+antwortete mit 200; eine Kennung ``null`` wurde zum leeren Text, eine Stelle
+"1.5" zur Zahl.
+
+``null`` gilt als nicht gesandt: JSON kennt kein «undefined», und die Seite
+schickt etwa den Zustand einer Suche, die noch nicht begonnen hat, als
+``null``.
+"""
+
+from __future__ import annotations
+
+import inspect
+import json
+import types
+import typing
+from collections.abc import Sequence as SequenceABC
+from dataclasses import dataclass
+from typing import Any, Callable, Dict, Mapping, Tuple
+
+from opencivil.core.sprache import aufgezaehlt
+from opencivil.projekt import Projekt
+
+
+class DienstFehler(Exception):
+    """Fehler mit vorgegebenem Status, etwa fuer eine unbekannte Anfrage."""
+
+    def __init__(self, status: int, meldung: str) -> None:
+        self.status = status
+        super().__init__(meldung)
+
+
+@dataclass(frozen=True)
+class Art:
+    """Was in einem Feld stehen darf -- ``wort`` nennt es in der Meldung."""
+
+    wort: str
+    passt: Callable[[Any], bool]
+    lesen: Callable[[Any], Any] = lambda wert: wert
+
+
+def _zahl(wert: Any) -> bool:
+    return isinstance(wert, (int, float)) and not isinstance(wert, bool)
+
+
+#: Je Typ einer Unterschrift, was im Feld stehen darf und wie es gelesen
+#: wird. Ein anderer Typ ist ein Fehler im Code, schon beim Laden des Dienstes.
+ARTEN: Dict[Any, Art] = {
+    str: Art("ein Text", lambda w: isinstance(w, str)),
+    int: Art("eine ganze Zahl", lambda w: isinstance(w, int) and not isinstance(w, bool)),
+    float: Art("eine Zahl", _zahl, float),
+    bool: Art("true oder false", lambda w: isinstance(w, bool)),
+    dict: Art("ein Objekt", lambda w: isinstance(w, dict)),
+    Projekt: Art("ein Projekt (ein Objekt)", lambda w: isinstance(w, dict), Projekt.aus_dict),
+    Any: Art("", lambda w: True),
+}
+
+
+def _art(typ: Any) -> Art:
+    """Die :class:`Art` eines Typs aus der Unterschrift -- ``Optional`` sagt nichts Neues."""
+    ursprung, glieder = typing.get_origin(typ), typing.get_args(typ)
+    if ursprung in (typing.Union, types.UnionType):
+        (typ,) = (g for g in glieder if g is not type(None))
+        return _art(typ)
+    if ursprung is SequenceABC:
+        glied = _art(glieder[0])
+        return Art(f"eine Liste, je Eintrag {glied.wort}",
+                   lambda w: isinstance(w, list) and all(glied.passt(g) for g in w),
+                   lambda w: [glied.lesen(g) for g in w])
+    if typ not in ARTEN:
+        raise TypeError(f"Ein Feld vom Typ {typ!r} kann eine Anfrage nicht lesen.")
+    return ARTEN[typ]
+
+
+@dataclass(frozen=True)
+class Feld:
+    """Ein Feld des Rumpfs: ein Parameter der Anfrage."""
+
+    name: str
+    art: Art
+    noetig: bool
+
+
+@dataclass(frozen=True)
+class Anfrage:
+    """
+    Eine Anfrage des Dienstes. Aufgerufen mit einem Rumpf liest sie ihn
+    (:meth:`lesen`) und ruft ihre Funktion mit den Feldern -- so auch, wer
+    den Dienst aus Python fragt.
+    """
+
+    name: str
+    funktion: Callable[..., Dict[str, Any]]
+    felder: Tuple[Feld, ...]
+
+    @classmethod
+    def aus(cls, funktion: Callable[..., Dict[str, Any]]) -> "Anfrage":
+        typen = typing.get_type_hints(funktion)
+        return cls(funktion.__name__, funktion, tuple(
+            Feld(p.name, _art(typen[p.name]), p.default is inspect.Parameter.empty)
+            for p in inspect.signature(funktion).parameters.values()))
+
+    def __call__(self, rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+        return self.funktion(**self.lesen(rumpf))
+
+    def lesen(self, rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+        """Die Felder des Rumpfs, gelesen -- was fehlt, bekommt die Vorgabe der Funktion."""
+        namen = [f.name for f in self.felder]
+        fremd = [k for k in rumpf if k not in namen]
+        if fremd:
+            nimmt = f"sie nimmt {_genannt(namen)}" if namen else "sie nimmt keine"
+            raise DienstFehler(400, f"Die Anfrage «{self.name}» kennt {_genannt(fremd)} "
+                                    f"nicht – {nimmt}.")
+        fehlt = [f.name for f in self.felder if f.noetig and rumpf.get(f.name) is None]
+        if fehlt:
+            raise DienstFehler(400, f"Der Anfrage «{self.name}» "
+                                    f"{'fehlt' if len(fehlt) == 1 else 'fehlen'} {_genannt(fehlt)}.")
+        gelesen = {}
+        for feld in self.felder:
+            wert = rumpf.get(feld.name)
+            if wert is None:
+                continue
+            if not feld.art.passt(wert):
+                raise DienstFehler(400, f"In der Anfrage «{self.name}» muss «{feld.name}» "
+                                        f"{feld.art.wort} sein, nicht {_kurz(wert)}.")
+            gelesen[feld.name] = feld.art.lesen(wert)
+        return gelesen
+
+
+def _genannt(namen: typing.Sequence[str]) -> str:
+    return aufgezaehlt([f"«{n}»" for n in namen])
+
+
+def _kurz(wert: Any) -> str:
+    """Ein Wert, wie er im Rumpf stand -- gekuerzt, falls es ein ganzes Projekt ist."""
+    text = json.dumps(wert, ensure_ascii=False)
+    return text if len(text) <= 60 else f"{text[:57]}…"

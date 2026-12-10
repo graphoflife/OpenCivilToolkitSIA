@@ -18,6 +18,7 @@ from opencivil.projekt import (
     RechenwahlEintrag,
 )
 from opencivil.nachweis.knicken import KRIECHEN
+from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.web import diagrammdaten, dienst
 from opencivil.web.api import katalog
 
@@ -244,9 +245,9 @@ class TestDatei(unittest.TestCase):
         """Öffnet das Beispiel mit dieser Wahl -- und gibt die Meldung zurück."""
         daten = Projekt.beispiel().als_dict()
         daten["querschnitte"][0].update(wahl)
-        antwort = dienst.bearbeite("pruefen", {"projekt": daten})
-        self.assertEqual(antwort.status, 400)
-        return antwort.daten["fehler"]
+        with self.assertRaises(ProjektFehler) as fall:
+            projekt_aus_datei(daten)
+        return str(fall.exception)
 
     def test_elastisch_gibt_es_beim_knicken_nicht(self):
         self.assertIn("Knicken, Verformung (e_2d), rechenarten 'b1': 'elastisch' gibt es als "

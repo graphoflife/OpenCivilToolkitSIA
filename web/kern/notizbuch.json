@@ -14365,6 +14365,22 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.web.anfrage",
+      "pfad": "Python/opencivil.web.anfrage.md",
+      "art": "modul",
+      "kurz": "Was eine Anfrage an den Rechendienst nimmt.",
+      "stichworte": [
+        "DienstFehler",
+        "Art",
+        "_art",
+        "Feld",
+        "Anfrage",
+        "Anfrage.aus",
+        "Anfrage.lesen",
+        "_kurz"
+      ]
+    },
+    {
       "name": "opencivil.web.anzeige",
       "pfad": "Python/opencivil.web.anzeige.md",
       "art": "modul",
@@ -14555,14 +14571,12 @@
       "art": "modul",
       "kurz": "Der Rechendienst, unabhaengig vom Transportweg.",
       "stichworte": [
-        "DienstFehler",
         "Antwort",
         "Antwort.ist_fehler",
-        "_projekt",
+        "anfrage",
         "_aufbauen",
         "katalog",
         "beispiel",
-        "pruefen",
         "mappe_oeffnen",
         "sandbox_zuruecksetzen",
         "sandboxbeispiele",

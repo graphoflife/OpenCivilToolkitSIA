@@ -118,8 +118,9 @@ def bericht_mit_pdf(rumpf: dict, ordner: Optional[Path] = None) -> dienst.Antwor
     Das ``.tex`` stammt unveraendert aus :func:`opencivil.web.dienst.bericht` --
     hier kommt nur dazu, was ein Browser nicht kann.
     """
-    antwort = dienst.bearbeite("bericht", rumpf)
-    if antwort.ist_fehler or not rumpf.get("pdf", True):
+    pdf = rumpf.get("pdf", True)
+    antwort = dienst.bearbeite("bericht", {k: v for k, v in rumpf.items() if k != "pdf"})
+    if antwort.ist_fehler or not pdf:
         return antwort
 
     pfad = ((ordner or AUSGABE_ORDNER) / antwort.daten["dateiname"]).with_suffix(".tex")

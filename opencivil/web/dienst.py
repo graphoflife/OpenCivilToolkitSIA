@@ -29,7 +29,7 @@ from __future__ import annotations
 import json
 import traceback
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, Mapping
+from typing import Any, Dict, Mapping, Optional, Sequence
 
 from opencivil import bewehrungssuche
 from opencivil.bericht.latex_dokument import als_tex
@@ -40,12 +40,12 @@ from opencivil.projekt import Aufbau, FachwerkmodellEintrag, Mappe, Projekt, Pro
 from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.lesen import inhalt_pruefen, ort_von
-from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.projekt.staebe import MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
 from opencivil.stahlprofile import lage as profillage
 from opencivil.web import api, diagrammdaten, fachwerkdaten, speicher, zeichendaten, zeichengeometrie
+from opencivil.web.anfrage import Anfrage, DienstFehler
 from opencivil.web.umschlag import endlich, fehlerdaten, umschlag
 
 #: Das Gedaechtnis zwischen zwei Anfragen -- siehe :mod:`opencivil.web.speicher`.
@@ -74,14 +74,6 @@ DIAGRAMME: speicher.Ergebnisspeicher[dict] = speicher.Ergebnisspeicher()
 BEFUNDE: speicher.Ergebnisspeicher[Any] = speicher.Ergebnisspeicher()
 
 
-class DienstFehler(Exception):
-    """Fehler mit vorgegebenem Status, etwa fuer eine unbekannte Anfrage."""
-
-    def __init__(self, status: int, meldung: str) -> None:
-        self.status = status
-        super().__init__(meldung)
-
-
 @dataclass(frozen=True)
 class Antwort:
     """Was der Dienst zurueckgibt: Nutzlast plus Status nach HTTP-Art."""
@@ -99,9 +91,18 @@ class Antwort:
 # ===========================================================================
 
 
-def _projekt(rumpf: Mapping[str, Any]) -> Projekt:
-    """Baut das Projekt aus dem Anfragerumpf."""
-    return Projekt.aus_dict(rumpf.get("projekt") or {})
+#: Name der Anfrage -> Anfrage. Diese Namen sind der ganze Vertrag zwischen
+#: Oberflaeche und Kern; beide Huellen reichen sie unveraendert durch.
+ANFRAGEN: Dict[str, Anfrage] = {}
+
+
+def anfrage(funktion) -> Anfrage:
+    """
+    Macht ``funktion`` zu einer Anfrage des Dienstes, unter ihrem Namen: ihre
+    Parameter sind die Felder des Rumpfs (:class:`~opencivil.web.anfrage.Anfrage`).
+    """
+    ANFRAGEN[funktion.__name__] = gelesen = Anfrage.aus(funktion)
+    return gelesen
 
 
 def _aufbauen(projekt: Projekt) -> Aufbau:
@@ -109,12 +110,14 @@ def _aufbauen(projekt: Projekt) -> Aufbau:
     return projekt.aufbauen(vorrat=speicher.Befundvorrat(BEFUNDE, projekt))
 
 
-def katalog(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def katalog() -> Dict[str, Any]:
     """Normsorten, Kennwertvorlagen und Einheiten -- alles, was fest steht."""
     return api.katalog()
 
 
-def beispiel(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def beispiel() -> Dict[str, Any]:
     """
     Die Mappe, mit der eine leere Oberflaeche startet: das Beispielprojekt
     mit den Sandboxen, mit der Datenfassung von heute.
@@ -124,15 +127,8 @@ def beispiel(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     return {"mappe": Mappe([projekt]).als_dict()}
 
 
-def pruefen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-    """
-    Prueft ein Projekt, wie es in einer Mappe von heute steht, und gibt es
-    aufgeraeumt zurueck (:func:`~opencivil.projekt.mappe.projekt_aus_datei`).
-    """
-    return {"projekt": projekt_aus_datei(rumpf.get("projekt")).als_dict()}
-
-
-def mappe_oeffnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def mappe_oeffnen(mappe: Any, frisch: bool = False) -> Dict[str, Any]:
     """
     Eine Mappe, wie die Oberflaeche sie zeigt -- die Projekte, die sie im
     Browser ablegt, speichert und oeffnet: geprueft, aufgeraeumt und in jedem
@@ -142,46 +138,47 @@ def mappe_oeffnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     von heute zurueck, und ``angepasst`` sagt, was dabei angepasst ist
     (:meth:`~opencivil.projekt.mappe.Mappe.oeffnen`).
     """
-    mappe, angepasst = Mappe.oeffnen(rumpf.get("mappe"))
-    for projekt in mappe.projekte:
-        projekt.sandboxen_anlegen(frisch=bool(rumpf.get("frisch")))
-    return {"mappe": mappe.als_dict(), "angepasst": angepasst}
+    geoeffnet, angepasst = Mappe.oeffnen(mappe)
+    for projekt in geoeffnet.projekte:
+        projekt.sandboxen_anlegen(frisch=frisch)
+    return {"mappe": geoeffnet.als_dict(), "angepasst": angepasst}
 
 
-def sandbox_zuruecksetzen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def sandbox_zuruecksetzen(projekt: Projekt, liste: str) -> Dict[str, Any]:
     """
     ↺ an der Sandbox einer App: ``{projekt, liste}`` hinein, die frische
     Sandbox hinaus -- mit ihrer Kennung, an ihrem Platz
     (:meth:`~opencivil.projekt.projekt.Projekt.sandbox_zuruecksetzen`).
     """
-    projekt = _projekt(rumpf)
-    return {"eintrag": projekt.sandbox_zuruecksetzen(str(rumpf.get("liste") or "")).als_dict()}
+    return {"eintrag": projekt.sandbox_zuruecksetzen(liste).als_dict()}
 
 
-def sandboxbeispiele(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def sandboxbeispiele(liste: str) -> Dict[str, Any]:
     """
     Die Beispiele der Sandbox einer App: ``{liste}`` hinein, je Beispiel
     Titel, Beschreibung und die Apps, deren Sandbox es mit fuellt, hinaus
     (:func:`~opencivil.projekt.beispielsammlung.angebot`).
     """
-    return {"beispiele": beispielsammlung.angebot(str(rumpf.get("liste") or ""))}
+    return {"beispiele": beispielsammlung.angebot(liste)}
 
 
-def sandboxbeispiel_laden(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def sandboxbeispiel_laden(projekt: Projekt, liste: str, titel: str) -> Dict[str, Any]:
     """
     Ein Beispiel in die Sandbox: ``{projekt, liste, titel}`` hinein; je App
     ihre neue Sandbox, die Materialien, die das Projekt dafuer neu bekam, und
     die vergebenen Nummern hinaus (:func:`~opencivil.projekt.beispielsammlung.laden`).
     """
-    projekt = _projekt(rumpf)
-    geladen = beispielsammlung.laden(projekt, str(rumpf.get("liste") or ""),
-                                     str(rumpf.get("titel") or ""))
+    geladen = beispielsammlung.laden(projekt, liste, titel)
     return {"sandboxen": {app: e.als_dict() for app, e in geladen.sandboxen.items()},
             "materialien": [m.als_dict() for m in geladen.materialien],
             "vergeben": projekt.vergeben}
 
 
-def rechnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def rechnen(projekt: Projekt, ziele: Sequence[str] = ()) -> Dict[str, Any]:
     """
     Rechnet ein Projekt durch.
 
@@ -190,12 +187,9 @@ def rechnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     meldet, welche Eingabe fehlt; ``kurzform`` sind dann ihre Formeln in
     zwei, drei Zeilen (:mod:`opencivil.core.kurzform`).
     """
-    projekt = _projekt(rumpf)
     aufbau = _aufbauen(projekt)
-
-    gewaehlt = list(rumpf.get("ziele") or [])
-    if gewaehlt:
-        unbekannt = [z for z in gewaehlt if aufbau.werk.definition(z) is None]
+    if ziele:
+        unbekannt = [z for z in ziele if aufbau.werk.definition(z) is None]
         if unbekannt:
             raise DienstFehler(400, f"Unbekannte Ziele: {', '.join(unbekannt)}")
         # Rueckverfolgung: genau diese Ziele, ohne Zwischenspeicher. Ein
@@ -206,9 +200,9 @@ def rechnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
         # Herleitung, ihre Warnungen und darueber die Kurzform. Bis
         # 2026-12-10 rechnete er auch die Bilder, mit den Werten, die er
         # hatte, und eine Analyse ohne ihre Werte hiess «keine Bewehrung».
-        loesung = aufbau.werk.loese(*gewaehlt)
+        loesung = aufbau.werk.loese(*ziele)
         return {**api.loesung_dict(loesung), "warnungen": api.warnungen(aufbau),
-                "kurzform": api.kurzform_liste(loesung.protokoll, gewaehlt)}
+                "kurzform": api.kurzform_liste(loesung.protokoll, list(ziele))}
 
     beschreibung = projekt.als_dict()
     if not aufbau.alle_ziele():
@@ -307,7 +301,8 @@ def _bauteil_rechnen(projekt: Projekt, aufbau, kennung: str) -> Loesung:
     return teil
 
 
-def bericht(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def bericht(projekt: Projekt, nur: str = "") -> Dict[str, Any]:
     """
     Baut den Bericht als LaTeX-Dokument und als Markdown, beide als
     Zeichenkette.
@@ -321,8 +316,6 @@ def bericht(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     Sandbox: wer nach ihr fragt, meint sie. So holt der MCP-Zugang die
     Herleitung eines Eintrags.
     """
-    projekt = _projekt(rumpf)
-    nur = str(rumpf.get("nur") or "")
     # Sonst ohne die Sandboxen: sie sind zum Ausprobieren da (Benutzer, 2026-11-20).
     projekt = projekt.nur(nur) if nur else projekt.ohne_sandboxen()
     aufbau = _aufbauen(projekt)
@@ -346,7 +339,8 @@ def dateiname(name: str) -> str:
     return gesaeubert.strip("_") or "bericht"
 
 
-def bewehrung_suchen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def bewehrung_suchen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
     """
     Sucht zu einer Platte die kleinste Bewehrung und gibt sie zurueck -- mit
     «Plattendicke optimieren» auch die duennste Platte dazu.
@@ -363,15 +357,6 @@ def bewehrung_suchen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     Platte. Zwei Quellen fuer dieselbe Zahl, und die Oberflaeche benutzte die
     zweite ohnehin nie.
     """
-    projekt = _projekt(rumpf)
-    kennung = rumpf.get("kennung")
-    if not kennung:
-        raise DienstFehler(400, "Es fehlt die Kennung der Platte.")
-    try:
-        projekt.querschnitt(kennung)
-    except Exception:
-        raise DienstFehler(404, f"Keine Platte mit der Kennung '{kennung}'.") from None
-
     eintrag = projekt.querschnitt(kennung)
     # Der Modus ist beim Lesen geprueft. Die Teilungen prueft ihr Feld, vor
     # jeder Suche (:func:`~opencivil.bewehrungssuche.bewertung.vorab_pruefen`);
@@ -434,22 +419,20 @@ def bewehrung_suchen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     return antwort
 
 
-def verweise(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def verweise(projekt: Projekt, kennung: str) -> Dict[str, Any]:
     """
     Wer auf einen Eintrag zeigt: ``{projekt, kennung}`` hinein, die Bauteile
     mit Kennung und Name hinaus (:meth:`~opencivil.projekt.projekt.Projekt.verweise`).
     Die Oberflaeche fragt, bevor sie ein Material oder Bauteil loescht --
     eine eigene Liste dort kannte den Buegelstahl nicht.
     """
-    projekt = _projekt(rumpf)
-    kennung = rumpf.get("kennung")
-    if not isinstance(kennung, str) or not kennung:
-        raise DienstFehler(400, "Es fehlt die Kennung des Eintrags.")
     return {"verweise": [{"kennung": e.kennung, "name": e.name}
                          for e in projekt.verweise(kennung)]}
 
 
-def fallname(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def fallname(projekt: Projekt, kennung: str, pfad: str, index: int, name: str) -> Dict[str, Any]:
     """
     Ob ein Fall so heissen darf: ``{projekt, kennung, pfad, index, name}``
     hinein -- das Bauteil, die Liste darin (``knickfaelle``,
@@ -458,17 +441,15 @@ def fallname(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     uebernimmt; die Regel ist dieselbe wie vor dem Rechnen
     (:mod:`~opencivil.projekt.fallnamen`).
     """
-    bauteil = _projekt(rumpf).bauteil(str(rumpf.get("kennung") or ""))
-    pfad, index, name = rumpf.get("pfad"), rumpf.get("index"), rumpf.get("name")
-    if not isinstance(index, int) or not isinstance(name, str):
-        raise DienstFehler(400, "Es fehlen der Fall und sein neuer Name.")
+    bauteil = projekt.bauteil(kennung)
     for liste in bauteil.fallnamen():
         if liste.pfad == pfad and 0 <= index < len(liste.namen):
             return {"grund": liste.grund(index, name)}
     raise DienstFehler(400, f"Einen Fall {index + 1} unter '{pfad}' hat {bauteil.name} nicht.")
 
 
-def eintrag_pruefen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def eintrag_pruefen(projekt: Projekt, eintrag: dict) -> Dict[str, Any]:
     """
     Was sich an einem Bauteil widerspräche, wenn ein Feld es so änderte:
     ``{projekt, eintrag}`` hinein -- das Projekt, wie es ist, und das
@@ -481,13 +462,10 @@ def eintrag_pruefen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     (:func:`~opencivil.projekt.lesen.inhalt_pruefen`), wie beim Namen eines
     Falls (:func:`fallname`).
     """
-    roh = rumpf.get("eintrag")
-    if not isinstance(roh, dict):
-        raise DienstFehler(400, "Es fehlt das geänderte Bauteil.")
-    alt = _projekt(rumpf).bauteil(str(roh.get("kennung") or ""))
+    alt = projekt.bauteil(str(eintrag.get("kennung") or ""))
     wo = ort_von(alt)
     try:
-        neu = type(alt).aus_dict(roh, wo)
+        neu = type(alt).aus_dict(eintrag, wo)
     except ProjektFehler as fehler:
         return {"grund": satzanfang(fehler.grund_bei(wo))}
     grund = _widerspruch(neu, wo)
@@ -503,7 +481,8 @@ def _widerspruch(eintrag: Any, wo: str) -> str:
     return ""
 
 
-def geometrie(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def geometrie(projekt: Projekt, kennung: str) -> Dict[str, Any]:
     """
     Was das Zeichenfenster einer Querschnittsanalyse zeigt -- ohne Nachweise.
 
@@ -511,12 +490,12 @@ def geometrie(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     Schubwaende und jede Meldung zur Zeichnung, am Element, das sie betrifft.
     Schnell genug fuer jede Aenderung: gerechnet wird nur Geometrie.
     """
-    projekt = _projekt(rumpf)
-    return zeichengeometrie.geometrie(
-        projekt.querschnittsanalyse(str(rumpf.get("kennung") or "")), projekt)
+    return zeichengeometrie.geometrie(projekt.querschnittsanalyse(kennung), projekt)
 
 
-def analysediagramme(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def analysediagramme(projekt: Projekt, kennung: str,
+                     schnitt: Optional[dict] = None) -> Dict[str, Any]:
     """
     Die Diagramme einer Querschnittsanalyse -- erst, wenn jemand sie sehen will.
 
@@ -530,12 +509,10 @@ def analysediagramme(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     der Fall. Sonst wird das eine Bauteil gerechnet. Die Diagramme selbst
     kommen aus :data:`DIAGRAMME`, solange Abdruck und Schnitt dieselben sind.
     """
-    projekt = _projekt(rumpf)
-    kennung = str(rumpf.get("kennung") or "")
     projekt.querschnittsanalyse(kennung)   # ob es sie gibt
     # Wo das Interaktionsdiagramm schneidet: welche Groesse fest ist und mit
     # welchem Wert, in kN bzw. kNm. Ohne Angabe bei M_z = 0.
-    wahl = rumpf.get("schnitt") or {}
+    wahl = schnitt or {}
     fest = str(wahl.get("fest") or "M_z")
     if fest not in GROESSEN:
         raise DienstFehler(400, f"Geschnitten wird bei {', '.join(GROESSEN)}, nicht bei '{fest}'.")
@@ -554,7 +531,8 @@ def analysediagramme(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     return {"diagramme": daten}
 
 
-def zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def zeichnung(projekt: Projekt, kennung: str, fall: str = "") -> Dict[str, Any]:
     """
     Was ein Zeichenfenster nach jeder Aenderung unter seine Teile legt: die
     Zeichendaten des Bauteils ``kennung``, wie sie auch die Rechnung bringt
@@ -577,9 +555,7 @@ def zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     ab, ebenso einen Fall bei einem Bauteil, das gar nicht gebaut ist: das
     Bild sagt dann, warum.
     """
-    projekt = _projekt(rumpf)
-    kennung = projekt.bauteil(str(rumpf.get("kennung") or "")).kennung
-    fall = str(rumpf.get("fall") or "")
+    projekt.bauteil(kennung)   # ob es das Bauteil gibt
     aufbau = _aufbauen(projekt)
     fehlt = aufbau.unfertige.get(kennung)
     if fehlt is not None and not fall:
@@ -602,16 +578,17 @@ def zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     return {"zeichnung": daten, "im_fall": endlich(art.im_fall.bilder(teil, befund, fall))}
 
 
-def _balkensystem(projekt: Projekt, rumpf: Mapping[str, Any]) -> MitStaeben:
+def _balkensystem(projekt: Projekt, kennung: str) -> MitStaeben:
     """Ein Balkensystem, eben oder im Raum -- beide bedienen dieselben Anfragen."""
-    kennung = str(rumpf.get("kennung") or "")
     eintrag = projekt.bauteil(kennung)
     if not isinstance(eintrag, MitStaeben):
         raise DienstFehler(400, f"'{kennung}' ist kein Balkensystem.")
     return eintrag
 
 
-def fachwerk_suchen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def fachwerk_suchen(projekt: Projekt, kennung: str, zustand: Optional[dict] = None,
+                    abschliessen: bool = False) -> Dict[str, Any]:
     """
     Eine Runde der Suche nach einem Fachwerk (:func:`fachwerkdaten.suchen`):
     der Zustand der letzten Runde hinein, der naechste, das Fachwerk und der
@@ -621,21 +598,23 @@ def fachwerk_suchen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     er zu einem anderen Stand des Modells gehoert. Mit ``abschliessen``
     liest das Verfahren SIMP sein Fachwerk aus der Form, wie sie ist.
     """
-    projekt = _projekt(rumpf)
-    return endlich(fachwerkdaten.suchen(_fachwerkmodell(projekt, rumpf), rumpf.get("zustand"),
-                                        bool(rumpf.get("abschliessen"))))
+    return endlich(fachwerkdaten.suchen(_fachwerkmodell(projekt, kennung), zustand,
+                                        abschliessen))
 
 
-def _fachwerkmodell(projekt: Projekt, rumpf: Mapping[str, Any]) -> FachwerkmodellEintrag:
+def _fachwerkmodell(projekt: Projekt, kennung: str) -> FachwerkmodellEintrag:
     """Das Fachwerkmodell, das ``kennung`` nennt -- sonst ist die Anfrage falsch."""
-    kennung = str(rumpf.get("kennung") or "")
     eintrag = projekt.bauteil(kennung)
     if not isinstance(eintrag, FachwerkmodellEintrag):
         raise DienstFehler(400, f"'{kennung}' ist kein Fachwerkmodell.")
     return eintrag
 
 
-def balkensystem_bearbeiten(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def balkensystem_bearbeiten(projekt: Projekt, kennung: str, aktion: str, linie: str = "",
+                            stelle: Optional[float] = None, anteil: Optional[float] = None,
+                            punkt: Optional[Sequence[float]] = None,
+                            linien: Sequence[str] = ()) -> Dict[str, Any]:
     """
     Teilt eine Linie oder kehrt Linien um -- im Kern, weil dabei Lastwerte
     entstehen: der Wert einer Trapezlast am Schnitt, gespiegelte Stellen.
@@ -649,41 +628,33 @@ def balkensystem_bearbeiten(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     der auf die Linie gelotet wird.
     ``umkehren``: ``linien``, eine oder mehrere.
     """
-    projekt = _projekt(rumpf)
-    eintrag = _balkensystem(projekt, rumpf)
-    aktion = str(rumpf.get("aktion") or "")
+    eintrag = _balkensystem(projekt, kennung)
     neu = []
-    try:
-        if aktion == "teilen":
-            linie = str(rumpf.get("linie") or "")
-            if rumpf.get("punkt") is not None:
-                punkt = tuple(float(c) for c in rumpf["punkt"])
-                if len(punkt) != len(eintrag.ACHSEN):
-                    raise ValueError
-                stelle = eintrag.stelle_auf(linie, punkt)
-            elif rumpf.get("anteil") is not None:
-                stelle = float(rumpf["anteil"]) * eintrag.laenge(eintrag.linie_von(linie))
-            else:
-                stelle = float(rumpf.get("stelle"))
-            neu.append(eintrag.teilen(linie, stelle).kennung)
-        elif aktion == "umkehren":
-            for linie in rumpf.get("linien") or []:
-                eintrag.umkehren(str(linie))
-        else:
-            raise DienstFehler(400, f"Ein Balkensystem lässt sich «teilen» oder «umkehren», "
-                                    f"nicht «{aktion}».")
-    except (TypeError, ValueError, IndexError):
-        raise DienstFehler(400, f"Die Stelle zum Teilen muss eine Zahl sein oder ein Punkt "
-                                f"mit {len(eintrag.ACHSEN)} Zahlen.") from None
+    if aktion == "teilen":
+        if punkt is not None:
+            if len(punkt) != len(eintrag.ACHSEN):
+                raise DienstFehler(400, f"Ein Punkt zum Teilen hat hier {len(eintrag.ACHSEN)} "
+                                        f"Zahlen, nicht {len(punkt)}.")
+            stelle = eintrag.stelle_auf(linie, tuple(punkt))
+        elif anteil is not None:
+            stelle = anteil * eintrag.laenge(eintrag.linie_von(linie))
+        elif stelle is None:
+            raise DienstFehler(400, "Zum Teilen fehlt die Stelle: «stelle», «anteil» oder «punkt».")
+        neu.append(eintrag.teilen(linie, stelle).kennung)
+    elif aktion == "umkehren":
+        for gewaehlt in linien:
+            eintrag.umkehren(gewaehlt)
+    else:
+        raise DienstFehler(400, f"Ein Balkensystem lässt sich «teilen» oder «umkehren», "
+                                f"nicht «{aktion}».")
     return {"balkensystem": eintrag.als_dict(), "neu": neu}
 
 
-def _vorlagenwahl(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+def _vorlagenwahl(wahl: Mapping[str, Any]) -> Dict[str, Any]:
     """
     Was die Oberflaeche zu einer Vorlage eingestellt hat: die Masse -- auch
     Ueberdeckung, Lagen und Buegel -- und die zwei Schalter.
     """
-    wahl = rumpf.get("wahl") or {}
     try:
         masse = {str(k): float(v) for k, v in (wahl.get("masse") or {}).items()
                  if v is not None and v != ""}
@@ -693,14 +664,15 @@ def _vorlagenwahl(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
             "schubwaende": bool(wahl.get("schubwaende", True))}
 
 
-def _vorlage(rumpf: Mapping[str, Any]) -> vorlagen.Vorlage:
+def _vorlage(wahl: Mapping[str, Any]) -> vorlagen.Vorlage:
     try:
-        return vorlagen.vorlage(str((rumpf.get("wahl") or {}).get("art") or ""))
+        return vorlagen.vorlage(str(wahl.get("art") or ""))
     except ValueError as fehler:
         raise DienstFehler(400, str(fehler)) from None
 
 
-def vorlage(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def vorlage(wahl: dict) -> Dict[str, Any]:
     """
     Die Teile einer Vorlage zu den eingestellten Massen -- fuer die Skizze,
     waehrend man tippt. Passen die Masse nicht zueinander, steht der Grund in
@@ -708,13 +680,12 @@ def vorlage(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     eine unfertige Eingabe. Beim Stahlprofil das Profil (:func:`_profilskizze`),
     bei der Blechverbunddecke die Decke (:func:`_deckenskizze`).
     """
-    wahl = rumpf.get("wahl") or {}
     if wahl.get("art") == profillage.VORLAGE:
         return _profilskizze(wahl)
     if wahl.get("art") == profilblech.VORLAGE:
         return _deckenskizze(wahl)
     try:
-        teile = _vorlage(rumpf).bauen(**_vorlagenwahl(rumpf))
+        teile = _vorlage(wahl).bauen(**_vorlagenwahl(wahl))
     except ValueError as fehler:
         return {"fehler": str(fehler), "teile": None}
     return {"fehler": None, "teile": teile.als_dict()}
@@ -766,7 +737,10 @@ def _deckenskizze(wahl: Mapping[str, Any]) -> Dict[str, Any]:
             "rippe": profilblech.rippenskizze(form).als_dict()}
 
 
-def vorlage_einsetzen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+@anfrage
+def vorlage_einsetzen(projekt: Projekt, kennung: str, wahl: dict,
+                      ursprung: Sequence[float] = (0.0, 0.0), material: str = "",
+                      stahl: str = "") -> Dict[str, Any]:
     """
     Setzt eine Vorlage in eine Querschnittsanalyse ein, mit dem Baukasten
     des Kerns (:meth:`QuerschnittsanalyseEintrag.vorlage_einsetzen`). Zurueck
@@ -774,51 +748,20 @@ def vorlage_einsetzen(rumpf: Mapping[str, Any]) -> Dict[str, Any]:
     Oberflaeche uebernimmt sie in einem Schritt, den man rueckgaengig machen
     kann.
     """
-    projekt = _projekt(rumpf)
-    eintrag = projekt.querschnittsanalyse(str(rumpf.get("kennung") or ""))
-    ursprung = rumpf.get("ursprung") or [0.0, 0.0]
-    try:
-        ursprung = (float(ursprung[0]), float(ursprung[1]))
-    except (TypeError, ValueError, IndexError):
-        raise DienstFehler(400, "Der Einsetzpunkt muss zwei Zahlen haben.") from None
+    eintrag = projekt.querschnittsanalyse(kennung)
+    if len(ursprung) != 2:
+        raise DienstFehler(400, "Der Einsetzpunkt muss zwei Zahlen haben.")
     # Das zweite Material, das eine Vorlage zur Wahl stellt -- der Aufbeton.
-    stoffe = {str(k): str(v) for k, v in ((rumpf.get("wahl") or {}).get("stoffe") or {}).items()}
+    stoffe = {str(k): str(v) for k, v in (wahl.get("stoffe") or {}).items()}
     try:
         neu = eintrag.vorlage_einsetzen(
-            _vorlage(rumpf).schluessel, material=str(rumpf.get("material") or ""),
-            stahl=str(rumpf.get("stahl") or ""), stoffe=stoffe, ursprung=ursprung,
-            **_vorlagenwahl(rumpf))
+            _vorlage(wahl).schluessel, material=material, stahl=stahl, stoffe=stoffe,
+            ursprung=(ursprung[0], ursprung[1]), **_vorlagenwahl(wahl))
     except ValueError as fehler:
         raise DienstFehler(400, str(fehler)) from None
     d = eintrag.als_dict()
     listen = ("knoten", "flaechen", "staebe", "stablinien", "schubwaende", "hilfslinien")
     return {"neu": neu, "elemente": {liste: d[liste] for liste in listen}}
-
-
-#: Name der Anfrage -> Funktion. Diese Namen sind der ganze Vertrag zwischen
-#: Oberflaeche und Kern; beide Huellen reichen sie unveraendert durch.
-ANFRAGEN: Dict[str, Callable[[Mapping[str, Any]], Dict[str, Any]]] = {
-    "katalog": katalog,
-    "beispiel": beispiel,
-    "pruefen": pruefen,
-    "mappe_oeffnen": mappe_oeffnen,
-    "sandbox_zuruecksetzen": sandbox_zuruecksetzen,
-    "sandboxbeispiele": sandboxbeispiele,
-    "sandboxbeispiel_laden": sandboxbeispiel_laden,
-    "verweise": verweise,
-    "fallname": fallname,
-    "eintrag_pruefen": eintrag_pruefen,
-    "rechnen": rechnen,
-    "bericht": bericht,
-    "bewehrung_suchen": bewehrung_suchen,
-    "geometrie": geometrie,
-    "analysediagramme": analysediagramme,
-    "zeichnung": zeichnung,
-    "balkensystem_bearbeiten": balkensystem_bearbeiten,
-    "fachwerk_suchen": fachwerk_suchen,
-    "vorlage": vorlage,
-    "vorlage_einsetzen": vorlage_einsetzen,
-}
 
 
 # ===========================================================================

@@ -1,5 +1,5 @@
 ---
-erzeugt: a95fcc397f0a
+erzeugt: e55fcdf8480f
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -370,6 +370,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.verbund.stuetze]] – eine Verbundstuetze nach SIA 264:2014, 5.3.
     - [[opencivil.verbund.widerstand]] – was ein Verbundquerschnitt in einem Lastfall aufnimmt.
 - [[opencivil.web]] – die Oberflaeche, von der Seite des Rechenkerns.
+    - [[opencivil.web.anfrage]] – Was eine Anfrage an den Rechendienst nimmt.
     - [[opencivil.web.anzeige]] – Zahlen und Zeilen, wie die Oberflaeche sie zeigt.
     - [[opencivil.web.api]] – Uebersetzung der Rechenergebnisse nach JSON.
     - [[opencivil.web.balkendaten]] – was die Oberflaeche von einem Balkensystem zeigt.

@@ -22,6 +22,7 @@ from opencivil.projekt import (
 from opencivil.projekt.querschnittsanalyse import SchubwandEintrag
 from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.projekt.lesen import eintragsklassen, felder_pruefen, feldtypen
+from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.web import dienst
 from opencivil.projekt.aufbau.balkensystem import modell_von
 from tests import unfertig
@@ -279,7 +280,7 @@ class TestInhaltVorDemRechnen(unittest.TestCase):
     def test_oeffnen_geht_rechnen_meldet(self):
         roh = platte_roh()
         roh["querschnitte"][0]["haeufig"]["anteil"] = 0.0
-        self.assertEqual(dienst.bearbeite("pruefen", {"projekt": roh}).status, 200)
+        projekt_aus_datei(roh)
         antwort = dienst.bearbeite("rechnen", {"projekt": roh})
         self.assertEqual(antwort.status, 200)
         self.assertEqual(antwort.daten["unfertige"]["querschnitte"]["q1"]["grund"],

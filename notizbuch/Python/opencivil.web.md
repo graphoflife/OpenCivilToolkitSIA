@@ -1,5 +1,5 @@
 ---
-erzeugt: f7e4175ed126
+erzeugt: f5d8f474fe17
 art: modul
 tags: [modul]
 ---
@@ -14,6 +14,7 @@ Browser laedt, samt dem Notizbuch.
 
 ## Module
 
+- [[opencivil.web.anfrage]] – Was eine Anfrage an den Rechendienst nimmt.
 - [[opencivil.web.anzeige]] – Zahlen und Zeilen, wie die Oberflaeche sie zeigt.
 - [[opencivil.web.api]] – Uebersetzung der Rechenergebnisse nach JSON.
 - [[opencivil.web.balkendaten]] – was die Oberflaeche von einem Balkensystem zeigt.

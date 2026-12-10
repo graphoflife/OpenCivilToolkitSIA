@@ -98,6 +98,26 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Breite und Höhe der Platte, und der Umriss war leer. Zu sehen war das
     nicht, weil die Zeile das Bild aus der Rechnung nimmt. Jetzt entsteht
     der Umriss mit dem Querschnitt, wie bei einem aus einer Analyse.
+- **1.6 Jede Anfrage hat eine Unterschrift.**
+  - Vorher las jede Anfrage ihren Rumpf selbst, mit `rumpf.get(...) or
+    ...`. Fehlte «projekt», rechnete der Dienst still ein leeres Projekt
+    und antwortete mit 200. Eine Stelle "1.5" wurde still zur Zahl, eine
+    Kennung `null` zum leeren Text.
+  - Jetzt ist jede Anfrage eine Funktion mit Unterschrift, etwa
+    `zeichnung(projekt: Projekt, kennung: str, fall: str = "")`. Den Rumpf
+    liest `opencivil/web/anfrage.py`, einmal für alle. Fehlt ein Feld,
+    steht eines zu viel da oder hat eines die falsche Art, antwortet der
+    Dienst mit 400 und sagt es: «Der Anfrage «rechnen» fehlt «projekt».»
+    `null` gilt als nicht gesandt.
+  - `@anfrage` trägt die Funktion in `ANFRAGEN` ein. Die Liste von Hand
+    ist weg.
+  - Ein Test gleicht `web/js/api.js` mit `ANFRAGEN` ab: jede Anfrage der
+    Seite gibt es, mit Feldern, die sie nimmt, und jede Anfrage stellt
+    jemand – die Seite oder der Zugang für Claude.
+  - Der Test fand eine Anfrage, die niemand stellte: «pruefen». Sie ist
+    weg; ihre Tests prüfen jetzt den Leser der Dateien direkt.
+  - Eine unbekannte Platte bei der Bewehrungssuche war als einziges
+    unbekanntes Bauteil eine 404. Jetzt ist sie eine 400 wie die anderen.
 
 ---
 

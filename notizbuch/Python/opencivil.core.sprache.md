@@ -1,5 +1,5 @@
 ---
-erzeugt: c5c520b8d6ee
+erzeugt: 660635ec40c1
 art: modul
 tags: [modul]
 ---
@@ -51,5 +51,6 @@ Der Satzteil mit grossem Anfang: «an der Stufe von …» – «An der Stufe von
 - [[opencivil.querschnitt.bauweise]]
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.verbund.blechdecke]]
+- [[opencivil.web.anfrage]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.zeichendaten]]

@@ -692,10 +692,12 @@ class TestUeberDenDienst(unittest.TestCase):
         self.assertEqual(projekt.aufbauen().unfertige["q1"].grund, "noch keine Bewehrung")
         vorab_pruefen(projekt, "q1")
 
-    def test_eine_unbekannte_platte_ist_ein_404(self):
+    def test_eine_unbekannte_platte(self):
+        """Wie jedes unbekannte Bauteil -- bis 2026-12-10 hier als einziges eine 404."""
         antwort = dienst.bearbeite("bewehrung_suchen", {
             "projekt": platte().als_dict(), "kennung": "gibt-es-nicht"})
-        self.assertEqual(antwort.status, 404)
+        self.assertEqual((antwort.status, antwort.daten["fehler"]),
+                         (400, "Querschnitt 'gibt-es-nicht' gibt es im Projekt nicht."))
 
     def test_ein_unbekannter_modus_nennt_die_moeglichen(self):
         antwort = dienst.bearbeite("bewehrung_suchen", {

@@ -190,7 +190,6 @@ export const api = {
   eintragPruefen: (projekt, eintrag) => ruf('eintrag_pruefen', { projekt, eintrag }),
   /** Ohne `ziele` alles; mit `ziele` genau diese samt dem, was sie brauchen. */
   rechnen: (projekt, ziele) => ruf('rechnen', { projekt, ziele }),
-  /** M-V-Kurven für selbst gewählte Normalkräfte: {Kennung: N_Ed in kN}. */
   /** Sucht die kleinste Bewehrung und gibt das geänderte Projekt zurück. */
   bewehrungSuchen: (projekt, kennung) =>
     ruf('bewehrung_suchen', { projekt, kennung }),

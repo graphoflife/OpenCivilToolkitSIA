@@ -18,6 +18,7 @@ from opencivil.projekt.querschnittsanalyse import (
     FlaecheEintrag, HilfslinieEintrag, KnotenEintrag, QAGebrauchsfallEintrag, QAKnickEintrag,
     QALastfallEintrag, QASpannungsfallEintrag, SchubwandEintrag, StabEintrag, StablinieEintrag,
 )
+from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.projekt.stabilitaet import QAStabilitaetEintrag
 from opencivil.querschnitt.geometrie import Linienart
 from opencivil.web import api, dienst
@@ -176,13 +177,11 @@ class TestVollstaendigeAblage(unittest.TestCase):
                           if getattr(projekt.querschnitt("q1"), f.name)
                           == getattr(vorgabe, f.name)], [])
 
-    def test_die_datei_geht_auch_durch_den_dienst(self):
+    def test_die_datei_geht_wieder_auf(self):
         """Was gespeichert wurde, muss der Kern beim Öffnen wieder annehmen."""
         projekt = Projekt.beispiel()
         aus_datei = json.loads(json.dumps(projekt.als_dict()))
-        antwort = dienst.bearbeite("pruefen", {"projekt": aus_datei})
-        self.assertEqual(antwort.status, 200)
-        self.assertEqual(antwort.daten["projekt"], projekt.als_dict())
+        self.assertEqual(projekt_aus_datei(aus_datei).als_dict(), projekt.als_dict())
 
     def test_speichern_und_laden(self):
         with tempfile.TemporaryDirectory() as ordner:
@@ -617,7 +616,7 @@ class TestMaterialsperre(unittest.TestCase):
             setzen(projekt.material("b1"))
             roh = projekt.als_dict()
             with self.subTest(grund=grund):
-                self.assertEqual(dienst.bearbeite("pruefen", {"projekt": roh}).status, 200)
+                projekt_aus_datei(roh)
                 antwort = dienst.bearbeite("rechnen", {"projekt": roh})
                 self.assertEqual(antwort.status, 200)
                 unfertige = antwort.daten["unfertige"]
@@ -631,9 +630,8 @@ class TestMaterialsperre(unittest.TestCase):
         """Ohne Sorte keine Kennwerte -- das Material liesse sich nicht einmal zeigen."""
         roh = Projekt.beispiel().als_dict()
         roh["materialien"][0]["sorte"] = "C31/37"
-        antwort = dienst.bearbeite("pruefen", {"projekt": roh})
-        self.assertEqual(antwort.status, 400)
-        self.assertIn("Unbekannte Sorte 'C31/37'", antwort.daten["fehler"])
+        with self.assertRaisesRegex(ProjektFehler, "Unbekannte Sorte 'C31/37'"):
+            projekt_aus_datei(roh)
 
     def test_mehrere_materialien_bekommen_indizierte_symbole(self):
         """Sonst stünden im Bericht zwei gleich aussehende Gleichungen."""

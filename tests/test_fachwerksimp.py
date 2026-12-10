@@ -208,11 +208,16 @@ class TestDienst(unittest.TestCase):
 
     def test_unlesbarer_zustand(self):
         for zustand in ({"verfahren": "simp", "abdruck": "x", "schritt": 1, "dichte": ["a"]},
-                        {"verfahren": "simp", "abdruck": "x", "schritt": 1}, {"abdruck": "x"}, [1, 2]):
+                        {"verfahren": "simp", "abdruck": "x", "schritt": 1}, {"abdruck": "x"}):
             with self.subTest(zustand=zustand):
                 antwort = self.frage(zustand=zustand)
                 self.assertEqual(antwort.status, 400)
                 self.assertIn("Der Zustand der Suche ist nicht lesbar.", str(antwort.daten))
+        # Kein Objekt: das sagt schon die Unterschrift der Anfrage.
+        antwort = self.frage(zustand=[1, 2])
+        self.assertEqual((antwort.status, antwort.daten["fehler"]),
+                         (400, "In der Anfrage «fachwerk_suchen» muss «zustand» ein Objekt sein, "
+                               "nicht [1, 2]."))
 
 
 class TestVerfahren(unittest.TestCase):

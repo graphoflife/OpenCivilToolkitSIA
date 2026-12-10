@@ -13,6 +13,7 @@ from opencivil.projekt import (
     BAUTEILE, BalkensystemEintrag, KnotenlastEintrag, Projekt, ProjektFehler, StablastEintrag,
 )
 from opencivil.projekt.aufbau.balkensystem import modell_von
+from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.web import api, dienst
 from tests.traeger import traeger
 from tests.unfertig import meldung
@@ -138,7 +139,7 @@ class TestBeschreibung(unittest.TestCase):
     def test_eine_datei_nur_mit_systemen_ist_ein_projekt(self):
         self.assertIn("balkensysteme", [art.liste for art in BAUTEILE])
         roh = {"balkensysteme": [einfeldtraeger("r1", "T", "").als_dict()]}
-        self.assertEqual(len(dienst.pruefen({"projekt": roh})["projekt"]["balkensysteme"]), 1)
+        self.assertEqual(len(projekt_aus_datei(roh).balkensysteme), 1)
 
 
 class TestGleicheFallnamen(unittest.TestCase):

@@ -1,5 +1,5 @@
 ---
-erzeugt: c5bb13bba928
+erzeugt: 8a57828229b3
 art: modul
 tags: [modul]
 ---
@@ -162,6 +162,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.spannungsanalyse.analysen]]
+- [[opencivil.web.anfrage]]
 - [[opencivil.web.api]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]

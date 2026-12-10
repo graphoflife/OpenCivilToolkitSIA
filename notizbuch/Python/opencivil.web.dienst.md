@@ -1,5 +1,5 @@
 ---
-erzeugt: d5b279017dc0
+erzeugt: 3274d73a5482
 art: modul
 tags: [modul]
 ---
@@ -38,14 +38,6 @@ print(antwort.status, antwort.daten["werte"])
 
 ## Inhalt
 
-### DienstFehler
-
-```python
-class DienstFehler(Exception)
-```
-
-Fehler mit vorgegebenem Status, etwa fuer eine unbekannte Anfrage.
-
 ### Antwort
 
 ```python
@@ -65,13 +57,14 @@ Was der Dienst zurueckgibt: Nutzlast plus Status nach HTTP-Art.
 def ist_fehler(self) -> bool
 ```
 
-### _projekt
+### anfrage
 
 ```python
-def _projekt(rumpf: Mapping[str, Any]) -> Projekt
+def anfrage(funktion) -> Anfrage
 ```
 
-Baut das Projekt aus dem Anfragerumpf.
+Macht `funktion` zu einer Anfrage des Dienstes, unter ihrem Namen: ihre
+Parameter sind die Felder des Rumpfs ([[opencivil.web.anfrage#Anfrage|Anfrage]]).
 
 ### _aufbauen
 
@@ -84,7 +77,8 @@ Der Aufbau einer Anfrage, mit dem Gedaechtnis fuer die Befunde beim Bauen ([[ope
 ### katalog
 
 ```python
-def katalog(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def katalog() -> Dict[str, Any]
 ```
 
 Normsorten, Kennwertvorlagen und Einheiten – alles, was fest steht.
@@ -92,25 +86,18 @@ Normsorten, Kennwertvorlagen und Einheiten – alles, was fest steht.
 ### beispiel
 
 ```python
-def beispiel(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def beispiel() -> Dict[str, Any]
 ```
 
 Die Mappe, mit der eine leere Oberflaeche startet: das Beispielprojekt
 mit den Sandboxen, mit der Datenfassung von heute.
 
-### pruefen
-
-```python
-def pruefen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
-```
-
-Prueft ein Projekt, wie es in einer Mappe von heute steht, und gibt es
-aufgeraeumt zurueck ([[opencivil.projekt.mappe#projekt_aus_datei|projekt_aus_datei]]).
-
 ### mappe_oeffnen
 
 ```python
-def mappe_oeffnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def mappe_oeffnen(mappe: Any, frisch: bool=False) -> Dict[str, Any]
 ```
 
 Eine Mappe, wie die Oberflaeche sie zeigt – die Projekte, die sie im
@@ -124,7 +111,8 @@ von heute zurueck, und `angepasst` sagt, was dabei angepasst ist
 ### sandbox_zuruecksetzen
 
 ```python
-def sandbox_zuruecksetzen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def sandbox_zuruecksetzen(projekt: Projekt, liste: str) -> Dict[str, Any]
 ```
 
 ↺ an der Sandbox einer App: `{projekt, liste}` hinein, die frische
@@ -134,7 +122,8 @@ Sandbox hinaus – mit ihrer Kennung, an ihrem Platz
 ### sandboxbeispiele
 
 ```python
-def sandboxbeispiele(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def sandboxbeispiele(liste: str) -> Dict[str, Any]
 ```
 
 Die Beispiele der Sandbox einer App: `{liste}` hinein, je Beispiel
@@ -144,7 +133,8 @@ Titel, Beschreibung und die Apps, deren Sandbox es mit fuellt, hinaus
 ### sandboxbeispiel_laden
 
 ```python
-def sandboxbeispiel_laden(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def sandboxbeispiel_laden(projekt: Projekt, liste: str, titel: str) -> Dict[str, Any]
 ```
 
 Ein Beispiel in die Sandbox: `{projekt, liste, titel}` hinein; je App
@@ -154,7 +144,8 @@ die vergebenen Nummern hinaus ([[opencivil.projekt.beispielsammlung#laden|laden]
 ### rechnen
 
 ```python
-def rechnen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def rechnen(projekt: Projekt, ziele: Sequence[str]=()) -> Dict[str, Any]
 ```
 
 Rechnet ein Projekt durch.
@@ -224,7 +215,8 @@ zusammen, und dem fehlte dann die Herleitung.
 ### bericht
 
 ```python
-def bericht(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def bericht(projekt: Projekt, nur: str='') -> Dict[str, Any]
 ```
 
 Baut den Bericht als LaTeX-Dokument und als Markdown, beide als
@@ -250,7 +242,8 @@ Macht aus einem Projektnamen einen brauchbaren Dateinamen.
 ### bewehrung_suchen
 
 ```python
-def bewehrung_suchen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def bewehrung_suchen(projekt: Projekt, kennung: str) -> Dict[str, Any]
 ```
 
 Sucht zu einer Platte die kleinste Bewehrung und gibt sie zurueck – mit
@@ -271,7 +264,8 @@ zweite ohnehin nie.
 ### verweise
 
 ```python
-def verweise(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def verweise(projekt: Projekt, kennung: str) -> Dict[str, Any]
 ```
 
 Wer auf einen Eintrag zeigt: `{projekt, kennung}` hinein, die Bauteile
@@ -282,7 +276,8 @@ eine eigene Liste dort kannte den Buegelstahl nicht.
 ### fallname
 
 ```python
-def fallname(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def fallname(projekt: Projekt, kennung: str, pfad: str, index: int, name: str) -> Dict[str, Any]
 ```
 
 Ob ein Fall so heissen darf: `{projekt, kennung, pfad, index, name}`
@@ -295,7 +290,8 @@ uebernimmt; die Regel ist dieselbe wie vor dem Rechnen
 ### eintrag_pruefen
 
 ```python
-def eintrag_pruefen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def eintrag_pruefen(projekt: Projekt, eintrag: dict) -> Dict[str, Any]
 ```
 
 Was sich an einem Bauteil widerspräche, wenn ein Feld es so änderte:
@@ -320,7 +316,8 @@ Womit sich `eintrag` widerspricht – leer, wenn nichts, auch wenn ihm nur etwas
 ### geometrie
 
 ```python
-def geometrie(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def geometrie(projekt: Projekt, kennung: str) -> Dict[str, Any]
 ```
 
 Was das Zeichenfenster einer Querschnittsanalyse zeigt – ohne Nachweise.
@@ -332,7 +329,8 @@ Schnell genug fuer jede Aenderung: gerechnet wird nur Geometrie.
 ### analysediagramme
 
 ```python
-def analysediagramme(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def analysediagramme(projekt: Projekt, kennung: str, schnitt: Optional[dict]=None) -> Dict[str, Any]
 ```
 
 Die Diagramme einer Querschnittsanalyse – erst, wenn jemand sie sehen will.
@@ -350,7 +348,8 @@ kommen aus [[opencivil.web.dienst#Konstanten|DIAGRAMME]], solange Abdruck und Sc
 ### zeichnung
 
 ```python
-def zeichnung(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def zeichnung(projekt: Projekt, kennung: str, fall: str='') -> Dict[str, Any]
 ```
 
 Was ein Zeichenfenster nach jeder Aenderung unter seine Teile legt: die
@@ -377,7 +376,7 @@ Bild sagt dann, warum.
 ### _balkensystem
 
 ```python
-def _balkensystem(projekt: Projekt, rumpf: Mapping[str, Any]) -> MitStaeben
+def _balkensystem(projekt: Projekt, kennung: str) -> MitStaeben
 ```
 
 Ein Balkensystem, eben oder im Raum – beide bedienen dieselben Anfragen.
@@ -385,7 +384,8 @@ Ein Balkensystem, eben oder im Raum – beide bedienen dieselben Anfragen.
 ### fachwerk_suchen
 
 ```python
-def fachwerk_suchen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def fachwerk_suchen(projekt: Projekt, kennung: str, zustand: Optional[dict]=None, abschliessen: bool=False) -> Dict[str, Any]
 ```
 
 Eine Runde der Suche nach einem Fachwerk ([[opencivil.web.fachwerkdaten#suchen|fachwerkdaten.suchen]]):
@@ -399,7 +399,7 @@ liest das Verfahren SIMP sein Fachwerk aus der Form, wie sie ist.
 ### _fachwerkmodell
 
 ```python
-def _fachwerkmodell(projekt: Projekt, rumpf: Mapping[str, Any]) -> FachwerkmodellEintrag
+def _fachwerkmodell(projekt: Projekt, kennung: str) -> FachwerkmodellEintrag
 ```
 
 Das Fachwerkmodell, das `kennung` nennt – sonst ist die Anfrage falsch.
@@ -407,7 +407,8 @@ Das Fachwerkmodell, das `kennung` nennt – sonst ist die Anfrage falsch.
 ### balkensystem_bearbeiten
 
 ```python
-def balkensystem_bearbeiten(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def balkensystem_bearbeiten(projekt: Projekt, kennung: str, aktion: str, linie: str='', stelle: Optional[float]=None, anteil: Optional[float]=None, punkt: Optional[Sequence[float]]=None, linien: Sequence[str]=()) -> Dict[str, Any]
 ```
 
 Teilt eine Linie oder kehrt Linien um – im Kern, weil dabei Lastwerte
@@ -425,7 +426,7 @@ der auf die Linie gelotet wird.
 ### _vorlagenwahl
 
 ```python
-def _vorlagenwahl(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+def _vorlagenwahl(wahl: Mapping[str, Any]) -> Dict[str, Any]
 ```
 
 Was die Oberflaeche zu einer Vorlage eingestellt hat: die Masse – auch
@@ -434,7 +435,8 @@ Ueberdeckung, Lagen und Buegel – und die zwei Schalter.
 ### vorlage
 
 ```python
-def vorlage(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def vorlage(wahl: dict) -> Dict[str, Any]
 ```
 
 Die Teile einer Vorlage zu den eingestellten Massen – fuer die Skizze,
@@ -471,7 +473,8 @@ einem Knoten.
 ### vorlage_einsetzen
 
 ```python
-def vorlage_einsetzen(rumpf: Mapping[str, Any]) -> Dict[str, Any]
+@anfrage
+def vorlage_einsetzen(projekt: Projekt, kennung: str, wahl: dict, ursprung: Sequence[float]=(0.0, 0.0), material: str='', stahl: str='') -> Dict[str, Any]
 ```
 
 Setzt eine Vorlage in eine Querschnittsanalyse ein, mit dem Baukasten
@@ -517,8 +520,8 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - `OHNE_HERLEITUNG = speicher.Ergebnisspeicher(plaetze=4)` – Und fuer die Loesung eines Bauteils ohne Herleitung ([[opencivil.web.dienst#_bauteil_rechnen|_bauteil_rechnen]]): Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach demselben Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige Plaetze – gefragt wird nach dem, das gerade offen ist.
 - `DIAGRAMME = speicher.Ergebnisspeicher()` – Und fuer die Diagramme einer Querschnittsanalyse, unter ihrem Abdruck und dem Schnitt ([[opencivil.web.dienst#analysediagramme|analysediagramme]]). Die Oberflaeche fragt nach jeder Aenderung am Projekt neu, gleich wo; ob sich fuer diese Analyse etwas geaendert hat, entscheidet erst der Abdruck hier.
 - `BEFUNDE = speicher.Ergebnisspeicher()` – Und fuer den Befund eines Balkensystems, den eine Querschnittsanalyse schon beim Bauen liest, unter dem Abdruck des Systems ([[opencivil.web.dienst#_aufbauen|_aufbauen]]).
+- `ANFRAGEN = {}` – Name der Anfrage -> Anfrage. Diese Namen sind der ganze Vertrag zwischen Oberflaeche und Kern; beide Huellen reichen sie unveraendert durch.
 - `BLECHMASSE = ('h', 'rippen', 'h_p', 'b_s', 'b_o', 'b_u', 'A_p')` – Was die Skizze einer Blechverbunddecke von ihrer Wahl liest: ihre Masse.
-- `ANFRAGEN = {'katalog': katalog, 'beispiel': beispiel, 'pruefen': pruefen, 'mappe…` – Name der Anfrage -> Funktion. Diese Namen sind der ganze Vertrag zwischen Oberflaeche und Kern; beide Huellen reichen sie unveraendert durch.
 
 ## Braucht
 
@@ -531,12 +534,12 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.lesen]]
-- [[opencivil.projekt.mappe]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.querschnitt.widerstandsflaeche]]
 - [[opencivil.stahlprofile.lage]]
+- [[opencivil.web.anfrage]]
 - [[opencivil.web.api]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.fachwerkdaten]]

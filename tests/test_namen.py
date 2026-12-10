@@ -16,6 +16,7 @@ import unittest
 from pathlib import Path
 
 from opencivil.projekt import Projekt
+from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.web import dienst
 from tests.unfertig import meldung
 
@@ -95,7 +96,7 @@ class TestNamen(unittest.TestCase):
 
     def test_oeffnen_geht_und_rechnen_meldet(self):
         roh = mit_zwei("Tragsicherheit der Platte", "Wand A", "Wand A").als_dict()
-        self.assertEqual(dienst.bearbeite("pruefen", {"projekt": roh}).status, 200)
+        projekt_aus_datei(roh)
         gerechnet = dienst.bearbeite("rechnen", {"projekt": roh})
         self.assertEqual(gerechnet.status, 200)
         self.assertIn("«Wand A» ist als Tragsicherheitseinwirkung schon vergeben",
