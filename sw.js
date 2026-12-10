@@ -56,15 +56,15 @@ const VORRAT = {
     "web/js/ablage.js?v=0f46d913d5f6",
     "web/js/achsen.js?v=a5f20b4e355b",
     "web/js/aktualisierung.js?v=3b107c9492f3",
-    "web/js/api.js?v=eb153d5a2e7e",
-    "web/js/app.js?v=6c30a6f2be4f",
+    "web/js/api.js?v=16423e05e1dd",
+    "web/js/app.js?v=43a213e8fa7d",
     "web/js/apps.js?v=70918f7e4e46",
     "web/js/arten.js?v=5ccba1073a48",
     "web/js/balkensystem.js?v=a92f760acb7d",
     "web/js/baum.js?v=97b983cbbf34",
     "web/js/bausteine.js?v=32cde034d47d",
     "web/js/beispiele.js?v=241af7a72886",
-    "web/js/bericht.js?v=494ca913fb35",
+    "web/js/bericht.js?v=29d1fd77f25d",
     "web/js/bewehrungssuche.js?v=2fc40d29d3d4",
     "web/js/bo_bild.js?v=35ed1e7d5437",
     "web/js/bo_hang.js?v=636549da5157",
@@ -118,7 +118,7 @@ const VORRAT = {
     "web/js/grundbruch.js?v=ef5d75c718ef",
     "web/js/haftung.js?v=83ea6ba9aad2",
     "web/js/kapitel.js?v=6a5334edfc19",
-    "web/js/kern.js?v=68a4e9aaa723",
+    "web/js/kern.js?v=1ba987699356",
     "web/js/kern_arbeiter.js?v=ee8603262c6b",
     "web/js/konsole.js?v=25434f6b739d",
     "web/js/kopierleiste.js?v=2af7c8ead463",
@@ -174,7 +174,7 @@ const VORRAT = {
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=18e9ba36c97e",
     "web/kern/notizbuch.json?v=829b328e32b3",
-    "web/kern/quellen.json?v=55de8bb57d0b"
+    "web/kern/quellen.json?v=b8e4bca7720b"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

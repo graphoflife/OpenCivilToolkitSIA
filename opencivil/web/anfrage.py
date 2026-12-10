@@ -35,10 +35,15 @@ from opencivil.projekt import Projekt
 
 
 class DienstFehler(Exception):
-    """Fehler mit vorgegebenem Status, etwa fuer eine unbekannte Anfrage."""
+    """
+    Fehler mit vorgegebenem Status, etwa fuer eine unbekannte Anfrage.
+    ``daten`` traegt die Antwort neben der Meldung, wo die Seite mehr wissen
+    muss als den Satz: welche Ziele ein Teillauf nicht kennt (``unbekannt``).
+    """
 
-    def __init__(self, status: int, meldung: str) -> None:
+    def __init__(self, status: int, meldung: str, **daten: Any) -> None:
         self.status = status
+        self.daten = daten
         super().__init__(meldung)
 
 

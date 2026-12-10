@@ -23,11 +23,17 @@
  * eine Nummer, und die Antwort mit derselben Nummer löst ihr Versprechen ein.
  */
 
+/**
+ * Ein Fehler des Kerns: seine Meldung, die Stapelspur und `daten`, die ganze
+ * Antwort -- dort steht, was die Seite mehr wissen muss als den Satz, etwa
+ * welche Ziele ein Teillauf nicht kennt (`unbekannt`; `DienstFehler` im Kern).
+ */
 export class KernFehler extends Error {
-  constructor(meldung, spur = '') {
+  constructor(meldung, spur = '', daten = {}) {
     super(meldung);
     this.name = 'KernFehler';
     this.spur = spur;
+    this.daten = daten;
   }
 }
 
@@ -95,7 +101,7 @@ export function kernStarten(fortschritt = () => {}, { modul = 'opencivil.web.die
     }
     if (umschlag.status >= 400) {
       anfrage.ablehnen(new KernFehler(
-        umschlag.daten.fehler || `Fehler ${umschlag.status}`, umschlag.daten.spur));
+        umschlag.daten.fehler || `Fehler ${umschlag.status}`, umschlag.daten.spur, umschlag.daten));
     } else {
       anfrage.aufloesen(umschlag.daten);
     }

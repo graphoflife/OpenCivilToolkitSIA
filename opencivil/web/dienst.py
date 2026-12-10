@@ -191,7 +191,10 @@ def rechnen(projekt: Projekt, ziele: Sequence[str] = ()) -> Dict[str, Any]:
     if ziele:
         unbekannt = [z for z in ziele if aufbau.werk.definition(z) is None]
         if unbekannt:
-            raise DienstFehler(400, f"Unbekannte Ziele: {', '.join(unbekannt)}")
+            # Welche, sagt die Antwort auch als Liste: daran erkennt die Seite
+            # einen geloeschten Fall (``teillauf`` in app.js).
+            raise DienstFehler(400, f"Unbekannte Ziele: {', '.join(unbekannt)}",
+                               unbekannt=unbekannt)
         # Rueckverfolgung: genau diese Ziele, ohne Zwischenspeicher. Ein
         # Teillauf darf den Speicher weder fuellen noch benutzen -- er rechnet
         # absichtlich nicht alles, und ein halbes Ergebnis als ganzes
@@ -787,7 +790,7 @@ def bearbeite(name: str, rumpf: Mapping[str, Any] | None = None) -> Antwort:
     try:
         return Antwort(funktion(rumpf or {}))
     except DienstFehler as exc:
-        return _fehler(exc.status, str(exc))
+        return _fehler(exc.status, str(exc), **exc.daten)
     except (ProjektFehler, RechenwerkFehler) as exc:
         # Erwartbare Bedienfehler -- ohne Stapelspur, dafuer mit klarer Meldung.
         return _fehler(400, str(exc))
@@ -795,8 +798,8 @@ def bearbeite(name: str, rumpf: Mapping[str, Any] | None = None) -> Antwort:
         return _fehler(500, f"{type(exc).__name__}: {exc}", traceback.format_exc())
 
 
-def _fehler(status: int, meldung: str, spur: str = "") -> Antwort:
-    return Antwort(fehlerdaten(meldung, spur), status)
+def _fehler(status: int, meldung: str, spur: str = "", **daten: Any) -> Antwort:
+    return Antwort(fehlerdaten(meldung, spur, **daten), status)
 
 
 def bearbeite_json(name: str, rumpf_json: str = "{}") -> str:

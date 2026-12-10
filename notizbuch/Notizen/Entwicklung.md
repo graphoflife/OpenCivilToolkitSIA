@@ -178,6 +178,19 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     in der Seite gebraucht.
   - Nach einem Fehler des Kerns zeichnet die Seite die Kacheln neu; vorher
     blieben die alten stehen.
+- **1.10 Ein Fehler beim verfolgten Nachweis steht da.**
+  - Vorher endete die Verfolgung – das Auge in der Zusammenfassung – bei
+    jedem Fehler still, als wäre der Fall gelöscht. Es stand wieder die
+    ganze Herleitung da, ohne ein Wort.
+  - Jetzt nennt der Kern ein Ziel, das es nicht mehr gibt, auch als Liste
+    (`unbekannt` neben der Meldung). Nur dann endet die Verfolgung still,
+    etwa nachdem der Lastfall «Feld» gelöscht ist.
+  - Bei jedem anderen Fehler bleibt sie. Die Herleitung zeigt dann gelb
+    «Nicht gerechnet: …», darüber den Namen des Nachweises und den Knopf
+    «ganze Herleitung».
+  - Dafür trägt ein Fehler des Kerns neben Meldung und Spur, was die
+    Antwort dazu sagt: `DienstFehler(…, unbekannt=…)` im Kern,
+    `KernFehler.daten` in der Seite.
 
 ---
 

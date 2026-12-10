@@ -1,5 +1,5 @@
 ---
-erzeugt: 110c3481c64c
+erzeugt: 9c0814116af7
 art: modul
 tags: [modul]
 ---
@@ -37,6 +37,8 @@ class DienstFehler(Exception)
 ```
 
 Fehler mit vorgegebenem Status, etwa fuer eine unbekannte Anfrage.
+`daten` traegt die Antwort neben der Meldung, wo die Seite mehr wissen
+muss als den Satz: welche Ziele ein Teillauf nicht kennt (`unbekannt`).
 
 ### Art
 

@@ -57,9 +57,12 @@ def nach_json(daten: Any) -> str:
     return json.dumps(endlich(daten), ensure_ascii=False, allow_nan=False)
 
 
-def fehlerdaten(meldung: str, spur: str = "") -> Dict[str, str]:
-    """Was eine Anfrage zurueckgibt, die nicht gelang -- an jedem Dienst dieselbe Form."""
-    return {"fehler": meldung, "spur": spur}
+def fehlerdaten(meldung: str, spur: str = "", **daten: Any) -> Dict[str, Any]:
+    """
+    Was eine Anfrage zurueckgibt, die nicht gelang -- an jedem Dienst dieselbe
+    Form, ``daten`` daneben (:class:`~opencivil.web.anfrage.DienstFehler`).
+    """
+    return {"fehler": meldung, "spur": spur, **daten}
 
 
 def umschlag(status: int, daten: Any) -> str:

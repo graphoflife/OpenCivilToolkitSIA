@@ -50,7 +50,9 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 1.9 Bauweise der Querschnittsanalyse: eine Tafel je Bauweise, gegen den
       Kern geprüft; ohne Bauweise steht grau, warum (2026-12-10; statt
       `kapitel` in der Antwort)
-- [ ] 1.10 `teillauf`: ein Fehler ist nicht immer «Fall gelöscht»
+- [x] 1.10 `teillauf`: ein Fehler ist nicht immer «Fall gelöscht» (2026-12-10;
+      der Kern nennt unbekannte Ziele als Liste, jeder andere Fehler steht
+      in der Herleitung)
 - [ ] 1.11 Alte Deckenplatten: «Richtungen von Hand» im Übergang 0 → 1
 
 ### Phase 2 – Löschen und Kleines

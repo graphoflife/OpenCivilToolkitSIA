@@ -140,7 +140,7 @@ async function einDurchgang() {
     // Zug an, statt die Tafeln zweimal zu zeichnen.
     const v = zustand.verfolgung;
     const verfolgung = !v ? null
-      : zustand.reiter === 'herleitung' ? await teillauf(v) : { ...v, loesung: null };
+      : zustand.reiter === 'herleitung' ? await teillauf(v) : { ziel: v.ziel, name: v.name, loesung: null };
     // Inzwischen aufgehoben oder ein anderes Auge gewählt: das gilt.
     geliefert = eingabe;
     aendern({
@@ -198,13 +198,18 @@ async function rechnen() {
  * Das Auge in der Zusammenfassung: genau diesen Nachweis mit allem, was er
  * braucht -- als Teillauf *neben* der Gesamtlösung. Zusammenfassung,
  * Diagramme und Bericht bleiben vollständig; nur die Herleitung zeigt ihn.
- * Gibt es das Ziel nicht mehr (Fall gelöscht), endet die Verfolgung still: null.
+ * Kennt der Kern das Ziel nicht mehr (`unbekannt`), ist sein Fall gelöscht:
+ * die Verfolgung endet still, null. Scheitert der Teillauf sonst, bleibt
+ * sie, mit dem Grund (`fehler`), und die Herleitung sagt ihn. Bis
+ * 2026-12-10 endete sie auch dann still, und ohne ein Wort stand wieder die
+ * ganze Herleitung da.
  */
 async function teillauf({ ziel, name }) {
   try {
     return { ziel, name, loesung: await api.rechnen(zustand.projekt, [ziel]) };
-  } catch {
-    return null;
+  } catch (fehler) {
+    if (fehler.daten?.unbekannt?.includes(ziel)) return null;
+    return { ziel, name, loesung: null, fehler: fehler.message };
   }
 }
 

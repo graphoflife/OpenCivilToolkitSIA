@@ -253,7 +253,12 @@ function nurAbschnitt(bloecke, raum) {
  */
 function herleitung(gesamt) {
   const verfolgung = zustand.verfolgung;
-  // Gewählt, aber noch nicht (neu) gerechnet -- siehe `verfolgen` in app.js.
+  // Gewählt, aber noch nicht (neu) gerechnet -- siehe `verfolgen` in app.js --
+  // oder gescheitert: dann mit dem Grund.
+  if (verfolgung?.fehler) {
+    return stapel([verfolgungskopf(verfolgung), el('div.hinweis.hinweis-warnung', {}, [
+      el('b', { text: 'Nicht gerechnet: ' }), verfolgung.fehler])]);
+  }
   if (verfolgung && !verfolgung.loesung) return leerzustand('rechnet …', verfolgung.name);
   const loesung = verfolgung?.loesung || gesamt;
   if (!loesung.protokoll?.length) {
@@ -268,16 +273,7 @@ function herleitung(gesamt) {
   }
 
   return stapel([
-    verfolgung
-      ? el('div.hinweis.hinweis-annahme.verfolgung', {}, [
-        el('b', { text: verfolgung.name }),
-        el('span', { text: ` · ${loesung.reihenfolge.length} Rechenschritte` }),
-        el('button.knopf.knopf-klein', {
-          text: 'ganze Herleitung',
-          on: { click: () => aendern({ verfolgung: null }) },
-        }),
-      ])
-      : null,
+    verfolgung ? verfolgungskopf(verfolgung, loesung.reihenfolge.length) : null,
     ...warnungenDer(loesung, raum, verfolgung).map((w) => el('div.hinweis.hinweis-warnung', {}, [
       el('b', { text: 'Warnung: ' }), w.text,
     ])),
@@ -286,6 +282,21 @@ function herleitung(gesamt) {
       schluessel: `bericht/herleitung/${a.raum || a.titel}`, titel: a.titel,
     }, kapitelkarten(a.bloecke))),
     lueckenPanel(verfolgung ? loesung.fehlende : luecken(loesung, raum)),
+  ]);
+}
+
+/**
+ * Über dem verfolgten Nachweis: sein Name, wie viele Schritte er braucht --
+ * ohne Zahl, wo er nicht gerechnet ist -- und der Weg zur ganzen Herleitung.
+ */
+function verfolgungskopf(verfolgung, schritte) {
+  return el('div.hinweis.hinweis-annahme.verfolgung', {}, [
+    el('b', { text: verfolgung.name }),
+    schritte === undefined ? null : el('span', { text: ` · ${schritte} Rechenschritte` }),
+    el('button.knopf.knopf-klein', {
+      text: 'ganze Herleitung',
+      on: { click: () => aendern({ verfolgung: null }) },
+    }),
   ]);
 }
 

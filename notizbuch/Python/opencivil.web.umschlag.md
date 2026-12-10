@@ -1,5 +1,5 @@
 ---
-erzeugt: e38f299b356e
+erzeugt: 809318aed418
 art: modul
 tags: [modul]
 ---
@@ -58,10 +58,11 @@ sodass der Riegel nur zuschlaegt, wenn wirklich etwas Neues auftaucht.
 ### fehlerdaten
 
 ```python
-def fehlerdaten(meldung: str, spur: str='') -> Dict[str, str]
+def fehlerdaten(meldung: str, spur: str='', **daten: Any) -> Dict[str, Any]
 ```
 
-Was eine Anfrage zurueckgibt, die nicht gelang – an jedem Dienst dieselbe Form.
+Was eine Anfrage zurueckgibt, die nicht gelang – an jedem Dienst dieselbe
+Form, `daten` daneben ([[opencivil.web.anfrage#DienstFehler|DienstFehler]]).
 
 ### umschlag
 

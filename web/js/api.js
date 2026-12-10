@@ -74,7 +74,7 @@ async function ueberHttp(name, rumpf = {}) {
       `Unlesbare Antwort (${antwort.status})`, text.slice(0, 500));
   }
   if (!antwort.ok) {
-    throw new KernFehler(daten.fehler || `Fehler ${antwort.status}`, daten.spur);
+    throw new KernFehler(daten.fehler || `Fehler ${antwort.status}`, daten.spur, daten);
   }
   return daten;
 }

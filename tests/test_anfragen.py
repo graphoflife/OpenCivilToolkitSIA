@@ -98,6 +98,16 @@ class TestRumpf(unittest.TestCase):
         self.assertEqual(self.fehler("rechnen", {"projekt": None}),
                          "Der Anfrage «rechnen» fehlt «projekt».")
 
+    def test_unbekannte_ziele_auch_als_liste(self):
+        """Daran erkennt die Seite einen geloeschten Fall: die Verfolgung endet still."""
+        antwort = dienst.bearbeite("rechnen", {"projekt": Projekt.beispiel().als_dict(),
+                                               "ziele": ["q1.weg", "q9.weg"]})
+        self.assertEqual(antwort.status, 400)
+        self.assertEqual(antwort.daten["fehler"], "Unbekannte Ziele: q1.weg, q9.weg")
+        self.assertEqual(antwort.daten["unbekannt"], ["q1.weg", "q9.weg"])
+        # Andere Fehler tragen nur Meldung und Spur.
+        self.assertEqual(set(dienst.bearbeite("rechnen", {}).daten), {"fehler", "spur"})
+
     def test_aus_python_dasselbe(self):
         """Wer den Dienst in Python fragt, ruft die Anfrage mit einem Rumpf -- gelesen wie jeder."""
         with self.assertRaisesRegex(dienst.DienstFehler, "fehlt «projekt»"):
