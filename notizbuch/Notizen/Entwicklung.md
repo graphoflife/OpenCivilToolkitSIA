@@ -220,6 +220,19 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     für Claude und Update, und zwei Tests für die Zeit vor 1.0. Das Update
     nennt jede Fassung «Fassung 1.2»; ein Ordner «0.0» aus einem Paket von
     vor 1.0 hiesse nun «Fassung 0.0».
+- **2.2 Der Server macht kein PDF mehr.**
+  - Vorher legte der Server einen Bericht, nach dem man ihn fragte, als
+    `.tex` ab und übersetzte ihn zu PDF: im Repo nach `ausgabe/`, im
+    Programm nach «Dokumente/OpenCivil/Berichte». Gefragt hat seit dem
+    Wegfall des Knopfs «Bericht» niemand mehr; die Seite stellt die Anfrage
+    nicht.
+  - Weg sind `bericht_mit_pdf`, sein Weg im Server und im Programm, der
+    Ordner «Berichte», zwei Tests und der Satz dazu in der Anleitung zur
+    Installation. Der Kopf des Servers nennt nicht mehr zwei Gründe für
+    ihn, sondern den einen, der bleibt.
+  - Die Anfrage «bericht» bleibt: über sie holt der Zugang für Claude den
+    Bericht. Ebenso `ergebnis.latex(…, pdf=True)` in Python, das selbst
+    übersetzt.
 
 ---
 

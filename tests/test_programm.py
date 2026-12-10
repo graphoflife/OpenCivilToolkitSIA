@@ -10,13 +10,11 @@ Programm eines öffnete, fängt der Test den Aufruf ab.
 import json
 import os
 import signal
-import stat
 import subprocess
 import sys
 import tempfile
 import threading
 import time
-import types
 import unittest
 import urllib.error
 import urllib.request
@@ -28,7 +26,6 @@ from opencivil.programm.anwesenheit import Anwesenheit
 from opencivil.programm.arbeitsstand import Arbeitsstand
 from opencivil.programm.einrichtung import Einrichtung
 from opencivil.programm.menue import MENUEDATEI, LinuxMenue
-from opencivil.projekt import Projekt
 from opencivil.projekt.datei import als_text
 from opencivil.projekt.datenfassung import DATENFASSUNG
 
@@ -356,18 +353,6 @@ class TestProgramm(unittest.TestCase):
                          (200, {"abgelegt": True}))
         self.assertEqual(fragen(self.adresse + "programm/arbeitsstand"),
                          (200, {"roh": als_text(mappe)}))
-
-    def test_ein_bericht_kommt_in_die_dokumente(self):
-        """Nicht in den Ordner des Programms: den ersetzt ein Update."""
-        ohne_tex = types.SimpleNamespace(hat_pdf=False, pdf_pfad=None, maschine="",
-                                         meldung="Kein TeX im Test.")
-        with mock.patch("opencivil.web.server.uebersetze", return_value=ohne_tex):
-            status, antwort = fragen(self.adresse + "api/bericht",
-                                     {"projekt": Projekt.beispiel().als_dict()})
-        self.assertEqual(status, 200)
-        abgelegt = Path(antwort["tex_pfad"])
-        self.assertEqual(abgelegt.parent, self.ordner / "Dokumente" / starter.BERICHTE)
-        self.assertEqual(abgelegt.read_text(encoding="utf-8"), antwort["tex"])
 
     def test_aus_dem_quellcode_richtet_es_nichts_ein_und_holt_nichts(self):
         self.assertIsNone(self.programm.einrichtung)

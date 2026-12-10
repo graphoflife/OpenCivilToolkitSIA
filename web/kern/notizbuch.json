@@ -11311,7 +11311,6 @@
       "stichworte": [
         "Programm",
         "Programm.steckbrief",
-        "Programm.bericht",
         "Programm.hier",
         "Programm.weg",
         "Programm.neues_fenster",
@@ -14711,7 +14710,6 @@
       "art": "modul",
       "kurz": "Schlanker HTTP-Server fuer die Oberflaeche.",
       "stichworte": [
-        "bericht_mit_pdf",
         "aufloesen",
         "abgewiesen",
         "_hostname",

@@ -59,7 +59,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 ### Phase 2 – Löschen und Kleines
 
 - [x] 2.1 «Noch keine Fassung» löschen (`OHNE_NUMMER`, `ordnername`) (2026-12-10)
-- [ ] 2.2 Den PDF-Weg des Servers entfernen
+- [x] 2.2 Den PDF-Weg des Servers entfernen (2026-12-10)
 - [ ] 2.3 `_form` aus `_feldtyp` ableiten
 - [ ] 2.4 Kleineres aus Fassung 1.0:
   - [ ] `datei.schreiben`
@@ -1567,9 +1567,10 @@ Kräften je Geschoss und Wand, ohne Verbindung ins Balkensystem.
       (Kap. 8.4) – gerechnet wird bis zur untersten Schicht, und unter der
       Tabelle steht, wie viel J dort noch ist. Liegen darunter weichere
       Schichten, mahnt das Buch zur Vorsicht.
-- [ ] Der Dienst «bericht» und das PDF des lokalen Servers haben seit dem
+- [x] Der Dienst «bericht» und das PDF des lokalen Servers haben seit dem
       Wegfall des Knopfs «Bericht» keinen Weg mehr aus der Oberfläche.
-      Entfernen, oder wieder erreichbar machen.
+      Entfernen, oder wieder erreichbar machen. (2026-12-10: das PDF ist
+      weg, nach Wahl des Benutzers; den Dienst braucht der Zugang für Claude.)
 - [ ] Obsidian: einmal im Tresor prüfen, ob Seiten mit Punkt im Namen
       (`opencivil.core.protokoll`) sauber verlinken. Sonst die Namen ohne
       Punkt schreiben.

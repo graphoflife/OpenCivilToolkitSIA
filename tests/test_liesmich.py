@@ -76,9 +76,7 @@ class TestAnleitung(unittest.TestCase):
                     self.assertIn(wie_geschrieben(pfad), self.text(art.abschnitt))
             with self.subTest(system=art.titel, protokoll=protokoll):
                 self.assertIn(wie_geschrieben(protokoll), gemeinsam)
-        for name in (f"{pfade.NAME}/{arbeitsstand.DATEINAME}", f"{pfade.NAME}/{starter.BERICHTE}"):
-            with self.subTest(name=name):
-                self.assertIn(name, gemeinsam)
+        self.assertIn(f"{pfade.NAME}/{arbeitsstand.DATEINAME}", gemeinsam)
 
     def test_jedes_liesmich_wird_text(self):
         for art in systempaket.SYSTEME.values():

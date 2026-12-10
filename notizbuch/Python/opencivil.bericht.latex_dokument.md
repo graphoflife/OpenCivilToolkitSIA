@@ -1,5 +1,5 @@
 ---
-erzeugt: c7f710037948
+erzeugt: 142150870e15
 art: modul
 tags: [modul]
 ---
@@ -154,4 +154,3 @@ dessen das von KaTeX miterzeugte MathML in die Zwischenablage.
 
 - [[opencivil.ergebnis]]
 - [[opencivil.web.dienst]]
-- [[opencivil.web.server]]

@@ -8,8 +8,8 @@ VERANTWORTUNG:
 und endet, wenn keines mehr offen ist
 (:mod:`opencivil.programm.anwesenheit`). Den Arbeitsstand legt die Seite
 ueber ihn auf die Platte (:mod:`opencivil.programm.arbeitsstand`), in den
-Ordner des Benutzers fuer seine Dokumente (:func:`pfade.dokumente`) --
-dorthin auch einen Bericht mit PDF, nicht ins Programm. Aus seinem Paket
+Ordner des Benutzers fuer seine Dokumente (:func:`pfade.dokumente`), nicht
+ins Programm. Aus seinem Paket
 traegt es sich auf Wunsch ins Menue und in Claude Desktop ein
 (:mod:`opencivil.programm.einrichtung`) und holt neue Fassungen
 (:mod:`opencivil.programm.aktualisieren`).
@@ -63,11 +63,8 @@ from opencivil.programm.einrichtung import Einrichtung
 from opencivil.programm.paketordner import CODE, PYODIDE, PYODIDE_ADRESSE, START, paket
 from opencivil.programm.sperre import sperren
 from opencivil.web.dienst import Antwort
-from opencivil.web.server import bericht_mit_pdf, binden
+from opencivil.web.server import binden
 from opencivil.web.umschlag import fehlerdaten
-
-#: Der Ordner fuer Berichte mit PDF, in den Dokumenten des Benutzers.
-BERICHTE = "Berichte"
 
 #: Der Port des Programms -- 262 wie die SIA 262.
 PORT = 8262
@@ -129,7 +126,6 @@ class Programm:
             ("POST", "/programm/fenster"): self.neues_fenster,
             ("GET", "/programm/arbeitsstand"): self.arbeitsstand.lesen,
             ("POST", "/programm/arbeitsstand"): self.arbeitsstand.ablegen,
-            ("POST", "/api/bericht"): self.bericht,
         }
         for weg, teil in (("einrichtung", einrichtung), ("aktualisierung", aktualisierung)):
             wege[("GET", f"/programm/{weg}")] = teil.zeigen if teil else _ohne_paket
@@ -144,10 +140,6 @@ class Programm:
     def steckbrief(self, _rumpf: Any = None) -> Antwort:
         """Wer hier laeuft, und wo sein Arbeitsstand liegt -- fuer die Seite und einen zweiten Start."""
         return Antwort({"programm": NAME, "arbeitsstand": str(self.arbeitsstand.pfad)})
-
-    def bericht(self, rumpf: Any) -> Antwort:
-        """Ein Bericht mit PDF, in den Dokumenten -- nicht im Ordner des Programms, den ein Update ersetzt."""
-        return bericht_mit_pdf(rumpf, self.dokumente / BERICHTE)
 
     def hier(self, rumpf: Any) -> Antwort:
         """Eine Seite meldet sich: sie ist offen."""

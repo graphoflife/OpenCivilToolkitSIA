@@ -1,5 +1,5 @@
 ---
-erzeugt: de7e619dc39a
+erzeugt: 52dceea8660a
 art: modul
 tags: [modul]
 ---
@@ -15,8 +15,8 @@ tags: [modul]
 und endet, wenn keines mehr offen ist
 ([[opencivil.programm.anwesenheit]]). Den Arbeitsstand legt die Seite
 ueber ihn auf die Platte ([[opencivil.programm.arbeitsstand]]), in den
-Ordner des Benutzers fuer seine Dokumente ([[opencivil.programm.pfade#dokumente|pfade.dokumente]]) –
-dorthin auch einen Bericht mit PDF, nicht ins Programm. Aus seinem Paket
+Ordner des Benutzers fuer seine Dokumente ([[opencivil.programm.pfade#dokumente|pfade.dokumente]]), nicht
+ins Programm. Aus seinem Paket
 traegt es sich auf Wunsch ins Menue und in Claude Desktop ein
 ([[opencivil.programm.einrichtung]]) und holt neue Fassungen
 ([[opencivil.programm.aktualisieren]]).
@@ -79,14 +79,6 @@ def steckbrief(self, _rumpf: Any=None) -> Antwort
 ```
 
 Wer hier laeuft, und wo sein Arbeitsstand liegt – fuer die Seite und einen zweiten Start.
-
-#### Programm.bericht
-
-```python
-def bericht(self, rumpf: Any) -> Antwort
-```
-
-Ein Bericht mit PDF, in den Dokumenten – nicht im Ordner des Programms, den ein Update ersetzt.
 
 #### Programm.hier
 
@@ -161,7 +153,6 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 
 ## Konstanten
 
-- `BERICHTE = 'Berichte'` – Der Ordner fuer Berichte mit PDF, in den Dokumenten des Benutzers.
 - `PORT = 8262` – Der Port des Programms – 262 wie die SIA 262.
 - `ANKLOPFEN_S = 15.0` – So lange klopft ein zweiter Start beim laufenden Programm an, das vielleicht eben erst startet oder gerade endet, in Sekunden.
 - `TAKT_S = 1.0` – Wie oft das Programm nachsieht, ob noch ein Fenster offen ist.

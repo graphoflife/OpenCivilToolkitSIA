@@ -175,27 +175,6 @@ class TestDienstUeberJson(unittest.TestCase):
 class TestServerHuelle(unittest.TestCase):
     """Was der Server über den Dienst hinaus beisteuert."""
 
-    def test_ohne_pdf_bleibt_die_platte_unberuehrt(self):
-        antwort = server.bericht_mit_pdf(
-            {"projekt": Projekt.beispiel().als_dict(), "pdf": False})
-        self.assertIn(r"\documentclass", antwort.daten["tex"])
-        self.assertNotIn("tex_pfad", antwort.daten)
-
-    def test_mit_pdf_wird_das_tex_abgelegt(self):
-        alt = server.AUSGABE_ORDNER
-        try:
-            with tempfile.TemporaryDirectory() as ordner:
-                server.AUSGABE_ORDNER = Path(ordner)
-                antwort = server.bericht_mit_pdf(
-                    {"projekt": Projekt.beispiel().als_dict()})
-                abgelegt = Path(antwort.daten["tex_pfad"])
-                self.assertTrue(abgelegt.is_file())
-                # Auf der Platte steht genau das, was auch der Browser bekäme.
-                self.assertEqual(
-                    abgelegt.read_text(encoding="utf-8"), antwort.daten["tex"])
-        finally:
-            server.AUSGABE_ORDNER = alt
-
     def test_statische_pfade_bleiben_im_projekt(self):
         for pfad in ("/../../etc/passwd", "/daten/projekt.json", "/.git/config",
                      "/gibtesnicht", "/tests/test_dienst.py",

@@ -11,9 +11,11 @@ Fremdpakete aus; das soll auch fuer den Server gelten, damit das ganze Werkzeug
 mit einem blossen ``python3`` laeuft.
 
 WARUM ES IHN NEBEN DER BROWSERFASSUNG NOCH GIBT:
-Zwei Dinge kann nur er. Erstens startet die Oberflaeche sofort, statt erst
-einige Sekunden auf Pyodide zu warten. Zweitens kann er den Bericht mit einer
-richtigen TeX-Maschine zu PDF uebersetzen -- im Browser bleibt es beim ``.tex``.
+Mit ihm startet die Oberflaeche sofort, statt erst einige Sekunden auf
+Pyodide zu warten; und das Programm auf dem eigenen Rechner haengt an ihn,
+was nur dort geht (siehe «Weitere Wege»). Bis 2026-12-10 uebersetzte er auch
+einen Bericht zu PDF -- seit dem Wegfall des Knopfs «Bericht» fragte die
+Oberflaeche nicht mehr danach.
 
 WURZEL DES DOKUMENTBAUMS:
 Ausgeliefert wird vom Projektverzeichnis aus, nicht von ``web/``. Das ist
@@ -32,8 +34,8 @@ Andere Webseiten im selben Browser kommen nicht an ihn heran
 (:func:`abgewiesen`): eine Anfrage unter einem anderen Namen als 127.0.0.1
 oder localhost weist er ab -- sonst gaebe sich eine fremde Seite, deren
 Name auf 127.0.0.1 zeigt, als diese aus --, und ein POST einer anderen
-Seite ebenso: sonst liesse jede Webseite ihn einen Bericht schreiben und
-TeX laufen.
+Seite ebenso: sonst liesse jede Webseite ihn rechnen, und im Programm den
+Arbeitsstand ueberschreiben oder eine Fassung holen.
 
 PORT:
 Ist der gewuenschte Port besetzt, nimmt er den naechsten freien
@@ -68,7 +70,6 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Mapping, Optional, Tuple
 from urllib.parse import unquote, urlparse
 
-from opencivil.bericht.latex_dokument import finde_tex_maschine, uebersetze
 from opencivil.web import dienst
 from opencivil.web.umschlag import nach_json
 
@@ -103,38 +104,6 @@ mimetypes.add_type("application/wasm", ".wasm")
 mimetypes.add_type("font/woff2", ".woff2")
 mimetypes.add_type("text/x-python; charset=utf-8", ".py")
 mimetypes.add_type("text/markdown; charset=utf-8", ".md")
-
-
-# ===========================================================================
-# Was nur der Server kann: PDF
-# ===========================================================================
-
-
-def bericht_mit_pdf(rumpf: dict, ordner: Optional[Path] = None) -> dienst.Antwort:
-    """
-    Der Bericht des Dienstes, zusaetzlich auf die Platte gelegt und uebersetzt
-    -- in ``ordner``, sonst :data:`AUSGABE_ORDNER`.
-
-    Das ``.tex`` stammt unveraendert aus :func:`opencivil.web.dienst.bericht` --
-    hier kommt nur dazu, was ein Browser nicht kann.
-    """
-    pdf = rumpf.get("pdf", True)
-    antwort = dienst.bearbeite("bericht", {k: v for k, v in rumpf.items() if k != "pdf"})
-    if antwort.ist_fehler or not pdf:
-        return antwort
-
-    pfad = ((ordner or AUSGABE_ORDNER) / antwort.daten["dateiname"]).with_suffix(".tex")
-    pfad.parent.mkdir(parents=True, exist_ok=True)
-    pfad.write_text(antwort.daten["tex"], encoding="utf-8")
-
-    ergebnis = uebersetze(pfad)
-    return dienst.Antwort({
-        **antwort.daten,
-        "tex_pfad": str(pfad),
-        "pdf_pfad": str(ergebnis.pdf_pfad) if ergebnis.hat_pdf else "",
-        "maschine": ergebnis.maschine,
-        "meldung": ergebnis.meldung,
-    })
 
 
 # ===========================================================================
@@ -274,8 +243,6 @@ class Handler(BaseHTTPRequestHandler):
         if eigener is not None or not pfad.startswith("/api/"):
             return eigener
         name = pfad[len("/api/"):]
-        if name == "bericht" and self.command == "POST":
-            return bericht_mit_pdf
         # Bei GET ohne Rumpf -- taugt fuer katalog und beispiel.
         return lambda rumpf: dienst.bearbeite(name, rumpf)
 
@@ -398,8 +365,6 @@ def starten(port: int = 8080, adresse: str = "127.0.0.1",
     print(f"OpenCivilToolkitSIA – Oberfläche läuft auf {url}")
     if bereit is not None:
         bereit(url)
-    if finde_tex_maschine() is None:
-        print("Hinweis: keine TeX-Maschine gefunden, der Bericht bleibt beim .tex.")
     print("Beenden mit Strg+C.")
     try:
         server.serve_forever()

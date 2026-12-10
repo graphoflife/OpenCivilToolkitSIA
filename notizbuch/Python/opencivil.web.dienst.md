@@ -1,5 +1,5 @@
 ---
-erzeugt: 3274d73a5482
+erzeugt: 24b0e3d903b8
 art: modul
 tags: [modul]
 ---
@@ -222,9 +222,8 @@ def bericht(projekt: Projekt, nur: str='') -> Dict[str, Any]
 Baut den Bericht als LaTeX-Dokument und als Markdown, beide als
 Zeichenkette.
 
-Geschrieben wird hier nichts. Der Browser macht daraus einen Download, der
-Server legt es zusaetzlich in `ausgabe/` ab und versucht die Uebersetzung
-zu PDF – das `.tex` ist auf beiden Wegen dasselbe.
+Geschrieben wird hier nichts: wohin der Bericht kommt, sagt, wer fragt –
+der Zugang fuer Claude ([[opencivil.mcp.werkzeuge#bericht|opencivil.mcp.werkzeuge.bericht]]).
 
 Mit `nur`, der Kennung eines Bauteils, steht nur dieses darin, mit den
 Materialien ([[opencivil.projekt.projekt#Projekt.nur|nur]]) – auch eine

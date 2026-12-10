@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a0394bc7c7e
+erzeugt: 6ea758a5a679
 art: modul
 tags: [modul]
 ---
@@ -20,9 +20,11 @@ mit einem blossen `python3` laeuft.
 
 ## WARUM ES IHN NEBEN DER BROWSERFASSUNG NOCH GIBT
 
-Zwei Dinge kann nur er. Erstens startet die Oberflaeche sofort, statt erst
-einige Sekunden auf Pyodide zu warten. Zweitens kann er den Bericht mit einer
-richtigen TeX-Maschine zu PDF uebersetzen – im Browser bleibt es beim `.tex`.
+Mit ihm startet die Oberflaeche sofort, statt erst einige Sekunden auf
+Pyodide zu warten; und das Programm auf dem eigenen Rechner haengt an ihn,
+was nur dort geht (siehe «Weitere Wege»). Bis 2026-12-10 uebersetzte er auch
+einen Bericht zu PDF – seit dem Wegfall des Knopfs «Bericht» fragte die
+Oberflaeche nicht mehr danach.
 
 
 ## WURZEL DES DOKUMENTBAUMS
@@ -45,8 +47,8 @@ Andere Webseiten im selben Browser kommen nicht an ihn heran
 ([[opencivil.web.server#abgewiesen|abgewiesen]]): eine Anfrage unter einem anderen Namen als 127.0.0.1
 oder localhost weist er ab – sonst gaebe sich eine fremde Seite, deren
 Name auf 127.0.0.1 zeigt, als diese aus –, und ein POST einer anderen
-Seite ebenso: sonst liesse jede Webseite ihn einen Bericht schreiben und
-TeX laufen.
+Seite ebenso: sonst liesse jede Webseite ihn rechnen, und im Programm den
+Arbeitsstand ueberschreiben oder eine Fassung holen.
 
 
 ## PORT
@@ -75,18 +77,6 @@ python3 -m opencivil.web.server --port 8080
 ```
 
 ## Inhalt
-
-### bericht_mit_pdf
-
-```python
-def bericht_mit_pdf(rumpf: dict, ordner: Optional[Path]=None) -> dienst.Antwort
-```
-
-Der Bericht des Dienstes, zusaetzlich auf die Platte gelegt und uebersetzt
-– in `ordner`, sonst [[opencivil.web.server#Konstanten|AUSGABE_ORDNER]].
-
-Das `.tex` stammt unveraendert aus [[opencivil.web.dienst#bericht|opencivil.web.dienst.bericht]] –
-hier kommt nur dazu, was ein Browser nicht kann.
 
 ### aufloesen
 
@@ -230,7 +220,6 @@ ein anderer sein als `port`.
 
 ## Braucht
 
-- [[opencivil.bericht.latex_dokument]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.umschlag]]
 

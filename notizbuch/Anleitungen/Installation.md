@@ -276,9 +276,6 @@ weiter auf das Programm.
 
 Der Arbeitsstand liegt in «Dokumente/OpenCivil/Arbeitsstand.json», einer
 gewöhnlichen Projektdatei; «Speichern» und «Öffnen» bleiben, wie sie sind.
-Ein Bericht kommt nach «Dokumente/OpenCivil/Berichte» – als PDF, wenn auf dem
-Rechner LaTeX ist (tectonic, latexmk oder pdflatex, etwa aus TeX Live oder
-MiKTeX), sonst als `.tex`.
 
 Aus dem Menü gestartet, schreibt das Programm, was es meldet, in eine Datei:
 unter Linux `~/.local/state/OpenCivil/protokoll.txt`, unter Windows
