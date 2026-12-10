@@ -23,6 +23,7 @@ etwas geändert hat, nicht ob es richtig ist. Aber er lässt nichts durch.
 """
 
 import functools
+import math
 import re
 import sys
 import unittest
@@ -30,6 +31,13 @@ from pathlib import Path
 
 ORDNER = Path(__file__).parent / "schnappschuss"
 WURZEL = Path(__file__).resolve().parents[1]
+
+#: Formeln, deren Zahlen aus Konstanten der Rechnung kommen -- sie muss der
+#: Test nachrechnen (:meth:`TestSchnappschuss.test_jede_formel_rechnet_was_sie_zeigt`).
+AUS_KONSTANTEN = {
+    "Beiwert Φ beim Knicken", "Beiwert Φ beim Kippen", "Beiwert ω der Momentenverteilung",
+    "Hilfswert beim Knicken von Holz", "Feder am Pfahlfuss", "Tiefenfaktor d_c",
+}
 
 #: Feste Breite für den Konsolenbericht.
 #:
@@ -158,6 +166,46 @@ class TestSchnappschuss(unittest.TestCase):
                 continue
             with self.subTest(datei=name):
                 self.assertEqual(nur_katex_in(inhalt), set())
+
+    def test_jede_formel_rechnet_was_sie_zeigt(self):
+        """
+        Jede Formel der beiden Berichte gibt mit ihren Zahlen ihr Ergebnis,
+        nachgerechnet mit dem Formelbaum wie jede Umformung der Kurzform. So
+        fällt auf, wenn eine Vorlage eine andere Zahl zeigt, als die Rechnung
+        nimmt -- 0.2 neben einer geänderten Konstanten --, oder die Rechnung
+        anders rechnet, als ihre Formel sagt: bis 2026-12-10 kam R_mat,d des
+        Pfahls aus den Fasern statt aus A_s·σ_s, und am Wandende war der
+        Schnitt 0.6 mm länger als seine Formel.
+
+        Was der Baum nicht liest -- Summen, Einheiten in der Vorlage,
+        Tabellenwerte --, bleibt aussen vor; die Formeln aus
+        :data:`AUS_KONSTANTEN` müssen darunter sein. Ein unbeschränkter Grad
+        rechnet sich nicht nach: dort wirkt die Einwirkung dem Widerstand
+        entgegen (``Vergleich.grad``). Eine empirische Formel gibt ihr
+        Ergebnis in SI oder in der Einheit, in der es dasteht -- je nachdem,
+        was ihre blanken Zahlen ergeben.
+        """
+        from opencivil.core import formelbaum as fb
+
+        nachgerechnet = set()
+        for name, (_, loesung) in _gerechnet().items():
+            for block in loesung.protokoll.gleichungen():
+                zeile = block.formelzeile
+                if zeile is None or zeile.vorlage is None \
+                        or not math.isfinite(zeile.resultat.groesse.si):
+                    continue
+                try:
+                    ist = fb.rechnen(fb.lesen(zeile))
+                except fb.Unlesbar:
+                    continue
+                soll = zeile.resultat.groesse
+                moeglich = [soll.si, soll.zahl] if zeile.empirisch else [soll.si]
+                with self.subTest(projekt=name, formel=block.titel, vorlage=zeile.vorlage):
+                    self.assertTrue(
+                        any(math.isclose(ist, s, rel_tol=1e-9, abs_tol=1e-12) for s in moeglich),
+                        f"Die Formel gibt {ist!r}, die Zeile zeigt {soll.si!r}.")
+                nachgerechnet.add(block.name)
+        self.assertEqual(AUS_KONSTANTEN - nachgerechnet, set())
 
     def test_der_bericht_ist_unveraendert(self):
         for name, ist in berichte().items():

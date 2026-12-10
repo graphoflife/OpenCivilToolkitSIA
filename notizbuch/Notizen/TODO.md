@@ -86,7 +86,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         Soll er in beiden «erfüllt, ∞» heissen?
 - [x] 3.2 `Lastfallnachweis(Teilnachweis)` für die qa-Nachweise
 - [x] 3.3 Die massgebende Querschnittsklasse einmal
-- [ ] 3.4 Formeln aus ihren Konstanten (Knicken, Kippen, Pfähle)
+- [x] 3.4 Formeln aus ihren Konstanten (Knicken, Kippen, Pfähle)
 - [ ] 3.5 Sprödes Versagen unter Zug: eine Basisklasse
 - [ ] 3.6 Werkstoffe:
   - [ ] Rollen an der Materialart
@@ -103,6 +103,9 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
     `querschnitt/geometrie.py`. Alle drei nach `core/ebene.py`.
 - [ ] 3.13 Stabwerk: eine Herleitung, ein Paket
 - [ ] 3.14 Durchstanzen: `rotation.py`, `_leisten_schreiben` geteilt
+  - Dabei: am Plattenrand und hinter Aussparungen zählt ein Teilstück des
+    Schnitts (1 mm) noch ganz oder gar nicht, je Grenze ±0.5 mm; neben den
+    Ecken ist es seit 3.4 genau.
 - [ ] 3.15 Elemente der Querschnittsanalyse aus einer Tafel
 - [ ] 3.16 `lesen.py` teilen
 
@@ -2039,12 +2042,10 @@ der grosse.
 - [ ] **4c. Still umgedeutet:** eine Last «quer» aus der Palette wird an
       einem Knoten senkrecht (`bs_zeichnung.js` 281); die massgebende Tiefe
       quer fällt ohne Stelle auf den Kopf zurück (`pfahl/quer.py` 318).
-- [ ] **5. Feste Zahlen in den Herleitungen der Pfähle.** 0.42, 4.5,
-      γ_E = 1.5, b' = 3·D und γ_M,a = 1.4 stehen als Text in den Formeln
-      (`steifigkeit.py` 318, 357, 433; `quer.py` 181, 236), obwohl es die
-      Konstanten gibt; die Hilfe in `pfahl.js` wiederholt sie. Wird γ_E eine
-      Eingabe, zeigte die Herleitung 1.5 und rechnete mit etwas anderem.
-      Umbau: Platzhalter oder `fest()`, wie schon in `innen_quer.py`.
+- [ ] **5. Rest: feste Zahlen in der Hilfe der Pfähle.** Die Herleitungen
+      nehmen 0.42, 4.5, γ_E = 1.5, b' = 3·D und γ_M,a = 1.4 seit 2026-12-10
+      aus ihren Konstanten (Punkt 3.4); die Hilfe in `pfahl.js` nennt sie
+      noch selbst. Kommt mit 5.9 aus dem Kern.
 - [ ] **6. Doppelte Bausteine.** Die Schichten des Pfahls zweimal
       (`boden.Profil`, `steifigkeit.Baugrund`), `lagen` zeichengleich in
       `pf_zeichnung.js` und `sz_zeichnung.js`; `lagerSymbol` und

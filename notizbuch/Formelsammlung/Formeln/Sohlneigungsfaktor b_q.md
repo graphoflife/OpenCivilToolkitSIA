@@ -1,5 +1,5 @@
 ---
-erzeugt: 269107909c3f
+erzeugt: 0e0c18729611
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.16"
@@ -10,7 +10,7 @@ normstelle: "Kap. 9.2.16"
 *In der Herleitung: «Sohlneigungsfaktor der seitlichen Auflast»*
 
 $$
-b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}}
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 ## Grössen
@@ -25,7 +25,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0{}^{\circ} \cdot \tan 27.51{}^{\circ}} = 1
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 ## Gebraucht von

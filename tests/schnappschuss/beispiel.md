@@ -2184,7 +2184,7 @@ $$
 **Tiefenfaktor der Kohäsion** *(Kap. 9.2.13)*
 
 $$
-d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 31{}^{\circ} = 1.22
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 31 = 1.22 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Tiefenfaktor der seitlichen Auflast** *(Kap. 9.2.13)*
@@ -2192,8 +2192,8 @@ $$
 $$
 \begin{aligned}
   d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
-  &= 1 + 0.035 \cdot \tan 27.51{}^{\circ} \cdot \left(1 - \sin 27.51{}^{\circ}\right)^{2} \cdot 31{}^{\circ} \\
-  &= 1.16
+  &= 1 + 0.035 \cdot \tan 27.51{}^{\circ} \cdot \left(1 - \sin 27.51{}^{\circ}\right)^{2} \cdot 31 \\
+  &= 1.16 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 \end{aligned}
 $$
 
@@ -2226,13 +2226,13 @@ $$
 **Sohlneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.16)*
 
 $$
-b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0{}^{\circ} \cdot \tan 27.51{}^{\circ}} = 1
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Sohlneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.16)*
 
 $$
-b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0{}^{\circ} \cdot \tan 27.51{}^{\circ}} = 1
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 > **Annahme:** b\_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht tan α; die Tabelle und die Formel für b\_q rechnen mit tan φ.
@@ -4660,13 +4660,13 @@ $$
 **Tiefenfaktor der Kohäsion** *(Kap. 9.2.13)*
 
 $$
-d_c = 1 + 0.007 \cdot \vartheta_t
+d_c = 1 + 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Tiefenfaktor der seitlichen Auflast** *(Kap. 9.2.13)*
 
 $$
-d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t
+d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Geländeneigungsfaktor der Kohäsion** *(Kap. 9.2.15)*
@@ -4690,13 +4690,13 @@ $$
 **Sohlneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.16)*
 
 $$
-b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}}
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Sohlneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.16)*
 
 $$
-b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}}
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Neigung der Last** *(Kap. 9.2.14)*

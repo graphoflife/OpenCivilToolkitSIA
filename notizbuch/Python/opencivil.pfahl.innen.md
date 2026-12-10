@@ -1,5 +1,5 @@
 ---
-erzeugt: 3da45d893fc9
+erzeugt: ba4634f232de
 art: modul
 tags: [modul]
 ---
@@ -158,8 +158,10 @@ def _normalkraft(self, p: Protokoll, werte: Zwischenwerte, q: Querschnitt, werks
 ```
 
 R_mat,d in einer Richtung: die Dehnung aus der Interaktion, die
-Spannungen aus den Gesetzen, die Kraft als Summe – Druck und Zug
-als Beträge.
+Spannungen aus den Gesetzen, die Kraft als Summe über die Flächen,
+wie die Formel sie schreibt – Druck und Zug als Beträge. Bis
+2026-12-10 kam die Kraft aus den Fasern der Interaktion, um ein
+Hunderttausendstel anders als ihre Formel.
 
 #### InnererWiderstand._bemessung
 

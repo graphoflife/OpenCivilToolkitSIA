@@ -1,5 +1,5 @@
 ---
-erzeugt: ad1f0ebb78e8
+erzeugt: ec1d4d469a63
 art: modul
 tags: [modul]
 ---
@@ -196,10 +196,7 @@ def _zweiachsig(self, teile: Dict[str, Tuple[Wert, Wert, Wert]]) -> None
 
 ## Formeln aus diesem Modul
 
-- [[Abminderungsfaktor beim Knicken und Kippen]] · `_Fall._knicken`
 - [[Beiwert μ_d einer Verbundstütze]] · `_Fall._interaktion`
-- [[Beiwert Φ beim Knicken]] · `_Fall._knicken`
-- [[Beiwert ω der Momentenverteilung]] · `_Fall._zweite_ordnung`
 - [[Bemessungssteifigkeit einer Verbundstütze]] · `_Fall._zweite_ordnung`
 - [[Bezogene Schlankheit einer Verbundstütze]] · `_Fall._knicken`
 - [[Biegesteifigkeit einer Verbundstütze für die Schlankheit]] · `_Fall._knicken`

@@ -26,7 +26,7 @@ from __future__ import annotations
 from typing import Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import CM3, MIO_MM4, Groesse, fest
+from opencivil.core.einheiten import CM3, MIO_MM4, Groesse, fest, knapp
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
@@ -48,6 +48,29 @@ from opencivil.stahlprofile.formen import I_PROFIL, RUNDROHR
 
 #: Der Name der Formel, die Knicken und Kippen beide schreiben.
 ABMINDERUNG = "Abminderungsfaktor beim Knicken und Kippen"
+
+
+def protokoll_abminderung(p: Protokoll, phi: Wert, chi: Wert, alpha: Wert, lam: Wert,
+                          lam_0: float, *, wo: str, referenz: str, name: str) -> None:
+    """
+    Φ nach (8), beim Kippen nach (10), und χ daraus -- mit dem λ̄_0, mit dem
+    :func:`~opencivil.stahlbau.stabilitaet.abminderung` rechnet. ``wo`` sagt,
+    worum es geht («um y», «beim Kippen»), ``name`` die Formel von Φ. Bis
+    2026-12-10 stand λ̄_0 in drei Vorlagen als Zahl, im Stahl und im Verbund.
+    """
+    p.formel(phi, rf"0.5 \cdot \left(1 + @alpha \cdot \left(@lam - {knapp(lam_0, 3)}\right)"
+                  r" + @lam^2\right)",
+             {"alpha": alpha, "lam": lam}, titel=f"Beiwert {wo}", referenz=referenz, name=name)
+    p.formel(chi, r"\min\left(1;\ \frac{1}{@Phi + \sqrt{@Phi^2 - @lam^2}}\right)",
+             {"Phi": phi, "lam": lam}, titel=f"Abminderung {wo}", referenz=referenz,
+             name=ABMINDERUNG)
+
+
+def protokoll_omega(p: Protokoll, omega: Wert, psi: Wert, achse: str) -> None:
+    """ω nach 5.1.9.1 -- mit der Untergrenze, mit der :func:`~.stabilitaet.omega` rechnet."""
+    p.formel(omega, rf"\max\left({knapp(st.OMEGA_MIN, 3)};\ 0.6 + 0.4 \cdot @psi\right)",
+             {"psi": psi}, titel=f"Beiwert der Momentenverteilung um {achse}",
+             referenz=st.REFERENZ_OMEGA, name="Beiwert ω der Momentenverteilung")
 
 #: Wie die Klassen rechnen.
 _WIE = {1: "plastisch", 2: "plastisch", 3: "elastisch (5.2.9)", 4: "am wirksamen Querschnitt"}
@@ -299,14 +322,10 @@ class _Herleitung:
             p.annahme("Das Rundrohr gilt als warmgefertigt, Kurve a – nach Vorgabe, nicht "
                       "nachgeschlagen. Für ein kaltgefertigtes Kurve c wählen.")
         phi = werte.zahl(f"phi_K_{achse}", rf"\Phi_{{K,{achse}}}", k.phi, "Beiwert beim Knicken")
-        p.formel(phi, r"0.5 \cdot \left(1 + @alpha \cdot \left(@lam - 0.2\right) + @lam^2\right)",
-                 {"alpha": alpha, "lam": lam}, titel=f"Beiwert um {achse}",
-                 referenz=st.REFERENZ_KNICKEN, name="Beiwert Φ beim Knicken")
         chi = werte.zahl(f"chi_K_{achse}", rf"\chi_{{K,{achse}}}", k.chi,
                          "Abminderung beim Knicken")
-        p.formel(chi, r"\min\left(1;\ \frac{1}{@Phi + \sqrt{@Phi^2 - @lam^2}}\right)",
-                 {"Phi": phi, "lam": lam}, titel=f"Abminderung um {achse}",
-                 referenz=st.REFERENZ_KNICKEN, name=ABMINDERUNG)
+        protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KNICKEN, wo=f"um {achse}",
+                              referenz=st.REFERENZ_KNICKEN, name="Beiwert Φ beim Knicken")
         p.formel(werte.kraft(f"N_K_{achse}", rf"N_{{K,{achse},Rd}}", k.N_K_Rd, "Knickwiderstand"),
                  r"@chi \cdot @NRd", {"chi": chi, "NRd": self.N_Rd},
                  titel=f"Knickwiderstand um {achse}", referenz=st.REFERENZ_KNICKEN,
@@ -391,13 +410,9 @@ class _Herleitung:
             p.annahme("Das Rohr kippt mit dem α_D der Walzprofile – nach Vorgabe, nicht "
                       "nachgeschlagen.")
         phi = werte.zahl("phi_D", r"\Phi_{D}", k.phi, "Beiwert beim Kippen")
-        p.formel(phi, r"0.5 \cdot \left(1 + @alpha \cdot \left(@lam - 0.4\right) + @lam^2\right)",
-                 {"alpha": alpha, "lam": lam}, titel="Beiwert beim Kippen",
-                 referenz=st.REFERENZ_KIPPEN, name="Beiwert Φ beim Kippen")
         chi = werte.zahl("chi_D", r"\chi_{D}", k.chi, "Abminderung beim Kippen")
-        p.formel(chi, r"\min\left(1;\ \frac{1}{@Phi + \sqrt{@Phi^2 - @lam^2}}\right)",
-                 {"Phi": phi, "lam": lam}, titel="Abminderung beim Kippen",
-                 referenz=st.REFERENZ_KIPPEN, name=ABMINDERUNG)
+        protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KIPPEN, wo="beim Kippen",
+                              referenz=st.REFERENZ_KIPPEN, name="Beiwert Φ beim Kippen")
         self.M_D = werte.moment("M_D_Rd", r"M_{D,Rd}", k.M_D_Rd / 1e3, "Kippwiderstand")
         p.formel(self.M_D, r"@chi \cdot @MRd", {"chi": chi, "MRd": self.M_Rd[k.seite]},
                  titel="Kippwiderstand", referenz=st.REFERENZ_KIPPEN, name="Kippwiderstand")
@@ -443,11 +458,9 @@ class _Herleitung:
             self.omega[achse] = self.werte.zahl(f"omega_{achse}", rf"\omega_{{{achse}}}",
                                                 st.omega(psi), "Beiwert der Momentenverteilung",
                                                 stellen=2)
-            self.p.formel(self.omega[achse], r"\max\left(0.4;\ 0.6 + 0.4 \cdot @psi\right)",
-                          {"psi": self.werte.zahl(f"psi_{achse}", rf"\psi_{{{achse}}}", psi,
-                                                  "Verhältnis der Endmomente", stellen=2)},
-                          titel=f"Beiwert der Momentenverteilung um {achse}",
-                          referenz=st.REFERENZ_OMEGA, name="Beiwert ω der Momentenverteilung")
+            protokoll_omega(self.p, self.omega[achse],
+                            self.werte.zahl(f"psi_{achse}", rf"\psi_{{{achse}}}", psi,
+                                            "Verhältnis der Endmomente", stellen=2), achse)
         return self.omega[achse]
 
     def gleichung_50(self) -> None:

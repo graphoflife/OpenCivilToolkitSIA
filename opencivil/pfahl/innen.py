@@ -270,8 +270,10 @@ class InnererWiderstand(Achsnachweis):
                      zug: bool) -> Wert:
         """
         R_mat,d in einer Richtung: die Dehnung aus der Interaktion, die
-        Spannungen aus den Gesetzen, die Kraft als Summe -- Druck und Zug
-        als Beträge.
+        Spannungen aus den Gesetzen, die Kraft als Summe über die Flächen,
+        wie die Formel sie schreibt -- Druck und Zug als Beträge. Bis
+        2026-12-10 kam die Kraft aus den Fasern der Interaktion, um ein
+        Hunderttausendstel anders als ihre Formel.
         """
         was = "Zug" if zug else "Druck"
         z = "_zug" if zug else ""
@@ -285,12 +287,16 @@ class InnererWiderstand(Achsnachweis):
         sigma_s = werte.spannung(f"sigma_s{z}", r"\sigma_s", abs(stahl.gesetz(punkt.eps_m)),
                                  f"Spannung im Stahl auf {was}, als Betrag")
         p.wert(sigma_s, referenz="")
-        R = werte.kraft(f"R_mat{z}", "R_{mat,d,Z}" if zug else "R_{mat,d}", abs(punkt.N),
-                        f"Materialwiderstand auf {was}", stellen=0)
-        if A_c is not None and not zug:
+        beton = A_c is not None and not zug
+        R_si = A_s.groesse.si * sigma_s.groesse.si
+        if beton:
             sigma_c = werte.spannung("sigma_c", r"\sigma_c",
                                      abs(werkstoffe[0].gesetz(punkt.eps_m)),
                                      "Spannung im Beton auf Druck, als Betrag", stellen=1)
+            R_si += (A_c.groesse.si - A_s.groesse.si) * sigma_c.groesse.si
+        R = werte.kraft(f"R_mat{z}", "R_{mat,d,Z}" if zug else "R_{mat,d}", R_si,
+                        f"Materialwiderstand auf {was}", stellen=0)
+        if beton:
             p.wert(sigma_c, referenz="")
             p.formel(R, r"\left(@A_c - @A_s\right) \cdot @sigma_c + @A_s \cdot @sigma_s",
                      {"A_c": A_c, "A_s": A_s, "sigma_c": sigma_c, "sigma_s": sigma_s},

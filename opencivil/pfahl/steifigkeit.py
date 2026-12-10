@@ -55,7 +55,9 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Kennzahlprozedur
-from opencivil.core.einheiten import M, MM, MN, MN_PRO_M, MNM, MNM2, MNM_PRO_RAD, Groesse, fest
+from opencivil.core.einheiten import (
+    M, MM, MN, MNM, MNM2, MNM_PRO_RAD, MN_PRO_M, Groesse, fest, knapp,
+)
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
@@ -300,7 +302,8 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
     def _bettung(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte, grund: Baugrund) -> None:
         """Die Federn des Bodens, charakteristisch: je Schicht als Tabelle, dazu der Fuss."""
         p.titel("Bettung", ebene=3)
-        p.ansatz(r"k_l = B \cdot \pi \cdot D \qquad B = 0.42 \cdot E_{s,k}",
+        p.ansatz(rf"k_l = B \cdot \pi \cdot D \qquad B = {knapp(buch.CASSAN_MANTEL, 3)} \cdot "
+                 r"E_{s,k}",
                  titel="Feder am Mantel je Meter Pfahl, für Bohrpfähle",
                  referenz=buch.KAP_FEDERN, name="Feder am Pfahlmantel")
         p.ansatz(r"k_s = \frac{E_{s,k}}{D} \qquad k_s \cdot D = E_{s,k}",
@@ -339,9 +342,10 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         j = grund.schicht_am_fuss()
         K_b = werte.wert("K_b", "K_b", Groesse.aus_si(grund.fussfeder(1.0), MN_PRO_M), 1,
                          "Feder am Fuss")
-        p.formel(K_b, r"\frac{\pi \cdot @D \cdot 4.5 \cdot @E}{4}",
+        R = knapp(buch.CASSAN_FUSS, 3)
+        p.formel(K_b, rf"\frac{{\pi \cdot @D \cdot {R} \cdot @E}}{{4}}",
                  {"D": e["D"], "E": e[f"E_s_{j + 1}"]},
-                 titel=f"Feder am Fuss, in Schicht {j + 1}: A_b · R / D mit R = 4.5 · E_s,k",
+                 titel=f"Feder am Fuss, in Schicht {j + 1}: A_b · R / D mit R = {R} · E_s,k",
                  referenz=buch.KAP_FEDERN, name="Feder am Pfahlfuss")
         if self.pfahl.grundlage.aus_versuch:
             p.annahme("R_a,k kommt aus einem Versuch: der Fuss zählt mit seiner Feder mit – "
@@ -415,11 +419,12 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
                        schritt: float, befund: Steifigkeitsbefund) -> None:
         """Die Verläufe mit E_s,d = E_s,k / γ_E: längs immer, quer, wo eine Last quer wirkt."""
         p.titel("Verformungen und Schnittkräfte je Kombination", ebene=3)
-        p.ansatz(r"E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = 1.5",
+        p.ansatz(r"E_{s,d} = \frac{E_{s,k}}{\gamma_E} \qquad \gamma_E = " + knapp(GAMMA_E, 3),
                  titel="Verformungsmodul der Tragsicherheit: hier führt zu wenig Steifigkeit "
                        "zum Versagen", referenz=GAMMA_E_REFERENZ,
                  name="Bemessungswert des Verformungsmoduls")
-        p.annahme("γ_E = 1.5 ist der kleinste Wert, den die Norm zulässt; sie verlangt ihn "
+        p.annahme(f"γ_E = {knapp(GAMMA_E, 3)} ist der kleinste Wert, den die Norm zulässt; sie "
+                  "verlangt ihn "
                   "objektbezogen – nach Vorgabe, nicht nachgeschlagen.")
         p.annahme("Längs und quer getrennt: die Normalkraft verstärkt die Biegung nicht. Wächst "
                   "die Wirkung nicht im Mass der Last, etwa durch Effekte zweiter Ordnung, "

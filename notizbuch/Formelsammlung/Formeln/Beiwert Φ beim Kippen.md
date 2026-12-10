@@ -1,5 +1,5 @@
 ---
-erzeugt: e2ed47f1f06d
+erzeugt: 28a5586c85e3
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.5.2.2, (9); 4.5.2.3, (10)"
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.qa_stahl_stabilitaet#_Herleitung.kippen|_Herleitung.kippen]]
+- [[opencivil.nachweis.qa_stahl_stabilitaet#protokoll_abminderung|protokoll_abminderung]]
 
 ## Themen
 

@@ -78,6 +78,10 @@ AUSSPARUNGSABSTAND = 5.0
 # ===========================================================================
 
 
+#: Ein Teilstück des Schnitts: Anfang, Ende, ob es zählt, und seine Länge.
+Teilstueck = Tuple[Punkt, Punkt, bool, float]
+
+
 @dataclass(frozen=True)
 class Strecke:
     """
@@ -100,15 +104,22 @@ class Strecke:
         """Ob die Strecke ``s`` von ``a`` her zählt -- ``L`` ihre Länge, wo sie schon bekannt ist."""
         return s <= self.zaehlt_a or (self.laenge if L is None else L) - s <= self.zaehlt_b
 
-    def teile(self) -> Iterator[Tuple[Punkt, Punkt, bool]]:
-        """Die Teilstücke, je mit Anfang, Ende und ob es neben einer Ecke liegt und darum zählt."""
+    def teile(self) -> Iterator[Teilstueck]:
+        """
+        Die Teilstücke, je mit Anfang, Ende, ob es neben einer Ecke liegt und
+        darum zählt, und seiner Länge. Wo das Zählen aufhört, ist das Stück
+        darüber geteilt: neben einer Ecke zählen genau 1.5·d_v. Bis 2026-12-10
+        zählte es ganz oder gar nicht, und am Wandende war der Schnitt 0.6 mm
+        länger als seine Formel.
+        """
         L = self.laenge
         n = max(1, math.ceil(L / TEILSTUECK))
-        for i in range(n):
-            s0, s1 = L * i / n, L * (i + 1) / n
+        grenzen = {s for s in (self.zaehlt_a, L - self.zaehlt_b) if 0.0 < s < L}
+        stellen = sorted({L * i / n for i in range(n + 1)} | grenzen)
+        for s0, s1 in zip(stellen, stellen[1:]):
             yield (_auf(self.a, self.b, s0 / L if L else 0.0),
                    _auf(self.a, self.b, s1 / L if L else 0.0),
-                   self.zaehlt_bei(0.5 * (s0 + s1), L))
+                   self.zaehlt_bei(0.5 * (s0 + s1), L), s1 - s0)
 
     def punkte(self) -> List[Punkt]:
         return [self.a, self.b]
@@ -131,12 +142,13 @@ class Bogen:
         return (self.mitte[0] + self.radius * math.cos(winkel),
                 self.mitte[1] + self.radius * math.sin(winkel))
 
-    def teile(self) -> Iterator[Tuple[Punkt, Punkt, bool]]:
+    def teile(self) -> Iterator[Teilstueck]:
+        """Die Sehnen des Bogens -- jede zählt mit der Länge ihres Bogens, nicht ihrer eigenen."""
         n = max(1, math.ceil(self.laenge / TEILSTUECK))
         for i in range(n):
             w0 = self.von + (self.bis - self.von) * i / n
             w1 = self.von + (self.bis - self.von) * (i + 1) / n
-            yield self.punkt(w0), self.punkt(w1), True
+            yield self.punkt(w0), self.punkt(w1), True, self.radius * (w1 - w0)
 
     def punkte(self, schritte: int = 16) -> List[Punkt]:
         n = max(1, math.ceil(schritte * (self.bis - self.von) / (math.pi / 2)))
@@ -561,9 +573,8 @@ def auswerten(kandidat: Kandidat, *, d_v: float, achse: Punkt,
         lauf: List[Punkt] = []
         zaehlt_lauf: Optional[bool] = None
         gezaehlt = 0.0
-        for p, q, neben_ecke in stueck.teile():
+        for p, q, neben_ecke, l in stueck.teile():
             m = (0.5 * (p[0] + q[0]), 0.5 * (p[1] + q[1]))
-            l = math.dist(p, q)
             drin = all(h.enthaelt(m) for h in kandidat.platte)
             verdeckt = drin and neben_ecke and any(
                 s.enthaelt(math.atan2(m[1] - achse[1], m[0] - achse[0])) for s in schatten_)

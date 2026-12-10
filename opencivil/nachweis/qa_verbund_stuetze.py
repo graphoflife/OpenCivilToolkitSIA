@@ -37,7 +37,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.material.basis import Baustoffart
 from opencivil.nachweis.lastfallnachweis import Lastfallnachweis, einwirkungstabelle
-from opencivil.nachweis.qa_stahl_stabilitaet import ABMINDERUNG
+from opencivil.nachweis.qa_stahl_stabilitaet import protokoll_abminderung, protokoll_omega
 from opencivil.nachweis.qa_verbund_kennzahlen import ANSATZ_14, NAME_14, REFERENZ_14, verbund_von
 from opencivil.nachweis.qa_verbund_werte import (
     BETON_FAKTOR, MODUL, SPANNUNG, Verbundwerte, stoffbezuege,
@@ -332,14 +332,9 @@ class _Fall:
             p.wert(alpha, titel=f"Kurve {k.kurve}: {k.grund}",
                    referenz=f"{vs.REFERENZ_KURVE}; SIA 263:2013, Tabelle 8")
             phi = werte.zahl(f"phi_K_{a}", rf"\Phi_{{K,{a}}}", k.phi, "Beiwert beim Knicken")
-            p.formel(phi,
-                     r"0.5 \cdot \left(1 + @alpha \cdot \left(@lam - 0.2\right) + @lam^2\right)",
-                     {"alpha": alpha, "lam": lam}, titel=f"Beiwert um {a}",
-                     referenz=st.REFERENZ_KNICKEN, name="Beiwert Φ beim Knicken")
             chi = werte.zahl(f"chi_K_{a}", rf"\chi_{{K,{a}}}", k.chi, "Abminderung beim Knicken")
-            p.formel(chi, r"\min\left(1;\ \frac{1}{@Phi + \sqrt{@Phi^2 - @lam^2}}\right)",
-                     {"Phi": phi, "lam": lam}, titel=f"Abminderung um {a}",
-                     referenz=st.REFERENZ_KNICKEN, name=ABMINDERUNG)
+            protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KNICKEN, wo=f"um {a}",
+                                  referenz=st.REFERENZ_KNICKEN, name="Beiwert Φ beim Knicken")
             N_K = werte.kraft(f"N_K_{a}", rf"N_{{K,{a},Rd}}", k.N_K_Rd, "Knickwiderstand")
             p.formel(N_K, r"@chi \cdot @Npl", {"chi": chi, "Npl": q.N_pl_Rd},
                      titel=f"Knickwiderstand um {a}", referenz=vs.REFERENZ_15,
@@ -400,9 +395,7 @@ class _Fall:
                          stellen=2)
         omega = werte.zahl(f"omega_{a}", rf"\omega_{{{a}}}", b.omega,
                            "Beiwert der Momentenverteilung", stellen=2)
-        p.formel(omega, r"\max\left(0.4;\ 0.6 + 0.4 \cdot @psi\right)", {"psi": psi},
-                 titel=f"Beiwert der Momentenverteilung um {a}", referenz=st.REFERENZ_OMEGA,
-                 name="Beiwert ω der Momentenverteilung")
+        protokoll_omega(p, omega, psi, a)
         k = werte.zahl(f"k_{a}", rf"k_{{{a}}}", b.k, "Vergrösserungsfaktor")
         p.formel(k, r"\max\left(1;\ \frac{@omega}{1 - @N / @Ncr}\right)",
                  {"omega": omega, "N": self.N, "Ncr": N_cr},

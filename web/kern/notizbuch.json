@@ -10210,6 +10210,8 @@
       "art": "modul",
       "kurz": "Knicken und Kippen eines Stahlstabs nach SIA 263:2013.",
       "stichworte": [
+        "protokoll_abminderung",
+        "protokoll_omega",
         "_seite_der",
         "StahlStabilitaetQA",
         "StahlStabilitaetQA.belastet",

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5ac806863b0a
+erzeugt: f4d310dce494
 art: modul
 tags: [modul]
 ---
@@ -32,6 +32,25 @@ nicht kennt; ein Rundrohr der Klasse 4.
 N \< 0 Druck; M_y > 0 zieht unten, M_z > 0 links – um den Schwerpunkt.
 
 ## Inhalt
+
+### protokoll_abminderung
+
+```python
+def protokoll_abminderung(p: Protokoll, phi: Wert, chi: Wert, alpha: Wert, lam: Wert, lam_0: float, *, wo: str, referenz: str, name: str) -> None
+```
+
+Φ nach (8), beim Kippen nach (10), und χ daraus – mit dem λ̄_0, mit dem
+[[opencivil.stahlbau.stabilitaet#abminderung|abminderung]] rechnet. `wo` sagt,
+worum es geht («um y», «beim Kippen»), `name` die Formel von Φ. Bis
+2026-12-10 stand λ̄_0 in drei Vorlagen als Zahl, im Stahl und im Verbund.
+
+### protokoll_omega
+
+```python
+def protokoll_omega(p: Protokoll, omega: Wert, psi: Wert, achse: str) -> None
+```
+
+ω nach 5.1.9.1 – mit der Untergrenze, mit der [[opencivil.nachweis|omega]] rechnet.
 
 ### _seite_der
 
@@ -194,12 +213,11 @@ def gleichungen_62(self) -> None
 
 - [[Abgeminderter Biegewiderstand um die schwache Achse]] · `_Herleitung.gleichung_51`
 - [[Abgeminderter Kippwiderstand im Stab]] · `_Herleitung.gleichung_51`
-- [[Abminderungsfaktor beim Knicken und Kippen]] · `_Herleitung.kippen`
-- [[Abminderungsfaktor beim Knicken und Kippen]] · `_Herleitung.knicken`
+- [[Abminderungsfaktor beim Knicken und Kippen]] · `protokoll_abminderung`
 - [[Beiwert η der Momentenverteilung beim Kippen]] · `_Herleitung.kippen`
-- [[Beiwert Φ beim Kippen]] · `_Herleitung.kippen`
-- [[Beiwert Φ beim Knicken]] · `_Herleitung.knicken`
-- [[Beiwert ω der Momentenverteilung]] · `_Herleitung._omega`
+- [[Beiwert Φ beim Kippen]] · `protokoll_abminderung`
+- [[Beiwert Φ beim Knicken]] · `protokoll_abminderung`
+- [[Beiwert ω der Momentenverteilung]] · `protokoll_omega`
 - [[Biegewiderstand bis zum ersten Fliessen]] · `_Herleitung._biegung`
 - [[Druck und Biegung am wirksamen Querschnitt im Stab]] · `_Herleitung.gleichungen_62`
 - [[Druck und zweiachsige Biegung im doppelsymmetrischen I-Stab]] · `_Herleitung.gleichung_51`

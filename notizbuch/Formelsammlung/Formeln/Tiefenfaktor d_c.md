@@ -1,5 +1,5 @@
 ---
-erzeugt: 93fe7978c688
+erzeugt: a7a2b1b0df60
 art: formel
 tags: [formel]
 normstelle: ["Kap. 9.2.13", "Kap. 9.2.17"]
@@ -10,7 +10,7 @@ normstelle: ["Kap. 9.2.13", "Kap. 9.2.17"]
 *In der Herleitung: «Tiefenfaktor der Kohäsion»*
 
 $$
-d_c = 1 + 0.007 \cdot \vartheta_t
+d_c = 1 + 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 *In der Herleitung: «Tiefenfaktor, undrainiert, t \< b»*
@@ -22,7 +22,7 @@ $$
 *In der Herleitung: «Tiefenfaktor, undrainiert, t ≥ b»*
 
 $$
-d_c = 0.007 \cdot \vartheta_t
+d_c = 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 ## Grössen
@@ -38,7 +38,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 31{}^{\circ} = 1.22
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 31 = 1.22 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
@@ -50,7 +50,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-d_c = 0.007 \cdot \vartheta_t = 0.007 \cdot 59{}^{\circ} = 0.41
+d_c = 0.007 \cdot \vartheta_t = 0.007 \cdot 59 = 0.41 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 ## Gebraucht von

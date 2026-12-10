@@ -1,5 +1,5 @@
 ---
-erzeugt: b371c0e76e9a
+erzeugt: a8d7ba9d7a11
 art: modul
 tags: [modul]
 ---
@@ -50,6 +50,8 @@ auseinandergehen, steht es beim Faktor: b_gamma rechnet nach Tabelle
 delta_R ist die Neigung der Last gegen die Sohlnormale; was alpha und beta
 sind, sagt [[opencivil.geotechnik.fundament|fundament]]. Alle drei Winkel gehen in
 Grad in die Faktoren ein, wie das Kapitel sie schreibt («0.007 arctan t/b»).
+Die Herleitung setzt sie darum als blanke Zahl ein, «(ϑ_t in °)» dahinter –
+bis 2026-12-10 stand «0.007 · 26.6°», und 26.6° ist als Zahl 0.46.
 
 
 ## GRUNDWASSER (Bild 9.2.10)
@@ -243,6 +245,7 @@ die Spalte der Kohäsion.
 - `KAP_SOHLE = 'Kap. 9.2.16'`
 - `KAP_UNDRAINIERT = 'Kap. 9.2.17'`
 - `SPALTEN = (('c', 'Kohäsion'), ('q', 'Seitliche Auflast'), ('g', 'Gewicht Gleitk…` – Die Spalten der Tragfähigkeitsformel, wie die Zusammenfassung sie zeigt.
+- `IN_GRAD = {'theta': GRAD, 'alpha': GRAD}` – Die Winkel, die als Zahl in Grad in einen Faktor eingehen (Dateikopf, «Winkel»).
 
 ## Braucht
 

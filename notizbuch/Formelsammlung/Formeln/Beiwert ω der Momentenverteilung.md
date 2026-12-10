@@ -1,5 +1,5 @@
 ---
-erzeugt: 9eb687f0046a
+erzeugt: aad6b59de5c2
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 5.1.9.1; 5.1.10.3"
@@ -34,8 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.qa_stahl_stabilitaet#_Herleitung._omega|_Herleitung._omega]]
-- [[opencivil.nachweis.qa_verbund_stuetze#_Fall._zweite_ordnung|_Fall._zweite_ordnung]]
+- [[opencivil.nachweis.qa_stahl_stabilitaet#protokoll_omega|protokoll_omega]]
 
 ## Themen
 

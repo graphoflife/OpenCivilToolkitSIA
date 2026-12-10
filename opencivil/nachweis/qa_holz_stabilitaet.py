@@ -43,7 +43,7 @@ import math
 from typing import AbstractSet, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import fest
+from opencivil.core.einheiten import fest, knapp
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
@@ -256,14 +256,16 @@ class _Herleitung:
         k_c = self.k_c[a] = werte.zahl(f"k_c_{a}", rf"k_{{c,{a}}}",
                                        gl.k_c(rel, self.holz.art.beta_c), "Knickbeiwert")
         if rel <= gl.LAMBDA_0:
-            p.wert(k_c, titel=f"λ_rel,{a} nicht über 0.3: der Stab knickt nicht, k_c = 1",
+            p.wert(k_c, titel=f"λ_rel,{a} nicht über {knapp(gl.LAMBDA_0, 3)}: der Stab knickt "
+                              f"nicht, k_c = 1",
                    referenz=gl.REFERENZ_K_C)
             return 1.0
         beta = werte.zahl("beta_c", r"\beta_c", self.holz.art.beta_c,
                           "Beiwert der Geradheit", stellen=1)
         k = werte.zahl(f"k_{a}", rf"k_{a}", 0.5 * (1.0 + beta.groesse.zahl * (rel - gl.LAMBDA_0)
                                                     + rel * rel), "Hilfswert beim Knicken")
-        p.formel(k, r"0.5 \cdot \left(1 + @beta \cdot \left(@lam - 0.3\right) + @lam^2\right)",
+        p.formel(k, rf"0.5 \cdot \left(1 + @beta \cdot \left(@lam - {knapp(gl.LAMBDA_0, 3)}"
+                    r"\right) + @lam^2\right)",
                  {"beta": beta, "lam": lam_rel},
                  titel=f"Hilfswert um {a}, β_c für {self.holz.art.value}",
                  referenz=gl.REFERENZ_K_C, name="Hilfswert beim Knicken von Holz")

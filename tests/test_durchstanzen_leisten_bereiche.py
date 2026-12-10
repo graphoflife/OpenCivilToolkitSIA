@@ -201,15 +201,16 @@ class TestAeussererSchnittJeStelle(unittest.TestCase):
     def test_ganz_in_der_platte(self):
         """
         Kopf 900 × 900 mm: der äussere Schnitt liegt ganz in der Platte, mit
-        d = 194 mm und d_v,out = 164 mm -- 389.1 kN statt 448.3 kN mit d an
-        der Stütze; ausserhalb der Leisten hält es nicht mehr.
+        d = 194 mm und d_v,out = 164 mm -- 389.2 kN statt 448.3 kN mit d an
+        der Stütze; ausserhalb der Leisten hält es nicht mehr. (389.1 kN bis
+        2026-12-10, als neben den Ecken auf ein Teilstück genau gezählt wurde.)
         """
         _, loesung, befund, _ = rechnen(mit_bereich(V_d=400.0, halb=450.0))
         l = befund.leisten
         self.assertEqual([(a.wo, round(a.d, 3)) for a in l.anteile], [(None, 0.194)])
         self.assertAlmostEqual(l.anteile[0].u_red, l.aussen.u_red, places=9)
         self.assertAlmostEqual(l.V_Rd_c_aussen, self.von_hand(l), delta=5.0)
-        self.assertAlmostEqual(l.V_Rd_c_aussen / 1e3, 389.1, delta=0.05)
+        self.assertAlmostEqual(l.V_Rd_c_aussen / 1e3, 389.2, delta=0.05)
         f = faelle(loesung)[AUSSEN]
         self.assertFalse(f.erfuellt)
         self.assertAlmostEqual(f.erfuellungsgrad.si, l.V_Rd_c_aussen / 400e3, delta=1e-3)

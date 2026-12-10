@@ -44,7 +44,7 @@ from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Berechnung, Eingaben
 from opencivil.core.einheiten import (
-    EINHEITSLOS, GRAD, KN, KN_PRO_M3, KNM, KPA, M, MM, MN_PRO_M2, Groesse,
+    EINHEITSLOS, GRAD, KN, KNM, KN_PRO_M3, KPA, M, MM, MN_PRO_M2, Groesse, knapp,
 )
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
@@ -417,8 +417,9 @@ JE_SCHICHT = (
     Gruppe("Verformung", lambda: (
         Feld("E_s", "E_{s,k}", MN_PRO_M2, "Verformungsmodul der #, charakteristisch", 0,
              beschriftung="Verformungsmodul", schritt=5,
-             hinweis="für die Federn: am Mantel 0.42·E, am Fuss 4.5·E (Cassan, Kap. 12.8), "
-                     "quer E/D (SIA 267:2013, (53))"),
+             hinweis=f"für die Federn: am Mantel {knapp(buch.CASSAN_MANTEL, 3)}·E, am Fuss "
+                     f"{knapp(buch.CASSAN_FUSS, 3)}·E (Cassan, Kap. 12.8), quer E/D "
+                     "(SIA 267:2013, (53))"),
     )),
 )
 

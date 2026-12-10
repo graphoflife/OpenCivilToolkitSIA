@@ -1,5 +1,5 @@
 ---
-erzeugt: 055afa371f1c
+erzeugt: f1a5c0c2c58e
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.16"
@@ -10,7 +10,7 @@ normstelle: "Kap. 9.2.16"
 *In der Herleitung: «Sohlneigungsfaktor des Gleitkörpergewichts»*
 
 $$
-b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}}
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 ## Grössen
@@ -25,7 +25,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0{}^{\circ} \cdot \tan 27.51{}^{\circ}} = 1
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 27.51{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 ## Gebraucht von

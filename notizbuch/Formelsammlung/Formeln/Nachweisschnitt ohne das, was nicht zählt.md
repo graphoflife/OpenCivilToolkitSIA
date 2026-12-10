@@ -1,5 +1,5 @@
 ---
-erzeugt: 7bb6a4b47f89
+erzeugt: b2de229840e6
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.2.3"
@@ -45,7 +45,7 @@ $$
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:
 
 $$
-u_{red,out} = u_{0,out} - \Delta u_{E,out} = 10644\,\mathrm{mm} - 3638\,\mathrm{mm} = 7006\,\mathrm{mm}
+u_{red,out} = u_{0,out} - \Delta u_{E,out} = 10644\,\mathrm{mm} - 3643\,\mathrm{mm} = 7001\,\mathrm{mm}
 $$
 
 Mit den Zahlen aus dem Prüfprojekt «Jeder Nachweis»:

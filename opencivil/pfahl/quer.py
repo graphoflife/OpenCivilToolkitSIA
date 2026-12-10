@@ -44,7 +44,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
-from opencivil.core.einheiten import KN_PRO_M, M, Groesse, fest
+from opencivil.core.einheiten import KN_PRO_M, M, Groesse, fest, knapp
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
@@ -174,12 +174,13 @@ class AeussererQuerwiderstand(Nachweis):
                            "Spannungen", referenz=buch.KAP_ERDDRUCK_UNDRAINIERT,
                      name="Erddruck am Pfahl undrainiert")
         p.ansatz(r"p_{E,k} = b' \cdot \left(e_p - \max\left(0;\ e_a\right)\right) \qquad "
-                 r"b' = 3 \cdot D",
+                 rf"b' = {knapp(buch.BREITE_SCHMAL, 3)} \cdot D",
                  titel="Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der "
                        "dreifachen Breite", referenz=buch.KAP_SCHMAL,
                  name="Erdwiderstand je Meter Pfahl")
         p.annahme("Hinten drückt der Boden aktiv nach, wo e_a positiv ist, sonst klafft ein "
-                  "Spalt; beide Drücke wirken auf 3 · D – nach Vorgabe, nicht nachgeschlagen. "
+                  f"Spalt; beide Drücke wirken auf {knapp(buch.BREITE_SCHMAL, 3)} · D – nach "
+                  "Vorgabe, nicht nachgeschlagen. "
                   "Das Buch nennt diese Breite für den passiven Druck vor einem schmalen "
                   "Träger. So hebt sich undrainiert σ_v vorne und hinten auf, und p_E,k "
                   "wächst nicht ohne Grenze mit der Tiefe.")
@@ -229,7 +230,8 @@ class AeussererQuerwiderstand(Nachweis):
                   "gewählt, nicht nachgeschlagen: die Norm verlangt nur, R_tr,k aus dem "
                   "Erdwiderstand und dem inneren Widerstand zu bestimmen. Der Biegewiderstand "
                   "zählt dabei charakteristisch, mal η_i.")
-        p.annahme("γ_M,a = 1.4 ist quer in der Regel der kleinste Wert; die Norm will den "
+        p.annahme(f"γ_M,a = {knapp(GAMMA_M_QUER, 3)} ist quer in der Regel der kleinste Wert; "
+                  "die Norm will den "
                   "Bemessungswert je Objekt bestimmt haben. Die Bettungskraft steht mit "
                   "denselben Beiwerten gegen den Erdwiderstand – beides nach Vorgabe, nicht "
                   "nachgeschlagen.")

@@ -1,5 +1,5 @@
 ---
-erzeugt: 71be77f86274
+erzeugt: a8267176c7fb
 art: formel
 tags: [formel]
 normstelle: "SIA 263:2013, 4.5.1.3, (7); 4.5.1.4, (8); Tabelle 8"
@@ -38,8 +38,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.qa_stahl_stabilitaet#_Herleitung.knicken|_Herleitung.knicken]]
-- [[opencivil.nachweis.qa_verbund_stuetze#_Fall|_Fall._knicken]]
+- [[opencivil.nachweis.qa_stahl_stabilitaet#protokoll_abminderung|protokoll_abminderung]]
 
 ## Themen
 

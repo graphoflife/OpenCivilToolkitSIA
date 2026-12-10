@@ -1,5 +1,5 @@
 ---
-erzeugt: 7aece4791431
+erzeugt: fbbf7833dc40
 art: formel
 tags: [formel]
 normstelle: "Kap. 9.2.13"
@@ -10,7 +10,7 @@ normstelle: "Kap. 9.2.13"
 *In der Herleitung: «Tiefenfaktor der seitlichen Auflast»*
 
 $$
-d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t
+d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 ## Grössen
@@ -27,8 +27,8 @@ Mit den Zahlen aus dem Beispielprojekt:
 $$
 \begin{aligned}
   d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
-  &= 1 + 0.035 \cdot \tan 27.51{}^{\circ} \cdot \left(1 - \sin 27.51{}^{\circ}\right)^{2} \cdot 31{}^{\circ} \\
-  &= 1.16
+  &= 1 + 0.035 \cdot \tan 27.51{}^{\circ} \cdot \left(1 - \sin 27.51{}^{\circ}\right)^{2} \cdot 31 \\
+  &= 1.16 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 \end{aligned}
 $$
 

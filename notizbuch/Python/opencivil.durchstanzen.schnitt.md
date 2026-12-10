@@ -1,5 +1,5 @@
 ---
-erzeugt: fe4aa03a19a7
+erzeugt: 7bbdeb501c7f
 art: modul
 tags: [modul]
 ---
@@ -97,10 +97,14 @@ Ob die Strecke `s` von `a` her zählt – `L` ihre Länge, wo sie schon bekannt 
 #### Strecke.teile
 
 ```python
-def teile(self) -> Iterator[Tuple[Punkt, Punkt, bool]]
+def teile(self) -> Iterator[Teilstueck]
 ```
 
-Die Teilstücke, je mit Anfang, Ende und ob es neben einer Ecke liegt und darum zählt.
+Die Teilstücke, je mit Anfang, Ende, ob es neben einer Ecke liegt und
+darum zählt, und seiner Länge. Wo das Zählen aufhört, ist das Stück
+darüber geteilt: neben einer Ecke zählen genau 1.5·d_v. Bis 2026-12-10
+zählte es ganz oder gar nicht, und am Wandende war der Schnitt 0.6 mm
+länger als seine Formel.
 
 #### Strecke.punkte
 
@@ -138,8 +142,10 @@ def punkt(self, winkel: float) -> Punkt
 #### Bogen.teile
 
 ```python
-def teile(self) -> Iterator[Tuple[Punkt, Punkt, bool]]
+def teile(self) -> Iterator[Teilstueck]
 ```
+
+Die Sehnen des Bogens – jede zählt mit der Länge ihres Bogens, nicht ihrer eigenen.
 
 #### Bogen.punkte
 
@@ -489,6 +495,7 @@ er nach dem, der zum Rand läuft. `stelle` wie in [[opencivil.durchstanzen.schni
 - `FEIN = 64` – In wie viele Schritte ein Viertelkreis zerfällt, wo eine Fläche gerechnet wird.
 - `ECKENBEREICH = 1.5` – Wie weit von einer Ecke eine gerade Strecke des Schnitts zählt, in d_v (SIA 262:2025, 4.3.6.2.3, Figur 23a bis c).
 - `AUSSPARUNGSABSTAND = 5.0` – Wie nahe eine Aussparung dem Schnitt sein muss, damit sie ihn mindert, in d_v (SIA 262:2025, 4.3.6.2.3, Figur 23d).
+- `Teilstueck = Tuple[Punkt, Punkt, bool, float]` – Ein Teilstück des Schnitts: Anfang, Ende, ob es zählt, und seine Länge.
 
 ## Braucht
 

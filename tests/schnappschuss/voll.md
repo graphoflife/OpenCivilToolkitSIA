@@ -24129,19 +24129,19 @@ $$
 **Was neben den Ecken nicht zählt** *(SIA 262:2025, 4.3.6.5.10, Figur 26)*
 
 $$
-\Delta u_{E,out} = 3638\,\mathrm{mm}
+\Delta u_{E,out} = 3643\,\mathrm{mm}
 $$
 
 **Nachweisschnitt ohne das, was nicht zählt** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u_{red,out} = u_{0,out} - \Delta u_{E,out} = 10644\,\mathrm{mm} - 3638\,\mathrm{mm} = 7006\,\mathrm{mm}
+u_{red,out} = u_{0,out} - \Delta u_{E,out} = 10644\,\mathrm{mm} - 3643\,\mathrm{mm} = 7001\,\mathrm{mm}
 $$
 
 **Wirksamer Umfang des äusseren Nachweisschnitts** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u_{out} = k_e \cdot u_{red,out} = 0.9 \cdot 7006\,\mathrm{mm} = 6306\,\mathrm{mm}
+u_{out} = k_e \cdot u_{red,out} = 0.9 \cdot 7001\,\mathrm{mm} = 6301\,\mathrm{mm}
 $$
 
 **Querkraft im äusseren Nachweisschnitt: keine Flächenlast abgezogen** *(SIA 262:2025, 4.3.6.2.6)*
@@ -24155,21 +24155,21 @@ $$
 $$
 \begin{aligned}
   V_{Rd,c,out} &= k_r \cdot \tau_{cd} \cdot d_{v,out} \cdot u_{out} \\
-  &= 0.625 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 199\,\mathrm{mm} \cdot 6306\,\mathrm{mm} \\
-  &= 859.8\,\mathrm{kN}
+  &= 0.625 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 199\,\mathrm{mm} \cdot 6301\,\mathrm{mm} \\
+  &= 859.1\,\mathrm{kN}
 \end{aligned}
 $$
 
 **Querkraft gegen den Widerstand ausserhalb der Bewehrung**
 
 $$
-V_{d,out} = 1000\,\mathrm{kN} \quad > \quad V_{Rd,c,out} = 859.8\,\mathrm{kN}
+V_{d,out} = 1000\,\mathrm{kN} \quad > \quad V_{Rd,c,out} = 859.1\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,DS,out} = \frac{V_{Rd,c,out}}{V_{d,out}} = \frac{859.8\,\mathrm{kN}}{1000\,\mathrm{kN}} = 0.86 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\alpha_{eff,DS,out} = \frac{V_{Rd,c,out}}{V_{d,out}} = \frac{859.1\,\mathrm{kN}}{1000\,\mathrm{kN}} = 0.86 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
 #### Stahlpilz
@@ -26141,13 +26141,13 @@ $$
 **Nachweisschnitt im Abstand d\_v/2, soweit er in der Platte liegt** *(SIA 262:2025, 4.3.6.2.2, Figur 22)*
 
 $$
-u_0 = 1259\,\mathrm{mm}
+u_0 = 1260\,\mathrm{mm}
 $$
 
 **Nichts mindert den Schnitt** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u_{red} = u_0 = 1259\,\mathrm{mm}
+u_{red} = u_0 = 1260\,\mathrm{mm}
 $$
 
 #### Momentenübertragung
@@ -26161,7 +26161,7 @@ $$
 **Wirksamer Umfang des Nachweisschnitts** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u = k_e \cdot u_{red} = 0.7 \cdot 1259\,\mathrm{mm} = 882\,\mathrm{mm}
+u = k_e \cdot u_{red} = 0.7 \cdot 1260\,\mathrm{mm} = 882\,\mathrm{mm}
 $$
 
 #### Bemessungswert der Querkraft
@@ -26333,13 +26333,13 @@ $$
 **Nachweisschnitt im Abstand d\_v/2, soweit er in der Platte liegt** *(SIA 262:2025, 4.3.6.2.2, Figur 22)*
 
 $$
-u_0 = 1259\,\mathrm{mm}
+u_0 = 1260\,\mathrm{mm}
 $$
 
 **Nichts mindert den Schnitt** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u_{red} = u_0 = 1259\,\mathrm{mm}
+u_{red} = u_0 = 1260\,\mathrm{mm}
 $$
 
 #### Momentenübertragung
@@ -26353,7 +26353,7 @@ $$
 **Wirksamer Umfang des Nachweisschnitts** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u = k_e \cdot u_{red} = 0.7 \cdot 1259\,\mathrm{mm} = 882\,\mathrm{mm}
+u = k_e \cdot u_{red} = 0.7 \cdot 1260\,\mathrm{mm} = 882\,\mathrm{mm}
 $$
 
 #### Stützenkraft am Schnittpunkt
@@ -27641,7 +27641,7 @@ $$
 **Wirksamer Umfang des Nachweisschnitts** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u = k_e \cdot u_{red} = 0.75 \cdot 867\,\mathrm{mm} = 651\,\mathrm{mm}
+u = k_e \cdot u_{red} = 0.75 \cdot 867\,\mathrm{mm} = 650\,\mathrm{mm}
 $$
 
 #### Bemessungswert der Querkraft
@@ -27711,7 +27711,7 @@ $$
 **Durchstanzwiderstand ohne Durchstanzbewehrung** *(SIA 262:2025, 4.3.6.3.1)*
 
 $$
-V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 0.652 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 651\,\mathrm{mm} = 106.3\,\mathrm{kN}
+V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 0.652 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 650\,\mathrm{mm} = 106.3\,\mathrm{kN}
 $$
 
 > **Hinweis:** Nicht geprüft: Einzellasten über 0.2·V\_d, die näher als 3·d\_v am Nachweisschnitt angreifen, verteilen die Querkraft im Schnitt ungleichmässig; das Werkzeug kennt solche Lasten nicht (4.3.6.2.3).
@@ -27781,7 +27781,7 @@ $$
 **Wirksamer Umfang des Nachweisschnitts** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u = k_e \cdot u_{red} = 0.75 \cdot 867\,\mathrm{mm} = 651\,\mathrm{mm}
+u = k_e \cdot u_{red} = 0.75 \cdot 867\,\mathrm{mm} = 650\,\mathrm{mm}
 $$
 
 #### Stützenkraft am Schnittpunkt
@@ -27853,7 +27853,7 @@ $$
 **Durchstanzwiderstand ohne Durchstanzbewehrung** *(SIA 262:2025, 4.3.6.3.1)*
 
 $$
-V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 0.652 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 651\,\mathrm{mm} = 106.3\,\mathrm{kN}
+V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 0.652 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 650\,\mathrm{mm} = 106.3\,\mathrm{kN}
 $$
 
 #### Querkraft im Nachweisschnitt am Schnittpunkt
@@ -34640,7 +34640,7 @@ $$
 **Tiefenfaktor der Kohäsion** *(Kap. 9.2.13)*
 
 $$
-d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 26.6{}^{\circ} = 1.19
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 26.6 = 1.19 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Tiefenfaktor der seitlichen Auflast** *(Kap. 9.2.13)*
@@ -34648,8 +34648,8 @@ $$
 $$
 \begin{aligned}
   d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
-  &= 1 + 0.035 \cdot \tan 28.42{}^{\circ} \cdot \left(1 - \sin 28.42{}^{\circ}\right)^{2} \cdot 26.6{}^{\circ} \\
-  &= 1.14
+  &= 1 + 0.035 \cdot \tan 28.42{}^{\circ} \cdot \left(1 - \sin 28.42{}^{\circ}\right)^{2} \cdot 26.6 \\
+  &= 1.14 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 \end{aligned}
 $$
 
@@ -34682,13 +34682,13 @@ $$
 **Sohlneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.16)*
 
 $$
-b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 5{}^{\circ} \cdot \tan 28.42{}^{\circ}} = 0.91
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 5 \cdot \tan 28.42{}^{\circ}} = 0.91 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Sohlneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.16)*
 
 $$
-b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 5{}^{\circ} \cdot \tan 28.42{}^{\circ}} = 0.88
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 5 \cdot \tan 28.42{}^{\circ}} = 0.88 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 > **Annahme:** b\_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht tan α; die Tabelle und die Formel für b\_q rechnen mit tan φ.
@@ -35084,7 +35084,7 @@ $$
 **Tiefenfaktor der Kohäsion** *(Kap. 9.2.13)*
 
 $$
-d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 33.7{}^{\circ} = 1.24
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 33.7 = 1.24 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Tiefenfaktor der seitlichen Auflast** *(Kap. 9.2.13)*
@@ -35092,8 +35092,8 @@ $$
 $$
 \begin{aligned}
   d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
-  &= 1 + 0.035 \cdot \tan 25.69{}^{\circ} \cdot \left(1 - \sin 25.69{}^{\circ}\right)^{2} \cdot 33.7{}^{\circ} \\
-  &= 1.18
+  &= 1 + 0.035 \cdot \tan 25.69{}^{\circ} \cdot \left(1 - \sin 25.69{}^{\circ}\right)^{2} \cdot 33.7 \\
+  &= 1.18 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 \end{aligned}
 $$
 
@@ -35126,13 +35126,13 @@ $$
 **Sohlneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.16)*
 
 $$
-b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0{}^{\circ} \cdot \tan 25.69{}^{\circ}} = 1
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 25.69{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Sohlneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.16)*
 
 $$
-b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0{}^{\circ} \cdot \tan 25.69{}^{\circ}} = 1
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 25.69{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 > **Annahme:** b\_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht tan α; die Tabelle und die Formel für b\_q rechnen mit tan φ.
@@ -35440,7 +35440,7 @@ $$
 **Tiefenfaktor der Kohäsion** *(Kap. 9.2.13)*
 
 $$
-d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 36.9{}^{\circ} = 1.26
+d_c = 1 + 0.007 \cdot \vartheta_t = 1 + 0.007 \cdot 36.9 = 1.26 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Tiefenfaktor der seitlichen Auflast** *(Kap. 9.2.13)*
@@ -35448,8 +35448,8 @@ $$
 $$
 \begin{aligned}
   d_q &= 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \\
-  &= 1 + 0.035 \cdot \tan 23.9{}^{\circ} \cdot \left(1 - \sin 23.9{}^{\circ}\right)^{2} \cdot 36.9{}^{\circ} \\
-  &= 1.2
+  &= 1 + 0.035 \cdot \tan 23.9{}^{\circ} \cdot \left(1 - \sin 23.9{}^{\circ}\right)^{2} \cdot 36.9 \\
+  &= 1.2 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 \end{aligned}
 $$
 
@@ -35482,13 +35482,13 @@ $$
 **Sohlneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.16)*
 
 $$
-b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0{}^{\circ} \cdot \tan 23.9{}^{\circ}} = 1
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.035 \cdot 0 \cdot \tan 23.9{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Sohlneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.16)*
 
 $$
-b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0{}^{\circ} \cdot \tan 23.9{}^{\circ}} = 1
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} = e^{-0.047 \cdot 0 \cdot \tan 23.9{}^{\circ}} = 1 \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 > **Annahme:** b\_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht tan α; die Tabelle und die Formel für b\_q rechnen mit tan φ.
@@ -35888,7 +35888,7 @@ $$
 **Tiefenfaktor, undrainiert, t ≥ b** *(Kap. 9.2.17)*
 
 $$
-d_c = 0.007 \cdot \vartheta_t = 0.007 \cdot 59{}^{\circ} = 0.41
+d_c = 0.007 \cdot \vartheta_t = 0.007 \cdot 59 = 0.41 \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Geländeneigungsfaktor, undrainiert** *(Kap. 9.2.17)*
@@ -44846,13 +44846,13 @@ $$
 **Tiefenfaktor der Kohäsion** *(Kap. 9.2.13)*
 
 $$
-d_c = 1 + 0.007 \cdot \vartheta_t
+d_c = 1 + 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Tiefenfaktor der seitlichen Auflast** *(Kap. 9.2.13)*
 
 $$
-d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t
+d_q = 1 + 0.035 \cdot \tan \varphi_{eff} \cdot \left(1 - \sin \varphi_{eff}\right)^{2} \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Geländeneigungsfaktor der Kohäsion** *(Kap. 9.2.15)*
@@ -44876,13 +44876,13 @@ $$
 **Sohlneigungsfaktor der seitlichen Auflast** *(Kap. 9.2.16)*
 
 $$
-b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}}
+b_q = e^{-0.035 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Sohlneigungsfaktor des Gleitkörpergewichts** *(Kap. 9.2.16)*
 
 $$
-b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}}
+b_{\gamma} = e^{-0.047 \cdot \alpha \cdot \tan \varphi_{eff}} \quad \left(\alpha\ \text{in}\ {}^{\circ}\right)
 $$
 
 **Neigung der Last** *(Kap. 9.2.14)*
@@ -44972,7 +44972,7 @@ $$
 **Tiefenfaktor, undrainiert, t ≥ b** *(Kap. 9.2.17)*
 
 $$
-d_c = 0.007 \cdot \vartheta_t
+d_c = 0.007 \cdot \vartheta_t \quad \left(\vartheta_t\ \text{in}\ {}^{\circ}\right)
 $$
 
 ### Gleiten
@@ -46816,7 +46816,7 @@ $$
 | Grösse | Zeichen | Wert | Einheit |
 | :--- | :--- | ---: | :--- |
 | Wirksame statische Höhe | $d_v$ | $229$ | mm |
-| Nachweisschnitt, wirksam | $u$ | $651$ | mm |
+| Nachweisschnitt, wirksam | $u$ | $650$ | mm |
 | Momentenübertragung | $k_e$ | $0.750$ | – |
 | Plattenrotation | $\psi$ | $0.0219$ | – |
 | Beiwert | $k_r$ | $0.652$ | – |

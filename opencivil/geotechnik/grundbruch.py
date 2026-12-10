@@ -35,6 +35,8 @@ WINKEL (Bild 9.2.15):
 delta_R ist die Neigung der Last gegen die Sohlnormale; was alpha und beta
 sind, sagt :mod:`~opencivil.geotechnik.fundament`. Alle drei Winkel gehen in
 Grad in die Faktoren ein, wie das Kapitel sie schreibt («0.007 arctan t/b»).
+Die Herleitung setzt sie darum als blanke Zahl ein, «(ϑ_t in °)» dahinter --
+bis 2026-12-10 stand «0.007 · 26.6°», und 26.6° ist als Zahl 0.46.
 
 GRUNDWASSER (Bild 9.2.10):
 t_1 ist die Tiefe des höchsten Grundwasserspiegels unter Terrain. Liegt er
@@ -81,6 +83,10 @@ KAP_UNDRAINIERT = "Kap. 9.2.17"
 
 #: Die Spalten der Tragfähigkeitsformel, wie die Zusammenfassung sie zeigt.
 SPALTEN = (("c", "Kohäsion"), ("q", "Seitliche Auflast"), ("g", "Gewicht Gleitkörper"))
+
+
+#: Die Winkel, die als Zahl in Grad in einen Faktor eingehen (Dateikopf, «Winkel»).
+IN_GRAD = {"theta": GRAD, "alpha": GRAD}
 
 
 def grad(winkel: Groesse) -> float:
@@ -270,13 +276,13 @@ class Grundbruch(Fundamentnachweis):
         theta = self._einbindewinkel(p, werte, t, b)
         d_c = werte.zahl("d_c", "d_c", 1.0 + 0.007 * grad(theta.groesse),
                          "Tiefenfaktor der Kohäsion", stellen=2)
-        p.formel(d_c, r"1 + 0.007 \cdot @theta", {"theta": theta},
+        p.formel(d_c, r"1 + 0.007 \cdot @theta", {"theta": theta}, empirisch=IN_GRAD,
                  titel="Tiefenfaktor der Kohäsion", referenz=KAP_TIEFE, name="Tiefenfaktor d_c")
         d_q = werte.zahl("d_q", "d_q", 1.0 + 0.035 * tan_phi
                          * (1.0 - math.sin(phi.groesse.si)) ** 2 * grad(theta.groesse),
                          "Tiefenfaktor der seitlichen Auflast", stellen=2)
         p.formel(d_q, r"1 + 0.035 \cdot \tan @phi \cdot \left(1 - \sin @phi\right)^{2}"
-                      r" \cdot @theta", {"phi": phi, "theta": theta},
+                      r" \cdot @theta", {"phi": phi, "theta": theta}, empirisch=IN_GRAD,
                  titel="Tiefenfaktor der seitlichen Auflast", referenz=KAP_TIEFE,
                  name="Tiefenfaktor d_q")
         d_g = werte.zahl("d_gamma", r"d_{\gamma}", 1.0, "Tiefenfaktor des Gleitkörpergewichts",
@@ -305,13 +311,15 @@ class Grundbruch(Fundamentnachweis):
         b_q = werte.zahl("b_q", "b_q", math.exp(-0.035 * grad(alpha.groesse) * tan_phi),
                          "Sohlneigungsfaktor der seitlichen Auflast", stellen=2)
         p.formel(b_q, r"e^{-0.035 \cdot @alpha \cdot \tan @phi}", {"alpha": alpha, "phi": phi},
-                 titel="Sohlneigungsfaktor der seitlichen Auflast", referenz=KAP_SOHLE,
+                 empirisch=IN_GRAD, titel="Sohlneigungsfaktor der seitlichen Auflast",
+                 referenz=KAP_SOHLE,
                  name="Sohlneigungsfaktor b_q")
         b_g = werte.zahl("b_gamma", r"b_{\gamma}",
                          math.exp(-0.047 * grad(alpha.groesse) * tan_phi),
                          "Sohlneigungsfaktor des Gleitkörpergewichts", stellen=2)
         p.formel(b_g, r"e^{-0.047 \cdot @alpha \cdot \tan @phi}", {"alpha": alpha, "phi": phi},
-                 titel="Sohlneigungsfaktor des Gleitkörpergewichts", referenz=KAP_SOHLE,
+                 empirisch=IN_GRAD, titel="Sohlneigungsfaktor des Gleitkörpergewichts",
+                 referenz=KAP_SOHLE,
                  name="Sohlneigungsfaktor b_γ")
         p.annahme("b_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht "
                   "tan α; die Tabelle und die Formel für b_q rechnen mit tan φ.")
@@ -493,7 +501,7 @@ class Grundbruch(Fundamentnachweis):
             theta = self._einbindewinkel(p, werte, t, b)
             d_c = werte.zahl("d_c", "d_c", 0.007 * grad(theta.groesse),
                              "Tiefenfaktor, undrainiert", stellen=2)
-            p.formel(d_c, r"0.007 \cdot @theta", {"theta": theta},
+            p.formel(d_c, r"0.007 \cdot @theta", {"theta": theta}, empirisch=IN_GRAD,
                      titel="Tiefenfaktor, undrainiert, t ≥ b", referenz=KAP_UNDRAINIERT,
                      name="Tiefenfaktor d_c")
         beta, alpha = e["beta"], e["alpha"]

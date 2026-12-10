@@ -376,6 +376,32 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Verweis darauf heisst überall «SIA 263:2013, 4.3.1.3; Tabellen 5a und
     5b»; der ungenutzte mit «4.3.1» in `stahlbau/klasse.py` trägt ihn nun.
   - Der Bericht ist derselbe.
+- **3.4 Formeln aus ihren Konstanten.**
+  - Die Zahlen in den Formeln kommen aus den Konstanten, mit denen gerechnet
+    wird: λ̄_0 = 0.2 beim Knicken, 0.4 beim Kippen, ω ≥ 0.4, beim Holz
+    λ_rel,0 = 0.3, beim Pfahl 0.42 und 4.5 (Cassan), γ_E = 1.5, b' = 3·D und
+    γ_M,a = 1.4. Φ und χ schreibt `protokoll_abminderung`, ω
+    `protokoll_omega` (`qa_stahl_stabilitaet.py`), für Stahl und Verbund;
+    vorher stand jede der Formeln zwei- oder dreimal da. Die Hilfe in
+    `pfahl.js` nennt die Zahlen des Pfahls noch selbst – sie kommt mit 5.9
+    aus dem Kern.
+  - Neu rechnet der Schnappschuss jede Formel seiner beiden Projekte mit
+    ihren Zahlen nach, mit dem Formelbaum der Kurzform
+    (`test_jede_formel_rechnet_was_sie_zeigt`). Mit λ̄_0 = 0.25 statt 0.2 in
+    der Rechnung schlagen 15 Formeln an. Er fand:
+    - Durchstanzen: der Schnitt zählte in Stücken von 1 mm, ein Bogen mit
+      seinen Sehnen. Am Wandende war er 0.6 mm länger als seine Formel,
+      neben den Ecken des äusseren Schnitts zählten 5 mm zu wenig. Jetzt ist
+      das Stück geteilt, über das die Grenze läuft, und ein Bogen zählt mit
+      seiner Länge. Bericht: u an der Wandecke 650 statt 651 mm, im
+      Prüfprojekt V_Rd,c,out 859.1 statt 859.8 kN.
+    - Pfahl: R_mat,d kam aus den Fasern der Interaktion, ein
+      Hunderttausendstel neben A_s·σ_s; jetzt rechnet es seine Formel.
+    - Grundbruch: die Winkel gehen als Zahl in Grad in die Faktoren ein.
+      Statt «0.007 · 26.6°» steht «0.007 · 26.6», dahinter «(ϑ_t in °)» –
+      wie bei E_cm mit f_cm.
+    - Kein Fehler: «M_Rd / M_Riss = 175.2 / −70.3 = ∞» beim spröden
+      Versagen mit Vorspannung. Sie reisst die Oberkante schon allein.
 
 ---
 
