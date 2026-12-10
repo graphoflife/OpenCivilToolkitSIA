@@ -49,6 +49,19 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     `except KeyError` verbarg das. Jetzt rechnet das Auge nur, was es
     zeigt: Herleitung, Warnungen und Kurzform. Das `except KeyError` ist
     weg.
+- **1.3 Eine Antwort des Kerns landet nur im Projekt, zu dem gefragt
+  wurde.**
+  - Vorher: Wer während der Bewehrungssuche zu einem anderen Projekt
+    wechselte, bekam das Ergebnis dort eingetragen, wenn es auch eine
+    Platte «q1» hatte. Wer während der Suche etwas änderte, verlor es.
+    Geprüft hatte das nur das Teilen im Balkensystem.
+  - Jetzt prüft eine Stelle, `kernAntwort` in `zustand.js`, ob sich das
+    Projekt seit der Frage geändert hat. Wenn ja, bleibt alles, wie es
+    ist, und rot steht «Das Projekt hat sich inzwischen geändert – bitte
+    noch einmal.»
+  - Es nutzen sie die Bewehrungssuche, die Vorlagen der
+    Querschnittsanalyse, die Beispiele, das Zurücksetzen der Sandbox und
+    das Teilen und Umkehren im Balkensystem.
 
 ---
 

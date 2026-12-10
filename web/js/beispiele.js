@@ -13,7 +13,7 @@ import { ARTEN } from './arten.js';
 import { api } from './api.js';
 import { el, melden, undListe } from './dom.js';
 import { dialogFenster } from './fenster.js';
-import { ansichtVergessen, projektAendern, zustand } from './zustand.js';
+import { ansichtVergessen, kernAntwort, projektAendern } from './zustand.js';
 
 /** Die Apps, wie ihr Knopf links sie nennt -- in Guillemets: «Querschnittsanalyse». */
 function appNamen(listen) {
@@ -67,22 +67,14 @@ export async function beispieleZeigen({ liste, titel, zeichen }) {
  * Was sich die Ansichten zu einer ersetzten Sandbox merkten, geht mit ihr.
  */
 async function laden(liste, titel) {
-  const { projekt } = zustand;
   let antwort;
   try {
-    antwort = await api.sandboxbeispielLaden(projekt, liste, titel);
+    antwort = await kernAntwort((p) => api.sandboxbeispielLaden(p, liste, titel));
   } catch (fehler) {
-    melden(`Nicht geladen: ${fehler.message}`, true);
+    melden(`«${titel}» nicht geladen: ${fehler.message}`, true);
     return;
   }
   const { sandboxen, materialien, vergeben } = antwort;
-  // Inzwischen ein anderes Projekt gezeigt oder ein Material angelegt: nichts überschreiben.
-  if (zustand.projekt !== projekt
-      || materialien.some((m) => projekt.materialien.some((x) => x.kennung === m.kennung))) {
-    melden(`«${titel}» nicht geladen: das Projekt hat sich inzwischen geändert. Bitte noch einmal.`,
-      true);
-    return;
-  }
   for (const e of Object.values(sandboxen)) ansichtVergessen(e.kennung);
   projektAendern((p) => {
     for (const [app, e] of Object.entries(sandboxen)) {

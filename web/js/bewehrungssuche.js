@@ -14,7 +14,7 @@ import {
   el, grenzeVerletzt, melden, zahlfeld,
 } from './dom.js';
 import {
-  aendern, eintragAendern, feldangabe, katalog, projektAendern, zustand,
+  aendern, eintragAendern, feldangabe, katalog, kernAntwort, projektAendern, zustand,
 } from './zustand.js';
 
 /**
@@ -218,7 +218,7 @@ async function bewehrungErmitteln(kennung) {
   laufendeSuche.add(kennung);
   aendern();
   try {
-    const antwort = await api.bewehrungSuchen(zustand.projekt, kennung);
+    const antwort = await kernAntwort((p) => api.bewehrungSuchen(p, kennung));
     // Übernommen wird, was gefunden ist -- auch Bügel allein: geht die
     // Längsbewehrung nicht auf, etwa an der Biegung, passen sie zu der, die
     // liegen bleibt. Bis 2026-11-19 gingen sie dann verloren.

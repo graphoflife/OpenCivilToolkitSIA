@@ -53,8 +53,8 @@ import { setzungKarten } from './sz_zeichnung.js';
 import { pfahlKarten } from './pf_zeichnung.js';
 import { erdbebenKarten } from './eb_zeichnung.js';
 import {
-  ansichtVergessen, eintragVon, feldangabe, freieKennung, istSandbox, katalog, kopieName, naechsterName,
-  projektAendern, waehlen, zustand,
+  ansichtVergessen, eintragVon, feldangabe, freieKennung, istSandbox, katalog, kernAntwort,
+  kopieName, naechsterName, projektAendern, waehlen, zustand,
 } from './zustand.js';
 
 // ===========================================================================
@@ -149,16 +149,13 @@ function kopieren(a, eintrag) {
  * die Ansichten zu ihr merkten, geht mit dem alten Inhalt.
  */
 async function zuruecksetzen(a, sandbox) {
-  const { projekt } = zustand;
   let eintrag;
   try {
-    ({ eintrag } = await api.sandboxZuruecksetzen(projekt, a.liste));
+    ({ eintrag } = await kernAntwort((p) => api.sandboxZuruecksetzen(p, a.liste)));
   } catch (fehler) {
     melden(`Nicht zurückgesetzt: ${fehler.message}`, true);
     return;
   }
-  // Inzwischen ein anderes Projekt gezeigt: dessen Einträge bleiben, wie sie sind.
-  if (zustand.projekt !== projekt) return;
   ansichtVergessen(sandbox.kennung);
   projektAendern((p) => {
     const i = p[a.liste].findIndex((x) => x.kennung === sandbox.kennung);

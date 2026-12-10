@@ -6,7 +6,8 @@ des Projekts, wer horcht, erfaehrt, ob alles, nur die Mitte oder das Projekt
 neu ist, ein anderes Projekt leert, was sich die Ansichten merkten, und wer
 zurueckkehrt, findet seine Auswahl wieder. Der Katalog nennt einen fehlenden
 Schluessel mit seinem Pfad, was zu einer Sandbox gehoert, sagt ihre
-Kennung, und ein neuer Eintrag und eine Kopie heissen wie im Kern.
+Kennung, und ein neuer Eintrag und eine Kopie heissen wie im Kern. Eine
+Antwort des Kerns gilt nur fuer den Stand, zu dem gefragt wurde.
 
 Das Modul wird node als ``data:``-Adresse gegeben, wie in
 ``test_arten_js.py``. Ohne node wird uebersprungen.
@@ -81,6 +82,18 @@ ergebnis.sandbox = [z.istSandbox('q2'), z.istSandbox('q1'),
 const liste = (namen) => namen.map((name) => ({ name }));
 ergebnis.namen = NAMEN.map(([stamm, namen]) => [z.naechsterName(stamm, liste(namen)),
                                                 z.kopieName(stamm, liste(namen))]);
+
+// Gefragt zu einem Stand: geändert oder ein anderes Projekt, und die Antwort gilt nicht.
+const frage = (p) => new Promise((fertig) => { setTimeout(() => fertig(p.name), 0); });
+const sagt = (antwort) => antwort.then((x) => x, (e) => e.message);
+const kern = [await sagt(z.kernAntwort(frage))];
+let spaet = z.kernAntwort(frage);
+z.projektAendern((p) => { p.materialien.push({ kennung: 'b2', name: 'C25/30' }); });
+kern.push(await sagt(spaet));
+spaet = z.kernAntwort(frage);
+z.projektSetzen(probe);
+kern.push(await sagt(spaet), z.VERALTET);
+ergebnis.kern = kern;
 process.stdout.write(JSON.stringify(ergebnis));
 """
 
@@ -145,6 +158,17 @@ class TestEintraegeUeberIhreKennung(unittest.TestCase):
     def test_was_zur_sandbox_gehoert(self):
         """Ihre Kennung und was im Rechenwerk unter ihr steht -- nicht der Beton, den sie nimmt."""
         self.assertEqual(self.ergebnis["sandbox"], [True, False, True, False, False])
+
+    def test_eine_spaete_antwort_des_kerns_gilt_nicht(self):
+        """
+        Nach einer Änderung oder in einem anderen Projekt wirft sie, statt
+        dort zu landen (2026-12-10). Bis dahin schrieb die Bewehrungssuche
+        nach einem Wechsel ins andere Projekt.
+        """
+        gilt, geaendert, gewechselt, veraltet = self.ergebnis["kern"]
+        self.assertEqual(gilt, "Spiel")
+        self.assertEqual([geaendert, gewechselt], [veraltet, veraltet])
+        self.assertIn("inzwischen geändert", veraltet)
 
     def test_namen_wie_im_kern(self):
         """«+» und ⧉ benennen in der Seite, ohne auf den Kern zu warten -- gleich wie er."""

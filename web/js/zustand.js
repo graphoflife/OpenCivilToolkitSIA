@@ -280,6 +280,26 @@ export function projektSetzen(projekt, weiteres = {}) {
   weitersagen('neu');
 }
 
+/** Was eine Antwort des Kerns sagt, die zu spät kommt (`kernAntwort`). */
+export const VERALTET = 'Das Projekt hat sich inzwischen geändert – bitte noch einmal.';
+
+/**
+ * Die Antwort des Kerns auf `frage` -- eine oder mehrere Anfragen zum
+ * gezeigten Projekt, das sie bekommt --, solange das Projekt dasselbe ist
+ * wie beim Fragen: keine Änderung dazwischen, kein anderes Projekt
+ * (`fassung`). Sonst wirft sie mit `VERALTET`. Eine Antwort zu einem
+ * anderen Stand nähme dem Benutzer, was er inzwischen getan hat, oder
+ * träfe ein anderes Projekt, das auch eine Platte «q1» hat. Bis 2026-12-10
+ * prüfte das nur das Teilen im Balkensystem; die Bewehrungssuche schrieb
+ * nach einem Wechsel ins andere Projekt.
+ */
+export async function kernAntwort(frage) {
+  const fassung = zustand.fassung;
+  const antwort = await frage(zustand.projekt);
+  if (zustand.fassung !== fassung) throw new Error(VERALTET);
+  return antwort;
+}
+
 /** Je Kennung, was sich die Ansichten merken -- siehe `ansichtVon`. */
 const ansichten = new Map();
 

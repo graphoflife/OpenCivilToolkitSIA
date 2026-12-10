@@ -36,7 +36,8 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 1.2 Die Bewehrungssuche verschluckt Fehler (`laengs.py`,
       `bewertung.py`, `spannungsanalyse/analysen.py`); dazu rechnet der
       Teillauf des Auges keine Bilder mehr (2026-12-10)
-- [ ] 1.3 Antworten des Kerns landen im richtigen Projekt (`kernAntwort`)
+- [x] 1.3 Antworten des Kerns landen im richtigen Projekt (`kernAntwort`,
+      2026-12-10)
 - [ ] 1.4 Balkensystem:
   - [ ] `vergeben` nach dem Teilen
   - [ ] neue Kennungen der Lasten beim Kopieren

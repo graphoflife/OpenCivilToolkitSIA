@@ -74,7 +74,7 @@ import {
 } from './bs_teile.js';
 import { el, melden, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
-import { ausVorlage, eintragVon, neueKennung, zustand } from './zustand.js';
+import { ausVorlage, eintragVon, kernAntwort, neueKennung, zustand } from './zustand.js';
 
 /**
  * Die Arten des Systems. Gewählt werden Linien und Knoten: ein Lager gehört
@@ -382,31 +382,25 @@ function umriss(system, achsen) {
 /**
  * Lässt den Kern Linien teilen oder umkehren -- Auftrag für Auftrag, jeder
  * auf dem Ergebnis des vorigen -- und übernimmt das Ergebnis in einem
- * Schritt, den man rückgängig machen kann. Hat sich die Zeichnung
- * inzwischen geändert, gilt die Antwort nicht.
+ * Schritt, den man rückgängig machen kann. Hat sich das Projekt
+ * inzwischen geändert, gilt die Antwort nicht (`kernAntwort`).
  */
 function kernBearbeiten(a, auftraege, auswahlDanach = []) {
   if (!auftraege.length) return;
   const kennung = a.bs.kennung;
-  const vorher = zustand.fassung;
-  const projekt = structuredClone(zustand.projekt);
   const liste = systemliste(a.bs.art);
   const neu = [];
-  const schritt = (i) => {
-    if (i >= auftraege.length) return Promise.resolve();
-    return api.balkensystemBearbeiten(projekt, kennung, auftraege[i]).then((antwort) => {
-      const stelle = projekt[liste].findIndex((x) => x.kennung === kennung);
-      projekt[liste][stelle] = antwort.balkensystem;
+  const bearbeiten = async (projekt) => {
+    const kopie = structuredClone(projekt);
+    const stelle = kopie[liste].findIndex((x) => x.kennung === kennung);
+    for (const auftrag of auftraege) {
+      const antwort = await api.balkensystemBearbeiten(kopie, kennung, auftrag);
+      kopie[liste][stelle] = antwort.balkensystem;
       neu.push(...antwort.neu);
-      return schritt(i + 1);
-    });
-  };
-  schritt(0).then(() => {
-    if (zustand.fassung !== vorher) {
-      melden('Die Zeichnung hat sich inzwischen geändert – bitte noch einmal.', true);
-      return;
     }
-    const fertig = projekt[liste].find((x) => x.kennung === kennung);
+    return kopie[liste][stelle];
+  };
+  kernAntwort(bearbeiten).then((fertig) => {
     a.aendern((z) => {
       for (const teil of a.listen) z[teil] = fertig[teil];
     }, { auswahl: () => [...auswahlDanach, ...neu] });

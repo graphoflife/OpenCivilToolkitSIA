@@ -45,7 +45,7 @@ import { PROFIL, drehZeilen } from './qa_profile.js';
 import { skizze } from './qa_skizze.js';
 import { umrissEinsetzen } from './qa_umriss.js';
 import {
-  ausVorlage, eintragVon, feldangabe, katalog, materialien, zustand,
+  ausVorlage, eintragVon, feldangabe, katalog, kernAntwort, materialien,
 } from './zustand.js';
 
 /** Die Vorlagen aus Flächen, wie der Kern sie kennt: Rechteck, T-Balken, … Kreis. */
@@ -469,7 +469,8 @@ function gibtMaterial(e, klasse, feld) {
 /** Setzt eine Vorlage aus Flächen ein -- ihre Flächen aus `material`, ihre Bewehrung aus `stahl`. */
 async function einsetzen(a, wahl, ursprung, { material, stahl }) {
   try {
-    const antwort = await api.vorlageEinsetzen(zustand.projekt, a.qa.kennung, wahl, ursprung, material, stahl);
+    const antwort = await kernAntwort(
+      (p) => api.vorlageEinsetzen(p, a.qa.kennung, wahl, ursprung, material, stahl));
     a.aendern((z) => { Object.assign(z, antwort.elemente); }, { auswahl: () => antwort.neu });
   } catch (fehler) {
     melden(fehler.message, true);
