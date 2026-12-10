@@ -47,6 +47,7 @@ from typing import Callable, Dict, List, Mapping, Tuple
 
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile import tabelle
+from opencivil.stahlprofile.formen import Bauart, Profilform
 from opencivil.stahlprofile.lage import Profillage
 
 Punkt = Tuple[float, float]
@@ -120,8 +121,9 @@ _Roh = Tuple[Tuple[str, ...], Halterung, Punkt, Punkt, float, float, float]
 _RICHTUNGEN = ("oben", "unten", "links", "rechts")
 
 
-def _i(m: Mapping[str, float]) -> List[_Roh]:
-    h, b, t_w, t_f, r = (m[k] for k in ("h", "b", "t_w", "t_f", "r"))
+def _i(m: Mapping[str, float], r: float) -> List[_Roh]:
+    """Ein I: vier Flansche, je von der Mittellinie des Stegs bis zur Spitze."""
+    h, b, t_w, t_f = (m[k] for k in ("h", "b", "t_w", "t_f"))
     mitte = b / 2.0
     flansche = [(("Flansch", ort, seite), Halterung.EINSEITIG, (mitte, z), (spitze, z), t_f,
                  (b - t_w - 2.0 * r) / 2.0, t_w / 2.0 + r)
@@ -161,25 +163,26 @@ def _ror(m: Mapping[str, float]) -> List[_Roh]:
     return [(("Wand",), Halterung.ROHR, mitte, mitte, m["t"], m["D"], 0.0)]
 
 
-#: Die Formen, die ein Kasten sind -- siehe Dateikopf.
-_KASTEN = {"rechteckrohr_gerundet"}
+def _steg_und_flansche(form: Profilform, m: Mapping[str, float]) -> List[_Roh]:
+    """Das I oder das U, mit der Ausrundung seiner Form (:class:`~.formen.Steg`)."""
+    return (_i if form.steg.beidseits else _u)(m, m[form.steg.radius])
 
-#: Je Form, welche Bleche sie hat -- nach dem Schluessel ihrer Vorlage.
-_BLECHE: Dict[str, Callable[[Mapping[str, float]], List[_Roh]]] = {
-    "i_profil": _i,
-    "u_parallel": lambda m: _u(m, m["r"]),
-    "u_geneigt": lambda m: _u(m, m["r_1"]),
-    "rechteckrohr_gerundet": _rechteckrohr,
-    "rundrohr": _ror,
-    "vollrechteck": lambda m: [],
-    "vollkreis": lambda m: [],
+
+#: Je Bauart, welche Bleche sie hat -- bis 2026-12-11 je Form nach dem
+#: Schluessel ihrer Vorlage, und welche ein Kasten ist, in einer Liste daneben.
+_BLECHE: Dict[Bauart, Callable[[Profilform, Mapping[str, float]], List[_Roh]]] = {
+    Bauart.STEG: _steg_und_flansche,
+    Bauart.KASTEN: lambda form, m: _rechteckrohr(m),
+    Bauart.RUNDROHR: lambda form, m: _ror(m),
+    Bauart.VOLL: lambda form, m: [],
 }
 
 
 def bleche(lage: Profillage) -> List[Blech]:
     """Die Bleche des Profils, wo es in der Zeichnung liegt -- siehe Dateikopf."""
     profil = tabelle.profil(lage.name)
-    kasten = profil.form.schluessel in _KASTEN
+    form = profil.form
+    kasten = form.bauart is Bauart.KASTEN
 
     def name(woerter: Tuple[str, ...]) -> str:
         rolle, *richtungen = (lage.richtung(w) if w in _RICHTUNGEN else w for w in woerter)
@@ -187,4 +190,4 @@ def bleche(lage: Profillage) -> List[Blech]:
 
     return [Blech(name=name(woerter), halterung=halterung, von=lage.setzen(von),
                   bis=lage.setzen(bis), t=t, c=c, vor=vor, kasten=kasten)
-            for woerter, halterung, von, bis, t, c, vor in _BLECHE[profil.form.schluessel](profil.masse)]
+            for woerter, halterung, von, bis, t, c, vor in _BLECHE[form.bauart](form, profil.masse)]

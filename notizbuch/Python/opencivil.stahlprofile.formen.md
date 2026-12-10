@@ -1,5 +1,5 @@
 ---
-erzeugt: 6214ed7688f2
+erzeugt: 9cdc555e528a
 art: modul
 tags: [modul]
 ---
@@ -15,7 +15,9 @@ bei den Vorlagen der Stabquerschnitte ([[opencivil.stabwerk.querschnitte]]),
 deren [[opencivil.stabwerk.querschnitte#Stabvorlage|Stabvorlage]] sie sind. Welche Groessen es gibt, sagt die
 Profiltabelle ([[opencivil.stahlprofile.tabelle]]). Dazu je Form ihr
 Umriss: das Bild im Balkensystem, die Flaeche in der Querschnittsanalyse
-([[opencivil.stahlprofile.lage]]).
+([[opencivil.stahlprofile.lage]]) – und was die Rechnung sonst ueber
+sie wissen muss, an einer Stelle ([[opencivil.stahlprofile.formen#Profilform|Profilform]]): woraus sie besteht,
+ob sie rund ist und ob doppelsymmetrisch.
 
 
 ## DIE FORMEN
@@ -121,6 +123,54 @@ def _u_umriss(h: float, b: float, t_w: float, t_1: float, t_2: float, r_1: float
 
 Ein U, der Ruecken links – am Steg `t_1` dick, an der Spitze `t_2`.
 
+### Bauart
+
+```python
+class Bauart(Enum)
+```
+
+Woraus ein Profil besteht – danach richten sich seine Bleche
+([[opencivil.stahlprofile.bleche|bleche]]) und wo seine Querkraft steht
+([[opencivil.stahlbau.schub|schub]]).
+
+- `STEG = 'Steg und Flansche'` – Das I und das U.
+- `KASTEN = 'Kasten'` – Das Rechteckrohr: vier Waende, jede an zwei anderen gehalten.
+- `RUNDROHR = 'Rundrohr'` – Eine runde Wand.
+- `VOLL = 'Vollstahl'` – Flach-, Vierkant- und Rundstahl: ohne Bleche.
+
+### Steg
+
+```python
+@dataclass(frozen=True)
+class Steg
+```
+
+Beim I und beim U: wie Steg und Flansche zusammenhaengen.
+
+- `radius: str` – Das Mass der Ausrundung zwischen Steg und Flansch: «r», beim UNP «r_1».
+- `beidseits: bool` – Ob die Flansche zu beiden Seiten des Stegs stehen, wie beim I – beim U zu einer.
+
+### Profilform
+
+```python
+@dataclass(frozen=True)
+class Profilform
+```
+
+Eine Form, wie die Rechnung sie fragt: ihre Vorlage mit Massen, Formeln
+und Umriss, woraus sie besteht und ob sie in jeder Richtung gleich
+traegt oder zwei Symmetrieachsen hat. Kein Feld hat eine Vorgabe: eine
+neue Form scheitert schon beim Laden, statt still in einem Zweig fuer
+eine andere zu landen. Bis 2026-12-11 fragte jede Stelle den Schluessel
+der Vorlage ab, und der Flachstahl war beim Kippen doppelsymmetrisch,
+im Verbund nicht.
+
+- `vorlage: Stabvorlage`
+- `bauart: Bauart`
+- `steg: Optional[Steg]` – Wie Steg und Flansche zusammenhaengen – genau bei [[opencivil.stahlprofile.formen#Bauart|Bauart.STEG]].
+- `rund: bool` – Ob sie in jeder Richtung gleich traegt: das Rundrohr und der Rundstahl.
+- `doppelsymmetrisch: bool` – Ob sie zwei Symmetrieachsen hat – jede ausser dem U.
+
 
 ## Konstanten
 
@@ -129,15 +179,22 @@ Ein U, der Ruecken links – am Steg `t_1` dick, an der Spitze `t_2`.
 - `ROHRECKEN = 96` – So viele Ecken hat der Umriss eines Rundrohrs – doppelt so viele wie ein Kreis der Vorlagen ([[opencivil.querschnitt.vorlagen#Konstanten|KREISECKEN]]): A trifft dann die Tabelle auf 0.08 %, I auf 0.15 %.
 - `_RRG = 'Rechteckrohrs mit runden Ecken'`
 - `_I = 'I-Profils'`
-- `I_PROFIL = Stabvorlage(schluessel='i_profil', name='I-Profil', masse=(Mass('h', …` – I-Profil – IPE, HEA, HEB, HEM: Steg und zwei gleiche Flansche, vier Ausrundungen r.
+- `_I_VORLAGE = Stabvorlage(schluessel='i_profil', name='I-Profil', masse=(Mass('h', …` – I-Profil – IPE, HEA, HEB, HEM: Steg und zwei gleiche Flansche, vier Ausrundungen r.
 - `_UPE = 'U-Profils mit parallelen Flanschen'`
-- `U_PARALLEL = Stabvorlage(schluessel='u_parallel', name='U-Profil mit parallelen Fl…` – U-Profil mit parallelen Flanschen – UPE: Steg ueber die ganze Hoehe, zwei Ausrundungen r.
+- `_UPE_VORLAGE = Stabvorlage(schluessel='u_parallel', name='U-Profil mit parallelen Fl…` – U-Profil mit parallelen Flanschen – UPE: Steg ueber die ganze Hoehe, zwei Ausrundungen r.
 - `_UNP = 'U-Profils mit geneigten Flanschen'`
-- `U_GENEIGT = Stabvorlage(schluessel='u_geneigt', name='U-Profil mit geneigten Flan…` – U-Profil mit geneigten Flanschen – UNP: die Flansche innen um `p` geneigt, `t_f` gilt im Abstand `c` vom Ruecken; am Steg die Ausrundung `r_1`, an der Spitze die Rundung `r_2`.
-- `RECHTECKROHR_GERUNDET = Stabvorlage(schluessel='rechteckrohr_gerundet', name='Rechteckrohr mi…` – Rechteckrohr mit runden Ecken – RRK und RRW: Wand `t` ringsum, die Ecken aussen mit `r_o`, innen mit `r_i` gerundet; `h` steht senkrecht. Die Radien kommen mit der Reihe ([[opencivil.stahlprofile.tabelle|tabelle]]).
-- `RUNDROHR = Stabvorlage(schluessel='rundrohr', name='Rundrohr', masse=KREISRING.m…` – Rundrohr – ROR: aussen `D`, Wand `t`; die Formeln und Seiten des Kreisrings, nur in cm² und cm⁴, der Umriss feiner ([[opencivil.stahlprofile.formen#Konstanten|ROHRECKEN]]).
-- `VOLLRECHTECK = Stabvorlage(schluessel='vollrechteck', name='Rechteck aus Vollstahl',…` – Rechteck aus Vollstahl – Flach- und Vierkantstahl (FL, VKT): `b` breit, `h` hoch; die Formeln und Seiten des Rechtecks der Vorlagen, in cm² und cm⁴, die Momente mit vier Stellen ([[opencivil.stahlprofile.formen#_in_cm|_in_cm]]).
-- `VOLLKREIS = Stabvorlage(schluessel='vollkreis', name='Kreis aus Vollstahl', masse…` – Kreis aus Vollstahl – Rundstahl (RND): Durchmesser `d`; die Formeln und Seiten des Kreises der Vorlagen, in cm² und cm⁴ wie beim Rechteck aus Vollstahl, der Umriss so fein wie der des Rundrohrs ([[opencivil.stahlprofile.formen#Konstanten|ROHRECKEN]]).
+- `_UNP_VORLAGE = Stabvorlage(schluessel='u_geneigt', name='U-Profil mit geneigten Flan…` – U-Profil mit geneigten Flanschen – UNP: die Flansche innen um `p` geneigt, `t_f` gilt im Abstand `c` vom Ruecken; am Steg die Ausrundung `r_1`, an der Spitze die Rundung `r_2`.
+- `_RR_VORLAGE = Stabvorlage(schluessel='rechteckrohr_gerundet', name='Rechteckrohr mi…` – Rechteckrohr mit runden Ecken – RRK und RRW: Wand `t` ringsum, die Ecken aussen mit `r_o`, innen mit `r_i` gerundet; `h` steht senkrecht. Die Radien kommen mit der Reihe ([[opencivil.stahlprofile.tabelle|tabelle]]).
+- `_ROR_VORLAGE = Stabvorlage(schluessel='rundrohr', name='Rundrohr', masse=KREISRING.m…` – Rundrohr – ROR: aussen `D`, Wand `t`; die Formeln und Seiten des Kreisrings, nur in cm² und cm⁴, der Umriss feiner ([[opencivil.stahlprofile.formen#Konstanten|ROHRECKEN]]).
+- `_VOLLRECHTECK_VORLAGE = Stabvorlage(schluessel='vollrechteck', name='Rechteck aus Vollstahl',…` – Rechteck aus Vollstahl – Flach- und Vierkantstahl (FL, VKT): `b` breit, `h` hoch; die Formeln und Seiten des Rechtecks der Vorlagen, in cm² und cm⁴, die Momente mit vier Stellen ([[opencivil.stahlprofile.formen#_in_cm|_in_cm]]).
+- `_VOLLKREIS_VORLAGE = Stabvorlage(schluessel='vollkreis', name='Kreis aus Vollstahl', masse…` – Kreis aus Vollstahl – Rundstahl (RND): Durchmesser `d`; die Formeln und Seiten des Kreises der Vorlagen, in cm² und cm⁴ wie beim Rechteck aus Vollstahl, der Umriss so fein wie der des Rundrohrs ([[opencivil.stahlprofile.formen#Konstanten|ROHRECKEN]]).
+- `I_PROFIL = Profilform(_I_VORLAGE, Bauart.STEG, Steg('r', beidseits=True), rund=F…`
+- `U_PARALLEL = Profilform(_UPE_VORLAGE, Bauart.STEG, Steg('r', beidseits=False), run…`
+- `U_GENEIGT = Profilform(_UNP_VORLAGE, Bauart.STEG, Steg('r_1', beidseits=False), r…`
+- `RECHTECKROHR_GERUNDET = Profilform(_RR_VORLAGE, Bauart.KASTEN, None, rund=False, doppelsymmet…`
+- `RUNDROHR = Profilform(_ROR_VORLAGE, Bauart.RUNDROHR, None, rund=True, doppelsymm…`
+- `VOLLRECHTECK = Profilform(_VOLLRECHTECK_VORLAGE, Bauart.VOLL, None, rund=False, dopp…`
+- `VOLLKREIS = Profilform(_VOLLKREIS_VORLAGE, Bauart.VOLL, None, rund=True, doppelsy…`
 - `PROFILFORMEN = (I_PROFIL, U_PARALLEL, U_GENEIGT, RECHTECKROHR_GERUNDET, RUNDROHR, VO…`
 
 ## Braucht
@@ -149,7 +206,9 @@ Ein U, der Ruecken links – am Steg `t_1` dick, an der Spitze `t_2`.
 ## Gebraucht von
 
 - [[opencivil.nachweis.qa_stahl_stabilitaet]]
+- [[opencivil.stahlbau.schub]]
 - [[opencivil.stahlbau.stabilitaet]]
+- [[opencivil.stahlprofile.bleche]]
 - [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.verbund.querschnitt]]
 - [[opencivil.verbund.stuetze]]

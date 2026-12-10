@@ -44,7 +44,7 @@ from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.stahlbau import stabilitaet as st
 from opencivil.stahlbau import widerstand as wd
 from opencivil.stahlbau.querschnitt import Stahlquerschnitt, normale
-from opencivil.stahlprofile.formen import I_PROFIL, RUNDROHR
+from opencivil.stahlprofile.formen import RUNDROHR, Bauart
 
 #: Der Name der Formel, die Knicken und Kippen beide schreiben.
 ABMINDERUNG = "Abminderungsfaktor beim Knicken und Kippen"
@@ -406,7 +406,7 @@ class _Herleitung:
         alpha = werte.zahl("alpha_D", r"\alpha_{D}", st.ALPHA_D_GEWALZT,
                            "Imperfektionsbeiwert beim Kippen", stellen=2)
         p.wert(alpha, titel="Imperfektionsbeiwert eines Walzprofils", referenz=st.REFERENZ_KIPPEN)
-        if self.stab.profil is not None and self.stab.profil.form is not I_PROFIL:
+        if self.stab.profil is not None and self.stab.profil.form.bauart is Bauart.KASTEN:
             p.annahme("Das Rohr kippt mit dem α_D der Walzprofile – nach Vorgabe, nicht "
                       "nachgeschlagen.")
         phi = werte.zahl("phi_D", r"\Phi_{D}", k.phi, "Beiwert beim Kippen")

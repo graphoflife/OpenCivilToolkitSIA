@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d60c2bf761d
+erzeugt: d8c6dce661a6
 art: modul
 tags: [modul]
 ---
@@ -157,8 +157,11 @@ def doppelsymmetrisch(self) -> bool
 ```
 
 Ob der Baustahl ein einziges Profil mit zwei Symmetrieachsen ist: ein
-I-Profil oder ein Rohr. Ein frei gezeichneter Baustahl zaehlt nicht,
-auch wo er symmetrisch ist – das Werkzeug prueft es nicht.
+I-Profil, ein Rohr oder Vollstahl
+([[opencivil.stahlprofile.formen#Profilform|doppelsymmetrisch]]).
+Ein frei gezeichneter Baustahl zaehlt nicht, auch wo er symmetrisch
+ist – das Werkzeug prueft es nicht. Bis 2026-12-11 zaehlte auch der
+Vollstahl nicht.
 
 #### Verbundquerschnitt.zum_beton
 
@@ -232,7 +235,6 @@ Ob Beton im I-Profil den Flansch innen, den Steg beidseits deckt – siehe Datei
 - `BREITE_BETON = 0.8` – Wie breit der Beton nach dem Bild der Tabelle 3 mindestens ist: `b_c/b`.
 - `NEBEN = 1.0` – Wie weit neben dem Flansch und an wie vielen Stellen geprueft wird, ob Beton ihn deckt.
 - `STELLEN = 5`
-- `DOPPELSYMMETRISCH = (I_PROFIL, RECHTECKROHR_GERUNDET, RUNDROHR)` – Die Formen, deren Profile zwei Symmetrieachsen haben.
 - `IN_DER_KAMMER = 'in der Kammer'` – Wie ein Stueck heisst, das in der Huelle eines Profils liegt – siehe Dateikopf.
 - `SEITE_AB = 1.0` – Wie weit die Schwerpunkte von Baustahl und Beton mindestens auseinander liegen, in mm, damit der Beton eine Seite hat.
 

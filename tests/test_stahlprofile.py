@@ -10,6 +10,9 @@ from opencivil.core.einheiten import CM, CM2, CM4, MM2
 from opencivil.projekt import Projekt
 from opencivil.projekt.balkensystem3d import RaumquerschnittEintrag
 from opencivil.projekt.lesen import ProjektFehler
+from opencivil.stahlbau import schub
+from opencivil.stahlprofile import bleche
+from opencivil.stahlprofile.formen import PROFILFORMEN, Bauart, Profilform, Steg
 from opencivil.stahlprofile.tabelle import PROFILE, PROFILREIHEN, profil
 from opencivil.web import dienst
 from tests.profilwerte import WERTE
@@ -21,7 +24,7 @@ EINHEITEN = {"A": CM2, "I_y": CM4, "I_z": CM4, "I_T": CM4, "e_y": CM}
 
 def gerechnet(name):
     p = profil(name)
-    return p.form.kennwerte(p.masse)
+    return p.form.vorlage.kennwerte(p.masse)
 
 
 def flaeche(punkte):
@@ -143,7 +146,7 @@ class TestVollstahl(unittest.TestCase):
 
     def test_ein_duenner_flachstahl_steht_nicht_als_null_da(self):
         """FL 20 × 3: I_y = 0.0045 cm⁴ -- mit zwei Stellen stand dort 0 (Benutzer, 2026-11-27)."""
-        stellen = {f.kurzname: f.stellen for f in profil("FL 20 x 3").form.formeln}
+        stellen = {f.kurzname: f.stellen for f in profil("FL 20 x 3").form.vorlage.formeln}
         w = gerechnet("FL 20 x 3")
         self.assertEqual(w["I_y"].formatiert(stellen["I_y"], CM4), "0.0045")
         self.assertEqual(w["A"].formatiert(stellen["A"], CM2), "0.6")
@@ -173,7 +176,7 @@ class TestUmriss(unittest.TestCase):
         """Das Bild zeigt, was die Formeln rechnen: seine Fläche ist A, bis auf 1 %."""
         for name, p in PROFILE.items():
             with self.subTest(profil=name):
-                aussen, *loecher = p.form.umriss(p.masse)
+                aussen, *loecher = p.form.vorlage.umriss(p.masse)
                 bild = flaeche(aussen) - sum(flaeche(loch) for loch in loecher)
                 self.assertAlmostEqual(bild / gerechnet(name)["A"].in_einheit(MM2), 1.0, delta=0.01)
 
@@ -189,6 +192,35 @@ def stahltraeger(name="HEB 300", achse="y"):
     s.lager_an((6, 0), "verschieblich")
     s.stablast(s.lastfall("G"), linie, wert=10.0)
     return p
+
+
+class TestProfilform(unittest.TestCase):
+    """Was die Rechnung ueber eine Form fragt, steht an ihr -- seit 2026-12-11."""
+
+    def test_jede_reihe_hat_eine_der_formen(self):
+        self.assertEqual({r.form for r in PROFILREIHEN}, set(PROFILFORMEN))
+
+    def test_jede_bauart_hat_bleche_und_schub(self):
+        """Eine neue Bauart faellt hier auf, nicht still in einem Zweig fuer eine andere."""
+        self.assertEqual(set(bleche._BLECHE), set(Bauart))
+        self.assertEqual(set(schub._WIDERSTAND), set(Bauart))
+
+    def test_steg_genau_bei_steg_und_flanschen(self):
+        form = PROFILFORMEN[0]
+        with self.assertRaisesRegex(ValueError, "Steg und Flansche gibt es genau"):
+            Profilform(form.vorlage, Bauart.VOLL, Steg("r", beidseits=True), rund=False,
+                       doppelsymmetrisch=True)
+        with self.assertRaisesRegex(ValueError, "Steg und Flansche gibt es genau"):
+            Profilform(form.vorlage, Bauart.STEG, None, rund=False, doppelsymmetrisch=True)
+
+    def test_doppelsymmetrisch_ist_jede_ausser_dem_u(self):
+        """Auch der Flachstahl -- beim Kippen wie im Verbund (SIA 264:2014, 6.1.1.6)."""
+        einseits = {r.kurz for r in PROFILREIHEN if not r.form.doppelsymmetrisch}
+        self.assertEqual(einseits, {"UPE", "UNP"})
+        self.assertTrue(profil("FL 100 x 10").form.doppelsymmetrisch)
+
+    def test_rund_traegt_in_jeder_richtung_gleich(self):
+        self.assertEqual({r.kurz for r in PROFILREIHEN if r.form.rund}, {"ROR", "RND"})
 
 
 class TestImBalkensystem(unittest.TestCase):

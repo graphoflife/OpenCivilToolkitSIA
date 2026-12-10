@@ -1,5 +1,5 @@
 ---
-erzeugt: 42c98bf73d11
+erzeugt: 1c0d00705eb1
 art: modul
 tags: [modul]
 ---
@@ -68,7 +68,7 @@ Eine Groesse einer Reihe: ihr Name und die Masse ihrer Form.
 
 ```python
 @property
-def form(self) -> Stabvorlage
+def form(self) -> Profilform
 ```
 
 ### Profilreihe
@@ -80,7 +80,7 @@ class Profilreihe
 
 - `kurz: str` – Wie die Reihe heisst und womit jeder ihrer Namen beginnt: «IPE».
 - `beschreibung: str`
-- `form: Stabvorlage`
+- `form: Profilform`
 - `profile: Tuple[Profil, ...]` – Die Groessen der Tabelle – bei Vollstahl nur die eine, mit der die Reihe beginnt.
 - `frei: Tuple[Mass, ...] = ()` – Bei Vollstahl die Masse, die man frei eingibt, in der Folge des Namens (Dateikopf) – leer bei einer Reihe der Tabelle.
 - `zur_form: Callable[..., Dict[str, float]] = dict` – Aus den freien Massen die der Form – beim Vierkant `b` und `h` aus `a`.
@@ -137,7 +137,7 @@ Die Zeilen einer Reihe, deren Name vorne steht: «IPE 80  80  46 ...».
 ### _vollstahl
 
 ```python
-def _vollstahl(kurz: str, beschreibung: str, form: Stabvorlage, frei: Tuple[Mass, ...], zur_form: Callable[..., Dict[str, float]]=dict) -> Profilreihe
+def _vollstahl(kurz: str, beschreibung: str, form: Profilform, frei: Tuple[Mass, ...], zur_form: Callable[..., Dict[str, float]]=dict) -> Profilreihe
 ```
 
 Eine Reihe aus Vollstahl – ihr eines Profil aus den Vorgaben ihrer Masse (Dateikopf).
@@ -183,7 +183,6 @@ Ein Profil aus Vollstahl aus den Zahlen seines Namens, `teile` – siehe [[openc
 ## Braucht
 
 - [[opencivil.querschnitt.vorlagen]]
-- [[opencivil.stabwerk.querschnitte]]
 - [[opencivil.stahlprofile.formen]]
 
 ## Gebraucht von

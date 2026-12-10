@@ -1,5 +1,5 @@
 ---
-erzeugt: 38e99ea076b6
+erzeugt: d661b2fc361e
 art: modul
 tags: [modul]
 ---
@@ -133,6 +133,14 @@ def streifen(self, von: float, bis: float) -> Tuple[Punkt, ...]
 
 Das Rechteck des Blechs zwischen `von` und `bis`, ab seinem Anfang gemessen, so dick wie es.
 
+### _i
+
+```python
+def _i(m: Mapping[str, float], r: float) -> List[_Roh]
+```
+
+Ein I: vier Flansche, je von der Mittellinie des Stegs bis zur Spitze.
+
 ### _u
 
 ```python
@@ -157,6 +165,14 @@ def _rechteckrohr(m: Mapping[str, float]) -> List[_Roh]
 
 Vier Waende zwischen den Mittellinien der anderen; `c` ohne 1.5 t je Seite (Tabelle 5a).
 
+### _steg_und_flansche
+
+```python
+def _steg_und_flansche(form: Profilform, m: Mapping[str, float]) -> List[_Roh]
+```
+
+Das I oder das U, mit der Ausrundung seiner Form ([[opencivil.stahlprofile.formen#Steg|Steg]]).
+
 ### bleche
 
 ```python
@@ -170,12 +186,12 @@ Die Bleche des Profils, wo es in der Zeichnung liegt – siehe Dateikopf.
 
 - `_Roh = Tuple[Tuple[str, ...], Halterung, Punkt, Punkt, float, float, float]` – Ein Blech, wie die Form es zeichnet: sein Name aus Woertern – die Richtungen darin dreht und spiegelt die Lage mit –, die Halterung, die Enden der theoretischen Breite, die Dicke, `c` und `vor`.
 - `_RICHTUNGEN = ('oben', 'unten', 'links', 'rechts')`
-- `_KASTEN = {'rechteckrohr_gerundet'}` – Die Formen, die ein Kasten sind – siehe Dateikopf.
-- `_BLECHE = {'i_profil': _i, 'u_parallel': lambda m: _u(m, m['r']), 'u_geneigt': …` – Je Form, welche Bleche sie hat – nach dem Schluessel ihrer Vorlage.
+- `_BLECHE = {Bauart.STEG: _steg_und_flansche, Bauart.KASTEN: lambda form, m: _rec…` – Je Bauart, welche Bleche sie hat – bis 2026-12-11 je Form nach dem Schluessel ihrer Vorlage, und welche ein Kasten ist, in einer Liste daneben.
 
 ## Braucht
 
 - [[opencivil.core.wahl]]
+- [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.stahlprofile.tabelle]]
 

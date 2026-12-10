@@ -47,11 +47,12 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 from opencivil.querschnitt import geometrie as geo
 from opencivil.stahlprofile import tabelle
 from opencivil.stahlprofile.bleche import Punkt, bleche
+from opencivil.stahlprofile.formen import Bauart
 from opencivil.stahlprofile.lage import Profillage
 
 REFERENZ_SCHUB = "SIA 263:2013, 5.1.4.1, (41)"
@@ -63,12 +64,6 @@ NACH_VORGABE = "nach Vorgabe, nicht nachgeschlagen"
 #: Der Schubbeulwert des langen Felds ohne Quersteifen (Figur 8, α gross) --
 #: siehe Dateikopf.
 K_TAU = 5.34
-
-#: Die Formen aus Vollstahl -- nach dem Schluessel ihrer Vorlage.
-_VOLL = ("vollrechteck", "vollkreis")
-
-#: Die Formen, die in jeder Richtung gleich tragen.
-_RUND = ("rundrohr", "vollkreis")
 
 
 @dataclass(frozen=True)
@@ -123,21 +118,35 @@ def widerstand(lage: Profillage, flaeche: float, richtung: str, *, f_y: float, t
     Der Querkraftwiderstand eines Profils in ``richtung`` («y» oder «z») --
     ``flaeche`` ist seine Flaeche ``A`` in mm², wie gezeichnet. Siehe Dateikopf.
     """
-    masse = tabelle.profil(lage.name).masse
-    form = tabelle.profil(lage.name).form.schluessel
+    profil = tabelle.profil(lage.name)
     steg = (richtung == "z") == (lage.drehung % 180 == 0)
-    if form == "rundrohr":
-        D, t = masse["D"], masse["t"]
-        return Schubwiderstand(2.0 * t * (D - t), tau_y, rf"2 \cdot {t:g} \cdot ({D:g} - {t:g})",
-                               NACH_VORGABE)
-    if form in _VOLL:
-        return Schubwiderstand(flaeche, tau_y, "A", NACH_VORGABE)
-    if form == "rechteckrohr_gerundet":
-        lang, t = (masse["h"] if steg else masse["b"]), masse["t"]
-        b = lang - t
-        tau = tau_beulen(b, t, E=E, tau_y=tau_y)
-        return Schubwiderstand(2.0 * b * t, tau, rf"2 \cdot ({lang:g} - {t:g}) \cdot {t:g}",
-                               REFERENZ_BEULEN, Schubbeulen(b, t, kritisch(b, t, E=E)))
+    return _WIDERSTAND[profil.form.bauart](profil, flaeche, steg, f_y=f_y, tau_y=tau_y, E=E)
+
+
+def _ring(profil: tabelle.Profil, flaeche: float, steg: bool, *, f_y: float, tau_y: float,
+          E: float) -> Schubwiderstand:
+    D, t = profil.masse["D"], profil.masse["t"]
+    return Schubwiderstand(2.0 * t * (D - t), tau_y, rf"2 \cdot {t:g} \cdot ({D:g} - {t:g})",
+                           NACH_VORGABE)
+
+
+def _voll(profil: tabelle.Profil, flaeche: float, steg: bool, *, f_y: float, tau_y: float,
+          E: float) -> Schubwiderstand:
+    return Schubwiderstand(flaeche, tau_y, "A", NACH_VORGABE)
+
+
+def _waende(profil: tabelle.Profil, flaeche: float, steg: bool, *, f_y: float, tau_y: float,
+            E: float) -> Schubwiderstand:
+    lang, t = (profil.masse["h"] if steg else profil.masse["b"]), profil.masse["t"]
+    b = lang - t
+    tau = tau_beulen(b, t, E=E, tau_y=tau_y)
+    return Schubwiderstand(2.0 * b * t, tau, rf"2 \cdot ({lang:g} - {t:g}) \cdot {t:g}",
+                           REFERENZ_BEULEN, Schubbeulen(b, t, kritisch(b, t, E=E)))
+
+
+def _steg_und_flansche(profil: tabelle.Profil, flaeche: float, steg: bool, *, f_y: float,
+                       tau_y: float, E: float) -> Schubwiderstand:
+    masse, form = profil.masse, profil.form
     h, b, t_w, t_f = (masse[k] for k in ("h", "b", "t_w", "t_f"))
     if not steg:
         return Schubwiderstand(2.0 * b * t_f, tau_y, rf"2 \cdot {b:g} \cdot {t_f:g}", NACH_VORGABE)
@@ -148,22 +157,30 @@ def widerstand(lage: Profillage, flaeche: float, richtung: str, *, f_y: float, t
             steg_b * t_w, tau_beulen(steg_b, t_w, E=E, tau_y=tau_y),
             rf"({h:g} - {t_f:g}) \cdot {t_w:g}", REFERENZ_BEULEN,
             Schubbeulen(steg_b, t_w, kritisch(steg_b, t_w, E=E)), pruefung)
-    if form == "i_profil":
-        r = masse["r"]
+    r = masse[form.steg.radius]
+    if form.steg.beidseits:
         return Schubwiderstand(
             flaeche - 2.0 * b * t_f + (t_w + 2.0 * r) * t_f, tau_y,
             rf"{flaeche:.0f} - 2 \cdot {b:g} \cdot {t_f:g} + ({t_w:g} + 2 \cdot {r:g}) \cdot {t_f:g}",
             REFERENZ_41A, steg=pruefung)
-    r = masse["r"] if form == "u_parallel" else masse["r_1"]
     return Schubwiderstand(
         flaeche - 2.0 * b * t_f + (t_w + r) * t_f, tau_y,
         rf"{flaeche:.0f} - 2 \cdot {b:g} \cdot {t_f:g} + ({t_w:g} + {r:g}) \cdot {t_f:g}",
         NACH_VORGABE, steg=pruefung)
 
 
+#: Je Bauart ihre Schubflaeche -- siehe Dateikopf. Bis 2026-12-11 eine Kette
+#: nach dem Schluessel der Vorlage, an deren Ende jede andere Form wie ein U
+#: rechnete.
+_WIDERSTAND: Dict[Bauart, Callable[..., Schubwiderstand]] = {
+    Bauart.STEG: _steg_und_flansche, Bauart.KASTEN: _waende, Bauart.RUNDROHR: _ring,
+    Bauart.VOLL: _voll,
+}
+
+
 def rund(lage: Profillage) -> bool:
     """Ob das Profil in jeder Richtung gleich traegt -- das Rundrohr und der Rundstahl."""
-    return tabelle.profil(lage.name).form.schluessel in _RUND
+    return tabelle.profil(lage.name).form.rund
 
 
 def _parallel(von: Punkt, bis: Punkt, richtung: str) -> bool:
@@ -180,10 +197,10 @@ def streifen(lage: Profillage, richtung: str) -> List[Tuple[str, float, Tuple[Pu
     diesem Anteil, das Loch mit dem negativen; beim Vollstahl der ganze Umriss.
     """
     profil = tabelle.profil(lage.name)
-    masse, form = profil.masse, profil.form.schluessel
-    if form in _VOLL:
+    masse, form = profil.masse, profil.form
+    if form.bauart is Bauart.VOLL:
         return [("Querschnitt", 1.0, tuple(lage.umrisse[0]))]
-    if form == "rundrohr":
+    if form.bauart is Bauart.RUNDROHR:
         aussen, loch = lage.umrisse
         D, t = masse["D"], masse["t"]
         anteil = 2.0 * t * (D - t) / (geo.flaechenwerte(aussen).A - geo.flaechenwerte(loch).A)
@@ -197,7 +214,7 @@ def streifen(lage: Profillage, richtung: str) -> List[Tuple[str, float, Tuple[Pu
             von, bis = masse["t_f"] / 2.0, blech.b - masse["t_f"] / 2.0
         elif rolle == "Flansch":
             # Beim U reicht der Flansch vom Ruecken aus, nicht von der Mitte des Stegs.
-            von, bis = (0.0 if form == "i_profil" else -masse["t_w"] / 2.0), blech.b
+            von, bis = (0.0 if form.steg.beidseits else -masse["t_w"] / 2.0), blech.b
         else:
             von, bis = blech.vor, blech.vor + blech.c
         teile.append((blech.name, 1.0, blech.streifen(von, bis)))

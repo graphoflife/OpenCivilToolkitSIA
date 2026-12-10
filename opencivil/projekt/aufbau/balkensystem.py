@@ -281,7 +281,8 @@ def form_von(q: StabquerschnittBasis, wo: str) -> Stabquerschnitt:
         except KeyError as grund:
             raise ProjektFehler(f"der Querschnitt «{q.name}»: {grund.args[0]}", wo=wo) from None
         form = NachVorlage(kennung=q.kennung, name=q.name, herkunft=q.profil,
-                           fehler=q.fehler() or "", vorlage=profil.form, masse=dict(profil.masse))
+                           fehler=q.fehler() or "", vorlage=profil.form.vorlage,
+                           masse=dict(profil.masse))
         achse = q.biegeachse
         return form if achse is None else replace(
             form, herkunft=f"{q.profil}, {achse.beschriftung}", traegheit=achse.traegheit)

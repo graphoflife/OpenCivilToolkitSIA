@@ -98,7 +98,7 @@ from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.stahlbau import widerstand as wd
 from opencivil.stahlbau.querschnitt import Stahlquerschnitt, normale
 from opencivil.stahlprofile import tabelle
-from opencivil.stahlprofile.formen import I_PROFIL, RECHTECKROHR_GERUNDET, VOLLRECHTECK
+from opencivil.stahlprofile.formen import I_PROFIL, Bauart
 from opencivil.stahlprofile.lage import Profillage
 
 REFERENZ_KNICKEN = "SIA 263:2013, 4.5.1.3, (7); 4.5.1.4, (8); Tabelle 8"
@@ -184,7 +184,9 @@ KIPPEN_FEHLT = ("Kippen rechnet das Werkzeug nur für einen Querschnitt aus eine
                 "oder Rechteckrohr: Anhang B gilt für doppelsymmetrische Querschnitte. Ist der "
                 "Stab gehalten, ist die Kipplänge null.")
 #: Beim Flachstahl eigens: er ist doppelsymmetrisch, der Satz oben laese sich
-#: wie ein Grund, der nicht stimmt (Benutzer, 2026-11-27).
+#: wie ein Grund, der nicht stimmt (Benutzer, 2026-11-27). Er steht bei jedem
+#: doppelsymmetrischen Profil ohne Druckgurt, das kippen kann -- heute nur
+#: beim Flachstahl: Vierkant, Rundstahl und Rohre haben keine starke Achse.
 KIPPEN_FLACHSTAHL = ("Kippen rechnet das Werkzeug für einen Flachstahl nicht. Er ist "
                      "doppelsymmetrisch, aber den Druckgurt nach Figur 40, aus dem Anhang B den "
                      "Wölbanteil (93) rechnet, kennt das Werkzeug nur bei I-Profilen und "
@@ -266,7 +268,7 @@ def druckgurt(profil: tabelle.Profil) -> Optional[Druckgurt]:
     m = profil.masse
     if profil.form is I_PROFIL:
         return Druckgurt(m["b"], m["t_f"], m["t_w"], (m["h"] - 2.0 * m["t_f"]) / 2.0, 1, 0.0)
-    if profil.form is RECHTECKROHR_GERUNDET and m["h"] != m["b"]:
+    if profil.form.bauart is Bauart.KASTEN and m["h"] != m["b"]:
         hoch, breit, t = max(m["h"], m["b"]), min(m["h"], m["b"]), m["t"]
         return Druckgurt(breit, t, t, (hoch - 2.0 * t) / 2.0, 2, (breit - t) / 2.0)
     return None
@@ -637,7 +639,7 @@ def rechnen(stab: Stab, fall: Stabfall) -> Ergebnis:
         gurt = druckgurt(stab.profil) if stab.profil is not None else None
         if gurt is None:
             e.fehlt = (KIPPEN_FLACHSTAHL if stab.profil is not None
-                       and stab.profil.form is VOLLRECHTECK else KIPPEN_FEHLT)
+                       and stab.profil.form.doppelsymmetrisch else KIPPEN_FEHLT)
             return e
         seite = seite_von(s, M[s])
         e.kippen = _kippen(stab, e, s, seite, gurt, eta(fall.psi(s)))

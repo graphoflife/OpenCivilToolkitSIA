@@ -14206,9 +14206,11 @@
         "Blech.punkt",
         "Blech.lichte_enden",
         "Blech.streifen",
+        "_i",
         "_u",
         "_steg",
         "_rechteckrohr",
+        "_steg_und_flansche",
         "bleche"
       ]
     },
@@ -14224,7 +14226,10 @@
         "_u_torsion",
         "_rohr_traegheit",
         "ausgerundet",
-        "_u_umriss"
+        "_u_umriss",
+        "Bauart",
+        "Steg",
+        "Profilform"
       ]
     },
     {

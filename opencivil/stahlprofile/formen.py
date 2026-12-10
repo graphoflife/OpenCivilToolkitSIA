@@ -8,7 +8,9 @@ bei den Vorlagen der Stabquerschnitte (:mod:`opencivil.stabwerk.querschnitte`),
 deren :class:`Stabvorlage` sie sind. Welche Groessen es gibt, sagt die
 Profiltabelle (:mod:`opencivil.stahlprofile.tabelle`). Dazu je Form ihr
 Umriss: das Bild im Balkensystem, die Flaeche in der Querschnittsanalyse
-(:mod:`opencivil.stahlprofile.lage`).
+(:mod:`opencivil.stahlprofile.lage`) -- und was die Rechnung sonst ueber
+sie wissen muss, an einer Stelle (:class:`Profilform`): woraus sie besteht,
+ob sie rund ist und ob doppelsymmetrisch.
 
 DIE FORMEN:
 I-Profil (IPE, HEA, HEB, HEM), U-Profil mit parallelen Flanschen (UPE),
@@ -40,8 +42,9 @@ Tabelle, damit sich vergleichen laesst.
 from __future__ import annotations
 
 import math
-from dataclasses import replace
-from typing import List, Mapping, Sequence, Tuple
+from dataclasses import dataclass, replace
+from enum import Enum
+from typing import List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import CM2, CM4, EINHEITSLOS, MIO_MM4, MM, MM2, PROZENT, Groesse
 from opencivil.querschnitt.vorlagen import Mass, kreispunkte
@@ -213,13 +216,78 @@ def _rohr_umriss(m: Mapping[str, float]) -> List[List[Punkt]]:
 
 
 # ---------------------------------------------------------------------------
+# Was die Rechnung ueber eine Form wissen muss
+# ---------------------------------------------------------------------------
+
+
+class Bauart(Enum):
+    """
+    Woraus ein Profil besteht -- danach richten sich seine Bleche
+    (:mod:`~opencivil.stahlprofile.bleche`) und wo seine Querkraft steht
+    (:mod:`~opencivil.stahlbau.schub`).
+    """
+
+    STEG = "Steg und Flansche"
+    """Das I und das U."""
+
+    KASTEN = "Kasten"
+    """Das Rechteckrohr: vier Waende, jede an zwei anderen gehalten."""
+
+    RUNDROHR = "Rundrohr"
+    """Eine runde Wand."""
+
+    VOLL = "Vollstahl"
+    """Flach-, Vierkant- und Rundstahl: ohne Bleche."""
+
+
+@dataclass(frozen=True)
+class Steg:
+    """Beim I und beim U: wie Steg und Flansche zusammenhaengen."""
+
+    radius: str
+    """Das Mass der Ausrundung zwischen Steg und Flansch: «r», beim UNP «r_1»."""
+
+    beidseits: bool
+    """Ob die Flansche zu beiden Seiten des Stegs stehen, wie beim I -- beim U zu einer."""
+
+
+@dataclass(frozen=True)
+class Profilform:
+    """
+    Eine Form, wie die Rechnung sie fragt: ihre Vorlage mit Massen, Formeln
+    und Umriss, woraus sie besteht und ob sie in jeder Richtung gleich
+    traegt oder zwei Symmetrieachsen hat. Kein Feld hat eine Vorgabe: eine
+    neue Form scheitert schon beim Laden, statt still in einem Zweig fuer
+    eine andere zu landen. Bis 2026-12-11 fragte jede Stelle den Schluessel
+    der Vorlage ab, und der Flachstahl war beim Kippen doppelsymmetrisch,
+    im Verbund nicht.
+    """
+
+    vorlage: Stabvorlage
+    bauart: Bauart
+    steg: Optional[Steg]
+    """Wie Steg und Flansche zusammenhaengen -- genau bei :attr:`Bauart.STEG`."""
+
+    rund: bool
+    """Ob sie in jeder Richtung gleich traegt: das Rundrohr und der Rundstahl."""
+
+    doppelsymmetrisch: bool
+    """Ob sie zwei Symmetrieachsen hat -- jede ausser dem U."""
+
+    def __post_init__(self) -> None:
+        if (self.bauart is Bauart.STEG) != (self.steg is not None):
+            raise ValueError(f"{self.vorlage.name}: Steg und Flansche gibt es genau bei "
+                             f"der Bauart «{Bauart.STEG.value}».")
+
+
+# ---------------------------------------------------------------------------
 # Die Formen
 # ---------------------------------------------------------------------------
 
 _I = "I-Profils"
 
 #: I-Profil -- IPE, HEA, HEB, HEM: Steg und zwei gleiche Flansche, vier Ausrundungen r.
-I_PROFIL = Stabvorlage(
+_I_VORLAGE = Stabvorlage(
     schluessel="i_profil", name="I-Profil",
     masse=(Mass("h", "h", "Höhe", 300.0), Mass("b", "b", "Breite", 150.0),
            Mass("t_w", "t_w", "Stegdicke", 7.1), Mass("t_f", "t_f", "Flanschdicke", 10.7),
@@ -259,7 +327,7 @@ I_PROFIL = Stabvorlage(
 _UPE = "U-Profils mit parallelen Flanschen"
 
 #: U-Profil mit parallelen Flanschen -- UPE: Steg ueber die ganze Hoehe, zwei Ausrundungen r.
-U_PARALLEL = Stabvorlage(
+_UPE_VORLAGE = Stabvorlage(
     schluessel="u_parallel", name="U-Profil mit parallelen Flanschen",
     masse=(Mass("h", "h", "Höhe", 200.0), Mass("b", "b", "Breite", 80.0),
            Mass("t_w", "t_w", "Stegdicke", 6.0), Mass("t_f", "t_f", "Flanschdicke", 11.0),
@@ -303,7 +371,7 @@ _UNP = "U-Profils mit geneigten Flanschen"
 #: U-Profil mit geneigten Flanschen -- UNP: die Flansche innen um ``p`` geneigt,
 #: ``t_f`` gilt im Abstand ``c`` vom Ruecken; am Steg die Ausrundung ``r_1``, an
 #: der Spitze die Rundung ``r_2``.
-U_GENEIGT = Stabvorlage(
+_UNP_VORLAGE = Stabvorlage(
     schluessel="u_geneigt", name="U-Profil mit geneigten Flanschen",
     masse=(Mass("h", "h", "Höhe", 200.0), Mass("b", "b", "Breite", 75.0),
            Mass("t_w", "t_w", "Stegdicke", 8.5), Mass("t_f", "t_f", "Flanschdicke", 11.5),
@@ -360,14 +428,14 @@ U_GENEIGT = Stabvorlage(
         *_u_torsion(_UNP, "r_1"),
     )),
     pruefung=lambda m: None,
-    umriss=lambda m: _u_umriss(*(U_GENEIGT.kennwerte(m)[k].in_einheit(MM)
+    umriss=lambda m: _u_umriss(*(_UNP_VORLAGE.kennwerte(m)[k].in_einheit(MM)
                                  for k in ("h", "b", "t_w", "t_1", "t_2", "r_1", "r_2"))),
 )
 
 #: Rechteckrohr mit runden Ecken -- RRK und RRW: Wand ``t`` ringsum, die Ecken
 #: aussen mit ``r_o``, innen mit ``r_i`` gerundet; ``h`` steht senkrecht. Die
 #: Radien kommen mit der Reihe (:mod:`~opencivil.stahlprofile.tabelle`).
-RECHTECKROHR_GERUNDET = Stabvorlage(
+_RR_VORLAGE = Stabvorlage(
     schluessel="rechteckrohr_gerundet", name="Rechteckrohr mit runden Ecken",
     masse=(Mass("h", "h", "Höhe", 200.0), Mass("b", "b", "Breite", 100.0),
            Mass("t", "t", "Wanddicke", 8.0), Mass("r_o", "r_o", "Radius aussen", 20.0),
@@ -406,7 +474,7 @@ def _rundrohr_umriss(m: Mapping[str, float]) -> List[List[Punkt]]:
 
 #: Rundrohr -- ROR: aussen ``D``, Wand ``t``; die Formeln und Seiten des
 #: Kreisrings, nur in cm² und cm⁴, der Umriss feiner (:data:`ROHRECKEN`).
-RUNDROHR = Stabvorlage(
+_ROR_VORLAGE = Stabvorlage(
     schluessel="rundrohr", name="Rundrohr",
     masse=KREISRING.masse,
     formeln=tuple(_in_cm(f) for f in KREISRING.formeln),
@@ -417,7 +485,7 @@ RUNDROHR = Stabvorlage(
 #: Rechteck aus Vollstahl -- Flach- und Vierkantstahl (FL, VKT): ``b`` breit,
 #: ``h`` hoch; die Formeln und Seiten des Rechtecks der Vorlagen, in cm² und
 #: cm⁴, die Momente mit vier Stellen (:func:`_in_cm`).
-VOLLRECHTECK = Stabvorlage(
+_VOLLRECHTECK_VORLAGE = Stabvorlage(
     schluessel="vollrechteck", name="Rechteck aus Vollstahl",
     masse=RECHTECK.masse,
     formeln=tuple(_in_cm(f, momente=4) for f in RECHTECK.formeln),
@@ -428,7 +496,7 @@ VOLLRECHTECK = Stabvorlage(
 #: Kreis aus Vollstahl -- Rundstahl (RND): Durchmesser ``d``; die Formeln und
 #: Seiten des Kreises der Vorlagen, in cm² und cm⁴ wie beim Rechteck aus
 #: Vollstahl, der Umriss so fein wie der des Rundrohrs (:data:`ROHRECKEN`).
-VOLLKREIS = Stabvorlage(
+_VOLLKREIS_VORLAGE = Stabvorlage(
     schluessel="vollkreis", name="Kreis aus Vollstahl",
     masse=KREIS.masse,
     formeln=tuple(_in_cm(f, momente=4) for f in KREIS.formeln),
@@ -436,5 +504,22 @@ VOLLKREIS = Stabvorlage(
     umriss=lambda m: [kreispunkte((m["d"] / 2, m["d"] / 2), m["d"] / 2, ROHRECKEN)],
 )
 
-PROFILFORMEN: Tuple[Stabvorlage, ...] = (I_PROFIL, U_PARALLEL, U_GENEIGT, RECHTECKROHR_GERUNDET,
-                                         RUNDROHR, VOLLRECHTECK, VOLLKREIS)
+# ---------------------------------------------------------------------------
+# Die Formen, wie die Rechnung sie fragt
+# ---------------------------------------------------------------------------
+
+I_PROFIL = Profilform(_I_VORLAGE, Bauart.STEG, Steg("r", beidseits=True),
+                      rund=False, doppelsymmetrisch=True)
+U_PARALLEL = Profilform(_UPE_VORLAGE, Bauart.STEG, Steg("r", beidseits=False),
+                        rund=False, doppelsymmetrisch=False)
+U_GENEIGT = Profilform(_UNP_VORLAGE, Bauart.STEG, Steg("r_1", beidseits=False),
+                       rund=False, doppelsymmetrisch=False)
+RECHTECKROHR_GERUNDET = Profilform(_RR_VORLAGE, Bauart.KASTEN, None,
+                                   rund=False, doppelsymmetrisch=True)
+RUNDROHR = Profilform(_ROR_VORLAGE, Bauart.RUNDROHR, None, rund=True, doppelsymmetrisch=True)
+VOLLRECHTECK = Profilform(_VOLLRECHTECK_VORLAGE, Bauart.VOLL, None,
+                          rund=False, doppelsymmetrisch=True)
+VOLLKREIS = Profilform(_VOLLKREIS_VORLAGE, Bauart.VOLL, None, rund=True, doppelsymmetrisch=True)
+
+PROFILFORMEN: Tuple[Profilform, ...] = (I_PROFIL, U_PARALLEL, U_GENEIGT, RECHTECKROHR_GERUNDET,
+                                        RUNDROHR, VOLLRECHTECK, VOLLKREIS)

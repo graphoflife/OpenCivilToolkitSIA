@@ -92,7 +92,7 @@ from opencivil.stahlbau import klasse as kl
 from opencivil.stahlbau.querschnitt import Blechzustand, Stahlquerschnitt, Teil
 from opencivil.stahlprofile import tabelle
 from opencivil.stahlprofile.bleche import Blech, Halterung
-from opencivil.stahlprofile.formen import I_PROFIL, RECHTECKROHR_GERUNDET, RUNDROHR
+from opencivil.stahlprofile.formen import I_PROFIL
 
 #: Was der Kammerbeton je Blech erlaubt: die Grenzen ``c/t`` der Klassen 1 und 2, durch
 #: ``ε``, und woher sie kommen -- siehe Dateikopf.
@@ -105,9 +105,6 @@ BREITE_BETON = 0.8
 #: Wie weit neben dem Flansch und an wie vielen Stellen geprueft wird, ob Beton ihn deckt.
 NEBEN = 1.0
 STELLEN = 5
-
-#: Die Formen, deren Profile zwei Symmetrieachsen haben.
-DOPPELSYMMETRISCH = (I_PROFIL, RECHTECKROHR_GERUNDET, RUNDROHR)
 
 #: Wie ein Stueck heisst, das in der Huelle eines Profils liegt -- siehe Dateikopf.
 IN_DER_KAMMER = "in der Kammer"
@@ -214,12 +211,15 @@ class Verbundquerschnitt:
     def doppelsymmetrisch(self) -> bool:
         """
         Ob der Baustahl ein einziges Profil mit zwei Symmetrieachsen ist: ein
-        I-Profil oder ein Rohr. Ein frei gezeichneter Baustahl zaehlt nicht,
-        auch wo er symmetrisch ist -- das Werkzeug prueft es nicht.
+        I-Profil, ein Rohr oder Vollstahl
+        (:attr:`~opencivil.stahlprofile.formen.Profilform.doppelsymmetrisch`).
+        Ein frei gezeichneter Baustahl zaehlt nicht, auch wo er symmetrisch
+        ist -- das Werkzeug prueft es nicht. Bis 2026-12-11 zaehlte auch der
+        Vollstahl nicht.
         """
         teile = self.stahl.teile
         return (len(teile) == 1 and teile[0].flaeche.profil is not None
-                and tabelle.profil(teile[0].flaeche.profil.name).form in DOPPELSYMMETRISCH)
+                and tabelle.profil(teile[0].flaeche.profil.name).form.doppelsymmetrisch)
 
     @cached_property
     def zum_beton(self) -> Optional[Tuple[float, float]]:

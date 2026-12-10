@@ -72,7 +72,7 @@ class TestUmriss(unittest.TestCase):
     def test_jedes_profil_wie_im_balkensystem(self):
         """Der Umriss gegen die Formeln seiner Form -- dieselben, mit denen das Balkensystem rechnet."""
         for name, p in PROFILE.items():
-            w, k = werte(lage.Profillage(name).umrisse), p.form.kennwerte(p.masse)
+            w, k = werte(lage.Profillage(name).umrisse), p.form.vorlage.kennwerte(p.masse)
             for groesse, ist in (("A", w.A), ("I_y", w.I_y), ("I_z", w.I_z)):
                 with self.subTest(profil=name, groesse=groesse):
                     soll = k[groesse].si * (1e6 if groesse == "A" else 1e12)

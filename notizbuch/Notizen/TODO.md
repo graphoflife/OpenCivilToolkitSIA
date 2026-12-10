@@ -92,7 +92,8 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] Rollen an der Materialart
   - [x] Gesetze einmal
   - [x] `baue`
-- [ ] 3.7 Profilform als Objekt; der Flachstahl einheitlich
+- [x] 3.7 Profilform als Objekt; der Flachstahl einheitlich (2026-12-11; im
+      Verbund gilt (29) jetzt auch für Vollstahl)
 - [ ] 3.8 Materialfelder überall; Löschschutz nur, wo es wirkt
 - [ ] 3.9 Fabriken des Projekts: `_anlegen`, `baukasten.py`
 - [ ] 3.10 Erdbeben-Standort einmal

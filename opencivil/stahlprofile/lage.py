@@ -87,7 +87,7 @@ def _rahmen(punkte: Sequence[Punkt]) -> Tuple[float, float, float, float]:
 def _lokal(name: str) -> Tuple[Tuple[Punkt, ...], ...]:
     """Die Umrisse, wie die Form sie zeichnet -- einmal je Profil: sein Name sagt seine Masse."""
     profil = tabelle.profil(name)
-    return tuple(tuple(teil) for teil in profil.form.umriss(profil.masse))
+    return tuple(tuple(teil) for teil in profil.form.vorlage.umriss(profil.masse))
 
 
 @lru_cache(maxsize=_GEMERKT)

@@ -46,8 +46,8 @@ from typing import Callable, Dict, List, Mapping, Sequence, Tuple, Union
 from opencivil.querschnitt.vorlagen import Mass
 from opencivil.stahlprofile.formen import (
     I_PROFIL, RECHTECKROHR_GERUNDET, RUNDROHR, U_GENEIGT, U_PARALLEL, VOLLKREIS, VOLLRECHTECK,
+    Profilform,
 )
-from opencivil.stabwerk.querschnitte import Stabvorlage
 
 
 @dataclass(frozen=True)
@@ -59,7 +59,7 @@ class Profil:
     masse: Mapping[str, float]
 
     @property
-    def form(self) -> Stabvorlage:
+    def form(self) -> Profilform:
         return _REIHEN[self.reihe].form
 
 
@@ -69,7 +69,7 @@ class Profilreihe:
     """Wie die Reihe heisst und womit jeder ihrer Namen beginnt: «IPE»."""
 
     beschreibung: str
-    form: Stabvorlage
+    form: Profilform
     profile: Tuple[Profil, ...]
     """Die Groessen der Tabelle -- bei Vollstahl nur die eine, mit der die Reihe beginnt."""
 
@@ -884,7 +884,7 @@ def _i(h: float, b: float, t_w: float, t_f: float, r: float) -> Dict[str, float]
     return dict(h=h, b=b, t_w=t_w, t_f=t_f, r=r)
 
 
-def _vollstahl(kurz: str, beschreibung: str, form: Stabvorlage, frei: Tuple[Mass, ...],
+def _vollstahl(kurz: str, beschreibung: str, form: Profilform, frei: Tuple[Mass, ...],
                zur_form: Callable[..., Dict[str, float]] = dict) -> Profilreihe:
     """Eine Reihe aus Vollstahl -- ihr eines Profil aus den Vorgaben ihrer Masse (Dateikopf)."""
     erstes = Profil(_name(kurz, *(m.vorgabe for m in frei)), kurz,

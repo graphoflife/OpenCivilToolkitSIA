@@ -1,5 +1,5 @@
 ---
-erzeugt: b2836984a5f8
+erzeugt: fb4cfd9552bd
 art: modul
 tags: [modul]
 ---
@@ -208,7 +208,6 @@ def vorlage(schluessel: str) -> Stabvorlage
 - [[opencivil.projekt.staebe]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stahlprofile.formen]]
-- [[opencivil.stahlprofile.tabelle]]
 - [[opencivil.web.systemkatalog]]
 
 ## Formeln aus diesem Modul

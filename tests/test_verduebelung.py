@@ -256,6 +256,19 @@ class TestOhneSymmetrie(unittest.TestCase):
         self.assertIn(UNSYMMETRISCH, text)
         self.assertTrue(urteile["Dübel", "Feld"].begruendung.endswith("verlangt 1.00."))
 
+    def test_flachstahl_ist_doppelsymmetrisch(self):
+        """
+        (29) gilt fuer jeden doppelsymmetrischen Querschnitt, auch Vollstahl:
+        1 - 355/355 · (0.75 - 0.03 · 10) = 0.55. Bis 2026-12-11 verlangte das
+        Werkzeug beim Flachstahl volle Verduebelung, als waere er ein U.
+        """
+        flach = (0, 280, "FL 300 x 20", {})
+        _, urteile, text, verbund = rechnen(flach, faelle={
+            "Feld": {"M_y_Ed": 100.0, "duebelzahl": 40, "L_e": 10.0}})
+        self.assertTrue(verbund.doppelsymmetrisch)
+        self.assertNotIn(UNSYMMETRISCH, text)
+        self.assertTrue(urteile["Dübel", "Feld"].begruendung.endswith("verlangt 0.55."))
+
 
 class TestFelder(unittest.TestCase):
     """d höchstens h_D/4: am Feld abgewiesen und vor dem Rechnen geprüft (6.1.1.3)."""

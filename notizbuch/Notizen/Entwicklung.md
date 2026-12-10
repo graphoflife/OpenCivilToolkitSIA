@@ -457,6 +457,28 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     'C40' für Holz».
   - Jedes der 112 Materialien aus allen Sorten, mit und ohne Namen,
     Namensraum und Abweichung, ist dasselbe wie vorher.
+- **3.7 Die Profilform als Objekt** (2026-12-11).
+  - Was die Rechnung über die Form eines Stahlprofils wissen muss, steht
+    an der Form (`Profilform` in `stahlprofile/formen.py`): woraus sie
+    besteht (`Bauart`: Steg und Flansche, Kasten, Rundrohr, Vollstahl),
+    wo beim I und beim U die Ausrundung liegt und ob die Flansche zu
+    beiden Seiten stehen (`Steg`), ob sie rund ist und ob
+    doppelsymmetrisch. Ohne Vorgaben: jede Form sagt alles selbst.
+  - Bleche, Schubfläche, Druckgurt, Kippen und Verbundstütze fragen das
+    statt des Namens ihrer Vorlage. Weg sind `_VOLL`, `_RUND`, `_KASTEN`,
+    `DOPPELSYMMETRISCH`, die Tafel der Bleche nach Namen und die Kette
+    der Schubflächen, an deren Ende jede unbekannte Form wie ein U
+    rechnete. Je Bauart steht ihre Schubfläche in einer Tafel; ein Test
+    verlangt für jede Bauart Bleche und Schubfläche.
+  - Wo die Norm das I nennt (Figur 7, (51), Kammerbeton, Tabelle 7),
+    bleibt die Frage «ist es ein I-Profil?» mit Absicht.
+  - **Eine Zahl ändert sich:** Flachstahl, Vierkant und Rundstahl gelten
+    überall als doppelsymmetrisch. Beim Kippen galt das schon (Benutzer,
+    2026-11-27), im Verbund nicht: dort verlangte ein Träger aus
+    Flachstahl volle Verdübelung, als wäre er ein U. Jetzt gilt (29) wie
+    für jeden doppelsymmetrischen Stahlquerschnitt (SIA 264:2014,
+    6.1.1.6) – beim FL 300 × 20 unter einer Platte mit L_e = 10 m
+    η ≥ 0.55 statt 1.00. Kein Beispiel ist davon betroffen.
 
 ---
 
