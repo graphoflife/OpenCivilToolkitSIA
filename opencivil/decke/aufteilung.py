@@ -60,7 +60,7 @@ import math
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.latex import fest
+from opencivil.core.einheiten import fest
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.modell import Aufteilung, Decke, Platte

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7ca7ea5fcc2b
+erzeugt: 01039206b0e8
 art: modul
 tags: [modul]
 ---
@@ -157,6 +157,18 @@ class UnbekannteEinheitFehler(EinheitenFehler)
 ```
 
 Eine Einheit wurde ueber einen unbekannten Namen angefordert.
+
+### fest
+
+```python
+def fest(zahl: float, stellen: int) -> str
+```
+
+Eine Zahl mit fester Stellenzahl, fuer Tabellenspalten – ohne «-0.0».
+
+Was auf null rundet, hat kein Vorzeichen; ein Minus vor einer Null sieht
+nach etwas aus, das es nicht gibt. Die Regel gilt fuer jede Zahl, die
+dasteht: auch [[opencivil.core.einheiten#Groesse.formatiert|Groesse.formatiert]] rundet hierueber.
 
 ### Groesse
 
@@ -448,7 +460,9 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.bewehrungssuche.bewertung]]
 - [[opencivil.bewehrungssuche.buegel]]
 - [[opencivil.boeschung.erdbeben]]
+- [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.nachweis]]
+- [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
@@ -460,6 +474,9 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
+- [[opencivil.decke.aufteilung]]
+- [[opencivil.decke.fem.herleitung]]
+- [[opencivil.decke.herleitung]]
 - [[opencivil.decke.werk]]
 - [[opencivil.durchstanzen.herleitung]]
 - [[opencivil.durchstanzen.kennzahl]]
@@ -468,6 +485,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
+- [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.geotechnik.fundament]]
@@ -495,6 +513,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.fehlende_bewehrung]]
+- [[opencivil.nachweis.gebrauchsebene]]
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.konstruktive_regeln]]
@@ -502,16 +521,20 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]
+- [[opencivil.nachweis.qa_holz]]
 - [[opencivil.nachweis.qa_holz_kennzahlen]]
+- [[opencivil.nachweis.qa_holz_stabilitaet]]
 - [[opencivil.nachweis.qa_holz_werte]]
 - [[opencivil.nachweis.qa_kennzahlen]]
 - [[opencivil.nachweis.qa_schubfluss]]
 - [[opencivil.nachweis.qa_stahl]]
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]
 - [[opencivil.nachweis.qa_stahl_stabilitaet]]
+- [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.nachweis.qa_verbund]]
 - [[opencivil.nachweis.qa_verbund_kennzahlen]]
 - [[opencivil.nachweis.qa_verbund_stuetze]]
+- [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
@@ -521,6 +544,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
+- [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.boden]]
@@ -529,6 +553,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.pfahl.quer]]
 - [[opencivil.pfahl.steifigkeit]]
+- [[opencivil.pfahl.uebersicht]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
@@ -562,10 +587,12 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.spannungsanalyse.platte]]
 - [[opencivil.spannungsanalyse.riss]]
+- [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.querschnitte]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
+- [[opencivil.stabwerk3d.herleitung]]
 - [[opencivil.stabwerk3d.rechnung]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.web.anzeige]]

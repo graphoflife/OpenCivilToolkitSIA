@@ -1,5 +1,5 @@
 ---
-erzeugt: c11e4622cb09
+erzeugt: 6214ed7688f2
 art: modul
 tags: [modul]
 ---
@@ -62,6 +62,26 @@ def _zwickel(r: str, abstand: str) -> str
 
 Ein Zwickel mit Radius `@r`, um eine Achse im `abstand` seines Schwerpunkts.
 
+### _in_cm
+
+```python
+def _in_cm(f: Kennformel, momente: int=2) -> Kennformel
+```
+
+Eine Formel der Vorlagen, in den Einheiten der Profile: Flaechen in cm²
+mit zwei Stellen, Momente in cm⁴ mit `momente` – eine Laenge bleibt,
+wie sie ist. Beim Vollstahl sind es vier: seine Masse sind frei, und ein
+duenner Flachstahl, etwa 20 × 3 mm, haette mit zwei I = 0 cm⁴ statt
+0.0045 (Benutzer, 2026-11-27).
+
+### _iy
+
+```python
+def _iy(form: str, vorlage: str, funktion) -> Kennformel
+```
+
+Wie bei den Vorlagen – nur heisst die Seite im Notizbuch «… um y», wie die um z.
+
 ### _u_torsion
 
 ```python
@@ -100,18 +120,6 @@ def _u_umriss(h: float, b: float, t_w: float, t_1: float, t_2: float, r_1: float
 ```
 
 Ein U, der Ruecken links – am Steg `t_1` dick, an der Spitze `t_2`.
-
-### _in_cm
-
-```python
-def _in_cm(f: Kennformel, momente: int=2) -> Kennformel
-```
-
-Eine Formel der Vorlagen, in den Einheiten der Profile: Flaechen in cm²
-mit zwei Stellen, Momente in cm⁴ mit `momente` – eine Laenge bleibt,
-wie sie ist. Beim Vollstahl sind es vier: seine Masse sind frei, und ein
-duenner Flachstahl, etwa 20 × 3 mm, haette mit zwei I = 0 cm⁴ statt
-0.0045 (Benutzer, 2026-11-27).
 
 
 ## Konstanten

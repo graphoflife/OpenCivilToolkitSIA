@@ -12,7 +12,8 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional
 
-from opencivil.core.latex import Mathe, Zelle, als_text, angabe, fest
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import Mathe, Zelle, als_text, angabe
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
 from opencivil.core.wert import Wert
 from opencivil.pfahl.aussen import Aussenbefund

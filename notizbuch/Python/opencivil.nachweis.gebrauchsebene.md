@@ -1,5 +1,5 @@
 ---
-erzeugt: 2fd449b61d40
+erzeugt: c12c2abbf4d0
 art: modul
 tags: [modul]
 ---
@@ -180,6 +180,7 @@ Die gefundene Ebene und ihre Probe.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.suche]]

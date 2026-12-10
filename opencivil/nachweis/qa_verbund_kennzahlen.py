@@ -36,9 +36,9 @@ from __future__ import annotations
 from typing import Dict, Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Kennzahlprozedur
-from opencivil.core.einheiten import KN, KNM, Groesse
+from opencivil.core.einheiten import KN, KNM, Groesse, fest
 from opencivil.material.basis import Baustoffart
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.nachweis.qa_stahl import MOMENT_UM, krafttabelle, momentsummen
 from opencivil.nachweis.qa_stahl_kennzahlen import querkraft

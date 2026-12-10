@@ -34,20 +34,39 @@ from opencivil.core.rechenwerk import Loesung
 if TYPE_CHECKING:
     from opencivil.projekt import Aufbau
 
-#: Zeichen, die Markdown im Fliesstext als Auszeichnung liest. ``$`` gehoert
-#: dazu: wer Formeln kann, laese sonst zwischen zwei Betraegen eine Formel.
-#: Eckige Klammern nicht: ohne ``(...)`` dahinter sind sie ohnehin Text, und
-#: ``\[`` laese MathJax (etwa in Jupyter) als Anfang einer Formel.
-_AUSZEICHNUNG = re.compile(r"([\\`*_<>$|])")
+#: Was Markdown oder Obsidian auch mitten in einem Satz als Auszeichnung
+#: lesen, ausser Betonung und Code. ``$`` gehoert dazu: wer Formeln kann,
+#: laese sonst zwischen zwei Betraegen eine Formel. Eine eckige Klammer
+#: allein nicht: ohne ``(...)`` dahinter ist sie ohnehin Text, und ``\[``
+#: laese MathJax (etwa in Jupyter) als Anfang einer Formel.
+_ZEICHEN = re.compile(r"([\\$<|])")
+
+#: Was Obsidian doppelt liest: ``%%`` beginnt einen Kommentar, ``==`` eine
+#: Markierung, ``[[`` einen Verweis.
+_DOPPELT = re.compile(r"%%|==|\[\[")
+
+#: Was nur der Bericht maskiert: Betonung und Code, dazu ``>``. Die
+#: Docstrings im Notizbuch betonen mit Absicht.
+_IM_BERICHT = re.compile(r"([`*_>])")
 
 #: Am Anfang eines Absatzes waere «2. Lage» eine nummerierte Liste, ein
 #: «-» oder «+» eine Aufzaehlung und ein «#» eine Ueberschrift.
 _ZAHL_AM_ANFANG = re.compile(r"^(\d+)\.")
 
 
+def ohne_auszeichnung(text: str) -> str:
+    """
+    Maskiert, was Markdown oder Obsidian mitten in einem Satz lesen -- ausser
+    Betonung und Code: fuer Text, der betonen darf, wie die Docstrings im
+    Notizbuch (:mod:`opencivil.notizbuch.bibliothek`).
+    """
+    text = _ZEICHEN.sub(r"\\\1", text)
+    return _DOPPELT.sub(lambda m: "\\" + m[0][0] + "\\" + m[0][1], text)
+
+
 def text_markdown(text: str) -> str:
     """Maskiert Text, sodass er als Text dasteht und nicht als Auszeichnung."""
-    return _AUSZEICHNUNG.sub(r"\\\1", text)
+    return _IM_BERICHT.sub(r"\\\1", ohne_auszeichnung(text))
 
 
 def absatz_markdown(text: str) -> str:

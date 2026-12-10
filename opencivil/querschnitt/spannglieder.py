@@ -83,8 +83,8 @@ from dataclasses import dataclass
 from typing import Callable, ClassVar, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Prozedur
-from opencivil.core.einheiten import KN, MM2, N_PRO_MM2, PROMILLE, Groesse
-from opencivil.core.latex import Mathe, Zelle, angabe, fest, vergleich
+from opencivil.core.einheiten import KN, MM2, N_PRO_MM2, PROMILLE, Groesse, fest
+from opencivil.core.latex import Mathe, Zelle, angabe, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef

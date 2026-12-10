@@ -56,8 +56,8 @@ from typing import Dict, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, Eingabebezug, Eingaben
 from opencivil.core.nachweis import OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, Vergleich, grad_def
-from opencivil.core.einheiten import KN_PRO_M2, M, MM, MN_PRO_M2, Groesse
-from opencivil.core.latex import Mathe, Zelle, als_text, angabe, fest
+from opencivil.core.einheiten import KN_PRO_M2, M, MM, MN_PRO_M2, Groesse, fest
+from opencivil.core.latex import Mathe, Zelle, als_text, angabe
 from opencivil.core.protokoll import (
     Abschnitt, GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte,
 )

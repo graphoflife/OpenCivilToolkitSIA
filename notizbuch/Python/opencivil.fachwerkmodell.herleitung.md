@@ -1,5 +1,5 @@
 ---
-erzeugt: 050dd16b6fae
+erzeugt: 93751ca533f9
 art: modul
 tags: [modul]
 ---
@@ -78,6 +78,7 @@ Die Stäbe des Fachwerks, sein V und die Kräfte der Lager.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.decke.geometrie]]

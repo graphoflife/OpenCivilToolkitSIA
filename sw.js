@@ -46,7 +46,7 @@ const VORRAT = {
   "dateien": [
     "web/css/10-grundlage.css?v=8f108aa44efd",
     "web/css/20-seite.css?v=b2798e1d3b26",
-    "web/css/30-eingaben.css?v=83eec1cd970e",
+    "web/css/30-eingaben.css?v=4ca513b97309",
     "web/css/40-bericht.css?v=fd1dc298e957",
     "web/css/50-schmal.css?v=23494b1865c9",
     "web/css/60-zeichenfenster.css?v=db90813cf4c3",
@@ -62,7 +62,7 @@ const VORRAT = {
     "web/js/arten.js?v=5ccba1073a48",
     "web/js/balkensystem.js?v=a92f760acb7d",
     "web/js/baum.js?v=97b983cbbf34",
-    "web/js/bausteine.js?v=32cde034d47d",
+    "web/js/bausteine.js?v=bbeaff73ef2e",
     "web/js/beispiele.js?v=241af7a72886",
     "web/js/bericht.js?v=29d1fd77f25d",
     "web/js/bewehrungssuche.js?v=2fc40d29d3d4",
@@ -142,7 +142,7 @@ const VORRAT = {
     "web/js/pfahl.js?v=245cc486c073",
     "web/js/platte.js?v=36d9a31b7982",
     "web/js/platte_bilder.js?v=b428a919e5d2",
-    "web/js/plattenkapitel.js?v=ffa99fdc7201",
+    "web/js/plattenkapitel.js?v=4748fbec67e3",
     "web/js/profilwahl.js?v=509ceecac884",
     "web/js/programm.js?v=c901081931d1",
     "web/js/projekte.js?v=c28580ca4efd",
@@ -173,8 +173,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=18e9ba36c97e",
-    "web/kern/notizbuch.json?v=169c44e35fb9",
-    "web/kern/quellen.json?v=3f2389c1631c"
+    "web/kern/notizbuch.json?v=d78b8a2b0571",
+    "web/kern/quellen.json?v=7b2c89024d8c"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

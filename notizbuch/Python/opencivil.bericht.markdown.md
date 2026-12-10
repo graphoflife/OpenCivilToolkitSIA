@@ -1,5 +1,5 @@
 ---
-erzeugt: ca83035198a0
+erzeugt: 242c5e99d510
 art: modul
 tags: [modul]
 ---
@@ -31,6 +31,16 @@ print(als_markdown(loesung, titel="Decke über EG"))
 ```
 
 ## Inhalt
+
+### ohne_auszeichnung
+
+```python
+def ohne_auszeichnung(text: str) -> str
+```
+
+Maskiert, was Markdown oder Obsidian mitten in einem Satz lesen – ausser
+Betonung und Code: fuer Text, der betonen darf, wie die Docstrings im
+Notizbuch ([[opencivil.notizbuch.bibliothek]]).
 
 ### text_markdown
 
@@ -102,7 +112,9 @@ Der ganze Bericht als Markdown – mit `aufbau` die Nachweise je Platte.
 
 ## Konstanten
 
-- `_AUSZEICHNUNG = re.compile('([\\\\`*_<>$|])')` – Zeichen, die Markdown im Fliesstext als Auszeichnung liest. `$` gehoert dazu: wer Formeln kann, laese sonst zwischen zwei Betraegen eine Formel. Eckige Klammern nicht: ohne `(...)` dahinter sind sie ohnehin Text, und `\[` laese MathJax (etwa in Jupyter) als Anfang einer Formel.
+- `_ZEICHEN = re.compile('([\\\\$<|])')` – Was Markdown oder Obsidian auch mitten in einem Satz als Auszeichnung lesen, ausser Betonung und Code. `$` gehoert dazu: wer Formeln kann, laese sonst zwischen zwei Betraegen eine Formel. Eine eckige Klammer allein nicht: ohne `(...)` dahinter ist sie ohnehin Text, und `\[` laese MathJax (etwa in Jupyter) als Anfang einer Formel.
+- `_DOPPELT = re.compile('%%|==|\\[\\[')` – Was Obsidian doppelt liest: `%%` beginnt einen Kommentar, `==` eine Markierung, `[[` einen Verweis.
+- `_IM_BERICHT = re.compile('([`*_>])')` – Was nur der Bericht maskiert: Betonung und Code, dazu `>`. Die Docstrings im Notizbuch betonen mit Absicht.
 - `_ZAHL_AM_ANFANG = re.compile('^(\\d+)\\.')` – Am Anfang eines Absatzes waere «2. Lage» eine nummerierte Liste, ein «-» oder «+» eine Aufzaehlung und ein «#» eine Ueberschrift.
 - `_SPALTE = {'l': ':---', 'L': ':---', 'c': ':---:', 'r': '---:'}`
 - `TAFEL = {TitelBlock: _titel, TextBlock: _text, GleichungBlock: _gleichung, Ta…` – Je Blockart, wie Markdown sie setzt – jede als Zeilen, mit Leerzeile danach.
@@ -118,6 +130,7 @@ Der ganze Bericht als Markdown – mit `aufbau` die Nachweise je Platte.
 ## Gebraucht von
 
 - [[opencivil.ergebnis]]
+- [[opencivil.notizbuch.bibliothek]]
 - [[opencivil.notizbuch.formelseiten]]
 - [[opencivil.web.api]]
 - [[opencivil.web.dienst]]

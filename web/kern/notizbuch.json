@@ -6331,9 +6331,7 @@
         "als_tex",
         "finde_tex_maschine",
         "uebersetze",
-        "schreibe",
-        "Formeleintrag",
-        "formeln_sammeln"
+        "schreibe"
       ]
     },
     {
@@ -6342,6 +6340,7 @@
       "art": "modul",
       "kurz": "Ausgabe einer Loesung als Markdown.",
       "stichworte": [
+        "ohne_auszeichnung",
         "text_markdown",
         "absatz_markdown",
         "formel_in_zelle",
@@ -6958,6 +6957,7 @@
         "EinheitenFehler",
         "DimensionsFehler",
         "UnbekannteEinheitFehler",
+        "fest",
         "Groesse",
         "Groesse.aus_si",
         "Groesse.dimension",
@@ -7063,7 +7063,6 @@
         "Formelzeile.einzeilig",
         "Formelzeile.mehrzeilig",
         "Formelzeile.darstellen",
-        "fest",
         "urteil",
         "angabe",
         "vergleichszeichen",
@@ -8206,7 +8205,6 @@
         "kandidat_wandecke",
         "kandidat_ring",
         "kandidat_polygon",
-        "_rechtsrum",
         "_abschneiden",
         "Schatten",
         "Schatten.enthaelt",
@@ -9065,8 +9063,7 @@
         "_e_cm",
         "_eta_fc",
         "beton",
-        "sortenwerte",
-        "beton_frei"
+        "sortenwerte"
       ]
     },
     {
@@ -9078,8 +9075,7 @@
         "Stahlsorte",
         "duktilitaetsklasse",
         "stahlsorten_zum_anlegen",
-        "betonstahl",
-        "betonstahl_frei"
+        "betonstahl"
       ]
     },
     {
@@ -13658,6 +13654,10 @@
         "Stabvorlage.pruefen",
         "Stabvorlage.kennwerte",
         "rechtecktorsion",
+        "formel_a",
+        "formel_iy",
+        "formel_iz",
+        "formel_it",
         "_seiten",
         "_torsion",
         "_wie_um_y",
@@ -14157,11 +14157,12 @@
       "kurz": "die Formen der Stahlprofile, mit ihren Formeln.",
       "stichworte": [
         "_zwickel",
+        "_in_cm",
+        "_iy",
         "_u_torsion",
         "_rohr_traegheit",
         "ausgerundet",
-        "_u_umriss",
-        "_in_cm"
+        "_u_umriss"
       ]
     },
     {

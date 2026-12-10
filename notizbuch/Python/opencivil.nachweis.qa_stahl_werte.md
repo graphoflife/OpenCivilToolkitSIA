@@ -1,5 +1,5 @@
 ---
-erzeugt: 383550f1b79b
+erzeugt: 21f2c55401cd
 art: modul
 tags: [modul]
 ---
@@ -148,6 +148,7 @@ Die mitwirkenden Breiten der Bleche in Klasse 4, als Tabelle mit ihren Formeln.
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]

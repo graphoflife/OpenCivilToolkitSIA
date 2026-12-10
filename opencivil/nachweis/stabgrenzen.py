@@ -43,7 +43,8 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Sequence
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoff

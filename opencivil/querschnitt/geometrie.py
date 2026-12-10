@@ -43,8 +43,10 @@ from opencivil.core.wahl import Wahl
 Punkt = Tuple[float, float]
 
 #: Wie nahe zwei Lagen beieinander liegen duerfen, um als gleich zu gelten, in
-#: der Einheit der Punkte. Ein Millionstel Millimeter liegt weit unter allem,
-#: was jemand zeichnet, und weit ueber dem Rauschen gerechneter Kreispunkte.
+#: der Einheit der Punkte: im Querschnitt ein Millionstel Millimeter, beim
+#: Durchstanzen, das in Metern rechnet, ein Mikrometer. Beides liegt weit
+#: unter allem, was jemand zeichnet, und weit ueber dem Rauschen gerechneter
+#: Kreispunkte.
 TOLERANZ = 1e-6
 
 

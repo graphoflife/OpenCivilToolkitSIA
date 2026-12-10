@@ -1,5 +1,5 @@
 ---
-erzeugt: 5e022487a866
+erzeugt: f97f9c650a7f
 art: modul
 tags: [modul]
 ---
@@ -215,6 +215,7 @@ hierher.
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.sprache]]

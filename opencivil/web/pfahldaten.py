@@ -28,8 +28,8 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from opencivil.core.einheiten import KN, KNM, KPA, MM, MRAD
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.einheiten import KN, KNM, KPA, MM, MRAD, fest
+from opencivil.core.latex import Mathe
 from opencivil.core.rechenwerk import Loesung
 from opencivil.pfahl.aussen import Aussenbefund
 from opencivil.pfahl.innen import Innenbefund, bewehrungsradius, nach_abrostung

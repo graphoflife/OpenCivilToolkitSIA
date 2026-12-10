@@ -59,8 +59,8 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben, Prozedur
-from opencivil.core.einheiten import KN_PRO_M, MM, N_PRO_MM2, Groesse
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.einheiten import KN_PRO_M, MM, N_PRO_MM2, Groesse, fest
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.querschnitt.abtrennen import Abgetrennt, Schnitt

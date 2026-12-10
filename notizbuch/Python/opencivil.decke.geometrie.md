@@ -1,5 +1,5 @@
 ---
-erzeugt: b2f57ffae7a6
+erzeugt: 897bcf246fbe
 art: modul
 tags: [modul]
 ---
@@ -253,6 +253,7 @@ Intervalle, die sich berühren oder überlappen, zu einem.
 - [[opencivil.decke.richtungen]]
 - [[opencivil.decke.schnitt]]
 - [[opencivil.decke.streifen]]
+- [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.fachwerkmodell.grundstruktur]]
 - [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.fachwerkmodell.modell]]

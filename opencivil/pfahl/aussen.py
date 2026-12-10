@@ -44,8 +44,8 @@ from dataclasses import dataclass, field
 from typing import List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
-from opencivil.core.einheiten import GRAD, KN_PRO_M, KPA, M, M2, Groesse
-from opencivil.core.latex import Mathe, Zelle, fest
+from opencivil.core.einheiten import GRAD, KN_PRO_M, KPA, M, M2, Groesse, fest
+from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.geotechnik.tragfaehigkeit import tragfaehigkeitsfaktoren

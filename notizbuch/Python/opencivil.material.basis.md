@@ -1,5 +1,5 @@
 ---
-erzeugt: 20600b91340d
+erzeugt: 663b8740b607
 art: modul
 tags: [modul]
 ---
@@ -222,7 +222,6 @@ Giesst aus den Vorlagen ein Material mit eigenem Namensraum.
 ## Konstanten
 
 - `_SYMBOL = re.compile('^(?P<basis>.+?)(?:_\\{(?P<tief_lang>[^{}]*)\\}|_(?P<tief_…` – Symbol mit optionalem Index und optionalem Hochgestellten, z.B. `f_{yk}^{-}`.
-- `text_maskieren = text_latex` – Maskierung fuer `\text{...}`. Liegt in core.latex, weil es nichts mit Baustoffen zu tun hat – der Name bleibt hier als gewohnter Zugang stehen.
 - `ERDBESCHLEUNIGUNG = Groesse(10.0, M_PRO_S2)` – Die Erdbeschleunigung, die aus einer Dichte ein Gewicht macht – 10 m/s² nach Vorgabe des Benutzers (2026-10-23): so wiegt Stahlbeton 25 kN/m³ und Wasser 10 kN/m³. Bis 2026-11-27 stand sie bei den Stabwerken; seither braucht sie auch die Fluessigkeit ([[opencivil.material.fluessigkeit]]).
 
 ## Braucht

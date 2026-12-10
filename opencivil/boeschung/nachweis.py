@@ -59,8 +59,8 @@ from opencivil.boeschung.verfahren import (
 )
 from opencivil.boeschung.werk import Polygonsuchergebnis, Suchergebnis, am_rand, angehalten, schnittrand
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, KN_PRO_M, Groesse
-from opencivil.core.latex import Mathe, Zelle, als_text, fest
+from opencivil.core.einheiten import EINHEITSLOS, KN_PRO_M, Groesse, fest
+from opencivil.core.latex import Mathe, Zelle, als_text
 from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, Teilnachweis, Vergleich, grad_def,
 )

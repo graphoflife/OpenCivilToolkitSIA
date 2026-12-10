@@ -281,6 +281,35 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     (gehen ohne Durchstanzbewehrung nicht auf), der Grundbruch am Hang
     (auch das Gleiten geht nicht auf) und die Schwingzeit von Hand (in y
     ist T₁ zu lang).
+- **2.6 Kleine alte Punkte.**
+  - Weg: `betonstahl_frei`, `beton_frei`, `formeln_sammeln` mit
+    `Formeleintrag` und der zweite Name `text_maskieren`. Gerufen haben
+    sie nur Tests.
+  - Eine Maskierung für Markdown: `ohne_auszeichnung` in
+    `bericht/markdown.py` maskiert, was Markdown und Obsidian lesen,
+    ausser Betonung und Code. Das Notizbuch nimmt sie so, der Bericht
+    maskiert dazu Betonung und Code. Neu im Bericht: «%%», «==» und «[[»
+    bleiben Text. Vorher begann in Obsidian mit einem Namen wie «50%%
+    Last» ein Kommentar, der den Rest des Berichts verschluckte.
+  - Was auf null rundet, steht ohne Minus, jetzt auch in der
+    Zusammenfassung: in der Tabelle der Nachweise und bei einer Kennzahl
+    mit festen Stellen stand «-0.0». Die Regel steht einmal, in `fest`,
+    das dafür nach `core/einheiten.py` gezogen ist; auch
+    `Groesse.formatiert` rundet darüber.
+  - Die Tragrichtung eines Spannungsfalls der Platte ist ein Schalter mit
+    zwei Stellungen wie jeder andere: ein Klick irgendwo schaltet um.
+    Vorher schaltete nur ein Klick auf die andere Hälfte, und eine dritte
+    Stellung «x+y» war gebaut, aber nie zu sehen. `richtungsWahl` ist weg.
+  - Die Stahlprofile nehmen die Formeln für A, I_y, I_z und I_T von den
+    Vorlagen und rechnen sie mit `_in_cm` in cm² und cm⁴ um; vier
+    abgeschriebene Bausteine sind weg. Formeln, Namen und Seiten bleiben
+    Zeichen für Zeichen gleich.
+  - Das Durchstanzen nimmt `gegen_uhrzeiger` der Decke statt einer
+    eigenen Kopie, die `_rechtsrum` hiess und gegen den Uhrzeigersinn
+    drehte. Der Kommentar zu `TOLERANZ` sagt jetzt, dass sie beim
+    Durchstanzen, das in Metern rechnet, ein Mikrometer ist.
+  - Schon erledigt waren das Ableitbare in `apps.js` (die Zeilen baut
+    `bauteil()` aus ARTEN) und der Kopf von `lesen.py` (mit 1.11).
 
 ---
 

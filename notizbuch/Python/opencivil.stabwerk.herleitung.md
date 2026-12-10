@@ -1,5 +1,5 @@
 ---
-erzeugt: d652ada3fb44
+erzeugt: 9f36520bdf01
 art: modul
 tags: [modul]
 ---
@@ -138,6 +138,7 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.stabwerk.matrix]]

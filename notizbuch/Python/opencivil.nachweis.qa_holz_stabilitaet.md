@@ -1,5 +1,5 @@
 ---
-erzeugt: 481608540131
+erzeugt: 8d5e24d2b15c
 art: modul
 tags: [modul]
 ---
@@ -174,6 +174,7 @@ def knickwiderstand(self, a: str, si: float) -> Wert
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]

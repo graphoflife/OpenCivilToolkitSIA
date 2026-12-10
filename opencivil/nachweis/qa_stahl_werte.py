@@ -27,7 +27,8 @@ from functools import cached_property
 from typing import Dict, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.wert import Wert
 from opencivil.querschnitt.gesetzwahl import Rechenwahl, Werkstoffsatz

@@ -39,8 +39,8 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Nachweis, NachweisUrteil, Vergleich, grad_def,
 )
-from opencivil.core.einheiten import KN, Groesse
-from opencivil.core.latex import Mathe, als_text, fest
+from opencivil.core.einheiten import KN, Groesse, fest
+from opencivil.core.latex import Mathe, als_text
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse

@@ -1,5 +1,5 @@
 ---
-erzeugt: 02accb5c7326
+erzeugt: 8ddcdc0b3c86
 art: modul
 tags: [modul]
 ---
@@ -96,17 +96,6 @@ Einheit der Vorlage und so gerundet, wie der Bericht sie zeigt
 (`stellen`) – `{"E_cm": 32075.0}` bei C25/30. Fuer Vorgaben, die mit
 den Werten einer Sorte anfangen: das eigene Material eines
 Balkensystems.
-
-### beton_frei
-
-```python
-def beton_frei(name: str, werte: Mapping[str, Groesse], *, praefix: Optional[str]=None) -> Baustoff
-```
-
-Erzeugt einen frei definierten Beton ohne Sortentabelle.
-
-Erwartet mindestens `f_ck` und `f_ctm`; alles Weitere kann angegeben
-werden, um Normvorgaben zu ersetzen.
 
 
 ## Konstanten

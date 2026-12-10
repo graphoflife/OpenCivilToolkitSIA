@@ -7,7 +7,7 @@ from opencivil.core.einheiten import (
     CM2, DIMENSIONSLOS, EINHEITSLOS, GRAD, KG_PRO_M3, KN, KNM, KNM_PRO_M, KN_PRO_M,
     M, MM, MM2, MPA, N, N_PRO_MM2, PROZENT, SPANNUNG,
     DimensionsFehler, Dimension, Groesse,
-    einheit, empirisch, summe,
+    einheit, empirisch, fest, summe,
 )
 
 
@@ -143,6 +143,14 @@ class TestGroesseFormatierung(unittest.TestCase):
         self.assertEqual(Groesse(18.70, MPA).formatiert(2), "18.7")
         self.assertEqual(Groesse(300, MM).formatiert(0), "300")
         self.assertEqual(Groesse(0, MM).formatiert(2), "0")
+
+    def test_was_auf_null_rundet_hat_kein_minus(self):
+        """Eine Regel fuer jede Zahl, die dasteht: mit festen Stellen und ohne."""
+        self.assertEqual(fest(-0.04, 1), "0.0")
+        self.assertEqual(fest(-0.3, 0), "0")
+        self.assertEqual(fest(-0.06, 1), "-0.1")
+        self.assertEqual(Groesse(-0.001, MM).formatiert(2), "0")
+        self.assertEqual(Groesse(-1.5, MM).formatiert(2), "-1.5")
 
     def test_latex_mit_einheit(self):
         self.assertEqual(Groesse(16.67, MPA).als_latex(1), r"16.7\,\mathrm{MPa}")

@@ -1,5 +1,5 @@
 ---
-erzeugt: 142150870e15
+erzeugt: 5530352f06c5
 art: modul
 tags: [modul]
 ---
@@ -17,15 +17,6 @@ Overleaf einfuegen.
 Wie der Konsolenbericht rechnet auch dieser Baustein nichts: was im Bericht
 steht, legt [[opencivil.bericht.gliederung#bericht|opencivil.bericht.gliederung.bericht]] fest, hier wird es
 nur gesetzt.
-
-
-## FORMELN FUER WORD
-
-Word uebernimmt aus der Zwischenablage MathML als richtige, weiter
-bearbeitbare Formel. Die Oberflaeche rendert die hier erzeugten LaTeX-Zeichen-
-ketten ohnehin mit KaTeX, und KaTeX erzeugt neben der HTML-Darstellung auch
-MathML – der Kopierknopf braucht also nur diesen Teil in die Zwischenablage zu
-legen. [[opencivil.bericht.latex_dokument#formeln_sammeln|formeln_sammeln]] liefert die dafuer noetige Liste.
 
 
 ## EIGENSTAENDIG NUTZBAR
@@ -106,33 +97,6 @@ def schreibe(loesung: Loesung, pfad: str | Path, *, titel: str='Berechnung', unt
 ```
 
 Schreibt das `.tex` und uebersetzt es, wenn moeglich, zu PDF.
-
-### Formeleintrag
-
-```python
-@dataclass(frozen=True)
-class Formeleintrag
-```
-
-Eine einzeln kopierbare Formel.
-
-- `wert_id: str`
-- `titel: str`
-- `referenz: str`
-- `latex: str`
-
-### formeln_sammeln
-
-```python
-def formeln_sammeln(loesung: Loesung) -> List[Formeleintrag]
-```
-
-Liefert alle Formeln der Loesung einzeln.
-
-Gedacht fuer die Oberflaeche: jeder Eintrag bekommt einen Kopierknopf. Das
-LaTeX geht unveraendert in Overleaf oder in den Formeleditor von Word 365;
-fuer eine in Word weiter bearbeitbare Formel legt die Oberflaeche statt-
-dessen das von KaTeX miterzeugte MathML in die Zwischenablage.
 
 
 ## Konstanten

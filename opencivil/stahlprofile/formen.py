@@ -46,7 +46,8 @@ from typing import List, Mapping, Sequence, Tuple
 from opencivil.core.einheiten import CM2, CM4, EINHEITSLOS, MIO_MM4, MM, MM2, PROZENT, Groesse
 from opencivil.querschnitt.vorlagen import Mass, kreispunkte
 from opencivil.stabwerk.querschnitte import (
-    EINS, KREIS, KREISRING, RECHTECK, ROHRTORSION, Kennformel, Stabvorlage,
+    EINS, KREIS, KREISRING, RECHTECK, ROHRTORSION, Kennformel, Stabvorlage, formel_a, formel_it,
+    formel_iy, formel_iz,
 )
 
 Punkt = Tuple[float, float]
@@ -87,24 +88,21 @@ def _zw(r: Groesse, abstand: Groesse) -> Groesse:
     return i * r ** 4 + a * r ** 2 * abstand ** 2
 
 
-def _flaeche(form: str, vorlage: str, funktion) -> Kennformel:
-    return Kennformel("A", "A", CM2, 2, "Querschnittsfläche", vorlage, funktion,
-                      f"Fläche eines {form}")
+def _in_cm(f: Kennformel, momente: int = 2) -> Kennformel:
+    """
+    Eine Formel der Vorlagen, in den Einheiten der Profile: Flaechen in cm²
+    mit zwei Stellen, Momente in cm⁴ mit ``momente`` -- eine Laenge bleibt,
+    wie sie ist. Beim Vollstahl sind es vier: seine Masse sind frei, und ein
+    duenner Flachstahl, etwa 20 × 3 mm, haette mit zwei I = 0 cm⁴ statt
+    0.0045 (Benutzer, 2026-11-27).
+    """
+    neu = {MM2: (CM2, 2), MIO_MM4: (CM4, momente)}.get(f.einheit)
+    return f if neu is None else replace(f, einheit=neu[0], stellen=neu[1])
 
 
 def _iy(form: str, vorlage: str, funktion) -> Kennformel:
-    return Kennformel("I_y", "I_y", CM4, 2, "Flächenträgheitsmoment um y", vorlage, funktion,
-                      f"Flächenträgheitsmoment eines {form} um y")
-
-
-def _iz(form: str, vorlage: str, funktion) -> Kennformel:
-    return Kennformel("I_z", "I_z", CM4, 2, "Flächenträgheitsmoment um z", vorlage, funktion,
-                      f"Flächenträgheitsmoment eines {form} um z")
-
-
-def _it(form: str, vorlage: str, funktion) -> Kennformel:
-    return Kennformel("I_T", "I_T", CM4, 2, "Torsionsträgheitsmoment", vorlage, funktion,
-                      f"Torsionsträgheitsmoment eines {form}")
+    """Wie bei den Vorlagen -- nur heisst die Seite im Notizbuch «… um y», wie die um z."""
+    return formel_iy(f"{form} um y", vorlage, funktion)
 
 
 def _knoten(form: str, vorlage: str, funktion) -> Kennformel:
@@ -123,7 +121,7 @@ def _u_torsion(form: str, r: str) -> Tuple[Kennformel, Kennformel]:
               rf"@t_w\right) \cdot \left(2 \cdot @{r} + @t_f\right)}}\right)",
         lambda t_w, t_f, **k: 2 * (t_w + t_f + 3 * k[r]
                                    - (2 * (2 * k[r] + t_w) * (2 * k[r] + t_f)).wurzel()))
-    torsion = _it(
+    torsion = formel_it(
         form, r"\frac{2}{3} \cdot @b \cdot \left(@t_f\right)^{3} \cdot \left(1 - 0.315 \cdot "
               r"\frac{@t_f}{@b}\right) + \frac{1}{3} \cdot \left(@t_w\right)^{3} \cdot "
               r"\left(@h - 2 \cdot @t_f\right) + 2 \cdot \left(0.07 + 0.075 \cdot "
@@ -226,8 +224,8 @@ I_PROFIL = Stabvorlage(
     masse=(Mass("h", "h", "Höhe", 300.0), Mass("b", "b", "Breite", 150.0),
            Mass("t_w", "t_w", "Stegdicke", 7.1), Mass("t_f", "t_f", "Flanschdicke", 10.7),
            Mass("r", "r", "Ausrundung", 15.0)),
-    formeln=(
-        _flaeche(_I, r"2 \cdot @b \cdot @t_f + \left(@h - 2 \cdot @t_f\right) \cdot @t_w + "
+    formeln=tuple(_in_cm(f) for f in (
+        formel_a(_I, r"2 \cdot @b \cdot @t_f + \left(@h - 2 \cdot @t_f\right) \cdot @t_w + "
                      r"4 \cdot 0.2146 \cdot \left(@r\right)^{2}",
                  lambda h, b, t_w, t_f, r: (2 * b * t_f + (h - 2 * t_f) * t_w
                                             + 4 * ZWICKEL[0] * r ** 2)),
@@ -238,7 +236,7 @@ I_PROFIL = Stabvorlage(
             lambda h, b, t_w, t_f, r: (t_w * (h - 2 * t_f) ** 3 / 12 + b * t_f ** 3 / 6
                                        + b * t_f * (h - t_f) ** 2 / 2
                                        + 4 * _zw(r, h / 2 - t_f - ZWICKEL[1] * r))),
-        _iz(_I, r"\frac{@t_f \cdot \left(@b\right)^{3}}{6} + \frac{\left(@h - 2 \cdot @t_f\right)"
+        formel_iz(_I, r"\frac{@t_f \cdot \left(@b\right)^{3}}{6} + \frac{\left(@h - 2 \cdot @t_f\right)"
                 r" \cdot \left(@t_w\right)^{3}}{12} + 4 \cdot \left("
                 + _zwickel("r", r"\frac{@t_w}{2} + 0.2234 \cdot @r") + r"\right)",
             lambda h, b, t_w, t_f, r: (t_f * b ** 3 / 6 + (h - 2 * t_f) * t_w ** 3 / 12
@@ -246,14 +244,14 @@ I_PROFIL = Stabvorlage(
         _knoten(_I, r"\frac{\left(@r + \frac{@t_w}{2}\right)^{2} + \left(@r + @t_f\right)^{2} - "
                     r"\left(@r\right)^{2}}{@t_f + 2 \cdot @r}",
                 lambda t_w, t_f, r: ((r + t_w / 2) ** 2 + (r + t_f) ** 2 - r ** 2) / (t_f + 2 * r)),
-        _it(_I, r"\frac{2}{3} \cdot @b \cdot \left(@t_f\right)^{3} \cdot \left(1 - 0.63 \cdot "
+        formel_it(_I, r"\frac{2}{3} \cdot @b \cdot \left(@t_f\right)^{3} \cdot \left(1 - 0.63 \cdot "
                 r"\frac{@t_f}{@b}\right) + \frac{1}{3} \cdot \left(@h - 2 \cdot @t_f\right) \cdot "
                 r"\left(@t_w\right)^{3} + 2 \cdot \left(0.145 + 0.1 \cdot \frac{@r}{@t_f}\right) "
                 r"\cdot \frac{@t_w}{@t_f} \cdot \left(@d_K\right)^{4}",
             lambda b, t_f, h, t_w, r, d_K: (
                 2 / 3 * b * t_f ** 3 * (EINS - 0.63 * t_f / b) + (h - 2 * t_f) * t_w ** 3 / 3
                 + 2 * (Groesse(0.145, EINHEITSLOS) + 0.1 * r / t_f) * t_w / t_f * d_K ** 4)),
-    ),
+    )),
     pruefung=lambda m: None,
     umriss=_i_umriss,
 )
@@ -266,8 +264,8 @@ U_PARALLEL = Stabvorlage(
     masse=(Mass("h", "h", "Höhe", 200.0), Mass("b", "b", "Breite", 80.0),
            Mass("t_w", "t_w", "Stegdicke", 6.0), Mass("t_f", "t_f", "Flanschdicke", 11.0),
            Mass("r", "r", "Ausrundung", 13.0)),
-    formeln=(
-        _flaeche(_UPE, r"@h \cdot @t_w + 2 \cdot \left(@b - @t_w\right) \cdot @t_f + "
+    formeln=tuple(_in_cm(f) for f in (
+        formel_a(_UPE, r"@h \cdot @t_w + 2 \cdot \left(@b - @t_w\right) \cdot @t_f + "
                        r"2 \cdot 0.2146 \cdot \left(@r\right)^{2}",
                  lambda h, t_w, b, t_f, r: h * t_w + 2 * (b - t_w) * t_f + 2 * ZWICKEL[0] * r ** 2),
         Kennformel(
@@ -285,7 +283,7 @@ U_PARALLEL = Stabvorlage(
             lambda t_w, h, b, t_f, r: (t_w * h ** 3 / 12 + (b - t_w) * t_f ** 3 / 6
                                        + (b - t_w) * t_f * (h - t_f) ** 2 / 2
                                        + 2 * _zw(r, h / 2 - t_f - ZWICKEL[1] * r))),
-        _iz(_UPE, r"\frac{@h \cdot \left(@t_w\right)^{3}}{12} + \frac{@t_f \cdot \left(@b - @t_w"
+        formel_iz(_UPE, r"\frac{@h \cdot \left(@t_w\right)^{3}}{12} + \frac{@t_f \cdot \left(@b - @t_w"
                   r"\right)^{3}}{6} + @h \cdot @t_w \cdot \left(@e_y - \frac{@t_w}{2}\right)^{2} + "
                   r"2 \cdot \left(@b - @t_w\right) \cdot @t_f \cdot \left(\frac{@b + @t_w}{2} - "
                   r"@e_y\right)^{2} + 2 \cdot \left("
@@ -295,7 +293,7 @@ U_PARALLEL = Stabvorlage(
                                             + 2 * (b - t_w) * t_f * ((b + t_w) / 2 - e_y) ** 2
                                             + 2 * _zw(r, t_w + ZWICKEL[1] * r - e_y))),
         *_u_torsion(_UPE, "r"),
-    ),
+    )),
     pruefung=lambda m: None,
     umriss=lambda m: _u_umriss(m["h"], m["b"], m["t_w"], m["t_f"], m["t_f"], m["r"], 0.0),
 )
@@ -313,12 +311,12 @@ U_GENEIGT = Stabvorlage(
            Mass("r_2", "r_2", "Rundung an der Flanschspitze", 6.0),
            Mass("p", "p", "Neigung der Flansche", 8.0, einheit=PROZENT),
            Mass("c", "c", "Abstand der Stelle von t_f vom Rücken", 37.5)),
-    formeln=(
+    formeln=tuple(_in_cm(f) for f in (
         Kennformel("t_1", "t_1", MM, 2, "Flanschdicke am Steg", r"@t_f + @p \cdot \left(@c - @t_w\right)",
                    lambda t_f, p, c, t_w: t_f + p * (c - t_w), "Dicke des geneigten Flanschs am Steg"),
         Kennformel("t_2", "t_2", MM, 2, "Flanschdicke an der Spitze", r"@t_f - @p \cdot \left(@b - @c\right)",
                    lambda t_f, p, b, c: t_f - p * (b - c), "Dicke des geneigten Flanschs an der Spitze"),
-        _flaeche(_UNP, r"@b \cdot @h - \left(@b - @t_w\right) \cdot \left(@h - @t_1 - @t_2\right) + "
+        formel_a(_UNP, r"@b \cdot @h - \left(@b - @t_w\right) \cdot \left(@h - @t_1 - @t_2\right) + "
                        r"2 \cdot 0.2146 \cdot \left(\left(@r_1\right)^{2} - \left(@r_2\right)^{2}\right)",
                  lambda b, h, t_w, t_1, t_2, r_1, r_2: (b * h - (b - t_w) * (h - t_1 - t_2)
                                                         + 2 * ZWICKEL[0] * (r_1 ** 2 - r_2 ** 2))),
@@ -346,7 +344,7 @@ U_GENEIGT = Stabvorlage(
                 - (b - t_w) * (h - t_1 - t_2) * ((h - 2 * t_1) ** 2 + (h - 2 * t_2) ** 2) / 24
                 + 2 * _zw(r_1, h / 2 - t_1 - ZWICKEL[1] * r_1)
                 - 2 * _zw(r_2, h / 2 - t_2 + ZWICKEL[1] * r_2))),
-        _iz(_UNP, r"\frac{\left(@b\right)^{3} \cdot @h}{3} - \frac{@b - @t_w}{12} \cdot \left("
+        formel_iz(_UNP, r"\frac{\left(@b\right)^{3} \cdot @h}{3} - \frac{@b - @t_w}{12} \cdot \left("
                   r"\left(@h - 2 \cdot @t_1\right) \cdot \left(3 \cdot \left(@t_w\right)^{2} + 2 \cdot"
                   r" @t_w \cdot @b + \left(@b\right)^{2}\right) + \left(@h - 2 \cdot @t_2\right) \cdot "
                   r"\left(\left(@t_w\right)^{2} + 2 \cdot @t_w \cdot @b + 3 \cdot \left(@b\right)^{2}"
@@ -360,7 +358,7 @@ U_GENEIGT = Stabvorlage(
                 + 2 * _zw(r_1, t_w + ZWICKEL[1] * r_1) - 2 * _zw(r_2, b - ZWICKEL[1] * r_2)
                 - A * e_y ** 2)),
         *_u_torsion(_UNP, "r_1"),
-    ),
+    )),
     pruefung=lambda m: None,
     umriss=lambda m: _u_umriss(*(U_GENEIGT.kennwerte(m)[k].in_einheit(MM)
                                  for k in ("h", "b", "t_w", "t_1", "t_2", "r_1", "r_2"))),
@@ -374,13 +372,13 @@ RECHTECKROHR_GERUNDET = Stabvorlage(
     masse=(Mass("h", "h", "Höhe", 200.0), Mass("b", "b", "Breite", 100.0),
            Mass("t", "t", "Wanddicke", 8.0), Mass("r_o", "r_o", "Radius aussen", 20.0),
            Mass("r_i", "r_i", "Radius innen", 12.0)),
-    formeln=(
-        _flaeche(_RRG, r"2 \cdot @t \cdot \left(@h + @b - 2 \cdot @t\right) - 4 \cdot 0.2146 \cdot "
+    formeln=tuple(_in_cm(f) for f in (
+        formel_a(_RRG, r"2 \cdot @t \cdot \left(@h + @b - 2 \cdot @t\right) - 4 \cdot 0.2146 \cdot "
                        r"\left(\left(@r_o\right)^{2} - \left(@r_i\right)^{2}\right)",
                  lambda t, h, b, r_o, r_i: (2 * t * (h + b - 2 * t)
                                             - 4 * ZWICKEL[0] * (r_o ** 2 - r_i ** 2))),
         _rohr_traegheit(_iy, quer="h", laengs="b"),
-        _rohr_traegheit(_iz, quer="b", laengs="h"),
+        _rohr_traegheit(formel_iz, quer="b", laengs="h"),
         Kennformel("p_m", "p_m", MM, 1, "Umfang der Mittellinie",
                    r"2 \cdot \left(@h + @b - 2 \cdot @t\right) - \left(@r_o + @r_i\right) \cdot "
                    r"\left(4 - \pi\right)",
@@ -393,23 +391,11 @@ RECHTECKROHR_GERUNDET = Stabvorlage(
                    f"Umschlossene Fläche eines {_RRG}"),
         # Dieselbe Formel wie beim Rechteckrohr der Vorlagen -- nur p_m und A_m
         # haben hier runde Ecken. Darum dieselbe Seite.
-        _it("Rechteckrohrs", *ROHRTORSION),
-    ),
+        formel_it("Rechteckrohrs", *ROHRTORSION),
+    )),
     pruefung=lambda m: None,
     umriss=_rohr_umriss,
 )
-
-
-def _in_cm(f: Kennformel, momente: int = 2) -> Kennformel:
-    """
-    Eine Formel der Vorlagen, in den Einheiten der Profile: Flaechen in cm²
-    mit zwei Stellen, Momente in cm⁴ mit ``momente`` -- eine Laenge bleibt,
-    wie sie ist. Beim Vollstahl sind es vier: seine Masse sind frei, und ein
-    duenner Flachstahl, etwa 20 × 3 mm, haette mit zwei I = 0 cm⁴ statt
-    0.0045 (Benutzer, 2026-11-27).
-    """
-    neu = {MM2: (CM2, 2), MIO_MM4: (CM4, momente)}.get(f.einheit)
-    return f if neu is None else replace(f, einheit=neu[0], stellen=neu[1])
 
 
 def _rundrohr_umriss(m: Mapping[str, float]) -> List[List[Punkt]]:

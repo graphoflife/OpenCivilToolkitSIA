@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.nachweis import NachweisUrteil, gesamturteil
-from opencivil.core.einheiten import MM, MM2, Groesse
+from opencivil.core.einheiten import MM, MM2, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle, als_text
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
 from opencivil.core.rechenwerk import Loesung
@@ -194,7 +194,7 @@ def _groesse(wert: Optional[Wert]) -> Zelle:
     if wert is None:
         return "–"
     zahl = wert.groesse.in_einheit(wert.einheit)
-    return Mathe(rf"{wert.symbol} = {zahl:.{wert.definition.stellen}f}"
+    return Mathe(rf"{wert.symbol} = {fest(zahl, wert.definition.stellen)}"
                  rf"{wert.einheit.als_latex()}")
 
 

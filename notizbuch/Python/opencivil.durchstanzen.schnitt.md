@@ -1,5 +1,5 @@
 ---
-erzeugt: 80d0f0b3d38e
+erzeugt: fe4aa03a19a7
 art: modul
 tags: [modul]
 ---
@@ -321,14 +321,6 @@ scharfen Ecken: jede Gerade zählt `eckenbereich` von ihren Ecken her
 (Figur 23a) – der Schnitt innerhalb einer Stufe auf der Gegenseite
 ([[opencivil.durchstanzen.stufen|.stufen]]). Was jenseits eines Plattenrands liegt, zählt nicht.
 
-### _rechtsrum
-
-```python
-def _rechtsrum(punkte: Sequence[Punkt]) -> List[Punkt]
-```
-
-Das Polygon gegen den Uhrzeigersinn.
-
 ### _abschneiden
 
 ```python
@@ -500,6 +492,7 @@ er nach dem, der zum Rand läuft. `stelle` wie in [[opencivil.durchstanzen.schni
 
 ## Braucht
 
+- [[opencivil.decke.geometrie]]
 - [[opencivil.querschnitt.geometrie]]
 
 ## Gebraucht von

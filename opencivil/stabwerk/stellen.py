@@ -40,8 +40,8 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Prozedur
-from opencivil.core.einheiten import MM
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.einheiten import MM, fest
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.sprache import aufgezaehlt
 from opencivil.stabwerk.verlauf import SCHNITTGROESSEN, Extrem, Stabverlauf, grenzwerte

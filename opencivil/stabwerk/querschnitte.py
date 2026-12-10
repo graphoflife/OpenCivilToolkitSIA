@@ -144,22 +144,22 @@ def rechtecktorsion(t: Groesse, s: Groesse) -> Groesse:
     return s * t ** 3 * (EINS / 3 - 0.21 * t / s * (EINS - t ** 4 / (12 * s ** 4)))
 
 
-def _flaeche(name: str, vorlage: str, funktion) -> Kennformel:
+def formel_a(name: str, vorlage: str, funktion) -> Kennformel:
     return Kennformel("A", "A", MM2, 0, "Querschnittsfläche", vorlage, funktion,
                       f"Fläche eines {name}")
 
 
-def _iy(name: str, vorlage: str, funktion) -> Kennformel:
+def formel_iy(name: str, vorlage: str, funktion) -> Kennformel:
     return Kennformel("I_y", "I_y", MIO_MM4, 2, "Flächenträgheitsmoment um y", vorlage, funktion,
                       f"Flächenträgheitsmoment eines {name}")
 
 
-def _iz(name: str, vorlage: str, funktion) -> Kennformel:
+def formel_iz(name: str, vorlage: str, funktion) -> Kennformel:
     return Kennformel("I_z", "I_z", MIO_MM4, 2, "Flächenträgheitsmoment um z", vorlage, funktion,
                       f"Flächenträgheitsmoment eines {name} um z")
 
 
-def _it(name: str, vorlage: str, funktion) -> Kennformel:
+def formel_it(name: str, vorlage: str, funktion) -> Kennformel:
     return Kennformel("I_T", "I_T", MIO_MM4, 2, "Torsionsträgheitsmoment", vorlage, funktion,
                       f"Torsionsträgheitsmoment eines {name}")
 
@@ -197,13 +197,13 @@ def _torsion(name: str, teile: Tuple[Tuple[int, str], ...]) -> Kennformel:
                    for anzahl, nummer in teile]
         return sum(glieder[1:], glieder[0])
 
-    return _it(name, " + ".join(glied(*teil) for teil in teile), funktion)
+    return formel_it(name, " + ".join(glied(*teil) for teil in teile), funktion)
 
 
 def _wie_um_y(name: str) -> Tuple[Kennformel, Kennformel]:
     """``I_z`` und ``I_T`` eines Kreisquerschnitts: um jede Achse dasselbe, polar das Doppelte."""
-    return (_iz(name, "@I_y", lambda I_y: I_y),
-            _it(name, r"2 \cdot @I_y", lambda I_y: 2 * I_y))
+    return (formel_iz(name, "@I_y", lambda I_y: I_y),
+            formel_it(name, r"2 \cdot @I_y", lambda I_y: 2 * I_y))
 
 
 #: Rechteck: b breit, h hoch.
@@ -211,10 +211,10 @@ RECHTECK = Stabvorlage(
     schluessel="rechteck", name="Rechteck",
     masse=(Mass("b", "b", "Breite", 300.0), Mass("h", "h", "Höhe", 600.0)),
     formeln=(
-        _flaeche("Rechtecks", r"@b \cdot @h", lambda b, h: b * h),
-        _iy("Rechtecks", r"\frac{@b \cdot \left(@h\right)^{3}}{12}",
+        formel_a("Rechtecks", r"@b \cdot @h", lambda b, h: b * h),
+        formel_iy("Rechtecks", r"\frac{@b \cdot \left(@h\right)^{3}}{12}",
             lambda b, h: b * h ** 3 / 12.0),
-        _iz("Rechtecks", r"\frac{@h \cdot \left(@b\right)^{3}}{12}",
+        formel_iz("Rechtecks", r"\frac{@h \cdot \left(@b\right)^{3}}{12}",
             lambda b, h: h * b ** 3 / 12.0),
         *_seiten("Rechtecks", "", "", ("@b", lambda m: m["b"]), ("@h", lambda m: m["h"])),
         _torsion("Rechtecks", ((1, ""),)),
@@ -228,9 +228,9 @@ KREIS = Stabvorlage(
     schluessel="kreis", name="Kreis",
     masse=(Mass("d", "d", "Durchmesser", 400.0),),
     formeln=(
-        _flaeche("Kreises", r"\frac{\pi \cdot \left(@d\right)^{2}}{4}",
+        formel_a("Kreises", r"\frac{\pi \cdot \left(@d\right)^{2}}{4}",
                  lambda d: math.pi * d ** 2 / 4.0),
-        _iy("Kreises", r"\frac{\pi \cdot \left(@d\right)^{4}}{64}",
+        formel_iy("Kreises", r"\frac{\pi \cdot \left(@d\right)^{4}}{64}",
             lambda d: math.pi * d ** 4 / 64.0),
         *_wie_um_y("Kreises"),
     ),
@@ -243,10 +243,10 @@ KREISRING = Stabvorlage(
     schluessel="kreisring", name="Kreisring",
     masse=(Mass("D", "D", "Aussendurchmesser", 300.0), Mass("t", "t", "Wanddicke", 20.0)),
     formeln=(
-        _flaeche("Kreisrings",
+        formel_a("Kreisrings",
                  r"\frac{\pi \cdot \left(\left(@D\right)^{2} - \left(@D - 2 \cdot @t\right)^{2}\right)}{4}",
                  lambda D, t: math.pi * (D ** 2 - (D - 2.0 * t) ** 2) / 4.0),
-        _iy("Kreisrings",
+        formel_iy("Kreisrings",
             r"\frac{\pi \cdot \left(\left(@D\right)^{4} - \left(@D - 2 \cdot @t\right)^{4}\right)}{64}",
             lambda D, t: math.pi * (D ** 4 - (D - 2.0 * t) ** 4) / 64.0),
         *_wie_um_y("Kreisrings"),
@@ -263,14 +263,14 @@ RECHTECKROHR = Stabvorlage(
     masse=(Mass("b", "b", "Breite", 200.0), Mass("h", "h", "Höhe", 300.0),
            Mass("t", "t", "Wanddicke", 12.0)),
     formeln=(
-        _flaeche("Rechteckrohrs",
+        formel_a("Rechteckrohrs",
                  r"@b \cdot @h - \left(@b - 2 \cdot @t\right) \cdot \left(@h - 2 \cdot @t\right)",
                  lambda b, h, t: b * h - (b - 2.0 * t) * (h - 2.0 * t)),
-        _iy("Rechteckrohrs",
+        formel_iy("Rechteckrohrs",
             r"\frac{@b \cdot \left(@h\right)^{3} - \left(@b - 2 \cdot @t\right) \cdot "
             r"\left(@h - 2 \cdot @t\right)^{3}}{12}",
             lambda b, h, t: (b * h ** 3 - (b - 2.0 * t) * (h - 2.0 * t) ** 3) / 12.0),
-        _iz("Rechteckrohrs",
+        formel_iz("Rechteckrohrs",
             r"\frac{@h \cdot \left(@b\right)^{3} - \left(@h - 2 \cdot @t\right) \cdot "
             r"\left(@b - 2 \cdot @t\right)^{3}}{12}",
             lambda b, h, t: (h * b ** 3 - (h - 2.0 * t) * (b - 2.0 * t) ** 3) / 12.0),
@@ -280,7 +280,7 @@ RECHTECKROHR = Stabvorlage(
         Kennformel("A_m", "A_m", MM2, 0, "von der Mittellinie umschlossene Fläche",
                    r"\left(@b - @t\right) \cdot \left(@h - @t\right)",
                    lambda b, h, t: (b - t) * (h - t), "Umschlossene Fläche eines Rechteckrohrs"),
-        _it("Rechteckrohrs", *ROHRTORSION),
+        formel_it("Rechteckrohrs", *ROHRTORSION),
     ),
     pruefung=lambda m: (None if 2.0 * m["t"] < min(m["b"], m["h"])
                         else "Die Wand t ist zu dick: 2·t muss kleiner als b und h sein."),
@@ -294,7 +294,7 @@ T_QUERSCHNITT = Stabvorlage(
     masse=(Mass("b", "b", "Flanschbreite", 1000.0), Mass("h", "h", "Höhe", 600.0),
            Mass("b_w", "b_w", "Stegbreite", 300.0), Mass("h_f", "h_f", "Flanschdicke", 200.0)),
     formeln=(
-        _flaeche("T-Querschnitts", r"@b \cdot @h_f + @b_w \cdot \left(@h - @h_f\right)",
+        formel_a("T-Querschnitts", r"@b \cdot @h_f + @b_w \cdot \left(@h - @h_f\right)",
                  lambda b, h, b_w, h_f: b * h_f + b_w * (h - h_f)),
         Kennformel(
             "z_S", "z_S", MM, 1, "Abstand des Schwerpunkts vom oberen Rand",
@@ -302,7 +302,7 @@ T_QUERSCHNITT = Stabvorlage(
             r"\left(@h + @h_f\right) / 2}{@A}",
             lambda b, h, b_w, h_f, A: (b * h_f ** 2 / 2.0 + b_w * (h - h_f) * (h + h_f) / 2.0) / A,
             "Schwerpunkt eines T-Querschnitts"),
-        _iy(
+        formel_iy(
             "T-Querschnitts",
             r"\frac{@b \cdot \left(@h_f\right)^{3}}{12} + @b \cdot @h_f \cdot "
             r"\left(@z_S - \frac{@h_f}{2}\right)^{2} + \frac{@b_w \cdot \left(@h - @h_f\right)^{3}}{12}"
@@ -310,7 +310,7 @@ T_QUERSCHNITT = Stabvorlage(
             lambda b, h, b_w, h_f, z_S: (b * h_f ** 3 / 12.0 + b * h_f * (z_S - h_f / 2.0) ** 2
                                          + b_w * (h - h_f) ** 3 / 12.0
                                          + b_w * (h - h_f) * ((h + h_f) / 2.0 - z_S) ** 2)),
-        _iz("T-Querschnitts",
+        formel_iz("T-Querschnitts",
             r"\frac{@h_f \cdot \left(@b\right)^{3} + \left(@h - @h_f\right) \cdot "
             r"\left(@b_w\right)^{3}}{12}",
             lambda b, h, b_w, h_f: (h_f * b ** 3 + (h - h_f) * b_w ** 3) / 12.0),
@@ -330,14 +330,14 @@ DOPPEL_T = Stabvorlage(
     masse=(Mass("b", "b", "Flanschbreite", 200.0), Mass("h", "h", "Höhe", 400.0),
            Mass("t_f", "t_f", "Flanschdicke", 16.0), Mass("t_w", "t_w", "Stegdicke", 9.0)),
     formeln=(
-        _flaeche("Doppel-T-Querschnitts",
+        formel_a("Doppel-T-Querschnitts",
                  r"2 \cdot @b \cdot @t_f + @t_w \cdot \left(@h - 2 \cdot @t_f\right)",
                  lambda b, h, t_f, t_w: 2.0 * b * t_f + t_w * (h - 2.0 * t_f)),
-        _iy("Doppel-T-Querschnitts",
+        formel_iy("Doppel-T-Querschnitts",
             r"\frac{@b \cdot \left(@h\right)^{3} - \left(@b - @t_w\right) \cdot "
             r"\left(@h - 2 \cdot @t_f\right)^{3}}{12}",
             lambda b, h, t_f, t_w: (b * h ** 3 - (b - t_w) * (h - 2.0 * t_f) ** 3) / 12.0),
-        _iz("Doppel-T-Querschnitts",
+        formel_iz("Doppel-T-Querschnitts",
             r"\frac{2 \cdot @t_f \cdot \left(@b\right)^{3} + \left(@h - 2 \cdot @t_f\right) \cdot "
             r"\left(@t_w\right)^{3}}{12}",
             lambda b, h, t_f, t_w: (2.0 * t_f * b ** 3 + (h - 2.0 * t_f) * t_w ** 3) / 12.0),
@@ -365,14 +365,14 @@ TRAPEZ = Stabvorlage(
     masse=(Mass("b_o", "b_o", "Breite oben", 400.0), Mass("b_u", "b_u", "Breite unten", 250.0),
            Mass("h", "h", "Höhe", 500.0)),
     formeln=(
-        _flaeche("Trapezes", r"\frac{\left(@b_o + @b_u\right) \cdot @h}{2}",
+        formel_a("Trapezes", r"\frac{\left(@b_o + @b_u\right) \cdot @h}{2}",
                  lambda b_o, b_u, h: (b_o + b_u) * h / 2.0),
-        _iy("Trapezes",
+        formel_iy("Trapezes",
             r"\frac{\left(@h\right)^{3} \cdot \left(\left(@b_o\right)^{2} + 4 \cdot @b_o \cdot @b_u"
             r" + \left(@b_u\right)^{2}\right)}{36 \cdot \left(@b_o + @b_u\right)}",
             lambda b_o, b_u, h: h ** 3 * (b_o ** 2 + 4.0 * b_o * b_u + b_u ** 2)
             / (36.0 * (b_o + b_u))),
-        _iz("Trapezes",
+        formel_iz("Trapezes",
             r"\frac{@h \cdot \left(@b_o + @b_u\right) \cdot \left(\left(@b_o\right)^{2} + "
             r"\left(@b_u\right)^{2}\right)}{48}",
             lambda b_o, b_u, h: h * (b_o + b_u) * (b_o ** 2 + b_u ** 2) / 48.0),

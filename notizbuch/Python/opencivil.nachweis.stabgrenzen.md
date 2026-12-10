@@ -1,5 +1,5 @@
 ---
-erzeugt: d30c830e5cf9
+erzeugt: 4c4cd86ba4f5
 art: modul
 tags: [modul]
 ---
@@ -158,6 +158,7 @@ Welche Elemente zu welcher Grenze gehoeren.
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]

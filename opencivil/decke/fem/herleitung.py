@@ -25,7 +25,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, List, Optional
 
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
 from opencivil.decke import geometrie as geo
 from opencivil.decke.fem import auswertung

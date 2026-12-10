@@ -43,8 +43,8 @@ from typing import Dict, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Nachweis, NachweisUrteil, Vergleich, grad_def
-from opencivil.core.einheiten import GRAD, KN, KNM, MM, Groesse
-from opencivil.core.latex import Mathe, als_text, fest
+from opencivil.core.einheiten import GRAD, KN, KNM, MM, Groesse, fest
+from opencivil.core.latex import Mathe, als_text
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef, grad_als_text
 from opencivil.querschnitt import schubwaende as sw

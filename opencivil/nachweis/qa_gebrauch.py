@@ -74,8 +74,8 @@ from typing import Dict, List, Optional, Sequence, Tuple, Type
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Ausgang, Fallausgang, Vergleich, grad_def
-from opencivil.core.einheiten import MM, Groesse
-from opencivil.core.latex import Mathe, angabe, bedingung, fest, vergleich
+from opencivil.core.einheiten import MM, Groesse, fest
+from opencivil.core.latex import Mathe, angabe, bedingung, vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.suche import illinois
 from opencivil.core.wert import Wert, kennung_aus

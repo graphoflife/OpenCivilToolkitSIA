@@ -1,5 +1,5 @@
 ---
-erzeugt: 899bf5b4a3ef
+erzeugt: 1a482043fe62
 art: modul
 tags: [modul]
 ---
@@ -221,6 +221,7 @@ F auf zwei Stellen – ∞, wo nichts treibt.
 - [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 

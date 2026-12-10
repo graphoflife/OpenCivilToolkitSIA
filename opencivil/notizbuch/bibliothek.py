@@ -43,6 +43,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
+from opencivil.bericht.markdown import ohne_auszeichnung
 from opencivil.notizbuch.namen import sortierschluessel
 from opencivil.notizbuch.tresor import Seite
 
@@ -596,12 +597,12 @@ def _ist_fortsetzung(heraus: List[str]) -> bool:
 
 
 def _maskieren(text: str, *, am_anfang: bool) -> str:
-    """Was Markdown, Obsidian oder MathJax anders lesen wuerden -- und der Gedankenstrich."""
-    text = text.replace("\\", "\\\\")
-    for zeichen in ("$", "<", "|"):
-        text = text.replace(zeichen, "\\" + zeichen)
-    for doppelt in ("%%", "==", "[["):
-        text = text.replace(doppelt, "\\" + doppelt[0] + "\\" + doppelt[1])
+    """
+    Was Markdown, Obsidian oder MathJax anders lesen wuerden
+    (:func:`~opencivil.bericht.markdown.ohne_auszeichnung`) -- am Anfang auch
+    ein Titel oder Zitat -- und der Gedankenstrich.
+    """
+    text = ohne_auszeichnung(text)
     if am_anfang:
         text = re.sub(r"^(\s*)([#>])", r"\1\\\2", text)
     return _STRICH.sub("–", text)

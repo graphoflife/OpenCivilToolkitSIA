@@ -1,5 +1,5 @@
 ---
-erzeugt: 3aa154b5019b
+erzeugt: 2b89f0ca6354
 art: modul
 tags: [modul]
 ---
@@ -73,14 +73,6 @@ Erzeugt einen Betonstahl aus der Sortentabelle.
 
 :param sorte: Bezeichnung aus [[opencivil.material.betonstahl#Konstanten|STAHLSORTEN]], z.B. `'B500B'`.
 :param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
-
-### betonstahl_frei
-
-```python
-def betonstahl_frei(name: str, werte: Mapping[str, Groesse], *, praefix: Optional[str]=None) -> Baustoff
-```
-
-Erzeugt einen frei definierten Betonstahl ohne Sortentabelle.
 
 
 ## Konstanten

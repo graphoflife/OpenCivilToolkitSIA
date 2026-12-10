@@ -55,8 +55,8 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Kennzahlprozedur
-from opencivil.core.einheiten import M, MM, MN, MN_PRO_M, MNM, MNM2, MNM_PRO_RAD, Groesse
-from opencivil.core.latex import Mathe, Zelle, fest
+from opencivil.core.einheiten import M, MM, MN, MN_PRO_M, MNM, MNM2, MNM_PRO_RAD, Groesse, fest
+from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.pfahl import bettung, buch

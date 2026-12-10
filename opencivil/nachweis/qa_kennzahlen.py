@@ -43,8 +43,8 @@ import math
 from typing import Dict, List, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Kennzahlprozedur
-from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, KN, KNM, Groesse
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, KN, KNM, Groesse, fest
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.material.betonstahl import STAHLDICHTE
 from opencivil.querschnitt import schubwaende as sw

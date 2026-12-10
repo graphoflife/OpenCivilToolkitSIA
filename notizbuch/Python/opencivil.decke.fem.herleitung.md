@@ -1,5 +1,5 @@
 ---
-erzeugt: d349fc61a0d9
+erzeugt: 5ff8336ac17b
 art: modul
 tags: [modul]
 ---
@@ -92,6 +92,7 @@ Wo ein Wert eines Trägers liegt – ausser er steht als null da.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.decke.fem.auswertung]]

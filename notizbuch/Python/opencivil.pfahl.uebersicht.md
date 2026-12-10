@@ -1,5 +1,5 @@
 ---
-erzeugt: 55fd08c4d044
+erzeugt: 9bb5623bc083
 art: modul
 tags: [modul]
 ---
@@ -36,6 +36,7 @@ Je Widerstand eine Zeile, in kN: Druck und Zug nebeneinander.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]

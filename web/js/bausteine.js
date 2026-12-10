@@ -505,41 +505,6 @@ function vorgabezeile(klasse, eintrag, f, aendern) {
 }
 
 /**
- * Eine Einwirkung auf einer Zeile:
- *
- *     [Name] M_Ed [.] N_Ed [.] V_Ed [.] [x|y|beide] [×]
- *
- * Der Massstab fehlt bewusst: der Kern misst waagrecht, ausser nahe den
- * Spitzen der Resistenzlinie -- dort senkrecht. Welcher Weg gegriffen hat,
- * steht beim Nachweis.
- */
-/**
- * Dreistellungs-Schalter für die Tragrichtung einer Einwirkung.
- *
- * Dieselben Farben wie bei den Lagen -- x blau, y kupfer -- damit man beim
- * Blick auf die Maske nicht überlegen muss, welche Richtung welche ist. `x+y`
- * bekommt ein sanftes Violett: die Mischung aus beiden.
- */
-export function richtungsWahl(gewaehlt, setzen, nur = null) {
-  // `nur` schränkt die Stellungen ein. Ein Querschnittsbild zeigt einen
-  // Schnitt, und der liegt in einer Richtung -- «beide» wäre dort keine
-  // Antwort, sondern zwei.
-  const stellungen = [
-    ['x', 'x', 'nur x-Richtung'],
-    ['y', 'y', 'nur y-Richtung'],
-    ['beide', 'x+y', 'beide Tragrichtungen'],
-  ].filter(([wert]) => !nur || nur.includes(wert));
-  return el('span.schalter.schalter-richtung', {
-    title: 'In welcher Tragrichtung nachgewiesen wird',
-  }, stellungen.map(([wert, text, beschreibung]) => el('button.schalter-halb', {
-    text,
-    title: beschreibung,
-    class: `ist-${wert}${gewaehlt === wert ? ' ist-an' : ''}`,
-    on: { click: () => { if (gewaehlt !== wert) setzen(wert); } },
-  })));
-}
-
-/**
  * Ein Schalter mit zwei Stellungen: ein einziger Knopf, die gewählte Hälfte
  * farbig. Ein Klick irgendwo darauf schaltet um, nicht nur einer auf die
  * andere Hälfte (Benutzer, 2026-10-16). `stellungen` sind zwei

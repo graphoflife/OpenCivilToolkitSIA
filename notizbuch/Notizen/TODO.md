@@ -73,7 +73,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] Sinnbilder: nur, was die Seite lädt; die Familien leitet erst 4.2 ab
   - [x] Startbeispiel
   - [x] Texte der Beispiele
-- [ ] 2.6 Kleine alte Punkte vom 2026-11-15/19
+- [x] 2.6 Kleine alte Punkte vom 2026-11-15/19 (2026-12-10)
 
 ### Phase 3 – Kern: eine Stelle je Regel
 
@@ -92,6 +92,9 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [ ] 3.10 Erdbeben-Standort einmal
 - [ ] 3.11 Boden einmal (`Festigkeitswerte`, `lagen()`)
 - [ ] 3.12 Ebene Geometrie einmal (`core/ebene.py`)
+  - Dabei: `gegen_uhrzeiger` steht in `decke/geometrie.py`, seit 2.6 nimmt
+    es auch das Durchstanzen; `flaeche` steht dort und in
+    `querschnitt/geometrie.py`. Alle drei nach `core/ebene.py`.
 - [ ] 3.13 Stabwerk: eine Herleitung, ein Paket
 - [ ] 3.14 Durchstanzen: `rotation.py`, `_leisten_schreiben` geteilt
 - [ ] 3.15 Elemente der Querschnittsanalyse aus einer Tafel
@@ -1935,16 +1938,23 @@ empfohlenen Reihenfolge, 3 und 4 nach den kleinen.
         `einheiten.py`, nicht in `zusammenfassung._groesse` und
         `Kennzahl.text` («-0.0»). Zwei Markdown-Maskierungen
         (`bibliothek._maskieren`, `bericht/markdown.text_markdown`).
+        Erledigt (2026-12-10): `fest` steht in `einheiten.py`, alle vier
+        runden darüber; beide Maskierungen haben einen Kern,
+        `ohne_auszeichnung`. Siehe [[Entwicklung]].
       - Schalter fünfmal gebaut (`richtungsWahl` hat einen Nutzer und eine
         tote Stellung «beide»); `zahlfeld` und `namensfeld` weisen mit zwei
-        Wortlauten ab.
+        Wortlauten ab. `richtungsWahl` ist weg (2026-12-10): die
+        Tragrichtung ist ein `zweiSchalter`. Die zwei Wortlaute: 5.1.
       - Versalien über Formelzeichen: 12-mal `uppercase`, 11-mal wieder
         aufgehoben, 14-mal `ist-wortlaut`. Entschieden (Benutzer,
         2026-11-19): Schalter ohne Versalien.
       - In den Zeilen von `apps.js` steht Ableitbares doppelt (`fehlt` neben
-        `braucht`, `einrichten` dreimal gleich).
+        `braucht`, `einrichten` dreimal gleich). Erledigt, gesehen am
+        2026-12-10: die Zeilen baut `bauteil()` aus ARTEN; `braucht`
+        bleibt bis 3.8.
       - Ungenutzt: `betonstahl_frei`; nur in Tests: `beton_frei`,
         `formeln_sammeln` und `Formeleintrag`; der Alias `text_maskieren`.
+        Erledigt (2026-12-10): alle weg.
       - Erledigt (2026-11-19): `naechsteKennung` vergab die
         grösste plus eins – LK3 löschen, die nächste hiess wieder LK3, und
         eine Diagrammzeile, die auf die gelöschte zeigte, zeigte still die
@@ -2034,10 +2044,12 @@ der grosse.
       die Aktionen der Auswahl nach `cad_auswahl.js` – dann fällt der Haken
       `a.aktionen` weg –, die Bedienung im Raum in die Ansicht aus 4b, die
       Eingabe mit Maus und Tasten (rund 260 Zeilen) in eine eigene Datei.
-- [ ] **8. Klein.** `stahlprofile/formen.py` schreibt `_flaeche`, `_iy`, `_iz`
+- [x] **8. Klein.** `stahlprofile/formen.py` schreibt `_flaeche`, `_iy`, `_iz`
       und `_it` aus `querschnitte.py` ab, nur in cm, obwohl `_in_cm` genau
       das tut. (`nur_drehung` und `transponiert_mal` sind mit Punkt 1
-      weggefallen.)
+      weggefallen.) Erledigt (2026-12-10): die Profile nehmen
+      `formel_a`, `formel_iy`, `formel_iz` und `formel_it` der Vorlagen
+      und rechnen sie mit `_in_cm` um.
 - [ ] **9. Die Geometrie des Raums gehört jetzt beiden Arten.** Seit Punkt
       1 rechnet auch die Ebene mit `stabwerk3d/raum.py` und
       `stabwerk3d/stab.py`, und `stabwerk/stab.py` ist nur noch der ebene

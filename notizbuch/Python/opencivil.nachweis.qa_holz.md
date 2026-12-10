@@ -1,5 +1,5 @@
 ---
-erzeugt: 53e2e4b767d4
+erzeugt: eda8b26ceeeb
 art: modul
 tags: [modul]
 ---
@@ -208,6 +208,7 @@ def _querkraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, V: Dict[st
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]

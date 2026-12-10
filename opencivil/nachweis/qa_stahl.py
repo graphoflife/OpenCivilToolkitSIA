@@ -38,8 +38,8 @@ import math
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
-from opencivil.core.einheiten import CM3, MIO_MM4, Groesse
-from opencivil.core.latex import Mathe, als_text, fest
+from opencivil.core.einheiten import CM3, MIO_MM4, Groesse, fest
+from opencivil.core.latex import Mathe, als_text
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich,
     grad_def,

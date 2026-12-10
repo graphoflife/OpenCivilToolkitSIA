@@ -23,8 +23,8 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Callable, Dict, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
-from opencivil.core.einheiten import KN_PRO_M2, Groesse
-from opencivil.core.latex import Mathe, Zelle, fest
+from opencivil.core.einheiten import KN_PRO_M2, Groesse, fest
+from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import aufgezaehlt
 from opencivil.mauerwerk.kennwerte import (OHNE_FAKTOR, REFERENZ_VERBAND, Wandwerte, quelle,

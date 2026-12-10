@@ -1,5 +1,5 @@
 ---
-erzeugt: c74abd166fc0
+erzeugt: 3ed5a51d2b5e
 art: modul
 tags: [modul]
 ---
@@ -292,17 +292,6 @@ Quelltext. Mit dessen Laenge standen kurze Formeln auf drei Zeilen,
 weil `\left`, `\,\mathrm{mm}` und die Klammern der Gruppen
 mitzaehlten.
 
-### fest
-
-```python
-def fest(zahl: float, stellen: int) -> str
-```
-
-Eine Zahl mit fester Stellenzahl, fuer Tabellenspalten – ohne «-0.0».
-
-Was auf null rundet, hat kein Vorzeichen; ein Minus vor einer Null sieht
-nach etwas aus, das es nicht gibt.
-
 ### urteil
 
 ```python
@@ -473,7 +462,6 @@ Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
 - [[opencivil.core.kurzform]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
-- [[opencivil.decke.aufteilung]]
 - [[opencivil.decke.fem.herleitung]]
 - [[opencivil.decke.herleitung]]
 - [[opencivil.durchstanzen.kennwerte]]

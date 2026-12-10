@@ -1,5 +1,5 @@
 ---
-erzeugt: 520293c99442
+erzeugt: 1faf13c01bc6
 art: modul
 tags: [modul]
 ---
@@ -221,6 +221,7 @@ Je Stütze und Einzellast, was ihr Bereich zusätzlich braucht.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.decke.aufteilung]]

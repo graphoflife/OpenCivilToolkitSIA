@@ -434,6 +434,18 @@ class UnbekannteEinheitFehler(EinheitenFehler):
 # ===========================================================================
 
 
+def fest(zahl: float, stellen: int) -> str:
+    """
+    Eine Zahl mit fester Stellenzahl, fuer Tabellenspalten -- ohne «-0.0».
+
+    Was auf null rundet, hat kein Vorzeichen; ein Minus vor einer Null sieht
+    nach etwas aus, das es nicht gibt. Die Regel gilt fuer jede Zahl, die
+    dasteht: auch :meth:`Groesse.formatiert` rundet hierueber.
+    """
+    text = f"{zahl:.{stellen}f}"
+    return text[1:] if text.startswith("-") and not text.strip("-0.") else text
+
+
 class Groesse:
     """
     Ein physikalischer Zahlenwert mit Dimension.
@@ -597,11 +609,8 @@ class Groesse:
         wert = self.in_einheit(ziel)
         if math.isnan(wert):
             return "–"
-        text = f"{wert:.{max(stellen, 0)}f}"
-        if "." in text:
-            text = text.rstrip("0").rstrip(".")
-        # Was auf null rundet, hat kein Vorzeichen: «-0» sieht nach etwas aus.
-        return "0" if text in ("", "-0") else text
+        text = fest(wert, max(stellen, 0))
+        return text.rstrip("0").rstrip(".") if "." in text else text
 
     def als_latex(self, stellen: int = 2, einheit_: Optional[Einheit] = None) -> str:
         """Formatierter Zahlenwert samt Einheit als LaTeX-Fragment -- ohne Zahl ein Strich."""

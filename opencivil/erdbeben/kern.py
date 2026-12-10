@@ -33,8 +33,8 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben, Prozedur
-from opencivil.core.einheiten import M4, Groesse
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.einheiten import M4, Groesse, fest
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.wert import WertDef
 from opencivil.querschnitt import geometrie as geo

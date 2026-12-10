@@ -27,7 +27,8 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING
 
-from opencivil.core.latex import Mathe, fest, text_latex
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import Mathe, text_latex
 from opencivil.core.protokoll import Protokoll
 from opencivil.stabwerk import herleitung as eben
 from opencivil.stabwerk import stab as st

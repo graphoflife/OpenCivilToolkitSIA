@@ -33,7 +33,8 @@ from opencivil.boeschung.modell import (
 )
 from opencivil.boeschung.unendlich import Hang, Hangbefund
 from opencivil.boeschung.verfahren import Lamellenverfahren
-from opencivil.core.latex import Mathe, Zelle, als_text, fest
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import Mathe, Zelle, als_text
 from opencivil.core.protokoll import GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte
 
 if TYPE_CHECKING:

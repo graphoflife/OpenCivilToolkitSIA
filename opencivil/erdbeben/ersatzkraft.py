@@ -66,8 +66,8 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, Eingabebezug, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, M, MM, M_PRO_S2, S, Groesse
-from opencivil.core.latex import Mathe, Zelle, als_text, fest
+from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, M, MM, M_PRO_S2, S, Groesse, fest
+from opencivil.core.latex import Mathe, Zelle, als_text
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich, grad_def,
 )

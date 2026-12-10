@@ -27,7 +27,7 @@ from dataclasses import dataclass, field, replace
 from enum import Enum
 from typing import Optional
 
-from opencivil.core.einheiten import EINHEITSLOS, Einheit, Groesse
+from opencivil.core.einheiten import EINHEITSLOS, Einheit, Groesse, fest
 
 
 def kennung_aus(text: str) -> str:
@@ -277,7 +277,7 @@ class Kennzahl:
     def text(self, wert: Wert) -> str:
         """Die Zahl, wie sie dasteht -- ohne Einheit."""
         if self.feste_stellen:
-            return f"{wert.groesse.in_einheit(wert.einheit):.{wert.stellen}f}"
+            return fest(wert.groesse.in_einheit(wert.einheit), wert.stellen)
         return wert.formatiert()
 
 

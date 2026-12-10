@@ -1,5 +1,5 @@
 ---
-erzeugt: aac12787f8bf
+erzeugt: 6c621b3c3992
 art: modul
 tags: [modul]
 ---
@@ -298,6 +298,7 @@ Was F mit charakteristischen Werten ist, im selben Lastfall – zur Auskunft.
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.verfahren]]
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wahl]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3b4a10dfabaa
+erzeugt: b2836984a5f8
 art: modul
 tags: [modul]
 ---
@@ -123,6 +123,30 @@ def rechtecktorsion(t: Groesse, s: Groesse) -> Groesse
 ```
 
 [[opencivil.stabwerk.querschnitte#Konstanten|RECHTECKTORSION]] als Rechnung.
+
+### formel_a
+
+```python
+def formel_a(name: str, vorlage: str, funktion) -> Kennformel
+```
+
+### formel_iy
+
+```python
+def formel_iy(name: str, vorlage: str, funktion) -> Kennformel
+```
+
+### formel_iz
+
+```python
+def formel_iz(name: str, vorlage: str, funktion) -> Kennformel
+```
+
+### formel_it
+
+```python
+def formel_it(name: str, vorlage: str, funktion) -> Kennformel
+```
 
 ### _seiten
 

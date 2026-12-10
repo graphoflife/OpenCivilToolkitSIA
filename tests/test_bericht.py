@@ -6,9 +6,7 @@ import unittest
 from pathlib import Path
 
 from opencivil.bericht.konsole import als_text, protokoll_zeilen
-from opencivil.bericht.latex_dokument import (
-    als_tex, finde_tex_maschine, formeln_sammeln, schreibe,
-)
+from opencivil.bericht.latex_dokument import als_tex, finde_tex_maschine, schreibe
 from opencivil.core.einheiten import EINHEITSLOS, N_PRO_MM2, Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import (
@@ -127,19 +125,30 @@ class TestLatexDokument(unittest.TestCase):
                 self.assertIn("keine TeX-Maschine", ergebnis.meldung)
 
 
-class TestFormelnSammeln(unittest.TestCase):
-    def test_jede_formel_einzeln(self):
-        loesung, c30 = beispiel_loesung()
-        formeln = formeln_sammeln(loesung)
-        self.assertGreaterEqual(len(formeln), 4)
-        ids = [f.wert_id for f in formeln]
-        self.assertIn(c30.id_von("f_cd"), ids)
+class TestNullOhneMinus(unittest.TestCase):
+    """
+    Was auf null rundet, steht in der Zusammenfassung ohne Minus -- in der
+    Tabelle der Nachweise wie bei einer Kennzahl mit festen Stellen. Bis
+    2026-12-10 stand dort «-0.0».
+    """
 
-    def test_referenz_wird_mitgeliefert(self):
-        loesung, c30 = beispiel_loesung()
-        f_cd = next(f for f in formeln_sammeln(loesung) if f.wert_id == c30.id_von("f_cd"))
-        self.assertEqual(f_cd.referenz, "SIA 262:2025, 2.4.2.3, (2)")
-        self.assertIn(r"\frac", f_cd.latex)
+    def setUp(self):
+        from opencivil.core.einheiten import KNM
+        from opencivil.core.wert import Wert, WertDef
+
+        self.wert = Wert(WertDef(id="probe.M_Ed", symbol="M_{Ed}", einheit=KNM, stellen=1),
+                         Groesse(-0.04, KNM))
+
+    def test_in_der_tabelle_der_nachweise(self):
+        from opencivil.bericht.zusammenfassung import _groesse
+
+        self.assertEqual(_groesse(self.wert).latex, r"M_{Ed} = 0.0\,\mathrm{kNm}")
+
+    def test_als_kennzahl(self):
+        from opencivil.core.wert import Kennzahl
+
+        kennzahl = Kennzahl(self.wert.definition, "Moment", feste_stellen=True)
+        self.assertEqual(kennzahl.text(self.wert), "0.0")
 
 
 class TestTextMaskierung(unittest.TestCase):
@@ -447,6 +456,10 @@ class TestMarkdown(unittest.TestCase):
 
         self.assertEqual(text_markdown("N_Ed = 5 * 3 $ | ü"),
                          r"N\_Ed = 5 \* 3 \$ \| ü")
+        # Was Obsidian doppelt liest -- Kommentar, Markierung, Verweis --,
+        # bleibt auch im Bericht Text, wie im Notizbuch.
+        self.assertEqual(text_markdown("50%% Last, a==b, [[EG]]"),
+                         r"50\%\% Last, a\=\=b, \[\[EG]]")
         # Nur am Anfang eines Absatzes wird aus «2.» eine Liste.
         self.assertEqual(text_markdown("2. Lage"), "2. Lage")
         self.assertEqual(absatz_markdown("2. Lage"), r"2\. Lage")

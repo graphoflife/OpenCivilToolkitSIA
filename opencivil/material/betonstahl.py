@@ -269,20 +269,3 @@ def betonstahl(
         praefix=praefix,
         symbol_index=symbol_index,
     )
-
-
-def betonstahl_frei(
-    name: str,
-    werte: Mapping[str, Groesse],
-    *,
-    praefix: Optional[str] = None,
-) -> Baustoff:
-    """Erzeugt einen frei definierten Betonstahl ohne Sortentabelle."""
-    return erzeuge(
-        art=Baustoffart.BETONSTAHL,
-        name=name,
-        sorte="",
-        vorlagen=STAHL_VORLAGEN,
-        werte=werte,
-        praefix=praefix or f"betonstahl.{name}",
-    )

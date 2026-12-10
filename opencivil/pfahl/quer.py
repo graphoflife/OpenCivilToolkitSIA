@@ -44,8 +44,8 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
-from opencivil.core.einheiten import KN_PRO_M, M, Groesse
-from opencivil.core.latex import Mathe, als_text, fest
+from opencivil.core.einheiten import KN_PRO_M, M, Groesse, fest
+from opencivil.core.latex import Mathe, als_text
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grad_def
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import WertDef

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0f9fc1d0cfcb
+erzeugt: 808e08132be9
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,7 @@ des Systems, die eine gestrichene Achse beruehrt, ist nicht bestimmbar.
 
 ## Braucht
 
+- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.stabwerk.herleitung]]

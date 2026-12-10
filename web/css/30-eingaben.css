@@ -294,7 +294,6 @@ dialog.dialogfenster.beispielwahl { width: min(640px, calc(100vw - 24px)); }
    steht: sonst färbte eine y-Lage jeden anderen Schalter darin mit. */
 .schalter-halb.ist-x.ist-an     { background: var(--richtung-x); color: #fff; }
 .schalter-halb.ist-y.ist-an     { background: var(--richtung-y); color: var(--schrift-auf-hell); }
-.schalter-halb.ist-beide.ist-an { background: var(--beide); color: #fff; }
 /* Viele Stellungen brechen um, lange stehen untereinander -- je eine Zeile. */
 .schalter.ist-umbruch { flex-wrap: wrap; }
 .schalter.ist-senkrecht { display: flex; flex-direction: column; }

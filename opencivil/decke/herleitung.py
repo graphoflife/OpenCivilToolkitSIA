@@ -34,7 +34,8 @@ from __future__ import annotations
 import math
 from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
 
-from opencivil.core.latex import Mathe, fest
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
 from opencivil.decke import feld
 from opencivil.decke import geometrie as geo

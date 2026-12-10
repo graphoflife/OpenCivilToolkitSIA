@@ -59,7 +59,8 @@ from opencivil.boeschung.erdbeben import REFERENZ_GL_23, WIDERSTAND, Ersatzkraft
 from opencivil.boeschung.modell import Boden
 from opencivil.boeschung.rechner import lastfaelle, lastfallname
 from opencivil.boeschung.verfahren import Teilfaktoren, festigkeit
-from opencivil.core.latex import Mathe, Zelle, fest
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll
 from opencivil.core.wahl import Wahl
 from opencivil.geotechnik.verhalten import Verhalten

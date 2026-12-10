@@ -51,6 +51,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterator, List, Optional, Sequence, Tuple, Union
 
+from opencivil.decke.geometrie import gegen_uhrzeiger
 from opencivil.querschnitt.geometrie import (
     TOLERANZ, abstand_zur_strecke, flaeche, konvexe_huelle, naechster_auf_strecke,
 )
@@ -361,7 +362,7 @@ def kandidat_wandende(dicke: float, abstand: float, d_v: float) -> Kandidat:
         *([Bogen((0.0, t / 2), a, 0.5 * math.pi, math.pi)] if a > 0 else []),
         Strecke((0.0, t / 2 + a), (L, t / 2 + a)),
     ], FEIN)
-    return Kandidat("um das Wandende", stuecke, (), tuple(_rechtsrum(umschlossen)))
+    return Kandidat("um das Wandende", stuecke, (), tuple(gegen_uhrzeiger(umschlossen)))
 
 
 def kandidat_wandecke(dicke: float, abstand: float, d_v: float) -> Kandidat:
@@ -386,7 +387,7 @@ def kandidat_wandecke(dicke: float, abstand: float, d_v: float) -> Kandidat:
         *([Bogen((0.0, 0.0), a, math.pi, 1.5 * math.pi)] if a > 0 else []),
         Strecke((0.0, -a), (L, -a)),
     ], FEIN)
-    return Kandidat("um die Wandecke", stuecke, (), tuple(_rechtsrum(umschlossen)))
+    return Kandidat("um die Wandecke", stuecke, (), tuple(gegen_uhrzeiger(umschlossen)))
 
 
 def kandidat_ring(name: str, stuecke: Sequence[Strecke],
@@ -414,12 +415,6 @@ def kandidat_polygon(name: str, ecken: Sequence[Punkt], eckenbereich: float,
     stuecke = tuple(Strecke(a, b, eckenbereich, eckenbereich)
                     for a, b in zip(ecken, ecken[1:] + ecken[:1]))
     return Kandidat(name, stuecke, tuple(raender), tuple(_abschneiden(ecken, raender)))
-
-
-def _rechtsrum(punkte: Sequence[Punkt]) -> List[Punkt]:
-    """Das Polygon gegen den Uhrzeigersinn."""
-    punkte = list(punkte)
-    return punkte if flaeche(punkte) >= 0.0 else punkte[::-1]
 
 
 def _abschneiden(polygon: Sequence[Punkt], halbebenen: Sequence[Halbebene]) -> List[Punkt]:
@@ -645,7 +640,7 @@ def _ueberlappung(aussparung: Sequence[Punkt], umschlossen: Sequence[Punkt]) -> 
     Punkt darin genau einmal mehr, als es ihn abzieht. Bis 2026-11-28 galt
     das Polygon als konvex; um eine Wandecke ist es das nicht.
     """
-    umschlossen = _rechtsrum(umschlossen)
+    umschlossen = gegen_uhrzeiger(umschlossen)
     if len(umschlossen) < 3:
         return 0.0
     o = umschlossen[0]

@@ -1,5 +1,5 @@
 ---
-erzeugt: eaece4db7848
+erzeugt: 1eabde9d3564
 art: modul
 tags: [modul]
 ---
@@ -234,7 +234,9 @@ Ob die letzte Zeile ein Listenpunkt ist – dann gehoert Eingeruecktes zu ihm.
 def _maskieren(text: str, *, am_anfang: bool) -> str
 ```
 
-Was Markdown, Obsidian oder MathJax anders lesen wuerden – und der Gedankenstrich.
+Was Markdown, Obsidian oder MathJax anders lesen wuerden
+([[opencivil.bericht.markdown#ohne_auszeichnung|ohne_auszeichnung]]) – am Anfang auch
+ein Titel oder Zitat – und der Gedankenstrich.
 
 ### _text
 
@@ -260,6 +262,7 @@ Eine Kurzbeschreibung in einer Liste: ohne Rollen, maskiert.
 
 ## Braucht
 
+- [[opencivil.bericht.markdown]]
 - [[opencivil.notizbuch.namen]]
 - [[opencivil.notizbuch.tresor]]
 

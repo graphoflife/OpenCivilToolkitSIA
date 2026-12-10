@@ -18,7 +18,7 @@
  */
 
 import {
-  erklaerung, feld, hakenSchalter, richtungsWahl, zweiSchalter,
+  erklaerung, feld, hakenSchalter, zweiSchalter,
 } from './bausteine.js';
 import { SUCHE } from './bewehrungssuche.js';
 import { el, zahlfeld } from './dom.js';
@@ -186,7 +186,12 @@ export const PLATTE = {
   klasse: 'querschnitt',
   vorlage: 'spannungsfall',
   werkstoffe: (q) => ({ materialien: plattenmaterialien(q) }),
-  richtung: (k, setzen) => richtungsWahl(k.richtung || 'x', setzen, ['x', 'y']),
+  // In den Farben der Lagen (`ist-x`, `ist-y`).
+  richtung: (k, setzen) => zweiSchalter({
+    stellungen: [['x', 'x', 'ist-x'], ['y', 'y', 'ist-y']],
+    gewaehlt: k.richtung || 'x', setzen, klasse: '.schalter-richtung',
+    titel: 'In welcher Tragrichtung nachgewiesen wird – Klicken schaltet um',
+  }),
   raender: () => ['oben', 'unten'],
   bezug: jeB,
   bezugAnalyse: jeBundY,

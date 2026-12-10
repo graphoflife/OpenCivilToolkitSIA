@@ -37,7 +37,8 @@ import math
 from dataclasses import dataclass, replace
 from typing import Callable, Optional, Tuple, TypeVar
 
-from opencivil.core.latex import angabe, fest
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import angabe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.suche import ILLINOIS, illinois
 from opencivil.nachweis.querschnittsloeser import Faserloeser, probenschranken, wie_gesucht

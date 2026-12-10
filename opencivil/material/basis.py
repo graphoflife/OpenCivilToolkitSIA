@@ -39,10 +39,6 @@ _SYMBOL = re.compile(r"^(?P<basis>.+?)(?:_\{(?P<tief_lang>[^{}]*)\}|_(?P<tief_ku
                      r"(?P<hoch>\^\{.*\}|\^.)?$")
 
 
-#: Maskierung fuer ``\text{...}``. Liegt in core.latex, weil es nichts mit
-#: Baustoffen zu tun hat -- der Name bleibt hier als gewohnter Zugang stehen.
-text_maskieren = text_latex
-
 
 def mit_index(symbol: str, index: str) -> str:
     """
@@ -61,7 +57,7 @@ def mit_index(symbol: str, index: str) -> str:
     """
     if not index:
         return symbol
-    zusatz = rf"\text{{{text_maskieren(index)}}}"
+    zusatz = rf"\text{{{text_latex(index)}}}"
 
     treffer = _SYMBOL.match(symbol)
     if not treffer:

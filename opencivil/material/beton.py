@@ -355,25 +355,3 @@ def sortenwerte(sorte: str, kurznamen: Sequence[str]) -> Dict[str, float]:
     vorlagen = {v.kurzname: v for v in BETON_VORLAGEN}
     return {k: round(loesung.groesse(stoff.id_von(k)).in_einheit(vorlagen[k].einheit), vorlagen[k].stellen)
             for k in kurznamen}
-
-
-def beton_frei(
-    name: str,
-    werte: Mapping[str, Groesse],
-    *,
-    praefix: Optional[str] = None,
-) -> Baustoff:
-    """
-    Erzeugt einen frei definierten Beton ohne Sortentabelle.
-
-    Erwartet mindestens ``f_ck`` und ``f_ctm``; alles Weitere kann angegeben
-    werden, um Normvorgaben zu ersetzen.
-    """
-    return erzeuge(
-        art=Baustoffart.BETON,
-        name=name,
-        sorte="",
-        vorlagen=BETON_VORLAGEN,
-        werte=werte,
-        praefix=praefix or f"beton.{name}",
-    )

@@ -6,7 +6,7 @@ import unittest
 from opencivil.core.einheiten import EINHEITSLOS, N_PRO_MM2, PROZENT, Groesse
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.wert import Quelle
-from opencivil.material.beton import BETONSORTEN, beton, beton_frei, betonsorten_zum_anlegen
+from opencivil.material.beton import BETONSORTEN, beton, betonsorten_zum_anlegen
 from opencivil.material.betonstahl import STAHLSORTEN, betonstahl, stahlsorten_zum_anlegen
 from opencivil.web.api import katalog
 
@@ -132,14 +132,6 @@ class TestBeton(unittest.TestCase):
             werk.loese(eigen.id_von("f_cd")).groesse(eigen.id_von("f_cd")).in_einheit(N_PRO_MM2),
             30 / 1.2,
         )
-
-    def test_freier_beton(self):
-        eigen = beton_frei(
-            "Recyclingbeton",
-            {"f_ck": Groesse(28, N_PRO_MM2), "f_ctm": Groesse(2.7, N_PRO_MM2)},
-        )
-        loesung = werk_mit(eigen).loese_alles()
-        self.assertTrue(loesung.vollstaendig)
 
 
 class TestBetonUeberschreiben(unittest.TestCase):

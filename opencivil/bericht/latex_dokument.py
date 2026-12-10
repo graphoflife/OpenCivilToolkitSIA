@@ -11,13 +11,6 @@ Wie der Konsolenbericht rechnet auch dieser Baustein nichts: was im Bericht
 steht, legt :func:`opencivil.bericht.gliederung.bericht` fest, hier wird es
 nur gesetzt.
 
-FORMELN FUER WORD:
-Word uebernimmt aus der Zwischenablage MathML als richtige, weiter
-bearbeitbare Formel. Die Oberflaeche rendert die hier erzeugten LaTeX-Zeichen-
-ketten ohnehin mit KaTeX, und KaTeX erzeugt neben der HTML-Darstellung auch
-MathML -- der Kopierknopf braucht also nur diesen Teil in die Zwischenablage zu
-legen. :func:`formeln_sammeln` liefert die dafuer noetige Liste.
-
 EIGENSTAENDIG NUTZBAR::
 
     from opencivil.bericht.latex_dokument import schreibe
@@ -252,39 +245,3 @@ def schreibe(
     if not pdf:
         return Ausgabeergebnis(tex_pfad=tex_pfad, meldung="PDF war nicht verlangt.")
     return uebersetze(tex_pfad)
-
-
-# ===========================================================================
-# Formeln fuer die Zwischenablage
-# ===========================================================================
-
-
-@dataclass(frozen=True)
-class Formeleintrag:
-    """Eine einzeln kopierbare Formel."""
-
-    wert_id: str
-    titel: str
-    referenz: str
-    latex: str
-
-
-def formeln_sammeln(loesung: Loesung) -> List[Formeleintrag]:
-    """
-    Liefert alle Formeln der Loesung einzeln.
-
-    Gedacht fuer die Oberflaeche: jeder Eintrag bekommt einen Kopierknopf. Das
-    LaTeX geht unveraendert in Overleaf oder in den Formeleditor von Word 365;
-    fuer eine in Word weiter bearbeitbare Formel legt die Oberflaeche statt-
-    dessen das von KaTeX miterzeugte MathML in die Zwischenablage.
-    """
-    return [
-        Formeleintrag(
-            wert_id=block.wert_id,
-            titel=block.titel,
-            referenz=block.referenz,
-            latex=block.latex,
-        )
-        for block in loesung.protokoll.alle_bloecke()
-        if isinstance(block, GleichungBlock)
-    ]
