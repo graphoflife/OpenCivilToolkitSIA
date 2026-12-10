@@ -41,7 +41,7 @@ import {
   analysenKapitel, mitKopf, nachweisKapitel, werkstoffzeilen,
 } from './nachweise.js';
 import {
-  HOLZ_RECHNET, ausHolz, biegungsWahl, dauerSchalter, imBlechverbund, imVerbund,
+  HOLZ_RECHNET, biegungsWahl, dauerSchalter,
 } from './qa_fallteile.js';
 import { LAENGSSCHUB } from './qa_laengsschub.js';
 import { AUS_SYSTEM, stellenVon } from './qa_aus_system.js';
@@ -189,13 +189,13 @@ const HILFE = {
  * Die Spalten der Fälle einer Analyse, wie der Kern sie nennt
  * (`LASTFALLSPALTEN` und `GEBRAUCHSSPALTEN` in
  * opencivil/projekt/qa_lastfaelle.py; bis 2026-12-03 standen sie hier):
- * einachsig ohne M_z und V_y. Was eine Blechverbunddecke nicht trägt
- * (5.4.1.1), steht nur, solange einer der `faelle` dort noch eine Zahl hat
- * (`nur_mit_zahl`) -- der Kern meldet sie gelb, und hier lässt sie sich
- * löschen.
+ * einachsig ohne M_z und V_y. Was eine Blechverbunddecke (`decke`) nicht
+ * trägt (5.4.1.1), steht nur, solange einer der `faelle` dort noch eine
+ * Zahl hat (`nur_mit_zahl`) -- der Kern meldet sie gelb, und hier lässt sie
+ * sich löschen.
  */
-function fallspalten(klasse, analyse, faelle) {
-  return vorgabefelder(klasse, { blechverbund: imBlechverbund(analyse), einachsig: !!analyse.einachsig })
+function fallspalten(klasse, analyse, faelle, decke) {
+  return vorgabefelder(klasse, { blechverbund: decke, einachsig: !!analyse.einachsig })
     .filter((s) => !s.nur_mit_zahl || faelle.some((fall) => fall[s.feld]));
 }
 
@@ -210,12 +210,9 @@ const BLECH_RECHNET = 'Die Blechverbunddecke rechnet plastisch wie der Verbundtr
   + 'Fliessgrenze – das Blech nur gezogen und bei negativem Moment gar nicht (SIA 264, 5.4.3.2). '
   + 'Eine Rechenart des Betons gibt es darum hier nicht.';
 
-/** Wo der Beton immer plastisch rechnet, je Bauweise: was dann unter den Werten steht. */
-const PLASTISCH = { verbund: VERBUND_RECHNET, blechverbund: BLECH_RECHNET };
-
-/** Ob im Verbund mit Kopfbolzendübeln gerechnet wird -- sonst gilt die Verdübelung als voll. */
+/** Ob mit Kopfbolzendübeln gerechnet wird -- sonst gilt die Verdübelung als voll. */
 function mitDuebeln(analyse) {
-  return imVerbund(analyse) && analyse.verduebelung === 'kopfbolzen';
+  return analyse.verduebelung === 'kopfbolzen';
 }
 
 /**
@@ -272,10 +269,9 @@ function querschnittGruppe(analyse) {
  * jedes Moduls (`werkstoffzeilen`), ohne Kriechzahl: der Bruch rechnet ohne
  * Kriechen. Duktilität und sprödes Versagen rechnen am selben Querschnitt.
  * Im Verbund und in der Blechverbunddecke rechnet der Beton immer
- * plastisch: dort steht statt seiner Rechenart, wie (`PLASTISCH`).
+ * plastisch: dort steht statt seiner Rechenart, wie (`plastisch` der Kachel).
  */
-function rechenwahl(analyse) {
-  const plastisch = PLASTISCH[bauweiseVon(analyse.kennung)];
+function rechenwahl(analyse, plastisch) {
   return el('div.rechenwahl', {}, [
     el('span.rechenwahl-titel', { text: 'Rechenwahl' }),
     werkstoffzeilen(analyse, (veraenderer) => eintragAendern(analyse.kennung, veraenderer), {
@@ -327,27 +323,28 @@ function schubwandAngaben(analyse) {
 
 /**
  * Tragsicherheit: womit gerechnet wird und die Lastfälle -- beim Stahlbeton
- * dazu, was Querkraft und Torsion brauchen (`schubwandAngaben`). Das Holz
- * hat keine Wahl, wie es rechnet; dort steht, wie. Stahl und Verbund wählen
- * die Werte je Material. Eine Blechverbunddecke trägt in einer Richtung:
- * statt der Wahl der Biegung steht, was sie trägt -- vom Kern --, und das
- * Bild der Vorzeichen hat weder M_z noch V_y noch T.
+ * dazu, was Querkraft und Torsion brauchen (`schubwandAngaben`). Was bei
+ * einer Bauweise anders ist, bringt ihre Kachel mit (`tragsicherheit`): das
+ * Holz hat keine Wahl, wie es rechnet -- dort steht, wie (`rechnet`). Stahl
+ * und Verbund wählen die Werte je Material. Eine Blechverbunddecke trägt
+ * in einer Richtung (`decke`): statt der Wahl der Biegung steht, was sie
+ * trägt -- vom Kern --, und das Bild der Vorzeichen hat weder M_z noch V_y
+ * noch T.
  */
-function lastfallAngaben(analyse) {
+function lastfallAngaben(analyse, art) {
   const aendern = (veraenderer) => eintragAendern(analyse.kennung, veraenderer);
   const faelle = analyse.lastfaelle;
-  const decke = imBlechverbund(analyse);
   return [
-    ausHolz(analyse) ? el('p.qa-erlaeuterung', { text: HOLZ_RECHNET }) : rechenwahl(analyse),
+    art.rechnet ? el('p.qa-erlaeuterung', { text: art.rechnet }) : rechenwahl(analyse, art.plastisch),
     el('div.qa-kopfzeile', {}, [
-      el('div.qa-schalter', {}, [decke
+      el('div.qa-schalter', {}, [art.decke
         ? el('p.qa-erlaeuterung', { text: katalog('querschnittsanalyse', 'blechdecke').richtung })
         : biegungsWahl(analyse)]),
-      vorzeichenbild(analyse.einachsig || decke, { torsion: !decke }),
+      vorzeichenbild(analyse.einachsig || art.decke, { torsion: !art.decke }),
     ]),
-    faelle.length ? lastfallKopf(analyse) : null,
+    faelle.length ? lastfallKopf(analyse, art) : null,
     ...(faelle.length
-      ? faelle.map((_, i) => lastfallZeile(analyse, i))
+      ? faelle.map((_, i) => lastfallZeile(analyse, i, art))
       : [el('div.leer', { text: 'Ohne Lastfall kein Nachweis.' })]),
     anfuegenKnopf('Lastfall', (name) => aendern((a) => a.lastfaelle.push(
       ausVorlage('qalastfall', { name: name(a.lastfaelle) })))),
@@ -366,20 +363,20 @@ function richtungstext(analyse) {
  * nach drei um (`schmal`). Der Kopf trägt nur ihre Symbole; die Einheiten
  * stehen in der Überschrift des Kapitels.
  */
-function lastfallKopf(analyse) {
-  return fallkopf(fallspalten('qalastfall', analyse, analyse.lastfaelle).map((s) => span(s.zeichen)),
-    { schmal: 3 });
+function lastfallKopf(analyse, art) {
+  return fallkopf(fallspalten('qalastfall', analyse, analyse.lastfaelle, art.decke)
+    .map((s) => span(s.zeichen)), { schmal: 3 });
 }
 
-function lastfallZeile(analyse, index) {
+function lastfallZeile(analyse, index, art) {
   const fall = analyse.lastfaelle[index];
   const aendern = (veraenderer) => eintragAendern(analyse.kennung, (a) => veraenderer(a.lastfaelle[index]));
   return fallzeile({
     fall, aendern, was: 'Lastfall', nameTitel: 'Bezeichnung des Lastfalls',
     liste: { kennung: analyse.kennung, pfad: 'lastfaelle', index },
-    unten: (ausHolz(analyse) && [dauerSchalter(fall, aendern)])
-      || (mitDuebeln(analyse) && [duebelzeile(fall, aendern)]) || null,
-    zahlen: fallspalten('qalastfall', analyse, analyse.lastfaelle).map((s) => zahlfeld({
+    unten: (art.dauer && [dauerSchalter(fall, aendern)])
+      || (art.duebel && mitDuebeln(analyse) && [duebelzeile(fall, aendern)]) || null,
+    zahlen: fallspalten('qalastfall', analyse, analyse.lastfaelle, art.decke).map((s) => zahlfeld({
       // Eine Last, die man leert, ist keine Last: das sagt der Kern (`leer`).
       wert: fall[s.feld], schritt: s.schritt, titel: spaltentitel('qalastfall', s), leer: s.leer,
       angabe: feldangabe('qalastfall', s.feld),
@@ -469,46 +466,56 @@ function drehsinn(sx, sy, text) {
 // ===========================================================================
 
 /**
- * Die Tragsicherheit des gezeichneten Querschnitts, mit Querkraft und
- * Torsion. Die übrigen Nachweise führt er wie die Platte
- * (`nachweisKapitel`).
+ * Die Kachel der Tragsicherheit, je Bauweise eine. Was bei ihr anders ist,
+ * bringt sie mit, statt die Bauweise noch einmal zu fragen: die Hilfe,
+ * Schubwände für Querkraft und Torsion (`schubwaende`), was statt der
+ * Rechenwahl steht (`rechnet`) oder unter ihr ohne Rechenart
+ * (`plastisch`), ob ein Fall die Dauer der Einwirkung (`dauer`) oder die
+ * Dübel zeigt (`duebel`) und ob der Querschnitt eine Decke ist, die in
+ * einer Richtung trägt (`decke`).
  */
-const TRAGSICHERHEIT = {
-  schluessel: 'tragsicherheit',
-  name: 'Trag\u00adsicherheit', titel: 'Tragsicherheitsnachweise',
-  breit: 6,
-  bezug: () => 'N, V in kN · M, T in kNm',
-  hilfe: HILFE.tragsicherheit,
-  inhalt: (analyse) => [...lastfallAngaben(analyse), schubwandAngaben(analyse)],
-  stand: (a) => zeilenstand(a.lastfaelle, 'Lastfall', 'Lastfälle', 'kein Lastfall'),
-};
+function tragsicherheit(art) {
+  return {
+    schluessel: 'tragsicherheit',
+    name: 'Trag\u00adsicherheit', titel: 'Tragsicherheitsnachweise',
+    breit: 6,
+    bezug: () => 'N, V in kN · M, T in kNm',
+    hilfe: art.hilfe,
+    inhalt: (analyse) => [...lastfallAngaben(analyse, art),
+      art.schubwaende ? schubwandAngaben(analyse) : null],
+    stand: (a) => zeilenstand(a.lastfaelle, 'Lastfall', 'Lastfälle', 'kein Lastfall'),
+  };
+}
 
 /**
- * Dieselbe Kachel für einen Querschnitt aus Stahl, nach SIA 263: ohne
- * Schubwände -- die Querkraft tragen die Profile.
+ * Stahlbeton, mit Querkraft und Torsion auf den Schubwänden. Die übrigen
+ * Nachweise führt er wie die Platte (`nachweisKapitel`).
  */
-const TRAGSICHERHEIT_STAHL = {
-  ...TRAGSICHERHEIT, hilfe: HILFE.tragsicherheitStahl, inhalt: lastfallAngaben,
-};
+const TRAGSICHERHEIT = tragsicherheit({ hilfe: HILFE.tragsicherheit, schubwaende: true });
+
+/** Stahl, nach SIA 263: ohne Schubwände -- die Querkraft tragen die Profile. */
+const TRAGSICHERHEIT_STAHL = tragsicherheit({ hilfe: HILFE.tragsicherheitStahl });
 
 /**
- * Dieselbe Kachel für einen Querschnitt im Verbund, nach SIA 264: auch
- * ohne Schubwände -- die Querkraft trägt der Stahl allein (4.3.2.2).
+ * Verbund, nach SIA 264: auch ohne Schubwände -- die Querkraft trägt der
+ * Stahl allein (4.3.2.2). Der Beton rechnet plastisch.
  */
-const TRAGSICHERHEIT_VERBUND = {
-  ...TRAGSICHERHEIT, hilfe: HILFE.tragsicherheitVerbund, inhalt: lastfallAngaben,
-};
+const TRAGSICHERHEIT_VERBUND = tragsicherheit({
+  hilfe: HILFE.tragsicherheitVerbund, plastisch: VERBUND_RECHNET, duebel: true,
+});
 
-/** Dieselbe Kachel für einen Querschnitt aus Holz, nach SIA 265. */
-const TRAGSICHERHEIT_HOLZ = { ...TRAGSICHERHEIT_STAHL, hilfe: HILFE.tragsicherheitHolz };
+/** Holz, nach SIA 265: es rechnet immer gleich, je Fall stossartig oder nicht. */
+const TRAGSICHERHEIT_HOLZ = tragsicherheit({
+  hilfe: HILFE.tragsicherheitHolz, rechnet: HOLZ_RECHNET, dauer: true,
+});
 
 /**
- * Dieselbe Kachel für eine Blechverbunddecke, nach SIA 264, 5.4: ohne
- * Schubwände -- die Querkraft trägt die Decke nach (26).
+ * Blechverbunddecke, nach SIA 264, 5.4: ohne Schubwände -- die Querkraft
+ * trägt die Decke nach (26) --, plastisch und in einer Richtung.
  */
-const TRAGSICHERHEIT_BLECH = {
-  ...TRAGSICHERHEIT, hilfe: HILFE.tragsicherheitBlech, inhalt: lastfallAngaben,
-};
+const TRAGSICHERHEIT_BLECH = tragsicherheit({
+  hilfe: HILFE.tragsicherheitBlech, plastisch: BLECH_RECHNET, decke: true,
+});
 
 /** Die Feuchteklasse der Analyse -- oder die des Kerns, solange keine gewählt ist. */
 function feuchteklasse(analyse) {
@@ -605,13 +612,6 @@ const VERDUEBELUNG = {
   }),
 };
 
-/** Die Nachweise je Bauweise, wo sie nicht die des Stahlbetons sind. */
-const EIGENE_NACHWEISE = {
-  stahl: [TRAGSICHERHEIT_STAHL, STABILITAET],
-  verbund: [VERDUEBELUNG, TRAGSICHERHEIT_VERBUND, STABILITAET_VERBUND],
-  blechverbund: [LAENGSSCHUB, TRAGSICHERHEIT_BLECH],
-  holz: [FEUCHTEKLASSE, TRAGSICHERHEIT_HOLZ, STABILITAET_HOLZ],
-};
 
 /** Die Zugseiten einer Analyse aus dem Katalog -- und wie dann ihre Ränder heissen. */
 function zugseite(wert) {
@@ -679,7 +679,8 @@ const ORT = {
     // auch die aus einem Balkensystem.
     aus: (a) => [...a.lastfaelle, ...stellenVon(a)],
     vorlage: 'qagebrauchsfall',
-    spalten: (a, faelle) => fallspalten('qagebrauchsfall', a, faelle).map((s) => ({
+    // Nur der Stahlbeton weist Stahlspannungen nach -- eine Decke ist er nie.
+    spalten: (a, faelle) => fallspalten('qagebrauchsfall', a, faelle, false).map((s) => ({
       feld: s.feld, kopf: [s.zeichen, feldangabe('qagebrauchsfall', s.feld).einheit], schritt: s.schritt,
       titel: (wort) => `${spaltentitel('qagebrauchsfall', s)}, unter ${wort}er Einwirkung`,
     })),
@@ -687,16 +688,45 @@ const ORT = {
 };
 
 /**
- * Die Kacheln der Analyse. Die Nachweise sind die des Stahlbetons, beim
- * Stahl die Tragsicherheit und Knicken und Kippen nach SIA 263, beim Holz
- * dazu davor die Feuchteklasse, nach SIA 265, im Verbund die
- * Verdübelung, die Tragsicherheit und die Verbundstütze nach SIA 264, in
- * einer Blechverbunddecke der Längsschub und die Tragsicherheit nach
- * SIA 264, 5.4 (`bauweiseVon`). Ein Querschnitt aus
- * mehreren Hölzern hat keine, statt ihrer steht grau, warum
- * (`ohneNachweiseVon`). Die Spannung-Dehnung-Analysen hat jeder ausser dem
- * Verbund und der Decke (`ohneAnalysenVon`), den Schubfluss in den Schnitten
- * jeder (qa_schubfluss.js). Was in den Kacheln eingestellt ist, bleibt.
+ * Die Nachweise je Bauweise, wie der Kern sie nennt (`Bauweise` in
+ * opencivil/querschnitt/bauweise.py; tests/test_qa_bauweisen_js.py hält
+ * beide gleich): beim Stahlbeton die Tragsicherheit und die Nachweise der
+ * Platte, beim Stahl die Tragsicherheit und Knicken und Kippen nach
+ * SIA 263, beim Holz dazu davor die Feuchteklasse, nach SIA 265, im
+ * Verbund die Verdübelung, die Tragsicherheit und die Verbundstütze nach
+ * SIA 264, in einer Blechverbunddecke der Längsschub und die Tragsicherheit
+ * nach SIA 264, 5.4. Hier fragt die Seite die Bauweise, einmal; jede Kachel
+ * bringt mit, was bei ihr anders ist.
+ */
+const NACHWEISE = {
+  stahlbeton: () => [TRAGSICHERHEIT, ...nachweisKapitel(ORT)],
+  stahl: () => [TRAGSICHERHEIT_STAHL, STABILITAET],
+  verbund: () => [VERDUEBELUNG, TRAGSICHERHEIT_VERBUND, STABILITAET_VERBUND],
+  blechverbund: () => [LAENGSSCHUB, TRAGSICHERHEIT_BLECH],
+  holz: () => [FEUCHTEKLASSE, TRAGSICHERHEIT_HOLZ, STABILITAET_HOLZ],
+};
+
+/**
+ * Die Kacheln der Nachweise einer Bauweise. Eine, die hier fehlt, wirft:
+ * bis 2026-12-10 zeigte sie still die des Stahlbetons, auch eine Mischung,
+ * die der Kern gar nicht rechnet.
+ */
+function nachweiseDer(bauweise) {
+  const kacheln = NACHWEISE[bauweise];
+  if (!kacheln) {
+    throw new Error(`Eine Bauweise «${bauweise}» kennt die Analyse nicht – sie gehört in NACHWEISE.`);
+  }
+  return kacheln();
+}
+
+/**
+ * Die Kacheln der Analyse: die Nachweise ihrer Bauweise (`nachweiseDer`).
+ * Ohne Bauweise -- noch kein Material, eine Mischung -- und aus mehreren
+ * Hölzern hat sie keine; statt ihrer steht grau, warum, vom Kern
+ * (`ohneNachweiseVon`), vor seiner ersten Antwort, dass er liest. Die
+ * Spannung-Dehnung-Analysen hat jeder ausser dem Verbund und der Decke
+ * (`ohneAnalysenVon`), den Schubfluss in den Schnitten jeder
+ * (qa_schubfluss.js). Was in den Kacheln eingestellt ist, bleibt.
  */
 function kapitel(analyse) {
   const gruppe = (titel, ohne, kacheln) => (ohne ? { titel, hinweis: ohne, kapitel: [] }
@@ -706,8 +736,7 @@ function kapitel(analyse) {
     ? [k, AUS_SYSTEM] : [k]));
   return [
     gruppe('Nachweise', ohneNachweiseVon(analyse.kennung),
-      () => mitSystem(EIGENE_NACHWEISE[bauweiseVon(analyse.kennung)]
-        || [TRAGSICHERHEIT, ...nachweisKapitel(ORT)])),
+      () => mitSystem(nachweiseDer(bauweiseVon(analyse.kennung)))),
     gruppe('Spannung-Dehnung-Analysen', ohneAnalysenVon(analyse.kennung),
       () => analysenKapitel(ORT)),
     gruppe('Schnitte', '', () => [SCHUBFLUSS]),

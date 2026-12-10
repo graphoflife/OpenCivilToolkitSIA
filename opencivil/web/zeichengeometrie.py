@@ -39,7 +39,7 @@ from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.stahlprofile import lage as profillage
 from opencivil.querschnitt.abtrennen import aus_schnitt
 from opencivil.querschnitt.analyse import Zeichnung
-from opencivil.querschnitt.bauweise import BEWEHRT, Mischung, bauweise
+from opencivil.querschnitt.bauweise import BEWEHRT, OHNE_MATERIAL, Mischung, bauweise
 from opencivil.querschnitt.profilblech import rippenskizze
 from opencivil.querschnitt.geometrie import (
     Linienart, aequivalenter_durchmesser, buegelgehalt, flaeche, linie_in_ueberdeckung,
@@ -67,12 +67,15 @@ def geometrie(eintrag, projekt) -> dict:
     Meldung ohne Element, grau.
 
     ``bauweise`` ist die Bauweise (:class:`~opencivil.querschnitt.bauweise.Bauweise`),
-    leer ohne. ``ohne_nachweise`` ist der Satz, warum ein Querschnitt dieser
-    Bauweise keinen Nachweis hat -- leer beim Stahlbeton, beim Stahl und ohne
-    Bauweise --, ``ohne_analysen`` derselbe fuer die
-    Spannung-Dehnung-Analysen, leer ausser im Verbund und in der
-    Blechverbunddecke. Danach zeigt die
-    Analyse ihre Kacheln (:func:`ohne_nachweise`, :func:`ohne_analysen`).
+    leer ohne. ``ohne_nachweise`` ist der Satz, warum der Querschnitt keinen
+    Nachweis hat: ohne Bauweise, ohne Material
+    (:data:`~opencivil.querschnitt.bauweise.OHNE_MATERIAL`) oder aus einer
+    Mischung, mit Bauweise aus mehreren Hoelzern (:func:`ohne_nachweise`) --
+    leer, wo er Nachweise hat. ``ohne_analysen`` ist derselbe fuer die
+    Spannung-Dehnung-Analysen: ohne Bauweise wie dort, mit ihr leer ausser
+    im Verbund und in der Blechverbunddecke (:func:`ohne_analysen`). Danach
+    zeigt die Analyse ihre Kacheln; ohne Bauweise keine, statt still die des
+    Stahlbetons.
     ``knickkurven`` sagt je Achse die Knickspannungskurve, die Figur 7 dem
     einzigen Profil des Querschnitts zuweist, ``knickkurven_fehlen``, welche
     einem Stabilitaetsnachweis fehlt (:func:`_knickkurven`).
@@ -113,11 +116,16 @@ def geometrie(eintrag, projekt) -> dict:
                           (SpanngliedEintrag, elemente.spannglieder)):
         for e in liste:
             stoff_pruefen(e, e["stahl"], stoffe_des_felds(klasse, "stahl"))
+    # Ohne Bauweise -- ohne Material oder aus einer Mischung -- hat der
+    # Querschnitt weder Nachweise noch Analysen, und die Seite sagt warum.
+    # Bis 2026-12-10 zeigte sie dann still die des Stahlbetons.
     try:
         art = bauweise(passend)
+        ohne_bauweise = "" if art is not None else OHNE_MATERIAL
     except Mischung as mischung:
         art = None
-        vorab.append({"text": str(mischung), "elemente": [], "fehler": False})
+        ohne_bauweise = str(mischung)
+        vorab.append({"text": ohne_bauweise, "elemente": [], "fehler": False})
     glieder = _spannglieder(elemente.spannglieder, projekt)
     vorab.extend(glieder.fehlt)
     # Ohne Erzeugnis zeichnet sich ein Glied in seinem Nenndurchmesser.
@@ -237,8 +245,8 @@ def geometrie(eintrag, projekt) -> dict:
         # Oberflaeche sie ein zweites Mal.
         "materialien": eintrag.materialien(),
         "bauweise": art.value if art is not None else "",
-        "ohne_nachweise": _als_satz(ohne_nachweise(art, passend)) if art is not None else "",
-        "ohne_analysen": ohne_analysen(art) if art is not None else "",
+        "ohne_nachweise": ohne_bauweise or _als_satz(ohne_nachweise(art, passend)),
+        "ohne_analysen": ohne_bauweise or ohne_analysen(art),
         **_knickkurven(eintrag, flaechen, b),
         "laengsschub_fehlt": eintrag.laengsschub.fehlt_kurz if elemente.blechdecken else "",
     }

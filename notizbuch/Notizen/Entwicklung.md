@@ -148,6 +148,36 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     schon vorher Bauteil für Bauteil und bleibt gleich.
   - Neue Prüfungen: die Abschnitte stehen wie im Baum, jedes Feld gehört
     einer App, und `nachweise` in `arten.js` stimmt mit dem Kern überein.
+- **1.9 Die Querschnittsanalyse zeigt nur Kacheln ihrer Bauweise.**
+  - Vorher zeigte die Seite die Kacheln des Stahlbetons, wann immer sie die
+    Bauweise nicht kannte. Das war so vor der ersten Antwort des Kerns, bei
+    einer leeren Zeichnung und bei einer Mischung, etwa Holz mit einem
+    Stahlprofil. Dort standen dann «Duktilität» oder «Riss bei Zwang» für
+    einen Querschnitt, den der Kern gar nicht rechnet. Eine neue Bauweise
+    wäre still als Stahlbeton durchgegangen, in «Knicken und Kippen» als
+    Stahl.
+  - Jetzt steht statt der Nachweise und der Spannung-Dehnung-Analysen grau,
+    warum es keine gibt:
+    - «Noch nichts mit Material gezeichnet.»;
+    - bei einer Mischung ihr Satz, etwa «Einen Querschnitt aus Holz
+      («GL24h») und Baustahl («S355») rechnet das Werkzeug nicht.»;
+    - vor der ersten Antwort «Der Kern liest die Zeichnung …».
+  - Den Grund sagt der Kern, in `ohne_nachweise` und `ohne_analysen` der
+    Antwort zur Zeichnung.
+  - Die Seite fragt die Bauweise einmal, in der Tafel `NACHWEISE` mit einer
+    Zeile je Bauweise. Jede Kachel bringt mit, was bei ihr anders ist: wie
+    das Holz rechnet, ob ein Fall die Dauer oder die Dübel zeigt und ob der
+    Querschnitt eine Decke ist.
+  - Weg sind `EIGENE_NACHWEISE`, `PLASTISCH`, `ausHolz`, `imVerbund` und
+    `imBlechverbund`.
+  - Fehlt eine Bauweise in der Tafel, wirft die Seite. Ein Test gleicht die
+    Tafel mit den Bauweisen des Kerns ab, und «Knicken und Kippen» mit den
+    Bauweisen, für die der Kern Spalten hat.
+  - Anders als im Plan nennt die Antwort keine Kapitel. Die Kacheln sind
+    Sache der Seite, und Namen aus dem Kern hätten doch wieder eine Tafel
+    in der Seite gebraucht.
+  - Nach einem Fehler des Kerns zeichnet die Seite die Kacheln neu; vorher
+    blieben die alten stehen.
 
 ---
 

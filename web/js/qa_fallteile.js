@@ -1,32 +1,18 @@
 /**
  * qa_fallteile.js -- was Lastfälle und Stabilitätsfälle einer Querschnittsanalyse teilen.
  *
- * Die Bauweise, wie der Kern sie nennt (`bauweiseVon`), die Wahl der
- * Biegung, die der Analyse gehört, und beim Holz, wie es rechnet und ob
- * eine Einwirkung stossartig ist. Die Tragsicherheit (querschnittsanalyse.js)
- * und Knicken und Kippen (qa_stabilitaet.js) zeigen sie gleich.
+ * Die Wahl der Biegung, die der Analyse gehört, und beim Holz, wie es
+ * rechnet und ob eine Einwirkung stossartig ist. Die Tragsicherheit
+ * (querschnittsanalyse.js) und Knicken und Kippen (qa_stabilitaet.js) zeigen
+ * sie gleich. Welche Bauweise es ist, fragt keiner von ihnen: das weiss
+ * ihre Kachel (`NACHWEISE` in querschnittsanalyse.js). Bis 2026-12-10
+ * fragten `ausHolz`, `imVerbund` und `imBlechverbund` hier jedes Mal nach.
  *
  * Gerechnet wird nichts.
  */
 
 import { wahlBlock, wahlSchalter } from './bausteine.js';
-import { bauweiseVon } from './qa_zeichnung.js';
 import { eintragAendern, katalog } from './zustand.js';
-
-/** Ob der Querschnitt aus Holz ist -- das sagt der Kern (`bauweiseVon`). */
-export function ausHolz(analyse) {
-  return bauweiseVon(analyse.kennung) === 'holz';
-}
-
-/** Ob der Querschnitt im Verbund ist -- das sagt der Kern (`bauweiseVon`). */
-export function imVerbund(analyse) {
-  return bauweiseVon(analyse.kennung) === 'verbund';
-}
-
-/** Ob der Querschnitt eine Blechverbunddecke ist -- das sagt der Kern (`bauweiseVon`). */
-export function imBlechverbund(analyse) {
-  return bauweiseVon(analyse.kennung) === 'blechverbund';
-}
 
 /** Was beim Holz an der Stelle der Rechenwahl steht: es rechnet immer gleich. */
 export const HOLZ_RECHNET = 'Das Holz rechnet linear, mit den Bemessungswerten der Norm und dem '

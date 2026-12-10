@@ -23,7 +23,7 @@ import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
 import { standOhne, zeilenstand } from './kapitel.js';
 import { span } from './mathe.js';
 import {
-  HOLZ_RECHNET, ausHolz, biegungsWahl, dauerSchalter, imVerbund,
+  HOLZ_RECHNET, biegungsWahl, dauerSchalter,
 } from './qa_fallteile.js';
 import { bauweiseVon, knickkurvenVon } from './qa_zeichnung.js';
 import {
@@ -103,40 +103,36 @@ function obenSpalten(analyse) {
 
 /**
  * Knicken und Kippen: die Wahl der Biegung wie in der Tragsicherheit, beim
- * Stahl je Achse die Knickspannungskurve, darunter die Fälle. Was einem Fall
- * noch fehlt, sagt der Kern mit demselben Satz wie in der Herleitung
- * (`knickkurvenVon`). Das Holz knickt nach einer festen Kurve: dort steht
- * statt der Kurven, wie es rechnet. Die Verbundstütze nimmt ihre Kurven aus
- * Tabelle 7: dort steht die Kriechzahl und welche Querschnitte sie rechnet.
- * Wo ein Fall ψ hat, zeigt ein Bild über den Fällen, was es heisst.
+ * Stahl je Achse die Knickspannungskurve (`kurven`), darunter die Fälle.
+ * Was einem Fall noch fehlt, sagt der Kern mit demselben Satz wie in der
+ * Herleitung (`knickkurvenVon`). Das Holz knickt nach einer festen Kurve:
+ * dort steht statt der Kurven, wie es rechnet (`rechnet`), und je Fall die
+ * Dauer der Einwirkung (`dauer`). Die Verbundstütze nimmt ihre Kurven aus
+ * Tabelle 7: dort steht die Kriechzahl (`kriechzahl`) und welche
+ * Querschnitte sie rechnet. Wo ein Fall ψ hat, zeigt ein Bild über den
+ * Fällen, was es heisst, mit den Stellen, an denen es eingeht (`psi`).
+ * Welche Bauweise es ist, sagt die Kachel (`art`), nicht eine zweite Frage.
  */
-function stabilitaetsAngaben(analyse) {
+function stabilitaetsAngaben(analyse, art) {
   const aendern = (veraenderer) => eintragAendern(analyse.kennung, veraenderer);
   const faelle = analyse.stabilitaetsfaelle || [];
-  const holz = ausHolz(analyse);
-  const verbund = imVerbund(analyse);
-  const stahl = !holz && !verbund;
   const { eigene, fehlen } = knickkurvenVon(analyse.kennung);
   const spalten = stabspalten(analyse);
   const schmal = obenSpalten(analyse);
   const nebeneinander = spalten.length > IN_EINER_ZEILE ? schmal : spalten.length;
   return [
     biegungsWahl(analyse),
-    ...(stahl ? ['y', 'z'].map((achse) => kurvenwahl(analyse, achse, eigene)) : []),
-    fehlen && stahl ? el('p.hinweis', { text: fehlen }) : null,
-    verbund ? kriechzahl(analyse) : null,
+    ...(art.kurven ? ['y', 'z'].map((achse) => kurvenwahl(analyse, achse, eigene)) : []),
+    fehlen && art.kurven ? el('p.hinweis', { text: fehlen }) : null,
+    art.kriechzahl ? kriechzahl(analyse) : null,
     el('p.qa-erlaeuterung', {
-      text: (holz && HOLZ_RECHNET) || (verbund && VERBUND_RECHNET)
-        || 'Gerechnet mit den Rechenwerten der Tragsicherheit.',
+      text: art.rechnet || 'Gerechnet mit den Rechenwerten der Tragsicherheit.',
     }),
-    spalten.some((s) => s.feld.startsWith('psi'))
-      ? psiSchema(verbund ? 'SIA 264, (24), mit ω nach SIA 263, 5.1.9.1'
-        : 'SIA 263, 5.1.9.1 und Anhang B.6')
-      : null,
+    spalten.some((s) => s.feld.startsWith('psi')) ? psiSchema(art.psi) : null,
     faelle.length ? fallkopf(spalten.map((s) => [s.zeichen, feldangabe('qastabilitaet', s.feld).einheit]),
       { spalten: nebeneinander, schmal }) : null,
     ...(faelle.length
-      ? faelle.map((_, i) => stabilitaetsZeile(analyse, i, nebeneinander, schmal))
+      ? faelle.map((_, i) => stabilitaetsZeile(analyse, i, nebeneinander, schmal, art))
       : [el('div.leer', { text: 'Ohne Fall kein Nachweis.' })]),
     anfuegenKnopf('Stabilitätsnachweis', (name) => aendern((a) => {
       a.stabilitaetsfaelle = a.stabilitaetsfaelle || [];
@@ -227,14 +223,14 @@ function psiSchema(referenz) {
   })]);
 }
 
-function stabilitaetsZeile(analyse, index, spalten, schmal) {
+function stabilitaetsZeile(analyse, index, spalten, schmal, art) {
   const fall = analyse.stabilitaetsfaelle[index];
   const aendern = (veraenderer) => eintragAendern(analyse.kennung,
     (a) => veraenderer(a.stabilitaetsfaelle[index]));
   return fallzeile({
     fall, aendern, was: 'Stabilitätsnachweis', nameTitel: 'Bezeichnung des Falls',
     liste: { kennung: analyse.kennung, pfad: 'stabilitaetsfaelle', index },
-    unten: ausHolz(analyse) ? [dauerSchalter(fall, aendern)] : null,
+    unten: art.dauer ? [dauerSchalter(fall, aendern)] : null,
     zahlen: stabspalten(analyse).map((s) => zahlfeld({
       wert: fall[s.feld], schritt: s.schritt, titel: vorgabetitel(s), leer: s.leer,
       angabe: feldangabe('qastabilitaet', s.feld),
@@ -255,6 +251,17 @@ function faellestand(analyse) {
 }
 
 /**
+ * Was je Bauweise anders ist (`stabilitaetsAngaben`): beim Stahl je Achse
+ * die Kurve, beim Holz wie es rechnet und je Fall die Dauer, ohne ψ, im
+ * Verbund die Kriechzahl und welche Querschnitte die Verbundstütze rechnet.
+ */
+const STAHL = { kurven: true, psi: 'SIA 263, 5.1.9.1 und Anhang B.6' };
+const HOLZ = { rechnet: HOLZ_RECHNET, dauer: true };
+const VERBUND = {
+  rechnet: VERBUND_RECHNET, kriechzahl: true, psi: 'SIA 264, (24), mit ω nach SIA 263, 5.1.9.1',
+};
+
+/**
  * Knicken und Kippen eines Stabs mit dem gezeichneten Querschnitt, nach
  * SIA 263. Der Kachel fehlt etwas, solange einem Fall eine Kurve fehlt.
  */
@@ -264,19 +271,19 @@ export const STABILITAET = {
   breit: IN_EINER_ZEILE,
   bezug: () => 'N negativ: Druck · eine Länge null heisst gehalten',
   hilfe: HILFE.stahl,
-  inhalt: stabilitaetsAngaben,
+  inhalt: (analyse) => stabilitaetsAngaben(analyse, STAHL),
   stand: (a) => standOhne(faellestand(a), knickkurvenVon(a.kennung).fehlen ? 'Knickkurve fehlt' : ''),
 };
 
 /** Dieselbe Kachel für einen Querschnitt aus Holz, nach SIA 265. */
 export const STABILITAET_HOLZ = {
   ...STABILITAET, titel: 'Knicken und Kippen nach SIA 265', hilfe: HILFE.holz, stand: faellestand,
-  breit: 6,
+  breit: 6, inhalt: (analyse) => stabilitaetsAngaben(analyse, HOLZ),
 };
 
 /** Dieselbe Kachel für einen Querschnitt im Verbund: die Verbundstütze nach SIA 264. */
 export const STABILITAET_VERBUND = {
   ...STABILITAET, name: 'Verbundstütze', titel: 'Verbundstütze nach SIA 264',
   bezug: () => 'N negativ: Druck · eine Knicklänge null heisst gehalten',
-  hilfe: HILFE.verbund, stand: faellestand,
+  hilfe: HILFE.verbund, stand: faellestand, inhalt: (analyse) => stabilitaetsAngaben(analyse, VERBUND),
 };

@@ -151,19 +151,19 @@ const VORRAT = {
     "web/js/qa_aus_system.js?v=37e54730a40c",
     "web/js/qa_blechdecke.js?v=7125f492cc90",
     "web/js/qa_diagramme.js?v=b6287543312e",
-    "web/js/qa_fallteile.js?v=a5277388bb33",
+    "web/js/qa_fallteile.js?v=e1a42355460c",
     "web/js/qa_laengsschub.js?v=357b949905ed",
     "web/js/qa_profile.js?v=2ed7f63d1d8f",
     "web/js/qa_schnitt.js?v=2eaa269ddab4",
     "web/js/qa_schubfluss.js?v=691bdb0f56b2",
     "web/js/qa_skizze.js?v=cb2c5d98d26a",
     "web/js/qa_spannglied.js?v=1f795516a90f",
-    "web/js/qa_stabilitaet.js?v=5321f16c98da",
+    "web/js/qa_stabilitaet.js?v=c18b380da0d4",
     "web/js/qa_uebersicht.js?v=3feed76dc396",
     "web/js/qa_umriss.js?v=25a6cd0ebff3",
     "web/js/qa_vorlagen.js?v=2fb4db8826b8",
-    "web/js/qa_zeichnung.js?v=45399ff68f92",
-    "web/js/querschnittsanalyse.js?v=d9bcd5936cb8",
+    "web/js/qa_zeichnung.js?v=d5478b656593",
+    "web/js/querschnittsanalyse.js?v=e0132dbd1f4e",
     "web/js/setzung.js?v=21db1c68db33",
     "web/js/sinnbilder.js?v=b52972698262",
     "web/js/sinnbilder_boeschung.js?v=e375c2d6f083",
@@ -174,7 +174,7 @@ const VORRAT = {
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=18e9ba36c97e",
     "web/kern/notizbuch.json?v=829b328e32b3",
-    "web/kern/quellen.json?v=f35d766ab31f"
+    "web/kern/quellen.json?v=55de8bb57d0b"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

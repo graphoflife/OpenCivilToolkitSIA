@@ -18,7 +18,7 @@ from opencivil.projekt.lesen import feldangaben
 from opencivil.projekt.querschnittsanalyse import FlaecheEintrag, StabEintrag
 from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
-from opencivil.querschnitt.bauweise import BEWEHRT, Bauweise, Mischung, bauweise
+from opencivil.querschnitt.bauweise import BEWEHRT, OHNE_MATERIAL, Bauweise, Mischung, bauweise
 from opencivil.web import dienst
 from opencivil.web.api import katalog
 from tests.traeger import traeger
@@ -230,10 +230,24 @@ class TestZeichnung(unittest.TestCase):
         p = projekt()
         antwort = zeichnung(p, analyse(p, "Mischung", (RECHTECK, "b1"), (BLECH, "h1")))
         self.assertFalse(antwort["gueltig"])
-        self.assertEqual(antwort["meldungen"], [{
-            "text": "Einen Querschnitt aus Beton («C30/37») und Holz («C24») rechnet das "
-                    "Werkzeug nicht.", "elemente": [], "fehler": False}])
-        self.assertEqual(antwort["ohne_nachweise"], "")
+        satz = ("Einen Querschnitt aus Beton («C30/37») und Holz («C24») rechnet das "
+                "Werkzeug nicht.")
+        self.assertEqual(antwort["meldungen"], [{"text": satz, "elemente": [], "fehler": False}])
+        # Statt der Kacheln steht derselbe Satz -- bis 2026-12-10 zeigte die
+        # Seite dort still die des Stahlbetons.
+        self.assertEqual(antwort["bauweise"], "")
+        self.assertEqual(antwort["ohne_nachweise"], satz)
+        self.assertEqual(antwort["ohne_analysen"], satz)
+
+    def test_ohne_material_keine_kacheln(self):
+        """Nichts gezeichnet oder nur Geloeschtes: keine Bauweise, und die Seite sagt warum."""
+        p = projekt()
+        for a in (analyse(p, "Leer"), analyse(p, "Gelöscht", (RECHTECK, "b9"))):
+            with self.subTest(a.name):
+                antwort = zeichnung(p, a)
+                self.assertEqual(antwort["bauweise"], "")
+                self.assertEqual(antwort["ohne_nachweise"], OHNE_MATERIAL)
+                self.assertEqual(antwort["ohne_analysen"], OHNE_MATERIAL)
 
     def test_falsche_art_rot_geloeschte_grau(self):
         p = projekt()

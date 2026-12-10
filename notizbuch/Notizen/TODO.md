@@ -47,7 +47,9 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
       (2026-12-10; dazu fällt «pruefen» weg, die niemand stellte)
 - [x] 1.7 Zugang für Claude: die Apps aus `BAUTEILE` (2026-12-10)
 - [x] 1.8 Reihenfolge im Bericht wie im Baum (`Bauteilart.felder`; 2026-12-10)
-- [ ] 1.9 Bauweise der Querschnittsanalyse: die Antwort trägt ihre Kapitel
+- [x] 1.9 Bauweise der Querschnittsanalyse: eine Tafel je Bauweise, gegen den
+      Kern geprüft; ohne Bauweise steht grau, warum (2026-12-10; statt
+      `kapitel` in der Antwort)
 - [ ] 1.10 `teillauf`: ein Fehler ist nicht immer «Fall gelöscht»
 - [ ] 1.11 Alte Deckenplatten: «Richtungen von Hand» im Übergang 0 → 1
 

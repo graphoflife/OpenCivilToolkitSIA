@@ -231,33 +231,53 @@ export function werkstoffeVon(kennung) {
 /**
  * Was der Kern zuletzt über die Bauweise sagte: eine Angabe der letzten
  * Antwort, auch einer älteren -- sonst sprängen die Kacheln bei jeder
- * Änderung um, bis die neue da ist.
+ * Änderung um, bis die neue da ist. Vor der ersten Antwort `wartend`: der
+ * Fehler des Kerns oder dass er liest.
  */
-function bauweisenangabe(kennung, schluessel) {
+function bauweisenangabe(kennung, schluessel, wartend = false) {
   const a = fensterVon(kennung);
-  return (frischeAntwort(a) || a.adapter.kern.antwort)?.[schluessel] || '';
+  const antwort = frischeAntwort(a) || a.adapter.kern.antwort;
+  if (antwort) return antwort[schluessel] || '';
+  return wartend ? kernfehler(a) || 'Der Kern liest die Zeichnung …' : '';
 }
 
-/** Die Bauweise des Querschnitts: «stahlbeton», «stahl», «verbund», «holz» -- leer ohne. */
+/**
+ * Wonach sich die Kacheln der Analyse richten: die Bauweise, warum Nachweise
+ * oder Analysen fehlen, ob «Knicken und Kippen» eine Kurve und «Längsschub»
+ * eine Angabe fehlt -- ohne Antwort, warum sie fehlt. Ändert sich das, zeigt
+ * die Mitte andere Kacheln (`beantwortet` des Adapters).
+ */
+function kachelstand(a) {
+  const { antwort } = a.adapter.kern;
+  return antwort ? JSON.stringify(['bauweise', 'ohne_nachweise', 'ohne_analysen',
+    'knickkurven_fehlen', 'laengsschub_fehlt'].map((s) => antwort[s] ?? '')) : kernfehler(a);
+}
+
+/**
+ * Die Bauweise des Querschnitts, wie der Kern sie nennt: «stahlbeton»,
+ * «stahl», «verbund», «blechverbund», «holz» -- leer ohne, dann sagt
+ * `ohneNachweiseVon` warum.
+ */
 export function bauweiseVon(kennung) {
   return bauweisenangabe(kennung, 'bauweise');
 }
 
 /**
- * Warum der Querschnitt keinen Nachweis hat -- er ist aus mehreren
- * Hölzern: «einen Holzquerschnitt aus mehreren Hölzern …». Leer bei allen
- * anderen.
+ * Warum der Querschnitt keinen Nachweis hat, vom Kern: ohne Bauweise -- noch
+ * kein Material, eine Mischung -- und aus mehreren Hölzern; vor seiner
+ * ersten Antwort, dass er liest. Leer, wo er Nachweise hat.
  */
 export function ohneNachweiseVon(kennung) {
-  return bauweisenangabe(kennung, 'ohne_nachweise');
+  return bauweisenangabe(kennung, 'ohne_nachweise', true);
 }
 
 /**
- * Warum der Querschnitt keine Spannung-Dehnung-Analyse hat -- im Verbund:
- * «Einen Verbundquerschnitt rechnen …». Leer bei allen anderen.
+ * Warum der Querschnitt keine Spannung-Dehnung-Analyse hat, vom Kern: ohne
+ * Bauweise wie bei den Nachweisen, im Verbund «Einen Verbundquerschnitt
+ * rechnen …». Vor der ersten Antwort, dass er liest; leer, wo er sie hat.
  */
 export function ohneAnalysenVon(kennung) {
-  return bauweisenangabe(kennung, 'ohne_analysen');
+  return bauweisenangabe(kennung, 'ohne_analysen', true);
 }
 
 /**
@@ -376,16 +396,16 @@ function adapter(kennung) {
       a.qa.namen = new Map([antwort.polygone, ...UMRISSE.map((art) => antwort[art.liste]), antwort.staebe,
         antwort.spannglieder, antwort.linien, antwort.waende, antwort.hilfslinien, antwort.schnitte]
         .flatMap((liste) => (liste || []).map((x) => [x.kennung, x.element])));
-      // Aus Holz oder Stahl statt Beton: die Analyse zeigt andere Kacheln
-      // (`bauweiseVon`, `ohneNachweiseVon`, `ohneAnalysenVon`) -- und der
-      // Kachel «Knicken und Kippen» fehlt eine Kurve oder nicht mehr, der
-      // Kachel «Längsschub» eine Angabe.
-      const vorher = a.adapter.kern.antwort;
-      a.qa.andereKacheln = ['bauweise', 'ohne_nachweise', 'ohne_analysen', 'knickkurven_fehlen',
-        'laengsschub_fehlt'].some((s) => antwort[s] !== (vorher?.[s] ?? ''));
       return antwort;
     },
-    beantwortet: (a) => { if (zustand.fenster || a.qa.andereKacheln) mitteAendern(); },
+    // Aus Holz oder Stahl statt Beton, die erste Antwort oder keine: die
+    // Analyse zeigt andere Kacheln (`kachelstand`).
+    beantwortet: (a) => {
+      const stand = kachelstand(a);
+      const anders = stand !== a.qa.kachelstand;
+      a.qa.kachelstand = stand;
+      if (zustand.fenster || anders) mitteAendern();
+    },
     eigenschaften,
     neuEigenschaften,
     aktionen,

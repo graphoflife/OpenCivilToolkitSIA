@@ -77,6 +77,11 @@ class Bauweise(Wahl):
         }[self]
 
 
+#: Was ein Querschnitt ohne Baustoff dort sagt, wo seine Nachweise und
+#: Analysen stuenden: ohne Material keine Bauweise, und nach ihr richten sie
+#: sich (:func:`~opencivil.web.zeichengeometrie.geometrie`).
+OHNE_MATERIAL = "Noch nichts mit Material gezeichnet."
+
 #: Woraus eine Blechverbunddecke sein darf -- Beton muss dabei sein.
 BLECHVERBUND = frozenset({Baustoffart.PROFILBLECH, Baustoffart.BETON, Baustoffart.BETONSTAHL})
 

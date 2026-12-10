@@ -298,7 +298,7 @@
     "opencivil/querschnitt/__init__.py": "24de050f588d",
     "opencivil/querschnitt/abtrennen.py": "8638ceedd02b",
     "opencivil/querschnitt/analyse.py": "91db0570476d",
-    "opencivil/querschnitt/bauweise.py": "372b0283b181",
+    "opencivil/querschnitt/bauweise.py": "06fb583a37bb",
     "opencivil/querschnitt/bewehrungselemente.py": "45a212b3e72f",
     "opencivil/querschnitt/biegung.py": "08cb8348df89",
     "opencivil/querschnitt/fachwerk.py": "bd0caa3f33e8",
@@ -389,7 +389,7 @@
     "opencivil/web/umschlag.py": "b6ba95862f54",
     "opencivil/web/werkstoffkurven.py": "27f7a1191be6",
     "opencivil/web/zeichendaten.py": "3232e672134b",
-    "opencivil/web/zeichengeometrie.py": "39552bc84694"
+    "opencivil/web/zeichengeometrie.py": "b79910bbae95"
   },
   "pakete": {
     "dateutil": "python-dateutil",
