@@ -336,8 +336,9 @@ export function cadModell({ arten, achsen, verbunden = false }) {
   /**
    * Kopiert die gewählten Elemente und freien Knoten `anzahl` mal, je um `d`
    * weiter; einzelne Ecken kopiert es nicht. Die Kopien bekommen eigene
-   * Knoten -- ausser dort, wo schon einer liegt. Gibt die Kennungen der
-   * Kopien zurück.
+   * Knoten -- ausser dort, wo schon einer liegt --, und was ihre Art an
+   * ihnen sonst neu vergibt (`kopiert`), etwa die Lasten auf einer Linie
+   * des Balkensystems. Gibt die Kennungen der Kopien zurück.
    */
   function kopieren(z, kennungen, d, anzahl = 1) {
     const neu = [];
@@ -353,6 +354,7 @@ export function cadModell({ arten, achsen, verbunden = false }) {
         if (art.form === 'punkt') kopie.knoten = nach(e.knoten);
         if (art.form === 'linie') { kopie.von = nach(e.von); kopie.bis = nach(e.bis); }
         if (ECKEN[art.form]) kopie.knoten = e.knoten.map(nach);
+        art.kopiert?.(z, kopie);
         z[art.liste].push(kopie);
         neu.push(kopie.kennung);
       }

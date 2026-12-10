@@ -693,6 +693,10 @@ class TestBearbeiten(unittest.TestCase):
         self.assertEqual((antwort.status, antwort.daten["neu"]), (200, ["L2"]))
         knoten = {k["kennung"]: (k["x"], k["z"]) for k in antwort.daten["balkensystem"]["knoten"]}
         self.assertEqual(knoten["K3"], (2.0, 0.0))
+        # Was der Kern vergeben hat, steht in der Antwort: die Seite übernimmt
+        # die Zählung mit (bs_zeichnung.js, kernBearbeiten).
+        vergeben = antwort.daten["balkensystem"]["vergeben"]
+        self.assertEqual((vergeben["L"], vergeben["K"]), (2, 3))
         d["balkensysteme"][0] = antwort.daten["balkensystem"]
         antwort = dienst.bearbeite("balkensystem_bearbeiten", {
             "projekt": d, "kennung": "r1", "aktion": "umkehren", "linien": ["L1", "L2"]})

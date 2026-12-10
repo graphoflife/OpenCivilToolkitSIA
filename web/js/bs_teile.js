@@ -16,7 +16,7 @@
  */
 
 import { ARTEN } from './arten.js';
-import { eintragVon, katalog, zustand } from './zustand.js';
+import { eintragVon, katalog, neueKennung, zustand } from './zustand.js';
 
 /** Die Art eines Systems -- 'balkensystem' oder 'balkensystem3d': die der Liste, in der es steht. */
 export function systemart(kennung) {
@@ -60,6 +60,39 @@ export function lastrichtung(art, wert) {
 export function lagertext(art, lager) {
   return systemkatalog(art, 'lagerfelder').map((x) => `${x.zeichen} ${lager[x.feld]}`).join(' · ');
 }
+
+/** Jede Last des Systems -- auf den Linien und an den Knoten. */
+export function alleLasten(z) {
+  return [...z.linien.flatMap((l) => l.lasten), ...z.knotenlasten];
+}
+
+/**
+ * Die Kennung einer neuen Last: über jeder, die das System je vergeben hat
+ * -- eine Kennung kommt nie wieder, wie bei Knoten und Linien und wie im
+ * Kern (`neue_kennung`). Stab- und Knotenlasten zählen zusammen. Bis
+ * 2026-11-21 nahm sie die grösste vorhandene plus eins: nach dem Löschen
+ * von P5 hiess die nächste wieder P5.
+ */
+export function naechsteLast(z) {
+  return neueKennung(z, 'P', alleLasten(z));
+}
+
+/**
+ * Die Elemente eines Systems im Zeichenfenster (cad_modell.js). Gewählt
+ * werden Linien und Knoten: ein Lager gehört seinem Knoten (`waehlbar` in
+ * bs_zeichnung.js). Eine Knotenlast wählt man an ihrem Pfeil, wie jede
+ * Last (`anhaenge`). Eine kopierte Linie nimmt ihre Lasten mit, jede mit
+ * einer neuen Kennung (`kopiert`); bis 2026-12-10 behielten sie die alte,
+ * und zwei Lasten hiessen gleich.
+ */
+export const ELEMENTE = [
+  {
+    liste: 'linien', form: 'linie', vorsilbe: 'L', rang: 0,
+    kopiert: (z, linie) => { for (const last of linie.lasten) last.kennung = naechsteLast(z); },
+  },
+  { liste: 'lager', form: 'punkt', vorsilbe: 'A', rang: 1 },
+  { liste: 'knotenlasten', form: 'punkt', vorsilbe: 'P', rang: 2 },
+];
 
 /** Die Last zu einer Kennung -- `{last, linie}` oder `{last, knoten}` -- oder null. */
 export function lastVon(z, kennung) {

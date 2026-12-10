@@ -70,22 +70,12 @@ import {
   moment, momentband, raumlagerSymbol, unbestimmtSymbol,
 } from './bs_symbole.js';
 import {
-  knotenlastart, lagertext, lastart, lastrichtung, lastVon, raeumlich, systemart, systemkatalog, systemliste,
+  ELEMENTE, knotenlastart, lagertext, lastart, lastrichtung, lastVon, naechsteLast, raeumlich, systemart,
+  systemkatalog, systemliste,
 } from './bs_teile.js';
 import { el, melden, svgEl, wegDurch } from './dom.js';
 import { aktiverLastfall, lastfallFuerNeue, lastfallLeiste } from './lastfaelle.js';
-import { ausVorlage, eintragVon, kernAntwort, neueKennung, zustand } from './zustand.js';
-
-/**
- * Die Arten des Systems. Gewählt werden Linien und Knoten: ein Lager gehört
- * seinem Knoten (`waehlbar`). Eine Knotenlast wählt man an ihrem Pfeil, wie
- * jede Last (`anhaenge`).
- */
-const ARTEN = [
-  { liste: 'linien', form: 'linie', vorsilbe: 'L', rang: 0 },
-  { liste: 'lager', form: 'punkt', vorsilbe: 'A', rang: 1 },
-  { liste: 'knotenlasten', form: 'punkt', vorsilbe: 'P', rang: 2 },
-];
+import { ausVorlage, eintragVon, kernAntwort, zustand } from './zustand.js';
 
 /** Meter statt Millimeter, zwei Werkzeuge, ein Rahmen hängt an seinen Knoten. */
 const EINSTELLUNG = {
@@ -165,7 +155,7 @@ function adapter(kennung) {
     bs,
     einstellung: EINSTELLUNG,
     achsen,
-    arten: ARTEN,
+    arten: ELEMENTE,
     leisteZusatz: () => {
       bs.lastfallHuelle = el('span.bs-lastfallwahl');
       return bs.lastfallHuelle;
@@ -246,22 +236,6 @@ function linieAnlegen(a, z, von, bis) {
 // ===========================================================================
 // Lasten
 // ===========================================================================
-
-/** Jede Last des Systems -- auf den Linien und an den Knoten. */
-function alleLasten(z) {
-  return [...z.linien.flatMap((l) => l.lasten), ...z.knotenlasten];
-}
-
-/**
- * Die Kennung einer neuen Last: über jeder, die das System je vergeben hat
- * -- eine Kennung kommt nie wieder, wie bei Knoten und Linien und wie im
- * Kern (`neue_kennung`). Stab- und Knotenlasten zählen zusammen. Bis
- * 2026-11-21 nahm sie die grösste vorhandene plus eins: nach dem Löschen
- * von P5 hiess die nächste wieder P5.
- */
-function naechsteLast(z) {
-  return neueKennung(z, 'P', alleLasten(z));
-}
 
 /**
  * Eine Last, wo geklickt wurde -- im gewählten Lastfall, nach den Vorgaben
@@ -382,8 +356,11 @@ function umriss(system, achsen) {
 /**
  * Lässt den Kern Linien teilen oder umkehren -- Auftrag für Auftrag, jeder
  * auf dem Ergebnis des vorigen -- und übernimmt das Ergebnis in einem
- * Schritt, den man rückgängig machen kann. Hat sich das Projekt
- * inzwischen geändert, gilt die Antwort nicht (`kernAntwort`).
+ * Schritt, den man rückgängig machen kann: die Listen und die Zählung der
+ * Kennungen, denn beim Teilen vergibt der Kern eine Linie, einen Knoten und
+ * Lasten. Bis 2026-12-10 blieb die Zählung der Seite stehen, und nach dem
+ * Löschen der neuen Linie hiess die nächste wieder wie sie. Hat sich das
+ * Projekt inzwischen geändert, gilt die Antwort nicht (`kernAntwort`).
  */
 function kernBearbeiten(a, auftraege, auswahlDanach = []) {
   if (!auftraege.length) return;
@@ -403,6 +380,7 @@ function kernBearbeiten(a, auftraege, auswahlDanach = []) {
   kernAntwort(bearbeiten).then((fertig) => {
     a.aendern((z) => {
       for (const teil of a.listen) z[teil] = fertig[teil];
+      z.vergeben = fertig.vergeben;
     }, { auswahl: () => [...auswahlDanach, ...neu] });
   }).catch((fehler) => melden(fehler.message, true));
 }

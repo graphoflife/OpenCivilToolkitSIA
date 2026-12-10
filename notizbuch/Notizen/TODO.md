@@ -38,9 +38,9 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
       Teillauf des Auges keine Bilder mehr (2026-12-10)
 - [x] 1.3 Antworten des Kerns landen im richtigen Projekt (`kernAntwort`,
       2026-12-10)
-- [ ] 1.4 Balkensystem:
-  - [ ] `vergeben` nach dem Teilen
-  - [ ] neue Kennungen der Lasten beim Kopieren
+- [x] 1.4 Balkensystem (2026-12-10):
+  - [x] `vergeben` nach dem Teilen
+  - [x] neue Kennungen der Lasten beim Kopieren
 - [ ] 1.5 Eine Anfrage `zeichnung` für alle Zeichenfenster; Unfertiges grau
 - [ ] 1.6 Anfragen mit Unterschrift: Fehlendes und Unbekanntes → 400
 - [ ] 1.7 Zugang für Claude: die Apps aus `BAUTEILE`

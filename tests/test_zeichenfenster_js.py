@@ -5,7 +5,8 @@ Achsen nennt, und Verschieben, Kopieren und Zusammenfuehren rechnen mit
 allen. Zwei Strecken im Raum kreuzen sich nur, wo sie sich wirklich treffen.
 Die Ansicht bildet die Zeichnung ins Bild ab -- in der Ebene wie bisher, im
 Raum ueber zwei Richtungen --, und ein Punkt im Bild zeigt auf die
-Arbeitsebene. Im Raum (``web/js/cad_raum.js``) liegen die vier Ansichten,
+Arbeitsebene. Eine kopierte Linie eines Balkensystems nimmt ihre Lasten
+mit, jede mit einer neuen Kennung. Im Raum (``web/js/cad_raum.js``) liegen die vier Ansichten,
 wie ihre Knoepfe sagen, Drehen haelt den Punkt, um den es dreht, im Bild,
 und die Arbeitsebene merkt sich je Richtung ihre Lage.
 
@@ -43,6 +44,17 @@ erg.verschoben = z.knoten.map((k) => modell.lage(k));
 const kopien = modell.kopieren(z, new Set(['S1']), [0, 5, 0], 2);
 erg.kopiert = [kopien.length, z.staebe.map((s) => [modell.lage(z.knoten.find((k) => k.kennung === s.von)),
   modell.lage(z.knoten.find((k) => k.kennung === s.bis))])];
+// Ein Balkensystem: eine kopierte Linie nimmt ihre Lasten mit, je mit neuer Kennung.
+const bst = await import('./bs_teile.js');
+const bsModell = m.cadModell({ arten: bst.ELEMENTE, achsen: ['x', 'z'] });
+const rahmen = {
+  knoten: [{ kennung: 'K1', x: 0, z: 0 }, { kennung: 'K2', x: 4, z: 0 }],
+  linien: [{ kennung: 'L1', von: 'K1', bis: 'K2', lasten: [{ kennung: 'P1' }, { kennung: 'P2' }] }],
+  lager: [], knotenlasten: [{ kennung: 'P3', knoten: 'K1' }], vergeben: { K: 2, L: 1, P: 3 },
+};
+const kopierteLinien = bsModell.kopieren(rahmen, new Set(['L1']), [0, 3]);
+erg.lastkopie = [kopierteLinien, rahmen.linien.map((l) => l.lasten.map((p) => p.kennung)),
+  rahmen.vergeben.P];
 const zwei = { knoten: [{ kennung: 'K1', x: 1, y: 2, z: 3 }, { kennung: 'K2', x: 1, y: 2, z: 3 }], staebe: [] };
 modell.zusammenfuehren(zwei);
 erg.zusammen = zwei.knoten.length;
@@ -150,6 +162,17 @@ class TestZeichenfensterMitAchsen(unittest.TestCase):
         self.assertEqual(anzahl, 2)
         self.assertEqual(staebe, [[[1, 2, 3], [1, 2, 7]], [[1, 7, 3], [1, 7, 7]],
                                   [[1, 12, 3], [1, 12, 7]]])
+
+    def test_eine_kopierte_linie_nimmt_ihre_lasten_mit_neuen_kennungen(self):
+        """
+        Zwei Lasten mit derselben Kennung liessen sich nicht mehr
+        auseinanderhalten: gewaehlt, geloescht, im Diagramm. Bis 2026-12-10
+        behielten die Lasten einer kopierten Linie ihre Kennungen.
+        """
+        kopien, lasten, gezaehlt = self.erg["lastkopie"]
+        self.assertEqual(kopien, ["L2"])
+        self.assertEqual(lasten, [["P1", "P2"], ["P4", "P5"]])
+        self.assertEqual(gezaehlt, 5)
 
     def test_zusammenfuehren_vergleicht_alle_achsen(self):
         self.assertEqual(self.erg["zusammen"], 1)

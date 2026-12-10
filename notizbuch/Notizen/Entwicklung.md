@@ -62,6 +62,17 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Es nutzen sie die Bewehrungssuche, die Vorlagen der
     Querschnittsanalyse, die Beispiele, das Zurücksetzen der Sandbox und
     das Teilen und Umkehren im Balkensystem.
+- **1.4 Im Balkensystem kommt keine Kennung wieder.**
+  - Teilen: Der Kern vergibt dabei eine Linie, einen Knoten und Lasten.
+    Die Seite übernahm die Linien, aber nicht seine Zählung. Vorher, nach
+    dem Teilen von L2: L4 und K5 waren da, die Zählung stand auf L 3 und
+    K 4. Hätte man L4 gelöscht, hiesse die nächste Linie wieder L4. Jetzt
+    nimmt die Seite die Zählung des Kerns mit.
+  - Kopieren: Die Lasten einer kopierten Linie behielten ihre Kennungen.
+    Vorher hiessen beide Lasten «P1», und wer eine wählte oder löschte,
+    traf beide. Jetzt bekommt jede eine neue, im Versuch P5.
+  - Die Arten der Elemente und die Zählung der Lasten stehen jetzt in
+    `bs_teile.js`, damit ein Test das Kopieren ohne Browser prüft.
 
 ---
 
