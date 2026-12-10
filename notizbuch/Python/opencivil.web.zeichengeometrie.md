@@ -1,5 +1,5 @@
 ---
-erzeugt: ebc5ddf338d5
+erzeugt: 63cd97b26224
 art: modul
 tags: [modul]
 ---
@@ -50,12 +50,15 @@ Materialien zusammen keine Bauweise ([[opencivil.querschnitt.bauweise#bauweise|b
 Meldung ohne Element, grau.
 
 `bauweise` ist die Bauweise ([[opencivil.querschnitt.bauweise#Bauweise|Bauweise]]),
-leer ohne. `ohne_nachweise` ist der Satz, warum ein Querschnitt dieser
-Bauweise keinen Nachweis hat – leer beim Stahlbeton, beim Stahl und ohne
-Bauweise –, `ohne_analysen` derselbe fuer die
-Spannung-Dehnung-Analysen, leer ausser im Verbund und in der
-Blechverbunddecke. Danach zeigt die
-Analyse ihre Kacheln ([[opencivil.projekt.aufbau.querschnittsanalyse#ohne_nachweise|ohne_nachweise]], [[opencivil.projekt.aufbau.querschnittsanalyse#ohne_analysen|ohne_analysen]]).
+leer ohne. `ohne_nachweise` ist der Satz, warum der Querschnitt keinen
+Nachweis hat: ohne Bauweise, ohne Material
+([[opencivil.querschnitt.bauweise#Konstanten|OHNE_MATERIAL]]) oder aus einer
+Mischung, mit Bauweise aus mehreren Hoelzern ([[opencivil.projekt.aufbau.querschnittsanalyse#ohne_nachweise|ohne_nachweise]]) –
+leer, wo er Nachweise hat. `ohne_analysen` ist derselbe fuer die
+Spannung-Dehnung-Analysen: ohne Bauweise wie dort, mit ihr leer ausser
+im Verbund und in der Blechverbunddecke ([[opencivil.projekt.aufbau.querschnittsanalyse#ohne_analysen|ohne_analysen]]). Danach
+zeigt die Analyse ihre Kacheln; ohne Bauweise keine, statt still die des
+Stahlbetons.
 `knickkurven` sagt je Achse die Knickspannungskurve, die Figur 7 dem
 einzigen Profil des Querschnitts zuweist, `knickkurven_fehlen`, welche
 einem Stabilitaetsnachweis fehlt ([[opencivil.web.zeichengeometrie#_knickkurven|_knickkurven]]).

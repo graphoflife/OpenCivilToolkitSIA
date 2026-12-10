@@ -1,5 +1,5 @@
 ---
-erzeugt: 600c41a6c357
+erzeugt: fc7d595864cd
 art: modul
 tags: [modul]
 ---
@@ -95,6 +95,7 @@ nicht.»
 ## Konstanten
 
 - `BEWEHRT = Baustoffart.BETON` – Worin Bewehrung liegt – Stab, Stablinie, Schubwand und Spannglied: nur im Beton, nicht in Holz und nicht in Baustahl (Benutzer, 2026-11-25). Die Zeichnung prueft es ([[opencivil.querschnitt.analyse#Zeichnung|Zeichnung]]), und eine Vorlage aus anderem kommt ohne Bewehrung.
+- `OHNE_MATERIAL = 'Noch nichts mit Material gezeichnet.'` – Was ein Querschnitt ohne Baustoff dort sagt, wo seine Nachweise und Analysen stuenden: ohne Material keine Bauweise, und nach ihr richten sie sich ([[opencivil.web.zeichengeometrie#geometrie|geometrie]]).
 - `BLECHVERBUND = frozenset({Baustoffart.PROFILBLECH, Baustoffart.BETON, Baustoffart.BE…` – Woraus eine Blechverbunddecke sein darf – Beton muss dabei sein.
 
 ## Braucht
