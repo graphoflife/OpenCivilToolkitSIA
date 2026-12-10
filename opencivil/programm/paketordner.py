@@ -20,6 +20,7 @@ hier aus gelesen::
         1.2/                     ... eine geholte
         aktuell                  welche startet (:data:`AKTUELL`)
         .sperre-1.2              wer sie laufen laesst, sperrt das (:func:`sperrdatei`)
+        .laden-1.3.zip, .neu-1.3, .weg-1.0   was ein Abbruch halb liegen liess (:data:`HALB`)
 
 Python und Pyodide kommen nur mit dem ganzen Paket, ein Update bringt nur
 eine Fassung des Programms (Benutzer, 2026-12-04): knapp 7 statt 20 MB. Was
@@ -87,6 +88,19 @@ PROGRAMM = "programm"
 
 #: Die Datei unter :data:`PROGRAMM`, die sagt, welche Fassung startet.
 AKTUELL = "aktuell"
+
+#: Die Vorsilbe der Sperrdatei einer Fassung (:func:`sperrdatei`). Auch
+#: ``start.py`` schreibt sie; ``tests/test_paketordner.py`` haelt beide gleich.
+SPERRE = ".sperre-"
+
+#: Vor der Nummer einer Fassung, was unter :data:`PROGRAMM` nur eine Weile
+#: liegt: ein Zip, das geladen wird, eine Fassung, die ausgepackt wird, und
+#: eine, die eben weggeht (:func:`weglegen`). Was ein Abbruch davon liegen
+#: liess, raeumt weg, wer die naechste Fassung holt
+#: (:mod:`~opencivil.programm.aktualisieren`) -- auch was eine aeltere
+#: Fassung liegen liess: die Namen bleiben darum, wie sie sind.
+LADEN, NEU, WEG = ".laden-", ".neu-", ".weg-"
+HALB = (LADEN, NEU, WEG)
 
 #: Was das Paket mitbringt -- ``{"system", "python", "pyodide"}`` --, und was
 #: eine Fassung braucht -- ``{"fassung", "datenfassung", "python", "pyodide"}``.
@@ -159,7 +173,7 @@ def aktuelle(paket: Path) -> Optional[str]:
 
 def sperrdatei(ordner: Path) -> Path:
     """Die Datei, die ``start.py`` gesperrt haelt, solange die Fassung in ``ordner`` laeuft."""
-    return ordner.with_name(f".sperre-{ordner.name}")
+    return ordner.with_name(SPERRE + ordner.name)
 
 
 def weglegen(ordner: Path) -> bool:
@@ -175,7 +189,7 @@ def weglegen(ordner: Path) -> bool:
     sperre = sperren(sperrdatei(ordner))
     if sperre is None:              # sie laeuft
         return False
-    weg = ordner.with_name(f".weg-{ordner.name}")
+    weg = ordner.with_name(WEG + ordner.name)
     try:
         with sperre:
             shutil.rmtree(weg, ignore_errors=True)      # was ein Abbruch liegen liess

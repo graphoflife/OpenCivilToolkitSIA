@@ -33,14 +33,14 @@ Tar mit Besitzer 0 und gzip ohne Namen und Zeit. Wer es aus derselben Marke
 neu baut, bekommt dieselbe Prüfsumme -- mit den Zeilenenden, wie sie im
 Repo stehen, und mit derselben zlib: eine andere Bibliothek packt anders.
 
-Kein fremdes Paket: ``zipfile``, ``tarfile``, ``gzip``, ``hashlib`` und
-``subprocess`` aus der Standardbibliothek, dazu ``git``.
+Kein fremdes Paket: ``zipfile``, ``tarfile``, ``gzip`` und ``subprocess``
+aus der Standardbibliothek, dazu ``git``; die Pruefsummen rechnet
+:func:`laufzeit.pruefsumme`.
 """
 
 from __future__ import annotations
 
 import gzip
-import hashlib
 import io
 import subprocess
 import sys
@@ -57,9 +57,11 @@ if str(WURZEL / "werkzeug") not in sys.path:
     sys.path.append(str(WURZEL / "werkzeug"))
 
 import laufzeit  # noqa: E402 -- erst nach dem Pfad
+from laufzeit import pruefsumme  # noqa: E402
 from opencivil import fassung  # noqa: E402
-from opencivil.programm import merken, paketordner  # noqa: E402
+from opencivil.programm import paketordner  # noqa: E402
 from opencivil.programm.paketordner import OBEN, SUMMEN, ZIP  # noqa: E402
+from opencivil.projekt.datei import als_text  # noqa: E402
 from opencivil.projekt.datenfassung import DATENFASSUNG  # noqa: E402
 from opencivil.web.bruecke import fremdmarke  # noqa: E402
 
@@ -144,7 +146,7 @@ def python_kurz() -> str:
 
 
 def als_json(daten: Dict[str, Any]) -> bytes:
-    return merken.als_text(daten).encode("utf-8")
+    return als_text(daten).encode("utf-8")
 
 
 def packen(ziel: Path, wurzel: Path = WURZEL) -> Path:
@@ -216,11 +218,3 @@ def summen(ziel: Path) -> Path:
                      .encode("utf-8"))
     return pfad
 
-
-def pruefsumme(pfad: Path) -> str:
-    """SHA-256 über die Datei, wie ``sha256sum`` sie schreibt."""
-    summe = hashlib.sha256()
-    with open(pfad, "rb") as datei:
-        for stueck in iter(lambda: datei.read(1 << 20), b""):
-            summe.update(stueck)
-    return summe.hexdigest()

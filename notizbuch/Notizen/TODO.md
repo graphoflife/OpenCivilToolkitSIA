@@ -61,13 +61,13 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 2.1 «Noch keine Fassung» löschen (`OHNE_NUMMER`, `ordnername`) (2026-12-10)
 - [x] 2.2 Den PDF-Weg des Servers entfernen (2026-12-10)
 - [x] 2.3 `_form` aus `_feldtyp` ableiten (2026-12-10)
-- [ ] 2.4 Kleineres aus Fassung 1.0:
-  - [ ] `datei.schreiben`
-  - [ ] `als_text`
-  - [ ] `pruefsumme`
-  - [ ] `freigaben._name`
-  - [ ] Vorsilben
-  - [ ] `CFBundleShortVersionString`
+- [x] 2.4 Kleineres aus Fassung 1.0 (2026-12-10):
+  - [x] `datei.schreiben`
+  - [x] `als_text`
+  - [x] `pruefsumme`
+  - [x] `freigaben._name`
+  - [x] Vorsilben
+  - [x] `CFBundleShortVersionString` (fällt weg, statt aus `FASSUNG`)
 - [ ] 2.5 Tests:
   - [ ] `test_rechenwerk.py` teilen
   - [ ] Sinnbilder

@@ -154,10 +154,10 @@ class TestFreigaben(GithubTest):
 
     def test_eine_umleitung_wird_gefolgt(self):
         """GitHub leitet jede Datei an einen anderen Server weiter."""
-        self.github.antworten["/weiter"] = (302, {"Location": "/ziel"}, b"")
+        self.github.antworten[f"/dateien/v1.0.0/{ZIP}"] = (302, {"Location": "/ziel"}, b"")
         self.github.antworten["/ziel"] = (200, {}, b"Inhalt")
         senke = io.BytesIO()
-        summe = freigaben.laden(f"{self.github.basis}/weiter", senke, 100)
+        summe = freigaben.laden(self.github.quelle, "v1.0.0", ZIP, senke, 100)
         self.assertEqual((senke.getvalue(), summe), (b"Inhalt", hashlib.sha256(b"Inhalt").hexdigest()))
 
     def test_nie_weg_von_https(self):
@@ -172,18 +172,19 @@ class TestFreigaben(GithubTest):
 
     def test_was_nicht_kommt_wie_es_soll(self):
         github = self.github
-        github.antworten["/gross"] = (200, {}, b"x" * 101)
+        github.antworten[f"/dateien/gross/{ZIP}"] = (200, {}, b"x" * 101)
         github.antworten["/halb"] = (200, {"Content-Length": "1000"}, b"nur ein Teil")
         github.antworten[f"/dateien/v1.0.0/{ZIP}"] = github.antworten["/halb"]
-        github.antworten["/viele"] = (403, {}, b"{}")
+        github.antworten[f"/dateien/viele/{SUMMEN}"] = (403, {}, b"{}")
+        quelle = github.quelle
         faelle = [
-            (lambda: freigaben.laden(f"{github.basis}/gross", io.BytesIO(), 100),
-             "ist grösser als erwartet"),
-            (lambda: freigaben.laden(f"{github.basis}/dateien/v1.0.0/{ZIP}", io.BytesIO(), 10_000),
+            (lambda: freigaben.laden(quelle, "gross", ZIP, io.BytesIO(), 100),
+             "^«OpenCivil-Programm.zip» ist grösser als erwartet"),
+            (lambda: freigaben.laden(quelle, "v1.0.0", ZIP, io.BytesIO(), 10_000),
              "^«OpenCivil-Programm.zip» kam nicht ganz an – die Verbindung brach ab.$"),
-            (lambda: freigaben.text(f"{github.basis}/dateien/v1.0.0/{SUMMEN}", 100),
+            (lambda: freigaben.text(quelle, "v1.0.0", SUMMEN, 100),
              f"^Bei GitHub fehlt «{SUMMEN}».$"),
-            (lambda: freigaben.text(f"{github.basis}/viele", 100), "höchstens 60 je Stunde"),
+            (lambda: freigaben.text(quelle, "viele", SUMMEN, 100), "höchstens 60 je Stunde"),
             (lambda: freigaben.freigaben(Quelle(f"{github.basis}/halb", "")),
              "^Die Liste der Freigaben kam nicht ganz an – die Verbindung brach ab.$"),
         ]

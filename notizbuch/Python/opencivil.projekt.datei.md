@@ -1,5 +1,5 @@
 ---
-erzeugt: 1cd85a32b734
+erzeugt: a317f9e61de1
 art: modul
 tags: [modul]
 ---
@@ -9,7 +9,8 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Wie eine Mappe in ihrer Datei steht ([[opencivil.projekt.datei#als_text|als_text]]), wie sie geschrieben
+Wie eine Mappe in ihrer Datei steht ([[opencivil.projekt.datei#als_text|als_text]], so auch jedes andere
+Objekt, das das Programm schreibt), wie sie geschrieben
 wird, ohne dass ein Abbruch die alte zerstoert ([[opencivil.projekt.datei#schreiben|schreiben]]), und dass
 eine Datei einer anderen Datenfassung vorher beiseitegelegt wird
 ([[opencivil.projekt.datei#sichern|sichern]], [[opencivil.projekt.datei#beiseitelegen|beiseitelegen]]). Fuer den Zugang ueber MCP
@@ -33,11 +34,13 @@ Eine Datei laesst sich nicht schreiben oder nicht sichern – ein Satz, der so z
 ### als_text
 
 ```python
-def als_text(mappe: Mapping[str, Any]) -> str
+def als_text(daten: Mapping[str, Any]) -> str
 ```
 
-Eine Mappe (`Mappe.als_dict()`), wie sie in ihrer Datei steht:
-eingerueckt, damit sie sich lesen und in einer Versionsverwaltung
+Ein Objekt, wie es in seiner Datei steht – eine Mappe
+(`Mappe.als_dict()`), was sich das Programm merkt
+([[opencivil.programm.merken|merken]]), die Einstellungen von Claude:
+eingerueckt, damit es sich lesen und in einer Versionsverwaltung
 vergleichen laesst, Umlaute wie sie sind, am Schluss ein Zeilenende.
 
 ### sichern
@@ -109,3 +112,4 @@ kein anderer.
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.menue]]
 - [[opencivil.programm.merken]]
+- [[opencivil.projekt.projekt]]

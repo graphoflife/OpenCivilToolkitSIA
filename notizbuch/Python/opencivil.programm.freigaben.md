@@ -1,5 +1,5 @@
 ---
-erzeugt: 402991c7d474
+erzeugt: c444e716bb86
 art: modul
 tags: [modul]
 ---
@@ -97,24 +97,33 @@ Ein Eintrag der Liste als [[opencivil.programm.freigaben#Freigabe|Freigabe]] –
 ### laden
 
 ```python
-def laden(adresse: str, senke: BinaryIO, hoechstens: int) -> str
+def laden(quelle: Quelle, marke: str, name: str, senke: BinaryIO, hoechstens: int) -> str
 ```
 
-Laedt die Datei unter `adresse` nach `senke` und gibt ihre SHA-256
-zurueck. Ist sie groesser als `hoechstens` Bytes, bricht es ab.
+Laedt die Datei `name` der Freigabe `marke` nach `senke` und gibt
+ihre SHA-256 zurueck. Ist sie groesser als `hoechstens` Bytes, bricht
+es ab.
 
 ### text
 
 ```python
-def text(adresse: str, hoechstens: int) -> str
+def text(quelle: Quelle, marke: str, name: str, hoechstens: int) -> str
 ```
 
-Eine kleine Datei als Text, etwa die Pruefsummen.
+Eine kleine Datei der Freigabe `marke` als Text, etwa die Pruefsummen.
+
+### _lesen
+
+```python
+def _lesen(adresse: str, hoechstens: int, art: str, was: str) -> bytes
+```
+
+Hoechstens `hoechstens` Bytes von `adresse`; `was` nennt sie in den Meldungen.
 
 ### _ganz
 
 ```python
-def _ganz(antwort: http.client.HTTPResponse, adresse: str) -> None
+def _ganz(antwort: http.client.HTTPResponse, was: str) -> None
 ```
 
 Kam alles, was der Server angekuendigt hat? `read` sagt es nicht: bricht
@@ -150,14 +159,6 @@ Folgt einer Umleitung – GitHub leitet jede Datei weiter –, aber nie weg von 
 ```python
 def redirect_request(self, req, fp, code, msg, headers, newurl)
 ```
-
-### _name
-
-```python
-def _name(adresse: str) -> str
-```
-
-Wovon eine Adresse handelt, in Worten: die Datei, sonst die Liste.
 
 ### _grund
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4cb7c7268130
+erzeugt: 154db6ca539a
 art: modul
 tags: [modul]
 ---
@@ -33,14 +33,6 @@ def ergaenzen(pfad: Path, **werte: Any) -> None
 ```
 
 Schreibt `werte` in das Objekt in `pfad`; was sonst darin steht, bleibt.
-
-### als_text
-
-```python
-def als_text(daten: Dict[str, Any]) -> str
-```
-
-Wie das Programm ein Objekt schreibt: eingerueckt, Umlaute, wie sie sind.
 
 
 ## Braucht

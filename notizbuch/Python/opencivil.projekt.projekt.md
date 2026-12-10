@@ -1,5 +1,5 @@
 ---
-erzeugt: 072003b55989
+erzeugt: 8a2705bd715b
 art: modul
 tags: [modul]
 ---
@@ -669,7 +669,9 @@ Schreibt das Projekt als Projektdatei, wie «Speichern» der
 Oberflaeche: eine Mappe mit ihm allein, mit ihrer Datenfassung
 ([[opencivil.projekt.datenfassung|datenfassung]]) – geprueft wie beim Lesen
 ([[opencivil.projekt.mappe#Mappe.pruefen|pruefen]]): was hier
-gespeichert ist, geht auch wieder auf.
+gespeichert ist, geht auch wieder auf. Geschrieben wie jede
+Projektdatei ([[opencivil.projekt.datei#schreiben|schreiben]]): bricht
+etwas ab, bleibt die alte heil.
 
 #### Projekt.laden
 
@@ -738,6 +740,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.boeschung]]
+- [[opencivil.projekt.datei]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]

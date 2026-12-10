@@ -2,7 +2,8 @@
 opencivil/projekt/datei.py -- eine Projektdatei auf der Platte.
 
 VERANTWORTUNG:
-Wie eine Mappe in ihrer Datei steht (:func:`als_text`), wie sie geschrieben
+Wie eine Mappe in ihrer Datei steht (:func:`als_text`, so auch jedes andere
+Objekt, das das Programm schreibt), wie sie geschrieben
 wird, ohne dass ein Abbruch die alte zerstoert (:func:`schreiben`), und dass
 eine Datei einer anderen Datenfassung vorher beiseitegelegt wird
 (:func:`sichern`, :func:`beiseitelegen`). Fuer den Zugang ueber MCP
@@ -34,13 +35,15 @@ class DateiFehler(Exception):
     """Eine Datei laesst sich nicht schreiben oder nicht sichern -- ein Satz, der so zurueckgeht."""
 
 
-def als_text(mappe: Mapping[str, Any]) -> str:
+def als_text(daten: Mapping[str, Any]) -> str:
     """
-    Eine Mappe (``Mappe.als_dict()``), wie sie in ihrer Datei steht:
-    eingerueckt, damit sie sich lesen und in einer Versionsverwaltung
+    Ein Objekt, wie es in seiner Datei steht -- eine Mappe
+    (``Mappe.als_dict()``), was sich das Programm merkt
+    (:mod:`~opencivil.programm.merken`), die Einstellungen von Claude:
+    eingerueckt, damit es sich lesen und in einer Versionsverwaltung
     vergleichen laesst, Umlaute wie sie sind, am Schluss ein Zeilenende.
     """
-    return json.dumps(mappe, indent=2, ensure_ascii=False) + "\n"
+    return json.dumps(daten, indent=2, ensure_ascii=False) + "\n"
 
 
 def sichern(ziel: Path, *, alles: bool = False) -> Optional[Path]:

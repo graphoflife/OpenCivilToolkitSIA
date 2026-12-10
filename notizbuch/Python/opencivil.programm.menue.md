@@ -1,5 +1,5 @@
 ---
-erzeugt: 00bd835404ec
+erzeugt: b111b88f9f7f
 art: modul
 tags: [modul]
 ---
@@ -216,7 +216,10 @@ def loeschen(self) -> None
 def _info(zeichen: str) -> dict
 ```
 
-Was macOS ueber das Programm wissen muss (Info.plist).
+Was macOS ueber das Programm wissen muss (Info.plist). Eine Fassung nennt
+es nicht: der Eintrag startet das Paket, und das startet nach einem
+Update eine neuere, ohne dass der Eintrag neu geschrieben wird – welche
+laeuft, sagt die Seite unter «Über».
 
 
 ## Konstanten

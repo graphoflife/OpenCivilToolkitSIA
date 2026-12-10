@@ -112,6 +112,7 @@ def laufzeit(system: str) -> Laufzeit:
 
 
 def pruefsumme(pfad: Path) -> str:
+    """SHA-256 über die Datei, wie ``sha256sum`` sie schreibt -- auch für die Pakete (:mod:`paketinhalt`)."""
     summe = hashlib.sha256()
     with open(pfad, "rb") as datei:
         for stueck in iter(lambda: datei.read(1 << 20), b""):

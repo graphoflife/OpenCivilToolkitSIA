@@ -93,7 +93,7 @@ BUENDEL = ("/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.c
 
 def freigaben(quelle: Quelle = GITHUB) -> List[Freigabe]:
     """Die Freigaben, die es gibt, von der neuesten bis zur aeltesten -- je Fassung eine."""
-    roh = _lesen(quelle.liste, LISTE_BYTES, "application/vnd.github+json")
+    roh = _lesen(quelle.liste, LISTE_BYTES, "application/vnd.github+json", "die Liste der Freigaben")
     try:
         liste = json.loads(roh.decode("utf-8"))
     except ValueError:
@@ -129,61 +129,65 @@ def _freigabe(eintrag: Any) -> Optional[Freigabe]:
     return Freigabe(nummer, marke, neu)
 
 
-def laden(adresse: str, senke: BinaryIO, hoechstens: int) -> str:
+def laden(quelle: Quelle, marke: str, name: str, senke: BinaryIO, hoechstens: int) -> str:
     """
-    Laedt die Datei unter ``adresse`` nach ``senke`` und gibt ihre SHA-256
-    zurueck. Ist sie groesser als ``hoechstens`` Bytes, bricht es ab.
+    Laedt die Datei ``name`` der Freigabe ``marke`` nach ``senke`` und gibt
+    ihre SHA-256 zurueck. Ist sie groesser als ``hoechstens`` Bytes, bricht
+    es ab.
     """
+    was = f"«{name}»"
     summe = hashlib.sha256()
     groesse = 0
-    with _oeffnen(adresse, "application/octet-stream") as antwort:
+    with _oeffnen(quelle.datei(marke, name), "application/octet-stream", was) as antwort:
         try:
             while stueck := antwort.read(1 << 16):
                 groesse += len(stueck)
                 if groesse > hoechstens:
-                    raise FreigabeFehler(f"{satzanfang(_name(adresse))} ist grösser als erwartet – "
+                    raise FreigabeFehler(f"{satzanfang(was)} ist grösser als erwartet – "
                                          f"mehr als {hoechstens // 1_000_000} MB.")
                 summe.update(stueck)
                 senke.write(stueck)
         except (OSError, http.client.HTTPException) as fehler:
-            raise FreigabeFehler(f"{satzanfang(_name(adresse))} kam nicht ganz an – die "
+            raise FreigabeFehler(f"{satzanfang(was)} kam nicht ganz an – die "
                                  f"Verbindung brach ab: {_grund(fehler)}.") from None
-        _ganz(antwort, adresse)
+        _ganz(antwort, was)
     return summe.hexdigest()
 
 
-def text(adresse: str, hoechstens: int) -> str:
-    """Eine kleine Datei als Text, etwa die Pruefsummen."""
+def text(quelle: Quelle, marke: str, name: str, hoechstens: int) -> str:
+    """Eine kleine Datei der Freigabe ``marke`` als Text, etwa die Pruefsummen."""
+    was = f"«{name}»"
     try:
-        return _lesen(adresse, hoechstens, "application/octet-stream").decode("utf-8")
+        return _lesen(quelle.datei(marke, name), hoechstens, "application/octet-stream",
+                      was).decode("utf-8")
     except UnicodeDecodeError:
-        raise FreigabeFehler(f"{satzanfang(_name(adresse))} ist kein Text.") from None
+        raise FreigabeFehler(f"{satzanfang(was)} ist kein Text.") from None
 
 
-def _lesen(adresse: str, hoechstens: int, art: str) -> bytes:
-    with _oeffnen(adresse, art) as antwort:
+def _lesen(adresse: str, hoechstens: int, art: str, was: str) -> bytes:
+    """Hoechstens ``hoechstens`` Bytes von ``adresse``; ``was`` nennt sie in den Meldungen."""
+    with _oeffnen(adresse, art, was) as antwort:
         try:
             roh = antwort.read(hoechstens + 1)
         except (OSError, http.client.HTTPException) as fehler:
-            raise FreigabeFehler(f"{satzanfang(_name(adresse))} kam nicht ganz an – die "
+            raise FreigabeFehler(f"{satzanfang(was)} kam nicht ganz an – die "
                                  f"Verbindung brach ab: {_grund(fehler)}.") from None
         if len(roh) > hoechstens:
-            raise FreigabeFehler(f"{satzanfang(_name(adresse))} ist grösser als erwartet.")
-        _ganz(antwort, adresse)
+            raise FreigabeFehler(f"{satzanfang(was)} ist grösser als erwartet.")
+        _ganz(antwort, was)
     return roh
 
 
-def _ganz(antwort: http.client.HTTPResponse, adresse: str) -> None:
+def _ganz(antwort: http.client.HTTPResponse, was: str) -> None:
     """
     Kam alles, was der Server angekuendigt hat? ``read`` sagt es nicht: bricht
     die Verbindung ab, gibt es still weniger zurueck.
     """
     if getattr(antwort, "length", None):
-        raise FreigabeFehler(f"{satzanfang(_name(adresse))} kam nicht ganz an – die Verbindung "
-                             f"brach ab.")
+        raise FreigabeFehler(f"{satzanfang(was)} kam nicht ganz an – die Verbindung brach ab.")
 
 
-def _oeffnen(adresse: str, art: str):
+def _oeffnen(adresse: str, art: str, was: str):
     anfrage = urllib.request.Request(adresse, headers={"User-Agent": ABSENDER, "Accept": art})
     try:
         return _oeffner().open(anfrage, timeout=WARTEN_S)
@@ -193,9 +197,9 @@ def _oeffnen(adresse: str, art: str):
             satz = ("GitHub nimmt von diesem Rechner gerade keine Fragen an – es sind höchstens "
                     "60 je Stunde. Später nochmals.")
         elif fehler.code == 404:
-            satz = f"Bei GitHub fehlt {_name(adresse)}."
+            satz = f"Bei GitHub fehlt {was}."
         else:
-            satz = f"{satzanfang(_name(adresse))} kam nicht: GitHub antwortet mit Fehler {fehler.code}."
+            satz = f"{satzanfang(was)} kam nicht: GitHub antwortet mit Fehler {fehler.code}."
         raise FreigabeFehler(satz) from None
     except (OSError, http.client.HTTPException) as fehler:
         raise FreigabeFehler(f"GitHub ist nicht erreichbar: {_grund(fehler)}.") from None
@@ -229,12 +233,6 @@ class _Umleitung(urllib.request.HTTPRedirectHandler):
             fp.close()
             raise urllib.error.URLError(f"eine Umleitung weg von https, nach {newurl}")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
-
-
-def _name(adresse: str) -> str:
-    """Wovon eine Adresse handelt, in Worten: die Datei, sonst die Liste."""
-    name = urllib.parse.unquote(urllib.parse.urlsplit(adresse).path.rsplit("/", 1)[-1])
-    return f"«{name}»" if name in (ZIP, SUMMEN) else "die Liste der Freigaben"
 
 
 def _grund(fehler: BaseException) -> str:

@@ -926,15 +926,17 @@ class Projekt(Beschreibung):
         Oberflaeche: eine Mappe mit ihm allein, mit ihrer Datenfassung
         (:mod:`~opencivil.projekt.datenfassung`) -- geprueft wie beim Lesen
         (:meth:`~opencivil.projekt.mappe.Mappe.pruefen`): was hier
-        gespeichert ist, geht auch wieder auf.
+        gespeichert ist, geht auch wieder auf. Geschrieben wie jede
+        Projektdatei (:func:`~opencivil.projekt.datei.schreiben`): bricht
+        etwas ab, bleibt die alte heil.
         """
+        from opencivil.projekt.datei import als_text, schreiben
         from opencivil.projekt.mappe import Mappe
 
         mappe = Mappe([self])
         mappe.pruefen()
         ziel = Path(pfad)
-        ziel.parent.mkdir(parents=True, exist_ok=True)
-        ziel.write_text(json.dumps(mappe.als_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+        schreiben(ziel, als_text(mappe.als_dict()))
         return ziel
 
     @classmethod

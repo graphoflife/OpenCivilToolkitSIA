@@ -271,7 +271,12 @@ class MacMenue(Menue):
 
 
 def _info(zeichen: str) -> dict:
-    """Was macOS ueber das Programm wissen muss (Info.plist)."""
+    """
+    Was macOS ueber das Programm wissen muss (Info.plist). Eine Fassung nennt
+    es nicht: der Eintrag startet das Paket, und das startet nach einem
+    Update eine neuere, ohne dass der Eintrag neu geschrieben wird -- welche
+    laeuft, sagt die Seite unter «Über».
+    """
     return {
         "CFBundleDevelopmentRegion": "de",
         "CFBundleDisplayName": NAME,
@@ -281,8 +286,6 @@ def _info(zeichen: str) -> dict:
         "CFBundleInfoDictionaryVersion": "6.0",
         "CFBundleName": NAME,
         "CFBundlePackageType": "APPL",
-        "CFBundleShortVersionString": "1.0",
-        "CFBundleVersion": "1",
         "LSApplicationCategoryType": "public.app-category.productivity",
         "LSUIElement": True,
         "NSHumanReadableCopyright": BESCHREIBUNG,

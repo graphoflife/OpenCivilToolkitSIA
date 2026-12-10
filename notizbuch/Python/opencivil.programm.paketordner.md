@@ -1,5 +1,5 @@
 ---
-erzeugt: dc0d4ff43a99
+erzeugt: 4cb5bec18026
 art: modul
 tags: [modul]
 ---
@@ -28,6 +28,7 @@ OpenCivil/
     1.2/                     ... eine geholte
     aktuell                  welche startet (:data:`AKTUELL`)
     .sperre-1.2              wer sie laufen laesst, sperrt das (:func:`sperrdatei`)
+    .laden-1.3.zip, .neu-1.3, .weg-1.0   was ein Abbruch halb liegen liess (:data:`HALB`)
 ```
 
 Python und Pyodide kommen nur mit dem ganzen Paket, ein Update bringt nur
@@ -152,6 +153,8 @@ Die Zahlen einer Fassung, wenn `name` eine ist – sonst `None`.
 - `PYTHON_OHNE_KONSOLE = 'python/pythonw.exe'`
 - `PROGRAMM = 'programm'` – Der Ordner der Fassungen.
 - `AKTUELL = 'aktuell'` – Die Datei unter [[opencivil.programm.paketordner#Konstanten|PROGRAMM]], die sagt, welche Fassung startet.
+- `SPERRE = '.sperre-'` – Die Vorsilbe der Sperrdatei einer Fassung ([[opencivil.programm.paketordner#sperrdatei|sperrdatei]]). Auch `start.py` schreibt sie; `tests/test_paketordner.py` haelt beide gleich.
+- `HALB = (LADEN, NEU, WEG)`
 - `MITGEBRACHT = 'paket.json'` – Was das Paket mitbringt – `{"system", "python", "pyodide"}` –, und was eine Fassung braucht – `{"fassung", "datenfassung", "python", "pyodide"}`. `python` ist beim Paket die ganze Nummer, bei der Fassung die Hauptfassung, etwa «3.14»; `pyodide` die Marke des Ordners ([[opencivil.web.bruecke#fremdmarke|opencivil.web.bruecke.fremdmarke]]).
 - `BRAUCHT = 'fassung.json'`
 - `PYODIDE = 'pyodide'` – Wo Pyodide im Paket liegt, und unter welcher Adresse die Seite es sucht.

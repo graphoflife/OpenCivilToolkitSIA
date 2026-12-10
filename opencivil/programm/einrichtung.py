@@ -50,7 +50,7 @@ from opencivil.core.sprache import satzanfang
 from opencivil.mcp.server import SERVER
 from opencivil.programm import NAME, menue, merken, paketordner, pfade, system
 from opencivil.programm.menue import Menue, paket_aus, verwaist
-from opencivil.projekt.datei import DateiFehler, beiseitelegen, schreiben
+from opencivil.projekt.datei import DateiFehler, als_text, beiseitelegen, schreiben
 from opencivil.web.dienst import Antwort
 from opencivil.web.umschlag import fehlerdaten
 
@@ -271,7 +271,7 @@ class Einrichtung:
     def _claude_schreiben(self, roh: Optional[bytes], einstellungen: Dict[str, Any]) -> Optional[Path]:
         """Schreibt die Einstellungen von Claude, die alte Datei vorher daneben -- gibt die Sicherung zurueck."""
         sicherung = None if roh is None else beiseitelegen(self.claude, roh, VORHER)
-        schreiben(self.claude, merken.als_text(einstellungen))
+        schreiben(self.claude, als_text(einstellungen))
         return sicherung
 
     def _claude_stand(self) -> Dict[str, Any]:

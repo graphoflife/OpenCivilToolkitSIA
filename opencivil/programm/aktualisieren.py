@@ -62,8 +62,8 @@ from opencivil.programm.freigaben import (
     GITHUB, Freigabe, FreigabeFehler, Quelle, freigaben, laden, text,
 )
 from opencivil.programm.paketordner import (
-    AKTUELL, BRAUCHT, MITGEBRACHT, OBEN, PROGRAMM, SUMMEN, ZIP, aktuelle, fassungen,
-    umbenennen, weglegen,
+    AKTUELL, BRAUCHT, HALB, LADEN, MITGEBRACHT, NEU, OBEN, PROGRAMM, SUMMEN, ZIP, aktuelle,
+    fassungen, umbenennen, weglegen,
 )
 from opencivil.programm.sperre import sperren
 from opencivil.projekt.datei import DateiFehler, schreiben
@@ -265,8 +265,8 @@ class Aktualisierung:
             raise AktualisierungsFehler("Eben holt schon jemand eine Fassung – gleich nochmals.")
         with sperre:
             # Was ein Abbruch halb liegen liess -- nur, wer holt, legt es an.
-            for muster in (".laden-*", ".neu-*", ".weg-*"):
-                for rest in self.programm.glob(muster):
+            for vorsilbe in HALB:
+                for rest in self.programm.glob(vorsilbe + "*"):
                     _loeschen(rest)
             vorher = aktuelle(self.paket)
             self._ins_paket(freigabe)
@@ -279,12 +279,12 @@ class Aktualisierung:
     def _ins_paket(self, freigabe: Freigabe) -> None:
         """Laedt, prueft und packt die Fassung aus, gibt ihr den Namen und waehlt sie."""
         nummer = freigabe.fassung
-        zip_pfad = self.programm / f".laden-{nummer}.zip"
-        neu = self.programm / f".neu-{nummer}"
+        zip_pfad = self.programm / f"{LADEN}{nummer}.zip"
+        neu = self.programm / (NEU + nummer)
         try:
-            summen = text(self.quelle.datei(freigabe.marke, SUMMEN), SUMMEN_BYTES)
+            summen = text(self.quelle, freigabe.marke, SUMMEN, SUMMEN_BYTES)
             with open(zip_pfad, "wb") as senke:
-                summe = laden(self.quelle.datei(freigabe.marke, ZIP), senke, ZIP_BYTES)
+                summe = laden(self.quelle, freigabe.marke, ZIP, senke, ZIP_BYTES)
             if summe != _summe(summen, ZIP):
                 raise AktualisierungsFehler(
                     f"Das Programm der Fassung {nummer} kam anders an, als seine Prüfsumme sagt "

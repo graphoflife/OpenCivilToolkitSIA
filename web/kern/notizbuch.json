@@ -11211,12 +11211,12 @@
         "_freigabe",
         "laden",
         "text",
+        "_lesen",
         "_ganz",
         "_oeffner",
         "_tls",
         "_Umleitung",
         "_Umleitung.redirect_request",
-        "_name",
         "_grund"
       ]
     },
@@ -11258,8 +11258,7 @@
       "kurz": "kleine JSON-Dateien, die sich das Programm merkt.",
       "stichworte": [
         "lesen",
-        "ergaenzen",
-        "als_text"
+        "ergaenzen"
       ]
     },
     {

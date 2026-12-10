@@ -242,6 +242,24 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     der Katalog braucht (`_NUR_IM_KATALOG`: der Name einer Klasse und die
     Arten von Material). Geprüft über alle 116 Klassen von Einträgen: die
     Form bleibt Zeichen für Zeichen gleich.
+- **2.4 Kleineres aus Fassung 1.0.**
+  - `Projekt.speichern` schreibt wie jede Projektdatei über
+    `datei.schreiben`: erst daneben, dann an den Ort, mit Zeilenende am
+    Schluss. Vorher schrieb es direkt in die Datei – brach es ab, war die
+    alte kaputt.
+  - Je ein `als_text` (in `datei`, auch für das Programm und die Pakete)
+    und eine `pruefsumme` (in `werkzeug/laufzeit.py`) statt je zweier
+    gleicher.
+  - `freigaben._name` ist weg: es erriet aus der Adresse, was geladen
+    wird. Jetzt nimmt `laden` und `text` die Freigabe und den Namen der
+    Datei, und die Meldungen nennen ihn von dort.
+  - Die Vorsilben unter `programm/` stehen in `paketordner` (`SPERRE`,
+    `HALB`): das Update räumte `.weg-…` weg, das `weglegen` anlegt, mit
+    einem eigenen Wort dafür.
+  - Der Eintrag auf dem Mac nennt keine Fassung mehr. Vorher stand dort
+    fest «1.0»; aus `FASSUNG` wäre es nach dem ersten Update falsch
+    gewesen, denn der Eintrag startet das Paket und wird dabei nicht neu
+    geschrieben.
 
 ---
 

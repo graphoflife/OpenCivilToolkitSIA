@@ -16,7 +16,7 @@ import json
 from pathlib import Path
 from typing import Any, Dict
 
-from opencivil.projekt.datei import schreiben
+from opencivil.projekt.datei import als_text, schreiben
 
 
 def lesen(pfad: Path) -> Dict[str, Any]:
@@ -32,7 +32,3 @@ def ergaenzen(pfad: Path, **werte: Any) -> None:
     """Schreibt ``werte`` in das Objekt in ``pfad``; was sonst darin steht, bleibt."""
     schreiben(Path(pfad), als_text({**lesen(pfad), **werte}))
 
-
-def als_text(daten: Dict[str, Any]) -> str:
-    """Wie das Programm ein Objekt schreibt: eingerueckt, Umlaute, wie sie sind."""
-    return json.dumps(daten, indent=2, ensure_ascii=False) + "\n"
