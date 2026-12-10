@@ -1,5 +1,5 @@
 ---
-erzeugt: 39890dabf653
+erzeugt: edb9e7acd814
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 4.4.2.3.7", "SIA 262:2025, 4.4.1.3"]
@@ -46,7 +46,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.mindestbewehrung#protokoll_rissnormalkraft|protokoll_rissnormalkraft]]
+- [[opencivil.nachweis.rissgroessen#protokoll_risskraft_platte|protokoll_risskraft_platte]]
 
 ## Themen
 

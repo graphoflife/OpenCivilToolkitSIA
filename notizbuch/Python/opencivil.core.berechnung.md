@@ -1,5 +1,5 @@
 ---
-erzeugt: 57d84fa34de8
+erzeugt: 6910c0d49d07
 art: modul
 tags: [modul]
 ---
@@ -514,6 +514,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.nachweis.resistenzlinie]]
 - [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.nachweis.rissgroessen]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.schiefe_biegung]]
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.spannungsbegrenzung]]

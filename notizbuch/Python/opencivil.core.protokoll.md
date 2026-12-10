@@ -1,5 +1,5 @@
 ---
-erzeugt: 4a242d2f13f2
+erzeugt: 9482b7706d03
 art: modul
 tags: [modul]
 ---
@@ -665,6 +665,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.nachweis.resistenzlinie]]
 - [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.nachweis.rissgroessen]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.schiefe_biegung]]
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.spannungsbegrenzung]]

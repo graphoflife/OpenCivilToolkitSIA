@@ -1,5 +1,5 @@
 ---
-erzeugt: e3fa533336e0
+erzeugt: 2a64b7791106
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 4.3.1.2", "SIA 262:2025, 4.4.2.3.4, Tabelle 17"]
@@ -28,7 +28,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.qa_gebrauch#risskraft_des_querschnitts|risskraft_des_querschnitts]]
+- [[opencivil.nachweis.rissgroessen#protokoll_risskraft_querschnitt|protokoll_risskraft_querschnitt]]
 
 ## Themen
 

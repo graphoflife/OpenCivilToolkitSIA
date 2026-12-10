@@ -1,5 +1,5 @@
 ---
-erzeugt: fffad2b09808
+erzeugt: d4ac6dfdcedc
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, Tabelle 17"
@@ -74,8 +74,8 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.mindestbewehrung#Rissnormalkraft.protokoll_lage|Rissnormalkraft.protokoll_lage]]
-- [[opencivil.nachweis.qa_gebrauch#RissnormalkraftQA.pruefe|RissnormalkraftQA.pruefe]]
+- [[opencivil.nachweis.mindestbewehrung#ZwaengungNormalkraft.protokoll_lage|ZwaengungNormalkraft.protokoll_lage]]
+- [[opencivil.nachweis.risskraftnachweis#Risskraftnachweis.pruefe|Risskraftnachweis.pruefe]]
 
 ## Themen
 

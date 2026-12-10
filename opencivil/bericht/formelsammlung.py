@@ -21,8 +21,11 @@ JEDE FORMEL EINMAL:
 Dieselbe Formel steht in der Herleitung oft mehrfach -- je Lage, je Fall, je
 Platte, mit anderen Indizes an den Symbolen, fuer das negative Moment mit
 Minus davor. Erkannt wird sie an ihrer Vorlage (``@name``-Form, siehe
-:attr:`Formelzeile.vorlage`, ohne fuehrendes Minus) und dem Grundzeichen ihres
-Ergebnisses; gezeigt wird die erste Fassung. Ein Ansatz ohne Zahlen
+:attr:`Formelzeile.vorlage`, ohne fuehrendes Minus), dem Grundzeichen ihres
+Ergebnisses und ihrer Seite im Notizbuch (:func:`formelname`); gezeigt wird
+die erste Fassung. Formeln auf verschiedenen Seiten sind verschiedene
+Formeln, auch wo ihre Vorlagen gleich lauten: ``N_Rd = A_s·f_yd`` und
+``N_s,adm = A_s·σ_s,adm`` kommen seit 2026-12-10 aus derselben Zeile. Ein Ansatz ohne Zahlen
 (:meth:`Protokoll.ansatz`) ist schon symbolisch und zaehlt mit seinem LaTeX.
 Und was gesetzt gleich aussieht, ist dieselbe Formel: Summe und Schwerpunkt
 einer Lage schreiben Handrechnung und Lagennachweise mit anderen
@@ -108,7 +111,7 @@ def schluessel(block: GleichungBlock | TextBlock) -> Optional[tuple]:
     if zeile is None or zeile.vorlage is None:
         return None
     return ("formel", _GRUNDZEICHEN.match(zeile.symbol).group(0),
-            zeile.vorlage.removeprefix("-"))
+            zeile.vorlage.removeprefix("-"), formelname(block))
 
 
 def in_sammlung(block: Block) -> bool:

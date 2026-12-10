@@ -1,5 +1,5 @@
 ---
-erzeugt: 663b8740b607
+erzeugt: 2ade76cd89b3
 art: modul
 tags: [modul]
 ---
@@ -256,16 +256,15 @@ Giesst aus den Vorlagen ein Material mit eigenem Namensraum.
 - [[opencivil.nachweis.duktilitaet]]
 - [[opencivil.nachweis.handrechnung]]
 - [[opencivil.nachweis.qa_blechverbund]]
-- [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.qa_holz_werte]]
 - [[opencivil.nachweis.qa_verbund_kennzahlen]]
 - [[opencivil.nachweis.qa_verbund_stuetze]]
 - [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.richtungsnachweise]]
+- [[opencivil.nachweis.rissgroessen]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
-- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.projekt.aufbau.balkensystem]]

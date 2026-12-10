@@ -64,7 +64,7 @@ class TestRisskraft(unittest.TestCase):
             f_ct,eff = 0.8696 · 2.9          = 2.522 N/mm²
             N_Riss   = 0.150 · 1.0 · 2.522e6 = 378.2 kN
         """
-        g = mindestbewehrung.rissnormalkraft(
+        g = rissgroessen.risskraft_platte(
             h=0.300, b=1.0, f_ctm=2.9e6, begrenzt=False)
         self.assertAlmostEqual(g.h_eff, 0.300)
         self.assertAlmostEqual(g.k_t, 0.8696, places=4)
@@ -72,11 +72,11 @@ class TestRisskraft(unittest.TestCase):
         self.assertAlmostEqual(g.N_Riss / 1e3, 378.2, delta=0.2)
 
     def test_die_begrenzung_greift_erst_ueber_500_mm(self):
-        duenn = mindestbewehrung.rissnormalkraft(
+        duenn = rissgroessen.risskraft_platte(
             h=0.300, b=1.0, f_ctm=2.9e6, begrenzt=True)
         self.assertAlmostEqual(duenn.h_eff, 0.300)
 
-        dick = mindestbewehrung.rissnormalkraft(
+        dick = rissgroessen.risskraft_platte(
             h=0.800, b=1.0, f_ctm=2.9e6, begrenzt=True)
         self.assertAlmostEqual(dick.h_eff, 0.500)
         # k_t = 1/(1+0.25) = 0.800, N_Riss = 0.250 · 1.0 · 0.8·2.9e6
@@ -84,11 +84,11 @@ class TestRisskraft(unittest.TestCase):
         self.assertAlmostEqual(dick.N_Riss / 1e3, 580.0, delta=0.5)
 
     def test_ohne_begrenzung_zaehlt_die_ganze_dicke(self):
-        dick = mindestbewehrung.rissnormalkraft(
+        dick = rissgroessen.risskraft_platte(
             h=0.800, b=1.0, f_ctm=2.9e6, begrenzt=False)
         self.assertAlmostEqual(dick.h_eff, 0.800)
         self.assertGreater(dick.N_Riss,
-                           mindestbewehrung.rissnormalkraft(
+                           rissgroessen.risskraft_platte(
                                h=0.800, b=1.0, f_ctm=2.9e6, begrenzt=True).N_Riss)
 
 
@@ -287,7 +287,7 @@ class TestRissmomentGroessen(unittest.TestCase):
         darum h/3 statt h. Das Rissmoment ist damit weniger abgemindert.
         """
         biegung = rissgroessen.rissmoment_rechteck(h=0.800, b=1.0, f_ctm=2.9e6)
-        zwang = mindestbewehrung.rissnormalkraft(
+        zwang = rissgroessen.risskraft_platte(
             h=0.800, b=1.0, f_ctm=2.9e6, begrenzt=False)
         self.assertGreater(biegung.k_t, zwang.k_t)
 

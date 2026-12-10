@@ -1,5 +1,5 @@
 ---
-erzeugt: 0de6e71a8176
+erzeugt: 7be5ec257794
 art: modul
 tags: [modul]
 ---
@@ -584,8 +584,8 @@ Der Fall, in dem die Spannung am Plateau stehen bleibt.
 ## Gebraucht von
 
 - [[opencivil.nachweis.qa_gebrauch]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.spannungsgrenzen]]
-- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
 

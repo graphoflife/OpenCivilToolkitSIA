@@ -1,5 +1,5 @@
 ---
-erzeugt: 5df724b06236
+erzeugt: 2927c1b4689c
 art: modul
 tags: [modul]
 ---
@@ -53,6 +53,7 @@ Kapitel waehlt, womit es rechnet.
 - [[opencivil.nachweis.richtungsnachweise]] – Duktilitaet und sproedes Versagen des gezeichneten Querschnitts.
 - [[opencivil.nachweis.rissanforderung]] – die Anforderung an die Rissbildung.
 - [[opencivil.nachweis.rissgroessen]] – wann der Beton reisst.
+- [[opencivil.nachweis.risskraftnachweis]] – der ganze gezeichnete Querschnitt reisst unter Zug.
 - [[opencivil.nachweis.schiefe_biegung]] – Biegung und Normalkraft am gezeichneten Querschnitt.
 - [[opencivil.nachweis.schubwandnachweis]] – Querkraft und Torsion am gezeichneten Querschnitt.
 - [[opencivil.nachweis.spannungsbegrenzung]] – Stahlspannung unter Gebrauchslasten.

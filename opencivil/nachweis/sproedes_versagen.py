@@ -44,7 +44,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lagennachweis import Lagennachweis
 from opencivil.nachweis.rissgroessen import (
-    Rissgroessen, protokoll_rissmoment_rechteck, rissmoment_rechteck, rissmoment_wert,
+    RissmomentRechteck, protokoll_rissmoment_rechteck, rissmoment_rechteck, rissmoment_wert,
 )
 from opencivil.querschnitt.platte import Bewehrungslage, Richtung
 
@@ -103,14 +103,14 @@ class SproedesVersagen(Lagennachweis):
 
     # -- Rechnen ------------------------------------------------------------
 
-    def ansatz(self, e: Eingaben, p: Protokoll) -> Tuple[Rissgroessen, Wert]:
+    def ansatz(self, e: Eingaben, p: Protokoll) -> Tuple[RissmomentRechteck, Wert]:
         """Das Rissmoment des Rechtecks -- und seine Herleitung."""
         groessen = rissmoment_rechteck(h=e.g("h").si, b=e.g("b").si, f_ctm=e.g("f_ctm").si)
         self._protokoll_ansatz(p, e, groessen)
         return groessen, rissmoment_wert(self.id, groessen)
 
     def eine_lage(self, e: Eingaben, lage: Bewehrungslage,
-                  ansatz: Tuple[Rissgroessen, Wert]) -> Lagenergebnis:
+                  ansatz: Tuple[RissmomentRechteck, Wert]) -> Lagenergebnis:
         groessen, M_Riss = ansatz
         erg = Lagenergebnis(lage=lage)
         erg.M_Rd = abs(e.g(f"M_Rd_{lage.nummer}").si)
@@ -129,7 +129,7 @@ class SproedesVersagen(Lagennachweis):
 
     # -- Mitschrift ---------------------------------------------------------
 
-    def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, groessen: Rissgroessen) -> None:
+    def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, groessen: RissmomentRechteck) -> None:
         p.titel(f"Sprödes Versagen – {self.richtung.beschriftung}")
         p.erklaerung(
             "Ein zu schwach bewehrter Querschnitt reisst und versagt im selben "
@@ -140,7 +140,7 @@ class SproedesVersagen(Lagennachweis):
         protokoll_rissmoment_rechteck(p, e, groessen, basis=self.id, referenz=self.REFERENZ)
 
     def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis,
-                       ansatz: Tuple[Rissgroessen, Wert]) -> None:
+                       ansatz: Tuple[RissmomentRechteck, Wert]) -> None:
         nummer = erg.lage.nummer
         r = self.richtung.value
         p.titel(f"Sprödes Versagen – {nummer}. Lage {r}", ebene=3)

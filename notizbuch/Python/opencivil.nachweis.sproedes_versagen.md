@@ -1,5 +1,5 @@
 ---
-erzeugt: d398b2ae86d3
+erzeugt: cef1c3e12877
 art: modul
 tags: [modul]
 ---
@@ -83,7 +83,7 @@ Rückverfolgung sie zeigt.
 #### SproedesVersagen.ansatz
 
 ```python
-def ansatz(self, e: Eingaben, p: Protokoll) -> Tuple[Rissgroessen, Wert]
+def ansatz(self, e: Eingaben, p: Protokoll) -> Tuple[RissmomentRechteck, Wert]
 ```
 
 Das Rissmoment des Rechtecks – und seine Herleitung.
@@ -91,7 +91,7 @@ Das Rissmoment des Rechtecks – und seine Herleitung.
 #### SproedesVersagen.eine_lage
 
 ```python
-def eine_lage(self, e: Eingaben, lage: Bewehrungslage, ansatz: Tuple[Rissgroessen, Wert]) -> Lagenergebnis
+def eine_lage(self, e: Eingaben, lage: Bewehrungslage, ansatz: Tuple[RissmomentRechteck, Wert]) -> Lagenergebnis
 ```
 
 #### SproedesVersagen._m_rd
@@ -105,7 +105,7 @@ Der Biegewiderstand der Lage – der Widerstand in Tabelle und Herleitung.
 #### SproedesVersagen.protokoll_lage
 
 ```python
-def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis, ansatz: Tuple[Rissgroessen, Wert]) -> None
+def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis, ansatz: Tuple[RissmomentRechteck, Wert]) -> None
 ```
 
 

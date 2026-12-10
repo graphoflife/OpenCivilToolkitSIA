@@ -21,7 +21,7 @@ from opencivil.nachweis.duktilitaet import Duktilitaet
 from opencivil.nachweis.knicken import Knicken
 from opencivil.nachweis.konstruktive_regeln import KonstruktiveRegeln
 from opencivil.nachweis.fehlende_bewehrung import Ausgefallen, FehlendeBewehrung
-from opencivil.nachweis.mindestbewehrung import Rissnormalkraft, ZwaengungBiegung
+from opencivil.nachweis.mindestbewehrung import ZwaengungBiegung, ZwaengungNormalkraft
 from opencivil.nachweis.spannungsbegrenzung import Gebrauchsfall, PlattenStellen
 from opencivil.nachweis.resistenzlinie import SCHRITTE, SCHRITTE_SUCHE
 from opencivil.nachweis.verformung import Vergroesserungsfaktor, Verformung, Verformungsfall
@@ -206,7 +206,7 @@ def _lagennachweise(eintrag: QuerschnittEintrag, querschnitt: Plattenquerschnitt
     biegung.still = not eintrag.zwaengung_biegung
     aufbau.eintragen(teil, "zwaengung_biegung", kennung_x, biegung)
 
-    zwang = Rissnormalkraft(
+    zwang = ZwaengungNormalkraft(
         querschnitt, richtung,
         anforderung=eintrag.rissanforderung,
         begrenzt=eintrag.zwaengung_begrenzt)

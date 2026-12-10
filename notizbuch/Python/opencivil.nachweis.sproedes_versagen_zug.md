@@ -1,5 +1,5 @@
 ---
-erzeugt: bbe5046177d2
+erzeugt: fdd4e79c5969
 art: modul
 tags: [modul]
 ---
@@ -28,12 +28,14 @@ Bewehrung als hier. Ein eigener Nachweis, nach Vorgabe aus (Benutzer,
 
 ## WIE DIE ZWAENGUNG
 
-Die Risskraft ist dieselbe wie bei der Zwaengung auf Normalkraft, und so
-wird sie geteilt: die Platte je Lage der Tragrichtung mit der gezogenen
-Haelfte, der gezeichnete Querschnitt am ganzen Querschnitt gegen alle Staebe.
-Anders sind der Widerstand – `f_yd` statt `sigma_s,adm` – und die
-Dicke: die Begrenzung massiger Bauteile auf 500 mm gilt der Rissbreite
-(4.4.2.3.7), nicht dem Widerstand; hier reisst immer der ganze Querschnitt.
+Die Risskraft ist dieselbe wie bei der Zwaengung auf Normalkraft
+([[opencivil.nachweis.rissgroessen]]), und so wird sie geteilt: die
+Platte je Lage der Tragrichtung mit der gezogenen Haelfte, der gezeichnete
+Querschnitt am ganzen Querschnitt gegen alle Staebe
+([[opencivil.nachweis.risskraftnachweis]]). Anders sind der Widerstand
+– `f_yd` statt `sigma_s,adm` – und die Dicke: die Begrenzung massiger
+Bauteile auf 500 mm gilt der Rissbreite (4.4.2.3.7), nicht dem Widerstand;
+hier reisst immer der ganze Querschnitt.
 
 `f_yd` und nicht die Werte, mit denen die Tragsicherheit rechnet: der
 Nachweis haelt den Widerstand gegen die Rissbeanspruchung, und der
@@ -131,22 +133,22 @@ def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Zuglage, N_Riss: Wert) 
 ### SproedesVersagenZugQA
 
 ```python
-class SproedesVersagenZugQA(Zugversagen)
+class SproedesVersagenZugQA(Zugversagen, Risskraftnachweis)
 ```
 
-Der ganze Querschnitt reisst unter Zug: seine Risskraft gegen Σ A_s·f_yd aller Staebe.
+Der ganze Querschnitt reisst unter Zug: seine Risskraft gegen Σ A_s·f_yd
+aller Staebe ([[opencivil.nachweis.risskraftnachweis#Risskraftnachweis|Risskraftnachweis]]).
 
-#### SproedesVersagenZugQA.pruefe
+- `AM_QUERSCHNITT = 'Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe z…`
+- `SPANNGLIEDER = f'nicht mitgezählt, weder ihre Vorspannung in N_Riss noch ihr Widerst…`
+- `WIDERSTAND = ('N_Rd', 'N_{Rd}', 'N_Rd')`
+- `TITEL_WIDERSTAND = 'Zugwiderstand der Bewehrung'`
+- `REFERENZ_WIDERSTAND = Zugversagen.REFERENZ`
+
+#### SproedesVersagenZugQA.glieder
 
 ```python
-def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
-```
-
-#### SproedesVersagenZugQA._je_stahl
-
-```python
-@staticmethod
-def _je_stahl(e: Eingaben, werte: Zwischenwerte, flaechen: List[Tuple[Baustoff, float]]) -> List[Tuple[Wert, Wert]]
+def glieder(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte, staebe: Sequence[Stabangabe]) -> List[Tuple[Wert, Wert]]
 ```
 
 Je Stahl seine Flaeche und sein `f_yd`, in der Folge seines ersten Stabs.
@@ -159,11 +161,9 @@ Je Stahl seine Flaeche und sein `f_yd`, in der Folge seines ersten Stabs.
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
-- [[opencivil.material.basis]]
 - [[opencivil.nachweis.lagennachweis]]
-- [[opencivil.nachweis.mindestbewehrung]]
-- [[opencivil.nachweis.qa_gebrauch]]
-- [[opencivil.nachweis.spannungsbegrenzung]]
+- [[opencivil.nachweis.rissgroessen]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.querschnitt.analyse]]
@@ -177,5 +177,4 @@ Je Stahl seine Flaeche und sein `f_yd`, in der Folge seines ersten Stabs.
 
 ## Formeln aus diesem Modul
 
-- [[Zugwiderstand der Bewehrung]] · `SproedesVersagenZugQA.pruefe`
 - [[Zugwiderstand der Lage]] · `SproedesVersagenZug.protokoll_lage`

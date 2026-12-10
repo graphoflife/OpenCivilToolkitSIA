@@ -1,5 +1,5 @@
 ---
-erzeugt: 0f1567413a2c
+erzeugt: 7edbf69e6202
 art: modul
 tags: [modul]
 ---
@@ -16,7 +16,7 @@ Was die Platte unter Gebrauchslast nachweist, am gezeichneten Querschnitt:
   der Platte ([[opencivil.nachweis.spannungsbegrenzung#Spannungsbegrenzung|Spannungsbegrenzung]]),
   hier mit den Staeben als Stellen ([[opencivil.nachweis.qa_gebrauch#AnalyseStellen|AnalyseStellen]]);
 * die Zwaengung auf Normalkraft, am ganzen Querschnitt
-  ([[opencivil.nachweis.qa_gebrauch#RissnormalkraftQA|RissnormalkraftQA]]), und auf Biegung, je Richtung
+  ([[opencivil.nachweis.qa_gebrauch#ZwaengungNormalkraftQA|ZwaengungNormalkraftQA]]), und auf Biegung, je Richtung
   ([[opencivil.nachweis.qa_gebrauch#ZwaengungBiegungQA|ZwaengungBiegungQA]]).
 
 Die Grenzen sind die der Platte, aus denselben Funktionen
@@ -48,7 +48,10 @@ N_Riss   = Σ A_c · k_t · f_ctm        je Beton
 N_s,adm  = Σ A_s,i · sigma_s,adm,i   >=  N_Riss
 ```
 
-Bei der Platte nimmt jede Lage die Haelfte – zusammen derselbe Gedanke.
+Bei der Platte nimmt jede Lage die Haelfte – zusammen derselbe Gedanke. Die
+Risskraft beider steht in [[opencivil.nachweis.rissgroessen]], der Ablauf
+am ganzen Querschnitt, den das sproede Versagen unter Zug teilt, in
+[[opencivil.nachweis.risskraftnachweis]].
 Mit der Begrenzung fuer massige Bauteile zaehlt nur der Beton bis 250 mm vom
 Rand, und `t` ist hoechstens 500 mm (SIA 262:2025, 4.4.2.3.7): unter
 zentrischem Zug sind alle Raender gezogen ([[opencivil.querschnitt.randzone]]).
@@ -206,43 +209,29 @@ Je Element mit gezogenen Staeben der unguenstigste: Dehnung, Spannung,
 Grenze – bei einer verschmierten Linie das Stueck, das seiner Grenze
 am naechsten kommt.
 
-### betonflaechen
+### ZwaengungNormalkraftQA
 
 ```python
-def betonflaechen(analyse: Querschnittsanalyse, randzone: Optional[float]=None) -> List[Tuple[Baustoff, float]]
+class ZwaengungNormalkraftQA(Normalzwang, Risskraftnachweis)
 ```
 
-Die Flaeche jedes Betons, in m² – ein Polygon zaehlt fuer seinen Beton
-und wird dem abgezogen, in dem es liegt, wie in der Interaktion. Mit
-`randzone` (in m) nur der Beton bis zu diesem Abstand vom Rand des
-Bauteils ([[opencivil.querschnitt.randzone#flaechen_am_rand|flaechen_am_rand]]).
+Der ganze Querschnitt reisst: seine Risskraft gegen alle Staebe zusammen,
+je Gruppe bis zu ihrer zulaessigen Spannung
+([[opencivil.nachweis.risskraftnachweis#Risskraftnachweis|Risskraftnachweis]]).
 
-### risskraft_des_querschnitts
+- `AM_QUERSCHNITT = 'Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe t…`
+- `SPANNGLIEDER = f'hier nicht mitgezählt – N_Riss gilt ohne Vorspannung, N_s,adm nur m…`
+- `WIDERSTAND = ('N_s_adm', 'N_{s,adm}', 'N_s,adm')`
+- `TITEL_WIDERSTAND = 'Aufnehmbare Risskraft'`
+- `REFERENZ_WIDERSTAND = REFERENZ_TABELLE`
+
+#### ZwaengungNormalkraftQA.glieder
 
 ```python
-def risskraft_des_querschnitts(p: Protokoll, e: Eingaben, werte: Zwischenwerte, analyse: Querschnittsanalyse, *, begrenzt: bool, referenz: str) -> Wert
+def glieder(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte, staebe: Sequence[Stabangabe]) -> List[Tuple[Wert, Wert]]
 ```
 
-Rissaktive Dicke, wirksame Zugfestigkeit je Beton und die Risskraft des
-ganzen Querschnitts, hergeleitet – fuer die Zwaengung auf Normalkraft und
-das sproede Versagen unter Zug
-([[opencivil.nachweis.sproedes_versagen_zug#SproedesVersagenZugQA|SproedesVersagenZugQA]]).
-`begrenzt` laesst bei massigen Bauteilen nur den Beton am Rand
-mitwirken; `referenz` steht an der Risskraft.
-
-### RissnormalkraftQA
-
-```python
-class RissnormalkraftQA(Normalzwang)
-```
-
-Der ganze Querschnitt reisst: seine Risskraft gegen alle Staebe zusammen.
-
-#### RissnormalkraftQA.pruefe
-
-```python
-def pruefe(self, e: Eingaben, p: Protokoll)
-```
+Je Gruppe von Staeben mit derselben Grenze ihre Flaeche und `sigma_s,adm`.
 
 ### ZwaengungBiegungQA
 
@@ -280,8 +269,6 @@ findet, liegt jenseits der Grenze: der Stahl fliesst dort laengst.
 
 - `GRENZ_SCHRANKE = 1e-07` – Wann das Moment der Zwaengung auf Biegung gefunden ist: wie nahe der erste gezogene Stab seiner Grenze kommen muss, als Teil von ihr.
 - `REFERENZ_SPANNSTAHL = 'SIA 262:2025, 4.4.2.3.10'` – Wo die Norm den Spannstahl in der Rissbreite mitzaehlen laesst: sein Spannungszuwachs gegen die zulaessige Stahlspannung, seine Spannung gegen f_pd.
-- `RANDZONE = 'Massiges Bauteil: es wirkt nur der Beton bis 250 mm vom Rand mit, un…` – Was die Begrenzung fuer massige Bauteile aendert – im Bericht.
-- `RISSAKTIVE_DICKE = 'Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden…` – Wie dick der gezeichnete Querschnitt unter Zug reisst – im Bericht.
 
 ## Braucht
 
@@ -292,7 +279,6 @@ findet, liegt jenseits der Grenze: der Stahl fliesst dort laengst.
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.suche]]
 - [[opencivil.core.wert]]
-- [[opencivil.material.basis]]
 - [[opencivil.nachweis.gebrauchsebene]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.querschnittsloeser]]
@@ -300,25 +286,20 @@ findet, liegt jenseits der Grenze: der Stahl fliesst dort laengst.
 - [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.nachweis.rissgroessen]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.schiefe_biegung]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.querschnitt.analyse]]
-- [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.interaktion]]
-- [[opencivil.querschnitt.randzone]]
 - [[opencivil.querschnitt.zugseite]]
 
 ## Gebraucht von
 
-- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 
 ## Formeln aus diesem Modul
 
-- [[Aufnehmbare Risskraft]] · `RissnormalkraftQA.pruefe`
 - [[Moment der Bewehrung bei zulässiger Stahlspannung]] · `ZwaengungBiegungQA._protokoll_ansatz`
-- [[Rissaktive Dicke des gezeichneten Querschnitts]] · `risskraft_des_querschnitts`
-- [[Risskraft des ganzen Querschnitts]] · `risskraft_des_querschnitts`

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a8170b3aa1b
+erzeugt: ad24c4cbd3f4
 art: modul
 tags: [modul]
 ---
@@ -546,6 +546,7 @@ Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.nachweis.rissgroessen]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.schiefe_biegung]]
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.sproedes_versagen_zug]]

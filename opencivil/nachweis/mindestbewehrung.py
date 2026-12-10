@@ -50,14 +50,12 @@ from typing import Optional, Sequence
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.nachweis import Fallausgang, Nachweis, Vergleich
-from opencivil.core.einheiten import MM, Groesse
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lagennachweis import Lagennachweis
 from opencivil.nachweis.rissgroessen import (
-    DICKENGRENZE, Rissgroessen as Momentgroessen, beiwert_dicke,
-    protokoll_rissmoment_rechteck, protokoll_zugfestigkeit, rissaktive_dicke,
+    RissmomentRechteck, protokoll_risskraft_platte, protokoll_rissmoment_rechteck,
     rissmoment_rechteck, rissmoment_wert,
 )
 from opencivil.nachweis.rissanforderung import Rissanforderung
@@ -76,62 +74,6 @@ REFERENZ_RISSBREITE = "SIA 262:2025, 4.4.2.3.4, Tabelle 17"
 REFERENZ_TABELLE = "SIA 262:2025, Tabelle 17"
 REFERENZ_WURZELFORMEL = "SIA 262:2025, 4.4.2.3.4, (102); Tabelle 17"
 
-#: Die rissaktive Dicke unter Zug, ohne und mit der Begrenzung massiger Bauteile.
-REFERENZ_DICKE = "SIA 262:2025, 4.4.1.3"
-REFERENZ_RANDZONE = "SIA 262:2025, 4.4.2.3.7"
-
-@dataclass(frozen=True)
-class Rissgroessen:
-    """Was allein von der Platte abhaengt, nicht von der einzelnen Lage."""
-
-    h_eff: float
-    """Rissaktive Plattendicke in m."""
-
-    k_t: float
-    f_ct_eff: float
-    N_Riss: float
-    """Risskraft in N, bezogen auf die betrachtete Breite."""
-
-
-def rissnormalkraft(*, h: float, b: float, f_ctm: float,
-                    begrenzt: bool) -> Rissgroessen:
-    """
-    Die Kraft, die der Beton beim Reissen abgibt.
-
-    Alles in SI-Basis; ``h`` und ``b`` in m, ``f_ctm`` in Pa, Rueckgabe in N.
-    """
-    h_eff = rissaktive_dicke(h=h, zug=True, begrenzt=begrenzt)
-    k_t = beiwert_dicke(h_eff)
-    f_ct_eff = k_t * f_ctm
-    return Rissgroessen(h_eff=h_eff, k_t=k_t, f_ct_eff=f_ct_eff,
-                        N_Riss=h_eff / 2.0 * b * f_ct_eff)
-
-
-def protokoll_rissnormalkraft(p: Protokoll, e: Eingaben, werte: Zwischenwerte,
-                              g: Rissgroessen, *, begrenzt: bool, referenz: str) -> Wert:
-    """
-    Rissaktive Dicke, wirksame Zugfestigkeit und die Risskraft der gezogenen
-    Plattenhaelfte, hergeleitet -- fuer die Zwaengung auf Normalkraft und das
-    sproede Versagen unter Zug
-    (:class:`~opencivil.nachweis.sproedes_versagen_zug.SproedesVersagenZug`).
-    ``referenz`` steht an der Risskraft: sie gehoert dem Nachweis, der sie
-    braucht. Zurueck kommt ``N_Riss``, die Einwirkung beider.
-    """
-    h_eff = werte.laenge("h_eff", "h_{eff}", g.h_eff)
-    if begrenzt:
-        grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0)
-        p.formel(h_eff, rf"\min\left[{grenze};\ @h\right]", {"h": e["h"]},
-                 titel="Rissaktive Plattendicke", referenz=REFERENZ_RANDZONE)
-    else:
-        p.formel(h_eff, "@h", {"h": e["h"]}, titel="Rissaktive Plattendicke",
-                 referenz=REFERENZ_DICKE)
-    f_ct_eff = protokoll_zugfestigkeit(
-        p, werte, k_t=g.k_t, f_ct_eff=g.f_ct_eff, h=h_eff, f_ctm=e["f_ctm"], teiler=1)
-    N_Riss = werte.kraft("N_Riss", "N_{Riss}", g.N_Riss, "Einwirkung")
-    p.formel(N_Riss, r"\frac{@h_eff}{2} \cdot @b \cdot @f_ct_eff",
-             {"h_eff": h_eff, "b": e["b"], "f_ct_eff": f_ct_eff},
-             titel="Risskraft der gezogenen Querschnittshälfte", referenz=referenz)
-    return N_Riss
 
 
 def zulaessige_stahlspannung(
@@ -232,9 +174,9 @@ class Lagenergebnis(Fallausgang):
 
 class Normalzwang(Nachweis):
     """
-    Was die Zwaengung auf Normalkraft an der Platte (:class:`Rissnormalkraft`)
+    Was die Zwaengung auf Normalkraft an der Platte (:class:`ZwaengungNormalkraft`)
     und am gezeichneten Querschnitt
-    (:class:`~opencivil.nachweis.qa_gebrauch.RissnormalkraftQA`) teilt: Name,
+    (:class:`~opencivil.nachweis.qa_gebrauch.ZwaengungNormalkraftQA`) teilt: Name,
     Thema, Kuerzel, Normstelle und den ersten Satz der Herleitung -- wie
     :class:`Biegezwang` bei der Biegung. Bis 2026-11-21 schrieb der
     gezeichnete Querschnitt sie ab.
@@ -262,7 +204,7 @@ class Normalzwang(Nachweis):
     )
 
 
-class Rissnormalkraft(Normalzwang, Lagennachweis):
+class ZwaengungNormalkraft(Normalzwang, Lagennachweis):
     """
     Zwängung auf Normalkraft: die Rissbreite bei Zwang, beim Erreichen von
     ``f_ct,eff`` (:class:`~.lagennachweis.Lagennachweis`).
@@ -304,12 +246,10 @@ class Rissnormalkraft(Normalzwang, Lagennachweis):
 
     def ansatz(self, e: Eingaben, p: Protokoll) -> Wert:
         """Die Risskraft der gezogenen Querschnittshälfte -- und ihre Herleitung."""
-        groessen = rissnormalkraft(h=e.g("h").si, b=e.g("b").si, f_ctm=e.g("f_ctm").si,
-                                   begrenzt=self.begrenzt)
         p.titel(f"{self.THEMA} – {self.richtung.beschriftung}")
         p.erklaerung(self.EINLEITUNG)
-        return protokoll_rissnormalkraft(p, e, Zwischenwerte(self.id), groessen,
-                                         begrenzt=self.begrenzt, referenz=REFERENZ_RISSBREITE)
+        return protokoll_risskraft_platte(p, e, Zwischenwerte(self.id), begrenzt=self.begrenzt,
+                                          referenz=self.REFERENZ)
 
     def eine_lage(self, e: Eingaben, lage: Bewehrungslage, N_Riss: Wert) -> Lagenergebnis:
         erg = Lagenergebnis(lage=lage)
@@ -515,7 +455,7 @@ class ZwaengungBiegung(Biegezwang, Lagennachweis):
     # -- Mitschrift ---------------------------------------------------------
 
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben,
-                          groessen: Momentgroessen) -> None:
+                          groessen: RissmomentRechteck) -> None:
         p.titel(f"{self.THEMA} – {self.richtung.beschriftung}")
         p.erklaerung(self.EINLEITUNG)
         protokoll_rissmoment_rechteck(p, e, groessen, basis=self.id, referenz=self.REFERENZ)

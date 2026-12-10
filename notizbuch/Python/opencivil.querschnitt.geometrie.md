@@ -1,5 +1,5 @@
 ---
-erzeugt: 7bb67b3d4dd6
+erzeugt: 9f7f50fce142
 art: modul
 tags: [modul]
 ---
@@ -641,7 +641,7 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 - [[opencivil.fachwerkmodell.pruefen]]
 - [[opencivil.holzbau.querschnitt]]
 - [[opencivil.mauerwerk.pruefen]]
-- [[opencivil.nachweis.qa_gebrauch]]
+- [[opencivil.nachweis.rissgroessen]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]

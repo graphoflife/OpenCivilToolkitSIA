@@ -1,5 +1,5 @@
 ---
-erzeugt: f21e6589c62b
+erzeugt: a1ef967ee84e
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.1.2"
@@ -28,7 +28,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.sproedes_versagen_zug#SproedesVersagenZugQA.pruefe|SproedesVersagenZugQA.pruefe]]
+- [[opencivil.nachweis.risskraftnachweis#Risskraftnachweis.pruefe|Risskraftnachweis.pruefe]]
 
 ## Themen
 

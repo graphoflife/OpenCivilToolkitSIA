@@ -1,5 +1,5 @@
 ---
-erzeugt: 42e9a0f4b22b
+erzeugt: 26c9a8bc42c6
 art: modul
 tags: [modul]
 ---
@@ -629,6 +629,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
 - [[opencivil.nachweis.richtungsnachweise]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.schiefe_biegung]]
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.spannungsbegrenzung]]

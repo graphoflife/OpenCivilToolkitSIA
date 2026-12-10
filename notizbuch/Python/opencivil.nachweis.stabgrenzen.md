@@ -1,5 +1,5 @@
 ---
-erzeugt: 4c4cd86ba4f5
+erzeugt: 79e669e53e8a
 art: modul
 tags: [modul]
 ---
@@ -174,6 +174,7 @@ Welche Elemente zu welcher Grenze gehoeren.
 ## Gebraucht von
 
 - [[opencivil.nachweis.qa_gebrauch]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.sproedes_versagen_zug]]
 

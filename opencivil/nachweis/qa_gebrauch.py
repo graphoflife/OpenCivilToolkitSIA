@@ -9,7 +9,7 @@ Was die Platte unter Gebrauchslast nachweist, am gezeichneten Querschnitt:
   der Platte (:class:`~opencivil.nachweis.spannungsbegrenzung.Spannungsbegrenzung`),
   hier mit den Staeben als Stellen (:class:`AnalyseStellen`);
 * die Zwaengung auf Normalkraft, am ganzen Querschnitt
-  (:class:`RissnormalkraftQA`), und auf Biegung, je Richtung
+  (:class:`ZwaengungNormalkraftQA`), und auf Biegung, je Richtung
   (:class:`ZwaengungBiegungQA`).
 
 Die Grenzen sind die der Platte, aus denselben Funktionen
@@ -35,7 +35,10 @@ Beton dabei abgibt (Benutzer, 2026-10-15)::
     N_Riss   = Σ A_c · k_t · f_ctm        je Beton
     N_s,adm  = Σ A_s,i · sigma_s,adm,i   >=  N_Riss
 
-Bei der Platte nimmt jede Lage die Haelfte -- zusammen derselbe Gedanke.
+Bei der Platte nimmt jede Lage die Haelfte -- zusammen derselbe Gedanke. Die
+Risskraft beider steht in :mod:`opencivil.nachweis.rissgroessen`, der Ablauf
+am ganzen Querschnitt, den das sproede Versagen unter Zug teilt, in
+:mod:`opencivil.nachweis.risskraftnachweis`.
 Mit der Begrenzung fuer massige Bauteile zaehlt nur der Beton bis 250 mm vom
 Rand, und ``t`` ist hoechstens 500 mm (SIA 262:2025, 4.4.2.3.7): unter
 zentrischem Zug sind alle Raender gezogen (:mod:`opencivil.querschnitt.randzone`).
@@ -72,31 +75,27 @@ import math
 from dataclasses import dataclass, replace
 from typing import Dict, List, Optional, Sequence, Tuple, Type
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
-from opencivil.core.nachweis import NICHT_FUEHRBAR, Ausgang, Fallausgang, Vergleich, grad_def
-from opencivil.core.einheiten import MM, Groesse, fest
-from opencivil.core.latex import Mathe, angabe, bedingung, vergleich
+from opencivil.core.berechnung import Eingabebezug, Eingaben
+from opencivil.core.nachweis import Fallausgang, Vergleich
+from opencivil.core.einheiten import fest
+from opencivil.core.latex import Mathe, angabe, bedingung
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.suche import illinois
 from opencivil.core.wert import Wert, kennung_aus
-from opencivil.material.basis import Baustoff, mit_index
 from opencivil.nachweis.gebrauchsebene import (
     Gebrauchsebene, gebrauchsebene, protokoll_ebene, verfahren_der_ebene,
 )
-from opencivil.nachweis.mindestbewehrung import (
-    REFERENZ_DICKE, REFERENZ_RANDZONE, REFERENZ_RISSBREITE, REFERENZ_TABELLE, Biegezwang,
-    Normalzwang,
-)
+from opencivil.nachweis.mindestbewehrung import REFERENZ_TABELLE, Biegezwang, Normalzwang
 from opencivil.nachweis.querschnittsloeser import VERFEHLTE_EBENE
 from opencivil.nachweis.rechenwahl import protokoll_gesetze_nach_wahl, protokoll_rechenwahl
 from opencivil.nachweis.richtungsnachweise import Richtungsnachweis, grade_je_seite
 from opencivil.querschnitt.gesetzwahl import Rechenwahl
 from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.nachweis.rissgroessen import (
-    DICKENGRENZE, beiwert_dicke, bruttoquerschnitt, protokoll_rissmoment,
-    protokoll_spannung_ungerissen, protokoll_zugfestigkeit, rissaktive_dicke, rissbezuege,
+    bruttoquerschnitt, protokoll_rissmoment, protokoll_spannung_ungerissen, rissbezuege,
     rissmoment,
 )
+from opencivil.nachweis.risskraftnachweis import Risskraftnachweis
 from opencivil.nachweis.schiefe_biegung import protokoll_dehnungsebene
 from opencivil.nachweis.spannungsbegrenzung import VORGABE, Fallergebnis, Stahlspannungsort
 from opencivil.nachweis.spannungsgrenzen import (
@@ -106,10 +105,8 @@ from opencivil.nachweis.stabgrenzen import (
     GRENZE_JE_STAB, Stabangabe, grenzen_aus_rissbreite, protokoll_rissbreitengrenzen,
     stabangaben,
 )
-from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
 from opencivil.querschnitt.interaktion import Querschnitt
-from opencivil.querschnitt.randzone import flaechen_am_rand
 from opencivil.querschnitt.zugseite import Zugseite
 
 #: Wann das Moment der Zwaengung auf Biegung gefunden ist: wie nahe der
@@ -275,166 +272,38 @@ def _tabelle_gezogen(p: Protokoll, staebe: Sequence[Stabangabe], grenzen: Grenze
 # ===========================================================================
 
 
-#: Was die Begrenzung fuer massige Bauteile aendert -- im Bericht.
-RANDZONE = (
-    "Massiges Bauteil: es wirkt nur der Beton bis 250 mm vom Rand mit, und "
-    "k_t gilt für höchstens 500 mm (SIA 262:2025, 4.4.2.3.7). Unter "
-    "zentrischem Zug sind alle Ränder gezogen, auch die einer Aussparung; wo "
-    "zwei Betone aneinandergrenzen, ist kein Rand.")
-
-
-def betonflaechen(analyse: Querschnittsanalyse,
-                  randzone: Optional[float] = None) -> List[Tuple[Baustoff, float]]:
+class ZwaengungNormalkraftQA(Normalzwang, Risskraftnachweis):
     """
-    Die Flaeche jedes Betons, in m² -- ein Polygon zaehlt fuer seinen Beton
-    und wird dem abgezogen, in dem es liegt, wie in der Interaktion. Mit
-    ``randzone`` (in m) nur der Beton bis zu diesem Abstand vom Rand des
-    Bauteils (:func:`~opencivil.querschnitt.randzone.flaechen_am_rand`).
+    Der ganze Querschnitt reisst: seine Risskraft gegen alle Staebe zusammen,
+    je Gruppe bis zu ihrer zulaessigen Spannung
+    (:class:`~opencivil.nachweis.risskraftnachweis.Risskraftnachweis`).
     """
-    flaechen: Dict[str, List] = {}
-    if randzone is not None:
-        am_rand = flaechen_am_rand([f.punkte for f in analyse.flaechen], analyse.eltern,
-                                   [f.stoff is not None for f in analyse.flaechen],
-                                   randzone * 1e3)
-        for f, A in zip(analyse.flaechen, am_rand):
-            if f.stoff is not None:
-                flaechen.setdefault(f.stoff.id, [f.stoff, 0.0])[1] += A * 1e-6
-        return [(stoff, A) for stoff, A in flaechen.values() if A > 0.0]
-    for i, f in enumerate(analyse.flaechen):
-        A = abs(geo.flaechenwerte(f.punkte).A) * 1e-6
-        eltern = analyse.eltern[i]
-        fremd = analyse.flaechen[eltern].stoff if eltern is not None else None
-        for stoff, vorzeichen in ((f.stoff, 1.0), (fremd, -1.0)):
-            if stoff is not None:
-                flaechen.setdefault(stoff.id, [stoff, 0.0])[1] += vorzeichen * A
-    return [(stoff, A) for stoff, A in flaechen.values() if A > 0.0]
 
-
-#: Wie dick der gezeichnete Querschnitt unter Zug reisst -- im Bericht.
-RISSAKTIVE_DICKE = (
-    "Die rissaktive Dicke t ist die kleinere Abmessung des umschreibenden "
-    "Rechtecks. Die Norm nimmt die kleinste Abmessung des gezogenen Teils: "
-    "bei einem Rechteck dasselbe, bei anderen Formen ist es eine Annahme.")
-
-
-def risskraft_des_querschnitts(p: Protokoll, e: Eingaben, werte: Zwischenwerte,
-                               analyse: Querschnittsanalyse, *, begrenzt: bool,
-                               referenz: str) -> Wert:
-    """
-    Rissaktive Dicke, wirksame Zugfestigkeit je Beton und die Risskraft des
-    ganzen Querschnitts, hergeleitet -- fuer die Zwaengung auf Normalkraft und
-    das sproede Versagen unter Zug
-    (:class:`~opencivil.nachweis.sproedes_versagen_zug.SproedesVersagenZugQA`).
-    ``begrenzt`` laesst bei massigen Bauteilen nur den Beton am Rand
-    mitwirken; ``referenz`` steht an der Risskraft.
-    """
-    ecken = analyse.beton_ecken
-    b = (max(pt[0] for pt, _ in ecken) - min(pt[0] for pt, _ in ecken)) * 1e-3
-    h = (max(pt[1] for pt, _ in ecken) - min(pt[1] for pt, _ in ecken)) * 1e-3
-    grenze = ""
-    if begrenzt:
-        grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0) + r";\ "
-    t = werte.laenge("t", "t", rissaktive_dicke(h=h, b=b, zug=True, begrenzt=begrenzt))
-    p.formel(t, rf"\min\left[{grenze}@b;\ @h\right]",
-             {"b": werte.laenge("b", "b", b, "Ausdehnung des Betons in y"),
-              "h": werte.laenge("h", "h", h, "Ausdehnung des Betons in z")},
-             titel=("Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm"
-                    if begrenzt else "Rissaktive Dicke: die kleinere Abmessung"),
-             name="Rissaktive Dicke des gezeichneten Querschnitts",
-             referenz=REFERENZ_RANDZONE if begrenzt else REFERENZ_DICKE)
-    k_t = beiwert_dicke(t.groesse.si)
-    flaechen = betonflaechen(analyse)
-    am_rand = (betonflaechen(analyse, randzone=DICKENGRENZE / 2.0) if begrenzt else flaechen)
-    # Erst ein Querschnitt, der irgendwo mehr als 250 mm vom Rand reicht, ist massig.
-    massig = sum(A for _, A in am_rand) < sum(A for _, A in flaechen) * (1.0 - 1e-9)
-    if massig:
-        p.erklaerung(RANDZONE)
-    glieder = []
-    for stoff, A_c in am_rand if massig else flaechen:
-        unter = Zwischenwerte(f"{werte.basis}.{kennung_aus(stoff.id)}")
-        f_ctm = e[stoff.eingabename("f_ctm")]
-        f_ct_eff = protokoll_zugfestigkeit(
-            p, unter, k_t=k_t, f_ct_eff=k_t * abs(f_ctm.groesse.si), h=t, f_ctm=f_ctm,
-            teiler=1, titel=f"Beiwert für die rissaktive Dicke, {stoff.name}")
-        flaeche = (unter.flaeche("A_c_eff", mit_index("A_{c,eff}", stoff.symbol_index), A_c,
-                                 f"Betonfläche bis 250 mm vom Rand, {stoff.name}")
-                   if massig else
-                   unter.flaeche("A_c", mit_index("A_c", stoff.symbol_index), A_c,
-                                 f"Betonfläche {stoff.name}"))
-        glieder.append((flaeche, f_ct_eff))
-    N_Riss = werte.kraft("N_Riss", "N_{Riss}",
-                         sum(A.groesse.si * f.groesse.si for A, f in glieder), "Einwirkung")
-    p.formel(N_Riss, " + ".join(f"@A{i} \\cdot @f{i}" for i in range(len(glieder))),
-             {**{f"A{i}": A for i, (A, _) in enumerate(glieder)},
-              **{f"f{i}": f for i, (_, f) in enumerate(glieder)}},
-             titel="Risskraft des ganzen Querschnitts",
-             name="Risskraft des ganzen Querschnitts", referenz=referenz)
-    return N_Riss
-
-
-class RissnormalkraftQA(Normalzwang):
-    """Der ganze Querschnitt reisst: seine Risskraft gegen alle Staebe zusammen."""
+    AM_QUERSCHNITT = ("Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe "
+                      "teilen sich seine Risskraft, jeder bis zu seiner zulässigen Spannung.")
+    SPANNGLIEDER = (f"hier nicht mitgezählt – N_Riss gilt ohne Vorspannung, N_s,adm nur mit "
+                    f"dem Betonstahl. Den Spannstahl mitzuzählen liesse {REFERENZ_SPANNSTAHL} "
+                    f"zu; das Werkzeug tut es noch nicht.")
+    WIDERSTAND = ("N_s_adm", r"N_{s,adm}", "N_s,adm")
+    TITEL_WIDERSTAND = "Aufnehmbare Risskraft"
+    REFERENZ_WIDERSTAND = REFERENZ_TABELLE
 
     def __init__(self, analyse: Querschnittsanalyse, *, anforderung: Rissanforderung,
                  begrenzt: bool) -> None:
-        self.analyse = analyse
         self.anforderung = anforderung
-        self.begrenzt = begrenzt
-        basis = f"{analyse.id}.nachweis.rissnormalkraft"
-        self.d_grad = grad_def(f"{basis}.erfuellungsgrad", rf"\alpha_{{eff,{self.KUERZEL}}}",
-                               f"Erfüllungsgrad {self.BENENNUNG} – ganzer Querschnitt",
-                               self.REFERENZ)
-        super().__init__(basis, ausgaben=[self.d_grad], bezuege=analyse.grundbezuege(),
-                         titel=f"{self.THEMA} – {analyse.name}",
-                         referenz=self.REFERENZ, abschnitt=analyse.abschnitt)
+        super().__init__(analyse, "rissnormalkraft", begrenzt=begrenzt)
 
-    def pruefe(self, e: Eingaben, p: Protokoll):
+    def glieder(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte,
+                staebe: Sequence[Stabangabe]) -> List[Tuple[Wert, Wert]]:
+        """Je Gruppe von Staeben mit derselben Grenze ihre Flaeche und ``sigma_s,adm``."""
         a = self.analyse
-        werte = Zwischenwerte(self.id)
-        p.titel(self.THEMA)
-        p.erklaerung(self.EINLEITUNG)
-        p.erklaerung(
-            "Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe teilen "
-            "sich seine Risskraft, jeder bis zu seiner zulässigen Spannung. "
-            + RISSAKTIVE_DICKE)
-        if a.spannglieder:
-            p.hinweis(f"{_namen(a)}: hier nicht mitgezählt – N_Riss gilt ohne Vorspannung, "
-                      f"N_s,adm nur mit dem Betonstahl. Den Spannstahl mitzuzählen liesse "
-                      f"{REFERENZ_SPANNSTAHL} zu; das Werkzeug tut es noch nicht.")
-        N_Riss = risskraft_des_querschnitts(p, e, werte, a, begrenzt=self.begrenzt,
-                                            referenz=REFERENZ_RISSBREITE)
-
-        q, herkunft, _ = a.querschnitt(e.si_nach_id(), VORGABE)
-        staebe = stabangaben(a, q, herkunft)
-        if not staebe:
-            p.text("Ohne Betonstahl → kein Nachweis.")
-            return self._ergebnis(NICHT_FUEHRBAR, "Ohne Betonstahl → kein Nachweis.")
         grenzen = grenzen_aus_rissbreite(a, e, staebe, self.anforderung)
         protokoll_rissbreitengrenzen(p, e, a, staebe, grenzen, self.anforderung, self.id)
         mehrere = len(grenzen.gruppen) > 1
-        glieder = []
-        for nummer, gruppe in enumerate(grenzen.gruppen, start=1):
-            A_s = werte.flaeche(f"A_s{nummer}" if mehrere else "A_s",
-                                rf"A_{{s,{nummer}}}" if mehrere else "A_s",
-                                sum(staebe[i].flaeche for i in gruppe.stellen))
-            glieder.append((A_s, gruppe.wert))
-        N_s_adm_si = sum(A.groesse.si * s.groesse.si for A, s in glieder)
-        N_s_adm = werte.kraft("N_s_adm", r"N_{s,adm}", N_s_adm_si, "Widerstand")
-        v = Vergleich(N_Riss, N_s_adm)
-        p.formel(N_s_adm, " + ".join(f"@A{i} \\cdot @s{i}" for i in range(len(glieder))),
-                 {**{f"A{i}": A for i, (A, _) in enumerate(glieder)},
-                  **{f"s{i}": s for i, (_, s) in enumerate(glieder)}},
-                 titel="Aufnehmbare Risskraft", name="Aufnehmbare Risskraft",
-                 referenz=REFERENZ_TABELLE,
-                 nachsatz=vergleich(r"\ge", angabe(N_Riss), v.erfuellt))
-        v.zeile(p, self.d_grad)
-        return self._ergebnis(
-            v, f"N_s,adm = {N_s_adm_si / 1e3:.1f} kN {'≥' if v.erfuellt else '<'} "
-               f"N_Riss = {N_Riss.groesse.si / 1e3:.1f} kN.")
-
-    def _ergebnis(self, ausgang: Ausgang, begruendung: str) -> Ausfuehrung:
-        return Ausfuehrung({}, [self.urteil(self.d_grad, "ganzer Querschnitt", ausgang,
-                                            begruendung)])
+        return [(werte.flaeche(f"A_s{nummer}" if mehrere else "A_s",
+                               rf"A_{{s,{nummer}}}" if mehrere else "A_s",
+                               sum(staebe[i].flaeche for i in gruppe.stellen)), gruppe.wert)
+                for nummer, gruppe in enumerate(grenzen.gruppen, start=1)]
 
 
 # ===========================================================================

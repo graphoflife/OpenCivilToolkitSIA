@@ -1,5 +1,5 @@
 ---
-erzeugt: e7e812dc8a1b
+erzeugt: f33f903868cd
 art: modul
 tags: [modul]
 ---
@@ -26,7 +26,14 @@ gezeichneten Querschnitts wie fuer ihre Spannung-Dehnung-Analysen:
 * **die Rissnormalkraft bei einem Moment**: die Zugkraft, bei der
   `f_ct,eff` zum ersten Mal irgendwo erreicht wird ([[opencivil.nachweis.rissgroessen#rissnormalkraft|rissnormalkraft]])
   – fuer die Spannung-Dehnung-Analysen, der Platte wie des gezeichneten
-  Querschnitts ([[opencivil.spannungsanalyse.riss]]).
+  Querschnitts ([[opencivil.spannungsanalyse.riss]]);
+* **die Risskraft unter Zug**: was der Beton abgibt, wenn er ueber die
+  rissaktive Dicke reisst – bei der Platte die gezogene Haelfte
+  ([[opencivil.nachweis.rissgroessen#risskraft_platte|risskraft_platte]]), beim gezeichneten Querschnitt der ganze Beton,
+  je Beton mit seiner Flaeche ([[opencivil.nachweis.rissgroessen#protokoll_risskraft_querschnitt|protokoll_risskraft_querschnitt]]):
+  fuer die Zwaengung auf Normalkraft und das sproede Versagen unter Zug. Bis
+  2026-12-10 lag sie in der Zwaengung, und das sproede Versagen holte sie
+  dort.
 
 So hat es der Benutzer am 2026-10-17 entschieden. Bis dahin standen die
 Rissgroessen viermal da – im sproeden Versagen, in den Richtungsnachweisen
@@ -97,11 +104,11 @@ Beiwert fuer die Dicke und wirksame Zugfestigkeit, hergeleitet.
 Biegung, unter Zug die ganze rissaktive Dicke (`1`). Zurueck kommt
 `f_ct,eff` fuer die Zeile danach.
 
-### Rissgroessen
+### RissmomentRechteck
 
 ```python
 @dataclass(frozen=True)
-class Rissgroessen
+class RissmomentRechteck
 ```
 
 Das Rissmoment eines Rechtecks und was dazu gehoert – je Platte, nicht je Lage.
@@ -113,7 +120,7 @@ Das Rissmoment eines Rechtecks und was dazu gehoert – je Platte, nicht je Lage
 ### rissmoment_rechteck
 
 ```python
-def rissmoment_rechteck(*, h: float, b: float, f_ctm: float) -> Rissgroessen
+def rissmoment_rechteck(*, h: float, b: float, f_ctm: float) -> RissmomentRechteck
 ```
 
 Das Moment, bei dem das ungerissene Rechteck `b × h` aufreisst –
@@ -123,7 +130,7 @@ Rueckgabe in Nm.
 ### rissmoment_wert
 
 ```python
-def rissmoment_wert(basis: str, g: Rissgroessen) -> Wert
+def rissmoment_wert(basis: str, g: RissmomentRechteck) -> Wert
 ```
 
 Das Rissmoment – die Einwirkung in Tabelle und Herleitung.
@@ -131,7 +138,7 @@ Das Rissmoment – die Einwirkung in Tabelle und Herleitung.
 ### protokoll_rissmoment_rechteck
 
 ```python
-def protokoll_rissmoment_rechteck(p: Protokoll, e: Eingaben, g: Rissgroessen, *, basis: str, referenz: str) -> None
+def protokoll_rissmoment_rechteck(p: Protokoll, e: Eingaben, g: RissmomentRechteck, *, basis: str, referenz: str) -> None
 ```
 
 Das Rissmoment von `k_t` an – fuer das spröde Versagen und die
@@ -139,6 +146,43 @@ Zwängung auf Biegung der Platte dieselben drei Zeilen. Gebraucht werden
 die Eingaben `h`, `b` und `f_ctm`; `referenz` ist die Stelle des
 Nachweises, der die Rissbeanspruchung braucht – 4.3.1.2 beim spröden
 Versagen, Tabelle 17 bei der Zwängung.
+
+### RisskraftPlatte
+
+```python
+@dataclass(frozen=True)
+class RisskraftPlatte
+```
+
+Die Risskraft der gezogenen Plattenhaelfte und woraus sie entsteht – je Platte.
+
+- `h_eff: float` – Rissaktive Plattendicke in m.
+- `k_t: float`
+- `f_ct_eff: float`
+- `N_Riss: float` – Risskraft in N, bezogen auf die betrachtete Breite.
+
+### risskraft_platte
+
+```python
+def risskraft_platte(*, h: float, b: float, f_ctm: float, begrenzt: bool) -> RisskraftPlatte
+```
+
+Die Kraft, die die gezogene Haelfte der Platte beim Reissen abgibt:
+`h_eff/2 · b · f_ct,eff`, ueber die ganze Dicke (siehe Dateikopf), mit
+`begrenzt` hoechstens [[opencivil.nachweis.rissgroessen#Konstanten|DICKENGRENZE]]. Alles in SI-Basis; `h`
+und `b` in m, `f_ctm` in Pa, Rueckgabe in N.
+
+### protokoll_risskraft_platte
+
+```python
+def protokoll_risskraft_platte(p: Protokoll, e: Eingaben, werte: Zwischenwerte, *, begrenzt: bool, referenz: str) -> Wert
+```
+
+Rissaktive Dicke, wirksame Zugfestigkeit und die Risskraft der gezogenen
+Plattenhaelfte, gerechnet und hergeleitet – aus den Eingaben `h`,
+`b` und `f_ctm`, fuer die Zwaengung auf Normalkraft und das sproede
+Versagen unter Zug. `referenz` steht an der Risskraft: sie gehoert dem
+Nachweis, der sie braucht. Zurueck kommt `N_Riss`, die Einwirkung beider.
 
 ### Ecke
 
@@ -441,6 +485,30 @@ def _w_vorlage(M_y: float, M_z: float) -> str
 
 `W = 1/σ` bei einem Moment von eins – je Richtung ausgeschrieben.
 
+### betonflaechen
+
+```python
+def betonflaechen(analyse: Querschnittsanalyse, randzone: Optional[float]=None) -> List[Tuple[Baustoff, float]]
+```
+
+Die Flaeche jedes Betons, in m² – ein Polygon zaehlt fuer seinen Beton
+und wird dem abgezogen, in dem es liegt, wie in der Interaktion. Mit
+`randzone` (in m) nur der Beton bis zu diesem Abstand vom Rand des
+Bauteils ([[opencivil.querschnitt.randzone#flaechen_am_rand|flaechen_am_rand]]).
+
+### protokoll_risskraft_querschnitt
+
+```python
+def protokoll_risskraft_querschnitt(p: Protokoll, e: Eingaben, werte: Zwischenwerte, analyse: Querschnittsanalyse, *, begrenzt: bool, referenz: str) -> Wert
+```
+
+Rissaktive Dicke, wirksame Zugfestigkeit je Beton und die Risskraft des
+ganzen Querschnitts, gerechnet und hergeleitet – fuer beide Nachweise,
+in denen er unter Zug reisst
+([[opencivil.nachweis.risskraftnachweis#Risskraftnachweis|Risskraftnachweis]]).
+`begrenzt` laesst bei massigen Bauteilen nur den Beton am Rand
+mitwirken; `referenz` steht an der Risskraft.
+
 
 ## Konstanten
 
@@ -449,6 +517,9 @@ def _w_vorlage(M_y: float, M_z: float) -> str
 - `REFERENZ_ZUGFESTIGKEIT = 'SIA 262:2025, 4.4.1.3, (99)'`
 - `REFERENZ_VORSPANNUNG = 'SIA 262:2025, 4.3.1.2; 4.4.3.2.4'` – Warum die Vorspannung den Riss verschiebt: die Rissbeanspruchung darf sie beruecksichtigen, und unter Gebrauchslast zaehlt eine vorhandene Druckspannung.
 - `DICKENGRENZE = 0.5` – Groesste rissaktive Dicke unter Zug, in m – wo die Begrenzung eingeschaltet ist: massige Bauteile, je gezogenem Rand 250 mm (SIA 262:2025, 4.4.2.3.7).
+- `REFERENZ_DICKE = 'SIA 262:2025, 4.4.1.3'` – Die rissaktive Dicke unter Zug, ohne und mit der Begrenzung massiger Bauteile.
+- `REFERENZ_RANDZONE = 'SIA 262:2025, 4.4.2.3.7'`
+- `RANDZONE = 'Massiges Bauteil: es wirkt nur der Beton bis 250 mm vom Rand mit, un…` – Was die Begrenzung fuer massige Bauteile aendert – im Bericht.
 
 ## Braucht
 
@@ -456,15 +527,20 @@ def _w_vorlage(M_y: float, M_z: float) -> str
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
+- [[opencivil.material.basis]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.biegung]]
+- [[opencivil.querschnitt.geometrie]]
+- [[opencivil.querschnitt.randzone]]
 
 ## Gebraucht von
 
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.richtungsnachweise]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.sproedes_versagen]]
+- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.spannungsanalyse.platte]]
 - [[opencivil.spannungsanalyse.riss]]
 - [[opencivil.spannungsanalyse.rissfrei]]
@@ -475,6 +551,10 @@ def _w_vorlage(M_y: float, M_z: float) -> str
 - [[Beiwert für die Dicke]] · `protokoll_zugfestigkeit`
 - [[Moment aus der Vorspannung]] · `protokoll_vorspannung`
 - [[Normalkraft aus der Vorspannung]] · `protokoll_vorspannung`
+- [[Rissaktive Dicke des gezeichneten Querschnitts]] · `protokoll_risskraft_querschnitt`
+- [[Rissaktive Plattendicke]] · `protokoll_risskraft_platte`
+- [[Risskraft der gezogenen Querschnittshälfte]] · `protokoll_risskraft_platte`
+- [[Risskraft des ganzen Querschnitts]] · `protokoll_risskraft_querschnitt`
 - [[Rissmoment des ungerissenen Querschnitts]] · `protokoll_rissmoment`
 - [[Rissmoment des ungerissenen Querschnitts]] · `protokoll_rissmoment_rechteck`
 - [[Rissmoment des ungerissenen, vorgespannten Querschnitts]] · `protokoll_rissmoment`

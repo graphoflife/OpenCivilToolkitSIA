@@ -19,7 +19,14 @@ gezeichneten Querschnitts wie fuer ihre Spannung-Dehnung-Analysen:
 * **die Rissnormalkraft bei einem Moment**: die Zugkraft, bei der
   ``f_ct,eff`` zum ersten Mal irgendwo erreicht wird (:func:`rissnormalkraft`)
   -- fuer die Spannung-Dehnung-Analysen, der Platte wie des gezeichneten
-  Querschnitts (:mod:`opencivil.spannungsanalyse.riss`).
+  Querschnitts (:mod:`opencivil.spannungsanalyse.riss`);
+* **die Risskraft unter Zug**: was der Beton abgibt, wenn er ueber die
+  rissaktive Dicke reisst -- bei der Platte die gezogene Haelfte
+  (:func:`risskraft_platte`), beim gezeichneten Querschnitt der ganze Beton,
+  je Beton mit seiner Flaeche (:func:`protokoll_risskraft_querschnitt`):
+  fuer die Zwaengung auf Normalkraft und das sproede Versagen unter Zug. Bis
+  2026-12-10 lag sie in der Zwaengung, und das sproede Versagen holte sie
+  dort.
 
 So hat es der Benutzer am 2026-10-17 entschieden. Bis dahin standen die
 Rissgroessen viermal da -- im sproeden Versagen, in den Richtungsnachweisen
@@ -54,14 +61,17 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
-from typing import Any, Callable, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from opencivil.core.berechnung import Eingabebezug, Eingaben
-from opencivil.core.einheiten import M, MIO_MM3, MIO_MM4, Groesse
+from opencivil.core.einheiten import M, MIO_MM3, MIO_MM4, MM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert
+from opencivil.core.wert import Wert, kennung_aus
+from opencivil.material.basis import Baustoff, mit_index
+from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.biegung import EINACHSIG, SCHIEF, Biegung
+from opencivil.querschnitt.randzone import flaechen_am_rand
 
 #: Teiler der Hoehe in Biegerichtung im Beiwert: unter Biegung zaehlt bei
 #: Platten und Rechtecken ein Drittel der Hoehe, unter Zug die kleinste
@@ -81,6 +91,10 @@ REFERENZ_VORSPANNUNG = "SIA 262:2025, 4.3.1.2; 4.4.3.2.4"
 #: Groesste rissaktive Dicke unter Zug, in m -- wo die Begrenzung eingeschaltet
 #: ist: massige Bauteile, je gezogenem Rand 250 mm (SIA 262:2025, 4.4.2.3.7).
 DICKENGRENZE = 0.500
+
+#: Die rissaktive Dicke unter Zug, ohne und mit der Begrenzung massiger Bauteile.
+REFERENZ_DICKE = "SIA 262:2025, 4.4.1.3"
+REFERENZ_RANDZONE = "SIA 262:2025, 4.4.2.3.7"
 
 
 def beiwert_dicke(t: float) -> float:
@@ -136,7 +150,7 @@ def protokoll_zugfestigkeit(
 
 
 @dataclass(frozen=True)
-class Rissgroessen:
+class RissmomentRechteck:
     """Das Rissmoment eines Rechtecks und was dazu gehoert -- je Platte, nicht je Lage."""
 
     k_t: float
@@ -145,7 +159,7 @@ class Rissgroessen:
     """Rissmoment in Nm, bezogen auf die betrachtete Breite."""
 
 
-def rissmoment_rechteck(*, h: float, b: float, f_ctm: float) -> Rissgroessen:
+def rissmoment_rechteck(*, h: float, b: float, f_ctm: float) -> RissmomentRechteck:
     """
     Das Moment, bei dem das ungerissene Rechteck ``b × h`` aufreisst --
     ``h²·b/6`` ist sein elastisches Widerstandsmoment. Alles in SI-Basis;
@@ -153,16 +167,16 @@ def rissmoment_rechteck(*, h: float, b: float, f_ctm: float) -> Rissgroessen:
     """
     k_t = beiwert_dicke(rissaktive_dicke(h=h, zug=False))
     f_ct_eff = k_t * f_ctm
-    return Rissgroessen(k_t=k_t, f_ct_eff=f_ct_eff, M_Riss=f_ct_eff * h * h * b / 6.0)
+    return RissmomentRechteck(k_t=k_t, f_ct_eff=f_ct_eff, M_Riss=f_ct_eff * h * h * b / 6.0)
 
 
-def rissmoment_wert(basis: str, g: Rissgroessen) -> Wert:
+def rissmoment_wert(basis: str, g: RissmomentRechteck) -> Wert:
     """Das Rissmoment -- die Einwirkung in Tabelle und Herleitung."""
     return Zwischenwerte(basis).moment("M_Riss", "M_{Riss}", g.M_Riss, "Einwirkung")
 
 
 def protokoll_rissmoment_rechteck(
-    p: Protokoll, e: Eingaben, g: Rissgroessen, *, basis: str, referenz: str,
+    p: Protokoll, e: Eingaben, g: RissmomentRechteck, *, basis: str, referenz: str,
 ) -> None:
     """
     Das Rissmoment von ``k_t`` an -- fuer das spröde Versagen und die
@@ -177,6 +191,61 @@ def protokoll_rissmoment_rechteck(
     p.formel(rissmoment_wert(basis, g), r"@f_ct_eff \cdot \frac{@h^{2} \cdot @b}{6}",
              {"f_ct_eff": f_ct_eff, "h": e["h"], "b": e["b"]},
              titel="Rissmoment des ungerissenen Querschnitts", referenz=referenz)
+
+
+@dataclass(frozen=True)
+class RisskraftPlatte:
+    """Die Risskraft der gezogenen Plattenhaelfte und woraus sie entsteht -- je Platte."""
+
+    h_eff: float
+    """Rissaktive Plattendicke in m."""
+
+    k_t: float
+    f_ct_eff: float
+    N_Riss: float
+    """Risskraft in N, bezogen auf die betrachtete Breite."""
+
+
+def risskraft_platte(*, h: float, b: float, f_ctm: float, begrenzt: bool) -> RisskraftPlatte:
+    """
+    Die Kraft, die die gezogene Haelfte der Platte beim Reissen abgibt:
+    ``h_eff/2 · b · f_ct,eff``, ueber die ganze Dicke (siehe Dateikopf), mit
+    ``begrenzt`` hoechstens :data:`DICKENGRENZE`. Alles in SI-Basis; ``h``
+    und ``b`` in m, ``f_ctm`` in Pa, Rueckgabe in N.
+    """
+    h_eff = rissaktive_dicke(h=h, zug=True, begrenzt=begrenzt)
+    k_t = beiwert_dicke(h_eff)
+    f_ct_eff = k_t * f_ctm
+    return RisskraftPlatte(h_eff=h_eff, k_t=k_t, f_ct_eff=f_ct_eff,
+                           N_Riss=h_eff / 2.0 * b * f_ct_eff)
+
+
+def protokoll_risskraft_platte(p: Protokoll, e: Eingaben, werte: Zwischenwerte, *,
+                               begrenzt: bool, referenz: str) -> Wert:
+    """
+    Rissaktive Dicke, wirksame Zugfestigkeit und die Risskraft der gezogenen
+    Plattenhaelfte, gerechnet und hergeleitet -- aus den Eingaben ``h``,
+    ``b`` und ``f_ctm``, fuer die Zwaengung auf Normalkraft und das sproede
+    Versagen unter Zug. ``referenz`` steht an der Risskraft: sie gehoert dem
+    Nachweis, der sie braucht. Zurueck kommt ``N_Riss``, die Einwirkung beider.
+    """
+    g = risskraft_platte(h=e.g("h").si, b=e.g("b").si, f_ctm=e.g("f_ctm").si,
+                         begrenzt=begrenzt)
+    h_eff = werte.laenge("h_eff", "h_{eff}", g.h_eff)
+    if begrenzt:
+        grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0)
+        p.formel(h_eff, rf"\min\left[{grenze};\ @h\right]", {"h": e["h"]},
+                 titel="Rissaktive Plattendicke", referenz=REFERENZ_RANDZONE)
+    else:
+        p.formel(h_eff, "@h", {"h": e["h"]}, titel="Rissaktive Plattendicke",
+                 referenz=REFERENZ_DICKE)
+    f_ct_eff = protokoll_zugfestigkeit(
+        p, werte, k_t=g.k_t, f_ct_eff=g.f_ct_eff, h=h_eff, f_ctm=e["f_ctm"], teiler=1)
+    N_Riss = werte.kraft("N_Riss", "N_{Riss}", g.N_Riss, "Einwirkung")
+    p.formel(N_Riss, r"\frac{@h_eff}{2} \cdot @b \cdot @f_ct_eff",
+             {"h_eff": h_eff, "b": e["b"], "f_ct_eff": f_ct_eff},
+             titel="Risskraft der gezogenen Querschnittshälfte", referenz=referenz)
+    return N_Riss
 
 
 # ===========================================================================
@@ -598,3 +667,98 @@ def _w_vorlage(M_y: float, M_z: float) -> str:
         (0.0, -1.0): r"@Iy \cdot @y - @Iyz \cdot @z",
     }[(M_y, M_z)]
     return rf"\frac{{{zaehler}}}{{{nenner}}}"
+
+
+# ===========================================================================
+# Der gezeichnete Querschnitt unter Zug
+# ===========================================================================
+
+
+#: Was die Begrenzung fuer massige Bauteile aendert -- im Bericht.
+RANDZONE = (
+    "Massiges Bauteil: es wirkt nur der Beton bis 250 mm vom Rand mit, und "
+    "k_t gilt für höchstens 500 mm (SIA 262:2025, 4.4.2.3.7). Unter "
+    "zentrischem Zug sind alle Ränder gezogen, auch die einer Aussparung; wo "
+    "zwei Betone aneinandergrenzen, ist kein Rand.")
+
+
+def betonflaechen(analyse: Querschnittsanalyse,
+                  randzone: Optional[float] = None) -> List[Tuple[Baustoff, float]]:
+    """
+    Die Flaeche jedes Betons, in m² -- ein Polygon zaehlt fuer seinen Beton
+    und wird dem abgezogen, in dem es liegt, wie in der Interaktion. Mit
+    ``randzone`` (in m) nur der Beton bis zu diesem Abstand vom Rand des
+    Bauteils (:func:`~opencivil.querschnitt.randzone.flaechen_am_rand`).
+    """
+    flaechen: Dict[str, List] = {}
+    if randzone is not None:
+        am_rand = flaechen_am_rand([f.punkte for f in analyse.flaechen], analyse.eltern,
+                                   [f.stoff is not None for f in analyse.flaechen],
+                                   randzone * 1e3)
+        for f, A in zip(analyse.flaechen, am_rand):
+            if f.stoff is not None:
+                flaechen.setdefault(f.stoff.id, [f.stoff, 0.0])[1] += A * 1e-6
+        return [(stoff, A) for stoff, A in flaechen.values() if A > 0.0]
+    for i, f in enumerate(analyse.flaechen):
+        A = abs(geo.flaechenwerte(f.punkte).A) * 1e-6
+        eltern = analyse.eltern[i]
+        fremd = analyse.flaechen[eltern].stoff if eltern is not None else None
+        for stoff, vorzeichen in ((f.stoff, 1.0), (fremd, -1.0)):
+            if stoff is not None:
+                flaechen.setdefault(stoff.id, [stoff, 0.0])[1] += vorzeichen * A
+    return [(stoff, A) for stoff, A in flaechen.values() if A > 0.0]
+
+
+def protokoll_risskraft_querschnitt(p: Protokoll, e: Eingaben, werte: Zwischenwerte,
+                                    analyse: Querschnittsanalyse, *, begrenzt: bool,
+                                    referenz: str) -> Wert:
+    """
+    Rissaktive Dicke, wirksame Zugfestigkeit je Beton und die Risskraft des
+    ganzen Querschnitts, gerechnet und hergeleitet -- fuer beide Nachweise,
+    in denen er unter Zug reisst
+    (:class:`~opencivil.nachweis.risskraftnachweis.Risskraftnachweis`).
+    ``begrenzt`` laesst bei massigen Bauteilen nur den Beton am Rand
+    mitwirken; ``referenz`` steht an der Risskraft.
+    """
+    ecken = analyse.beton_ecken
+    b = (max(pt[0] for pt, _ in ecken) - min(pt[0] for pt, _ in ecken)) * 1e-3
+    h = (max(pt[1] for pt, _ in ecken) - min(pt[1] for pt, _ in ecken)) * 1e-3
+    grenze = ""
+    if begrenzt:
+        grenze = Groesse.aus_si(DICKENGRENZE, MM).als_latex(0) + r";\ "
+    t = werte.laenge("t", "t", rissaktive_dicke(h=h, b=b, zug=True, begrenzt=begrenzt))
+    p.formel(t, rf"\min\left[{grenze}@b;\ @h\right]",
+             {"b": werte.laenge("b", "b", b, "Ausdehnung des Betons in y"),
+              "h": werte.laenge("h", "h", h, "Ausdehnung des Betons in z")},
+             titel=("Rissaktive Dicke: die kleinere Abmessung, höchstens 500 mm"
+                    if begrenzt else "Rissaktive Dicke: die kleinere Abmessung"),
+             name="Rissaktive Dicke des gezeichneten Querschnitts",
+             referenz=REFERENZ_RANDZONE if begrenzt else REFERENZ_DICKE)
+    k_t = beiwert_dicke(t.groesse.si)
+    flaechen = betonflaechen(analyse)
+    am_rand = (betonflaechen(analyse, randzone=DICKENGRENZE / 2.0) if begrenzt else flaechen)
+    # Erst ein Querschnitt, der irgendwo mehr als 250 mm vom Rand reicht, ist massig.
+    massig = sum(A for _, A in am_rand) < sum(A for _, A in flaechen) * (1.0 - 1e-9)
+    if massig:
+        p.erklaerung(RANDZONE)
+    glieder = []
+    for stoff, A_c in am_rand if massig else flaechen:
+        unter = Zwischenwerte(f"{werte.basis}.{kennung_aus(stoff.id)}")
+        f_ctm = e[stoff.eingabename("f_ctm")]
+        f_ct_eff = protokoll_zugfestigkeit(
+            p, unter, k_t=k_t, f_ct_eff=k_t * abs(f_ctm.groesse.si), h=t, f_ctm=f_ctm,
+            teiler=1, titel=f"Beiwert für die rissaktive Dicke, {stoff.name}")
+        flaeche = (unter.flaeche("A_c_eff", mit_index("A_{c,eff}", stoff.symbol_index), A_c,
+                                 f"Betonfläche bis 250 mm vom Rand, {stoff.name}")
+                   if massig else
+                   unter.flaeche("A_c", mit_index("A_c", stoff.symbol_index), A_c,
+                                 f"Betonfläche {stoff.name}"))
+        glieder.append((flaeche, f_ct_eff))
+    N_Riss = werte.kraft("N_Riss", "N_{Riss}",
+                         sum(A.groesse.si * f.groesse.si for A, f in glieder), "Einwirkung")
+    p.formel(N_Riss, " + ".join(f"@A{i} \\cdot @f{i}" for i in range(len(glieder))),
+             {**{f"A{i}": A for i, (A, _) in enumerate(glieder)},
+              **{f"f{i}": f for i, (_, f) in enumerate(glieder)}},
+             titel="Risskraft des ganzen Querschnitts",
+             name="Risskraft des ganzen Querschnitts", referenz=referenz)
+    return N_Riss

@@ -36,7 +36,9 @@ from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.nachweis.qa_blechverbund import (
     EINE_RICHTUNG, BlechBiegungQA, BlechSchubQA, KennzahlenBlechQA,
 )
-from opencivil.nachweis.qa_gebrauch import AnalyseStellen, RissnormalkraftQA, ZwaengungBiegungQA
+from opencivil.nachweis.qa_gebrauch import (
+    AnalyseStellen, ZwaengungBiegungQA, ZwaengungNormalkraftQA,
+)
 from opencivil.nachweis.qa_holz import HolzBiegungQA, HolzSchubQA
 from opencivil.nachweis.qa_holz_kennzahlen import KennzahlenHolzQA
 from opencivil.nachweis.qa_holz_stabilitaet import HolzStabilitaetQA
@@ -189,8 +191,8 @@ def _stahlbeton(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanalys
     zug.still = not eintrag.sproede_zug
     aufbau.eintragen(teil, "qa_sproede_zug", eintrag.kennung, zug)
 
-    zwang = RissnormalkraftQA(analyse, anforderung=eintrag.rissanforderung,
-                              begrenzt=eintrag.zwaengung_begrenzt)
+    zwang = ZwaengungNormalkraftQA(analyse, anforderung=eintrag.rissanforderung,
+                                   begrenzt=eintrag.zwaengung_begrenzt)
     zwang.still = not eintrag.zwaengung
     aufbau.eintragen(teil, "qa_rissnormalkraft", eintrag.kennung, zwang)
     biegung = ZwaengungBiegungQA(analyse, anforderung=eintrag.rissanforderung,

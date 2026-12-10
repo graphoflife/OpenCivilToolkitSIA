@@ -87,7 +87,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 3.2 `Lastfallnachweis(Teilnachweis)` für die qa-Nachweise
 - [x] 3.3 Die massgebende Querschnittsklasse einmal
 - [x] 3.4 Formeln aus ihren Konstanten (Knicken, Kippen, Pfähle)
-- [ ] 3.5 Sprödes Versagen unter Zug: eine Basisklasse
+- [x] 3.5 Sprödes Versagen unter Zug: eine Basisklasse
 - [ ] 3.6 Werkstoffe:
   - [ ] Rollen an der Materialart
   - [ ] Gesetze einmal

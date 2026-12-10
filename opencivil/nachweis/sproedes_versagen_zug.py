@@ -17,12 +17,14 @@ Bewehrung als hier. Ein eigener Nachweis, nach Vorgabe aus (Benutzer,
 2026-12-03): wer die Bewehrung gegen Zug nicht braucht, sieht ihn nicht.
 
 WIE DIE ZWAENGUNG:
-Die Risskraft ist dieselbe wie bei der Zwaengung auf Normalkraft, und so
-wird sie geteilt: die Platte je Lage der Tragrichtung mit der gezogenen
-Haelfte, der gezeichnete Querschnitt am ganzen Querschnitt gegen alle Staebe.
-Anders sind der Widerstand -- ``f_yd`` statt ``sigma_s,adm`` -- und die
-Dicke: die Begrenzung massiger Bauteile auf 500 mm gilt der Rissbreite
-(4.4.2.3.7), nicht dem Widerstand; hier reisst immer der ganze Querschnitt.
+Die Risskraft ist dieselbe wie bei der Zwaengung auf Normalkraft
+(:mod:`opencivil.nachweis.rissgroessen`), und so wird sie geteilt: die
+Platte je Lage der Tragrichtung mit der gezogenen Haelfte, der gezeichnete
+Querschnitt am ganzen Querschnitt gegen alle Staebe
+(:mod:`opencivil.nachweis.risskraftnachweis`). Anders sind der Widerstand
+-- ``f_yd`` statt ``sigma_s,adm`` -- und die Dicke: die Begrenzung massiger
+Bauteile auf 500 mm gilt der Rissbreite (4.4.2.3.7), nicht dem Widerstand;
+hier reisst immer der ganze Querschnitt.
 
 ``f_yd`` und nicht die Werte, mit denen die Tragsicherheit rechnet: der
 Nachweis haelt den Widerstand gegen die Rissbeanspruchung, und der
@@ -35,22 +37,18 @@ Alles in SI-Basis.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Tuple
+from typing import Dict, List, Sequence, Tuple
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
+from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.latex import angabe, vergleich
-from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, Ausgang, Fallausgang, Nachweis, Vergleich, grad_def,
-)
+from opencivil.core.nachweis import Fallausgang, Nachweis, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
-from opencivil.material.basis import Baustoff
 from opencivil.nachweis.lagennachweis import Lagennachweis
-from opencivil.nachweis.mindestbewehrung import protokoll_rissnormalkraft, rissnormalkraft
-from opencivil.nachweis.qa_gebrauch import RISSAKTIVE_DICKE, risskraft_des_querschnitts
-from opencivil.nachweis.spannungsbegrenzung import VORGABE
+from opencivil.nachweis.rissgroessen import protokoll_risskraft_platte
+from opencivil.nachweis.risskraftnachweis import Risskraftnachweis
 from opencivil.nachweis.spannungsgrenzen import je_stahl
-from opencivil.nachweis.stabgrenzen import stabangaben
+from opencivil.nachweis.stabgrenzen import Stabangabe
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.lagenaufbau import protokoll_lage
 from opencivil.querschnitt.platte import Bewehrungslage, Richtung
@@ -125,12 +123,10 @@ class SproedesVersagenZug(Zugversagen, Lagennachweis):
 
     def ansatz(self, e: Eingaben, p: Protokoll) -> Wert:
         """Die Risskraft der gezogenen Querschnittshaelfte, ueber die ganze Dicke."""
-        groessen = rissnormalkraft(h=e.g("h").si, b=e.g("b").si, f_ctm=e.g("f_ctm").si,
-                                   begrenzt=False)
         p.titel(f"{self.THEMA} – {self.richtung.beschriftung}")
         p.erklaerung(self.EINLEITUNG)
-        return protokoll_rissnormalkraft(p, e, Zwischenwerte(self.id), groessen,
-                                         begrenzt=False, referenz=self.REFERENZ)
+        return protokoll_risskraft_platte(p, e, Zwischenwerte(self.id), begrenzt=False,
+                                          referenz=self.REFERENZ)
 
     def eine_lage(self, e: Eingaben, lage: Bewehrungslage, N_Riss: Wert) -> Zuglage:
         erg = Zuglage(lage=lage)
@@ -170,61 +166,29 @@ class SproedesVersagenZug(Zugversagen, Lagennachweis):
         v.zeile(p, self.d_ausnutzung[nummer])
 
 
-class SproedesVersagenZugQA(Zugversagen):
-    """Der ganze Querschnitt reisst unter Zug: seine Risskraft gegen Σ A_s·f_yd aller Staebe."""
+class SproedesVersagenZugQA(Zugversagen, Risskraftnachweis):
+    """
+    Der ganze Querschnitt reisst unter Zug: seine Risskraft gegen Σ A_s·f_yd
+    aller Staebe (:class:`~opencivil.nachweis.risskraftnachweis.Risskraftnachweis`).
+    """
+
+    AM_QUERSCHNITT = ("Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe "
+                      "zusammen tragen seine Risskraft, jeder bis zu seinem f_yd.")
+    SPANNGLIEDER = (f"nicht mitgezählt, weder ihre Vorspannung in N_Riss noch ihr Widerstand. "
+                    f"Beides liesse {Zugversagen.REFERENZ} zu; das Werkzeug tut es noch nicht.")
+    WIDERSTAND = ("N_Rd", "N_{Rd}", "N_Rd")
+    TITEL_WIDERSTAND = "Zugwiderstand der Bewehrung"
+    REFERENZ_WIDERSTAND = Zugversagen.REFERENZ
 
     def __init__(self, analyse: Querschnittsanalyse) -> None:
-        self.analyse = analyse
-        basis = f"{analyse.id}.nachweis.sproede_zug"
-        self.d_grad = grad_def(f"{basis}.erfuellungsgrad", rf"\alpha_{{eff,{self.KUERZEL}}}",
-                               f"Erfüllungsgrad {self.BENENNUNG} – ganzer Querschnitt",
-                               self.REFERENZ)
-        super().__init__(basis, ausgaben=[self.d_grad], bezuege=analyse.grundbezuege(),
-                         titel=f"{self.THEMA} – {analyse.name}",
-                         referenz=self.REFERENZ, abschnitt=analyse.abschnitt)
+        super().__init__(analyse, "sproede_zug")
 
-    def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        a = self.analyse
-        werte = Zwischenwerte(self.id)
-        p.titel(self.THEMA)
-        p.erklaerung(self.EINLEITUNG)
-        p.erklaerung("Am gezeichneten Querschnitt reisst der ganze Beton, und alle Stäbe "
-                     "zusammen tragen seine Risskraft, jeder bis zu seinem f_yd. "
-                     + RISSAKTIVE_DICKE)
-        if a.spannglieder:
-            p.hinweis(f"{', '.join(g.name for g in a.spannglieder)}: nicht mitgezählt, weder "
-                      f"ihre Vorspannung in N_Riss noch ihr Widerstand. Beides liesse "
-                      f"{self.REFERENZ} zu; das Werkzeug tut es noch nicht.")
-        N_Riss = risskraft_des_querschnitts(p, e, werte, a, begrenzt=False,
-                                            referenz=self.REFERENZ)
-
-        q, herkunft, _ = a.querschnitt(e.si_nach_id(), VORGABE)
-        staebe = stabangaben(a, q, herkunft)
-        if not staebe:
-            p.text("Ohne Betonstahl → kein Nachweis.")
-            return self._ergebnis(NICHT_FUEHRBAR, "Ohne Betonstahl → kein Nachweis.")
-        glieder = self._je_stahl(e, werte, [(s.stahl, s.flaeche) for s in staebe])
-        N_Rd = werte.kraft("N_Rd", "N_{Rd}",
-                           sum(A.groesse.si * f.groesse.si for A, f in glieder), "Widerstand")
-        v = Vergleich(N_Riss, N_Rd)
-        p.formel(N_Rd, " + ".join(f"@As{i} \\cdot @fyd{i}" for i in range(len(glieder))),
-                 {**{f"As{i}": A for i, (A, _) in enumerate(glieder)},
-                  **{f"fyd{i}": f for i, (_, f) in enumerate(glieder)}},
-                 titel="Zugwiderstand der Bewehrung", name="Zugwiderstand der Bewehrung",
-                 referenz=self.REFERENZ,
-                 nachsatz=vergleich(r"\ge", angabe(N_Riss), v.erfuellt))
-        v.zeile(p, self.d_grad)
-        return self._ergebnis(
-            v, f"N_Rd = {N_Rd.groesse.si / 1e3:.1f} kN {'≥' if v.erfuellt else '<'} "
-               f"N_Riss = {N_Riss.groesse.si / 1e3:.1f} kN.")
-
-    @staticmethod
-    def _je_stahl(e: Eingaben, werte: Zwischenwerte,
-                  flaechen: List[Tuple[Baustoff, float]]) -> List[Tuple[Wert, Wert]]:
+    def glieder(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte,
+                staebe: Sequence[Stabangabe]) -> List[Tuple[Wert, Wert]]:
         """Je Stahl seine Flaeche und sein ``f_yd``, in der Folge seines ersten Stabs."""
         summe: Dict[str, List] = {}
-        for stahl, A in flaechen:
-            summe.setdefault(stahl.id, [stahl, 0.0])[1] += A
+        for s in staebe:
+            summe.setdefault(s.stahl.id, [s.stahl, 0.0])[1] += s.flaeche
         staehle = [stahl for stahl, _ in summe.values()]
         glieder = []
         for stahl, A in summe.values():
@@ -232,7 +196,3 @@ class SproedesVersagenZugQA(Zugversagen):
             glieder.append((werte.flaeche(name, symbol, A, f"Betonstahl {stahl.name}"),
                             e[stahl.eingabename("f_yd")]))
         return glieder
-
-    def _ergebnis(self, ausgang: Ausgang, begruendung: str) -> Ausfuehrung:
-        return Ausfuehrung({}, [self.urteil(self.d_grad, "ganzer Querschnitt", ausgang,
-                                            begruendung)])

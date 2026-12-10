@@ -1,5 +1,5 @@
 ---
-erzeugt: 70bfd8df2749
+erzeugt: 92f0f99dd43f
 art: modul
 tags: [modul]
 ---
@@ -61,43 +61,6 @@ Alles in SI-Basis. Die Wurzelformel ist dimensionell stimmig – `E_s * f_ctm`
 gibt Pa^2, `w_nom/durchmesser` ist dimensionslos, die Wurzel also Pa.
 
 ## Inhalt
-
-### Rissgroessen
-
-```python
-@dataclass(frozen=True)
-class Rissgroessen
-```
-
-Was allein von der Platte abhaengt, nicht von der einzelnen Lage.
-
-- `h_eff: float` – Rissaktive Plattendicke in m.
-- `k_t: float`
-- `f_ct_eff: float`
-- `N_Riss: float` – Risskraft in N, bezogen auf die betrachtete Breite.
-
-### rissnormalkraft
-
-```python
-def rissnormalkraft(*, h: float, b: float, f_ctm: float, begrenzt: bool) -> Rissgroessen
-```
-
-Die Kraft, die der Beton beim Reissen abgibt.
-
-Alles in SI-Basis; `h` und `b` in m, `f_ctm` in Pa, Rueckgabe in N.
-
-### protokoll_rissnormalkraft
-
-```python
-def protokoll_rissnormalkraft(p: Protokoll, e: Eingaben, werte: Zwischenwerte, g: Rissgroessen, *, begrenzt: bool, referenz: str) -> Wert
-```
-
-Rissaktive Dicke, wirksame Zugfestigkeit und die Risskraft der gezogenen
-Plattenhaelfte, hergeleitet – fuer die Zwaengung auf Normalkraft und das
-sproede Versagen unter Zug
-([[opencivil.nachweis.sproedes_versagen_zug#SproedesVersagenZug|SproedesVersagenZug]]).
-`referenz` steht an der Risskraft: sie gehoert dem Nachweis, der sie
-braucht. Zurueck kommt `N_Riss`, die Einwirkung beider.
 
 ### zulaessige_stahlspannung
 
@@ -163,9 +126,9 @@ Was der Nachweis fuer eine Lage gefunden hat: N_s,adm gegen N_Riss.
 class Normalzwang(Nachweis)
 ```
 
-Was die Zwaengung auf Normalkraft an der Platte ([[opencivil.nachweis.mindestbewehrung#Rissnormalkraft|Rissnormalkraft]])
+Was die Zwaengung auf Normalkraft an der Platte ([[opencivil.nachweis.mindestbewehrung#ZwaengungNormalkraft|ZwaengungNormalkraft]])
 und am gezeichneten Querschnitt
-([[opencivil.nachweis.qa_gebrauch#RissnormalkraftQA|RissnormalkraftQA]]) teilt: Name,
+([[opencivil.nachweis.qa_gebrauch#ZwaengungNormalkraftQA|ZwaengungNormalkraftQA]]) teilt: Name,
 Thema, Kuerzel, Normstelle und den ersten Satz der Herleitung – wie
 [[opencivil.nachweis.mindestbewehrung#Biegezwang|Biegezwang]] bei der Biegung. Bis 2026-11-21 schrieb der
 gezeichnete Querschnitt sie ab.
@@ -182,10 +145,10 @@ die Risskraft des ganzen Betons.
 - `BENENNUNG = 'Rissnormalkraft'`
 - `EINLEITUNG = 'Eine aufgezwungene oder behinderte Verkürzung zieht den Querschnitt,…` – Der erste Satz der Herleitung.
 
-### Rissnormalkraft
+### ZwaengungNormalkraft
 
 ```python
-class Rissnormalkraft(Normalzwang, Lagennachweis)
+class ZwaengungNormalkraft(Normalzwang, Lagennachweis)
 ```
 
 Zwängung auf Normalkraft: die Rissbreite bei Zwang, beim Erreichen von
@@ -199,7 +162,7 @@ Frage gestempelt (siehe `Nachweis.teilurteile`).
 
 - `NUR_MIT_STAHL = False`
 
-#### Rissnormalkraft.ansatz
+#### ZwaengungNormalkraft.ansatz
 
 ```python
 def ansatz(self, e: Eingaben, p: Protokoll) -> Wert
@@ -207,13 +170,13 @@ def ansatz(self, e: Eingaben, p: Protokoll) -> Wert
 
 Die Risskraft der gezogenen Querschnittshälfte – und ihre Herleitung.
 
-#### Rissnormalkraft.eine_lage
+#### ZwaengungNormalkraft.eine_lage
 
 ```python
 def eine_lage(self, e: Eingaben, lage: Bewehrungslage, N_Riss: Wert) -> Lagenergebnis
 ```
 
-#### Rissnormalkraft._n_s_adm
+#### ZwaengungNormalkraft._n_s_adm
 
 ```python
 def _n_s_adm(self, erg: Lagenergebnis) -> Wert
@@ -221,7 +184,7 @@ def _n_s_adm(self, erg: Lagenergebnis) -> Wert
 
 Was die Lage aufnimmt – der Widerstand in Tabelle und Herleitung.
 
-#### Rissnormalkraft.protokoll_lage
+#### ZwaengungNormalkraft.protokoll_lage
 
 ```python
 def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis, N_Riss: Wert) -> None
@@ -339,13 +302,10 @@ Lagen einen Stahl traegt.
 - `REFERENZ_RISSBREITE = 'SIA 262:2025, 4.4.2.3.4, Tabelle 17'` – Die Begrenzung der Rissbreite: bei Zwang beim Erreichen von f_ct,eff und unter quasi-staendiger Last – dieselbe Zeile der Tabelle.
 - `REFERENZ_TABELLE = 'SIA 262:2025, Tabelle 17'` – Die Grenzen der Tabelle: die zulaessige Stahlspannung bei normaler Anforderung und die Bedingung sigma_s \<= sigma_s,adm. Sonst gilt die Wurzelformel mit w_nom nach der Tabelle.
 - `REFERENZ_WURZELFORMEL = 'SIA 262:2025, 4.4.2.3.4, (102); Tabelle 17'`
-- `REFERENZ_DICKE = 'SIA 262:2025, 4.4.1.3'` – Die rissaktive Dicke unter Zug, ohne und mit der Begrenzung massiger Bauteile.
-- `REFERENZ_RANDZONE = 'SIA 262:2025, 4.4.2.3.7'`
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
-- [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
@@ -363,20 +323,17 @@ Lagen einen Stahl traegt.
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
-- [[opencivil.nachweis.sproedes_versagen_zug]]
 - [[opencivil.nachweis.stabgrenzen]]
 - [[opencivil.projekt.aufbau.platte]]
 
 ## Formeln aus diesem Modul
 
-- [[Aufnehmbare Risskraft]] · `Rissnormalkraft.protokoll_lage`
+- [[Aufnehmbare Risskraft]] · `ZwaengungNormalkraft.protokoll_lage`
 - [[Aufnehmbares Moment der Bewehrung]] · `ZwaengungBiegung.protokoll_lage`
 - [[Dickster Stab der Lage]] · `_protokoll_stahlspannung`
 - [[Hilfsgrösse der Nulllinie]] · `ZwaengungBiegung.protokoll_lage`
 - [[Innerer Hebelarm]] · `ZwaengungBiegung.protokoll_lage`
 - [[Nulllinie des gerissenen Querschnitts]] · `ZwaengungBiegung.protokoll_lage`
-- [[Rissaktive Plattendicke]] · `protokoll_rissnormalkraft`
-- [[Risskraft der gezogenen Querschnittshälfte]] · `protokoll_rissnormalkraft`
 - [[Wertigkeit im gerissenen Zustand]] · `ZwaengungBiegung._protokoll_ansatz`
 - [[Zulässige Stahlspannung (normale Anforderung)]] · `protokoll_zulaessige_stahlspannung`
 - [[Zulässige Stahlspannung (Rissbreite w_nom)]] · `protokoll_zulaessige_stahlspannung`

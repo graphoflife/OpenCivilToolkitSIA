@@ -1,5 +1,5 @@
 ---
-erzeugt: 4fb09905c0ab
+erzeugt: 3c6d0884f2a1
 art: modul
 tags: [modul]
 ---
@@ -367,6 +367,7 @@ def beschreibung(self) -> str
 - [[opencivil.nachweis.resistenzlinie]]
 - [[opencivil.nachweis.richtungsnachweise]]
 - [[opencivil.nachweis.rissgroessen]]
+- [[opencivil.nachweis.risskraftnachweis]]
 - [[opencivil.nachweis.schiefe_biegung]]
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.nachweis.spannungsbegrenzung]]

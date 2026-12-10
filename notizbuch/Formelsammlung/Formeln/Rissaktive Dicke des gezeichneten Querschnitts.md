@@ -1,5 +1,5 @@
 ---
-erzeugt: b67a306badac
+erzeugt: dc9cd02a1375
 art: formel
 tags: [formel]
 normstelle: ["SIA 262:2025, 4.4.1.3", "SIA 262:2025, 4.4.2.3.7"]
@@ -54,7 +54,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.qa_gebrauch#risskraft_des_querschnitts|risskraft_des_querschnitts]]
+- [[opencivil.nachweis.rissgroessen#protokoll_risskraft_querschnitt|protokoll_risskraft_querschnitt]]
 - [[opencivil.spannungsanalyse.schnitt#Schnittpaar.herleitung_dicke_unter_zug|Schnittpaar.herleitung_dicke_unter_zug]]
 
 ## Themen

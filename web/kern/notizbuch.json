@@ -9963,19 +9963,16 @@
       "art": "modul",
       "kurz": "Mindestbewehrung gegen breite Risse bei Zwang.",
       "stichworte": [
-        "Rissgroessen",
-        "rissnormalkraft",
-        "protokoll_rissnormalkraft",
         "zulaessige_stahlspannung",
         "protokoll_zulaessige_stahlspannung",
         "_protokoll_stahlspannung",
         "Lagenergebnis",
         "Normalzwang",
-        "Rissnormalkraft",
-        "Rissnormalkraft.ansatz",
-        "Rissnormalkraft.eine_lage",
-        "Rissnormalkraft._n_s_adm",
-        "Rissnormalkraft.protokoll_lage",
+        "ZwaengungNormalkraft",
+        "ZwaengungNormalkraft.ansatz",
+        "ZwaengungNormalkraft.eine_lage",
+        "ZwaengungNormalkraft._n_s_adm",
+        "ZwaengungNormalkraft.protokoll_lage",
         "Momentlagenergebnis",
         "Biegezwang",
         "ZwaengungBiegung",
@@ -10029,10 +10026,8 @@
         "AnalyseStellen.protokoll_ebene",
         "glieder_im_gleichgewicht",
         "_tabelle_gezogen",
-        "betonflaechen",
-        "risskraft_des_querschnitts",
-        "RissnormalkraftQA",
-        "RissnormalkraftQA.pruefe",
+        "ZwaengungNormalkraftQA",
+        "ZwaengungNormalkraftQA.glieder",
         "ZwaengungBiegungQA",
         "ZwaengungBiegungQA.pruefe",
         "ZwaengungBiegungQA._an_der_grenze"
@@ -10539,10 +10534,13 @@
         "beiwert_dicke",
         "rissaktive_dicke",
         "protokoll_zugfestigkeit",
-        "Rissgroessen",
+        "RissmomentRechteck",
         "rissmoment_rechteck",
         "rissmoment_wert",
         "protokoll_rissmoment_rechteck",
+        "RisskraftPlatte",
+        "risskraft_platte",
+        "protokoll_risskraft_platte",
         "Ecke",
         "Druckglied",
         "Vorspannung",
@@ -10570,7 +10568,20 @@
         "protokoll_vorspannung",
         "_summe",
         "protokoll_rissmoment",
-        "_w_vorlage"
+        "_w_vorlage",
+        "betonflaechen",
+        "protokoll_risskraft_querschnitt"
+      ]
+    },
+    {
+      "name": "opencivil.nachweis.risskraftnachweis",
+      "pfad": "Python/opencivil.nachweis.risskraftnachweis.md",
+      "art": "modul",
+      "kurz": "der ganze gezeichnete Querschnitt reisst unter Zug.",
+      "stichworte": [
+        "Risskraftnachweis",
+        "Risskraftnachweis.glieder",
+        "Risskraftnachweis.pruefe"
       ]
     },
     {
@@ -10724,8 +10735,7 @@
         "SproedesVersagenZug._n_rd",
         "SproedesVersagenZug.protokoll_lage",
         "SproedesVersagenZugQA",
-        "SproedesVersagenZugQA.pruefe",
-        "SproedesVersagenZugQA._je_stahl"
+        "SproedesVersagenZugQA.glieder"
       ]
     },
     {

@@ -402,6 +402,25 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
       wie bei E_cm mit f_cm.
     - Kein Fehler: «M_Rd / M_Riss = 175.2 / −70.3 = ∞» beim spröden
       Versagen mit Vorspannung. Sie reisst die Oberkante schon allein.
+- **3.5 Die Risskraft an einer Stelle.**
+  - Die Risskraft unter Zug steht in `rissgroessen.py` bei den übrigen
+    Rissgrössen: die der gezogenen Plattenhälfte (`risskraft_platte`,
+    `protokoll_risskraft_platte`) und die des ganzen gezeichneten
+    Querschnitts (`protokoll_risskraft_querschnitt`). Bisher lag sie in den
+    Modulen der Zwängung, und das spröde Versagen unter Zug holte sie dort.
+  - Die beiden Nachweise am ganzen gezeichneten Querschnitt – Zwängung auf
+    Normalkraft und sprödes Versagen unter Zug – teilen ihren Ablauf in
+    `Risskraftnachweis` (`risskraftnachweis.py`); jeder gibt nur seine
+    Glieder und seine Wörter. Vorher schrieb das spröde Versagen die
+    Zwängung Zeile für Zeile ab.
+  - Eindeutige Namen: die Nachweise heissen `ZwaengungNormalkraft` und
+    `ZwaengungNormalkraftQA`, wie `ZwaengungBiegung`; `Rissnormalkraft` ist
+    nur noch die Rissnormalkraft bei einem Moment. Das Rissmoment des
+    Rechtecks heisst `RissmomentRechteck` statt `Rissgroessen`.
+  - Das Formelverzeichnis erkennt eine Formel auch an ihrer Seite im
+    Notizbuch. Seit beide Nachweise dieselbe Zeile schreiben, hätte es sonst
+    «Aufnehmbare Risskraft» hinter «Zugwiderstand der Bewehrung» versteckt.
+  - Der Bericht ist derselbe.
 
 ---
 
