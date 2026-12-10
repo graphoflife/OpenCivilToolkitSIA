@@ -68,11 +68,11 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] `freigaben._name`
   - [x] Vorsilben
   - [x] `CFBundleShortVersionString` (fällt weg, statt aus `FASSUNG`)
-- [ ] 2.5 Tests:
-  - [ ] `test_rechenwerk.py` teilen
-  - [ ] Sinnbilder
-  - [ ] Startbeispiel
-  - [ ] Texte der Beispiele
+- [x] 2.5 Tests (2026-12-10):
+  - [x] `test_rechenwerk.py` teilen
+  - [x] Sinnbilder: nur, was die Seite lädt; die Familien leitet erst 4.2 ab
+  - [x] Startbeispiel
+  - [x] Texte der Beispiele
 - [ ] 2.6 Kleine alte Punkte vom 2026-11-15/19
 
 ### Phase 3 – Kern: eine Stelle je Regel
@@ -101,6 +101,12 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 - [ ] 4.1 Eine Zusammenfassung (`karten()`)
 - [ ] 4.2 `api.py` teilen; `stellungen` einmal
+  - Dabei: eine Stellung mit Bild trägt ihr `zeichen` aus dem Kern. Dann
+    prüft der Test der Sinnbilder jedes `zeichen` des Katalogs, und die
+    Liste `familien` in `tests/test_bauteilarten.py` und `mitBild` fallen
+    weg. Aus den Aufrufen von `mitBild` lassen sie sich nicht ableiten:
+    die Hälfte geht über Hilfsfunktionen, deren Liste und Vorsilbe
+    Variablen sind (2026-12-10).
 - [ ] 4.3 `dienst.py`: Zwischenspeicher nach `speicher.py`
 
 ### Phase 5 – Seite: der Kern sagt, die Seite zeigt

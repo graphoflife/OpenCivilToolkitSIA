@@ -260,6 +260,27 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     fest «1.0»; aus `FASSUNG` wäre es nach dem ersten Update falsch
     gewesen, denn der Eintrag startet das Paket und wird dabei nicht neu
     geschrieben.
+- **2.5 Tests.**
+  - `tests/test_rechenwerk.py` (1038 Zeilen) ist geteilt: die Nachweise im
+    Kern prüft `tests/test_nachweis.py`.
+  - Der Test der Sinnbilder liest nur die Dateien, die `sinnbilder.js`
+    lädt und in seine Tafel nimmt, und meldet eine `sinnbilder_*.js`, die
+    es nicht lädt. Vorher las er jede im Ordner: eine vergessene Datei
+    liess ihn grün, und die Seite warf «kein Zeichen». Die Familien der
+    Bilder je Schalter leitet er noch nicht ab, siehe 4.2 im [[TODO]].
+  - Zwischenspeicher, Dienst und Bericht zählen nicht mehr fest: statt
+    «9 Treffer» die Zahl der Bauteile, statt «18 Urteile» die geführten
+    des Kerns, statt einer Liste von Kennungen die Bauteile mit einem
+    geführten Nachweis. Kommt eine App ins Startbeispiel, ändert sich
+    dort nichts.
+  - Jedes Beispiel der Sandbox nennt, welche Nachweise nicht aufgehen
+    (`verfehlt`) und welche grau bleiben (`grau`); der Vergleich mit der
+    Quelle prüft es mit. Sechs Beschreibungen sagten nicht alles und sind
+    nachgebessert: der Verbundträger (Druck mit Biegung bleibt grau), der
+    Verbundträger mit Dübeln (drei graue Fälle), Wandende und Wandecke
+    (gehen ohne Durchstanzbewehrung nicht auf), der Grundbruch am Hang
+    (auch das Gleiten geht nicht auf) und die Schwingzeit von Hand (in y
+    ist T₁ zu lang).
 
 ---
 

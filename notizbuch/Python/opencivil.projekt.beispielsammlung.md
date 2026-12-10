@@ -1,5 +1,5 @@
 ---
-erzeugt: 17a1c4f3629c
+erzeugt: 986e8d0a3b25
 art: modul
 tags: [modul]
 ---
@@ -15,9 +15,9 @@ Gebaut sind sie nicht hier, sondern in den Projekten, aus denen sie kommen:
 dem Startbeispiel, dem Prüfprojekt ([[opencivil.projekt.beispiele|.beispiele]]) und den einfachen
 Beispielen ([[opencivil.projekt.beispiele_einfach|.beispiele_einfach]]). So rechnet ein Beispiel aus dem
 Startbeispiel oder dem Prüfprojekt in der Sandbox, was der Schnappschuss
-des Berichts prüft. Sagt eine Beschreibung, was aufgeht und was nicht, und
-ändert sich das im Schnappschuss, ist der Satz hier nachzuziehen; was die
-einfachen Beispiele versprechen, prüft `test_beispielsammlung.py`.
+des Berichts prüft. Was ein Beispiel nicht aufgehen lässt und was grau
+bleibt, nennt es selbst ([[opencivil.projekt.beispielsammlung#Beispiel|Beispiel]]), und `test_beispielsammlung.py`
+prüft es an der Rechnung.
 
 [[opencivil.projekt.beispielsammlung#laden|laden]] legt ein Beispiel in die Sandbox seiner App. Was es braucht –
 den Querschnitt eines Riegels, den Kern eines Gebäudes –, kommt in die
@@ -32,12 +32,17 @@ Sandbox der App, in die es gehört, und ein fehlendes Material ins Projekt.
 class Beispiel
 ```
 
-Ein Beispiel der Sandbox: wie es heisst, was es zeigt und woher es kommt.
+Ein Beispiel der Sandbox: wie es heisst, was es zeigt und woher es kommt
+– und was davon nicht aufgeht, je nach dem Namen seiner Nachweise. Das
+prueft `tests/test_beispielsammlung.py` an der Rechnung: aendert sich
+dort etwas, ist auch der Satz der Beschreibung nachzuziehen.
 
 - `titel: str`
 - `quelle: Callable[[], Projekt]`
 - `beschreibung: str`
 - `name: str = ''` – Wie der Eintrag in der Quelle heisst – ohne Angabe wie das Beispiel.
+- `verfehlt: Tuple[str, ...] = ()` – Die Nachweise, die nicht aufgehen – rot.
+- `grau: Tuple[str, ...] = ()` – Die Nachweise, die sich nicht fuehren lassen – grau.
 
 ### angebot
 

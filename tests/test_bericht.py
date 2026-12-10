@@ -519,6 +519,7 @@ class TestBerichtWieBildschirm(unittest.TestCase):
         dach.einwirkung("Feld", M_Ed=300)
         ohne = projekt.platte("Ohne x", h=250, x=[0, 0], y=[12, 12])
         ohne.einwirkung("Feld", M_Ed=30, V_Ed=20)
+        cls.neu = {dach.kennung, ohne.kennung}
         cls.aufbau = projekt.aufbauen()
         cls.loesung = cls.aufbau.werk.loese(*cls.aufbau.alle_nachweisziele())
         cls.web = api.zusammenfassungen(cls.loesung, cls.aufbau)
@@ -526,12 +527,16 @@ class TestBerichtWieBildschirm(unittest.TestCase):
         cls.text = " ".join(als_text(cls.loesung, aufbau=cls.aufbau).split())
 
     def test_jedes_bauteil_hat_seinen_abschnitt(self):
-        # Drei Platten, der Unterzug und das Fundament des Beispiels mit
-        # Grundbruch und Setzung, dazu der Pfahl und das Wohnhaus im Erdbeben
-        # -- der Rahmen führt keine Nachweise und hat darum keinen Abschnitt.
-        # Die Wand des Hauses hat keinen Lastfall: ihre Nachweise rechnen
-        # still, ihr Abschnitt sagt nur, dass keiner geführt ist.
-        self.assertEqual(sorted(self.web), ["a1", "g1", "h1", "q1", "q2", "q3", "t1", "w1"])
+        # Eine Tabelle hat jedes Bauteil mit einem gefuehrten Nachweis, auch
+        # die zwei Platten dieses Tests. Rechnen alle seine Nachweise still,
+        # etwa an einer Wand ohne Lastfall, sagt sein Abschnitt nur, dass
+        # keiner gefuehrt ist; ein Bauteil ohne Nachweise, etwa ein Rahmen,
+        # hat keinen.
+        gefuehrt = self.loesung.gefuehrte_urteile
+        self.assertEqual(sorted(self.web),
+                         sorted(b.kennung for b in self.aufbau.bauteile()
+                                if self.aufbau.urteile_von(b.kennung, gefuehrt)))
+        self.assertLessEqual(self.neu, set(self.web))
         titel = {"platte": "Angaben zur Platte", "querschnittsanalyse": "Angaben zum Querschnitt",
                  "grundbruch": "Angaben zum Fundament", "setzung": "Angaben zum Fundament",
                  "pfahl": "Angaben zum Pfahl", "erdbeben": "Angaben zum Gebäude"}

@@ -74,6 +74,11 @@ def wie_in_der_quelle(test, listen):
     Quelle -- auch wo seine Materialien und Bauteile dort andere Kennungen
     haben. Wo eine App keine Nachweise führt, etwa das Balkensystem, steht
     das Ergebnis in ihrer Zeichnung.
+
+    Und dass nicht aufgeht und grau bleibt, was das Beispiel nennt
+    (``verfehlt``, ``grau``), und nur das: kippt ein Urteil, ändern sich
+    Quelle und Sandbox gemeinsam, und nur dieser Vergleich merkt, dass die
+    Beschreibung nicht mehr stimmt.
     """
     for liste in listen:
         for b in SAMMLUNG[liste]:
@@ -91,6 +96,12 @@ def wie_in_der_quelle(test, listen):
                     test.assertEqual(urteile_ist.get(neu, []), urteile_soll.get(alt, []))
                     if app in OHNE_NACHWEISE:
                         test.assertEqual(zeichnungen_ist[neu], zeichnungen_soll[alt])
+                eigene = urteile_ist.get(geladen.sandboxen[liste].kennung, [])
+                test.assertEqual(
+                    sorted(name for name, _, erfuellt, offen, _ in eigene if not (erfuellt or offen)),
+                    sorted(b.verfehlt), "was nicht aufgeht")
+                test.assertEqual(sorted(name for name, _, _, offen, _ in eigene if offen),
+                                 sorted(b.grau), "was grau bleibt")
 
 
 class TestAngebot(unittest.TestCase):

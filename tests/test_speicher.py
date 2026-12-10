@@ -24,10 +24,9 @@ from tests.test_decke_projekt import bilder, mit_lasten, zeichnung
 
 def projekt_mit_zwei_platten() -> dict:
     """
-    Zwei Platten, die sich unterscheiden -- sonst merkt man nichts. Dazu der
-    Unterzug, der Rahmen, das Fundament, seine Setzung und der Pfahl des
-    Beispiels: sieben Bauteile, jedes mit eigenem Platz im Speicher. Der
-    Rahmen nimmt den Querschnitt des Unterzugs.
+    Zwei Platten, die sich unterscheiden -- sonst merkt man nichts --, und
+    die uebrigen Bauteile des Beispiels, jedes mit eigenem Platz im Speicher
+    (:func:`bauteile`). Der Rahmen nimmt den Querschnitt des Unterzugs.
 
     Ohne Knickfall: seine Grenzkraft kostet je kalten Lauf zwei Sekunden, und
     fast jeder Test hier rechnet kalt. Die Änderung, die ihn braucht, legt ihn
@@ -56,6 +55,15 @@ def _anders(wert):
     if isinstance(wert, list):
         return wert[1:] if wert else [1]
     return None if wert is not None else 1
+
+
+def bauteile(beschreibung: dict) -> int:
+    """
+    Wie viele Bauteile die Beschreibung hat -- jedes hat seinen Platz im
+    Speicher. Gezaehlt, nicht festgeschrieben: wer das Beispiel um eine App
+    erweitert, muss hier nichts nachziehen.
+    """
+    return len(Projekt.aus_dict(beschreibung).bauteile())
 
 
 def rechnen(beschreibung: dict, *, frisch: bool):
@@ -190,7 +198,7 @@ class TestWasUebernommenWird(unittest.TestCase):
         rechnen(beschreibung, frisch=True)
         dienst.SPEICHER.treffer = 0
         rechnen(beschreibung, frisch=False)
-        self.assertEqual(dienst.SPEICHER.treffer, 9)
+        self.assertEqual(dienst.SPEICHER.treffer, bauteile(beschreibung))
 
     def test_die_geaenderte_platte_wird_neu_gerechnet(self):
         beschreibung = projekt_mit_zwei_platten()
@@ -198,7 +206,7 @@ class TestWasUebernommenWird(unittest.TestCase):
         dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
         beschreibung["querschnitte"][0]["h"] = 340
         rechnen(beschreibung, frisch=False)
-        self.assertEqual(dienst.SPEICHER.treffer, 8)      # die anderen gelten noch
+        self.assertEqual(dienst.SPEICHER.treffer, bauteile(beschreibung) - 1)   # die anderen gelten noch
         self.assertEqual(dienst.SPEICHER.fehlgriffe, 1)
 
     def test_die_geaenderte_analyse_wird_neu_gerechnet(self):
@@ -207,11 +215,10 @@ class TestWasUebernommenWird(unittest.TestCase):
         dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
         beschreibung["querschnittsanalysen"][0]["schubwaende"][0]["dicke"] = 120.0
         rechnen(beschreibung, frisch=False)
-        # Platten, Fundament, Setzung, Pfahl, die Wand des Hauses und das
-        # Haus gelten noch.
-        self.assertEqual(dienst.SPEICHER.treffer, 7)
-        # Die Analyse -- und der Rahmen, der ihren Querschnitt nimmt.
+        # Die Analyse rechnet neu und der Rahmen, der ihren Querschnitt nimmt;
+        # die anderen gelten noch.
         self.assertEqual(dienst.SPEICHER.fehlgriffe, 2)
+        self.assertEqual(dienst.SPEICHER.treffer, bauteile(beschreibung) - 2)
 
     def test_ein_geaendertes_material_verwirft_alle_platten(self):
         """
@@ -226,27 +233,29 @@ class TestWasUebernommenWird(unittest.TestCase):
         beschreibung["materialien"][0]["name"] = "C25/30"
         rechnen(beschreibung, frisch=False)
         self.assertEqual(dienst.SPEICHER.treffer, 0)
-        self.assertEqual(dienst.SPEICHER.fehlgriffe, 9)
+        self.assertEqual(dienst.SPEICHER.fehlgriffe, bauteile(beschreibung))
 
     def test_mehr_bauteile_als_plaetze_werden_uebernommen(self):
         """
-        Neun Bauteile in einem Speicher mit vier Plätzen: die Rechnung stellt
-        ihn auf das Projekt ein, und das zweite Mal kommen alle neun aus ihm.
+        Mehr Bauteile als Plaetze -- ein Speicher mit vier: die Rechnung
+        stellt ihn auf das Projekt ein, und das zweite Mal kommen alle aus ihm.
         """
         beschreibung = projekt_mit_zwei_platten()
+        alle = bauteile(beschreibung)
+        self.assertGreater(alle, 4)
         with mock.patch.object(dienst, "SPEICHER", speicher.Ergebnisspeicher(plaetze=4)):
             rechnen(beschreibung, frisch=True)
             dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
             rechnen(beschreibung, frisch=False)
-            self.assertEqual((dienst.SPEICHER.treffer, dienst.SPEICHER.fehlgriffe), (9, 0))
+            self.assertEqual((dienst.SPEICHER.treffer, dienst.SPEICHER.fehlgriffe), (alle, 0))
 
     def test_eine_geloeschte_platte_raeumt_ihren_platz(self):
         beschreibung = projekt_mit_zwei_platten()
         rechnen(beschreibung, frisch=True)
-        self.assertEqual(dienst.SPEICHER.belegt, 9)
+        self.assertEqual(dienst.SPEICHER.belegt, bauteile(beschreibung))
         beschreibung["querschnitte"].pop()
         rechnen(beschreibung, frisch=False)
-        self.assertEqual(dienst.SPEICHER.belegt, 8)
+        self.assertEqual(dienst.SPEICHER.belegt, bauteile(beschreibung))
 
     def test_eine_rueckverfolgung_fuellt_den_speicher_nicht(self):
         """

@@ -72,14 +72,31 @@ class TestSinnbilder(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        """Die Zeichen aus sinnbilder.js und aus den Dateien der Apps daneben, sinnbilder_*.js."""
+        """
+        Die Zeichen, die die Seite kennt: die aus sinnbilder.js und aus den
+        Dateien der Apps, die es laedt und in seine Tafel nimmt -- nicht jede
+        sinnbilder_*.js im Ordner.
+        """
+        haupt = (JS / "sinnbilder.js").read_text(encoding="utf-8")
+        genommen = set(re.findall(r"Object\.entries\((\w+)\)", haupt))
+        cls.dateien = ["sinnbilder.js"] + [
+            datei for name, datei in re.findall(
+                r"^import \{ ZEICHEN as (\w+) \} from '\./(sinnbilder_\w+\.js)';$", haupt, flags=re.M)
+            if name in genommen]
         cls.namen = []
-        for pfad in sorted(JS.glob("sinnbilder*.js")):
-            quelltext = pfad.read_text(encoding="utf-8")
+        for datei in cls.dateien:
+            quelltext = (JS / datei).read_text(encoding="utf-8")
             tabelle = quelltext[quelltext.index("const ZEICHEN = {"):]
             tabelle = tabelle[:tabelle.index("\n};\n")]
             cls.namen += re.findall(r"^  '?([a-z0-9_-]+)'?: \{", tabelle, flags=re.M)
         cls.vorhanden = set(cls.namen)
+
+    def test_jede_datei_der_zeichen_laedt_die_seite(self):
+        """
+        Eine sinnbilder_*.js, die sinnbilder.js nicht laedt, kennt die Seite
+        nicht: wer ein Zeichen daraus nennt, bekaeme «kein Zeichen».
+        """
+        self.assertEqual(sorted(p.name for p in JS.glob("sinnbilder*.js")), sorted(self.dateien))
 
     def test_kein_zeichen_zweimal(self):
         """

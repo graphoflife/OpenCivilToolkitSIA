@@ -8,9 +8,9 @@ Gebaut sind sie nicht hier, sondern in den Projekten, aus denen sie kommen:
 dem Startbeispiel, dem Prüfprojekt (:mod:`.beispiele`) und den einfachen
 Beispielen (:mod:`.beispiele_einfach`). So rechnet ein Beispiel aus dem
 Startbeispiel oder dem Prüfprojekt in der Sandbox, was der Schnappschuss
-des Berichts prüft. Sagt eine Beschreibung, was aufgeht und was nicht, und
-ändert sich das im Schnappschuss, ist der Satz hier nachzuziehen; was die
-einfachen Beispiele versprechen, prüft ``test_beispielsammlung.py``.
+des Berichts prüft. Was ein Beispiel nicht aufgehen lässt und was grau
+bleibt, nennt es selbst (:class:`Beispiel`), und ``test_beispielsammlung.py``
+prüft es an der Rechnung.
 
 :func:`laden` legt ein Beispiel in die Sandbox seiner App. Was es braucht --
 den Querschnitt eines Riegels, den Kern eines Gebäudes --, kommt in die
@@ -41,13 +41,22 @@ EINFACH = lru_cache(maxsize=None)(einfache)
 
 @dataclass(frozen=True)
 class Beispiel:
-    """Ein Beispiel der Sandbox: wie es heisst, was es zeigt und woher es kommt."""
+    """
+    Ein Beispiel der Sandbox: wie es heisst, was es zeigt und woher es kommt
+    -- und was davon nicht aufgeht, je nach dem Namen seiner Nachweise. Das
+    prueft ``tests/test_beispielsammlung.py`` an der Rechnung: aendert sich
+    dort etwas, ist auch der Satz der Beschreibung nachzuziehen.
+    """
 
     titel: str
     quelle: Callable[[], Projekt]
     beschreibung: str
     name: str = ""
     """Wie der Eintrag in der Quelle heisst -- ohne Angabe wie das Beispiel."""
+    verfehlt: Tuple[str, ...] = ()
+    """Die Nachweise, die nicht aufgehen -- rot."""
+    grau: Tuple[str, ...] = ()
+    """Die Nachweise, die sich nicht fuehren lassen -- grau."""
 
 
 #: Je Liste einer App ihre Beispiele, das einfachste zuerst.
@@ -63,12 +72,16 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "Schaltern, Bügel als Querkraftbewehrung, Knicken einer Wand, die Durchbiegung im "
             "Feld und am Kragarm, Stahlspannungen häufig und quasi-ständig, dazu vier "
             "Spannung-Dehnung-Analysen. Nicht auf gehen die Zwängung aus Normalkraft, knapp, "
-            "und das spröde Versagen unter Zug: oben reicht ⌀12 dafür nicht."), name="Decke"),
+            "und das spröde Versagen unter Zug: oben reicht ⌀12 dafür nicht."), name="Decke",
+                 verfehlt=("Risse: Zwängung Normalkraft x – 3. Lage",
+                           "Sprödes Versagen unter Zug x – 3. Lage")),
         Beispiel("Streifen von 500 mm", PRUEF, (
             "Eine Platte als Streifen von 500 mm: M und N gelten je Streifen, V je Meter. Die "
             "Bewehrung in x liegt aussen, die Querkraft trägt ohne Bügel. Im Feld geht sie "
             "nicht auf, die Durchbiegung auch nicht, und unter Dauerlast fliesst der Stahl – so "
-            "sieht aus, was nicht erfüllt ist."), name="Dach"),
+            "sieht aus, was nicht erfüllt ist."), name="Dach",
+                 verfehlt=("Biegung und Normalkraft x – Feld",
+                           "Risse: Quasi-ständige Lastfälle x – Dauerlast", "Verformung x – Feld")),
         Beispiel("Rechenarten", PRUEF, (
             "Wie der Beton rechnet, je Nachweis gewählt: die Tragsicherheit präzise mit der "
             "Parabel und charakteristischen Werten, die Stahlspannungen einmal mit dem "
@@ -99,7 +112,8 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "Spannungsblock, jeder Gebrauchsnachweis bei erhöhter Anforderung und drei "
             "Spannung-Dehnung-Analysen. «Aus dem Balkensystem» nimmt die massgebenden Stellen "
             "eines Rahmens im Raum als weitere Lastfälle. Im Feld geht die Biegung nicht auf: "
-            "Querkraft und Torsion ziehen den Kasten längs."), name="Kastenträger"),
+            "Querkraft und Torsion ziehen den Kasten längs."), name="Kastenträger",
+                 verfehlt=("Biegung und Normalkraft – Feld",)),
         Beispiel("Stütze mit Knicken", PRUEF, (
             "Eine Stütze 400 × 400 mm, einachsig gerechnet, mit charakteristischen Werten: "
             "Druck und Zug, Knicken nach unten und zur Seite mit Kriechen, eine Analyse aus "
@@ -109,7 +123,8 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "eines ohne Verbund mit eingegebener Fläche und eigenen Faktoren der Vorspannung, "
             "zwei schlaffe mit Restfestigkeit. Am Auflager trägt das um 5° geneigte Glied die "
             "Querkraft mit, das um −4° geneigte wirkt ihr entgegen. Die Duktilität bleibt "
-            "grau: mit Spannstahl in der Zugzone gilt die Regel über x/d nicht.")),
+            "grau: mit Spannstahl in der Zugzone gilt die Regel über x/d nicht."),
+                 grau=("Duktilität – Zug unten",)),
         Beispiel("Stahlträger", PRUEF, (
             "Ein IPE 600 aus S355 nach SIA 263 in jeder Querschnittsklasse: im Feld plastisch "
             "und schief, mit einer Querkraft, die dem Steg Fläche nimmt; mit mehr Druck "
@@ -123,28 +138,41 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "Ein HEA 300 aus S460 unter einer Betonplatte 1500 × 120 mm, Beton auch zwischen "
             "den Flanschen, nach SIA 264. Im Feld plastisch und schief, an der Stütze mit "
             "gezogenem Betonstahl, dazu reiner Zug, reiner Druck und ein Druck über dem "
-            "Widerstand.")),
+            "Widerstand, der nicht aufgeht. Bei Druck mit Biegung liegt x_p/h über 0.4: dort "
+            "rechnet das Werkzeug den Biegewiderstand nicht, der Fall bleibt grau."),
+                 verfehlt=("Biegung und Normalkraft – Zu viel Druck",),
+                 grau=("Biegung und Normalkraft – Druck mit Biegung",)),
         Beispiel("Verbundträger mit Dübeln", PRUEF, (
             "Ein IPE 400 aus S355 unter einer Platte 2000 × 150 mm, verbunden mit "
             "Kopfbolzendübeln: im Feld teilverdübelt, mit zu wenig Dübeln nicht erfüllt, an der "
             "Stütze voll verdübelt. Dazu der Schubfluss in zwei Schnitten – längs der Oberkante "
-            "des Profils ist er die Kraft, die die Dübel je Meter tragen.")),
+            "des Profils ist er die Kraft, die die Dübel je Meter tragen. Grau bleiben zwei "
+            "Fälle, denen die Zahl der Dübel oder L_e fehlt, und der Nachweis als "
+            "Verbundstütze: einen Träger unter einer Platte rechnet das Werkzeug nicht als "
+            "Stütze."),
+                 verfehlt=("Verdübelung – Feld, zu wenig Dübel",),
+                 grau=("Verdübelung – Ohne Zahl", "Verdübelung – Ohne L_e",
+                       "Verbundstütze – Als Stütze")),
         Beispiel("Verbundstütze", PRUEF, (
             "Ein HEB 300 aus S355, ganz einbetoniert in 500 × 500 mm, mit vier ⌀20 in den Ecken: "
             "Knicken einachsig, zweiachsig und zentrisch, um y gehalten – und Fälle, die grau "
-            "bleiben, weil die Stütze zu schlank ist, oder die ausknicken.")),
+            "bleiben, weil die Stütze zu schlank ist, oder die ausknicken."),
+                 verfehlt=("Verbundstütze – Knickt aus",),
+                 grau=("Verbundstütze – Knicklänge zu lang", "Verbundstütze – Zu schlank")),
         Beispiel("Gefülltes Rohr", PRUEF, (
             "Ein Rundrohr 219.1 × 8 aus S355, gefüllt mit Beton und vier ⌀16: im Rohr zählt der "
             "Beton ganz, nicht nur zu 85 %. Knicken unter Druck und Biegung.")),
         Beispiel("Blechverbunddecke", PRUEF, (
             "Eine Decke auf einem Profilblech SE 350 G unter 140 mm Beton, das Endfeld einer "
             "durchlaufenden Decke: im Feld Biegung, Querkraft und Längsschub. An der Stütze "
-            "trägt ohne Betonstahl nichts den Zug.")),
+            "trägt ohne Betonstahl nichts den Zug."),
+                 verfehlt=("Biegung und Normalkraft – Stütze ohne Bewehrung",)),
         Beispiel("Hinterschnittene Blechdecke", PRUEF, (
             "Eine Decke von 200 mm auf hinterschnittenen Rippen, oben ⌀10 alle 150 mm, ein "
             "Innenfeld unter zwei Einzellasten. An der Stütze trägt der Betonstahl; ein Fall "
             "mit Biegung um z zeigt, dass die Decke nur in einer Richtung trägt. Die Querkraft "
-            "bleibt grau: so hohe Rippen rechnet das Werkzeug dafür noch nicht.")),
+            "bleibt grau: so hohe Rippen rechnet das Werkzeug dafür noch nicht."),
+                 grau=("Querkraft – Stütze", "Querkraft – Feld")),
     ),
     "balkensysteme": (
         Beispiel("Durchlaufträger", EINFACH, (
@@ -221,11 +249,15 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "Eine lange Ovalstütze 1200 × 300 mm in einer Bodenplatte von 400 mm, Stufe 3 mit "
             "Momenten von Hand und eine Aussparung neben der Ecke.")),
         Beispiel("Wandende", PRUEF, (
-            "Das Ende einer Wand von 250 mm: Stufe 2 rechnet hier wie Stufe 1, und einen "
-            "Vorschlag für die Bewehrung gibt es noch nicht.")),
+            "Das Ende einer Wand von 250 mm: ohne Durchstanzbewehrung geht es "
+            "nicht auf. Stufe 2 rechnet hier wie Stufe 1, und einen Vorschlag für die "
+            "Bewehrung gibt es noch nicht."),
+                 verfehlt=("Durchstanzen – ohne Durchstanzbewehrung",)),
         Beispiel("Wandecke", PRUEF, (
-            "Die Ecke zweier Wände von 250 mm: Stufe 2 rechnet hier wie Stufe 1, und einen "
-            "Vorschlag für die Bewehrung gibt es noch nicht.")),
+            "Die Ecke zweier Wände von 250 mm: ohne Durchstanzbewehrung geht es "
+            "nicht auf. Stufe 2 rechnet hier wie Stufe 1, und einen Vorschlag für die "
+            "Bewehrung gibt es noch nicht."),
+                 verfehlt=("Durchstanzen – ohne Durchstanzbewehrung",)),
     ),
     "fachwerkmodelle": (
         Beispiel("Wandscheibe mit Türe", PRUEF, (
@@ -247,7 +279,9 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "über ihnen ein Betonsturz und ein vorfabrizierter. Die Decke liegt 20 mm ausmittig "
             "auf; Wind in der Ebene und quer, Erdbeben quer zur Wand. Sie trennt zwei "
             "Brandabschnitte mit REI 60. Im Erdbeben ist die Normalkraft in zwei Pfeilern "
-            "etwas zu hoch."), name="Wand aus Kalksandstein"),
+            "etwas zu hoch."), name="Wand aus Kalksandstein",
+                 verfehlt=("Normalkraftniveau – P2 – GZT Erdbeben",
+                           "Normalkraftniveau – P3 – GZT Erdbeben")),
         Beispiel("Pfeiler", PRUEF, (
             "Ein Pfeiler 1.5 × 2.6 m, 150 mm, am Kopf eingespannt und am Fuss gelenkig, 15 mm "
             "neben der Mitte."), name="Pfeiler aus Kalksandstein"),
@@ -258,7 +292,8 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "Eine Kellerwand 2 × 2.6 m, 150 mm: die Decke liegt 45 mm neben der Mitte, und der "
             "Hang schiebt das Haus ständig in ihrer Ebene, mit hoher Anforderung an die "
             "Verformung. Der Schub am Fuss geht nicht auf, und im Gebrauch reisst sie etwas zu "
-            "weit auf.")),
+            "weit auf."),
+                 verfehlt=("Schub – P1 – GZT", "Rissbreite – P1 – GZG quasi-ständig")),
     ),
     "grundbrueche": (
         Beispiel("Einzelfundament", START, (
@@ -267,19 +302,25 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel("Am Hang", PRUEF, (
             "Drainiert mit Kohäsion, geneigter Sohle, geneigtem Gelände, einer Auflast und dem "
             "Wasser im Gleitkörper. Die steile Kombination ist so schräg, dass ein Faktor der "
-            "Lastneigung unter null fiele."), name="Hang"),
+            "Lastneigung unter null fiele: dort gehen Grundbruch und Gleiten nicht auf."),
+                 name="Hang",
+                 verfehlt=("Grundbruch – Steil", "Gleiten – Steil")),
         Beispiel("Wasser über der Sohle", PRUEF, (
             "Ein Fundament 1.5 × 1.5 m, das Grundwasser über der Sohle: unter Wasser wiegt der "
-            "Boden weniger, und der Grundbruch geht nicht auf."), name="Ufer"),
+            "Boden weniger, und der Grundbruch geht nicht auf."), name="Ufer",
+                 verfehlt=("Grundbruch – Tragsicherheit",)),
         Beispiel("Langer Streifen", PRUEF, (
             "Ein Streifen 2 × 20 m, das Grundwasser auf der Höhe der Sohle."), name="Kai"),
         Beispiel("Undrainiert", PRUEF, (
             "Undrainierter Ton mit geneigter Sohle und geneigtem Gelände. Eine Kombination ist "
             "so schräg, dass es keinen Grundbruchwiderstand gibt – grau –, und das Gleiten geht "
-            "nicht auf."), name="Seeton"),
+            "nicht auf."), name="Seeton",
+                 verfehlt=("Gleiten – Zu schräg",),
+                 grau=("Grundbruch – Zu schräg",)),
         Beispiel("Tief eingebunden", PRUEF, (
             "Undrainierter Ton, ein Fundament 1.2 × 1.2 m, 2 m tief eingebunden. Der Grundbruch "
-            "geht nicht auf."), name="Schacht"),
+            "geht nicht auf."), name="Schacht",
+                 verfehlt=("Grundbruch – Tragsicherheit",)),
     ),
     "setzungen": (
         Beispiel("Einzelfundament", START, (
@@ -289,7 +330,8 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel("Starres Bauwerk", PRUEF, (
             "Das Beispiel der Tabelle 8.4 aus dem Buch von Lang, Huder, Amann und Puzrin: ein "
             "starres Bauwerk 15 × 8 m auf Kiessand über Ton. Mit 20 mm zulässiger Setzung geht "
-            "es knapp nicht auf."), name="Bauwerk"),
+            "es knapp nicht auf."), name="Bauwerk",
+                 verfehlt=("Setzung – starr, Punkt K",)),
         Beispiel("Damm", PRUEF, (
             "Ein schlaffer Damm 6 × 40 m auf Auffüllung, Seeton und Ton, mit Wiederbelastung.")),
     ),
@@ -303,7 +345,8 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "drehbaren Kopf quer und mit einem Moment belastet."), name="Kies, örtlich"),
         Beispiel("Im Ton", PRUEF, (
             "Ein Bohrpfahl ⌀1200 im Ton, undrainiert an Mantel und Fuss, der Kopf eingespannt. "
-            "Auf Druck geht er nicht auf."), name="Ton, undrainiert"),
+            "Auf Druck geht er nicht auf."), name="Ton, undrainiert",
+                 verfehlt=("Äusserer Pfahlwiderstand – Druck",)),
         Beispiel("Mikropfahl aus einem Versuch", PRUEF, (
             "Ein Mikropfahl mit Rohr, sein Widerstand aus einem statischen Versuch: ohne "
             "Schichten und darum ohne Steifigkeit, mit Abrostung und η_i über dem Regelwert."),
@@ -311,7 +354,8 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel("Mikropfahl mit Vollstab", PRUEF, (
             "Ein Mikropfahl mit Vollstab, die Mantelreibung aus dem geotechnischen Bericht, der "
             "Spitzendruck eingegeben. Schon leicht quer belastet trägt er nicht: ein gezogener "
-            "Stab hält quer wenig."), name="Mikropfahl, Stab"),
+            "Stab hält quer wenig."), name="Mikropfahl, Stab",
+                 verfehlt=("Äusserer Pfahlwiderstand quer – Zug", "Bettungskraft am Pfahl – Zug")),
     ),
     "boeschungen": (
         Beispiel("Hang", PRUEF, (
@@ -333,7 +377,8 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
         Beispiel("Unendlich lange Böschung", PRUEF, (
             "Die unendlich lange Böschung aus Kap. 9.1.8 des Buchs: das Wasser strömt "
             "hangparallel bis zur Oberfläche, und mit Bemessungswerten geht sie nicht auf."),
-                 name="Hang ohne Ende"),
+                 name="Hang ohne Ende",
+                 verfehlt=("Geländebruch – Hang",)),
         Beispiel("Unendlich lang im Erdbeben", PRUEF, (
             "Eine unendlich lange Böschung im Erdbeben, das Wasser hangparallel 1.5 m unter "
             "dem Gelände."), name="Hang ohne Ende im Erdbeben"),
@@ -345,12 +390,16 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
             "trägt jede ihren Anteil. Grund- und Aufriss sind regelmässig – erfüllt.")),
         Beispiel("Schwingzeit von Hand", PRUEF, (
             "T₁ von Hand und ohne Kern: die Kräfte je Geschoss bleiben ohne Verteilung auf "
-            "Wände. Der Grundriss ist nicht regelmässig und das Dach schwerer als das "
-            "Erdgeschoss – das Verfahren gilt hier nicht."), name="Lager, von Hand"),
+            "Wände. In y ist T₁ länger als 4·T_C, der Grundriss ist nicht regelmässig und das "
+            "Dach schwerer als das Erdgeschoss – das Verfahren gilt hier nicht."),
+                 name="Lager, von Hand",
+                 verfehlt=("Ersatzkraftverfahren – Richtung y",),
+                 grau=("Ersatzkraftverfahren – Regelmässigkeit",)),
         Beispiel("Turm", EINFACH, (
             "Acht Geschosse auf einem Kern aus einer Winkelwand, deren y und z keine "
             "Hauptachsen sind – ein grauer Hinweis sagt es. In y schwingt der Turm so langsam, "
-            "dass das Ersatzkraftverfahren nicht mehr gilt.")),
+            "dass das Ersatzkraftverfahren nicht mehr gilt."),
+                 verfehlt=("Ersatzkraftverfahren – Richtung y",)),
         Beispiel("Kern ohne Querschnitt", PRUEF, (
             "Ein Gebäude, dessen Dach noch keinen Kern hat: statt zu rechnen sagt es, was "
             "fehlt.")),

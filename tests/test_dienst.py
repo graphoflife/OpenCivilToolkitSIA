@@ -21,17 +21,17 @@ class TestDienst(unittest.TestCase):
         antwort = dienst.bearbeite("rechnen", self.rumpf())
         self.assertEqual(antwort.status, 200)
         self.assertTrue(antwort.daten["vollstaendig"])
-        # Nur die gefuehrten Nachweise -- die stillen stehen als Hinweis unter
-        # der Zusammenfassung, nicht in dieser Liste.
-        # 3 M-N-Fälle der Platte in x und ihre Verformung im Feld, dazu
-        # Biegung und Querkraft mit Torsion des Unterzugs, Grundbruch und
-        # Gleiten des Fundaments, seine Setzung, der äussere und innere
-        # Widerstand des Pfahls, quer sein äusserer Widerstand, die
-        # Bettungskraft, Biegung und Querkraft im Pfahl, beim Wohnhaus je
-        # Richtung die Grenze der Grundschwingzeit, und die konstruktiven
-        # Regeln der Platte als ihr ungünstigster Fall; mehr ist im Beispiel
-        # nicht eingeschaltet.
-        self.assertEqual(len(antwort.daten["urteile"]), 18)
+        # Die gefuehrten Nachweise des Kerns, jeder einmal -- die stillen
+        # stehen als Hinweis unter der Zusammenfassung, nicht in dieser
+        # Liste. Das Beispiel hat beide.
+        aufbau = Projekt.beispiel().aufbauen()
+        loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele())
+        self.assertLess(len(loesung.gefuehrte_urteile), len(loesung.urteile))
+        self.assertEqual(
+            sorted(tuple(map(str, (u["raum"], u["art"], u["fall"], u["name"])))
+                   for u in antwort.daten["urteile"]),
+            sorted(tuple(map(str, (u.raum, u.art, u.fall, u.name)))
+                   for u in loesung.gefuehrte_urteile))
         self.assertTrue(antwort.daten["alle_nachweise_erfuellt"])
 
     def test_rechnen_mit_einzelziel(self):
