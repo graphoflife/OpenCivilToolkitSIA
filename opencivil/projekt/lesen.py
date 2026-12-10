@@ -375,7 +375,7 @@ def dateiform(cls: type, vor: str = "") -> Dict[str, Dict[str, Any]]:
     form: Dict[str, Dict[str, Any]] = {}
     for f in dataclasses.fields(cls):
         pfad = vor + f.name
-        form[pfad] = angabe = _form(typen[f.name], f)
+        form[pfad] = angabe = _ohne_katalog(_feldtyp(typen[f.name], f))
         b = bereiche.get(f.name)
         if b is not None and b.einheit is not None and b.einheit.name not in ("", "-"):
             angabe["einheit"] = b.einheit.name
@@ -394,18 +394,16 @@ def dateiform(cls: type, vor: str = "") -> Dict[str, Dict[str, Any]]:
     return form
 
 
-def _form(typ: Any, f: dataclasses.Field) -> Dict[str, Any]:
-    """Die Art eines Feldes fuer :func:`dateiform` -- wie bei :func:`feldtypen`, ohne Klassen und Stoffe."""
-    art, innen = _art(typ)
-    if art == "optional":
-        return {**_form(innen, f), "leer": True}
-    if art in ("liste", "zuordnung"):
-        return {"art": art, "von": _form(innen, f)}
-    if art == "eintrag":
-        return {"art": "eintrag"}
-    if _ist_wahl(innen):
-        return {"art": "wahl", "wahl": [m.value for m in f.metadata.get("wahl") or innen]}
-    return {"art": _BLAETTER.get(innen, "wert")}
+#: Was :func:`feldtypen` mehr sagt als :func:`dateiform`: wie eine Klasse im
+#: Katalog heisst und welche Arten von Material ein Feld nimmt. Beides aendert
+#: nicht, was in einer Datei steht.
+_NUR_IM_KATALOG = ("klasse", "stoffe")
+
+
+def _ohne_katalog(angabe: Dict[str, Any]) -> Dict[str, Any]:
+    """Eine Angabe von ``_feldtyp`` ohne :data:`_NUR_IM_KATALOG`, auch in dem, was darin steht."""
+    return {k: _ohne_katalog(v) if k == "von" else v
+            for k, v in angabe.items() if k not in _NUR_IM_KATALOG}
 
 
 @functools.lru_cache(maxsize=None)

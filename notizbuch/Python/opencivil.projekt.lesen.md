@@ -1,5 +1,5 @@
 ---
-erzeugt: 5c6e10f6abe2
+erzeugt: b23227634d0a
 art: modul
 tags: [modul]
 ---
@@ -299,13 +299,13 @@ Fuer die Datenfassungen ([[opencivil.projekt.datenfassung|datenfassung]]): nicht
 dazu gehoeren Beschriftungen, Grenzen und die Vorgaben der Felder – sie
 aendern nicht, was in einer Datei steht, die jedes Feld ausschreibt.
 
-### _form
+### _ohne_katalog
 
 ```python
-def _form(typ: Any, f: dataclasses.Field) -> Dict[str, Any]
+def _ohne_katalog(angabe: Dict[str, Any]) -> Dict[str, Any]
 ```
 
-Die Art eines Feldes fuer [[opencivil.projekt.lesen#dateiform|dateiform]] – wie bei [[opencivil.projekt.lesen#feldtypen|feldtypen]], ohne Klassen und Stoffe.
+Eine Angabe von `_feldtyp` ohne [[opencivil.projekt.lesen#Konstanten|_NUR_IM_KATALOG]], auch in dem, was darin steht.
 
 ### _bereiche
 
@@ -600,6 +600,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 
 - `_BLAETTER = {bool: 'ja/nein', int: 'ganz', float: 'zahl', str: 'text'}` – Wie ein Blatt in [[opencivil.projekt.lesen#feldtypen|feldtypen]] heisst, nach seinem Typ.
 - `_WEG = {'optional': '', 'liste': '[]', 'zuordnung': '{}'}` – Wie ein Pfad in [[opencivil.projekt.lesen#dateiform|dateiform]] durch eine Liste und eine Zuordnung geht.
+- `_NUR_IM_KATALOG = ('klasse', 'stoffe')` – Was [[opencivil.projekt.lesen#feldtypen|feldtypen]] mehr sagt als [[opencivil.projekt.lesen#dateiform|dateiform]]: wie eine Klasse im Katalog heisst und welche Arten von Material ein Feld nimmt. Beides aendert nicht, was in einer Datei steht.
 - `_KEINE = object()` – Ein Feld ohne Vorgabe.
 
 ## Braucht

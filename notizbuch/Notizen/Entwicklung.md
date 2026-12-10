@@ -233,6 +233,15 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Die Anfrage «bericht» bleibt: über sie holt der Zugang für Claude den
     Bericht. Ebenso `ergebnis.latex(…, pdf=True)` in Python, das selbst
     übersetzt.
+- **2.3 Die Form einer Datei folgt aus den Feldtypen.**
+  - Vorher beschrieben zwei Funktionen im Leser die Art eines Feldes, fast
+    Zeile für Zeile gleich: `_feldtyp` für den Zugang für Claude, `_form`
+    für die Datenfassungen. Eine neue Art von Feld hätte man an beiden
+    Stellen nachtragen müssen.
+  - Jetzt ist die Form einer Datei die Art des Feldes ohne das, was nur
+    der Katalog braucht (`_NUR_IM_KATALOG`: der Name einer Klasse und die
+    Arten von Material). Geprüft über alle 116 Klassen von Einträgen: die
+    Form bleibt Zeichen für Zeichen gleich.
 
 ---
 
