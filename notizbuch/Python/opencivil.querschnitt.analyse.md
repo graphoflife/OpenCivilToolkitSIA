@@ -1,5 +1,5 @@
 ---
-erzeugt: 64b0af915ad8
+erzeugt: 5a8170b3aa1b
 art: modul
 tags: [modul]
 ---
@@ -527,6 +527,7 @@ Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 
 ## Gebraucht von
 
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]
 - [[opencivil.nachweis.qa_holz]]

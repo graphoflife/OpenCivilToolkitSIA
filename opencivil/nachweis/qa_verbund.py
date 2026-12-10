@@ -40,19 +40,19 @@ Analyse.
 
 from __future__ import annotations
 
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import List, Mapping, Optional, Sequence, Tuple
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
+from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import M, Groesse
-from opencivil.core.latex import als_text
 from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Ausgang, Nachweis, NachweisUrteil,
-    Vergleich, grad_def,
+    NICHT_FUEHRBAR, UNBESCHRAENKT, Ausgang, Fallausgang, NachweisUrteil, Vergleich,
+    grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import Wert
+from opencivil.nachweis.lastfallnachweis import Lastfallnachweis, ansatz_erfuellungsgrad, schluss
 from opencivil.nachweis.qa_stahl import (
-    JENSEITS, StahlQuerkraftQA, einwirkung, minderung, probe, querkraefte,
+    JENSEITS, StahlQuerkraftQA, biegung_belastet, einwirkung, minderung, probe, querkraefte,
 )
 from opencivil.nachweis.qa_verbund_kennzahlen import REFERENZ_14, REFERENZ_ZUG, KennzahlenVerbundQA
 from opencivil.nachweis.qa_verbund_werte import (
@@ -60,7 +60,6 @@ from opencivil.nachweis.qa_verbund_werte import (
 )
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
 from opencivil.querschnitt.plastisch import Starrplastisch
-from opencivil.stahlbau import widerstand as wd
 from opencivil.verbund import duebel as vd
 from opencivil.verbund import widerstand as vw
 
@@ -110,63 +109,55 @@ def _bezuege(analyse: Querschnittsanalyse,
             + [Eingabebezug(k, kennzahlen.d[k].id) for k in lesen])
 
 
-class VerbundBiegungQA(Nachweis):
+class VerbundBiegungQA(Lastfallnachweis):
     """Biegung und Normalkraft eines Verbundquerschnitts, je Lastfall -- siehe Dateikopf."""
 
     THEMA = "Verbundquerschnitt"
     LANGNAME = "Biegung und Normalkraft"
     ART = "M-N"
+    KURZ = "verbund"
 
     def __init__(self, analyse: Querschnittsanalyse, lastfaelle: Sequence[Lastfall],
                  kennzahlen: KennzahlenVerbundQA,
                  abschnitte: Optional[Mapping[str, vd.Abschnitt]] = None) -> None:
-        self.analyse = analyse
-        self.lastfaelle = list(lastfaelle)
+        lastfaelle = list(lastfaelle)
         self.kennzahlen = kennzahlen
         self.verbund = kennzahlen.verbund
         self.duebel = kennzahlen.duebel
         self.abschnitte = dict(abschnitte or {})
         """Je Lastfall, was er ueber die Duebel weiss -- mit seinem Namen."""
 
-        basis = f"{analyse.id}.nachweis.verbund"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Biegung und Normalkraft – {f.name}",
-                             vw.REFERENZ_PLASTISCH)
-            for f in self.lastfaelle}
-        self.d_duebel: Dict[str, WertDef] = {} if self.duebel is None else {
-            f.name: grad_def(f"{basis}.{f.kennung}.verduebelung",
-                             rf"\alpha_{{eff,\eta,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Verdübelung – {f.name}", vd.REFERENZ_GRAD)
-            for f in self.lastfaelle}
-        super().__init__(basis, ausgaben=[*self.d_ausnutzung.values(), *self.d_duebel.values()],
-                         bezuege=_bezuege(analyse, kennzahlen),
-                         titel=f"Biegung und Normalkraft – {analyse.name}",
-                         referenz="SIA 264:2014, 5.1.2; 6.1.1", abschnitt=analyse.abschnitt)
+        self.d_duebel = {} if self.duebel is None else grade_je_fall(
+            self.kennung(analyse), lastfaelle, r"eff,\eta", "Erfüllungsgrad Verdübelung",
+            vd.REFERENZ_GRAD, endung="verduebelung")
+        super().__init__(analyse, lastfaelle, bezuege=_bezuege(analyse, kennzahlen),
+                         referenz="SIA 264:2014, 5.1.2; 6.1.1",
+                         gradreferenz=vw.REFERENZ_PLASTISCH, weitere=self.d_duebel.values())
 
     def _abschnitt(self, fall: Lastfall) -> vd.Abschnitt:
         return self.abschnitte.get(fall.name, vd.Abschnitt())
 
+    def belastet(self, fall: Lastfall) -> bool:
+        return biegung_belastet(self.analyse.biegung, fall)
+
+    def einwirkung(self, p: Protokoll, fall: Lastfall) -> None:
+        einwirkung(p, self.analyse, fall, torsion=OHNE_TORSION)
+
     # -- Pruefen ----------------------------------------------------------------
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel(self.LANGNAME)
+        p.titel(self.langname)
         werte = Verbundwerte(self.verbund, e, self.analyse.wahl)
         bezug = (e.g("y_S").si * 1e3, e.g("z_S").si * 1e3)
         self._ansatz(p, werte)
-        urteile: List[NachweisUrteil] = []
-        for fall in self.lastfaelle:
-            urteile += self._ein_fall(p, e, werte, bezug, fall)
-        return Ausfuehrung({}, urteile)
+        return self.je_fall(p, lambda fall, zwischen: self._ein_fall(
+            p, e, werte, zwischen, bezug, fall))
 
     def _rechnen(self, e: Eingaben, werte: Verbundwerte, bezug: Tuple[float, float],
-                 fall: Lastfall) -> Optional[vw.Fall]:
-        """Der Lastfall am Querschnitt -- ``None`` ohne Normalkraft und Moment."""
+                 fall: Lastfall) -> vw.Fall:
+        """Ein belasteter Lastfall am Querschnitt."""
         biegung = self.analyse.biegung
         M_y, M_z = biegung.wirkt(fall.M_y, fall.M_z)
-        if fall.N == 0.0 and biegung.betrag(M_y, M_z) * 1e3 <= wd.KEIN_MOMENT:
-            return None
         kraefte = querkraefte(e, self.verbund.stahl, self.kennzahlen, self.analyse, fall)
         anzahl = self._abschnitt(fall).anzahl
         duebel = (anzahl * e.g("P_Rd").si if self.duebel is not None and anzahl is not None
@@ -189,55 +180,43 @@ class VerbundBiegungQA(Nachweis):
         p.annahme("Die Klasse an der plastischen Nulllinie des Lastfalls – nach Vorgabe, nicht "
                   "nachgeschlagen: die Norm sagt nicht, bei welcher Laststufe α gilt.")
         p.text(werte.kurz())
-        p.ansatz(r"\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}",
-                 titel="Erfüllungsgrad bei fester Normalkraft und fester Richtung")
+        ansatz_erfuellungsgrad(p)
 
-    def _ein_fall(self, p: Protokoll, e: Eingaben, werte: Verbundwerte,
-                  bezug: Tuple[float, float], fall: Lastfall) -> List[NachweisUrteil]:
+    def _ein_fall(self, p: Protokoll, e: Eingaben, werte: Verbundwerte, zwischen: Zwischenwerte,
+                  bezug: Tuple[float, float], fall: Lastfall) -> Fallausgang:
         x = self._rechnen(e, werte, bezug, fall)
-        zwischen = Zwischenwerte(f"{self.id}.{fall.kennung}")
-        d_grad = self.d_ausnutzung[fall.name]
-        p.titel(fall.name, ebene=3)
-        einwirkung(p, self.analyse, fall, torsion=OHNE_TORSION)
-        if x is None:
-            p.text(OHNE_EINWIRKUNG)
-            return [self.urteil(d_grad, fall.name, UNBESCHRAENKT, OHNE_EINWIRKUNG)]
         minderung(p, zwischen, x.querkraefte, x.abgemindert, self.verbund.stahl,
                   referenz=vw.REFERENZ_QUERKRAFT)
         N_Ed = zwischen.kraft("N_Ed", "N_{Ed}", fall.N)
         if x.alpha_N is not None:
             p.text(JENSEITS)
-            return [self._normalkraft(p, zwischen, x, N_Ed, d_grad, fall,
-                                      "N_Ed jenseits der reinen Normalkraft.")]
+            return self._normalkraft(p, zwischen, x, N_Ed, "N_Ed jenseits der reinen Normalkraft.")
         _, wer = klassen(p, x.zustaende, x.freie, "Bleche im Lastfall, mit Teilverdübelung"
                          if x.teil is not None else "Bleche im Lastfall")
         if x.grund:
-            p.hinweis(x.grund)
-            return [self.urteil(d_grad, fall.name, NICHT_FUEHRBAR, x.grund)]
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=x.grund)
         p.wert(zwischen.zahl("klasse", r"\mathrm{QK}", float(x.klasse), stellen=0),
                titel=f"Querschnittsklasse – massgebend {wer}" if wer else "Querschnittsklasse",
                referenz=vw.REFERENZ_KLASSE)
         if x.ohne_moment:
             if self.duebel is not None:
                 p.text(OHNE_MOMENT)
-            return [self._normalkraft(p, zwischen, x, N_Ed, d_grad, fall, "Reine Normalkraft.")]
-        return self._plastisch(p, e, werte, zwischen, x, bezug, d_grad, fall)
+            return self._normalkraft(p, zwischen, x, N_Ed, "Reine Normalkraft.")
+        return self._plastisch(p, e, werte, zwischen, x, bezug, fall)
 
     def _normalkraft(self, p: Protokoll, zwischen: Zwischenwerte, x: vw.Fall, N_Ed: Wert,
-                     d_grad: WertDef, fall: Lastfall, text: str) -> NachweisUrteil:
+                     text: str) -> Fallausgang:
         """Ohne Moment, oder wo die Normalkraft allein nicht traegt: ``N_Ed`` gegen ``N_pl,Rd``."""
         zug = x.N > 0.0
         N_Rd = zwischen.kraft("N_Rd", "N_{pl,Rd}^{+}" if zug else "N_{pl,Rd}^{-}",
                               x.starr.zugkraft if zug else -x.starr.druckkraft)
         p.wert(N_Rd, titel=f"{'Zug' if zug else 'Druck'}widerstand, Σ f A je Werkstoff",
                referenz=REFERENZ_ZUG if zug else REFERENZ_14)
-        v = Vergleich(N_Ed, N_Rd)
-        v.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, v, text)
+        return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd), begruendung=text)
 
     def _plastisch(self, p: Protokoll, e: Eingaben, werte: Verbundwerte,
                    zwischen: Zwischenwerte, x: vw.Fall, bezug: Tuple[float, float],
-                   d_grad: WertDef, fall: Lastfall) -> List[NachweisUrteil]:
+                   fall: Lastfall) -> Fallausgang:
         M_Ed = zwischen.moment("M_Ed", "M_{Ed}", x.moment / 1e3)
         pl = x.plastisch
         # Mit Duebeln je Seite der Fuge: was in der Kammer liegt, steht fuer sich.
@@ -250,10 +229,10 @@ class VerbundBiegungQA(Nachweis):
                      titel="Kräfte im plastischen Zustand – je Teil und Zone"
                            + (", volle Verdübelung" if self.duebel is not None else ""),
                      referenz=vw.REFERENZ_PLASTISCH, symbol=r"M_{pl,Rd}")
-        weitere: List[NachweisUrteil] = []
+        weitere: Tuple[NachweisUrteil, ...] = ()
         if teile is not None:
             urteil, M_teil = self._verduebelung(p, e, werte, zwischen, x, bezug, fall, teile)
-            weitere.append(urteil)
+            weitere = (urteil,)
             if M_teil is not None:
                 M_Rd = M_teil
         b = beta(p, zwischen, x.beta) if x.beta is not None else None
@@ -263,12 +242,11 @@ class VerbundBiegungQA(Nachweis):
             p.formel(M_Rd, r"@beta \cdot @M", {"beta": b, "M": M_pl},
                      titel="Plastischer Momentenwiderstand, mit β gemindert",
                      referenz=vw.REFERENZ_BETA, name=MIT_BETA)
-        v = Vergleich(M_Ed, M_Rd)
-        v.zeile(p, d_grad)
         wie = "Teilverdübelt" if x.teil is not None else "Plastisch"
-        return [self.urteil(d_grad, fall.name, v,
-                            f"{wie}, Klasse {klasse_text(x.klasse)}, bei N_Ed = "
-                            f"{x.N / 1e3:.1f} kN."), *weitere]
+        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
+                           begruendung=f"{wie}, Klasse {klasse_text(x.klasse)}, bei N_Ed = "
+                                       f"{x.N / 1e3:.1f} kN.",
+                           weitere=weitere)
 
     # -- Verduebelung -------------------------------------------------------------
 
@@ -285,6 +263,8 @@ class VerbundBiegungQA(Nachweis):
         anzahl = self._abschnitt(fall).anzahl
 
         def urteil(ausgang: Ausgang, text: str) -> NachweisUrteil:
+            """Die letzte Zeile der Verduebelung in die Herleitung -- und ihr Urteil."""
+            schluss(p, d_grad, Fallausgang(ausgang=ausgang, begruendung=text))
             return self.urteil(d_grad, fall.name, ausgang, text, art="Dübel",
                                langname="Verdübelung")
 
@@ -298,13 +278,10 @@ class VerbundBiegungQA(Nachweis):
                        "zusammen " + ("gedrückt" if gedrueckt else "gezogen"),
                  name="Kraft im Beton bei voller Verdübelung")
         if anzahl is None:
-            p.hinweis(OHNE_ANZAHL)
             return urteil(NICHT_FUEHRBAR, OHNE_ANZAHL), None
         if x.N_c == 0.0:
-            text = ("Ausserhalb der Profile tragen Beton und Betonstahl nichts: die Dübel "
-                    "bleiben ohne Längsschub.")
-            p.text(text)
-            return urteil(UNBESCHRAENKT, text), None
+            return urteil(UNBESCHRAENKT, "Ausserhalb der Profile tragen Beton und Betonstahl "
+                                         "nichts: die Dübel bleiben ohne Längsschub."), None
         P_Rd = e["P_Rd"]
         N = zwischen.zahl("N", "N", float(anzahl),
                           "Dübel zwischen dem Schnitt und dem Momentennullpunkt", stellen=0)
@@ -318,16 +295,12 @@ class VerbundBiegungQA(Nachweis):
         p.formel(eta, r"\frac{@N}{@N_f}", {"N": N, "N_f": N_f}, titel="Verdübelungsgrad",
                  referenz=vd.REFERENZ_GRAD, name="Verdübelungsgrad")
         verlangt = self._verlangt(p, werte, zwischen, x, self._abschnitt(fall))
-        if verlangt is None:
-            ausgang: Ausgang = NICHT_FUEHRBAR
-            text = OHNE_L_E
-        else:
-            ausgang = Vergleich(verlangt, eta)
-            ausgang.zeile(p, d_grad)
-            text = f"η = {eta.groesse.si:.2f}, verlangt {verlangt.groesse.si:.2f}."
+        u = (urteil(NICHT_FUEHRBAR, OHNE_L_E) if verlangt is None else
+             urteil(Vergleich(verlangt, eta),
+                    f"η = {eta.groesse.si:.2f}, verlangt {verlangt.groesse.si:.2f}."))
         if x.teil is None:
-            return urteil(ausgang, text), None
-        return urteil(ausgang, text), self._teilverduebelt(p, x, bezug, fall, N, P_Rd, teile)
+            return u, None
+        return u, self._teilverduebelt(p, x, bezug, fall, N, P_Rd, teile)
 
     def _verlangt(self, p: Protokoll, werte: Verbundwerte, zwischen: Zwischenwerte,
                   x: vw.Fall, abschnitt: vd.Abschnitt) -> Optional[Wert]:
@@ -339,7 +312,6 @@ class VerbundBiegungQA(Nachweis):
             p.wert(eins, titel="Volle Verdübelung verlangt", referenz=vd.REFERENZ_VOLL)
             return eins
         if abschnitt.L_e is None:
-            p.hinweis(OHNE_L_E)
             return None
         L_e = zwischen.wert("L_e", "L_e", Groesse(abschnitt.L_e, M), 1,
                             "Abstand der Momentennullpunkte")

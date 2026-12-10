@@ -22,7 +22,7 @@ from __future__ import annotations
 import math
 from abc import abstractmethod
 from dataclasses import dataclass, field, replace
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Union
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from opencivil.core import latex as tex
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, BerechnungsFehler, Eingaben
@@ -286,6 +286,13 @@ class Fallausgang:
     begruendung: str = ""
     """Der Satz zum Urteil."""
 
+    weitere: Tuple[NachweisUrteil, ...] = ()
+    """
+    Die Urteile weiterer Fragen desselben Falls -- die Verduebelung neben
+    Biegung und Normalkraft. :meth:`Teilnachweis.je_teil` reiht sie hinter
+    das Urteil des Falls.
+    """
+
     @property
     def machbar(self) -> bool:
         """Ob etwas gegeneinander steht."""
@@ -298,7 +305,6 @@ class Fallausgang:
     @property
     def erfuellungsgrad(self) -> float:
         return self.ausgang.grad
-
 
 
 @dataclass(frozen=True)
@@ -707,9 +713,10 @@ class Teilnachweis(Nachweis):
         """
         Die Schleife ueber die Teile. ``ein_teil`` rechnet einen und schreibt
         seine Herleitung; ``None`` heisst: kein Urteil fuer ihn, etwa fuer eine
-        Seite ohne Bewehrung. ``befund`` fuehrt die Ergebnisse in
-        ``ergebnisse``; ``ausgaben`` bringt mit, was vor der Schleife
-        gerechnet ist.
+        Seite ohne Bewehrung. Hinter dem Urteil eines Teils stehen die seiner
+        weiteren Fragen (:attr:`Fallausgang.weitere`). ``befund`` fuehrt die
+        Ergebnisse in ``ergebnisse``; ``ausgaben`` bringt mit, was vor der
+        Schleife gerechnet ist.
         """
         ausgaben = {} if ausgaben is None else ausgaben
         urteile: List[NachweisUrteil] = []
@@ -720,7 +727,7 @@ class Teilnachweis(Nachweis):
             if befund is not None:
                 befund.ergebnisse.append(erg)
             ausgaben.update(self.ausgaben_des_teils(erg))
-            urteile.append(self.urteil_des_teils(teil, erg))
+            urteile += [self.urteil_des_teils(teil, erg), *erg.weitere]
         if self.TEILE_EINER_FRAGE:
             self.protokoll_massgebend(p, urteile)
             urteile = self.teilurteile(urteile)

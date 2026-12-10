@@ -1,5 +1,5 @@
 ---
-erzeugt: f327958b1451
+erzeugt: 4fb09905c0ab
 art: modul
 tags: [modul]
 ---
@@ -344,6 +344,7 @@ def beschreibung(self) -> str
 - [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.lagennachweis]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]

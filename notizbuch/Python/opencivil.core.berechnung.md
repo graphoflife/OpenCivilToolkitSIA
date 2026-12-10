@@ -1,5 +1,5 @@
 ---
-erzeugt: e3a4ed0cb526
+erzeugt: 57d84fa34de8
 art: modul
 tags: [modul]
 ---
@@ -488,6 +488,7 @@ Die Kennzahl `kurz` mit dem Wert `si` in SI-Basis – auch in `ergebnis`.
 - [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.lagennachweis]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]

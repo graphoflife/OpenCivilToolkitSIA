@@ -1,5 +1,5 @@
 ---
-erzeugt: eda8b26ceeeb
+erzeugt: 151ce5990dc2
 art: modul
 tags: [modul]
 ---
@@ -62,14 +62,6 @@ def bezuege(analyse: Querschnittsanalyse, werte: HolzwerteQA) -> List[Eingabebez
 
 `A`, die Werte des Holzquerschnitts und die Kennwerte des Holzes.
 
-### einwirkung
-
-```python
-def einwirkung(p: Protokoll, analyse: Querschnittsanalyse, fall: Lastfall, groessen: Sequence[str]) -> None
-```
-
-Die Einwirkung als Tabelle – je Groesse, die zaehlt, eine Zeile; einachsig ohne M_z, V_y.
-
 ### ansaetze
 
 ```python
@@ -114,7 +106,7 @@ Ein Lastfall am Querschnitt, in N/mm² – was Gleichung und Herleitung teilen.
 ### HolzBiegungQA
 
 ```python
-class HolzBiegungQA(Nachweis)
+class HolzBiegungQA(Lastfallnachweis)
 ```
 
 Biegung und Normalkraft eines Holzquerschnitts, je Lastfall – siehe Dateikopf.
@@ -122,6 +114,19 @@ Biegung und Normalkraft eines Holzquerschnitts, je Lastfall – siehe Dateikopf.
 - `THEMA = 'Holzquerschnitt'`
 - `LANGNAME = 'Biegung und Normalkraft'`
 - `ART = 'M-N'`
+- `KURZ = 'holz'`
+
+#### HolzBiegungQA.belastet
+
+```python
+def belastet(self, fall: Lastfall) -> bool
+```
+
+#### HolzBiegungQA.einwirkung
+
+```python
+def einwirkung(self, p: Protokoll, fall: Lastfall) -> None
+```
 
 #### HolzBiegungQA.pruefe
 
@@ -135,7 +140,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 def _rechnen(self, e: Eingaben, fall: Lastfall) -> _Fall
 ```
 
-Spannungen und Gleichung eines Lastfalls – ohne Herleitung.
+Spannungen und Gleichung eines belasteten Lastfalls – ohne Herleitung.
 
 #### HolzBiegungQA._normalspannung
 
@@ -164,7 +169,7 @@ def _normalkraftwiderstand(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte
 ### HolzSchubQA
 
 ```python
-class HolzSchubQA(Nachweis)
+class HolzSchubQA(Lastfallnachweis)
 ```
 
 Schub aus Querkraft und Torsion eines Holzquerschnitts, je Lastfall – siehe Dateikopf.
@@ -172,6 +177,8 @@ Schub aus Querkraft und Torsion eines Holzquerschnitts, je Lastfall – siehe Da
 - `THEMA = 'Holzquerschnitt'`
 - `LANGNAME = 'Schub und Torsion'`
 - `ART = 'V+T'`
+- `KURZ = 'holz_v'`
+- `ZEICHEN = 'V'`
 
 #### HolzSchubQA._schub
 
@@ -180,6 +187,18 @@ def _schub(self, fall: Lastfall) -> Dict[str, float]
 ```
 
 Je Richtung die Querkraft in N, die zaehlt – einachsig nur z.
+
+#### HolzSchubQA.belastet
+
+```python
+def belastet(self, fall: Lastfall) -> bool
+```
+
+#### HolzSchubQA.einwirkung
+
+```python
+def einwirkung(self, p: Protokoll, fall: Lastfall) -> None
+```
 
 #### HolzSchubQA.pruefe
 
@@ -200,21 +219,19 @@ def _querkraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, V: Dict[st
 
 - `REFERENZ_BIEGUNG = 'SIA 265:2012, 4.2.1–4.2.4'`
 - `REFERENZ_SCHUB = 'SIA 265:2012, 4.2.5'`
-- `ERFUELLUNGSGRAD = '\\alpha_{eff} = \\frac{M_{Rd}}{M_{Ed}} \\qquad M = \\sqrt{M_y^2 + M_…` – Der Erfuellungsgrad – derselbe Ansatz wie beim Stahl, eine Seite in der Formelsammlung.
 - `_MOMENTE = '\\frac{\\sigma_{m,y,d}}{f_{m,y,d}} + \\frac{\\sigma_{m,z,d}}{f_{m,z,…` – Die Gleichungen ohne Zahlen, je mit ihrem Titel und ihrem Namen in der Formelsammlung – f_d steht fuer η·f_d der Tabelle.
 - `ANSAETZE = {'(6)': ('\\sigma_{t,0,d} \\le f_{t,0,d}', 'Zug allein', 'Zug im Holz…`
-- `_EINWIRKUNG = {'N': ('N_Ed', 'kN'), 'M_y': ('M_y,Ed', 'kNm'), 'M_z': ('M_z,Ed', 'kN…` – Die Zeilen der Einwirkung: je Groesse des Lastfalls ihr Name und ihre Einheit.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
-- [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
 - [[opencivil.holzbau.gleichungen]]
 - [[opencivil.material.holz]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_holz_werte]]
 - [[opencivil.querschnitt.analyse]]
 
@@ -232,7 +249,6 @@ def _querkraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, V: Dict[st
 - [[Biegung und Zug im Holz]] · `ansaetze`
 - [[Druck im Holz, ohne Knicken]] · `ansaetze`
 - [[Druckwiderstand eines Holzquerschnitts]] · `HolzBiegungQA._normalkraftwiderstand`
-- [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]] · `HolzBiegungQA.pruefe`
 - [[Kippen eines Holzträgers]] · `ansaetze`
 - [[Knicken eines Holzstabs unter Druck]] · `ansaetze`
 - [[Knicken und Biegung eines Holzstabs]] · `ansaetze`
@@ -245,6 +261,5 @@ def _querkraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, V: Dict[st
 - [[Schubspannung aus Torsion im Holz]] · `HolzSchubQA._torsion`
 - [[Schubspannung aus zwei Querkräften]] · `HolzSchubQA._querkraft`
 - [[Schubwiderstand neben Torsion im Holz]] · `HolzSchubQA._ein_fall`
-- [[Widerstand in der Richtung der Einwirkung]] · `HolzBiegungQA._ein_fall`
 - [[Zug im Holz]] · `ansaetze`
 - [[Zugwiderstand eines Holzquerschnitts]] · `HolzBiegungQA._normalkraftwiderstand`

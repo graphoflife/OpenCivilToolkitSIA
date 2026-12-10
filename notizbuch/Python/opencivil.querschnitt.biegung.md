@@ -1,5 +1,5 @@
 ---
-erzeugt: 51cffbfd3e23
+erzeugt: 96bd883d7b01
 art: modul
 tags: [modul]
 ---
@@ -176,12 +176,10 @@ def neigung(self, M_y: float) -> Optional[float]
 ## Gebraucht von
 
 - [[opencivil.nachweis.gebrauchsebene]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_blechverbund]]
-- [[opencivil.nachweis.qa_holz_stabilitaet]]
 - [[opencivil.nachweis.qa_kennzahlen]]
 - [[opencivil.nachweis.qa_stahl]]
-- [[opencivil.nachweis.qa_stahl_stabilitaet]]
-- [[opencivil.nachweis.qa_verbund_stuetze]]
 - [[opencivil.nachweis.rissgroessen]]
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]

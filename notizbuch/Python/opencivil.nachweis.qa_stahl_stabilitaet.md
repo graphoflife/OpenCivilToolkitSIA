@@ -1,5 +1,5 @@
 ---
-erzeugt: b7ac7c1e5f91
+erzeugt: 5ac806863b0a
 art: modul
 tags: [modul]
 ---
@@ -44,13 +44,26 @@ Die Seite, die ein Glied bei `λ` zieht.
 ### StahlStabilitaetQA
 
 ```python
-class StahlStabilitaetQA(Nachweis)
+class StahlStabilitaetQA(Lastfallnachweis)
 ```
 
 Knicken und Kippen eines Stahlstabs, je Fall – siehe Dateikopf.
 
 - `THEMA = 'Knicken und Kippen'`
 - `ART = 'Stab'`
+- `KURZ = 'stabilitaet'`
+
+#### StahlStabilitaetQA.belastet
+
+```python
+def belastet(self, fall: st.Stabfall) -> bool
+```
+
+#### StahlStabilitaetQA.einwirkung
+
+```python
+def einwirkung(self, p: Protokoll, fall: st.Stabfall) -> None
+```
 
 #### StahlStabilitaetQA.pruefe
 
@@ -61,18 +74,10 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 #### StahlStabilitaetQA._urteil
 
 ```python
-def _urteil(self, p: Protokoll, werte: Zwischenwerte, r: '_Herleitung', d_grad: WertDef, fall: st.Stabfall) -> NachweisUrteil
+def _urteil(self, p: Protokoll, werte: Zwischenwerte, r: '_Herleitung') -> Fallausgang
 ```
 
 Der Vergleich: die Momente gegen ihren Widerstand – ohne Moment die Normalkraft.
-
-### _einwirkung
-
-```python
-def _einwirkung(p: Protokoll, biegung: Biegung, fall: st.Stabfall) -> None
-```
-
-Die Einwirkung und der Stab als Tabelle – einachsig ohne M_z.
 
 ### _Herleitung
 
@@ -166,15 +171,14 @@ def gleichungen_62(self) -> None
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
-- [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl]]
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]
 - [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.querschnitt.analyse]]
-- [[opencivil.querschnitt.biegung]]
 - [[opencivil.querschnitt.zugseite]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.stahlbau.stabilitaet]]
@@ -200,7 +204,6 @@ def gleichungen_62(self) -> None
 - [[Druck und Biegung am wirksamen Querschnitt im Stab]] · `_Herleitung.gleichungen_62`
 - [[Druck und zweiachsige Biegung im doppelsymmetrischen I-Stab]] · `_Herleitung.gleichung_51`
 - [[Druck und zweiachsige Biegung im Stab]] · `_Herleitung.gleichung_50`
-- [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]] · `StahlStabilitaetQA.pruefe`
 - [[Ersatzimperfektion des Stabs]] · `_Herleitung.gleichungen_62`
 - [[Exponent β der Interaktion]] · `_Herleitung.gleichung_51`
 - [[Ideelle Kippspannung]] · `_Herleitung.kippen`
@@ -215,6 +218,5 @@ def gleichungen_62(self) -> None
 - [[Schlankheit beim Kippen]] · `_Herleitung.kippen`
 - [[Schlankheit beim Knicken]] · `_Herleitung.knicken`
 - [[Trägheitsradius]] · `_Herleitung._druckgurt`
-- [[Widerstand in der Richtung der Einwirkung]] · `StahlStabilitaetQA._urteil`
 - [[Widerstandsmoment bis zur weitesten Faser]] · `_Herleitung._biegung`
 - [[Wölbanteil der Kippspannung]] · `_Herleitung.kippen`

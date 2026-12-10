@@ -1,5 +1,5 @@
 ---
-erzeugt: 546ad8afbe50
+erzeugt: 4a242d2f13f2
 art: modul
 tags: [modul]
 ---
@@ -638,6 +638,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.lagennachweis]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]

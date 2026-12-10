@@ -347,6 +347,21 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Bisher schrieb jeder Nachweis, der je Lastfall, Kombination, Seite oder
     Stelle urteilt, das Muster selbst, an 28 Stellen. Die Grade heissen
     wie vorher.
+  - Die Nachweise der Querschnittsanalyse für Stahl, Holz und Verbund
+    erben von `Lastfallnachweis` (`nachweis/lastfallnachweis.py`): neun
+    Klassen, die bisher je ihre Schleife über die Fälle, ihre Tabelle der
+    Einwirkung, ihren Satz ohne Einwirkung und ihr Ende je Fall selbst
+    bauten. Ein Nachweis sagt nur noch, wann ein Fall belastet ist und
+    was seine Einwirkung zeigt; je Fall gibt er seinen Ausgang zurück, die
+    letzte Zeile schreibt `schluss`. Einmal stehen dort auch der Ansatz
+    des Erfüllungsgrads bei fester Normalkraft (bisher sechsmal), der
+    Widerstand in der Richtung der Einwirkung (viermal) und die Gleichung,
+    wenn schon die Normalkraft allein nicht trägt.
+  - Ein Fall kann weitere Urteile mitgeben (`Fallausgang.weitere`): so
+    kommt die Verdübelung neben Biegung und Normalkraft in denselben
+    Ablauf. Querkraft und Längsschub der Blechverbunddecke bleiben eine
+    eigene Schleife – zwei Urteile je Fall, auch ohne Einwirkung.
+  - Der Bericht ist Zeichen für Zeichen derselbe.
 
 ---
 

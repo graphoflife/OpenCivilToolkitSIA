@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d5e24d2b15c
+erzeugt: 30cd86c80b33
 art: modul
 tags: [modul]
 ---
@@ -54,7 +54,7 @@ Betraege.
 ### HolzStabilitaetQA
 
 ```python
-class HolzStabilitaetQA(Nachweis)
+class HolzStabilitaetQA(Lastfallnachweis)
 ```
 
 Knicken und Kippen eines Holzstabs, je Fall – siehe Dateikopf.
@@ -62,6 +62,19 @@ Knicken und Kippen eines Holzstabs, je Fall – siehe Dateikopf.
 - `THEMA = 'Knicken und Kippen eines Holzstabs'`
 - `LANGNAME = 'Knicken und Kippen'`
 - `ART = 'Stab'`
+- `KURZ = 'holz_stab'`
+
+#### HolzStabilitaetQA.belastet
+
+```python
+def belastet(self, fall: Stabfall) -> bool
+```
+
+#### HolzStabilitaetQA.einwirkung
+
+```python
+def einwirkung(self, p: Protokoll, fall: Stabfall) -> None
+```
 
 #### HolzStabilitaetQA.pruefe
 
@@ -96,18 +109,10 @@ Je Achse das Moment in Nm, das zaehlt – einachsig ohne M_z.
 #### HolzStabilitaetQA._urteil
 
 ```python
-def _urteil(self, p: Protokoll, werte: Zwischenwerte, r: '_Herleitung', d_grad: WertDef, fall: Stabfall, massgebend: Tuple[str, gl.Stabachse]) -> NachweisUrteil
+def _urteil(self, p: Protokoll, werte: Zwischenwerte, r: '_Herleitung', fall: Stabfall, massgebend: Tuple[str, gl.Stabachse]) -> Fallausgang
 ```
 
 Der Vergleich der massgebenden Achse: die Momente gegen ihren Widerstand, ohne Druck.
-
-### _einwirkung
-
-```python
-def _einwirkung(p: Protokoll, biegung: Biegung, fall: Stabfall) -> None
-```
-
-Die Einwirkung und der Stab als Tabelle – einachsig ohne M_z.
 
 ### _Herleitung
 
@@ -175,17 +180,16 @@ def knickwiderstand(self, a: str, si: float) -> Wert
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
-- [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
 - [[opencivil.holzbau.gleichungen]]
 - [[opencivil.holzbau.querschnitt]]
 - [[opencivil.material.holz]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_holz]]
 - [[opencivil.nachweis.qa_holz_werte]]
 - [[opencivil.querschnitt.analyse]]
-- [[opencivil.querschnitt.biegung]]
 - [[opencivil.stahlbau.stabilitaet]]
 
 ## Gebraucht von
@@ -195,7 +199,6 @@ def knickwiderstand(self, a: str, si: float) -> Wert
 ## Formeln aus diesem Modul
 
 - [[Biegespannung im Holz]] · `_Herleitung._biegespannung`
-- [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]] · `HolzStabilitaetQA.pruefe`
 - [[Hilfswert beim Knicken von Holz]] · `_Herleitung._knicken`
 - [[Kippbeiwert des Holzes]] · `_Herleitung._kippen`
 - [[Kippspannung eines Rechtecks aus Holz]] · `_Herleitung._kippen`
@@ -206,4 +209,3 @@ def knickwiderstand(self, a: str, si: float) -> Wert
 - [[Relative Schlankheit beim Knicken von Holz]] · `_Herleitung._knicken`
 - [[Schlankheit eines Holzstabs]] · `_Herleitung._knicken`
 - [[Trägheitsradius]] · `_Herleitung._knicken`
-- [[Widerstand in der Richtung der Einwirkung]] · `HolzStabilitaetQA._urteil`

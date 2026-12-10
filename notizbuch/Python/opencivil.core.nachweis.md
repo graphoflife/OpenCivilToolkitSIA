@@ -1,5 +1,5 @@
 ---
-erzeugt: cc3379ecf1ea
+erzeugt: 42e9a0f4b22b
 art: modul
 tags: [modul]
 ---
@@ -264,6 +264,7 @@ ihre eigenen Felder davor; diese beiden setzt man mit Namen. Bis
 
 - `ausgang: Ausgang = NICHT_FUEHRBAR` – Was gegeneinander steht – nicht fuehrbar, bis der Fall etwas findet.
 - `begruendung: str = ''` – Der Satz zum Urteil.
+- `weitere: Tuple[NachweisUrteil, ...] = ()` – Die Urteile weiterer Fragen desselben Falls – die Verduebelung neben Biegung und Normalkraft. [[opencivil.core.nachweis#Teilnachweis.je_teil|Teilnachweis.je_teil]] reiht sie hinter das Urteil des Falls.
 
 #### Fallausgang.machbar
 
@@ -529,9 +530,10 @@ def je_teil(self, p: Protokoll, teile: Iterable[Any], ein_teil: Callable[[Any], 
 
 Die Schleife ueber die Teile. `ein_teil` rechnet einen und schreibt
 seine Herleitung; `None` heisst: kein Urteil fuer ihn, etwa fuer eine
-Seite ohne Bewehrung. `befund` fuehrt die Ergebnisse in
-`ergebnisse`; `ausgaben` bringt mit, was vor der Schleife
-gerechnet ist.
+Seite ohne Bewehrung. Hinter dem Urteil eines Teils stehen die seiner
+weiteren Fragen ([[opencivil.core.nachweis#Fallausgang|Fallausgang.weitere]]). `befund` fuehrt die
+Ergebnisse in `ergebnisse`; `ausgaben` bringt mit, was vor der
+Schleife gerechnet ist.
 
 #### Teilnachweis.teilname
 
@@ -613,6 +615,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.konstruktive_regeln]]
 - [[opencivil.nachweis.lagennachweis]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.qa_gebrauch]]

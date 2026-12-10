@@ -44,17 +44,17 @@ import math
 from dataclasses import dataclass, field
 from typing import AbstractSet, Dict, List, Optional, Sequence
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
+from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
-from opencivil.core.latex import Mathe, als_text
-from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich,
-    grad_def,
-)
+from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import Wert
 from opencivil.holzbau import gleichungen as gl
 from opencivil.material.holz import REFERENZ_ETA, eta_t, zugglied_grund
+from opencivil.nachweis.lastfallnachweis import (
+    Lastfallnachweis, ansatz_erfuellungsgrad, einwirkungstabelle, nur_normalkraft,
+    richtungswiderstand,
+)
 from opencivil.nachweis.qa_holz_werte import (
     DRUCK, TORSION_NUR_RECHTECK, ZUG, HolzwerteQA, beiwert, kennwert, stoffbezuege,
 )
@@ -62,9 +62,6 @@ from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
 
 REFERENZ_BIEGUNG = "SIA 265:2012, 4.2.1–4.2.4"
 REFERENZ_SCHUB = "SIA 265:2012, 4.2.5"
-
-#: Der Erfuellungsgrad -- derselbe Ansatz wie beim Stahl, eine Seite in der Formelsammlung.
-ERFUELLUNGSGRAD = r"\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}"
 
 #: Die Gleichungen ohne Zahlen, je mit ihrem Titel und ihrem Namen in der
 #: Formelsammlung -- f_d steht fuer η·f_d der Tabelle.
@@ -89,25 +86,11 @@ ANSAETZE = {
     "(38)": (r"\sigma_{m,d} \le k_m \cdot f_{m,d}", "Kippen", "Kippen eines Holzträgers"),
 }
 
-#: Die Zeilen der Einwirkung: je Groesse des Lastfalls ihr Name und ihre Einheit.
-_EINWIRKUNG = {"N": ("N_Ed", "kN"), "M_y": ("M_y,Ed", "kNm"), "M_z": ("M_z,Ed", "kNm"),
-               "V_z": ("V_z,Ed", "kN"), "V_y": ("V_y,Ed", "kN"), "T": ("T_Ed", "kNm")}
-
 
 def bezuege(analyse: Querschnittsanalyse, werte: HolzwerteQA) -> List[Eingabebezug]:
     """``A``, die Werte des Holzquerschnitts und die Kennwerte des Holzes."""
     return ([Eingabebezug("A", analyse.id_von("A"))] + werte.als_eingaben()
             + stoffbezuege(werte.stoff))
-
-
-def einwirkung(p: Protokoll, analyse: Querschnittsanalyse, fall: Lastfall,
-               groessen: Sequence[str]) -> None:
-    """Die Einwirkung als Tabelle -- je Groesse, die zaehlt, eine Zeile; einachsig ohne M_z, V_y."""
-    einachsig = analyse.biegung.einachsig
-    zeilen = [[_EINWIRKUNG[g][0], Mathe(fest(getattr(fall, g) / 1e3, 1)), _EINWIRKUNG[g][1]]
-              for g in groessen if not (einachsig and g in ("M_z", "V_y"))]
-    p.tabelle(kopf=["Einwirkung", "Wert", ""], zeilen=zeilen, titel="Einwirkung",
-              ausrichtung="lrl")
 
 
 def ansaetze(p: Protokoll, gleichungen: AbstractSet[str]) -> None:
@@ -159,51 +142,46 @@ class _Fall:
     biegung: Optional[gl.Biegung] = None
 
 
-class HolzBiegungQA(Nachweis):
+class HolzBiegungQA(Lastfallnachweis):
     """Biegung und Normalkraft eines Holzquerschnitts, je Lastfall -- siehe Dateikopf."""
 
     THEMA = "Holzquerschnitt"
     LANGNAME = "Biegung und Normalkraft"
     ART = "M-N"
+    KURZ = "holz"
 
     def __init__(self, analyse: Querschnittsanalyse, lastfaelle: Sequence[Lastfall],
                  werte: HolzwerteQA, stossartig: AbstractSet[str] = frozenset()) -> None:
-        self.analyse = analyse
-        self.lastfaelle = list(lastfaelle)
         self.werte = werte
         self.stossartig = frozenset(stossartig)
         """Die Namen der Lastfaelle, die stossartig sind -- mit η_t = 1.4."""
+        super().__init__(analyse, lastfaelle, bezuege=bezuege(analyse, werte),
+                         referenz=REFERENZ_BIEGUNG)
 
-        basis = f"{analyse.id}.nachweis.holz"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Biegung und Normalkraft – {f.name}",
-                             REFERENZ_BIEGUNG)
-            for f in self.lastfaelle}
-        super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
-                         bezuege=bezuege(analyse, werte),
-                         titel=f"Biegung und Normalkraft – {analyse.name}",
-                         referenz=REFERENZ_BIEGUNG, abschnitt=analyse.abschnitt)
+    def belastet(self, fall: Lastfall) -> bool:
+        return fall.N != 0.0 or any(self.analyse.biegung.wirkt(fall.M_y, fall.M_z))
+
+    def einwirkung(self, p: Protokoll, fall: Lastfall) -> None:
+        einwirkungstabelle(p, self.analyse.biegung, fall, ("N", "M_y", "M_z"))
 
     # -- Pruefen ----------------------------------------------------------------
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel(self.LANGNAME)
+        p.titel(self.langname)
         p.erklaerung(
             "Je Lastfall die Spannungen am Bruttoquerschnitt, linear: aus der Normalkraft "
             "σ = N/A, aus jedem Moment σ_m = M/W. Dann die Gleichung, die der Lastfall braucht. "
             "Die Normalkraft bleibt, die Momente wachsen um λ, bis die Gleichung aufgeht.")
-        faelle = [(fall, self._rechnen(e, fall)) for fall in self.lastfaelle]
+        faelle = {fall.name: self._rechnen(e, fall)
+                  for fall in self.faelle if self.belastet(fall)}
         bemessungswerte(p)
-        ansaetze(p, {x.biegung.gleichung for _, x in faelle if x.biegung is not None})
-        p.ansatz(ERFUELLUNGSGRAD,
-                 titel="Erfüllungsgrad bei fester Normalkraft und fester Richtung")
-        urteile = [self._ein_fall(p, e, fall, x) for fall, x in faelle]
-        return Ausfuehrung({}, urteile)
+        ansaetze(p, {x.biegung.gleichung for x in faelle.values()})
+        ansatz_erfuellungsgrad(p)
+        return self.je_fall(p, lambda fall, werte: self._ein_fall(
+            p, werte, e, fall, faelle[fall.name]))
 
     def _rechnen(self, e: Eingaben, fall: Lastfall) -> _Fall:
-        """Spannungen und Gleichung eines Lastfalls -- ohne Herleitung."""
+        """Spannungen und Gleichung eines belasteten Lastfalls -- ohne Herleitung."""
         stoff = self.werte.stoff
         M_y, M_z = self.analyse.biegung.wirkt(fall.M_y, fall.M_z)
         eta = e.g("eta_w").si * eta_t(fall.name in self.stossartig)
@@ -219,15 +197,9 @@ class HolzBiegungQA(Nachweis):
             f_c=f["f_c_0_d"], f_m_y=eta * x.f_m["y"], f_m_z=eta * x.f_m.get("z", 1.0))
         return x
 
-    def _ein_fall(self, p: Protokoll, e: Eingaben, fall: Lastfall, x: _Fall) -> NachweisUrteil:
-        werte = Zwischenwerte(f"{self.id}.{fall.kennung}")
-        d_grad = self.d_ausnutzung[fall.name]
-        p.titel(fall.name, ebene=3)
-        einwirkung(p, self.analyse, fall, ("N", "M_y", "M_z"))
+    def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, e: Eingaben, fall: Lastfall,
+                  x: _Fall) -> Fallausgang:
         b = x.biegung
-        if b is None:
-            p.text(OHNE_EINWIRKUNG)
-            return self.urteil(d_grad, fall.name, UNBESCHRAENKT, OHNE_EINWIRKUNG)
         eta = beiwert(p, werte, e["eta_w"], fall.name in self.stossartig)
         stoff = self.werte.stoff
         zug = x.N > 0.0
@@ -248,26 +220,19 @@ class HolzBiegungQA(Nachweis):
                             titel=f"{b.gleichung}: Normalkraft allein", referenz=referenz)
                 text = f"{b.gleichung}, Normalkraft allein."
             else:
-                p.gleichung(rf"\lambda = 0: \quad {links} = {fest(b.n, 3)} > 1",
-                            titel="Schon die Normalkraft allein trägt nicht", referenz=referenz)
+                nur_normalkraft(p, links, b.n, referenz)
                 text = f"{b.gleichung}: schon N_Ed allein überschreitet die Gleichung."
-            v = Vergleich(N_Ed, self._normalkraftwiderstand(p, e, werte, eta, zug))
-            v.zeile(p, d_grad)
-            return self.urteil(d_grad, fall.name, v, text)
+            return Fallausgang(
+                ausgang=Vergleich(N_Ed, self._normalkraftwiderstand(p, e, werte, eta, zug)),
+                begruendung=text)
         mit_lambda = [rf"\lambda \cdot {m}" for m in momente]
         p.gleichung(rf"{' + '.join(glieder + mit_lambda)} = 1 \quad\Rightarrow\quad "
                     rf"\lambda = {fest(b.alpha, 3)}",
                     titel=f"{b.gleichung}: wie weit die Momente wachsen dürfen", referenz=referenz)
-        betrag = math.hypot(x.M["y"], x.M["z"])
-        M_Ed = werte.moment("M_Ed", "M_{Ed}", betrag)
-        M_Rd = werte.moment("M_Rd", "M_{Rd}", b.alpha * betrag)
-        p.formel(M_Rd, r"@lam \cdot @M", {"lam": werte.zahl("lambda", r"\lambda", b.alpha),
-                                          "M": M_Ed},
-                 titel="Widerstand in der Richtung der Einwirkung")
-        v = Vergleich(M_Ed, M_Rd)
-        v.zeile(p, d_grad)
+        M_Ed = werte.moment("M_Ed", "M_{Ed}", math.hypot(x.M["y"], x.M["z"]))
+        M_Rd = richtungswiderstand(p, werte, M_Ed, b.alpha)
         bei = f"bei N_Ed = {x.N / 1e3:.1f} kN" if x.N else "ohne Normalkraft"
-        return self.urteil(d_grad, fall.name, v, f"{b.gleichung}, {bei}.")
+        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd), begruendung=f"{b.gleichung}, {bei}.")
 
     # -- Spannungen ------------------------------------------------------------------
 
@@ -318,69 +283,58 @@ class HolzBiegungQA(Nachweis):
 # ===========================================================================
 
 
-class HolzSchubQA(Nachweis):
+class HolzSchubQA(Lastfallnachweis):
     """Schub aus Querkraft und Torsion eines Holzquerschnitts, je Lastfall -- siehe Dateikopf."""
 
     THEMA = "Holzquerschnitt"
     LANGNAME = "Schub und Torsion"
     ART = "V+T"
+    KURZ = "holz_v"
+    ZEICHEN = "V"
 
     def __init__(self, analyse: Querschnittsanalyse, lastfaelle: Sequence[Lastfall],
                  werte: HolzwerteQA, stossartig: AbstractSet[str] = frozenset()) -> None:
-        self.analyse = analyse
-        self.lastfaelle = list(lastfaelle)
         self.werte = werte
         self.stossartig = frozenset(stossartig)
-        basis = f"{analyse.id}.nachweis.holz_v"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{V,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Schub und Torsion – {f.name}", REFERENZ_SCHUB)
-            for f in self.lastfaelle}
-        super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
-                         bezuege=bezuege(analyse, werte),
-                         titel=f"Schub und Torsion – {analyse.name}", referenz=REFERENZ_SCHUB,
-                         abschnitt=analyse.abschnitt)
+        super().__init__(analyse, lastfaelle, bezuege=bezuege(analyse, werte),
+                         referenz=REFERENZ_SCHUB)
 
     def _schub(self, fall: Lastfall) -> Dict[str, float]:
         """Je Richtung die Querkraft in N, die zaehlt -- einachsig nur z."""
         return {"z": fall.V_z, "y": self.analyse.biegung.querkraft_y(fall.V_y)}
 
+    def belastet(self, fall: Lastfall) -> bool:
+        return any(self._schub(fall).values()) or bool(fall.T)
+
+    def einwirkung(self, p: Protokoll, fall: Lastfall) -> None:
+        einwirkungstabelle(p, self.analyse.biegung, fall, ("V_z", "V_y", "T"))
+
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel(self.LANGNAME)
+        p.titel(self.langname)
         p.erklaerung(
             "Je Lastfall die Schubspannung aus Querkraft nach Jourawski, τ = V/A_V, und aus "
             "Torsion am Rechteck, τ_tor = T/W_T. Dann die Gleichung, die der Lastfall braucht; "
             "mit beidem wachsen Querkraft und Torsion zusammen um λ.")
         bemessungswerte(p)
         gleichungen = set()
-        for fall in self.lastfaelle:
+        for fall in self.faelle:
             v, t = any(self._schub(fall).values()), bool(fall.T)
             if t and not self.werte.holz.rechteck:
                 continue
             if v or t:
                 gleichungen.add("(25)" if v and t else "(23)" if v else "(24)")
         ansaetze(p, gleichungen)
-        if any(fall.V_y and fall.V_z for fall in self.lastfaelle) \
+        if any(fall.V_y and fall.V_z for fall in self.faelle) \
                 and not self.analyse.biegung.einachsig:
             p.annahme("Mit Querkraft in y und in z zählt τ_d = √(τ_y² + τ_z²), als lägen "
                       "die beiden grössten Schubspannungen an derselben Stelle – nach Vorgabe, "
                       "nicht nachgeschlagen.")
-        urteile = [self._ein_fall(p, e, fall) for fall in self.lastfaelle]
-        return Ausfuehrung({}, urteile)
+        return self.je_fall(p, lambda fall, werte: self._ein_fall(p, werte, e, fall))
 
-    def _ein_fall(self, p: Protokoll, e: Eingaben, fall: Lastfall) -> NachweisUrteil:
-        werte = Zwischenwerte(f"{self.id}.{fall.kennung}")
-        d_grad = self.d_ausnutzung[fall.name]
-        p.titel(fall.name, ebene=3)
-        einwirkung(p, self.analyse, fall, ("V_z", "V_y", "T"))
-        V = {r: v for r, v in self._schub(fall).items() if v}
-        if not V and not fall.T:
-            p.text(OHNE_EINWIRKUNG)
-            return self.urteil(d_grad, fall.name, UNBESCHRAENKT, OHNE_EINWIRKUNG)
+    def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, e: Eingaben,
+                  fall: Lastfall) -> Fallausgang:
         if fall.T and not self.werte.holz.rechteck:
-            p.hinweis(TORSION_NUR_RECHTECK)
-            return self.urteil(d_grad, fall.name, NICHT_FUEHRBAR, TORSION_NUR_RECHTECK)
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=TORSION_NUR_RECHTECK)
         eta = beiwert(p, werte, e["eta_w"], fall.name in self.stossartig)
         f_v_d = kennwert(e, self.werte.stoff, "f_v_d")
         f_v = werte.spannung("f_v", r"\eta f_{v,d}", eta.groesse.si * f_v_d.groesse.si,
@@ -388,7 +342,7 @@ class HolzSchubQA(Nachweis):
         p.formel(f_v, r"@eta \cdot @f", {"eta": eta, "f": f_v_d},
                  titel="Schubfestigkeit, mit η", referenz=REFERENZ_ETA,
                  name="Schubfestigkeit des Holzes im Lastfall")
-        tau = self._querkraft(p, e, werte, V)
+        tau = self._querkraft(p, e, werte, {r: v for r, v in self._schub(fall).items() if v})
         tau_tor = self._torsion(p, e, werte, fall.T) if fall.T else None
         s = gl.schub_torsion(tau.groesse.si / 1e6 if tau else 0.0,
                              tau_tor.groesse.si / 1e6 if tau_tor else 0.0, f_v.groesse.si / 1e6)
@@ -416,8 +370,7 @@ class HolzSchubQA(Nachweis):
             v = Vergleich(E, f_v)
             v.bedingung(p, titel=f"{s.gleichung}: {ANSAETZE[s.gleichung][1]}")
             text = f"{s.gleichung}, {ANSAETZE[s.gleichung][1]}."
-        v.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, v, text)
+        return Fallausgang(ausgang=v, begruendung=text)
 
     def _querkraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte,
                    V: Dict[str, float]) -> Optional[Wert]:

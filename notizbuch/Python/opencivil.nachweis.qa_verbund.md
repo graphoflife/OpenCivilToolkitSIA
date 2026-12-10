@@ -1,5 +1,5 @@
 ---
-erzeugt: 1327150ab7ad
+erzeugt: 290e60f9429f
 art: modul
 tags: [modul]
 ---
@@ -61,7 +61,7 @@ Schwerpunkt, Kennwerte der Materialien und was die Kennzahlen fuer die Faelle ha
 ### VerbundBiegungQA
 
 ```python
-class VerbundBiegungQA(Nachweis)
+class VerbundBiegungQA(Lastfallnachweis)
 ```
 
 Biegung und Normalkraft eines Verbundquerschnitts, je Lastfall – siehe Dateikopf.
@@ -69,6 +69,19 @@ Biegung und Normalkraft eines Verbundquerschnitts, je Lastfall – siehe Dateiko
 - `THEMA = 'Verbundquerschnitt'`
 - `LANGNAME = 'Biegung und Normalkraft'`
 - `ART = 'M-N'`
+- `KURZ = 'verbund'`
+
+#### VerbundBiegungQA.belastet
+
+```python
+def belastet(self, fall: Lastfall) -> bool
+```
+
+#### VerbundBiegungQA.einwirkung
+
+```python
+def einwirkung(self, p: Protokoll, fall: Lastfall) -> None
+```
 
 #### VerbundBiegungQA.pruefe
 
@@ -79,15 +92,15 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 #### VerbundBiegungQA._rechnen
 
 ```python
-def _rechnen(self, e: Eingaben, werte: Verbundwerte, bezug: Tuple[float, float], fall: Lastfall) -> Optional[vw.Fall]
+def _rechnen(self, e: Eingaben, werte: Verbundwerte, bezug: Tuple[float, float], fall: Lastfall) -> vw.Fall
 ```
 
-Der Lastfall am Querschnitt – `None` ohne Normalkraft und Moment.
+Ein belasteter Lastfall am Querschnitt.
 
 #### VerbundBiegungQA._normalkraft
 
 ```python
-def _normalkraft(self, p: Protokoll, zwischen: Zwischenwerte, x: vw.Fall, N_Ed: Wert, d_grad: WertDef, fall: Lastfall, text: str) -> NachweisUrteil
+def _normalkraft(self, p: Protokoll, zwischen: Zwischenwerte, x: vw.Fall, N_Ed: Wert, text: str) -> Fallausgang
 ```
 
 Ohne Moment, oder wo die Normalkraft allein nicht traegt: `N_Ed` gegen `N_pl,Rd`.
@@ -147,16 +160,15 @@ Die Querkraft eines Verbundquerschnitts, je Lastfall: wie im Stahl – siehe Dat
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
-- [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl]]
 - [[opencivil.nachweis.qa_verbund_kennzahlen]]
 - [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.plastisch]]
-- [[opencivil.stahlbau.widerstand]]
 - [[opencivil.verbund.duebel]]
 - [[opencivil.verbund.widerstand]]
 
@@ -167,7 +179,6 @@ Die Querkraft eines Verbundquerschnitts, je Lastfall: wie im Stahl – siehe Dat
 ## Formeln aus diesem Modul
 
 - [[Dübel für volle Verdübelung]] · `VerbundBiegungQA._verduebelung`
-- [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]] · `VerbundBiegungQA._ansatz`
 - [[Kleinster Verdübelungsgrad]] · `VerbundBiegungQA._verlangt`
 - [[Kraft im Beton bei voller Verdübelung]] · `VerbundBiegungQA._verduebelung`
 - [[Plastischer Biegewiderstand mit β]] · `VerbundBiegungQA._plastisch`

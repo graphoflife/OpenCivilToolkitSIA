@@ -1,5 +1,5 @@
 ---
-erzeugt: c43bb1f7e676
+erzeugt: ad1f0ebb78e8
 art: modul
 tags: [modul]
 ---
@@ -50,13 +50,28 @@ Wo die Nulllinie liegt, in Worten – von der Mitte zur gezogenen oder gedrueckt
 ### VerbundStuetzeQA
 
 ```python
-class VerbundStuetzeQA(Nachweis)
+class VerbundStuetzeQA(Lastfallnachweis)
 ```
 
 Eine Verbundstuetze, je Fall – siehe Dateikopf. `kriechzahl` ist `φ(t,t_0)`.
 
 - `THEMA = 'Verbundstütze'`
 - `ART = 'Stab'`
+- `KURZ = 'verbund_stuetze'`
+
+#### VerbundStuetzeQA.belastet
+
+```python
+def belastet(self, fall: st.Stabfall) -> bool
+```
+
+Gedrueckt – oder mit Moment, dann sagt der Fall, dass die Stuetze nicht knickt.
+
+#### VerbundStuetzeQA.einwirkung
+
+```python
+def einwirkung(self, p: Protokoll, fall: st.Stabfall) -> None
+```
 
 #### VerbundStuetzeQA.pruefe
 
@@ -71,14 +86,6 @@ def _grau(self, p: Protokoll, grund: str) -> Ausfuehrung
 ```
 
 Jeder Fall grau, mit demselben Grund: er liegt am Querschnitt.
-
-### _einwirkung
-
-```python
-def _einwirkung(p: Protokoll, biegung: Biegung, fall: st.Stabfall) -> None
-```
-
-Die Einwirkung und die Stuetze als Tabelle – einachsig ohne M_z.
 
 ### _Querschnitt
 
@@ -175,11 +182,11 @@ def _zweiachsig(self, teile: Dict[str, Tuple[Wert, Wert, Wert]]) -> None
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl_stabilitaet]]
 - [[opencivil.nachweis.qa_verbund_kennzahlen]]
 - [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.querschnitt.analyse]]
-- [[opencivil.querschnitt.biegung]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.verbund.stuetze]]
 

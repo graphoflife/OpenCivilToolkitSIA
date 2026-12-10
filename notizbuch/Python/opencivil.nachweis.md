@@ -1,5 +1,5 @@
 ---
-erzeugt: 0411633d891e
+erzeugt: 5df724b06236
 art: modul
 tags: [modul]
 ---
@@ -24,6 +24,7 @@ Kapitel waehlt, womit es rechnet.
 - [[opencivil.nachweis.knicken]] – Nachweis am verformten System.
 - [[opencivil.nachweis.konstruktive_regeln]] – die konstruktiven Regeln der Platte.
 - [[opencivil.nachweis.lagennachweis]] – ein Nachweis je Platte, ein Urteil je Bewehrungslage.
+- [[opencivil.nachweis.lastfallnachweis]] – was die Nachweise je Fall der Querschnittsanalyse teilen.
 - [[opencivil.nachweis.linie]] – Geometrie einer geschlossenen M-N-Linie.
 - [[opencivil.nachweis.mindestbewehrung]] – Mindestbewehrung gegen breite Risse bei Zwang.
 - [[opencivil.nachweis.qa_blechverbund]] – eine Blechverbunddecke nach SIA 264:2014, 5.4.

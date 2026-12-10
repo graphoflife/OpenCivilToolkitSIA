@@ -39,16 +39,17 @@ from typing import Dict, List, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, M, Groesse, fest
-from opencivil.core.latex import Mathe, als_text
+from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich,
-    grad_def,
+    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Nachweis, NachweisUrteil,
+    Vergleich, grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import Wert
 from opencivil.material.basis import Baustoff
+from opencivil.nachweis.lastfallnachweis import Lastfallnachweis
 from opencivil.nachweis.qa_stahl import (
-    JENSEITS, MOMENT_UM, einwirkung, krafttabelle, momentsummen, probe,
+    JENSEITS, MOMENT_UM, biegung_belastet, einwirkung, krafttabelle, momentsummen, probe,
 )
 from opencivil.nachweis.qa_verbund_kennzahlen import verbund_von
 from opencivil.nachweis.qa_verbund_werte import SPANNUNG, Verbundwerte, festigkeiten, stoffbezuege
@@ -369,33 +370,30 @@ def _zieht(bloecke: Sequence[Block]) -> bool:
     return any(b.F > 0.0 for b in bloecke)
 
 
-class BlechBiegungQA(Nachweis):
+class BlechBiegungQA(Lastfallnachweis):
     """Biegung und Normalkraft einer Blechverbunddecke, je Lastfall -- siehe Dateikopf."""
 
     THEMA = "Blechverbunddecke"
     LANGNAME = "Biegung und Normalkraft"
     ART = "M-N"
+    KURZ = "blech"
 
     def __init__(self, analyse: Querschnittsanalyse, lastfaelle: Sequence[Lastfall],
                  kennzahlen: KennzahlenBlechQA) -> None:
-        self.analyse = analyse
-        self.lastfaelle = list(lastfaelle)
         self.verbund = kennzahlen.verbund
-        basis = f"{analyse.id}.nachweis.blech"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Biegung und Normalkraft – {f.name}",
-                             bd.REFERENZ_BIEGUNG)
-            for f in self.lastfaelle}
-        super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
+        super().__init__(analyse, lastfaelle,
                          bezuege=([Eingabebezug(k, analyse.id_von(k)) for k in ("y_S", "z_S")]
                                   + stoffbezuege(self.verbund)),
-                         titel=f"Biegung und Normalkraft – {analyse.name}",
-                         referenz=bd.REFERENZ_BIEGUNG, abschnitt=analyse.abschnitt)
+                         referenz=bd.REFERENZ_BIEGUNG)
+
+    def belastet(self, fall: Lastfall) -> bool:
+        return biegung_belastet(EINACHSIG, fall)
+
+    def einwirkung(self, p: Protokoll, fall: Lastfall) -> None:
+        einwirkung(p, self.analyse, fall, torsion=OHNE_TORSION)
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel(self.LANGNAME)
+        p.titel(self.langname)
         werte = Verbundwerte(self.verbund, e, self.analyse.wahl)
         p.erklaerung(
             "Je Lastfall der plastische Zustand bei N_Ed, dessen Moment die Seite von M_y,Ed "
@@ -407,29 +405,23 @@ class BlechBiegungQA(Nachweis):
         p.ansatz(r"\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M_{Ed} = |M_{y,Ed}|",
                  titel="Erfüllungsgrad bei fester Normalkraft – einachsig um y",
                  referenz=bd.REFERENZ_EINACHSIG)
-        return Ausfuehrung({}, [self._ein_fall(p, werte, _bezug(e), fall)
-                                for fall in self.lastfaelle])
+        bezug = _bezug(e)
+        return self.je_fall(p, lambda fall, zwischen: self._ein_fall(
+            p, zwischen, werte, bezug, fall))
 
-    def _ein_fall(self, p: Protokoll, werte: Verbundwerte, bezug: Tuple[float, float],
-                  fall: Lastfall) -> NachweisUrteil:
-        d_grad = self.d_ausnutzung[fall.name]
-        zwischen = Zwischenwerte(f"{self.id}.{fall.kennung}")
-        p.titel(fall.name, ebene=3)
-        einwirkung(p, self.analyse, fall, torsion=OHNE_TORSION)
+    def _ein_fall(self, p: Protokoll, zwischen: Zwischenwerte, werte: Verbundwerte,
+                  bezug: Tuple[float, float], fall: Lastfall) -> Fallausgang:
         moment = abs(fall.M_y) * 1e3
-        if fall.N == 0.0 and moment <= wd.KEIN_MOMENT:
-            p.text(OHNE_EINWIRKUNG)
-            return self.urteil(d_grad, fall.name, UNBESCHRAENKT, OHNE_EINWIRKUNG)
         if fall.M_y < 0.0:
             p.text(OHNE_BLECH)
         starr, zustand = bd.plastisch(self.verbund, werte.zug, werte.druck, fall.N,
                                       fall.M_y * 1e3, bezug)
         if zustand is None:
             p.text(JENSEITS)
-            return self._normalkraft(p, zwischen, starr, d_grad, fall,
+            return self._normalkraft(p, zwischen, starr, fall,
                                      "N_Ed jenseits der reinen Normalkraft.")
         if moment <= wd.KEIN_MOMENT:
-            return self._normalkraft(p, zwischen, starr, d_grad, fall, "Reine Normalkraft.")
+            return self._normalkraft(p, zwischen, starr, fall, "Reine Normalkraft.")
         M_Ed = zwischen.moment("M_Ed", "M_{Ed}", moment / 1e3)
         bloecke = starr.bloecke(zustand.linie)
         begruendung = (f"Plastisch, bei N_Ed = {fall.N / 1e3:.1f} kN"
@@ -446,12 +438,10 @@ class BlechBiegungQA(Nachweis):
                 p.hinweis(GEGENRICHTUNG)
                 M_Rd = zwischen.moment("M_Rd_richtung", r"M_{Rd}", 0.0)
                 begruendung = GEGENRICHTUNG
-        v = Vergleich(M_Ed, M_Rd)
-        v.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, v, begruendung)
+        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd), begruendung=begruendung)
 
     def _normalkraft(self, p: Protokoll, zwischen: Zwischenwerte, starr: Starrplastisch,
-                     d_grad: WertDef, fall: Lastfall, text: str) -> NachweisUrteil:
+                     fall: Lastfall, text: str) -> Fallausgang:
         """Ohne Moment, oder wo die Normalkraft allein nicht traegt: ``N_Ed`` gegen ``N_pl,Rd``."""
         zug = fall.N > 0.0
         N_Ed = zwischen.kraft("N_Ed", "N_{Ed}", fall.N)
@@ -459,9 +449,7 @@ class BlechBiegungQA(Nachweis):
                               starr.zugkraft if zug else -starr.druckkraft)
         p.wert(N_Rd, titel=f"{'Zug' if zug else 'Druck'}widerstand, Σ A · f je Werkstoff",
                referenz=bd.REFERENZ_BIEGUNG)
-        v = Vergleich(N_Ed, N_Rd)
-        v.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, v, text)
+        return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd), begruendung=text)
 
 
 class BlechSchubQA(Nachweis):
@@ -477,16 +465,12 @@ class BlechSchubQA(Nachweis):
         self.lastfaelle = list(lastfaelle)
         self.kennzahlen = kennzahlen
         basis = f"{analyse.id}.nachweis.blech_schub"
-        self.d_querkraft: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.querkraft",
-                             rf"\alpha_{{eff,V,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Querkraft – {f.name}", bd.REFERENZ_QUERKRAFT)
-            for f in self.lastfaelle}
-        self.d_laengsschub: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.laengsschub",
-                             rf"\alpha_{{eff,L,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Längsschub – {f.name}", bd.REFERENZ_LAENGSSCHUB)
-            for f in self.lastfaelle}
+        self.d_querkraft = grade_je_fall(basis, self.lastfaelle, "eff,V",
+                                         "Erfüllungsgrad Querkraft", bd.REFERENZ_QUERKRAFT,
+                                         endung="querkraft")
+        self.d_laengsschub = grade_je_fall(basis, self.lastfaelle, "eff,L",
+                                           "Erfüllungsgrad Längsschub", bd.REFERENZ_LAENGSSCHUB,
+                                           endung="laengsschub")
         self.lesen = [k for k in ("V_Rd", "V_L_Rd") if k in kennzahlen.d]
         """Was die Kennzahlen an Widerstaenden haben -- was fehlt, sagen sie selbst."""
         super().__init__(basis, ausgaben=[*self.d_querkraft.values(),
@@ -496,7 +480,7 @@ class BlechSchubQA(Nachweis):
                          referenz="SIA 264:2014, 5.4.3.3; 5.4.3.5", abschnitt=analyse.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel(self.LANGNAME)
+        p.titel(self.langname)
         p.erklaerung(
             "Je Lastfall die Querkraft V_z,Ed über die ganze Breite der Decke, gegen ihren "
             "Querkraftwiderstand und gegen den Längsschubwiderstand zwischen Blech und Beton – "

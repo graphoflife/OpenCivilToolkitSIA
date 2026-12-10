@@ -25,15 +25,14 @@ from __future__ import annotations
 
 from typing import Dict, List, Optional, Sequence
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
+from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import CM3, MIO_MM4, Groesse, fest
-from opencivil.core.latex import Mathe, als_text
-from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich,
-    grad_def,
-)
+from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import Wert
+from opencivil.nachweis.lastfallnachweis import (
+    Lastfallnachweis, ansatz_erfuellungsgrad, einwirkungstabelle, richtungswiderstand,
+)
 from opencivil.nachweis.qa_stahl import glied_text
 from opencivil.nachweis.qa_stahl_kennzahlen import REFERENZ_38, REFERENZ_40, REFERENZ_55
 from opencivil.nachweis.qa_stahl_werte import (
@@ -41,7 +40,6 @@ from opencivil.nachweis.qa_stahl_werte import (
     stoffbezuege,
 )
 from opencivil.querschnitt.analyse import Querschnittsanalyse
-from opencivil.querschnitt.biegung import Biegung
 from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.stahlbau import stabilitaet as st
 from opencivil.stahlbau import widerstand as wd
@@ -60,38 +58,40 @@ def _seite_der(g: wd.Glied, faktor: float) -> Zugseite:
     return st.seite_von(g.achse, faktor * g.a + g.b)
 
 
-class StahlStabilitaetQA(Nachweis):
+class StahlStabilitaetQA(Lastfallnachweis):
     """Knicken und Kippen eines Stahlstabs, je Fall -- siehe Dateikopf."""
 
     THEMA = "Knicken und Kippen"
     ART = "Stab"
+    KURZ = "stabilitaet"
 
     def __init__(self, analyse: Querschnittsanalyse, faelle: Sequence[st.Stabfall],
                  kurven: Dict[str, st.Knickkurve]) -> None:
-        self.analyse = analyse
-        self.faelle = list(faelle)
         self.kurven = dict(kurven)
         self.stahl = Stahlquerschnitt(analyse.flaechen, analyse.eltern)
         self.profil = st.einzelprofil((f.kennung, f.profil) for f in analyse.flaechen)
-        basis = f"{analyse.id}.nachweis.stabilitaet"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Knicken und Kippen – {f.name}", st.REFERENZ_50)
-            for f in self.faelle}
         stoffe = {g.stoff.id: g.stoff for g in self.stahl.gruppen}.values()
         bezuege = ([Eingabebezug(k, analyse.id_von(k)) for k in ("y_S", "z_S", "A", "I_y", "I_z")]
                    + [Eingabebezug("I_T", analyse.d_torsion.id)]
                    + stoffbezuege(self.stahl) + [s.bezug("G_a") for s in stoffe])
-        super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()), bezuege=bezuege,
-                         titel=f"Knicken und Kippen – {analyse.name}",
+        super().__init__(analyse, faelle, bezuege=bezuege,
                          referenz="SIA 263:2013, 4.5; 5.1.9; 5.1.10; 5.3.9",
-                         abschnitt=analyse.abschnitt)
+                         gradreferenz=st.REFERENZ_50)
+
+    def belastet(self, fall: st.Stabfall) -> bool:
+        return fall.N != 0.0 or any(self.analyse.biegung.wirkt(fall.M_y, fall.M_z))
+
+    def einwirkung(self, p: Protokoll, fall: st.Stabfall) -> None:
+        einwirkungstabelle(
+            p, self.analyse.biegung, fall,
+            ("N", "M_y", "psi_y", "M_z", "psi_z", "L_K_y", "L_K_z", "L_D"),
+            kopf="Einwirkung und Stab",
+            titel="Einwirkung 1. Ordnung, ohne Imperfektionen; eine Länge null heisst gehalten")
 
     # -- Pruefen ----------------------------------------------------------------
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel("Knicken und Kippen")
+        p.titel(self.langname)
         sw = Stahlwerte(self.stahl, e, self.analyse.wahl)
         gruppen = range(len(self.stahl.gruppen))
         stab = st.Stab(
@@ -107,30 +107,19 @@ class StahlStabilitaetQA(Nachweis):
             "nach der Knickspannungskurve, um die starke Achse das Kippen, dann das "
             "Zusammenwirken. Die Normalkraft bleibt, die Momente wachsen, bis die Gleichung "
             "aufgeht.")
-        p.ansatz(r"\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}",
-                 titel="Erfüllungsgrad bei fester Normalkraft und fester Richtung")
+        ansatz_erfuellungsgrad(p)
         if stab.profil is not None:
             p.text(f"Der Querschnitt ist ein {stab.profil.name}: daraus kommen die "
                    f"Knickspannungskurven, die nicht gewählt sind, und der Druckgurt.")
-        urteile = [self._ein_fall(p, e, sw, stab, fall) for fall in self.faelle]
-        return Ausfuehrung({}, urteile)
+        return self.je_fall(p, lambda fall, werte: self._ein_fall(p, werte, e, sw, stab, fall))
 
     # -- Ein Fall ---------------------------------------------------------------
 
-    def _ein_fall(self, p: Protokoll, e: Eingaben, sw: Stahlwerte, stab: st.Stab,
-                  fall: st.Stabfall) -> NachweisUrteil:
-        werte = Zwischenwerte(f"{self.id}.{fall.kennung}")
-        d_grad = self.d_ausnutzung[fall.name]
-        biegung = self.analyse.biegung
-        p.titel(fall.name, ebene=3)
-        _einwirkung(p, biegung, fall)
-        if fall.N == 0.0 and not any(biegung.wirkt(fall.M_y, fall.M_z)):
-            p.text(OHNE_EINWIRKUNG)
-            return self.urteil(d_grad, fall.name, UNBESCHRAENKT, OHNE_EINWIRKUNG)
+    def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, e: Eingaben, sw: Stahlwerte,
+                  stab: st.Stab, fall: st.Stabfall) -> Fallausgang:
         x = st.rechnen(stab, fall)
         if x.fehlt:
-            p.hinweis(x.fehlt)
-            return self.urteil(d_grad, fall.name, NICHT_FUEHRBAR, x.fehlt)
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=x.fehlt)
         _, wer = klassen(p, x.x.zustaende, x.x.freie, "Bleche im Fall")
         p.wert(werte.zahl("klasse", r"\mathrm{QK}", float(x.klasse), "Querschnittsklasse",
                           stellen=0),
@@ -150,20 +139,17 @@ class StahlStabilitaetQA(Nachweis):
                 r.gleichung_51()
         if x.alpha_9 is not None:
             r.kippen_allein()
-        return self._urteil(p, werte, r, d_grad, fall)
+        return self._urteil(p, werte, r)
 
-    def _urteil(self, p: Protokoll, werte: Zwischenwerte, r: "_Herleitung", d_grad: WertDef,
-                fall: st.Stabfall) -> NachweisUrteil:
+    def _urteil(self, p: Protokoll, werte: Zwischenwerte, r: "_Herleitung") -> Fallausgang:
         """Der Vergleich: die Momente gegen ihren Widerstand -- ohne Moment die Normalkraft."""
         x = r.x
         N_Ed = werte.kraft("N_Ed", "N_{Ed}", x.N)
         if x.alpha_N is not None:
             p.text("Schon die Normalkraft allein trägt nicht: so weit müsste sie kleiner sein.")
-            v = Vergleich(N_Ed, werte.kraft("N_Rd_stab", r"N_{Rd}", x.N * x.alpha_N))
-            v.zeile(p, d_grad)
-            return self.urteil(
-                d_grad, fall.name, v,
-                f"Klasse {x.klasse}: schon N_Ed allein überschreitet den Widerstand.")
+            return Fallausgang(
+                ausgang=Vergleich(N_Ed, werte.kraft("N_Rd_stab", r"N_{Rd}", x.N * x.alpha_N)),
+                begruendung=f"Klasse {x.klasse}: schon N_Ed allein überschreitet den Widerstand.")
         if not x.mit_moment:
             if x.g62:
                 R = werte.kraft("N_Rd_stab", r"N_{Rd}", x.N * x.alpha)
@@ -172,39 +158,17 @@ class StahlStabilitaetQA(Nachweis):
                 R = werte.kraft("N_K_Rd", r"N_{K,Rd}", -x.N_K_Rd)
                 p.wert(R, titel="Der kleinere Knickwiderstand", referenz=st.REFERENZ_KNICKEN)
                 text = f"Klasse {x.klasse}, ohne Moment."
-            v = Vergleich(N_Ed, R)
-            v.zeile(p, d_grad)
-            return self.urteil(d_grad, fall.name, v, text)
+            return Fallausgang(ausgang=Vergleich(N_Ed, R), begruendung=text)
         M = self.analyse.biegung.betrag(x.M["y"], x.M["z"])
         M_Ed = werte.moment("M_Ed", "M_{Ed}", M / 1e3)
-        M_Rd = werte.moment("M_Rd", "M_{Rd}", x.alpha * M / 1e3)
-        p.formel(M_Rd, r"@lam \cdot @M", {"lam": werte.zahl("lambda", r"\lambda", x.alpha),
-                                          "M": M_Ed},
-                 titel="Widerstand in der Richtung der Einwirkung")
-        v = Vergleich(M_Ed, M_Rd)
-        v.zeile(p, d_grad)
+        M_Rd = richtungswiderstand(p, werte, M_Ed, x.alpha)
         massgebend = ("(62) und (63)" if x.g62 else
                       "(51)" if x.g51 is not None and x.alpha == x.g51.alpha else "(50)")
         if x.alpha_9 is not None and x.alpha == x.alpha_9:
             massgebend = "Kippen nach (9)"
         bei = f", bei N_Ed = {x.N / 1e3:.1f} kN" if x.N else ""
-        return self.urteil(d_grad, fall.name, v,
-                           f"Klasse {x.klasse}, massgebend {massgebend}{bei}.")
-
-
-def _einwirkung(p: Protokoll, biegung: Biegung, fall: st.Stabfall) -> None:
-    """Die Einwirkung und der Stab als Tabelle -- einachsig ohne M_z."""
-    zeilen = [["N_Ed", Mathe(fest(fall.N / 1e3, 1)), "kN"]]
-    for achse, M in biegung.momente(fall.M_y, fall.M_z):
-        zeilen.append([f"M_{achse},Ed", Mathe(fest(M / 1e3, 1)), "kNm"])
-        if M:
-            zeilen.append([f"ψ_{achse}", Mathe(fest(fall.psi(achse), 2)), ""])
-    zeilen += [["L_K,y", Mathe(fest(fall.L_K_y, 2)), "m"],
-               ["L_K,z", Mathe(fest(fall.L_K_z, 2)), "m"],
-               ["L_D", Mathe(fest(fall.L_D, 2)), "m"]]
-    p.tabelle(kopf=["Einwirkung und Stab", "Wert", ""], zeilen=zeilen,
-              titel="Einwirkung 1. Ordnung, ohne Imperfektionen; eine Länge null heisst gehalten",
-              ausrichtung="lrl")
+        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
+                           begruendung=f"Klasse {x.klasse}, massgebend {massgebend}{bei}.")
 
 
 class _Herleitung:

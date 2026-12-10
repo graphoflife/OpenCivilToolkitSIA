@@ -31,21 +31,18 @@ from typing import Dict, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Eingaben
 from opencivil.core.einheiten import MIO_MM4, MNM2, Groesse, fest
-from opencivil.core.latex import Mathe, als_text
-from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich,
-    grad_def,
-)
+from opencivil.core.latex import Mathe
+from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import Wert
 from opencivil.material.basis import Baustoffart
+from opencivil.nachweis.lastfallnachweis import Lastfallnachweis, einwirkungstabelle
 from opencivil.nachweis.qa_stahl_stabilitaet import ABMINDERUNG
 from opencivil.nachweis.qa_verbund_kennzahlen import ANSATZ_14, NAME_14, REFERENZ_14, verbund_von
 from opencivil.nachweis.qa_verbund_werte import (
     BETON_FAKTOR, MODUL, SPANNUNG, Verbundwerte, stoffbezuege,
 )
 from opencivil.querschnitt.analyse import Querschnittsanalyse
-from opencivil.querschnitt.biegung import Biegung
 from opencivil.stahlbau import stabilitaet as st
 from opencivil.verbund import stuetze as vs
 
@@ -88,35 +85,37 @@ def _nulllinie(lage: Optional[float]) -> str:
     return f"die Nulllinie {abs(lage):.1f} mm von der Mitte zur {seite} Seite"
 
 
-class VerbundStuetzeQA(Nachweis):
+class VerbundStuetzeQA(Lastfallnachweis):
     """Eine Verbundstuetze, je Fall -- siehe Dateikopf. ``kriechzahl`` ist ``φ(t,t_0)``."""
 
     THEMA = "Verbundstütze"
     ART = "Stab"
+    KURZ = "verbund_stuetze"
 
     def __init__(self, analyse: Querschnittsanalyse, faelle: Sequence[st.Stabfall],
                  kriechzahl: float) -> None:
-        self.analyse = analyse
-        self.faelle = list(faelle)
         self.kriechzahl = kriechzahl
         self.verbund = verbund_von(analyse)
-        basis = f"{analyse.id}.nachweis.verbund_stuetze"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Verbundstütze – {f.name}", REFERENZ)
-            for f in self.faelle}
         moduln = [g.stoff.bezug(MODUL[g.stoff.art]) for g in self.verbund.gruppen
                   if g.stoff.art is not Baustoffart.BAUSTAHL]
-        super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
-                         bezuege=stoffbezuege(self.verbund) + moduln,
-                         titel=f"Verbundstütze – {analyse.name}", referenz=REFERENZ,
-                         abschnitt=analyse.abschnitt)
+        super().__init__(analyse, faelle, bezuege=stoffbezuege(self.verbund) + moduln,
+                         referenz=REFERENZ)
+
+    def belastet(self, fall: st.Stabfall) -> bool:
+        """Gedrueckt -- oder mit Moment, dann sagt der Fall, dass die Stuetze nicht knickt."""
+        return fall.N < 0.0 or any(self.analyse.biegung.wirkt(fall.M_y, fall.M_z))
+
+    def einwirkung(self, p: Protokoll, fall: st.Stabfall) -> None:
+        einwirkungstabelle(
+            p, self.analyse.biegung, fall,
+            ("N", "N_G", "M_y", "psi_y", "M_z", "psi_z", "L_K_y", "L_K_z", "L"),
+            kopf="Einwirkung und Stütze",
+            titel="Einwirkung 1. Ordnung, ohne Imperfektion; eine Knicklänge null heisst gehalten")
 
     # -- Pruefen ----------------------------------------------------------------
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel("Verbundstütze")
+        p.titel(self.langname)
         p.erklaerung(ERKLAERUNG)
         art, grund = vs.querschnittsart(self.verbund)
         if art is None:
@@ -133,50 +132,28 @@ class VerbundStuetzeQA(Nachweis):
         q = _Querschnitt(p, werte, stuetze, self.id)
         if stuetze.fehlt:
             return self._grau(p, stuetze.fehlt)
-        return Ausfuehrung({}, [self._ein_fall(p, q, fall) for fall in self.faelle])
+        return self.je_fall(p, lambda fall, werte: self._ein_fall(p, werte, q, fall))
 
     def _grau(self, p: Protokoll, grund: str) -> Ausfuehrung:
         """Jeder Fall grau, mit demselben Grund: er liegt am Querschnitt."""
         p.hinweis(grund)
-        return Ausfuehrung({}, [self.urteil(self.d_ausnutzung[f.name], f.name, NICHT_FUEHRBAR,
-                                            grund) for f in self.faelle])
+        return self.je_teil(p, self.faelle,
+                            lambda _: Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=grund))
 
     # -- Ein Fall ---------------------------------------------------------------
 
-    def _ein_fall(self, p: Protokoll, q: "_Querschnitt", fall: st.Stabfall) -> NachweisUrteil:
-        d_grad = self.d_ausnutzung[fall.name]
-        p.titel(fall.name, ebene=3)
-        _einwirkung(p, self.analyse.biegung, fall)
-        M = vs.momente(self.analyse.biegung.wirkt(fall.M_y, fall.M_z))
+    def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, q: "_Querschnitt",
+                  fall: st.Stabfall) -> Fallausgang:
         if fall.N >= 0.0:
-            text = NICHT_GEDRUECKT if any(M.values()) else OHNE_EINWIRKUNG
-            p.text(text)
-            return self.urteil(d_grad, fall.name, UNBESCHRAENKT, text)
-        x = vs.rechnen(q.s, fall, self.kriechzahl, M)
+            return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=NICHT_GEDRUECKT)
+        x = vs.rechnen(q.s, fall, self.kriechzahl,
+                       vs.momente(self.analyse.biegung.wirkt(fall.M_y, fall.M_z)))
         if x.fehlt:
-            p.hinweis(x.fehlt)
-            return self.urteil(d_grad, fall.name, NICHT_FUEHRBAR, x.fehlt)
-        r = _Fall(p, Zwischenwerte(f"{self.id}.{fall.kennung}"), q, x, self.kriechzahl)
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=x.fehlt)
+        r = _Fall(p, werte, q, x, self.kriechzahl)
         name, _ = x.massgebend
-        v = r.vergleiche[name]
-        v.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, v, f"{name}, bei N_Ed = {fall.N / 1e3:.1f} kN.")
-
-
-def _einwirkung(p: Protokoll, biegung: Biegung, fall: st.Stabfall) -> None:
-    """Die Einwirkung und die Stuetze als Tabelle -- einachsig ohne M_z."""
-    zeilen = [["N_Ed", Mathe(fest(fall.N / 1e3, 1)), "kN"],
-              ["N_G,Ed/N_Ed", Mathe(fest(100.0 * fall.staendig, 0)), "%"]]
-    for achse, M in biegung.momente(fall.M_y, fall.M_z):
-        zeilen.append([f"M_{achse},Ed", Mathe(fest(M / 1e3, 1)), "kNm"])
-        if M:
-            zeilen.append([f"ψ_{achse}", Mathe(fest(fall.psi(achse), 2)), ""])
-    zeilen += [["L_K,y", Mathe(fest(fall.L_K_y, 2)), "m"],
-               ["L_K,z", Mathe(fest(fall.L_K_z, 2)), "m"],
-               ["L", Mathe(fest(fall.L, 2)), "m"]]
-    p.tabelle(kopf=["Einwirkung und Stütze", "Wert", ""], zeilen=zeilen,
-              titel="Einwirkung 1. Ordnung, ohne Imperfektion; eine Knicklänge null heisst "
-                    "gehalten", ausrichtung="lrl")
+        return Fallausgang(ausgang=r.vergleiche[name],
+                           begruendung=f"{name}, bei N_Ed = {fall.N / 1e3:.1f} kN.")
 
 
 class _Querschnitt:

@@ -1,5 +1,5 @@
 ---
-erzeugt: ed59b4f2f198
+erzeugt: 89516d927875
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -683,7 +683,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Eigengewicht eines Stabs]] · [[opencivil.stabwerk.rechnung#_gewicht_je_meter|_gewicht_je_meter]]
 - [[Einwirkung im normierten Diagramm]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Erfüllungsgrad]] · [[opencivil.core.nachweis#Vergleich.zeile|Vergleich.zeile]]
-- [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]] · [[opencivil.nachweis.qa_holz#HolzBiegungQA.pruefe|HolzBiegungQA.pruefe]], [[opencivil.nachweis.qa_holz_stabilitaet#HolzStabilitaetQA.pruefe|HolzStabilitaetQA.pruefe]], [[opencivil.nachweis.qa_stahl#StahlBiegungQA|StahlBiegungQA._ansatz]], [[opencivil.nachweis.qa_stahl_stabilitaet#StahlStabilitaetQA.pruefe|StahlStabilitaetQA.pruefe]], [[opencivil.nachweis.qa_verbund#VerbundBiegungQA|VerbundBiegungQA._ansatz]], [[opencivil.nachweis.schiefe_biegung#SchiefeBiegung|SchiefeBiegung._protokoll_ansatz]]
+- [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]] · [[opencivil.nachweis.lastfallnachweis#ansatz_erfuellungsgrad|ansatz_erfuellungsgrad]]
 - [[Fiktiver Durchmesser einer verschmierten Linie]] · [[opencivil.nachweis.stabgrenzen#_protokoll_fiktiv|_protokoll_fiktiv]]
 - [[Fläche der Längsbewehrung]] · [[opencivil.pfahl.innen#InnererWiderstand|InnererWiderstand._bohrpfahl]]
 - [[Fläche des Auflagers]] · [[opencivil.mauerwerk.nachweise#Teilflaechen.stelle|Teilflaechen.stelle]]

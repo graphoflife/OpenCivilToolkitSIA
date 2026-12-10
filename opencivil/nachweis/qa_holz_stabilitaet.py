@@ -42,24 +42,22 @@ from __future__ import annotations
 import math
 from typing import AbstractSet, Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
+from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
-from opencivil.core.latex import Mathe, als_text
-from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich,
-    grad_def,
-)
+from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import Wert
 from opencivil.holzbau import gleichungen as gl
 from opencivil.holzbau.querschnitt import starke_achse
 from opencivil.material.holz import eta_t
-from opencivil.nachweis.qa_holz import ERFUELLUNGSGRAD, ansaetze, bemessungswerte
+from opencivil.nachweis.lastfallnachweis import (
+    Lastfallnachweis, ansatz_erfuellungsgrad, einwirkungstabelle, richtungswiderstand,
+)
+from opencivil.nachweis.qa_holz import ansaetze, bemessungswerte
 from opencivil.nachweis.qa_holz_werte import (
     KENNWERTE, KENNWERTE_STAB, HolzwerteQA, beiwert, kennwert, stoffbezuege,
 )
 from opencivil.querschnitt.analyse import Querschnittsanalyse
-from opencivil.querschnitt.biegung import Biegung
 from opencivil.stahlbau.stabilitaet import Stabfall
 
 #: Warum ein Querschnitt, der kein Rechteck ist, beim Kippen grau steht.
@@ -74,35 +72,34 @@ NICHTS_ZU_PRUEFEN = ("Kein Knicken und kein Kippen: der Stab ist nicht gedrückt
 REFERENZ = "SIA 265:2012, 4.2.8; 4.2.9"
 
 
-class HolzStabilitaetQA(Nachweis):
+class HolzStabilitaetQA(Lastfallnachweis):
     """Knicken und Kippen eines Holzstabs, je Fall -- siehe Dateikopf."""
 
     THEMA = "Knicken und Kippen eines Holzstabs"
     LANGNAME = "Knicken und Kippen"
     ART = "Stab"
+    KURZ = "holz_stab"
 
     def __init__(self, analyse: Querschnittsanalyse, faelle: Sequence[Stabfall],
                  werte: HolzwerteQA, stossartig: AbstractSet[str] = frozenset()) -> None:
-        self.analyse = analyse
-        self.faelle = list(faelle)
         self.werte = werte
         self.stossartig = frozenset(stossartig)
-        basis = f"{analyse.id}.nachweis.holz_stab"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Knicken und Kippen – {f.name}", REFERENZ)
-            for f in self.faelle}
         bezuege = ([Eingabebezug(k, analyse.id_von(k)) for k in ("A", "I_y", "I_z")]
                    + werte.als_eingaben() + stoffbezuege(werte.stoff, *KENNWERTE, *KENNWERTE_STAB))
-        super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()), bezuege=bezuege,
-                         titel=f"Knicken und Kippen – {analyse.name}", referenz=REFERENZ,
-                         abschnitt=analyse.abschnitt)
+        super().__init__(analyse, faelle, bezuege=bezuege, referenz=REFERENZ)
+
+    def belastet(self, fall: Stabfall) -> bool:
+        return fall.N != 0.0 or any(self._momente(fall).values())
+
+    def einwirkung(self, p: Protokoll, fall: Stabfall) -> None:
+        einwirkungstabelle(p, self.analyse.biegung, fall,
+                           ("N", "M_y", "M_z", "L_K_y", "L_K_z", "L_D"), kopf="Einwirkung und Stab",
+                           titel="Einwirkung und Stab – eine Länge null heisst gehalten")
 
     # -- Pruefen ----------------------------------------------------------------
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel(self.LANGNAME)
+        p.titel(self.langname)
         p.erklaerung(
             "Der Stab hat den gezeichneten Querschnitt. Je Achse für sich: wo er gedrückt ist "
             "und eine Knicklänge hat, mindert k_c die Druckfestigkeit; um die starke Achse, wo "
@@ -114,10 +111,8 @@ class HolzStabilitaetQA(Nachweis):
                   "und (38) – nach Vorgabe, nicht nachgeschlagen.")
         bemessungswerte(p)
         ansaetze(p, self._gleichungen(e))
-        p.ansatz(ERFUELLUNGSGRAD,
-                 titel="Erfüllungsgrad bei fester Normalkraft und fester Richtung")
-        urteile = [self._ein_fall(p, e, fall) for fall in self.faelle]
-        return Ausfuehrung({}, urteile)
+        ansatz_erfuellungsgrad(p)
+        return self.je_fall(p, lambda fall, werte: self._ein_fall(p, werte, e, fall))
 
     def _gleichungen(self, e: Eingaben) -> set:
         """Welche Gleichungen die Faelle brauchen -- fuer die Ansaetze vorweg."""
@@ -142,25 +137,17 @@ class HolzStabilitaetQA(Nachweis):
 
     # -- Ein Fall ---------------------------------------------------------------
 
-    def _ein_fall(self, p: Protokoll, e: Eingaben, fall: Stabfall) -> NachweisUrteil:
-        werte = Zwischenwerte(f"{self.id}.{fall.kennung}")
-        d_grad = self.d_ausnutzung[fall.name]
-        p.titel(fall.name, ebene=3)
-        _einwirkung(p, self.analyse.biegung, fall)
+    def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, e: Eingaben,
+                  fall: Stabfall) -> Fallausgang:
         M = self._momente(fall)
-        if fall.N == 0.0 and not any(M.values()):
-            p.text(OHNE_EINWIRKUNG)
-            return self.urteil(d_grad, fall.name, UNBESCHRAENKT, OHNE_EINWIRKUNG)
         kipp = self._kippachse(e)
         kippt = fall.L_D > 0.0 and M[kipp] != 0.0
         if kippt and not self.werte.holz.rechteck:
-            p.hinweis(KIPPEN_NUR_RECHTECK)
-            return self.urteil(d_grad, fall.name, NICHT_FUEHRBAR, KIPPEN_NUR_RECHTECK)
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=KIPPEN_NUR_RECHTECK)
         knickt = {a: fall.N < 0.0 and fall.knicklaenge(a) > 0.0 for a in ("y", "z")}
         achsen = [a for a in ("y", "z") if knickt[a] or (kippt and a == kipp)]
         if not achsen:
-            p.text(NICHTS_ZU_PRUEFEN)
-            return self.urteil(d_grad, fall.name, UNBESCHRAENKT, NICHTS_ZU_PRUEFEN)
+            return Fallausgang(ausgang=UNBESCHRAENKT, begruendung=NICHTS_ZU_PRUEFEN)
         if any(M[a] and fall.psi(a) != 1.0 for a in ("y", "z")):
             p.text("ψ zählt beim Holz nicht: (37) und (38) nehmen das grösste Moment im Stab, "
                    "wie es oben steht.")
@@ -168,10 +155,10 @@ class HolzStabilitaetQA(Nachweis):
                                                          fall.name in self.stossartig),
                         fall, M, eta_t(fall.name in self.stossartig))
         ergebnisse = [r.achse(a, knickt[a], kippt and a == kipp) for a in achsen]
-        return self._urteil(p, werte, r, d_grad, fall, min(ergebnisse, key=lambda x: x[1].alpha))
+        return self._urteil(p, werte, r, fall, min(ergebnisse, key=lambda x: x[1].alpha))
 
-    def _urteil(self, p: Protokoll, werte: Zwischenwerte, r: "_Herleitung", d_grad: WertDef,
-                fall: Stabfall, massgebend: Tuple[str, gl.Stabachse]) -> NachweisUrteil:
+    def _urteil(self, p: Protokoll, werte: Zwischenwerte, r: "_Herleitung", fall: Stabfall,
+                massgebend: Tuple[str, gl.Stabachse]) -> Fallausgang:
         """Der Vergleich der massgebenden Achse: die Momente gegen ihren Widerstand, ohne Druck."""
         a, x = massgebend
         N_Ed = werte.kraft("N_Ed", "N_{Ed}", fall.N)
@@ -180,29 +167,13 @@ class HolzStabilitaetQA(Nachweis):
             if x.biegung:
                 p.text(f"Um {a} trägt schon die Druckkraft allein nicht: so weit müsste sie "
                        f"kleiner sein.")
-            v = Vergleich(N_Ed, r.knickwiderstand(a, fall.N * x.alpha))
-            v.zeile(p, d_grad)
-            return self.urteil(d_grad, fall.name, v, f"{x.gleichung} um {a}{bei}.")
+            return Fallausgang(ausgang=Vergleich(N_Ed, r.knickwiderstand(a, fall.N * x.alpha)),
+                               begruendung=f"{x.gleichung} um {a}{bei}.")
         M_Ed = werte.moment(f"M_{a}_Ed", rf"M_{{{a},Ed}}", abs(r.M[a]))
-        M_Rd = werte.moment(f"M_{a}_Rd", rf"M_{{{a},Rd}}", x.alpha * abs(r.M[a]))
-        p.formel(M_Rd, r"@lam \cdot @M", {"lam": werte.zahl("lambda", r"\lambda", x.alpha),
-                                          "M": M_Ed},
-                 titel="Widerstand in der Richtung der Einwirkung")
-        v = Vergleich(M_Ed, M_Rd)
-        v.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, v, f"{x.gleichung} um {a}{bei}.")
-
-
-def _einwirkung(p: Protokoll, biegung: Biegung, fall: Stabfall) -> None:
-    """Die Einwirkung und der Stab als Tabelle -- einachsig ohne M_z."""
-    zeilen = [["N_Ed", Mathe(fest(fall.N / 1e3, 1)), "kN"]]
-    zeilen += [[f"M_{achse},Ed", Mathe(fest(M / 1e3, 1)), "kNm"]
-               for achse, M in biegung.momente(fall.M_y, fall.M_z)]
-    zeilen += [["L_K,y", Mathe(fest(fall.L_K_y, 2)), "m"],
-               ["L_K,z", Mathe(fest(fall.L_K_z, 2)), "m"],
-               ["L_D", Mathe(fest(fall.L_D, 2)), "m"]]
-    p.tabelle(kopf=["Einwirkung und Stab", "Wert", ""], zeilen=zeilen,
-              titel="Einwirkung und Stab – eine Länge null heisst gehalten", ausrichtung="lrl")
+        M_Rd = richtungswiderstand(p, werte, M_Ed, x.alpha, kurz=f"M_{a}_Rd",
+                                   symbol=rf"M_{{{a},Rd}}")
+        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
+                           begruendung=f"{x.gleichung} um {a}{bei}.")
 
 
 class _Herleitung:

@@ -9921,6 +9921,24 @@
       ]
     },
     {
+      "name": "opencivil.nachweis.lastfallnachweis",
+      "pfad": "Python/opencivil.nachweis.lastfallnachweis.md",
+      "art": "modul",
+      "kurz": "was die Nachweise je Fall der Querschnittsanalyse teilen.",
+      "stichworte": [
+        "einwirkungstabelle",
+        "schluss",
+        "ansatz_erfuellungsgrad",
+        "richtungswiderstand",
+        "nur_normalkraft",
+        "Lastfallnachweis",
+        "Lastfallnachweis.kennung",
+        "Lastfallnachweis.belastet",
+        "Lastfallnachweis.einwirkung",
+        "Lastfallnachweis.je_fall"
+      ]
+    },
+    {
       "name": "opencivil.nachweis.linie",
       "pfad": "Python/opencivil.nachweis.linie.md",
       "art": "modul",
@@ -9981,6 +9999,8 @@
         "KennzahlenBlechQA._form",
         "_zieht",
         "BlechBiegungQA",
+        "BlechBiegungQA.belastet",
+        "BlechBiegungQA.einwirkung",
         "BlechBiegungQA.pruefe",
         "BlechBiegungQA._normalkraft",
         "BlechSchubQA",
@@ -10025,12 +10045,13 @@
       "kurz": "die Lastfaelle eines Holzquerschnitts nach SIA 265:2012.",
       "stichworte": [
         "bezuege",
-        "einwirkung",
         "ansaetze",
         "bemessungswerte",
         "_bruch",
         "_Fall",
         "HolzBiegungQA",
+        "HolzBiegungQA.belastet",
+        "HolzBiegungQA.einwirkung",
         "HolzBiegungQA.pruefe",
         "HolzBiegungQA._rechnen",
         "HolzBiegungQA._normalspannung",
@@ -10038,6 +10059,8 @@
         "HolzBiegungQA._normalkraftwiderstand",
         "HolzSchubQA",
         "HolzSchubQA._schub",
+        "HolzSchubQA.belastet",
+        "HolzSchubQA.einwirkung",
         "HolzSchubQA.pruefe",
         "HolzSchubQA._querkraft"
       ]
@@ -10060,12 +10083,13 @@
       "kurz": "Knicken und Kippen eines Holzstabs nach SIA 265:2012.",
       "stichworte": [
         "HolzStabilitaetQA",
+        "HolzStabilitaetQA.belastet",
+        "HolzStabilitaetQA.einwirkung",
         "HolzStabilitaetQA.pruefe",
         "HolzStabilitaetQA._gleichungen",
         "HolzStabilitaetQA._kippachse",
         "HolzStabilitaetQA._momente",
         "HolzStabilitaetQA._urteil",
-        "_einwirkung",
         "_Herleitung",
         "_Herleitung.kennwert",
         "_Herleitung.zahl",
@@ -10145,7 +10169,10 @@
         "_bezuege",
         "querkraefte",
         "einwirkung",
+        "biegung_belastet",
         "StahlBiegungQA",
+        "StahlBiegungQA.belastet",
+        "StahlBiegungQA.einwirkung",
         "StahlBiegungQA.pruefe",
         "StahlBiegungQA._rechnen",
         "StahlBiegungQA._wirksam",
@@ -10157,6 +10184,7 @@
         "probe",
         "glied_text",
         "StahlQuerkraftQA",
+        "StahlQuerkraftQA.belastet",
         "StahlQuerkraftQA.pruefe"
       ]
     },
@@ -10184,9 +10212,10 @@
       "stichworte": [
         "_seite_der",
         "StahlStabilitaetQA",
+        "StahlStabilitaetQA.belastet",
+        "StahlStabilitaetQA.einwirkung",
         "StahlStabilitaetQA.pruefe",
         "StahlStabilitaetQA._urteil",
-        "_einwirkung",
         "_Herleitung",
         "_Herleitung.seiten",
         "_Herleitung.widerstaende",
@@ -10229,6 +10258,8 @@
       "stichworte": [
         "_bezuege",
         "VerbundBiegungQA",
+        "VerbundBiegungQA.belastet",
+        "VerbundBiegungQA.einwirkung",
         "VerbundBiegungQA.pruefe",
         "VerbundBiegungQA._rechnen",
         "VerbundBiegungQA._normalkraft",
@@ -10260,9 +10291,10 @@
       "stichworte": [
         "_nulllinie",
         "VerbundStuetzeQA",
+        "VerbundStuetzeQA.belastet",
+        "VerbundStuetzeQA.einwirkung",
         "VerbundStuetzeQA.pruefe",
         "VerbundStuetzeQA._grau",
-        "_einwirkung",
         "_Querschnitt",
         "_Querschnitt.steifigkeit",
         "_Fall",

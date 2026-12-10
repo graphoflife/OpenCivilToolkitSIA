@@ -1,5 +1,5 @@
 ---
-erzeugt: 4f4b5eb54ab3
+erzeugt: d358c484f03d
 art: formel
 tags: [formel]
 normstelle: ["SIA 263:2013, 5.1.1.2; 5.1.8", "SIA 264:2014, 5.1.2.1; 4.1.3"]
@@ -48,11 +48,8 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.qa_holz#HolzBiegungQA|HolzBiegungQA._ein_fall]]
-- [[opencivil.nachweis.qa_holz_stabilitaet#HolzStabilitaetQA._urteil|HolzStabilitaetQA._urteil]]
-- [[opencivil.nachweis.qa_stahl#StahlBiegungQA._linear|StahlBiegungQA._linear]]
+- [[opencivil.nachweis.lastfallnachweis#richtungswiderstand|richtungswiderstand]]
 - [[opencivil.nachweis.qa_stahl#probe|probe]]
-- [[opencivil.nachweis.qa_stahl_stabilitaet#StahlStabilitaetQA._urteil|StahlStabilitaetQA._urteil]]
 - [[opencivil.nachweis.schiefe_biegung#SchiefeBiegung|SchiefeBiegung._ein_fall]]
 
 ## Themen

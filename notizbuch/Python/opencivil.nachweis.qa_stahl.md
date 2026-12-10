@@ -1,5 +1,5 @@
 ---
-erzeugt: 846948b86309
+erzeugt: 17a685536507
 art: modul
 tags: [modul]
 ---
@@ -68,14 +68,21 @@ Verbunds ([[opencivil.nachweis.qa_verbund_kennzahlen]]).
 def einwirkung(p: Protokoll, analyse: Querschnittsanalyse, fall: Lastfall, *, torsion: str=OHNE_TORSION) -> None
 ```
 
-Die Einwirkung als Tabelle – je Groesse, die zaehlt, eine Zeile;
-einachsig ohne M_z und V_y. Mit `T_Ed` der Satz `torsion`, warum es
-nicht nachgewiesen wird.
+Die Einwirkung als Tabelle ([[opencivil.nachweis.lastfallnachweis#einwirkungstabelle|einwirkungstabelle]]); mit `T_Ed`
+dazu der Satz `torsion`, warum es nicht nachgewiesen wird.
+
+### biegung_belastet
+
+```python
+def biegung_belastet(biegung: Biegung, fall: Lastfall) -> bool
+```
+
+Ob Normalkraft oder ein Moment wirkt, das zaehlt – im Stahl wie im Verbund.
 
 ### StahlBiegungQA
 
 ```python
-class StahlBiegungQA(Nachweis)
+class StahlBiegungQA(Lastfallnachweis)
 ```
 
 Biegung und Normalkraft eines Stahlquerschnitts, je Lastfall – siehe Dateikopf.
@@ -83,6 +90,19 @@ Biegung und Normalkraft eines Stahlquerschnitts, je Lastfall – siehe Dateikopf
 - `THEMA = 'Stahlquerschnitt'`
 - `LANGNAME = 'Biegung und Normalkraft'`
 - `ART = 'M-N'`
+- `KURZ = 'stahl'`
+
+#### StahlBiegungQA.belastet
+
+```python
+def belastet(self, fall: Lastfall) -> bool
+```
+
+#### StahlBiegungQA.einwirkung
+
+```python
+def einwirkung(self, p: Protokoll, fall: Lastfall) -> None
+```
 
 #### StahlBiegungQA.pruefe
 
@@ -93,10 +113,10 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 #### StahlBiegungQA._rechnen
 
 ```python
-def _rechnen(self, e: Eingaben, sw: Stahlwerte, bezug: Tuple[float, float], fall: Lastfall) -> Optional[wd.Fall]
+def _rechnen(self, e: Eingaben, sw: Stahlwerte, bezug: Tuple[float, float], fall: Lastfall) -> wd.Fall
 ```
 
-Der Lastfall am Querschnitt – `None` ohne Normalkraft und Moment.
+Ein belasteter Lastfall am Querschnitt.
 
 #### StahlBiegungQA._wirksam
 
@@ -117,7 +137,7 @@ Die Seiten, die die Momente bei `λ` ziehen – ihr `W_eff` zaehlt in (60).
 #### StahlBiegungQA._linear
 
 ```python
-def _linear(self, p: Protokoll, werte: Zwischenwerte, x: wd.Fall, N_Ed: Wert, M_Ed: Wert, d_grad: WertDef, fall: Lastfall) -> NachweisUrteil
+def _linear(self, p: Protokoll, werte: Zwischenwerte, x: wd.Fall, N_Ed: Wert, M_Ed: Wert) -> Fallausgang
 ```
 
 (54) in Klasse 3, (60) in Klasse 4 – als Widerstaende geschrieben, mit `λ`.
@@ -175,7 +195,7 @@ bleibt.
 ### StahlQuerkraftQA
 
 ```python
-class StahlQuerkraftQA(Nachweis)
+class StahlQuerkraftQA(Lastfallnachweis)
 ```
 
 Die Querkraft eines Stahlquerschnitts, je Lastfall – siehe Dateikopf.
@@ -183,7 +203,15 @@ Die Querkraft eines Stahlquerschnitts, je Lastfall – siehe Dateikopf.
 - `THEMA = 'Stahlquerschnitt'`
 - `LANGNAME = 'Querkraft'`
 - `ART = 'V'`
+- `KURZ = 'stahl_v'`
+- `ZEICHEN = 'V'`
 - `REFERENZ = schub.REFERENZ_SCHUB`
+
+#### StahlQuerkraftQA.belastet
+
+```python
+def belastet(self, fall: Lastfall) -> bool
+```
 
 #### StahlQuerkraftQA.pruefe
 
@@ -198,6 +226,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 - `OHNE_TORSION = 'Torsion weist das Werkzeug beim Stahlquerschnitt nicht nach: SIA 263…` – Warum Torsion nicht nachgewiesen wird – siehe Dateikopf.
 - `OHNE_PROFIL = 'Querkraft tragen nur Profile – der Querschnitt hat keines.'` – Warum ohne Profil keine Querkraft getragen wird.
 - `LINEAR = 'Lineares Zusammenwirken im Stahlquerschnitt'` – Der Name von (54) und (60) in der Formelsammlung: als Ansatz dieselbe Gleichung.
+- `LASTEN = ('N', 'M_y', 'M_z', 'V_z', 'V_y')` – Die Groessen eines Lastfalls in seiner Einwirkung – `T_Ed` nur, wo es wirkt.
 - `MOMENT_UM = {'y': '-\\sum F_i \\cdot (z_i - z_S)', 'z': '-\\sum F_i \\cdot (y_i -…` – Wie die Probe das Moment um eine Achse schreibt.
 
 ## Braucht
@@ -208,6 +237,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]
 - [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.querschnitt.analyse]]
@@ -229,12 +259,10 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 ## Formeln aus diesem Modul
 
 - [[Biegewiderstand bis zum ersten Fliessen]] · `StahlBiegungQA._wirksam`
-- [[Erfüllungsgrad bei fester Normalkraft und fester Richtung]] · `StahlBiegungQA._ansatz`
 - [[Lineares Zusammenwirken im Stahlquerschnitt]] · `StahlBiegungQA._ansatz`
 - [[Minderung durch grosse Querkraft]] · `minderung`
 - [[Probe – Moment um y]] · `probe`
 - [[Probe – Moment um z]] · `probe`
 - [[Probe – Normalkraft]] · `krafttabelle`
-- [[Widerstand in der Richtung der Einwirkung]] · `StahlBiegungQA._linear`
 - [[Widerstand in der Richtung der Einwirkung]] · `probe`
 - [[Widerstandsmoment bis zur weitesten Faser]] · `StahlBiegungQA._wirksam`

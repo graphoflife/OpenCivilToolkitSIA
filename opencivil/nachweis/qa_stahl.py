@@ -37,15 +37,16 @@ from __future__ import annotations
 import math
 from typing import Dict, List, Optional, Sequence, Tuple
 
-from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
+from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import CM3, MIO_MM4, Groesse, fest
-from opencivil.core.latex import Mathe, als_text
-from opencivil.core.nachweis import (
-    NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich,
-    grad_def,
-)
+from opencivil.core.latex import Mathe
+from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import Wert
+from opencivil.nachweis.lastfallnachweis import (
+    Lastfallnachweis, ansatz_erfuellungsgrad, einwirkungstabelle, nur_normalkraft,
+    richtungswiderstand,
+)
 from opencivil.nachweis.qa_stahl_kennzahlen import KennzahlenStahlQA
 from opencivil.nachweis.qa_stahl_werte import (
     ELASTISCH, ROHR_KLASSE_4, WIDERSTANDSMOMENT, Stahlwerte, breiten, klassen, stoffbezuege,
@@ -94,71 +95,64 @@ def querkraefte(e: Eingaben, stahl: Stahlquerschnitt, kennzahlen: KennzahlenStah
     return wd.querkraefte(stahl, analyse.biegung.querkraft_y(fall.V_y), fall.V_z, V_Rd)
 
 
+#: Die Groessen eines Lastfalls in seiner Einwirkung -- ``T_Ed`` nur, wo es wirkt.
+LASTEN = ("N", "M_y", "M_z", "V_z", "V_y")
+
+
 def einwirkung(p: Protokoll, analyse: Querschnittsanalyse, fall: Lastfall, *,
                torsion: str = OHNE_TORSION) -> None:
     """
-    Die Einwirkung als Tabelle -- je Groesse, die zaehlt, eine Zeile;
-    einachsig ohne M_z und V_y. Mit ``T_Ed`` der Satz ``torsion``, warum es
-    nicht nachgewiesen wird.
+    Die Einwirkung als Tabelle (:func:`einwirkungstabelle`); mit ``T_Ed``
+    dazu der Satz ``torsion``, warum es nicht nachgewiesen wird.
     """
-    biegung = analyse.biegung
-    zeilen = [["N_Ed", Mathe(fest(fall.N / 1e3, 1)), "kN"]]
-    zeilen += [[f"M_{a},Ed", Mathe(fest(m / 1e3, 1)), "kNm"]
-               for a, m in biegung.momente(fall.M_y, fall.M_z)]
-    zeilen.append(["V_z,Ed", Mathe(fest(fall.V_z / 1e3, 1)), "kN"])
-    if not biegung.einachsig:
-        zeilen.append(["V_y,Ed", Mathe(fest(fall.V_y / 1e3, 1)), "kN"])
-    if fall.T:
-        zeilen.append(["T_Ed", Mathe(fest(fall.T / 1e3, 1)), "kNm"])
-    p.tabelle(kopf=["Einwirkung", "Wert", ""], zeilen=zeilen, titel="Einwirkung",
-              ausrichtung="lrl")
+    einwirkungstabelle(p, analyse.biegung, fall, LASTEN + (("T",) if fall.T else ()))
     if fall.T:
         p.hinweis(torsion)
 
 
-class StahlBiegungQA(Nachweis):
+def biegung_belastet(biegung: Biegung, fall: Lastfall) -> bool:
+    """Ob Normalkraft oder ein Moment wirkt, das zaehlt -- im Stahl wie im Verbund."""
+    return fall.N != 0.0 or biegung.betrag(fall.M_y, fall.M_z) * 1e3 > wd.KEIN_MOMENT
+
+
+class StahlBiegungQA(Lastfallnachweis):
     """Biegung und Normalkraft eines Stahlquerschnitts, je Lastfall -- siehe Dateikopf."""
 
     THEMA = "Stahlquerschnitt"
     LANGNAME = "Biegung und Normalkraft"
     ART = "M-N"
+    KURZ = "stahl"
 
     def __init__(self, analyse: Querschnittsanalyse, lastfaelle: Sequence[Lastfall],
                  kennzahlen: KennzahlenStahlQA) -> None:
-        self.analyse = analyse
-        self.lastfaelle = list(lastfaelle)
         self.kennzahlen = kennzahlen
         self.stahl = kennzahlen.stahl
-        basis = f"{analyse.id}.nachweis.stahl"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{eff,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Biegung und Normalkraft – {f.name}",
-                             wd.REFERENZ_PLASTISCH)
-            for f in self.lastfaelle}
-        super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
-                         bezuege=_bezuege(analyse, self.stahl, kennzahlen),
-                         titel=f"Biegung und Normalkraft – {analyse.name}",
-                         referenz="SIA 263:2013, 5.1–5.3", abschnitt=analyse.abschnitt)
+        super().__init__(analyse, lastfaelle, bezuege=_bezuege(analyse, self.stahl, kennzahlen),
+                         referenz="SIA 263:2013, 5.1–5.3", gradreferenz=wd.REFERENZ_PLASTISCH)
+
+    def belastet(self, fall: Lastfall) -> bool:
+        return biegung_belastet(self.analyse.biegung, fall)
+
+    def einwirkung(self, p: Protokoll, fall: Lastfall) -> None:
+        einwirkung(p, self.analyse, fall)
 
     # -- Pruefen ----------------------------------------------------------------
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel(self.LANGNAME)
+        p.titel(self.langname)
         sw = Stahlwerte(self.stahl, e, self.analyse.wahl)
         bezug = (e.g("y_S").si * 1e3, e.g("z_S").si * 1e3)
-        faelle = [(fall, self._rechnen(e, sw, bezug, fall)) for fall in self.lastfaelle]
-        self._ansatz(p, {x.klasse for _, x in faelle if x is not None and not x.ohne_moment
-                         and not x.rohr_klasse_4})
-        urteile = [self._ein_fall(p, sw, bezug, fall, x) for fall, x in faelle]
-        return Ausfuehrung({}, urteile)
+        faelle = {fall.name: self._rechnen(e, sw, bezug, fall)
+                  for fall in self.faelle if self.belastet(fall)}
+        self._ansatz(p, {x.klasse for x in faelle.values()
+                         if not x.ohne_moment and not x.rohr_klasse_4})
+        return self.je_fall(p, lambda fall, werte: self._ein_fall(
+            p, werte, sw, bezug, fall, faelle[fall.name]))
 
     def _rechnen(self, e: Eingaben, sw: Stahlwerte, bezug: Tuple[float, float],
-                 fall: Lastfall) -> Optional[wd.Fall]:
-        """Der Lastfall am Querschnitt -- ``None`` ohne Normalkraft und Moment."""
+                 fall: Lastfall) -> wd.Fall:
+        """Ein belasteter Lastfall am Querschnitt."""
         M_y, M_z = self.analyse.biegung.wirkt(fall.M_y, fall.M_z)
-        if fall.N == 0.0 and self.analyse.biegung.betrag(M_y, M_z) * 1e3 <= wd.KEIN_MOMENT:
-            return None
         kraefte = querkraefte(e, self.stahl, self.kennzahlen, self.analyse, fall)
         return wd.rechnen(self.stahl, sw.f, sw.eps, fall.N, M_y * 1e3, M_z * 1e3, kraefte,
                           bezug, self.analyse.biegung)
@@ -172,8 +166,7 @@ class StahlBiegungQA(Nachweis):
             "bleibt, das Moment wächst in seiner Richtung, bis der Widerstand erreicht ist.")
         p.annahme("Die Klasse je Lastfall aus diesen beiden Zuständen – nach Vorgabe, nicht "
                   "nachgeschlagen: die Norm sagt nicht, bei welcher Laststufe α und ψ gelten.")
-        p.ansatz(r"\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}",
-                 titel="Erfüllungsgrad bei fester Normalkraft und fester Richtung")
+        ansatz_erfuellungsgrad(p)
         linear = (r"\frac{|N_{Ed}|}{N_{Rd}} + \frac{|\lambda M_{y,Ed} + e_z N_{Ed}|}{M_{y,Rd}} + "
                   r"\frac{|\lambda M_{z,Ed} + e_y N_{Ed}|}{M_{z,Rd}} \le 1")
         if 3 in klassen_:
@@ -185,15 +178,8 @@ class StahlBiegungQA(Nachweis):
                                    "e vom Schwerpunkt seiner Fläche bei Druck",
                      referenz=wd.REFERENZ_60, name=LINEAR)
 
-    def _ein_fall(self, p: Protokoll, sw: Stahlwerte, bezug: Tuple[float, float],
-                  fall: Lastfall, x: Optional[wd.Fall]) -> NachweisUrteil:
-        werte = Zwischenwerte(f"{self.id}.{fall.kennung}")
-        d_grad = self.d_ausnutzung[fall.name]
-        p.titel(fall.name, ebene=3)
-        einwirkung(p, self.analyse, fall)
-        if x is None:
-            p.text(OHNE_EINWIRKUNG)
-            return self.urteil(d_grad, fall.name, UNBESCHRAENKT, OHNE_EINWIRKUNG)
+    def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, sw: Stahlwerte,
+                  bezug: Tuple[float, float], fall: Lastfall, x: wd.Fall) -> Fallausgang:
         minderung(p, werte, x.querkraefte, x.abgemindert, self.stahl,
                   referenz=wd.REFERENZ_QUERKRAFT)
         _, wer = klassen(p, x.zustaende, x.freie, "Bleche im Lastfall")
@@ -203,21 +189,20 @@ class StahlBiegungQA(Nachweis):
         N_Ed = werte.kraft("N_Ed", "N_{Ed}", fall.N)
 
         if x.rohr_klasse_4:
-            p.hinweis(ROHR_KLASSE_4)
-            return self.urteil(d_grad, fall.name, NICHT_FUEHRBAR, ROHR_KLASSE_4)
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=ROHR_KLASSE_4)
         if x.ohne_moment:
-            return self._normalkraft(p, werte, sw, x, N_Ed, d_grad, fall)
+            return self._normalkraft(p, werte, sw, x, N_Ed)
         M_Ed = werte.moment("M_Ed", "M_{Ed}", x.moment / 1e3)
         if x.klasse <= 2:
-            return self._plastisch(p, werte, sw, x, bezug, N_Ed, M_Ed, d_grad, fall)
+            return self._plastisch(p, werte, sw, x, bezug, N_Ed, M_Ed)
         if x.klasse == 4:
             self._wirksam(p, werte, sw, x, bezug)
-        return self._linear(p, werte, x, N_Ed, M_Ed, d_grad, fall)
+        return self._linear(p, werte, x, N_Ed, M_Ed)
 
     # -- Reine Normalkraft ---------------------------------------------------------------
 
     def _normalkraft(self, p: Protokoll, werte: Zwischenwerte, sw: Stahlwerte, x: wd.Fall,
-                     N_Ed: Wert, d_grad: WertDef, fall: Lastfall) -> NachweisUrteil:
+                     N_Ed: Wert) -> Fallausgang:
         zug = x.N > 0.0
         if x.klasse == 4:
             breiten(p, x.wirksam.druck, "Mitwirkende Breiten bei Druck")
@@ -230,9 +215,7 @@ class StahlBiegungQA(Nachweis):
                                w.N_zug if zug else -w.N_druck)
             p.wert(N_Rd, titel=f"{'Zug' if zug else 'Druck'}widerstand, {self._wie(sw)}",
                    referenz="SIA 263:2013, 5.1.2.1, (38)")
-        v = Vergleich(N_Ed, N_Rd)
-        v.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, v, "Reine Normalkraft.")
+        return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd), begruendung="Reine Normalkraft.")
 
     @staticmethod
     def _wie(sw: Stahlwerte) -> str:
@@ -241,17 +224,15 @@ class StahlBiegungQA(Nachweis):
     # -- Plastisch -------------------------------------------------------------------------
 
     def _plastisch(self, p: Protokoll, werte: Zwischenwerte, sw: Stahlwerte, x: wd.Fall,
-                   bezug: Tuple[float, float], N_Ed: Wert, M_Ed: Wert, d_grad: WertDef,
-                   fall: Lastfall) -> NachweisUrteil:
+                   bezug: Tuple[float, float], N_Ed: Wert, M_Ed: Wert) -> Fallausgang:
         pl = x.plastisch
         if pl is None:
             p.text(JENSEITS)
             zug = x.N > 0.0
             N_Rd = werte.kraft("N_Rd", "N_{Rd}^{+}" if zug else "N_{Rd}^{-}",
                                x.elastisch.N_zug if zug else -x.elastisch.N_druck)
-            v = Vergleich(N_Ed, N_Rd)
-            v.zeile(p, d_grad)
-            return self.urteil(d_grad, fall.name, v, "N_Ed jenseits der reinen Normalkraft.")
+            return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd),
+                               begruendung="N_Ed jenseits der reinen Normalkraft.")
         p.erklaerung(
             "Plastisch, Klasse 1 oder 2: jeder Teil ganz gezogen oder ganz gedrückt, getrennt an "
             "einer geraden Nulllinie – ein Spannungszustand im Gleichgewicht, der nirgends f_y "
@@ -261,10 +242,9 @@ class StahlBiegungQA(Nachweis):
                      [t.name for t in self.stahl.teile], bezug, self.analyse.biegung, pl,
                      titel="Kräfte im plastischen Zustand – je Teil und Zone, mit f_y je "
                            "Baustahl", referenz=wd.REFERENZ_PLASTISCH)
-        v = Vergleich(M_Ed, M_Rd)
-        v.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, v,
-                           f"Plastisch, Klasse {x.klasse}, bei N_Ed = {x.N / 1e3:.1f} kN.")
+        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
+                           begruendung=f"Plastisch, Klasse {x.klasse}, bei N_Ed = "
+                                       f"{x.N / 1e3:.1f} kN.")
 
     # -- (54) und (60) -----------------------------------------------------------------------
 
@@ -319,8 +299,8 @@ class StahlBiegungQA(Nachweis):
                           [(g.achse, plus)])
         return seiten
 
-    def _linear(self, p: Protokoll, werte: Zwischenwerte, x: wd.Fall, N_Ed: Wert, M_Ed: Wert,
-                d_grad: WertDef, fall: Lastfall) -> NachweisUrteil:
+    def _linear(self, p: Protokoll, werte: Zwischenwerte, x: wd.Fall, N_Ed: Wert,
+                M_Ed: Wert) -> Fallausgang:
         """(54) in Klasse 3, (60) in Klasse 4 -- als Widerstaende geschrieben, mit ``λ``."""
         vier = x.klasse == 4
         w = x.wirksam.widerstaende if vier else x.elastisch
@@ -331,25 +311,17 @@ class StahlBiegungQA(Nachweis):
         teile += [t for t in (glied_text(g, faktor, x.alpha is not None) for g in x.glieder) if t]
         links = " + ".join(teile)
         if x.alpha is None:
-            p.gleichung(rf"\lambda = 0: \quad {links} = {fest(1.0 / x.alpha_N, 3)} > 1",
-                        titel="Schon die Normalkraft allein trägt nicht", referenz=referenz)
+            nur_normalkraft(p, links, 1.0 / x.alpha_N, referenz)
             R = werte.kraft("N_Rd_lin", r"N_{Ed}/(\ldots)", x.N * x.alpha_N)
-            v = Vergleich(N_Ed, R)
-            v.zeile(p, d_grad)
-            return self.urteil(d_grad, fall.name, v,
-                               f"Klasse {x.klasse}: schon N_Ed allein überschreitet "
-                               f"{'(60)' if vier else '(54)'}.")
+            return Fallausgang(ausgang=Vergleich(N_Ed, R),
+                               begruendung=f"Klasse {x.klasse}: schon N_Ed allein überschreitet "
+                                           f"{'(60)' if vier else '(54)'}.")
         p.gleichung(rf"{links} = 1 \quad\Rightarrow\quad \lambda = {fest(faktor, 3)}",
                     titel="Wie weit das Moment wachsen darf", referenz=referenz)
-        M_Rd = werte.moment("M_Rd", "M_{Rd}", faktor * x.moment / 1e3)
-        p.formel(M_Rd, r"@lam \cdot @M", {"lam": werte.zahl("lambda", r"\lambda", faktor),
-                                          "M": M_Ed},
-                 titel="Widerstand in der Richtung der Einwirkung")
-        v = Vergleich(M_Ed, M_Rd)
-        v.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, v,
-                           f"Klasse {x.klasse}, {'(60)' if vier else '(54)'}, "
-                           f"bei N_Ed = {x.N / 1e3:.1f} kN.")
+        M_Rd = richtungswiderstand(p, werte, M_Ed, faktor)
+        return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
+                           begruendung=f"Klasse {x.klasse}, {'(60)' if vier else '(54)'}, "
+                                       f"bei N_Ed = {x.N / 1e3:.1f} kN.")
 
 
 def minderung(p: Protokoll, werte: Zwischenwerte, kraefte: Sequence[wd.Querkraft],
@@ -464,56 +436,44 @@ def _achse(seite: Zugseite) -> str:
     return "y" if seite.um_y else "z"
 
 
-class StahlQuerkraftQA(Nachweis):
+class StahlQuerkraftQA(Lastfallnachweis):
     """Die Querkraft eines Stahlquerschnitts, je Lastfall -- siehe Dateikopf."""
 
     THEMA = "Stahlquerschnitt"
     LANGNAME = "Querkraft"
     ART = "V"
+    KURZ = "stahl_v"
+    ZEICHEN = "V"
     REFERENZ = schub.REFERENZ_SCHUB
 
     def __init__(self, analyse: Querschnittsanalyse, lastfaelle: Sequence[Lastfall],
                  kennzahlen: KennzahlenStahlQA) -> None:
-        self.analyse = analyse
-        self.lastfaelle = list(lastfaelle)
         self.kennzahlen = kennzahlen
         self.stahl = kennzahlen.stahl
-        basis = f"{analyse.id}.nachweis.stahl_v"
-        self.d_ausnutzung: Dict[str, WertDef] = {
-            f.name: grad_def(f"{basis}.{f.kennung}.erfuellungsgrad",
-                             rf"\alpha_{{V,{als_text(f.name)}}}",
-                             f"Erfüllungsgrad Querkraft – {f.name}", self.REFERENZ)
-            for f in self.lastfaelle}
-        super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
-                         bezuege=_bezuege(analyse, self.stahl, kennzahlen),
-                         titel=f"Querkraft – {analyse.name}", referenz=self.REFERENZ,
-                         abschnitt=analyse.abschnitt)
+        super().__init__(analyse, lastfaelle, bezuege=_bezuege(analyse, self.stahl, kennzahlen),
+                         referenz=self.REFERENZ)
+
+    def belastet(self, fall: Lastfall) -> bool:
+        return self.analyse.biegung.querkraft_y(fall.V_y) != 0.0 or fall.V_z != 0.0
 
     def pruefe(self, e: Eingaben, p: Protokoll):
-        p.titel(self.LANGNAME)
+        p.titel(self.langname)
         p.erklaerung(
             "Je Richtung die Querkraft gegen den Widerstand der Profile aus den Kennzahlen. "
             "In einem Querschnitt aus Rundrohren zählt die Resultierende: ein Rundrohr trägt "
             "in jeder Richtung gleich.")
-        urteile = [self._ein_fall(p, e, fall) for fall in self.lastfaelle]
-        return Ausfuehrung({}, urteile)
+        return self.je_fall(p, lambda fall, werte: self._ein_fall(p, werte, e, fall))
 
-    def _ein_fall(self, p: Protokoll, e: Eingaben, fall: Lastfall) -> NachweisUrteil:
-        werte = Zwischenwerte(f"{self.id}.{fall.kennung}")
-        d_grad = self.d_ausnutzung[fall.name]
-        p.titel(fall.name, ebene=3)
-        V_y = self.analyse.biegung.querkraft_y(fall.V_y)
-        if V_y == 0.0 and fall.V_z == 0.0:
-            p.text(OHNE_EINWIRKUNG)
-            return self.urteil(d_grad, fall.name, UNBESCHRAENKT, OHNE_EINWIRKUNG)
+    def _ein_fall(self, p: Protokoll, werte: Zwischenwerte, e: Eingaben,
+                  fall: Lastfall) -> Fallausgang:
         kraefte = querkraefte(e, self.stahl, self.kennzahlen, self.analyse, fall)
         if not kraefte:
-            p.hinweis(OHNE_PROFIL)
-            return self.urteil(d_grad, fall.name, NICHT_FUEHRBAR, OHNE_PROFIL)
+            return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=OHNE_PROFIL)
         if kraefte[0].resultierend:
             p.formel(werte.kraft("V_Ed", "V_{Ed}", kraefte[0].V_Ed),
                      r"\sqrt{@Vy^{2} + @Vz^{2}}",
-                     {"Vy": werte.kraft("V_y_Ed", "V_{y,Ed}", V_y),
+                     {"Vy": werte.kraft("V_y_Ed", "V_{y,Ed}",
+                                        self.analyse.biegung.querkraft_y(fall.V_y)),
                       "Vz": werte.kraft("V_z_Ed", "V_{z,Ed}", fall.V_z)},
                      titel="Resultierende Querkraft im Rundrohr")
         massgebend: Optional[Vergleich] = None
@@ -524,5 +484,4 @@ class StahlQuerkraftQA(Nachweis):
             v.bedingung(p, titel=q.name.capitalize())
             if massgebend is None or v.grad < massgebend.grad:
                 massgebend = v
-        massgebend.zeile(p, d_grad)
-        return self.urteil(d_grad, fall.name, massgebend, "Je Richtung gegen V_Rd der Profile.")
+        return Fallausgang(ausgang=massgebend, begruendung="Je Richtung gegen V_Rd der Profile.")

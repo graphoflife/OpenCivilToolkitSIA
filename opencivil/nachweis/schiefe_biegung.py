@@ -42,7 +42,8 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import KN, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.wert import Wert, WertDef
+from opencivil.core.wert import WertDef
+from opencivil.nachweis.lastfallnachweis import ansatz_erfuellungsgrad
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
 from opencivil.querschnitt.bewehrungselemente import Bewehrungselement
 from opencivil.querschnitt.interaktion import Bruchpunkt, Kraftanteil, Querschnitt
@@ -271,8 +272,7 @@ class SchiefeBiegung(Nachweis):
             "N = N_Ed, deren Moment in die Richtung der Einwirkung zeigt. "
             "Nachgewiesen wird nicht die Suche, sondern ihre Probe: die Kräfte "
             "jedes Teils und ihre Summen.")
-        p.ansatz(r"\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 + M_z^2}",
-                 titel="Erfüllungsgrad bei fester Normalkraft und fester Richtung")
+        ansatz_erfuellungsgrad(p)
         self.analyse.werkstoffe_protokollieren(p, e, self.id)
 
     def _protokoll_einwirkung(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte,

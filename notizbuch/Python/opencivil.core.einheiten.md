@@ -1,5 +1,5 @@
 ---
-erzeugt: 2649bb08af1e
+erzeugt: 8c36087a5927
 art: modul
 tags: [modul]
 ---
@@ -526,6 +526,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.konstruktive_regeln]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.linie]]
 - [[opencivil.nachweis.mindestbewehrung]]
 - [[opencivil.nachweis.qa_blechverbund]]

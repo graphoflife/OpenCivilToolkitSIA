@@ -1,5 +1,5 @@
 ---
-erzeugt: 1521cd0902a3
+erzeugt: a39d4fe09d78
 art: modul
 tags: [modul]
 ---
@@ -98,7 +98,7 @@ Ob im plastischen Zustand etwas Zug traegt – ohne Zug gibt es kein Moment.
 ### BlechBiegungQA
 
 ```python
-class BlechBiegungQA(Nachweis)
+class BlechBiegungQA(Lastfallnachweis)
 ```
 
 Biegung und Normalkraft einer Blechverbunddecke, je Lastfall – siehe Dateikopf.
@@ -106,6 +106,19 @@ Biegung und Normalkraft einer Blechverbunddecke, je Lastfall – siehe Dateikopf
 - `THEMA = 'Blechverbunddecke'`
 - `LANGNAME = 'Biegung und Normalkraft'`
 - `ART = 'M-N'`
+- `KURZ = 'blech'`
+
+#### BlechBiegungQA.belastet
+
+```python
+def belastet(self, fall: Lastfall) -> bool
+```
+
+#### BlechBiegungQA.einwirkung
+
+```python
+def einwirkung(self, p: Protokoll, fall: Lastfall) -> None
+```
 
 #### BlechBiegungQA.pruefe
 
@@ -116,7 +129,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 #### BlechBiegungQA._normalkraft
 
 ```python
-def _normalkraft(self, p: Protokoll, zwischen: Zwischenwerte, starr: Starrplastisch, d_grad: WertDef, fall: Lastfall, text: str) -> NachweisUrteil
+def _normalkraft(self, p: Protokoll, zwischen: Zwischenwerte, starr: Starrplastisch, fall: Lastfall, text: str) -> Fallausgang
 ```
 
 Ohne Moment, oder wo die Normalkraft allein nicht traegt: `N_Ed` gegen `N_pl,Rd`.
@@ -164,6 +177,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
+- [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl]]
 - [[opencivil.nachweis.qa_verbund_kennzahlen]]
 - [[opencivil.nachweis.qa_verbund_werte]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 434ba1f248eb
+erzeugt: e705fbb82dfe
 art: formel
 tags: [formel]
 ---
@@ -12,12 +12,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.nachweis.qa_holz#HolzBiegungQA.pruefe|HolzBiegungQA.pruefe]]
-- [[opencivil.nachweis.qa_holz_stabilitaet#HolzStabilitaetQA.pruefe|HolzStabilitaetQA.pruefe]]
-- [[opencivil.nachweis.qa_stahl#StahlBiegungQA|StahlBiegungQA._ansatz]]
-- [[opencivil.nachweis.qa_stahl_stabilitaet#StahlStabilitaetQA.pruefe|StahlStabilitaetQA.pruefe]]
-- [[opencivil.nachweis.qa_verbund#VerbundBiegungQA|VerbundBiegungQA._ansatz]]
-- [[opencivil.nachweis.schiefe_biegung#SchiefeBiegung|SchiefeBiegung._protokoll_ansatz]]
+- [[opencivil.nachweis.lastfallnachweis#ansatz_erfuellungsgrad|ansatz_erfuellungsgrad]]
 
 ## Themen
 
