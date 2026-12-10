@@ -1,5 +1,5 @@
 ---
-erzeugt: 511f45b87853
+erzeugt: 153bbcc7c6e2
 art: modul
 tags: [modul]
 ---
@@ -81,6 +81,18 @@ schneidet, und die Zaehlung ihrer Kennungen: ein geloeschter `U5` heisst
 danach `T5` und kommt so wenig wieder wie zuvor
 ([[opencivil.projekt.frueher#traeger_umbenennen|traeger_umbenennen]]). Eine Kennung, die es in der Decke schon gibt,
 nimmt keiner: der Traeger behaelt dann seine alte.
+
+
+## DIE RICHTUNGEN EINER DECKENPLATTE (2026-11-26)
+
+Bis dahin trug jede Platte einer Decke in `richtung_1` und `richtung_2`,
+mit 0° und 90° als Vorgabe. Seither waehlt ein Schalter
+(`richtungen_von_hand`), ob sie die Richtungen selbst entlang ihrer
+Raender legt – neu angelegt so ([[opencivil.decke.richtungen]]) – oder
+ob sie von Hand kommen. Eine Platte ohne den Schalter legt sie mit 0° und
+90°, der Vorgabe von damals, nun selbst; andere Winkel behaelt sie von Hand
+([[opencivil.projekt.frueher#richtungen_setzen|richtungen_setzen]]). Bis 2026-12-10 setzte den Schalter still der
+Leser, bei jedem Lesen (`DeckenplatteEintrag.ergaenzt`).
 
 ## Inhalt
 
@@ -188,6 +200,40 @@ Eine Decke mit `traeger` statt `unterzuege`, dazu die neuen Namen
 der Kennungen – `decke` selbst, wo sie keine solche Liste hat oder
 schon beide: das meldet dann das Lesen.
 
+### richtungen_setzen
+
+```python
+def richtungen_setzen(roh: Any) -> Tuple[Any, List[str]]
+```
+
+`roh` mit dem Schalter der Richtungen an jeder Deckenplatte, die keinen
+hat – siehe Dateikopf –, und je Platte ein Satz, wie er steht.
+
+### _richtungen
+
+```python
+def _richtungen(platte: Any) -> Any
+```
+
+Eine Platte mit dem Schalter – `platte` selbst, wo sie ihn schon hat
+oder ein Winkel keine Zahl ist: das meldet dann das Lesen.
+
+### _winkel
+
+```python
+def _winkel(platte: Mapping[str, Any]) -> Tuple[Any, Any]
+```
+
+Die Richtungen einer Platte von frueher, ohne Angabe die Vorgabe von damals.
+
+### _richtungssatz
+
+```python
+def _richtungssatz(platte: Mapping[str, Any]) -> str
+```
+
+Wie der Schalter einer Platte von frueher steht und was er heisst.
+
 ### waende_heraus
 
 ```python
@@ -273,6 +319,7 @@ es lassen: das Lesen der Mappe meldet den Fehler dann mit seinem Ort.
 - `_ETA_A_BIS_DAHIN = 0.7` – η_a eines Pfahls ohne Zahl in der Datei, bis 2026-11-27.
 - `_SPANNUNGEN = ('sigma_p0', 'sigma_pinf')` – Was ein Spannglied bis 2026-11-27 statt seiner Faktoren hatte.
 - `_ZEICHEN = (('sigma_p0', 'anteil_p0', 'σ_p0', 'σ_p0/f_pk'), ('sigma_pinf', 'ante…` – Je Spannung von frueher ihr Faktor und wie beide in einem Satz heissen.
+- `_RICHTUNGEN_BIS_DAHIN = (0.0, 90.0)` – Die Richtungen einer Deckenplatte ohne Angabe, bis 2026-11-26.
 - `_ABSTAND = 1000.0` – So weit liegen die Waende von frueher im Kern auseinander, in mm: sie beruehren sich nicht und bleiben getrennte Teile.
 - `Wand = Tuple[str, bool, int]` – Je Wand von frueher mit Analyse: deren Kennung, ob sie um 90 Grad gedreht lag, und wie oft sie zaehlte.
 - `Waende = Tuple[int, List[Wand], int]` – Ein Gebaeude mit Waenden von frueher: seine Stelle in der Liste, seine Waende mit Analyse und wie viele ohne wegfallen.

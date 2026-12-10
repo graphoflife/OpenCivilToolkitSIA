@@ -44,7 +44,7 @@ Umgerechnet wird beim Bauen.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, List, Sequence, Tuple
 
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M2, M, MM, PROZENT
 from opencivil.decke.fem.rechnung import BILDGROESSEN
@@ -111,21 +111,6 @@ class DeckenplatteEintrag(Beschreibung):
     richtung_2: float = bereich(90.0, heisst="Richtung 2", einheit=GRAD, ab=-180.0, bis=180.0,
                                 quer_zu=("richtung_1", 5.0))
     lasten: List[PlattenlastEintrag] = field(default_factory=list)
-
-    @classmethod
-    def ergaenzt(cls, roh: Mapping[str, Any], basis: Optional[DeckenplatteEintrag]) -> Mapping[str, Any]:
-        """
-        ``roh`` mit ``richtungen_von_hand``, wo es fehlt, aber ein Winkel
-        dasteht -- in einer Datei von vor dem 2026-11-26 stehen beide: mit
-        0° und 90°, der Vorgabe von damals, wählt die Platte ihre Richtungen
-        nun selbst, mit anderen Winkeln bleiben es die des Benutzers. Ebenso,
-        wer ohne Maske schreibt: wer einen anderen Winkel angibt, meint ihn.
-        """
-        if "richtungen_von_hand" in roh or not {"richtung_1", "richtung_2"} & set(roh):
-            return roh
-        vorbild = basis if basis is not None else cls()
-        winkel = (roh.get("richtung_1", vorbild.richtung_1), roh.get("richtung_2", vorbild.richtung_2))
-        return {**roh, "richtungen_von_hand": winkel != (0.0, 90.0)}
 
 
 @dataclass
@@ -339,7 +324,13 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     # -- Zeichnen ohne Oberflaeche --------------------------------------------
 
     def platte(self, ecken: Sequence[Ort], *, beton: Any, **felder: Any) -> DeckenplatteEintrag:
-        """Eine Platte mit diesen Ecken und dem Beton ``beton`` (Eintrag oder Kennung)."""
+        """
+        Eine Platte mit diesen Ecken und dem Beton ``beton`` (Eintrag oder
+        Kennung). Wer eine Richtung angibt, meint sie: ohne
+        ``richtungen_von_hand`` gilt sie dann von Hand, auch 0° oder 90°.
+        """
+        if {"richtung_1", "richtung_2"} & set(felder):
+            felder.setdefault("richtungen_von_hand", True)
         netz = self.netz()
         knoten = [self._knoten(netz, e) for e in ecken]
         beton = beton if isinstance(beton, str) else beton.kennung

@@ -191,6 +191,24 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Dafür trägt ein Fehler des Kerns neben Meldung und Spur, was die
     Antwort dazu sagt: `DienstFehler(…, unbekannt=…)` im Kern,
     `KernFehler.daten` in der Seite.
+- **1.11 Alte Deckenplatten sagen, wie ihr Schalter «Richtungen» steht.**
+  - Seit 2026-11-26 wählt ein Schalter, ob eine Platte ihre Richtungen
+    selbst entlang der Ränder legt oder von Hand nimmt. Einer Datei von
+    davor fehlt er. Bisher setzte ihn der Leser still, bei jedem Lesen:
+    mit 0° und 90°, der Vorgabe von damals, «automatisch», mit anderen
+    Winkeln «von Hand».
+  - Jetzt tut es der Übergang 0 → 1 (`richtungen_setzen` in `frueher.py`),
+    mit einem Satz je Platte, etwa: «Decke 'Zwei Felder', P1: statt 0° und
+    90°, der Vorgabe von damals, legt die Platte ihre Richtungen jetzt
+    selbst entlang ihrer Ränder – der neue Schalter «Richtungen» steht auf
+    «automatisch».» Der Leser liest nur noch, was dasteht; sein Haken für
+    eine Klasse (`ergaenzt`) ist weg, und sein Kopf sagt nicht mehr, alte
+    Dateien gingen nicht.
+  - Ein Skript, das eine Richtung angibt, meint sie: `Decke.platte(…,
+    richtung_1=…)` schaltet ohne Angabe auf «von Hand», jetzt auch mit 0°
+    und 90°. Vorher wählte eine solche Platte selbst.
+  - Im Archiv der Datenfassungen hat die Datei vom 2026-11-26 den Schalter
+    schon: es bleibt, wie es war. Den neuen Satz prüft der Test der Decke.
 
 ---
 

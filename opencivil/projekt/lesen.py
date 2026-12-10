@@ -22,9 +22,10 @@ Gelesen wird, was dasteht, und nichts sonst. Ein Feld, das es nicht gibt, ein
 Text statt einer Zahl, eine Wahl, die es nicht gibt -- jedes meldet sich, mit
 dem Ort in der Datei und dem Wert. Umgedeutet wird nichts: ein unbekanntes
 Feld ist meist ein Tippfehler, und ein still uebergangener Tippfehler rechnet
-mit der Vorgabe statt mit der Zahl des Benutzers. Alte Dateiformate liest
-niemand mehr; alte Speicherstaende muessen seit 2026-10-11 nicht mehr gehen
-(Benutzer).
+mit der Vorgabe statt mit der Zahl des Benutzers. Eine Datei in einer
+aelteren Form liest der Leser nicht selbst: in die heutige bringen sie die
+Uebergaenge ihrer Datenfassung (:mod:`~opencivil.projekt.datenfassung`), mit
+einem Satz je Anpassung.
 
 Was fehlt, bekommt die Vorgabe: die des Feldes -- und bei einem Eintrag, der
 in einem Eintrag steht, die eines frischen an dieser Stelle. Die Rechenwahl
@@ -478,11 +479,6 @@ def lesen(cls: type, roh: Any, wo: str, basis: Any = None) -> Any:
 
     Aus Python darf ``roh`` auch schon ein Eintrag der Klasse sein, etwa ein
     Stichwort der Fassade: er bleibt, wie er ist, und wird ganz geprueft.
-
-    Kennt eine Klasse ein Feld, das in ``roh`` fehlt, aber aus dem folgt,
-    was dasteht -- eine Datei von frueher kennt es noch nicht --, ergaenzt
-    sie es vorher selbst: ``cls.ergaenzt(roh, basis)``, etwa
-    :meth:`~opencivil.projekt.decke.DeckenplatteEintrag.ergaenzt`.
     """
     if isinstance(roh, cls):
         felder_pruefen(roh, wo)
@@ -490,9 +486,6 @@ def lesen(cls: type, roh: Any, wo: str, basis: Any = None) -> Any:
     if not isinstance(roh, Mapping):
         raise ProjektFehler(f"hier gehört ein Eintrag mit Feldern hin, "
                             f"nicht {_zeigen(roh)}.", wo=wo)
-    ergaenzt = getattr(cls, "ergaenzt", None)
-    if ergaenzt is not None:
-        roh = ergaenzt(roh, basis)
     felder = {f.name: f for f in dataclasses.fields(cls) if f.init}
     for schluessel in roh:
         if schluessel not in felder:

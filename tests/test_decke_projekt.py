@@ -203,24 +203,40 @@ class TestRichtungen(unittest.TestCase):
         """
         0° und 90° waren bis 2026-11-26 nur die Vorgabe: eine solche Platte
         wählt nun selbst. Andere Winkel bleiben die des Benutzers, von Hand.
+        Je Platte sagt es ein Satz; bis 2026-12-10 setzte den Schalter still
+        der Leser, der heute nur liest, was dasteht.
         """
         roh = zwei_felder().als_dict()
         platten = roh["decken"][0]["platten"]
         for platte in platten:
             del platte["richtungen_von_hand"]
         platten[1].update(richtung_1=30.0, richtung_2=120.0)
-        d = Projekt.aus_dict(roh).decken[0]
+        gelesen, saetze = alt_oeffnen(roh)
+        d = gelesen.decken[0]
         self.assertEqual([p.richtungen_von_hand for p in d.platten], [False, True])
         self.assertEqual((d.platten[1].richtung_1, d.platten[1].richtung_2), (30.0, 120.0))
+        self.assertEqual(saetze, [
+            "Projekt 'Decke', Decke 'Zwei Felder', P1: statt 0° und 90°, der Vorgabe von damals, "
+            "legt die Platte ihre Richtungen jetzt selbst entlang ihrer Ränder – der neue Schalter "
+            "«Richtungen» steht auf «automatisch».",
+            "Projekt 'Decke', Decke 'Zwei Felder', P2: Richtungen 30° und 120° – der neue Schalter "
+            "«Richtungen» steht auf «von Hand».",
+        ])
+        streng = Projekt.aus_dict(roh).decken[0]
+        self.assertEqual([p.richtungen_von_hand for p in streng.platten], [False, False])
 
     def test_wer_einen_winkel_angibt_meint_ihn(self):
-        """Auch ohne Maske, etwa in einem Skript: ein Winkel ausser 0° und 90° heisst von Hand."""
+        """
+        Auch ohne Maske, etwa in einem Skript: wer eine Richtung angibt, meint
+        sie -- auch 0° und 90°, mit denen eine Platte bis 2026-12-10 selbst wählte.
+        """
         p = zwei_felder()
         d = p.decken[0]
         beton = d.platten[0].beton
         schief = d.platte([(0, 3), (4, 3), (2, 5)], beton=beton, richtung_1=30.0, richtung_2=120.0)
-        ohne = d.platte([(4, 3), (8, 3), (6, 5)], beton=beton, h=250)
-        self.assertEqual((schief.richtungen_von_hand, ohne.richtungen_von_hand), (True, False))
+        gerade = d.platte([(4, 3), (8, 3), (6, 5)], beton=beton, richtung_1=0.0, richtung_2=90.0)
+        ohne = d.platte([(8, 3), (12, 3), (10, 5)], beton=beton, h=250)
+        self.assertEqual([e.richtungen_von_hand for e in (schief, gerade, ohne)], [True, True, False])
 
     def test_zwei_richtungen_zu_nahe(self):
         """

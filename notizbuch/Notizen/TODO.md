@@ -53,7 +53,8 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 1.10 `teillauf`: ein Fehler ist nicht immer «Fall gelöscht» (2026-12-10;
       der Kern nennt unbekannte Ziele als Liste, jeder andere Fehler steht
       in der Herleitung)
-- [ ] 1.11 Alte Deckenplatten: «Richtungen von Hand» im Übergang 0 → 1
+- [x] 1.11 Alte Deckenplatten: «Richtungen von Hand» im Übergang 0 → 1 (2026-12-10;
+      mit einem Satz je Platte, der Leser ergänzt nichts mehr)
 
 ### Phase 2 – Löschen und Kleines
 
@@ -231,11 +232,8 @@ jeder Freigabe auf die Rechner von GitHub – eingetragen in
       Material (`werkstoffsatz` → `werkstoffsaetze`), die Rechenart seit
       2026-11-25 je Beton (`rechenart` → `rechenarten`). Zwei Umbauten mehr
       im Übergang 0 → 1 öffneten auch sie. Frage an den Benutzer, ob er
-      solche Dateien hat. Kommen sie dazu, gehört auch der Schalter
-      «Richtungen von Hand» der Deckenplatte (seit 2026-11-26) mit einem
-      Satz in den Übergang: heute setzt ihn still das Lesen
-      (`DeckenplatteEintrag.ergaenzt`), das ihn für Eingaben ohne Maske
-      weiter braucht.
+      solche Dateien hat. (Den Schalter «Richtungen» der Deckenplatte setzt
+      der Übergang seit 2026-12-10 mit einem Satz.)
 
 ---
 

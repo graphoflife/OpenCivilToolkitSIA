@@ -64,6 +64,16 @@ schneidet, und die Zaehlung ihrer Kennungen: ein geloeschter ``U5`` heisst
 danach ``T5`` und kommt so wenig wieder wie zuvor
 (:func:`traeger_umbenennen`). Eine Kennung, die es in der Decke schon gibt,
 nimmt keiner: der Traeger behaelt dann seine alte.
+
+DIE RICHTUNGEN EINER DECKENPLATTE (2026-11-26):
+Bis dahin trug jede Platte einer Decke in ``richtung_1`` und ``richtung_2``,
+mit 0° und 90° als Vorgabe. Seither waehlt ein Schalter
+(``richtungen_von_hand``), ob sie die Richtungen selbst entlang ihrer
+Raender legt -- neu angelegt so (:mod:`opencivil.decke.richtungen`) -- oder
+ob sie von Hand kommen. Eine Platte ohne den Schalter legt sie mit 0° und
+90°, der Vorgabe von damals, nun selbst; andere Winkel behaelt sie von Hand
+(:func:`richtungen_setzen`). Bis 2026-12-10 setzte den Schalter still der
+Leser, bei jedem Lesen (``DeckenplatteEintrag.ergaenzt``).
 """
 
 from __future__ import annotations
@@ -77,7 +87,7 @@ from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoffart
 from opencivil.material.fluessigkeit import ERSTE_FLUESSIGKEIT, FLUESSIGKEITSSORTEN
 from opencivil.material.spannstahl import SPANNSTAHLSORTEN
 from opencivil.pfahl.pfahl import Grundlage, Umrechnung
-from opencivil.projekt.decke import DeckeEintrag
+from opencivil.projekt.decke import DeckeEintrag, DeckenplatteEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.lesen import (
     ProjektFehler, element_ort, im_projekt, ort, ort_von, projekt_ort,
@@ -333,6 +343,60 @@ def _traeger(decke: Any) -> Tuple[Any, Dict[str, str]]:
     return heraus, namen
 
 
+#: Die Richtungen einer Deckenplatte ohne Angabe, bis 2026-11-26.
+_RICHTUNGEN_BIS_DAHIN = (0.0, 90.0)
+
+
+def richtungen_setzen(roh: Any) -> Tuple[Any, List[str]]:
+    """
+    ``roh`` mit dem Schalter der Richtungen an jeder Deckenplatte, die keinen
+    hat -- siehe Dateikopf --, und je Platte ein Satz, wie er steht.
+    """
+    if not isinstance(roh, Mapping) or not isinstance(roh.get("decken"), list):
+        return roh, []
+    decken, saetze = [], []
+    for decke in roh["decken"]:
+        platten = decke.get("platten") if isinstance(decke, Mapping) else None
+        if isinstance(platten, list):
+            neue = [_richtungen(p) for p in platten]
+            wo = ort(DeckeEintrag, decke)
+            for i, (alt, neu) in enumerate(zip(platten, neue)):
+                if neu is not alt:
+                    saetze.append(f"{element_ort(alt, DeckenplatteEintrag, wo, 'platten', i)}: "
+                                  f"{_richtungssatz(neu)}")
+            decke = {**decke, "platten": neue}
+        decken.append(decke)
+    return {**roh, "decken": decken}, saetze
+
+
+def _richtungen(platte: Any) -> Any:
+    """
+    Eine Platte mit dem Schalter -- ``platte`` selbst, wo sie ihn schon hat
+    oder ein Winkel keine Zahl ist: das meldet dann das Lesen.
+    """
+    if not isinstance(platte, Mapping) or "richtungen_von_hand" in platte:
+        return platte
+    winkel = _winkel(platte)
+    if not all(_zahl(w) for w in winkel):
+        return platte
+    return {**platte, "richtungen_von_hand": winkel != _RICHTUNGEN_BIS_DAHIN}
+
+
+def _winkel(platte: Mapping[str, Any]) -> Tuple[Any, Any]:
+    """Die Richtungen einer Platte von frueher, ohne Angabe die Vorgabe von damals."""
+    erste, zweite = _RICHTUNGEN_BIS_DAHIN
+    return platte.get("richtung_1", erste), platte.get("richtung_2", zweite)
+
+
+def _richtungssatz(platte: Mapping[str, Any]) -> str:
+    """Wie der Schalter einer Platte von frueher steht und was er heisst."""
+    winkel = " und ".join(f"{w:g}°" for w in _winkel(platte))
+    if platte["richtungen_von_hand"]:
+        return f"Richtungen {winkel} – der neue Schalter «Richtungen» steht auf «von Hand»."
+    return (f"statt {winkel}, der Vorgabe von damals, legt die Platte ihre Richtungen jetzt "
+            f"selbst entlang ihrer Ränder – der neue Schalter «Richtungen» steht auf «automatisch».")
+
+
 #: So weit liegen die Waende von frueher im Kern auseinander, in mm: sie
 #: beruehren sich nicht und bleiben getrennte Teile.
 _ABSTAND = 1000.0
@@ -528,7 +592,8 @@ def _projekt(roh: Any) -> Tuple[Any, List[str]]:
     es lassen: das Lesen der Mappe meldet den Fehler dann mit seinem Ort.
     """
     saetze: List[str] = []
-    for umbau in (umrechnung_setzen, traeger_umbenennen, spannungen_als_faktoren):
+    for umbau in (umrechnung_setzen, traeger_umbenennen, spannungen_als_faktoren,
+                  richtungen_setzen):
         roh, gesagt = umbau(roh)
         saetze += gesagt
     roh, alte = gamma_w_heraus(roh)
