@@ -50,7 +50,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.nachweis.qa_stahl_werte import (
     ELASTISCH, NORMALKRAFT, PLASTISCH, ROHR_KLASSE_4, SPANNUNG, WIDERSTANDSMOMENT, Stahlwerte,
-    breiten, klassen, stoffbezuege,
+    breiten, klassen, querschnittsklasse, stoffbezuege,
 )
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.plastisch import DRUCK, Linie
@@ -68,7 +68,6 @@ REFERENZ_40 = "SIA 263:2013, 5.1.3, (40)"
 REFERENZ_52 = "SIA 263:2013, 5.2.3, (52)"
 REFERENZ_55 = "SIA 263:2013, 5.3.2, (55); 4.5.3"
 REFERENZ_56 = "SIA 263:2013, 5.3.3, (56); 4.5.3"
-REFERENZ_KLASSE = "SIA 263:2013, 4.3.1.3; Tabellen 5a und 5b"
 
 
 #: Was die Querschnittswerte bedeuten, nach ihrem Symbol.
@@ -99,12 +98,12 @@ class KennzahlenStahlQA(Kennzahlprozedur):
         dazu = self.anlegen(basis)
         dazu("klasse_druck", r"\mathrm{QK}^{-}", EINHEITSLOS, "Querschnittsklasse bei Druck",
              "Querschnittsklasse, Druck", "das ungünstigste gedrückte Blech",
-             stellen=0, referenz=REFERENZ_KLASSE)
+             stellen=0, referenz=kl.REFERENZ_KLASSE)
         for seite in analyse.zugseiten:
             dazu(f"klasse_{seite.value}", rf"\mathrm{{QK}}_{{{_achse(seite)}}}^{{{seite.zeichen}}}",
                  EINHEITSLOS, f"Querschnittsklasse bei Biegung, {seite.beschriftung}",
                  f"Querschnittsklasse, {seite.beschriftung}", "das ungünstigste gedrückte Blech",
-                 stellen=0, referenz=REFERENZ_KLASSE)
+                 stellen=0, referenz=kl.REFERENZ_KLASSE)
         rohr = any(b.halterung is Halterung.ROHR for t in self.stahl.profile for b in t.bleche)
         nachsatz = " – ein Rundrohr der Klasse 4: null" if rohr else ""
         dazu("N_Rd_zug", r"N_{Rd}^{+}", KN, "Zugwiderstand des Querschnitts", "Zugwiderstand",
@@ -248,9 +247,7 @@ class KennzahlenStahlQA(Kennzahlprozedur):
                 zustaende: Sequence[Blechzustand], freie: Sequence[Teil], titel: str) -> int:
         """Die Klasse je Blech, als Tabelle -- und die des Querschnitts: die unguenstigste."""
         klasse, wer = klassen(p, zustaende, freie, titel)
-        p.wert(self._belegen(ergebnis, kurz, float(klasse)),
-               titel=f"Querschnittsklasse – massgebend {wer}" if wer else "Querschnittsklasse",
-               referenz=REFERENZ_KLASSE)
+        querschnittsklasse(p, self._belegen(ergebnis, kurz, float(klasse)), wer)
         return klasse
 
     # -- Normalkraft --------------------------------------------------------------

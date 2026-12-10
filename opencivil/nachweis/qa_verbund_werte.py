@@ -47,7 +47,7 @@ from opencivil.core.wert import Wert
 from opencivil.material.basis import Baustoffart
 from opencivil.nachweis.qa_stahl_werte import KENNWERTE, Stahlwerte
 from opencivil.querschnitt.gesetzwahl import Rechenwahl, Werkstoffsatz
-from opencivil.stahlbau.querschnitt import Blechzustand, Teil
+from opencivil.stahlbau.querschnitt import Blechzustand, Teil, massgebende_klasse
 from opencivil.stahlprofile.bleche import Halterung
 from opencivil.verbund import widerstand as vw
 from opencivil.verbund.querschnitt import Verbundquerschnitt
@@ -235,23 +235,19 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
             titel: str) -> Tuple[int, str]:
     """
     Ob jedes Blech in Klasse 1 oder 2 liegt, als Tabelle -- und die Klasse
-    des Querschnitts, die unguenstigste, mit dem Namen dessen, was sie
-    bestimmt (ohne Namen in Klasse 1). 3 heisst «über 2»; gedrueckte freie
-    Flaechen zaehlen so.
+    des Querschnitts mit dem, was sie bestimmt, wie im Stahl
+    (:func:`~opencivil.stahlbau.querschnitt.massgebende_klasse`). 3 heisst
+    «über 2»; gedrueckte freie Flaechen zaehlen so.
     """
     if zustaende:
         p.tabelle(
             kopf=["Blech", "Grenzen nach", Mathe(r"c/t"), Mathe(r"\alpha"),
                   Mathe(r"\text{Grenzen}\ 1 / 2"), "Klasse"],
             zeilen=[_zeile(z) for z in zustaende], titel=titel, ausrichtung="llrrrr")
-    kandidaten = ([(z.klasse, z.name) for z in zustaende]
-                  + [(3, f"«{f.flaeche.name}»") for f in freie])
-    klasse = max((k for k, _ in kandidaten), default=1)
-    wer = next((name for k, name in kandidaten if k == klasse), "") if klasse > 1 else ""
     if freie:
         p.text("Gedrückt und frei gezeichnet: " + ", ".join(f"«{f.flaeche.name}»" for f in freie)
                + " – wie sie gehalten sind, weiss das Werkzeug nicht: über Klasse 2.")
-    return klasse, wer
+    return massgebende_klasse(zustaende, freie)
 
 
 def klasse_text(klasse: int) -> str:

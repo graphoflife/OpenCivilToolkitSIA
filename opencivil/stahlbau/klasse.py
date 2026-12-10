@@ -45,8 +45,9 @@ from typing import Optional, Tuple
 
 from opencivil.stahlprofile.bleche import Halterung
 
-#: Wo die Grenzen stehen -- je Halterung ihre Tabelle (:attr:`Halterung.tabelle`).
-REFERENZ_KLASSE = "SIA 263:2013, 4.3.1, Tabellen 5a und 5b"
+#: Die Klasse des Querschnitts -- die unguenstigste seiner gedrueckten Teile, je Blech nach
+#: den Grenzen der Tabelle seiner Halterung (:attr:`Halterung.tabelle`).
+REFERENZ_KLASSE = "SIA 263:2013, 4.3.1.3; Tabellen 5a und 5b"
 REFERENZ_EPSILON = "SIA 263:2013, Tabelle 5b"
 REFERENZ_BEULWERT = "SIA 263:2013, 4.5.3.7, Tabelle 9"
 REFERENZ_BREITE = "SIA 263:2013, 4.5.3.2, (11); 4.5.3.3"

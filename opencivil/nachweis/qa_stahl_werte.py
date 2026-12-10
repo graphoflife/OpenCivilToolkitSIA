@@ -34,7 +34,9 @@ from opencivil.core.wert import Wert
 from opencivil.querschnitt.gesetzwahl import Rechenwahl, Werkstoffsatz
 from opencivil.stahlbau import klasse as kl
 from opencivil.stahlbau import widerstand as wd
-from opencivil.stahlbau.querschnitt import Blechzustand, Stahlquerschnitt, Teil, Wirksam
+from opencivil.stahlbau.querschnitt import (
+    KLASSE_FREI, Blechzustand, Stahlquerschnitt, Teil, Wirksam, massgebende_klasse,
+)
 from opencivil.stahlprofile.bleche import Halterung
 
 #: Was Kennzahlen und Nachweise je Baustahl lesen.
@@ -120,23 +122,26 @@ class Stahlwerte:
 def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Teil],
             titel: str) -> Tuple[int, str]:
     """
-    Die Klasse je Blech, als Tabelle, und die des Querschnitts -- die
-    unguenstigste -- mit dem Namen dessen, was sie bestimmt (ohne Namen in
-    Klasse 1). Gedrueckte freie Flaechen zaehlen mit Klasse 3.
+    Die Klasse je Blech, als Tabelle -- und die des Querschnitts mit dem,
+    was sie bestimmt (:func:`~opencivil.stahlbau.querschnitt.massgebende_klasse`).
     """
     if zustaende:
         p.tabelle(
             kopf=["Blech", "Tabelle", Mathe(r"c/t"), Mathe(r"\alpha"), Mathe(r"\psi"),
                   Mathe(r"\text{Grenzen}\ 1 / 2 / 3"), "Klasse"],
             zeilen=[_zeile(z) for z in zustaende], titel=titel, ausrichtung="llrrrrr")
-    kandidaten = ([(z.klasse, z.name) for z in zustaende]
-                  + [(3, f"«{f.flaeche.name}»") for f in freie])
-    klasse = max((k for k, _ in kandidaten), default=1)
-    wer = next((name for k, name in kandidaten if k == klasse), "") if klasse > 1 else ""
     if freie:
         p.text("Gedrückt und frei gezeichnet: "
-               + ", ".join(f"«{f.flaeche.name}»" for f in freie) + " – höchstens Klasse 3.")
-    return klasse, wer
+               + ", ".join(f"«{f.flaeche.name}»" for f in freie)
+               + f" – höchstens Klasse {KLASSE_FREI}.")
+    return massgebende_klasse(zustaende, freie)
+
+
+def querschnittsklasse(p: Protokoll, wert: Wert, wer: str,
+                       referenz: str = kl.REFERENZ_KLASSE) -> None:
+    """Die Klasse des Querschnitts in die Herleitung -- mit dem, was sie bestimmt."""
+    p.wert(wert, titel=f"Querschnittsklasse – massgebend {wer}" if wer else "Querschnittsklasse",
+           referenz=referenz)
 
 
 def _zeile(z: Blechzustand) -> List:

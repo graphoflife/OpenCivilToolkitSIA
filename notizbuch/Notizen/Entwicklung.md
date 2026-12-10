@@ -362,6 +362,20 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Ablauf. Querkraft und Längsschub der Blechverbunddecke bleiben eine
     eigene Schleife – zwei Urteile je Fall, auch ohne Einwirkung.
   - Der Bericht ist Zeichen für Zeichen derselbe.
+- **3.3 Die massgebende Querschnittsklasse einmal.**
+  - Die Klasse eines Querschnitts – die ungünstigste seiner Bleche nach
+    SIA 263, 4.3.1.3, eine gedrückte freie Fläche mit Klasse 3 – und was
+    sie bestimmt, rechnet `massgebende_klasse` in `stahlbau/querschnitt.py`.
+    Bisher stand die Regel viermal da: in den Widerständen von Stahl und
+    Verbund und in den beiden Tabellen der Herleitung. Die Fälle rechneten
+    mit der einen, die Kennzahlen mit der anderen Abschrift; geändert an
+    einer Stelle, hätte die Kennzahl eine andere Klasse gezeigt als der
+    Nachweis.
+  - Die Zeile «Querschnittsklasse – massgebend …» schreibt
+    `querschnittsklasse` (`qa_stahl_werte.py`), statt viermal selbst. Der
+    Verweis darauf heisst überall «SIA 263:2013, 4.3.1.3; Tabellen 5a und
+    5b»; der ungenutzte mit «4.3.1» in `stahlbau/klasse.py` trägt ihn nun.
+  - Der Bericht ist derselbe.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: a1e3d629401a
+erzeugt: fe49f59f8659
 art: modul
 tags: [modul]
 ---
@@ -136,6 +136,18 @@ def name(self) -> str
 @property
 def schlankheit(self) -> float
 ```
+
+### massgebende_klasse
+
+```python
+def massgebende_klasse(zustaende: Sequence[Blechzustand], freie: Sequence[Teil]) -> Tuple[int, str]
+```
+
+Die Klasse des Querschnitts: die unguenstigste seiner Bleche (4.3.1.3),
+eine gedrueckte freie Flaeche zaehlt mit [[opencivil.stahlbau.querschnitt#Konstanten|KLASSE_FREI]] – dazu der
+Name dessen, was sie bestimmt, in Klasse 1 keiner. Im Stahl wie im
+Verbund, je Fall wie in den Kennzahlen; bis 2026-12-10 stand die Regel
+viermal da, und die Kennzahlen rechneten mit einer eigenen Abschrift.
 
 ### Wirksam
 
@@ -375,6 +387,7 @@ def _elastisch_gedrueckt(blech: Blech, linie: Linie) -> Tuple[Optional[float], b
 ## Konstanten
 
 - `TOLERANZ = 0.001` – Wie nah an einer Nulllinie ein Punkt auf ihr liegt, in mm.
+- `KLASSE_FREI = 3` – Die Klasse einer gedrueckten freien Flaeche – siehe Dateikopf, «Freie Flaechen».
 
 ## Braucht
 

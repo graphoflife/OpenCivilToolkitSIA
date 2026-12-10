@@ -10247,6 +10247,7 @@
         "Stahlwerte.formel",
         "Stahlwerte.bruch",
         "klassen",
+        "querschnittsklasse",
         "breiten"
       ]
     },
@@ -14026,6 +14027,7 @@
         "Blechzustand",
         "Blechzustand.name",
         "Blechzustand.schlankheit",
+        "massgebende_klasse",
         "Wirksam",
         "Wirksam.b_eff",
         "Elastisch",

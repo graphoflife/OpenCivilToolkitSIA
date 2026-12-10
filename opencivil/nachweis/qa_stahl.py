@@ -49,7 +49,8 @@ from opencivil.nachweis.lastfallnachweis import (
 )
 from opencivil.nachweis.qa_stahl_kennzahlen import KennzahlenStahlQA
 from opencivil.nachweis.qa_stahl_werte import (
-    ELASTISCH, ROHR_KLASSE_4, WIDERSTANDSMOMENT, Stahlwerte, breiten, klassen, stoffbezuege,
+    ELASTISCH, ROHR_KLASSE_4, WIDERSTANDSMOMENT, Stahlwerte, breiten, klassen, querschnittsklasse,
+    stoffbezuege,
 )
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
 from opencivil.querschnitt.biegung import Biegung
@@ -183,9 +184,8 @@ class StahlBiegungQA(Lastfallnachweis):
         minderung(p, werte, x.querkraefte, x.abgemindert, self.stahl,
                   referenz=wd.REFERENZ_QUERKRAFT)
         _, wer = klassen(p, x.zustaende, x.freie, "Bleche im Lastfall")
-        p.wert(werte.zahl("klasse", r"\mathrm{QK}", float(x.klasse), stellen=0),
-               titel=f"Querschnittsklasse – massgebend {wer}" if wer else "Querschnittsklasse",
-               referenz="SIA 263:2013, 4.3.1.3; Tabellen 5a und 5b")
+        querschnittsklasse(p, werte.zahl("klasse", r"\mathrm{QK}", float(x.klasse), stellen=0),
+                           wer)
         N_Ed = werte.kraft("N_Ed", "N_{Ed}", fall.N)
 
         if x.rohr_klasse_4:

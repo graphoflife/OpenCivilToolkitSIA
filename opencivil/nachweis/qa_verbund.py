@@ -54,6 +54,7 @@ from opencivil.nachweis.lastfallnachweis import Lastfallnachweis, ansatz_erfuell
 from opencivil.nachweis.qa_stahl import (
     JENSEITS, StahlQuerkraftQA, biegung_belastet, einwirkung, minderung, probe, querkraefte,
 )
+from opencivil.nachweis.qa_stahl_werte import querschnittsklasse
 from opencivil.nachweis.qa_verbund_kennzahlen import REFERENZ_14, REFERENZ_ZUG, KennzahlenVerbundQA
 from opencivil.nachweis.qa_verbund_werte import (
     MIT_BETA, Verbundwerte, beta, klasse_text, klassen, stoffbezuege,
@@ -195,9 +196,8 @@ class VerbundBiegungQA(Lastfallnachweis):
                          if x.teil is not None else "Bleche im Lastfall")
         if x.grund:
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=x.grund)
-        p.wert(zwischen.zahl("klasse", r"\mathrm{QK}", float(x.klasse), stellen=0),
-               titel=f"Querschnittsklasse – massgebend {wer}" if wer else "Querschnittsklasse",
-               referenz=vw.REFERENZ_KLASSE)
+        querschnittsklasse(p, zwischen.zahl("klasse", r"\mathrm{QK}", float(x.klasse), stellen=0),
+                           wer, vw.REFERENZ_KLASSE)
         if x.ohne_moment:
             if self.duebel is not None:
                 p.text(OHNE_MOMENT)

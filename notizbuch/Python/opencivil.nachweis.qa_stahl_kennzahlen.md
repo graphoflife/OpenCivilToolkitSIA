@@ -1,5 +1,5 @@
 ---
-erzeugt: a1cfad140392
+erzeugt: 946ece7b5f4f
 art: modul
 tags: [modul]
 ---
@@ -127,7 +127,6 @@ Kennzahl zurueck.
 - `REFERENZ_52 = 'SIA 263:2013, 5.2.3, (52)'`
 - `REFERENZ_55 = 'SIA 263:2013, 5.3.2, (55); 4.5.3'`
 - `REFERENZ_56 = 'SIA 263:2013, 5.3.3, (56); 4.5.3'`
-- `REFERENZ_KLASSE = 'SIA 263:2013, 4.3.1.3; Tabellen 5a und 5b'`
 - `_BEDEUTUNG = {'A': 'Fläche aus Baustahl', 'A_{eff}': 'Wirksame Fläche', 'W_{pl}': …` – Was die Querschnittswerte bedeuten, nach ihrem Symbol.
 
 ## Braucht

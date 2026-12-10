@@ -1,5 +1,5 @@
 ---
-erzeugt: 21f2c55401cd
+erzeugt: 373bb61d196d
 art: modul
 tags: [modul]
 ---
@@ -121,9 +121,16 @@ def bruch(self, oben: str) -> str
 def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Teil], titel: str) -> Tuple[int, str]
 ```
 
-Die Klasse je Blech, als Tabelle, und die des Querschnitts – die
-unguenstigste – mit dem Namen dessen, was sie bestimmt (ohne Namen in
-Klasse 1). Gedrueckte freie Flaechen zaehlen mit Klasse 3.
+Die Klasse je Blech, als Tabelle – und die des Querschnitts mit dem,
+was sie bestimmt ([[opencivil.stahlbau.querschnitt#massgebende_klasse|massgebende_klasse]]).
+
+### querschnittsklasse
+
+```python
+def querschnittsklasse(p: Protokoll, wert: Wert, wer: str, referenz: str=kl.REFERENZ_KLASSE) -> None
+```
+
+Die Klasse des Querschnitts in die Herleitung – mit dem, was sie bestimmt.
 
 ### breiten
 
@@ -164,6 +171,7 @@ Die mitwirkenden Breiten der Bleche in Klasse 4, als Tabelle mit ihren Formeln.
 - [[opencivil.nachweis.qa_stahl]]
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]
 - [[opencivil.nachweis.qa_stahl_stabilitaet]]
+- [[opencivil.nachweis.qa_verbund]]
 - [[opencivil.nachweis.qa_verbund_werte]]
 
 ## Formeln aus diesem Modul

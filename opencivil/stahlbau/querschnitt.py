@@ -132,6 +132,27 @@ class Blechzustand:
         return self.blech.c / self.blech.t
 
 
+#: Die Klasse einer gedrueckten freien Flaeche -- siehe Dateikopf, «Freie Flaechen».
+KLASSE_FREI = 3
+
+
+def massgebende_klasse(zustaende: Sequence[Blechzustand],
+                       freie: Sequence[Teil]) -> Tuple[int, str]:
+    """
+    Die Klasse des Querschnitts: die unguenstigste seiner Bleche (4.3.1.3),
+    eine gedrueckte freie Flaeche zaehlt mit :data:`KLASSE_FREI` -- dazu der
+    Name dessen, was sie bestimmt, in Klasse 1 keiner. Im Stahl wie im
+    Verbund, je Fall wie in den Kennzahlen; bis 2026-12-10 stand die Regel
+    viermal da, und die Kennzahlen rechneten mit einer eigenen Abschrift.
+    """
+    kandidaten = ([(z.klasse, z.name) for z in zustaende]
+                  + [(KLASSE_FREI, f"«{t.flaeche.name}»") for t in freie])
+    klasse = max((k for k, _ in kandidaten), default=1)
+    if klasse == 1:
+        return 1, ""
+    return klasse, next(name for k, name in kandidaten if k == klasse)
+
+
 @dataclass(frozen=True)
 class Wirksam:
     """Die mitwirkende Breite eines Blechs der Klasse 4 -- in mm, ueber seine theoretische Breite."""

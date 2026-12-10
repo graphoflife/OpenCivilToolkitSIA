@@ -83,7 +83,7 @@ from opencivil.querschnitt.plastisch import DRUCK, ZUG, Linie, Stueck, Zustand
 from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.stahlbau import schub
 from opencivil.stahlbau.querschnitt import (
-    Blechzustand, Stahlquerschnitt, Teil, Wirksam, normale,
+    Blechzustand, Stahlquerschnitt, Teil, Wirksam, massgebende_klasse, normale,
 )
 
 REFERENZ_PLASTISCH = "SIA 263:2013, 5.1.1.2; 5.1.8"
@@ -485,5 +485,5 @@ def _fall(ab: Abgemindert, el: Widerstaende, eps: Sequence[float], N: float, M_y
     """
     zustaende = ab.stahl.zustaende(pl, linie_el, eps)
     freie = ab.stahl.freie_gedrueckt(pl, linie_el)
-    klasse = max([z.klasse for z in zustaende] + [3 for _ in freie], default=1)
+    klasse, _ = massgebende_klasse(zustaende, freie)
     return Fall(N, M_y, M_z, moment, tuple(querkraefte), ab, el, zustaende, freie, klasse)

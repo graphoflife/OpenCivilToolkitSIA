@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a64ec90f92f
+erzeugt: 976f2e16700e
 art: modul
 tags: [modul]
 ---
@@ -143,7 +143,7 @@ hoechstens 1 – siehe Dateikopf.
 
 ## Konstanten
 
-- `REFERENZ_KLASSE = 'SIA 263:2013, 4.3.1, Tabellen 5a und 5b'` – Wo die Grenzen stehen – je Halterung ihre Tabelle ([[opencivil.stahlprofile.bleche#Halterung.tabelle|Halterung.tabelle]]).
+- `REFERENZ_KLASSE = 'SIA 263:2013, 4.3.1.3; Tabellen 5a und 5b'` – Die Klasse des Querschnitts – die unguenstigste seiner gedrueckten Teile, je Blech nach den Grenzen der Tabelle seiner Halterung ([[opencivil.stahlprofile.bleche#Halterung.tabelle|Halterung.tabelle]]).
 - `REFERENZ_EPSILON = 'SIA 263:2013, Tabelle 5b'`
 - `REFERENZ_BEULWERT = 'SIA 263:2013, 4.5.3.7, Tabelle 9'`
 - `REFERENZ_BREITE = 'SIA 263:2013, 4.5.3.2, (11); 4.5.3.3'`

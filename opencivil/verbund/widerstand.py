@@ -72,7 +72,7 @@ from opencivil.querschnitt.plastisch import (
 )
 from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.stahlbau import widerstand as wd
-from opencivil.stahlbau.querschnitt import Blechzustand, Teil, normale
+from opencivil.stahlbau.querschnitt import Blechzustand, Teil, massgebende_klasse, normale
 from opencivil.verbund.querschnitt import Verbundquerschnitt
 
 REFERENZ_PLASTISCH = "SIA 264:2014, 5.1.2.1; 4.1.3"
@@ -261,7 +261,7 @@ def _fall(verbund: Verbundquerschnitt, ab: wd.Abgemindert, starr: Starrplastisch
     """Der Fall mit den Klassen an der Nulllinie -- grau, wo ein Blech ueber Klasse 2 liegt."""
     zustaende = verbund.zustaende(linie, eps, ab.stahl)
     freie = verbund.freie_gedrueckt(linie)
-    klasse = max([z.klasse for z in zustaende] + [3 for _ in freie], default=1)
+    klasse, _ = massgebende_klasse(zustaende, freie)
     return Fall(N, M_y, M_z, moment, tuple(querkraefte), ab, starr, linie, zustaende, freie,
                 klasse, grund=UEBER_KLASSE_2 if klasse > 2 else "")
 

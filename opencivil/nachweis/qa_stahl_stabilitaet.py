@@ -37,7 +37,7 @@ from opencivil.nachweis.qa_stahl import glied_text
 from opencivil.nachweis.qa_stahl_kennzahlen import REFERENZ_38, REFERENZ_40, REFERENZ_55
 from opencivil.nachweis.qa_stahl_werte import (
     ELASTISCH, NORMALKRAFT, PLASTISCH, WIDERSTANDSMOMENT, Stahlwerte, breiten, klassen,
-    stoffbezuege,
+    querschnittsklasse, stoffbezuege,
 )
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.zugseite import Zugseite
@@ -121,10 +121,8 @@ class StahlStabilitaetQA(Lastfallnachweis):
         if x.fehlt:
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=x.fehlt)
         _, wer = klassen(p, x.x.zustaende, x.x.freie, "Bleche im Fall")
-        p.wert(werte.zahl("klasse", r"\mathrm{QK}", float(x.klasse), "Querschnittsklasse",
-                          stellen=0),
-               titel=f"Querschnittsklasse – massgebend {wer}" if wer else "Querschnittsklasse",
-               referenz="SIA 263:2013, 4.3.1.3; Tabellen 5a und 5b")
+        querschnittsklasse(p, werte.zahl("klasse", r"\mathrm{QK}", float(x.klasse),
+                                         "Querschnittsklasse", stellen=0), wer)
         r = _Herleitung(p, e, werte, sw, stab, x)
         r.widerstaende()
         for achse in ("y", "z"):

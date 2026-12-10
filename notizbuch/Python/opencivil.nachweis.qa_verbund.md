@@ -1,5 +1,5 @@
 ---
-erzeugt: 290e60f9429f
+erzeugt: 307b40c5908c
 art: modul
 tags: [modul]
 ---
@@ -165,6 +165,7 @@ Die Querkraft eines Verbundquerschnitts, je Lastfall: wie im Stahl – siehe Dat
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl]]
+- [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.nachweis.qa_verbund_kennzahlen]]
 - [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.querschnitt.analyse]]

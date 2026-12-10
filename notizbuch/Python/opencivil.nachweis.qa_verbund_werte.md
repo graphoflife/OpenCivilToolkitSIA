@@ -1,5 +1,5 @@
 ---
-erzeugt: f97f9c650a7f
+erzeugt: d170a570b2ef
 art: modul
 tags: [modul]
 ---
@@ -176,9 +176,9 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
 ```
 
 Ob jedes Blech in Klasse 1 oder 2 liegt, als Tabelle – und die Klasse
-des Querschnitts, die unguenstigste, mit dem Namen dessen, was sie
-bestimmt (ohne Namen in Klasse 1). 3 heisst «über 2»; gedrueckte freie
-Flaechen zaehlen so.
+des Querschnitts mit dem, was sie bestimmt, wie im Stahl
+([[opencivil.stahlbau.querschnitt#massgebende_klasse|massgebende_klasse]]). 3 heisst
+«über 2»; gedrueckte freie Flaechen zaehlen so.
 
 ### klasse_text
 
