@@ -25,19 +25,22 @@ so wiegt das Wasser 10 kN/m³.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Mapping, Optional
+from typing import Any, Dict
 
 from opencivil.core.einheiten import KG_PRO_M3, KN_PRO_M3, M_PRO_S2, Groesse
 from opencivil.material.basis import (
-    ERDBESCHLEUNIGUNG, Baustoff, Baustoffart, KennwertVorlage, erzeuge,
+    ERDBESCHLEUNIGUNG, Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge,
 )
 
 
 @dataclass(frozen=True)
-class Fluessigkeitssorte:
+class Fluessigkeitssorte(Sorte):
     """Eine Fluessigkeit: ihre Dichte in kg/m³."""
 
     rho_fl: float
+
+    def werte(self) -> Dict[str, Groesse]:
+        return {"rho_fl": Groesse(self.rho_fl, KG_PRO_M3)}
 
 
 #: Die Fluessigkeiten, die das Werkzeug kennt -- siehe Dateikopf.
@@ -47,11 +50,6 @@ FLUESSIGKEITSSORTEN: Dict[str, Fluessigkeitssorte] = {
 
 #: Womit eine neue Fluessigkeit anfaengt.
 ERSTE_FLUESSIGKEIT = "Wasser"
-
-
-def fluessigkeitssorten_zum_anlegen() -> List[str]:
-    """Die Sorten in der Folge, in der neue angelegt werden: die erste, dann die uebrigen."""
-    return [ERSTE_FLUESSIGKEIT] + [s for s in FLUESSIGKEITSSORTEN if s != ERSTE_FLUESSIGKEIT]
 
 
 FLUESSIGKEIT_VORLAGEN: tuple[KennwertVorlage, ...] = (
@@ -73,32 +71,12 @@ FLUESSIGKEIT_VORLAGEN: tuple[KennwertVorlage, ...] = (
 )
 
 
-def fluessigkeit(
-    sorte: str = ERSTE_FLUESSIGKEIT,
-    *,
-    name: Optional[str] = None,
-    praefix: Optional[str] = None,
-    abweichungen: Optional[Mapping[str, Groesse]] = None,
-    symbol_index: str = "",
-) -> Baustoff:
+def fluessigkeit(sorte: str = ERSTE_FLUESSIGKEIT, **angaben: Any) -> Baustoff:
     """
-    Erzeugt eine Fluessigkeit.
-
-    :param sorte: Bezeichnung aus :data:`FLUESSIGKEITSSORTEN`, z.B. ``'Wasser'``.
-    :param abweichungen: Zahlenwerte, die von der Sorte abweichen -- bei einer
-                         eigenen Fluessigkeit ihre Dichte.
+    Eine Flüssigkeit aus :data:`FLUESSIGKEITSSORTEN`, etwa ``'Wasser'`` --
+    Name, Namensraum, Abweichungen und Index wie bei
+    :func:`~opencivil.material.basis.erzeuge`; abweichen darf bei einer
+    eigenen Flüssigkeit ihre Dichte.
     """
-    if sorte not in FLUESSIGKEITSSORTEN:
-        raise ValueError(f"Unbekannte Flüssigkeit '{sorte}'. Verfügbar: "
-                         f"{', '.join(FLUESSIGKEITSSORTEN)}.")
-    werte: Dict[str, Groesse] = {"rho_fl": Groesse(FLUESSIGKEITSSORTEN[sorte].rho_fl, KG_PRO_M3)}
-    werte.update(abweichungen or {})
-    return erzeuge(
-        art=Baustoffart.FLUESSIGKEIT,
-        name=name or sorte,
-        sorte=sorte,
-        vorlagen=FLUESSIGKEIT_VORLAGEN,
-        werte=werte,
-        praefix=praefix,
-        symbol_index=symbol_index,
-    )
+    return erzeuge(Baustoffart.FLUESSIGKEIT, FLUESSIGKEITSSORTEN, FLUESSIGKEIT_VORLAGEN, sorte,
+                   **angaben)

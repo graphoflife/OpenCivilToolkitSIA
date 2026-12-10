@@ -27,30 +27,42 @@ EIGENSTAENDIG NUTZBAR::
 from __future__ import annotations
 
 import math
-from typing import Dict, List, Mapping, Optional, Sequence
+from dataclasses import dataclass
+from typing import Any, Dict, Sequence, Tuple
 
 from opencivil.core.einheiten import (
     EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, PROMILLE, Groesse, empirisch,
 )
 from opencivil.core.rechenwerk import Rechenwerk
-from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, erzeuge
+from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge
 
 # ===========================================================================
 # Sortentabelle
 # ===========================================================================
 
-#: Betonsorten nach SIA 262:2025, Tabelle 3 -- (f_ck, f_ctm) in N/mm^2. Am
-#: 2026-11-14 gegen die gedruckte Tabelle geprueft: alle neun stimmen.
-BETONSORTEN: Dict[str, tuple[float, float]] = {
-    "C12/15": (12.0, 1.6),
-    "C16/20": (16.0, 1.9),
-    "C20/25": (20.0, 2.2),
-    "C25/30": (25.0, 2.6),
-    "C30/37": (30.0, 2.9),
-    "C35/45": (35.0, 3.2),
-    "C40/50": (40.0, 3.5),
-    "C45/55": (45.0, 3.8),
-    "C50/60": (50.0, 4.1),
+@dataclass(frozen=True)
+class Betonsorte(Sorte):
+    """Eine Zeile von Tabelle 3, in N/mm²."""
+
+    f_ck: float
+    f_ctm: float
+
+    def werte(self) -> Dict[str, Groesse]:
+        return {"f_ck": Groesse(self.f_ck, N_PRO_MM2), "f_ctm": Groesse(self.f_ctm, N_PRO_MM2)}
+
+
+#: Betonsorten nach SIA 262:2025, Tabelle 3. Am 2026-11-14 gegen die
+#: gedruckte Tabelle geprueft: alle neun stimmen.
+BETONSORTEN: Dict[str, Betonsorte] = {
+    "C12/15": Betonsorte(12.0, 1.6),
+    "C16/20": Betonsorte(16.0, 1.9),
+    "C20/25": Betonsorte(20.0, 2.2),
+    "C25/30": Betonsorte(25.0, 2.6),
+    "C30/37": Betonsorte(30.0, 2.9),
+    "C35/45": Betonsorte(35.0, 3.2),
+    "C40/50": Betonsorte(40.0, 3.5),
+    "C45/55": Betonsorte(45.0, 3.8),
+    "C50/60": Betonsorte(50.0, 4.1),
 }
 
 #: Womit ein neuer Beton anfängt, wenn man in der Oberfläche einen anlegt:
@@ -59,9 +71,9 @@ BETONSORTEN: Dict[str, tuple[float, float]] = {
 ERSTER_BETON = "C25/30"
 
 
-def betonsorten_zum_anlegen() -> List[str]:
+def betonsorten_zum_anlegen() -> Tuple[str, ...]:
     """Die Betonsorten in der Reihenfolge, in der neue angelegt werden -- siehe :data:`ERSTER_BETON`."""
-    sorten = list(BETONSORTEN)
+    sorten = tuple(BETONSORTEN)
     ab = sorten.index(ERSTER_BETON)
     return sorten[ab:] + sorten[:ab]
 
@@ -302,43 +314,12 @@ BETON_VORLAGEN: tuple[KennwertVorlage, ...] = (
 # ===========================================================================
 
 
-def beton(
-    sorte: str = "C30/37",
-    *,
-    name: Optional[str] = None,
-    praefix: Optional[str] = None,
-    abweichungen: Optional[Mapping[str, Groesse]] = None,
-    symbol_index: str = "",
-) -> Baustoff:
+def beton(sorte: str = "C30/37", **angaben: Any) -> Baustoff:
     """
-    Erzeugt einen Beton aus der Sortentabelle.
-
-    :param sorte: Bezeichnung aus :data:`BETONSORTEN`, z.B. ``'C30/37'``.
-    :param name: abweichender Anzeigename, sonst die Sorte.
-    :param praefix: eigener Namensraum, falls mehrere Betone derselben Sorte
-                    im Modell vorkommen sollen.
-    :param abweichungen: Zahlenwerte, die von der Sortentabelle abweichen --
-                    fuer selbst definierte Materialien.
+    Ein Beton aus :data:`BETONSORTEN`, etwa ``'C30/37'`` -- Name, Namensraum,
+    Abweichungen und Index wie bei :func:`~opencivil.material.basis.erzeuge`.
     """
-    if sorte not in BETONSORTEN:
-        raise ValueError(
-            f"Unbekannte Betonsorte '{sorte}'. Verfügbar: {', '.join(BETONSORTEN)}."
-        )
-    f_ck, f_ctm = BETONSORTEN[sorte]
-    werte: Dict[str, Groesse] = {
-        "f_ck": Groesse(f_ck, N_PRO_MM2),
-        "f_ctm": Groesse(f_ctm, N_PRO_MM2),
-    }
-    werte.update(abweichungen or {})
-    return erzeuge(
-        art=Baustoffart.BETON,
-        name=name or sorte,
-        sorte=sorte,
-        vorlagen=BETON_VORLAGEN,
-        werte=werte,
-        praefix=praefix,
-        symbol_index=symbol_index,
-    )
+    return erzeuge(Baustoffart.BETON, BETONSORTEN, BETON_VORLAGEN, sorte, **angaben)
 
 
 def sortenwerte(sorte: str, kurznamen: Sequence[str]) -> Dict[str, float]:

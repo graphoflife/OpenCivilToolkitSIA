@@ -13,7 +13,7 @@ import unittest
 
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.material.arten import MATERIALARTEN
-from opencivil.material.holz import HOLZSORTEN, STAUCHBARKEIT, Holzart, holz, holzsorten_zum_anlegen
+from opencivil.material.holz import HOLZSORTEN, STAUCHBARKEIT, Holzart, holz
 from opencivil.querschnitt.werkstoffgesetz import Holzgesetz, HolzPlastisch
 from opencivil.stabwerk3d.rechnung import RAUMKENNWERTE
 from opencivil.web import dienst
@@ -38,7 +38,7 @@ class TestTabellen(unittest.TestCase):
     def test_die_sorten_in_der_folge_der_tabellen(self):
         self.assertEqual(list(HOLZSORTEN), ["C16", "C24", "C30", "D30", "GL24k", "GL24h", "GL28k",
                                             "GL28h", "GL32k", "GL32h", "GL36k", "GL36h"])
-        self.assertEqual(holzsorten_zum_anlegen()[:2], ["C24", "C16"])
+        self.assertEqual(MATERIALARTEN["holz"].anlegen[:3], ("C24", "C16", "C30"))
         arten = {name: s.art for name, s in HOLZSORTEN.items()}
         self.assertEqual([n for n, a in arten.items() if a is Holzart.NADELHOLZ], ["C16", "C24", "C30"])
         self.assertEqual([n for n, a in arten.items() if a is Holzart.LAUBHOLZ], ["D30"])
@@ -76,7 +76,7 @@ class TestTabellen(unittest.TestCase):
         self.assertEqual(STAUCHBARKEIT, 3.0)
 
     def test_unbekannte_sorte(self):
-        with self.assertRaisesRegex(ValueError, "Unbekannte Holzsorte 'C40'"):
+        with self.assertRaisesRegex(ValueError, "Unbekannte Sorte 'C40' für Holz"):
             holz("C40")
 
 

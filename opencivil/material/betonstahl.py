@@ -20,11 +20,11 @@ EIGENSTAENDIG NUTZBAR::
 
 from __future__ import annotations
 
-from dataclasses import dataclass, replace
-from typing import Dict, List, Mapping, Optional, Tuple
+from dataclasses import dataclass
+from typing import Any, Dict, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, PROZENT, Groesse
-from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, erzeuge
+from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge
 
 #: Die Seite im Notizbuch fuer die Dehnung, bei der der Stahl zu fliessen
 #: beginnt -- mit Bemessungswert oder charakteristisch, wo immer sie steht.
@@ -32,7 +32,7 @@ FLIESSDEHNUNG = "Fliessdehnung"
 
 
 @dataclass(frozen=True)
-class Stahlsorte:
+class Stahlsorte(Sorte):
     """Zeile der Sortentabelle."""
 
     f_yk: float
@@ -66,6 +66,11 @@ class Stahlsorte:
     Je Kennwert der Tabelle, dessen Normstelle eine andere ist als in
     :data:`STAHL_VORLAGEN`, die eigene: ``(kurzname, referenz)``.
     """
+
+    def werte(self) -> Dict[str, Groesse]:
+        return {"f_yk": Groesse(self.f_yk, N_PRO_MM2),
+                "f_yk_druck": Groesse(self.f_yk_druck, N_PRO_MM2),
+                "eps_uk": Groesse(self.eps_uk, PROZENT), "eps_ud": Groesse(self.eps_ud, PROZENT)}
 
 
 #: Woher der «Stahl II» kommt: SIA 269/2:2011, Tabelle 8, nennt fuer die
@@ -107,11 +112,6 @@ ERSTER_STAHL = "B500B"
 def duktilitaetsklasse(sorte: str) -> str:
     """Die Duktilitaetsklasse einer Sorte -- leer bei einem eigenen Stahl oder ohne Angabe."""
     return STAHLSORTEN[sorte].klasse if sorte in STAHLSORTEN else ""
-
-
-def stahlsorten_zum_anlegen() -> List[str]:
-    """Die Stahlsorten in der Reihenfolge, in der neue angelegt werden -- siehe :data:`ERSTER_STAHL`."""
-    return [ERSTER_STAHL] + [s for s in STAHLSORTEN if s != ERSTER_STAHL]
 
 
 # ===========================================================================
@@ -232,40 +232,9 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
 # ===========================================================================
 
 
-def betonstahl(
-    sorte: str = "B500B",
-    *,
-    name: Optional[str] = None,
-    praefix: Optional[str] = None,
-    abweichungen: Optional[Mapping[str, Groesse]] = None,
-    symbol_index: str = "",
-) -> Baustoff:
+def betonstahl(sorte: str = "B500B", **angaben: Any) -> Baustoff:
     """
-    Erzeugt einen Betonstahl aus der Sortentabelle.
-
-    :param sorte: Bezeichnung aus :data:`STAHLSORTEN`, z.B. ``'B500B'``.
-    :param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+    Ein Betonstahl aus :data:`STAHLSORTEN`, etwa ``'B500B'`` -- Name, Namensraum,
+    Abweichungen und Index wie bei :func:`~opencivil.material.basis.erzeuge`.
     """
-    if sorte not in STAHLSORTEN:
-        raise ValueError(
-            f"Unbekannte Betonstahlsorte '{sorte}'. Verfügbar: {', '.join(STAHLSORTEN)}."
-        )
-    s = STAHLSORTEN[sorte]
-    werte: Dict[str, Groesse] = {
-        "f_yk": Groesse(s.f_yk, N_PRO_MM2),
-        "f_yk_druck": Groesse(s.f_yk_druck, N_PRO_MM2),
-        "eps_uk": Groesse(s.eps_uk, PROZENT),
-        "eps_ud": Groesse(s.eps_ud, PROZENT),
-    }
-    werte.update(abweichungen or {})
-    eigene = dict(s.referenzen)
-    return erzeuge(
-        art=Baustoffart.BETONSTAHL,
-        name=name or sorte,
-        sorte=sorte,
-        vorlagen=tuple(replace(v, referenz=eigene[v.kurzname]) if v.kurzname in eigene else v
-                       for v in STAHL_VORLAGEN),
-        werte=werte,
-        praefix=praefix,
-        symbol_index=symbol_index,
-    )
+    return erzeuge(Baustoffart.BETONSTAHL, STAHLSORTEN, STAHL_VORLAGEN, sorte, **angaben)

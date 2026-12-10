@@ -4,10 +4,9 @@ import unittest
 
 from opencivil.core.einheiten import N_PRO_MM2, PROZENT, Groesse
 from opencivil.core.rechenwerk import Rechenwerk
+from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.basis import Baustoffart
-from opencivil.material.spannstahl import (
-    SPANNSTAHLSORTEN, Erzeugnisart, spannstahl, spannstahlsorten_zum_anlegen,
-)
+from opencivil.material.spannstahl import SPANNSTAHLSORTEN, Erzeugnisart, spannstahl
 from opencivil.projekt.projekt import Projekt
 from opencivil.querschnitt.werkstoffgesetz import Spannstahlgesetz
 from opencivil.web import dienst
@@ -65,7 +64,7 @@ class TestTabellen(unittest.TestCase):
 
     def test_sorten_in_der_folge_der_tabelle_10(self):
         self.assertEqual(list(SPANNSTAHLSORTEN), list(self.TABELLE_10))
-        self.assertEqual(spannstahlsorten_zum_anlegen(), list(self.TABELLE_10))
+        self.assertEqual(MATERIALARTEN["spannstahl"].anlegen, tuple(self.TABELLE_10))
 
     def test_bemessungswert_wie_tabelle_10(self):
         """f_pd = f_p0.1k / 1.15 (Gleichung (5)) -- die Tabelle rundet ihn auf höchstens 3 N/mm²."""

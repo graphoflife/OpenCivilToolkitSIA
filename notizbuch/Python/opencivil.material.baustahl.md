@@ -1,5 +1,5 @@
 ---
-erzeugt: cd586d8032a2
+erzeugt: 846949c4b455
 art: modul
 tags: [modul]
 ---
@@ -60,7 +60,7 @@ print(werk.loese(s355.id_von("eps_y")).wert(s355.id_von("eps_y")))
 
 ```python
 @dataclass(frozen=True)
-class Baustahlsorte
+class Baustahlsorte(Sorte)
 ```
 
 Eine Zeile von Tabelle 1, in N/mm² – links bis 40 mm Dicke, rechts darueber.
@@ -72,24 +72,20 @@ Eine Zeile von Tabelle 1, in N/mm² – links bis 40 mm Dicke, rechts darueber.
 - `tau_y_dick: float`
 - `f_u_dick: float`
 
-### baustahlsorten_zum_anlegen
+#### Baustahlsorte.werte
 
 ```python
-def baustahlsorten_zum_anlegen() -> List[str]
+def werte(self) -> Dict[str, Groesse]
 ```
-
-Die Sorten in der Reihenfolge, in der neue angelegt werden – wie in Tabelle 1.
 
 ### baustahl
 
 ```python
-def baustahl(sorte: str=ERSTER_BAUSTAHL, *, name: Optional[str]=None, praefix: Optional[str]=None, abweichungen: Optional[Mapping[str, Groesse]]=None, symbol_index: str='') -> Baustoff
+def baustahl(sorte: str=ERSTER_BAUSTAHL, **angaben: Any) -> Baustoff
 ```
 
-Erzeugt einen Baustahl aus der Sortentabelle.
-
-:param sorte: Bezeichnung aus [[opencivil.material.baustahl#Konstanten|BAUSTAHLSORTEN]], z.B. `'S355'`.
-:param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+Ein Baustahl aus [[opencivil.material.baustahl#Konstanten|BAUSTAHLSORTEN]], etwa `'S355'` – Name, Namensraum,
+Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 
 
 ## Konstanten
@@ -112,7 +108,6 @@ Erzeugt einen Baustahl aus der Sortentabelle.
 
 - [[opencivil.material.arten]]
 - [[opencivil.material.profilblech]]
-- [[opencivil.projekt.projekt]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.werkstoffe]]
 

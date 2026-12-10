@@ -1,5 +1,5 @@
 ---
-erzeugt: 2505d9ed49a3
+erzeugt: e4a848c4f9b1
 art: modul
 tags: [modul]
 ---
@@ -36,32 +36,29 @@ so wiegt das Wasser 10 kN/m³.
 
 ```python
 @dataclass(frozen=True)
-class Fluessigkeitssorte
+class Fluessigkeitssorte(Sorte)
 ```
 
 Eine Fluessigkeit: ihre Dichte in kg/m³.
 
 - `rho_fl: float`
 
-### fluessigkeitssorten_zum_anlegen
+#### Fluessigkeitssorte.werte
 
 ```python
-def fluessigkeitssorten_zum_anlegen() -> List[str]
+def werte(self) -> Dict[str, Groesse]
 ```
-
-Die Sorten in der Folge, in der neue angelegt werden: die erste, dann die uebrigen.
 
 ### fluessigkeit
 
 ```python
-def fluessigkeit(sorte: str=ERSTE_FLUESSIGKEIT, *, name: Optional[str]=None, praefix: Optional[str]=None, abweichungen: Optional[Mapping[str, Groesse]]=None, symbol_index: str='') -> Baustoff
+def fluessigkeit(sorte: str=ERSTE_FLUESSIGKEIT, **angaben: Any) -> Baustoff
 ```
 
-Erzeugt eine Fluessigkeit.
-
-:param sorte: Bezeichnung aus [[opencivil.material.fluessigkeit#Konstanten|FLUESSIGKEITSSORTEN]], z.B. `'Wasser'`.
-:param abweichungen: Zahlenwerte, die von der Sorte abweichen – bei einer
-eigenen Fluessigkeit ihre Dichte.
+Eine Flüssigkeit aus [[opencivil.material.fluessigkeit#Konstanten|FLUESSIGKEITSSORTEN]], etwa `'Wasser'` –
+Name, Namensraum, Abweichungen und Index wie bei
+[[opencivil.material.basis#erzeuge|erzeuge]]; abweichen darf bei einer
+eigenen Flüssigkeit ihre Dichte.
 
 
 ## Konstanten

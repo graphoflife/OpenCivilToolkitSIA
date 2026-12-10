@@ -438,6 +438,25 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Ein Test prüft die Rollen: jede nennt einen Kennwert ihrer Art, und
     aus ihnen baut sich das Gesetz jeder Art.
   - Bericht und Linien sind dieselben.
+- **3.6 (b) Ein Erzeuger für jedes Material** (2026-12-11).
+  - Jede Zeile einer Sortentabelle sagt, welche Zahlen ihr Material
+    bekommt (`Sorte.werte` in `material/basis.py`); der Beton hat dafür
+    eine eigene Zeile `Betonsorte` statt eines Zahlenpaars.
+  - Ein Erzeuger macht daraus das Material (`basis.erzeuge`): Sorte
+    prüfen, Werte und eigene Normstellen nehmen, Abweichungen darüber.
+    Vorher schrieb jede der acht Arten diesen Rahmen selbst. `beton()`,
+    `betonstahl()` und die anderen rufen ihn nur noch auf; die
+    Materialart baut über dieselbe Stelle (`Materialart.bauen`).
+  - Die Folge im Fenster «Neues Material» kommt aus einer Regel
+    (`zum_anlegen`: die erste vorne, dann die Tabelle); nur der Beton
+    zählt weiter aufwärts. Weg sind die sieben `…sorten_zum_anlegen` und
+    die drei `_tabellenwert` je Art.
+  - Das neue Projekt nimmt je Art die erste Sorte des Fensters, nur das
+    Holz GL24h; bisher stand die Liste von Hand.
+  - Eine unbekannte Sorte heisst bei jeder Art gleich: «Unbekannte Sorte
+    'C40' für Holz».
+  - Jedes der 112 Materialien aus allen Sorten, mit und ohne Namen,
+    Namensraum und Abweichung, ist dasselbe wie vorher.
 
 ---
 

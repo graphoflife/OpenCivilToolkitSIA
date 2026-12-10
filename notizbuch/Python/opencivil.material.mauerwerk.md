@@ -1,5 +1,5 @@
 ---
-erzeugt: 1967d39b2637
+erzeugt: 7efd7b332c69
 art: modul
 tags: [modul]
 ---
@@ -97,7 +97,7 @@ Der Richtwert des Endkriechwerts – SIA 266:2015, Tabelle 2.
 
 ```python
 @dataclass(frozen=True)
-class Mauerwerkssorte
+class Mauerwerkssorte(Sorte)
 ```
 
 Ein Standardmauerwerk: Tabelle 1 und 7, die Bindung und die Raumlast.
@@ -110,13 +110,13 @@ Ein Standardmauerwerk: Tabelle 1 und 7, die Bindung und die Raumlast.
 - `bindung: Bindung`
 - `raumlast: float` – kN/m³ – die Zeile in Tabelle 28 der SIA 261, siehe Dateikopf.
 
-### mauerwerkssorten_zum_anlegen
+#### Mauerwerkssorte.werte
 
 ```python
-def mauerwerkssorten_zum_anlegen() -> List[str]
+def werte(self) -> Dict[str, Groesse]
 ```
 
-Die Sorten in der Folge von Tabelle 1 – die erste ist MB.
+Die Tabellen in N/mm² – f_yk aus dem Bemessungswert –, die Bindung, die Raumlast.
 
 ### _durch_gamma
 
@@ -130,13 +130,12 @@ die Eingaben mit ihren Kurznamen.
 ### mauerwerk
 
 ```python
-def mauerwerk(sorte: str=ERSTES_MAUERWERK, *, name: Optional[str]=None, praefix: Optional[str]=None, abweichungen: Optional[Mapping[str, Groesse]]=None, symbol_index: str='') -> Baustoff
+def mauerwerk(sorte: str=ERSTES_MAUERWERK, **angaben: Any) -> Baustoff
 ```
 
-Erzeugt ein Mauerwerk aus der Sortentabelle.
-
-:param sorte: Bezeichnung aus [[opencivil.material.mauerwerk#Konstanten|MAUERWERKSSORTEN]], z.B. `'MB'`.
-:param abweichungen: Zahlenwerte, die von der Tabelle abweichen – bei
+Ein Mauerwerk aus [[opencivil.material.mauerwerk#Konstanten|MAUERWERKSSORTEN]], etwa `'MB'` – Name,
+Namensraum, Abweichungen und Index wie bei
+[[opencivil.material.basis#erzeuge|erzeuge]]; abweichen duerfen bei
 deklariertem Mauerwerk die Werte der Deklaration.
 
 

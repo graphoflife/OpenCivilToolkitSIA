@@ -1,5 +1,5 @@
 ---
-erzeugt: 8ddcdc0b3c86
+erzeugt: 8033312dbdae
 art: modul
 tags: [modul]
 ---
@@ -38,10 +38,28 @@ print(loesung.wert(c30.id_von("f_cd")))
 
 ## Inhalt
 
+### Betonsorte
+
+```python
+@dataclass(frozen=True)
+class Betonsorte(Sorte)
+```
+
+Eine Zeile von Tabelle 3, in N/mm².
+
+- `f_ck: float`
+- `f_ctm: float`
+
+#### Betonsorte.werte
+
+```python
+def werte(self) -> Dict[str, Groesse]
+```
+
 ### betonsorten_zum_anlegen
 
 ```python
-def betonsorten_zum_anlegen() -> List[str]
+def betonsorten_zum_anlegen() -> Tuple[str, ...]
 ```
 
 Die Betonsorten in der Reihenfolge, in der neue angelegt werden – siehe [[opencivil.material.beton#Konstanten|ERSTER_BETON]].
@@ -73,17 +91,11 @@ SIA 262:2025, 4.2.1.2, (26) – einheitenrein, da nur ein Verhaeltnis eingeht.
 ### beton
 
 ```python
-def beton(sorte: str='C30/37', *, name: Optional[str]=None, praefix: Optional[str]=None, abweichungen: Optional[Mapping[str, Groesse]]=None, symbol_index: str='') -> Baustoff
+def beton(sorte: str='C30/37', **angaben: Any) -> Baustoff
 ```
 
-Erzeugt einen Beton aus der Sortentabelle.
-
-:param sorte: Bezeichnung aus [[opencivil.material.beton#Konstanten|BETONSORTEN]], z.B. `'C30/37'`.
-:param name: abweichender Anzeigename, sonst die Sorte.
-:param praefix: eigener Namensraum, falls mehrere Betone derselben Sorte
-im Modell vorkommen sollen.
-:param abweichungen: Zahlenwerte, die von der Sortentabelle abweichen –
-fuer selbst definierte Materialien.
+Ein Beton aus [[opencivil.material.beton#Konstanten|BETONSORTEN]], etwa `'C30/37'` – Name, Namensraum,
+Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 
 ### sortenwerte
 
@@ -100,7 +112,7 @@ Balkensystems.
 
 ## Konstanten
 
-- `BETONSORTEN = {'C12/15': (12.0, 1.6), 'C16/20': (16.0, 1.9), 'C20/25': (20.0, 2.2),…` – Betonsorten nach SIA 262:2025, Tabelle 3 – (f_ck, f_ctm) in N/mm^2. Am 2026-11-14 gegen die gedruckte Tabelle geprueft: alle neun stimmen.
+- `BETONSORTEN = {'C12/15': Betonsorte(12.0, 1.6), 'C16/20': Betonsorte(16.0, 1.9), 'C…` – Betonsorten nach SIA 262:2025, Tabelle 3. Am 2026-11-14 gegen die gedruckte Tabelle geprueft: alle neun stimmen.
 - `ERSTER_BETON = 'C25/30'` – Womit ein neuer Beton anfängt, wenn man in der Oberfläche einen anlegt: C25/30; gibt es den schon, der nächstfestere, und so weiter (Benutzer, 2026-10-15). Nach dem festesten kommen die schwächeren, von unten.
 - `BETON_VORLAGEN = (KennwertVorlage(kurzname='f_ck', symbol='f_{ck}', einheit=N_PRO_MM2,…` – Alle Betonkennwerte in der Reihenfolge, in der sie im Bericht erscheinen.
 
@@ -115,7 +127,6 @@ Balkensystems.
 - [[opencivil.material.arten]]
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.projekt.balkensystem]]
-- [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]
 
 ## Formeln aus diesem Modul

@@ -56,10 +56,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Mapping, Optional, Tuple
+from functools import partial
+from typing import Any, Dict, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, Groesse
-from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, erzeuge
+from opencivil.material.basis import (
+    Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge, tabellenwert,
+)
 
 #: Wo die Werte des Standardmauerwerks stehen.
 TABELLE_1 = "SIA 266:2015, 3.1.3.3, Tabelle 1"
@@ -100,7 +103,7 @@ class Bindung(Enum):
 
 
 @dataclass(frozen=True)
-class Mauerwerkssorte:
+class Mauerwerkssorte(Sorte):
     """Ein Standardmauerwerk: Tabelle 1 und 7, die Bindung und die Raumlast."""
 
     steine: str
@@ -118,6 +121,14 @@ class Mauerwerkssorte:
     raumlast: float
     """kN/m³ -- die Zeile in Tabelle 28 der SIA 261, siehe Dateikopf."""
 
+    def werte(self) -> Dict[str, Groesse]:
+        """Die Tabellen in N/mm² -- f_yk aus dem Bemessungswert --, die Bindung, die Raumlast."""
+        return {"f_xk": Groesse(self.f_xk, N_PRO_MM2), "f_txk": Groesse(self.f_txk, N_PRO_MM2),
+                "f_yk": Groesse(GAMMA_M * self.f_yd, N_PRO_MM2),
+                "f_yk_v": Groesse(GAMMA_M * self.f_yd_v, N_PRO_MM2),
+                "phi": Groesse(self.bindung.phi, EINHEITSLOS),
+                "rho": Groesse(self.raumlast * 100.0, KG_PRO_M3)}
+
 
 MAUERWERKSSORTEN: Dict[str, Mauerwerkssorte] = {
     "MB": Mauerwerkssorte("Backsteine", 7.0, 0.15, 1.1, 1.6, Bindung.GEBRANNT, 13.0),
@@ -134,15 +145,7 @@ MAUERWERKSSORTEN: Dict[str, Mauerwerkssorte] = {
 ERSTES_MAUERWERK = "MB"
 
 
-def mauerwerkssorten_zum_anlegen() -> List[str]:
-    """Die Sorten in der Folge von Tabelle 1 -- die erste ist MB."""
-    return list(MAUERWERKSSORTEN)
-
-
-def _tabellenwert(kurzname: str, symbol: str, beschreibung: str, referenz: str,
-                  stellen: int = 2) -> KennwertVorlage:
-    return KennwertVorlage(kurzname=kurzname, symbol=symbol, einheit=N_PRO_MM2,
-                           beschreibung=beschreibung, referenz=referenz, stellen=stellen)
+_tabellenwert = partial(tabellenwert, stellen=2)
 
 
 def _durch_gamma(kurzname: str, symbol: str, beschreibung: str, eingabe: str, referenz: str,
@@ -210,39 +213,11 @@ MAUERWERK_VORLAGEN: tuple[KennwertVorlage, ...] = (
 )
 
 
-def mauerwerk(
-    sorte: str = ERSTES_MAUERWERK,
-    *,
-    name: Optional[str] = None,
-    praefix: Optional[str] = None,
-    abweichungen: Optional[Mapping[str, Groesse]] = None,
-    symbol_index: str = "",
-) -> Baustoff:
+def mauerwerk(sorte: str = ERSTES_MAUERWERK, **angaben: Any) -> Baustoff:
     """
-    Erzeugt ein Mauerwerk aus der Sortentabelle.
-
-    :param sorte: Bezeichnung aus :data:`MAUERWERKSSORTEN`, z.B. ``'MB'``.
-    :param abweichungen: Zahlenwerte, die von der Tabelle abweichen -- bei
-                         deklariertem Mauerwerk die Werte der Deklaration.
+    Ein Mauerwerk aus :data:`MAUERWERKSSORTEN`, etwa ``'MB'`` -- Name,
+    Namensraum, Abweichungen und Index wie bei
+    :func:`~opencivil.material.basis.erzeuge`; abweichen duerfen bei
+    deklariertem Mauerwerk die Werte der Deklaration.
     """
-    if sorte not in MAUERWERKSSORTEN:
-        raise ValueError(f"Unbekanntes Mauerwerk '{sorte}'. Verfügbar: "
-                         f"{', '.join(MAUERWERKSSORTEN)}.")
-    s = MAUERWERKSSORTEN[sorte]
-    werte: Dict[str, Groesse] = {
-        "f_xk": Groesse(s.f_xk, N_PRO_MM2), "f_txk": Groesse(s.f_txk, N_PRO_MM2),
-        "f_yk": Groesse(GAMMA_M * s.f_yd, N_PRO_MM2),
-        "f_yk_v": Groesse(GAMMA_M * s.f_yd_v, N_PRO_MM2),
-        "phi": Groesse(s.bindung.phi, EINHEITSLOS),
-        "rho": Groesse(s.raumlast * 100.0, KG_PRO_M3),
-    }
-    werte.update(abweichungen or {})
-    return erzeuge(
-        art=Baustoffart.MAUERWERK,
-        name=name or sorte,
-        sorte=sorte,
-        vorlagen=MAUERWERK_VORLAGEN,
-        werte=werte,
-        praefix=praefix,
-        symbol_index=symbol_index,
-    )
+    return erzeuge(Baustoffart.MAUERWERK, MAUERWERKSSORTEN, MAUERWERK_VORLAGEN, sorte, **angaben)

@@ -44,11 +44,11 @@ EIGENSTAENDIG NUTZBAR::
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Mapping, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, N_PRO_MM2, PROZENT, Groesse
 from opencivil.core.wahl import Wahl
-from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, erzeuge
+from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge
 from opencivil.material.betonstahl import FLIESSDEHNUNG
 
 #: Wo die Sortentabelle steht -- jeder Wert aus ihr nennt diese Stelle.
@@ -109,12 +109,15 @@ class Erzeugnis:
 
 
 @dataclass(frozen=True)
-class Spannstahlsorte:
+class Spannstahlsorte(Sorte):
     """Eine Sorte: f_pk und f_p0.1k in N/mm², dazu ihre Erzeugnisse aus Tabelle 7."""
 
     f_pk: float
     f_p01k: float
     erzeugnisse: Tuple[Erzeugnis, ...]
+
+    def werte(self) -> Dict[str, Groesse]:
+        return {"f_pk": Groesse(self.f_pk, N_PRO_MM2), "f_p01k": Groesse(self.f_p01k, N_PRO_MM2)}
 
 
 def _reihe(art: Erzeugnisart, *zeilen: Tuple[float, float]) -> Tuple[Erzeugnis, ...]:
@@ -160,11 +163,6 @@ def erzeugnisarten(sorte: str) -> Tuple[Erzeugnisart, ...]:
     """In welchen Arten Tabelle 7 die Sorte nennt, in ihrer Folge: Y1860 als Draht und Litze."""
     s = SPANNSTAHLSORTEN.get(sorte)
     return tuple(dict.fromkeys(e.art for e in s.erzeugnisse)) if s is not None else ()
-
-
-def spannstahlsorten_zum_anlegen() -> List[str]:
-    """Die Sorten in der Reihenfolge, in der neue angelegt werden -- wie in Tabelle 10."""
-    return [ERSTER_SPANNSTAHL] + [s for s in SPANNSTAHLSORTEN if s != ERSTER_SPANNSTAHL]
 
 
 # ===========================================================================
@@ -269,36 +267,9 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
 # ===========================================================================
 
 
-def spannstahl(
-    sorte: str = ERSTER_SPANNSTAHL,
-    *,
-    name: Optional[str] = None,
-    praefix: Optional[str] = None,
-    abweichungen: Optional[Mapping[str, Groesse]] = None,
-    symbol_index: str = "",
-) -> Baustoff:
+def spannstahl(sorte: str = ERSTER_SPANNSTAHL, **angaben: Any) -> Baustoff:
     """
-    Erzeugt einen Spannstahl aus der Sortentabelle.
-
-    :param sorte: Bezeichnung aus :data:`SPANNSTAHLSORTEN`, z.B. ``'Y1860'``.
-    :param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+    Ein Spannstahl aus :data:`SPANNSTAHLSORTEN`, etwa ``'Y1860'`` -- Name, Namensraum,
+    Abweichungen und Index wie bei :func:`~opencivil.material.basis.erzeuge`.
     """
-    if sorte not in SPANNSTAHLSORTEN:
-        raise ValueError(
-            f"Unbekannte Spannstahlsorte '{sorte}'. Verfügbar: {', '.join(SPANNSTAHLSORTEN)}."
-        )
-    s = SPANNSTAHLSORTEN[sorte]
-    werte: Dict[str, Groesse] = {
-        "f_pk": Groesse(s.f_pk, N_PRO_MM2),
-        "f_p01k": Groesse(s.f_p01k, N_PRO_MM2),
-    }
-    werte.update(abweichungen or {})
-    return erzeuge(
-        art=Baustoffart.SPANNSTAHL,
-        name=name or sorte,
-        sorte=sorte,
-        vorlagen=SPANNSTAHL_VORLAGEN,
-        werte=werte,
-        praefix=praefix,
-        symbol_index=symbol_index,
-    )
+    return erzeuge(Baustoffart.SPANNSTAHL, SPANNSTAHLSORTEN, SPANNSTAHL_VORLAGEN, sorte, **angaben)

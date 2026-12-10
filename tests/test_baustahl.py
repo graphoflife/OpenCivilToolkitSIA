@@ -8,7 +8,7 @@ from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.basis import Baustoffart
 from opencivil.material.baustahl import (
-    BAUSTAHLSORTEN, DUKTILITAET, baustahl, baustahlsorten_zum_anlegen,
+    BAUSTAHLSORTEN, DUKTILITAET, baustahl,
 )
 from opencivil.projekt.lesen import ProjektFehler
 from opencivil.projekt.projekt import Projekt
@@ -61,7 +61,7 @@ class TestSortentabelle(unittest.TestCase):
                 self.assertLess(s.f_u_dick, s.f_u)
 
     def test_neue_der_reihe_nach_ab_s235(self):
-        self.assertEqual(baustahlsorten_zum_anlegen(), ["S235", "S275", "S355", "S460"])
+        self.assertEqual(MATERIALARTEN["baustahl"].anlegen, ("S235", "S275", "S355", "S460"))
 
 
 class TestKennwerte(unittest.TestCase):

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0ea12d4c2ceb
+erzeugt: a3bc15ba38c5
 art: modul
 tags: [modul]
 ---
@@ -54,9 +54,8 @@ class Materialart
 ```
 
 - `art: Baustoffart`
-- `sorten: Mapping[str, Any]`
+- `sorten: Mapping[str, Sorte]`
 - `vorlagen: Tuple[KennwertVorlage, ...]`
-- `bauen: Callable[..., Baustoff]` – Wie [[opencivil.material.beton#beton|beton]]: Sorte, dann Name, Praefix, Abweichungen.
 - `anlegen: Tuple[str, ...]` – Die Sorten in der Folge, in der das Fenster «Neues Material» sie anbietet.
 - `kennung: str` – Womit die Kennung beginnt: b1, s1, st1, sp1, h1, pb1, fl1, mw1.
 - `eigene: str` – Womit der Name eines eigenen Materials beginnt: BE1, S1, ST1 (Benutzer, 2026-10-16), SP1 beim Spannstahl, H1 beim Holz, PB1 beim Profilblechstahl, FL1 bei einer Fluessigkeit, MW1 beim Mauerwerk.
@@ -67,6 +66,16 @@ class Materialart
 - `rollen: Rollen = Rollen()` – Welcher Kennwert welche Rolle spielt.
 - `aus_norm: bool = True` – Ob die festen Sorten dieser Art in einer Norm stehen: dann heissen sie in der Oberflaeche «Normsorte nach SIA», mit der Marke «SIA». Das Wasser steht in keiner ([[opencivil.material.fluessigkeit]]) – es bleibt, wie es ist, ist aber keine Normsorte.
 - `geschlecht: str = 'm'` – Wie die Art heisst – «m», «f» oder «n»: «Neuer Beton», «Neue Flüssigkeit», «Neues Holz». Bis 2026-11-26 stand «Neuer» und «einen» fest im Text, bis 2026-11-27 kannte die Art nur maennlich und saechlich.
+
+#### Materialart.bauen
+
+```python
+def bauen(self, sorte: str, **angaben: Any) -> Baustoff
+```
+
+Ein Material dieser Art aus ihrer Tabelle und ihren Vorlagen – wie
+[[opencivil.material.basis#erzeuge|erzeuge]]. Bis 2026-12-11 stand hier
+je Art ihr eigener Erzeuger.
 
 #### Materialart.titel
 

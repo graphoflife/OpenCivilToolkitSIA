@@ -1,5 +1,5 @@
 ---
-erzeugt: 60fd0ce1d8d2
+erzeugt: e5ebc3863a74
 art: modul
 tags: [modul]
 ---
@@ -146,7 +146,7 @@ Wie Tabelle 7 es nennt, mit dem Dezimalpunkt des Werkzeugs: «Y1860S7-15.7».
 
 ```python
 @dataclass(frozen=True)
-class Spannstahlsorte
+class Spannstahlsorte(Sorte)
 ```
 
 Eine Sorte: f_pk und f_p0.1k in N/mm², dazu ihre Erzeugnisse aus Tabelle 7.
@@ -154,6 +154,12 @@ Eine Sorte: f_pk und f_p0.1k in N/mm², dazu ihre Erzeugnisse aus Tabelle 7.
 - `f_pk: float`
 - `f_p01k: float`
 - `erzeugnisse: Tuple[Erzeugnis, ...]`
+
+#### Spannstahlsorte.werte
+
+```python
+def werte(self) -> Dict[str, Groesse]
+```
 
 ### erzeugnis
 
@@ -173,24 +179,14 @@ def erzeugnisarten(sorte: str) -> Tuple[Erzeugnisart, ...]
 
 In welchen Arten Tabelle 7 die Sorte nennt, in ihrer Folge: Y1860 als Draht und Litze.
 
-### spannstahlsorten_zum_anlegen
-
-```python
-def spannstahlsorten_zum_anlegen() -> List[str]
-```
-
-Die Sorten in der Reihenfolge, in der neue angelegt werden – wie in Tabelle 10.
-
 ### spannstahl
 
 ```python
-def spannstahl(sorte: str=ERSTER_SPANNSTAHL, *, name: Optional[str]=None, praefix: Optional[str]=None, abweichungen: Optional[Mapping[str, Groesse]]=None, symbol_index: str='') -> Baustoff
+def spannstahl(sorte: str=ERSTER_SPANNSTAHL, **angaben: Any) -> Baustoff
 ```
 
-Erzeugt einen Spannstahl aus der Sortentabelle.
-
-:param sorte: Bezeichnung aus [[opencivil.material.spannstahl#Konstanten|SPANNSTAHLSORTEN]], z.B. `'Y1860'`.
-:param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+Ein Spannstahl aus [[opencivil.material.spannstahl#Konstanten|SPANNSTAHLSORTEN]], etwa `'Y1860'` – Name, Namensraum,
+Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 
 
 ## Konstanten
@@ -212,7 +208,6 @@ Erzeugt einen Spannstahl aus der Sortentabelle.
 
 - [[opencivil.material.arten]]
 - [[opencivil.projekt.frueher]]
-- [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.web.api]]

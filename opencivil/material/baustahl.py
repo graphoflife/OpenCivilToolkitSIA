@@ -40,11 +40,14 @@ EIGENSTAENDIG NUTZBAR::
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Dict, List, Mapping, Optional
+from dataclasses import asdict, dataclass
+from functools import partial
+from typing import Any, Dict
 
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, PROMILLE, Groesse
-from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, erzeuge
+from opencivil.material.basis import (
+    Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge, tabellenwert,
+)
 from opencivil.material.betonstahl import FLIESSDEHNUNG
 
 #: Wo die Sortentabelle steht -- jeder Wert aus ihr nennt diese Stelle.
@@ -52,7 +55,7 @@ TABELLE_1 = "SIA 263:2013, 3.2.2.3, Tabelle 1"
 
 
 @dataclass(frozen=True)
-class Baustahlsorte:
+class Baustahlsorte(Sorte):
     """Eine Zeile von Tabelle 1, in N/mm² -- links bis 40 mm Dicke, rechts darueber."""
 
     f_y: float
@@ -61,6 +64,9 @@ class Baustahlsorte:
     f_y_dick: float
     tau_y_dick: float
     f_u_dick: float
+
+    def werte(self) -> Dict[str, Groesse]:
+        return {kurz: Groesse(zahl, N_PRO_MM2) for kurz, zahl in asdict(self).items()}
 
 
 #: Baustahlsorten nach SIA 263:2013, Tabelle 1.
@@ -75,19 +81,12 @@ BAUSTAHLSORTEN: Dict[str, Baustahlsorte] = {
 ERSTER_BAUSTAHL = "S235"
 
 
-def baustahlsorten_zum_anlegen() -> List[str]:
-    """Die Sorten in der Reihenfolge, in der neue angelegt werden -- wie in Tabelle 1."""
-    return [ERSTER_BAUSTAHL] + [s for s in BAUSTAHLSORTEN if s != ERSTER_BAUSTAHL]
-
-
 # ===========================================================================
 # Kennwerte
 # ===========================================================================
 
 
-def _tabellenwert(kurzname: str, symbol: str, beschreibung: str) -> KennwertVorlage:
-    return KennwertVorlage(kurzname=kurzname, symbol=symbol, einheit=N_PRO_MM2,
-                           beschreibung=beschreibung, referenz=TABELLE_1, stellen=0)
+_tabellenwert = partial(tabellenwert, referenz=TABELLE_1, stellen=0)
 
 
 #: Was ueber 40 mm Dicke gilt, steht unter demselben Zeichen mit ``t>40`` oben.
@@ -210,36 +209,9 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
 # ===========================================================================
 
 
-def baustahl(
-    sorte: str = ERSTER_BAUSTAHL,
-    *,
-    name: Optional[str] = None,
-    praefix: Optional[str] = None,
-    abweichungen: Optional[Mapping[str, Groesse]] = None,
-    symbol_index: str = "",
-) -> Baustoff:
+def baustahl(sorte: str = ERSTER_BAUSTAHL, **angaben: Any) -> Baustoff:
     """
-    Erzeugt einen Baustahl aus der Sortentabelle.
-
-    :param sorte: Bezeichnung aus :data:`BAUSTAHLSORTEN`, z.B. ``'S355'``.
-    :param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+    Ein Baustahl aus :data:`BAUSTAHLSORTEN`, etwa ``'S355'`` -- Name, Namensraum,
+    Abweichungen und Index wie bei :func:`~opencivil.material.basis.erzeuge`.
     """
-    if sorte not in BAUSTAHLSORTEN:
-        raise ValueError(
-            f"Unbekannte Baustahlsorte '{sorte}'. Verfügbar: {', '.join(BAUSTAHLSORTEN)}."
-        )
-    s = BAUSTAHLSORTEN[sorte]
-    werte: Dict[str, Groesse] = {
-        kurz: Groesse(getattr(s, kurz), N_PRO_MM2)
-        for kurz in ("f_y", "tau_y", "f_u", "f_y_dick", "tau_y_dick", "f_u_dick")
-    }
-    werte.update(abweichungen or {})
-    return erzeuge(
-        art=Baustoffart.BAUSTAHL,
-        name=name or sorte,
-        sorte=sorte,
-        vorlagen=BAUSTAHL_VORLAGEN,
-        werte=werte,
-        praefix=praefix,
-        symbol_index=symbol_index,
-    )
+    return erzeuge(Baustoffart.BAUSTAHL, BAUSTAHLSORTEN, BAUSTAHL_VORLAGEN, sorte, **angaben)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 27f1758b4866
+erzeugt: 27ff3f2a1da8
 art: modul
 tags: [modul]
 ---
@@ -176,7 +176,7 @@ Der Beiwert der Steifigkeit – Tabelle 4.
 
 ```python
 @dataclass(frozen=True)
-class Holzsorte
+class Holzsorte(Sorte)
 ```
 
 Eine Spalte von Tabelle 6 oder 7: N/mm², die Rohdichte in kg/m³ – dazu
@@ -197,6 +197,14 @@ die ihrer Sorte aus Anhang B, Tabelle 43 oder 44.
 - `f_c_0_k: float`
 - `E_0_05: float`
 
+#### Holzsorte.werte
+
+```python
+def werte(self) -> Dict[str, Groesse]
+```
+
+Die Spalte in N/mm², die Rohdichte und die Werte ihrer Sorte aus Anhang B.
+
 ### eta_t
 
 ```python
@@ -214,24 +222,14 @@ def zugglied_grund(stoff: Baustoff) -> str
 Warum dieses Holz kein Zugglied sein darf, als Satz – leer, wo es darf
 ([[opencivil.material.holz#Konstanten|OHNE_ZUGGLIED]]).
 
-### holzsorten_zum_anlegen
-
-```python
-def holzsorten_zum_anlegen() -> List[str]
-```
-
-Die Sorten in der Reihenfolge, in der neue angelegt werden: C24, dann die Tabellen.
-
 ### holz
 
 ```python
-def holz(sorte: str=ERSTES_HOLZ, *, name: Optional[str]=None, praefix: Optional[str]=None, abweichungen: Optional[Mapping[str, Groesse]]=None, symbol_index: str='') -> Baustoff
+def holz(sorte: str=ERSTES_HOLZ, **angaben: Any) -> Baustoff
 ```
 
-Erzeugt ein Holz aus den Sortentabellen.
-
-:param sorte: Bezeichnung aus [[opencivil.material.holz#Konstanten|HOLZSORTEN]], z.B. `'GL24h'`.
-:param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+Ein Holz aus [[opencivil.material.holz#Konstanten|HOLZSORTEN]], etwa `'GL24h'` – Name, Namensraum,
+Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 
 
 ## Konstanten

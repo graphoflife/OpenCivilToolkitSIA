@@ -17,30 +17,25 @@ und eine vergessene fiele erst beim Anlegen auf.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Callable, Dict, Mapping, Sequence, Tuple
+from typing import Any, Dict, Mapping, Sequence, Tuple
 
 from opencivil.core.sprache import aufgezaehlt
-from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage
-from opencivil.material.baustahl import (
-    BAUSTAHL_VORLAGEN, BAUSTAHLSORTEN, baustahl, baustahlsorten_zum_anlegen,
+from opencivil.material.basis import (
+    Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge, zum_anlegen,
 )
-from opencivil.material.beton import BETON_VORLAGEN, BETONSORTEN, beton, betonsorten_zum_anlegen
-from opencivil.material.betonstahl import (
-    STAHL_VORLAGEN, STAHLSORTEN, betonstahl, stahlsorten_zum_anlegen,
-)
+from opencivil.material.baustahl import BAUSTAHL_VORLAGEN, BAUSTAHLSORTEN, ERSTER_BAUSTAHL
+from opencivil.material.beton import BETON_VORLAGEN, BETONSORTEN, betonsorten_zum_anlegen
+from opencivil.material.betonstahl import ERSTER_STAHL, STAHL_VORLAGEN, STAHLSORTEN
 from opencivil.material.fluessigkeit import (
-    FLUESSIGKEIT_VORLAGEN, FLUESSIGKEITSSORTEN, fluessigkeit, fluessigkeitssorten_zum_anlegen,
+    ERSTE_FLUESSIGKEIT, FLUESSIGKEIT_VORLAGEN, FLUESSIGKEITSSORTEN,
 )
-from opencivil.material.holz import HOLZ_VORLAGEN, HOLZSORTEN, holz, holzsorten_zum_anlegen
-from opencivil.material.mauerwerk import (
-    MAUERWERK_VORLAGEN, MAUERWERKSSORTEN, mauerwerk, mauerwerkssorten_zum_anlegen,
-)
+from opencivil.material.holz import ERSTES_HOLZ, HOLZ_VORLAGEN, HOLZSORTEN
+from opencivil.material.mauerwerk import ERSTES_MAUERWERK, MAUERWERK_VORLAGEN, MAUERWERKSSORTEN
 from opencivil.material.profilblech import (
-    PROFILBLECH_VORLAGEN, PROFILBLECHSORTEN, profilblech, profilblechsorten_zum_anlegen,
+    ERSTES_PROFILBLECH, PROFILBLECH_VORLAGEN, PROFILBLECHSORTEN,
 )
 from opencivil.material.spannstahl import (
-    SPANNSTAHL_VORLAGEN, SPANNSTAHLSORTEN, TABELLE_7, Erzeugnis, spannstahl,
-    spannstahlsorten_zum_anlegen,
+    ERSTER_SPANNSTAHL, SPANNSTAHL_VORLAGEN, SPANNSTAHLSORTEN, TABELLE_7, Erzeugnis,
 )
 
 
@@ -93,11 +88,8 @@ class Rollen:
 @dataclass(frozen=True)
 class Materialart:
     art: Baustoffart
-    sorten: Mapping[str, Any]
+    sorten: Mapping[str, Sorte]
     vorlagen: Tuple[KennwertVorlage, ...]
-    bauen: Callable[..., Baustoff]
-    """Wie :func:`~opencivil.material.beton.beton`: Sorte, dann Name, Praefix, Abweichungen."""
-
     anlegen: Tuple[str, ...]
     """Die Sorten in der Folge, in der das Fenster «Neues Material» sie anbietet."""
 
@@ -146,6 +138,14 @@ class Materialart:
     Flüssigkeit», «Neues Holz». Bis 2026-11-26 stand «Neuer» und «einen»
     fest im Text, bis 2026-11-27 kannte die Art nur maennlich und saechlich.
     """
+
+    def bauen(self, sorte: str, **angaben: Any) -> Baustoff:
+        """
+        Ein Material dieser Art aus ihrer Tabelle und ihren Vorlagen -- wie
+        :func:`~opencivil.material.basis.erzeuge`. Bis 2026-12-11 stand hier
+        je Art ihr eigener Erzeuger.
+        """
+        return erzeuge(self.art, self.sorten, self.vorlagen, sorte, **angaben)
 
     @property
     def titel(self) -> str:
@@ -208,44 +208,44 @@ class Materialart:
 
 
 MATERIALARTEN: Dict[str, Materialart] = {a.art.value: a for a in (
-    Materialart(Baustoffart.BETON, BETONSORTEN, BETON_VORLAGEN, beton,
-                tuple(betonsorten_zum_anlegen()), kennung="b", eigene="BE",
+    Materialart(Baustoffart.BETON, BETONSORTEN, BETON_VORLAGEN,
+                betonsorten_zum_anlegen(), kennung="b", eigene="BE",
                 grundlage="Kennwerte nach SIA 262:2025, die Dichten und k_E nach Vorgabe",
                 rollen=Rollen(modul="E_cm", schubmodul="G_cm", dichte="rho_sb",
                               festigkeit=("f_cd", "f_ck"), beiwert="gamma_c")),
-    Materialart(Baustoffart.BETONSTAHL, STAHLSORTEN, STAHL_VORLAGEN, betonstahl,
-                tuple(stahlsorten_zum_anlegen()), kennung="s", eigene="S",
+    Materialart(Baustoffart.BETONSTAHL, STAHLSORTEN, STAHL_VORLAGEN,
+                zum_anlegen(ERSTER_STAHL, STAHLSORTEN), kennung="s", eigene="S",
                 grundlage="Kennwerte nach SIA 262:2025, die Dichte nach Vorgabe",
                 grundlagen={s: v.grundlage for s, v in STAHLSORTEN.items() if v.grundlage},
                 rollen=Rollen(modul="E_s", festigkeit=("f_yd", "f_yk"),
                               druckfestigkeit=("f_yd_druck", "f_yk_druck"), beiwert="gamma_s")),
-    Materialart(Baustoffart.BAUSTAHL, BAUSTAHLSORTEN, BAUSTAHL_VORLAGEN, baustahl,
-                tuple(baustahlsorten_zum_anlegen()), kennung="st", eigene="ST",
+    Materialart(Baustoffart.BAUSTAHL, BAUSTAHLSORTEN, BAUSTAHL_VORLAGEN,
+                zum_anlegen(ERSTER_BAUSTAHL, BAUSTAHLSORTEN), kennung="st", eigene="ST",
                 grundlage="Kennwerte nach SIA 263:2013",
                 rollen=Rollen(modul="E_a", schubmodul="G_a", dichte="rho_a",
                               festigkeit=("f_yd", "f_y"), beiwert="gamma_M1")),
-    Materialart(Baustoffart.SPANNSTAHL, SPANNSTAHLSORTEN, SPANNSTAHL_VORLAGEN, spannstahl,
-                tuple(spannstahlsorten_zum_anlegen()), kennung="sp", eigene="SP",
+    Materialart(Baustoffart.SPANNSTAHL, SPANNSTAHLSORTEN, SPANNSTAHL_VORLAGEN,
+                zum_anlegen(ERSTER_SPANNSTAHL, SPANNSTAHLSORTEN), kennung="sp", eigene="SP",
                 grundlage="Kennwerte nach SIA 262:2025",
                 erzeugnisse={s: v.erzeugnisse for s, v in SPANNSTAHLSORTEN.items()},
                 erzeugnisquelle=TABELLE_7,
                 rollen=Rollen(modul="E_p", festigkeit=("f_pd", "f_p01k"), beiwert="gamma_s")),
-    Materialart(Baustoffart.HOLZ, HOLZSORTEN, HOLZ_VORLAGEN, holz,
-                tuple(holzsorten_zum_anlegen()), kennung="h", eigene="H",
+    Materialart(Baustoffart.HOLZ, HOLZSORTEN, HOLZ_VORLAGEN,
+                zum_anlegen(ERSTES_HOLZ, HOLZSORTEN), kennung="h", eigene="H",
                 grundlage=("Bemessungswerte nach SIA 265:2012 für Feuchteklasse 1, "
                            "die Dichte nach SIA 261:2020"),
                 rollen=Rollen(modul="E_0_mean", schubmodul="G_mean", dichte="rho_mean"),
                 geschlecht="n"),
-    Materialart(Baustoffart.PROFILBLECH, PROFILBLECHSORTEN, PROFILBLECH_VORLAGEN, profilblech,
-                tuple(profilblechsorten_zum_anlegen()), kennung="pb", eigene="PB",
+    Materialart(Baustoffart.PROFILBLECH, PROFILBLECHSORTEN, PROFILBLECH_VORLAGEN,
+                zum_anlegen(ERSTES_PROFILBLECH, PROFILBLECHSORTEN), kennung="pb", eigene="PB",
                 grundlage="Kennwerte nach SIA 264:2014, E_a nach SIA 263:2013",
                 rollen=Rollen(modul="E_a", festigkeit=("f_ypd", "f_yp"), beiwert="gamma_ap")),
     Materialart(Baustoffart.FLUESSIGKEIT, FLUESSIGKEITSSORTEN, FLUESSIGKEIT_VORLAGEN,
-                fluessigkeit, tuple(fluessigkeitssorten_zum_anlegen()), kennung="fl",
+                zum_anlegen(ERSTE_FLUESSIGKEIT, FLUESSIGKEITSSORTEN), kennung="fl",
                 eigene="FL", grundlage="Dichte nach Vorgabe, die Raumlast mit g = 10 m/s²",
                 aus_norm=False, geschlecht="f"),
-    Materialart(Baustoffart.MAUERWERK, MAUERWERKSSORTEN, MAUERWERK_VORLAGEN, mauerwerk,
-                tuple(mauerwerkssorten_zum_anlegen()), kennung="mw", eigene="MW",
+    Materialart(Baustoffart.MAUERWERK, MAUERWERKSSORTEN, MAUERWERK_VORLAGEN,
+                zum_anlegen(ERSTES_MAUERWERK, MAUERWERKSSORTEN), kennung="mw", eigene="MW",
                 grundlage=("Kennwerte des Standardmauerwerks nach SIA 266:2015, die Dichte "
                            "nach Vorgabe"),
                 geschlecht="n"),

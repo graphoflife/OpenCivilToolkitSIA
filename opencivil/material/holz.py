@@ -66,11 +66,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, List, Mapping, Optional
+from functools import partial
+from typing import Any, Dict
 
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, PROMILLE, Groesse
 from opencivil.core.wahl import Wahl
-from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, erzeuge
+from opencivil.material.basis import (
+    Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge, tabellenwert,
+)
 
 #: Wo die Sortentabellen stehen -- jeder Wert aus ihnen nennt diese Stelle.
 TABELLEN = "SIA 265:2012, 3.3.2, Tabelle 6; 3.4.2.2, Tabelle 7"
@@ -170,7 +173,7 @@ class Feuchteklasse(Wahl):
 
 
 @dataclass(frozen=True)
-class Holzsorte:
+class Holzsorte(Sorte):
     """
     Eine Spalte von Tabelle 6 oder 7: N/mm², die Rohdichte in kg/m³ -- dazu
     die ihrer Sorte aus Anhang B, Tabelle 43 oder 44.
@@ -190,6 +193,14 @@ class Holzsorte:
     G_mean: float
     f_c_0_k: float
     E_0_05: float
+
+    def werte(self) -> Dict[str, Groesse]:
+        """Die Spalte in N/mm², die Rohdichte und die Werte ihrer Sorte aus Anhang B."""
+        werte = {kurz: Groesse(getattr(self, kurz), N_PRO_MM2) for kurz in _SPALTEN}
+        werte["rho_k"] = Groesse(self.rho_k, KG_PRO_M3)
+        werte["gamma_M_eta_M"] = Groesse(self.art.gamma_M_eta_M, EINHEITSLOS)
+        werte["rho_mean"] = Groesse(self.art.dichte, KG_PRO_M3)
+        return werte
 
 
 _N, _L, _B = Holzart.NADELHOLZ, Holzart.LAUBHOLZ, Holzart.BRETTSCHICHTHOLZ
@@ -249,15 +260,7 @@ def zugglied_grund(stoff: Baustoff) -> str:
             f"mit Zug ist «{stoff.name}» hier eines.")
 
 
-def holzsorten_zum_anlegen() -> List[str]:
-    """Die Sorten in der Reihenfolge, in der neue angelegt werden: C24, dann die Tabellen."""
-    return [ERSTES_HOLZ] + [s for s in HOLZSORTEN if s != ERSTES_HOLZ]
-
-
-def _tabellenwert(kurzname: str, symbol: str, beschreibung: str, stellen: int = 1,
-                  einheit=N_PRO_MM2) -> KennwertVorlage:
-    return KennwertVorlage(kurzname=kurzname, symbol=symbol, einheit=einheit,
-                           beschreibung=beschreibung, referenz=TABELLEN, stellen=stellen)
+_tabellenwert = partial(tabellenwert, referenz=TABELLEN, stellen=1)
 
 
 HOLZ_VORLAGEN: tuple[KennwertVorlage, ...] = (
@@ -345,34 +348,9 @@ HOLZ_VORLAGEN: tuple[KennwertVorlage, ...] = (
 # ===========================================================================
 
 
-def holz(
-    sorte: str = ERSTES_HOLZ,
-    *,
-    name: Optional[str] = None,
-    praefix: Optional[str] = None,
-    abweichungen: Optional[Mapping[str, Groesse]] = None,
-    symbol_index: str = "",
-) -> Baustoff:
+def holz(sorte: str = ERSTES_HOLZ, **angaben: Any) -> Baustoff:
     """
-    Erzeugt ein Holz aus den Sortentabellen.
-
-    :param sorte: Bezeichnung aus :data:`HOLZSORTEN`, z.B. ``'GL24h'``.
-    :param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+    Ein Holz aus :data:`HOLZSORTEN`, etwa ``'GL24h'`` -- Name, Namensraum,
+    Abweichungen und Index wie bei :func:`~opencivil.material.basis.erzeuge`.
     """
-    if sorte not in HOLZSORTEN:
-        raise ValueError(f"Unbekannte Holzsorte '{sorte}'. Verfügbar: {', '.join(HOLZSORTEN)}.")
-    s = HOLZSORTEN[sorte]
-    werte: Dict[str, Groesse] = {kurz: Groesse(getattr(s, kurz), N_PRO_MM2) for kurz in _SPALTEN}
-    werte["rho_k"] = Groesse(s.rho_k, KG_PRO_M3)
-    werte["gamma_M_eta_M"] = Groesse(s.art.gamma_M_eta_M, EINHEITSLOS)
-    werte["rho_mean"] = Groesse(s.art.dichte, KG_PRO_M3)
-    werte.update(abweichungen or {})
-    return erzeuge(
-        art=Baustoffart.HOLZ,
-        name=name or sorte,
-        sorte=sorte,
-        vorlagen=HOLZ_VORLAGEN,
-        werte=werte,
-        praefix=praefix,
-        symbol_index=symbol_index,
-    )
+    return erzeuge(Baustoffart.HOLZ, HOLZSORTEN, HOLZ_VORLAGEN, sorte, **angaben)

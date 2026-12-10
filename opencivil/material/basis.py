@@ -4,7 +4,9 @@ opencivil/material/basis.py -- Gemeinsames Geruest fuer Baustoffe.
 VERANTWORTUNG:
 Ein Baustoff ist im Rechenwerk kein Sonderfall, sondern nur ein Namensraum
 voller Werte und Berechnungen. Diese Datei stellt das Geruest bereit, mit dem
-Beton und Betonstahl (und spaeter weitere) ihre Werte deklarieren.
+jede Materialart ihre Werte deklariert: die Vorlagen ihrer Kennwerte, die
+Zeilen ihrer Sortentabelle (:class:`Sorte`) und den einen Erzeuger
+(:func:`erzeuge`), der aus beidem ein Material giesst.
 
 WARUM VORLAGEN UND EXEMPLARE GETRENNT SIND:
 Im alten Code war die Liste der Betonvariablen eine Liste veraenderlicher
@@ -22,11 +24,12 @@ und im Bericht steht der Wert als 'vom Benutzer überschrieben'.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
-from typing import Dict, List, Mapping, Optional, Sequence, Tuple
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field, replace
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Berechnung, Eingabebezug, Formel, FormelFunktion, Vorgabe
-from opencivil.core.einheiten import EINHEITSLOS, M_PRO_S2, Einheit, Groesse
+from opencivil.core.einheiten import EINHEITSLOS, M_PRO_S2, N_PRO_MM2, Einheit, Groesse
 from opencivil.core.latex import text_latex
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
@@ -160,6 +163,17 @@ class KennwertVorlage:
         )
 
 
+def tabellenwert(kurzname: str, symbol: str, beschreibung: str, referenz: str, stellen: int,
+                 einheit: Einheit = N_PRO_MM2) -> KennwertVorlage:
+    """
+    Ein Kennwert, dessen Zahl die Sortentabelle gibt -- meist eine
+    Festigkeit in N/mm². Bis 2026-12-11 schrieben Baustahl, Holz und
+    Mauerwerk je einen eigenen Helfer dafuer.
+    """
+    return KennwertVorlage(kurzname=kurzname, symbol=symbol, einheit=einheit,
+                           beschreibung=beschreibung, referenz=referenz, stellen=stellen)
+
+
 # ===========================================================================
 # Baustoff
 # ===========================================================================
@@ -254,27 +268,66 @@ class Baustoff(Rechenobjekt):
 
 
 # ===========================================================================
+# Sorten
+# ===========================================================================
+
+
+class Sorte(ABC):
+    """
+    Eine Zeile einer Sortentabelle: welche Zahlen ein Material dieser Sorte
+    bekommt (:meth:`werte`), und wo die Normstelle eines Kennwerts eine
+    andere ist als in den Vorlagen seiner Art (:attr:`referenzen`) -- beim
+    «Stahl II». Jede Art hat ihre Zeile; eine ohne Werte faellt schon beim
+    Laden ihrer Tabelle auf.
+    """
+
+    referenzen: Tuple[Tuple[str, str], ...] = ()
+
+    @abstractmethod
+    def werte(self) -> Dict[str, Groesse]:
+        """Je Kennwert der Tabelle seine Zahl, in der Einheit seiner Vorlage."""
+
+
+def zum_anlegen(erste: str, sorten: Iterable[str]) -> Tuple[str, ...]:
+    """
+    Die Sorten in der Folge, in der das Fenster «Neues Material» sie anbietet:
+    ``erste`` vorne, die anderen wie in ihrer Tabelle -- bei jeder Art ausser
+    dem Beton (:func:`~opencivil.material.beton.betonsorten_zum_anlegen`).
+    Bis 2026-12-11 schrieb jede Art das selbst.
+    """
+    return (erste, *(s for s in sorten if s != erste))
+
+
+# ===========================================================================
 # Erzeugung
 # ===========================================================================
 
 
-def erzeuge(
-    *,
-    art: Baustoffart,
-    name: str,
-    sorte: str,
-    vorlagen: Sequence[KennwertVorlage],
-    werte: Mapping[str, Groesse],
-    praefix: Optional[str] = None,
-    symbol_index: str = "",
-) -> Baustoff:
+def erzeuge(art: Baustoffart, sorten: Mapping[str, Sorte], vorlagen: Sequence[KennwertVorlage],
+            sorte: str, *, name: Optional[str] = None, praefix: Optional[str] = None,
+            abweichungen: Optional[Mapping[str, Groesse]] = None,
+            symbol_index: str = "") -> Baustoff:
     """
-    Giesst aus den Vorlagen ein Material mit eigenem Namensraum.
-
-    :param werte: Zahlenwerte der Eingabekennwerte, nach Kurzname
-                  (typischerweise aus der Sortentabelle).
+    Giesst aus den Vorlagen einer Art ein Material der ``sorte``, mit eigenem
+    Namensraum -- die eine Stelle fuer jede Art; ihr Erzeuger
+    (:func:`~opencivil.material.beton.beton` und die anderen) nennt nur
+    Tabelle und Vorlagen. Die Zahlen gibt die Zeile der Tabelle
+    (:meth:`Sorte.werte`), mit ihren eigenen Normstellen; ``abweichungen``
+    gehen vor, etwa bei einem eigenen Material. ``name`` ist sonst die Sorte;
+    ``praefix`` gibt einen eigenen Namensraum, wo es mehrere derselben Sorte
+    gibt; ``symbol_index`` haengt an jedes Zeichen. Bis 2026-12-11 schrieb
+    jede Art diesen Rahmen selbst.
     """
-    namensraum = praefix or f"{art.value}.{kennung_aus(sorte or name)}"
+    if sorte not in sorten:
+        raise ValueError(f"Unbekannte Sorte '{sorte}' für {art.beschriftung}. "
+                         f"Verfügbar: {', '.join(sorten)}.")
+    zeile = sorten[sorte]
+    eigene = dict(zeile.referenzen)
+    vorlagen = tuple(replace(v, referenz=eigene[v.kurzname]) if v.kurzname in eigene else v
+                     for v in vorlagen)
+    werte = {**zeile.werte(), **(abweichungen or {})}
+    name = name or sorte
+    namensraum = praefix or f"{art.value}.{kennung_aus(sorte)}"
     definitionen = {v.kurzname: v.definition(namensraum, symbol_index) for v in vorlagen}
     berechnungen: List[Berechnung] = []
     abschnitt = Abschnitt(f"{art.beschriftung}: {name}", namensraum,

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2b89f0ca6354
+erzeugt: ec54dea0bb8f
 art: modul
 tags: [modul]
 ---
@@ -34,7 +34,7 @@ print(werk.loese(b500b.id_von("f_yd")).wert(b500b.id_von("f_yd")))
 
 ```python
 @dataclass(frozen=True)
-class Stahlsorte
+class Stahlsorte(Sorte)
 ```
 
 Zeile der Sortentabelle.
@@ -47,6 +47,12 @@ Zeile der Sortentabelle.
 - `grundlage: str = ''` – Worauf die Werte stehen, wo nicht wie bei jeder Sorte auf SIA 262:2025 ([[opencivil.material.arten#Materialart|grundlage]]) – so steht es am Material und im Fenster «Neues Material».
 - `referenzen: Tuple[Tuple[str, str], ...] = ()` – Je Kennwert der Tabelle, dessen Normstelle eine andere ist als in [[opencivil.material.betonstahl#Konstanten|STAHL_VORLAGEN]], die eigene: `(kurzname, referenz)`.
 
+#### Stahlsorte.werte
+
+```python
+def werte(self) -> Dict[str, Groesse]
+```
+
 ### duktilitaetsklasse
 
 ```python
@@ -55,24 +61,14 @@ def duktilitaetsklasse(sorte: str) -> str
 
 Die Duktilitaetsklasse einer Sorte – leer bei einem eigenen Stahl oder ohne Angabe.
 
-### stahlsorten_zum_anlegen
-
-```python
-def stahlsorten_zum_anlegen() -> List[str]
-```
-
-Die Stahlsorten in der Reihenfolge, in der neue angelegt werden – siehe [[opencivil.material.betonstahl#Konstanten|ERSTER_STAHL]].
-
 ### betonstahl
 
 ```python
-def betonstahl(sorte: str='B500B', *, name: Optional[str]=None, praefix: Optional[str]=None, abweichungen: Optional[Mapping[str, Groesse]]=None, symbol_index: str='') -> Baustoff
+def betonstahl(sorte: str='B500B', **angaben: Any) -> Baustoff
 ```
 
-Erzeugt einen Betonstahl aus der Sortentabelle.
-
-:param sorte: Bezeichnung aus [[opencivil.material.betonstahl#Konstanten|STAHLSORTEN]], z.B. `'B500B'`.
-:param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+Ein Betonstahl aus [[opencivil.material.betonstahl#Konstanten|STAHLSORTEN]], etwa `'B500B'` – Name, Namensraum,
+Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 
 
 ## Konstanten
@@ -104,7 +100,6 @@ Erzeugt einen Betonstahl aus der Sortentabelle.
 - [[opencivil.nachweis.kennzahlen]]
 - [[opencivil.nachweis.qa_kennzahlen]]
 - [[opencivil.nachweis.spannungsbegrenzung]]
-- [[opencivil.projekt.projekt]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.spannungsanalyse.riss]]

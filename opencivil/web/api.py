@@ -248,8 +248,8 @@ def katalog() -> dict:
     """Alles, was die Oberflaeche zum Aufbau ihrer Auswahlfelder braucht."""
     return {
         "betonsorten": [
-            {"sorte": sorte, "f_ck": f_ck, "f_ctm": f_ctm}
-            for sorte, (f_ck, f_ctm) in BETONSORTEN.items()
+            {"sorte": sorte, "f_ck": s.f_ck, "f_ctm": s.f_ctm}
+            for sorte, s in BETONSORTEN.items()
         ],
         "stahlsorten": [
             {

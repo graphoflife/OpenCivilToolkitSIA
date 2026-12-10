@@ -38,10 +38,10 @@ nachgeschlagen, endet sie wie beim Baustahl bei
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List, Mapping, Optional
+from typing import Any, Dict
 
 from opencivil.core.einheiten import EINHEITSLOS, N_PRO_MM2, PROMILLE, Groesse
-from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, erzeuge
+from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge
 from opencivil.material.baustahl import DUKTILITAET
 from opencivil.material.betonstahl import FLIESSDEHNUNG
 
@@ -50,11 +50,14 @@ TABELLE_1 = "SIA 264:2014, 3.3.1, Tabelle 1"
 
 
 @dataclass(frozen=True)
-class Profilblechsorte:
+class Profilblechsorte(Sorte):
     """Eine Zeile von Tabelle 1, in N/mm²."""
 
     f_yp: float
     f_u: float
+
+    def werte(self) -> Dict[str, Groesse]:
+        return {"f_yp": Groesse(self.f_yp, N_PRO_MM2), "f_u": Groesse(self.f_u, N_PRO_MM2)}
 
 
 #: Profilblechstahl nach SIA 264:2014, Tabelle 1 -- in ihrer Folge.
@@ -69,11 +72,6 @@ PROFILBLECHSORTEN: Dict[str, Profilblechsorte] = {
 
 #: Womit ein neuer Profilblechstahl anfaengt -- siehe Dateikopf.
 ERSTES_PROFILBLECH = "SE 350 G"
-
-
-def profilblechsorten_zum_anlegen() -> List[str]:
-    """Die Sorten in der Folge, in der neue angelegt werden: die erste, dann die Tabelle."""
-    return [ERSTES_PROFILBLECH] + [s for s in PROFILBLECHSORTEN if s != ERSTES_PROFILBLECH]
 
 
 # ===========================================================================
@@ -151,33 +149,11 @@ PROFILBLECH_VORLAGEN: tuple[KennwertVorlage, ...] = (
 # ===========================================================================
 
 
-def profilblech(
-    sorte: str = ERSTES_PROFILBLECH,
-    *,
-    name: Optional[str] = None,
-    praefix: Optional[str] = None,
-    abweichungen: Optional[Mapping[str, Groesse]] = None,
-    symbol_index: str = "",
-) -> Baustoff:
+def profilblech(sorte: str = ERSTES_PROFILBLECH, **angaben: Any) -> Baustoff:
     """
-    Erzeugt einen Profilblechstahl aus der Sortentabelle.
-
-    :param sorte: Bezeichnung aus :data:`PROFILBLECHSORTEN`, z.B. ``'SE 350 G'``.
-    :param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+    Ein Profilblechstahl aus :data:`PROFILBLECHSORTEN`, etwa ``'SE 350 G'`` --
+    Name, Namensraum, Abweichungen und Index wie bei
+    :func:`~opencivil.material.basis.erzeuge`.
     """
-    if sorte not in PROFILBLECHSORTEN:
-        raise ValueError(f"Unbekannte Sorte des Profilblechstahls '{sorte}'. Verfügbar: "
-                         f"{', '.join(PROFILBLECHSORTEN)}.")
-    s = PROFILBLECHSORTEN[sorte]
-    werte: Dict[str, Groesse] = {"f_yp": Groesse(s.f_yp, N_PRO_MM2),
-                                 "f_u": Groesse(s.f_u, N_PRO_MM2)}
-    werte.update(abweichungen or {})
-    return erzeuge(
-        art=Baustoffart.PROFILBLECH,
-        name=name or sorte,
-        sorte=sorte,
-        vorlagen=PROFILBLECH_VORLAGEN,
-        werte=werte,
-        praefix=praefix,
-        symbol_index=symbol_index,
-    )
+    return erzeuge(Baustoffart.PROFILBLECH, PROFILBLECHSORTEN, PROFILBLECH_VORLAGEN, sorte,
+                   **angaben)

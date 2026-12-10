@@ -1,5 +1,5 @@
 ---
-erzeugt: 10e89d40ffb9
+erzeugt: 786e55f33e1d
 art: modul
 tags: [modul]
 ---
@@ -55,7 +55,7 @@ nachgeschlagen, endet sie wie beim Baustahl bei
 
 ```python
 @dataclass(frozen=True)
-class Profilblechsorte
+class Profilblechsorte(Sorte)
 ```
 
 Eine Zeile von Tabelle 1, in N/mm².
@@ -63,24 +63,21 @@ Eine Zeile von Tabelle 1, in N/mm².
 - `f_yp: float`
 - `f_u: float`
 
-### profilblechsorten_zum_anlegen
+#### Profilblechsorte.werte
 
 ```python
-def profilblechsorten_zum_anlegen() -> List[str]
+def werte(self) -> Dict[str, Groesse]
 ```
-
-Die Sorten in der Folge, in der neue angelegt werden: die erste, dann die Tabelle.
 
 ### profilblech
 
 ```python
-def profilblech(sorte: str=ERSTES_PROFILBLECH, *, name: Optional[str]=None, praefix: Optional[str]=None, abweichungen: Optional[Mapping[str, Groesse]]=None, symbol_index: str='') -> Baustoff
+def profilblech(sorte: str=ERSTES_PROFILBLECH, **angaben: Any) -> Baustoff
 ```
 
-Erzeugt einen Profilblechstahl aus der Sortentabelle.
-
-:param sorte: Bezeichnung aus [[opencivil.material.profilblech#Konstanten|PROFILBLECHSORTEN]], z.B. `'SE 350 G'`.
-:param abweichungen: Zahlenwerte, die von der Tabelle abweichen.
+Ein Profilblechstahl aus [[opencivil.material.profilblech#Konstanten|PROFILBLECHSORTEN]], etwa `'SE 350 G'` –
+Name, Namensraum, Abweichungen und Index wie bei
+[[opencivil.material.basis#erzeuge|erzeuge]].
 
 
 ## Konstanten
@@ -100,7 +97,6 @@ Erzeugt einen Profilblechstahl aus der Sortentabelle.
 ## Gebraucht von
 
 - [[opencivil.material.arten]]
-- [[opencivil.projekt.projekt]]
 
 ## Formeln aus diesem Modul
 

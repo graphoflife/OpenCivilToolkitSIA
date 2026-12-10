@@ -1,5 +1,5 @@
 ---
-erzeugt: 8a2705bd715b
+erzeugt: 84e053d7fde4
 art: modul
 tags: [modul]
 ---
@@ -721,19 +721,14 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 
 - `APPLISTEN = {**{art.liste: (art.eintrag, art.vorsilbe) for art in BAUTEILE}, 'skr…` – Die Listen der Apps ausser den Materialien, je mit der Klasse ihrer Eintraege und der Vorsilbe ihrer Kennungen: die Bauteilarten ([[opencivil.projekt.aufbau#Konstanten|BAUTEILE]]) und die Skripte der App «Python». Was «+» in ihnen anlegt, steht im Katalog (`neu`); jede hat eine Sandbox.
 - `SANDBOX = 'Sandbox'` – Wie die Sandbox jeder App heisst (Benutzer, 2026-11-20).
-- `NEUES_PROJEKT = {'beton': ERSTER_BETON, 'betonstahl': ERSTER_STAHL, 'baustahl': ERSTE…` – Womit ein neues Projekt anfaengt: je Materialart eine Sorte, damit jede App gleich rechnet (Plan vom 2026-11-27; bis dahin nur Beton und Betonstahl). Das Holz ist GL24h, wie im Plan – nicht C24, das erste Holz des Fensters «Neues Material».
+- `NEUES_PROJEKT = {**{name: art.anlegen[0] for name, art in MATERIALARTEN.items()}, 'ho…` – Womit ein neues Projekt anfaengt: je Materialart eine Sorte, damit jede App gleich rechnet (Plan vom 2026-11-27; bis dahin nur Beton und Betonstahl) – die erste, die das Fenster «Neues Material» anbietet. Nur das Holz ist GL24h, wie im Plan, nicht C24. Bis 2026-12-11 stand hier je Art ihre Sorte; eine neue Art haette fehlen koennen.
 
 ## Braucht
 
 - [[opencivil.ergebnis]]
 - [[opencivil.material.arten]]
-- [[opencivil.material.baustahl]]
-- [[opencivil.material.beton]]
-- [[opencivil.material.betonstahl]]
 - [[opencivil.material.fluessigkeit]]
 - [[opencivil.material.mauerwerk]]
-- [[opencivil.material.profilblech]]
-- [[opencivil.material.spannstahl]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.balkensystem]]

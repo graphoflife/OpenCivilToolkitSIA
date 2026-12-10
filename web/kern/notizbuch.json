@@ -9017,6 +9017,7 @@
       "stichworte": [
         "Rollen",
         "Materialart",
+        "Materialart.bauen",
         "Materialart.titel",
         "Materialart.mit_satz",
         "Materialart.zeichen",
@@ -9045,6 +9046,7 @@
         "KennwertVorlage.ist_berechnet",
         "KennwertVorlage.ist_festwert",
         "KennwertVorlage.definition",
+        "tabellenwert",
         "Baustoff",
         "Baustoff.eingabename",
         "Baustoff.bezug",
@@ -9053,6 +9055,9 @@
         "Baustoff.kennwerte",
         "Baustoff.ins_rechenwerk",
         "Baustoff.ist_angemeldet",
+        "Sorte",
+        "Sorte.werte",
+        "zum_anlegen",
         "erzeuge"
       ]
     },
@@ -9063,7 +9068,7 @@
       "kurz": "Baustahl nach SIA 263:2013.",
       "stichworte": [
         "Baustahlsorte",
-        "baustahlsorten_zum_anlegen",
+        "Baustahlsorte.werte",
         "baustahl"
       ]
     },
@@ -9073,6 +9078,8 @@
       "art": "modul",
       "kurz": "Beton nach SIA 262:2025.",
       "stichworte": [
+        "Betonsorte",
+        "Betonsorte.werte",
         "betonsorten_zum_anlegen",
         "_tau_cd",
         "_e_cm",
@@ -9088,8 +9095,8 @@
       "kurz": "Betonstahl nach SIA 262:2025.",
       "stichworte": [
         "Stahlsorte",
+        "Stahlsorte.werte",
         "duktilitaetsklasse",
-        "stahlsorten_zum_anlegen",
         "betonstahl"
       ]
     },
@@ -9100,7 +9107,7 @@
       "kurz": "Fluessigkeiten: das Wasser und eigene.",
       "stichworte": [
         "Fluessigkeitssorte",
-        "fluessigkeitssorten_zum_anlegen",
+        "Fluessigkeitssorte.werte",
         "fluessigkeit"
       ]
     },
@@ -9120,9 +9127,9 @@
         "Feuchteklasse.eta_w",
         "Feuchteklasse.eta_w_steifigkeit",
         "Holzsorte",
+        "Holzsorte.werte",
         "eta_t",
         "zugglied_grund",
-        "holzsorten_zum_anlegen",
         "holz"
       ]
     },
@@ -9135,7 +9142,7 @@
         "Bindung",
         "Bindung.phi",
         "Mauerwerkssorte",
-        "mauerwerkssorten_zum_anlegen",
+        "Mauerwerkssorte.werte",
         "_durch_gamma",
         "mauerwerk"
       ]
@@ -9147,7 +9154,7 @@
       "kurz": "Profilblechstahl nach SIA 264:2014.",
       "stichworte": [
         "Profilblechsorte",
-        "profilblechsorten_zum_anlegen",
+        "Profilblechsorte.werte",
         "profilblech"
       ]
     },
@@ -9167,9 +9174,9 @@
         "Erzeugnis.modul",
         "Erzeugnis.bezeichnung",
         "Spannstahlsorte",
+        "Spannstahlsorte.werte",
         "erzeugnis",
         "erzeugnisarten",
-        "spannstahlsorten_zum_anlegen",
         "spannstahl"
       ]
     },

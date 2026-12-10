@@ -6,8 +6,9 @@ import unittest
 from opencivil.core.einheiten import EINHEITSLOS, N_PRO_MM2, PROZENT, Groesse
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.wert import Quelle
-from opencivil.material.beton import BETONSORTEN, beton, betonsorten_zum_anlegen
-from opencivil.material.betonstahl import STAHLSORTEN, betonstahl, stahlsorten_zum_anlegen
+from opencivil.material.arten import MATERIALARTEN
+from opencivil.material.beton import BETONSORTEN, beton
+from opencivil.material.betonstahl import STAHLSORTEN, betonstahl
 from opencivil.web.api import katalog
 
 
@@ -271,17 +272,18 @@ class TestNeueSorten(unittest.TestCase):
     """
 
     def test_beton_ab_c25_30_aufwaerts_dann_von_unten(self):
-        self.assertEqual(betonsorten_zum_anlegen(), [
+        self.assertEqual(MATERIALARTEN["beton"].anlegen, (
             "C25/30", "C30/37", "C35/45", "C40/50", "C45/55", "C50/60",
-            "C12/15", "C16/20", "C20/25"])
+            "C12/15", "C16/20", "C20/25"))
 
     def test_stahl_b500b_dann_der_reihe_nach(self):
-        self.assertEqual(stahlsorten_zum_anlegen(),
-                         ["B500B", "B500A", "B500C", "B700B", "Stahl II"])
+        self.assertEqual(MATERIALARTEN["betonstahl"].anlegen,
+                         ("B500B", "B500A", "B500C", "B700B", "Stahl II"))
 
     def test_jede_sorte_genau_einmal(self):
-        self.assertEqual(sorted(betonsorten_zum_anlegen()), sorted(BETONSORTEN))
-        self.assertEqual(sorted(stahlsorten_zum_anlegen()), sorted(STAHLSORTEN))
+        for name, art in MATERIALARTEN.items():
+            with self.subTest(name):
+                self.assertEqual(sorted(art.anlegen), sorted(art.sorten))
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.basis import Baustoffart
 from opencivil.material.baustahl import DUKTILITAET
 from opencivil.material.profilblech import (
-    PROFILBLECHSORTEN, profilblech, profilblechsorten_zum_anlegen,
+    PROFILBLECHSORTEN, profilblech,
 )
 from opencivil.projekt.lesen import ProjektFehler
 from opencivil.projekt.projekt import Projekt
@@ -50,8 +50,8 @@ class TestSortentabelle(unittest.TestCase):
 
     def test_neue_ab_se_350_g(self):
         """Die übliche Sorte zuerst, dann die Tabelle in ihrer Folge."""
-        self.assertEqual(profilblechsorten_zum_anlegen(),
-                         ["SE 350 G", "SE 220 G", "SE 250 G", "SE 280 G", "SE 320 G", "SE 550 G"])
+        self.assertEqual(MATERIALARTEN["profilblech"].anlegen,
+                         ("SE 350 G", "SE 220 G", "SE 250 G", "SE 280 G", "SE 320 G", "SE 550 G"))
 
 
 class TestKennwerte(unittest.TestCase):

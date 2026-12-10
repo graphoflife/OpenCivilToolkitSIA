@@ -27,13 +27,8 @@ from opencivil.querschnitt.platte import LAGENZAHL, Richtung
 from opencivil.querschnitt.vorlagen import rechteck_der_skripte
 from opencivil.ergebnis import Ergebnis
 from opencivil.material.arten import MATERIALARTEN
-from opencivil.material.baustahl import ERSTER_BAUSTAHL
-from opencivil.material.beton import ERSTER_BETON
-from opencivil.material.betonstahl import ERSTER_STAHL
 from opencivil.material.fluessigkeit import ERSTE_FLUESSIGKEIT
 from opencivil.material.mauerwerk import ERSTES_MAUERWERK
-from opencivil.material.profilblech import ERSTES_PROFILBLECH
-from opencivil.material.spannstahl import ERSTER_SPANNSTAHL
 from opencivil.projekt.eintraege import Beschreibung, MaterialEintrag, erstes_material
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
@@ -74,13 +69,12 @@ APPLISTEN: Dict[str, Tuple[type, str]] = {
 SANDBOX = "Sandbox"
 
 #: Womit ein neues Projekt anfaengt: je Materialart eine Sorte, damit jede App
-#: gleich rechnet (Plan vom 2026-11-27; bis dahin nur Beton und Betonstahl).
-#: Das Holz ist GL24h, wie im Plan -- nicht C24, das erste Holz des Fensters
-#: «Neues Material».
+#: gleich rechnet (Plan vom 2026-11-27; bis dahin nur Beton und Betonstahl) --
+#: die erste, die das Fenster «Neues Material» anbietet. Nur das Holz ist
+#: GL24h, wie im Plan, nicht C24. Bis 2026-12-11 stand hier je Art ihre Sorte;
+#: eine neue Art haette fehlen koennen.
 NEUES_PROJEKT: Dict[str, str] = {
-    "beton": ERSTER_BETON, "betonstahl": ERSTER_STAHL, "baustahl": ERSTER_BAUSTAHL,
-    "spannstahl": ERSTER_SPANNSTAHL, "holz": "GL24h", "profilblech": ERSTES_PROFILBLECH,
-    "fluessigkeit": ERSTE_FLUESSIGKEIT, "mauerwerk": ERSTES_MAUERWERK,
+    **{name: art.anlegen[0] for name, art in MATERIALARTEN.items()}, "holz": "GL24h",
 }
 
 
