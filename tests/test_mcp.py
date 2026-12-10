@@ -18,6 +18,7 @@ from pathlib import Path
 from opencivil.mcp.ausgabe import _stand
 from opencivil.mcp.server import FASSUNGEN, Server
 from opencivil.mcp.werkzeuge import WERKZEUGE
+from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.datenfassung import DATENFASSUNG
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -86,6 +87,13 @@ class TestEineSitzung(unittest.TestCase):
         self.assertEqual(ergebnis["serverInfo"]["name"], "opencivil")
         self.assertIn("tools", ergebnis["capabilities"])
         self.assertIn("Sandbox", ergebnis["instructions"])
+
+    def test_die_anleitung_nennt_jede_app(self):
+        """Bis 2026-12-10 eine Liste von Hand -- ihr fehlten vier der dreizehn Apps."""
+        anleitung = self.je_kennung[1]["result"]["instructions"]
+        for art in BAUTEILE:
+            with self.subTest(art.name):
+                self.assertIn(art.eintrag.BEZEICHNUNG, anleitung)
 
     def test_die_werkzeuge(self):
         namen = [w["name"] for w in self.je_kennung[2]["result"]["tools"]]

@@ -153,7 +153,7 @@
     "opencivil/mcp/__init__.py": "892f74bec2cb",
     "opencivil/mcp/__main__.py": "4f92b5f28c2e",
     "opencivil/mcp/ausgabe.py": "67490ae529a8",
-    "opencivil/mcp/server.py": "ccc82e7ed644",
+    "opencivil/mcp/server.py": "531d568a8860",
     "opencivil/mcp/sitzung.py": "212c52beef08",
     "opencivil/mcp/werkzeuge.py": "f73a740e48b5",
     "opencivil/mcp/zeiger.py": "ee16010ec4cb",

@@ -1,5 +1,5 @@
 ---
-erzeugt: cb1a15988b2c
+erzeugt: 5f960234bb6a
 art: modul
 tags: [modul]
 ---
@@ -77,13 +77,15 @@ def main() -> None
 
 - `FASSUNGEN = ('2025-06-18', '2025-03-26', '2024-11-05')` – Die Fassungen des Protokolls, die der Server spricht, die neueste zuerst.
 - `SERVER = {'name': 'opencivil', 'title': 'OpenCivilToolkitSIA', 'version': FASS…` – Was `initialize` ueber den Server sagt – mit der Fassung des Werkzeugs ([[opencivil.fassung]]), vor der ersten Freigabe «0».
-- `ANLEITUNG = 'OpenCivilToolkitSIA rechnet Bauteile nach SIA 262:2025 und SIA 267:2…` – Was eine KI vor dem ersten Werkzeug wissen sollte – `instructions` von `initialize`.
+- `ANLEITUNG = f'OpenCivilToolkitSIA rechnet Bauteile nach den Normen des SIA, je Ar…` – Was eine KI vor dem ersten Werkzeug wissen sollte – `instructions` von `initialize`. Die Apps kommen aus [[opencivil.projekt.aufbau#Konstanten|BAUTEILE]]: bis 2026-12-10 stand hier eine Liste von Hand, und ihr fehlten vier der dreizehn.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.fassung]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]
+- [[opencivil.projekt.aufbau]]
 
 ## Gebraucht von
 

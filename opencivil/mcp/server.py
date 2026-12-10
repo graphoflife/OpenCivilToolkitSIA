@@ -20,9 +20,11 @@ import sys
 import traceback
 from typing import IO, Any, Callable, Dict, Optional
 
+from opencivil.core.sprache import aufgezaehlt
 from opencivil.fassung import FASSUNG
 from opencivil.mcp.sitzung import Sitzung
 from opencivil.mcp.werkzeuge import WERKZEUGE
+from opencivil.projekt.aufbau import BAUTEILE
 
 #: Die Fassungen des Protokolls, die der Server spricht, die neueste zuerst.
 FASSUNGEN = ("2025-06-18", "2025-03-26", "2024-11-05")
@@ -31,11 +33,13 @@ FASSUNGEN = ("2025-06-18", "2025-03-26", "2024-11-05")
 #: (:mod:`opencivil.fassung`), vor der ersten Freigabe «0».
 SERVER = {"name": "opencivil", "title": "OpenCivilToolkitSIA", "version": FASSUNG or "0"}
 
-#: Was eine KI vor dem ersten Werkzeug wissen sollte -- ``instructions`` von ``initialize``.
-ANLEITUNG = """\
-OpenCivilToolkitSIA rechnet Bauteile nach SIA 262:2025 und SIA 267:2013: Platten, \
-Querschnittsanalysen, ebene und räumliche Balkensysteme, Decken, Durchstanzen, Grundbruch, \
-Setzung und Pfähle. Jede Rechnung schreibt ihre Herleitung selbst.
+#: Was eine KI vor dem ersten Werkzeug wissen sollte -- ``instructions`` von
+#: ``initialize``. Die Apps kommen aus :data:`BAUTEILE`: bis 2026-12-10 stand
+#: hier eine Liste von Hand, und ihr fehlten vier der dreizehn.
+ANLEITUNG = f"""\
+OpenCivilToolkitSIA rechnet Bauteile nach den Normen des SIA, je Art in einer App: \
+{aufgezaehlt([art.eintrag.BEZEICHNUNG for art in BAUTEILE])}. Jede Rechnung schreibt ihre \
+Herleitung selbst.
 
 Eine Projektdatei ist eine Mappe mit einem oder mehreren Projekten. Ein Projekt hat \
 Materialien und je App Einträge, dazu in jeder App eine Sandbox zum Ausprobieren: sie kommt \

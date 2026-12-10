@@ -118,6 +118,15 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     weg; ihre Tests prüfen jetzt den Leser der Dateien direkt.
   - Eine unbekannte Platte bei der Bewehrungssuche war als einziges
     unbekanntes Bauteil eine 404. Jetzt ist sie eine 400 wie die anderen.
+- **1.7 Die Anleitung für Claude nennt jede App.**
+  - Vorher stand in der Anleitung des Zugangs für Claude eine Liste von
+    Hand: «Platten, Querschnittsanalysen, … Setzung und Pfähle». Es
+    fehlten Fachwerkmodell, Mauerwerk, Böschung und Erdbeben, und als
+    Normen standen nur SIA 262 und 267 da.
+  - Jetzt kommt die Liste aus `BAUTEILE`, mit den Namen, die das Werkzeug
+    für «app» annimmt: «Platte, Querschnittsanalyse, Balkensystem, …,
+    Böschung und Erdbeben». Statt zweier Normen steht «nach den Normen
+    des SIA», wie im Bericht. Ein Test prüft, dass jede App darin steht.
 
 ---
 

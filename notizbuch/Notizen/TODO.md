@@ -45,7 +45,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
       (2026-12-10; dazu der Umriss eines Deckenstreifens ohne Lösung)
 - [x] 1.6 Anfragen mit Unterschrift: Fehlendes und Unbekanntes → 400
       (2026-12-10; dazu fällt «pruefen» weg, die niemand stellte)
-- [ ] 1.7 Zugang für Claude: die Apps aus `BAUTEILE`
+- [x] 1.7 Zugang für Claude: die Apps aus `BAUTEILE` (2026-12-10)
 - [ ] 1.8 Reihenfolge im Bericht wie im Baum (`Bauteilart.felder`)
 - [ ] 1.9 Bauweise der Querschnittsanalyse: die Antwort trägt ihre Kapitel
 - [ ] 1.10 `teillauf`: ein Fehler ist nicht immer «Fall gelöscht»

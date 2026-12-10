@@ -1,5 +1,5 @@
 ---
-erzeugt: f7ef58aa5734
+erzeugt: e16757c627fe
 art: modul
 tags: [modul]
 ---
@@ -210,6 +210,7 @@ Oberflaeche, siehe Dateikopf.
 
 ## Gebraucht von
 
+- [[opencivil.mcp.server]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.notizbuch.formelseiten]]
 - [[opencivil.projekt]]
