@@ -2,12 +2,12 @@
 
 import unittest
 
-from opencivil.core.einheiten import EINHEITSLOS
 from opencivil.core.protokoll import TextBlock
 from opencivil.nachweis import duktilitaet
 from opencivil.material.betonstahl import betonstahl
 from opencivil.projekt import MaterialEintrag, Projekt, ProjektFehler
 from opencivil.web import dienst
+from tests.karten import saetze, zeilen
 from tests.unfertig import meldung
 
 
@@ -381,7 +381,7 @@ class TestInDerZusammenfassung(unittest.TestCase):
         projekt = projekt_mit()
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
         paare = [(z["zellen"][0]["text"], z["zellen"][1]["text"])
-                 for z in antwort.daten["zusammenfassungen"]["q1"]["zeilen"]]
+                 for z in zeilen(antwort.daten["zusammenfassungen"]["q1"])]
         # Eine Zeile, nicht vier: die ungünstigere der beiden x-Lagen.
         dukt = [pa for pa in paare if pa[0] == "Duktilität"]
         self.assertEqual(len(dukt), 1)
@@ -398,8 +398,10 @@ class TestInDerZusammenfassung(unittest.TestCase):
         lage.zulage.durchmesser = 0.0
 
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
-        zeilen = antwort.daten["zusammenfassungen"]["q1"]["zeilen"]
-        betroffen = [z for z in zeilen if z["zellen"][0] == {"text": "Duktilität"}]
+        karten = antwort.daten["zusammenfassungen"]["q1"]
+        betroffen = [z for z in zeilen(karten) if z["zellen"][0] == {"text": "Duktilität"}]
         self.assertEqual([z["zellen"][1] for z in betroffen], [{"text": f"{obere}. Lage"}])
-        self.assertFalse(betroffen[0].get("hinweis"))
+        # Kein Satz darunter erklaert einen Widerstand von null.
+        self.assertFalse([s for s in saetze(karten, "nachweise", "hinweis")
+                          if betroffen[0]["bezeichnung"] in s])
         self.assertNotEqual(betroffen[0]["zellen"][2], {"text": "–"})

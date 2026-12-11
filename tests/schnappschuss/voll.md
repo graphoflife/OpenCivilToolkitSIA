@@ -47247,6 +47247,10 @@ $$
 | :--- | :--- | ---: | ---: | ---: |
 | Setzung | schlaff, Mitte | $s_{zul} = 120.0\,\mathrm{mm}$ | $s = 102.9\,\mathrm{mm}$ | $1.17$ |
 
+### Ohne Schicht
+
+Kein Nachweis: noch keine Schicht – unter «Schichten» eine anlegen.
+
 ### Kies, örtlich
 
 **Angaben zum Pfahl**
@@ -47574,6 +47578,10 @@ $$
 | Ersatzkraftverfahren | Richtung y | $T_{1,max} = 2.00\,\mathrm{s}$ | $T_{1,y} = 2.769\,\mathrm{s}$ | $0.72$ |
 
 > **Hinweis:** Ersatzkraftverfahren – Richtung y: nicht zulässig – Antwortspektrenverfahren (16.5.3.1): in y ist T₁ \> 4·T\_C (39)
+
+### Kern ohne Querschnitt
+
+Kein Nachweis: noch keine Querschnittsanalyse gewählt («Dach»).
 
 Mindestens ein Nachweis ist nicht erfüllt.
 

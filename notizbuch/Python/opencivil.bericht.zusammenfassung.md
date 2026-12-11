@@ -1,5 +1,5 @@
 ---
-erzeugt: 276880f7df96
+erzeugt: 215ebf3a7197
 art: modul
 tags: [modul]
 ---
@@ -9,14 +9,16 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Je Bauteil – Platte, Querschnittsanalyse, Grundbruch oder Setzung – die
-gefuehrten Urteile und darunter die still verfehlten; dazu, was ueber der
+Je Bauteil seine Karten, in ihrer Folge ([[opencivil.bericht.zusammenfassung#karten|karten]]): was ueber der
 Nachweistabelle steht (Angaben, Bewehrung, die Faktoren des Grundbruchs oder
-die Schichten der Setzung)
-und was darunter (Hinweise, stille Maengel). Als Bloecke und Saetze, nicht als
-Aussehen: dieselben Stuecke setzt die Oberflaeche
-([[opencivil.web.api#zusammenfassungen|opencivil.web.api.zusammenfassungen]]) und der Bericht
-([[opencivil.bericht.gliederung#bericht|opencivil.bericht.gliederung.bericht]]), jede Darstellung auf ihre Art.
+die Schichten der Setzung), die gefuehrten Urteile mit dem, was darunter
+steht (Hinweise, still verfehlte), und was auch ohne Lastfall dasteht
+(Kennzahlen, Schubfluss, Produkte). Als Bloecke und Saetze, nicht als
+Aussehen: dieselben Karten setzen der Bericht
+([[opencivil.bericht.gliederung#bericht|opencivil.bericht.gliederung.bericht]]), die Oberflaeche
+([[opencivil.web.api#zusammenfassungen|opencivil.web.api.zusammenfassungen]]), der Zugang fuer Claude
+([[opencivil.mcp.ausgabe#rechnung|opencivil.mcp.ausgabe.rechnung]]) und die Konsole
+([[opencivil.bericht.konsole#zusammenfassung|opencivil.bericht.konsole.zusammenfassung]]), jede auf ihre Art.
 
 
 ## WARUM EIN EIGENES MODUL
@@ -29,6 +31,12 @@ Bericht fasste die Nachweise flach zusammen, ohne Platten, sodass zwei
 Kombinationen «Feld» zweier Platten nicht zu unterscheiden waren. Welche
 Urteile zu einer Platte gehoeren, wie ein Nachweis in der Spalte heisst und
 was unter der Tabelle steht, steht jetzt hier und nur hier.
+
+Bis 2026-12-11 legte trotzdem jede Darstellung ihre Karten selbst: der
+Bericht sagte «Kein Nachweis geführt.», die Seite «Kein Nachweis: …» mit dem
+Grund; der Zugang fuer Claude liess Kennzahlen, Schubfluss und Produkte weg,
+und die Konsole zeigte nur die Tabelle der Nachweise. Eine neue Karte stand
+im Bericht von selbst, auf der Seite erst mit eigenem Code, im Zugang nie.
 
 ## Inhalt
 
@@ -63,6 +71,86 @@ def bezeichnung(self) -> str
 
 Nachweis und Fall in einem – fuer einen Satz, wo keine Spalten sind.
 
+### Satzart
+
+```python
+class Satzart(str, Enum)
+```
+
+Was ein Satz unter einer Karte ist – danach setzt ihn jede Darstellung auf ihre Art.
+
+- `HINWEIS = 'hinweis'` – Was eine Pruefung ausdruecklich meldet, nach Grund gebuendelt ([[opencivil.bericht.zusammenfassung#hinweise|hinweise]]); warum ein Schnitt keinen Schubfluss hat; was zu einer Stueckliste zu sagen ist.
+- `WARNUNG = 'warnung'` – Rot: eine Regel des Herstellers ist verletzt.
+- `VERFEHLT = 'verfehlt'` – Ein nicht erfuellter Nachweis mit seiner Begruendung – fuer Bericht, Konsole und Zugang, die keine Zeile rot hinterlegen und keine Begruendung beim Darueberfahren zeigen. Die Seite laesst ihn weg.
+- `STILL = 'still'` – Ein ausgeschalteter Nachweis, der nicht aufgeht ([[opencivil.bericht.zusammenfassung#stiller_hinweis|stiller_hinweis]]).
+- `LEER = 'leer'` – Kein Nachweis – und warum, wo es einen Grund gibt ([[opencivil.bericht.zusammenfassung#leersatz|leersatz]]).
+
+### Satz
+
+```python
+@dataclass(frozen=True)
+class Satz
+```
+
+Ein Satz unter einer Karte.
+
+- `text: str`
+- `art: Satzart = Satzart.HINWEIS`
+
+#### Satz.block
+
+```python
+def block(self) -> Block
+```
+
+Im Bericht: ohne Nachweis ein Text, sonst ein Hinweis – rot, wo etwas verfehlt ist.
+
+### Auge
+
+```python
+@dataclass(frozen=True)
+class Auge
+```
+
+Das Auge einer Tabellenzeile auf der Seite: wohin es in der Herleitung
+zeigt, wie das Ziel dort heisst und was die Zeile beim Darueberfahren
+sagt – die Begruendung eines Urteils, die Erklaerung einer Kennzahl. Ein
+Urteil traegt seinen Stand: danach faerbt die Seite die Zeile.
+
+- `ziel: str`
+- `bezeichnung: str`
+- `erklaerung: str = ''`
+- `stand: Optional[Stand] = None`
+
+### Karte
+
+```python
+@dataclass(frozen=True)
+class Karte
+```
+
+Ein Teil der Zusammenfassung eines Bauteils: die Angaben, eine Uebersicht
+(die Bewehrung einer Platte, die Faktoren eines Grundbruchs …), die
+Nachweise, die Kennzahlen, der Schubfluss, die Produkte. Welche Karten
+ein Bauteil hat und in welcher Folge, sagt [[opencivil.bericht.zusammenfassung#karten|karten]].
+
+- `art: str` – Woran man sie erkennt: `angaben`, `uebersicht`, `nachweise`, `kennzahlen`, `schubfluss` oder `produkte`.
+- `titel: str` – Ihr Kopf auf der Seite und auf der Konsole.
+- `bloecke: Tuple[Union[GleichungBlock, TabellenBlock], ...] = ()` – Eine Gleichung oder eine Tabelle – im Bericht mit ihrem eigenen Titel.
+- `augen: Tuple[Auge, ...] = ()` – Je Zeile ihrer Tabelle das Auge – leer, wo die Zeilen keines haben.
+- `saetze: Tuple[Satz, ...] = ()` – Was darunter steht.
+- `grad_spalte: Optional[int] = None` – Welche Spalte ihrer Tabelle den Erfuellungsgrad traegt ([[opencivil.bericht.zusammenfassung#Konstanten|GRAD_SPALTE]]).
+- `stapel: Tuple[int, ...] = ()` – Welche zwei Spalten die Seite uebereinander setzt ([[opencivil.bericht.zusammenfassung#Konstanten|STAPEL_SPALTEN]]).
+
+#### Karte.leer
+
+```python
+@property
+def leer(self) -> bool
+```
+
+Ob sie nur sagt, dass es keinen Nachweis gibt.
+
 ### Bauteil
 
 ```python
@@ -77,6 +165,7 @@ Die Zusammenfassung eines Bauteils – einer Platte oder einer Analyse.
 - `zeilen: List[Zeile]` – Die gefuehrten Urteile – je Nachweis mit Lagen nur die schlechtere.
 - `stille: List[Zeile]` – Was ausgeschaltet ist und trotzdem nicht aufgeht.
 - `art: str = 'platte'` – `platte` oder `querschnittsanalyse` – was ueber der Tabelle steht, haengt daran.
+- `karten: Tuple[Karte, ...] = ()` – Was von ihm in der Zusammenfassung steht, in dieser Folge ([[opencivil.bericht.zusammenfassung#karten|karten]]).
 
 #### Bauteil.leer
 
@@ -105,13 +194,13 @@ Alle Bauteile, das Gesamturteil und was beim Aufbau auffiel.
 def zusammenfassen(aufbau: Optional['Aufbau'], loesung: Loesung) -> Zusammenfassung
 ```
 
-Die Zeilen je Bauteil, in der Reihenfolge der Beschreibung: erst die
-Platten, dann die Querschnittsanalysen. Eine Gruppe hat jedes Bauteil,
-das etwas zusammenzufassen hat: Nachweise, Kennzahlen oder den
-Schubfluss – auch ohne Lastfall, wie auf dem Bildschirm; der Bericht
-sagt dann «Kein Nachweis geführt.» und zeigt den Rest. Ein Balkensystem
-hat nichts davon und darum keine Gruppe – seine Ergebnisse stehen in
-seiner Herleitung.
+Die Zeilen und Karten je Bauteil, in der Reihenfolge der Beschreibung:
+erst die Platten, dann die Querschnittsanalysen. Eine Gruppe hat jedes
+Bauteil, das Nachweise fuehren kann oder etwas anderes zusammenzufassen
+hat, Kennzahlen oder den Schubfluss – auch ohne Lastfall, wie auf dem
+Bildschirm; ohne Nachweis sagt es das ([[opencivil.bericht.zusammenfassung#leersatz|leersatz]]) und zeigt den
+Rest. Ein Balkensystem hat nichts davon und darum keine Gruppe – seine
+Ergebnisse stehen in seiner Herleitung.
 
 Die Urteile kommen fertig aus der Loesung: ohne die stillen, und je
 Nachweis, der seine Lagen sammelt, nur die schlechteste. Hier zu filtern
@@ -119,6 +208,52 @@ hiesse, diese Regel ein zweites Mal zu schreiben.
 
 Ohne Aufbau – ein Rechenwerk, das keine Bauteile kennt – stehen alle
 Urteile in einer Gruppe ohne Namen. Ein Weg fuer beide Faelle, nicht zwei.
+
+### karten
+
+```python
+def karten(aufbau: Optional['Aufbau'], bauteil: Bauteil, loesung: Loesung) -> Tuple[Karte, ...]
+```
+
+Die Karten eines Bauteils, in ihrer Folge: was es ist ([[opencivil.bericht.zusammenfassung#angaben|angaben]])
+– nur mit einem Urteil: ohne steht keine Rechnung dahinter –, seine
+Nachweise, zuletzt, was auch ohne Lastfall dasteht: Kennzahlen,
+Schubfluss, Produkte. Ohne Aufbau nur die Nachweise.
+
+### leersatz
+
+```python
+def leersatz(grund: str) -> str
+```
+
+Was an der Stelle der Nachweise steht, wo es keinen gibt – mit dem Grund,
+wo einer fehlt ([[opencivil.projekt.aufbau.kern#Aufbau.ohne_nachweis|ohne_nachweis]]).
+Bis 2026-12-11 sagte der Bericht «Kein Nachweis geführt.», die Seite «Kein
+Nachweis gerechnet.» oder den Grund.
+
+### _nachweiskarte
+
+```python
+def _nachweiskarte(bauteil: Bauteil, grund: str) -> Karte
+```
+
+Die Nachweise: die Tabelle der gefuehrten, je Zeile mit ihrem Auge, und
+darunter, nach Grund gebuendelt, was eine Pruefung ausdruecklich meldet
+([[opencivil.bericht.zusammenfassung#hinweise|hinweise]]), jeder nicht erfuellte, den kein solcher Hinweis schon
+erklaert, und die still verfehlten. Ist keiner gefuehrt, sagt es statt
+der Tabelle der Leersatz – auch, wo ausgeschaltete nicht aufgehen: bis
+2026-12-11 sagte das nur die Konsole, die Seite zeigte eine leere Tabelle.
+
+### _darunter
+
+```python
+def _darunter(aufbau: 'Aufbau', kennung: str, loesung: Loesung) -> List[Karte]
+```
+
+Was unter den Nachweisen eines Bauteils steht, auch ohne Lastfall: die
+Kennzahlen, der Schubfluss mit seinen Saetzen und die Produkte mit ihren
+– als Warnung, was eine Regel des Herstellers verletzt. Was ein Bauteil
+nicht hat, fehlt.
 
 ### _groesse
 

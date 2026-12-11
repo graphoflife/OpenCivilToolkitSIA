@@ -19,6 +19,7 @@ from opencivil.projekt import GrundbruchEintrag, Projekt, ProjektFehler
 from opencivil.projekt.lesen import inhalt_pruefen
 from opencivil.web import dienst
 from opencivil.web.api import katalog
+from tests.karten import block, saetze
 from tests.unfertig import meldung
 
 
@@ -617,12 +618,14 @@ class TestEintrag(unittest.TestCase):
                        "Grundbruch 'F': jede Kombination ist ausgeschaltet → kein Nachweis."),
                       aufbau.warnungen)
         # Die Zusammenfassung sagt es an seiner Stelle.
-        antwort = dienst.bearbeite("rechnen", {"projekt": p.als_dict()})
-        self.assertEqual(antwort.daten["ohne_nachweis"], {"g1": "jede Kombination ist ausgeschaltet"})
+        def leersatz() -> list:
+            antwort = dienst.bearbeite("rechnen", {"projekt": p.als_dict()})
+            return saetze(antwort.daten["zusammenfassungen"]["g1"], "nachweise", "leer")
+
+        self.assertEqual(leersatz(), ["Kein Nachweis: jede Kombination ist ausgeschaltet."])
         g.kombinationen.clear()
-        antwort = dienst.bearbeite("rechnen", {"projekt": p.als_dict()})
-        self.assertEqual(antwort.daten["ohne_nachweis"],
-                         {"g1": "noch keine Kombination – unter «Einwirkungen» eine anlegen"})
+        self.assertEqual(leersatz(), ["Kein Nachweis: noch keine Kombination – unter "
+                                      "«Einwirkungen» eine anlegen."])
 
     def test_namen_eindeutig(self):
         for namen in (("A", "A"), ("Feld A", "Feld-A")):
@@ -730,8 +733,8 @@ class TestZusammenfassung(unittest.TestCase):
         zuordnung = antwort["zuordnung"]["grundbrueche"]["g1"]
         self.assertEqual(zuordnung["namensraum"], "grundbruch.g1")
         self.assertIn("phi_eff", zuordnung["werte"])
-        zusammenfassung = antwort["zusammenfassungen"]["g1"]
-        self.assertEqual(zusammenfassung["bewehrung"]["titel"], "Tragfähigkeitsfaktoren")
+        faktoren = block(antwort["zusammenfassungen"]["g1"], "uebersicht")
+        self.assertEqual(faktoren["titel"], "Tragfähigkeitsfaktoren")
 
 
 if __name__ == "__main__":

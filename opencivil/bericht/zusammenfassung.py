@@ -2,14 +2,16 @@
 opencivil/bericht/zusammenfassung.py -- was in der Zusammenfassung steht.
 
 VERANTWORTUNG:
-Je Bauteil -- Platte, Querschnittsanalyse, Grundbruch oder Setzung -- die
-gefuehrten Urteile und darunter die still verfehlten; dazu, was ueber der
+Je Bauteil seine Karten, in ihrer Folge (:func:`karten`): was ueber der
 Nachweistabelle steht (Angaben, Bewehrung, die Faktoren des Grundbruchs oder
-die Schichten der Setzung)
-und was darunter (Hinweise, stille Maengel). Als Bloecke und Saetze, nicht als
-Aussehen: dieselben Stuecke setzt die Oberflaeche
-(:func:`opencivil.web.api.zusammenfassungen`) und der Bericht
-(:func:`opencivil.bericht.gliederung.bericht`), jede Darstellung auf ihre Art.
+die Schichten der Setzung), die gefuehrten Urteile mit dem, was darunter
+steht (Hinweise, still verfehlte), und was auch ohne Lastfall dasteht
+(Kennzahlen, Schubfluss, Produkte). Als Bloecke und Saetze, nicht als
+Aussehen: dieselben Karten setzen der Bericht
+(:func:`opencivil.bericht.gliederung.bericht`), die Oberflaeche
+(:func:`opencivil.web.api.zusammenfassungen`), der Zugang fuer Claude
+(:func:`opencivil.mcp.ausgabe.rechnung`) und die Konsole
+(:func:`opencivil.bericht.konsole.zusammenfassung`), jede auf ihre Art.
 
 WARUM EIN EIGENES MODUL:
 Vorher baute jede Darstellung ihre Zeilen selbst, und sie liefen schon
@@ -20,18 +22,28 @@ Bericht fasste die Nachweise flach zusammen, ohne Platten, sodass zwei
 Kombinationen «Feld» zweier Platten nicht zu unterscheiden waren. Welche
 Urteile zu einer Platte gehoeren, wie ein Nachweis in der Spalte heisst und
 was unter der Tabelle steht, steht jetzt hier und nur hier.
+
+Bis 2026-12-11 legte trotzdem jede Darstellung ihre Karten selbst: der
+Bericht sagte «Kein Nachweis geführt.», die Seite «Kein Nachweis: …» mit dem
+Grund; der Zugang fuer Claude liess Kennzahlen, Schubfluss und Produkte weg,
+und die Konsole zeigte nur die Tabelle der Nachweise. Eine neue Karte stand
+im Bericht von selbst, auf der Seite erst mit eigenem Code, im Zugang nie.
 """
 
 from __future__ import annotations
 
+import dataclasses
 import math
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Tuple
+from enum import Enum
+from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Sequence, Tuple, Union
 
-from opencivil.core.nachweis import NachweisUrteil, gesamturteil
+from opencivil.core.nachweis import NachweisUrteil, Stand, gesamturteil
 from opencivil.core.einheiten import MM, MM2, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle, als_text
-from opencivil.core.protokoll import GleichungBlock, TabellenBlock
+from opencivil.core.protokoll import (
+    Block, GleichungBlock, HinweisArt, HinweisBlock, TabellenBlock, TextBlock,
+)
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.wert import Kennzahl, Wert, WertDef
 from opencivil.boeschung import herleitung as boeschung
@@ -77,6 +89,102 @@ class Zeile:
         return " – ".join(teil for teil in (self.nachweis, self.fall) if teil)
 
 
+class Satzart(str, Enum):
+    """Was ein Satz unter einer Karte ist -- danach setzt ihn jede Darstellung auf ihre Art."""
+
+    HINWEIS = "hinweis"
+    """
+    Was eine Pruefung ausdruecklich meldet, nach Grund gebuendelt
+    (:func:`hinweise`); warum ein Schnitt keinen Schubfluss hat; was zu einer
+    Stueckliste zu sagen ist.
+    """
+
+    WARNUNG = "warnung"
+    """Rot: eine Regel des Herstellers ist verletzt."""
+
+    VERFEHLT = "verfehlt"
+    """
+    Ein nicht erfuellter Nachweis mit seiner Begruendung -- fuer Bericht,
+    Konsole und Zugang, die keine Zeile rot hinterlegen und keine Begruendung
+    beim Darueberfahren zeigen. Die Seite laesst ihn weg.
+    """
+
+    STILL = "still"
+    """Ein ausgeschalteter Nachweis, der nicht aufgeht (:func:`stiller_hinweis`)."""
+
+    LEER = "leer"
+    """Kein Nachweis -- und warum, wo es einen Grund gibt (:func:`leersatz`)."""
+
+
+@dataclass(frozen=True)
+class Satz:
+    """Ein Satz unter einer Karte."""
+
+    text: str
+    art: Satzart = Satzart.HINWEIS
+
+    def block(self) -> Block:
+        """Im Bericht: ohne Nachweis ein Text, sonst ein Hinweis -- rot, wo etwas verfehlt ist."""
+        if self.art is Satzart.LEER:
+            return TextBlock(text=self.text)
+        rot = self.art in (Satzart.WARNUNG, Satzart.VERFEHLT)
+        return HinweisBlock(text=self.text, art=HinweisArt.WARNUNG if rot else HinweisArt.INFO)
+
+
+@dataclass(frozen=True)
+class Auge:
+    """
+    Das Auge einer Tabellenzeile auf der Seite: wohin es in der Herleitung
+    zeigt, wie das Ziel dort heisst und was die Zeile beim Darueberfahren
+    sagt -- die Begruendung eines Urteils, die Erklaerung einer Kennzahl. Ein
+    Urteil traegt seinen Stand: danach faerbt die Seite die Zeile.
+    """
+
+    ziel: str
+    bezeichnung: str
+    erklaerung: str = ""
+    stand: Optional[Stand] = None
+
+
+@dataclass(frozen=True)
+class Karte:
+    """
+    Ein Teil der Zusammenfassung eines Bauteils: die Angaben, eine Uebersicht
+    (die Bewehrung einer Platte, die Faktoren eines Grundbruchs …), die
+    Nachweise, die Kennzahlen, der Schubfluss, die Produkte. Welche Karten
+    ein Bauteil hat und in welcher Folge, sagt :func:`karten`.
+    """
+
+    art: str
+    """
+    Woran man sie erkennt: ``angaben``, ``uebersicht``, ``nachweise``,
+    ``kennzahlen``, ``schubfluss`` oder ``produkte``.
+    """
+
+    titel: str
+    """Ihr Kopf auf der Seite und auf der Konsole."""
+
+    bloecke: Tuple[Union[GleichungBlock, TabellenBlock], ...] = ()
+    """Eine Gleichung oder eine Tabelle -- im Bericht mit ihrem eigenen Titel."""
+
+    augen: Tuple[Auge, ...] = ()
+    """Je Zeile ihrer Tabelle das Auge -- leer, wo die Zeilen keines haben."""
+
+    saetze: Tuple[Satz, ...] = ()
+    """Was darunter steht."""
+
+    grad_spalte: Optional[int] = None
+    """Welche Spalte ihrer Tabelle den Erfuellungsgrad traegt (:data:`GRAD_SPALTE`)."""
+
+    stapel: Tuple[int, ...] = ()
+    """Welche zwei Spalten die Seite uebereinander setzt (:data:`STAPEL_SPALTEN`)."""
+
+    @property
+    def leer(self) -> bool:
+        """Ob sie nur sagt, dass es keinen Nachweis gibt."""
+        return not self.bloecke and all(s.art is Satzart.LEER for s in self.saetze)
+
+
 @dataclass(frozen=True)
 class Bauteil:
     """Die Zusammenfassung eines Bauteils -- einer Platte oder einer Analyse."""
@@ -94,6 +202,9 @@ class Bauteil:
     art: str = "platte"
     """``platte`` oder ``querschnittsanalyse`` -- was ueber der Tabelle steht,
     haengt daran."""
+
+    karten: Tuple[Karte, ...] = ()
+    """Was von ihm in der Zusammenfassung steht, in dieser Folge (:func:`karten`)."""
 
     @property
     def leer(self) -> bool:
@@ -120,13 +231,13 @@ class Zusammenfassung:
 
 def zusammenfassen(aufbau: Optional["Aufbau"], loesung: Loesung) -> Zusammenfassung:
     """
-    Die Zeilen je Bauteil, in der Reihenfolge der Beschreibung: erst die
-    Platten, dann die Querschnittsanalysen. Eine Gruppe hat jedes Bauteil,
-    das etwas zusammenzufassen hat: Nachweise, Kennzahlen oder den
-    Schubfluss -- auch ohne Lastfall, wie auf dem Bildschirm; der Bericht
-    sagt dann «Kein Nachweis geführt.» und zeigt den Rest. Ein Balkensystem
-    hat nichts davon und darum keine Gruppe -- seine Ergebnisse stehen in
-    seiner Herleitung.
+    Die Zeilen und Karten je Bauteil, in der Reihenfolge der Beschreibung:
+    erst die Platten, dann die Querschnittsanalysen. Eine Gruppe hat jedes
+    Bauteil, das Nachweise fuehren kann oder etwas anderes zusammenzufassen
+    hat, Kennzahlen oder den Schubfluss -- auch ohne Lastfall, wie auf dem
+    Bildschirm; ohne Nachweis sagt es das (:func:`leersatz`) und zeigt den
+    Rest. Ein Balkensystem hat nichts davon und darum keine Gruppe -- seine
+    Ergebnisse stehen in seiner Herleitung.
 
     Die Urteile kommen fertig aus der Loesung: ohne die stillen, und je
     Nachweis, der seine Lagen sammelt, nur die schlechteste. Hier zu filtern
@@ -153,14 +264,101 @@ def zusammenfassen(aufbau: Optional["Aufbau"], loesung: Loesung) -> Zusammenfass
                 art=b.art.name,
             )
             for b in aufbau.bauteile()
-            if b.nachweise or b.kennzahlen or b.schubfluss is not None
+            if b.art.felder or b.kennzahlen or b.schubfluss is not None
         ]
+    bauteile = [dataclasses.replace(b, karten=karten(aufbau, b, loesung)) for b in bauteile]
     return Zusammenfassung(
         bauteile=bauteile,
         satz=gesamturteil(loesung.gefuehrte_urteile),
         gefuehrt=bool(loesung.gefuehrte_urteile),
         warnungen=[w.text for w in aufbau.warnungen] if aufbau is not None else [],
     )
+
+
+# ===========================================================================
+# Die Karten
+# ===========================================================================
+
+
+def karten(aufbau: Optional["Aufbau"], bauteil: Bauteil, loesung: Loesung) -> Tuple[Karte, ...]:
+    """
+    Die Karten eines Bauteils, in ihrer Folge: was es ist (:func:`angaben`)
+    -- nur mit einem Urteil: ohne steht keine Rechnung dahinter --, seine
+    Nachweise, zuletzt, was auch ohne Lastfall dasteht: Kennzahlen,
+    Schubfluss, Produkte. Ohne Aufbau nur die Nachweise.
+    """
+    if aufbau is None:
+        return (_nachweiskarte(bauteil, ""),)
+    oben: List[Karte] = []
+    if not bauteil.leer:
+        gleichung, tabelle = angaben(aufbau, bauteil.kennung, loesung)
+        oben.append(Karte("angaben", gleichung.titel, (gleichung,)))
+        if tabelle is not None:
+            oben.append(Karte("uebersicht", tabelle.titel, (tabelle,)))
+    grund = aufbau.bauteil(bauteil.kennung).ohne_nachweis
+    return (*oben, _nachweiskarte(bauteil, grund), *_darunter(aufbau, bauteil.kennung, loesung))
+
+
+def leersatz(grund: str) -> str:
+    """
+    Was an der Stelle der Nachweise steht, wo es keinen gibt -- mit dem Grund,
+    wo einer fehlt (:meth:`~opencivil.projekt.aufbau.kern.Aufbau.ohne_nachweis`).
+    Bis 2026-12-11 sagte der Bericht «Kein Nachweis geführt.», die Seite «Kein
+    Nachweis gerechnet.» oder den Grund.
+    """
+    return f"Kein Nachweis: {grund}." if grund else "Kein Nachweis geführt."
+
+
+def _nachweiskarte(bauteil: Bauteil, grund: str) -> Karte:
+    """
+    Die Nachweise: die Tabelle der gefuehrten, je Zeile mit ihrem Auge, und
+    darunter, nach Grund gebuendelt, was eine Pruefung ausdruecklich meldet
+    (:func:`hinweise`), jeder nicht erfuellte, den kein solcher Hinweis schon
+    erklaert, und die still verfehlten. Ist keiner gefuehrt, sagt es statt
+    der Tabelle der Leersatz -- auch, wo ausgeschaltete nicht aufgehen: bis
+    2026-12-11 sagte das nur die Konsole, die Seite zeigte eine leere Tabelle.
+    """
+    saetze = [] if bauteil.zeilen else [Satz(leersatz(grund), Satzart.LEER)]
+    saetze += [Satz(text) for text in hinweise(bauteil)]
+    saetze += [Satz(f"{z.bezeichnung}: nicht erfüllt. {z.urteil.begruendung}".rstrip(),
+                    Satzart.VERFEHLT)
+               for z in bauteil.zeilen
+               if z.urteil.stand is Stand.VERFEHLT and not z.urteil.hinweis]
+    saetze += [Satz(stiller_hinweis(z), Satzart.STILL) for z in bauteil.stille]
+    return Karte(
+        "nachweise", "Nachweise",
+        bloecke=(nachweistabelle(bauteil),) if bauteil.zeilen else (),
+        augen=tuple(Auge(z.urteil.ziel, z.bezeichnung, z.urteil.begruendung, z.urteil.stand)
+                    for z in bauteil.zeilen),
+        saetze=tuple(saetze), grad_spalte=GRAD_SPALTE, stapel=STAPEL_SPALTEN)
+
+
+def _darunter(aufbau: "Aufbau", kennung: str, loesung: Loesung) -> List[Karte]:
+    """
+    Was unter den Nachweisen eines Bauteils steht, auch ohne Lastfall: die
+    Kennzahlen, der Schubfluss mit seinen Saetzen und die Produkte mit ihren
+    -- als Warnung, was eine Regel des Herstellers verletzt. Was ein Bauteil
+    nicht hat, fehlt.
+    """
+    heraus: List[Karte] = []
+    zahlen = kennzahlen(aufbau, kennung, loesung)
+    if zahlen:
+        heraus.append(Karte("kennzahlen", "Kennzahlen", (kennzahlentabelle(zahlen),),
+                            augen=tuple(Auge(w.id, k.beschriftung, k.erklaerung)
+                                        for k, w in zahlen)))
+    fluss, saetze = schubfluss(aufbau, kennung, loesung)
+    if fluss is not None or saetze:
+        zeilen = aufbau.bauteil(kennung).schubfluss.zeilen if fluss is not None else ()
+        heraus.append(Karte("schubfluss", "Schubfluss", (fluss,) if fluss is not None else (),
+                            augen=tuple(Auge(z.v.id, f"{z.schnitt}, {z.fall}") for z in zeilen),
+                            saetze=tuple(Satz(s) for s in saetze)))
+    stueckliste, meldungen = produkte(aufbau, kennung, loesung)
+    if stueckliste is not None or meldungen:
+        heraus.append(Karte(
+            "produkte", "Produkte", (stueckliste,) if stueckliste is not None else (),
+            saetze=tuple(Satz(m.text, Satzart.WARNUNG if m.fehler else Satzart.HINWEIS)
+                         for m in meldungen)))
+    return heraus
 
 
 # ===========================================================================

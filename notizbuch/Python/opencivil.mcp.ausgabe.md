@@ -1,5 +1,5 @@
 ---
-erzeugt: 4d0789f13aec
+erzeugt: 46eef9bb3a8a
 art: modul
 tags: [modul]
 ---
@@ -9,9 +9,9 @@ tags: [modul]
 
 Kurz und in Markdown: eine KI liest es, und ein Mensch, der mitliest, soll
 es auch koennen. Die Rechnung kommt nicht als ganze Antwort des Dienstes –
-beim Beispiel rund 870 kB –, sondern je Bauteil als die Tabelle seiner
-Nachweise, wie die Zusammenfassung der Seite sie zeigt, mit dem, was der
-Kern dazu sagt ([[opencivil.mcp.ausgabe#rechnung|rechnung]]).
+beim Beispiel rund 870 kB –, sondern je Bauteil als seine Karten, wie die
+Zusammenfassung der Seite sie zeigt, mit dem, was der Kern dazu sagt
+([[opencivil.mcp.ausgabe#rechnung|rechnung]]).
 
 ## Inhalt
 
@@ -55,11 +55,27 @@ Je App die Eintraege des gewaehlten Projekts, mit Kennung – die Sandbox heisst
 def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str='') -> str
 ```
 
-Was `rechnen` zurueckgibt: je Bauteil von `projekt` die Tabelle
-seiner Nachweise aus der Antwort `daten` des Dienstes, darunter seine
-Hinweise – auch, was ihm fehlt. Mit `nur` dieses eine Bauteil. Ein
-Material nur, wo der Kern etwas zu ihm sagt: rechnet es nicht, sagt das
-Bauteil, das es nimmt, nur «warum, steht bei ihm».
+Was `rechnen` zurueckgibt: je Bauteil von `projekt` seine Karten aus
+der Antwort `daten` des Dienstes, dieselben wie auf der Seite und im
+Bericht ([[opencivil.bericht.zusammenfassung#karten|karten]]), darunter
+seine Hinweise – auch, was ihm fehlt. Mit `nur` dieses eine Bauteil.
+Ein Material nur, wo der Kern etwas zu ihm sagt: rechnet es nicht, sagt
+das Bauteil, das es nimmt, nur «warum, steht bei ihm». Bis 2026-12-11
+stand je Bauteil nur die Tabelle der Nachweise da, ohne Kennzahlen,
+Schubfluss und Produkte.
+
+### _bauteil
+
+```python
+def _bauteil(e: Any, karten: List[dict], urteile: List[dict], hinweise: List[dict], unfertig: bool) -> str
+```
+
+Ein Bauteil: sein Stand im Kopf, je Karte ihre Gleichungen und Tabellen
+in Markdown, wie im Bericht, darunter ihre Saetze – auch, welcher
+Nachweis nicht erfuellt ist und warum: eine rote Zeile gibt es hier
+nicht. Zuletzt die Hinweise des Kerns zum Bauteil. Dass es keinen
+Nachweis gibt, sagt schon der Kopf, und warum, sagt ein Hinweis; der
+Satz der Karte stuende doppelt da.
 
 ### _stand
 

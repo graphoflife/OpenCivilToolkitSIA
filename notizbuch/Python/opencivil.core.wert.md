@@ -1,5 +1,5 @@
 ---
-erzeugt: 5ac42df486d2
+erzeugt: 56850ee5c99b
 art: modul
 tags: [modul]
 ---
@@ -296,7 +296,6 @@ def beschreibung(self) -> str
 ## Gebraucht von
 
 - [[opencivil.bericht.gliederung]]
-- [[opencivil.bericht.konsole]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.werk]]

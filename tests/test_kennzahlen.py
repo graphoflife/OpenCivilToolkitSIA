@@ -15,6 +15,7 @@ from opencivil.querschnitt.fachwerk import beste_neigung
 from opencivil.projekt import Projekt, RechenwahlEintrag
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.web import dienst
+from tests.karten import arten, block, zeilen
 
 
 def rechnen(projekt):
@@ -130,7 +131,7 @@ class TestImmer(unittest.TestCase):
         platte.kombinationen = []
         platte.verformung.faelle = []
         antwort = dienst.rechnen({"projekt": projekt.als_dict()})
-        namen = [z["bezeichnung"] for z in antwort["kennzahlen"]["q1"]["zeilen"]]
+        namen = [z["bezeichnung"] for z in zeilen(antwort["zusammenfassungen"]["q1"], "kennzahlen")]
         self.assertEqual(namen, [
             "Bewehrungsmass", "Höhe der Distanzhalter",
             "Vergrösserungsfaktor, Zug unten", "Vergrösserungsfaktor, Zug oben",
@@ -139,7 +140,7 @@ class TestImmer(unittest.TestCase):
             "Bezogene Druckzonenhöhe, Zug unten", "Bezogene Druckzonenhöhe, Zug oben",
             "Querkraftwiderstand ohne Bügel, grösster",
             "Querkraftwiderstand ohne Bügel, kleinster bei elastischer Bewehrung"])
-        faktor = next(z for z in antwort["kennzahlen"]["q1"]["zeilen"]
+        faktor = next(z for z in zeilen(antwort["zusammenfassungen"]["q1"], "kennzahlen")
                       if z["zellen"][1] == {"mathe": r"\omega_w"})
         self.assertEqual(faktor["zellen"][2], {"mathe": "4.18"})
 
@@ -151,11 +152,12 @@ class TestImmer(unittest.TestCase):
         """
         projekt = Projekt.beispiel()
         antwort = dienst.rechnen({"projekt": projekt.als_dict()})
-        tabelle = antwort["kennzahlen"]["q1"]
+        karten = antwort["zusammenfassungen"]["q1"]
+        tabelle = block(karten, "kennzahlen")
         self.assertTrue(tabelle["latex"].startswith(r"\begin{tabular}"))
         self.assertIn("Bewehrungsmass", tabelle["markdown"])
         self.assertEqual([z["text"] for z in tabelle["kopf"]], ["Kennzahl", "Zeichen", "Wert"])
-        zeile = tabelle["zeilen"][0]
+        zeile = zeilen(karten, "kennzahlen")[0]
         self.assertEqual(zeile["bezeichnung"], "Bewehrungsmass")
         self.assertEqual(len(zeile["zellen"]), 3)
         self.assertTrue(zeile["erklaerung"])
@@ -164,14 +166,16 @@ class TestImmer(unittest.TestCase):
 
     def test_ohne_kennzahlen_keine_tabelle(self):
         """
-        Ein Bauteil ohne Kennzahlen fehlt in der Antwort, statt leer
-        dazustehen: im Beispiel haben Platte, Analysen und Pfahl welche, das
-        Balkensystem und der Grundbruch nicht.
+        Ein Bauteil ohne Kennzahlen hat keine Karte dafuer, statt einer leeren:
+        im Beispiel haben Platte, Analysen und Pfahl welche, der Grundbruch
+        nicht.
         """
         projekt = Projekt.beispiel()
         antwort = dienst.rechnen({"projekt": projekt.als_dict()})
-        self.assertEqual(set(antwort["kennzahlen"]), {"q1", "a1", "a2", "t1"})
-        self.assertTrue(all(t["zeilen"] for t in antwort["kennzahlen"].values()))
+        mit = {k for k, karten in antwort["zusammenfassungen"].items()
+               if "kennzahlen" in arten(karten)}
+        self.assertEqual(mit, {"q1", "a1", "a2", "t1"})
+        self.assertTrue(all(zeilen(antwort["zusammenfassungen"][k], "kennzahlen") for k in mit))
 
     def test_ohne_nachweis_im_bericht(self):
         """

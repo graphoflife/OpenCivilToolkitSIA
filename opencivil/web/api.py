@@ -22,10 +22,7 @@ from opencivil.bewehrungssuche import DURCHMESSER, Suchmodus
 from opencivil.core.einheiten import MM
 from opencivil.bericht.formelsammlung import formelname, in_sammlung
 from opencivil.bericht.markdown import block_markdown
-from opencivil.bericht.zusammenfassung import (
-    GRAD_SPALTE, STAPEL_SPALTEN, angaben, hinweise, kennzahlen, kennzahlentabelle,
-    nachweistabelle, produkte, schubfluss, stiller_hinweis, zusammenfassen,
-)
+from opencivil.bericht.zusammenfassung import Karte, zusammenfassen
 from opencivil.core.kurzform import kurzform
 from opencivil.core.protokoll import (
     GleichungBlock, HinweisBlock, Protokoll, TabellenBlock, Tafel, TextBlock,
@@ -759,13 +756,7 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
         # (zeichendaten.py). Die Bilder in einem Fall holt eine eigene
         # Anfrage (dienst.zeichnung).
         ergebnis["zeichendaten"] = endlich(zeichendaten(aufbau, loesung))
-        ergebnis["kennzahlen"] = kennzahltabellen(aufbau, loesung)
-        ergebnis["schubfluesse"] = schubflusstabellen(aufbau, loesung)
-        ergebnis["produkte"] = produkttabellen(aufbau, loesung)
         ergebnis["warnungen"] = warnungen(aufbau)
-        # Je Bauteil, dem fuer jeden Nachweis noch etwas fehlt, was -- die
-        # Zusammenfassung sagt es an seiner Stelle (Benutzer, 2026-11-19).
-        ergebnis["ohne_nachweis"] = {k: t.ohne_nachweis for k, t in aufbau.teile.items() if t.ohne_nachweis}
         ergebnis["zuordnung"] = zuordnung(aufbau)
         # Je Material und Bauteil, dem noch etwas fehlt, was -- unter seiner
         # Liste wie in der Zuordnung. Die Oberflaeche sagt es an seiner
@@ -786,125 +777,33 @@ def warnungen(aufbau: Aufbau) -> List[dict]:
     return [w._asdict() for w in aufbau.warnungen]
 
 
-def kennzahltabellen(aufbau: Aufbau, loesung: Loesung) -> dict:
-    """
-    Je Bauteil mit Kennzahlen ihre Tabelle -- dieselbe wie im Bericht
-    (:func:`~opencivil.bericht.zusammenfassung.kennzahlentabelle`), mit LaTeX
-    und Markdown fuer die Kopierknoepfe. Je Zeile dazu ihr Wert als Ziel des
-    Auges, wie bei den Nachweisen, und ihre Erklaerung als Tooltip
-    (Benutzer, 2026-11-25). Auch ohne Lastfall, darum nicht in der
-    Zusammenfassung, die es nur mit Urteilen gibt. Welche Kennzahlen ein
-    Bauteil hat, sagt es selbst; die meisten haben keine.
-    """
-    ergebnis: Dict[str, Any] = {}
-    for kennung in aufbau.teile:
-        zeilen = kennzahlen(aufbau, kennung, loesung)
-        if not zeilen:
-            continue
-        tabelle = kennzahlentabelle(zeilen)
-        ergebnis[kennung] = {
-            **_tabelle_dict(tabelle),
-            "zeilen": [{"zellen": [zelle_dict(c) for c in zellen], "ziel": wert.id,
-                        "bezeichnung": k.beschriftung, "erklaerung": k.erklaerung}
-                       for (k, wert), zellen in zip(zeilen, tabelle.zeilen)],
-        }
-    return ergebnis
-
-
-def schubflusstabellen(aufbau: Aufbau, loesung: Loesung) -> dict:
-    """
-    Je Querschnittsanalyse mit Schnitt und Fall des Schubflusses ihre
-    Tabelle -- dieselbe wie im Bericht
-    (:func:`~opencivil.bericht.zusammenfassung.schubfluss`), je Zeile mit dem
-    Schubfluss als Ziel des Auges -- und die Saetze darunter. Trennt kein
-    Schnitt etwas ab, gibt es nur die Saetze.
-    """
-    ergebnis: Dict[str, Any] = {}
-    for kennung, teil in aufbau.teile.items():
-        tabelle, saetze = schubfluss(aufbau, kennung, loesung)
-        if tabelle is None and not saetze:
-            continue
-        ergebnis[kennung] = {"hinweise": saetze}
-        if tabelle is not None:
-            ergebnis[kennung].update(_tabelle_dict(tabelle))
-            ergebnis[kennung]["zeilen"] = [
-                {"zellen": [zelle_dict(c) for c in zellen], "ziel": z.v.id,
-                 "bezeichnung": f"{z.schnitt}, {z.fall}", "erklaerung": ""}
-                for z, zellen in zip(teil.schubfluss.zeilen, tabelle.zeilen)]
-    return ergebnis
-
-
-def produkttabellen(aufbau: Aufbau, loesung: Loesung) -> dict:
-    """
-    Je Bauteil mit Produkten ihre Stueckliste -- dieselbe wie im Bericht
-    (:func:`~opencivil.bericht.zusammenfassung.produkte`) -- und die
-    Meldungen darunter. Geht keine Zeile auf, gibt es nur die Meldungen.
-    """
-    ergebnis: Dict[str, Any] = {}
-    for kennung in aufbau.teile:
-        tabelle, meldungen = produkte(aufbau, kennung, loesung)
-        if tabelle is not None or meldungen:
-            ergebnis[kennung] = {"tabelle": _tabelle_dict(tabelle) if tabelle is not None else None,
-                                 "meldungen": [m.als_dict() for m in meldungen]}
-    return ergebnis
-
-
 def zusammenfassungen(loesung: Loesung, aufbau: Aufbau) -> dict:
     """
-    Je Platte die Nachweistabelle -- Zeilen **und** ihr LaTeX.
-
-    Was darin steht, darueber und darunter, baut
-    :mod:`opencivil.bericht.zusammenfassung` -- dieselben Stuecke, die auch
-    im Bericht stehen. Hier werden sie nur abgebildet; die Oberflaeche faerbt
-    ein, was ``stand`` sagt, und haengt die Begruendung als Tooltip an die
-    Zeile.
+    Je Bauteil seine Karten, dieselben wie im Bericht
+    (:func:`~opencivil.bericht.zusammenfassung.karten`): Gleichungen und
+    Tabellen wie in der Herleitung, mit LaTeX und Markdown fuer die
+    Kopierknoepfe, je Tabellenzeile ihr Auge, darunter die Saetze. Die
+    Oberflaeche faerbt eine Zeile nach dem Stand ihres Urteils und haengt
+    die Erklaerung als Tooltip an. Bis 2026-12-11 kamen die Nachweise, die
+    Kennzahlen, der Schubfluss, die Produkte und der Grund, warum es keinen
+    Nachweis gibt, je fuer sich, und die Seite legte daraus ihre Karten.
     """
-    ergebnis: Dict[str, Any] = {}
-    for platte in zusammenfassen(aufbau, loesung).bauteile:
-        # Ein Bauteil ohne jedes Urteil bekommt keine Tabelle -- die
-        # Oberflaeche zeigt dafuer ihren eigenen Leerzustand, der Bericht
-        # «Kein Nachweis geführt».
-        if platte.leer:
-            continue
-        kopf_angaben, bewehrung = angaben(aufbau, platte.kennung, loesung)
-        tabelle = nachweistabelle(platte)
-        ergebnis[platte.kennung] = {
-            "kopf": [zelle_dict(k) for k in tabelle.kopf],
-            "zeilen": [
-                {
-                    "zellen": [zelle_dict(c) for c in zellen],
-                    # Wie er ausging -- danach faerbt die Seite die Zeile.
-                    "stand": z.urteil.stand.value,
-                    "begruendung": z.urteil.begruendung,
-                    # Nur was die Pruefung ausdruecklich meldet -- siehe
-                    # NachweisUrteil.hinweis.
-                    "hinweis": z.urteil.hinweis,
-                    # Womit sich genau dieser Nachweis nachrechnen laesst --
-                    # und wie er dann heisst.
-                    "ziel": z.urteil.ziel,
-                    "bezeichnung": z.bezeichnung,
-                }
-                for z, zellen in zip(platte.zeilen, tabelle.zeilen)
-            ],
-            "grad_spalte": GRAD_SPALTE,
-            "stapel_spalten": list(STAPEL_SPALTEN),
-            "ausrichtung": tabelle.ausrichtung,
-            "latex": tabelle.als_latex(),
-            "markdown": block_markdown(tabelle),
-            "hinweise": hinweise(platte),
-            "angaben": _gleichung_dict(kopf_angaben),
-            "bewehrung": _tabelle_dict(bewehrung) if bewehrung is not None else None,
-            # Der Grad kommt fertig gesetzt: welche Stelle noetig ist, damit
-            # er dem Wort «nicht erfuellt» nicht widerspricht, weiss hier
-            # dieselbe Stelle wie fuer die Tabelle.
-            "stille": [
-                {"nachweis": z.nachweis, "fall": z.fall,
-                 "grad": z.urteil.gradtext(), "begruendung": z.urteil.begruendung,
-                 "text": stiller_hinweis(z)}
-                for z in platte.stille
-            ],
-        }
-    return ergebnis
+    return {b.kennung: [_karte_dict(k) for k in b.karten]
+            for b in zusammenfassen(aufbau, loesung).bauteile}
+
+
+def _karte_dict(karte: Karte) -> dict:
+    return {
+        "art": karte.art,
+        "titel": karte.titel,
+        "bloecke": [TAFEL[type(b)](b) for b in karte.bloecke],
+        "augen": [{"ziel": a.ziel, "bezeichnung": a.bezeichnung, "erklaerung": a.erklaerung,
+                   "stand": a.stand.value if a.stand is not None else None}
+                  for a in karte.augen],
+        "saetze": [{"text": s.text, "art": s.art.value} for s in karte.saetze],
+        "grad_spalte": karte.grad_spalte,
+        "stapel_spalten": list(karte.stapel),
+    }
 
 
 def zuordnung(aufbau: Aufbau) -> dict:

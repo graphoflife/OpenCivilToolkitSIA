@@ -27,17 +27,13 @@ EIGENSTAENDIG NUTZBAR::
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, List, Optional
+from typing import TYPE_CHECKING, Optional
 
 from opencivil.bericht.formelsammlung import anfuegen as formelsammlung_anfuegen
 from opencivil.bericht.formelsammlung import formelsammlung
-from opencivil.bericht.zusammenfassung import (
-    Zusammenfassung, angaben, hinweise, kennzahlen, kennzahlentabelle, nachweistabelle,
-    produkte, schubfluss, stiller_hinweis, zusammenfassen,
-)
+from opencivil.bericht.zusammenfassung import Zusammenfassung, zusammenfassen
 from opencivil.core.latex import Mathe
-from opencivil.core.nachweis import Stand
-from opencivil.core.protokoll import Block, HinweisArt, HinweisBlock, Protokoll, TabellenBlock
+from opencivil.core.protokoll import Protokoll, TabellenBlock
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.wert import Wert
 
@@ -73,7 +69,7 @@ def bericht(
     if themen:
         _abschnitt(p, "Verwendete Formeln")
         formelsammlung_anfuegen(p, themen)
-    _nachweise(p, zusammenfassen(aufbau, loesung), aufbau, loesung)
+    _nachweise(p, zusammenfassen(aufbau, loesung))
     _werte(p, loesung)
     _luecken(p, loesung)
     return p
@@ -92,70 +88,32 @@ def _abschnitt(p: Protokoll, titel: str) -> None:
     p.titel(titel, ebene=1, raum=f"bericht.{titel.lower()}")
 
 
-def _nachweise(p: Protokoll, zusammenfassung: Zusammenfassung,
-               aufbau: Optional["Aufbau"], loesung: Loesung) -> None:
+def _nachweise(p: Protokoll, zusammenfassung: Zusammenfassung) -> None:
     """
-    Je Platte dasselbe wie auf dem Bildschirm: Angaben, Bewehrung,
-    Nachweistabelle, darunter Hinweise und stille Maengel, zuletzt, was auch
-    ohne Lastfall dasteht (:func:`_darunter`).
-
-    Eines kommt dazu. Auf dem Bildschirm ist ein nicht erfuellter Nachweis
-    rot hinterlegt und traegt seine Begruendung im Tooltip -- auf Papier
-    gibt es beides nicht. Darum steht jeder unter der Tabelle mit seiner
-    Begruendung, sofern ihn nicht schon ein gebuendelter Hinweis erklaert.
+    Je Bauteil seine Karten, wie auf dem Bildschirm
+    (:func:`~opencivil.bericht.zusammenfassung.karten`): ihre Gleichungen und
+    Tabellen mit ihrem eigenen Titel, darunter ihre Saetze. Einer steht nicht
+    auf dem Bildschirm: dort ist ein nicht erfuellter Nachweis rot hinterlegt
+    und traegt seine Begruendung im Tooltip -- auf Papier gibt es beides
+    nicht (:attr:`~opencivil.bericht.zusammenfassung.Satzart.VERFEHLT`).
+    Sagt keine Karte mehr, als dass es keinen Nachweis gibt, und faellt beim
+    Aufbau nichts auf, gibt es den Abschnitt nicht.
     """
-    unten = {b.kennung: (_darunter(aufbau, b.kennung, loesung) if aufbau is not None
-                         else []) for b in zusammenfassung.bauteile}
-    if all(bauteil.leer for bauteil in zusammenfassung.bauteile) \
-            and not zusammenfassung.warnungen and not any(unten.values()):
+    if all(k.leer for b in zusammenfassung.bauteile for k in b.karten) \
+            and not zusammenfassung.warnungen:
         return
 
     _abschnitt(p, "Nachweise")
     for bauteil in zusammenfassung.bauteile:
         if bauteil.name:
             p.titel(bauteil.name)
-        if bauteil.leer:
-            p.text("Kein Nachweis geführt.")
-            p.anfuegen(*unten[bauteil.kennung])
-            continue
-        if aufbau is not None:
-            p.anfuegen(*(b for b in angaben(aufbau, bauteil.kennung, loesung) if b is not None))
-        if bauteil.zeilen:
-            p.anfuegen(nachweistabelle(bauteil))
-        for text in hinweise(bauteil):
-            p.hinweis(text)
-        for zeile in bauteil.zeilen:
-            if zeile.urteil.stand is Stand.VERFEHLT and not zeile.urteil.hinweis:
-                p.warnung(f"{zeile.bezeichnung}: nicht erfüllt. "
-                          f"{zeile.urteil.begruendung}".rstrip())
-        for zeile in bauteil.stille:
-            p.hinweis(stiller_hinweis(zeile))
-        p.anfuegen(*unten[bauteil.kennung])
+        for karte in bauteil.karten:
+            p.anfuegen(*karte.bloecke, *(s.block() for s in karte.saetze))
 
     if zusammenfassung.gefuehrt:
         p.text(zusammenfassung.satz)
     for warnung in zusammenfassung.warnungen:
         p.warnung(warnung)
-
-
-def _darunter(aufbau: "Aufbau", kennung: str, loesung: Loesung) -> List[Block]:
-    """
-    Was unter den Nachweisen eines Bauteils steht, auch ohne Lastfall: die
-    Kennzahlen, der Schubfluss mit seinen Saetzen und die Produkte mit ihren
-    -- als Warnung, was eine Regel des Herstellers verletzt.
-    """
-    bloecke: List[Block] = []
-    zahlen = kennzahlen(aufbau, kennung, loesung)
-    if zahlen:
-        bloecke.append(kennzahlentabelle(zahlen))
-    fluss, saetze = schubfluss(aufbau, kennung, loesung)
-    stueckliste, meldungen = produkte(aufbau, kennung, loesung)
-    bloecke += [fluss] if fluss is not None else []
-    bloecke += [HinweisBlock(text=satz) for satz in saetze]
-    bloecke += [stueckliste] if stueckliste is not None else []
-    bloecke += [HinweisBlock(text=m.text, art=HinweisArt.WARNUNG if m.fehler else HinweisArt.INFO)
-                for m in meldungen]
-    return bloecke
 
 
 def _ohne_aussage(wert: Wert) -> bool:

@@ -3,9 +3,9 @@ opencivil/mcp/ausgabe.py -- was die Werkzeuge als Text zurueckgeben.
 
 Kurz und in Markdown: eine KI liest es, und ein Mensch, der mitliest, soll
 es auch koennen. Die Rechnung kommt nicht als ganze Antwort des Dienstes --
-beim Beispiel rund 870 kB --, sondern je Bauteil als die Tabelle seiner
-Nachweise, wie die Zusammenfassung der Seite sie zeigt, mit dem, was der
-Kern dazu sagt (:func:`rechnung`).
+beim Beispiel rund 870 kB --, sondern je Bauteil als seine Karten, wie die
+Zusammenfassung der Seite sie zeigt, mit dem, was der Kern dazu sagt
+(:func:`rechnung`).
 """
 
 from __future__ import annotations
@@ -75,11 +75,14 @@ def _eintrag(e: Any) -> str:
 
 def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str = "") -> str:
     """
-    Was ``rechnen`` zurueckgibt: je Bauteil von ``projekt`` die Tabelle
-    seiner Nachweise aus der Antwort ``daten`` des Dienstes, darunter seine
-    Hinweise -- auch, was ihm fehlt. Mit ``nur`` dieses eine Bauteil. Ein
-    Material nur, wo der Kern etwas zu ihm sagt: rechnet es nicht, sagt das
-    Bauteil, das es nimmt, nur «warum, steht bei ihm».
+    Was ``rechnen`` zurueckgibt: je Bauteil von ``projekt`` seine Karten aus
+    der Antwort ``daten`` des Dienstes, dieselben wie auf der Seite und im
+    Bericht (:func:`~opencivil.bericht.zusammenfassung.karten`), darunter
+    seine Hinweise -- auch, was ihm fehlt. Mit ``nur`` dieses eine Bauteil.
+    Ein Material nur, wo der Kern etwas zu ihm sagt: rechnet es nicht, sagt
+    das Bauteil, das es nimmt, nur «warum, steht bei ihm». Bis 2026-12-11
+    stand je Bauteil nur die Tabelle der Nachweise da, ohne Kennzahlen,
+    Schubfluss und Produkte.
     """
     urteile = _je_eintrag(daten["urteile"])
     hinweise = _je_eintrag(daten["warnungen"])
@@ -90,26 +93,36 @@ def rechnung(daten: Mapping[str, Any], projekt: Projekt, nur: str = "") -> str:
     kopf = f"# Projekt «{projekt.name}» – {_stand(alle)}"
     teile = [kopf if nur else f"{kopf}\n\nOhne die Sandboxen gerechnet, wie der Bericht."]
     for e in gezeigt:
-        teile.append(_bauteil(e, daten["zusammenfassungen"].get(e.kennung), urteile.get(e.kennung, []),
-                              hinweise.get(e.kennung, []), e.kennung in unfertig))
+        teile.append(_bauteil(e, daten["zusammenfassungen"].get(e.kennung, []),
+                              urteile.get(e.kennung, []), hinweise.get(e.kennung, []),
+                              e.kennung in unfertig))
     fehlende = [f"- {f['beschreibung']} ({f['id']})" for f in daten["fehlende"]]
     if fehlende:
         teile.append("## Es fehlen Eingaben\n\n" + "\n".join(fehlende))
     return "\n\n".join(teile)
 
 
-def _bauteil(e: Any, zusammenfassung: Any, urteile: List[dict], hinweise: List[dict],
+def _bauteil(e: Any, karten: List[dict], urteile: List[dict], hinweise: List[dict],
              unfertig: bool) -> str:
+    """
+    Ein Bauteil: sein Stand im Kopf, je Karte ihre Gleichungen und Tabellen
+    in Markdown, wie im Bericht, darunter ihre Saetze -- auch, welcher
+    Nachweis nicht erfuellt ist und warum: eine rote Zeile gibt es hier
+    nicht. Zuletzt die Hinweise des Kerns zum Bauteil. Dass es keinen
+    Nachweis gibt, sagt schon der Kopf, und warum, sagt ein Hinweis; der
+    Satz der Karte stuende doppelt da.
+    """
     stand = "rechnet nicht" if unfertig else _stand(urteile)
     teile = [f"## {ort_von(e)} ({e.kennung}) – {stand}"]
-    punkte = [h["text"] for h in hinweise]
-    if zusammenfassung is not None:
-        teile.append(zusammenfassung["markdown"])
-        punkte = [*zusammenfassung["hinweise"], *(s["text"] for s in zusammenfassung["stille"]),
-                  *punkte]
-    if punkte:
-        teile.append("\n".join(f"- {p}" for p in punkte))
-    return "\n\n".join(teile)
+    for karte in karten:
+        teile += [b["markdown"].rstrip() for b in karte["bloecke"]]
+        teile.append(_punkte(s["text"] for s in karte["saetze"] if s["art"] != "leer"))
+    teile.append(_punkte(h["text"] for h in hinweise))
+    return "\n\n".join(t for t in teile if t)
+
+
+def _punkte(texte: Iterable[str]) -> str:
+    return "\n".join(f"- {text}" for text in texte)
 
 
 def _stand(urteile: List[dict]) -> str:

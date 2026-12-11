@@ -31766,6 +31766,11 @@ Schichten
     --------  --------------  ----------------------------  ----------------------  ------------
     Setzung   schlaff, Mitte  s_{zul} = 120.0\,\mathrm{mm}  s = 102.9\,\mathrm{mm}          1.17
 
+Ohne Schicht
+------------
+
+Kein Nachweis: noch keine Schicht – unter «Schichten» eine anlegen.
+
 Kies, örtlich
 -------------
 
@@ -32051,6 +32056,11 @@ Ersatzkräfte
     Ersatzkraftverfahren  Richtung y   T_{1,max} = 2.00\,\mathrm{s}  T_{1,y} = 2.769\,\mathrm{s}          0.72
 [i] Hinweis: Ersatzkraftverfahren – Richtung y: nicht zulässig – Antwortspektrenverfahren
 (16.5.3.1): in y ist T₁ > 4·T_C (39)
+
+Kern ohne Querschnitt
+---------------------
+
+Kein Nachweis: noch keine Querschnittsanalyse gewählt («Dach»).
 
 Mindestens ein Nachweis ist nicht erfüllt.
 [!] Warnung: Platte 'Ohne x': ohne x-Bewehrung kein Verformungsnachweis.

@@ -1,5 +1,5 @@
 ---
-erzeugt: ed412792fd83
+erzeugt: f618397e12d5
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -39,6 +39,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.core.ebene]] – Punkte und Vielecke in der Ebene, ohne Einheit.
     - [[opencivil.core.einheiten]] – Dimensionen, Einheiten und Groessen.
     - [[opencivil.core.formelbaum]] – die Vorlage einer Formel als Rechenbaum.
+    - [[opencivil.core.klartext]] – eine Formel als lesbarer Text, wo niemand Formeln setzt.
     - [[opencivil.core.kurzform]] – ein Nachweis in zwei, drei Formeln.
     - [[opencivil.core.latex]] – Bausteine fuer die LaTeX-Ausgabe von Berechnungen.
     - [[opencivil.core.nachweis]] – der Nachweis: Einwirkung gegen Widerstand, mit Urteil.

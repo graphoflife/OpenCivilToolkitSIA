@@ -121,7 +121,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 ### Phase 4 – Dienst und Bericht
 
-- [ ] 4.1 Eine Zusammenfassung (`karten()`)
+- [x] 4.1 Eine Zusammenfassung (`karten()`) (2026-12-11)
 - [ ] 4.2 `api.py` teilen; `stellungen` einmal
   - Dabei: eine Stellung mit Bild trägt ihr `zeichen` aus dem Kern. Dann
     prüft der Test der Sinnbilder jedes `zeichen` des Katalogs, und die
@@ -2006,7 +2006,8 @@ empfohlenen Reihenfolge, 3 und 4 nach den kleinen.
   am Knoten).
 - Unverändert: 2, 3d, 4a, 4b (43 Stellen), 5, 6, 8, 9 und 10 vom
   2026-11-15; die Varianten im Kern; die dritte Zusammenfassung der
-  Konsole; «Kennung statt Name»; `namensraum` und `mitIndex` im JS.
+  Konsole (erledigt am 2026-12-11 mit 4.1: dieselben Karten wie Seite und
+  Bericht); «Kennung statt Name»; `namensraum` und `mitIndex` im JS.
 
 ## Umbau: Befunde der Strukturdurchsicht vom 2026-11-15
 
@@ -2315,8 +2316,9 @@ Befund, die gemischten Stahlsorten, dazu «Ergebnisse in den Rechenlauf»,
       ohne Bügel noch je einmal.
       `nachweise.js`, `spannungsanalyse.py` und `aufbau.py` sind geteilt,
       `querschnittsloeser.py` liegt bei 743.
-- [ ] **Kleineres:** `print(ergebnis)` hat eine
-      dritte, abweichende Zusammenfassung (`konsole.py`) · die Herleitung am
+- [ ] **Kleineres:** ~~`print(ergebnis)` hat eine
+      dritte, abweichende Zusammenfassung (`konsole.py`)~~ – erledigt am
+      2026-12-11 (4.1), sie zeigt dieselben Karten · die Herleitung am
       Bildschirm lässt unbekannte Blockarten still weg (`bericht.js`) ·
       `BEREICHE.get(…, "")` legt eine neue Art
       still unter «Weitere» · der Schalter `schnell` bündelt vier Verhalten

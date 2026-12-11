@@ -12,6 +12,7 @@ from opencivil.projekt import (
 from opencivil.projekt.lesen import inhalt_pruefen
 from opencivil.querschnitt.vorlagen import rechteck_der_skripte
 from opencivil.web import api
+from tests.karten import karte, saetze, zeilen
 from tests.unfertig import meldung
 
 
@@ -443,7 +444,7 @@ class TestKennzahlen(unittest.TestCase):
 
     def test_im_dienst(self):
         d = dienst.bearbeite("rechnen", {"projekt": projekt().als_dict()}).daten
-        namen = [z["bezeichnung"] for z in d["kennzahlen"]["a1"]["zeilen"]]
+        namen = [z["bezeichnung"] for z in zeilen(d["zusammenfassungen"]["a1"], "kennzahlen")]
         self.assertEqual(namen[:3], ["Bewehrungsmass", "Momentenwiderstand, Zug unten",
                                      "Momentenwiderstand, Zug oben"])
 
@@ -793,20 +794,21 @@ class TestFaelleOhneBruchzustand(unittest.TestCase):
         er: das Gesamturteil zählt ihn mit.
         """
         antwort = dienst.rechnen({"projekt": self.projekt})
-        tabelle = antwort["zusammenfassungen"]["a1"]
-        zeilen = {z["bezeichnung"]: z for z in tabelle["zeilen"]}
-        leer = zeilen["Biegung und Normalkraft – Leer"]
+        karten = antwort["zusammenfassungen"]["a1"]
+        reihen = {z["bezeichnung"]: z for z in zeilen(karten)}
+        leer = reihen["Biegung und Normalkraft – Leer"]
         self.assertEqual(leer["stand"], "ohne")
-        self.assertEqual(leer["zellen"][tabelle["grad_spalte"]], {"text": "–"})
-        self.assertEqual(leer["hinweis"], "Keine Einwirkung → kein Nachweis.")
+        self.assertEqual(leer["zellen"][karte(karten, "nachweise")["grad_spalte"]], {"text": "–"})
         self.assertIn("Biegung und Normalkraft – Leer: Keine Einwirkung → kein Nachweis.",
-                      tabelle["hinweise"])
-        self.assertNotEqual(zeilen["Biegung und Normalkraft – Feld"]["stand"], "ohne")
+                      saetze(karten, "nachweise", "hinweis"))
+        self.assertNotEqual(reihen["Biegung und Normalkraft – Feld"]["stand"], "ohne")
 
     def test_in_der_konsole_kein_nachweis(self):
+        """Ein Strich als Grad, darunter der Satz -- wie im Bericht (bis 2026-12-11 ein Wort daneben)."""
         konsole = Projekt.aus_dict(self.projekt).rechnen().zusammenfassung()
         zeile = next(z for z in konsole.splitlines() if " Leer " in z)
-        self.assertTrue(zeile.rstrip().endswith("–  kein Nachweis"), zeile)
+        self.assertTrue(zeile.rstrip().endswith("  –"), zeile)
+        self.assertIn("Biegung und Normalkraft – Leer: Keine Einwirkung → kein Nachweis.", konsole)
 
     def test_das_diagramm_sagt_den_satz_statt_eines_grades(self):
         self.assertEqual(self.faelle["Leer"]["hinweis"], "Keine Einwirkung → kein Nachweis.")

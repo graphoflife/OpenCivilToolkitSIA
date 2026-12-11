@@ -8,7 +8,8 @@ import unittest
 
 from opencivil.bericht.zusammenfassung import angaben, kennzahlen
 from opencivil.durchstanzen.pruefung import K_R_GRENZE
-from opencivil.web.api import kennzahltabellen
+from opencivil.web.api import zusammenfassungen
+from tests.karten import zeilen
 from tests.test_durchstanzen import TAU_CD, projekt, rechnen, texte
 
 
@@ -91,7 +92,8 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
     def test_eine_karte_kennzahlen_mit_auge(self):
         p = projekt(c=35.0)
         aufbau, loesung, _ = kennzahl(p)
-        (zeile,) = kennzahltabellen(aufbau, loesung)[p.durchstanzstellen[0].kennung]["zeilen"]
+        karten = zusammenfassungen(loesung, aufbau)[p.durchstanzstellen[0].kennung]
+        (zeile,) = zeilen(karten, "kennzahlen")
         self.assertEqual(zeile["bezeichnung"], "Durchstanzwiderstand am Schnittpunkt")
         self.assertTrue(zeile["ziel"].endswith(".kennzahlen.V_Rd_c"))
         self.assertIn("503.6", str(zeile["zellen"]))

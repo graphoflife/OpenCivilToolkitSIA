@@ -19,6 +19,8 @@ from opencivil.projekt import (
     RechenwahlEintrag,
 )
 
+from tests.karten import saetze, zeilen
+
 WURZEL = Path(__file__).resolve().parents[1]
 
 
@@ -197,8 +199,7 @@ class TestRechnen(unittest.TestCase):
         self.assertIn("Biegung und Normalkraft  Feld mit Druck", text)
         self.assertIn("Alle geführten Nachweise sind erfüllt.", text)
         # Der still verfehlte Nachweis steht darunter, knapp unter eins.
-        self.assertIn("Ausgeschaltet, geht aber nicht auf", text)
-        self.assertIn("0.996", text)
+        self.assertIn("nicht erfüllt (α_eff = 0.996), ausgeschaltet.", text)
         self.assertEqual(str(self.ergebnis), text)
 
     def test_zwei_platten_zwei_tabellen(self):
@@ -208,19 +209,22 @@ class TestRechnen(unittest.TestCase):
         ergebnis = projekt.rechnen()
         text = ergebnis.zusammenfassung()
         dachteil = text[text.index("Dach\n"):]
-        self.assertIn("NICHT ERFÜLLT", dachteil)
-        self.assertNotIn("NICHT ERFÜLLT", text[:text.index("Dach\n")])
+        # Was nicht aufgeht, steht unter der Tabelle, mit Begruendung, wie im Bericht.
+        self.assertIn("[!] Warnung: Biegung und Normalkraft – Feld: nicht erfüllt. M_Rd = ", dachteil)
+        self.assertNotIn("[!]", text[:text.index("Dach\n")])
         self.assertIn("Mindestens ein Nachweis ist nicht erfüllt.", text)
         self.assertFalse(ergebnis.erfuellt)
 
-    def test_oberflaeche_und_konsole_fuehren_dieselben_zeilen(self):
+    def test_oberflaeche_und_konsole_setzen_dieselben_karten(self):
         """
-        Beide setzen dieselbe Zusammenfassung, nur anders. Vorher baute jede
-        ihre Zeilen selbst -- und ein still verfehlter Nachweis hiess in der
-        Oberflaeche anders als auf der Konsole.
+        Beide setzen dieselben Karten, nur anders. Vorher baute jede ihre
+        Zeilen selbst -- ein still verfehlter Nachweis hiess in der
+        Oberflaeche anders als auf der Konsole, und bis 2026-12-11 zeigte die
+        Konsole nur die Tabelle der Nachweise.
         """
         from opencivil.bericht import konsole
         from opencivil.bericht.zusammenfassung import zusammenfassen
+        from opencivil.core.klartext import klartext
         from opencivil.web import api
 
         projekt = Projekt.beispiel()
@@ -231,21 +235,25 @@ class TestRechnen(unittest.TestCase):
         web = api.zusammenfassungen(loesung, aufbau)
         text = konsole.zusammenfassung(zusammenfassen(aufbau, loesung))
 
-        self.assertEqual(sorted(web), ["a1", "g1", "h1", "q1", "q2", "t1", "w1"])
+        self.assertEqual(sorted(web), ["a1", "a2", "g1", "h1", "q1", "q2", "t1", "w1"])
         namen = {b.kennung: b.name for b in aufbau.bauteile()}
-        for kennung, tabelle in web.items():
+        for kennung, karten in web.items():
             with self.subTest(bauteil=kennung):
-                name = namen[kennung]
-                teil = text[text.index(f"{name}\n"):]
-                for zeile in tabelle["zeilen"]:
-                    self.assertIn(zeile["zellen"][4]["mathe"], teil)
-                for still in tabelle["stille"]:
-                    self.assertIn(f"{still['nachweis']} – {still['fall']}: "
-                                  f"α_eff = {still['grad']}", teil)
+                teil = text[text.index(f"{namen[kennung]}\n"):]
+                for karte in karten:
+                    self.assertIn(f"\n{karte['titel']}\n", teil)
+                    # Der Anfang jedes Satzes -- die Konsole bricht ihn um.
+                    for satz in karte["saetze"]:
+                        self.assertIn(satz["text"][:40], teil)
+                for zeile in zeilen(karten):
+                    grad = zeile["zellen"][4]
+                    self.assertIn(klartext(grad["mathe"]) if "mathe" in grad else grad["text"],
+                                  teil)
         # Die Platten tragen je einen stillen, der nicht aufgeht; beim
         # Unterzug gehen auch die stillen auf.
         for kennung in ("q1", "q2"):
-            self.assertTrue(web[kennung]["stille"], "die Probe braucht einen stillen")
+            self.assertTrue(saetze(web[kennung], "nachweise", "still"),
+                            "die Probe braucht einen stillen")
 
     def test_eine_platte_ohne_einwirkung(self):
         projekt = einfach()

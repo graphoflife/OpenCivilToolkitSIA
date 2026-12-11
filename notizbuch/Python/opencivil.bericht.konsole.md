@@ -1,5 +1,5 @@
 ---
-erzeugt: 298b3ce7fe9a
+erzeugt: bdb79ce093af
 art: modul
 tags: [modul]
 ---
@@ -9,9 +9,10 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Macht das Backend fuer sich allein bedienbar. Die LaTeX-Formeln werden roh
-ausgegeben – nicht gesetzt, sondern als Quelltext, damit man sie lesen,
-pruefen und direkt weiterverwenden kann.
+Macht das Backend fuer sich allein bedienbar. Die LaTeX-Formeln des Berichts
+werden roh ausgegeben – nicht gesetzt, sondern als Quelltext, damit man sie
+lesen, pruefen und direkt weiterverwenden kann. Nur die Zusammenfassung
+schreibt sie als lesbaren Text ([[opencivil.bericht.konsole#zusammenfassung|zusammenfassung]]).
 
 Der Bericht ist reine Darstellung: was darin steht und in welcher Folge,
 legt [[opencivil.bericht.gliederung#bericht|opencivil.bericht.gliederung.bericht]] fest – fuer die Konsole
@@ -44,19 +45,6 @@ def protokoll_zeilen(protokoll: Protokoll) -> List[str]
 
 Wandelt eine Mitschrift in Konsolenzeilen um.
 
-### _tabelle_zeilen
-
-```python
-def _tabelle_zeilen(block: TabellenBlock, einzug: int) -> List[str]
-```
-
-Setzt die Tabelle als Text – Spaltenbreiten nach dem laengsten Eintrag.
-
-Zahlen rechts, Text links, wenn die Tabelle es sagt (`ausrichtung` wie
-in LaTeX, `l`, `c` oder `r` je Spalte). Ohne Angabe alles rechts.
-Frueher galt immer rechts, auch wo die Tabelle `l` verlangte – im
-LaTeX-Dokument stand sie richtig, auf der Konsole nicht.
-
 ### _zelle
 
 ```python
@@ -65,13 +53,19 @@ def _zelle(zelle: Zelle) -> str
 
 Text wie er ist; eine Formel als Quelltext, wie ueberall auf der Konsole.
 
-### _wert_text
+### _tabelle_zeilen
 
 ```python
-def _wert_text(wert: Optional[Wert]) -> str
+def _tabelle_zeilen(block: TabellenBlock, einzug: int, als_text: Callable[[Zelle], str]=_zelle) -> List[str]
 ```
 
-Zahl und Einheit, ohne Formelzeichen – die Spalte sagt, was es ist.
+Setzt die Tabelle als Text – Spaltenbreiten nach dem laengsten Eintrag,
+jede Zelle, wie `als_text` sie schreibt.
+
+Zahlen rechts, Text links, wenn die Tabelle es sagt (`ausrichtung` wie
+in LaTeX, `l`, `c` oder `r` je Spalte). Ohne Angabe alles rechts.
+Frueher galt immer rechts, auch wo die Tabelle `l` verlangte – im
+LaTeX-Dokument stand sie richtig, auf der Konsole nicht.
 
 ### zusammenfassung
 
@@ -79,14 +73,40 @@ Zahl und Einheit, ohne Formelzeichen – die Spalte sagt, was es ist.
 def zusammenfassung(zusammenfassung: 'Zusammenfassung') -> str
 ```
 
-Je Platte eine Tabelle der Nachweise – die Zusammenfassung der
-Oberflaeche, fuer die Konsole.
+Je Bauteil seine Karten – die Zusammenfassung der Oberflaeche, fuer die
+Konsole: je Karte ihr Titel, darunter ihre Gleichungen und Tabellen und
+ihre Saetze, mit der Marke wie im Bericht.
 
-Welche Zeilen dastehen, entscheidet
-[[opencivil.bericht.zusammenfassung#zusammenfassen|opencivil.bericht.zusammenfassung.zusammenfassen]]; hier wird nur
-gesetzt. Je Platte eine eigene Tabelle, weil die Urteilsnamen die Platte
-nicht nennen – zwei Platten mit einer Kombination «Feld» stuenden sonst
-als zwei gleiche Zeilen da.
+Welche Karten dastehen, entscheidet
+[[opencivil.bericht.zusammenfassung#karten|opencivil.bericht.zusammenfassung.karten]]; hier wird nur gesetzt.
+Anders als im Bericht stehen die Formeln als lesbarer Text da: eine
+Zusammenfassung liest man auf einen Blick, auch in der App «Python». Bis
+2026-12-11 baute die Konsole ihre eigene Tabelle der Nachweise, mit einer
+Spalte fuer das Urteil, und liess alles andere weg.
+
+### _karte
+
+```python
+def _karte(karte: 'Karte') -> List[str]
+```
+
+Eine Karte: ihr Titel, eingerueckt darunter ihre Bloecke ohne Titel und ihre Saetze.
+
+### _klar
+
+```python
+def _klar(latex: str) -> str
+```
+
+Eine Formel als lesbarer Text ([[opencivil.core.klartext#klartext|klartext]]), sonst roh.
+
+### _klarzelle
+
+```python
+def _klarzelle(zelle: Zelle) -> str
+```
+
+Eine Zelle der Zusammenfassung: Text, wie er ist, eine Formel lesbar und in einer Zeile.
 
 ### als_text
 
@@ -115,11 +135,10 @@ Schreibt den Bericht auf die Konsole (oder einen anderen Datenstrom).
 
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.zusammenfassung]]
+- [[opencivil.core.klartext]]
 - [[opencivil.core.latex]]
-- [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
-- [[opencivil.core.wert]]
 - [[opencivil.projekt]]
 
 ## Gebraucht von

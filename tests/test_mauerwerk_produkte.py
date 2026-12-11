@@ -14,6 +14,7 @@ from opencivil.mauerwerk.produkte import STURZBRETTER, bretter, laenge
 from opencivil.projekt import Projekt
 from opencivil.projekt.mauerwerk import rechteck
 from opencivil.web import dienst
+from tests.karten import arten, block, saetze
 from tests.test_mauerwerk import WAND, oeffnung
 
 #: Ein Fenster mit vorfabriziertem Sturz, 1.2 m breit, die Brüstung 0.9 m hoch.
@@ -191,22 +192,23 @@ class TestDieListe(unittest.TestCase):
 
     def test_die_antwort_an_die_oberflaeche(self):
         p, w = self.projekt()
-        antwort = dienst.rechnen({"projekt": p.als_dict()})["produkte"][w.kennung]
-        tabelle = antwort["tabelle"]
+        karten = dienst.rechnen({"projekt": p.als_dict()})["zusammenfassungen"][w.kennung]
+        tabelle = block(karten, "produkte")
         self.assertEqual([z["text"] for z in tabelle["kopf"]],
                          ["Produkt", "Wo", "Masse", "Menge", "Gewicht", "Quelle"])
         self.assertEqual([z[0]["text"] for z in tabelle["zeilen"]],
                          ["Stahlton-Sturzbrett 175/65", "Murfor 5/100, feuerverzinkt",
                           "Anschlussanker AM, AB oder AS"])
         self.assertEqual(tabelle["zeilen"][0][4]["text"], "37 kg")
-        self.assertTrue(antwort["meldungen"][-1]["text"].startswith("Quellen: AGZ, "))
-        self.assertFalse(any(m["fehler"] for m in antwort["meldungen"]))
+        self.assertTrue(saetze(karten, "produkte")[-1].startswith("Quellen: AGZ, "))
+        self.assertEqual(saetze(karten, "produkte", "warnung"), [])
 
     def test_ohne_zeichnung_keine_liste(self):
         p = Projekt(name="Probe")
         p.mauerwerk("MK")
         w = p.wand("Wand")
-        self.assertNotIn(w.kennung, dienst.rechnen({"projekt": p.als_dict()})["produkte"])
+        karten = dienst.rechnen({"projekt": p.als_dict()})["zusammenfassungen"].get(w.kennung, [])
+        self.assertNotIn("produkte", arten(karten))
 
     def test_im_bericht(self):
         p, w = self.projekt()

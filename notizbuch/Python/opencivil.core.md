@@ -1,5 +1,5 @@
 ---
-erzeugt: e36119455c7b
+erzeugt: 20a99e4f6892
 art: modul
 tags: [modul]
 ---
@@ -21,6 +21,7 @@ Berechnung ihre Herleitung schreibt ([[opencivil.core.protokoll]],
 - [[opencivil.core.ebene]] – Punkte und Vielecke in der Ebene, ohne Einheit.
 - [[opencivil.core.einheiten]] – Dimensionen, Einheiten und Groessen.
 - [[opencivil.core.formelbaum]] – die Vorlage einer Formel als Rechenbaum.
+- [[opencivil.core.klartext]] – eine Formel als lesbarer Text, wo niemand Formeln setzt.
 - [[opencivil.core.kurzform]] – ein Nachweis in zwei, drei Formeln.
 - [[opencivil.core.latex]] – Bausteine fuer die LaTeX-Ausgabe von Berechnungen.
 - [[opencivil.core.nachweis]] – der Nachweis: Einwirkung gegen Widerstand, mit Urteil.

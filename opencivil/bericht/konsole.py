@@ -2,9 +2,10 @@
 opencivil/bericht/konsole.py -- Ausgabe einer Loesung auf der Konsole.
 
 VERANTWORTUNG:
-Macht das Backend fuer sich allein bedienbar. Die LaTeX-Formeln werden roh
-ausgegeben -- nicht gesetzt, sondern als Quelltext, damit man sie lesen,
-pruefen und direkt weiterverwenden kann.
+Macht das Backend fuer sich allein bedienbar. Die LaTeX-Formeln des Berichts
+werden roh ausgegeben -- nicht gesetzt, sondern als Quelltext, damit man sie
+lesen, pruefen und direkt weiterverwenden kann. Nur die Zusammenfassung
+schreibt sie als lesbaren Text (:func:`zusammenfassung`).
 
 Der Bericht ist reine Darstellung: was darin steht und in welcher Folge,
 legt :func:`opencivil.bericht.gliederung.bericht` fest -- fuer die Konsole
@@ -19,20 +20,19 @@ EIGENSTAENDIG NUTZBAR::
 from __future__ import annotations
 
 import shutil
-from typing import TYPE_CHECKING, Iterable, List, Optional, TextIO
+from typing import TYPE_CHECKING, Callable, Iterable, List, Optional, TextIO
 
 from opencivil.bericht.gliederung import bericht
+from opencivil.core.klartext import klartext
 from opencivil.core.protokoll import (
     GleichungBlock, HinweisArt, HinweisBlock, Protokoll, TabellenBlock, Tafel,
     TextBlock, TitelBlock, darstellen,
 )
 from opencivil.core.latex import Mathe, Zelle
-from opencivil.core.nachweis import Stand
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.wert import Wert
 
 if TYPE_CHECKING:
-    from opencivil.bericht.zusammenfassung import Zusammenfassung
+    from opencivil.bericht.zusammenfassung import Karte, Zusammenfassung
     from opencivil.projekt import Aufbau
 
 _BREITE = min(shutil.get_terminal_size((100, 24)).columns, 100)
@@ -98,8 +98,8 @@ def _tabelle(block: TabellenBlock) -> List[str]:
 _MARKE = {HinweisArt.INFO: "i", HinweisArt.WARNUNG: "!", HinweisArt.ANNAHME: "*"}
 
 
-def _hinweis(block: HinweisBlock) -> List[str]:
-    return _umbrechen(f"[{_MARKE[block.art]}] {block.art.beschriftung}: {block.text}", 0)
+def _hinweis(block: HinweisBlock, einzug: int = 0) -> List[str]:
+    return _umbrechen(f"[{_MARKE[block.art]}] {block.art.beschriftung}: {block.text}", einzug)
 
 
 #: Je Blockart, wie die Konsole sie setzt -- jede als Zeilen.
@@ -112,9 +112,16 @@ TAFEL: Tafel[List[str]] = {
 }
 
 
-def _tabelle_zeilen(block: TabellenBlock, einzug: int) -> List[str]:
+def _zelle(zelle: Zelle) -> str:
+    """Text wie er ist; eine Formel als Quelltext, wie ueberall auf der Konsole."""
+    return zelle.latex if isinstance(zelle, Mathe) else zelle
+
+
+def _tabelle_zeilen(block: TabellenBlock, einzug: int,
+                    als_text: Callable[[Zelle], str] = _zelle) -> List[str]:
     """
-    Setzt die Tabelle als Text -- Spaltenbreiten nach dem laengsten Eintrag.
+    Setzt die Tabelle als Text -- Spaltenbreiten nach dem laengsten Eintrag,
+    jede Zelle, wie ``als_text`` sie schreibt.
 
     Zahlen rechts, Text links, wenn die Tabelle es sagt (``ausrichtung`` wie
     in LaTeX, ``l``, ``c`` oder ``r`` je Spalte). Ohne Angabe alles rechts.
@@ -122,8 +129,8 @@ def _tabelle_zeilen(block: TabellenBlock, einzug: int) -> List[str]:
     LaTeX-Dokument stand sie richtig, auf der Konsole nicht.
     """
     setzen = {"l": str.ljust, "L": str.ljust, "c": str.center}
-    alle = [[_zelle(z) for z in block.kopf]] + [[_zelle(z) for z in zeile]
-                                                for zeile in block.zeilen]
+    alle = [[als_text(z) for z in block.kopf]] + [[als_text(z) for z in zeile]
+                                                  for zeile in block.zeilen]
     breiten = [max(len(z[i]) for z in alle) for i in range(len(block.kopf))]
     ausrichtung = (block.ausrichtung or "").ljust(len(breiten), "r")
     vorspann = " " * einzug
@@ -138,54 +145,30 @@ def _tabelle_zeilen(block: TabellenBlock, einzug: int) -> List[str]:
     return ausgabe
 
 
-def _zelle(zelle: Zelle) -> str:
-    """Text wie er ist; eine Formel als Quelltext, wie ueberall auf der Konsole."""
-    return zelle.latex if isinstance(zelle, Mathe) else zelle
-
-
 # ===========================================================================
 # Zusammenfassung
 # ===========================================================================
 
 
-def _wert_text(wert: Optional[Wert]) -> str:
-    """Zahl und Einheit, ohne Formelzeichen -- die Spalte sagt, was es ist."""
-    if wert is None:
-        return "–"
-    einheit = wert.einheit.beschriftung if wert.einheit.name not in ("", "-") else ""
-    return f"{wert.formatiert()} {einheit}".rstrip()
-
-
 def zusammenfassung(zusammenfassung: "Zusammenfassung") -> str:
     """
-    Je Platte eine Tabelle der Nachweise -- die Zusammenfassung der
-    Oberflaeche, fuer die Konsole.
+    Je Bauteil seine Karten -- die Zusammenfassung der Oberflaeche, fuer die
+    Konsole: je Karte ihr Titel, darunter ihre Gleichungen und Tabellen und
+    ihre Saetze, mit der Marke wie im Bericht.
 
-    Welche Zeilen dastehen, entscheidet
-    :func:`opencivil.bericht.zusammenfassung.zusammenfassen`; hier wird nur
-    gesetzt. Je Platte eine eigene Tabelle, weil die Urteilsnamen die Platte
-    nicht nennen -- zwei Platten mit einer Kombination «Feld» stuenden sonst
-    als zwei gleiche Zeilen da.
+    Welche Karten dastehen, entscheidet
+    :func:`opencivil.bericht.zusammenfassung.karten`; hier wird nur gesetzt.
+    Anders als im Bericht stehen die Formeln als lesbarer Text da: eine
+    Zusammenfassung liest man auf einen Blick, auch in der App «Python». Bis
+    2026-12-11 baute die Konsole ihre eigene Tabelle der Nachweise, mit einer
+    Spalte fuer das Urteil, und liess alles andere weg.
     """
     zeilen: List[str] = []
     for bauteil in zusammenfassung.bauteile:
-        zeilen += [bauteil.name, "-" * len(bauteil.name)]
-        if bauteil.zeilen:
-            tabelle = TabellenBlock(
-                kopf=["Nachweis", "Fall", "Widerstand", "Einwirkung", "α_eff", ""],
-                zeilen=[[z.nachweis, z.fall or "–",
-                         _wert_text(z.widerstand), _wert_text(z.einwirkung),
-                         z.urteil.gradtext(),
-                         "NICHT ERFÜLLT" if z.urteil.stand is Stand.VERFEHLT else z.urteil.stand.wort]
-                        for z in bauteil.zeilen],
-                ausrichtung="llrrrl")
-            zeilen += _tabelle_zeilen(tabelle, 2)
-        else:
-            zeilen.append("  Kein Nachweis geführt.")
-        if bauteil.stille:
-            zeilen += ["", "  Ausgeschaltet, geht aber nicht auf:"]
-            zeilen += [f"    {z.nachweis}{f' – {z.fall}' if z.fall else ''}: "
-                       f"α_eff = {z.urteil.gradtext()}" for z in bauteil.stille]
+        if bauteil.name:
+            zeilen += [bauteil.name, "=" * len(bauteil.name)]
+        for karte in bauteil.karten:
+            zeilen += _karte(karte)
         zeilen.append("")
 
     if zusammenfassung.gefuehrt:
@@ -193,6 +176,32 @@ def zusammenfassung(zusammenfassung: "Zusammenfassung") -> str:
     if zusammenfassung.warnungen:
         zeilen += ["", "Hinweise:"] + [f"  - {w}" for w in zusammenfassung.warnungen]
     return "\n".join(zeilen).rstrip() + "\n"
+
+
+def _karte(karte: "Karte") -> List[str]:
+    """Eine Karte: ihr Titel, eingerueckt darunter ihre Bloecke ohne Titel und ihre Saetze."""
+    zeilen = ["", karte.titel]
+    for block in karte.bloecke:
+        if isinstance(block, TabellenBlock):
+            zeilen += _tabelle_zeilen(block, 2, _klarzelle)
+        else:
+            zeilen += [f"  {zeile}" for zeile in _klar(block.latex).splitlines()]
+    for satz in karte.saetze:
+        block = satz.block()
+        zeilen += (_hinweis(block, 2) if isinstance(block, HinweisBlock)
+                   else _umbrechen(block.text, 2))
+    return zeilen
+
+
+def _klar(latex: str) -> str:
+    """Eine Formel als lesbarer Text (:func:`~opencivil.core.klartext.klartext`), sonst roh."""
+    text = klartext(latex)
+    return latex if text is None else text
+
+
+def _klarzelle(zelle: Zelle) -> str:
+    """Eine Zelle der Zusammenfassung: Text, wie er ist, eine Formel lesbar und in einer Zeile."""
+    return "   ".join(_klar(zelle.latex).splitlines()) if isinstance(zelle, Mathe) else zelle
 
 
 # ===========================================================================

@@ -15,6 +15,7 @@ from opencivil.core.protokoll import (
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.core.wert import WertDef
 from opencivil.material.beton import beton
+from tests.karten import arten, saetze
 
 
 def beispiel_loesung(vollstaendig: bool = True):
@@ -510,9 +511,10 @@ class TestKopierknoepfe(unittest.TestCase):
             self.assertIn(block["markdown"], self.dokument)
 
     def test_die_zusammenfassung_auch(self):
-        for teil in (self.zusammenfassung, self.zusammenfassung["angaben"],
-                     self.zusammenfassung["bewehrung"]):
-            self.assertIn(teil["markdown"], self.dokument)
+        bloecke = [b for karte in self.zusammenfassung for b in karte["bloecke"]]
+        self.assertEqual(len(bloecke), 4)   # Angaben, Bewehrung, Nachweise, Kennzahlen
+        for block in bloecke:
+            self.assertIn(block["markdown"], self.dokument)
 
 
 class TestBerichtWieBildschirm(unittest.TestCase):
@@ -540,41 +542,46 @@ class TestBerichtWieBildschirm(unittest.TestCase):
         cls.text = " ".join(als_text(cls.loesung, aufbau=cls.aufbau).split())
 
     def test_jedes_bauteil_hat_seinen_abschnitt(self):
-        # Eine Tabelle hat jedes Bauteil mit einem gefuehrten Nachweis, auch
-        # die zwei Platten dieses Tests. Rechnen alle seine Nachweise still,
-        # etwa an einer Wand ohne Lastfall, sagt sein Abschnitt nur, dass
-        # keiner gefuehrt ist; ein Bauteil ohne Nachweise, etwa ein Rahmen,
-        # hat keinen.
-        gefuehrt = self.loesung.gefuehrte_urteile
+        # Einen Abschnitt hat jedes Bauteil, das Nachweise fuehren kann, auch
+        # die zwei Platten dieses Tests. Fuehrt es keinen, etwa eine Wand
+        # ohne Lastfall, sagt sein Abschnitt das, wie die Seite; ein Bauteil,
+        # das keine fuehren kann, etwa ein Rahmen, hat keinen.
         self.assertEqual(sorted(self.web),
-                         sorted(b.kennung for b in self.aufbau.bauteile()
-                                if self.aufbau.urteile_von(b.kennung, gefuehrt)))
+                         sorted(b.kennung for b in self.aufbau.bauteile() if b.art.felder))
         self.assertLessEqual(self.neu, set(self.web))
         titel = {"platte": "Angaben zur Platte", "querschnittsanalyse": "Angaben zum Querschnitt",
                  "grundbruch": "Angaben zum Fundament", "setzung": "Angaben zum Fundament",
                  "pfahl": "Angaben zum Pfahl", "erdbeben": "Angaben zum Gebäude"}
         for bauteil in self.aufbau.bauteile():
             name = bauteil.name
-            if bauteil.kennung in self.web:
+            karten = self.web.get(bauteil.kennung)
+            if karten and arten(karten)[0] == "angaben":
                 self.assertIn(f"{name} {'-' * len(name)} {titel[bauteil.art.name]}", self.text)
-            elif bauteil.nachweise:
-                self.assertIn(f"{name} {'-' * len(name)} Kein Nachweis geführt.", self.text)
+            elif karten:
+                (satz,) = saetze(karten, "nachweise", "leer")
+                self.assertIn(f"{name} {'-' * len(name)} {satz}", self.text)
 
-    def test_die_zellen_der_tabelle_stehen_im_bericht(self):
-        for tabelle in self.web.values():
-            for zeile in tabelle["zeilen"]:
-                for zelle in zeile["zellen"]:
-                    self.assertIn(zelle.get("mathe", zelle.get("text")), self.text)
+    def test_jede_karte_steht_im_bericht(self):
+        """Ihre Gleichungen und Tabellen Zelle fuer Zelle, ihre Saetze wortgleich."""
+        def wie_im_text(text: str) -> str:
+            return " ".join(text.split())
 
-    def test_hinweise_und_stille_saetze_stehen_wortgleich_da(self):
-        saetze = [satz for tabelle in self.web.values()
-                  for satz in tabelle["hinweise"] + [s["text"] for s in tabelle["stille"]]]
-        self.assertTrue(any(t["hinweise"] for t in self.web.values()),
-                        "die Probe braucht einen Hinweis")
-        self.assertTrue(any(t["stille"] for t in self.web.values()),
-                        "und einen stillen Mangel")
-        for satz in saetze:
-            self.assertIn(satz, self.text)
+        for kennung, karten in self.web.items():
+            for karte in karten:
+                with self.subTest(bauteil=kennung, karte=karte["art"]):
+                    for block in karte["bloecke"]:
+                        if block["art"] == "gleichung":
+                            self.assertIn(wie_im_text(block["latex"]), self.text)
+                            continue
+                        for zeile in [block["kopf"], *block["zeilen"]]:
+                            for zelle in zeile:
+                                self.assertIn(wie_im_text(zelle.get("mathe", zelle.get("text"))),
+                                              self.text)
+                    for satz in karte["saetze"]:
+                        self.assertIn(wie_im_text(satz["text"]), self.text)
+        alle = {s["art"] for karten in self.web.values() for k in karten for s in k["saetze"]}
+        self.assertLessEqual({"hinweis", "still", "verfehlt"}, alle,
+                             "die Probe braucht einen Hinweis, einen stillen und einen verfehlten")
 
     def test_was_nicht_aufgeht_steht_mit_begruendung_darunter(self):
         """Auf Papier gibt es weder rote Zeilen noch Tooltips."""

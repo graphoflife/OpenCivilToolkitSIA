@@ -692,6 +692,37 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     fünf Stellen der Reihe nach unter allen Feldern; eine davon stand in
     `materialfelder.py`, eine in `stabilitaet.py`.
   - Der Bericht bleibt Zeichen für Zeichen gleich.
+- **4.1 Eine Zusammenfassung** (2026-12-11).
+  - Was je Bauteil in der Zusammenfassung steht, legt jetzt eine Stelle
+    fest: `karten()` in `bericht/zusammenfassung.py`, als Karten –
+    Angaben, Übersicht (Bewehrung, Faktoren, Schichten …), Nachweise,
+    Kennzahlen, Schubfluss, Produkte –, je mit ihrer Gleichung oder
+    Tabelle, dem Auge je Zeile und den Sätzen darunter. Bericht, Seite,
+    Zugang für Claude und Konsole setzen nur noch diese Karten.
+  - Vorher legte jede ihre eigenen:
+    - der Bericht aus sechs Funktionen;
+    - die Seite aus fünf Teilen der Antwort (`zusammenfassungen`,
+      `kennzahlen`, `schubfluesse`, `produkte`, `ohne_nachweis`);
+    - der Zugang für Claude nur die Tabelle der Nachweise;
+    - die Konsole eine eigene Tabelle mit einer Spalte «NICHT ERFÜLLT».
+  - Ein Leersatz für Bericht und Seite: «Kein Nachweis: noch keine
+    Schicht – …» mit dem Grund, sonst «Kein Nachweis geführt.». Vorher
+    sagte die Seite «Kein Nachweis gerechnet.», der Bericht den Grund
+    nie, und ein Bauteil, dem für jeden Nachweis etwas fehlt, fehlte im
+    Bericht ganz. Im Prüfprojekt stehen darum zwei Bauteile neu im
+    Bericht: die Setzung ohne Schicht und das Erdbeben ohne Querschnitt.
+  - Gehen nur ausgeschaltete Nachweise nicht auf, sagt die Karte «Kein
+    Nachweis geführt.» und darunter die ausgeschalteten. Vorher zeigte
+    die Seite eine leere Tabelle.
+  - Der Zugang für Claude zeigt jetzt je Bauteil alle Karten, auch
+    Kennzahlen, Schubfluss und Produkte, und welcher Nachweis nicht
+    erfüllt ist, mit Grund.
+  - Die Konsole (`ergebnis.zusammenfassung()`, `print(ergebnis)` in der
+    App «Python») zeigt dieselben Karten. Ihre Formeln schreibt
+    `core/klartext.py` lesbar: «M_Rd,x = 87.8 kNm» statt
+    `M_{Rd,x} = 87.8\,\mathrm{kNm}`. Kennt es einen Befehl nicht, bleibt
+    die Formel, wie sie ist; im Prüfprojekt kennt es alle 2045.
+  - Die Tests lesen die Karten über `tests/karten.py`.
 
 ---
 

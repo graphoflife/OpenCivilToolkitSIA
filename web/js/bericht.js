@@ -2,9 +2,10 @@
  * bericht.js -- Rechte Tafel: das Rechenergebnis.
  *
  * Drei Sichten auf dieselbe Lösung:
- *   Zusammenfassung  je Bauteil ein Panel mit Angaben, Bewehrung, der Tabelle
- *                    der Urteile und Erfüllungsgrade; das Auge je Zeile zeigt
- *                    genau diesen Nachweis
+ *   Zusammenfassung  je Bauteil ein Panel mit seinen Karten, wie der Kern
+ *                    sie legt: Angaben, Bewehrung, die Tabelle der Urteile
+ *                    und Erfüllungsgrade, Kennzahlen …; das Auge je Zeile
+ *                    zeigt genau diesen Nachweis
  *   Diagramme        oben eine Leiste mit einer Vorschau je Diagramm,
  *                    darunter das gewählte gross
  *   Herleitung       die Mitschrift des Rechenkerns, je Abschnitt ein Panel;
@@ -19,7 +20,7 @@
  * anderes als im Bericht.
  */
 
-import { bildDer, karte, meldungshinweise, panel, titelDer, unfertigHinweis } from './bausteine.js';
+import { bildDer, karte, panel, titelDer, unfertigHinweis } from './bausteine.js';
 import { el, ersetzen, leerzustand, svgEl } from './dom.js';
 import { setzen } from './mathe.js';
 import { formelnLeiste, werkzeugleiste } from './kopierleiste.js';
@@ -382,7 +383,7 @@ function bauteileDer(loesung, raum, arten = ARTEN) {
 const unfertigKarten = (unfertig) => [karte(null, [unfertigHinweis(unfertig)])];
 
 /**
- * Die Zusammenfassung: je Bauteil eine Tabelle, in der Reihenfolge von ARTEN
+ * Die Zusammenfassung: je Bauteil seine Karten, in der Reihenfolge von ARTEN
  * und des Projekts -- wie im Bericht.
  *
  * Welche Bauteile erscheinen, steuert der Schalter *Gesamt / Aktuelle Seite*.
@@ -408,101 +409,73 @@ function zusammenfassung(loesung, verfolgen) {
     lueckenPanel(luecken(loesung, raum))]);
   }
 
-  // Je Bauteil ein Panel, wie in den Eingaben: darin die Angaben, die
-  // Bewehrung, die Nachweise und die Kennzahlen je als Karte.
-  const tabellen = loesung.zusammenfassungen || {};
+  // Je Bauteil ein Panel, wie in den Eingaben: darin seine Karten, wie der
+  // Kern sie legt -- dieselben wie im Bericht.
+  const karten = loesung.zusammenfassungen || {};
   return stapel([
     ...bauteile.map(({ art, kennung, eintrag, unfertig }) => panel({
       schluessel: `bericht/zusammenfassung/${kennung}`,
       titel: `Zusammenfassung – ${(eintrag || unfertig).name}`,
     }, unfertig ? unfertigKarten(unfertig)
-      : art.nachweise ? nachweiskarten(kennung, tabellen[kennung], loesung, verfolgen)
+      : art.nachweise ? (karten[kennung] || []).map((k) => karteZeichnen(k, verfolgen))
         : appVon(art.art).uebersicht(kennung))),
     lueckenPanel(luecken(loesung, raum)),
   ]);
 }
 
-/** Die Karten eines Bauteils mit Nachweisen in der Zusammenfassung. */
-function nachweiskarten(kennung, tabelle, loesung, verfolgen) {
-  // Zeilen und LaTeX kommen fertig aus dem Kern. Sie hier ein zweites Mal
-  // zusammenzustellen hiesse, dieselbe Tabelle zweimal zu pflegen -- einmal
-  // fürs Auge, einmal für den Kopierknopf.
-  const kennzahlen = loesung.kennzahlen?.[kennung];
-  const schubfluss = loesung.schubfluesse?.[kennung];
-  const produkte = loesung.produkte?.[kennung];
-  return [
-    // Was das Bauteil ist und wie es bewehrt ist, steht über der Tabelle --
-    // als gewöhnliche Gleichung und gewöhnliche Tabelle, mit denselben
-    // Kopierknöpfen wie alles andere. Ihr Titel steht im Kopf der Karte.
-    tabelle?.angaben
-      ? karte(tabelle.angaben.titel, [gleichungBlock({ ...tabelle.angaben, titel: '' })],
-        { klasse: 'ist-links' })
-      : null,
-    tabelle?.bewehrung
-      ? karte(tabelle.bewehrung.titel, [tabellenBlock({ ...tabelle.bewehrung, titel: '' })])
-      : null,
-    karte('Nachweise', tabelle
-      ? [augenblock(tabelle, verfolgen, 'Spezifischen Nachweis zeigen'),
-      // Ein Widerstand von null erklärt sich nicht von selbst. Der Grund
-      // steht deshalb unter der Tabelle und nicht bloss im Tooltip, nach
-      // Grund gebündelt -- die Sätze kommen fertig aus dem Kern, derselbe
-      // Wortlaut wie im Bericht.
-      ...(tabelle.hinweise || []).map((text) => el('p.hinweis', { text })),
-      // Ausgeschaltete Nachweise: sie laufen mit, stehen aber nicht in
-      // der Tabelle und nicht in der Herleitung. Geht einer nicht auf,
-      // steht es hier -- leise, denn geführt wird er ja nicht.
-      ...(tabelle.stille || []).map((s) => el('p.stiller-hinweis', { text: s.text }))]
-      // Fehlt dem Bauteil etwas, sagt der Kern was (bis 2026-11-19 nur in der Herleitung).
-      : [el('div.leer', {
-        text: loesung.ohne_nachweis?.[kennung] ? `Kein Nachweis: ${loesung.ohne_nachweis[kennung]}.`
-          : 'Kein Nachweis gerechnet.',
-      })]),
-    // Die Kennzahlen wie die Nachweise: je Zeile ein Auge auf ihre
-    // Herleitung, darunter Word, TeX und MD (Benutzer, 2026-11-25).
-    kennzahlen
-      ? karte('Kennzahlen', [augenblock(kennzahlen, verfolgen, 'Herleitung dieses Werts zeigen')])
-      : null,
-    // Der Schubfluss je Schnitt und Fall ebenso (Benutzer, 2026-11-27);
-    // darunter, warum ein Schnitt nichts abtrennt oder ein Fall keinen hat.
-    schubfluss
-      ? karte('Schubfluss', [
-        schubfluss.zeilen ? augenblock(schubfluss, verfolgen, 'Herleitung dieses Werts zeigen') : null,
-        ...schubfluss.hinweise.map((text) => el('p.hinweis', { text })),
-      ].filter(Boolean))
-      : null,
-    // Die Stückliste, darunter, was zu ihr zu sagen ist: rot, was eine
-    // Regel des Herstellers verletzt, zuletzt die Quellen (Plan vom 2026-11-27).
-    produkte
-      ? karte('Produkte', [
-        produkte.tabelle ? tabellenBlock({ ...produkte.tabelle, titel: '' }) : null,
-        ...meldungshinweise(produkte.meldungen),
-      ].filter(Boolean))
-      : null,
-  ];
+/**
+ * Eine Karte der Zusammenfassung, wie der Kern sie legt
+ * (opencivil/bericht/zusammenfassung.py, `karten`): ihre Gleichung oder
+ * Tabelle, deren Titel im Kopf der Karte steht, darunter ihre Sätze. Zeilen,
+ * LaTeX und Markdown kommen fertig; sie hier ein zweites Mal
+ * zusammenzustellen hiesse, dieselbe Tabelle zweimal zu pflegen -- einmal
+ * fürs Auge, einmal für den Kopierknopf. Bis 2026-12-11 legte die Seite die
+ * Karten selbst, aus fünf Teilen der Antwort.
+ */
+function karteZeichnen(k, verfolgen) {
+  const bloecke = k.bloecke.map((b) => {
+    if (b.art === 'gleichung') return gleichungBlock({ ...b, titel: '' });
+    return k.augen.length ? augenblock(b, k, verfolgen) : tabellenBlock({ ...b, titel: '' });
+  });
+  return karte(k.titel, [...bloecke, ...k.saetze.map(satzZeichnen).filter(Boolean)], {
+    // Eine Gleichung über der Tabelle steht links, wie eine Zeile Text.
+    klasse: k.bloecke.some((b) => b.art === 'gleichung') ? 'ist-links' : '',
+  });
+}
+
+/**
+ * Je Art eines Satzes unter einer Karte (`Satzart` im Kern), wie er
+ * dasteht. Ein nicht erfüllter Nachweis fehlt: seine Zeile ist rot und trägt
+ * die Begründung im Tooltip -- auf Papier gibt es beides nicht, darum sagt
+ * der Kern ihn dort als Satz. Ein ausgeschalteter, der nicht aufgeht, steht
+ * leise da, denn geführt wird er ja nicht.
+ */
+const SAETZE = {
+  hinweis: (text) => el('p.hinweis', { text }),
+  warnung: (text) => el('p.hinweis.hinweis-warnung', { text }),
+  verfehlt: () => null,
+  still: (text) => el('p.stiller-hinweis', { text }),
+  leer: (text) => el('div.leer', { text }),
+};
+
+function satzZeichnen({ text, art }) {
+  if (!(art in SAETZE)) throw new Error(`bericht.js: unbekannte Art eines Satzes «${art}».`);
+  return SAETZE[art](text);
 }
 
 /**
  * Eine Tabelle mit einem Auge je Zeile und den Kopierknöpfen darunter: die
- * Nachweise eines Bauteils und seine Kennzahlen. Zeilen, LaTeX und Markdown
- * kommen fertig aus dem Kern. Sie hier ein zweites Mal zusammenzustellen
- * hiesse, dieselbe Tabelle zweimal zu pflegen -- einmal fürs Auge, einmal
- * für den Kopierknopf.
+ * Nachweise eines Bauteils, seine Kennzahlen, sein Schubfluss.
  */
-function augenblock(tabelle, verfolgen, augenTitel) {
+function augenblock(tabelle, k, verfolgen) {
   return el('div.tabelle-block', {}, [
-    el('div.tabelle-huelle', {}, [augentabelle(tabelle, verfolgen, augenTitel)]),
-    werkzeugleiste({
-      latex: tabelle.latex,
-      markdown: tabelle.markdown,
-      kopf: tabelle.kopf,
-      zeilen: tabelle.zeilen.map((z) => z.zellen),
-    }),
+    el('div.tabelle-huelle', {}, [augentabelle(tabelle, k, verfolgen)]),
+    werkzeugleiste(tabelle),
   ]);
 }
 
 /**
- * Die Tabelle der Nachweise oder der Kennzahlen: keine Zelle mit mehr als
- * zwei Zeilen.
+ * Die Tabelle einer Karte mit Augen: keine Zelle mit mehr als zwei Zeilen.
  *
  * Widerstand und Einwirkung stehen übereinander in einer Zelle -- welche
  * Spalten das sind, sagt der Kern (`stapel_spalten`); der Bericht und der
@@ -511,20 +484,20 @@ function augenblock(tabelle, verfolgen, augenTitel) {
  * Tabelle ist darum nie schmaler als dieser Inhalt; ist die Tafel schmaler,
  * rollt die Hülle.
  *
- * Zuletzt je Zeile ein Auge: genau dieser Nachweis oder dieser Wert in der
- * Herleitung. Nur eine Zeile mit Urteil (`erfuellt`) bekommt die Farbe von
- * erfüllt oder nicht, grau, wenn er sich nicht führen liess (`offen`); eine
- * Kennzahl hat keines.
+ * Zuletzt je Zeile ein Auge (`augen`, eines je Zeile): genau dieser
+ * Nachweis oder dieser Wert in der Herleitung. Nur eine Zeile mit Urteil
+ * bekommt die Farbe ihres Stands, grau, wenn er sich nicht führen liess;
+ * eine Kennzahl hat keinen.
  */
-function augentabelle(tabelle, verfolgen, augenTitel) {
-  const [oben, unten] = tabelle.stapel_spalten || [];
+function augentabelle(tabelle, k, verfolgen) {
+  const [oben, unten] = k.stapel_spalten;
   const zelle = (inhalte, art, i) => {
     // Links oder rechts sagt der Kern -- dieselbe Ausrichtung, die auch das
     // LaTeX bekommt.
     const rechts = spaltenausrichtung(tabelle.ausrichtung, i) !== 'left';
     // Welche Spalte der Erfüllungsgrad ist, sagt der Kern. Sie trägt das
     // Urteil allein.
-    const istGrad = art === 'td' && i === tabelle.grad_spalte;
+    const istGrad = art === 'td' && i === k.grad_spalte;
     const knoten = el(art, {
       class: [rechts ? 'zahl' : 'links', istGrad ? 'grad' : ''].filter(Boolean).join(' '),
     });
@@ -536,20 +509,27 @@ function augentabelle(tabelle, verfolgen, augenTitel) {
     return [zelle(i === oben ? [inhalt, zellen[unten]] : [inhalt], art, i)];
   });
 
-  const auge = (zeile) => el('td.auge-zelle', {}, [el('button.auge', {
-    title: augenTitel,
-    'aria-label': `${augenTitel}: ${zeile.bezeichnung}`,
-    class: zustand.verfolgung?.ziel === zeile.ziel ? 'ist-an' : '',
-    on: { click: () => verfolgen(zeile.ziel, zeile.bezeichnung) },
-  }, [augenbild()])]);
+  const auge = (a) => {
+    // Ein Urteil zeigt genau seinen Nachweis, eine Kennzahl die Herleitung ihres Werts.
+    const titel = a.stand ? 'Spezifischen Nachweis zeigen' : 'Herleitung dieses Werts zeigen';
+    return el('td.auge-zelle', {}, [el('button.auge', {
+      title: titel,
+      'aria-label': `${titel}: ${a.bezeichnung}`,
+      class: zustand.verfolgung?.ziel === a.ziel ? 'ist-an' : '',
+      on: { click: () => verfolgen(a.ziel, a.bezeichnung) },
+    }, [augenbild()])]);
+  };
 
   return el('table.augen-tabelle', {}, [
     el('thead', {}, [el('tr', {}, [...reihe(tabelle.kopf, 'th'), el('th')])]),
-    el('tbody', {}, tabelle.zeilen.map((zeile) => el('tr', {
-      // Die Farbe nach dem Stand des Urteils -- eine Zeile ohne Urteil hat keinen.
-      class: zeile.stand ? `ist-${zeile.stand}` : '',
-      title: zeile.begruendung || zeile.erklaerung || '',
-    }, [...reihe(zeile.zellen, 'td'), zeile.ziel ? auge(zeile) : el('td')]))),
+    el('tbody', {}, tabelle.zeilen.map((zellen, n) => {
+      const a = k.augen[n];
+      return el('tr', {
+        // Die Farbe nach dem Stand des Urteils -- eine Zeile ohne Urteil hat keinen.
+        class: a.stand ? `ist-${a.stand}` : '',
+        title: a.erklaerung,
+      }, [...reihe(zellen, 'td'), a.ziel ? auge(a) : el('td')]);
+    })),
   ]);
 }
 

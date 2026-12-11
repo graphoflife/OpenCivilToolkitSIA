@@ -7,6 +7,7 @@ from opencivil.nachweis import mindestbewehrung, rissgroessen, zustand2
 from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.projekt import Projekt
 from opencivil.web import dienst
+from tests.karten import zeilen
 
 
 def projekt_mit(**abweichungen) -> Projekt:
@@ -202,7 +203,7 @@ class TestInDerZusammenfassung(unittest.TestCase):
     def test_einwirkung_und_widerstand_sind_kraefte(self):
         projekt = projekt_mit()
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
-        zeile = next(z for z in antwort.daten["zusammenfassungen"]["q1"]["zeilen"]
+        zeile = next(z for z in zeilen(antwort.daten["zusammenfassungen"]["q1"])
                      if z["zellen"][0] == {"text": "Risse: Zwängung Normalkraft"})
         self.assertIn("N_{Riss}", zeile["zellen"][3]["mathe"])
         self.assertIn("N_{s,adm", zeile["zellen"][2]["mathe"])

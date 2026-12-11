@@ -360,6 +360,18 @@ class TestWerkzeuge(unittest.TestCase):
         self.assertIn("## Platte 'Sandbox' (q1)", rechnung)
         self.assertNotIn("Platte 1", rechnung)
 
+    def test_jede_karte_wie_auf_der_seite(self):
+        """
+        Die Angaben, die Bewehrung, die Nachweise mit den Saetzen darunter
+        und die Kennzahlen, wie Seite und Bericht sie zeigen -- bis 2026-12-11
+        nur die Tabelle der Nachweise.
+        """
+        rechnung = self.gut("rechnen", eintrag="Platte 1")
+        for stueck in ("**Angaben zur Platte**", "**Bewehrung von oben nach unten**",
+                       "| Nachweis | Bezeichnung |", "- Sprödes Versagen unter Zug – 2. Lage: ",
+                       "**Kennzahlen**", "| Bewehrungsmass | $\\mu_s$ |"):
+            self.assertIn(stueck, rechnung)
+
     def test_herleitung_und_bericht_auch_als_datei(self):
         self.assertIn("Platte 1", self.gut("herleitung", eintrag="Platte 1"))
         ziel = self.ordner / "bericht.tex"

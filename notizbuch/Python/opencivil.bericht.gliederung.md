@@ -1,5 +1,5 @@
 ---
-erzeugt: b3ef13cd371e
+erzeugt: 004b0579dff2
 art: modul
 tags: [modul]
 ---
@@ -69,27 +69,17 @@ vorkommt.
 ### _nachweise
 
 ```python
-def _nachweise(p: Protokoll, zusammenfassung: Zusammenfassung, aufbau: Optional['Aufbau'], loesung: Loesung) -> None
+def _nachweise(p: Protokoll, zusammenfassung: Zusammenfassung) -> None
 ```
 
-Je Platte dasselbe wie auf dem Bildschirm: Angaben, Bewehrung,
-Nachweistabelle, darunter Hinweise und stille Maengel, zuletzt, was auch
-ohne Lastfall dasteht ([[opencivil.bericht.gliederung#_darunter|_darunter]]).
-
-Eines kommt dazu. Auf dem Bildschirm ist ein nicht erfuellter Nachweis
-rot hinterlegt und traegt seine Begruendung im Tooltip – auf Papier
-gibt es beides nicht. Darum steht jeder unter der Tabelle mit seiner
-Begruendung, sofern ihn nicht schon ein gebuendelter Hinweis erklaert.
-
-### _darunter
-
-```python
-def _darunter(aufbau: 'Aufbau', kennung: str, loesung: Loesung) -> List[Block]
-```
-
-Was unter den Nachweisen eines Bauteils steht, auch ohne Lastfall: die
-Kennzahlen, der Schubfluss mit seinen Saetzen und die Produkte mit ihren
-– als Warnung, was eine Regel des Herstellers verletzt.
+Je Bauteil seine Karten, wie auf dem Bildschirm
+([[opencivil.bericht.zusammenfassung#karten|karten]]): ihre Gleichungen und
+Tabellen mit ihrem eigenen Titel, darunter ihre Saetze. Einer steht nicht
+auf dem Bildschirm: dort ist ein nicht erfuellter Nachweis rot hinterlegt
+und traegt seine Begruendung im Tooltip – auf Papier gibt es beides
+nicht ([[opencivil.bericht.zusammenfassung#Satzart|VERFEHLT]]).
+Sagt keine Karte mehr, als dass es keinen Nachweis gibt, und faellt beim
+Aufbau nichts auf, gibt es den Abschnitt nicht.
 
 ### _ohne_aussage
 
@@ -113,7 +103,6 @@ steht unter seiner Tabelle.
 - [[opencivil.bericht.formelsammlung]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.core.latex]]
-- [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
 - [[opencivil.core.wert]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 0dccee83cc21
+erzeugt: 06767acc5b68
 art: modul
 tags: [modul]
 ---
@@ -149,55 +149,20 @@ def warnungen(aufbau: Aufbau) -> List[dict]
 Die Hinweise des Aufbaus, je mit dem Namensraum seines Eintrags: die
 Oberflaeche grenzt ihn ein wie alles andere ([[opencivil.projekt.aufbau.kern#Warnung|Warnung]]).
 
-### kennzahltabellen
-
-```python
-def kennzahltabellen(aufbau: Aufbau, loesung: Loesung) -> dict
-```
-
-Je Bauteil mit Kennzahlen ihre Tabelle – dieselbe wie im Bericht
-([[opencivil.bericht.zusammenfassung#kennzahlentabelle|kennzahlentabelle]]), mit LaTeX
-und Markdown fuer die Kopierknoepfe. Je Zeile dazu ihr Wert als Ziel des
-Auges, wie bei den Nachweisen, und ihre Erklaerung als Tooltip
-(Benutzer, 2026-11-25). Auch ohne Lastfall, darum nicht in der
-Zusammenfassung, die es nur mit Urteilen gibt. Welche Kennzahlen ein
-Bauteil hat, sagt es selbst; die meisten haben keine.
-
-### schubflusstabellen
-
-```python
-def schubflusstabellen(aufbau: Aufbau, loesung: Loesung) -> dict
-```
-
-Je Querschnittsanalyse mit Schnitt und Fall des Schubflusses ihre
-Tabelle – dieselbe wie im Bericht
-([[opencivil.bericht.zusammenfassung#schubfluss|schubfluss]]), je Zeile mit dem
-Schubfluss als Ziel des Auges – und die Saetze darunter. Trennt kein
-Schnitt etwas ab, gibt es nur die Saetze.
-
-### produkttabellen
-
-```python
-def produkttabellen(aufbau: Aufbau, loesung: Loesung) -> dict
-```
-
-Je Bauteil mit Produkten ihre Stueckliste – dieselbe wie im Bericht
-([[opencivil.bericht.zusammenfassung#produkte|produkte]]) – und die
-Meldungen darunter. Geht keine Zeile auf, gibt es nur die Meldungen.
-
 ### zusammenfassungen
 
 ```python
 def zusammenfassungen(loesung: Loesung, aufbau: Aufbau) -> dict
 ```
 
-Je Platte die Nachweistabelle – Zeilen **und** ihr LaTeX.
-
-Was darin steht, darueber und darunter, baut
-[[opencivil.bericht.zusammenfassung]] – dieselben Stuecke, die auch
-im Bericht stehen. Hier werden sie nur abgebildet; die Oberflaeche faerbt
-ein, was `stand` sagt, und haengt die Begruendung als Tooltip an die
-Zeile.
+Je Bauteil seine Karten, dieselben wie im Bericht
+([[opencivil.bericht.zusammenfassung#karten|karten]]): Gleichungen und
+Tabellen wie in der Herleitung, mit LaTeX und Markdown fuer die
+Kopierknoepfe, je Tabellenzeile ihr Auge, darunter die Saetze. Die
+Oberflaeche faerbt eine Zeile nach dem Stand ihres Urteils und haengt
+die Erklaerung als Tooltip an. Bis 2026-12-11 kamen die Nachweise, die
+Kennzahlen, der Schubfluss, die Produkte und der Grund, warum es keinen
+Nachweis gibt, je fuer sich, und die Seite legte daraus ihre Karten.
 
 ### zuordnung
 

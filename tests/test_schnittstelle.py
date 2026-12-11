@@ -6,6 +6,7 @@ import unittest
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.projekt import GebrauchsfallEintrag, Projekt
 from opencivil.web import api, dienst
+from tests.karten import block, grad, karte, saetze, zeilen
 
 
 class TestUrteilsraum(unittest.TestCase):
@@ -124,22 +125,26 @@ class TestStilleNachweise(unittest.TestCase):
             lage.zulage.durchmesser = 0.0
         return projekt
 
-    def antwort(self, projekt: Projekt) -> dict:
+    def antwort(self, projekt: Projekt) -> list:
         return dienst.bearbeite(
             "rechnen", {"projekt": projekt.als_dict()}
         ).daten["zusammenfassungen"]["q1"]
 
+    @staticmethod
+    def stille(karten: list, nachweis: str) -> list:
+        """Die Saetze ueber still verfehlte ``nachweis`` -- genau diesen, mit seiner Lage."""
+        return [s for s in saetze(karten, "nachweise", "still") if s.startswith(f"{nachweis} – ")]
+
     def test_der_hinweis_steht_unter_der_tabelle(self):
-        tabelle = self.antwort(self.platte())
+        karten = self.antwort(self.platte())
         # Genau dieser Nachweis: das spröde Versagen unter Zug ist ein anderer.
-        stille = [h for h in tabelle["stille"] if h["nachweis"] == "Sprödes Versagen"]
-        self.assertTrue(stille, tabelle["stille"])
+        stille = self.stille(karten, "Sprödes Versagen")
+        self.assertTrue(stille, saetze(karten))
         self.assertEqual(len(stille), 1)          # eine Zeile, nicht zwei
-        self.assertLess(float(stille[0]["grad"]), 1.0)
+        self.assertLess(grad(stille[0]), 1.0)
 
     def test_und_nicht_in_der_tabelle(self):
-        tabelle = self.antwort(self.platte())
-        arten = {z["zellen"][0]["text"] for z in tabelle["zeilen"]}
+        arten = {z["zellen"][0]["text"] for z in zeilen(self.antwort(self.platte()))}
         self.assertNotIn("Sprödes Versagen", arten)
 
     def test_und_nicht_in_der_herleitung(self):
@@ -154,9 +159,9 @@ class TestStilleNachweise(unittest.TestCase):
     def test_eingeschaltet_wechselt_er_die_seite(self):
         projekt = self.platte()
         projekt.querschnitt("q1").sproede = True
-        tabelle = self.antwort(projekt)
-        self.assertFalse([h for h in tabelle["stille"] if h["nachweis"] == "Sprödes Versagen"])
-        arten = {z["zellen"][0]["text"] for z in tabelle["zeilen"]}
+        karten = self.antwort(projekt)
+        self.assertFalse(self.stille(karten, "Sprödes Versagen"))
+        arten = {z["zellen"][0]["text"] for z in zeilen(karten)}
         self.assertIn("Sprödes Versagen", arten)
 
     def test_was_aufgeht_meldet_sich_nicht(self):
@@ -164,12 +169,11 @@ class TestStilleNachweise(unittest.TestCase):
         Ein Hinweis zu jedem stillen Nachweis wäre bloss Rauschen -- gemeldet
         wird nur, was nicht aufgeht.
         """
-        tabelle = self.antwort(Projekt.beispiel())
+        stille = saetze(self.antwort(Projekt.beispiel()), "nachweise", "still")
         # Die Duktilität geht im Beispiel auf, sie steht also nirgends.
-        self.assertFalse([h for h in tabelle["stille"]
-                          if h["nachweis"].startswith("Duktilität")])
-        for hinweis in tabelle["stille"]:
-            self.assertLess(float(hinweis["grad"]), 1.0, hinweis)
+        self.assertFalse([s for s in stille if s.startswith("Duktilität")])
+        for satz in stille:
+            self.assertLess(grad(satz), 1.0, satz)
 
     def test_der_grad_spricht_die_sprache_seines_empfaengers(self):
         """
@@ -197,12 +201,11 @@ class TestStilleNachweise(unittest.TestCase):
         «nicht erfüllt (α_eff = 1.00)» widerspricht sich selbst. Die zweite
         Stelle rundet 0.997 auf eins -- dann kommt eine dritte dazu.
         """
-        tabelle = self.antwort(Projekt.beispiel())
-        knapp = [h for h in tabelle["stille"]
-                 if h["nachweis"].startswith("Risse: Zwängung Normalkraft")]
-        self.assertTrue(knapp, tabelle["stille"])
-        for hinweis in knapp:
-            self.assertEqual(hinweis["grad"], "0.996")
+        karten = self.antwort(Projekt.beispiel())
+        knapp = self.stille(karten, "Risse: Zwängung Normalkraft")
+        self.assertTrue(knapp, saetze(karten))
+        for satz in knapp:
+            self.assertIn("(α_eff = 0.996)", satz)
 
 
 class TestApiAbbildung(unittest.TestCase):
@@ -418,7 +421,8 @@ class TestAngabengruppen(unittest.TestCase):
         und die beiden liefen auseinander.
         """
         antwort = dienst.bearbeite("rechnen", {"projekt": Projekt.beispiel().als_dict()})
-        tabelle = antwort.daten["zusammenfassungen"]["q1"]
+        karten = antwort.daten["zusammenfassungen"]["q1"]
+        tabelle = block(karten, "nachweise")
 
         # Fuenf Spalten: Nachweis, Bezeichnung, Widerstand, Einwirkung,
         # Erfuellungsgrad. Eine Spalte "Urteil" gab es einmal; sie stand neben
@@ -427,14 +431,14 @@ class TestAngabengruppen(unittest.TestCase):
         # 3 x M-N in x, die Verformung und die konstruktiven Regeln, diese
         # als eine Zeile, ihr ungünstigster Fall -- die uebrigen Nachweise
         # rechnen still mit und stehen darum nicht in der Tabelle.
-        self.assertEqual(len(tabelle["zeilen"]), 5)
-        for zeile in tabelle["zeilen"]:
+        self.assertEqual(len(zeilen(karten)), 5)
+        for zeile in zeilen(karten):
             self.assertEqual(len(zeile["zellen"]), len(tabelle["kopf"]))
-            self.assertIn("stand", zeile)
+            self.assertEqual(zeile["stand"], "erfuellt")
         self.assertTrue(tabelle["latex"].startswith(r"\begin{tabular}"))
         # Welche Spalte eingefaerbt wird, sagt der Kern -- die Oberflaeche
         # soll es nicht aus der Kopfzeile erraten muessen.
-        self.assertEqual(tabelle["kopf"][tabelle["grad_spalte"]],
+        self.assertEqual(tabelle["kopf"][karte(karten, "nachweise")["grad_spalte"]],
                          {"mathe": r"\alpha_{eff}"})
 
     def test_jede_zeile_traegt_ihr_ziel(self):
@@ -444,7 +448,7 @@ class TestAngabengruppen(unittest.TestCase):
         """
         projekt = Projekt.beispiel().als_dict()
         voll = dienst.bearbeite("rechnen", {"projekt": projekt}).daten
-        for zeile in voll["zusammenfassungen"]["q1"]["zeilen"]:
+        for zeile in zeilen(voll["zusammenfassungen"]["q1"]):
             ziel = zeile["ziel"]
             with self.subTest(ziel=ziel):
                 teil = dienst.bearbeite(
@@ -463,8 +467,8 @@ class TestAngabengruppen(unittest.TestCase):
         """
         antwort = dienst.bearbeite(
             "rechnen", {"projekt": Projekt.beispiel().als_dict()})
-        zeilen = antwort.daten["zusammenfassungen"]["q1"]["zeilen"]
-        paare = [(z["zellen"][0]["text"], z["zellen"][1]["text"]) for z in zeilen]
+        paare = [(z["zellen"][0]["text"], z["zellen"][1]["text"])
+                 for z in zeilen(antwort.daten["zusammenfassungen"]["q1"])]
         self.assertIn(("Biegung und Normalkraft", "Feld"), paare)
 
     def test_der_querkraftwiderstand_ist_gross_geschrieben(self):
@@ -472,8 +476,7 @@ class TestAngabengruppen(unittest.TestCase):
         for k in projekt.querschnitt("q1").kombinationen:
             k.V_Ed = 80.0
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
-        zeilen = antwort.daten["zusammenfassungen"]["q1"]["zeilen"]
-        quer = [z for z in zeilen
+        quer = [z for z in zeilen(antwort.daten["zusammenfassungen"]["q1"])
                 if z["zellen"][0]["text"].startswith("Querkraft")]
         self.assertTrue(quer)
         for zeile in quer:
@@ -491,17 +494,18 @@ class TestAngabengruppen(unittest.TestCase):
         """
         antwort = dienst.bearbeite(
             "rechnen", {"projekt": Projekt.beispiel().als_dict()})
-        tabelle = antwort.daten["zusammenfassungen"]["q1"]
+        karten = antwort.daten["zusammenfassungen"]["q1"]
+        angaben = block(karten, "angaben")["latex"]
 
-        self.assertIn("C30/37", tabelle["angaben"]["latex"])
+        self.assertIn("C30/37", angaben)
         # Der Betonstahl steht einmal hier, nicht in jeder Lage (Benutzer, 2026-11-25).
-        self.assertIn("Betonstahl B500B", tabelle["angaben"]["latex"])
-        self.assertIn("h = 300", tabelle["angaben"]["latex"])
-        self.assertIn("b_x = 1000", tabelle["angaben"]["latex"])
+        self.assertIn("Betonstahl B500B", angaben)
+        self.assertIn("h = 300", angaben)
+        self.assertIn("b_x = 1000", angaben)
         # b_y steht nur da, wenn es von b_x abweicht.
-        self.assertNotIn("b_y", tabelle["angaben"]["latex"])
+        self.assertNotIn("b_y", angaben)
 
-        bewehrung = tabelle["bewehrung"]
+        bewehrung = block(karten, "uebersicht")
         self.assertTrue(bewehrung["latex"].startswith(r"\begin{tabular}"))
         erste = [z[0]["text"] for z in bewehrung["zeilen"]]
         # Wie man die Platte im Schnitt sieht: von oben nach unten, also
@@ -527,15 +531,15 @@ class TestAngabengruppen(unittest.TestCase):
         lage.grund.durchmesser = 0.0
         lage.zulage.durchmesser = 0.0
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
-        zeilen = antwort.daten["zusammenfassungen"]["q1"]["bewehrung"]["zeilen"]
-        zweite = next(z for z in zeilen if z[0] == {"text": "2. Lage"})
+        lagen = block(antwort.daten["zusammenfassungen"]["q1"], "uebersicht")["zeilen"]
+        zweite = next(z for z in lagen if z[0] == {"text": "2. Lage"})
         self.assertEqual(zweite[2], {"text": "–"})
         self.assertEqual(zweite[3], {"text": "–"})
 
     def test_die_zahlen_der_tabelle_haben_feste_stellen(self):
         """In einer Spalte steht immer dieselbe Grösse, also auch dieselbe Genauigkeit."""
         antwort = dienst.bearbeite("rechnen", {"projekt": Projekt.beispiel().als_dict()})
-        erste = antwort.daten["zusammenfassungen"]["q1"]["zeilen"][0]["zellen"]
+        erste = zeilen(antwort.daten["zusammenfassungen"]["q1"])[0]["zellen"]
         self.assertIn("100.0", erste[3]["mathe"])  # M_Ed, eine Nachkommastelle
         self.assertRegex(erste[4]["mathe"], r"^\d+\.\d{2}$")  # alpha, zwei
 
@@ -555,8 +559,7 @@ class TestAngabengruppen(unittest.TestCase):
         q.sproede = True
         q.zwaengung_biegung = True
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
-        namen = [z["zellen"][0]["text"]
-                 for z in antwort.daten["zusammenfassungen"]["q1"]["zeilen"]]
+        namen = [z["zellen"][0]["text"] for z in zeilen(antwort.daten["zusammenfassungen"]["q1"])]
         self.assertTrue(namen)
         self.assertEqual(sorted(namen), ["Konstruktive Regeln", "Risse: Zwängung Biegung",
                                          "Sprödes Versagen"])
@@ -566,8 +569,7 @@ class TestAngabengruppen(unittest.TestCase):
         projekt.querschnitt("q1").ohne_lastfaelle()
         projekt.querschnitt("q1").duktilitaet = True
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
-        namen = [z["zellen"][0]["text"]
-                 for z in antwort.daten["zusammenfassungen"]["q1"]["zeilen"]]
+        namen = [z["zellen"][0]["text"] for z in zeilen(antwort.daten["zusammenfassungen"]["q1"])]
         # Eine Zeile: die ungünstigere der beiden x-Lagen. Dazu die
         # konstruktiven Regeln, die nach keiner Einwirkung fragen.
         self.assertEqual(namen, ["Duktilität", "Konstruktive Regeln"])
@@ -617,8 +619,7 @@ class TestQuerkraftbewehrungInDerAusgabe(unittest.TestCase):
 
     def test_die_buegel_stehen_in_der_bewehrungsuebersicht(self):
         antwort = dienst.bearbeite("rechnen", {"projekt": self.projekt()})
-        zeilen = antwort.daten["zusammenfassungen"]["q1"]["bewehrung"]["zeilen"]
-        letzte = zeilen[-1]
+        letzte = block(antwort.daten["zusammenfassungen"]["q1"], "uebersicht")["zeilen"][-1]
         self.assertEqual(letzte[0], {"text": "Querkraftbewehrung"})
         # Kurzform wie bei den Lagen: Durchmesser und die beiden Teilungen.
         self.assertEqual(letzte[2], {"mathe": r"\varnothing 10@200@200"})
@@ -632,7 +633,7 @@ class TestQuerkraftbewehrungInDerAusgabe(unittest.TestCase):
         """h - z der Stabachse; Grund und Zulage verschieden hoch: beide."""
         antwort = dienst.bearbeite(
             "rechnen", {"projekt": Projekt.beispiel().als_dict()})
-        tabelle = antwort.daten["zusammenfassungen"]["q1"]["bewehrung"]
+        tabelle = block(antwort.daten["zusammenfassungen"]["q1"], "uebersicht")
         self.assertEqual(tabelle["kopf"][-1], {"text": "Höhe ab UK [mm]"})
         hoehen = {z[0]["text"]: z[-1] for z in tabelle["zeilen"]}
         self.assertEqual(hoehen, {
@@ -647,14 +648,14 @@ class TestQuerkraftbewehrungInDerAusgabe(unittest.TestCase):
     def test_eine_stabzahl_in_y_steht_als_stueckzahl_da(self):
         antwort = dienst.bearbeite(
             "rechnen", {"projekt": self.projekt(art_y="anzahl", anzahl_y=5.0)})
-        letzte = antwort.daten["zusammenfassungen"]["q1"]["bewehrung"]["zeilen"][-1]
+        letzte = block(antwort.daten["zusammenfassungen"]["q1"], "uebersicht")["zeilen"][-1]
         self.assertEqual(letzte[2], {"mathe": r"\varnothing 10@200@5\,\text{Stk}"})
 
     def test_ohne_buegel_steht_dort_nichts(self):
         antwort = dienst.bearbeite(
             "rechnen", {"projekt": Projekt.beispiel().als_dict()})
         erste = [z[0]["text"] for z
-                 in antwort.daten["zusammenfassungen"]["q1"]["bewehrung"]["zeilen"]]
+                 in block(antwort.daten["zusammenfassungen"]["q1"], "uebersicht")["zeilen"]]
         self.assertNotIn("Querkraftbewehrung", erste)
 
     def test_mit_buegeln_tritt_das_neigungsdiagramm_an_die_stelle_der_m_v_kurve(self):
@@ -722,9 +723,10 @@ class TestQuerkraftbewehrungInDerAusgabe(unittest.TestCase):
         """Sonst stünde unter jeder Tabelle eine Wand aus Begründungen."""
         antwort = dienst.bearbeite(
             "rechnen", {"projekt": Projekt.beispiel().als_dict()})
-        zeilen = antwort.daten["zusammenfassungen"]["q1"]["zeilen"]
-        self.assertTrue(zeilen)
-        self.assertFalse([z for z in zeilen if z["stand"] == "erfuellt" and z["hinweis"]])
+        karten = antwort.daten["zusammenfassungen"]["q1"]
+        # Im Beispiel ist jeder erfuellt, also steht kein Hinweis darunter.
+        self.assertEqual({z["stand"] for z in zeilen(karten)}, {"erfuellt"})
+        self.assertEqual(saetze(karten, "nachweise", "hinweis"), [])
 
 
 class TestOhneBewehrungInX(unittest.TestCase):
@@ -748,21 +750,28 @@ class TestOhneBewehrungInX(unittest.TestCase):
             q.kombinationen[0].V_Ed = 120.0
         return projekt
 
-    def zeilen(self, projekt: Projekt):
+    def karten(self, projekt: Projekt) -> list:
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
         self.assertEqual(antwort.status, 200)
-        return antwort.daten["zusammenfassungen"]["q1"]["zeilen"]
+        return antwort.daten["zusammenfassungen"]["q1"]
+
+    def zeilen(self, projekt: Projekt):
+        return zeilen(self.karten(projekt))
 
     def test_der_nachweis_steht_da_und_ist_nicht_gefuehrt(self):
         """Grau mit Strich statt rot mit 0.00 (Benutzer, 2026-11-27): es fehlt die Bewehrung."""
-        zeilen = [z for z in self.zeilen(self.projekt())
-                  if "Rd,x" in z["zellen"][2]["mathe"]]
-        self.assertEqual(len(zeilen), 3)          # drei Kombinationen
-        for zeile in zeilen:
+        karten = self.karten(self.projekt())
+        ohne = [z for z in zeilen(karten) if "Rd,x" in z["zellen"][2]["mathe"]]
+        self.assertEqual(len(ohne), 3)          # drei Kombinationen
+        for zeile in ohne:
             self.assertEqual(zeile["stand"], "offen")
             self.assertEqual(zeile["zellen"][4], {"text": "–"})
             self.assertIn("0.0", zeile["zellen"][2]["mathe"])    # M_Rd = 0
-            self.assertIn("Keine Bewehrung in x-Richtung", zeile["hinweis"])
+        # Der Grund einmal darunter, mit allen dreien davor -- nicht dreimal.
+        (grund,) = [s for s in saetze(karten, "nachweise", "hinweis")
+                    if "Keine Bewehrung in x-Richtung" in s]
+        for zeile in ohne:
+            self.assertIn(zeile["bezeichnung"], grund)
 
     def test_die_einwirkung_steht_trotzdem_da(self):
         """Ohne sie bliebe unklar, wogegen der Widerstand null nicht reicht."""
@@ -794,7 +803,7 @@ class TestOhneBewehrungInX(unittest.TestCase):
         """Sie stehen im Querschnitt und zählen zum Bewehrungsgehalt."""
         projekt = self.projekt()
         antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()})
-        bewehrung = antwort.daten["zusammenfassungen"]["q1"]["bewehrung"]
+        bewehrung = block(antwort.daten["zusammenfassungen"]["q1"], "uebersicht")
         self.assertIn("12@150", bewehrung["latex"])
 
 

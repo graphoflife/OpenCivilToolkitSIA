@@ -6299,7 +6299,6 @@
         "bericht",
         "_abschnitt",
         "_nachweise",
-        "_darunter",
         "_ohne_aussage"
       ]
     },
@@ -6311,10 +6310,12 @@
       "stichworte": [
         "_umbrechen",
         "protokoll_zeilen",
-        "_tabelle_zeilen",
         "_zelle",
-        "_wert_text",
+        "_tabelle_zeilen",
         "zusammenfassung",
+        "_karte",
+        "_klar",
+        "_klarzelle",
         "als_text",
         "drucke"
       ]
@@ -6360,10 +6361,20 @@
         "Zeile",
         "Zeile.aus",
         "Zeile.bezeichnung",
+        "Satzart",
+        "Satz",
+        "Satz.block",
+        "Auge",
+        "Karte",
+        "Karte.leer",
         "Bauteil",
         "Bauteil.leer",
         "Zusammenfassung",
         "zusammenfassen",
+        "karten",
+        "leersatz",
+        "_nachweiskarte",
+        "_darunter",
         "_groesse",
         "_grad",
         "nachweistabelle",
@@ -7039,6 +7050,21 @@
         "numerisch",
         "_produkt_setzen",
         "_faktor"
+      ]
+    },
+    {
+      "name": "opencivil.core.klartext",
+      "pfad": "Python/opencivil.core.klartext.md",
+      "art": "modul",
+      "kurz": "eine Formel als lesbarer Text, wo niemand Formeln setzt.",
+      "stichworte": [
+        "_Unbekannt",
+        "klartext",
+        "_gruppe",
+        "_argument",
+        "_befehl",
+        "_klammer",
+        "_hoch"
       ]
     },
     {
@@ -9666,6 +9692,7 @@
         "angepasst",
         "eintraege",
         "rechnung",
+        "_bauteil",
         "_stand",
         "_je_eintrag"
       ]
@@ -14595,9 +14622,6 @@
         "kurzform_liste",
         "loesung_dict",
         "warnungen",
-        "kennzahltabellen",
-        "schubflusstabellen",
-        "produkttabellen",
         "zusammenfassungen",
         "zuordnung",
         "_werte",
