@@ -432,7 +432,7 @@ class TestHerleitungZeigtAufDieSeite(unittest.TestCase):
     """Der Link «Formel» an einer Gleichung der Herleitung fuehrt zu einer Seite."""
 
     def test_jede_formelseite_gibt_es(self):
-        from opencivil.web.api import protokoll_liste
+        from opencivil.web.loesungsdaten import protokoll_liste
 
         def gehen(bloecke):
             for b in bloecke:

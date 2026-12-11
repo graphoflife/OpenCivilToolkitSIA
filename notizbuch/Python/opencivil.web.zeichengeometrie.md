@@ -1,5 +1,5 @@
 ---
-erzeugt: 7b40a2057f98
+erzeugt: 006efff91e76
 art: modul
 tags: [modul]
 ---
@@ -19,7 +19,7 @@ Gerechnet wird nur Geometrie – und die Spannkraft, aus derselben
 Herleitung wie im Bericht.
 Schnell genug fuer jede Aenderung.
 
-Bis 2026-11-26 stand das in [[opencivil.web.api]]; mit den Spanngliedern
+Bis 2026-11-26 stand das in `web/api.py`; mit den Spanngliedern
 waere die Datei ueber tausend Zeilen gewachsen.
 
 

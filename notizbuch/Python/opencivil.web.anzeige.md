@@ -1,5 +1,5 @@
 ---
-erzeugt: d6b0008185a2
+erzeugt: 96d5c0dc53c8
 art: modul
 tags: [modul]
 ---
@@ -150,7 +150,6 @@ Text, ein Strich, wo keiner gilt; `titel` in Worten, wer wie ausging,
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
@@ -158,6 +157,7 @@ Text, ein Strich, wo keiner gilt; `titel` in Worten, wer wie ausging,
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.grundbruchdaten]]
+- [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.setzungsdaten]]

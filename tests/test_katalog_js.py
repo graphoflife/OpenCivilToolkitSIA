@@ -15,7 +15,7 @@ import re
 import unittest
 from pathlib import Path
 
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 
 WURZEL = Path(__file__).resolve().parents[1]
 

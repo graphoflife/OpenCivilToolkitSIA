@@ -1,5 +1,5 @@
 ---
-erzeugt: f707f7268bb8
+erzeugt: 89d0f5512ecb
 art: modul
 tags: [modul]
 ---
@@ -206,4 +206,4 @@ Fuer den Bericht: je Thema ein Titel, die Erklaerungen, dann die Formeln.
 
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.notizbuch.formelseiten]]
-- [[opencivil.web.api]]
+- [[opencivil.web.loesungsdaten]]

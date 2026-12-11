@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ad44b183c42
+erzeugt: eb6994cef210
 art: modul
 tags: [modul]
 ---
@@ -431,4 +431,4 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.mappe]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]

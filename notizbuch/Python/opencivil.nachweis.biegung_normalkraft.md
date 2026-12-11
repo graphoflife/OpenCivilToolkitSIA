@@ -1,5 +1,5 @@
 ---
-erzeugt: 2f9f89a67e6f
+erzeugt: 549c15f2e0bf
 art: modul
 tags: [modul]
 ---
@@ -457,7 +457,7 @@ Ein SI-Wert in der Einheit seiner Achse, mit Einheitenzeichen.
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 

@@ -24,7 +24,7 @@ from opencivil.projekt.qa_elemente import (
 from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.projekt.stabilitaet import QAStabilitaetEintrag
 from opencivil.querschnitt.geometrie import Linienart
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten
 from tests.unfertig import meldung
 
 
@@ -397,7 +397,7 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
 
     def test_auch_jede_neue_zeile(self):
         """Jede Vorlage ist ein gültiger Eintrag -- der Leser lässt sie, wie sie ist."""
-        zeilen = api.katalog()["vorlagen"]
+        zeilen = katalogdaten.katalog()["vorlagen"]
         for art, cls in (("kombination", KombinationEintrag), ("knick", KnickEintrag),
                          ("gebrauchsfall", GebrauchsfallEintrag),
                          ("spannungsfall", SpannungsfallEintrag)):
@@ -421,7 +421,7 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
                 self.assertEqual(cls.aus_dict(roh).als_dict(), roh)
 
     def test_der_katalog_traegt_sie(self):
-        vorlage = api.katalog()["neu"]["querschnitte"]
+        vorlage = katalogdaten.katalog()["neu"]["querschnitte"]
         self.assertEqual(vorlage["h"], 300.0)
         # Alle vier: die y-Lagen liegen aussen und kosten x seine statische
         # Höhe -- sie leer zu lassen hiesse, mit einer Höhe zu rechnen, die es
@@ -440,7 +440,7 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
         Platte und des gezeichneten Querschnitts. Bis dahin standen 30 kNm,
         ein Knickfall unter Druck und w = 2 mm da.
         """
-        zeilen = api.katalog()["vorlagen"]
+        zeilen = katalogdaten.katalog()["vorlagen"]
         for art in ("kombination", "gebrauchsfall", "knick", "verformungsfall", "spannungsfall",
                     "qalastfall", "qagebrauchsfall", "qaknick", "qaspannungsfall",
                     "qastabilitaet"):
@@ -450,7 +450,7 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
                 self.assertEqual(set(einwirkungen.values()), {0.0})
 
     def test_ihre_nachweise_sind_ausgeschaltet(self):
-        vorlage = api.katalog()["neu"]["querschnitte"]
+        vorlage = katalogdaten.katalog()["neu"]["querschnitte"]
         for feld in ("duktilitaet", "sproede", "zwaengung_biegung", "zwaengung"):
             with self.subTest(feld=feld):
                 self.assertIs(vorlage[feld], False)
@@ -463,7 +463,7 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
         """
         from opencivil.projekt import QuerschnittEintrag
 
-        vorlage = api.katalog()["neu"]["querschnitte"]
+        vorlage = katalogdaten.katalog()["neu"]["querschnitte"]
         leer = QuerschnittEintrag(kennung="x", name="x", beton="b").als_dict()
         for feld in ("duktilitaet", "sproede", "zwaengung_biegung", "zwaengung",
                      "haeufig", "quasistaendig", "automatik_modus",
@@ -474,7 +474,7 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
 
     def test_sie_laesst_sich_ohne_nacharbeit_rechnen(self):
         """Was die Oberfläche einfügt, muss der Kern auch wieder annehmen."""
-        vorlage = dict(api.katalog()["neu"]["querschnitte"])
+        vorlage = dict(katalogdaten.katalog()["neu"]["querschnitte"])
         vorlage.update(kennung="q9", name="Platte 9", beton="b1", stahl="s1")
 
         d = Projekt.beispiel().als_dict()
@@ -912,7 +912,7 @@ class TestMindestbewehrungsEingaben(unittest.TestCase):
         self.assertIn("'mittel' gibt es als 'rissanforderung' nicht", str(fehler.exception))
 
     def test_der_katalog_kennt_die_drei_stufen(self):
-        stufen = api.katalog()["rissanforderungen"]
+        stufen = katalogdaten.katalog()["rissanforderungen"]
         self.assertEqual([s["wert"] for s in stufen],
                          ["normal", "erhoeht", "hoch"])
         self.assertEqual([s["beschriftung"] for s in stufen],

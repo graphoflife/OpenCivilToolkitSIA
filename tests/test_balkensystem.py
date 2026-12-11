@@ -14,7 +14,7 @@ from opencivil.projekt import (
 )
 from opencivil.projekt.aufbau.balkensystem import modell_von
 from opencivil.projekt.mappe import projekt_aus_datei
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten
 from tests.traeger import traeger
 from tests.unfertig import meldung
 
@@ -277,7 +277,7 @@ class TestAchsenVomKern(unittest.TestCase):
         Läuft eine neue Linie, wie der Katalog sagt, liegt ihre Faser unten
         -- steht sie senkrecht, links (Benutzer, 2026-10-24).
         """
-        rechts, unten = api.katalog()["balkensystem"]["laufrichtungen"]
+        rechts, unten = katalogdaten.katalog()["balkensystem"]["laufrichtungen"]
         achsen = self.achsen(((0, 0), tuple(rechts)), ((0, 0), tuple(unten)))
         self.assertEqual(achsen["L1"]["z"], [0.0, -1.0])
         self.assertEqual(achsen["L2"]["z"], [-1.0, 0.0])
@@ -292,7 +292,7 @@ class TestKnotenlastartenVomKern(unittest.TestCase):
     """
 
     def test_wie_dieselbe_last_auf_einem_stab(self):
-        k = api.katalog()
+        k = katalogdaten.katalog()
         for art in ("balkensystem", "balkensystem3d"):
             with self.subTest(art=art):
                 stab = {x["wert"]: x for x in k[art]["lastarten"]}

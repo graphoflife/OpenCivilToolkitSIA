@@ -1,5 +1,5 @@
 ---
-erzeugt: 2eadaeaeef02
+erzeugt: 17152ae41de5
 art: modul
 tags: [modul]
 ---
@@ -609,6 +609,6 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 - [[opencivil.verbund.querschnitt]]
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.verbund.widerstand]]
-- [[opencivil.web.api]]
 - [[opencivil.web.diagrammdaten]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichengeometrie]]

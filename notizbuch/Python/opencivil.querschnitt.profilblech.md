@@ -1,5 +1,5 @@
 ---
-erzeugt: 337a4207c298
+erzeugt: 3a2ed28a7276
 art: modul
 tags: [modul]
 ---
@@ -292,6 +292,6 @@ Das Blech einer Decke mit dieser Form, aus dem Baustoff `stahl`.
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.blechdecken]]
-- [[opencivil.web.api]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichengeometrie]]

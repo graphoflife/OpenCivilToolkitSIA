@@ -26,7 +26,7 @@ from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Projekt
 from opencivil.projekt.aufbau.boeschung import OHNE_KREIS
 from opencivil.projekt.beispiele_boeschung import boeschungen
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten
 from opencivil.web.boeschungsdaten import BOGENSTUECKE
 
 BISHOP, FELLENIUS = Lamellenverfahren.BISHOP, Lamellenverfahren.FELLENIUS
@@ -377,7 +377,7 @@ class TestDieZeichnung(unittest.TestCase):
                          ("keine Einwirkung", "ohne", "Keine Einwirkung → kein Nachweis."))
 
     def test_der_katalog(self):
-        k = api.katalog()
+        k = katalogdaten.katalog()
         self.assertEqual([v["wert"] for v in k["boeschung"]["verfahren"]], ["bishop", "fellenius"])
         nachweis, erdbeben = k["vorgaben"]["boeschung"]
         # Der unendlich lange Hang hat keine Lasten: γ_Q und ψ_2 nur gezeichnet.

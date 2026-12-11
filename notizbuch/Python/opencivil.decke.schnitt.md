@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c8994ad3aae
+erzeugt: e6f0fb83ea44
 art: modul
 tags: [modul]
 ---
@@ -214,5 +214,5 @@ Mitte am nächsten ist.
 - [[opencivil.decke.fem.auswertung]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.decke]]
-- [[opencivil.web.api]]
 - [[opencivil.web.deckendaten]]
+- [[opencivil.web.katalogdaten]]

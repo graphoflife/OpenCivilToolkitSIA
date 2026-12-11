@@ -9,7 +9,7 @@ steht (Hinweise, still verfehlte), und was auch ohne Lastfall dasteht
 (Kennzahlen, Schubfluss, Produkte). Als Bloecke und Saetze, nicht als
 Aussehen: dieselben Karten setzen der Bericht
 (:func:`opencivil.bericht.gliederung.bericht`), die Oberflaeche
-(:func:`opencivil.web.api.zusammenfassungen`), der Zugang fuer Claude
+(:func:`opencivil.web.loesungsdaten.zusammenfassungen`), der Zugang fuer Claude
 (:func:`opencivil.mcp.ausgabe.rechnung`) und die Konsole
 (:func:`opencivil.bericht.konsole.zusammenfassung`), jede auf ihre Art.
 

@@ -13,7 +13,7 @@ import unittest
 from opencivil.projekt import Projekt, ProjektFehler
 from opencivil.projekt.projekt import APPLISTEN, SANDBOX
 from opencivil.projekt.staebe import Querschnittsart
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten
 
 
 def mit_sandboxen(projekt=None):
@@ -266,7 +266,7 @@ class TestKatalog(unittest.TestCase):
     """Die Oberfläche legt Neues nach dem Katalog an -- mit denselben ersten Materialien."""
 
     def test_die_ersten_materialien(self):
-        erste = api.katalog()["erste_materialien"]
+        erste = katalogdaten.katalog()["erste_materialien"]
         self.assertEqual(set(erste), set(APPLISTEN))
         self.assertEqual(erste["querschnitte"], {"beton": "beton", "stahl": "betonstahl"})
         self.assertEqual(erste["balkensysteme"], {"stabmaterialien/0/stoff": "beton"})

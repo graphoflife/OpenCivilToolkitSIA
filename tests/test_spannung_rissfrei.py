@@ -40,7 +40,7 @@ from opencivil import spannungsanalyse as sa
 from opencivil.core.protokoll import GleichungBlock, Protokoll, TextBlock, TitelBlock
 from opencivil.projekt import Projekt, QuerschnittsanalyseEintrag
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 
 RECHTECK = [[0, 0], [200, 0], [200, 400], [0, 400]]
 BLECH = [[50, 100], [150, 100], [150, 300], [50, 300]]

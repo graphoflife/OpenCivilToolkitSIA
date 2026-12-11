@@ -1,5 +1,5 @@
 ---
-erzeugt: f19639c9d9ec
+erzeugt: 6f14fcd1dc47
 art: modul
 tags: [modul]
 ---
@@ -505,8 +505,8 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 - [[opencivil.boeschung.erdbeben]]
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.erdbeben]]
-- [[opencivil.web.api]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 

@@ -18,7 +18,7 @@ from opencivil.geotechnik.grundbruch import gleitkoerper
 from opencivil.projekt import GrundbruchEintrag, Projekt, ProjektFehler
 from opencivil.projekt.lesen import inhalt_pruefen
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from tests.karten import block, saetze
 from tests.unfertig import meldung
 

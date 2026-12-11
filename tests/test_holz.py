@@ -17,7 +17,7 @@ from opencivil.material.holz import HOLZSORTEN, STAUCHBARKEIT, Holzart, holz
 from opencivil.querschnitt.werkstoffgesetz import Holzgesetz, HolzPlastisch
 from opencivil.stabwerk.rechnung import RAUMKENNWERTE
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from tests.traeger import traeger
 
 MPA = 1e6

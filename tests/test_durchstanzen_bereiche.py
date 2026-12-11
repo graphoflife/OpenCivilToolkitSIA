@@ -18,7 +18,7 @@ import unittest
 from opencivil.durchstanzen.bereiche import Dicken, Plattenbereich, Seite
 from opencivil.projekt import Projekt
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from opencivil.web.durchstanzdaten import situation
 from tests.test_durchstanzen import F_YD, E_S, MIT, TAU_CD, projekt, rechnen, texte
 from tests.test_durchstanzen_kennzahl import kennzahl

@@ -10,7 +10,7 @@ import unittest
 
 from opencivil.projekt import Projekt, ProjektFehler
 from opencivil.projekt.projekt import APPLISTEN, SANDBOX, kopie_name, naechster_name
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten
 
 
 def mit_sandboxen():
@@ -31,7 +31,7 @@ class TestNamen(unittest.TestCase):
 
     def test_jede_app_hat_einen_stamm_und_der_katalog_nennt_ihn(self):
         """Auch das Projekt: «+» der Projektreihe gibt «Projekt 2»."""
-        staemme = api.katalog()["staemme"]
+        staemme = katalogdaten.katalog()["staemme"]
         self.assertEqual(set(staemme), {*APPLISTEN, "projekte"})
         self.assertTrue(all(staemme.values()))
         self.assertEqual((staemme["querschnitte"], staemme["projekte"]), ("Platte", "Projekt"))

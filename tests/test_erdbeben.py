@@ -26,7 +26,7 @@ from opencivil.erdbeben.kragarm import beitraege, momente, querkraefte
 from opencivil.projekt import ErdbebenEintrag, Projekt, ProjektFehler, QuerschnittsanalyseEintrag
 from opencivil.querschnitt import geometrie as geo
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
 

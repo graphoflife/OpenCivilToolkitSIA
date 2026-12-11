@@ -1,5 +1,5 @@
 ---
-erzeugt: f420c12bab80
+erzeugt: 8bdbe8d836af
 art: modul
 tags: [modul]
 ---
@@ -186,6 +186,6 @@ Structure heisst.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

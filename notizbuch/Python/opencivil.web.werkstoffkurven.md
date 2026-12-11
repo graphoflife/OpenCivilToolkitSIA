@@ -1,5 +1,5 @@
 ---
-erzeugt: b14bed0a7ead
+erzeugt: ee0e55d02da0
 art: modul
 tags: [modul]
 ---
@@ -135,4 +135,4 @@ bis zur Grenzstauchung nach Vorgabe.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
+- [[opencivil.web.loesungsdaten]]

@@ -247,7 +247,7 @@ class TestDienst(unittest.TestCase):
         """Ihr Faden soll schnell bereit sein: der Umschlag kommt aus einem leichten Modul."""
         geladen = subprocess.run(
             [sys.executable, "-c", "import sys, opencivil.konsole.dienst; "
-                                   "print('opencivil.web.api' in sys.modules)"],
+                                   "print('opencivil.web.loesungsdaten' in sys.modules)"],
             capture_output=True, text=True, check=True).stdout.strip()
         self.assertEqual(geladen, "False")
 

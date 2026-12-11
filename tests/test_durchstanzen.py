@@ -31,7 +31,7 @@ from opencivil.durchstanzen.systeme import Durchstanzsystem
 from opencivil.querschnitt.geometrie import abstand_strecke_polygon
 from opencivil.projekt import DurchstanzEintrag, Projekt, ProjektFehler
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from opencivil.web.durchstanzdaten import situation
 from tests.unfertig import meldung
 

@@ -27,7 +27,7 @@ from opencivil.boeschung.verfahren import Lamellenverfahren, Teilfaktoren, siche
 from opencivil.projekt import Projekt
 from opencivil.projekt.aufbau.boeschung import NUR_AUSSCHLUESSE
 from opencivil.projekt.meldung import ProjektFehler
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten
 from opencivil.web.boeschungsdaten import SKALA
 
 BISHOP = Lamellenverfahren.BISHOP
@@ -448,7 +448,7 @@ class TestDieZeichnung(unittest.TestCase):
         self.assertEqual([k["name"] for k in u["koerper"]], ["G1"])
 
     def test_der_katalog(self):
-        k = api.katalog()
+        k = katalogdaten.katalog()
         self.assertEqual(k["boeschung"]["vorsilben"]["raster"], "R")
         v = k["vorlagen"]["suchraster"]
         self.assertEqual((v["n_x"], v["n_y"], v["r_min"], v["r_max"], v["n_r"], v["t_min"], v["suchen"],

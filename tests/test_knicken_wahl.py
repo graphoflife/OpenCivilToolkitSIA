@@ -20,7 +20,7 @@ from opencivil.projekt import (
 from opencivil.nachweis.knicken import KRIECHEN
 from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.web import diagrammdaten, dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 
 STUETZE = KnickEintrag("Stütze", N_Ed=-800.0, M_Ed_1=20.0, laenge=4.0, knicklaenge=4.0)
 

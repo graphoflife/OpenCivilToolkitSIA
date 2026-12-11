@@ -14612,30 +14612,6 @@
       ]
     },
     {
-      "name": "opencivil.web.api",
-      "pfad": "Python/opencivil.web.api.md",
-      "art": "modul",
-      "kurz": "Uebersetzung der Rechenergebnisse nach JSON.",
-      "stichworte": [
-        "_satztitel",
-        "_vorlage",
-        "_neues_projekt",
-        "_vorgaben",
-        "katalog",
-        "obergrenzen",
-        "_erzeugnis_dict",
-        "wert_dict",
-        "protokoll_liste",
-        "kurzform_liste",
-        "loesung_dict",
-        "warnungen",
-        "zusammenfassungen",
-        "zuordnung",
-        "_werte",
-        "_systemzuordnung"
-      ]
-    },
-    {
       "name": "opencivil.web.balkendaten",
       "pfad": "Python/opencivil.web.balkendaten.md",
       "art": "modul",
@@ -14881,6 +14857,38 @@
       "stichworte": [
         "situation",
         "_legende"
+      ]
+    },
+    {
+      "name": "opencivil.web.katalogdaten",
+      "pfad": "Python/opencivil.web.katalogdaten.md",
+      "art": "modul",
+      "kurz": "was fest steht, fuer die Masken der Oberflaeche.",
+      "stichworte": [
+        "_satztitel",
+        "_vorlage",
+        "_neues_projekt",
+        "_vorgaben",
+        "katalog",
+        "_erzeugnis_dict"
+      ]
+    },
+    {
+      "name": "opencivil.web.loesungsdaten",
+      "pfad": "Python/opencivil.web.loesungsdaten.md",
+      "art": "modul",
+      "kurz": "eine Loesung als JSON, fuer die Oberflaeche.",
+      "stichworte": [
+        "wert_dict",
+        "protokoll_liste",
+        "kurzform_liste",
+        "loesung_dict",
+        "obergrenzen",
+        "warnungen",
+        "zusammenfassungen",
+        "zuordnung",
+        "_werte",
+        "_systemzuordnung"
       ]
     },
     {

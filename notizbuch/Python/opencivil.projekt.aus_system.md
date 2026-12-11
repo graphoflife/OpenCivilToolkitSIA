@@ -1,5 +1,5 @@
 ---
-erzeugt: c49cf7d4d9d2
+erzeugt: 9c9633d01ba4
 art: modul
 tags: [modul]
 ---
@@ -75,4 +75,4 @@ Das System, dessen Schnittgroessen die Analyse liest – oder keines.
 
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.querschnittsanalyse]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]

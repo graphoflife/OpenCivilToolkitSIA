@@ -1,5 +1,5 @@
 ---
-erzeugt: f888743b437d
+erzeugt: 351ba3a26191
 art: modul
 tags: [modul]
 ---
@@ -463,7 +463,6 @@ def abschliessen(self) -> Loesung
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.spannungsanalyse.analysen]]
-- [[opencivil.web.api]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
@@ -472,6 +471,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.grundbruchdaten]]
+- [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.setzungsdaten]]

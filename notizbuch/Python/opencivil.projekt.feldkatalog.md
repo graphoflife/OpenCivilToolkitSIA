@@ -1,5 +1,5 @@
 ---
-erzeugt: f6af411bcdad
+erzeugt: 5f9ae9076604
 art: modul
 tags: [modul]
 ---
@@ -152,5 +152,5 @@ Felder, Listen, Zuordnungen und Optionale. Bis 2026-12-11 gab es dazu in
 - [[opencivil.mcp.ausgabe]]
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.projekt.mappe]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.systemkatalog]]

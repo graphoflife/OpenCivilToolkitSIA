@@ -1,5 +1,5 @@
 ---
-erzeugt: b7ac1a58d20a
+erzeugt: fe20d9224fee
 art: modul
 tags: [modul]
 ---
@@ -415,5 +415,5 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.systemkatalog]]

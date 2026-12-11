@@ -13,7 +13,7 @@ import unittest
 from opencivil.bericht.formelsammlung import formelsammlung, vollstaendig
 from opencivil.core.protokoll import GleichungBlock, TextBlock
 from opencivil.projekt import Projekt
-from opencivil.web import api
+from opencivil.web import loesungsdaten
 
 
 class TestFormelsammlung(unittest.TestCase):
@@ -108,7 +108,7 @@ class TestFormelsammlung(unittest.TestCase):
         erklaerungen = {b.text for b in self.loesung.protokoll.alle_bloecke()
                         if isinstance(b, TextBlock) and b.erklaerung}
         self.assertTrue(erklaerungen)
-        herleitung = {b.get("text") for b in api.protokoll_liste(self.loesung.protokoll)}
+        herleitung = {b.get("text") for b in loesungsdaten.protokoll_liste(self.loesung.protokoll)}
         gesammelt = {b.text for t in formelsammlung(self.loesung.protokoll)
                      for b in t.erklaerungen}
         self.assertFalse(erklaerungen & herleitung)

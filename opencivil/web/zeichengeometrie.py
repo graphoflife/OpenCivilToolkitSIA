@@ -12,7 +12,7 @@ Gerechnet wird nur Geometrie -- und die Spannkraft, aus derselben
 Herleitung wie im Bericht.
 Schnell genug fuer jede Aenderung.
 
-Bis 2026-11-26 stand das in :mod:`opencivil.web.api`; mit den Spanngliedern
+Bis 2026-11-26 stand das in ``web/api.py``; mit den Spanngliedern
 waere die Datei ueber tausend Zeilen gewachsen.
 
 EINHEITEN:

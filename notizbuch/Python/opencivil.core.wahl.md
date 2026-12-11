@@ -1,5 +1,5 @@
 ---
-erzeugt: 98dec22ed7c3
+erzeugt: f334a71e69ae
 art: modul
 tags: [modul]
 ---
@@ -110,9 +110,9 @@ an drei Orten stand dafür eine eigene Funktion.
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]
-- [[opencivil.web.api]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.systemkatalog]]

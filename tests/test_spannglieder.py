@@ -55,7 +55,7 @@ from opencivil.querschnitt.spannglieder import (
     guenstig, lotrecht, vorspannung,
 )
 from opencivil.querschnitt.werkstoffgesetz import Spannstahlgesetz
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten
 from tests import unfertig
 from tests.frueher import alt_oeffnen
 
@@ -127,7 +127,7 @@ class TestRegeln(unittest.TestCase):
         p.querschnittsanalysen[0].spannglieder[0].anteil_pinf = 1.2
         self.assertEqual(unfertig.grund(p, "a1"), "Spannglied 1: σ_p∞/σ_p0 muss grösser als null "
                                                   "und höchstens 1 sein, angegeben ist 1.2")
-        felder = api.katalog()["felder"]["spannglied"]
+        felder = katalogdaten.katalog()["felder"]["spannglied"]
         self.assertEqual({k: (felder[k]["ueber"], felder[k]["bis"])
                           for k in ("anteil_p0", "anteil_pinf")},
                          {"anteil_p0": (0.0, 1.0), "anteil_pinf": (0.0, 1.0)})
@@ -608,7 +608,7 @@ class TestEintrag(unittest.TestCase):
         self.assertEqual([g.kennung for g in a.spannglieder], ["P1", "P2"])
 
     def test_der_katalog(self):
-        sp = api.katalog()["querschnittsanalyse"]["spannglied"]
+        sp = katalogdaten.katalog()["querschnittsanalyse"]["spannglied"]
         self.assertEqual([(w["wert"], w["kurz"], w["neigung"]) for w in sp["wirkungen"]],
                          [("vordehnung", "Vordehnung", True),
                           ("restfestigkeit", "schlaff", False)])

@@ -1,5 +1,5 @@
 ---
-erzeugt: 215ebf3a7197
+erzeugt: 11dcda5526b3
 art: modul
 tags: [modul]
 ---
@@ -16,7 +16,7 @@ steht (Hinweise, still verfehlte), und was auch ohne Lastfall dasteht
 (Kennzahlen, Schubfluss, Produkte). Als Bloecke und Saetze, nicht als
 Aussehen: dieselben Karten setzen der Bericht
 ([[opencivil.bericht.gliederung#bericht|opencivil.bericht.gliederung.bericht]]), die Oberflaeche
-([[opencivil.web.api#zusammenfassungen|opencivil.web.api.zusammenfassungen]]), der Zugang fuer Claude
+([[opencivil.web.loesungsdaten#zusammenfassungen|opencivil.web.loesungsdaten.zusammenfassungen]]), der Zugang fuer Claude
 ([[opencivil.mcp.ausgabe#rechnung|opencivil.mcp.ausgabe.rechnung]]) und die Konsole
 ([[opencivil.bericht.konsole#zusammenfassung|opencivil.bericht.konsole.zusammenfassung]]), jede auf ihre Art.
 
@@ -448,4 +448,4 @@ hoch, beide, getrennt durch `/`.
 - [[opencivil.bericht.gliederung]]
 - [[opencivil.bericht.konsole]]
 - [[opencivil.ergebnis]]
-- [[opencivil.web.api]]
+- [[opencivil.web.loesungsdaten]]

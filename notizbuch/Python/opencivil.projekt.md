@@ -1,5 +1,5 @@
 ---
-erzeugt: cdadcd52bd19
+erzeugt: 3a09b8ea5615
 art: modul
 tags: [modul]
 ---
@@ -176,7 +176,6 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.spannungsanalyse.analysen]]
 - [[opencivil.web.anfrage]]
-- [[opencivil.web.api]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.diagrammdaten]]
@@ -185,6 +184,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.grundbruchdaten]]
+- [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.setzungsdaten]]

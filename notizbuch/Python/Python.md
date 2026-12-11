@@ -1,5 +1,5 @@
 ---
-erzeugt: f618397e12d5
+erzeugt: 10725237cc11
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -383,7 +383,6 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
 - [[opencivil.web]] – die Oberflaeche, von der Seite des Rechenkerns.
     - [[opencivil.web.anfrage]] – Was eine Anfrage an den Rechendienst nimmt.
     - [[opencivil.web.anzeige]] – Zahlen und Zeilen, wie die Oberflaeche sie zeigt.
-    - [[opencivil.web.api]] – Uebersetzung der Rechenergebnisse nach JSON.
     - [[opencivil.web.balkendaten]] – was die Oberflaeche von einem Balkensystem zeigt.
     - [[opencivil.web.boeschungsdaten]] – was die Oberflaeche von einer Boeschung zeichnet.
     - [[opencivil.web.bruecke]] – Welche Dateien der Browser laden muss.
@@ -394,6 +393,8 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.web.erdbebendaten]] – was die Oberflaeche von einem Gebaeude im Erdbeben zeichnet.
     - [[opencivil.web.fachwerkdaten]] – was die Oberflaeche von einem Fachwerkmodell zeichnet.
     - [[opencivil.web.grundbruchdaten]] – was die Oberflaeche von einem Grundbruch zeichnet.
+    - [[opencivil.web.katalogdaten]] – was fest steht, fuer die Masken der Oberflaeche.
+    - [[opencivil.web.loesungsdaten]] – eine Loesung als JSON, fuer die Oberflaeche.
     - [[opencivil.web.mauerwerkdaten]] – was die Oberflaeche von einer Wand aus Mauerwerk zeichnet.
     - [[opencivil.web.pfahldaten]] – was die Oberflaeche von einem Pfahl zeichnet.
     - [[opencivil.web.server]] – Schlanker HTTP-Server fuer die Oberflaeche.

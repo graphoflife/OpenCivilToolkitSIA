@@ -1,5 +1,5 @@
 ---
-erzeugt: d0dc703372fc
+erzeugt: c771bbbafd05
 art: modul
 tags: [modul]
 ---
@@ -473,9 +473,9 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.spannungsanalyse.platte]]
-- [[opencivil.web.api]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.durchstanzdaten]]
+- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 

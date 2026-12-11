@@ -5,8 +5,10 @@ VERANTWORTUNG:
 Die Punktfolgen der Diagramme: M-N-Interaktionslinien samt Knickpunkten,
 Querkraft ueber Moment und ueber Neigung, die Bilder der Spannung-Dehnung-
 Analyse. Die Werkstoffgesetze stehen seit 2026-11-26 fuer sich
-(:mod:`opencivil.web.werkstoffkurven`). Aus :mod:`opencivil.web.api` herausgeloest, das
-damit nur noch Katalog, Mitschrift, Loesung und Zusammenfassung abbildet.
+(:mod:`opencivil.web.werkstoffkurven`). Aus ``web/api.py`` herausgeloest, das
+damit nur noch Katalog, Mitschrift, Loesung und Zusammenfassung abbildete; seit
+2026-12-11 stehen die in :mod:`opencivil.web.katalogdaten` und
+:mod:`opencivil.web.loesungsdaten`.
 
 Wie dort wird hier nichts nachgerechnet, was der Kern schon weiss: die Kurven
 kommen aus denselben Funktionen wie die Nachweise, hier werden sie in kN,

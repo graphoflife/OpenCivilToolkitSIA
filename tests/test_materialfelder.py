@@ -22,7 +22,7 @@ from opencivil.projekt.materialfelder import (
     erste_materialien, erstes_material, ersten_setzen, materialfelder, wirkt,
 )
 from opencivil.projekt.projekt import APPLISTEN
-from opencivil.web import api
+from opencivil.web import katalogdaten
 
 
 def beispielprojekte():
@@ -105,7 +105,7 @@ class TestMaterialfelder(unittest.TestCase):
 
     def test_die_seite_liest_dieselbe_regel(self):
         """Der Katalog trägt die Regel als Daten; gelesen wie auf der Seite, sagt sie dasselbe."""
-        felder = json.loads(json.dumps(api.katalog()["felder"]))
+        felder = json.loads(json.dumps(katalogdaten.katalog()["felder"]))
         p = Projekt.neu()
         mikropfahl = p.pfahl("Mikropfahl", stahl=erstes_material(p.materialien, "betonstahl"))
         mikropfahl.art = Pfahlart.MIKROPFAHL

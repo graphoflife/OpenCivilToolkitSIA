@@ -1,5 +1,5 @@
 ---
-erzeugt: 8116aaf15b7e
+erzeugt: fa7c83a77955
 art: modul
 tags: [modul]
 ---
@@ -228,5 +228,5 @@ Eine Kraft der Legende: kN mit einer Stelle.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8033312dbdae
+erzeugt: f077854b5b68
 art: modul
 tags: [modul]
 ---
@@ -127,7 +127,7 @@ Balkensystems.
 - [[opencivil.material.arten]]
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.projekt.balkensystem]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 

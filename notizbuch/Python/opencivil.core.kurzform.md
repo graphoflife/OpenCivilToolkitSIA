@@ -1,5 +1,5 @@
 ---
-erzeugt: 23ead200b9ee
+erzeugt: 8f43a411da2e
 art: modul
 tags: [modul]
 ---
@@ -144,4 +144,4 @@ ist, was vor dem ersten Komma steht.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
+- [[opencivil.web.loesungsdaten]]

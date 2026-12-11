@@ -1,5 +1,5 @@
 ---
-erzeugt: 08e492b918eb
+erzeugt: 0eabf239d545
 art: modul
 tags: [modul]
 ---
@@ -33,5 +33,5 @@ Nach aussen gilt, was hier steht; die Teile duerfen sich innen umbauen.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.katalogdaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: efe811691309
+erzeugt: bf2a9c920259
 art: modul
 tags: [modul]
 ---
@@ -649,5 +649,5 @@ der Wahl ([[opencivil.querschnitt.gesetzwahl#Rechenwahl|Rechenwahl.modul]]), ohn
 - [[opencivil.spannungsanalyse.riss]]
 - [[opencivil.spannungsanalyse.rissfrei]]
 - [[opencivil.spannungsanalyse.schnitt]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.werkstoffkurven]]

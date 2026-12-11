@@ -1,5 +1,5 @@
 ---
-erzeugt: 24220447bb77
+erzeugt: 6c190bdbd055
 art: modul
 tags: [modul]
 ---
@@ -446,8 +446,8 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.stabwerk.herleitung]]
-- [[opencivil.web.api]]
 - [[opencivil.web.balkendaten]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.systemkatalog]]
 
 ## Formeln aus diesem Modul

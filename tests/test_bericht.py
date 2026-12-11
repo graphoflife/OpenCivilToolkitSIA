@@ -431,14 +431,14 @@ class TestKnappVerfehlterGrad(unittest.TestCase):
         «NICHT erfüllt». Jetzt kommt der Text aus derselben Regel.
         """
         from opencivil.projekt import KnickEintrag, Projekt
-        from opencivil.web import api
+        from opencivil.web import loesungsdaten
 
         projekt = Projekt.beispiel()
         projekt.querschnitte[0].knickfaelle = [KnickEintrag(
             "überlastet", N_Ed=-8000.0, M_Ed_1=30.0, laenge=3.0, knicklaenge=3.0)]
         aufbau = projekt.aufbauen()
         loesung = aufbau.werk.loese(*aufbau.alle_nachweisziele())
-        linie = api.loesung_dict(loesung, aufbau=aufbau)["linien"]["q1.x"]
+        linie = loesungsdaten.loesung_dict(loesung, aufbau=aufbau)["linien"]["q1.x"]
         self.assertEqual([k["grad_text"] for k in linie["kombinationen"]],
                          ["2.31", "2.48", "1.57"])
         knick = linie["knickfaelle"][0]
@@ -496,12 +496,12 @@ class TestKopierknoepfe(unittest.TestCase):
     def setUpClass(cls):
         from opencivil.bericht.markdown import als_markdown
         from opencivil.projekt import Projekt
-        from opencivil.web import api
+        from opencivil.web import loesungsdaten
 
         cls.aufbau = Projekt.beispiel().aufbauen()
         cls.loesung = cls.aufbau.werk.loese(*cls.aufbau.alle_nachweisziele())
-        cls.bloecke = api.protokoll_liste(cls.loesung.protokoll)
-        cls.zusammenfassung = api.zusammenfassungen(cls.loesung, cls.aufbau)["q1"]
+        cls.bloecke = loesungsdaten.protokoll_liste(cls.loesung.protokoll)
+        cls.zusammenfassung = loesungsdaten.zusammenfassungen(cls.loesung, cls.aufbau)["q1"]
         cls.dokument = als_markdown(cls.loesung, aufbau=cls.aufbau)
 
     def test_jede_formel_und_tabelle_der_herleitung(self):
@@ -527,7 +527,7 @@ class TestBerichtWieBildschirm(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         from opencivil.projekt import Projekt
-        from opencivil.web import api
+        from opencivil.web import loesungsdaten
 
         projekt = Projekt.beispiel()
         dach = projekt.platte("Dach", h=200, x=[10, 10])
@@ -537,7 +537,7 @@ class TestBerichtWieBildschirm(unittest.TestCase):
         cls.neu = {dach.kennung, ohne.kennung}
         cls.aufbau = projekt.aufbauen()
         cls.loesung = cls.aufbau.werk.loese(*cls.aufbau.alle_nachweisziele())
-        cls.web = api.zusammenfassungen(cls.loesung, cls.aufbau)
+        cls.web = loesungsdaten.zusammenfassungen(cls.loesung, cls.aufbau)
         # Die Konsole bricht lange Saetze um; verglichen wird der Wortlaut.
         cls.text = " ".join(als_text(cls.loesung, aufbau=cls.aufbau).split())
 
@@ -601,10 +601,10 @@ class TestTafeln(unittest.TestCase):
 
     def tafeln(self):
         from opencivil.bericht import konsole, latex_dokument, markdown
-        from opencivil.web import api
+        from opencivil.web import loesungsdaten
 
         return {"Konsole": konsole.TAFEL, "LaTeX": latex_dokument.TAFEL,
-                "Markdown": markdown.TAFEL, "Oberfläche": api.TAFEL}
+                "Markdown": markdown.TAFEL, "Oberfläche": loesungsdaten.TAFEL}
 
     def test_jede_tafel_kennt_jede_blockart(self):
         def unterklassen(art):

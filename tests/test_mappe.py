@@ -15,7 +15,7 @@ from pathlib import Path
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.projekt import Mappe, Projekt, ProjektFehler
 from opencivil.projekt.datenfassung import DATENFASSUNG
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten
 
 
 def zwei() -> dict:
@@ -102,7 +102,7 @@ class TestNeuesProjekt(unittest.TestCase):
         """«+» nimmt sie aus dem Katalog und setzt nur den Namen -- mit den Sandboxen."""
         projekt = Projekt.neu()
         projekt.sandboxen_anlegen()
-        self.assertEqual(api.katalog()["neu"]["projekte"], projekt.als_dict())
+        self.assertEqual(katalogdaten.katalog()["neu"]["projekte"], projekt.als_dict())
 
 
 class TestProjektdatei(unittest.TestCase):

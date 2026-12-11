@@ -1,5 +1,5 @@
 ---
-erzeugt: 9cff184de95c
+erzeugt: 11c99f917633
 art: modul
 tags: [modul]
 ---
@@ -210,5 +210,5 @@ einer Böschung und ob Wasser im Hang strömt.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

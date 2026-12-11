@@ -10,7 +10,7 @@ was eine Art anders hat, sagen ihre Beschreibung -- Achsen, Lagerfelder,
 Linienlager, die Wahl jedes Feldes, die Einheiten der Federn --, ihre
 Rechnung -- die Kennwerte von Querschnitt und Material -- und die
 Darstellung ihrer Ergebnisse (:mod:`opencivil.web.balkendaten`). Bis
-2026-11-15 stand der Katalog des 2D-Balkensystems in :mod:`opencivil.web.api`.
+2026-11-15 stand der Katalog des 2D-Balkensystems in ``web/api.py``.
 """
 
 from __future__ import annotations

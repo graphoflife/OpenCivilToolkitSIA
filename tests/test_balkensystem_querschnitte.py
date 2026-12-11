@@ -20,7 +20,7 @@ from opencivil.spannungsanalyse.modul import aequivalenter_modul
 from opencivil.spannungsanalyse.platte import loeserpaar
 from opencivil.spannungsanalyse.schnitt import schnittpaar
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from tests.traeger import traeger
 from tests.unfertig import meldung
 

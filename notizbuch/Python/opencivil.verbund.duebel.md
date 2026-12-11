@@ -1,5 +1,5 @@
 ---
-erzeugt: b67815c65663
+erzeugt: 30174d1249a7
 art: modul
 tags: [modul]
 ---
@@ -201,4 +201,4 @@ Profil mit der Fliessgrenze `f_y` in N/mm², `L_e` in m.
 - [[opencivil.projekt.beispiele_verbund]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.verbund.blechdecke]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]

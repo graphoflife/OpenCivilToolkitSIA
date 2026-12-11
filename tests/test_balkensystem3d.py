@@ -17,7 +17,7 @@ from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
 from opencivil.stabwerk.rechnung import STABKENNWERTE
 from opencivil.stabwerk.modell import Richtung
 from opencivil.stabwerk.rechnung import RAUMKENNWERTE
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten
 
 
 def gerechnet(projekt: Projekt, s: Balkensystem3dEintrag):
@@ -437,7 +437,7 @@ class TestImProjekt(unittest.TestCase):
 
 class TestFuerDieOberflaeche(unittest.TestCase):
     def test_derselbe_katalog_wie_in_der_ebene(self):
-        k = api.katalog()
+        k = katalogdaten.katalog()
         eben, raum = k["balkensystem"], k["balkensystem3d"]
         self.assertEqual(sorted(eben), sorted(raum))
         self.assertEqual(raum["achsen"], ["x", "y", "z"])

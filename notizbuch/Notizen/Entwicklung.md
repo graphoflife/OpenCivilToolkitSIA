@@ -749,6 +749,14 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     `api.py`, das dieselbe Liste noch einmal ordnete, ist weg, und der
     Zugang für Claude holt sie nicht mehr aus der Seite.
   - Der Katalog bleibt Zeichen für Zeichen gleich.
+- **4.2 `api.py` in zwei Dateien** (2026-12-11). Was fest steht, für die
+  Masken – Sorten, Materialarten, je Eintrag Felder, Vorlage und Vorgaben,
+  je Schalter seine Stellungen –, steht in `web/katalogdaten.py`; was eine
+  Rechnung zurückgibt – Lösung, Herleitung, Karten, Zuordnung, die
+  Obergrenzen der Platten –, in `web/loesungsdaten.py`. Die Namen folgen
+  den anderen Dateien der Seite (`zeichendaten`, `diagrammdaten`); ein
+  `katalog.py` hätte im Dienst neben seiner Anfrage `katalog` gestanden.
+  Verschoben, nicht geändert.
 
 ---
 

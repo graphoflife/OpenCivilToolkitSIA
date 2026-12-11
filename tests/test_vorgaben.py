@@ -22,7 +22,7 @@ from opencivil.projekt.eintraege import KnickEintrag
 from opencivil.projekt.qa_lastfaelle import QALastfallEintrag
 from opencivil.projekt.querschnittsanalyse import QAKnickEintrag
 from opencivil.projekt.stabilitaet import STABILE, QAStabilitaetEintrag
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 
 
 def herleitung(rechnung):

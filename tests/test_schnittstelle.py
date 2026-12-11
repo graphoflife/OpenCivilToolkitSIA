@@ -5,7 +5,7 @@ import unittest
 
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.projekt import GebrauchsfallEintrag, Projekt
-from opencivil.web import api, dienst
+from opencivil.web import dienst, katalogdaten, loesungsdaten, umschlag
 from tests.karten import block, grad, karte, saetze, zeilen
 
 
@@ -76,14 +76,14 @@ class TestSpannungsnachweisNurWoGefordert(unittest.TestCase):
 
     def test_der_katalog_sagt_es(self):
         nach_wert = {r["wert"]: r["fliessnachweis"]
-                     for r in api.katalog()["rissanforderungen"]}
+                     for r in katalogdaten.katalog()["rissanforderungen"]}
         self.assertEqual(nach_wert,
                          {"normal": False, "erhoeht": True, "hoch": True})
 
     def test_und_es_stimmt_mit_dem_ueberein_was_gebaut_wird(self):
         from opencivil.projekt import GebrauchsfallEintrag
 
-        for eintrag in api.katalog()["rissanforderungen"]:
+        for eintrag in katalogdaten.katalog()["rissanforderungen"]:
             projekt = Projekt.beispiel()
             q = projekt.querschnitt("q1")
             q.rissanforderung = eintrag["wert"]
@@ -213,10 +213,10 @@ class TestApiAbbildung(unittest.TestCase):
     def setUpClass(cls):
         """Das Beispiel einmal für alle -- gelesen wird es nur."""
         aufbau = Projekt.beispiel().aufbauen()
-        cls.d = api.loesung_dict(aufbau.werk.loese(*aufbau.alle_nachweisziele()), aufbau)
+        cls.d = loesungsdaten.loesung_dict(aufbau.werk.loese(*aufbau.alle_nachweisziele()), aufbau)
 
     def test_katalog(self):
-        k = api.katalog()
+        k = katalogdaten.katalog()
         self.assertEqual(len(k["betonsorten"]), 9)
         self.assertEqual(len(k["stahlsorten"]), 5)
         self.assertEqual(len(k["erfuellungsarten"]), 4)
@@ -305,7 +305,7 @@ class TestJsonTauglich(unittest.TestCase):
     def test_endlich_ersetzt_unendlich(self):
         roh = {"a": float("inf"), "b": float("-inf"), "c": float("nan"),
                "d": [1.0, float("inf")], "e": {"f": float("nan")}, "g": "text", "h": 3}
-        sauber = api.endlich(roh)
+        sauber = umschlag.endlich(roh)
         self.assertIsNone(sauber["a"])
         self.assertIsNone(sauber["b"])
         self.assertIsNone(sauber["c"])

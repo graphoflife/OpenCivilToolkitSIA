@@ -1,5 +1,5 @@
 ---
-erzeugt: f3ded2396f43
+erzeugt: 8cf6834f7fd0
 art: modul
 tags: [modul]
 ---
@@ -12,8 +12,10 @@ tags: [modul]
 Die Punktfolgen der Diagramme: M-N-Interaktionslinien samt Knickpunkten,
 Querkraft ueber Moment und ueber Neigung, die Bilder der Spannung-Dehnung-
 Analyse. Die Werkstoffgesetze stehen seit 2026-11-26 fuer sich
-([[opencivil.web.werkstoffkurven]]). Aus [[opencivil.web.api]] herausgeloest, das
-damit nur noch Katalog, Mitschrift, Loesung und Zusammenfassung abbildet.
+([[opencivil.web.werkstoffkurven]]). Aus `web/api.py` herausgeloest, das
+damit nur noch Katalog, Mitschrift, Loesung und Zusammenfassung abbildete; seit
+2026-12-11 stehen die in [[opencivil.web.katalogdaten]] und
+[[opencivil.web.loesungsdaten]].
 
 Wie dort wird hier nichts nachgerechnet, was der Kern schon weiss: die Kurven
 kommen aus denselben Funktionen wie die Nachweise, hier werden sie in kN,
@@ -315,6 +317,7 @@ von `V_z` tragen, in kN – ohne sie `None`.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.loesungsdaten]]

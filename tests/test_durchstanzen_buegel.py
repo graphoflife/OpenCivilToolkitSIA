@@ -17,7 +17,7 @@ from opencivil.durchstanzen.bewehrung import BEREICH_VON, anrechenbar
 from opencivil.durchstanzen.pruefung import tabelle_21
 from opencivil.durchstanzen.systeme import SYSTEME, Durchstanzsystem
 from opencivil.projekt import Projekt
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from opencivil.web.durchstanzdaten import situation
 from tests.test_durchstanzen import E_S, F_YD, TAU_CD, projekt, rechnen, texte
 

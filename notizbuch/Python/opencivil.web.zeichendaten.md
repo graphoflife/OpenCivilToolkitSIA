@@ -1,5 +1,5 @@
 ---
-erzeugt: d88a5bbd2818
+erzeugt: 9b0e2a2299c6
 art: modul
 tags: [modul]
 ---
@@ -161,5 +161,5 @@ widerspricht, etwa ein Beton als Wasser.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.loesungsdaten]]

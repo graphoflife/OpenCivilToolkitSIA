@@ -383,7 +383,8 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `haftung.py` | von wem das Werkzeug ist und der Haftungsausschluss, an einer Stelle: Seite und Ladeschirm lesen ihn hier |
 | `notizbuch/` | das Notizbuch: Formel-, Themen- und Python-Seiten für Obsidian und die Dokumentation der Seite (`formelseiten`, `bibliothek`), geschrieben ohne Handgeschriebenes anzufassen (`tresor`) |
 | `web/bruecke.py` | was der Browser lädt: das Verzeichnis und das Paket des Kerns, die Seiten des Notizbuchs, die Versionsmarken, der Haftungsausschluss in der Seite |
-| `web/api.py` | Lösung, Mitschrift und Zusammenfassung als JSON |
+| `web/katalogdaten.py` | was fest steht, für die Masken: Sorten, Materialarten, je Eintrag Felder, Vorlage und Vorgaben, je Schalter seine Stellungen |
+| `web/loesungsdaten.py` | Lösung, Mitschrift und Zusammenfassung als JSON |
 | `web/diagrammdaten.py` | die Punktfolgen der Diagramme als JSON |
 | `web/balkendaten.py` | was die Oberfläche von einem Balkensystem zeigt, eben oder im Raum: Übersicht und Verläufe |
 | `web/systemkatalog.py` | was die Oberfläche an einem Balkensystem wählen lässt, eben und im Raum mit denselben Schlüsseln: Querschnitte, Materialien, Lasten, Lager, Diagramme |

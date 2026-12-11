@@ -1,5 +1,5 @@
 ---
-erzeugt: 759ea4c7a9e5
+erzeugt: 2d912db9a279
 art: modul
 tags: [modul]
 ---
@@ -222,5 +222,5 @@ in der Platte – in einem L zwei, wo die Grenze die Ecke quert.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]

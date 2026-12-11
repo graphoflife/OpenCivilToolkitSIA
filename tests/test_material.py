@@ -9,7 +9,7 @@ from opencivil.core.wert import Quelle
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.beton import BETONSORTEN, beton
 from opencivil.material.betonstahl import STAHLSORTEN, betonstahl
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 
 
 def werk_mit(baustoff) -> Rechenwerk:

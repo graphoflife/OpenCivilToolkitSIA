@@ -1,5 +1,5 @@
 ---
-erzeugt: b40ccfaf43d6
+erzeugt: 89249b3fe03b
 art: modul
 tags: [modul]
 ---
@@ -112,5 +112,5 @@ nicht.»
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.spannungsanalyse.analysen]]
 - [[opencivil.spannungsanalyse.modul]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichengeometrie]]

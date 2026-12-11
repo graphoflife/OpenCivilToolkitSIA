@@ -1,5 +1,5 @@
 ---
-erzeugt: 0cd8634e1ce3
+erzeugt: 09a51610182d
 art: modul
 tags: [modul]
 ---
@@ -197,5 +197,5 @@ erstes Material es nimmt – wie [[opencivil.projekt.materialfelder#ersten_setze
 - [[opencivil.projekt.profile]]
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.spannglieder]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichengeometrie]]

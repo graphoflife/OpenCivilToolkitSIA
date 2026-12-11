@@ -29,7 +29,7 @@ from opencivil.stahlbau import stabilitaet as st
 from opencivil.stahlbau import widerstand as wd
 from opencivil.stahlbau.querschnitt import Stahlquerschnitt
 from opencivil.stahlprofile import tabelle
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from tests.test_stahlbau import kennzahlen
 from tests.test_stahlprofile_qa import analyse, projekt, zeichnung
 

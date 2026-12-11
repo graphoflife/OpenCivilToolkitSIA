@@ -1,5 +1,5 @@
 ---
-erzeugt: 5e9909568f25
+erzeugt: f9a70bcc3524
 art: modul
 tags: [modul]
 ---
@@ -160,5 +160,5 @@ gezeichneten Querschnitts stand im Querschnitt, auf diesem Modul gebaut.
 - [[opencivil.bericht.formelsammlung]]
 - [[opencivil.ergebnis]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.web.api]]
 - [[opencivil.web.diagrammdaten]]
+- [[opencivil.web.katalogdaten]]

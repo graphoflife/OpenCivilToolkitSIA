@@ -180,7 +180,7 @@ class TestRechnen(unittest.TestCase):
 
     def test_dasselbe_wie_die_oberflaeche(self):
         """Dieselben Urteile mit denselben Graden wie der Webdienst."""
-        from opencivil.web import dienst
+        from opencivil.web import dienst, loesungsdaten
 
         web = dienst.rechnen({"projekt": Projekt.beispiel().als_dict()})
         self.assertEqual(
@@ -225,14 +225,14 @@ class TestRechnen(unittest.TestCase):
         from opencivil.bericht import konsole
         from opencivil.bericht.zusammenfassung import zusammenfassen
         from opencivil.core.klartext import klartext
-        from opencivil.web import api
+        from opencivil.web import loesungsdaten
 
         projekt = Projekt.beispiel()
         dach = projekt.platte("Dach", h=200, x=[10, 10])
         dach.einwirkung("Feld", M_Ed=300)
         aufbau = projekt.aufbauen()
         loesung = aufbau.werk.loese(*aufbau.alle_ziele())
-        web = api.zusammenfassungen(loesung, aufbau)
+        web = loesungsdaten.zusammenfassungen(loesung, aufbau)
         text = konsole.zusammenfassung(zusammenfassen(aufbau, loesung))
 
         self.assertEqual(sorted(web), ["a1", "a2", "g1", "h1", "q1", "q2", "t1", "w1"])
@@ -282,7 +282,7 @@ class TestRechnen(unittest.TestCase):
         Oberflaeche zeichnet.
         """
         from opencivil.projekt import SpannungsfallEintrag
-        from opencivil.web import diagrammdaten
+        from opencivil.web import diagrammdaten, loesungsdaten
 
         projekt = Projekt.beispiel()
         # Ein Fall genügt: dass alle Arten durchkommen, prüft

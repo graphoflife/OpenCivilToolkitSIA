@@ -15,7 +15,7 @@ from opencivil.core.protokoll import HinweisBlock
 from opencivil.pfahl import buch
 from opencivil.projekt import PfahlEintrag, Projekt, ProjektFehler
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
 

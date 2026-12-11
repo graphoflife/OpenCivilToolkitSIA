@@ -15,7 +15,7 @@ from opencivil.core.nachweis import OHNE_EINWIRKUNG
 from opencivil.geotechnik.setzung import K, einflussfaktor, einflussfaktor_ecke
 from opencivil.projekt import Projekt, ProjektFehler, SetzungEintrag
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from tests.unfertig import meldung
 
 

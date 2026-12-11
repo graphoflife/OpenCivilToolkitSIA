@@ -1,5 +1,5 @@
 ---
-erzeugt: b0c3d556ffcd
+erzeugt: 5ac91c328ae7
 art: modul
 tags: [modul]
 ---
@@ -462,7 +462,7 @@ Mit der Linie der Tragsicherheit: was das Knicken waehlt und woher sein Widersta
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 

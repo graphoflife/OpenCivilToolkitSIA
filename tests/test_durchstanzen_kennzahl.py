@@ -8,7 +8,7 @@ import unittest
 
 from opencivil.bericht.zusammenfassung import angaben, kennzahlen
 from opencivil.durchstanzen.pruefung import K_R_GRENZE
-from opencivil.web.api import zusammenfassungen
+from opencivil.web.loesungsdaten import zusammenfassungen
 from tests.karten import zeilen
 from tests.test_durchstanzen import TAU_CD, projekt, rechnen, texte
 

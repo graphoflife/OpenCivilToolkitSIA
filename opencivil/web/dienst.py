@@ -45,7 +45,10 @@ from opencivil.projekt.staebe import MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
 from opencivil.stahlprofile import lage as profillage
-from opencivil.web import api, diagrammdaten, fachwerkdaten, speicher, zeichendaten, zeichengeometrie
+from opencivil.web import (
+    diagrammdaten, fachwerkdaten, katalogdaten, loesungsdaten, speicher, zeichendaten,
+    zeichengeometrie,
+)
 from opencivil.web.anfrage import Anfrage, DienstFehler
 from opencivil.web.umschlag import endlich, fehlerdaten, umschlag
 
@@ -114,7 +117,7 @@ def _aufbauen(projekt: Projekt) -> Aufbau:
 @anfrage
 def katalog() -> Dict[str, Any]:
     """Normsorten, Kennwertvorlagen und Einheiten -- alles, was fest steht."""
-    return api.katalog()
+    return katalogdaten.katalog()
 
 
 @anfrage
@@ -205,8 +208,8 @@ def rechnen(projekt: Projekt, ziele: Sequence[str] = ()) -> Dict[str, Any]:
         # 2026-12-10 rechnete er auch die Bilder, mit den Werten, die er
         # hatte, und eine Analyse ohne ihre Werte hiess «keine Bewehrung».
         loesung = aufbau.werk.loese(*ziele)
-        return {**api.loesung_dict(loesung), "warnungen": api.warnungen(aufbau),
-                "kurzform": api.kurzform_liste(loesung.protokoll, list(ziele))}
+        return {**loesungsdaten.loesung_dict(loesung), "warnungen": loesungsdaten.warnungen(aufbau),
+                "kurzform": loesungsdaten.kurzform_liste(loesung.protokoll, list(ziele))}
 
     beschreibung = projekt.als_dict()
     if not aufbau.alle_ziele():
@@ -215,8 +218,8 @@ def rechnen(projekt: Projekt, ziele: Sequence[str] = ()) -> Dict[str, Any]:
     else:
         loesung = _stromabwaerts(projekt, aufbau, beschreibung)
     analysen = _analysen(projekt, beschreibung, aufbau, loesung)
-    return {**api.loesung_dict(loesung, aufbau, spannungsanalysen=analysen),
-            "obergrenzen": api.obergrenzen(projekt)}
+    return {**loesungsdaten.loesung_dict(loesung, aufbau, spannungsanalysen=analysen),
+            "obergrenzen": loesungsdaten.obergrenzen(projekt)}
 
 
 def _stromabwaerts(projekt: Projekt, aufbau, beschreibung: Mapping[str, Any]) -> Loesung:

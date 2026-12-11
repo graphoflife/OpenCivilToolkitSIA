@@ -18,7 +18,7 @@ from opencivil.core.rechenobjekt import Rechenobjekt
 from opencivil.projekt import Projekt
 from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.eintraege import BauteilEintrag
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from opencivil.web.zeichendaten import ZEICHNUNGEN
 
 WURZEL = Path(__file__).resolve().parents[1]

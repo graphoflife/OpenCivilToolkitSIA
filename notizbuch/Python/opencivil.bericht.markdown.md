@@ -1,5 +1,5 @@
 ---
-erzeugt: 242c5e99d510
+erzeugt: 457e8bc7a426
 art: modul
 tags: [modul]
 ---
@@ -132,5 +132,5 @@ Der ganze Bericht als Markdown – mit `aufbau` die Nachweise je Platte.
 - [[opencivil.ergebnis]]
 - [[opencivil.notizbuch.bibliothek]]
 - [[opencivil.notizbuch.formelseiten]]
-- [[opencivil.web.api]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.loesungsdaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 12e51b126934
+erzeugt: 6b70fb0e2740
 art: modul
 tags: [modul]
 ---
@@ -17,7 +17,7 @@ was eine Art anders hat, sagen ihre Beschreibung – Achsen, Lagerfelder,
 Linienlager, die Wahl jedes Feldes, die Einheiten der Federn –, ihre
 Rechnung – die Kennwerte von Querschnitt und Material – und die
 Darstellung ihrer Ergebnisse ([[opencivil.web.balkendaten]]). Bis
-2026-11-15 stand der Katalog des 2D-Balkensystems in [[opencivil.web.api]].
+2026-11-15 stand der Katalog des 2D-Balkensystems in `web/api.py`.
 
 ## Inhalt
 
@@ -69,4 +69,4 @@ Klasse, die sie rechnet, `darstellung` wie ihre Ergebnisse gezeigt werden.
 
 ## Gebraucht von
 
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]

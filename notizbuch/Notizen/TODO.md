@@ -126,7 +126,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] `stellungen` einmal; die Seite wirft bei einer unbekannten Stellung
         (2026-12-11)
   - [x] `VORGABEN` an der Eintragsklasse, `klassen()` ins Projekt (2026-12-11)
-  - [ ] `api.py` in `katalog.py` und `loesungsdaten.py`
+  - [x] `api.py` in `katalogdaten.py` und `loesungsdaten.py` (2026-12-11)
   - [ ] Dabei: eine Stellung mit Bild trägt ihr `zeichen` aus dem Kern. Dann
     prüft der Test der Sinnbilder jedes `zeichen` des Katalogs, und die
     Liste `familien` in `tests/test_bauteilarten.py` und `mitBild` fallen

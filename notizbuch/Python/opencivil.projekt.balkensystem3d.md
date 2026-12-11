@@ -1,5 +1,5 @@
 ---
-erzeugt: 8e7fec489727
+erzeugt: c48121297249
 art: modul
 tags: [modul]
 ---
@@ -266,4 +266,4 @@ Wie in der Ebene – und der Drehwinkel so, dass der Querschnitt steht wie vorhe
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]

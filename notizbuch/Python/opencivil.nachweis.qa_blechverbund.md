@@ -1,5 +1,5 @@
 ---
-erzeugt: a39d4fe09d78
+erzeugt: b1363f62971d
 art: modul
 tags: [modul]
 ---
@@ -194,7 +194,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: ec54dea0bb8f
+erzeugt: 42c592a8dc0b
 art: modul
 tags: [modul]
 ---
@@ -105,7 +105,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - [[opencivil.spannungsanalyse.riss]]
 - [[opencivil.spannungsanalyse.rissfrei]]
 - [[opencivil.verbund.widerstand]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]
 
 ## Formeln aus diesem Modul
 

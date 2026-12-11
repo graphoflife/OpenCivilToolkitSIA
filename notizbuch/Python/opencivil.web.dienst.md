@@ -1,5 +1,5 @@
 ---
-erzeugt: b2d653c9b69f
+erzeugt: d5955f1fcf5e
 art: modul
 tags: [modul]
 ---
@@ -540,9 +540,10 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.querschnitt.widerstandsflaeche]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.web.anfrage]]
-- [[opencivil.web.api]]
 - [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.katalogdaten]]
+- [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.speicher]]
 - [[opencivil.web.umschlag]]
 - [[opencivil.web.zeichendaten]]

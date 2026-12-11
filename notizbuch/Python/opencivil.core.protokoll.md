@@ -1,5 +1,5 @@
 ---
-erzeugt: be1925f73d80
+erzeugt: 63cbcd553fee
 art: modul
 tags: [modul]
 ---
@@ -704,5 +704,5 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
-- [[opencivil.web.api]]
+- [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.zeichengeometrie]]

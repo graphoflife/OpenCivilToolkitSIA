@@ -1,5 +1,5 @@
 ---
-erzeugt: fb30f51b4602
+erzeugt: 95e868ad9c93
 art: modul
 tags: [modul]
 ---
@@ -233,4 +233,4 @@ beide nehmen das Wort der Art, `kein_wort` im Katalog.
 - [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.spannungsanalyse.rissfrei]]
 - [[opencivil.stabwerk.rechnung]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]

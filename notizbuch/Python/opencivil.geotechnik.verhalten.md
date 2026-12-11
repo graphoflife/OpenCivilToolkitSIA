@@ -1,5 +1,5 @@
 ---
-erzeugt: fb32c916c498
+erzeugt: 3e786d9af4c5
 art: modul
 tags: [modul]
 ---
@@ -110,5 +110,5 @@ Pfahl rechnen ohne Reibung undrainiert. Undrainiert braucht er s_u,k.
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.pfahl]]
-- [[opencivil.web.api]]
 - [[opencivil.web.boeschungsdaten]]
+- [[opencivil.web.katalogdaten]]

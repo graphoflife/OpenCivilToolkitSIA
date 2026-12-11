@@ -43,7 +43,7 @@ from opencivil.material.holz import HOLZSORTEN, Feuchteklasse, eta_t, holz, zugg
 from opencivil.nachweis.qa_holz_stabilitaet import KIPPEN_NUR_RECHTECK
 from opencivil.nachweis.qa_holz_werte import TORSION_NUR_RECHTECK
 from opencivil.projekt import Projekt, QuerschnittsanalyseEintrag
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 
 #: Ein T: Flansch 300 × 60 oben, Steg 60 × 300 -- kein Rechteck.
 T_QUERSCHNITT = [[120, 0], [180, 0], [180, 300], [300, 300], [300, 360], [0, 360], [0, 300],

@@ -23,7 +23,7 @@ from opencivil.decke.rechnung import rechnen as nach_streifen
 from opencivil.decke.rechnung import spitzen
 from opencivil.decke.schnitt import Lagerstelle
 from opencivil.projekt import Projekt
-from opencivil.web import api
+from opencivil.web import katalogdaten
 from tests.test_decke_projekt import bilder, mit_lasten, zeichnung
 
 E = 30e9
@@ -399,7 +399,8 @@ class TestSeite(unittest.TestCase):
 
     def test_die_streifenmethode_hat_keine_durchbiegung(self):
         self.assertNotIn("w", bilder(mit_lasten(), "GZT").daten["im_fall"]["werte"])
-        groessen = {g["wert"]: g["verfahren"] for g in api.katalog()["decke"]["diagrammgroessen"]}
+        groessen = {g["wert"]: g["verfahren"]
+                    for g in katalogdaten.katalog()["decke"]["diagrammgroessen"]}
         self.assertEqual(groessen["w"], ["fem"])
         self.assertEqual(groessen["m_x"], ["streifen", "fem"])
         self.assertEqual(groessen["M"], ["streifen", "fem"])

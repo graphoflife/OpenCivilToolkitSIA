@@ -1,5 +1,5 @@
 ---
-erzeugt: 8658d9cde5df
+erzeugt: c0bb461b0ba5
 art: modul
 tags: [modul]
 ---
@@ -607,7 +607,6 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.web.anzeige]]
-- [[opencivil.web.api]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.deckendaten]]
@@ -616,6 +615,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.grundbruchdaten]]
+- [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.werkstoffkurven]]

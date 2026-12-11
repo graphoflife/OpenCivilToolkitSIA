@@ -174,8 +174,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=c34a1d7f61a4",
-    "web/kern/notizbuch.json?v=db851025151f",
-    "web/kern/quellen.json?v=0e05e4aa1412"
+    "web/kern/notizbuch.json?v=5a5b7a371691",
+    "web/kern/quellen.json?v=0817137ebc0d"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

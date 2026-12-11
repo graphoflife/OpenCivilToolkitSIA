@@ -20,7 +20,7 @@ from opencivil.querschnitt.vorlagen import kreispunkte
 from opencivil.stahlprofile import lage
 from opencivil.stahlprofile.tabelle import PROFILE
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from tests.profilwerte import WERTE
 
 #: So weit darf der Umriss von den Kennwerten des Balkensystems abweichen --

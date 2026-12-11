@@ -1,5 +1,5 @@
 ---
-erzeugt: 32623ea6e8c1
+erzeugt: 9fa2591908ba
 art: modul
 tags: [modul]
 ---
@@ -487,5 +487,5 @@ Die Vorlage zu einem Schluessel – `ValueError`, wenn es sie nicht gibt.
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.stahlprofile.tabelle]]
-- [[opencivil.web.api]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.katalogdaten]]

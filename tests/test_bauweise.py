@@ -20,7 +20,7 @@ from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
 from opencivil.querschnitt.bauweise import BEWEHRT, OHNE_MATERIAL, Bauweise, Mischung, bauweise
 from opencivil.web import dienst
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 from tests.traeger import traeger
 from tests.unfertig import grund
 

@@ -15,7 +15,7 @@ from opencivil.geotechnik.verhalten import Verhalten, fehlende_festigkeit
 from opencivil.pfahl.boden import Mantel, grenzen
 from opencivil.pfahl.pfahl import JE_SCHICHT
 from opencivil.projekt.boden import Festigkeitswerte
-from opencivil.web.api import katalog
+from opencivil.web.katalogdaten import katalog
 
 #: Die Klassen von Einträgen mit einem Boden, unter ihrem Namen im Katalog.
 MIT_BODEN = ("grundbruch", "pfahlschicht", "boeschungsschicht", "hang")

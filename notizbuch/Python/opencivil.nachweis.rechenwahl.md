@@ -1,5 +1,5 @@
 ---
-erzeugt: c00d61115226
+erzeugt: a07c63ce6115
 art: modul
 tags: [modul]
 ---
@@ -314,4 +314,4 @@ ersten Lage.
 - [[opencivil.projekt.staebe]]
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.spannungsanalyse.platte]]
-- [[opencivil.web.api]]
+- [[opencivil.web.katalogdaten]]

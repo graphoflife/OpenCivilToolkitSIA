@@ -9,7 +9,7 @@ import unittest
 
 from opencivil.projekt import Projekt, QuerschnittsanalyseEintrag
 from opencivil.querschnitt import geometrie, vorlagen
-from opencivil.web import api, dienst, zeichengeometrie
+from opencivil.web import dienst, katalogdaten, zeichengeometrie
 from tests.test_querschnittsanalyse import balken, projekt, urteile
 
 
@@ -109,7 +109,7 @@ class TestVorlagen(unittest.TestCase):
         # Maske bekommt Vorgabe und Grenze aus dem Katalog.
         with self.assertRaisesRegex(ValueError, "^Überdeckung c_nom muss grösser als null sein"):
             vorlagen.vorlage("rechteck").bauen({"c_nom": 0.0})
-        c = api.katalog()["querschnittsanalyse"]["ueberdeckung"]
+        c = katalogdaten.katalog()["querschnittsanalyse"]["ueberdeckung"]
         self.assertEqual((c["vorgabe"], c["angabe"]["ueber"]), (35.0, 0.0))
         d = dienst.bearbeite("vorlage", {"wahl": {"art": "hohlkasten", "masse": {"t": 700}}}).daten
         self.assertIn("Wände", d["fehler"])
@@ -136,7 +136,8 @@ class TestVorlagen(unittest.TestCase):
             kreis.bauen({"n": 0.0})
         # Der Katalog sagt dem Fenster, dass n eine Anzahl ist: ohne Einheit,
         # in ganzen Schritten -- n gehört zur Lage, D zur Form.
-        katalog = {v["schluessel"]: v for v in api.katalog()["querschnittsanalyse"]["vorlagen"]}
+        katalog = {v["schluessel"]: v
+                   for v in katalogdaten.katalog()["querschnittsanalyse"]["vorlagen"]}
         angaben = lambda masse: [(m["schluessel"], m["angabe"].get("einheit"), m["schritt"],
                                   m["angabe"].get("ganz", False)) for m in masse]
         self.assertEqual(angaben(katalog["kreis"]["masse"]), [("D", "mm", 10.0, False)])
@@ -153,7 +154,7 @@ class TestVorlagen(unittest.TestCase):
         self.assertEqual(len(d["neu"]), 9)
         self.assertEqual(len(d["elemente"]["flaechen"]), 2)
         # Der Katalog hat je Vorlage ihre Masse und eine Skizze.
-        katalog = api.katalog()["querschnittsanalyse"]["vorlagen"]
+        katalog = katalogdaten.katalog()["querschnittsanalyse"]["vorlagen"]
         self.assertEqual([v["schluessel"] for v in katalog],
                          ["rechteck", "tbalken", "doppel_t", "trapez", "hohlkasten", "aufbeton",
                           "kreis"])
@@ -258,7 +259,7 @@ class TestBewehrungJeLage(unittest.TestCase):
         self.assertEqual([x["stoff"] for x in teile.polygone], ["", "aufbeton"])
 
     def test_der_katalog_der_lagen(self):
-        q = api.katalog()["querschnittsanalyse"]
+        q = katalogdaten.katalog()["querschnittsanalyse"]
         rechteck = q["vorlagen"][0]
         self.assertEqual([(l["schluessel"], l["name"], l["kurz"],
                            [(m["schluessel"], m["heisst"], m["vorgabe"]) for m in l["masse"]])
