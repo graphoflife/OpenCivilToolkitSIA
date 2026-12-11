@@ -1,37 +1,43 @@
 ---
-erzeugt: 8ecacbd4a22c
+erzeugt: 0281f6400d21
 art: modul
 tags: [modul]
 ---
 > [!abstract] opencivil/stabwerk/modell.py
-> was gerechnet wird: das ebene Stabwerk in SI.
+> was gerechnet wird: das Stabwerk in SI, im Raum.
 > Paket [[opencivil.stabwerk]] · [Quelltext](../../opencivil/stabwerk/modell.py)
 
 ## VERANTWORTUNG
 
 Die Eingabe des Rechenkerns, ohne Oberflaeche und ohne Projekt: Knoten,
 Staebe, Lager, Lasten, Lastfaelle und Kombinationen, alles in N, m und rad.
-Aus der Beschreibung eines Balkensystems baut sie
-[[opencivil.projekt.balkensystem]]; gerechnet wird in
-[[opencivil.stabwerk.system|system]], als System im Raum, das in seiner
-x-z-Ebene liegt.
+Gerechnet wird in [[opencivil.stabwerk.system|system]], immer im Raum. Ein
+ebenes System beschreibt [[opencivil.stabwerk.eben|eben]] und wird dort zu
+einem im Raum. Was beide teilen – wie eine Richtung gehalten ist
+([[opencivil.stabwerk.modell#Halt|Halt]]), die Arten der Lasten, Lastfall und Kombination –, steht
+hier. Bis 2026-12-11 stand dieses Modell in `stabwerk3d/modell.py` und
+an dieser Stelle das ebene.
 
 
 ## DIE ACHSEN DES SYSTEMS
 
-`x` nach rechts, `z` nach oben, Drehungen im Gegenuhrzeigersinn.
-Verschiebungen und Lagerkraefte sind positiv entlang dieser Achsen; eine
-Lagerkraft nach oben ist positiv.
+`x` und `y` waagrecht, `z` nach oben, ein Rechtssystem; Drehungen im
+Rechtssinn um ihre Achse. Verschiebungen und Lagerkraefte sind positiv
+entlang dieser Achsen. Liegt ein Rahmen in der x-z-Ebene, sieht man ihn wie
+im 2D-Balkensystem: x nach rechts, z nach oben – `y` zeigt dann vom
+Betrachter weg, und eine Drehung im Gegenuhrzeigersinn ist eine um `-y`.
 
 
 ## LASTEN MIT RICHTUNG
 
-Eine Kraftlast traegt ihre Richtung und ist positiv in Pfeilrichtung
-([[opencivil.stabwerk.modell#Lastrichtung|Lastrichtung]]): «senkrecht» nach unten, wie die Schwerkraft,
-«waagrecht» nach rechts, «quer» zur gestrichelten Faser des Stabs, «laengs»
-vom Anfang zum Ende. Momentlasten drehen im Gegenuhrzeigersinn. Senkrechte und
-waagrechte Lasten gelten je Meter Stab – oder, mit `projiziert`, je Meter
-der Projektion, wie Schnee auf einem geneigten Dach.
+Eine Kraftlast ist positiv in ihrer Richtung ([[opencivil.stabwerk.modell#Richtung|Richtung]]):
+«senkrecht» nach unten, wie die Schwerkraft, in x, y oder z des Systems,
+oder laengs, quer y oder quer z in den Achsen des Stabs
+([[opencivil.stabwerk.raumstab|raumstab]]). Eine Momentlast dreht im Rechtssinn um
+ihre Richtung – laengs ist sie ein Torsionsmoment. Lasten in Richtungen des
+Systems gelten je Meter Stab – oder, mit `projiziert`, je Meter seiner
+Projektion auf die Ebene senkrecht zur Richtung, wie Schnee auf einem
+geneigten Dach.
 
 
 ## HALT
@@ -72,54 +78,6 @@ def feder(steifigkeit: float) -> Halt
 
 Von einer Feder gehalten, mit dieser Steifigkeit.
 
-### Lastrichtung
-
-```python
-class Lastrichtung(Wahl)
-```
-
-Wohin eine Kraftlast zeigt, wenn ihr Wert positiv ist.
-
-- `SENKRECHT = 'senkrecht'`
-- `WAAGRECHT = 'waagrecht'`
-- `QUER = 'quer'`
-- `LAENGS = 'laengs'`
-
-#### Lastrichtung.beschriftung
-
-```python
-@property
-def beschriftung(self) -> str
-```
-
-#### Lastrichtung.stabachse
-
-```python
-@property
-def stabachse(self) -> Optional[str]
-```
-
-In welcher Achse des Stabs sie liegt: `x` laengs, `z` quer – zur
-gestrichelten Faser. Keine, wenn sie im System liegt.
-
-#### Lastrichtung.im_system
-
-```python
-@property
-def im_system(self) -> bool
-```
-
-Ob sie in den Achsen des Systems liegt – und nicht in denen des Stabs.
-
-#### Lastrichtung.systemvektor
-
-```python
-@property
-def systemvektor(self) -> Optional[Tuple[float, float]]
-```
-
-Die Richtung `(x, z)`, wenn sie im System liegt.
-
 ### Lastart
 
 ```python
@@ -154,6 +112,74 @@ def verteilt(self) -> bool
 def kraft(self) -> bool
 ```
 
+### Richtung
+
+```python
+class Richtung(Wahl)
+```
+
+Wohin eine Kraftlast zeigt – oder um welche Achse eine Momentlast dreht –, wenn ihr Wert positiv ist.
+
+- `SENKRECHT = 'senkrecht'`
+- `X = 'x'`
+- `Y = 'y'`
+- `Z = 'z'`
+- `LAENGS = 'laengs'`
+- `QUER_Y = 'quer_y'`
+- `QUER_Z = 'quer_z'`
+
+#### Richtung.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Richtung.stabachse
+
+```python
+@property
+def stabachse(self) -> Optional[str]
+```
+
+In welcher Achse des Stabs sie liegt – keine, wenn sie im System liegt.
+
+#### Richtung.im_system
+
+```python
+@property
+def im_system(self) -> bool
+```
+
+Ob sie in den Achsen des Systems liegt – und nicht in denen des Stabs.
+
+#### Richtung.systemvektor
+
+```python
+@property
+def systemvektor(self) -> Optional[Vektor]
+```
+
+Die Richtung, wenn sie im System liegt.
+
+#### Richtung.vektor
+
+```python
+def vektor(self, achsen: Sequence[Vektor]) -> Vektor
+```
+
+Die Richtung als Einheitsvektor im System, fuer einen Stab mit den Achsen `(x, y, z)`.
+
+#### Richtung.projektion
+
+```python
+def projektion(self, achsen: Sequence[Vektor]) -> float
+```
+
+Laenge der Projektion je Meter Stab, auf die Ebene senkrecht zu dieser
+Richtung – in der Ebene `|cos α|` fuer senkrecht, `|sin α|` fuer
+waagrecht.
+
 ### Knoten
 
 ```python
@@ -163,6 +189,7 @@ class Knoten
 
 - `name: str`
 - `x: float`
+- `y: float`
 - `z: float`
 
 ### Lager
@@ -172,13 +199,30 @@ class Knoten
 class Lager
 ```
 
-Ein Lager an einem Knoten – je Richtung frei, fest oder Feder.
+Ein Lager an einem Knoten – je Richtung des Systems frei, fest oder Feder.
 
 - `name: str`
 - `knoten: str`
 - `x: Halt = FREI` – In N/m, wenn Feder.
+- `y: Halt = FREI`
 - `z: Halt = FREI`
-- `phi: Halt = FREI` – In Nm/rad, wenn Feder.
+- `phi_x: Halt = FREI` – In Nm/rad, wenn Feder.
+- `phi_y: Halt = FREI`
+- `phi_z: Halt = FREI`
+
+#### Lager.verschiebungen
+
+```python
+@property
+def verschiebungen(self) -> Tuple[Halt, Halt, Halt]
+```
+
+#### Lager.drehungen
+
+```python
+@property
+def drehungen(self) -> Tuple[Halt, Halt, Halt]
+```
 
 ### Stab
 
@@ -189,19 +233,26 @@ class Stab
 
 Eine Linie des Systems – ein Stab, der traegt, oder nur ein Linienlager.
 
-`quer` und `laengs` sind die Linienlager: frei, fest oder eine
-Bettung in N/m². Die Gelenke gelten fuer das Moment am Ende.
+`drehung` ist der Drehwinkel β seiner Achsen um x, in rad. Die
+Linienlager halten laengs und quer in y und z des Stabs: frei, fest oder
+eine Bettung in N/m². Ein Gelenk loest am Stabende alle drei Momente,
+wie ein Kugelgelenk; mit Gelenken an beiden Enden traegt der Stab keine
+Torsion ([[opencivil.stabwerk.system|system]]).
 
 - `name: str`
 - `a: str`
 - `b: str`
 - `EA: float = 0.0` – N.
-- `EI: float = 0.0` – Nm².
+- `EI_y: float = 0.0` – Nm² – Biegung um y, in der x-z-Ebene des Stabs.
+- `EI_z: float = 0.0` – Nm² – Biegung um z, in der x-y-Ebene des Stabs.
+- `GI_T: float = 0.0` – Nm² – Torsion.
+- `drehung: float = 0.0`
 - `traegt: bool = True`
 - `gelenk_a: bool = False`
 - `gelenk_b: bool = False`
-- `quer: Halt = FREI`
 - `laengs: Halt = FREI`
+- `quer_y: Halt = FREI`
+- `quer_z: Halt = FREI`
 
 ### Stablast
 
@@ -218,7 +269,7 @@ Werte in N/m, N, Nm oder Nm/m, positiv in ihrer Richtung.
 - `art: Lastart`
 - `wert_a: float`
 - `wert_b: Optional[float] = None` – Am Ende des belasteten Bereichs – `None`: wie am Anfang.
-- `richtung: Lastrichtung = Lastrichtung.SENKRECHT`
+- `richtung: Richtung = Richtung.SENKRECHT`
 - `von: float = 0.0`
 - `bis: Optional[float] = None`
 - `projiziert: bool = False`
@@ -236,12 +287,11 @@ def mal(self, faktor: float) -> 'Stablast'
 class Knotenlast
 ```
 
-Eine Last an einem Knoten, in den Achsen des Systems: N, N, Nm.
+Eine Last an einem Knoten, in den Achsen des Systems: N und Nm.
 
 - `knoten: str`
-- `Fx: float = 0.0`
-- `Fz: float = 0.0`
-- `M: float = 0.0`
+- `F: Vektor = (0.0, 0.0, 0.0)`
+- `M: Vektor = (0.0, 0.0, 0.0)`
 
 #### Knotenlast.mal
 
@@ -257,7 +307,7 @@ class Lastfall
 ```
 
 - `name: str`
-- `lasten: List[Last] = field(default_factory=list)`
+- `lasten: List[Any] = field(default_factory=list)` – Seine Lasten – im Raum ([[opencivil.stabwerk.modell#Lastfall|Last]]) oder in der Ebene ([[opencivil.stabwerk.eben|Last]]).
 
 ### Kombination
 
@@ -304,17 +354,19 @@ gewichteten Lastfaelle. Eben wie raeumlich: eine Last kann `mal`.
 ## Braucht
 
 - [[opencivil.core.wahl]]
+- [[opencivil.stabwerk.raum]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.balkensystem]]
+- [[opencivil.projekt.aufbau.balkensystem3d]]
 - [[opencivil.projekt.balkensystem]]
+- [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.stabwerk.art]]
+- [[opencivil.stabwerk.eben]]
 - [[opencivil.stabwerk.herleitung]]
+- [[opencivil.stabwerk.raumstab]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.system]]
-- [[opencivil.stabwerk3d.modell]]
-- [[opencivil.stabwerk3d.rechnung]]
-- [[opencivil.stabwerk3d.stab]]
 - [[opencivil.web.systemkatalog]]

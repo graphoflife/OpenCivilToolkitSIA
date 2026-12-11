@@ -15,7 +15,7 @@ from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.holz import HOLZSORTEN, STAUCHBARKEIT, Holzart, holz
 from opencivil.querschnitt.werkstoffgesetz import Holzgesetz, HolzPlastisch
-from opencivil.stabwerk3d.rechnung import RAUMKENNWERTE
+from opencivil.stabwerk.rechnung import RAUMKENNWERTE
 from opencivil.web import dienst
 from opencivil.web.api import katalog
 from tests.traeger import traeger

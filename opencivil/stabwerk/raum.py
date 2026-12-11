@@ -1,5 +1,5 @@
 """
-opencivil/stabwerk3d/raum.py -- Vektoren, Richtungen und Strecken im Raum.
+opencivil/stabwerk/raum.py -- Vektoren, Richtungen und Strecken im Raum.
 
 VERANTWORTUNG:
 Die Geometrie des raeumlichen Stabwerks: Vektoren als Tupel ``(x, y, z)``,

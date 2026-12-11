@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c7e1644dd23
+erzeugt: 4b78a3503e39
 art: modul
 tags: [modul]
 ---
@@ -37,7 +37,7 @@ welche gilt, sagt die Art der Rechnung. Eine Lage oder Verschiebung ist eine
 Liste mit einer Zahl je Achse des Systems – `[x, z]` in der Ebene,
 `[x, y, z]` im Raum –, die Drehung eines Knotens eine Liste mit einer Zahl
 je Drehachse. Ein Stab hat seine Achsen im System: `x` laengs, `z` zur
-gestrichelten Faser, im Raum dazu `y` ([[opencivil.stabwerk3d.stab]]) –
+gestrichelten Faser, im Raum dazu `y` ([[opencivil.stabwerk.raumstab]]) –
 dorthin traegt ein Bild einen positiven Wert auf. In der Ebene steht `y`
 jedes Stabs senkrecht auf ihr, wie `y` des Systems: ein Stab zeigt dort
 die Achsen, die heissen wie die des Systems.
@@ -63,7 +63,7 @@ Was eben und im Raum verschieden ist – die Form der Daten bleibt dieselbe.
 - `groessen: Dict[str, Anzeigegroesse]` – Was die Proben eines Stabs je Stelle tragen, ausser `x` und der Verschiebung – und wovon die Uebersicht je Stab und Fall den kleinsten und den groessten Wert hat.
 - `schnittgroessen: Tuple[str, ...]` – Welche der `groessen` Schnittgroessen sind – die Zusammenfassung zeigt sie.
 - `durchbiegungen: Tuple[Tuple[str, str], ...]` – Die Durchbiegungen gegen die Sehne, je mit der Achse des Stabs, in die sie positiv zeigt.
-- `felder: Dict[str, str] = field(default_factory=dict)` – Je Groesse ihr Feld im Verlauf, wo es anders heisst ([[opencivil.stabwerk.verlauf#Konstanten|IN_DER_EBENE]]).
+- `felder: Mapping[str, str] = field(default_factory=dict)` – Je Groesse ihr Feld im Verlauf, wo es anders heisst ([[opencivil.stabwerk.art#Art|felder]]).
 
 #### Darstellung.feld
 
@@ -208,10 +208,10 @@ fuer eine Linie ohne Stab, in den Koordinaten der Zeichnung
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.stabwerk.art]]
+- [[opencivil.stabwerk.raum]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.stabwerk.verlauf]]
-- [[opencivil.stabwerk3d.raum]]
 - [[opencivil.web.anzeige]]
 
 ## Gebraucht von

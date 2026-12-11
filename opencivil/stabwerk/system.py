@@ -2,8 +2,8 @@
 opencivil/stabwerk/system.py -- das Stabwerk, eben und im Raum: Unbekannte, Zusammenbau, Loesen.
 
 VERANTWORTUNG:
-Aus einem System -- eben (:mod:`opencivil.stabwerk.modell`) oder im Raum
-(:mod:`opencivil.stabwerk3d.modell`) -- die Unbekannten, die
+Aus einem System -- eben (:mod:`opencivil.stabwerk.eben`) oder im Raum
+(:mod:`opencivil.stabwerk.modell`) -- die Unbekannten, die
 Steifigkeitsmatrix und je Lastfall und Kombination die rechte Seite -- und
 nach dem Loesen Verschiebungen, Stabendkraefte und Lagerkraefte. Wie die
 Schnittgroessen laengs der Staebe verlaufen, rechnet
@@ -11,7 +11,7 @@ Schnittgroessen laengs der Staebe verlaufen, rechnet
 
 EBEN UND IM RAUM:
 Gerechnet wird immer im Raum, mit den Staeben aus
-:mod:`opencivil.stabwerk3d.stab`. Was die Ebene anders macht, sagt ihre
+:mod:`opencivil.stabwerk.raumstab`. Was die Ebene anders macht, sagt ihre
 Art (:mod:`~opencivil.stabwerk.art`): in welchen Richtungen sich ein Ort
 verschiebt und um welche Achsen er sich dreht, ob ein Stab sich auch quer
 zur Ebene biegt und Torsion traegt, wie seine Achsen liegen. Was aus der
@@ -31,7 +31,7 @@ Beschreibung -- oder ein Punkt im Innern eines Stabs, wo er geteilt ist:
   groessten β quer und laengs. Hoechstens :data:`TEILE_HOECHSTENS`.
 
 Zwischen zwei Orten liegt ein Teilstab -- ein Stab im Sinn von
-:mod:`~opencivil.stabwerk3d.stab`.
+:mod:`~opencivil.stabwerk.raumstab`.
 
 UNBEKANNTE:
 Je Ort seine Verschiebungen und Drehungen, weniger was festgehalten ist --
@@ -88,9 +88,9 @@ from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.art import Art, Werte
 from opencivil.stabwerk.matrix import Profilmatrix, Zerlegung, nummerierung
 from opencivil.stabwerk.modell import Lastfall, kombiniert
-from opencivil.stabwerk3d import stab as st3
-from opencivil.stabwerk3d.modell import Knotenlast, Stab, Stablast, System
-from opencivil.stabwerk3d.raum import (
+from opencivil.stabwerk import raumstab as st3
+from opencivil.stabwerk.modell import Knotenlast, Stab, Stablast, System
+from opencivil.stabwerk.raum import (
     ACHSEN, NULL, TOLERANZ, Vektor, addiere, betrag, im_system, in_achsen, kreuzen, mal, minus,
     orthonormal, plus, punkt, skalar, stelle_auf,
 )

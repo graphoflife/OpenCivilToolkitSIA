@@ -82,7 +82,7 @@ _A = Kennwert("A", MM2, 0, "Querschnittsfläche")
 #: Was ein Stab des ebenen Rahmens braucht: ``I`` um die Achse senkrecht zur Ebene.
 EBEN = (_A, Kennwert("I", MIO_MM4, 2, "Flächenträgheitsmoment"))
 
-#: Was ein Stab im Raum braucht (:mod:`opencivil.stabwerk3d`).
+#: Was ein Stab im Raum braucht (:data:`~opencivil.stabwerk.art.RAUM`).
 RAEUMLICH = (_A, Kennwert("I_y", MIO_MM4, 2, "Flächenträgheitsmoment um y"),
              Kennwert("I_z", MIO_MM4, 2, "Flächenträgheitsmoment um z"),
              Kennwert("I_T", MIO_MM4, 2, "Torsionsträgheitsmoment"))

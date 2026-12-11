@@ -1,5 +1,5 @@
 ---
-erzeugt: db9a5f12943d
+erzeugt: 72c196238c36
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -343,22 +343,19 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.spannungsanalyse.schnitt]] – das Paar eines gezeichneten Querschnitts.
 - [[opencivil.stabwerk]] – Stabwerke nach der Steifigkeitsmethode, eben und im Raum.
     - [[opencivil.stabwerk.art]] – eben oder im Raum: was die beiden Balkensysteme unterscheidet.
+    - [[opencivil.stabwerk.eben]] – das ebene Stabwerk in SI, und wie es eines im Raum wird.
     - [[opencivil.stabwerk.herleitung]] – wie ein Balkensystem seine Rechnung aufschreibt.
     - [[opencivil.stabwerk.matrix]] – das Gleichungssystem eines Stabwerks.
-    - [[opencivil.stabwerk.modell]] – was gerechnet wird: das ebene Stabwerk in SI.
+    - [[opencivil.stabwerk.modell]] – was gerechnet wird: das Stabwerk in SI, im Raum.
     - [[opencivil.stabwerk.querschnitte]] – die Querschnitte der Staebe, nach Vorlage.
+    - [[opencivil.stabwerk.raum]] – Vektoren, Richtungen und Strecken im Raum.
+    - [[opencivil.stabwerk.raumstab]] – der raeumliche Stab: drei ebene in einem.
     - [[opencivil.stabwerk.rechnung]] – das Balkensystem im Rechenwerk.
     - [[opencivil.stabwerk.stab]] – der ebene Stab: Steifigkeit, Lasten, Bettung.
     - [[opencivil.stabwerk.stabquerschnitt]] – woher A und I eines Stabs kommen.
     - [[opencivil.stabwerk.stellen]] – die massgebenden Stellen eines Balkensystems fuer einen Querschnitt.
     - [[opencivil.stabwerk.system]] – das Stabwerk, eben und im Raum: Unbekannte, Zusammenbau, Loesen.
     - [[opencivil.stabwerk.verlauf]] – Schnittgroessen und Biegelinien laengs eines Stabs, eben und im Raum.
-- [[opencivil.stabwerk3d]] – was ein Stabwerk im Raum braucht.
-    - [[opencivil.stabwerk3d.herleitung]] – wie ein 3D-Balkensystem seine Rechnung aufschreibt.
-    - [[opencivil.stabwerk3d.modell]] – was gerechnet wird: das raeumliche Stabwerk in SI.
-    - [[opencivil.stabwerk3d.raum]] – Vektoren, Richtungen und Strecken im Raum.
-    - [[opencivil.stabwerk3d.rechnung]] – das 3D-Balkensystem im Rechenwerk.
-    - [[opencivil.stabwerk3d.stab]] – der raeumliche Stab: drei ebene in einem.
 - [[opencivil.stahlbau]] – Stahlquerschnitte nach SIA 263:2013.
     - [[opencivil.stahlbau.klasse]] – die Querschnittsklasse nach SIA 263:2013.
     - [[opencivil.stahlbau.querschnitt]] – ein gezeichneter Querschnitt aus Baustahl.

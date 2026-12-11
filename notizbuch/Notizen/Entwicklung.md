@@ -620,6 +620,28 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     tief ein Polygon verschachtelt ist, zählt `geometrie.tiefen` – bis
     dahin viermal (Abtrennen, Torsion, zwei Bilder).
   - Keine Zahl ändert sich.
+- **3.13 Das Stabwerk: eine Herleitung, ein Paket** (2026-12-11).
+  - Das ebene und das räumliche Balkensystem schreiben ihre Rechnung mit
+    derselben Herleitung (`stabwerk/herleitung.py`). Sie liest das System,
+    wie der Kern es rechnet, im Raum; was die Ebene anders nennt und
+    anders sagt, steht an ihrer Art (`stabwerk/art.py`): die Namen der
+    Achsen, Schnittgrössen und Durchbiegungen, die Spalten der Tabellen
+    und die Sätze der Ansätze. Bis dahin hatte der Raum eine eigene
+    Herleitung neben der ebenen, mit denselben sieben Teilen, und die
+    Namen der Ebene standen in vier Tabellen ausserhalb der Art. Die
+    Spalten der Steifigkeiten kommen mit Zeichen und Einheit aus dem
+    System selbst.
+  - `stabwerk3d/` gibt es nicht mehr: das räumliche Modell ist
+    `stabwerk/modell.py` und trägt, was beide teilen (Halt, Arten der
+    Lasten, Lastfall, Kombination); das ebene ist `stabwerk/eben.py` und
+    sagt selbst, wie es ein System im Raum wird (`eben.im_raum`, bis dahin
+    in der Art). Dazu `stabwerk/raum.py`, der Stab im Raum als
+    `stabwerk/raumstab.py` und beide Balkensysteme in
+    `stabwerk/rechnung.py`.
+  - Ein Test schickt je Feld der Ebene einen Wert, der nicht die Vorgabe
+    ist, in den Raum (`tests/test_stabwerk_eben.py`): ein neues Feld, das
+    die Übertragung nicht kennt, macht ihn rot, statt still wegzufallen.
+  - Der Bericht bleibt Zeichen für Zeichen gleich; keine Zahl ändert sich.
 
 ---
 

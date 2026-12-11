@@ -15,8 +15,8 @@ from opencivil.projekt.aufbau import balkensystem3d as aufbau3d
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
 from opencivil.stabwerk.rechnung import STABKENNWERTE
-from opencivil.stabwerk3d.modell import Richtung
-from opencivil.stabwerk3d.rechnung import RAUMKENNWERTE
+from opencivil.stabwerk.modell import Richtung
+from opencivil.stabwerk.rechnung import RAUMKENNWERTE
 from opencivil.web import api, dienst
 
 

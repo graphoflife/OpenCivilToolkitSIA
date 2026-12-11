@@ -8,16 +8,15 @@ Vorzeichen der Baustatik: N > 0 Zug, M > 0 zieht an der gestrichelten Faser
 import math
 import unittest
 
-from opencivil.stabwerk.modell import (
-    FEST, Knoten, Knotenlast, Lager, Lastart, Lastfall, Stab, Stablast, System, feder,
-)
+from opencivil.stabwerk.eben import Knoten, Knotenlast, Lager, Stab, Stablast, System
+from opencivil.stabwerk.modell import FEST, Lastart, Lastfall, feder
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk import system as kern
 from opencivil.stabwerk.art import EBENE
 from opencivil.stabwerk.verlauf import (
     Extrem, Grenzwert, Polynom, ebener_verlauf, grenzwerte, verlaeufe, vorderste_extreme,
 )
-from opencivil.stabwerk3d import stab as st3
+from opencivil.stabwerk import raumstab as st3
 
 EI, EA = 50e6, 5e9
 q = 10e3

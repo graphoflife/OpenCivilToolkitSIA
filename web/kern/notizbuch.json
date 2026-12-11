@@ -13682,9 +13682,39 @@
       "art": "modul",
       "kurz": "eben oder im Raum: was die beiden Balkensysteme unterscheidet.",
       "stichworte": [
+        "Ansatz",
+        "Ansatz.schreiben",
+        "Saetze",
         "Art",
+        "Art.feld",
         "Art.werte",
-        "_im_raum",
+        "Art.je_achse",
+        "Art.lagerkraefte",
+        "Art.summen",
+        "drehzeichen",
+        "_index"
+      ]
+    },
+    {
+      "name": "opencivil.stabwerk.eben",
+      "pfad": "Python/opencivil.stabwerk.eben.md",
+      "art": "modul",
+      "kurz": "das ebene Stabwerk in SI, und wie es eines im Raum wird.",
+      "stichworte": [
+        "Lastrichtung",
+        "Lastrichtung.beschriftung",
+        "Lastrichtung.stabachse",
+        "Lastrichtung.im_system",
+        "Lastrichtung.systemvektor",
+        "Knoten",
+        "Lager",
+        "Stab",
+        "Stablast",
+        "Stablast.mal",
+        "Knotenlast",
+        "Knotenlast.mal",
+        "System",
+        "im_raum",
         "_last_im_raum"
       ]
     },
@@ -13701,9 +13731,10 @@
         "teilname",
         "unbekannte",
         "kopf_eines_falls",
-        "lagerkraefte",
-        "extremwerte",
-        "gleichgewicht",
+        "_verschiebungen",
+        "_stabenden",
+        "_extremwerte",
+        "_gleichgewicht",
         "_zahl",
         "matrix_latex"
       ]
@@ -13735,22 +13766,26 @@
       "name": "opencivil.stabwerk.modell",
       "pfad": "Python/opencivil.stabwerk.modell.md",
       "art": "modul",
-      "kurz": "was gerechnet wird: das ebene Stabwerk in SI.",
+      "kurz": "was gerechnet wird: das Stabwerk in SI, im Raum.",
       "stichworte": [
         "Halt",
         "Halt.frei",
         "feder",
-        "Lastrichtung",
-        "Lastrichtung.beschriftung",
-        "Lastrichtung.stabachse",
-        "Lastrichtung.im_system",
-        "Lastrichtung.systemvektor",
         "Lastart",
         "Lastart.beschriftung",
         "Lastart.verteilt",
         "Lastart.kraft",
+        "Richtung",
+        "Richtung.beschriftung",
+        "Richtung.stabachse",
+        "Richtung.im_system",
+        "Richtung.systemvektor",
+        "Richtung.vektor",
+        "Richtung.projektion",
         "Knoten",
         "Lager",
+        "Lager.verschiebungen",
+        "Lager.drehungen",
         "Stab",
         "Stablast",
         "Stablast.mal",
@@ -13785,6 +13820,53 @@
       ]
     },
     {
+      "name": "opencivil.stabwerk.raum",
+      "pfad": "Python/opencivil.stabwerk.raum.md",
+      "art": "modul",
+      "kurz": "Vektoren, Richtungen und Strecken im Raum.",
+      "stichworte": [
+        "skalar",
+        "kreuz",
+        "mal",
+        "plus",
+        "minus",
+        "betrag",
+        "punkt",
+        "im_system",
+        "addiere",
+        "orthonormal",
+        "in_achsen",
+        "stelle_auf",
+        "kreuzen"
+      ]
+    },
+    {
+      "name": "opencivil.stabwerk.raumstab",
+      "pfad": "Python/opencivil.stabwerk.raumstab.md",
+      "art": "modul",
+      "kurz": "der raeumliche Stab: drei ebene in einem.",
+      "stichworte": [
+        "achsen",
+        "achsen_eben",
+        "_lotrecht",
+        "drehung_umgekehrt",
+        "steifigkeit",
+        "bettung",
+        "Lasten",
+        "Lasten.dazu",
+        "Lasten.mit_torsion",
+        "strecke",
+        "punkt",
+        "aufteilen",
+        "knotenlasten",
+        "eben",
+        "eben_matrix",
+        "lastbereich",
+        "lokal",
+        "resultierende"
+      ]
+    },
+    {
       "name": "opencivil.stabwerk.rechnung",
       "pfad": "Python/opencivil.stabwerk.rechnung.md",
       "art": "modul",
@@ -13815,8 +13897,8 @@
         "Stabwerksrechnung._ohne_modul",
         "Stabwerksrechnung._keine_hauptachsen",
         "Stabwerksrechnung._eigenlast",
-        "Stabwerksrechnung._schreiben",
         "Balkensystem",
+        "Balkensystem3d",
         "_gewicht_je_meter",
         "_modul_mal_kennwert"
       ]
@@ -13967,104 +14049,6 @@
         "_hermite",
         "_verschoben",
         "_schieben"
-      ]
-    },
-    {
-      "name": "opencivil.stabwerk3d",
-      "pfad": "Python/opencivil.stabwerk3d.md",
-      "art": "modul",
-      "kurz": "was ein Stabwerk im Raum braucht.",
-      "stichworte": []
-    },
-    {
-      "name": "opencivil.stabwerk3d.herleitung",
-      "pfad": "Python/opencivil.stabwerk3d.herleitung.md",
-      "art": "modul",
-      "kurz": "wie ein 3D-Balkensystem seine Rechnung aufschreibt.",
-      "stichworte": [
-        "schreiben",
-        "_verschiebungen"
-      ]
-    },
-    {
-      "name": "opencivil.stabwerk3d.modell",
-      "pfad": "Python/opencivil.stabwerk3d.modell.md",
-      "art": "modul",
-      "kurz": "was gerechnet wird: das raeumliche Stabwerk in SI.",
-      "stichworte": [
-        "Richtung",
-        "Richtung.beschriftung",
-        "Richtung.stabachse",
-        "Richtung.im_system",
-        "Richtung.systemvektor",
-        "Richtung.vektor",
-        "Richtung.projektion",
-        "Knoten",
-        "Lager",
-        "Lager.verschiebungen",
-        "Lager.drehungen",
-        "Stab",
-        "Stablast",
-        "Stablast.mal",
-        "Knotenlast",
-        "Knotenlast.mal",
-        "System"
-      ]
-    },
-    {
-      "name": "opencivil.stabwerk3d.raum",
-      "pfad": "Python/opencivil.stabwerk3d.raum.md",
-      "art": "modul",
-      "kurz": "Vektoren, Richtungen und Strecken im Raum.",
-      "stichworte": [
-        "skalar",
-        "kreuz",
-        "mal",
-        "plus",
-        "minus",
-        "betrag",
-        "punkt",
-        "im_system",
-        "addiere",
-        "orthonormal",
-        "in_achsen",
-        "stelle_auf",
-        "kreuzen"
-      ]
-    },
-    {
-      "name": "opencivil.stabwerk3d.rechnung",
-      "pfad": "Python/opencivil.stabwerk3d.rechnung.md",
-      "art": "modul",
-      "kurz": "das 3D-Balkensystem im Rechenwerk.",
-      "stichworte": [
-        "Balkensystem3d"
-      ]
-    },
-    {
-      "name": "opencivil.stabwerk3d.stab",
-      "pfad": "Python/opencivil.stabwerk3d.stab.md",
-      "art": "modul",
-      "kurz": "der raeumliche Stab: drei ebene in einem.",
-      "stichworte": [
-        "achsen",
-        "achsen_eben",
-        "_lotrecht",
-        "drehung_umgekehrt",
-        "steifigkeit",
-        "bettung",
-        "Lasten",
-        "Lasten.dazu",
-        "Lasten.mit_torsion",
-        "strecke",
-        "punkt",
-        "aufteilen",
-        "knotenlasten",
-        "eben",
-        "eben_matrix",
-        "lastbereich",
-        "lokal",
-        "resultierende"
       ]
     },
     {

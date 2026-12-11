@@ -1,5 +1,5 @@
 ---
-erzeugt: 375be8197a48
+erzeugt: 91f4be4390f7
 art: modul
 tags: [modul]
 ---
@@ -14,8 +14,8 @@ Linien, Lagern und Lasten, mit seinen Materialien, Querschnitten,
 Lastfaellen und Kombinationen – wie das 2D-Balkensystem
 ([[opencivil.projekt.balkensystem]]), mit dessen Baukasten
 ([[opencivil.projekt.staebe]]). Was dort ueber Geometrie und Lasten an
-ihren Elementen steht, gilt hier genauso. Gerechnet wird in
-[[opencivil.stabwerk3d]].
+ihren Elementen steht, gilt hier genauso. Gerechnet wird im Stabwerk
+([[opencivil.stabwerk]]), im Raum.
 
 
 ## WAS DER RAUM ANDERS MACHT
@@ -24,7 +24,7 @@ Ein Knoten hat x, y und z; ein Lager haelt je Verschiebung und Drehung
 um die drei Achsen. Eine Linie hat den Drehwinkel β ihres Querschnitts um
 ihre Achse und Linienlager laengs und quer in y und z des Querschnitts.
 Eine Last zeigt senkrecht, in x, y oder z des Systems oder laengs und quer
-in y oder z des Stabs ([[opencivil.stabwerk3d.modell#Richtung|Richtung]]),
+in y oder z des Stabs ([[opencivil.stabwerk.modell#Richtung|Richtung]]),
 eine an einem Knoten nur in eine Richtung des Systems. Ein Querschnitt ist
 nach Vorlage, ein Stahlprofil – y die starke Achse, gedreht wird mit β –,
 von Hand mit I_y, I_z und I_T oder aus einer Platte oder
@@ -48,7 +48,7 @@ Federn in kN/m und kNm/rad, Bettung in kN/m². Umgerechnet wird beim Bauen.
 ## VORZEICHEN
 
 Eine Kraftlast ist positiv in ihrer Richtung, eine Momentlast dreht im
-Rechtssinn um sie ([[opencivil.stabwerk3d.modell]]).
+Rechtssinn um sie ([[opencivil.stabwerk.modell]]).
 
 ## Inhalt
 
@@ -92,7 +92,7 @@ oder ohne Stab, ein Linienlager laengs und quer in y und z.
 - `bis: str = ''`
 - `querschnitt: str = ''` – Kennung des Querschnitts im System (`Q1`); leer: kein Stab, nur eine Linie.
 - `material: str = ''` – Kennung eines Materials des Systems (`M1`) – oder [[opencivil.projekt.staebe#Konstanten|MATERIAL_DES_QUERSCHNITTS]]: der Beton, den eine Platte oder Querschnittsanalyse als Querschnitt mitbringt.
-- `drehung: float = bereich(0.0, heisst='Drehwinkel β', einheit=GRAD)` – Wie weit der Querschnitt um die Achse des Stabs gedreht ist ([[opencivil.stabwerk3d.stab]]).
+- `drehung: float = bereich(0.0, heisst='Drehwinkel β', einheit=GRAD)` – Wie weit der Querschnitt um die Achse des Stabs gedreht ist ([[opencivil.stabwerk.raumstab]]).
 - `gelenk_anfang: bool = False`
 - `gelenk_ende: bool = False`
 - `quer_y: str = einer_von(HALT, 'frei')`
@@ -227,7 +227,7 @@ def _kehrt_um(self, last: RaumstablastEintrag) -> bool
 ```
 
 Umgekehrt zeigen x und y des Stabs in die Gegenrichtung, z bleibt
-([[opencivil.stabwerk3d.stab#drehung_umgekehrt|drehung_umgekehrt]]): eine Kraft
+([[opencivil.stabwerk.raumstab#drehung_umgekehrt|drehung_umgekehrt]]): eine Kraft
 laengs oder quer in y kehrt um, ein Moment um diese Achsen ebenso.
 
 #### Balkensystem3dEintrag.umkehren
@@ -253,10 +253,10 @@ Wie in der Ebene – und der Drehwinkel so, dass der Querschnitt steht wie vorhe
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.staebe]]
+- [[opencivil.stabwerk.modell]]
+- [[opencivil.stabwerk.raum]]
+- [[opencivil.stabwerk.raumstab]]
 - [[opencivil.stabwerk.stabquerschnitt]]
-- [[opencivil.stabwerk3d.modell]]
-- [[opencivil.stabwerk3d.raum]]
-- [[opencivil.stabwerk3d.stab]]
 
 ## Gebraucht von
 

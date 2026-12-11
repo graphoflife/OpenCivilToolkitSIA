@@ -1,5 +1,5 @@
 ---
-erzeugt: 106c1fb15834
+erzeugt: c8aba6b77a40
 art: modul
 tags: [modul]
 ---
@@ -301,7 +301,6 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.querschnitt.zugseite]]
 - [[opencivil.spannungsanalyse]]
 - [[opencivil.stabwerk.rechnung]]
-- [[opencivil.stabwerk3d.rechnung]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.stahlprofile.tabelle]]

@@ -10,9 +10,12 @@ das System nach der Steifigkeitsmethode rechnet
 (:mod:`~opencivil.stabwerk.herleitung`).
 
 EBEN UND IM RAUM:
-Das 3D-Balkensystem (:mod:`opencivil.stabwerk3d.rechnung`) tut dasselbe mit
-mehr Kennwerten und Steifigkeiten -- ``I_y``, ``I_z`` und ``I_T``, ``EI_y``,
-``EI_z`` und ``GI_T`` -- und rechnet im Raum. Was beide gleich tun, steht in
+Das 3D-Balkensystem (:class:`Balkensystem3d`) tut dasselbe mit mehr
+Kennwerten und Steifigkeiten -- ``I_y``, ``I_z`` und ``I_T``, ``EI_y``,
+``EI_z`` und ``GI_T`` -- und rechnet im Raum, die Torsion mit ``G_cm`` des
+Betons, ``G_a`` des Baustahls oder G von Hand, am ungerissenen Querschnitt
+und nach St. Venant, ohne Woelbkrafttorsion (nach Vorgabe, nicht
+nachgeschlagen). Was beide gleich tun, steht in
 :class:`Stabwerksrechnung`: welche Kennwerte, Steifigkeiten und
 Materialkennwerte, sagt je System eine Liste, ob eben oder im Raum seine
 Art (:data:`~opencivil.stabwerk.art.EBENE`,
@@ -71,11 +74,12 @@ from opencivil.core.wert import Quelle, WertDef
 from opencivil.material.arten import rollen
 from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff, Baustoffart, mit_index
 from opencivil.stabwerk import herleitung
-from opencivil.stabwerk.modell import Lastart, Lastrichtung, Stablast, System
+from opencivil.stabwerk import eben, modell
+from opencivil.stabwerk.modell import Lastart
 from opencivil.stabwerk.stabquerschnitt import (
-    DEVIATIONSMOMENT, EBEN, Kennwert, Stabquerschnitt, keine_hauptachsen,
+    DEVIATIONSMOMENT, EBEN, RAEUMLICH, Kennwert, Stabquerschnitt, keine_hauptachsen,
 )
-from opencivil.stabwerk.art import EBENE, Art
+from opencivil.stabwerk.art import EBENE, RAUM, Art
 from opencivil.stabwerk.system import Ergebnis, Fall, Meldung, rechnen
 from opencivil.stabwerk.verlauf import Stabverlauf, verlaeufe
 
@@ -123,6 +127,9 @@ def stoffkennwerte(kennwerte: Sequence[Materialkennwert]) -> Dict[Baustoffart, D
 
 #: Welche Kennwerte eines Baustoffs ein Stab in der Ebene aus ihm nimmt.
 STABKENNWERTE = stoffkennwerte((E_MODUL, DICHTE))
+
+#: Welche Kennwerte eines Baustoffs ein Stab im Raum aus ihm nimmt.
+RAUMKENNWERTE = stoffkennwerte((E_MODUL, DICHTE, SCHUBMODUL))
 
 #: Die Themen der Formelsammlung: was am Querschnitt haengt, und die Rechnung.
 QUERSCHNITTE = "Stabquerschnitte"
@@ -218,7 +225,9 @@ class Systembefund:
     Falls rechnet :meth:`verlaeufe` einmal, wenn jemand sie braucht.
     """
 
-    gerechnet: System
+    gerechnet: Any
+    """Das System seiner Art, eben (:mod:`~opencivil.stabwerk.eben`) oder im Raum."""
+
     ergebnis: Ergebnis
     eigengewicht: Dict[str, float] = field(default_factory=dict)
     """Je tragenden Stab sein Eigengewicht in N/m -- leer, wenn kein Lastfall es bekommt."""
@@ -278,8 +287,9 @@ class Stabwerksrechnung(Rechenobjekt):
     Ein Balkensystem, fertig fuer das Rechenwerk -- was die Ebene und der
     Raum gleich tun, siehe Dateikopf. Je System sagen die Klassenattribute,
     welche Kennwerte, Steifigkeiten und Materialkennwerte es hat und wie es
-    rechnet, und die Methoden ``_eigenlast`` und ``_schreiben``, wie sein
-    Eigengewicht als Last aussieht und wie es seine Herleitung schreibt.
+    rechnet, und die Methode ``_eigenlast``, wie sein Eigengewicht als Last
+    aussieht. Die Herleitung ist fuer beide dieselbe
+    (:mod:`~opencivil.stabwerk.herleitung`).
     """
 
     KENNWERTE: Tuple[Kennwert, ...]
@@ -323,7 +333,7 @@ class Stabwerksrechnung(Rechenobjekt):
         """Je eigenes Material die Wert-IDs seiner :attr:`MATERIALKENNWERTE`."""
 
         self.steifigkeiten: List[Steifigkeit] = []
-        self._zuletzt: Optional[Tuple[System, Ergebnis]] = None
+        self._zuletzt: Optional[Tuple[Any, Ergebnis]] = None
         """Das System, zuletzt geloest, und sein Ergebnis (:meth:`_geloest`)."""
 
         self._aufbauen()
@@ -533,10 +543,10 @@ class Stabwerksrechnung(Rechenobjekt):
             geloest = self._geloest(gerechnet)
             ergebnis = replace(geloest, meldungen=[*meldungen, *geloest.meldungen])
         befund = Systembefund(gerechnet, ergebnis, eigengewicht=eigen)
-        self._schreiben(p, befund)
+        herleitung.schreiben(p, self, befund)
         return Ausfuehrung({}, befund=befund)
 
-    def _geloest(self, gerechnet: System) -> Ergebnis:
+    def _geloest(self, gerechnet: Any) -> Ergebnis:
         """
         Das System ``gerechnet`` nach der Steifigkeitsmethode geloest -- einmal,
         solange es dasselbe bleibt. Eine Querschnittsanalyse, die ihre
@@ -592,10 +602,6 @@ class Stabwerksrechnung(Rechenobjekt):
         """Das Eigengewicht eines Stabs als Last seines Systems: senkrecht, ``g`` in N/m."""
         raise NotImplementedError
 
-    def _schreiben(self, p: Protokoll, befund: Systembefund) -> None:
-        """Die Herleitung."""
-        raise NotImplementedError
-
 
 class Balkensystem(Stabwerksrechnung):
     """Ein ebenes Balkensystem, fertig fuer das Rechenwerk."""
@@ -606,12 +612,28 @@ class Balkensystem(Stabwerksrechnung):
     MATERIALKENNWERTE = (E_MODUL, DICHTE)
     ART = EBENE
 
-    def _eigenlast(self, stab: str, g: float) -> Stablast:
-        return Stablast(stab=stab, art=Lastart.LINIENLAST, wert_a=g,
-                        richtung=Lastrichtung.SENKRECHT)
+    def _eigenlast(self, stab: str, g: float) -> eben.Stablast:
+        return eben.Stablast(stab=stab, art=Lastart.LINIENLAST, wert_a=g,
+                             richtung=eben.Lastrichtung.SENKRECHT)
 
-    def _schreiben(self, p: Protokoll, befund: Systembefund) -> None:
-        herleitung.schreiben(p, self, befund)
+
+class Balkensystem3d(Stabwerksrechnung):
+    """Ein 3D-Balkensystem, fertig fuer das Rechenwerk."""
+
+    WAS = "3D-Balkensystem"
+    KENNWERTE = RAEUMLICH
+    STEIFIGKEITEN = (
+        DEHNSTEIFIGKEIT,
+        Steifigkeitsformel("EI_y", KNM2, "Biegesteifigkeit um y", "E", "I_y"),
+        Steifigkeitsformel("EI_z", KNM2, "Biegesteifigkeit um z", "E", "I_z"),
+        Steifigkeitsformel("GI_T", KNM2, "Torsionssteifigkeit", "G", "I_T"),
+    )
+    MATERIALKENNWERTE = (E_MODUL, DICHTE, SCHUBMODUL)
+    ART = RAUM
+
+    def _eigenlast(self, stab: str, g: float) -> modell.Stablast:
+        return modell.Stablast(stab=stab, art=Lastart.LINIENLAST, wert_a=g,
+                               richtung=modell.Richtung.SENKRECHT)
 
 
 def _gewicht_je_meter(rho: Groesse, g: Groesse, A: Groesse) -> Groesse:

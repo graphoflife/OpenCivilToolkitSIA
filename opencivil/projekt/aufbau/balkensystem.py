@@ -46,10 +46,8 @@ from opencivil.stabwerk.rechnung import Balkensystem, Materialkennwert, Stabmate
 from opencivil.stabwerk.stabquerschnitt import (
     AusAnalyse, AusPlatte, NachVorlage, Stabquerschnitt, VonHand,
 )
-from opencivil.stabwerk.modell import (
-    FEST, FREI, Halt, Kombination, Knoten, Knotenlast, Lager, Lastfall, Lastrichtung, Stab,
-    Stablast, System, feder,
-)
+from opencivil.stabwerk.eben import Knoten, Knotenlast, Lager, Lastrichtung, Stab, Stablast, System
+from opencivil.stabwerk.modell import FEST, FREI, Halt, Kombination, Lastfall, feder
 from opencivil.stabwerk.system import Meldung
 
 from opencivil.projekt.aufbau.faelle import beiwerte, doppelte_kennungen, faelle_pruefen, ohne_lastfall
@@ -219,7 +217,10 @@ class Uebersetzung:
 
 
 def modell_von(eintrag: BalkensystemEintrag) -> Modell:
-    """Das Stabwerk zum Rechnen, in SI (:mod:`opencivil.stabwerk.modell`) -- siehe :class:`Uebersetzung`."""
+    """
+    Das Stabwerk zum Rechnen, in SI (:mod:`opencivil.stabwerk.eben`) --
+    siehe :class:`Uebersetzung`.
+    """
     u = Uebersetzung(eintrag, weitere_stoffe=(MATERIAL_DES_QUERSCHNITTS,))
     staebe = [Stab(**u.stab(l)) for l in eintrag.linien]
     lager = u.lager(Lager)

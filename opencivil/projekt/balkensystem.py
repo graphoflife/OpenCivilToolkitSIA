@@ -38,7 +38,7 @@ wird beim Bauen.
 VORZEICHEN:
 Eine Kraftlast ist positiv in ihrer Richtung: «senkrecht» nach unten,
 «waagrecht» nach rechts, «quer» zur gestrichelten Faser, «laengs» vom Anfang
-zum Ende. Momente drehen im Gegenuhrzeigersinn (:mod:`opencivil.stabwerk.modell`).
+zum Ende. Momente drehen im Gegenuhrzeigersinn (:mod:`opencivil.stabwerk.eben`).
 """
 
 from __future__ import annotations
@@ -58,7 +58,8 @@ from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, Mi
 from opencivil.projekt.lesen import bereich, einer_von
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.staebe import MitStaeben, Querschnittsart, StabquerschnittBasis
-from opencivil.stabwerk.modell import Lastart, Lastrichtung
+from opencivil.stabwerk.eben import Lastrichtung
+from opencivil.stabwerk.modell import Lastart
 from opencivil.stabwerk.rechnung import DICHTE, E_MODUL, SCHUBMODUL, STABARTEN
 from opencivil.stabwerk.stabquerschnitt import EBEN
 from opencivil.stahlprofile import lage as profillage
@@ -388,7 +389,7 @@ class BalkensystemEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     NEUE_DIAGRAMME = ("M", "V", "N")
     #: Nach rechts, steht sie senkrecht, nach unten: so liegt die gestrichelte
     #: Faser einer neuen Linie unten bzw. links (Benutzer, 2026-10-24). Wohin
-    #: die Faser zeigt, legt der Kern (:func:`~opencivil.stabwerk3d.stab.achsen_eben`);
+    #: die Faser zeigt, legt der Kern (:func:`~opencivil.stabwerk.raumstab.achsen_eben`);
     #: ein Test prueft beides zusammen.
     LAUFRICHTUNGEN = ((1.0, 0.0), (0.0, -1.0))
     KNOTEN = SystemknotenEintrag

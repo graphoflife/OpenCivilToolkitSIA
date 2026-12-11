@@ -7,15 +7,15 @@ Linien, Lagern und Lasten, mit seinen Materialien, Querschnitten,
 Lastfaellen und Kombinationen -- wie das 2D-Balkensystem
 (:mod:`opencivil.projekt.balkensystem`), mit dessen Baukasten
 (:mod:`opencivil.projekt.staebe`). Was dort ueber Geometrie und Lasten an
-ihren Elementen steht, gilt hier genauso. Gerechnet wird in
-:mod:`opencivil.stabwerk3d`.
+ihren Elementen steht, gilt hier genauso. Gerechnet wird im Stabwerk
+(:mod:`opencivil.stabwerk`), im Raum.
 
 WAS DER RAUM ANDERS MACHT:
 Ein Knoten hat x, y und z; ein Lager haelt je Verschiebung und Drehung
 um die drei Achsen. Eine Linie hat den Drehwinkel β ihres Querschnitts um
 ihre Achse und Linienlager laengs und quer in y und z des Querschnitts.
 Eine Last zeigt senkrecht, in x, y oder z des Systems oder laengs und quer
-in y oder z des Stabs (:class:`~opencivil.stabwerk3d.modell.Richtung`),
+in y oder z des Stabs (:class:`~opencivil.stabwerk.modell.Richtung`),
 eine an einem Knoten nur in eine Richtung des Systems. Ein Querschnitt ist
 nach Vorlage, ein Stahlprofil -- y die starke Achse, gedreht wird mit β --,
 von Hand mit I_y, I_z und I_T oder aus einer Platte oder
@@ -35,7 +35,7 @@ Federn in kN/m und kNm/rad, Bettung in kN/m². Umgerechnet wird beim Bauen.
 
 VORZEICHEN:
 Eine Kraftlast ist positiv in ihrer Richtung, eine Momentlast dreht im
-Rechtssinn um sie (:mod:`opencivil.stabwerk3d.modell`).
+Rechtssinn um sie (:mod:`opencivil.stabwerk.modell`).
 """
 
 from __future__ import annotations
@@ -53,9 +53,9 @@ from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, Mi
 from opencivil.projekt.lesen import bereich, einer_von
 from opencivil.projekt.staebe import MitStaeben, StabquerschnittBasis
 from opencivil.stabwerk.stabquerschnitt import RAEUMLICH
-from opencivil.stabwerk3d.modell import Richtung
-from opencivil.stabwerk3d.raum import minus
-from opencivil.stabwerk3d.stab import drehung_umgekehrt
+from opencivil.stabwerk.modell import Richtung
+from opencivil.stabwerk.raum import minus
+from opencivil.stabwerk.raumstab import drehung_umgekehrt
 
 #: Wohin eine Last an einem Knoten zeigt -- in die Richtungen des Systems.
 KNOTENRICHTUNGEN = tuple(r for r in Richtung if r.im_system)
@@ -117,7 +117,10 @@ class RaumlinieEintrag(Beschreibung):
     """
 
     drehung: float = bereich(0.0, heisst="Drehwinkel β", einheit=GRAD)
-    """Wie weit der Querschnitt um die Achse des Stabs gedreht ist (:mod:`opencivil.stabwerk3d.stab`)."""
+    """
+    Wie weit der Querschnitt um die Achse des Stabs gedreht ist
+    (:mod:`opencivil.stabwerk.raumstab`).
+    """
 
     gelenk_anfang: bool = False
     gelenk_ende: bool = False
@@ -232,7 +235,7 @@ class Balkensystem3dEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     def _kehrt_um(self, last: RaumstablastEintrag) -> bool:
         """
         Umgekehrt zeigen x und y des Stabs in die Gegenrichtung, z bleibt
-        (:func:`~opencivil.stabwerk3d.stab.drehung_umgekehrt`): eine Kraft
+        (:func:`~opencivil.stabwerk.raumstab.drehung_umgekehrt`): eine Kraft
         laengs oder quer in y kehrt um, ein Moment um diese Achsen ebenso.
         """
         return last.richtung in (Richtung.LAENGS, Richtung.QUER_Y)

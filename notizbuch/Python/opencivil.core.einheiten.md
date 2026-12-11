@@ -1,5 +1,5 @@
 ---
-erzeugt: cc37155ed01f
+erzeugt: 0ed784565d96
 art: modul
 tags: [modul]
 ---
@@ -603,8 +603,6 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
-- [[opencivil.stabwerk3d.herleitung]]
-- [[opencivil.stabwerk3d.rechnung]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.api]]

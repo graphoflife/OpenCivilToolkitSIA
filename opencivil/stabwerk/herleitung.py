@@ -9,8 +9,17 @@ die Matrizen mit Zahlen, solange sie klein genug sind, und je Lastfall und
 Kombination die Verschiebungen der Knoten, die Kraefte an den Stabenden, die
 Lagerkraefte, die Extremwerte und die Gleichgewichtsprobe.
 
+EBEN UND IM RAUM:
+Eine Herleitung fuer beide. Sie liest das System, wie der Kern es rechnet:
+im Raum (:attr:`~opencivil.stabwerk.art.Art.im_raum`). Wie seine Achsen und
+Groessen heissen und was sie anders sagt, sagt die Art
+(:mod:`~opencivil.stabwerk.art`); die Steifigkeiten mit Zeichen und
+Einheit das System. Bis 2026-12-11 hatte das 3D-Balkensystem eine eigene
+Herleitung neben dieser.
+
 WIE VIEL MIT ZAHLEN:
-Die Matrix jedes Stabs bis :data:`STAEBE_MIT_MATRIX` Teilstaebe, die
+Die Matrix jedes Stabs bis zu so vielen Teilstaeben, wie die Art sagt
+(:attr:`~opencivil.stabwerk.art.Saetze.staebe_mit_matrix`), die
 Gesamtmatrix bis :data:`UNBEKANNTE_MIT_MATRIX` Unbekannte. Darueber stuende
 eine Wand aus Zahlen, die niemand nachrechnet; die Tabellen gibt es immer.
 
@@ -29,39 +38,19 @@ from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, text_latex
 from opencivil.core.protokoll import Protokoll
 from opencivil.stabwerk import stab as st
+from opencivil.stabwerk.art import Art, drehzeichen
 from opencivil.stabwerk.matrix import dicht
-from opencivil.stabwerk.modell import Halt, Stablast, System
+from opencivil.stabwerk.modell import Halt
 from opencivil.stabwerk.system import SUMMEN, UNBESTIMMT, Ergebnis, Fall
-from opencivil.stabwerk.verlauf import IN_DER_EBENE, grenzwerte, massgebender
-from opencivil.stabwerk3d import stab as st3
+from opencivil.stabwerk.verlauf import grenzwerte, massgebender
+from opencivil.stabwerk.modell import Stablast, System
+from opencivil.stabwerk.raum import betrag, minus, punkt, skalar
 
 if TYPE_CHECKING:
-    from opencivil.stabwerk.rechnung import Balkensystem, Systembefund
-
-#: Bis zu so vielen Teilstaeben steht die Matrix jedes einzelnen mit Zahlen da.
-STAEBE_MIT_MATRIX = 6
+    from opencivil.stabwerk.rechnung import Stabwerksrechnung, Systembefund
 
 #: Bis zu so vielen Unbekannten stehen Gesamtmatrix, Lastvektor und Loesung mit Zahlen da.
 UNBEKANNTE_MIT_MATRIX = 12
-
-#: Was die Steifigkeit und das Gleichgewicht annehmen.
-ANNAHME = ("Steifigkeit: E_cm des Betons, E_a des Baustahls oder das E eines eigenen "
-           "Materials; bei einem "
-           "Querschnitt aus Platte oder Querschnittsanalyse wahlweise sein E_eq bei N und M, "
-           "eine Sekantensteifigkeit (SIA 262:2025, 4.1.4.1.2). Gerechnet am ungerissenen "
-           "Querschnitt, wie die Norm es für die Analyse in der Regel vorsieht (4.1.4.1.3), "
-           "aber ohne die Bewehrung und ohne Schubverformung. Gleichgewicht am unverformten "
-           "System (Theorie 1. Ordnung): das gilt, solange die Wirkungen 2. Ordnung klein "
-           "bleiben (4.1.3.2.2). Schlanke Druckglieder sind nach 4.3.7 nachzuweisen; eine "
-           "Schiefstellung nach 4.1.3.2.3, (17) lässt sich als waagrechte Last ansetzen.")
-
-#: Was die Durchbiegung w ist -- und was sie nicht ist.
-DURCHBIEGUNG = ("Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen Enden. "
-                "Die Norm misst gegenüber den Auflagern (SIA 262:2025, 4.4.3.1.1), beim "
-                "Kragarm über die doppelte Länge (SIA 260:2013, 1.2.2): dasselbe nur, wo ein "
-                "Stab von Auflager zu Auflager reicht – ein Knoten im Feld oder ein Kragarm "
-                "geben hier weniger. Und w gilt kurzzeitig am ungerissenen Querschnitt, die "
-                "untere Grenze (SIA 262:2025, 4.4.3.2.2); Risse und Kriechen fehlen.")
 
 #: Das Gleichungssystem in Zeichen.
 GLEICHUNGSSYSTEM_LATEX = (
@@ -69,34 +58,26 @@ GLEICHUNGSSYSTEM_LATEX = (
     r"\mathbf{T} \qquad \mathbf{K} \cdot \mathbf{x} = \mathbf{F}"
 )
 
-#: Von den Kraeften an den Stabenden zu den Schnittgroessen laengs des Stabs.
-SCHNITTGROESSEN_LATEX = (
-    r"N(0) = -s_{u,a} \qquad V(0) = s_{v,a} \qquad M(0) = -s_{\theta,a} \qquad "
-    r"\frac{\mathrm{d}N}{\mathrm{d}x} = -p_x \qquad \frac{\mathrm{d}V}{\mathrm{d}x} = p_y "
-    r"\qquad \frac{\mathrm{d}M}{\mathrm{d}x} = V - m"
-)
-
-#: Die Biegelinie aus Moment und Normalkraft.
-BIEGELINIE_LATEX = r"v'' = \frac{M}{EI} \qquad u' = \frac{N}{EA}"
+#: Je Schnittgroesse im Raum ihre Einheit -- Kraefte in kN, Momente in kNm.
+EINHEITEN = {"N": "kN", "V_y": "kN", "V_z": "kN", "T": "kNm", "M_y": "kNm", "M_z": "kNm"}
 
 
-def schreiben(p: Protokoll, system: "Balkensystem", befund: "Systembefund") -> None:
+def schreiben(p: Protokoll, system: "Stabwerksrechnung", befund: "Systembefund") -> None:
     """Die ganze Herleitung eines gerechneten Systems."""
-    e = befund.ergebnis
-    p.annahme(ANNAHME)
-    p.annahme(DURCHBIEGUNG)
-    _staebe(p, system, befund.gerechnet)
-    _lager(p, befund.gerechnet)
+    art, e = system.ART, befund.ergebnis
+    modell = art.im_raum(befund.gerechnet)
+    p.annahme(art.saetze.annahme)
+    p.annahme(art.saetze.durchbiegung)
+    _staebe(p, art, system, modell)
+    _lager(p, art, modell)
     for m in e.meldungen:
         (p.warnung if m.fehler else p.hinweis)(m.text)
     if e.K is None:
         return
-    _ansaetze(p, befund)
+    _ansaetze(p, art, e, modell)
     unbekannte(p, e)
-    if not e.faelle:
-        return
     for fall in e.faelle:
-        _fall(p, befund, fall)
+        _fall(p, art, befund, fall)
 
 
 # ===========================================================================
@@ -104,30 +85,32 @@ def schreiben(p: Protokoll, system: "Balkensystem", befund: "Systembefund") -> N
 # ===========================================================================
 
 
-def _staebe(p: Protokoll, system: "Balkensystem", modell: System) -> None:
+def _staebe(p: Protokoll, art: Art, system: "Stabwerksrechnung", modell: System) -> None:
     knoten = {k.name: k for k in modell.knoten}
     name = {q.kennung: q.name for q in system.querschnitte}
+    winkel, neigung = art.stabwinkel
     zeilen = []
     for stab in modell.staebe:
         a, b = knoten.get(stab.a), knoten.get(stab.b)
         if a is None or b is None:
             continue
-        L = math.hypot(b.x - a.x, b.z - a.z)
-        alpha = math.degrees(math.atan2(b.z - a.z, b.x - a.x))
+        richtung = minus(punkt(b), punkt(a))
         paar = system.paare.get(stab.name)
         # Ohne Steifigkeit steht ein Stab da, dem ein E_eq fehlt: EA bleibt null.
         steif = paar is not None and stab.traegt and stab.EA > 0.0
         zeilen.append([
-            stab.name, f"{stab.a} – {stab.b}", Mathe(fest(L, 3)), Mathe(fest(alpha, 1)),
+            stab.name, f"{stab.a} – {stab.b}", Mathe(fest(betrag(richtung), 3)),
+            Mathe(fest(math.degrees(neigung(stab, richtung)), 1)),
             name[paar[0]] if paar is not None else ("kein Stab" if not stab.traegt else "–"),
-            Mathe(fest(stab.EA / 1e6, 0)) if steif else "–",
-            Mathe(fest(stab.EI / 1e3, 0)) if steif else "–",
+            *(Mathe(fest(getattr(stab, art.feld(s.kurzname)) / s.einheit.faktor, 0))
+              if steif else "–" for s in system.STEIFIGKEITEN),
             gelenke_text(stab),
-            linienlager_text(("quer", stab.quer), ("längs", stab.laengs)),
+            linienlager_text(*((wort, getattr(stab, feld)) for wort, feld in art.linienlager)),
         ])
     if zeilen:
-        p.tabelle(["Stab", "Knoten", Mathe(r"L\ [\mathrm{m}]"), Mathe(r"\alpha\ [°]"),
-                   "Querschnitt", Mathe(r"EA\ [\mathrm{MN}]"), Mathe(r"EI\ [\mathrm{kNm}^{2}]"),
+        p.tabelle(["Stab", "Knoten", Mathe(r"L\ [\mathrm{m}]"), Mathe(rf"{winkel}\ [°]"),
+                   "Querschnitt",
+                   *(Mathe(rf"{s.kurzname}\ [{s.einheit.latex}]") for s in system.STEIFIGKEITEN),
                    "Gelenk", "Linienlager"], zeilen, titel="Stäbe")
 
 
@@ -140,7 +123,7 @@ def halt_text(halt: Halt, einheit: str, faktor: float = 1e3) -> str:
 
 
 def gelenke_text(stab) -> str:
-    """Wo ein Stab ein Gelenk hat -- in der Ebene und im Raum."""
+    """Wo ein Stab ein Gelenk hat."""
     if not stab.traegt:
         return "–"
     return {(True, True): "beide", (True, False): "Anfang",
@@ -154,46 +137,42 @@ def linienlager_text(*richtungen: Tuple[str, Halt]) -> str:
     return ", ".join(teile) or "–"
 
 
-def _lager(p: Protokoll, modell: System) -> None:
-    lager = modell.lager
-    if not lager:
+def _lager(p: Protokoll, art: Art, modell: System) -> None:
+    if not modell.lager:
         return
-    p.tabelle(["Lager", "Knoten", Mathe("x"), Mathe("z"), Mathe(r"\varphi")],
-              [[l.name, l.knoten, halt_text(l.x, "kN/m"), halt_text(l.z, "kN/m"),
-                halt_text(l.phi, "kNm/rad")] for l in lager], titel="Lager")
+    n = len(art.verschiebungen)
+    zeilen = []
+    for l in modell.lager:
+        halte = art.je_achse(l.verschiebungen, l.drehungen)
+        zeilen.append([l.name, l.knoten, *(halt_text(h, "kN/m") for h in halte[:n]),
+                       *(halt_text(h, "kNm/rad") for h in halte[n:])])
+    p.tabelle(["Lager", "Knoten", *(Mathe(a) for a, _ in art.verschiebungen),
+               *(Mathe(drehzeichen(a)) for a, _ in art.drehungen)], zeilen, titel="Lager")
 
 
-def _ansaetze(p: Protokoll, befund: "Systembefund") -> None:
-    e, modell = befund.ergebnis, befund.gerechnet
-    p.ansatz(st.STEIFIGKEIT_LATEX, titel="Steifigkeitsmatrix eines Stabs, in seinen Achsen",
-             name="Steifigkeitsmatrix eines Stabs")
-    p.ansatz(st.DREHUNG_LATEX, titel="Von den Achsen des Systems in die des Stabs",
-             name="Drehung in die Achsen des Stabs")
-    if any(t.k_z or t.k_x for t in e.teilstaebe):
-        p.ansatz(st.BETTUNG_LATEX, titel="Bettung eines Stabs, quer und längs",
-                 name="Bettung eines Stabs")
+def _ansaetze(p: Protokoll, art: Art, e: Ergebnis, modell: System) -> None:
+    s = art.saetze
+    for ansatz in s.stab:
+        ansatz.schreiben(p)
+    if any(t.k_y or t.k_z or t.k_x for t in e.teilstaebe):
+        p.ansatz(st.BETTUNG_LATEX, titel=s.bettung, name="Bettung eines Stabs")
     if any(isinstance(l, Stablast) for f in modell.lastfaelle for l in f.lasten):
-        p.ansatz(st.LASTEN_LATEX, titel="Arbeitsgleiche Knotenkräfte der Lasten auf einem Stab",
-                 name="Arbeitsgleiche Knotenkräfte")
+        p.ansatz(st.LASTEN_LATEX, titel=s.lasten, name="Arbeitsgleiche Knotenkräfte")
     p.ansatz(GLEICHUNGSSYSTEM_LATEX, titel="Gesamtsteifigkeitsmatrix und Gleichungssystem",
              name="Gleichungssystem der Steifigkeitsmethode")
     if any(t.gelenk_a or t.gelenk_b for t in e.teilstaebe):
-        p.text("Ein Gelenk gibt dem Stabende eine eigene Drehung als Unbekannte; der Knoten "
-               "dreht sich unabhängig davon.")
+        p.text(s.gelenk)
     unbestimmt = e.unbestimmt()
     if unbestimmt:
-        p.hinweis(f"{UNBESTIMMT}: {', '.join(unbestimmt)}. Alle Stäbe sind dort gelenkig "
-                  f"angeschlossen; die Drehung ist gestrichen und null gesetzt.")
-    if len(e.teilstaebe) <= STAEBE_MIT_MATRIX:
+        p.hinweis(f"{UNBESTIMMT}: {', '.join(unbestimmt)}. {s.unbestimmt}")
+    if len(e.teilstaebe) <= s.staebe_mit_matrix:
         for t in e.teilstaebe:
             p.gleichung(rf"\mathbf{{k}}_{{\text{{{text_latex(teilname(e, t))}}}}} = "
-                        + matrix_latex(st3.eben_matrix(t.k, st3.EBENE_Z), 1e-3),
+                        + matrix_latex(s.stabmatrix(t.k), 1e-3),
                         titel=f"Steifigkeitsmatrix {teilname(e, t)}, L = {t.L:.3f} m "
                               f"(kN, m)")
-    p.ansatz(SCHNITTGROESSEN_LATEX, titel="Schnittgrössen aus den Kräften an den Stabenden",
-             name="Schnittgrössen längs eines Stabs")
-    p.ansatz(BIEGELINIE_LATEX, titel="Biegelinie und Längsverschiebung",
-             name="Biegelinie eines Stabs")
+    for ansatz in s.verlauf:
+        ansatz.schreiben(p)
 
 
 def teilname(e: Ergebnis, teil) -> str:
@@ -218,18 +197,18 @@ def unbekannte(p: Protokoll, e: Ergebnis) -> None:
 # ===========================================================================
 
 
-def _fall(p: Protokoll, befund: "Systembefund", fall: Fall) -> None:
+def _fall(p: Protokoll, art: Art, befund: "Systembefund", fall: Fall) -> None:
     kopf_eines_falls(p, befund, fall)
-    _verschiebungen(p, befund, fall)
+    _verschiebungen(p, art, befund, fall)
     verlaeufe = befund.verlaeufe(fall.name)
-    _stabenden(p, verlaeufe)
-    lagerkraefte(p, befund, fall)
-    extremwerte(p, verlaeufe)
-    gleichgewicht(p, fall)
+    _stabenden(p, art, verlaeufe)
+    _lagerkraefte(p, art, befund, fall)
+    _extremwerte(p, art, verlaeufe)
+    _gleichgewicht(p, art, fall)
 
 
 def kopf_eines_falls(p: Protokoll, befund: "Systembefund", fall) -> None:
-    """Titel, Beiwerte einer Kombination, Lastvektor und Loesung -- in der Ebene und im Raum."""
+    """Titel, Beiwerte einer Kombination, Lastvektor und Loesung."""
     modell = befund.gerechnet
     p.titel(f"{'Kombination' if fall.kombination else 'Lastfall'} «{fall.name}»", ebene=3)
     if fall.kombination:
@@ -243,63 +222,70 @@ def kopf_eines_falls(p: Protokoll, befund: "Systembefund", fall) -> None:
                     titel="Lastvektor (kN, kNm) und Lösung (m, rad)")
 
 
-def _verschiebungen(p: Protokoll, befund: "Systembefund", fall: Fall) -> None:
+def _verschiebungen(p: Protokoll, art: Art, befund: "Systembefund", fall: Fall) -> None:
+    """
+    Je Knoten seine Verschiebung und Drehung. Eine Drehung um eine Achse
+    der Art, die eine gestrichene Achse beruehrt, ist nicht bestimmbar.
+    """
     orte = befund.ergebnis.orte
+    n = len(art.verschiebungen)
     zeilen = []
     for k in befund.gerechnet.knoten:
         ort = orte.get(k.name)
         if ort is None:
             continue
-        ux, uz, phi = fall.verschiebungen[k.name]
-        zeilen.append([k.name, Mathe(fest(ux * 1e3, 2)), Mathe(fest(uz * 1e3, 2)),
-                       "nicht bestimmbar" if ort.offen
-                       else Mathe(fest(phi * 1e3, 3))])
-    p.tabelle(["Knoten", Mathe(r"u_x\ [\mathrm{mm}]"), Mathe(r"u_z\ [\mathrm{mm}]"),
-               Mathe(r"\varphi\ [\mathrm{mrad}]")], zeilen, titel="Verschiebungen der Knoten")
+        werte = fall.verschiebungen[k.name]
+        zeilen.append([k.name, *(Mathe(fest(u * 1e3, 2)) for u in werte[:n]),
+                       *("nicht bestimmbar"
+                         if any(abs(skalar(o, achse)) > 1e-9 for o in ort.offen)
+                         else Mathe(fest(phi * 1e3, 3))
+                         for (_, achse), phi in zip(art.drehungen, werte[n:]))])
+    p.tabelle(["Knoten", *(Mathe(rf"u_{a}\ [\mathrm{{mm}}]") for a, _ in art.verschiebungen),
+               *(Mathe(rf"{drehzeichen(a)}\ [\mathrm{{mrad}}]") for a, _ in art.drehungen)],
+              zeilen, titel="Verschiebungen der Knoten")
 
 
-def _stabenden(p: Protokoll, verlaeufe) -> None:
-    groessen = (("N", "kN"), ("V", "kN"), ("M", "kNm"))
-    zeilen = []
-    for name, v in verlaeufe.items():
-        a, b = v.bei(0.0), v.bei(v.L, links=True)
-        zeilen.append([name] + [Mathe(fest(w[IN_DER_EBENE[g]] / 1e3, 1)) for w in (a, b)
-                                for g, _ in groessen])
-    kopf = ["Stab"] + [Mathe(rf"{g}_{{{ende}}}\ [\mathrm{{{einheit}}}]")
-                       for ende in ("a", "b") for g, einheit in groessen]
+def _stabenden(p: Protokoll, art: Art, verlaeufe) -> None:
+    """
+    Die Schnittgroessen an beiden Enden jedes Stabs -- in der Ebene in einer
+    Zeile, im Raum je Ende eine: sechs Groessen je Ende waeren zu breit.
+    """
+    groessen = [(g, art.feld(g), EINHEITEN[art.feld(g)]) for g in art.schnittgroessen]
+    enden = {name: (v.bei(0.0), v.bei(v.L, links=True)) for name, v in verlaeufe.items()}
+    if art.raeumlich:
+        kopf = ["Stab", "Ende", *(Mathe(rf"{g}\ [\mathrm{{{e}}}]") for g, _, e in groessen)]
+        zeilen = [[name, ende, *(Mathe(fest(werte[f] / 1e3, 1)) for _, f, _ in groessen)]
+                  for name, (a, b) in enden.items() for ende, werte in (("a", a), ("b", b))]
+    else:
+        kopf = ["Stab", *(Mathe(rf"{g}_{{{ende}}}\ [\mathrm{{{e}}}]")
+                          for ende in ("a", "b") for g, _, e in groessen)]
+        zeilen = [[name, *(Mathe(fest(werte[f] / 1e3, 1)) for werte in (a, b)
+                           for _, f, _ in groessen)]
+                  for name, (a, b) in enden.items()]
     p.tabelle(kopf, zeilen, titel="Schnittgrössen an den Stabenden")
 
 
-#: Eine Lagerkraft in der Ebene, in der Folge des Rechenkerns: Zeichen und Einheit.
-LAGERKRAEFTE_DER_EBENE = (("R_x", "kN"), ("R_z", "kN"), ("M", "kNm"))
-
-
-def lagerkraefte(p: Protokoll, befund: "Systembefund", fall,
-                 groessen: Sequence[Tuple[str, str]] = LAGERKRAEFTE_DER_EBENE) -> None:
+def _lagerkraefte(p: Protokoll, art: Art, befund: "Systembefund", fall) -> None:
     kraefte = befund.lagerkraefte(fall)
     if not kraefte:
         return
-    p.tabelle(["Lager"] + [Mathe(rf"{g}\ [\mathrm{{{einheit}}}]") for g, einheit in groessen],
+    p.tabelle(["Lager"] + [Mathe(rf"{g}\ [\mathrm{{{einheit}}}]")
+                           for g, einheit in art.lagerkraefte],
               [[k.wo] + [Mathe(fest(w / 1e3, 1)) for w in k.werte] for k in kraefte],
               titel="Lagerkräfte, auf das Tragwerk")
     if any(k.summe for k in kraefte):
         p.text(SUMMEN)
 
 
-#: Die Extremwerte in der Ebene: Feld im Verlauf, Zeichen, Einheit, Faktor von
-#: SI und Nachkommastellen.
-EXTREMWERTE_DER_EBENE = tuple((IN_DER_EBENE[g], g, *rest) for g, *rest in (
-    ("N", "kN", 1e-3, 1), ("V", "kN", 1e-3, 1), ("M", "kNm", 1e-3, 1), ("w", "mm", 1e3, 2)))
-
-
-def extremwerte(p: Protokoll, verlaeufe,
-                groessen: Sequence[Tuple[str, str, str, float, int]] = EXTREMWERTE_DER_EBENE,
-                durchbiegungen: Sequence[str] = (IN_DER_EBENE["w"],)) -> None:
+def _extremwerte(p: Protokoll, art: Art, verlaeufe) -> None:
     """
-    Kleinster und groesster Wert je Stab -- dazu die massgebende der
-    ``durchbiegungen`` (Felder) ueber alle Staebe, wie der Bildschirm sie
+    Kleinster und groesster Wert je Stab und Groesse -- dazu die
+    massgebende Durchbiegung ueber alle Staebe, wie der Bildschirm sie
     zeigt (:func:`~opencivil.stabwerk.verlauf.grenzwerte`).
     """
+    groessen: Sequence[Tuple[str, str, str, float, int]] = (
+        *((art.feld(g), g, EINHEITEN[art.feld(g)], 1e-3, 1) for g in art.schnittgroessen),
+        *((art.feld(g), g, "mm", 1e3, 2) for g in art.durchbiegungen))
     extreme = {feld: {name: v.extrem(feld) for name, v in verlaeufe.items()}
                for feld, *_ in groessen}
     zeilen = []
@@ -313,24 +299,19 @@ def extremwerte(p: Protokoll, verlaeufe,
                            Mathe(fest(x1, 2))])
     p.tabelle(["Stab", "Grösse", "kleinst", Mathe(r"x\ [\mathrm{m}]"), "grösst",
                Mathe(r"x\ [\mathrm{m}]")], zeilen, titel="Extremwerte")
-    zeichen = {feld: z for feld, z, *_ in groessen}
-    massgebend = {feld: grenzwerte(extreme[feld]).massgebend for feld in durchbiegungen}
-    feld, _ = massgebender([(f, g.wert) for f, g in massgebend.items()])
-    w = massgebend[feld]
+    massgebend = {g: grenzwerte(extreme[art.feld(g)]).massgebend for g in art.durchbiegungen}
+    zeichen, _ = massgebender([(g, w.wert) for g, w in massgebend.items()])
+    w = massgebend[zeichen]
     if abs(w.wert) > 0.0:
         p.text(f"Grösste Durchbiegung gegen die Sehne eines Stabs: {w.stab}, "
-               f"{zeichen[feld]} = {w.wert * 1e3:.2f} mm bei x = {w.x:.2f} m.")
+               f"{zeichen} = {w.wert * 1e3:.2f} mm bei x = {w.x:.2f} m.")
 
 
-#: Die Summen der Gleichgewichtsprobe in der Ebene, in der Folge des Rechenkerns.
-SUMMEN_DER_EBENE = ((r"\sum F_x", "kN"), (r"\sum F_z", "kN"), (r"\sum M_0", "kNm"))
-
-
-def gleichgewicht(p: Protokoll, fall, summen=SUMMEN_DER_EBENE) -> None:
+def _gleichgewicht(p: Protokoll, art: Art, fall) -> None:
     """Lasten und Lagerkraefte zusammen -- null bis auf Rundung."""
     lasten, rest = fall.lastsumme, fall.gleichgewicht
     zeilen = []
-    for i, (summe, einheit) in enumerate(summen):
+    for i, (summe, einheit) in enumerate(art.summen):
         zeilen.append([Mathe(summe), Mathe(fest(lasten[i] / 1e3, 3)),
                        Mathe(fest((rest[i] - lasten[i]) / 1e3, 3)),
                        Mathe(fest(rest[i] / 1e3, 3)), einheit])

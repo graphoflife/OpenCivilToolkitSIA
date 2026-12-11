@@ -1,5 +1,5 @@
 ---
-erzeugt: 42efbd12023d
+erzeugt: 8d59a02ca1f8
 art: formel
 tags: [formel]
 ---
@@ -15,7 +15,6 @@ $$
 ## Im Code
 
 - [[opencivil.stabwerk.herleitung|_ansaetze]]
-- [[opencivil.stabwerk3d.herleitung|_ansaetze]]
 
 ## Themen
 

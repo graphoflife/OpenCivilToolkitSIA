@@ -1,5 +1,5 @@
 ---
-erzeugt: 9f17d310e511
+erzeugt: 7b5cc33ff654
 art: modul
 tags: [modul]
 ---
@@ -17,27 +17,36 @@ eines im Raum: als System im Raum, das in seiner x-z-Ebene liegt.
 * [[opencivil.stabwerk.matrix|matrix]] – das Gleichungssystem: im Profil
   gespeichert, umgekehrt nach Cuthill-McKee nummeriert, und was geschieht,
   wenn es singulaer ist.
+* [[opencivil.stabwerk.raum|raum]] – Vektoren, Richtungen und Strecken im Raum.
 * [[opencivil.stabwerk.stab|stab]] – der ebene Stab: Steifigkeit,
   arbeitsgleiche Lasten, Bettung. Ein Stab im Raum besteht aus drei solchen
-  ([[opencivil.stabwerk3d.stab]]).
-* [[opencivil.stabwerk.modell|modell]] – was in der Ebene gerechnet wird, in
-  SI: Knoten, Staebe, Lager, Lasten. Im Raum [[opencivil.stabwerk3d.modell]].
+  ([[opencivil.stabwerk.raumstab|raumstab]]): seine Achsen und wie er zerfaellt.
+* [[opencivil.stabwerk.modell|modell]] – was gerechnet wird, in SI: Knoten,
+  Staebe, Lager, Lasten, im Raum. [[opencivil.stabwerk.eben|eben]] – ein
+  System in der Ebene, und wie es eines im Raum wird.
 * [[opencivil.stabwerk.art|art]] – eben oder im Raum: was die beiden
-  unterscheidet, und wie ein ebenes System eines im Raum wird.
+  unterscheidet, wie ihre Groessen heissen und was ihre Herleitung sagt.
 * [[opencivil.stabwerk.system|system]] – das ganze System, eben oder im Raum:
   Unbekannte, Zusammenbau, Loesen, Lagerkraefte.
 * [[opencivil.stabwerk.verlauf|verlauf]] – Schnittgroessen und Biegelinien
   laengs jedes Stabs.
+* [[opencivil.stabwerk.rechnung|rechnung]] und [[opencivil.stabwerk.herleitung|herleitung]]
+  – beide Balkensysteme im Rechenwerk und wie sie ihre Rechnung
+  aufschreiben, eine Herleitung fuer beide. Bis 2026-12-11 stand der Raum in
+  einem eigenen Paket `stabwerk3d`.
 
 Nur die Standardbibliothek: das Werkzeug rechnet auch im Browser.
 
 ## Module
 
 - [[opencivil.stabwerk.art]] – eben oder im Raum: was die beiden Balkensysteme unterscheidet.
+- [[opencivil.stabwerk.eben]] – das ebene Stabwerk in SI, und wie es eines im Raum wird.
 - [[opencivil.stabwerk.herleitung]] – wie ein Balkensystem seine Rechnung aufschreibt.
 - [[opencivil.stabwerk.matrix]] – das Gleichungssystem eines Stabwerks.
-- [[opencivil.stabwerk.modell]] – was gerechnet wird: das ebene Stabwerk in SI.
+- [[opencivil.stabwerk.modell]] – was gerechnet wird: das Stabwerk in SI, im Raum.
 - [[opencivil.stabwerk.querschnitte]] – die Querschnitte der Staebe, nach Vorlage.
+- [[opencivil.stabwerk.raum]] – Vektoren, Richtungen und Strecken im Raum.
+- [[opencivil.stabwerk.raumstab]] – der raeumliche Stab: drei ebene in einem.
 - [[opencivil.stabwerk.rechnung]] – das Balkensystem im Rechenwerk.
 - [[opencivil.stabwerk.stab]] – der ebene Stab: Steifigkeit, Lasten, Bettung.
 - [[opencivil.stabwerk.stabquerschnitt]] – woher A und I eines Stabs kommen.

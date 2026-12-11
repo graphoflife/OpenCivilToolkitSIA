@@ -26,16 +26,16 @@ from opencivil.projekt.aufbau.kern import Aufbau, Bauteil
 from opencivil.projekt.balkensystem import Knotenlastart
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag, RaumknotenlastEintrag
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
-from opencivil.stabwerk3d.modell import Knoten, Knotenlast, Lager, Stab, Stablast, System
-from opencivil.stabwerk3d.raum import ACHSEN, mal
-from opencivil.stabwerk3d.rechnung import Balkensystem3d
+from opencivil.stabwerk.modell import Knoten, Knotenlast, Lager, Stab, Stablast, System
+from opencivil.stabwerk.raum import ACHSEN, mal
+from opencivil.stabwerk.rechnung import Balkensystem3d
 
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
 
 
 def modell_von(eintrag: Balkensystem3dEintrag) -> Modell:
-    """Das Stabwerk zum Rechnen, in SI (:mod:`opencivil.stabwerk3d.modell`)."""
+    """Das Stabwerk zum Rechnen, in SI (:mod:`opencivil.stabwerk.modell`)."""
     u = Uebersetzung(eintrag, weitere_stoffe=(MATERIAL_DES_QUERSCHNITTS,))
     staebe = [Stab(**u.stab(l), drehung=math.radians(l.drehung)) for l in eintrag.linien]
     lager = u.lager(Lager)

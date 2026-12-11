@@ -1,5 +1,5 @@
 ---
-erzeugt: 552448dd3150
+erzeugt: 2a4df3761fdf
 art: modul
 tags: [modul]
 ---
@@ -18,7 +18,7 @@ wo sie liegen.
 
 ## EIN STAB AUS EBENEN TEILEN
 
-Ein Stab besteht aus drei ebenen Teilen ([[opencivil.stabwerk3d.stab]]):
+Ein Stab besteht aus drei ebenen Teilen ([[opencivil.stabwerk.raumstab]]):
 der Biegung in seiner x-z-Ebene samt Laengskraft, der Biegung in seiner
 x-y-Ebene und der Torsion. Jeder Teil rechnet fuer sich
 ([[opencivil.stabwerk.verlauf#ebener_verlauf|ebener_verlauf]]), dann werden sie zusammengesetzt. Die drei Teile
@@ -385,7 +385,8 @@ Anfang und am Ende, dazwischen linear ([[opencivil.stabwerk.stab#bettung|bettung
 def _zusammen(z: EbenesIntervall, y: EbenesIntervall, t: EbenesIntervall) -> Intervall
 ```
 
-Die drei ebenen Teile eines Stuecks als eines – mit der Zuordnung aus [[opencivil.stabwerk3d.stab|stab]].
+Die drei ebenen Teile eines Stuecks als eines – mit der Zuordnung aus
+[[opencivil.stabwerk.raumstab|raumstab]].
 
 ### _hermite
 
@@ -418,15 +419,14 @@ def _schieben(p: Polynom, um: float) -> Polynom
 
 - `SCHNITTGROESSEN = ('N', 'V_y', 'V_z', 'T', 'M_y', 'M_z')` – Die Schnittgroessen eines Stabs – ihre Extremstellen kommen in die Proben.
 - `POLYNOME = SCHNITTGROESSEN + ('u', 'v', 'w', 'theta_x', 'theta_y', 'theta_z')` – Was ein Intervall als Polynom traegt, ausser den Lasten.
-- `IN_DER_EBENE = {'N': 'N', 'V': 'V_z', 'M': 'M_y', 'w': 'f_z', 'phi': 'theta_y'}` – In der Ebene heissen die Groessen eines Stabs wie von Hand – je Zeichen sein Feld im Verlauf: z liegt auf der gestrichelten Faser, y steht senkrecht auf der Ebene.
 - `NULL = Polynom((0.0,))`
 - `Ort = TypeVar('Ort')` – Wo ein Wert liegt: `x` laengs eines Stabs, ein Stab ueber alle, `s` laengs eines Durchlauftraegers der Decke, ein Punkt ihrer Platte.
 
 ## Braucht
 
+- [[opencivil.stabwerk.raum]]
+- [[opencivil.stabwerk.raumstab]]
 - [[opencivil.stabwerk.stab]]
-- [[opencivil.stabwerk3d.raum]]
-- [[opencivil.stabwerk3d.stab]]
 
 ## Gebraucht von
 
@@ -436,8 +436,8 @@ def _schieben(p: Polynom, um: float) -> Polynom
 - [[opencivil.decke.rechnung]]
 - [[opencivil.decke.schnitt]]
 - [[opencivil.pfahl.bettung]]
+- [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stellen]]
-- [[opencivil.stabwerk3d.herleitung]]
 - [[opencivil.web.balkendaten]]

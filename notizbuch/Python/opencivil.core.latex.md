@@ -1,5 +1,5 @@
 ---
-erzeugt: c0dc14baa887
+erzeugt: 00f97d9ed8ab
 art: modul
 tags: [modul]
 ---
@@ -521,7 +521,6 @@ Leser sieht alle Zweige und erkennt, welcher gegriffen hat.
 - [[opencivil.stabwerk.querschnitte]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
-- [[opencivil.stabwerk3d.herleitung]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.erdbebendaten]]

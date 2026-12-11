@@ -1,5 +1,5 @@
 ---
-erzeugt: abcf6d36dca8
+erzeugt: 9e37659b46c0
 art: modul
 tags: [modul]
 ---
@@ -698,11 +698,10 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.spannungsanalyse.riss]]
 - [[opencivil.spannungsanalyse.rissfrei]]
 - [[opencivil.spannungsanalyse.schnitt]]
+- [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 - [[opencivil.stabwerk.stellen]]
-- [[opencivil.stabwerk3d.herleitung]]
-- [[opencivil.stabwerk3d.rechnung]]
 - [[opencivil.web.api]]
 - [[opencivil.web.zeichengeometrie]]

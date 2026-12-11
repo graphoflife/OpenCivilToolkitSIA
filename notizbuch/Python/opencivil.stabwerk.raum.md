@@ -1,11 +1,11 @@
 ---
-erzeugt: 4baf439211e5
+erzeugt: 701b3f5cc871
 art: modul
 tags: [modul]
 ---
-> [!abstract] opencivil/stabwerk3d/raum.py
+> [!abstract] opencivil/stabwerk/raum.py
 > Vektoren, Richtungen und Strecken im Raum.
-> Paket [[opencivil.stabwerk3d]] · [Quelltext](../../opencivil/stabwerk3d/raum.py)
+> Paket [[opencivil.stabwerk]] · [Quelltext](../../opencivil/stabwerk/raum.py)
 
 ## VERANTWORTUNG
 
@@ -17,7 +17,7 @@ Standardbibliothek.
 
 ## GENAUIGKEIT
 
-Ein Punkt liegt auf einer Strecke, wenn er weniger als [[opencivil.stabwerk3d.raum#Konstanten|TOLERANZ]]
+Ein Punkt liegt auf einer Strecke, wenn er weniger als [[opencivil.stabwerk.raum#Konstanten|TOLERANZ]]
 daneben liegt – so genau rundet das Zeichenfenster. Eine Richtung zaehlt in
 einer Basis, wenn von ihr nach Abzug der anderen mehr als 1e-9 bleibt.
 
@@ -130,9 +130,9 @@ Ob sich die Strecken p1-p2 und q1-q2 im Innern beider treffen.
 - [[opencivil.projekt.aufbau.balkensystem3d]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.stabwerk.art]]
+- [[opencivil.stabwerk.herleitung]]
+- [[opencivil.stabwerk.modell]]
+- [[opencivil.stabwerk.raumstab]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.stabwerk.verlauf]]
-- [[opencivil.stabwerk3d.herleitung]]
-- [[opencivil.stabwerk3d.modell]]
-- [[opencivil.stabwerk3d.stab]]
 - [[opencivil.web.balkendaten]]

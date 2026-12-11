@@ -133,7 +133,7 @@ class TestPruefen(unittest.TestCase):
                          {"einheit": "mm²", "ueber": 0.0, "heisst": "Querschnittsfläche A",
                           "verlangt": "muss grösser als null sein"})
         from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
-        from opencivil.stabwerk3d.rechnung import Balkensystem3d
+        from opencivil.stabwerk.rechnung import Balkensystem3d
         from opencivil.web import balkendaten
         katalog = systemkatalog.katalog(Balkensystem3dEintrag, Balkensystem3d, balkendaten.RAUM)
         self.assertEqual([k["angabe"]["einheit"] for k in katalog["kennwerte"]],

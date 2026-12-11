@@ -1,5 +1,5 @@
 ---
-erzeugt: a39577994cbd
+erzeugt: 056e451a8a01
 art: modul
 tags: [modul]
 ---
@@ -74,7 +74,6 @@ alldem die Formelsammlung und diese Seiten.
 - [[opencivil.querschnitt]] – die Querschnitte: die Platte und der gezeichnete.
 - [[opencivil.spannungsanalyse]] – den Querschnitt ansehen, ohne ihn nachzuweisen.
 - [[opencivil.stabwerk]] – Stabwerke nach der Steifigkeitsmethode, eben und im Raum.
-- [[opencivil.stabwerk3d]] – was ein Stabwerk im Raum braucht.
 - [[opencivil.stahlbau]] – Stahlquerschnitte nach SIA 263:2013.
 - [[opencivil.stahlprofile]] – die Stahlprofile: ihre Formen, welche es gibt, wie eines im Querschnitt liegt.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.

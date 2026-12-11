@@ -13,12 +13,12 @@ Rechtssinn; eine Lagerkraft nach oben ist positiv.
 import math
 import unittest
 
-from opencivil.stabwerk import modell as m2
+from opencivil.stabwerk import eben as m2
 from opencivil.stabwerk import system as kern
 from opencivil.stabwerk.art import EBENE, RAUM
 from opencivil.stabwerk.modell import FEST, FREI, Kombination, Lastart, Lastfall, feder
 from opencivil.stabwerk.verlauf import verlaeufe
-from opencivil.stabwerk3d.modell import (
+from opencivil.stabwerk.modell import (
     Knoten, Knotenlast, Lager, Richtung, Stab, Stablast, System,
 )
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: e8839ef2a229
+erzeugt: 24220447bb77
 art: modul
 tags: [modul]
 ---
@@ -19,9 +19,12 @@ das System nach der Steifigkeitsmethode rechnet
 
 ## EBEN UND IM RAUM
 
-Das 3D-Balkensystem ([[opencivil.stabwerk3d.rechnung]]) tut dasselbe mit
-mehr Kennwerten und Steifigkeiten – `I_y`, `I_z` und `I_T`, `EI_y`,
-`EI_z` und `GI_T` – und rechnet im Raum. Was beide gleich tun, steht in
+Das 3D-Balkensystem ([[opencivil.stabwerk.rechnung#Balkensystem3d|Balkensystem3d]]) tut dasselbe mit mehr
+Kennwerten und Steifigkeiten – `I_y`, `I_z` und `I_T`, `EI_y`,
+`EI_z` und `GI_T` – und rechnet im Raum, die Torsion mit `G_cm` des
+Betons, `G_a` des Baustahls oder G von Hand, am ungerissenen Querschnitt
+und nach St. Venant, ohne Woelbkrafttorsion (nach Vorgabe, nicht
+nachgeschlagen). Was beide gleich tun, steht in
 [[opencivil.stabwerk.rechnung#Stabwerksrechnung|Stabwerksrechnung]]: welche Kennwerte, Steifigkeiten und
 Materialkennwerte, sagt je System eine Liste, ob eben oder im Raum seine
 Art ([[opencivil.stabwerk.art#Konstanten|EBENE]],
@@ -183,7 +186,7 @@ Steifigkeiten, wie es gerechnet wurde, und sein Ergebnis – Meldungen,
 Faelle mit Verschiebungen und Lagerkraeften, in SI. Die Verlaeufe eines
 Falls rechnet [[opencivil.stabwerk.rechnung#Systembefund.verlaeufe|verlaeufe]] einmal, wenn jemand sie braucht.
 
-- `gerechnet: System`
+- `gerechnet: Any` – Das System seiner Art, eben ([[opencivil.stabwerk.eben|eben]]) oder im Raum.
 - `ergebnis: Ergebnis`
 - `eigengewicht: Dict[str, float] = field(default_factory=dict)` – Je tragenden Stab sein Eigengewicht in N/m – leer, wenn kein Lastfall es bekommt.
 - `_verlaeufe: Dict[str, Dict[str, Stabverlauf]] = field(default_factory=dict, repr=False)`
@@ -233,8 +236,9 @@ class Stabwerksrechnung(Rechenobjekt)
 Ein Balkensystem, fertig fuer das Rechenwerk – was die Ebene und der
 Raum gleich tun, siehe Dateikopf. Je System sagen die Klassenattribute,
 welche Kennwerte, Steifigkeiten und Materialkennwerte es hat und wie es
-rechnet, und die Methoden `_eigenlast` und `_schreiben`, wie sein
-Eigengewicht als Last aussieht und wie es seine Herleitung schreibt.
+rechnet, und die Methode `_eigenlast`, wie sein Eigengewicht als Last
+aussieht. Die Herleitung ist fuer beide dieselbe
+([[opencivil.stabwerk.herleitung|herleitung]]).
 
 - `KENNWERTE: Tuple[Kennwert, ...]` – Was ein Querschnitt liefert ([[opencivil.stabwerk.stabquerschnitt|stabquerschnitt]]).
 - `STEIFIGKEITEN: Tuple[Steifigkeitsformel, ...]`
@@ -320,7 +324,7 @@ oder ein E_eq, das es nicht gibt –, bleibt es bei ihr.
 #### Stabwerksrechnung._geloest
 
 ```python
-def _geloest(self, gerechnet: System) -> Ergebnis
+def _geloest(self, gerechnet: Any) -> Ergebnis
 ```
 
 Das System `gerechnet` nach der Steifigkeitsmethode geloest – einmal,
@@ -359,14 +363,6 @@ def _eigenlast(self, stab: str, g: float) -> Any
 
 Das Eigengewicht eines Stabs als Last seines Systems: senkrecht, `g` in N/m.
 
-#### Stabwerksrechnung._schreiben
-
-```python
-def _schreiben(self, p: Protokoll, befund: Systembefund) -> None
-```
-
-Die Herleitung.
-
 ### Balkensystem
 
 ```python
@@ -380,6 +376,20 @@ Ein ebenes Balkensystem, fertig fuer das Rechenwerk.
 - `STEIFIGKEITEN = (DEHNSTEIFIGKEIT, Steifigkeitsformel('EI', KNM2, 'Biegesteifigkeit', …`
 - `MATERIALKENNWERTE = (E_MODUL, DICHTE)`
 - `ART = EBENE`
+
+### Balkensystem3d
+
+```python
+class Balkensystem3d(Stabwerksrechnung)
+```
+
+Ein 3D-Balkensystem, fertig fuer das Rechenwerk.
+
+- `WAS = '3D-Balkensystem'`
+- `KENNWERTE = RAEUMLICH`
+- `STEIFIGKEITEN = (DEHNSTEIFIGKEIT, Steifigkeitsformel('EI_y', KNM2, 'Biegesteifigkeit …`
+- `MATERIALKENNWERTE = (E_MODUL, DICHTE, SCHUBMODUL)`
+- `ART = RAUM`
 
 ### _gewicht_je_meter
 
@@ -405,6 +415,7 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 - `DICHTE = Materialkennwert('rho', '\\rho', KG_PRO_M3, 'Dichte', 'dichte')` – Fuer das Eigengewicht.
 - `SCHUBMODUL = Materialkennwert('G', 'G', N_PRO_MM2, 'Schubmodul', 'schubmodul')` – Fuer die Torsion, nur im Raum.
 - `STABKENNWERTE = stoffkennwerte((E_MODUL, DICHTE))` – Welche Kennwerte eines Baustoffs ein Stab in der Ebene aus ihm nimmt.
+- `RAUMKENNWERTE = stoffkennwerte((E_MODUL, DICHTE, SCHUBMODUL))` – Welche Kennwerte eines Baustoffs ein Stab im Raum aus ihm nimmt.
 - `QUERSCHNITTE = 'Stabquerschnitte'` – Die Themen der Formelsammlung: was am Querschnitt haengt, und die Rechnung.
 - `STEIFIGKEITSMETHODE = 'Steifigkeitsmethode'`
 - `DEHNSTEIFIGKEIT = Steifigkeitsformel('EA', MN, 'Dehnsteifigkeit', 'E', 'A')`
@@ -419,6 +430,7 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]
 - [[opencivil.stabwerk.art]]
+- [[opencivil.stabwerk.eben]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.stabquerschnitt]]
@@ -430,11 +442,10 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 - [[opencivil.decke.werk]]
 - [[opencivil.ergebnis]]
 - [[opencivil.projekt.aufbau.balkensystem]]
+- [[opencivil.projekt.aufbau.balkensystem3d]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.stabwerk.herleitung]]
-- [[opencivil.stabwerk3d.herleitung]]
-- [[opencivil.stabwerk3d.rechnung]]
 - [[opencivil.web.api]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.systemkatalog]]

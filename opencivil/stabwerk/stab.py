@@ -6,7 +6,7 @@ Was ein einzelner Stab zum System beitraegt, in seinen eigenen Achsen: die
 Steifigkeitsmatrix, die Lasten als arbeitsgleiche Knotenkraefte, die
 Bettung -- und fuer die Herleitung die Drehung in die Achsen des Systems,
 in Zeichen. Gedreht und zusammengebaut wird im Raum: ein Stab dort besteht
-aus drei ebenen (:mod:`opencivil.stabwerk3d.stab`), das System rechnet
+aus drei ebenen (:mod:`opencivil.stabwerk.raumstab`), das System rechnet
 :mod:`~opencivil.stabwerk.system`.
 
 DIE ACHSEN DES STABS:

@@ -110,7 +110,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] Dabei: `gegen_uhrzeiger` steht in `decke/geometrie.py`, seit 2.6
     nimmt es auch das Durchstanzen; `flaeche` steht dort und in
     `querschnitt/geometrie.py`. Alle drei nach `core/ebene.py`.
-- [ ] 3.13 Stabwerk: eine Herleitung, ein Paket
+- [x] 3.13 Stabwerk: eine Herleitung, ein Paket (2026-12-11)
 - [ ] 3.14 Durchstanzen: `rotation.py`, `_leisten_schreiben` geteilt
   - Dabei: am Plattenrand und hinter Aussparungen zählt ein Teilstück des
     Schnitts (1 mm) noch ganz oder gar nicht, je Grenze ±0.5 mm; neben den
@@ -2086,13 +2086,15 @@ der grosse.
       weggefallen.) Erledigt (2026-12-10): die Profile nehmen
       `formel_a`, `formel_iy`, `formel_iz` und `formel_it` der Vorlagen
       und rechnen sie mit `_in_cm` um.
-- [ ] **9. Die Geometrie des Raums gehört jetzt beiden Arten.** Seit Punkt
+- [x] **9. Die Geometrie des Raums gehört jetzt beiden Arten.** Seit Punkt
       1 rechnet auch die Ebene mit `stabwerk3d/raum.py` und
       `stabwerk3d/stab.py`, und `stabwerk/stab.py` ist nur noch der ebene
       Teil, aus dem der Stab im Raum besteht. Die Pakete trennen damit nicht
       mehr Ebene und Raum. Umbau, wenn dort ohnehin gearbeitet wird: beide
       Dateien nach `stabwerk/`, `stabwerk3d/` behält Modell, Rechnung und
-      Herleitung des 3D-Balkensystems.
+      Herleitung des 3D-Balkensystems. Erledigt (2026-12-11, Umbau 3.13),
+      weiter als gedacht: `stabwerk3d/` gibt es nicht mehr, und beide
+      Systeme haben eine Herleitung. Siehe [[Entwicklung]].
 - [x] **10. Extremwert null an zufälliger Stelle.** Erledigt
       (2026-11-20) mit Punkt 1 vom 2026-11-19: `extremwerte` nimmt bei
       gleichen Werten die vorderste Stelle. Ist die Durchbiegung

@@ -1,11 +1,11 @@
 ---
-erzeugt: 8029f26939b6
+erzeugt: f7d490cb2e31
 art: modul
 tags: [modul]
 ---
-> [!abstract] opencivil/stabwerk3d/stab.py
+> [!abstract] opencivil/stabwerk/raumstab.py
 > der raeumliche Stab: drei ebene in einem.
-> Paket [[opencivil.stabwerk3d]] · [Quelltext](../../opencivil/stabwerk3d/stab.py)
+> Paket [[opencivil.stabwerk]] · [Quelltext](../../opencivil/stabwerk/raumstab.py)
 
 ## VERANTWORTUNG
 
@@ -32,7 +32,7 @@ die gestrichelte Faser der Ebene oben, `z` bleibt unten: `V_z` und
 dreht `y` und `z` im Rechtssinn um `x`. Bei `β = 0` steht der Steg
 eines Profils, das sich um `y` biegt, in der lotrechten Ebene des Stabs.
 
-Lotrecht heisst: weniger als [[opencivil.stabwerk3d.raum#Konstanten|TOLERANZ]]
+Lotrecht heisst: weniger als [[opencivil.stabwerk.raum#Konstanten|TOLERANZ]]
 daneben – so genau rundet das Zeichenfenster.
 
 
@@ -40,7 +40,7 @@ daneben – so genau rundet das Zeichenfenster.
 
 Liegt das ganze System in der x-z-Ebene und bleibt darin
 ([[opencivil.stabwerk.art#Konstanten|EBENE]]), ist `y` jedes Stabs `-y`
-des Systems, wie sonst nur bei einem lotrechten ([[opencivil.stabwerk3d.stab#achsen_eben|achsen_eben]]).
+des Systems, wie sonst nur bei einem lotrechten ([[opencivil.stabwerk.raumstab#achsen_eben|achsen_eben]]).
 `z = x × y` steht dann rechts des Stabs, vom Anfang zum Ende gesehen, auf
 der gestrichelten Faser des 2D-Balkensystems – auch wenn er nach links
 laeuft. So sind `N`, `V_z` und `M_y` in jedem Stab `N`, `V` und
@@ -58,7 +58,7 @@ x-y-Ebene und die Torsion – sie verhaelt sich wie die Laengskraft, mit
 ([[opencivil.stabwerk.stab]]), dessen y-Achse links liegt und dessen
 Moment an der rechten, gestrichelten Faser zieht. Steifigkeit,
 arbeitsgleiche Lasten, Bettung, Teilen und Verlauf kommen darum von dort,
-ueber die Zuordnung [[opencivil.stabwerk3d.stab#Konstanten|EBENE_Z]], [[opencivil.stabwerk3d.stab#Konstanten|EBENE_Y]], [[opencivil.stabwerk3d.stab#Konstanten|TORSION]]:
+ueber die Zuordnung [[opencivil.stabwerk.raumstab#Konstanten|EBENE_Z]], [[opencivil.stabwerk.raumstab#Konstanten|EBENE_Y]], [[opencivil.stabwerk.raumstab#Konstanten|TORSION]]:
 
 ```
 Ebene z:   x und -z     u, -w, θ_y     M_y zieht an +z
@@ -254,15 +254,12 @@ tragen ihre Werte in den Achsen ihrer Ebene, siehe Dateikopf.
 ## Braucht
 
 - [[opencivil.stabwerk.modell]]
+- [[opencivil.stabwerk.raum]]
 - [[opencivil.stabwerk.stab]]
-- [[opencivil.stabwerk3d.modell]]
-- [[opencivil.stabwerk3d.raum]]
 
 ## Gebraucht von
 
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.stabwerk.art]]
-- [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.stabwerk.verlauf]]
-- [[opencivil.stabwerk3d.herleitung]]

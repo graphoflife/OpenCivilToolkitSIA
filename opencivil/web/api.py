@@ -77,7 +77,7 @@ from opencivil.stabwerk.rechnung import Balkensystem
 from opencivil.stahlbau.stabilitaet import Knickkurve
 from opencivil.stahlprofile import lage as profillage
 from opencivil.stahlprofile.tabelle import PROFILREIHEN
-from opencivil.stabwerk3d.rechnung import Balkensystem3d
+from opencivil.stabwerk.rechnung import Balkensystem3d
 from opencivil.verbund import blechdecke
 from opencivil.verbund.duebel import Verduebelung
 from opencivil.geotechnik import fundament, setzung

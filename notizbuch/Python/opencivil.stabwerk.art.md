@@ -1,5 +1,5 @@
 ---
-erzeugt: 4dd61d4c038a
+erzeugt: b5465be9d714
 art: modul
 tags: [modul]
 ---
@@ -11,8 +11,13 @@ tags: [modul]
 
 Der Rechenkern ([[opencivil.stabwerk.system|system]]) rechnet jedes System im
 Raum. Was ein ebenes von einem raeumlichen unterscheidet, steht hier, je
-einmal in einer [[opencivil.stabwerk.art#Art|Art]] ([[opencivil.stabwerk.art#Konstanten|EBENE]], [[opencivil.stabwerk.art#Konstanten|RAUM]]) – und wie aus
-einem ebenen System eines im Raum wird.
+einmal in einer [[opencivil.stabwerk.art#Art|Art]] ([[opencivil.stabwerk.art#Konstanten|EBENE]], [[opencivil.stabwerk.art#Konstanten|RAUM]]) – wie seine
+Achsen und Groessen heissen und was seine Herleitung anders sagt
+([[opencivil.stabwerk.herleitung|herleitung]], eine fuer beide). Wie aus einem
+ebenen System eines im Raum wird, sagt die Ebene selbst
+([[opencivil.stabwerk.eben#im_raum|im_raum]]). Bis 2026-12-11 standen die
+Namen der Ebene in Verlauf und Herleitung, und das 3D-Balkensystem hatte
+eine eigene Herleitung.
 
 
 ## DIE EBENE
@@ -21,19 +26,55 @@ Ein ebenes System liegt in der x-z-Ebene und bleibt darin. Ein Ort
 verschiebt sich nur in x und z und dreht sich nur um `-y`, im
 Gegenuhrzeigersinn; ein Stab biegt sich nur in dieser Ebene und traegt
 keine Torsion. Seine Achse y ist `-y` des Systems, z zeigt zur
-gestrichelten Faser ([[opencivil.stabwerk3d.stab#achsen_eben|achsen_eben]]):
-`N`, `V_z` und `M_y` sind damit `N`, `V` und `M` von Hand.
-
-
-## AUS DER EBENE IN DEN RAUM
-
-Ein Knoten `(x, z)` liegt bei `(x, 0, z)`; `EI` wird `EI_y`,
-`EI_z` und `GI_T` bleiben null, und ein Linienlager quer haelt in z des
-Stabs. Ein Lager haelt die Drehung um y. Eine Kraft bleibt, wohin sie
-zeigt – quer heisst quer in z des Stabs –, ein Moment im
-Gegenuhrzeigersinn dreht um `-y`.
+gestrichelten Faser ([[opencivil.stabwerk.raumstab#achsen_eben|achsen_eben]]):
+`N`, `V_z` und `M_y` sind damit `N`, `V` und `M` von Hand
+([[opencivil.stabwerk.art#Art|Art.felder]]).
 
 ## Inhalt
+
+### Ansatz
+
+```python
+@dataclass(frozen=True)
+class Ansatz
+```
+
+Eine Formel der Herleitung: Titel, Name im Verzeichnis – und wo noetig ein Satz danach.
+
+- `latex: str`
+- `titel: str`
+- `name: str`
+- `satz: str = ''`
+
+#### Ansatz.schreiben
+
+```python
+def schreiben(self, p: Protokoll) -> None
+```
+
+Die Formel ins Protokoll, ihr Satz dahinter. Hier, nicht in der
+Herleitung: die Formelsammlung nennt als Ort, wer schreibt – so
+zeigt sie auf dieses Modul, wo die Formeln der beiden Arten stehen.
+
+### Saetze
+
+```python
+@dataclass(frozen=True)
+class Saetze
+```
+
+Was die Herleitung ([[opencivil.stabwerk.herleitung|herleitung]]) je Art anders sagt.
+
+- `annahme: str` – Was Steifigkeit und Gleichgewicht annehmen.
+- `durchbiegung: str` – Was die Durchbiegung ist – und was sie nicht ist.
+- `stab: Tuple[Ansatz, ...]` – Der Stab in seinen Achsen und seine Drehung in die des Systems.
+- `bettung: str` – Der Titel der Bettung.
+- `lasten: str` – Der Titel der arbeitsgleichen Knotenkraefte.
+- `gelenk: str` – Was ein Gelenk am Stabende loest.
+- `unbestimmt: str` – Warum eine Drehung gestrichen ist – nach der Liste der Knoten.
+- `staebe_mit_matrix: int` – Bis zu so vielen Teilstaeben steht die Matrix jedes einzelnen mit Zahlen da.
+- `stabmatrix: Callable[[Any], Any]` – Die Matrix eines Teilstabs, wie sie dasteht – aus der des Kerns, 12 × 12.
+- `verlauf: Tuple[Ansatz, ...]` – Schnittgroessen und Biegelinie laengs des Stabs.
 
 ### Art
 
@@ -46,12 +87,26 @@ Was ein ebenes System von einem im Raum unterscheidet – siehe Dateikopf.
 
 - `verschiebungen: Tuple[Tuple[str, Vektor], ...]` – Die Achsen des Systems, entlang derer sich ein Ort verschieben kann, mit Namen – in der Folge der Ergebnisse.
 - `drehungen: Tuple[Tuple[str, Vektor], ...]` – Die Achsen, um die er sich drehen kann – in der Ebene eine ohne Namen, `-y`.
-- `raeumlich: bool` – Ob ein Stab sich auch in seiner x-y-Ebene biegt und Torsion traegt.
+- `raeumlich: bool` – Ob ein Stab sich auch in seiner x-y-Ebene biegt und Torsion traegt – dann stehen in der Herleitung die beiden Enden eines Stabs je in einer Zeile.
 - `steifigkeiten: Tuple[str, ...]` – Die Steifigkeiten, die ein tragender Stab braucht – Felder seines Modells.
 - `ohne_steifigkeit: str` – Was die Meldung sagt, wenn eine davon nicht groesser als null ist.
 - `gelenk: str` – Wie die Drehung eines Stabendes am Gelenk heisst – mit `{stab}`, `{ende}` und `{achse}`.
 - `achsen: Callable[[Any, Any, float], Tuple[float, Tuple[Vektor, Vektor, Vektor]]]` – Laenge und Achsen eines Stabs von `a` nach `b` mit seinem Drehwinkel.
 - `im_raum: Callable[[Any], System]` – Ein System dieser Art als eines im Raum.
+- `schnittgroessen: Tuple[str, ...]` – Wie die Schnittgroessen eines Stabs heissen.
+- `durchbiegungen: Tuple[str, ...]` – Wie seine Durchbiegungen gegen die Sehne heissen.
+- `stabwinkel: Tuple[str, Callable[[Stab, Vektor], float]]` – Welcher Winkel eines Stabs in der Tabelle der Stäbe steht: sein Zeichen und wie er aus dem Stab und seiner Richtung folgt, in rad.
+- `linienlager: Tuple[Tuple[str, str], ...]` – Je Richtung eines Linienlagers ihr Wort und das Feld des Stabs.
+- `saetze: Saetze` – Was die Herleitung anders sagt.
+- `felder: Mapping[str, str] = field(default_factory=dict, hash=False)` – Je Zeichen sein Feld im Raum, wo es anders heisst – im Verlauf eines Stabs ([[opencivil.stabwerk.verlauf|verlauf]]) und am Stab.
+
+#### Art.feld
+
+```python
+def feld(self, zeichen: str) -> str
+```
+
+Das Feld im Raum, das so heisst.
 
 #### Art.werte
 
@@ -61,44 +116,82 @@ def werte(self, kraft: Sequence[float], moment: Sequence[float]) -> Werte
 
 Eine Verschiebung und eine Drehung – oder Kraft und Moment – in den Achsen der Art.
 
-### _im_raum
+#### Art.je_achse
 
 ```python
-def _im_raum(system: eben.System) -> System
+def je_achse(self, verschiebungen: Sequence[T], drehungen: Sequence[T]) -> Tuple[T, ...]
 ```
 
-Ein ebenes System als eines im Raum, in der x-z-Ebene – siehe
-Dateikopf. Was die Ebene nicht kennt, bleibt null; die [[opencivil.stabwerk.art#Konstanten|EBENE]]
-rechnet es nicht.
+Was je Achse des Systems gilt – etwa die Halte eines Lagers –, in
+den Achsen der Art.
 
-### _last_im_raum
+#### Art.lagerkraefte
 
 ```python
-def _last_im_raum(last: eben.Last) -> Any
+@property
+def lagerkraefte(self) -> Tuple[Tuple[str, str], ...]
 ```
 
-Eine Last der Ebene im Raum. Ein Moment im Gegenuhrzeigersinn dreht um
-`-y` des Systems – an einem Stab um sein `y`, das in der Ebene
-`-y` ist ([[opencivil.stabwerk3d.stab#achsen_eben|achsen_eben]]).
+Die Werte einer Lagerkraft, in der Folge des Rechenkerns: Zeichen und Einheit.
+
+#### Art.summen
+
+```python
+@property
+def summen(self) -> Tuple[Tuple[str, str], ...]
+```
+
+Die Summen der Gleichgewichtsprobe – Momente um den Ursprung –, Zeichen und Einheit.
+
+### drehzeichen
+
+```python
+def drehzeichen(achse: str) -> str
+```
+
+Wie die Drehung um eine Achse der Art heisst: `φ_x` – in der Ebene `φ`.
+
+### _index
+
+```python
+def _index(achse: Vektor) -> int
+```
+
+Die Achse des Systems, auf der eine Achse der Art liegt.
 
 
 ## Konstanten
 
 - `Werte = Tuple[float, ...]` – Was der Kern je Ort oder Lager abgibt: Verschiebungen, dann Drehungen – oder Kraefte, dann Momente.
-- `_RICHTUNG_IM_RAUM = {eben.Lastrichtung.SENKRECHT: Richtung.SENKRECHT, eben.Lastrichtung.W…` – Je Richtung einer Kraft in der Ebene die im Raum: quer heisst dort quer in z des Stabs.
+- `T = TypeVar('T')`
 - `RAUM = Art(verschiebungen=tuple(zip('xyz', ACHSEN)), drehungen=tuple(zip('xy…` – Ein System im Raum.
 - `EBENE = Art(verschiebungen=(('x', ACHSEN[0]), ('z', ACHSEN[2])), drehungen=((…` – Ein System in der x-z-Ebene – Drehungen im Gegenuhrzeigersinn, um `-y`.
 
 ## Braucht
 
+- [[opencivil.core.protokoll]]
+- [[opencivil.stabwerk.eben]]
 - [[opencivil.stabwerk.modell]]
-- [[opencivil.stabwerk3d.modell]]
-- [[opencivil.stabwerk3d.raum]]
-- [[opencivil.stabwerk3d.stab]]
+- [[opencivil.stabwerk.raum]]
+- [[opencivil.stabwerk.raumstab]]
+- [[opencivil.stabwerk.stab]]
+- [[opencivil.stabwerk.stabquerschnitt]]
+- [[opencivil.stabwerk.verlauf]]
 
 ## Gebraucht von
 
+- [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.system]]
-- [[opencivil.stabwerk3d.rechnung]]
 - [[opencivil.web.balkendaten]]
+
+## Formeln aus diesem Modul
+
+- [[Achsen eines Stabs im Raum]] · `Ansatz.schreiben`
+- [[Biegelinie eines Stabs]] · `Ansatz.schreiben`
+- [[Biegelinie eines Stabs im Raum]] · `Ansatz.schreiben`
+- [[Drehung in die Achsen des Stabs]] · `Ansatz.schreiben`
+- [[Schnittgrössen eines Stabs im Raum]] · `Ansatz.schreiben`
+- [[Schnittgrössen längs eines Stabs]] · `Ansatz.schreiben`
+- [[Steifigkeitsmatrix eines Stabs]] · `Ansatz.schreiben`
+- [[Zerlegung eines Stabs im Raum]] · `Ansatz.schreiben`

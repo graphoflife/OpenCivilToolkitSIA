@@ -52,7 +52,7 @@ from opencivil.pfahl.pfahl import Pfahl
 from opencivil.projekt.lesen import ProjektFehler, als_groesse, anhalten, ort_von
 from opencivil.projekt.materialfelder import stoffe_des_felds, wirkt
 from opencivil.stabwerk.rechnung import Balkensystem
-from opencivil.stabwerk3d.rechnung import Balkensystem3d
+from opencivil.stabwerk.rechnung import Balkensystem3d
 from opencivil.decke.werk import Deckensystem
 from opencivil.fachwerkmodell.werk import Fachwerksystem
 from opencivil.boeschung.werk import Boeschungsobjekt

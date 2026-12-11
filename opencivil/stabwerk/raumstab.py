@@ -1,5 +1,5 @@
 """
-opencivil/stabwerk3d/stab.py -- der raeumliche Stab: drei ebene in einem.
+opencivil/stabwerk/raumstab.py -- der raeumliche Stab: drei ebene in einem.
 
 VERANTWORTUNG:
 Was ein Stab im Raum zum System beitraegt, in seinen eigenen Achsen: die
@@ -23,7 +23,7 @@ die gestrichelte Faser der Ebene oben, ``z`` bleibt unten: ``V_z`` und
 dreht ``y`` und ``z`` im Rechtssinn um ``x``. Bei ``β = 0`` steht der Steg
 eines Profils, das sich um ``y`` biegt, in der lotrechten Ebene des Stabs.
 
-Lotrecht heisst: weniger als :data:`~opencivil.stabwerk3d.raum.TOLERANZ`
+Lotrecht heisst: weniger als :data:`~opencivil.stabwerk.raum.TOLERANZ`
 daneben -- so genau rundet das Zeichenfenster.
 
 IN DER EBENE:
@@ -69,9 +69,9 @@ from typing import List, Sequence, Tuple, Union
 
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.modell import Lastart
-from opencivil.stabwerk3d import raum
-from opencivil.stabwerk3d.modell import Stablast
-from opencivil.stabwerk3d.raum import TOLERANZ, Vektor
+from opencivil.stabwerk import raum
+from opencivil.stabwerk.modell import Stablast
+from opencivil.stabwerk.raum import TOLERANZ, Vektor
 
 Matrix = List[List[float]]
 

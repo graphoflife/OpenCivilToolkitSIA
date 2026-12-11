@@ -1,5 +1,5 @@
 ---
-erzeugt: d2da6ccf3731
+erzeugt: a342b0a69618
 art: modul
 tags: [modul]
 ---
@@ -67,8 +67,8 @@ Eine Wahl: das Mitglied ist sein Text.
 - [[opencivil.querschnitt.spannglieder]]
 - [[opencivil.querschnitt.zugseite]]
 - [[opencivil.spannungsanalyse.art]]
+- [[opencivil.stabwerk.eben]]
 - [[opencivil.stabwerk.modell]]
-- [[opencivil.stabwerk3d.modell]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.verbund.blechdecke]]

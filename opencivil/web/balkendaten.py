@@ -28,7 +28,7 @@ welche gilt, sagt die Art der Rechnung. Eine Lage oder Verschiebung ist eine
 Liste mit einer Zahl je Achse des Systems -- ``[x, z]`` in der Ebene,
 ``[x, y, z]`` im Raum --, die Drehung eines Knotens eine Liste mit einer Zahl
 je Drehachse. Ein Stab hat seine Achsen im System: ``x`` laengs, ``z`` zur
-gestrichelten Faser, im Raum dazu ``y`` (:mod:`opencivil.stabwerk3d.stab`) --
+gestrichelten Faser, im Raum dazu ``y`` (:mod:`opencivil.stabwerk.raumstab`) --
 dorthin traegt ein Bild einen positiven Wert auf. In der Ebene steht ``y``
 jedes Stabs senkrecht auf ihr, wie ``y`` des Systems: ein Stab zeigt dort
 die Achsen, die heissen wie die des Systems.
@@ -43,14 +43,14 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Mapping, Optional, Tuple
 
 from opencivil.core.einheiten import KN, KNM, KN_PRO_M, MM, MRAD
 from opencivil.stabwerk import art
 from opencivil.stabwerk.rechnung import Stabwerksrechnung, Systembefund
 from opencivil.stabwerk.system import SUMMEN, UNBESTIMMT, Fall
-from opencivil.stabwerk.verlauf import IN_DER_EBENE, Grenzwert, grenzwerte
-from opencivil.stabwerk3d.raum import TOLERANZ, Vektor
+from opencivil.stabwerk.verlauf import Grenzwert, grenzwerte
+from opencivil.stabwerk.raum import TOLERANZ, Vektor
 from opencivil.web.anzeige import Anzeigegroesse, zahl
 
 #: Wie viele Stuecke ein Stab im Bild mindestens hat -- dazu jede Grenze und jeder Extremwert.
@@ -83,8 +83,11 @@ class Darstellung:
     durchbiegungen: Tuple[Tuple[str, str], ...]
     """Die Durchbiegungen gegen die Sehne, je mit der Achse des Stabs, in die sie positiv zeigt."""
 
-    felder: Dict[str, str] = field(default_factory=dict)
-    """Je Groesse ihr Feld im Verlauf, wo es anders heisst (:data:`~opencivil.stabwerk.verlauf.IN_DER_EBENE`)."""
+    felder: Mapping[str, str] = field(default_factory=dict)
+    """
+    Je Groesse ihr Feld im Verlauf, wo es anders heisst
+    (:attr:`~opencivil.stabwerk.art.Art.felder`).
+    """
 
     def feld(self, groesse: str) -> str:
         return self.felder.get(groesse, groesse)
@@ -144,9 +147,9 @@ EBEN = Darstellung(
     groessen={"N": Anzeigegroesse("N", KN), "V": Anzeigegroesse("V", KN),
               "M": Anzeigegroesse("M", KNM), "w": Anzeigegroesse("w", MM, stellen=2),
               "phi": Anzeigegroesse("φ", MRAD, r"\varphi", 2)},
-    schnittgroessen=("N", "V", "M"),
+    schnittgroessen=art.EBENE.schnittgroessen,
     durchbiegungen=(("w", "z"),),
-    felder=IN_DER_EBENE,
+    felder=art.EBENE.felder,
 )
 
 #: Das 3D-Balkensystem.
@@ -156,7 +159,7 @@ RAUM = Darstellung(
     groessen={**{g: Anzeigegroesse(g, KN) for g in ("N", "V_y", "V_z")},
               **{g: Anzeigegroesse(g, KNM) for g in ("T", "M_y", "M_z")},
               **{g: Anzeigegroesse(g, MM, stellen=2) for g in ("f_y", "f_z")}},
-    schnittgroessen=("N", "V_y", "V_z", "T", "M_y", "M_z"),
+    schnittgroessen=art.RAUM.schnittgroessen,
     durchbiegungen=(("f_y", "y"), ("f_z", "z")),
 )
 

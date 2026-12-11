@@ -1,5 +1,5 @@
 ---
-erzeugt: 407f8b1fa27c
+erzeugt: 82833f9a4473
 art: modul
 tags: [modul]
 ---
@@ -141,7 +141,8 @@ Das Modell, mit den Kombinationen – `system` und `knoten` die Klassen des Rech
 def modell_von(eintrag: BalkensystemEintrag) -> Modell
 ```
 
-Das Stabwerk zum Rechnen, in SI ([[opencivil.stabwerk.modell]]) – siehe [[opencivil.projekt.aufbau.balkensystem#Uebersetzung|Uebersetzung]].
+Das Stabwerk zum Rechnen, in SI ([[opencivil.stabwerk.eben]]) –
+siehe [[opencivil.projekt.aufbau.balkensystem#Uebersetzung|Uebersetzung]].
 
 ### _knotenlast
 
@@ -273,6 +274,7 @@ Teil sagt, warum.
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.spannungsanalyse.modul]]
+- [[opencivil.stabwerk.eben]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]

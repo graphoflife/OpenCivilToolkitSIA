@@ -11,9 +11,9 @@ import unittest
 from types import SimpleNamespace
 
 from opencivil.stabwerk.modell import Lastart
-from opencivil.stabwerk3d import raum
-from opencivil.stabwerk3d import stab as st3
-from opencivil.stabwerk3d.modell import Richtung, Stablast
+from opencivil.stabwerk import raum
+from opencivil.stabwerk import raumstab as st3
+from opencivil.stabwerk.modell import Richtung, Stablast
 
 L, EA, EI_y, EI_z, GI_T = 4.0, 5e9, 50e6, 20e6, 10e6
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5711a734d89c
+erzeugt: 601a3b92acc2
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,7 @@ Was ein einzelner Stab zum System beitraegt, in seinen eigenen Achsen: die
 Steifigkeitsmatrix, die Lasten als arbeitsgleiche Knotenkraefte, die
 Bettung – und fuer die Herleitung die Drehung in die Achsen des Systems,
 in Zeichen. Gedreht und zusammengebaut wird im Raum: ein Stab dort besteht
-aus drei ebenen ([[opencivil.stabwerk3d.stab]]), das System rechnet
+aus drei ebenen ([[opencivil.stabwerk.raumstab]]), das System rechnet
 [[opencivil.stabwerk.system|system]].
 
 
@@ -238,8 +238,8 @@ Die arbeitsgleichen Knotenkraefte `f` (6) in den Achsen des Stabs –
 
 - [[opencivil.decke.durchlauftraeger]]
 - [[opencivil.pfahl.bettung]]
+- [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.herleitung]]
+- [[opencivil.stabwerk.raumstab]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.stabwerk.verlauf]]
-- [[opencivil.stabwerk3d.herleitung]]
-- [[opencivil.stabwerk3d.stab]]

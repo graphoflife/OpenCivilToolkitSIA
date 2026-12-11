@@ -1,5 +1,5 @@
 ---
-erzeugt: 9f36520bdf01
+erzeugt: 802a4cb7ffe9
 art: modul
 tags: [modul]
 ---
@@ -17,9 +17,20 @@ Kombination die Verschiebungen der Knoten, die Kraefte an den Stabenden, die
 Lagerkraefte, die Extremwerte und die Gleichgewichtsprobe.
 
 
+## EBEN UND IM RAUM
+
+Eine Herleitung fuer beide. Sie liest das System, wie der Kern es rechnet:
+im Raum ([[opencivil.stabwerk.art#Art|im_raum]]). Wie seine Achsen und
+Groessen heissen und was sie anders sagt, sagt die Art
+([[opencivil.stabwerk.art|art]]); die Steifigkeiten mit Zeichen und
+Einheit das System. Bis 2026-12-11 hatte das 3D-Balkensystem eine eigene
+Herleitung neben dieser.
+
+
 ## WIE VIEL MIT ZAHLEN
 
-Die Matrix jedes Stabs bis [[opencivil.stabwerk.herleitung#Konstanten|STAEBE_MIT_MATRIX]] Teilstaebe, die
+Die Matrix jedes Stabs bis zu so vielen Teilstaeben, wie die Art sagt
+([[opencivil.stabwerk.art#Saetze|staebe_mit_matrix]]), die
 Gesamtmatrix bis [[opencivil.stabwerk.herleitung#Konstanten|UNBEKANNTE_MIT_MATRIX]] Unbekannte. Darueber stuende
 eine Wand aus Zahlen, die niemand nachrechnet; die Tabellen gibt es immer.
 
@@ -35,7 +46,7 @@ Vorzeichen der Baustatik ([[opencivil.stabwerk.verlauf|verlauf]]).
 ### schreiben
 
 ```python
-def schreiben(p: Protokoll, system: 'Balkensystem', befund: 'Systembefund') -> None
+def schreiben(p: Protokoll, system: 'Stabwerksrechnung', befund: 'Systembefund') -> None
 ```
 
 Die ganze Herleitung eines gerechneten Systems.
@@ -52,7 +63,7 @@ def halt_text(halt: Halt, einheit: str, faktor: float=1000.0) -> str
 def gelenke_text(stab) -> str
 ```
 
-Wo ein Stab ein Gelenk hat – in der Ebene und im Raum.
+Wo ein Stab ein Gelenk hat.
 
 ### linienlager_text
 
@@ -82,28 +93,40 @@ def unbekannte(p: Protokoll, e: Ergebnis) -> None
 def kopf_eines_falls(p: Protokoll, befund: 'Systembefund', fall) -> None
 ```
 
-Titel, Beiwerte einer Kombination, Lastvektor und Loesung – in der Ebene und im Raum.
+Titel, Beiwerte einer Kombination, Lastvektor und Loesung.
 
-### lagerkraefte
-
-```python
-def lagerkraefte(p: Protokoll, befund: 'Systembefund', fall, groessen: Sequence[Tuple[str, str]]=LAGERKRAEFTE_DER_EBENE) -> None
-```
-
-### extremwerte
+### _verschiebungen
 
 ```python
-def extremwerte(p: Protokoll, verlaeufe, groessen: Sequence[Tuple[str, str, str, float, int]]=EXTREMWERTE_DER_EBENE, durchbiegungen: Sequence[str]=(IN_DER_EBENE['w'],)) -> None
+def _verschiebungen(p: Protokoll, art: Art, befund: 'Systembefund', fall: Fall) -> None
 ```
 
-Kleinster und groesster Wert je Stab – dazu die massgebende der
-`durchbiegungen` (Felder) ueber alle Staebe, wie der Bildschirm sie
+Je Knoten seine Verschiebung und Drehung. Eine Drehung um eine Achse
+der Art, die eine gestrichene Achse beruehrt, ist nicht bestimmbar.
+
+### _stabenden
+
+```python
+def _stabenden(p: Protokoll, art: Art, verlaeufe) -> None
+```
+
+Die Schnittgroessen an beiden Enden jedes Stabs – in der Ebene in einer
+Zeile, im Raum je Ende eine: sechs Groessen je Ende waeren zu breit.
+
+### _extremwerte
+
+```python
+def _extremwerte(p: Protokoll, art: Art, verlaeufe) -> None
+```
+
+Kleinster und groesster Wert je Stab und Groesse – dazu die
+massgebende Durchbiegung ueber alle Staebe, wie der Bildschirm sie
 zeigt ([[opencivil.stabwerk.verlauf#grenzwerte|grenzwerte]]).
 
-### gleichgewicht
+### _gleichgewicht
 
 ```python
-def gleichgewicht(p: Protokoll, fall, summen=SUMMEN_DER_EBENE) -> None
+def _gleichgewicht(p: Protokoll, art: Art, fall) -> None
 ```
 
 Lasten und Lagerkraefte zusammen – null bis auf Rundung.
@@ -125,41 +148,30 @@ def matrix_latex(zeilen: Sequence[Sequence[float]], faktor: float) -> str
 
 ## Konstanten
 
-- `STAEBE_MIT_MATRIX = 6` – Bis zu so vielen Teilstaeben steht die Matrix jedes einzelnen mit Zahlen da.
 - `UNBEKANNTE_MIT_MATRIX = 12` – Bis zu so vielen Unbekannten stehen Gesamtmatrix, Lastvektor und Loesung mit Zahlen da.
-- `ANNAHME = 'Steifigkeit: E_cm des Betons, E_a des Baustahls oder das E eines eig…` – Was die Steifigkeit und das Gleichgewicht annehmen.
-- `DURCHBIEGUNG = 'Die Durchbiegung w misst jeder Stab gegen die Gerade zwischen seinen…` – Was die Durchbiegung w ist – und was sie nicht ist.
 - `GLEICHUNGSSYSTEM_LATEX = '\\mathbf{K} = \\sum_{\\text{Stäbe}} \\mathbf{T}^{\\mathsf{T}} \\cdot…` – Das Gleichungssystem in Zeichen.
-- `SCHNITTGROESSEN_LATEX = 'N(0) = -s_{u,a} \\qquad V(0) = s_{v,a} \\qquad M(0) = -s_{\\theta,a}…` – Von den Kraeften an den Stabenden zu den Schnittgroessen laengs des Stabs.
-- `BIEGELINIE_LATEX = "v'' = \\frac{M}{EI} \\qquad u' = \\frac{N}{EA}"` – Die Biegelinie aus Moment und Normalkraft.
-- `LAGERKRAEFTE_DER_EBENE = (('R_x', 'kN'), ('R_z', 'kN'), ('M', 'kNm'))` – Eine Lagerkraft in der Ebene, in der Folge des Rechenkerns: Zeichen und Einheit.
-- `EXTREMWERTE_DER_EBENE = tuple(((IN_DER_EBENE[g], g, *rest) for g, *rest in (('N', 'kN', 0.001…` – Die Extremwerte in der Ebene: Feld im Verlauf, Zeichen, Einheit, Faktor von SI und Nachkommastellen.
-- `SUMMEN_DER_EBENE = (('\\sum F_x', 'kN'), ('\\sum F_z', 'kN'), ('\\sum M_0', 'kNm'))` – Die Summen der Gleichgewichtsprobe in der Ebene, in der Folge des Rechenkerns.
+- `EINHEITEN = {'N': 'kN', 'V_y': 'kN', 'V_z': 'kN', 'T': 'kNm', 'M_y': 'kNm', 'M_z'…` – Je Schnittgroesse im Raum ihre Einheit – Kraefte in kN, Momente in kNm.
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.matrix]]
 - [[opencivil.stabwerk.modell]]
+- [[opencivil.stabwerk.raum]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stab]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.stabwerk.verlauf]]
-- [[opencivil.stabwerk3d.stab]]
 
 ## Gebraucht von
 
 - [[opencivil.stabwerk.rechnung]]
-- [[opencivil.stabwerk3d.herleitung]]
 
 ## Formeln aus diesem Modul
 
 - [[Arbeitsgleiche Knotenkräfte]] · `_ansaetze`
 - [[Bettung eines Stabs]] · `_ansaetze`
-- [[Biegelinie eines Stabs]] · `_ansaetze`
-- [[Drehung in die Achsen des Stabs]] · `_ansaetze`
 - [[Gleichungssystem der Steifigkeitsmethode]] · `_ansaetze`
-- [[Schnittgrössen längs eines Stabs]] · `_ansaetze`
-- [[Steifigkeitsmatrix eines Stabs]] · `_ansaetze`

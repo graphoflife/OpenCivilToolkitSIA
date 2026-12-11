@@ -15,14 +15,12 @@ Baustatik, am Anfang a dessen Gegenteil.
 import math
 import unittest
 
-from opencivil.stabwerk.modell import (
-    FEST, Kombination, Knoten, Knotenlast, Lager, Lastart, Lastfall, Lastrichtung,
-    Stab, Stablast, System, feder,
-)
+from opencivil.stabwerk.eben import Knoten, Knotenlast, Lager, Lastrichtung, Stab, Stablast, System
+from opencivil.stabwerk.modell import FEST, Kombination, Lastart, Lastfall, feder
 from opencivil.stabwerk import system as kern
 from opencivil.stabwerk.art import EBENE
 from opencivil.stabwerk.system import UNBESTIMMT
-from opencivil.stabwerk3d import stab as st3
+from opencivil.stabwerk import raumstab as st3
 
 EI, EA = 50e6, 5e9
 q, P = 10e3, 20e3

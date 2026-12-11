@@ -1,5 +1,5 @@
 ---
-erzeugt: 24a9b76262fd
+erzeugt: 443d7286f713
 art: modul
 tags: [modul]
 ---
@@ -745,7 +745,6 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.stabwerk.rechnung]]
-- [[opencivil.stabwerk3d.rechnung]]
 
 ## Gebraucht von
 

@@ -9,7 +9,7 @@ Verschiebungen und Verdrehungen. Dazu die groessten und kleinsten Werte und
 wo sie liegen.
 
 EIN STAB AUS EBENEN TEILEN:
-Ein Stab besteht aus drei ebenen Teilen (:mod:`opencivil.stabwerk3d.stab`):
+Ein Stab besteht aus drei ebenen Teilen (:mod:`opencivil.stabwerk.raumstab`):
 der Biegung in seiner x-z-Ebene samt Laengskraft, der Biegung in seiner
 x-y-Ebene und der Torsion. Jeder Teil rechnet fuer sich
 (:func:`ebener_verlauf`), dann werden sie zusammengesetzt. Die drei Teile
@@ -83,19 +83,14 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Mapping, Sequence, Tuple, TypeVar
 
 from opencivil.stabwerk import stab as st
-from opencivil.stabwerk3d import stab as st3
-from opencivil.stabwerk3d.raum import Vektor, im_system, mal, minus
+from opencivil.stabwerk import raumstab as st3
+from opencivil.stabwerk.raum import Vektor, im_system, mal, minus
 
 #: Die Schnittgroessen eines Stabs -- ihre Extremstellen kommen in die Proben.
 SCHNITTGROESSEN = ("N", "V_y", "V_z", "T", "M_y", "M_z")
 
 #: Was ein Intervall als Polynom traegt, ausser den Lasten.
 POLYNOME = SCHNITTGROESSEN + ("u", "v", "w", "theta_x", "theta_y", "theta_z")
-
-#: In der Ebene heissen die Groessen eines Stabs wie von Hand -- je Zeichen
-#: sein Feld im Verlauf: z liegt auf der gestrichelten Faser, y steht
-#: senkrecht auf der Ebene.
-IN_DER_EBENE = {"N": "N", "V": "V_z", "M": "M_y", "w": "f_z", "phi": "theta_y"}
 
 
 class Polynom:
@@ -507,7 +502,10 @@ def ebener_verlauf(*, L: float, x0: float, s: Sequence[float], d: Sequence[float
 
 
 def _zusammen(z: EbenesIntervall, y: EbenesIntervall, t: EbenesIntervall) -> Intervall:
-    """Die drei ebenen Teile eines Stuecks als eines -- mit der Zuordnung aus :mod:`~opencivil.stabwerk3d.stab`."""
+    """
+    Die drei ebenen Teile eines Stuecks als eines -- mit der Zuordnung aus
+    :mod:`~opencivil.stabwerk.raumstab`.
+    """
     return Intervall(z.x0, z.x1, N=z.N, V_y=y.V, V_z=z.V, T=t.N, M_y=z.M, M_z=y.M,
                      u=z.u, v=-y.v, w=-z.v, theta_x=t.u, theta_y=z.theta, theta_z=-y.theta,
                      p_y=-y.p_y, p_z=-z.p_y)

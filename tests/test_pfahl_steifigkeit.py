@@ -18,7 +18,8 @@ from opencivil.pfahl.steifigkeit import GAMMA_E, Pfahlsteifigkeit
 from opencivil.projekt import PfahlEintrag, Projekt
 from opencivil.stabwerk import system as kern
 from opencivil.stabwerk.art import EBENE
-from opencivil.stabwerk.modell import FEST, Knoten, Lager, Lastfall, Stab, System, feder
+from opencivil.stabwerk.eben import Knoten, Lager, Stab, System
+from opencivil.stabwerk.modell import FEST, Lastfall, feder
 from opencivil.web import dienst
 
 def cassan(D, L, E_b, E, mit_fuss=True):

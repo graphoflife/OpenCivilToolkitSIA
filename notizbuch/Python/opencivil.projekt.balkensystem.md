@@ -1,5 +1,5 @@
 ---
-erzeugt: 0cfc454a85ce
+erzeugt: a7a9065f00a2
 art: modul
 tags: [modul]
 ---
@@ -53,7 +53,7 @@ wird beim Bauen.
 
 Eine Kraftlast ist positiv in ihrer Richtung: «senkrecht» nach unten,
 «waagrecht» nach rechts, «quer» zur gestrichelten Faser, «laengs» vom Anfang
-zum Ende. Momente drehen im Gegenuhrzeigersinn ([[opencivil.stabwerk.modell]]).
+zum Ende. Momente drehen im Gegenuhrzeigersinn ([[opencivil.stabwerk.eben]]).
 
 ## Inhalt
 
@@ -348,7 +348,7 @@ stimmt – auch zwei Faelle gleichen Namens –, steht in seinen Meldungen
 - `LINIENLAGER = ('quer', 'laengs')`
 - `LAGERARTEN = LAGERARTEN`
 - `NEUE_DIAGRAMME = ('M', 'V', 'N')`
-- `LAUFRICHTUNGEN = ((1.0, 0.0), (0.0, -1.0))` – Nach rechts, steht sie senkrecht, nach unten: so liegt die gestrichelte Faser einer neuen Linie unten bzw. links (Benutzer, 2026-10-24). Wohin die Faser zeigt, legt der Kern ([[opencivil.stabwerk3d.stab#achsen_eben|achsen_eben]]); ein Test prueft beides zusammen.
+- `LAUFRICHTUNGEN = ((1.0, 0.0), (0.0, -1.0))` – Nach rechts, steht sie senkrecht, nach unten: so liegt die gestrichelte Faser einer neuen Linie unten bzw. links (Benutzer, 2026-10-24). Wohin die Faser zeigt, legt der Kern ([[opencivil.stabwerk.raumstab#achsen_eben|achsen_eben]]); ein Test prueft beides zusammen.
 - `KNOTEN = SystemknotenEintrag`
 - `LINIE = SystemlinieEintrag`
 - `LAGER = LagerEintrag`
@@ -399,6 +399,7 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.staebe]]
+- [[opencivil.stabwerk.eben]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.rechnung]]
 - [[opencivil.stabwerk.stabquerschnitt]]

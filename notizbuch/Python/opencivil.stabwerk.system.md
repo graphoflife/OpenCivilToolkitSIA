@@ -1,5 +1,5 @@
 ---
-erzeugt: 77d82c27a12b
+erzeugt: 964001713fb5
 art: modul
 tags: [modul]
 ---
@@ -9,8 +9,8 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Aus einem System – eben ([[opencivil.stabwerk.modell]]) oder im Raum
-([[opencivil.stabwerk3d.modell]]) – die Unbekannten, die
+Aus einem System – eben ([[opencivil.stabwerk.eben]]) oder im Raum
+([[opencivil.stabwerk.modell]]) – die Unbekannten, die
 Steifigkeitsmatrix und je Lastfall und Kombination die rechte Seite – und
 nach dem Loesen Verschiebungen, Stabendkraefte und Lagerkraefte. Wie die
 Schnittgroessen laengs der Staebe verlaufen, rechnet
@@ -20,7 +20,7 @@ Schnittgroessen laengs der Staebe verlaufen, rechnet
 ## EBEN UND IM RAUM
 
 Gerechnet wird immer im Raum, mit den Staeben aus
-[[opencivil.stabwerk3d.stab]]. Was die Ebene anders macht, sagt ihre
+[[opencivil.stabwerk.raumstab]]. Was die Ebene anders macht, sagt ihre
 Art ([[opencivil.stabwerk.art|art]]): in welchen Richtungen sich ein Ort
 verschiebt und um welche Achsen er sich dreht, ob ein Stab sich auch quer
 zur Ebene biegt und Torsion traegt, wie seine Achsen liegen. Was aus der
@@ -42,7 +42,7 @@ Beschreibung – oder ein Punkt im Innern eines Stabs, wo er geteilt ist:
   groessten β quer und laengs. Hoechstens [[opencivil.stabwerk.system#Konstanten|TEILE_HOECHSTENS]].
 
 Zwischen zwei Orten liegt ein Teilstab – ein Stab im Sinn von
-[[opencivil.stabwerk3d.stab|stab]].
+[[opencivil.stabwerk.raumstab|raumstab]].
 
 
 ## UNBEKANNTE
@@ -387,10 +387,9 @@ Wie u, v, w und θx, θy, θz eines Stabendes an den Unbekannten haengen.
 - [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.matrix]]
 - [[opencivil.stabwerk.modell]]
+- [[opencivil.stabwerk.raum]]
+- [[opencivil.stabwerk.raumstab]]
 - [[opencivil.stabwerk.stab]]
-- [[opencivil.stabwerk3d.modell]]
-- [[opencivil.stabwerk3d.raum]]
-- [[opencivil.stabwerk3d.stab]]
 
 ## Gebraucht von
 
@@ -424,7 +423,6 @@ Wie u, v, w und θx, θy, θz eines Stabendes an den Unbekannten haengen.
 - [[opencivil.projekt.aufbau.mauerwerk]]
 - [[opencivil.stabwerk.herleitung]]
 - [[opencivil.stabwerk.rechnung]]
-- [[opencivil.stabwerk3d.herleitung]]
 - [[opencivil.web.balkendaten]]
 - [[opencivil.web.deckendaten]]
 - [[opencivil.web.fachwerkdaten]]
