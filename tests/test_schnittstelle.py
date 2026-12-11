@@ -268,6 +268,20 @@ class TestApiAbbildung(unittest.TestCase):
         self.assertIn("Präzise ohne Vereinfachung", linie["vergleich"]["beschriftung"])
         self.assertEqual(len(linie["kombinationen"]), 3)
         self.assertIn("art_text", linie["kombinationen"][0])
+        # Je Punkt sein Stand; der Satz nur, wo nichts gegeneinander steht.
+        self.assertEqual({(k["stand"], k["hinweis"]) for k in linie["kombinationen"]},
+                         {("erfuellt", "")})
+
+    def test_eine_kombination_ohne_last_sagt_ihren_satz(self):
+        """Im Diagramm wie in der Tabelle -- bis 2026-12-11 dort «erfüllt, ∞»."""
+        from opencivil.core.nachweis import OHNE_EINWIRKUNG
+
+        projekt = Projekt.beispiel()
+        k = projekt.querschnitte[0].kombinationen[0]
+        k.M_Ed = k.N_Ed = 0.0
+        antwort = dienst.bearbeite("rechnen", {"projekt": projekt.als_dict()}).daten
+        leer = antwort["linien"]["q1.x"]["kombinationen"][0]
+        self.assertEqual((leer["stand"], leer["hinweis"]), ("ohne", OHNE_EINWIRKUNG))
 
     def test_zuordnung_verbindet_kennung_und_wert_id(self):
         d = self.d

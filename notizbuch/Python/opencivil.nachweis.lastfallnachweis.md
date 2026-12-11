@@ -1,5 +1,5 @@
 ---
-erzeugt: 91d8cb382d6e
+erzeugt: cc308ba5a88a
 art: modul
 tags: [modul]
 ---
@@ -14,11 +14,11 @@ je Lastfall oder je Stabfall. Was sie dabei gleich tun, steht hier einmal
 ([[opencivil.nachweis.lastfallnachweis#Lastfallnachweis|Lastfallnachweis]]): je Fall ein Erfuellungsgrad, ein Titel, die
 Einwirkung als Tabelle ([[opencivil.nachweis.lastfallnachweis#einwirkungstabelle|einwirkungstabelle]]), ohne Einwirkung der
 Satz statt eines Vergleichs, und am Ende die Zeile des Ausgangs
-([[opencivil.nachweis.lastfallnachweis#schluss|schluss]]). Dazu, was mehrere von ihnen schreiben: der Ansatz des
-Erfuellungsgrads bei fester Normalkraft ([[opencivil.nachweis.lastfallnachweis#ansatz_erfuellungsgrad|ansatz_erfuellungsgrad]]), der
-Widerstand in der Richtung der Einwirkung ([[opencivil.nachweis.lastfallnachweis#richtungswiderstand|richtungswiderstand]]) und
-die Gleichung, wenn schon die Normalkraft allein nicht traegt
-([[opencivil.nachweis.lastfallnachweis#nur_normalkraft|nur_normalkraft]]).
+([[opencivil.core.nachweis#Fallausgang.schluss|schluss]]). Dazu, was mehrere
+von ihnen schreiben: der Ansatz des Erfuellungsgrads bei fester Normalkraft
+([[opencivil.nachweis.lastfallnachweis#ansatz_erfuellungsgrad|ansatz_erfuellungsgrad]]), der Widerstand in der Richtung der
+Einwirkung ([[opencivil.nachweis.lastfallnachweis#richtungswiderstand|richtungswiderstand]]) und die Gleichung, wenn schon die
+Normalkraft allein nicht traegt ([[opencivil.nachweis.lastfallnachweis#nur_normalkraft|nur_normalkraft]]).
 
 Bis 2026-12-10 baute jeder dieser Nachweise das selbst, mit eigener Schleife,
 eigener Tabelle und eigenem Ende je Fall; den Ansatz schrieben sechs, den
@@ -35,16 +35,6 @@ def einwirkungstabelle(p: Protokoll, biegung: Biegung, fall: Any, groessen: Sequ
 Die Einwirkung eines Falls als Tabelle: je Groesse in `groessen` eine
 Zeile ([[opencivil.nachweis.lastfallnachweis#Konstanten|ZEILEN]]), in ihrer Folge – einachsig ohne die Biegung um
 z ([[opencivil.nachweis.lastfallnachweis#Konstanten|UM_Z]]), ψ nur neben einem Moment, das wirkt ([[opencivil.nachweis.lastfallnachweis#Konstanten|PSI]]).
-
-### schluss
-
-```python
-def schluss(p: Protokoll, ziel: WertDef, erg: Fallausgang) -> None
-```
-
-Die letzte Zeile eines Urteils in der Herleitung: wo verglichen ist, der
-Erfuellungsgrad `ziel` mit «⇒ erfüllt»; sonst der Grund – als Satz,
-wo es nichts zu pruefen gibt, als Hinweis, wo etwas fehlt.
 
 ### ansatz_erfuellungsgrad
 
@@ -83,7 +73,7 @@ wann ein Fall belastet ist ([[opencivil.nachweis.lastfallnachweis#Lastfallnachwe
 zeigt ([[opencivil.nachweis.lastfallnachweis#Lastfallnachweis.einwirkung|einwirkung]]). In [[opencivil.nachweis.lastfallnachweis#Lastfallnachweis|pruefe]] rechnet er vorweg, was alle
 Faelle teilen, und gibt dann jeden an [[opencivil.nachweis.lastfallnachweis#Lastfallnachweis.je_fall|je_fall]]: der Fall rechnet,
 schreibt seine Herleitung und gibt seinen Ausgang zurueck – dessen
-letzte Zeile schreibt [[opencivil.nachweis.lastfallnachweis#schluss|schluss]].
+letzte Zeile schreibt er selbst ([[opencivil.core.nachweis#Fallausgang.schluss|Fallausgang.schluss]]).
 
 - `KURZ: str` – Wie die Kennung endet: `<Analyse>.nachweis.<KURZ>`.
 - `ZEICHEN = 'eff'` – Das Zeichen des Grads vor dem Namen des Falls: `\alpha_{eff,Feld}`.
@@ -123,7 +113,7 @@ def je_fall(self, p: Protokoll, ein_fall: Callable[[Any, Zwischenwerte], Fallaus
 Die Schleife ueber die Faelle ([[opencivil.nachweis.lastfallnachweis#Lastfallnachweis|je_teil]]): je Fall sein Titel
 und seine Einwirkung, ohne Einwirkung der Satz dazu, sonst
 `ein_fall` mit den Zwischenwerten des Falls – und am Ende die
-Zeile seines Ausgangs ([[opencivil.nachweis.lastfallnachweis#schluss|schluss]]).
+Zeile seines Ausgangs ([[opencivil.core.nachweis#Fallausgang.schluss|schluss]]).
 
 
 ## Konstanten

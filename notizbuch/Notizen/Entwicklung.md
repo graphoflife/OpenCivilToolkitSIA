@@ -931,6 +931,23 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Interaktionsdiagramm; dazu verfehlte, offene und leere Fälle und eine
     verfehlte Wand, eingeschoben in die Daten. Achsen und Texte sind wie
     vorher, ausser dem Wort des Stands.
+- **Gefunden mit 5.4: der M-N-Nachweis der Platte ohne Last und ausserhalb
+  der Linie** (2026-12-11).
+  - Vorher hiess eine Kombination mit M_Ed = 0 und N_Ed = 0 «erfüllt, ∞»,
+    gegen die Regel «Keine Einwirkung → kein Nachweis.». So stand es auch
+    im Projekt des Benutzers, Platte q2, «Einwirkung 1».
+  - Jetzt steht dort der Satz, in der Zeile ein Strich, im Diagramm grau mit
+    dem Satz statt «α_eff = ∞». Das Gesamturteil zählt sie weiter als
+    erfüllt, wie bei der Querschnittsanalyse.
+  - Eine Einwirkung, die keine Gerade des Massstabs mit der Linie schneidet
+    – etwa bei fester Normalkraft jenseits jedes Widerstands –, stand grau
+    «nicht geführt», im Diagramm aber rot. Jetzt ist sie «nicht erfüllt»,
+    rot mit dem Grad 0: es fehlt nichts, das Bauteil kann es nicht (Regel
+    vom 2026-12-03). Die Herleitung nannte den Grund dafür zweimal; jetzt
+    einmal, als Hinweis.
+  - Die letzte Zeile eines Falls schreibt der Fall selbst
+    (`Fallausgang.schluss`); bisher eine Funktion der Analyse, die die
+    Platte nicht erreichte.
 
 ---
 

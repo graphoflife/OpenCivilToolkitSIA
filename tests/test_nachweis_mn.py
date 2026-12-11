@@ -16,6 +16,8 @@ from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, MM, Groesse
 from opencivil.core.rechenwerk import Rechenwerk
 from opencivil.material.beton import beton
 from opencivil.material.betonstahl import betonstahl
+from opencivil.core.nachweis import OHNE_EINWIRKUNG, Stand
+from opencivil.core.protokoll import HinweisBlock, TextBlock
 from opencivil.nachweis.biegung_normalkraft import (
     BiegungNormalkraft, Erfuellungsart, Schnittgroessen,
 )
@@ -459,6 +461,36 @@ class TestErfuellungsgrad(unittest.TestCase):
             [Schnittgroessen("Zugbruch", M_Ed=Groesse(0, KNM), N_Ed=Groesse(5000, KN))]
         )
         self.assertFalse(loesung.alle_nachweise_erfuellt)
+
+    def test_ohne_schnitt_mit_der_linie_rot_statt_grau(self):
+        """
+        Bei fester Normalkraft jenseits jedes Widerstands schneidet keine
+        Gerade die Linie: die Einwirkung liegt ausserhalb, es fehlt nichts.
+        Bis 2026-12-11 stand der Fall grau «nicht geführt», im Diagramm rot,
+        und die Herleitung nannte den Grund zweimal.
+        """
+        k = Schnittgroessen("Zerdrückt", M_Ed=Groesse(100, KNM), N_Ed=Groesse(-1e6, KN),
+                            art=Erfuellungsart.NORMALKRAFT_KONSTANT)
+        nachweis, loesung = self._pruefe([k])
+        (u,) = loesung.urteile
+        self.assertEqual((u.stand, u.hinweis), (
+            Stand.VERFEHLT, "Kein Schnitt mit der Resistenzlinie → Einwirkung ausserhalb."))
+        self.assertEqual(loesung.befunde[nachweis.id].auswertungen[0].stand, Stand.VERFEHLT)
+        saetze = [b.text for b in loesung.protokoll.alle_bloecke()
+                  if isinstance(b, (TextBlock, HinweisBlock))]
+        self.assertEqual(sum("Einwirkung ausserhalb" in s for s in saetze), 1, saetze)
+
+    def test_ohne_einwirkung_kein_nachweis(self):
+        """
+        Wie bei jedem Nachweis der Satz statt «erfüllt, ∞» -- in jedem
+        Massstab; bis 2026-12-11 stand hier ∞.
+        """
+        kombinationen = [Schnittgroessen(art.value, M_Ed=Groesse(0, KNM), art=art)
+                         for art in Erfuellungsart]
+        nachweis, loesung = self._pruefe(kombinationen)
+        self.assertEqual({(u.fall, u.stand, u.gradtext(), u.hinweis) for u in loesung.urteile},
+                         {(art.value, Stand.OHNE, "–", OHNE_EINWIRKUNG) for art in Erfuellungsart})
+        self.assertTrue(loesung.alle_nachweise_erfuellt)
 
     def test_ohne_kombination_bleiben_die_eckwerte(self):
         """

@@ -1,5 +1,5 @@
 ---
-erzeugt: 91097897deeb
+erzeugt: 700b23100641
 art: modul
 tags: [modul]
 ---
@@ -299,6 +299,18 @@ def stand(self) -> Stand
 Wie der Fall ausging – in Tabelle, Zusammenfassung und Bild derselbe
 Stand. Bis 2026-12-11 setzten die Bilder ihn aus `erfuellt` selbst
 zusammen, und ein Fall, der sich nicht fuehren liess, stand dort rot.
+
+#### Fallausgang.schluss
+
+```python
+def schluss(self, p: Protokoll, ziel: WertDef) -> None
+```
+
+Die letzte Zeile des Falls in der Herleitung: wo verglichen ist, der
+Erfuellungsgrad `ziel` mit «⇒ erfüllt»; sonst der Grund – als Satz,
+wo es nichts zu pruefen gibt, als Hinweis, wo etwas fehlt oder nicht
+aufgeht. Bis 2026-12-11 eine Funktion der Analyse; der M-N-Nachweis
+der Platte schrieb seinen Grund dafuer zweimal.
 
 ### NachweisUrteil
 

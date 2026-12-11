@@ -7155,6 +7155,7 @@
         "Fallausgang.erfuellt",
         "Fallausgang.erfuellungsgrad",
         "Fallausgang.stand",
+        "Fallausgang.schluss",
         "NachweisUrteil",
         "NachweisUrteil.erfuellt",
         "NachweisUrteil.meldenswert",
@@ -9832,6 +9833,7 @@
         "BiegungNormalkraft._verglichen",
         "BiegungNormalkraft._als_wert",
         "BiegungNormalkraft._auswerten",
+        "BiegungNormalkraft._massstab",
         "BiegungNormalkraft._messen",
         "BiegungNormalkraft._naechster",
         "BiegungNormalkraft._normiert",
@@ -10021,7 +10023,6 @@
       "kurz": "was die Nachweise je Fall der Querschnittsanalyse teilen.",
       "stichworte": [
         "einwirkungstabelle",
-        "schluss",
         "ansatz_erfuellungsgrad",
         "richtungswiderstand",
         "nur_normalkraft",

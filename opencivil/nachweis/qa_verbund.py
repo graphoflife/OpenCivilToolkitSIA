@@ -50,7 +50,7 @@ from opencivil.core.nachweis import (
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
-from opencivil.nachweis.lastfallnachweis import Lastfallnachweis, ansatz_erfuellungsgrad, schluss
+from opencivil.nachweis.lastfallnachweis import Lastfallnachweis, ansatz_erfuellungsgrad
 from opencivil.nachweis.qa_stahl import (
     JENSEITS, StahlQuerkraftQA, biegung_belastet, einwirkung, minderung, probe, querkraefte,
 )
@@ -264,7 +264,7 @@ class VerbundBiegungQA(Lastfallnachweis):
 
         def urteil(ausgang: Ausgang, text: str) -> NachweisUrteil:
             """Die letzte Zeile der Verduebelung in die Herleitung -- und ihr Urteil."""
-            schluss(p, d_grad, Fallausgang(ausgang=ausgang, begruendung=text))
+            Fallausgang(ausgang=ausgang, begruendung=text).schluss(p, d_grad)
             return self.urteil(d_grad, fall.name, ausgang, text, art="Dübel",
                                langname="Verdübelung")
 

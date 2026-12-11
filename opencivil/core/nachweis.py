@@ -315,6 +315,21 @@ class Fallausgang:
         """
         return self.ausgang.stand
 
+    def schluss(self, p: Protokoll, ziel: WertDef) -> None:
+        """
+        Die letzte Zeile des Falls in der Herleitung: wo verglichen ist, der
+        Erfuellungsgrad ``ziel`` mit «⇒ erfüllt»; sonst der Grund -- als Satz,
+        wo es nichts zu pruefen gibt, als Hinweis, wo etwas fehlt oder nicht
+        aufgeht. Bis 2026-12-11 eine Funktion der Analyse; der M-N-Nachweis
+        der Platte schrieb seinen Grund dafuer zweimal.
+        """
+        if self.machbar:
+            self.ausgang.zeile(p, ziel)
+        elif self.stand is Stand.OHNE:
+            p.text(self.begruendung)
+        else:
+            p.hinweis(self.begruendung)
+
 
 @dataclass(frozen=True)
 class NachweisUrteil:

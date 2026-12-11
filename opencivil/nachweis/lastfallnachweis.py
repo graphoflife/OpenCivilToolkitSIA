@@ -7,11 +7,11 @@ je Lastfall oder je Stabfall. Was sie dabei gleich tun, steht hier einmal
 (:class:`Lastfallnachweis`): je Fall ein Erfuellungsgrad, ein Titel, die
 Einwirkung als Tabelle (:func:`einwirkungstabelle`), ohne Einwirkung der
 Satz statt eines Vergleichs, und am Ende die Zeile des Ausgangs
-(:func:`schluss`). Dazu, was mehrere von ihnen schreiben: der Ansatz des
-Erfuellungsgrads bei fester Normalkraft (:func:`ansatz_erfuellungsgrad`), der
-Widerstand in der Richtung der Einwirkung (:func:`richtungswiderstand`) und
-die Gleichung, wenn schon die Normalkraft allein nicht traegt
-(:func:`nur_normalkraft`).
+(:meth:`~opencivil.core.nachweis.Fallausgang.schluss`). Dazu, was mehrere
+von ihnen schreiben: der Ansatz des Erfuellungsgrads bei fester Normalkraft
+(:func:`ansatz_erfuellungsgrad`), der Widerstand in der Richtung der
+Einwirkung (:func:`richtungswiderstand`) und die Gleichung, wenn schon die
+Normalkraft allein nicht traegt (:func:`nur_normalkraft`).
 
 Bis 2026-12-10 baute jeder dieser Nachweise das selbst, mit eigener Schleife,
 eigener Tabelle und eigenem Ende je Fall; den Ansatz schrieben sechs, den
@@ -27,7 +27,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import (
-    OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Stand, Teilnachweis, grade_je_fall,
+    OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Teilnachweis, grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef
@@ -79,20 +79,6 @@ def einwirkungstabelle(p: Protokoll, biegung: Biegung, fall: Any, groessen: Sequ
     p.tabelle(kopf=[kopf, "Wert", ""], zeilen=zeilen, titel=titel, ausrichtung="lrl")
 
 
-def schluss(p: Protokoll, ziel: WertDef, erg: Fallausgang) -> None:
-    """
-    Die letzte Zeile eines Urteils in der Herleitung: wo verglichen ist, der
-    Erfuellungsgrad ``ziel`` mit «⇒ erfüllt»; sonst der Grund -- als Satz,
-    wo es nichts zu pruefen gibt, als Hinweis, wo etwas fehlt.
-    """
-    if erg.machbar:
-        erg.ausgang.zeile(p, ziel)
-    elif erg.ausgang.stand is Stand.OHNE:
-        p.text(erg.begruendung)
-    else:
-        p.hinweis(erg.begruendung)
-
-
 def ansatz_erfuellungsgrad(p: Protokoll) -> None:
     """Der Ansatz des Erfuellungsgrads: die Normalkraft bleibt, die Momente wachsen gerichtet."""
     p.ansatz(ERFUELLUNGSGRAD, titel="Erfüllungsgrad bei fester Normalkraft und fester Richtung")
@@ -125,7 +111,7 @@ class Lastfallnachweis(Teilnachweis):
     zeigt (:meth:`einwirkung`). In :meth:`pruefe` rechnet er vorweg, was alle
     Faelle teilen, und gibt dann jeden an :meth:`je_fall`: der Fall rechnet,
     schreibt seine Herleitung und gibt seinen Ausgang zurueck -- dessen
-    letzte Zeile schreibt :func:`schluss`.
+    letzte Zeile schreibt er selbst (:meth:`Fallausgang.schluss`).
     """
 
     KURZ: str
@@ -170,7 +156,7 @@ class Lastfallnachweis(Teilnachweis):
         Die Schleife ueber die Faelle (:meth:`je_teil`): je Fall sein Titel
         und seine Einwirkung, ohne Einwirkung der Satz dazu, sonst
         ``ein_fall`` mit den Zwischenwerten des Falls -- und am Ende die
-        Zeile seines Ausgangs (:func:`schluss`).
+        Zeile seines Ausgangs (:meth:`~opencivil.core.nachweis.Fallausgang.schluss`).
         """
         def ein_teil(fall: Any) -> Fallausgang:
             p.titel(fall.name, ebene=3)
@@ -179,7 +165,7 @@ class Lastfallnachweis(Teilnachweis):
                 erg = ein_fall(fall, Zwischenwerte(f"{self.id}.{fall.kennung}"))
             else:
                 erg = Fallausgang(ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
-            schluss(p, self.grad_des_teils(fall), erg)
+            erg.schluss(p, self.grad_des_teils(fall))
             return erg
 
         return self.je_teil(p, self.faelle, ein_teil)

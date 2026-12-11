@@ -165,6 +165,9 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         Punkte sollen Stand und Wort aus dem Kern tragen (gefunden mit 3.1).
         Erledigt: Stand je Punkt, Wort aus dem Katalog.
   - [x] Das Band der Schubwand steht einmal (`band` in `qa_elemente.js`).
+  - [x] Gefunden dabei: der M-N-Nachweis der Platte sagte ohne Last
+        «erfüllt, ∞» und ausserhalb jeder Linie «nicht geführt». Jetzt
+        «Keine Einwirkung → kein Nachweis.» und «nicht erfüllt».
 - [ ] 5.5 Teile der gezeichneten Apps aus einer Tafel
 - [ ] 5.6 Erdbeben-Verlauf aus dem Kern
 - [ ] 5.7 Balkensystem:

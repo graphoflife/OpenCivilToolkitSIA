@@ -524,7 +524,7 @@ export function diagrammZeichnen(linie) {
       // Der Grad kommt fertig gesetzt aus dem Kern: gerundet stuende bei
       // 0.9996 «1.000» neben «nicht erfüllt».
       titel: `${k.name}\nM_Ed = ${masszahl(k.M_Ed, gM)}, N_Ed = ${masszahl(k.N_Ed, gN)}`
-        + `\nErfüllungsgrad α_eff = ${k.grad_text} (${k.massstab_text})`
+        + `\n${k.hinweis || `Erfüllungsgrad α_eff = ${k.grad_text} (${k.massstab_text})`}`
         + `\n${standwort(k.stand)}`,
     });
   }

@@ -47,7 +47,10 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Befundbezug, Eingabebezug, Eingaben
-from opencivil.core.nachweis import Fallausgang, Nachweis, NachweisUrteil, Vergleich, grade_je_fall
+from opencivil.core.nachweis import (
+    OHNE_EINWIRKUNG, UNBESCHRAENKT, VERFEHLT, Fallausgang, Nachweis, NachweisUrteil, Vergleich,
+    grade_je_fall,
+)
 from opencivil.core.einheiten import KN, KNM, Groesse
 from opencivil.core.latex import als_text, angabe
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
@@ -484,8 +487,13 @@ class BiegungNormalkraft(Nachweis):
         """
         N_Ed, M_Ed = kombination.N_Ed.si, kombination.M_Ed.si
         innerhalb = linie.innerhalb(N_Ed, M_Ed)
-
         art = kombination.art
+        # Ohne Einwirkung gibt es nichts nachzuweisen -- wie bei jedem
+        # Nachweis der Satz statt «erfüllt, ∞» (bis 2026-12-11).
+        if N_Ed == 0.0 and M_Ed == 0.0:
+            return Auswertung(kombination, innerhalb, None, ausgang=UNBESCHRAENKT,
+                              begruendung=OHNE_EINWIRKUNG, massstab=self._massstab(art))
+
         if art is Erfuellungsart.NAECHSTER_PUNKT:
             return self._naechster(linie, kombination, eckwerte, innerhalb)
 
@@ -494,12 +502,19 @@ class BiegungNormalkraft(Nachweis):
         gemessen = [self._messen(linie, kombination, achse, innerhalb) for achse in achsen]
         gueltig = [g for g in gemessen if g is not None]
         if not gueltig:
+            # Die Linie hat Zug und Druck, Moment nach beiden Seiten: wer sie
+            # in keiner Richtung schneidet, liegt ausserhalb -- rot, nicht grau
+            # «nicht geführt» (bis 2026-12-11), es fehlt ja nichts.
             return Auswertung(
-                kombination, innerhalb, None,
+                kombination, innerhalb, None, ausgang=VERFEHLT,
                 begruendung="Kein Schnitt mit der Resistenzlinie → Einwirkung ausserhalb.",
-                massstab=(Erfuellungsart.NORMALKRAFT_KONSTANT
-                          if art is Erfuellungsart.AUTOMATISCH else art))
+                massstab=self._massstab(art))
         return min(gueltig, key=lambda g: g.erfuellungsgrad)
+
+    @staticmethod
+    def _massstab(art: Erfuellungsart) -> Erfuellungsart:
+        """Der Massstab einer Auswertung ohne Messung: «automatisch» misst zuerst M."""
+        return Erfuellungsart.NORMALKRAFT_KONSTANT if art is Erfuellungsart.AUTOMATISCH else art
 
     def _messen(
         self, linie: Widerstandslinie, kombination: Schnittgroessen, achse: geo.Achse,
@@ -579,8 +594,7 @@ class BiegungNormalkraft(Nachweis):
         )
         basis = f"{self.id}.{k.kennung}"
         if not auswertung.machbar:
-            protokoll_widerstand(p, auswertung, basis=basis)
-            p.text(auswertung.begruendung)
+            auswertung.schluss(p, self.d_ausnutzung[k.name])
             return
         v = auswertung.ausgang
         if auswertung.normierung is not None:

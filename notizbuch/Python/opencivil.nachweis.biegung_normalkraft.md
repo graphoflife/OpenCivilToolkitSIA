@@ -1,5 +1,5 @@
 ---
-erzeugt: 549c15f2e0bf
+erzeugt: a761c374173b
 art: modul
 tags: [modul]
 ---
@@ -281,6 +281,15 @@ Werte stehen lassen konnte.
 Der Vergleich erscheint **nicht** in der Mitschrift. Er ist kein
 Rechenschritt, sondern die Festlegung, in welcher Richtung gemessen
 wird; was dann gerechnet wurde, steht vollstaendig da.
+
+#### BiegungNormalkraft._massstab
+
+```python
+@staticmethod
+def _massstab(art: Erfuellungsart) -> Erfuellungsart
+```
+
+Der Massstab einer Auswertung ohne Messung: «automatisch» misst zuerst M.
 
 #### BiegungNormalkraft._messen
 

@@ -513,6 +513,8 @@ def linie(nachweis, loesung: Loesung, aufbau=None) -> dict:
                 "stand": a.stand.value,
                 "erfuellungsgrad": a.erfuellungsgrad,
                 "grad_text": grad_als_text(a.erfuellungsgrad, a.erfuellt),
+                # Steht nichts gegeneinander, sagt der Satz warum -- statt «∞».
+                "hinweis": "" if a.machbar else a.begruendung,
                 "groesse": a.achse.name,
                 "massstab": a.massstab.value,
                 "massstab_text": a.massstab.beschriftung,
