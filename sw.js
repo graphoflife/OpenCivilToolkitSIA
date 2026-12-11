@@ -60,7 +60,7 @@ const VORRAT = {
     "web/js/app.js?v=764d992c2b68",
     "web/js/apps.js?v=f635443a67ab",
     "web/js/arten.js?v=5ccba1073a48",
-    "web/js/balkensystem.js?v=e8eb38f3b1fe",
+    "web/js/balkensystem.js?v=cb8dca32b80e",
     "web/js/baum.js?v=97b983cbbf34",
     "web/js/bausteine.js?v=4cab8e4ad097",
     "web/js/beispiele.js?v=7967aab86f5b",
@@ -71,7 +71,7 @@ const VORRAT = {
     "web/js/bo_zeichnung.js?v=3dbb49f631c1",
     "web/js/boeschung.js?v=f4702f5a9c13",
     "web/js/bs_diagramme.js?v=1e3523bf99e1",
-    "web/js/bs_eigenschaften.js?v=73594839f3f7",
+    "web/js/bs_eigenschaften.js?v=23d4531ef438",
     "web/js/bs_symbole.js?v=56886c0f34f3",
     "web/js/bs_teile.js?v=98918604592c",
     "web/js/bs_texte.js?v=7646659b6401",
@@ -175,8 +175,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=6982c2ce2fc2",
-    "web/kern/notizbuch.json?v=ad26af747674",
-    "web/kern/quellen.json?v=f7230075c549"
+    "web/kern/notizbuch.json?v=c67213da6bd2",
+    "web/kern/quellen.json?v=00713d1ccc0b"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

@@ -6,13 +6,16 @@ Querschnittsanalyse. Bis 2026-11-20 standen sie in tests/test_balkensystem.py,
 das damit über tausend Zeilen hatte.
 """
 
+import dataclasses
 import unittest
 
 from opencivil.projekt import BalkensystemEintrag, Projekt, QuerschnittsanalyseEintrag
+from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.balkensystem import StabmaterialEintrag
 from opencivil.projekt.aufbau.kern import stoffe_von
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.balkensystem3d import RaummaterialEintrag
-from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
+from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS, QUELLEN, Querschnittsart
 from opencivil.querschnitt.platte import Richtung
 from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.spannungsanalyse.linie import moment_kruemmung
@@ -279,6 +282,39 @@ class TestJeArtEigeneFelder(unittest.TestCase):
                 q.art = art
                 e = p.rechnen()
                 self.assertAlmostEqual(e.wert(f"balkensystem.r1.{q.kennung}.A").groesse.si, A)
+
+
+class TestQuellen(unittest.TestCase):
+    """
+    Worauf ein Querschnitt aus einem Bauteil zeigt, steht an einer Stelle
+    (``QUELLEN``): sein Feld, die Bauteilart, wie eine heisst. Bis
+    2026-12-11 stand jede Angabe in einer eigenen Tafel, und die Seite
+    fragte fünfmal «ist es eine Platte?» -- was keine war, galt als Analyse.
+    """
+
+    def test_jede_quelle_zeigt_auf_ein_feld_und_eine_bauteilart(self):
+        felder = {f.name for f in dataclasses.fields(BalkensystemEintrag.QUERSCHNITT)}
+        for art, quelle in QUELLEN.items():
+            with self.subTest(art):
+                self.assertIn(quelle.feld, felder)
+                self.assertIn(quelle.art, {a.name for a in BAUTEILE})
+        self.assertEqual({a for a in Querschnittsart if a.aus_bauteil}, set(QUELLEN))
+
+    def test_die_seite_waehlt_aus_der_liste_des_projekts(self):
+        for system in ("balkensystem", "balkensystem3d"):
+            with self.subTest(system):
+                bezug = {s["wert"]: s["bezug"] for s in katalog()[system]["querschnittsarten"]}
+                self.assertEqual({w: b and b["liste"] for w, b in bezug.items()}, {
+                    "vorlage": None, "profil": None, "kennwerte": None,
+                    "platte": "querschnitte", "analyse": "querschnittsanalysen"})
+                self.assertEqual((bezug["platte"]["heisst"], bezug["analyse"]["feld"]),
+                                 ("Platte", "analyse"))
+
+    def test_ein_skript_nennt_nur_was_es_gibt(self):
+        with self.assertRaises(ProjektFehler) as fehler:
+            traeger().balkensysteme[0].querschnitt_aus("Streifen", "profil", "q1")
+        self.assertEqual(str(fehler.exception), "Ein Querschnitt kommt aus einer «platte» oder "
+                                                "einer «analyse», nicht aus «profil».")
 
 
 class TestEeq(unittest.TestCase):

@@ -178,7 +178,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [ ] 5.7 Balkensystem:
   - [x] Werkstoffe: aus den Zeichendaten der Platte oder Analyse
         (2026-12-11)
-  - [ ] Woher ein Querschnitt kommt (`querschnittsarten[].bezug`)
+  - [x] Woher ein Querschnitt kommt (`querschnittsarten[].bezug`, 2026-12-11)
   - [ ] Lastregeln
   - [ ] Vorsilben
   - [ ] eben oder räumlich

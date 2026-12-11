@@ -1015,6 +1015,22 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Erdbeben (8 Geschosse, V und M je Richtung), die Verläufe eines
     Mikropfahls mit Querlast samt Grenzen, die Diagramme des Rahmens und
     die drei Schnitte von «Kolloquium 4 nach FEM».
+- **5.7 Worauf ein Querschnitt zeigt, sagt der Kern** (2026-12-11).
+  - Ein Querschnitt eines Balkensystems kann aus einer Platte oder einer
+    Querschnittsanalyse kommen. Woraus, in welchem Feld die Kennung steht,
+    wie die Quelle heisst und wie das Moment für ihr E_eq zieht, stand im
+    Kern in drei Tafeln und an zwei Stellen noch einmal; die Seite fragte
+    fünfmal «ist es eine Platte?», und was keine war, galt als Analyse.
+  - Jetzt steht es einmal, `QUELLEN` in `projekt/staebe.py`, und der
+    Katalog gibt es je Art als `bezug` weiter, mit der Liste des Projekts,
+    aus der man wählt. Ob ein Querschnitt ein Material mitbringt, sagt
+    dasselbe; `bringt_material` und die Arten je E-Modul fallen weg.
+  - Das Fenster eines Querschnitts ist in Teile je Art zerlegt
+    (`vorlageZeilen`, `profilZeilen`, `kennwerteZeilen`, `bezugZeilen`)
+    und den Teil für das E der Stäbe (`modulZeilen`).
+  - Für den Benutzer ändert sich nichts. Im Browser geprüft: je ein
+    Querschnitt jeder Art in der Ebene, einer im Raum, E_eq aus Platte
+    und Analyse, die Wahl «gemäss Querschnitt» an einer Linie.
 - **5.7 Ein Balkensystem nimmt die Materialien seiner Quelle vom Kern**
   (2026-12-11).
   - Kommt ein Querschnitt aus einer Platte oder Querschnittsanalyse und

@@ -244,19 +244,27 @@ function materialienInhalt(system) {
 const kennwertnamen = (art) => undListe(systemkatalog(art, 'kennwerte').map((k) => k.kurz));
 
 /**
- * Die Materialien der Platte oder Querschnittsanalyse, aus der ein
- * Querschnitt kommt -- für sie wählt E_eq seine Werte, wie in ihren eigenen
+ * Die Art eines Querschnitts, wie der Katalog sie nennt: ihr kurzer Name
+ * und, bei einer aus einer Platte oder Analyse, worauf er zeigt (`bezug`:
+ * sein Feld mit der Kennung, die Liste des Projekts, wie eine heisst). Bis
+ * 2026-12-11 fragte die Seite dafür fünfmal «ist es eine Platte?», und was
+ * keine war, galt als Analyse.
+ */
+const querschnittsartVon = (art, q) => stellung(systemkatalog(art, 'querschnittsarten'), q.art);
+
+/**
+ * Die Materialien der Platte oder Querschnittsanalyse, auf die ein
+ * Querschnitt zeigt -- für sie wählt E_eq seine Werte, wie in ihren eigenen
  * Kapiteln --, wie der Kern sie zählt (`materialien` in ihren
  * Zeichendaten). Ist noch keine gewählt, sagt es die Zeile. Bis 2026-12-11
  * baute die Seite dafür das Zeichenfenster der Analyse, ungesehen.
  */
-function werkstoffeDerQuelle(q) {
-  const kennung = q[q.art];
-  const welche = q.art === 'platte' ? 'Platte' : 'Querschnittsanalyse';
-  if (!kennung) return { materialien: [], leer: `Noch keine ${welche} gewählt.` };
+function werkstoffeDerQuelle(bezug, q) {
+  const kennung = q[bezug.feld];
+  if (!kennung) return { materialien: [], leer: `Noch keine ${bezug.heisst} gewählt.` };
   return {
     materialien: zustand.loesung?.zeichendaten?.[kennung]?.materialien ?? null,
-    wartet: `Der Kern nennt die Materialien, sobald die ${welche} rechnet.`,
+    wartet: `Der Kern nennt die Materialien, sobald die ${bezug.heisst} rechnet.`,
   };
 }
 
@@ -333,15 +341,18 @@ function vorgabenDer(art, schluessel) {
     .map((m) => [m.schluessel, m.vorgabe]));
 }
 
-/** Der kurze Name der Art eines Querschnitts -- wie in ihrem Schalter, aus dem Katalog. */
-const artKurz = (art, q) => stellung(systemkatalog(art, 'querschnittsarten'), q.art).kurz;
-
 /**
- * Woher ein Querschnitt kommt, in Worten -- mit den Massen einer Vorlage;
- * ein Profil mit der Achse, um die es sich biegt, wo sie etwas ändert.
+ * Woher ein Querschnitt kommt, in Worten -- die Platte oder Analyse beim
+ * Namen; mit den Massen einer Vorlage; ein Profil mit der Achse, um die es
+ * sich biegt, wo sie etwas ändert.
  */
 function herkunftText(system, q) {
   const art = systemart(system.kennung);
+  const { kurz, bezug } = querschnittsartVon(art, q);
+  if (bezug) {
+    const bauteil = zustand.projekt[bezug.liste].find((x) => x.kennung === q[bezug.feld]);
+    return `${kurz} ${bauteil ? `«${bauteil.name}»` : '– nicht gewählt –'}`;
+  }
   if (q.art === 'vorlage') {
     const vorlage = systemkatalog(art, 'vorlagen').find((v) => v.schluessel === q.vorlage);
     const masse = (vorlage?.masse || []).map((m) => `${m.symbol} ${q.masse?.[m.schluessel] ?? m.vorgabe}`);
@@ -352,10 +363,7 @@ function herkunftText(system, q) {
     return achse ? `${q.profil} · um ${achse}` : q.profil;
   }
   if (q.art === 'kennwerte') return 'Kennwerte von Hand';
-  const liste = q.art === 'platte' ? zustand.projekt.querschnitte : (zustand.projekt.querschnittsanalysen || []);
-  // Die Platte steht in «platte», die Analyse in «analyse»: Felder wie ihre Art.
-  const bezug = liste.find((x) => x.kennung === q[q.art]);
-  return `${artKurz(art, q)} ${bezug ? `«${bezug.name}»` : '– nicht gewählt –'}`;
+  throw new Error(`Woher ein Querschnitt der Art «${q.art}» kommt, sagt die Seite nicht.`);
 }
 
 /** Der Schlüssel des Fensters eines Querschnitts. */
@@ -400,38 +408,15 @@ function querschnittZeile(system, q, i) {
 }
 
 /**
- * Das Fenster eines Querschnitts -- beim Anlegen und mit einem Klick auf
- * sein Bild (Benutzer, 2026-10-24): woher A und I kommen, die Vorlage als
- * Auswahlliste mit ihrem Bild und den Massen, die Kennwerte, die Platte
- * oder Analyse -- und das E der Stäbe «gemäss Querschnitt».
+ * Die Vorlage als Auswahlliste, daneben ihr Bild mit den Massen dieses
+ * Querschnitts (Benutzer, 2026-10-24), darunter die Masse -- Grenze, Satz
+ * und Einheit jedes Masses kommen mit ihm aus dem Kern.
  */
-function querschnittFenster(system, kennung) {
-  const i = system.querschnitte.findIndex((x) => x.kennung === kennung);
-  if (i < 0) return null;
-  const art = systemart(system.kennung);
+function vorlageZeilen({ system, q, art, aendern }) {
   const vorlagen = systemkatalog(art, 'vorlagen');
-  const q = system.querschnitte[i];
-  const aendern = (veraenderer) => eintragAendern(system.kennung, (s) => veraenderer(s.querschnitte[i], s));
-  const setzen = (feldname) => (wert) => aendern((x) => { x[feldname] = wert; });
-  const zeilen = [
-    feld('Name', namensfeld({ wert: q.name, setzen: setzen('name'), titel: 'Name des Querschnitts' })),
-    wahlBlock(`${kennwertnamen(art)} aus`, wahlSchalter({
-      werte: systemkatalog(art, 'querschnittsarten')
-        .map((x) => ({ wert: x.wert, beschriftung: x.kurz, titel: x.beschriftung })),
-      gewaehlt: q.art, titel: `Woher ${kennwertnamen(art)} kommen`,
-      // Jede Art hat ihre eigenen Felder: umschalten heisst nur die Art
-      // setzen, und wer zurückschaltet, findet ihre alten Zahlen (Benutzer,
-      // 2026-11-19). Bis dahin teilten sich die Arten Masse und Bezug, und
-      // hier wurde abgeräumt, was der Kern sonst ablehnte -- dreimal
-      // nachgebessert.
-      setzen: setzen('art'),
-    })),
-  ];
-  if (q.art === 'vorlage') {
-    const vorlage = vorlagen.find((v) => v.schluessel === q.vorlage) || vorlagen[0];
-    // Die Vorlage als Auswahlliste, daneben ihr Bild mit den Massen dieses
-    // Querschnitts (Benutzer, 2026-10-24).
-    zeilen.push(el('div.bs-qvorlage', {}, [
+  const vorlage = vorlagen.find((v) => v.schluessel === q.vorlage) || vorlagen[0];
+  return [
+    el('div.bs-qvorlage', {}, [
       feld('Vorlage', auswahl({
         werte: vorlagen.map((v) => ({ wert: v.schluessel, beschriftung: v.name })),
         gewaehlt: q.vorlage,
@@ -443,92 +428,118 @@ function querschnittFenster(system, kennung) {
         }),
       })),
       umrissBild(system, q, 120, 90),
-    ]));
-    // Grenze, Satz und Einheit jedes Masses kommen mit ihm aus dem Kern.
-    for (const m of vorlage?.masse || []) {
-      zeilen.push(feld(m.beschriftung, zahlfeld({
-        wert: q.masse?.[m.schluessel] ?? m.vorgabe, schritt: m.schritt, angabe: m.angabe,
-        titel: m.heisst,
-        beiAenderung: (w) => aendern((x) => { x.masse = { ...x.masse, [m.schluessel]: w }; }),
-      }), m.angabe.einheit));
-    }
-  } else if (q.art === 'profil') {
-    // Die Reihe als Schalter mit Bild, die Grösse als Liste -- beim
-    // Vollstahl als Zahlen -- mit dem Bild daneben, wie die Vorlage
-    // (Benutzer, 2026-10-24), und die Achse, wo sie etwas ändert. Dieselbe
-    // Wahl wie beim Profil einer Querschnittsanalyse (profilwahl.js); einen
-    // Namen, der nicht geht, meldet der Kern.
-    const achsen = biegeachse(system, q) ? systemkatalog(art, 'profilachsen') : [];
-    zeilen.push(
-      wahlBlock('Reihe', reihenSchalter(q.profil, setzen('profil'))),
-      el('div.bs-qvorlage', {}, [
-        el('div', {}, groessenZeilen(q.profil, setzen('profil'), feld)),
-        umrissBild(system, q, 120, 90),
-      ]),
-      // Wie geschrieben: die Achsen heissen y und z, nicht Y und Z.
-      achsen.length ? wahlBlock('Biegung', wahlSchalter({
-        werte: achsen, gewaehlt: q.achse, titel: 'Um welche Achse sich das Profil im Rahmen biegt',
-        setzen: setzen('achse'),
-      })) : null,
-    );
-  } else if (q.art === 'kennwerte') {
-    zeilen.push(...systemkatalog(art, 'kennwerte').map((k) => feld(k.kurz, zahlfeld({
-      wert: q.kennwerte?.[k.kurz] ?? 0, schritt: k.kurz === 'A' ? 1000 : 10, angabe: k.angabe,
-      titel: k.beschriftung,
-      beiAenderung: (w) => aendern((x) => { x.kennwerte = { ...x.kennwerte, [k.kurz]: w }; }),
-    }), k.angabe.einheit, k.beschriftung)));
-  } else {
-    const alle = q.art === 'platte' ? zustand.projekt.querschnitte : (zustand.projekt.querschnittsanalysen || []);
-    zeilen.push(el('div.bs-qvorlage', {}, [
-      feld(artKurz(art, q), bauteilliste({
-        alle, gewaehlt: q[q.art], setzen: setzen(q.art), inSandbox: istSandbox(system.kennung),
-      })),
+    ]),
+    ...(vorlage?.masse || []).map((m) => feld(m.beschriftung, zahlfeld({
+      wert: q.masse?.[m.schluessel] ?? m.vorgabe, schritt: m.schritt, angabe: m.angabe,
+      titel: m.heisst,
+      beiAenderung: (w) => aendern((x) => { x.masse = { ...x.masse, [m.schluessel]: w }; }),
+    }), m.angabe.einheit)),
+  ];
+}
+
+/**
+ * Die Reihe als Schalter mit Bild, die Grösse als Liste -- beim Vollstahl
+ * als Zahlen -- mit dem Bild daneben, wie die Vorlage (Benutzer,
+ * 2026-10-24), und die Achse, wo sie etwas ändert. Dieselbe Wahl wie beim
+ * Profil einer Querschnittsanalyse (profilwahl.js); einen Namen, der nicht
+ * geht, meldet der Kern.
+ */
+function profilZeilen({ system, q, art, setzen }) {
+  const achsen = biegeachse(system, q) ? systemkatalog(art, 'profilachsen') : [];
+  return [
+    wahlBlock('Reihe', reihenSchalter(q.profil, setzen('profil'))),
+    el('div.bs-qvorlage', {}, [
+      el('div', {}, groessenZeilen(q.profil, setzen('profil'), feld)),
       umrissBild(system, q, 120, 90),
-    ]));
-  }
-  // Welches E ein Stab hat, der das Material dieses Querschnitts nimmt --
-  // nur, wenn einer das tut, und nur, wo es mehr als E₀ gibt: E_eq hat nur
-  // einer aus einer Platte oder Analyse (Benutzer, 2026-10-24). Welche
-  // Stellungen es gibt, sagt der Katalog; bei einer Form wartet die Wahl,
-  // bis der Querschnitt zurückschaltet.
+    ]),
+    // Wie geschrieben: die Achsen heissen y und z, nicht Y und Z.
+    achsen.length ? wahlBlock('Biegung', wahlSchalter({
+      werte: achsen, gewaehlt: q.achse, titel: 'Um welche Achse sich das Profil im Rahmen biegt',
+      setzen: setzen('achse'),
+    })) : null,
+  ];
+}
+
+/** Die Kennwerte von Hand, wie der Katalog sie nennt. */
+function kennwerteZeilen({ q, art, aendern }) {
+  return systemkatalog(art, 'kennwerte').map((k) => feld(k.kurz, zahlfeld({
+    wert: q.kennwerte?.[k.kurz] ?? 0, schritt: k.kurz === 'A' ? 1000 : 10, angabe: k.angabe,
+    titel: k.beschriftung,
+    beiAenderung: (w) => aendern((x) => { x.kennwerte = { ...x.kennwerte, [k.kurz]: w }; }),
+  }), k.angabe.einheit, k.beschriftung));
+}
+
+/** Die Zeilen einer Form, je Art -- einer aus einer Platte oder Analyse hat `bezugZeilen`. */
+const FORMZEILEN = { vorlage: vorlageZeilen, profil: profilZeilen, kennwerte: kennwerteZeilen };
+
+/** Die Platte oder Analyse, auf die ein Querschnitt zeigt, aus ihrer Liste im Projekt -- daneben sein Bild. */
+function bezugZeilen({ system, q, kurz, bezug, setzen }) {
+  return [el('div.bs-qvorlage', {}, [
+    feld(kurz, bauteilliste({
+      alle: zustand.projekt[bezug.liste], gewaehlt: q[bezug.feld], setzen: setzen(bezug.feld),
+      inSandbox: istSandbox(system.kennung),
+    })),
+    umrissBild(system, q, 120, 90),
+  ])];
+}
+
+/**
+ * Welches E ein Stab hat, der das Material des Querschnitts nimmt: nur
+ * einer aus einer Platte oder Analyse bringt eines mit (Benutzer,
+ * 2026-10-24), und nur, wenn ein Stab es nimmt, steht die Wahl da -- sonst
+ * sagt ein Satz, wo man sie findet. Bei einer Form wartet sie, bis der
+ * Querschnitt zurückschaltet. Mit E_eq dazu N, M und die Rechenwerte je
+ * Material der Quelle.
+ */
+function modulZeilen({ system, q, art, bezug, aendern, setzen }) {
+  if (!bezug) return [];
   const eigenes = systemkatalog(art, 'material_des_querschnitts');
-  const module = systemkatalog(art, 'e_module').filter((x) => x.arten.includes(q.art));
-  const mitEigenem = system.linien.some((l) => l.querschnitt === q.kennung && l.material === eigenes);
-  if (mitEigenem && module.length > 1) {
-    zeilen.push(wahlBlock('E-Modul', wahlSchalter({
-      werte: module.map((x) => ({ wert: x.wert, beschriftung: x.beschriftung, titel: x.titel })),
-      gewaehlt: q.e_modul, titel: 'Das E der Stäbe «gemäss Querschnitt»', setzen: setzen('e_modul'),
-    })));
-  } else if (module.length > 1) {
+  if (!system.linien.some((l) => l.querschnitt === q.kennung && l.material === eigenes)) {
     // Sonst sucht man den Schalter (bis 2026-11-19 ohne ein Wort).
-    zeilen.push(el('p.hinweis', {
+    return [el('p.hinweis', {
       text: 'Ob E₀ oder E_eq, wählt man hier, sobald ein Stab das Material «gemäss Querschnitt» '
         + 'nimmt – sonst gilt das E seines Materials.',
-    }));
+    })];
   }
-  if (mitEigenem && module.some((x) => x.wert === 'e_eq') && q.e_modul === 'e_eq') {
-    const eq = (veraenderer) => aendern((x) => veraenderer(x.eq));
-    const zahl = (name, schritt, titel) => feld(name, zahlfeld({
-      wert: q.eq[name], schritt, leer: 0, titel,
-      beiAenderung: (w) => eq((x) => { x[name] = w; }),
-    }), feldangabe('modul', name).einheit);
-    zeilen.push(
-      zahl('N', 50, 'Normalkraft, bei der E_eq gilt – Zug positiv'),
-      zahl('M', 10, q.art === 'platte'
-        ? 'Moment, bei dem E_eq gilt – bei einer Platte in x-Richtung mit Zug unten, nicht negativ'
-        : 'Moment, bei dem E_eq gilt – positiv zieht es unten, an der gestrichelten Faser'),
-      rechenwahlZeile('Rechenwerte wie in der Analyse', q.eq, eq, {
-        phiImmer: true, werkstoffe: { ...werkstoffeDerQuelle(q), klasse: 'modul' },
-      }),
-    );
-  }
-  // Die Kennwerte, wie der Kern sie rechnete, und was er zum Querschnitt
-  // meldet: was ihm fehlt, oder dass y und z keine Hauptachsen sind. Bis
-  // 2026-11-19 stand ohne Kennwerte nichts da -- oder noch die Werte der
-  // Art vor dem Umschalten.
+  const wahl = wahlBlock('E-Modul', wahlSchalter({
+    werte: systemkatalog(art, 'e_module').map((x) => ({ wert: x.wert, beschriftung: x.beschriftung, titel: x.titel })),
+    gewaehlt: q.e_modul, titel: 'Das E der Stäbe «gemäss Querschnitt»', setzen: setzen('e_modul'),
+  }));
+  if (q.e_modul !== 'e_eq') return [wahl];
+  const eq = (veraenderer) => aendern((x) => veraenderer(x.eq));
+  const zahl = (name, schritt, titel) => feld(name, zahlfeld({
+    wert: q.eq[name], schritt, leer: 0, titel,
+    beiAenderung: (w) => eq((x) => { x[name] = w; }),
+  }), feldangabe('modul', name).einheit);
+  return [
+    wahl,
+    zahl('N', 50, 'Normalkraft, bei der E_eq gilt – Zug positiv'),
+    zahl('M', 10, `Moment, bei dem E_eq gilt – ${bezug.moment}`),
+    rechenwahlZeile('Rechenwerte wie in der Analyse', q.eq, eq, {
+      phiImmer: true, werkstoffe: { ...werkstoffeDerQuelle(bezug, q), klasse: 'modul' },
+    }),
+  ];
+}
+
+/**
+ * Das Fenster eines Querschnitts -- beim Anlegen und mit einem Klick auf
+ * sein Bild (Benutzer, 2026-10-24): woher A und I kommen, die Zeilen seiner
+ * Art, das E der Stäbe «gemäss Querschnitt» und darunter die Kennwerte, wie
+ * der Kern sie rechnete, mit dem, was er zum Querschnitt meldet: was ihm
+ * fehlt, oder dass y und z keine Hauptachsen sind. Bis 2026-11-19 stand
+ * ohne Kennwerte nichts da -- oder noch die Werte der Art vor dem
+ * Umschalten.
+ */
+function querschnittFenster(system, kennung) {
+  const i = system.querschnitte.findIndex((x) => x.kennung === kennung);
+  if (i < 0) return null;
+  const art = systemart(system.kennung);
+  const q = system.querschnitte[i];
+  const { kurz, bezug } = querschnittsartVon(art, q);
+  const aendern = (veraenderer) => eintragAendern(system.kennung, (s) => veraenderer(s.querschnitte[i], s));
+  const setzen = (feldname) => (wert) => aendern((x) => { x[feldname] = wert; });
+  const ort = { system, q, art, kurz, bezug, aendern, setzen };
   const werte = kennwerte(system, q);
-  if (werte) zeilen.push(el('p.bs-kennwerte', { text: werte }));
-  zeilen.push(...meldungshinweise(meldungenZu(system, q)));
   return fenster({
     titel: 'Querschnitt', zeichen: 'querschnitte', zusatz: `${system.name} · ${q.name}`,
     hilfe: erklaerung(texte(art).hilfe.querschnitte.zeilen, texte(art).hilfe.querschnitte.formel),
@@ -536,7 +547,22 @@ function querschnittFenster(system, kennung) {
       el('button.knopf.knopf-klein.bs-zurueck', {
         type: 'button', text: '← alle Querschnitte', on: { click: () => fensterOeffnen('querschnitte') },
       }),
-      ...zeilen,
+      feld('Name', namensfeld({ wert: q.name, setzen: setzen('name'), titel: 'Name des Querschnitts' })),
+      wahlBlock(`${kennwertnamen(art)} aus`, wahlSchalter({
+        werte: systemkatalog(art, 'querschnittsarten')
+          .map((x) => ({ wert: x.wert, beschriftung: x.kurz, titel: x.beschriftung })),
+        gewaehlt: q.art, titel: `Woher ${kennwertnamen(art)} kommen`,
+        // Jede Art hat ihre eigenen Felder: umschalten heisst nur die Art
+        // setzen, und wer zurückschaltet, findet ihre alten Zahlen (Benutzer,
+        // 2026-11-19). Bis dahin teilten sich die Arten Masse und Bezug, und
+        // hier wurde abgeräumt, was der Kern sonst ablehnte -- dreimal
+        // nachgebessert.
+        setzen: setzen('art'),
+      })),
+      ...(bezug ? bezugZeilen(ort) : FORMZEILEN[q.art](ort)),
+      ...modulZeilen(ort),
+      werte ? el('p.bs-kennwerte', { text: werte }) : null,
+      ...meldungshinweise(meldungenZu(system, q)),
     ],
   });
 }

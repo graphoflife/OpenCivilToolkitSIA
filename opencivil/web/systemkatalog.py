@@ -16,13 +16,14 @@ Darstellung ihrer Ergebnisse (:mod:`opencivil.web.balkendaten`). Bis
 from __future__ import annotations
 
 import dataclasses
-from typing import Any, Callable, Dict
+from typing import Any, Callable, Dict, Optional
 
 from opencivil.core.wahl import stellungen
+from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.balkensystem import EINHEIT_DER_LAST, HALT
 from opencivil.projekt.felder import wahl_von
 from opencivil.projekt.feldkatalog import katalogname
-from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
+from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS, Querschnittsart
 from opencivil.stabwerk.modell import Lastart
 from opencivil.stabwerk import querschnitte as stabquerschnitte
 from opencivil.stabwerk.rechnung import stoffkennwerte
@@ -80,6 +81,21 @@ def _lastangaben(lastart: Callable[[Any], Lastart]) -> Dict[str, Callable[[Any],
             "einheit": lambda a: EINHEIT_DER_LAST[lastart(a)].beschriftung}
 
 
+def _bezug(art: Querschnittsart) -> Optional[Dict[str, str]]:
+    """
+    Worauf ein Querschnitt der Art ``art`` zeigt, je fuer :func:`stellungen`:
+    sein Feld mit der Kennung, die Liste des Projekts, aus der man waehlt,
+    wie eines heisst und wie das Moment fuer sein E_eq zieht -- nichts bei
+    einer Form. Ob er ein Material mitbringt, sagt dasselbe: nur einer aus
+    einem Bauteil tut es.
+    """
+    quelle = art.quelle
+    if quelle is None:
+        return None
+    liste = next(a.liste for a in BAUTEILE if a.name == quelle.art)
+    return {"feld": quelle.feld, "liste": liste, "heisst": quelle.heisst, "moment": quelle.moment}
+
+
 def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str, Any]:
     """
     Der Katalog einer Art von Balkensystem: ``eintrag`` ihre Beschreibung
@@ -87,7 +103,6 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
     Klasse, die sie rechnet, ``darstellung`` wie ihre Ergebnisse gezeigt werden.
     """
     querschnittsarten = wahl_von(eintrag.QUERSCHNITT, "art")
-    aus_bauteil = [a.value for a in querschnittsarten if a.aus_bauteil]
     return {
         "achsen": list(eintrag.ACHSEN),
         "laufrichtungen": [list(r) for r in eintrag.LAUFRICHTUNGEN],
@@ -108,10 +123,9 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
                                     beschriftung=lambda a: a.kurz, titel=lambda a: a.beschriftung)
                          if _hat_feld(eintrag.QUERSCHNITT, "achse") else []),
         # Woher die Kennwerte eines Stabs kommen. Der kurze Name steht im
-        # Schalter, der lange in seinem Titel; ob die Art ein Material
-        # mitbringt, sagt, ob eine Linie es «gemäss Querschnitt» nehmen kann.
-        "querschnittsarten": stellungen(querschnittsarten, kurz=lambda a: a.kurz,
-                                        bringt_material=lambda a: a.aus_bauteil),
+        # Schalter, der lange in seinem Titel; worauf er zeigt, sagt auch, ob
+        # eine Linie sein Material «gemäss Querschnitt» nehmen kann.
+        "querschnittsarten": stellungen(querschnittsarten, kurz=lambda a: a.kurz, bezug=_bezug),
         # Die Kennwerte eines Querschnitts von Hand, wie die Rechnung sie nimmt.
         "kennwerte": [{"kurz": k.kurzname, "beschriftung": k.beschreibung,
                        "angabe": k.bereich.angabe()} for k in rechnung.KENNWERTE],
@@ -124,13 +138,14 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
                                "beschreibung": k.beschreibung}
                               for k in rechnung.MATERIALKENNWERTE],
         # Welches E ein Stab hat, der das Material seines Querschnitts
-        # nimmt -- und bei welchen Arten: bei einem aus einem Bauteil.
+        # nimmt -- mitbringen kann es nur einer aus einem Bauteil (``bezug``
+        # seiner Art); bis 2026-12-11 stand hier die Liste dieser Arten noch
+        # einmal.
         "e_module": [
             {"wert": "e0", "beschriftung": "E₀ = E_cm",
-             "titel": "E_cm des Betons, den der Querschnitt mitbringt", "arten": aus_bauteil},
+             "titel": "E_cm des Betons, den der Querschnitt mitbringt"},
             {"wert": "e_eq", "beschriftung": "E_eq",
-             "titel": "Der äquivalente E-Modul der Platte oder Querschnittsanalyse bei N und M",
-             "arten": aus_bauteil},
+             "titel": "Der äquivalente E-Modul der Platte oder Querschnittsanalyse bei N und M"},
         ],
         # Was als Material einer Linie heisst: das ihres Querschnitts.
         "material_des_querschnitts": MATERIAL_DES_QUERSCHNITTS,

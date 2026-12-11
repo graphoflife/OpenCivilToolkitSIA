@@ -12723,8 +12723,9 @@
         "Querschnittsart",
         "Querschnittsart.beschriftung",
         "Querschnittsart.kurz",
+        "Querschnittsart.quelle",
         "Querschnittsart.aus_bauteil",
-        "Querschnittsart.bauteil",
+        "Quelle",
         "ModulEintrag",
         "StabquerschnittBasis",
         "StabquerschnittBasis.neu",
@@ -15018,6 +15019,7 @@
       "stichworte": [
         "_zeichen",
         "_lastangaben",
+        "_bezug",
         "katalog"
       ]
     },

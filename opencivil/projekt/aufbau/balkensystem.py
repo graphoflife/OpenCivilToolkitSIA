@@ -297,15 +297,16 @@ def stabquerschnitt_von(q: StabquerschnittBasis, aufbau: Aufbau, wo: str) -> Sta
     (:attr:`Aufbau.unfertige`), rechnet er nicht, und die Meldung sagt es.
     Ein Profil biegt sich um seine Biegeachse (:func:`form_von`).
     """
-    if not q.art.aus_bauteil:
+    quelle = q.art.quelle
+    if quelle is None:
         return form_von(q, wo)
     platte = q.art is Querschnittsart.PLATTE
     klasse = AusPlatte if platte else AusAnalyse
     if not q.bezug:
         return klasse(kennung=q.kennung, name=q.name, herkunft=q.art.kurz, bezug="",
                       fehler=q.fehler() or "")
-    welche = q.art.bauteil
-    bauteil = (aufbau.querschnitte if platte else aufbau.querschnittsanalysen).get(q.bezug)
+    welche = quelle.heisst
+    bauteil = aufbau.objekte(quelle.art).get(q.bezug)
     if bauteil is None:
         unfertig = aufbau.unfertige.get(q.bezug)
         if unfertig is None:
@@ -440,7 +441,7 @@ def _material_des_querschnitts(q: StabquerschnittBasis,
                            falsch=True)
     unfertig = aufbau.unfertige.get(q.bezug)
     if unfertig is not None:
-        return None, Grund(_rechnet_nicht(q.art.bauteil, unfertig))
+        return None, Grund(_rechnet_nicht(q.art.quelle.heisst, unfertig))
     if q.art is Querschnittsart.PLATTE:
         platte = aufbau.querschnitte.get(q.bezug)
         stoffe = [platte.beton] if platte is not None else []

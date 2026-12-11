@@ -94,22 +94,55 @@ class Querschnittsart(Wahl):
         }[self]
 
     @property
+    def quelle(self) -> Optional["Quelle"]:
+        """
+        Das Bauteil des Projekts, aus dem er seine Werte nimmt -- keines bei
+        einer Form (:data:`QUELLEN`).
+        """
+        return QUELLEN.get(self)
+
+    @property
     def aus_bauteil(self) -> bool:
         """
         Ob er ein Bauteil des Projekts nimmt, eine Platte oder eine
         Querschnittsanalyse. Nur dann bringt er ein Material mit, den Beton
         des Bauteils, und nur dann hat er ein E_eq -- eine
         Momenten-Kruemmungs-Linie mit ihrer Bewehrung, bei einer Platte immer
-        in x-Richtung, Zug unten (Benutzer, 2026-10-24). Einer nach Vorlage
-        oder von Hand ist nur eine Form.
+        in x-Richtung, Zug unten (Benutzer, 2026-10-24). Einer nach Vorlage,
+        aus der Tabelle oder von Hand ist nur eine Form.
         """
-        return self in (Querschnittsart.PLATTE, Querschnittsart.ANALYSE)
+        return self.quelle is not None
 
-    @property
-    def bauteil(self) -> str:
-        """Wie das Bauteil heisst, aus dem er seine Werte nimmt -- leer bei einer Form."""
-        return {Querschnittsart.PLATTE: "Platte",
-                Querschnittsart.ANALYSE: "Querschnittsanalyse"}.get(self, "")
+
+@dataclass(frozen=True)
+class Quelle:
+    """
+    Das Bauteil des Projekts, aus dem ein Querschnitt seine Werte nimmt
+    (:attr:`Querschnittsart.quelle`). Bis 2026-12-11 stand jede Angabe dazu
+    in einer eigenen Tafel, und die Oberflaeche schrieb sie nach: fuenfmal
+    «ist es eine Platte?», und was keine war, galt als Analyse.
+    """
+
+    feld: str
+    """Das Feld des Querschnitts mit der Kennung des Bauteils: ``platte``."""
+
+    art: str
+    """Die Bauteilart, ihr Name im Aufbau (:attr:`~opencivil.projekt.aufbau.Bauteilart.name`)."""
+
+    heisst: str
+    """Wie eines in Meldungen heisst: «Platte»."""
+
+    moment: str
+    """Wie das Moment zieht, bei dem das E_eq des Querschnitts gilt (:class:`ModulEintrag`)."""
+
+
+#: Je Art eines Querschnitts aus einem Bauteil, woraus sie ihre Werte nimmt.
+QUELLEN: Dict[Querschnittsart, Quelle] = {
+    Querschnittsart.PLATTE: Quelle("platte", "platte", "Platte",
+                                   "bei einer Platte in x-Richtung mit Zug unten, nicht negativ"),
+    Querschnittsart.ANALYSE: Quelle("analyse", "querschnittsanalyse", "Querschnittsanalyse",
+                                    "positiv zieht es unten, an der gestrichelten Faser"),
+}
 
 
 #: Womit ein Stab rechnet, der das Material seines Querschnitts nimmt: E₀,
@@ -209,8 +242,8 @@ class StabquerschnittBasis(Beschreibung):
     @property
     def bezug(self) -> str:
         """Die Kennung der Platte oder Analyse, aus der er kommt -- leer bei einer Form."""
-        return {Querschnittsart.PLATTE: self.platte,
-                Querschnittsart.ANALYSE: self.analyse}.get(self.art, "")
+        quelle = self.art.quelle
+        return getattr(self, quelle.feld) if quelle else ""
 
     @property
     def biegeachse(self) -> Optional[Any]:
@@ -237,7 +270,7 @@ class StabquerschnittBasis(Beschreibung):
         die Werte der vorherigen Art.
         """
         if self.art.aus_bauteil and not self.bezug:
-            return f"noch keine {self.art.bauteil} gewählt."
+            return f"noch keine {self.art.quelle.heisst} gewählt."
         return self._widerspruch({**{k.kurzname: 0.0 for k in self.KENNWERTE}, **self.kennwerte})
 
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
@@ -517,12 +550,13 @@ class MitStaeben:
         rechnet mit ``E_eq`` -- Felder wie :class:`ModulEintrag`, etwa
         ``{"M": 80}`` -- mit ihrem aequivalenten E-Modul.
         """
-        if art not in ("platte", "analyse"):
-            raise ProjektFehler(f"Ein Querschnitt kommt aus einer «platte» oder einer «analyse», "
-                                f"nicht aus «{art}».")
-        # Die Platte steht in «platte», die Analyse in «analyse»: Felder wie ihre Art.
+        # Eine Wahl ist ihr Text: «platte» findet die Platte.
+        quelle = QUELLEN.get(art)
+        if quelle is None:
+            arten = " oder einer ".join(f"«{a.value}»" for a in QUELLEN)
+            raise ProjektFehler(f"Ein Querschnitt kommt aus einer {arten}, nicht aus «{art}».")
         eintrag = self.QUERSCHNITT(kennung=self._neue_kennung(self.querschnitte, "Q"),
-                                   name=name, art=art, **{art: kennung_von(bezug)})
+                                   name=name, art=art, **{quelle.feld: kennung_von(bezug)})
         if E_eq is not None:
             eintrag.e_modul = "e_eq"
             eintrag.eq = ModulEintrag.aus_dict(dict(E_eq), f"Querschnitt '{name}', E_eq")
@@ -531,7 +565,7 @@ class MitStaeben:
 
     def bezuege(self) -> List[str]:
         """Die Platten und Querschnittsanalysen, deren Querschnitt ein Stab nimmt."""
-        return sorted({q.bezug for q in self.querschnitte if q.art.aus_bauteil and q.bezug})
+        return sorted({q.bezug for q in self.querschnitte if q.bezug})
 
     def diagramm(self, fall: Any, groesse: str) -> Any:
         """Ein Diagramm der Statik-Analyse -- ``fall`` ein Lastfall oder eine Kombination."""

@@ -1,5 +1,5 @@
 ---
-erzeugt: 53bee4867c76
+erzeugt: f5cef5bdc896
 art: modul
 tags: [modul]
 ---
@@ -76,6 +76,16 @@ Balkensystem heisst auch die Statik-Analyse so (Benutzer, 2026-11-16).
 Ohne «Aus»: der Schalter steht unter «A und I aus» (Benutzer,
 2026-11-18).
 
+#### Querschnittsart.quelle
+
+```python
+@property
+def quelle(self) -> Optional['Quelle']
+```
+
+Das Bauteil des Projekts, aus dem er seine Werte nimmt – keines bei
+einer Form ([[opencivil.projekt.staebe#Konstanten|QUELLEN]]).
+
 #### Querschnittsart.aus_bauteil
 
 ```python
@@ -87,17 +97,25 @@ Ob er ein Bauteil des Projekts nimmt, eine Platte oder eine
 Querschnittsanalyse. Nur dann bringt er ein Material mit, den Beton
 des Bauteils, und nur dann hat er ein E_eq – eine
 Momenten-Kruemmungs-Linie mit ihrer Bewehrung, bei einer Platte immer
-in x-Richtung, Zug unten (Benutzer, 2026-10-24). Einer nach Vorlage
-oder von Hand ist nur eine Form.
+in x-Richtung, Zug unten (Benutzer, 2026-10-24). Einer nach Vorlage,
+aus der Tabelle oder von Hand ist nur eine Form.
 
-#### Querschnittsart.bauteil
+### Quelle
 
 ```python
-@property
-def bauteil(self) -> str
+@dataclass(frozen=True)
+class Quelle
 ```
 
-Wie das Bauteil heisst, aus dem er seine Werte nimmt – leer bei einer Form.
+Das Bauteil des Projekts, aus dem ein Querschnitt seine Werte nimmt
+([[opencivil.projekt.staebe#Querschnittsart.quelle|Querschnittsart.quelle]]). Bis 2026-12-11 stand jede Angabe dazu
+in einer eigenen Tafel, und die Oberflaeche schrieb sie nach: fuenfmal
+«ist es eine Platte?», und was keine war, galt als Analyse.
+
+- `feld: str` – Das Feld des Querschnitts mit der Kennung des Bauteils: `platte`.
+- `art: str` – Die Bauteilart, ihr Name im Aufbau ([[opencivil.projekt.aufbau#Bauteilart|name]]).
+- `heisst: str` – Wie eines in Meldungen heisst: «Platte».
+- `moment: str` – Wie das Moment zieht, bei dem das E_eq des Querschnitts gilt ([[opencivil.projekt.staebe#ModulEintrag|ModulEintrag]]).
 
 ### ModulEintrag
 
@@ -500,6 +518,7 @@ Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird.
 ## Konstanten
 
 - `Punkt = Tuple[float, ...]` – Ein Punkt in m, mit so vielen Koordinaten, wie das System Achsen hat.
+- `QUELLEN = {Querschnittsart.PLATTE: Quelle('platte', 'platte', 'Platte', 'bei ei…` – Je Art eines Querschnitts aus einem Bauteil, woraus sie ihre Werte nimmt.
 - `E_MODULE = ('e0', 'e_eq')` – Womit ein Stab rechnet, der das Material seines Querschnitts nimmt: E₀, das E_cm des Betons, den der Querschnitt mitbringt, oder das E_eq der Platte oder Querschnittsanalyse bei N und M (Benutzer, 2026-10-24). Einen E-Modul von Hand hat ein Querschnitt nicht mehr – den hat ein eigenes Material.
 - `MATERIAL_DES_QUERSCHNITTS = 'querschnitt'` – Das Material einer Linie, das ihr Querschnitt mitbringt: der Beton der Platte oder der Querschnittsanalyse (Benutzer, 2026-10-23). Es kann keine Kennung eines Materials sein – die beginnen mit «M» und einer Zahl.
 

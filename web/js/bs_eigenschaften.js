@@ -76,9 +76,12 @@ function richtungszeile(beschriftung, schalter) {
   return el('div.cad-zeile.ist-richtung', {}, [el('span', { text: beschriftung }), schalter]);
 }
 
-/** Ob ein Querschnitt ein Material mitbringt -- eine Platte oder Analyse; das sagt der Katalog. */
+/**
+ * Ob ein Querschnitt ein Material mitbringt: nur einer, der auf eine Platte
+ * oder Analyse zeigt -- das sagt der Katalog (`bezug` seiner Art).
+ */
 function bringtMaterial(art, q) {
-  return Boolean(q) && stellung(systemkatalog(art, 'querschnittsarten'), q.art).bringt_material;
+  return Boolean(q && stellung(systemkatalog(art, 'querschnittsarten'), q.art).bezug);
 }
 
 /**

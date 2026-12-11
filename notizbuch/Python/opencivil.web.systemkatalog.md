@@ -1,5 +1,5 @@
 ---
-erzeugt: 6b70fb0e2740
+erzeugt: a1affad20bf3
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,18 @@ Was eine Art einer Last mehr sagt als ihr Wort, je für [[opencivil.core.wahl#st
 ob sie verteilt liegt, ob sie eine Kraft ist, ihre Einheit – die der Last
 auf einem Stab, die `lastart` zu ihr nennt.
 
+### _bezug
+
+```python
+def _bezug(art: Querschnittsart) -> Optional[Dict[str, str]]
+```
+
+Worauf ein Querschnitt der Art `art` zeigt, je fuer [[opencivil.core.wahl#stellungen|stellungen]]:
+sein Feld mit der Kennung, die Liste des Projekts, aus der man waehlt,
+wie eines heisst und wie das Moment fuer sein E_eq zieht – nichts bei
+einer Form. Ob er ein Material mitbringt, sagt dasselbe: nur einer aus
+einem Bauteil tut es.
+
 ### katalog
 
 ```python
@@ -58,6 +70,7 @@ Klasse, die sie rechnet, `darstellung` wie ihre Ergebnisse gezeigt werden.
 ## Braucht
 
 - [[opencivil.core.wahl]]
+- [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.feldkatalog]]
