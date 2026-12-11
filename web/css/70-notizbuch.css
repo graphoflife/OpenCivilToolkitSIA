@@ -139,8 +139,8 @@ details.nb-callout > summary { cursor: pointer; }
   }
   .notizbuch.nb-leiste-offen .nb-leiste { transform: none; }
   .nb-lesespalte { padding: 10px 10px 40px; }
-  .nb-inhalt-knopf { display: inline-block; margin-bottom: 8px; min-height: 34px; }
+  .nb-inhalt-knopf { display: inline-block; margin-bottom: 8px; min-height: var(--fingerziel); }
   .nb-seite { padding: 14px 12px 20px; }
-  .nb-eintrag, .nb-baum summary { min-height: 34px; align-items: center; }
-  .nb-suche { font-size: 16px; min-height: 34px; }
+  .nb-eintrag, .nb-baum summary { min-height: var(--fingerziel); align-items: center; }
+  .nb-suche { font-size: 16px; min-height: var(--fingerziel); }
 }

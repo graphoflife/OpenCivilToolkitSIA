@@ -17,6 +17,11 @@
    bei gleicher Spezifität gewinnt, was später steht. Bis 2026-11-20 stand
    alles in einer Datei, stil.css.
 
+   Was alle brauchen -- Knopf, Schalter, Zahlfeld, Hinweis --, steht früh,
+   in 15-bausteine.css; was ein Blatt danach an seinem Ort anders macht,
+   gewinnt so von selbst. Eine Regel für schmale Geräte steht als
+   `@media (max-width: 900px)` gleich bei dem, was sie ändert.
+
    Zwei Darstellungen, hell und dunkel (darstellung.js): jede Farbe steht
    unten in :root und gleich darunter mit ihrem dunklen Wert. Wer eine Farbe
    dazunimmt, gibt ihr beide (test_darstellung.py); die Blätter danach
@@ -271,6 +276,13 @@
   /* Der Umschalter am unteren Rand -- am Schreibtisch gibt es ihn nicht,
      also nimmt er dort auch keine Hoehe. */
   --wahlhoehe: 0px;
+  /* Fingerziele. 15 px sind mit der Maus genau, mit dem Daumen geraten --
+     was man auf einem schmalen Gerät antippen soll, ist mindestens so
+     gross. Jeder Baustein, den man antippt, nimmt die Grösse in seiner
+     Regel für schmale Geräte, gleich bei ihm, damit nicht der nächste
+     Knopf wieder zu klein anfängt. Bis 2026-12-11 stand dafür eine Liste
+     in einem eigenen Blatt; sie wirkte nur, weil das Blatt spät kam. */
+  --fingerziel: 34px;
 }
 
 /* Die dunkle Darstellung (Benutzer, 2026-12-03), unter dem Zahnrad gewählt

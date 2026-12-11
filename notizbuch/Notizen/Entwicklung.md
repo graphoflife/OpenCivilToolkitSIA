@@ -1295,6 +1295,29 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Nichts sieht anders aus. Geprüft: alle 208 Zeichen, vorher und
     nachher gezeichnet, sind gleich; im Browser zeigt jede App ihre
     Zeichen und jedes Fenster ihrer Kacheln ohne Fehler.
+- **6.5 Die Bausteine haben ihr eigenes Stilblatt** (2026-12-11).
+  - Der Knopf stand bei der Seite, der Schalter bei den Eingaben, Zahlfeld,
+    Hinweis und Fragezeichen bei der Berechnung; alles für schmale Geräte
+    stand in `50-schmal.css` und wirkte nur, weil das Blatt nach den
+    anderen kam. Ein Beispiel: der Reiter eines Projekts sollte auf dem
+    Telefon 34 px breit sein, aber seine eigene Regel sagt `min-width: 0`
+    – nur die Stellung des Blatts entschied, welche gilt.
+  - Jetzt steht, was jede Tafel und jedes Fenster braucht – Knöpfe,
+    Reiter, Eingabefelder mit dem Zahlfeld, Schalter, Hinweise, die Hilfe
+    am Fragezeichen, die leere Zeile und der Melder –, in
+    `15-bausteine.css`, früh, sodass ein späteres Blatt es an seinem Ort
+    ändern kann. Ladeschirm und Fussleiste stehen bei der Seite.
+  - Was auf schmalen Geräten anders ist, steht als
+    `@media (max-width: 900px)` gleich bei seinem Baustein; `50-schmal.css`
+    gibt es nicht mehr. Die 34 px, die alles Antippbare dort mindestens
+    misst, stehen einmal, als `--fingerziel` in `10-grundlage.css`; jeder
+    Baustein nimmt sie in seiner eigenen Regel.
+  - Nichts sieht anders aus. Geprüft: dieselben 4151 Angaben vorher und
+    nachher; wo zwei gleich starke Regeln ihre Reihenfolge tauschen,
+    treffen sie nie dasselbe Element. Im Browser hatte jedes Element in
+    jeder App, jedem Reiter der Berechnung und jedem Fenster ihrer
+    Kacheln mit den alten und den neuen Blättern denselben Stil, schmal
+    und breit.
 
 ---
 

@@ -24,37 +24,13 @@
 
 .kopf-knoepfe { display: flex; gap: 6px; }
 
-.knopf {
-  padding: 6px 12px;
-  border: 1px solid var(--rand-stark); border-radius: var(--radius);
-  background: var(--flaeche); cursor: pointer; white-space: nowrap;
-  transition: background .12s, border-color .12s, color .12s;
-}
-.knopf:hover:not(:disabled) { background: var(--blau-hell); border-color: var(--blau); color: var(--blau-tief); }
-.knopf:disabled { opacity: .5; cursor: not-allowed; }
-
 .kopfleiste .knopf {
   background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.22); color: #fff;
 }
 .kopfleiste .knopf:hover:not(:disabled) { background: rgba(255,255,255,.22); border-color: #fff; color: #fff; }
-.knopf-haupt { background: var(--blau); border-color: var(--blau); color: #fff; font-weight: 500; }
 .kopfleiste .knopf-haupt { background: var(--blau); border-color: var(--blau); }
-.knopf-haupt:hover:not(:disabled),
 .kopfleiste .knopf-haupt:hover:not(:disabled) { background: #3b82f6; border-color: #3b82f6; color: #fff; }
 
-/* Ein Link, der wie ein Knopf aussieht -- etwa «Formel» an einer Gleichung,
-   der ins Notizbuch führt. */
-a.knopf { display: inline-block; text-decoration: none; }
-
-.knopf-klein { padding: 3px 8px; font-size: 12px; }
-.knopf-zart {
-  border-color: transparent; background: transparent; color: var(--schrift-matt);
-  padding: 3px 7px; font-size: 12px;
-}
-.knopf-zart:hover:not(:disabled) { background: var(--blau-hell); color: var(--blau-tief); }
-.knopf-gefahr:hover:not(:disabled) {
-  background: var(--schlecht-hell); border-color: var(--schlecht); color: var(--schlecht);
-}
 
 /* Der Stand der letzten Rechnung steht links neben «Rechnen» und schiebt
    die Knöpfe nach rechts. Ist das Fenster schmal, bricht er um, in höchstens
@@ -80,6 +56,23 @@ a.knopf { display: inline-block; text-decoration: none; }
 .kopfleiste .kopf-zeichen.ist-ungespeichert::after {
   content: ''; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px;
   border-radius: 50%; background: #ffb454; box-shadow: 0 0 0 2px var(--blau-leiste);
+}
+
+@media (max-width: 900px) {
+  /* Kopfleiste: Marke, Knöpfe und Zustand stehen untereinander. Damit die
+     Höhe stimmt, wächst die Variable mit. */
+  :root { --kopfhoehe: 96px; }
+  .kopfleiste { flex-wrap: wrap; align-content: center; padding: 6px 10px; gap: 8px; }
+  .kopfleiste .marke { font-size: 15px; }
+  .kopf-knoepfe { margin-left: auto; }
+  /* «Rechnen» schmaler und ohne Abstand: so passt das Zahnrad noch in die
+     Zeile der Marke. */
+  .kopfleiste .knopf-haupt.kopf-zeichen { padding: 6px 12px; margin-right: 0; }
+  .kopf-zeichen { min-height: var(--fingerziel); min-width: var(--fingerziel); }
+  /* Die Anzeige rückt ans Ende: so steht das Zahnrad in der Zeile der
+     Knöpfe, ganz rechts. Unter der Anzeige machte es die Leiste höher, als
+     sie ist, und schob die Marke oben hinaus. */
+  .zustandsanzeige { min-width: 0; order: 1; }
 }
 
 /* -------------------------------------------------------------- Raster -- */
@@ -182,6 +175,70 @@ a.knopf { display: inline-block; text-decoration: none; }
 .griff { background: var(--rand); cursor: col-resize; }
 .griff:hover, .griff.ist-aktiv { background: var(--blau); }
 
+/* Der Umschalter zwischen den Tafeln -- nur auf schmalen Geräten, unten.
+   Er trägt auch die Klasse `reiter`, damit er aussieht wie die Reiter der
+   Berechnung. `.reiter { display: flex }` (15-bausteine.css) blendet ihn
+   trotzdem nicht ein: gleich stark, aber früher geladen. */
+.tafelwahl { display: none; }
+
+/* Drei Tafeln nebeneinander sind am Schreibtisch richtig und auf dem Telefon
+   unbrauchbar. Bei 375 px stand links 300 px, in der Mitte 440 px -- die
+   rechte Tafel bekam 0 px, und Zusammenfassung, Herleitung und Diagramme
+   waren nicht erreichbar, auch nicht durch Schieben: die Seite scrollt nicht
+   waagrecht.
+
+   Darum steht hier immer eine Tafel allein, und unten wechselt man. Es ist
+   dieselbe Aufteilung, nur nacheinander statt nebeneinander -- keine zweite
+   Oberflaeche, die eigene Pflege braucht.
+
+   Die Grenze liegt bei 900 px: darunter bliebe für die rechte Tafel weniger
+   als ihre Mindestbreite, und ein Drittel eines Diagramms ist kein Diagramm. */
+@media (max-width: 900px) {
+  /* Auf dem Telefon ist der Platz zu knapp für eine Zeile: dort bricht der
+     Kopf um und wird höher. */
+  .tafel-kopf { height: auto; min-height: var(--tafelkopf); padding: 9px 12px; flex-wrap: wrap; }
+  .tafel-rechts .tafel-kopf { overflow-x: visible; }
+  .tafel-kopf .reiter { flex-wrap: wrap; }
+
+  .raster {
+    grid-template-columns: 1fr;
+    height: calc(100vh - var(--kopfhoehe) - var(--wahlhoehe));
+    height: calc(100dvh - var(--kopfhoehe) - var(--wahlhoehe));
+  }
+
+  /* Griffe gibt es nicht: gezogen wird mit der Maus, und es ist nur eine
+     Tafel da. */
+  .griff { display: none; }
+
+  .tafel { display: none; border-right: none; }
+  .raster[data-tafel="links"]  .tafel-links,
+  .raster[data-tafel="mitte"]  .tafel-mitte,
+  .raster[data-tafel="rechts"] .tafel-rechts { display: flex; }
+
+  /* Die Tafeln geben einander nicht mehr nach -- nebeneinander steht ja
+     nichts. Stattdessen überall gleich viel Luft zum Rand. */
+  .tafel-links  .tafel-inhalt,
+  .tafel-mitte  .tafel-inhalt,
+  .tafel-rechts .tafel-inhalt { padding-left: 12px; padding-right: 12px; }
+
+  /* Die ganze linke Tafel rollt, samt den Kacheln der Apps (Benutzer,
+     2026-11-27). Rollte nur die Liste darunter, blieb ihr neben Kopf und
+     Kacheln wenig Platz, auf einem kleinen Telefon keiner -- die Einträge
+     waren nicht zu erreichen. */
+  .tafel-links { overflow: hidden auto; overscroll-behavior: contain; }
+  .tafel-links > .tafel-inhalt { flex: none; overflow: visible; }
+
+  /* Unten die Wahl der Tafeln; ihre Höhe geht der des Rasters ab. */
+  :root { --wahlhoehe: 46px; }
+  .tafelwahl {
+    display: flex; gap: 4px; margin: 0;
+    height: var(--wahlhoehe); padding: 5px 8px;
+    border-top: 1px solid var(--rand);
+    background: var(--flaeche);
+  }
+  .tafelwahl .reiter-knopf { flex: 1; padding: 9px 6px; font-size: 13px; }
+}
+
 /* ----------------------------------------------------------- Projekte -- */
 
 /* Die Projekte: ein Reiter je Projekt, das gezeigte blau wie der Reiter der
@@ -205,6 +262,9 @@ a.knopf { display: inline-block; text-decoration: none; }
 .projekt-reiter.ist-aktiv .projekt-knopf { cursor: default; font-weight: 500; }
 .projekt-weg { padding: 2px 8px 2px 0; font-size: 14px; line-height: 1; opacity: .75; }
 .projekt-weg:hover { opacity: 1; }
+@media (max-width: 900px) {
+  .projekt-knopf, .projekt-weg { min-height: var(--fingerziel); min-width: var(--fingerziel); }
+}
 
 /* --------------------------------------------------------------- Baum -- */
 
@@ -215,7 +275,7 @@ a.knopf { display: inline-block; text-decoration: none; }
    Einträge steht klein in der Ecke statt in einer eigenen Zeile. Jede Reihe
    ist so hoch wie ihr längster Name -- anders als bei den Kapiteln: sonst
    machte die «Quer-schnitts-analyse» alle drei Reihen dreizeilig. Sie rollen
-   nicht mit -- nur die Liste darunter, ausser auf dem Telefon (50-schmal.css).
+   nicht mit -- nur die Liste darunter, ausser auf dem Telefon (unter «Raster»).
    Die gewählte trägt den Rand der Auswahl. Die Kapitel in einer App
    behalten ihre Grösse: sie zeigen einen Wert. Die Regeln stehen unter
    `.app-wahl`, damit sie die der Kapitel (30-eingaben.css, später geladen)
@@ -291,3 +351,66 @@ a.knopf { display: inline-block; text-decoration: none; }
 .fest    { background: var(--blau); }
 .eigen   { font-size: 10px; font-weight: 700; color: var(--warn);
            background: var(--warn-hell); border-radius: 4px; padding: 0 5px; }
+
+/* ------------------------------------------------------------ Ladeschirm -- */
+/* Liegt über allem, bis der Rechenkern antwortet. Pyodide bringt beim ersten
+   Aufruf rund 13 MB mit -- ohne Anzeige sähe das nach einer toten Seite aus. */
+
+.ladeschirm {
+  position: fixed; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; padding: 24px; text-align: center;
+  background: var(--blau-leiste); color: #c8d6ea;
+}
+.lade-marke { font-size: 22px; font-weight: 600; color: #fff; }
+.lade-marke span { color: #6ea8fe; }
+.lade-marke em { color: #ff8a7a; font-style: normal; font-weight: 800; }
+
+.lade-balken {
+  width: min(320px, 70vw); height: 3px; border-radius: 2px; overflow: hidden;
+  background: rgba(255,255,255,.15);
+}
+.lade-balken i {
+  display: block; width: 40%; height: 100%; background: #6ea8fe;
+  animation: lade-lauf 1.25s ease-in-out infinite;
+}
+@keyframes lade-lauf {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+/* Wer bewegte Bilder abgestellt hat, bekommt einen ruhigen Balken. */
+@media (prefers-reduced-motion: reduce) {
+  .lade-balken i { animation: none; width: 100%; opacity: .5; }
+}
+
+.ladeschirm p { margin: 0; font-size: 13px; }
+.lade-fussnote { max-width: 44ch; color: #8ea3bf; font-size: 12px; line-height: 1.5; }
+/* Gehört zur Marke: näher an ihr als der Abstand der übrigen Zeilen. */
+.ladeschirm .lade-autor { margin-top: -8px; color: #8ea3bf; letter-spacing: .02em; line-height: 1.5; }
+/* Der kurze Satz des Haftungsausschlusses (opencivil/haftung.py), gleich darunter. */
+.ladeschirm .lade-haftung { max-width: 44ch; font-size: 12px; line-height: 1.5; }
+
+/* ------------------------------------------------------------- Fussnote -- */
+/* Steht ausserhalb des Rasters, damit die Höhenrechnung der Tafeln bleibt. */
+
+.fussleiste {
+  position: fixed; left: 10px; bottom: 6px; z-index: 4;
+  pointer-events: none;
+}
+.kernanzeige {
+  font-size: 11px; color: var(--schrift-zart); letter-spacing: .1px;
+  background: color-mix(in srgb, var(--flaeche) 80%, transparent); padding: 1px 6px; border-radius: 4px;
+}
+/* «Über» (haftung.js): so klein wie die Anzeige daneben, aber ein Knopf. */
+.fuss-knopf {
+  pointer-events: auto; margin-left: 4px; padding: 0 6px;
+  font: inherit; font-size: 11px; color: var(--schrift-zart); cursor: pointer;
+  background: color-mix(in srgb, var(--flaeche) 80%, transparent);
+  border: 1px solid var(--linie); border-radius: 4px;
+}
+.fuss-knopf:hover { color: var(--blau-tief); border-color: var(--blau); }
+@media (max-width: 900px) {
+  /* Die Anzeige, wo gerechnet wird, steht über der Reiterleiste -- auf ihr
+     lag sie über dem ersten Reiter, «Projekt». */
+  .fussleiste { bottom: calc(var(--wahlhoehe) + 4px); }
+}

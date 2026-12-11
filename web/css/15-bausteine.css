@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Die Bausteine
+
+   Was jede Tafel und jedes Fenster braucht: Knöpfe, Reiter, Eingabefelder
+   mit dem Zahlfeld, Schalter, Hinweise, die Hilfe am Fragezeichen, die
+   leere Zeile und der Melder. Was ein Baustein an seinem Ort anders macht,
+   steht dort, in einem späteren Blatt -- etwa `.cad-wahl .schalter-halb`
+   im Zeichenfenster. Was er auf schmalen Geräten anders macht, steht gleich
+   bei ihm.
+
+   Bis 2026-12-11 stand das verteilt: der Knopf bei der Seite, der Schalter
+   bei den Eingaben, Zahlfeld, Hinweis und Fragezeichen bei der Berechnung,
+   und alles für schmale Geräte in einem eigenen Blatt, das nur wirkte,
+   weil es nach den anderen kam.
+   ========================================================================== */
+
+/* --------------------------------------------------------------- Knöpfe -- */
+
+.knopf {
+  padding: 6px 12px;
+  border: 1px solid var(--rand-stark); border-radius: var(--radius);
+  background: var(--flaeche); cursor: pointer; white-space: nowrap;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.knopf:hover:not(:disabled) { background: var(--blau-hell); border-color: var(--blau); color: var(--blau-tief); }
+.knopf:disabled { opacity: .5; cursor: not-allowed; }
+
+.knopf-haupt { background: var(--blau); border-color: var(--blau); color: #fff; font-weight: 500; }
+.knopf-haupt:hover:not(:disabled) { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+
+/* Ein Link, der wie ein Knopf aussieht -- etwa «Formel» an einer Gleichung,
+   der ins Notizbuch führt. */
+a.knopf { display: inline-block; text-decoration: none; }
+
+.knopf-klein { padding: 3px 8px; font-size: 12px; }
+.knopf-zart {
+  border-color: transparent; background: transparent; color: var(--schrift-matt);
+  padding: 3px 7px; font-size: 12px;
+}
+.knopf-zart:hover:not(:disabled) { background: var(--blau-hell); color: var(--blau-tief); }
+@media (max-width: 900px) {
+  .knopf-zart { min-height: var(--fingerziel); min-width: var(--fingerziel); }
+}
+.knopf-gefahr:hover:not(:disabled) {
+  background: var(--schlecht-hell); border-color: var(--schlecht); color: var(--schlecht);
+}
+
+/* Ein Knopf, der eine Liste verlängert: unter der Liste, über die ganze
+   Breite, mit gestricheltem Rand -- man sieht, dass dort noch etwas
+   hinkommt, und dass es ein Knopf ist. */
+.knopf-anfuegen {
+  display: block; width: 100%; margin-top: 6px;
+  padding: 7px 10px; font-size: 12px; font-weight: 600;
+  color: var(--blau); background: var(--flaeche);
+  border: 1px dashed var(--rand-stark); border-radius: var(--radius);
+  cursor: pointer; text-align: center;
+}
+.knopf-anfuegen:hover {
+  background: var(--blau-hell); border-color: var(--blau); border-style: solid;
+}
+
+/* --------------------------------------------------------------- Reiter -- */
+
+.reiter { display: flex; gap: 3px; margin-left: auto; flex-wrap: wrap; }
+.reiter-knopf {
+  padding: 5px 11px; border: 1px solid transparent; border-radius: var(--radius);
+  background: transparent; color: var(--schrift-matt); cursor: pointer; font-size: 12.5px;
+}
+.reiter-knopf:hover { background: var(--flaeche-2); }
+.reiter-knopf.ist-aktiv { background: var(--blau); color: #fff; border-color: var(--blau); font-weight: 500; }
+@media (max-width: 900px) {
+  .reiter-knopf { min-height: var(--fingerziel); min-width: var(--fingerziel); }
+}
+
+/* -------------------------------------------------------- Eingabefelder -- */
+
+/* Alles, was man anfasst, sieht gleich aus: Zahlenfeld, Namensfeld,
+   Auswahlliste, Textkasten. Vorher trugen nur die Zahlenfelder den blauen
+   Akzent, und in derselben Zeile stand dann ein weisses Namensfeld daneben --
+   zwei Eingaben, die verschieden aussahen, ohne verschieden zu sein.
+
+   Der Textkasten steht mit in dieser Regel und nicht in einer eigenen: eine
+   zweite Stelle, die sagt, wie eine Eingabe aussieht, weicht mit dem ersten
+   Rundungswert davon ab. Genau so war der Kasten unter «Beschreibung» weiss
+   geblieben, als alles andere blau wurde. */
+input[type="text"], input[type="number"], select, textarea {
+  width: 100%; padding: 5px 8px; border-radius: 5px;
+  border: 1px solid var(--eingabe-rand); background: var(--blau-zart);
+  color: var(--schrift);
+}
+
+/* Zahlen stehen rechtsbündig, damit Stellen untereinander stehen. Ein Feld
+   ohne Pfeile (schreibgeschützt) ist gleich breit wie eines mit. */
+input[type="number"] {
+  width: var(--zahlbreite); max-width: 100%;
+  padding-inline: 5px; text-align: right;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--blau); box-shadow: 0 0 0 2px var(--blau-hell);
+}
+input[readonly], input:disabled, select:disabled {
+  background: var(--flaeche-2); border-color: var(--rand-stark);
+  color: var(--schrift-matt); cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  /* Zahlenfelder: iOS zoomt beim Antippen, wenn die Schrift unter 16 px
+     liegt, und kommt danach nicht von selbst zurück. */
+  input[type="text"], input[type="number"], select, textarea {
+    font-size: 16px; min-height: var(--fingerziel);
+  }
+}
+
+/* ------------------------------------------------------------- Zahlfeld -- */
+/* Eigene Pfeile statt des Browser-Drehfelds: das kann nur gleichmässige
+   Schritte, Durchmesser springen aber von 22 auf 26. */
+
+/* Die Pfeilspur ist einmal deklariert; das Feld hält seinen Text davor frei.
+   Vorher stand die Aussparung als feste Zahl im Eingabefeld -- und wurde von
+   `.postenzeile input[type=number]` überschrieben, weil das spezifischer ist.
+   Die Ziffern liefen dann unter die Pfeile. Heute setzt das Feld nur die
+   Seiten (`padding-inline`), die Zeilen der Posten, Neigungen und Fälle nur
+   die Höhe (`padding-block`): keine überschreibt die andere, gleich welche
+   später steht. */
+/* Die Breite steht am Rahmen um Feld und Pfeile, nicht am Feld: so kann eine
+   Zeile, die zu eng ist, ihn noch schmaler machen (max-width), und Feld und
+   Pfeile gehen mit. */
+.zahlfeld {
+  position: relative; display: flex;
+  width: var(--zahlbreite); max-width: 100%;
+}
+.zahlfeld > input[type=number] {
+  width: 100%;
+  padding-inline: 5px calc(var(--pfeilspur) + 3px);
+  -moz-appearance: textfield; appearance: textfield;
+}
+.zahlfeld > input::-webkit-outer-spin-button,
+.zahlfeld > input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.zahlpfeile {
+  position: absolute; right: 1px; top: 1px; bottom: 1px; width: var(--pfeilspur);
+  display: flex; flex-direction: column;
+}
+.zahlpfeil {
+  flex: 1; padding: 0; border: none; background: transparent; cursor: pointer;
+  font-size: 8px; line-height: 1; color: var(--schrift-zart);
+  display: flex; align-items: center; justify-content: center;
+}
+.zahlpfeil:hover { color: var(--blau); background: var(--blau-hell); }
+
+@media (max-width: 900px) {
+  /* Die kleinen Pfeile am Zahlenfeld gibt es hier nicht. Sie teilen sich die
+     Höhe des Feldes, sind also halb so hoch wie es -- 17 px, und sie sitzen
+     genau dort, wo man hintippt, um das Feld zu treffen. Mit dem Ziffernblock
+     tippt man die Zahl ohnehin ein. */
+  :root { --pfeilspur: 0px; }
+  .zahlpfeile { display: none; }
+  .zahlfeld { font-size: 16px; }
+}
+
+/* ------------------------------------------------------------- Schalter -- */
+
+/* Schalter -- so hoch wie die Eingabefelder daneben und mit ihrem Rand: auch
+   ein Schalter ist etwas, das man anfasst. Die gewählte Stellung ist eine
+   abgerundete farbige Fläche, die bis an den Rand reicht; die andere bleibt
+   blass auf dem grauen Grund (Benutzer, 2026-10-16). Mit zwei Stellungen
+   ist der ganze Schalter ein Knopf und schaltet bei jedem Klick um
+   (`zweiSchalter`); mit mehr wählt ein Klick seine Stellung. */
+.schalter {
+  display: inline-flex; align-items: stretch; gap: 2px;
+  min-height: 28px; padding: 2px;
+  border: 1px solid var(--eingabe-rand); border-radius: 7px;
+  background: var(--flaeche-2); font: inherit; cursor: pointer;
+}
+.schalter-halb {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  border: none; border-radius: 5px; background: transparent; color: var(--schrift-zart);
+  padding: 0 9px; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+/* Eine Stellung mit Bild (`zeichen`), etwa die Rechenart: Spannung über Dehnung. */
+.schalter-halb > .sinnbild { width: 18px; height: 18px; flex: none; }
+/* Die Reihen der Stahlprofile, je mit dem Umriss ihres mittleren Profils
+   (profilwahl.js): das Bild über dem Namen, und sie brechen um -- auch in
+   einem Fenster, das rollt: dort drückte es den Schalter sonst auf seine
+   Mindesthöhe zusammen. */
+.schalter.ist-reihen { flex-wrap: wrap; flex-shrink: 0; }
+.schalter.ist-reihen .schalter-halb { flex-direction: column; gap: 1px; padding: 3px 4px 2px; font-size: 11px; }
+.schalter:hover:not(:disabled) .schalter-halb:not(.ist-an) { color: var(--schrift-matt); }
+/* Noch nichts zu wählen (`aus`), etwa «von Hand» ohne gerechneten Wert. */
+.schalter:disabled { opacity: .5; }
+.schalter:disabled, .schalter:disabled .schalter-halb { cursor: not-allowed; }
+.schalter-halb.ist-an {
+  background: var(--blau); color: #fff; box-shadow: 0 1px 2px rgba(16, 24, 40, .25);
+}
+/* Eine Hälfte, die eine Tragrichtung meint, trägt deren Farbe -- an der Lage
+   wie beim Lastfall. Die Hälfte sagt es selbst, nicht die Karte, in der sie
+   steht: sonst färbte eine y-Lage jeden anderen Schalter darin mit. */
+.schalter-halb.ist-x.ist-an     { background: var(--richtung-x); color: #fff; }
+.schalter-halb.ist-y.ist-an     { background: var(--richtung-y); color: var(--schrift-auf-hell); }
+/* Viele Stellungen brechen um, lange stehen untereinander -- je eine Zeile. */
+.schalter.ist-umbruch { flex-wrap: wrap; }
+.schalter.ist-senkrecht { display: flex; flex-direction: column; }
+.schalter.ist-senkrecht .schalter-halb { justify-content: flex-start; padding: 4px 9px; text-align: left; }
+/* Knapp, wo er in einer Zeile mit Zahlen steht -- «mm | Stk» einer Lage. */
+.schalter.ist-knapp .schalter-halb { padding: 0 5px; }
+/* Die Zugseite als Pfeile: schmal genug für eine Zahlenspalte. */
+.schalter.ist-pfeile .schalter-halb { flex: 1; padding: 0 3px; font-size: 13px; }
+/* Ein Schalter unter seiner Beschriftung (`wahlBlock`). */
+.wahlblock { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-bottom: 5px; }
+/* Reicht der Platz nicht, brechen die Stellungen um -- bis 2026-11-19 ragte
+   die Lage beim Durchstanzen, fünf Stellungen mit Bild, über ihren Block. */
+.wahlblock > .schalter { flex-wrap: wrap; max-width: 100%; }
+.wahlblock-titel { font-size: 13px; }
+
+/* Ja|Nein: grüner Haken, rotes Kreuz. Beide Hälften gleich breit und die
+   Zeichen mittig: ✓ und ✗ sind verschieden breit, und bei symmetrischem
+   Innenabstand stand der Schalter dadurch schief. */
+.schalter-haken .schalter-halb { width: 24px; padding: 0; font-size: 12px; color: var(--rand-stark); }
+.schalter-haken .ist-ja.ist-an   { background: var(--haken-gut); color: #fff; }
+.schalter-haken .ist-nein.ist-an { background: var(--haken-schlecht); color: #fff; }
+
+/* Tragrichtung einer Einwirkung. Die Farben stehen bei .schalter-halb. */
+.schalter-richtung { width: 100%; }
+.schalter-richtung .schalter-halb { flex: 1; padding: 0 2px; }
+
+@media (max-width: 900px) {
+  /* Die Halbschalter stehen paarweise in engen Zeilen -- ihnen genügt die
+     Höhe. Eine Mindestbreite schob die Lagenzeile über den Rand hinaus. */
+  .schalter { min-height: var(--fingerziel); }
+}
+
+/* ------------------------------------------------------------- Hinweise -- */
+
+.hinweis {
+  margin: 8px 0; padding: 7px 10px; border-radius: 5px; font-size: 13px;
+  border-left: 3px solid var(--rand-stark); background: var(--flaeche-2);
+}
+.hinweis-annahme { border-left-color: var(--blau); background: var(--blau-hell); }
+/* Viele Meldungen klappen zusammen, mit ihrer Anzahl -- die zu den Fällen einer Decke. */
+.meldungsgruppe-titel {
+  font-size: 11px; font-weight: 700; color: var(--schrift-zart);
+  text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; cursor: pointer;
+}
+.meldungsgruppe-zeilen { display: flex; flex-direction: column; gap: 1px; }
+.hinweis-warnung { border-left-color: var(--warn); background: var(--warn-hell); }
+/* Die Sandbox: links wozu sie da ist, rechts «Beispiel laden …»
+   (beispiele.js); ist es schmal, rutscht der Knopf unter den Satz. */
+.hinweis-sandbox {
+  border-left-color: var(--sandbox); background: var(--sandbox-hell);
+  display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap;
+}
+.hinweis-sandbox > span { flex: 1 1 260px; }
+.hinweis-sandbox b { color: var(--sandbox-tief); }
+.hinweis-sandbox .knopf {
+  margin-left: auto; padding: 4px 12px; font-weight: 500;
+  border-color: var(--sandbox); color: var(--sandbox-tief);
+}
+
+/* ---------------------------------------------------------------- Hilfe -- */
+
+/* Fragezeichen mit Erklärung. Die Blase hängt am Zeichen und erscheint beim
+   Darüberfahren -- sie nimmt keinen Platz in der Zeile, solange niemand
+   fragt. `title` trägt denselben Text noch einmal, damit die Erklärung auch
+   ohne Maus erreichbar bleibt. */
+.erklaerung { position: relative; display: inline-flex; flex: none; }
+.erklaerung-zeichen {
+  width: 15px; height: 15px; padding: 0; border: none; border-radius: 50%;
+  background: var(--blau-hell); color: var(--blau);
+  font-size: 10px; font-weight: 800; line-height: 15px; text-align: center;
+  cursor: help; user-select: none;
+}
+.erklaerung:hover .erklaerung-zeichen,
+.erklaerung.ist-offen .erklaerung-zeichen { background: var(--blau); color: #fff; }
+.erklaerung-blase {
+  position: absolute; right: 0; top: 20px; z-index: 40;
+  display: none; flex-direction: column; gap: 6px;
+  width: max-content; max-width: 280px; padding: 8px 10px;
+  border: 1px solid var(--rand-stark); border-radius: var(--radius);
+  background: var(--flaeche); box-shadow: 0 6px 18px rgba(20, 32, 48, .16);
+  font-size: 11.5px; line-height: 1.45; color: var(--schrift-matt);
+  font-weight: 400; text-transform: none; letter-spacing: 0;
+}
+/* Darüberfahren *oder* angetippt: auf dem Telefon gibt es nur das zweite. */
+.erklaerung:hover .erklaerung-blase,
+.erklaerung.ist-offen .erklaerung-blase { display: flex; }
+.erklaerung-blase code {
+  font-size: 11.5px; color: var(--schrift); background: var(--flaeche-2);
+  padding: 4px 6px; border-radius: 4px; white-space: pre-wrap;
+}
+/* Stichworte: «Weg: …», «Werte: …», «φ: …» -- eng untereinander. */
+.erklaerung-zeilen { display: flex; flex-direction: column; gap: 2px; }
+.erklaerung-zeilen b { font-weight: 600; color: var(--schrift); }
+
+@media (max-width: 900px) {
+  .erklaerung-zeichen {
+    width: var(--fingerziel); height: var(--fingerziel); line-height: var(--fingerziel);
+    font-size: 14px; border-radius: var(--radius);
+    min-height: var(--fingerziel); min-width: var(--fingerziel);
+  }
+  /* Die Blase hat keinen Platz mehr neben dem Zeichen -- sie legt sich über
+     die Breite der Tafel. */
+  .erklaerung-blase { left: auto; right: 0; max-width: min(280px, 82vw); }
+}
+
+/* ------------------------------------------------------------ Kleinkram -- */
+
+.leer { padding: 34px 20px; text-align: center; color: var(--schrift-zart); }
+.leer p { margin: 6px 0; }
+/* Eine Liste ohne Eintrag sagt es in einer leisen Zeile, überall gleich:
+   im Baum, unter einer Zeichnung, bei Lastfällen und Querschnitten, in der
+   Suche des Notizbuchs und in der Konsole. Bis 2026-11-20 hatte jede App
+   ihre eigene Klasse dafür, fünf Stück. */
+.leer-zeile { margin: 0; padding: 4px 0; font-size: 12px; color: var(--schrift-zart); }
+
+.melder {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 6px; align-items: center; z-index: 40; pointer-events: none;
+}
+.melder > div {
+  padding: 9px 17px; border-radius: var(--radius);
+  background: var(--blau-leiste); color: #fff; font-size: 13px; box-shadow: var(--schatten);
+  animation: auftauchen .18s ease-out; max-width: 70vw;
+}
+.melder > div.ist-fehler { background: var(--schlecht); }
+@keyframes auftauchen { from { opacity: 0; transform: translateY(6px); } }
+
+.reihe { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }

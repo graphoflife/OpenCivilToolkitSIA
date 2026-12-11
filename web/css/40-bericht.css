@@ -2,19 +2,11 @@
    Die Berechnung
 
    Zusammenfassung, Herleitung, Tabellen und Diagramme der rechten Tafel,
-   dazu der Ladeschirm, das Zahlfeld mit seinen Pfeilen, die Kennzahlen
-   und die Hilfe am Fragezeichen.
+   dazu die Kennzahlen und die Formeln.
    ========================================================================== */
 
 /* ------------------------------------------------------------ Bericht -- */
 
-.reiter { display: flex; gap: 3px; margin-left: auto; flex-wrap: wrap; }
-.reiter-knopf {
-  padding: 5px 11px; border: 1px solid transparent; border-radius: var(--radius);
-  background: transparent; color: var(--schrift-matt); cursor: pointer; font-size: 12.5px;
-}
-.reiter-knopf:hover { background: var(--flaeche-2); }
-.reiter-knopf.ist-aktiv { background: var(--blau); color: #fff; border-color: var(--blau); font-weight: 500; }
 
 /* Die rechte Tafel wie die mittlere: graue Panels, darin weisse Karten --
    dieselben `panel` und `karte` (Benutzer, 2026-10-16). Der Stapel ist so
@@ -109,30 +101,6 @@
 .gleichung:hover .gleichung-werkzeug,
 .tabelle-block:hover .gleichung-werkzeug { display: flex; }
 
-.hinweis {
-  margin: 8px 0; padding: 7px 10px; border-radius: 5px; font-size: 13px;
-  border-left: 3px solid var(--rand-stark); background: var(--flaeche-2);
-}
-.hinweis-annahme { border-left-color: var(--blau); background: var(--blau-hell); }
-/* Viele Meldungen klappen zusammen, mit ihrer Anzahl -- die zu den Fällen einer Decke. */
-.meldungsgruppe-titel {
-  font-size: 11px; font-weight: 700; color: var(--schrift-zart);
-  text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; cursor: pointer;
-}
-.meldungsgruppe-zeilen { display: flex; flex-direction: column; gap: 1px; }
-.hinweis-warnung { border-left-color: var(--warn); background: var(--warn-hell); }
-/* Die Sandbox: links wozu sie da ist, rechts «Beispiel laden …»
-   (beispiele.js); ist es schmal, rutscht der Knopf unter den Satz. */
-.hinweis-sandbox {
-  border-left-color: var(--sandbox); background: var(--sandbox-hell);
-  display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap;
-}
-.hinweis-sandbox > span { flex: 1 1 260px; }
-.hinweis-sandbox b { color: var(--sandbox-tief); }
-.hinweis-sandbox .knopf {
-  margin-left: auto; padding: 4px 12px; font-weight: 500;
-  border-color: var(--sandbox); color: var(--sandbox-tief);
-}
 
 /* Ein Tabellenblock sieht aus wie ein Gleichungsblock -- gleicher Rahmen,
    gleiche Kopfzeile, gleiche Kopierknöpfe. Es ist dieselbe Art Aussage. */
@@ -178,6 +146,9 @@ table.gitter td:first-child, table.gitter th:first-child { text-align: left; }
 .auge svg { width: 15px; height: 15px; }
 .auge:hover, .auge:focus-visible, .auge.ist-an {
   background: var(--blau-hell); color: var(--blau);
+}
+@media (max-width: 900px) {
+  .auge { min-height: var(--fingerziel); min-width: var(--fingerziel); }
 }
 /* Über der Herleitung eines einzelnen Nachweises: welcher, und zurück. */
 .hinweis.verfolgung { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -228,27 +199,7 @@ svg.mn, svg.qs { max-width: 100%; height: auto; }
 .mn-legende span { display: flex; align-items: center; gap: 5px; }
 .mn-legende i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 
-/* --------------------------------------------------------- Kleinkram -- */
-
-.leer { padding: 34px 20px; text-align: center; color: var(--schrift-zart); }
-.leer p { margin: 6px 0; }
-/* Eine Liste ohne Eintrag sagt es in einer leisen Zeile, überall gleich:
-   im Baum, unter einer Zeichnung, bei Lastfällen und Querschnitten, in der
-   Suche des Notizbuchs und in der Konsole. Bis 2026-11-20 hatte jede App
-   ihre eigene Klasse dafür, fünf Stück. */
-.leer-zeile { margin: 0; padding: 4px 0; font-size: 12px; color: var(--schrift-zart); }
-
-.melder {
-  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
-  display: flex; flex-direction: column; gap: 6px; align-items: center; z-index: 40; pointer-events: none;
-}
-.melder > div {
-  padding: 9px 17px; border-radius: var(--radius);
-  background: var(--blau-leiste); color: #fff; font-size: 13px; box-shadow: var(--schatten);
-  animation: auftauchen .18s ease-out; max-width: 70vw;
-}
-.melder > div.ist-fehler { background: var(--schlecht); }
-@keyframes auftauchen { from { opacity: 0; transform: translateY(6px); } }
+/* ------------------------------------------------------------ Formeln -- */
 
 /* Die Formeln haben ihre eigene Schrift und erben die Angleichung nicht.
    `position: relative` hält den unsichtbaren MathML-Teil jeder Formel (bei
@@ -258,66 +209,6 @@ svg.mn, svg.qs { max-width: 100%; height: auto; }
 .katex { position: relative; font-size: 1.04em; font-size-adjust: none; }
 .katex-display { margin: 0; }
 
-.reihe { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-
-/* ------------------------------------------------------------ Ladeschirm -- */
-/* Liegt über allem, bis der Rechenkern antwortet. Pyodide bringt beim ersten
-   Aufruf rund 13 MB mit -- ohne Anzeige sähe das nach einer toten Seite aus. */
-
-.ladeschirm {
-  position: fixed; inset: 0; z-index: 50;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px; padding: 24px; text-align: center;
-  background: var(--blau-leiste); color: #c8d6ea;
-}
-.lade-marke { font-size: 22px; font-weight: 600; color: #fff; }
-.lade-marke span { color: #6ea8fe; }
-.lade-marke em { color: #ff8a7a; font-style: normal; font-weight: 800; }
-
-.lade-balken {
-  width: min(320px, 70vw); height: 3px; border-radius: 2px; overflow: hidden;
-  background: rgba(255,255,255,.15);
-}
-.lade-balken i {
-  display: block; width: 40%; height: 100%; background: #6ea8fe;
-  animation: lade-lauf 1.25s ease-in-out infinite;
-}
-@keyframes lade-lauf {
-  0%   { transform: translateX(-100%); }
-  100% { transform: translateX(350%); }
-}
-/* Wer bewegte Bilder abgestellt hat, bekommt einen ruhigen Balken. */
-@media (prefers-reduced-motion: reduce) {
-  .lade-balken i { animation: none; width: 100%; opacity: .5; }
-}
-
-.ladeschirm p { margin: 0; font-size: 13px; }
-.lade-fussnote { max-width: 44ch; color: #8ea3bf; font-size: 12px; line-height: 1.5; }
-/* Gehört zur Marke: näher an ihr als der Abstand der übrigen Zeilen. */
-.ladeschirm .lade-autor { margin-top: -8px; color: #8ea3bf; letter-spacing: .02em; line-height: 1.5; }
-/* Der kurze Satz des Haftungsausschlusses (opencivil/haftung.py), gleich darunter. */
-.ladeschirm .lade-haftung { max-width: 44ch; font-size: 12px; line-height: 1.5; }
-
-/* ------------------------------------------------------------- Fussnote -- */
-/* Steht ausserhalb des Rasters, damit die Höhenrechnung der Tafeln bleibt. */
-
-.fussleiste {
-  position: fixed; left: 10px; bottom: 6px; z-index: 4;
-  pointer-events: none;
-}
-.kernanzeige {
-  font-size: 11px; color: var(--schrift-zart); letter-spacing: .1px;
-  background: color-mix(in srgb, var(--flaeche) 80%, transparent); padding: 1px 6px; border-radius: 4px;
-}
-/* «Über» (haftung.js): so klein wie die Anzeige daneben, aber ein Knopf. */
-.fuss-knopf {
-  pointer-events: auto; margin-left: 4px; padding: 0 6px;
-  font: inherit; font-size: 11px; color: var(--schrift-zart); cursor: pointer;
-  background: color-mix(in srgb, var(--flaeche) 80%, transparent);
-  border: 1px solid var(--linie); border-radius: 4px;
-}
-.fuss-knopf:hover { color: var(--blau-tief); border-color: var(--blau); }
-
 /* ------------------------------------------------ Kurven und Diagramme -- */
 
 /* KaTeX vom Versalsatz ausnehmen. text-transform macht aus dem kleinen Alpha
@@ -325,41 +216,6 @@ svg.mn, svg.qs { max-width: 100%; height: auto; }
 .augen-tabelle th .katex { text-transform: none; }
 
 .kurvenschalter { display: inline-flex; align-items: center; gap: 6px; }
-
-/* ------------------------------------------------------------- Zahlfeld -- */
-/* Eigene Pfeile statt des Browser-Drehfelds: das kann nur gleichmässige
-   Schritte, Durchmesser springen aber von 22 auf 26. */
-
-/* Die Pfeilspur ist einmal deklariert; das Feld hält seinen Text davor frei.
-   Vorher stand die Aussparung als feste Zahl im Eingabefeld -- und wurde von
-   `.postenzeile input[type=number]` überschrieben, weil das spezifischer ist.
-   Die Ziffern liefen dann unter die Pfeile. Darum trägt die Regel jetzt
-   dieselbe Form wie die überschreibende und steht nach ihr. */
-/* Die Breite steht am Rahmen um Feld und Pfeile, nicht am Feld: so kann eine
-   Zeile, die zu eng ist, ihn noch schmaler machen (max-width), und Feld und
-   Pfeile gehen mit. */
-.zahlfeld {
-  position: relative; display: flex;
-  width: var(--zahlbreite); max-width: 100%;
-}
-.zahlfeld > input[type=number] {
-  width: 100%;
-  padding-inline: 5px calc(var(--pfeilspur) + 3px);
-  -moz-appearance: textfield; appearance: textfield;
-}
-.zahlfeld > input::-webkit-outer-spin-button,
-.zahlfeld > input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-
-.zahlpfeile {
-  position: absolute; right: 1px; top: 1px; bottom: 1px; width: var(--pfeilspur);
-  display: flex; flex-direction: column;
-}
-.zahlpfeil {
-  flex: 1; padding: 0; border: none; background: transparent; cursor: pointer;
-  font-size: 8px; line-height: 1; color: var(--schrift-zart);
-  display: flex; align-items: center; justify-content: center;
-}
-.zahlpfeil:hover { color: var(--blau); background: var(--blau-hell); }
 
 /* --------------------------------------------- Fuss der Querkraftkurve -- */
 /* Die Normalkraft, für die die Kurve gilt. Steht unter dem Diagramm, weil sie
@@ -431,19 +287,6 @@ svg.mn, svg.qs { max-width: 100%; height: auto; }
   resize: vertical; min-height: 58px;
 }
 
-/* Ein Knopf, der eine Liste verlängert: unter der Liste, über die ganze
-   Breite, mit gestricheltem Rand -- man sieht, dass dort noch etwas
-   hinkommt, und dass es ein Knopf ist. */
-.knopf-anfuegen {
-  display: block; width: 100%; margin-top: 6px;
-  padding: 7px 10px; font-size: 12px; font-weight: 600;
-  color: var(--blau); background: var(--flaeche);
-  border: 1px dashed var(--rand-stark); border-radius: var(--radius);
-  cursor: pointer; text-align: center;
-}
-.knopf-anfuegen:hover {
-  background: var(--blau-hell); border-color: var(--blau); border-style: solid;
-}
 
 /* Beschriftung über dem Zahlenfeld einer Analysezeile. Sie wechselt mit der
    gewählten Art -- also steht sie in der Zeile und nicht in einer Kopfzeile,
@@ -493,38 +336,6 @@ svg.mn, svg.qs { max-width: 100%; height: auto; }
    geschrieben -- «ε oben» wurde gross geschrieben zu «Ε OBEN». */
 .spaltenkopf.mit-zeichen { text-transform: none; letter-spacing: 0; }
 
-/* Fragezeichen mit Erklärung. Die Blase hängt am Zeichen und erscheint beim
-   Darüberfahren -- sie nimmt keinen Platz in der Zeile, solange niemand
-   fragt. `title` trägt denselben Text noch einmal, damit die Erklärung auch
-   ohne Maus erreichbar bleibt. */
-.erklaerung { position: relative; display: inline-flex; flex: none; }
-.erklaerung-zeichen {
-  width: 15px; height: 15px; padding: 0; border: none; border-radius: 50%;
-  background: var(--blau-hell); color: var(--blau);
-  font-size: 10px; font-weight: 800; line-height: 15px; text-align: center;
-  cursor: help; user-select: none;
-}
-.erklaerung:hover .erklaerung-zeichen,
-.erklaerung.ist-offen .erklaerung-zeichen { background: var(--blau); color: #fff; }
-.erklaerung-blase {
-  position: absolute; right: 0; top: 20px; z-index: 40;
-  display: none; flex-direction: column; gap: 6px;
-  width: max-content; max-width: 280px; padding: 8px 10px;
-  border: 1px solid var(--rand-stark); border-radius: var(--radius);
-  background: var(--flaeche); box-shadow: 0 6px 18px rgba(20, 32, 48, .16);
-  font-size: 11.5px; line-height: 1.45; color: var(--schrift-matt);
-  font-weight: 400; text-transform: none; letter-spacing: 0;
-}
-/* Darüberfahren *oder* angetippt: auf dem Telefon gibt es nur das zweite. */
-.erklaerung:hover .erklaerung-blase,
-.erklaerung.ist-offen .erklaerung-blase { display: flex; }
-.erklaerung-blase code {
-  font-size: 11.5px; color: var(--schrift); background: var(--flaeche-2);
-  padding: 4px 6px; border-radius: 4px; white-space: pre-wrap;
-}
-/* Stichworte: «Weg: …», «Werte: …», «φ: …» -- eng untereinander. */
-.erklaerung-zeilen { display: flex; flex-direction: column; gap: 2px; }
-.erklaerung-zeilen b { font-weight: 600; color: var(--schrift); }
 
 /* Ein ausgeschalteter Nachweis, der nicht aufgeht. Leiser als ein echtes
    Urteil -- geführt wird er ja nicht --, aber deutlich genug, dass man ihn
