@@ -267,6 +267,8 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
       von GitHub: alle Tests, packen, ausgepackt starten)
 - [x] **Fassung 1.0**, freigegeben am 2026-12-05 (`v1.0.0`), die Seite
       im Netz nachgezogen
+- [x] **Fassung 1.1**, freigegeben am 2026-12-11 (`v1.1.0`), die Seite
+      im Netz nachgezogen
 - [ ] 6 Sprachen: Gerüst und Lexikon
 - [ ] 7 Oberfläche und Meldungen in vier Sprachen
 - [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.2**
@@ -299,15 +301,22 @@ jeder Freigabe auf die Rechner von GitHub – eingetragen in
   ebenda, 27.1 MB, SHA-256
   `644e71fbc22f61118444e0efaa3a20ef1d427c4ebe345916acded7f02f44d8ad`.
 
+Für den Update-Test erlaubt (Benutzer, 2026-12-11), einmal in einen
+Ordner im Scratchpad: «OpenCivil-Programm.zip» (6.9 MB) und «SHA256SUMS»
+der Freigabe 1.1 von GitHub, geladen vom Programm 1.0 selbst.
+
 - [x] **Wie gross ein Update ist** (Schritt 4): Pyodide kommt nur mit
       dem ganzen Paket, wie Python (Vorschlag vom 2026-12-04, der Benutzer
       hat mit «ok, mach weiter» geantwortet). Das Zip eines Updates hat
       damit 6.6 MB statt 20 MB; das Paket der Kernquellen bleibt darin.
 
-- [ ] **Updates einmal gegen GitHub selbst,** nach der ersten Freigabe:
+- [x] **Updates einmal gegen GitHub selbst,** nach der ersten Freigabe:
       «Jetzt prüfen», holen, neu starten, zurückwählen. Bis dahin geprüft
       gegen eine nachgebaute Freigabe; dass das Python des Pakets GitHub
-      über TLS erreicht und die Liste liest, am 2026-12-04.
+      über TLS erreicht und die Liste liest, am 2026-12-04. Am 2026-12-11
+      von 1.0 auf 1.1, mit Erlaubnis des Benutzers: alles wie gedacht,
+      nur zeigte das Programm vor dem Holen nicht, was neu ist – behoben
+      am selben Tag, siehe [[Entwicklung]].
 
 - [ ] **Das Paket für Linux einmal von Hand** (Benutzer): auspacken,
       `./OpenCivil`, im Fenster «Willkommen» beides einschalten, Claude

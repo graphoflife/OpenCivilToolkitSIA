@@ -28,6 +28,14 @@ Je Fassung eine Datei ``fassungen/<Nummer>.md`` (:data:`ORDNER`), in vier
 Sprachen: auf GitHub steht sie wörtlich als Text der Freigabe, die Seite
 zeigt den Abschnitt ihrer Sprache. Ihre Form ist darum streng
 (:func:`neu_lesen`).
+
+DER TEXT DER FREIGABE:
+Auf GitHub steht unter der Datei, nach einer Linie (:data:`TRENNER`), wie
+man installiert. Geschrieben wird er mit :func:`freigabetext`, gelesen
+mit :func:`neu_der_freigabe` -- das Programm liest so, was eine neue
+Fassung bringt, bevor es sie holt. Bis 2026-12-11 las es den ganzen Text,
+verwarf ihn an der Linie und zeigte nichts; gefunden beim ersten Update
+gegen GitHub selbst, von 1.0 auf 1.1.
 """
 
 from __future__ import annotations
@@ -64,6 +72,10 @@ _MARKDOWN = re.compile(r"[\\`*~\[\]<>@#$&]|(?<!\w)_|_(?!\w)")
 
 #: Was man nicht sieht: Steuer- und Formatzeichen, Trenner von Zeilen und Absätzen.
 _UNSICHTBAR = ("Cc", "Cf", "Zl", "Zp")
+
+#: Die Zeile im Text einer Freigabe, die «Was ist neu» von dem trennt, was
+#: darunter steht (Dateikopf).
+TRENNER = "---"
 
 
 def zahlen(fassung: str) -> Tuple[int, int, int]:
@@ -152,9 +164,10 @@ def neu_lesen(text: str) -> Dict[str, Tuple[str, ...]]:
 
 def neu_text(fassung: str) -> str:
     """
-    Die Datei aus :func:`neu_datei` als Text, so wie sie auf GitHub der Text
-    der Freigabe wird -- geprüft mit :func:`neu_lesen`. Ein BOM am Anfang,
-    das manche Editoren schreiben, fällt weg.
+    Die Datei aus :func:`neu_datei` als Text, so wie sie oben im Text der
+    Freigabe auf GitHub steht (:func:`freigabetext`) -- geprüft mit
+    :func:`neu_lesen`. Ein BOM am Anfang, das manche Editoren schreiben,
+    fällt weg.
     """
     datei = neu_datei(fassung)
     name = datei.relative_to(ORDNER.parent).as_posix()
@@ -172,3 +185,22 @@ def neu_text(fassung: str) -> str:
 def neu(fassung: str) -> Dict[str, Tuple[str, ...]]:
     """Was die Fassung neu bringt, je Sprache -- aus :func:`neu_text`."""
     return neu_lesen(neu_text(fassung))
+
+
+def freigabetext(neu: str, darunter: str) -> str:
+    """
+    Der Text einer Freigabe auf GitHub: ``neu``, was die Fassung neu bringt
+    (:func:`neu_text`), wörtlich, darunter nach :data:`TRENNER` ``darunter``.
+    """
+    return neu.rstrip("\n") + f"\n\n{TRENNER}\n\n" + darunter
+
+
+def neu_der_freigabe(text: str) -> Dict[str, Tuple[str, ...]]:
+    """
+    Was eine Freigabe neu bringt, aus ihrem Text auf GitHub
+    (:func:`freigabetext`): was über :data:`TRENNER` steht, gelesen mit
+    :func:`neu_lesen`. Ein Text ohne die Linie gilt ganz.
+    """
+    zeilen = text.split("\n")
+    ende = next((i for i, zeile in enumerate(zeilen) if zeile.strip() == TRENNER), len(zeilen))
+    return neu_lesen("\n".join(zeilen[:ende]))

@@ -8815,7 +8815,9 @@
         "neu_datei",
         "neu_lesen",
         "neu_text",
-        "neu"
+        "neu",
+        "freigabetext",
+        "neu_der_freigabe"
       ]
     },
     {

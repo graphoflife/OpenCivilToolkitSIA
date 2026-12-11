@@ -40,6 +40,12 @@ from tests.test_paketordner import PROBE, paket_anlegen, start_laden
 NEU = ("## Deutsch\n\n- Neu ist das.\n- Und das.\n\n## English\n\n- This is new.\n\n"
        "## Français\n\n- C’est nouveau.\n\n## Italiano\n\n- È nuovo.\n")
 
+#: Der Text jeder Freigabe hier, wie auf GitHub: was neu ist, darunter, wie man
+#: installiert (werkzeug/freigabe.py). Bis 2026-12-11 stand hier nur NEU, und
+#: kein Test sah, dass das Programm den echten Text nicht las.
+FREIGABETEXT = fassung.freigabetext(
+    NEU, "- Installieren: das Paket laden und auspacken: <https://github.com/a/b/A.md>\n")
+
 #: Was das Paket hier mitbringt, und was eine Fassung braucht, die passt.
 MITGEBRACHT_HIER = {"system": "linux-x86_64", "python": "3.14.10", "pyodide": "abc"}
 
@@ -101,7 +107,8 @@ class NachgebautesGithub:
         self.server.shutdown()
         self.server.server_close()
 
-    def freigabe(self, nummer, zip_inhalt=None, *, summen_inhalt=None, text=NEU, **eintrag):
+    def freigabe(self, nummer, zip_inhalt=None, *, summen_inhalt=None, text=FREIGABETEXT,
+                 **eintrag):
         """Eine Freigabe in die Liste, mit ihrem Zip und den Prüfsummen."""
         marke = fassung.marke(nummer)
         zip_inhalt = programm_zip(nummer) if zip_inhalt is None else zip_inhalt

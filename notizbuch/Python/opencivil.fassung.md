@@ -1,5 +1,5 @@
 ---
-erzeugt: 40df481dd008
+erzeugt: 291cc7fceffc
 art: modul
 tags: [modul]
 ---
@@ -39,6 +39,16 @@ Je Fassung eine Datei `fassungen/<Nummer>.md` ([[opencivil.fassung#Konstanten|OR
 Sprachen: auf GitHub steht sie wörtlich als Text der Freigabe, die Seite
 zeigt den Abschnitt ihrer Sprache. Ihre Form ist darum streng
 ([[opencivil.fassung#neu_lesen|neu_lesen]]).
+
+
+## DER TEXT DER FREIGABE
+
+Auf GitHub steht unter der Datei, nach einer Linie ([[opencivil.fassung#Konstanten|TRENNER]]), wie
+man installiert. Geschrieben wird er mit [[opencivil.fassung#freigabetext|freigabetext]], gelesen
+mit [[opencivil.fassung#neu_der_freigabe|neu_der_freigabe]] – das Programm liest so, was eine neue
+Fassung bringt, bevor es sie holt. Bis 2026-12-11 las es den ganzen Text,
+verwarf ihn an der Linie und zeigte nichts; gefunden beim ersten Update
+gegen GitHub selbst, von 1.0 auf 1.1.
 
 ## Inhalt
 
@@ -97,9 +107,10 @@ käme verstümmelt an.
 def neu_text(fassung: str) -> str
 ```
 
-Die Datei aus [[opencivil.fassung#neu_datei|neu_datei]] als Text, so wie sie auf GitHub der Text
-der Freigabe wird – geprüft mit [[opencivil.fassung#neu_lesen|neu_lesen]]. Ein BOM am Anfang,
-das manche Editoren schreiben, fällt weg.
+Die Datei aus [[opencivil.fassung#neu_datei|neu_datei]] als Text, so wie sie oben im Text der
+Freigabe auf GitHub steht ([[opencivil.fassung#freigabetext|freigabetext]]) – geprüft mit
+[[opencivil.fassung#neu_lesen|neu_lesen]]. Ein BOM am Anfang, das manche Editoren schreiben,
+fällt weg.
 
 ### neu
 
@@ -108,6 +119,25 @@ def neu(fassung: str) -> Dict[str, Tuple[str, ...]]
 ```
 
 Was die Fassung neu bringt, je Sprache – aus [[opencivil.fassung#neu_text|neu_text]].
+
+### freigabetext
+
+```python
+def freigabetext(neu: str, darunter: str) -> str
+```
+
+Der Text einer Freigabe auf GitHub: `neu`, was die Fassung neu bringt
+([[opencivil.fassung#neu_text|neu_text]]), wörtlich, darunter nach [[opencivil.fassung#Konstanten|TRENNER]] `darunter`.
+
+### neu_der_freigabe
+
+```python
+def neu_der_freigabe(text: str) -> Dict[str, Tuple[str, ...]]
+```
+
+Was eine Freigabe neu bringt, aus ihrem Text auf GitHub
+([[opencivil.fassung#freigabetext|freigabetext]]): was über [[opencivil.fassung#Konstanten|TRENNER]] steht, gelesen mit
+[[opencivil.fassung#neu_lesen|neu_lesen]]. Ein Text ohne die Linie gilt ganz.
 
 
 ## Konstanten
@@ -122,6 +152,7 @@ Was die Fassung neu bringt, je Sprache – aus [[opencivil.fassung#neu_text|neu_
 - `_MARKE = re.compile(f'v{_ZAHL}\\.{_ZAHL}\\.{_ZAHL}')`
 - `_MARKDOWN = re.compile('[\\\\`*~\\[\\]<>@#$&]|(?<!\\w)_|_(?!\\w)')` – Was GitHub in einem Satz anders zeigt als die Seite: Markdown und HTML, Erwähnungen («@name»), Verweise («#12»), Formeln («\$»), Zeichen wie «&lt;» – und «_» am Rand eines Wortes, das betont. Innerhalb eines Zeichens wie «a_min» bleibt «_», wie es ist.
 - `_UNSICHTBAR = ('Cc', 'Cf', 'Zl', 'Zp')` – Was man nicht sieht: Steuer- und Formatzeichen, Trenner von Zeilen und Absätzen.
+- `TRENNER = '---'` – Die Zeile im Text einer Freigabe, die «Was ist neu» von dem trennt, was darunter steht (Dateikopf).
 
 ## Gebraucht von
 

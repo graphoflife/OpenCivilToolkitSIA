@@ -14,7 +14,8 @@ DER TEXT DER FREIGABE:
 Die Datei, die sagt, was die Fassung neu bringt, wörtlich; darunter je
 Sprache, wie man installiert (:data:`INSTALLIEREN`) und, solange es gilt,
 dass niemand die Pakete für Windows und den Mac von Hand ausprobiert hat
-(:data:`NICHT_VON_HAND`).
+(:data:`NICHT_VON_HAND`). Zusammengesetzt wie das Programm ihn liest:
+:func:`opencivil.fassung.freigabetext`.
 
 EINE PROBE:
 Eine Marke ``probe-…`` lässt den Ablauf alles tun ausser der Freigabe
@@ -130,9 +131,9 @@ def notizen(marke: str) -> str:
     except ValueError as fehler:
         raise FreigabeFehler(str(fehler)) from None
     anleitung = f"<{fassung.REPO}/blob/{marke}/{liesmich.ANLEITUNG}>"
-    return text.rstrip("\n") + "\n\n---\n\n" + "".join(
+    return fassung.freigabetext(text, "".join(
         f"- {INSTALLIEREN[sprache].format(anleitung=anleitung)} {NICHT_VON_HAND[sprache]}\n"
-        for sprache in fassung.SPRACHEN)
+        for sprache in fassung.SPRACHEN))
 
 
 def summen(ordner: Path) -> Path:

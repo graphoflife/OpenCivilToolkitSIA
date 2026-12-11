@@ -93,6 +93,19 @@ class TestWasNeuIst(unittest.TestCase):
         self.assertEqual(neu["de"], ("Die Seite sagt, welche Fassung sie ist.", 'Ein "Zeichen" mehr.'))
         self.assertEqual(neu["it"], ("La pagina indica la sua versione.",))
 
+    def test_aus_dem_text_der_freigabe(self):
+        """
+        Was über der Linie steht, auch mit Zeilenenden aus Windows, wie GitHub
+        sie nach einer Änderung im Browser schreibt; ohne Linie der ganze Text.
+        Darunter darf stehen, was «Was ist neu» nie dürfte.
+        """
+        darunter = "- Installieren: <https://github.com/a/b>\n"
+        for text in (fassung.freigabetext(BEISPIEL, darunter),
+                     fassung.freigabetext(BEISPIEL, darunter).replace("\n", "\r\n"),
+                     BEISPIEL):
+            with self.subTest(text=text[-40:]):
+                self.assertEqual(fassung.neu_der_freigabe(text), fassung.neu_lesen(BEISPIEL))
+
     def test_was_nicht_aufgeht_sagt_wo(self):
         ohne_englisch = re.sub(r"## English\n\n- .*\n\n", "", BEISPIEL)
         faelle = {
@@ -244,8 +257,10 @@ class TestFreigabe(unittest.TestCase):
             text = freigabe.notizen("v1.1.0")
             with self.assertRaises(freigabe.FreigabeFehler):
                 freigabe.notizen("v1.0.0")
-        datei, schluss = text.split("\n\n---\n\n")
+        datei, schluss = text.split(f"\n\n{fassung.TRENNER}\n\n")
         self.assertEqual(datei, BEISPIEL.rstrip("\n"))
+        # Das Programm liest daraus, was neu ist -- ohne die Anleitung.
+        self.assertEqual(fassung.neu_der_freigabe(text), fassung.neu_lesen(BEISPIEL))
         zeilen = schluss.splitlines()
         self.assertEqual(len(zeilen), len(fassung.SPRACHEN))
         for zeile, sprache in zip(zeilen, fassung.SPRACHEN):

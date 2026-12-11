@@ -7,6 +7,36 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-11 · Updates: das Programm liest, was eine neue Fassung bringt
+
+Gefunden beim ersten Update gegen GitHub selbst (Eintrag «Fassung 1.1»
+darunter).
+
+- **Vorher:** Der Text einer Freigabe auf GitHub ist «Was ist neu», darunter
+  nach einer Linie «---», wie man installiert (`werkzeug/freigabe.py`).
+  Das Programm las den ganzen Text mit der strengen Prüfung von
+  `fassungen/<Nummer>.md`, scheiterte an der Linie und zeigte unter
+  «Updates» zu einer neuen Fassung keinen Satz. Holen ging trotzdem; was
+  neu ist, sah man erst nach dem Neustart.
+- **Jetzt** steht die Form dieses Textes an einer Stelle, in
+  `opencivil/fassung.py`: `freigabetext` setzt ihn zusammen, für den
+  Ablauf «Freigabe», und `neu_der_freigabe` liest, was über der Linie
+  steht, für das Programm. Der Text auf GitHub bleibt Zeichen für Zeichen
+  gleich.
+- **Beispiel:** 1.0 fragt GitHub und findet 1.1. Vorher stand «Fassung 1.1
+  ist da» ohne einen Satz; ein Programm mit dieser Änderung liest aus
+  demselben Text die 15 Sätze von `fassungen/1.1.md`.
+- **Warum kein Test es fand:** Das nachgebaute GitHub der Tests gab als
+  Text nur «Was ist neu», ohne die Anleitung. Jetzt gibt es den Text in
+  der echten Form (`FREIGABETEXT`), und zwei Tests der Updates schlagen
+  mit dem alten Lesen an.
+- **Was bleibt:** Die Programme 1.0 und 1.1 lesen weiter den ganzen Text
+  und zeigen auch zu späteren Fassungen keinen Satz, erst ein Programm mit
+  dieser Änderung. Den Text auf GitHub so zu schreiben, dass auch sie ihn
+  lesen, ginge nur ohne die Anleitung darunter.
+
+---
+
 ## 2026-12-11 · Durchstanzen: die Grenze zweier Dicken genau
 
 Vom Benutzer gewählt am 2026-12-11, nach Fassung 1.1 – der Punkt, der beim
@@ -33,6 +63,33 @@ Eintrag darunter offen blieb.
 - **Der Bericht des Prüfprojekts** bleibt gleich. Der Schnitt durch
   verschiedene Dicken (`weg.py`) sucht seine Grenzen weiter auf 0.1 mm
   genau (`GENAUIGKEIT`).
+
+---
+
+## 2026-12-11 · Fassung 1.1
+
+Vom Benutzer freigegeben am 2026-12-11, nach «Fassung freigeben» in
+[[Arbeitsweise]]: der Umbau vom 2026-12-10 mit seinen Fehlerkorrekturen
+und das Durchstanzen genau am Rand und hinter Aussparungen.
+
+- **«Was ist neu»** in vier Sprachen, `fassungen/1.1.md`, je 15 Sätze.
+  Die Datenfassung bleibt 1.
+- **Der Ablauf «Freigabe»** war im ersten Lauf grün, auf allen vier
+  Rechnern von GitHub, in knapp 20 Minuten: auf der Freigabe liegen die
+  vier Pakete, das Programm als Zip für Updates (6.9 MB) und `SHA256SUMS`.
+- **Die Seite im Netz** steht auf 1.1, der Zweig `freigabe` auf `v1.1.0`.
+- **Das erste Update gegen GitHub selbst**, mit Erlaubnis des Benutzers
+  vom 2026-12-11: ein Linux-Paket 1.0, aus der Marke `v1.0.0` gebaut, in
+  einem leeren Benutzerordner auf Port 8082.
+  - «Jetzt prüfen» fand 1.1.
+  - Holen lud das Zip und die Prüfsummen; alle 1595 Dateien sind gleich
+    wie in `v1.1.0`.
+  - Nach dem Neustart lief 1.1 und rechnete das Beispiel.
+  - Zurückgewählt lief wieder 1.0 und bot 1.1 nicht nochmals an.
+  - Die echten Ordner des Benutzers blieben unberührt.
+  - Gefunden dabei: vor dem Holen zeigte das Programm nicht, was 1.1 neu
+    bringt, siehe «Updates: das Programm liest, was eine neue Fassung
+    bringt».
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8b57bf94ccfc
+erzeugt: e0aaedfb268b
 art: modul
 tags: [modul]
 ---
@@ -21,8 +21,9 @@ GitHub sieht dabei die IP-Adresse des Rechners.
 Eine Freigabe zaehlt nur mit einer Marke wie `v1.2.0`
 ([[opencivil.fassung#aus_marke|opencivil.fassung.aus_marke]]), nicht als Entwurf und nicht als
 Vorabfassung, und nur, wenn sie das Zip und seine Pruefsummen hat. Was sie
-neu bringt, gilt nur in der strengen Form von `fassungen/<Nummer>.md`
-([[opencivil.fassung#neu_lesen|opencivil.fassung.neu_lesen]]). Woher eine Datei kommt, sagt nicht
+neu bringt, gilt nur in der strengen Form von `fassungen/<Nummer>.md`,
+über der Anleitung im Text der Freigabe
+([[opencivil.fassung#neu_der_freigabe|opencivil.fassung.neu_der_freigabe]]). Woher eine Datei kommt, sagt nicht
 die Antwort von GitHub, sondern die [[opencivil.programm.freigaben#Quelle|Quelle]]; eine Umleitung fuehrt
 nie weg von https ([[opencivil.programm.freigaben#_Umleitung|_Umleitung]]), und was groesser ist als erwartet,
 bricht ab.

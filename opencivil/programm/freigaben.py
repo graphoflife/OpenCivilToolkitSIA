@@ -12,8 +12,9 @@ WAS GITHUB SAGT, SIND DATEN:
 Eine Freigabe zaehlt nur mit einer Marke wie ``v1.2.0``
 (:func:`opencivil.fassung.aus_marke`), nicht als Entwurf und nicht als
 Vorabfassung, und nur, wenn sie das Zip und seine Pruefsummen hat. Was sie
-neu bringt, gilt nur in der strengen Form von ``fassungen/<Nummer>.md``
-(:func:`opencivil.fassung.neu_lesen`). Woher eine Datei kommt, sagt nicht
+neu bringt, gilt nur in der strengen Form von ``fassungen/<Nummer>.md``,
+über der Anleitung im Text der Freigabe
+(:func:`opencivil.fassung.neu_der_freigabe`). Woher eine Datei kommt, sagt nicht
 die Antwort von GitHub, sondern die :class:`Quelle`; eine Umleitung fuehrt
 nie weg von https (:class:`_Umleitung`), und was groesser ist als erwartet,
 bricht ab.
@@ -127,7 +128,7 @@ def _freigabe(eintrag: Any) -> Optional[Freigabe]:
         return None
     text = eintrag.get("body")
     try:
-        neu = fassung.neu_lesen(text)["de"] if isinstance(text, str) else ()
+        neu = fassung.neu_der_freigabe(text)["de"] if isinstance(text, str) else ()
     except ValueError:
         neu = ()
     return Freigabe(nummer, marke, neu)
