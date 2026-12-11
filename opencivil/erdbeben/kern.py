@@ -72,7 +72,7 @@ def teile(punkte: Sequence[Sequence[geo.Punkt]], namen: Sequence[str],
           gewicht: Callable[[int], float]) -> Tuple[Kernteil, ...]:
     """
     Die zusammenhaengenden Teile einer gueltigen Zeichnung
-    (:class:`~opencivil.querschnitt.analyse.Zeichnung`): ``eltern`` sagt je
+    (:class:`~opencivil.querschnitt.zeichnung.Zeichnung`): ``eltern`` sagt je
     Polygon, in welchem es liegt, ``gewicht`` zaehlt es wie dort -- +1 mit
     Material, -1 fuer eine Aussparung darin, 0 fuer Material in Material.
     """

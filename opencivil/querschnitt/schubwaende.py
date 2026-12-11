@@ -83,7 +83,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, replace
-from typing import Dict, List, Optional, Sequence, Tuple
+from typing import Dict, Generic, List, Optional, Sequence, Tuple, TypeVar
 
 from opencivil.core import ebene
 from opencivil.core.ebene import Punkt
@@ -117,25 +117,18 @@ class WandFehler(ValueError):
 
 
 @dataclass(frozen=True)
-class Wand:
-    """Eine Schubwand: Achse, Dicke, Buegel und die Festigkeiten dazu."""
+class Wandachse:
+    """
+    Wo eine Schubwand liegt: ihr Name und ihre Achse, in m. Mehr braucht die
+    Suche nach den Zellen nicht (:func:`zellen`) -- die Zeichnung sucht sie
+    ohne Festigkeiten (:class:`~opencivil.querschnitt.zeichnung.Zeichnung`).
+    Bis 2026-12-11 baute sie dafuer Waende mit f_yd, f_cd und k_c gleich
+    null.
+    """
 
     name: str
     von: Punkt
     bis: Punkt
-    b_w: float
-    """Dicke in m."""
-
-    a_sw_s: float
-    """Buegelquerschnitt je Laenge in Laengsrichtung, ``n · π⌀²/4 / s``, in m²/m."""
-
-    f_yd: float
-    """Fliessgrenze der Buegel in Pa, im Wertesatz der Rechenwahl."""
-
-    f_cd: float
-    """Druckfestigkeit des Betons der Wand in Pa."""
-
-    k_c: float
 
     @property
     def laenge(self) -> float:
@@ -149,6 +142,29 @@ class Wand:
     @property
     def mitte(self) -> Punkt:
         return ((self.von[0] + self.bis[0]) / 2.0, (self.von[1] + self.bis[1]) / 2.0)
+
+
+#: Eine Wandachse oder eine ganze Wand: die Zellen kommen mit dem zurueck, was man gibt.
+A = TypeVar("A", bound=Wandachse)
+
+
+@dataclass(frozen=True)
+class Wand(Wandachse):
+    """Eine Schubwand: Achse, Dicke, Buegel und die Festigkeiten dazu."""
+
+    b_w: float
+    """Dicke in m."""
+
+    a_sw_s: float
+    """Buegelquerschnitt je Laenge in Laengsrichtung, ``n · π⌀²/4 / s``, in m²/m."""
+
+    f_yd: float
+    """Fliessgrenze der Buegel in Pa, im Wertesatz der Rechenwahl."""
+
+    f_cd: float
+    """Druckfestigkeit des Betons der Wand in Pa."""
+
+    k_c: float
 
     @property
     def steifigkeit(self) -> float:
@@ -172,10 +188,10 @@ class Zelle:
 
 
 @dataclass(frozen=True)
-class Zellenmodell:
+class Zellenmodell(Generic[A]):
     """Die Waende als Graph: jede einzeln, von Knoten zu Knoten, und die Zellen, die sie bilden."""
 
-    waende: Tuple[Wand, ...]
+    waende: Tuple[A, ...]
     """Die Schubwaende, wie der Nachweis sie sieht (:func:`einzeln`)."""
 
     zellen: Tuple[Zelle, ...]
@@ -205,7 +221,7 @@ def _kreuzung(a1: Punkt, a2: Punkt, b1: Punkt, b2: Punkt) -> Optional[Tuple[floa
     return None
 
 
-def einzeln(gezeichnet: Sequence[Wand]) -> List[Wand]:
+def einzeln(gezeichnet: Sequence[A]) -> List[A]:
     """
     Jede Schubwand fuer sich (Benutzer, 2026-11-18): eine gezeichnete Wand,
     auf der eine andere endet oder die eine andere kreuzt, zerfaellt dort in
@@ -228,7 +244,7 @@ def einzeln(gezeichnet: Sequence[Wand]) -> List[Wand]:
                 if k is not None:
                     teilungen[i].append(k[0])
                     teilungen[j].append(k[1])
-    waende: List[Wand] = []
+    waende: List[A] = []
     for i, w in enumerate(gezeichnet):
         ts = sorted(set(round(t, 12) for t in teilungen[i]))
         punkte = [w.bis if t == 1.0 else (w.von[0] + t * (w.bis[0] - w.von[0]),
@@ -240,7 +256,7 @@ def einzeln(gezeichnet: Sequence[Wand]) -> List[Wand]:
     return waende
 
 
-def zellen(gezeichnet: Sequence[Wand]) -> Zellenmodell:
+def zellen(gezeichnet: Sequence[A]) -> Zellenmodell[A]:
     """
     Die Schubwaende einzeln (:func:`einzeln`) als ebener Graph, und die
     Zellen darin.

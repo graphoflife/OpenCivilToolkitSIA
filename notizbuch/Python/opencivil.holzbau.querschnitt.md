@@ -1,5 +1,5 @@
 ---
-erzeugt: a0ddc4eee297
+erzeugt: 1d309a5d8686
 art: modul
 tags: [modul]
 ---
@@ -90,7 +90,8 @@ Die Polygone eines Holzquerschnitts, je mit ihrem Gewicht – +1 mit Holz,
 def aus(cls, zeichnung) -> 'Holzquerschnitt'
 ```
 
-Aus der Zeichnung einer Analyse ([[opencivil.querschnitt.analyse#Zeichnung|Zeichnung]]).
+Aus der Zeichnung einer Analyse
+([[opencivil.querschnitt.zeichnung#Zeichnung|Zeichnung]]).
 
 #### Holzquerschnitt.ausdehnung
 

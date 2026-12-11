@@ -1,5 +1,5 @@
 ---
-erzeugt: 42052dd32174
+erzeugt: 33cbb967a463
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -340,6 +340,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.querschnitt.werkstoffe]] – die Baustoffe eines Querschnitts als Werkstoffe der Interaktion.
     - [[opencivil.querschnitt.werkstoffgesetz]] – Spannungs-Dehnungs-Beziehungen.
     - [[opencivil.querschnitt.widerstandsflaeche]] – die Flaeche aller Bruchzustaende, geschnitten.
+    - [[opencivil.querschnitt.zeichnung]] – die Zeichnung einer Querschnittsanalyse, geprueft.
     - [[opencivil.querschnitt.zugseite]] – welche Seite ein Moment zieht.
 - [[opencivil.spannungsanalyse]] – den Querschnitt ansehen, ohne ihn nachzuweisen.
     - [[opencivil.spannungsanalyse.analysen]] – die Analysen eines Projekts.

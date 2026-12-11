@@ -1246,6 +1246,21 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     fast gleichen Zeilen.
   - Geprüft: dieselben 12 Reihen mit denselben 1150 Profilen, Mass für
     Mass.
+- **6.4 Die geprüfte Zeichnung der Querschnittsanalyse hat ihre eigene
+  Datei** (2026-12-11).
+  - `querschnitt/analyse.py` hatte drei Aufgaben: die Werkstoffe (seit 1.1
+    in `querschnitt/werkstoffe.py`), die Prüfung der Zeichnung und das
+    Bauteil mit seinen Herleitungen. Das Zeichenfenster brauchte nur die
+    Prüfung, holte sie aber aus der Datei des Bauteils.
+  - Jetzt stehen `Zeichnung` und `Meldung` in `querschnitt/zeichnung.py`;
+    `analyse.py` hat noch 720 statt 938 Zeilen.
+  - Die Zeichnung suchte die Zellen der Schubwände mit Wänden, deren
+    Festigkeiten null waren, weil die Suche ganze Wände verlangte. Jetzt
+    sucht sie auf blossen Achsen (`Wandachse`, Name und Achse); eine Wand
+    ist eine Achse mit Dicke, Bügeln und Festigkeiten, und die Suche gibt
+    zurück, was sie bekommt.
+  - Geprüft: die Zeichnungen aller 28 Querschnittsanalysen der Beispiele,
+    5 davon mit Zellen, sind vorher und nachher gleich.
 
 ---
 

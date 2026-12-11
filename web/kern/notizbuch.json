@@ -12852,13 +12852,6 @@
         "Wandangabe",
         "Wandangabe.laenge",
         "Wandangabe.a_sw_s",
-        "Meldung",
-        "Zeichnung",
-        "Zeichnung.gueltig",
-        "Zeichnung.gewicht",
-        "Zeichnung.innerstes",
-        "Zeichnung._linie",
-        "Zeichnung._zellen",
         "Herleitungsteil",
         "Herleitungsteil.rechne",
         "Querschnittsanalyse",
@@ -13306,10 +13299,11 @@
       "kurz": "Querkraft und Torsion auf Schubwaende verteilt.",
       "stichworte": [
         "WandFehler",
+        "Wandachse",
+        "Wandachse.laenge",
+        "Wandachse.richtung",
+        "Wandachse.mitte",
         "Wand",
-        "Wand.laenge",
-        "Wand.richtung",
-        "Wand.mitte",
         "Wand.steifigkeit",
         "Zelle",
         "Zellenmodell",
@@ -13564,6 +13558,21 @@
         "_flaechenstufen",
         "_bei_n_gelesen",
         "_schnittstellen"
+      ]
+    },
+    {
+      "name": "opencivil.querschnitt.zeichnung",
+      "pfad": "Python/opencivil.querschnitt.zeichnung.md",
+      "art": "modul",
+      "kurz": "die Zeichnung einer Querschnittsanalyse, geprueft.",
+      "stichworte": [
+        "Meldung",
+        "Zeichnung",
+        "Zeichnung.gueltig",
+        "Zeichnung.gewicht",
+        "Zeichnung.innerstes",
+        "Zeichnung._linie",
+        "Zeichnung._zellen"
       ]
     },
     {

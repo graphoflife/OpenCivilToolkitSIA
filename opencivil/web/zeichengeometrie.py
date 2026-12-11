@@ -36,7 +36,6 @@ from opencivil.projekt.qa_elemente import SchubwandEintrag, StabEintrag, Stablin
 from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.stahlprofile import lage as profillage
 from opencivil.querschnitt.abtrennen import aus_schnitt
-from opencivil.querschnitt.analyse import Zeichnung
 from opencivil.querschnitt.bauweise import BEWEHRT, OHNE_MATERIAL, Mischung, bauweise
 from opencivil.querschnitt.profilblech import rippenskizze
 from opencivil.querschnitt.geometrie import (
@@ -46,6 +45,7 @@ from opencivil.querschnitt.geometrie import (
 from opencivil.querschnitt.spannglieder import (
     Spannglied, Spannglieder, aus_glied, geneigt, grenzen_verletzt, lotrecht, was_fehlt,
 )
+from opencivil.querschnitt.zeichnung import Zeichnung
 from opencivil.stahlbau import stabilitaet
 
 
@@ -53,7 +53,7 @@ def geometrie(eintrag, projekt) -> dict:
     """
     Die Zeichnung einer Querschnittsanalyse, wie der Kern sie sieht -- in mm.
 
-    Geprueft von :class:`~opencivil.querschnitt.analyse.Zeichnung`, denselben
+    Geprueft von :class:`~opencivil.querschnitt.zeichnung.Zeichnung`, denselben
     Pruefungen, die das Bauteil vor dem Rechnen macht; hier aber alle
     Meldungen auf einmal statt nur der ersten. Die Wahl der Materialien kommt
     dazu, nach derselben Regel wie beim Bauen (:func:`materialgrund`) -- das

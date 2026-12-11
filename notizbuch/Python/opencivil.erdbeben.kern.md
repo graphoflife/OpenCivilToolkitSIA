@@ -1,5 +1,5 @@
 ---
-erzeugt: d5d4d93ec81b
+erzeugt: 78cc9f55a429
 art: modul
 tags: [modul]
 ---
@@ -58,7 +58,7 @@ def teile(punkte: Sequence[Sequence[geo.Punkt]], namen: Sequence[str], eltern: S
 ```
 
 Die zusammenhaengenden Teile einer gueltigen Zeichnung
-([[opencivil.querschnitt.analyse#Zeichnung|Zeichnung]]): `eltern` sagt je
+([[opencivil.querschnitt.zeichnung#Zeichnung|Zeichnung]]): `eltern` sagt je
 Polygon, in welchem es liegt, `gewicht` zaehlt es wie dort – +1 mit
 Material, -1 fuer eine Aussparung darin, 0 fuer Material in Material.
 

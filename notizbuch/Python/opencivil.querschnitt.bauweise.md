@@ -1,5 +1,5 @@
 ---
-erzeugt: 89249b3fe03b
+erzeugt: 94d07e87c83a
 art: modul
 tags: [modul]
 ---
@@ -31,7 +31,7 @@ Materialien beim Namen.
 Holz mit einem anderen Baustoff ist keine davon, ebenso Spannstahl neben
 Baustahl. Ohne Material hat ein Querschnitt keine Bauweise: es gibt nichts,
 was traegt, und das sagt schon die Zeichnung
-([[opencivil.querschnitt.analyse#Zeichnung|Zeichnung]]).
+([[opencivil.querschnitt.zeichnung#Zeichnung|Zeichnung]]).
 
 Welche Arten eine Flaeche nehmen darf, steht an ihrem Feld
 ([[opencivil.projekt.materialfelder#materialfeld|materialfeld]]), nicht hier; worin
@@ -94,7 +94,7 @@ nicht.»
 
 ## Konstanten
 
-- `BEWEHRT = Baustoffart.BETON` – Worin Bewehrung liegt – Stab, Stablinie, Schubwand und Spannglied: nur im Beton, nicht in Holz und nicht in Baustahl (Benutzer, 2026-11-25). Die Zeichnung prueft es ([[opencivil.querschnitt.analyse#Zeichnung|Zeichnung]]), und eine Vorlage aus anderem kommt ohne Bewehrung.
+- `BEWEHRT = Baustoffart.BETON` – Worin Bewehrung liegt – Stab, Stablinie, Schubwand und Spannglied: nur im Beton, nicht in Holz und nicht in Baustahl (Benutzer, 2026-11-25). Die Zeichnung prueft es ([[opencivil.querschnitt.zeichnung#Zeichnung|Zeichnung]]), und eine Vorlage aus anderem kommt ohne Bewehrung.
 - `OHNE_MATERIAL = 'Noch nichts mit Material gezeichnet.'` – Was ein Querschnitt ohne Baustoff dort sagt, wo seine Nachweise und Analysen stuenden: ohne Material keine Bauweise, und nach ihr richten sie sich ([[opencivil.web.zeichengeometrie#geometrie|geometrie]]).
 - `BLECHVERBUND = frozenset({Baustoffart.PROFILBLECH, Baustoffart.BETON, Baustoffart.BE…` – Woraus eine Blechverbunddecke sein darf – Beton muss dabei sein.
 

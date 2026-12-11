@@ -13,7 +13,7 @@ R_mat,d ist der Widerstand des Querschnitts nach SIA 262, gleichmässig
 gestaucht oder gedehnt -- der Bruchzustand derselben Interaktion, mit der
 die Querschnittsanalyse rechnet
 (:meth:`~opencivil.querschnitt.interaktion.Querschnitt.reine_normalkraft`),
-mit denselben Werkstoffen (:func:`~opencivil.querschnitt.analyse.werkstoff`).
+mit denselben Werkstoffen (:func:`~opencivil.querschnitt.werkstoffe.werkstoff`).
 Ganz gedrückt endet der Beton dort bei −ε_c1d, und der Stahl mit ihm.
 
 DER QUERSCHNITT (:func:`querschnitt`):

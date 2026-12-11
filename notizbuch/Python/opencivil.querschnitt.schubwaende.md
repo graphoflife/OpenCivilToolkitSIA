@@ -1,5 +1,5 @@
 ---
-erzeugt: 822d2801958d
+erzeugt: f6a10b71f1ac
 art: modul
 tags: [modul]
 ---
@@ -107,44 +107,58 @@ class WandFehler(ValueError)
 
 Eine Last, die die Waende nicht aufnehmen koennen – mit dem Grund.
 
-### Wand
+### Wandachse
 
 ```python
 @dataclass(frozen=True)
-class Wand
+class Wandachse
 ```
 
-Eine Schubwand: Achse, Dicke, Buegel und die Festigkeiten dazu.
+Wo eine Schubwand liegt: ihr Name und ihre Achse, in m. Mehr braucht die
+Suche nach den Zellen nicht ([[opencivil.querschnitt.schubwaende#zellen|zellen]]) – die Zeichnung sucht sie
+ohne Festigkeiten ([[opencivil.querschnitt.zeichnung#Zeichnung|Zeichnung]]).
+Bis 2026-12-11 baute sie dafuer Waende mit f_yd, f_cd und k_c gleich
+null.
 
 - `name: str`
 - `von: Punkt`
 - `bis: Punkt`
-- `b_w: float` – Dicke in m.
-- `a_sw_s: float` – Buegelquerschnitt je Laenge in Laengsrichtung, `n · π⌀²/4 / s`, in m²/m.
-- `f_yd: float` – Fliessgrenze der Buegel in Pa, im Wertesatz der Rechenwahl.
-- `f_cd: float` – Druckfestigkeit des Betons der Wand in Pa.
-- `k_c: float`
 
-#### Wand.laenge
+#### Wandachse.laenge
 
 ```python
 @property
 def laenge(self) -> float
 ```
 
-#### Wand.richtung
+#### Wandachse.richtung
 
 ```python
 @property
 def richtung(self) -> Punkt
 ```
 
-#### Wand.mitte
+#### Wandachse.mitte
 
 ```python
 @property
 def mitte(self) -> Punkt
 ```
+
+### Wand
+
+```python
+@dataclass(frozen=True)
+class Wand(Wandachse)
+```
+
+Eine Schubwand: Achse, Dicke, Buegel und die Festigkeiten dazu.
+
+- `b_w: float` – Dicke in m.
+- `a_sw_s: float` – Buegelquerschnitt je Laenge in Laengsrichtung, `n · π⌀²/4 / s`, in m²/m.
+- `f_yd: float` – Fliessgrenze der Buegel in Pa, im Wertesatz der Rechenwahl.
+- `f_cd: float` – Druckfestigkeit des Betons der Wand in Pa.
+- `k_c: float`
 
 #### Wand.steifigkeit
 
@@ -169,12 +183,12 @@ Eine geschlossene Flaeche, umrandet von Waenden.
 
 ```python
 @dataclass(frozen=True)
-class Zellenmodell
+class Zellenmodell(Generic[A])
 ```
 
 Die Waende als Graph: jede einzeln, von Knoten zu Knoten, und die Zellen, die sie bilden.
 
-- `waende: Tuple[Wand, ...]` – Die Schubwaende, wie der Nachweis sie sieht ([[opencivil.querschnitt.schubwaende#einzeln|einzeln]]).
+- `waende: Tuple[A, ...]` – Die Schubwaende, wie der Nachweis sie sieht ([[opencivil.querschnitt.schubwaende#einzeln|einzeln]]).
 - `zellen: Tuple[Zelle, ...]`
 
 ### _auf_strecke
@@ -197,7 +211,7 @@ beiden ([[opencivil.core.ebene#kreuzung|ebene.kreuzung]]).
 ### einzeln
 
 ```python
-def einzeln(gezeichnet: Sequence[Wand]) -> List[Wand]
+def einzeln(gezeichnet: Sequence[A]) -> List[A]
 ```
 
 Jede Schubwand fuer sich (Benutzer, 2026-11-18): eine gezeichnete Wand,
@@ -210,7 +224,7 @@ Anfang: «Wand 1.1», «Wand 1.2». Eine Wand ohne Knoten behaelt ihren Namen.
 ### zellen
 
 ```python
-def zellen(gezeichnet: Sequence[Wand]) -> Zellenmodell
+def zellen(gezeichnet: Sequence[A]) -> Zellenmodell[A]
 ```
 
 Die Schubwaende einzeln ([[opencivil.querschnitt.schubwaende#einzeln|einzeln]]) als ebener Graph, und die
@@ -389,6 +403,7 @@ die Mitten nicht im Schwerpunkt, gibt das auch Momente:
 - `REFERENZ_TORSION = 'SIA 262:2025, 4.3.5.2, (55); 4.3.5.5; 4.3.3.4.3, (45); 4.3.3.4.6, (4…` – Querkraft und Torsion zusammen: die Zelle, kombiniert nach 4.3.5.5, und je Wand das Fachwerk.
 - `REFERENZ_LAENGSZUG = 'SIA 262:2025, 4.3.3.4.11, (51); 4.3.5.4'` – Wo die Laengszugkraft aus dem Druckfeld steht.
 - `KNOTEN_TOLERANZ = 1e-06` – Wann zwei Punkte im Graphen der Wandachsen derselbe Knoten sind, in Metern. Gezeichnet wird auf Millimeter; ein Tausendstel davon fasst alles Rundungsrauschen und trennt alles, was jemand absichtlich auseinanderlegt.
+- `A = TypeVar('A', bound=Wandachse)` – Eine Wandachse oder eine ganze Wand: die Zellen kommen mit dem zurueck, was man gibt.
 
 ## Braucht
 
@@ -400,3 +415,4 @@ die Mitten nicht im Schwerpunkt, gibt das auch Momente:
 - [[opencivil.nachweis.qa_kennzahlen]]
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.querschnitt.analyse]]
+- [[opencivil.querschnitt.zeichnung]]

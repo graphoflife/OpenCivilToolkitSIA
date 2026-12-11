@@ -1,5 +1,5 @@
 ---
-erzeugt: b41792b10395
+erzeugt: 652a7809f265
 art: modul
 tags: [modul]
 ---
@@ -19,15 +19,14 @@ das Bauteil und lesen daraus die Geometrie; seine Zahlen beziehen sie ueber
 das Rechenwerk, damit jede rueckverfolgbar bleibt.
 
 
-## DIE ZEICHNUNG WIRD HIER GEPRUEFT
+## GERECHNET WIRD NUR, WAS STIMMT
 
-Kreuzt sich ein Polygon, ueberlappen sich zwei, liegt ein Stab nicht ganz im
-Beton oder eine Wand ausserhalb – dann entsteht kein Bauteil, sondern ein
+Stimmt die Zeichnung nicht ([[opencivil.querschnitt.zeichnung#Zeichnung|Zeichnung]]),
+entsteht kein Bauteil, sondern ein
 [[opencivil.querschnitt.geometrie#GeometrieFehler|GeometrieFehler]] mit dem Element,
 das nicht stimmt. Ebenso, wenn die Baustoffe zusammen keine Bauweise sind
 ([[opencivil.querschnitt.bauweise|bauweise]]): ein Polygon ist aus Beton,
-Baustahl oder Holz, Bewehrung liegt nur im Beton. Erst hier und nicht beim Oeffnen der Datei: eine Analyse
-mit einem verunglueckten Polygon soll sich oeffnen und korrigieren lassen.
+Baustahl oder Holz, Bewehrung liegt nur im Beton.
 
 
 ## KOORDINATEN UND EINHEITEN
@@ -168,87 +167,6 @@ def a_sw_s(self) -> float
 ```
 
 Buegelquerschnitt je Laenge, in mm²/mm ([[opencivil.querschnitt.geometrie#buegelgehalt|buegelgehalt]]).
-
-### Meldung
-
-```python
-@dataclass(frozen=True)
-class Meldung
-```
-
-Was an der Zeichnung nicht stimmt, und welche Elemente es betrifft. Der
-Text nennt sie beim Namen, `elemente` traegt ihre Kennungen.
-
-- `text: str`
-- `elemente: Tuple[str, ...]`
-- `fehler: bool = True` – Ob etwas nicht stimmt – sonst fehlt nur etwas, und die Zeichnung ist unfertig: «Es gibt kein Polygon mit Material» bei Bewehrung allein.
-
-### Zeichnung
-
-```python
-class Zeichnung
-```
-
-Die Zeichnung einer Analyse, geprueft – in mm und ohne Rechenwerk.
-
-Sammelt jede Meldung, statt bei der ersten abzubrechen: das Zeichenfenster
-zeigt sie alle auf einmal, jede an ihrem Element. Das Bauteil
-([[opencivil.querschnitt.analyse#Querschnittsanalyse|Querschnittsanalyse]]) baut darauf und bricht bei der ersten ab –
-gerechnet wird nur, was ganz stimmt. Dieselben Pruefungen an einer Stelle.
-
-Jedes Element ist ein Woerterbuch mit `name` und `kennung`, wie sie
-[[opencivil.projekt.qa_elemente#elemente|elemente]] vergibt – benannt wird hier
-nichts. `polygone` tragen `punkte`, `traegt` (ohne Material ist
-es eine Aussparung), `beton`: ob Bewehrung in ihm liegen darf
-([[opencivil.querschnitt.bauweise#Konstanten|BEWEHRT]]), und `profil`: beim
-Umriss eines Stahlprofils seine Lage, sonst `None` – ein Polygon mit
-Material darin ersetzte seinen Stahl und ist ein Fehler, im Loch eines
-Rohrs dagegen fuellt es das Rohr. `staebe` `lage`
-und `durchmesser`, `linien` und `waende` die Felder der
-Beschreibung, `spannglieder` wie die Staebe, mit dem Durchmesser ihrer
-Flaeche.
-
-#### Zeichnung.gueltig
-
-```python
-@property
-def gueltig(self) -> bool
-```
-
-#### Zeichnung.gewicht
-
-```python
-def gewicht(self, i: int) -> float
-```
-
-+1 fuer ein Polygon mit Material, -1 fuer eine Aussparung darin, sonst 0.
-
-#### Zeichnung.innerstes
-
-```python
-def innerstes(self, p: Punkt) -> Optional[int]
-```
-
-#### Zeichnung._linie
-
-```python
-def _linie(self, l: Mapping) -> Optional[geo.Stablinie]
-```
-
-Die aufgeloeste Linie – auch wenn ein Stab danebenliegt, fuer die Zeichnung.
-
-#### Zeichnung._zellen
-
-```python
-def _zellen(self, waende: Sequence[Mapping]) -> List[Tuple[List[Punkt], float]]
-```
-
-Die geschlossenen Flaechen der Wandachsen, als Umriss und Flaeche, in mm.
-
-Gesucht wird in Metern, wie im Nachweis: die Toleranz, ab der zwei
-Wandenden ein Knoten sind, ist eine Laenge. In Millimetern gesucht,
-hiesse sie hier etwas anderes als dort – und das Fenster zeigte eine
-Zelle nicht, mit der gerechnet wird.
 
 ### Herleitungsteil
 
@@ -521,6 +439,7 @@ Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 - [[opencivil.querschnitt.torsion]]
 - [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.querschnitt.werkstoffgesetz]]
+- [[opencivil.querschnitt.zeichnung]]
 - [[opencivil.querschnitt.zugseite]]
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.stahlprofile.lage]]
@@ -557,7 +476,6 @@ Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 - [[opencivil.spannungsanalyse.schnitt]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.verbund.querschnitt]]
-- [[opencivil.web.zeichengeometrie]]
 
 ## Formeln aus diesem Modul
 

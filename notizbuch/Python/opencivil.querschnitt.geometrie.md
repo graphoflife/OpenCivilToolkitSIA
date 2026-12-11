@@ -1,5 +1,5 @@
 ---
-erzeugt: 17152ae41de5
+erzeugt: a23ed9b41c02
 art: modul
 tags: [modul]
 ---
@@ -64,7 +64,7 @@ class GeometrieFehler(ValueError)
 Eine Zeichnung, aus der sich nichts rechnen laesst – mit dem Grund und
 den Elementen, die er betrifft. Das Zeichenfenster faerbt sie ein.
 `falsch`, wenn sie sich widerspricht; sonst fehlt ihr nur etwas, etwa
-ein Polygon mit Material ([[opencivil.querschnitt.analyse#Meldung|fehler]]).
+ein Polygon mit Material ([[opencivil.querschnitt.zeichnung#Meldung|fehler]]).
 
 ### Flaechenwerte
 
@@ -601,6 +601,7 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 - [[opencivil.querschnitt.randzone]]
 - [[opencivil.querschnitt.torsion]]
 - [[opencivil.querschnitt.vorlagen]]
+- [[opencivil.querschnitt.zeichnung]]
 - [[opencivil.stahlbau.querschnitt]]
 - [[opencivil.stahlbau.schub]]
 - [[opencivil.stahlbau.stabilitaet]]

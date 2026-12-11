@@ -1,5 +1,5 @@
 ---
-erzeugt: 576817a35c2e
+erzeugt: eec6b48eb3ef
 art: modul
 tags: [modul]
 ---
@@ -38,7 +38,7 @@ def geometrie(eintrag, projekt) -> dict
 
 Die Zeichnung einer Querschnittsanalyse, wie der Kern sie sieht – in mm.
 
-Geprueft von [[opencivil.querschnitt.analyse#Zeichnung|Zeichnung]], denselben
+Geprueft von [[opencivil.querschnitt.zeichnung#Zeichnung|Zeichnung]], denselben
 Pruefungen, die das Bauteil vor dem Rechnen macht; hier aber alle
 Meldungen auf einmal statt nur der ersten. Die Wahl der Materialien kommt
 dazu, nach derselben Regel wie beim Bauen ([[opencivil.projekt.aufbau.kern#materialgrund|materialgrund]]) – das
@@ -193,11 +193,11 @@ selbst nicht rechnet, sagt es in seinem Fenster.
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.querschnitt.abtrennen]]
-- [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.bauweise]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.querschnitt.spannglieder]]
+- [[opencivil.querschnitt.zeichnung]]
 - [[opencivil.stahlbau.stabilitaet]]
 - [[opencivil.stahlprofile.lage]]
 

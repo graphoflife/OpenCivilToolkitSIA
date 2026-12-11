@@ -22,7 +22,7 @@ DIE REGEL (Benutzer, 2026-11-25):
 Holz mit einem anderen Baustoff ist keine davon, ebenso Spannstahl neben
 Baustahl. Ohne Material hat ein Querschnitt keine Bauweise: es gibt nichts,
 was traegt, und das sagt schon die Zeichnung
-(:class:`~opencivil.querschnitt.analyse.Zeichnung`).
+(:class:`~opencivil.querschnitt.zeichnung.Zeichnung`).
 
 Welche Arten eine Flaeche nehmen darf, steht an ihrem Feld
 (:func:`~opencivil.projekt.materialfelder.materialfeld`), nicht hier; worin
@@ -40,7 +40,7 @@ from opencivil.material.basis import Baustoffart
 
 #: Worin Bewehrung liegt -- Stab, Stablinie, Schubwand und Spannglied: nur
 #: im Beton, nicht in Holz und nicht in Baustahl (Benutzer, 2026-11-25). Die
-#: Zeichnung prueft es (:class:`~opencivil.querschnitt.analyse.Zeichnung`),
+#: Zeichnung prueft es (:class:`~opencivil.querschnitt.zeichnung.Zeichnung`),
 #: und eine Vorlage aus anderem kommt ohne Bewehrung.
 BEWEHRT = Baustoffart.BETON
 

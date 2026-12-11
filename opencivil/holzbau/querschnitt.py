@@ -81,7 +81,10 @@ class Holzquerschnitt:
 
     @classmethod
     def aus(cls, zeichnung) -> "Holzquerschnitt":
-        """Aus der Zeichnung einer Analyse (:class:`~opencivil.querschnitt.analyse.Zeichnung`)."""
+        """
+        Aus der Zeichnung einer Analyse
+        (:class:`~opencivil.querschnitt.zeichnung.Zeichnung`).
+        """
         polygone = tuple((tuple(tuple(p) for p in punkte), zeichnung.gewicht(i))
                          for i, punkte in enumerate(zeichnung.punkte)
                          if zeichnung.gewicht(i) != 0.0)
