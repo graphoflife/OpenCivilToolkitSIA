@@ -207,13 +207,19 @@ class TestMaterialDesQuerschnitts(unittest.TestCase):
                     e.wert(f"balkensystem.r1.{q.kennung}.{MATERIAL_DES_QUERSCHNITTS}.EA").groesse.si,
                     e.wert("beton.b2.E_cm").groesse.si * A, delta=1e-3)
 
-    def test_eine_vorlage_bringt_keines(self):
-        p = traeger()
-        p.balkensysteme[0].linien[0].material = MATERIAL_DES_QUERSCHNITTS
-        meldungen = self.meldungen(p)
-        self.assertEqual(len(meldungen), 1)
-        self.assertIn("L1 nimmt das Material gemäss Querschnitt", meldungen[0])
-        self.assertIn("nach Vorlage", meldungen[0])
+    def test_eine_form_bringt_keines(self):
+        """Bis 2026-12-11 hiess ein Stahlprofil hier «von Hand»."""
+        for art in ("vorlage", "profil", "kennwerte"):
+            with self.subTest(art):
+                p = traeger()
+                s = p.balkensysteme[0]
+                s.querschnitte[0].art = art
+                s.querschnitte[0].kennwerte = {"A": 1000.0, "I": 10.0}
+                s.linien[0].material = MATERIAL_DES_QUERSCHNITTS
+                self.assertEqual(self.meldungen(p), [
+                    f"L1 nimmt das Material gemäss Querschnitt, aber «{s.querschnitte[0].name}» "
+                    f"bringt keines mit – das tut nur einer aus einer Platte oder "
+                    f"Querschnittsanalyse."])
 
     def test_zwei_betone_in_der_analyse(self):
         p, q = self.projekt("analyse")

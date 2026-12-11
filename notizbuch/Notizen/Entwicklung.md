@@ -1015,6 +1015,13 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Erdbeben (8 Geschosse, V und M je Richtung), die Verläufe eines
     Mikropfahls mit Querlast samt Grenzen, die Diagramme des Rahmens und
     die drei Schnitte von «Kolloquium 4 nach FEM».
+- **Ein Stahlprofil ist nicht «von Hand»** (2026-12-11, bei 5.7 gefunden).
+  Nimmt eine Linie das Material «gemäss Querschnitt», ihr Querschnitt
+  aber ist ein Stahlprofil, hiess es rot «L1 nimmt das Material gemäss
+  Querschnitt, aber «HEB 300» ist von Hand und bringt keines mit»: jede
+  Form ausser der Vorlage hiess so. Jetzt: «… aber «HEB 300» bringt keines
+  mit – das tut nur einer aus einer Platte oder Querschnittsanalyse.» Die
+  Quellen kommen aus `QUELLEN`.
 - **5.7 Worauf ein Querschnitt zeigt, sagt der Kern** (2026-12-11).
   - Ein Querschnitt eines Balkensystems kann aus einer Platte oder einer
     Querschnittsanalyse kommen. Woraus, in welchem Feld die Kennung steht,

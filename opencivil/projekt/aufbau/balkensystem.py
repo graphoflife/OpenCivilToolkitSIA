@@ -39,7 +39,7 @@ from opencivil.core.sprache import aufgezaehlt
 from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.staebe import (
-    MATERIAL_DES_QUERSCHNITTS, Querschnittsart, StabquerschnittBasis,
+    MATERIAL_DES_QUERSCHNITTS, QUELLEN, Querschnittsart, StabquerschnittBasis,
 )
 from opencivil.spannungsanalyse.modul import ModulAusAnalyse, ModulAusPlatte, Modulfrage
 from opencivil.stahlprofile import tabelle
@@ -435,10 +435,10 @@ def _material_des_querschnitts(q: StabquerschnittBasis,
     Teil sagt, warum.
     """
     if not q.art.aus_bauteil:
-        return None, Grund(f"«{q.name}» ist "
-                           f"{'nach Vorlage' if q.art is Querschnittsart.VORLAGE else 'von Hand'} und "
-                           f"bringt keines mit – das tut nur eine Platte oder Querschnittsanalyse.",
-                           falsch=True)
+        # Bis 2026-12-11 hiess hier jede Form ausser der Vorlage «von Hand», auch ein Stahlprofil.
+        quellen = aufgezaehlt([quelle.heisst for quelle in QUELLEN.values()], "oder")
+        return None, Grund(f"«{q.name}» bringt keines mit – das tut nur einer aus einer "
+                           f"{quellen}.", falsch=True)
     unfertig = aufbau.unfertige.get(q.bezug)
     if unfertig is not None:
         return None, Grund(_rechnet_nicht(q.art.quelle.heisst, unfertig))

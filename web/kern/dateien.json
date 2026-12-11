@@ -248,7 +248,7 @@
     "opencivil/projekt/__init__.py": "9b26be2ab5cd",
     "opencivil/projekt/aufbau/__init__.py": "4d519dca0283",
     "opencivil/projekt/aufbau/aus_system.py": "4a2d8f707672",
-    "opencivil/projekt/aufbau/balkensystem.py": "44c74424fe62",
+    "opencivil/projekt/aufbau/balkensystem.py": "1657d010da6d",
     "opencivil/projekt/aufbau/balkensystem3d.py": "fd20f9232f34",
     "opencivil/projekt/aufbau/boeschung.py": "47ffb076b8e5",
     "opencivil/projekt/aufbau/decke.py": "9262cdd81df8",
