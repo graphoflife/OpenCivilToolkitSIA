@@ -996,6 +996,25 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Fenster «Lastfälle» von Decke, Wand und Balkensystem (eben und im Raum)
     stimmen mit den Lasten überein, auch mit einer Last auf der ganzen
     Platte und einer Querlast.
+- **5.6 Den Verlauf von Querkraft und Moment im Erdbeben zeichnet der Kern
+  vor** (2026-12-11).
+  - Vorher bekam die Seite je Geschoss eine Querkraft und ein Moment und
+    baute die Kurven selbst: die Querkraft als Treppe, das Moment gerade
+    bis null am Dach, den Punkt am Fuss. Das ist Wissen über den Kragarm
+    und gehört in den Kern.
+  - Jetzt schickt der Kern je Richtung die Linienzüge
+    (`querkraftlinie`, `momentenlinie` in `erdbeben/kragarm.py`) mit
+    Zeichen, Einheit und Stellen, dazu den Wert unter jedem Geschoss für
+    die Beschriftung. Die Seite zeichnet sie nur noch; der Punkt sitzt
+    beim grössten Betrag, wie beim Pfahl.
+  - Die Fläche mit ihrer Kurve zeichneten Erdbeben, Pfahl, Balkensystem
+    und Deckenschnitt je selbst, und die Farbe je Grösse stand in zwei
+    Listen. Beides steht jetzt einmal (`verlaufskurve`, `verlaufsfarbe`,
+    `extrempunkt` in `achsen.js`).
+  - Für den Benutzer ändert sich nichts. Im Browser geprüft: der Turm im
+    Erdbeben (8 Geschosse, V und M je Richtung), die Verläufe eines
+    Mikropfahls mit Querlast samt Grenzen, die Diagramme des Rahmens und
+    die drei Schnitte von «Kolloquium 4 nach FEM».
 
 ---
 

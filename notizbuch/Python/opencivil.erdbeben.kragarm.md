@@ -1,5 +1,5 @@
 ---
-erzeugt: 62910682b7df
+erzeugt: ad7b72f38eec
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,9 @@ tags: [modul]
 Das ebene Modell des Ersatzkraftverfahrens ([[opencivil.erdbeben.ersatzkraft|.ersatzkraft]]) je
 Hauptrichtung: ein Kragarm, am Fuss eingespannt, die Kraefte waagrecht auf
 der Hoehe der Decken. Querkraft und Moment unter jedem Geschoss
-([[opencivil.erdbeben.kragarm#querkraefte|querkraefte]], [[opencivil.erdbeben.kragarm#momente|momente]]) und, Geschoss fuer Geschoss, die
+([[opencivil.erdbeben.kragarm#querkraefte|querkraefte]], [[opencivil.erdbeben.kragarm#momente|momente]]), ihr Verlauf ueber die Hoehe als
+Linienzug fuer das Bild ([[opencivil.erdbeben.kragarm#querkraftlinie|querkraftlinie]], [[opencivil.erdbeben.kragarm#momentenlinie|momentenlinie]];
+bis 2026-12-11 setzte die Seite ihn selbst zusammen) und, Geschoss fuer Geschoss, die
 Auslenkung des Dachs unter den Gewichten ([[opencivil.erdbeben.kragarm#beitraege|beitraege]]) – das u in
 T_1 = 2 sqrt(u) (SIA 261:2020, 16.5.2.3, (40)). Die Herleitung schreibt
 [[opencivil.erdbeben.ersatzkraft|.ersatzkraft]].
@@ -62,6 +64,24 @@ def momente(kraefte: Sequence[float], z: Sequence[float]) -> Tuple[float, ...]
 Je Geschoss, von unten, das Moment unter ihm, auf der Hoehe der Decke
 darunter: die Kraefte von dort bis oben, je mal ihr Abstand. Am Fuss ist
 es das Kippmoment M_0 – der Kragarm ist dort eingespannt.
+
+### querkraftlinie
+
+```python
+def querkraftlinie(kraefte: Sequence[float], z: Sequence[float]) -> Linienzug
+```
+
+Die Querkraft als Linienzug: im Geschoss gleich, an jeder Decke springt
+sie um deren Kraft, am Dach auf null. `z` sind die Hoehen der Decken.
+
+### momentenlinie
+
+```python
+def momentenlinie(kraefte: Sequence[float], z: Sequence[float]) -> Linienzug
+```
+
+Das Moment als Linienzug: gerade von Decke zu Decke – dazwischen greift
+keine Kraft an –, am Dach null. `z` sind die Hoehen der Decken.
 
 ### Geschossbeitrag
 

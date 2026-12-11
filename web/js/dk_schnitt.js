@@ -26,6 +26,7 @@
  * den Zeiger wird zwischen den dichten Proben nur gerade verbunden.
  */
 
+import { verlaufskurve } from './achsen.js';
 import { anschreiben, zeigerEinrichten } from './bs_diagramme.js';
 import { lagerSymbol } from './bs_symbole.js';
 import { zahlText } from './cad_ansicht.js';
@@ -162,11 +163,7 @@ export function schnittbild(s, groesse, { zeichen, einheit }) {
   for (const [[u0, u1], proben] of s.stuecke.map((st, i) => [st, teile[i]])) {
     svg.append(strich([X(u0), yVerlauf], [X(u1), yVerlauf], 'bs-d-system'));
     if (!proben.length) continue;
-    const kurve = proben.map(([u, w]) => [X(u), Y(w)]);
-    svg.append(svgEl('path', {
-      d: `${wegDurch([[X(proben[0][0]), yVerlauf], ...kurve, [X(proben[proben.length - 1][0]), yVerlauf]])} Z`,
-      class: `bs-d-flaeche ${klasse}`,
-    }), svgEl('path', { d: wegDurch(kurve), class: `bs-d-kurve ${klasse}` }));
+    svg.append(...verlaufskurve(proben, (u, w) => [X(u), Y(w)], klasse));
   }
 
   // Angeschrieben, was zählt: die Enden jedes Stücks, dann die Extremwerte im Feld.

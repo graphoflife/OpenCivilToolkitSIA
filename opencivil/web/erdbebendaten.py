@@ -5,7 +5,8 @@ VERANTWORTUNG:
 Je Gebaeude die Zahlen der Ansicht, in den Einheiten der Anzeige -- m, kN,
 kNm und t: Hoehe, Gewicht und Masse jedes Geschosses, auch solange es noch
 nicht rechnet -- man sieht die Massen, sobald man Geschosse eingibt --, je
-Richtung die Kraefte F_d,i, Querkraft und Moment unter jedem Geschoss und was jeder
+Richtung die Kraefte F_d,i, die Querkraft unter jedem Geschoss, Querkraft und
+Moment ueber die Hoehe als Linienzug (:func:`_verlauf`) und was jeder
 getrennte Teil des Kerns am Fuss traegt. Dazu je Geschoss, warum sein Kern
 nicht rechnet, und je Kern, der rechnet, sein Umriss im Grundriss, in mm um
 seinen Schwerpunkt, mit den Teilen; die Meldungen -- rot, was falsch ist,
@@ -17,7 +18,7 @@ kommt von hier.
 Gerechnet wird hier nichts, was nicht der Kern schon weiss: Querkraefte und
 Momente kommen aus :func:`opencivil.erdbeben.kragarm.querkraefte` und
 :func:`~opencivil.erdbeben.kragarm.momente`, wie in der Tabelle der
-Herleitung, der Grund eines Kerns aus
+Herleitung, ihre Linienzuege aus demselben Modul, der Grund eines Kerns aus
 :func:`opencivil.projekt.aufbau.erdbeben.kerne`, wie beim Bauen, und sein
 Umriss aus derselben Zeichnung wie das Bild seiner Analyse
 (:func:`opencivil.web.diagrammdaten.zeichnung`). Das Gewicht eines
@@ -39,14 +40,20 @@ from opencivil.erdbeben.ersatzkraft import (
     NICHT_GERECHNET, NICHT_ZULAESSIG, Erdbebenbefund, Richtungsbefund, gewicht,
 )
 from opencivil.erdbeben.kern import Kerndaten
-from opencivil.erdbeben.kragarm import momente, querkraefte
+from opencivil.erdbeben.kragarm import (
+    Linienzug, momente, momentenlinie, querkraefte, querkraftlinie,
+)
 from opencivil.material.basis import ERDBESCHLEUNIGUNG
 from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.erdbeben import Kernbefund, kerne
 from opencivil.projekt.aufbau.kern import Grund
 from opencivil.projekt.felder import als_groesse
-from opencivil.web.anzeige import masszahl, urteil, zahl, zahlformel, zeile
+from opencivil.web.anzeige import Anzeigegroesse, masszahl, urteil, zahl, zahlformel, zeile
 from opencivil.web.diagrammdaten import zeichnung
+
+#: Was das Bild neben den Kernen je Richtung zeigt (:func:`_verlauf`), auf ganze kN und kNm.
+QUERKRAFT = Anzeigegroesse("V", KN, stellen=0)
+MOMENT = Anzeigegroesse("M", KNM, stellen=0)
 
 
 def ansicht(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
@@ -155,18 +162,32 @@ def _verlaufslegende(namen: Sequence[str], befunde: Sequence[Kernbefund],
 
 def _richtung(b: Richtungsbefund, z: Sequence[float]) -> Dict[str, Any]:
     """
-    Eine Richtung in den Einheiten der Anzeige: Kraefte, Querkraefte und
-    Momente von unten, die Teile am Fuss. ``z`` sind die Hoehen der Decken, m.
+    Eine Richtung in den Einheiten der Anzeige: Kraefte und Querkraefte von
+    unten, die Verlaeufe, die Teile am Fuss. ``z`` sind die Hoehen der Decken, m.
     """
     return {
         "richtung": b.richtung,
         "kraefte": [zahl(F, KN) for F in b.kraefte],
         "querkraefte": [zahl(V, KN) for V in querkraefte(b.kraefte)],
-        "momente": [zahl(M, KNM) for M in momente(b.kraefte, z)],
+        "verlaeufe": [
+            _verlauf("V", QUERKRAFT, querkraftlinie(b.kraefte, z), querkraefte(b.kraefte)),
+            _verlauf("M", MOMENT, momentenlinie(b.kraefte, z), momente(b.kraefte, z)),
+        ],
         "F_d": zahl(b.F_d, KN), "M_0": zahl(b.M_0, KNM),
         "teile": [{"nummer": a.nummer, "anteil": a.anteil, "V": zahl(a.V, KN),
                    "M": zahl(a.M, KNM)} for a in b.teile],
     }
+
+
+def _verlauf(feld: str, g: Anzeigegroesse, linie: Linienzug,
+             je_geschoss: Sequence[float]) -> Dict[str, Any]:
+    """
+    Eine Groesse ueber die Hoehe: ihr Linienzug, die Hoehen in m, und ihr
+    Wert unter jedem Geschoss -- angeschrieben, wo Platz ist.
+    """
+    hoehen, werte = linie
+    return {"feld": feld, **g.als_dict(), "z": list(hoehen), "werte": [g.zahl(w) for w in werte],
+            "je_geschoss": [g.zahl(w) for w in je_geschoss]}
 
 
 def _legende(b: Richtungsbefund, nachweis, loesung: Loesung) -> List[list]:

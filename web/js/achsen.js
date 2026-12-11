@@ -16,10 +16,14 @@
  *
  * Dazu, was mehrere Diagramme gleich zeichnen: den Bemessungspunkt mit
  * seinem Weg zum Widerstand, die Farbe eines Urteils und die Legende unter
- * dem Bild (`bemessungspunkt`, `urteilsfarbe`, `legende`).
+ * dem Bild (`bemessungspunkt`, `urteilsfarbe`, `legende`), einen Verlauf
+ * mit seiner Farbe und seinem Extremwert (`verlaufskurve`, `verlaufsfarbe`,
+ * `extrempunkt`).
  */
 
-import { el, stilfarbe, svgEl } from './dom.js';
+import {
+  el, stilfarbe, svgEl, wegDurch,
+} from './dom.js';
 import { katalog, stellungWort } from './zustand.js';
 
 export const NR = 'http://www.w3.org/2000/svg';
@@ -314,6 +318,50 @@ export function bemessungspunkt(daten, {
     'font-size': 11, 'font-weight': 600, fill: farbe, opacity: deckung,
   }));
   return kreis;
+}
+
+/**
+ * Die Farbe je Grösse eines Verlaufs, nach ihrem Feld im Kern -- Kräfte und
+ * Momente wie im Balkensystem, dazu Setzung, Verschiebung und Bettungsdruck
+ * des Pfahls. Bis 2026-12-11 hatten Balkensystem und Pfahl je eine Liste.
+ */
+const VERLAUFSFARBEN = {
+  N: 'bs-d-n', V: 'bs-d-v', M: 'bs-d-m', T: 'bs-d-t', phi: 'bs-d-phi', theta: 'bs-d-phi',
+  w: 'pf-d-w', y: 'pf-d-w', p: 'pf-d-p',
+};
+
+/** Die Farbe eines Verlaufs -- ohne eine bliebe seine Linie unsichtbar. */
+export function verlaufsfarbe(feld) {
+  if (!VERLAUFSFARBEN[feld]) throw new Error(`Der Verlauf «${feld}» hat keine Farbe.`);
+  return VERLAUFSFARBEN[feld];
+}
+
+/**
+ * Ein Verlauf, wie ihn alle Bilder zeichnen: die Fläche zwischen der
+ * Grundlinie und der Kurve, darüber die Kurve, in der Farbe `klasse` seiner
+ * Grösse. `punkte` je `[Ort, Wert]`, wie der Kern sie schickt; `bild(ort,
+ * wert)` gibt den Punkt im Bild, mit dem Wert null den auf der Grundlinie.
+ * Bis 2026-12-11 baute jedes Bild die beiden Pfade selbst.
+ */
+export function verlaufskurve(punkte, bild, klasse) {
+  const kurve = punkte.map(([ort, wert]) => bild(ort, wert));
+  const grund = [bild(punkte[punkte.length - 1][0], 0), bild(punkte[0][0], 0)];
+  return [
+    svgEl('path', { d: `${wegDurch([...kurve, ...grund])} Z`, class: `bs-d-flaeche ${klasse}` }),
+    svgEl('path', { d: wegDurch(kurve), class: `bs-d-kurve ${klasse}` }),
+  ];
+}
+
+/** Der Punkt auf einem Extremwert eines Verlaufs, `p` im Bild. */
+export function extrempunkt(p, klasse) {
+  return svgEl('circle', {
+    cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3.2, class: `bs-d-extrem ${klasse}`,
+  });
+}
+
+/** Wo `werte` den grössten Betrag haben -- beim ersten, wo es mehrere gibt. */
+export function groessterBetrag(werte) {
+  return werte.reduce((best, v, i) => (Math.abs(v) > Math.abs(werte[best]) ? i : best), 0);
 }
 
 /**

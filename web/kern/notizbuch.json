@@ -8524,6 +8524,8 @@
       "stichworte": [
         "querkraefte",
         "momente",
+        "querkraftlinie",
+        "momentenlinie",
         "Geschossbeitrag",
         "Geschossbeitrag.du",
         "beitraege"
@@ -14859,6 +14861,7 @@
         "_grundriss",
         "_verlaufslegende",
         "_richtung",
+        "_verlauf",
         "_legende"
       ]
     },

@@ -22,7 +22,9 @@ from opencivil.erdbeben.ersatzkraft import (
     NICHT_GERECHNET, NICHT_ZULAESSIG, REGELMAESSIGKEIT, duktile_waende,
 )
 from opencivil.erdbeben.kern import teile
-from opencivil.erdbeben.kragarm import beitraege, momente, querkraefte
+from opencivil.erdbeben.kragarm import (
+    beitraege, momente, momentenlinie, querkraefte, querkraftlinie,
+)
 from opencivil.projekt import ErdbebenEintrag, Projekt, ProjektFehler, QuerschnittsanalyseEintrag
 from opencivil.querschnitt import geometrie as geo
 from opencivil.web import dienst, speicher
@@ -174,6 +176,17 @@ class TestVonHand(unittest.TestCase):
         self.assertAlmostEqual(M[0], self.x.M_0, delta=1e-6)
         self.assertAlmostEqual(M[-1], self.x.kraefte[-1] * 3.0, delta=1e-6)
         self.assertEqual(list(M), sorted(M, reverse=True))
+
+    def test_verlauf_ueber_die_hoehe(self):
+        """
+        Dieselben Kräfte als Linienzug für das Bild: die Querkraft springt an
+        der Decke auf 3 m von 30 auf 20 kN und am Dach auf null, das Moment
+        läuft gerade von 150 über 60 kNm bis null am Dach.
+        """
+        self.assertEqual(querkraftlinie([10.0, 20.0], [3.0, 6.0]),
+                         ((0.0, 3.0, 3.0, 6.0, 6.0), (30.0, 30.0, 20.0, 20.0, 0.0)))
+        self.assertEqual(momentenlinie([10.0, 20.0], [3.0, 6.0]),
+                         ((0.0, 3.0, 6.0), (150.0, 60.0, 0.0)))
 
     def test_abheben_und_kippen_mit_q_eins(self):
         """16.5.1.9: q = 1.0 -- im Ast (33) ist S_d umgekehrt proportional zu q."""
@@ -628,8 +641,15 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         x = d["richtungen"][0]
         self.assertAlmostEqual(sum(x["kraefte"]), x["F_d"], places=6)
         self.assertAlmostEqual(x["querkraefte"][0], x["F_d"], places=6)
-        self.assertAlmostEqual(x["momente"][0], x["M_0"], places=6)
-        self.assertEqual(len(x["momente"]), 4)
+        V, M = x["verlaeufe"]
+        self.assertEqual([(g["feld"], g["einheit"], g["stellen"]) for g in (V, M)],
+                         [("V", "kN", 0), ("M", "kNm", 0)])
+        self.assertEqual(V["je_geschoss"], x["querkraefte"])
+        self.assertAlmostEqual(M["je_geschoss"][0], x["M_0"], places=6)
+        self.assertEqual((len(V["z"]), len(M["z"]), len(M["je_geschoss"])), (9, 5, 4))
+        self.assertEqual((V["werte"][0], M["werte"][0]),
+                         (V["je_geschoss"][0], M["je_geschoss"][0]))
+        self.assertEqual((V["z"][-1], V["werte"][-1], M["werte"][-1]), (M["z"][-1], 0.0, 0.0))
         stark = 0.25 * 5.0 ** 3 / 12
         schwach = 5.0 * 0.25 ** 3 / 12
         self.assertEqual([t["nummer"] for t in x["teile"]], [1, 2, 3, 4])

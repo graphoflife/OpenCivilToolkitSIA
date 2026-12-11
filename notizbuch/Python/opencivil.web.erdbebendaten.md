@@ -1,5 +1,5 @@
 ---
-erzeugt: 2b608aeb6465
+erzeugt: cec73b0c527b
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,8 @@ tags: [modul]
 Je Gebaeude die Zahlen der Ansicht, in den Einheiten der Anzeige – m, kN,
 kNm und t: Hoehe, Gewicht und Masse jedes Geschosses, auch solange es noch
 nicht rechnet – man sieht die Massen, sobald man Geschosse eingibt –, je
-Richtung die Kraefte F_d,i, Querkraft und Moment unter jedem Geschoss und was jeder
+Richtung die Kraefte F_d,i, die Querkraft unter jedem Geschoss, Querkraft und
+Moment ueber die Hoehe als Linienzug ([[opencivil.web.erdbebendaten#_verlauf|_verlauf]]) und was jeder
 getrennte Teil des Kerns am Fuss traegt. Dazu je Geschoss, warum sein Kern
 nicht rechnet, und je Kern, der rechnet, sein Umriss im Grundriss, in mm um
 seinen Schwerpunkt, mit den Teilen; die Meldungen – rot, was falsch ist,
@@ -24,7 +25,7 @@ kommt von hier.
 Gerechnet wird hier nichts, was nicht der Kern schon weiss: Querkraefte und
 Momente kommen aus [[opencivil.erdbeben.kragarm#querkraefte|opencivil.erdbeben.kragarm.querkraefte]] und
 [[opencivil.erdbeben.kragarm#momente|momente]], wie in der Tabelle der
-Herleitung, der Grund eines Kerns aus
+Herleitung, ihre Linienzuege aus demselben Modul, der Grund eines Kerns aus
 [[opencivil.projekt.aufbau.erdbeben#kerne|opencivil.projekt.aufbau.erdbeben.kerne]], wie beim Bauen, und sein
 Umriss aus derselben Zeichnung wie das Bild seiner Analyse
 ([[opencivil.web.diagrammdaten#zeichnung|opencivil.web.diagrammdaten.zeichnung]]). Das Gewicht eines
@@ -84,8 +85,17 @@ Was das Bild der Kerne, Querkraefte und Momente zeigt – die Kerne mit ihren Ge
 def _richtung(b: Richtungsbefund, z: Sequence[float]) -> Dict[str, Any]
 ```
 
-Eine Richtung in den Einheiten der Anzeige: Kraefte, Querkraefte und
-Momente von unten, die Teile am Fuss. `z` sind die Hoehen der Decken, m.
+Eine Richtung in den Einheiten der Anzeige: Kraefte und Querkraefte von
+unten, die Verlaeufe, die Teile am Fuss. `z` sind die Hoehen der Decken, m.
+
+### _verlauf
+
+```python
+def _verlauf(feld: str, g: Anzeigegroesse, linie: Linienzug, je_geschoss: Sequence[float]) -> Dict[str, Any]
+```
+
+Eine Groesse ueber die Hoehe: ihr Linienzug, die Hoehen in m, und ihr
+Wert unter jedem Geschoss – angeschrieben, wo Platz ist.
 
 ### _legende
 
@@ -95,6 +105,11 @@ def _legende(b: Richtungsbefund, nachweis, loesung: Loesung) -> List[list]
 
 Je Richtung: T_1 gegen 4 T_C mit dem Urteil (39), dann F_d und M_0 – mit q und mit q = 1.
 
+
+## Konstanten
+
+- `QUERKRAFT = Anzeigegroesse('V', KN, stellen=0)` – Was das Bild neben den Kernen je Richtung zeigt ([[opencivil.web.erdbebendaten#_verlauf|_verlauf]]), auf ganze kN und kNm.
+- `MOMENT = Anzeigegroesse('M', KNM, stellen=0)`
 
 ## Braucht
 

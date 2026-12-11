@@ -8,16 +8,22 @@
  * nebeneinander, über die ganze Höhe dieselben). Im untersten stehen die
  * Nummern seiner getrennten Teile, wo er aus mehreren besteht: so heissen
  * sie in der Tabelle am Fuss und in der Herleitung. Daneben je Richtung,
- * die der Kern gerechnet hat, die Querkraft V als Treppe und das Moment M
- * des Kragarms, unten eingespannt: beide Richtungen im selben Massstab je
- * Grösse, in den Farben von V und M wie in allen Verläufen. Angeschrieben
- * ist je Geschoss der Wert unter ihm, wo Platz ist, sonst nur der am Fuss.
+ * die der Kern gerechnet hat, seine Verläufe über die Höhe -- die
+ * Querkraft V und das Moment M des Kragarms, unten eingespannt --, wie
+ * alle Verläufe gezeichnet (achsen.js): beide Richtungen im selben
+ * Massstab je Grösse. Angeschrieben ist je Geschoss der Wert unter ihm, wo
+ * Platz ist, sonst nur der am Fuss.
  *
- * Umrisse, Teile, Querkräfte und Momente kommen fertig aus dem Kern
+ * Umrisse, Teile und die Verläufe als Linienzüge kommen fertig aus dem Kern
  * (opencivil/web/erdbebendaten.py), die Umrisse um den Schwerpunkt ihrer
- * Analyse, wie gezeichnet. Hier wird nur gezeichnet.
+ * Analyse, wie gezeichnet. Hier wird nur gezeichnet; bis 2026-12-11 setzte
+ * die Seite die Linienzüge selbst zusammen, die Querkraft als Treppe, das
+ * Moment gerade bis null am Dach.
  */
 
+import {
+  extrempunkt, groessterBetrag, verlaufsfarbe, verlaufskurve,
+} from './achsen.js';
 import { karte } from './bausteine.js';
 import { mitTitel } from './cad_app.js';
 import { el, svgEl, wegDurch } from './dom.js';
@@ -87,34 +93,29 @@ function kernbilder(kerne, baender, x0) {
 }
 
 /**
- * Ein Streifen ab `x0`: die Werte unter jedem Geschoss über der Höhe, als
- * Fläche von der Nulllinie bis zur Kurve. Mit `treppe` bleibt der Wert im
- * Geschoss gleich -- die Querkraft --, sonst läuft er gerade von Decke zu
- * Decke bis null am Dach -- das Moment. `y` bildet die Höhe auf px ab, `k`
- * ist der Massstab, px je Einheit.
+ * Ein Streifen ab `x0`: der Verlauf `g` über die Höhe, wie der Kern ihn
+ * schickt, mit der Nulllinie und einem Punkt beim grössten Betrag.
+ * Angeschrieben ist je Geschoss der Wert unter ihm -- am Fuss immer,
+ * darüber, wo das Geschoss hoch genug ist. `z` sind die Höhen der Decken,
+ * `y` bildet eine Höhe auf px ab, `k` ist der Massstab, px je Einheit.
  */
-function streifen(x0, breite, werte, z, y, k, { treppe, klasse, stellen }) {
-  const unten = [0, ...z.slice(0, -1)];
-  const punkte = [[0, 0]];
-  werte.forEach((w, i) => {
-    punkte.push([w, unten[i]]);
-    if (treppe) punkte.push([w, z[i]]);
-  });
-  punkte.push([0, z[z.length - 1]]);
-  const xy = punkte.map(([w, h]) => [x0 + w * k, y(h)]);
+function streifen(x0, breite, g, z, y, k) {
+  const klasse = verlaufsfarbe(g.feld);
+  const punkte = g.z.map((h, i) => [h, g.werte[i]]);
+  const bild = (h, w) => [x0 + w * k, y(h)];
+  const [fuellung, kurve] = verlaufskurve(punkte, bild, klasse);
   const teile = [
-    flaeche(xy, `bs-d-flaeche ${klasse}`),
-    linie([[x0, y(0)], [x0, y(z[z.length - 1])]], 'gb-masshilfe'),
-    linie(xy.slice(1), `bs-d-kurve ${klasse}`),
-    svgEl('circle', { cx: xy[1][0].toFixed(1), cy: xy[1][1].toFixed(1), r: 3.2,
-      class: `bs-d-extrem ${klasse}` }),
+    fuellung,
+    linie([bild(g.z[0], 0), bild(g.z[g.z.length - 1], 0)], 'gb-masshilfe'),
+    kurve,
+    extrempunkt(bild(...punkte[groessterBetrag(g.werte)]), klasse),
   ];
-  werte.forEach((w, i) => {
-    // Am Fuss immer, darüber nur, wo das Geschoss hoch genug ist.
+  const unten = [0, ...z.slice(0, -1)];
+  g.je_geschoss.forEach((w, i) => {
     if (i > 0 && y(unten[i]) - y(z[i]) < MIT_WERT) return;
-    const x = x0 + w * k;
+    const [x] = bild(unten[i], w);
     const rechts = x < x0 + breite / 2;
-    teile.push(text(x + (rechts ? 4 : -4), y(unten[i]) - 4, [zahl(w, stellen)],
+    teile.push(text(x + (rechts ? 4 : -4), y(unten[i]) - 4, [zahl(w, g.stellen)],
       { anker: rechts ? 'start' : 'end', klasse: 'bs-d-text gb-index' }));
   });
   return teile;
@@ -138,7 +139,9 @@ export function verlaufKarte(h, d, a) {
   const baender = z.map((zi, i) => [y(zi), y(i ? z[i - 1] : 0)]);
   const xKern = RAND + NAMEN;
   const xStreifen = xKern + (mitKern ? KERN + 2 * LUECKE : 0);
-  const anzahl = 2 * richtungen.length;
+  // Je Richtung ihre Verläufe nebeneinander: V_x, M_x, V_y, M_y.
+  const spalten = richtungen.flatMap((r) => r.verlaeufe.map((g) => [r.richtung, g]));
+  const anzahl = spalten.length;
   const breite = Math.min(STREIFEN, (BREITE - RAND - xStreifen - LUECKE * (anzahl - 1)) / (anzahl || 1));
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${fuss + UNTEN + RAND}`, class: 'gb-bild', role: 'img',
@@ -156,16 +159,15 @@ export function verlaufKarte(h, d, a) {
       ...kernbilder(kerne, baender, xKern));
   }
   // Je Grösse ein Massstab für beide Richtungen: man sieht, wo das Beben stärker angreift.
-  const k = (feld) => (REICHWEITE * breite) / Math.max(1e-9, ...richtungen.flatMap((r) => r[feld]));
-  const [kV, kM] = [k('querkraefte'), k('momente')];
-  richtungen.forEach((r, j) => {
-    const xV = xStreifen + 2 * j * (breite + LUECKE);
-    const xM = xV + breite + LUECKE;
+  const groesste = new Map();
+  for (const [, g] of spalten) {
+    groesste.set(g.feld, Math.max(groesste.get(g.feld) ?? 1e-9, ...g.werte.map(Math.abs)));
+  }
+  spalten.forEach(([richtung, g], j) => {
+    const x = xStreifen + j * (breite + LUECKE);
     svg.append(
-      text(xV, RAND + 12, ['V', { unten: r.richtung }, ' [kN]'], { klasse: 'eb-titel' }),
-      ...streifen(xV, breite, r.querkraefte, z, y, kV, { treppe: true, klasse: 'bs-d-v', stellen: 0 }),
-      text(xM, RAND + 12, ['M', { unten: r.richtung }, ' [kNm]'], { klasse: 'eb-titel' }),
-      ...streifen(xM, breite, r.momente, z, y, kM, { treppe: false, klasse: 'bs-d-m', stellen: 0 }),
+      text(x, RAND + 12, [g.zeichen, { unten: richtung }, ` [${g.einheit}]`], { klasse: 'eb-titel' }),
+      ...streifen(x, breite, g, z, y, (REICHWEITE * breite) / groesste.get(g.feld)),
     );
   });
   svg.append(

@@ -14,24 +14,16 @@
  * Gerechnet wird nichts: die Werte kommen fertig aus dem Kern
  * (opencivil/web/pfahldaten.py), mit dem Bemessungswert des
  * Verformungsmoduls, wie die Legende sagt -- je Grösse mit Zeichen,
- * Einheit, Stellen und Grenze. Hier steht nur ihre Farbe.
+ * Einheit, Stellen und Grenze. Kurve und Farbe zeichnen alle Verläufe
+ * gleich (achsen.js).
  */
 
-import { achsenkreuz, achsentitel } from './achsen.js';
+import {
+  achsenkreuz, achsentitel, extrempunkt, groessterBetrag, verlaufsfarbe, verlaufskurve,
+} from './achsen.js';
 import { karte } from './bausteine.js';
-import { el, svgEl } from './dom.js';
+import { el, svgEl, wegDurch } from './dom.js';
 import { legende, zahl } from './gb_skizze.js';
-
-/** Die Farbe je Grösse des Kerns, nach ihrem Feld. */
-const FARBEN = {
-  N: 'bs-d-n', w: 'pf-d-w', y: 'pf-d-w', theta: 'bs-d-phi', M: 'bs-d-m', V: 'bs-d-v', p: 'pf-d-p',
-};
-
-/** Die Farbe einer Grösse -- ohne eine bliebe ihre Linie unsichtbar. */
-function farbe(feld) {
-  if (!FARBEN[feld]) throw new Error(`Der Verlauf «${feld}» des Pfahls hat keine Farbe.`);
-  return FARBEN[feld];
-}
 
 /** So weit, gemessen am grössten Wert, reicht das Bild für die Grenze. */
 const GRENZE_IM_BILD = 2;
@@ -39,11 +31,6 @@ const GRENZE_IM_BILD = 2;
 const BREITE = 168;
 const HOEHE = 380;
 const RAND = { oben: 12, rechts: 14, unten: 34, links: 40 };
-
-/** Der Index des Werts mit dem grössten Betrag. */
-function groesster(werte) {
-  return werte.reduce((best, v, i) => (Math.abs(v) > Math.abs(werte[best]) ? i : best), 0);
-}
 
 /**
  * Die Stücke der Linie (w über z), die nicht über `oben` hinausgehen -- an
@@ -74,8 +61,8 @@ function bisZu(z, w, oben) {
 function verlaufsbild(z, g) {
   const { werte, grenze, stellen } = g;
   const titel = achsentitel(g);
-  const klasse = farbe(g.feld);
-  const i = groesster(werte);
+  const klasse = verlaufsfarbe(g.feld);
+  const i = groessterBetrag(werte);
   const spitze = Math.abs(werte[i]);
   let [von, bis] = [Math.min(0, ...werte), Math.max(0, ...werte)];
   const weit = grenze ? Math.min(Math.max(...grenze), GRENZE_IM_BILD * spitze) : 0;
@@ -88,38 +75,27 @@ function verlaufsbild(z, g) {
       teilung: { ziel: 3 }, null: true, titel },
     y: { bereich: [z[z.length - 1], z[0]], teilung: { ziel: 8 } },
   });
-  const punkte = z.map((zi, k) => [bild.x(werte[k]), bild.y(zi)]);
-  const pfad = (p) => p.map(([x, y], k) => `${k ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`).join(' ');
-  const null0 = bild.x(0);
-  bild.daten.append(
-    svgEl('path', {
-      d: `${pfad([[null0, punkte[0][1]], ...punkte, [null0, punkte[punkte.length - 1][1]]])} Z`,
-      class: `bs-d-flaeche ${klasse}`,
-    }),
-    svgEl('path', { d: pfad(punkte), class: `bs-d-kurve ${klasse}` }),
-  );
+  const imBild = (zi, w) => [bild.x(w), bild.y(zi)];
+  bild.daten.append(...verlaufskurve(z.map((zi, k) => [zi, werte[k]]), imBild, klasse));
   if (grenze) {
     for (const seite of [1, -1]) {
       for (const stueck of bisZu(z, grenze, seite > 0 ? bis : -von)) {
         bild.daten.append(svgEl('path', {
-          d: pfad(stueck.map(([w, zi]) => [bild.x(seite * w), bild.y(zi)])),
+          d: wegDurch(stueck.map(([w, zi]) => imBild(zi, seite * w))),
           class: `pf-d-grenze ${klasse}`,
         }));
       }
     }
   }
   if (spitze > 0) {
-    const [x, y] = punkte[i];
+    const [x, y] = imBild(z[i], werte[i]);
     const rechts = x < (bild.feld.links + bild.feld.rechts) / 2;
     const schrift = svgEl('text', {
       x: (x + (rechts ? 6 : -6)).toFixed(1), y: Math.max(y - 6, bild.feld.oben + 10).toFixed(1),
       'text-anchor': rechts ? 'start' : 'end', class: 'bs-d-text',
     });
     schrift.textContent = zahl(werte[i], stellen);
-    bild.daten.append(
-      svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3.2, class: `bs-d-extrem ${klasse}` }),
-      schrift,
-    );
+    bild.daten.append(extrempunkt([x, y], klasse), schrift);
   }
   return bild.svg;
 }

@@ -174,7 +174,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         Mauerwerk und Böschung: Kennungen, Meldungen, Skripte und das
         Zeichenfenster lesen sie.
   - [x] Die Zahl der Lasten je Lastfall aus dem Kern (siehe 5.2).
-- [ ] 5.6 Erdbeben-Verlauf aus dem Kern
+- [x] 5.6 Erdbeben-Verlauf aus dem Kern (2026-12-11)
 - [ ] 5.7 Balkensystem:
   - [ ] Werkstoffe
   - [ ] Lastregeln

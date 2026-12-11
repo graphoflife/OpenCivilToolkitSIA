@@ -52,6 +52,7 @@
  * Anzeige beim Darüberfahren nur gerade verbunden.
  */
 
+import { extrempunkt, verlaufsfarbe, verlaufskurve } from './achsen.js';
 import { api } from './api.js';
 import { karte, meldungshinweise, wahlSchalter } from './bausteine.js';
 import { imBild, kraft, linie as strecke, moment } from './bs_symbole.js';
@@ -73,9 +74,6 @@ const AUSSCHLAG = 44;
  * an einer äusseren Stütze war halb abgeschnitten.
  */
 const RAND = AUSSCHLAG + 46;
-
-/** Die Farbe eines Verlaufs nach seiner Familie: N; V, V_y, V_z; M, M_y, M_z; T; φ. */
-const FARBEN = { N: 'bs-d-n', V: 'bs-d-v', M: 'bs-d-m', T: 'bs-d-t', phi: 'bs-d-phi' };
 
 const fest = (x, n) => (Math.abs(x) < 0.5 * 10 ** -n ? 0 : x).toFixed(n);
 
@@ -219,7 +217,7 @@ export function anschreiben(svg, p, n, text, {
   punkt = false, stelle = null, klasse = '', buchstabe = 'x',
 } = {}) {
   if (punkt) {
-    svg.append(svgEl('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3.2, class: `bs-d-extrem ${klasse}` }));
+    svg.append(extrempunkt(p, klasse));
   }
   const [x, y] = [p[0] + n[0] * 11, p[1] + n[1] * 11 + 4];
   const zeilen = [schrift(x, y, text)];
@@ -247,12 +245,7 @@ function verlaufsbild(r, daten, g, extreme) {
       const [bx, by] = r.bild(amStab(s, x));
       return [bx + d[0] * k * v, by + d[1] * k * v];
     };
-    const basis = s.proben.map((p) => r.bild(amStab(s, p.x)));
-    const kurve = s.proben.map((p) => ordinate(p.x, p[g.feld]));
-    svg.append(svgEl('path', {
-      d: `${wegDurch([...kurve, ...basis.reverse()])} Z`, class: `bs-d-flaeche ${g.klasse}`,
-    }));
-    svg.append(svgEl('path', { d: wegDurch(kurve), class: `bs-d-kurve ${g.klasse}` }));
+    svg.append(...verlaufskurve(s.proben.map((p) => [p.x, p[g.feld]]), ordinate, g.klasse));
     const e = extreme[name]?.[g.feld];
     const spitzen = e ? [e.groesst, e.kleinst] : [];
     const zaehlt = (v) => Math.abs(v) >= groesste * 0.01;
@@ -502,7 +495,8 @@ function diagrammKarte(kennung, system, zeile) {
   } else {
     const g = {
       ...e.groessen[groesse.feld], feld: groesse.feld, achse: groesse.achse,
-      klasse: FARBEN[groesse.feld.split('_')[0]],
+      // Die Farbe nach der Familie: N; V, V_y, V_z; M, M_y, M_z; T; φ.
+      klasse: verlaufsfarbe(groesse.feld.split('_')[0]),
     };
     svg = verlaufsbild(r, daten, g, extreme);
     zeilen = (s, x) => [wertText(g, zwischen(s.proben, x, (p) => p[g.feld]))];
