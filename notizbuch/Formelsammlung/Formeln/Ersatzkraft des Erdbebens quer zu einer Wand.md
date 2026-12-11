@@ -1,5 +1,5 @@
 ---
-erzeugt: d93e0dbe4f73
+erzeugt: 35f8adabc417
 art: formel
 tags: [formel]
 normstelle: "SIA 261:2020, 16.7.2, Gl. (49)"
@@ -17,7 +17,7 @@ $$
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\gamma_f$ | Bedeutungsbeiwert der Bauwerksklasse | – | Zwischenwert |
+| $\gamma_f$ | Bedeutungsbeiwert | – | Zwischenwert |
 | $a_{gd}$ | Bemessungswert der Bodenbeschleunigung | m/s² | Zwischenwert |
 | $S$ | Bodenparameter | – | Zwischenwert |
 | $g_k$ | Eigengewicht der Wand je m² Ansicht | kN/m² | [[Eigengewicht der Wand je m² Ansicht, aus der Dichte ihres Mauerwerks]] |

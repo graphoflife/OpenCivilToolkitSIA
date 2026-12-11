@@ -539,6 +539,31 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - `neu` jeder Klasse geht ohne Angaben; `frisch` sieht darum nicht mehr
     mit `inspect` nach, was es angeben muss.
   - Keine Zahl ändert sich.
+- **3.10 Der Standort im Erdbeben an einer Stelle** (2026-12-11).
+  - Erdbebenzone, Baugrundklasse und Bauwerksklasse stehen mit ihren
+    Werten aus SIA 261 in einer Datei (`erdbeben/standort.py`): die drei
+    Wahlen, ihre Tafeln und ein `Standort`, der die drei zusammenhält,
+    γ_f · a_gd · S rechnet und seine Werte selbst in den Bericht schreibt.
+    Bis dahin standen die Wahlen in `ersatzkraft.py`, und Gebäude,
+    Böschung und Querlast einer Wand schrieben die drei Werte je selbst,
+    mit eigenen Titeln und Verweisen.
+  - Die drei Felder erben die drei Einträge von einer Stelle
+    (`Standortwerte` in `projekt/erdbeben.py`). Gespeichert wird wie
+    vorher, flach; die Datenfassung bleibt 1.
+  - Die Seite baut die drei Schalter an einer Stelle (`web/js/standort.js`),
+    in allen drei Masken gleich. Nur der Titel der Bauwerksklasse sagt,
+    wovon die Rede ist: vom Gebäude oder vom Bauwerk, das die Böschung
+    trägt oder schützt.
+  - **Bericht:** Die Verweise heissen überall gleich, «SIA 261:2020,
+    16.2.2, Tabelle 24» und «SIA 261:2020, 16.3, Tabelle 25», an den
+    Seitenbildern S. 65 und 67 geprüft; bei Gebäude und Böschung stand
+    vorher nur «Tabelle 24» und «Tabelle 25». Im Gebäude steht γ_f jetzt
+    vor den Eckperioden. Bei der Querlast einer Wand stehen die drei
+    Werte unter denselben Titeln wie sonst («Erdbebenzone Z2»,
+    «Baugrundklasse C», «Bauwerksklasse I»), in der Folge a_gd, S, γ_f;
+    der Satz «Zone Z2, Baugrundklasse C, Bauwerksklasse I.» davor ist weg.
+  - `ersatzkraft.py` hat 873 statt 976 Zeilen.
+  - Keine Zahl ändert sich.
 
 ---
 

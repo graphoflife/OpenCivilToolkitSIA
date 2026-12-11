@@ -153,8 +153,7 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
 def querlast_von(q: WandquerlastEintrag) -> Querlast:
     """Eine Querlast in SI: von Hand in N/m², aus dem Erdbeben mit dem, was es braucht."""
     if q.art is Querlastart.ERDBEBEN:
-        return Querlast(q.kennung, erdbeben=Erdbebenquer(q.zone, q.baugrund, q.bauwerksklasse,
-                                                         q.q, q.si("z_a"), q.si("h")))
+        return Querlast(q.kennung, erdbeben=Erdbebenquer(q.standort, q.q, q.si("z_a"), q.si("h")))
     return Querlast(q.kennung, p=q.si("wert"))
 
 

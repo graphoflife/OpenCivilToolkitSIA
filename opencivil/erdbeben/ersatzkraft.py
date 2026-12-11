@@ -51,7 +51,8 @@ NACH VORGABE, NICHT NACHGESCHLAGEN (auch in TODO):
   (:data:`~opencivil.material.basis.ERDBESCHLEUNIGUNG`).
 
 QUELLE:
-SIA 261:2020: 16.2 (Einwirkung), 16.3 (Bauwerksklassen), 16.5.1 und 16.5.2.
+SIA 261:2020: 16.2.4 (Bemessungsspektrum), 16.5.1 und 16.5.2; der Standort,
+16.2 und 16.3, in :mod:`.standort`.
 Die Verhaltensbeiwerte stehen in SIA 262:2025, 4.3.9 (Tabellen 14 und 15),
 und SIA 263:2013, 4.9.1; die Beiwerte psi_2 in SIA 260:2013, Anhang A.
 
@@ -66,7 +67,7 @@ from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, Eingabebezug, Eingaben
-from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, M, MM, M_PRO_S2, S, Groesse, fest
+from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, M, MM, S, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle, als_text
 from opencivil.core.nachweis import (
     NICHT_FUEHRBAR, OHNE_EINWIRKUNG, UNBESCHRAENKT, Nachweis, NachweisUrteil, Vergleich, grad_def,
@@ -80,13 +81,10 @@ from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
 from opencivil.erdbeben.kern import Kern, Kerndaten
 from opencivil.erdbeben.kragarm import beitraege, momente, querkraefte
+from opencivil.erdbeben.standort import SIA, ZIFFER_BAUGRUND, Standort
 from opencivil.material.basis import ERDBESCHLEUNIGUNG
 from opencivil.stabwerk.stabquerschnitt import keine_hauptachsen
 
-SIA = "SIA 261:2020"
-ZIFFER_ZONE = f"{SIA}, 16.2.1.2"
-ZIFFER_BAUGRUND = f"{SIA}, Tabelle 24"
-ZIFFER_BWK = f"{SIA}, Tabelle 25"
 ZIFFER_SPEKTRUM = f"{SIA}, 16.2.4.1"
 ZIFFER_GRENZE = f"{SIA}, 16.5.2.1, (39)"
 ZIFFER_T1 = f"{SIA}, 16.5.2.3, (40)"
@@ -142,96 +140,6 @@ def gewicht(G_k: float, Q_k: float, psi_2: float) -> float:
 # ===========================================================================
 # Die Wahlen
 # ===========================================================================
-
-
-class Erdbebenzone(Wahl):
-    """Die Zone des Standorts (16.2.1) -- sie gibt die Bodenbeschleunigung a_gd."""
-
-    Z1A = "Z1a"
-    Z1B = "Z1b"
-    Z2 = "Z2"
-    Z3A = "Z3a"
-    Z3B = "Z3b"
-
-    @property
-    def a_gd(self) -> float:
-        """Der Bemessungswert der Bodenbeschleunigung in m/s² (16.2.1.2)."""
-        return _A_GD[self]
-
-
-_A_GD = {Erdbebenzone.Z1A: 0.6, Erdbebenzone.Z1B: 0.8, Erdbebenzone.Z2: 1.0,
-         Erdbebenzone.Z3A: 1.3, Erdbebenzone.Z3B: 1.6}
-
-
-@dataclass(frozen=True)
-class Spektrumwerte:
-    """Was eine Baugrundklasse dem Spektrum gibt (Tabelle 24): S, und T_B, T_C, T_D in s."""
-
-    S: float
-    T_B: float
-    T_C: float
-    T_D: float
-
-
-class Baugrundklasse(Wahl):
-    """
-    Die Klasse des Baugrunds (16.2.2, Tabelle 24). Klasse F gibt es hier
-    nicht: dort braucht es eine spektrale Standortstudie (16.2.2.2).
-    """
-
-    A = "A"
-    B = "B"
-    C = "C"
-    D = "D"
-    E = "E"
-
-    @property
-    def werte(self) -> Spektrumwerte:
-        return _SPEKTRUM[self]
-
-    @property
-    def erklaerung(self) -> str:
-        """Der Baugrund der Klasse, kurz und in eigenen Worten -- fuer den Titel des Schalters."""
-        return _BAUGRUND[self]
-
-
-_SPEKTRUM = {Baugrundklasse.A: Spektrumwerte(1.00, 0.07, 0.25, 2.0),
-             Baugrundklasse.B: Spektrumwerte(1.20, 0.08, 0.35, 2.0),
-             Baugrundklasse.C: Spektrumwerte(1.45, 0.10, 0.40, 2.0),
-             Baugrundklasse.D: Spektrumwerte(1.70, 0.10, 0.50, 2.0),
-             Baugrundklasse.E: Spektrumwerte(1.70, 0.09, 0.25, 2.0)}
-
-_BAUGRUND = {
-    Baugrundklasse.A: "Fels, darüber höchstens 5 m Lockergestein",
-    Baugrundklasse.B: "sehr dichter Kies oder Sand, sehr steifer Ton – einige zehn Meter mächtig",
-    Baugrundklasse.C: "dichter bis mitteldichter Kies oder Sand, steifer Ton – mächtig",
-    Baugrundklasse.D: "lockere bis mitteldichte oder weiche bis steife Ablagerungen",
-    Baugrundklasse.E: "5 bis 20 m Lockergestein wie C oder D über steiferem Grund",
-}
-
-
-class Bauwerksklasse(Wahl):
-    """Die Bauwerksklasse (16.3, Tabelle 25) -- sie gibt den Bedeutungsbeiwert gamma_f."""
-
-    I = "I"  # noqa: E741 -- so heisst die Klasse
-    II = "II"
-    III = "III"
-
-    @property
-    def gamma_f(self) -> float:
-        """Der Bedeutungsbeiwert fuer die Tragsicherheit."""
-        return {Bauwerksklasse.I: 1.0, Bauwerksklasse.II: 1.2, Bauwerksklasse.III: 1.5}[self]
-
-    @property
-    def erklaerung(self) -> str:
-        return {
-            Bauwerksklasse.I: "Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser – "
-                              "alle übrigen Bauwerke",
-            Bauwerksklasse.II: "grössere Gebäude, viele Personen, Schulen, Spitäler ohne "
-                               "lebenswichtige Aufgabe",
-            Bauwerksklasse.III: "lebenswichtige Infrastruktur: Akutspitäler, Feuerwehr, "
-                                "Versorgung",
-        }[self]
 
 
 def traegheit(richtung: str) -> str:
@@ -372,9 +280,7 @@ class Gebaeude(Rechenobjekt):
     WAS = "Gebäude"
 
     name: str
-    zone: Erdbebenzone
-    baugrund: Baugrundklasse
-    bauwerksklasse: Bauwerksklasse
+    standort: Standort
     schwingzeit: Schwingzeit
     grundriss_regelmaessig: bool
     aufriss_regelmaessig: bool
@@ -605,7 +511,7 @@ class Lauf:
         self.nachweis, self.e, self.p = nachweis, e, p
         self.gebaeude = nachweis.gebaeude
         self.werte = Zwischenwerte(nachweis.id)
-        self.standort = self._standort()
+        self.standortwerte = self._standort()
         self.z, self.W = self._gewichte()
         self.T1: Dict[str, Wert] = {}
         """Je Richtung, die sich rechnen liess, ihre Grundschwingzeit -- fuer (39)."""
@@ -617,31 +523,21 @@ class Lauf:
     # -- Standort und Gewichte --------------------------------------------------
 
     def _standort(self) -> Dict[str, Wert]:
-        """a_gd, S, T_B, T_C, T_D, gamma_f und g -- aus den Tabellen der Norm, als Werte."""
-        g, p, werte = self.gebaeude, self.p, self.werte
-        spektrum = g.baugrund.werte
+        """
+        a_gd, S und gamma_f (:meth:`~.standort.Standort.schreiben`), dazu die
+        Eckperioden T_B, T_C, T_D der Baugrundklasse und g -- als Werte.
+        """
+        p, werte, standort = self.p, self.werte, self.gebaeude.standort
         p.titel("Standort und Bauwerk", ebene=3)
-        standort = {
-            "a_gd": werte.wert("a_gd", "a_{gd}", Groesse(g.zone.a_gd, M_PRO_S2), 1,
-                               "Bemessungswert der Bodenbeschleunigung"),
-            "gamma_f": werte.wert("gamma_f", r"\gamma_f",
-                                  Groesse(g.bauwerksklasse.gamma_f, EINHEITSLOS), 1,
-                                  "Bedeutungsbeiwert"),
-            "g": werte.wert("g", "g", ERDBESCHLEUNIGUNG, 0, "Erdbeschleunigung"),
-            "S": werte.wert("S", "S", Groesse(spektrum.S, EINHEITSLOS), 2, "Bodenparameter"),
-            "T_B": werte.wert("T_B", "T_B", Groesse(spektrum.T_B, S), 2, "Eckperiode T_B"),
-            "T_C": werte.wert("T_C", "T_C", Groesse(spektrum.T_C, S), 2, "Eckperiode T_C"),
-            "T_D": werte.wert("T_D", "T_D", Groesse(spektrum.T_D, S), 1, "Eckperiode T_D"),
-        }
-        p.wert(standort["a_gd"], titel=f"Erdbebenzone {g.zone.value}", referenz=ZIFFER_ZONE)
-        for k in ("S", "T_B", "T_C", "T_D"):
-            p.wert(standort[k], titel=f"Baugrundklasse {g.baugrund.value}",
+        aus = standort.schreiben(p, werte)
+        spektrum = standort.baugrund.werte
+        for k, stellen in (("T_B", 2), ("T_C", 2), ("T_D", 1)):
+            aus[k] = werte.wert(k, k, Groesse(getattr(spektrum, k), S), stellen, f"Eckperiode {k}")
+            p.wert(aus[k], titel=f"Baugrundklasse {standort.baugrund.value}",
                    referenz=ZIFFER_BAUGRUND)
-        p.wert(standort["gamma_f"], titel=f"Bauwerksklasse {g.bauwerksklasse.value}",
-               referenz=ZIFFER_BWK)
-        p.wert(standort["g"], titel="Erdbeschleunigung, wie beim Eigengewicht",
-               referenz=NACH_VORGABE)
-        return standort
+        aus["g"] = werte.wert("g", "g", ERDBESCHLEUNIGUNG, 0, "Erdbeschleunigung")
+        p.wert(aus["g"], titel="Erdbeschleunigung, wie beim Eigengewicht", referenz=NACH_VORGABE)
+        return aus
 
     def _gewichte(self) -> Tuple[List[float], List[float]]:
         """Je Geschoss seine Hoehe ueber der Einspannung und sein Gewicht, von unten -- SI."""
@@ -793,7 +689,7 @@ class Lauf:
 
     def _spektrum(self, r: str, T1: Wert, q: Wert, zusatz: str) -> Wert:
         """S_d(T_1) nach (31) bis (34), je nach dem Ast, in dem T_1 liegt."""
-        s = self.standort
+        s = self.standortwerte
         T, T_B, T_C, T_D = (x.groesse.si for x in (T1, s["T_B"], s["T_C"], s["T_D"]))
         faktor = s["gamma_f"].groesse.si * s["a_gd"].groesse.si / s["g"].groesse.si
         S_, q_si = s["S"].groesse.si, q.groesse.si
@@ -908,7 +804,7 @@ class Lauf:
         warum nicht. Wer verfehlt, nennt im Hinweis jeden Grund: das Verfahren
         gilt fuer das Gebaeude oder gar nicht.
         """
-        p, nachweis, T_C = self.p, self.nachweis, self.standort["T_C"]
+        p, nachweis, T_C = self.p, self.nachweis, self.standortwerte["T_C"]
         p.titel("Gilt das Verfahren?", ebene=3)
         grenze = self.werte.wert("T_grenze", "T_{1,max}", Groesse(4.0 * T_C.groesse.si, S), 2,
                                  "Grenze der Grundschwingzeit")
@@ -952,10 +848,11 @@ def angaben(gebaeude: Gebaeude, werte: Dict[str, Wert]) -> GleichungBlock:
     zweiten, was sie geben, und die Verhaltensbeiwerte -- eine Zeile waere
     breiter als die rechte Spalte.
     """
-    oben = als_text(f"Zone {gebaeude.zone.value}, Baugrund {gebaeude.baugrund.value}, "
-                    f"BWK {gebaeude.bauwerksklasse.value}")
-    unten = [rf"a_{{gd}} = {fest(gebaeude.zone.a_gd, 1)}\ \mathrm{{m/s^2}}",
-             rf"\gamma_f = {fest(gebaeude.bauwerksklasse.gamma_f, 1)}"]
+    s = gebaeude.standort
+    oben = als_text(f"Zone {s.zone.value}, Baugrund {s.baugrund.value}, "
+                    f"BWK {s.bauwerksklasse.value}")
+    unten = [rf"a_{{gd}} = {fest(s.zone.a_gd, 1)}\ \mathrm{{m/s^2}}",
+             rf"\gamma_f = {fest(s.bauwerksklasse.gamma_f, 1)}"]
     unten += [rf"q_{r} = {fest(werte[gebaeude.id_von(f'q_{r}')].groesse.si, 1)}"
               for r in RICHTUNGEN if gebaeude.id_von(f"q_{r}") in werte]
     return GleichungBlock(latex=(r"\begin{aligned} & " + oben + r" \\ & "

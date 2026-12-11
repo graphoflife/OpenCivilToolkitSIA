@@ -1,5 +1,5 @@
 ---
-erzeugt: 297f65b2a8ea
+erzeugt: 7df838479166
 art: modul
 tags: [modul]
 ---
@@ -118,7 +118,7 @@ aufliegt, etwa, oder eine Decke, die die Wand waagrecht schiebt.
 
 ```python
 @dataclass
-class WandquerlastEintrag(Beschreibung)
+class WandquerlastEintrag(Standortwerte)
 ```
 
 Eine Last quer zur Wand, gleichmässig über ihre ganze Ansicht, in einem
@@ -129,9 +129,6 @@ Lastfall: von Hand je m², etwa Wind, oder die Ersatzkraft des Erdbebens
 - `lastfall: str = ''`
 - `art: Querlastart = Querlastart.VON_HAND`
 - `wert: float = bereich(1.0, heisst='Querlast p', einheit=KN_PRO_M2, zeichen='p')` – Von Hand: positiv zur Seite, von der aus man die Ansicht sieht.
-- `zone: Erdbebenzone = Erdbebenzone.Z1B`
-- `baugrund: Baugrundklasse = Baugrundklasse.C`
-- `bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I`
 - `q: Verhaltensbeiwert = Verhaltensbeiwert.Q_15` – Mit welchem q das Gebäude im Erdbeben rechnet.
 - `z_a: float = bereich(1.5, heisst='Höhe über dem Fundament z_a', einheit=M, ab=0.0,…` – Bis zur Mitte der Wand, wo die Ersatzkraft angreift.
 - `h: float = bereich(3.0, heisst='Höhe des Gebäudes h', einheit=M, ueber=0.0, zeic…`
@@ -287,9 +284,9 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
-- [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]

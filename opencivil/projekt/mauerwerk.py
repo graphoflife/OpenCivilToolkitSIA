@@ -35,12 +35,12 @@ from dataclasses import dataclass, field
 from typing import Any, List, Sequence
 
 from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, M, MM
-from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.mauerwerk.modell import (
     Anforderung, Deckenauflager, Feuerwiderstand, Halterung, Kombinationsart, Mauerung,
     Querlastart, Raumabschluss, Seitenrand, Stossfugen, Sturzart, Verhaltensbeiwert, Verputz,
 )
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
+from opencivil.projekt.erdbeben import Standortwerte
 from opencivil.projekt.faelle import (
     LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von,
 )
@@ -116,7 +116,7 @@ class WandpunktlastEintrag(Beschreibung):
 
 
 @dataclass
-class WandquerlastEintrag(Beschreibung):
+class WandquerlastEintrag(Standortwerte):
     """
     Eine Last quer zur Wand, gleichmässig über ihre ganze Ansicht, in einem
     Lastfall: von Hand je m², etwa Wind, oder die Ersatzkraft des Erdbebens
@@ -129,9 +129,6 @@ class WandquerlastEintrag(Beschreibung):
     wert: float = bereich(1.0, heisst="Querlast p", einheit=KN_PRO_M2, zeichen="p")
     """Von Hand: positiv zur Seite, von der aus man die Ansicht sieht."""
 
-    zone: Erdbebenzone = Erdbebenzone.Z1B
-    baugrund: Baugrundklasse = Baugrundklasse.C
-    bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I
     q: Verhaltensbeiwert = Verhaltensbeiwert.Q_15
     """Mit welchem q das Gebäude im Erdbeben rechnet."""
 

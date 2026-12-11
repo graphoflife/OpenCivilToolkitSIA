@@ -1,5 +1,5 @@
 ---
-erzeugt: 9dbb2c44815e
+erzeugt: 7d8bd4902314
 art: modul
 tags: [modul]
 ---
@@ -9,7 +9,10 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Der [[opencivil.projekt.erdbeben#ErdbebenEintrag|ErdbebenEintrag]]: Standort und Bauwerksklasse, die
+Der Standort im Erdbeben, wie er gespeichert ist ([[opencivil.projekt.erdbeben#Standortwerte|Standortwerte]]):
+Zone, Baugrund und Bauwerksklasse, an einer Stelle fuer das Gebaeude, die
+Boeschung und die Querlast einer Wand. Der [[opencivil.projekt.erdbeben#ErdbebenEintrag|ErdbebenEintrag]]: sein
+Standort, die
 Verhaltensbeiwerte je Richtung, woher die Grundschwingzeit kommt, ob Grund-
 und Aufriss regelmaessig sind – dazu die Geschosse
 ([[opencivil.projekt.erdbeben#GeschossEintrag|GeschossEintrag]], von unten), jedes mit seinem Kern: einer
@@ -26,6 +29,32 @@ Bueroflaechen (SIA 260:2013, Anhang A, Tabelle 2), eta_EI = 0.5 ist nach
 Vorgabe, nicht nachgeschlagen.
 
 ## Inhalt
+
+### Standortwerte
+
+```python
+@dataclass(kw_only=True)
+class Standortwerte(Beschreibung)
+```
+
+Zone, Baugrund und Bauwerksklasse im Erdbeben, flach im Eintrag, wie sie
+gespeichert sind – geerbt vom Gebaeude, von der Boeschung und von der
+Querlast einer Wand. Bis 2026-12-11 stand jedes der drei Felder dreimal da.
+Nur mit Namen anzugeben: sonst kaemen sie den Feldern der Erben in die Quere.
+
+- `zone: Erdbebenzone = Erdbebenzone.Z1B`
+- `baugrund: Baugrundklasse = Baugrundklasse.C`
+- `bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I`
+
+#### Standortwerte.standort
+
+```python
+@property
+def standort(self) -> Standort
+```
+
+Der Standort, wie die Rechnung ihn nimmt
+([[opencivil.erdbeben.standort#Standort|Standort]]).
 
 ### GeschossEintrag
 
@@ -49,7 +78,7 @@ Ein Geschoss ueber der Einspannung, von unten gezaehlt: Hoehe, Lasten und sein K
 
 ```python
 @dataclass
-class ErdbebenEintrag(BauteilEintrag)
+class ErdbebenEintrag(Standortwerte, BauteilEintrag)
 ```
 
 Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2).
@@ -58,9 +87,6 @@ Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2).
 - `STAMM = 'Gebäude'`
 - `kennung: str`
 - `name: str`
-- `zone: Erdbebenzone = Erdbebenzone.Z1B`
-- `baugrund: Baugrundklasse = Baugrundklasse.C`
-- `bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I`
 - `q_x: float = bereich(1.5, heisst='Verhaltensbeiwert q_x', ab=1.0)`
 - `q_y: float = bereich(1.5, heisst='Verhaltensbeiwert q_y', ab=1.0)`
 - `schwingzeit: Schwingzeit = Schwingzeit.KERN` – Aus dem Kern (40) oder von Hand.
@@ -102,6 +128,7 @@ Kennung einer Querschnittsanalyse.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.erdbeben.ersatzkraft]]
+- [[opencivil.erdbeben.standort]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
 
@@ -111,6 +138,8 @@ Kennung einer Querschnittsanalyse.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.baukasten]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.frueher]]
+- [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

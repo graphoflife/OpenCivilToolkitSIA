@@ -28429,24 +28429,24 @@ Eine Querlast wirkt gleichmässig über die ganze Wand, je m² Ansicht. Die von 
 
 ##### Erdbeben quer zur Wand – QL2
 
-Zone Z2, Baugrundklasse C, Bauwerksklasse I. Die Wand schwingt so wie das Gebäude, T\_a = T\_1: dann ist die Klammer der Gl. (49) am grössten, und ihre untere Grenze gilt nie – nach Vorgabe, nicht nachgeschlagen, auch für eine tragende Wand. Die Kraft wirkt in beiden Richtungen.
+Die Wand schwingt so wie das Gebäude, T\_a = T\_1: dann ist die Klammer der Gl. (49) am grössten, und ihre untere Grenze gilt nie – nach Vorgabe, nicht nachgeschlagen, auch für eine tragende Wand. Die Kraft wirkt in beiden Richtungen.
 
-**Bedeutungsbeiwert der Bauwerksklasse** *(SIA 261:2020, 16.3, Tabelle 25)*
-
-$$
-\gamma_f = 1
-$$
-
-**Bemessungswert der Bodenbeschleunigung** *(SIA 261:2020, 16.2.1.2)*
+**Erdbebenzone Z2** *(SIA 261:2020, 16.2.1.2)*
 
 $$
 a_{gd} = 1\,\mathrm{m}/\mathrm{s}^{2}
 $$
 
-**Bodenparameter** *(SIA 261:2020, 16.2.2, Tabelle 24)*
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 S = 1.45
+$$
+
+**Bauwerksklasse I** *(SIA 261:2020, 16.3, Tabelle 25)*
+
+$$
+\gamma_f = 1
 $$
 
 **Verhaltensbeiwert der Wand** *(SIA 261:2020, 16.7.3)*
@@ -40227,13 +40227,13 @@ $$
 a_{gd} = 1\,\mathrm{m}/\mathrm{s}^{2}
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 S = 1.45
 $$
 
-**Bauwerksklasse II** *(SIA 261:2020, Tabelle 25)*
+**Bauwerksklasse II** *(SIA 261:2020, 16.3, Tabelle 25)*
 
 $$
 \gamma_f = 1.2
@@ -40584,13 +40584,13 @@ $$
 a_{gd} = 1\,\mathrm{m}/\mathrm{s}^{2}
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 S = 1.45
 $$
 
-**Bauwerksklasse II** *(SIA 261:2020, Tabelle 25)*
+**Bauwerksklasse II** *(SIA 261:2020, 16.3, Tabelle 25)*
 
 $$
 \gamma_f = 1.2
@@ -40773,34 +40773,34 @@ $$
 a_{gd} = 1.6\,\mathrm{m}/\mathrm{s}^{2}
 $$
 
-**Baugrundklasse E** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse E** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 S = 1.7
 $$
 
-**Baugrundklasse E** *(SIA 261:2020, Tabelle 24)*
+**Bauwerksklasse III** *(SIA 261:2020, 16.3, Tabelle 25)*
+
+$$
+\gamma_f = 1.5
+$$
+
+**Baugrundklasse E** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 T_B = 0.09\,\mathrm{s}
 $$
 
-**Baugrundklasse E** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse E** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 T_C = 0.25\,\mathrm{s}
 $$
 
-**Baugrundklasse E** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse E** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 T_D = 2\,\mathrm{s}
-$$
-
-**Bauwerksklasse III** *(SIA 261:2020, Tabelle 25)*
-
-$$
-\gamma_f = 1.5
 $$
 
 **Erdbeschleunigung, wie beim Eigengewicht** *(nach Vorgabe, nicht nachgeschlagen)*
@@ -41338,34 +41338,34 @@ $$
 a_{gd} = 1\,\mathrm{m}/\mathrm{s}^{2}
 $$
 
-**Baugrundklasse D** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse D** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 S = 1.7
 $$
 
-**Baugrundklasse D** *(SIA 261:2020, Tabelle 24)*
+**Bauwerksklasse I** *(SIA 261:2020, 16.3, Tabelle 25)*
+
+$$
+\gamma_f = 1
+$$
+
+**Baugrundklasse D** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 T_B = 0.1\,\mathrm{s}
 $$
 
-**Baugrundklasse D** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse D** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 T_C = 0.5\,\mathrm{s}
 $$
 
-**Baugrundklasse D** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse D** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 T_D = 2\,\mathrm{s}
-$$
-
-**Bauwerksklasse I** *(SIA 261:2020, Tabelle 25)*
-
-$$
-\gamma_f = 1
 $$
 
 **Erdbeschleunigung, wie beim Eigengewicht** *(nach Vorgabe, nicht nachgeschlagen)*

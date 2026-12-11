@@ -1,5 +1,5 @@
 ---
-erzeugt: 078eaeffb6f8
+erzeugt: 498f3a73b868
 art: modul
 tags: [modul]
 ---
@@ -10,8 +10,8 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Ob eine Böschung auch im Erdbeben nachgewiesen wird ([[opencivil.boeschung.erdbeben#Erdbeben|Erdbeben]]),
-was man dafür wählt ([[opencivil.boeschung.erdbeben#Erdbebenwahl|Erdbebenwahl]]): die Zone, den Baugrund und die
-Bauwerksklasse wie bei einem Gebäude ([[opencivil.erdbeben.ersatzkraft]])
+was man dafür wählt ([[opencivil.boeschung.erdbeben#Erdbebenwahl|Erdbebenwahl]]): den Standort wie bei einem
+Gebäude ([[opencivil.erdbeben.standort]])
 und den Verhaltensbeiwert q_a ([[opencivil.boeschung.erdbeben#Verhaltensbeiwert|Verhaltensbeiwert]]); dazu die Zahlen
 der Kachel «Erdbeben» ([[opencivil.boeschung.erdbeben#Konstanten|VORGABEN]]), q_h und ψ_2. Daraus die
 Ersatzkraft ([[opencivil.boeschung.erdbeben#Ersatzkraft|Ersatzkraft]]), ihr Beiwert k_h und seine Herleitung
@@ -122,9 +122,7 @@ class Erdbebenwahl
 
 Was für das Erdbeben einer Böschung gewählt ist – die Zahlen q_h und ψ_2 stehen in [[opencivil.boeschung.erdbeben#Konstanten|VORGABEN]].
 
-- `zone: Erdbebenzone`
-- `baugrund: Baugrundklasse`
-- `bauwerksklasse: Bauwerksklasse`
+- `standort: Standort`
 - `q_a: Verhaltensbeiwert`
 
 ### Ersatzkraft
@@ -188,6 +186,7 @@ Gl. (23) mit den Zahlen.
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.erdbeben.ersatzkraft]]
+- [[opencivil.erdbeben.standort]]
 - [[opencivil.material.basis]]
 - [[opencivil.stabwerk.system]]
 

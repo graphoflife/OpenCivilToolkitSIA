@@ -38,6 +38,7 @@ import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import { el, leerzustand } from './dom.js';
 import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
 import { span } from './mathe.js';
+import { standortWahl, standortWort } from './standort.js';
 import {
   eintragAendern, eintragVon, katalog, zustand,
 } from './zustand.js';
@@ -184,9 +185,6 @@ function schnittGruppe(b) {
 // Der Nachweis
 // ===========================================================================
 
-/** Das Wort einer Stellung des Erdbebens, wie der Katalog es nennt: «Z2». */
-const bebenwort = (liste, wert) => katalog('erdbeben', liste).find((w) => w.wert === wert)?.beschriftung || '';
-
 /**
  * Die Kachel «Erdbeben» aus der Gruppe der Vorgaben des Kerns: davor ob
  * mit Erdbeben und, wenn ja, Zone, Baugrund und Bauwerksklasse wie im
@@ -200,17 +198,13 @@ function erdbebenKachel(b, vorgaben, aendern) {
   });
   return gruppenkapitel(vorgaben, 'Erdbeben', {
     zeichen: 'bo-erdbeben', hilfe: HILFE_ERDBEBEN,
-    wort: mit ? `Zone ${bebenwort('zonen', b.zone)}, Baugrund ${bebenwort('baugrund', b.baugrund)}, `
-      + `BWK ${bebenwort('bauwerksklassen', b.bauwerksklasse)}, q_a = ${b.q_a}` : 'ohne',
+    wort: mit ? `${standortWort(b)}, q_a = ${b.q_a}` : 'ohne',
     vor: [
       wahlBlock('Erdbeben', schalter(katalog('boeschung', 'erdbeben'), 'erdbeben',
         'Ob die Böschung auch in der Bemessungssituation Erdbeben nachgewiesen wird')),
       ...(mit ? [
-        wahlBlock('Erdbebenzone', schalter(katalog('erdbeben', 'zonen'), 'zone', 'Die Zone des Standorts')),
-        wahlBlock('Baugrundklasse', schalter(katalog('erdbeben', 'baugrund'), 'baugrund',
-          'Die Klasse des Baugrunds')),
-        wahlBlock('Bauwerksklasse', schalter(katalog('erdbeben', 'bauwerksklassen'), 'bauwerksklasse',
-          'Wie wichtig das Bauwerk nach einem Beben ist, das die Böschung trägt oder schützt')),
+        ...standortWahl(b, aendern,
+          'Wie wichtig das Bauwerk nach einem Beben ist, das die Böschung trägt oder schützt'),
         wahlBlock(['Verhaltensbeiwert ', span('q_a')], schalter(katalog('boeschung', 'verhaltensbeiwerte'), 'q_a',
           'SIA 267, Tabelle 2: je nachdem, wie weit sich Böschung oder Wand verschieben dürfen')),
       ] : []),

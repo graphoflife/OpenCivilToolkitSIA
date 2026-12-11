@@ -1,5 +1,5 @@
 ---
-erzeugt: 6419d924b64a
+erzeugt: ecedd5156e9a
 art: modul
 tags: [modul]
 ---
@@ -307,7 +307,7 @@ Verankerungskörpers (`bis`) – im Schnitt eine Reihe, s auseinander.
 
 ```python
 @dataclass
-class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag)
+class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag)
 ```
 
 Eine Böschung im Schnitt. Ohne Regeln, die das ganze Projekt aufhielten:
@@ -339,10 +339,7 @@ Bauteile rechnen weiter.
 - `gamma_Q: float = bereich(1.3, heisst='Lastbeiwert γ_Q', ueber=0.0)`
 - `gamma_R: float = bereich(1.0, heisst='Widerstandsbeiwert γ_R', ab=1.0)` – Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2.
 - `wasser: str = materialfeld('fluessigkeit', wirkt=MIT_WASSER)` – Die Kennung des Grundwassers, einer Flüssigkeit – nur wo es wirkt ([[opencivil.projekt.boeschung#Konstanten|MIT_WASSER]]).
-- `erdbeben: Erdbeben = Erdbeben.OHNE`
-- `zone: Erdbebenzone = Erdbebenzone.Z1B`
-- `baugrund: Baugrundklasse = Baugrundklasse.C`
-- `bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I`
+- `erdbeben: Erdbeben = Erdbeben.OHNE` – Mit Erdbeben: am Standort ([[opencivil.projekt.erdbeben#Standortwerte|Standortwerte]]) mit q_a.
 - `q_a: Verhaltensbeiwert = Verhaltensbeiwert.Q_15`
 - `q_h: float = bereich(1.5, heisst='Beiwert q_h', ab=1.0)` – Nie unter 1.0: Tabelle 3 beginnt dort.
 - `psi_2: float = bereich(0.6, heisst='Beiwert ψ_2', ab=0.0, bis=1.0)`
@@ -464,9 +461,9 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 - [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.core.einheiten]]
-- [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.netz]]

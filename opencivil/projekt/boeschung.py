@@ -103,9 +103,9 @@ from opencivil.boeschung.modell import Boeschungsart, Lastart, Wandwiderstand
 from opencivil.boeschung.unendlich import Hangwasser
 from opencivil.boeschung.verfahren import KREISVERFAHREN, Lamellenverfahren
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM_PRO_M, KPA, M
-from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
+from opencivil.projekt.erdbeben import Standortwerte
 from opencivil.projekt.lesen import bereich, einer_von, lesen, teil
 from opencivil.projekt.materialfelder import Wenn, materialfeld
 from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
@@ -300,7 +300,7 @@ MIT_WASSER = Wenn((
 
 
 @dataclass
-class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag):
+class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
     """
     Eine Böschung im Schnitt. Ohne Regeln, die das ganze Projekt aufhielten:
     was ihrer Zeichnung fehlt, steht in ihren Meldungen, und die anderen
@@ -343,9 +343,7 @@ class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag):
     """Die Kennung des Grundwassers, einer Flüssigkeit -- nur wo es wirkt (:data:`MIT_WASSER`)."""
 
     erdbeben: Erdbeben = Erdbeben.OHNE
-    zone: Erdbebenzone = Erdbebenzone.Z1B
-    baugrund: Baugrundklasse = Baugrundklasse.C
-    bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I
+    """Mit Erdbeben: am Standort (:class:`~opencivil.projekt.erdbeben.Standortwerte`) mit q_a."""
     q_a: Verhaltensbeiwert = Verhaltensbeiwert.Q_15
     q_h: float = bereich(1.5, heisst="Beiwert q_h", ab=1.0)
     """Nie unter 1.0: Tabelle 3 beginnt dort."""

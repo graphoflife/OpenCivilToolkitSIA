@@ -1,5 +1,5 @@
 ---
-erzeugt: 96cb53842a63
+erzeugt: 106c1fb15834
 art: modul
 tags: [modul]
 ---
@@ -252,6 +252,7 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.decke.schnitt]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.erdbeben.ersatzkraft]]
+- [[opencivil.erdbeben.standort]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]

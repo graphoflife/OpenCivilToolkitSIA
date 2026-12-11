@@ -90,7 +90,8 @@ from opencivil.erdbeben import ersatzkraft
 from opencivil.fachwerkmodell import verfahren as fachwerkverfahren
 from opencivil.mauerwerk import werk as mauerwerkswand
 from opencivil.boeschung import werk as boeschungswerk
-from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Schwingzeit
+from opencivil.erdbeben.ersatzkraft import Schwingzeit
+from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.projekt.erdbeben import ErdbebenEintrag, GeschossEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.mauerwerk import MauerwerkEintrag

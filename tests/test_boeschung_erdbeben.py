@@ -24,7 +24,7 @@ from opencivil.boeschung.modell import (
 from opencivil.boeschung.pruefen import zeichnung_pruefen
 from opencivil.boeschung.rechner import Rechner
 from opencivil.boeschung.verfahren import Lamellenverfahren, Teilfaktoren, erdbebenkraefte, sicherheit, treibend
-from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
+from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Standort
 from opencivil.projekt import Projekt
 from opencivil.projekt.beispiele_boeschung import boeschungen
 from opencivil.web import dienst
@@ -51,6 +51,8 @@ POLYGON = Linie("P1", ((-6, 10), (-1, 3), (12, -0.5), (17, 0)))
 #: Bemessung nach Tabelle 1 im Erdbeben: die veränderlichen Lasten ψ_2 = 0.6-fach, k_h = 0.1.
 STATISCH = Teilfaktoren(1.2, 1.5, 1.5, 0.6)
 BEBEN = replace(STATISCH, k_h=0.1)
+#: Zone Z2, Baugrund C, Bauwerksklasse II.
+STANDORT = Standort(Erdbebenzone.Z2, Baugrundklasse.C, Bauwerksklasse.II)
 
 
 def koerper(b, flaeche, gamma_w=10.0) -> Gleitkoerper:
@@ -112,7 +114,7 @@ class TestErdbeben(unittest.TestCase):
 
     def test_k_h_nach_gl_23(self):
         """Zone Z2, Baugrund C, BWK II, q_a = q_h = 1.5: k_h = 1.2 · 1.0 · 1.45 / (10 · 1.5 · 1.5)."""
-        wahl = Erdbebenwahl(Erdbebenzone.Z2, Baugrundklasse.C, Bauwerksklasse.II, Verhaltensbeiwert.Q_15)
+        wahl = Erdbebenwahl(STANDORT, Verhaltensbeiwert.Q_15)
         self.assertAlmostEqual(Ersatzkraft(wahl, 1.5, 0.6).k_h, 1.2 * 1.0 * 1.45 / (10.0 * 1.5 * 1.5))
         self.assertAlmostEqual(Ersatzkraft(replace(wahl, q_a=Verhaltensbeiwert.Q_20), 1.0, 0.6).k_h,
                                1.2 * 1.0 * 1.45 / (10.0 * 2.0 * 1.0))
@@ -176,7 +178,7 @@ class TestErdbeben(unittest.TestCase):
 class TestLastfaelle(unittest.TestCase):
     """Ohne und im Erdbeben, je mit und ohne die veränderlichen Lasten -- das kleinste F zählt."""
 
-    WAHL = Erdbebenwahl(Erdbebenzone.Z2, Baugrundklasse.C, Bauwerksklasse.II, Verhaltensbeiwert.Q_15)
+    WAHL = Erdbebenwahl(STANDORT, Verhaltensbeiwert.Q_15)
 
     def faelle(self, b, psi_2=0.6):
         e = Ersatzkraft(self.WAHL, 1.5, psi_2)

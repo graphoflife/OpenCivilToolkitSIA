@@ -2,7 +2,10 @@
 opencivil/projekt/erdbeben.py -- ein Gebaeude im Erdbeben, wie die Oberflaeche es beschreibt.
 
 VERANTWORTUNG:
-Der :class:`ErdbebenEintrag`: Standort und Bauwerksklasse, die
+Der Standort im Erdbeben, wie er gespeichert ist (:class:`Standortwerte`):
+Zone, Baugrund und Bauwerksklasse, an einer Stelle fuer das Gebaeude, die
+Boeschung und die Querlast einer Wand. Der :class:`ErdbebenEintrag`: sein
+Standort, die
 Verhaltensbeiwerte je Richtung, woher die Grundschwingzeit kommt, ob Grund-
 und Aufriss regelmaessig sind -- dazu die Geschosse
 (:class:`GeschossEintrag`, von unten), jedes mit seinem Kern: einer
@@ -25,9 +28,32 @@ from dataclasses import dataclass, field
 from typing import List
 
 from opencivil.core.einheiten import KN, M, S
-from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Schwingzeit
+from opencivil.erdbeben.ersatzkraft import Schwingzeit
+from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Standort
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.lesen import bereich
+
+
+@dataclass(kw_only=True)
+class Standortwerte(Beschreibung):
+    """
+    Zone, Baugrund und Bauwerksklasse im Erdbeben, flach im Eintrag, wie sie
+    gespeichert sind -- geerbt vom Gebaeude, von der Boeschung und von der
+    Querlast einer Wand. Bis 2026-12-11 stand jedes der drei Felder dreimal da.
+    Nur mit Namen anzugeben: sonst kaemen sie den Feldern der Erben in die Quere.
+    """
+
+    zone: Erdbebenzone = Erdbebenzone.Z1B
+    baugrund: Baugrundklasse = Baugrundklasse.C
+    bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I
+
+    @property
+    def standort(self) -> Standort:
+        """
+        Der Standort, wie die Rechnung ihn nimmt
+        (:class:`~opencivil.erdbeben.standort.Standort`).
+        """
+        return Standort(self.zone, self.baugrund, self.bauwerksklasse)
 
 
 @dataclass
@@ -61,7 +87,7 @@ class GeschossEintrag(Beschreibung):
 
 
 @dataclass
-class ErdbebenEintrag(BauteilEintrag):
+class ErdbebenEintrag(Standortwerte, BauteilEintrag):
     """Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2)."""
 
     BEZEICHNUNG = "Erdbeben"
@@ -69,10 +95,6 @@ class ErdbebenEintrag(BauteilEintrag):
 
     kennung: str
     name: str
-
-    zone: Erdbebenzone = Erdbebenzone.Z1B
-    baugrund: Baugrundklasse = Baugrundklasse.C
-    bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I
 
     q_x: float = bereich(1.5, heisst="Verhaltensbeiwert q_x", ab=1.0)
     q_y: float = bereich(1.5, heisst="Verhaltensbeiwert q_y", ab=1.0)

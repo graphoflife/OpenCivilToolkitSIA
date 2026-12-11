@@ -8400,15 +8400,6 @@
       "stichworte": [
         "duktile_waende",
         "gewicht",
-        "Erdbebenzone",
-        "Erdbebenzone.a_gd",
-        "Spektrumwerte",
-        "Baugrundklasse",
-        "Baugrundklasse.werte",
-        "Baugrundklasse.erklaerung",
-        "Bauwerksklasse",
-        "Bauwerksklasse.gamma_f",
-        "Bauwerksklasse.erklaerung",
         "traegheit",
         "Schwingzeit",
         "Schwingzeit.beschriftung",
@@ -8469,6 +8460,26 @@
         "Geschossbeitrag",
         "Geschossbeitrag.du",
         "beitraege"
+      ]
+    },
+    {
+      "name": "opencivil.erdbeben.standort",
+      "pfad": "Python/opencivil.erdbeben.standort.md",
+      "art": "modul",
+      "kurz": "der Standort im Erdbeben nach SIA 261:2020, 16.2 und 16.3.",
+      "stichworte": [
+        "Erdbebenzone",
+        "Erdbebenzone.a_gd",
+        "Spektrumwerte",
+        "Baugrundklasse",
+        "Baugrundklasse.werte",
+        "Baugrundklasse.erklaerung",
+        "Bauwerksklasse",
+        "Bauwerksklasse.gamma_f",
+        "Bauwerksklasse.erklaerung",
+        "Standort",
+        "Standort.beschleunigung",
+        "Standort.schreiben"
       ]
     },
     {
@@ -12077,6 +12088,8 @@
       "art": "modul",
       "kurz": "ein Gebaeude im Erdbeben, wie die Oberflaeche es beschreibt.",
       "stichworte": [
+        "Standortwerte",
+        "Standortwerte.standort",
         "GeschossEintrag",
         "ErdbebenEintrag",
         "ErdbebenEintrag.neu",

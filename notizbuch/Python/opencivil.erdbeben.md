@@ -1,5 +1,5 @@
 ---
-erzeugt: 5252e1825659
+erzeugt: aa932aaaed2c
 art: modul
 tags: [modul]
 ---
@@ -23,3 +23,4 @@ kragarm.py       der Kern als Kragarm: Querkraft, Moment und, Geschoss
 - [[opencivil.erdbeben.ersatzkraft]] – das Ersatzkraftverfahren nach SIA 261:2020, 16.5.2.
 - [[opencivil.erdbeben.kern]] – der Kern eines Geschosses: seine Teile, je um ihren Schwerpunkt.
 - [[opencivil.erdbeben.kragarm]] – der Kern als Kragarm: Querkraft, Moment und Auslenkung.
+- [[opencivil.erdbeben.standort]] – der Standort im Erdbeben nach SIA 261:2020, 16.2 und 16.3.

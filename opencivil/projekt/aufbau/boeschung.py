@@ -143,7 +143,7 @@ def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
         boeschung=boeschung, verfahren=eintrag.verfahren,
         vorgaben={f.kurz: als_groesse(eintrag, f.kurz) for g in VORGABEN for f in g.fuer(eintrag)},
         wasser=wasser, meldungen=meldungen,
-        erdbebenwahl=(Erdbebenwahl(eintrag.zone, eintrag.baugrund, eintrag.bauwerksklasse, eintrag.q_a)
+        erdbebenwahl=(Erdbebenwahl(eintrag.standort, eintrag.q_a)
                       if eintrag.erdbeben is Erdbeben.MIT else None))
     objekt.ins_rechenwerk(aufbau.werk)
     teil = Bauteil(eintrag, art, objekt, weitere_ziele=objekt.ziele())

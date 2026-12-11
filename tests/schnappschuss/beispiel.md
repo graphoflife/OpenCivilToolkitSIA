@@ -3696,34 +3696,34 @@ $$
 a_{gd} = 0.8\,\mathrm{m}/\mathrm{s}^{2}
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 S = 1.45
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, Tabelle 24)*
+**Bauwerksklasse I** *(SIA 261:2020, 16.3, Tabelle 25)*
+
+$$
+\gamma_f = 1
+$$
+
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 T_B = 0.1\,\mathrm{s}
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 T_C = 0.4\,\mathrm{s}
 $$
 
-**Baugrundklasse C** *(SIA 261:2020, Tabelle 24)*
+**Baugrundklasse C** *(SIA 261:2020, 16.2.2, Tabelle 24)*
 
 $$
 T_D = 2\,\mathrm{s}
-$$
-
-**Bauwerksklasse I** *(SIA 261:2020, Tabelle 25)*
-
-$$
-\gamma_f = 1
 $$
 
 **Erdbeschleunigung, wie beim Eigengewicht** *(nach Vorgabe, nicht nachgeschlagen)*

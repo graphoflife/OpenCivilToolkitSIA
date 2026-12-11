@@ -57,7 +57,7 @@ from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.wahl import Wahl
 from opencivil.decke.geometrie import Punkt
-from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
+from opencivil.erdbeben.standort import Standort
 
 #: Unter dieser Länge in m sind zwei Koordinaten gleich.
 TOLERANZ = 1e-6
@@ -467,9 +467,7 @@ class Wandlast:
 class Erdbebenquer:
     """Was die Ersatzkraft des Erdbebens quer zur Wand braucht -- ``z_a`` und ``h`` in m."""
 
-    zone: Erdbebenzone = Erdbebenzone.Z1B
-    baugrund: Baugrundklasse = Baugrundklasse.C
-    bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I
+    standort: Standort
     q: Verhaltensbeiwert = Verhaltensbeiwert.Q_15
     """Mit welchem q das Gebäude rechnet -- nicht die Wand: sie rechnet mit q_a."""
 

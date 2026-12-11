@@ -54,11 +54,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, List, Optional, Tuple
 
-from opencivil.core.einheiten import KN_PRO_M2, M, M_PRO_S2, Groesse
+from opencivil.core.einheiten import KN_PRO_M2, M, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.sprache import satzanfang
 from opencivil.core.wert import Wert
-from opencivil.erdbeben.ersatzkraft import Bauwerksklasse, Erdbebenzone
+from opencivil.erdbeben.standort import Bauwerksklasse, Erdbebenzone
 from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
 from opencivil.mauerwerk.modell import Pfeiler, Querlast, Seitenrand, Verhaltensbeiwert, Wand
@@ -107,8 +107,7 @@ def p_E(g_k: float, g: float, q: Querlast) -> float:
     Eigengewicht je m² in N/m², ``g`` in m/s². Siehe Dateikopf.
     """
     e = q.erdbeben
-    return (e.bauwerksklasse.gamma_f * e.zone.a_gd * e.baugrund.werte.S * g_k / (g * Q_A)
-            * max(klammer(e.z_a, e.h), 1.0))
+    return e.standort.beschleunigung * g_k / (g * Q_A) * max(klammer(e.z_a, e.h), 1.0)
 
 
 def erdbeben_schreiben(p: Protokoll, zw: Zwischenwerte, q: Querlast, g_k: Wert,
@@ -116,31 +115,22 @@ def erdbeben_schreiben(p: Protokoll, zw: Zwischenwerte, q: Querlast, g_k: Wert,
     """Die Ersatzkraft einer Querlast aus dem Erdbeben, nach Gl. (49) hergeleitet."""
     e = q.erdbeben
     p.titel(f"Erdbeben quer zur Wand – {q.name}", ebene=4)
-    p.text(f"Zone {e.zone.value}, Baugrundklasse {e.baugrund.value}, Bauwerksklasse "
-           f"{e.bauwerksklasse.value}. Die Wand schwingt so wie das Gebäude, T_a = T_1: dann ist "
-           f"die Klammer der Gl. (49) am grössten, und ihre untere Grenze gilt nie – nach "
-           f"Vorgabe, nicht nachgeschlagen, auch für eine tragende Wand. Die Kraft wirkt in "
-           f"beiden Richtungen.")
-    werte = {
-        "gf": zw.zahl(f"{q.name}.gamma_f", r"\gamma_f", e.bauwerksklasse.gamma_f,
-                      "Bedeutungsbeiwert der Bauwerksklasse", stellen=1),
-        "a": zw.wert(f"{q.name}.a_gd", "a_{gd}", Groesse.aus_si(e.zone.a_gd, M_PRO_S2), 1,
-                     "Bemessungswert der Bodenbeschleunigung"),
-        "S": zw.zahl(f"{q.name}.S", "S", e.baugrund.werte.S, "Bodenparameter", stellen=2),
+    p.text("Die Wand schwingt so wie das Gebäude, T_a = T_1: dann ist die Klammer der Gl. (49) "
+           "am grössten, und ihre untere Grenze gilt nie – nach Vorgabe, nicht nachgeschlagen, "
+           "auch für eine tragende Wand. Die Kraft wirkt in beiden Richtungen.")
+    werte = e.standort.schreiben(p, zw, vorsilbe=f"{q.name}.")
+    werte.update({
         "q": zw.zahl(f"{q.name}.q_a", "q_a", Q_A, "Verhaltensbeiwert der Wand", stellen=1),
         "z": zw.wert(f"{q.name}.z_a", "z_a", Groesse.aus_si(e.z_a, M), 2,
                      "Höhe der Wand über dem Fundament"),
         "h": zw.wert(f"{q.name}.h", "h", Groesse.aus_si(e.h, M), 2, "Höhe des Gebäudes"),
-    }
-    for kurz, referenz in (("gf", "SIA 261:2020, 16.3, Tabelle 25"),
-                           ("a", "SIA 261:2020, 16.2.1.2"),
-                           ("S", "SIA 261:2020, 16.2.2, Tabelle 24"), ("q", REFERENZ_Q_A),
-                           ("z", None), ("h", None)):
+    })
+    for kurz, referenz in (("q", REFERENZ_Q_A), ("z", None), ("h", None)):
         p.wert(werte[kurz], referenz=referenz)
     ergebnis = zw.wert(f"{q.name}.p_E", "p_E",
                        Groesse.aus_si(p_E(g_k.groesse.si, g.groesse.si, q), KN_PRO_M2), 2,
                        "Ersatzkraft des Erdbebens je m² Wand")
-    p.formel(ergebnis, r"\frac{@gf \cdot @a \cdot @S \cdot @gk}{@g \cdot @q} \cdot "
+    p.formel(ergebnis, r"\frac{@gamma_f \cdot @a_gd \cdot @S \cdot @gk}{@g \cdot @q} \cdot "
                        r"\left[3 \cdot \left(1 + \frac{@z}{@h}\right) - 0.5\right]",
              {**werte, "gk": g_k, "g": g},
              titel="Ersatzkraft des Erdbebens je m² Wand, mit T_a = T_1",
@@ -157,12 +147,12 @@ def erdbebenhinweise(wand: Wand) -> List[Meldung]:
     """
     hinweise = []
     for q in (q for lf in wand.lastfaelle for q in lf.querlasten if q.erdbeben):
-        e = q.erdbeben
-        if e.bauwerksklasse is Bauwerksklasse.III or (
-                e.bauwerksklasse is Bauwerksklasse.II
-                and e.zone in (Erdbebenzone.Z3A, Erdbebenzone.Z3B)):
-            wo = f"Bauwerksklasse {e.bauwerksklasse.value}" + (
-                f" und Zone {e.zone.value}" if e.bauwerksklasse is Bauwerksklasse.II else "")
+        e, s = q.erdbeben, q.erdbeben.standort
+        if s.bauwerksklasse is Bauwerksklasse.III or (
+                s.bauwerksklasse is Bauwerksklasse.II
+                and s.zone in (Erdbebenzone.Z3A, Erdbebenzone.Z3B)):
+            wo = f"Bauwerksklasse {s.bauwerksklasse.value}" + (
+                f" und Zone {s.zone.value}" if s.bauwerksklasse is Bauwerksklasse.II else "")
             hinweise.append(Meldung(
                 f"{q.name}: in {wo} braucht das Mauerwerk ein erhöhtes Verformungsvermögen "
                 f"({REFERENZ_VERFORMUNG}) – das prüft das Werkzeug nicht.", (q.name,),

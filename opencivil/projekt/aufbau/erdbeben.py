@@ -52,8 +52,7 @@ def bauen(art: "Bauteilart", eintrag: ErdbebenEintrag, aufbau: Aufbau) -> Bautei
             fehlt.setdefault(b.text, []).append(s.name)
     gruende = [f"{text} («{'», «'.join(namen)}»)" for text, namen in fehlt.items()]
     gebaeude = Gebaeude(
-        name=eintrag.name, zone=eintrag.zone, baugrund=eintrag.baugrund,
-        bauwerksklasse=eintrag.bauwerksklasse, schwingzeit=eintrag.schwingzeit,
+        name=eintrag.name, standort=eintrag.standort, schwingzeit=eintrag.schwingzeit,
         grundriss_regelmaessig=eintrag.grundriss_regelmaessig,
         aufriss_regelmaessig=eintrag.aufriss_regelmaessig,
         q_x=g("q_x"), q_y=g("q_y"), T1_x=g("T1_x"), T1_y=g("T1_y"),

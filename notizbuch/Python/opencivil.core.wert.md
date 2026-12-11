@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c6d0884f2a1
+erzeugt: cc15c6725c83
 art: modul
 tags: [modul]
 ---
@@ -321,6 +321,7 @@ def beschreibung(self) -> str
 - [[opencivil.durchstanzen.weg]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
+- [[opencivil.erdbeben.standort]]
 - [[opencivil.ergebnis]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.geotechnik.fundament]]

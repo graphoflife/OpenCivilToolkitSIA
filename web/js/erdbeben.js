@@ -21,7 +21,8 @@
  * im Bild unter «Diagramme». Felder, Zeichen, Einheiten und Grenzen kommen
  * aus dem Katalog (`katalog.vorgaben`, `katalog.felder`), die Stellungen der
  * Schalter und die Kriterien der Regelmässigkeit ebenso
- * (`katalog.erdbeben`, opencivil/erdbeben/ersatzkraft.py). Warum der Kern
+ * (`katalog.erdbeben`, opencivil/erdbeben/ersatzkraft.py); die Schalter des
+ * Standorts sind dieselben wie an Böschung und Wand (standort.js). Warum der Kern
  * eines Geschosses nicht rechnet, sagt der Kern der Software an ihm
  * (`zeichendaten`, opencivil/web/erdbebendaten.py).
  */
@@ -32,6 +33,7 @@ import {
 } from './bausteine.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
+import { standortWahl, standortWort } from './standort.js';
 import {
   gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
 } from './kapitel.js';
@@ -116,26 +118,13 @@ function wortVon(liste, wert) {
   return katalog('erdbeben', liste).find((w) => w.wert === wert)?.beschriftung || '';
 }
 
-/** Zone, Baugrund und Bauwerksklasse: je ein Schalter. */
+/** Zone, Baugrund und Bauwerksklasse: je ein Schalter (standort.js). */
 const STANDORT = {
   schluessel: 'standort',
   name: 'Standort und Bauwerk', titel: 'Standort und Bauwerk',
   hilfe: HILFE.standort,
-  inhalt: (h) => {
-    const aendern = (veraenderer) => eintragAendern(h.kennung, veraenderer);
-    return [karte('', [
-      wahlBlock('Erdbebenzone', wahl(h, aendern, 'zonen', 'zone', 'Die Zone des Standorts')),
-      wahlBlock('Baugrundklasse', wahl(h, aendern, 'baugrund', 'baugrund',
-        'Die Klasse des Baugrunds unter dem Gebäude')),
-      wahlBlock('Bauwerksklasse', wahl(h, aendern, 'bauwerksklassen', 'bauwerksklasse',
-        'Wie wichtig das Gebäude nach einem Beben ist')),
-    ])];
-  },
-  stand: (h) => ({
-    an: true,
-    text: `Zone ${wortVon('zonen', h.zone)}, Baugrund ${wortVon('baugrund', h.baugrund)}, `
-      + `BWK ${wortVon('bauwerksklassen', h.bauwerksklasse)}`,
-  }),
+  inhalt: (h) => [karte('', standortWahl(h, (veraenderer) => eintragAendern(h.kennung, veraenderer)))],
+  stand: (h) => ({ an: true, text: standortWort(h) }),
 };
 
 /**

@@ -10,7 +10,7 @@ Oberfläche davon zeigt.
 import unittest
 
 from opencivil.core.nachweis import OHNE_EINWIRKUNG
-from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
+from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Standort
 from opencivil.mauerwerk import knicken, querlast
 from opencivil.mauerwerk.knicken import AUSMITTE, STABILITAET
 from opencivil.mauerwerk.lasten import Abtrag
@@ -26,11 +26,11 @@ from tests.test_mauerwerk_schub import wand_mit_wind
 G_K = 3150.0
 
 
-def erdbeben(**felder):
+def erdbeben(zone=Erdbebenzone.Z2, baugrund=Baugrundklasse.C, bauwerksklasse=Bauwerksklasse.II,
+             **felder):
     """Eine Querlast aus dem Erdbeben -- Zone Z2, Baugrund C, Klasse II, z_a 1.35 m in 6 m."""
-    vorgabe = {"zone": Erdbebenzone.Z2, "baugrund": Baugrundklasse.C,
-               "bauwerksklasse": Bauwerksklasse.II, "z_a": 1.35, "h": 6.0}
-    return Querlast("QL1", erdbeben=Erdbebenquer(**{**vorgabe, **felder}))
+    return Querlast("QL1", erdbeben=Erdbebenquer(Standort(zone, baugrund, bauwerksklasse),
+                                                 **{"z_a": 1.35, "h": 6.0, **felder}))
 
 
 def schmale_wand(p, b=2.4, tuere=False, **felder):

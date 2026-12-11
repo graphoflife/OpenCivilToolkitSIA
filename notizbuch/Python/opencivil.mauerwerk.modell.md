@@ -1,5 +1,5 @@
 ---
-erzeugt: 0c67d528f237
+erzeugt: cebad70596d5
 art: modul
 tags: [modul]
 ---
@@ -595,9 +595,7 @@ class Erdbebenquer
 
 Was die Ersatzkraft des Erdbebens quer zur Wand braucht – `z_a` und `h` in m.
 
-- `zone: Erdbebenzone = Erdbebenzone.Z1B`
-- `baugrund: Baugrundklasse = Baugrundklasse.C`
-- `bauwerksklasse: Bauwerksklasse = Bauwerksklasse.I`
+- `standort: Standort`
 - `q: Verhaltensbeiwert = Verhaltensbeiwert.Q_15` – Mit welchem q das Gebäude rechnet – nicht die Wand: sie rechnet mit q_a.
 - `z_a: float = 1.5` – Wie hoch die Wand über dem Fundament des Gebäudes steht, bis zu ihrer Mitte.
 - `h: float = 3.0` – Wie hoch das Gebäude über seinem Fundament ist.
@@ -790,7 +788,7 @@ am Kopf in den Pfeiler ([[opencivil.mauerwerk.lasten|lasten]]).
 
 - [[opencivil.core.wahl]]
 - [[opencivil.decke.geometrie]]
-- [[opencivil.erdbeben.ersatzkraft]]
+- [[opencivil.erdbeben.standort]]
 
 ## Gebraucht von
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9482b7706d03
+erzeugt: abcf6d36dca8
 art: modul
 tags: [modul]
 ---
@@ -611,6 +611,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.durchstanzen.weg]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
+- [[opencivil.erdbeben.standort]]
 - [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.geotechnik.fundament]]

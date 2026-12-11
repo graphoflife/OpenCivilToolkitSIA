@@ -30,6 +30,7 @@ import { zahlText } from './cad_ansicht.js';
 import { auswahl, el, zahlfeld } from './dom.js';
 import { zeilenstand } from './kapitel.js';
 import { span } from './mathe.js';
+import { standortWahl } from './standort.js';
 import {
   ausVorlage, eintragAendern, feldangabe, katalog, neueKennung, zustand,
 } from './zustand.js';
@@ -97,11 +98,7 @@ function lastfallListe(w, q, aendern) {
 function erdbebenZeilen(w, q, aendern) {
   const p = zeichendaten(w.kennung)?.ersatzkraefte?.[q.kennung];
   return [
-    wahlBlock('Erdbebenzone', schalter(q, aendern, katalog('erdbeben', 'zonen'), 'zone', 'Die Zone des Standorts')),
-    wahlBlock('Baugrundklasse', schalter(q, aendern, katalog('erdbeben', 'baugrund'), 'baugrund',
-      'Die Klasse des Baugrunds unter dem Gebäude')),
-    wahlBlock('Bauwerksklasse', schalter(q, aendern, katalog('erdbeben', 'bauwerksklassen'), 'bauwerksklasse',
-      'Wie wichtig das Gebäude nach einem Beben ist')),
+    ...standortWahl(q, aendern),
     wahlBlock('Verhaltensbeiwert q des Gebäudes', schalter(q, aendern, stellungen('verhaltensbeiwerte'), 'q',
       'Mit welchem q das Gebäude im Erdbeben rechnet')),
     zahl(q, aendern, 'z_a', 0.1, 'bis zur Mitte der Wand'),

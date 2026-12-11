@@ -1,5 +1,5 @@
 ---
-erzeugt: b93db57b5c82
+erzeugt: f19639c9d9ec
 art: modul
 tags: [modul]
 ---
@@ -66,7 +66,8 @@ zaehlen je um ihren eigenen Schwerpunkt ([[opencivil.erdbeben.kern|.kern]]).
 
 ## QUELLE
 
-SIA 261:2020: 16.2 (Einwirkung), 16.3 (Bauwerksklassen), 16.5.1 und 16.5.2.
+SIA 261:2020: 16.2.4 (Bemessungsspektrum), 16.5.1 und 16.5.2; der Standort,
+16.2 und 16.3, in [[opencivil.erdbeben.standort|.standort]].
 Die Verhaltensbeiwerte stehen in SIA 262:2025, 4.3.9 (Tabellen 14 und 15),
 und SIA 263:2013, 4.9.1; die Beiwerte psi_2 in SIA 260:2013, Anhang A.
 
@@ -97,102 +98,6 @@ def gewicht(G_k: float, Q_k: float, psi_2: float) -> float
 Was von einem Geschoss im Beben mitschwingt: W = G_k + psi_2 Q_k
 (16.5.2.3) – SI. Die Rechnung nimmt es von hier, das Bild eines
 Gebaeudes, das noch nicht rechnet, auch ([[opencivil.web.erdbebendaten]]).
-
-### Erdbebenzone
-
-```python
-class Erdbebenzone(Wahl)
-```
-
-Die Zone des Standorts (16.2.1) – sie gibt die Bodenbeschleunigung a_gd.
-
-- `Z1A = 'Z1a'`
-- `Z1B = 'Z1b'`
-- `Z2 = 'Z2'`
-- `Z3A = 'Z3a'`
-- `Z3B = 'Z3b'`
-
-#### Erdbebenzone.a_gd
-
-```python
-@property
-def a_gd(self) -> float
-```
-
-Der Bemessungswert der Bodenbeschleunigung in m/s² (16.2.1.2).
-
-### Spektrumwerte
-
-```python
-@dataclass(frozen=True)
-class Spektrumwerte
-```
-
-Was eine Baugrundklasse dem Spektrum gibt (Tabelle 24): S, und T_B, T_C, T_D in s.
-
-- `S: float`
-- `T_B: float`
-- `T_C: float`
-- `T_D: float`
-
-### Baugrundklasse
-
-```python
-class Baugrundklasse(Wahl)
-```
-
-Die Klasse des Baugrunds (16.2.2, Tabelle 24). Klasse F gibt es hier
-nicht: dort braucht es eine spektrale Standortstudie (16.2.2.2).
-
-- `A = 'A'`
-- `B = 'B'`
-- `C = 'C'`
-- `D = 'D'`
-- `E = 'E'`
-
-#### Baugrundklasse.werte
-
-```python
-@property
-def werte(self) -> Spektrumwerte
-```
-
-#### Baugrundklasse.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
-
-Der Baugrund der Klasse, kurz und in eigenen Worten – fuer den Titel des Schalters.
-
-### Bauwerksklasse
-
-```python
-class Bauwerksklasse(Wahl)
-```
-
-Die Bauwerksklasse (16.3, Tabelle 25) – sie gibt den Bedeutungsbeiwert gamma_f.
-
-- `I = 'I'`
-- `II = 'II'`
-- `III = 'III'`
-
-#### Bauwerksklasse.gamma_f
-
-```python
-@property
-def gamma_f(self) -> float
-```
-
-Der Bedeutungsbeiwert fuer die Tragsicherheit.
-
-#### Bauwerksklasse.erklaerung
-
-```python
-@property
-def erklaerung(self) -> str
-```
 
 ### traegheit
 
@@ -280,9 +185,7 @@ Querschnittsanalyse rechnet und hat einen Beton.
 
 - `WAS = 'Gebäude'`
 - `name: str`
-- `zone: Erdbebenzone`
-- `baugrund: Baugrundklasse`
-- `bauwerksklasse: Bauwerksklasse`
+- `standort: Standort`
 - `schwingzeit: Schwingzeit`
 - `grundriss_regelmaessig: bool`
 - `aufriss_regelmaessig: bool`
@@ -437,7 +340,8 @@ einmal, dann je Richtung ([[opencivil.erdbeben.ersatzkraft#Lauf.richtung|richtun
 def _standort(self) -> Dict[str, Wert]
 ```
 
-a_gd, S, T_B, T_C, T_D, gamma_f und g – aus den Tabellen der Norm, als Werte.
+a_gd, S und gamma_f ([[opencivil.erdbeben.standort#Standort.schreiben|schreiben]]), dazu die
+Eckperioden T_B, T_C, T_D der Baugrundklasse und g – als Werte.
 
 #### Lauf._gewichte
 
@@ -557,10 +461,6 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 
 ## Konstanten
 
-- `SIA = 'SIA 261:2020'`
-- `ZIFFER_ZONE = f'{SIA}, 16.2.1.2'`
-- `ZIFFER_BAUGRUND = f'{SIA}, Tabelle 24'`
-- `ZIFFER_BWK = f'{SIA}, Tabelle 25'`
 - `ZIFFER_SPEKTRUM = f'{SIA}, 16.2.4.1'`
 - `ZIFFER_GRENZE = f'{SIA}, 16.5.2.1, (39)'`
 - `ZIFFER_T1 = f'{SIA}, 16.5.2.3, (40)'`
@@ -575,9 +475,6 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 - `NICHT_GERECHNET = 'Nicht gerechnet: die Torsion (16.5.2.7), die vertikale Komponente (1…` – Was diese Rechnung nicht kennt – grau im Ergebnis.
 - `Q_NICHT_DUKTIL = 2.0` – Das groesste q fuer nicht-duktiles Verhalten (SIA 262:2025, 4.3.9.2.2, Tabelle 14); wer mehr ansetzt, bemisst duktil (4.3.9.3.5, Tabelle 15) – und fuer Tragwaende gilt dann 4.3.9.4.
 - `ZIFFER_DUKTIL = 'SIA 262:2025, 4.3.9.2.2, Tabelle 14; 4.3.9.3.5, Tabelle 15; 4.3.9.4'`
-- `_A_GD = {Erdbebenzone.Z1A: 0.6, Erdbebenzone.Z1B: 0.8, Erdbebenzone.Z2: 1.0, …`
-- `_SPEKTRUM = {Baugrundklasse.A: Spektrumwerte(1.0, 0.07, 0.25, 2.0), Baugrundklass…`
-- `_BAUGRUND = {Baugrundklasse.A: 'Fels, darüber höchstens 5 m Lockergestein', Baugr…`
 - `REGELMAESSIG = (Regelmaessigkeit('grundriss_regelmaessig', 'Grundriss regelmässig', …` – Was der Benutzer bejaht, wenn er Grund- und Aufriss regelmaessig nennt.
 - `_Q_HINWEIS = 'Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C (SIA…` – Was ueber dem Verhaltensbeiwert steht – die Werte der Normen, in eigenen Worten.
 - `VORGABEN = (Gruppe('Verhaltensbeiwert', lambda: tuple((Feld(f'q_{r}', f'q_{r}', …` – Die Vorgaben des Gebaeudes, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
@@ -598,6 +495,7 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 - [[opencivil.core.wert]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.kragarm]]
+- [[opencivil.erdbeben.standort]]
 - [[opencivil.material.basis]]
 - [[opencivil.stabwerk.stabquerschnitt]]
 
@@ -605,12 +503,8 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.boeschung.erdbeben]]
-- [[opencivil.mauerwerk.modell]]
-- [[opencivil.mauerwerk.querlast]]
 - [[opencivil.projekt.aufbau.erdbeben]]
-- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.erdbeben]]
-- [[opencivil.projekt.mauerwerk]]
 - [[opencivil.web.api]]
 - [[opencivil.web.erdbebendaten]]
 

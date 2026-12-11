@@ -1,5 +1,5 @@
 ---
-erzeugt: 688bf16219e1
+erzeugt: d2da6ccf3731
 art: modul
 tags: [modul]
 ---
@@ -43,6 +43,7 @@ Eine Wahl: das Mitglied ist sein Text.
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.durchstanzen.systeme]]
 - [[opencivil.erdbeben.ersatzkraft]]
+- [[opencivil.erdbeben.standort]]
 - [[opencivil.fachwerkmodell.modell]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.geotechnik.setzung]]

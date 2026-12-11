@@ -3,8 +3,8 @@ opencivil/boeschung/erdbeben.py -- eine Böschung im Erdbeben: die Ersatzkraft n
 
 VERANTWORTUNG:
 Ob eine Böschung auch im Erdbeben nachgewiesen wird (:class:`Erdbeben`),
-was man dafür wählt (:class:`Erdbebenwahl`): die Zone, den Baugrund und die
-Bauwerksklasse wie bei einem Gebäude (:mod:`opencivil.erdbeben.ersatzkraft`)
+was man dafür wählt (:class:`Erdbebenwahl`): den Standort wie bei einem
+Gebäude (:mod:`opencivil.erdbeben.standort`)
 und den Verhaltensbeiwert q_a (:class:`Verhaltensbeiwert`); dazu die Zahlen
 der Kachel «Erdbeben» (:data:`VORGABEN`), q_h und ψ_2. Daraus die
 Ersatzkraft (:class:`Ersatzkraft`), ihr Beiwert k_h und seine Herleitung
@@ -46,13 +46,12 @@ from dataclasses import dataclass
 from typing import List
 
 from opencivil.boeschung.modell import Boeschung, Boeschungsart, Wandwiderstand
-from opencivil.core.einheiten import EINHEITSLOS, M_PRO_S2, Groesse
+from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
-from opencivil.erdbeben.ersatzkraft import (
-    NACH_VORGABE, ZIFFER_BAUGRUND, ZIFFER_BWK, ZIFFER_ZONE, Baugrundklasse, Bauwerksklasse, Erdbebenzone,
-)
+from opencivil.erdbeben.ersatzkraft import NACH_VORGABE
+from opencivil.erdbeben.standort import Standort
 from opencivil.material.basis import ERDBESCHLEUNIGUNG
 from opencivil.stabwerk.system import Meldung
 
@@ -147,9 +146,7 @@ VORGABEN = (Gruppe("Erdbeben", lambda erdbeben, art: (
 class Erdbebenwahl:
     """Was für das Erdbeben einer Böschung gewählt ist -- die Zahlen q_h und ψ_2 stehen in :data:`VORGABEN`."""
 
-    zone: Erdbebenzone
-    baugrund: Baugrundklasse
-    bauwerksklasse: Bauwerksklasse
+    standort: Standort
     q_a: Verhaltensbeiwert
 
 
@@ -166,8 +163,7 @@ class Ersatzkraft:
     def k_h(self) -> float:
         """k_h = γ_f · a_gd · S / (g · q_a · q_h): A = k_h · G_k, Gl. (23)."""
         w = self.wahl
-        return (w.bauwerksklasse.gamma_f * w.zone.a_gd * w.baugrund.werte.S
-                / (ERDBESCHLEUNIGUNG.si * w.q_a.q_a * self.q_h))
+        return w.standort.beschleunigung / (ERDBESCHLEUNIGUNG.si * w.q_a.q_a * self.q_h)
 
 
 def hinweise(b: Boeschung) -> List[Meldung]:
@@ -190,24 +186,14 @@ def schreiben(p: Protokoll, zw: Zwischenwerte, e: Ersatzkraft, annahme: str) -> 
     """
     p.annahme(annahme)
     w = e.wahl
-    werte = {
-        "a": zw.wert("a_gd", "a_{gd}", Groesse(w.zone.a_gd, M_PRO_S2), 1,
-                     "Bemessungswert der Bodenbeschleunigung"),
-        "S": zw.wert("S", "S", Groesse(w.baugrund.werte.S, EINHEITSLOS), 2, "Bodenparameter"),
-        "gf": zw.wert("gamma_f", r"\gamma_f", Groesse(w.bauwerksklasse.gamma_f, EINHEITSLOS), 1,
-                      "Bedeutungsbeiwert"),
-        "g": zw.wert("g", "g", ERDBESCHLEUNIGUNG, 0, "Erdbeschleunigung"),
-        "qa": zw.wert("q_a", "q_a", Groesse(w.q_a.q_a, EINHEITSLOS), 1, "Verhaltensbeiwert"),
-        "qh": zw.wert("q_h", "q_h", Groesse(e.q_h, EINHEITSLOS), 1,
-                      "Beiwert für die Ausdehnung des Bruchkörpers"),
-    }
-    for kurz, titel, referenz in (("a", f"Erdbebenzone {w.zone.value}", ZIFFER_ZONE),
-                                  ("S", f"Baugrundklasse {w.baugrund.value}", ZIFFER_BAUGRUND),
-                                  ("gf", f"Bauwerksklasse {w.bauwerksklasse.value}", ZIFFER_BWK),
-                                  ("g", "Erdbeschleunigung, wie beim Eigengewicht", NACH_VORGABE),
-                                  ("qa", "Verhaltensbeiwert, wie gewählt", REFERENZ_Q_A)):
-        p.wert(werte[kurz], titel=titel, referenz=referenz)
+    werte = w.standort.schreiben(p, zw)
+    werte["g"] = zw.wert("g", "g", ERDBESCHLEUNIGUNG, 0, "Erdbeschleunigung")
+    p.wert(werte["g"], titel="Erdbeschleunigung, wie beim Eigengewicht", referenz=NACH_VORGABE)
+    werte["q_a"] = zw.wert("q_a", "q_a", Groesse(w.q_a.q_a, EINHEITSLOS), 1, "Verhaltensbeiwert")
+    p.wert(werte["q_a"], titel="Verhaltensbeiwert, wie gewählt", referenz=REFERENZ_Q_A)
+    werte["q_h"] = zw.wert("q_h", "q_h", Groesse(e.q_h, EINHEITSLOS), 1,
+                           "Beiwert für die Ausdehnung des Bruchkörpers")
     k_h = zw.wert("k_h", "k_h", Groesse(e.k_h, EINHEITSLOS), 3, "Beiwert der Ersatzkraft des Erdbebens")
-    p.formel(k_h, r"\frac{@gf \cdot @a \cdot @S}{@g \cdot @qa \cdot @qh}", werte,
+    p.formel(k_h, r"\frac{@gamma_f \cdot @a_gd \cdot @S}{@g \cdot @q_a \cdot @q_h}", werte,
              titel="Beiwert der waagrechten Ersatzkraft A = k_h · G_k", referenz=REFERENZ_GL_23,
              name="Erdbebenbeiwert einer Böschung")

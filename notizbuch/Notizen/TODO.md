@@ -96,7 +96,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
       Verbund gilt (29) jetzt auch für Vollstahl)
 - [x] 3.8 Materialfelder überall; Löschschutz nur, wo es wirkt (2026-12-11)
 - [x] 3.9 Fabriken des Projekts: `_anlegen`, `baukasten.py` (2026-12-11)
-- [ ] 3.10 Erdbeben-Standort einmal
+- [x] 3.10 Erdbeben-Standort einmal (2026-12-11)
 - [ ] 3.11 Boden einmal (`Festigkeitswerte`, `lagen()`)
 - [ ] 3.12 Ebene Geometrie einmal (`core/ebene.py`)
   - Dabei: `gegen_uhrzeiger` steht in `decke/geometrie.py`, seit 2.6 nimmt
