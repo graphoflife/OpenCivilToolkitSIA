@@ -1,5 +1,5 @@
 ---
-erzeugt: fa7c83a77955
+erzeugt: 3cb281793965
 art: modul
 tags: [modul]
 ---
@@ -46,7 +46,7 @@ Die Schalter einer Durchstanzstelle mit ihren Stellungen – und je Lage
 ihre Art: wie die Maske ihre Masse überschreibt, ob sie eine Form hat,
 welche Masse sie je Form liest, was die Liste von ihr zeigt und welche
 Felder jede Näherungsstufe an ihr liest. Dazu, was der Nachweis an jeder
-Stelle liest (`fest`).
+Stelle liest (`fest`), und die Teile des Grundrisses (`TEILE`).
 
 ### situation
 

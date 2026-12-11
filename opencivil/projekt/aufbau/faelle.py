@@ -19,26 +19,46 @@ from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag
 from opencivil.stabwerk.system import Meldung
 
 
-def doppelte_kennungen(was: str, liste: Sequence[Any]) -> List[Meldung]:
+def doppelte_kennungen(*listen: Tuple[str, Sequence[Any]]) -> List[Meldung]:
     """
     Je Kennung, die mehrere Teile tragen, ein Fehler: an ihr haengen Lasten
     und Verweise. Bis 2026-10-16 fiel eine Last bei zwei gleichen
     Lastfall-Kennungen still in beide.
+
+    Die Listen ``(was, teile)`` eines Bauteils teilen sich ihre Kennungen --
+    das Zeichenfenster waehlt und markiert nach der Kennung allein --, darum
+    zaehlt auch eine Kennung in zwei Listen: «Mehrere Teile (Punktlasten und
+    Linienlasten)». Bis 2026-12-11 je Liste, in Decke und Wand dazu die
+    Lasten zusammen. Die Folge: nach der Liste, in der eine Kennung zuerst
+    steht, darin nach der Kennung.
     """
-    kennungen = [e.kennung for e in liste]
-    return [Meldung(f"Mehrere {was} haben die Kennung «{k}» – sie wären nicht zu "
-                    f"unterscheiden. Gerechnet wird erst mit verschiedenen.", (k,))
-            for k in sorted({k for k in kennungen if kennungen.count(k) > 1})]
+    wo: Dict[str, List[int]] = {}
+    for i, (_, teile) in enumerate(listen):
+        for teil in teile:
+            wo.setdefault(teil.kennung, []).append(i)
+    heraus = []
+    for kennung, stellen in sorted(wo.items(), key=lambda paar: (paar[1][0], paar[0])):
+        if len(stellen) < 2:
+            continue
+        *vorne, letzte = [listen[i][0] for i in dict.fromkeys(stellen)]
+        wer = f"Teile ({', '.join(vorne)} und {letzte})" if vorne else letzte
+        heraus.append(Meldung(f"Mehrere {wer} haben die Kennung «{kennung}» – sie wären nicht "
+                              f"zu unterscheiden. Gerechnet wird erst mit verschiedenen.",
+                              (kennung,)))
+    return heraus
 
 
 def faelle_pruefen(lastfaelle: Sequence[LastfallEintrag],
                    kombinationen: Sequence[LastkombinationEintrag]) -> List[Meldung]:
     """
     Die Faelle werden an ihrem Namen erkannt, zwei gleiche waeren nicht zu
-    unterscheiden -- auch nicht ein Lastfall und eine Kombination. Und das
-    Eigengewicht gehoert in einen Lastfall, nicht in zwei.
+    unterscheiden -- auch nicht ein Lastfall und eine Kombination. Das
+    Eigengewicht gehoert in einen Lastfall, nicht in zwei. Und je Fall eine
+    Kennung (:func:`doppelte_kennungen`) -- ein Diagramm nennt seinen Fall
+    nach ihr, ob Lastfall oder Kombination; bis 2026-12-11 prueften das
+    Balkensystem, Decke und Wand je selbst.
     """
-    heraus: List[Meldung] = []
+    heraus = doppelte_kennungen(("Lastfälle", lastfaelle), ("Kombinationen", kombinationen))
     namen_lf = [lf.name for lf in lastfaelle]
     namen_k = [k.name for k in kombinationen]
     for was, namen in (("Lastfälle", namen_lf), ("Kombinationen", namen_k)):

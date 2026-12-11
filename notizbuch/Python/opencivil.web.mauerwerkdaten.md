@@ -1,5 +1,5 @@
 ---
-erzeugt: f527d7c3ad2c
+erzeugt: a79064047201
 art: modul
 tags: [modul]
 ---
@@ -75,7 +75,7 @@ Zeichnung nicht rechnet. Ohne Befund ist alles leer, auch die
 def katalog() -> Dict[str, Any]
 ```
 
-Womit die Kennungen der Teile beginnen, je Liste, die Stellungen der
+Die Teile mit Vorsilbe, Namen und Form (`TEILE`), die Stellungen der
 Schalter – wie gemauert, die Stossfugen, Kopf und Fuss, die Ränder links
 und rechts, die Art eines Sturzes, die Art einer Querlast, der
 Verhaltensbeiwert des Gebäudes im Erdbeben, die Art einer Kombination,

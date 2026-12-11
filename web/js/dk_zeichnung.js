@@ -31,76 +31,52 @@
 
 import { wahlSchalter } from './bausteine.js';
 import {
-  cadApp, cadBereichMitListe, frischeAntwort, listeZeichnen, meldungenJe, teilname, umrissVon,
+  amKnoten, cadApp, cadBereichMitListe, frischeAntwort, listeDes, listeZeichnen, meldungenJe, teilAnlegen,
+  teilarten, teilname, umrissVon, vorgabenVon,
 } from './cad_app.js';
 import {
-  LASTLISTEN, deckenmeldungen, eigenschaften, neuEigenschaften, stuetzeSetzen, vorgabeBeton,
+  LASTLISTEN, deckenmeldungen, eigenschaften, neuEigenschaften, vorgabeBeton,
 } from './dk_eigenschaften.js';
 import { anteilText, grundriss } from './dk_grundriss.js';
 import { el } from './dom.js';
 import {
-  aktiverLastfall, lastfallFuerNeue, lastfallLeiste, punktlastSetzen,
+  aktiverLastfall, lastAnlegen, lastfallFuerNeue, lastfallLeiste,
 } from './lastfaelle.js';
-import { eintragVon, katalog } from './zustand.js';
-
-/** Was die Arten heissen, je Liste -- einzeln und mehrere. */
-const NAMEN = {
-  schnitte: ['Schnitt', 'Schnitte'],
-  stuetzen: ['Stütze', 'Stützen'],
-  punktlasten: ['Punktlast', 'Punktlasten'],
-  linienlasten: ['Linienlast', 'Linienlasten'],
-  linienlager: ['Linienlager', 'Linienlager'],
-  traeger: ['Träger', 'Träger'],
-  flaechenlasten: ['Flächenlast', 'Flächenlasten'],
-  zonen: ['Zone', 'Zonen'],
-  platten: ['Platte', 'Platten'],
-};
-
-/**
- * Die Arten der Decke, ihre Vorsilben vom Kern (`VORSILBEN` in
- * opencivil/projekt/decke.py). Eine Stütze und eine Punktlast vor allem:
- * sie stehen auf dem Knoten, an dem sonst eine Platte gewählt würde --
- * gewählt wird aber ihr Knoten (`waehlbar`). Ein Schnitt vor allem, was er
- * kreuzt, eine Last vor dem, worauf sie liegt, und eine Zone vor ihrer
- * Platte: sie liegen darauf.
- */
-function arten() {
-  const vorsilben = katalog('decke', 'vorsilben');
-  return [
-    ['stuetzen', 'punkt'], ['punktlasten', 'punkt'], ['schnitte', 'linie'], ['linienlasten', 'linie'],
-    ['linienlager', 'linie'], ['traeger', 'linie'], ['flaechenlasten', 'flaeche'], ['zonen', 'flaeche'],
-    ['platten', 'flaeche'],
-  ].map(([liste, form], rang) => ({
-    liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
-  }));
-}
+import { eintragVon } from './zustand.js';
 
 /** Eine Last braucht einen Lastfall -- ohne einen startet ihr Werkzeug nicht und sagt, wo er zu wählen ist. */
 function lastBereit(a) {
   return Boolean(lastfallFuerNeue(a.dk));
 }
 
-/** Meter, ein Raster bis 2 m und die Werkzeuge der Decke -- sie hängt an ihren Knoten. */
+/**
+ * Meter, ein Raster bis 2 m und die Werkzeuge der Decke -- sie hängt an
+ * ihren Knoten. Jedes Werkzeug ausser dem Knoten füllt eine Liste
+ * (`liste`): seine Teile nach der Tafel des Kerns (`TEILE` in
+ * opencivil/projekt/decke.py).
+ */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'platte', text: 'Platte', zeichen: 'cad-polygon', taste: 'p', form: 'polygon',
-      titel: 'Platte – ein Umriss aus Ecken, mit Dicke und Beton' },
-    { name: 'lager', text: 'Linienlager', zeichen: 'cad-wand', taste: 'w', form: 'linie',
+    { name: 'platte', liste: 'platten', text: 'Platte', zeichen: 'cad-polygon', taste: 'p', form: 'polygon',
+      neu: (v) => `Platte ${v.h} mm`, titel: 'Platte – ein Umriss aus Ecken, mit Dicke und Beton' },
+    { name: 'lager', liste: 'linienlager', text: 'Linienlager', zeichen: 'cad-wand', taste: 'w', form: 'linie',
       titel: 'Linienlager – eine Wand oder ein Rand: vertikal gehalten, eingespannt oder beides' },
-    { name: 'stuetze', text: 'Stütze', zeichen: 'cad-stuetze', taste: 's', form: 'knoten',
+    { name: 'stuetze', liste: 'stuetzen', text: 'Stütze', zeichen: 'cad-stuetze', taste: 's', form: 'knoten',
       titel: 'Stütze – an einen Knoten oder eine freie Stelle klicken' },
-    { name: 'traeger', text: 'Träger', zeichen: 'cad-traeger', taste: 't', form: 'linie',
+    { name: 'traeger', liste: 'traeger', text: 'Träger', zeichen: 'cad-traeger', taste: 't', form: 'linie',
       titel: 'Träger – ein Unterzug oder ein Überzug, in der Streifenmethode ein starker Streifen in der Platte' },
-    { name: 'zone', text: 'Zone', zeichen: 'cad-zone', taste: 'z', form: 'polygon',
+    { name: 'zone', liste: 'zonen', text: 'Zone', zeichen: 'cad-zone', taste: 'z', form: 'polygon',
+      neu: (v) => `Zone ${anteilText(v.anteil)}`,
       titel: 'Zone – dort geht ein eigener Anteil der Last in Richtung 1' },
-    { name: 'flaechenlast', text: 'Flächenlast', zeichen: 'cad-flaechenlast', taste: 'q', form: 'polygon',
-      bereit: lastBereit,
+    { name: 'flaechenlast', liste: 'flaechenlasten', text: 'Flächenlast', zeichen: 'cad-flaechenlast', taste: 'q',
+      form: 'polygon', bereit: lastBereit,
       titel: 'Flächenlast – ein Umriss im gewählten Lastfall; auf einer ganzen Platte im Fenster der Platte' },
-    { name: 'linienlast', text: 'Linienlast', zeichen: 'cad-linienlast', taste: 'l', form: 'linie',
+    { name: 'linienlast', liste: 'linienlasten', text: 'Linienlast', zeichen: 'cad-linienlast', taste: 'l',
+      form: 'linie',
       bereit: lastBereit, titel: 'Linienlast – von Punkt zu Punkt, im gewählten Lastfall' },
-    { name: 'punktlast', text: 'Punktlast', zeichen: 'cad-punktlast', taste: 'e', form: 'knoten',
+    { name: 'punktlast', liste: 'punktlasten', text: 'Punktlast', zeichen: 'cad-punktlast', taste: 'e', form: 'knoten',
       bereit: lastBereit, titel: 'Punktlast – an einen Knoten oder eine freie Stelle, im gewählten Lastfall' },
-    { name: 'schnitt', text: 'Schnitt', zeichen: 'cad-schnitt', taste: 'n', form: 'linie',
+    { name: 'schnitt', liste: 'schnitte', text: 'Schnitt', zeichen: 'cad-schnitt', taste: 'n', form: 'linie',
       titel: 'Schnitt – längs dieser Linie zeigt ein Ergebnisbild die Schnittkraft wie an einem Balken' },
     { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
@@ -174,39 +150,22 @@ function unterlageLeiste(a) {
 // ===========================================================================
 
 /**
- * Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns. Der
- * Beton leer heisst der erste des Projekts.
- */
-function vorgabenNeu() {
-  const vorlage = (klasse) => structuredClone(katalog('vorlagen', klasse));
-  return {
-    platten: vorlage('deckenplatte'),
-    linienlager: vorlage('linienlager'),
-    stuetzen: vorlage('stuetze'),
-    traeger: vorlage('traeger'),
-    zonen: vorlage('zone'),
-    flaechenlasten: vorlage('flaechenlast'),
-    linienlasten: vorlage('linienlast'),
-    punktlasten: vorlage('punktlast'),
-    schnitte: vorlage('deckenschnitt'),
-  };
-}
-
-/**
  * Was der Adapter einer Decke über die gemeinsame Grundlage hinaus weiss
  * (cad_app.js). Zu den Meldungen der Zeichnung nimmt er die des
  * Lastfalls, den das Fenster zeigt.
  */
 function adapter(kennung) {
   const dk = {
-    kennung, vorgaben: vorgabenNeu(), vorsilben: katalog('decke', 'vorsilben'),
-    unterlage: 'aufteilung', leiste: null, lastfall: null, lastfallHuelle: null,
+    kennung, unterlage: 'aufteilung', leiste: null, lastfall: null, lastfallHuelle: null,
   };
+  // Der Beton der nächsten Platte leer heisst der erste des Projekts (`vorgabeBeton`).
+  const arten = teilarten('decke');
   return {
     dk,
     einstellung: EINSTELLUNG,
     achsen: ['x', 'y'],
-    arten: arten(),
+    arten,
+    vorgaben: vorgabenVon(arten),
     // Der Lastfall gleich neben den Werkzeugen, wie im Balkensystem -- dann die Unterlage.
     leisteZusatz: () => {
       dk.lastfallHuelle = el('span.bs-lastfallwahl');
@@ -214,10 +173,11 @@ function adapter(kennung) {
       return el('span.dk-leistenzusatz', {}, [dk.lastfallHuelle, dk.leiste]);
     },
     name: teilname,
-    neuText,
     punktAnlegen,
-    linieAnlegen,
-    flaecheAnlegen,
+    linieAnlegen: (a, z, von, bis, werkzeug) => anlegen(a, z, werkzeug, { von, bis }),
+    flaecheAnlegen: (a, z, knoten, werkzeug) => anlegen(a, z, werkzeug, {
+      knoten, ...(werkzeug === 'platte' ? { beton: vorgabeBeton(a) } : {}),
+    }),
     zeichnen,
     // Eine Last nur in dem Lastfall, den das Fenster zeigt -- die anderen sind nicht zu sehen.
     waehlbar: (art, e) => !['stuetzen', 'punktlasten'].includes(art.liste)
@@ -229,46 +189,22 @@ function adapter(kennung) {
   };
 }
 
-/** Was das Werkzeug als Nächstes anlegt, in Worten -- für die Frage in der Seitenleiste. */
-function neuText(a, werkzeug) {
-  const v = a.dk.vorgaben;
-  if (werkzeug === 'platte') return `Platte ${v.platten.h} mm`;
-  if (werkzeug === 'zone') return `Zone ${anteilText(v.zonen.anteil)}`;
-  return EINSTELLUNG.werkzeuge.find((w) => w.name === werkzeug)?.text || '';
-}
-
 /**
  * Eine Stütze oder Punktlast an den Knoten -- gewählt bleibt der Knoten,
  * sein Fenster zeigt sie. Eine Last geht in den gezeigten Lastfall; ist
  * keiner mehr gewählt, seit das Werkzeug lief, bleibt es beim Knoten.
  */
 function punktAnlegen(a, z, knoten, werkzeug) {
-  if (werkzeug === 'stuetze') stuetzeSetzen(a, z, knoten, true);
-  const lf = werkzeug === 'punktlast' && lastfallFuerNeue(a.dk);
-  if (lf) punktlastSetzen(a, a.dk, z, knoten, true, lf);
+  if (werkzeug === 'stuetze') amKnoten(a, z, 'stuetzen', knoten, true);
+  const lastfall = werkzeug === 'punktlast' && lastfallFuerNeue(a.dk);
+  if (lastfall) amKnoten(a, z, 'punktlasten', knoten, true, { lastfall });
   return null;
 }
 
-/** Ein neuer Eintrag der Liste nach der Vorgabe ihres Werkzeugs -- eine Last im gezeigten Lastfall, sonst keiner. */
-function anlegen(a, z, liste, felder) {
-  const zusatz = {};
-  if (LASTLISTEN.includes(liste)) {
-    zusatz.lastfall = lastfallFuerNeue(a.dk);
-    if (!zusatz.lastfall) return null;
-  }
-  const kennung = a.modell.naechsteKennung(z, a.dk.vorsilben[liste]);
-  z[liste].push({ ...structuredClone(a.dk.vorgaben[liste]), kennung, ...felder, ...zusatz });
-  return kennung;
-}
-
-function linieAnlegen(a, z, von, bis, werkzeug) {
-  const liste = { traeger: 'traeger', linienlast: 'linienlasten', schnitt: 'schnitte' }[werkzeug] || 'linienlager';
-  return anlegen(a, z, liste, { von, bis });
-}
-
-function flaecheAnlegen(a, z, knoten, werkzeug) {
-  const liste = { zone: 'zonen', flaechenlast: 'flaechenlasten' }[werkzeug] || 'platten';
-  return anlegen(a, z, liste, { knoten, ...(liste === 'platten' ? { beton: vorgabeBeton(a) } : {}) });
+/** Ein Teil der Liste des Werkzeugs -- eine Last im gezeigten Lastfall, ohne einen keine. */
+function anlegen(a, z, werkzeug, felder) {
+  const liste = listeDes(a, werkzeug);
+  return LASTLISTEN.includes(liste) ? lastAnlegen(a, a.dk, z, liste, felder) : teilAnlegen(a, z, liste, felder);
 }
 
 // ===========================================================================

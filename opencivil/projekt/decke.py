@@ -57,18 +57,13 @@ from opencivil.projekt.felder import bereich, einer_von
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.materialfelder import materialfeld
-from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
+from opencivil.projekt.netz import FLAECHE, LINIE, PUNKT, Ort, Teilart, ZeichnungInDerEbene
 
 #: Was ein Ergebnisbild zeigt: eine Schnittkraft der Platte, in der FEM auch
 #: die Durchbiegung, einen erforderlichen Biegewiderstand, die Lagerkraefte
 #: -- oder Moment und Querkraft eines ganzen Trägers.
 PLATTENGROESSEN = (*BILDGROESSEN, "lager")
 DIAGRAMMGROESSEN = (*PLATTENGROESSEN, *BALKENGROESSEN)
-
-#: Womit die Kennungen der Teile einer Decke beginnen.
-VORSILBEN = {"platten": "P", "linienlager": "L", "stuetzen": "S", "traeger": "T",
-             "zonen": "Z", "flaechenlasten": "FL", "linienlasten": "LL", "punktlasten": "PL",
-             "schnitte": "SN"}
 
 
 @dataclass
@@ -235,6 +230,24 @@ class DeckenschnittEintrag(Beschreibung):
     bis: str = ""
 
 
+#: Die Teile einer Decke (:class:`~opencivil.projekt.netz.Teilart`), in der
+#: Folge, in der ein Klick trifft: Stütze und Punktlast vor allem -- sie
+#: stehen auf dem Knoten, an dem sonst eine Platte gewählt würde --, ein
+#: Schnitt vor allem, was er kreuzt, eine Last vor dem, worauf sie liegt, und
+#: eine Zone vor ihrer Platte.
+TEILE = (
+    Teilart("stuetzen", StuetzeEintrag, "S", "Stütze", "Stützen", PUNKT),
+    Teilart("punktlasten", PunktlastEintrag, "PL", "Punktlast", "Punktlasten", PUNKT),
+    Teilart("schnitte", DeckenschnittEintrag, "SN", "Schnitt", "Schnitte", LINIE),
+    Teilart("linienlasten", LinienlastEintrag, "LL", "Linienlast", "Linienlasten", LINIE),
+    Teilart("linienlager", LinienlagerEintrag, "L", "Linienlager", "Linienlager", LINIE),
+    Teilart("traeger", TraegerEintrag, "T", "Träger", "Träger", LINIE),
+    Teilart("flaechenlasten", FlaechenlastEintrag, "FL", "Flächenlast", "Flächenlasten", FLAECHE),
+    Teilart("zonen", ZoneEintrag, "Z", "Zone", "Zonen", FLAECHE),
+    Teilart("platten", DeckenplatteEintrag, "P", "Platte", "Platten", FLAECHE),
+)
+
+
 @dataclass
 class DeckendiagrammEintrag(Beschreibung):
     """
@@ -278,7 +291,7 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     BEZEICHNUNG = "Decke"
     STAMM = "Decke"
     KNOTEN = DeckenknotenEintrag
-    VORSILBEN = VORSILBEN
+    TEILE = TEILE
 
     kennung: str
     name: str
@@ -310,10 +323,6 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
-    def lagen(self) -> dict:
-        """Kennung -> ``(x, y)`` jedes Knotens, in m."""
-        return {k.kennung: (k.x, k.y) for k in self.knoten}
-
     def alle_lasten(self) -> List[Any]:
         """Jede Last der Decke: auf den Platten und gezeichnet, als Fläche, Linie und Punkt."""
         return [*(q for p in self.platten for q in p.lasten), *self.flaechenlasten,
@@ -335,58 +344,38 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         """
         if {"richtung_1", "richtung_2"} & set(felder):
             felder.setdefault("richtungen_von_hand", True)
-        netz = self.netz()
-        knoten = [self._knoten(netz, e) for e in ecken]
         beton = beton if isinstance(beton, str) else beton.kennung
-        return self._anlegen("platten", DeckenplatteEintrag,
-                             {"knoten": knoten, "beton": beton, **felder}, "Platte")
+        return self._zeichnen("platten", ecken, {"beton": beton, **felder})
 
     def lager(self, von: Ort, bis: Ort, **felder: Any) -> LinienlagerEintrag:
         """Ein Linienlager von ``von`` nach ``bis`` -- heisst so, weil die Liste ``linienlager`` heisst."""
-        netz = self.netz()
-        return self._anlegen("linienlager", LinienlagerEintrag,
-                             {"von": self._knoten(netz, von), "bis": self._knoten(netz, bis), **felder},
-                             "Linienlager")
+        return self._zeichnen("linienlager", (von, bis), felder)
 
     def stuetze(self, ort: Ort, **felder: Any) -> StuetzeEintrag:
-        return self._anlegen("stuetzen", StuetzeEintrag,
-                             {"knoten": self._knoten(self.netz(), ort), **felder}, "Stütze")
+        return self._zeichnen("stuetzen", ort, felder)
 
     def traeger_legen(self, von: Ort, bis: Ort, **felder: Any) -> TraegerEintrag:
         """Ein Träger von ``von`` nach ``bis`` -- heisst nicht ``traeger``, weil die Liste so heisst."""
-        netz = self.netz()
-        return self._anlegen("traeger", TraegerEintrag,
-                             {"von": self._knoten(netz, von), "bis": self._knoten(netz, bis), **felder},
-                             "Träger")
+        return self._zeichnen("traeger", (von, bis), felder)
 
     def zone(self, ecken: Sequence[Ort], **felder: Any) -> ZoneEintrag:
-        netz = self.netz()
-        return self._anlegen("zonen", ZoneEintrag,
-                             {"knoten": [self._knoten(netz, e) for e in ecken], **felder}, "Zone")
+        return self._zeichnen("zonen", ecken, felder)
 
     def flaechenlast(self, lastfall: Any, ecken: Sequence[Ort], **felder: Any) -> FlaechenlastEintrag:
         """Eine Flächenlast auf diesem Umriss im Lastfall ``lastfall`` (Eintrag oder Kennung)."""
-        netz = self.netz()
-        return self._anlegen("flaechenlasten", FlaechenlastEintrag,
-                             {"lastfall": kennung_von(lastfall),
-                              "knoten": [self._knoten(netz, e) for e in ecken], **felder}, "Flächenlast")
+        return self._zeichnen("flaechenlasten", ecken,
+                              {"lastfall": kennung_von(lastfall), **felder})
 
     def linienlast(self, lastfall: Any, von: Ort, bis: Ort, **felder: Any) -> LinienlastEintrag:
-        netz = self.netz()
-        return self._anlegen("linienlasten", LinienlastEintrag,
-                             {"lastfall": kennung_von(lastfall), "von": self._knoten(netz, von),
-                              "bis": self._knoten(netz, bis), **felder}, "Linienlast")
+        return self._zeichnen("linienlasten", (von, bis),
+                              {"lastfall": kennung_von(lastfall), **felder})
 
     def punktlast(self, lastfall: Any, ort: Ort, **felder: Any) -> PunktlastEintrag:
-        return self._anlegen("punktlasten", PunktlastEintrag,
-                             {"lastfall": kennung_von(lastfall), "knoten": self._knoten(self.netz(), ort),
-                              **felder}, "Punktlast")
+        return self._zeichnen("punktlasten", ort, {"lastfall": kennung_von(lastfall), **felder})
 
     def schnitt(self, von: Ort, bis: Ort) -> DeckenschnittEintrag:
         """Ein Schnitt von ``von`` nach ``bis`` -- längs ihm zeigt ein Ergebnisbild eine Schnittkraft."""
-        netz = self.netz()
-        return self._anlegen("schnitte", DeckenschnittEintrag,
-                             {"von": self._knoten(netz, von), "bis": self._knoten(netz, bis)}, "Schnitt")
+        return self._zeichnen("schnitte", (von, bis), {})
 
     def plattenlast(self, lastfall: Any, platte: Any, wert: float) -> PlattenlastEintrag:
         """

@@ -1,5 +1,5 @@
 ---
-erzeugt: f887e69bec4e
+erzeugt: 084a4dc5c9b9
 art: modul
 tags: [modul]
 ---
@@ -199,7 +199,7 @@ weiter.
 - `BEZEICHNUNG = 'Fachwerkmodell'`
 - `STAMM = 'Fachwerkmodell'`
 - `KNOTEN = ScheibenknotenEintrag`
-- `VORSILBEN = VORSILBEN`
+- `TEILE = TEILE`
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
@@ -217,14 +217,6 @@ weiter.
 - `zug_achsparallel: bool = False` – Ob nur waagrechte und senkrechte Stäbe Zug tragen – geneigte dann nur Druck ([[opencivil.fachwerkmodell.suche#Konstanten|ZUG_ACHSPARALLEL]]).
 - `fachwerk: Optional[GefundenesFachwerk] = teil(lambda: None, heisst='Gefundenes Fachwerk')` – Was die Suche zuletzt fand – siehe Dateikopf.
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
-
-#### FachwerkmodellEintrag.lagen
-
-```python
-def lagen(self) -> dict
-```
-
-Kennung -> `(x, y)` jedes Knotens, in m.
 
 #### FachwerkmodellEintrag.scheibe
 
@@ -271,7 +263,7 @@ feines Netz [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]].
 
 ## Konstanten
 
-- `VORSILBEN = {'scheiben': 'S', 'loecher': 'L', 'lager': 'A', 'lasten': 'F'}` – Womit die Kennungen der Teile eines Fachwerkmodells beginnen – «A» wie Auflager.
+- `TEILE = (Teilart('lager', ScheibenlagerEintrag, 'A', 'Lager', 'Lager', PUNKT)…` – Die Teile eines Fachwerkmodells ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: Lager und Last vor allem – sie stehen auf dem Knoten, an dem sonst eine Scheibe gewählt würde –, ein Loch vor der Scheibe, auf der es liegt. «A» wie Auflager.
 
 ## Braucht
 

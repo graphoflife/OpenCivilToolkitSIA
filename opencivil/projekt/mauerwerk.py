@@ -47,11 +47,7 @@ from opencivil.projekt.faelle import (
 )
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld
-from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
-
-#: Womit die Kennungen der Teile einer Wand beginnen -- die Lasten wie in der Decke.
-VORSILBEN = {"waende": "W", "oeffnungen": "O", "linienlasten": "LL", "punktlasten": "PL",
-             "querlasten": "QL"}
+from opencivil.projekt.netz import FLAECHE, LINIE, PUNKT, Ort, Teilart, ZeichnungInDerEbene
 
 #: Der Beiwert der Nutzlast in der quasi-ständigen Kombination einer frischen Wand:
 #: ψ_2 für Wohn- und Büroflächen, Kategorie A und B.
@@ -140,6 +136,19 @@ class WandquerlastEintrag(Standortwerte):
     h: float = bereich(3.0, heisst="Höhe des Gebäudes h", einheit=M, ueber=0.0, zeichen="h")
 
 
+#: Die Teile einer Wand (:class:`~opencivil.projekt.netz.Teilart`), in der
+#: Folge, in der ein Klick trifft: eine Last vor dem, worauf sie liegt, eine
+#: Öffnung vor der Wand. Die Lasten heissen wie in der Decke. Die Querlast
+#: zeichnet man nicht: sie steht in einer Kachel unter der Zeichnung.
+TEILE = (
+    Teilart("punktlasten", WandpunktlastEintrag, "PL", "Punktlast", "Punktlasten", PUNKT),
+    Teilart("linienlasten", WandlinienlastEintrag, "LL", "Linienlast", "Linienlasten", LINIE),
+    Teilart("oeffnungen", OeffnungEintrag, "O", "Öffnung", "Öffnungen", FLAECHE),
+    Teilart("waende", WandEintrag, "W", "Wand", "Wände", FLAECHE),
+    Teilart("querlasten", WandquerlastEintrag, "QL", "Querlast", "Querlasten", None),
+)
+
+
 @dataclass
 class WandkombinationEintrag(LastkombinationEintrag):
     """Eine Kombination der Wand: wie in der Decke, dazu wofür sie gilt."""
@@ -159,7 +168,7 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     STAMM = "Wand"
     KOMBINATION = WandkombinationEintrag
     KNOTEN = WandknotenEintrag
-    VORSILBEN = VORSILBEN
+    TEILE = TEILE
     VORGABEN = VORGABEN
 
     kennung: str
@@ -224,10 +233,6 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         return self.kombination("GZG quasi-ständig", (g, 1.0), (auflast, 1.0), (nutzlast, PSI_2),
                                 art=Kombinationsart.GEBRAUCH)
 
-    def lagen(self) -> dict:
-        """Kennung -> ``(x, y)`` jedes Knotens, in m."""
-        return {k.kennung: (k.x, k.y) for k in self.knoten}
-
     def alle_lasten(self) -> List[Any]:
         """Jede Last der Wand: als Linie, als Punkt und quer zu ihr."""
         return [*self.linienlasten, *self.punktlasten, *self.querlasten]
@@ -236,35 +241,26 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
 
     def wand(self, ecken: Sequence[Ort]) -> WandEintrag:
         """Der Umriss der Wand mit diesen Ecken."""
-        netz = self.netz()
-        return self._anlegen("waende", WandEintrag,
-                             {"knoten": [self._knoten(netz, e) for e in ecken]}, "Wand")
+        return self._zeichnen("waende", ecken, {})
 
     def oeffnung(self, ecken: Sequence[Ort], **felder: Any) -> OeffnungEintrag:
         """Eine Öffnung mit diesen Ecken -- ``sturz``, ``h_St`` und ``a`` in mm als Stichwort."""
-        netz = self.netz()
-        return self._anlegen("oeffnungen", OeffnungEintrag,
-                             {"knoten": [self._knoten(netz, e) for e in ecken], **felder},
-                             "Öffnung")
+        return self._zeichnen("oeffnungen", ecken, felder)
 
     def linienlast(self, lastfall: Any, von: Ort, bis: Ort, **felder: Any) -> WandlinienlastEintrag:
         """
         Eine waagrechte Linienlast im Lastfall ``lastfall`` (Eintrag oder
         Kennung) -- ``wert`` in kN/m und ``e`` in mm als Stichwort.
         """
-        netz = self.netz()
-        return self._anlegen("linienlasten", WandlinienlastEintrag,
-                             {"lastfall": kennung_von(lastfall), "von": self._knoten(netz, von),
-                              "bis": self._knoten(netz, bis), **felder}, "Linienlast")
+        return self._zeichnen("linienlasten", (von, bis),
+                              {"lastfall": kennung_von(lastfall), **felder})
 
     def punktlast(self, lastfall: Any, ort: Ort, **felder: Any) -> WandpunktlastEintrag:
         """
         Eine Punktlast im Lastfall ``lastfall`` -- ``wert`` und ``H`` in kN,
         ``e`` in mm als Stichwort.
         """
-        return self._anlegen("punktlasten", WandpunktlastEintrag,
-                             {"lastfall": kennung_von(lastfall),
-                              "knoten": self._knoten(self.netz(), ort), **felder}, "Punktlast")
+        return self._zeichnen("punktlasten", ort, {"lastfall": kennung_von(lastfall), **felder})
 
     def querlast(self, lastfall: Any, **felder: Any) -> WandquerlastEintrag:
         """
@@ -272,8 +268,7 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         in kN/m², aus dem Erdbeben ``zone``, ``baugrund``,
         ``bauwerksklasse``, ``q``, ``z_a`` und ``h`` in m als Stichwort.
         """
-        return self._anlegen("querlasten", WandquerlastEintrag,
-                             {"lastfall": kennung_von(lastfall), **felder}, "Querlast")
+        return self._anlegen("querlasten", {"lastfall": kennung_von(lastfall), **felder})
 
     # -- Die frische Anlage -------------------------------------------------------
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: f2e227048ae7
+erzeugt: 870bd48b529d
 art: modul
 tags: [modul]
 ---
@@ -47,15 +47,14 @@ Ein Fachwerkmodell: sein Modell und sein Verfahren, angemeldet im Rechenwerk.
 
 ## Braucht
 
-- [[opencivil.decke.geometrie]]
 - [[opencivil.fachwerkmodell.form]]
 - [[opencivil.fachwerkmodell.modell]]
 - [[opencivil.fachwerkmodell.suche]]
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.fachwerkmodell.werk]]
 - [[opencivil.projekt.aufbau]]
-- [[opencivil.projekt.aufbau.faelle]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.aufbau.zeichnung]]
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.stabwerk.system]]

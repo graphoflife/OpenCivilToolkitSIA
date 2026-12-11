@@ -169,6 +169,10 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         «erfüllt, ∞» und ausserhalb jeder Linie «nicht geführt». Jetzt
         «Keine Einwirkung → kein Nachweis.» und «nicht erfüllt».
 - [ ] 5.5 Teile der gezeichneten Apps aus einer Tafel
+  - [x] Die Tafel `TEILE` in Decke, Durchstanzen, Fachwerkmodell,
+        Mauerwerk und Böschung: Kennungen, Meldungen, Skripte und das
+        Zeichenfenster lesen sie (2026-12-11).
+  - [ ] Die Zahl der Lasten je Lastfall aus dem Kern (siehe 5.2).
 - [ ] 5.6 Erdbeben-Verlauf aus dem Kern
 - [ ] 5.7 Balkensystem:
   - [ ] Werkstoffe

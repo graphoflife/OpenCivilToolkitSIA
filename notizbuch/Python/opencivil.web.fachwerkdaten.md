@@ -1,5 +1,5 @@
 ---
-erzeugt: 8bdbe8d836af
+erzeugt: 2ea739633550
 art: modul
 tags: [modul]
 ---
@@ -158,7 +158,7 @@ Der Zustand der Form, wie die Seite ihn zurueckschickt – ebenso streng gelesen
 def katalog() -> Dict[str, Any]
 ```
 
-Womit die Kennungen der Teile beginnen, je Liste, wie ein Lager halten
+Die Teile mit Vorsilbe, Namen und Form (`TEILE`), wie ein Lager halten
 kann, welche Verfahren es gibt und wie der Schalter der Ground
 Structure heisst.
 

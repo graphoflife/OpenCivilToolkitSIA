@@ -1,5 +1,5 @@
 ---
-erzeugt: 680e1fa28ae5
+erzeugt: 5aa87bc04d3c
 art: modul
 tags: [modul]
 ---
@@ -236,8 +236,6 @@ Intervalle, die sich berühren oder überlappen, zu einem.
 - [[opencivil.fachwerkmodell.skelett]]
 - [[opencivil.fachwerkmodell.suche]]
 - [[opencivil.mauerwerk.modell]]
-- [[opencivil.projekt.aufbau.decke]]
-- [[opencivil.projekt.aufbau.fachwerkmodell]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.web.deckendaten]]

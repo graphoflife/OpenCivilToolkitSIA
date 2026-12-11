@@ -20,6 +20,10 @@ Regeln. Jede steht hier einmal:
    die sich in einem Punkt treffen, am selben Knoten und bewegen sich
    gemeinsam.
 
+Dazu, wie ein Teil auf Knoten zeigt (:class:`Form`), und die Tafel der
+Teile eines Bauteils mit Zeichnung (:class:`Teilart`, ``TEILE``): ihre
+Listen, Vorsilben und Namen, fuer Kern und Zeichenfenster einmal.
+
 Genau gleich, nicht beinahe: was zusammengehoert, faengt das Zeichenfenster
 beim Zeichnen. Eine Toleranz hier wuerde zwei Punkte, die jemand absichtlich
 einen Hundertstelmillimeter auseinander gesetzt hat, stillschweigend vereinen.
@@ -34,9 +38,11 @@ from __future__ import annotations
 
 import dataclasses
 import re
+from dataclasses import dataclass
 from typing import (Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence,
                     Tuple, Union)
 
+from opencivil.projekt.feldkatalog import katalogname
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.meldung import ProjektFehler, ort_von
 
@@ -165,18 +171,117 @@ class Netz:
         return self._lage.get(kennung)
 
 
+# ===========================================================================
+# Die Teile einer Zeichnung
+# ===========================================================================
+
+
+@dataclass(frozen=True)
+class Form:
+    """
+    Wie ein Teil auf Knoten zeigt -- in jeder Zeichnung gleich, auch im
+    Zeichenfenster (``web/js/cad_modell.js``, unter demselben ``wort``).
+    """
+
+    wort: str
+    """Wie die Seite sie nennt: ``punkt``, ``linie``, ``zug`` oder ``flaeche``."""
+
+    felder: Tuple[str, ...]
+    """Die Felder, die auf Knoten zeigen."""
+
+    knoten: Callable[[Any], Tuple[str, ...]]
+    """Die Knoten eines Teils, der Reihe nach."""
+
+    verweise: Callable[[Callable[[Ort], str], Any], Dict[str, Any]]
+    """
+    Die Felder eines neuen Teils, die auf Knoten zeigen, aus seinen Orten --
+    einem bei einem Punkt, sonst der Reihe nach --, je Ort mit seinem Knoten.
+    """
+
+
+def _reihe(knoten: Callable[[Ort], str], orte: Sequence[Ort]) -> Dict[str, Any]:
+    return {"knoten": [knoten(o) for o in orte]}
+
+
+#: An einem Knoten -- eine Stütze, ein Lager, ein Gleitkreis um seinen Mittelpunkt.
+PUNKT = Form("punkt", ("knoten",), lambda t: (t.knoten,),
+             lambda knoten, ort: {"knoten": knoten(ort)})
+
+#: Von einem Knoten zum anderen.
+LINIE = Form("linie", ("von", "bis"), lambda t: (t.von, t.bis),
+             lambda knoten, orte: {"von": knoten(orte[0]), "bis": knoten(orte[1])})
+
+#: Ein offener Linienzug, Knoten um Knoten -- eine Schicht der Böschung.
+ZUG = Form("zug", ("knoten",), lambda t: tuple(t.knoten), _reihe)
+
+#: Ein Umriss aus Knoten -- eine Platte, eine Öffnung.
+FLAECHE = Form("flaeche", ("knoten",), lambda t: tuple(t.knoten), _reihe)
+
+
+@dataclass(frozen=True)
+class Teilart:
+    """
+    Eine Zeile der Tafel ``TEILE`` eines Bauteils mit Zeichnung: eine Liste
+    seiner Teile. Daraus folgen ihre Kennungen, die Meldungen über doppelte
+    Kennungen und Verweise ins Leere
+    (:mod:`opencivil.projekt.aufbau.zeichnung`) und im Zeichenfenster Arten,
+    Vorlagen, Anlegen und Titel, über den Katalog (``teile``). Bis
+    2026-12-11 stand das je App in bis zu sieben Listen, in Python und
+    JavaScript.
+    """
+
+    liste: str
+    """Die Liste des Bauteils: ``platten``, ``gleitkreise``, …"""
+
+    klasse: type
+    """Die Klasse ihrer Teile -- unter deren Namen stehen im Katalog Vorlage und Felder."""
+
+    vorsilbe: str
+    """Womit ihre Kennungen beginnen: «P» -- P1, P2."""
+
+    heisst: str
+    """Wie eines heisst: «Platte P2»."""
+
+    mehrzahl: str
+    """Wie mehrere heissen: «3 Platten»."""
+
+    form: Optional[Form]
+    """Wie eines auf Knoten zeigt -- ``None``, wenn man es nicht zeichnet: die Querlast."""
+
+    def als_dict(self) -> Dict[str, Any]:
+        """Für die Seite: ``vorlage`` ist der Name der Klasse im Katalog, ``form`` ihr Wort."""
+        return {"liste": self.liste, "vorsilbe": self.vorsilbe, "heisst": self.heisst,
+                "mehrzahl": self.mehrzahl, "form": self.form.wort if self.form else None,
+                "vorlage": katalogname(self.klasse)}
+
+
 class ZeichnungInDerEbene:
     """
     Zeichnen ohne Oberflaeche fuer ein Bauteil, das in der Ebene ``x``, ``y``
-    in m gezeichnet wird: Decke, Mauerwerk, Fachwerkmodell und Boeschung.
-    Bis 2026-12-03 stand das in jeder der vier Klassen woertlich gleich.
+    gezeichnet wird: Decke, Mauerwerk, Fachwerkmodell und Boeschung in m,
+    Durchstanzen in mm. Bis 2026-12-03 stand das in jeder der vier Klassen
+    woertlich gleich, beim Durchstanzen bis 2026-12-11.
     """
 
     KNOTEN: type
     """Die Klasse der Knoten -- gebaut aus Kennung, ``x`` und ``y``."""
 
-    VORSILBEN: Mapping[str, str]
-    """Je Liste die Vorsilbe ihrer Kennungen, etwa ``{"platten": "P"}``."""
+    TEILE: Tuple[Teilart, ...]
+    """
+    Die Arten seiner Teile, in der Folge, in der ein Klick im Zeichenfenster
+    trifft: ein Punkt vor einer Linie vor einer Fläche, und was auf anderem
+    liegt -- eine Last, ein Loch -- vor diesem.
+    """
+
+    knoten: List[Any]
+
+    def lagen(self) -> Dict[str, Tuple[float, float]]:
+        """Kennung -> ``(x, y)`` jedes Knotens, in m."""
+        return {k.kennung: (k.x, k.y) for k in self.knoten}
+
+    def teilart(self, liste: str) -> Teilart:
+        """Die Art der Teile der Liste ``liste``."""
+        return next(art for art in self.TEILE if art.liste == liste)
 
     def netz(self) -> Netz:
         """Die Knoten zum Weiterzeichnen: gleiche Koordinaten sind ein Knoten."""
@@ -186,14 +291,24 @@ class ZeichnungInDerEbene:
         """Die Kennung des Knotens an ``ort`` -- angelegt, wenn dort noch keiner liegt."""
         return ort if isinstance(ort, str) else netz.an(*ort)
 
-    def _anlegen(self, liste: str, cls: type, felder: Mapping[str, Any], wo: str) -> Any:
+    def _zeichnen(self, liste: str, orte: Any, felder: Mapping[str, Any]) -> Any:
         """
-        Ein neues Element der Liste ``liste`` mit der naechsten Kennung,
-        gelesen aus ``felder`` wie aus der Datei, und angehaengt. Eine Meldung
-        nennt das Bauteil und ``wo``: «Decke 'EG': Platte».
+        Ein neues Teil der Liste ``liste`` an ``orte`` -- einem bei einem
+        Punkt, sonst der Reihe nach --, wie :meth:`_anlegen`.
         """
-        eintrag = lesen(cls, felder, f"{ort_von(self)}: {wo}",
-                        cls(kennung=neue_kennung(self, self.VORSILBEN[liste],
-                                                 (e.kennung for e in getattr(self, liste)))))
-        getattr(self, liste).append(eintrag)
+        netz = self.netz()
+        verweise = self.teilart(liste).form.verweise(lambda ort: self._knoten(netz, ort), orte)
+        return self._anlegen(liste, {**verweise, **felder})
+
+    def _anlegen(self, liste: str, felder: Mapping[str, Any]) -> Any:
+        """
+        Ein neues Teil der Liste ``liste`` mit der naechsten Kennung, gelesen
+        aus ``felder`` wie aus der Datei, und angehaengt. Eine Meldung nennt
+        das Bauteil und die Art: «Decke 'EG': Platte».
+        """
+        art = self.teilart(liste)
+        teile = getattr(self, liste)
+        eintrag = lesen(art.klasse, felder, f"{ort_von(self)}: {art.heisst}", art.klasse(
+            kennung=neue_kennung(self, art.vorsilbe, (e.kennung for e in teile))))
+        teile.append(eintrag)
         return eintrag

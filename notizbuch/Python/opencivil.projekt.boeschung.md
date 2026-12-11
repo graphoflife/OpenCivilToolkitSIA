@@ -1,5 +1,5 @@
 ---
-erzeugt: 557befdafa58
+erzeugt: b1a8e55880b8
 art: modul
 tags: [modul]
 ---
@@ -316,7 +316,7 @@ Bauteile rechnen weiter.
 - `BEZEICHNUNG = 'Böschung'`
 - `STAMM = 'Böschung'`
 - `KNOTEN = BoeschungsknotenEintrag`
-- `VORSILBEN = VORSILBEN`
+- `TEILE = TEILE`
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
@@ -344,14 +344,6 @@ Bauteile rechnen weiter.
 - `q_h: float = bereich(1.5, heisst='Beiwert q_h', ab=1.0)` – Nie unter 1.0: Tabelle 3 beginnt dort.
 - `psi_2: float = bereich(0.6, heisst='Beiwert ψ_2', ab=0.0, bis=1.0)`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
-
-#### BoeschungEintrag.lagen
-
-```python
-def lagen(self) -> dict
-```
-
-Kennung -> `(x, y)` jedes Knotens, in m.
 
 #### BoeschungEintrag.unendlich_lang
 
@@ -450,8 +442,8 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 
 ## Konstanten
 
-- `VORSILBEN = {'schichten': 'S', 'grundwasser': 'W', 'absenkung': 'AS', 'gleitkreis…` – Womit die Kennungen der Teile einer Böschung beginnen.
 - `HOECHSTENS = 30` – Wie viele Mittelpunkte je Richtung und Radien ein Suchraster höchstens hat – siehe Dateikopf.
+- `TEILE = (Teilart('gleitkreise', GleitkreisEintrag, 'G', 'Gleitkreis', 'Gleitk…` – Die Teile einer Böschung ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: der Gleitkreis zuerst – ein Klick auf seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt. Lasten, Wände, Anker, das Gleitpolygon und die Spiegel vor den Schichten: liegen sie auf einer ihrer Linien, trifft ein Klick sie. Das Suchraster zuletzt: eine Fläche trifft ein Klick nur, wo kein Punkt und keine Linie liegt.
 - `MIT_WASSER = Wenn(({'art': (Boeschungsart.BELIEBIG,), 'grundwasser': (True,)}, {'a…` – Wann das Grundwasser einer Böschung wirkt: gezeichnet mit einem Grundwasserspiegel, als unendlich lange Böschung mit hangparallelem Wasser. Nur dort schützt es sein Material, nur dort steht seine Wahl in der Maske – bis 2026-12-11 baute boeschung.js die Regel nach.
 
 ## Braucht

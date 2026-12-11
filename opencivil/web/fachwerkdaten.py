@@ -38,7 +38,7 @@ from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.fachwerkmodell.werk import Fachwerkbefund, offen_meldungen
 from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.fachwerkmodell import einstellung_von, modell_von
-from opencivil.projekt.fachwerkmodell import VORSILBEN, FachwerkmodellEintrag, GefundenesFachwerk
+from opencivil.projekt.fachwerkmodell import TEILE, FachwerkmodellEintrag, GefundenesFachwerk
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.stabwerk.system import Meldung
 from opencivil.web.anzeige import zahl
@@ -236,11 +236,11 @@ def _formzustand(roh: Optional[Mapping[str, Any]]) -> Optional[Formzustand]:
 
 def katalog() -> Dict[str, Any]:
     """
-    Womit die Kennungen der Teile beginnen, je Liste, wie ein Lager halten
+    Die Teile mit Vorsilbe, Namen und Form (``TEILE``), wie ein Lager halten
     kann, welche Verfahren es gibt und wie der Schalter der Ground
     Structure heisst.
     """
-    return {"vorsilben": dict(VORSILBEN),
+    return {"teile": [art.als_dict() for art in TEILE],
             "halt": stellungen(Halt, bild="halt"),
             "verfahren": stellungen(Verfahren, bild="fw-verfahren"),
             "zug": {"beschriftung": ZUG_ACHSPARALLEL, "titel": ZUG_ACHSPARALLEL_ERKLAERUNG}}

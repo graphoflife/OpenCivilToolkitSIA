@@ -41,6 +41,9 @@ const zeichendaten = (kennung) => zustand.loesung?.zeichendaten?.[kennung] || nu
 /** Die Stellungen eines Schalters der Wand, wie der Kern sie nennt. */
 const stellungen = (liste) => katalog('mauerwerk', liste);
 
+/** Womit die Kennung einer Querlast beginnt: aus der Tafel der Teile (`TEILE` in opencivil/projekt/mauerwerk.py). */
+const vorsilbe = () => katalog('mauerwerk', 'teile').find((t) => t.liste === 'querlasten').vorsilbe;
+
 const HILFE = [
   ['Querlast', 'quer zur Wand, gleichmässig über ihre ganze Ansicht, in einem Lastfall – mehrere im selben Lastfall zählen zusammen'],
   ['Lastfall', 'wie bei den Lasten der Zeichnung: die Kombinationen geben ihm seinen Beiwert'],
@@ -130,7 +133,7 @@ function neueQuerlast(w) {
   eintragAendern(w.kennung, (x) => {
     const lastfall = x.lastfaelle.filter((lf) => !lf.eigengewicht).at(-1)?.kennung ?? '';
     x.querlasten.push(ausVorlage('wandquerlast', {
-      kennung: neueKennung(x, katalog('mauerwerk', 'vorsilben').querlasten, x.querlasten), lastfall,
+      kennung: neueKennung(x, vorsilbe(), x.querlasten), lastfall,
     }));
   });
 }

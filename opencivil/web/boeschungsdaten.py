@@ -44,7 +44,7 @@ from opencivil.core.rechenwerk import Loesung
 from opencivil.core.wahl import stellungen
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Aufbau
-from opencivil.projekt.boeschung import VORSILBEN
+from opencivil.projekt.boeschung import TEILE
 
 #: Wie weit das Bild die unterste Schicht unter den tiefsten Punkt der Zeichnung
 #: füllt: ein Viertel ihrer Höhe, mindestens 2 m -- nur fürs Auge.
@@ -260,7 +260,7 @@ def _unten(b: Boeschung) -> float:
 
 def katalog() -> Dict[str, Any]:
     """
-    Womit die Kennungen der Teile beginnen, je Liste, welche Werte ein Boden
+    Die Teile mit Vorsilbe, Namen und Form (``TEILE``), welche Werte ein Boden
     je Verhalten liest -- die Felder einer Schicht in der Seitenleiste --,
     welche Verfahren es für einen Kreis gibt -- ein Polygon rechnet nach
     Janbu --, die Stellungen der Schalter einer Last und einer Wand,
@@ -269,7 +269,7 @@ def katalog() -> Dict[str, Any]:
     Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes --, die Arten
     einer Böschung und ob Wasser im Hang strömt.
     """
-    return {"vorsilben": dict(VORSILBEN),
+    return {"teile": [art.als_dict() for art in TEILE],
             "boden": {v.value: list(WERTE[v]) for v in Verhalten},
             "verfahren": stellungen(KREISVERFAHREN, bild="bo-verfahren"),
             "lastarten": stellungen(Lastart),

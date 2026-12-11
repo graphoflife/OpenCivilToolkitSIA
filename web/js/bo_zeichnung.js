@@ -58,8 +58,8 @@ import {
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import {
-  auswahlEigenschaften, cadApp, cadBereichMitListe, jaNein, meldungenJe, meldungszeilen, teilname, umrissVon,
-  vorgabe, zahlfeldMitVar, zugleich,
+  auswahlEigenschaften, auswahltitel, cadApp, cadBereichMitListe, jaNein, listeDes, meldungenJe, meldungszeilen,
+  teilAnlegen, teilarten, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { rechteckBefehl } from './cad_befehle.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
@@ -69,64 +69,39 @@ import {
   eintragVon, feldangabe, katalog, stellungWort, zustand,
 } from './zustand.js';
 
-/** Was die Arten heissen, je Liste -- einzeln und mehrere. */
-const NAMEN = {
-  gleitkreise: ['Gleitkreis', 'Gleitkreise'],
-  polygone: ['Gleitpolygon', 'Gleitpolygone'],
-  grundwasser: ['Grundwasserspiegel', 'Grundwasserspiegel'],
-  absenkung: ['Absenkung', 'Absenkungen'],
-  schichten: ['Schicht', 'Schichten'],
-  raster: ['Suchraster', 'Suchraster'],
-  lasten: ['Last', 'Lasten'],
-  waende: ['Wand', 'Wände'],
-  anker: ['Anker', 'Anker'],
-};
-
 /**
- * Die Arten der Böschung, ihre Vorsilben vom Kern (`VORSILBEN` in
- * opencivil/projekt/boeschung.py). Der Gleitkreis zuerst: ein Klick auf
- * seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt.
- * Lasten, Wände, Anker, das Gleitpolygon, der Grundwasserspiegel und die
- * Absenkung vor den Schichten: liegen sie auf einer ihrer Linien, trifft
- * ein Klick sie.
- * Das Suchraster zuletzt: eine Fläche trifft ein Klick nur, wo kein Punkt
- * und keine Linie liegt.
+ * Meter und ein Raster bis 5 m: ein Hang ist grösser als eine Wand. Jedes
+ * Werkzeug ausser dem Knoten füllt eine Liste (`liste`): seine Teile nach
+ * der Tafel des Kerns (`TEILE` in opencivil/projekt/boeschung.py).
  */
-function arten() {
-  const vorsilben = katalog('boeschung', 'vorsilben');
-  return [['gleitkreise', 'punkt'], ['lasten', 'linie'], ['waende', 'linie'], ['anker', 'linie'],
-    ['polygone', 'zug'], ['grundwasser', 'zug'], ['absenkung', 'zug'], ['schichten', 'zug'], ['raster', 'flaeche']]
-    .map(([liste, form], rang) => ({
-      liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
-    }));
-}
-
-/** Meter und ein Raster bis 5 m: ein Hang ist grösser als eine Wand. */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'schicht', text: 'Schicht', zeichen: 'cad-schicht', taste: 's', form: 'zug',
+    { name: 'schicht', liste: 'schichten', text: 'Schicht', zeichen: 'cad-schicht', taste: 's', form: 'zug',
       titel: 'Schicht – die Linie ihrer Oberkante, Punkt um Punkt von einem Rand des Schnitts zum anderen; '
         + 'die oberste ist das Gelände' },
-    { name: 'grundwasser', text: 'Grundwasser', zeichen: 'cad-grundwasser', taste: 'w', form: 'zug',
+    { name: 'grundwasser', liste: 'grundwasser', text: 'Grundwasser', zeichen: 'cad-grundwasser', taste: 'w',
+      form: 'zug',
       titel: 'Grundwasser – der Spiegel, Punkt um Punkt von einem Rand des Schnitts zum anderen' },
-    { name: 'absenkung', text: 'Absenkung', zeichen: 'cad-absenkung', taste: 'n', form: 'zug',
+    { name: 'absenkung', liste: 'absenkung', text: 'Absenkung', zeichen: 'cad-absenkung', taste: 'n', form: 'zug',
       titel: 'Absenkung – der Spiegel nach einer raschen Absenkung, Punkt um Punkt von Rand zu Rand, '
         + 'nirgends höher als das Grundwasser' },
-    { name: 'gleitkreis', text: 'Gleitkreis', zeichen: 'cad-gleitkreis', taste: 'g', form: 'knoten',
+    { name: 'gleitkreis', liste: 'gleitkreise', text: 'Gleitkreis', zeichen: 'cad-gleitkreis', taste: 'g',
+      form: 'knoten',
       titel: 'Gleitkreis – seinen Mittelpunkt setzen; den Radius gibt das Feld r in der Leiste' },
-    { name: 'gleitpolygon', text: 'Gleitpolygon', zeichen: 'cad-gleitpolygon', taste: 'p', form: 'zug',
+    { name: 'gleitpolygon', liste: 'polygone', text: 'Gleitpolygon', zeichen: 'cad-gleitpolygon', taste: 'p',
+      form: 'zug',
       titel: 'Gleitpolygon – die Gleitfläche Punkt um Punkt, etwa längs einer weichen Schicht; gerechnet '
         + 'nach Janbu. Beide Enden auf oder über dem Gelände' },
-    { name: 'raster', text: 'Suchraster', zeichen: 'cad-raster', taste: 'r', form: 'polygon',
+    { name: 'raster', liste: 'raster', text: 'Suchraster', zeichen: 'cad-raster', taste: 'r', form: 'polygon',
       befehl: rechteckBefehl('raster'),
       titel: 'Suchraster – ein Viereck aus zwei Ecken, darin die Mittelpunkte der Kreise; '
         + 'ihre Zahl und die Radien gibt die Leiste' },
-    { name: 'last', text: 'Last', zeichen: 'cad-gelaendelast', taste: 'l', form: 'linie',
+    { name: 'last', liste: 'lasten', text: 'Last', zeichen: 'cad-gelaendelast', taste: 'l', form: 'linie',
       titel: 'Last – von einem Ende zum anderen; sie liegt lotrecht auf dem Gelände zwischen ihnen, '
         + 'q und ihre Art gibt die Leiste' },
-    { name: 'wand', text: 'Wand', zeichen: 'cad-baugrubenwand', taste: 'b', form: 'linie',
+    { name: 'wand', liste: 'waende', text: 'Wand', zeichen: 'cad-baugrubenwand', taste: 'b', form: 'linie',
       titel: 'Wand – etwa ein Baugrubenabschluss, vom Kopf zum Fuss; ihren Widerstand gibt die Leiste' },
-    { name: 'anker', text: 'Anker', zeichen: 'cad-anker', taste: 'a', form: 'linie',
+    { name: 'anker', liste: 'anker', text: 'Anker', zeichen: 'cad-anker', taste: 'a', form: 'linie',
       titel: 'Anker – vom Kopf bis zum Ende seines Verankerungskörpers; seine Werte gibt die Leiste' },
     { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
@@ -135,12 +110,6 @@ const EINSTELLUNG = {
   stellen: 2,
   massstab: [0.2, 20000],
   verbunden: true,
-};
-
-/** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
-const LISTE_VON = {
-  schicht: 'schichten', grundwasser: 'grundwasser', absenkung: 'absenkung', gleitkreis: 'gleitkreise',
-  gleitpolygon: 'polygone', raster: 'raster', last: 'lasten', wand: 'waende', anker: 'anker',
 };
 
 /** Um wie viel die Pfeile eines Feldes des Bodens die Zahl ändern. */
@@ -163,70 +132,25 @@ export function zeichenbereich(eintrag, listeBauen) {
   return cadBereichMitListe(fensterVon(eintrag.kennung), listeBauen);
 }
 
-/** Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns. */
-function vorgabenNeu() {
-  const vorlage = (klasse) => structuredClone(katalog('vorlagen', klasse));
-  return {
-    schichten: vorlage('boeschungsschicht'),
-    grundwasser: vorlage('grundwasser'),
-    absenkung: vorlage('absenkung'),
-    gleitkreise: vorlage('gleitkreis'),
-    polygone: vorlage('gleitpolygon'),
-    raster: vorlage('suchraster'),
-    lasten: vorlage('boeschungslast'),
-    waende: vorlage('boeschungswand'),
-    anker: vorlage('boeschungsanker'),
-  };
-}
-
 /**
  * Was der Adapter einer Böschung über die gemeinsame Grundlage hinaus weiss
- * (cad_app.js).
+ * (cad_app.js). Was ihre Werkzeuge anlegen, legt diese an: je eines ein Teil
+ * seiner Liste, nach der Vorgabe, gewählt danach.
  */
 function adapter(kennung) {
-  const bo = { kennung, vorgaben: vorgabenNeu(), vorsilben: katalog('boeschung', 'vorsilben') };
+  const arten = teilarten('boeschung');
   return {
-    bo,
+    bo: { kennung },
     einstellung: EINSTELLUNG,
     achsen: ['x', 'y'],
-    arten: arten(),
+    arten,
+    vorgaben: vorgabenVon(arten),
     name: teilname,
-    neuText: (a, werkzeug) => EINSTELLUNG.werkzeuge.find((w) => w.name === werkzeug)?.text || '',
-    punktAnlegen,
-    linieAnlegen,
-    zugAnlegen: listeAnlegen,
-    flaecheAnlegen: listeAnlegen,
     zeichnen,
     umriss: () => umrissVon((eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [30, 15]]),
     eigenschaften,
     neuEigenschaften,
   };
-}
-
-/** Ein neuer Eintrag der Liste nach der Vorlage seines Werkzeugs, an den Knoten `orte` -- seine Kennung. */
-function anlegen(a, z, liste, orte) {
-  const kennung = a.modell.naechsteKennung(z, a.bo.vorsilben[liste]);
-  z[liste].push({ ...structuredClone(a.bo.vorgaben[liste]), kennung, ...orte });
-  return kennung;
-}
-
-/** Ein Gleitkreis um den Knoten, gewählt -- ein Klick mit dem Werkzeug «Knoten» legt nur ihn an. */
-function punktAnlegen(a, z, knoten, werkzeug) {
-  return werkzeug === 'gleitkreis' ? anlegen(a, z, 'gleitkreise', { knoten }) : null;
-}
-
-/** Eine Strecke wird eine Last, eine Wand oder ein Anker -- nach der Vorlage des Werkzeugs. */
-function linieAnlegen(a, z, von, bis, werkzeug) {
-  return anlegen(a, z, LISTE_VON[werkzeug], { von, bis });
-}
-
-/**
- * Ein Linienzug wird eine Schicht, ein Grundwasserspiegel, eine Absenkung
- * oder ein Gleitpolygon, ein Viereck ein Suchraster -- nach der Vorlage
- * des Werkzeugs.
- */
-function listeAnlegen(a, z, knoten, werkzeug) {
-  return anlegen(a, z, LISTE_VON[werkzeug], { knoten });
 }
 
 /**
@@ -418,7 +342,7 @@ const NEU = {
  */
 function neuEigenschaften(a, werkzeug) {
   if (!NEU[werkzeug]) return { inhalt: [], schluessel: werkzeug };
-  const v = a.bo.vorgaben[LISTE_VON[werkzeug]];
+  const v = a.adapter.vorgaben[listeDes(a, werkzeug)];
   const { wert, setzen } = vorgabe(a, v);
   return { inhalt: NEU[werkzeug]([v], wert, setzen), schluessel: JSON.stringify([werkzeug, v]) };
 }
@@ -447,7 +371,7 @@ function teilEigenschaften(a, z, kennungen, liste, felder, hinweis) {
   const { gewaehlt, wert, setzen } = zugleich(a, z, liste, kennungen);
   const halt = liste === 'lasten' ? null : haltText(a, kennungen, liste);
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} ${NAMEN[liste][1]}`,
+    titel: auswahltitel(a, kennungen, liste),
     inhalt: [
       ...felder(gewaehlt, wert, setzen),
       halt ? el('p.cad-hinweis-klein', { text: halt }) : null,
@@ -506,7 +430,7 @@ function kreisEigenschaften(a, z, kennungen) {
   const kern = kennungen.length === 1 ? koerperVomKern(a, kennungen[0]) : null;
   const zweck = wert('ausschliessen') === VAR ? VAR : Boolean(wert('ausschliessen'));
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Gleitkreise`,
+    titel: auswahltitel(a, kennungen, 'gleitkreise'),
     inhalt: [
       ...radiusFelder(gewaehlt, wert, setzen),
       wahlBlock('Zweck', wahlSchalter({
@@ -531,7 +455,7 @@ function kreisEigenschaften(a, z, kennungen) {
 function polygonEigenschaften(a, z, kennungen) {
   const kern = kennungen.length === 1 ? koerperVomKern(a, kennungen[0]) : null;
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Gleitpolygone`,
+    titel: auswahltitel(a, kennungen, 'polygone'),
     inhalt: [
       kern ? el('p.cad-hinweis-klein', { text: kern.text }) : null,
       ...meldungszeilen(a, kennungen),
@@ -551,7 +475,7 @@ function rasterEigenschaften(a, z, kennungen) {
   const kern = kennungen.length === 1 ? rasterVomKern(a, kennungen[0]) : null;
   const aus = kern?.ausschluss;
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Suchraster`,
+    titel: auswahltitel(a, kennungen, 'raster'),
     inhalt: [
       ...rasterFelder(gewaehlt, wert, setzen),
       kern?.text ? el('p.cad-hinweis-klein', { text: kern.text }) : null,
@@ -576,8 +500,7 @@ function rasterEigenschaften(a, z, kennungen) {
 /** Ein Gleitkreis, der ausschliesst, wie der Kern ihn vorschlägt (`ausschluss`, boeschungsdaten.py). */
 function kreisAusschliessen(a, { mitte, r }) {
   a.aendern((z) => {
-    const kennung = anlegen(a, z, 'gleitkreise', { knoten: a.modell.knotenAn(z, mitte) });
-    Object.assign(z.gleitkreise.find((k) => k.kennung === kennung), { r, ausschliessen: true });
+    teilAnlegen(a, z, 'gleitkreise', { knoten: a.modell.knotenAn(z, mitte), r, ausschliessen: true });
   });
 }
 
@@ -585,7 +508,7 @@ function kreisAusschliessen(a, { mitte, r }) {
 function schichtEigenschaften(a, z, kennungen) {
   const { gewaehlt, wert, setzen } = zugleich(a, z, 'schichten', kennungen);
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Schichten`,
+    titel: auswahltitel(a, kennungen, 'schichten'),
     inhalt: [...bodenFelder(gewaehlt, wert, setzen), ...meldungszeilen(a, kennungen)],
   };
 }
@@ -601,7 +524,7 @@ const ABSENKUNG = 'Nach einer raschen Absenkung steht das freie Wasser bis hier;
 const spiegelEigenschaften = (liste, hinweis) => (a, z, kennungen) => {
   const meldungen = meldungszeilen(a, kennungen);
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} ${NAMEN[liste][1]}`,
+    titel: auswahltitel(a, kennungen, liste),
     inhalt: meldungen.length ? meldungen : [el('p.cad-hinweis-klein', { text: hinweis })],
   };
 };

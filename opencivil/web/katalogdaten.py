@@ -45,7 +45,7 @@ from opencivil.projekt.aus_system import Stabwahl
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.decke import DIAGRAMMGROESSEN as DECKENGROESSEN
-from opencivil.projekt.decke import VORSILBEN as DECKENVORSILBEN
+from opencivil.projekt.decke import TEILE as DECKENTEILE
 from opencivil.projekt.felder import wahl_von
 from opencivil.projekt.feldkatalog import eintragsklassen, feldangaben
 from opencivil.projekt.projekt import Projekt
@@ -227,9 +227,9 @@ def katalog() -> dict:
         # Felder der Nachweis mit jeder Stellung liest.
         "durchstanzen": durchstanzdaten.wahlen(),
         # Wie eine Decke die Last auf ihre zwei Richtungen aufteilt -- und
-        # womit die Kennungen ihrer Teile beginnen, je Liste.
+        # ihre Teile mit Vorsilbe, Namen und Form (``TEILE``).
         "decke": {
-            "vorsilben": dict(DECKENVORSILBEN),
+            "teile": [art.als_dict() for art in DECKENTEILE],
             "verfahren": stellungen(Verfahren, bild="verfahren"),
             "aufteilungen": stellungen(Aufteilung),
             # Was ein Ergebnisbild zeigt -- kurz im Schalter, lang ueber dem

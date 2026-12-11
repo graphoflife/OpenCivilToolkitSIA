@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e826cd6fb92
+erzeugt: 18c60a308b5b
 art: modul
 tags: [modul]
 ---
@@ -207,10 +207,11 @@ eine wie jede, nur kennt der Stahlbau aus seiner Lage seine Bleche.
 class Verweis
 ```
 
-Wie ein Element auf Knoten verweist – und wie seine Lagen im Element heissen.
+Wie ein Element auf Knoten verweist – in der Form jeder Zeichnung
+([[opencivil.projekt.netz#Form|Form]]; bis 2026-12-11 stand sie hier ein
+zweites Mal) – und wie seine Lagen im Element heissen.
 
-- `felder: Tuple[str, ...]` – Die Felder der Beschreibung, die auf Knoten verweisen: statt ihrer kommen die Lagen mit.
-- `knoten: Callable[[Any], Sequence[Any]]` – Die Knoten eines Elements, der Reihe nach.
+- `form: netz.Form` – Statt der Felder, die auf Knoten verweisen, kommen die Lagen mit.
 - `lagen: Callable[[List[Lage]], Dict[str, Any]]` – Ihre Lagen, wie das Element sie traegt.
 
 ### Unaufloesbar
@@ -285,9 +286,9 @@ mit Name und Kennung, Koordinaten in mm – siehe [[opencivil.projekt.qa_element
 
 - `SCHNITTE = range(1, 9)` – Schnitte eines Buegels durch eine Schubwand: so viele Schenkel kreuzen sie.
 - `Lage = Tuple[float, float]` – Eine Lage in der Zeichnung, `(y, z)` in mm.
-- `ECKEN = Verweis(('knoten',), lambda e: e.knoten, lambda o: {'punkte': tuple(o…` – Ein Polygon: seine Ecken, `punkte`.
-- `PUNKT = Verweis(('knoten',), lambda e: (e.knoten,), lambda o: {'lage': o[0]})` – Ein Punkt – ein Stab, ein Profil in seiner Mitte, eine Decke an ihrer Ecke: `lage`.
-- `LINIE = Verweis(('von', 'bis'), lambda e: (e.von, e.bis), lambda o: {'von': o…` – Eine Linie: Anfang und Ende, `von` und `bis`.
+- `ECKEN = Verweis(netz.FLAECHE, lambda o: {'punkte': tuple(o)})` – Ein Polygon: seine Ecken, `punkte`.
+- `PUNKT = Verweis(netz.PUNKT, lambda o: {'lage': o[0]})` – Ein Punkt – ein Stab, ein Profil in seiner Mitte, eine Decke an ihrer Ecke: `lage`.
+- `LINIE = Verweis(netz.LINIE, lambda o: {'von': o[0], 'bis': o[1]})` – Eine Linie: Anfang und Ende, `von` und `bis`.
 - `ARTEN = (Elementart('flaechen', 'polygone', ECKEN, 'F', wort=lambda f: f.IM_O…` – Je Art eine Zeile, in der Folge, in der die Namen vergeben und Fehler gemeldet werden. Ein Polygon ohne Material ist eine Aussparung.
 - `VORSILBEN = {art.liste: art.vorsilbe for art in ARTEN}` – Je Liste der Analyse die Vorsilbe der Kennungen ihrer Elemente – fuer den Kern (`_kennung` der Analyse) und die Seite, ueber den Katalog.
 
@@ -298,6 +299,7 @@ mit Name und Kennung, Koordinaten in mm – siehe [[opencivil.projekt.qa_element
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.netz]]
 - [[opencivil.projekt.profile]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.stahlprofile.lage]]

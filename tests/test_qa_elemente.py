@@ -62,7 +62,7 @@ class TestTafel(unittest.TestCase):
             for teil, element in zip(teile, gezeichnet):
                 self.assertEqual(element["kennung"], teil.kennung)
                 for feld in dataclasses.fields(teil):
-                    if feld.name == "kennung" or feld.name in art.verweis.felder:
+                    if feld.name == "kennung" or feld.name in art.verweis.form.felder:
                         continue
                     with self.subTest(art=art.liste, feld=feld.name):
                         self.assertEqual(element[feld.name], getattr(teil, feld.name))

@@ -14,16 +14,18 @@
  *
  * Ein Zeichenfenster gibt dazu seinen Zustand `ansicht`: die Kennung seines
  * Bauteils und den gewählten Lastfall (`{kennung, lastfall}`) --
- * Ansichtssache, nicht Teil des Projekts --, für die Punktlast auch, was
- * sein Werkzeug vorgibt (`vorgaben.punktlasten`) und womit die Kennungen
- * beginnen (`vorsilben.punktlasten`).
+ * Ansichtssache, nicht Teil des Projekts. Eine neue Last legt es an wie
+ * jedes Teil (`teilAnlegen`, `amKnoten` in cad_app.js), in den gezeigten
+ * Lastfall (`lastAnlegen`).
  */
 
 import { api } from './api.js';
 import {
   gemeinsam, mitVar, namensfeld, wahlSchalter,
 } from './bausteine.js';
-import { jaNein, meldungszeilen, zugleich } from './cad_app.js';
+import {
+  amKnoten, jaNein, meldungszeilen, teilAnlegen, zugleich,
+} from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import {
   auswahl, el, melden, zahlfeld,
@@ -185,6 +187,12 @@ export function lastfallFuerNeue(ansicht) {
   return lf;
 }
 
+/** Eine neue Last der Liste `liste` im gezeigten Lastfall, mit `felder` -- ohne einen keine (null). */
+export function lastAnlegen(a, ansicht, z, liste, felder) {
+  const lastfall = lastfallFuerNeue(ansicht);
+  return lastfall ? teilAnlegen(a, z, liste, { ...felder, lastfall }) : null;
+}
+
 /**
  * Die Wahl des Lastfalls in der Leiste des Fensters (Benutzer, 2026-10-24):
  * dessen Lasten zeigt und bearbeitet die Zeichnung -- oder «– kein
@@ -245,22 +253,6 @@ export function lastfallText(ansicht) {
 // ===========================================================================
 
 /**
- * Setzt an einen Knoten eine Punktlast nach der Vorgabe des Werkzeugs, im
- * Lastfall `lastfall` -- oder nimmt die dieses Lastfalls weg. Je Knoten und
- * Lastfall höchstens eine.
- */
-export function punktlastSetzen(a, ansicht, z, knoten, an, lastfall) {
-  const hier = (e) => e.knoten === knoten && e.lastfall === lastfall;
-  if (!an) z.punktlasten = z.punktlasten.filter((e) => !hier(e));
-  else if (!z.punktlasten.some(hier)) {
-    z.punktlasten.push({
-      ...structuredClone(ansicht.vorgaben.punktlasten),
-      kennung: a.modell.naechsteKennung(z, ansicht.vorsilben.punktlasten), knoten, lastfall,
-    });
-  }
-}
-
-/**
  * Die Punktlast der gewählten Knoten im gezeigten Lastfall, im Fenster der
  * Knoten: ein Schalter, dann -- hat jeder gewählte Knoten eine -- ihre Felder,
  * `felder(wert, setzen)`. Man wählt sie nicht für sich, wie eine Stütze in
@@ -271,7 +263,7 @@ export function punktlastFelder(a, ansicht, z, knoten, felder) {
   if (!lf) return [lastfallText(ansicht)];
   const lasten = knoten.map((k) => z.punktlasten.find((e) => e.knoten === k && e.lastfall === lf.kennung) || null);
   const schalten = (w) => a.aendern((zz) => {
-    for (const k of knoten) punktlastSetzen(a, ansicht, zz, k, w, lf.kennung);
+    for (const k of knoten) amKnoten(a, zz, 'punktlasten', k, w, { lastfall: lf.kennung });
   });
   const zeilen = [lastfallText(ansicht), schalterzeile('Punktlast', jaNein(gemeinsam(lasten.map(Boolean)), schalten,
     `Eine Punktlast an diesem Knoten im Lastfall «${lf.name}»`))];

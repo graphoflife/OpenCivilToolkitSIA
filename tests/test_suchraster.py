@@ -449,7 +449,9 @@ class TestDieZeichnung(unittest.TestCase):
 
     def test_der_katalog(self):
         k = katalogdaten.katalog()
-        self.assertEqual(k["boeschung"]["vorsilben"]["raster"], "R")
+        [raster] = [t for t in k["boeschung"]["teile"] if t["liste"] == "raster"]
+        self.assertEqual((raster["vorsilbe"], raster["form"], raster["vorlage"]),
+                         ("R", "flaeche", "suchraster"))
         v = k["vorlagen"]["suchraster"]
         self.assertEqual((v["n_x"], v["n_y"], v["r_min"], v["r_max"], v["n_r"], v["t_min"], v["suchen"],
                           v["polygon"]), (10, 10, 5.0, 15.0, 11, 0.5, True, True))

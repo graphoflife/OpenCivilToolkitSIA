@@ -31,60 +31,46 @@ import {
   mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import {
-  auswahlEigenschaften, cadApp, cadBereichMitListe, laengenzeile, lagefelder, meldungenJe, meldungszeilen,
-  teilname, umrissVon, vorgabe, zahlfeldMitVar, zugleich,
+  amKnoten, auswahlEigenschaften, auswahltitel, cadApp, cadBereichMitListe, laengenzeile, lagefelder, listeDes,
+  meldungenJe, meldungszeilen, teilarten, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { rechteckBefehl } from './cad_befehle.js';
 import { cadZeile } from './cad_palette.js';
 import { el } from './dom.js';
 import {
-  aktiverLastfall, gezeigterLastfall, lastfallFuerNeue, lastfallLeiste, lastfallText, lastfallWaehlen,
-  lastfallZeile, punktlastFelder, punktlastSetzen,
+  aktiverLastfall, gezeigterLastfall, lastAnlegen, lastfallFuerNeue, lastfallLeiste, lastfallText, lastfallWaehlen,
+  lastfallZeile, punktlastFelder,
 } from './lastfaelle.js';
 import { PFEIL, wand } from './mw_bild.js';
 import {
   eintragVon, feldangabe, katalog, zustand,
 } from './zustand.js';
 
-/** Was die Arten heissen, je Liste -- einzeln und mehrere. */
-const NAMEN = {
-  punktlasten: ['Punktlast', 'Punktlasten'],
-  linienlasten: ['Linienlast', 'Linienlasten'],
-  oeffnungen: ['Öffnung', 'Öffnungen'],
-  waende: ['Wand', 'Wände'],
-};
-
 /** Je Liste der Lasten der Name ihrer Einträge im Katalog und das Zeichen ihres Werts. */
 const LASTEN = { linienlasten: ['wandlinienlast', 'q'], punktlasten: ['wandpunktlast', 'Q'] };
-
-/**
- * Die Arten der Wand, ihre Vorsilben vom Kern (`VORSILBEN` in
- * opencivil/projekt/mauerwerk.py). Eine Last vor dem, worauf sie liegt, und
- * eine Öffnung vor der Wand. Eine Punktlast wählt man an ihrem Knoten
- * (`waehlbar`), wie in der Decke.
- */
-function arten() {
-  const vorsilben = katalog('mauerwerk', 'vorsilben');
-  return [['punktlasten', 'punkt'], ['linienlasten', 'linie'], ['oeffnungen', 'flaeche'], ['waende', 'flaeche']]
-    .map(([liste, form], rang) => ({
-      liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
-    }));
-}
 
 /** Eine Last braucht einen Lastfall -- ohne einen startet ihr Werkzeug nicht und sagt, wo er zu wählen ist. */
 const lastBereit = (a) => Boolean(lastfallFuerNeue(a.mw));
 
-/** Meter und ein Raster bis 2 m, wie die Decke -- Türen und Fenster liegen meist auf 10 cm. */
+/**
+ * Meter und ein Raster bis 2 m, wie die Decke -- Türen und Fenster liegen
+ * meist auf 10 cm. Jedes Werkzeug ausser dem Knoten füllt eine Liste
+ * (`liste`): seine Teile nach der Tafel des Kerns (`TEILE` in
+ * opencivil/projekt/mauerwerk.py).
+ */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'wand', text: 'Wand', zeichen: 'cad-mauer', taste: 'w', form: 'polygon', befehl: rechteckBefehl('wand'),
+    { name: 'wand', liste: 'waende', text: 'Wand', zeichen: 'cad-mauer', taste: 'w',
+      form: 'polygon', befehl: rechteckBefehl('wand'),
       titel: 'Wand – ihr Umriss in der Ansicht, ein Rechteck aus zwei Ecken' },
-    { name: 'oeffnung', text: 'Öffnung', zeichen: 'cad-oeffnung', taste: 'o', form: 'polygon',
+    { name: 'oeffnung', liste: 'oeffnungen', text: 'Öffnung', zeichen: 'cad-oeffnung', taste: 'o', form: 'polygon',
       befehl: rechteckBefehl('oeffnung'),
       titel: 'Öffnung – eine Türe oder ein Fenster, ein Rechteck aus zwei Ecken; darüber liegt ihr Sturz' },
-    { name: 'linienlast', text: 'Linienlast', zeichen: 'cad-linienlast', taste: 'l', form: 'linie', bereit: lastBereit,
+    { name: 'linienlast', liste: 'linienlasten', text: 'Linienlast', zeichen: 'cad-linienlast', taste: 'l',
+      form: 'linie', bereit: lastBereit,
       titel: 'Linienlast – waagrecht von Punkt zu Punkt, im gewählten Lastfall, etwa eine Decke auf der Wand' },
-    { name: 'punktlast', text: 'Punktlast', zeichen: 'cad-punktlast', taste: 'e', form: 'knoten', bereit: lastBereit,
+    { name: 'punktlast', liste: 'punktlasten', text: 'Punktlast', zeichen: 'cad-punktlast', taste: 'e',
+      form: 'knoten', bereit: lastBereit,
       titel: 'Punktlast – an einen Knoten oder eine freie Stelle, im gewählten Lastfall, etwa ein Träger' },
     { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
@@ -93,11 +79,6 @@ const EINSTELLUNG = {
   stellen: 3,
   massstab: [0.2, 20000],
   verbunden: true,
-};
-
-/** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
-const LISTE_VON = {
-  wand: 'waende', oeffnung: 'oeffnungen', linienlast: 'linienlasten', punktlast: 'punktlasten',
 };
 
 // ===========================================================================
@@ -115,41 +96,28 @@ export function zeichenbereich(eintrag, listeBauen) {
   return bereich;
 }
 
-/** Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns. */
-function vorgabenNeu() {
-  const vorlage = (klasse) => structuredClone(katalog('vorlagen', klasse));
-  return {
-    waende: vorlage('wand'),
-    oeffnungen: vorlage('oeffnung'),
-    linienlasten: vorlage(LASTEN.linienlasten[0]),
-    punktlasten: vorlage(LASTEN.punktlasten[0]),
-  };
-}
-
 /**
  * Was der Adapter einer Wand über die gemeinsame Grundlage hinaus weiss
- * (cad_app.js).
+ * (cad_app.js). Wand und Öffnung legen ihre Werkzeuge selbst an; eine Last
+ * kommt in den gezeigten Lastfall.
  */
 function adapter(kennung) {
-  const mw = {
-    kennung, vorgaben: vorgabenNeu(), vorsilben: katalog('mauerwerk', 'vorsilben'), lastfall: null,
-    lastfallHuelle: null,
-  };
+  const mw = { kennung, lastfall: null, lastfallHuelle: null };
+  const arten = teilarten('mauerwerk');
   return {
     mw,
     einstellung: EINSTELLUNG,
     achsen: ['x', 'y'],
-    arten: arten(),
+    arten,
+    vorgaben: vorgabenVon(arten),
     // Der Lastfall gleich neben den Werkzeugen, wie in der Decke.
     leisteZusatz: () => {
       mw.lastfallHuelle = el('span.bs-lastfallwahl');
       return mw.lastfallHuelle;
     },
     name: teilname,
-    neuText: (a, werkzeug) => EINSTELLUNG.werkzeuge.find((w) => w.name === werkzeug)?.text || '',
     punktAnlegen,
-    linieAnlegen,
-    flaecheAnlegen,
+    linieAnlegen: (a, z, von, bis, werkzeug) => lastAnlegen(a, mw, z, listeDes(a, werkzeug), { von, bis }),
     zeichnen,
     // Eine Last nur in dem Lastfall, den das Fenster zeigt; eine Punktlast an ihrem Knoten.
     waehlbar: (art, e) => art.liste !== 'punktlasten' && (!LASTEN[art.liste] || e.lastfall === aktiverLastfall(mw)),
@@ -162,31 +130,15 @@ function adapter(kennung) {
   };
 }
 
-function flaecheAnlegen(a, z, knoten, werkzeug) {
-  const liste = LISTE_VON[werkzeug];
-  const kennung = a.modell.naechsteKennung(z, a.mw.vorsilben[liste]);
-  z[liste].push({ ...structuredClone(a.mw.vorgaben[liste]), kennung, knoten });
-  return kennung;
-}
-
 /**
  * Eine Punktlast an den Knoten, im gezeigten Lastfall -- gewählt bleibt der
  * Knoten, sein Fenster zeigt sie. Ist keiner mehr gewählt, seit das Werkzeug
  * lief, bleibt es beim Knoten.
  */
 function punktAnlegen(a, z, knoten, werkzeug) {
-  const lf = werkzeug === 'punktlast' && lastfallFuerNeue(a.mw);
-  if (lf) punktlastSetzen(a, a.mw, z, knoten, true, lf);
+  const lastfall = werkzeug === 'punktlast' && lastfallFuerNeue(a.mw);
+  if (lastfall) amKnoten(a, z, 'punktlasten', knoten, true, { lastfall });
   return null;
-}
-
-/** Eine Linienlast im gezeigten Lastfall -- ohne einen keine. */
-function linieAnlegen(a, z, von, bis) {
-  const lastfall = lastfallFuerNeue(a.mw);
-  if (!lastfall) return null;
-  const kennung = a.modell.naechsteKennung(z, a.mw.vorsilben.linienlasten);
-  z.linienlasten.push({ ...structuredClone(a.mw.vorgaben.linienlasten), kennung, von, bis, lastfall });
-  return kennung;
 }
 
 /**
@@ -268,9 +220,9 @@ function felderStand(a) {
 
 /** Die Felder für das, was ein Werkzeug als Nächstes anlegt: eine Öffnung oder eine Last. */
 function neuEigenschaften(a, werkzeug) {
-  const liste = LISTE_VON[werkzeug];
+  const liste = listeDes(a, werkzeug);
   if (liste !== 'oeffnungen' && !LASTEN[liste]) return { inhalt: [], schluessel: werkzeug };
-  const v = a.mw.vorgaben[liste];
+  const v = a.adapter.vorgaben[liste];
   const { wert, setzen } = vorgabe(a, v);
   return {
     inhalt: LASTEN[liste] ? [lastfallText(a.mw), ...lastFelder(liste, wert, setzen)] : oeffnungFelder(wert, setzen),
@@ -293,7 +245,7 @@ function eigenschaften(a) {
 /** Gewählte Knoten: ihre Lage und ihre Punktlast im gezeigten Lastfall. */
 function knotenEigenschaften(a, z, knoten) {
   return {
-    titel: knoten.length === 1 ? a.adapter.name(a, knoten[0]) : `${knoten.length} Knoten`,
+    titel: auswahltitel(a, knoten, 'knoten'),
     inhalt: [
       ...lagefelder(a, z, knoten),
       ...punktlastFelder(a, a.mw, z, knoten,
@@ -307,8 +259,7 @@ function knotenEigenschaften(a, z, knoten) {
 function linienlastEigenschaften(a, z, kennungen) {
   const { gewaehlt, wert, setzen } = zugleich(a, z, 'linienlasten', kennungen);
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0])
-      : `${kennungen.length} Linienlasten`,
+    titel: auswahltitel(a, kennungen, 'linienlasten'),
     inhalt: [
       // Ändert man den Lastfall, zeigt das Fenster danach dessen Lasten -- sonst verschwände sie.
       lastfallZeile(z, wert('lastfall'), (w) => {
@@ -325,8 +276,7 @@ function linienlastEigenschaften(a, z, kennungen) {
 function oeffnungEigenschaften(a, z, kennungen) {
   const { wert, setzen } = zugleich(a, z, 'oeffnungen', kennungen);
   return {
-    titel: kennungen.length === 1
-      ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Öffnungen`,
+    titel: auswahltitel(a, kennungen, 'oeffnungen'),
     inhalt: [...oeffnungFelder(wert, setzen), ...meldungszeilen(a, kennungen)],
   };
 }
@@ -335,7 +285,7 @@ function oeffnungEigenschaften(a, z, kennungen) {
 function wandEigenschaften(a, z, kennungen) {
   const meldungen = meldungszeilen(a, kennungen);
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} Wände`,
+    titel: auswahltitel(a, kennungen, 'waende'),
     inhalt: meldungen.length ? meldungen : [el('p.cad-hinweis-klein', {
       text: 'Ihre Ecken verschiebt man mit V. Mauerwerk, Dicke und Ränder stehen in den Kacheln '
         + 'unter der Zeichnung.',

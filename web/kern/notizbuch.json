@@ -11783,6 +11783,15 @@
       ]
     },
     {
+      "name": "opencivil.projekt.aufbau.zeichnung",
+      "pfad": "Python/opencivil.projekt.aufbau.zeichnung.md",
+      "art": "modul",
+      "kurz": "was die Zeichnungen in der Ebene gleich lesen.",
+      "stichworte": [
+        "verortet"
+      ]
+    },
+    {
       "name": "opencivil.projekt.aus_system",
       "pfad": "Python/opencivil.projekt.aus_system.md",
       "art": "modul",
@@ -12030,7 +12039,6 @@
         "BoeschungswandEintrag",
         "BoeschungsankerEintrag",
         "BoeschungEintrag",
-        "BoeschungEintrag.lagen",
         "BoeschungEintrag.unendlich_lang",
         "BoeschungEintrag.schicht",
         "BoeschungEintrag.grundwasserspiegel",
@@ -12089,7 +12097,6 @@
         "DeckenschnittEintrag",
         "DeckendiagrammEintrag",
         "DeckeEintrag",
-        "DeckeEintrag.lagen",
         "DeckeEintrag.alle_lasten",
         "DeckeEintrag.schnittlinien",
         "DeckeEintrag.platte",
@@ -12118,7 +12125,6 @@
         "DurchstanzEintrag",
         "DurchstanzEintrag.neu",
         "DurchstanzEintrag.regeln",
-        "DurchstanzEintrag.netz",
         "DurchstanzEintrag.aussparung",
         "DurchstanzEintrag.plattenbereich",
         "_mm"
@@ -12208,7 +12214,6 @@
         "GefundenesFachwerk.aus",
         "GefundenesFachwerk.ergebnis",
         "FachwerkmodellEintrag",
-        "FachwerkmodellEintrag.lagen",
         "FachwerkmodellEintrag.scheibe",
         "FachwerkmodellEintrag.loch",
         "FachwerkmodellEintrag.lager_setzen",
@@ -12404,7 +12409,6 @@
         "WandkombinationEintrag",
         "MauerwerkEintrag",
         "MauerwerkEintrag.frische_faelle",
-        "MauerwerkEintrag.lagen",
         "MauerwerkEintrag.alle_lasten",
         "MauerwerkEintrag.wand",
         "MauerwerkEintrag.oeffnung",
@@ -12460,9 +12464,15 @@
         "Netz",
         "Netz.an",
         "Netz.lage",
+        "Form",
+        "Teilart",
+        "Teilart.als_dict",
         "ZeichnungInDerEbene",
+        "ZeichnungInDerEbene.lagen",
+        "ZeichnungInDerEbene.teilart",
         "ZeichnungInDerEbene.netz",
         "ZeichnungInDerEbene._knoten",
+        "ZeichnungInDerEbene._zeichnen",
         "ZeichnungInDerEbene._anlegen"
       ]
     },

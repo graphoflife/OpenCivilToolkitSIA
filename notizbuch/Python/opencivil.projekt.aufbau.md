@@ -1,5 +1,5 @@
 ---
-erzeugt: 2566c0eef16f
+erzeugt: 50840d30e7e1
 art: modul
 tags: [modul]
 ---
@@ -80,6 +80,7 @@ in einer Datei von ueber tausend Zeilen.
 - [[opencivil.projekt.aufbau.platte]] – eine Platte wird Rechnung.
 - [[opencivil.projekt.aufbau.querschnittsanalyse]] – ein gezeichneter Querschnitt wird Rechnung.
 - [[opencivil.projekt.aufbau.setzung]] – eine Setzungsberechnung wird Rechnung.
+- [[opencivil.projekt.aufbau.zeichnung]] – was die Zeichnungen in der Ebene gleich lesen.
 
 ## Inhalt
 

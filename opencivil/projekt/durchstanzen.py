@@ -40,13 +40,8 @@ from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld
 from opencivil.projekt.meldung import ProjektFehler
-from opencivil.projekt.netz import Netz, neue_kennung
+from opencivil.projekt.netz import FLAECHE, Teilart, ZeichnungInDerEbene
 from opencivil.querschnitt.platte import UEBERDECKUNG, Richtung
-
-
-#: Wie die Kennungen der Polygone im Grundriss beginnen -- die Oberflaeche
-#: liest sie aus dem Katalog (:func:`opencivil.web.durchstanzdaten.wahlen`).
-VORSILBEN = {"aussparungen": "A", "plattenbereiche": "B"}
 
 
 @dataclass
@@ -79,13 +74,23 @@ class PlattenbereichEintrag(Beschreibung):
     seite: Seite = Seite.STUETZE
 
 
+#: Die Teile des Grundrisses (:class:`~opencivil.projekt.netz.Teilart`) --
+#: die Oberflaeche liest sie aus dem Katalog (:func:`opencivil.web.durchstanzdaten.wahlen`).
+TEILE = (
+    Teilart("aussparungen", AussparungEintrag, "A", "Aussparung", "Aussparungen", FLAECHE),
+    Teilart("plattenbereiche", PlattenbereichEintrag, "B", "Bereich", "Plattenbereiche", FLAECHE),
+)
+
+
 @dataclass
-class DurchstanzEintrag(BauteilEintrag):
-    """Eine Durchstanzstelle -- siehe Dateikopf."""
+class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
+    """Eine Durchstanzstelle -- siehe Dateikopf. Gezeichnet in mm."""
 
     BEZEICHNUNG = "Durchstanzen"
     STAMM = "Stütze"
     VORGABEN = VORGABEN
+    KNOTEN = GrundrissknotenEintrag
+    TEILE = TEILE
 
     kennung: str
     name: str
@@ -194,31 +199,14 @@ class DurchstanzEintrag(BauteilEintrag):
                     f"Mittel {_mm(tiefe)} mm, d wäre {_mm(d_h)} mm. {er} muss dicker sein als "
                     f"{_mm(tiefe)} mm.", wo=wo, falsch=True)
 
-    def netz(self) -> Netz:
-        """Die Knoten, mit dem Zusammenführen gleicher Koordinaten -- wie im Zeichenfenster."""
-        return Netz(self, lambda k, x, y: GrundrissknotenEintrag(kennung=k, x=x, y=y),
-                    achsen=("x", "y"))
-
     def aussparung(self, punkte: Sequence[Sequence[float]]) -> AussparungEintrag:
         """Eine Aussparung aus ihren Ecken ``[x, y]`` in mm."""
-        netz = self.netz()
-        eintrag = AussparungEintrag(
-            kennung=neue_kennung(self, VORSILBEN["aussparungen"],
-                                 [a.kennung for a in self.aussparungen]),
-            knoten=[netz.an(x, y) for x, y in punkte])
-        self.aussparungen.append(eintrag)
-        return eintrag
+        return self._zeichnen("aussparungen", punkte, {})
 
     def plattenbereich(self, punkte: Sequence[Sequence[float]], h: float,
                        seite: Seite = Seite.STUETZE) -> PlattenbereichEintrag:
         """Ein Plattenbereich aus seinen Ecken ``[x, y]`` und seiner Dicke, in mm."""
-        netz = self.netz()
-        eintrag = PlattenbereichEintrag(
-            kennung=neue_kennung(self, VORSILBEN["plattenbereiche"],
-                                 [b.kennung for b in self.plattenbereiche]),
-            knoten=[netz.an(x, y) for x, y in punkte], h=h, seite=seite)
-        self.plattenbereiche.append(eintrag)
-        return eintrag
+        return self._zeichnen("plattenbereiche", punkte, {"h": h, "seite": seite})
 
 
 def _mm(laenge: float) -> str:

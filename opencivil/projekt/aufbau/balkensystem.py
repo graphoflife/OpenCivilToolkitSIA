@@ -106,13 +106,10 @@ class Uebersetzung:
         self.eintrag = eintrag
         self.meldungen: List[Meldung] = list(faelle_pruefen(eintrag.lastfaelle,
                                                             eintrag.kombinationen))
-        for was, liste in (("Knoten", eintrag.knoten), ("Linien", eintrag.linien),
-                           ("Lager", eintrag.lager), ("Lasten", eintrag.alle_lasten()),
-                           ("Materialien", eintrag.stabmaterialien),
-                           ("Querschnitte", eintrag.querschnitte),
-                           ("Lastfälle", eintrag.lastfaelle),
-                           ("Kombinationen", eintrag.kombinationen)):
-            self.meldungen.extend(doppelte_kennungen(was, liste))
+        self.meldungen.extend(doppelte_kennungen(
+            ("Knoten", eintrag.knoten), ("Linien", eintrag.linien), ("Lager", eintrag.lager),
+            ("Lasten", eintrag.alle_lasten()), ("Materialien", eintrag.stabmaterialien),
+            ("Querschnitte", eintrag.querschnitte)))
         self.querschnitte = {q.kennung: q for q in eintrag.querschnitte}
         self.stoffe = {m.kennung for m in eintrag.stabmaterialien} | set(weitere_stoffe)
         self.unmoeglich = set()

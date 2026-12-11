@@ -13,9 +13,8 @@ teilt sie mit dem Balkensystem (:mod:`opencivil.projekt.aufbau.faelle`).
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, Dict, List, Tuple
 
-from opencivil.decke.geometrie import Punkt
 from opencivil.decke.modell import (
     Decke, Flaechenlast, Kombination, Last, Lastfall, Linienlager, Linienlast, Platte, Punktlast,
     Stuetze, Traeger, Zone,
@@ -25,8 +24,9 @@ from opencivil.material.basis import Baustoff
 from opencivil.projekt.decke import DeckeEintrag
 from opencivil.stabwerk.system import Meldung
 
-from opencivil.projekt.aufbau.faelle import beiwerte, doppelte_kennungen, faelle_pruefen, ohne_lastfall
+from opencivil.projekt.aufbau.faelle import beiwerte, faelle_pruefen, ohne_lastfall
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, materialgrund
+from opencivil.projekt.aufbau.zeichnung import verortet
 from opencivil.projekt.materialfelder import stoffe_des_felds
 
 if TYPE_CHECKING:
@@ -43,48 +43,29 @@ def modell_von(eintrag: DeckeEintrag) -> Tuple[Decke, List[Meldung]]:
     nach dieser; eine Last, deren Lastfall es nicht gibt, und ein Beiwert
     dafuer bleiben mit einem Hinweis weg.
     """
-    lagen = eintrag.lagen()
-    meldungen = faelle_pruefen(eintrag.lastfaelle, eintrag.kombinationen)
-    for was, liste in (("Knoten", eintrag.knoten), ("Platten", eintrag.platten),
-                       ("Linienlager", eintrag.linienlager), ("Stützen", eintrag.stuetzen),
-                       ("Träger", eintrag.traeger), ("Zonen", eintrag.zonen),
-                       ("Lasten", [*eintrag.flaechenlasten, *eintrag.linienlasten, *eintrag.punktlasten]),
-                       ("Schnitte", eintrag.schnitte),
-                       ("Lastfälle", eintrag.lastfaelle), ("Kombinationen", eintrag.kombinationen)):
-        meldungen.extend(doppelte_kennungen(was, liste))
-
-    def orte(teil, knoten: Sequence[str]) -> Optional[Tuple[Punkt, ...]]:
-        fehlt = [k for k in knoten if k not in lagen]
-        if fehlt:
-            meldungen.append(Meldung(f"{teil.kennung} zeigt auf {', '.join(fehlt)} – einen solchen "
-                                     f"Knoten gibt es nicht.", (teil.kennung,)))
-            return None
-        return tuple(lagen[k] for k in knoten)
-
+    teile, zeichnung = verortet(eintrag)
+    meldungen = faelle_pruefen(eintrag.lastfaelle, eintrag.kombinationen) + zeichnung
     platten = [Platte(p.kennung, ecken, p.si("h"), 0.0, 0.0, (p.si("richtung_1"), p.si("richtung_2")),
-                      von_selbst=not p.richtungen_von_hand)
-               for p in eintrag.platten if (ecken := orte(p, p.knoten)) is not None]
+                      von_selbst=not p.richtungen_von_hand) for p, ecken in teile["platten"]]
     linienlager = [Linienlager(l.kennung, *ab, vertikal=l.vertikal, eingespannt=l.eingespannt)
-                   for l in eintrag.linienlager if (ab := orte(l, (l.von, l.bis))) is not None]
-    stuetzen = [Stuetze(s.kennung, ort[0], s.si("b_x"), s.si("b_y"),
+                   for l, ab in teile["linienlager"]]
+    stuetzen = [Stuetze(s.kennung, ort, s.si("b_x"), s.si("b_y"),
                         *((s.si("l_x"), s.si("l_y")) if s.bereich_von_hand else (None, None)))
-                for s in eintrag.stuetzen if (ort := orte(s, (s.knoten,))) is not None]
+                for s, (ort,) in teile["stuetzen"]]
     traeger = [Traeger(u.kennung, *ab, u.si("breite"), u.stufe, hoehe=u.si("h_T"))
-               for u in eintrag.traeger if (ab := orte(u, (u.von, u.bis))) is not None]
-    zonen = [Zone(z.kennung, ecken, z.si("anteil"))
-             for z in eintrag.zonen if (ecken := orte(z, z.knoten)) is not None]
-    for s in eintrag.schnitte:
-        orte(s, (s.von, s.bis))
+               for u, ab in teile["traeger"]]
+    zonen = [Zone(z.kennung, ecken, z.si("anteil")) for z, ecken in teile["zonen"]]
     # Je Last ``(Kennung, Lastfall, Last)`` -- die auf einer ganzen Platte heisst nach dieser.
     lasten: List[Tuple[str, str, Last]] = [
         (p.kennung, q.lastfall, Flaechenlast(p.kennung, q.si("wert"), platte=p.kennung))
         for p in eintrag.platten for q in p.lasten]
     lasten += [(f.kennung, f.lastfall, Flaechenlast(f.kennung, f.si("wert"), ecken))
-               for f in eintrag.flaechenlasten if (ecken := orte(f, f.knoten)) is not None]
+               for f, ecken in teile["flaechenlasten"]]
     lasten += [(l.kennung, l.lastfall, Linienlast(l.kennung, *ab, l.si("wert")))
-               for l in eintrag.linienlasten if (ab := orte(l, (l.von, l.bis))) is not None]
-    lasten += [(e.kennung, e.lastfall, Punktlast(e.kennung, ort[0], e.si("wert"), e.si("l_x"), e.si("l_y")))
-               for e in eintrag.punktlasten if (ort := orte(e, (e.knoten,))) is not None]
+               for l, ab in teile["linienlasten"]]
+    lasten += [(e.kennung, e.lastfall,
+                Punktlast(e.kennung, ort, e.si("wert"), e.si("l_x"), e.si("l_y")))
+               for e, (ort,) in teile["punktlasten"]]
     je_fall: Dict[str, List[Last]] = {lf.kennung: [] for lf in eintrag.lastfaelle}
     for kennung, lastfall, last in lasten:
         if lastfall in je_fall:

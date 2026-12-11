@@ -51,10 +51,7 @@ from opencivil.fachwerkmodell.verfahren import VORGABEN, Verfahren
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.felder import bereich, teil
 from opencivil.projekt.meldung import ProjektFehler
-from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
-
-#: Womit die Kennungen der Teile eines Fachwerkmodells beginnen -- «A» wie Auflager.
-VORSILBEN = {"scheiben": "S", "loecher": "L", "lager": "A", "lasten": "F"}
+from opencivil.projekt.netz import FLAECHE, PUNKT, Ort, Teilart, ZeichnungInDerEbene
 
 
 @dataclass
@@ -102,6 +99,18 @@ class ScheibenlastEintrag(Beschreibung):
 
     F_v: float = bereich(100.0, heisst="F_v", einheit=KN)
     """Senkrecht, nach unten positiv."""
+
+
+#: Die Teile eines Fachwerkmodells (:class:`~opencivil.projekt.netz.Teilart`),
+#: in der Folge, in der ein Klick trifft: Lager und Last vor allem -- sie
+#: stehen auf dem Knoten, an dem sonst eine Scheibe gewählt würde --, ein
+#: Loch vor der Scheibe, auf der es liegt. «A» wie Auflager.
+TEILE = (
+    Teilart("lager", ScheibenlagerEintrag, "A", "Lager", "Lager", PUNKT),
+    Teilart("lasten", ScheibenlastEintrag, "F", "Last", "Lasten", PUNKT),
+    Teilart("loecher", LochEintrag, "L", "Loch", "Löcher", FLAECHE),
+    Teilart("scheiben", ScheibeEintrag, "S", "Scheibe", "Scheiben", FLAECHE),
+)
 
 
 @dataclass
@@ -187,7 +196,7 @@ class FachwerkmodellEintrag(ZeichnungInDerEbene, BauteilEintrag):
     BEZEICHNUNG = "Fachwerkmodell"
     STAMM = "Fachwerkmodell"
     KNOTEN = ScheibenknotenEintrag
-    VORSILBEN = VORSILBEN
+    TEILE = TEILE
     VORGABEN = VORGABEN
 
     kennung: str
@@ -225,32 +234,22 @@ class FachwerkmodellEintrag(ZeichnungInDerEbene, BauteilEintrag):
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
-    def lagen(self) -> dict:
-        """Kennung -> ``(x, y)`` jedes Knotens, in m."""
-        return {k.kennung: (k.x, k.y) for k in self.knoten}
-
     # -- Zeichnen ohne Oberfläche -------------------------------------------
 
     def scheibe(self, ecken: Sequence[Ort]) -> ScheibeEintrag:
         """Ein Umriss der Scheibe mit diesen Ecken."""
-        netz = self.netz()
-        return self._anlegen("scheiben", ScheibeEintrag,
-                             {"knoten": [self._knoten(netz, e) for e in ecken]}, "Scheibe")
+        return self._zeichnen("scheiben", ecken, {})
 
     def loch(self, ecken: Sequence[Ort]) -> LochEintrag:
-        netz = self.netz()
-        return self._anlegen("loecher", LochEintrag,
-                             {"knoten": [self._knoten(netz, e) for e in ecken]}, "Loch")
+        return self._zeichnen("loecher", ecken, {})
 
     def lager_setzen(self, ort: Ort, halt: str = "xy") -> ScheibenlagerEintrag:
         """Ein Lager bei ``ort`` -- heisst nicht ``lager``, weil die Liste so heisst."""
-        return self._anlegen("lager", ScheibenlagerEintrag,
-                             {"knoten": self._knoten(self.netz(), ort), "halt": halt}, "Lager")
+        return self._zeichnen("lager", ort, {"halt": halt})
 
     def last(self, ort: Ort, **felder: Any) -> ScheibenlastEintrag:
         """Eine Punktlast bei ``ort`` -- ``F_h`` nach rechts, ``F_v`` nach unten, in kN."""
-        return self._anlegen("lasten", ScheibenlastEintrag,
-                             {"knoten": self._knoten(self.netz(), ort), **felder}, "Last")
+        return self._zeichnen("lasten", ort, felder)
 
     def suchen(self) -> GefundenesFachwerk:
         """

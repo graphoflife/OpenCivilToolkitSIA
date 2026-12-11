@@ -1,5 +1,5 @@
 ---
-erzeugt: 480e70744593
+erzeugt: da026fbac85f
 art: modul
 tags: [modul]
 ---
@@ -159,7 +159,7 @@ Bauteile rechnen weiter.
 - `STAMM = 'Wand'`
 - `KOMBINATION = WandkombinationEintrag`
 - `KNOTEN = WandknotenEintrag`
-- `VORSILBEN = VORSILBEN`
+- `TEILE = TEILE`
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
@@ -203,14 +203,6 @@ Die Fälle einer frischen Wand: die eines frischen Bauteils
 dazu «GZG quasi-ständig» für den Gebrauch, mit Eigengewicht und
 Auflast je 1.0 und der Nutzlast mit ψ_2 ([[opencivil.projekt.mauerwerk#Konstanten|PSI_2]]), nach
 SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese.
-
-#### MauerwerkEintrag.lagen
-
-```python
-def lagen(self) -> dict
-```
-
-Kennung -> `(x, y)` jedes Knotens, in m.
 
 #### MauerwerkEintrag.alle_lasten
 
@@ -286,9 +278,9 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 
 ## Konstanten
 
-- `VORSILBEN = {'waende': 'W', 'oeffnungen': 'O', 'linienlasten': 'LL', 'punktlasten…` – Womit die Kennungen der Teile einer Wand beginnen – die Lasten wie in der Decke.
 - `PSI_2 = 0.3` – Der Beiwert der Nutzlast in der quasi-ständigen Kombination einer frischen Wand: ψ_2 für Wohn- und Büroflächen, Kategorie A und B.
 - `REFERENZ_PSI_2 = 'SIA 260:2013, Anhang A, Tabelle 2'`
+- `TEILE = (Teilart('punktlasten', WandpunktlastEintrag, 'PL', 'Punktlast', 'Pun…` – Die Teile einer Wand ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: eine Last vor dem, worauf sie liegt, eine Öffnung vor der Wand. Die Lasten heissen wie in der Decke. Die Querlast zeichnet man nicht: sie steht in einer Kachel unter der Zeichnung.
 
 ## Braucht
 

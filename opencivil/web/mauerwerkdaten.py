@@ -34,7 +34,7 @@ from opencivil.mauerwerk.modell import (
 from opencivil.mauerwerk.pruefen import UEBLICHE_DICKEN
 from opencivil.mauerwerk.werk import Wandbefund
 from opencivil.projekt import Aufbau
-from opencivil.projekt.mauerwerk import VORSILBEN
+from opencivil.projekt.mauerwerk import TEILE
 from opencivil.web.anzeige import urteilsbild
 
 def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
@@ -110,7 +110,7 @@ def uebersicht(befund: Optional[Wandbefund]) -> Dict[str, Any]:
 
 def katalog() -> Dict[str, Any]:
     """
-    Womit die Kennungen der Teile beginnen, je Liste, die Stellungen der
+    Die Teile mit Vorsilbe, Namen und Form (``TEILE``), die Stellungen der
     Schalter -- wie gemauert, die Stossfugen, Kopf und Fuss, die Ränder links
     und rechts, die Art eines Sturzes, die Art einer Querlast, der
     Verhaltensbeiwert des Gebäudes im Erdbeben, die Art einer Kombination,
@@ -125,7 +125,7 @@ def katalog() -> Dict[str, Any]:
                                    ("sturz", Sturzart), ("anforderung", Anforderung),
                                    ("decke", Deckenauflager), ("raumabschluss", Raumabschluss),
                                    ("verputz", Verputz))}
-    return {"vorsilben": dict(VORSILBEN), **mit_bild,
+    return {"teile": [art.als_dict() for art in TEILE], **mit_bild,
             "querlastarten": stellungen(Querlastart),
             "verhaltensbeiwerte": stellungen(Verhaltensbeiwert),
             "kombinationsarten": stellungen(Kombinationsart),

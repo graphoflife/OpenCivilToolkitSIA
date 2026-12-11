@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c269d5b71f9
+erzeugt: 954c97d9617f
 art: modul
 tags: [modul]
 ---
@@ -26,6 +26,10 @@ Regeln. Jede steht hier einmal:
    auf einem bestehenden Knoten liegt, bekommt diesen. So haengen Elemente,
    die sich in einem Punkt treffen, am selben Knoten und bewegen sich
    gemeinsam.
+
+Dazu, wie ein Teil auf Knoten zeigt ([[opencivil.projekt.netz#Form|Form]]), und die Tafel der
+Teile eines Bauteils mit Zeichnung ([[opencivil.projekt.netz#Teilart|Teilart]], `TEILE`): ihre
+Listen, Vorsilben und Namen, fuer Kern und Zeichenfenster einmal.
 
 Genau gleich, nicht beinahe: was zusammengehoert, faengt das Zeichenfenster
 beim Zeichnen. Eine Toleranz hier wuerde zwei Punkte, die jemand absichtlich
@@ -118,6 +122,51 @@ def lage(self, kennung: str) -> Optional[Tuple[float, ...]]
 
 Wo der Knoten liegt – `None`, wenn es ihn nicht gibt.
 
+### Form
+
+```python
+@dataclass(frozen=True)
+class Form
+```
+
+Wie ein Teil auf Knoten zeigt – in jeder Zeichnung gleich, auch im
+Zeichenfenster (`web/js/cad_modell.js`, unter demselben `wort`).
+
+- `wort: str` – Wie die Seite sie nennt: `punkt`, `linie`, `zug` oder `flaeche`.
+- `felder: Tuple[str, ...]` – Die Felder, die auf Knoten zeigen.
+- `knoten: Callable[[Any], Tuple[str, ...]]` – Die Knoten eines Teils, der Reihe nach.
+- `verweise: Callable[[Callable[[Ort], str], Any], Dict[str, Any]]` – Die Felder eines neuen Teils, die auf Knoten zeigen, aus seinen Orten – einem bei einem Punkt, sonst der Reihe nach –, je Ort mit seinem Knoten.
+
+### Teilart
+
+```python
+@dataclass(frozen=True)
+class Teilart
+```
+
+Eine Zeile der Tafel `TEILE` eines Bauteils mit Zeichnung: eine Liste
+seiner Teile. Daraus folgen ihre Kennungen, die Meldungen über doppelte
+Kennungen und Verweise ins Leere
+([[opencivil.projekt.aufbau.zeichnung]]) und im Zeichenfenster Arten,
+Vorlagen, Anlegen und Titel, über den Katalog (`teile`). Bis
+2026-12-11 stand das je App in bis zu sieben Listen, in Python und
+JavaScript.
+
+- `liste: str` – Die Liste des Bauteils: `platten`, `gleitkreise`, …
+- `klasse: type` – Die Klasse ihrer Teile – unter deren Namen stehen im Katalog Vorlage und Felder.
+- `vorsilbe: str` – Womit ihre Kennungen beginnen: «P» – P1, P2.
+- `heisst: str` – Wie eines heisst: «Platte P2».
+- `mehrzahl: str` – Wie mehrere heissen: «3 Platten».
+- `form: Optional[Form]` – Wie eines auf Knoten zeigt – `None`, wenn man es nicht zeichnet: die Querlast.
+
+#### Teilart.als_dict
+
+```python
+def als_dict(self) -> Dict[str, Any]
+```
+
+Für die Seite: `vorlage` ist der Name der Klasse im Katalog, `form` ihr Wort.
+
 ### ZeichnungInDerEbene
 
 ```python
@@ -125,11 +174,29 @@ class ZeichnungInDerEbene
 ```
 
 Zeichnen ohne Oberflaeche fuer ein Bauteil, das in der Ebene `x`, `y`
-in m gezeichnet wird: Decke, Mauerwerk, Fachwerkmodell und Boeschung.
-Bis 2026-12-03 stand das in jeder der vier Klassen woertlich gleich.
+gezeichnet wird: Decke, Mauerwerk, Fachwerkmodell und Boeschung in m,
+Durchstanzen in mm. Bis 2026-12-03 stand das in jeder der vier Klassen
+woertlich gleich, beim Durchstanzen bis 2026-12-11.
 
 - `KNOTEN: type` – Die Klasse der Knoten – gebaut aus Kennung, `x` und `y`.
-- `VORSILBEN: Mapping[str, str]` – Je Liste die Vorsilbe ihrer Kennungen, etwa `{"platten": "P"}`.
+- `TEILE: Tuple[Teilart, ...]` – Die Arten seiner Teile, in der Folge, in der ein Klick im Zeichenfenster trifft: ein Punkt vor einer Linie vor einer Fläche, und was auf anderem liegt – eine Last, ein Loch – vor diesem.
+- `knoten: List[Any]`
+
+#### ZeichnungInDerEbene.lagen
+
+```python
+def lagen(self) -> Dict[str, Tuple[float, float]]
+```
+
+Kennung -> `(x, y)` jedes Knotens, in m.
+
+#### ZeichnungInDerEbene.teilart
+
+```python
+def teilart(self, liste: str) -> Teilart
+```
+
+Die Art der Teile der Liste `liste`.
 
 #### ZeichnungInDerEbene.netz
 
@@ -147,30 +214,45 @@ def _knoten(self, netz: Netz, ort: Ort) -> str
 
 Die Kennung des Knotens an `ort` – angelegt, wenn dort noch keiner liegt.
 
+#### ZeichnungInDerEbene._zeichnen
+
+```python
+def _zeichnen(self, liste: str, orte: Any, felder: Mapping[str, Any]) -> Any
+```
+
+Ein neues Teil der Liste `liste` an `orte` – einem bei einem
+Punkt, sonst der Reihe nach –, wie [[opencivil.projekt.netz#ZeichnungInDerEbene._anlegen|_anlegen]].
+
 #### ZeichnungInDerEbene._anlegen
 
 ```python
-def _anlegen(self, liste: str, cls: type, felder: Mapping[str, Any], wo: str) -> Any
+def _anlegen(self, liste: str, felder: Mapping[str, Any]) -> Any
 ```
 
-Ein neues Element der Liste `liste` mit der naechsten Kennung,
-gelesen aus `felder` wie aus der Datei, und angehaengt. Eine Meldung
-nennt das Bauteil und `wo`: «Decke 'EG': Platte».
+Ein neues Teil der Liste `liste` mit der naechsten Kennung, gelesen
+aus `felder` wie aus der Datei, und angehaengt. Eine Meldung nennt
+das Bauteil und die Art: «Decke 'EG': Platte».
 
 
 ## Konstanten
 
 - `Ort = Union[str, Sequence[float]]` – Ein Ort beim Zeichnen ohne Oberflaeche: die Kennung eines Knotens oder seine Koordinaten, in den Achsen und der Einheit des Bauteils – `(x, y)` in m in der Decke, `(y, z)` in mm im Querschnitt.
 - `_GEBAUT = re.compile('(\\D+)(\\d+)')` – Wie eine Kennung gebaut ist, die [[opencivil.projekt.netz#neue_kennung|neue_kennung]] vergibt: Vorsilbe und Nummer, `LF3`.
+- `PUNKT = Form('punkt', ('knoten',), lambda t: (t.knoten,), lambda knoten, ort:…` – An einem Knoten – eine Stütze, ein Lager, ein Gleitkreis um seinen Mittelpunkt.
+- `LINIE = Form('linie', ('von', 'bis'), lambda t: (t.von, t.bis), lambda knoten…` – Von einem Knoten zum anderen.
+- `ZUG = Form('zug', ('knoten',), lambda t: tuple(t.knoten), _reihe)` – Ein offener Linienzug, Knoten um Knoten – eine Schicht der Böschung.
+- `FLAECHE = Form('flaeche', ('knoten',), lambda t: tuple(t.knoten), _reihe)` – Ein Umriss aus Knoten – eine Platte, eine Öffnung.
 
 ## Braucht
 
+- [[opencivil.projekt.feldkatalog]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.meldung]]
 
 ## Gebraucht von
 
 - [[opencivil.mcp.sitzung]]
+- [[opencivil.projekt.aufbau.zeichnung]]
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.durchstanzen]]
@@ -178,5 +260,6 @@ nennt das Bauteil und `wo`: «Decke 'EG': Platte».
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.staebe]]

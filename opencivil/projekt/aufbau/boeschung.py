@@ -17,7 +17,7 @@ des Projekts rechnet.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List, Optional, Tuple, Union
+from typing import TYPE_CHECKING, List, Tuple, Union
 
 from opencivil.boeschung import unendlich
 from opencivil.boeschung.erdbeben import Erdbeben, Erdbebenwahl
@@ -32,8 +32,8 @@ from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.meldung import ort_von
 from opencivil.stabwerk.system import Meldung
 
-from opencivil.projekt.aufbau.faelle import doppelte_kennungen
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von
+from opencivil.projekt.aufbau.zeichnung import verortet
 
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
@@ -68,49 +68,28 @@ def boeschung_von(eintrag: BoeschungEintrag) -> Tuple[Boeschung, List[Meldung]]:
     Linie, ein Kreis oder ein Polygon, die auf einen Knoten zeigen, den es
     nicht gibt, fehlen in der Böschung; die Meldung sagt es.
     """
-    lagen = eintrag.lagen()
-    meldungen: List[Meldung] = []
-    for was, liste in (("Knoten", eintrag.knoten), ("Schichten", eintrag.schichten),
-                       ("Grundwasserspiegel", eintrag.grundwasser), ("Absenkungen", eintrag.absenkung),
-                       ("Gleitkreise", eintrag.gleitkreise), ("Gleitpolygone", eintrag.polygone),
-                       ("Suchraster", eintrag.raster), ("Lasten", eintrag.lasten),
-                       ("Wände", eintrag.waende), ("Anker", eintrag.anker)):
-        meldungen.extend(doppelte_kennungen(was, liste))
+    teile, meldungen = verortet(eintrag)
 
-    def fehlen(teil, knoten: List[str]) -> bool:
-        fehlt = [k for k in knoten if k not in lagen]
-        if fehlt:
-            meldungen.append(Meldung(f"{teil.kennung} zeigt auf {', '.join(fehlt)} – einen solchen "
-                                     f"Knoten gibt es nicht.", (teil.kennung,)))
-        return bool(fehlt)
+    def linien(liste: str) -> Tuple[Linie, ...]:
+        return tuple(Linie(teil.kennung, orte) for teil, orte in teile[liste])
 
-    def linie(teil) -> Optional[Linie]:
-        if fehlen(teil, teil.knoten):
-            return None
-        return Linie(teil.kennung, tuple(lagen[k] for k in teil.knoten))
-
-    schichten = tuple(Schicht(li, boden_von(s)) for s in eintrag.schichten if (li := linie(s)) is not None)
-    grundwasser = tuple(li for w in eintrag.grundwasser if (li := linie(w)) is not None)
-    absenkung = tuple(li for w in eintrag.absenkung if (li := linie(w)) is not None)
-    kreise = [(Gleitkreis(g.kennung, lagen[g.knoten], g.r), g.ausschliessen)
-              for g in eintrag.gleitkreise if not fehlen(g, [g.knoten])]
-    polygone = tuple(li for z in eintrag.polygone if (li := linie(z)) is not None)
-    raster = tuple(Suchraster(r.kennung, tuple(lagen[k] for k in r.knoten), r.n_x, r.n_y,
-                              r.r_min, r.r_max, r.n_r, r.t_min, r.suchen, r.polygon)
-                   for r in eintrag.raster if not fehlen(r, r.knoten))
-    strecken = {liste: [(teil, lagen[teil.von], lagen[teil.bis]) for teil in getattr(eintrag, liste)
-                        if not fehlen(teil, [teil.von, teil.bis])]
-                for liste in ("lasten", "waende", "anker")}
+    schichten = tuple(Schicht(Linie(s.kennung, orte), boden_von(s))
+                      for s, orte in teile["schichten"])
+    kreise = [(Gleitkreis(g.kennung, mitte, g.r), g.ausschliessen)
+              for g, (mitte,) in teile["gleitkreise"]]
+    raster = tuple(Suchraster(r.kennung, ecken, r.n_x, r.n_y, r.r_min, r.r_max, r.n_r, r.t_min,
+                              r.suchen, r.polygon) for r, ecken in teile["raster"])
     lasten = tuple(Last(l.kennung, min(a[0], b[0]), max(a[0], b[0]), l.q, l.art)
-                   for l, a, b in strecken["lasten"])
+                   for l, (a, b) in teile["lasten"])
     waende = tuple(Wand(w.kennung, *((a, b) if a[1] >= b[1] else (b, a)), widerstand=w.widerstand,
-                        M_Rd=w.M_Rd, V_Rd=w.V_Rd, R_d=w.R_d) for w, a, b in strecken["waende"])
+                        M_Rd=w.M_Rd, V_Rd=w.V_Rd, R_d=w.R_d) for w, (a, b) in teile["waende"])
     anker = tuple(Anker(z.kennung, a, b, z.P_0, z.gamma_A, z.R_k, z.gamma_M, z.abstand, z.l_v)
-                  for z, a, b in strecken["anker"])
-    return Boeschung(schichten, grundwasser, gleitkreise=tuple(k for k, aus in kreise if not aus),
+                  for z, (a, b) in teile["anker"])
+    return Boeschung(schichten, linien("grundwasser"),
+                     gleitkreise=tuple(k for k, aus in kreise if not aus),
                      raster=raster, ausschluesse=tuple(k for k, aus in kreise if aus),
-                     polygone=polygone, lasten=lasten, waende=waende, anker=anker,
-                     absenkung=absenkung), meldungen
+                     polygone=linien("polygone"), lasten=lasten, waende=waende, anker=anker,
+                     absenkung=linien("absenkung")), meldungen
 
 
 def faelle_von(boeschung: Union[Boeschung, Hang]) -> List[str]:

@@ -16,7 +16,7 @@
  * rechnet.
  *
  * Vom Zeichenfenster kennt es nur `a`: was die Werkzeuge vorgeben
- * (`a.dk.vorgaben`) und das Modell. Was jedes Fenster mit Zeichnung gleich
+ * (`a.adapter.vorgaben`) und das Modell. Was jedes Fenster mit Zeichnung gleich
  * hat -- die Antwort des Kerns, die Auswahl nach Listen, Felder für mehrere,
  * die Lage der Knoten, die Meldungen --, steht in cad_app.js. Einheiten und
  * Grenzen der Felder sagt der Kern (`katalog.felder`). Gerechnet wird hier
@@ -28,8 +28,8 @@ import {
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import {
-  auswahlEigenschaften, frischeAntwort, jaNein, laengenzeile, lagefelder, meldungszeilen, vorgabe, zahlfeldMitVar,
-  zugleich,
+  amKnoten, auswahlEigenschaften, auswahltitel, frischeAntwort, jaNein, laengenzeile, lagefelder, listeDes,
+  meldungszeilen, vorgabe, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
@@ -54,7 +54,7 @@ export function deckenmeldungen(a, antwort) {
  * Platte verwies ins Leere.
  */
 export function vorgabeBeton(a) {
-  return gueltigesMaterial(feldangabe('deckenplatte', 'beton').stoffe, a.dk.vorgaben.platten.beton);
+  return gueltigesMaterial(feldangabe('deckenplatte', 'beton').stoffe, a.adapter.vorgaben.platten.beton);
 }
 
 /**
@@ -208,12 +208,6 @@ const FELDER = {
   },
 };
 
-/** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
-const LISTE_VON = {
-  platte: 'platten', lager: 'linienlager', stuetze: 'stuetzen', traeger: 'traeger', zone: 'zonen',
-  flaechenlast: 'flaechenlasten', linienlast: 'linienlasten', punktlast: 'punktlasten', schnitt: 'schnitte',
-};
-
 /** Die Listen der gezeichneten Lasten -- jede in einem Lastfall. */
 export const LASTLISTEN = ['flaechenlasten', 'linienlasten', 'punktlasten'];
 
@@ -232,9 +226,9 @@ const nachStreifen = (a) => eintragVon(a.dk.kennung)?.verfahren !== 'fem';
 
 /** Die Felder für das, was ein Werkzeug als Nächstes anlegt. */
 export function neuEigenschaften(a, werkzeug) {
-  const liste = LISTE_VON[werkzeug];
+  const liste = listeDes(a, werkzeug);
   if (!liste) return { inhalt: [], schluessel: werkzeug };
-  const v = a.dk.vorgaben[liste];
+  const v = a.adapter.vorgaben[liste];
   const { setzen } = vorgabe(a, v);
   const wert = (feld) => (feld === 'beton' ? vorgabeBeton(a) : v[feld]);
   return {
@@ -251,22 +245,10 @@ export function eigenschaften(a) {
 
 // -- Knoten und ihre Stützen -------------------------------------------------
 
-/** Setzt an einen Knoten eine Stütze nach der Vorgabe des Werkzeugs -- oder nimmt sie weg. */
-export function stuetzeSetzen(a, z, knoten, an) {
-  const da = z.stuetzen.some((s) => s.knoten === knoten);
-  if (!an) z.stuetzen = z.stuetzen.filter((s) => s.knoten !== knoten);
-  else if (!da) {
-    z.stuetzen.push({
-      ...structuredClone(a.dk.vorgaben.stuetzen),
-      kennung: a.modell.naechsteKennung(z, a.dk.vorsilben.stuetzen), knoten,
-    });
-  }
-}
-
 function stuetzeFelder(a, z, knoten) {
   const stuetzen = knoten.map((k) => z.stuetzen.find((s) => s.knoten === k) || null);
   const zeilen = [schalterzeile('Stütze', jaNein(gemeinsam(stuetzen.map(Boolean)), (w) => a.aendern((zz) => {
-    for (const k of knoten) stuetzeSetzen(a, zz, k, w);
+    for (const k of knoten) amKnoten(a, zz, 'stuetzen', k, w);
   }), 'Eine Stütze unter diesem Knoten'))];
   // Ihre Felder nur, wenn jeder gewählte Knoten eine hat -- sonst stünde
   // da, was nur für einige gilt.
@@ -279,7 +261,7 @@ function stuetzeFelder(a, z, knoten) {
 /** Gewählte Knoten: ihre Lage (cad_app.js), ihre Stütze und ihre Punktlast im gezeigten Lastfall. */
 function knotenEigenschaften(a, z, knoten) {
   return {
-    titel: knoten.length === 1 ? `Knoten ${knoten[0]}` : `${knoten.length} Knoten`,
+    titel: auswahltitel(a, knoten, 'knoten'),
     inhalt: [
       ...lagefelder(a, z, knoten),
       ...stuetzeFelder(a, z, knoten),
@@ -341,11 +323,9 @@ function teilEigenschaften(a, z, kennungen, liste) {
     }),
     ...(platten ? plattenlastFelder(a, gewaehlt) : []),
   ];
-  const art = a.adapter.arten.find((x) => x.liste === liste);
-  if (gewaehlt.length === 1 && art.form === 'linie') inhalt.push(laengenzeile(a, z, gewaehlt[0]));
+  if (gewaehlt.length === 1 && a.modell.artVon.get(liste).form === 'linie') {
+    inhalt.push(laengenzeile(a, z, gewaehlt[0]));
+  }
   inhalt.push(...meldungszeilen(a, kennungen));
-  return {
-    titel: gewaehlt.length === 1 ? a.adapter.name(a, gewaehlt[0].kennung) : `${gewaehlt.length} ${art.mehrzahl}`,
-    inhalt: inhalt.filter(Boolean),
-  };
+  return { titel: auswahltitel(a, kennungen, liste), inhalt: inhalt.filter(Boolean) };
 }

@@ -256,11 +256,12 @@ class TestZeichnung(unittest.TestCase):
 
 
 class TestKatalog(unittest.TestCase):
-    def test_stellungen_und_vorsilben(self):
+    def test_stellungen_und_teile(self):
         k = katalog()
         self.assertEqual([h["wert"] for h in k["halt"]], ["xy", "x", "y"])
         self.assertTrue(all(h["beschriftung"] and h["titel"] for h in k["halt"]))
-        self.assertEqual(k["vorsilben"], {"scheiben": "S", "loecher": "L", "lager": "A", "lasten": "F"})
+        self.assertEqual({t["liste"]: t["vorsilbe"] for t in k["teile"]},
+                         {"scheiben": "S", "loecher": "L", "lager": "A", "lasten": "F"})
 
 
 if __name__ == "__main__":

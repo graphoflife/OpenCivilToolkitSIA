@@ -29,6 +29,7 @@ from dataclasses import dataclass, field, fields
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import MM, MM2
+from opencivil.projekt import netz
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich, einer_von
@@ -297,26 +298,27 @@ class Elemente:
 
 @dataclass(frozen=True)
 class Verweis:
-    """Wie ein Element auf Knoten verweist -- und wie seine Lagen im Element heissen."""
+    """
+    Wie ein Element auf Knoten verweist -- in der Form jeder Zeichnung
+    (:class:`~opencivil.projekt.netz.Form`; bis 2026-12-11 stand sie hier ein
+    zweites Mal) -- und wie seine Lagen im Element heissen.
+    """
 
-    felder: Tuple[str, ...]
-    """Die Felder der Beschreibung, die auf Knoten verweisen: statt ihrer kommen die Lagen mit."""
-
-    knoten: Callable[[Any], Sequence[Any]]
-    """Die Knoten eines Elements, der Reihe nach."""
+    form: netz.Form
+    """Statt der Felder, die auf Knoten verweisen, kommen die Lagen mit."""
 
     lagen: Callable[[List[Lage]], Dict[str, Any]]
     """Ihre Lagen, wie das Element sie traegt."""
 
 
 #: Ein Polygon: seine Ecken, ``punkte``.
-ECKEN = Verweis(("knoten",), lambda e: e.knoten, lambda o: {"punkte": tuple(o)})
+ECKEN = Verweis(netz.FLAECHE, lambda o: {"punkte": tuple(o)})
 
 #: Ein Punkt -- ein Stab, ein Profil in seiner Mitte, eine Decke an ihrer Ecke: ``lage``.
-PUNKT = Verweis(("knoten",), lambda e: (e.knoten,), lambda o: {"lage": o[0]})
+PUNKT = Verweis(netz.PUNKT, lambda o: {"lage": o[0]})
 
 #: Eine Linie: Anfang und Ende, ``von`` und ``bis``.
-LINIE = Verweis(("von", "bis"), lambda e: (e.von, e.bis), lambda o: {"von": o[0], "bis": o[1]})
+LINIE = Verweis(netz.LINIE, lambda o: {"von": o[0], "bis": o[1]})
 
 
 class Unaufloesbar(Exception):
@@ -396,7 +398,7 @@ VORSILBEN: Dict[str, str] = {art.liste: art.vorsilbe for art in ARTEN}
 def _felder(e: Any, verweis: Verweis) -> Dict[str, Any]:
     """Die Felder der Beschreibung ausser Kennung und Verweisen, wie sie dastehen."""
     return {f.name: getattr(e, f.name) for f in fields(e)
-            if f.name != "kennung" and f.name not in verweis.felder}
+            if f.name != "kennung" and f.name not in verweis.form.felder}
 
 
 def elemente(analyse: Any) -> Elemente:
@@ -441,7 +443,7 @@ def elemente(analyse: Any) -> Elemente:
         liste = listen[art.ziel] = []
         for i, e in enumerate(getattr(analyse, art.liste), start=1):
             name = f"{art.wort(e)} {i}"
-            ort = orte(name, e.kennung, art.verweis.knoten(e))
+            ort = orte(name, e.kennung, art.verweis.form.knoten(e))
             if ort is None:
                 continue
             try:

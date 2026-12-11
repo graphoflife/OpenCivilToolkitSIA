@@ -53,7 +53,7 @@ from opencivil.durchstanzen.stelle import (
 from opencivil.durchstanzen.systeme import Durchstanzsystem
 from opencivil.querschnitt.platte import Richtung
 from opencivil.projekt import Aufbau
-from opencivil.projekt.durchstanzen import VORSILBEN
+from opencivil.projekt.durchstanzen import TEILE
 from opencivil.web.anzeige import masszahl, punkte, urteil, zahl, zahlformel, zeile
 
 #: Die Farben der Schnitte an den Stufen, der Reihe nach -- im Bild die Klassen
@@ -70,7 +70,7 @@ def wahlen() -> Dict[str, Any]:
     ihre Art: wie die Maske ihre Masse überschreibt, ob sie eine Form hat,
     welche Masse sie je Form liest, was die Liste von ihr zeigt und welche
     Felder jede Näherungsstufe an ihr liest. Dazu, was der Nachweis an jeder
-    Stelle liest (``fest``).
+    Stelle liest (``fest``), und die Teile des Grundrisses (``TEILE``).
     """
     def lage(l: Lage) -> Dict[str, Any]:
         arten = {form: l.flaeche(form) for form in Stuetzenform}
@@ -92,7 +92,7 @@ def wahlen() -> Dict[str, Any]:
         "systeme": stellungen(Durchstanzsystem, bild="system"),
         "ke": stellungen(KeArt, eingaben=lambda k: list(k.eingaben)),
         "seiten": stellungen(Seite, bild="seite", titel=lambda s: f"{s.titel} ({s.figur})"),
-        "vorsilben": VORSILBEN,
+        "teile": [art.als_dict() for art in TEILE],
     }
 
 

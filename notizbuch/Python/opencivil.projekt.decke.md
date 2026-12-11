@@ -1,5 +1,5 @@
 ---
-erzeugt: 2bf68b38b67a
+erzeugt: 560ebfcaf5fe
 art: modul
 tags: [modul]
 ---
@@ -281,7 +281,7 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 - `BEZEICHNUNG = 'Decke'`
 - `STAMM = 'Decke'`
 - `KNOTEN = DeckenknotenEintrag`
-- `VORSILBEN = VORSILBEN`
+- `TEILE = TEILE`
 - `kennung: str`
 - `name: str`
 - `knoten: List[DeckenknotenEintrag] = field(default_factory=list)`
@@ -304,14 +304,6 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 - `anteil: float = bereich(50.0, heisst='Anteil in Richtung 1', einheit=PROZENT, ab=0.0,…` – Nur bei fester Aufteilung.
 - `bandbreite: float = bereich(BANDBREITE, heisst='Breite der Bänder', einheit=M, ueber=0.0)` – Nur bei automatischer Aufteilung ([[opencivil.decke.baender|baender]]).
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
-
-#### DeckeEintrag.lagen
-
-```python
-def lagen(self) -> dict
-```
-
-Kennung -> `(x, y)` jedes Knotens, in m.
 
 #### DeckeEintrag.alle_lasten
 
@@ -434,7 +426,7 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 
 - `PLATTENGROESSEN = (*BILDGROESSEN, 'lager')` – Was ein Ergebnisbild zeigt: eine Schnittkraft der Platte, in der FEM auch die Durchbiegung, einen erforderlichen Biegewiderstand, die Lagerkraefte – oder Moment und Querkraft eines ganzen Trägers.
 - `DIAGRAMMGROESSEN = (*PLATTENGROESSEN, *BALKENGROESSEN)`
-- `VORSILBEN = {'platten': 'P', 'linienlager': 'L', 'stuetzen': 'S', 'traeger': 'T',…` – Womit die Kennungen der Teile einer Decke beginnen.
+- `TEILE = (Teilart('stuetzen', StuetzeEintrag, 'S', 'Stütze', 'Stützen', PUNKT)…` – Die Teile einer Decke ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: Stütze und Punktlast vor allem – sie stehen auf dem Knoten, an dem sonst eine Platte gewählt würde –, ein Schnitt vor allem, was er kreuzt, eine Last vor dem, worauf sie liegt, und eine Zone vor ihrer Platte.
 
 ## Braucht
 

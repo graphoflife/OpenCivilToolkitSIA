@@ -110,11 +110,7 @@ from opencivil.projekt.erdbeben import Standortwerte
 from opencivil.projekt.felder import bereich, einer_von, teil
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import Wenn, materialfeld
-from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
-
-#: Womit die Kennungen der Teile einer Böschung beginnen.
-VORSILBEN = {"schichten": "S", "grundwasser": "W", "absenkung": "AS", "gleitkreise": "G", "polygone": "P",
-             "raster": "R", "lasten": "L", "waende": "WA", "anker": "A"}
+from opencivil.projekt.netz import FLAECHE, LINIE, PUNKT, ZUG, Ort, Teilart, ZeichnungInDerEbene
 
 #: Wie viele Mittelpunkte je Richtung und Radien ein Suchraster höchstens hat -- siehe Dateikopf.
 HOECHSTENS = 30
@@ -289,6 +285,26 @@ class BoeschungsankerEintrag(Beschreibung):
                          zeichen="l_v")
 
 
+#: Die Teile einer Böschung (:class:`~opencivil.projekt.netz.Teilart`), in
+#: der Folge, in der ein Klick trifft: der Gleitkreis zuerst -- ein Klick auf
+#: seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt. Lasten,
+#: Wände, Anker, das Gleitpolygon und die Spiegel vor den Schichten: liegen
+#: sie auf einer ihrer Linien, trifft ein Klick sie. Das Suchraster zuletzt:
+#: eine Fläche trifft ein Klick nur, wo kein Punkt und keine Linie liegt.
+TEILE = (
+    Teilart("gleitkreise", GleitkreisEintrag, "G", "Gleitkreis", "Gleitkreise", PUNKT),
+    Teilart("lasten", BoeschungslastEintrag, "L", "Last", "Lasten", LINIE),
+    Teilart("waende", BoeschungswandEintrag, "WA", "Wand", "Wände", LINIE),
+    Teilart("anker", BoeschungsankerEintrag, "A", "Anker", "Anker", LINIE),
+    Teilart("polygone", GleitpolygonEintrag, "P", "Gleitpolygon", "Gleitpolygone", ZUG),
+    Teilart("grundwasser", GrundwasserEintrag, "W", "Grundwasserspiegel", "Grundwasserspiegel",
+            ZUG),
+    Teilart("absenkung", AbsenkungEintrag, "AS", "Absenkung", "Absenkungen", ZUG),
+    Teilart("schichten", BoeschungsschichtEintrag, "S", "Schicht", "Schichten", ZUG),
+    Teilart("raster", SuchrasterEintrag, "R", "Suchraster", "Suchraster", FLAECHE),
+)
+
+
 #: Wann das Grundwasser einer Böschung wirkt: gezeichnet mit einem
 #: Grundwasserspiegel, als unendlich lange Böschung mit hangparallelem
 #: Wasser. Nur dort schützt es sein Material, nur dort steht seine Wahl in
@@ -310,7 +326,7 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
     BEZEICHNUNG = "Böschung"
     STAMM = "Böschung"
     KNOTEN = BoeschungsknotenEintrag
-    VORSILBEN = VORSILBEN
+    TEILE = TEILE
     VORGABEN = VORGABEN
 
     kennung: str
@@ -354,10 +370,6 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
-    def lagen(self) -> dict:
-        """Kennung -> ``(x, y)`` jedes Knotens, in m."""
-        return {k.kennung: (k.x, k.y) for k in self.knoten}
-
     # -- Zeichnen ohne Oberfläche -------------------------------------------
 
     def unendlich_lang(self, **felder: Any) -> HangEintrag:
@@ -377,23 +389,15 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
         ihres Bodens als Stichwort: ``gamma`` und ``gamma_g`` in kN/m³,
         ``verhalten``, ``phi_k`` in Grad, ``c_k`` und ``s_u`` in kPa.
         """
-        netz = self.netz()
-        return self._anlegen("schichten", BoeschungsschichtEintrag,
-                             {"knoten": [self._knoten(netz, p) for p in punkte], **felder},
-                             "Schicht")
+        return self._zeichnen("schichten", punkte, felder)
 
     def grundwasserspiegel(self, punkte: Sequence[Ort]) -> GrundwasserEintrag:
         """Der Grundwasserspiegel durch diese Punkte."""
-        netz = self.netz()
-        return self._anlegen("grundwasser", GrundwasserEintrag,
-                             {"knoten": [self._knoten(netz, p) for p in punkte]},
-                             "Grundwasser")
+        return self._zeichnen("grundwasser", punkte, {})
 
     def absenkungsspiegel(self, punkte: Sequence[Ort]) -> AbsenkungEintrag:
         """Der Spiegel nach einer raschen Absenkung durch diese Punkte."""
-        netz = self.netz()
-        return self._anlegen("absenkung", AbsenkungEintrag,
-                             {"knoten": [self._knoten(netz, p) for p in punkte]}, "Absenkung")
+        return self._zeichnen("absenkung", punkte, {})
 
     def gleitkreis(self, mitte: Ort, r: float, ausschliessen: bool = False) -> GleitkreisEintrag:
         """
@@ -401,16 +405,11 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
         ``ausschliessen`` keiner, der nachgewiesen wird, sondern eine Grenze
         der Suche.
         """
-        netz = self.netz()
-        return self._anlegen("gleitkreise", GleitkreisEintrag,
-                             {"knoten": self._knoten(netz, mitte), "r": r,
-                              "ausschliessen": ausschliessen}, "Gleitkreis")
+        return self._zeichnen("gleitkreise", mitte, {"r": r, "ausschliessen": ausschliessen})
 
     def gleitpolygon(self, punkte: Sequence[Ort]) -> GleitpolygonEintrag:
         """Ein Gleitpolygon durch diese Punkte, von einem Ende zum anderen."""
-        netz = self.netz()
-        return self._anlegen("polygone", GleitpolygonEintrag,
-                             {"knoten": [self._knoten(netz, p) for p in punkte]}, "Gleitpolygon")
+        return self._zeichnen("polygone", punkte, {})
 
     def suchraster(self, ecken: Sequence[Ort], **felder: Any) -> SuchrasterEintrag:
         """
@@ -423,29 +422,21 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
         if len(punkte) == 2 and not any(isinstance(p, str) for p in punkte):
             (x0, y0), (x1, y1) = punkte
             punkte = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
-        netz = self.netz()
-        return self._anlegen("raster", SuchrasterEintrag,
-                             {"knoten": [self._knoten(netz, p) for p in punkte], **felder},
-                             "Suchraster")
-
-    def _strecke(self, liste: str, cls: type, von: Ort, bis: Ort, felder: dict, wo: str) -> Any:
-        netz = self.netz()
-        return self._anlegen(liste, cls, {"von": self._knoten(netz, von), "bis": self._knoten(netz, bis),
-                                          **felder}, wo)
+        return self._zeichnen("raster", punkte, felder)
 
     def last(self, von: Ort, bis: Ort, **felder: Any) -> BoeschungslastEintrag:
         """
         Eine Last auf dem Gelände zwischen den x dieser Orte -- als
         Stichwort ``q`` in kPa und ``art``, ständig oder veränderlich.
         """
-        return self._strecke("lasten", BoeschungslastEintrag, von, bis, felder, "Last")
+        return self._zeichnen("lasten", (von, bis), felder)
 
     def wand(self, kopf: Ort, fuss: Ort, **felder: Any) -> BoeschungswandEintrag:
         """
         Eine Wand von ``kopf`` zu ``fuss`` -- als Stichwort ``widerstand``,
         gerechnet oder von Hand, ``M_Rd`` in kNm/m, ``V_Rd`` und ``R_d`` in kN/m.
         """
-        return self._strecke("waende", BoeschungswandEintrag, kopf, fuss, felder, "Wand")
+        return self._zeichnen("waende", (kopf, fuss), felder)
 
     def vorgespannter_anker(self, kopf: Ort, ende: Ort, **felder: Any) -> BoeschungsankerEintrag:
         """
@@ -453,4 +444,4 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
         Verankerungskörpers -- als Stichwort ``P_0`` und ``R_k`` in kN,
         ``gamma_A``, ``gamma_M``, ``abstand`` und ``l_v`` in m.
         """
-        return self._strecke("anker", BoeschungsankerEintrag, kopf, ende, felder, "Anker")
+        return self._zeichnen("anker", (kopf, ende), felder)

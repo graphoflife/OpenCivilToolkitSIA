@@ -21,44 +21,28 @@ import {
   gemeinsam, mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import {
-  auswahlEigenschaften, cadApp, cadBereichMitListe, jaNein, lagefelder, meldungenJe, meldungszeilen, teilname,
-  umrissVon, vorgabe, zahlfeldMitVar, zugleich,
+  amKnoten, auswahlEigenschaften, auswahltitel, cadApp, cadBereichMitListe, jaNein, lagefelder, listeDes,
+  meldungenJe, meldungszeilen, teilarten, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
 import { scheibe } from './fw_bild.js';
 import { eintragVon, feldangabe, katalog } from './zustand.js';
 
-/** Was die Arten heissen, je Liste -- einzeln und mehrere. */
-const NAMEN = {
-  lager: ['Lager', 'Lager'], lasten: ['Last', 'Lasten'],
-  loecher: ['Loch', 'Löcher'], scheiben: ['Scheibe', 'Scheiben'],
-};
-
 /**
- * Die Arten des Fachwerkmodells, ihre Vorsilben vom Kern (`VORSILBEN` in
- * opencivil/projekt/fachwerkmodell.py). Lager und Last vor allem: sie stehen
- * auf dem Knoten, an dem sonst eine Scheibe gewählt würde -- gewählt wird
- * aber ihr Knoten (`waehlbar`). Ein Loch vor der Scheibe: es liegt darauf.
+ * Meter und ein Raster bis 2 m, wie die Decke -- das Modell hängt an seinen
+ * Knoten. Jedes Werkzeug ausser dem Knoten füllt eine Liste (`liste`): seine
+ * Teile nach der Tafel des Kerns (`TEILE` in opencivil/projekt/fachwerkmodell.py).
  */
-function arten() {
-  const vorsilben = katalog('fachwerkmodell', 'vorsilben');
-  return [['lager', 'punkt'], ['lasten', 'punkt'], ['loecher', 'flaeche'], ['scheiben', 'flaeche']]
-    .map(([liste, form], rang) => ({
-      liste, form, rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0], mehrzahl: NAMEN[liste][1],
-    }));
-}
-
-/** Meter und ein Raster bis 2 m, wie die Decke -- das Modell hängt an seinen Knoten. */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'scheibe', text: 'Scheibe', zeichen: 'cad-scheibe', taste: 's', form: 'polygon',
+    { name: 'scheibe', liste: 'scheiben', text: 'Scheibe', zeichen: 'cad-scheibe', taste: 's', form: 'polygon',
       titel: 'Scheibe – ein Umriss aus Ecken; liegen mehrere da, ist Material, wo eine von ihnen ist' },
-    { name: 'loch', text: 'Loch', zeichen: 'cad-loch', taste: 'o', form: 'polygon',
+    { name: 'loch', liste: 'loecher', text: 'Loch', zeichen: 'cad-loch', taste: 'o', form: 'polygon',
       titel: 'Loch – in seinem Innern ist kein Material, auf seinem Rand schon' },
-    { name: 'lager', text: 'Lager', zeichen: 'halt-xy', taste: 'a', form: 'knoten',
+    { name: 'lager', liste: 'lager', text: 'Lager', zeichen: 'halt-xy', taste: 'a', form: 'knoten',
       titel: 'Lager – an einen Knoten oder eine freie Stelle klicken, am Rand oder innen' },
-    { name: 'last', text: 'Last', zeichen: 'cad-punktlast', taste: 'q', form: 'knoten',
+    { name: 'last', liste: 'lasten', text: 'Last', zeichen: 'cad-punktlast', taste: 'q', form: 'knoten',
       titel: 'Last – eine Punktlast an einen Knoten oder eine freie Stelle, in jeder Richtung' },
     { name: 'knoten', text: 'Knoten', zeichen: 'cad-knoten', taste: 'k', form: 'knoten' },
   ],
@@ -68,9 +52,6 @@ const EINSTELLUNG = {
   massstab: [0.2, 20000],
   verbunden: true,
 };
-
-/** Welche Liste ein Werkzeug füllt -- der Knoten keine. */
-const LISTE_VON = { scheibe: 'scheiben', loch: 'loecher', lager: 'lager', last: 'lasten' };
 
 // ===========================================================================
 // Das Fenster eines Fachwerkmodells
@@ -84,32 +65,23 @@ export function zeichenbereich(modell, listeBauen) {
   return cadBereichMitListe(fensterVon(modell.kennung), listeBauen);
 }
 
-/** Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns. */
-function vorgabenNeu() {
-  const vorlage = (klasse) => structuredClone(katalog('vorlagen', klasse));
-  return {
-    scheiben: vorlage('scheibe'), loecher: vorlage('loch'), lager: vorlage('scheibenlager'),
-    lasten: vorlage('scheibenlast'),
-  };
-}
-
 /**
  * Was der Adapter eines Fachwerkmodells über die gemeinsame Grundlage
- * hinaus weiss (cad_app.js).
+ * hinaus weiss (cad_app.js). Lager und Last wählt man an ihrem Knoten
+ * (`waehlbar`), wie eine Stütze der Decke.
  */
 function adapter(kennung) {
-  const fw = { kennung, vorgaben: vorgabenNeu(), vorsilben: katalog('fachwerkmodell', 'vorsilben') };
+  const arten = teilarten('fachwerkmodell');
   return {
-    fw,
+    fw: { kennung },
     einstellung: EINSTELLUNG,
     achsen: ['x', 'y'],
-    arten: arten(),
+    arten,
+    vorgaben: vorgabenVon(arten),
     name: teilname,
-    neuText: (a, werkzeug) => EINSTELLUNG.werkzeuge.find((w) => w.name === werkzeug)?.text || '',
     punktAnlegen,
-    flaecheAnlegen,
     zeichnen,
-    waehlbar: (art) => !['lager', 'lasten'].includes(art.liste),
+    waehlbar: (art) => art.form !== 'punkt',
     umriss: () => umrissVon((eintragVon(kennung)?.knoten || []).map((k) => [k.x, k.y]), [[0, 0], [6, 3]]),
     // Unter der Zeichnung auch, was zum Fachwerk zu sagen ist: wo noch keines gesucht ist, welche Last offen bleibt.
     meldungen: (_, antwort) => [...antwort.meldungen, ...antwort.zum_fachwerk],
@@ -119,30 +91,13 @@ function adapter(kennung) {
 }
 
 /**
- * Setzt an einen Knoten ein Lager oder eine Last nach der Vorgabe ihres
- * Werkzeugs -- oder nimmt sie weg. Je Knoten eines und eine.
+ * Ein Lager oder eine Last an den Knoten, je Knoten eines und eine --
+ * gewählt bleibt der Knoten, sein Fenster zeigt sie.
  */
-function anKnoten(a, z, liste, knoten, an) {
-  const da = z[liste].some((e) => e.knoten === knoten);
-  if (!an) z[liste] = z[liste].filter((e) => e.knoten !== knoten);
-  else if (!da) {
-    z[liste].push({
-      ...structuredClone(a.fw.vorgaben[liste]), kennung: a.modell.naechsteKennung(z, a.fw.vorsilben[liste]), knoten,
-    });
-  }
-}
-
-/** Ein Lager oder eine Last an den Knoten -- gewählt bleibt der Knoten, sein Fenster zeigt sie. */
 function punktAnlegen(a, z, knoten, werkzeug) {
-  if (LISTE_VON[werkzeug]) anKnoten(a, z, LISTE_VON[werkzeug], knoten, true);
+  const liste = listeDes(a, werkzeug);
+  if (liste) amKnoten(a, z, liste, knoten, true);
   return null;
-}
-
-function flaecheAnlegen(a, z, knoten, werkzeug) {
-  const liste = LISTE_VON[werkzeug] || 'scheiben';
-  const kennung = a.modell.naechsteKennung(z, a.fw.vorsilben[liste]);
-  z[liste].push({ ...structuredClone(a.fw.vorgaben[liste]), kennung, knoten });
-  return kennung;
 }
 
 /** Das Modell, darüber rot, was der Kern an einem Teil beanstandet. */
@@ -182,9 +137,9 @@ const FELDER = {
 
 /** Die Felder für das, was ein Werkzeug als Nächstes anlegt -- eine Scheibe und ein Loch haben keine. */
 function neuEigenschaften(a, werkzeug) {
-  const liste = LISTE_VON[werkzeug];
+  const liste = listeDes(a, werkzeug);
   if (!FELDER[liste]) return { inhalt: [], schluessel: werkzeug };
-  const v = a.fw.vorgaben[liste];
+  const v = a.adapter.vorgaben[liste];
   const { wert, setzen } = vorgabe(a, v);
   return { inhalt: FELDER[liste](wert, setzen), schluessel: JSON.stringify([werkzeug, v]) };
 }
@@ -201,9 +156,10 @@ function eigenschaften(a) {
  */
 function anhangFelder(a, z, knoten, liste, titel) {
   const teile = knoten.map((k) => z[liste].find((e) => e.knoten === k) || null);
-  const zeilen = [schalterzeile(NAMEN[liste][0], jaNein(gemeinsam(teile.map(Boolean)), (w) => a.aendern((zz) => {
-    for (const k of knoten) anKnoten(a, zz, liste, k, w);
-  }), titel))];
+  const zeilen = [schalterzeile(a.modell.artVon.get(liste).heisst, jaNein(gemeinsam(teile.map(Boolean)),
+    (w) => a.aendern((zz) => {
+      for (const k of knoten) amKnoten(a, zz, liste, k, w);
+    }), titel))];
   if (teile.some((e) => !e)) return zeilen;
   const kennungen = teile.map((e) => e.kennung);
   const { wert, setzen } = zugleich(a, z, liste, kennungen);
@@ -213,7 +169,7 @@ function anhangFelder(a, z, knoten, liste, titel) {
 /** Gewählte Knoten: ihre Lage (cad_app.js), ihr Lager und ihre Last. */
 function knotenEigenschaften(a, z, knoten) {
   return {
-    titel: knoten.length === 1 ? `Knoten ${knoten[0]}` : `${knoten.length} Knoten`,
+    titel: auswahltitel(a, knoten, 'knoten'),
     inhalt: [
       ...lagefelder(a, z, knoten),
       ...anhangFelder(a, z, knoten, 'lager', 'Ein Lager an diesem Knoten'),
@@ -225,10 +181,9 @@ function knotenEigenschaften(a, z, knoten) {
 
 /** Gewählte Scheiben oder Löcher: ohne Felder, nur was der Kern zu ihnen sagt. */
 function teilEigenschaften(a, z, kennungen, liste) {
-  const art = a.adapter.arten.find((x) => x.liste === liste);
   const meldungen = meldungszeilen(a, kennungen);
   return {
-    titel: kennungen.length === 1 ? a.adapter.name(a, kennungen[0]) : `${kennungen.length} ${art.mehrzahl}`,
+    titel: auswahltitel(a, kennungen, liste),
     inhalt: meldungen.length ? meldungen : [el('p.cad-hinweis-klein', {
       text: liste === 'loecher' ? 'Ein Loch nimmt das Material in seinem Innern weg.'
         : 'Ihre Ecken verschiebt man mit V; ein Loch zeichnet man darüber.',

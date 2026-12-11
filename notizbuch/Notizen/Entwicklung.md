@@ -948,6 +948,40 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Die letzte Zeile eines Falls schreibt der Fall selbst
     (`Fallausgang.schluss`); bisher eine Funktion der Analyse, die die
     Platte nicht erreichte.
+- **5.5 Die Teile jeder gezeichneten App stehen in einer Tafel**
+  (2026-12-11).
+  - Vorher stand je App an bis zu sieben Stellen, welche Teile es gibt:
+    womit ihre Kennung beginnt (P für Platte), wie eines heisst und wie
+    mehrere, an welchen Knoten es hängt und welche Vorlage ein neues
+    bekommt – in Python und in JavaScript, je App etwas anders.
+  - Jetzt hat jede der fünf Apps mit Zeichnung – Decke, Durchstanzen,
+    Fachwerkmodell, Mauerwerk, Böschung – eine Tafel `TEILE` im Kern
+    (`Teilart` in `opencivil/projekt/netz.py`). Aus ihr folgen die
+    Kennungen, die Meldungen, das Zeichnen in Skripten und im
+    Zeichenfenster die Arten, das Anlegen und die Titel der Seitenleiste
+    («Platte P2», «3 Platten»). Ein Werkzeug sagt nur noch, welche Liste es
+    füllt; die fünf Kopien von «neues Teil nach der Vorlage» sind eine
+    (`teilAnlegen`), die drei von «an diesen Knoten eine Stütze, ein Lager,
+    eine Punktlast» auch (`amKnoten`).
+  - Die vier Apps in m lesen ihre Zeichnung mit derselben Funktion
+    (`verortet`); vorher stand dieselbe Schleife viermal. Das Durchstanzen
+    zeichnet in Skripten wie die anderen; ein neuer Plattenbereich prüft
+    seine Felder dabei wie jedes Teil.
+  - Für den Benutzer ändern sich nur Meldungen. Eine doppelte Kennung zählt
+    jetzt in der ganzen Zeichnung: vorher fand die Decke eine Punktlast und
+    eine Linienlast mit gleicher Kennung, eine Platte und eine Stütze nicht.
+    Jetzt heisst es «Mehrere Teile (Punktlasten und Linienlasten) haben die
+    Kennung …», in einer Liste wie bisher «Mehrere Punktlasten …» statt
+    «Mehrere Lasten …». Ebenso Lastfall und Kombination: ein Diagramm nennt
+    seinen Fall nach der Kennung. Ein Fehler im Skript einer Böschung nennt
+    «Grundwasserspiegel» statt «Grundwasser».
+  - Ein Test wacht darüber, dass jede Liste mit Teilen in ihrer Tafel
+    steht, mit ihrer Klasse und einer eigenen Vorsilbe
+    (`tests/test_teile.py`).
+  - Im Browser geprüft, in jeder der fünf Apps: jedes Werkzeug legt sein
+    Teil an, mit Kennung, Vorlage, Beton und Lastfall; Stütze, Lager und
+    Punktlast am Knoten an und ab; «+ Querlast»; «Diesen Kreis
+    ausschliessen»; die Titel einzeln und zu mehreren.
 
 ---
 

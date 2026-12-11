@@ -1,5 +1,5 @@
 ---
-erzeugt: addd12f75897
+erzeugt: 0ced064ba126
 art: modul
 tags: [modul]
 ---
@@ -80,14 +80,16 @@ Knoten, seine Dicke und auf welcher Seite der Platte seine Stufe liegt.
 
 ```python
 @dataclass
-class DurchstanzEintrag(BauteilEintrag)
+class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag)
 ```
 
-Eine Durchstanzstelle – siehe Dateikopf.
+Eine Durchstanzstelle – siehe Dateikopf. Gezeichnet in mm.
 
 - `BEZEICHNUNG = 'Durchstanzen'`
 - `STAMM = 'Stütze'`
 - `VORGABEN = VORGABEN`
+- `KNOTEN = GrundrissknotenEintrag`
+- `TEILE = TEILE`
 - `kennung: str`
 - `name: str`
 - `plattenart: Plattenart = Plattenart.DECKE` – Decke: Zugbewehrung oben; Bodenplatte: unten, gegen die Bodenpressung.
@@ -153,14 +155,6 @@ steht rot. Die Felder der Dicke fragen danach schon, bevor sie eine
 Zahl nehmen (`fragt`, Benutzer, 2026-12-03); ändert man danach c
 oder einen Durchmesser, sagt es die Meldung.
 
-#### DurchstanzEintrag.netz
-
-```python
-def netz(self) -> Netz
-```
-
-Die Knoten, mit dem Zusammenführen gleicher Koordinaten – wie im Zeichenfenster.
-
 #### DurchstanzEintrag.aussparung
 
 ```python
@@ -188,7 +182,7 @@ Eine Länge in mm auf eine Stelle, negativ mit «−».
 
 ## Konstanten
 
-- `VORSILBEN = {'aussparungen': 'A', 'plattenbereiche': 'B'}` – Wie die Kennungen der Polygone im Grundriss beginnen – die Oberflaeche liest sie aus dem Katalog ([[opencivil.web.durchstanzdaten#wahlen|opencivil.web.durchstanzdaten.wahlen]]).
+- `TEILE = (Teilart('aussparungen', AussparungEintrag, 'A', 'Aussparung', 'Aussp…` – Die Teile des Grundrisses ([[opencivil.projekt.netz#Teilart|Teilart]]) – die Oberflaeche liest sie aus dem Katalog ([[opencivil.web.durchstanzdaten#wahlen|opencivil.web.durchstanzdaten.wahlen]]).
 
 ## Braucht
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 58a263562f4b
+erzeugt: 8d8d4a16bc22
 art: modul
 tags: [modul]
 ---
@@ -22,12 +22,19 @@ ganze Projekt auf).
 ### doppelte_kennungen
 
 ```python
-def doppelte_kennungen(was: str, liste: Sequence[Any]) -> List[Meldung]
+def doppelte_kennungen(*listen: Tuple[str, Sequence[Any]]) -> List[Meldung]
 ```
 
 Je Kennung, die mehrere Teile tragen, ein Fehler: an ihr haengen Lasten
 und Verweise. Bis 2026-10-16 fiel eine Last bei zwei gleichen
 Lastfall-Kennungen still in beide.
+
+Die Listen `(was, teile)` eines Bauteils teilen sich ihre Kennungen –
+das Zeichenfenster waehlt und markiert nach der Kennung allein –, darum
+zaehlt auch eine Kennung in zwei Listen: «Mehrere Teile (Punktlasten und
+Linienlasten)». Bis 2026-12-11 je Liste, in Decke und Wand dazu die
+Lasten zusammen. Die Folge: nach der Liste, in der eine Kennung zuerst
+steht, darin nach der Kennung.
 
 ### faelle_pruefen
 
@@ -36,8 +43,11 @@ def faelle_pruefen(lastfaelle: Sequence[LastfallEintrag], kombinationen: Sequenc
 ```
 
 Die Faelle werden an ihrem Namen erkannt, zwei gleiche waeren nicht zu
-unterscheiden – auch nicht ein Lastfall und eine Kombination. Und das
-Eigengewicht gehoert in einen Lastfall, nicht in zwei.
+unterscheiden – auch nicht ein Lastfall und eine Kombination. Das
+Eigengewicht gehoert in einen Lastfall, nicht in zwei. Und je Fall eine
+Kennung ([[opencivil.projekt.aufbau.faelle#doppelte_kennungen|doppelte_kennungen]]) – ein Diagramm nennt seinen Fall
+nach ihr, ob Lastfall oder Kombination; bis 2026-12-11 prueften das
+Balkensystem, Decke und Wand je selbst.
 
 ### ohne_lastfall
 
@@ -66,7 +76,6 @@ Hinweis sagt es.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.balkensystem]]
-- [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.decke]]
-- [[opencivil.projekt.aufbau.fachwerkmodell]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
+- [[opencivil.projekt.aufbau.zeichnung]]

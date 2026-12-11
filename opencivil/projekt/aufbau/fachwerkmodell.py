@@ -11,9 +11,8 @@ zeigt --, steht in seinen Meldungen, und der Rest des Projekts rechnet.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, List, Tuple
 
-from opencivil.decke.geometrie import Punkt
 from opencivil.fachwerkmodell.form import Formeinstellung
 from opencivil.fachwerkmodell.modell import Lager, Last, Modell, Umriss
 from opencivil.fachwerkmodell.suche import Einstellung
@@ -23,8 +22,8 @@ from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.felder import als_groesse
 from opencivil.stabwerk.system import Meldung
 
-from opencivil.projekt.aufbau.faelle import doppelte_kennungen
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil
+from opencivil.projekt.aufbau.zeichnung import verortet
 
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
@@ -36,30 +35,13 @@ def modell_von(eintrag: FachwerkmodellEintrag) -> Tuple[Modell, List[Meldung]]:
     oben positiv. Ein Teil, das auf einen Knoten zeigt, den es nicht gibt,
     fehlt im Modell; die Meldung sagt es.
     """
-    lagen = eintrag.lagen()
-    meldungen: List[Meldung] = []
-    for was, liste in (("Knoten", eintrag.knoten), ("Scheiben", eintrag.scheiben),
-                       ("Löcher", eintrag.loecher), ("Lager", eintrag.lager),
-                       ("Lasten", eintrag.lasten)):
-        meldungen.extend(doppelte_kennungen(was, liste))
-
-    def orte(teil, knoten: Sequence[str]) -> Optional[Tuple[Punkt, ...]]:
-        fehlt = [k for k in knoten if k not in lagen]
-        if fehlt:
-            meldungen.append(Meldung(f"{teil.kennung} zeigt auf {', '.join(fehlt)} – einen solchen "
-                                     f"Knoten gibt es nicht.", (teil.kennung,)))
-            return None
-        return tuple(lagen[k] for k in knoten)
-
+    teile, meldungen = verortet(eintrag)
     modell = Modell(
-        scheiben=tuple(Umriss(s.kennung, ecken) for s in eintrag.scheiben
-                       if (ecken := orte(s, s.knoten)) is not None),
-        loecher=tuple(Umriss(l.kennung, ecken) for l in eintrag.loecher
-                      if (ecken := orte(l, l.knoten)) is not None),
-        lager=tuple(Lager(a.kennung, ort[0], a.halt) for a in eintrag.lager
-                    if (ort := orte(a, (a.knoten,))) is not None),
-        lasten=tuple(Last(f.kennung, ort[0], f.si("F_h"), -f.si("F_v")) for f in eintrag.lasten
-                     if (ort := orte(f, (f.knoten,))) is not None))
+        scheiben=tuple(Umriss(s.kennung, ecken) for s, ecken in teile["scheiben"]),
+        loecher=tuple(Umriss(l.kennung, ecken) for l, ecken in teile["loecher"]),
+        lager=tuple(Lager(a.kennung, ort, a.halt) for a, (ort,) in teile["lager"]),
+        lasten=tuple(Last(f.kennung, ort, f.si("F_h"), -f.si("F_v"))
+                     for f, (ort,) in teile["lasten"]))
     return modell, meldungen
 
 

@@ -31,7 +31,7 @@ Sonst sagt die Zusammenfassung, warum es noch keinen Nachweis gibt.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
+from typing import TYPE_CHECKING, List, Optional, Tuple
 
 from opencivil.decke.geometrie import Punkt
 from opencivil.mauerwerk import brand
@@ -55,10 +55,9 @@ from opencivil.projekt.mauerwerk import (
 )
 from opencivil.stabwerk.system import Meldung
 
-from opencivil.projekt.aufbau.faelle import (
-    beiwerte, doppelte_kennungen, faelle_pruefen, ohne_lastfall,
-)
+from opencivil.projekt.aufbau.faelle import beiwerte, faelle_pruefen, ohne_lastfall
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von
+from opencivil.projekt.aufbau.zeichnung import verortet
 
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
@@ -83,27 +82,10 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
     sagt es. Eine Last heisst nach ihrer Kennung; eine, deren Lastfall es
     nicht gibt, und ein Beiwert dafür bleiben mit einem Hinweis weg.
     """
-    lagen = eintrag.lagen()
-    meldungen = faelle_pruefen(eintrag.lastfaelle, eintrag.kombinationen)
-    for was, liste in (("Knoten", eintrag.knoten), ("Wände", eintrag.waende),
-                       ("Öffnungen", eintrag.oeffnungen),
-                       ("Lasten", [*eintrag.linienlasten, *eintrag.punktlasten,
-                                   *eintrag.querlasten]),
-                       ("Lastfälle", eintrag.lastfaelle), ("Kombinationen", eintrag.kombinationen)):
-        meldungen.extend(doppelte_kennungen(was, liste))
+    teile, zeichnung = verortet(eintrag)
+    meldungen = faelle_pruefen(eintrag.lastfaelle, eintrag.kombinationen) + zeichnung
 
-    def orte(teil, knoten: Sequence[str]) -> Optional[Tuple[Punkt, ...]]:
-        fehlt = [k for k in knoten if k not in lagen]
-        if fehlt:
-            meldungen.append(Meldung(f"{teil.kennung} zeigt auf {', '.join(fehlt)} – einen solchen "
-                                     f"Knoten gibt es nicht.", (teil.kennung,)))
-            return None
-        return tuple(lagen[k] for k in knoten)
-
-    def linie(l: WandlinienlastEintrag) -> Optional[Wandlast]:
-        ab = orte(l, (l.von, l.bis))
-        if ab is None:
-            return None
+    def linie(l: WandlinienlastEintrag, ab: Tuple[Punkt, Punkt]) -> Optional[Wandlast]:
         (xa, ya), (xb, yb) = ab
         if abs(ya - yb) > TOLERANZ:
             meldungen.append(Meldung(f"Die Linienlast {l.kennung} liegt nicht waagrecht – das "
@@ -115,11 +97,11 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
         return Wandlast(l.kennung, min(xa, xb), max(xa, xb), ya, l.si("wert") * abs(xb - xa),
                         l.si("e"))
 
-    lasten = [(l.kennung, l.lastfall, last) for l in eintrag.linienlasten
-              if (last := linie(l)) is not None]
-    lasten += [(q.kennung, q.lastfall, Wandlast(q.kennung, ort[0][0], ort[0][0], ort[0][1],
-                                                q.si("wert"), q.si("e"), q.si("H")))
-               for q in eintrag.punktlasten if (ort := orte(q, (q.knoten,))) is not None]
+    lasten = [(l.kennung, l.lastfall, last) for l, ab in teile["linienlasten"]
+              if (last := linie(l, ab)) is not None]
+    lasten += [(q.kennung, q.lastfall,
+                Wandlast(q.kennung, x, x, y, q.si("wert"), q.si("e"), q.si("H")))
+               for q, ((x, y),) in teile["punktlasten"]]
     je_fall = {lf.kennung: [] for lf in eintrag.lastfaelle}
     for kennung, lastfall, last in lasten:
         if lastfall in je_fall:
@@ -136,10 +118,9 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
     meldungen.extend(hinweise)
     arten = {k.name: k.art for k in eintrag.kombinationen}
     wand = Wand(
-        umrisse=tuple(Umriss(w.kennung, ecken) for w in eintrag.waende
-                      if (ecken := orte(w, w.knoten)) is not None),
+        umrisse=tuple(Umriss(w.kennung, ecken) for w, ecken in teile["waende"]),
         oeffnungen=tuple(Oeffnung(o.kennung, ecken, sturz=o.sturz, h_St=o.si("h_St"), a=o.si("a"))
-                         for o in eintrag.oeffnungen if (ecken := orte(o, o.knoten)) is not None),
+                         for o, ecken in teile["oeffnungen"]),
         mauerung=eintrag.mauerung, stossfugen=eintrag.stossfugen,
         kopf=eintrag.kopf, fuss=eintrag.fuss, links=eintrag.links, rechts=eintrag.rechts,
         anforderung=eintrag.anforderung, decke=eintrag.decke,

@@ -1,5 +1,5 @@
 ---
-erzeugt: 11c99f917633
+erzeugt: ef92a4a1f130
 art: modul
 tags: [modul]
 ---
@@ -171,7 +171,7 @@ Bis wohin das Bild die unterste Schicht füllt, in m – siehe [[opencivil.web.b
 def katalog() -> Dict[str, Any]
 ```
 
-Womit die Kennungen der Teile beginnen, je Liste, welche Werte ein Boden
+Die Teile mit Vorsilbe, Namen und Form (`TEILE`), welche Werte ein Boden
 je Verhalten liest – die Felder einer Schicht in der Seitenleiste –,
 welche Verfahren es für einen Kreis gibt – ein Polygon rechnet nach
 Janbu –, die Stellungen der Schalter einer Last und einer Wand,

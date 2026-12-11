@@ -24,7 +24,8 @@
 
 import { wahlSchalter } from './bausteine.js';
 import {
-  auswahlEigenschaften, cadApp, teilname, umrissVon, vorgabe, zahlfeldMitVar, zugleich,
+  auswahlEigenschaften, auswahltitel, cadApp, teilarten, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar,
+  zugleich,
 } from './cad_app.js';
 import { nachBild, nachWelt } from './cad_ansicht.js';
 import { cadBereich } from './cad_fenster.js';
@@ -37,35 +38,20 @@ import {
   eintragVon, feldangabe, katalog, zustand,
 } from './zustand.js';
 
-/** Welche Liste ein Werkzeug füllt. */
-const LISTE_VON = { aussparung: 'aussparungen', plattenbereich: 'plattenbereiche' };
-
-/** Wie ein Teil einer Liste heisst, einzeln und mehrere -- «Bereich B1» wie im Kern. */
-const NAMEN = {
-  aussparungen: ['Aussparung', 'Aussparungen'],
-  plattenbereiche: ['Bereich', 'Plattenbereiche'],
-};
-
 /**
- * Die Arten: Aussparung und Plattenbereich, je eine Fläche aus Knoten, ihre
- * Vorsilben vom Kern (`VORSILBEN` in opencivil/projekt/durchstanzen.py).
+ * In mm, wie der Querschnitt -- aber mit dem Raster eines Grundrisses.
+ * Aussparung und Plattenbereich füllen je ihre Liste (`liste`), nach der
+ * Tafel des Kerns (`TEILE` in opencivil/projekt/durchstanzen.py): «Bereich
+ * B1» wie dort. Ein Hilfspunkt ist der Knoten selbst und legt nichts an.
  */
-function arten() {
-  const vorsilben = katalog('durchstanzen', 'vorsilben');
-  return ['aussparungen', 'plattenbereiche'].map((liste, rang) => ({
-    liste, form: 'flaeche', rang, vorsilbe: vorsilben[liste], heisst: NAMEN[liste][0],
-    mehrzahl: NAMEN[liste][1],
-  }));
-}
-
-/** In mm, wie der Querschnitt -- aber mit dem Raster eines Grundrisses. */
 const EINSTELLUNG = {
   werkzeuge: [
-    { name: 'aussparung', text: 'Aussparung', zeichen: 'cad-polygon', taste: 'a', form: 'polygon',
+    { name: 'aussparung', liste: 'aussparungen', text: 'Aussparung', zeichen: 'cad-polygon', taste: 'a',
+      form: 'polygon',
       titel: 'Aussparung: die Ecken der Reihe nach – Enter oder ein Klick auf die erste schliesst; '
         + 'G für ein Rechteck aus zwei Ecken' },
-    { name: 'plattenbereich', text: 'Plattenbereich', zeichen: 'cad-plattenbereich', taste: 'b',
-      form: 'polygon',
+    { name: 'plattenbereich', liste: 'plattenbereiche', text: 'Plattenbereich', zeichen: 'cad-plattenbereich',
+      taste: 'b', form: 'polygon', neu: (v) => `Plattenbereich, h = ${v.h} mm`,
       titel: 'Plattenbereich mit eigener Dicke: die Ecken der Reihe nach – G für ein Rechteck aus '
         + 'zwei Ecken' },
     { name: 'hilfspunkt', text: 'Hilfspunkt', zeichen: 'cad-hilfspunkt', taste: 'k', form: 'knoten',
@@ -90,33 +76,16 @@ export function zeichenbereich(stelle) {
   })]);
 }
 
-/**
- * Was der Adapter einer Stelle über die gemeinsame Grundlage hinaus weiss
- * (cad_app.js) -- dazu, was das Werkzeug als Nächstes anlegt (`ds.vorgabe`,
- * die Vorlage des Kerns).
- */
+/** Was der Adapter einer Stelle über die gemeinsame Grundlage hinaus weiss (cad_app.js). */
 function adapter(kennung) {
-  const ds = { kennung, vorgabe: structuredClone(katalog('vorlagen', 'plattenbereich')) };
-  const alle = arten();
+  const arten = teilarten('durchstanzen');
   return {
-    ds,
+    ds: { kennung },
     einstellung: EINSTELLUNG,
     achsen: ['x', 'y'],
-    arten: alle,
+    arten,
+    vorgaben: vorgabenVon(arten),
     name: teilname,
-    neuText: (a, werkzeug) => ({
-      aussparung: 'Aussparung', plattenbereich: `Plattenbereich, h = ${ds.vorgabe.h} mm`,
-    }[werkzeug] || 'Hilfspunkt'),
-    // Ein Hilfspunkt ist der Knoten selbst und legt nichts an.
-    punktAnlegen: () => null,
-    flaecheAnlegen: (a, z, knoten, werkzeug) => {
-      const liste = LISTE_VON[werkzeug];
-      const neu = a.modell.naechsteKennung(z, alle.find((x) => x.liste === liste).vorsilbe);
-      z[liste] = z[liste] || [];
-      z[liste].push(liste === 'plattenbereiche'
-        ? { ...structuredClone(ds.vorgabe), kennung: neu, knoten } : { kennung: neu, knoten });
-      return neu;
-    },
     zeichnen: (a, g) => zeichnen(a, g, kennung),
     fangpunkte: () => (situationVon(kennung)?.umriss || []).map((p) => ({ p })),
     umriss: () => umriss(kennung),
@@ -196,7 +165,7 @@ function bereichFelder(a, wert, setzen) {
 /** Die Felder für das, was ein Werkzeug als Nächstes anlegt: beim Bereich Dicke und Seite. */
 function neuEigenschaften(a, werkzeug) {
   if (werkzeug !== 'plattenbereich') return { inhalt: [], schluessel: werkzeug };
-  const v = a.ds.vorgabe;
+  const v = a.adapter.vorgaben.plattenbereiche;
   const { wert, setzen } = vorgabe(a, v);
   return {
     inhalt: bereichFelder(a, wert, setzen),
@@ -217,7 +186,6 @@ function eigenschaften(a) {
 /** Gewählte Aussparungen oder Plattenbereiche: ihre Felder und was man mit ihnen tun kann. */
 function teilEigenschaften(a, z, kennungen, liste) {
   const einzeln = kennungen.length === 1;
-  const art = a.adapter.arten.find((x) => x.liste === liste);
   const bereiche = liste === 'plattenbereiche';
   const inhalt = [];
   if (bereiche) {
@@ -229,6 +197,5 @@ function teilEigenschaften(a, z, kennungen, liste) {
       + `${bereiche ? 'den ganzen Bereich' : 'die ganze Aussparung'} mit V. Entf löscht.`
       : 'Verschieben mit V, kopieren mit C, löschen mit Entf.',
   }));
-  const titel = einzeln ? teilname(a, kennungen[0]) : `${kennungen.length} ${art.mehrzahl}`;
-  return { titel, inhalt };
+  return { titel: auswahltitel(a, kennungen, liste), inhalt };
 }

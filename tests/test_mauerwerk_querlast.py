@@ -301,7 +301,8 @@ class TestWasDieOberflaecheZeigt(unittest.TestCase):
         self.assertEqual([s["wert"] for s in k["querlastarten"]], ["von_hand", "erdbeben"])
         self.assertEqual([s["beschriftung"] for s in k["verhaltensbeiwerte"]],
                          [q.value for q in Verhaltensbeiwert])
-        self.assertEqual(k["vorsilben"]["querlasten"], "QL")
+        [querlast] = [t for t in k["teile"] if t["liste"] == "querlasten"]
+        self.assertEqual((querlast["vorsilbe"], querlast["form"]), ("QL", None))
 
 
 if __name__ == "__main__":

@@ -21,6 +21,11 @@
  *                           Felder für mehrere zugleich («Var»), die Lage
  *                           der Punkte, die Länge einer Linie und die
  *                           Meldungen zu den gewählten
+ *   die Teile               ihre Arten aus der Tafel des Kerns (`teilarten`),
+ *                           ihre Vorlagen (`vorgabenVon`), ein neues nach der
+ *                           Liste seines Werkzeugs (`teilAnlegen`, `amKnoten`)
+ *                           und wie mehrere heissen (`auswahltitel`) -- bis
+ *                           2026-12-11 je App in bis zu sieben Listen
  *
  * Was ein Klick unter der Zeichnung wählt, sagt `waehlbarVon` -- dieselbe
  * Regel wie in der Zeichnung: ein Lager, eine Stütze wählt man über ihren
@@ -45,7 +50,7 @@ import { abstand, auswahlTeil, knotenname } from './cad_modell.js';
 import { cadZeile } from './cad_palette.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import {
-  beimVergessen, eintragAendern, eintragVon, mitteAendern, zustand,
+  beimVergessen, eintragAendern, eintragVon, katalog, mitteAendern, zustand,
 } from './zustand.js';
 
 /**
@@ -57,7 +62,10 @@ import {
  * Teil der Antwort (`nehmen`), sagt sie es -- `fragen: null`, wenn sie gar
  * nicht fragt. `einrichten(a)` hängt an das Fenster, was die App an ihm
  * braucht. Wer eine Kennung vergisst (`ansichtVergessen`), vergisst auch
- * ihr Fenster.
+ * ihr Fenster. Was ein Werkzeug anlegt, sagt die App nur, wo es mehr ist
+ * als ein Teil der Liste des Werkzeugs (`nachWerkzeug`). Die Frage zu einem
+ * Werkzeug nennt seinen Namen -- oder, was sein `neu` aus der Vorgabe
+ * seiner Liste macht: «Platte 250 mm».
  */
 export function cadApp(praefix, teile, einrichten = () => {}) {
   const schluessel = (kennung) => `${praefix}:${kennung}`;
@@ -76,12 +84,84 @@ export function cadApp(praefix, teile, einrichten = () => {}) {
         fragen: () => api.zeichnung(zustand.projekt, kennung),
         nehmen: (_, antwort) => antwort.zeichnung,
         aufgeklappt: new Set(),
+        neuText: (a, werkzeug) => {
+          const w = werkzeugVon(a, werkzeug);
+          return w.neu ? w.neu(a.adapter.vorgaben[w.liste]) : w.text;
+        },
+        punktAnlegen: (a, z, knoten, werkzeug) => nachWerkzeug(a, z, werkzeug, { knoten }),
+        linieAnlegen: (a, z, von, bis, werkzeug) => nachWerkzeug(a, z, werkzeug, { von, bis }),
+        zugAnlegen: (a, z, knoten, werkzeug) => nachWerkzeug(a, z, werkzeug, { knoten }),
+        flaecheAnlegen: (a, z, knoten, werkzeug) => nachWerkzeug(a, z, werkzeug, { knoten }),
         ...teile(kennung),
       };
     });
     einrichten(a);
     return a;
   };
+}
+
+// ===========================================================================
+// Die Teile einer Zeichnung
+// ===========================================================================
+
+/**
+ * Die Arten der Teile, die man in einer App zeichnet, aus ihrer Tafel im
+ * Kern (`TEILE`, opencivil/projekt/netz.py, über den Katalog): Liste,
+ * Vorsilbe, Name einzeln und mehrere, Form und Vorlage -- in der Folge, in
+ * der ein Klick trifft. Was man nicht zeichnet, hat keine Form und fehlt
+ * hier: die Querlast einer Wand.
+ */
+export function teilarten(app) {
+  return katalog(app, 'teile').filter((art) => art.form);
+}
+
+/** Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns -- im Fenster zu ändern. */
+export function vorgabenVon(arten) {
+  return Object.fromEntries(arten.map((art) => [art.liste, structuredClone(katalog('vorlagen', art.vorlage))]));
+}
+
+/** Ein Werkzeug der App nach seinem Namen. */
+const werkzeugVon = (a, name) => a.einstellung.werkzeuge.find((w) => w.name === name);
+
+/** Welche Liste ein Werkzeug füllt (`liste` in seiner Einstellung) -- der Knoten keine. */
+export function listeDes(a, werkzeug) {
+  return werkzeugVon(a, werkzeug).liste;
+}
+
+/**
+ * Ein neues Teil der Liste `liste` nach der Vorgabe ihres Werkzeugs
+ * (`vorgaben` des Adapters), mit der nächsten Kennung seiner Art und mit
+ * `felder`: seinen Knoten -- `{knoten}` oder `{von, bis}` -- und was es
+ * sonst mitbringt, etwa seinen Lastfall. Die Kennung kommt zurück.
+ */
+export function teilAnlegen(a, z, liste, felder) {
+  const kennung = a.modell.naechsteKennung(z, a.modell.artVon.get(liste).vorsilbe);
+  z[liste].push({ ...structuredClone(a.adapter.vorgaben[liste]), kennung, ...felder });
+  return kennung;
+}
+
+/** Ein Teil der Liste des Werkzeugs an seinen Knoten, gewählt danach -- der Knoten legt nichts an (null). */
+function nachWerkzeug(a, z, werkzeug, orte) {
+  const liste = listeDes(a, werkzeug);
+  return liste ? teilAnlegen(a, z, liste, orte) : null;
+}
+
+/**
+ * Setzt an einen Knoten ein Teil der Liste `liste` -- eine Stütze, ein
+ * Lager, eine Punktlast -- oder nimmt es weg. Je Knoten höchstens eines,
+ * und das je `dazu`: eine Punktlast je Lastfall. Bis 2026-12-11 stand das
+ * in Decke, Fachwerkmodell und bei den Lastfällen je für sich.
+ */
+export function amKnoten(a, z, liste, knoten, an, dazu = {}) {
+  const hier = (e) => e.knoten === knoten && Object.entries(dazu).every(([feld, w]) => e[feld] === w);
+  if (!an) z[liste] = z[liste].filter((e) => !hier(e));
+  else if (!z[liste].some(hier)) teilAnlegen(a, z, liste, { knoten, ...dazu });
+}
+
+/** Der Titel der Seitenleiste über gewählten Teilen einer Liste: «Platte P2», «3 Platten», «2 Knoten». */
+export function auswahltitel(a, kennungen, liste) {
+  if (kennungen.length === 1) return a.adapter.name(a, kennungen[0]);
+  return `${kennungen.length} ${liste === 'knoten' ? 'Knoten' : a.modell.artVon.get(liste).mehrzahl}`;
 }
 
 // ===========================================================================
@@ -345,10 +425,7 @@ export function auswahlEigenschaften(a, je, zusatz = null) {
 
 /** Gewählte Knoten, wenn die App nichts dazu sagt: ihre Lage, bei mehreren mit «Var». */
 function knotenEigenschaften(a, z, knoten) {
-  return {
-    titel: knoten.length === 1 ? a.adapter.name(a, knoten[0]) : `${knoten.length} Knoten`,
-    inhalt: lagefelder(a, z, knoten),
-  };
+  return { titel: auswahltitel(a, knoten, 'knoten'), inhalt: lagefelder(a, z, knoten) };
 }
 
 /**
