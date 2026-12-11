@@ -326,8 +326,7 @@ function kapitel(w) {
   ];
   vorgaben.vollstaendig();
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }, lastenKapitel({
-    lastenVon: (x, lf) =>
-      [...x.linienlasten, ...x.punktlasten, ...x.querlasten].filter((e) => e.lastfall === lf).length,
+    klasse: 'mauerwerk',
     eigengewicht: {
       text: 'ρ · g · t_w', titel: 'Die Dichte des Mauerwerks mal g = 10 m/s² mal die Dicke der Wand, je m² Ansicht',
     },

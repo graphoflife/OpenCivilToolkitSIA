@@ -169,6 +169,7 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     KOMBINATION = WandkombinationEintrag
     KNOTEN = WandknotenEintrag
     TEILE = TEILE
+    LASTEN = ("linienlasten", "punktlasten", "querlasten")
     VORGABEN = VORGABEN
 
     kennung: str
@@ -232,10 +233,6 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         g, auflast, nutzlast = self.lastfaelle[:3]
         return self.kombination("GZG quasi-ständig", (g, 1.0), (auflast, 1.0), (nutzlast, PSI_2),
                                 art=Kombinationsart.GEBRAUCH)
-
-    def alle_lasten(self) -> List[Any]:
-        """Jede Last der Wand: als Linie, als Punkt und quer zu ihr."""
-        return [*self.linienlasten, *self.punktlasten, *self.querlasten]
 
     # -- Zeichnen ohne Oberfläche -------------------------------------------
 

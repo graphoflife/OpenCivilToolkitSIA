@@ -1,5 +1,5 @@
 ---
-erzeugt: 0507db46c8c2
+erzeugt: 0e0593b53247
 art: modul
 tags: [modul]
 ---
@@ -14,7 +14,8 @@ eine Kennung, auf die die Lasten zeigen, ein Name, und ob er das
 Eigengewicht bekommt – und die Kombination mit je Lastfall einem Beiwert.
 Dazu der Baukasten, mit dem ein Bauteil seine Faelle anlegt und loescht
 ([[opencivil.projekt.faelle#MitFaellen|MitFaellen]]) – in Python wie mit «+» und × der Seite –, samt den
-Faellen, die ein frisches Bauteil mitbringt. Geprueft werden sie beim Bauen
+Faellen, die ein frisches Bauteil mitbringt, und wo seine Lasten stehen
+(`LASTEN`). Geprueft werden sie beim Bauen
 ([[opencivil.projekt.aufbau.faelle]]).
 
 ## Inhalt
@@ -64,6 +65,7 @@ class MitFaellen
 Der Baukasten der Faelle – fuer ein Bauteil mit `lastfaelle` und `kombinationen`.
 
 - `KOMBINATION: type = LastkombinationEintrag` – Die Klasse seiner Kombinationen – die Wand gibt ihren eine Art.
+- `LASTEN: Tuple[str, ...]` – Wo seine Lasten stehen, je ein Pfad: eine Liste des Bauteils oder, mit Punkt, je Eintrag einer Liste dessen Liste – «platten.lasten». Danach zaehlt auch die Seite die Lasten je Lastfall (Katalog, `lastorte`); bis 2026-12-11 zaehlte jede App selbst, und jede Klasse hatte ihr eigenes [[opencivil.projekt.faelle#MitFaellen.alle_lasten|alle_lasten]].
 - `lastfaelle: List[LastfallEintrag]`
 - `kombinationen: List[LastkombinationEintrag]`
 
@@ -171,3 +173,4 @@ Die Kombination GZG eines frischen Balkensystems: jeder Lastfall mit 1.0 (Benutz
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.katalogdaten]]

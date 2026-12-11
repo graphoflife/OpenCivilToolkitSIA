@@ -1,5 +1,5 @@
 ---
-erzeugt: 5ef7dd9401f6
+erzeugt: 53bee4867c76
 art: modul
 tags: [modul]
 ---
@@ -247,6 +247,7 @@ und die Arten der Lager stehen in ihr als Klassenattribute.
 
 - `BEZEICHNUNG: str`
 - `ACHSEN: Tuple[str, ...]` – Wie die Koordinaten eines Knotens heissen – `("x", "z")` in der Ebene.
+- `LASTEN = ('linien.lasten', 'knotenlasten')` – Wo seine Lasten stehen ([[opencivil.projekt.faelle#MitFaellen|LASTEN]]).
 - `LAGERFELDER: Tuple[str, ...]` – Die Richtungen eines Lagers, in der Folge der Vorwahlen in [[opencivil.projekt.staebe#MitStaeben|LAGERARTEN]] – Felder des Lagers wie des Lagers im Rechenkern.
 - `LAGERARTEN: Mapping[str, Tuple[str, ...]]` – Die Vorwahlen eines Lagers – je Richtung frei oder fest.
 - `LINIENLAGER: Tuple[str, ...]` – Die Richtungen eines Linienlagers – Felder der Linie wie des Stabs im Rechenkern.
@@ -295,14 +296,6 @@ def wo(self) -> str
 ```
 
 Wie das System in einer Meldung heisst: «Balkensystem 'Rahmen'».
-
-#### MitStaeben.alle_lasten
-
-```python
-def alle_lasten(self) -> List[Any]
-```
-
-Jede Last des Systems, auf den Linien und an den Knoten – ihre Kennungen zaehlen zusammen.
 
 #### MitStaeben.linie_von
 

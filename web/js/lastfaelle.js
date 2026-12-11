@@ -33,7 +33,7 @@ import {
 import { anfuegenKnopf } from './faelle.js';
 import { zeilenstand } from './kapitel.js';
 import {
-  ausVorlage, eintragAendern, eintragVon, kernTat, mitteAendern, neueKennung,
+  ausVorlage, eintragAendern, eintragVon, katalog, kernTat, mitteAendern, neueKennung,
 } from './zustand.js';
 
 const lastenText = (n) => `${n} ${n === 1 ? 'Last' : 'Lasten'}`;
@@ -53,16 +53,28 @@ const fallTat = (frage, wie) => kernTat(frage)
 // ===========================================================================
 
 /**
- * Je Lastfall sein Name und wie viele Lasten er hat. `lastenVon(eintrag,
- * lastfall)` zählt sie, `eigengewicht` sagt mit `{text, titel}`, wie das
- * Eigengewicht von selbst kommt.
+ * Jede Last eines Eintrags der Klasse `klasse`, gleich wo sie steht: auf
+ * den Pfaden, die der Kern nennt (`LASTEN` in opencivil/projekt/faelle.py,
+ * über den Katalog) -- «platten.lasten» heisst je Platte ihre Lasten. Bis
+ * 2026-12-11 zählte jede App selbst.
  */
-function lastfaelleInhalt(eintrag, { lastenVon, eigengewicht }) {
+function lastenIn(eintrag, klasse) {
+  return katalog('lastorte', klasse).flatMap((pfad) => pfad.split('.')
+    .reduce((teile, name) => teile.flatMap((t) => t[name]), [eintrag]));
+}
+
+/**
+ * Je Lastfall sein Name und wie viele Lasten er hat -- `klasse` sagt, wo
+ * sie stehen (`lastenIn`) --, und mit `eigengewicht` als `{text, titel}`,
+ * wie das Eigengewicht von selbst kommt.
+ */
+function lastfaelleInhalt(eintrag, { klasse, eigengewicht }) {
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer);
+  const lasten = lastenIn(eintrag, klasse);
   // Das Eigengewicht kommt von selbst und bleibt: es lässt sich umbenennen,
   // nicht löschen (Benutzer, 2026-10-23).
   const fall = (lf, i) => {
-    const n = lastenVon(eintrag, lf.kennung);
+    const n = lasten.filter((last) => last.lastfall === lf.kennung).length;
     return el('div.bs-fall', {}, [
       namensfeld({
         wert: lf.name, titel: 'Name des Lastfalls – so steht er im Bericht',

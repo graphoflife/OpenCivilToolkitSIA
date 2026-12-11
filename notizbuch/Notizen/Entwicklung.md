@@ -982,6 +982,20 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Teil an, mit Kennung, Vorlage, Beton und Lastfall; Stütze, Lager und
     Punktlast am Knoten an und ab; «+ Querlast»; «Diesen Kreis
     ausschliessen»; die Titel einzeln und zu mehreren.
+- **5.5 Die Lasten je Lastfall zählt die Seite, wo der Kern sie sucht**
+  (2026-12-11).
+  - Im Fenster «Lastfälle» steht je Lastfall, wie viele Lasten er hat
+    («Auflast · 1 Last»). Das zählten Decke, Wand und Balkensystem je
+    selbst, und der Kern hatte dafür dreimal `alle_lasten` – an diesen
+    Zahlen hängt, ob sich ein Lastfall löschen lässt.
+  - Jetzt nennt jede Klasse mit Lastfällen, wo ihre Lasten stehen
+    (`LASTEN`, etwa «platten.lasten» für die Last auf einer ganzen Platte).
+    Danach sucht der Kern sie, und die Seite zählt danach (`lastorte` im
+    Katalog). Ein Test hält beides gleich.
+  - Für den Benutzer ändert sich nichts. Im Browser geprüft: die Zahlen im
+    Fenster «Lastfälle» von Decke, Wand und Balkensystem (eben und im Raum)
+    stimmen mit den Lasten überein, auch mit einer Last auf der ganzen
+    Platte und einer Querlast.
 
 ---
 

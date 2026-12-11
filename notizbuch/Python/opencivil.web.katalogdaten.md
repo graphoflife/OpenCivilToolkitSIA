@@ -1,5 +1,5 @@
 ---
-erzeugt: 941344b89e8f
+erzeugt: 5496282ec1af
 art: modul
 tags: [modul]
 ---
@@ -113,6 +113,7 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.decke]]
+- [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.feldkatalog]]
 - [[opencivil.projekt.projekt]]

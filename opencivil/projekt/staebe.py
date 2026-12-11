@@ -291,6 +291,9 @@ class MitStaeben:
     ACHSEN: Tuple[str, ...]
     """Wie die Koordinaten eines Knotens heissen -- ``("x", "z")`` in der Ebene."""
 
+    LASTEN = ("linien.lasten", "knotenlasten")
+    """Wo seine Lasten stehen (:attr:`~opencivil.projekt.faelle.MitFaellen.LASTEN`)."""
+
     LAGERFELDER: Tuple[str, ...]
     """
     Die Richtungen eines Lagers, in der Folge der Vorwahlen in
@@ -361,10 +364,6 @@ class MitStaeben:
     def wo(self) -> str:
         """Wie das System in einer Meldung heisst: «Balkensystem 'Rahmen'»."""
         return f"{self.BEZEICHNUNG} '{self.name}'"
-
-    def alle_lasten(self) -> List[Any]:
-        """Jede Last des Systems, auf den Linien und an den Knoten -- ihre Kennungen zaehlen zusammen."""
-        return [last for l in self.linien for last in l.lasten] + list(self.knotenlasten)
 
     def linie_von(self, kennung: str) -> Any:
         for l in self.linien:

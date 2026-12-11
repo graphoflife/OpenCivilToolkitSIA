@@ -1,5 +1,5 @@
 ---
-erzeugt: 560ebfcaf5fe
+erzeugt: 361cebc828d0
 art: modul
 tags: [modul]
 ---
@@ -282,6 +282,7 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 - `STAMM = 'Decke'`
 - `KNOTEN = DeckenknotenEintrag`
 - `TEILE = TEILE`
+- `LASTEN = ('platten.lasten', 'flaechenlasten', 'linienlasten', 'punktlasten')`
 - `kennung: str`
 - `name: str`
 - `knoten: List[DeckenknotenEintrag] = field(default_factory=list)`
@@ -304,14 +305,6 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 - `anteil: float = bereich(50.0, heisst='Anteil in Richtung 1', einheit=PROZENT, ab=0.0,…` – Nur bei fester Aufteilung.
 - `bandbreite: float = bereich(BANDBREITE, heisst='Breite der Bänder', einheit=M, ueber=0.0)` – Nur bei automatischer Aufteilung ([[opencivil.decke.baender|baender]]).
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
-
-#### DeckeEintrag.alle_lasten
-
-```python
-def alle_lasten(self) -> List[Any]
-```
-
-Jede Last der Decke: auf den Platten und gezeichnet, als Fläche, Linie und Punkt.
 
 #### DeckeEintrag.schnittlinien
 

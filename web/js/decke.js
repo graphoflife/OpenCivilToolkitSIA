@@ -26,7 +26,6 @@ import {
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
-import { LASTLISTEN } from './dk_eigenschaften.js';
 import { ergebnisKarten } from './dk_ergebnis.js';
 import { anteilText, grundrissBild, legende } from './dk_grundriss.js';
 import { unterlageVon, zeichenbereich } from './dk_zeichnung.js';
@@ -329,8 +328,7 @@ const KAPITEL = [
     ],
   },
   lastenKapitel({
-    lastenVon: (d, lf) => d.platten.reduce((n, p) => n + p.lasten.filter((x) => x.lastfall === lf).length, 0)
-      + LASTLISTEN.reduce((n, liste) => n + d[liste].filter((x) => x.lastfall === lf).length, 0),
+    klasse: 'decke',
     eigengewicht: {
       text: 'ρ · g · h',
       titel: 'Je Platte die Dichte des Stahlbetons mal g = 10 m/s² mal ihre Dicke',

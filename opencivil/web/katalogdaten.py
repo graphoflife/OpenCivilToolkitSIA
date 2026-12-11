@@ -46,6 +46,7 @@ from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.decke import DIAGRAMMGROESSEN as DECKENGROESSEN
 from opencivil.projekt.decke import TEILE as DECKENTEILE
+from opencivil.projekt.faelle import MitFaellen
 from opencivil.projekt.felder import wahl_von
 from opencivil.projekt.feldkatalog import eintragsklassen, feldangaben
 from opencivil.projekt.projekt import Projekt
@@ -217,6 +218,11 @@ def katalog() -> dict:
         # Hinweis (:func:`_vorgaben`). Bis 2026-11-20 schrieben die Masken
         # das ab.
         "vorgaben": {name: _vorgaben(cls) for name, cls in klassen.items() if cls.VORGABEN},
+        # Wo die Lasten eines Bauteils mit Faellen stehen (``LASTEN``): danach
+        # zaehlt die Seite je Lastfall seine Lasten. Bis 2026-12-11 zaehlte
+        # jede App selbst.
+        "lastorte": {name: list(cls.LASTEN) for name, cls in klassen.items()
+                     if issubclass(cls, MitFaellen)},
         # Ein neues Projekt der Mappe, wie «+» oben links es anlegt, und wie
         # es heisst, vor seiner Nummer: «Projekt 2» (:func:`_neues_projekt`).
         # Einen neuen Eintrag einer App legt seit 2026-12-11 der Kern selbst

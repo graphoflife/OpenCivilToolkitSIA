@@ -10,10 +10,11 @@ import unittest
 
 from opencivil.projekt import Projekt, ProjektFehler
 from opencivil.projekt.faelle import MitFaellen
+from opencivil.projekt.feldkatalog import katalogname
 from opencivil.projekt.meldung import ort_von
 from opencivil.projekt.mauerwerk import Kombinationsart
 from opencivil.projekt.projekt import APPLISTEN
-from opencivil.web import dienst
+from opencivil.web import dienst, katalogdaten
 
 
 def mit_faellen(projekt):
@@ -110,6 +111,14 @@ class TestLoeschen(unittest.TestCase):
                 with self.subTest(bauteil=bauteil.name):
                     self.assertEqual(sorted(map(id, bauteil.alle_lasten())),
                                      sorted(map(id, mit_feld_lastfall(bauteil))))
+
+    def test_die_seite_zaehlt_auf_denselben_pfaden(self):
+        """Die Lasten je Lastfall zählt die Seite nach ``lastorte`` im Katalog: ``LASTEN``."""
+        orte = katalogdaten.katalog()["lastorte"]
+        bauteile = mit_faellen(Projekt.jeder_nachweis())
+        self.assertEqual(set(orte), {katalogname(type(b)) for b in bauteile})
+        for bauteil in bauteile:
+            self.assertEqual(orte[katalogname(type(bauteil))], list(bauteil.LASTEN))
 
 
 class TestDienst(unittest.TestCase):

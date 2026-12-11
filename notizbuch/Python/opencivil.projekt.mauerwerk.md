@@ -1,5 +1,5 @@
 ---
-erzeugt: da026fbac85f
+erzeugt: 5acf1b9849ac
 art: modul
 tags: [modul]
 ---
@@ -160,6 +160,7 @@ Bauteile rechnen weiter.
 - `KOMBINATION = WandkombinationEintrag`
 - `KNOTEN = WandknotenEintrag`
 - `TEILE = TEILE`
+- `LASTEN = ('linienlasten', 'punktlasten', 'querlasten')`
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
@@ -203,14 +204,6 @@ Die Fälle einer frischen Wand: die eines frischen Bauteils
 dazu «GZG quasi-ständig» für den Gebrauch, mit Eigengewicht und
 Auflast je 1.0 und der Nutzlast mit ψ_2 ([[opencivil.projekt.mauerwerk#Konstanten|PSI_2]]), nach
 SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese.
-
-#### MauerwerkEintrag.alle_lasten
-
-```python
-def alle_lasten(self) -> List[Any]
-```
-
-Jede Last der Wand: als Linie, als Punkt und quer zu ihr.
 
 #### MauerwerkEintrag.wand
 

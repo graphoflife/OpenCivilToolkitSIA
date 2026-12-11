@@ -147,9 +147,10 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 5.2 «+», Kopieren und Löschen über den Kern (2026-12-11)
   - [x] Die Einträge der Apps und die Materialien
   - [x] Lastfälle und Kombinationen
-  - [ ] Die Zahl der Lasten je Lastfall zählt die Seite noch selbst
+  - [x] Die Zahl der Lasten je Lastfall zählt die Seite noch selbst
         (`lastenVon` in decke.js, balkensystem.js, mauerwerk.js); der Kern
-        kennt sie (`alle_lasten`). Mit 5.5 aus dem Kern holen.
+        kennt sie (`alle_lasten`). Mit 5.5 aus dem Kern holen. Erledigt:
+        `LASTEN` je Klasse, `lastorte` im Katalog (2026-12-11).
   - [ ] Den Namen des nächsten eigenen Materials im Fenster «Neues
         Material» und die freien Normsorten rechnet die Seite selbst
         (`eigenerName`, materialwahl.js) – zu 5.9.
@@ -168,11 +169,11 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] Gefunden dabei: der M-N-Nachweis der Platte sagte ohne Last
         «erfüllt, ∞» und ausserhalb jeder Linie «nicht geführt». Jetzt
         «Keine Einwirkung → kein Nachweis.» und «nicht erfüllt».
-- [ ] 5.5 Teile der gezeichneten Apps aus einer Tafel
+- [x] 5.5 Teile der gezeichneten Apps aus einer Tafel (2026-12-11)
   - [x] Die Tafel `TEILE` in Decke, Durchstanzen, Fachwerkmodell,
         Mauerwerk und Böschung: Kennungen, Meldungen, Skripte und das
-        Zeichenfenster lesen sie (2026-12-11).
-  - [ ] Die Zahl der Lasten je Lastfall aus dem Kern (siehe 5.2).
+        Zeichenfenster lesen sie.
+  - [x] Die Zahl der Lasten je Lastfall aus dem Kern (siehe 5.2).
 - [ ] 5.6 Erdbeben-Verlauf aus dem Kern
 - [ ] 5.7 Balkensystem:
   - [ ] Werkstoffe

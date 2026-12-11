@@ -7,7 +7,8 @@ eine Kennung, auf die die Lasten zeigen, ein Name, und ob er das
 Eigengewicht bekommt -- und die Kombination mit je Lastfall einem Beiwert.
 Dazu der Baukasten, mit dem ein Bauteil seine Faelle anlegt und loescht
 (:class:`MitFaellen`) -- in Python wie mit «+» und × der Seite --, samt den
-Faellen, die ein frisches Bauteil mitbringt. Geprueft werden sie beim Bauen
+Faellen, die ein frisches Bauteil mitbringt, und wo seine Lasten stehen
+(``LASTEN``). Geprueft werden sie beim Bauen
 (:mod:`opencivil.projekt.aufbau.faelle`).
 """
 
@@ -60,6 +61,15 @@ class MitFaellen:
     KOMBINATION: type = LastkombinationEintrag
     """Die Klasse seiner Kombinationen -- die Wand gibt ihren eine Art."""
 
+    LASTEN: Tuple[str, ...]
+    """
+    Wo seine Lasten stehen, je ein Pfad: eine Liste des Bauteils oder, mit
+    Punkt, je Eintrag einer Liste dessen Liste -- «platten.lasten». Danach
+    zaehlt auch die Seite die Lasten je Lastfall (Katalog, ``lastorte``);
+    bis 2026-12-11 zaehlte jede App selbst, und jede Klasse hatte ihr
+    eigenes :meth:`alle_lasten`.
+    """
+
     lastfaelle: List[LastfallEintrag]
     kombinationen: List[LastkombinationEintrag]
 
@@ -83,7 +93,13 @@ class MitFaellen:
 
     def alle_lasten(self) -> List[Any]:
         """Jede Last des Bauteils, gleich wo sie steht -- jede zeigt mit ``lastfall`` auf ihren."""
-        raise NotImplementedError
+        lasten = []
+        for pfad in self.LASTEN:
+            teile = [self]
+            for name in pfad.split("."):
+                teile = [x for t in teile for x in getattr(t, name)]
+            lasten.extend(teile)
+        return lasten
 
     def lastfall_anlegen(self) -> LastfallEintrag:
         """«+ Lastfall»: ohne Last, mit dem ersten freien Namen -- «Lastfall 4»."""

@@ -292,6 +292,7 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     STAMM = "Decke"
     KNOTEN = DeckenknotenEintrag
     TEILE = TEILE
+    LASTEN = ("platten.lasten", "flaechenlasten", "linienlasten", "punktlasten")
 
     kennung: str
     name: str
@@ -322,11 +323,6 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
 
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
-
-    def alle_lasten(self) -> List[Any]:
-        """Jede Last der Decke: auf den Platten und gezeichnet, als Fläche, Linie und Punkt."""
-        return [*(q for p in self.platten for q in p.lasten), *self.flaechenlasten,
-                *self.linienlasten, *self.punktlasten]
 
     def schnittlinien(self) -> List[Tuple[str, Punkt, Punkt]]:
         """Je Schnitt seine Kennung und seine Enden, in m -- einer, dem ein Knoten fehlt, nicht."""

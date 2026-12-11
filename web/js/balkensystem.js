@@ -585,8 +585,7 @@ const kapitelVon = (art) => [
     ],
   },
   lastenKapitel({
-    lastenVon: (s, lf) => s.linien.reduce((n, l) => n + l.lasten.filter((x) => x.lastfall === lf).length, 0)
-      + s.knotenlasten.filter((x) => x.lastfall === lf).length,
+    klasse: art,
     eigengewicht: {
       text: 'ρ · g · A',
       titel: 'Je Stab Dichte mal g = 10 m/s² mal Fläche – beim Beton die Dichte des Stahlbetons',
