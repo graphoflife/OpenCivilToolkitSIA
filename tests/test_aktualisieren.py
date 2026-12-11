@@ -26,11 +26,13 @@ from unittest import mock
 
 from opencivil import fassung
 from opencivil.programm import freigaben, pfade
-from opencivil.programm.aktualisieren import ZUSTAND, Aktualisierung, unpassend
+from opencivil.programm.aktualisieren import (
+    ZUSTAND, Aktualisierung, Gemerkt, Unpassend, unpassend,
+)
 from opencivil.programm.freigaben import Freigabe, FreigabeFehler, Quelle
 from opencivil.programm.sperre import sperren
 from opencivil.programm.paketordner import (
-    AKTUELL, BRAUCHT, MITGEBRACHT, OBEN, PROGRAMM, SUMMEN, ZIP, fassungen,
+    AKTUELL, BRAUCHT, MITGEBRACHT, OBEN, PROGRAMM, SUMMEN, ZIP,
 )
 from tests.test_paketordner import PROBE, paket_anlegen, start_laden
 
@@ -461,6 +463,24 @@ class TestBeimStart(AktualisierungTest):
                 stand = self.aktualisierung.stand()
                 self.assertEqual((stand["holen"], stand["neu"]), (None, []))
                 self.assertEqual(stand["saetze"][1], "Noch nicht nach neuen Fassungen gefragt.")
+
+    def test_was_es_sich_merkt_liest_es_einmal_geprueft(self):
+        """Was taugt, kommt geprüft an, was nicht taugt, fehlt -- Feld für Feld."""
+        zustand = self.ordner / "state" / ZUSTAND
+        zustand.parent.mkdir(parents=True)
+        zustand.write_text(json.dumps({
+            "geprueft": "2026-12-04T09:30:00+00:00", "fehler": 5, "angesagt": "1.1",
+            "freigaben": [{"fassung": "1.1", "marke": "v1.1.0", "neu": ["Neu"]},
+                          {"fassung": "1.2", "marke": "v1.2.0", "neu": []}, "x"],
+            "unpassend": {"fassung": "1.2", "paket": {"python": "3.14.0"}, "grund": "Python"},
+        }), encoding="utf-8")
+        gemerkt = Gemerkt.lesen(zustand)
+        self.assertEqual((gemerkt.geprueft, gemerkt.fehler, gemerkt.angesagt),
+                         (self.jetzt, None, "1.1"))
+        self.assertEqual(gemerkt.freigaben, (Freigabe("1.2", "v1.2.0", ()),
+                                             Freigabe("1.1", "v1.1.0", ("Neu",))))
+        self.assertEqual(gemerkt.unpassend, Unpassend("1.2", {"python": "3.14.0"}, "Python"))
+        self.assertEqual(Gemerkt.lesen(self.ordner / "fehlt.json"), Gemerkt())
 
 
 class TestUnpassend(unittest.TestCase):

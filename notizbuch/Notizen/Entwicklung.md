@@ -1195,6 +1195,21 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Die Hilfe der übrigen Apps nennt Zahlen des Kerns noch selbst; das
     steht als offener Punkt unter 5.9 in [[TODO]], mit der Empfehlung, es
     mit den Sprachen zu tun.
+- **5.10 Die Einstellungen des Programms** (2026-12-11).
+  - Was sich das Programm über neue Fassungen merkt
+    (`aktualisierung.json`: wann es gefragt hat, was schiefging, die
+    Freigaben, welche nicht zum Paket passt, welche angesagt ist), las es
+    als rohes Objekt, und sechs Stellen prüften je für sich, ob ein Wert
+    taugt. Jetzt liest `Gemerkt.lesen` die Datei einmal und prüft Feld
+    für Feld; was nicht taugt, fehlt, wie bisher.
+  - Welche Fassung sich holen lässt, rechnete `stand()` für den Knopf,
+    und das Holen im Hintergrund las es aus dem, was die Seite bekommt.
+    Jetzt sagt es `Lage.holbar`, für beide: die neueste Fassung, wenn sie
+    zum Paket passt und nicht eben kommt. `Lage` hält fest, was das
+    Programm in einem Augenblick weiss, statt dass vier Werte von
+    Funktion zu Funktion gehen.
+  - Für den Benutzer ändert sich nichts. Neu prüft ein Test, wie eine
+    Datei mit tauglichen und untauglichen Werten ankommt.
 
 ---
 

@@ -41,7 +41,10 @@ WAS ES SICH MERKT:
 Die Stellung des Schalters steht in den Einstellungen des Programms
 (:data:`~opencivil.programm.pfade.EINSTELLUNGEN`), was GitHub zuletzt
 gesagt hat, wann, und welche Fassung schon angesagt ist, im Zustand
-(:data:`ZUSTAND`). Ohne ihn fragte jeder Start von neuem.
+(:data:`ZUSTAND`). Ohne ihn fragte jeder Start von neuem. Gelesen wird er
+einmal, geprueft, als :class:`Gemerkt`; was daraus folgt -- welche Fassungen
+neuer sind, ob die neueste passt, welche sich holen laesst --, sagt die
+:class:`Lage`, fuer die Seite und fuer das Holen im Hintergrund.
 """
 
 from __future__ import annotations
@@ -51,10 +54,10 @@ import shutil
 import stat
 import threading
 import zipfile
-from dataclasses import asdict
+from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, Optional, Tuple
 
 from opencivil import fassung
 from opencivil.programm import merken, pfade
@@ -95,6 +98,78 @@ class AktualisierungsFehler(Exception):
 
 def _jetzt() -> datetime:
     return datetime.now(timezone.utc)
+
+
+@dataclass(frozen=True)
+class Unpassend:
+    """
+    Dass das Holen Fassung ``fassung`` abwies, weil sie nicht zum Paket
+    passt, das ``paket`` mitbrachte -- und warum.
+    """
+
+    fassung: str
+    paket: Any
+    grund: str
+
+
+@dataclass(frozen=True)
+class Gemerkt:
+    """
+    Was sich das Programm ueber die Freigaben merkt (:data:`ZUSTAND`), einmal
+    gelesen und geprueft (:meth:`lesen`): wann es GitHub zuletzt gefragt hat
+    und was dabei schiefging, die Freigaben, die neueste zuerst, welche nicht
+    zum Paket passt, und welche Fassung die Seite schon angesagt hat. Bis
+    2026-12-11 pruefte jede von sechs Stellen das rohe Objekt fuer sich.
+    """
+
+    geprueft: Optional[datetime] = None
+    fehler: Optional[str] = None
+    freigaben: Tuple[Freigabe, ...] = ()
+    unpassend: Optional[Unpassend] = None
+    angesagt: Optional[str] = None
+
+    @classmethod
+    def lesen(cls, pfad: Path) -> "Gemerkt":
+        """Was in ``pfad`` steht; was nicht taugt, fehlt -- die Datei darf kaputt sein."""
+        roh = merken.lesen(pfad)
+        unpassend = roh.get("unpassend")
+        if not (isinstance(unpassend, dict) and isinstance(unpassend.get("fassung"), str)
+                and isinstance(unpassend.get("grund"), str)):
+            unpassend = None
+        return cls(geprueft=_zeit(roh.get("geprueft")), fehler=_text(roh.get("fehler")),
+                   freigaben=_freigaben(roh.get("freigaben")),
+                   unpassend=unpassend and Unpassend(unpassend["fassung"], unpassend.get("paket"),
+                                                     unpassend["grund"]),
+                   angesagt=_text(roh.get("angesagt")))
+
+
+@dataclass(frozen=True)
+class Lage:
+    """
+    Was das Programm in einem Augenblick ueber neue Fassungen weiss
+    (:meth:`Aktualisierung.lage`): was es sich gemerkt hat, welche Freigaben
+    neuer sind als die neueste Fassung im Paket, die neueste zuerst, warum die
+    neueste nicht zum Paket passt, und welche Fassung eben kommt.
+    """
+
+    gemerkt: Gemerkt
+    neuere: Tuple[Freigabe, ...]
+    grund: Optional[str]
+    laedt: Optional[str]
+
+    @property
+    def neueste(self) -> Optional[str]:
+        return self.neuere[0].fassung if self.neuere else None
+
+    @property
+    def holbar(self) -> Optional[str]:
+        """
+        Die Fassung, die sich jetzt holen laesst: die neueste, wenn sie zum
+        Paket passt und nicht eben kommt -- fuer den Knopf und fuer das Holen
+        im Hintergrund. Bis 2026-12-11 las der Hintergrund sie aus dem, was
+        die Seite bekommt.
+        """
+        return self.neueste if self.grund is None and self.laedt is None else None
 
 
 class Aktualisierung:
@@ -168,21 +243,17 @@ class Aktualisierung:
         ob es das ganze Paket neu braucht (``paket_neu``) und welche Fassung
         die Seite beim Start einmal ansagt (``ansagen``).
         """
-        with self._schloss:
-            gemerkt = merken.lesen(self.zustand)
-            laedt = self._laedt
+        lage = self.lage()
         modus = self.modus()
         startet = aktuelle(self.paket)
-        neuere = self._neuere(gemerkt)
-        grund = self._unpassend(gemerkt, neuere)
-        neueste = neuere[0].fassung if neuere else None
+        neueste = lage.neueste
         ansagen = None
-        if (neueste and modus != "aus" and gemerkt.get("angesagt") != neueste
-                and (grund or modus == "melden")):
+        if (neueste and modus != "aus" and lage.gemerkt.angesagt != neueste
+                and (lage.grund or modus == "melden")):
             ansagen = neueste
         saetze = [f"Es läuft Fassung {self.laeuft}." if startet in (None, self.laeuft) else
                   f"Es läuft Fassung {self.laeuft}; beim nächsten Start Fassung {startet}."]
-        saetze.append(self._github_satz(gemerkt, neueste, grund, laedt))
+        saetze.append(self._github_satz(lage))
         return {
             "paket": str(self.paket),
             "modus": modus,
@@ -190,14 +261,28 @@ class Aktualisierung:
             "startet": startet,
             "fassungen": [{"fassung": name, "name": f"Fassung {name}"}
                           for name in fassungen(self.paket)],
-            "neu": [{"fassung": f.fassung, "saetze": list(f.neu)} for f in neuere],
-            "holen": neueste if grund is None and laedt is None else None,
-            "laedt": laedt,
+            "neu": [{"fassung": f.fassung, "saetze": list(f.neu)} for f in lage.neuere],
+            "holen": lage.holbar,
+            "laedt": lage.laedt,
             "saetze": saetze,
-            "paket_neu": grund is not None,
+            "paket_neu": lage.grund is not None,
             "freigaben": fassung.FREIGABEN,
             "ansagen": ansagen,
         }
+
+    def lage(self) -> Lage:
+        """Was das Programm jetzt ueber neue Fassungen weiss (:class:`Lage`)."""
+        with self._schloss:
+            gemerkt, laedt = Gemerkt.lesen(self.zustand), self._laedt
+        vorhanden = fassungen(self.paket)
+        grenze = fassung.zahlen(vorhanden[-1]) if vorhanden else (-1, -1, -1)
+        neuere = tuple(f for f in gemerkt.freigaben if fassung.zahlen(f.fassung) > grenze)
+        # Warum die neueste nicht passt -- wenn das Holen es so gesagt hat, mit diesem Paket.
+        unpassend = gemerkt.unpassend
+        grund = (unpassend.grund if unpassend is not None and neuere
+                 and unpassend.fassung == neuere[0].fassung
+                 and unpassend.paket == merken.lesen(self.paket / MITGEBRACHT) else None)
+        return Lage(gemerkt, neuere, grund, laedt)
 
     def modus(self) -> str:
         """Die Stellung des Schalters «Updates»."""
@@ -232,7 +317,7 @@ class Aktualisierung:
 
     def _faellig(self) -> bool:
         """Ob heute noch nicht gefragt ist -- nach der Uhr dieses Rechners."""
-        geprueft = _zeit(merken.lesen(self.zustand).get("geprueft"))
+        geprueft = Gemerkt.lesen(self.zustand).geprueft
         return geprueft is None or geprueft.astimezone().date() != self.uhr().astimezone().date()
 
     def _modus(self, modus: str) -> str:
@@ -255,7 +340,7 @@ class Aktualisierung:
         """
         if nummer in fassungen(self.paket):
             return self.waehlen(nummer)
-        freigabe = next((f for f in _gemerkte(merken.lesen(self.zustand)) if f.fassung == nummer),
+        freigabe = next((f for f in Gemerkt.lesen(self.zustand).freigaben if f.fassung == nummer),
                         None)
         if freigabe is None:
             raise AktualisierungsFehler(f"Von einer Fassung {nummer} weiss das Programm nichts – "
@@ -313,7 +398,7 @@ class Aktualisierung:
 
     def _im_hintergrund(self) -> None:
         """Holt bei «automatisch» die neueste Fassung, die sich holen laesst, in einem eigenen Faden."""
-        nummer = self.stand()["holen"]
+        nummer = self.lage().holbar
         with self._schloss:
             if nummer is None or self._laedt is not None:
                 return
@@ -359,45 +444,27 @@ class Aktualisierung:
         with self._schloss:
             merken.ergaenzen(self.zustand, **werte)
 
-    def _neuere(self, gemerkt: Dict[str, Any]) -> List[Freigabe]:
-        """Die Freigaben, die neuer sind als die neueste Fassung im Paket, die neueste zuerst."""
-        vorhanden = fassungen(self.paket)
-        grenze = fassung.zahlen(vorhanden[-1]) if vorhanden else (-1, -1, -1)
-        return [f for f in _gemerkte(gemerkt) if fassung.zahlen(f.fassung) > grenze]
-
-    def _unpassend(self, gemerkt: Dict[str, Any], neuere: List[Freigabe]) -> Optional[str]:
-        """Warum die neueste nicht zum Paket passt -- wenn das Holen es so gesagt hat, mit diesem Paket."""
-        unpassend = gemerkt.get("unpassend")
-        if (not neuere or not isinstance(unpassend, dict)
-                or unpassend.get("fassung") != neuere[0].fassung
-                or unpassend.get("paket") != merken.lesen(self.paket / MITGEBRACHT)
-                or not isinstance(unpassend.get("grund"), str)):
-            return None
-        return unpassend["grund"]
-
-    def _github_satz(self, gemerkt: Dict[str, Any], neueste: Optional[str],
-                     grund: Optional[str], laedt: Optional[str]) -> str:
+    def _github_satz(self, lage: Lage) -> str:
         """
         Was GitHub zuletzt gesagt hat, in einem Satz. Wann es fragt, sagt die
         Seite beim Schalter.
         """
-        if laedt is not None:
-            return f"Fassung {laedt} wird eben geholt …"
-        if grund is not None:
-            return (f"Fassung {neueste} ist da, braucht aber ein neues Paket: "
-                    f"{grund}. Das ganze Paket neu laden, von der Seite der Freigaben.")
-        geprueft = _zeit(gemerkt.get("geprueft"))
-        if geprueft is None:
+        if lage.laedt is not None:
+            return f"Fassung {lage.laedt} wird eben geholt …"
+        if lage.grund is not None:
+            return (f"Fassung {lage.neueste} ist da, braucht aber ein neues Paket: "
+                    f"{lage.grund}. Das ganze Paket neu laden, von der Seite der Freigaben.")
+        gemerkt = lage.gemerkt
+        if gemerkt.geprueft is None:
             return "Noch nicht nach neuen Fassungen gefragt."
-        wann = f"Gefragt {_wann(geprueft, self.uhr())}"
-        if isinstance(gemerkt.get("fehler"), str):
-            return f"{wann} – {gemerkt['fehler']}"
-        if neueste is not None:
-            return f"{wann}: Fassung {neueste} ist da."
-        bekannt = _gemerkte(gemerkt)
-        if not bekannt:
+        wann = f"Gefragt {_wann(gemerkt.geprueft, self.uhr())}"
+        if gemerkt.fehler is not None:
+            return f"{wann} – {gemerkt.fehler}"
+        if lage.neueste is not None:
+            return f"{wann}: Fassung {lage.neueste} ist da."
+        if not gemerkt.freigaben:
             return f"{wann}: noch keine Fassung freigegeben."
-        return f"{wann}: Fassung {bekannt[0].fassung} ist die neueste."
+        return f"{wann}: Fassung {gemerkt.freigaben[0].fassung} ist die neueste."
 
 
 # ===========================================================================
@@ -486,10 +553,9 @@ def _loeschen(pfad: Path) -> None:
 # ===========================================================================
 
 
-def _gemerkte(gemerkt: Dict[str, Any]) -> List[Freigabe]:
+def _freigaben(liste: Any) -> Tuple[Freigabe, ...]:
     """Die Freigaben, die sich das Programm gemerkt hat, die neueste zuerst -- was nicht taugt, nicht."""
     gefunden = []
-    liste = gemerkt.get("freigaben")
     for eintrag in liste if isinstance(liste, list) else ():
         neu = eintrag.get("neu") if isinstance(eintrag, dict) else None
         if not isinstance(neu, list) or not all(isinstance(s, str) for s in neu):
@@ -501,7 +567,11 @@ def _gemerkte(gemerkt: Dict[str, Any]) -> List[Freigabe]:
         except (KeyError, TypeError, ValueError):
             continue
         gefunden.append(freigabe)
-    return sorted(gefunden, key=lambda f: fassung.zahlen(f.fassung), reverse=True)
+    return tuple(sorted(gefunden, key=lambda f: fassung.zahlen(f.fassung), reverse=True))
+
+
+def _text(wert: Any) -> Optional[str]:
+    return wert if isinstance(wert, str) else None
 
 
 def _ist_nummer(wert: Any) -> bool:

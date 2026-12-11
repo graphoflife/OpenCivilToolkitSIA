@@ -213,6 +213,11 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         Kern ziehen – Schritt 6 fasst jeden dieser Sätze ohnehin an, und
         eine Tafel im Kern wird einmal übersetzt statt in der Seite
 - [ ] 5.10 Einstellungen des Programms: je Tat ein Weg
+  - [x] Was sich das Programm über die Updates merkt, liest es einmal
+        geprüft (`Gemerkt`); welche Fassung sich holen lässt, sagt eine
+        Regel für den Knopf und das Holen im Hintergrund (`Lage.holbar`)
+        (2026-12-11)
+  - [ ] Je Tat ein Weg; Stellungen, Erklärungen und Einträge aus dem Kern
 
 ### Phase 6 – Dateien an ihren Nähten
 

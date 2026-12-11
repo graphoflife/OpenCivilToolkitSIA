@@ -1,5 +1,5 @@
 ---
-erzeugt: f8832e04a5de
+erzeugt: f297f181765b
 art: modul
 tags: [modul]
 ---
@@ -56,7 +56,10 @@ neueste im Paket: wer zurueckgeht, bleibt dort, bis eine neuere kommt.
 Die Stellung des Schalters steht in den Einstellungen des Programms
 ([[opencivil.programm.pfade#Konstanten|EINSTELLUNGEN]]), was GitHub zuletzt
 gesagt hat, wann, und welche Fassung schon angesagt ist, im Zustand
-([[opencivil.programm.aktualisieren#Konstanten|ZUSTAND]]). Ohne ihn fragte jeder Start von neuem.
+([[opencivil.programm.aktualisieren#Konstanten|ZUSTAND]]). Ohne ihn fragte jeder Start von neuem. Gelesen wird er
+einmal, geprueft, als [[opencivil.programm.aktualisieren#Gemerkt|Gemerkt]]; was daraus folgt – welche Fassungen
+neuer sind, ob die neueste passt, welche sich holen laesst –, sagt die
+[[opencivil.programm.aktualisieren#Lage|Lage]], fuer die Seite und fuer das Holen im Hintergrund.
 
 ## Inhalt
 
@@ -67,6 +70,84 @@ class AktualisierungsFehler(Exception)
 ```
 
 Eine Fassung laesst sich nicht holen oder waehlen – mit dem Satz, der sagt, warum.
+
+### Unpassend
+
+```python
+@dataclass(frozen=True)
+class Unpassend
+```
+
+Dass das Holen Fassung `fassung` abwies, weil sie nicht zum Paket
+passt, das `paket` mitbrachte – und warum.
+
+- `fassung: str`
+- `paket: Any`
+- `grund: str`
+
+### Gemerkt
+
+```python
+@dataclass(frozen=True)
+class Gemerkt
+```
+
+Was sich das Programm ueber die Freigaben merkt ([[opencivil.programm.aktualisieren#Konstanten|ZUSTAND]]), einmal
+gelesen und geprueft ([[opencivil.programm.aktualisieren#Gemerkt.lesen|lesen]]): wann es GitHub zuletzt gefragt hat
+und was dabei schiefging, die Freigaben, die neueste zuerst, welche nicht
+zum Paket passt, und welche Fassung die Seite schon angesagt hat. Bis
+2026-12-11 pruefte jede von sechs Stellen das rohe Objekt fuer sich.
+
+- `geprueft: Optional[datetime] = None`
+- `fehler: Optional[str] = None`
+- `freigaben: Tuple[Freigabe, ...] = ()`
+- `unpassend: Optional[Unpassend] = None`
+- `angesagt: Optional[str] = None`
+
+#### Gemerkt.lesen
+
+```python
+@classmethod
+def lesen(cls, pfad: Path) -> 'Gemerkt'
+```
+
+Was in `pfad` steht; was nicht taugt, fehlt – die Datei darf kaputt sein.
+
+### Lage
+
+```python
+@dataclass(frozen=True)
+class Lage
+```
+
+Was das Programm in einem Augenblick ueber neue Fassungen weiss
+([[opencivil.programm.aktualisieren#Aktualisierung.lage|Aktualisierung.lage]]): was es sich gemerkt hat, welche Freigaben
+neuer sind als die neueste Fassung im Paket, die neueste zuerst, warum die
+neueste nicht zum Paket passt, und welche Fassung eben kommt.
+
+- `gemerkt: Gemerkt`
+- `neuere: Tuple[Freigabe, ...]`
+- `grund: Optional[str]`
+- `laedt: Optional[str]`
+
+#### Lage.neueste
+
+```python
+@property
+def neueste(self) -> Optional[str]
+```
+
+#### Lage.holbar
+
+```python
+@property
+def holbar(self) -> Optional[str]
+```
+
+Die Fassung, die sich jetzt holen laesst: die neueste, wenn sie zum
+Paket passt und nicht eben kommt – fuer den Knopf und fuer das Holen
+im Hintergrund. Bis 2026-12-11 las der Hintergrund sie aus dem, was
+die Seite bekommt.
 
 ### Aktualisierung
 
@@ -128,6 +209,14 @@ neuesten an (`neu`), welche sich holen laesst (`holen`) und
 welche eben kommt (`laedt`), in Saetzen, wie es steht (`saetze`),
 ob es das ganze Paket neu braucht (`paket_neu`) und welche Fassung
 die Seite beim Start einmal ansagt (`ansagen`).
+
+#### Aktualisierung.lage
+
+```python
+def lage(self) -> Lage
+```
+
+Was das Programm jetzt ueber neue Fassungen weiss ([[opencivil.programm.aktualisieren#Lage|Lage]]).
 
 #### Aktualisierung.modus
 
@@ -205,26 +294,10 @@ Waehlt eine Fassung im Paket fuer den naechsten Start. Kennt sie eine
 aeltere Datenfassung als eine andere im Paket, sagt der Satz, was das
 fuer gespeicherte Dateien heisst.
 
-#### Aktualisierung._neuere
-
-```python
-def _neuere(self, gemerkt: Dict[str, Any]) -> List[Freigabe]
-```
-
-Die Freigaben, die neuer sind als die neueste Fassung im Paket, die neueste zuerst.
-
-#### Aktualisierung._unpassend
-
-```python
-def _unpassend(self, gemerkt: Dict[str, Any], neuere: List[Freigabe]) -> Optional[str]
-```
-
-Warum die neueste nicht zum Paket passt – wenn das Holen es so gesagt hat, mit diesem Paket.
-
 #### Aktualisierung._github_satz
 
 ```python
-def _github_satz(self, gemerkt: Dict[str, Any], neueste: Optional[str], grund: Optional[str], laedt: Optional[str]) -> str
+def _github_satz(self, lage: Lage) -> str
 ```
 
 Was GitHub zuletzt gesagt hat, in einem Satz. Wann es fragt, sagt die
@@ -267,10 +340,10 @@ def _summe(summen: str, name: str) -> str
 
 Die Pruefsumme von `name` in einer Liste, wie `sha256sum` sie schreibt.
 
-### _gemerkte
+### _freigaben
 
 ```python
-def _gemerkte(gemerkt: Dict[str, Any]) -> List[Freigabe]
+def _freigaben(liste: Any) -> Tuple[Freigabe, ...]
 ```
 
 Die Freigaben, die sich das Programm gemerkt hat, die neueste zuerst – was nicht taugt, nicht.
