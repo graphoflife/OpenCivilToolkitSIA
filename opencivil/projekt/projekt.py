@@ -22,7 +22,7 @@ import json
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, Iterator, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from opencivil.ergebnis import Ergebnis
 from opencivil.material.arten import MATERIALARTEN
@@ -35,6 +35,7 @@ from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
 from opencivil.projekt.lesen import felder_pruefen, inhalt_pruefen
 from opencivil.projekt.meldung import ProjektFehler, ort, ort_von
+from opencivil.projekt.namen import kopie_name, naechster_name
 from opencivil.projekt.netz import neue_kennung
 from opencivil.projekt.platte import QuerschnittEintrag
 from opencivil.projekt.skript import SkriptEintrag
@@ -70,32 +71,6 @@ SANDBOX = "Sandbox"
 NEUES_PROJEKT: Dict[str, str] = {
     **{name: art.anlegen[0] for name, art in MATERIALARTEN.items()}, "holz": "GL24h",
 }
-
-
-def naechster_name(stamm: str, namen: Iterable[str]) -> str:
-    """
-    Der Name eines neuen Eintrags: «Platte 1», «Platte 2» … -- der erste, den
-    es unter ``namen`` noch nicht gibt. So nennt auch die Oberflaeche eine
-    neue Zeile in einem Eintrag und ein neues Projekt (``naechsterName``,
-    web/js/zustand.js); ein Test haelt beide gleich.
-    """
-    vergeben = set(namen)
-    i = 1
-    while f"{stamm} {i}" in vergeben:
-        i += 1
-    return f"{stamm} {i}"
-
-
-def kopie_name(name: str, namen: Iterable[str]) -> str:
-    """
-    Der Name einer Kopie: «Decke über EG (Kopie)», dann «… (Kopie 2)» -- der
-    erste, den es unter ``namen`` noch nicht gibt (⧉, :meth:`Projekt.eintrag_kopieren`).
-    """
-    vergeben = set(namen)
-    kandidat, i = f"{name} (Kopie)", 2
-    while kandidat in vergeben:
-        kandidat, i = f"{name} (Kopie {i})", i + 1
-    return kandidat
 
 
 # ===========================================================================
@@ -245,9 +220,7 @@ class Projekt(Baukasten, Beschreibung):
         """
         Die Bauteile, die auf diese Kennung zeigen -- als Material oder als
         Querschnitt (:meth:`materialien` und :meth:`bezuege` jedes Eintrags).
-        Was hier steht, darf nicht geloescht werden; die Oberflaeche fragt hier,
-        bevor sie loescht (Dienst ``verweise``), statt es in einer eigenen
-        Liste nachzubauen.
+        Solange hier etwas steht, loescht :meth:`eintrag_loeschen` sie nicht.
 
         Eine Sandbox haelt nichts fest: zeigt sie auf etwas Geloeschtes, sagt
         sie es selbst, und zurueckgesetzt nimmt sie wieder das erste Material.

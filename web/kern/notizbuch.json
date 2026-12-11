@@ -12088,6 +12088,7 @@
         "DeckendiagrammEintrag",
         "DeckeEintrag",
         "DeckeEintrag.lagen",
+        "DeckeEintrag.alle_lasten",
         "DeckeEintrag.schnittlinien",
         "DeckeEintrag.platte",
         "DeckeEintrag.lager",
@@ -12225,6 +12226,11 @@
         "MitFaellen",
         "MitFaellen.lastfall",
         "MitFaellen.kombination",
+        "MitFaellen.alle_lasten",
+        "MitFaellen.lastfall_anlegen",
+        "MitFaellen.kombination_anlegen",
+        "MitFaellen.fall_loeschen",
+        "MitFaellen._loeschen_pruefen",
         "MitFaellen.standardfaelle",
         "MitFaellen.gebrauchskombination"
       ]
@@ -12397,6 +12403,7 @@
         "MauerwerkEintrag",
         "MauerwerkEintrag.frische_faelle",
         "MauerwerkEintrag.lagen",
+        "MauerwerkEintrag.alle_lasten",
         "MauerwerkEintrag.wand",
         "MauerwerkEintrag.oeffnung",
         "MauerwerkEintrag.linienlast",
@@ -12425,6 +12432,16 @@
         "gebauter_ort",
         "_ort",
         "_benannt"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.namen",
+      "pfad": "Python/opencivil.projekt.namen.md",
+      "art": "modul",
+      "kurz": "wie ein neuer Eintrag und eine Kopie heissen.",
+      "stichworte": [
+        "naechster_name",
+        "kopie_name"
       ]
     },
     {
@@ -12518,8 +12535,6 @@
       "art": "modul",
       "kurz": "das Projekt als Ganzes.",
       "stichworte": [
-        "naechster_name",
-        "kopie_name",
         "Projekt",
         "Projekt.material",
         "Projekt.querschnitt",
@@ -14767,6 +14782,10 @@
         "eintrag_kopieren",
         "eintrag_loeschen",
         "sandbox_zuruecksetzen",
+        "lastfall_anlegen",
+        "kombination_anlegen",
+        "fall_loeschen",
+        "_mit_faellen",
         "_danach",
         "sandboxbeispiele",
         "sandboxbeispiel_laden",

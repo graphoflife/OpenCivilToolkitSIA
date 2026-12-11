@@ -1,5 +1,5 @@
 ---
-erzeugt: e6267730cdcf
+erzeugt: 0507db46c8c2
 art: modul
 tags: [modul]
 ---
@@ -9,12 +9,12 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Was Balkensystem und Decke an Faellen gleich fuehren: der Lastfall – eine
-Kennung, auf die die Lasten zeigen, ein Name, und ob er das Eigengewicht
-bekommt – und die Kombination mit je Lastfall einem Beiwert. Dazu der
-Baukasten, mit dem ein Bauteil in Python seine Faelle anlegt
-([[opencivil.projekt.faelle#MitFaellen|MitFaellen]]), samt den Faellen, die ein frisches Bauteil
-mitbringt. Geprueft werden sie beim Bauen
+Was Balkensystem, Decke und Wand an Faellen gleich fuehren: der Lastfall –
+eine Kennung, auf die die Lasten zeigen, ein Name, und ob er das
+Eigengewicht bekommt – und die Kombination mit je Lastfall einem Beiwert.
+Dazu der Baukasten, mit dem ein Bauteil seine Faelle anlegt und loescht
+([[opencivil.projekt.faelle#MitFaellen|MitFaellen]]) – in Python wie mit «+» und × der Seite –, samt den
+Faellen, die ein frisches Bauteil mitbringt. Geprueft werden sie beim Bauen
 ([[opencivil.projekt.aufbau.faelle]]).
 
 ## Inhalt
@@ -82,6 +82,52 @@ def kombination(self, name: str, *faktoren: Tuple[Any, float], **felder: Any) ->
 Eine Kombination – je Lastfall (Eintrag oder Kennung) ein Beiwert:
 `(g, 1.35), (w, 1.5)`; was die Klasse sonst hat, als Stichwort.
 
+#### MitFaellen.alle_lasten
+
+```python
+def alle_lasten(self) -> List[Any]
+```
+
+Jede Last des Bauteils, gleich wo sie steht – jede zeigt mit `lastfall` auf ihren.
+
+#### MitFaellen.lastfall_anlegen
+
+```python
+def lastfall_anlegen(self) -> LastfallEintrag
+```
+
+«+ Lastfall»: ohne Last, mit dem ersten freien Namen – «Lastfall 4».
+
+#### MitFaellen.kombination_anlegen
+
+```python
+def kombination_anlegen(self) -> LastkombinationEintrag
+```
+
+«+ Kombination»: «Kombination 2», jeder Lastfall mit 1.0 – was die
+Klasse sonst hat, nach ihrer Vorgabe: die Kombination einer Wand gilt
+der Tragsicherheit.
+
+#### MitFaellen.fall_loeschen
+
+```python
+def fall_loeschen(self, kennung: str) -> Any
+```
+
+× an einem Lastfall oder einer Kombination; gibt ihn zurueck. Ein
+Lastfall geht nicht, solange eine Last zu ihm gehoert, und der mit dem
+Eigengewicht nie: das kommt von selbst, umbenennen laesst er sich
+(Benutzer, 2026-10-23). Mit dem Lastfall gehen seine Beiwerte in den
+Kombinationen. Bis 2026-12-11 stand das in der Seite.
+
+#### MitFaellen._loeschen_pruefen
+
+```python
+def _loeschen_pruefen(self, lastfall: LastfallEintrag, wo: str) -> None
+```
+
+Ein Fehler, wenn der Lastfall bleibt – mit dem Grund, an seinem Ort `wo`.
+
 #### MitFaellen.standardfaelle
 
 ```python
@@ -111,6 +157,8 @@ Die Kombination GZG eines frischen Balkensystems: jeder Lastfall mit 1.0 (Benutz
 
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
+- [[opencivil.projekt.namen]]
 - [[opencivil.projekt.netz]]
 
 ## Gebraucht von
@@ -122,3 +170,4 @@ Die Kombination GZG eines frischen Balkensystems: jeder Lastfall mit 1.0 (Benutz
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.staebe]]
+- [[opencivil.web.dienst]]

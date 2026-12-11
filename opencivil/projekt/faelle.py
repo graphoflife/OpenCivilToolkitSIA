@@ -2,12 +2,12 @@
 opencivil/projekt/faelle.py -- Lastfaelle und Kombinationen eines Bauteils.
 
 VERANTWORTUNG:
-Was Balkensystem und Decke an Faellen gleich fuehren: der Lastfall -- eine
-Kennung, auf die die Lasten zeigen, ein Name, und ob er das Eigengewicht
-bekommt -- und die Kombination mit je Lastfall einem Beiwert. Dazu der
-Baukasten, mit dem ein Bauteil in Python seine Faelle anlegt
-(:class:`MitFaellen`), samt den Faellen, die ein frisches Bauteil
-mitbringt. Geprueft werden sie beim Bauen
+Was Balkensystem, Decke und Wand an Faellen gleich fuehren: der Lastfall --
+eine Kennung, auf die die Lasten zeigen, ein Name, und ob er das
+Eigengewicht bekommt -- und die Kombination mit je Lastfall einem Beiwert.
+Dazu der Baukasten, mit dem ein Bauteil seine Faelle anlegt und loescht
+(:class:`MitFaellen`) -- in Python wie mit «+» und × der Seite --, samt den
+Faellen, die ein frisches Bauteil mitbringt. Geprueft werden sie beim Bauen
 (:mod:`opencivil.projekt.aufbau.faelle`).
 """
 
@@ -18,6 +18,8 @@ from typing import Any, Dict, List, Tuple
 
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.lesen import lesen
+from opencivil.projekt.meldung import ProjektFehler, gebauter_ort, ort_von
+from opencivil.projekt.namen import naechster_name
 from opencivil.projekt.netz import neue_kennung
 
 
@@ -78,6 +80,54 @@ class MitFaellen:
             faktoren={kennung_von(lf): float(beiwert) for lf, beiwert in faktoren}))
         self.kombinationen.append(eintrag)
         return eintrag
+
+    def alle_lasten(self) -> List[Any]:
+        """Jede Last des Bauteils, gleich wo sie steht -- jede zeigt mit ``lastfall`` auf ihren."""
+        raise NotImplementedError
+
+    def lastfall_anlegen(self) -> LastfallEintrag:
+        """«+ Lastfall»: ohne Last, mit dem ersten freien Namen -- «Lastfall 4»."""
+        return self.lastfall(naechster_name("Lastfall", (lf.name for lf in self.lastfaelle)))
+
+    def kombination_anlegen(self) -> LastkombinationEintrag:
+        """
+        «+ Kombination»: «Kombination 2», jeder Lastfall mit 1.0 -- was die
+        Klasse sonst hat, nach ihrer Vorgabe: die Kombination einer Wand gilt
+        der Tragsicherheit.
+        """
+        name = naechster_name("Kombination", (k.name for k in self.kombinationen))
+        return self.kombination(name, *((lf, 1.0) for lf in self.lastfaelle))
+
+    def fall_loeschen(self, kennung: str) -> Any:
+        """
+        × an einem Lastfall oder einer Kombination; gibt ihn zurueck. Ein
+        Lastfall geht nicht, solange eine Last zu ihm gehoert, und der mit dem
+        Eigengewicht nie: das kommt von selbst, umbenennen laesst er sich
+        (Benutzer, 2026-10-23). Mit dem Lastfall gehen seine Beiwerte in den
+        Kombinationen. Bis 2026-12-11 stand das in der Seite.
+        """
+        for i, lastfall in enumerate(self.lastfaelle):
+            if lastfall.kennung == kennung:
+                wo = gebauter_ort(lastfall, ort_von(self), "lastfaelle", i)
+                self._loeschen_pruefen(lastfall, wo)
+                for k in self.kombinationen:
+                    k.faktoren.pop(kennung, None)
+                return self.lastfaelle.pop(i)
+        for i, kombination in enumerate(self.kombinationen):
+            if kombination.kennung == kennung:
+                return self.kombinationen.pop(i)
+        raise ProjektFehler(f"einen Lastfall oder eine Kombination '{kennung}' gibt es nicht.",
+                            wo=ort_von(self))
+
+    def _loeschen_pruefen(self, lastfall: LastfallEintrag, wo: str) -> None:
+        """Ein Fehler, wenn der Lastfall bleibt -- mit dem Grund, an seinem Ort ``wo``."""
+        if lastfall.eigengewicht:
+            raise ProjektFehler("das Eigengewicht kommt von selbst und lässt sich umbenennen, "
+                                "nicht löschen.", wo=wo)
+        n = sum(last.lastfall == lastfall.kennung for last in self.alle_lasten())
+        if n:
+            raise ProjektFehler(f"hat noch {n} {'Last' if n == 1 else 'Lasten'} – zuerst diese "
+                                f"löschen.", wo=wo)
 
     def standardfaelle(self) -> LastkombinationEintrag:
         """

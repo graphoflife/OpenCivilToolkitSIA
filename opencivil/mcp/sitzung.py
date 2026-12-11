@@ -35,8 +35,9 @@ from opencivil.projekt import datei
 from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.eintraege import BauteilEintrag, MaterialEintrag
 from opencivil.projekt.meldung import ort_von
+from opencivil.projekt.namen import naechster_name
 from opencivil.projekt.netz import von_hand
-from opencivil.projekt.projekt import APPLISTEN, naechster_name
+from opencivil.projekt.projekt import APPLISTEN
 from opencivil.web.dienst import bearbeite
 
 #: Die Listen, deren Eintraege ein Werkzeug anspricht -- die Materialien und

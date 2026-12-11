@@ -176,6 +176,10 @@ export const api = {
   eintragLoeschen: (projekt, kennung) => ruf('eintrag_loeschen', { projekt, kennung }),
   /** Die Sandbox der Liste `liste`, frisch -- mit ihrer Kennung, an ihrem Platz. */
   sandboxZuruecksetzen: (projekt, liste) => ruf('sandbox_zuruecksetzen', { projekt, liste }),
+  /** «+ Lastfall» und «+ Kombination» am Bauteil `kennung`, × an seinem Fall `fall`. */
+  lastfallAnlegen: (projekt, kennung) => ruf('lastfall_anlegen', { projekt, kennung }),
+  kombinationAnlegen: (projekt, kennung) => ruf('kombination_anlegen', { projekt, kennung }),
+  fallLoeschen: (projekt, kennung, fall) => ruf('fall_loeschen', { projekt, kennung, fall }),
   /** Die Beispiele der Sandbox einer App: je Titel, Beschreibung und welche Sandboxen es mit füllt. */
   sandboxbeispiele: (liste) => ruf('sandboxbeispiele', { liste }),
   /**

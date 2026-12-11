@@ -228,6 +228,10 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         """Kennung -> ``(x, y)`` jedes Knotens, in m."""
         return {k.kennung: (k.x, k.y) for k in self.knoten}
 
+    def alle_lasten(self) -> List[Any]:
+        """Jede Last der Wand: als Linie, als Punkt und quer zu ihr."""
+        return [*self.linienlasten, *self.punktlasten, *self.querlasten]
+
     # -- Zeichnen ohne Oberfläche -------------------------------------------
 
     def wand(self, ecken: Sequence[Ort]) -> WandEintrag:

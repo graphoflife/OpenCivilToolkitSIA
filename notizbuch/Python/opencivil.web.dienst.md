@@ -1,5 +1,5 @@
 ---
-erzeugt: 02a59e0cb79f
+erzeugt: 4e2532b36265
 art: modul
 tags: [modul]
 ---
@@ -159,6 +159,45 @@ def sandbox_zuruecksetzen(projekt: Projekt, liste: str) -> Dict[str, Any]
 
 ↺ an der Sandbox einer App: frisch, mit ihrer Kennung, an ihrem Platz
 ([[opencivil.projekt.projekt#Projekt.sandbox_zuruecksetzen|sandbox_zuruecksetzen]]).
+
+### lastfall_anlegen
+
+```python
+@anfrage
+def lastfall_anlegen(projekt: Projekt, kennung: str) -> Dict[str, Any]
+```
+
+«+ Lastfall» am Bauteil `kennung`, der Balken, Decke oder Wand
+([[opencivil.projekt.faelle#MitFaellen.lastfall_anlegen|lastfall_anlegen]]).
+
+### kombination_anlegen
+
+```python
+@anfrage
+def kombination_anlegen(projekt: Projekt, kennung: str) -> Dict[str, Any]
+```
+
+«+ Kombination» am Bauteil `kennung`
+([[opencivil.projekt.faelle#MitFaellen.kombination_anlegen|kombination_anlegen]]).
+
+### fall_loeschen
+
+```python
+@anfrage
+def fall_loeschen(projekt: Projekt, kennung: str, fall: str) -> Dict[str, Any]
+```
+
+× am Lastfall oder an der Kombination `fall` des Bauteils `kennung`
+– einen Lastfall nicht, solange eine Last zu ihm gehoert
+([[opencivil.projekt.faelle#MitFaellen.fall_loeschen|fall_loeschen]]).
+
+### _mit_faellen
+
+```python
+def _mit_faellen(projekt: Projekt, kennung: str) -> MitFaellen
+```
+
+Ein Bauteil mit Lastfaellen und Kombinationen – ein Balkensystem, eine Decke, eine Wand.
 
 ### _danach
 
@@ -523,6 +562,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
+- [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.meldung]]

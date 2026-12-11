@@ -314,6 +314,11 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         """Kennung -> ``(x, y)`` jedes Knotens, in m."""
         return {k.kennung: (k.x, k.y) for k in self.knoten}
 
+    def alle_lasten(self) -> List[Any]:
+        """Jede Last der Decke: auf den Platten und gezeichnet, als Fläche, Linie und Punkt."""
+        return [*(q for p in self.platten for q in p.lasten), *self.flaechenlasten,
+                *self.linienlasten, *self.punktlasten]
+
     def schnittlinien(self) -> List[Tuple[str, Punkt, Punkt]]:
         """Je Schnitt seine Kennung und seine Enden, in m -- einer, dem ein Knoten fehlt, nicht."""
         lagen = self.lagen()

@@ -71,14 +71,8 @@ import {
  * legt «+» an, und was fehlt, sagt der Eintrag grau (Benutzer, 2026-12-10).
  */
 async function tun(a, frage, wie) {
-  let antwort;
-  try {
-    antwort = await kernTat(frage);
-  } catch (fehler) {
-    melden(`${wie}: ${fehler.message}`, true);
-    return null;
-  }
-  if (antwort.kennung) waehlen({ art: a.app, kennung: antwort.kennung });
+  const antwort = await kernTat(frage).catch((fehler) => melden(`${wie}: ${fehler.message}`, true));
+  if (antwort?.kennung) waehlen({ art: a.app, kennung: antwort.kennung });
   return antwort;
 }
 

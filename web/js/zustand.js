@@ -554,7 +554,7 @@ export function ausVorlage(art, felder) {
 /**
  * «Tragsicherheit 3» -- die kleinste Nummer, die in der Liste noch frei ist:
  * für eine neue Zeile in einem Eintrag und ein neues Projekt der Mappe.
- * Wie `naechster_name` in opencivil/projekt/projekt.py, mit dem der Kern
+ * Wie `naechster_name` in opencivil/projekt/namen.py, mit dem der Kern
  * einen neuen Eintrag einer App benennt; ein Test hält beide gleich.
  *
  * Nicht `länge + 1`: nach dem Löschen eines Eintrags ergäbe das einen Namen,

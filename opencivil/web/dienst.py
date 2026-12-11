@@ -49,6 +49,7 @@ from opencivil.core.sprache import satzanfang
 from opencivil.projekt import FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
 from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
+from opencivil.projekt.faelle import MitFaellen
 from opencivil.projekt.felder import art_von, typen_der_felder
 from opencivil.projekt.lesen import inhalt_pruefen, widersprueche
 from opencivil.projekt.meldung import ort, ort_von
@@ -177,6 +178,45 @@ def sandbox_zuruecksetzen(projekt: Projekt, liste: str) -> Dict[str, Any]:
     (:meth:`~opencivil.projekt.projekt.Projekt.sandbox_zuruecksetzen`).
     """
     return _danach(projekt, projekt.sandbox_zuruecksetzen(liste).kennung)
+
+
+@anfrage
+def lastfall_anlegen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
+    """
+    «+ Lastfall» am Bauteil ``kennung``, der Balken, Decke oder Wand
+    (:meth:`~opencivil.projekt.faelle.MitFaellen.lastfall_anlegen`).
+    """
+    _mit_faellen(projekt, kennung).lastfall_anlegen()
+    return _danach(projekt, kennung)
+
+
+@anfrage
+def kombination_anlegen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
+    """
+    «+ Kombination» am Bauteil ``kennung``
+    (:meth:`~opencivil.projekt.faelle.MitFaellen.kombination_anlegen`).
+    """
+    _mit_faellen(projekt, kennung).kombination_anlegen()
+    return _danach(projekt, kennung)
+
+
+@anfrage
+def fall_loeschen(projekt: Projekt, kennung: str, fall: str) -> Dict[str, Any]:
+    """
+    × am Lastfall oder an der Kombination ``fall`` des Bauteils ``kennung``
+    -- einen Lastfall nicht, solange eine Last zu ihm gehoert
+    (:meth:`~opencivil.projekt.faelle.MitFaellen.fall_loeschen`).
+    """
+    _mit_faellen(projekt, kennung).fall_loeschen(fall)
+    return _danach(projekt, kennung)
+
+
+def _mit_faellen(projekt: Projekt, kennung: str) -> MitFaellen:
+    """Ein Bauteil mit Lastfaellen und Kombinationen -- ein Balkensystem, eine Decke, eine Wand."""
+    eintrag = projekt.bauteil(kennung)
+    if not isinstance(eintrag, MitFaellen):
+        raise DienstFehler(400, f"{ort_von(eintrag)} hat keine Lastfälle.")
+    return eintrag
 
 
 def _danach(projekt: Projekt, kennung: str) -> Dict[str, Any]:

@@ -19,6 +19,7 @@
  * beginnen (`vorsilben.punktlasten`).
  */
 
+import { api } from './api.js';
 import {
   gemeinsam, mitVar, namensfeld, wahlSchalter,
 } from './bausteine.js';
@@ -30,10 +31,20 @@ import {
 import { anfuegenKnopf } from './faelle.js';
 import { zeilenstand } from './kapitel.js';
 import {
-  ausVorlage, eintragAendern, eintragVon, mitteAendern, naechsterName, neueKennung,
+  ausVorlage, eintragAendern, eintragVon, kernTat, mitteAendern, neueKennung,
 } from './zustand.js';
 
 const lastenText = (n) => `${n} ${n === 1 ? 'Last' : 'Lasten'}`;
+
+/**
+ * «+» und × der Fälle eines Bauteils tut der Kern (`kernTat`; die Fälle in
+ * opencivil/projekt/faelle.py): wie ein neuer Fall heisst, welche Beiwerte
+ * eine neue Kombination hat und was ein Löschen verhindert -- eine Last im
+ * Lastfall, das Eigengewicht. Was er nicht tut, sagt seine Meldung, rot.
+ * Bis 2026-12-11 stand das hier.
+ */
+const fallTat = (frage, wie) => kernTat(frage)
+  .catch((fehler) => melden(`${wie}: ${fehler.message}`, true));
 
 // ===========================================================================
 // Die Fenster
@@ -62,24 +73,11 @@ function lastfaelleInhalt(eintrag, { lastenVon, eigengewicht }) {
       }),
       lf.eigengewicht ? el('span') : el('button.weg', {
         type: 'button', text: '×', title: 'Lastfall löschen',
-        on: {
-          click: () => {
-            if (n) {
-              melden(`«${lf.name}» hat noch ${lastenText(n)} – zuerst diese löschen.`, true);
-              return;
-            }
-            aendern((s) => {
-              s.lastfaelle.splice(i, 1);
-              for (const k of s.kombinationen) delete k.faktoren[lf.kennung];
-            });
-          },
-        },
+        on: { click: () => fallTat((p) => api.fallLoeschen(p, eintrag.kennung, lf.kennung), 'Nicht gelöscht') },
       }),
     ]);
   };
-  const neuerFall = () => aendern((s) => {
-    s.lastfaelle.push({ kennung: neueKennung(s, 'LF', s.lastfaelle), name: naechsterName('Lastfall', s.lastfaelle) });
-  });
+  const neuerFall = () => fallTat((p) => api.lastfallAnlegen(p, eintrag.kennung), 'Nicht angelegt');
   return [
     ...eintrag.lastfaelle.map(fall),
     el('button.knopf.knopf-klein', { type: 'button', text: '+ Lastfall', on: { click: neuerFall } }),
@@ -90,7 +88,7 @@ function lastfaelleInhalt(eintrag, { lastenVon, eigengewicht }) {
  * Je Kombination eine Zeile: je Lastfall ein Beiwert, von Hand. Gibt ein
  * Bauteil die Stellungen `arten` des Kerns -- die Wand Tragsicherheit und
  * Gebrauch --, wählt je Zeile ein Schalter, wofür sie gilt; eine neue
- * Kombination hat die erste.
+ * Kombination hat, was der Kern vorgibt.
  */
 function kombinationenInhalt(eintrag, { arten } = {}) {
   const aendern = (veraenderer) => eintragAendern(eintrag.kennung, veraenderer);
@@ -110,17 +108,11 @@ function kombinationenInhalt(eintrag, { arten } = {}) {
     })])),
     el('td', {}, [el('button.weg', {
       type: 'button', text: '×', title: 'Kombination löschen',
-      on: { click: () => aendern((s) => { s.kombinationen.splice(i, 1); }) },
+      on: { click: () => fallTat((p) => api.fallLoeschen(p, eintrag.kennung, k.kennung), 'Nicht gelöscht') },
     })]),
   ]);
-  const neueKombination = () => aendern((s) => {
-    s.kombinationen.push({
-      kennung: neueKennung(s, 'LK', s.kombinationen),
-      name: naechsterName('Kombination', s.kombinationen),
-      faktoren: Object.fromEntries(s.lastfaelle.map((lf) => [lf.kennung, 1.0])),
-      ...(arten ? { art: arten[0].wert } : {}),
-    });
-  });
+  const neueKombination = () => fallTat((p) => api.kombinationAnlegen(p, eintrag.kennung),
+    'Nicht angelegt');
   if (!eintrag.lastfaelle.length) return [el('p.leer-zeile', { text: 'Zuerst einen Lastfall anlegen.' })];
   return [
     eintrag.kombinationen.length ? el('div.tabelle-huelle', {}, [el('table.bs-kombinationen', {}, [

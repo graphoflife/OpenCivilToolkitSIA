@@ -1,5 +1,5 @@
 ---
-erzeugt: 10725237cc11
+erzeugt: 544b2a695e12
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -299,6 +299,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.materialfelder]] – die Felder, die auf ein Material des Projekts zeigen.
     - [[opencivil.projekt.mauerwerk]] – eine Mauerwerkswand, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.meldung]] – was an einer Beschreibung nicht stimmt, und wo.
+    - [[opencivil.projekt.namen]] – wie ein neuer Eintrag und eine Kopie heissen.
     - [[opencivil.projekt.netz]] – Knoten mit Kennungen, und wie neue dazukommen.
     - [[opencivil.projekt.pfahl]] – ein Einzelpfahl, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.platte]] – eine Platte, wie die Oberflaeche sie beschreibt.

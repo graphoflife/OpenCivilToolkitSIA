@@ -1,5 +1,5 @@
 ---
-erzeugt: 92bd7eb6b6e7
+erzeugt: f5e556fe56fd
 art: modul
 tags: [modul]
 ---
@@ -22,26 +22,6 @@ Gebaut wird in [[opencivil.projekt.aufbau]]; [[opencivil.projekt.projekt#Projekt
 reicht nur weiter.
 
 ## Inhalt
-
-### naechster_name
-
-```python
-def naechster_name(stamm: str, namen: Iterable[str]) -> str
-```
-
-Der Name eines neuen Eintrags: «Platte 1», «Platte 2» … – der erste, den
-es unter `namen` noch nicht gibt. So nennt auch die Oberflaeche eine
-neue Zeile in einem Eintrag und ein neues Projekt (`naechsterName`,
-web/js/zustand.js); ein Test haelt beide gleich.
-
-### kopie_name
-
-```python
-def kopie_name(name: str, namen: Iterable[str]) -> str
-```
-
-Der Name einer Kopie: «Decke über EG (Kopie)», dann «… (Kopie 2)» – der
-erste, den es unter `namen` noch nicht gibt (⧉, [[opencivil.projekt.projekt#Projekt.eintrag_kopieren|Projekt.eintrag_kopieren]]).
 
 ### Projekt
 
@@ -152,9 +132,7 @@ def verweise(self, kennung: str) -> List[Any]
 
 Die Bauteile, die auf diese Kennung zeigen – als Material oder als
 Querschnitt ([[opencivil.projekt.projekt#Projekt|materialien]] und [[opencivil.projekt.projekt#Projekt|bezuege]] jedes Eintrags).
-Was hier steht, darf nicht geloescht werden; die Oberflaeche fragt hier,
-bevor sie loescht (Dienst `verweise`), statt es in einer eigenen
-Liste nachzubauen.
+Solange hier etwas steht, loescht [[opencivil.projekt.projekt#Projekt.eintrag_loeschen|eintrag_loeschen]] sie nicht.
 
 Eine Sandbox haelt nichts fest: zeigt sie auf etwas Geloeschtes, sagt
 sie es selbst, und zurueckgesetzt nimmt sie wieder das erste Material.
@@ -193,7 +171,7 @@ def eintrag_anlegen(self, liste: str) -> Any
 mit dem ersten Material jeder Art, die er nimmt
 ([[opencivil.projekt.eintraege#Beschreibung.frisch|frisch]]), unter einer
 Kennung, die es im Projekt nie gab, am Ende der Liste – und mit dem
-Namen, den «+» gibt: «Platte 1» ([[opencivil.projekt.projekt#naechster_name|naechster_name]]). Fehlt ein
+Namen, den «+» gibt: «Platte 1» ([[opencivil.projekt.namen#naechster_name|naechster_name]]). Fehlt ein
 Material, das er nimmt, rechnet er erst, wenn eines da ist, wie die
 Sandbox.
 
@@ -204,7 +182,7 @@ def eintrag_kopieren(self, kennung: str) -> Any
 ```
 
 ⧉: eine Kopie gleich hinter dem Original, alles wie dort, nur Kennung
-und Name neu – «Decke über EG (Kopie)» ([[opencivil.projekt.projekt#kopie_name|kopie_name]]). Die
+und Name neu – «Decke über EG (Kopie)» ([[opencivil.projekt.namen#kopie_name|kopie_name]]). Die
 Kopie der Sandbox ist ein gewoehnlicher Eintrag und heisst wie ein
 neuer, «Platte 1».
 
@@ -414,6 +392,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 - [[opencivil.projekt.mappe]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.meldung]]
+- [[opencivil.projekt.namen]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]

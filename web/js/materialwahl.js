@@ -44,13 +44,10 @@ function eigenerName(art) {
 
 /** Legt das Material im Kern an (`material_anlegen`), schliesst das Fenster und wählt es. */
 async function anlegen(schliessen, art, sorte, eigen) {
-  let kennung;
-  try {
-    ({ kennung } = await kernTat((p) => api.materialAnlegen(p, art, sorte, eigen)));
-  } catch (fehler) {
-    melden(`Nicht angelegt: ${fehler.message}`, true);
-    return;
-  }
+  const antwort = await kernTat((p) => api.materialAnlegen(p, art, sorte, eigen))
+    .catch((fehler) => melden(`Nicht angelegt: ${fehler.message}`, true));
+  if (!antwort) return;
+  const { kennung } = antwort;
   schliessen();
   waehlen({ art: 'material', kennung });
   melden(eigen ? `«${eintragVon(kennung).name}» angelegt, nach ${sorte}.`

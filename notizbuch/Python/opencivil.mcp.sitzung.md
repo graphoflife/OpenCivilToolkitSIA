@@ -1,5 +1,5 @@
 ---
-erzeugt: e317664aa838
+erzeugt: 081635d82532
 art: modul
 tags: [modul]
 ---
@@ -270,6 +270,7 @@ Ob der Kern das Projekt aufbauen kann – ohne Fehler, der alles anhaelt.
 - [[opencivil.projekt.datei]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.meldung]]
+- [[opencivil.projekt.namen]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.dienst]]

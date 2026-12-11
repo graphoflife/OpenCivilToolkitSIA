@@ -1,5 +1,5 @@
 ---
-erzeugt: 573c99a58914
+erzeugt: 2bf68b38b67a
 art: modul
 tags: [modul]
 ---
@@ -312,6 +312,14 @@ def lagen(self) -> dict
 ```
 
 Kennung -> `(x, y)` jedes Knotens, in m.
+
+#### DeckeEintrag.alle_lasten
+
+```python
+def alle_lasten(self) -> List[Any]
+```
+
+Jede Last der Decke: auf den Platten und gezeichnet, als Fläche, Linie und Punkt.
 
 #### DeckeEintrag.schnittlinien
 

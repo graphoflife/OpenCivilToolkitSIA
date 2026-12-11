@@ -1,5 +1,5 @@
 ---
-erzeugt: 3a09b8ea5615
+erzeugt: c185b85053a7
 art: modul
 tags: [modul]
 ---
@@ -121,6 +121,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.materialfelder]] – die Felder, die auf ein Material des Projekts zeigen.
 - [[opencivil.projekt.mauerwerk]] – eine Mauerwerkswand, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.meldung]] – was an einer Beschreibung nicht stimmt, und wo.
+- [[opencivil.projekt.namen]] – wie ein neuer Eintrag und eine Kopie heissen.
 - [[opencivil.projekt.netz]] – Knoten mit Kennungen, und wie neue dazukommen.
 - [[opencivil.projekt.pfahl]] – ein Einzelpfahl, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.platte]] – eine Platte, wie die Oberflaeche sie beschreibt.

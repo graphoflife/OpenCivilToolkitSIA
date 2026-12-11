@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ab8c1906f3f
+erzeugt: 9f60b23d220c
 art: modul
 tags: [modul]
 ---
@@ -72,7 +72,7 @@ Was ueber mehrere Felder gilt, steht in [[opencivil.projekt.eintraege#Beschreibu
 dem Rechnen, nach den Bereichen der Felder
 ([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]).
 
-- `STAMM: ClassVar[str] = ''` – Wie ein neuer Eintrag einer App heisst, vor seiner Nummer: «Platte» in «Platte 1» ([[opencivil.projekt.projekt#naechster_name|naechster_name]]). Nur die Klassen der Apps haben einen ([[opencivil.projekt.projekt#Konstanten|APPLISTEN]]), und das Projekt: «Projekt 2». Die Oberflaeche liest ihn aus dem Katalog.
+- `STAMM: ClassVar[str] = ''` – Wie ein neuer Eintrag einer App heisst, vor seiner Nummer: «Platte» in «Platte 1» ([[opencivil.projekt.namen#naechster_name|naechster_name]]). Nur die Klassen der Apps haben einen ([[opencivil.projekt.projekt#Konstanten|APPLISTEN]]), und das Projekt: «Projekt 2» – den liest die Oberflaeche aus dem Katalog.
 - `VORGABEN: ClassVar[Tuple[Gruppe, ...]] = ()` – Die Gruppen der Vorgaben ihres Nachweises ([[opencivil.core.vorgaben]]): welche Zahlen die Maske zeigt und was gilt, solange ein Feld leer ist. Ohne eigene keine. Der Katalog nimmt sie von jeder Klasse unter dem Projekt ([[opencivil.projekt.feldkatalog#eintragsklassen|eintragsklassen]]). Folgen sie aus den Feldern der Klasse selbst, setzt ihr Modul sie gleich nach ihr. Bis 2026-12-11 hielt `web/api.py` eine Liste der sechzehn Klassen mit ihren Gruppen.
 
 #### Beschreibung.regeln

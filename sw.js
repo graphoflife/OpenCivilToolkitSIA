@@ -56,9 +56,9 @@ const VORRAT = {
     "web/js/ablage.js?v=0f46d913d5f6",
     "web/js/achsen.js?v=a5f20b4e355b",
     "web/js/aktualisierung.js?v=3b107c9492f3",
-    "web/js/api.js?v=9c2e0ac2104e",
+    "web/js/api.js?v=5b2103d1c970",
     "web/js/app.js?v=764d992c2b68",
-    "web/js/apps.js?v=cbdbcbf2793b",
+    "web/js/apps.js?v=f635443a67ab",
     "web/js/arten.js?v=5ccba1073a48",
     "web/js/balkensystem.js?v=1de89bcd5b42",
     "web/js/baum.js?v=97b983cbbf34",
@@ -123,10 +123,10 @@ const VORRAT = {
     "web/js/konsole.js?v=25434f6b739d",
     "web/js/kopierleiste.js?v=2af7c8ead463",
     "web/js/lagen.js?v=d1de89b1b40b",
-    "web/js/lastfaelle.js?v=7f95d90eadc8",
+    "web/js/lastfaelle.js?v=a1dd18b34ed1",
     "web/js/markdown.js?v=95b8ac3d60df",
     "web/js/material.js?v=6207ac358f98",
-    "web/js/materialwahl.js?v=9b962802c83d",
+    "web/js/materialwahl.js?v=610f4cd09315",
     "web/js/mathe.js?v=f218656b8dbb",
     "web/js/mauerwerk.js?v=bc6ad86ad451",
     "web/js/mw_bild.js?v=492710b9c01b",
@@ -173,9 +173,9 @@ const VORRAT = {
     "web/js/sz_zeichnung.js?v=078212bb5b86",
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
-    "web/js/zustand.js?v=66a0b17ce5a9",
-    "web/kern/notizbuch.json?v=15eda369f093",
-    "web/kern/quellen.json?v=2a9210fba354"
+    "web/js/zustand.js?v=6982c2ce2fc2",
+    "web/kern/notizbuch.json?v=405679e7ea9c",
+    "web/kern/quellen.json?v=b5c45cb3a6e8"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

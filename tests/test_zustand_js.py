@@ -21,7 +21,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from opencivil.projekt.projekt import naechster_name
+from opencivil.projekt.namen import naechster_name
 
 WURZEL = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
@@ -111,6 +111,22 @@ ergebnis.vorgemerkt = [gewollt, ganz, nichts, nebenbei, gleich,
   abgelegt.length - vorher[1], z.zustand.fassung - vorher[2]];
 z.eintragAendern('d1', (d) => { d.V_d = 7; });
 ergebnis.vorgemerkt.push(z.eintragVon('d1').V_d);
+
+// Eine Tat des Kerns: das Projekt danach tritt an die Stelle des gezeigten.
+const gezeigt = z.zustand.projekt;
+const danach = {
+  name: 'Danach', materialien: [{ kennung: 'b3', name: 'BE1' }], vergeben: { b: 3 },
+};
+const kernsagt = (p) => new Promise((fertig) => {
+  setTimeout(() => fertig({ projekt: structuredClone(danach), kennung: 'b3', von: p.name }), 0);
+});
+const fassungVorTat = z.zustand.fassung;
+const getan = await z.kernTat(kernsagt);
+ergebnis.tat = [getan.kennung, getan.von, z.zustand.projekt === gezeigt,
+  JSON.stringify(z.zustand.projekt) === JSON.stringify(danach), z.zustand.fassung - fassungVorTat];
+const zuSpaet = z.kernTat(kernsagt);
+z.eintragAendern('b3', (m) => { m.name = 'BE7'; });
+ergebnis.tat.push(await sagt(zuSpaet), z.eintragVon('b3').name);
 process.stdout.write(JSON.stringify(ergebnis));
 """
 
@@ -186,6 +202,19 @@ class TestEintraegeUeberIhreKennung(unittest.TestCase):
         self.assertEqual(gilt, "Spiel")
         self.assertEqual([geaendert, gewechselt], [veraltet, veraltet])
         self.assertIn("inzwischen geändert", veraltet)
+
+    def test_eine_tat_des_kerns(self):
+        """
+        Das Projekt, das der Kern zurückgibt, tritt an die Stelle des
+        gezeigten -- dasselbe Objekt, in der Mappe, mit neuem Inhalt, in einer
+        Änderung. Kommt die Antwort, nachdem sich etwas geändert hat, gilt sie
+        nicht, und es bleibt, wie es ist.
+        """
+        kennung, von, dasselbe, inhalt, schritte, spaet, name = self.ergebnis["tat"]
+        self.assertEqual((kennung, von, dasselbe, inhalt, schritte),
+                         ("b3", "Probe", True, True, 1))
+        self.assertIn("inzwischen geändert", spaet)
+        self.assertEqual(name, "BE7")
 
     def test_vorgemerkt_aendert_nichts(self):
         """

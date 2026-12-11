@@ -10,7 +10,8 @@ sie dasselbe ein zweites Mal in JavaScript.
 import unittest
 
 from opencivil.projekt import Projekt, ProjektFehler
-from opencivil.projekt.projekt import APPLISTEN, SANDBOX, kopie_name, naechster_name
+from opencivil.projekt.namen import kopie_name, naechster_name
+from opencivil.projekt.projekt import APPLISTEN, SANDBOX
 from opencivil.web import dienst, katalogdaten
 
 

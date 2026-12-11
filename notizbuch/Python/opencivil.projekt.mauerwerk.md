@@ -1,5 +1,5 @@
 ---
-erzeugt: b340065dd261
+erzeugt: 480e70744593
 art: modul
 tags: [modul]
 ---
@@ -211,6 +211,14 @@ def lagen(self) -> dict
 ```
 
 Kennung -> `(x, y)` jedes Knotens, in m.
+
+#### MauerwerkEintrag.alle_lasten
+
+```python
+def alle_lasten(self) -> List[Any]
+```
+
+Jede Last der Wand: als Linie, als Punkt und quer zu ihr.
 
 #### MauerwerkEintrag.wand
 

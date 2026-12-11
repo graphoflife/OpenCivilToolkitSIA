@@ -857,6 +857,27 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Python und Materialien, das Fenster «Neues Material» (eigen und
     Normsorte), Beispiele laden – auch eines, das drei weitere Sandboxen
     und S355 mitbringt. Die Antwort kommt nach 50–280 ms.
+- **5.2 Lastfälle und Kombinationen über den Kern** (2026-12-11). Der
+  zweite Teil, für Balkensystem, Decke und Wand.
+  - Vorher: «+ Lastfall», «+ Kombination» und × taten die Seite allein:
+    sie gab Kennung und Namen, setzte die Beiwerte einer neuen Kombination
+    und die Art bei der Wand, zählte vor dem Löschen die Lasten des
+    Lastfalls und strich seine Beiwerte.
+  - Jetzt tut es der Kern (`lastfall_anlegen`, `kombination_anlegen`,
+    `fall_loeschen` an jedem Bauteil mit Fällen). Jedes dieser Bauteile
+    nennt seine Lasten selbst (`alle_lasten`); ein Test prüft, dass keine
+    Liste mit Lasten fehlt.
+  - Beispiel: × an «Auflast» im Rahmen, an der noch eine Last hängt, gibt
+    rot «Nicht gelöscht: Balkensystem 'Rahmen', Lastfall 'Auflast': hat
+    noch 1 Last – zuerst diese löschen.» Vorher: «Auflast» hat noch 1 Last
+    – zuerst diese löschen. Das Eigengewicht weist auch der Kern ab, nicht
+    nur der fehlende Knopf.
+  - Die Namensregel – «Lastfall 4», «Decke (Kopie 2)» – steht jetzt in
+    `opencivil/projekt/namen.py`; aus `projekt.py` erreichten die Fälle
+    sie nicht.
+  - Im Browser geprüft: im Rahmen ein Lastfall dazu und wieder weg, «Auflast»
+    abgewiesen, eine Kombination dazu und weg; bei der Wand hat die neue
+    Kombination «Tragsicherheit», und ihr Beiwert lässt sich danach ändern.
 
 ---
 

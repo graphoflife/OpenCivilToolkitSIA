@@ -144,9 +144,15 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         als null». Nachschlagen, ob die Norm für k_c eine obere Grenze
         setzt; ν unter 0.5 verlangt die Mechanik, keine Norm. Nicht
         geändert: eine neue Grenze ist eine neue Regel.
-- [ ] 5.2 «+», Kopieren und Löschen über den Kern
-  - [x] Die Einträge der Apps und die Materialien (2026-12-11)
-  - [ ] Lastfälle und Kombinationen
+- [x] 5.2 «+», Kopieren und Löschen über den Kern (2026-12-11)
+  - [x] Die Einträge der Apps und die Materialien
+  - [x] Lastfälle und Kombinationen
+  - [ ] Die Zahl der Lasten je Lastfall zählt die Seite noch selbst
+        (`lastenVon` in decke.js, balkensystem.js, mauerwerk.js); der Kern
+        kennt sie (`alle_lasten`). Mit 5.5 aus dem Kern holen.
+  - [ ] Den Namen des nächsten eigenen Materials im Fenster «Neues
+        Material» und die freien Normsorten rechnet die Seite selbst
+        (`eigenerName`, materialwahl.js) – zu 5.9.
 - [ ] 5.3 Querschnittsanalyse: alle Elementarten wie `qa_umriss.js`
 - [ ] 5.4 Interaktionsdiagramm: Grössen aus dem Kern
   - [ ] Die Diagramme der Platte und der Querschnittsanalyse schreiben

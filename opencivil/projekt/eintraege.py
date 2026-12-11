@@ -102,9 +102,9 @@ class Beschreibung:
     STAMM: ClassVar[str] = ""
     """
     Wie ein neuer Eintrag einer App heisst, vor seiner Nummer: «Platte» in
-    «Platte 1» (:func:`~opencivil.projekt.projekt.naechster_name`). Nur die
+    «Platte 1» (:func:`~opencivil.projekt.namen.naechster_name`). Nur die
     Klassen der Apps haben einen (:data:`~opencivil.projekt.projekt.APPLISTEN`),
-    und das Projekt: «Projekt 2». Die Oberflaeche liest ihn aus dem Katalog.
+    und das Projekt: «Projekt 2» -- den liest die Oberflaeche aus dem Katalog.
     """
 
     VORGABEN: ClassVar[Tuple[Gruppe, ...]] = ()
