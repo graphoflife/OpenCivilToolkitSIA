@@ -83,8 +83,8 @@ function bildlagen(a, z) {
  *
  * Zuerst die Ecken, die nächste Stelle zuerst. Liegen dort mehrere Ecken
  * aufeinander, kommt zuerst die eines Elements, um das es gerade geht (es
- * ist gewählt, oder eine seiner Ecken); sonst nach dem Rang seiner Art, den
- * die App vorgibt (`art.rang`), und innerhalb der Art das zuletzt gezeichnete
+ * ist gewählt, oder eine seiner Ecken); sonst nach der Folge der Arten der
+ * App -- ihrer Tafel im Kern --, und innerhalb der Art das zuletzt gezeichnete
  * -- die höchste Nummer. Ein Klick wählt so immer genau eine Ecke; ein
  * zweiter an derselben Stelle die nächste. Danach Punkte, Linien und Flächen
  * unter dem Zeiger, das kleinste zuerst.
@@ -95,7 +95,7 @@ export function treffer(a, bild) {
   const waehlbar = (art, e) => a.adapter.waehlbar?.(art, e) ?? true;
   const lagen = bildlagen(a, z);
   const spiel = imSpiel(a);
-  const rang = (x) => x.art.rang ?? m.arten.indexOf(x.art);
+  const rang = (x) => m.arten.indexOf(x.art);
   const nummer = (x) => Number(String(x.e.kennung).replace(/^\D+/, '')) || 0;
   const vorrang = (p, q) => (Number(spiel.has(q.e.kennung)) - Number(spiel.has(p.e.kennung)))
     || (rang(p) - rang(q)) || (nummer(q) - nummer(p)) || (p.i - q.i);

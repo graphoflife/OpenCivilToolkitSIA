@@ -57,7 +57,7 @@ from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
 from opencivil.projekt.felder import bereich, einer_von
 from opencivil.projekt.materialfelder import materialfeld, wenn
-from opencivil.projekt.staebe import MitStaeben, Querschnittsart, StabquerschnittBasis
+from opencivil.projekt.staebe import MitStaeben, Querschnittsart, StabquerschnittBasis, stabteile
 from opencivil.stabwerk.eben import Lastrichtung
 from opencivil.stabwerk.modell import Lastart
 from opencivil.stabwerk.rechnung import DICHTE, E_MODUL, SCHUBMODUL, STABARTEN
@@ -418,6 +418,7 @@ class BalkensystemEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     MATERIAL = StabmaterialEintrag
     QUERSCHNITT = StabquerschnittEintrag
     DIAGRAMM = StatikdiagrammEintrag
+    TEILE = stabteile(LINIE, LAGER, KNOTENLAST, MATERIAL, QUERSCHNITT)
 
     def _kehrt_um(self, last: StablastEintrag) -> bool:
         """

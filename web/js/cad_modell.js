@@ -43,7 +43,7 @@
  * `veraenderer`, der das Projekt ändert.
  */
 
-import { neueKennung, nummer } from './zustand.js';
+import { katalog, neueKennung, nummer } from './zustand.js';
 
 /** Auf einen Millionstel Millimeter: getippte Abstände sollen keine Rundungsreste hinterlassen. */
 export const rund = (x) => Math.round(x * 1e6) / 1e6;
@@ -58,6 +58,18 @@ export const eckeSchluessel = (kennung, i) => `${kennung}#${i}`;
 export function auswahlTeil(schluessel) {
   const [kennung, i] = String(schluessel).split('#');
   return { kennung, i: i === undefined ? null : Number(i) };
+}
+
+/**
+ * Die Arten der Teile, die man in einer App zeichnet, aus ihrer Tafel im
+ * Kern (`TEILE`, opencivil/projekt/netz.py, über den Katalog): Liste,
+ * Vorsilbe, Name einzeln und mehrere, Form und Vorlage -- in der Folge, in
+ * der ein Klick trifft. Was man nicht zeichnet, hat keine Form und fehlt
+ * hier: die Querlast einer Wand, ein Material des Balkensystems. Bis
+ * 2026-12-11 in cad_app.js, das ohne Fenster nicht lädt.
+ */
+export function teilarten(app) {
+  return katalog(app, 'teile').filter((art) => art.form);
 }
 
 /** Die Vorsilbe der Knoten: K1, K2 … -- in jeder Zeichnung dieselbe. */

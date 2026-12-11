@@ -51,7 +51,7 @@ from opencivil.projekt.balkensystem import (
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
 from opencivil.projekt.felder import bereich, einer_von
-from opencivil.projekt.staebe import MitStaeben, StabquerschnittBasis
+from opencivil.projekt.staebe import MitStaeben, StabquerschnittBasis, stabteile
 from opencivil.stabwerk.stabquerschnitt import RAEUMLICH
 from opencivil.stabwerk.modell import Richtung
 from opencivil.stabwerk.raum import minus
@@ -217,6 +217,7 @@ class Balkensystem3dEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     MATERIAL = RaummaterialEintrag
     QUERSCHNITT = RaumquerschnittEintrag
     DIAGRAMM = RaumdiagrammEintrag
+    TEILE = stabteile(LINIE, LAGER, KNOTENLAST, MATERIAL, QUERSCHNITT)
 
     kennung: str
     name: str

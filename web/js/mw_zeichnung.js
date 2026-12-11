@@ -32,9 +32,10 @@ import {
 } from './bausteine.js';
 import {
   amKnoten, auswahlEigenschaften, auswahltitel, cadApp, cadBereichMitListe, laengenzeile, lagefelder, listeDes,
-  meldungenJe, meldungszeilen, teilarten, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
+  meldungenJe, meldungszeilen, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { rechteckBefehl } from './cad_befehle.js';
+import { teilarten } from './cad_modell.js';
 import { cadZeile } from './cad_palette.js';
 import { el } from './dom.js';
 import {

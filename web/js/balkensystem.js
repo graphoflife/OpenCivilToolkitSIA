@@ -28,7 +28,7 @@ import {
   panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import {
-  knotenlastart, lagertext, lastart, lastrichtung, materialname, systemart, systemkatalog, systemliste,
+  knotenlastart, lagertext, lastart, lastrichtung, materialname, systemart, systemkatalog, systemliste, teilart,
 } from './bs_teile.js';
 import { texte } from './bs_texte.js';
 import { zeichenbereich } from './bs_zeichnung.js';
@@ -199,7 +199,7 @@ function materialienInhalt(system) {
   };
   const neu = (stoffart) => aendern((s) => {
     s.stabmaterialien.push(ausVorlage(klasse, {
-      kennung: neueKennung(s, 'M', s.stabmaterialien), art: stoffart,
+      kennung: neueKennung(s, teilart(art, 'stabmaterialien').vorsilbe, s.stabmaterialien), art: stoffart,
       ...(stoffart === 'eigen' ? { name: naechsterName('Material', s.stabmaterialien) }
         : { stoff: stoffe(stoffart)[0]?.kennung || '' }),
     }));
@@ -565,11 +565,12 @@ function querschnittFenster(system, kennung) {
 
 /** Je Querschnitt eine Zeile; ein neuer öffnet gleich sein Fenster. */
 function querschnitteInhalt(system) {
-  const klasse = systemkatalog(systemart(system.kennung), 'klassen', 'querschnitt');
+  const art = systemart(system.kennung);
+  const klasse = systemkatalog(art, 'klassen', 'querschnitt');
   const neu = () => {
     let kennung;
     eintragAendern(system.kennung, (s) => {
-      kennung = neueKennung(s, 'Q', s.querschnitte);
+      kennung = neueKennung(s, teilart(art, 'querschnitte').vorsilbe, s.querschnitte);
       s.querschnitte.push(ausVorlage(klasse, { kennung, name: naechsterName('Querschnitt', s.querschnitte) }));
     });
     fensterOeffnen(fensterVon(kennung));

@@ -8,7 +8,8 @@
  * Lasten, die Grössen der Ergebnisse. Welche Art ein System ist, sagt die
  * Liste des Projekts, in der es steht (`systemart`).
  *
- * Dazu die Art einer Last nach dem Katalog des Kerns, die Last zu einer
+ * Dazu die Teile mit Kennung aus der Tafel des Kerns (`teilart`,
+ * `elemente`), die Art einer Last nach seinem Katalog, die Last zu einer
  * Kennung und der Name eines Materials. Die Antwort des Kerns zum Fenster
  * führt cad_app.js, den Lastfall, den es zeigt, lastfaelle.js. Nichts davon
  * rechnet: es liest die Beschreibung, den Katalog und die Materialien des
@@ -16,6 +17,7 @@
  */
 
 import { ARTEN } from './arten.js';
+import { teilarten } from './cad_modell.js';
 import { eintragVon, katalog, neueKennung, stellung, zustand } from './zustand.js';
 
 /** Die Art eines Systems -- 'balkensystem' oder 'balkensystem3d': die der Liste, in der es steht. */
@@ -67,32 +69,38 @@ export function alleLasten(z) {
 }
 
 /**
- * Die Kennung einer neuen Last: über jeder, die das System je vergeben hat
- * -- eine Kennung kommt nie wieder, wie bei Knoten und Linien und wie im
- * Kern (`neue_kennung`). Stab- und Knotenlasten zählen zusammen. Bis
- * 2026-11-21 nahm sie die grösste vorhandene plus eins: nach dem Löschen
- * von P5 hiess die nächste wieder P5.
+ * Die Art der Teile einer Liste aus der Tafel des Kerns (`TEILE`,
+ * opencivil/projekt/staebe.py): Vorsilbe, Name einzeln und mehrere, Form.
+ * Bis 2026-12-11 schrieb die Seite die Vorsilben selbst, an neun Stellen.
  */
-export function naechsteLast(z) {
-  return neueKennung(z, 'P', alleLasten(z));
+export function teilart(art, liste) {
+  return systemkatalog(art, 'teile').find((t) => t.liste === liste);
 }
 
 /**
- * Die Elemente eines Systems im Zeichenfenster (cad_modell.js). Gewählt
- * werden Linien und Knoten: ein Lager gehört seinem Knoten (`waehlbar` in
- * bs_zeichnung.js). Eine Knotenlast wählt man an ihrem Pfeil, wie jede
- * Last (`anhaenge`). Eine kopierte Linie nimmt ihre Lasten mit, jede mit
- * einer neuen Kennung (`kopiert`); bis 2026-12-10 behielten sie die alte,
- * und zwei Lasten hiessen gleich.
+ * Die Kennung einer neuen Last: über jeder, die das System je vergeben hat
+ * -- eine Kennung kommt nie wieder, wie bei Knoten und Linien und wie im
+ * Kern (`neue_kennung`). Stab- und Knotenlasten zählen zusammen, mit der
+ * Vorsilbe der Lasten an Knoten. Bis 2026-11-21 nahm sie die grösste
+ * vorhandene plus eins: nach dem Löschen von P5 hiess die nächste wieder P5.
  */
-export const ELEMENTE = [
-  {
-    liste: 'linien', form: 'linie', vorsilbe: 'L', rang: 0,
-    kopiert: (z, linie) => { for (const last of linie.lasten) last.kennung = naechsteLast(z); },
-  },
-  { liste: 'lager', form: 'punkt', vorsilbe: 'A', rang: 1 },
-  { liste: 'knotenlasten', form: 'punkt', vorsilbe: 'P', rang: 2 },
-];
+export function naechsteLast(art, z) {
+  return neueKennung(z, teilart(art, 'knotenlasten').vorsilbe, alleLasten(z));
+}
+
+/**
+ * Die Elemente eines Systems im Zeichenfenster (cad_modell.js): was die
+ * Tafel des Kerns zeichnet (`teilarten`) -- Linien, Lager und Lasten an
+ * Knoten. Gewählt werden Linien und Knoten: ein Lager gehört seinem Knoten
+ * (`waehlbar` in bs_zeichnung.js). Eine Knotenlast wählt man an ihrem
+ * Pfeil, wie jede Last (`anhaenge`). Eine kopierte Linie nimmt ihre Lasten
+ * mit, jede mit einer neuen Kennung (`kopiert`); bis 2026-12-10 behielten
+ * sie die alte, und zwei Lasten hiessen gleich.
+ */
+export function elemente(art) {
+  const kopiert = (z, linie) => { for (const last of linie.lasten) last.kennung = naechsteLast(art, z); };
+  return teilarten(art).map((t) => (t.liste === 'linien' ? { ...t, kopiert } : t));
+}
 
 /** Die Last zu einer Kennung -- `{last, linie}` oder `{last, knoten}` -- oder null. */
 export function lastVon(z, kennung) {

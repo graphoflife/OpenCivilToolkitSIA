@@ -1015,6 +1015,25 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Erdbeben (8 Geschosse, V und M je Richtung), die Verläufe eines
     Mikropfahls mit Querlast samt Grenzen, die Diagramme des Rahmens und
     die drei Schnitte von «Kolloquium 4 nach FEM».
+- **5.7 Die Vorsilben des Balkensystems stehen im Kern** (2026-12-11).
+  - Als einzige gezeichnete App schrieb das Balkensystem seine Vorsilben
+    L, A, P, M und Q selbst, im Kern an 13 Stellen, in der Seite an neun.
+    Jetzt hat es eine Tafel der Teile wie Decke oder Mauerwerk
+    (`stabteile`, `TEILE`): Linien, Lager, Lasten an Knoten, Materialien,
+    Querschnitte, je mit Vorsilbe und Namen. Eine Last auf einer Linie
+    zählt mit denen an Knoten (`teile_der`).
+  - Daraus folgen im Kern die neuen Kennungen und die Meldung über
+    doppelte, in der Seite die Elemente des Zeichenfensters, die neuen
+    Kennungen und die Namen: «Stab L1» bleibt die einzige Ausnahme von
+    `teilname`. Der Test der Tafeln prüft beide Balkensysteme mit.
+  - Weg fielen die eigene Liste `ELEMENTE` mit ihrem Rang, den keiner
+    las (ein Rahmen wählt Knoten, nie Ecken), und der Filter auf «L» beim
+    Teilen: das bietet das Fenster nur an, wenn allein Linien gewählt sind.
+    `teilarten` zog nach `cad_modell.js`, damit `bs_teile.js` ohne
+    Fenster lädt.
+  - Für den Benutzer ändert sich nichts. Im Browser geprüft: Namen im
+    Titel, Teilen, ein Lager neu, «+» bei Material und Querschnitt, eine
+    gezeichnete Linie und eine Last mit dem Werkzeug.
 - **5.7 Lasten und Lager des Balkensystems aus dem Katalog** (2026-12-11).
   - Welches Zeichen eine Last bekommt, nahm die Seite auf einem Stab nach
     ihrem Namen («linienlast», «einzellast», «moment», sonst ein Band von

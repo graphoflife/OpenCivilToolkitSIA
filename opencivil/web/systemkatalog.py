@@ -113,6 +113,9 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
     return {
         "achsen": list(eintrag.ACHSEN),
         "laufrichtungen": [list(r) for r in eintrag.LAUFRICHTUNGEN],
+        # Die Teile mit Kennung: Vorsilbe, Namen und Form (``TEILE``); eine
+        # Last auf einer Linie hat die der Lasten an Knoten.
+        "teile": [art.als_dict() for art in eintrag.TEILE],
         # Unter welchem Namen die Vorlagen und Feldangaben der Teile stehen.
         "klassen": {rolle: katalogname(getattr(eintrag, rolle.upper()))
                     for rolle in ("knoten", "linie", "lager", "stablast", "knotenlast",

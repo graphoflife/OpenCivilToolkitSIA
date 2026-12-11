@@ -1,5 +1,5 @@
 ---
-erzeugt: f5cef5bdc896
+erzeugt: 6035ffcc90e6
 art: modul
 tags: [modul]
 ---
@@ -12,8 +12,10 @@ tags: [modul]
 Was das 2D- und das 3D-Balkensystem gleich tun ([[opencivil.projekt.staebe#MitStaeben|MitStaeben]]):
 Knoten an gleichen Koordinaten zusammenfuehren; Linien, Lager, Materialien,
 Querschnitte, Lasten und Diagramme ohne Oberflaeche anlegen; eine Linie
-finden, messen, teilen und umkehren. Welche Klassen die Teile haben und wie
-die Achsen heissen, sagt die Beschreibung, die ihn nimmt
+finden, messen, teilen und umkehren. Die Vorsilben und Namen der Teile
+stehen in einer Tafel wie bei den Bauteilen in der Ebene ([[opencivil.projekt.staebe#stabteile|stabteile]]).
+Welche Klassen die Teile haben und wie die Achsen heissen, sagt die
+Beschreibung, die ihn nimmt
 ([[opencivil.projekt.balkensystem#BalkensystemEintrag|BalkensystemEintrag]],
 [[opencivil.projekt.balkensystem3d#Balkensystem3dEintrag|Balkensystem3dEintrag]]). Bis
 2026-11-15 stand er im 2D-Balkensystem allein.
@@ -252,6 +254,19 @@ alles geht. Ein Mass, das die Vorlage nicht kennt, ist ein
 Tippfehler: bis 2026-10-16 stand `B=500` still da, und gerechnet
 wurde mit b = 300.
 
+### stabteile
+
+```python
+def stabteile(linie: type, lager: type, knotenlast: type, material: type, querschnitt: type) -> Tuple[Teilart, ...]
+```
+
+Die Teile eines Stabwerks mit Kennung ([[opencivil.projekt.staebe#MitStaeben|MitStaeben.TEILE]]), aus den
+Klassen seiner Art – eben und im Raum mit denselben Vorsilben und Namen.
+Im Zeichenfenster sind es Linien, Lager und Lasten an Knoten; eine Last
+auf einer Linie zaehlt mit diesen und hat ihre Vorsilbe
+([[opencivil.projekt.staebe#MitStaeben.teile_der|MitStaeben.teile_der]]). Bis 2026-12-11 schrieben Kern und Seite
+die Vorsilben je selbst, an 13 und an 9 Stellen.
+
 ### MitStaeben
 
 ```python
@@ -271,6 +286,7 @@ und die Arten der Lager stehen in ihr als Klassenattribute.
 - `LINIENLAGER: Tuple[str, ...]` – Die Richtungen eines Linienlagers – Felder der Linie wie des Stabs im Rechenkern.
 - `NEUE_DIAGRAMME: Tuple[str, ...]` – Was ein frisches System von der GZT zeigt – dazu die Verschiebung der GZG.
 - `LAUFRICHTUNGEN: Tuple[Tuple[float, ...], ...]` – Wohin eine neue Linie laeuft, wie herum sie auch gezeichnet ist: in die erste dieser Richtungen, auf der sie nicht senkrecht steht. Keine: wie gezeichnet. Die Oberflaeche legt danach Anfang und Ende.
+- `TEILE: Tuple[Teilart, ...]` – Die Arten seiner Teile mit Kennung, gebaut aus den Klassen unten ([[opencivil.projekt.staebe#stabteile|stabteile]]).
 - `KNOTEN: type`
 - `LINIE: type`
 - `LAGER: type`
@@ -348,6 +364,31 @@ Wo ein Punkt auf einer Linie liegt, in m ab ihrem Anfang – auf die Linie gelot
 ```python
 def netz(self) -> Netz
 ```
+
+#### MitStaeben.teilart
+
+```python
+def teilart(self, liste: str) -> Teilart
+```
+
+Die Art der Teile der Liste `liste`.
+
+#### MitStaeben.teile_der
+
+```python
+def teile_der(self, art: Teilart) -> List[Any]
+```
+
+Die Teile einer Art – bei den Lasten auch die auf den Linien: sie
+zaehlen mit denen an Knoten und tragen dieselbe Vorsilbe.
+
+#### MitStaeben._neue_kennung
+
+```python
+def _neue_kennung(self, liste: str) -> str
+```
+
+Die Kennung eines neuen Teils der Liste `liste` – eine Last: `knotenlasten`.
 
 #### MitStaeben._gelesen
 

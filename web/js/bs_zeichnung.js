@@ -59,18 +59,18 @@ import {
 } from './bs_eigenschaften.js';
 import { nachBild, zahlText } from './cad_ansicht.js';
 import {
-  cadApp, cadBereichMitListe, frischeAntwort, meldungenJe, mitTitel, umrissVon,
+  cadApp, cadBereichMitListe, frischeAntwort, meldungenJe, mitTitel, teilname, umrissVon,
 } from './cad_app.js';
 import { NAEHE } from './cad_eingabe.js';
 import {
-  abstand, aufStrecke, innen, knotenname, minus, skalar,
+  abstand, aufStrecke, innen, minus, skalar,
 } from './cad_modell.js';
 import {
   GROESSE, faserSymbol, gelenkSymbol, imBild, kraft, kraftband, lagerSymbol, linienlagerSymbol,
   moment, momentband, raumlagerSymbol, unbestimmtSymbol,
 } from './bs_symbole.js';
 import {
-  ELEMENTE, knotenlastart, lagertext, lastart, lastrichtung, lastVon, naechsteLast, raeumlich, systemart,
+  elemente, knotenlastart, lagertext, lastart, lastrichtung, lastVon, naechsteLast, raeumlich, systemart,
   systemkatalog, systemliste,
 } from './bs_teile.js';
 import { el, melden, svgEl, wegDurch } from './dom.js';
@@ -155,7 +155,7 @@ function adapter(kennung) {
     bs,
     einstellung: EINSTELLUNG,
     achsen,
-    arten: ELEMENTE,
+    arten: elemente(art),
     leisteZusatz: () => {
       bs.lastfallHuelle = el('span.bs-lastfallwahl');
       return bs.lastfallHuelle;
@@ -183,25 +183,23 @@ function adapter(kennung) {
     },
     eigenschaften,
     neuEigenschaften,
-    teilen: (a, kennungen) => kernBearbeiten(a, kennungen
-      .filter((k) => k.startsWith('L'))
-      .map((linie) => ({ aktion: 'teilen', linie, anteil: 0.5 })), kennungen),
+    // Teilen bietet das Fenster nur an, wenn allein Linien gewählt sind.
+    teilen: (a, kennungen) => kernBearbeiten(
+      a, kennungen.map((linie) => ({ aktion: 'teilen', linie, anteil: 0.5 })), kennungen),
     umkehren: (a, kennungen, auswahlDanach = kennungen) => kernBearbeiten(
       a, [{ aktion: 'umkehren', linien: kennungen }], auswahlDanach),
     linieTeilen: (a, linie, p) => kernBearbeiten(a, [{ aktion: 'teilen', linie, punkt: p }], [linie]),
   };
 }
 
-/** Wie ein Element heisst: nach seiner Kennung, mit der Art davor. */
-export function elementname(a, kennung) {
-  if (!kennung) return '';
-  if (knotenname(kennung)) return knotenname(kennung);
-  if (/^L\d+$/.test(kennung)) {
-    const l = eintragVon(a.bs.kennung)?.linien.find((x) => x.kennung === kennung);
-    return `${l?.querschnitt ? 'Stab' : 'Linie'} ${kennung}`;
-  }
-  if (/^P\d+$/.test(kennung)) return `Last ${kennung}`;
-  return kennung;
+/**
+ * Wie ein Element heisst: wie jedes Teil einer Zeichnung (`teilname`), eine
+ * Linie mit Querschnitt aber «Stab». Bis 2026-12-11 erkannte es die Art an
+ * Vorsilben, die hier noch einmal standen.
+ */
+function elementname(a, kennung) {
+  const linie = eintragVon(a.bs.kennung)?.linien.find((l) => l.kennung === kennung);
+  return linie?.querschnitt ? `Stab ${kennung}` : teilname(a, kennung);
 }
 
 function neuText(a, werkzeug) {
@@ -218,7 +216,7 @@ function neuText(a, werkzeug) {
  * läuft, wie sie gezeichnet ist.
  */
 function linieAnlegen(a, z, von, bis) {
-  const kennung = a.modell.naechsteKennung(z, 'L');
+  const kennung = a.modell.naechsteKennung(z, a.modell.artVon.get('linien').vorsilbe);
   const querschnitt = vorgabeQuerschnitt(a, z);
   const lagen = a.modell.lagen(z);
   const d = minus(lagen.get(bis), lagen.get(von));
@@ -263,7 +261,7 @@ function lastAnlegen(a, z, erg) {
       return p && abstand(p, geklickt) <= NAEHE;
     })?.kennung;
     if (knoten) {
-      const kennung = naechsteLast(z);
+      const kennung = naechsteLast(a.bs.art, z);
       z.knotenlasten.push({
         ...ausVorlage(a.bs.klassen.knotenlast), kennung, knoten, lastfall: lf,
         art: systemkatalog(a.bs.art, 'knotenlastarten').find((x) => x.auf_stab === v.art).wert,
@@ -288,7 +286,7 @@ function lastAnlegen(a, z, erg) {
         : 'Auf eine Linie oder einen Knoten klicken.');
     return null;
   }
-  const kennung = naechsteLast(z);
+  const kennung = naechsteLast(a.bs.art, z);
   beste.l.lasten.push({
     ...ausVorlage(a.bs.klassen.stablast), kennung, lastfall: lf, art: v.art, richtung: v.richtung,
     wert_a: v.wert_a, wert_b: art.verteilt ? v.wert_b : null,

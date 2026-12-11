@@ -1,5 +1,5 @@
 ---
-erzeugt: 2f3b1fdda661
+erzeugt: 9ad2d86e9eff
 art: modul
 tags: [modul]
 ---
@@ -388,6 +388,7 @@ stimmt – auch zwei Faelle gleichen Namens –, steht in seinen Meldungen
 - `MATERIAL = StabmaterialEintrag`
 - `QUERSCHNITT = StabquerschnittEintrag`
 - `DIAGRAMM = StatikdiagrammEintrag`
+- `TEILE = stabteile(LINIE, LAGER, KNOTENLAST, MATERIAL, QUERSCHNITT)`
 
 #### BalkensystemEintrag._kehrt_um
 

@@ -180,7 +180,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         (2026-12-11)
   - [x] Woher ein Querschnitt kommt (`querschnittsarten[].bezug`, 2026-12-11)
   - [x] Lastregeln, Halt und Schrittweiten aus dem Katalog (2026-12-11)
-  - [ ] Vorsilben
+  - [x] Vorsilben aus der Tafel der Teile im Kern (2026-12-11)
   - [ ] eben oder räumlich
 - [ ] 5.8 Bildgeometrie einmal (`achsen.js`)
 - [ ] 5.9 Hilfetexte und Namensregeln einmal
@@ -2088,7 +2088,8 @@ der grosse.
       Katalog schickt `halt`, und niemand liest es), die Vorgabe einer neuen
       Last (`vorgabenNeu`), die Vorsilben L, A und P, das Vorzeichenbild im
       Raum mit den Zahlen der Startansicht (`bs_texte.js` gegen `ANSICHTEN`
-      in `cad_raum.js`).
+      in `cad_raum.js`). Erledigt am 2026-12-11 mit 5.7: `HALT`, die
+      Vorgabe der Last und die Vorsilben. Offen: das Vorzeichenbild.
 - [ ] **4a. Die Pfahlart als Weiche:** rund 30 Abfragen im Kern, einige im
       JS; `Masse` hat Nullen als Vorgabe, «je Pfahlart ein Teil davon», und
       `innen.querschnitt` erkennt den Bohrpfahl an der Zahl der Werkstoffe.

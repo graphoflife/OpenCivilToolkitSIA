@@ -59,9 +59,10 @@ import {
 import { zahlText } from './cad_ansicht.js';
 import {
   auswahlEigenschaften, auswahltitel, cadApp, cadBereichMitListe, jaNein, listeDes, meldungenJe, meldungszeilen,
-  teilAnlegen, teilarten, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
+  teilAnlegen, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { rechteckBefehl } from './cad_befehle.js';
+import { teilarten } from './cad_modell.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { boeschung } from './bo_bild.js';
 import { el } from './dom.js';

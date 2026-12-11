@@ -24,11 +24,12 @@
 
 import { wahlSchalter } from './bausteine.js';
 import {
-  auswahlEigenschaften, auswahltitel, cadApp, teilarten, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar,
+  auswahlEigenschaften, auswahltitel, cadApp, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar,
   zugleich,
 } from './cad_app.js';
 import { nachBild, nachWelt } from './cad_ansicht.js';
 import { cadBereich } from './cad_fenster.js';
+import { teilarten } from './cad_modell.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
 import {

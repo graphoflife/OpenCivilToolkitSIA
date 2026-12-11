@@ -21,6 +21,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from opencivil.web.katalogdaten import katalog
+
 WURZEL = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
 
@@ -44,9 +46,14 @@ erg.verschoben = z.knoten.map((k) => modell.lage(k));
 const kopien = modell.kopieren(z, new Set(['S1']), [0, 5, 0], 2);
 erg.kopiert = [kopien.length, z.staebe.map((s) => [modell.lage(z.knoten.find((k) => k.kennung === s.von)),
   modell.lage(z.knoten.find((k) => k.kennung === s.bis))])];
-// Ein Balkensystem: eine kopierte Linie nimmt ihre Lasten mit, je mit neuer Kennung.
+// Ein Balkensystem: eine kopierte Linie nimmt ihre Lasten mit, je mit neuer
+// Kennung. Seine Teile nennt die Tafel des Kerns, über den Katalog.
+const zs = await import('./zustand.js');
+const probe = { name: 'Probe', materialien: [] };
+zs.ablageEinrichten(() => {});
+zs.projektSetzen(probe, { katalog: __KATALOG__, mappe: { projekte: [probe] } });
 const bst = await import('./bs_teile.js');
-const bsModell = m.cadModell({ arten: bst.ELEMENTE, achsen: ['x', 'z'] });
+const bsModell = m.cadModell({ arten: bst.elemente('balkensystem'), achsen: ['x', 'z'] });
 const rahmen = {
   knoten: [{ kennung: 'K1', x: 0, z: 0 }, { kennung: 'K2', x: 4, z: 0 }],
   linien: [{ kennung: 'L1', von: 'K1', bis: 'K2', lasten: [{ kennung: 'P1' }, { kennung: 'P2' }] }],
@@ -142,7 +149,8 @@ class TestZeichenfensterMitAchsen(unittest.TestCase):
             for datei in (WURZEL / "web" / "js").glob("*.js"):
                 shutil.copy(datei, ort / datei.name)
             (ort / "package.json").write_text('{"type": "module"}')
-            (ort / "probe.js").write_text(PROGRAMM)
+            teile = {"balkensystem": {"teile": katalog()["balkensystem"]["teile"]}}
+            (ort / "probe.js").write_text(PROGRAMM.replace("__KATALOG__", json.dumps(teile)))
             lauf = subprocess.run([NODE, str(ort / "probe.js")], capture_output=True, text=True,
                                   timeout=60, cwd=ort)
         if lauf.returncode:

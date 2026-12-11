@@ -32,8 +32,9 @@
 import { wahlSchalter } from './bausteine.js';
 import {
   amKnoten, cadApp, cadBereichMitListe, frischeAntwort, listeDes, listeZeichnen, meldungenJe, teilAnlegen,
-  teilarten, teilname, umrissVon, vorgabenVon,
+  teilname, umrissVon, vorgabenVon,
 } from './cad_app.js';
+import { teilarten } from './cad_modell.js';
 import {
   LASTLISTEN, deckenmeldungen, eigenschaften, neuEigenschaften, vorgabeBeton,
 } from './dk_eigenschaften.js';

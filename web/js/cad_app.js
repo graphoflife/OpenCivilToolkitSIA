@@ -21,7 +21,8 @@
  *                           Felder für mehrere zugleich («Var»), die Lage
  *                           der Punkte, die Länge einer Linie und die
  *                           Meldungen zu den gewählten
- *   die Teile               ihre Arten aus der Tafel des Kerns (`teilarten`),
+ *   die Teile               ihre Arten aus der Tafel des Kerns (`teilarten`
+ *                           in cad_modell.js, ohne Fenster zu laden),
  *                           ihre Vorlagen (`vorgabenVon`), ein neues nach der
  *                           Liste seines Werkzeugs (`teilAnlegen`, `amKnoten`)
  *                           und wie mehrere heissen (`auswahltitel`) -- bis
@@ -103,17 +104,6 @@ export function cadApp(praefix, teile, einrichten = () => {}) {
 // ===========================================================================
 // Die Teile einer Zeichnung
 // ===========================================================================
-
-/**
- * Die Arten der Teile, die man in einer App zeichnet, aus ihrer Tafel im
- * Kern (`TEILE`, opencivil/projekt/netz.py, über den Katalog): Liste,
- * Vorsilbe, Name einzeln und mehrere, Form und Vorlage -- in der Folge, in
- * der ein Klick trifft. Was man nicht zeichnet, hat keine Form und fehlt
- * hier: die Querlast einer Wand.
- */
-export function teilarten(app) {
-  return katalog(app, 'teile').filter((art) => art.form);
-}
 
 /** Was die Werkzeuge als Nächstes anlegen, je Liste: die Vorlage des Kerns -- im Fenster zu ändern. */
 export function vorgabenVon(arten) {

@@ -4,7 +4,9 @@ Bauteile mit Zeichnung: jede Liste, die Teile mit Kennung haelt, steht darin
 -- mit der Klasse, die die Liste haelt, mit Feldern fuer ihre Form und einer
 eigenen Vorsilbe --, und die Seite liest sie ueber den Katalog. Bis
 2026-12-11 stand das je App in bis zu sieben Listen; wer eine vergass, merkte
-es meist nicht. Dazu, dass die Zeichnung ueberall gleich gelesen wird
+es meist nicht. Die Balkensysteme haben ihre Tafel seit demselben Tag; ihre
+Vorsilben standen bis dahin in Kern und Seite je selbst. Dazu, dass die
+Zeichnung ueberall gleich gelesen wird
 (:func:`~opencivil.projekt.aufbau.zeichnung.verortet`).
 """
 
@@ -12,6 +14,8 @@ import dataclasses
 import unittest
 
 from opencivil.projekt import boeschung, decke, durchstanzen, fachwerkmodell, mauerwerk
+from opencivil.projekt.balkensystem import BalkensystemEintrag
+from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.aufbau.zeichnung import verortet
 from opencivil.projekt.felder import art_von, typen_der_felder
 from opencivil.projekt.feldkatalog import katalogname
@@ -24,6 +28,8 @@ TAFELN = (
     (fachwerkmodell.FachwerkmodellEintrag, fachwerkmodell.TEILE, ("fachwerkmodell",)),
     (boeschung.BoeschungEintrag, boeschung.TEILE, ("boeschung",)),
     (durchstanzen.DurchstanzEintrag, durchstanzen.TEILE, ("durchstanzen",)),
+    (BalkensystemEintrag, BalkensystemEintrag.TEILE, ("balkensystem",)),
+    (Balkensystem3dEintrag, Balkensystem3dEintrag.TEILE, ("balkensystem3d",)),
 )
 
 #: Listen mit Kennungen, die keine Teile der Zeichnung sind.

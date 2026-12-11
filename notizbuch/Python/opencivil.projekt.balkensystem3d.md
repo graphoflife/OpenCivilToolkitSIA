@@ -1,5 +1,5 @@
 ---
-erzeugt: 8397ebacd696
+erzeugt: 7e486fc54b67
 art: modul
 tags: [modul]
 ---
@@ -207,6 +207,7 @@ Lastfaelle, Kombinationen – was nicht stimmt, steht wie beim
 - `MATERIAL = RaummaterialEintrag`
 - `QUERSCHNITT = RaumquerschnittEintrag`
 - `DIAGRAMM = RaumdiagrammEintrag`
+- `TEILE = stabteile(LINIE, LAGER, KNOTENLAST, MATERIAL, QUERSCHNITT)`
 - `kennung: str`
 - `name: str`
 - `knoten: List[RaumknotenEintrag] = field(default_factory=list)`

@@ -26,7 +26,7 @@ import {
 } from './bs_teile.js';
 import { texte } from './bs_texte.js';
 import {
-  auswahlEigenschaften, frischeAntwort, jaNein, laengenzeile, lagefelder, meldungszeilen, vorgabe,
+  auswahlEigenschaften, auswahltitel, frischeAntwort, jaNein, laengenzeile, lagefelder, meldungszeilen, vorgabe,
   zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
@@ -246,7 +246,8 @@ function lagerSetzen(a, z, knoten, wahl) {
   if (wahl === 'kein') return;
   let lager = z.lager.find((l) => l.knoten === knoten);
   if (!lager) {
-    lager = { ...ausVorlage(a.bs.klassen.lager), kennung: a.modell.naechsteKennung(z, 'A'), knoten };
+    const kennung = a.modell.naechsteKennung(z, a.modell.artVon.get('lager').vorsilbe);
+    lager = { ...ausVorlage(a.bs.klassen.lager), kennung, knoten };
     z.lager.push(lager);
   }
   const vorwahl = systemkatalog(a.bs.art, 'lagerarten').find((x) => x.wert === wahl);
@@ -426,7 +427,7 @@ function linienEigenschaften(a, z, linien) {
   if (gewaehlt.length === 1) inhalt.push(laengenzeile(a, z, gewaehlt[0]));
   inhalt.push(...meldungszeilen(a, linien));
   return {
-    titel: gewaehlt.length === 1 ? a.adapter.name(a, gewaehlt[0].kennung) : `${gewaehlt.length} Linien`,
+    titel: auswahltitel(a, linien, 'linien'),
     inhalt: inhalt.filter(Boolean),
   };
 }
