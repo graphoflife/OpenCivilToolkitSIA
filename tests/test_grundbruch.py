@@ -530,10 +530,11 @@ class TestEinheitenAmFeld(unittest.TestCase):
         felder = katalog()["felder"]
         self.assertEqual(felder["grundbruch"]["c_k"], {
             "einheit": "kPa", "ab": 0.0,
-            "heisst": "Kohäsion c", "verlangt": "kann nicht negativ sein"})
+            "heisst": "Kohäsion c'_k", "zeichen": "c'_k", "verlangt": "kann nicht negativ sein"})
         self.assertEqual(felder["grundbruch"]["phi_k"], {
             "einheit": "°", "klebt": True, "ab": 0.0, "unter": 90.0,
-            "heisst": "φ_k", "verlangt": "muss mindestens null und kleiner als 90° sein"})
+            "heisst": "Reibungswinkel φ'_k", "zeichen": "φ'_k",
+            "verlangt": "muss mindestens null und kleiner als 90° sein"})
         self.assertEqual(felder["grundbruch"]["gamma_phi"], {
             "ueber": 0.0, "heisst": "Partialfaktor γ_φ", "verlangt": "muss grösser als null sein"})
         self.assertEqual(felder["grundbruchkombination"]["N_Ed"], {
@@ -639,13 +640,13 @@ class TestEintrag(unittest.TestCase):
             "kürzere Seite": {"b": 2.0, "L": 1.0},
             "Raumlast des Bodens γ = 10 kN/m³ muss grösser sein als die des Wassers «Wasser»":
                 {"gamma": 10.0},
-            "φ_k": {"phi_k": 90.0},
+            "Reibungswinkel φ'_k": {"phi_k": 90.0},
             "α": {"alpha": -1.0},
             "β": {"beta": 95.0},
-            "drainiert braucht φ_k über null; ohne Reibung undrainiert rechnen": {"phi_k": 0.0},
+            "drainiert braucht φ'_k über null; ohne Reibung undrainiert rechnen": {"phi_k": 0.0},
             "undrainiert braucht s_u,k über null": {"verhalten": "undrainiert", "s_u": 0.0},
             "Tiefe t": {"t": -0.5},
-            "δ_k/φ_k": {"delta_faktor": 0.0},
+            "δ_k/φ'_k": {"delta_faktor": 0.0},
         }
         for wort, felder in faelle.items():
             p = probe()
@@ -663,9 +664,9 @@ class TestEintrag(unittest.TestCase):
     def test_ein_bereich_nennt_seine_einheit(self):
         """Der Bereich steht am Feld, mit der Einheit, in der das Feld zählt."""
         for felder, text in (
-                ({"phi_k": 95.0}, "φ_k muss mindestens null und kleiner als 90° sein, "
-                                  "angegeben ist 95°."),
-                ({"c_k": -5.0}, "Kohäsion c kann nicht negativ sein, angegeben ist -5 kPa."),
+                ({"phi_k": 95.0}, "Reibungswinkel φ'_k muss mindestens null und kleiner als 90° "
+                                  "sein, angegeben ist 95°."),
+                ({"c_k": -5.0}, "Kohäsion c'_k kann nicht negativ sein, angegeben ist -5 kPa."),
                 ({"t": -0.5}, "Tiefe t kann nicht negativ sein, angegeben ist -0.5 m.")):
             p = probe()
             p.grundbruch("F", **felder).kombination("K", N_Ed=100.0)

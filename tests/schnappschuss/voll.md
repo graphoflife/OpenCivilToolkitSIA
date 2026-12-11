@@ -34434,7 +34434,7 @@ $$
 **Reibungswinkel, charakteristisch**
 
 $$
-\varphi_k = 33{}^{\circ}
+\varphi'_k = 33{}^{\circ}
 $$
 
 **Partialfaktor des Reibungswinkels** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
@@ -34446,13 +34446,13 @@ $$
 **Reibungswinkel, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
 
 $$
-\varphi_{eff} = \arctan\left(\frac{\tan \varphi_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 33{}^{\circ}}{1.2}\right) = 28.42{}^{\circ}
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 33{}^{\circ}}{1.2}\right) = 28.42{}^{\circ}
 $$
 
 **Kohäsion, charakteristisch**
 
 $$
-c_k = 6\,\mathrm{kPa}
+c'_k = 6\,\mathrm{kPa}
 $$
 
 **Partialfaktor der Kohäsion** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
@@ -34464,7 +34464,7 @@ $$
 **Kohäsion, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
 
 $$
-c_{eff} = \frac{c_k}{\gamma_c} = \frac{6\,\mathrm{kPa}}{1.5} = 4\,\mathrm{kPa}
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{6\,\mathrm{kPa}}{1.5} = 4\,\mathrm{kPa}
 $$
 
 **Raumlast des Bodens, ohne Partialfaktor** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
@@ -34821,7 +34821,7 @@ $$
 \alpha_{eff,GB,\text{Steil}} = \frac{N_{Rd}}{N_{Ed}} = \frac{0\,\mathrm{kN}}{150\,\mathrm{kN}} = 0.00 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
-**Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k** *(SIA 267:2013, 8.4.1.1)*
+**Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k** *(SIA 267:2013, 8.4.1.1)*
 
 $$
 k_{\delta} = 0.67
@@ -34832,7 +34832,7 @@ $$
 **Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
-\delta_k = \min\left[k_{\delta} \cdot \varphi_k;\ 35^\circ\right] = \min\left[0.67 \cdot 33{}^{\circ};\ 35^\circ\right] = 22.11{}^{\circ}
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[0.67 \cdot 33{}^{\circ};\ 35^\circ\right] = 22.11{}^{\circ}
 $$
 
 **Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
@@ -34888,7 +34888,7 @@ $$
 **Reibungswinkel, charakteristisch**
 
 $$
-\varphi_k = 30{}^{\circ}
+\varphi'_k = 30{}^{\circ}
 $$
 
 **Partialfaktor des Reibungswinkels** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
@@ -34900,13 +34900,13 @@ $$
 **Reibungswinkel, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
 
 $$
-\varphi_{eff} = \arctan\left(\frac{\tan \varphi_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 30{}^{\circ}}{1.2}\right) = 25.69{}^{\circ}
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 30{}^{\circ}}{1.2}\right) = 25.69{}^{\circ}
 $$
 
 **Kohäsion, charakteristisch**
 
 $$
-c_k = 0\,\mathrm{kPa}
+c'_k = 0\,\mathrm{kPa}
 $$
 
 **Partialfaktor der Kohäsion** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
@@ -34918,7 +34918,7 @@ $$
 **Kohäsion, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
 
 $$
-c_{eff} = \frac{c_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
 $$
 
 **Raumlast des Bodens, ohne Partialfaktor** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
@@ -35199,7 +35199,7 @@ $$
 \alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{519\,\mathrm{kN}}{1200\,\mathrm{kN}} = 0.43 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
-**Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k** *(SIA 267:2013, 8.4.1.1)*
+**Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k** *(SIA 267:2013, 8.4.1.1)*
 
 $$
 k_{\delta} = 1
@@ -35210,7 +35210,7 @@ $$
 **Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
-\delta_k = \min\left[k_{\delta} \cdot \varphi_k;\ 35^\circ\right] = \min\left[1 \cdot 30{}^{\circ};\ 35^\circ\right] = 30{}^{\circ}
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 30{}^{\circ};\ 35^\circ\right] = 30{}^{\circ}
 $$
 
 **Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
@@ -35244,7 +35244,7 @@ $$
 **Reibungswinkel, charakteristisch**
 
 $$
-\varphi_k = 28{}^{\circ}
+\varphi'_k = 28{}^{\circ}
 $$
 
 **Partialfaktor des Reibungswinkels** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
@@ -35256,13 +35256,13 @@ $$
 **Reibungswinkel, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
 
 $$
-\varphi_{eff} = \arctan\left(\frac{\tan \varphi_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 28{}^{\circ}}{1.2}\right) = 23.9{}^{\circ}
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 28{}^{\circ}}{1.2}\right) = 23.9{}^{\circ}
 $$
 
 **Kohäsion, charakteristisch**
 
 $$
-c_k = 3\,\mathrm{kPa}
+c'_k = 3\,\mathrm{kPa}
 $$
 
 **Partialfaktor der Kohäsion** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
@@ -35274,7 +35274,7 @@ $$
 **Kohäsion, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
 
 $$
-c_{eff} = \frac{c_k}{\gamma_c} = \frac{3\,\mathrm{kPa}}{1.5} = 2\,\mathrm{kPa}
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{3\,\mathrm{kPa}}{1.5} = 2\,\mathrm{kPa}
 $$
 
 **Raumlast des Bodens, ohne Partialfaktor** *(SIA 267:2013, 5.3.2.2, Tabelle 1)*
@@ -35555,7 +35555,7 @@ $$
 \alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{15037.6\,\mathrm{kN}}{2000\,\mathrm{kN}} = 7.52 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
-**Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k** *(SIA 267:2013, 8.4.1.1)*
+**Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k** *(SIA 267:2013, 8.4.1.1)*
 
 $$
 k_{\delta} = 1
@@ -35566,7 +35566,7 @@ $$
 **Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
-\delta_k = \min\left[k_{\delta} \cdot \varphi_k;\ 35^\circ\right] = \min\left[1 \cdot 28{}^{\circ};\ 35^\circ\right] = 28{}^{\circ}
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 28{}^{\circ};\ 35^\circ\right] = 28{}^{\circ}
 $$
 
 **Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
@@ -44724,13 +44724,13 @@ $$
 **Reibungswinkel, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
 
 $$
-\varphi_{eff} = \arctan\left(\frac{\tan \varphi_k}{\gamma_{\varphi}}\right)
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right)
 $$
 
 **Kohäsion, Bemessungswert** *(SIA 267:2013, 5.3.2.1, (5))*
 
 $$
-c_{eff} = \frac{c_k}{\gamma_c}
+c_{eff} = \frac{c'_k}{\gamma_c}
 $$
 
 **Raumlast des Grundwassers, «Wasser»**
@@ -44982,7 +44982,7 @@ Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch Reibung zw
 **Sohlreibungswinkel, charakteristisch** *(SIA 267:2013, 8.4.1.1, (27), (28))*
 
 $$
-\delta_k = \min\left[k_{\delta} \cdot \varphi_k;\ 35^\circ\right]
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right]
 $$
 
 **Sohlreibungswinkel, Bemessungswert** *(SIA 267:2013, 8.5.2.2)*
@@ -48162,8 +48162,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Breite des Fundaments | $b$ | $1.6$ | m | Vorgabe |
 | Neigung des Geländes | $\beta$ | $15$ | ° | Vorgabe |
 | Kohäsion, Bemessungswert | $c_{eff}$ | $4$ | kPa | berechnet |
-| Kohäsion, charakteristisch | $c_k$ | $6$ | kPa | Vorgabe |
-| Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k | $k_{\delta}$ | $0.67$ |  | Vorgabe |
+| Kohäsion, charakteristisch | $c'_k$ | $6$ | kPa | Vorgabe |
+| Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k | $k_{\delta}$ | $0.67$ |  | Vorgabe |
 | Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | Vorgabe |
 | Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
 | Raumlast des Bodens unter Auftrieb | $\gamma'$ | $11$ | kN/m³ | berechnet |
@@ -48175,7 +48175,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Grundbruch – Normal | $\alpha_{eff,GB,\text{Normal}}$ | $1.81$ |  | berechnet |
 | Erfüllungsgrad Grundbruch – Steil | $\alpha_{eff,GB,\text{Steil}}$ | $0.00$ |  | berechnet |
 | Reibungswinkel, Bemessungswert | $\varphi_{eff}$ | $28.42$ | ° | berechnet |
-| Reibungswinkel, charakteristisch | $\varphi_k$ | $33$ | ° | Vorgabe |
+| Reibungswinkel, charakteristisch | $\varphi'_k$ | $33$ | ° | Vorgabe |
 | Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $10$ | kPa | Vorgabe |
 | Tiefe der Sohle unter Terrain | $t$ | $0.8$ | m | Vorgabe |
 | Tiefe des höchsten Grundwasserspiegels unter Terrain | $t_1$ | $2$ | m | Vorgabe |
@@ -48184,8 +48184,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Breite des Fundaments | $b$ | $1.5$ | m | Vorgabe |
 | Neigung des Geländes | $\beta$ | $0$ | ° | Vorgabe |
 | Kohäsion, Bemessungswert | $c_{eff}$ | $0$ | kPa | berechnet |
-| Kohäsion, charakteristisch | $c_k$ | $0$ | kPa | Vorgabe |
-| Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k | $k_{\delta}$ | $1$ |  | Vorgabe |
+| Kohäsion, charakteristisch | $c'_k$ | $0$ | kPa | Vorgabe |
+| Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Vorgabe |
 | Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | Vorgabe |
 | Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
 | Raumlast des Bodens unter Auftrieb | $\gamma'$ | $11$ | kN/m³ | berechnet |
@@ -48195,7 +48195,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $4.81$ |  | berechnet |
 | Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $0.43$ |  | berechnet |
 | Reibungswinkel, Bemessungswert | $\varphi_{eff}$ | $25.69$ | ° | berechnet |
-| Reibungswinkel, charakteristisch | $\varphi_k$ | $30$ | ° | Vorgabe |
+| Reibungswinkel, charakteristisch | $\varphi'_k$ | $30$ | ° | Vorgabe |
 | Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |
 | Tiefe der Sohle unter Terrain | $t$ | $1$ | m | Vorgabe |
 | Tiefe des höchsten Grundwasserspiegels unter Terrain | $t_1$ | $0.4$ | m | Vorgabe |
@@ -48204,8 +48204,8 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Breite des Fundaments | $b$ | $2$ | m | Vorgabe |
 | Neigung des Geländes | $\beta$ | $0$ | ° | Vorgabe |
 | Kohäsion, Bemessungswert | $c_{eff}$ | $2$ | kPa | berechnet |
-| Kohäsion, charakteristisch | $c_k$ | $3$ | kPa | Vorgabe |
-| Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k | $k_{\delta}$ | $1$ |  | Vorgabe |
+| Kohäsion, charakteristisch | $c'_k$ | $3$ | kPa | Vorgabe |
+| Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k | $k_{\delta}$ | $1$ |  | Vorgabe |
 | Raumlast des Bodens, ohne Partialfaktor | $\gamma$ | $21$ | kN/m³ | Vorgabe |
 | Widerstandsbeiwert des Grundbruchs und des Gleitens | $\gamma_R$ | $1.2$ |  | Vorgabe |
 | Raumlast des Bodens unter Auftrieb | $\gamma'$ | $11$ | kN/m³ | berechnet |
@@ -48215,7 +48215,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Erfüllungsgrad Gleiten – Tragsicherheit | $\alpha_{eff,GL,\text{Tragsicherheit}}$ | $9.23$ |  | berechnet |
 | Erfüllungsgrad Grundbruch – Tragsicherheit | $\alpha_{eff,GB,\text{Tragsicherheit}}$ | $7.52$ |  | berechnet |
 | Reibungswinkel, Bemessungswert | $\varphi_{eff}$ | $23.9$ | ° | berechnet |
-| Reibungswinkel, charakteristisch | $\varphi_k$ | $28$ | ° | Vorgabe |
+| Reibungswinkel, charakteristisch | $\varphi'_k$ | $28$ | ° | Vorgabe |
 | Dauernde Auflast neben dem Fundament | $q_{Ed}$ | $0$ | kPa | Vorgabe |
 | Tiefe der Sohle unter Terrain | $t$ | $1.5$ | m | Vorgabe |
 | Tiefe des höchsten Grundwasserspiegels unter Terrain | $t_1$ | $1.5$ | m | Vorgabe |

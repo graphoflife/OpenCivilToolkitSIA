@@ -22,7 +22,7 @@
 import { karte } from './bausteine.js';
 import { el, svgEl, wegDurch } from './dom.js';
 import {
-  BREITE, legende, linie, mass, pfeil, schraffur, text, textzeile, zahl,
+  BREITE, lagen, legende, linie, mass, pfeil, schraffur, text, textzeile, zahl,
 } from './gb_skizze.js';
 import { eintragVon, zustand } from './zustand.js';
 
@@ -38,16 +38,6 @@ const MINDESTHOEHE = 200;
 const DICKE = 26;
 /** Der Grundriss oben rechts, höchstens so gross, in px. */
 const GRUNDRISS = [118, 58];
-
-/** Wo die Schichten liegen, wie eingegeben: je Schicht Ober- und Unterkante ab der Sohle, in m. */
-function lagen(schichten) {
-  let oben = 0;
-  return schichten.map((schicht) => {
-    const lage = { schicht, z_o: oben, z_u: oben + Math.max(schicht.d, 0) };
-    oben = lage.z_u;
-    return lage;
-  });
-}
 
 /** Der Grundriss L × B mit dem Punkt und dem Schnitt durch ihn, oben rechts. */
 function grundriss(s, d) {

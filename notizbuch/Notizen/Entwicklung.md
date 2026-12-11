@@ -564,6 +564,34 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     der Satz «Zone Z2, Baugrundklasse C, Bauwerksklasse I.» davor ist weg.
   - `ersatzkraft.py` hat 873 statt 976 Zeilen.
   - Keine Zahl ändert sich.
+- **3.11 Der Boden an einer Stelle** (2026-12-11).
+  - Womit ein Boden trägt – das Verhalten und je nachdem φ'_k und c'_k
+    oder s_u,k –, erben die Schicht eines Pfahls, der Boden unter einem
+    Fundament und der einer Böschung von einer Stelle
+    (`Festigkeitswerte` in `projekt/boden.py`). Bis dahin standen die vier
+    Felder dreimal da, mit drei Beschriftungen: «φ'_k», «φ_k» und
+    «Reibungswinkel φ'_k», «c'_k» und «Kohäsion c». Jetzt heissen sie
+    überall «Reibungswinkel φ'_k», «Kohäsion c'_k» und «Scherfestigkeit
+    s_u,k». Gespeichert wird wie vorher; die Raumlasten bleiben je App.
+  - Welche Felder ein Verhalten liest, sagt `Verhalten.festigkeiten`:
+    die Böschung leitet ihre Werte daraus ab, Pfahl und Grundbruch wählen
+    damit ihre Vorgaben, und die Zeichnung des Pfahls holt es aus dem
+    Katalog, statt selbst zu wissen, was drainiert gilt.
+  - Was einem Boden fehlt, sagt `fehlende_festigkeit` einmal: drainiert
+    braucht er φ'_k über null – eine Böschung hält auch mit c'_k allein –,
+    undrainiert s_u,k. Die Meldung der Böschung heisst jetzt «Die Schicht
+    S1 trägt nichts – drainiert braucht φ'_k oder c'_k über null.» statt
+    «… hat weder Reibung noch Kohäsion – drainiert braucht sie …».
+  - **Bericht:** Der Grundbruch schreibt φ'_k und c'_k statt φ_k und c_k,
+    die Zeichen von SIA 267:2013, 1.2.1 (Seitenbilder S. 17 und 18), wie
+    Pfahl und Böschung; ebenso in δ_k/φ'_k. Die undrainierte
+    Scherfestigkeit heisst in der Norm c_u, im Buch s_u; die App bleibt bei
+    s_u,k (Frage in [[TODO]]).
+  - Wo die Schichten liegen, zählt im Bild `lagen` in `gb_skizze.js` für
+    Pfahl und Setzung, im Kern `boden.grenzen` für Profil und Bettung des
+    Pfahls – bis dahin je zweimal. Das Bild zählt selbst, weil es auch
+    zeichnet, bevor gerechnet ist.
+  - Keine Zahl ändert sich.
 
 ---
 

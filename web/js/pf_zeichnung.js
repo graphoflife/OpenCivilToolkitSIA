@@ -22,11 +22,11 @@ import { masszahl } from './achsen.js';
 import { karte } from './bausteine.js';
 import { el, svgEl } from './dom.js';
 import {
-  BREITE, legende, linie, mass, pfeil, text, textzeile, wasserzeichen, zahl,
+  BREITE, lagen, legende, linie, mass, pfeil, text, textzeile, wasserzeichen, zahl, zeichenteile,
 } from './gb_skizze.js';
 import { querschnittKarte } from './pf_querschnitt.js';
 import { verlaufKarten } from './pf_verlauf.js';
-import { eintragVon, feldangabe, zustand } from './zustand.js';
+import { eintragVon, feldangabe, katalog, zustand } from './zustand.js';
 
 const RAND = 16;
 /** Links Platz für die Tiefen, oben für den Durchmesser, unten für den Spitzendruck, in px. */
@@ -42,16 +42,6 @@ const BREITE_PFAHL = [12, 48];
 /** So lang wird der Balken der grössten Mantelreibung, in px. */
 const BALKEN = 130;
 
-/** Wo die Schichten liegen, wie eingegeben: je Schicht Ober- und Unterkante ab Terrain, in m. */
-function lagen(schichten) {
-  let oben = 0;
-  return schichten.map((schicht) => {
-    const lage = { schicht, z_o: oben, z_u: oben + Math.max(schicht.d, 0) };
-    oben = lage.z_u;
-    return lage;
-  });
-}
-
 /** Tiefe, Massstab und die Breite, in der der Pfahl gezeichnet wird. */
 function massstab(t) {
   const schichten = lagen(t.schichten);
@@ -66,12 +56,15 @@ function massstab(t) {
 /** Ein Kennwert einer Schicht in der Einheit seines Felds: «12.0 kPa», «30.0°». */
 const kennwert = (s, feld) => masszahl(s[feld], feldangabe('pfahlschicht', feld), 1);
 
-/** Die Kennwerte einer Schicht, mit denen sie trägt -- drainiert oder undrainiert. */
+/**
+ * Die Kennwerte einer Schicht, mit denen sie trägt: «φ'_k = 30.0°, c'_k =
+ * 0.0 kPa». Welche, sagt ihr Verhalten im Kern; das Zeichen ihr Feld. Bis
+ * 2026-12-11 stand hier selbst, was drainiert und undrainiert gilt.
+ */
 function festigkeit(s) {
-  return s.verhalten === 'drainiert'
-    ? ["φ'", { unten: 'k' }, ` = ${kennwert(s, 'phi_k')}, c'`, { unten: 'k' },
-      ` = ${kennwert(s, 'c_k')}`]
-    : ['s', { unten: 'u,k' }, ` = ${kennwert(s, 's_u')}`];
+  const werte = katalog('verhalten').find((v) => v.wert === s.verhalten)?.werte || [];
+  return werte.flatMap((feld, i) => [...(i ? [', '] : []),
+    ...zeichenteile(feldangabe('pfahlschicht', feld).zeichen), ` = ${kennwert(s, feld)}`]);
 }
 
 /**

@@ -54,7 +54,7 @@ from opencivil.boeschung.modell import (
     TOLERANZ, Anker, Boden, Boeschung, Last, Linie, Suchraster, Wand, kreuzungen,
 )
 from opencivil.boeschung.unendlich import Hang
-from opencivil.geotechnik.verhalten import Verhalten
+from opencivil.geotechnik.verhalten import fehlende_festigkeit
 from opencivil.stabwerk.system import Meldung
 
 #: Was der Zeichnung fehlt, solange sie keine Schicht hat.
@@ -191,8 +191,8 @@ def _konvex(ecken) -> bool:
 
 def boden_pruefen(b: Boeschung) -> List[Meldung]:
     """Jede Schicht, deren Boden nichts trägt."""
-    return [m for s in b.schichten if (m := festigkeit_pruefen(s.boden, f"Die Schicht {s.name}", "sie",
-                                                                (s.name,))) is not None]
+    return [m for s in b.schichten
+            if (m := festigkeit_pruefen(s.boden, f"Die Schicht {s.name}", (s.name,))) is not None]
 
 
 def wasser_pruefen(b: Boeschung, gamma_w: float) -> List[Meldung]:
@@ -211,7 +211,7 @@ def hang_pruefen(h: Hang, gamma_w: float) -> List[Meldung]:
     über der Gleitfläche liegt: das Wasser zählt dann nicht, und sie rechnet
     wie trocken.
     """
-    meldungen = [m for m in (festigkeit_pruefen(h.boden, "Der Boden", "er", ()),
+    meldungen = [m for m in (festigkeit_pruefen(h.boden, "Der Boden", ()),
                              schwer_pruefen(h.boden, gamma_w, "Der Boden", "er", ()) if h.t_w is not None else None)
                  if m is not None]
     if h.t_w is not None and h.t_w >= h.t:
@@ -221,18 +221,14 @@ def hang_pruefen(h: Hang, gamma_w: float) -> List[Meldung]:
     return meldungen
 
 
-def festigkeit_pruefen(boden: Boden, wer: str, pronomen: str, elemente: Tuple[str, ...]) -> Optional[Meldung]:
+def festigkeit_pruefen(boden: Boden, wer: str, elemente: Tuple[str, ...]) -> Optional[Meldung]:
     """
     Ein Boden, der nichts trägt -- None, wenn er Festigkeit hat. ``wer``
-    beginnt den Satz, «Die Schicht S1», ``pronomen`` nimmt ihn auf, «sie».
+    beginnt den Satz, «Die Schicht S1». Anders als Grundbruch und Pfahl
+    hält eine Böschung auch mit Kohäsion allein.
     """
-    if boden.verhalten is Verhalten.DRAINIERT and boden.phi_k <= 0.0 and boden.c_k <= 0.0:
-        return Meldung(f"{wer} hat weder Reibung noch Kohäsion – drainiert braucht {pronomen} φ'_k oder "
-                       f"c'_k über null.", elemente)
-    if boden.verhalten is Verhalten.UNDRAINIERT and boden.s_u <= 0.0:
-        return Meldung(f"{wer} hat keine Scherfestigkeit – undrainiert braucht {pronomen} s_u,k über null.",
-                       elemente)
-    return None
+    satz = fehlende_festigkeit(boden, kohaesion_genuegt=True)
+    return None if satz is None else Meldung(f"{wer} trägt nichts – {satz}.", elemente)
 
 
 def schwer_pruefen(boden: Boden, gamma_w: float, wer: str, pronomen: str,

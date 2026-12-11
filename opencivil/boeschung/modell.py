@@ -96,11 +96,10 @@ class Boden:
     """Undrainierte Scherfestigkeit, charakteristisch, in kPa -- undrainiert."""
 
 
-#: Welche Werte eines Bodens gelten, je Verhalten -- für Maske, Prüfung und Herleitung.
+#: Welche Werte eines Bodens gelten, je Verhalten -- für Maske, Prüfung und Herleitung:
+#: die Raumlasten und, womit er so trägt (:attr:`Verhalten.festigkeiten`).
 WERTE: Dict[Verhalten, Tuple[str, ...]] = {
-    Verhalten.DRAINIERT: ("gamma", "gamma_g", "phi_k", "c_k"),
-    Verhalten.UNDRAINIERT: ("gamma", "gamma_g", "s_u"),
-}
+    v: ("gamma", "gamma_g", *v.festigkeiten) for v in Verhalten}
 
 
 @dataclass(frozen=True)

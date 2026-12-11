@@ -1,5 +1,5 @@
 ---
-erzeugt: 15355b907ef4
+erzeugt: 400f658d26a7
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -275,6 +275,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
     - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
     - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
+    - [[opencivil.projekt.boden]] – womit ein Boden traegt, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
     - [[opencivil.projekt.datei]] – eine Projektdatei auf der Platte.
     - [[opencivil.projekt.datenfassung]] – in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.

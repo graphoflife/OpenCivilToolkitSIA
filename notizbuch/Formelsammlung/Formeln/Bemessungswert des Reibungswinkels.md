@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c84aa759b59
+erzeugt: f4a73cc3ca2d
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.2.1, (5)"
@@ -10,14 +10,14 @@ normstelle: "SIA 267:2013, 5.3.2.1, (5)"
 *In der Herleitung: «Reibungswinkel, Bemessungswert»*
 
 $$
-\varphi_{eff} = \arctan\left(\frac{\tan \varphi_k}{\gamma_{\varphi}}\right)
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right)
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $\varphi_k$ | Reibungswinkel, charakteristisch | ° | Vorgabe |
+| $\varphi'_k$ | Reibungswinkel, charakteristisch | ° | Vorgabe |
 | $\gamma_{\varphi}$ | Partialfaktor des Reibungswinkels | – | Vorgabe |
 
 ## Beispiel
@@ -25,7 +25,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-\varphi_{eff} = \arctan\left(\frac{\tan \varphi_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
+\varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
 $$
 
 ## Gebraucht von

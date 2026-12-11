@@ -98,7 +98,7 @@ function mitIndex(text) {
  * Eintrags (`eingabegruppen` in bausteine.js), `titel` die Gruppe. Auf der
  * Kachel stehen ihr Sinnbild `zeichen`, ihr Titel -- oder `name`, wo ein
  * Wort einen weichen Trennstrich braucht -- und klein darunter `wort` und
- * die Werte der Felder `werte`, soweit sie gelten: «φ_k = 30°, c_k = 0
+ * die Werte der Felder `werte`, soweit sie gelten: «φ'_k = 30°, c'_k = 0
  * kN/m²». Das Fenster heisst wie die Gruppe oder `fenster` und zeigt `vor`,
  * ihre Zeilen und `nach`. `fehlt` sagt grau auf der Kachel, was ihr noch
  * fehlt, etwa «kein Beton».

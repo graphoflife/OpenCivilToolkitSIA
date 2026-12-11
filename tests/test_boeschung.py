@@ -156,9 +156,8 @@ class TestPruefen(unittest.TestCase):
                        Schicht(Linie("S2", ((0, 4), (30, 2))),
                                Boden(19.0, 20.0, Verhalten.UNDRAINIERT, s_u=0.0))))
         self.assertEqual([m.text for m in boden_pruefen(b)], [
-            "Die Schicht S1 hat weder Reibung noch Kohäsion – drainiert braucht sie φ'_k oder c'_k "
-            "über null.",
-            "Die Schicht S2 hat keine Scherfestigkeit – undrainiert braucht sie s_u,k über null."])
+            "Die Schicht S1 trägt nichts – drainiert braucht φ'_k oder c'_k über null.",
+            "Die Schicht S2 trägt nichts – undrainiert braucht s_u,k über null."])
         self.assertTrue(all(m.fehler for m in boden_pruefen(b)))
 
 

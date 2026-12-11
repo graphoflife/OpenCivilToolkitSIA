@@ -1,5 +1,5 @@
 ---
-erzeugt: d48b08301854
+erzeugt: fb100dea6375
 art: modul
 tags: [modul]
 ---
@@ -48,19 +48,18 @@ Ob jede Schicht schwerer ist als es, prüft der Aufbau
 
 ```python
 @dataclass
-class PfahlschichtEintrag(Beschreibung)
+class PfahlschichtEintrag(Festigkeitswerte)
 ```
 
-Eine Schicht des Baugrunds, vom Terrain an nach unten – siehe [[opencivil.pfahl.boden#Pfahlschicht|Pfahlschicht]].
+Eine Schicht des Baugrunds, vom Terrain an nach unten – siehe
+[[opencivil.pfahl.boden#Pfahlschicht|Pfahlschicht]]. Womit sie traegt, erbt sie
+von [[opencivil.projekt.boden#Festigkeitswerte|Festigkeitswerte]], wie Grundbruch
+und Boeschung.
 
 - `IM_ORT = 'Schicht'`
 - `name: str`
 - `d: float = bereich(20.0, heisst='Dicke d', einheit=M, ueber=0.0)`
 - `gamma: float = bereich(20.0, heisst='Raumlast γ', einheit=KN_PRO_M3, ueber=0.0)`
-- `verhalten: Verhalten = Verhalten.DRAINIERT`
-- `phi_k: float = bereich(30.0, heisst="φ'_k", einheit=GRAD, ab=0.0, unter=90.0)`
-- `c_k: float = bereich(0.0, heisst="c'_k", einheit=KPA, ab=0.0)`
-- `s_u: float = bereich(50.0, heisst='s_u,k', einheit=KPA, ab=0.0)`
 - `mantel: Mantel = Mantel.RECHNEN`
 - `q_s: float = bereich(50.0, heisst='q_s,k', einheit=KPA, ab=0.0)`
 - `K: float = bereich(0.5, heisst='K', ab=0.0)`
@@ -249,6 +248,7 @@ Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper li
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.pfahl]]
+- [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.lesen]]

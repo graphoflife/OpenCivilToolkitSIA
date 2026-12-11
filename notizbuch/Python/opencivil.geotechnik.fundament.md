@@ -1,5 +1,5 @@
 ---
-erzeugt: c037700127cc
+erzeugt: 33ac6d3e5f45
 art: modul
 tags: [modul]
 ---
@@ -17,12 +17,14 @@ Fundament gemeinsam haben ([[opencivil.geotechnik.fundament#Fundamentnachweis|Fu
 ([[opencivil.geotechnik.gleiten|gleiten]]). Dazu die Angaben über der Tabelle
 der Zusammenfassung ([[opencivil.geotechnik.fundament#angaben|angaben]]).
 
-Gerechnet wird mit Bemessungswerten: phi_eff = arctan(tan phi_k / gamma_phi)
-und c_eff = c_k / gamma_c, undrainiert s_u,d = s_u,k / gamma_cu (SIA
-267:2013, 5.3.2.1, 5.3.2.2). Ein globaler Sicherheitsgrad wie F_stat des
-Buches kommt nicht dazu. Beide Widerstände teilt der Widerstandsbeiwert
-gamma_R der Norm (8.5.2.1, (29)), ein Feld mit der Vorgabe 1.2 (Benutzer,
-2026-12-03); bis dahin galt fest 1.0.
+Gerechnet wird mit Bemessungswerten: phi_eff = arctan(tan phi'_k / gamma_phi)
+und c_eff = c'_k / gamma_c, undrainiert s_u,d = s_u,k / gamma_cu (SIA
+267:2013, 5.3.2.1, 5.3.2.2). Die Zeichen sind die der Norm (1.2.1), wie bei
+Pfahl und Boeschung; bis 2026-12-11 standen phi_k und c_k ohne Strich.
+Ein globaler Sicherheitsgrad wie F_stat des Buches kommt nicht dazu. Beide
+Widerstände teilt der Widerstandsbeiwert gamma_R der Norm (8.5.2.1, (29)),
+ein Feld mit der Vorgabe 1.2 (Benutzer, 2026-12-03); bis dahin galt fest
+1.0.
 
 
 ## WINKEL
@@ -172,6 +174,7 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 - `KAP_AUFLAST = 'Kap. 9.2.5'` – Die dauernde Auflast neben dem Fundament, Kap. 9.2.5 des Buches.
 - `_TABELLE_1 = 'SIA 267:2013, 5.3.2.2, Tabelle 1'` – Die Teilfaktoren des Bodens und seine Raumlast.
 - `REFERENZ_GAMMA_R = 'SIA 267:2013, 8.5.2.1, (29), (30)'` – Der Widerstandsbeiwert beider Widerstände, Grundbruch und Gleiten.
+- `_FESTIGKEIT = {'phi_k': (Feld('phi_k', "\\varphi'_k", GRAD, 'Reibungswinkel, charak…` – Je Feld der Festigkeit seine Vorgabe und ihr Partialfaktor; welche gelten, sagt das Verhalten ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|festigkeiten]]).
 - `VORGABEN = (Gruppe('Boden', _boden, nach=('verhalten',)), Gruppe('Fundament', la…` – Die Vorgaben des Grundbruchs, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]). Die Sohlreibung hängt am Reibungswinkel: undrainiert gilt sie nicht.
 - `MIT_GAMMA_R_EINS = 'γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen V…` – Steht in der Herleitung, wo γ_R = 1.0 gewählt ist: die Norm lässt das nur bei bewährten Verfahren zu, und die Formel des Buches ist eine Näherung.
 

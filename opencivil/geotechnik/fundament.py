@@ -10,12 +10,14 @@ Fundament gemeinsam haben (:class:`Fundamentnachweis`): den Grundbruch
 (:mod:`~opencivil.geotechnik.gleiten`). Dazu die Angaben über der Tabelle
 der Zusammenfassung (:func:`angaben`).
 
-Gerechnet wird mit Bemessungswerten: phi_eff = arctan(tan phi_k / gamma_phi)
-und c_eff = c_k / gamma_c, undrainiert s_u,d = s_u,k / gamma_cu (SIA
-267:2013, 5.3.2.1, 5.3.2.2). Ein globaler Sicherheitsgrad wie F_stat des
-Buches kommt nicht dazu. Beide Widerstände teilt der Widerstandsbeiwert
-gamma_R der Norm (8.5.2.1, (29)), ein Feld mit der Vorgabe 1.2 (Benutzer,
-2026-12-03); bis dahin galt fest 1.0.
+Gerechnet wird mit Bemessungswerten: phi_eff = arctan(tan phi'_k / gamma_phi)
+und c_eff = c'_k / gamma_c, undrainiert s_u,d = s_u,k / gamma_cu (SIA
+267:2013, 5.3.2.1, 5.3.2.2). Die Zeichen sind die der Norm (1.2.1), wie bei
+Pfahl und Boeschung; bis 2026-12-11 standen phi_k und c_k ohne Strich.
+Ein globaler Sicherheitsgrad wie F_stat des Buches kommt nicht dazu. Beide
+Widerstände teilt der Widerstandsbeiwert gamma_R der Norm (8.5.2.1, (29)),
+ein Feld mit der Vorgabe 1.2 (Benutzer, 2026-12-03); bis dahin galt fest
+1.0.
 
 WINKEL (Bild 9.2.15 in Lang, Huder, Amann, Puzrin: Bodenmechanik und
 Grundbau, 8. Aufl. 2007):
@@ -55,6 +57,26 @@ _TABELLE_1 = "SIA 267:2013, 5.3.2.2, Tabelle 1"
 REFERENZ_GAMMA_R = "SIA 267:2013, 8.5.2.1, (29), (30)"
 
 
+#: Je Feld der Festigkeit seine Vorgabe und ihr Partialfaktor; welche gelten,
+#: sagt das Verhalten (:attr:`~opencivil.geotechnik.verhalten.Verhalten.festigkeiten`).
+_FESTIGKEIT = {
+    "phi_k": (Feld("phi_k", r"\varphi'_k", GRAD, "Reibungswinkel, charakteristisch", 1,
+                   beschriftung="Reibungswinkel"),
+              Feld("gamma_phi", r"\gamma_{\varphi}", EINHEITSLOS,
+                   "Partialfaktor des Reibungswinkels", 2, _TABELLE_1,
+                   beschriftung="Partialfaktor", schritt=0.05)),
+    "c_k": (Feld("c_k", "c'_k", KPA, "Kohäsion, charakteristisch", 1, beschriftung="Kohäsion",
+                 hinweis="nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)"),
+            Feld("gamma_c", r"\gamma_c", EINHEITSLOS, "Partialfaktor der Kohäsion", 2, _TABELLE_1,
+                 beschriftung="Partialfaktor", schritt=0.05)),
+    "s_u": (Feld("s_u", "s_{u,k}", KPA, "Undrainierte Scherfestigkeit, charakteristisch", 1,
+                 beschriftung="Scherfestigkeit", schritt=5),
+            Feld("gamma_cu", r"\gamma_{cu}", EINHEITSLOS,
+                 "Partialfaktor der undrainierten Scherfestigkeit", 2, _TABELLE_1,
+                 beschriftung="Partialfaktor", schritt=0.05)),
+}
+
+
 def _boden(verhalten: Verhalten) -> Tuple[Feld, ...]:
     """
     Je Verhalten seine Festigkeit; was nicht gilt, steht weder in der
@@ -62,26 +84,7 @@ def _boden(verhalten: Verhalten) -> Tuple[Feld, ...]:
     Zahl hier, sondern ein Material (:mod:`opencivil.geotechnik.wasser`); es
     zählt nur drainiert, über γ' -- undrainiert gelten totale Spannungen.
     """
-    if verhalten is Verhalten.DRAINIERT:
-        festigkeit = (
-            Feld("phi_k", r"\varphi_k", GRAD, "Reibungswinkel, charakteristisch", 1,
-                 beschriftung="Reibungswinkel"),
-            Feld("gamma_phi", r"\gamma_{\varphi}", EINHEITSLOS,
-                 "Partialfaktor des Reibungswinkels", 2, _TABELLE_1,
-                 beschriftung="Partialfaktor", schritt=0.05),
-            Feld("c_k", "c_k", KPA, "Kohäsion, charakteristisch", 1, beschriftung="Kohäsion",
-                 hinweis="nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)"),
-            Feld("gamma_c", r"\gamma_c", EINHEITSLOS, "Partialfaktor der Kohäsion", 2, _TABELLE_1,
-                 beschriftung="Partialfaktor", schritt=0.05),
-        )
-    else:
-        festigkeit = (
-            Feld("s_u", "s_{u,k}", KPA, "Undrainierte Scherfestigkeit, charakteristisch", 1,
-                 beschriftung="Scherfestigkeit", schritt=5),
-            Feld("gamma_cu", r"\gamma_{cu}", EINHEITSLOS,
-                 "Partialfaktor der undrainierten Scherfestigkeit", 2, _TABELLE_1,
-                 beschriftung="Partialfaktor", schritt=0.05),
-        )
+    festigkeit = (f for feld in verhalten.festigkeiten for f in _FESTIGKEIT[feld])
     return (*festigkeit,
             Feld("gamma", r"\gamma", KN_PRO_M3, "Raumlast des Bodens, ohne Partialfaktor", 1,
                  _TABELLE_1, beschriftung="Raumlast Boden", schritt=0.5))
@@ -112,7 +115,7 @@ VORGABEN = (
     )),
     Gruppe("Sohlreibung", lambda verhalten: (
         Feld("delta_faktor", r"k_{\delta}", EINHEITSLOS,
-             "Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ_k", 2,
+             "Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k", 2,
              "SIA 267:2013, 8.4.1.1", beschriftung="Reibung der Sohle", schritt=0.05,
              hinweis="1 bei rauer Sohle mit dem Bruch im Boden, ½ bis ⅔ bei glatter mit dem "
                      "Bruch in der Fuge; δ_k höchstens 35°"),

@@ -103,7 +103,7 @@ from opencivil.boeschung.modell import Boeschungsart, Lastart, Wandwiderstand
 from opencivil.boeschung.unendlich import Hangwasser
 from opencivil.boeschung.verfahren import KREISVERFAHREN, Lamellenverfahren
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM_PRO_M, KPA, M
-from opencivil.geotechnik.verhalten import Verhalten
+from opencivil.projekt.boden import Festigkeitswerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.erdbeben import Standortwerte
 from opencivil.projekt.lesen import bereich, einer_von, lesen, teil
@@ -128,8 +128,13 @@ class BoeschungsknotenEintrag(Beschreibung):
 
 
 @dataclass
-class Bodenwerte(Beschreibung):
-    """Die Werte eines Bodens: einer Schicht, und eines Hangs -- an einer Stelle, für beide."""
+class Bodenwerte(Festigkeitswerte):
+    """
+    Die Werte eines Bodens: einer Schicht, und eines Hangs -- an einer Stelle,
+    für beide. Womit er trägt, erbt er von
+    :class:`~opencivil.projekt.boden.Festigkeitswerte`, wie Pfahl und
+    Grundbruch; die Raumlasten sind die der Böschung.
+    """
 
     gamma: float = bereich(20.0, heisst="Raumlast γ", einheit=KN_PRO_M3, ueber=0.0,
                            bis_feld="gamma_g", zeichen="γ")
@@ -138,13 +143,6 @@ class Bodenwerte(Beschreibung):
     gamma_g: float = bereich(21.0, heisst="Raumlast gesättigt γ_g", einheit=KN_PRO_M3,
                              ueber=0.0, zeichen="γ_g")
     """Unter dem Grundwasser."""
-
-    verhalten: Verhalten = Verhalten.DRAINIERT
-    phi_k: float = bereich(30.0, heisst="Reibungswinkel φ'_k", einheit=GRAD, ab=0.0, unter=90.0,
-                           zeichen="φ'_k")
-    c_k: float = bereich(0.0, heisst="Kohäsion c'_k", einheit=KPA, ab=0.0, zeichen="c'_k")
-    s_u: float = bereich(50.0, heisst="Scherfestigkeit s_u,k", einheit=KPA, ab=0.0,
-                         zeichen="s_u,k")
 
 
 @dataclass

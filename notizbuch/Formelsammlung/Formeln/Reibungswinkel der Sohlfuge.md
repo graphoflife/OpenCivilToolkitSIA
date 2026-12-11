@@ -1,5 +1,5 @@
 ---
-erzeugt: 94a8cdf442ec
+erzeugt: 7e82e784c782
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 8.4.1.1, (27), (28)"
@@ -10,22 +10,22 @@ normstelle: "SIA 267:2013, 8.4.1.1, (27), (28)"
 *In der Herleitung: «Sohlreibungswinkel, charakteristisch»*
 
 $$
-\delta_k = \min\left[k_{\delta} \cdot \varphi_k;\ 35^\circ\right]
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right]
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $k_{\delta}$ | Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ\_k | – | Vorgabe |
-| $\varphi_k$ | Reibungswinkel, charakteristisch | ° | Vorgabe |
+| $k_{\delta}$ | Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ\_k/φ'\_k | – | Vorgabe |
+| $\varphi'_k$ | Reibungswinkel, charakteristisch | ° | Vorgabe |
 
 ## Beispiel
 
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-\delta_k = \min\left[k_{\delta} \cdot \varphi_k;\ 35^\circ\right] = \min\left[1 \cdot 32{}^{\circ};\ 35^\circ\right] = 32{}^{\circ}
+\delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 32{}^{\circ};\ 35^\circ\right] = 32{}^{\circ}
 $$
 
 ## Gebraucht von

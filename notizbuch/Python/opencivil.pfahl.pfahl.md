@@ -1,5 +1,5 @@
 ---
-erzeugt: a7bca5b1c9e5
+erzeugt: ad8750d8a810
 art: modul
 tags: [modul]
 ---
@@ -336,7 +336,7 @@ Beim Bohrpfahl die Bewehrung, beim Mikropfahl das Tragglied – dazu η_i.
 def _festigkeit(verhalten: Verhalten) -> Tuple[Feld, ...]
 ```
 
-Drainiert φ'_k und c'_k, undrainiert s_u,k – wie beim Grundbruch.
+Drainiert φ'_k und c'_k, undrainiert s_u,k ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|Verhalten.festigkeiten]]).
 
 ### _mantel
 
@@ -479,6 +479,7 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 - `_VERSUCH = 'SIA 267:2013, 9.4.4.1.3, 9.4.4.1.6'` – R_a,k aus einem Versuch: der kleinste gemessene Wert.
 - `_ABROSTUNG = Feld('dt', '\\Delta t', MM, 'Abrostung aussen', 1, 'SIA 267:2013, 9.6…`
 - `VORGABEN = (Gruppe('Pfahl', _pfahl, nach=('art',)), Gruppe('Grundwasser', lambda…` – Die Vorgaben des Pfahls, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]) – je nur, was nach den Wahlen gilt.
+- `_FESTIGKEIT = {'phi_k': Feld('phi_k', "\\varphi'_k", GRAD, 'Reibungswinkel der #, c…` – Je Feld der Festigkeit eine Vorgabe der Schicht; welche gelten, sagt das Verhalten.
 - `JE_SCHICHT = (Gruppe(SCHICHT, lambda: (Feld('d', 'd', M, 'Dicke der #', 2, beschri…` – Die Vorgaben jeder Schicht, je mit ihrer Nummer – in der Herleitung ein Kasten je Schicht, in der Maske eine Karte. Die Gruppen teilen sich beide; ihre Titel sagen der Maske nur, wo die Schalter für Verhalten und Mantel stehen.
 
 ## Braucht

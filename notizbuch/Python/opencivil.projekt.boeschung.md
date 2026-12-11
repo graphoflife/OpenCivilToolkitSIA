@@ -1,5 +1,5 @@
 ---
-erzeugt: ecedd5156e9a
+erzeugt: d714afd66543
 art: modul
 tags: [modul]
 ---
@@ -136,17 +136,16 @@ Ein Punkt des Schnitts, in m.
 
 ```python
 @dataclass
-class Bodenwerte(Beschreibung)
+class Bodenwerte(Festigkeitswerte)
 ```
 
-Die Werte eines Bodens: einer Schicht, und eines Hangs – an einer Stelle, für beide.
+Die Werte eines Bodens: einer Schicht, und eines Hangs – an einer Stelle,
+für beide. Womit er trägt, erbt er von
+[[opencivil.projekt.boden#Festigkeitswerte|Festigkeitswerte]], wie Pfahl und
+Grundbruch; die Raumlasten sind die der Böschung.
 
 - `gamma: float = bereich(20.0, heisst='Raumlast γ', einheit=KN_PRO_M3, ueber=0.0, bis_…` – Über dem Grundwasser, feucht.
 - `gamma_g: float = bereich(21.0, heisst='Raumlast gesättigt γ_g', einheit=KN_PRO_M3, ueb…` – Unter dem Grundwasser.
-- `verhalten: Verhalten = Verhalten.DRAINIERT`
-- `phi_k: float = bereich(30.0, heisst="Reibungswinkel φ'_k", einheit=GRAD, ab=0.0, unt…`
-- `c_k: float = bereich(0.0, heisst="Kohäsion c'_k", einheit=KPA, ab=0.0, zeichen="c'…`
-- `s_u: float = bereich(50.0, heisst='Scherfestigkeit s_u,k', einheit=KPA, ab=0.0, ze…`
 
 ### BoeschungsschichtEintrag
 
@@ -461,7 +460,7 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 - [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.core.einheiten]]
-- [[opencivil.geotechnik.verhalten]]
+- [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.lesen]]

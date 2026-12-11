@@ -1330,22 +1330,22 @@ Grundbruch: Fundament Stütze
 ----------------------------
 
 Reibungswinkel, charakteristisch
-    \varphi_k = 32{}^{\circ}
+    \varphi'_k = 32{}^{\circ}
 
 Partialfaktor des Reibungswinkels   [SIA 267:2013, 5.3.2.2, Tabelle 1]
     \gamma_{\varphi} = 1.2
 
 Reibungswinkel, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
-    \varphi_{eff} = \arctan\left(\frac{\tan \varphi_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
+    \varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
 
 Kohäsion, charakteristisch
-    c_k = 0\,\mathrm{kPa}
+    c'_k = 0\,\mathrm{kPa}
 
 Partialfaktor der Kohäsion   [SIA 267:2013, 5.3.2.2, Tabelle 1]
     \gamma_c = 1.5
 
 Kohäsion, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
-    c_{eff} = \frac{c_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
+    c_{eff} = \frac{c'_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
 
 Raumlast des Bodens, ohne Partialfaktor   [SIA 267:2013, 5.3.2.2, Tabelle 1]
     \gamma = 21\,\mathrm{kN}/\mathrm{m}^{3}
@@ -1516,14 +1516,14 @@ Einwirkung gegen Widerstand
 Erfüllungsgrad
     \alpha_{eff,GB,\text{Tragsicherheit}} = \frac{N_{Rd}}{N_{Ed}} = \frac{2369.8\,\mathrm{kN}}{1500\,\mathrm{kN}} = 1.58 \quad \Rightarrow \quad \text{erfüllt}
 
-Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ_k   [SIA 267:2013, 8.4.1.1]
+Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k   [SIA 267:2013, 8.4.1.1]
     k_{\delta} = 1
 
 Gleiten
 -------
 
 Sohlreibungswinkel, charakteristisch   [SIA 267:2013, 8.4.1.1, (27), (28)]
-    \delta_k = \min\left[k_{\delta} \cdot \varphi_k;\ 35^\circ\right] = \min\left[1 \cdot 32{}^{\circ};\ 35^\circ\right] = 32{}^{\circ}
+    \delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right] = \min\left[1 \cdot 32{}^{\circ};\ 35^\circ\right] = 32{}^{\circ}
 
 Sohlreibungswinkel, Bemessungswert   [SIA 267:2013, 8.5.2.2]
     \delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right) = \arctan\left(\frac{\tan 32{}^{\circ}}{1.2}\right) = 27.51{}^{\circ}
@@ -2948,10 +2948,10 @@ Fundament
 ---------
 
 Reibungswinkel, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
-    \varphi_{eff} = \arctan\left(\frac{\tan \varphi_k}{\gamma_{\varphi}}\right)
+    \varphi_{eff} = \arctan\left(\frac{\tan \varphi'_k}{\gamma_{\varphi}}\right)
 
 Kohäsion, Bemessungswert   [SIA 267:2013, 5.3.2.1, (5)]
-    c_{eff} = \frac{c_k}{\gamma_c}
+    c_{eff} = \frac{c'_k}{\gamma_c}
 
 Raumlast des Grundwassers, «Wasser»
     \gamma_w = \gamma_{fl}
@@ -3060,7 +3060,7 @@ Boden, undrainiert durch die Scherfestigkeit des Bodens. Ein Erdwiderstand vor d
 nicht angesetzt.
 
 Sohlreibungswinkel, charakteristisch   [SIA 267:2013, 8.4.1.1, (27), (28)]
-    \delta_k = \min\left[k_{\delta} \cdot \varphi_k;\ 35^\circ\right]
+    \delta_k = \min\left[k_{\delta} \cdot \varphi'_k;\ 35^\circ\right]
 
 Sohlreibungswinkel, Bemessungswert   [SIA 267:2013, 8.5.2.2]
     \delta_d = \arctan\left(\frac{\tan \delta_k}{\gamma_{\varphi}}\right)
@@ -3617,8 +3617,8 @@ Werte
     Breite des Fundaments                                                                     b                                                               2  m         Vorgabe
     Neigung des Geländes                                                                      \beta                                                           0  °         Vorgabe
     Kohäsion, Bemessungswert                                                                  c_{eff}                                                         0  kPa       berechnet
-    Kohäsion, charakteristisch                                                                c_k                                                             0  kPa       Vorgabe
-    Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ_k                              k_{\delta}                                                      1            Vorgabe
+    Kohäsion, charakteristisch                                                                c'_k                                                            0  kPa       Vorgabe
+    Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k                             k_{\delta}                                                      1            Vorgabe
     Raumlast des Bodens, ohne Partialfaktor                                                   \gamma                                                         21  kN/m³     Vorgabe
     Widerstandsbeiwert des Grundbruchs und des Gleitens                                       \gamma_R                                                      1.2            Vorgabe
     Raumlast des Bodens unter Auftrieb                                                        \gamma'                                                        11  kN/m³     berechnet
@@ -3628,7 +3628,7 @@ Werte
     Erfüllungsgrad Gleiten – Tragsicherheit                                                   \alpha_{eff,GL,\text{Tragsicherheit}}                        4.34            berechnet
     Erfüllungsgrad Grundbruch – Tragsicherheit                                                \alpha_{eff,GB,\text{Tragsicherheit}}                        1.58            berechnet
     Reibungswinkel, Bemessungswert                                                            \varphi_{eff}                                               27.51  °         berechnet
-    Reibungswinkel, charakteristisch                                                          \varphi_k                                                      32  °         Vorgabe
+    Reibungswinkel, charakteristisch                                                          \varphi'_k                                                     32  °         Vorgabe
     Dauernde Auflast neben dem Fundament                                                      q_{Ed}                                                          0  kPa       Vorgabe
     Tiefe der Sohle unter Terrain                                                             t                                                             1.2  m         Vorgabe
     Tiefe des höchsten Grundwasserspiegels unter Terrain                                      t_1                                                             5  m         Vorgabe

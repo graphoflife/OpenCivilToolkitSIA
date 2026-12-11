@@ -1,5 +1,5 @@
 ---
-erzeugt: 53767cef952c
+erzeugt: 8fcfebc9c18e
 art: modul
 tags: [modul]
 ---
@@ -128,6 +128,16 @@ def h(self) -> float
 @property
 def mitte(self) -> float
 ```
+
+### grenzen
+
+```python
+def grenzen(dicken: Sequence[float]) -> List[Tuple[float, float]]
+```
+
+Ober- und Unterkante jeder Schicht, die Schichten untereinander ab null
+– in der Einheit der Dicken. Für das Profil und die Bettung; bis
+2026-12-11 zählte jedes selbst.
 
 ### Profil
 

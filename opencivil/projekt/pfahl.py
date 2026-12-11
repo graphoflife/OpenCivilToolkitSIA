@@ -40,13 +40,14 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, List
 
-from opencivil.core.einheiten import GRAD, KN, KN_PRO_M3, KNM, KPA, M, MM, MN_PRO_M2
-from opencivil.geotechnik.verhalten import Verhalten
+from opencivil.core.einheiten import KN, KN_PRO_M3, KNM, KPA, M, MM, MN_PRO_M2
+from opencivil.geotechnik.verhalten import fehlende_festigkeit
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import (
     ETA_I_HOECHSTENS, Abscheren, Grundlage, Kopf, Pfahlart, Spitze, Tragglied, Umrechnung,
     quer_belastet,
 )
+from opencivil.projekt.boden import Festigkeitswerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.lesen import ProjektFehler, bereich, lesen
@@ -54,18 +55,19 @@ from opencivil.projekt.materialfelder import materialfeld, wenn
 
 
 @dataclass
-class PfahlschichtEintrag(Beschreibung):
-    """Eine Schicht des Baugrunds, vom Terrain an nach unten -- siehe :class:`~opencivil.pfahl.boden.Pfahlschicht`."""
+class PfahlschichtEintrag(Festigkeitswerte):
+    """
+    Eine Schicht des Baugrunds, vom Terrain an nach unten -- siehe
+    :class:`~opencivil.pfahl.boden.Pfahlschicht`. Womit sie traegt, erbt sie
+    von :class:`~opencivil.projekt.boden.Festigkeitswerte`, wie Grundbruch
+    und Boeschung.
+    """
 
     IM_ORT = "Schicht"
 
     name: str
     d: float = bereich(20.0, heisst="Dicke d", einheit=M, ueber=0.0)
     gamma: float = bereich(20.0, heisst="Raumlast γ", einheit=KN_PRO_M3, ueber=0.0)
-    verhalten: Verhalten = Verhalten.DRAINIERT
-    phi_k: float = bereich(30.0, heisst="φ'_k", einheit=GRAD, ab=0.0, unter=90.0)
-    c_k: float = bereich(0.0, heisst="c'_k", einheit=KPA, ab=0.0)
-    s_u: float = bereich(50.0, heisst="s_u,k", einheit=KPA, ab=0.0)
     mantel: Mantel = Mantel.RECHNEN
     q_s: float = bereich(50.0, heisst="q_s,k", einheit=KPA, ab=0.0)
     K: float = bereich(0.5, heisst="K", ab=0.0)
@@ -265,13 +267,8 @@ class PfahlEintrag(BauteilEintrag):
     def _festigkeiten(self, wo: str) -> None:
         """Was jede Schicht haben muss, damit ihr Widerstand eine Zahl wird."""
         for i, s in enumerate(self.schichten, start=1):
-            if s.verhalten is Verhalten.DRAINIERT and s.phi_k <= 0.0:
-                raise ProjektFehler(f"drainiert braucht φ'_k über null; "
-                                    f"ohne Reibung die Schicht undrainiert rechnen.",
-                                    wo=f"{wo}, Schicht {i}", falsch=True)
-            if s.verhalten is Verhalten.UNDRAINIERT and s.s_u <= 0.0:
-                raise ProjektFehler("undrainiert braucht s_u,k über null.",
-                                    wo=f"{wo}, Schicht {i}", falsch=True)
+            if (satz := fehlende_festigkeit(s)) is not None:
+                raise ProjektFehler(f"{satz}.", wo=f"{wo}, Schicht {i}", falsch=True)
 
     def _bewehrung(self, wo: str) -> None:
         """Die Längsstäbe müssen im Kreis Platz haben, ohne sich zu berühren."""

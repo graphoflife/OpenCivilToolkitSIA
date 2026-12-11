@@ -359,9 +359,10 @@ def katalog() -> dict:
             "steifigkeiten": [{"wert": s.value, "beschriftung": s.beschriftung}
                               for s in Steifigkeit],
         },
-        # Wie ein Boden trägt -- der Schalter, den Pfahl und Grundbruch teilen.
-        "verhalten": [{"wert": w.value, "beschriftung": w.beschriftung, "titel": w.erklaerung}
-                      for w in Verhalten],
+        # Wie ein Boden trägt -- der Schalter, den Pfahl, Grundbruch und Böschung
+        # teilen -- und je Stellung die Felder, mit denen er so trägt.
+        "verhalten": [{"wert": w.value, "beschriftung": w.beschriftung, "titel": w.erklaerung,
+                       "werte": list(w.festigkeiten)} for w in Verhalten],
         # Die Wahlen eines Pfahls -- je ein Schalter, das Wort auf dem Knopf,
         # die Erklärung darüber --, bei der Grundlage dazu, ob R_a,k aus einem
         # Versuch kommt. Den Grenzwert von eta_a sagt sein Feld (``vorgaben``).

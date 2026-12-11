@@ -97,7 +97,13 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 3.8 Materialfelder überall; Löschschutz nur, wo es wirkt (2026-12-11)
 - [x] 3.9 Fabriken des Projekts: `_anlegen`, `baukasten.py` (2026-12-11)
 - [x] 3.10 Erdbeben-Standort einmal (2026-12-11)
-- [ ] 3.11 Boden einmal (`Festigkeitswerte`, `lagen()`)
+- [x] 3.11 Boden einmal (`Festigkeitswerte`, `lagen()`) (2026-12-11; im
+      Grundbruch heissen φ_k und c_k jetzt φ'_k und c'_k, wie in SIA 267 und
+      bei Pfahl und Böschung)
+  - [ ] Frage an den Benutzer: SIA 267:2013, 1.2.1, nennt die undrainierte
+        Scherfestigkeit c_u, das Buch s_u. Die App schreibt überall s_u,k,
+        wie das Buch, nach dem Grundbruch und Pfahl rechnen. Vorschlag: so
+        lassen. Vorläufig: s_u,k.
 - [ ] 3.12 Ebene Geometrie einmal (`core/ebene.py`)
   - Dabei: `gegen_uhrzeiger` steht in `decke/geometrie.py`, seit 2.6 nimmt
     es auch das Durchstanzen; `flaeche` steht dort und in
@@ -2026,8 +2032,15 @@ der grosse.
       Kern, «Durchmesser der Stäbe» im JS. Umbau: `pfahldaten` liefert je
       Pfahl die Felder, die gelten. Teil erledigt (2026-12-11, 3.8): ob der
       Beton gilt, sagt der Kern an seinem Feld, wie beim Wasser von
-      Grundbruch und Böschung; die Seite fragt `materialwahl`. Die Felder
-      der Schichten (drainiert, Mantel) folgen mit 3.11.
+      Grundbruch und Böschung; die Seite fragt `materialwahl`. Teil
+      erledigt (2026-12-11, 3.11): welche Kennwerte einer Schicht die
+      Zeichnung des Pfahls nennt, sagt ihr Verhalten im Kern
+      (`Verhalten.festigkeiten`, im Katalog unter `verhalten`), ihr Zeichen
+      ihr Feld; die Felder einer Schicht kamen schon aus den Gruppen des
+      Kerns, die beiden Texte der Stäbe stehen am Feld. Offen: das
+      Tragglied nur am Mikropfahl, das Abscheren nur mit gerechnetem Fuss
+      und M_Ed nur am frei drehbaren Kopf entscheidet die Maske noch selbst
+      (`pfahl.js`) – mit Phase 5 des Umbaus.
 - [ ] **3d. Von Hand abgeschrieben:** `HALT` in `bs_eigenschaften.js` (der
       Katalog schickt `halt`, und niemand liest es), die Vorgabe einer neuen
       Last (`vorgabenNeu`), die Vorsilben L, A und P, das Vorzeichenbild im
@@ -2055,7 +2068,11 @@ der grosse.
 - [ ] **6. Doppelte Bausteine.** Die Schichten des Pfahls zweimal
       (`boden.Profil`, `steifigkeit.Baugrund`), `lagen` zeichengleich in
       `pf_zeichnung.js` und `sz_zeichnung.js`; `lagerSymbol` und
-      `raumlagerSymbol` mit gleichen Teilen. Die Anbindung an den Kern steht
+      `raumlagerSymbol` mit gleichen Teilen. Teil erledigt (2026-12-11,
+      3.11): `lagen` steht einmal in `gb_skizze.js`, die Grenzen der
+      Schichten des Pfahls zählt `boden.grenzen` für Profil und Bettung.
+      Profil und Baugrund bleiben zwei: das eine trägt die Spannungen, das
+      andere die Federn. Offen: die Lagersymbole. Die Anbindung an den Kern steht
       seit 2026-11-20 einmal (`kernFragen` in `cad_app.js`).
 - [ ] **7. `cad_fenster.js` hat 899 Zeilen**, 101 bis zur Grenze. Nähte:
       die Aktionen der Auswahl nach `cad_auswahl.js` – dann fällt der Haken

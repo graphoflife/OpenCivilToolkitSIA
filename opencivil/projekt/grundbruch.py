@@ -33,7 +33,8 @@ from dataclasses import dataclass, field
 from typing import List
 
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M3, KPA, M
-from opencivil.geotechnik.verhalten import Verhalten
+from opencivil.geotechnik.verhalten import Verhalten, fehlende_festigkeit
+from opencivil.projekt.boden import Festigkeitswerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.lesen import ProjektFehler, bereich
@@ -55,8 +56,12 @@ class GrundbruchkombinationEintrag(Beschreibung):
 
 
 @dataclass
-class GrundbruchEintrag(BauteilEintrag):
-    """Ein Flachfundament auf seinem Baugrund, mit seinen Einwirkungen."""
+class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
+    """
+    Ein Flachfundament auf seinem Baugrund, mit seinen Einwirkungen -- womit
+    der Boden traegt, erbt es von :class:`~opencivil.projekt.boden.Festigkeitswerte`,
+    wie Pfahl und Boeschung.
+    """
 
     BEZEICHNUNG = "Grundbruch"
     STAMM = "Fundament"
@@ -64,30 +69,14 @@ class GrundbruchEintrag(BauteilEintrag):
     kennung: str
     name: str
 
-    verhalten: Verhalten = Verhalten.DRAINIERT
-    """
-    Womit der Boden trägt: drainiert mit phi_k und c_k, undrainiert mit
-    s_u -- derselbe Schalter wie beim Pfahl (Benutzer, 2026-11-19). Bis
-    dahin hiess phi = 0 undrainiert, und c galt dann als s_u.
-    """
-
-    phi_k: float = bereich(30.0, heisst="φ_k", einheit=GRAD, ab=0.0, unter=90.0)
-    """Reibungswinkel, charakteristisch, in Grad -- drainiert."""
-
     gamma_phi: float = bereich(1.2, heisst="Partialfaktor γ_φ", ueber=0.0)
     """Partialfaktor des Reibungswinkels -- SIA 267:2013, 5.3.2.2."""
 
-    c_k: float = bereich(0.0, heisst="Kohäsion c", einheit=KPA, ab=0.0)
-    """
-    Kohäsion, charakteristisch, in kPa -- drainiert, und nur, wo sie
-    dauerhaft wirkt (SIA 267:2013, 8.5.1.6).
-    """
-
     gamma_c: float = bereich(1.5, heisst="Partialfaktor γ_c", ueber=0.0)
-    """Partialfaktor der Kohäsion."""
-
-    s_u: float = bereich(50.0, heisst="s_u,k", einheit=KPA, ab=0.0)
-    """Undrainierte Scherfestigkeit, charakteristisch, in kPa -- undrainiert."""
+    """
+    Partialfaktor der Kohäsion. Sie zählt nur, wo sie dauerhaft wirkt
+    (SIA 267:2013, 8.5.1.6).
+    """
 
     gamma_cu: float = bereich(1.5, heisst="Partialfaktor γ_cu", ueber=0.0)
     """
@@ -135,9 +124,9 @@ class GrundbruchEintrag(BauteilEintrag):
     beta: float = bereich(0.0, heisst="β", einheit=GRAD, ab=0.0, unter=90.0)
     """Neigung des Geländes in Grad, positiv vom Fundament weg abfallend."""
 
-    delta_faktor: float = bereich(1.0, heisst="δ_k/φ_k", ueber=0.0)
+    delta_faktor: float = bereich(1.0, heisst="δ_k/φ'_k", ueber=0.0)
     """
-    Sohlreibungswinkel im Verhältnis zum Reibungswinkel, delta_k/phi_k
+    Sohlreibungswinkel im Verhältnis zum Reibungswinkel, delta_k/phi'_k
     (SIA 267:2013, 8.4.1.1).
     """
 
@@ -187,9 +176,5 @@ class GrundbruchEintrag(BauteilEintrag):
             raise ProjektFehler(
                 f"b ist die kürzere Seite des Fundaments – die Länge L = {self.L:g} m "
                 f"muss mindestens so gross sein wie die Breite b = {self.b:g} m.", wo=wo, falsch=True)
-        # Wie beim Pfahl, je Schicht (``PfahlEintrag._festigkeiten``).
-        if self.drainiert and self.phi_k <= 0.0:
-            raise ProjektFehler(f"drainiert braucht φ_k über null; ohne Reibung "
-                                f"undrainiert rechnen, mit s_u,k.", wo=wo, falsch=True)
-        if self.verhalten is Verhalten.UNDRAINIERT and self.s_u <= 0.0:
-            raise ProjektFehler("undrainiert braucht s_u,k über null.", wo=wo, falsch=True)
+        if (satz := fehlende_festigkeit(self)) is not None:
+            raise ProjektFehler(f"{satz}.", wo=wo, falsch=True)

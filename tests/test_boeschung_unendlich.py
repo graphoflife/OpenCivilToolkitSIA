@@ -128,8 +128,8 @@ class TestPruefen(unittest.TestCase):
     def test_ohne_festigkeit_rot(self):
         [m] = hang_pruefen(Hang(20.0, 3.0, Boden(20.0, 21.0)), 10.0)
         self.assertTrue(m.fehler)
-        self.assertEqual(m.text, "Der Boden hat weder Reibung noch Kohäsion – drainiert braucht er φ'_k oder c'_k "
-                                 "über null.")
+        self.assertEqual(m.text,
+                         "Der Boden trägt nichts – drainiert braucht φ'_k oder c'_k über null.")
         befund = rechnen(Hang(20.0, 3.0, Boden(20.0, 21.0)), [m], BEMESSUNG, None, 1.0, 10.0)
         self.assertFalse(befund.bereit)
         self.assertIsNone(befund.ergebnis)

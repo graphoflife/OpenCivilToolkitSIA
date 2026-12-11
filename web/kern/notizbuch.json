@@ -8851,7 +8851,10 @@
       "stichworte": [
         "Verhalten",
         "Verhalten.beschriftung",
-        "Verhalten.erklaerung"
+        "Verhalten.erklaerung",
+        "Verhalten.festigkeiten",
+        "MitFestigkeit",
+        "fehlende_festigkeit"
       ]
     },
     {
@@ -10969,6 +10972,7 @@
         "Stueck",
         "Stueck.h",
         "Stueck.mitte",
+        "grenzen",
         "Profil",
         "Profil.tiefe",
         "Profil.schicht_bei",
@@ -11917,6 +11921,15 @@
       "stichworte": [
         "BlechdeckeEintrag",
         "BlechdeckeEintrag.form"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.boden",
+      "pfad": "Python/opencivil.projekt.boden.md",
+      "art": "modul",
+      "kurz": "womit ein Boden traegt, wie die Oberflaeche ihn beschreibt.",
+      "stichworte": [
+        "Festigkeitswerte"
       ]
     },
     {

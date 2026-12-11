@@ -1,5 +1,5 @@
 ---
-erzeugt: e87e87c2db8e
+erzeugt: 72a7101c21c4
 art: modul
 tags: [modul]
 ---
@@ -96,6 +96,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.beispiele_verbund]] – die Querschnitte im Verbund des Pruefprojekts.
 - [[opencivil.projekt.beispielsammlung]] – Beispiele zum Laden in die Sandbox.
 - [[opencivil.projekt.blechdecken]] – eine Blechverbunddecke, wie die Oberflaeche sie beschreibt.
+- [[opencivil.projekt.boden]] – womit ein Boden traegt, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.boeschung]] – eine Böschung, wie die Oberfläche sie beschreibt.
 - [[opencivil.projekt.datei]] – eine Projektdatei auf der Platte.
 - [[opencivil.projekt.datenfassung]] – in welcher Form eine Datei gespeichert ist, und wie eine aeltere in die heutige kommt.

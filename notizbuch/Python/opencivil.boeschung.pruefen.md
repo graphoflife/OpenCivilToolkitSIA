@@ -1,5 +1,5 @@
 ---
-erzeugt: 71e391903690
+erzeugt: bf2d1caaa9b4
 art: modul
 tags: [modul]
 ---
@@ -159,11 +159,12 @@ wie trocken.
 ### festigkeit_pruefen
 
 ```python
-def festigkeit_pruefen(boden: Boden, wer: str, pronomen: str, elemente: Tuple[str, ...]) -> Optional[Meldung]
+def festigkeit_pruefen(boden: Boden, wer: str, elemente: Tuple[str, ...]) -> Optional[Meldung]
 ```
 
 Ein Boden, der nichts trägt – None, wenn er Festigkeit hat. `wer`
-beginnt den Satz, «Die Schicht S1», `pronomen` nimmt ihn auf, «sie».
+beginnt den Satz, «Die Schicht S1». Anders als Grundbruch und Pfahl
+hält eine Böschung auch mit Kohäsion allein.
 
 ### schwer_pruefen
 

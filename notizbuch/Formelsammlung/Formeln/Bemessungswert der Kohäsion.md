@@ -1,5 +1,5 @@
 ---
-erzeugt: f99539ed8e64
+erzeugt: a3b655f44bcf
 art: formel
 tags: [formel]
 normstelle: "SIA 267:2013, 5.3.2.1, (5)"
@@ -10,14 +10,14 @@ normstelle: "SIA 267:2013, 5.3.2.1, (5)"
 *In der Herleitung: «Kohäsion, Bemessungswert»*
 
 $$
-c_{eff} = \frac{c_k}{\gamma_c}
+c_{eff} = \frac{c'_k}{\gamma_c}
 $$
 
 ## Grössen
 
 | Zeichen | Bedeutung | Einheit | Woher |
 | --- | --- | --- | --- |
-| $c_k$ | Kohäsion, charakteristisch | kPa | Vorgabe |
+| $c'_k$ | Kohäsion, charakteristisch | kPa | Vorgabe |
 | $\gamma_c$ | Partialfaktor der Kohäsion | – | Vorgabe |
 
 ## Beispiel
@@ -25,7 +25,7 @@ $$
 Mit den Zahlen aus dem Beispielprojekt:
 
 $$
-c_{eff} = \frac{c_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
+c_{eff} = \frac{c'_k}{\gamma_c} = \frac{0\,\mathrm{kPa}}{1.5} = 0\,\mathrm{kPa}
 $$
 
 ## Gebraucht von

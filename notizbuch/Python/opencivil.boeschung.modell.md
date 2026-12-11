@@ -1,5 +1,5 @@
 ---
-erzeugt: bf18f1f42e3f
+erzeugt: 6271781dc608
 art: modul
 tags: [modul]
 ---
@@ -616,7 +616,7 @@ x des Punktes, in dem sich die Strecken a–b und c–d kreuzen – None, wenn n
 
 - `Punkt = Tuple[float, float]` – Ein Punkt des Schnitts, `(x, y)` in m.
 - `TOLERANZ = 0.0001` – Wie nah zwei Lagen sein müssen, um gleich zu gelten – in m, ein Zehntel Millimeter.
-- `WERTE = {Verhalten.DRAINIERT: ('gamma', 'gamma_g', 'phi_k', 'c_k'), Verhalten…` – Welche Werte eines Bodens gelten, je Verhalten – für Maske, Prüfung und Herleitung.
+- `WERTE = {v: ('gamma', 'gamma_g', *v.festigkeiten) for v in Verhalten}` – Welche Werte eines Bodens gelten, je Verhalten – für Maske, Prüfung und Herleitung: die Raumlasten und, womit er so trägt ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|Verhalten.festigkeiten]]).
 - `WANDWERTE = {Wandwiderstand.GERECHNET: ('M_Rd', 'V_Rd'), Wandwiderstand.VON_HAND:…` – Welche Werte einer Wand gelten, je Widerstand – für Maske und Herleitung.
 
 ## Braucht

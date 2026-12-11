@@ -63,7 +63,7 @@ from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.pfahl import bettung, buch
 from opencivil.pfahl.bettung import Strecke
-from opencivil.pfahl.boden import Mantel
+from opencivil.pfahl.boden import Mantel, grenzen
 from opencivil.pfahl.pfahl import Kombination, Kopf, Pfahl, Tragglied
 
 #: Der Widerstandsbeiwert des Verformungsmoduls, wo eine zu kleine
@@ -233,14 +233,11 @@ class Pfahlsteifigkeit(Kennzahlprozedur):
         werte = Zwischenwerte(self.id)
         EA, EI = self._querschnitt(e, p, werte)
         n = len(self.pfahl.schichten)
-        grenzen, oben = [], 0.0
-        for i in range(1, n + 1):
-            grenzen.append((oben, oben + e.g(f"d_{i}").si))
-            oben = grenzen[-1][1]
+        lagen = grenzen([e.g(f"d_{i}").si for i in range(1, n + 1)])
         # Die Mantelreibung null eingegeben: der Mantel trägt dort nicht, auch elastisch nicht.
         mantel = tuple(s.mantel is not Mantel.EINGEBEN or e.g(f"q_s_{i}").si > 0.0
                        for i, s in enumerate(self.pfahl.schichten, start=1))
-        grund = Baugrund(tuple(grenzen), tuple(e.g(f"E_s_{i}").si for i in range(1, n + 1)),
+        grund = Baugrund(tuple(lagen), tuple(e.g(f"E_s_{i}").si for i in range(1, n + 1)),
                          mantel, e.g("t_K").si, e.g("L").si, e.g("D").si, e.g("t_red").si)
         self._bettung(e, p, werte, grund)
         # Mit dem charakteristischen Modul ist die Bettung am steifsten.

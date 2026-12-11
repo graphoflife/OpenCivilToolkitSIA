@@ -374,15 +374,20 @@ VORGABEN = (
 )
 
 
+#: Je Feld der Festigkeit eine Vorgabe der Schicht; welche gelten, sagt das Verhalten.
+_FESTIGKEIT = {
+    "phi_k": Feld("phi_k", r"\varphi'_k", GRAD, "Reibungswinkel der #, charakteristisch", 1,
+                  beschriftung="Reibungswinkel"),
+    "c_k": Feld("c_k", "c'_k", KPA, "Kohäsion der #, charakteristisch", 1,
+                beschriftung="Kohäsion", hinweis="zählt am Fuss und im Erdwiderstand quer"),
+    "s_u": Feld("s_u", "s_{u,k}", KPA, "Undrainierte Scherfestigkeit der #, charakteristisch",
+                1, beschriftung="Scherfestigkeit", schritt=5),
+}
+
+
 def _festigkeit(verhalten: Verhalten) -> Tuple[Feld, ...]:
-    """Drainiert φ'_k und c'_k, undrainiert s_u,k -- wie beim Grundbruch."""
-    if verhalten is Verhalten.UNDRAINIERT:
-        return (Feld("s_u", "s_{u,k}", KPA, "Undrainierte Scherfestigkeit der #, charakteristisch",
-                     1, beschriftung="Scherfestigkeit", schritt=5),)
-    return (Feld("phi_k", r"\varphi'_k", GRAD, "Reibungswinkel der #, charakteristisch", 1,
-                 beschriftung="Reibungswinkel"),
-            Feld("c_k", "c'_k", KPA, "Kohäsion der #, charakteristisch", 1,
-                 beschriftung="Kohäsion", hinweis="zählt am Fuss und im Erdwiderstand quer"))
+    """Drainiert φ'_k und c'_k, undrainiert s_u,k (:attr:`Verhalten.festigkeiten`)."""
+    return tuple(_FESTIGKEIT[feld] for feld in verhalten.festigkeiten)
 
 
 def _mantel(verhalten: Verhalten, mantel: Mantel) -> Tuple[Feld, ...]:

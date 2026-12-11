@@ -46,8 +46,8 @@ import { ausVorlage, eintragAendern, feldangabe, zustand } from './zustand.js';
 const HILFE = {
   boden: {
     zeilen: [
-      ['φ_eff', 'arctan(tan φ_k / γ_φ) nach SIA 267:2013, 5.3.2.1; γ_φ nach 5.3.2.2, Tabelle 1'],
-      ['c_eff', 'c_k / γ_c – die Kohäsion nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)'],
+      ['φ_eff', 'arctan(tan φ\'_k / γ_φ) nach SIA 267:2013, 5.3.2.1; γ_φ nach 5.3.2.2, Tabelle 1'],
+      ['c_eff', 'c\'_k / γ_c – die Kohäsion nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)'],
       ['s_u,d', 's_u,k / γ_cu, undrainiert; γ_cu nach SIA 267:2013, 5.3.2.2, Tabelle 1'],
       ['Feinkörnig', 'kurzzeitig undrainiert, langfristig drainiert: je ein Grundbruch für beide (SIA 267:2013, 8.5.1.5, 8.5.1.6)'],
       ['γ', 'eine Raumlast über und unter dem Wasser; das Buch nimmt unter ihm die gesättigte (Kap. 1.4), mit der feuchten wird γ\' etwas kleiner, auf der sicheren Seite'],
@@ -70,7 +70,7 @@ const HILFE = {
   },
   sohlreibung: {
     zeilen: [
-      ['δ_k', 'k_δ · φ_k, höchstens 35° (SIA 267:2013, 8.4.1.1)'],
+      ['δ_k', 'k_δ · φ\'_k, höchstens 35° (SIA 267:2013, 8.4.1.1)'],
       ['undrainiert', 'gleitet das Fundament im Boden: T_Rd = b · L · s_u,d / γ_R, Gl. (32) – ohne Sohlreibung'],
     ],
     formel: 'tan δ_d = tan δ_k / γ_φ',

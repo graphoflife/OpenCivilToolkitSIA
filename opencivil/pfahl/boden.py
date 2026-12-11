@@ -122,6 +122,20 @@ class Stueck:
         return 0.5 * (self.z_o + self.z_u)
 
 
+def grenzen(dicken: Sequence[float]) -> List[Tuple[float, float]]:
+    """
+    Ober- und Unterkante jeder Schicht, die Schichten untereinander ab null
+    -- in der Einheit der Dicken. Für das Profil und die Bettung; bis
+    2026-12-11 zählte jedes selbst.
+    """
+    heraus: List[Tuple[float, float]] = []
+    oben = 0.0
+    for d in dicken:
+        heraus.append((oben, oben + d))
+        oben += d
+    return heraus
+
+
 class Profil:
     """
     Die Schichten als Zahlen: ihre Grenzen, Raumlasten und das Wasser, in
@@ -130,11 +144,7 @@ class Profil:
 
     def __init__(self, dicken: Sequence[float], raumlasten: Sequence[float], t_w: float,
                  gamma_w: float) -> None:
-        self.grenzen: List[Tuple[float, float]] = []
-        oben = 0.0
-        for d in dicken:
-            self.grenzen.append((oben, oben + d))
-            oben += d
+        self.grenzen = grenzen(dicken)
         self.raumlasten = tuple(raumlasten)
         self.t_w = t_w
         self.gamma_w = gamma_w

@@ -86,6 +86,30 @@ export function text(x, y, teile, { klasse = '', anker = 'start', drehung = 0 } 
   return t;
 }
 
+/**
+ * Ein Zeichen des Kerns als Teile für `text`: «φ'_k» wird «φ'», { unten: 'k' }
+ * -- was hinter dem ersten Unterstrich steht, ist der Index.
+ */
+export function zeichenteile(zeichen) {
+  const [stamm, index] = zeichen.split(/_(.+)/);
+  return index ? [stamm, { unten: index }] : [stamm];
+}
+
+/**
+ * Wo die Schichten liegen, wie eingegeben: je Schicht Ober- und Unterkante,
+ * in m ab ihrem Anfang -- dem Terrain beim Pfahl, der Sohle bei der Setzung.
+ * Fürs Bild, auch bevor gerechnet ist. Bis 2026-12-11 stand es zeichengleich
+ * in pf_zeichnung.js und sz_zeichnung.js.
+ */
+export function lagen(schichten) {
+  let oben = 0;
+  return schichten.map((schicht) => {
+    const lage = { schicht, z_o: oben, z_u: oben + Math.max(schicht.d, 0) };
+    oben = lage.z_u;
+    return lage;
+  });
+}
+
 /** Ein Winkelbogen um `mitte` von Richtung `a` nach `b` (Winkel in px-Lage, rad). */
 export function bogen(mitte, r, a, b, klasse = 'gb-bogen') {
   let d = b - a;
