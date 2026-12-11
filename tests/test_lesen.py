@@ -19,7 +19,7 @@ from opencivil.projekt import (
     Gebrauchswahl, KnickVerformungswahl, KombinationEintrag, PostenEintrag, Projekt,
     ProjektFehler, QuerschnittEintrag,
 )
-from opencivil.projekt.querschnittsanalyse import SchubwandEintrag
+from opencivil.projekt.qa_elemente import SchubwandEintrag
 from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.projekt.lesen import eintragsklassen, felder_pruefen, feldtypen
 from opencivil.projekt.mappe import projekt_aus_datei

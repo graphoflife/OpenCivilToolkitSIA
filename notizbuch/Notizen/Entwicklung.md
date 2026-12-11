@@ -654,6 +654,27 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     den Satz seines Urteils zurück; `_leisten_schreiben` setzt daraus die
     vier Urteile zusammen, mit 20 statt 165 Zeilen.
   - Der Bericht bleibt Zeichen für Zeichen gleich.
+- **3.15 Die Elemente der Querschnittsanalyse aus einer Tafel** (2026-12-11).
+  - Wie der Kern die gezeichneten Teile sieht – mit Name, Kennung und
+    Lagen in mm –, rechnet `projekt/qa_elemente.py` über eine Tafel: je
+    Art eine Zeile, woher, wohin, wie sie auf Knoten verweist, und wo
+    nötig ein Haken für das, was ein Element dazu trägt (das Profil seine
+    Umrisse, die Blechverbunddecke ihre Form). Alle übrigen Felder der
+    Beschreibung kommen mit, ohne dass jemand sie abschreibt. Bis dahin
+    stand je Art eine eigene Schleife da, Feld für Feld, 117 Zeilen; ein
+    neues Feld kam erst an, wenn es jemand nachtrug, und sonst brach die
+    Rechnung mit einem KeyError ab.
+  - Dorthin zogen auch die Teile ohne eigene Datei: Knoten, Polygon, Stab,
+    Stablinie, Schubwand und Hilfslinie. `querschnittsanalyse.py` hat
+    statt 916 noch 555 Zeilen.
+  - Ein Test hält die Tafel vollständig: jede Liste der Analyse, deren
+    Teile auf Knoten verweisen, hat ihre Zeile, und jedes Feld kommt an,
+    auch ein neues (`tests/test_qa_elemente.py`).
+  - Die fünf gezeichneten Querschnitte des Prüfprojekts – Kastenträger,
+    Stütze, Spannbeton, Stahlträger, Holzträger – stehen in
+    `projekt/beispiele_analysen.py`, wie die im Verbund in
+    `beispiele_verbund.py`. `beispiele.py` hat statt 941 noch 783 Zeilen.
+  - Der Bericht bleibt Zeichen für Zeichen gleich.
 
 ---
 

@@ -564,7 +564,7 @@ class Spannglied(Bewehrungselement):
 
 def aus_glied(g: Mapping) -> Spannglied:
     """
-    Ein Spannglied der Beschreibung (:meth:`QuerschnittsanalyseEintrag.elemente`),
+    Ein Spannglied der Beschreibung (:func:`~opencivil.projekt.qa_elemente.elemente`),
     mit seinem Spannstahl als Baustoff unter ``stahl`` -- eines, dem nichts
     fehlt (:func:`was_fehlt`): sein Erzeugnis kommt aus Tabelle 7.
     """

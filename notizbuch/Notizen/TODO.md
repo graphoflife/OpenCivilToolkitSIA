@@ -116,7 +116,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
     hinter Aussparungen zählt ein Teilstück des Schnitts (1 mm) noch ganz
     oder gar nicht, je Grenze ±0.5 mm; neben den Ecken ist es seit 3.4
     genau. Dem Benutzer im Bericht zu Phase 3 zur Wahl stellen.
-- [ ] 3.15 Elemente der Querschnittsanalyse aus einer Tafel
+- [x] 3.15 Elemente der Querschnittsanalyse aus einer Tafel (2026-12-11)
 - [ ] 3.16 `lesen.py` teilen
 
 ### Phase 4 – Dienst und Bericht

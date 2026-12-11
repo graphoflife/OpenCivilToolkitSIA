@@ -46,38 +46,34 @@ from typing import Any, ClassVar, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.querschnitt.gesetzwahl import Rechenart, Werkstoffsatz
 from opencivil.nachweis.rechenwahl import FASERARTEN
-from opencivil.querschnitt.geometrie import VERSCHMIERT, Linienart
 from opencivil.querschnitt import vorlagen
 from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.projekt.eintraege import (
-    HAEUFIG_ANTEIL, QUASISTAENDIG_ANTEIL, Beschreibung, Gebrauchsliste, Gebrauchswahl,
-    JeMaterial, KnickEintrag, Querschnittsangaben, SpannungsfallEintrag, groesste_neigung,
-    kleinste_neigung, knickspalten, spannungsfallnamen,
+    HAEUFIG_ANTEIL, QUASISTAENDIG_ANTEIL, Gebrauchsliste, Gebrauchswahl, JeMaterial, KnickEintrag,
+    Querschnittsangaben, SpannungsfallEintrag, groesste_neigung, kleinste_neigung, knickspalten,
+    spannungsfallnamen,
 )
 from opencivil.projekt.fallnamen import Fallnamen
-from opencivil.core.einheiten import MM, MM2, N_PRO_MM2, M
+from opencivil.core.einheiten import MM, N_PRO_MM2, M
 from opencivil.material.holz import Feuchteklasse
-from opencivil.projekt.lesen import (
-    ProjektFehler, bereich, einer_von, je_material, ort_von, teil,
-)
-from opencivil.projekt.materialfelder import materialfeld, stoffe_des_felds
+from opencivil.projekt.lesen import ProjektFehler, bereich, je_material, ort_von, teil
 from opencivil.projekt.aus_system import AusSystemEintrag
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.netz import Netz, Ort, neue_kennung
 from opencivil.projekt.profile import ProfilEintrag
+from opencivil.projekt import qa_elemente
+from opencivil.projekt.qa_elemente import (
+    Elemente, FlaecheEintrag, HilfslinieEintrag, KnotenEintrag, SchubwandEintrag, StabEintrag,
+    StablinieEintrag,
+)
 from opencivil.projekt.qa_lastfaelle import QAGebrauchsfallEintrag, QALastfallEintrag
 from opencivil.projekt.schubfluss import SchnittEintrag, SchubflussfallEintrag
 from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.projekt.stabilitaet import QAStabilitaetEintrag
 from opencivil.stahlbau.stabilitaet import Knickkurve, Stabfall
-from opencivil.stahlprofile import lage as profillage
 from opencivil.stahlprofile import tabelle as profiltabelle
 from opencivil.verbund import blechdecke as bd
 from opencivil.verbund import duebel as vd
-
-#: Schnitte eines Buegels durch eine Schubwand: so viele Schenkel kreuzen sie.
-SCHNITTE = range(1, 9)
-
 
 def _punkt(roh: Any, wo: str) -> List[float]:
     """Ein Punkt ``[y, z]`` -- zwei Zahlen, sonst ein Satz, was fehlt."""
@@ -90,153 +86,8 @@ def _punkt(roh: Any, wo: str) -> List[float]:
 
 
 # ===========================================================================
-# Die Teile
+# Wahlen und Faelle, wie die Analyse sie fuehrt
 # ===========================================================================
-
-
-@dataclass
-class KnotenEintrag(Beschreibung):
-    """Ein Punkt der Zeichnung, in mm. Die Elemente verweisen mit seiner Kennung auf ihn."""
-
-    IM_ORT = "Knoten"
-
-    kennung: str = ""
-    y: float = bereich(0.0, heisst="y", einheit=MM)
-    z: float = bereich(0.0, heisst="z", einheit=MM)
-
-
-@dataclass
-class FlaecheEintrag(Beschreibung):
-    """Ein Polygon des Querschnitts. Ohne Material ist es eine Aussparung."""
-
-    IM_ORT = "Polygon"
-    """In der Zeichnung heisst eines ohne Material «Aussparung» (:meth:`QuerschnittsanalyseEintrag.elemente`)."""
-
-    kennung: str = ""
-    knoten: List[str] = field(default_factory=list)
-    """Die Ecken als Knoten, der Reihe nach; die erste wird am Ende nicht wiederholt."""
-
-    material: str = materialfeld("beton", "baustahl", "holz")
-    """
-    Kennung des Materials -- Beton, Baustahl oder Holz; leer heisst
-    Aussparung. Woraus die Flaechen sind, bestimmt die Bauweise der Analyse
-    (:mod:`~opencivil.querschnitt.bauweise`).
-    """
-
-    ueberdeckung: float = bereich(0.0, heisst="Überdeckung c", einheit=MM, ab=0.0)
-    """
-    Die Ueberdeckung der Bewehrung in mm, eine Hilfe beim Zeichnen: ueber null
-    zeigt das Zeichenfenster das Polygon so weit nach innen gerueckt -- bei
-    einer Aussparung nach aussen -- und «Überdeckung beachten» schiebt
-    Bewehrung hinein (:func:`~opencivil.querschnitt.geometrie.stab_in_ueberdeckung`).
-    Gerechnet wird mit ihr nicht.
-    """
-
-    @property
-    def ist_aussparung(self) -> bool:
-        return not self.material
-
-
-@dataclass
-class StabEintrag(Beschreibung):
-    """Ein einzelner Bewehrungsstab, an einem Knoten."""
-
-    IM_ORT = "Stab"
-
-    kennung: str = ""
-    knoten: str = ""
-    durchmesser: float = bereich(16.0, heisst="Durchmesser", einheit=MM, ueber=0.0)
-    stahl: str = materialfeld("betonstahl")
-
-
-@dataclass
-class StablinieEintrag(Beschreibung):
-    """
-    Eine Linie von Staeben -- oder eine verschmierte Stahlflaeche.
-
-    Je Art ein eigenes Feld fuer die Menge: wer die Art wechselt und wieder
-    zurueck, findet seine Zahl noch vor. Welche gilt, sagt ``art``.
-    """
-
-    IM_ORT = "Linie"
-
-    kennung: str = ""
-    von: str = ""
-    bis: str = ""
-    """Anfang und Ende als Knoten."""
-
-    art: Linienart = Linienart.TEILUNG
-    durchmesser: float = bereich(16.0, heisst="Durchmesser", einheit=MM, ueber=0.0)
-    """Bei Anzahl und Teilung -- und bei verschmierten Staeben -- der Stabdurchmesser in mm."""
-
-    flaeche: float = bereich(1000.0, heisst="Stahlfläche", einheit=MM2, ueber=0.0)
-    """Bei Art «Fläche» die ganze Stahlflaeche der Linie in mm² -- von Hand."""
-
-    verschmiert: str = einer_von(VERSCHMIERT, "flaeche")
-    """
-    Bei Art «Fläche», wie die Stahlflaeche angegeben ist: ``flaeche`` von Hand
-    -- oder ``staebe``: Staebe ``durchmesser`` im Abstand ``teilung`` ueber
-    ``laenge``, verschmiert (Benutzer, 2026-10-24).
-    """
-
-    laenge: Optional[float] = bereich(None, heisst="Länge", einheit=MM, ueber=0.0)
-    """Bei verschmierten Staeben die Laenge in mm, ueber die sie liegen -- leer: die der Linie."""
-
-    anzahl: float = bereich(5.0, heisst="Stabzahl", ab=1.0)
-    teilung: float = bereich(150.0, heisst="Teilung", einheit=MM, ueber=0.0)
-    """
-    Bei Art «Teilung» der Wunschabstand in mm -- gerundet auf einen, der
-    aufgeht; bei verschmierten Staeben ihr Abstand, wie er ist.
-    """
-
-    starteisen: bool = True
-    endeisen: bool = True
-    stahl: str = materialfeld("betonstahl")
-
-
-@dataclass
-class SchubwandEintrag(Beschreibung):
-    """
-    Eine Schubwand: eine Linie ueber dem Querschnitt, mit Dicke und Buegeln.
-
-    Ihre Laenge ist der Hebelarm des Fachwerks -- gezeichnet wird sie darum
-    von Gurt zu Gurt. Die Teilung ``s`` gilt in Laengsrichtung des Bauteils;
-    im Schnitt ist sie nicht zu sehen.
-    """
-
-    IM_ORT = "Wand"
-
-    kennung: str = ""
-    von: str = ""
-    bis: str = ""
-    """Anfang und Ende als Knoten. Die Richtung zaehlt: sie gibt dem Schubfluss sein Vorzeichen."""
-
-    dicke: float = bereich(200.0, heisst="Dicke b_w", einheit=MM, ueber=0.0)
-    durchmesser: float = bereich(10.0, heisst="Bügeldurchmesser", einheit=MM, ab=0.0)
-    """Null: ohne Buegel."""
-
-    teilung: float = bereich(150.0, heisst="Bügelteilung", einheit=MM, ueber=0.0)
-    """In Laengsrichtung."""
-
-    schnitte: int = einer_von(SCHNITTE, 2)
-    """Wie viele Buegelschenkel die Wand kreuzen, 1 bis 8."""
-
-    stahl: str = materialfeld("betonstahl")
-
-
-@dataclass
-class HilfslinieEintrag(Beschreibung):
-    """
-    Eine Linie, die nur der Konstruktion dient: an ihr fangen, an ihr messen.
-    Gerechnet wird mit ihr nicht. Geschlossene Hilfslinien lassen sich im
-    Zeichenfenster zu einer Flaeche machen.
-    """
-
-    IM_ORT = "Hilfslinie"
-
-    kennung: str = ""
-    von: str = ""
-    bis: str = ""
 
 
 @dataclass
@@ -286,102 +137,6 @@ class QASpannungsfallEintrag(SpannungsfallEintrag):
     """
 
     richtung: Zugseite = Zugseite.UNTEN
-
-
-# ===========================================================================
-# Die Elemente, wie der Kern sie sieht
-# ===========================================================================
-
-
-@dataclass(frozen=True)
-class Elemente:
-    """
-    Die Elemente einer Analyse, so wie der Kern sie prueft und rechnet:
-    Koordinaten in mm, und je Element ``name`` und ``kennung``.
-
-    Der Name zaehlt je Art ab 1 -- «Polygon 1», «Aussparung 2», «Profil 1»,
-    «Stab 1», «Linie 1», «Wand 3» -- und steht so in Berichten und Meldungen. Die
-    Kennung ist die des Elements (``F1``, ``L4``); an ihr erkennt die
-    Oberflaeche, welches gemeint ist. Die Namen werden hier vergeben und
-    nirgends sonst -- vorher entstanden sie an fuenf Stellen.
-
-    Ein Element, das auf einen Knoten verweist, den es nicht gibt, steht in
-    keiner Liste, sondern in ``fehler``. Sein Name bleibt reserviert: die
-    Elemente danach heissen weiter so wie vorher.
-    """
-
-    polygone: List[dict]
-    """Je Polygon ``punkte``, ``material`` (leer: Aussparung) und ``ueberdeckung``."""
-
-    staebe: List[dict]
-    """Je Stab ``lage``, ``durchmesser`` und ``stahl``."""
-
-    linien: List[dict]
-    """Je Stablinie die Felder der Beschreibung, ``von`` und ``bis`` als Punkte."""
-
-    waende: List[dict]
-    """Je Schubwand die Felder der Beschreibung, ``von`` und ``bis`` als Punkte."""
-
-    spannglieder: List[dict] = field(default_factory=list)
-    """Je Spannglied die Felder der Beschreibung, ``lage`` als Punkt."""
-
-    hilfslinien: List[dict] = field(default_factory=list)
-    """Je Hilfslinie ``von`` und ``bis`` -- gerechnet wird mit ihnen nichts."""
-
-    schnitte: List[dict] = field(default_factory=list)
-    """Je Schnitt ``von`` und ``bis`` als Punkte und ``seite``, die des Pfeils."""
-
-    profile: List[dict] = field(default_factory=list)
-    """
-    Je Stahlprofil die Felder der Beschreibung, ``lage`` als Punkt -- die
-    Mitte --, dazu ``umrisse`` in der Zeichnung (der erste aussen, dann die
-    Loecher), ``beschreibung``: «HEB 300, um 90° gedreht», und all das in
-    einem: ``profillage`` (:class:`~opencivil.stahlprofile.lage.Profillage`).
-    """
-
-    blechdecken: List[dict] = field(default_factory=list)
-    """
-    Je Blechverbunddecke ``beton``, ``blech``, ``lage`` als Punkt -- die
-    Ecke links unten -- und ``form`` (:class:`~opencivil.querschnitt.profilblech.Blechform`),
-    dazu ``namen``: je Materialfeld, wie Meldungen und Bericht den Teil
-    nennen, «Blechverbunddecke 1, Beton» -- die Decke hat zwei Materialien,
-    und «Blechverbunddecke 1: noch kein Material gewählt» sagte nicht, welches.
-    """
-
-    fehler: List[dict] = field(default_factory=list)
-    """Was sich nicht aufloesen liess: ``text`` und ``elemente`` (Kennungen), wie eine Meldung."""
-
-    @property
-    def flaechen(self) -> List[dict]:
-        """
-        Jede Flaeche, wie Pruefung und Rechnung sie sehen: erst die Polygone,
-        in ihrer Folge, dann je Profil sein Umriss aus Baustahl und seine
-        Loecher als Aussparungen, «Profil 1, innen», dann je
-        Blechverbunddecke ihr Beton ueber dem Blech. Je Flaeche ``name``,
-        ``kennung`` (beim Profil auch die des Lochs), ``punkte``,
-        ``aussparung``, ``material``, ``stoffe`` -- die Arten von Material,
-        die das Element nimmt --, ``ueberdeckung`` (beim Profil null) und
-        ``profil``: beim Umriss eines Profils seine Lage, sonst ``None``. Ein
-        Polygon ohne Material ist eine Aussparung, ein Profil ohne Baustahl
-        nicht: ihm fehlt die Wahl. Gerechnet wird mit Flaechen; ein Profil ist
-        eine wie jede, nur kennt der Stahlbau aus seiner Lage seine Bleche.
-        """
-        flaeche, profil = (stoffe_des_felds(FlaecheEintrag, "material"),
-                           stoffe_des_felds(ProfilEintrag, "stahl"))
-        teile = [{**f, "aussparung": not f["material"], "stoffe": flaeche, "profil": None}
-                 for f in self.polygone]
-        for p in self.profile:
-            aussen, *loecher = p["umrisse"]
-            teil = {"kennung": p["kennung"], "stoffe": profil, "ueberdeckung": 0.0}
-            teile.append({**teil, "name": p["name"], "punkte": tuple(aussen), "aussparung": False,
-                          "material": p["stahl"], "profil": p["profillage"]})
-            teile += [{**teil, "name": f"{p['name']}, innen", "punkte": tuple(loch),
-                       "aussparung": True, "material": "", "profil": None} for loch in loecher]
-        beton = stoffe_des_felds(BlechdeckeEintrag, "beton")
-        teile += [{"name": d["namen"]["beton"], "kennung": d["kennung"], "punkte": d["form"].beton,
-                   "aussparung": False, "material": d["beton"], "stoffe": beton,
-                   "ueberdeckung": 0.0, "profil": None} for d in self.blechdecken]
-        return teile
 
 
 # ===========================================================================
@@ -555,124 +310,8 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
                     or self.stablinien or self.spannglieder or self.schubwaende)
 
     def elemente(self) -> Elemente:
-        """Die Elemente mit Name und Kennung, Koordinaten in mm -- siehe :class:`Elemente`."""
-        lage: Dict[str, Tuple[float, float]] = {}
-        for k in self.knoten:
-            lage.setdefault(k.kennung, (k.y, k.z))
-        fehler: List[dict] = []
-        gesehen: Dict[str, str] = {}
-
-        def benannt(name: str, kennung: str, **felder: Any) -> dict:
-            return {"name": name, "kennung": kennung or name, **felder}
-
-        def doppelt(name: str, kennung: str) -> None:
-            if not kennung:
-                return
-            if kennung in gesehen:
-                fehler.append({"text": f"{name} und {gesehen[kennung]} haben dieselbe "
-                                       f"Kennung '{kennung}'.", "elemente": [kennung]})
-            gesehen.setdefault(kennung, name)
-
-        def orte(name: str, kennung: str, *verweise: str) -> Optional[List[Tuple[float, float]]]:
-            """Die Lagen der Knoten -- oder ``None`` und ein Satz, welcher fehlt."""
-            doppelt(name, kennung)
-            for v in verweise:
-                if not isinstance(v, str):
-                    # Von Hand gebaut, mit einem Punkt statt eines Knotens.
-                    fehler.append({"text": f"{name} verweist mit {v!r} statt mit der Kennung "
-                                           f"eines Knotens – gezeichnet wird mit dem "
-                                           f"Baukasten (polygon, stab, stablinie, …).",
-                                   "elemente": [kennung or name]})
-                    return None
-                if v not in lage:
-                    fehler.append({"text": f"{name}: den Knoten '{v or '?'}' gibt es nicht.",
-                                   "elemente": [kennung or name]})
-                    return None
-            return [lage[v] for v in verweise]
-
-        polygone, staebe, linien, waende, hilfslinien, glieder, profile = [], [], [], [], [], [], []
-        schnitte: List[dict] = []
-        decken: List[dict] = []
-        # Je Element sein Wort und seine Nummer, wie in Meldungen ueber seine
-        # Felder (``IM_ORT``); ein Polygon ohne Material ist eine Aussparung.
-        for i, f in enumerate(self.flaechen, start=1):
-            name = f"{f.IM_ORT if f.material else 'Aussparung'} {i}"
-            ecken = orte(name, f.kennung, *f.knoten)
-            if ecken is not None:
-                polygone.append(benannt(name, f.kennung, punkte=tuple(ecken),
-                                        material=f.material, ueberdeckung=f.ueberdeckung))
-        for i, p in enumerate(self.profile, start=1):
-            name = f"{p.IM_ORT} {i}"
-            ort = orte(name, p.kennung, p.knoten)
-            if ort is None:
-                continue
-            liegt = profillage.Profillage(p.profil, ort[0], p.drehung, p.gespiegelt)
-            try:
-                umrisse = liegt.umrisse
-            except KeyError as grund:
-                fehler.append({"text": f"{name}: {grund.args[0]}", "elemente": [p.kennung or name]})
-                continue
-            profile.append(benannt(
-                name, p.kennung, lage=ort[0], profil=p.profil, stahl=p.stahl,
-                drehung=p.drehung, gespiegelt=p.gespiegelt, umrisse=umrisse,
-                beschreibung=liegt.beschreibung, profillage=liegt))
-        for i, d in enumerate(self.blechdecken, start=1):
-            name = f"{d.IM_ORT} {i}"
-            ort = orte(name, d.kennung, d.knoten)
-            if ort is not None:
-                decken.append(benannt(name, d.kennung, lage=ort[0], beton=d.beton,
-                                      blech=d.blech, form=d.form(ort[0]),
-                                      namen={"beton": f"{name}, Beton", "blech": f"{name}, Blech"}))
-        if len(decken) > 1:
-            fehler.append({"text": f"{', '.join(d['name'] for d in decken)}: eine Analyse "
-                                   f"rechnet eine Blechverbunddecke – die übrigen löschen.",
-                           "elemente": [d["kennung"] for d in decken]})
-        for i, s in enumerate(self.staebe, start=1):
-            name = f"{s.IM_ORT} {i}"
-            ort = orte(name, s.kennung, s.knoten)
-            if ort is not None:
-                staebe.append(benannt(name, s.kennung, lage=ort[0],
-                                      durchmesser=s.durchmesser, stahl=s.stahl))
-        for i, g in enumerate(self.spannglieder, start=1):
-            name = f"{g.IM_ORT} {i}"
-            ort = orte(name, g.kennung, g.knoten)
-            if ort is not None:
-                glieder.append(benannt(
-                    name, g.kennung, lage=ort[0], stahl=g.stahl,
-                    flaechenangabe=g.flaechenangabe, durchmesser=g.durchmesser,
-                    anzahl=g.anzahl, flaeche=g.flaeche, art=g.art, wirkung=g.wirkung,
-                    anteil_p0=g.anteil_p0, anteil_pinf=g.anteil_pinf, verbund=g.verbund,
-                    neigung=g.neigung))
-        for i, l in enumerate(self.stablinien, start=1):
-            name = f"{l.IM_ORT} {i}"
-            ende = orte(name, l.kennung, l.von, l.bis)
-            if ende is not None:
-                linien.append(benannt(
-                    name, l.kennung, von=ende[0], bis=ende[1], art=l.art,
-                    durchmesser=l.durchmesser, flaeche=l.flaeche, verschmiert=l.verschmiert,
-                    laenge=l.laenge, anzahl=l.anzahl, teilung=l.teilung,
-                    starteisen=l.starteisen, endeisen=l.endeisen, stahl=l.stahl))
-        for i, w in enumerate(self.schubwaende, start=1):
-            name = f"{w.IM_ORT} {i}"
-            ende = orte(name, w.kennung, w.von, w.bis)
-            if ende is not None:
-                waende.append(benannt(
-                    name, w.kennung, von=ende[0], bis=ende[1], dicke=w.dicke,
-                    durchmesser=w.durchmesser, teilung=w.teilung, schnitte=w.schnitte,
-                    stahl=w.stahl))
-        for i, h in enumerate(self.hilfslinien, start=1):
-            name = f"{h.IM_ORT} {i}"
-            ende = orte(name, h.kennung, h.von, h.bis)
-            if ende is not None:
-                hilfslinien.append(benannt(name, h.kennung, von=ende[0], bis=ende[1]))
-        for i, s in enumerate(self.schnitte, start=1):
-            name = f"{s.IM_ORT} {i}"
-            ende = orte(name, s.kennung, s.von, s.bis)
-            if ende is not None:
-                schnitte.append(benannt(name, s.kennung, von=ende[0], bis=ende[1], seite=s.seite))
-        return Elemente(polygone=polygone, staebe=staebe, linien=linien, waende=waende,
-                        spannglieder=glieder, hilfslinien=hilfslinien, profile=profile,
-                        blechdecken=decken, schnitte=schnitte, fehler=fehler)
+        """Die Elemente mit Name und Kennung, Koordinaten in mm (:func:`.qa_elemente.elemente`)."""
+        return qa_elemente.elemente(self)
 
     # -- Zeichnen ohne Oberflaeche -------------------------------------------
 

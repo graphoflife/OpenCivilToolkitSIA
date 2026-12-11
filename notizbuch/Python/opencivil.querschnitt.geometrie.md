@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c67e216a3a7
+erzeugt: 149235903d77
 art: modul
 tags: [modul]
 ---
@@ -433,7 +433,7 @@ Die ganze Stahlflaeche einer Stablinie in mm² – die eine Stelle dafuer.
 Verschmiert die Flaeche von Hand oder aus Staeben
 ([[opencivil.querschnitt.geometrie#verschmierte_flaeche|verschmierte_flaeche]], ohne eigene Laenge ueber `laenge`, die
 der Linie); sonst ihre `staebe` Staebe. `linie` ist die Beschreibung,
-wie [[opencivil.projekt.querschnittsanalyse#QuerschnittsanalyseEintrag.elemente|elemente]] sie
+wie [[opencivil.projekt.qa_elemente#elemente|elemente]] sie
 liefert.
 
 ### aequivalenter_durchmesser
@@ -584,7 +584,7 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.platte]]
-- [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.qa_elemente]]
 - [[opencivil.querschnitt.abtrennen]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.bewehrungselemente]]

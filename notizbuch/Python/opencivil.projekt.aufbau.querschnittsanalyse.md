@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d059eb72e50
+erzeugt: 23052d7a5f62
 art: modul
 tags: [modul]
 ---
@@ -141,7 +141,7 @@ Normalkraft, plastisch, und Querkraft und Laengsschub, sobald einer
 `V_z` hat – beide lesen ihre Widerstaende aus den Kennzahlen. Die
 Decke traegt in einer Richtung: ein Lastfall mit `M_z`, `V_y` oder
 `T` sagt, dass sie nicht nachgewiesen werden. Eine Analyse rechnet
-eine Decke ([[opencivil.projekt.querschnittsanalyse#QuerschnittsanalyseEintrag.elemente|QuerschnittsanalyseEintrag.elemente]]).
+eine Decke ([[opencivil.projekt.qa_elemente#elemente|elemente]]).
 
 ### _holz
 
@@ -277,6 +277,7 @@ seine Art fuer die Sorte nicht, fehlt die Wahl noch ([[opencivil.querschnitt.spa
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.spannglieder]]

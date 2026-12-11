@@ -378,7 +378,7 @@ class Schnitt:
 def aus_schnitt(s: Mapping) -> Schnitt:
     """
     Ein Schnitt der Beschreibung, wie
-    :meth:`~opencivil.projekt.querschnittsanalyse.QuerschnittsanalyseEintrag.elemente`
+    :func:`~opencivil.projekt.qa_elemente.elemente`
     ihn gibt.
     """
     return Schnitt(name=s["name"], kennung=s["kennung"], von=tuple(s["von"]),

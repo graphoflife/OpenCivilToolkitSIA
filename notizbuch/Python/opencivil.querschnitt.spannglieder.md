@@ -1,5 +1,5 @@
 ---
-erzeugt: fe7392ae66b1
+erzeugt: 4d96161e31f5
 art: modul
 tags: [modul]
 ---
@@ -504,7 +504,7 @@ Ein Quadrat seiner Flaeche, wie ein Stab – im Verbund rechnet das Werkzeug kei
 def aus_glied(g: Mapping) -> Spannglied
 ```
 
-Ein Spannglied der Beschreibung ([[opencivil.projekt.querschnittsanalyse#QuerschnittsanalyseEintrag.elemente|QuerschnittsanalyseEintrag.elemente]]),
+Ein Spannglied der Beschreibung ([[opencivil.projekt.qa_elemente#elemente|elemente]]),
 mit seinem Spannstahl als Baustoff unter `stahl` – eines, dem nichts
 fehlt ([[opencivil.querschnitt.spannglieder#was_fehlt|was_fehlt]]): sein Erzeugnis kommt aus Tabelle 7.
 

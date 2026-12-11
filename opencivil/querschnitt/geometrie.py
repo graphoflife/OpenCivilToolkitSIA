@@ -676,7 +676,7 @@ def linienflaeche(linie: Mapping[str, Any], laenge: float, staebe: int) -> float
     Verschmiert die Flaeche von Hand oder aus Staeben
     (:func:`verschmierte_flaeche`, ohne eigene Laenge ueber ``laenge``, die
     der Linie); sonst ihre ``staebe`` Staebe. ``linie`` ist die Beschreibung,
-    wie :meth:`~opencivil.projekt.QuerschnittsanalyseEintrag.elemente` sie
+    wie :func:`~opencivil.projekt.qa_elemente.elemente` sie
     liefert.
     """
     if Linienart(linie["art"]) is not Linienart.FLAECHE:

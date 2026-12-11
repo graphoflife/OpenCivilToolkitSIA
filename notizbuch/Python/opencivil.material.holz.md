@@ -1,5 +1,5 @@
 ---
-erzeugt: 27ff3f2a1da8
+erzeugt: 0e23eed90832
 art: modul
 tags: [modul]
 ---
@@ -264,7 +264,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - [[opencivil.nachweis.qa_holz_kennzahlen]]
 - [[opencivil.nachweis.qa_holz_stabilitaet]]
 - [[opencivil.nachweis.qa_holz_werte]]
-- [[opencivil.projekt.beispiele]]
+- [[opencivil.projekt.beispiele_analysen]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.web.api]]
 

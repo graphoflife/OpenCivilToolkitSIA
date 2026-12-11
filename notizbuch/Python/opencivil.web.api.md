@@ -1,5 +1,5 @@
 ---
-erzeugt: c8aba6b77a40
+erzeugt: beeb4ca69c3a
 art: modul
 tags: [modul]
 ---
@@ -287,6 +287,7 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.qa_lastfaelle]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.setzung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: c354a817a0e8
+erzeugt: c0eb8a68c139
 art: modul
 tags: [modul]
 ---
@@ -59,4 +59,5 @@ Ein Stahlprofil an einem Knoten – siehe Dateikopf.
 
 ## Gebraucht von
 
+- [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.querschnittsanalyse]]

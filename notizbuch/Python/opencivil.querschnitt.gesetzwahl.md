@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a18fc43e0de
+erzeugt: efe811691309
 art: modul
 tags: [modul]
 ---
@@ -634,6 +634,7 @@ der Wahl ([[opencivil.querschnitt.gesetzwahl#Rechenwahl|Rechenwahl.modul]]), ohn
 - [[opencivil.pfahl.quer]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.beispiele]]
+- [[opencivil.projekt.beispiele_analysen]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.schubfluss]]

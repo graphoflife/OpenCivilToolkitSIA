@@ -192,7 +192,7 @@ class Zeichnung:
     gerechnet wird nur, was ganz stimmt. Dieselben Pruefungen an einer Stelle.
 
     Jedes Element ist ein Woerterbuch mit ``name`` und ``kennung``, wie sie
-    :meth:`QuerschnittsanalyseEintrag.elemente` vergibt -- benannt wird hier
+    :func:`~opencivil.projekt.qa_elemente.elemente` vergibt -- benannt wird hier
     nichts. ``polygone`` tragen ``punkte``, ``traegt`` (ohne Material ist
     es eine Aussparung), ``beton``: ob Bewehrung in ihm liegen darf
     (:data:`~opencivil.querschnitt.bauweise.BEWEHRT`), und ``profil``: beim

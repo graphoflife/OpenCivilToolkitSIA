@@ -1,5 +1,5 @@
 ---
-erzeugt: aeabaaf26d42
+erzeugt: 34f9b15fa3e8
 art: modul
 tags: [modul]
 ---
@@ -350,7 +350,7 @@ Kraft: eine neue Zeile bringt keine Einwirkung mit (Benutzer,
 
 ## Konstanten
 
-- `MENGEN = (Linienart.TEILUNG, Linienart.ANZAHL)` – Wie ein Posten der Platte seine Menge angibt – wie eine Stablinie ([[opencivil.projekt.querschnittsanalyse#StablinieEintrag|StablinieEintrag]]), aber ohne verschmierte Flaeche: als Teilung oder als Stabzahl.
+- `MENGEN = (Linienart.TEILUNG, Linienart.ANZAHL)` – Wie ein Posten der Platte seine Menge angibt – wie eine Stablinie ([[opencivil.projekt.qa_elemente#StablinieEintrag|StablinieEintrag]]), aber ohne verschmierte Flaeche: als Teilung oder als Stabzahl.
 
 ## Braucht
 

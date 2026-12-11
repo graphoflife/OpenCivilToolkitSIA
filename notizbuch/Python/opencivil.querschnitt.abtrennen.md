@@ -1,5 +1,5 @@
 ---
-erzeugt: 012175fd7cd0
+erzeugt: 0ce5a8b3c0bb
 art: modul
 tags: [modul]
 ---
@@ -242,7 +242,7 @@ def aus_schnitt(s: Mapping) -> Schnitt
 ```
 
 Ein Schnitt der Beschreibung, wie
-[[opencivil.projekt.querschnittsanalyse#QuerschnittsanalyseEintrag.elemente|elemente]]
+[[opencivil.projekt.qa_elemente#elemente|elemente]]
 ihn gibt.
 
 

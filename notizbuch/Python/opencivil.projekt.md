@@ -1,5 +1,5 @@
 ---
-erzeugt: 72a7101c21c4
+erzeugt: a7c2ab4407f5
 art: modul
 tags: [modul]
 ---
@@ -90,6 +90,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.baukasten]] – Projekte in Python bauen, ohne Oberflaeche.
 - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
+- [[opencivil.projekt.beispiele_analysen]] – die gezeichneten Querschnitte des Pruefprojekts.
 - [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
 - [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.
 - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
@@ -118,6 +119,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.platte]] – eine Platte, wie die Oberflaeche sie beschreibt.
 - [[opencivil.projekt.profile]] – ein Stahlprofil, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.projekt]] – das Projekt als Ganzes.
+- [[opencivil.projekt.qa_elemente]] – die Elemente einer Querschnittsanalyse, wie der Kern sie sieht.
 - [[opencivil.projekt.qa_lastfaelle]] – die Lastfaelle einer Querschnittsanalyse und die Spalten ihrer Maske.
 - [[opencivil.projekt.querschnittsanalyse]] – ein gezeichneter Querschnitt, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.schubfluss]] – Schnitte und Lastfaelle des Schubflusses, wie beschrieben.
@@ -146,6 +148,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.setzung]]
 - [[opencivil.projekt.skript]]

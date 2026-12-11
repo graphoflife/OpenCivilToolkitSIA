@@ -1,5 +1,5 @@
 ---
-erzeugt: ad24c4cbd3f4
+erzeugt: b41792b10395
 art: modul
 tags: [modul]
 ---
@@ -197,7 +197,7 @@ zeigt sie alle auf einmal, jede an ihrem Element. Das Bauteil
 gerechnet wird nur, was ganz stimmt. Dieselben Pruefungen an einer Stelle.
 
 Jedes Element ist ein Woerterbuch mit `name` und `kennung`, wie sie
-[[opencivil.querschnitt.analyse#Zeichnung|QuerschnittsanalyseEintrag.elemente]] vergibt – benannt wird hier
+[[opencivil.projekt.qa_elemente#elemente|elemente]] vergibt – benannt wird hier
 nichts. `polygone` tragen `punkte`, `traegt` (ohne Material ist
 es eine Aussparung), `beton`: ob Bewehrung in ihm liegen darf
 ([[opencivil.querschnitt.bauweise#Konstanten|BEWEHRT]]), und `profil`: beim

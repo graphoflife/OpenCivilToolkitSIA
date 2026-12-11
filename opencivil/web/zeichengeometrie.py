@@ -32,9 +32,7 @@ from opencivil.projekt.aufbau.kern import baustoff_im_werk, materialgrund
 from opencivil.projekt.aufbau.querschnittsanalyse import ohne_analysen, ohne_nachweise
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.materialfelder import stoffe_des_felds
-from opencivil.projekt.querschnittsanalyse import (
-    SchubwandEintrag, StabEintrag, StablinieEintrag,
-)
+from opencivil.projekt.qa_elemente import SchubwandEintrag, StabEintrag, StablinieEintrag
 from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.stahlprofile import lage as profillage
 from opencivil.querschnitt.abtrennen import aus_schnitt

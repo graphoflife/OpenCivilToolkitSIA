@@ -44,7 +44,7 @@ from opencivil.projekt.materialfelder import materialfeld
 # ===========================================================================
 
 #: Wie ein Posten der Platte seine Menge angibt -- wie eine Stablinie
-#: (:class:`~opencivil.projekt.querschnittsanalyse.StablinieEintrag`), aber
+#: (:class:`~opencivil.projekt.qa_elemente.StablinieEintrag`), aber
 #: ohne verschmierte Flaeche: als Teilung oder als Stabzahl.
 MENGEN = (Linienart.TEILUNG, Linienart.ANZAHL)
 

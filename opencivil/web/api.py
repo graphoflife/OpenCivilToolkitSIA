@@ -59,7 +59,8 @@ from opencivil.projekt.qa_lastfaelle import (
     GEBRAUCHSSPALTEN, LASTFALLSPALTEN, QAGebrauchsfallEintrag, QALastfallEintrag,
 )
 from opencivil.projekt.eintraege import KNICKSPALTEN, KnickEintrag
-from opencivil.projekt.querschnittsanalyse import QAKNICKSPALTEN, SCHNITTE, QAKnickEintrag
+from opencivil.projekt.querschnittsanalyse import QAKNICKSPALTEN, QAKnickEintrag
+from opencivil.projekt.qa_elemente import SCHNITTE
 from opencivil.projekt.stabilitaet import SPALTEN as STABSPALTEN, QAStabilitaetEintrag
 from opencivil.querschnitt.bauweise import BEWEHRT
 from opencivil.querschnitt import profilblech

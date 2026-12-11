@@ -28,9 +28,8 @@ from typing import TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Mapping, 
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.projekt.lesen import ProjektFehler, als_groesse, ort_von
 from opencivil.projekt.materialfelder import stoffe_des_felds
-from opencivil.projekt.querschnittsanalyse import (
-    QuerschnittsanalyseEintrag, SchubwandEintrag, StabEintrag, StablinieEintrag,
-)
+from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
+from opencivil.projekt.qa_elemente import SchubwandEintrag, StabEintrag, StablinieEintrag
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.qa_lastfaelle import NICHT_IN_DER_BLECHDECKE
 from opencivil.projekt.spannglieder import SpanngliedEintrag
@@ -305,7 +304,7 @@ def _blechverbund(eintrag: QuerschnittsanalyseEintrag, analyse: Querschnittsanal
     ``V_z`` hat -- beide lesen ihre Widerstaende aus den Kennzahlen. Die
     Decke traegt in einer Richtung: ein Lastfall mit ``M_z``, ``V_y`` oder
     ``T`` sagt, dass sie nicht nachgewiesen werden. Eine Analyse rechnet
-    eine Decke (:meth:`QuerschnittsanalyseEintrag.elemente`).
+    eine Decke (:func:`~opencivil.projekt.qa_elemente.elemente`).
     """
     kennzahlen = KennzahlenBlechQA(analyse, analyse.bleche[0], eintrag.laengsschub)
     lastfaelle = _lastfaelle(eintrag)

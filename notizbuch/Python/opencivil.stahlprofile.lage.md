@@ -1,5 +1,5 @@
 ---
-erzeugt: f30d88da95ed
+erzeugt: 2a2e92b61a09
 art: modul
 tags: [modul]
 ---
@@ -192,7 +192,7 @@ einziges steht unten.
 
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.profile]]
-- [[opencivil.projekt.querschnittsanalyse]]
+- [[opencivil.projekt.qa_elemente]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.stahlbau.schub]]
 - [[opencivil.stahlbau.stabilitaet]]

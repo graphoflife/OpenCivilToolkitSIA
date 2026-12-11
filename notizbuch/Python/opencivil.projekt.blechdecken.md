@@ -1,5 +1,5 @@
 ---
-erzeugt: c1ded96fca45
+erzeugt: 3729a78da725
 art: modul
 tags: [modul]
 ---
@@ -89,6 +89,7 @@ Die Form des Blechs mit der Ecke links unten bei `ursprung`, in mm.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.zeichengeometrie]]

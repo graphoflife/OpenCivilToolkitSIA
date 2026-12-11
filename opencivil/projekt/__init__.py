@@ -85,8 +85,11 @@ from opencivil.projekt.balkensystem import (
 )
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.querschnittsanalyse import (
-    FlaecheEintrag, HilfslinieEintrag, KnotenEintrag, QAGebrauchswahl, QALastfallEintrag,
-    QuerschnittsanalyseEintrag, SchubwandEintrag, StabEintrag, StablinieEintrag,
+    QAGebrauchswahl, QALastfallEintrag, QuerschnittsanalyseEintrag,
+)
+from opencivil.projekt.qa_elemente import (
+    FlaecheEintrag, HilfslinieEintrag, KnotenEintrag, SchubwandEintrag, StabEintrag,
+    StablinieEintrag,
 )
 from opencivil.projekt.skript import SkriptEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag, GrundbruchkombinationEintrag

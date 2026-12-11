@@ -167,7 +167,7 @@ def lage(schluessel: str, name: str, durchmesser: float, teilung: float) -> Lage
 UEBERDECKUNG = Mass("c_nom", "c_nom", "Überdeckung", 35.0)
 
 #: Die Buegel der Schubwaende, Vorgabe wie bei einer neuen Wand
-#: (:class:`~opencivil.projekt.querschnittsanalyse.SchubwandEintrag`).
+#: (:class:`~opencivil.projekt.qa_elemente.SchubwandEintrag`).
 BUEGEL = Lage("buegel", "Bügel", Mass("d_b", "⌀_b", "Bügeldurchmesser", 10.0),
               Mass("s_b", "s_b", "Bügelteilung", 150.0))
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ecc17570f5b
+erzeugt: 7b7a6c5d78d3
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -271,6 +271,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.baukasten]] – Projekte in Python bauen, ohne Oberflaeche.
     - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
+    - [[opencivil.projekt.beispiele_analysen]] – die gezeichneten Querschnitte des Pruefprojekts.
     - [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
     - [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.
     - [[opencivil.projekt.beispiele_mauerwerk]] – die Wände des Prüfprojekts.
@@ -299,6 +300,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.platte]] – eine Platte, wie die Oberflaeche sie beschreibt.
     - [[opencivil.projekt.profile]] – ein Stahlprofil, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.projekt]] – das Projekt als Ganzes.
+    - [[opencivil.projekt.qa_elemente]] – die Elemente einer Querschnittsanalyse, wie der Kern sie sieht.
     - [[opencivil.projekt.qa_lastfaelle]] – die Lastfaelle einer Querschnittsanalyse und die Spalten ihrer Maske.
     - [[opencivil.projekt.querschnittsanalyse]] – ein gezeichneter Querschnitt, wie die Oberflaeche ihn beschreibt.
     - [[opencivil.projekt.schubfluss]] – Schnitte und Lastfaelle des Schubflusses, wie beschrieben.

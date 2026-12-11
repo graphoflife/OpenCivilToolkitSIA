@@ -1,5 +1,5 @@
 ---
-erzeugt: 4b7408e99061
+erzeugt: 418d5bd46e10
 art: modul
 tags: [modul]
 ---
@@ -231,14 +231,6 @@ def _erstes(p: Projekt, art: str) -> str
 
 Die Kennung des ersten Materials dieser Art im Projekt – kurz, weil oft gebraucht.
 
-### charakteristisch
-
-```python
-def charakteristisch(eintrag) -> dict
-```
-
-Charakteristische Werte fuer jedes Material, auf das der Eintrag zeigt.
-
 ### _alles_einmal
 
 ```python
@@ -279,59 +271,6 @@ Material gemäss Querschnitt –, ein eigenes Material mit G; Lasten in
 jeder Richtung, Torsion, projiziert, an Knoten. Die Analyse nimmt die
 massgebenden Stellen ihres Stabs als Lastfälle zurück, mit M_z, V_y und T.
 
-### _spannbeton
-
-```python
-def _spannbeton(kennung: str) -> QuerschnittsanalyseEintrag
-```
-
-Ein Träger 400 × 800 mm mit Betonstahl oben und unten und drei
-Spanngliedern aus Y1860, je eines in jedem Gesetz: vier Litzen mit
-Vordehnung und Verbund, die Faktoren der Spannungen nach Vorgabe; eines
-ohne Verbund mit eingegebener Fläche, 280 mm² wie zwei Litzen ⌀15.3, und
-eigenen Faktoren; zwei schlaff mit Restfestigkeit. Die
-Duktilität sieht unten und links Spannstahl in der Zugzone, nach rechts
-nur Betonstahl, und dort geht x/d über die Grenze; sprödes Versagen und
-Zwängung messen am Rissmoment mit Vorspannung, die Stahlspannung gilt
-dem Betonstahl, und die Linie beginnt bei der Krümmung, die die
-Vorspannung allein weckt. Am Auflager trägt das erste Glied, um 5°
-geneigt, die Querkraft mit; das zweite, um -4° geneigt und neben dem
-Schwerpunkt, wirkt ihr entgegen und dreht den Kasten der Schubwände; das
-schlaffe zählt seine Neigung nicht.
-
-### _stahltraeger
-
-```python
-def _stahltraeger(kennung: str) -> QuerschnittsanalyseEintrag
-```
-
-Ein IPE 600 aus S355, zweiachsig, jede Klasse einmal (SIA 263:2013):
-im Feld plastisch, schief, mit einer Querkraft über der Hälfte von V_Rd,
-die dem Steg nimmt, und mit Torsion, die nur ein Hinweis ist; mit mehr
-Druck nach (54), mit noch mehr am wirksamen Querschnitt nach (60), und
-reiner Druck nach (55).
-
-Dazu Knicken und Kippen, wieder jede Klasse: im Feld nach (50) und (51),
-mit Kippen unter einem dreieckigen Moment; mit Druck in Klasse 3; am
-wirksamen Querschnitt nach (62) und (63); reiner Druck nach 5.3.8; und
-seitlich gehalten nur (50).
-
-### _holztraeger
-
-```python
-def _holztraeger(kennung: str) -> QuerschnittsanalyseEintrag
-```
-
-Ein Rechteck 160 × 400 mm aus GL24h in Feuchteklasse 2, zweiachsig, jede
-Gleichung von SIA 265:2012, 4.2 einmal: Zug mit Biegung nach (21) und
-Querkraft in beiden Richtungen mit Torsion nach (25); Druck mit Biegung
-nach (22) und Querkraft allein nach (23); stossartig Biegung allein nach
-(14) und Torsion allein nach (24); Zug allein nach (6), Druck allein
-nach (10). Unter 600 mm Hoehe mit k_h.
-
-Dazu ein Stab: Druck und Biegung mit Knicken und Kippen nach (37), Druck
-allein nach (29), stossartig Biegung allein nach (38), mit k_m \< 1.
-
 
 ## Konstanten
 
@@ -342,9 +281,9 @@ allein nach (29), stossartig Biegung allein nach (38), mit k_m \< 1.
 - [[opencivil.decke.feld]]
 - [[opencivil.decke.schnitt]]
 - [[opencivil.fachwerkmodell.verfahren]]
-- [[opencivil.material.holz]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.beispiele_analysen]]
 - [[opencivil.projekt.beispiele_boeschung]]
 - [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.beispiele_verbund]]

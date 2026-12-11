@@ -15,8 +15,11 @@ from opencivil.projekt import (
     KnickWiderstandswahl, SpannungsfallEintrag, VerformungEintrag, VerformungsfallEintrag,
 )
 from opencivil.projekt.querschnittsanalyse import (
-    FlaecheEintrag, HilfslinieEintrag, KnotenEintrag, QAGebrauchsfallEintrag, QAKnickEintrag,
-    QALastfallEintrag, QASpannungsfallEintrag, SchubwandEintrag, StabEintrag, StablinieEintrag,
+    QAGebrauchsfallEintrag, QAKnickEintrag, QALastfallEintrag, QASpannungsfallEintrag,
+)
+from opencivil.projekt.qa_elemente import (
+    FlaecheEintrag, HilfslinieEintrag, KnotenEintrag, SchubwandEintrag, StabEintrag,
+    StablinieEintrag,
 )
 from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.projekt.stabilitaet import QAStabilitaetEintrag

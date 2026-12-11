@@ -11873,13 +11873,23 @@
         "_tragwand",
         "_wand",
         "_erstes",
-        "charakteristisch",
         "_alles_einmal",
         "_beweglich",
-        "_raumrahmen",
-        "_spannbeton",
-        "_stahltraeger",
-        "_holztraeger"
+        "_raumrahmen"
+      ]
+    },
+    {
+      "name": "opencivil.projekt.beispiele_analysen",
+      "pfad": "Python/opencivil.projekt.beispiele_analysen.md",
+      "art": "modul",
+      "kurz": "die gezeichneten Querschnitte des Pruefprojekts.",
+      "stichworte": [
+        "charakteristisch",
+        "kastentraeger",
+        "stuetze",
+        "spannbeton",
+        "stahltraeger",
+        "holztraeger"
       ]
     },
     {
@@ -12479,6 +12489,31 @@
       ]
     },
     {
+      "name": "opencivil.projekt.qa_elemente",
+      "pfad": "Python/opencivil.projekt.qa_elemente.md",
+      "art": "modul",
+      "kurz": "die Elemente einer Querschnittsanalyse, wie der Kern sie sieht.",
+      "stichworte": [
+        "KnotenEintrag",
+        "FlaecheEintrag",
+        "FlaecheEintrag.ist_aussparung",
+        "StabEintrag",
+        "StablinieEintrag",
+        "SchubwandEintrag",
+        "HilfslinieEintrag",
+        "Elemente",
+        "Elemente.flaechen",
+        "Verweis",
+        "Unaufloesbar",
+        "Elementart",
+        "_profil",
+        "_blechdecke",
+        "_eine_blechdecke",
+        "_felder",
+        "elemente"
+      ]
+    },
+    {
       "name": "opencivil.projekt.qa_lastfaelle",
       "pfad": "Python/opencivil.projekt.qa_lastfaelle.md",
       "art": "modul",
@@ -12497,19 +12532,10 @@
       "kurz": "ein gezeichneter Querschnitt, wie die Oberflaeche ihn beschreibt.",
       "stichworte": [
         "_punkt",
-        "KnotenEintrag",
-        "FlaecheEintrag",
-        "FlaecheEintrag.ist_aussparung",
-        "StabEintrag",
-        "StablinieEintrag",
-        "SchubwandEintrag",
-        "HilfslinieEintrag",
         "QAGebrauchswahl",
         "QAGebrauchsliste",
         "QAKnickEintrag",
         "QASpannungsfallEintrag",
-        "Elemente",
-        "Elemente.flaechen",
         "QuerschnittsanalyseEintrag",
         "QuerschnittsanalyseEintrag.laengsschub",
         "QuerschnittsanalyseEintrag.bezuege",
