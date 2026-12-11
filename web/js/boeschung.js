@@ -26,7 +26,7 @@
 
 import {
   beschreibung, bezeichnung, eingabegruppen, erklaerung, feld, karte, materialwahl,
-  meldungshinweise, mitBild, panel, wahlBlock, wahlSchalter,
+  meldungshinweise, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { boeschungBild, boeschungLegende } from './bo_bild.js';
 import { HILFE_HANG, hangBereich, hangKarte } from './bo_hang.js';
@@ -172,7 +172,7 @@ function schnittGruppe(b) {
   }, [
     bezeichnung(b, aendern, erklaerung((hang ? HILFE_HANG : HILFE).zeilen)),
     wahlBlock('Böschung', wahlSchalter({
-      werte: mitBild(katalog('boeschung', 'arten'), 'bo-art'), gewaehlt: b.art,
+      werte: katalog('boeschung', 'arten'), gewaehlt: b.art,
       titel: 'Im Schnitt gezeichnet – oder ein Hang, der sich ohne Ende gleich fortsetzt',
       setzen: (w) => aendern((x) => { x.art = w; }),
     })),
@@ -232,7 +232,7 @@ function kapitel(b) {
     zeichen: 'bo-nachweis', hilfe: HILFE_NACHWEIS, werte: ['gamma_R'],
     wort: hang ? 'unendlich lang' : stellungWort(verfahren, b.verfahren),
     vor: hang ? [] : [wahlBlock('Verfahren', wahlSchalter({
-      werte: mitBild(verfahren, 'bo-verfahren'), gewaehlt: b.verfahren,
+      werte: verfahren, gewaehlt: b.verfahren,
       titel: 'Wie die Sicherheit eines Gleitkreises gerechnet wird – ein Gleitpolygon rechnet nach Janbu',
       setzen: (w) => aendern((x) => { x.verfahren = w; }),
     }))],

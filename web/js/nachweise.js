@@ -22,7 +22,7 @@
  */
 
 import {
-  erklaerung, feld, hakenSchalter, mitBild, spaltentitel, vorgabefelder, wahlSchalter,
+  erklaerung, feld, hakenSchalter, spaltentitel, vorgabefelder, wahlSchalter,
 } from './bausteine.js';
 import { el, zahlfeld } from './dom.js';
 import {
@@ -541,13 +541,13 @@ export function kriechzahlName(klasse, feldname = 'kriechzahl') {
  * Die Rechenarten, die die Wahl der Klasse `klasse` anbietet, in der Folge
  * ihres Feldes (`feldangabe(klasse, 'rechenarten').wahl`) -- als Stellungen
  * eines Schalters: ihr Bild, der kurze Name, der lange im Titel. Das Bild
- * zeigt, wie die Art den Beton rechnet (sinnbilder.js, `rechenart-…`).
+ * zeigt, wie die Art den Beton rechnet (sinnbilder.js; den Namen nennt der Katalog).
  */
 function rechenartStellungen(klasse) {
   const alle = katalog('rechenwahl', 'rechenarten');
-  return mitBild((feldangabe(klasse, 'rechenarten').wahl || [])
+  return (feldangabe(klasse, 'rechenarten').wahl || [])
     .map((wert) => stellung(alle, wert))
-    .map((e) => ({ wert: e.wert, beschriftung: e.kurz, titel: e.beschriftung })), 'rechenart');
+    .map((e) => ({ wert: e.wert, beschriftung: e.kurz, titel: e.beschriftung, zeichen: e.zeichen }));
 }
 
 /**

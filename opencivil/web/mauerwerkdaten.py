@@ -119,13 +119,15 @@ def katalog() -> Dict[str, Any]:
     Dicken in mm. Zone, Baugrund und Bauwerksklasse stehen im Katalog des
     Erdbebens.
     """
-    return {"vorsilben": dict(VORSILBEN), "mauerung": stellungen(Mauerung),
-            "stossfugen": stellungen(Stossfugen), "halterung": stellungen(Halterung),
-            "seitenrand": stellungen(Seitenrand), "sturz": stellungen(Sturzart),
+    mit_bild = {name: stellungen(wahl, bild=name)
+                for name, wahl in (("mauerung", Mauerung), ("stossfugen", Stossfugen),
+                                   ("halterung", Halterung), ("seitenrand", Seitenrand),
+                                   ("sturz", Sturzart), ("anforderung", Anforderung),
+                                   ("decke", Deckenauflager), ("raumabschluss", Raumabschluss),
+                                   ("verputz", Verputz))}
+    return {"vorsilben": dict(VORSILBEN), **mit_bild,
             "querlastarten": stellungen(Querlastart),
             "verhaltensbeiwerte": stellungen(Verhaltensbeiwert),
             "kombinationsarten": stellungen(Kombinationsart),
-            "anforderung": stellungen(Anforderung), "decke": stellungen(Deckenauflager),
             "feuerwiderstand": stellungen(Feuerwiderstand),
-            "raumabschluss": stellungen(Raumabschluss), "verputz": stellungen(Verputz),
             "dicken": {sorte: list(dicken) for sorte, dicken in UEBLICHE_DICKEN.items()}}

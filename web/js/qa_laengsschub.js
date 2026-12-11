@@ -15,7 +15,7 @@
  */
 
 import {
-  feld, mitBild, wahlBlock, wahlSchalter,
+  feld, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
@@ -52,10 +52,10 @@ function gewaehlt(liste, wert) {
 }
 
 /** Ein Schalter mit Bild je Stellung, darunter, was die gewählte heisst. */
-function schalter(analyse, { beschriftung, liste, bild, feldname, titel }) {
+function schalter(analyse, { beschriftung, liste, feldname, titel }) {
   return [
     wahlBlock(beschriftung, wahlSchalter({
-      werte: mitBild(katalog('querschnittsanalyse', liste), bild),
+      werte: katalog('querschnittsanalyse', liste),
       gewaehlt: analyse[feldname],
       setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a[feldname] = wert; }),
       titel,
@@ -78,11 +78,11 @@ function inhalt(analyse) {
   const mitAbstand = gewaehlt('blechlasten', analyse.blech_last).mit_abstand;
   return [
     ...schalter(analyse, {
-      beschriftung: 'Feld', liste: 'blechfelder', bild: 'blechfeld', feldname: 'blech_feld',
+      beschriftung: 'Feld', liste: 'blechfelder', feldname: 'blech_feld',
       titel: 'Wo das Feld der Decke liegt – danach die Spannweite für den Längsschub',
     }),
     ...schalter(analyse, {
-      beschriftung: 'Last', liste: 'blechlasten', bild: 'blechlast', feldname: 'blech_last',
+      beschriftung: 'Last', liste: 'blechlasten', feldname: 'blech_last',
       titel: 'Wie die Last auf dem Feld steht – danach die Schublänge',
     }),
     ...ZAHLEN.map((z) => zahl(analyse, z)),

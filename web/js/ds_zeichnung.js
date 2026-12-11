@@ -22,7 +22,7 @@
  * wo die Schnitte an den Stufen liegen und ob alles gültig ist, sagt der Kern.
  */
 
-import { mitBild, wahlSchalter } from './bausteine.js';
+import { wahlSchalter } from './bausteine.js';
 import {
   auswahlEigenschaften, cadApp, teilname, umrissVon, vorgabe, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
@@ -187,7 +187,7 @@ function bereichFelder(a, wert, setzen, pruefen = null) {
       pruefen: angabe.fragt && pruefen ? pruefen('h') : null,
     }), angabe.einheit || ''),
     schalterzeile('Stufe', wahlSchalter({
-      werte: mitBild(katalog('durchstanzen', 'seiten'), 'seite'), gewaehlt: wert('seite'),
+      werte: katalog('durchstanzen', 'seiten'), gewaehlt: wert('seite'),
       setzen: setzen('seite'), titel: 'Auf welcher Seite der Platte die Stufe liegt',
       klasse: boden ? '.ds-seite-boden' : '',
     })),

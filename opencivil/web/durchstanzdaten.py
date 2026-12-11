@@ -77,8 +77,7 @@ def wahlen() -> Dict[str, Any]:
         # Titel, Form und Stufen hängen an der Lage, nicht an der Form.
         art = arten[Stuetzenform.RECHTECK]
         return {
-            "wert": l.value, "beschriftung": l.beschriftung, "titel": art.titel,
-            "hat_form": art.hat_form,
+            "titel": art.titel, "hat_form": art.hat_form,
             "masse": {form.value: list(a.masse) for form, a in arten.items()},
             "kurz": {form.value: a.kurz for form, a in arten.items()},
             "stufen": {st.value: list(wirksame_stufe(art, st).eingaben) for st in Naeherungsstufe},
@@ -87,12 +86,12 @@ def wahlen() -> Dict[str, Any]:
     return {
         "plattenarten": stellungen(Plattenart, umgeschaltet=lambda w: w.umgeschaltet),
         "fest": [*VOR_DEN_MASSEN, *NACH_DEN_MASSEN],
-        "lagen": [lage(l) for l in Lage],
-        "formen": stellungen(Stuetzenform),
+        "lagen": [{**s, **lage(l)} for s, l in zip(stellungen(Lage, bild="lage"), Lage)],
+        "formen": stellungen(Stuetzenform, bild="stuetzenform"),
         "stufen": stellungen(Naeherungsstufe),
-        "systeme": stellungen(Durchstanzsystem),
+        "systeme": stellungen(Durchstanzsystem, bild="system"),
         "ke": stellungen(KeArt, eingaben=lambda k: list(k.eingaben)),
-        "seiten": stellungen(Seite, titel=lambda s: f"{s.titel} ({s.figur})"),
+        "seiten": stellungen(Seite, bild="seite", titel=lambda s: f"{s.titel} ({s.figur})"),
         "vorsilben": VORSILBEN,
     }
 

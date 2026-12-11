@@ -1,5 +1,5 @@
 ---
-erzeugt: f334a71e69ae
+erzeugt: 284fcd4d8496
 art: modul
 tags: [modul]
 ---
@@ -52,18 +52,21 @@ Was die Stellung heisst, im Titel ihres Knopfs; ohne eigene keine.
 ### stellungen
 
 ```python
-def stellungen(wahlen: Iterable[Wahl], **mehr: Callable[[Any], Any]) -> List[Dict[str, Any]]
+def stellungen(wahlen: Iterable[Wahl], bild: str='', **mehr: Callable[[Any], Any]) -> List[Dict[str, Any]]
 ```
 
 Die Stellungen eines Schalters, wie die Oberfläche sie bekommt –
 `wahlen` eine Wahl oder einige ihrer Stellungen: je der Text, das Wort
-auf dem Knopf und, wo es eine gibt, die Erklärung als Titel. Dazu je
-Schlüssel in `mehr`, was die Funktion zur Stellung sagt, etwa
-`kurz=lambda w: w.kurz`; ein Schlüssel in `mehr` ersetzt einen der
-drei.
+auf dem Knopf und, wo es eine gibt, die Erklärung als Titel. Mit
+`bild` zeigt jede ihr Sinnbild, `bild-text` (`zeichen`): «halt»
+gibt «halt-fest» (`web/js/sinnbilder.js`). Dazu je Schlüssel in
+`mehr`, was die Funktion zur Stellung sagt, etwa ``kurz=lambda w:
+w.kurz`; ein Schlüssel in `mehr`` ersetzt einen der übrigen.
 
 Bis 2026-12-11 baute jede Stelle diese Liste selbst, gut vierzigmal, und
-an drei Orten stand dafür eine eigene Funktion.
+an drei Orten stand dafür eine eigene Funktion; den Namen des Bilds
+setzte die Seite zusammen, und welche es geben muss, stand im Test noch
+einmal.
 
 
 ## Gebraucht von

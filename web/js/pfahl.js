@@ -30,7 +30,7 @@
 
 import {
   beschreibung, bezeichnung, eingabegruppen, eingabezeilen, feld, karte,
-  materialwahl, mitBild, namensfeld, panel, verhaltenSchalter, wahlBlock, wahlSchalter,
+  materialwahl, namensfeld, panel, verhaltenSchalter, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
@@ -116,11 +116,10 @@ const aenderer = (t) => (veraenderer) => eintragAendern(t.kennung, veraenderer);
 
 /**
  * Ein Schalter aus den Stellungen des Katalogs: das Wort auf dem Knopf, die
- * Erklärung darüber. Mit `bild` zeigt jede Stellung ihr Sinnbild `bild-wert`.
+ * Erklärung darüber und, wo er eines nennt, das Bild.
  */
-function schalter(gewaehlt, liste, setzen, titel = '', bild = null) {
-  const werte = katalog('pfahl', liste);
-  return wahlSchalter({ werte: bild ? mitBild(werte, bild) : werte, gewaehlt, setzen, titel });
+function schalter(gewaehlt, liste, setzen, titel = '') {
+  return wahlSchalter({ werte: katalog('pfahl', liste), gewaehlt, setzen, titel });
 }
 
 /** Ob R_a,k aus einem Versuch kommt: dann gehen die Schichten nicht in ihn ein. */
@@ -269,7 +268,7 @@ function kapitel(t) {
       zeichen: 'pfahlquerschnitt', werte: ['n', 'phi_l', 'd_a', 't_r'], hilfe: HILFE.querschnitt,
       vor: [beton?.zeile, stahl.zeile,
         bohrpfahl ? null : feld('Tragglied', schalter(t.tragglied, 'tragglieder', setzen('tragglied'),
-          'Ein Stahlrohr oder ein Vollstab', 'tragglied'), '')],
+          'Ein Stahlrohr oder ein Vollstab'), '')],
       fehlt: beton?.fehlt || stahl.fehlt,
     }),
     SCHICHTEN,
@@ -299,7 +298,7 @@ function kapitel(t) {
     gruppenkapitel(vorgaben, 'Querlast', {
       zeichen: 'querlast', wort: wortVon('koepfe', t.kopf), hilfe: HILFE.querlast,
       vor: [feld('Kopf', schalter(t.kopf, 'koepfe', setzen('kopf'),
-        'Wie der Pfahlkopf gehalten ist', 'kopf'), '')],
+        'Wie der Pfahlkopf gehalten ist'), '')],
     }),
     EINWIRKUNGEN,
   ];

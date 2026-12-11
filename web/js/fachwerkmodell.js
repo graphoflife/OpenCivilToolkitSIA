@@ -17,7 +17,7 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, erklaerung, karte, meldungshinweise, mitBild, panel, tabelle,
+  beschreibung, bezeichnung, eingabegruppen, erklaerung, karte, meldungshinweise, panel, tabelle,
   wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
@@ -243,7 +243,7 @@ function kapitel(modell) {
     werte: ['rasterweite', 'netzweite', 'volumen'],
     wort: laeuft || verfahrenText(modell.verfahren), fehlt: laeuft || !daten ? '' : FEHLT[daten.stand] ?? '',
     vor: [wahlBlock('Verfahren', wahlSchalter({
-      werte: mitBild(katalog('fachwerkmodell', 'verfahren'), 'fw-verfahren'), gewaehlt: modell.verfahren,
+      werte: katalog('fachwerkmodell', 'verfahren'), gewaehlt: modell.verfahren,
       titel: 'Wie das Fachwerk gesucht wird', setzen: (w) => aendern((m) => { m.verfahren = w; }),
     }))],
     nach: [

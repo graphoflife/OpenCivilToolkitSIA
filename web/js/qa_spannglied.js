@@ -32,7 +32,7 @@
  * Satz, warum sie fehlt -- die Zahl bleibt am Glied, für den Weg zurück.
  */
 
-import { VAR, materialliste, mitBild, mitVar, wahlSchalter } from './bausteine.js';
+import { VAR, materialliste, mitVar, wahlSchalter } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import { zahlfeldMitVar } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
@@ -132,11 +132,10 @@ function erzeugnisZeilen(wert, setzen) {
 export function gliedFelder(wert, setzen, info = null) {
   const sp = katalog('querschnittsanalyse', 'spannglied');
   const angabe = (feld) => feldangabe('spannglied', feld);
-  const schalter = (feld, stellungen, titel, bild = null) => wahlSchalter({
-    werte: mitVar((bild ? mitBild(stellungen, bild) : stellungen).map((x) => ({
-      ...x, beschriftung: x.kurz || x.beschriftung,
-    })), wert(feld)),
-    gewaehlt: wert(feld), setzen: setzen(feld), titel, klasse: bild ? '.cad-wahl.ist-gross' : '.cad-wahl',
+  const schalter = (feld, stellungen, titel) => wahlSchalter({
+    werte: mitVar(stellungen.map((x) => ({ ...x, beschriftung: x.kurz || x.beschriftung })), wert(feld)),
+    gewaehlt: wert(feld), setzen: setzen(feld), titel,
+    klasse: stellungen.some((x) => x.zeichen) ? '.cad-wahl.ist-gross' : '.cad-wahl',
   });
   // «σ_p0 = [0.70] · f_pk = 1302 N/mm²» -- die Zahl hinten erst, wenn der Kern sie kennt.
   const faktor = (f) => {
@@ -151,7 +150,7 @@ export function gliedFelder(wert, setzen, info = null) {
     })),
     schalterzeile('Menge', schalter('flaechenangabe', sp.angaben, 'Woher die Fläche des Glieds kommt')),
     ...mengenZeilen(wert, setzen, schalter),
-    schalter('wirkung', sp.wirkungen, 'Wie das Glied im Widerstand zählt', 'wirkung'),
+    schalter('wirkung', sp.wirkungen, 'Wie das Glied im Widerstand zählt'),
     ...sp.faktoren.map(faktor),
     schalterzeile('Verbund', schalter('verbund', sp.verbunde, 'Ob das Glied mit dem Beton verbunden ist')),
     ...neigungZeilen(wert, setzen, sp),

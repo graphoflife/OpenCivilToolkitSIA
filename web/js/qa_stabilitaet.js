@@ -15,7 +15,7 @@
  */
 
 import {
-  feld, mitBild, vorgabefelder, vorgabetitel, wahlBlock, wahlSchalter,
+  feld, vorgabefelder, vorgabetitel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { text } from './cad_ansicht.js';
 import { el, svgEl, zahlfeld } from './dom.js';
@@ -150,7 +150,7 @@ function kurvenwahl(analyse, achse, eigene) {
   const feldname = `knickkurve_${achse}`;
   const gewaehlt = analyse[feldname] || 'profil';
   const block = wahlBlock(`Knickspannungskurve um ${achse}`, wahlSchalter({
-    werte: mitBild(katalog('querschnittsanalyse', 'knickkurven'), 'knickkurve'),
+    werte: katalog('querschnittsanalyse', 'knickkurven'),
     gewaehlt,
     setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a[feldname] = wert; }),
     titel: `Knickspannungskurve um ${achse} nach Figur 7: aus dem Profil oder gewählt`,

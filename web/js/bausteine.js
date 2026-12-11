@@ -552,8 +552,10 @@ export function zweiSchalter({ stellungen, gewaehlt, setzen, titel, klasse = '',
  * Ein Schalter mit mehreren Stellungen -- ein Klick wählt seine. Er steht,
  * wo sonst eine Auswahlliste stünde: Auswahllisten gibt es nur für die Wahl
  * eines Materials (Benutzer, 2026-10-23). `werte` sind `{wert, beschriftung,
- * titel?, zeichen?, bild?}`; `zeichen` ist ein Sinnbild vor der Beschriftung,
- * `bild` ein fertiges an seiner Stelle -- etwa der Umriss einer Reihe von
+ * titel?, zeichen?, bild?}`; `zeichen` ist ein Sinnbild vor der Beschriftung
+ * -- eine Wahl mit Bild, wo Wörter nicht reichen (Benutzer, 2026-11-19);
+ * bei den Stellungen des Katalogs nennt es der Kern (`stellungen(…, bild=…)`).
+ * `bild` ist ein fertiges an seiner Stelle -- etwa der Umriss einer Reihe von
  * Stahlprofilen (profilwahl.js). `titel` sagt, was der ganze Schalter wählt.
  */
 export function wahlSchalter({ werte, gewaehlt, setzen, titel = '', klasse = '' }) {
@@ -562,16 +564,6 @@ export function wahlSchalter({ werte, gewaehlt, setzen, titel = '', klasse = '' 
     class: w.wert === gewaehlt ? 'ist-an' : '',
     on: { click: () => { if (w.wert !== gewaehlt) setzen(w.wert); } },
   }, [w.bild || (w.zeichen ? sinnbild(w.zeichen) : null), w.beschriftung])));
-}
-
-/**
- * Die Stellungen eines Schalters, je mit ihrem Bild `art-wert` aus
- * sinnbilder.js -- eine Wahl mit Bild, wo Wörter nicht reichen (Benutzer,
- * 2026-11-19). Jede Stellung des Katalogs hat ihres: das prüft
- * tests/test_bauteilarten.py.
- */
-export function mitBild(werte, art) {
-  return werte.map((w) => ({ ...w, zeichen: `${art}-${w.wert}` }));
 }
 
 /**

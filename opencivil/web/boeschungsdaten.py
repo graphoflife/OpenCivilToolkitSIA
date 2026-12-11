@@ -271,8 +271,10 @@ def katalog() -> Dict[str, Any]:
     """
     return {"vorsilben": dict(VORSILBEN),
             "boden": {v.value: list(WERTE[v]) for v in Verhalten},
-            "verfahren": stellungen(KREISVERFAHREN), "lastarten": stellungen(Lastart),
+            "verfahren": stellungen(KREISVERFAHREN, bild="bo-verfahren"),
+            "lastarten": stellungen(Lastart),
             "wandwiderstaende": stellungen(Wandwiderstand),
             "wand": {w.value: list(WANDWERTE[w]) for w in Wandwiderstand},
             "erdbeben": stellungen(Erdbeben), "verhaltensbeiwerte": stellungen(Verhaltensbeiwert),
-            "arten": stellungen(Boeschungsart), "hangwasser": stellungen(Hangwasser)}
+            "arten": stellungen(Boeschungsart, bild="bo-art"),
+            "hangwasser": stellungen(Hangwasser, bild="bo-hangwasser")}

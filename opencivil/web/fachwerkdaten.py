@@ -241,5 +241,6 @@ def katalog() -> Dict[str, Any]:
     Structure heisst.
     """
     return {"vorsilben": dict(VORSILBEN),
-            "halt": stellungen(Halt), "verfahren": stellungen(Verfahren),
+            "halt": stellungen(Halt, bild="halt"),
+            "verfahren": stellungen(Verfahren, bild="fw-verfahren"),
             "zug": {"beschriftung": ZUG_ACHSPARALLEL, "titel": ZUG_ACHSPARALLEL_ERKLAERUNG}}

@@ -43,7 +43,7 @@
 
 import { api } from './api.js';
 import {
-  VAR, hakenSchalter, materialliste, mitBild, mitVar, wahlSchalter,
+  VAR, hakenSchalter, materialliste, mitVar, wahlSchalter,
 } from './bausteine.js';
 import {
   nachBild, pfad, text, zahlText,
@@ -759,9 +759,9 @@ function felderVon(liste, wert, setzen, info = null) {
       teilung: 'Stäbe im Abstand s – gerundet auf einen, der aufgeht',
     };
     const artWahl = wahlSchalter({
-      werte: mitVar(mitBild(arten.map((x) => ({
-        wert: x.wert, beschriftung: x.beschriftung, titel: erklaert[x.wert],
-      })), 'linie'), art),
+      werte: mitVar(arten.map((x) => ({
+        wert: x.wert, beschriftung: x.beschriftung, titel: erklaert[x.wert], zeichen: x.zeichen,
+      })), art),
       gewaehlt: art, setzen: setzen('art'),
       titel: 'Wie die Stäbe auf der Linie verteilt sind', klasse: '.cad-wahl.ist-gross',
     });

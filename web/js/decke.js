@@ -21,7 +21,7 @@
  */
 
 import {
-  beschreibung, bezeichnung, erklaerung, feld, karte, klappgruppe, meldungshinweise, mitBild, panel, tabelle,
+  beschreibung, bezeichnung, erklaerung, feld, karte, klappgruppe, meldungshinweise, panel, tabelle,
   wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
@@ -263,7 +263,7 @@ function verfahrenInhalt(decke) {
   const aendern = (veraenderer) => eintragAendern(decke.kennung, veraenderer);
   return [
     wahlBlock('Verfahren', wahlSchalter({
-      werte: mitBild(VERFAHREN(), 'verfahren'), gewaehlt: decke.verfahren,
+      werte: VERFAHREN(), gewaehlt: decke.verfahren,
       titel: 'Wie die Decke gerechnet wird', setzen: (w) => aendern((d) => { d.verfahren = w; }),
     })),
     ...(nachFem(decke) ? femInhalt(decke) : streifenInhalt(decke)),

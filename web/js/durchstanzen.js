@@ -30,7 +30,7 @@
 
 import {
   beschreibung, bezeichnung, eingabegruppen, erklaerung, feld, karte,
-  materialwahl, mitBild, panel, wahlBlock, wahlSchalter,
+  materialwahl, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el } from './dom.js';
 import { zeichenbereich } from './ds_zeichnung.js';
@@ -141,15 +141,14 @@ function aenderer(d) {
 }
 
 /**
- * Ein Schalter mit den Stellungen aus dem Katalog. Mit `bild` zeigt jede ihr
- * Sinnbild `bild-wert` (sinnbilder.js) -- etwa, wo der Plattenrand liegt.
+ * Ein Schalter mit den Stellungen aus dem Katalog -- und, wo er es nennt,
+ * je ihrem Sinnbild (sinnbilder.js): etwa, wo der Plattenrand liegt.
  */
-function schalter(d, schluessel, liste, titel = '', bild = null) {
-  const werte = katalog('durchstanzen', liste).map((w) => ({
-    wert: w.wert, beschriftung: w.beschriftung, titel: w.beschriftung,
-  }));
+function schalter(d, schluessel, liste, titel = '') {
   return wahlSchalter({
-    werte: bild ? mitBild(werte, bild) : werte,
+    werte: katalog('durchstanzen', liste).map((w) => ({
+      wert: w.wert, beschriftung: w.beschriftung, titel: w.beschriftung, zeichen: w.zeichen,
+    })),
     gewaehlt: d[schluessel],
     setzen: (w) => aenderer(d)((x) => { x[schluessel] = w; }),
     titel,
@@ -207,9 +206,9 @@ function kapitel(d) {
     gruppenkapitel(vorgaben, 'Gestützte Fläche', {
       zeichen: 'stuetze', wort: `${lage.beschriftung} ${stellenmass(d)}`, hilfe: HILFE.stelle,
       vor: [
-        wahlBlock('Lage', schalter(d, 'lage', 'lagen', 'Wo die gestützte Fläche in der Platte liegt', 'lage')),
-        lage.hat_form ? feld('Form', schalter(d, 'form', 'formen', 'Die Form der Stütze im Grundriss',
-          'stuetzenform'), '') : null,
+        wahlBlock('Lage', schalter(d, 'lage', 'lagen', 'Wo die gestützte Fläche in der Platte liegt')),
+        lage.hat_form ? feld('Form', schalter(d, 'form', 'formen', 'Die Form der Stütze im Grundriss'), '')
+          : null,
       ],
     }),
     gruppenkapitel(vorgaben, 'Platte', {
@@ -243,7 +242,7 @@ function kapitel(d) {
       zeichen: 'durchstanzbewehrung', name: 'Durchstanz\u00adbewehrung',
       wort: wortVon('systeme', d.system), hilfe: HILFE.durchstanzbewehrung,
       vor: [wahlBlock('System', schalter(d, 'system', 'systeme',
-        'Woraus die Durchstanzbewehrung besteht, wo es eine braucht', 'system'))],
+        'Woraus die Durchstanzbewehrung besteht, wo es eine braucht'))],
     }),
   ];
   vorgaben.vollstaendig();

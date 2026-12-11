@@ -28,7 +28,7 @@
  */
 
 import {
-  mitBild, mitVar, wahlBlock, wahlSchalter,
+  mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import {
   auswahlEigenschaften, cadApp, cadBereichMitListe, laengenzeile, lagefelder, meldungenJe, meldungszeilen,
@@ -225,7 +225,7 @@ function feldzeile(klasse, feld, wert, setzen, { beschriftung, schritt = 10, tit
 function oeffnungFelder(wert, setzen) {
   return [
     wahlBlock('Sturz', wahlSchalter({
-      werte: mitVar(mitBild(katalog('mauerwerk', 'sturz'), 'sturz'), wert('sturz')),
+      werte: mitVar(katalog('mauerwerk', 'sturz'), wert('sturz')),
       gewaehlt: wert('sturz'), setzen: setzen('sturz'), titel: 'Was über der Öffnung trägt',
     })),
     feldzeile('oeffnung', 'h_St', wert, setzen, { titel: 'Wie hoch der Sturz ist' }),

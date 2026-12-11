@@ -40,7 +40,7 @@
 
 import {
   beschreibung, bezeichnung, eingabegruppen, erklaerung, karte, materialwahl,
-  meldungshinweise, mitBild, panel, wahlBlock, wahlSchalter,
+  meldungshinweise, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
@@ -180,10 +180,10 @@ function wandGruppe(w) {
 // Die Kacheln
 // ===========================================================================
 
-/** Ein Schalter der Wand mit den Stellungen des Kerns, je mit Bild `liste-wert` (sinnbilder_mauerwerk.js). */
+/** Ein Schalter der Wand mit den Stellungen des Kerns, je mit dem Bild, das er nennt (sinnbilder_mauerwerk.js). */
 function schalter(w, feldname, liste, titel) {
   return wahlSchalter({
-    werte: mitBild(stellungen(liste), liste), gewaehlt: w[feldname], titel,
+    werte: stellungen(liste), gewaehlt: w[feldname], titel,
     setzen: (wert) => eintragAendern(w.kennung, (x) => { x[feldname] = wert; }),
   });
 }

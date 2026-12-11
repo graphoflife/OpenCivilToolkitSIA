@@ -20,7 +20,7 @@
  */
 
 import {
-  karte, meldungshinweise, mitBild, wahlBlock, wahlSchalter,
+  karte, meldungshinweise, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { bodenFelder, bodenText, zahlzeile } from './bo_zeichnung.js';
 import { zahlText } from './cad_ansicht.js';
@@ -177,7 +177,7 @@ export function hangBereich(b, kern, aendern) {
     ...meldungshinweise(kern?.meldungen),
     el('div.bo-hangfelder', {}, [
       wahlBlock('Wasser', wahlSchalter({
-        werte: mitBild(katalog('boeschung', 'hangwasser'), 'bo-hangwasser'), gewaehlt: h.grundwasser,
+        werte: katalog('boeschung', 'hangwasser'), gewaehlt: h.grundwasser,
         titel: 'Ob Wasser im Hang strömt – und wenn, parallel zu ihm', setzen: setzen('grundwasser'),
       })),
       zahlzeile('hang', 'alpha', 1, wert, setzen),

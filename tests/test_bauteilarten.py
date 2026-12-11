@@ -130,52 +130,33 @@ class TestSinnbilder(unittest.TestCase):
 
     def test_jede_stellung_hat_ihr_bild(self):
         """
-        Wo ein Schalter je Stellung ein Bild zeigt, heisst es `art-wert` --
-        jede Stellung des Katalogs hat ihres, auch eine, die neu dazukommt.
-        Sonst stünde sie ohne Bild da, und keiner merkte es.
+        Wo ein Schalter je Stellung ein Bild zeigt, nennt der Katalog es an
+        der Stellung (`zeichen`, aus `stellungen(…, bild=…)`) -- jede hat
+        ihres, auch eine, die neu dazukommt. Sonst stünde sie ohne Bild da,
+        und keiner merkte es. Bis 2026-12-11 setzte die Seite die Namen
+        selbst zusammen, und welche es geben muss, stand hier noch einmal,
+        je Schalter. Die Zulage der Platte baut ihren Schalter selbst
+        (platte.js).
         """
-        k = katalog()
-        rechenwahl = k["rechenwahl"]
-        familien = {
-            "rechenart": rechenwahl["rechenarten"],
-            "lage": k["durchstanzen"]["lagen"],
-            "stuetzenform": k["durchstanzen"]["formen"],
-            "system": k["durchstanzen"]["systeme"],
-            "seite": k["durchstanzen"]["seiten"],
-            "kopf": k["pfahl"]["koepfe"],
-            "tragglied": k["pfahl"]["tragglieder"],
-            "setzung": k["setzung"]["steifigkeiten"],
-            "linie": k["querschnittsanalyse"]["linienarten"],
-            "wirkung": k["querschnittsanalyse"]["spannglied"]["wirkungen"],
-            "knickkurve": k["querschnittsanalyse"]["knickkurven"],
-            "feuchteklasse": k["querschnittsanalyse"]["feuchteklassen"],
-            "verduebelung": k["querschnittsanalyse"]["verduebelungen"],
-            "blechfeld": k["querschnittsanalyse"]["blechfelder"],
-            "blechlast": k["querschnittsanalyse"]["blechlasten"],
-            "verfahren": k["decke"]["verfahren"],
-            "halt": k["fachwerkmodell"]["halt"],
-            "fw-verfahren": k["fachwerkmodell"]["verfahren"],
-            "mauerung": k["mauerwerk"]["mauerung"],
-            "stossfugen": k["mauerwerk"]["stossfugen"],
-            "halterung": k["mauerwerk"]["halterung"],
-            "seitenrand": k["mauerwerk"]["seitenrand"],
-            "sturz": k["mauerwerk"]["sturz"],
-            "anforderung": k["mauerwerk"]["anforderung"],
-            "decke": k["mauerwerk"]["decke"],
-            "raumabschluss": k["mauerwerk"]["raumabschluss"],
-            "verputz": k["mauerwerk"]["verputz"],
-            "bo-verfahren": k["boeschung"]["verfahren"],
-            "bo-art": k["boeschung"]["arten"],
-            "bo-hangwasser": k["boeschung"]["hangwasser"],
-            # Grund und Zulage, je in den unteren und den oberen Lagen (platte.js).
-            "zulage": [{"wert": f"{seite}-{gunst}"} for seite in ("unten", "oben")
-                       for gunst in ("unguenstig", "guenstig")],
-        }
-        for art, stellungen in familien.items():
-            for stellung in stellungen:
-                with self.subTest(zeichen=f"{art}-{stellung['wert']}"):
-                    self.assertIn(f"{art}-{stellung['wert']}", self.vorhanden)
+        genannt = set(_stellungsbilder(katalog()))
+        self.assertGreater(len(genannt), 70)
+        zulage = {f"zulage-{seite}-{gunst}" for seite in ("unten", "oben")
+                  for gunst in ("unguenstig", "guenstig")}
+        for zeichen in sorted(genannt | zulage):
+            with self.subTest(zeichen=zeichen):
+                self.assertIn(zeichen, self.vorhanden)
 
+
+def _stellungsbilder(daten):
+    """Die Bilder der Stellungen im Katalog, wo immer sie stehen: je ``{wert, zeichen}``."""
+    if isinstance(daten, dict):
+        if "wert" in daten and "zeichen" in daten:
+            yield daten["zeichen"]
+        for wert in daten.values():
+            yield from _stellungsbilder(wert)
+    elif isinstance(daten, list):
+        for wert in daten:
+            yield from _stellungsbilder(wert)
 
 if __name__ == "__main__":
     unittest.main()

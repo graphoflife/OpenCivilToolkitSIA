@@ -122,17 +122,18 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 ### Phase 4 – Dienst und Bericht
 
 - [x] 4.1 Eine Zusammenfassung (`karten()`) (2026-12-11)
-- [ ] 4.2 `api.py` teilen; `stellungen` einmal
+- [x] 4.2 `api.py` teilen; `stellungen` einmal (2026-12-11)
   - [x] `stellungen` einmal; die Seite wirft bei einer unbekannten Stellung
         (2026-12-11)
   - [x] `VORGABEN` an der Eintragsklasse, `klassen()` ins Projekt (2026-12-11)
   - [x] `api.py` in `katalogdaten.py` und `loesungsdaten.py` (2026-12-11)
-  - [ ] Dabei: eine Stellung mit Bild trägt ihr `zeichen` aus dem Kern. Dann
+  - [x] Dabei: eine Stellung mit Bild trägt ihr `zeichen` aus dem Kern. Dann
     prüft der Test der Sinnbilder jedes `zeichen` des Katalogs, und die
     Liste `familien` in `tests/test_bauteilarten.py` und `mitBild` fallen
     weg. Aus den Aufrufen von `mitBild` lassen sie sich nicht ableiten:
     die Hälfte geht über Hilfsfunktionen, deren Liste und Vorsilbe
-    Variablen sind (2026-12-10).
+    Variablen sind (2026-12-10). Erledigt am 2026-12-11; nur die Zulage der
+    Platte baut ihren Schalter selbst und steht im Test für sich.
 - [ ] 4.3 `dienst.py`: Zwischenspeicher nach `speicher.py`
 
 ### Phase 5 – Seite: der Kern sagt, die Seite zeigt

@@ -28,7 +28,7 @@
  */
 
 import {
-  beschreibung, bezeichnung, erklaerung, feld, hakenSchalter, mitBild, panel, spaltentitel,
+  beschreibung, bezeichnung, erklaerung, feld, hakenSchalter, panel, spaltentitel,
   vorgabefelder, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el, svgEl, zahlfeld } from './dom.js';
@@ -539,7 +539,7 @@ const FEUCHTEKLASSE = {
   hilfe: HILFE.feuchteklasse,
   inhalt: (analyse) => [
     wahlBlock('Feuchteklasse', wahlSchalter({
-      werte: mitBild(katalog('querschnittsanalyse', 'feuchteklassen'), 'feuchteklasse'),
+      werte: katalog('querschnittsanalyse', 'feuchteklassen'),
       gewaehlt: feuchteklasse(analyse),
       setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a.feuchteklasse = wert; }),
       titel: 'Wie feucht das Holz im Bauwerk im Mittel ist',
@@ -596,7 +596,7 @@ const VERDUEBELUNG = {
   hilfe: HILFE.verduebelung,
   inhalt: (analyse) => [
     wahlBlock('Verdübelung', wahlSchalter({
-      werte: mitBild(katalog('querschnittsanalyse', 'verduebelungen'), 'verduebelung'),
+      werte: katalog('querschnittsanalyse', 'verduebelungen'),
       gewaehlt: analyse.verduebelung,
       setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a.verduebelung = wert; }),
       titel: 'Stahl und Beton voll verdübelt angenommen oder mit Kopfbolzendübeln gerechnet',

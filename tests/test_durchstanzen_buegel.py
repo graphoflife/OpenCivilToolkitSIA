@@ -138,9 +138,9 @@ class TestWahlDesSystems(unittest.TestCase):
     def test_katalog(self):
         k = katalog()
         self.assertEqual(k["durchstanzen"]["systeme"], [
-            {"wert": "ancoplus", "beschriftung": "ancoPLUS"},
-            {"wert": "hdb", "beschriftung": "HALFEN HDB"},
-            {"wert": "buegel", "beschriftung": "Bügel"}])
+            {"wert": "ancoplus", "beschriftung": "ancoPLUS", "zeichen": "system-ancoplus"},
+            {"wert": "hdb", "beschriftung": "HALFEN HDB", "zeichen": "system-hdb"},
+            {"wert": "buegel", "beschriftung": "Bügel", "zeichen": "system-buegel"}])
         gruppe = next(g for g in k["vorgaben"]["durchstanz"] if g["titel"] == "Durchstanzbewehrung")
         self.assertEqual(gruppe["nach"], ["plattenart", "system"])
         self.assertEqual(gruppe["felder"]["bodenplatte|buegel"][0]["beschriftung"], "Bügel von oben")

@@ -757,6 +757,15 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   den anderen Dateien der Seite (`zeichendaten`, `diagrammdaten`); ein
   `katalog.py` hätte im Dienst neben seiner Anfrage `katalog` gestanden.
   Verschoben, nicht geändert.
+- **4.2 Das Bild einer Stellung nennt der Kern** (2026-12-11). Wo ein
+  Schalter je Stellung ein Bildchen zeigt, steht sein Name jetzt an der
+  Stellung im Katalog (`stellungen(…, bild="halt")` gibt «halt-fest»). Bis
+  dahin setzte die Seite ihn an 19 Stellen selbst zusammen (`mitBild`),
+  und welche es geben muss, stand im Test noch einmal, je Schalter. Der
+  Test liest die Namen jetzt aus dem Katalog: ein neuer Schalter mit Bild
+  wird geprüft, ohne dass ihn jemand dort einträgt. Nur die Zulage der
+  Platte baut ihren Schalter selbst. Im Browser zeigen alle Schalter mit
+  Bild ihre Bildchen wie vorher.
 
 ---
 

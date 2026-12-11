@@ -18,7 +18,7 @@
  */
 
 import {
-  gemeinsam, mitBild, mitVar, wahlBlock, wahlSchalter,
+  gemeinsam, mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import {
   auswahlEigenschaften, cadApp, cadBereichMitListe, jaNein, lagefelder, meldungenJe, meldungszeilen, teilname,
@@ -171,7 +171,7 @@ function feldzeile(klasse, feld, beschriftung, wert, setzen, { schritt = 1, tite
 /** Die Felder je Art, für die Vorgabe eines Werkzeugs wie für gewählte Teile. */
 const FELDER = {
   lager: (wert, setzen) => [wahlBlock('Hält', wahlSchalter({
-    werte: mitVar(mitBild(katalog('fachwerkmodell', 'halt'), 'halt'), wert('halt')),
+    werte: mitVar(katalog('fachwerkmodell', 'halt'), wert('halt')),
     gewaehlt: wert('halt'), setzen: setzen('halt'), titel: 'In welchen Richtungen das Lager die Scheibe hält',
   }))],
   lasten: (wert, setzen) => [

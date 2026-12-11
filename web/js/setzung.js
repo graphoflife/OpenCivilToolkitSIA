@@ -19,7 +19,7 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, feld, mitBild, panel, vorgabefelder, vorgabetitel,
+  beschreibung, bezeichnung, eingabegruppen, feld, panel, vorgabefelder, vorgabetitel,
   wahlSchalter,
 } from './bausteine.js';
 import { el, zahlfeld } from './dom.js';
@@ -113,9 +113,9 @@ function kapitel(s) {
     gruppenkapitel(vorgaben, 'Fundament', {
       zeichen: 'fundament', werte: ['B', 'L'], hilfe: HILFE.fundament,
       nach: [feld('Steifigkeit', wahlSchalter({
-        werte: mitBild(steifigkeit.map((x) => ({
-          wert: x.wert, beschriftung: x.wert, titel: x.beschriftung,
-        })), 'setzung'),
+        werte: steifigkeit.map((x) => ({
+          wert: x.wert, beschriftung: x.wert, titel: x.beschriftung, zeichen: x.zeichen,
+        })),
         gewaehlt: s.steifigkeit,
         setzen: (w) => aendern((x) => { x.steifigkeit = w; }),
         titel: 'Starr: im Punkt K, die mittlere Setzung – schlaff: unter der Mitte, die grösste',
