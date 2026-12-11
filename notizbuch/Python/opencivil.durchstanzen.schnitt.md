@@ -1,5 +1,5 @@
 ---
-erzeugt: e3e57e305ddb
+erzeugt: b8e5095f6cc4
 art: modul
 tags: [modul]
 ---
@@ -50,10 +50,16 @@ An einem Wandende und einer Wandecke läuft er um das Ende bzw. um die
 
 ## GERECHNET
 
-Mit Teilstücken von höchstens [[opencivil.durchstanzen.schnitt#Konstanten|TEILSTUECK]]: jedes zählt oder nicht, je
-nach seiner Mitte. Die Länge ist damit auf Bruchteile eines Millimeters
-genau, auch wo Rand, Ecke und Aussparung zusammentreffen, und kein Fall
-braucht eine eigene Formel.
+Mit Teilstücken von höchstens [[opencivil.durchstanzen.schnitt#Konstanten|TEILSTUECK]], dazu geteilt an jeder
+Grenze: wo das Zählen neben einer Ecke aufhört, an jedem Plattenrand und an
+den beiden Strahlen, die einen Schatten begrenzen. Jedes Teilstück liegt so
+ganz auf einer Seite jeder Grenze und zählt ganz oder gar nicht, je nach
+seiner Mitte. Die Länge u ist damit genau, auch wo Rand, Ecke und Aussparung
+zusammentreffen, und kein Fall braucht eine eigene Formel. Bis 2026-12-11
+zählte am Plattenrand und hinter einer Aussparung ein Teilstück von 1 mm
+ganz oder gar nicht, je Grenze bis 0.5 mm zu viel oder zu wenig. Nur wessen
+d gilt (`stelle` in [[opencivil.durchstanzen.schnitt#auswerten|auswerten]]), entscheidet weiter die Mitte
+eines Teilstücks: an der Grenze zweier Dicken auf 0.5 mm genau.
 
 
 ## EINHEITEN
@@ -94,17 +100,35 @@ def zaehlt_bei(self, s: float, L: Optional[float]=None) -> bool
 
 Ob die Strecke `s` von `a` her zählt – `L` ihre Länge, wo sie schon bekannt ist.
 
+#### Strecke.bei
+
+```python
+def bei(self, s: float) -> Punkt
+```
+
+Der Punkt `s` von `a` her.
+
+#### Strecke.kreuzungen
+
+```python
+def kreuzungen(self, n: Punkt, c: float) -> List[float]
+```
+
+Wo die Strecke die Gerade `n · p = c` kreuzt, von `a` her – wo sie
+sie nur berührt, nirgends.
+
 #### Strecke.teile
 
 ```python
-def teile(self) -> Iterator[Teilstueck]
+def teile(self, grenzen: Iterable[float]=()) -> Iterator[Teilstueck]
 ```
 
 Die Teilstücke, je mit Anfang, Ende, ob es neben einer Ecke liegt und
-darum zählt, und seiner Länge. Wo das Zählen aufhört, ist das Stück
-darüber geteilt: neben einer Ecke zählen genau 1.5·d_v. Bis 2026-12-10
-zählte es ganz oder gar nicht, und am Wandende war der Schnitt 0.6 mm
-länger als seine Formel.
+darum zählt, und seiner Länge – geteilt auch, wo das Zählen neben
+einer Ecke aufhört, und an den `grenzen`, von `a` her: neben einer
+Ecke zählen genau 1.5·d_v. Bis 2026-12-10 zählte ein Teilstück dort
+ganz oder gar nicht, und am Wandende war der Schnitt 0.6 mm länger als
+seine Formel.
 
 #### Strecke.punkte
 
@@ -139,19 +163,47 @@ def laenge(self) -> float
 def punkt(self, winkel: float) -> Punkt
 ```
 
+#### Bogen.bei
+
+```python
+def bei(self, s: float) -> Punkt
+```
+
+Der Punkt `s` längs des Bogens von `von` her.
+
+#### Bogen.kreuzungen
+
+```python
+def kreuzungen(self, n: Punkt, c: float) -> List[float]
+```
+
+Wo der Bogen die Gerade `n · p = c` kreuzt, längs des Bogens von `von` her.
+
 #### Bogen.teile
 
 ```python
-def teile(self) -> Iterator[Teilstueck]
+def teile(self, grenzen: Iterable[float]=()) -> Iterator[Teilstueck]
 ```
 
-Die Sehnen des Bogens – jede zählt mit der Länge ihres Bogens, nicht ihrer eigenen.
+Die Sehnen des Bogens, geteilt auch an den `grenzen`, längs des
+Bogens von `von` her – jede zählt mit der Länge ihres Bogens, nicht
+ihrer eigenen.
 
 #### Bogen.punkte
 
 ```python
 def punkte(self, schritte: int=16) -> List[Punkt]
 ```
+
+### _paare
+
+```python
+def _paare(laenge: float, grenzen: Iterable[float]) -> List[Tuple[float, float]]
+```
+
+Die Teilstücke eines Stücks der Länge `laenge`, je von--bis: höchstens
+[[opencivil.durchstanzen.schnitt#Konstanten|TEILSTUECK]] lang und an jeder Grenze dazwischen geteilt, damit
+jedes ganz auf einer Seite jeder Grenze liegt.
 
 ### zaehlt_bei
 
@@ -436,6 +488,17 @@ Welche Teile des Kandidaten zählen – in der Platte, neben einer Ecke und
 nicht hinter einer Aussparung, die näher als 5·d_v liegt. `stelle` sagt,
 wessen d an einem Punkt gilt ([[opencivil.durchstanzen.bereiche#Dicken.an|.bereiche.Dicken.an]]): dann steht in
 [[opencivil.durchstanzen.schnitt#Auswertung|Auswertung.je_stelle]], wie viel wo zählt.
+
+### _grenzen
+
+```python
+def _grenzen(stueck: Stueck, platte: Sequence[Halbebene], schatten_: Sequence[Schatten], achse: Punkt) -> List[float]
+```
+
+Wo das Stück einen Plattenrand kreuzt oder einen der beiden Strahlen von
+der Achse, die einen Schatten begrenzen – von seinem Anfang her. Dort
+geteilt, liegt jedes Teilstück ganz in der Platte oder ganz ausserhalb,
+ganz im Schatten oder ganz daneben.
 
 ### _vereinfacht
 

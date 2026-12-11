@@ -36,10 +36,16 @@ WAS NICHT ZÄHLT (Figur 23), kumulativ:
   (Figur 23d).
 
 GERECHNET:
-Mit Teilstücken von höchstens :data:`TEILSTUECK`: jedes zählt oder nicht, je
-nach seiner Mitte. Die Länge ist damit auf Bruchteile eines Millimeters
-genau, auch wo Rand, Ecke und Aussparung zusammentreffen, und kein Fall
-braucht eine eigene Formel.
+Mit Teilstücken von höchstens :data:`TEILSTUECK`, dazu geteilt an jeder
+Grenze: wo das Zählen neben einer Ecke aufhört, an jedem Plattenrand und an
+den beiden Strahlen, die einen Schatten begrenzen. Jedes Teilstück liegt so
+ganz auf einer Seite jeder Grenze und zählt ganz oder gar nicht, je nach
+seiner Mitte. Die Länge u ist damit genau, auch wo Rand, Ecke und Aussparung
+zusammentreffen, und kein Fall braucht eine eigene Formel. Bis 2026-12-11
+zählte am Plattenrand und hinter einer Aussparung ein Teilstück von 1 mm
+ganz oder gar nicht, je Grenze bis 0.5 mm zu viel oder zu wenig. Nur wessen
+d gilt (``stelle`` in :func:`auswerten`), entscheidet weiter die Mitte
+eines Teilstücks: an der Grenze zweier Dicken auf 0.5 mm genau.
 
 EINHEITEN:
 m und rad.
@@ -49,7 +55,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, Callable, Iterator, List, Optional, Sequence, Tuple, Union
+from typing import Any, Callable, Iterable, Iterator, List, Optional, Sequence, Tuple, Union
 
 from opencivil.core import ebene
 from opencivil.core.ebene import (
@@ -103,21 +109,32 @@ class Strecke:
         """Ob die Strecke ``s`` von ``a`` her zählt -- ``L`` ihre Länge, wo sie schon bekannt ist."""
         return s <= self.zaehlt_a or (self.laenge if L is None else L) - s <= self.zaehlt_b
 
-    def teile(self) -> Iterator[Teilstueck]:
+    def bei(self, s: float) -> Punkt:
+        """Der Punkt ``s`` von ``a`` her."""
+        L = self.laenge
+        return _auf(self.a, self.b, s / L if L else 0.0)
+
+    def kreuzungen(self, n: Punkt, c: float) -> List[float]:
+        """
+        Wo die Strecke die Gerade ``n · p = c`` kreuzt, von ``a`` her -- wo sie
+        sie nur berührt, nirgends.
+        """
+        fa = n[0] * self.a[0] + n[1] * self.a[1] - c
+        fb = n[0] * self.b[0] + n[1] * self.b[1] - c
+        return [self.laenge * fa / (fa - fb)] if fa * fb < 0.0 else []
+
+    def teile(self, grenzen: Iterable[float] = ()) -> Iterator[Teilstueck]:
         """
         Die Teilstücke, je mit Anfang, Ende, ob es neben einer Ecke liegt und
-        darum zählt, und seiner Länge. Wo das Zählen aufhört, ist das Stück
-        darüber geteilt: neben einer Ecke zählen genau 1.5·d_v. Bis 2026-12-10
-        zählte es ganz oder gar nicht, und am Wandende war der Schnitt 0.6 mm
-        länger als seine Formel.
+        darum zählt, und seiner Länge -- geteilt auch, wo das Zählen neben
+        einer Ecke aufhört, und an den ``grenzen``, von ``a`` her: neben einer
+        Ecke zählen genau 1.5·d_v. Bis 2026-12-10 zählte ein Teilstück dort
+        ganz oder gar nicht, und am Wandende war der Schnitt 0.6 mm länger als
+        seine Formel.
         """
         L = self.laenge
-        n = max(1, math.ceil(L / TEILSTUECK))
-        grenzen = {s for s in (self.zaehlt_a, L - self.zaehlt_b) if 0.0 < s < L}
-        stellen = sorted({L * i / n for i in range(n + 1)} | grenzen)
-        for s0, s1 in zip(stellen, stellen[1:]):
-            yield (_auf(self.a, self.b, s0 / L if L else 0.0),
-                   _auf(self.a, self.b, s1 / L if L else 0.0),
+        for s0, s1 in _paare(L, (self.zaehlt_a, L - self.zaehlt_b, *grenzen)):
+            yield (_auf(self.a, self.b, s0 / L), _auf(self.a, self.b, s1 / L),
                    self.zaehlt_bei(0.5 * (s0 + s1), L), s1 - s0)
 
     def punkte(self) -> List[Punkt]:
@@ -141,13 +158,28 @@ class Bogen:
         return (self.mitte[0] + self.radius * math.cos(winkel),
                 self.mitte[1] + self.radius * math.sin(winkel))
 
-    def teile(self) -> Iterator[Teilstueck]:
-        """Die Sehnen des Bogens -- jede zählt mit der Länge ihres Bogens, nicht ihrer eigenen."""
-        n = max(1, math.ceil(self.laenge / TEILSTUECK))
-        for i in range(n):
-            w0 = self.von + (self.bis - self.von) * i / n
-            w1 = self.von + (self.bis - self.von) * (i + 1) / n
-            yield self.punkt(w0), self.punkt(w1), True, self.radius * (w1 - w0)
+    def bei(self, s: float) -> Punkt:
+        """Der Punkt ``s`` längs des Bogens von ``von`` her."""
+        return self.punkt(self.von + s / self.radius)
+
+    def kreuzungen(self, n: Punkt, c: float) -> List[float]:
+        """Wo der Bogen die Gerade ``n · p = c`` kreuzt, längs des Bogens von ``von`` her."""
+        rest = c - n[0] * self.mitte[0] - n[1] * self.mitte[1]
+        r = self.radius * math.hypot(n[0], n[1])
+        if abs(rest) >= r:
+            return []
+        richtung, halb = math.atan2(n[1], n[0]), math.acos(rest / r)
+        winkel = ((richtung + vz * halb - self.von) % (2.0 * math.pi) for vz in (1.0, -1.0))
+        return [self.radius * w for w in winkel if 0.0 < w < self.bis - self.von]
+
+    def teile(self, grenzen: Iterable[float] = ()) -> Iterator[Teilstueck]:
+        """
+        Die Sehnen des Bogens, geteilt auch an den ``grenzen``, längs des
+        Bogens von ``von`` her -- jede zählt mit der Länge ihres Bogens, nicht
+        ihrer eigenen.
+        """
+        for s0, s1 in _paare(self.laenge, grenzen):
+            yield self.bei(s0), self.bei(s1), True, s1 - s0
 
     def punkte(self, schritte: int = 16) -> List[Punkt]:
         n = max(1, math.ceil(schritte * (self.bis - self.von) / (math.pi / 2)))
@@ -159,6 +191,18 @@ Stueck = Union[Strecke, Bogen]
 
 def _auf(a: Punkt, b: Punkt, t: float) -> Punkt:
     return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+
+
+def _paare(laenge: float, grenzen: Iterable[float]) -> List[Tuple[float, float]]:
+    """
+    Die Teilstücke eines Stücks der Länge ``laenge``, je von--bis: höchstens
+    :data:`TEILSTUECK` lang und an jeder Grenze dazwischen geteilt, damit
+    jedes ganz auf einer Seite jeder Grenze liegt.
+    """
+    n = max(1, math.ceil(laenge / TEILSTUECK))
+    stellen = sorted({laenge * i / n for i in range(n + 1)}
+                     | {s for s in grenzen if 0.0 < s < laenge})
+    return list(zip(stellen, stellen[1:]))
 
 
 def zaehlt_bei(stuecke: Sequence[Stueck], p: Punkt) -> bool:
@@ -556,7 +600,8 @@ def auswerten(kandidat: Kandidat, *, d_v: float, achse: Punkt,
         lauf: List[Punkt] = []
         zaehlt_lauf: Optional[bool] = None
         gezaehlt = 0.0
-        for p, q, neben_ecke, l in stueck.teile():
+        grenzen = _grenzen(stueck, kandidat.platte, schatten_, achse)
+        for p, q, neben_ecke, l in stueck.teile(grenzen):
             m = (0.5 * (p[0] + q[0]), 0.5 * (p[1] + q[1]))
             drin = all(h.enthaelt(m) for h in kandidat.platte)
             verdeckt = drin and neben_ecke and any(
@@ -598,6 +643,27 @@ def auswerten(kandidat: Kandidat, *, d_v: float, achse: Punkt,
     return Auswertung(kandidat, in_platte, an_ecken, hinter, A, max(0.0, ohne), schwerpunkt,
                       tuple(Linienzug(tuple(_vereinfacht(l.punkte)), l.zaehlt) for l in linien),
                       tuple(je_stueck), tuple((wo, l) for wo, l in laeufe))
+
+
+def _grenzen(stueck: Stueck, platte: Sequence[Halbebene], schatten_: Sequence[Schatten],
+             achse: Punkt) -> List[float]:
+    """
+    Wo das Stück einen Plattenrand kreuzt oder einen der beiden Strahlen von
+    der Achse, die einen Schatten begrenzen -- von seinem Anfang her. Dort
+    geteilt, liegt jedes Teilstück ganz in der Platte oder ganz ausserhalb,
+    ganz im Schatten oder ganz daneben.
+    """
+    grenzen = [s for h in platte for s in stueck.kreuzungen(h.n, h.c)]
+    for sch in schatten_:
+        for w in (sch.von, sch.bis):
+            r = (math.cos(w), math.sin(w))
+            n = (-r[1], r[0])
+            for s in stueck.kreuzungen(n, n[0] * achse[0] + n[1] * achse[1]):
+                p = stueck.bei(s)
+                # Die Gerade läuft durch die Achse; Grenze ist nur ihr Strahl.
+                if r[0] * (p[0] - achse[0]) + r[1] * (p[1] - achse[1]) > 0.0:
+                    grenzen.append(s)
+    return grenzen
 
 
 def _vereinfacht(punkte: Sequence[Punkt], toleranz: float = 2e-4) -> List[Punkt]:

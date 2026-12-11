@@ -67,7 +67,8 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] `pruefsumme`
   - [x] `freigaben._name`
   - [x] Vorsilben
-  - [x] `CFBundleShortVersionString` (fällt weg, statt aus `FASSUNG`)
+  - [x] `CFBundleShortVersionString` (fällt weg, statt aus `FASSUNG`; so
+        bestätigt vom Benutzer, 2026-12-11)
 - [x] 2.5 Tests (2026-12-10):
   - [x] `test_rechenwerk.py` teilen
   - [x] Sinnbilder: nur, was die Seite lädt; die Familien leitet erst 4.2 ab
@@ -80,10 +81,11 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 3.1 Urteil als `Stand`; die Böschung urteilt nicht mehr selbst
       (2026-12-10; «massgebend» erst nach dem Stand, dann nach dem Grad:
       im Beispiel «Spannbeton» steht die Duktilität jetzt rot)
-  - [ ] Frage an den Benutzer: ein Gleitkörper, den Wände und Anker
+  - [x] Frage an den Benutzer: ein Gleitkörper, den Wände und Anker
         allein halten, steht in Zeichnung und Bericht als «kein Nachweis»,
         neutral. Bis 2026-12-10 stand er in der Zeichnung grün «erfüllt».
-        Soll er in beiden «erfüllt, ∞» heissen?
+        Soll er in beiden «erfüllt, ∞» heissen? Nein: «kein Nachweis»
+        bleibt (Benutzer, 2026-12-11).
 - [x] 3.2 `Lastfallnachweis(Teilnachweis)` für die qa-Nachweise
 - [x] 3.3 Die massgebende Querschnittsklasse einmal
 - [x] 3.4 Formeln aus ihren Konstanten (Knicken, Kippen, Pfähle)
@@ -100,10 +102,10 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 3.11 Boden einmal (`Festigkeitswerte`, `lagen()`) (2026-12-11; im
       Grundbruch heissen φ_k und c_k jetzt φ'_k und c'_k, wie in SIA 267 und
       bei Pfahl und Böschung)
-  - [ ] Frage an den Benutzer: SIA 267:2013, 1.2.1, nennt die undrainierte
+  - [x] Frage an den Benutzer: SIA 267:2013, 1.2.1, nennt die undrainierte
         Scherfestigkeit c_u, das Buch s_u. Die App schreibt überall s_u,k,
         wie das Buch, nach dem Grundbruch und Pfahl rechnen. Vorschlag: so
-        lassen. Vorläufig: s_u,k.
+        lassen. Entschieden: s_u,k bleibt (Benutzer, 2026-12-11).
 - [x] 3.12 Ebene Geometrie einmal (`core/ebene.py`) (2026-12-11; die
       Toleranz bleibt je App in ihrer Einheit, statt relativ zur
       Ausdehnung – siehe [[Entwicklung]])
@@ -112,10 +114,17 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
     `querschnitt/geometrie.py`. Alle drei nach `core/ebene.py`.
 - [x] 3.13 Stabwerk: eine Herleitung, ein Paket (2026-12-11)
 - [x] 3.14 Durchstanzen: `rotation.py`, `_leisten_schreiben` geteilt (2026-12-11)
-  - [ ] Offen, nicht in 3.14, weil es Zahlen ändert: am Plattenrand und
+  - [x] Offen, nicht in 3.14, weil es Zahlen ändert: am Plattenrand und
     hinter Aussparungen zählt ein Teilstück des Schnitts (1 mm) noch ganz
     oder gar nicht, je Grenze ±0.5 mm; neben den Ecken ist es seit 3.4
-    genau. Dem Benutzer im Bericht zu Phase 3 zur Wahl stellen.
+    genau. Entschieden: genau rechnen (Benutzer, 2026-12-11), gebaut am
+    2026-12-11, siehe [[Entwicklung]].
+  - [ ] Gefunden dabei: wo die Platte Bereiche verschiedener Dicke hat,
+    gilt im Schnitt um die Stütze das d eines Teilstücks noch nach seiner
+    Mitte, an jeder Grenze zweier Dicken auf 0.5 mm. Die Länge u stimmt,
+    nur ihre Teilung auf die Dicken nicht ganz. Genau ginge es wie im
+    Schnitt durch verschiedene Dicken (`_geteilt` in `weg.py`), durch
+    Halbieren. Dem Benutzer zur Wahl stellen.
 - [x] 3.15 Elemente der Querschnittsanalyse aus einer Tafel (2026-12-11)
 - [x] 3.16 `lesen.py` teilen: `meldung.py`, `felder.py`, `feldkatalog.py` (2026-12-11)
 
@@ -260,9 +269,12 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
       im Netz nachgezogen
 - [ ] 6 Sprachen: Gerüst und Lexikon
 - [ ] 7 Oberfläche und Meldungen in vier Sprachen
-- [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.1**
-- [ ] 9 Formelsammlung und Dokumentation auf Englisch → **Fassung 1.2**
-- [ ] 10 Claude live im offenen Fenster → **Fassung 1.3**
+- [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.2**
+- [ ] 9 Formelsammlung und Dokumentation auf Englisch → **Fassung 1.3**
+- [ ] 10 Claude live im offenen Fenster → **Fassung 1.4**
+
+Fassung 1.1 bringt zuerst den Umbau vom 2026-12-10 und seine
+Fehlerkorrekturen, die Sprachen kommen danach (Benutzer, 2026-12-11).
 
 Jeder Download braucht vorher die Erlaubnis des Benutzers, mit Datei,
 Quelle und Grösse. Erlaubt (Benutzer, 2026-12-04): Python 3.14.10 für

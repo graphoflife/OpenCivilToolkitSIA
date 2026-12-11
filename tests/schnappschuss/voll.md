@@ -24924,7 +24924,7 @@ $$
 \begin{aligned}
   V_{Rd,c} &= k_r \cdot \tau_{cd} \cdot d_v \cdot u \\
   &= 0.739 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 249\,\mathrm{mm} \cdot 1746\,\mathrm{mm} \\
-  &= 352.1\,\mathrm{kN}
+  &= 352.2\,\mathrm{kN}
 \end{aligned}
 $$
 
@@ -24933,13 +24933,13 @@ $$
 **Querkraft gegen Durchstanzwiderstand**
 
 $$
-V_{d,red} = 495\,\mathrm{kN} \quad > \quad V_{Rd,c} = 352.1\,\mathrm{kN}
+V_{d,red} = 495\,\mathrm{kN} \quad > \quad V_{Rd,c} = 352.2\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,DS} = \frac{V_{Rd,c}}{V_{d,red}} = \frac{352.1\,\mathrm{kN}}{495\,\mathrm{kN}} = 0.71 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\alpha_{eff,DS} = \frac{V_{Rd,c}}{V_{d,red}} = \frac{352.2\,\mathrm{kN}}{495\,\mathrm{kN}} = 0.71 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
 #### Durchstanzbewehrung
@@ -24983,7 +24983,7 @@ $$
 **Querkraft für die Durchstanzbewehrung** *(SIA 262:2025, 4.3.6.5.2, (66))*
 
 $$
-V_{d,s} = V_{d,red} - V_{Rd,c} = 495\,\mathrm{kN} - 352.1\,\mathrm{kN} = 142.8\,\mathrm{kN}
+V_{d,s} = V_{d,red} - V_{Rd,c} = 495\,\mathrm{kN} - 352.2\,\mathrm{kN} = 142.8\,\mathrm{kN}
 $$
 
 **Querkraft für die Bewehrung gegen ihren Beitrag**
@@ -25061,13 +25061,13 @@ $$
 **Äusserer Nachweisschnitt, soweit er in der Platte liegt** *(SIA 262:2025, 4.3.6.5.10, Figur 26)*
 
 $$
-u_{0,out} = 3412\,\mathrm{mm}
+u_{0,out} = 3413\,\mathrm{mm}
 $$
 
 **Nichts mindert den Schnitt** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u_{red,out} = u_{0,out} = 3412\,\mathrm{mm}
+u_{red,out} = u_{0,out} = 3413\,\mathrm{mm}
 $$
 
 **Fläche innerhalb des Nachweisschnitts** *(SIA 262:2025, Figur 22)*
@@ -25097,7 +25097,7 @@ $$
 **Wirksamer Umfang des äusseren Nachweisschnitts** *(SIA 262:2025, 4.3.6.2.3)*
 
 $$
-u_{out} = k_{e,out} \cdot u_{red,out} = 0.818 \cdot 3412\,\mathrm{mm} = 2790\,\mathrm{mm}
+u_{out} = k_{e,out} \cdot u_{red,out} = 0.818 \cdot 3413\,\mathrm{mm} = 2791\,\mathrm{mm}
 $$
 
 **Fläche innerhalb des Schnitts, ohne Aussparungen**
@@ -25123,7 +25123,7 @@ $$
 $$
 \begin{aligned}
   V_{Rd,c,out} &= k_r \cdot \tau_{cd} \cdot d_{v,out} \cdot u_{out} \\
-  &= 0.739 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 219\,\mathrm{mm} \cdot 2790\,\mathrm{mm} \\
+  &= 0.739 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 219\,\mathrm{mm} \cdot 2791\,\mathrm{mm} \\
   &= 494.9\,\mathrm{kN}
 \end{aligned}
 $$
@@ -25315,7 +25315,7 @@ $$
 **Mittleres Moment im Stützstreifen in y** *(SIA 262:2025, 4.3.6.4.7, (64))*
 
 $$
-m_{sd,y} = V_d \cdot \left(\frac{1}{8} + \frac{e_{u,y}}{b_{s,y}}\right) = 420.6\,\mathrm{kN} \cdot \left(\frac{1}{8} + \frac{1\,\mathrm{mm}}{1550\,\mathrm{mm}}\right) = 52.7\,\mathrm{kNm}/\mathrm{m}
+m_{sd,y} = V_d \cdot \left(\frac{1}{8} + \frac{e_{u,y}}{b_{s,y}}\right) = 420.6\,\mathrm{kN} \cdot \left(\frac{1}{8} + \frac{1\,\mathrm{mm}}{1550\,\mathrm{mm}}\right) = 52.8\,\mathrm{kNm}/\mathrm{m}
 $$
 
 **Plattenrotation in x** *(SIA 262:2025, 4.3.6.4.1, (60))*
@@ -25333,7 +25333,7 @@ $$
 $$
 \begin{aligned}
   \psi_y &= 1.5 \cdot \frac{r_{sy}}{d} \cdot \frac{f_{yd}}{E_s} \cdot \left(\frac{m_{sd,y}}{m_{Rd,y}}\right)^{3/2} \\
-  &= 1.5 \cdot \frac{1540\,\mathrm{mm}}{249\,\mathrm{mm}} \cdot \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(\frac{52.7\,\mathrm{kNm}/\mathrm{m}}{132\,\mathrm{kNm}/\mathrm{m}}\right)^{3/2} \\
+  &= 1.5 \cdot \frac{1540\,\mathrm{mm}}{249\,\mathrm{mm}} \cdot \frac{435\,\mathrm{N}/\mathrm{mm}^{2}}{200000\,\mathrm{N}/\mathrm{mm}^{2}} \cdot \left(\frac{52.8\,\mathrm{kNm}/\mathrm{m}}{132\,\mathrm{kNm}/\mathrm{m}}\right)^{3/2} \\
   &= 0.0051
 \end{aligned}
 $$
@@ -25739,7 +25739,7 @@ $$
 **Durchstanzwiderstand ohne Durchstanzbewehrung** *(SIA 262:2025, 4.3.6.3.1)*
 
 $$
-V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 1.52 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 507\,\mathrm{mm} = 193.2\,\mathrm{kN}
+V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 1.52 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 507\,\mathrm{mm} = 193.3\,\mathrm{kN}
 $$
 
 > **Hinweis:** Nicht geprüft: Einzellasten über 0.2·V\_d, die näher als 3·d\_v am Nachweisschnitt angreifen, verteilen die Querkraft im Schnitt ungleichmässig; das Werkzeug kennt solche Lasten nicht (4.3.6.2.3).
@@ -25747,13 +25747,13 @@ $$
 **Querkraft gegen Durchstanzwiderstand**
 
 $$
-V_{d,red} = 80\,\mathrm{kN} \quad \le \quad V_{Rd,c} = 193.2\,\mathrm{kN}
+V_{d,red} = 80\,\mathrm{kN} \quad \le \quad V_{Rd,c} = 193.3\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,DS} = \frac{V_{Rd,c}}{V_{d,red}} = \frac{193.2\,\mathrm{kN}}{80\,\mathrm{kN}} = 2.42 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,DS} = \frac{V_{Rd,c}}{V_{d,red}} = \frac{193.3\,\mathrm{kN}}{80\,\mathrm{kN}} = 2.42 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 > **Hinweis:** ψ = 0.0042 ≤ 0.020: das Verformungsvermögen ist ohne Durchstanzbewehrung nach Gleichung (67) nicht nachgewiesen – sonst sind die aufgezwungenen Verformungen nach 4.1.2 zu berücksichtigen (4.3.6.1.2).
@@ -25988,14 +25988,14 @@ $$
 \begin{aligned}
   k_r &= \min\left[2;\ \frac{1}{0.45 + 0.18 \cdot \psi \cdot d \cdot k_g}\right] \\
   &= \min\left[2;\ \frac{1}{0.45 + 0.18 \cdot 0.0095 \cdot 229 \cdot 1.2}\right] \\
-  &= 1.086 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
+  &= 1.085 \quad \left(d\ \text{in}\ \mathrm{mm}\right)
 \end{aligned}
 $$
 
 **Durchstanzwiderstand ohne Durchstanzbewehrung** *(SIA 262:2025, 4.3.6.3.1)*
 
 $$
-V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 1.086 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 507\,\mathrm{mm} = 138\,\mathrm{kN}
+V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 1.085 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 507\,\mathrm{mm} = 138\,\mathrm{kN}
 $$
 
 #### Querkraft im Nachweisschnitt am Schnittpunkt
@@ -26281,7 +26281,7 @@ $$
 **Durchstanzwiderstand ohne Durchstanzbewehrung** *(SIA 262:2025, 4.3.6.3.1)*
 
 $$
-V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 1.757 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 882\,\mathrm{mm} = 388.6\,\mathrm{kN}
+V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 1.757 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 882\,\mathrm{mm} = 388.7\,\mathrm{kN}
 $$
 
 > **Hinweis:** Nicht geprüft: Einzellasten über 0.2·V\_d, die näher als 3·d\_v am Nachweisschnitt angreifen, verteilen die Querkraft im Schnitt ungleichmässig; das Werkzeug kennt solche Lasten nicht (4.3.6.2.3).
@@ -26289,13 +26289,13 @@ $$
 **Querkraft gegen Durchstanzwiderstand**
 
 $$
-V_{d,red} = 150\,\mathrm{kN} \quad \le \quad V_{Rd,c} = 388.6\,\mathrm{kN}
+V_{d,red} = 150\,\mathrm{kN} \quad \le \quad V_{Rd,c} = 388.7\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,DS} = \frac{V_{Rd,c}}{V_{d,red}} = \frac{388.6\,\mathrm{kN}}{150\,\mathrm{kN}} = 2.59 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,DS} = \frac{V_{Rd,c}}{V_{d,red}} = \frac{388.7\,\mathrm{kN}}{150\,\mathrm{kN}} = 2.59 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 > **Hinweis:** ψ = 0.0024 ≤ 0.020: das Verformungsvermögen ist ohne Durchstanzbewehrung nach Gleichung (67) nicht nachgewiesen – sonst sind die aufgezwungenen Verformungen nach 4.1.2 zu berücksichtigen (4.3.6.1.2).
@@ -26363,7 +26363,7 @@ In Näherungsstufe 3 hängt ψ nicht von der Stützenkraft ab, V\_Rd,c gilt für
 **Die grösste Stützenkraft ohne Durchstanzbewehrung**
 
 $$
-V_d = 388.6\,\mathrm{kN}
+V_d = 388.7\,\mathrm{kN}
 $$
 
 #### Plattenrotation
@@ -26475,7 +26475,7 @@ $$
 **Durchstanzwiderstand ohne Durchstanzbewehrung** *(SIA 262:2025, 4.3.6.3.1)*
 
 $$
-V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 1.757 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 882\,\mathrm{mm} = 388.6\,\mathrm{kN}
+V_{Rd,c} = k_r \cdot \tau_{cd} \cdot d_v \cdot u = 1.757 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 229\,\mathrm{mm} \cdot 882\,\mathrm{mm} = 388.7\,\mathrm{kN}
 $$
 
 #### Querkraft im Nachweisschnitt am Schnittpunkt
@@ -26483,7 +26483,7 @@ $$
 **Querkraft im Nachweisschnitt, so gross wie V\_Rd,c: keine Flächenlast abgezogen** *(SIA 262:2025, 4.3.6.2.6)*
 
 $$
-V_{d,red} = V_d = 388.6\,\mathrm{kN}
+V_{d,red} = V_d = 388.7\,\mathrm{kN}
 $$
 
 ### Durchstanzen: Ovalstütze
@@ -26764,7 +26764,7 @@ $$
 \begin{aligned}
   V_{Rd,c} &= k_r \cdot \tau_{cd} \cdot d_v \cdot u \\
   &= 1.021 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 340\,\mathrm{mm} \cdot 2420\,\mathrm{mm} \\
-  &= 920.8\,\mathrm{kN}
+  &= 920.7\,\mathrm{kN}
 \end{aligned}
 $$
 
@@ -26773,13 +26773,13 @@ $$
 **Querkraft gegen Durchstanzwiderstand**
 
 $$
-V_{d,red} = 1265.3\,\mathrm{kN} \quad > \quad V_{Rd,c} = 920.8\,\mathrm{kN}
+V_{d,red} = 1265.3\,\mathrm{kN} \quad > \quad V_{Rd,c} = 920.7\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,DS} = \frac{V_{Rd,c}}{V_{d,red}} = \frac{920.8\,\mathrm{kN}}{1265.3\,\mathrm{kN}} = 0.73 \quad \Rightarrow \quad \text{NICHT erfüllt}
+\alpha_{eff,DS} = \frac{V_{Rd,c}}{V_{d,red}} = \frac{920.7\,\mathrm{kN}}{1265.3\,\mathrm{kN}} = 0.73 \quad \Rightarrow \quad \text{NICHT erfüllt}
 $$
 
 #### Durchstanzbewehrung
@@ -26823,7 +26823,7 @@ $$
 **Querkraft für die Durchstanzbewehrung** *(SIA 262:2025, 4.3.6.5.2, (66))*
 
 $$
-V_{d,s} = V_{d,red} - V_{Rd,c} = 1265.3\,\mathrm{kN} - 920.8\,\mathrm{kN} = 344.6\,\mathrm{kN}
+V_{d,s} = V_{d,red} - V_{Rd,c} = 1265.3\,\mathrm{kN} - 920.7\,\mathrm{kN} = 344.6\,\mathrm{kN}
 $$
 
 **Querkraft für die Bewehrung gegen ihren Beitrag**
@@ -26874,20 +26874,20 @@ $$
 \begin{aligned}
   V_{Rd,max} &= \min\left[k_{sys} \cdot k_r;\ 3.5\right] \cdot \tau_{cd} \cdot d_v \cdot u \\
   &= \min\left[3 \cdot 1.021;\ 3.5\right] \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 340\,\mathrm{mm} \cdot 2420\,\mathrm{mm} \\
-  &= 2762.3\,\mathrm{kN}
+  &= 2762.2\,\mathrm{kN}
 \end{aligned}
 $$
 
 **Querkraft gegen die erste Betondruckdiagonale**
 
 $$
-V_{d,red} = 1265.3\,\mathrm{kN} \quad \le \quad V_{Rd,max} = 2762.3\,\mathrm{kN}
+V_{d,red} = 1265.3\,\mathrm{kN} \quad \le \quad V_{Rd,max} = 2762.2\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,DS,max} = \frac{V_{Rd,max}}{V_{d,red}} = \frac{2762.3\,\mathrm{kN}}{1265.3\,\mathrm{kN}} = 2.18 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,DS,max} = \frac{V_{Rd,max}}{V_{d,red}} = \frac{2762.2\,\mathrm{kN}}{1265.3\,\mathrm{kN}} = 2.18 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 #### Ausserhalb der Durchstanzbewehrung
@@ -26946,20 +26946,20 @@ $$
 \begin{aligned}
   V_{Rd,c,out} &= k_r \cdot \tau_{cd} \cdot d_{v,out} \cdot u_{out} \\
   &= 1.021 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 310\,\mathrm{mm} \cdot 3571\,\mathrm{mm} \\
-  &= 1238.6\,\mathrm{kN}
+  &= 1238.7\,\mathrm{kN}
 \end{aligned}
 $$
 
 **Querkraft gegen den Widerstand ausserhalb der Bewehrung**
 
 $$
-V_{d,out} = 1077.5\,\mathrm{kN} \quad \le \quad V_{Rd,c,out} = 1238.6\,\mathrm{kN}
+V_{d,out} = 1077.5\,\mathrm{kN} \quad \le \quad V_{Rd,c,out} = 1238.7\,\mathrm{kN}
 $$
 
 **Erfüllungsgrad**
 
 $$
-\alpha_{eff,DS,out} = \frac{V_{Rd,c,out}}{V_{d,out}} = \frac{1238.6\,\mathrm{kN}}{1077.5\,\mathrm{kN}} = 1.15 \quad \Rightarrow \quad \text{erfüllt}
+\alpha_{eff,DS,out} = \frac{V_{Rd,c,out}}{V_{d,out}} = \frac{1238.7\,\mathrm{kN}}{1077.5\,\mathrm{kN}} = 1.15 \quad \Rightarrow \quad \text{erfüllt}
 $$
 
 ### Durchstanzwiderstand am Schnittpunkt
@@ -27132,7 +27132,7 @@ $$
 \begin{aligned}
   V_{Rd,c} &= k_r \cdot \tau_{cd} \cdot d_v \cdot u \\
   &= 1.021 \cdot 1.0954\,\mathrm{N}/\mathrm{mm}^{2} \cdot 340\,\mathrm{mm} \cdot 2420\,\mathrm{mm} \\
-  &= 920.8\,\mathrm{kN}
+  &= 920.7\,\mathrm{kN}
 \end{aligned}
 $$
 
@@ -27153,7 +27153,7 @@ $$
 **Querkraft im Nachweisschnitt, so gross wie V\_Rd,c** *(SIA 262:2025, 4.3.6.2.6)*
 
 $$
-V_{d,red} = V_d - \Delta V_d = 1055.4\,\mathrm{kN} - 134.7\,\mathrm{kN} = 920.8\,\mathrm{kN}
+V_{d,red} = V_d - \Delta V_d = 1055.4\,\mathrm{kN} - 134.7\,\mathrm{kN} = 920.7\,\mathrm{kN}
 $$
 
 ### Durchstanzen: Wandende
@@ -46651,7 +46651,7 @@ $$
 | Plattenrotation | $\psi$ | $0.0168$ | – |
 | Beiwert | $k_r$ | $0.739$ | – |
 | Querkraft im Schnitt | $V_d$ | $495.0$ | kN |
-| Widerstand ohne Durchstanzbewehrung | $V_{Rd,c}$ | $352.1$ | kN |
+| Widerstand ohne Durchstanzbewehrung | $V_{Rd,c}$ | $352.2$ | kN |
 | Durchstanzbewehrung |  | 5 × ancoPLUS DX4-0235 |  |
 | Abstände ab Stütze | $s$ | $90 / 145 / 145 / 185$ | mm |
 | Beitrag der Bewehrung | $V_{Rd,s}$ | $341.2$ | kN |
@@ -46690,11 +46690,11 @@ $$
 | Plattenrotation | $\psi$ | $0.0042$ | – |
 | Beiwert | $k_r$ | $1.520$ | – |
 | Querkraft im Schnitt | $V_d$ | $80.0$ | kN |
-| Widerstand ohne Durchstanzbewehrung | $V_{Rd,c}$ | $193.2$ | kN |
+| Widerstand ohne Durchstanzbewehrung | $V_{Rd,c}$ | $193.3$ | kN |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Durchstanzen | ohne Durchstanzbewehrung | $V_{Rd,c} = 193.2\,\mathrm{kN}$ | $V_{d,red} = 80.0\,\mathrm{kN}$ | $2.42$ |
+| Durchstanzen | ohne Durchstanzbewehrung | $V_{Rd,c} = 193.3\,\mathrm{kN}$ | $V_{d,red} = 80.0\,\mathrm{kN}$ | $2.42$ |
 
 **Kennzahlen**
 
@@ -46720,17 +46720,17 @@ $$
 | Plattenrotation | $\psi$ | $0.0024$ | – |
 | Beiwert | $k_r$ | $1.757$ | – |
 | Querkraft im Schnitt | $V_d$ | $150.0$ | kN |
-| Widerstand ohne Durchstanzbewehrung | $V_{Rd,c}$ | $388.6$ | kN |
+| Widerstand ohne Durchstanzbewehrung | $V_{Rd,c}$ | $388.7$ | kN |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
-| Durchstanzen | ohne Durchstanzbewehrung | $V_{Rd,c} = 388.6\,\mathrm{kN}$ | $V_{d,red} = 150.0\,\mathrm{kN}$ | $2.59$ |
+| Durchstanzen | ohne Durchstanzbewehrung | $V_{Rd,c} = 388.7\,\mathrm{kN}$ | $V_{d,red} = 150.0\,\mathrm{kN}$ | $2.59$ |
 
 **Kennzahlen**
 
 | Kennzahl | Zeichen | Wert |
 | :--- | :--- | ---: |
-| Durchstanzwiderstand am Schnittpunkt | $V_{Rd,c}$ | $388.6\,\mathrm{kN}$ |
+| Durchstanzwiderstand am Schnittpunkt | $V_{Rd,c}$ | $388.7\,\mathrm{kN}$ |
 
 ### Ovalstütze
 
@@ -46750,26 +46750,26 @@ $$
 | Plattenrotation | $\psi$ | $0.0072$ | – |
 | Beiwert | $k_r$ | $1.021$ | – |
 | Querkraft im Schnitt | $V_d$ | $1265.3$ | kN |
-| Widerstand ohne Durchstanzbewehrung | $V_{Rd,c}$ | $920.8$ | kN |
+| Widerstand ohne Durchstanzbewehrung | $V_{Rd,c}$ | $920.7$ | kN |
 | Durchstanzbewehrung |  | 9 × ancoPLUS DB2-0325 |  |
 | Abstände ab Stütze | $s$ | $125 / 200$ | mm |
 | Beitrag der Bewehrung | $V_{Rd,s}$ | $541.2$ | kN |
-| Erste Betondruckdiagonale | $V_{Rd,max}$ | $2762.3$ | kN |
+| Erste Betondruckdiagonale | $V_{Rd,max}$ | $2762.2$ | kN |
 | Querkraft ausserhalb | $V_{d,out}$ | $1077.5$ | kN |
-| Widerstand ausserhalb | $V_{Rd,c,out}$ | $1238.6$ | kN |
+| Widerstand ausserhalb | $V_{Rd,c,out}$ | $1238.7$ | kN |
 
 | Nachweis | Bezeichnung | Widerstand | Einwirkung | $\alpha_{eff}$ |
 | :--- | :--- | ---: | ---: | ---: |
 | Durchstanzen | mit Durchstanzbewehrung | $V_{Rd,s} = 541.2\,\mathrm{kN}$ | $V_{d,s} = 344.6\,\mathrm{kN}$ | $1.57$ |
 | Durchstanzen | Verformungsvermögen | $V_{Rd,v} = 843.3\,\mathrm{kN}$ | $V_d / 2 = 632.7\,\mathrm{kN}$ | $1.33$ |
-| Durchstanzen | Betondruckdiagonale | $V_{Rd,max} = 2762.3\,\mathrm{kN}$ | $V_{d,red} = 1265.3\,\mathrm{kN}$ | $2.18$ |
-| Durchstanzen | ausserhalb der Durchstanzbewehrung | $V_{Rd,c,out} = 1238.6\,\mathrm{kN}$ | $V_{d,out} = 1077.5\,\mathrm{kN}$ | $1.15$ |
+| Durchstanzen | Betondruckdiagonale | $V_{Rd,max} = 2762.2\,\mathrm{kN}$ | $V_{d,red} = 1265.3\,\mathrm{kN}$ | $2.18$ |
+| Durchstanzen | ausserhalb der Durchstanzbewehrung | $V_{Rd,c,out} = 1238.7\,\mathrm{kN}$ | $V_{d,out} = 1077.5\,\mathrm{kN}$ | $1.15$ |
 
 **Kennzahlen**
 
 | Kennzahl | Zeichen | Wert |
 | :--- | :--- | ---: |
-| Durchstanzwiderstand am Schnittpunkt | $V_{Rd,c}$ | $920.8\,\mathrm{kN}$ |
+| Durchstanzwiderstand am Schnittpunkt | $V_{Rd,c}$ | $920.7\,\mathrm{kN}$ |
 
 ### Wandende
 
@@ -48022,7 +48022,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Überdeckung der Zugbewehrung oben | $c_{nom}$ | $35$ | mm | Vorgabe |
 | Abstand der Verankerung der Durchstanzbewehrung von der Druckseite, unten | $c_v$ | $30$ | mm | Vorgabe |
 | Plattendicke | $h$ | $280$ | mm | Vorgabe |
-| Durchstanzwiderstand am Schnittpunkt | $V_{Rd,c}$ | $388.6$ | kN | berechnet |
+| Durchstanzwiderstand am Schnittpunkt | $V_{Rd,c}$ | $388.7$ | kN | berechnet |
 | Mittleres Moment im Stützstreifen, x | $m_{sd,x}$ | $40$ | kNm/m | Vorgabe |
 | Mittleres Moment im Stützstreifen, y | $m_{sd,y}$ | $60$ | kNm/m | Vorgabe |
 | Erfüllungsgrad Durchstanzen ohne Durchstanzbewehrung | $\alpha_{eff,DS}$ | $2.59$ |  | berechnet |
@@ -48040,7 +48040,7 @@ Mindestens ein Nachweis ist nicht erfüllt.
 | Überdeckung der Zugbewehrung unten | $c_{nom}$ | $40$ | mm | Vorgabe |
 | Abstand der Verankerung der Durchstanzbewehrung von der Druckseite, oben | $c_v$ | $30$ | mm | Vorgabe |
 | Plattendicke | $h$ | $400$ | mm | Vorgabe |
-| Durchstanzwiderstand am Schnittpunkt | $V_{Rd,c}$ | $920.8$ | kN | berechnet |
+| Durchstanzwiderstand am Schnittpunkt | $V_{Rd,c}$ | $920.7$ | kN | berechnet |
 | Mittleres Moment im Stützstreifen, x | $m_{sd,x}$ | $180$ | kNm/m | Vorgabe |
 | Mittleres Moment im Stützstreifen, y | $m_{sd,y}$ | $150$ | kNm/m | Vorgabe |
 | Erfüllungsgrad ausserhalb der Durchstanzbewehrung oder des Stahlpilzes | $\alpha_{eff,DS,out}$ | $1.15$ |  | berechnet |

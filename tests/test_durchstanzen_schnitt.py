@@ -122,5 +122,45 @@ class TestAussparung(unittest.TestCase):
                                1.6 + math.pi * D_V, places=3)
 
 
+class TestGenau(unittest.TestCase):
+    """
+    Wo der Schnitt einen Plattenrand kreuzt oder einen Strahl am Rand eines
+    Schattens, ist er dort geteilt, und seine Länge stimmt genau. Bis
+    2026-12-11 zählte dort ein Teilstück von 1 mm ganz oder gar nicht.
+    """
+
+    R = D_V / 2
+
+    def test_der_rand_schneidet_zwei_boegen(self):
+        """
+        Der Rand bei x = 0.3 schneidet die Bögen um die Ecken (0.2; ±0.2), wo
+        cos w = 0.1/0.125 = 0.8. Geschlossen zählen drei Seiten, zwei
+        Viertelkreise und zwei Bögen von arccos 0.8 bis π/2; zum Rand zwei
+        Seiten bis an den Rand, eine Seite und zwei Viertelkreise.
+        """
+        n = schnitt(rechteck(0.4, 0.4), [Halbebene((1.0, 0.0), 0.3)])
+        geschlossen = next(a for a in n.alle if a.kandidat.name == "geschlossen")
+        bogen = self.R * (math.pi / 2 - math.acos(0.8))
+        self.assertAlmostEqual(geschlossen.u, 1.2 + math.pi * self.R + 2 * bogen, places=9)
+        self.assertAlmostEqual(n.u, 2 * 0.5 + 0.4 + math.pi * self.R, places=9)
+
+    def test_ein_strahl_trifft_die_seite_einer_den_bogen(self):
+        """
+        Die Aussparung (0.6…0.8; 0.45…0.65) wirft ihren Schatten von
+        w₁ = atan(0.45/0.8) bis w₂ = atan(0.65/0.6). w₁ trifft die Seite
+        x = 0.325 auf der Höhe 0.325·tan w₁, w₂ den Bogen um M = (0.2; 0.2).
+        """
+        loch = [(0.6, 0.45), (0.8, 0.45), (0.8, 0.65), (0.6, 0.65)]
+        n = schnitt(rechteck(0.4, 0.4), aussparungen=[loch])
+        w_1, w_2 = math.atan2(0.45, 0.8), math.atan2(0.65, 0.6)
+        # Wo der Strahl w₂ den Kreis um M verlässt: |s·e − M| = R, die grössere Lösung.
+        e = (math.cos(w_2), math.sin(w_2))
+        b = 0.2 * (e[0] + e[1])
+        s = b + math.sqrt(b * b - 0.08 + self.R ** 2)
+        auf_bogen = math.atan2(s * e[1] - 0.2, s * e[0] - 0.2)
+        self.assertAlmostEqual(n.massgebend.hinter_aussparungen,
+                               0.2 - 0.325 * math.tan(w_1) + self.R * auf_bogen, places=9)
+
+
 if __name__ == "__main__":
     unittest.main()

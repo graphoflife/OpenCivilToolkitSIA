@@ -7,6 +7,40 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-11 · Durchstanzen: der Schnitt genau am Rand und hinter Aussparungen
+
+So entschieden vom Benutzer am 2026-12-11, auf die Frage, die bei 3.14
+offen blieb («exakt rechnen»).
+
+- **Vorher** zählte der Nachweisschnitt in Teilstücken von 1 mm, je nach
+  ihrer Mitte. Lief ein Plattenrand oder einer der beiden Strahlen, die
+  den Schatten einer Aussparung begrenzen (Figur 23d), durch ein
+  Teilstück, zählte es ganz oder gar nicht: je Grenze bis 0.5 mm zu viel
+  oder zu wenig. Neben den Ecken war es seit 3.4 schon genau.
+- **Jetzt** ist jedes Stück des Schnitts auch dort geteilt, wo es einen
+  Plattenrand oder einen solchen Strahl kreuzt: `kreuzungen` an `Strecke`
+  und `Bogen` sagen, wo eine Gerade sie kreuzt, `_grenzen` in
+  `durchstanzen/schnitt.py` sammelt die Stellen. Jedes Teilstück liegt so
+  ganz auf einer Seite jeder Grenze, und u ist genau.
+- **Beispiel:** Stütze 400 × 400 mm, d_v = 250 mm, der Plattenrand 100 mm
+  neben ihr. Der geschlossene Schnitt mass 1823.9 mm, nach der Formel sind
+  es 1824.5 mm, und so viel misst er jetzt. Zwei neue Tests rechnen den
+  Rand über einem Bogen und einen Schatten über Seite und Bogen von Hand
+  nach, auf einen Mikrometer.
+- **Bericht des Prüfprojekts:** an der Randstütze u_0,out 3413 statt
+  3412 mm und V_Rd,c 352.2 statt 352.1 kN; an der Eckstütze V_Rd,c 193.3
+  statt 193.2 kN; an der Randstütze in Stufe 3 V_Rd,c 388.7 statt
+  388.6 kN; an der Ovalstütze V_Rd,c 920.7 statt 920.8 kN. Kein Grad und
+  kein Urteil ändert sich.
+- **Weiter auf 0.5 mm genau:** wessen d an einem Punkt gilt, wo die Platte
+  Bereiche verschiedener Dicke hat, entscheidet beim Schnitt um die Stütze
+  die Mitte eines Teilstücks (`stelle` in `auswerten`). Die Länge u
+  stimmt, nur ihre Teilung auf zwei Dicken nicht ganz. Der Schnitt durch
+  verschiedene Dicken (`weg.py`) teilt dort schon auf 0.1 mm genau
+  (`GENAUIGKEIT`).
+
+---
+
 ## 2026-12-10 · Umbau nach der Strukturdurchsicht
 
 Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
