@@ -162,13 +162,40 @@ export function beschreibung(eintrag, aendern, { zeilen = 2, stil = {} } = {}) {
 }
 
 /**
- * Was der Kachel fehlt, wenn ein Eintrag ein Material der Art `art` wählen
- * muss: «kein Beton», «keine Flüssigkeit», solange es das gewählte im
+ * Was der Kachel fehlt, wenn ein Eintrag ein Material einer der Arten `art`
+ * wählen muss: «kein Beton», «keine Flüssigkeit», solange es das gewählte im
  * Projekt nicht gibt -- sonst nichts. Dieselbe Frage wie die Materialliste,
  * wenn sie «– Beton wählen –» zeigt.
  */
 export function fehlendesMaterial(art, gewaehlt) {
-  return materialien(art).some((m) => m.kennung === gewaehlt) ? '' : keines([art]);
+  return materialien(art).some((m) => m.kennung === gewaehlt) ? '' : keines([].concat(art));
+}
+
+/**
+ * Die Wahl des Materials im Feld `name` eines Eintrags der Klasse `klasse`,
+ * als Zeile mit der Beschriftung `text`, und was der Kachel fehlt -- oder
+ * null, wo das Material nicht wirkt. Welche Arten das Feld nimmt und wann
+ * es wirkt, sagt der Kern (`materialfeld` in opencivil/projekt/materialfelder.py);
+ * bis 2026-12-11 nannte jede Maske die Art selbst, und Böschung, Grundbruch
+ * und Pfahl entschieden selbst, wann sie die Wahl zeigen.
+ */
+export function materialwahl(klasse, eintrag, name, { text, titel = text, setzen }) {
+  const { stoffe, wirkt } = feldangabe(klasse, name);
+  if (wirkt && !wirkt.some((fall) => Object.entries(fall)
+    .every(([weg, werte]) => werte.includes(stellung(eintrag, weg))))) return null;
+  return {
+    zeile: feld(text, materialliste({ art: stoffe, gewaehlt: eintrag[name], titel, setzen }), ''),
+    fehlt: fehlendesMaterial(stoffe, eintrag[name]),
+  };
+}
+
+/**
+ * Der Wert auf dem Weg `weg` eines Eintrags («hang/grundwasser») -- eine
+ * Liste als ja, sobald sie Einträge hat; wie `stellung` im Kern.
+ */
+function stellung(eintrag, weg) {
+  const wert = weg.split('/').reduce((ziel, schritt) => ziel?.[schritt], eintrag);
+  return Array.isArray(wert) ? wert.length > 0 : wert;
 }
 
 /**

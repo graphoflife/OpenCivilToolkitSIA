@@ -39,7 +39,7 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, erklaerung, feld, fehlendesMaterial, karte, materialliste,
+  beschreibung, bezeichnung, eingabegruppen, erklaerung, karte, materialwahl,
   meldungshinweise, mitBild, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
@@ -302,13 +302,14 @@ function kapitel(w) {
   const vorgaben = eingabegruppen('mauerwerk', w, aendern);
   const daten = zeichendaten(w.kennung);
   const material = materialVon(w);
+  const wahl = materialwahl('mauerwerk', w, 'material', {
+    text: 'Mauerwerk', titel: 'Woraus die Wand gemauert ist',
+    setzen: (k) => aendern((x) => { x.material = k; }),
+  });
   const kacheln = [
     gruppenkapitel(vorgaben, 'Mauerwerk', {
       zeichen: 'mw-wand', hilfe: HILFE_MAUERWERK, werte: ['t'], wort: material ? material.name || material.sorte : '',
-      vor: [feld('Mauerwerk', materialliste({
-        art: 'mauerwerk', gewaehlt: w.material, titel: 'Woraus die Wand gemauert ist',
-        setzen: (k) => aendern((x) => { x.material = k; }),
-      }), '')],
+      vor: [wahl.zeile],
       nach: [
         dickenWahl(w),
         ...meldungshinweise(daten?.zum_mauerwerk),
@@ -316,7 +317,7 @@ function kapitel(w) {
         wahlBlock('Stossfugen',
           schalter(w, 'stossfugen', 'stossfugen', 'Ob auch die Stossfugen ganz mit Mörtel gefüllt sind')),
       ],
-      fehlt: fehlendesMaterial('mauerwerk', w.material),
+      fehlt: wahl.fehlt,
     }),
     raenderKapitel(w, vorgaben),
     gebrauchKapitel(w, vorgaben, daten),

@@ -1,5 +1,5 @@
 ---
-erzeugt: fc7d595864cd
+erzeugt: b40ccfaf43d6
 art: modul
 tags: [modul]
 ---
@@ -34,7 +34,7 @@ was traegt, und das sagt schon die Zeichnung
 ([[opencivil.querschnitt.analyse#Zeichnung|Zeichnung]]).
 
 Welche Arten eine Flaeche nehmen darf, steht an ihrem Feld
-([[opencivil.projekt.lesen#materialfeld|materialfeld]]), nicht hier; worin
+([[opencivil.projekt.materialfelder#materialfeld|materialfeld]]), nicht hier; worin
 Bewehrung liegt, in [[opencivil.querschnitt.bauweise#Konstanten|BEWEHRT]].
 
 ## Inhalt

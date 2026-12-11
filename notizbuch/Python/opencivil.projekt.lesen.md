@@ -1,5 +1,5 @@
 ---
-erzeugt: b23227634d0a
+erzeugt: d9f36d762825
 art: modul
 tags: [modul]
 ---
@@ -17,8 +17,8 @@ Feldern der Datenklassen. Was ein Feld annehmen darf, steht an ihm selbst:
   annimmt;
 * eine Teilmenge davon ([[opencivil.projekt.lesen#einer_von|einer_von]]) – die Werte, die es gibt;
 * bei der Kennung eines Materials die Arten, die es nehmen darf
-  ([[opencivil.projekt.lesen#materialfeld|materialfeld]]) – geprueft erst beim Aufbau, denn welches Material
-  welche Art hat, weiss nur das Projekt;
+  ([[opencivil.projekt.materialfelder#materialfeld|materialfeld]]) – geprueft erst
+  beim Aufbau, denn welches Material welche Art hat, weiss nur das Projekt;
 * ein Text ohne Vorgabe ist Pflicht und darf nicht leer sein – ausser einem
   Namen: ohne ihn haelt erst das Rechnen sein Bauteil an
   ([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]);
@@ -129,28 +129,6 @@ def einer_von(moeglich: Iterable[Any], vorgabe: Any=dataclasses.MISSING) -> Any
 
 Ein Feld, das nur einen dieser Werte annimmt – die Pruefung kennt sie von hier.
 
-### materialfeld
-
-```python
-def materialfeld(*arten: str) -> Any
-```
-
-Ein Feld mit der Kennung eines Materials des Projekts, leer, solange
-keines gewaehlt ist – und die Arten, die es nehmen darf: die eine Stelle
-dafuer. Der Aufbau prueft die Wahl damit
-([[opencivil.projekt.aufbau.kern#material|material]]), die Zeichnung ebenso,
-und die Maske bietet nur diese Arten an ([[opencivil.projekt.lesen#feldangaben|feldangaben]],
-`stoffe`). Seit 2026-11-26 nimmt eine Flaeche der Querschnittsanalyse
-Beton, Baustahl oder Holz; bis dahin stand «beton» an drei Stellen fest.
-
-### stoffe_des_felds
-
-```python
-def stoffe_des_felds(cls: type, feld: str) -> Tuple[str, ...]
-```
-
-Die Arten von Material, die das Feld `feld` nimmt ([[opencivil.projekt.lesen#materialfeld|materialfeld]]).
-
 ### teil
 
 ```python
@@ -249,9 +227,11 @@ an beiden Feldern, mit dem kleinsten Abstand als Linien in Grad
 ([[opencivil.core.bereich#Bereich|Bereich.quer_zu]], `mindestens`). Die Zahl des anderen Feldes
 kennt erst die Maske.
 
-Nimmt ein Feld ein Material ([[opencivil.projekt.lesen#materialfeld|materialfeld]]), steht dort, welche
-Arten: `stoffe`. Hat es ein Zeichen fuer eine enge Maske
-([[opencivil.projekt.lesen#bereich|bereich]]), steht es dort mit seinem Namen: `zeichen`, `heisst`.
+Nimmt ein Feld ein Material
+([[opencivil.projekt.materialfelder#materialfeld|materialfeld]]), steht dort,
+welche Arten: `stoffe` – und wirkt es nur manchmal, wann: `wirkt`.
+Hat es ein Zeichen fuer eine enge Maske ([[opencivil.projekt.lesen#bereich|bereich]]), steht es dort
+mit seinem Namen: `zeichen`, `heisst`.
 Fragt es den Kern, bevor es eine Zahl nimmt ([[opencivil.projekt.lesen#bereich|bereich]]), steht
 dort `fragt`.
 
@@ -277,7 +257,8 @@ kann, [[opencivil.projekt.lesen#wahl_von|wahl_von]]), `eintrag` (mit `klasse`: i
 [[opencivil.projekt.lesen#katalogname|katalogname]]), `liste` oder `zuordnung` (mit `von`: was darin
 steht). `leer`, wo statt eines Wertes auch keiner stehen darf;
 `stoffe` bei der Kennung eines Materials, welche Arten das Feld nimmt
-([[opencivil.projekt.lesen#materialfeld|materialfeld]]). Einheit und Grenzen sagt [[opencivil.projekt.lesen#feldangaben|feldangaben]].
+([[opencivil.projekt.materialfelder#materialfeld|materialfeld]]). Einheit und
+Grenzen sagt [[opencivil.projekt.lesen#feldangaben|feldangaben]].
 
 ### dateiform
 
@@ -664,4 +645,3 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.systemkatalog]]
-- [[opencivil.web.zeichengeometrie]]

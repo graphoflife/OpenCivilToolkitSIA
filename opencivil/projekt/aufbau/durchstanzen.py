@@ -26,7 +26,7 @@ from opencivil.querschnitt.geometrie import (
     Beziehung, GeometrieFehler, beziehung, polygon_pruefen, verschachteln,
 )
 
-from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material
+from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von
 
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
@@ -94,8 +94,8 @@ def bauen(art: "Bauteilart", eintrag: DurchstanzEintrag, aufbau: Aufbau) -> Baut
     stelle = Durchstanzstelle(
         name=eintrag.name, praefix=f"{art.raum}.{eintrag.kennung}",
         plattenart=eintrag.plattenart, system=eintrag.system,
-        beton=material(aufbau.baustoffe, eintrag.beton, "beton", wo, "Beton"),
-        stahl=material(aufbau.baustoffe, eintrag.stahl, "betonstahl", wo, "Betonstahl"),
+        beton=material_von(aufbau.baustoffe, eintrag, "beton", wo, "Beton"),
+        stahl=material_von(aufbau.baustoffe, eintrag, "stahl", wo, "Betonstahl"),
         h=g("h"), c=g("c"), c_v=g("c_v"), D_max=g("D_max"),
         phi_x=g("phi_x"), s_x=g("s_x"), phi_y=g("phi_y"), s_y=g("s_y"), aussen=eintrag.aussen,
         flaeche=flaeche, b_x=g("b_x"), b_y=g("b_y"), D=g("D"), t=g("t"),

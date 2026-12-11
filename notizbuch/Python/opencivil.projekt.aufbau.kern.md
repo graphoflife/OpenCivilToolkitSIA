@@ -1,5 +1,5 @@
 ---
-erzeugt: d2f569916228
+erzeugt: 24a9b76262fd
 art: modul
 tags: [modul]
 ---
@@ -520,11 +520,26 @@ def material(baustoffe: Mapping[str, Baustoff], kennung: str, art: Union[str, Se
 
 Das Material, das `feld` des Bauteils `wo` waehlt: es muss es geben,
 und es muss von dieser Art sein – oder von einer dieser Arten, etwa bei
-der Flaeche einer Querschnittsanalyse ([[opencivil.projekt.lesen#materialfeld|materialfeld]]).
+der Flaeche einer Querschnittsanalyse
+([[opencivil.projekt.materialfelder#materialfeld|materialfeld]]). Fuer ein Feld
+eines Eintrags nimmt man [[opencivil.projekt.aufbau.kern#material_von|material_von]].
 Ohne Angabe gilt nicht «das erste im
 Projekt» – bis 2026-10-16 bekamen Buegel und Staebe ohne Stahl still den
 ersten. `feld` heisst wie in der Oberflaeche: was nicht stimmt, steht
 am Bauteil ([[opencivil.projekt.aufbau.kern#Aufbau.unfertig|Aufbau.unfertig]]), dort genuegt das Feld.
+
+### material_von
+
+```python
+def material_von(baustoffe: Mapping[str, Baustoff], eintrag: Any, feld: str, wo: str, heisst: str) -> Optional[Baustoff]
+```
+
+Das Material im Feld `feld` des Bauteils `eintrag`, nach den Arten,
+die das Feld nimmt ([[opencivil.projekt.aufbau.kern#material|material]]) – `None`, wo es nicht wirkt:
+der Beton eines Mikropfahls, das Wasser eines undrainierten Bodens
+([[opencivil.projekt.materialfelder#wirkt|wirkt]]). `heisst` nennt das
+Feld wie die Maske. Bis 2026-12-11 nannte jeder Aufruf die Art selbst,
+und wann es wirkt, fragte er davor.
 
 ### kennwert
 
@@ -725,6 +740,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.platte]]

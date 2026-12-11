@@ -25,7 +25,7 @@ was traegt, und das sagt schon die Zeichnung
 (:class:`~opencivil.querschnitt.analyse.Zeichnung`).
 
 Welche Arten eine Flaeche nehmen darf, steht an ihrem Feld
-(:func:`~opencivil.projekt.lesen.materialfeld`), nicht hier; worin
+(:func:`~opencivil.projekt.materialfelder.materialfeld`), nicht hier; worin
 Bewehrung liegt, in :data:`BEWEHRT`.
 """
 

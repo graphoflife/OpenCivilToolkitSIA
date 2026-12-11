@@ -1,5 +1,5 @@
 ---
-erzeugt: 5d0ba6ce13b6
+erzeugt: 1fb67550f0dc
 art: modul
 tags: [modul]
 ---
@@ -25,8 +25,8 @@ sobald eine Kombination eingeschaltet ist. Ohne sie steht das Fundament
 allein da, wie eine Platte ohne Einwirkung.
 
 Jede Zahl in der Einheit ihres Feldes ([[opencivil.projekt.lesen#als_groesse|als_groesse]])
-– bis 2026-10-18 stand sie hier ein zweites Mal. Das Wasser nur
-drainiert: undrainiert wirkt es nicht.
+– bis 2026-10-18 stand sie hier ein zweites Mal. Das Wasser nur, wo es
+wirkt: drainiert, nicht undrainiert (am Feld `wasser`).
 
 
 ## Konstanten

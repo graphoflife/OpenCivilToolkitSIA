@@ -38,6 +38,7 @@ from opencivil.durchstanzen.stelle import (
 from opencivil.durchstanzen.systeme import Durchstanzsystem
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.lesen import ProjektFehler, bereich
+from opencivil.projekt.materialfelder import materialfeld
 from opencivil.projekt.netz import Netz, neue_kennung
 from opencivil.querschnitt.platte import UEBERDECKUNG, Richtung
 
@@ -83,7 +84,6 @@ class DurchstanzEintrag(BauteilEintrag):
 
     BEZEICHNUNG = "Durchstanzen"
     STAMM = "Stütze"
-    ERSTE_MATERIALIEN = {"beton": "beton", "stahl": "betonstahl"}
 
     kennung: str
     name: str
@@ -91,10 +91,10 @@ class DurchstanzEintrag(BauteilEintrag):
     plattenart: Plattenart = Plattenart.DECKE
     """Decke: Zugbewehrung oben; Bodenplatte: unten, gegen die Bodenpressung."""
 
-    beton: str = ""
+    beton: str = materialfeld("beton")
     """Kennung des Betons."""
 
-    stahl: str = ""
+    stahl: str = materialfeld("betonstahl")
     """Kennung des Betonstahls der Biegebewehrung."""
 
     h: float = bereich(280.0, heisst="Plattendicke h", einheit=MM, ueber=0.0, fragt=True)
@@ -167,10 +167,6 @@ class DurchstanzEintrag(BauteilEintrag):
     def neu(cls, kennung: str, name: str) -> "DurchstanzEintrag":
         """Eine frische Stelle, wie die Oberflaeche sie anlegt -- die Materialien setzt sie."""
         return cls(kennung=kennung, name=name)
-
-    def materialien(self) -> List[str]:
-        """Die Materialien, auf die die Stelle zeigt: Beton und Betonstahl."""
-        return [k for k in (self.beton, self.stahl) if k]
 
     def regeln(self, wo: str) -> None:
         """

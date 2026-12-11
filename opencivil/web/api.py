@@ -53,6 +53,7 @@ from opencivil.projekt.decke import VORSILBEN as DECKENVORSILBEN
 from opencivil.projekt.aufbau.kern import kennwertbereich
 from opencivil.projekt.aus_system import Stabwahl
 from opencivil.projekt.lesen import eintragsklassen, feldangaben, katalogname, wahl_von
+from opencivil.projekt.materialfelder import erste_materialien
 from opencivil.projekt.projekt import APPLISTEN, Projekt
 from opencivil.projekt.qa_lastfaelle import (
     GEBRAUCHSSPALTEN, LASTFALLSPALTEN, QAGebrauchsfallEintrag, QALastfallEintrag,
@@ -324,8 +325,8 @@ def katalog() -> dict:
                     "projekte": Projekt.STAMM},
         # Welche Felder eines neuen Eintrags das erste Material welcher Art
         # nehmen -- «+» setzt sie, wie die Sandbox im Kern
-        # (:attr:`~opencivil.projekt.eintraege.Beschreibung.ERSTE_MATERIALIEN`).
-        "erste_materialien": {liste: dict(klasse.ERSTE_MATERIALIEN)
+        # (:func:`~opencivil.projekt.materialfelder.erste_materialien`).
+        "erste_materialien": {liste: erste_materialien(klasse.frisch())
                               for liste, (klasse, _) in APPLISTEN.items()},
         # Die Wahlen einer Durchstanzstelle -- je ein Schalter -- und welche
         # Felder der Nachweis mit jeder Stellung liest.

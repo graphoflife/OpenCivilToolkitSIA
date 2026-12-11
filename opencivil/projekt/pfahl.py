@@ -49,7 +49,8 @@ from opencivil.pfahl.pfahl import (
 )
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.fallnamen import Fallnamen
-from opencivil.projekt.lesen import ProjektFehler, bereich, lesen, materialfeld
+from opencivil.projekt.lesen import ProjektFehler, bereich, lesen
+from opencivil.projekt.materialfelder import materialfeld, wenn
 
 
 @dataclass
@@ -107,17 +108,15 @@ class PfahlEintrag(BauteilEintrag):
 
     BEZEICHNUNG = "Pfahl"
     STAMM = "Pfahl"
-    #: Angelegt wird ein Bohrpfahl, und er braucht den Beton.
-    ERSTE_MATERIALIEN = {"beton": "beton", "stahl": "betonstahl", "wasser": "fluessigkeit"}
 
     kennung: str
     name: str
 
     art: Pfahlart = Pfahlart.BOHRPFAHL
-    beton: str = ""
-    """Kennung des Betons -- nur beim Bohrpfahl."""
+    beton: str = materialfeld("beton", wirkt=wenn("art", Pfahlart.BOHRPFAHL))
+    """Kennung des Betons -- er wirkt nur beim Bohrpfahl."""
 
-    stahl: str = ""
+    stahl: str = materialfeld("betonstahl")
     """Kennung des Stahls: die Längsbewehrung des Bohrpfahls, das Tragglied des Mikropfahls."""
 
     D: float = bereich(900.0, heisst="Durchmesser D", einheit=MM, ueber=0.0)
@@ -176,10 +175,6 @@ class PfahlEintrag(BauteilEintrag):
         return cls(kennung=kennung, name=name,
                    schichten=[PfahlschichtEintrag(name="Schicht 1")],
                    kombinationen=[PfahlkombinationEintrag(name="Kombination 1")])
-
-    def materialien(self) -> List[str]:
-        """Die Materialien, die der Pfahl braucht: der Beton nur beim Bohrpfahl."""
-        return [k for k in ((self.beton if self.bohrpfahl else ""), self.stahl, self.wasser) if k]
 
     @property
     def schichten_tragen(self) -> bool:

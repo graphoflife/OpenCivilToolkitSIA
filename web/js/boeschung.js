@@ -25,7 +25,7 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, erklaerung, feld, fehlendesMaterial, karte, materialliste,
+  beschreibung, bezeichnung, eingabegruppen, erklaerung, feld, karte, materialwahl,
   meldungshinweise, mitBild, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { boeschungBild, boeschungLegende } from './bo_bild.js';
@@ -219,25 +219,21 @@ function erdbebenKachel(b, vorgaben, aendern) {
 }
 
 /**
- * Ob die Böschung Wasser braucht -- wie `mit_wasser` im Kern: gezeichnet
- * mit Grundwasserspiegel, unendlich lang mit hangparallelem Wasser. Nur, ob
- * die Wahl des Wassers dasteht; ob es zählt, sagt der Kern.
- */
-const brauchtWasser = (b) => (b.art === 'unendlich' ? b.hang.grundwasser === 'hangparallel'
-  : b.grundwasser.length > 0);
-
-/**
  * Die Kachel «Nachweis» aus der Gruppe der Vorgaben des Kerns: davor der
  * Schalter des Verfahrens -- nicht beim unendlich langen Hang --, danach,
- * wo es Wasser gibt, dessen Wahl -- sonst sagt ein Satz, wann es sie gibt.
- * Daneben die Kachel «Erdbeben».
+ * wo das Wasser wirkt, dessen Wahl -- sonst sagt ein Satz, wann es sie
+ * gibt. Wann es wirkt, sagt der Kern am Feld (`MIT_WASSER`); bis 2026-12-11
+ * stand die Regel hier ein zweites Mal. Daneben die Kachel «Erdbeben».
  */
 function kapitel(b) {
   const aendern = (veraenderer) => eintragAendern(b.kennung, veraenderer);
   const vorgaben = eingabegruppen('boeschung', b, aendern);
   const verfahren = katalog('boeschung', 'verfahren');
   const hang = b.art === 'unendlich';
-  const mitWasser = brauchtWasser(b);
+  const wasser = materialwahl('boeschung', b, 'wasser', {
+    text: 'Wasser', titel: 'Das Grundwasser: seine Raumlast γ_w gibt den Porenwasserdruck',
+    setzen: (k) => aendern((x) => { x.wasser = k; }),
+  });
   const kacheln = [gruppenkapitel(vorgaben, 'Nachweis', {
     zeichen: 'bo-nachweis', hilfe: HILFE_NACHWEIS, werte: ['gamma_R'],
     wort: hang ? 'unendlich lang' : verfahren.find((v) => v.wert === b.verfahren)?.beschriftung ?? '',
@@ -246,14 +242,11 @@ function kapitel(b) {
       titel: 'Wie die Sicherheit eines Gleitkreises gerechnet wird – ein Gleitpolygon rechnet nach Janbu',
       setzen: (w) => aendern((x) => { x.verfahren = w; }),
     }))],
-    nach: [mitWasser ? feld('Wasser', materialliste({
-      art: 'fluessigkeit', gewaehlt: b.wasser, titel: 'Das Grundwasser: seine Raumlast γ_w gibt den Porenwasserdruck',
-      setzen: (k) => aendern((x) => { x.wasser = k; }),
-    }), '') : el('p.karte-hinweis', {
+    nach: [wasser ? wasser.zeile : el('p.karte-hinweis', {
       text: hang ? 'Das Wasser wählt man hier, sobald es im Hang hangparallel strömt.'
         : 'Das Wasser wählt man hier, sobald ein Grundwasserspiegel gezeichnet ist.',
     })],
-    fehlt: mitWasser ? fehlendesMaterial('fluessigkeit', b.wasser) : '',
+    fehlt: wasser?.fehlt || '',
   }), erdbebenKachel(b, vorgaben, aendern)];
   vorgaben.vollstaendig();
   return [{ titel: '', kapitel: kacheln.filter(Boolean) }];

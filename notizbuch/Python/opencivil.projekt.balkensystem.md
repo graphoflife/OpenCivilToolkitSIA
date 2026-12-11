@@ -1,5 +1,5 @@
 ---
-erzeugt: fad95bd4709f
+erzeugt: 5719a0040f58
 art: modul
 tags: [modul]
 ---
@@ -270,7 +270,7 @@ mit `E` und `rho` von Hand.
 - `IM_ORT = 'Material'`
 - `kennung: str = ''`
 - `art: str = einer_von(STABMATERIALARTEN, 'beton')`
-- `stoff: str = ''` – Die Kennung des Betons, Baustahls oder Holzes im Projekt (`b1`, `st1`, `h1`) – nicht bei `eigen`.
+- `stoff: str = materialfeld(*AUS_DEM_PROJEKT, wirkt=wenn('art', *AUS_DEM_PROJEKT))` – Die Kennung des Betons, Baustahls oder Holzes im Projekt (`b1`, `st1`, `h1`), von der Art `art` – nicht bei `eigen`. Es wirkt auch, wo es gerade keinen Stab traegt: wer es loescht, liesse es ins Leere zeigen, und spaetestens die naechste Aenderung machte daraus einen Fehler beim Rechnen.
 - `name: str = ''` – Wie ein eigenes heisst; ein Beton, Baustahl oder Holz heisst wie im Projekt.
 - `E: float = bereich(EIGENES_MATERIAL['E'], heisst='E-Modul E', einheit=N_PRO_MM2,…` – N/mm² – nur bei `eigen`; zu Beginn E_cm des ersten Betons ([[opencivil.projekt.balkensystem#Konstanten|EIGENES_MATERIAL]]).
 - `rho: float = bereich(EIGENES_MATERIAL['rho'], heisst='Dichte ρ', einheit=KG_PRO_M3…` – kg/m³, fuer das Eigengewicht – nur bei `eigen`; zu Beginn die des Stahlbetons.
@@ -384,6 +384,7 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 - `EINHEIT_DER_LAST = {Lastart.LINIENLAST: KN_PRO_M, Lastart.EINZELLAST: KN, Lastart.MOMENT…` – Die Einheit jeder Last auf einem Stab in der Beschreibung, nach ihrer Art; an einem Knoten die derselben Last auf einem Stab ([[opencivil.projekt.balkensystem#Knotenlastart.einheit|Knotenlastart.einheit]]). Umgerechnet wird beim Bauen, mit diesen.
 - `KNOTENRICHTUNGEN = (Lastrichtung.SENKRECHT, Lastrichtung.WAAGRECHT)` – Wohin eine Kraft an einem Knoten zeigt – nur senkrecht oder waagrecht.
 - `STABMATERIALARTEN = (*(art.value for art in STABARTEN), 'eigen')` – Was ein Material des Systems ist: ein Beton, Baustahl oder Holz des Projekts – E und Dichte von ihm, nicht zu aendern – oder ein eigenes mit E und Dichte von Hand (Benutzer, 2026-10-24; Baustahl seit 2026-11-15). Betonstahl ist keines: aus ihm ist kein Stab ([[opencivil.stabwerk.rechnung#Konstanten|STABARTEN]]).
+- `AUS_DEM_PROJEKT = STABMATERIALARTEN[:-1]` – Die Arten, die ein Material des Systems aus dem Projekt nimmt – alle ausser «eigen».
 - `DIAGRAMMGROESSEN = ('N', 'V', 'M', 'verschiebung', 'verdrehung', 'lagerkraefte')` – Was ein Diagramm der Statik-Analyse zeigt: je Stab den Verlauf einer Schnittgroesse oder der Verdrehung, das verschobene System oder die Lagerkraefte. N, V, M wie im Raum und in der Tabelle der Grenzwerte – bis 2026-11-19 stand M zuerst.
 - `LAGERARTEN = {'gelenkig': ('fest', 'fest', 'frei'), 'verschieblich': ('frei', 'fes…` – Die Vorwahlen eines Lagers – je Richtung frei oder fest.
 
@@ -396,6 +397,7 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.rechnung]]

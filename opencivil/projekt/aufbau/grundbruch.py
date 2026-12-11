@@ -19,7 +19,7 @@ from opencivil.geotechnik.gleiten import Gleiten
 from opencivil.geotechnik.grundbruch import Grundbruch
 
 from opencivil.projekt.aufbau.kern import (
-    Aufbau, Bauteil, material, ohne_kombination, schwerer_als_wasser,
+    Aufbau, Bauteil, material_von, ohne_kombination, schwerer_als_wasser,
 )
 
 if TYPE_CHECKING:
@@ -37,14 +37,13 @@ def bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Baut
     allein da, wie eine Platte ohne Einwirkung.
 
     Jede Zahl in der Einheit ihres Feldes (:func:`~opencivil.projekt.lesen.als_groesse`)
-    -- bis 2026-10-18 stand sie hier ein zweites Mal. Das Wasser nur
-    drainiert: undrainiert wirkt es nicht.
+    -- bis 2026-10-18 stand sie hier ein zweites Mal. Das Wasser nur, wo es
+    wirkt: drainiert, nicht undrainiert (am Feld ``wasser``).
     """
     g = partial(als_groesse, eintrag)
-    wasser = None
-    if eintrag.drainiert:
-        wo = ort_von(eintrag)
-        wasser = material(aufbau.baustoffe, eintrag.wasser, "fluessigkeit", wo, "Wasser")
+    wo = ort_von(eintrag)
+    wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, "Wasser")
+    if wasser is not None:
         schwerer_als_wasser(eintrag.gamma, wasser, aufbau, wo)
     fundament = Fundament(
         name=eintrag.name, verhalten=eintrag.verhalten,

@@ -44,7 +44,8 @@ from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import (
     LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von,
 )
-from opencivil.projekt.lesen import bereich, materialfeld
+from opencivil.projekt.lesen import bereich
+from opencivil.projekt.materialfelder import materialfeld
 from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 
 #: Womit die Kennungen der Teile einer Wand beginnen -- die Lasten wie in der Decke.
@@ -158,7 +159,6 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
 
     BEZEICHNUNG = "Mauerwerk"
     STAMM = "Wand"
-    ERSTE_MATERIALIEN = {"material": "mauerwerk"}
     KOMBINATION = WandkombinationEintrag
     KNOTEN = WandknotenEintrag
     VORSILBEN = VORSILBEN
@@ -211,9 +211,6 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     kombinationen: List[WandkombinationEintrag] = field(default_factory=list)
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
-
-    def materialien(self) -> List[str]:
-        return [self.material] if self.material else []
 
     def frische_faelle(self) -> WandkombinationEintrag:
         """

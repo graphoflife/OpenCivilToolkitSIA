@@ -1,5 +1,5 @@
 ---
-erzeugt: 3aeb86958b74
+erzeugt: 1040c7d55a85
 art: modul
 tags: [modul]
 ---
@@ -183,9 +183,8 @@ gezeichneten Querschnitt gleich angibt, steht in der Grundlage
 
 - `BEZEICHNUNG = 'Platte'`
 - `STAMM = 'Platte'`
-- `ERSTE_MATERIALIEN = {'beton': 'beton', 'stahl': 'betonstahl'}`
-- `beton: str = ''` – Leer, solange keiner gewaehlt ist – etwa in der Sandbox eines Projekts ohne Beton: dann rechnet die Platte nicht, das Projekt schon.
-- `stahl: str = ''` – Der Betonstahl der Platte: aller vier Lagen und der Bügel – einer für alle (Benutzer, 2026-10-24).
+- `beton: str = materialfeld('beton')` – Leer, solange keiner gewaehlt ist – etwa in der Sandbox eines Projekts ohne Beton: dann rechnet die Platte nicht, das Projekt schon.
+- `stahl: str = materialfeld('betonstahl')` – Der Betonstahl der Platte: aller vier Lagen und der Bügel – einer für alle (Benutzer, 2026-10-24).
 - `h: float = bereich(300.0, heisst='Dicke h', einheit=MM, ueber=0.0)`
 - `b: float = bereich(1000.0, heisst='Breite b', einheit=MM, ueber=0.0)`
 - `ueberdeckung_unten: float = bereich(UEBERDECKUNG, heisst='Überdeckung unten', einheit=MM, ab=0.0)`
@@ -222,19 +221,6 @@ def richtung_von(self, nummer: int) -> Richtung
 ```
 
 Richtung der Lage 1..4 – die Paare (1,2) und (3,4) sind gekoppelt.
-
-#### QuerschnittEintrag.materialien
-
-```python
-def materialien(self) -> List[str]
-```
-
-Jedes Material, auf das die Platte zeigt – Beton und Stahl –, je
-einmal. Jeder Verweis zaehlt, auch einer, der gerade nichts traegt: wer das
-Material loescht, liesse ihn ins Leere zeigen, und spaetestens die
-naechste Aenderung machte daraus einen Fehler beim Rechnen.
-Bis 2026-10-17 kannte der Loeschschutz der Oberflaeche den Buegelstahl
-nicht.
 
 #### QuerschnittEintrag.bezuege
 
@@ -374,6 +360,7 @@ Kraft: eine neue Zeile bringt keine Einwirkung mit (Benutzer,
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.zugseite]]

@@ -39,7 +39,7 @@ from opencivil.projekt.lesen import ProjektFehler, als_groesse, ort_von
 from opencivil.projekt.platte import QuerschnittEintrag
 
 from opencivil.projekt.aufbau.kern import (
-    Aufbau, Bauteil, knickfall, material, spannungsfaelle, spannungsnachweise, stoffe_von,
+    Aufbau, Bauteil, knickfall, material_von, spannungsfaelle, spannungsnachweise, stoffe_von,
 )
 
 if TYPE_CHECKING:
@@ -235,11 +235,11 @@ def _querschnitt(
     passt, ist fuer sie ein Nein.
     """
     wo = ort_von(eintrag)
-    beton_stoff = material(baustoffe, eintrag.beton, "beton", wo, "Beton")
+    beton_stoff = material_von(baustoffe, eintrag, "beton", wo, "Beton")
     # Ein Stahl fuer die ganze Platte, Lagen und Buegel (Benutzer, 2026-10-24)
     # -- auch fuer eine leere Lage: ihr Stahl erscheint nur, wo die
     # Mindestbewehrung sie als leer meldet.
-    stahl = material(baustoffe, eintrag.stahl, "betonstahl", wo, "Stahl")
+    stahl = material_von(baustoffe, eintrag, "stahl", wo, "Stahl")
 
     lagen: List[Bewehrungslage] = []
     for nummer, lage in enumerate(eintrag.lagen, start=1):

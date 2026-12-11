@@ -36,7 +36,7 @@ import { el } from './dom.js';
 import {
   aktiverLastfall, gezeigterLastfall, lastfallText, lastfallWaehlen, lastfallZeile, punktlastFelder,
 } from './lastfaelle.js';
-import { eintragVon, feldangabe, materialien } from './zustand.js';
+import { eintragVon, feldangabe, gueltigesMaterial } from './zustand.js';
 
 /**
  * Was der Kern in seiner Antwort meldet (cad_app.js): zur Decke, und zum
@@ -54,9 +54,7 @@ export function deckenmeldungen(a, antwort) {
  * Platte verwies ins Leere.
  */
 export function vorgabeBeton(a) {
-  const betone = materialien('beton');
-  const gewaehlt = a.dk.vorgaben.platten.beton;
-  return betone.some((m) => m.kennung === gewaehlt) ? gewaehlt : betone[0]?.kennung || '';
+  return gueltigesMaterial(feldangabe('deckenplatte', 'beton').stoffe, a.dk.vorgaben.platten.beton);
 }
 
 /**
@@ -106,7 +104,7 @@ const FELDER = {
     const vonHand = wert('richtungen_von_hand');
     const stoff = feldzeile('deckenplatte', 'h', 'Dicke h', wert, setzen, { schritt: 10 });
     const beton = cadZeile('Beton', materialliste({
-      art: 'beton', gewaehlt: wert('beton'), setzen: setzen('beton'),
+      art: feldangabe('deckenplatte', 'beton').stoffe, gewaehlt: wert('beton'), setzen: setzen('beton'),
       titel: streifen ? 'E_cm und das Gewicht der Platte kommen von ihm'
         : 'E_cm, ν_c und das Gewicht der Platte kommen von ihm',
     }));

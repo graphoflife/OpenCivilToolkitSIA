@@ -479,6 +479,33 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     für jeden doppelsymmetrischen Stahlquerschnitt (SIA 264:2014,
     6.1.1.6) – beim FL 300 × 20 unter einer Platte mit L_e = 10 m
     η ≥ 0.55 statt 1.00. Kein Beispiel ist davon betroffen.
+- **3.8 Die Materialfelder an einer Stelle** (2026-12-11).
+  - Jedes der 20 Felder, die auf ein Material des Projekts zeigen, sagt
+    an sich selbst, welche Arten es nimmt und wann sein Material wirkt
+    (`materialfeld(*arten, wirkt=…)` in `projekt/materialfelder.py`):
+    der Beton des Pfahls nur am Bohrpfahl, das Wasser des Grundbruchs
+    nur drainiert, das der Böschung gezeichnet mit einem Spiegel und am
+    unendlich langen Hang nur hangparallel, der Stoff eines Materials im
+    Balkensystem nur, wenn es nicht ein eigenes ist. Bis dahin trugen
+    zwölf Felder ihre Arten, acht nicht, und jede Klasse hielt dazu eine
+    Liste der ersten Materialien und eine eigene Methode `materialien`.
+  - Daraus folgt alles Übrige: welche Materialien ein Bauteil braucht und
+    damit, was vor dem Löschen geschützt ist (nur, was wirkt – wie
+    vorher), das erste Material eines neuen Eintrags, die Arten, die der
+    Aufbau prüft (`material_von`), und der Katalog der Seite. Weg sind
+    sieben Tafeln `ERSTE_MATERIALIEN`, neun eigene Methoden `materialien`
+    und `mit_wasser` der Böschung.
+  - Die Seite liest die Regel aus dem Katalog: `materialwahl` zeigt die
+    Wahl eines Materials nur, wo es wirkt, mit den Arten des Felds. Die
+    eigenen Regeln in `boeschung.js`, `grundbruch.js` und `pfahl.js`
+    sind weg, ebenso die Arten von Hand in sechs Masken. Die Platte
+    nimmt dieselbe Liste wie alle: ein gelöschter Beton stand dort still
+    als der erste da. Die Werkzeuge der Zeichnungen folgen einem
+    gelöschten Material nach einer Regel statt nach fünf
+    (`gueltigesMaterial`).
+  - Ein Test geht den Weg durch alle Beispiele und verlangt jedes Feld;
+    einer liest die Regel wie die Seite und vergleicht sie mit dem Kern.
+  - Keine Zahl und kein Bericht ändert sich.
 
 ---
 

@@ -18,6 +18,7 @@ from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Projekt
 from opencivil.projekt.beispiele_boeschung import boeschungen
 from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.materialfelder import wirkt
 from opencivil.web import dienst
 from opencivil.web.boeschungsdaten import LEER, katalog
 
@@ -166,14 +167,16 @@ class TestProjekt(unittest.TestCase):
                          (20.0, 3.0, Hangwasser.OHNE, 1.0, 20.0, 21.0, 30.0, 0.0))
 
     def test_wasser_nur_hangparallel(self):
+        """Das Wasser wirkt gezeichnet mit einem Spiegel, unendlich lang nur hangparallel."""
         p = Projekt(name="Probe")
         b = p.boeschung("Hang")
+        self.assertFalse(wirkt(b, "wasser"))
         b.grundwasserspiegel([(0, 5), (10, 5)])
-        self.assertTrue(b.mit_wasser)
+        self.assertTrue(wirkt(b, "wasser"))
         b.unendlich_lang()
-        self.assertFalse(b.mit_wasser)
+        self.assertFalse(wirkt(b, "wasser"))
         b.unendlich_lang(grundwasser="hangparallel")
-        self.assertTrue(b.mit_wasser)
+        self.assertTrue(wirkt(b, "wasser"))
 
     def test_feld_ausserhalb_seiner_grenzen(self):
         """Das Feld weist die Zahl schon ab, wie bei einer Schicht."""

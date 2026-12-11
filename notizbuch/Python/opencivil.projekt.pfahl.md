@@ -1,5 +1,5 @@
 ---
-erzeugt: d3d9f951c3a7
+erzeugt: dd636dec048f
 art: modul
 tags: [modul]
 ---
@@ -97,12 +97,11 @@ Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen – siehe Dateikopf.
 
 - `BEZEICHNUNG = 'Pfahl'`
 - `STAMM = 'Pfahl'`
-- `ERSTE_MATERIALIEN = {'beton': 'beton', 'stahl': 'betonstahl', 'wasser': 'fluessigkeit'}` – Angelegt wird ein Bohrpfahl, und er braucht den Beton.
 - `kennung: str`
 - `name: str`
 - `art: Pfahlart = Pfahlart.BOHRPFAHL`
-- `beton: str = ''` – Kennung des Betons – nur beim Bohrpfahl.
-- `stahl: str = ''` – Kennung des Stahls: die Längsbewehrung des Bohrpfahls, das Tragglied des Mikropfahls.
+- `beton: str = materialfeld('beton', wirkt=wenn('art', Pfahlart.BOHRPFAHL))` – Kennung des Betons – er wirkt nur beim Bohrpfahl.
+- `stahl: str = materialfeld('betonstahl')` – Kennung des Stahls: die Längsbewehrung des Bohrpfahls, das Tragglied des Mikropfahls.
 - `D: float = bereich(900.0, heisst='Durchmesser D', einheit=MM, ueber=0.0)`
 - `L: float = bereich(10.0, heisst='Länge L', einheit=M, ueber=0.0)`
 - `t_K: float = bereich(1.0, heisst='Tiefe des Kopfs t_K', einheit=M, ab=0.0)`
@@ -141,14 +140,6 @@ def neu(cls, kennung: str, name: str) -> 'PfahlEintrag'
 ```
 
 Ein frischer Pfahl, wie die Oberflaeche ihn anlegt: mit einer Schicht und einer Kombination.
-
-#### PfahlEintrag.materialien
-
-```python
-def materialien(self) -> List[str]
-```
-
-Die Materialien, die der Pfahl braucht: der Beton nur beim Bohrpfahl.
 
 #### PfahlEintrag.schichten_tragen
 
@@ -261,6 +252,7 @@ Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper li
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 
 ## Gebraucht von
 

@@ -54,6 +54,7 @@ from opencivil.decke.modell import BANDBREITE, NETZWEITE, VERTEILBREITE, Aufteil
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von
 from opencivil.projekt.lesen import ProjektFehler, bereich, einer_von, lesen
+from opencivil.projekt.materialfelder import materialfeld
 from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 
 #: Was ein Ergebnisbild zeigt: eine Schnittkraft der Platte, in der FEM auch
@@ -101,7 +102,7 @@ class DeckenplatteEintrag(Beschreibung):
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
     h: float = bereich(240.0, heisst="Dicke h", einheit=MM, ueber=0.0)
-    beton: str = ""
+    beton: str = materialfeld("beton")
     """Die Kennung des Betons im Projekt (``b1``)."""
 
     richtungen_von_hand: bool = False
@@ -306,10 +307,6 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
 
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
-
-    def materialien(self) -> List[str]:
-        """Jeder Beton des Projekts, auf den eine Platte zeigt -- jeder einmal."""
-        return list(dict.fromkeys(p.beton for p in self.platten if p.beton))
 
     def lagen(self) -> dict:
         """Kennung -> ``(x, y)`` jedes Knotens, in m."""

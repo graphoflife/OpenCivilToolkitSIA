@@ -1,5 +1,5 @@
 ---
-erzeugt: 784d94afd29b
+erzeugt: ef1aaf014fce
 art: modul
 tags: [modul]
 ---
@@ -352,17 +352,6 @@ Was der Laengsschub einer Blechverbunddecke ausser ihrem Querschnitt braucht.
 def bezuege(self) -> List[str]
 ```
 
-#### QuerschnittsanalyseEintrag.materialien
-
-```python
-def materialien(self) -> List[str]
-```
-
-Jedes Material, auf das die Analyse zeigt, in der Reihenfolge des
-ersten Auftretens. Jeder Verweis zaehlt, auch einer, der gerade nichts traegt: wer das
-Material loescht, liesse ihn ins Leere zeigen, und spaetestens die
-naechste Aenderung machte daraus einen Fehler beim Rechnen.
-
 #### QuerschnittsanalyseEintrag.leer
 
 ```python
@@ -615,6 +604,7 @@ Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.projekt.profile]]
 - [[opencivil.projekt.qa_lastfaelle]]

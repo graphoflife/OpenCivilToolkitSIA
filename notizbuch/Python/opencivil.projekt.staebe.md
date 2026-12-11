@@ -1,5 +1,5 @@
 ---
-erzeugt: dfa03f4d2325
+erzeugt: eca1f996e983
 art: modul
 tags: [modul]
 ---
@@ -227,7 +227,6 @@ und die Arten der Lager stehen in ihr als Klassenattribute.
 - `LAGERFELDER: Tuple[str, ...]` – Die Richtungen eines Lagers, in der Folge der Vorwahlen in [[opencivil.projekt.staebe#MitStaeben|LAGERARTEN]] – Felder des Lagers wie des Lagers im Rechenkern.
 - `LAGERARTEN: Mapping[str, Tuple[str, ...]]` – Die Vorwahlen eines Lagers – je Richtung frei oder fest.
 - `LINIENLAGER: Tuple[str, ...]` – Die Richtungen eines Linienlagers – Felder der Linie wie des Stabs im Rechenkern.
-- `ERSTE_MATERIALIEN = {'stabmaterialien/0/stoff': 'beton'}` – Das Material M1 eines frischen Systems ([[opencivil.projekt.staebe#MitStaeben.neu|neu]]) nimmt den ersten Beton des Projekts – damit ein gezeichneter Stab gleich eines hat.
 - `NEUE_DIAGRAMME: Tuple[str, ...]` – Was ein frisches System von der GZT zeigt – dazu die Verschiebung der GZG.
 - `LAUFRICHTUNGEN: Tuple[Tuple[float, ...], ...]` – Wohin eine neue Linie laeuft, wie herum sie auch gezeichnet ist: in die erste dieser Richtungen, auf der sie nicht senkrecht steht. Keine: wie gezeichnet. Die Oberflaeche legt danach Anfang und Ende.
 - `KNOTEN: type`
@@ -261,8 +260,9 @@ Nutzlast, die beiden ohne Last, und den Kombinationen GZT mit 1.35,
 1.35 und 1.5 und GZG mit je 1.0 (Benutzer, 2026-10-23), dazwischen
 «GZT günstig» mit 0.80 auf den staendigen Lasten (Benutzer,
 2026-11-27). Dazu die Diagramme [[opencivil.projekt.staebe#MitStaeben|NEUE_DIAGRAMME]] der GZT und die
-Verschiebung der GZG, und das Material M1, ein Beton: welcher, sagt
-[[opencivil.projekt.staebe#MitStaeben|ERSTE_MATERIALIEN]].
+Verschiebung der GZG, und das Material M1, ein Beton – der erste des
+Projekts, damit ein gezeichneter Stab gleich eines hat
+([[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]]).
 
 #### MitStaeben.wo
 
@@ -272,17 +272,6 @@ def wo(self) -> str
 ```
 
 Wie das System in einer Meldung heisst: «Balkensystem 'Rahmen'».
-
-#### MitStaeben.materialien
-
-```python
-def materialien(self) -> List[str]
-```
-
-Jedes Material des Projekts, auf das ein Material des Systems zeigt –
-auch eines, das gerade keinen Stab traegt: wer es loescht, liesse es
-ins Leere zeigen, und spaetestens die naechste Aenderung machte
-daraus einen Fehler beim Rechnen.
 
 #### MitStaeben.alle_lasten
 

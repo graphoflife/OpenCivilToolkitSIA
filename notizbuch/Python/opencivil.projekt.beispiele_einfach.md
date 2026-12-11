@@ -1,5 +1,5 @@
 ---
-erzeugt: 65158d2c3728
+erzeugt: 9d10288d0feb
 art: modul
 tags: [modul]
 ---
@@ -79,7 +79,7 @@ bemessen mit q = 3.0.
 
 ## Braucht
 
-- [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.skript]]

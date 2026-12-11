@@ -32,7 +32,7 @@ from opencivil.projekt.lesen import als_groesse, ort_von
 from opencivil.stabwerk.system import Meldung
 
 from opencivil.projekt.aufbau.faelle import doppelte_kennungen
-from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material
+from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von
 
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
@@ -137,8 +137,7 @@ def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
     boeschung, meldungen = ((hang_von(eintrag.hang), []) if eintrag.art is Boeschungsart.UNENDLICH
                             else boeschung_von(eintrag))
     wo = ort_von(eintrag)
-    wasser = (material(aufbau.baustoffe, eintrag.wasser, "fluessigkeit", wo, "Wasser")
-              if eintrag.mit_wasser else None)
+    wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, "Wasser")
     objekt = Boeschungsobjekt(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
         boeschung=boeschung, verfahren=eintrag.verfahren,

@@ -37,9 +37,7 @@ import { zahlText } from './cad_ansicht.js';
 import { zahlfeldMitVar } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
-import {
-  ausVorlage, eintragVon, feldangabe, katalog, materialien,
-} from './zustand.js';
+import { eintragVon, feldangabe, katalog } from './zustand.js';
 
 /** Die Art der Elemente, für das allgemeine Fenster -- ein Punkt wie ein Stab. */
 export const SPANNGLIED = { liste: 'spannglieder', klasse: 'spannglied', form: 'punkt', vorsilbe: 'P', rang: 1 };
@@ -49,18 +47,6 @@ export const SPANNSTAHL = {
   name: 'spannstahl', text: 'Spannstahl', zeichen: 'cad-spannglied', taste: 's', form: 'knoten',
   titel: 'Spannstahl: ein Spannglied je Klick – Drähte, Litzen oder Stäbe',
 };
-
-/** Was das Werkzeug als Nächstes anlegt: nach der Vorlage des Kerns, aus dem ersten Spannstahl. */
-export function gliedVorgabe() {
-  return ausVorlage('spannglied', { stahl: materialien('spannstahl')[0]?.kennung || '' });
-}
-
-/** Einem Spannstahl, den es nicht mehr gibt, folgt in der Vorgabe der erste -- wie beim Stab. */
-export function vorgabePruefen(v) {
-  if (!materialien('spannstahl').some((m) => m.kennung === v.stahl)) {
-    v.stahl = materialien('spannstahl')[0]?.kennung || '';
-  }
-}
 
 /** Die Erzeugnisse der Sorte eines Spannstahls, wie Tabelle 7 sie nennt -- leer ohne Spannstahl. */
 function erzeugnisse(stahl) {
@@ -160,7 +146,9 @@ export function gliedFelder(wert, setzen, info = null) {
     }), gerechnet === undefined ? f.nach : `${f.nach} = ${zahlText(gerechnet, 0)} N/mm²`);
   };
   return [
-    cadZeile('Stahl', materialliste({ art: 'spannstahl', gewaehlt: wert('stahl'), setzen: setzen('stahl') })),
+    cadZeile('Stahl', materialliste({
+      art: angabe('stahl').stoffe, gewaehlt: wert('stahl'), setzen: setzen('stahl'),
+    })),
     schalterzeile('Menge', schalter('flaechenangabe', sp.angaben, 'Woher die Fläche des Glieds kommt')),
     ...mengenZeilen(wert, setzen, schalter),
     schalter('wirkung', sp.wirkungen, 'Wie das Glied im Widerstand zählt', 'wirkung'),

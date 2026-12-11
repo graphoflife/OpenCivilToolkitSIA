@@ -296,6 +296,10 @@ wiederherstellen. Gesichert wird schon vor einem Neustart des Servers:
 `preview_start` öffnet die Seite mit dem Stand des Benutzers, und die legt
 ihn mit neuen Feldern gleich wieder ab (2026-11-28, mit `aus_system`).
 
+Ist der Bereich des Browsers neu und hat keine Lasche mehr auf Port 8081,
+sichert man über eine leere Seite auf demselben Port: `sicherung-8081` in
+`.claude/launch.json` liefert sie, danach erst `pruefen` (2026-12-11).
+
 Ist der Bereich des Browsers verborgen, zeichnet die Seite nicht: ein
 geschlossenes Fenster meldet sein «close» erst mit dem nächsten Bild, und
 was daran hängt, geschieht nicht. Ein Bildschirmfoto erzwingt ein Bild

@@ -285,10 +285,6 @@ class MitStaeben:
     LINIENLAGER: Tuple[str, ...]
     """Die Richtungen eines Linienlagers -- Felder der Linie wie des Stabs im Rechenkern."""
 
-    #: Das Material M1 eines frischen Systems (:meth:`neu`) nimmt den ersten
-    #: Beton des Projekts -- damit ein gezeichneter Stab gleich eines hat.
-    ERSTE_MATERIALIEN = {"stabmaterialien/0/stoff": "beton"}
-
     NEUE_DIAGRAMME: Tuple[str, ...]
     """Was ein frisches System von der GZT zeigt -- dazu die Verschiebung der GZG."""
 
@@ -327,8 +323,9 @@ class MitStaeben:
         1.35 und 1.5 und GZG mit je 1.0 (Benutzer, 2026-10-23), dazwischen
         «GZT günstig» mit 0.80 auf den staendigen Lasten (Benutzer,
         2026-11-27). Dazu die Diagramme :attr:`NEUE_DIAGRAMME` der GZT und die
-        Verschiebung der GZG, und das Material M1, ein Beton: welcher, sagt
-        :attr:`ERSTE_MATERIALIEN`.
+        Verschiebung der GZG, und das Material M1, ein Beton -- der erste des
+        Projekts, damit ein gezeichneter Stab gleich eines hat
+        (:func:`~opencivil.projekt.materialfelder.ersten_setzen`).
         """
         s = cls(kennung=kennung, name=name)
         s.stabmaterialien.append(cls.MATERIAL(kennung=s._neue_kennung(s.stabmaterialien, "M"),
@@ -346,19 +343,6 @@ class MitStaeben:
     def wo(self) -> str:
         """Wie das System in einer Meldung heisst: «Balkensystem 'Rahmen'»."""
         return f"{self.BEZEICHNUNG} '{self.name}'"
-
-    def materialien(self) -> List[str]:
-        """
-        Jedes Material des Projekts, auf das ein Material des Systems zeigt --
-        auch eines, das gerade keinen Stab traegt: wer es loescht, liesse es
-        ins Leere zeigen, und spaetestens die naechste Aenderung machte
-        daraus einen Fehler beim Rechnen.
-        """
-        gesehen: List[str] = []
-        for m in self.stabmaterialien:
-            if m.art != "eigen" and m.stoff and m.stoff not in gesehen:
-                gesehen.append(m.stoff)
-        return gesehen
 
     def alle_lasten(self) -> List[Any]:
         """Jede Last des Systems, auf den Linien und an den Knoten -- ihre Kennungen zaehlen zusammen."""

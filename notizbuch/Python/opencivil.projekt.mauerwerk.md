@@ -1,5 +1,5 @@
 ---
-erzeugt: 7a766c7a869c
+erzeugt: 14ba01754063
 art: modul
 tags: [modul]
 ---
@@ -160,7 +160,6 @@ Bauteile rechnen weiter.
 
 - `BEZEICHNUNG = 'Mauerwerk'`
 - `STAMM = 'Wand'`
-- `ERSTE_MATERIALIEN = {'material': 'mauerwerk'}`
 - `KOMBINATION = WandkombinationEintrag`
 - `KNOTEN = WandknotenEintrag`
 - `VORSILBEN = VORSILBEN`
@@ -194,12 +193,6 @@ Bauteile rechnen weiter.
 - `lastfaelle: List[LastfallEintrag] = field(default_factory=list)`
 - `kombinationen: List[WandkombinationEintrag] = field(default_factory=list)`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
-
-#### MauerwerkEintrag.materialien
-
-```python
-def materialien(self) -> List[str]
-```
 
 #### MauerwerkEintrag.frische_faelle
 
@@ -299,6 +292,7 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.netz]]
 
 ## Gebraucht von

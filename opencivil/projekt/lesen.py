@@ -10,8 +10,8 @@ Feldern der Datenklassen. Was ein Feld annehmen darf, steht an ihm selbst:
   annimmt;
 * eine Teilmenge davon (:func:`einer_von`) -- die Werte, die es gibt;
 * bei der Kennung eines Materials die Arten, die es nehmen darf
-  (:func:`materialfeld`) -- geprueft erst beim Aufbau, denn welches Material
-  welche Art hat, weiss nur das Projekt;
+  (:func:`~opencivil.projekt.materialfelder.materialfeld`) -- geprueft erst
+  beim Aufbau, denn welches Material welche Art hat, weiss nur das Projekt;
 * ein Text ohne Vorgabe ist Pflicht und darf nicht leer sein -- ausser einem
   Namen: ohne ihn haelt erst das Rechnen sein Bauteil an
   (:func:`inhalt_pruefen`);
@@ -139,24 +139,6 @@ def einer_von(moeglich: Iterable[Any], vorgabe: Any = dataclasses.MISSING) -> An
     return dataclasses.field(default=vorgabe, metadata={"wahl": tuple(moeglich)})
 
 
-def materialfeld(*arten: str) -> Any:
-    """
-    Ein Feld mit der Kennung eines Materials des Projekts, leer, solange
-    keines gewaehlt ist -- und die Arten, die es nehmen darf: die eine Stelle
-    dafuer. Der Aufbau prueft die Wahl damit
-    (:func:`~opencivil.projekt.aufbau.kern.material`), die Zeichnung ebenso,
-    und die Maske bietet nur diese Arten an (:func:`feldangaben`,
-    ``stoffe``). Seit 2026-11-26 nimmt eine Flaeche der Querschnittsanalyse
-    Beton, Baustahl oder Holz; bis dahin stand «beton» an drei Stellen fest.
-    """
-    return dataclasses.field(default="", metadata={"stoffe": tuple(arten)})
-
-
-def stoffe_des_felds(cls: type, feld: str) -> Tuple[str, ...]:
-    """Die Arten von Material, die das Feld ``feld`` nimmt (:func:`materialfeld`)."""
-    return next(f for f in dataclasses.fields(cls) if f.name == feld).metadata["stoffe"]
-
-
 def teil(fabrik: Callable[[], Any], *, heisst: str) -> Any:
     """
     Ein Feld, das einen ganzen Eintrag haelt -- die Grundbewehrung einer Lage,
@@ -262,9 +244,11 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]:
     (:attr:`Bereich.quer_zu`, ``mindestens``). Die Zahl des anderen Feldes
     kennt erst die Maske.
 
-    Nimmt ein Feld ein Material (:func:`materialfeld`), steht dort, welche
-    Arten: ``stoffe``. Hat es ein Zeichen fuer eine enge Maske
-    (:func:`bereich`), steht es dort mit seinem Namen: ``zeichen``, ``heisst``.
+    Nimmt ein Feld ein Material
+    (:func:`~opencivil.projekt.materialfelder.materialfeld`), steht dort,
+    welche Arten: ``stoffe`` -- und wirkt es nur manchmal, wann: ``wirkt``.
+    Hat es ein Zeichen fuer eine enge Maske (:func:`bereich`), steht es dort
+    mit seinem Namen: ``zeichen``, ``heisst``.
     Fragt es den Kern, bevor es eine Zahl nimmt (:func:`bereich`), steht
     dort ``fragt``.
 
@@ -288,6 +272,8 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]:
             angabe["ganz"] = True
         if "stoffe" in f.metadata:
             angabe["stoffe"] = list(f.metadata["stoffe"])
+            if f.metadata["wirkt"] is not None:
+                angabe["wirkt"] = f.metadata["wirkt"].als_liste()
         if "zeichen" in f.metadata:
             angabe.update(zeichen=f.metadata["zeichen"], heisst=b.heisst)
         if f.metadata.get("fragt"):
@@ -330,7 +316,8 @@ def feldtypen(cls: type) -> Dict[str, Dict[str, Any]]:
     :func:`katalogname`), ``liste`` oder ``zuordnung`` (mit ``von``: was darin
     steht). ``leer``, wo statt eines Wertes auch keiner stehen darf;
     ``stoffe`` bei der Kennung eines Materials, welche Arten das Feld nimmt
-    (:func:`materialfeld`). Einheit und Grenzen sagt :func:`feldangaben`.
+    (:func:`~opencivil.projekt.materialfelder.materialfeld`). Einheit und
+    Grenzen sagt :func:`feldangaben`.
     """
     typen = _typen(cls)
     return {f.name: _feldtyp(typen[f.name], f) for f in dataclasses.fields(cls)}

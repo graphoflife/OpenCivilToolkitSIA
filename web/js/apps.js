@@ -53,8 +53,8 @@ import { setzungKarten } from './sz_zeichnung.js';
 import { pfahlKarten } from './pf_zeichnung.js';
 import { erdbebenKarten } from './eb_zeichnung.js';
 import {
-  ansichtVergessen, eintragVon, feldangabe, freieKennung, istSandbox, katalog, kernAntwort,
-  kopieName, naechsterName, projektAendern, waehlen, zustand,
+  ansichtVergessen, eintragVon, feldangabe, freieKennung, gueltigesMaterial, istSandbox, katalog,
+  kernAntwort, kopieName, naechsterName, projektAendern, waehlen, zustand,
 } from './zustand.js';
 
 // ===========================================================================
@@ -78,9 +78,8 @@ import {
  * die erste mit.
  */
 function nachVorlage(a, braucht = Object.values(katalog('erste_materialien', a.liste))) {
-  const erstes = (art) => zustand.projekt.materialien.find((m) => m.art === art);
   const titel = (art) => katalog('materialarten', art, 'titel');
-  const fehlen = [...new Set(braucht.map((x) => [].concat(x)).filter((arten) => !arten.some(erstes))
+  const fehlen = [...new Set(braucht.map((x) => [].concat(x)).filter((arten) => !gueltigesMaterial(arten))
     .map((arten) => undListe(arten.map(titel), 'oder')))];
   if (fehlen.length) {
     melden(`Zuerst ${undListe(fehlen)} anlegen.`, true);
@@ -96,7 +95,7 @@ function nachVorlage(a, braucht = Object.values(katalog('erste_materialien', a.l
     for (const [pfad, art] of Object.entries(katalog('erste_materialien', a.liste))) {
       const weg = pfad.split('/');
       const feld = weg.pop();
-      weg.reduce((ziel, schritt) => ziel[schritt], neu)[feld] = erstes(art)?.kennung ?? '';
+      weg.reduce((ziel, schritt) => ziel[schritt], neu)[feld] = gueltigesMaterial(art);
     }
     p[a.liste].push(neu);
   });

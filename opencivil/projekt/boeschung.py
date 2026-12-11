@@ -106,7 +106,8 @@ from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM_PRO_M, K
 from opencivil.erdbeben.ersatzkraft import Baugrundklasse, Bauwerksklasse, Erdbebenzone
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.lesen import bereich, einer_von, lesen, materialfeld, teil
+from opencivil.projekt.lesen import bereich, einer_von, lesen, teil
+from opencivil.projekt.materialfelder import Wenn, materialfeld
 from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 
 #: Womit die Kennungen der Teile einer Böschung beginnen.
@@ -288,6 +289,16 @@ class BoeschungsankerEintrag(Beschreibung):
                          zeichen="l_v")
 
 
+#: Wann das Grundwasser einer Böschung wirkt: gezeichnet mit einem
+#: Grundwasserspiegel, als unendlich lange Böschung mit hangparallelem
+#: Wasser. Nur dort schützt es sein Material, nur dort steht seine Wahl in
+#: der Maske -- bis 2026-12-11 baute boeschung.js die Regel nach.
+MIT_WASSER = Wenn((
+    {"art": (Boeschungsart.BELIEBIG,), "grundwasser": (True,)},
+    {"art": (Boeschungsart.UNENDLICH,), "hang/grundwasser": (Hangwasser.HANGPARALLEL,)},
+))
+
+
 @dataclass
 class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag):
     """
@@ -298,7 +309,6 @@ class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag):
 
     BEZEICHNUNG = "Böschung"
     STAMM = "Böschung"
-    ERSTE_MATERIALIEN = {"wasser": "fluessigkeit"}
     KNOTEN = BoeschungsknotenEintrag
     VORSILBEN = VORSILBEN
 
@@ -329,12 +339,8 @@ class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag):
     gamma_R: float = bereich(1.0, heisst="Widerstandsbeiwert γ_R", ab=1.0)
     """Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2."""
 
-    wasser: str = materialfeld("fluessigkeit")
-    """
-    Die Kennung des Grundwassers, einer Flüssigkeit -- nur mit
-    Grundwasserspiegel gebraucht, als unendlich lange Böschung nur mit
-    hangparallelem Wasser (:meth:`mit_wasser`).
-    """
+    wasser: str = materialfeld("fluessigkeit", wirkt=MIT_WASSER)
+    """Die Kennung des Grundwassers, einer Flüssigkeit -- nur wo es wirkt (:data:`MIT_WASSER`)."""
 
     erdbeben: Erdbeben = Erdbeben.OHNE
     zone: Erdbebenzone = Erdbebenzone.Z1B
@@ -352,20 +358,6 @@ class BoeschungEintrag(ZeichnungInDerEbene, BauteilEintrag):
     def lagen(self) -> dict:
         """Kennung -> ``(x, y)`` jedes Knotens, in m."""
         return {k.kennung: (k.x, k.y) for k in self.knoten}
-
-    @property
-    def mit_wasser(self) -> bool:
-        """Ob sie Wasser braucht: gezeichnet mit Grundwasserspiegel, unendlich lang mit hangparallelem Wasser."""
-        if self.art is Boeschungsart.UNENDLICH:
-            return self.hang.grundwasser is Hangwasser.HANGPARALLEL
-        return bool(self.grundwasser)
-
-    def materialien(self) -> List[str]:
-        """
-        Das Wasser nur, wo es wirkt: gezeichnet mit Grundwasserspiegel, als
-        unendlich lange Böschung mit hangparallelem Wasser (:meth:`mit_wasser`).
-        """
-        return [self.wasser] if self.mit_wasser and self.wasser else []
 
     # -- Zeichnen ohne Oberfläche -------------------------------------------
 

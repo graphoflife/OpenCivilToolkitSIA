@@ -374,8 +374,23 @@ export function inSandbox(id) {
 
 // -- Zugriffshilfen ---------------------------------------------------------
 
+/**
+ * Die Materialien des Projekts von der Art `art` -- oder von einer der
+ * Arten einer Liste, in deren Folge: erst jeder Beton, dann jeder Baustahl.
+ */
 export function materialien(art) {
-  return zustand.projekt.materialien.filter((m) => m.art === art);
+  return [].concat(art).flatMap((a) => zustand.projekt.materialien.filter((m) => m.art === a));
+}
+
+/**
+ * Das Material `gewaehlt`, solange es eines der Arten `art` im Projekt ist,
+ * sonst das erste, das passt -- leer, wo keines passt. Bis 2026-11-19 blieb
+ * ein gelöschtes Material in den Vorgaben der Werkzeuge, und jedes neue
+ * Element verwies ins Leere; bis 2026-12-11 stand diese Regel fünfmal da.
+ */
+export function gueltigesMaterial(art, gewaehlt = '') {
+  const passend = materialien(art);
+  return passend.some((m) => m.kennung === gewaehlt) ? gewaehlt : passend[0]?.kennung || '';
 }
 
 /** Die Zahl hinter der Vorsilbe -- «LF12» gibt 12 -- oder null. */

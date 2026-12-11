@@ -41,7 +41,8 @@ from dataclasses import dataclass
 from opencivil.core.einheiten import GRAD, MM, MM2
 from opencivil.material.spannstahl import ERSTER_SPANNSTAHL, Erzeugnisart, erzeugnis
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.lesen import bereich, materialfeld
+from opencivil.projekt.lesen import bereich
+from opencivil.projekt.materialfelder import materialfeld
 from opencivil.querschnitt.spannglieder import (
     ANTEIL_NACH_VERLUSTEN, ANTEIL_SPANNEN, GRENZE_NEIGUNG, Flaechenangabe, Spannwirkung, Verbund,
 )

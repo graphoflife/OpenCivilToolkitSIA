@@ -1,5 +1,5 @@
 ---
-erzeugt: 998396aad2d5
+erzeugt: 831eda817b26
 art: modul
 tags: [modul]
 ---
@@ -100,7 +100,7 @@ das weist schon das Feld ab.
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
 - `h: float = bereich(240.0, heisst='Dicke h', einheit=MM, ueber=0.0)`
-- `beton: str = ''` – Die Kennung des Betons im Projekt (`b1`).
+- `beton: str = materialfeld('beton')` – Die Kennung des Betons im Projekt (`b1`).
 - `richtungen_von_hand: bool = False`
 - `richtung_1: float = bereich(0.0, heisst='Richtung 1', einheit=GRAD, ab=-180.0, bis=180.0)` – Nur mit `richtungen_von_hand`, wie `richtung_2`.
 - `richtung_2: float = bereich(90.0, heisst='Richtung 2', einheit=GRAD, ab=-180.0, bis=180.0…`
@@ -305,14 +305,6 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 - `bandbreite: float = bereich(BANDBREITE, heisst='Breite der Bänder', einheit=M, ueber=0.0)` – Nur bei automatischer Aufteilung ([[opencivil.decke.baender|baender]]).
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 
-#### DeckeEintrag.materialien
-
-```python
-def materialien(self) -> List[str]
-```
-
-Jeder Beton des Projekts, auf den eine Platte zeigt – jeder einmal.
-
 #### DeckeEintrag.lagen
 
 ```python
@@ -446,6 +438,7 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.netz]]
 
 ## Gebraucht von

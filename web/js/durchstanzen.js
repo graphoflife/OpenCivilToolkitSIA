@@ -29,8 +29,8 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, erklaerung, feld, fehlendesMaterial, karte,
-  materialliste, mitBild, panel, wahlBlock, wahlSchalter,
+  beschreibung, bezeichnung, eingabegruppen, erklaerung, feld, karte,
+  materialwahl, mitBild, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el } from './dom.js';
 import { zeichenbereich } from './ds_zeichnung.js';
@@ -156,14 +156,6 @@ function schalter(d, schluessel, liste, titel = '', bild = null) {
   });
 }
 
-/** Die Wahl eines Materials: eine Auswahlliste, wie bei der Platte. */
-function materialfeld(d, schluessel, art, text) {
-  return feld(text, materialliste({
-    art, gewaehlt: d[schluessel], titel: text,
-    setzen: (k) => aenderer(d)((x) => { x[schluessel] = k; }),
-  }), '');
-}
-
 function kopfPanel(d) {
   return panel({
     schluessel: 'durchstanzen/Stelle', titel: 'Durchstanzstelle',
@@ -207,6 +199,10 @@ function kapitel(d) {
   const vorgaben = eingabegruppen('durchstanz', d, aendern, { gelesen: gelesen(d) });
   const lage = lageVon(d);
   const exzentrizitaet = vorgaben.zeilen(EXZENTRIZITAET);
+  const material = (schluessel, text) => materialwahl('durchstanz', d, schluessel, {
+    text, setzen: (k) => aendern((x) => { x[schluessel] = k; }),
+  });
+  const [beton, stahl] = [material('beton', 'Beton'), material('stahl', 'Betonstahl')];
   const kacheln = [
     gruppenkapitel(vorgaben, 'Gestützte Fläche', {
       zeichen: 'stuetze', wort: `${lage.beschriftung} ${stellenmass(d)}`, hilfe: HILFE.stelle,
@@ -218,9 +214,8 @@ function kapitel(d) {
     }),
     gruppenkapitel(vorgaben, 'Platte', {
       zeichen: 'platte', werte: ['h'],
-      nach: [materialfeld(d, 'beton', 'beton', 'Beton'),
-        materialfeld(d, 'stahl', 'betonstahl', 'Betonstahl')],
-      fehlt: fehlendesMaterial('beton', d.beton) || fehlendesMaterial('betonstahl', d.stahl),
+      nach: [beton.zeile, stahl.zeile],
+      fehlt: beton.fehlt || stahl.fehlt,
     }),
     gruppenkapitel(vorgaben, 'Biegebewehrung', {
       zeichen: 'biegebewehrung', name: 'Biege\u00adbewehrung', hilfe: HILFE.bewehrung,

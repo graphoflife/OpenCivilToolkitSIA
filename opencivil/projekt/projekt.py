@@ -29,7 +29,8 @@ from opencivil.ergebnis import Ergebnis
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.fluessigkeit import ERSTE_FLUESSIGKEIT
 from opencivil.material.mauerwerk import ERSTES_MAUERWERK
-from opencivil.projekt.eintraege import Beschreibung, MaterialEintrag, erstes_material
+from opencivil.projekt.eintraege import Beschreibung, MaterialEintrag
+from opencivil.projekt.materialfelder import erstes_material
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag

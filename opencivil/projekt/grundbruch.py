@@ -36,7 +36,8 @@ from opencivil.core.einheiten import GRAD, KN, KN_PRO_M3, KPA, M
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.fallnamen import Fallnamen
-from opencivil.projekt.lesen import ProjektFehler, bereich, materialfeld
+from opencivil.projekt.lesen import ProjektFehler, bereich
+from opencivil.projekt.materialfelder import materialfeld, wenn
 
 
 @dataclass
@@ -59,7 +60,6 @@ class GrundbruchEintrag(BauteilEintrag):
 
     BEZEICHNUNG = "Grundbruch"
     STAMM = "Fundament"
-    ERSTE_MATERIALIEN = {"wasser": "fluessigkeit"}
 
     kennung: str
     name: str
@@ -103,7 +103,7 @@ class GrundbruchEintrag(BauteilEintrag):
     Seite.
     """
 
-    wasser: str = materialfeld("fluessigkeit")
+    wasser: str = materialfeld("fluessigkeit", wirkt=wenn("verhalten", Verhalten.DRAINIERT))
     """
     Die Kennung des Grundwassers, einer Fluessigkeit -- nur drainiert, fuer
     gamma': undrainiert gelten totale Spannungen, das Wasser wirkt dort
@@ -166,10 +166,6 @@ class GrundbruchEintrag(BauteilEintrag):
         eintrag = GrundbruchkombinationEintrag(name=name, N_Ed=N_Ed, T_Ed=T_Ed)
         self.kombinationen.append(eintrag)
         return eintrag
-
-    def materialien(self) -> List[str]:
-        """Das Wasser nur drainiert: undrainiert wirkt es nicht, wie der Beton nur am Bohrpfahl."""
-        return [self.wasser] if self.drainiert and self.wasser else []
 
     @property
     def drainiert(self) -> bool:

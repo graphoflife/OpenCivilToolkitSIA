@@ -12,7 +12,7 @@ Gebaut über die Fassade, wie ein Benutzer es in Python täte.
 
 from __future__ import annotations
 
-from opencivil.projekt.eintraege import erstes_material
+from opencivil.projekt.materialfelder import erstes_material
 from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.projekt.skript import VORLAGE

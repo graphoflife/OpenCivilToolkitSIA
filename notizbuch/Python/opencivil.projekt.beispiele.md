@@ -1,5 +1,5 @@
 ---
-erzeugt: e492795309a0
+erzeugt: 4b7408e99061
 art: modul
 tags: [modul]
 ---
@@ -351,6 +351,7 @@ allein nach (29), stossartig Biegung allein nach (38), mit k_m \< 1.
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fachwerkmodell]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.querschnittsanalyse]]

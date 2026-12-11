@@ -50,6 +50,7 @@ from opencivil.geotechnik.fundament import Fundament
 from opencivil.geotechnik.setzung import Setzungsfundament
 from opencivil.pfahl.pfahl import Pfahl
 from opencivil.projekt.lesen import ProjektFehler, als_groesse, anhalten, ort_von
+from opencivil.projekt.materialfelder import stoffe_des_felds, wirkt
 from opencivil.stabwerk.rechnung import Balkensystem
 from opencivil.stabwerk3d.rechnung import Balkensystem3d
 from opencivil.decke.werk import Deckensystem
@@ -588,7 +589,9 @@ def material(baustoffe: Mapping[str, Baustoff], kennung: str, art: Union[str, Se
     """
     Das Material, das ``feld`` des Bauteils ``wo`` waehlt: es muss es geben,
     und es muss von dieser Art sein -- oder von einer dieser Arten, etwa bei
-    der Flaeche einer Querschnittsanalyse (:func:`~opencivil.projekt.lesen.materialfeld`).
+    der Flaeche einer Querschnittsanalyse
+    (:func:`~opencivil.projekt.materialfelder.materialfeld`). Fuer ein Feld
+    eines Eintrags nimmt man :func:`material_von`.
     Ohne Angabe gilt nicht «das erste im
     Projekt» -- bis 2026-10-16 bekamen Buegel und Staebe ohne Stahl still den
     ersten. ``feld`` heisst wie in der Oberflaeche: was nicht stimmt, steht
@@ -600,6 +603,22 @@ def material(baustoffe: Mapping[str, Baustoff], kennung: str, art: Union[str, Se
     if grund:
         raise ProjektFehler(f"{feld}: {grund.text}.", wo=wo, falsch=grund.falsch)
     return gefunden
+
+
+def material_von(baustoffe: Mapping[str, Baustoff], eintrag: Any, feld: str, wo: str,
+                 heisst: str) -> Optional[Baustoff]:
+    """
+    Das Material im Feld ``feld`` des Bauteils ``eintrag``, nach den Arten,
+    die das Feld nimmt (:func:`material`) -- ``None``, wo es nicht wirkt:
+    der Beton eines Mikropfahls, das Wasser eines undrainierten Bodens
+    (:func:`~opencivil.projekt.materialfelder.wirkt`). ``heisst`` nennt das
+    Feld wie die Maske. Bis 2026-12-11 nannte jeder Aufruf die Art selbst,
+    und wann es wirkt, fragte er davor.
+    """
+    if not wirkt(eintrag, feld):
+        return None
+    return material(baustoffe, getattr(eintrag, feld), stoffe_des_felds(type(eintrag), feld),
+                    wo, heisst)
 
 
 def kennwert(aufbau: Aufbau, stoff: Baustoff, kurzname: str) -> Groesse:

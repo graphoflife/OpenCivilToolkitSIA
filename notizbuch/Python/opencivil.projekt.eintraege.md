@@ -1,5 +1,5 @@
 ---
-erzeugt: 027936001f9a
+erzeugt: cebf0b280602
 art: modul
 tags: [modul]
 ---
@@ -20,16 +20,6 @@ Was nur die Platte hat – Posten, Lagen, Buegel –, steht bei ihr in
 Projekt steht in [[opencivil.projekt.projekt]].
 
 ## Inhalt
-
-### erstes_material
-
-```python
-def erstes_material(materialien: Iterable[Any], art: str) -> str
-```
-
-Die Kennung des ersten Materials der Art `art` unter `materialien` –
-leer ohne eines. Damit fuellt ein neuer Eintrag ein Materialfeld, in der
-Oberflaeche ([[opencivil.projekt.eintraege#Beschreibung.frisch|Beschreibung.frisch]]) wie in Python.
 
 ### _feldnamen
 
@@ -82,7 +72,6 @@ Was ueber mehrere Felder gilt, steht in [[opencivil.projekt.eintraege#Beschreibu
 dem Rechnen, nach den Bereichen der Felder
 ([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]).
 
-- `ERSTE_MATERIALIEN: ClassVar[Mapping[str, str]] = {}` – Was ein neuer Eintrag vom Projekt nimmt ([[opencivil.projekt.eintraege#Beschreibung.frisch|frisch]]): je Feld, als Pfad wie `stabmaterialien/0/stoff`, die Art des Materials, von der er das erste bekommt. «+» in der Oberflaeche liest es aus dem Katalog, damit die Regel an einer Stelle steht. Ohne eigene keines.
 - `STAMM: ClassVar[str] = ''` – Wie ein neuer Eintrag einer App heisst, vor seiner Nummer: «Platte» in «Platte 1» ([[opencivil.projekt.projekt#naechster_name|naechster_name]]). Nur die Klassen der Apps haben einen ([[opencivil.projekt.projekt#Konstanten|APPLISTEN]]), und das Projekt: «Projekt 2». Die Oberflaeche liest ihn aus dem Katalog.
 
 #### Beschreibung.regeln
@@ -131,9 +120,9 @@ def frisch(cls, materialien: Iterable[Any]=()) -> Any
 Ein frischer Eintrag dieser Klasse, wie die Oberflaeche ihn anlegt:
 ueber `neu`, wo die Klasse eines hat – eine Platte mit ihren
 Lagen, ein Grundbruch mit einer Kombination –, sonst mit ihren
-Vorgaben. Aus `materialien` bekommt jedes Feld in
-[[opencivil.projekt.eintraege#Beschreibung|ERSTE_MATERIALIEN]] das erste seiner Art. Kennung und Name
-bleiben leer: sie setzt, wer anlegt.
+Vorgaben. Aus `materialien` bekommt jedes Materialfeld das erste
+seiner Art ([[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]]).
+Kennung und Name bleiben leer: sie setzt, wer anlegt.
 
 #### Beschreibung.aus_dict
 
@@ -154,7 +143,9 @@ class BauteilEintrag(Beschreibung)
 Was jedes Bauteil eines Projekts sagt – eine Platte, eine Analyse, ein
 Fundament –: worauf es zeigt. Danach fragt das Projekt, bevor etwas
 geloescht wird ([[opencivil.projekt.projekt#Projekt.verweise|verweise]]).
-Ohne eigene Angabe zeigt es auf nichts.
+Auf welche Materialien, sagen seine Felder
+([[opencivil.projekt.materialfelder#materialfeld|materialfeld]]); auf welche
+Bauteile, ohne eigene Angabe auf keine.
 
 Bis 2026-11-10 stand dieser Vertrag in keiner Klasse: jede Art schrieb
 beide Methoden selbst, viermal `return []`, und eine neue Art, die sie
@@ -169,7 +160,9 @@ vergass, fiel erst beim Loeschen eines Materials auf.
 def materialien(self) -> List[str]
 ```
 
-Die Kennungen der Materialien, auf die das Bauteil zeigt.
+Die Kennungen der Materialien, auf die das Bauteil zeigt, wo sie
+wirken ([[opencivil.projekt.materialfelder#wirkende|wirkende]]). Bis
+2026-12-11 schrieben neun Arten die Liste selbst, nach zwei Regeln.
 
 #### BauteilEintrag.bezuege
 
@@ -673,6 +666,7 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.querschnitt.fachwerk]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.platte]]
@@ -690,7 +684,6 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
 - [[opencivil.projekt.beispiele]]
-- [[opencivil.projekt.beispiele_einfach]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.boeschung]]

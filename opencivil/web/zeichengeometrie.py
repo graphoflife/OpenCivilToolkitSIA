@@ -31,7 +31,7 @@ from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.projekt.aufbau.kern import baustoff_im_werk, materialgrund
 from opencivil.projekt.aufbau.querschnittsanalyse import ohne_analysen, ohne_nachweise
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
-from opencivil.projekt.lesen import stoffe_des_felds
+from opencivil.projekt.materialfelder import stoffe_des_felds
 from opencivil.projekt.querschnittsanalyse import (
     SchubwandEintrag, StabEintrag, StablinieEintrag,
 )

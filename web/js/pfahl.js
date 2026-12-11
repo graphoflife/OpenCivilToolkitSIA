@@ -29,8 +29,8 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, eingabezeilen, feld, fehlendesMaterial, karte,
-  materialliste, mitBild, namensfeld, panel, verhaltenSchalter, wahlBlock, wahlSchalter,
+  beschreibung, bezeichnung, eingabegruppen, eingabezeilen, feld, karte,
+  materialwahl, mitBild, namensfeld, panel, verhaltenSchalter, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
@@ -254,28 +254,29 @@ function kapitel(t) {
   const aendern = aenderer(t);
   const vorgaben = eingabegruppen('pfahl', t, aendern);
   const setzen = (schluessel) => (w) => aendern((x) => { x[schluessel] = w; });
-  // Die Wahl eines Materials: eine Auswahlliste, wie beim Durchstanzen.
-  const material = (schluessel, art, text) => feld(text, materialliste({
-    art, gewaehlt: t[schluessel], titel: text, setzen: setzen(schluessel),
-  }), '');
+  // Die Wahl eines Materials, wie beim Durchstanzen -- null, wo es nicht
+  // wirkt: der Beton nur am Bohrpfahl, das sagt der Kern am Feld.
+  const material = (schluessel, text) => materialwahl('pfahl', t, schluessel, {
+    text, setzen: setzen(schluessel),
+  });
   const bohrpfahl = t.art === 'bohrpfahl';
+  const beton = material('beton', 'Beton');
+  const stahl = material('stahl', bohrpfahl ? 'Längsbewehrung' : 'Stahl');
+  const wasser = material('wasser', 'Wasser');
   const kacheln = [
     gruppenkapitel(vorgaben, 'Pfahl', { zeichen: 'pfahl', werte: ['D', 'L'], hilfe: HILFE.pfahl }),
     gruppenkapitel(vorgaben, 'Querschnitt', {
       zeichen: 'pfahlquerschnitt', werte: ['n', 'phi_l', 'd_a', 't_r'], hilfe: HILFE.querschnitt,
-      vor: bohrpfahl
-        ? [material('beton', 'beton', 'Beton'), material('stahl', 'betonstahl', 'Längsbewehrung')]
-        : [material('stahl', 'betonstahl', 'Stahl'),
-          feld('Tragglied', schalter(t.tragglied, 'tragglieder', setzen('tragglied'),
-            'Ein Stahlrohr oder ein Vollstab', 'tragglied'), '')],
-      fehlt: (bohrpfahl ? fehlendesMaterial('beton', t.beton) : '')
-        || fehlendesMaterial('betonstahl', t.stahl),
+      vor: [beton?.zeile, stahl.zeile,
+        bohrpfahl ? null : feld('Tragglied', schalter(t.tragglied, 'tragglieder', setzen('tragglied'),
+          'Ein Stahlrohr oder ein Vollstab', 'tragglied'), '')],
+      fehlt: beton?.fehlt || stahl.fehlt,
     }),
     SCHICHTEN,
     gruppenkapitel(vorgaben, 'Grundwasser', {
       zeichen: 'grundwasser', werte: ['t_w'], hilfe: HILFE.grundwasser,
-      nach: [material('wasser', 'fluessigkeit', 'Wasser')],
-      fehlt: fehlendesMaterial('fluessigkeit', t.wasser),
+      nach: [wasser.zeile],
+      fehlt: wasser.fehlt,
     }),
     gruppenkapitel(vorgaben, 'Äusserer Widerstand', {
       zeichen: 'widerstand', wort: wortVon('grundlagen', t.grundlage), werte: ['eta_a'],

@@ -58,8 +58,9 @@ from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.core.einheiten import MM, MM2, N_PRO_MM2, M
 from opencivil.material.holz import Feuchteklasse
 from opencivil.projekt.lesen import (
-    ProjektFehler, bereich, einer_von, je_material, materialfeld, ort_von, stoffe_des_felds, teil,
+    ProjektFehler, bereich, einer_von, je_material, ort_von, teil,
 )
+from opencivil.projekt.materialfelder import materialfeld, stoffe_des_felds
 from opencivil.projekt.aus_system import AusSystemEintrag
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.netz import Netz, Ort, neue_kennung
@@ -540,25 +541,6 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
 
     def bezuege(self) -> List[str]:
         return self.aus_system.bezuege()
-
-    def materialien(self) -> List[str]:
-        """
-        Jedes Material, auf das die Analyse zeigt, in der Reihenfolge des
-        ersten Auftretens. Jeder Verweis zaehlt, auch einer, der gerade nichts traegt: wer das
-        Material loescht, liesse ihn ins Leere zeigen, und spaetestens die
-        naechste Aenderung machte daraus einen Fehler beim Rechnen.
-        """
-        gesehen: List[str] = []
-        for kennung in ([f.material for f in self.flaechen]
-                        + [p.stahl for p in self.profile]
-                        + [m for d in self.blechdecken for m in (d.beton, d.blech)]
-                        + [s.stahl for s in self.staebe]
-                        + [l.stahl for l in self.stablinien]
-                        + [w.stahl for w in self.schubwaende]
-                        + [g.stahl for g in self.spannglieder]):
-            if kennung and kennung not in gesehen:
-                gesehen.append(kennung)
-        return gesehen
 
     @property
     def leer(self) -> bool:

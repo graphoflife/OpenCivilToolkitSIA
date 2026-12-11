@@ -1,5 +1,5 @@
 ---
-erzeugt: fa11cdef1337
+erzeugt: 98128b60a98e
 art: modul
 tags: [modul]
 ---
@@ -84,6 +84,7 @@ Ein Spannglied an einem Knoten – siehe Dateikopf.
 - [[opencivil.material.spannstahl]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.querschnitt.spannglieder]]
 
 ## Gebraucht von

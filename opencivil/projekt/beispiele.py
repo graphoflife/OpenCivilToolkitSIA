@@ -32,8 +32,9 @@ from opencivil.projekt.balkensystem3d import DIAGRAMMGROESSEN as DIAGRAMMGROESSE
 from opencivil.projekt.decke import PLATTENGROESSEN
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag, GefundenesFachwerk
 from opencivil.projekt.eintraege import (
-    Gebrauchswahl, KnickVerformungswahl, KnickWiderstandswahl, RechenwahlEintrag, erstes_material,
+    Gebrauchswahl, KnickVerformungswahl, KnickWiderstandswahl, RechenwahlEintrag,
 )
+from opencivil.projekt.materialfelder import erstes_material
 from opencivil.projekt.platte import QuerschnittEintrag
 from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag

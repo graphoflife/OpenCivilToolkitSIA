@@ -27,6 +27,7 @@ from opencivil.stabwerk.system import Meldung
 
 from opencivil.projekt.aufbau.faelle import beiwerte, doppelte_kennungen, faelle_pruefen, ohne_lastfall
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, materialgrund
+from opencivil.projekt.materialfelder import stoffe_des_felds
 
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
@@ -114,7 +115,8 @@ def _betone(eintrag: DeckeEintrag, aufbau: Aufbau) -> Tuple[Dict[str, Baustoff],
     meldungen: List[Meldung] = []
     for p in eintrag.platten:
         stoff = aufbau.baustoffe.get(p.beton)
-        grund = materialgrund(p.beton, None if stoff is None else (stoff.art.value, stoff.name), "beton")
+        grund = materialgrund(p.beton, None if stoff is None else (stoff.art.value, stoff.name),
+                              stoffe_des_felds(type(p), "beton"))
         if grund:
             meldungen.append(Meldung(f"Platte {p.kennung}: Beton: {grund.text}.", (p.kennung,),
                                      fehler=grund.falsch, unfertig=not grund.falsch))

@@ -33,8 +33,7 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, feld, fehlendesMaterial, materialliste, panel,
-  verhaltenSchalter,
+  beschreibung, bezeichnung, eingabegruppen, feld, materialwahl, panel, verhaltenSchalter,
 } from './bausteine.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
@@ -160,25 +159,23 @@ const EINWIRKUNGEN = {
  * Felder das Verhalten liest, sagt der Kern (Benutzer, 2026-11-19: was
  * nicht gilt, steht nicht da) -- bis dahin hiess φ = 0 undrainiert.
  * Undrainiert hat die Sohlreibung nichts zu zeigen und keine Kachel, und
- * der Boden braucht kein Wasser: dort gelten totale Spannungen.
+ * das Wasser wirkt nicht -- dort gelten totale Spannungen; das sagt der
+ * Kern am Feld.
  */
 function kapitel(g) {
   const aendern = (veraenderer) => eintragAendern(g.kennung, veraenderer);
   const vorgaben = eingabegruppen('grundbruch', g, aendern);
-  const drainiert = g.verhalten === 'drainiert';
-  const wasser = drainiert
-    ? feld('Wasser', materialliste({
-      art: 'fluessigkeit', gewaehlt: g.wasser, titel: 'Das Grundwasser: seine Raumlast ist γ_w',
-      setzen: (w) => aendern((x) => { x.wasser = w; }),
-    }), '')
-    : null;
+  const wasser = materialwahl('grundbruch', g, 'wasser', {
+    text: 'Wasser', titel: 'Das Grundwasser: seine Raumlast ist γ_w',
+    setzen: (w) => aendern((x) => { x.wasser = w; }),
+  });
   const kacheln = [
     gruppenkapitel(vorgaben, 'Boden', {
       zeichen: 'boden', werte: ['phi_k', 'c_k', 's_u'], hilfe: HILFE.boden,
       vor: [feld('Verhalten', verhaltenSchalter(g.verhalten,
         (w) => aendern((x) => { x.verhalten = w; })), '')],
-      nach: [wasser, bemessungswerte(g)],
-      fehlt: drainiert ? fehlendesMaterial('fluessigkeit', g.wasser) : '',
+      nach: [wasser?.zeile, bemessungswerte(g)],
+      fehlt: wasser?.fehlt || '',
     }),
     gruppenkapitel(vorgaben, 'Fundament', {
       zeichen: 'fundament', werte: ['b', 'L'], hilfe: HILFE.fundament,

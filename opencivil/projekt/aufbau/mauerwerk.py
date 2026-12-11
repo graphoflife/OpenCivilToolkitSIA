@@ -57,7 +57,7 @@ from opencivil.stabwerk.system import Meldung
 from opencivil.projekt.aufbau.faelle import (
     beiwerte, doppelte_kennungen, faelle_pruefen, ohne_lastfall,
 )
-from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material
+from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, material_von
 
 if TYPE_CHECKING:
     from opencivil.projekt.aufbau import Bauteilart
@@ -165,7 +165,7 @@ def bauen(art: "Bauteilart", eintrag: MauerwerkEintrag, aufbau: Aufbau) -> Baute
     Kombination hat.
     """
     wo = ort_von(eintrag)
-    stoff = material(aufbau.baustoffe, eintrag.material, "mauerwerk", wo, "Mauerwerk")
+    stoff = material_von(aufbau.baustoffe, eintrag, "material", wo, "Mauerwerk")
     wand, meldungen = wand_von(eintrag)
     objekt = Mauerwerkswand(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",

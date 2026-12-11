@@ -45,7 +45,7 @@ import { PROFIL, drehZeilen } from './qa_profile.js';
 import { skizze } from './qa_skizze.js';
 import { umrissEinsetzen } from './qa_umriss.js';
 import {
-  ausVorlage, eintragVon, feldangabe, katalog, kernAntwort, materialien,
+  ausVorlage, eintragVon, feldangabe, gueltigesMaterial, katalog, kernAntwort,
 } from './zustand.js';
 
 /** Die Vorlagen aus Flächen, wie der Kern sie kennt: Rechteck, T-Balken, … Kreis. */
@@ -321,7 +321,7 @@ function flaechenvorlage(a, { vorgaben, flaechenklasse, neu, holen }) {
   const { material } = vorgaben.flaechen;
   const bewehrt = eintragVon(material)?.art === katalog('querschnittsanalyse', 'bewehrt');
   w.stoffe = w.stoffe || {};
-  for (const s of v.stoffe) w.stoffe[s.schluessel] = gueltigesMaterial(s.arten, w.stoffe[s.schluessel]);
+  for (const s of v.stoffe) w.stoffe[s.schluessel] = folgen(s.arten, w.stoffe[s.schluessel]);
   const anfrage = () => structuredClone({
     ...w, bewehrung: bewehrt && w.bewehrung, schubwaende: bewehrt && w.schubwaende,
   });
@@ -453,17 +453,17 @@ function deckenvorlage(a, neu, holen) {
 
 /**
  * Das Material `gewaehlt`, wenn es eines der `arten` im Projekt ist -- sonst
- * das erste, das passt, wie in einem neuen Fenster. Gibt es keines, bleibt
- * der Verweis: die Liste sagt dann, dass es im Projekt noch keines gibt.
+ * das erste, das passt, wie in einem neuen Fenster (`gueltigesMaterial`).
+ * Gibt es keines, bleibt der Verweis: die Liste sagt dann, dass es im
+ * Projekt noch keines gibt.
  */
-function gueltigesMaterial(arten, gewaehlt) {
-  if (arten.some((art) => materialien(art).some((m) => m.kennung === gewaehlt))) return gewaehlt;
-  return arten.map((art) => materialien(art)[0]?.kennung).find(Boolean) || gewaehlt;
+function folgen(arten, gewaehlt) {
+  return gueltigesMaterial(arten, gewaehlt) || gewaehlt;
 }
 
-/** Folgt dem Material im Feld `feld` des Eintrags `e` der Klasse `klasse` (`gueltigesMaterial`). */
+/** Folgt dem Material im Feld `feld` des Eintrags `e` der Klasse `klasse` (`folgen`). */
 function gibtMaterial(e, klasse, feld) {
-  e[feld] = gueltigesMaterial(feldangabe(klasse, feld).stoffe, e[feld]);
+  e[feld] = folgen(feldangabe(klasse, feld).stoffe, e[feld]);
 }
 
 /** Setzt eine Vorlage aus Flächen ein -- ihre Flächen aus `material`, ihre Bewehrung aus `stahl`. */

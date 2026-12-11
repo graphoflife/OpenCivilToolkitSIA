@@ -36,7 +36,8 @@ from typing import Tuple
 
 from opencivil.core.einheiten import MM, MM2_PRO_M
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.lesen import bereich, materialfeld
+from opencivil.projekt.lesen import bereich
+from opencivil.projekt.materialfelder import materialfeld
 from opencivil.querschnitt.profilblech import Blechform
 
 #: Wie viele Rippen eine Decke hoechstens hat -- 20 m bei 200 mm Abstand; so

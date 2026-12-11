@@ -1,5 +1,5 @@
 ---
-erzeugt: 747d9d51036c
+erzeugt: 485dd099c642
 art: modul
 tags: [modul]
 ---
@@ -316,7 +316,6 @@ Bauteile rechnen weiter.
 
 - `BEZEICHNUNG = 'Böschung'`
 - `STAMM = 'Böschung'`
-- `ERSTE_MATERIALIEN = {'wasser': 'fluessigkeit'}`
 - `KNOTEN = BoeschungsknotenEintrag`
 - `VORSILBEN = VORSILBEN`
 - `kennung: str`
@@ -339,7 +338,7 @@ Bauteile rechnen weiter.
 - `gamma_cu: float = bereich(1.5, heisst='Partialfaktor γ_cu', ueber=0.0)`
 - `gamma_Q: float = bereich(1.3, heisst='Lastbeiwert γ_Q', ueber=0.0)`
 - `gamma_R: float = bereich(1.0, heisst='Widerstandsbeiwert γ_R', ab=1.0)` – Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2.
-- `wasser: str = materialfeld('fluessigkeit')` – Die Kennung des Grundwassers, einer Flüssigkeit – nur mit Grundwasserspiegel gebraucht, als unendlich lange Böschung nur mit hangparallelem Wasser ([[opencivil.projekt.boeschung#BoeschungEintrag.mit_wasser|mit_wasser]]).
+- `wasser: str = materialfeld('fluessigkeit', wirkt=MIT_WASSER)` – Die Kennung des Grundwassers, einer Flüssigkeit – nur wo es wirkt ([[opencivil.projekt.boeschung#Konstanten|MIT_WASSER]]).
 - `erdbeben: Erdbeben = Erdbeben.OHNE`
 - `zone: Erdbebenzone = Erdbebenzone.Z1B`
 - `baugrund: Baugrundklasse = Baugrundklasse.C`
@@ -356,24 +355,6 @@ def lagen(self) -> dict
 ```
 
 Kennung -> `(x, y)` jedes Knotens, in m.
-
-#### BoeschungEintrag.mit_wasser
-
-```python
-@property
-def mit_wasser(self) -> bool
-```
-
-Ob sie Wasser braucht: gezeichnet mit Grundwasserspiegel, unendlich lang mit hangparallelem Wasser.
-
-#### BoeschungEintrag.materialien
-
-```python
-def materialien(self) -> List[str]
-```
-
-Das Wasser nur, wo es wirkt: gezeichnet mit Grundwasserspiegel, als
-unendlich lange Böschung mit hangparallelem Wasser ([[opencivil.projekt.boeschung#BoeschungEintrag.mit_wasser|mit_wasser]]).
 
 #### BoeschungEintrag.unendlich_lang
 
@@ -474,6 +455,7 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 
 - `VORSILBEN = {'schichten': 'S', 'grundwasser': 'W', 'absenkung': 'AS', 'gleitkreis…` – Womit die Kennungen der Teile einer Böschung beginnen.
 - `HOECHSTENS = 30` – Wie viele Mittelpunkte je Richtung und Radien ein Suchraster höchstens hat – siehe Dateikopf.
+- `MIT_WASSER = Wenn(({'art': (Boeschungsart.BELIEBIG,), 'grundwasser': (True,)}, {'a…` – Wann das Grundwasser einer Böschung wirkt: gezeichnet mit einem Grundwasserspiegel, als unendlich lange Böschung mit hangparallelem Wasser. Nur dort schützt es sein Material, nur dort steht seine Wahl in der Maske – bis 2026-12-11 baute boeschung.js die Regel nach.
 
 ## Braucht
 
@@ -486,6 +468,7 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.netz]]
 
 ## Gebraucht von

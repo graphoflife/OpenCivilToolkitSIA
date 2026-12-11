@@ -36,6 +36,7 @@ from opencivil.projekt.eintraege import (
 )
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.lesen import ProjektFehler, als_groesse, bereich, einer_von, teil
+from opencivil.projekt.materialfelder import materialfeld
 
 
 # ===========================================================================
@@ -210,14 +211,13 @@ class QuerschnittEintrag(Querschnittsangaben):
 
     BEZEICHNUNG = "Platte"
     STAMM = "Platte"
-    ERSTE_MATERIALIEN = {"beton": "beton", "stahl": "betonstahl"}
 
-    beton: str = ""
+    beton: str = materialfeld("beton")
     """
     Leer, solange keiner gewaehlt ist -- etwa in der Sandbox eines Projekts
     ohne Beton: dann rechnet die Platte nicht, das Projekt schon.
     """
-    stahl: str = ""
+    stahl: str = materialfeld("betonstahl")
     """
     Der Betonstahl der Platte: aller vier Lagen und der Bügel -- einer für
     alle (Benutzer, 2026-10-24).
@@ -371,21 +371,6 @@ class QuerschnittEintrag(Querschnittsangaben):
         """Richtung der Lage 1..4 -- die Paare (1,2) und (3,4) sind gekoppelt."""
         eins, vier = self.richtung_lage1, self.richtung_lage4
         return {1: eins, 2: eins.gegenrichtung, 3: vier.gegenrichtung, 4: vier}[nummer]
-
-    def materialien(self) -> List[str]:
-        """
-        Jedes Material, auf das die Platte zeigt -- Beton und Stahl --, je
-        einmal. Jeder Verweis zaehlt, auch einer, der gerade nichts traegt: wer das
-        Material loescht, liesse ihn ins Leere zeigen, und spaetestens die
-        naechste Aenderung machte daraus einen Fehler beim Rechnen.
-        Bis 2026-10-17 kannte der Loeschschutz der Oberflaeche den Buegelstahl
-        nicht.
-        """
-        gesehen: List[str] = []
-        for kennung in (self.beton, self.stahl):
-            if kennung and kennung not in gesehen:
-                gesehen.append(kennung)
-        return gesehen
 
     def bezuege(self) -> List[str]:
         """Die Bauteile, deren Querschnitt die Platte nimmt -- keine."""

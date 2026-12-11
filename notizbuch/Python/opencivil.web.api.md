@@ -1,5 +1,5 @@
 ---
-erzeugt: a6adb428a4e7
+erzeugt: 96cb53842a63
 art: modul
 tags: [modul]
 ---
@@ -282,6 +282,7 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.projekt]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8633cc793add
+erzeugt: fcc46920443e
 art: modul
 tags: [modul]
 ---
@@ -63,6 +63,7 @@ Eine Decke: ihr Modell, ihre Betone, angemeldet im Rechenwerk.
 - [[opencivil.projekt.aufbau.faelle]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.decke]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.stabwerk.system]]
 
 ## Gebraucht von

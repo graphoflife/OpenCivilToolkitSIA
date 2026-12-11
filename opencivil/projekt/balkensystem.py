@@ -56,6 +56,7 @@ from opencivil.material.beton import ERSTER_BETON, sortenwerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
 from opencivil.projekt.lesen import bereich, einer_von
+from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.staebe import MitStaeben, Querschnittsart, StabquerschnittBasis
 from opencivil.stabwerk.modell import Lastart, Lastrichtung
 from opencivil.stabwerk.rechnung import DICHTE, E_MODUL, SCHUBMODUL, STABARTEN
@@ -155,6 +156,9 @@ class Profilachse(Wahl):
 #: Betonstahl ist keines: aus ihm ist kein Stab
 #: (:data:`~opencivil.stabwerk.rechnung.STABARTEN`).
 STABMATERIALARTEN = (*(art.value for art in STABARTEN), "eigen")
+
+#: Die Arten, die ein Material des Systems aus dem Projekt nimmt -- alle ausser «eigen».
+AUS_DEM_PROJEKT = STABMATERIALARTEN[:-1]
 
 #: Was ein Diagramm der Statik-Analyse zeigt: je Stab den Verlauf einer
 #: Schnittgroesse oder der Verdrehung, das verschobene System oder die
@@ -286,9 +290,14 @@ class StabmaterialEintrag(Beschreibung):
 
     kennung: str = ""
     art: str = einer_von(STABMATERIALARTEN, "beton")
-    stoff: str = ""
-    """Die Kennung des Betons, Baustahls oder Holzes im Projekt (``b1``, ``st1``, ``h1``) --
-    nicht bei ``eigen``."""
+    stoff: str = materialfeld(*AUS_DEM_PROJEKT, wirkt=wenn("art", *AUS_DEM_PROJEKT))
+    """
+    Die Kennung des Betons, Baustahls oder Holzes im Projekt (``b1``,
+    ``st1``, ``h1``), von der Art ``art`` -- nicht bei ``eigen``. Es wirkt
+    auch, wo es gerade keinen Stab traegt: wer es loescht, liesse es ins
+    Leere zeigen, und spaetestens die naechste Aenderung machte daraus einen
+    Fehler beim Rechnen.
+    """
 
     name: str = ""
     """Wie ein eigenes heisst; ein Beton, Baustahl oder Holz heisst wie im Projekt."""

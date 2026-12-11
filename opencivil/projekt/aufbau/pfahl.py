@@ -23,7 +23,7 @@ from opencivil.projekt.lesen import als_groesse, ort_von
 from opencivil.projekt.pfahl import PfahlEintrag
 
 from opencivil.projekt.aufbau.kern import (
-    Aufbau, Bauteil, material, ohne_kombination, schwerer_als_wasser,
+    Aufbau, Bauteil, material_von, ohne_kombination, schwerer_als_wasser,
 )
 
 if TYPE_CHECKING:
@@ -48,7 +48,7 @@ def bauen(art: "Bauteilart", eintrag: PfahlEintrag, aufbau: Aufbau) -> Bauteil:
     """
     g = partial(als_groesse, eintrag)
     wo = ort_von(eintrag)
-    wasser = material(aufbau.baustoffe, eintrag.wasser, "fluessigkeit", wo, "Wasser")
+    wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, "Wasser")
     if eintrag.schichten_tragen:
         for i, s in enumerate(eintrag.schichten, start=1):
             schwerer_als_wasser(s.gamma, wasser, aufbau, f"{wo}, Schicht {i}", "die Raumlast")
@@ -64,10 +64,9 @@ def bauen(art: "Bauteilart", eintrag: PfahlEintrag, aufbau: Aufbau) -> Bauteil:
         eta_a=g("eta_a"), R_ak=g("R_ak"),
         R_ak_zug=g("R_ak_zug"), spitze=eintrag.spitze, abscheren=eintrag.abscheren,
         q_b=g("q_b"), eta_i=g("eta_i"),
-        stahl=material(aufbau.baustoffe, eintrag.stahl, "betonstahl", wo,
-                       "Längsbewehrung" if eintrag.bohrpfahl else "Stahl"),
-        beton=(material(aufbau.baustoffe, eintrag.beton, "beton", wo, "Beton")
-               if eintrag.bohrpfahl else None),
+        stahl=material_von(aufbau.baustoffe, eintrag, "stahl", wo,
+                           "Längsbewehrung" if eintrag.bohrpfahl else "Stahl"),
+        beton=material_von(aufbau.baustoffe, eintrag, "beton", wo, "Beton"),
         n=g("n"), phi_l=g("phi_l"), c=g("c"), phi_w=g("phi_w"), s_w=g("s_w"),
         tragglied=eintrag.tragglied,
         d_a=g("d_a"), t_r=g("t_r"), dt=g("dt"), kopf=eintrag.kopf, t_red=g("t_red"),

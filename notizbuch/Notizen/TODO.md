@@ -94,7 +94,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] `baue`
 - [x] 3.7 Profilform als Objekt; der Flachstahl einheitlich (2026-12-11; im
       Verbund gilt (29) jetzt auch für Vollstahl)
-- [ ] 3.8 Materialfelder überall; Löschschutz nur, wo es wirkt
+- [x] 3.8 Materialfelder überall; Löschschutz nur, wo es wirkt (2026-12-11)
 - [ ] 3.9 Fabriken des Projekts: `_anlegen`, `baukasten.py`
 - [ ] 3.10 Erdbeben-Standort einmal
 - [ ] 3.11 Boden einmal (`Festigkeitswerte`, `lagen()`)
@@ -1965,7 +1965,9 @@ empfohlenen Reihenfolge, 3 und 4 nach den kleinen.
       - In den Zeilen von `apps.js` steht Ableitbares doppelt (`fehlt` neben
         `braucht`, `einrichten` dreimal gleich). Erledigt, gesehen am
         2026-12-10: die Zeilen baut `bauteil()` aus ARTEN; `braucht`
-        bleibt bis 3.8.
+        bleibt bis 5.2: es nennt die Arten, ohne die «+» nicht anlegt, und
+        das ändert sich erst, wenn «+» anlegt und grau meldet, was fehlt
+        (Benutzer, 2026-12-10). Die Arten selbst kommen seit 3.8 vom Feld.
       - Ungenutzt: `betonstahl_frei`; nur in Tests: `beton_frei`,
         `formeln_sammeln` und `Formeleintrag`; der Alias `text_maskieren`.
         Erledigt (2026-12-10): alle weg.
@@ -2022,7 +2024,10 @@ der grosse.
       `pfahl.py`); Durchstanzen und Spannungsanalyse holen das schon aus dem
       Kern. Die Texte laufen auseinander: «Durchmesser der Längsstäbe» im
       Kern, «Durchmesser der Stäbe» im JS. Umbau: `pfahldaten` liefert je
-      Pfahl die Felder, die gelten.
+      Pfahl die Felder, die gelten. Teil erledigt (2026-12-11, 3.8): ob der
+      Beton gilt, sagt der Kern an seinem Feld, wie beim Wasser von
+      Grundbruch und Böschung; die Seite fragt `materialwahl`. Die Felder
+      der Schichten (drainiert, Mantel) folgen mit 3.11.
 - [ ] **3d. Von Hand abgeschrieben:** `HALT` in `bs_eigenschaften.js` (der
       Katalog schickt `halt`, und niemand liest es), die Vorgabe einer neuen
       Last (`vorgabenNeu`), die Vorsilben L, A und P, das Vorzeichenbild im

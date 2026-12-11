@@ -35,6 +35,7 @@ from opencivil.projekt.lesen import (
     ProjektFehler, als_groesse, bereich, einer_von, je_material, lesen, ort, teil,
     unbekanntes_feld, vorgabe_je_material, wahl_aus_text,
 )
+from opencivil.projekt.materialfelder import ersten_setzen, wirkende
 from opencivil.querschnitt.gesetzwahl import (
     Holzrechnung, Holzrechnungen, Rechenart, Rechenarten, Rechenwahl, Werkstoffsatz, Wertesaetze,
 )
@@ -51,15 +52,6 @@ from opencivil.spannungsanalyse import Analyseart
 # ===========================================================================
 # Material
 # ===========================================================================
-
-
-def erstes_material(materialien: Iterable[Any], art: str) -> str:
-    """
-    Die Kennung des ersten Materials der Art ``art`` unter ``materialien`` --
-    leer ohne eines. Damit fuellt ein neuer Eintrag ein Materialfeld, in der
-    Oberflaeche (:meth:`Beschreibung.frisch`) wie in Python.
-    """
-    return next((m.kennung for m in materialien if m.art == art), "")
 
 
 @functools.lru_cache(maxsize=None)
@@ -105,14 +97,6 @@ class Beschreibung:
     Was ueber mehrere Felder gilt, steht in :meth:`regeln` -- geprueft vor
     dem Rechnen, nach den Bereichen der Felder
     (:func:`~opencivil.projekt.lesen.inhalt_pruefen`).
-    """
-
-    ERSTE_MATERIALIEN: ClassVar[Mapping[str, str]] = {}
-    """
-    Was ein neuer Eintrag vom Projekt nimmt (:meth:`frisch`): je Feld, als
-    Pfad wie ``stabmaterialien/0/stoff``, die Art des Materials, von der er
-    das erste bekommt. «+» in der Oberflaeche liest es aus dem Katalog,
-    damit die Regel an einer Stelle steht. Ohne eigene keines.
     """
 
     STAMM: ClassVar[str] = ""
@@ -162,9 +146,9 @@ class Beschreibung:
         Ein frischer Eintrag dieser Klasse, wie die Oberflaeche ihn anlegt:
         ueber ``neu``, wo die Klasse eines hat -- eine Platte mit ihren
         Lagen, ein Grundbruch mit einer Kombination --, sonst mit ihren
-        Vorgaben. Aus ``materialien`` bekommt jedes Feld in
-        :attr:`ERSTE_MATERIALIEN` das erste seiner Art. Kennung und Name
-        bleiben leer: sie setzt, wer anlegt.
+        Vorgaben. Aus ``materialien`` bekommt jedes Materialfeld das erste
+        seiner Art (:func:`~opencivil.projekt.materialfelder.ersten_setzen`).
+        Kennung und Name bleiben leer: sie setzt, wer anlegt.
         """
         neu = getattr(cls, "neu", None)
         if neu is not None:
@@ -174,13 +158,7 @@ class Beschreibung:
         else:
             eintrag = cls(**{f.name: "" for f in fields(cls)
                              if f.init and f.default is MISSING and f.default_factory is MISSING})
-        vorhanden = list(materialien)
-        for pfad, art in cls.ERSTE_MATERIALIEN.items():
-            *weg, feld = pfad.split("/")
-            ziel = eintrag
-            for schritt in weg:
-                ziel = ziel[int(schritt)] if isinstance(ziel, list) else getattr(ziel, schritt)
-            setattr(ziel, feld, erstes_material(vorhanden, art))
+        ersten_setzen(eintrag, materialien)
         return eintrag
 
     @classmethod
@@ -195,7 +173,9 @@ class BauteilEintrag(Beschreibung):
     Was jedes Bauteil eines Projekts sagt -- eine Platte, eine Analyse, ein
     Fundament --: worauf es zeigt. Danach fragt das Projekt, bevor etwas
     geloescht wird (:meth:`~opencivil.projekt.projekt.Projekt.verweise`).
-    Ohne eigene Angabe zeigt es auf nichts.
+    Auf welche Materialien, sagen seine Felder
+    (:func:`~opencivil.projekt.materialfelder.materialfeld`); auf welche
+    Bauteile, ohne eigene Angabe auf keine.
 
     Bis 2026-11-10 stand dieser Vertrag in keiner Klasse: jede Art schrieb
     beide Methoden selbst, viermal ``return []``, und eine neue Art, die sie
@@ -211,8 +191,12 @@ class BauteilEintrag(Beschreibung):
     """
 
     def materialien(self) -> List[str]:
-        """Die Kennungen der Materialien, auf die das Bauteil zeigt."""
-        return []
+        """
+        Die Kennungen der Materialien, auf die das Bauteil zeigt, wo sie
+        wirken (:func:`~opencivil.projekt.materialfelder.wirkende`). Bis
+        2026-12-11 schrieben neun Arten die Liste selbst, nach zwei Regeln.
+        """
+        return wirkende(self)
 
     def bezuege(self) -> List[str]:
         """Die Kennungen der Bauteile, deren Querschnitt es nimmt."""

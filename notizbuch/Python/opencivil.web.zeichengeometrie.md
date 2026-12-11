@@ -1,5 +1,5 @@
 ---
-erzeugt: 63cd97b26224
+erzeugt: bd61fc9a1ea2
 art: modul
 tags: [modul]
 ---
@@ -183,7 +183,7 @@ selbst nicht rechnet, sagt es in seinem Fenster.
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.blechdecken]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.querschnitt.abtrennen]]

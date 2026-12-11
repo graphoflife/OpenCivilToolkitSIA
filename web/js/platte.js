@@ -14,14 +14,14 @@
  */
 
 import {
-  beschreibung, bezeichnung, feld, meldungshinweise, panel, wahlSchalter, zweiSchalter,
+  beschreibung, bezeichnung, feld, materialwahl, meldungshinweise, panel, wahlSchalter, zweiSchalter,
 } from './bausteine.js';
-import { auswahl, el, zahlfeld } from './dom.js';
+import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { kapitelFenster, kapitelPanel } from './kapitel.js';
 import { partnerVon, richtungSetzen, richtungVon } from './lagen.js';
 import { plattenKapitel } from './plattenkapitel.js';
-import { eintragAendern, feldangabe, katalog, materialien, zustand } from './zustand.js';
+import { eintragAendern, feldangabe, katalog, zustand } from './zustand.js';
 
 
 /**
@@ -250,9 +250,12 @@ function ueberdeckungsBlock(querschnitt, welche) {
 }
 
 export function plattenEditor(querschnitt) {
-  const betone = materialien('beton');
-  const staehle = materialien('betonstahl');
   const aendern = (veraenderer) => eintragAendern(querschnitt.kennung, veraenderer);
+  // Wie in jeder Maske (bis 2026-12-11 eine eigene Liste: ein gelöschter
+  // oder noch nicht gewählter Beton stand still als der erste da).
+  const material = (name, text, titel) => materialwahl('querschnitt', querschnitt, name, {
+    text, titel, setzen: (v) => aendern((q) => { q[name] = v; }),
+  }).zeile;
 
   return [
     panel({ schluessel: 'platte/Platte', titel: 'Platte' }, [
@@ -260,18 +263,9 @@ export function plattenEditor(querschnitt) {
       // ohne sie stand die Platte als einzige blosse Feldliste da.
       el('div.unterkapitel', {}, [
         bezeichnung(querschnitt, aendern),
-        feld('Beton', auswahl({
-          werte: betone.map((b) => ({ wert: b.kennung, beschriftung: b.name || b.sorte })),
-          gewaehlt: querschnitt.beton,
-          beiAenderung: (v) => aendern((q) => { q.beton = v; }),
-        })),
+        material('beton', 'Beton'),
         // Ein Stahl für die ganze Platte, Lagen und Bügel (Benutzer, 2026-10-24).
-        feld('Stahl', auswahl({
-          werte: staehle.map((s) => ({ wert: s.kennung, beschriftung: s.name || s.sorte })),
-          gewaehlt: querschnitt.stahl,
-          titel: 'Betonstahl der Platte – aller Lagen und der Bügel',
-          beiAenderung: (v) => aendern((q) => { q.stahl = v; }),
-        })),
+        material('stahl', 'Stahl', 'Betonstahl der Platte – aller Lagen und der Bügel'),
         feld('Dicke h', zahlfeld({
           wert: querschnitt.h, schritt: 10, angabe: feldangabe('querschnitt', 'h'),
           beiAenderung: (v) => aendern((q) => { q.h = v; }),

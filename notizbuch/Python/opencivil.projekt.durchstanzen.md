@@ -1,5 +1,5 @@
 ---
-erzeugt: 8282476e0f6f
+erzeugt: a7ee7fee68b4
 art: modul
 tags: [modul]
 ---
@@ -87,12 +87,11 @@ Eine Durchstanzstelle – siehe Dateikopf.
 
 - `BEZEICHNUNG = 'Durchstanzen'`
 - `STAMM = 'Stütze'`
-- `ERSTE_MATERIALIEN = {'beton': 'beton', 'stahl': 'betonstahl'}`
 - `kennung: str`
 - `name: str`
 - `plattenart: Plattenart = Plattenart.DECKE` – Decke: Zugbewehrung oben; Bodenplatte: unten, gegen die Bodenpressung.
-- `beton: str = ''` – Kennung des Betons.
-- `stahl: str = ''` – Kennung des Betonstahls der Biegebewehrung.
+- `beton: str = materialfeld('beton')` – Kennung des Betons.
+- `stahl: str = materialfeld('betonstahl')` – Kennung des Betonstahls der Biegebewehrung.
 - `h: float = bereich(280.0, heisst='Plattendicke h', einheit=MM, ueber=0.0, fragt=…`
 - `c: float = bereich(UEBERDECKUNG, heisst='Überdeckung c_nom', einheit=MM, ab=0.0)` – Die Überdeckung auf der Zugseite: oben bei der Decke, unten bei der Bodenplatte.
 - `c_v: float = bereich(30.0, heisst='Abstand der Verankerung c_v', einheit=MM, ab=0.…` – Der Abstand der Verankerung der Durchstanzbewehrung – der Köpfe der Anker, der Biegung der Bügel – von der Oberfläche der Druckseite (SIA 262:2025, Figur 26).
@@ -136,14 +135,6 @@ def neu(cls, kennung: str, name: str) -> 'DurchstanzEintrag'
 ```
 
 Eine frische Stelle, wie die Oberflaeche sie anlegt – die Materialien setzt sie.
-
-#### DurchstanzEintrag.materialien
-
-```python
-def materialien(self) -> List[str]
-```
-
-Die Materialien, auf die die Stelle zeigt: Beton und Betonstahl.
 
 #### DurchstanzEintrag.regeln
 
@@ -207,6 +198,7 @@ Eine Länge in mm auf eine Stelle, negativ mit «−».
 - [[opencivil.durchstanzen.systeme]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.querschnitt.platte]]
 

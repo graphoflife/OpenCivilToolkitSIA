@@ -64,7 +64,7 @@ import {
   SCHNITT, SCHNITTWERKZEUG, schnittBild, schnittFelder, schnittHinweis, schnittInfo, schnitteZeichnen,
 } from './qa_schnitt.js';
 import {
-  SPANNGLIED, SPANNSTAHL, gliedFelder, gliedInfo, gliedText, gliedVorgabe, vorgabePruefen,
+  SPANNGLIED, SPANNSTAHL, gliedFelder, gliedInfo, gliedText,
 } from './qa_spannglied.js';
 import {
   aussenVon, fangVon, umrissVon,
@@ -75,7 +75,7 @@ import {
   el, svgEl, zahlfeld,
 } from './dom.js';
 import {
-  ausVorlage, eintragVon, feldangabe, katalog, materialien, mitteAendern, zustand,
+  ausVorlage, eintragVon, feldangabe, gueltigesMaterial, katalog, mitteAendern, zustand,
 } from './zustand.js';
 
 /**
@@ -130,16 +130,6 @@ function klasseVon(liste) {
  */
 function stoffeVon(liste, feld) {
   return feldangabe(klasseVon(liste), feld).stoffe;
-}
-
-/** Ob es das Material `kennung` von einer der `arten` gibt. */
-function gibt(arten, kennung) {
-  return arten.some((art) => materialien(art).some((m) => m.kennung === kennung));
-}
-
-/** Das erste Material der ersten der `arten`, von der es eines gibt -- oder undefined. */
-function erstes(arten) {
-  return arten.map((art) => materialien(art)[0]?.kennung).find(Boolean);
 }
 
 /**
@@ -311,16 +301,16 @@ export function laengsschubFehltVon(kennung) {
  */
 function vorgabenNeu() {
   const mit = (liste, felder = {}) => ausVorlage(klasseVon(liste), felder);
-  const stahl = (liste) => mit(liste, { stahl: erstes(stoffeVon(liste, 'stahl')) || '' });
+  const stahl = (liste) => mit(liste, { stahl: gueltigesMaterial(stoffeVon(liste, 'stahl')) });
   return {
     bewehrung: 'linie',
     staebe: stahl('staebe'),
     stablinien: stahl('stablinien'),
     schubwaende: stahl('schubwaende'),
+    spannglieder: stahl('spannglieder'),
     hilfslinien: mit('hilfslinien'),
     schnitte: mit('schnitte'),
-    flaechen: mit('flaechen', { material: erstes(stoffeVon('flaechen', 'material')) || '' }),
-    spannglieder: gliedVorgabe(),
+    flaechen: mit('flaechen', { material: gueltigesMaterial(stoffeVon('flaechen', 'material')) }),
   };
 }
 
@@ -333,15 +323,13 @@ function vorgabenNeu() {
  */
 function vorgaben(a) {
   const v = a.qa.vorgaben;
-  for (const liste of ['staebe', 'stablinien', 'schubwaende']) {
-    const arten = stoffeVon(liste, 'stahl');
-    if (!gibt(arten, v[liste].stahl)) v[liste].stahl = erstes(arten) || '';
+  for (const liste of ['staebe', 'stablinien', 'schubwaende', 'spannglieder']) {
+    v[liste].stahl = gueltigesMaterial(stoffeVon(liste, 'stahl'), v[liste].stahl);
   }
-  const arten = stoffeVon('flaechen', 'material');
-  if (v.flaechen.material && !gibt(arten, v.flaechen.material)) {
-    v.flaechen.material = erstes(arten) || v.flaechen.material;
+  const { material } = v.flaechen;
+  if (material) {
+    v.flaechen.material = gueltigesMaterial(stoffeVon('flaechen', 'material'), material) || material;
   }
-  vorgabePruefen(v.spannglieder);
   return v;
 }
 
