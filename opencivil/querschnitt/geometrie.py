@@ -548,6 +548,13 @@ class Linienart(Wahl):
     TEILUNG = "teilung"
     """Ein Wunschabstand -- gerundet auf den naechsten, der aufgeht."""
 
+    @property
+    def beschriftung(self) -> str:
+        # «Fläche» ist im Zeichenfenster die Betonfläche -- die Stahlfläche
+        # einer Linie heisst darum «verschmiert».
+        return {Linienart.FLAECHE: "verschmiert", Linienart.ANZAHL: "Anzahl",
+                Linienart.TEILUNG: "Teilung"}[self]
+
 
 @dataclass(frozen=True)
 class Stablinie:

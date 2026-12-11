@@ -1,5 +1,5 @@
 ---
-erzeugt: a8ee02a1b819
+erzeugt: 12e51b126934
 art: modul
 tags: [modul]
 ---
@@ -29,14 +29,15 @@ def _zeichen(feld: str) -> str
 
 Wie eine Richtung eines Lagers heisst: `x`, `φ`, `φ_y`.
 
-### _lastart
+### _lastangaben
 
 ```python
-def _lastart(art: Lastart) -> Dict[str, Any]
+def _lastangaben(lastart: Callable[[Any], Lastart]) -> Dict[str, Callable[[Any], Any]]
 ```
 
-Eine Art einer Last auf einem Stab: wie sie heisst, ob sie verteilt liegt,
-ob sie eine Kraft ist, ihre Einheit.
+Was eine Art einer Last mehr sagt als ihr Wort, je für [[opencivil.core.wahl#stellungen|stellungen]]:
+ob sie verteilt liegt, ob sie eine Kraft ist, ihre Einheit – die der Last
+auf einem Stab, die `lastart` zu ihr nennt.
 
 ### katalog
 
@@ -56,6 +57,7 @@ Klasse, die sie rechnet, `darstellung` wie ihre Ergebnisse gezeigt werden.
 
 ## Braucht
 
+- [[opencivil.core.wahl]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.feldkatalog]]

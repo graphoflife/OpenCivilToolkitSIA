@@ -40,7 +40,7 @@ import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
 import { span } from './mathe.js';
 import { standortWahl, standortWort } from './standort.js';
 import {
-  eintragAendern, eintragVon, katalog, zustand,
+  eintragAendern, eintragVon, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 const HILFE = {
@@ -230,7 +230,7 @@ function kapitel(b) {
   });
   const kacheln = [gruppenkapitel(vorgaben, 'Nachweis', {
     zeichen: 'bo-nachweis', hilfe: HILFE_NACHWEIS, werte: ['gamma_R'],
-    wort: hang ? 'unendlich lang' : verfahren.find((v) => v.wert === b.verfahren)?.beschriftung ?? '',
+    wort: hang ? 'unendlich lang' : stellungWort(verfahren, b.verfahren),
     vor: hang ? [] : [wahlBlock('Verfahren', wahlSchalter({
       werte: mitBild(verfahren, 'bo-verfahren'), gewaehlt: b.verfahren,
       titel: 'Wie die Sicherheit eines Gleitkreises gerechnet wird – ein Gleitpolygon rechnet nach Janbu',

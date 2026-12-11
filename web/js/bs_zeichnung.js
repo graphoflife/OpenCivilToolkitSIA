@@ -399,7 +399,7 @@ function wertText(wert, einheit) {
  */
 function lastvektor(a, richtung, achsen) {
   const r = lastrichtung(a.bs.art, richtung);
-  return r?.vektor || achsen?.[r?.stabachse] || null;
+  return r.vektor || achsen?.[r.stabachse] || null;
 }
 
 function zeichnen(a, g) {
@@ -549,7 +549,7 @@ function lastenZeichnen(a, z, lf, lagen) {
   for (const p of z.knotenlasten) {
     if (p.lastfall !== lf) continue;
     const q = lagen.get(p.knoten);
-    const vektor = lastrichtung(a.bs.art, p.richtung)?.vektor;
+    const { vektor } = lastrichtung(a.bs.art, p.richtung);
     if (!q || !vektor) continue;
     const ort = nachBild(a.v, q);
     const klasse = 'bs-last bs-knotenlast';

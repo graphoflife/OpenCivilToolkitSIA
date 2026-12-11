@@ -66,7 +66,7 @@ import { cadZeile, schalterzeile } from './cad_palette.js';
 import { boeschung } from './bo_bild.js';
 import { el } from './dom.js';
 import {
-  eintragVon, feldangabe, katalog, zustand,
+  eintragVon, feldangabe, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 /** Was die Arten heissen, je Liste -- einzeln und mehrere. */
@@ -266,14 +266,11 @@ function koerperDesKerns(a) {
     ...(antwort?.raster || []).flatMap((r) => [r.kreis, r.polygon]).filter(Boolean)];
 }
 
-/** Wie eine Stellung eines Schalters der Böschung heisst, in den Worten des Kerns. */
-const stellungWort = (liste, wert) => katalog('boeschung', liste).find((x) => x.wert === wert)?.beschriftung ?? wert;
-
-/** Wie das Bild einen Boden, eine Last und eine Wand beschreibt (bo_bild.js). */
+/** Wie das Bild einen Boden, eine Last und eine Wand beschreibt (bo_bild.js), in den Worten des Kerns. */
 export const WORTE = {
   boden: (s) => bodenText(s),
-  lastart: (w) => stellungWort('lastarten', w),
-  widerstand: (w) => stellungWort('wandwiderstaende', w),
+  lastart: (w) => stellungWort(katalog('boeschung', 'lastarten'), w),
+  widerstand: (w) => stellungWort(katalog('boeschung', 'wandwiderstaende'), w),
 };
 
 // ===========================================================================
@@ -290,7 +287,7 @@ const werteVon = (verhalten) => katalog('boeschung', 'boden')[verhalten] || [];
  * den Kacheln (kapitel.js). Ebenso der eines Hangs, mit `klasse` «hang».
  */
 export function bodenText(s, klasse = 'boeschungsschicht') {
-  const verhalten = katalog('verhalten').find((v) => v.wert === s.verhalten)?.beschriftung ?? s.verhalten;
+  const verhalten = stellungWort(katalog('verhalten'), s.verhalten);
   return [verhalten, ...werteVon(s.verhalten).map((feld) => {
     const angabe = feldangabe(klasse, feld);
     return `${angabe.zeichen} = ${zahlText(s[feld], 1)}${angabe.einheit === '°' ? '' : ' '}${angabe.einheit}`;

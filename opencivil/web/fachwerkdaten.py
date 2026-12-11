@@ -25,6 +25,7 @@ from typing import Any, Dict, Mapping, Optional
 
 from opencivil.core.einheiten import KN, KNM
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.wahl import stellungen
 from opencivil.fachwerkmodell import simp
 from opencivil.fachwerkmodell.form import GENUG, Formeinstellung, Formzustand, schritte
 from opencivil.fachwerkmodell.grundstruktur import ZuVieleKnoten
@@ -240,8 +241,5 @@ def katalog() -> Dict[str, Any]:
     Structure heisst.
     """
     return {"vorsilben": dict(VORSILBEN),
-            "halt": [{"wert": h.value, "beschriftung": h.beschriftung, "titel": h.erklaerung}
-                     for h in Halt],
-            "verfahren": [{"wert": v.value, "beschriftung": v.beschriftung, "titel": v.erklaerung}
-                          for v in Verfahren],
+            "halt": stellungen(Halt), "verfahren": stellungen(Verfahren),
             "zug": {"beschriftung": ZUG_ACHSPARALLEL, "titel": ZUG_ACHSPARALLEL_ERKLAERUNG}}

@@ -62,7 +62,7 @@ import { ANSICHTEN, achsenkreuz, basisAus } from './cad_raum.js';
 import { el, leerzustand, svgEl, wegDurch } from './dom.js';
 import { antwortZu } from './fallantwort.js';
 import { fallname, ohneFall } from './lastfaelle.js';
-import { aendern, eintragVon, zustand } from './zustand.js';
+import { aendern, eintragVon, stellung, zustand } from './zustand.js';
 
 const BREITE = 640;
 /** Wie weit die grösste Ordinate vom Stab absteht, in Bildpunkten. */
@@ -465,8 +465,8 @@ function ansichtsschalter(zeile, gewaehlt) {
 function diagrammKarte(kennung, system, zeile) {
   const art = systemart(kennung);
   const e = systemkatalog(art, 'ergebnisse');
-  const groesse = systemkatalog(art, 'diagrammgroessen').find((g) => g.wert === zeile.groesse);
-  const titel = groesse?.titel || zeile.groesse;
+  const groesse = stellung(systemkatalog(art, 'diagrammgroessen'), zeile.groesse);
+  const { titel } = groesse;
   const fall = fallname(system, zeile.fall);
   if (fall === null) {
     return karte(titel, [leerzustand(ohneFall(zeile),

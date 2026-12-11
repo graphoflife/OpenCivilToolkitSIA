@@ -26,7 +26,7 @@ import {
 } from './gb_skizze.js';
 import { querschnittKarte } from './pf_querschnitt.js';
 import { verlaufKarten } from './pf_verlauf.js';
-import { eintragVon, feldangabe, katalog, zustand } from './zustand.js';
+import { eintragVon, feldangabe, katalog, stellung, zustand } from './zustand.js';
 
 const RAND = 16;
 /** Links Platz für die Tiefen, oben für den Durchmesser, unten für den Spitzendruck, in px. */
@@ -62,7 +62,7 @@ const kennwert = (s, feld) => masszahl(s[feld], feldangabe('pfahlschicht', feld)
  * 2026-12-11 stand hier selbst, was drainiert und undrainiert gilt.
  */
 function festigkeit(s) {
-  const werte = katalog('verhalten').find((v) => v.wert === s.verhalten)?.werte || [];
+  const { werte } = stellung(katalog('verhalten'), s.verhalten);
   return werte.flatMap((feld, i) => [...(i ? [', '] : []),
     ...zeichenteile(feldangabe('pfahlschicht', feld).zeichen), ` = ${kennwert(s, feld)}`]);
 }

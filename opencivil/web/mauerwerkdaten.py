@@ -25,6 +25,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, massgebend
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.wahl import stellungen
 from opencivil.mauerwerk import brand
 from opencivil.mauerwerk.modell import (
     Anforderung, Deckenauflager, Feuerwiderstand, Halterung, Kombinationsart, Mauerung,
@@ -118,10 +119,6 @@ def katalog() -> Dict[str, Any]:
     Dicken in mm. Zone, Baugrund und Bauwerksklasse stehen im Katalog des
     Erdbebens.
     """
-    def stellungen(wahl) -> list:
-        return [{"wert": w.value, "beschriftung": w.beschriftung, "titel": w.erklaerung}
-                for w in wahl]
-
     return {"vorsilben": dict(VORSILBEN), "mauerung": stellungen(Mauerung),
             "stossfugen": stellungen(Stossfugen), "halterung": stellungen(Halterung),
             "seitenrand": stellungen(Seitenrand), "sturz": stellungen(Sturzart),

@@ -32,7 +32,7 @@ import {
 import { zeichenbereich } from './fw_zeichnung.js';
 import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
 import {
-  eintragAendern, eintragVon, katalog, zustand,
+  eintragAendern, eintragVon, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 const HILFE = {
@@ -67,7 +67,7 @@ const HILFE = {
 };
 
 /** Wie ein Lager hält, in Worten des Kerns: «x und y», «nur x». */
-const haltText = (halt) => katalog('fachwerkmodell', 'halt').find((h) => h.wert === halt)?.beschriftung ?? halt;
+const haltText = (halt) => stellungWort(katalog('fachwerkmodell', 'halt'), halt);
 
 /** Wo ein Knoten liegt, «(2.00, 3.00)» in m -- leer, wenn es ihn nicht gibt. */
 function ortText(modell, knoten) {
@@ -91,8 +91,7 @@ const mitStaeben = (g) => (g?.fachwerk?.staebe.length ? g.fachwerk : null);
 const nachSimp = (x) => x?.verfahren === 'simp';
 
 /** Wie das Verfahren heisst, in Worten des Kerns: «Ground Structure». */
-const verfahrenText = (wert) =>
-  katalog('fachwerkmodell', 'verfahren').find((v) => v.wert === wert)?.beschriftung ?? wert;
+const verfahrenText = (wert) => stellungWort(katalog('fachwerkmodell', 'verfahren'), wert);
 
 /** Was die letzte Rechnung zu einem Fachwerkmodell zeichnet -- oder null. */
 const zeichendaten = (kennung) => zustand.loesung?.zeichendaten?.[kennung] || null;

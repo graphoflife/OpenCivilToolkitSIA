@@ -51,6 +51,17 @@ class Verfahren(Wahl):
     FEM = "fem"
     """Linear elastisch mit finiten Elementen -- :mod:`~opencivil.decke.fem`."""
 
+    @property
+    def beschriftung(self) -> str:
+        return {Verfahren.STREIFEN: "Streifenmethode", Verfahren.FEM: "FEM"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        return {Verfahren.STREIFEN: "Jede Last in Streifen zweier Richtungen, für die "
+                                    "Tragsicherheit",
+                Verfahren.FEM: "Die Platte linear elastisch und ungerissen, mit finiten "
+                               "Elementen – auch die Durchbiegung"}[self]
+
 
 class Aufteilung(Wahl):
     """Wie die Last ausserhalb der gezeichneten Zonen auf die beiden Richtungen geht."""
@@ -60,6 +71,18 @@ class Aufteilung(Wahl):
 
     FEST = "fest"
     """Überall derselbe Anteil in Richtung 1."""
+
+    @property
+    def beschriftung(self) -> str:
+        return {Aufteilung.AUTOMATISCH: "automatisch", Aufteilung.FEST: "fest"}[self]
+
+    @property
+    def erklaerung(self) -> str:
+        return {Aufteilung.AUTOMATISCH: "Je Stelle nach ihren Lagern: zum nahen Rand, sonst "
+                                        "mehr in die kürzere Spannweite (Folie 31) – mit "
+                                        "Bändern durch die Stützen und an offenen Rändern",
+                Aufteilung.FEST: "Überall derselbe Anteil in Richtung 1 – ausser in den "
+                                 "Zonen"}[self]
 
 
 @dataclass(frozen=True)

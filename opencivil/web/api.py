@@ -29,6 +29,7 @@ from opencivil.core.protokoll import (
     TitelBlock, darstellen,
 )
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.wahl import stellungen
 from opencivil.core.wert import Wert
 from opencivil.decke.modell import Aufteilung, Verfahren
 from opencivil.material.arten import MATERIALARTEN
@@ -113,10 +114,7 @@ from opencivil.web.zeichendaten import zeichendaten
 #: Querschnittsanalyse und in jeder Spannung-Dehnung-Analyse. ``kurz`` fuer
 #: die Karte einer Analyse, in der die lange nicht Platz hat. Die Woerter
 #: stehen beim Wertesatz selbst.
-_WERKSTOFFSAETZE = [
-    {"wert": s.value, "beschriftung": s.beschriftung, "kurz": s.kurz}
-    for s in Werkstoffsatz
-]
+_WERKSTOFFSAETZE = stellungen(Werkstoffsatz, kurz=lambda s: s.kurz)
 #: Wie die Angaben einer verschmierten Stablinie heissen: kurz im Schalter,
 #: lang in seinem Titel -- je Angabe, die die Beschreibung kennt.
 _VERSCHMIERUNGEN = {
@@ -137,27 +135,6 @@ _DECKENGROESSEN = {
     "lager": ("Lager", "Lagerkräfte"),
     "M": ("M", "Moment M"), "V": ("V", "Querkraft V"),
 }
-#: Wie die Verfahren einer Decke heissen: kurz im Schalter, lang in seinem
-#: Titel. Gerechnet wird in :mod:`opencivil.decke`.
-_VERFAHREN = {
-    Verfahren.STREIFEN: ("Streifenmethode", "Jede Last in Streifen zweier Richtungen, für die Tragsicherheit"),
-    Verfahren.FEM: ("FEM", "Die Platte linear elastisch und ungerissen, mit finiten Elementen – "
-                           "auch die Durchbiegung"),
-}
-#: Wie die Aufteilungen einer Decke heissen: kurz im Schalter, lang in seinem
-#: Titel. Die Regel dahinter steht in :mod:`opencivil.decke.aufteilung`.
-_AUFTEILUNGEN = {
-    Aufteilung.AUTOMATISCH: ("automatisch", "Je Stelle nach ihren Lagern: zum nahen Rand, sonst mehr "
-                                            "in die kürzere Spannweite (Folie 31) – mit Bändern durch "
-                                            "die Stützen und an offenen Rändern"),
-    Aufteilung.FEST: ("fest", "Überall derselbe Anteil in Richtung 1 – ausser in den Zonen"),
-}
-
-
-def _rechenarten(arten) -> list:
-    """Die Rechenarten mit Beschriftung -- und ob die Kriechzahl bei ihnen wirkt."""
-    return [{"wert": a.value, "beschriftung": a.beschriftung, "kurz": a.kurz,
-             "mit_kriechzahl": a.mit_kriechzahl} for a in arten]
 
 
 def _satztitel() -> Dict[str, str]:
@@ -285,9 +262,7 @@ def katalog() -> dict:
         # Der graue Satz zum Kriechen im Fenster des Knickens, je nachdem, ob
         # φ über null ist -- derselbe Wortlaut wie in der Herleitung.
         "knicken": {"kriechen": dict(KRIECHEN)},
-        "erfuellungsarten": [
-            {"wert": a.value, "beschriftung": a.beschriftung} for a in Erfuellungsart
-        ],
+        "erfuellungsarten": stellungen(Erfuellungsart),
         # Die Stahlprofile, fuer Balkensystem und Querschnittsanalyse: je
         # Reihe ihre Namen in der Folge der Tabelle -- die Masse kennt nur
         # der Kern -- und die Skizze ihres mittleren Profils, das Bild im
@@ -335,10 +310,8 @@ def katalog() -> dict:
         # womit die Kennungen ihrer Teile beginnen, je Liste.
         "decke": {
             "vorsilben": dict(DECKENVORSILBEN),
-            "verfahren": [{"wert": v.value, "beschriftung": _VERFAHREN[v][0],
-                           "titel": _VERFAHREN[v][1]} for v in Verfahren],
-            "aufteilungen": [{"wert": a.value, "beschriftung": _AUFTEILUNGEN[a][0],
-                              "titel": _AUFTEILUNGEN[a][1]} for a in Aufteilung],
+            "verfahren": stellungen(Verfahren),
+            "aufteilungen": stellungen(Aufteilung),
             # Was ein Ergebnisbild zeigt -- kurz im Schalter, lang ueber dem
             # Bild; ``traeger``, ob es das eines Trägers ist, ``verfahren``,
             # in welchen Verfahren es das gibt.
@@ -354,52 +327,35 @@ def katalog() -> dict:
         # Was nur eine Böschung braucht (:func:`boeschungsdaten.katalog`).
         "boeschung": boeschungsdaten.katalog(),
         # Wie ein Fundament der Setzung folgt -- und wo darum gerechnet wird.
-        "setzung": {
-            "steifigkeiten": [{"wert": s.value, "beschriftung": s.beschriftung}
-                              for s in Steifigkeit],
-        },
+        "setzung": {"steifigkeiten": stellungen(Steifigkeit)},
         # Wie ein Boden trägt -- der Schalter, den Pfahl, Grundbruch und Böschung
         # teilen -- und je Stellung die Felder, mit denen er so trägt.
-        "verhalten": [{"wert": w.value, "beschriftung": w.beschriftung, "titel": w.erklaerung,
-                       "werte": list(w.festigkeiten)} for w in Verhalten],
+        "verhalten": stellungen(Verhalten, werte=lambda w: list(w.festigkeiten)),
         # Die Wahlen eines Pfahls -- je ein Schalter, das Wort auf dem Knopf,
         # die Erklärung darüber --, bei der Grundlage dazu, ob R_a,k aus einem
         # Versuch kommt. Den Grenzwert von eta_a sagt sein Feld (``vorgaben``).
         "pfahl": {
-            **{name: [{"wert": w.value, "beschriftung": w.beschriftung, "titel": w.erklaerung}
-                      for w in wahl]
+            **{name: stellungen(wahl)
                for name, wahl in (("arten", Pfahlart), ("spitzen", Spitze),
                                   ("abscheren", Abscheren), ("tragglieder", Tragglied),
                                   ("mantel", Mantel), ("koepfe", Kopf),
                                   ("umrechnungen", Umrechnung))},
-            "grundlagen": [{"wert": g.value, "beschriftung": g.beschriftung,
-                            "titel": g.erklaerung, "versuch": g.aus_versuch}
-                           for g in Grundlage],
+            "grundlagen": stellungen(Grundlage, versuch=lambda g: g.aus_versuch),
         },
         # Die Wahlen eines Gebaeudes im Erdbeben -- je ein Schalter, das Wort
         # auf dem Knopf, darueber, was es heisst und gibt --, dazu je
         # Regelmaessigkeit ihre Kriterien in eigenen Worten.
         "erdbeben": {
-            "zonen": [{"wert": z.value, "beschriftung": z.value,
-                       "titel": f"Zone {z.value}: a_gd = {z.a_gd:.1f} m/s²"} for z in Erdbebenzone],
-            "baugrund": [{"wert": b.value, "beschriftung": b.value, "titel": b.erklaerung}
-                         for b in Baugrundklasse],
-            "bauwerksklassen": [{"wert": b.value, "beschriftung": b.value,
-                                 "titel": f"{b.erklaerung} – γ_f = {b.gamma_f:.1f}"}
-                                for b in Bauwerksklasse],
-            "schwingzeiten": [{"wert": s.value, "beschriftung": s.beschriftung,
-                               "titel": s.erklaerung} for s in Schwingzeit],
+            "zonen": stellungen(Erdbebenzone),
+            "baugrund": stellungen(Baugrundklasse),
+            "bauwerksklassen": stellungen(
+                Bauwerksklasse, titel=lambda b: f"{b.erklaerung} – γ_f = {b.gamma_f:.1f}"),
+            "schwingzeiten": stellungen(Schwingzeit),
             "regelmaessigkeit": [r.als_dict() for r in ersatzkraft.REGELMAESSIG],
         },
         # Die Wahlmoeglichkeiten der Querschnittsanalyse, mit Beschriftung.
         "querschnittsanalyse": {
-            "linienarten": [
-                # «Fläche» ist im Zeichenfenster die Betonfläche -- die
-                # Stahlfläche einer Linie heisst darum «verschmiert».
-                {"wert": Linienart.FLAECHE.value, "beschriftung": "verschmiert"},
-                {"wert": Linienart.ANZAHL.value, "beschriftung": "Anzahl"},
-                {"wert": Linienart.TEILUNG.value, "beschriftung": "Teilung"},
-            ],
+            "linienarten": stellungen(Linienart),
             # Wie die Flaeche einer verschmierten Linie angegeben ist.
             "verschmierungen": [{"wert": wert, "beschriftung": _VERSCHMIERUNGEN[wert][0],
                                  "titel": _VERSCHMIERUNGEN[wert][1]} for wert in VERSCHMIERT],
@@ -407,37 +363,30 @@ def katalog() -> dict:
             "schnitte": list(SCHNITTE),
             # Welche Staebe eines Balkensystems ihre Stellen geben: alle mit
             # dieser Analyse als Querschnitt, oder gewaehlte.
-            "stabwahlen": [{"wert": w.value, "beschriftung": w.beschriftung,
-                            "titel": w.erklaerung} for w in Stabwahl],
+            "stabwahlen": stellungen(Stabwahl),
             # Die Seiten, die ein positives Moment einer Analyse zieht -- und
             # wie dann ihre Raender heissen: der gedrueckte, der gezogene.
-            "zugseiten": [{"wert": z.value, "beschriftung": z.beschriftung,
-                           "pfeil": z.pfeil, "raender": list(z.raender)} for z in Zugseite],
+            "zugseiten": stellungen(Zugseite, pfeil=lambda z: z.pfeil,
+                                    raender=lambda z: list(z.raender)),
             # Die Stellungen der Knickspannungskurve je Achse eines
             # Stahlquerschnitts: die des Profils oder eine gewaehlte.
-            "knickkurven": [{"wert": k.value, "beschriftung": k.beschriftung,
-                             "titel": k.erklaerung} for k in Knickkurve],
+            "knickkurven": stellungen(Knickkurve),
             # Beim Verbund: Stahl und Beton voll verduebelt angenommen, oder
             # mit Kopfbolzenduebeln gerechnet.
-            "verduebelungen": [{"wert": v.value, "beschriftung": v.beschriftung,
-                                "titel": v.erklaerung} for v in Verduebelung],
+            "verduebelungen": stellungen(Verduebelung),
             # Bei der Blechverbunddecke: wo ihr Feld liegt und wie die Last
             # steht -- danach die Schublaenge in (28); ``mit_abstand``, ob sie
             # dann der Abstand a ist. Dazu der Schluessel, unter dem die
             # Anfrage ``vorlage`` eine Decke skizziert, und was die Decke
             # nachweist.
-            "blechfelder": [{"wert": f.value, "beschriftung": f.beschriftung,
-                             "titel": f.erklaerung} for f in blechdecke.Feld],
-            "blechlasten": [{"wert": b.value, "beschriftung": b.beschriftung,
-                             "titel": b.erklaerung, "mit_abstand": b.mit_abstand}
-                            for b in blechdecke.Belastung],
+            "blechfelder": stellungen(blechdecke.Feld),
+            "blechlasten": stellungen(blechdecke.Belastung, mit_abstand=lambda b: b.mit_abstand),
             "blechdecke": {"schluessel": profilblech.VORLAGE, "richtung": EINE_RICHTUNG},
             # Beim Holz: die Feuchteklassen, je wo das Holz so feucht ist und
             # ihr η_w, und je Fall die Dauer der Einwirkung, mit ihrem η_t.
-            "feuchteklassen": [{"wert": k.value, "beschriftung": k.beschriftung,
-                                "titel": f"{k.erklaerung} η_w = {k.eta_w:g} ({TABELLE_4}).",
-                                "stand": f"{k.beschriftung}, η_w = {k.eta_w:g}"}
-                               for k in Feuchteklasse],
+            "feuchteklassen": stellungen(
+                Feuchteklasse, titel=lambda k: f"{k.erklaerung} η_w = {k.eta_w:g} ({TABELLE_4}).",
+                stand=lambda k: f"{k.beschriftung}, η_w = {k.eta_w:g}"),
             "einwirkungsdauern": [
                 {"wert": False, "beschriftung": "normal",
                  "titel": f"η_t = {eta_t(False):g}: eine Einwirkung, die nicht stossartig ist"},
@@ -475,15 +424,11 @@ def katalog() -> dict:
             # die eingegebene Flaeche: welche eine Sorte hat, sagen ihre
             # Erzeugnisse (materialarten).
             "spannglied": {
-                "angaben": [{"wert": a.value, "beschriftung": a.beschriftung,
-                             "titel": a.erklaerung} for a in Flaechenangabe],
-                "arten": [{"wert": a.value, "beschriftung": a.beschriftung,
-                           "mehrzahl": a.mehrzahl, "titel": a.erklaerung} for a in Erzeugnisart],
-                "wirkungen": [{"wert": w.value, "beschriftung": w.beschriftung, "kurz": w.kurz,
-                               "titel": w.erklaerung, "neigung": w.mit_neigung}
-                              for w in Spannwirkung],
-                "verbunde": [{"wert": v.value, "beschriftung": v.beschriftung, "kurz": v.kurz,
-                              "titel": v.erklaerung} for v in Verbund],
+                "angaben": stellungen(Flaechenangabe),
+                "arten": stellungen(Erzeugnisart, mehrzahl=lambda a: a.mehrzahl),
+                "wirkungen": stellungen(Spannwirkung, kurz=lambda w: w.kurz,
+                                        neigung=lambda w: w.mit_neigung),
+                "verbunde": stellungen(Verbund, kurz=lambda v: v.kurz),
                 "faktoren": [dict(f) for f in FAKTOREN],
                 "neigung": dict(NEIGUNG_ERKLAERT),
             },
@@ -498,10 +443,10 @@ def katalog() -> dict:
             # Je Frage, welche Felder des Falls sie braucht und was ihre
             # Linie zeigt -- bis 2026-10-18 stand beides je Art in der
             # Oberflaeche (nachweise.js, spannungsbild.js).
-            "arten": [{"wert": a.value, "beschriftung": a.kurz, "titel": a.beschriftung,
-                       "eingaben": list(a.eingaben),
-                       "groessen": diagrammdaten.liniengroessen(a)}
-                      for a in Analyseart],
+            "arten": stellungen(Analyseart, beschriftung=lambda a: a.kurz,
+                                titel=lambda a: a.beschriftung,
+                                eingaben=lambda a: list(a.eingaben),
+                                groessen=diagrammdaten.liniengroessen),
             # Worauf sich M und N einer Platte in y beziehen: stets auf den
             # Laufmeter, nicht auf b -- fuer den Kopf des Fensters.
             "breite_y": BREITE_Y_MM,
@@ -513,9 +458,10 @@ def katalog() -> dict:
         "rechenwahl": {
             "werkstoffsaetze": _WERKSTOFFSAETZE,
             "satztitel": _satztitel(),
-            "rechenarten": _rechenarten(RECHENARTEN),
-            "holzrechnungen": [{"wert": h.value, "beschriftung": h.beschriftung, "kurz": h.kurz}
-                               for h in Holzrechnung],
+            # Je Rechenart, ob die Kriechzahl bei ihr wirkt.
+            "rechenarten": stellungen(RECHENARTEN, kurz=lambda a: a.kurz,
+                                      mit_kriechzahl=lambda a: a.mit_kriechzahl),
+            "holzrechnungen": stellungen(Holzrechnung, kurz=lambda h: h.kurz),
         },
         # `fliessnachweis` sagt, ob diese Anforderung den Nachweis gegen
         # das Fliessen unter haeufiger Einwirkung ueberhaupt verlangt -- bei
@@ -523,22 +469,16 @@ def katalog() -> dict:
         # das, um die eingetragenen Lastfaelle nicht stillschweigend
         # wegzurechnen; die Regel selbst steht bei der Anforderung. Der
         # quasi-staendige Nachweis aus der Rissbreite laeuft immer.
-        "rissanforderungen": [
-            {"wert": a.value, "beschriftung": a.beschriftung,
-             "fliessnachweis": a.gegen_fliessen}
-            for a in Rissanforderung
-        ],
+        "rissanforderungen": stellungen(Rissanforderung,
+                                        fliessnachweis=lambda a: a.gegen_fliessen),
         # Die lieferbaren Stabdurchmesser -- die Stufen der Durchmesserfelder
         # und die Liste, durch die die Suche geht. Eine Liste, nicht zwei.
         "durchmesser": list(DURCHMESSER),
-        "suchmodi": [
-            {"wert": m.value, "beschriftung": m.beschriftung}
-            for m in Suchmodus
-        ],
+        "suchmodi": stellungen(Suchmodus),
         # Die Seiten, die ein Verformungsfall ziehen kann -- mit dem Pfeil, wie
         # die Zugseite der Querschnittsanalyse.
-        "verformung": {"zugseiten": [{"wert": s.value, "beschriftung": s.value,
-                                      "pfeil": s.pfeil} for s in UM_Y]},
+        "verformung": {"zugseiten": stellungen(UM_Y, beschriftung=lambda s: s.value,
+                                               pfeil=lambda s: s.pfeil)},
     }
 
 

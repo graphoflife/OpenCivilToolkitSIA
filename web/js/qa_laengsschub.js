@@ -20,7 +20,7 @@ import {
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { laengsschubFehltVon } from './qa_zeichnung.js';
-import { eintragAendern, feldangabe, katalog } from './zustand.js';
+import { eintragAendern, feldangabe, katalog, stellung } from './zustand.js';
 
 /** Was hinter dem Fragezeichen steht. */
 const HILFE = {
@@ -48,7 +48,7 @@ const ABSTAND = ['blech_a', ['Abstand ', span('a')], 0.1,
 
 /** Die gewählte Stellung eines Schalters aus dem Katalog: Beschriftung, was sie heisst. */
 function gewaehlt(liste, wert) {
-  return katalog('querschnittsanalyse', liste).find((x) => x.wert === wert);
+  return stellung(katalog('querschnittsanalyse', liste), wert);
 }
 
 /** Ein Schalter mit Bild je Stellung, darunter, was die gewählte heisst. */
@@ -60,7 +60,7 @@ function schalter(analyse, { beschriftung, liste, bild, feldname, titel }) {
       setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a[feldname] = wert; }),
       titel,
     })),
-    el('p.qa-erlaeuterung', { text: gewaehlt(liste, analyse[feldname])?.titel || '' }),
+    el('p.qa-erlaeuterung', { text: gewaehlt(liste, analyse[feldname]).titel }),
   ];
 }
 
@@ -75,7 +75,7 @@ function zahl(analyse, [schluessel, beschriftung, schritt, titel]) {
 
 function inhalt(analyse) {
   const fehlt = laengsschubFehltVon(analyse.kennung);
-  const mitAbstand = gewaehlt('blechlasten', analyse.blech_last)?.mit_abstand;
+  const mitAbstand = gewaehlt('blechlasten', analyse.blech_last).mit_abstand;
   return [
     ...schalter(analyse, {
       beschriftung: 'Feld', liste: 'blechfelder', bild: 'blechfeld', feldname: 'blech_feld',

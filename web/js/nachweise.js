@@ -33,7 +33,7 @@ import {
 } from './kapitel.js';
 import { mitFormelzeichen } from './mathe.js';
 import {
-  ausVorlage, eintragAendern, eintragVon, feldangabe, katalog, naechsterName,
+  ausVorlage, eintragAendern, eintragVon, feldangabe, katalog, naechsterName, stellung,
 } from './zustand.js';
 
 // ===========================================================================
@@ -324,15 +324,14 @@ function rissanforderungZeile(eintrag, ort) {
   ]));
 }
 
-/** Die gewählte Rissanforderung aus dem Katalog -- oder nichts, wenn er fehlt. */
+/** Die gewählte Rissanforderung aus dem Katalog. */
 function anforderung(querschnitt) {
-  return katalog('rissanforderungen')
-    .find((r) => r.wert === (querschnitt.rissanforderung || 'normal'));
+  return stellung(katalog('rissanforderungen'), querschnitt.rissanforderung);
 }
 
 /** Ob der Nachweis gegen Fliessen gefordert ist -- das weiss der Kern über den Katalog. */
 function fliessenGefordert(querschnitt) {
-  return anforderung(querschnitt)?.fliessnachweis !== false;
+  return anforderung(querschnitt).fliessnachweis;
 }
 
 /**
@@ -396,7 +395,7 @@ function haeufigInhalt(eintrag, ort) {
     // über den Katalog; hier steht keine zweite Fassung der Norm. Nur
     // dieses Kapitel: das quasi-ständige läuft immer.
     hinweis: fliessenGefordert(eintrag) ? null
-      : `Rissanforderung «${anforderung(eintrag)?.beschriftung ?? '–'}» → `
+      : `Rissanforderung «${anforderung(eintrag).beschriftung}» → `
         + 'Tab. 17: kein Nachweis. Für den Nachweis oben «Erhöht» oder «Hoch» wählen.',
   });
 }
@@ -545,10 +544,9 @@ export function kriechzahlName(klasse, feldname = 'kriechzahl') {
  * zeigt, wie die Art den Beton rechnet (sinnbilder.js, `rechenart-…`).
  */
 function rechenartStellungen(klasse) {
-  const alle = katalog('rechenwahl', 'rechenarten') || [];
+  const alle = katalog('rechenwahl', 'rechenarten');
   return mitBild((feldangabe(klasse, 'rechenarten').wahl || [])
-    .map((wert) => alle.find((e) => e.wert === wert))
-    .filter(Boolean)
+    .map((wert) => stellung(alle, wert))
     .map((e) => ({ wert: e.wert, beschriftung: e.kurz, titel: e.beschriftung })), 'rechenart');
 }
 
@@ -641,12 +639,11 @@ export function werkstoffzeilen(ziel, aendern, {
  */
 export function rechenwahlFelder(ziel, aendern, { phiImmer = false, werkstoffe }) {
   const { klasse, materialien } = werkstoffe;
-  const alle = katalog('rechenwahl', 'rechenarten') || [];
+  const alle = katalog('rechenwahl', 'rechenarten');
   const vorgabe = feldangabe(klasse, 'rechenarten').vorgabe;
   const betone = (materialien || []).filter((k) => eintragVon(k)?.art === 'beton');
   if (materialien?.length && !betone.length) return [null, werkstoffzeilen(ziel, aendern, werkstoffe)];
-  const wirkt = betone.some((k) => alle.find((a) => a.wert === (ziel.rechenarten?.[k] ?? vorgabe))
-    ?.mit_kriechzahl);
+  const wirkt = betone.some((k) => stellung(alle, ziel.rechenarten?.[k] ?? vorgabe).mit_kriechzahl);
   const phi = mitKopf(kriechzahlName('rechenwahl'), zahlfeld({
     wert: ziel.kriechzahl ?? 0, schritt: 0.1, leer: 0, angabe: feldangabe('rechenwahl', 'kriechzahl'),
     titel: phiImmer
@@ -692,8 +689,8 @@ function spannungsZeile(eintrag, index, ort) {
   // die Zeilen untereinander dieselbe Gestalt behalten: eine Linie hat nur die
   // festgehaltene Zahl, daneben steht, wie weit sie läuft. Bis 2026-10-18 stand
   // je Art ein eigener Bauplan hier, mit den Einheiten darin.
-  const frage = katalog('spannungsanalyse', 'arten').find((a) => a.wert === k.art);
-  const linie = frage?.groessen;
+  const frage = stellung(katalog('spannungsanalyse', 'arten'), k.art);
+  const linie = frage.groessen;
   const FELDER = {
     N_Ed: { kopf: 'N_{Ed}', schritt: 50, titel: (e) => `Normalkraft in ${e} – Zug positiv` },
     M_Ed: { kopf: 'M_{Ed}', schritt: 10, titel: (e) => `Moment in ${e}${linie ? ', festgehalten' : ''}` },
@@ -706,7 +703,7 @@ function spannungsZeile(eintrag, index, ort) {
       titel: (e) => `Randdehnung ${unten} in ${e} – Zug positiv`,
     },
   };
-  const spalten = (frage?.eingaben || []).map((feld) => {
+  const spalten = frage.eingaben.map((feld) => {
     const { einheit } = feldangabe(ort.vorlage, feld);
     const f = FELDER[feld];
     return mitKopf([f.kopf, einheit], zahl(feld, f.titel(einheit), f.schritt));

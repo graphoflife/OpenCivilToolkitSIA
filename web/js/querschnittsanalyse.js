@@ -52,7 +52,7 @@ import {
   bauweiseVon, ohneAnalysenVon, ohneNachweiseVon, werkstoffeVon, zeichenbereich,
 } from './qa_zeichnung.js';
 import {
-  ausVorlage, eintragAendern, feldangabe, katalog,
+  ausVorlage, eintragAendern, feldangabe, katalog, stellung,
 } from './zustand.js';
 
 /**
@@ -525,7 +525,7 @@ function feuchteklasse(analyse) {
 /** Die gewählte Feuchteklasse aus dem Katalog: Beschriftung, was sie heisst, ihr Stand. */
 function feuchteVon(analyse) {
   const gewaehlt = feuchteklasse(analyse);
-  return katalog('querschnittsanalyse', 'feuchteklassen').find((k) => k.wert === gewaehlt);
+  return stellung(katalog('querschnittsanalyse', 'feuchteklassen'), gewaehlt);
 }
 
 /**
@@ -544,15 +544,14 @@ const FEUCHTEKLASSE = {
       setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a.feuchteklasse = wert; }),
       titel: 'Wie feucht das Holz im Bauwerk im Mittel ist',
     })),
-    el('p.qa-erlaeuterung', { text: feuchteVon(analyse)?.titel || '' }),
+    el('p.qa-erlaeuterung', { text: feuchteVon(analyse).titel }),
   ],
-  stand: (a) => ({ an: true, text: feuchteVon(a)?.stand || '' }),
+  stand: (a) => ({ an: true, text: feuchteVon(a).stand }),
 };
 
 /** Die gewählte Verdübelung aus dem Katalog: Beschriftung und was sie heisst. */
 function verduebelungVon(analyse) {
-  return katalog('querschnittsanalyse', 'verduebelungen')
-    .find((v) => v.wert === analyse.verduebelung);
+  return stellung(katalog('querschnittsanalyse', 'verduebelungen'), analyse.verduebelung);
 }
 
 /** Die Masse und der Stahl eines Kopfbolzendübels: Feld, Beschriftung, Titel. */
@@ -602,20 +601,20 @@ const VERDUEBELUNG = {
       setzen: (wert) => eintragAendern(analyse.kennung, (a) => { a.verduebelung = wert; }),
       titel: 'Stahl und Beton voll verdübelt angenommen oder mit Kopfbolzendübeln gerechnet',
     })),
-    el('p.qa-erlaeuterung', { text: verduebelungVon(analyse)?.titel || '' }),
+    el('p.qa-erlaeuterung', { text: verduebelungVon(analyse).titel }),
     mitDuebeln(analyse) ? duebelAngaben(analyse) : null,
   ],
   stand: (a) => ({
     an: true,
     text: mitDuebeln(a) ? `Kopfbolzen ⌀${a.duebel_d} × ${a.duebel_h} mm`
-      : verduebelungVon(a)?.beschriftung || '',
+      : verduebelungVon(a).beschriftung,
   }),
 };
 
 
 /** Die Zugseiten einer Analyse aus dem Katalog -- und wie dann ihre Ränder heissen. */
 function zugseite(wert) {
-  return katalog('querschnittsanalyse', 'zugseiten').find((z) => z.wert === wert);
+  return stellung(katalog('querschnittsanalyse', 'zugseiten'), wert);
 }
 
 /**
@@ -645,7 +644,7 @@ const ORT = {
   werkstoffe: (a) => werkstoffeVon(a.kennung),
   richtung: (k, setzen) => mitKopf('Zug', zugseitenWahl(
     k.richtung, setzen, 'Zugseite: die Seite, die ein positives Moment zieht')),
-  raender: (k) => zugseite(k.richtung)?.raender || ['oben', 'unten'],
+  raender: (k) => zugseite(k.richtung).raender,
   bezug: () => 'N in kN · M in kNm',
   hilfe: HILFE,
   // Nachgewiesen wird in jeder Richtung: vor einem Schalter steht keine

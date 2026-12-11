@@ -36,7 +36,7 @@ import {
 import { kapitelFenster, kapitelPanel, zeilenstand } from './kapitel.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import {
-  eintragAendern, eintragVon, feldangabe, katalog, zustand,
+  eintragAendern, eintragVon, feldangabe, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 /** Ob eine Decke nach der FEM rechnet -- sonst nach der Streifenmethode. */
@@ -322,7 +322,7 @@ const KAPITEL = [
           an: true,
           text: nachFem(d) ? `FEM · Netz ${zahlText(d.netzweite, 2)} m`
             : `Streifenmethode · ${zahlText(d.streifenbreite, 2)} m · ${d.aufteilung === 'fest' ? anteilText(d.anteil)
-              : `${AUFTEILUNGEN().find((x) => x.wert === d.aufteilung)?.beschriftung || d.aufteilung} · `
+              : `${stellungWort(AUFTEILUNGEN(), d.aufteilung)} · `
                 + `Bänder ${zahlText(d.bandbreite, 2)} m`}`,
         }),
       },

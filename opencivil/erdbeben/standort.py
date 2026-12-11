@@ -52,6 +52,10 @@ class Erdbebenzone(Wahl):
         """Der Bemessungswert der Bodenbeschleunigung in m/s² (16.2.1.2)."""
         return _A_GD[self]
 
+    @property
+    def erklaerung(self) -> str:
+        return f"Zone {self.value}: a_gd = {self.a_gd:.1f} m/s²"
+
 
 _A_GD = {Erdbebenzone.Z1A: 0.6, Erdbebenzone.Z1B: 0.8, Erdbebenzone.Z2: 1.0,
          Erdbebenzone.Z3A: 1.3, Erdbebenzone.Z3B: 1.6}

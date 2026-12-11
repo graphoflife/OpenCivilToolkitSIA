@@ -16,7 +16,7 @@
  */
 
 import { ARTEN } from './arten.js';
-import { eintragVon, katalog, neueKennung, zustand } from './zustand.js';
+import { eintragVon, katalog, neueKennung, stellung, zustand } from './zustand.js';
 
 /** Die Art eines Systems -- 'balkensystem' oder 'balkensystem3d': die der Liste, in der es steht. */
 export function systemart(kennung) {
@@ -43,17 +43,17 @@ export function systemliste(art) {
 
 /** Die Art einer Last auf einem Stab nach dem Katalog: wie sie heisst, ob verteilt, ob eine Kraft, ihre Einheit. */
 export function lastart(art, wert) {
-  return systemkatalog(art, 'lastarten').find((x) => x.wert === wert) || { beschriftung: wert, einheit: '' };
+  return stellung(systemkatalog(art, 'lastarten'), wert);
 }
 
 /** Die Art einer Last an einem Knoten -- Kraft oder Moment -- mit denselben Angaben. */
 export function knotenlastart(art, wert) {
-  return systemkatalog(art, 'knotenlastarten').find((x) => x.wert === wert) || { beschriftung: wert, einheit: '' };
+  return stellung(systemkatalog(art, 'knotenlastarten'), wert);
 }
 
 /** Eine Richtung einer Last nach dem Katalog -- mit Vektor im System oder der Achse des Stabs. */
 export function lastrichtung(art, wert) {
-  return systemkatalog(art, 'richtungen').find((x) => x.wert === wert) || null;
+  return stellung(systemkatalog(art, 'richtungen'), wert);
 }
 
 /** Wie ein Lager hält, je Richtung: «x fest · z fest · φ frei». */

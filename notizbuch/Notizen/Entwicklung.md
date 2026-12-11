@@ -723,6 +723,21 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     `M_{Rd,x} = 87.8\,\mathrm{kNm}`. Kennt es einen Befehl nicht, bleibt
     die Formel, wie sie ist; im Prüfprojekt kennt es alle 2045.
   - Die Tests lesen die Karten über `tests/karten.py`.
+- **4.2 Die Stellungen eines Schalters an einer Stelle** (2026-12-11).
+  - Wie die Seite die Stellungen eines Schalters bekommt – Wert, Wort und
+    Erklärung als Titel –, schreibt `stellungen()` in `core/wahl.py`, für
+    jede Wahl gleich. Bis dahin baute jede Stelle die Liste selbst, gut
+    vierzigmal, und Böschung, Mauerwerk und Durchstanzen hatten je eine
+    eigene Funktion dafür.
+  - Jede Wahl hat ein Wort und eine Erklärung: ohne eigenes ist das Wort
+    ihr Text («Z2»), die Erklärung leer. Die Wörter für Verfahren und
+    Aufteilung einer Decke und die Linienarten stehen jetzt an ihrer Wahl
+    statt in `api.py`, der Titel einer Erdbebenzone an der Zone.
+  - Die Seite sucht eine Stellung mit `stellung()`, ihr Wort mit
+    `stellungWort()` (`zustand.js`). Kennt der Kern eine Stellung nicht,
+    ist das ein Fehler. Bis dahin zeigte an gut dreissig Stellen eine App
+    dann den Wert selbst («gelenkig»), eine andere nichts, und keine brach.
+  - Der Katalog bleibt Zeichen für Zeichen gleich.
 
 ---
 

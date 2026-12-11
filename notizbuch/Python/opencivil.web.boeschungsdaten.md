@@ -1,5 +1,5 @@
 ---
-erzeugt: 3fdb6fa62c53
+erzeugt: 9cff184de95c
 art: modul
 tags: [modul]
 ---
@@ -203,6 +203,7 @@ einer Böschung und ob Wasser im Hang strömt.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.wahl]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.boeschung]]

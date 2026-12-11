@@ -53,7 +53,7 @@ import { wandBild, wandLegende } from './mw_bild.js';
 import { QUERLASTEN } from './mw_querlasten.js';
 import { zeichenbereich } from './mw_zeichnung.js';
 import {
-  eintragAendern, eintragVon, katalog, zustand,
+  eintragAendern, eintragVon, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 const HILFE = {
@@ -116,7 +116,7 @@ const HILFE_RAENDER = hilfeMit([
 ], ['halterung', 'seitenrand']);
 
 /** Das Wort einer Stellung, wie der Kern es nennt: «Verbandmauerwerk». */
-const wortVon = (liste, wert) => stellungen(liste).find((s) => s.wert === wert)?.beschriftung ?? wert;
+const wortVon = (liste, wert) => stellungWort(stellungen(liste), wert);
 
 /** Das Material der Wand, wie es im Projekt steht -- oder undefined. */
 const materialVon = (w) => zustand.projekt.materialien.find((m) => m.kennung === w.material && m.art === 'mauerwerk');

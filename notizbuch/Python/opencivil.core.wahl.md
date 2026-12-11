@@ -1,5 +1,5 @@
 ---
-erzeugt: a342b0a69618
+erzeugt: 98dec22ed7c3
 art: modul
 tags: [modul]
 ---
@@ -18,6 +18,9 @@ Text, den es nicht gibt, meldet sich mit den möglichen Werten.
 Bis 2026-10-17 trug jede Wahl ihr eigenes `__str__` oder keines: acht von
 zwölf schrieben sich in einer Meldung als «Rechenart.BLOCK».
 
+Wie die Oberfläche die Stellungen ihres Schalters bekommt, sagt
+[[opencivil.core.wahl#stellungen|stellungen]], für jede Wahl gleich.
+
 ## Inhalt
 
 ### Wahl
@@ -27,6 +30,40 @@ class Wahl(StrEnum)
 ```
 
 Eine Wahl: das Mitglied ist sein Text.
+
+#### Wahl.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+Das Wort auf dem Knopf; ohne eigenes der Text selbst, etwa die Zone «Z2».
+
+#### Wahl.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
+Was die Stellung heisst, im Titel ihres Knopfs; ohne eigene keine.
+
+### stellungen
+
+```python
+def stellungen(wahlen: Iterable[Wahl], **mehr: Callable[[Any], Any]) -> List[Dict[str, Any]]
+```
+
+Die Stellungen eines Schalters, wie die Oberfläche sie bekommt –
+`wahlen` eine Wahl oder einige ihrer Stellungen: je der Text, das Wort
+auf dem Knopf und, wo es eine gibt, die Erklärung als Titel. Dazu je
+Schlüssel in `mehr`, was die Funktion zur Stellung sagt, etwa
+`kurz=lambda w: w.kurz`; ein Schlüssel in `mehr` ersetzt einen der
+drei.
+
+Bis 2026-12-11 baute jede Stelle diese Liste selbst, gut vierzigmal, und
+an drei Orten stand dafür eine eigene Funktion.
 
 
 ## Gebraucht von
@@ -73,3 +110,9 @@ Eine Wahl: das Mitglied ist sein Text.
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]
+- [[opencivil.web.api]]
+- [[opencivil.web.boeschungsdaten]]
+- [[opencivil.web.durchstanzdaten]]
+- [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.mauerwerkdaten]]
+- [[opencivil.web.systemkatalog]]

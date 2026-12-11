@@ -41,6 +41,7 @@ from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis, Suchergebn
 from opencivil.core.einheiten import knapp
 from opencivil.core.nachweis import NachweisUrteil
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.wahl import stellungen
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Aufbau
 from opencivil.projekt.boeschung import VORSILBEN
@@ -268,9 +269,6 @@ def katalog() -> Dict[str, Any]:
     Bauwerksklasse wählt man wie im Erdbeben eines Gebäudes --, die Arten
     einer Böschung und ob Wasser im Hang strömt.
     """
-    def stellungen(wahl) -> List[Dict[str, str]]:
-        return [{"wert": v.value, "beschriftung": v.beschriftung, "titel": v.erklaerung} for v in wahl]
-
     return {"vorsilben": dict(VORSILBEN),
             "boden": {v.value: list(WERTE[v]) for v in Verhalten},
             "verfahren": stellungen(KREISVERFAHREN), "lastarten": stellungen(Lastart),

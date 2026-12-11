@@ -9,10 +9,10 @@
  */
 
 import { wahlBlock, wahlSchalter } from './bausteine.js';
-import { katalog } from './zustand.js';
+import { katalog, stellungWort } from './zustand.js';
 
 /** Das Wort einer Stellung, wie der Katalog sie nennt: «Z2». */
-const wort = (liste, wert) => katalog('erdbeben', liste).find((w) => w.wert === wert)?.beschriftung || '';
+const wort = (liste, wert) => stellungWort(katalog('erdbeben', liste), wert);
 
 /**
  * Die drei Schalter des Standorts. `aendern` nimmt, was den Eintrag ändert;

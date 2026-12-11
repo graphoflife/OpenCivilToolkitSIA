@@ -10,11 +10,15 @@ Text, den es nicht gibt, meldet sich mit den möglichen Werten.
 
 Bis 2026-10-17 trug jede Wahl ihr eigenes ``__str__`` oder keines: acht von
 zwölf schrieben sich in einer Meldung als «Rechenart.BLOCK».
+
+Wie die Oberfläche die Stellungen ihres Schalters bekommt, sagt
+:func:`stellungen`, für jede Wahl gleich.
 """
 
 from __future__ import annotations
 
 from enum import StrEnum
+from typing import Any, Callable, Dict, Iterable, List
 
 
 class Wahl(StrEnum):
@@ -24,3 +28,31 @@ class Wahl(StrEnum):
     def _missing_(cls, wert: object) -> "Wahl":
         raise ValueError(f"{wert!r} gibt es als {cls.__name__} nicht. Möglich sind: "
                          f"{', '.join(m.value for m in cls)}.")
+
+    @property
+    def beschriftung(self) -> str:
+        """Das Wort auf dem Knopf; ohne eigenes der Text selbst, etwa die Zone «Z2»."""
+        return self.value
+
+    @property
+    def erklaerung(self) -> str:
+        """Was die Stellung heisst, im Titel ihres Knopfs; ohne eigene keine."""
+        return ""
+
+
+def stellungen(wahlen: Iterable[Wahl], **mehr: Callable[[Any], Any]) -> List[Dict[str, Any]]:
+    """
+    Die Stellungen eines Schalters, wie die Oberfläche sie bekommt --
+    ``wahlen`` eine Wahl oder einige ihrer Stellungen: je der Text, das Wort
+    auf dem Knopf und, wo es eine gibt, die Erklärung als Titel. Dazu je
+    Schlüssel in ``mehr``, was die Funktion zur Stellung sagt, etwa
+    ``kurz=lambda w: w.kurz``; ein Schlüssel in ``mehr`` ersetzt einen der
+    drei.
+
+    Bis 2026-12-11 baute jede Stelle diese Liste selbst, gut vierzigmal, und
+    an drei Orten stand dafür eine eigene Funktion.
+    """
+    return [{"wert": w.value, "beschriftung": w.beschriftung,
+             **({"titel": w.erklaerung} if w.erklaerung else {}),
+             **{schluessel: angabe(w) for schluessel, angabe in mehr.items()}}
+            for w in wahlen]

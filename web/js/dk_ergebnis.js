@@ -52,7 +52,7 @@ import { schnittbild } from './dk_schnitt.js';
 import { el, leerzustand, svgEl, wegDurch } from './dom.js';
 import { antwortZu } from './fallantwort.js';
 import { fallname, ohneFall } from './lastfaelle.js';
-import { katalog, zustand } from './zustand.js';
+import { katalog, stellung, stellungWort, zustand } from './zustand.js';
 
 /** Stellen der angeschriebenen Werte. */
 const STELLEN = 1;
@@ -176,8 +176,7 @@ function farblegende(s, einheit) {
 }
 
 /** Wie eine Grösse im Bild heisst: «m_x». */
-const zeichenVon = (groesse) => katalog('decke', 'diagrammgroessen').find((g) => g.wert === groesse)?.beschriftung
-  || groesse;
+const zeichenVon = (groesse) => stellungWort(katalog('decke', 'diagrammgroessen'), groesse);
 
 function feldInhalt(decke, daten, ergebnis, groesse) {
   // Eine alte Antwort aus dem anderen Verfahren hat die Grösse vielleicht nicht -- die neue kommt.
@@ -349,9 +348,9 @@ function lagerInhalt(decke, daten, ergebnis) {
  * zeigen. Jeder Inhalt gibt die Teile der Karte und ihr Bild (`karte`).
  */
 function ergebnisKarte(kennung, decke, daten, zeile) {
-  const groesse = katalog('decke', 'diagrammgroessen').find((g) => g.wert === zeile.groesse);
+  const groesse = stellung(katalog('decke', 'diagrammgroessen'), zeile.groesse);
   const ort = laengsOrt(decke, zeile);
-  const titel = `${groesse?.titel || zeile.groesse}${ort?.art ? ort.art.titel(zeile.schnitt) : ''}`;
+  const titel = `${groesse.titel}${ort?.art ? ort.art.titel(zeile.schnitt) : ''}`;
   const fall = fallname(decke, zeile.fall);
   if (fall === null) {
     return karte(titel, [leerzustand(ohneFall(zeile),

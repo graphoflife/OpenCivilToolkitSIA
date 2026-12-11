@@ -16,8 +16,9 @@ Darstellung ihrer Ergebnisse (:mod:`opencivil.web.balkendaten`). Bis
 from __future__ import annotations
 
 import dataclasses
-from typing import Any, Dict
+from typing import Any, Callable, Dict
 
+from opencivil.core.wahl import stellungen
 from opencivil.projekt.balkensystem import EINHEIT_DER_LAST, HALT
 from opencivil.projekt.felder import wahl_von
 from opencivil.projekt.feldkatalog import katalogname
@@ -69,13 +70,14 @@ def _hat_feld(cls: type, feld: str) -> bool:
     return any(f.name == feld for f in dataclasses.fields(cls))
 
 
-def _lastart(art: Lastart) -> Dict[str, Any]:
+def _lastangaben(lastart: Callable[[Any], Lastart]) -> Dict[str, Callable[[Any], Any]]:
     """
-    Eine Art einer Last auf einem Stab: wie sie heisst, ob sie verteilt liegt,
-    ob sie eine Kraft ist, ihre Einheit.
+    Was eine Art einer Last mehr sagt als ihr Wort, je für :func:`stellungen`:
+    ob sie verteilt liegt, ob sie eine Kraft ist, ihre Einheit -- die der Last
+    auf einem Stab, die ``lastart`` zu ihr nennt.
     """
-    return {"wert": art.value, "beschriftung": art.beschriftung, "verteilt": art.verteilt,
-            "kraft": art.kraft, "einheit": EINHEIT_DER_LAST[art].beschriftung}
+    return {"verteilt": lambda a: lastart(a).verteilt, "kraft": lambda a: lastart(a).kraft,
+            "einheit": lambda a: EINHEIT_DER_LAST[lastart(a)].beschriftung}
 
 
 def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str, Any]:
@@ -102,17 +104,14 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
         ],
         # Um welche Achse sich ein Profil biegt -- nur in der Ebene; im Raum
         # dreht der Winkel β der Linie den Querschnitt.
-        "profilachsen": ([{"wert": a.value, "beschriftung": a.kurz, "titel": a.beschriftung}
-                          for a in wahl_von(eintrag.QUERSCHNITT, "achse")]
+        "profilachsen": (stellungen(wahl_von(eintrag.QUERSCHNITT, "achse"),
+                                    beschriftung=lambda a: a.kurz, titel=lambda a: a.beschriftung)
                          if _hat_feld(eintrag.QUERSCHNITT, "achse") else []),
         # Woher die Kennwerte eines Stabs kommen. Der kurze Name steht im
         # Schalter, der lange in seinem Titel; ob die Art ein Material
         # mitbringt, sagt, ob eine Linie es «gemäss Querschnitt» nehmen kann.
-        "querschnittsarten": [
-            {"wert": a.value, "beschriftung": a.beschriftung, "kurz": a.kurz,
-             "bringt_material": a.aus_bauteil}
-            for a in querschnittsarten
-        ],
+        "querschnittsarten": stellungen(querschnittsarten, kurz=lambda a: a.kurz,
+                                        bringt_material=lambda a: a.aus_bauteil),
         # Die Kennwerte eines Querschnitts von Hand, wie die Rechnung sie nimmt.
         "kennwerte": [{"kurz": k.kurzname, "beschriftung": k.beschreibung,
                        "angabe": k.bereich.angabe()} for k in rechnung.KENNWERTE],
@@ -141,17 +140,16 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
                               "titel": _DIAGRAMME[wert][1], "feld": _DIAGRAMME[wert][2],
                               "achse": _DIAGRAMME[wert][3]}
                              for wert in wahl_von(eintrag.DIAGRAMM, "groesse")],
-        "lastarten": [_lastart(a) for a in wahl_von(eintrag.STABLAST, "art")],
+        "lastarten": stellungen(wahl_von(eintrag.STABLAST, "art"), **_lastangaben(lambda a: a)),
         # An einem Knoten wie dieselbe Last auf einem Stab, mit eigenem Namen.
-        "knotenlastarten": [{**_lastart(a.auf_stab), "wert": a.value, "beschriftung": a.beschriftung,
-                             "auf_stab": a.auf_stab.value}
-                            for a in wahl_von(eintrag.KNOTENLAST, "art")],
+        "knotenlastarten": stellungen(wahl_von(eintrag.KNOTENLAST, "art"),
+                                      **_lastangaben(lambda a: a.auf_stab),
+                                      auf_stab=lambda a: a.auf_stab.value),
         # Je Richtung einer Last: im System mit ihrem Vektor, sonst die
         # Achse des Stabs, in der sie liegt.
-        "richtungen": [{"wert": r.value, "beschriftung": r.beschriftung,
-                        "im_system": r.im_system, "stabachse": r.stabachse,
-                        "vektor": list(r.systemvektor) if r.im_system else None}
-                       for r in wahl_von(eintrag.STABLAST, "richtung")],
+        "richtungen": stellungen(wahl_von(eintrag.STABLAST, "richtung"),
+                                 im_system=lambda r: r.im_system, stabachse=lambda r: r.stabachse,
+                                 vektor=lambda r: list(r.systemvektor) if r.im_system else None),
         "knotenrichtungen": [r.value for r in wahl_von(eintrag.KNOTENLAST, "richtung")],
         "halt": list(HALT),
         "lagerfelder": [{"feld": f, "zeichen": _zeichen(f)} for f in eintrag.LAGERFELDER],

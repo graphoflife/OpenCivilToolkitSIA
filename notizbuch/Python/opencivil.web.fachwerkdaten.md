@@ -1,5 +1,5 @@
 ---
-erzeugt: 6d9e0a2e0e90
+erzeugt: f420c12bab80
 art: modul
 tags: [modul]
 ---
@@ -167,6 +167,7 @@ Structure heisst.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.wahl]]
 - [[opencivil.fachwerkmodell.form]]
 - [[opencivil.fachwerkmodell.grundstruktur]]
 - [[opencivil.fachwerkmodell.modell]]

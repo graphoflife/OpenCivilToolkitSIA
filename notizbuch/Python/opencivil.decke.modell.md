@@ -1,5 +1,5 @@
 ---
-erzeugt: 3cbd8112fd1b
+erzeugt: a33ed146fb82
 art: modul
 tags: [modul]
 ---
@@ -43,6 +43,20 @@ Wie die Decke gerechnet wird.
 - `STREIFEN = 'streifen'` – Nach der Streifenmethode, für die Tragsicherheit – [[opencivil.decke.rechnung|rechnung]].
 - `FEM = 'fem'` – Linear elastisch mit finiten Elementen – [[opencivil.decke.fem|fem]].
 
+#### Verfahren.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Verfahren.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
+
 ### Aufteilung
 
 ```python
@@ -53,6 +67,20 @@ Wie die Last ausserhalb der gezeichneten Zonen auf die beiden Richtungen geht.
 
 - `AUTOMATISCH = 'automatisch'` – Nach dem Muster der randnahen Lastabtragung – siehe [[opencivil.decke.aufteilung|aufteilung]].
 - `FEST = 'fest'` – Überall derselbe Anteil in Richtung 1.
+
+#### Aufteilung.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Aufteilung.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
 
 ### Platte
 

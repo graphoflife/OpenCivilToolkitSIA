@@ -39,7 +39,7 @@ import {
   gruppenkapitel, kapitelFenster, kapitelPanel, zeilenstand,
 } from './kapitel.js';
 import {
-  ausVorlage, eintragAendern, feldangabe, katalog,
+  ausVorlage, eintragAendern, feldangabe, katalog, stellung, stellungWort,
 } from './zustand.js';
 
 const HILFE = {
@@ -125,17 +125,17 @@ function schalter(gewaehlt, liste, setzen, titel = '', bild = null) {
 
 /** Ob R_a,k aus einem Versuch kommt: dann gehen die Schichten nicht in ihn ein. */
 function ausVersuch(t) {
-  return katalog('pfahl', 'grundlagen').find((g) => g.wert === t.grundlage)?.versuch;
+  return stellung(katalog('pfahl', 'grundlagen'), t.grundlage).versuch;
 }
 
 /** Das Wort einer Stellung, wie der Katalog es nennt: «gerechnet», «frei drehbar». */
 function wortVon(liste, wert) {
-  return katalog('pfahl', liste).find((w) => w.wert === wert)?.beschriftung || '';
+  return stellungWort(katalog('pfahl', liste), wert);
 }
 
 /** Was eine Stellung bewirkt, wie der Katalog es sagt -- grau unter ihrem Schalter. */
 function erklaerungVon(liste, wert) {
-  const titel = katalog('pfahl', liste).find((w) => w.wert === wert)?.titel;
+  const { titel } = stellung(katalog('pfahl', liste), wert);
   return titel ? el('p.hinweis', { text: titel }) : null;
 }
 

@@ -36,6 +36,7 @@ from opencivil.core.einheiten import EINHEITSLOS, KN, MM, Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import OHNE_EINWIRKUNG, NachweisUrteil, Stand, massgebend
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.wahl import stellungen
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import weg
 from opencivil.durchstanzen.bereiche import Plattenbereich, Seite
@@ -71,9 +72,6 @@ def wahlen() -> Dict[str, Any]:
     Felder jede Näherungsstufe an ihr liest. Dazu, was der Nachweis an jeder
     Stelle liest (``fest``).
     """
-    def stellungen(wahl) -> list:
-        return [{"wert": w.value, "beschriftung": w.beschriftung} for w in wahl]
-
     def lage(l: Lage) -> Dict[str, Any]:
         arten = {form: l.flaeche(form) for form in Stuetzenform}
         # Titel, Form und Stufen hängen an der Lage, nicht an der Form.
@@ -87,17 +85,14 @@ def wahlen() -> Dict[str, Any]:
         }
 
     return {
-        "plattenarten": [{**s, "umgeschaltet": w.umgeschaltet}
-                         for w, s in zip(Plattenart, stellungen(Plattenart))],
+        "plattenarten": stellungen(Plattenart, umgeschaltet=lambda w: w.umgeschaltet),
         "fest": [*VOR_DEN_MASSEN, *NACH_DEN_MASSEN],
         "lagen": [lage(l) for l in Lage],
         "formen": stellungen(Stuetzenform),
         "stufen": stellungen(Naeherungsstufe),
         "systeme": stellungen(Durchstanzsystem),
-        "ke": [{"wert": k.value, "beschriftung": k.beschriftung, "eingaben": list(k.eingaben)}
-               for k in KeArt],
-        "seiten": [{"wert": s.value, "beschriftung": s.beschriftung,
-                    "titel": f"{s.titel} ({s.figur})"} for s in Seite],
+        "ke": stellungen(KeArt, eingaben=lambda k: list(k.eingaben)),
+        "seiten": stellungen(Seite, titel=lambda s: f"{s.titel} ({s.figur})"),
         "vorsilben": VORSILBEN,
     }
 

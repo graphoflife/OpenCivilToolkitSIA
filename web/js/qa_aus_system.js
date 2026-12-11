@@ -15,7 +15,7 @@ import {
   bauteilliste, hakenSchalter, tabelle, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { el } from './dom.js';
-import { eintragAendern, istSandbox, katalog, zustand } from './zustand.js';
+import { eintragAendern, istSandbox, katalog, stellung, zustand } from './zustand.js';
 
 /** Die Systeme des Projekts zur Wahl, erst die ebenen, dann die räumlichen. */
 function systeme() {
@@ -44,7 +44,7 @@ function stabwahl(analyse) {
       werte, gewaehlt: wahl, titel: 'Welche Stäbe des Systems ihre Stellen geben',
       setzen: (v) => setzen(analyse, (x) => { x.stabwahl = v; }),
     })),
-    el('p.qa-erlaeuterung', { text: werte.find((w) => w.wert === wahl)?.titel || '' }),
+    el('p.qa-erlaeuterung', { text: stellung(werte, wahl).titel }),
   ];
 }
 

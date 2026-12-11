@@ -37,7 +37,7 @@ import { zahlText } from './cad_ansicht.js';
 import { zahlfeldMitVar } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
-import { eintragVon, feldangabe, katalog } from './zustand.js';
+import { eintragVon, feldangabe, katalog, stellung } from './zustand.js';
 
 /** Die Art der Elemente, für das allgemeine Fenster -- ein Punkt wie ein Stab. */
 export const SPANNGLIED = { liste: 'spannglieder', klasse: 'spannglied', form: 'punkt', vorsilbe: 'P', rang: 1 };
@@ -72,8 +72,8 @@ function artenVon(stahl) {
  */
 export function gliedText(e) {
   if (e.flaechenangabe === 'flaeche') {
-    const art = katalog('querschnittsanalyse', 'spannglied').arten.find((a) => a.wert === e.art);
-    return `${art ? `${art.mehrzahl} ` : ''}A_p ${zahlText(e.flaeche)} mm²`;
+    const art = stellung(katalog('querschnittsanalyse', 'spannglied', 'arten'), e.art);
+    return `${art.mehrzahl} A_p ${zahlText(e.flaeche)} mm²`;
   }
   const erz = erzeugnisVon(e);
   return `${e.anzahl} × ${erz ? `${erz.beschriftung} ` : ''}⌀${zahlText(e.durchmesser)}`;

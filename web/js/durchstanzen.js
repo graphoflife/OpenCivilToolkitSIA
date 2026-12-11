@@ -35,7 +35,7 @@ import {
 import { el } from './dom.js';
 import { zeichenbereich } from './ds_zeichnung.js';
 import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';
-import { eintragAendern, katalog } from './zustand.js';
+import { eintragAendern, katalog, stellung, stellungWort } from './zustand.js';
 
 const HILFE = {
   platte: {
@@ -102,7 +102,7 @@ const EXZENTRIZITAET = 'Exzentrizität der Auflagerkraft';
 
 /** Die Lage der Stelle, wie der Katalog sie beschreibt. */
 function lageVon(d) {
-  return katalog('durchstanzen', 'lagen').find((l) => l.wert === d.lage);
+  return stellung(katalog('durchstanzen', 'lagen'), d.lage);
 }
 
 /**
@@ -120,7 +120,7 @@ export function stellenmass(d) {
  */
 function gelesen(d) {
   const lage = lageVon(d);
-  const ke = katalog('durchstanzen', 'ke').find((k) => k.wert === d.ke);
+  const ke = stellung(katalog('durchstanzen', 'ke'), d.ke);
   return new Set([...katalog('durchstanzen', 'fest'), ...lage.masse[d.form],
     ...lage.stufen[d.stufe], ...ke.eingaben]);
 }
@@ -166,7 +166,7 @@ function kopfPanel(d) {
       feld('Platte', schalter(d, 'plattenart', 'plattenarten',
         'Decke: Zug oben – Bodenplatte: Zug unten, gegen die Bodenpressung'), ''),
       umgeschaltet === d.kennung ? el('p.hinweis', {
-        text: katalog('durchstanzen', 'plattenarten').find((w) => w.wert === d.plattenart).umgeschaltet,
+        text: stellung(katalog('durchstanzen', 'plattenarten'), d.plattenart).umgeschaltet,
       }) : null,
       beschreibung(d, aenderer(d)),
     ]),
@@ -186,7 +186,7 @@ function grundrissPanel(d) {
 
 /** Das Wort einer Stellung, wie der Katalog es nennt: «Näherungsstufe 2». */
 function wortVon(liste, wert) {
-  return katalog('durchstanzen', liste).find((w) => w.wert === wert)?.beschriftung || '';
+  return stellungWort(katalog('durchstanzen', liste), wert);
 }
 
 /**

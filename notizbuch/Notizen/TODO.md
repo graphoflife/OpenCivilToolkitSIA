@@ -123,7 +123,11 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 - [x] 4.1 Eine Zusammenfassung (`karten()`) (2026-12-11)
 - [ ] 4.2 `api.py` teilen; `stellungen` einmal
-  - Dabei: eine Stellung mit Bild trägt ihr `zeichen` aus dem Kern. Dann
+  - [x] `stellungen` einmal; die Seite wirft bei einer unbekannten Stellung
+        (2026-12-11)
+  - [ ] `VORGABEN` an der Eintragsklasse, `klassen()` ins Projekt
+  - [ ] `api.py` in `katalog.py` und `loesungsdaten.py`
+  - [ ] Dabei: eine Stellung mit Bild trägt ihr `zeichen` aus dem Kern. Dann
     prüft der Test der Sinnbilder jedes `zeichen` des Katalogs, und die
     Liste `familien` in `tests/test_bauteilarten.py` und `mitBild` fallen
     weg. Aus den Aufrufen von `mitBild` lassen sie sich nicht ableiten:

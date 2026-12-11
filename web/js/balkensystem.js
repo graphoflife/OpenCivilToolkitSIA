@@ -44,8 +44,8 @@ import { rechenwahlZeile } from './nachweise.js';
 import { plattenmaterialien } from './plattenkapitel.js';
 import { werkstoffeVon } from './qa_zeichnung.js';
 import {
-  ausVorlage, eintragAendern, eintragVon, feldangabe, istSandbox, katalog, kennwertId,
-  naechsterName, neueKennung, zustand,
+  ausVorlage, eintragAendern, eintragVon, feldangabe, istSandbox, katalog, kennwertId, naechsterName, neueKennung,
+  stellung, zustand,
 } from './zustand.js';
 
 // ===========================================================================
@@ -97,7 +97,7 @@ function uebersicht(a) {
   // Die Richtung einer Kraft -- im Raum auch die Achse eines Moments; in
   // der Ebene dreht jedes Moment um dieselbe.
   const richtung = (last, kraft) => (kraft || a.bs.raum
-    ? ` · ${lastrichtung(art, last.richtung)?.beschriftung || last.richtung}` : '');
+    ? ` · ${lastrichtung(art, last.richtung).beschriftung}` : '');
   const lasten = [
     ...z.linien.flatMap((l) => l.lasten.map((last) => {
       const la = lastart(art, last.art);
@@ -333,7 +333,7 @@ function vorgabenDer(art, schluessel) {
 }
 
 /** Der kurze Name der Art eines Querschnitts -- wie in ihrem Schalter, aus dem Katalog. */
-const artKurz = (art, q) => systemkatalog(art, 'querschnittsarten').find((x) => x.wert === q.art)?.kurz || q.art;
+const artKurz = (art, q) => stellung(systemkatalog(art, 'querschnittsarten'), q.art).kurz;
 
 /**
  * Woher ein Querschnitt kommt, in Worten -- mit den Massen einer Vorlage;

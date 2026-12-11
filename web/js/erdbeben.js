@@ -38,7 +38,7 @@ import {
   gruppenkapitel, kapitelFenster, kapitelPanel, standOhne, zeilenstand,
 } from './kapitel.js';
 import {
-  ausVorlage, eintragAendern, feldangabe, istSandbox, katalog, zustand,
+  ausVorlage, eintragAendern, feldangabe, istSandbox, katalog, stellungWort, zustand,
 } from './zustand.js';
 
 const HILFE = {
@@ -115,7 +115,7 @@ function kopfPanel(h) {
 
 /** Das Wort einer Stellung, wie der Katalog es nennt: «Z2», «aus dem Kern». */
 function wortVon(liste, wert) {
-  return katalog('erdbeben', liste).find((w) => w.wert === wert)?.beschriftung || '';
+  return stellungWort(katalog('erdbeben', liste), wert);
 }
 
 /** Zone, Baugrund und Bauwerksklasse: je ein Schalter (standort.js). */

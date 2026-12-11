@@ -445,6 +445,27 @@ export function katalog(...pfad) {
 }
 
 /**
+ * Die Stellung `wert` eines Schalters aus seinen Stellungen im Katalog --
+ * je `{wert, beschriftung, titel?, …}`, wie der Kern sie schreibt
+ * (`stellungen` in opencivil/core/wahl.py). Eine Stellung, die der Kern
+ * nicht kennt, ist ein Fehler, kein leeres Wort: bis 2026-12-11 zeigte eine
+ * App dann den Wert selbst, eine andere nichts, und keine brach.
+ */
+export function stellung(stellungen, wert) {
+  const gefunden = stellungen.find((s) => s.wert === wert);
+  if (!gefunden) {
+    throw new Error(`Die Stellung «${wert}» gibt es nicht – möglich sind ${
+      stellungen.map((s) => `«${s.wert}»`).join(', ')}.`);
+  }
+  return gefunden;
+}
+
+/** Das Wort einer Stellung auf ihrem Knopf (`stellung`): «Verbandmauerwerk». */
+export function stellungWort(stellungen, wert) {
+  return stellung(stellungen, wert).beschriftung;
+}
+
+/**
  * Was der Kern über ein Feld weiss (`katalog.felder`): Einheit, Grenzen, ob
  * ganz. Ein Feld ohne Angabe -- ein Text, eine Kennung -- gibt `{}`. Für
  * `zahlfeld({angabe})`.

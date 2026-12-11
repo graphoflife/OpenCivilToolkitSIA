@@ -45,6 +45,7 @@ import {
 } from './cad_ansicht.js';
 import { mitTitel, umrissVon } from './cad_app.js';
 import { el, svgEl } from './dom.js';
+import { stellungWort } from './zustand.js';
 
 /** So weit stehen Schraffur und Gelenke von der Wand ab, in px. */
 const RAND = { gelenk: 2.6, abstand: 6, schraffur: 5, teilung: 7, gelenke: 24 };
@@ -113,9 +114,6 @@ function kante(p, q, n, gelenkig) {
   return g;
 }
 
-/** Wie die Ränder heissen, in Worten des Kerns -- für den Titel beim Darüberfahren. */
-const wortVon = (stellungen, wert) => stellungen?.find((s) => s.wert === wert)?.beschriftung ?? wert;
-
 /**
  * Die Ränder um den Rahmen `r` (px): Kopf und Fuss gehalten, gelenkig oder
  * eingespannt, links und rechts nur, wenn sie gehalten sind.
@@ -124,12 +122,12 @@ function raender(r, wand, stellungen) {
   const g = svgEl('g', { class: 'mw-raender' });
   const halt = (name, p, q, n, gelenkig) => g.append(mitTitel(kante(p, q, n, gelenkig), [name]));
   for (const [seite, y, n] of [['kopf', r.o, [0, -1]], ['fuss', r.u, [0, 1]]]) {
-    halt(`${seite === 'kopf' ? 'Kopf' : 'Fuss'} ${wortVon(stellungen.halterung, wand[seite])}`,
+    halt(`${seite === 'kopf' ? 'Kopf' : 'Fuss'} ${stellungWort(stellungen.halterung, wand[seite])}`,
       [r.l, y], [r.r, y], n, wand[seite] !== 'eingespannt');
   }
   for (const [seite, x, n] of [['links', r.l, [-1, 0]], ['rechts', r.r, [1, 0]]]) {
     if (wand[seite] === 'gehalten') {
-      halt(`${seite === 'links' ? 'Links' : 'Rechts'} ${wortVon(stellungen.seitenrand, 'gehalten')}`,
+      halt(`${seite === 'links' ? 'Links' : 'Rechts'} ${stellungWort(stellungen.seitenrand, 'gehalten')}`,
         [x, r.o], [x, r.u], n, true);
     }
   }
@@ -282,7 +280,7 @@ function urteilsbild(v, { pfeiler, stuerze, urteile, oeffnungen, lagen }) {
  * unter der Wand die Masse der Pfeiler stehen.
  */
 export function wand(v, modell, {
-  fehler = () => false, texte = () => [], stuerze = [], pfeiler = [], urteile = {}, alt = false, stellungen = {},
+  fehler = () => false, texte = () => [], stuerze = [], pfeiler = [], urteile = {}, alt = false, stellungen,
   lastfall = null, ersatzkraefte = {}, masse = false,
 } = {}) {
   const g = svgEl('g', { class: 'mw-modell' });
@@ -317,7 +315,7 @@ export function wand(v, modell, {
     const o = (modell.oeffnungen || []).find((x) => x.kennung === s.oeffnung);
     const ecken = [[s.x0, s.y0], [s.x1, s.y0], [s.x1, s.y1], [s.x0, s.y1]];
     stuerzeGruppe.append(mitTitel(svgEl('path', { d: pfad(v, ecken), class: `mw-sturz ist-${s.sturz}` }), [
-      `Sturz über ${s.oeffnung}: ${wortVon(stellungen.sturz, s.sturz)}`
+      `Sturz über ${s.oeffnung}: ${stellungWort(stellungen.sturz, s.sturz)}`
         + (o ? `, h_St = ${zahlText(o.h_St, 0)} mm, a = ${zahlText(o.a, 0)} mm` : ''),
     ]));
   }
@@ -371,7 +369,7 @@ export function wandLegende(stellungen) {
     return el('span.dk-legende-eintrag', {}, [svg, wort]);
   };
   const sturz = (art) => probe(svgEl('rect', { x: 1, y: 3, width: 24, height: 8, class: `mw-sturz ist-${art}` }),
-    `Sturz: ${wortVon(stellungen.sturz, art)}`);
+    `Sturz: ${stellungWort(stellungen.sturz, art)}`);
   const urteil = (zustand, wort) => probe(svgEl('rect', {
     x: 1, y: 2, width: 24, height: 10, class: `mw-urteil ist-${zustand}`,
   }), wort);
@@ -379,8 +377,8 @@ export function wandLegende(stellungen) {
     sturz('beton'), sturz('vorfabriziert'),
     urteil('erfuellt', 'erfüllt'), urteil('verfehlt', 'nicht erfüllt'),
     urteil('offen', 'nicht geführt oder ohne Einwirkung'),
-    probe(kante([1, 4], [25, 4], [0, 1], false), wortVon(stellungen.halterung, 'eingespannt')),
+    probe(kante([1, 4], [25, 4], [0, 1], false), stellungWort(stellungen.halterung, 'eingespannt')),
     probe(kante([1, 2], [25, 2], [0, 1], true),
-      `${wortVon(stellungen.halterung, 'gelenkig')} oder ${wortVon(stellungen.seitenrand, 'gehalten')}`),
+      `${stellungWort(stellungen.halterung, 'gelenkig')} oder ${stellungWort(stellungen.seitenrand, 'gehalten')}`),
   ]);
 }

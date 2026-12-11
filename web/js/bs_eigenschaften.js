@@ -32,7 +32,7 @@ import {
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { auswahl, el } from './dom.js';
 import { aktiverLastfall, lastfallWaehlen, lastfallZeile } from './lastfaelle.js';
-import { ausVorlage, feldangabe } from './zustand.js';
+import { ausVorlage, feldangabe, stellung } from './zustand.js';
 
 /** Was ein Lager je Richtung kann -- die Feder heisst an einer Linie Bettung. */
 const HALT = [
@@ -78,7 +78,7 @@ function richtungszeile(beschriftung, schalter) {
 
 /** Ob ein Querschnitt ein Material mitbringt -- eine Platte oder Analyse; das sagt der Katalog. */
 function bringtMaterial(art, q) {
-  return Boolean(systemkatalog(art, 'querschnittsarten').find((x) => x.wert === q?.art)?.bringt_material);
+  return Boolean(q) && stellung(systemkatalog(art, 'querschnittsarten'), q.art).bringt_material;
 }
 
 /**
@@ -179,7 +179,7 @@ function lastFelder(a, wert, setzen, ort) {
       wert: wert('stelle'), schritt: 5, angabe: feldangabe(a.bs.klassen.stablast, 'stelle'),
       titel: 'Wo die Last steht: in % der Linie ab ihrem Anfang', beiAenderung: setzen('stelle'),
     }), '%') : null,
-    art.verteilt && art.kraft && alle.find((x) => x.wert === wert('richtung'))?.im_system && aufLinie
+    art.verteilt && art.kraft && wert('richtung') !== VAR && stellung(alle, wert('richtung')).im_system && aufLinie
       ? schalterzeile('projiziert', jaNein(wert('projiziert'), setzen('projiziert'),
         text.projiziert), 'je m Projektion') : null,
   ];

@@ -1,5 +1,5 @@
 ---
-erzeugt: 877881bc7b02
+erzeugt: 8116aaf15b7e
 art: modul
 tags: [modul]
 ---
@@ -209,6 +209,7 @@ Eine Kraft der Legende: kN mit einer Stelle.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.bewehrung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: e45de60861f4
+erzeugt: f420e8c249c6
 art: modul
 tags: [modul]
 ---
@@ -54,6 +54,13 @@ def a_gd(self) -> float
 ```
 
 Der Bemessungswert der Bodenbeschleunigung in m/s² (16.2.1.2).
+
+#### Erdbebenzone.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
 
 ### Spektrumwerte
 

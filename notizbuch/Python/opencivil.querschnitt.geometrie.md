@@ -1,5 +1,5 @@
 ---
-erzeugt: 149235903d77
+erzeugt: 2eadaeaeef02
 art: modul
 tags: [modul]
 ---
@@ -359,6 +359,13 @@ Wie die Menge einer Stablinie angegeben ist.
 - `FLAECHE = 'flaeche'` – Eine Stahlflaeche, gleichmaessig ueber die Linie verteilt.
 - `ANZAHL = 'anzahl'` – So viele Staebe, gleich weit voneinander.
 - `TEILUNG = 'teilung'` – Ein Wunschabstand – gerundet auf den naechsten, der aufgeht.
+
+#### Linienart.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
 
 ### Stablinie
 
