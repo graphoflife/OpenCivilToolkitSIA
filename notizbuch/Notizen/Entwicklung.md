@@ -1111,6 +1111,39 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Im Browser geprüft: je ein Querschnitt aus «Decke über EG», aus
     «Unterzug» und einer ohne Platte, jeder mit E_eq an einem Stab;
     dazu die Tragsicherheit der Platte.
+- **5.8 Wie ein Bild seinen Inhalt einpasst, steht an einer Stelle**
+  (2026-12-11).
+  - Sechs Bilder rechneten selbst, wie gross ihr Inhalt wird und wo er
+    steht: das kleine Querschnittsbild des Balkensystems, die Skizze der
+    Querschnittsvorlagen, Querschnitt, Bruch- und Schubbild der Analyse,
+    das Bildchen der Profilreihen und die Balkendiagramme. Jedes hatte
+    ein eigenes Kleinstmass für einen Inhalt ohne Breite. Jetzt rechnet
+    das `einpassung` in `cad_ansicht.js`; das Zeichenfenster passt
+    darüber ein (`einpassen`). `umrissVon` zog aus `cad_app.js` dazu.
+  - Den Zettel beim Darüberfahren und die Beschriftung der Spitzenwerte
+    hatten die Balkendiagramme, der Schnitt der Decke und die Bilder der
+    Konsole je für sich. Jetzt stehen beide in `achsen.js`
+    (`zeigerEinrichten`, `anschreiben`), dazu `fest` für eine Zahl ohne
+    «-0.0» – auch für die Spannungsbilder.
+  - Eine Richtung auf die Länge 1 rechneten die Zeichen elfmal von Hand.
+    Jetzt tut es `einheit` in `cad_modell.js`, neben `abstand`.
+  - Was man sieht:
+    - Am rechten Rand bleibt der Zettel ganz im Bild und nahe am Punkt.
+      Vorher nahm er eine feste Breite an, 190 bzw. 150 Bildpunkte: ein
+      breiterer ragte hinaus, ein schmaler stand abseits. Beim letzten
+      Punkt der Kurve im ersten Beispiel der Konsole endete er gut 50
+      Bildpunkte links vom Punkt, jetzt steht er gleich darunter.
+    - Eine Masszahl, die auf null rundet, heisst «0.0», nicht «-0.0».
+  - Sieht ein Balkendiagramm alle Stäbe nur als Punkt, etwa eine Stütze
+    von oben, teilte es bisher durch fast null; jetzt nimmt es einen
+    gewöhnlichen Massstab.
+  - Im Browser geprüft, vorher gegen nachher, mit dem alten Code neben
+    dem neuen: 192 Fälle des Einpassens, alle Lagerzeichen, die Skizzen
+    der 7 Vorlagen, Querschnitt und Diagramme von 5 Analysen, die
+    Diagramme eines ebenen Systems und eines im Raum, Grundriss,
+    Streifen und Ergebnisbilder zweier Decken samt Träger, das Bild der
+    Konsole und die Zettel. Alles gleich, ausser dem Zettel am Rand und
+    höchstens 0.2 Bildpunkten in zwei Ansichten des Raums.
 
 ---
 

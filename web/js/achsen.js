@@ -38,13 +38,22 @@ const STRICH = 4;
 export const achsentitel = (g) => `${g.zeichen} [${g.einheit}]${g.vorzeichen ? `   (${g.vorzeichen})` : ''}`;
 
 /**
+ * Eine Zahl mit `stellen` Nachkommastellen, ohne «-0.0»: was gerundet null
+ * ist, steht ohne Vorzeichen. Bis 2026-12-11 dreimal geschrieben, in den
+ * Teilungen, den Balkendiagrammen und dem Spannungsbild.
+ */
+export function fest(wert, stellen) {
+  return (Math.abs(wert) < 0.5 * 10 ** -stellen ? 0 : Number(wert)).toFixed(stellen);
+}
+
+/**
  * «12.3 kNm», «30°» -- eine Zahl mit der Einheit, die der Kern ihr gibt:
  * einer Grösse (`Anzeigegroesse`) mit deren Stellen, oder eines Felds
  * (`feldangabe`) mit `stellen`.
  */
 export function masszahl(wert, angabe, stellen = angabe.stellen) {
   const { einheit = '', klebt = false } = angabe;
-  return `${Number(wert).toFixed(stellen)}${einheit && !klebt ? ' ' : ''}${einheit}`;
+  return `${fest(wert, stellen)}${einheit && !klebt ? ' ' : ''}${einheit}`;
 }
 
 /** Sucht einen runden Schrittabstand für die Achsenteilung. */
@@ -77,7 +86,7 @@ function striche(bereich, teilung) {
  */
 function schriftDerTeilung(bereich, teilung) {
   const stellen = Math.max(0, Math.ceil(-Math.log10(schrittDerTeilung(bereich, teilung)) - 1e-9));
-  return (v) => (Math.abs(v) < 0.5 * 10 ** -stellen ? 0 : v).toFixed(stellen);
+  return (v) => fest(v, stellen);
 }
 
 function text(inhalt, attribute) {
@@ -362,6 +371,123 @@ export function extrempunkt(p, klasse) {
 /** Wo `werte` den grössten Betrag haben -- beim ersten, wo es mehrere gibt. */
 export function groessterBetrag(werte) {
   return werte.reduce((best, v, i) => (Math.abs(v) > Math.abs(werte[best]) ? i : best), 0);
+}
+
+// ===========================================================================
+// Werte im Bild und der Zettel beim Darüberfahren -- bis 2026-12-11 in
+// bs_diagramme.js, und der Schnitt durch eine Decke holte sie von dort
+// ===========================================================================
+
+/**
+ * Wie gross eine Zahl im Bild ist, nachgemessen -- JetBrains Mono zu 13 px
+ * (80-skizzen.css): je Zeichen die Breite, dazu wie weit die Schrift über und
+ * unter ihre Grundlinie reicht, mit der kleineren Stelle bis unter deren
+ * Zeile.
+ */
+const ZEICHEN = 7.1;
+const OBEN = 12;
+const UNTEN = 4;
+const UNTEN_MIT_STELLE = 16;
+
+/** Je Bild die Kästen der Zahlen, die schon darin stehen: links, oben, rechts, unten. */
+const belegt = new WeakMap();
+/** Wie viel Fläche zwei Kästen gemeinsam haben. */
+const deckung = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]))
+  * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+
+/**
+ * Rückt eine Beschriftung des Bilds `svg` -- ihre Zeilen, die erste die
+ * Zahl --, senkrecht, bis sie keine frühere deckt: an einer Ecke, wo
+ * zwei Stäbe enden, im Raum, wo f_y und f_z nahe beieinander liegen, an
+ * einem Lager mit mehreren Kräften. Zuerst in halben Höhen in Richtung
+ * `weg` (1 nach unten, -1 nach oben), höchstens dreimal ihre Höhe, dann in
+ * die andere; sonst dorthin, wo sie am wenigsten deckt. Wie gross sie ist,
+ * schätzt sie aus der Zahl ihrer Zeichen.
+ */
+export function freistellen(svg, zeilen, weg = 1) {
+  const [erste] = zeilen;
+  const x = Number(erste.getAttribute('x'));
+  const y0 = Number(erste.getAttribute('y'));
+  // Ein Zeichen Luft je Seite: «-24.9» und «-2.8» dicht an dicht läsen sich als eine Zahl.
+  const breite = (Math.max(...zeilen.map((t) => t.textContent.length)) + 2) * ZEICHEN;
+  const anker = erste.getAttribute('text-anchor');
+  const links = anker === 'middle' ? x - breite / 2 : (anker === 'end' ? x + ZEICHEN - breite : x - ZEICHEN);
+  const tiefe = zeilen.length > 1 ? UNTEN_MIT_STELLE : UNTEN;
+  const kasten = (y) => [links, y - OBEN, links + breite, y + tiefe];
+  const kaesten = belegt.get(svg) || [];
+  belegt.set(svg, kaesten);
+  const gedeckt = (y) => kaesten.reduce((summe, k) => summe + deckung(k, kasten(y)), 0);
+  const schritte = [1, 2, 3, 4, 5, 6];
+  const y = [...schritte, ...schritte.map((i) => -i)].map((i) => y0 + (weg * i * (OBEN + tiefe)) / 2)
+    .reduce((beste, yi) => (gedeckt(yi) < gedeckt(beste) ? yi : beste), y0);
+  kaesten.push(kasten(y));
+  for (const t of zeilen) t.setAttribute('y', (Number(t.getAttribute('y')) + y - y0).toFixed(1));
+}
+
+/**
+ * Ein Wert im Bild: die Zahl neben dem Punkt `p`, auf der Seite `n` -- mit
+ * einem Punkt, wenn er ein Extremwert ist, und im Feld darunter seiner
+ * Stelle, «x = 2.00 m»; längs eines Schnitts heisst sie s (`buchstabe`).
+ * Deckt sie eine frühere, rückt sie vom Punkt weg (`freistellen`).
+ */
+export function anschreiben(svg, p, n, inhalt, {
+  punkt = false, stelle = null, klasse = '', buchstabe = 'x',
+} = {}) {
+  if (punkt) {
+    svg.append(extrempunkt(p, klasse));
+  }
+  const [x, y] = [p[0] + n[0] * 11, p[1] + n[1] * 11 + 4];
+  const zeile = (dy, wort, art) => text(wort, {
+    x: x.toFixed(1), y: (y + dy).toFixed(1), 'text-anchor': 'middle', class: art,
+  });
+  const zeilen = [zeile(0, inhalt, 'bs-d-text')];
+  if (stelle !== null) zeilen.push(zeile(12, `${buchstabe} = ${fest(stelle, 2)} m`, 'bs-d-text bs-d-stelle'));
+  svg.append(...zeilen);
+  // Steht die Zahl über dem Punkt, rückt sie nach oben, sonst nach unten.
+  freistellen(svg, zeilen, n[1] < -0.1 ? -1 : 1);
+}
+
+/**
+ * Hängt das Fahren mit der Maus an ein Bild -- auf dem Handy das Tippen --:
+ * ein Zettel und eine Marke an der Stelle. `finden(punkt)` sagt, was unter
+ * dem Zeiger liegt, `punkt` in Bildpunkten der viewBox: `{ort, text,
+ * farbe}` -- der Ort, die Zeilen des Zettels und, wo die Marke sie zeigen
+ * soll, die Farbe --, oder null. `zettel` und `marke` geben dem Bild sein
+ * Aussehen. Bis 2026-12-11 stand das zweimal da, für die Diagramme und für
+ * die Bilder der Konsole.
+ */
+export function zeigerEinrichten(huelle, svg, finden, {
+  zettel = el('div.bs-zettel'), marke = svgEl('circle', { r: 4, class: 'bs-d-marke' }),
+} = {}) {
+  const verbergen = () => {
+    zettel.hidden = true;
+    marke.setAttribute('visibility', 'hidden');
+  };
+  verbergen();
+  svg.append(marke);
+  huelle.append(zettel);
+  const zeigen = (ereignis) => {
+    const rahmen = svg.getBoundingClientRect();
+    if (!rahmen.width) return;
+    const f = svg.viewBox.baseVal.width / rahmen.width;
+    const treffer = finden([(ereignis.clientX - rahmen.left) * f, (ereignis.clientY - rahmen.top) * f]);
+    if (!treffer) {
+      verbergen();
+      return;
+    }
+    zettel.replaceChildren(...treffer.text.map((t) => el('div', { text: t })));
+    zettel.hidden = false;
+    marke.setAttribute('cx', treffer.ort[0].toFixed(1));
+    marke.setAttribute('cy', treffer.ort[1].toFixed(1));
+    if (treffer.farbe) marke.setAttribute('stroke', treffer.farbe);
+    marke.setAttribute('visibility', 'visible');
+    // Am rechten Rand bleibt der Zettel im Bild, so breit er ist.
+    zettel.style.left = `${Math.max(0, Math.min(treffer.ort[0] / f + 12, rahmen.width - zettel.offsetWidth))}px`;
+    zettel.style.top = `${treffer.ort[1] / f + 12}px`;
+  };
+  svg.addEventListener('pointermove', zeigen);
+  svg.addEventListener('pointerdown', zeigen);
+  svg.addEventListener('pointerleave', verbergen);
 }
 
 /**

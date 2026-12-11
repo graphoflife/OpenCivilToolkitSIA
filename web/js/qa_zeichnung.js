@@ -48,11 +48,11 @@
 import { api } from './api.js';
 import { wahlSchalter } from './bausteine.js';
 import {
-  nachBild, pfad, text, zahlText,
+  nachBild, pfad, text, umrissVon as rahmenVon, zahlText,
 } from './cad_ansicht.js';
 import {
   auswahlEigenschaften, cadApp, cadBereichMitListe, frischeAntwort, kernfehler, laengenzeile,
-  lagefelder, meldungenJe, meldungszeilen, mitTitel, umrissVon as rahmenVon, vorgabe, zugleich,
+  lagefelder, meldungenJe, meldungszeilen, mitTitel, vorgabe, zugleich,
 } from './cad_app.js';
 import { knotenname } from './cad_modell.js';
 import { el, svgEl } from './dom.js';

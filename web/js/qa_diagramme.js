@@ -39,7 +39,7 @@ import {
 } from './achsen.js';
 import { api } from './api.js';
 import { karte, wahlSchalter } from './bausteine.js';
-import { zahlText } from './cad_ansicht.js';
+import { einpassung, nachBild, umrissVon, zahlText } from './cad_ansicht.js';
 import { mitTitel } from './cad_app.js';
 import {
   el, leerzustand, stilfarbe, svgEl, wegDurch, zahlfeld,
@@ -131,16 +131,13 @@ function anfordern(kennung, eintrag, verzug = 600) {
 // Querschnitt
 // ===========================================================================
 
+/** Die Ecken der Flächen eines Schnitts -- ohne Fläche ein Punkt im Ursprung: das Bild bleibt leer. */
+const umrissDes = (zeichnung) => umrissVon(zeichnung.polygone.flatMap((p) => p.punkte), [[0, 0], [0, 0]]);
+
 /** Massstab und Lage des Schnitts im Bild: y nach rechts, z nach oben. */
 function bildrahmen(zeichnung, breite, hoehe, rand = 34) {
-  const punkte = zeichnung.polygone.flatMap((p) => p.punkte);
-  const ys = punkte.map((p) => p[0]);
-  const zs = punkte.map((p) => p[1]);
-  const [y0, y1, z0, z1] = [Math.min(...ys), Math.max(...ys), Math.min(...zs), Math.max(...zs)];
-  const m = Math.min((breite - 2 * rand) / ((y1 - y0) || 1), (hoehe - 2 * rand) / ((z1 - z0) || 1));
-  const ox = breite / 2 - m * (y0 + y1) / 2;
-  const oy = hoehe / 2 + m * (z0 + z1) / 2;
-  return { m, bild: ([y, z]) => [ox + m * y, oy - m * z] };
+  const v = einpassung(umrissDes(zeichnung), breite, hoehe, { rand });
+  return { m: v.massstab, bild: (p) => nachBild(v, p) };
 }
 
 function pfad(bild, punkte, zu = true) {
@@ -205,9 +202,7 @@ const einmal = (namen) => [...new Set(namen)];
 function aussenmasse(gruppe, zeichnung, bild) {
   const ecken = zeichnung.polygone.filter((p) => p.material).flatMap((p) => p.punkte);
   if (!ecken.length) return;
-  const ys = ecken.map((p) => p[0]);
-  const zs = ecken.map((p) => p[1]);
-  const [y0, y1, z0, z1] = [Math.min(...ys), Math.max(...ys), Math.min(...zs), Math.max(...zs)];
+  const [[y0, z0], [y1, z1]] = umrissVon(ecken);
   const [xl, hu] = bild([y0, z0]);
   const [xr, ho] = bild([y1, z1]);
   const unten = hu + 24;
@@ -239,17 +234,10 @@ function aussenmasse(gruppe, zeichnung, bild) {
  * Masse in mm.
  */
 function querschnittbild(z) {
-  const R = QS_RAND;
-  const ecken = z.polygone.flatMap((p) => p.punkte);
-  const ys = ecken.map((p) => p[0]);
-  const zs = ecken.map((p) => p[1]);
-  const [y0, y1, z0, z1] = [Math.min(...ys), Math.max(...ys), Math.min(...zs), Math.max(...zs)];
-  const m = Math.min((BREITE - R.links - R.rechts) / ((y1 - y0) || 1),
-    (QS_HOEHE - R.oben - R.unten) / ((z1 - z0) || 1));
-  const hoehe = Math.round(R.oben + R.unten + m * (z1 - z0));
-  const ox = R.links + (BREITE - R.links - R.rechts - m * (y1 - y0)) / 2 - m * y0;
-  const oy = R.oben + m * z1;
-  const bild = ([y, w]) => [ox + m * y, oy - m * w];
+  const umriss = umrissDes(z);
+  const v = einpassung(umriss, BREITE, QS_HOEHE, { rand: QS_RAND, nachInhalt: true });
+  const { massstab: m, hoehe } = v;
+  const bild = (p) => nachBild(v, p);
   const svg = svgEl('svg', {
     viewBox: `0 0 ${BREITE} ${hoehe}`, class: 'qs', xmlns: NR, role: 'img', 'aria-label': 'Querschnitt',
   });
@@ -261,8 +249,8 @@ function querschnittbild(z) {
   }
   // Die Achsen durch den Schwerpunkt, etwas über den Schnitt hinaus.
   const [sx, sy] = bild(z.schwerpunkt);
-  const [xl, hu] = bild([y0, z0]);
-  const [xr, ho] = bild([y1, z1]);
+  const [xl, hu] = bild(umriss[0]);
+  const [xr, ho] = bild(umriss[1]);
   g.append(
     svgEl('path', {
       d: `M${(xl - 12).toFixed(1)} ${sy.toFixed(1)} H${(xr + 14).toFixed(1)} `

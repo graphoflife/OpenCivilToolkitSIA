@@ -57,13 +57,13 @@ import { api } from './api.js';
 import {
   eigenschaften, neuEigenschaften, vorgabeMaterial, vorgabeQuerschnitt,
 } from './bs_eigenschaften.js';
-import { nachBild, zahlText } from './cad_ansicht.js';
+import { nachBild, umrissVon, zahlText } from './cad_ansicht.js';
 import {
-  cadApp, cadBereichMitListe, frischeAntwort, meldungenJe, mitTitel, teilname, umrissVon,
+  cadApp, cadBereichMitListe, frischeAntwort, meldungenJe, mitTitel, teilname,
 } from './cad_app.js';
 import { NAEHE } from './cad_eingabe.js';
 import {
-  abstand, aufStrecke, innen, minus, skalar,
+  abstand, aufStrecke, einheit, innen, minus, skalar,
 } from './cad_modell.js';
 import {
   GROESSE, faserSymbol, gelenkSymbol, imBild, kraft, kraftband, lagerSymbol, linienlagerSymbol,
@@ -435,8 +435,7 @@ function zeichnen(a, g) {
     const seite = achsen ? imBild(a.v, achsen.z) : null;
     const faser = seite && seite.f > 0.15 ? faserSymbol(p, q, seite.r) : null;
     if (faser) zeichen.append(faser);
-    const lang = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-    const t = [(q[0] - p[0]) / lang, (q[1] - p[1]) / lang];
+    const t = einheit(minus(q, p));
     if (l.gelenk_anfang) zeichen.append(gelenkSymbol(p, t));
     if (l.gelenk_ende) zeichen.append(gelenkSymbol(q, [-t[0], -t[1]]));
   }

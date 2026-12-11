@@ -41,9 +41,9 @@
 
 import { blickSymbol, kraftpfeil, streckenlast } from './bs_symbole.js';
 import {
-  ansichtNeu, einpassen, nachBild, pfad, text, zahlText,
+  ansichtNeu, einpassen, nachBild, pfad, text, umrissVon, zahlText,
 } from './cad_ansicht.js';
-import { mitTitel, umrissVon } from './cad_app.js';
+import { mitTitel } from './cad_app.js';
 import { el, svgEl } from './dom.js';
 import { stellungWort } from './zustand.js';
 

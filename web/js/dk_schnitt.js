@@ -17,8 +17,8 @@
  *
  * Angeschrieben sind die Werte an den Enden der Stücke in einer Platte und
  * der grösste und der kleinste, mit Punkt und ihrer Stelle s ab dem Anfang
- * des Schnitts. Beschriftung und Zeiger teilt das Bild mit dem
- * Balkensystem (bs_diagramme.js).
+ * des Schnitts. Beschriftung und Zeiger teilt das Bild mit den Diagrammen
+ * des Balkensystems (`anschreiben`, `zeigerEinrichten` in achsen.js).
  *
  * Gerechnet wird hier nichts: Stellen, Werte, Extremwerte und Lager kommen
  * fertig aus dem Kern (opencivil/decke/schnitt.py). An einem Sprung stehen
@@ -26,8 +26,7 @@
  * den Zeiger wird zwischen den dichten Proben nur gerade verbunden.
  */
 
-import { verlaufskurve } from './achsen.js';
-import { anschreiben, zeigerEinrichten } from './bs_diagramme.js';
+import { anschreiben, verlaufskurve, zeigerEinrichten } from './achsen.js';
 import { lagerSymbol } from './bs_symbole.js';
 import { zahlText } from './cad_ansicht.js';
 import { el, svgEl, wegDurch } from './dom.js';

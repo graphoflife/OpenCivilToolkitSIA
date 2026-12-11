@@ -34,9 +34,9 @@
  */
 
 import {
-  ansichtNeu, einpassen, nachBild, pfad, zahlText,
+  ansichtNeu, einpassen, nachBild, pfad, umrissVon, zahlText,
 } from './cad_ansicht.js';
-import { mitTitel, umrissVon } from './cad_app.js';
+import { mitTitel } from './cad_app.js';
 import { el, svgEl, wegDurch } from './dom.js';
 
 /** So lang ist ein Lastpfeil im Bild, in px -- gleich, wie gross die Kraft ist. */

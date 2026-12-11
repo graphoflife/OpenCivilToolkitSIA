@@ -41,8 +41,9 @@
  * Stäbe und die Lagerkräfte -- aus der Rechnung, die mit jeder Eingabe läuft.
  *
  * Die Beschriftung (`anschreiben`) und das Fahren mit der Maus
- * (`zeigerEinrichten`) teilt das Bild längs eines Schnitts durch eine Decke
- * (dk_schnitt.js): es zeigt seine Grösse wie an einem Balken.
+ * (`zeigerEinrichten`) stehen in achsen.js: das Bild längs eines Schnitts
+ * durch eine Decke (dk_schnitt.js) zeigt seine Grösse wie an einem Balken,
+ * und die Bilder der Konsole zeigen beim Darüberfahren ihre Punkte.
  *
  * Die Verläufe kommen mit der Zeichnung in einem Fall (Anfrage `zeichnung`),
  * erst wenn jemand sie sehen will (fallantwort.js) -- wie die Diagramme der
@@ -52,13 +53,17 @@
  * Anzeige beim Darüberfahren nur gerade verbunden.
  */
 
-import { extrempunkt, verlaufsfarbe, verlaufskurve } from './achsen.js';
+import {
+  anschreiben, fest, freistellen, verlaufsfarbe, verlaufskurve, zeigerEinrichten,
+} from './achsen.js';
 import { api } from './api.js';
 import { karte, meldungshinweise, wahlSchalter } from './bausteine.js';
 import { imBild, kraft, linie as strecke, moment } from './bs_symbole.js';
 import { systemart, systemkatalog } from './bs_teile.js';
-import { nachBild } from './cad_ansicht.js';
-import { skalar } from './cad_modell.js';
+import {
+  einpassung, inBildebene, nachBild, text, umrissVon,
+} from './cad_ansicht.js';
+import { abstand, aufStrecke, skalar } from './cad_modell.js';
 import { ANSICHTEN, achsenkreuz, basisAus } from './cad_raum.js';
 import { el, leerzustand, svgEl, wegDurch } from './dom.js';
 import { antwortZu } from './fallantwort.js';
@@ -74,8 +79,6 @@ const AUSSCHLAG = 44;
  * an einer äusseren Stütze war halb abgeschnitten.
  */
 const RAND = AUSSCHLAG + 46;
-
-const fest = (x, n) => (Math.abs(x) < 0.5 * 10 ** -n ? 0 : x).toFixed(n);
 
 /** «M = 12.5 kNm» -- ein Wert mit Zeichen und Einheit einer Grösse des Katalogs. */
 const wertText = (g, wert) => `${g.zeichen} = ${fest(wert, g.stellen)} ${g.einheit}`;
@@ -96,25 +99,13 @@ const amStab = (s, x) => s.anfang.map((w, i) => w + x * s.achsen.x[i]);
  */
 function bildrahmen(staebe, basis, achsen) {
   const ecken = Object.values(staebe).flatMap((s) => [s.anfang, amStab(s, s.L)]);
-  const einheit = { basis, massstab: 1, ursprung: [0, 0] };
-  const bilder = ecken.map((p) => nachBild(einheit, p));
-  const spanne = (werte) => [Math.min(...werte), Math.max(...werte)];
-  const [x0, x1] = spanne(bilder.map((p) => p[0]));
-  const [y0, y1] = spanne(bilder.map((p) => p[1]));
-  const breite = Math.max(x1 - x0, 1e-9);
-  const hoehe = Math.max(y1 - y0, 1e-9);
-  let m = Math.min((BREITE - 2 * RAND) / breite, 380 / hoehe);
-  if (!Number.isFinite(m) || m <= 0) m = 50;
-  const hoeheBild = Math.round(hoehe * m + 2 * RAND);
-  const v = {
-    basis, massstab: m, breite: BREITE, hoehe: hoeheBild,
-    ursprung: [BREITE / 2 - (m * (x0 + x1)) / 2, hoeheBild / 2 - (m * (y0 + y1)) / 2],
-  };
-  const spannen = achsen.map((_, i) => {
-    const [klein, gross] = spanne(ecken.map((p) => p[i]));
-    return gross - klein;
-  });
-  return { v, achsen, hoehe: hoeheBild, groesse: Math.max(1e-9, ...spannen), bild: (p) => nachBild(v, p) };
+  const umriss = umrissVon(ecken.map((p) => inBildebene({ basis }, p)));
+  // Das System höchstens 380 Bildpunkte hoch, das Bild so hoch wie nötig.
+  const { massstab, ursprung, hoehe } = einpassung(umriss, BREITE, 380 + 2 * RAND, { rand: RAND, nachInhalt: true });
+  const v = { basis, massstab, ursprung, breite: BREITE, hoehe };
+  const [klein, gross] = umrissVon(ecken);
+  const groesse = Math.max(1e-9, ...gross.map((g, i) => g - klein[i]));
+  return { v, achsen, hoehe, groesse, bild: (p) => nachBild(v, p) };
 }
 
 /**
@@ -138,12 +129,6 @@ function linie(r, p, q, klasse) {
   return strecke(r.bild(p), r.bild(q), klasse);
 }
 
-function schrift(x, y, inhalt, klasse = 'bs-d-text', anker = 'middle') {
-  const t = svgEl('text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': anker, class: klasse });
-  t.textContent = inhalt;
-  return t;
-}
-
 /** Ein leeres Bild mit dem System -- im Raum unten links die Achsen, wie man sie sieht. */
 function bildflaeche(r, staebe) {
   const svg = svgEl('svg', { viewBox: `0 0 ${BREITE} ${r.hoehe}`, class: 'bs-diagramm' });
@@ -160,72 +145,6 @@ function bildflaeche(r, staebe) {
 
 /** Ob zwei Stellen eines Stabs dieselbe sind -- auf ein Tausendstel seiner Länge. */
 const gleicheStelle = (s, a, b) => Math.abs(a - b) <= 1e-3 * s.L;
-
-/**
- * Wie gross eine Zahl im Bild ist, nachgemessen -- JetBrains Mono zu 13 px
- * (80-skizzen.css): je Zeichen die Breite, dazu wie weit die Schrift über und
- * unter ihre Grundlinie reicht, mit der kleineren Stelle bis unter deren
- * Zeile.
- */
-const ZEICHEN = 7.1;
-const OBEN = 12;
-const UNTEN = 4;
-const UNTEN_MIT_STELLE = 16;
-
-/** Je Bild die Kästen der Zahlen, die schon darin stehen: links, oben, rechts, unten. */
-const belegt = new WeakMap();
-/** Wie viel Fläche zwei Kästen gemeinsam haben. */
-const deckung = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0]))
-  * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
-
-/**
- * Rückt eine Beschriftung des Bilds `svg` -- ihre Zeilen, die erste die
- * Zahl --, senkrecht, bis sie keine frühere deckt: an einer Ecke, wo
- * zwei Stäbe enden, im Raum, wo f_y und f_z nahe beieinander liegen, an
- * einem Lager mit mehreren Kräften. Zuerst in halben Höhen in Richtung
- * `weg` (1 nach unten, -1 nach oben), höchstens dreimal ihre Höhe, dann in
- * die andere; sonst dorthin, wo sie am wenigsten deckt. Wie gross sie ist,
- * schätzt sie aus der Zahl ihrer Zeichen.
- */
-function freistellen(svg, zeilen, weg = 1) {
-  const [erste] = zeilen;
-  const x = Number(erste.getAttribute('x'));
-  const y0 = Number(erste.getAttribute('y'));
-  // Ein Zeichen Luft je Seite: «-24.9» und «-2.8» dicht an dicht läsen sich als eine Zahl.
-  const breite = (Math.max(...zeilen.map((t) => t.textContent.length)) + 2) * ZEICHEN;
-  const anker = erste.getAttribute('text-anchor');
-  const links = anker === 'middle' ? x - breite / 2 : (anker === 'end' ? x + ZEICHEN - breite : x - ZEICHEN);
-  const tiefe = zeilen.length > 1 ? UNTEN_MIT_STELLE : UNTEN;
-  const kasten = (y) => [links, y - OBEN, links + breite, y + tiefe];
-  const kaesten = belegt.get(svg) || [];
-  belegt.set(svg, kaesten);
-  const gedeckt = (y) => kaesten.reduce((summe, k) => summe + deckung(k, kasten(y)), 0);
-  const schritte = [1, 2, 3, 4, 5, 6];
-  const y = [...schritte, ...schritte.map((i) => -i)].map((i) => y0 + (weg * i * (OBEN + tiefe)) / 2)
-    .reduce((beste, yi) => (gedeckt(yi) < gedeckt(beste) ? yi : beste), y0);
-  kaesten.push(kasten(y));
-  for (const t of zeilen) t.setAttribute('y', (Number(t.getAttribute('y')) + y - y0).toFixed(1));
-}
-
-/**
- * Ein Wert im Bild: die Zahl neben dem Punkt `p`, auf der Seite `n` -- mit
- * einem Punkt, wenn er ein Extremwert ist, und im Feld darunter seiner
- * Stelle, «x = 2.00 m»; längs eines Schnitts heisst sie s (`buchstabe`).
- * Deckt sie eine frühere, rückt sie vom Punkt weg (`freistellen`).
- */
-export function anschreiben(svg, p, n, text, {
-  punkt = false, stelle = null, klasse = '', buchstabe = 'x',
-} = {}) {
-  if (punkt) {
-    svg.append(extrempunkt(p, klasse));
-  }
-  const [x, y] = [p[0] + n[0] * 11, p[1] + n[1] * 11 + 4];
-  const zeilen = [schrift(x, y, text)];
-  if (stelle !== null) zeilen.push(schrift(x, y + 12, `${buchstabe} = ${fest(stelle, 2)} m`, 'bs-d-text bs-d-stelle'));
-  svg.append(...zeilen);
-  // Steht die Zahl über dem Punkt, rückt sie nach oben, sonst nach unten.
-  freistellen(svg, zeilen, n[1] < -0.1 ? -1 : 1);
-}
 
 /**
  * Ein Verlauf: je Stab die Fläche zwischen Stab und Ordinate. Angeschrieben
@@ -292,7 +211,7 @@ function verformungsbild(r, daten, extreme, e) {
   const groessteW = Math.max(0, ...durchbiegungen.map((d) => Math.abs(d.v)));
   // Der Massstab unten rechts steht zuerst fest -- die Zahlen weichen ihm
   // aus --, gezeichnet wird er zuletzt, über allem.
-  const massstab = schrift(BREITE - 8, r.hoehe - 8,
+  const massstab = text(BREITE - 8, r.hoehe - 8,
     faktor ? `grösste Verschiebung ${fest(groesste, 2)} mm · überhöht ${Math.round(faktor)}-fach`
       : 'keine Verschiebung',
     'bs-d-text bs-d-zusatz', 'end');
@@ -375,7 +294,7 @@ const verschiebungText = (e, u) => e.achsen.map((a, i) => `u_${a} = ${fest(u[i],
 function finden(r, daten, e, punkt, zeilen) {
   for (const [k, w] of Object.entries(daten.knoten)) {
     const [x, y] = r.bild(w.lage);
-    if (Math.hypot(punkt[0] - x, punkt[1] - y) <= 10) {
+    if (abstand(punkt, [x, y]) <= 10) {
       const drehung = w.unbestimmt ? daten.unbestimmt_text
         : e.drehungen.map((z, i) => `${z} = ${fest(w.phi[i], 3)} mrad`).join('   ');
       return { ort: [x, y], text: [`Knoten ${k}`, verschiebungText(e, w.u), drehung] };
@@ -383,54 +302,12 @@ function finden(r, daten, e, punkt, zeilen) {
   }
   let beste = null;
   for (const [name, s] of Object.entries(daten.staebe)) {
-    const [ax, ay] = r.bild(amStab(s, 0));
-    const [bx, by] = r.bild(amStab(s, s.L));
-    const l2 = (bx - ax) ** 2 + (by - ay) ** 2 || 1;
-    const t = Math.max(0, Math.min(1, ((punkt[0] - ax) * (bx - ax) + (punkt[1] - ay) * (by - ay)) / l2));
-    const q = [ax + t * (bx - ax), ay + t * (by - ay)];
-    const d = Math.hypot(punkt[0] - q[0], punkt[1] - q[1]);
+    const { q, t } = aufStrecke(punkt, r.bild(amStab(s, 0)), r.bild(amStab(s, s.L)));
+    const d = abstand(punkt, q);
     if (d <= AUSSCHLAG + 6 && (!beste || d < beste.d)) beste = { d, name, s, x: t * s.L, q };
   }
   if (!beste) return null;
   return { ort: beste.q, text: [`${beste.name} bei x = ${fest(beste.x, 2)} m`, ...zeilen(beste.s, beste.x)] };
-}
-
-/**
- * Hängt das Fahren mit der Maus an ein Bild: ein Zettel und ein Punkt an
- * der Stelle. `finden(punkt)` sagt, was unter dem Zeiger liegt -- `{ort,
- * text}` in Bildpunkten und Zeilen, oder null.
- */
-export function zeigerEinrichten(huelle, svg, finden) {
-  const zettel = el('div.bs-zettel', { hidden: true });
-  const marke = svgEl('circle', { r: 4, class: 'bs-d-marke', visibility: 'hidden' });
-  svg.append(marke);
-  huelle.append(zettel);
-  const zeigen = (ereignis) => {
-    const rahmen = svg.getBoundingClientRect();
-    if (!rahmen.width) return;
-    const f = svg.viewBox.baseVal.width / rahmen.width;
-    const punkt = [(ereignis.clientX - rahmen.left) * f, (ereignis.clientY - rahmen.top) * f];
-    const treffer = finden(punkt);
-    if (!treffer) {
-      zettel.hidden = true;
-      marke.setAttribute('visibility', 'hidden');
-      return;
-    }
-    zettel.replaceChildren(...treffer.text.map((t) => el('div', { text: t })));
-    zettel.hidden = false;
-    marke.setAttribute('cx', treffer.ort[0].toFixed(1));
-    marke.setAttribute('cy', treffer.ort[1].toFixed(1));
-    marke.setAttribute('visibility', 'visible');
-    const links = (treffer.ort[0] / f) + 12;
-    zettel.style.left = `${Math.min(links, rahmen.width - 190)}px`;
-    zettel.style.top = `${treffer.ort[1] / f + 12}px`;
-  };
-  svg.addEventListener('pointermove', zeigen);
-  svg.addEventListener('pointerdown', zeigen);
-  svg.addEventListener('pointerleave', () => {
-    zettel.hidden = true;
-    marke.setAttribute('visibility', 'hidden');
-  });
 }
 
 // ===========================================================================

@@ -37,10 +37,19 @@ export function ansichtNeu(grenzen = [1e-3, 80]) {
 /** Die Richtungen nach rechts und nach oben, wo die Ansicht keine eigenen hat: die Ebene. */
 const EBEN = [[1, 0], [0, 1]];
 
+/**
+ * Ein Punkt oder eine Richtung der Zeichnung in der Ebene des Bilds: wie
+ * weit nach rechts und nach oben, in Einheiten der Zeichnung.
+ */
+export function inBildebene(v, p) {
+  const [rechts, oben] = v.basis || EBEN;
+  return [skalar(p, rechts), skalar(p, oben)];
+}
+
 /** Welt -> Bild (px). */
 export function nachBild(v, p) {
-  const [rechts, oben] = v.basis || EBEN;
-  return [v.ursprung[0] + v.massstab * skalar(p, rechts), v.ursprung[1] - v.massstab * skalar(p, oben)];
+  const [a, b] = inBildebene(v, p);
+  return [v.ursprung[0] + v.massstab * a, v.ursprung[1] - v.massstab * b];
 }
 
 /**
@@ -73,8 +82,8 @@ export function blickrichtung(v) {
 
 /** Eine Richtung der Zeichnung im Bild, in px je Einheit -- y nach unten. */
 export function richtungImBild(v, r) {
-  const [rechts, oben] = v.basis || EBEN;
-  return [v.massstab * skalar(r, rechts), -v.massstab * skalar(r, oben)];
+  const [a, b] = inBildebene(v, r);
+  return [v.massstab * a, -v.massstab * b];
 }
 
 /** Zoomt um `faktor` und hält dabei den Weltpunkt unter `bild` fest. */
@@ -86,36 +95,69 @@ export function zoomen(v, faktor, bild) {
 }
 
 /**
+ * Die kleinsten und grössten Koordinaten der Punkte, `[[kleinste...],
+ * [grösste...]]` -- ohne Punkte `vorgabe`. Bis 2026-12-11 in cad_app.js.
+ */
+export function umrissVon(punkte, vorgabe) {
+  if (!punkte.length) return vorgabe;
+  const spalten = punkte[0].map((_, i) => punkte.map((p) => p[i]));
+  return [spalten.map((s) => Math.min(...s)), spalten.map((s) => Math.max(...s))];
+}
+
+/**
  * Der Umriss `[[kleinste...], [grösste...]]` der Zeichnung, wie er im Bild
  * liegt: das Rechteck um die Bilder seiner Ecken, in Einheiten der
  * Zeichnung -- nach rechts und nach oben.
  */
 function imBildUmriss(v, [klein, gross]) {
-  if (!v.basis) return [klein, gross];
   const ecken = klein.reduce((liste, _, i) => liste.flatMap((e) => [[...e, klein[i]], [...e, gross[i]]]), [[]]);
-  const [rechts, oben] = v.basis;
-  const as = ecken.map((p) => skalar(p, rechts));
-  const bs = ecken.map((p) => skalar(p, oben));
-  return [[Math.min(...as), Math.min(...bs)], [Math.max(...as), Math.max(...bs)]];
+  return umrissVon(ecken.map((p) => inBildebene(v, p)));
 }
 
 /**
- * Passt den Umriss `[[kleinste...], [grösste...]]` ins Bild -- mit Rand für
- * Masslinien. Bis 2026-11-27 hielt es dazu einen Streifen frei, wo das
- * schwebende Fenster stand; die Seitenleiste steht neben dem Bild.
+ * Massstab und Ursprung, die den Umriss `[[x0, y0], [x1, y1]]` -- x nach
+ * rechts, y nach oben -- mittig ins Bild `breite` × `hoehe` legen, ringsum
+ * `rand` Bildpunkte frei: eine Zahl oder `{oben, rechts, unten, links}`.
+ * Eine Richtung ohne Ausdehnung begrenzt den Massstab nicht; ein einzelner
+ * Punkt zeigt eine Einheit ringsum. `grenzen`: kleinster und grösster
+ * Massstab. Mit `nachInhalt` ist `hoehe` das Höchste, und das Bild wird so
+ * hoch, wie der Umriss es braucht: `hoehe` in der Antwort. Die Antwort ist
+ * eine Ansicht in der Ebene, für `nachBild` und `pfad`.
+ *
+ * Bis 2026-12-11 rechnete jedes Bild das selbst, sechsmal, jedes mit
+ * eigenem Kleinstmass.
+ */
+export function einpassung(umriss, breite, hoehe, { rand = 0, grenzen = [0, Infinity], nachInhalt = false } = {}) {
+  const r = typeof rand === 'number' ? { oben: rand, rechts: rand, unten: rand, links: rand } : rand;
+  const punkt = umriss[0].every((w, i) => w === umriss[1][i]);
+  const [[x0, y0], [x1, y1]] = punkt ? [umriss[0].map((w) => w - 0.5), umriss[1].map((w) => w + 0.5)] : umriss;
+  const platz = [breite - r.links - r.rechts, hoehe - r.oben - r.unten];
+  const passend = [x1 - x0, y1 - y0].flatMap((weit, i) => (weit > 0 ? [platz[i] / weit] : []));
+  const massstab = Math.min(grenzen[1], Math.max(grenzen[0], Math.min(...passend)));
+  const innen = nachInhalt ? massstab * (y1 - y0) : platz[1];
+  return {
+    massstab,
+    ursprung: [r.links + platz[0] / 2 - massstab * (x0 + x1) / 2, r.oben + innen / 2 + massstab * (y0 + y1) / 2],
+    hoehe: nachInhalt ? Math.round(r.oben + r.unten + innen) : hoehe,
+  };
+}
+
+/**
+ * Passt den Umriss `[[kleinste...], [grösste...]]` ins Bild der Ansicht --
+ * mit Rand für Masslinien, in den Grenzen ihres Massstabs. Jede Richtung
+ * zählt mindestens eine Einheit, ein einzelner Knoten etwa, und auch im
+ * kleinsten Fenster bleiben 40 Bildpunkte Platz. Bis 2026-11-27 hielt es
+ * dazu einen Streifen frei, wo das schwebende Fenster stand; die
+ * Seitenleiste steht neben dem Bild.
  */
 export function einpassen(v, umriss, { rand = 46 } = {}) {
   if (!v.breite || !v.hoehe) return;
-  const [[a0, b0], [a1, b1]] = imBildUmriss(v, umriss);
-  const b = Math.max(a1 - a0, 1);
-  const h = Math.max(b1 - b0, 1);
-  const nutzbreite = Math.max(40, v.breite - 2 * rand);
-  const nutzhoehe = Math.max(40, v.hoehe - 2 * rand);
-  v.massstab = Math.min(v.grenzen[1], Math.max(v.grenzen[0], Math.min(nutzbreite / b, nutzhoehe / h)));
-  v.ursprung = [
-    rand + nutzbreite / 2 - v.massstab * (a0 + a1) / 2,
-    rand + nutzhoehe / 2 + v.massstab * (b0 + b1) / 2,
-  ];
+  const [klein, gross] = imBildUmriss(v, umriss);
+  const zu = klein.map((k, i) => Math.max(0, 1 - (gross[i] - k)) / 2);
+  const platz = (laenge) => Math.max(laenge, 2 * rand + 40);
+  const { massstab, ursprung } = einpassung([klein.map((k, i) => k - zu[i]), gross.map((g, i) => g + zu[i])],
+    platz(v.breite), platz(v.hoehe), { rand, grenzen: v.grenzen });
+  Object.assign(v, { massstab, ursprung });
 }
 
 /** Ein Pfad durch Weltpunkte, als SVG-Anweisung. */

@@ -56,10 +56,10 @@
 import {
   VAR, mitVar, verhaltenSchalter, wahlBlock, wahlSchalter,
 } from './bausteine.js';
-import { zahlText } from './cad_ansicht.js';
+import { umrissVon, zahlText } from './cad_ansicht.js';
 import {
   auswahlEigenschaften, auswahltitel, cadApp, cadBereichMitListe, jaNein, listeDes, meldungenJe, meldungszeilen,
-  teilAnlegen, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
+  teilAnlegen, teilname, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { rechteckBefehl } from './cad_befehle.js';
 import { teilarten } from './cad_modell.js';

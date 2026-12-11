@@ -405,6 +405,16 @@ export function abstand(p, q) {
   return Math.hypot(...minus(p, q));
 }
 
+/**
+ * Eine Richtung auf die Länge 1 -- eine ohne Länge bleibt null. Bis
+ * 2026-12-11 lag sie in cad_eingabe.js, und die Zeichen rechneten sie elfmal
+ * von Hand.
+ */
+export function einheit(r) {
+  const l = Math.hypot(...r) || 1;
+  return r.map((x) => x / l);
+}
+
 /** Die Mitte zwischen p und q. */
 export function mitte(p, q) {
   return p.map((x, i) => (x + q[i]) / 2);

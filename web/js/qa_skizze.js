@@ -9,7 +9,7 @@
  * qa_vorlagen.js.
  */
 
-import { pfad } from './cad_ansicht.js';
+import { einpassung, nachBild, pfad, umrissVon } from './cad_ansicht.js';
 import { svgEl } from './dom.js';
 
 /** Alle Punkte der Teile -- für den Rahmen der Skizze. */
@@ -62,15 +62,9 @@ export function skizze(teile, breite, hoehe, { masse = true, flaeche = 'cad-beto
   });
   const punkte = punkteVon(teile);
   if (!punkte.length) return bild;
-  const ys = punkte.map((p) => p[0]);
-  const zs = punkte.map((p) => p[1]);
-  const [y0, y1, z0, z1] = [Math.min(...ys), Math.max(...ys), Math.min(...zs), Math.max(...zs)];
-  const rand = masse ? 30 : 3;
-  const s = Math.min((breite - 2 * rand) / Math.max(y1 - y0, 1), (hoehe - 2 * rand) / Math.max(z1 - z0, 1));
-  const ox = (breite - s * (y1 - y0)) / 2 - s * y0;
-  const oy = (hoehe + s * (z1 - z0)) / 2 + s * z0;
-  const v = { massstab: s, ursprung: [ox, oy] };
-  const nach = (p) => [ox + s * p[0], oy - s * p[1]];
+  const v = einpassung(umrissVon(punkte), breite, hoehe, { rand: masse ? 30 : 3 });
+  const s = v.massstab;
+  const nach = (p) => nachBild(v, p);
   const g = svgEl('g');
   if (einStueck) {
     g.append(svgEl('path', {

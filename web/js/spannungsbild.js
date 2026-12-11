@@ -27,7 +27,7 @@
  */
 
 import {
-  achsenkreuz, flaeche, formelText, legende, NR, punkt, schrittweite, strich,
+  achsenkreuz, fest, flaeche, formelText, legende, NR, punkt, schrittweite, strich,
 } from './achsen.js';
 import { karte } from './bausteine.js';
 import { beschriftungenEntzerren } from './diagramm.js';
@@ -69,17 +69,12 @@ const SCHRIFTGROESSE = 11;
 function teilung([a, b], ziel = 8) {
   const schritt = schrittweite(Math.abs(b - a) || 1, ziel);
   const stellen = Math.max(0, Math.ceil(-Math.log10(schritt) - 1e-9));
-  return { ziel, format: (v) => zahl(v, stellen) };
-}
-
-/** Eine Zahl ohne «-0.0». */
-function zahl(wert, stellen) {
-  return (Math.abs(wert) < 0.5 * 10 ** -stellen ? 0 : wert).toFixed(stellen);
+  return { ziel, format: (v) => fest(v, stellen) };
 }
 
 /** Eine Zahl mit Einheit, «-» als Minus. */
 function mitEinheit(wert, stellen, einheit) {
-  return `${zahl(wert, stellen).replace('-', '−')} ${einheit}`;
+  return `${fest(wert, stellen).replace('-', '−')} ${einheit}`;
 }
 
 /** Ein Text im Diagramm, als Formel gesetzt, mit weissem Hof. */
@@ -129,7 +124,7 @@ function anschreiben(daten, x, feld, zettel, stellen) {
   const oben = feld.oben + 10;
   const unten = feld.unten - 3;
   for (const seite of [-1, 1]) {
-    const teil = zettel.filter((z) => (zahl(z.wert, stellen) < 0 ? -1 : 1) === seite);
+    const teil = zettel.filter((z) => (fest(z.wert, stellen) < 0 ? -1 : 1) === seite);
     if (!teil.length) continue;
     for (const z of beschriftungenEntzerren(teil, 13, oben, unten)) {
       const px = x(z.wert) + seite * 6;
@@ -142,7 +137,7 @@ function anschreiben(daten, x, feld, zettel, stellen) {
       daten.append(beschriftung({
         x: px, y: z.y, 'text-anchor': seite < 0 ? 'end' : 'start',
         'font-weight': 600, fill: z.farbe,
-      }, zahl(z.wert, stellen)));
+      }, fest(z.wert, stellen)));
     }
   }
 }
@@ -209,7 +204,7 @@ function hoehenfeld(bild, {
     daten.append(mitTitel(svgEl('circle', {
       cx: x(hol(p)), cy: y(p.z), r: 3.5, fill: randfarbe(hol(p)),
       stroke: stilfarbe('flaeche'), 'stroke-width': 1.2,
-    }), `${werkstoff} am Rand ${wo}: ${zahl(hol(p), stellen)} ${einheit}`));
+    }), `${werkstoff} am Rand ${wo}: ${fest(hol(p), stellen)} ${einheit}`));
   }
   anschreiben(daten, x, feld, [
     { wert: hol(kopf), punkt: y(0), soll: y(0) + 12, farbe: randfarbe(hol(kopf)) },
@@ -476,7 +471,7 @@ function linienbild(fall) {
     ecken.push({
       px: x(k.sprung.nach), py: y(k.sprung.kraft), farbe: ton.zug,
       zeilen: [`${K.zeichen}_{Riss} = ${f(k.sprung.kraft)}`,
-        `${V.zeichen} = ${zahl(k.sprung.vor, V.stellen)} → ${v(k.sprung.nach)}`],
+        `${V.zeichen} = ${fest(k.sprung.vor, V.stellen)} → ${v(k.sprung.nach)}`],
     });
   }
   eckenAnschreiben(daten, feld, ecken);
@@ -518,7 +513,7 @@ function modulbild(fall) {
   const f = (wert) => mitEinheit(wert, 1, K.einheit);
   // Ein Modul mit seinem Vielfachen des Bezugs, beides aus dem Kern: an den
   // Ecken `{wert, vielfaches}`, je Punkt die beiden nebeneinander.
-  const e = (m) => `${zahl(m.wert, 0)} ${M.einheit} = ${m.vielfaches.toFixed(2)}·${k.bezug.zeichen}`;
+  const e = (m) => `${fest(m.wert, 0)} ${M.einheit} = ${m.vielfaches.toFixed(2)}·${k.bezug.zeichen}`;
   const amPunkt = (p) => ({ wert: p.modul, vielfaches: p.vielfaches });
   const kennwert = fall.wahl?.index || 'Rd';
   const gueltig = k.punkte.filter((p) => p.modul !== null && p.modul !== undefined);

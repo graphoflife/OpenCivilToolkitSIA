@@ -43,7 +43,7 @@
 
 import { nachBild, nachWelt, richtungImBild } from './cad_ansicht.js';
 import {
-  abstand, aufGerade, aufStrecke, entlang, kreuzung, minus, mitte, rund, skalar, streckenVon,
+  abstand, aufGerade, aufStrecke, einheit, entlang, kreuzung, minus, mitte, rund, skalar, streckenVon,
 } from './cad_modell.js';
 import { svgEl } from './dom.js';
 
@@ -152,12 +152,6 @@ function stelleAufGerade(a, bild, { durch, r }) {
   if (l2 < 1e-12) return 0;
   const p = nachBild(a.v, durch);
   return ((bild[0] - p[0]) * d[0] + (bild[1] - p[1]) * d[1]) / l2;
-}
-
-/** Eine Richtung auf die Länge 1. */
-function einheit(r) {
-  const l = Math.hypot(...r) || 1;
-  return r.map((x) => x / l);
 }
 
 /**
@@ -507,11 +501,10 @@ export function hilfenZeichnen(a, g) {
   if (gerade) {
     const durch = nachBild(v, gerade.durch);
     const r = richtungImBild(v, gerade.r);
-    const l = Math.hypot(...r);
     const lang = Math.hypot(v.breite, v.hoehe);
     // Zeigt die Gerade auf den Betrachter, ist sie im Bild ein Punkt.
-    if (l > 1e-9) {
-      const [dx, dy] = [(r[0] / l) * lang, (r[1] / l) * lang];
+    if (Math.hypot(...r) > 1e-9) {
+      const [dx, dy] = einheit(r).map((x) => x * lang);
       g.append(svgEl('path', {
         d: `M${durch[0] - dx} ${durch[1] - dy} L${durch[0] + dx} ${durch[1] + dy}`, class: 'cad-bindung',
       }));

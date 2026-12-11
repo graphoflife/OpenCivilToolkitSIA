@@ -46,7 +46,9 @@ import { api } from './api.js';
 import { karte, tabelle } from './bausteine.js';
 import { nachBild, pfad, zahlText } from './cad_ansicht.js';
 import { mitTitel } from './cad_app.js';
-import { innen } from './cad_modell.js';
+import {
+  abstand, einheit, entlang, innen, minus,
+} from './cad_modell.js';
 import { grundrissBild } from './dk_grundriss.js';
 import { schnittbild } from './dk_schnitt.js';
 import { el, leerzustand, svgEl, wegDurch } from './dom.js';
@@ -257,12 +259,13 @@ function laengsInhalt({ art, eintrag }, ergebnis, groesse, frisch) {
  * m: links von a → b, ausser dort liegt Platte und rechts nicht.
  */
 function seite(decke, a, b) {
-  const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-  const n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L];
-  const mitte = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const L = abstand(a, b);
+  const [ex, ey] = einheit(minus(b, a));
+  const n = [-ey, ex];
+  const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const lagen = new Map(decke.knoten.map((k) => [k.kennung, [k.x, k.y]]));
   const platten = decke.platten.map((p) => p.knoten.map((k) => lagen.get(k))).filter((p) => p.every(Boolean));
-  const auf = (d) => platten.some((p) => innen([mitte[0] + d * n[0], mitte[1] + d * n[1]], p));
+  const auf = (d) => platten.some((p) => innen(entlang(m, n, d), p));
   return auf(0.05 * L) && !auf(-0.05 * L) ? [-n[0], -n[1]] : n;
 }
 
@@ -272,8 +275,8 @@ function linienlager(v, decke, ergebnis) {
   const k = groesst > 0 ? AUSSCHLAG / groesst : 0;
   const heraus = [];
   for (const l of ergebnis.linienlager) {
-    const L = Math.hypot(l.b[0] - l.a[0], l.b[1] - l.a[1]) || 1;
-    const e = [(l.b[0] - l.a[0]) / L, (l.b[1] - l.a[1]) / L];
+    const L = abstand(l.a, l.b);
+    const e = einheit(minus(l.b, l.a));
     const n = seite(decke, l.a, l.b);
     // Im Bild zeigt y nach unten: die Normale dort mit umgekehrtem y.
     const nb = [n[0], -n[1]];

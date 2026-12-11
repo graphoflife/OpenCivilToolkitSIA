@@ -48,10 +48,10 @@
  */
 
 import {
-  ansichtNeu, einpassen, nachBild, pfad, text, zahlText,
+  ansichtNeu, einpassen, nachBild, pfad, text, umrissVon, zahlText,
 } from './cad_ansicht.js';
 import { streckenlast } from './bs_symbole.js';
-import { mitTitel, umrissVon } from './cad_app.js';
+import { mitTitel } from './cad_app.js';
 import { el, svgEl, wegDurch } from './dom.js';
 import { wasserzeichen } from './gb_skizze.js';
 

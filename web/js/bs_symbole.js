@@ -28,7 +28,7 @@
  */
 
 import { blickrichtung, richtungImBild, text } from './cad_ansicht.js';
-import { skalar } from './cad_modell.js';
+import { abstand, einheit, minus, skalar } from './cad_modell.js';
 import { svgEl, wegDurch } from './dom.js';
 
 /** Wie gross die Zeichen sind, in Bildpunkten. */
@@ -55,8 +55,8 @@ function pfadAus(punkte, klasse, zu = false) {
 /** Eine Schraffur unter einer Grundlinie von p nach q, auf der Seite `n` (Einheitsvektor im Bild). */
 function schraffur(g, p, q, n, klasse = 'bs-boden') {
   g.append(linie(p, q, klasse));
-  const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-  const t = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
+  const l = abstand(p, q);
+  const t = einheit(minus(q, p));
   for (let s = 3; s < l; s += 5) {
     const a = [p[0] + t[0] * s, p[1] + t[1] * s];
     const b = [a[0] + n[0] * 5 - t[0] * 4, a[1] + n[1] * 5 - t[1] * 4];
@@ -66,8 +66,8 @@ function schraffur(g, p, q, n, klasse = 'bs-boden') {
 
 /** Eine Feder von p nach q, als Zickzack. */
 function feder(p, q, klasse = 'bs-feder') {
-  const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-  const t = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
+  const l = abstand(p, q);
+  const t = einheit(minus(q, p));
   const n = [-t[1], t[0]];
   const punkte = [p, [p[0] + t[0] * 3, p[1] + t[1] * 3]];
   const zacken = 6;
@@ -196,9 +196,9 @@ export function gelenkSymbol(p, t, klasse = '') {
 
 /** Die gestrichelte Faser: knapp neben dem Stab, auf der Seite `n` (Einheitsvektor im Bild). */
 export function faserSymbol(p, q, n, klasse = '') {
-  const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const l = abstand(p, q);
   if (l < 24) return null;
-  const t = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
+  const t = einheit(minus(q, p));
   const f = GROESSE.faser;
   const rand = Math.min(14, l * 0.15);
   return linie(
@@ -216,9 +216,9 @@ export function faserSymbol(p, q, n, klasse = '') {
  */
 export function linienlagerSymbol(p, q, quer, laengs, klasse = '') {
   const g = svgEl('g', { class: `bs-linienlager ${klasse}` });
-  const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const l = abstand(p, q);
   if (l < 8) return g;
-  const t = [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
+  const t = einheit(minus(q, p));
   const ab = 9;
   for (const { halt, n } of quer) {
     if (halt === 'fest') {
@@ -310,8 +310,7 @@ export function momentSymbol(p, wert, beschriftung, klasse = 'bs-last') {
  */
 export function streckenlast(a, b, r, la, lb, beschriftung, klasse = 'bs-last') {
   const g = svgEl('g');
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const anzahl = Math.max(2, Math.min(18, Math.round(l / 18)));
+  const anzahl = Math.max(2, Math.min(18, Math.round(abstand(a, b) / 18)));
   const ende = (p, laenge) => [p[0] - r[0] * laenge, p[1] - r[1] * laenge];
   const umriss = [];
   for (let i = 0; i <= anzahl; i += 1) {
@@ -382,14 +381,13 @@ export function blickSymbol(p, zuMir, beschriftung, klasse = 'bs-last') {
 
 /**
  * Eine Reihe gleicher Zeichen entlang der Strecke von `a` nach `b`, etwa
- * alle `abstand` Bildpunkte, höchstens `hoechstens`: ein verteiltes
+ * alle `zwischen` Bildpunkte, höchstens `hoechstens`: ein verteiltes
  * Moment, eine verteilte Last, die man von vorne sieht. `zeichen(p,
  * beschriftung)` baut eines; die Beschriftung trägt das mittlere.
  */
-export function reihe(a, b, abstand, zeichen, beschriftung, hoechstens = 8) {
+export function reihe(a, b, zwischen, zeichen, beschriftung, hoechstens = 8) {
   const g = svgEl('g');
-  const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
-  const anzahl = Math.max(1, Math.min(hoechstens, Math.round(l / abstand)));
+  const anzahl = Math.max(1, Math.min(hoechstens, Math.round(abstand(a, b) / zwischen)));
   const teile = [];
   for (let i = 0; i < anzahl; i += 1) {
     const s = (i + 0.5) / anzahl;

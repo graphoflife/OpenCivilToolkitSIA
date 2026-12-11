@@ -32,9 +32,10 @@ import {
 } from './bs_teile.js';
 import { texte } from './bs_texte.js';
 import { zeichenbereich } from './bs_zeichnung.js';
+import { einpassung, pfad, umrissVon } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import {
-  auswahl, el, melden, svgEl, undListe, wegDurch, zahlfeld,
+  auswahl, el, melden, svgEl, undListe, zahlfeld,
 } from './dom.js';
 import { fenster, fensterOeffnen } from './fenster.js';
 import { kapitelFenster, kapitelPanel, zeilenstand } from './kapitel.js';
@@ -309,14 +310,8 @@ function umrissBild(system, q, breite, hoehe) {
     }), zeile)));
     return svg;
   }
-  const ys = punkte.map((p) => p[0]);
-  const zs = punkte.map((p) => p[1]);
-  const [y0, y1, z0, z1] = [Math.min(...ys), Math.max(...ys), Math.min(...zs), Math.max(...zs)];
-  const rand = 3;
-  const m = Math.min((breite - 2 * rand) / Math.max(y1 - y0, 1e-9), (hoehe - 2 * rand) / Math.max(z1 - z0, 1e-9));
-  const [oy, oz] = [(breite - m * (y1 - y0)) / 2, (hoehe - m * (z1 - z0)) / 2];
-  const bild = ([y, z]) => [oy + m * (y - y0), hoehe - oz - m * (z - z0)];
-  const d = polygone.map((poly) => `${wegDurch(poly.map(bild))} Z`).join(' ');
+  const v = einpassung(umrissVon(punkte), breite, hoehe, { rand: 3 });
+  const d = polygone.map((poly) => pfad(v, poly)).join(' ');
   svg.append(svgEl('path', { d, 'fill-rule': 'evenodd', class: 'bs-umriss-flaeche' }));
   return svg;
 }

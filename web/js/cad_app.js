@@ -541,12 +541,3 @@ export function mitTitel(knoten, texte) {
   return knoten;
 }
 
-/**
- * Was «Alles zeigen» ins Bild nimmt: die kleinsten und grössten
- * Koordinaten der Punkte -- ohne Punkte das Feld `vorgabe`.
- */
-export function umrissVon(punkte, vorgabe) {
-  if (!punkte.length) return vorgabe;
-  const spalten = punkte[0].map((_, i) => punkte.map((p) => p[i]));
-  return [spalten.map((s) => Math.min(...s)), spalten.map((s) => Math.max(...s))];
-}

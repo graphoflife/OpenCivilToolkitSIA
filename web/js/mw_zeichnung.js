@@ -30,9 +30,10 @@
 import {
   mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
+import { umrissVon } from './cad_ansicht.js';
 import {
   amKnoten, auswahlEigenschaften, auswahltitel, cadApp, cadBereichMitListe, laengenzeile, lagefelder, listeDes,
-  meldungenJe, meldungszeilen, teilname, umrissVon, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
+  meldungenJe, meldungszeilen, teilname, vorgabe, vorgabenVon, zahlfeldMitVar, zugleich,
 } from './cad_app.js';
 import { rechteckBefehl } from './cad_befehle.js';
 import { teilarten } from './cad_modell.js';

@@ -115,6 +115,20 @@ v.einpassen(schraeg, [[0, 0, 0], [10, 6, 4]], { rand: 20 });
 const ecken = [];
 for (const x of [0, 10]) for (const y of [0, 6]) for (const zz of [0, 4]) ecken.push(v.nachBild(schraeg, [x, y, zz]));
 erg.eingepasst = ecken.every(([x, h]) => x >= 19.99 && x <= 380.01 && h >= 19.99 && h <= 380.01);
+// Einpassen ohne Ansicht: mittig mit Rand; eine Richtung ohne Ausdehnung
+// begrenzt nicht, ein Punkt zeigt eine Einheit; das Bild so hoch wie nötig.
+erg.einpassung = [
+  v.einpassung([[0, 0], [10, 5]], 120, 100, { rand: 10 }),
+  v.einpassung([[0, 2], [10, 2]], 120, 100, { rand: 10 }).massstab,
+  v.einpassung([[3, 3], [3, 3]], 120, 100, { rand: 10 }).massstab,
+  v.einpassung([[0, 0], [10, 5]], 120, 400,
+    { rand: { oben: 5, rechts: 10, unten: 15, links: 10 }, nachInhalt: true }),
+];
+// Ein einzelner Knoten: «Alles zeigen» nimmt eine Einheit ringsum, in den Grenzen der Ansicht.
+const einzeln = { ...v.ansichtNeu([0.2, 50]), breite: 400, hoehe: 300 };
+v.einpassen(einzeln, [[2, 3], [2, 3]], { rand: 20 });
+erg.einzeln = [einzeln.massstab, r(v.nachBild(einzeln, [2, 3]))];
+erg.einheit = [m.einheit([3, 4]), m.einheit([0, 0])];
 erg.raster = [v.rasterschritt(1, 30), v.rasterschritt(1, 3), v.rasterschritt(0.5, 2)];
 
 // Die Ansicht im Raum: die vier Ansichten, Drehen um einen Punkt, die Arbeitsebene.
@@ -227,6 +241,20 @@ class TestZeichenfensterMitAchsen(unittest.TestCase):
 
     def test_alles_zeigen_im_raum(self):
         self.assertTrue(self.erg["eingepasst"])
+
+    def test_einpassen_ohne_ansicht(self):
+        mittig, ohne_hoehe, punkt, nach_inhalt = self.erg["einpassung"]
+        self.assertEqual(mittig, {"massstab": 10, "ursprung": [10, 75], "hoehe": 100})
+        self.assertEqual(ohne_hoehe, 10)
+        self.assertEqual(punkt, 80)
+        # Oben 5 Bildpunkte Rand, unten 15: der Umriss 50 hoch, das Bild 70.
+        self.assertEqual(nach_inhalt, {"massstab": 10, "ursprung": [10, 55], "hoehe": 70})
+
+    def test_alles_zeigen_bei_einem_knoten(self):
+        self.assertEqual(self.erg["einzeln"], [50, [200, 150]])
+
+    def test_einheit(self):
+        self.assertEqual(self.erg["einheit"], [[0.6, 0.8], [0, 0]])
 
     def test_rasterschritt(self):
         self.assertEqual(self.erg["raster"], [1, 5, 10])

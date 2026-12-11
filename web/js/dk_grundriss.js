@@ -38,10 +38,10 @@
  */
 
 import {
-  ansichtNeu, einpassen, nachBild, pfad, zahlText,
+  ansichtNeu, einpassen, nachBild, pfad, umrissVon, zahlText,
 } from './cad_ansicht.js';
-import { mitTitel, umrissVon } from './cad_app.js';
-import { flaecheVon, innen } from './cad_modell.js';
+import { mitTitel } from './cad_app.js';
+import { abstand, einheit, flaecheVon, innen, minus } from './cad_modell.js';
 import { el, svgEl, wegDurch } from './dom.js';
 
 /** So klein wird eine Stütze im Bild höchstens, in px -- sonst verschwände sie beim Herauszoomen. */
@@ -138,9 +138,9 @@ function beschriftungsort(punkte) {
  * Seiten der Linie `p`–`q` (Bildpunkte).
  */
 function schraffur(p, q) {
-  const lang = Math.hypot(q[0] - p[0], q[1] - p[1]);
+  const lang = abstand(p, q);
   if (lang < 1) return '';
-  const t = [(q[0] - p[0]) / lang, (q[1] - p[1]) / lang];
+  const t = einheit(minus(q, p));
   const n = [-t[1], t[0]];
   const teile = [];
   for (let s = SCHRAFFUR / 2; s < lang; s += SCHRAFFUR) {
@@ -349,11 +349,11 @@ export function grundriss(v, decke, daten, {
     const punkte = orte([s.von, s.bis]);
     if (!punkte) continue;
     const [p, q] = punkte.map((x) => nachBild(v, x));
-    const lang = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const lang = abstand(p, q);
     schnitte.append(mitTitel(svgEl('path', { d: pfad(v, punkte, false), class: klasse('dk-schnitt', s.kennung) }),
       [`Schnitt ${s.kennung}: ${s.von} → ${s.bis}`, ...texte(s.kennung)]));
     if (lang < 1) continue;
-    const t = [(q[0] - p[0]) / lang, (q[1] - p[1]) / lang];
+    const t = einheit(minus(q, p));
     for (const [ende, weg] of [[p, -1], [q, 1]]) {
       schnitte.append(svgEl('path', {
         d: `M${(ende[0] - t[1] * 7).toFixed(1)} ${(ende[1] + t[0] * 7).toFixed(1)} `

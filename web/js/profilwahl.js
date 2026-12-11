@@ -21,6 +21,7 @@
  */
 
 import { wahlSchalter } from './bausteine.js';
+import { einpassung, pfad, umrissVon } from './cad_ansicht.js';
 import { auswahl, svgEl, zahlfeld } from './dom.js';
 import { katalog } from './zustand.js';
 
@@ -53,13 +54,8 @@ export function reiheVon(profil) {
  */
 function reihenbild(skizze) {
   const teile = skizze.polygone.map((p) => p.punkte);
-  const ys = teile.flat().map((p) => p[0]);
-  const zs = teile.flat().map((p) => p[1]);
-  const [y0, y1, z0, z1] = [Math.min(...ys), Math.max(...ys), Math.min(...zs), Math.max(...zs)];
-  const s = 20 / Math.max(y1 - y0, z1 - z0, 1e-9);
-  const [oy, oz] = [12 - (s * (y0 + y1)) / 2, 12 + (s * (z0 + z1)) / 2];
-  const d = teile.map((t) => `M${t.map(([y, z]) => `${(oy + s * y).toFixed(2)} ${(oz - s * z).toFixed(2)}`)
-    .join(' L')} Z`).join(' ');
+  const v = einpassung(umrissVon(teile.flat()), 24, 24, { rand: 2 });
+  const d = teile.map((t) => pfad(v, t)).join(' ');
   const svg = svgEl('svg', { viewBox: '0 0 24 24', class: 'sinnbild', 'aria-hidden': 'true' });
   svg.append(svgEl('path', { d, fill: 'currentColor', 'fill-rule': 'evenodd' }));
   return svg;

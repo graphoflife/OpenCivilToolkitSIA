@@ -30,9 +30,10 @@
  */
 
 import { wahlSchalter } from './bausteine.js';
+import { umrissVon } from './cad_ansicht.js';
 import {
   amKnoten, cadApp, cadBereichMitListe, frischeAntwort, listeDes, listeZeichnen, meldungenJe, teilAnlegen,
-  teilname, umrissVon, vorgabenVon,
+  teilname, vorgabenVon,
 } from './cad_app.js';
 import { teilarten } from './cad_modell.js';
 import {

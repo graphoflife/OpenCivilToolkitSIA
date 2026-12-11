@@ -175,14 +175,22 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         Zeichenfenster lesen sie.
   - [x] Die Zahl der Lasten je Lastfall aus dem Kern (siehe 5.2).
 - [x] 5.6 Erdbeben-Verlauf aus dem Kern (2026-12-11)
-- [ ] 5.7 Balkensystem:
+- [x] 5.7 Balkensystem (2026-12-11):
   - [x] Werkstoffe: aus den Zeichendaten der Platte oder Analyse
         (2026-12-11)
   - [x] Woher ein Querschnitt kommt (`querschnittsarten[].bezug`, 2026-12-11)
   - [x] Lastregeln, Halt und Schrittweiten aus dem Katalog (2026-12-11)
   - [x] Vorsilben aus der Tafel der Teile im Kern (2026-12-11)
   - [x] eben oder räumlich einmal: kein eigenes `raum` mehr (2026-12-11)
-- [ ] 5.8 Bildgeometrie einmal (`achsen.js`)
+- [x] 5.8 Bildgeometrie einmal (2026-12-11)
+  - [x] Einpassen an einer Stelle: `einpassung` in `cad_ansicht.js` für
+        sechs Bilder und das Zeichenfenster (`einpassen`); `umrissVon` von
+        `cad_app.js` dorthin.
+  - [x] Zettel und Beschriftung der Spitzenwerte in `achsen.js`
+        (`zeigerEinrichten`, `anschreiben`) für Balkendiagramme, den
+        Schnitt der Decke und die Konsole; dazu `fest`.
+  - [x] Eine Richtung auf Länge 1: `einheit` in `cad_modell.js`, statt
+        elfmal von Hand.
 - [ ] 5.9 Hilfetexte und Namensregeln einmal
 - [ ] 5.10 Einstellungen des Programms: je Tat ein Weg
 

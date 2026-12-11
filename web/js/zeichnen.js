@@ -11,7 +11,7 @@
  * Achsen und wo ein Punkt im Bild liegt.
  */
 
-import { achsenkreuz, schrittweite } from './achsen.js';
+import { achsenkreuz, schrittweite, zeigerEinrichten } from './achsen.js';
 import { el, stilfarbe, svgEl } from './dom.js';
 
 const BREITE = 560;
@@ -195,49 +195,34 @@ export function bildZeichnen(bild) {
   }
 
   const huelle = el('div.py-bild', {}, [svg]);
-  zeigerEinrichten(huelle, svg, reihen, x, y, kategorien);
+  zeigerAn(huelle, svg, reihen, x, y, kategorien);
   return huelle;
 }
 
-/** Beim Darüberfahren: der nächste Punkt, mit Reihe und Werten. */
-function zeigerEinrichten(huelle, svg, reihen, x, y, kategorien) {
+/**
+ * Beim Darüberfahren: der nächste Punkt, mit Reihe und Werten -- ein Ring
+ * in der Farbe seiner Reihe (`zeigerEinrichten` in achsen.js).
+ */
+function zeigerAn(huelle, svg, reihen, x, y, kategorien) {
   const punkte = reihen.flatMap((r) => r.x.map((xi, i) => (
     xi === null || r.y[i] === null ? null
       : { px: x(xi), py: y(r.y[i]), xi, yi: r.y[i], name: r.name, farbe: r.farbe })))
     .filter(Boolean);
   if (!punkte.length) return;
-  const zettel = el('div.py-zettel', { hidden: true });
-  const ring = svgEl('circle', { r: 5, fill: 'none', 'stroke-width': 2, visibility: 'hidden' });
-  svg.append(ring);
-  huelle.append(zettel);
-  const verbergen = () => {
-    zettel.hidden = true;
-    ring.setAttribute('visibility', 'hidden');
-  };
-  const zeigen = (e) => {
-    const rahmen = svg.getBoundingClientRect();
-    if (!rahmen.width) return;
-    const f = BREITE / rahmen.width;
-    const [mx, my] = [(e.clientX - rahmen.left) * f, (e.clientY - rahmen.top) * f];
+  const finden = ([mx, my]) => {
     let beste = null;
     for (const p of punkte) {
       const d = Math.hypot(p.px - mx, p.py - my);
       if (d <= 24 && (!beste || d < beste.d)) beste = { ...p, d };
     }
-    if (!beste) return verbergen();
+    if (!beste) return null;
     const xText = kategorien ? kategorien[Math.round(beste.xi)] : String(+beste.xi.toPrecision(6));
-    zettel.replaceChildren(...[beste.name, `x = ${xText}`, `y = ${+beste.yi.toPrecision(6)}`]
-      .filter(Boolean).map((t) => el('div', { text: t })));
-    zettel.hidden = false;
-    ring.setAttribute('cx', beste.px.toFixed(1));
-    ring.setAttribute('cy', beste.py.toFixed(1));
-    ring.setAttribute('stroke', beste.farbe);
-    ring.setAttribute('visibility', 'visible');
-    zettel.style.left = `${Math.min(beste.px / f + 12, rahmen.width - 150)}px`;
-    zettel.style.top = `${beste.py / f + 12}px`;
-    return undefined;
+    return {
+      ort: [beste.px, beste.py], farbe: beste.farbe,
+      text: [beste.name, `x = ${xText}`, `y = ${+beste.yi.toPrecision(6)}`].filter(Boolean),
+    };
   };
-  svg.addEventListener('pointermove', zeigen);
-  svg.addEventListener('pointerdown', zeigen);
-  svg.addEventListener('pointerleave', verbergen);
+  zeigerEinrichten(huelle, svg, finden, {
+    zettel: el('div.py-zettel'), marke: svgEl('circle', { r: 5, fill: 'none', 'stroke-width': 2 }),
+  });
 }
