@@ -47,8 +47,7 @@ from opencivil.projekt.decke import DIAGRAMMGROESSEN as DECKENGROESSEN
 from opencivil.projekt.decke import VORSILBEN as DECKENVORSILBEN
 from opencivil.projekt.felder import wahl_von
 from opencivil.projekt.feldkatalog import eintragsklassen, feldangaben
-from opencivil.projekt.materialfelder import erste_materialien
-from opencivil.projekt.projekt import APPLISTEN, Projekt
+from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.qa_elemente import SCHNITTE
 from opencivil.querschnitt import profilblech
 from opencivil.querschnitt.bauweise import BEWEHRT
@@ -216,21 +215,12 @@ def katalog() -> dict:
         # Hinweis (:func:`_vorgaben`). Bis 2026-11-20 schrieben die Masken
         # das ab.
         "vorgaben": {name: _vorgaben(cls) for name, cls in klassen.items() if cls.VORGABEN},
-        # Was ein neuer Eintrag einer Liste des Projekts mitbringt -- je
-        # Bauteilart und das Skript der App «Python». Eine neue Art hat ihre
-        # Vorlage damit von selbst. Dazu ein neues Projekt der Mappe
-        # (:func:`_neues_projekt`).
-        "neu": {**{liste: _vorlage(klasse) for liste, (klasse, _) in APPLISTEN.items()},
-                "projekte": _neues_projekt()},
-        # Wie ein neuer Eintrag einer App heisst, vor seiner Nummer: «Platte 1»
-        # -- und ein neues Projekt der Mappe.
-        "staemme": {**{liste: klasse.STAMM for liste, (klasse, _) in APPLISTEN.items()},
-                    "projekte": Projekt.STAMM},
-        # Welche Felder eines neuen Eintrags das erste Material welcher Art
-        # nehmen -- «+» setzt sie, wie die Sandbox im Kern
-        # (:func:`~opencivil.projekt.materialfelder.erste_materialien`).
-        "erste_materialien": {liste: erste_materialien(klasse.frisch())
-                              for liste, (klasse, _) in APPLISTEN.items()},
+        # Ein neues Projekt der Mappe, wie «+» oben links es anlegt, und wie
+        # es heisst, vor seiner Nummer: «Projekt 2» (:func:`_neues_projekt`).
+        # Einen neuen Eintrag einer App legt seit 2026-12-11 der Kern selbst
+        # an (``eintrag_anlegen`` im Dienst); bis dahin standen hier je Liste
+        # seine Vorlage, sein Stamm und seine ersten Materialien.
+        "neues_projekt": {"vorlage": _neues_projekt(), "stamm": Projekt.STAMM},
         # Die Wahlen einer Durchstanzstelle -- je ein Schalter -- und welche
         # Felder der Nachweis mit jeder Stellung liest.
         "durchstanzen": durchstanzdaten.wahlen(),

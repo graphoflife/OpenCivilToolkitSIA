@@ -19,7 +19,7 @@ from opencivil.projekt import Projekt
 from opencivil.projekt.beispielsammlung import SAMMLUNG
 from opencivil.projekt.feldkatalog import eintragsklassen, katalogname
 from opencivil.projekt.materialfelder import (
-    erste_materialien, erstes_material, ersten_setzen, materialfelder, wirkt,
+    erstes_material, ersten_setzen, materialfelder, wirkt,
 )
 from opencivil.projekt.projekt import APPLISTEN
 from opencivil.web import katalogdaten
@@ -96,8 +96,6 @@ class TestMaterialfelder(unittest.TestCase):
         """Auch wo es nicht wirkt: wer den Pfahl zum Bohrpfahl macht, findet den Beton gewählt."""
         p = Projekt.neu()
         klasse = APPLISTEN["pfaehle"][0]
-        self.assertEqual(erste_materialien(klasse.frisch()),
-                         {"beton": "beton", "stahl": "betonstahl", "wasser": "fluessigkeit"})
         pf = klasse.frisch()
         pf.art = Pfahlart.MIKROPFAHL
         ersten_setzen(pf, p.materialien)

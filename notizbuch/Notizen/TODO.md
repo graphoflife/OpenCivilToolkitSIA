@@ -145,6 +145,8 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         setzt; ν unter 0.5 verlangt die Mechanik, keine Norm. Nicht
         geändert: eine neue Grenze ist eine neue Regel.
 - [ ] 5.2 «+», Kopieren und Löschen über den Kern
+  - [x] Die Einträge der Apps und die Materialien (2026-12-11)
+  - [ ] Lastfälle und Kombinationen
 - [ ] 5.3 Querschnittsanalyse: alle Elementarten wie `qa_umriss.js`
 - [ ] 5.4 Interaktionsdiagramm: Grössen aus dem Kern
   - [ ] Die Diagramme der Platte und der Querschnittsanalyse schreiben

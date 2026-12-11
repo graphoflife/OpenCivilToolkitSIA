@@ -17,16 +17,23 @@
  * Sorte, die bleibt, wie sie ist, eine feste Sorte (`festeSorte`).
  */
 
+import { api } from './api.js';
 import { karte } from './bausteine.js';
 import { auswahl, el, melden } from './dom.js';
 import { dialogFenster } from './fenster.js';
 import { festeSorte } from './material.js';
-import { ausVorlage, freieKennung, katalog, projektAendern, waehlen, zustand } from './zustand.js';
+import {
+  eintragVon, katalog, kernTat, waehlen, zustand,
+} from './zustand.js';
 
 /** Was der Katalog über eine Materialart sagt. */
 const artVon = (art) => katalog('materialarten', art);
 
-/** Der erste freie Name eines eigenen Materials -- BE1, BE2 ... */
+/**
+ * Der erste freie Name eines eigenen Materials -- BE1, BE2 ... --, nur für
+ * das Fenster: angelegt und benannt wird es im Kern (`eigener_name`), und
+ * die Meldung danach nennt den Namen, den es dort bekam.
+ */
 function eigenerName(art) {
   const vorsilbe = artVon(art).eigene;
   const vergeben = new Set(zustand.projekt.materialien.map((m) => m.name || m.sorte));
@@ -35,36 +42,19 @@ function eigenerName(art) {
   return `${vorsilbe}${i}`;
 }
 
-function anlegen(schliessen, art, sorte, eigen) {
-  const kennung = freieKennung(artVon(art).kennung);
-  const name = eigen ? eigenerName(art) : sorte;
-  projektAendern((p) => {
-    p.materialien.push(ausVorlage('material', {
-      kennung, art, sorte, name, eigenstaendig: eigen,
-    }));
-  });
+/** Legt das Material im Kern an (`material_anlegen`), schliesst das Fenster und wählt es. */
+async function anlegen(schliessen, art, sorte, eigen) {
+  let kennung;
+  try {
+    ({ kennung } = await kernTat((p) => api.materialAnlegen(p, art, sorte, eigen)));
+  } catch (fehler) {
+    melden(`Nicht angelegt: ${fehler.message}`, true);
+    return;
+  }
   schliessen();
   waehlen({ art: 'material', kennung });
-  melden(eigen ? `«${name}» angelegt, nach ${sorte}.` : `${festeSorte(art).gross} ${sorte} angelegt.`);
-}
-
-/**
- * Die Kopie eines Materials ist immer ein eigenes (Benutzer, 2026-10-19):
- * eine Normsorte gibt es im Projekt nur einmal. Sie heisst wie jedes eigene
- * BE2, S3 ..., steht gleich hinter dem Original, nimmt dessen Sorte als
- * Vorlage und seine Abweichungen mit.
- */
-export function materialKopieren(material) {
-  const kennung = freieKennung(artVon(material.art).kennung);
-  const name = eigenerName(material.art);
-  projektAendern((p) => {
-    const i = p.materialien.findIndex((x) => x.kennung === material.kennung);
-    p.materialien.splice(i + 1, 0, {
-      ...structuredClone(p.materialien[i]), kennung, name, eigenstaendig: true,
-    });
-  });
-  waehlen({ art: 'material', kennung });
-  melden(`«${name}» angelegt, eine Kopie von ${material.name || material.sorte}.`);
+  melden(eigen ? `«${eintragVon(kennung).name}» angelegt, nach ${sorte}.`
+    : `${festeSorte(art).gross} ${sorte} angelegt.`);
 }
 
 /** Öffnet das Fenster für ein neues Material dieser Art: 'beton', 'betonstahl', 'baustahl' … */

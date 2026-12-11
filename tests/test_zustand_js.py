@@ -21,7 +21,7 @@ import subprocess
 import unittest
 from pathlib import Path
 
-from opencivil.projekt.projekt import kopie_name, naechster_name
+from opencivil.projekt.projekt import naechster_name
 
 WURZEL = Path(__file__).resolve().parents[1]
 NODE = shutil.which("node")
@@ -81,8 +81,7 @@ ergebnis.sandbox = [z.istSandbox('q2'), z.istSandbox('q1'),
                     z.inSandbox('querschnitt.q1.nachweis.mn.x'), z.inSandbox('beton.b1.f_ck')];
 
 const liste = (namen) => namen.map((name) => ({ name }));
-ergebnis.namen = NAMEN.map(([stamm, namen]) => [z.naechsterName(stamm, liste(namen)),
-                                                z.kopieName(stamm, liste(namen))]);
+ergebnis.namen = NAMEN.map(([stamm, namen]) => z.naechsterName(stamm, liste(namen)));
 
 // Gefragt zu einem Stand: geändert oder ein anderes Projekt, und die Antwort gilt nicht.
 const frage = (p) => new Promise((fertig) => { setTimeout(() => fertig(p.name), 0); });
@@ -118,7 +117,7 @@ process.stdout.write(JSON.stringify(ergebnis));
 #: Je ein Name und die Namen, die die Liste schon hat -- für einen neuen
 #: Eintrag der Stamm, für eine Kopie das Original.
 NAMEN = [["Platte", []], ["Platte", ["Platte 1", "Platte 3"]],
-         ["Decke", ["Decke", "Decke (Kopie)", "Decke (Kopie 3)"]], ["Decke", ["Decke (Kopie 2)"]]]
+         ["Tragsicherheit", ["Tragsicherheit 2", "Tragsicherheit"]]]
 
 
 @unittest.skipUnless(NODE, "ohne node")
@@ -207,10 +206,9 @@ class TestEintraegeUeberIhreKennung(unittest.TestCase):
         self.assertEqual(danach, 7)
 
     def test_namen_wie_im_kern(self):
-        """«+» und ⧉ benennen in der Seite, ohne auf den Kern zu warten -- gleich wie er."""
+        """Eine neue Zeile und ein neues Projekt heissen in der Seite wie im Kern."""
         self.assertEqual(self.ergebnis["namen"],
-                         [[naechster_name(name, namen), kopie_name(name, namen)]
-                          for name, namen in NAMEN])
+                         [naechster_name(name, namen) for name, namen in NAMEN])
 
 
 if __name__ == "__main__":

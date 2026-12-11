@@ -822,6 +822,41 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     kommt nach 5–50 ms, hinter einer laufenden Rechnung nach 77 ms. Die
     Masse der Blechdecke nimmt der Entwurf der Vorlage an; unter der Skizze
     steht, warum er so nicht geht.
+- **5.2 «+», Kopieren, Löschen und Zurücksetzen über den Kern**
+  (2026-12-11). Erster Teil: die Einträge der Apps und die Materialien;
+  Lastfälle und Kombinationen folgen.
+  - Vorher: Die Seite legte einen neuen Eintrag selbst an, nach einer
+    Vorlage aus dem Katalog, mit eigener Kennung und eigenem Namen, und
+    ebenso eine Kopie. Der Kern tat dasselbe noch einmal für den Zugang von
+    Claude; ein Test hielt die Namen beider gleich. Vor dem Löschen fragte
+    die Seite den Kern, wer noch darauf zeigt (`verweise`), und löschte
+    dann selbst.
+  - Jetzt schickt jeder Knopf seine Tat an den Kern (`eintrag_anlegen`,
+    `material_anlegen`, `eintrag_kopieren`, `eintrag_loeschen`,
+    `sandbox_zuruecksetzen`). Zurück kommt das ganze Projekt danach und der
+    Eintrag, der danach gewählt ist (`kernTat` in `zustand.js`). Auch ein
+    Beispiel in der Sandbox gibt das ganze Projekt zurück, statt Sandboxen,
+    Materialien und Zähler einzeln, die die Seite einsetzte.
+  - Beispiel: Ohne Beton im Projekt gibt «+» bei den Platten jetzt
+    «Platte 1», und die Platte sagt grau «Beton: noch kein Material
+    gewählt» (Benutzer, 2026-12-10). Vorher stand rot «Zuerst Beton
+    anlegen.», und es gab keine Platte.
+  - Wer ein Material löschen will, auf das noch etwas zeigt, liest rot
+    «Nicht gelöscht: Material 'C30/37': bleibt, solange noch darauf zeigt:
+    Platte 'Decke über EG', …» – den Satz des Kerns, den auch Claude
+    bekommt. Vorher: «„C30/37" verwendet von: Decke über EG, …».
+  - Der Kern kopiert jetzt auch ein Material, wie es die Seite tat: die
+    Kopie ist ein eigenes, BE1, gleich hinter dem Original. Nach ↺ ist die
+    Sandbox gewählt; vorher blieb gewählt, was es war.
+  - Weg fallen: in der Seite die Vorlage neuer Einträge, ihre Kennungen und
+    Namen (`nachVorlage`, `freieKennung`, `kopieName`, `materialKopieren`)
+    und was «+» an Materialien verlangte (`braucht`); die Anfrage
+    `verweise`; im Katalog `neu`, `staemme` und `erste_materialien` je App.
+    Es bleibt die Vorlage eines neuen Projekts der Mappe (`neues_projekt`).
+  - Im Browser geprüft: «+», Kopieren, Löschen und ↺ bei Platten, Decken,
+    Python und Materialien, das Fenster «Neues Material» (eigen und
+    Normsorte), Beispiele laden – auch eines, das drei weitere Sandboxen
+    und S355 mitbringt. Die Antwort kommt nach 50–280 ms.
 
 ---
 

@@ -165,6 +165,15 @@ export const api = {
    * wie bis 2026-11-20 gespeichert. Mit `frisch` beginnt jede Sandbox neu.
    */
   mappeOeffnen: (mappe, frisch = false) => ruf('mappe_oeffnen', { mappe, frisch }),
+  // Je eine Tat am Projekt -- «+», ⧉, ×, ↺ --, zurück das Projekt danach und die
+  // Kennung, die danach gewählt ist (`kernTat` in zustand.js).
+  eintragAnlegen: (projekt, liste) => ruf('eintrag_anlegen', { projekt, liste }),
+  /** Eine Normsorte der Art `art` -- mit `eigen` ein eigenes Material nach ihr. */
+  materialAnlegen: (projekt, art, sorte, eigen) => ruf('material_anlegen', {
+    projekt, art, sorte, eigen,
+  }),
+  eintragKopieren: (projekt, kennung) => ruf('eintrag_kopieren', { projekt, kennung }),
+  eintragLoeschen: (projekt, kennung) => ruf('eintrag_loeschen', { projekt, kennung }),
   /** Die Sandbox der Liste `liste`, frisch -- mit ihrer Kennung, an ihrem Platz. */
   sandboxZuruecksetzen: (projekt, liste) => ruf('sandbox_zuruecksetzen', { projekt, liste }),
   /** Die Beispiele der Sandbox einer App: je Titel, Beschreibung und welche Sandboxen es mit füllt. */
@@ -175,8 +184,6 @@ export const api = {
    */
   sandboxbeispielLaden: (projekt, liste, titel) => ruf('sandboxbeispiel_laden',
     { projekt, liste, titel }),
-  /** Die Bauteile, die auf diese Kennung zeigen -- als Material oder als Querschnitt. */
-  verweise: (projekt, kennung) => ruf('verweise', { projekt, kennung }),
   /**
    * Was an einem Eintrag falsch würde, wenn ein Feld ihn so änderte --
    * `{grund}`, leer, wenn nichts Neues: `liste` ist die Liste des Projekts,

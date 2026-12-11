@@ -432,7 +432,7 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
 
     def test_katalog(self):
         k = katalog()
-        self.assertEqual(k["neu"]["pfaehle"]["schichten"][0]["name"], "Schicht 1")
+        self.assertEqual(Projekt.neu().eintrag_anlegen("pfaehle").schichten[0].name, "Schicht 1")
         self.assertEqual(k["felder"]["pfahl"]["D"]["einheit"], "mm")
         self.assertEqual(k["felder"]["pfahlschicht"]["q_s"]["einheit"], "kPa")
         self.assertEqual(k["felder"]["pfahlkombination"]["N_Ed"]["einheit"], "kN")

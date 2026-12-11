@@ -1,5 +1,5 @@
 ---
-erzeugt: 09a51610182d
+erzeugt: df907e6c8a8b
 art: modul
 tags: [modul]
 ---
@@ -18,8 +18,7 @@ dasteht:
   wirken ([[opencivil.projekt.materialfelder#wirkende|wirkende]]; Benutzer, 2026-12-10). Dieselben prueft der
   Aufbau, bevor er rechnet;
 * welches Material ein neuer Eintrag nimmt – je Feld das erste seiner
-  ersten Art ([[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]]), und wo die Oberflaeche es setzt
-  ([[opencivil.projekt.materialfelder#erste_materialien|erste_materialien]], im Katalog);
+  ersten Art ([[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]]), fuer «+» wie fuer die Sandbox;
 * was der Aufbau liest ([[opencivil.projekt.aufbau.kern#material_von|material_von]])
   und was die Maske zeigt: die Arten (`stoffe`) und wann die Wahl dasteht
   (`wirkt`) kommen mit den Feldangaben
@@ -161,16 +160,6 @@ gewaehltes bleibt, wie der Beton einer Platte, die ein Skript mit
 `beton=` anlegt. Nur fuer einen neuen Eintrag: in einer gezeichneten
 Flaeche hiesse ein leeres Material eine Aussparung.
 
-### erste_materialien
-
-```python
-def erste_materialien(eintrag: Any) -> Dict[str, str]
-```
-
-Fuer die Oberflaeche, die einen neuen Eintrag selbst anlegt: je
-Materialfeld eines frischen `eintrag`, auf seinem Weg, die Art, deren
-erstes Material es nimmt – wie [[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]].
-
 
 ## Braucht
 
@@ -197,5 +186,4 @@ erstes Material es nimmt – wie [[opencivil.projekt.materialfelder#ersten_setze
 - [[opencivil.projekt.profile]]
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.projekt.spannglieder]]
-- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichengeometrie]]

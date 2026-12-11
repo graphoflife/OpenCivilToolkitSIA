@@ -304,6 +304,29 @@ export async function kernAntwort(frage) {
   return antwort;
 }
 
+/**
+ * Eine Tat des Kerns am gezeigten Projekt -- «+», ⧉, ×, ↺, ein Beispiel
+ * laden --: `frage(projekt)` schickt sie, zurück kommt das Projekt danach,
+ * ganz, und was die Tat dazu sagt, etwa `kennung`, den Eintrag, der danach
+ * gewählt ist. Es tritt an die Stelle des gezeigten, in einer Änderung; kam
+ * die Antwort zu spät (`kernAntwort`), wirft sie, und nichts ändert sich.
+ * Bis 2026-12-11 baute die Seite neue Einträge, Kopien und ihre Kennungen
+ * selbst, neben dem Kern, der dasselbe für den Zugang von Claude tat.
+ */
+export async function kernTat(frage) {
+  const antwort = await kernAntwort(frage);
+  projektUebernehmen(antwort.projekt);
+  return antwort;
+}
+
+/** Das Projekt, wie es der Kern zurückgibt (`kernTat`), an der Stelle des gezeigten. */
+export function projektUebernehmen(projekt) {
+  projektAendern((p) => {
+    for (const schluessel of Object.keys(p)) delete p[schluessel];
+    Object.assign(p, projekt);
+  });
+}
+
 /** Je Kennung, was sich die Ansichten merken -- siehe `ansichtVon`. */
 const ansichten = new Map();
 
@@ -312,7 +335,7 @@ const ansichten = new Map();
  * Schnitt eines Diagramms, die letzte Antwort des Kerns. Ansichtssache, nicht
  * Teil des Projekts. Wer einen Eintrag löscht, vergisst es
  * (`ansichtVergessen`); ein neuer hat eine Kennung, die es nie gab
- * (`freieKennung`), und damit nichts vom alten.
+ * (`freie_kennung` im Kern), und damit nichts vom alten.
  */
 export function ansichtVon(kennung) {
   if (!ansichten.has(kennung)) ansichten.set(kennung, {});
@@ -336,8 +359,8 @@ export function ansichtVergessen(kennung) {
 
 /**
  * Der Eintrag mit dieser Kennung, in welcher Liste des Projekts er auch
- * steht -- oder null. Kennungen sind im Projekt eindeutig (`freieKennung`),
- * darum braucht es den Namen der Liste nicht.
+ * steht -- oder null. Kennungen sind im Projekt eindeutig (`freie_kennung`
+ * im Kern), darum braucht es den Namen der Liste nicht.
  */
 export function eintragVon(kennung) {
   return fundort(kennung)?.eintrag ?? null;
@@ -471,16 +494,6 @@ export function neueKennung(besitzer, vorsilbe, eintraege) {
 }
 
 /**
- * Die Kennung eines neuen Eintrags des Projekts: «q3», nie vergeben in
- * einer Liste des Projekts -- gleich welcher App; eine neue App braucht
- * dafür hier nichts.
- */
-export function freieKennung(vorsilbe) {
-  const p = zustand.projekt;
-  return neueKennung(p, vorsilbe, Object.values(p).filter(Array.isArray).flat());
-}
-
-/**
  * Was der Kern im Katalog unter diesem Pfad sagt: `katalog('balkensystem',
  * 'lastarten')`. Der Katalog kommt beim Start mit dem Projekt (app.js), wer
  * ein Projekt vor sich hat, hat auch ihn. Fehlt ein Schlüssel, passen Kern
@@ -539,10 +552,10 @@ export function ausVorlage(art, felder) {
 }
 
 /**
- * «Tragsicherheit 3» -- die kleinste Nummer, die in der Liste noch frei ist.
- * Wie ein neuer Eintrag einer App heisst, legt der Kern fest (`naechster_name`
- * in opencivil/projekt/projekt.py, der Stamm im Katalog unter `staemme`);
- * hier dasselbe, damit «+» nicht auf ihn wartet. Ein Test hält beide gleich.
+ * «Tragsicherheit 3» -- die kleinste Nummer, die in der Liste noch frei ist:
+ * für eine neue Zeile in einem Eintrag und ein neues Projekt der Mappe.
+ * Wie `naechster_name` in opencivil/projekt/projekt.py, mit dem der Kern
+ * einen neuen Eintrag einer App benennt; ein Test hält beide gleich.
  *
  * Nicht `länge + 1`: nach dem Löschen eines Eintrags ergäbe das einen Namen,
  * den es schon gibt, und der Kern weist doppelte Namen ab.
@@ -552,17 +565,6 @@ export function naechsterName(stamm, eintraege) {
   let i = 1;
   while (vergeben.has(`${stamm} ${i}`)) i += 1;
   return `${stamm} ${i}`;
-}
-
-/**
- * «Decke über EG (Kopie)», dann «… (Kopie 2)» -- der erste Name, den die
- * Liste noch nicht hat. Wie `kopie_name` im Kern; ein Test hält beide gleich.
- */
-export function kopieName(name, eintraege) {
-  const vergeben = new Set(eintraege.map((e) => e.name));
-  let kandidat = `${name} (Kopie)`;
-  for (let i = 2; vergeben.has(kandidat); i += 1) kandidat = `${name} (Kopie ${i})`;
-  return kandidat;
 }
 
 /** Der Namensraum eines Bestandteils im Rechenwerk: `beton.b1`, `querschnitt.q1`. */

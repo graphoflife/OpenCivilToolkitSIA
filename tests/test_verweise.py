@@ -1,16 +1,16 @@
 """
 Wer worauf zeigt: die Materialien und Querschnitte, die ein Bauteil braucht.
 
-Die Oberfläche fragt den Kern, bevor sie ein Material oder Bauteil löscht
-(Dienst ``verweise``). Bis 2026-10-17 hielt sie eine eigene Liste, die den
-Bügelstahl nicht kannte -- er liess sich löschen, und der nächste Lauf
-scheiterte am Verweis ins Leere.
+Ein Material oder Bauteil löscht der Kern nur, wenn niemand mehr darauf
+zeigt (Dienst ``eintrag_loeschen``, seit 2026-12-11). Bis 2026-10-17 hielt
+die Oberfläche eine eigene Liste, die den Bügelstahl nicht kannte -- er
+liess sich löschen, und der nächste Lauf scheiterte am Verweis ins Leere;
+danach fragte sie den Kern, bevor sie selbst löschte (Dienst ``verweise``).
 """
 
 import unittest
 
 from opencivil.projekt import Projekt
-from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst
 
 
@@ -34,12 +34,13 @@ class TestVerweise(unittest.TestCase):
         self.assertEqual(p.verweise("gibtesnicht"), [])
 
     def test_ueber_den_dienst(self):
+        """Die Meldung nennt mit Namen, wer darauf zeigt -- die Seite zeigt sie rot."""
         p = Projekt.beispiel()
-        antwort = dienst.bearbeite("verweise", {"projekt": p.als_dict(), "kennung": "s1"})
-        self.assertEqual(antwort.status, 200)
-        self.assertIn({"kennung": "q1", "name": p.querschnitte[0].name},
-                      antwort.daten["verweise"])
-        ohne = dienst.bearbeite("verweise", {"projekt": p.als_dict()})
+        antwort = dienst.bearbeite("eintrag_loeschen", {"projekt": p.als_dict(), "kennung": "s1"})
+        self.assertEqual(antwort.status, 400)
+        self.assertIn(f"bleibt, solange noch darauf zeigt: Platte '{p.querschnitte[0].name}'",
+                      antwort.daten["fehler"])
+        ohne = dienst.bearbeite("eintrag_loeschen", {"projekt": p.als_dict()})
         self.assertEqual(ohne.status, 400)
 
 
@@ -75,12 +76,12 @@ class TestWasserDerBoeschung(unittest.TestCase):
         nass.schicht([(0, 0), (10, 0)])
         nass.grundwasserspiegel([(0, -1), (10, -1)])
         self.assertEqual(p.verweise(wasser), [nass])
-        antwort = dienst.bearbeite("verweise", {"projekt": p.als_dict(), "kennung": wasser})
-        self.assertEqual(antwort.daten["verweise"], [{"kennung": nass.kennung, "name": "Nass"}])
-        with self.assertRaises(ProjektFehler) as fehler:
-            p.eintrag_loeschen(wasser)
-        self.assertEqual(str(fehler.exception),
+        antwort = dienst.bearbeite("eintrag_loeschen",
+                                   {"projekt": p.als_dict(), "kennung": wasser})
+        self.assertEqual(antwort.daten["fehler"],
                          "Material 'Wasser': bleibt, solange noch darauf zeigt: Böschung 'Nass'.")
+        nass.unendlich_lang()
+        self.assertEqual(p.eintrag_loeschen(wasser).kennung, wasser)
 
 
 if __name__ == "__main__":

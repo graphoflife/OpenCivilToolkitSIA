@@ -145,7 +145,7 @@ class TestWahlDesSystems(unittest.TestCase):
         self.assertEqual(gruppe["nach"], ["plattenart", "system"])
         self.assertEqual(gruppe["felder"]["bodenplatte|buegel"][0]["beschriftung"], "Bügel von oben")
         self.assertEqual(gruppe["felder"]["decke|ancoplus"][0]["beschriftung"], "Ankerköpfe von unten")
-        self.assertEqual(k["neu"]["durchstanzstellen"]["system"], "ancoplus")
+        self.assertEqual(Projekt.neu().eintrag_anlegen("durchstanzstellen").system, "ancoplus")
 
     def test_datei_hin_und_zurueck(self):
         p = projekt(system="buegel", plattenart="bodenplatte")

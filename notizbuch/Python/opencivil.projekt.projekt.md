@@ -1,5 +1,5 @@
 ---
-erzeugt: 41dafe3c3c22
+erzeugt: 92bd7eb6b6e7
 art: modul
 tags: [modul]
 ---
@@ -30,9 +30,9 @@ def naechster_name(stamm: str, namen: Iterable[str]) -> str
 ```
 
 Der Name eines neuen Eintrags: «Platte 1», «Platte 2» … – der erste, den
-es unter `namen` noch nicht gibt. So nennt auch die Oberflaeche, was
-«+» anlegt (`naechsterName`, web/js/zustand.js); ein Test haelt beide
-gleich.
+es unter `namen` noch nicht gibt. So nennt auch die Oberflaeche eine
+neue Zeile in einem Eintrag und ein neues Projekt (`naechsterName`,
+web/js/zustand.js); ein Test haelt beide gleich.
 
 ### kopie_name
 
@@ -41,8 +41,7 @@ def kopie_name(name: str, namen: Iterable[str]) -> str
 ```
 
 Der Name einer Kopie: «Decke über EG (Kopie)», dann «… (Kopie 2)» – der
-erste, den es unter `namen` noch nicht gibt. Wie ⧉ in der Oberflaeche
-(`kopieName`, web/js/zustand.js); ein Test haelt beide gleich.
+erste, den es unter `namen` noch nicht gibt (⧉, [[opencivil.projekt.projekt#Projekt.eintrag_kopieren|Projekt.eintrag_kopieren]]).
 
 ### Projekt
 
@@ -209,6 +208,11 @@ und Name neu – «Decke über EG (Kopie)» ([[opencivil.projekt.projekt#kopie_n
 Kopie der Sandbox ist ein gewoehnlicher Eintrag und heisst wie ein
 neuer, «Platte 1».
 
+Die Kopie eines Materials ist immer ein eigenes (Benutzer,
+2026-10-19): eine Normsorte gibt es im Projekt nur einmal. Sie heisst
+wie jedes eigene, BE2, S3 … ([[opencivil.projekt.projekt#Projekt.eigener_name|eigener_name]]), und nimmt die
+Sorte des Originals als Vorlage und seine Abweichungen mit.
+
 #### Projekt.eintrag_loeschen
 
 ```python
@@ -228,13 +232,13 @@ def _app(self, liste: str) -> Tuple[type, str]
 
 Klasse und Vorsilbe der App mit dieser Liste ([[opencivil.projekt.projekt#Konstanten|APPLISTEN]]).
 
-#### Projekt._ort_in_app
+#### Projekt._ort
 
 ```python
-def _ort_in_app(self, kennung: str) -> Tuple[str, int]
+def _ort(self, kennung: str) -> Tuple[str, int]
 ```
 
-In welcher Liste einer App der Eintrag steht, und an welcher Stelle.
+In welcher Liste der Eintrag steht – der Materialien oder einer App – und wo darin.
 
 #### Projekt.ist_sandbox
 

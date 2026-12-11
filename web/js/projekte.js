@@ -29,7 +29,7 @@ export function projekteZeichnen(behaelter, namensfeld) {
   // Wer gerade tippt, behält, was er getippt hat.
   if (document.activeElement !== namensfeld) namensfeld.value = gezeigt.name;
   const mehrere = mappe.projekte.length > 1;
-  const stoffe = katalog('neu', 'projekte').materialien.map((m) => m.name).join(' und ');
+  const stoffe = katalog('neues_projekt', 'vorlage').materialien.map((m) => m.name).join(' und ');
   return ersetzen(behaelter, el('div.projektreihe', { role: 'tablist', 'aria-label': 'Projekte' }, [
     ...mappe.projekte.map((p) => reiter(p, p === gezeigt, mehrere)),
     el('button.knopf.knopf-zart.projekt-neu', {
@@ -65,15 +65,13 @@ export function namensfeldEinrichten(feld) {
 }
 
 /**
- * Ein neues Projekt nach der Vorlage des Kerns (`katalog.neu.projekte`),
+ * Ein neues Projekt nach der Vorlage des Kerns (`katalog.neues_projekt`),
  * hinter den anderen und gleich gezeigt. Sein Name steht markiert im Feld:
  * wer tippt, benennt es.
  */
 function projektNeu(namensfeld) {
-  const neu = {
-    ...structuredClone(katalog('neu', 'projekte')),
-    name: naechsterName(katalog('staemme', 'projekte'), zustand.mappe.projekte),
-  };
+  const { vorlage, stamm } = katalog('neues_projekt');
+  const neu = { ...structuredClone(vorlage), name: naechsterName(stamm, zustand.mappe.projekte) };
   mappeAendern((m) => m.projekte.push(neu), neu);
   namensfeld.focus();
   namensfeld.select();

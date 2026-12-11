@@ -127,14 +127,64 @@ def mappe_oeffnen(mappe: Any, frisch: bool = False) -> Dict[str, Any]:
     return {"mappe": geoeffnet.als_dict(), "angepasst": angepasst}
 
 
+# -- «+», ⧉, × und ↺ ---------------------------------------------------------
+#
+# Je eine Tat am Projekt, wie sie der Kern tut (:class:`Projekt`): zurueck
+# kommt das Projekt danach und die Kennung, die danach gewaehlt ist
+# (:func:`_danach`). Bis 2026-12-11 tat die Seite das selbst, in JavaScript:
+# mit eigenen Kennungen und Namen und einer Vorlage aus dem Katalog, und «+»
+# ohne Material wies sie ab («Zuerst Beton anlegen»). Jetzt legt «+» an, und
+# was fehlt, sagt der Eintrag grau (Benutzer, 2026-12-10).
+
+
+@anfrage
+def eintrag_anlegen(projekt: Projekt, liste: str) -> Dict[str, Any]:
+    """«+» einer App (:meth:`~opencivil.projekt.projekt.Projekt.eintrag_anlegen`)."""
+    return _danach(projekt, projekt.eintrag_anlegen(liste).kennung)
+
+
+@anfrage
+def material_anlegen(projekt: Projekt, art: str, sorte: str,
+                     eigen: bool = False) -> Dict[str, Any]:
+    """«+» eines Materials: eine Normsorte oder, mit ``eigen``, ein eigenes nach ihr."""
+    return _danach(projekt, projekt.material_anlegen(art, sorte, eigen=eigen).kennung)
+
+
+@anfrage
+def eintrag_kopieren(projekt: Projekt, kennung: str) -> Dict[str, Any]:
+    """
+    ⧉ an einem Eintrag oder Material
+    (:meth:`~opencivil.projekt.projekt.Projekt.eintrag_kopieren`).
+    """
+    return _danach(projekt, projekt.eintrag_kopieren(kennung).kennung)
+
+
+@anfrage
+def eintrag_loeschen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
+    """
+    × an einem Eintrag oder Material -- nicht, solange ein Bauteil auf ihn
+    zeigt: dann sagt der Fehler, welche
+    (:meth:`~opencivil.projekt.projekt.Projekt.eintrag_loeschen`).
+    """
+    projekt.eintrag_loeschen(kennung)
+    return _danach(projekt, "")
+
+
 @anfrage
 def sandbox_zuruecksetzen(projekt: Projekt, liste: str) -> Dict[str, Any]:
     """
-    ↺ an der Sandbox einer App: ``{projekt, liste}`` hinein, die frische
-    Sandbox hinaus -- mit ihrer Kennung, an ihrem Platz
+    ↺ an der Sandbox einer App: frisch, mit ihrer Kennung, an ihrem Platz
     (:meth:`~opencivil.projekt.projekt.Projekt.sandbox_zuruecksetzen`).
     """
-    return {"eintrag": projekt.sandbox_zuruecksetzen(liste).als_dict()}
+    return _danach(projekt, projekt.sandbox_zuruecksetzen(liste).kennung)
+
+
+def _danach(projekt: Projekt, kennung: str) -> Dict[str, Any]:
+    """
+    Das Projekt nach einer Tat -- ganz, mit den Zaehlern seiner Kennungen --
+    und welcher Eintrag danach gewaehlt ist, leer: keiner.
+    """
+    return {"projekt": projekt.als_dict(), "kennung": kennung}
 
 
 @anfrage
@@ -150,14 +200,16 @@ def sandboxbeispiele(liste: str) -> Dict[str, Any]:
 @anfrage
 def sandboxbeispiel_laden(projekt: Projekt, liste: str, titel: str) -> Dict[str, Any]:
     """
-    Ein Beispiel in die Sandbox: ``{projekt, liste, titel}`` hinein; je App
-    ihre neue Sandbox, die Materialien, die das Projekt dafuer neu bekam, und
-    die vergebenen Nummern hinaus (:func:`~opencivil.projekt.beispielsammlung.laden`).
+    Ein Beispiel in die Sandbox (:func:`~opencivil.projekt.beispielsammlung.laden`):
+    das Projekt danach wie bei «+» (:func:`_danach`), dazu die Listen, deren
+    Sandbox es fuellte, und die Namen der Materialien, die das Projekt dafuer
+    neu bekam. Bis 2026-12-11 kamen Sandboxen, Materialien und Zaehler
+    einzeln, und die Seite setzte sie ein.
     """
     geladen = beispielsammlung.laden(projekt, liste, titel)
-    return {"sandboxen": {app: e.als_dict() for app, e in geladen.sandboxen.items()},
-            "materialien": [m.als_dict() for m in geladen.materialien],
-            "vergeben": projekt.vergeben}
+    return {**_danach(projekt, geladen.sandboxen[liste].kennung),
+            "sandboxen": list(geladen.sandboxen),
+            "materialien": [m.anzeigename for m in geladen.materialien]}
 
 
 @anfrage
@@ -312,18 +364,6 @@ def bewehrung_suchen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
 
     antwort["projekt"] = projekt.als_dict()
     return antwort
-
-
-@anfrage
-def verweise(projekt: Projekt, kennung: str) -> Dict[str, Any]:
-    """
-    Wer auf einen Eintrag zeigt: ``{projekt, kennung}`` hinein, die Bauteile
-    mit Kennung und Name hinaus (:meth:`~opencivil.projekt.projekt.Projekt.verweise`).
-    Die Oberflaeche fragt, bevor sie ein Material oder Bauteil loescht --
-    eine eigene Liste dort kannte den Buegelstahl nicht.
-    """
-    return {"verweise": [{"kennung": e.kennung, "name": e.name}
-                         for e in projekt.verweise(kennung)]}
 
 
 @anfrage

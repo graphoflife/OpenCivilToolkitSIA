@@ -11,7 +11,6 @@ from opencivil.projekt import (
 )
 from opencivil.projekt.lesen import inhalt_pruefen
 from opencivil.querschnitt.vorlagen import rechteck_der_skripte
-from opencivil.web import katalogdaten
 from tests.karten import karte, saetze, zeilen
 from tests.unfertig import meldung
 
@@ -46,7 +45,7 @@ class TestBeschreibung(unittest.TestCase):
         self.assertNotEqual(p.freie_kennung("a"), "a1")
 
     def test_die_vorlage_kommt_aus_dem_kern(self):
-        vorlage = katalogdaten.katalog()["neu"]["querschnittsanalysen"]
+        vorlage = Projekt.neu().eintrag_anlegen("querschnittsanalysen").als_dict()
         neu = {**vorlage, "kennung": "a1", "name": "Balken"}
         self.assertEqual(QuerschnittsanalyseEintrag.aus_dict(neu).als_dict(), neu)
         # Leer: nichts gezeichnet, kein Lastfall (Benutzer, 2026-10-19).
@@ -183,7 +182,7 @@ from opencivil.querschnitt.gesetzwahl import (
 )
 from opencivil.nachweis.rechenwahl import Betonkennwerte, gesetze
 from opencivil.querschnitt.werkstoffe import Gruppe
-from opencivil.web import dienst, katalogdaten
+from opencivil.web import dienst
 
 
 def projekt(**schalter) -> Projekt:

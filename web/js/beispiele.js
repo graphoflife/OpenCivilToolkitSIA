@@ -13,7 +13,7 @@ import { ARTEN } from './arten.js';
 import { api } from './api.js';
 import { el, melden, undListe } from './dom.js';
 import { dialogFenster } from './fenster.js';
-import { ansichtVergessen, kernAntwort, projektAendern } from './zustand.js';
+import { ansichtVergessen, kernAntwort, projektUebernehmen } from './zustand.js';
 
 /** Die Apps, wie ihr Knopf links sie nennt -- in Guillemets: «Querschnittsanalyse». */
 function appNamen(listen) {
@@ -61,10 +61,10 @@ export async function beispieleZeigen({ liste, titel, zeichen }) {
 }
 
 /**
- * Lädt das Beispiel `titel`: der Kern baut die Sandboxen, hier kommen sie an
- * ihren Platz und neue Materialien ans Ende ihrer Liste. Die vergebenen
- * Nummern nehmen je Vorsilbe die höhere -- eine Kennung kommt nie wieder.
- * Was sich die Ansichten zu einer ersetzten Sandbox merkten, geht mit ihr.
+ * Lädt das Beispiel `titel`: der Kern baut die Sandboxen und gibt das Projekt
+ * danach zurück, mit neuen Materialien und den Zählern seiner Kennungen.
+ * Was sich die Ansichten zu einer ersetzten Sandbox merkten, geht mit ihr --
+ * bevor das Projekt kommt, sonst zeichnete es sie noch einmal mit dem Alten.
  */
 async function laden(liste, titel) {
   let antwort;
@@ -74,27 +74,14 @@ async function laden(liste, titel) {
     melden(`«${titel}» nicht geladen: ${fehler.message}`, true);
     return;
   }
-  const { sandboxen, materialien, vergeben } = antwort;
-  for (const e of Object.values(sandboxen)) ansichtVergessen(e.kennung);
-  projektAendern((p) => {
-    for (const [app, e] of Object.entries(sandboxen)) {
-      const i = p[app].findIndex((x) => x.kennung === e.kennung);
-      if (i >= 0) {
-        p[app][i] = e;
-      } else {
-        p[app].unshift(e);
-        p.sandboxen[app] = e.kennung;
-      }
-    }
-    p.materialien.push(...materialien);
-    for (const [vorsilbe, n] of Object.entries(vergeben)) {
-      p.vergeben[vorsilbe] = Math.max(p.vergeben[vorsilbe] ?? 0, n);
-    }
-  });
-  const andere = Object.keys(sandboxen).filter((l) => l !== liste);
+  const { projekt, sandboxen, materialien } = antwort;
+  // Eine ersetzte Sandbox behält ihre Kennung; eine neue hat noch keine Ansicht.
+  for (const app of sandboxen) ansichtVergessen(projekt.sandboxen[app]);
+  projektUebernehmen(projekt);
+  const andere = sandboxen.filter((l) => l !== liste);
   melden([
     `Beispiel «${titel}» in der Sandbox.`,
     andere.length ? `Auch neu: die Sandbox${andere.length > 1 ? 'en' : ''} von ${appNamen(andere)}.` : '',
-    materialien.length ? `Neu im Projekt: ${undListe(materialien.map((m) => m.name || m.sorte))}.` : '',
+    materialien.length ? `Neu im Projekt: ${undListe(materialien)}.` : '',
   ].filter(Boolean).join(' '));
 }

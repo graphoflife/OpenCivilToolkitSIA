@@ -1,5 +1,5 @@
 ---
-erzeugt: 400f9b36bd7b
+erzeugt: 02a59e0cb79f
 art: modul
 tags: [modul]
 ---
@@ -111,6 +111,45 @@ beim Laden der Seite; sonst stehen sie da, wie gespeichert (Benutzer,
 von heute zurueck, und `angepasst` sagt, was dabei angepasst ist
 ([[opencivil.projekt.mappe#Mappe.oeffnen|oeffnen]]).
 
+### eintrag_anlegen
+
+```python
+@anfrage
+def eintrag_anlegen(projekt: Projekt, liste: str) -> Dict[str, Any]
+```
+
+«+» einer App ([[opencivil.projekt.projekt#Projekt.eintrag_anlegen|eintrag_anlegen]]).
+
+### material_anlegen
+
+```python
+@anfrage
+def material_anlegen(projekt: Projekt, art: str, sorte: str, eigen: bool=False) -> Dict[str, Any]
+```
+
+«+» eines Materials: eine Normsorte oder, mit `eigen`, ein eigenes nach ihr.
+
+### eintrag_kopieren
+
+```python
+@anfrage
+def eintrag_kopieren(projekt: Projekt, kennung: str) -> Dict[str, Any]
+```
+
+⧉ an einem Eintrag oder Material
+([[opencivil.projekt.projekt#Projekt.eintrag_kopieren|eintrag_kopieren]]).
+
+### eintrag_loeschen
+
+```python
+@anfrage
+def eintrag_loeschen(projekt: Projekt, kennung: str) -> Dict[str, Any]
+```
+
+× an einem Eintrag oder Material – nicht, solange ein Bauteil auf ihn
+zeigt: dann sagt der Fehler, welche
+([[opencivil.projekt.projekt#Projekt.eintrag_loeschen|eintrag_loeschen]]).
+
 ### sandbox_zuruecksetzen
 
 ```python
@@ -118,9 +157,17 @@ von heute zurueck, und `angepasst` sagt, was dabei angepasst ist
 def sandbox_zuruecksetzen(projekt: Projekt, liste: str) -> Dict[str, Any]
 ```
 
-↺ an der Sandbox einer App: `{projekt, liste}` hinein, die frische
-Sandbox hinaus – mit ihrer Kennung, an ihrem Platz
+↺ an der Sandbox einer App: frisch, mit ihrer Kennung, an ihrem Platz
 ([[opencivil.projekt.projekt#Projekt.sandbox_zuruecksetzen|sandbox_zuruecksetzen]]).
+
+### _danach
+
+```python
+def _danach(projekt: Projekt, kennung: str) -> Dict[str, Any]
+```
+
+Das Projekt nach einer Tat – ganz, mit den Zaehlern seiner Kennungen –
+und welcher Eintrag danach gewaehlt ist, leer: keiner.
 
 ### sandboxbeispiele
 
@@ -140,9 +187,11 @@ Titel, Beschreibung und die Apps, deren Sandbox es mit fuellt, hinaus
 def sandboxbeispiel_laden(projekt: Projekt, liste: str, titel: str) -> Dict[str, Any]
 ```
 
-Ein Beispiel in die Sandbox: `{projekt, liste, titel}` hinein; je App
-ihre neue Sandbox, die Materialien, die das Projekt dafuer neu bekam, und
-die vergebenen Nummern hinaus ([[opencivil.projekt.beispielsammlung#laden|laden]]).
+Ein Beispiel in die Sandbox ([[opencivil.projekt.beispielsammlung#laden|laden]]):
+das Projekt danach wie bei «+» ([[opencivil.web.dienst#_danach|_danach]]), dazu die Listen, deren
+Sandbox es fuellte, und die Namen der Materialien, die das Projekt dafuer
+neu bekam. Bis 2026-12-11 kamen Sandboxen, Materialien und Zaehler
+einzeln, und die Seite setzte sie ein.
 
 ### rechnen
 
@@ -205,18 +254,6 @@ eintrag...` -- und das `or`` las eine Null als «nicht angegeben»: ein
 Mindestdurchmesser 0, also «kein Minimum», wurde still zur Vorgabe der
 Platte. Zwei Quellen fuer dieselbe Zahl, und die Oberflaeche benutzte die
 zweite ohnehin nie.
-
-### verweise
-
-```python
-@anfrage
-def verweise(projekt: Projekt, kennung: str) -> Dict[str, Any]
-```
-
-Wer auf einen Eintrag zeigt: `{projekt, kennung}` hinein, die Bauteile
-mit Kennung und Name hinaus ([[opencivil.projekt.projekt#Projekt.verweise|verweise]]).
-Die Oberflaeche fragt, bevor sie ein Material oder Bauteil loescht –
-eine eigene Liste dort kannte den Buegelstahl nicht.
 
 ### eintrag_pruefen
 

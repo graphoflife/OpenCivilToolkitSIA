@@ -13,7 +13,7 @@ import unittest
 from opencivil.projekt import Projekt, ProjektFehler
 from opencivil.projekt.projekt import APPLISTEN, SANDBOX
 from opencivil.projekt.staebe import Querschnittsart
-from opencivil.web import dienst, katalogdaten
+from opencivil.web import dienst
 
 
 def mit_sandboxen(projekt=None):
@@ -91,13 +91,15 @@ class TestZuruecksetzen(unittest.TestCase):
             mit_sandboxen().sandbox_zuruecksetzen("materialien")
 
     def test_ueber_den_dienst(self):
+        """Zurück das Projekt danach und die Sandbox, gewählt wie vorher."""
         projekt = mit_sandboxen()
         projekt.querschnitte[0].h = 444.0
         antwort = dienst.bearbeite("sandbox_zuruecksetzen",
                                    {"projekt": projekt.als_dict(), "liste": "querschnitte"})
-        eintrag = antwort.daten["eintrag"]
-        self.assertEqual((eintrag["kennung"], eintrag["name"], eintrag["h"]),
-                         (projekt.sandboxen["querschnitte"], SANDBOX, 300.0))
+        kennung = antwort.daten["kennung"]
+        eintrag = antwort.daten["projekt"]["querschnitte"][0]
+        self.assertEqual((kennung, eintrag["kennung"], eintrag["name"], eintrag["h"]),
+                         (projekt.sandboxen["querschnitte"], kennung, SANDBOX, 300.0))
         falsch = dienst.bearbeite("sandbox_zuruecksetzen",
                                   {"projekt": projekt.als_dict(), "liste": "materialien"})
         self.assertEqual(falsch.status, 400)
@@ -154,9 +156,11 @@ class TestHaeltNichtsFest(unittest.TestCase):
         """Sonst hielte die Sandbox der Platten ihn fest."""
         projekt = mit_sandboxen(Projekt.neu())
         beton = next(m for m in projekt.materialien if m.art == "beton")
-        antwort = dienst.bearbeite("verweise",
+        antwort = dienst.bearbeite("eintrag_loeschen",
                                    {"projekt": projekt.als_dict(), "kennung": beton.kennung})
-        self.assertEqual(antwort.daten["verweise"], [])
+        self.assertEqual(antwort.status, 200)
+        materialien = antwort.daten["projekt"]["materialien"]
+        self.assertNotIn(beton.kennung, [m["kennung"] for m in materialien])
 
     def test_ein_gewoehnlicher_eintrag_schon(self):
         projekt = mit_sandboxen()
@@ -262,15 +266,22 @@ class TestOeffnen(unittest.TestCase):
         self.assertEqual(frisch["querschnitte"][1:], wie["querschnitte"][1:])
 
 
-class TestKatalog(unittest.TestCase):
-    """Die Oberfläche legt Neues nach dem Katalog an -- mit denselben ersten Materialien."""
+class TestWiePlus(unittest.TestCase):
+    """
+    «+» legt an wie die Sandbox, mit denselben ersten Materialien: beide
+    über ``frisch`` im Kern. Bis 2026-12-11 legte die Seite selbst an, nach
+    Vorlage und ersten Materialien aus dem Katalog.
+    """
 
-    def test_die_ersten_materialien(self):
-        erste = katalogdaten.katalog()["erste_materialien"]
-        self.assertEqual(set(erste), set(APPLISTEN))
-        self.assertEqual(erste["querschnitte"], {"beton": "beton", "stahl": "betonstahl"})
-        self.assertEqual(erste["balkensysteme"], {"stabmaterialien/0/stoff": "beton"})
-        self.assertEqual(erste["skripte"], {})
+    def test_bis_auf_kennung_und_name_gleich(self):
+        projekt = mit_sandboxen()
+        ohne = {"kennung": "", "name": ""}
+        for liste in APPLISTEN:
+            with self.subTest(liste=liste):
+                neu = projekt.eintrag_anlegen(liste)
+                sandbox = next(e for e in getattr(projekt, liste)
+                               if e.kennung == projekt.sandboxen[liste])
+                self.assertEqual({**neu.als_dict(), **ohne}, {**sandbox.als_dict(), **ohne})
 
 
 if __name__ == "__main__":

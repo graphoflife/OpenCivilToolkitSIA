@@ -1,9 +1,10 @@
 """
 Was «+», ⧉ und × in einer App tun, im Kern (opencivil/projekt/projekt.py):
 ein neuer Eintrag heisst «Platte 1», eine Kopie «… (Kopie)», die Kopie der
-Sandbox wie ein neuer; gelöscht wird weder die Sandbox noch, worauf ein
-Bauteil zeigt. Die Oberfläche tut dasselbe in JavaScript, mit dem Stamm des
-Namens aus dem Katalog -- test_zustand_js hält die Namen beider gleich.
+Sandbox wie ein neuer, die eines Materials ist ein eigenes; gelöscht wird
+weder die Sandbox noch, worauf ein Bauteil zeigt. Die Seite fragt den Kern
+danach (``eintrag_anlegen`` und die anderen im Dienst); bis 2026-12-11 tat
+sie dasselbe ein zweites Mal in JavaScript.
 """
 
 import unittest
@@ -29,12 +30,11 @@ class TestNamen(unittest.TestCase):
         self.assertEqual(kopie_name("Decke", ["Decke"]), "Decke (Kopie)")
         self.assertEqual(kopie_name("Decke", ["Decke", "Decke (Kopie)"]), "Decke (Kopie 2)")
 
-    def test_jede_app_hat_einen_stamm_und_der_katalog_nennt_ihn(self):
-        """Auch das Projekt: «+» der Projektreihe gibt «Projekt 2»."""
-        staemme = katalogdaten.katalog()["staemme"]
-        self.assertEqual(set(staemme), {*APPLISTEN, "projekte"})
-        self.assertTrue(all(staemme.values()))
-        self.assertEqual((staemme["querschnitte"], staemme["projekte"]), ("Platte", "Projekt"))
+    def test_jede_app_hat_einen_stamm(self):
+        """Auch das Projekt: «+» der Projektreihe gibt «Projekt 2», nach dem Stamm im Katalog."""
+        self.assertTrue(all(klasse.STAMM for klasse, _ in APPLISTEN.values()))
+        self.assertEqual(APPLISTEN["querschnitte"][0].STAMM, "Platte")
+        self.assertEqual(katalogdaten.katalog()["neues_projekt"]["stamm"], "Projekt")
 
 
 class TestAnlegen(unittest.TestCase):
@@ -91,9 +91,21 @@ class TestKopieren(unittest.TestCase):
         self.assertEqual(kopie.name, "Platte 1")
         self.assertFalse(projekt.ist_sandbox(kopie.kennung))
 
-    def test_ein_material_hat_keine_app(self):
-        with self.assertRaisesRegex(ProjektFehler, "in keiner App"):
-            mit_sandboxen().eintrag_kopieren("b1")
+    def test_ein_material_wird_ein_eigenes(self):
+        """Eine Normsorte gibt es nur einmal: die Kopie heisst BE1, mit der Sorte als Vorlage."""
+        projekt = mit_sandboxen()
+        kopie = projekt.eintrag_kopieren("b1")
+        self.assertIs(projekt.materialien[1], kopie)
+        self.assertEqual((kopie.kennung, kopie.name, kopie.sorte, kopie.eigenstaendig),
+                         ("b2", "BE1", "C30/37", True))
+        # Die Kopie eines eigenen nimmt seine Abweichungen mit und heisst wie das nächste.
+        kopie.abweichungen["f_ck"] = 33.0
+        zweite = projekt.eintrag_kopieren(kopie.kennung)
+        self.assertEqual((zweite.name, zweite.abweichungen), ("BE2", {"f_ck": 33.0}))
+
+    def test_eine_kennung_die_es_nicht_gibt(self):
+        with self.assertRaisesRegex(ProjektFehler, "Einen Eintrag 'x9' gibt es im Projekt nicht."):
+            mit_sandboxen().eintrag_kopieren("x9")
 
 
 class TestLoeschen(unittest.TestCase):
@@ -119,6 +131,64 @@ class TestLoeschen(unittest.TestCase):
     def test_eine_kennung_die_es_nicht_gibt(self):
         with self.assertRaisesRegex(ProjektFehler, "Einen Eintrag 'x9' gibt es im Projekt nicht."):
             mit_sandboxen().eintrag_loeschen("x9")
+
+
+class TestDienst(unittest.TestCase):
+    """
+    Die Seite fragt: hinein das Projekt, hinaus das Projekt danach, ganz,
+    und die Kennung, die danach gewählt ist. Was nicht geht, sagt der Kern.
+    """
+
+    def frage(self, name, projekt, **rumpf):
+        return dienst.bearbeite(name, {"projekt": projekt.als_dict(), **rumpf})
+
+    def danach(self, name, projekt, **rumpf):
+        antwort = self.frage(name, projekt, **rumpf)
+        self.assertEqual(antwort.status, 200, antwort.daten)
+        return Projekt.aus_dict(antwort.daten["projekt"]), antwort.daten["kennung"]
+
+    def test_plus_und_die_kennung_kommt_nicht_wieder(self):
+        """Der Zähler der Kennungen geht mit dem Projekt hin und her."""
+        projekt, erste = self.danach("eintrag_anlegen", mit_sandboxen(), liste="pfaehle")
+        self.assertEqual(projekt.pfaehle[-1].kennung, erste)
+        projekt, nichts = self.danach("eintrag_loeschen", projekt, kennung=erste)
+        self.assertEqual((nichts, [p.kennung for p in projekt.pfaehle].count(erste)), ("", 0))
+        _, zweite = self.danach("eintrag_anlegen", projekt, liste="pfaehle")
+        self.assertNotEqual(zweite, erste)
+
+    def test_plus_ohne_beton(self):
+        """Legt an; was fehlt, sagt die Platte grau (Benutzer, 2026-12-10)."""
+        projekt = Projekt.neu()
+        projekt.materialien = [m for m in projekt.materialien if m.art != "beton"]
+        projekt, kennung = self.danach("eintrag_anlegen", projekt, liste="querschnitte")
+        self.assertEqual(projekt.querschnitte[-1].beton, "")
+        unfertig = self.frage("rechnen", projekt).daten["unfertige"]["querschnitte"][kennung]
+        self.assertEqual(unfertig, {"name": "Platte 1", "falsch": False,
+                                    "grund": "Beton: noch kein Material gewählt"})
+
+    def test_ein_material(self):
+        projekt, kennung = self.danach("material_anlegen", mit_sandboxen(), art="beton",
+                                       sorte="C25/30")
+        self.assertEqual(projekt.materialien[-1].kennung, kennung)
+        _, eigen = self.danach("material_anlegen", projekt, art="beton", sorte="C25/30",
+                               eigen=True)
+        self.assertNotEqual(eigen, kennung)
+        doppelt = self.frage("material_anlegen", projekt, art="beton", sorte="C25/30")
+        self.assertEqual((doppelt.status, doppelt.daten["fehler"][:28]),
+                         (400, "'C25/30' steht schon im Proj"))
+
+    def test_kopieren(self):
+        projekt = mit_sandboxen()
+        original = projekt.querschnitte[1]
+        danach, kennung = self.danach("eintrag_kopieren", projekt, kennung=original.kennung)
+        self.assertEqual((danach.querschnitte[2].kennung, danach.querschnitte[2].name),
+                         (kennung, f"{original.name} (Kopie)"))
+
+    def test_loeschen_was_gebraucht_wird(self):
+        antwort = self.frage("eintrag_loeschen", mit_sandboxen(), kennung="b1")
+        self.assertEqual(antwort.status, 400)
+        self.assertTrue(antwort.daten["fehler"].startswith(
+            "Material 'C30/37': bleibt, solange noch darauf zeigt: Platte 'Decke über EG'"))
 
 
 class TestNur(unittest.TestCase):

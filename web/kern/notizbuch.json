@@ -12378,8 +12378,7 @@
         "_darin",
         "wirkende",
         "erstes_material",
-        "ersten_setzen",
-        "erste_materialien"
+        "ersten_setzen"
       ]
     },
     {
@@ -12537,7 +12536,7 @@
         "Projekt.eintrag_kopieren",
         "Projekt.eintrag_loeschen",
         "Projekt._app",
-        "Projekt._ort_in_app",
+        "Projekt._ort",
         "Projekt.ist_sandbox",
         "Projekt.sandbox_zuruecksetzen",
         "Projekt.sandboxen_anlegen",
@@ -14763,14 +14762,18 @@
         "katalog",
         "beispiel",
         "mappe_oeffnen",
+        "eintrag_anlegen",
+        "material_anlegen",
+        "eintrag_kopieren",
+        "eintrag_loeschen",
         "sandbox_zuruecksetzen",
+        "_danach",
         "sandboxbeispiele",
         "sandboxbeispiel_laden",
         "rechnen",
         "bericht",
         "dateiname",
         "bewehrung_suchen",
-        "verweise",
         "eintrag_pruefen",
         "_eintragsklasse",
         "_neue_fallnamen",

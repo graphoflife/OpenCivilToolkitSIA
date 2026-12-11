@@ -1,5 +1,5 @@
 ---
-erzeugt: aa28ae0e2b8f
+erzeugt: e236aeb321b2
 art: modul
 tags: [modul]
 ---
@@ -114,7 +114,6 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.projekt.decke]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.feldkatalog]]
-- [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.qa_elemente]]
 - [[opencivil.querschnitt.bauweise]]

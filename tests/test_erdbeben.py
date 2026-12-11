@@ -611,9 +611,10 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         self.assertEqual([s["wert"] for s in e["schwingzeiten"]], ["kern", "hand"])
         self.assertEqual([r["feld"] for r in e["regelmaessigkeit"]],
                          ["grundriss_regelmaessig", "aufriss_regelmaessig"])
-        neu, = k["neu"]["erdbeben"]["geschosse"]
+        plus = Projekt.neu().eintrag_anlegen("erdbeben").als_dict()
+        neu, = plus["geschosse"]
         self.assertEqual((neu["name"], neu["kern"], neu["eta_EI"]), ("Geschoss 1", "", 0.5))
-        self.assertNotIn("waende", k["neu"]["erdbeben"])
+        self.assertNotIn("waende", plus)
         self.assertEqual(k["felder"]["geschoss"]["G_k"]["einheit"], "kN")
         self.assertEqual([(g["titel"], [f["feld"] for f in g["felder"][""]])
                           for g in k["vorgaben"]["geschoss"]],

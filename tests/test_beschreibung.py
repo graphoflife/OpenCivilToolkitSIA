@@ -393,6 +393,7 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
     Sie stand einmal auch in der Oberfläche, als Wortschatz aus zwanzig
     Feldern. Als sich die Vorgaben änderten, blieb die Kopie stehen und neue
     Platten brachten Nachweise eingeschaltet mit, die überall sonst aus waren.
+    Seit 2026-12-11 legt der Kern sie an, auch für die Seite (``plus``).
     """
 
     def test_auch_jede_neue_zeile(self):
@@ -420,8 +421,8 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
                 roh = {**zeilen[art], **pflicht}
                 self.assertEqual(cls.aus_dict(roh).als_dict(), roh)
 
-    def test_der_katalog_traegt_sie(self):
-        vorlage = katalogdaten.katalog()["neu"]["querschnitte"]
+    def test_plus_bringt_sie(self):
+        vorlage = plus()
         self.assertEqual(vorlage["h"], 300.0)
         # Alle vier: die y-Lagen liegen aussen und kosten x seine statische
         # Höhe -- sie leer zu lassen hiesse, mit einer Höhe zu rechnen, die es
@@ -450,7 +451,7 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
                 self.assertEqual(set(einwirkungen.values()), {0.0})
 
     def test_ihre_nachweise_sind_ausgeschaltet(self):
-        vorlage = katalogdaten.katalog()["neu"]["querschnitte"]
+        vorlage = plus()
         for feld in ("duktilitaet", "sproede", "zwaengung_biegung", "zwaengung"):
             with self.subTest(feld=feld):
                 self.assertIs(vorlage[feld], False)
@@ -463,7 +464,7 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
         """
         from opencivil.projekt import QuerschnittEintrag
 
-        vorlage = katalogdaten.katalog()["neu"]["querschnitte"]
+        vorlage = plus()
         leer = QuerschnittEintrag(kennung="x", name="x", beton="b").als_dict()
         for feld in ("duktilitaet", "sproede", "zwaengung_biegung", "zwaengung",
                      "haeufig", "quasistaendig", "automatik_modus",
@@ -473,15 +474,22 @@ class TestNeuePlatteKommtAusDemKern(unittest.TestCase):
                 self.assertEqual(vorlage[feld], leer[feld])
 
     def test_sie_laesst_sich_ohne_nacharbeit_rechnen(self):
-        """Was die Oberfläche einfügt, muss der Kern auch wieder annehmen."""
-        vorlage = dict(katalogdaten.katalog()["neu"]["querschnitte"])
-        vorlage.update(kennung="q9", name="Platte 9", beton="b1", stahl="s1")
-
-        d = Projekt.beispiel().als_dict()
-        d["querschnitte"].append(vorlage)
-        antwort = dienst.bearbeite("rechnen", {"projekt": d})
+        """Was «+» anlegt, rechnet gleich -- mit dem ersten Beton und Stahl des Projekts."""
+        projekt, neu = plus(ganz=True)
+        antwort = dienst.bearbeite("rechnen", {"projekt": projekt})
         self.assertEqual(antwort.status, 200)
-        self.assertIn("q9", antwort.daten["zusammenfassungen"])
+        self.assertIn(neu["kennung"], antwort.daten["zusammenfassungen"])
+
+
+def plus(ganz=False):
+    """
+    Eine neue Platte im Beispiel, wie «+» sie anlegt (Dienst ``eintrag_anlegen``)
+    -- mit ``ganz`` dazu das Projekt danach.
+    """
+    daten = dienst.bearbeite("eintrag_anlegen", {"projekt": Projekt.beispiel().als_dict(),
+                                                 "liste": "querschnitte"}).daten
+    neu = next(q for q in daten["projekt"]["querschnitte"] if q["kennung"] == daten["kennung"])
+    return (daten["projekt"], neu) if ganz else neu
 
 
 class TestDoppelteFallnamen(unittest.TestCase):

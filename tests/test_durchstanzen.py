@@ -658,7 +658,7 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
 
     def test_katalog(self):
         k = katalog()
-        self.assertEqual(k["neu"]["durchstanzstellen"]["h"], 280.0)
+        self.assertEqual(Projekt.neu().eintrag_anlegen("durchstanzstellen").h, 280.0)
         self.assertEqual(k["felder"]["durchstanz"]["l_x"]["einheit"], "m")
         self.assertEqual([f["wert"] for f in k["durchstanzen"]["formen"]],
                          ["rechteck", "rund", "oval"])

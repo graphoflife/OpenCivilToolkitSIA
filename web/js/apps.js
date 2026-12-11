@@ -15,13 +15,11 @@
  */
 
 import { ARTEN, artVon } from './arten.js';
-import {
-  el, ersetzen, melden, undListe,
-} from './dom.js';
+import { el, ersetzen, melden } from './dom.js';
 import { api } from './api.js';
 import { sandboxHinweis, unfertigHinweis } from './bausteine.js';
 import { nichtsGezeichnet } from './cad_app.js';
-import { materialAnlegen, materialKopieren } from './materialwahl.js';
+import { materialAnlegen } from './materialwahl.js';
 import { materialEditor, materialHinweis, sortenmarke } from './material.js';
 import { plattenEditor, plattenFenster } from './platte.js';
 import { analyseEditor, analyseFenster } from './querschnittsanalyse.js';
@@ -53,8 +51,7 @@ import { setzungKarten } from './sz_zeichnung.js';
 import { pfahlKarten } from './pf_zeichnung.js';
 import { erdbebenKarten } from './eb_zeichnung.js';
 import {
-  ansichtVergessen, eintragVon, feldangabe, freieKennung, gueltigesMaterial, istSandbox, katalog,
-  kernAntwort, kopieName, naechsterName, projektAendern, waehlen, zustand,
+  ansichtVergessen, eintragVon, katalog, kernTat, waehlen, zustand,
 } from './zustand.js';
 
 // ===========================================================================
@@ -62,117 +59,62 @@ import {
 // ===========================================================================
 
 /**
- * Ein neuer Eintrag nach der Vorlage des Kerns für seine Liste (`katalog.neu`).
+ * Eine Tat des Kerns an einem Eintrag der App `a` (`kernTat`): danach ist
+ * gewählt, was der Kern nennt. Was er nicht tut, sagt seine Meldung, `wie`
+ * davor -- «Nicht gelöscht: Material 'C30/37': bleibt, solange noch darauf
+ * zeigt: Platte 'Decke über EG'.» Gibt die Antwort zurück, ohne Tat nichts.
  *
- * Gesetzt wird nur, was der Kern nicht wissen kann: die Kennung, der Name
- * und die Materialien des Projekts -- je Feld das erste seiner Art, wie der
- * Kern sagt (`katalog.erste_materialien`); nach derselben Regel baut er die
- * Sandbox. `braucht` nennt die Arten, ohne die es nicht geht: die, die der
- * Eintrag nimmt, oder die, ohne die sich nichts zeichnen lässt -- eine
- * Liste von Arten darin heisst: eine davon. Die Vorlage
- * stand einmal hier, zwanzig Felder der Platte, die von Hand mit den
- * Vorgaben in opencivil/projekt/platte.py gleichgehalten werden mussten; als
- * sich die Vorgaben änderten, brachten neue Platten Nachweise eingeschaltet
- * mit, die überall sonst aus waren. Kopiert, nicht die Vorlage selbst: sonst
- * teilten sich alle neuen Platten dieselben Lagen, und die zweite änderte
- * die erste mit.
+ * Wie ein neuer Eintrag aussieht, wie er und eine Kopie heissen, welche
+ * Kennung sie bekommen und was ein Löschen verhindert, weiss nur der Kern
+ * (opencivil/projekt/projekt.py). Bis 2026-12-11 stand es hier ein zweites
+ * Mal, und «+» ohne Material wies die Seite ab: «Zuerst Beton anlegen». Jetzt
+ * legt «+» an, und was fehlt, sagt der Eintrag grau (Benutzer, 2026-12-10).
  */
-function nachVorlage(a, braucht = Object.values(katalog('erste_materialien', a.liste))) {
-  const titel = (art) => katalog('materialarten', art, 'titel');
-  const fehlen = [...new Set(braucht.map((x) => [].concat(x)).filter((arten) => !gueltigesMaterial(arten))
-    .map((arten) => undListe(arten.map(titel), 'oder')))];
-  if (fehlen.length) {
-    melden(`Zuerst ${undListe(fehlen)} anlegen.`, true);
-    return;
-  }
-  const kennung = freieKennung(a.vorsilbe);
-  projektAendern((p) => {
-    p[a.liste] = p[a.liste] || [];
-    const neu = {
-      ...structuredClone(katalog('neu', a.liste)), kennung,
-      name: naechsterName(katalog('staemme', a.liste), p[a.liste]),
-    };
-    for (const [pfad, art] of Object.entries(katalog('erste_materialien', a.liste))) {
-      const weg = pfad.split('/');
-      const feld = weg.pop();
-      weg.reduce((ziel, schritt) => ziel[schritt], neu)[feld] = gueltigesMaterial(art);
-    }
-    p[a.liste].push(neu);
-  });
-  waehlen({ art: a.app, kennung });
-}
-
-/**
- * Löscht einen Eintrag, wenn kein Bauteil mehr auf ihn zeigt -- sonst sagt
- * es, welche. Wer worauf zeigt, weiss der Kern (`Projekt.verweise`); eine
- * eigene Liste hier kannte bis 2026-10-17 den Bügelstahl nicht, und der
- * nächste Lauf scheiterte am gelöschten Stahl.
- */
-async function loeschenWennFrei(liste, eintrag, satz) {
-  let verweise;
+async function tun(a, frage, wie) {
+  let antwort;
   try {
-    ({ verweise } = await api.verweise(zustand.projekt, eintrag.kennung));
+    antwort = await kernTat(frage);
   } catch (fehler) {
-    melden(`Nicht gelöscht: ${fehler.message}`, true);
-    return;
+    melden(`${wie}: ${fehler.message}`, true);
+    return null;
   }
-  if (verweise.length) {
-    melden(`${satz}: ${verweise.map((v) => v.name).join(', ')}`, true);
-    return;
-  }
-  entfernen(liste, eintrag);
+  if (antwort.kennung) waehlen({ art: a.app, kennung: antwort.kennung });
+  return antwort;
 }
 
+/** «+»: ein neuer Eintrag am Ende der Liste, nach der Vorlage des Kerns -- «Platte 1». */
+const anlegen = (a) => tun(a, (p) => api.eintragAnlegen(p, a.liste), 'Nicht angelegt');
+
 /**
- * Eine Kopie gleich hinter dem Original: alles wie dort, nur Kennung und Name
- * neu -- «Decke über EG (Kopie)» (Benutzer, 2026-10-19). Kopiert, nicht
- * verwiesen: sonst änderte die Kopie das Original mit. Die Kopie der Sandbox
- * ist ein gewöhnlicher Eintrag und heisst wie ein neuer, «Platte 1»
- * (Benutzer, 2026-11-20).
+ * ⧉: gleich hinter dem Original, alles wie dort, nur Kennung und Name neu --
+ * «Decke über EG (Kopie)» (Benutzer, 2026-10-19); die Kopie der Sandbox
+ * heisst wie ein neuer Eintrag (Benutzer, 2026-11-20), die eines Materials
+ * ist ein eigenes, BE2.
  */
-function kopieren(a, eintrag) {
-  const kennung = freieKennung(a.vorsilbe);
-  projektAendern((p) => {
-    const liste = p[a.liste];
-    const i = liste.findIndex((x) => x.kennung === eintrag.kennung);
-    const name = istSandbox(eintrag.kennung)
-      ? naechsterName(katalog('staemme', a.liste), liste) : kopieName(liste[i].name, liste);
-    liste.splice(i + 1, 0, { ...structuredClone(liste[i]), kennung, name });
-  });
-  waehlen({ art: a.app, kennung });
+const kopieren = (a, eintrag) => tun(a, (p) => api.eintragKopieren(p, eintrag.kennung),
+  'Nicht kopiert');
+
+/**
+ * ×: nur, wenn kein Bauteil mehr auf den Eintrag zeigt -- sonst sagt der
+ * Kern, welche. Was sich die Ansichten zu ihm merkten, geht mit; war er
+ * gewählt, ist es danach keiner.
+ */
+async function loeschen(a, eintrag) {
+  if (!await tun(a, (p) => api.eintragLoeschen(p, eintrag.kennung), 'Nicht gelöscht')) return;
+  ansichtVergessen(eintrag.kennung);
+  if (zustand.auswahl?.kennung === eintrag.kennung) waehlen(null);
 }
 
 /**
  * ↺ an der Sandbox, ohne Rückfrage (Benutzer, 2026-11-20): der Kern baut sie
  * neu, wie beim Laden der Seite -- Kennung, Name und Platz bleiben. Was sich
- * die Ansichten zu ihr merkten, geht mit dem alten Inhalt.
+ * die Ansichten zu ihr merkten, geht vorher, mit dem alten Inhalt.
  */
 async function zuruecksetzen(a, sandbox) {
-  let eintrag;
-  try {
-    ({ eintrag } = await kernAntwort((p) => api.sandboxZuruecksetzen(p, a.liste)));
-  } catch (fehler) {
-    melden(`Nicht zurückgesetzt: ${fehler.message}`, true);
-    return;
-  }
   ansichtVergessen(sandbox.kennung);
-  projektAendern((p) => {
-    const i = p[a.liste].findIndex((x) => x.kennung === sandbox.kennung);
-    if (i >= 0) p[a.liste][i] = eintrag;
-  });
-  melden('Die Sandbox beginnt neu.');
-}
-
-/**
- * Einen Eintrag aus einer Liste des Projekts -- und aus der Auswahl, wenn er
- * gewählt war. Was sich die Ansichten zu ihm merkten, geht mit.
- */
-function entfernen(liste, eintrag) {
-  ansichtVergessen(eintrag.kennung);
-  projektAendern((p) => {
-    p[liste] = p[liste].filter((x) => x.kennung !== eintrag.kennung);
-  });
-  if (zustand.auswahl?.kennung === eintrag.kennung) waehlen(null);
+  if (await tun(a, (p) => api.sandboxZuruecksetzen(p, a.liste), 'Nicht zurückgesetzt')) {
+    melden('Die Sandbox beginnt neu.');
+  }
 }
 
 // ===========================================================================
@@ -186,13 +128,11 @@ function entfernen(liste, eintrag) {
  * Nachweise führt, was die Zusammenfassung statt der Tabelle zeigt
  * (`uebersicht(kennung)`). Fehlt eines davon, meldet sich das beim Laden.
  * Ein Bauteil geht nur weg, wenn kein Balkensystem mehr seinen Querschnitt
- * nimmt. `braucht()` sagt, welche Materialien «+» verlangt -- ohne Angabe die,
- * die ein neuer Eintrag nimmt (`nachVorlage`); gefragt beim Klick, wenn der
- * Katalog da ist. `leer(e)` sagt, ob sein
- * Editor selbst zeigt, dass noch nichts da ist (`mitHinweis`).
+ * nimmt (`loeschen`). `leer(e)` sagt, ob sein Editor selbst zeigt, dass noch
+ * nichts da ist (`mitHinweis`).
  */
 function bauteil(name, {
-  kurztext, braucht, editor, karten, uebersicht = null, fenster = null, leer,
+  kurztext, editor, karten, uebersicht = null, fenster = null, leer,
 }) {
   const a = artVon(name);
   if (!karten) throw new Error(`apps.js: «${name}» hat keine Karten für die Diagramme.`);
@@ -204,11 +144,11 @@ function bauteil(name, {
     vorsilbe: a.vorsilbe,
     gruppen: (p) => [{
       titel: a.titel, leer: a.leer, eintraege: p[a.liste] || [],
-      plus: { titel: `${a.einzahl} hinzufügen`, tun: () => nachVorlage(zeile, braucht?.()) },
+      plus: { titel: `${a.einzahl} hinzufügen`, tun: () => anlegen(zeile) },
     }],
     name: (e) => e.name,
     kurztext,
-    loeschen: (e) => loeschenWennFrei(a.liste, e, `„${e.name}" wird gebraucht von`),
+    loeschen: (e) => loeschen(zeile, e),
     kopieren: (e) => kopieren(zeile, e),
     zuruecksetzen: (e) => zuruecksetzen(zeile, e),
     hinweis: () => a.bezeichnung,
@@ -250,8 +190,12 @@ const MATERIAL = {
   name: (m) => m.name || m.sorte,
   marke: (m) => (m.eigenstaendig ? el('span.eigen', { text: 'eigen' }) : sortenmarke(m.art)),
   kurztext: () => '',
-  loeschen: (m) => loeschenWennFrei('materialien', m, `„${m.name || m.sorte}" verwendet von`),
-  kopieren: materialKopieren,
+  loeschen: (m) => loeschen(MATERIAL, m),
+  // Die Kopie eines Materials heisst nicht nach ihm, sondern wie jedes eigene: das sagt die Meldung.
+  kopieren: async (m) => {
+    const antwort = await kopieren(MATERIAL, m);
+    if (antwort) melden(`«${eintragVon(antwort.kennung).name}» angelegt, eine Kopie von ${m.name || m.sorte}.`);
+  },
   hinweis: materialHinweis,
   // Die Materialien haben keine Sandbox, also auch keine Beispiele.
   editor: mitHinweis({ liste: 'materialien' }, materialEditor),
@@ -292,13 +236,12 @@ const PLATTE = bauteil('querschnitt', {
 /**
  * Leer, aus dem Kern (Benutzer, 2026-10-19): gezeichnet wird danach, das
  * Rechteck gibt es als Vorlage im Zeichenfenster. Ein Material für die
- * Flächen -- Beton, Baustahl oder Holz -- braucht es erst zum Zeichnen;
- * verlangt wird es schon hier, sonst stünde man vor einem Fenster, in dem
- * nichts geht. Bis 2026-11-26 verlangte die Analyse Beton und Betonstahl.
+ * Flächen -- Beton, Baustahl oder Holz -- braucht es erst zum Zeichnen; wo
+ * keines im Projekt ist, sagt es die Wahl im Zeichenfenster. Bis 2026-12-11
+ * verlangte es schon «+».
  */
 const ANALYSE = bauteil('querschnittsanalyse', {
   kurztext: umriss,
-  braucht: () => [feldangabe('flaeche', 'material').stoffe],
   editor: analyseEditor,
   leer: nichtsGezeichnet,
   karten: (kennung, eintrag, loesung) => [
@@ -327,12 +270,11 @@ const SYSTEM3D = balkensystem('balkensystem3d');
 
 /**
  * Leer, aus dem Kern -- gezeichnet wird danach. Einen Beton braucht erst
- * die erste Platte; verlangt wird er schon hier, sonst stünde man vor
- * einem Fenster, in dem keine Platte rechnet.
+ * die erste Platte; fehlt er, sagt es die Platte grau. Bis 2026-12-11
+ * verlangte ihn schon «+».
  */
 const DECKE = bauteil('decke', {
   kurztext: (d) => `${d.platten.length} ${d.platten.length === 1 ? 'Platte' : 'Platten'}`,
-  braucht: () => ['beton'],
   editor: deckeEditor,
   karten: deckenKarten,
   uebersicht: deckenZusammenfassung,
@@ -424,7 +366,6 @@ const BOESCHUNG = bauteil('boeschung', {
         .map(([n, eins, mehr]) => `${n} ${n === 1 ? eins : mehr}`)),
     ...(b.erdbeben === 'mit' ? ['mit Erdbeben'] : []),
   ].join(', '),
-  braucht: () => [],
   editor: boeschungEditor,
   leer: (b) => b.art !== 'unendlich' && nichtsGezeichnet(b),
   karten: boeschungKarten,
@@ -459,14 +400,14 @@ const SKRIPT = {
   vorsilbe: 'p',
   gruppen: (p) => [{
     titel: 'Python-Skripte', leer: 'kein Skript', eintraege: p.skripte || [],
-    plus: { titel: 'Skript hinzufügen', tun: () => nachVorlage(SKRIPT) },
+    plus: { titel: 'Skript hinzufügen', tun: () => anlegen(SKRIPT) },
   }],
   name: (s) => s.name,
   kurztext: (s) => {
     const zeilen = (s.code || '').split('\n').filter((z) => z.trim()).length;
     return `${zeilen} ${zeilen === 1 ? 'Zeile' : 'Zeilen'}`;
   },
-  loeschen: (s) => entfernen('skripte', s),
+  loeschen: (s) => loeschen(SKRIPT, s),
   kopieren: (s) => kopieren(SKRIPT, s),
   zuruecksetzen: (s) => zuruecksetzen(SKRIPT, s),
   hinweis: () => 'Python',

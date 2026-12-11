@@ -1,5 +1,5 @@
 ---
-erzeugt: ed466d472e94
+erzeugt: c5fdab91b493
 art: modul
 tags: [modul]
 ---
@@ -169,7 +169,7 @@ def material_anlegen(sitzung: Sitzung, art: str, sorte: str, eigen: bool=False) 
 ### eintrag_kopieren
 
 ```python
-@werkzeug('Eintrag kopieren', '⧉: eine Kopie gleich hinter dem Original, alles wie dort – «Decke (Kopie)». Die Kopie der Sandbox ist ein gewöhnlicher Eintrag und heisst wie ein neuer.', eintrag=EINTRAG, app=APP)
+@werkzeug('Eintrag kopieren', '⧉: eine Kopie gleich hinter dem Original, alles wie dort – «Decke (Kopie)». Die Kopie der Sandbox ist ein gewöhnlicher Eintrag und heisst wie ein neuer, die eines Materials ist ein eigenes Material: «BE2».', eintrag=EINTRAG, app=APP)
 def eintrag_kopieren(sitzung: Sitzung, eintrag: str, app: str='') -> str
 ```
 

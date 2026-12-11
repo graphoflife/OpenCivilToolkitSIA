@@ -75,9 +75,9 @@ NEUES_PROJEKT: Dict[str, str] = {
 def naechster_name(stamm: str, namen: Iterable[str]) -> str:
     """
     Der Name eines neuen Eintrags: «Platte 1», «Platte 2» … -- der erste, den
-    es unter ``namen`` noch nicht gibt. So nennt auch die Oberflaeche, was
-    «+» anlegt (``naechsterName``, web/js/zustand.js); ein Test haelt beide
-    gleich.
+    es unter ``namen`` noch nicht gibt. So nennt auch die Oberflaeche eine
+    neue Zeile in einem Eintrag und ein neues Projekt (``naechsterName``,
+    web/js/zustand.js); ein Test haelt beide gleich.
     """
     vergeben = set(namen)
     i = 1
@@ -89,8 +89,7 @@ def naechster_name(stamm: str, namen: Iterable[str]) -> str:
 def kopie_name(name: str, namen: Iterable[str]) -> str:
     """
     Der Name einer Kopie: «Decke über EG (Kopie)», dann «… (Kopie 2)» -- der
-    erste, den es unter ``namen`` noch nicht gibt. Wie ⧉ in der Oberflaeche
-    (``kopieName``, web/js/zustand.js); ein Test haelt beide gleich.
+    erste, den es unter ``namen`` noch nicht gibt (⧉, :meth:`Projekt.eintrag_kopieren`).
     """
     vergeben = set(namen)
     kandidat, i = f"{name} (Kopie)", 2
@@ -285,11 +284,11 @@ class Projekt(Baukasten, Beschreibung):
 
     # -- Eintraege der Apps -------------------------------------------------
     #
-    # Was «+», ⧉ und × in einer App tun -- fuer wer ohne Oberflaeche arbeitet,
-    # etwa ueber den MCP-Zugang (:mod:`opencivil.mcp`). Die Oberflaeche tut
-    # dasselbe in JavaScript, ohne auf den Kern zu warten (``nachVorlage``
-    # und ``kopieren`` in web/js/apps.js); Vorlage, erste Materialien und den
-    # Stamm des Namens liest sie aus dem Katalog, also von hier.
+    # Was «+», ⧉ und × in einer App tun -- fuer die Seite (die Anfragen
+    # ``eintrag_anlegen``, ``eintrag_kopieren`` und ``eintrag_loeschen`` im
+    # Dienst) wie fuer den MCP-Zugang (:mod:`opencivil.mcp`). Bis 2026-12-11
+    # tat die Seite dasselbe noch einmal in JavaScript, ohne auf den Kern zu
+    # warten, mit Vorlage, ersten Materialien und Stamm aus dem Katalog.
 
     def eintrag_anlegen(self, liste: str) -> Any:
         """
@@ -315,15 +314,24 @@ class Projekt(Baukasten, Beschreibung):
         und Name neu -- «Decke über EG (Kopie)» (:func:`kopie_name`). Die
         Kopie der Sandbox ist ein gewoehnlicher Eintrag und heisst wie ein
         neuer, «Platte 1».
+
+        Die Kopie eines Materials ist immer ein eigenes (Benutzer,
+        2026-10-19): eine Normsorte gibt es im Projekt nur einmal. Sie heisst
+        wie jedes eigene, BE2, S3 … (:meth:`eigener_name`), und nimmt die
+        Sorte des Originals als Vorlage und seine Abweichungen mit.
         """
-        liste, i = self._ort_in_app(kennung)
-        klasse, vorsilbe = APPLISTEN[liste]
+        liste, i = self._ort(kennung)
         eintraege = getattr(self, liste)
-        namen = [e.name for e in eintraege]
         kopie = copy.deepcopy(eintraege[i])
-        kopie.kennung = self.freie_kennung(vorsilbe)
-        kopie.name = (naechster_name(klasse.STAMM, namen) if self.ist_sandbox(kennung)
-                      else kopie_name(eintraege[i].name, namen))
+        if liste == "materialien":
+            kopie.kennung = self.freie_kennung(MATERIALARTEN[kopie.art].kennung)
+            kopie.name, kopie.eigenstaendig = self.eigener_name(kopie.art), True
+        else:
+            klasse, vorsilbe = APPLISTEN[liste]
+            namen = [e.name for e in eintraege]
+            kopie.kennung = self.freie_kennung(vorsilbe)
+            kopie.name = (naechster_name(klasse.STAMM, namen) if self.ist_sandbox(kennung)
+                          else kopie_name(kopie.name, namen))
         eintraege.insert(i + 1, kopie)
         return kopie
 
@@ -334,22 +342,18 @@ class Projekt(Baukasten, Beschreibung):
         zeigt (:meth:`verweise`); der Fehler nennt dann die Bauteile. Gibt den
         geloeschten Eintrag zurueck.
         """
-        for liste in ("materialien", *APPLISTEN):
-            eintraege = getattr(self, liste)
-            eintrag = next((e for e in eintraege if e.kennung == kennung), None)
-            if eintrag is None:
-                continue
-            if self.ist_sandbox(kennung):
-                raise ProjektFehler("die Sandbox lässt sich nicht löschen, nur zurücksetzen.",
-                                    wo=ort_von(eintrag))
-            verweise = self.verweise(kennung)
-            if verweise:
-                raise ProjektFehler("bleibt, solange noch darauf zeigt: "
-                                    + ", ".join(ort_von(v) for v in verweise) + ".",
-                                    wo=ort_von(eintrag))
-            eintraege.remove(eintrag)
-            return eintrag
-        raise ProjektFehler(f"Einen Eintrag '{kennung}' gibt es im Projekt nicht.")
+        liste, i = self._ort(kennung)
+        eintrag = getattr(self, liste)[i]
+        if self.ist_sandbox(kennung):
+            raise ProjektFehler("die Sandbox lässt sich nicht löschen, nur zurücksetzen.",
+                                wo=ort_von(eintrag))
+        verweise = self.verweise(kennung)
+        if verweise:
+            raise ProjektFehler("bleibt, solange noch darauf zeigt: "
+                                + ", ".join(ort_von(v) for v in verweise) + ".",
+                                wo=ort_von(eintrag))
+        del getattr(self, liste)[i]
+        return eintrag
 
     def _app(self, liste: str) -> Tuple[type, str]:
         """Klasse und Vorsilbe der App mit dieser Liste (:data:`APPLISTEN`)."""
@@ -358,13 +362,13 @@ class Projekt(Baukasten, Beschreibung):
                                 f"{', '.join(APPLISTEN)}.")
         return APPLISTEN[liste]
 
-    def _ort_in_app(self, kennung: str) -> Tuple[str, int]:
-        """In welcher Liste einer App der Eintrag steht, und an welcher Stelle."""
-        for liste in APPLISTEN:
+    def _ort(self, kennung: str) -> Tuple[str, int]:
+        """In welcher Liste der Eintrag steht -- der Materialien oder einer App -- und wo darin."""
+        for liste in ("materialien", *APPLISTEN):
             for i, e in enumerate(getattr(self, liste)):
                 if e.kennung == kennung:
                     return liste, i
-        raise ProjektFehler(f"Einen Eintrag '{kennung}' gibt es in keiner App des Projekts.")
+        raise ProjektFehler(f"Einen Eintrag '{kennung}' gibt es im Projekt nicht.")
 
     # -- Sandbox ------------------------------------------------------------
     #

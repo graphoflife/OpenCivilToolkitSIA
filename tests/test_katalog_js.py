@@ -1,8 +1,7 @@
 """
 Was die Oberflaeche im Katalog liest, gibt es dort: jeder Pfad, den
-``web/js`` an ``katalog(...)`` gibt, jede Art, nach der ``feldangabe`` und
-``ausVorlage`` fragen, und je Liste des Projekts die Vorlage, die
-``nachVorlage`` nimmt.
+``web/js`` an ``katalog(...)`` gibt, und jede Art, nach der ``feldangabe``
+und ``ausVorlage`` fragen.
 
 Die Oberflaeche wirft, wenn ein Schluessel fehlt (``katalog`` in
 ``web/js/zustand.js``), statt still einen leeren Schalter zu zeigen. Damit

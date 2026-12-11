@@ -11,8 +11,7 @@ dasteht:
   wirken (:func:`wirkende`; Benutzer, 2026-12-10). Dieselben prueft der
   Aufbau, bevor er rechnet;
 * welches Material ein neuer Eintrag nimmt -- je Feld das erste seiner
-  ersten Art (:func:`ersten_setzen`), und wo die Oberflaeche es setzt
-  (:func:`erste_materialien`, im Katalog);
+  ersten Art (:func:`ersten_setzen`), fuer «+» wie fuer die Sandbox;
 * was der Aufbau liest (:func:`~opencivil.projekt.aufbau.kern.material_von`)
   und was die Maske zeigt: die Arten (``stoffe``) und wann die Wahl dasteht
   (``wirkt``) kommen mit den Feldangaben
@@ -165,12 +164,3 @@ def ersten_setzen(eintrag: Any, materialien: Iterable[Any]) -> None:
     for _, traeger, f in materialfelder(eintrag):
         if not getattr(traeger, f.name):
             setattr(traeger, f.name, erstes_material(vorhanden, f.metadata["stoffe"][0]))
-
-
-def erste_materialien(eintrag: Any) -> Dict[str, str]:
-    """
-    Fuer die Oberflaeche, die einen neuen Eintrag selbst anlegt: je
-    Materialfeld eines frischen ``eintrag``, auf seinem Weg, die Art, deren
-    erstes Material es nimmt -- wie :func:`ersten_setzen`.
-    """
-    return {"/".join(weg): f.metadata["stoffe"][0] for weg, _, f in materialfelder(eintrag)}

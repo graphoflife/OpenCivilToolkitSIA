@@ -200,11 +200,15 @@ class TestLaden(unittest.TestCase):
         antwort = dienst.bearbeite("sandboxbeispiel_laden", {
             "projekt": projekt.als_dict(), "liste": "erdbeben", "titel": "Turm"})
         self.assertEqual(antwort.status, 200, antwort.daten)
-        self.assertEqual(set(antwort.daten["sandboxen"]), {"erdbeben", "querschnittsanalysen"})
-        self.assertEqual(antwort.daten["sandboxen"]["erdbeben"]["kennung"],
-                         projekt.sandboxen["erdbeben"])
-        self.assertEqual([m["sorte"] for m in antwort.daten["materialien"]], ["C30/37"])
-        self.assertIn("b", antwort.daten["vergeben"])
+        daten = antwort.daten
+        self.assertEqual((set(daten["sandboxen"]), daten["materialien"], daten["kennung"]),
+                         ({"erdbeben", "querschnittsanalysen"}, ["C30/37"],
+                          projekt.sandboxen["erdbeben"]))
+        # Das Projekt danach, ganz: mit dem neuen Beton und dem Zähler seiner Kennung.
+        danach = Projekt.aus_dict(daten["projekt"])
+        beton = danach.materialien[-1]
+        self.assertEqual((beton.anzeigename, f"b{danach.vergeben['b']}"),
+                         ("C30/37", beton.kennung))
         angebot_ = dienst.bearbeite("sandboxbeispiele", {"liste": "skripte"})
         self.assertEqual([b["titel"] for b in angebot_.daten["beispiele"]],
                          [name for name, _ in SKRIPTE])

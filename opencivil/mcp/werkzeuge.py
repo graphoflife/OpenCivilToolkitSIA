@@ -300,7 +300,8 @@ def material_anlegen(sitzung: Sitzung, art: str, sorte: str, eigen: bool = False
 
 @werkzeug("Eintrag kopieren",
           "⧉: eine Kopie gleich hinter dem Original, alles wie dort – «Decke (Kopie)». Die Kopie "
-          "der Sandbox ist ein gewöhnlicher Eintrag und heisst wie ein neuer.",
+          "der Sandbox ist ein gewöhnlicher Eintrag und heisst wie ein neuer, die eines Materials "
+          "ist ein eigenes Material: «BE2».",
           eintrag=EINTRAG, app=APP)
 def eintrag_kopieren(sitzung: Sitzung, eintrag: str, app: str = "") -> str:
     kennung = sitzung.finden(eintrag, app).eintrag.kennung

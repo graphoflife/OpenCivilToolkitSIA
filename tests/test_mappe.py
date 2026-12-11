@@ -102,7 +102,8 @@ class TestNeuesProjekt(unittest.TestCase):
         """«+» nimmt sie aus dem Katalog und setzt nur den Namen -- mit den Sandboxen."""
         projekt = Projekt.neu()
         projekt.sandboxen_anlegen()
-        self.assertEqual(katalogdaten.katalog()["neu"]["projekte"], projekt.als_dict())
+        neu = katalogdaten.katalog()["neues_projekt"]
+        self.assertEqual((neu["vorlage"], neu["stamm"]), (projekt.als_dict(), "Projekt"))
 
 
 class TestProjektdatei(unittest.TestCase):
