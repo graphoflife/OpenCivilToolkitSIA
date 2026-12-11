@@ -16,7 +16,6 @@ Projekt steht in :mod:`opencivil.projekt.projekt`.
 from __future__ import annotations
 
 import functools
-import inspect
 from dataclasses import KW_ONLY, MISSING, asdict, dataclass, field, fields
 from typing import Any, ClassVar, Dict, Iterable, List, Mapping, Optional, Tuple
 
@@ -152,9 +151,7 @@ class Beschreibung:
         """
         neu = getattr(cls, "neu", None)
         if neu is not None:
-            pflicht = [n for n, p in inspect.signature(neu).parameters.items()
-                       if p.default is inspect.Parameter.empty]
-            eintrag = neu(**{n: "" for n in pflicht})
+            eintrag = neu()
         else:
             eintrag = cls(**{f.name: "" for f in fields(cls)
                              if f.init and f.default is MISSING and f.default_factory is MISSING})

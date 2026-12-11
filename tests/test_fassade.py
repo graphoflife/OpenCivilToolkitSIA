@@ -1,8 +1,8 @@
 """
 Tests für das Rechnen ohne Oberfläche.
 
-Die Fassade legt dieselben Einträge an wie die Maske und rechnet dieselben
-Ziele. Geprüft wird darum vor allem das: dass sie nichts anderes baut und
+Die Fassade (``opencivil/projekt/baukasten.py``) legt dieselben Einträge an
+wie die Maske, mit demselben ersten Material, und rechnet dieselben Ziele. Geprüft wird darum vor allem das: dass sie nichts anderes baut und
 nichts anderes rechnet -- und dass ein Tippfehler auffällt, statt still ein
 anderes Projekt zu ergeben.
 """
@@ -104,18 +104,49 @@ class TestAnlegen(unittest.TestCase):
             einfach().platte("P", x=[18])
         self.assertIn("zwei Durchmesser", str(fehler.exception))
 
-    def test_ohne_beton_oder_mit_zweien(self):
+    def test_ein_vertipptes_feld_nennt_seinen_eintrag(self):
+        """Auch ausserhalb der Platte: jedes Bauteil entsteht auf demselben Weg."""
         with self.assertRaises(ProjektFehler) as fehler:
-            Projekt().platte("P")
-        self.assertIn("projekt.beton(", str(fehler.exception))
+            einfach().grundbruch("Fundament", breite=2.0)
+        self.assertIn("Grundbruch 'Fundament'", str(fehler.exception))
 
+    def test_ohne_angabe_das_erste_passende(self):
+        """
+        Wie in der Oberfläche (Benutzer, 2026-12-10); leer heisst ohne Angabe.
+        Bis 2026-12-11 brach die Platte bei zwei Betonen ab, und Durchstanzen
+        und Pfahl verlangten ihre Materialien.
+        """
         projekt = einfach()
         projekt.beton("C25/30")
+        self.assertEqual([projekt.platte("P").beton, projekt.platte("L", beton="").beton,
+                          projekt.durchstanzen("S").beton, projekt.pfahl("Pf").stahl],
+                         ["b1", "b1", "b1", "s1"])
+        self.assertEqual(projekt.platte("Q", beton="b2").beton, "b2")
+        self.assertEqual(projekt.durchstanzen("W", projekt.material("b2")).beton, "b2")
+
+    def test_ohne_material_sagt_die_rechnung_was_fehlt(self):
+        """Grau, wie in der Oberfläche: das Feld bleibt leer, der Rest rechnet."""
+        projekt = Projekt("Probe")
+        projekt.stahl()
+        q = projekt.platte("P")
+        self.assertEqual(q.beton, "")
+        fehlt = projekt.aufbauen().unfertige[q.kennung]
+        self.assertEqual((fehlt.grund, fehlt.falsch), ("Beton: noch kein Material gewählt", False))
+
+    def test_das_rechteck_der_analyse_braucht_einen_beton(self):
+        """Ohne Material wäre es still eine Aussparung; die Kennung bleibt frei."""
+        projekt = Projekt("Probe")
         with self.assertRaises(ProjektFehler) as fehler:
-            projekt.platte("P")
-        self.assertIn("beton=", str(fehler.exception))
-        q = projekt.platte("P", beton="b2")
-        self.assertEqual(q.beton, "b2")
+            projekt.analyse("Unterzug")
+        self.assertIn("projekt.beton(", str(fehler.exception))
+        self.assertEqual(projekt.analyse("Leer", leer=True).kennung, "a1")
+
+    def test_ein_unbekanntes_material_faellt_an_seiner_zeile_auf(self):
+        projekt = einfach()
+        with self.assertRaises(ProjektFehler) as fehler:
+            projekt.durchstanzen("Stütze", beton="b9")
+        self.assertIn("'b9' gibt es im Projekt nicht", str(fehler.exception))
+        self.assertEqual(projekt.durchstanzstellen, [])
 
     def test_lastfaelle_landen_in_ihrer_liste(self):
         q = einfach().platte("P")

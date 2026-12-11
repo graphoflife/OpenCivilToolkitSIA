@@ -494,7 +494,7 @@ class QuerschnittEintrag(Querschnittsangaben):
 
 
     @classmethod
-    def neu(cls, kennung: str, name: str, beton: str, stahl: str,
+    def neu(cls, kennung: str = "", name: str = "",
             durchmesser: float = 12.0) -> "QuerschnittEintrag":
         """
         Eine frische Platte, wie sie der Benutzer angelegt bekommt.
@@ -521,8 +521,6 @@ class QuerschnittEintrag(Querschnittsangaben):
         return cls(
             kennung=kennung,
             name=name,
-            beton=beton,
-            stahl=stahl,
             # Alle vier Lagen bewehrt. Nachgewiesen wird nur x -- das sind
             # die beiden inneren --, aber die aeusseren y-Lagen liegen
             # darunter und darueber und druecken die statische Hoehe von x

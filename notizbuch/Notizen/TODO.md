@@ -95,7 +95,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [x] 3.7 Profilform als Objekt; der Flachstahl einheitlich (2026-12-11; im
       Verbund gilt (29) jetzt auch für Vollstahl)
 - [x] 3.8 Materialfelder überall; Löschschutz nur, wo es wirkt (2026-12-11)
-- [ ] 3.9 Fabriken des Projekts: `_anlegen`, `baukasten.py`
+- [x] 3.9 Fabriken des Projekts: `_anlegen`, `baukasten.py` (2026-12-11)
 - [ ] 3.10 Erdbeben-Standort einmal
 - [ ] 3.11 Boden einmal (`Festigkeitswerte`, `lagen()`)
 - [ ] 3.12 Ebene Geometrie einmal (`core/ebene.py`)

@@ -164,7 +164,7 @@ class DurchstanzEintrag(BauteilEintrag):
     plattenbereiche: List[PlattenbereichEintrag] = field(default_factory=list)
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> "DurchstanzEintrag":
+    def neu(cls, kennung: str = "", name: str = "") -> "DurchstanzEintrag":
         """Eine frische Stelle, wie die Oberflaeche sie anlegt -- die Materialien setzt sie."""
         return cls(kennung=kennung, name=name)
 

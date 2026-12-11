@@ -1,5 +1,5 @@
 ---
-erzeugt: dd636dec048f
+erzeugt: d48b08301854
 art: modul
 tags: [modul]
 ---
@@ -136,7 +136,7 @@ Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen – siehe Dateikopf.
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> 'PfahlEintrag'
+def neu(cls, kennung: str='', name: str='') -> 'PfahlEintrag'
 ```
 
 Ein frischer Pfahl, wie die Oberflaeche ihn anlegt: mit einer Schicht und einer Kombination.
@@ -259,6 +259,7 @@ Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper li
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.pfahl]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

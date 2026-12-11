@@ -1,5 +1,5 @@
 ---
-erzeugt: 7efd7b332c69
+erzeugt: 2acebcdb2a41
 art: modul
 tags: [modul]
 ---
@@ -163,7 +163,7 @@ deklariertem Mauerwerk die Werte der Deklaration.
 - [[opencivil.material.arten]]
 - [[opencivil.mauerwerk.kennwerte]]
 - [[opencivil.mauerwerk.pruefen]]
-- [[opencivil.projekt.projekt]]
+- [[opencivil.projekt.baukasten]]
 
 ## Formeln aus diesem Modul
 

@@ -4,9 +4,10 @@ opencivil/projekt/projekt.py -- das Projekt als Ganzes.
 VERANTWORTUNG:
 Das :class:`Projekt` haelt Materialien und Bauteile zusammen und ist das, was
 gespeichert, geoeffnet und gerechnet wird. Hier stehen der Zugriff auf die
-Teile, die Methoden fuer das Rechnen ohne Oberflaeche, die Pruefungen ueber
-mehrere Teile hinweg (eindeutige Kennungen und Materialnamen), die Sandbox
-jeder App, Speichern und Laden. Das Beispiel, mit dem die Oberflaeche
+Teile, das Rechnen ohne Oberflaeche, die Pruefungen ueber mehrere Teile
+hinweg (eindeutige Kennungen und Materialnamen), die Sandbox jeder App,
+Speichern und Laden. Womit ein Skript Materialien und Bauteile anlegt, erbt
+das Projekt vom :mod:`~opencivil.projekt.baukasten`. Das Beispiel, mit dem die Oberflaeche
 startet, und das Pruefprojekt «Jeder Nachweis» baut
 :mod:`opencivil.projekt.beispiele`.
 
@@ -21,26 +22,20 @@ import json
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple, Union
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from opencivil.querschnitt.platte import LAGENZAHL, Richtung
-from opencivil.querschnitt.vorlagen import rechteck_der_skripte
 from opencivil.ergebnis import Ergebnis
 from opencivil.material.arten import MATERIALARTEN
-from opencivil.material.fluessigkeit import ERSTE_FLUESSIGKEIT
-from opencivil.material.mauerwerk import ERSTES_MAUERWERK
+from opencivil.projekt.baukasten import Baukasten
 from opencivil.projekt.eintraege import Beschreibung, MaterialEintrag
-from opencivil.projekt.materialfelder import erstes_material
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
-from opencivil.projekt.lesen import (
-    ProjektFehler, felder_pruefen, inhalt_pruefen, lesen, ort, ort_von,
-)
+from opencivil.projekt.lesen import ProjektFehler, felder_pruefen, inhalt_pruefen, ort, ort_von
 from opencivil.projekt.netz import neue_kennung
-from opencivil.projekt.platte import PostenEintrag, QuerschnittEintrag
+from opencivil.projekt.platte import QuerschnittEintrag
 from opencivil.projekt.skript import SkriptEintrag
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.projekt.setzung import SetzungEintrag
@@ -49,10 +44,7 @@ from opencivil.projekt.decke import DeckeEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.mauerwerk import MauerwerkEintrag
 from opencivil.projekt.boeschung import BoeschungEintrag
-from opencivil.projekt.aufbau import (
-    ANALYSE, BALKENSYSTEM, BALKENSYSTEM3D, BAUTEILE, BOESCHUNG, DECKE, DURCHSTANZEN, ERDBEBEN,
-    FACHWERKMODELL, GRUNDBRUCH, MAUERWERK, PFAHL, PLATTE, SETZUNG, Aufbau, aufbauen,
-)
+from opencivil.projekt.aufbau import BAUTEILE, Aufbau, aufbauen
 from opencivil.projekt.aufbau.kern import Befundquelle
 
 
@@ -111,7 +103,7 @@ def kopie_name(name: str, namen: Iterable[str]) -> str:
 # ===========================================================================
 
 @dataclass
-class Projekt(Beschreibung):
+class Projekt(Baukasten, Beschreibung):
     """Die vollstaendige, speicherbare Beschreibung eines Projekts."""
 
     STAMM = "Projekt"
@@ -276,402 +268,6 @@ class Projekt(Beschreibung):
         while f"{vorsilbe}{i}" in vergeben:
             i += 1
         return f"{vorsilbe}{i}"
-
-    # -- Ohne Oberflaeche ---------------------------------------------------
-    #
-    # Die Beschreibung ist das Modell, auch in Python. Diese Methoden legen an,
-    # was die Oberflaeche anlegen wuerde, und geben den Eintrag zurueck; was
-    # sie nicht abdecken, setzt man am Eintrag selbst. Einen zweiten Satz
-    # Klassen daneben gibt es nicht -- er muesste mit diesem gleich bleiben,
-    # und genau das tut so etwas nie lange.
-
-    def beton(self, sorte: str = "C30/37") -> MaterialEintrag:
-        """Eine Betonsorte nach Norm -- Kennung ``b1``, ``b2`` ..."""
-        return self._normsorte("beton", sorte)
-
-    def stahl(self, sorte: str = "B500B") -> MaterialEintrag:
-        """Eine Betonstahlsorte nach Norm -- Kennung ``s1``, ``s2`` ..."""
-        return self._normsorte("betonstahl", sorte)
-
-    def baustahl(self, sorte: str = "S235") -> MaterialEintrag:
-        """Eine Baustahlsorte nach SIA 263 -- Kennung ``st1``, ``st2`` ..."""
-        return self._normsorte("baustahl", sorte)
-
-    def spannstahl(self, sorte: str = "Y1860") -> MaterialEintrag:
-        """Eine Spannstahlsorte nach SIA 262 -- Kennung ``sp1``, ``sp2`` ..."""
-        return self._normsorte("spannstahl", sorte)
-
-    def holz(self, sorte: str = "C24") -> MaterialEintrag:
-        """Eine Holzsorte nach SIA 265 -- Kennung ``h1``, ``h2`` ..."""
-        return self._normsorte("holz", sorte)
-
-    def profilblech(self, sorte: str = "SE 350 G") -> MaterialEintrag:
-        """Ein Profilblechstahl nach SIA 264 -- Kennung ``pb1``, ``pb2`` ..."""
-        return self._normsorte("profilblech", sorte)
-
-    def fluessigkeit(self, sorte: str = ERSTE_FLUESSIGKEIT) -> MaterialEintrag:
-        """Eine Fluessigkeit, das Wasser -- Kennung ``fl1``, ``fl2`` ..."""
-        return self._normsorte("fluessigkeit", sorte)
-
-    def mauerwerk(self, sorte: str = ERSTES_MAUERWERK) -> MaterialEintrag:
-        """Ein Standardmauerwerk nach SIA 266 -- Kennung ``mw1``, ``mw2`` ..."""
-        return self._normsorte("mauerwerk", sorte)
-
-    def eigener_beton(self, vorlage: str = "C30/37") -> MaterialEintrag:
-        """
-        Ein eigener Beton, ``BE1``, ``BE2`` ... -- mit den Kennwerten der Sorte
-        ``vorlage``, abzuaendern ueber ``abweichungen`` und
-        ``ueberschreibungen``. Eine Normsorte selbst bleibt, wie sie ist.
-        """
-        return self._eigenes("beton", vorlage)
-
-    def eigener_stahl(self, vorlage: str = "B500B") -> MaterialEintrag:
-        """Ein eigener Betonstahl, ``S1``, ``S2`` ... -- siehe :meth:`eigener_beton`."""
-        return self._eigenes("betonstahl", vorlage)
-
-    def eigener_baustahl(self, vorlage: str = "S235") -> MaterialEintrag:
-        """Ein eigener Baustahl, ``ST1``, ``ST2`` ... -- siehe :meth:`eigener_beton`."""
-        return self._eigenes("baustahl", vorlage)
-
-    def eigener_spannstahl(self, vorlage: str = "Y1860") -> MaterialEintrag:
-        """Ein eigener Spannstahl, ``SP1``, ``SP2`` ... -- siehe :meth:`eigener_beton`."""
-        return self._eigenes("spannstahl", vorlage)
-
-    def eigenes_holz(self, vorlage: str = "C24") -> MaterialEintrag:
-        """Ein eigenes Holz, ``H1``, ``H2`` ... -- siehe :meth:`eigener_beton`."""
-        return self._eigenes("holz", vorlage)
-
-    def eigene_fluessigkeit(self, vorlage: str = ERSTE_FLUESSIGKEIT) -> MaterialEintrag:
-        """
-        Eine eigene Fluessigkeit, ``FL1``, ``FL2`` ... -- eine Bentonitsuspension
-        etwa, ihre Dichte in ``abweichungen["rho_fl"]``; siehe :meth:`eigener_beton`.
-        """
-        return self._eigenes("fluessigkeit", vorlage)
-
-    def eigenes_mauerwerk(self, vorlage: str = ERSTES_MAUERWERK) -> MaterialEintrag:
-        """
-        Ein eigenes Mauerwerk, ``MW1``, ``MW2`` ... -- ein deklariertes etwa,
-        die Werte seiner Deklaration in ``abweichungen``; siehe :meth:`eigener_beton`.
-        """
-        return self._eigenes("mauerwerk", vorlage)
-
-    def material_anlegen(self, art: str, sorte: str, *, eigen: bool = False) -> MaterialEintrag:
-        """
-        «+ Material»: eine Normsorte der Art ``art`` -- mit ``eigen`` ein
-        eigenes Material, die Sorte als Vorlage (:meth:`eigener_beton`). Fuer
-        wer die Art als Text hat, den MCP-Zugang; :meth:`beton` und die
-        anderen sagen sie im Namen.
-        """
-        if art not in MATERIALARTEN:
-            raise ProjektFehler(f"Eine Materialart '{art}' gibt es nicht. Möglich sind: "
-                                f"{', '.join(MATERIALARTEN)}.")
-        return self._eigenes(art, sorte) if eigen else self._normsorte(art, sorte)
-
-    def _eigenes(self, art: str, vorlage: str) -> MaterialEintrag:
-        eintrag = MaterialEintrag(kennung=self.freie_kennung(MATERIALARTEN[art].kennung), art=art,
-                                  sorte=vorlage, name=self.eigener_name(art),
-                                  eigenstaendig=True)
-        eintrag.sorte_pruefen()
-        self.materialien.append(eintrag)
-        return eintrag
-
-    def _normsorte(self, art: str, sorte: str) -> MaterialEintrag:
-        """
-        Legt eine Normsorte an und prueft sie sofort.
-
-        Sofort und nicht erst beim Rechnen: ein Tippfehler in der Sorte soll
-        an der Zeile auffallen, in der er steht.
-        """
-        eintrag = MaterialEintrag(kennung=self.freie_kennung(MATERIALARTEN[art].kennung),
-                                  art=art, sorte=sorte, name=sorte)
-        eintrag.sorte_pruefen()
-        if any(m.anzeigename == sorte for m in self.materialien):
-            raise ProjektFehler(
-                f"'{sorte}' steht schon im Projekt. Eine Normsorte braucht es "
-                f"nur einmal – mehrere Platten verwenden dieselbe.")
-        self.materialien.append(eintrag)
-        return eintrag
-
-    def platte(
-        self,
-        name: str,
-        *,
-        h: float = 300.0,
-        x: Sequence[float] = (12.0, 12.0),
-        y: Sequence[float] = (12.0, 12.0),
-        x_zulage: Sequence[float] = (0.0, 0.0),
-        y_zulage: Sequence[float] = (0.0, 0.0),
-        teilung: float = 150.0,
-        x_innen: bool = True,
-        beton: Union[str, MaterialEintrag, None] = None,
-        stahl: Union[str, MaterialEintrag, None] = None,
-        **felder: Any,
-    ) -> QuerschnittEintrag:
-        """
-        Eine Platte -- Masse in mm, Bewehrung als Durchmesser je Richtung.
-
-        ``x`` und ``y`` sind je zwei Durchmesser, *unten* und *oben*;
-        ``x_zulage`` und ``y_zulage`` ebenso, null heisst keine. Alle Posten
-        liegen in derselben ``teilung``. ``x_innen`` legt die Tragrichtung
-        auf die 2. und 3. Lage, wie die Vorgabe der Oberflaeche.
-
-        ``beton`` und ``stahl`` duerfen fehlen, solange das Projekt nur je
-        einen hat. Alles Weitere -- ``b``, ``rissanforderung``,
-        ``duktilitaet`` ... -- geht als Stichwort an den Eintrag; ein
-        unbekanntes Stichwort wird gemeldet, statt still zu verschwinden.
-        Gelesen wird es wie aus einer Datei: ein Teil darf als Eintrag kommen
-        oder als seine Felder, ``tragsicherheit_wahl={"kriechzahl": 1.0}``
-        aendert nur die Kriechzahl.
-
-        Gebaut wird ueber :meth:`QuerschnittEintrag.neu`, dieselbe Vorlage wie
-        in der Oberflaeche, nur ohne deren Startlast: wer rechnet, gibt seine
-        Einwirkungen selbst an.
-        """
-        beton_kennung = self._einziges("beton", beton)
-        stahl_kennung = self._einziges("betonstahl", stahl)
-        eintrag = QuerschnittEintrag.neu(
-            kennung=self.freie_kennung(PLATTE.vorsilbe), name=name,
-            beton=beton_kennung, stahl=stahl_kennung)
-        eintrag.h = float(h)
-        eintrag.kombinationen = []
-        aussen = Richtung.Y if x_innen else Richtung.X
-        eintrag.richtung_lage1 = eintrag.richtung_lage4 = aussen
-
-        durchmesser = {Richtung.X: (x, x_zulage), Richtung.Y: (y, y_zulage)}
-        for richtung, (grund, zulage) in durchmesser.items():
-            r = richtung.value
-            for was, werte in ((r, grund), (f"{r}_zulage", zulage)):
-                if len(werte) != 2:
-                    raise ProjektFehler(
-                        f"je Richtung zwei Durchmesser, unten "
-                        f"und oben – angegeben sind {len(werte)} ({was}).", wo=f"Platte '{name}'")
-            nummern = [n for n in range(1, LAGENZAHL + 1)
-                       if eintrag.richtung_von(n) is richtung]
-            for nummer, d, dz in zip(nummern, grund, zulage):
-                lage = eintrag.lagen[nummer - 1]
-                lage.grund = PostenEintrag(durchmesser=float(d), abstand=teilung)
-                lage.zulage = PostenEintrag(durchmesser=float(dz), abstand=teilung)
-
-        eintrag = lesen(QuerschnittEintrag, felder, f"Platte '{name}'", eintrag)
-        self.querschnitte.append(eintrag)
-        return eintrag
-
-    def analyse(
-        self,
-        name: str,
-        *,
-        beton: Union[str, MaterialEintrag, None] = None,
-        stahl: Union[str, MaterialEintrag, None] = None,
-        leer: bool = False,
-        **felder: Any,
-    ) -> QuerschnittsanalyseEintrag:
-        """
-        Eine Querschnittsanalyse -- ein Rechteck 300 × 600 mm mit drei
-        Staeben unten und zwei oben, ohne Lastfall: wer rechnet, gibt seine
-        Lastfaelle selbst an. In der Oberflaeche beginnt eine neue Analyse
-        seit 2026-10-19 leer; hier bleibt das Rechteck, auf dem Skripte und
-        Tests aufbauen. Mit ``leer=True`` beginnt sie wie dort, ohne Rechteck
-        und darum ohne ``beton`` und ``stahl``: ihr Material nennt jedes
-        Teil, das man zeichnet.
-
-        Gezeichnet wird danach mit dem Baukasten des Eintrags --
-        ``polygon``, ``stab``, ``stablinie``, ``schubwand``, ``hilfslinie``,
-        Masse in mm. Wie bei :meth:`platte` geht alles Weitere als Stichwort
-        an den Eintrag.
-        """
-        eintrag = QuerschnittsanalyseEintrag.neu(
-            kennung=self.freie_kennung(ANALYSE.vorsilbe), name=name)
-        if leer and (beton or stahl):
-            raise ProjektFehler("eine leere Analyse hat kein Rechteck, das beton= oder stahl= "
-                                "nähme – das Material nennt jedes Teil, das man zeichnet.",
-                                wo=f"Querschnittsanalyse '{name}'")
-        if not leer:
-            eintrag.teile_einsetzen(rechteck_der_skripte(), material=self._einziges("beton", beton),
-                                    stahl=self._einziges("betonstahl", stahl))
-        eintrag = lesen(QuerschnittsanalyseEintrag, felder, f"Querschnittsanalyse '{name}'",
-                        eintrag)
-        self.querschnittsanalysen.append(eintrag)
-        return eintrag
-
-    def balkensystem(self, name: str, **felder: Any) -> BalkensystemEintrag:
-        """
-        Ein leeres Balkensystem, ein ebener Rahmen. Gezeichnet wird danach
-        mit dem Baukasten des Eintrags -- ``querschnitt``, ``linie``,
-        ``lager_an``, ``lastfall``, ``stablast``, ``knotenlast``,
-        ``kombination`` --, Koordinaten in m. Leer, ohne die Lastfaelle und
-        Kombinationen, die die Oberflaeche mitbringt: wer in Python zeichnet,
-        zeichnet sein eigenes System.
-        """
-        eintrag = lesen(BalkensystemEintrag, felder, f"Balkensystem '{name}'",
-                        BalkensystemEintrag(kennung=self.freie_kennung(BALKENSYSTEM.vorsilbe),
-                                            name=name))
-        self.balkensysteme.append(eintrag)
-        return eintrag
-
-    def balkensystem3d(self, name: str, **felder: Any) -> Balkensystem3dEintrag:
-        """
-        Ein leeres 3D-Balkensystem, ein Rahmen im Raum -- gezeichnet wie das
-        ebene (:meth:`balkensystem`), mit Punkten ``(x, y, z)`` in m.
-        """
-        eintrag = lesen(Balkensystem3dEintrag, felder, f"3D-Balkensystem '{name}'",
-                        Balkensystem3dEintrag(kennung=self.freie_kennung(BALKENSYSTEM3D.vorsilbe),
-                                              name=name))
-        self.balkensysteme3d.append(eintrag)
-        return eintrag
-
-    def decke(self, name: str, **felder: Any) -> DeckeEintrag:
-        """
-        Eine leere Decke. Gezeichnet wird danach mit dem Baukasten des
-        Eintrags -- ``platte``, ``lager`` (ein Linienlager), ``stuetze``,
-        ``traeger``, ``zone`` --, Koordinaten in m.
-        """
-        eintrag = lesen(DeckeEintrag, felder, f"Decke '{name}'",
-                        DeckeEintrag(kennung=self.freie_kennung(DECKE.vorsilbe), name=name))
-        self.decken.append(eintrag)
-        return eintrag
-
-    def fachwerkmodell(self, name: str) -> FachwerkmodellEintrag:
-        """
-        Ein leeres Fachwerkmodell. Gezeichnet wird danach mit dem Baukasten
-        des Eintrags -- ``scheibe``, ``loch``, ``lager_setzen``, ``last`` --,
-        Koordinaten in m.
-        """
-        eintrag = FachwerkmodellEintrag(kennung=self.freie_kennung(FACHWERKMODELL.vorsilbe), name=name)
-        self.fachwerkmodelle.append(eintrag)
-        return eintrag
-
-    def wand(self, name: str, **felder: Any) -> MauerwerkEintrag:
-        """
-        Eine leere Wand aus Mauerwerk, mit dem ersten Mauerwerk des Projekts
-        wie in der Oberfläche. Alles Weitere -- ``t`` in mm, ``verband``,
-        ``kopf`` ... -- geht als Stichwort an den Eintrag; gezeichnet wird
-        danach mit seinem Baukasten -- ``wand``, ``oeffnung`` --, Koordinaten in m.
-        """
-        eintrag = lesen(MauerwerkEintrag, felder, f"Mauerwerk '{name}'",
-                        MauerwerkEintrag(kennung=self.freie_kennung(MAUERWERK.vorsilbe), name=name,
-                                         material=erstes_material(self.materialien, "mauerwerk")))
-        self.mauerwerke.append(eintrag)
-        return eintrag
-
-    def durchstanzen(self, name: str, beton: str, stahl: str, **felder: Any) -> DurchstanzEintrag:
-        """
-        Ein Durchstanznachweis mit den Vorgaben der Oberflaeche. ``beton`` und
-        ``stahl`` sind Kennungen von Materialien; alles Weitere -- ``h``,
-        ``lage``, ``V_d`` ... -- geht als Stichwort an den Eintrag: Masse der
-        Platte und der Stütze in mm, Spannweiten in m, Kräfte in kN.
-        Aussparungen mit :meth:`~opencivil.projekt.durchstanzen.DurchstanzEintrag.aussparung`.
-        """
-        eintrag = lesen(DurchstanzEintrag, {"beton": beton, "stahl": stahl, **felder},
-                        f"Durchstanzen '{name}'",
-                        DurchstanzEintrag(kennung=self.freie_kennung(DURCHSTANZEN.vorsilbe),
-                                          name=name))
-        self.durchstanzstellen.append(eintrag)
-        return eintrag
-
-    def grundbruch(self, name: str, **felder: Any) -> GrundbruchEintrag:
-        """
-        Ein Grundbruchnachweis mit den Vorgaben der Oberflaeche, aber ohne
-        ihre Startkombination: wer rechnet, gibt seine Einwirkungen mit
-        ``kombination`` selbst an. Das Wasser ist wie dort die erste
-        Fluessigkeit des Projekts. Alles Weitere -- ``phi_k``, ``b``, ``t`` ...
-        -- geht als Stichwort an den Eintrag; Winkel in Grad, Masse in m,
-        Spannungen in kPa.
-        """
-        eintrag = lesen(GrundbruchEintrag, felder, f"Grundbruch '{name}'",
-                        GrundbruchEintrag(kennung=self.freie_kennung(GRUNDBRUCH.vorsilbe),
-                                          name=name,
-                                          wasser=erstes_material(self.materialien, "fluessigkeit")))
-        self.grundbrueche.append(eintrag)
-        return eintrag
-
-    def setzung(self, name: str, **felder: Any) -> SetzungEintrag:
-        """
-        Eine Setzungsberechnung mit den Vorgaben der Oberflaeche, aber ohne
-        ihre Startschicht: wer rechnet, gibt seine Schichten mit ``schicht``
-        selbst an, von der Sohle an nach unten. Alles Weitere -- ``B``,
-        ``q_E``, ``steifigkeit`` ... -- geht als Stichwort an den Eintrag;
-        Masse in m, Pressungen in kN/m², die zulaessige Setzung in mm.
-        """
-        eintrag = lesen(SetzungEintrag, felder, f"Setzung '{name}'",
-                        SetzungEintrag(kennung=self.freie_kennung(SETZUNG.vorsilbe),
-                                       name=name))
-        self.setzungen.append(eintrag)
-        return eintrag
-
-    def pfahl(self, name: str, stahl: str, beton: str = "", **felder: Any) -> PfahlEintrag:
-        """
-        Ein Pfahl mit den Vorgaben der Oberflaeche, aber ohne ihre Startschicht
-        und Startkombination: wer rechnet, gibt sie mit ``schicht`` und
-        ``kombination`` selbst an. ``stahl`` und ``beton`` sind Kennungen von
-        Materialien, der Beton nur beim Bohrpfahl; das Wasser ist wie in der
-        Oberflaeche die erste Fluessigkeit des Projekts. Alles Weitere --
-        ``art``, ``D``, ``grundlage`` ... -- geht als Stichwort an den Eintrag;
-        Masse des Querschnitts in mm, Tiefen in m, Spannungen in kPa.
-        """
-        eintrag = lesen(PfahlEintrag, {"stahl": stahl, "beton": beton, **felder},
-                        f"Pfahl '{name}'",
-                        PfahlEintrag(kennung=self.freie_kennung(PFAHL.vorsilbe), name=name,
-                                     wasser=erstes_material(self.materialien, "fluessigkeit")))
-        self.pfaehle.append(eintrag)
-        return eintrag
-
-    def boeschung(self, name: str, **felder: Any) -> BoeschungEintrag:
-        """
-        Eine leere Böschung; das Wasser ist wie in der Oberfläche die erste
-        Flüssigkeit des Projekts. Gezeichnet wird danach mit dem Baukasten des
-        Eintrags -- ``schicht``, ``grundwasserspiegel``, ``gleitkreis`` --,
-        Koordinaten in m. Alles Weitere -- ``verfahren``, ``gamma_R`` ... --
-        geht als Stichwort an den Eintrag.
-        """
-        eintrag = lesen(BoeschungEintrag, felder, f"Böschung '{name}'",
-                        BoeschungEintrag(kennung=self.freie_kennung(BOESCHUNG.vorsilbe),
-                                         name=name,
-                                         wasser=erstes_material(self.materialien,
-                                                                "fluessigkeit")))
-        self.boeschungen.append(eintrag)
-        return eintrag
-
-    def gebaeude(self, name: str, **felder: Any) -> ErdbebenEintrag:
-        """
-        Ein Gebaeude fuer das Erdbeben, mit den Vorgaben der Oberflaeche, aber
-        ohne ihr Startgeschoss: wer rechnet, gibt die Geschosse mit
-        ``geschoss`` selbst an, von unten, je mit der Kennung der
-        Querschnittsanalyse ihres Kerns (``kern=``) und ``eta_EI``. Alles
-        Weitere -- ``zone``, ``baugrund``, ``q_x`` ... -- geht als Stichwort an
-        den Eintrag; Hoehen in m, Lasten in kN, Schwingzeiten in s.
-        """
-        eintrag = lesen(ErdbebenEintrag, felder, f"Erdbeben '{name}'",
-                        ErdbebenEintrag(kennung=self.freie_kennung(ERDBEBEN.vorsilbe),
-                                        name=name))
-        self.erdbeben.append(eintrag)
-        return eintrag
-
-    def skript(self, name: str, code: str = "") -> SkriptEintrag:
-        """
-        Ein Python-Skript für die App «Python» -- Kennung ``p1``, ``p2`` ...
-        Ausgeführt wird es in der Konsole der Oberfläche, nicht hier.
-        """
-        eintrag = SkriptEintrag(kennung=self.freie_kennung("p"), name=name, code=code)
-        self.skripte.append(eintrag)
-        return eintrag
-
-    def _einziges(self, art: str,
-                  gewaehlt: Union[str, MaterialEintrag, None]) -> str:
-        """Die Kennung des gewaehlten Materials -- oder des einzigen dieser Art."""
-        if isinstance(gewaehlt, MaterialEintrag):
-            return gewaehlt.kennung
-        if gewaehlt:
-            return self.material(gewaehlt).kennung
-        vorhanden = [m for m in self.materialien if m.art == art]
-        wort = "Beton" if art == "beton" else "Betonstahl"
-        if len(vorhanden) != 1:
-            raise ProjektFehler(
-                f"Welcher {wort}? Im Projekt stehen {len(vorhanden)} – bitte "
-                f"mit {'beton' if art == 'beton' else 'stahl'}=... angeben"
-                + ("." if vorhanden else
-                   f", oder zuerst einen anlegen: "
-                   f"projekt.{'beton' if art == 'beton' else 'stahl'}(...)."))
-        return vorhanden[0].kennung
 
     def rechnen(self) -> Ergebnis:
         """

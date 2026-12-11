@@ -1,5 +1,5 @@
 ---
-erzeugt: a7ee7fee68b4
+erzeugt: c760259ead86
 art: modul
 tags: [modul]
 ---
@@ -131,7 +131,7 @@ Eine Durchstanzstelle – siehe Dateikopf.
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> 'DurchstanzEintrag'
+def neu(cls, kennung: str='', name: str='') -> 'DurchstanzEintrag'
 ```
 
 Eine frische Stelle, wie die Oberflaeche sie anlegt – die Materialien setzt sie.
@@ -207,6 +207,7 @@ Eine Länge in mm auf eine Stelle, negativ mit «−».
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]
 - [[opencivil.web.durchstanzdaten]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 14ba01754063
+erzeugt: 297f65b2a8ea
 art: modul
 tags: [modul]
 ---
@@ -262,7 +262,7 @@ in kN/m², aus dem Erdbeben `zone`, `baugrund`,
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> 'MauerwerkEintrag'
+def neu(cls, kennung: str='', name: str='') -> 'MauerwerkEintrag'
 ```
 
 Eine frische Wand, wie der Benutzer sie angelegt bekommt: ohne
@@ -300,6 +300,7 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9435a73c93df
+erzeugt: 721a981d2daf
 art: modul
 tags: [modul]
 ---
@@ -154,9 +154,12 @@ leer ohne eines. Damit fuellt ein neuer Eintrag seine Materialfelder
 def ersten_setzen(eintrag: Any, materialien: Iterable[Any]) -> None
 ```
 
-Setzt jedes Materialfeld unter `eintrag` auf das erste Material seiner
-ersten Art aus `materialien` – auch wo es gerade nicht wirkt: wer den
-Pfahl zum Bohrpfahl macht, findet den Beton schon gewaehlt.
+Setzt jedes leere Materialfeld unter `eintrag` auf das erste Material
+seiner ersten Art aus `materialien` – auch wo es gerade nicht wirkt:
+wer den Pfahl zum Bohrpfahl macht, findet den Beton schon gewaehlt. Ein
+gewaehltes bleibt, wie der Beton einer Platte, die ein Skript mit
+`beton=` anlegt. Nur fuer einen neuen Eintrag: in einer gezeichneten
+Flaeche hiesse ein leeres Material eine Aussparung.
 
 ### erste_materialien
 
@@ -175,6 +178,7 @@ erstes Material es nimmt – wie [[opencivil.projekt.materialfelder#ersten_setze
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.balkensystem]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.beispiele_einfach]]
 - [[opencivil.projekt.blechdecken]]
@@ -187,7 +191,6 @@ erstes Material es nimmt – wie [[opencivil.projekt.materialfelder#ersten_setze
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.profile]]
-- [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.web.api]]

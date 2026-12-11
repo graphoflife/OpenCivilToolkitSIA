@@ -1,5 +1,5 @@
 ---
-erzeugt: acc3a474859c
+erzeugt: 97f5b7535207
 art: modul
 tags: [modul]
 ---
@@ -479,8 +479,8 @@ Die Vorlage zu einem Schluessel – `ValueError`, wenn es sie nicht gibt.
 ## Gebraucht von
 
 - [[opencivil.pfahl.innen]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele_verbund]]
-- [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.querschnittsanalyse]]
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.stabwerk.querschnitte]]

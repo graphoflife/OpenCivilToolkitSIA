@@ -1,5 +1,5 @@
 ---
-erzeugt: 1040c7d55a85
+erzeugt: aeabaaf26d42
 art: modul
 tags: [modul]
 ---
@@ -331,7 +331,7 @@ sich hier.
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str, beton: str, stahl: str, durchmesser: float=12.0) -> 'QuerschnittEintrag'
+def neu(cls, kennung: str='', name: str='', durchmesser: float=12.0) -> 'QuerschnittEintrag'
 ```
 
 Eine frische Platte, wie sie der Benutzer angelegt bekommt.
@@ -370,5 +370,6 @@ Kraft: eine neue Zeile bringt keine Einwirkung mit (Benutzer,
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.platte]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.projekt]]

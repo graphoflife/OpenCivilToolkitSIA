@@ -93,7 +93,7 @@ class SetzungEintrag(BauteilEintrag):
     """Von der Sohle an nach unten; darunter gilt der Baugrund als unzusammendrückbar."""
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> "SetzungEintrag":
+    def neu(cls, kennung: str = "", name: str = "") -> "SetzungEintrag":
         """Eine frische Berechnung, wie die Oberflaeche sie anlegt: mit einer Schicht."""
         return cls(kennung=kennung, name=name, schichten=[SchichtEintrag(name="Schicht 1")])
 

@@ -314,7 +314,7 @@ class MitStaeben:
     diagramme: List[Any]
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> Any:
+    def neu(cls, kennung: str = "", name: str = "") -> Any:
         """
         Ein frisches System, wie der Benutzer es angelegt bekommt: ohne
         Knoten, Linie, Lager und Querschnitt (Benutzer, 2026-10-19), aber mit

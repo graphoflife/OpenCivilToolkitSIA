@@ -1,5 +1,5 @@
 ---
-erzeugt: 485dd099c642
+erzeugt: 6419d924b64a
 art: modul
 tags: [modul]
 ---
@@ -476,6 +476,7 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.boeschung]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]
 - [[opencivil.web.boeschungsdaten]]

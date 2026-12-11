@@ -156,13 +156,17 @@ def erstes_material(materialien: Iterable[Any], art: str) -> str:
 
 def ersten_setzen(eintrag: Any, materialien: Iterable[Any]) -> None:
     """
-    Setzt jedes Materialfeld unter ``eintrag`` auf das erste Material seiner
-    ersten Art aus ``materialien`` -- auch wo es gerade nicht wirkt: wer den
-    Pfahl zum Bohrpfahl macht, findet den Beton schon gewaehlt.
+    Setzt jedes leere Materialfeld unter ``eintrag`` auf das erste Material
+    seiner ersten Art aus ``materialien`` -- auch wo es gerade nicht wirkt:
+    wer den Pfahl zum Bohrpfahl macht, findet den Beton schon gewaehlt. Ein
+    gewaehltes bleibt, wie der Beton einer Platte, die ein Skript mit
+    ``beton=`` anlegt. Nur fuer einen neuen Eintrag: in einer gezeichneten
+    Flaeche hiesse ein leeres Material eine Aussparung.
     """
     vorhanden = list(materialien)
     for _, traeger, f in materialfelder(eintrag):
-        setattr(traeger, f.name, erstes_material(vorhanden, f.metadata["stoffe"][0]))
+        if not getattr(traeger, f.name):
+            setattr(traeger, f.name, erstes_material(vorhanden, f.metadata["stoffe"][0]))
 
 
 def erste_materialien(eintrag: Any) -> Dict[str, str]:

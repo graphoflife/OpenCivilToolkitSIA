@@ -1,5 +1,5 @@
 ---
-erzeugt: 22b3f229b0c2
+erzeugt: 2ee99471ca8f
 art: modul
 tags: [modul]
 ---
@@ -465,10 +465,10 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.platte]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.durchstanzen]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.platte]]
-- [[opencivil.projekt.projekt]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.spannungsanalyse.platte]]

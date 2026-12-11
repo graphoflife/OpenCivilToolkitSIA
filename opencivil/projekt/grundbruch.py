@@ -155,7 +155,7 @@ class GrundbruchEintrag(BauteilEintrag):
     kombinationen: List[GrundbruchkombinationEintrag] = field(default_factory=list)
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> "GrundbruchEintrag":
+    def neu(cls, kennung: str = "", name: str = "") -> "GrundbruchEintrag":
         """Ein frischer Grundbruch, wie die Oberflaeche ihn anlegt: mit einer Kombination."""
         return cls(kennung=kennung, name=name,
                    kombinationen=[GrundbruchkombinationEintrag(name="Kombination 1")])

@@ -1,5 +1,5 @@
 ---
-erzeugt: d6479a006b69
+erzeugt: 8f1c12562dd8
 art: modul
 tags: [modul]
 ---
@@ -72,7 +72,7 @@ Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> 'SetzungEintrag'
+def neu(cls, kennung: str='', name: str='') -> 'SetzungEintrag'
 ```
 
 Eine frische Berechnung, wie die Oberflaeche sie anlegt: mit einer Schicht.
@@ -98,5 +98,6 @@ Eine Schicht unten anfügen – Dicke in m, M_E-Werte in MN/m².
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.setzung]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

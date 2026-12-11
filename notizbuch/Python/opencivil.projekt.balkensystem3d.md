@@ -1,5 +1,5 @@
 ---
-erzeugt: 79ed4e58e7c7
+erzeugt: 375be8197a48
 art: modul
 tags: [modul]
 ---
@@ -263,6 +263,7 @@ Wie in der Ebene – und der Drehwinkel so, dass der Querschnitt steht wie vorhe
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.balkensystem3d]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

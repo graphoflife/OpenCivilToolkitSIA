@@ -181,9 +181,7 @@ def _stuetzenkopf(p: Projekt) -> None:
     mit der Dicke des Kopfs und an seiner Kante mit der der Platte. Ohne den
     Kopf bräuchte die Stütze Durchstanzbewehrung.
     """
-    beton, stahl = (erstes_material(p.materialien, art) for art in ("beton", "betonstahl"))
-    kopf = p.durchstanzen("Stützenkopf", beton, stahl, b_x=400, b_y=400, h=240, stufe="1",
-                          V_d=300.0)
+    kopf = p.durchstanzen("Stützenkopf", b_x=400, b_y=400, h=240, stufe="1", V_d=300.0)
     kopf.plattenbereich([[-600, -600], [600, -600], [600, 600], [-600, 600]], 320.0)
 
 

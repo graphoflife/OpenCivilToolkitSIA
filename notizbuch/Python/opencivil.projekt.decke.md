@@ -1,5 +1,5 @@
 ---
-erzeugt: 831eda817b26
+erzeugt: fd4039c9808c
 art: modul
 tags: [modul]
 ---
@@ -411,7 +411,7 @@ Kennung), ohne ihn die ganze Platte.
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> 'DeckeEintrag'
+def neu(cls, kennung: str='', name: str='') -> 'DeckeEintrag'
 ```
 
 Eine frische Decke, wie der Benutzer sie angelegt bekommt: ohne
@@ -446,6 +446,7 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.decke]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.projekt]]

@@ -411,7 +411,7 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     # -- Die frische Anlage -------------------------------------------------------
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> "DeckeEintrag":
+    def neu(cls, kennung: str = "", name: str = "") -> "DeckeEintrag":
         """
         Eine frische Decke, wie der Benutzer sie angelegt bekommt: ohne
         Platte, aber mit den Lastfällen eines frischen Balkensystems -- das

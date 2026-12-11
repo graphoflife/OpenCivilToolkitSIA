@@ -170,7 +170,7 @@ class PfahlEintrag(BauteilEintrag):
     kombinationen: List[PfahlkombinationEintrag] = field(default_factory=list)
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> "PfahlEintrag":
+    def neu(cls, kennung: str = "", name: str = "") -> "PfahlEintrag":
         """Ein frischer Pfahl, wie die Oberflaeche ihn anlegt: mit einer Schicht und einer Kombination."""
         return cls(kennung=kennung, name=name,
                    schichten=[PfahlschichtEintrag(name="Schicht 1")],

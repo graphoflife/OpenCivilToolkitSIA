@@ -97,7 +97,7 @@ class ErdbebenEintrag(BauteilEintrag):
     """Von unten nach oben, ab der Einspannung."""
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> "ErdbebenEintrag":
+    def neu(cls, kennung: str = "", name: str = "") -> "ErdbebenEintrag":
         """Ein frisches Gebaeude, wie die Oberflaeche es anlegt: ein Geschoss ohne Kern."""
         return cls(kennung=kennung, name=name, geschosse=[GeschossEintrag(name="Geschoss 1")])
 

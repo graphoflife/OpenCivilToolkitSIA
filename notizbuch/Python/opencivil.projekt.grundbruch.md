@@ -1,5 +1,5 @@
 ---
-erzeugt: 82376ff95223
+erzeugt: 480c221800ba
 art: modul
 tags: [modul]
 ---
@@ -88,7 +88,7 @@ Ein Flachfundament auf seinem Baugrund, mit seinen Einwirkungen.
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> 'GrundbruchEintrag'
+def neu(cls, kennung: str='', name: str='') -> 'GrundbruchEintrag'
 ```
 
 Ein frischer Grundbruch, wie die Oberflaeche ihn anlegt: mit einer Kombination.
@@ -143,5 +143,6 @@ Kombinationen soll sich oeffnen und korrigieren lassen.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.grundbruch]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

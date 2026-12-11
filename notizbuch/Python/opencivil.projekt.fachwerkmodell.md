@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a960063452c
+erzeugt: d4cd12dd740a
 art: modul
 tags: [modul]
 ---
@@ -290,6 +290,7 @@ feines Netz [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]].
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

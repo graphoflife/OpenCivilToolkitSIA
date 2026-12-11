@@ -44,6 +44,6 @@ class SkriptEintrag(Beschreibung):
     code: str = ""
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> "SkriptEintrag":
+    def neu(cls, kennung: str = "", name: str = "") -> "SkriptEintrag":
         """Ein neues Skript, mit der :data:`VORLAGE` darin."""
         return cls(kennung=kennung, name=name, code=VORLAGE)

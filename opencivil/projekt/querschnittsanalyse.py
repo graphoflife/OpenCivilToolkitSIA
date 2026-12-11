@@ -906,7 +906,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         return eintrag
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> "QuerschnittsanalyseEintrag":
+    def neu(cls, kennung: str = "", name: str = "") -> "QuerschnittsanalyseEintrag":
         """
         Eine frische Analyse, wie der Benutzer sie angelegt bekommt: leer,
         nichts gezeichnet und kein Lastfall (Benutzer, 2026-10-19). Bis dahin

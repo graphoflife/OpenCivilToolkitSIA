@@ -1,5 +1,5 @@
 ---
-erzeugt: f8af26e7626b
+erzeugt: de207f394b12
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -266,6 +266,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
     - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
     - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
+    - [[opencivil.projekt.baukasten]] – Projekte in Python bauen, ohne Oberflaeche.
     - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
     - [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
     - [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.

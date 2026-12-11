@@ -119,9 +119,7 @@ def beispiel() -> Projekt:
     # Und als Pfahl gegründet: ein Bohrpfahl ⌀ 900 durch die Auffüllung, die
     # nicht trägt, und den Kies bis in die Moräne, am Kopf auch quer belastet
     # -- grün, wie der Rest. Der Spitzendruck gerechnet, wie vor 2026-11-27.
-    pfahl = projekt.pfahl("Pfahl Stütze", stahl=_erstes(projekt, "betonstahl"),
-                          beton=_erstes(projekt, "beton"), D=900.0, L=12.0, t_K=1.5,
-                          t_w=3.0, spitze="rechnen")
+    pfahl = projekt.pfahl("Pfahl Stütze", D=900.0, L=12.0, t_K=1.5, t_w=3.0, spitze="rechnen")
     pfahl.schicht("Auffüllung", d=2.0, gamma=19.0, mantel="eingeben", q_s=0.0, E_s=10.0)
     pfahl.schicht("Kies, sandig", d=6.0, gamma=21.0, phi_k=34.0, K=0.44, E_s=60.0)
     pfahl.schicht("Moräne", d=15.0, gamma=22.0, phi_k=36.0, c_k=5.0, K=0.41, E_s=120.0)
@@ -482,21 +480,19 @@ def _durchstanzstellen(p: Projekt) -> None:
     Durchstanzbewehrung; eine zweite Innenstütze trägt so viel, dass es einen
     Stahlpilz braucht.
     """
-    beton, stahl = _erstes(p, "beton"), _erstes(p, "betonstahl")
-    p.durchstanzen("Innenstütze", beton, stahl, b_x=400, b_y=400, V_d=900.0, q_d=14.0)
-    p.durchstanzen("Mit Stahlpilz", beton, stahl, b_x=400, b_y=400, V_d=1000.0)
-    p.durchstanzen("Randstütze", beton, stahl, lage="rand", form="rund", D=450, a_y=100,
-                   h=300, ke="exzentrizitaet", e_y=80, V_d=500.0, q_d=12.0)
-    p.durchstanzen("Eckstütze", beton, stahl, lage="ecke", V_d=80.0)
-    p.durchstanzen("Randstütze in Stufe 3", beton, stahl, lage="rand", stufe="3", r_sx=0.8,
-                   r_sy=0.4, m_sdx=40.0, m_sdy=60.0, V_d=150.0)
-    oval = p.durchstanzen("Ovalstütze", beton, stahl, plattenart="bodenplatte", form="oval",
-                          b_x=1200, b_y=300, h=400, c=40, phi_x=20, phi_y=20, stufe="3",
-                          r_sx=2.0, r_sy=1.6, m_sdx=180.0, m_sdy=150.0, V_d=1400.0,
-                          q_d=150.0)
+    p.durchstanzen("Innenstütze", b_x=400, b_y=400, V_d=900.0, q_d=14.0)
+    p.durchstanzen("Mit Stahlpilz", b_x=400, b_y=400, V_d=1000.0)
+    p.durchstanzen("Randstütze", lage="rand", form="rund", D=450, a_y=100, h=300,
+                   ke="exzentrizitaet", e_y=80, V_d=500.0, q_d=12.0)
+    p.durchstanzen("Eckstütze", lage="ecke", V_d=80.0)
+    p.durchstanzen("Randstütze in Stufe 3", lage="rand", stufe="3", r_sx=0.8, r_sy=0.4,
+                   m_sdx=40.0, m_sdy=60.0, V_d=150.0)
+    oval = p.durchstanzen("Ovalstütze", plattenart="bodenplatte", form="oval", b_x=1200,
+                          b_y=300, h=400, c=40, phi_x=20, phi_y=20, stufe="3", r_sx=2.0,
+                          r_sy=1.6, m_sdx=180.0, m_sdy=150.0, V_d=1400.0, q_d=150.0)
     oval.aussparung([[700, 300], [1000, 300], [1000, 600], [700, 600]])
-    p.durchstanzen("Wandende", beton, stahl, lage="wandende", t=250, V_d=400.0)
-    p.durchstanzen("Wandecke", beton, stahl, lage="wandecke", t=250, V_d=300.0)
+    p.durchstanzen("Wandende", lage="wandende", t=250, V_d=400.0)
+    p.durchstanzen("Wandecke", lage="wandecke", t=250, V_d=300.0)
 
 
 def _grundbrueche(p: Projekt) -> None:
@@ -559,9 +555,7 @@ def _pfaehle(p: Projekt) -> None:
     gezogener Stab hält quer wenig, und am Terrain drückt er den Kies
     stärker, als dieser hält.
     """
-    stahl, beton = _erstes(p, "betonstahl"), _erstes(p, "beton")
-    kies = p.pfahl("Kies, örtlich", stahl=stahl, beton=beton, D=900.0, L=12.0, t_K=1.0,
-                   t_w=4.0, spitze="rechnen")
+    kies = p.pfahl("Kies, örtlich", D=900.0, L=12.0, t_K=1.0, t_w=4.0, spitze="rechnen")
     kies.schicht("Auffüllung", d=2.5, gamma=19.0, mantel="eingeben", q_s=0.0, E_s=8.0)
     kies.schicht("Kies, sandig", d=7.0, gamma=21.0, phi_k=34.0, K=0.44, E_s=50.0)
     kies.schicht("Moräne", d=20.0, gamma=22.0, phi_k=36.0, c_k=5.0, K=0.6, delta_faktor=0.8,
@@ -569,24 +563,23 @@ def _pfaehle(p: Projekt) -> None:
     kies.kombination("Druck", N_Ed=2000.0, H_Ed=150.0, M_Ed=80.0)
     kies.kombination("Zug", N_Ed=-300.0)
 
-    ton = p.pfahl("Ton, undrainiert", stahl=stahl, beton=beton, D=1200.0, L=15.0, t_K=0.5,
-                  t_w=1.0, spitze="rechnen", abscheren="allgemein", n=16, phi_l=26.0,
-                  kopf="eingespannt")
+    ton = p.pfahl("Ton, undrainiert", D=1200.0, L=15.0, t_K=0.5, t_w=1.0, spitze="rechnen",
+                  abscheren="allgemein", n=16, phi_l=26.0, kopf="eingespannt")
     ton.schicht("Seeton", d=8.0, gamma=18.0, verhalten="undrainiert", s_u=25.0, alpha=0.6,
                 E_s=6.0)
     ton.schicht("Ton, steif", d=20.0, gamma=20.0, verhalten="undrainiert", s_u=110.0,
                 alpha=0.9, E_s=40.0)
     ton.kombination("Druck", N_Ed=6000.0, H_Ed=300.0, M_Ed=200.0)
 
-    rohr = p.pfahl("Mikropfahl, Versuch", stahl=stahl, art="mikropfahl", D=200.0, L=8.0,
-                   t_K=0.5, grundlage="statisch", R_ak=900.0, R_ak_zug=700.0,
-                   d_a=88.9, t_r=8.0, dt=1.0, eta_i=0.9)
+    rohr = p.pfahl("Mikropfahl, Versuch", art="mikropfahl", D=200.0, L=8.0, t_K=0.5,
+                   grundlage="statisch", R_ak=900.0, R_ak_zug=700.0, d_a=88.9, t_r=8.0,
+                   dt=1.0, eta_i=0.9)
     rohr.kombination("Druck", N_Ed=450.0)
     rohr.kombination("Zug", N_Ed=-380.0)
 
-    stab = p.pfahl("Mikropfahl, Stab", stahl=stahl, art="mikropfahl", D=150.0, L=6.0,
-                   t_K=0.0, t_w=10.0, grundlage="erfahrung", tragglied="stab",
-                   d_a=40.0, dt=2.0, spitze="eingeben", q_b=2500.0)
+    stab = p.pfahl("Mikropfahl, Stab", art="mikropfahl", D=150.0, L=6.0, t_K=0.0, t_w=10.0,
+                   grundlage="erfahrung", tragglied="stab", d_a=40.0, dt=2.0,
+                   spitze="eingeben", q_b=2500.0)
     stab.schicht("Kies", d=12.0, gamma=21.0, phi_k=35.0, mantel="eingeben", q_s=120.0,
                  E_s=80.0)
     stab.kombination("Zug", N_Ed=-150.0, H_Ed=5.0)

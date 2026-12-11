@@ -506,6 +506,39 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Ein Test geht den Weg durch alle Beispiele und verlangt jedes Feld;
     einer liest die Regel wie die Seite und vergleicht sie mit dem Kern.
   - Keine Zahl und kein Bericht ändert sich.
+- **3.9 Der Baukasten für Skripte** (2026-12-11).
+  - Womit ein Skript Materialien und Bauteile anlegt, steht in einer
+    eigenen Datei (`projekt/baukasten.py`); das Projekt erbt es.
+    `projekt.py` hat danach 586 statt 982 Zeilen.
+  - Jedes Bauteil entsteht auf einem Weg (`_anlegen`): mit den Vorgaben
+    seiner Klasse, einer neuen Kennung und je leerem Materialfeld dem
+    ersten passenden Material; dann gelten die Stichworte, gelesen wie aus
+    einer Datei. Der Ort in Meldungen kommt aus der Bezeichnung der
+    Klasse. Bis dahin baute jede der vierzehn Methoden ihren Eintrag
+    selbst und setzte Wasser und Mauerwerk von Hand. Nicht über
+    `frisch`: ein Skript beginnt wie bisher ohne die Startschicht und
+    Startkombination der Oberfläche.
+  - **Ohne Angabe nimmt ein Skript das erste passende Material**, wie die
+    Oberfläche (Benutzer, 2026-12-10). Vorher brachen Platte und Analyse
+    ab, sobald das Projekt zwei Betone hatte («Welcher Beton?»), und
+    Durchstanzen und Pfahl verlangten ihre Materialien. Jetzt nimmt
+    `p.durchstanzen("Stütze")` den ersten Beton und den ersten
+    Betonstahl. Gibt es keinen, bleibt das Feld leer, und die Rechnung
+    meldet es grau. Nur das Rechteck einer Analyse bricht weiter ab:
+    ohne Material wäre es still eine Aussparung.
+  - Ein angegebenes Material kommt bei Platte, Durchstanzen und Pfahl auf
+    demselben Weg an den Eintrag, als Feld; leer zählt wie keine Angabe.
+    Vorher hiess `beton=""` bei der Platte «der einzige Beton», beim Pfahl
+    «keiner». `QuerschnittEintrag.neu` nimmt darum keine Materialien mehr.
+  - Die Beispiele geben das erste Material nicht mehr von Hand mit, wo der
+    Baukasten es selbst nimmt: neun Durchstanzstellen und fünf Pfähle.
+  - Ein Mikropfahl aus einem Skript hat jetzt, wie einer aus «+», den
+    ersten Beton gewählt; der wirkt nicht und schützt nichts vor dem
+    Löschen. Im Prüfprojekt «Jeder Nachweis einmal» betrifft das zwei
+    Pfähle, der Bericht bleibt gleich.
+  - `neu` jeder Klasse geht ohne Angaben; `frisch` sieht darum nicht mehr
+    mit `inspect` nach, was es angeben muss.
+  - Keine Zahl ändert sich.
 
 ---
 

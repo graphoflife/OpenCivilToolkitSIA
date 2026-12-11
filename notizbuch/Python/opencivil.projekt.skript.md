@@ -1,5 +1,5 @@
 ---
-erzeugt: bd7dc0d36ed2
+erzeugt: 58b9a5a43204
 art: modul
 tags: [modul]
 ---
@@ -38,7 +38,7 @@ Ein Skript: Name und Code.
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> 'SkriptEintrag'
+def neu(cls, kennung: str='', name: str='') -> 'SkriptEintrag'
 ```
 
 Ein neues Skript, mit der [[opencivil.projekt.skript#Konstanten|VORLAGE]] darin.
@@ -55,6 +55,7 @@ Ein neues Skript, mit der [[opencivil.projekt.skript#Konstanten|VORLAGE]] darin.
 ## Gebraucht von
 
 - [[opencivil.projekt]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.beispiele_einfach]]
 - [[opencivil.projekt.projekt]]

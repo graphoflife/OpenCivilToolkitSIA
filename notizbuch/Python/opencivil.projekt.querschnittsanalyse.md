@@ -1,5 +1,5 @@
 ---
-erzeugt: ef1aaf014fce
+erzeugt: 9c8257685841
 art: modul
 tags: [modul]
 ---
@@ -580,7 +580,7 @@ Ein Lastfall des Schubflusses – N_Ed, V_z_Ed in kN, M_y_Ed in kNm, die Rechenw
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> 'QuerschnittsanalyseEintrag'
+def neu(cls, kennung: str='', name: str='') -> 'QuerschnittsanalyseEintrag'
 ```
 
 Eine frische Analyse, wie der Benutzer sie angelegt bekommt: leer,
@@ -627,6 +627,7 @@ Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.beispiele_einfach]]
 - [[opencivil.projekt.beispiele_verbund]]

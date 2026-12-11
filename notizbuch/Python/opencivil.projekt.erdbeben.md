@@ -1,5 +1,5 @@
 ---
-erzeugt: efadbba41497
+erzeugt: 9dbb2c44815e
 art: modul
 tags: [modul]
 ---
@@ -75,7 +75,7 @@ Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2).
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> 'ErdbebenEintrag'
+def neu(cls, kennung: str='', name: str='') -> 'ErdbebenEintrag'
 ```
 
 Ein frisches Gebaeude, wie die Oberflaeche es anlegt: ein Geschoss ohne Kern.
@@ -110,6 +110,7 @@ Kennung einer Querschnittsanalyse.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.erdbeben]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.api]]

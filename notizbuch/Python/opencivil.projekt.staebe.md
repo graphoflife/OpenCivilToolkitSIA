@@ -1,5 +1,5 @@
 ---
-erzeugt: eca1f996e983
+erzeugt: 147a99762306
 art: modul
 tags: [modul]
 ---
@@ -250,7 +250,7 @@ und die Arten der Lager stehen in ihr als Klassenattribute.
 
 ```python
 @classmethod
-def neu(cls, kennung: str, name: str) -> Any
+def neu(cls, kennung: str='', name: str='') -> Any
 ```
 
 Ein frisches System, wie der Benutzer es angelegt bekommt: ohne

@@ -1,5 +1,5 @@
 ---
-erzeugt: cebf0b280602
+erzeugt: 843d30f8692e
 art: modul
 tags: [modul]
 ---
@@ -683,6 +683,7 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
+- [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]

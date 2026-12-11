@@ -275,7 +275,7 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     # -- Die frische Anlage -------------------------------------------------------
 
     @classmethod
-    def neu(cls, kennung: str, name: str) -> "MauerwerkEintrag":
+    def neu(cls, kennung: str = "", name: str = "") -> "MauerwerkEintrag":
         """
         Eine frische Wand, wie der Benutzer sie angelegt bekommt: ohne
         Zeichnung, mit ihren frischen Fällen (:meth:`frische_faelle`) -- das

@@ -1,5 +1,5 @@
 ---
-erzeugt: 93903eea39d5
+erzeugt: e87e87c2db8e
 art: modul
 tags: [modul]
 ---
@@ -70,8 +70,8 @@ Modulen: `from opencivil.projekt import Projekt`.
 Ein Material ist entweder eine Normsorte nach SIA oder ein eigenes. Die
 Normsorte traegt die Sortenbezeichnung und bleibt, wie sie ist: steht 'C30/37'
 auf einem Bauteil, sind die Kennwerte die der Norm. Wer abweichen will, legt
-ein eigenes Material an ([[opencivil.projekt.projekt#Projekt.eigener_beton|Projekt.eigener_beton]],
-[[opencivil.projekt.projekt#Projekt.eigener_stahl|Projekt.eigener_stahl]]), mit einer Sorte als Vorlage; es heisst BE1,
+ein eigenes Material an ([[opencivil.projekt.projekt#Projekt|Projekt.eigener_beton]],
+[[opencivil.projekt.projekt#Projekt|Projekt.eigener_stahl]]), mit einer Sorte als Vorlage; es heisst BE1,
 BE2 ... oder S1 ... So kann keine abgeaenderte Festigkeit unter dem
 Deckmantel einer Normbezeichnung im Bericht landen.
 
@@ -88,6 +88,7 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.aus_system]] – was eine Querschnittsanalyse aus einem Balkensystem nimmt.
 - [[opencivil.projekt.balkensystem]] – ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.
 - [[opencivil.projekt.balkensystem3d]] – ein 3D-Balkensystem, wie die Oberflaeche es beschreibt.
+- [[opencivil.projekt.baukasten]] – Projekte in Python bauen, ohne Oberflaeche.
 - [[opencivil.projekt.beispiele]] – die Prüfprojekte: das Beispiel und «Jeder Nachweis».
 - [[opencivil.projekt.beispiele_boeschung]] – die Böschungen des Prüfprojekts.
 - [[opencivil.projekt.beispiele_einfach]] – was nur die Sandbox lädt.
