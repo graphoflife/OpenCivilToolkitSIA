@@ -157,7 +157,7 @@
       "./js/zeichnen.js": "./js/zeichnen.js?v=8eb7bab41ef3",
       "./js/zustand.js": "./js/zustand.js?v=a4cf56798039",
       "./kern/notizbuch.json": "./kern/notizbuch.json?v=889d0f0ebc9a",
-      "./kern/quellen.json": "./kern/quellen.json?v=55023828bdf2"
+      "./kern/quellen.json": "./kern/quellen.json?v=00e4c9efd1d7"
     }
   }
   </script>
@@ -210,17 +210,26 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.0">
-  <p class="fassung-zeile">Fassung 1.0 · <span title="Die Form, in der Projekte gespeichert werden. Eine Datei aus einer älteren Datenfassung geht auf; eine aus einer neueren braucht eine neuere Fassung des Werkzeugs.">Datenfassung 1</span> · <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a></p>
+<template id="fassung" data-fassung="1.1">
+  <p class="fassung-zeile">Fassung 1.1 · <span title="Die Form, in der Projekte gespeichert werden. Eine Datei aus einer älteren Datenfassung geht auf; eine aus einer neueren braucht eine neuere Fassung des Werkzeugs.">Datenfassung 1</span> · <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a></p>
   <div class="fassung-neu">
-    <h3>Neu in Fassung 1.0</h3>
+    <h3>Neu in Fassung 1.1</h3>
     <ul>
-      <li>Die erste freigegebene Fassung: die Seite ändert sich ab jetzt nur mit einer neuen Fassung, und «Über» nennt ihre Nummer.</li>
-      <li>OpenCivilToolkitSIA gibt es jetzt auch als Programm für Linux, Windows und macOS, mit eigenem Python – herunterladen, auspacken, starten; wie, sagt die Anleitung «Installation» im Notizbuch.</li>
-      <li>Das Programm öffnet sich in einem eigenen Fenster und legt den Arbeitsstand in den Ordner OpenCivil unter den Dokumenten statt in den Browser.</li>
-      <li>Auf Wunsch trägt es sich bei Claude ein: Claude kann dann über MCP Projekte öffnen, ändern und rechnen.</li>
-      <li>Neue Fassungen holt das Programm von GitHub, auf Wunsch von selbst, und es kann zur vorigen zurück.</li>
-      <li>Jede gespeicherte Datei trägt ihre Datenfassung: spätere Fassungen öffnen sie weiter, ohne eine Zahl darin umzudeuten.</li>
+      <li>Querschnittsanalyse: Baustahl über 40 mm Dicke rechnet jetzt auch in M-N-Linie, Spannungen und Knicken mit der kleineren Fliessgrenze nach SIA 263, Tabelle 1 – ein S355 etwa mit 335 statt 355 N/mm².</li>
+      <li>Verbund: Ein Träger aus Flachstahl, Vierkant- oder Rundstahl gilt jetzt als doppelsymmetrisch; der kleinste Verdübelungsgrad folgt damit SIA 264, statt volle Verdübelung zu verlangen.</li>
+      <li>Durchstanzen: Der Nachweisschnitt wird jetzt genau gemessen, auch neben Ecken, am Plattenrand und hinter Aussparungen, statt in Stücken von 1 mm; die Zahlen ändern sich nur wenig.</li>
+      <li>Besteht ein Nachweis aus mehreren Teilen, ist jetzt zuerst ein nicht erfüllter Teil massgebend; vorher konnte ihn ein nicht geführter verdecken.</li>
+      <li>Platte: Eine Einwirkung ohne Moment und Normalkraft heisst im M-N-Nachweis jetzt «kein Nachweis» statt «erfüllt, ∞», eine jenseits jedes Widerstands «nicht erfüllt».</li>
+      <li>Die Bewehrungssuche der Platte sagt, warum sie nicht weiterkommt, und trägt ihr Ergebnis nie mehr in ein anderes Projekt ein, wenn man inzwischen gewechselt hat.</li>
+      <li>Balkensystem: Kopierte Lasten bekommen eigene Kennungen, und nach dem Teilen eines Stabs wird keine Kennung ein zweites Mal vergeben; vorher konnten zwei Lasten gleich heissen.</li>
+      <li>In den Zeichenfenstern von Decke, Fachwerkmodell und Balkensystem steht jetzt grau, was nur fehlt, und rot nur, was falsch ist.</li>
+      <li>Die Querschnittsanalyse zeigt nur noch die Nachweise ihrer Bauweise; rechnet eine Mischung nicht, etwa Holz mit Baustahl, steht grau, warum.</li>
+      <li>«+» legt ein Bauteil auch an, wenn ihm noch ein Material fehlt, und sagt grau, was fehlt.</li>
+      <li>Jedes Zahlenfeld prüft eine Eingabe nach denselben Regeln wie die Rechnung, bevor es sie übernimmt, und sagt, warum es eine abweist.</li>
+      <li>Der Bericht ordnet die Bauteile wie der Baum der Seite, und ein Bauteil ganz ohne Nachweis steht mit dem Grund darin, statt zu fehlen.</li>
+      <li>Claude kennt über MCP jetzt jede App und sieht je Bauteil dieselbe Zusammenfassung wie die Seite, mit Kennzahlen, Schubfluss und Produkten.</li>
+      <li>In der App «Python» nimmt ein Bauteil ohne Angabe das erste passende Material, wie «+» auf der Seite, und die Ausgabe zeigt Formeln lesbar statt in LaTeX.</li>
+      <li>Unter der Haube steht jetzt jede Regel an einer Stelle – die Grundlage für die Übersetzung in vier Sprachen.</li>
     </ul>
   </div>
 </template>
