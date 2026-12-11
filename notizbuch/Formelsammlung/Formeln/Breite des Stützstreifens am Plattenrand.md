@@ -1,5 +1,5 @@
 ---
-erzeugt: 92213f0f29a0
+erzeugt: bf29f45124a7
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.4.6, Figur 25"
@@ -36,7 +36,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._b_sr|Stuetzenrechnung._b_sr]]
+- [[opencivil.durchstanzen.rotation#_b_sr|_b_sr]]
 
 ## Themen
 

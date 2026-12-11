@@ -8082,6 +8082,11 @@
         "_tabelle_21_pruefen",
         "_suchen",
         "_leisten_schreiben",
+        "_leisten_erklaeren",
+        "_bewehrung_schreiben",
+        "_verformung_schreiben",
+        "_diagonale_schreiben",
+        "_ausserhalb_schreiben",
         "_pilz_pruefen",
         "_pilzort",
         "_pilz_suchen",
@@ -8094,7 +8099,6 @@
       "art": "modul",
       "kurz": "der Durchstanznachweis nach SIA 262:2025, 4.3.6.",
       "stichworte": [
-        "Rotation",
         "Biegelage",
         "Stufenbefund",
         "Stufenurteile",
@@ -8113,12 +8117,6 @@
         "Stuetzenrechnung._statische_hoehe",
         "Stuetzenrechnung._nachweisschnitt",
         "Stuetzenrechnung._resultierende",
-        "Stuetzenrechnung._rotation",
-        "Stuetzenrechnung._m_Rd",
-        "Stuetzenrechnung._m_sd",
-        "Stuetzenrechnung._b_sr",
-        "Stuetzenrechnung._breite_am_rand",
-        "Stuetzenrechnung._r_s_am_rand",
         "Durchstanzen",
         "Durchstanzen.mit_graden",
         "Durchstanzen._stufen_pruefen",
@@ -8200,6 +8198,21 @@
         "Leistenpruefung.reicht",
         "Pilzbefund",
         "Pilzbefund.reicht"
+      ]
+    },
+    {
+      "name": "opencivil.durchstanzen.rotation",
+      "pfad": "Python/opencivil.durchstanzen.rotation.md",
+      "art": "modul",
+      "kurz": "die Plattenrotation an der Stütze, SIA 262:2025, 4.3.6.4.",
+      "stichworte": [
+        "Rotation",
+        "plattenrotation",
+        "_m_Rd",
+        "_m_sd",
+        "_b_sr",
+        "_breite_am_rand",
+        "_r_s_am_rand"
       ]
     },
     {

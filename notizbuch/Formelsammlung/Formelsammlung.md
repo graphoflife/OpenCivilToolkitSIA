@@ -1,5 +1,5 @@
 ---
-erzeugt: aa25648163b7
+erzeugt: e91849f025e9
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -663,7 +663,7 @@ Jede Formel des Werkzeugs steht auf einer eigenen Seite: die Formel, ihre Normst
 - [[Bezogene Druckzonenhöhe bei reiner Biegung]] · [[opencivil.nachweis.richtungsnachweise#DuktilitaetQA.pruefe|DuktilitaetQA.pruefe]]
 - [[Bezugsgrösse der Normalkraft]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
 - [[Bezugsgrösse des Moments]] · [[opencivil.nachweis.biegung_normalkraft#BiegungNormalkraft._protokoll_naechster|BiegungNormalkraft._protokoll_naechster]]
-- [[Biegebewehrung im Stützstreifen je Meter]] · [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._m_Rd|Stuetzenrechnung._m_Rd]]
+- [[Biegebewehrung im Stützstreifen je Meter]] · [[opencivil.durchstanzen.rotation#_m_Rd|_m_Rd]]
 - [[Biegelinie eines Stabs]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Biegelinie eines Stabs im Raum]] · [[opencivil.stabwerk.art#Ansatz.schreiben|Ansatz.schreiben]]
 - [[Biegespannung im Holz]] · [[opencivil.nachweis.qa_holz#HolzBiegungQA._biegespannung|HolzBiegungQA._biegespannung]], [[opencivil.nachweis.qa_holz_stabilitaet#_Herleitung._biegespannung|_Herleitung._biegespannung]]

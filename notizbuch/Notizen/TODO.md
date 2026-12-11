@@ -111,10 +111,11 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
     nimmt es auch das Durchstanzen; `flaeche` steht dort und in
     `querschnitt/geometrie.py`. Alle drei nach `core/ebene.py`.
 - [x] 3.13 Stabwerk: eine Herleitung, ein Paket (2026-12-11)
-- [ ] 3.14 Durchstanzen: `rotation.py`, `_leisten_schreiben` geteilt
-  - Dabei: am Plattenrand und hinter Aussparungen zählt ein Teilstück des
-    Schnitts (1 mm) noch ganz oder gar nicht, je Grenze ±0.5 mm; neben den
-    Ecken ist es seit 3.4 genau.
+- [x] 3.14 Durchstanzen: `rotation.py`, `_leisten_schreiben` geteilt (2026-12-11)
+  - [ ] Offen, nicht in 3.14, weil es Zahlen ändert: am Plattenrand und
+    hinter Aussparungen zählt ein Teilstück des Schnitts (1 mm) noch ganz
+    oder gar nicht, je Grenze ±0.5 mm; neben den Ecken ist es seit 3.4
+    genau. Dem Benutzer im Bericht zu Phase 3 zur Wahl stellen.
 - [ ] 3.15 Elemente der Querschnittsanalyse aus einer Tafel
 - [ ] 3.16 `lesen.py` teilen
 
@@ -1949,7 +1950,10 @@ empfohlenen Reihenfolge, 3 und 4 nach den kleinen.
         und c, «undrainiert» mit s_u. Erledigt (2026-11-19), siehe
         [[Entwicklung]]; die Typen bleiben offen.
       - Durchstanzen: der `Ort` der Leisten führt fünf Werte der Herleitung
-        als `None`; `_leisten_schreiben` hat 150 Zeilen.
+        als `None`; `_leisten_schreiben` hat 150 Zeilen. Erledigt
+        (2026-12-11, Umbau 3.14): `_leisten_schreiben` schreibt die Nachweise
+        in vier Teilen. Offen: die fünf Werte als `None` – die Durchsicht
+        vom 2026-12-10 fand sie nicht wieder.
       - Der Bericht baut die Angaben der Platte selbst; die Schreibweise
         einer Lage steht dreimal (`menge_text`, `zusammenfassung.py`,
         `lagenaufbau.py`).

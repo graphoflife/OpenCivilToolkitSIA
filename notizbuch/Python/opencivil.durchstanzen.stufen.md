@@ -1,5 +1,5 @@
 ---
-erzeugt: d699c544bfec
+erzeugt: 16d2927030b4
 art: modul
 tags: [modul]
 ---
@@ -244,4 +244,5 @@ Der Vergleich an der Stufe – sein Urteil gibt der Nachweis.
 - [[opencivil.durchstanzen.kennzahl]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stufenleisten]]

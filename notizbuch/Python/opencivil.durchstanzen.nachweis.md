@@ -1,5 +1,5 @@
 ---
-erzeugt: e0d3756ec3e4
+erzeugt: f88f12978a57
 art: modul
 tags: [modul]
 ---
@@ -30,7 +30,8 @@ u      = k_e · u_red
 `u_red` ist der Nachweisschnitt ohne das, was nach Figur 23 nicht zählt;
 `d` die mittlere statische Höhe der beiden Lagen der Zugbewehrung und
 `d_v` die wirksame – gleich `d`, solange die gestützte Fläche nicht in die
-Platte reicht (Figur 21).
+Platte reicht (Figur 21). ψ rechnet [[opencivil.durchstanzen.rotation|.rotation]], mit den Momenten im
+Stützstreifen.
 
 
 ## PLATTENBEREICHE (4.3.6.2.7)
@@ -49,63 +50,11 @@ Gegenseite und am Schnitt durch verschiedene Dicken zählen die Leisten an
 der Stütze nicht, und dort schlägt es keine eigenen vor.
 
 
-## DIE PLATTENROTATION (4.3.6.4.2)
-
-In Näherungsstufe 1 ist `m_sd/m_Rd = 1`; in Stufe 2 kommen die Momente im
-Stützstreifen aus den Gleichungen (62) bis (65), in Stufe 3 gibt sie der
-Benutzer an, und in (60) steht 1.2 statt 1.5 als erster Faktor; an Rand- und
-Eckstützen gilt dann r_s ≥ 2/3 · b_sr (4.3.6.4.8). `r_s = 0.22 · l` in den
-Stufen 1 und 2 (4.3.6.4.4). Massgebend ist die grössere Rotation der beiden
-Richtungen. Für Wandende und Wandecke nennt 4.3.6.4.7 keine Momente; dort
-rechnet Stufe 2 wie Stufe 1, und die Herleitung sagt es.
-
-
-## DIE BREITE DER STÜTZSTREIFEN (4.3.6.4.6, Figur 25)
-
-`b_s = 1.5 · √(r_sx · r_sy) ≤ l_min`. Ein Streifen senkrecht zum Rand einer
-Randstütze und die Randstreifen einer Eckstütze sind auf `b_sr` begrenzt:
-die Breite, die zwei Linien unter 45° von den inneren Ecken der Stütze am
-Plattenrand einschliessen, `b_sr = b_x + 2 · (b_y + a_y)` für den Streifen
-in y, entsprechend in x. An der Randstütze ist der Streifen
-`min[b_s; b_sr]` breit. An der Eckstütze schneidet ihn quer der zweite
-Rand ab: die halbe Breite `min[b_s; b_sr]/2` innen, zum zweiten Rand hin
-nur bis zu ihm, `b_x/2 + a_x` für den Streifen in y, höchstens ebenso viel.
-Bis 2026-11-14 lag er an der Ecke symmetrisch um die Achse, bis zu 50 %
-breiter, als Figur 25 ihn zeigt.
-
-DIE KRAFT IN m_sd (Benutzer, 2026-11-26):
-Die Gleichungen (62) bis (65) rechnen mit der ganzen Auflagerkraft `V_d`,
-ohne die Last innerhalb des Nachweisschnitts abzuziehen. Die Norm sagt nicht
-ausdruecklich, welches V_d dort gilt; der Abzug nach 4.3.6.2.6 ist erlaubt,
-nicht verlangt. Das Skript «Stahlbeton II, 7.4 Platten» (Kaufmann, FS 2026,
-Folie 28) verknuepft m_sd mit der Stuetzenreaktion: die Momente im
-Stuetzstreifen entstehen aus der ganzen Stuetzenkraft. Das liegt auf der
-sicheren Seite. Den Abzug behaelt die Querkraft im Nachweis, in (66) und
-(67) und am aeusseren Schnitt. Bis 2026-11-25 kam m_sd aus V_d,red – bei
-einer Bodenplatte mit 150 kN/m² Bodenpressung bis 7 % zu viel Widerstand,
-bei einer Decke unter 1 %.
-
-
 ## EINHEITEN
 
 SI-Basis; wo die Norm in mm rechnet (59), sagt es die Herleitung.
 
 ## Inhalt
-
-### Rotation
-
-```python
-@dataclass(frozen=True)
-class Rotation
-```
-
-Die Plattenrotation in einer Richtung: r_s, m_sd/m_Rd und ψ.
-
-- `richtung: Richtung`
-- `r_s: float`
-- `m_sd: Optional[float]`
-- `m_Rd: Optional[float]`
-- `psi: float`
 
 ### Biegelage
 
@@ -344,56 +293,6 @@ Wo die Auflagerkraft angreift: in der Stützenachse, verschoben um die
 Exzentrizität e_x, e_y, wo k_e nach (57) sie liest. Von hier misst e_u
 an jedem Schnitt – um die Stütze, um die äussersten Anker und um den Pilz.
 
-#### Stuetzenrechnung._rotation
-
-```python
-def _rotation(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, g: Stuetzenschnitt, V_d: Wert) -> Tuple[Tuple[Rotation, ...], Wert]
-```
-
-ψ je Richtung und die massgebende, die grössere (4.3.6.4.1) – bei der Kraft `V_d`.
-
-#### Stuetzenrechnung._m_Rd
-
-```python
-def _m_Rd(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, r: Richtung, d_r: Wert) -> Wert
-```
-
-Der Biegewiderstand je Meter im Stützstreifen, aus dem Kräftegleichgewicht (Spannungsblock).
-
-#### Stuetzenrechnung._m_sd
-
-```python
-def _m_sd(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, r_s: Dict[Richtung, Wert], e_u: Tuple[float, float], masse: Dict[str, float], V_d: Wert) -> Dict[Richtung, Optional[Wert]]
-```
-
-Die mittleren Momente im Stützstreifen in Näherungsstufe 2 (4.3.6.4.7),
-aus der ganzen Auflagerkraft `V_d` – siehe Dateikopf.
-
-#### Stuetzenrechnung._b_sr
-
-```python
-def _b_sr(self, p: Protokoll, w: Zwischenwerte, r: Richtung, rand: Randbreite) -> Wert
-```
-
-b_sr des Streifens in `r`: zwischen den Linien unter 45° (Figur 25) – siehe Kopf.
-
-#### Stuetzenrechnung._breite_am_rand
-
-```python
-def _breite_am_rand(self, p: Protokoll, w: Zwischenwerte, r: Richtung, b_s: Wert, rand: Randbreite) -> Wert
-```
-
-Die Breite eines Streifens, den der Plattenrand begrenzt: höchstens
-b_sr, an der Ecke vom zweiten Rand abgeschnitten – siehe Dateikopf.
-
-#### Stuetzenrechnung._r_s_am_rand
-
-```python
-def _r_s_am_rand(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, r: Richtung, rand: Randbreite) -> Wert
-```
-
-In Stufe 3 an Rand- und Eckstützen: r_s mindestens 2/3 · b_sr (4.3.6.4.8).
-
 ### Durchstanzen
 
 ```python
@@ -466,7 +365,6 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 
 ## Konstanten
 
-- `R_S = 0.22` – `r_s = R_S · l` in den Näherungsstufen 1 und 2 (SIA 262:2025, 4.3.6.4.4).
 - `ROTATION_MINDEST = 0.02` – Unter dieser Plattenrotation fehlt Verformungsvermögen, wenn keine Durchstanzbewehrung nach (67) liegt (SIA 262:2025, 4.3.6.1.2).
 - `EINZELLASTEN = 'Nicht geprüft: Einzellasten über 0.2·V_d, die näher als 3·d_v am Nac…` – Was der Nachweis nicht prueft, weil er die Lasten um die Stuetze nicht kennt (SIA 262:2025, 4.3.6.2.3, vierter Fall).
 
@@ -483,6 +381,7 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - [[opencivil.durchstanzen.herleitung]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.pruefung]]
+- [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.durchstanzen.stufen]]
@@ -490,35 +389,23 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - [[opencivil.durchstanzen.weg]]
 - [[opencivil.nachweis.querkraft_ohne_buegel]]
 - [[opencivil.querschnitt.platte]]
-- [[opencivil.querschnitt.werkstoffgesetz]]
 
 ## Gebraucht von
 
 - [[opencivil.durchstanzen.kennwerte]]
 - [[opencivil.durchstanzen.kennzahl]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
+- [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stufenleisten]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.web.durchstanzdaten]]
 
 ## Formeln aus diesem Modul
 
-- [[Abstand zum Momentennullpunkt]] · `Stuetzenrechnung._rotation`
-- [[Abstand zum Momentennullpunkt am Plattenrand]] · `Stuetzenrechnung._r_s_am_rand`
-- [[Biegebewehrung im Stützstreifen je Meter]] · `Stuetzenrechnung._m_Rd`
-- [[Biegewiderstand im Stützstreifen]] · `Stuetzenrechnung._m_Rd`
-- [[Breite des Randstreifens an der Eckstütze]] · `Stuetzenrechnung._breite_am_rand`
-- [[Breite des Stützstreifens]] · `Stuetzenrechnung._m_sd`
-- [[Breite des Stützstreifens am Plattenrand]] · `Stuetzenrechnung._b_sr`
-- [[Breite des Stützstreifens senkrecht zum Rand]] · `Stuetzenrechnung._breite_am_rand`
-- [[Druckzonenhöhe im Stützstreifen]] · `Stuetzenrechnung._m_Rd`
-- [[Massgebende Plattenrotation – die grössere]] · `Stuetzenrechnung._rotation`
 - [[Mittlere statische Höhe der beiden Lagen der Zugbewehrung]] · `Stuetzenrechnung._statische_hoehe`
-- [[Mittleres Moment im Stützstreifen]] · `Stuetzenrechnung._m_sd`
 - [[Nachweisschnitt im Abstand d_v∕2]] · `Stuetzenrechnung._nachweisschnitt`
 - [[Nachweisschnitt um das Wandende – 1.5·d_v entlang der Wand]] · `Stuetzenrechnung._nachweisschnitt`
 - [[Nachweisschnitt um die Wandecke – je 1.5·d_v entlang der Wände]] · `Stuetzenrechnung._nachweisschnitt`
-- [[Plattenrotation]] · `Stuetzenrechnung._rotation`
 - [[Statische Höhe der äusseren Lage]] · `Stuetzenrechnung._statische_hoehe`
 - [[Statische Höhe der inneren Lage]] · `Stuetzenrechnung._statische_hoehe`
 - [[Wirksame Höhe ohne Abzug]] · `Stuetzenrechnung._schnitt`

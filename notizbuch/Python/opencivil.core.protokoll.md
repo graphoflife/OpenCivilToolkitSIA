@@ -1,5 +1,5 @@
 ---
-erzeugt: 9e37659b46c0
+erzeugt: be1925f73d80
 art: modul
 tags: [modul]
 ---
@@ -605,6 +605,7 @@ Oberflaeche und alle Berichte gehen.
 - [[opencivil.durchstanzen.kennzahl]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.stufenleisten]]

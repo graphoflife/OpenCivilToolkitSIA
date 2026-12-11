@@ -1,5 +1,5 @@
 ---
-erzeugt: 28dd0ea29797
+erzeugt: 63078d97e8fa
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.5.4"
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.durchstanzen.mit_bewehrung#_leisten_schreiben|_leisten_schreiben]]
+- [[opencivil.durchstanzen.mit_bewehrung#_bewehrung_schreiben|_bewehrung_schreiben]]
 
 ## Themen
 

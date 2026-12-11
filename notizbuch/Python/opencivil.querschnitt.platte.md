@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ee99471ca8f
+erzeugt: d0dc703372fc
 art: modul
 tags: [modul]
 ---
@@ -447,6 +447,7 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.durchstanzen.flaeche]]
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.nachweis.biegung_normalkraft]]

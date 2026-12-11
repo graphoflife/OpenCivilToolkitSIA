@@ -1,5 +1,5 @@
 ---
-erzeugt: 468b9f00b231
+erzeugt: 3cc59745c169
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.4.5; 4.2.1.5, Figur 12"
@@ -40,7 +40,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._m_Rd|Stuetzenrechnung._m_Rd]]
+- [[opencivil.durchstanzen.rotation#_m_Rd|_m_Rd]]
 
 ## Themen
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 27f4c938a929
+erzeugt: 455267ae9885
 art: formel
 tags: [formel]
 ---
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._m_Rd|Stuetzenrechnung._m_Rd]]
+- [[opencivil.durchstanzen.rotation#_m_Rd|_m_Rd]]
 
 ## Themen
 

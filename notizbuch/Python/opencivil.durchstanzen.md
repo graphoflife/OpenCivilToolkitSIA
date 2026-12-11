@@ -1,5 +1,5 @@
 ---
-erzeugt: 702243fb7077
+erzeugt: 71a26a5d9ea5
 art: modul
 tags: [modul]
 ---
@@ -35,6 +35,7 @@ tags: [modul]
 - [[opencivil.durchstanzen.nachweis]] – der Durchstanznachweis nach SIA 262:2025, 4.3.6.
 - [[opencivil.durchstanzen.produkte]] – Durchstanzbewehrung und Stahlpilze, wie man sie kaufen kann.
 - [[opencivil.durchstanzen.pruefung]] – was der Durchstanznachweis rechnet, ohne Herleitung.
+- [[opencivil.durchstanzen.rotation]] – die Plattenrotation an der Stütze, SIA 262:2025, 4.3.6.4.
 - [[opencivil.durchstanzen.schnitt]] – der Nachweisschnitt um die gestützte Fläche.
 - [[opencivil.durchstanzen.stelle]] – die Durchstanzstelle: Platte, gestützte Fläche, Bewehrung, Last.
 - [[opencivil.durchstanzen.stufen]] – Plattenbereiche um die Stütze: d an ihr, Schnitte an den Stufen.

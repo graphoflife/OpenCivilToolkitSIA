@@ -412,15 +412,37 @@ def _suchen(n: "Durchstanzen", werte: _Werte, ort: Ort) -> Optional[Leistenpruef
         stelle=None if werte.platz.dicken is None else werte.platz.dicken.an)
 
 
+#: Ein Nachweis mit Leisten: sein Vergleich und der Satz seines Urteils.
+Teil = Tuple[Vergleich, str]
+
+
 def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort,
                        pruefung: Leistenpruefung) -> List[NachweisUrteil]:
-    """Die Nachweise mit diesen Leisten (4.3.6.5.1), wie die Prüfung sie gerechnet hat."""
-    e, g, k = werte.e, werte.g, ort.vorsilbe
+    """
+    Die Nachweise mit diesen Leisten (4.3.6.5.1), wie die Prüfung sie
+    gerechnet hat: je einer in den vier Teilen unten, in der Folge von
+    :data:`FAELLE`. Jeder Teil schreibt seine Herleitung und gibt seinen
+    Vergleich mit dem Satz seines Urteils zurück. Bis 2026-12-11 stand das
+    in einer Funktion von 165 Zeilen.
+    """
+    _leisten_erklaeren(p, werte, ort, pruefung)
+    gemindert = _verankerung_schreiben(p, werte.c_v, ort.pruefung.d_v, pruefung.eta,
+                                       pruefung.vorschlag.system)
     ziel_mit, ziel_verformung, ziel_diagonale, ziel_aussen = ort.ziele
+    mit, A_sw = _bewehrung_schreiben(p, w, werte, ort, pruefung, gemindert, ziel_mit)
+    teile = (mit, _verformung_schreiben(p, w, werte, ort, pruefung, A_sw, ziel_verformung),
+             _diagonale_schreiben(p, w, werte, ort, pruefung, gemindert, ziel_diagonale),
+             _ausserhalb_schreiben(n, p, w, werte, ort, pruefung, ziel_aussen))
+    return [n.urteil(ziel, f"{fall}{ort.anhang}", vergleich, satz)
+            for ziel, fall, (vergleich, satz) in zip(ort.ziele, FAELLE, teile)]
+
+
+def _leisten_erklaeren(p: Protokoll, werte: _Werte, ort: Ort, pruefung: Leistenpruefung) -> None:
+    """Was vor den Nachweisen steht: die Regeln des Systems, wo Leisten enden, ob sie reichen."""
     vorschlag = pruefung.vorschlag
-    system, typ = vorschlag.system, vorschlag.typ
+    system = vorschlag.system
     p.erklaerung(system.regeln(vorschlag, werte.h_A.formatiert(), ort.zusatz))
-    _tabelle_21_pruefen(p, g.d.groesse.si, vorschlag)
+    _tabelle_21_pruefen(p, werte.g.d.groesse.si, vorschlag)
     if ort.schatten or len(vorschlag.gruppen) > 1 or werte.platz.mit_bereichen:
         wo, zu, vorgabe = ("über den Plattenrand oder durch eine Aussparung", "beiden", "")
         if werte.platz.mit_bereichen:
@@ -436,8 +458,17 @@ def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte:
     if not pruefung.reicht:
         p.hinweis(system.KEINES_REICHT)
 
-    # -- Bewehrung (66), (68), (69) ---------------------------------------
-    gemindert = _verankerung_schreiben(p, werte.c_v, ort.pruefung.d_v, pruefung.eta, system)
+
+def _bewehrung_schreiben(p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort,
+                         pruefung: Leistenpruefung, gemindert: str,
+                         ziel: WertDef) -> Tuple[Teil, Wert]:
+    """
+    Die Querkraft für die Bewehrung gegen ihren Beitrag (66), (68), (69) --
+    dazu die anrechenbare Bewehrung, mit der auch (67) rechnet.
+    """
+    g, k = werte.g, ort.vorsilbe
+    vorschlag = pruefung.vorschlag
+    system, typ = vorschlag.system, vorschlag.typ
     p.erklaerung(f"Die {system.ELEMENT} sind aus {system.STAHL}: in (67) und (69) gilt ihre "
                  f"Fliessgrenze, nicht die der Biegebewehrung (4.3.6.5.4).")
     if ort.zu_69:
@@ -480,9 +511,15 @@ def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte:
              name="Querkraft für die Durchstanzbewehrung")
     v_s = Vergleich(V_d_s, V_Rd_s)
     v_s.bedingung(p, "Querkraft für die Bewehrung gegen ihren Beitrag")
-    v_s.zeile(p, ziel_mit)
+    v_s.zeile(p, ziel)
+    return (v_s, f"{vorschlag.name}: V_d,s = {V_d_s.formatiert()} kN "
+                 f"{'≤' if v_s.erfuellt else '>'} V_Rd,s = {V_Rd_s.formatiert()} kN."), A_sw
 
-    # -- Verformungsvermögen (67) ------------------------------------------
+
+def _verformung_schreiben(p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort,
+                          pruefung: Leistenpruefung, A_sw: Wert, ziel: WertDef) -> Teil:
+    """Das Verformungsvermögen (67): die halbe Querkraft gegen die fliessende Bewehrung."""
+    k = ort.vorsilbe
     V_halb = w.kraft(f"{k}V_d_halb", r"V_d / 2", pruefung.V_halb)
     p.formel(V_halb, r"\frac{@V_d}{2}", {"V_d": ort.V_d}, titel="Die halbe Querkraft",
              referenz="SIA 262:2025, 4.3.6.5.3, (67)", name="Halbe Querkraft für das Verformungsvermögen")
@@ -493,9 +530,16 @@ def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte:
              name="Durchstanzbewehrung an der Fliessgrenze")
     v_v = Vergleich(V_halb, V_Rd_v)
     v_v.bedingung(p, "Verformungsvermögen: die halbe Querkraft gegen die fliessende Bewehrung")
-    v_v.zeile(p, ziel_verformung)
+    v_v.zeile(p, ziel)
+    return v_v, (f"V_d/2 = {V_halb.formatiert()} kN {'≤' if v_v.erfuellt else '>'} "
+                 f"ΣA_sw·k_e·f_yd = {V_Rd_v.formatiert()} kN.")
 
-    # -- Betondruckdiagonale (70) ------------------------------------------
+
+def _diagonale_schreiben(p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort,
+                         pruefung: Leistenpruefung, gemindert: str, ziel: WertDef) -> Teil:
+    """Die erste Betondruckdiagonale an der gestützten Fläche (70)."""
+    g, k = werte.g, ort.vorsilbe
+    system = pruefung.vorschlag.system
     d = g.d.groesse.si
     k_sys = w.zahl(f"{k}k_sys", r"k_{sys}", pruefung.k_sys, stellen=2)
     p.erklaerung(system.k_sys_text)
@@ -511,12 +555,19 @@ def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte:
              name="Widerstand der ersten Betondruckdiagonale")
     v_m = Vergleich(ort.V_d, V_Rd_max)
     v_m.bedingung(p, "Querkraft gegen die erste Betondruckdiagonale")
-    v_m.zeile(p, ziel_diagonale)
+    v_m.zeile(p, ziel)
     if not v_m.erfuellt:
         p.hinweis("Die erste Betondruckdiagonale an der gestützten Fläche bricht vor der "
                   "Bewehrung: mehr Durchstanzbewehrung hilft nicht.")
+    return v_m, (f"V_d = {ort.V_d.formatiert()} kN {'≤' if v_m.erfuellt else '>'} "
+                 f"V_Rd,max = {V_Rd_max.formatiert()} kN.")
 
-    # -- Ausserhalb der Bewehrung (4.3.6.5.10) -----------------------------
+
+def _ausserhalb_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte: _Werte,
+                          ort: Ort, pruefung: Leistenpruefung, ziel: WertDef) -> Teil:
+    """Der Schnitt ausserhalb der Bewehrung (4.3.6.5.10), um die äussersten Elemente."""
+    e, g, k = werte.e, werte.g, ort.vorsilbe
+    system = pruefung.vorschlag.system
     aussen = pruefung.aussen
     ix = Index("out", k)
     p.titel(f"Ausserhalb der Durchstanzbewehrung{ort.anhang}", ebene=3)
@@ -560,23 +611,9 @@ def _leisten_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte:
             referenz="SIA 262:2025, 4.3.6.5.10, (58)")
     v_a = Vergleich(V_d_out, V_Rd_out)
     v_a.bedingung(p, "Querkraft gegen den Widerstand ausserhalb der Bewehrung")
-    v_a.zeile(p, ziel_aussen)
-
-    mit, verformung, diagonale, ausserhalb = (f"{fall}{ort.anhang}" for fall in FAELLE)
-    return [
-        n.urteil(ziel_mit, mit, v_s,
-                 f"{vorschlag.name}: V_d,s = {V_d_s.formatiert()} kN "
-                 f"{'≤' if v_s.erfuellt else '>'} V_Rd,s = {V_Rd_s.formatiert()} kN."),
-        n.urteil(ziel_verformung, verformung, v_v,
-                 f"V_d/2 = {V_halb.formatiert()} kN {'≤' if v_v.erfuellt else '>'} "
-                 f"ΣA_sw·k_e·f_yd = {V_Rd_v.formatiert()} kN."),
-        n.urteil(ziel_diagonale, diagonale, v_m,
-                 f"V_d = {ort.V_d.formatiert()} kN {'≤' if v_m.erfuellt else '>'} "
-                 f"V_Rd,max = {V_Rd_max.formatiert()} kN."),
-        n.urteil(ziel_aussen, ausserhalb, v_a,
-                 f"V_d,out = {V_d_out.formatiert()} kN {'≤' if v_a.erfuellt else '>'} "
-                 f"V_Rd,c,out = {V_Rd_out.formatiert()} kN."),
-    ]
+    v_a.zeile(p, ziel)
+    return v_a, (f"V_d,out = {V_d_out.formatiert()} kN {'≤' if v_a.erfuellt else '>'} "
+                 f"V_Rd,c,out = {V_Rd_out.formatiert()} kN.")
 
 
 # ===========================================================================

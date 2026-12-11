@@ -1,5 +1,5 @@
 ---
-erzeugt: 84d965243b95
+erzeugt: 8a9bceadbd7e
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.4.6, Figur 25"
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._breite_am_rand|Stuetzenrechnung._breite_am_rand]]
+- [[opencivil.durchstanzen.rotation#_breite_am_rand|_breite_am_rand]]
 
 ## Themen
 

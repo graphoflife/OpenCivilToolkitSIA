@@ -1,5 +1,5 @@
 ---
-erzeugt: c8476402bb65
+erzeugt: 91ead7bc93c3
 art: modul
 tags: [modul]
 ---
@@ -573,6 +573,7 @@ def umfang(self, e: Eingaben, d_v: Wert, a: Auswertung) -> Optional[Umfangsforme
 ## Gebraucht von
 
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.durchstanzen]]

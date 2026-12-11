@@ -1,5 +1,5 @@
 ---
-erzeugt: cc15c6725c83
+erzeugt: 5ac42df486d2
 art: modul
 tags: [modul]
 ---
@@ -315,6 +315,7 @@ def beschreibung(self) -> str
 - [[opencivil.durchstanzen.kennwerte]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.durchstanzen.rotation]]
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.stufenleisten]]

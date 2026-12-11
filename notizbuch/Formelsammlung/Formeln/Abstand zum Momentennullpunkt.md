@@ -1,5 +1,5 @@
 ---
-erzeugt: d0d7faedb188
+erzeugt: 7c2bce129d27
 art: formel
 tags: [formel]
 normstelle: "SIA 262:2025, 4.3.6.4.4"
@@ -34,7 +34,7 @@ $$
 
 ## Im Code
 
-- [[opencivil.durchstanzen.nachweis#Stuetzenrechnung._rotation|Stuetzenrechnung._rotation]]
+- [[opencivil.durchstanzen.rotation#plattenrotation|plattenrotation]]
 
 ## Themen
 

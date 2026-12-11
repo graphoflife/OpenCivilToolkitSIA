@@ -642,6 +642,18 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     ist, in den Raum (`tests/test_stabwerk_eben.py`): ein neues Feld, das
     die Übertragung nicht kennt, macht ihn rot, statt still wegzufallen.
   - Der Bericht bleibt Zeichen für Zeichen gleich; keine Zahl ändert sich.
+- **3.14 Durchstanzen: die Plattenrotation für sich, die Leisten in vier
+  Teilen** (2026-12-11).
+  - ψ je Richtung mit r_s, der Breite der Stützstreifen und den Momenten
+    m_sd und m_Rd steht in `durchstanzen/rotation.py`, als freie
+    Funktionen. Bis dahin standen sie als sieben Methoden mitten in der
+    Stützenrechnung; `nachweis.py` hat statt 924 noch 657 Zeilen.
+  - Die Nachweise mit Leisten schreibt je ein Teil: die Bewehrung (66),
+    (68), (69), das Verformungsvermögen (67), die erste Druckdiagonale (70)
+    und der Schnitt ausserhalb (4.3.6.5.10). Jeder gibt seinen Vergleich und
+    den Satz seines Urteils zurück; `_leisten_schreiben` setzt daraus die
+    vier Urteile zusammen, mit 20 statt 165 Zeilen.
+  - Der Bericht bleibt Zeichen für Zeichen gleich.
 
 ---
 

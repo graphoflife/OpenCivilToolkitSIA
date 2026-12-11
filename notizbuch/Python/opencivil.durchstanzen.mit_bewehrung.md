@@ -1,5 +1,5 @@
 ---
-erzeugt: 223966125537
+erzeugt: a81e665e13bc
 art: modul
 tags: [modul]
 ---
@@ -276,7 +276,52 @@ Die kleinste Bewehrung des Systems für diesen Ort, mit ihrer Prüfung – siehe
 def _leisten_schreiben(n: 'Durchstanzen', p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort, pruefung: Leistenpruefung) -> List[NachweisUrteil]
 ```
 
-Die Nachweise mit diesen Leisten (4.3.6.5.1), wie die Prüfung sie gerechnet hat.
+Die Nachweise mit diesen Leisten (4.3.6.5.1), wie die Prüfung sie
+gerechnet hat: je einer in den vier Teilen unten, in der Folge von
+[[opencivil.durchstanzen.mit_bewehrung#Konstanten|FAELLE]]. Jeder Teil schreibt seine Herleitung und gibt seinen
+Vergleich mit dem Satz seines Urteils zurück. Bis 2026-12-11 stand das
+in einer Funktion von 165 Zeilen.
+
+### _leisten_erklaeren
+
+```python
+def _leisten_erklaeren(p: Protokoll, werte: _Werte, ort: Ort, pruefung: Leistenpruefung) -> None
+```
+
+Was vor den Nachweisen steht: die Regeln des Systems, wo Leisten enden, ob sie reichen.
+
+### _bewehrung_schreiben
+
+```python
+def _bewehrung_schreiben(p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort, pruefung: Leistenpruefung, gemindert: str, ziel: WertDef) -> Tuple[Teil, Wert]
+```
+
+Die Querkraft für die Bewehrung gegen ihren Beitrag (66), (68), (69) –
+dazu die anrechenbare Bewehrung, mit der auch (67) rechnet.
+
+### _verformung_schreiben
+
+```python
+def _verformung_schreiben(p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort, pruefung: Leistenpruefung, A_sw: Wert, ziel: WertDef) -> Teil
+```
+
+Das Verformungsvermögen (67): die halbe Querkraft gegen die fliessende Bewehrung.
+
+### _diagonale_schreiben
+
+```python
+def _diagonale_schreiben(p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort, pruefung: Leistenpruefung, gemindert: str, ziel: WertDef) -> Teil
+```
+
+Die erste Betondruckdiagonale an der gestützten Fläche (70).
+
+### _ausserhalb_schreiben
+
+```python
+def _ausserhalb_schreiben(n: 'Durchstanzen', p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort, pruefung: Leistenpruefung, ziel: WertDef) -> Teil
+```
+
+Der Schnitt ausserhalb der Bewehrung (4.3.6.5.10), um die äussersten Elemente.
 
 ### _pilz_pruefen
 
@@ -323,6 +368,7 @@ Schritten wie um die Stütze, ohne Leisten oder mit Leisten um ihn.
 
 - `FAELLE = ('mit Durchstanzbewehrung', 'Verformungsvermögen', 'Betondruckdiagona…` – Die Fälle der vier Nachweise mit Durchstanzbewehrung (4.3.6.5.1), in der Reihe von [[opencivil.durchstanzen.mit_bewehrung#Ort|Ort.ziele]] – an einem anderen Ort als der Stütze folgt ihm sein [[opencivil.durchstanzen.mit_bewehrung#Ort|Ort.zusatz]].
 - `ZU_69_STUETZE = 'In (69) gilt dasselbe ψ wie für V_Rd,c: ψ ist die Drehung der Platte…` – Was die Herleitung zu ψ und d in (69) sagt, wo die Stütze in einem Bereich steht.
+- `Teil = Tuple[Vergleich, str]` – Ein Nachweis mit Leisten: sein Vergleich und der Satz seines Urteils.
 
 ## Braucht
 
@@ -351,13 +397,13 @@ Schritten wie um die Stütze, ohne Leisten oder mit Leisten um ihn.
 
 ## Formeln aus diesem Modul
 
-- [[Anrechenbare Durchstanzbewehrung]] · `_leisten_schreiben`
-- [[Beitrag der Durchstanzbewehrung]] · `_leisten_schreiben`
-- [[Durchstanzbewehrung an der Fliessgrenze]] · `_leisten_schreiben`
-- [[Halbe Querkraft für das Verformungsvermögen]] · `_leisten_schreiben`
+- [[Anrechenbare Durchstanzbewehrung]] · `_bewehrung_schreiben`
+- [[Beitrag der Durchstanzbewehrung]] · `_bewehrung_schreiben`
+- [[Durchstanzbewehrung an der Fliessgrenze]] · `_verformung_schreiben`
+- [[Halbe Querkraft für das Verformungsvermögen]] · `_verformung_schreiben`
 - [[Platz für die Durchstanzbewehrung]] · `_werte`
-- [[Querkraft für die Durchstanzbewehrung]] · `_leisten_schreiben`
-- [[Spannung in der Durchstanzbewehrung]] · `_leisten_schreiben`
-- [[Widerstand der ersten Betondruckdiagonale]] · `_leisten_schreiben`
-- [[Wirksame statische Höhe im äusseren Nachweisschnitt]] · `_leisten_schreiben`
+- [[Querkraft für die Durchstanzbewehrung]] · `_bewehrung_schreiben`
+- [[Spannung in der Durchstanzbewehrung]] · `_bewehrung_schreiben`
+- [[Widerstand der ersten Betondruckdiagonale]] · `_diagonale_schreiben`
+- [[Wirksame statische Höhe im äusseren Nachweisschnitt]] · `_ausserhalb_schreiben`
 - [[Wirksame statische Höhe um den Stahlpilz]] · `_mit_pilz`
