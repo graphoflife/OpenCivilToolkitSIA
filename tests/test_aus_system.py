@@ -12,7 +12,7 @@ from opencivil.projekt import Projekt
 from opencivil.projekt.aus_system import Stabwahl
 from opencivil.stabwerk import system as stabwerk_system
 from opencivil.stabwerk.stellen import IN_DER_ANALYSE
-from opencivil.web import dienst
+from opencivil.web import dienst, speicher
 from tests.traeger import traeger
 
 
@@ -245,12 +245,12 @@ class TestZwischenspeicher(unittest.TestCase):
         stellen.aus_system.staebe = ["L1"]
         self.assertEqual(p.bezuege_von(stellen.kennung), [a.kennung, s.kennung])
         d = p.als_dict()
-        dienst.SPEICHER.leeren()
+        speicher.LOESUNGEN.leeren()
         dienst.bearbeite("rechnen", {"projekt": d})
-        dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+        speicher.LOESUNGEN.treffer = speicher.LOESUNGEN.fehlgriffe = 0
         d["querschnittsanalysen"][0]["knoten"][2]["z"] = 700.0
         antwort = dienst.bearbeite("rechnen", {"projekt": d})
-        self.assertEqual((dienst.SPEICHER.treffer, dienst.SPEICHER.fehlgriffe), (0, 3))
+        self.assertEqual((speicher.LOESUNGEN.treffer, speicher.LOESUNGEN.fehlgriffe), (0, 3))
         daten = antwort.daten["zeichendaten"][stellen.kennung]["aus_system"]
         self.assertEqual([(z["name"], z["gruende"]) for z in daten["stellen"]],
                          [("GZT, L1 bei x = 3.00 m", "max M_y"),

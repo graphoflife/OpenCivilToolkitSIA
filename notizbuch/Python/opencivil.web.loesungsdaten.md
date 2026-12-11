@@ -1,5 +1,5 @@
 ---
-erzeugt: 3dd8ad29d491
+erzeugt: 5bab64459633
 art: modul
 tags: [modul]
 ---
@@ -134,7 +134,6 @@ Querschnitt und Material EA und EI.
 - [[opencivil.projekt]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.diagrammdaten]]
-- [[opencivil.web.umschlag]]
 - [[opencivil.web.werkstoffkurven]]
 - [[opencivil.web.zeichendaten]]
 

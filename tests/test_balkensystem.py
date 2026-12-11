@@ -14,7 +14,7 @@ from opencivil.projekt import (
 )
 from opencivil.projekt.aufbau.balkensystem import modell_von
 from opencivil.projekt.mappe import projekt_aus_datei
-from opencivil.web import dienst, katalogdaten
+from opencivil.web import dienst, katalogdaten, speicher
 from tests.traeger import traeger
 from tests.unfertig import meldung
 
@@ -652,16 +652,16 @@ class TestZwischenspeicher(unittest.TestCase):
 
     def rechnen(self, d, frisch):
         if frisch:
-            dienst.SPEICHER.leeren()
+            speicher.LOESUNGEN.leeren()
         return dienst.bearbeite("rechnen", {"projekt": d})
 
     def test_eine_geaenderte_analyse_rechnet_das_system_neu(self):
         d = self.beschreibung()
         self.rechnen(d, frisch=True)
-        dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+        speicher.LOESUNGEN.treffer = speicher.LOESUNGEN.fehlgriffe = 0
         d["querschnittsanalysen"][0]["knoten"][2]["z"] = 700.0
         mit = self.rechnen(d, frisch=False)
-        self.assertEqual((dienst.SPEICHER.treffer, dienst.SPEICHER.fehlgriffe), (1, 2))
+        self.assertEqual((speicher.LOESUNGEN.treffer, speicher.LOESUNGEN.fehlgriffe), (1, 2))
         ohne = self.rechnen(d, frisch=True)
         self.assertEqual(json.dumps(mit.daten, sort_keys=True, default=str),
                          json.dumps(ohne.daten, sort_keys=True, default=str))
@@ -669,19 +669,19 @@ class TestZwischenspeicher(unittest.TestCase):
     def test_eine_fremde_platte_nicht(self):
         d = self.beschreibung()
         self.rechnen(d, frisch=True)
-        dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+        speicher.LOESUNGEN.treffer = speicher.LOESUNGEN.fehlgriffe = 0
         d["querschnitte"][0]["h"] = 260.0
         self.rechnen(d, frisch=False)
-        self.assertEqual((dienst.SPEICHER.treffer, dienst.SPEICHER.fehlgriffe), (2, 1))
+        self.assertEqual((speicher.LOESUNGEN.treffer, speicher.LOESUNGEN.fehlgriffe), (2, 1))
 
     def test_die_bilder_kommen_aus_dem_speicher(self):
         d = self.beschreibung()
         self.rechnen(d, frisch=True)
-        dienst.SPEICHER.treffer = 0
+        speicher.LOESUNGEN.treffer = 0
         antwort = dienst.bearbeite("zeichnung",
                                    {"projekt": d, "kennung": "r1", "fall": "G"})
         self.assertEqual(antwort.status, 200)
-        self.assertEqual(dienst.SPEICHER.treffer, 1)
+        self.assertEqual(speicher.LOESUNGEN.treffer, 1)
         self.assertIn("L1", antwort.daten["im_fall"]["staebe"])
 
 

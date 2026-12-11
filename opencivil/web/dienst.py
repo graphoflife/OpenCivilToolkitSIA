@@ -13,9 +13,18 @@ Pyodide. Beide Wege sind bloss duenne Huellen um genau dieses Modul. Damit ist
 baulich ausgeschlossen, dass im Browser etwas *nachgebaut* wird: es gibt nur
 eine einzige Rechenimplementierung, und die ist Python.
 
-Was eine Huelle beisteuern darf, ist alles, was ihre Umgebung eigen hat -- der
-Server etwa die Uebersetzung des Berichts zu PDF, der Browser das Ablegen des
+Was eine Huelle beisteuern darf, ist alles, was ihre Umgebung eigen hat -- das
+Programm auf dem eigenen Rechner etwa den Arbeitsstand auf der Platte und das
+Holen einer Fassung (:mod:`opencivil.programm`), der Browser das Ablegen des
 Projekts im Speicher des Browsers. Gerechnet wird in beiden Faellen hier.
+
+GEDAECHTNIS:
+Was vom letzten Mal noch gilt, merkt sich :mod:`opencivil.web.speicher`; eine
+Anfrage, die ein Projekt rechnet, geht ueber seinen
+:class:`~opencivil.web.speicher.Lauf`. Hier steht nur, was die Anfragen
+annehmen und zurueckgeben. Nach JSON wandelt eine Antwort der Umschlag
+(:mod:`opencivil.web.umschlag`), und nur er: auch was nicht endlich ist, wird
+erst dort ``null``.
 
 EIGENSTAENDIG NUTZBAR::
 
@@ -34,9 +43,9 @@ from typing import Any, Dict, Mapping, Optional, Sequence
 from opencivil import bewehrungssuche
 from opencivil.bericht.latex_dokument import als_tex
 from opencivil.bericht.markdown import als_markdown
-from opencivil.core.rechenwerk import Loesung, RechenwerkFehler
+from opencivil.core.rechenwerk import RechenwerkFehler
 from opencivil.core.sprache import satzanfang
-from opencivil.projekt import Aufbau, FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
+from opencivil.projekt import FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
 from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.lesen import inhalt_pruefen
@@ -46,37 +55,10 @@ from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
 from opencivil.stahlprofile import lage as profillage
 from opencivil.web import (
-    diagrammdaten, fachwerkdaten, katalogdaten, loesungsdaten, speicher, zeichendaten,
-    zeichengeometrie,
+    fachwerkdaten, katalogdaten, loesungsdaten, speicher, zeichendaten, zeichengeometrie,
 )
 from opencivil.web.anfrage import Anfrage, DienstFehler
-from opencivil.web.umschlag import endlich, fehlerdaten, umschlag
-
-#: Das Gedaechtnis zwischen zwei Anfragen -- siehe :mod:`opencivil.web.speicher`.
-#: Im Modul und damit im Prozess: beim Server die laufende Sitzung, im Browser
-#: der offene Reiter.
-SPEICHER: speicher.Ergebnisspeicher[Loesung] = speicher.Ergebnisspeicher()
-
-#: Dasselbe fuer die Zeichendaten der Spannung-Dehnung-Analysen, je Bauteil
-#: unter demselben Abdruck wie seine Loesung (:func:`_analysen`).
-ANALYSEN: speicher.Ergebnisspeicher[list] = speicher.Ergebnisspeicher()
-
-#: Und fuer die Loesung eines Bauteils ohne Herleitung (:func:`_bauteil_rechnen`):
-#: Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach demselben
-#: Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige Plaetze -- gefragt
-#: wird nach dem, das gerade offen ist.
-OHNE_HERLEITUNG: speicher.Ergebnisspeicher[Loesung] = speicher.Ergebnisspeicher(plaetze=4)
-
-#: Und fuer die Diagramme einer Querschnittsanalyse, unter ihrem Abdruck und
-#: dem Schnitt (:func:`analysediagramme`). Die Oberflaeche fragt nach jeder
-#: Aenderung am Projekt neu, gleich wo; ob sich fuer diese Analyse etwas
-#: geaendert hat, entscheidet erst der Abdruck hier.
-DIAGRAMME: speicher.Ergebnisspeicher[dict] = speicher.Ergebnisspeicher()
-
-#: Und fuer den Befund eines Balkensystems, den eine Querschnittsanalyse schon
-#: beim Bauen liest, unter dem Abdruck des Systems (:func:`_aufbauen`).
-BEFUNDE: speicher.Ergebnisspeicher[Any] = speicher.Ergebnisspeicher()
-
+from opencivil.web.umschlag import fehlerdaten, umschlag
 
 @dataclass(frozen=True)
 class Antwort:
@@ -107,11 +89,6 @@ def anfrage(funktion) -> Anfrage:
     """
     ANFRAGEN[funktion.__name__] = gelesen = Anfrage.aus(funktion)
     return gelesen
-
-
-def _aufbauen(projekt: Projekt) -> Aufbau:
-    """Der Aufbau einer Anfrage, mit dem Gedaechtnis fuer die Befunde beim Bauen (:data:`BEFUNDE`)."""
-    return projekt.aufbauen(vorrat=speicher.Befundvorrat(BEFUNDE, projekt))
 
 
 @anfrage
@@ -191,9 +168,9 @@ def rechnen(projekt: Projekt, ziele: Sequence[str] = ()) -> Dict[str, Any]:
     meldet, welche Eingabe fehlt; ``kurzform`` sind dann ihre Formeln in
     zwei, drei Zeilen (:mod:`opencivil.core.kurzform`).
     """
-    aufbau = _aufbauen(projekt)
+    lauf = speicher.Lauf(projekt)
     if ziele:
-        unbekannt = [z for z in ziele if aufbau.werk.definition(z) is None]
+        unbekannt = [z for z in ziele if lauf.aufbau.werk.definition(z) is None]
         if unbekannt:
             # Welche, sagt die Antwort auch als Liste: daran erkennt die Seite
             # einen geloeschten Fall (``teillauf`` in app.js).
@@ -207,105 +184,15 @@ def rechnen(projekt: Projekt, ziele: Sequence[str] = ()) -> Dict[str, Any]:
         # Herleitung, ihre Warnungen und darueber die Kurzform. Bis
         # 2026-12-10 rechnete er auch die Bilder, mit den Werten, die er
         # hatte, und eine Analyse ohne ihre Werte hiess «keine Bewehrung».
-        loesung = aufbau.werk.loese(*ziele)
-        return {**loesungsdaten.loesung_dict(loesung), "warnungen": loesungsdaten.warnungen(aufbau),
+        loesung = lauf.aufbau.werk.loese(*ziele)
+        return {**loesungsdaten.loesung_dict(loesung),
+                "warnungen": loesungsdaten.warnungen(lauf.aufbau),
                 "kurzform": loesungsdaten.kurzform_liste(loesung.protokoll, list(ziele))}
 
-    beschreibung = projekt.als_dict()
-    if not aufbau.alle_ziele():
-        # Kein Nachweis vorhanden -- dann wenigstens alle Materialkennwerte.
-        loesung = aufbau.werk.loese_alles()
-    else:
-        loesung = _stromabwaerts(projekt, aufbau, beschreibung)
-    analysen = _analysen(projekt, beschreibung, aufbau, loesung)
-    return {**loesungsdaten.loesung_dict(loesung, aufbau, spannungsanalysen=analysen),
+    loesung = lauf.alles()
+    analysen = lauf.analysen(loesung)
+    return {**loesungsdaten.loesung_dict(loesung, lauf.aufbau, spannungsanalysen=analysen),
             "obergrenzen": loesungsdaten.obergrenzen(projekt)}
-
-
-def _stromabwaerts(projekt: Projekt, aufbau, beschreibung: Mapping[str, Any]) -> Loesung:
-    """
-    Alles rechnen -- aber nur, was sich geaendert hat.
-
-    Zuerst die Baustoffe: sie stehen am Anfang jeder Herleitung und jede
-    Platte braucht sie. Dann Platte fuer Platte, jede in einem eigenen Lauf,
-    der die schon bekannten Werte mitbekommt und sie darum weder erneut
-    rechnet noch erneut herleitet. Eine Platte, deren Abdruck seit dem letzten
-    Mal derselbe ist, wird gar nicht erst angefasst; ihr Beitrag kommt
-    fertig aus dem Speicher.
-
-    Die Reihenfolge ist dieselbe wie vorher -- erst die Baustoffe, dann die
-    Bauteile in der Reihenfolge der Beschreibung --, und daran haengt der
-    Aufbau des Protokolls. Ein Zwischenspeicher, der die Reihenfolge
-    verschoebe, aenderte den Bericht, und das waere keine Beschleunigung mehr,
-    sondern eine andere Ausgabe.
-    """
-    SPEICHER.aufraeumen(projekt.name, [e.kennung for e in projekt.bauteile()])
-
-    materialziele = aufbau.materialziele()
-    gesamt = aufbau.werk.loese(*materialziele)
-    bekannt = dict(gesamt.werte)
-
-    for kennung, eigene in aufbau.ziele_je_bauteil():
-        if not eigene:
-            continue
-        stempel = _abdruck(projekt, beschreibung, aufbau, kennung)
-        teil = SPEICHER.hole(projekt.name, kennung, stempel)
-        if teil is None:
-            teil = aufbau.werk.loese(*eigene, bekannt=bekannt)
-            SPEICHER.merken(projekt.name, kennung, stempel, teil)
-        gesamt.anhaengen(teil)
-        bekannt.update(teil.werte)
-    return gesamt
-
-
-def _analysen(projekt: Projekt, beschreibung: Mapping[str, Any], aufbau,
-              loesung: Loesung) -> Dict[str, list]:
-    """
-    Die Zeichendaten der Spannung-Dehnung-Analysen, je Bauteil -- aus dem
-    Speicher, solange sein Abdruck derselbe ist wie bei seiner Loesung: eine
-    Analyse liest nur den Eintrag ihres Bauteils, die Materialien und die
-    Werte, die daraus folgen. Gerechnet werden nur die uebrigen, in einem
-    Lauf. Bis 2026-10-18 rechnete jede Rechnung alle Analysen neu, auch die
-    unveraenderter Bauteile -- am Pruefprojekt «jeder Nachweis» zwei Drittel
-    jeder Rechnung.
-    """
-    ANALYSEN.aufraeumen(projekt.name, aufbau.spannungsfaelle)
-    stempel = {k: _abdruck(projekt, beschreibung, aufbau, k) for k in aufbau.spannungsfaelle}
-    daten = {k: ANALYSEN.hole(projekt.name, k, s) for k, s in stempel.items()}
-    neu = diagrammdaten.spannungsanalysen(
-        aufbau, loesung, nur={k for k, d in daten.items() if d is None})
-    for kennung, d in neu.items():
-        ANALYSEN.merken(projekt.name, kennung, stempel[kennung], d)
-    return {**daten, **neu}
-
-
-def _abdruck(projekt: Projekt, beschreibung: Mapping[str, Any], aufbau, kennung: str) -> str:
-    """
-    Der Fingerabdruck eines Bauteils (:func:`~opencivil.web.speicher.abdruck_von`).
-    Einem Bauteil, dem noch etwas fehlt, sagt der Fehler, was (:meth:`Aufbau.bauteil`).
-    """
-    aufbau.bauteil(kennung)
-    return speicher.abdruck_von(projekt, beschreibung, kennung)
-
-
-def _bauteil_rechnen(projekt: Projekt, aufbau, kennung: str) -> Loesung:
-    """
-    Ein Bauteil gerechnet: aus einem Zwischenspeicher, wenn er es zu genau
-    dieser Beschreibung noch hat -- nach einer Rechnung oder einer Anfrage
-    hier --, sonst dieses eine, ohne Herleitung: wer hier fragt, will Werte
-    und Bilder, und die Zeichnung fragt nach jeder Eingabe. In
-    :data:`SPEICHER` kommt es nicht: daraus setzt die Rechnung das Protokoll
-    zusammen, und dem fehlte dann die Herleitung.
-    """
-    stempel = _abdruck(projekt, projekt.als_dict(), aufbau, kennung)
-    for vorrat in (SPEICHER, OHNE_HERLEITUNG):
-        teil = vorrat.hole(projekt.name, kennung, stempel)
-        if teil is not None:
-            return teil
-    teil = aufbau.werk.loese(*aufbau.materialziele(), *aufbau.ziele_von(kennung),
-                             ohne_herleitung=True)
-    OHNE_HERLEITUNG.merken(projekt.name, kennung, stempel, teil)
-    return teil
 
 
 @anfrage
@@ -324,7 +211,7 @@ def bericht(projekt: Projekt, nur: str = "") -> Dict[str, Any]:
     """
     # Sonst ohne die Sandboxen: sie sind zum Ausprobieren da (Benutzer, 2026-11-20).
     projekt = projekt.nur(nur) if nur else projekt.ohne_sandboxen()
-    aufbau = _aufbauen(projekt)
+    aufbau = speicher.Lauf(projekt).aufbau
     gewuenscht = aufbau.berichtsziele()
     loesung = (aufbau.werk.loese(*gewuenscht) if gewuenscht
                else aufbau.werk.loese_alles())
@@ -513,7 +400,8 @@ def analysediagramme(projekt: Projekt, kennung: str,
     Die Nachweise selbst rechnen nicht noch einmal, wenn der Zwischenspeicher
     sie zu genau dieser Beschreibung noch hat -- nach einer Rechnung ist das
     der Fall. Sonst wird das eine Bauteil gerechnet. Die Diagramme selbst
-    kommen aus :data:`DIAGRAMME`, solange Abdruck und Schnitt dieselben sind.
+    merkt er sich, solange Abdruck und Schnitt dieselben sind
+    (:meth:`~opencivil.web.speicher.Lauf.diagramme`).
     """
     projekt.querschnittsanalyse(kennung)   # ob es sie gibt
     # Wo das Interaktionsdiagramm schneidet: welche Groesse fest ist und mit
@@ -526,15 +414,8 @@ def analysediagramme(projekt: Projekt, kennung: str,
         wert = float(wahl.get("wert") or 0.0)
     except (TypeError, ValueError):
         raise DienstFehler(400, f"Der Wert des Schnitts ist keine Zahl: {wahl.get('wert')!r}.") from None
-    aufbau = _aufbauen(projekt)
-    # Einer unfertigen Analyse sagt schon der Abdruck, was fehlt (Aufbau.bauteil).
-    stempel = f"{_abdruck(projekt, projekt.als_dict(), aufbau, kennung)}|{fest}|{wert!r}"
-    daten = DIAGRAMME.hole(projekt.name, kennung, stempel)
-    if daten is None:
-        loesung = _bauteil_rechnen(projekt, aufbau, kennung)
-        daten = endlich(diagrammdaten.analyse(aufbau, loesung, kennung, (fest, wert)))
-        DIAGRAMME.merken(projekt.name, kennung, stempel, daten)
-    return {"diagramme": daten}
+    # Einer unfertigen Analyse sagt schon der Abdruck, was fehlt (Lauf.abdruck).
+    return {"diagramme": speicher.Lauf(projekt).diagramme(kennung, (fest, wert))}
 
 
 @anfrage
@@ -562,14 +443,14 @@ def zeichnung(projekt: Projekt, kennung: str, fall: str = "") -> Dict[str, Any]:
     Bild sagt dann, warum.
     """
     projekt.bauteil(kennung)   # ob es das Bauteil gibt
-    aufbau = _aufbauen(projekt)
-    fehlt = aufbau.unfertige.get(kennung)
+    lauf = speicher.Lauf(projekt)
+    fehlt = lauf.aufbau.unfertige.get(kennung)
     if fehlt is not None and not fall:
         return {"zeichnung": zeichendaten.unfertig(fehlt), "im_fall": None}
-    teil = aufbau.bauteil(kennung)
-    loesung = _bauteil_rechnen(projekt, aufbau, kennung)
+    teil = lauf.aufbau.bauteil(kennung)
+    loesung = lauf.loesung_von(kennung)
     art = zeichendaten.ZEICHNUNGEN[teil.art.name]
-    daten = endlich(art.daten(aufbau, kennung, loesung))
+    daten = art.daten(lauf.aufbau, kennung, loesung)
     if not fall:
         return {"zeichnung": daten, "im_fall": None}
     if art.im_fall is None:
@@ -581,7 +462,7 @@ def zeichnung(projekt: Projekt, kennung: str, fall: str = "") -> Dict[str, Any]:
     if fall not in gerechnet:
         raise DienstFehler(400, f"Einen Fall «{fall}» gibt es in «{teil.eintrag.name}» nicht. "
                                 f"Gerechnet sind: {', '.join(gerechnet)}.")
-    return {"zeichnung": daten, "im_fall": endlich(art.im_fall.bilder(teil, befund, fall))}
+    return {"zeichnung": daten, "im_fall": art.im_fall.bilder(teil, befund, fall)}
 
 
 def _balkensystem(projekt: Projekt, kennung: str) -> MitStaeben:
@@ -604,8 +485,7 @@ def fachwerk_suchen(projekt: Projekt, kennung: str, zustand: Optional[dict] = No
     er zu einem anderen Stand des Modells gehoert. Mit ``abschliessen``
     liest das Verfahren SIMP sein Fachwerk aus der Form, wie sie ist.
     """
-    return endlich(fachwerkdaten.suchen(_fachwerkmodell(projekt, kennung), zustand,
-                                        abschliessen))
+    return fachwerkdaten.suchen(_fachwerkmodell(projekt, kennung), zustand, abschliessen)
 
 
 def _fachwerkmodell(projekt: Projekt, kennung: str) -> FachwerkmodellEintrag:

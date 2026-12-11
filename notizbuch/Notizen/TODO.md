@@ -134,7 +134,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
     die Hälfte geht über Hilfsfunktionen, deren Liste und Vorsilbe
     Variablen sind (2026-12-10). Erledigt am 2026-12-11; nur die Zulage der
     Platte baut ihren Schalter selbst und steht im Test für sich.
-- [ ] 4.3 `dienst.py`: Zwischenspeicher nach `speicher.py`
+- [x] 4.3 `dienst.py`: Zwischenspeicher nach `speicher.py` (2026-12-11)
 
 ### Phase 5 – Seite: der Kern sagt, die Seite zeigt
 

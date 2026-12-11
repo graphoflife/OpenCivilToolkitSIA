@@ -1,5 +1,5 @@
 ---
-erzeugt: eb6994cef210
+erzeugt: 9125b90c3bad
 art: modul
 tags: [modul]
 ---
@@ -127,7 +127,7 @@ nicht mehr. Ein Kreis endet, wo er sich schliesst – eine Analyse kann
 die Stellen eines Systems nehmen, dessen Staebe sie selbst als
 Querschnitt haben. Die eine Stelle fuer diese Regel: fuer
 [[opencivil.projekt.projekt#Projekt.nur|nur]] und fuer den Zwischenspeicher
-([[opencivil.web.dienst#_abdruck|_abdruck]]).
+([[opencivil.web.speicher#Lauf.abdruck|abdruck]]).
 
 #### Projekt.bauteil
 

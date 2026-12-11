@@ -68,9 +68,9 @@ def bauteile(beschreibung: dict) -> int:
 
 def rechnen(beschreibung: dict, *, frisch: bool):
     if frisch:
-        dienst.SPEICHER.leeren()
-        dienst.ANALYSEN.leeren()
-        dienst.BEFUNDE.leeren()
+        speicher.LOESUNGEN.leeren()
+        speicher.ANALYSEN.leeren()
+        speicher.BEFUNDE.leeren()
     return dienst.bearbeite("rechnen", {"projekt": copy.deepcopy(beschreibung)})
 
 
@@ -90,11 +90,11 @@ def projekt_mit_analysen() -> dict:
 def analysen_zaehlen(beschreibung: dict, aendern) -> tuple:
     """Warm gerechnet, geändert, nochmals: wie viele Analysen aus dem Speicher kamen, wie viele neu."""
     rechnen(beschreibung, frisch=True)
-    dienst.ANALYSEN.treffer = dienst.ANALYSEN.fehlgriffe = 0
+    speicher.ANALYSEN.treffer = speicher.ANALYSEN.fehlgriffe = 0
     aendern(beschreibung)
     antwort = rechnen(beschreibung, frisch=False)
     assert antwort.status == 200, antwort.daten
-    return dienst.ANALYSEN.treffer, dienst.ANALYSEN.fehlgriffe
+    return speicher.ANALYSEN.treffer, speicher.ANALYSEN.fehlgriffe
 
 
 def als_text(antwort) -> str:
@@ -139,7 +139,7 @@ AENDERUNGEN = [
 class TestDasselbeErgebnis(unittest.TestCase):
     def test_jede_aenderung_liefert_mit_und_ohne_speicher_dasselbe(self):
         beschreibung = projekt_mit_zwei_platten()
-        dienst.SPEICHER.leeren()
+        speicher.LOESUNGEN.leeren()
         for name, aendern in AENDERUNGEN:
             aendern(beschreibung)
             mit = rechnen(beschreibung, frisch=False)
@@ -161,18 +161,18 @@ class TestOhneHerleitung(unittest.TestCase):
     """
 
     def setUp(self):
-        dienst.SPEICHER.leeren()
-        dienst.OHNE_HERLEITUNG.leeren()
+        speicher.LOESUNGEN.leeren()
+        speicher.OHNE_HERLEITUNG.leeren()
 
     def zaehler(self):
-        return dienst.OHNE_HERLEITUNG.treffer, dienst.OHNE_HERLEITUNG.fehlgriffe
+        return speicher.OHNE_HERLEITUNG.treffer, speicher.OHNE_HERLEITUNG.fehlgriffe
 
     def test_die_bilder_nehmen_die_rechnung_der_zeichnung(self):
         p = mit_lasten()
         zeichnung(p)
         warm = bilder(p, "GZT")
         self.assertEqual(self.zaehler(), (1, 1))
-        dienst.OHNE_HERLEITUNG.leeren()
+        speicher.OHNE_HERLEITUNG.leeren()
         self.assertEqual(als_text(warm), als_text(bilder(p, "GZT")))
 
     def test_nach_einer_aenderung_neu(self):
@@ -186,39 +186,40 @@ class TestOhneHerleitung(unittest.TestCase):
         """Die Rechnung braucht die Herleitung: sie rechnet selbst und legt sie ab."""
         p = mit_lasten()
         zeichnung(p)
-        self.assertEqual(dienst.SPEICHER.belegt, 0)
+        self.assertEqual(speicher.LOESUNGEN.belegt, 0)
         antwort = dienst.bearbeite("rechnen", {"projekt": p.als_dict()})
         self.assertEqual(antwort.status, 200)
-        self.assertGreater(dienst.SPEICHER.belegt, 0)
+        self.assertGreater(speicher.LOESUNGEN.belegt, 0)
 
 
 class TestWasUebernommenWird(unittest.TestCase):
     def test_eine_unveraenderte_platte_wird_uebernommen(self):
         beschreibung = projekt_mit_zwei_platten()
         rechnen(beschreibung, frisch=True)
-        dienst.SPEICHER.treffer = 0
+        speicher.LOESUNGEN.treffer = 0
         rechnen(beschreibung, frisch=False)
-        self.assertEqual(dienst.SPEICHER.treffer, bauteile(beschreibung))
+        self.assertEqual(speicher.LOESUNGEN.treffer, bauteile(beschreibung))
 
     def test_die_geaenderte_platte_wird_neu_gerechnet(self):
         beschreibung = projekt_mit_zwei_platten()
         rechnen(beschreibung, frisch=True)
-        dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+        speicher.LOESUNGEN.treffer = speicher.LOESUNGEN.fehlgriffe = 0
         beschreibung["querschnitte"][0]["h"] = 340
         rechnen(beschreibung, frisch=False)
-        self.assertEqual(dienst.SPEICHER.treffer, bauteile(beschreibung) - 1)   # die anderen gelten noch
-        self.assertEqual(dienst.SPEICHER.fehlgriffe, 1)
+        # Die anderen gelten noch.
+        self.assertEqual(speicher.LOESUNGEN.treffer, bauteile(beschreibung) - 1)
+        self.assertEqual(speicher.LOESUNGEN.fehlgriffe, 1)
 
     def test_die_geaenderte_analyse_wird_neu_gerechnet(self):
         beschreibung = projekt_mit_zwei_platten()
         rechnen(beschreibung, frisch=True)
-        dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+        speicher.LOESUNGEN.treffer = speicher.LOESUNGEN.fehlgriffe = 0
         beschreibung["querschnittsanalysen"][0]["schubwaende"][0]["dicke"] = 120.0
         rechnen(beschreibung, frisch=False)
         # Die Analyse rechnet neu und der Rahmen, der ihren Querschnitt nimmt;
         # die anderen gelten noch.
-        self.assertEqual(dienst.SPEICHER.fehlgriffe, 2)
-        self.assertEqual(dienst.SPEICHER.treffer, bauteile(beschreibung) - 2)
+        self.assertEqual(speicher.LOESUNGEN.fehlgriffe, 2)
+        self.assertEqual(speicher.LOESUNGEN.treffer, bauteile(beschreibung) - 2)
 
     def test_ein_geaendertes_material_verwirft_alle_platten(self):
         """
@@ -228,12 +229,12 @@ class TestWasUebernommenWird(unittest.TestCase):
         """
         beschreibung = projekt_mit_zwei_platten()
         rechnen(beschreibung, frisch=True)
-        dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+        speicher.LOESUNGEN.treffer = speicher.LOESUNGEN.fehlgriffe = 0
         beschreibung["materialien"][0]["sorte"] = "C25/30"
         beschreibung["materialien"][0]["name"] = "C25/30"
         rechnen(beschreibung, frisch=False)
-        self.assertEqual(dienst.SPEICHER.treffer, 0)
-        self.assertEqual(dienst.SPEICHER.fehlgriffe, bauteile(beschreibung))
+        self.assertEqual(speicher.LOESUNGEN.treffer, 0)
+        self.assertEqual(speicher.LOESUNGEN.fehlgriffe, bauteile(beschreibung))
 
     def test_mehr_bauteile_als_plaetze_werden_uebernommen(self):
         """
@@ -243,19 +244,19 @@ class TestWasUebernommenWird(unittest.TestCase):
         beschreibung = projekt_mit_zwei_platten()
         alle = bauteile(beschreibung)
         self.assertGreater(alle, 4)
-        with mock.patch.object(dienst, "SPEICHER", speicher.Ergebnisspeicher(plaetze=4)):
+        with mock.patch.object(speicher, "LOESUNGEN", speicher.Ergebnisspeicher(plaetze=4)):
             rechnen(beschreibung, frisch=True)
-            dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+            speicher.LOESUNGEN.treffer = speicher.LOESUNGEN.fehlgriffe = 0
             rechnen(beschreibung, frisch=False)
-            self.assertEqual((dienst.SPEICHER.treffer, dienst.SPEICHER.fehlgriffe), (alle, 0))
+            self.assertEqual((speicher.LOESUNGEN.treffer, speicher.LOESUNGEN.fehlgriffe), (alle, 0))
 
     def test_eine_geloeschte_platte_raeumt_ihren_platz(self):
         beschreibung = projekt_mit_zwei_platten()
         rechnen(beschreibung, frisch=True)
-        self.assertEqual(dienst.SPEICHER.belegt, bauteile(beschreibung))
+        self.assertEqual(speicher.LOESUNGEN.belegt, bauteile(beschreibung))
         beschreibung["querschnitte"].pop()
         rechnen(beschreibung, frisch=False)
-        self.assertEqual(dienst.SPEICHER.belegt, bauteile(beschreibung))
+        self.assertEqual(speicher.LOESUNGEN.belegt, bauteile(beschreibung))
 
     def test_eine_rueckverfolgung_fuellt_den_speicher_nicht(self):
         """
@@ -263,13 +264,13 @@ class TestWasUebernommenWird(unittest.TestCase):
         aufzubewahren wäre der Weg zu Zahlen, die niemand erklären kann.
         """
         beschreibung = projekt_mit_analysen()
-        dienst.SPEICHER.leeren()
-        dienst.ANALYSEN.leeren()
+        speicher.LOESUNGEN.leeren()
+        speicher.ANALYSEN.leeren()
         antwort = dienst.bearbeite("rechnen", {
             "projekt": beschreibung, "ziele": ["querschnitt.q1.h"]})
         self.assertEqual(antwort.status, 200)
-        self.assertEqual(dienst.SPEICHER.belegt, 0)
-        self.assertEqual(dienst.ANALYSEN.belegt, 0)
+        self.assertEqual(speicher.LOESUNGEN.belegt, 0)
+        self.assertEqual(speicher.ANALYSEN.belegt, 0)
 
     def test_eine_rueckverfolgung_rechnet_keine_bilder(self):
         """
@@ -344,10 +345,10 @@ class TestAnalysenAusDemSpeicher(unittest.TestCase):
     def test_ein_bauteil_ohne_analysen_raeumt_seinen_platz(self):
         beschreibung = projekt_mit_analysen()
         rechnen(beschreibung, frisch=True)
-        self.assertEqual(dienst.ANALYSEN.belegt, 2)
+        self.assertEqual(speicher.ANALYSEN.belegt, 2)
         beschreibung["querschnitte"][0]["spannungsfaelle"] = []
         antwort = rechnen(beschreibung, frisch=False)
-        self.assertEqual(dienst.ANALYSEN.belegt, 1)
+        self.assertEqual(speicher.ANALYSEN.belegt, 1)
         self.assertEqual(list(antwort.daten["spannungsanalysen"]), ["a1"])
 
 
@@ -396,10 +397,10 @@ class TestBefundeAusDemSpeicher(unittest.TestCase):
         beschreibung = projekt_mit_system()
         rechnen(beschreibung, frisch=True)
         for name, aendern, aus_dem_speicher in self.AENDERUNGEN:
-            dienst.BEFUNDE.treffer = dienst.BEFUNDE.fehlgriffe = 0
+            speicher.BEFUNDE.treffer = speicher.BEFUNDE.fehlgriffe = 0
             aendern(beschreibung)
             mit = rechnen(beschreibung, frisch=False)
-            gezaehlt = (dienst.BEFUNDE.treffer, dienst.BEFUNDE.fehlgriffe)
+            gezaehlt = (speicher.BEFUNDE.treffer, speicher.BEFUNDE.fehlgriffe)
             ohne = rechnen(beschreibung, frisch=True)
             with self.subTest(aenderung=name):
                 self.assertEqual(mit.status, 200, mit.daten)
@@ -429,15 +430,15 @@ class TestBilderAusDemSpeicher(unittest.TestCase):
         beschreibung = projekt_mit_zwei_platten()
         for art, rumpf in self.ANFRAGEN:
             rumpf = {"projekt": beschreibung, **rumpf}
-            dienst.SPEICHER.leeren()
-            dienst.DIAGRAMME.leeren()
+            speicher.LOESUNGEN.leeren()
+            speicher.DIAGRAMME.leeren()
             kalt = dienst.bearbeite(art, copy.deepcopy(rumpf))
             rechnen(beschreibung, frisch=True)
-            dienst.DIAGRAMME.leeren()
-            dienst.SPEICHER.treffer = 0
+            speicher.DIAGRAMME.leeren()
+            speicher.LOESUNGEN.treffer = 0
             warm = dienst.bearbeite(art, copy.deepcopy(rumpf))
             with self.subTest(anfrage=art):
-                self.assertEqual(dienst.SPEICHER.treffer, 1)    # wirklich aus dem Speicher
+                self.assertEqual(speicher.LOESUNGEN.treffer, 1)    # wirklich aus dem Speicher
                 self.assertEqual(kalt.status, 200)
                 self.assertEqual(als_text(warm), als_text(kalt))
 
@@ -461,12 +462,12 @@ class TestDiagrammeAusDemSpeicher(unittest.TestCase):
     def zaehlen(self, aendern, schnitt=None):
         """Warm gefragt, geändert, nochmals: Treffer und Fehlgriffe des Speichers beim zweiten Mal."""
         beschreibung = projekt_mit_zwei_platten()
-        dienst.DIAGRAMME.leeren()
+        speicher.DIAGRAMME.leeren()
         self.fragen(beschreibung)
-        dienst.DIAGRAMME.treffer = dienst.DIAGRAMME.fehlgriffe = 0
+        speicher.DIAGRAMME.treffer = speicher.DIAGRAMME.fehlgriffe = 0
         aendern(beschreibung)
         self.fragen(beschreibung, schnitt)
-        return dienst.DIAGRAMME.treffer, dienst.DIAGRAMME.fehlgriffe
+        return speicher.DIAGRAMME.treffer, speicher.DIAGRAMME.fehlgriffe
 
     def test_eine_andere_platte_aendert_nichts(self):
         self.assertEqual(self.zaehlen(lambda d: d["querschnitte"][1].__setitem__("h", 320)), (1, 0))
@@ -486,7 +487,7 @@ class TestDiagrammeAusDemSpeicher(unittest.TestCase):
 
     def test_aus_dem_speicher_wie_frisch(self):
         beschreibung = projekt_mit_zwei_platten()
-        dienst.DIAGRAMME.leeren()
+        speicher.DIAGRAMME.leeren()
         kalt = self.fragen(beschreibung)
         warm = self.fragen(beschreibung)
         self.assertEqual(als_text(warm), als_text(kalt))
@@ -594,15 +595,15 @@ class TestZweiProjekte(unittest.TestCase):
         halle = copy.deepcopy(wohnhaus)
         halle["name"] = "Halle"
         halle["querschnitte"][0]["h"] = 340
-        dienst.SPEICHER.leeren()
+        speicher.LOESUNGEN.leeren()
         for beschreibung in (wohnhaus, halle):
             rechnen(beschreibung, frisch=False)
         for beschreibung in (wohnhaus, halle):
-            dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+            speicher.LOESUNGEN.treffer = speicher.LOESUNGEN.fehlgriffe = 0
             warm = rechnen(beschreibung, frisch=False)
             with self.subTest(projekt=beschreibung["name"]):
-                self.assertEqual(dienst.SPEICHER.fehlgriffe, 0)
-                self.assertGreater(dienst.SPEICHER.treffer, 0)
+                self.assertEqual(speicher.LOESUNGEN.fehlgriffe, 0)
+                self.assertGreater(speicher.LOESUNGEN.treffer, 0)
                 self.assertEqual(als_text(warm), als_text(rechnen(beschreibung, frisch=True)))
                 # Kalt gerechnet ist der Speicher leer: das andere wieder auffüllen.
                 rechnen(halle if beschreibung is wohnhaus else wohnhaus, frisch=False)

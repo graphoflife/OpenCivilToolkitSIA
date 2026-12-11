@@ -1,5 +1,5 @@
 ---
-erzeugt: d5955f1fcf5e
+erzeugt: c3fe497c5bda
 art: modul
 tags: [modul]
 ---
@@ -22,9 +22,20 @@ Pyodide. Beide Wege sind bloss duenne Huellen um genau dieses Modul. Damit ist
 baulich ausgeschlossen, dass im Browser etwas *nachgebaut* wird: es gibt nur
 eine einzige Rechenimplementierung, und die ist Python.
 
-Was eine Huelle beisteuern darf, ist alles, was ihre Umgebung eigen hat – der
-Server etwa die Uebersetzung des Berichts zu PDF, der Browser das Ablegen des
+Was eine Huelle beisteuern darf, ist alles, was ihre Umgebung eigen hat – das
+Programm auf dem eigenen Rechner etwa den Arbeitsstand auf der Platte und das
+Holen einer Fassung ([[opencivil.programm]]), der Browser das Ablegen des
 Projekts im Speicher des Browsers. Gerechnet wird in beiden Faellen hier.
+
+
+## GEDAECHTNIS
+
+Was vom letzten Mal noch gilt, merkt sich [[opencivil.web.speicher]]; eine
+Anfrage, die ein Projekt rechnet, geht ueber seinen
+[[opencivil.web.speicher#Lauf|Lauf]]. Hier steht nur, was die Anfragen
+annehmen und zurueckgeben. Nach JSON wandelt eine Antwort der Umschlag
+([[opencivil.web.umschlag]]), und nur er: auch was nicht endlich ist, wird
+erst dort `null`.
 
 
 ## EIGENSTAENDIG NUTZBAR
@@ -65,14 +76,6 @@ def anfrage(funktion) -> Anfrage
 
 Macht `funktion` zu einer Anfrage des Dienstes, unter ihrem Namen: ihre
 Parameter sind die Felder des Rumpfs ([[opencivil.web.anfrage#Anfrage|Anfrage]]).
-
-### _aufbauen
-
-```python
-def _aufbauen(projekt: Projekt) -> Aufbau
-```
-
-Der Aufbau einer Anfrage, mit dem Gedaechtnis fuer die Befunde beim Bauen ([[opencivil.web.dienst#Konstanten|BEFUNDE]]).
 
 ### katalog
 
@@ -154,63 +157,6 @@ Ohne `ziele` wird alles gerechnet, was die Nachweise brauchen. Mit
 `ziele` genau diese – dann loest das Rechenwerk rueckwaerts auf und
 meldet, welche Eingabe fehlt; `kurzform` sind dann ihre Formeln in
 zwei, drei Zeilen ([[opencivil.core.kurzform]]).
-
-### _stromabwaerts
-
-```python
-def _stromabwaerts(projekt: Projekt, aufbau, beschreibung: Mapping[str, Any]) -> Loesung
-```
-
-Alles rechnen – aber nur, was sich geaendert hat.
-
-Zuerst die Baustoffe: sie stehen am Anfang jeder Herleitung und jede
-Platte braucht sie. Dann Platte fuer Platte, jede in einem eigenen Lauf,
-der die schon bekannten Werte mitbekommt und sie darum weder erneut
-rechnet noch erneut herleitet. Eine Platte, deren Abdruck seit dem letzten
-Mal derselbe ist, wird gar nicht erst angefasst; ihr Beitrag kommt
-fertig aus dem Speicher.
-
-Die Reihenfolge ist dieselbe wie vorher – erst die Baustoffe, dann die
-Bauteile in der Reihenfolge der Beschreibung –, und daran haengt der
-Aufbau des Protokolls. Ein Zwischenspeicher, der die Reihenfolge
-verschoebe, aenderte den Bericht, und das waere keine Beschleunigung mehr,
-sondern eine andere Ausgabe.
-
-### _analysen
-
-```python
-def _analysen(projekt: Projekt, beschreibung: Mapping[str, Any], aufbau, loesung: Loesung) -> Dict[str, list]
-```
-
-Die Zeichendaten der Spannung-Dehnung-Analysen, je Bauteil – aus dem
-Speicher, solange sein Abdruck derselbe ist wie bei seiner Loesung: eine
-Analyse liest nur den Eintrag ihres Bauteils, die Materialien und die
-Werte, die daraus folgen. Gerechnet werden nur die uebrigen, in einem
-Lauf. Bis 2026-10-18 rechnete jede Rechnung alle Analysen neu, auch die
-unveraenderter Bauteile – am Pruefprojekt «jeder Nachweis» zwei Drittel
-jeder Rechnung.
-
-### _abdruck
-
-```python
-def _abdruck(projekt: Projekt, beschreibung: Mapping[str, Any], aufbau, kennung: str) -> str
-```
-
-Der Fingerabdruck eines Bauteils ([[opencivil.web.speicher#abdruck_von|abdruck_von]]).
-Einem Bauteil, dem noch etwas fehlt, sagt der Fehler, was ([[opencivil.projekt.aufbau.kern#Aufbau.bauteil|Aufbau.bauteil]]).
-
-### _bauteil_rechnen
-
-```python
-def _bauteil_rechnen(projekt: Projekt, aufbau, kennung: str) -> Loesung
-```
-
-Ein Bauteil gerechnet: aus einem Zwischenspeicher, wenn er es zu genau
-dieser Beschreibung noch hat – nach einer Rechnung oder einer Anfrage
-hier –, sonst dieses eine, ohne Herleitung: wer hier fragt, will Werte
-und Bilder, und die Zeichnung fragt nach jeder Eingabe. In
-[[opencivil.web.dienst#Konstanten|SPEICHER]] kommt es nicht: daraus setzt die Rechnung das Protokoll
-zusammen, und dem fehlte dann die Herleitung.
 
 ### bericht
 
@@ -342,7 +288,8 @@ Anfrage, wie die M-V-Kurven.
 Die Nachweise selbst rechnen nicht noch einmal, wenn der Zwischenspeicher
 sie zu genau dieser Beschreibung noch hat – nach einer Rechnung ist das
 der Fall. Sonst wird das eine Bauteil gerechnet. Die Diagramme selbst
-kommen aus [[opencivil.web.dienst#Konstanten|DIAGRAMME]], solange Abdruck und Schnitt dieselben sind.
+merkt er sich, solange Abdruck und Schnitt dieselben sind
+([[opencivil.web.speicher#Lauf.diagramme|diagramme]]).
 
 ### zeichnung
 
@@ -514,11 +461,6 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 
 ## Konstanten
 
-- `SPEICHER = speicher.Ergebnisspeicher()` – Das Gedaechtnis zwischen zwei Anfragen – siehe [[opencivil.web.speicher]]. Im Modul und damit im Prozess: beim Server die laufende Sitzung, im Browser der offene Reiter.
-- `ANALYSEN = speicher.Ergebnisspeicher()` – Dasselbe fuer die Zeichendaten der Spannung-Dehnung-Analysen, je Bauteil unter demselben Abdruck wie seine Loesung ([[opencivil.web.dienst#_analysen|_analysen]]).
-- `OHNE_HERLEITUNG = speicher.Ergebnisspeicher(plaetze=4)` – Und fuer die Loesung eines Bauteils ohne Herleitung ([[opencivil.web.dienst#_bauteil_rechnen|_bauteil_rechnen]]): Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach demselben Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige Plaetze – gefragt wird nach dem, das gerade offen ist.
-- `DIAGRAMME = speicher.Ergebnisspeicher()` – Und fuer die Diagramme einer Querschnittsanalyse, unter ihrem Abdruck und dem Schnitt ([[opencivil.web.dienst#analysediagramme|analysediagramme]]). Die Oberflaeche fragt nach jeder Aenderung am Projekt neu, gleich wo; ob sich fuer diese Analyse etwas geaendert hat, entscheidet erst der Abdruck hier.
-- `BEFUNDE = speicher.Ergebnisspeicher()` – Und fuer den Befund eines Balkensystems, den eine Querschnittsanalyse schon beim Bauen liest, unter dem Abdruck des Systems ([[opencivil.web.dienst#_aufbauen|_aufbauen]]).
 - `ANFRAGEN = {}` – Name der Anfrage -> Anfrage. Diese Namen sind der ganze Vertrag zwischen Oberflaeche und Kern; beide Huellen reichen sie unveraendert durch.
 - `BLECHMASSE = ('h', 'rippen', 'h_p', 'b_s', 'b_o', 'b_u', 'A_p')` – Was die Skizze einer Blechverbunddecke von ihrer Wahl liest: ihre Masse.
 
@@ -540,7 +482,6 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.querschnitt.widerstandsflaeche]]
 - [[opencivil.stahlprofile.lage]]
 - [[opencivil.web.anfrage]]
-- [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.loesungsdaten]]

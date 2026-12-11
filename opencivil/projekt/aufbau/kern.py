@@ -136,7 +136,7 @@ class Aufbau:
     Woher :meth:`befund_im_aufbau` einen Befund nimmt, den ein frueherer
     Aufbau gerechnet hat, solange das Bauteil und was es liest dasselbe ist
     -- der Dienst merkt ihn sich zwischen zwei Anfragen
-    (:class:`~opencivil.web.speicher.Befundvorrat`). Ohne rechnet jeder
+    (:meth:`~opencivil.web.speicher.Lauf.befund`). Ohne rechnet jeder
     Aufbau ihn neu.
     """
 
@@ -367,7 +367,7 @@ class Aufbau:
         :meth:`bauteile`.
 
         Die Oberflaeche geht darueber, um je Bauteil zwischenzuspeichern
-        (:func:`opencivil.web.dienst._stromabwaerts`); :meth:`berichtsziele`
+        (:meth:`opencivil.web.speicher.Lauf.alles`); :meth:`berichtsziele`
         haengt sie aneinander. Vorher bildete jede der beiden die Folge
         selbst, und dass sie gleich war, stand nur im Docstring.
         """

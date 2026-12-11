@@ -1,5 +1,5 @@
 ---
-erzeugt: 901700a43f44
+erzeugt: 5b63e0b0da8e
 art: modul
 tags: [modul]
 ---
@@ -61,7 +61,16 @@ liest dessen Befund schon beim Bauen
 ([[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]]), vor jeder
 Loesung – bis 2026-12-03 rechnete ihn darum jede Anfrage vor. Jetzt gibt
 ihn ein Speicher derselben Art, unter dem Abdruck des Systems wie seine
-Loesung ([[opencivil.web.speicher#Befundvorrat|Befundvorrat]]).
+Loesung ([[opencivil.web.speicher#Lauf.befund|Lauf.befund]]).
+
+
+## DER LAUF
+
+Eine Anfrage an ein Projekt geht ueber einen [[opencivil.web.speicher#Lauf|Lauf]]: er baut das
+Projekt, bildet seine Beschreibung einmal und nimmt aus den Speichern, was
+noch gilt. Bis 2026-12-11 stand das im Dienst ([[opencivil.web.dienst]]),
+in fuenf Funktionen, denen jede Anfrage Projekt, Aufbau und Beschreibung
+einzeln reichte, und zwei davon bildeten die Beschreibung noch einmal.
 
 
 ## JE PROJEKT
@@ -128,6 +137,14 @@ Ablage auf der Platte waere ein zweiter Ort fuer dieselbe Wahrheit.
 def hole(self, projekt: str, kennung: str, stempel: str) -> Optional[T]
 ```
 
+#### Ergebnisspeicher.hole_oder_rechne
+
+```python
+def hole_oder_rechne(self, projekt: str, kennung: str, stempel: str, rechnen: Callable[[], T]) -> T
+```
+
+Was [[opencivil.web.speicher#Ergebnisspeicher.hole|hole]] gibt – sonst `rechnen()`, und das gemerkt ([[opencivil.web.speicher#Ergebnisspeicher.merken|merken]]).
+
 #### Ergebnisspeicher.merken
 
 ```python
@@ -159,28 +176,128 @@ def leeren(self) -> None
 def belegt(self) -> int
 ```
 
-### Befundvorrat
+### Lauf
 
 ```python
-class Befundvorrat
+class Lauf
 ```
 
-Woher der Aufbau einer Anfrage die Befunde nimmt, die er schon beim Bauen
-braucht ([[opencivil.projekt.aufbau.kern#Aufbau|vorrat]]): aus
-`speicher`, solange der Abdruck des Bauteils derselbe ist, sonst
-gerechnet und dort gemerkt. Die Beschreibung bildet er erst, wenn einer
-fragt – die meisten Projekte fragen nach keinem –, und dann stellt er
-auch den Speicher auf das Projekt ein ([[opencivil.web.speicher#Ergebnisspeicher.aufraeumen|Ergebnisspeicher.aufraeumen]]).
+Eine Anfrage an ein Projekt: sein Aufbau, und was davon vom letzten Mal
+noch gilt. Die Beschreibung des Projekts, aus der jeder Abdruck liest,
+bildet er einmal und erst, wenn einer fragt – ein Aufbau aendert sie
+nicht, das zeigten am 2026-12-11 alle Beispiele.
+
+#### Lauf.beschreibung
+
+```python
+@property
+def beschreibung(self) -> Dict[str, Any]
+```
+
+`projekt.als_dict()`, einmal gebildet.
+
+#### Lauf.abdruck
+
+```python
+def abdruck(self, kennung: str) -> str
+```
+
+Der Fingerabdruck des Bauteils `kennung` ([[opencivil.web.speicher#abdruck_von|abdruck_von]]).
+Einem Bauteil, dem noch etwas fehlt, sagt der Fehler, was
+([[opencivil.projekt.aufbau.kern#Aufbau.bauteil|bauteil]]).
+
+#### Lauf.alles
+
+```python
+def alles(self) -> Loesung
+```
+
+Das ganze Projekt gerechnet – aber nur, was sich geaendert hat.
+
+Zuerst die Baustoffe: sie stehen am Anfang jeder Herleitung, und
+jedes Bauteil braucht sie. Dann Bauteil fuer Bauteil, jedes in einem
+eigenen Lauf des Rechenwerks, der die schon bekannten Werte
+mitbekommt und sie darum weder erneut rechnet noch erneut herleitet.
+Ein Bauteil, dessen Abdruck seit dem letzten Mal derselbe ist, wird
+gar nicht erst angefasst; sein Beitrag kommt fertig aus
+[[opencivil.web.speicher#Konstanten|LOESUNGEN]]. Ohne einen Nachweis wenigstens alle
+Materialkennwerte.
+
+Die Reihenfolge ist dieselbe wie ohne Speicher – erst die Baustoffe,
+dann die Bauteile in der Reihenfolge der Beschreibung –, und daran
+haengt der Aufbau des Protokolls. Ein Zwischenspeicher, der die
+Reihenfolge verschoebe, aenderte den Bericht, und das waere keine
+Beschleunigung mehr, sondern eine andere Ausgabe.
+
+#### Lauf.analysen
+
+```python
+def analysen(self, loesung: Loesung) -> Dict[str, list]
+```
+
+Die Zeichendaten der Spannung-Dehnung-Analysen zu `loesung`, je
+Bauteil – aus [[opencivil.web.speicher#Konstanten|ANALYSEN]], solange sein Abdruck derselbe ist wie
+bei seiner Loesung: eine Analyse liest nur den Eintrag ihres
+Bauteils, die Materialien und die Werte, die daraus folgen. Gerechnet
+werden nur die uebrigen, in einem Lauf. Bis 2026-10-18 rechnete jede
+Rechnung alle Analysen neu, auch die unveraenderter Bauteile – am
+Pruefprojekt «jeder Nachweis» zwei Drittel jeder Rechnung.
+
+#### Lauf.loesung_von
+
+```python
+def loesung_von(self, kennung: str) -> Loesung
+```
+
+Das eine Bauteil gerechnet: aus einem Speicher, wenn er es zu genau
+dieser Beschreibung noch hat – nach einer Rechnung oder einer
+Anfrage hier –, sonst dieses eine, ohne Herleitung: wer hier fragt,
+will Werte und Bilder, und die Zeichnung fragt nach jeder Eingabe.
+In [[opencivil.web.speicher#Konstanten|LOESUNGEN]] kommt es nicht: daraus setzt die Rechnung das
+Protokoll zusammen, und dem fehlte dann die Herleitung.
+
+#### Lauf.diagramme
+
+```python
+def diagramme(self, kennung: str, schnitt: Tuple[str, float]) -> Dict[str, Any]
+```
+
+Die Diagramme der Querschnittsanalyse `kennung`, geschnitten, wo
+`schnitt` sagt: welche Groesse fest ist und ihr Wert
+([[opencivil.web.diagrammdaten#analyse|analyse]]) – aus
+[[opencivil.web.speicher#Konstanten|DIAGRAMME]], solange Abdruck und Schnitt dieselben sind.
+
+#### Lauf.befund
+
+```python
+def befund(self, kennung: str, rechnen: Callable[[], Any]) -> Any
+```
+
+Der Befund, den der Aufbau schon beim Bauen liest
+([[opencivil.projekt.aufbau.kern#Aufbau|vorrat]]): aus
+[[opencivil.web.speicher#Konstanten|BEFUNDE]], solange der Abdruck des Bauteils derselbe ist, sonst
+gerechnet und dort gemerkt. Beim ersten stellt er den Speicher auf
+das Projekt ein ([[opencivil.web.speicher#Ergebnisspeicher.aufraeumen|Ergebnisspeicher.aufraeumen]]); die meisten
+Projekte fragen nach keinem. Gefragt wird, bevor der Aufbau fertig
+ist – darum ohne [[opencivil.web.speicher#Lauf.abdruck|abdruck]], der ihn liest. Bis 2026-12-11 tat
+das eine eigene Klasse, mit einer eigenen Beschreibung des Projekts.
 
 
 ## Konstanten
 
 - `T = TypeVar('T')` – Was ein Speicher je Bauteil aufbewahrt – eine Loesung oder Zeichendaten.
 - `PLAETZE = 32` – Wie viele Bauteile ein Speicher wenigstens aufbewahrt – und hoechstens, bis [[opencivil.web.speicher#Ergebnisspeicher.aufraeumen|Ergebnisspeicher.aufraeumen]] ihn auf die Bauteile eines Projekts einstellt: dann haben alle Platz. Bis 2026-12-03 blieb es bei dieser Zahl, und ein Projekt mit mehr Bauteilen verdraengte bei jeder Rechnung eines das naechste und traf nie: «Jeder Nachweis einmal», 63 Bauteile mit Nachweisen, rechnete warm 12.6 s statt 0.4 s (Benutzer: «So viele wie Bauteile»). Eine Grenze bleibt, gegen ein Gedaechtnis, das nie kleiner wird: was ein verlassenes Projekt zuruecklaesst.
+- `LOESUNGEN = Ergebnisspeicher()` – Die Loesung je Bauteil, mit Herleitung: daraus setzt die Rechnung des ganzen Projekts ihr Protokoll zusammen ([[opencivil.web.speicher#Lauf.alles|Lauf.alles]]).
+- `ANALYSEN = Ergebnisspeicher()` – Die Zeichendaten der Spannung-Dehnung-Analysen eines Bauteils, unter demselben Abdruck wie seine Loesung ([[opencivil.web.speicher#Lauf.analysen|Lauf.analysen]]).
+- `OHNE_HERLEITUNG = Ergebnisspeicher(plaetze=4)` – Die Loesung eines Bauteils ohne Herleitung ([[opencivil.web.speicher#Lauf.loesung_von|Lauf.loesung_von]]): Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach demselben Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige Plaetze – gefragt wird nach dem, das gerade offen ist.
+- `DIAGRAMME = Ergebnisspeicher()` – Die Diagramme einer Querschnittsanalyse, unter ihrem Abdruck und dem Schnitt ([[opencivil.web.speicher#Lauf.diagramme|Lauf.diagramme]]). Die Oberflaeche fragt nach jeder Aenderung am Projekt neu, gleich wo; ob sich fuer diese Analyse etwas geaendert hat, entscheidet erst der Abdruck.
+- `BEFUNDE = Ergebnisspeicher()` – Der Befund eines Balkensystems, den eine Querschnittsanalyse schon beim Bauen liest, unter dem Abdruck des Systems ([[opencivil.web.speicher#Lauf.befund|Lauf.befund]]).
 
 ## Braucht
 
+- [[opencivil.core.rechenwerk]]
 - [[opencivil.projekt]]
+- [[opencivil.web.diagrammdaten]]
 
 ## Gebraucht von
 

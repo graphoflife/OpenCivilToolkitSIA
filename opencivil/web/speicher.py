@@ -46,7 +46,14 @@ liest dessen Befund schon beim Bauen
 (:meth:`~opencivil.projekt.aufbau.kern.Aufbau.befund_im_aufbau`), vor jeder
 Loesung -- bis 2026-12-03 rechnete ihn darum jede Anfrage vor. Jetzt gibt
 ihn ein Speicher derselben Art, unter dem Abdruck des Systems wie seine
-Loesung (:class:`Befundvorrat`).
+Loesung (:meth:`Lauf.befund`).
+
+DER LAUF:
+Eine Anfrage an ein Projekt geht ueber einen :class:`Lauf`: er baut das
+Projekt, bildet seine Beschreibung einmal und nimmt aus den Speichern, was
+noch gilt. Bis 2026-12-11 stand das im Dienst (:mod:`opencivil.web.dienst`),
+in fuenf Funktionen, denen jede Anfrage Projekt, Aufbau und Beschreibung
+einzeln reichte, und zwei davon bildeten die Beschreibung noch einmal.
 
 JE PROJEKT:
 Ein Platz gehoert einem Bauteil eines Projekts, nach dem Namen des Projekts
@@ -66,10 +73,12 @@ from typing import (
     TypeVar,
 )
 
+from opencivil.core.rechenwerk import Loesung
 from opencivil.projekt import BAUTEILE
+from opencivil.web import diagrammdaten
 
 if TYPE_CHECKING:
-    from opencivil.projekt import Projekt
+    from opencivil.projekt import Aufbau, Projekt
 
 #: Was ein Speicher je Bauteil aufbewahrt -- eine Loesung oder Zeichendaten.
 T = TypeVar("T")
@@ -146,6 +155,15 @@ class Ergebnisspeicher(Generic[T]):
         self.treffer += 1
         return eintrag[1]
 
+    def hole_oder_rechne(self, projekt: str, kennung: str, stempel: str,
+                         rechnen: Callable[[], T]) -> T:
+        """Was :meth:`hole` gibt -- sonst ``rechnen()``, und das gemerkt (:meth:`merken`)."""
+        teil = self.hole(projekt, kennung, stempel)
+        if teil is None:
+            teil = rechnen()
+            self.merken(projekt, kennung, stempel, teil)
+        return teil
+
     def merken(self, projekt: str, kennung: str, stempel: str, teil: T) -> None:
         platz = (projekt, kennung)
         self._eintraege.pop(platz, None)
@@ -178,29 +196,159 @@ class Ergebnisspeicher(Generic[T]):
         return len(self._eintraege)
 
 
-class Befundvorrat:
+#: Die Loesung je Bauteil, mit Herleitung: daraus setzt die Rechnung des
+#: ganzen Projekts ihr Protokoll zusammen (:meth:`Lauf.alles`).
+LOESUNGEN: Ergebnisspeicher[Loesung] = Ergebnisspeicher()
+
+#: Die Zeichendaten der Spannung-Dehnung-Analysen eines Bauteils, unter
+#: demselben Abdruck wie seine Loesung (:meth:`Lauf.analysen`).
+ANALYSEN: Ergebnisspeicher[list] = Ergebnisspeicher()
+
+#: Die Loesung eines Bauteils ohne Herleitung (:meth:`Lauf.loesung_von`):
+#: Zeichnung und Bilder fragen nach einer Aenderung nacheinander nach
+#: demselben Bauteil, oft bevor das ganze Projekt gerechnet ist. Wenige
+#: Plaetze -- gefragt wird nach dem, das gerade offen ist.
+OHNE_HERLEITUNG: Ergebnisspeicher[Loesung] = Ergebnisspeicher(plaetze=4)
+
+#: Die Diagramme einer Querschnittsanalyse, unter ihrem Abdruck und dem
+#: Schnitt (:meth:`Lauf.diagramme`). Die Oberflaeche fragt nach jeder
+#: Aenderung am Projekt neu, gleich wo; ob sich fuer diese Analyse etwas
+#: geaendert hat, entscheidet erst der Abdruck.
+DIAGRAMME: Ergebnisspeicher[dict] = Ergebnisspeicher()
+
+#: Der Befund eines Balkensystems, den eine Querschnittsanalyse schon beim
+#: Bauen liest, unter dem Abdruck des Systems (:meth:`Lauf.befund`).
+BEFUNDE: Ergebnisspeicher[Any] = Ergebnisspeicher()
+
+
+class Lauf:
     """
-    Woher der Aufbau einer Anfrage die Befunde nimmt, die er schon beim Bauen
-    braucht (:attr:`~opencivil.projekt.aufbau.kern.Aufbau.vorrat`): aus
-    ``speicher``, solange der Abdruck des Bauteils derselbe ist, sonst
-    gerechnet und dort gemerkt. Die Beschreibung bildet er erst, wenn einer
-    fragt -- die meisten Projekte fragen nach keinem --, und dann stellt er
-    auch den Speicher auf das Projekt ein (:meth:`Ergebnisspeicher.aufraeumen`).
+    Eine Anfrage an ein Projekt: sein Aufbau, und was davon vom letzten Mal
+    noch gilt. Die Beschreibung des Projekts, aus der jeder Abdruck liest,
+    bildet er einmal und erst, wenn einer fragt -- ein Aufbau aendert sie
+    nicht, das zeigten am 2026-12-11 alle Beispiele.
     """
 
-    def __init__(self, speicher: Ergebnisspeicher[Any], projekt: "Projekt") -> None:
-        self._speicher = speicher
-        self._projekt = projekt
+    def __init__(self, projekt: "Projekt") -> None:
+        self.projekt = projekt
         self._beschreibung: Optional[Dict[str, Any]] = None
+        self._befunde_eingestellt = False
+        self.aufbau: "Aufbau" = projekt.aufbauen(vorrat=self.befund)
 
-    def __call__(self, kennung: str, rechnen: Callable[[], Any]) -> Any:
+    @property
+    def beschreibung(self) -> Dict[str, Any]:
+        """``projekt.als_dict()``, einmal gebildet."""
         if self._beschreibung is None:
-            self._beschreibung = self._projekt.als_dict()
-            self._speicher.aufraeumen(self._projekt.name,
-                                      [e.kennung for e in self._projekt.bauteile()])
-        stempel = abdruck_von(self._projekt, self._beschreibung, kennung)
-        befund = self._speicher.hole(self._projekt.name, kennung, stempel)
-        if befund is None:
-            befund = rechnen()
-            self._speicher.merken(self._projekt.name, kennung, stempel, befund)
-        return befund
+            self._beschreibung = self.projekt.als_dict()
+        return self._beschreibung
+
+    def abdruck(self, kennung: str) -> str:
+        """
+        Der Fingerabdruck des Bauteils ``kennung`` (:func:`abdruck_von`).
+        Einem Bauteil, dem noch etwas fehlt, sagt der Fehler, was
+        (:meth:`~opencivil.projekt.aufbau.kern.Aufbau.bauteil`).
+        """
+        self.aufbau.bauteil(kennung)
+        return abdruck_von(self.projekt, self.beschreibung, kennung)
+
+    def alles(self) -> Loesung:
+        """
+        Das ganze Projekt gerechnet -- aber nur, was sich geaendert hat.
+
+        Zuerst die Baustoffe: sie stehen am Anfang jeder Herleitung, und
+        jedes Bauteil braucht sie. Dann Bauteil fuer Bauteil, jedes in einem
+        eigenen Lauf des Rechenwerks, der die schon bekannten Werte
+        mitbekommt und sie darum weder erneut rechnet noch erneut herleitet.
+        Ein Bauteil, dessen Abdruck seit dem letzten Mal derselbe ist, wird
+        gar nicht erst angefasst; sein Beitrag kommt fertig aus
+        :data:`LOESUNGEN`. Ohne einen Nachweis wenigstens alle
+        Materialkennwerte.
+
+        Die Reihenfolge ist dieselbe wie ohne Speicher -- erst die Baustoffe,
+        dann die Bauteile in der Reihenfolge der Beschreibung --, und daran
+        haengt der Aufbau des Protokolls. Ein Zwischenspeicher, der die
+        Reihenfolge verschoebe, aenderte den Bericht, und das waere keine
+        Beschleunigung mehr, sondern eine andere Ausgabe.
+        """
+        werk = self.aufbau.werk
+        if not self.aufbau.alle_ziele():
+            return werk.loese_alles()
+        LOESUNGEN.aufraeumen(self.projekt.name, [e.kennung for e in self.projekt.bauteile()])
+        gesamt = werk.loese(*self.aufbau.materialziele())
+        bekannt = dict(gesamt.werte)
+        for kennung, eigene in self.aufbau.ziele_je_bauteil():
+            if eigene:
+                teil = LOESUNGEN.hole_oder_rechne(
+                    self.projekt.name, kennung, self.abdruck(kennung),
+                    lambda: werk.loese(*eigene, bekannt=bekannt))   # noqa: B023 -- gleich gerufen
+                gesamt.anhaengen(teil)
+                bekannt.update(teil.werte)
+        return gesamt
+
+    def analysen(self, loesung: Loesung) -> Dict[str, list]:
+        """
+        Die Zeichendaten der Spannung-Dehnung-Analysen zu ``loesung``, je
+        Bauteil -- aus :data:`ANALYSEN`, solange sein Abdruck derselbe ist wie
+        bei seiner Loesung: eine Analyse liest nur den Eintrag ihres
+        Bauteils, die Materialien und die Werte, die daraus folgen. Gerechnet
+        werden nur die uebrigen, in einem Lauf. Bis 2026-10-18 rechnete jede
+        Rechnung alle Analysen neu, auch die unveraenderter Bauteile -- am
+        Pruefprojekt «jeder Nachweis» zwei Drittel jeder Rechnung.
+        """
+        faelle = self.aufbau.spannungsfaelle
+        ANALYSEN.aufraeumen(self.projekt.name, faelle)
+        stempel = {k: self.abdruck(k) for k in faelle}
+        daten = {k: ANALYSEN.hole(self.projekt.name, k, s) for k, s in stempel.items()}
+        neu = diagrammdaten.spannungsanalysen(
+            self.aufbau, loesung, nur={k for k, d in daten.items() if d is None})
+        for kennung, d in neu.items():
+            ANALYSEN.merken(self.projekt.name, kennung, stempel[kennung], d)
+        return {**daten, **neu}
+
+    def loesung_von(self, kennung: str) -> Loesung:
+        """
+        Das eine Bauteil gerechnet: aus einem Speicher, wenn er es zu genau
+        dieser Beschreibung noch hat -- nach einer Rechnung oder einer
+        Anfrage hier --, sonst dieses eine, ohne Herleitung: wer hier fragt,
+        will Werte und Bilder, und die Zeichnung fragt nach jeder Eingabe.
+        In :data:`LOESUNGEN` kommt es nicht: daraus setzt die Rechnung das
+        Protokoll zusammen, und dem fehlte dann die Herleitung.
+        """
+        stempel = self.abdruck(kennung)
+        teil = LOESUNGEN.hole(self.projekt.name, kennung, stempel)
+        if teil is not None:
+            return teil
+        aufbau = self.aufbau
+        return OHNE_HERLEITUNG.hole_oder_rechne(
+            self.projekt.name, kennung, stempel,
+            lambda: aufbau.werk.loese(*aufbau.materialziele(), *aufbau.ziele_von(kennung),
+                                      ohne_herleitung=True))
+
+    def diagramme(self, kennung: str, schnitt: Tuple[str, float]) -> Dict[str, Any]:
+        """
+        Die Diagramme der Querschnittsanalyse ``kennung``, geschnitten, wo
+        ``schnitt`` sagt: welche Groesse fest ist und ihr Wert
+        (:func:`~opencivil.web.diagrammdaten.analyse`) -- aus
+        :data:`DIAGRAMME`, solange Abdruck und Schnitt dieselben sind.
+        """
+        fest, wert = schnitt
+        return DIAGRAMME.hole_oder_rechne(
+            self.projekt.name, kennung, f"{self.abdruck(kennung)}|{fest}|{wert!r}",
+            lambda: diagrammdaten.analyse(self.aufbau, self.loesung_von(kennung), kennung, schnitt))
+
+    def befund(self, kennung: str, rechnen: Callable[[], Any]) -> Any:
+        """
+        Der Befund, den der Aufbau schon beim Bauen liest
+        (:attr:`~opencivil.projekt.aufbau.kern.Aufbau.vorrat`): aus
+        :data:`BEFUNDE`, solange der Abdruck des Bauteils derselbe ist, sonst
+        gerechnet und dort gemerkt. Beim ersten stellt er den Speicher auf
+        das Projekt ein (:meth:`Ergebnisspeicher.aufraeumen`); die meisten
+        Projekte fragen nach keinem. Gefragt wird, bevor der Aufbau fertig
+        ist -- darum ohne :meth:`abdruck`, der ihn liest. Bis 2026-12-11 tat
+        das eine eigene Klasse, mit einer eigenen Beschreibung des Projekts.
+        """
+        if not self._befunde_eingestellt:
+            BEFUNDE.aufraeumen(self.projekt.name, [e.kennung for e in self.projekt.bauteile()])
+            self._befunde_eingestellt = True
+        stempel = abdruck_von(self.projekt, self.beschreibung, kennung)
+        return BEFUNDE.hole_oder_rechne(self.projekt.name, kennung, stempel, rechnen)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 50489a410d33
+erzeugt: 910b8f106f05
 art: modul
 tags: [modul]
 ---
@@ -63,7 +63,7 @@ Was beim Zusammenbauen eines Projekts entsteht.
 - `unfertige: Dict[str, 'Unfertiges'] = field(default_factory=dict)` – Je Bauteil oder Material, dem noch etwas fehlt, was: eine Querschnittsanalyse ohne Zeichnung, eine Platte ohne Bewehrung, ein Pfahl ohne Schicht, ein Wert, den der Kern abweist ([[opencivil.projekt.aufbau.kern#Aufbau.unfertig|unfertig]]). Es wird nicht gebaut, aber wer auf es zeigt, soll hoeren, was ihm fehlt, und nicht, es gebe es nicht.
 - `warnungen: List[Warnung] = field(default_factory=list)` – Was beim Aufbau auffiel, je Eintrag ([[opencivil.projekt.aufbau.kern#Aufbau.warnen|warnen]]).
 - `befunde: Dict[str, Any] = field(default_factory=dict)` – Was [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] schon geholt hat, je Bauteil.
-- `vorrat: Optional[Befundquelle] = None` – Woher [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] einen Befund nimmt, den ein frueherer Aufbau gerechnet hat, solange das Bauteil und was es liest dasselbe ist – der Dienst merkt ihn sich zwischen zwei Anfragen ([[opencivil.web.speicher#Befundvorrat|Befundvorrat]]). Ohne rechnet jeder Aufbau ihn neu.
+- `vorrat: Optional[Befundquelle] = None` – Woher [[opencivil.projekt.aufbau.kern#Aufbau.befund_im_aufbau|befund_im_aufbau]] einen Befund nimmt, den ein frueherer Aufbau gerechnet hat, solange das Bauteil und was es liest dasselbe ist – der Dienst merkt ihn sich zwischen zwei Anfragen ([[opencivil.web.speicher#Lauf.befund|befund]]). Ohne rechnet jeder Aufbau ihn neu.
 
 #### Aufbau.befund_im_aufbau
 
@@ -328,7 +328,7 @@ Die Rechenziele Bauteil fuer Bauteil, in der Reihenfolge von
 [[opencivil.projekt.aufbau.kern#Aufbau.bauteile|bauteile]].
 
 Die Oberflaeche geht darueber, um je Bauteil zwischenzuspeichern
-([[opencivil.web.dienst#_stromabwaerts|opencivil.web.dienst._stromabwaerts]]); [[opencivil.projekt.aufbau.kern#Aufbau.berichtsziele|berichtsziele]]
+([[opencivil.web.speicher#Lauf.alles|opencivil.web.speicher.Lauf.alles]]); [[opencivil.projekt.aufbau.kern#Aufbau.berichtsziele|berichtsziele]]
 haengt sie aneinander. Vorher bildete jede der beiden die Folge
 selbst, und dass sie gleich war, stand nur im Docstring.
 

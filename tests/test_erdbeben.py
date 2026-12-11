@@ -25,7 +25,7 @@ from opencivil.erdbeben.kern import teile
 from opencivil.erdbeben.kragarm import beitraege, momente, querkraefte
 from opencivil.projekt import ErdbebenEintrag, Projekt, ProjektFehler, QuerschnittsanalyseEintrag
 from opencivil.querschnitt import geometrie as geo
-from opencivil.web import dienst
+from opencivil.web import dienst, speicher
 from opencivil.web.katalogdaten import katalog
 from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
@@ -565,7 +565,7 @@ class TestZwischenspeicher(unittest.TestCase):
 
     def rechnen(self, d, frisch):
         if frisch:
-            dienst.SPEICHER.leeren()
+            speicher.LOESUNGEN.leeren()
         return dienst.bearbeite("rechnen", {"projekt": d})
 
     def F_d(self, antwort, h):
@@ -576,11 +576,11 @@ class TestZwischenspeicher(unittest.TestCase):
         p, h = haus()
         d = p.als_dict()
         vorher = self.rechnen(d, frisch=True)
-        dienst.SPEICHER.treffer = dienst.SPEICHER.fehlgriffe = 0
+        speicher.LOESUNGEN.treffer = speicher.LOESUNGEN.fehlgriffe = 0
         for knoten in d["querschnittsanalysen"][0]["knoten"][1:3]:
             knoten["y"] = 2500.0
         mit = self.rechnen(d, frisch=False)
-        self.assertEqual((dienst.SPEICHER.treffer, dienst.SPEICHER.fehlgriffe), (0, 2))
+        self.assertEqual((speicher.LOESUNGEN.treffer, speicher.LOESUNGEN.fehlgriffe), (0, 2))
         ohne = self.rechnen(d, frisch=True)
         self.assertEqual(json.dumps(mit.daten, sort_keys=True, default=str),
                          json.dumps(ohne.daten, sort_keys=True, default=str))

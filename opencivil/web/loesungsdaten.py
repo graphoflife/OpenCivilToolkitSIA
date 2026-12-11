@@ -33,7 +33,6 @@ from opencivil.core.wert import Wert
 from opencivil.projekt import BAUTEILE, Aufbau
 from opencivil.web import diagrammdaten, werkstoffkurven
 from opencivil.web.anzeige import zelle_dict
-from opencivil.web.umschlag import endlich
 from opencivil.web.zeichendaten import zeichendaten
 
 # ===========================================================================
@@ -214,7 +213,7 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
         # Je Bauteil, was seine Bilder vom Kern brauchen -- nach seiner Art
         # (zeichendaten.py). Die Bilder in einem Fall holt eine eigene
         # Anfrage (dienst.zeichnung).
-        ergebnis["zeichendaten"] = endlich(zeichendaten(aufbau, loesung))
+        ergebnis["zeichendaten"] = zeichendaten(aufbau, loesung)
         ergebnis["warnungen"] = warnungen(aufbau)
         ergebnis["zuordnung"] = zuordnung(aufbau)
         # Je Material und Bauteil, dem noch etwas fehlt, was -- unter seiner

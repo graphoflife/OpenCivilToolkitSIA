@@ -766,6 +766,18 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   wird geprüft, ohne dass ihn jemand dort einträgt. Nur die Zulage der
   Platte baut ihren Schalter selbst. Im Browser zeigen alle Schalter mit
   Bild ihre Bildchen wie vorher.
+- **4.3 Der Dienst ohne Gedächtnis** (2026-12-11). Die fünf
+  Zwischenspeicher und die Funktionen, die mit ihnen rechnen, stehen jetzt
+  in `web/speicher.py`, an einem `Lauf`: eine Anfrage an ein Projekt baut
+  es einmal, bildet seine Beschreibung einmal und nimmt aus den Speichern,
+  was noch gilt. Vorher reichte der Dienst Projekt, Aufbau und
+  Beschreibung an fünf Funktionen weiter, und die Diagramme bildeten die
+  Beschreibung zweimal je Anfrage. Ob ein Aufbau sie ändert, zeigten alle
+  70 Beispiele: nie. Was nicht endlich ist, wird nur noch im Umschlag
+  `null`, nicht an fünf Stellen vorher. `dienst.py` hat 709 statt 829
+  Zeilen. Gegenprobe: 1350 Antworten an die Seite (Rechnen, Zeichnung,
+  Diagramme, je kalt und aus den Speichern) sind Zeichen für Zeichen
+  dieselben wie vorher.
 
 ---
 

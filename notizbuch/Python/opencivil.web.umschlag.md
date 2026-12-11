@@ -1,5 +1,5 @@
 ---
-erzeugt: 4e4ac96a90b0
+erzeugt: 85ce0623b3d1
 art: modul
 tags: [modul]
 ---
@@ -83,5 +83,4 @@ eine Anfrage soll nie ohne lesbare Antwort bleiben.
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.starter]]
 - [[opencivil.web.dienst]]
-- [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.server]]

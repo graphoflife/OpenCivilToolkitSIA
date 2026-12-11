@@ -219,7 +219,7 @@ class Projekt(Baukasten, Beschreibung):
         die Stellen eines Systems nehmen, dessen Staebe sie selbst als
         Querschnitt haben. Die eine Stelle fuer diese Regel: fuer
         :meth:`nur` und fuer den Zwischenspeicher
-        (:func:`~opencivil.web.dienst._abdruck`).
+        (:meth:`~opencivil.web.speicher.Lauf.abdruck`).
         """
         alle = {e.kennung: e for e in self.bauteile()}
         gefunden, offen = {kennung}, list(self.bauteil(kennung).bezuege())
