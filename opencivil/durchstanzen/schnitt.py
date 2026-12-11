@@ -43,9 +43,13 @@ ganz auf einer Seite jeder Grenze und zählt ganz oder gar nicht, je nach
 seiner Mitte. Die Länge u ist damit genau, auch wo Rand, Ecke und Aussparung
 zusammentreffen, und kein Fall braucht eine eigene Formel. Bis 2026-12-11
 zählte am Plattenrand und hinter einer Aussparung ein Teilstück von 1 mm
-ganz oder gar nicht, je Grenze bis 0.5 mm zu viel oder zu wenig. Nur wessen
-d gilt (``stelle`` in :func:`auswerten`), entscheidet weiter die Mitte
-eines Teilstücks: an der Grenze zweier Dicken auf 0.5 mm genau.
+ganz oder gar nicht, je Grenze bis 0.5 mm zu viel oder zu wenig.
+
+Ist gesagt, wessen d an einem Punkt gilt (``stelle`` in :func:`auswerten`),
+teilt der Schnitt auch an der Grenze zweier Dicken: gesucht durch Halbieren
+(:func:`_wechsel`), weil nur ``stelle`` weiss, wo sie liegt -- ein Bereich,
+der auf der Gegenseite dicker ist, gilt erst d/2 innerhalb seines Rands. Bis 2026-12-11
+entschied dort die Mitte eines Teilstücks, auf 0.5 mm genau.
 
 EINHEITEN:
 m und rad.
@@ -65,6 +69,9 @@ from opencivil.querschnitt.geometrie import TOLERANZ
 
 #: Wie lang ein Teilstück des Schnitts höchstens ist, in m.
 TEILSTUECK = 1e-3
+
+#: Wie genau :func:`_wechsel` die Grenze zweier Dicken auf dem Schnitt sucht, in m.
+WECHSEL_GENAU = 1e-12
 
 #: In wie viele Schritte ein Viertelkreis zerfällt, wo eine Fläche gerechnet wird.
 FEIN = 64
@@ -601,6 +608,8 @@ def auswerten(kandidat: Kandidat, *, d_v: float, achse: Punkt,
         zaehlt_lauf: Optional[bool] = None
         gezaehlt = 0.0
         grenzen = _grenzen(stueck, kandidat.platte, schatten_, achse)
+        if stelle is not None:
+            grenzen += _wechsel(stueck, stelle)
         for p, q, neben_ecke, l in stueck.teile(grenzen):
             m = (0.5 * (p[0] + q[0]), 0.5 * (p[1] + q[1]))
             drin = all(h.enthaelt(m) for h in kandidat.platte)
@@ -664,6 +673,31 @@ def _grenzen(stueck: Stueck, platte: Sequence[Halbebene], schatten_: Sequence[Sc
                 if r[0] * (p[0] - achse[0]) + r[1] * (p[1] - achse[1]) > 0.0:
                     grenzen.append(s)
     return grenzen
+
+
+def _wechsel(stueck: Stueck, stelle: Callable[[Punkt], Any]) -> List[float]:
+    """
+    Wo sich auf dem Stück ändert, wessen d gilt -- von seinem Anfang her.
+    Gefragt wird ``stelle`` am Ende jedes Teilstücks; wo die Antwort eine
+    andere ist als am Ende des vorigen, wird dazwischen halbiert, bis auf
+    :data:`WECHSEL_GENAU`. Ein Bereich, der den Schnitt auf weniger als einem
+    Teilstück streift, bleibt so ungesehen.
+    """
+    wechsel: List[float] = []
+    vorher = stelle(stueck.bei(0.0))
+    for s0, s1 in _paare(stueck.laenge, ()):
+        jetzt = stelle(stueck.bei(s1))
+        if jetzt is not vorher:
+            unten, oben = s0, s1
+            while oben - unten > WECHSEL_GENAU:
+                mitte = 0.5 * (unten + oben)
+                if stelle(stueck.bei(mitte)) is vorher:
+                    unten = mitte
+                else:
+                    oben = mitte
+            wechsel.append(oben)
+        vorher = jetzt
+    return wechsel
 
 
 def _vereinfacht(punkte: Sequence[Punkt], toleranz: float = 2e-4) -> List[Punkt]:

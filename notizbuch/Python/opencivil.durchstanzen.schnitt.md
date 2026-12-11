@@ -1,5 +1,5 @@
 ---
-erzeugt: b8e5095f6cc4
+erzeugt: e18302996790
 art: modul
 tags: [modul]
 ---
@@ -57,9 +57,13 @@ ganz auf einer Seite jeder Grenze und zählt ganz oder gar nicht, je nach
 seiner Mitte. Die Länge u ist damit genau, auch wo Rand, Ecke und Aussparung
 zusammentreffen, und kein Fall braucht eine eigene Formel. Bis 2026-12-11
 zählte am Plattenrand und hinter einer Aussparung ein Teilstück von 1 mm
-ganz oder gar nicht, je Grenze bis 0.5 mm zu viel oder zu wenig. Nur wessen
-d gilt (`stelle` in [[opencivil.durchstanzen.schnitt#auswerten|auswerten]]), entscheidet weiter die Mitte
-eines Teilstücks: an der Grenze zweier Dicken auf 0.5 mm genau.
+ganz oder gar nicht, je Grenze bis 0.5 mm zu viel oder zu wenig.
+
+Ist gesagt, wessen d an einem Punkt gilt (`stelle` in [[opencivil.durchstanzen.schnitt#auswerten|auswerten]]),
+teilt der Schnitt auch an der Grenze zweier Dicken: gesucht durch Halbieren
+([[opencivil.durchstanzen.schnitt#_wechsel|_wechsel]]), weil nur `stelle` weiss, wo sie liegt – ein Bereich,
+der auf der Gegenseite dicker ist, gilt erst d/2 innerhalb seines Rands. Bis 2026-12-11
+entschied dort die Mitte eines Teilstücks, auf 0.5 mm genau.
 
 
 ## EINHEITEN
@@ -500,6 +504,18 @@ der Achse, die einen Schatten begrenzen – von seinem Anfang her. Dort
 geteilt, liegt jedes Teilstück ganz in der Platte oder ganz ausserhalb,
 ganz im Schatten oder ganz daneben.
 
+### _wechsel
+
+```python
+def _wechsel(stueck: Stueck, stelle: Callable[[Punkt], Any]) -> List[float]
+```
+
+Wo sich auf dem Stück ändert, wessen d gilt – von seinem Anfang her.
+Gefragt wird `stelle` am Ende jedes Teilstücks; wo die Antwort eine
+andere ist als am Ende des vorigen, wird dazwischen halbiert, bis auf
+[[opencivil.durchstanzen.schnitt#Konstanten|WECHSEL_GENAU]]. Ein Bereich, der den Schnitt auf weniger als einem
+Teilstück streift, bleibt so ungesehen.
+
 ### _vereinfacht
 
 ```python
@@ -556,6 +572,7 @@ er nach dem, der zum Rand läuft. `stelle` wie in [[opencivil.durchstanzen.schni
 ## Konstanten
 
 - `TEILSTUECK = 0.001` – Wie lang ein Teilstück des Schnitts höchstens ist, in m.
+- `WECHSEL_GENAU = 1e-12` – Wie genau [[opencivil.durchstanzen.schnitt#_wechsel|_wechsel]] die Grenze zweier Dicken auf dem Schnitt sucht, in m.
 - `FEIN = 64` – In wie viele Schritte ein Viertelkreis zerfällt, wo eine Fläche gerechnet wird.
 - `ECKENBEREICH = 1.5` – Wie weit von einer Ecke eine gerade Strecke des Schnitts zählt, in d_v (SIA 262:2025, 4.3.6.2.3, Figur 23a bis c).
 - `AUSSPARUNGSABSTAND = 5.0` – Wie nahe eine Aussparung dem Schnitt sein muss, damit sie ihn mindert, in d_v (SIA 262:2025, 4.3.6.2.3, Figur 23d).

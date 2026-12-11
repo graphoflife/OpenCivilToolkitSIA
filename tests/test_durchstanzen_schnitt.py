@@ -102,6 +102,24 @@ class TestJeStelle(unittest.TestCase):
                                0.4 + math.pi * D_V / 2, places=3)
         self.assertEqual(schnitt(stuetze).massgebend.je_stelle, ())
 
+    def test_an_der_grenze_genau(self):
+        """
+        Wo die Grenze zweier Dicken den Schnitt kreuzt, teilt er genau dort:
+        über die Seiten oben und unten (x = 0.1234567) und über die Bögen
+        rechts (x = 0.3, also cos θ = 0.8). Bis 2026-12-11 entschied die Mitte
+        eines Teilstücks von 1 mm.
+        """
+        stuetze, R = rechteck(0.4, 0.4), D_V / 2
+        for grenze, rechts in ((0.1234567, 0.4 + math.pi * R + 2 * (0.2 - 0.1234567)),
+                               (0.3, 0.4 + 2 * R * math.acos(0.8))):
+            with self.subTest(grenze=grenze):
+                n = nachweisschnitt(kandidaten_stuetze(stuetze, R, 1.5 * D_V, ()), d_v=D_V,
+                                    achse=stuetze.achse,
+                                    stelle=lambda p: "rechts" if p[0] > grenze else "links")
+                je = n.massgebend.je_stelle
+                self.assertAlmostEqual(sum(l for wo, l in je if wo == "rechts"), rechts, places=9)
+                self.assertAlmostEqual(sum(l for _, l in je), n.u, places=9)
+
 
 class TestAussparung(unittest.TestCase):
     AUSSPARUNG = [(0.5, -0.2), (0.9, -0.2), (0.9, 0.2), (0.5, 0.2)]

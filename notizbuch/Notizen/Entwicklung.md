@@ -7,6 +7,35 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-11 · Durchstanzen: die Grenze zweier Dicken genau
+
+Vom Benutzer gewählt am 2026-12-11, nach Fassung 1.1 – der Punkt, der beim
+Eintrag darunter offen blieb.
+
+- **Vorher** entschied beim Schnitt um die Stütze die Mitte eines
+  Teilstücks von 1 mm, wessen d gilt, wo die Platte Bereiche verschiedener
+  Dicke hat: an jeder Grenze zweier Dicken bis 0.5 mm zu viel für die eine
+  und zu wenig für die andere. Die Länge u stimmte schon.
+- **Jetzt** teilt der Schnitt auch dort, wo sich das d ändert (`_wechsel`
+  in `durchstanzen/schnitt.py`). Wo das ist, weiss nur `Dicken.an`: ein
+  Bereich, der auf der Gegenseite dicker ist, gilt erst d/2 innerhalb
+  seines Rands. Darum wird die Grenze gesucht, nicht gerechnet: wo die
+  Enden zweier Teilstücke verschiedene Antworten bekommen, durch Halbieren
+  auf 10⁻¹² m. Ein Bereich, der den Schnitt auf weniger als 1 mm streift,
+  bleibt ungesehen.
+- **Beispiel:** Stütze 400 × 400 mm, d_v = 250 mm, ein Stützenkopf, der
+  rechts 73.4 mm über die Stütze reicht. Mit dem d der Platte zählten
+  635.2 mm des Schnitts, jetzt 635.8 mm, wie von Hand: die Seite und zwei
+  Bogenstücke, 400 + 250 · arccos(73.4/125). Zwei Tests rechnen es nach:
+  eine Grenze quer über Seiten und Bögen auf 10⁻⁹ m, ein Bereich zur
+  Stütze hin und einer auf der Gegenseite auf 1 µm – so weit zählt ein
+  Punkt auf dem Rand eines Bereichs als darin.
+- **Der Bericht des Prüfprojekts** bleibt gleich. Der Schnitt durch
+  verschiedene Dicken (`weg.py`) sucht seine Grenzen weiter auf 0.1 mm
+  genau (`GENAUIGKEIT`).
+
+---
+
 ## 2026-12-11 · Durchstanzen: der Schnitt genau am Rand und hinter Aussparungen
 
 So entschieden vom Benutzer am 2026-12-11, auf die Frage, die bei 3.14

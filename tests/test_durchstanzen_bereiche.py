@@ -17,6 +17,7 @@ import math
 import unittest
 
 from opencivil.durchstanzen.bereiche import Dicken, Plattenbereich, Seite
+from opencivil.durchstanzen.schnitt import Stuetzenflaeche, kandidaten_stuetze, nachweisschnitt
 from opencivil.projekt import Projekt
 from opencivil.web import dienst
 from opencivil.web.durchstanzdaten import situation
@@ -181,6 +182,28 @@ class TestVerschachtelt(unittest.TestCase):
         anteile = dicken.anteile([(b2, 0.3), (None, 0.5), (b2, 0.1), (b1, 1e-9)])
         self.assertEqual([(a.wo and a.wo.name, round(a.d, 3), round(a.u_red, 3))
                           for a in anteile], [(None, 0.194, 0.5), ("B2", 0.234, 0.4)])
+
+    def test_der_schnitt_teilt_an_der_grenze(self):
+        """
+        Der Schnitt d_v/2 = 125 mm um die Stütze 400 × 400 mm, ein Bereich mit
+        320 mm reicht rechts bis x: zur Stütze hin gilt er bis zu seinem Rand,
+        auf der Gegenseite bis d_B/2 = 137 mm davor. Rechts davon gilt das d
+        der Platte: die Seite und zwei Bogenstücke -- auf 1 µm genau, so weit
+        zählt ein Punkt auf dem Rand als darin. Bis 2026-12-11 auf 0.5 mm.
+        """
+        stuetze = Stuetzenflaeche(((-0.2, -0.2), (0.2, -0.2), (0.2, 0.2), (-0.2, 0.2)))
+        d_v = 0.25
+        for x, seite, grenze in ((0.2734, Seite.STUETZE, 0.2734),
+                                 (0.4, Seite.GEGENSEITE, 0.4 - 0.137)):
+            with self.subTest(seite=seite):
+                bereich = Plattenbereich("B1", ((-0.8, -0.8), (x, -0.8), (x, 0.8), (-0.8, 0.8)),
+                                         0.32, seite)
+                n = nachweisschnitt(kandidaten_stuetze(stuetze, d_v / 2, 1.5 * d_v, ()),
+                                    d_v=d_v, achse=stuetze.achse,
+                                    stelle=Dicken(0.24, 0.194, (bereich,)).an)
+                platte = sum(l for wo, l in n.massgebend.je_stelle if wo is None)
+                self.assertAlmostEqual(
+                    platte, 0.4 + d_v * math.acos((grenze - 0.2) / (d_v / 2)), places=5)
 
 
 class TestWasNichtGeht(unittest.TestCase):
