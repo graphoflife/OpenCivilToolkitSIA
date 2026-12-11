@@ -60,13 +60,12 @@ export function vorgabeBeton(a) {
 /**
  * Ein Zahlenfeld mit Beschriftung und der Einheit des Kerns. `klasse` ist
  * der Name der Einträge im Katalog (`deckenplatte`), `wert(feld)` das
- * Gemeinsame der gewählten, `setzen(feld)` schreibt. `neben` hält die
- * Zahlen der Felder, gegen die dieses prüft (`grenzeVerletzt` in dom.js).
+ * Gemeinsame der gewählten, `setzen(feld)` schreibt.
  */
-function feldzeile(klasse, feld, beschriftung, wert, setzen, { schritt = 1, titel, neben } = {}) {
+function feldzeile(klasse, feld, beschriftung, wert, setzen, { schritt = 1, titel } = {}) {
   const angabe = feldangabe(klasse, feld);
   return cadZeile(beschriftung, zahlfeldMitVar({
-    wert: wert(feld), schritt, angabe, titel, neben, beiAenderung: setzen(feld),
+    wert: wert(feld), schritt, angabe, titel, beiAenderung: setzen(feld),
   }), angabe.einheit || '');
 }
 
@@ -109,7 +108,6 @@ const FELDER = {
         : 'E_cm, ν_c und das Gewicht der Platte kommen von ihm',
     }));
     if (!streifen) return [stoff, beton];
-    const neben = { richtung_1: wert('richtung_1'), richtung_2: wert('richtung_2') };
     return [
       stoff,
       beton,
@@ -127,10 +125,10 @@ const FELDER = {
       })),
       ...(vonHand === true ? [
         feldzeile('deckenplatte', 'richtung_1', 'Richtung 1', wert, setzen, {
-          schritt: 15, neben, titel: 'In diese Richtung tragen die Streifen der Richtung 1 – in Grad gegen x',
+          schritt: 15, titel: 'In diese Richtung tragen die Streifen der Richtung 1 – in Grad gegen x',
         }),
         feldzeile('deckenplatte', 'richtung_2', 'Richtung 2', wert, setzen, {
-          schritt: 15, neben,
+          schritt: 15,
           titel: 'Die zweite Richtung der Streifen – in Grad gegen x, mindestens 5° neben der ersten',
         }),
       ] : []),

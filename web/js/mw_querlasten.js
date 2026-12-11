@@ -72,7 +72,7 @@ function beschriftung({ heisst, zeichen }) {
 function zahl(q, aendern, feldname, schritt, titel) {
   const angabe = feldangabe('wandquerlast', feldname);
   return feld(beschriftung(angabe), zahlfeld({
-    wert: q[feldname], schritt, angabe, neben: q, titel,
+    wert: q[feldname], schritt, angabe, titel,
     beiAenderung: (v) => aendern((x) => { x[feldname] = v; }),
   }), angabe.einheit, `${angabe.heisst} – ${titel}`);
 }

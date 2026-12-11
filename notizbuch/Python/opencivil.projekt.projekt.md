@@ -1,5 +1,5 @@
 ---
-erzeugt: 9125b90c3bad
+erzeugt: 41dafe3c3c22
 art: modul
 tags: [modul]
 ---
@@ -296,7 +296,7 @@ korrigieren lassen.
 #### Projekt.regeln
 
 ```python
-def regeln(self, wo: str) -> None
+def regeln(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Die Namen der Materialien, vor dem Rechnen – je Material einer. Die

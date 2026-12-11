@@ -1,5 +1,5 @@
 ---
-erzeugt: e5bb6b420c97
+erzeugt: 57db81b91863
 art: modul
 tags: [modul]
 ---
@@ -107,6 +107,25 @@ Eingabe, deren Zahlenwert aus der Sortenvorlage kommt.
 @property
 def ist_berechnet(self) -> bool
 ```
+
+#### KennwertVorlage.bereich
+
+```python
+@property
+def bereich(self) -> Bereich
+```
+
+Wo eine Zahl fuer ihn liegen muss: ueber null. Festigkeiten, Moduln,
+Dehnungen, Teilsicherheitsbeiwerte sind ihrer Natur nach positiv;
+eine Null oder ein negativer Wert liefert keine falsche Zahl, sondern
+gar keine – gamma_c = 0 endete in einem ZeroDivisionError, ein
+negatives f_ck in einer komplexen Wurzel. Beides kam als
+Absturzmeldung beim Benutzer an.
+
+Gefragt vor dem Rechnen und am Feld
+([[opencivil.projekt.eintraege#MaterialEintrag.regeln|regeln]]); bis zu
+ihm gehen die Pfeile (`materialarten` im Katalog). Bis 2026-12-11
+hiess er `kennwertbereich` und stand beim Bauen.
 
 #### KennwertVorlage.ist_festwert
 
@@ -278,6 +297,7 @@ jede Art diesen Rahmen selbst.
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.bereich]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]

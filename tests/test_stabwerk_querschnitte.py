@@ -125,13 +125,11 @@ class TestPruefen(unittest.TestCase):
         self.assertEqual(RECHTECK.pruefen({"b": 0.0, "h": 600.0}), satz)
         with self.assertRaisesRegex(ValueError, f"^{satz}$"):
             vorlagen.vorlage("rechteck").bauen({"b": 0.0})
-        angabe = {"einheit": "mm", "ueber": 0.0, "heisst": "Breite b",
-                  "verlangt": "muss grösser als null sein"}
+        angabe = {"einheit": "mm", "ueber": 0.0, "heisst": "Breite b"}
         self.assertEqual(RECHTECK.masse[0].als_dict()["angabe"], angabe)
         self.assertEqual(vorlagen.vorlage("rechteck").masse[0].als_dict()["angabe"], angabe)
         self.assertEqual(RAEUMLICH[0].bereich.angabe(),
-                         {"einheit": "mm²", "ueber": 0.0, "heisst": "Querschnittsfläche A",
-                          "verlangt": "muss grösser als null sein"})
+                         {"einheit": "mm²", "ueber": 0.0, "heisst": "Querschnittsfläche A"})
         from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
         from opencivil.stabwerk.rechnung import Balkensystem3d
         from opencivil.web import balkendaten

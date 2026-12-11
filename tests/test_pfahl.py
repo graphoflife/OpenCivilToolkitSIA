@@ -417,6 +417,19 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
     def setUpClass(cls):
         cls.antwort = dienst.bearbeite("rechnen", {"projekt": Projekt.beispiel().als_dict()})
 
+    def test_eta_ueber_dem_grenzwert_weist_das_feld_ab(self):
+        """
+        Mit dem Satz der Regel, die auch vor dem Rechnen gilt -- bis
+        2026-12-11 hatte die Maske einen eigenen.
+        """
+        _, t = projekt(umrechnung="hand")
+        alt = t.als_dict()
+        antwort = dienst.bearbeite("eintrag_pruefen",
+                                   {"liste": "pfaehle", "alt": alt, "neu": {**alt, "eta_a": 0.8}})
+        grund = antwort.daten["grund"]
+        self.assertEqual(grund, "η_a = 0.8 liegt über 0.7, dem Grenzwert für «Berechnung» "
+                                "(SIA 267:2013, 9.5.2.2.5, (48))")
+
     def test_katalog(self):
         k = katalog()
         self.assertEqual(k["neu"]["pfaehle"]["schichten"][0]["name"], "Schicht 1")
@@ -424,7 +437,8 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         self.assertEqual(k["felder"]["pfahlschicht"]["q_s"]["einheit"], "kPa")
         self.assertEqual(k["felder"]["pfahlkombination"]["N_Ed"]["einheit"], "kN")
         # Der Grenzwert von η_a je Grundlage: aus der Grundlage fest, von Hand
-        # die Grenze des Feldes, mit dem Satz, der eine grössere Zahl abweist.
+        # die Grenze des Feldes -- bis dahin gehen seine Pfeile. Eine grössere
+        # Zahl weist der Kern ab (test_eta_ueber_dem_grenzwert_weist_das_feld_ab).
         aussen = next(g for g in k["vorgaben"]["pfahl"] if g["titel"] == "Äusserer Widerstand")
         self.assertEqual(aussen["nach"], ["grundlage", "umrechnung"])
         eta = {schluessel: felder[0] for schluessel, felder in aussen["felder"].items()}
@@ -433,8 +447,6 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
                          [("berechnung", 0.7, False), ("erfahrung", 0.9, False),
                           ("dynamisch", 0.9, True), ("statisch", 1.0, True)])
         self.assertEqual(eta["berechnung|hand"]["hinweis"], "höchstens 0.7 für «Berechnung»")
-        self.assertEqual(eta["berechnung|hand"]["bis_satz"],
-                         "η_a ist für «Berechnung» höchstens 0.7 (SIA 267:2013, 9.5.2.2.5, (48))")
         self.assertNotIn("fest", eta["berechnung|hand"])
         self.assertEqual((eta["statisch|grundlage"]["fest"], eta["statisch|grundlage"]["bis"],
                           eta["statisch|grundlage"]["hinweis"]),

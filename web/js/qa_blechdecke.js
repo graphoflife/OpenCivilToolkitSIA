@@ -19,11 +19,11 @@
  * d_p und b_0 schickt der Kern mit der Antwort zur Zeichnung
  * (`blechdecken`); mitgeschoben wird es wie jedes Element mit einem Umriss
  * vom Kern (qa_umriss.js). Name, Zeichen, Grenze und Einheit jedes Masses
- * kommen aus dem Kern, auch dass eines ein anderes begrenzt: die Rippe
- * niedriger als die Decke, unten schmaler als ihr Abstand.
+ * kommen aus dem Kern; ob eines ein anderes verletzt -- die Rippe höher als
+ * die Decke, unten breiter als ihr Abstand --, sagt er, wenn das Feld fragt.
  */
 
-import { VAR, materialliste } from './bausteine.js';
+import { materialliste } from './bausteine.js';
 import { pfad, zahlText } from './cad_ansicht.js';
 import { zahlfeldMitVar } from './cad_app.js';
 import { cadZeile } from './cad_palette.js';
@@ -62,16 +62,14 @@ function blechlinie(a, e, klassen) {
 }
 
 /**
- * Das Feld eines Masses unter seinem Zeichen, in der Seitenleiste.
- * `neben` sind die Masse der Decke: ein Mass, das
- * ein anderes begrenzt, weist schon das Feld ab -- bei mehreren gewählten
- * nur gegen ein Mass, das alle gemeinsam haben.
+ * Das Feld eines Masses unter seinem Zeichen, in der Seitenleiste. Ein
+ * Mass, das ein anderes begrenzt, weist schon das Feld ab: es fragt den
+ * Kern, bei mehreren gewählten für jede.
  */
-function massfeld(feld, schritt, wert, setzen, neben) {
+function massfeld(feld, schritt, wert, setzen) {
   const angabe = feldangabe('blechdecke', feld);
   return cadZeile(angabe.zeichen, zahlfeldMitVar({
     wert, titel: angabe.heisst, schritt, angabe, beiAenderung: setzen,
-    neben: Object.fromEntries(Object.entries(neben).filter(([, w]) => w !== VAR)),
   }), angabe.einheit || '');
 }
 
@@ -88,11 +86,10 @@ function stoffzeile(feld, beschriftung, gewaehlt, setzen) {
  * einzelnen weiss: mit ihm steht ihre Rippe mit den Massen darüber.
  */
 export function deckenFelder(wert, setzen, info = null) {
-  const neben = Object.fromEntries(MASSE.map(([feld]) => [feld, wert(feld)]));
   return [
     info?.rippe ? el('div.cad-rippenbild', {}, [skizze(info.rippe, 200, 120)]) : null,
     ...STOFFE.map(([feld, beschriftung]) => stoffzeile(feld, beschriftung, wert(feld), setzen(feld))),
-    ...MASSE.map(([feld, schritt]) => massfeld(feld, schritt, wert(feld), setzen(feld), neben)),
+    ...MASSE.map(([feld, schritt]) => massfeld(feld, schritt, wert(feld), setzen(feld))),
   ];
 }
 

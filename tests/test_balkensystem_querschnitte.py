@@ -238,14 +238,26 @@ class TestUmrisse(unittest.TestCase):
         s.querschnitt_aus("Streifen", "platte", p.platte("Decke", h=250))
         s.querschnitt_aus("Unterzug", "analyse", p.analyse("Unterzug"))
         s.querschnitt_mit_kennwerten("Von Hand", A=1000.0, I=10.0)
-        s.querschnitt("Unmöglich", "rechteck", h=0.0)
+        s.querschnitt_mit_kennwerten("Halb", A=1000.0)
         umrisse = dienst.bearbeite("rechnen", {"projekt": p.als_dict()}).daten["zeichendaten"]["r1"]["umrisse"]
         # Das Rechteck 300 × 600 mit seinen Massen, der Streifen 1000 × 250 der Platte.
         self.assertEqual(umrisse["Q1"], [[[0.0, 0.0], [300.0, 0.0], [300.0, 600.0], [0.0, 600.0]]])
         self.assertEqual(umrisse["Q2"], [[[0.0, 0.0], [1000.0, 0.0], [1000.0, 250.0], [0.0, 250.0]]])
         self.assertEqual([len(polygon) for polygon in umrisse["Q3"]], [4])
-        # Kennwerte von Hand haben keine Form, ein unmöglicher Querschnitt auch nicht.
+        # Kennwerte von Hand haben keine Form, einer, dem noch einer fehlt, auch nicht.
         self.assertEqual((umrisse["Q4"], umrisse["Q5"]), ([], []))
+
+    def test_eine_zahl_die_nicht_geht_haelt_das_system_an(self):
+        """
+        Falsch wie jede andere Zahl: das System rechnet nicht und sagt,
+        welcher Querschnitt -- am Feld nimmt die Seite sie gar nicht erst.
+        Bis 2026-12-11 rechnete es ohne ihn weiter. Was nur fehlt, hält es
+        nicht an (oben, «Halb»).
+        """
+        p = traeger()
+        p.balkensysteme[0].querschnitt("Unmöglich", "rechteck", h=0.0)
+        self.assertIn("Querschnitt 'Unmöglich': Höhe h muss grösser als null sein, "
+                      "angegeben ist 0 mm.", meldung(p))
 
 
 class TestJeArtEigeneFelder(unittest.TestCase):

@@ -778,6 +778,50 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   Zeilen. Gegenprobe: 1350 Antworten an die Seite (Rechnen, Zeichnung,
   Diagramme, je kalt und aus den Speichern) sind Zeichen für Zeichen
   dieselben wie vorher.
+- **5.1 Jedes Zahlenfeld fragt den Kern** (2026-12-11).
+  - Vorher: Ein Zahlenfeld prüfte seine Grenzen selbst, mit einem Satz aus
+    dem Katalog, auch gegen ein anderes Feld (α_min gegen α_max, h_p gegen
+    h, die zwei Richtungen einer Deckenplatte). Den Kern fragten nur wenige
+    Felder, etwa die Dicke beim Durchstanzen; der Name eines Falls hatte
+    eine eigene Anfrage.
+  - Jetzt fragt jedes Feld, bevor es etwas am Projekt ändert
+    (`eintrag_pruefen`): die Seite schickt den Eintrag, wie er ist und wie
+    er würde, und der Kern antwortet mit den Regeln, die auch vor dem
+    Rechnen gelten. Er zählt nur, was falsch ist, nicht, was fehlt, und nur,
+    was neu dazukäme: in einem Eintrag, der schon falsch ist, nimmt ein Feld
+    eine Zahl, die nichts verschlimmert – sonst käme man aus einem
+    Widerspruch nicht Schritt für Schritt heraus.
+  - Beispiel: Wer bei der Platte h = −5 tippt, liest «Dicke h muss grösser
+    als null sein, angegeben ist -5 mm – nicht übernommen.», und das Feld
+    zeigt wieder 300. Wer α_max unter α_min setzt, liest «α_min darf nicht
+    grösser sein als α_max, angegeben sind 30° und 25°» – den Satz, den
+    auch das Rechnen sagt. Vorher sagte das Feld α_max einen eigenen,
+    «α_max darf nicht kleiner sein als α_min».
+  - Beim Prüfen gefunden: eine Kommazahl in einem Feld für ganze Zahlen
+    nannte die Kennung, «'alpha_min' muss eine ganze Zahl sein». Jetzt
+    «α_min muss eine ganze Zahl sein, angegeben ist 37.5°», derselbe Satz
+    wie bei den Vorlagen der Querschnitte (`Bereich.grund_ganz`).
+  - Der Kern sammelt jetzt alle Widersprüche eines Eintrags
+    (`widersprueche`); vor dem Rechnen hält weiter der erste an. Die Grenzen
+    der Kennwerte eines Materials und die Masse eines Stabquerschnitts
+    stehen nun bei den Regeln des Eintrags; vorher sah sie erst das Bauen.
+    Ein Stabquerschnitt mit einer unmöglichen Zahl hält darum sein
+    Balkensystem an wie jede falsche Zahl; einer, dem ein Kennwert nur
+    fehlt, rechnet nicht und sagt es grau, das System rechnet weiter.
+  - Weg fallen: die Grenzprüfung der Seite (`grenzeVerletzt`), die Sätze
+    gegen ein anderes Feld im Katalog (`bis_feld`, `ab_felder`, `quer_zu`,
+    `verlangt`), die Anfrage `fallname`, `nameFrei` und der Test der
+    Grenzen in JavaScript.
+  - Wie: Die Seite merkt eine Tat zuerst vor (`vormerken`): sie führt sie
+    aus, ohne das Projekt zu ändern, schickt die Änderungen an den Kern und
+    führt sie erst aus, wenn er nichts einwendet. In einem Zeichenfenster
+    läuft die Tat damit zweimal; Rückgängig braucht trotzdem genau einen
+    Schritt.
+  - Im Browser geprüft: Zahlen, Namen der Fälle, Kennwerte eines eigenen
+    Materials, α_min gegen α_max, Rückgängig im Balkensystem. Die Antwort
+    kommt nach 5–50 ms, hinter einer laufenden Rechnung nach 77 ms. Die
+    Masse der Blechdecke nimmt der Entwurf der Vorlage an; unter der Skizze
+    steht, warum er so nicht geht.
 
 ---
 

@@ -27,7 +27,7 @@ Richtungen, Stütze 300 × 300 mm, Spannweiten 7 m -- nicht vom Benutzer.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List, Sequence
+from typing import Iterator, List, Sequence
 
 from opencivil.core.einheiten import KN, KN_PRO_M2, KNM_PRO_M, M, MM
 from opencivil.durchstanzen.bereiche import Seite, d_bei
@@ -75,7 +75,7 @@ class PlattenbereichEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
-    h: float = bereich(360.0, heisst="Dicke h", einheit=MM, ueber=0.0, fragt=True)
+    h: float = bereich(360.0, heisst="Dicke h", einheit=MM, ueber=0.0)
     seite: Seite = Seite.STUETZE
 
 
@@ -99,7 +99,7 @@ class DurchstanzEintrag(BauteilEintrag):
     stahl: str = materialfeld("betonstahl")
     """Kennung des Betonstahls der Biegebewehrung."""
 
-    h: float = bereich(280.0, heisst="Plattendicke h", einheit=MM, ueber=0.0, fragt=True)
+    h: float = bereich(280.0, heisst="Plattendicke h", einheit=MM, ueber=0.0)
     c: float = bereich(UEBERDECKUNG, heisst="Überdeckung c_nom", einheit=MM, ab=0.0)
     """Die Überdeckung auf der Zugseite: oben bei der Decke, unten bei der Bodenplatte."""
 
@@ -170,7 +170,7 @@ class DurchstanzEintrag(BauteilEintrag):
         """Eine frische Stelle, wie die Oberflaeche sie anlegt -- die Materialien setzt sie."""
         return cls(kennung=kennung, name=name)
 
-    def regeln(self, wo: str) -> None:
+    def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
         Die Platte und jeder Bereich sind dicker, als Überdeckung und Stäbe
         im Mittel brauchen: sonst läge d dort nicht über null, und heraus käme
@@ -189,7 +189,7 @@ class DurchstanzEintrag(BauteilEintrag):
                             *((f"Bereich {b.kennung}", b.h, "Er") for b in self.plattenbereiche)):
             d_h = d_bei(h, self.h, d)
             if d_h <= 0.0:
-                raise ProjektFehler(
+                yield ProjektFehler(
                     f"{name} ist mit h = {h:g} mm zu dünn – Überdeckung und Stäbe brauchen im "
                     f"Mittel {_mm(tiefe)} mm, d wäre {_mm(d_h)} mm. {er} muss dicker sein als "
                     f"{_mm(tiefe)} mm.", wo=wo, falsch=True)

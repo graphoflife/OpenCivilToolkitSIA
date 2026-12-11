@@ -229,7 +229,6 @@ function stabilitaetsZeile(analyse, index, spalten, schmal, art) {
     (a) => veraenderer(a.stabilitaetsfaelle[index]));
   return fallzeile({
     fall, aendern, was: 'Stabilitätsnachweis', nameTitel: 'Bezeichnung des Falls',
-    liste: { kennung: analyse.kennung, pfad: 'stabilitaetsfaelle', index },
     unten: art.dauer ? [dauerSchalter(fall, aendern)] : null,
     zahlen: stabspalten(analyse).map((s) => zahlfeld({
       wert: fall[s.feld], schritt: s.schritt, titel: vorgabetitel(s), leer: s.leer,

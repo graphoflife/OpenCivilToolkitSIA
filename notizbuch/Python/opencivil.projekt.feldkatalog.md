@@ -1,5 +1,5 @@
 ---
-erzeugt: 5f9ae9076604
+erzeugt: cafc0903dabe
 art: modul
 tags: [modul]
 ---
@@ -30,32 +30,12 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]
 Was die Oberflaeche je Feld eines Eintrags vom Kern wissen muss, fuer den
 Katalog: die Einheit, in der eine Zahl gemeint ist, wo sie liegen muss
 (`ueber`, `ab`, `bis`, `unter` wie [[opencivil.core.bereich#Bereich|Bereich]]) und ob sie
-ganz sein muss. Hat das Feld Grenzen, dazu, was es sagt, wenn eine Zahl
-sie verletzt (`heisst`, `verlangt`: «Dicke h» «muss grösser als null
-sein») – das Feld weist sie mit dem Satz ab, der sonst beim Rechnen
-kaeme. Was eine Wahl annehmen kann, steht nicht hier: das sagen die
-Wahllisten des Katalogs, mit Beschriftung.
-
-Begrenzt ein Feld ein anderes
-([[opencivil.core.bereich#Bereich|bis_feld]]), steht das an beiden,
-mit dem Namen des anderen Feldes und dem Satz, den das Feld sagt:
-`bis_feld` bei α_min, in `ab_felder` bei α_max – mit `faktor`, wo
-die Grenze ein Vielfaches des anderen ist
-([[opencivil.core.bereich#Bereich|bis_faktor]], beim anderen Feld
-sein Kehrwert), mit `offen`, wo sie ausgeschlossen ist
-([[opencivil.core.bereich#Bereich|bis_offen]]). Ein Feld kann
-mehrere begrenzen: der Rippenabstand beide Breiten der Rippe. Ebenso
-`quer_zu` an beiden Feldern, mit dem kleinsten Abstand als Linien in
-Grad ([[opencivil.core.bereich#Bereich|quer_zu]], `mindestens`).
-Die Zahl des anderen Feldes kennt erst die Maske.
-
-Nimmt ein Feld ein Material
-([[opencivil.projekt.materialfelder#materialfeld|materialfeld]]), steht dort,
-welche Arten: `stoffe` – und wirkt es nur manchmal, wann: `wirkt`.
-Hat es ein Zeichen fuer eine enge Maske
-([[opencivil.projekt.felder#bereich|bereich]]), steht es dort mit seinem
-Namen: `zeichen`, `heisst`. Fragt es den Kern, bevor es eine Zahl
-nimmt, steht dort `fragt`.
+ganz sein muss – bis dahin gehen die Pfeile eines Feldes. Ob es eine
+Zahl nimmt, fragt es den Kern (`eintrag_pruefen` im Dienst): auch was
+ein anderes Feld begrenzt, α_min nicht ueber α_max, sagt er dann. Bis
+2026-12-11 stand das hier, mit einem Satz fuer jede Seite, und die Maske
+pruefte selbst. Was eine Wahl annehmen kann, steht nicht hier: das sagen
+die Wahllisten des Katalogs, mit Beschriftung.
 
 Haelt ein Feld je Material eine Wahl
 ([[opencivil.projekt.felder#je_material|je_material]]), steht dort, was ein

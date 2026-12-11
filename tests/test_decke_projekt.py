@@ -4,6 +4,7 @@ ihre Lasten, Lastfälle und Kombinationen -- und was die Oberfläche beim
 Zeichnen vom Kern bekommt, auch die Bilder eines Falls.
 """
 
+import copy
 import math
 import unittest
 
@@ -12,8 +13,6 @@ from opencivil.decke.feld import BILDGROESSEN
 from opencivil.decke.modell import Flaechenlast, Linienlast, Punktlast
 from opencivil.projekt import BalkensystemEintrag, DeckeEintrag, Projekt, ProjektFehler, beispiele
 from opencivil.projekt.aufbau.decke import modell_von
-from opencivil.projekt.decke import DeckenplatteEintrag
-from opencivil.projekt.feldkatalog import feldangaben
 from opencivil.web import dienst
 from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung
@@ -241,16 +240,22 @@ class TestRichtungen(unittest.TestCase):
     def test_zwei_richtungen_zu_nahe(self):
         """
         Weniger als 5° auseinander -- auch über 180° hinweg -- weist schon das
-        Feld ab, an beiden Feldern; vor dem Rechnen hält es die Decke an, mit
-        denselben Worten. Bis 2026-11-26 hielt erst die Rechnung an.
+        Feld ab, an beiden Feldern, mit dem Satz des Kerns; vor dem Rechnen
+        hält es die Decke an, mit denselben Worten. Bis 2026-11-26 hielt erst
+        die Rechnung an.
         """
-        angaben = feldangaben(DeckenplatteEintrag)
         satz = "Richtung 2 muss um mindestens 5° von Richtung 1 abweichen – 0° und 180° sind dieselbe Linie"
-        self.assertEqual(angaben["richtung_2"]["quer_zu"], {"feld": "richtung_1", "mindestens": 5.0, "satz": satz})
-        self.assertEqual(angaben["richtung_1"]["quer_zu"]["feld"], "richtung_2")
-        self.assertTrue(angaben["richtung_1"]["quer_zu"]["satz"].startswith(
-            "Richtung 1 muss um mindestens 5° von Richtung 2 abweichen"))
         p = zwei_felder()
+        alt = p.decken[0].als_dict()
+        for feld, zahl, zahlen in (("richtung_2", 178.0, "178° und 0°"),
+                                   ("richtung_1", 88.0, "90° und 88°")):
+            with self.subTest(feld=feld):
+                neu = copy.deepcopy(alt)
+                neu["platten"][0].update(richtungen_von_hand=True, richtung_1=0.0, richtung_2=90.0)
+                neu["platten"][0][feld] = zahl
+                antwort = dienst.bearbeite("eintrag_pruefen",
+                                           {"liste": "decken", "alt": alt, "neu": neu})
+                self.assertEqual(antwort.daten["grund"], f"P1: {satz}; angegeben sind {zahlen}")
         platte = p.decken[0].platten[0]
         platte.richtungen_von_hand, platte.richtung_1, platte.richtung_2 = True, 0.0, 178.0
         self.assertIn(f"{satz}; angegeben sind 178° und 0°.", meldung(p))

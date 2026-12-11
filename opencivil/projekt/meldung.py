@@ -64,16 +64,22 @@ class ProjektFehler(Exception):
         return text.removesuffix(".")
 
 
-def anhalten(grund: str, wo: str) -> None:
+def falsch_wenn(grund: str, wo: str) -> Iterator[ProjektFehler]:
     """
-    Haelt mit ``grund`` an der Stelle ``wo`` an -- nichts, wenn ``grund``
-    leer ist: was ein :class:`~opencivil.core.bereich.Bereich` abweist, als
-    :class:`ProjektFehler`, falsch: eine Zahl ausserhalb ihres Bereichs oder
-    gegen das Feld, das sie begrenzt, α_min über α_max. Keine Vorgabe liegt
-    ausserhalb ihres Bereichs; abgewiesen wird also nur, was jemand eingab.
+    Was ein :class:`~opencivil.core.bereich.Bereich` abweist, an der Stelle
+    ``wo`` als :class:`ProjektFehler`, falsch -- keiner, wenn ``grund`` leer
+    ist: eine Zahl ausserhalb ihres Bereichs oder gegen das Feld, das sie
+    begrenzt, α_min über α_max. Keine Vorgabe liegt ausserhalb ihres
+    Bereichs; abgewiesen wird also nur, was jemand eingab.
     """
     if grund:
-        raise ProjektFehler(grund, wo=wo, falsch=True)
+        yield ProjektFehler(grund, wo=wo, falsch=True)
+
+
+def anhalten(grund: str, wo: str) -> None:
+    """Haelt mit dem Fehler an, den :func:`falsch_wenn` meldet -- nichts, wenn ``grund`` leer."""
+    for fehler in falsch_wenn(grund, wo):
+        raise fehler
 
 
 def unbekanntes_feld(wo: str, name: Any, felder: Iterable[str]) -> ProjektFehler:

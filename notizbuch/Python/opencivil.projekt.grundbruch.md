@@ -1,5 +1,5 @@
 ---
-erzeugt: 2969758146f0
+erzeugt: c470a8679734
 art: modul
 tags: [modul]
 ---
@@ -118,7 +118,7 @@ Die Namen der Kombinationen muessen sich unterscheiden.
 #### GrundbruchEintrag.regeln
 
 ```python
-def regeln(self, wo: str) -> None
+def regeln(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Haelt unmoegliche Zahlen und Namen auf, bevor daraus ein Widerstand

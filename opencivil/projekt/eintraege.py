@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import functools
 from dataclasses import KW_ONLY, MISSING, asdict, dataclass, field, fields
-from typing import Any, ClassVar, Dict, Iterable, List, Mapping, Optional, Tuple
+from typing import Any, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optional, Tuple
 
 from opencivil.core.einheiten import (
     GRAD, KN, KN_PRO_M, KNM, M, MM, PROMILLE, PROZENT,
@@ -34,7 +34,7 @@ from opencivil.projekt.felder import (
     als_groesse, bereich, einer_von, je_material, teil, vorgabe_je_material, wahl_aus_text,
 )
 from opencivil.projekt.lesen import lesen
-from opencivil.projekt.meldung import ProjektFehler, ort, unbekanntes_feld
+from opencivil.projekt.meldung import ProjektFehler, falsch_wenn, ort, unbekanntes_feld
 from opencivil.projekt.materialfelder import ersten_setzen, wirkende
 from opencivil.querschnitt.gesetzwahl import (
     Holzrechnung, Holzrechnungen, Rechenart, Rechenarten, Rechenwahl, Werkstoffsatz, Wertesaetze,
@@ -127,8 +127,15 @@ class Beschreibung:
             raise unbekanntes_feld(type(self).__name__, name, _feldnamen(type(self)))
         super().__setattr__(name, wahl_aus_text(type(self), name, wert))
 
-    def regeln(self, wo: str) -> None:
-        """Die Regeln ueber mehrere Felder -- ohne eigene keine. ``wo`` nennt den Eintrag."""
+    def regeln(self, wo: str) -> Iterator[ProjektFehler]:
+        """
+        Die Regeln ueber mehrere Felder, je verletzte ein Fehler -- ohne
+        eigene keine. ``wo`` nennt den Eintrag. Ein Generator: wer nur die
+        erste will, prueft die anderen nicht
+        (:func:`~opencivil.projekt.lesen.inhalt_pruefen`). Bis 2026-12-11
+        hielt die erste an, und eine zweite sah keiner.
+        """
+        return iter(())
 
     def fallnamen(self) -> List[Fallnamen]:
         """
@@ -272,7 +279,7 @@ class MaterialEintrag(Beschreibung):
                 f"Unbekannte Sorte '{self.sorte}' für {self.art}. "
                 f"Verfügbar: {', '.join(sorten)}.")
 
-    def regeln(self, wo: str) -> None:
+    def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
         Was eine Normsorte bleibt und wie ein eigenes Material heissen darf --
         vor dem Rechnen, nicht beim Oeffnen: ein abgelegtes Material mit
@@ -280,18 +287,39 @@ class MaterialEintrag(Beschreibung):
         """
         if self.ist_normsorte:
             if self.abweichungen or self.ueberschreibungen:
-                raise ProjektFehler(
+                yield ProjektFehler(
                     f"eine Normsorte darf keine abweichenden Kennwerte haben. "
                     f"Bitte zuerst zu einem eigenen Material machen.", wo=wo, falsch=True)
             if self.name and self.name != self.sorte:
-                raise ProjektFehler(
+                yield ProjektFehler(
                     f"eine unveränderte Normsorte muss '{self.sorte}' heissen.", wo=wo, falsch=True)
         elif self.anzeigename in MATERIALARTEN[self.art].sorten:
             # Sonst stuende eine abgeaenderte Festigkeit unter einer
             # Normbezeichnung im Bericht.
-            raise ProjektFehler(
+            yield ProjektFehler(
                 f"ein eigenes Material darf nicht wie die Normsorte "
                 f"'{self.anzeigename}' heissen.", wo=wo, falsch=True)
+        yield from self._kennwerte(wo)
+
+    def _kennwerte(self, wo: str) -> Iterator[ProjektFehler]:
+        """
+        Jede Abweichung und Ueberschreibung: ein Kennwert, den es gibt, mit
+        einer Zahl in seinem Bereich (:attr:`~opencivil.material.basis.KennwertVorlage.bereich`).
+        Ein Kennwert, den es nicht gibt, ist ein Tippfehler: bis 2026-10-16
+        fiel eine Abweichung «fck» still weg, und gerechnet wurde mit der
+        Sorte. Bis 2026-12-11 prueft das erst das Bauen, und das Feld kannte
+        die Grenze aus einer eigenen Angabe.
+        """
+        vorlagen = {v.kurzname: v for v in MATERIALARTEN[self.art].vorlagen}
+        for topf, wie in ((self.abweichungen, "abweichender Wert"),
+                          (self.ueberschreibungen, "überschriebener Wert")):
+            for kurzname, zahl in topf.items():
+                if kurzname not in vorlagen:
+                    yield ProjektFehler(
+                        f"einen Kennwert '{kurzname}' gibt es nicht ({wie}). "
+                        f"Möglich sind: {', '.join(vorlagen)}.", wo=wo, falsch=True)
+                else:
+                    yield from falsch_wenn(vorlagen[kurzname].bereich.grund(zahl), wo)
 
 
 # ===========================================================================

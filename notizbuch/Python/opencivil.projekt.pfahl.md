@@ -1,5 +1,5 @@
 ---
-erzeugt: e3cee437f5de
+erzeugt: 93993f985188
 art: modul
 tags: [modul]
 ---
@@ -198,7 +198,7 @@ Die Namen der Kombinationen muessen sich unterscheiden.
 #### PfahlEintrag.regeln
 
 ```python
-def regeln(self, wo: str) -> None
+def regeln(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Hält auf, was mehrere Felder zusammen unmöglich machen, bevor daraus
@@ -211,7 +211,7 @@ nicht das Projekt ([[opencivil.projekt.aufbau.kern#Aufbau.unfertig|unfertig]]).
 #### PfahlEintrag._baugrund
 
 ```python
-def _baugrund(self, wo: str) -> None
+def _baugrund(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Was einem gerechneten R_a,k an Boden noch fehlt. Bis 2026-11-19 hielt
@@ -222,7 +222,7 @@ es die Schichten nur quer.
 #### PfahlEintrag._festigkeiten
 
 ```python
-def _festigkeiten(self, wo: str) -> None
+def _festigkeiten(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Was jede Schicht haben muss, damit ihr Widerstand eine Zahl wird.
@@ -230,7 +230,7 @@ Was jede Schicht haben muss, damit ihr Widerstand eine Zahl wird.
 #### PfahlEintrag._bewehrung
 
 ```python
-def _bewehrung(self, wo: str) -> None
+def _bewehrung(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Die Längsstäbe müssen im Kreis Platz haben, ohne sich zu berühren.
@@ -238,7 +238,7 @@ Die Längsstäbe müssen im Kreis Platz haben, ohne sich zu berühren.
 #### PfahlEintrag._tragglied
 
 ```python
-def _tragglied(self, wo: str) -> None
+def _tragglied(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper liegen.

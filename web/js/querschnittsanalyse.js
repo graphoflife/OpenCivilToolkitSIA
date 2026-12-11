@@ -300,7 +300,7 @@ function schubwandAngaben(analyse) {
         return [
           span(symbol),
           zahlfeld({
-            wert: analyse[schluessel], angabe, neben: analyse, titel,
+            wert: analyse[schluessel], angabe, titel,
             beiAenderung: (v) => aendern((a) => { a[schluessel] = v; }),
           }),
           el('span.einheit', { text: angabe.einheit }),
@@ -373,7 +373,6 @@ function lastfallZeile(analyse, index, art) {
   const aendern = (veraenderer) => eintragAendern(analyse.kennung, (a) => veraenderer(a.lastfaelle[index]));
   return fallzeile({
     fall, aendern, was: 'Lastfall', nameTitel: 'Bezeichnung des Lastfalls',
-    liste: { kennung: analyse.kennung, pfad: 'lastfaelle', index },
     unten: (art.dauer && [dauerSchalter(fall, aendern)])
       || (art.duebel && mitDuebeln(analyse) && [duebelzeile(fall, aendern)]) || null,
     zahlen: fallspalten('qalastfall', analyse, analyse.lastfaelle, art.decke).map((s) => zahlfeld({
@@ -574,7 +573,7 @@ function duebelAngaben(analyse) {
     ...DUEBELFELDER.map(([schluessel, beschriftung, schritt, titel]) => {
       const angabe = feldangabe('querschnittsanalyse', schluessel);
       return feld(beschriftung, zahlfeld({
-        wert: analyse[schluessel], schritt, angabe, neben: analyse, titel,
+        wert: analyse[schluessel], schritt, angabe, titel,
         beiAenderung: (v) => aendern((a) => { a[schluessel] = v; }),
       }), angabe.einheit, titel);
     }),

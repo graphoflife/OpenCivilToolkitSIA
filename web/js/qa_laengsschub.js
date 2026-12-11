@@ -68,7 +68,7 @@ function schalter(analyse, { beschriftung, liste, feldname, titel }) {
 function zahl(analyse, [schluessel, beschriftung, schritt, titel]) {
   const angabe = feldangabe('querschnittsanalyse', schluessel);
   return feld(beschriftung, zahlfeld({
-    wert: analyse[schluessel], leer: null, schritt, angabe, neben: analyse, titel,
+    wert: analyse[schluessel], leer: null, schritt, angabe, titel,
     beiAenderung: (v) => eintragAendern(analyse.kennung, (a) => { a[schluessel] = v; }),
   }), angabe.einheit, titel);
 }

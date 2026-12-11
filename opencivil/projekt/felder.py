@@ -104,8 +104,7 @@ def bereich(vorgabe: Any = dataclasses.MISSING, *, heisst: str,
             unter: Optional[float] = None, bis_feld: Optional[str] = None,
             unter_feld: Optional[str] = None, bis_faktor: float = 1.0,
             quer_zu: Optional[Tuple[str, float]] = None,
-            fabrik: Optional[Callable[[], Any]] = None, zeichen: Optional[str] = None,
-            fragt: bool = False) -> Any:
+            fabrik: Optional[Callable[[], Any]] = None, zeichen: Optional[str] = None) -> Any:
     """
     Ein Feld, dessen Zahl in einem :class:`Bereich` liegen muss -- eine
     Kriechzahl ab null etwa. Bei einer Liste von Zahlen gilt er fuer jede,
@@ -115,12 +114,6 @@ def bereich(vorgabe: Any = dataclasses.MISSING, *, heisst: str,
     (:attr:`Bereich.bis_offen`) -- wie ``bis`` und ``unter``. ``zeichen``
     steht in einer engen Maske statt des Namens, der dann ihr Titel ist:
     «h_p» statt «Höhe der Rippe h_p» (:func:`~opencivil.projekt.feldkatalog.feldangaben`).
-
-    ``fragt``: die Maske fragt den Kern, bevor sie eine Zahl nimmt, und
-    weist eine ab, mit der sich der Eintrag widerspräche
-    (:func:`~opencivil.web.dienst.eintrag_pruefen`) -- für eine Zahl, die
-    eine Regel über mehrere Felder begrenzt (``regeln``), etwa die Dicke
-    einer Platte, die Überdeckung und Stäbe fassen muss.
     """
     metadata: Dict[str, Any] = {
         "bereich": Bereich(heisst, einheit, ueber=ueber, ab=ab, bis=bis, unter=unter,
@@ -128,8 +121,6 @@ def bereich(vorgabe: Any = dataclasses.MISSING, *, heisst: str,
                            bis_offen=unter_feld is not None, quer_zu=quer_zu)}
     if zeichen is not None:
         metadata["zeichen"] = zeichen
-    if fragt:
-        metadata["fragt"] = True
     if fabrik is not None:
         return dataclasses.field(default_factory=fabrik, metadata=metadata)
     return dataclasses.field(default=vorgabe, metadata=metadata)

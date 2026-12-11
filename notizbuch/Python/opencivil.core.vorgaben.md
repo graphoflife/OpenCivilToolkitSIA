@@ -1,5 +1,5 @@
 ---
-erzeugt: ecfefd5f4288
+erzeugt: 3cba2ad9b764
 art: modul
 tags: [modul]
 ---
@@ -96,8 +96,7 @@ Eine Zahl, die ein Nachweis liest – in der Herleitung und in der Maske.
 - `beschriftung: str = ''` – Die Beschriftung in der Maske, wo die Beschreibung zu lang ist – leer: die Beschreibung.
 - `schritt: float = 1.0` – Wie weit ein Pfeil in der Maske die Zahl verschiebt.
 - `hinweis: str = ''` – Was die Maske über dem Feld dazu sagt – etwa, wie ein Winkel zählt.
-- `bis: Optional[float] = None` – Wie gross die Zahl nach den Wahlen höchstens ist, in [[opencivil.core.vorgaben#Feld|einheit]] – wo das enger ist als die Grenze ihres Feldes. Die Maske weist eine grössere ab und sagt [[opencivil.core.vorgaben#Feld|bis_satz]]; im Kern prüft die Beschreibung selbst (`regeln`), denn nur sie weiss, ob die Zahl gilt.
-- `bis_satz: str = ''` – Warum die Zahl höchstens [[opencivil.core.vorgaben#Feld|bis]] ist – der Satz, mit dem die Maske eine grössere abweist.
+- `bis: Optional[float] = None` – Wie gross die Zahl nach den Wahlen höchstens ist, in [[opencivil.core.vorgaben#Feld|einheit]] – wo das enger ist als die Grenze ihres Feldes: bis dahin gehen die Pfeile der Maske. Eine grössere weist die Beschreibung selbst ab (`regeln`), denn nur sie weiss, ob die Zahl gilt – vor dem Rechnen und am Feld (`eintrag_pruefen` im Dienst). Bis 2026-12-11 sagte die Maske dazu einen eigenen Satz.
 - `fest: bool = False` – Ob die Wahlen die Zahl auf [[opencivil.core.vorgaben#Feld|bis]] festlegen: die Maske zeigt sie grau, und die Herleitung rechnet mit ihr statt mit der Zahl der Beschreibung ([[opencivil.core.vorgaben#Feld.vorgabe|vorgabe]]).
 - `leer: Optional[float] = None` – Was ein geleertes Feld in der Maske heisst – null bei einer Last: eine Last, die man leert, ist keine. `None`: es behält seine Zahl, denn null hiesse dort etwas, bei einer Knicklänge etwa gehalten.
 - `nur_mit_zahl: bool = False` – Ob die Maske die Spalte nur zeigt, solange ein Fall dort eine Zahl hat: was der Eintrag nach den Wahlen nicht trägt, etwa M_z einer Blechverbunddecke – die Zahl soll sich löschen lassen.
@@ -127,7 +126,7 @@ def als_dict(self) -> Dict[str, Any]
 ```
 
 Was die Maske von ihm braucht – «#» steht dort für die Schicht ihrer
-Karte. `bis` mit seinem Satz, `fest` und `leer` nur, wo es sie gibt.
+Karte. `bis`, `fest` und `leer` nur, wo es sie gibt.
 
 ### Gruppe
 

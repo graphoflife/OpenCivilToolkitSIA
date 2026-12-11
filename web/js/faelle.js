@@ -19,11 +19,10 @@
  * verschob alle danach.
  */
 
-import { api } from './api.js';
 import { hakenSchalter, namensfeld } from './bausteine.js';
 import { el } from './dom.js';
 import { span } from './mathe.js';
-import { naechsterName, zustand } from './zustand.js';
+import { naechsterName } from './zustand.js';
 
 /**
  * Eine Zeile. `fall` ist der Eintrag, `aendern(veraenderer)` ändert ihn im
@@ -37,11 +36,10 @@ import { naechsterName, zustand } from './zustand.js';
  * fehlt das Kreuz: die Geschosse eines Gebäudes in der Kachel «Kern» --
  * Name und Folge gehören dort den Geschossen, der Kern wählt nur je eines.
  *
- * `liste` sagt, wo der Fall steht -- `{ kennung, pfad, index }`, das Bauteil,
- * seine Liste («knickfaelle», «verformung.faelle») und die Stelle darin.
- * Dann weist das Namensfeld einen Namen ab, der dort schon vergeben ist, und
- * sagt, wo der andere steht (`nameFrei`). Ohne `liste` darf jeder Name
- * doppelt stehen: die Schichten einer Setzung.
+ * Einen Namen, der in seiner Liste schon steht, weist das Namensfeld ab, mit
+ * dem Satz des Kerns, wo der andere steht (`eintrag_pruefen` im Dienst) --
+ * wo die Namen verschieden sein müssen; die Schichten einer Setzung dürfen
+ * gleich heissen. Bis 2026-12-11 sagte das jede Zeile mit `liste`.
  *
  * `spalten` Zahlen stehen nebeneinander, die übrigen darunter. Mit `schmal`
  * sind es in einem Fenster unter 600 px nur so viele (`.bricht-um` im
@@ -49,7 +47,7 @@ import { naechsterName, zustand } from './zustand.js';
  * dritt, ein Fall von Knicken und Kippen bricht vor den Momenten um.
  */
 export function fallzeile({
-  fall, aendern, was, nameTitel, zahlen, entfernen = null, entfernenTitel = '', liste = null,
+  fall, aendern, was, nameTitel, zahlen, entfernen = null, entfernenTitel = '',
   oben = null, unten = null, spalten = zahlen.length, schmal = null, klasse = '', vorn = null,
   nameFest = false,
 }) {
@@ -64,7 +62,6 @@ export function fallzeile({
     schalter,
     nameFest ? el('span.fall-name', { text: fall.name, title: nameTitel }) : namensfeld({
       wert: fall.name, titel: nameTitel, klasse: '.fall-name',
-      pruefen: liste ? (name) => nameFrei(liste, name) : undefined,
       setzen: (name) => aendern((x) => { x.name = name; }),
     }),
     oben ? el('div.fall-oben', {}, [oben]) : null,
@@ -73,19 +70,6 @@ export function fallzeile({
     entfernen ? el('button.weg.fall-weg', { text: '×', title: entfernenTitel, on: { click: entfernen } })
       : null,
   ]);
-}
-
-/**
- * Warum der Kern den Namen an dieser Stelle abwiese -- leer, wenn er ihn
- * nimmt; dieselbe Regel wie vor dem Rechnen (`fallname` im Dienst). Antwortet
- * der Kern nicht, gilt der Name: vor dem Rechnen fragt er ohnehin.
- */
-async function nameFrei({ kennung, pfad, index }, name) {
-  try {
-    return (await api.fallname(zustand.projekt, kennung, pfad, index, name)).grund;
-  } catch {
-    return '';
-  }
 }
 
 /**

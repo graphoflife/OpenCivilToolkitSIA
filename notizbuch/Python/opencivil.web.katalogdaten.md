@@ -1,5 +1,5 @@
 ---
-erzeugt: cd67f261dd46
+erzeugt: aa28ae0e2b8f
 art: modul
 tags: [modul]
 ---
@@ -108,7 +108,6 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.pfahl]]
-- [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]

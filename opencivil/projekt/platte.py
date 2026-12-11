@@ -18,7 +18,7 @@ from __future__ import annotations
 import functools
 import math
 from dataclasses import dataclass, field
-from typing import Any, List, Optional
+from typing import Any, Iterator, List, Optional
 
 from opencivil.bewehrungssuche.laengs import Suchmodus
 from opencivil.core.einheiten import KN, MM, MM2, Groesse
@@ -379,7 +379,7 @@ class QuerschnittEintrag(Querschnittsangaben):
 
     # -- Pruefen und Leeren -------------------------------------------------
 
-    def regeln(self, wo: str) -> None:
+    def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
         Haelt unmoegliche Abmessungen und Namen auf, bevor daraus ein
         Widerstand wird -- was mehrere Felder zusammen betrifft; wo jede Zahl
@@ -401,7 +401,7 @@ class QuerschnittEintrag(Querschnittsangaben):
         """
         zusammen = self.ueberdeckung_unten + self.ueberdeckung_oben
         if zusammen >= self.h:
-            raise ProjektFehler(
+            yield ProjektFehler(
                 f"die Überdeckungen ergeben zusammen {zusammen:g} mm "
                 f"und lassen in einer {self.h:g} mm dicken Platte keinen Platz für "
                 f"Bewehrung.", wo=wo, falsch=True)

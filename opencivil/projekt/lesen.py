@@ -46,13 +46,13 @@ from __future__ import annotations
 import copy
 import dataclasses
 import math
-from typing import Any, Dict, Iterable, Mapping
+from typing import Any, Dict, Iterable, Iterator, Mapping
 
 from opencivil.projekt.felder import (
     KEINE, art_von, bereiche_der_felder, im_ort, ist_wahl, typen_der_felder, vorgabe_von,
 )
 from opencivil.projekt.meldung import (
-    ProjektFehler, anhalten, element_ort, gebauter_ort, unbekanntes_feld,
+    ProjektFehler, element_ort, falsch_wenn, gebauter_ort, unbekanntes_feld,
 )
 
 
@@ -208,6 +208,8 @@ def _blatt_pruefen(wert: Any, typ: Any, f: dataclasses.Field, wo: str) -> None:
             raise ProjektFehler(f"'{f.name}' ist ein Schalter, true oder false – "
                                 f"nicht {_zeigen(wert)}.", wo=wo)
     elif typ is int:
+        if isinstance(wert, float) and math.isfinite(wert) and "bereich" in f.metadata:
+            raise ProjektFehler(f.metadata["bereich"].grund_ganz(wert), wo=wo)
         if isinstance(wert, bool) or not isinstance(wert, int):
             raise ProjektFehler(f"'{f.name}' muss eine ganze Zahl sein, "
                                 f"nicht {_zeigen(wert)}.", wo=wo)
@@ -224,7 +226,17 @@ def _blatt_pruefen(wert: Any, typ: Any, f: dataclasses.Field, wo: str) -> None:
 
 def inhalt_pruefen(eintrag: Any, wo: str, ohne: Iterable[str] = ()) -> None:
     """
-    Prueft, was erst das Rechnen braucht -- nach der Form, vor jedem Rechnen:
+    Haelt beim ersten der :func:`widersprueche` an -- die anderen rechnet es
+    gar nicht erst.
+    """
+    for fehler in widersprueche(eintrag, wo, ohne):
+        raise fehler
+
+
+def widersprueche(eintrag: Any, wo: str, ohne: Iterable[str] = ()) -> Iterator[ProjektFehler]:
+    """
+    Was erst das Rechnen braucht -- nach der Form, vor jedem Rechnen, je
+    Grund ein Fehler:
     jede Zahl gegen ihren Bereich (:func:`~opencivil.projekt.felder.bereich`)
     -- eine Liste davon mit mindestens einer --, jeden Eintrag darin ebenso,
     jede gegen das Feld, das sie begrenzt
@@ -239,9 +251,13 @@ def inhalt_pruefen(eintrag: Any, wo: str, ohne: Iterable[str] = ()) -> None:
 
     Zuerst der Name, wo einer Pflicht ist (:func:`_ist_name`): leer oder nur
     Leerzeichen sagt «noch kein Name», wie das Namensfeld ihn abweist.
+
+    Jeder Grund, nicht nur der erste: hinter einem Widerspruch, der schon
+    dastand, saehe sonst keiner einen neuen (``eintrag_pruefen`` im Dienst).
+    Bis 2026-12-11 hielt die Pruefung beim ersten an.
     """
     if any(_ist_name(f) for f in dataclasses.fields(eintrag)) and not eintrag.name.strip():
-        raise ProjektFehler("noch kein Name.", wo=wo)
+        yield ProjektFehler("noch kein Name.", wo=wo)
     bereiche = bereiche_der_felder(type(eintrag))
     for f in dataclasses.fields(eintrag):
         if f.name in ohne:
@@ -250,23 +266,24 @@ def inhalt_pruefen(eintrag: Any, wo: str, ohne: Iterable[str] = ()) -> None:
         bereich_ = f.metadata.get("bereich")
         teile = wert if isinstance(wert, list) else [wert]
         if bereich_ is not None and not teile:
-            raise ProjektFehler(f"{bereich_.heisst}: noch keine Zahl – es braucht "
+            yield ProjektFehler(f"{bereich_.heisst}: noch keine Zahl – es braucht "
                                 f"mindestens eine.", wo=wo)
         for i, teil in enumerate(teile):
             if dataclasses.is_dataclass(teil):
-                inhalt_pruefen(teil, gebauter_ort(teil, wo, f.name, i) if teile is wert
-                               else f"{wo}, {im_ort(f)}")
+                yield from widersprueche(teil, gebauter_ort(teil, wo, f.name, i) if teile is wert
+                                         else f"{wo}, {im_ort(f)}")
             elif bereich_ is not None and teil is not None:
-                anhalten(bereich_.grund(teil), wo)
+                yield from falsch_wenn(bereich_.grund(teil), wo)
         if bereich_ is not None and bereich_.bis_feld is not None:
-            anhalten(bereich_.grund_gegen(wert, bereiche[bereich_.bis_feld],
-                                          getattr(eintrag, bereich_.bis_feld)), wo)
+            yield from falsch_wenn(bereich_.grund_gegen(wert, bereiche[bereich_.bis_feld],
+                                                        getattr(eintrag, bereich_.bis_feld)), wo)
         if bereich_ is not None and bereich_.quer_zu is not None:
             feld = bereich_.quer_zu[0]
-            anhalten(bereich_.grund_quer(wert, bereiche[feld], getattr(eintrag, feld)), wo)
+            quer = bereich_.grund_quer(wert, bereiche[feld], getattr(eintrag, feld))
+            yield from falsch_wenn(quer, wo)
     for liste in eintrag.fallnamen():
-        liste.pruefen(wo)
-    eintrag.regeln(wo)
+        yield from liste.widersprueche(wo)
+    yield from eintrag.regeln(wo)
 
 
 def _ist_name(f: dataclasses.Field) -> bool:

@@ -7,7 +7,8 @@ neu ist, ein anderes Projekt leert, was sich die Ansichten merkten, und wer
 zurueckkehrt, findet seine Auswahl wieder. Der Katalog nennt einen fehlenden
 Schluessel mit seinem Pfad, was zu einer Sandbox gehoert, sagt ihre
 Kennung, und ein neuer Eintrag und eine Kopie heissen wie im Kern. Eine
-Antwort des Kerns gilt nur fuer den Stand, zu dem gefragt wurde.
+Antwort des Kerns gilt nur fuer den Stand, zu dem gefragt wurde. Was eine
+Tat aendern wuerde, laesst sich vormerken, ohne dass sie es aendert.
 
 Das Modul wird node als ``data:``-Adresse gegeben, wie in
 ``test_arten_js.py``. Ohne node wird uebersprungen.
@@ -94,6 +95,23 @@ spaet = z.kernAntwort(frage);
 z.projektSetzen(probe);
 kern.push(await sagt(spaet), z.VERALTET);
 ergebnis.kern = kern;
+
+// Vorgemerkt: was eine Tat ändern will, ohne dass sie es ändert.
+const vorher = [JSON.stringify(z.zustand.projekt), abgelegt.length, z.zustand.fassung];
+let nebenbei = 0;
+const gewollt = z.vormerken(() => {
+  nebenbei += 1;
+  z.eintragAendern('d1', (d) => { d.V_d = 900; });
+  z.eintragAendern('d1', (d) => { d.V_d += 1; });
+  z.eintragAendern('x9', () => { throw new Error('nie gerufen'); });
+});
+const ganz = z.vormerken(() => z.projektAendern((p) => { p.name = 'Anders'; }));
+const nichts = z.vormerken(() => { nebenbei += 1; });
+const gleich = JSON.stringify(z.zustand.projekt) === vorher[0];
+ergebnis.vorgemerkt = [gewollt, ganz, nichts, nebenbei, gleich,
+  abgelegt.length - vorher[1], z.zustand.fassung - vorher[2]];
+z.eintragAendern('d1', (d) => { d.V_d = 7; });
+ergebnis.vorgemerkt.push(z.eintragVon('d1').V_d);
 process.stdout.write(JSON.stringify(ergebnis));
 """
 
@@ -169,6 +187,24 @@ class TestEintraegeUeberIhreKennung(unittest.TestCase):
         self.assertEqual(gilt, "Spiel")
         self.assertEqual([geaendert, gewechselt], [veraltet, veraltet])
         self.assertIn("inzwischen geändert", veraltet)
+
+    def test_vorgemerkt_aendert_nichts(self):
+        """
+        Je Eintrag die Liste, wie er ist und wie er würde -- zwei Änderungen
+        desselben in einer; einer, den es nicht gibt, fällt weg. Eine Änderung
+        am ganzen Projekt zählt, ohne Eintrag; eine Tat, die nichts am Projekt
+        ändert, ergibt nichts -- getan hat sie, was sie sonst tut. Danach
+        ändert sich wieder alles sofort (2026-12-11, für die Felder, die den
+        Kern fragen).
+        """
+        gewollt, ganz, nichts, nebenbei, gleich, abgelegt, fassung, danach = \
+            self.ergebnis["vorgemerkt"]
+        self.assertEqual(gewollt, [{"liste": "durchstanzstellen",
+                                    "alt": {"kennung": "d1", "V_d": 600},
+                                    "neu": {"kennung": "d1", "V_d": 901}}])
+        self.assertEqual((ganz, nichts, nebenbei), ([], None, 2))
+        self.assertEqual((gleich, abgelegt, fassung), (True, 0, 0))
+        self.assertEqual(danach, 7)
 
     def test_namen_wie_im_kern(self):
         """«+» und ⧉ benennen in der Seite, ohne auf den Kern zu warten -- gleich wie er."""

@@ -38,7 +38,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from typing import Any, List
+from typing import Any, Iterator, List
 
 from opencivil.core.einheiten import KN, KN_PRO_M3, KNM, KPA, M, MM, MN_PRO_M2
 from opencivil.geotechnik.verhalten import fehlende_festigkeit
@@ -222,7 +222,7 @@ class PfahlEintrag(BauteilEintrag):
         """Die Namen der Kombinationen muessen sich unterscheiden."""
         return [Fallnamen.aus("kombinationen", "Kombination", self.kombinationen)]
 
-    def regeln(self, wo: str) -> None:
+    def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
         Hält auf, was mehrere Felder zusammen unmöglich machen, bevor daraus
         ein Widerstand wird. Wie beim Grundbruch vor dem Rechnen und nicht
@@ -232,25 +232,22 @@ class PfahlEintrag(BauteilEintrag):
         nicht das Projekt (:meth:`~opencivil.projekt.aufbau.kern.Aufbau.unfertig`).
         """
         if self.umrechnung is Umrechnung.HAND and self.eta_a > self.grundlage.eta_grenze:
-            raise ProjektFehler(
+            yield ProjektFehler(
                 f"η_a = {self.eta_a:g} liegt über {self.grundlage.eta_grenze:g}, dem "
                 f"Grenzwert für «{self.grundlage.beschriftung}» ({self.grundlage.referenz}).",
                 wo=wo, falsch=True)
         berechnung = Grundlage.BERECHNUNG
         if self.eta_tr > berechnung.eta_grenze:
-            raise ProjektFehler(
+            yield ProjektFehler(
                 f"η_a,tr = {self.eta_tr:g} liegt über {berechnung.eta_grenze:g}, dem "
                 f"Grenzwert für einen gerechneten Widerstand ({berechnung.referenz}); quer "
                 f"wird er immer gerechnet.", wo=wo, falsch=True)
         if self.schichten_tragen:
-            self._festigkeiten(wo)
-        if self.bohrpfahl:
-            self._bewehrung(wo)
-        else:
-            self._tragglied(wo)
-        self._baugrund(wo)
+            yield from self._festigkeiten(wo)
+        yield from self._bewehrung(wo) if self.bohrpfahl else self._tragglied(wo)
+        yield from self._baugrund(wo)
 
-    def _baugrund(self, wo: str) -> None:
+    def _baugrund(self, wo: str) -> Iterator[ProjektFehler]:
         """
         Was einem gerechneten R_a,k an Boden noch fehlt. Bis 2026-11-19 hielt
         es das ganze Projekt auf, bis 2026-11-20 fragte die Baufunktion
@@ -260,45 +257,45 @@ class PfahlEintrag(BauteilEintrag):
         if self.grundlage.aus_versuch:
             return
         if not self.schichten:
-            raise ProjektFehler("noch keine Schicht – eine anlegen oder R_a,k aus einem "
+            yield ProjektFehler("noch keine Schicht – eine anlegen oder R_a,k aus einem "
                                 "Versuch eingeben.", wo=wo)
-        if not self.boden_unter_dem_fuss:
-            raise ProjektFehler(
+        elif not self.boden_unter_dem_fuss:
+            yield ProjektFehler(
                 f"der Fuss liegt in {self.t_K + self.L:g} m, die Schichten reichen bis "
                 f"{sum(s.d for s in self.schichten):g} m – unter dem Fuss fehlt noch Boden, "
                 f"der ihn trägt.", wo=wo)
 
-    def _festigkeiten(self, wo: str) -> None:
+    def _festigkeiten(self, wo: str) -> Iterator[ProjektFehler]:
         """Was jede Schicht haben muss, damit ihr Widerstand eine Zahl wird."""
         for i, s in enumerate(self.schichten, start=1):
             if (satz := fehlende_festigkeit(s)) is not None:
-                raise ProjektFehler(f"{satz}.", wo=f"{wo}, Schicht {i}", falsch=True)
+                yield ProjektFehler(f"{satz}.", wo=f"{wo}, Schicht {i}", falsch=True)
 
-    def _bewehrung(self, wo: str) -> None:
+    def _bewehrung(self, wo: str) -> Iterator[ProjektFehler]:
         """Die Längsstäbe müssen im Kreis Platz haben, ohne sich zu berühren."""
         r_s = self.D / 2.0 - self.c - self.phi_w - self.phi_l / 2.0
         if r_s <= 0.0:
-            raise ProjektFehler(
+            yield ProjektFehler(
                 f"die Stäbe haben keinen Platz – D/2 = {self.D / 2.0:g} mm reicht nicht "
                 f"für Überdeckung, Wendel und den halben Stab.", wo=wo, falsch=True)
-        if self.n >= 2 and 2.0 * r_s * math.sin(math.pi / self.n) <= self.phi_l:
-            raise ProjektFehler(
+        elif self.n >= 2 and 2.0 * r_s * math.sin(math.pi / self.n) <= self.phi_l:
+            yield ProjektFehler(
                 f"{self.n} Stäbe ⌀ {self.phi_l:g} berühren sich auf dem Kreis mit "
                 f"r_s = {r_s:g} mm.", wo=wo, falsch=True)
 
-    def _tragglied(self, wo: str) -> None:
+    def _tragglied(self, wo: str) -> Iterator[ProjektFehler]:
         """Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper liegen."""
         if self.d_a >= self.D:
-            raise ProjektFehler(
+            yield ProjektFehler(
                 f"das Tragglied, d_a = {self.d_a:g} mm, muss im Verpresskörper liegen, "
                 f"D = {self.D:g} mm.", wo=wo, falsch=True)
         if self.tragglied is Tragglied.ROHR:
             if 2.0 * self.t_r >= self.d_a:
-                raise ProjektFehler(f"die Wand t = {self.t_r:g} mm ist zu dick für ein Rohr "
+                yield ProjektFehler(f"die Wand t = {self.t_r:g} mm ist zu dick für ein Rohr "
                                     f"mit d_a = {self.d_a:g} mm.", wo=wo, falsch=True)
-            if self.dt >= self.t_r:
-                raise ProjektFehler(f"die Abrostung Δt = {self.dt:g} mm frisst die ganze "
+            elif self.dt >= self.t_r:
+                yield ProjektFehler(f"die Abrostung Δt = {self.dt:g} mm frisst die ganze "
                                     f"Wand t = {self.t_r:g} mm.", wo=wo, falsch=True)
         elif 2.0 * self.dt >= self.d_a:
-            raise ProjektFehler(f"die Abrostung Δt = {self.dt:g} mm frisst den ganzen Stab "
+            yield ProjektFehler(f"die Abrostung Δt = {self.dt:g} mm frisst den ganzen Stab "
                                 f"⌀ {self.d_a:g} mm.", wo=wo, falsch=True)

@@ -130,7 +130,6 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
         index = eintrag.anzeigename if je_art[eintrag.art] > 1 else ""
         wo = ort_von(eintrag)
         try:
-            inhalt_pruefen(eintrag, wo)
             aufbau.baustoffe[eintrag.kennung] = baustoff_bauen(eintrag, index, wo)
         except ProjektFehler as fehler:
             aufbau.unfertig("materialien", eintrag, wo, fehler,

@@ -17,7 +17,7 @@ import {
 import { span } from './mathe.js';
 import { sinnbild } from './sinnbilder.js';
 import {
-  feldangabe, istSandbox, katalog, materialien, panelUmschalten, zustand,
+  feldangabe, istSandbox, katalog, materialien, panelUmschalten, vormerken, zustand,
 } from './zustand.js';
 
 /**
@@ -240,11 +240,9 @@ export function sandboxHinweis(eintrag, app) {
  */
 export async function nameUebernehmen(feld, bisher, { pruefen = () => '', setzen }) {
   const name = feld.value;
-  const grund = name.trim() ? await pruefen(name) : 'Ein Name kann nicht leer sein';
-  if (!grund) {
-    setzen(name);
-    return;
-  }
+  const grund = name.trim() ? (await pruefen(name)) || (await geprueftTun(() => setzen(name)))
+    : 'Ein Name kann nicht leer sein';
+  if (!grund) return;
   melden(`${grund}: «${bisher}» bleibt.`, true);
   feld.value = bisher;
 }
@@ -496,38 +494,45 @@ function vorgabewert(f, eintrag) {
 }
 
 /**
- * Was sich am Bauteil `eintrag` widerspräche, wenn `aenderung` es so änderte
- * -- der Satz des Kerns, leer, wenn nichts Neues (`eintrag_pruefen` im
- * Dienst). Dieselbe Regel wie vor dem Rechnen; antwortet der Kern nicht,
- * gilt die Zahl: vor dem Rechnen prüft er ohnehin.
+ * Tut `tat`, wenn der Kern nimmt, was sie an den Einträgen ändert -- sonst
+ * der Satz, warum nicht, und sie unterbleibt. Gefragt wird je Eintrag, den
+ * sie ändert (`vormerken` in zustand.js; `eintrag_pruefen` im Dienst), mit
+ * denselben Regeln wie vor dem Rechnen: eine Zahl ausserhalb ihres
+ * Bereichs, α_min über α_max, eine Platte, die Überdeckung und Stäbe nicht
+ * fasst, ein Fall, dessen Name in seiner Liste schon steht. Jedes Zahlen-
+ * und Namensfeld fragt so (`eingabenPruefen` in dom.js).
+ *
+ * Antwortet der Kern nicht, gilt die Änderung: vor dem Rechnen prüft er
+ * ohnehin. Ist inzwischen ein anderes Projekt da, unterbleibt sie still --
+ * das Feld, das sie wollte, gibt es nicht mehr.
  */
-export async function kernFragt(eintrag, aenderung) {
-  const kopie = structuredClone(eintrag);
-  aenderung(kopie);
-  try {
-    return (await api.eintragPruefen(zustand.projekt, kopie)).grund;
-  } catch {
-    return '';
-  }
+export async function geprueftTun(tat) {
+  const aenderungen = vormerken(tat);
+  if (!aenderungen) return '';
+  const projekt = zustand.projekt;
+  const gruende = await Promise.all(aenderungen
+    .filter(({ alt, neu }) => JSON.stringify(alt) !== JSON.stringify(neu))
+    .map(({ liste, alt, neu }) => api.eintragPruefen(liste, alt, neu).then((a) => a.grund, () => '')));
+  const grund = gruende.find(Boolean);
+  if (grund) return grund;
+  if (zustand.projekt === projekt) tat();
+  return '';
 }
 
 /**
  * Ein Feld der Vorgaben als Zeile: die Beschriftung mit dem Zeichen, Einheit
  * und Grenzen aus dem Katalog (`katalog.felder[klasse]`) -- in welcher
  * Einheit der Kern eine Zahl meint, steht an ihrem Feld im Kern und nur dort.
- * Begrenzen die Wahlen die Zahl enger (`bis`), weist das Feld eine grössere
- * mit dem Satz des Kerns ab; legen sie sie fest, steht sie grau da. Fragt es
- * den Kern (`fragt`), nimmt es eine Zahl erst nach seiner Antwort.
+ * Begrenzen die Wahlen die Zahl enger (`bis`), gehen die Pfeile nur bis
+ * dahin, und eine grössere weist der Kern mit seiner Regel ab; legen sie sie
+ * fest, steht sie grau da.
  */
 function vorgabezeile(klasse, eintrag, f, aendern) {
   const angabe = feldangabe(klasse, f.feld);
   const titel = vorgabetitel(f);
-  const aenderung = (v) => (x) => { x[f.feld] = v; };
   return feld([`${f.beschriftung} `, span(f.zeichen)], zahlfeld({
-    wert: vorgabewert(f, eintrag), schritt: f.schritt, titel, readonly: f.fest,
-    angabe: f.bis === undefined ? angabe : { ...angabe, bis_wahl: { zahl: f.bis, satz: f.bis_satz } },
-    beiAenderung: (v) => aendern(aenderung(v)),
-    pruefen: angabe.fragt ? (v) => kernFragt(eintrag, aenderung(v)) : null,
+    wert: vorgabewert(f, eintrag), schritt: f.schritt, titel, readonly: f.fest, angabe, max: f.bis,
+    beiAenderung: (v) => aendern((x) => { x[f.feld] = v; }),
   }), angabe.einheit || '', titel);
 }
 

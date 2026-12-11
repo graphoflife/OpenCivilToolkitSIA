@@ -134,61 +134,20 @@ export function naechsteStufe(wert, richtung, { stufen, schritt = 1 } = {}) {
 }
 
 /**
- * Warum der Kern eine Zahl abwiese -- leer, wenn er sie nimmt. `angabe` sind
- * die Grenzen ihres Feldes aus dem Katalog (`feldangabe`): «Teilung muss
- * grösser als null sein». Begrenzen die Wahlen des Eintrags sie enger
- * (`bis_wahl`: η_a höchstens der Grenzwert der Grundlage eines Pfahls), sagt
- * es deren Satz. Begrenzt sie ein anderes Feld desselben Eintrags
- * (`bis_feld`, `ab_felder`: α_min nicht über α_max, mit `faktor` ein
- * Vielfaches -- der Durchmesser eines Dübels höchstens ein Viertel seiner
- * Länge --, mit `offen` ausgeschlossen -- die Breite einer Rippe unter
- * ihrem Abstand; `quer_zu`: zwei Richtungen mindestens 5° auseinander, als
- * Linien), steht dessen Zahl in `neben`, dem Eintrag. Ein Feld kann
- * mehrere begrenzen: der Rippenabstand beide Breiten einer Rippe.
+ * Wie ein Feld eine Eingabe übernimmt: `tat` ist, was es mit ihr täte. Ein
+ * Versprechen mit dem Satz, warum nicht -- leer, wenn sie getan ist. Die App
+ * setzt es beim Start (`eingabenPruefen`): dann fragt jedes Feld den Kern,
+ * bevor es etwas am Projekt ändert (`geprueftTun` in bausteine.js). Ohne
+ * App, etwa im Test, nimmt jedes Feld jede Zahl.
  */
-export function grenzeVerletzt(angabe, zahl, neben = {}) {
-  if (angabe.ganz && !Number.isInteger(zahl)) return 'Nur ganze Zahlen';
-  const {
-    ueber, ab, bis, unter, bis_feld: hoch, ab_felder: tiefe = [], quer_zu: quer,
-  } = angabe;
-  const draussen = (ueber !== undefined && !(zahl > ueber)) || (ab !== undefined && !(zahl >= ab))
-    || (bis !== undefined && !(zahl <= bis)) || (unter !== undefined && !(zahl < unter));
-  if (draussen) return `${angabe.heisst} ${angabe.verlangt}`;
-  if (angabe.bis_wahl && zahl > angabe.bis_wahl.zahl) return angabe.bis_wahl.satz;
-  const oben = grenzeNeben(hoch, neben);
-  if (oben !== undefined && (zahl > oben || (hoch.offen && zahl === oben))) return hoch.satz;
-  for (const tief of tiefe) {
-    const unten = grenzeNeben(tief, neben);
-    if (unten !== undefined && (zahl < unten || (tief.offen && zahl === unten))) return tief.satz;
-  }
-  const da = (feld) => neben[feld] !== undefined && neben[feld] !== null;
-  if (quer && da(quer.feld) && linienabstand(zahl, neben[quer.feld]) < quer.mindestens) return quer.satz;
+let uebernahme = async (tat) => {
+  tat();
   return '';
-}
+};
 
-/**
- * Die Grenze, die ein anderes Feld setzt (`bis_feld`, `ab_felder`): seine
- * Zahl, mal `faktor`, wo es einen gibt -- eine ausgeschlossene (`offen`) für
- * die Pfeile um `schritt` nach innen gerückt. Ein leeres Nachbarfeld
- * begrenzt nichts -- wie im Kern (Bereich.grund_gegen): «zahl > null» hiesse
- * in JavaScript «zahl > 0».
- */
-function grenzeNeben(grenze, neben, schritt = 0) {
-  const zahl = grenze ? neben[grenze.feld] : undefined;
-  if (zahl === undefined || zahl === null) return undefined;
-  return zahl * (grenze.faktor ?? 1) + (grenze.offen ? schritt : 0);
-}
-
-/** Wie weit zwei Winkel in Grad als Linien auseinander liegen, 0° bis 90° -- 180° weiter ist dieselbe. */
-function linienabstand(a, b) {
-  const d = Math.abs(a - b) % 180;
-  return Math.min(d, 180 - d);
-}
-
-/** Die engste der Grenzen, die es gibt -- `wahl` ist Math.max für unten, Math.min für oben. */
-function engste(wahl, ...grenzen) {
-  const da = grenzen.filter((g) => g !== undefined && g !== null);
-  return da.length ? wahl(...da) : undefined;
+/** Wie die Felder eine Eingabe übernehmen -- einmal beim Start der App (`uebernahme`). */
+export function eingabenPruefen(wie) {
+  uebernahme = wie;
 }
 
 /**
@@ -204,47 +163,34 @@ function engste(wahl, ...grenzen) {
  * es mit `leer`: `0` für «keins» (kein Stab, keine Last), `null` für «zurück
  * zum Normwert».
  *
- * Was der Kern über das Feld weiss (`angabe`, aus `katalog.felder`), gilt
- * hier: die Pfeile gehen bis zu seinen Grenzen -- eine ausgeschlossene rückt
- * um einen Schritt nach innen, «grösser als null» heisst beim Schritt 0.1 ab
- * 0.1 --, und eine Zahl ausserhalb nimmt das Feld nicht an, ebenso eine
- * Kommazahl in einem Feld für ganze. Es sagt es mit den Worten des Kerns und
- * behält seinen Wert: bis 2026-10-18 rundete die Oberfläche eine Neigung von
- * 37.5° still auf 38°, bis 2026-11-19 hielt eine Stelle von 150 % erst beim
- * Rechnen ihr Bauteil an. Ebenso gegen ein anderes Feld, das es begrenzt --
- * α_min nicht über α_max --, wenn `neben` den Eintrag mit dessen Zahl gibt.
- * Begrenzt eine Regel über mehrere Felder die Zahl (`fragt` im Katalog),
- * fragt das Feld mit `pruefen` den Kern, bevor es sie nimmt: eine Platte,
- * die Überdeckung und Stäbe nicht fasst, weist es mit seinem Satz ab.
+ * Die Pfeile gehen bis zu den Grenzen, die der Kern über das Feld sagt
+ * (`angabe`, aus `katalog.felder`) -- eine ausgeschlossene rückt um einen
+ * Schritt nach innen, «grösser als null» heisst beim Schritt 0.1 ab 0.1 --,
+ * oder bis `min` und `max`. Ob es eine Zahl nimmt, fragt es den Kern, bevor
+ * es sie übernimmt (`uebernahme`): eine Zahl ausserhalb, eine Kommazahl in
+ * einem Feld für ganze, α_min über α_max, eine Platte, die Überdeckung und
+ * Stäbe nicht fasst. Es sagt es mit den Worten des Kerns und behält seinen
+ * Wert: bis 2026-10-18 rundete die Oberfläche eine Neigung von 37.5° still
+ * auf 38°, bis 2026-11-19 hielt eine Stelle von 150 % erst beim Rechnen ihr
+ * Bauteil an. Bis 2026-12-11 prüfte das Feld die Grenzen selbst, auch gegen
+ * ein anderes Feld, und fragte den Kern nur für wenige.
  *
  * @param {number[]} [stufen]  erlaubte Werte; sonst wird `schritt` verwendet
  * @param {number|null} [leer] was ein geleertes Feld meldet; fehlt es, bleibt
  *                             der bisherige Wert
  * @param {string} [platzhalter] blass im leeren Feld -- was dann gilt
- * @param {Object} [angabe]    was der Kern über das Feld weiss: Grenzen, ganz
- * @param {Object} [neben]     der Eintrag des Feldes, für die Grenze gegen ein
- *                             anderes Feld (`grenzeVerletzt`)
- * @param {Function} [pruefen] fragt den Kern nach einer Zahl: ein Versprechen
- *                             mit dem Satz, warum er sie abwiese, leer, wenn er
- *                             sie nimmt (`kernFragt` in bausteine.js)
+ * @param {Object} [angabe]    was der Kern über das Feld weiss: Grenzen für die Pfeile
  */
 export function zahlfeld({
-  wert, schritt = 1, stufen, min, max, beiAenderung, titel, readonly, leer, platzhalter,
-  angabe = {}, neben = {}, pruefen = null,
+  wert, schritt = 1, stufen, min, max, beiAenderung, titel, readonly, leer, platzhalter, angabe = {},
 }) {
-  const unten = engste(Math.max,
-    min ?? angabe.ab ?? (angabe.ueber === undefined ? undefined : angabe.ueber + schritt),
-    ...(angabe.ab_felder || []).map((g) => grenzeNeben(g, neben, schritt)));
-  const oben = engste(Math.min,
-    max ?? angabe.bis ?? (angabe.unter === undefined ? undefined : angabe.unter - schritt),
-    grenzeNeben(angabe.bis_feld, neben, -schritt), angabe.bis_wahl?.zahl);
-  const uebernehmen = async (neu, getippt = String(neu)) => {
-    const grund = neu === null ? '' : grenzeVerletzt(angabe, neu, neben) || (pruefen ? await pruefen(neu) : '');
-    if (!grund) {
-      beiAenderung(neu);
-      return;
-    }
-    melden(`${grund}: ${getippt} ist nicht übernommen.`, true);
+  const unten = min ?? angabe.ab ?? (angabe.ueber === undefined ? undefined : angabe.ueber + schritt);
+  const oben = max ?? angabe.bis ?? (angabe.unter === undefined ? undefined : angabe.unter - schritt);
+  // Der Satz des Kerns nennt die Zahl schon, wo es auf sie ankommt («…, angegeben ist -5 mm»).
+  const uebernehmen = async (neu) => {
+    const grund = await uebernahme(() => beiAenderung(neu));
+    if (!grund) return;
+    melden(`${grund} – nicht übernommen.`, true);
     feld.value = wert ?? '';
   };
 
@@ -256,8 +202,8 @@ export function zahlfeld({
     on: {
       change: (e) => {
         const roh = e.target.value.trim();
-        if (roh !== '') uebernehmen(Number(roh), roh);
-        else if (leer !== undefined) uebernehmen(leer, 'ein leeres Feld');
+        if (roh !== '') uebernehmen(Number(roh));
+        else if (leer !== undefined) uebernehmen(leer);
         else e.target.value = wert ?? '';
       },
       keydown: (e) => {

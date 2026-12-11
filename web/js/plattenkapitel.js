@@ -342,7 +342,7 @@ function querkraftAngaben(querschnitt) {
       ['alpha_max', String.raw`\alpha_{max}`, 'Grösste']].map(([schluessel, symbol, welche]) => {
       const angabe = feldangabe('querkraftbewehrung', schluessel);
       return feld(['Neigung ', span(symbol)], zahlfeld({
-        wert: buegel[schluessel], angabe, neben: buegel,
+        wert: buegel[schluessel], angabe,
         titel: `${welche} Neigung der Druckdiagonalen, ganze °`,
         beiAenderung: (v) => aendernBuegel((x) => { x[schluessel] = v; }),
       }), angabe.einheit);
@@ -398,7 +398,6 @@ function einwirkungZeile(querschnitt, index) {
 
   return fallzeile({
     fall: k, aendern, was: 'Lastfall', nameTitel: 'Bezeichnung der Einwirkung',
-    liste: { kennung: querschnitt.kennung, pfad: 'kombinationen', index },
     zahlen: [
       zahl('M_Ed', 'Bemessungsmoment in kNm'),
       zahl('N_Ed', 'Normalkraft in kN – Zug positiv, Druck negativ'),
@@ -451,7 +450,6 @@ function verformungsZeile(querschnitt, index) {
   const seiten = katalog('verformung', 'zugseiten');
   return fallzeile({
     fall: k, aendern, was: 'Verformungsfall', nameTitel: 'Bezeichnung des Verformungsfalls',
-    liste: { kennung: querschnitt.kennung, pfad: 'verformung.faelle', index },
     zahlen: [
       zahlfeld({
         wert: k.w, schritt: 1, leer: 0, angabe: feldangabe('verformungsfall', 'w'),

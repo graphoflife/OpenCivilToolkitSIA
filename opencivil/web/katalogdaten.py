@@ -40,7 +40,6 @@ from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import (
     Abscheren, Grundlage, Kopf, Pfahlart, Spitze, Tragglied, Umrechnung,
 )
-from opencivil.projekt.aufbau.kern import kennwertbereich
 from opencivil.projekt.aus_system import Stabwahl
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
@@ -434,5 +433,5 @@ def _vorlage_dict(vorlage) -> dict:
         "berechnet": vorlage.ist_berechnet,
         "aus_sorte": not vorlage.ist_berechnet and not vorlage.ist_festwert,
         # Die Grenze, wie die Felder eines Eintrags sie tragen (``felder``).
-        "angabe": kennwertbereich(vorlage).angabe(),
+        "angabe": vorlage.bereich.angabe(),
     }

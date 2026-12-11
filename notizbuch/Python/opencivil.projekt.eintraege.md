@@ -1,5 +1,5 @@
 ---
-erzeugt: cd7573436bb6
+erzeugt: 6ab8c1906f3f
 art: modul
 tags: [modul]
 ---
@@ -78,10 +78,14 @@ dem Rechnen, nach den Bereichen der Felder
 #### Beschreibung.regeln
 
 ```python
-def regeln(self, wo: str) -> None
+def regeln(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
-Die Regeln ueber mehrere Felder – ohne eigene keine. `wo` nennt den Eintrag.
+Die Regeln ueber mehrere Felder, je verletzte ein Fehler – ohne
+eigene keine. `wo` nennt den Eintrag. Ein Generator: wer nur die
+erste will, prueft die anderen nicht
+([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]). Bis 2026-12-11
+hielt die erste an, und eine zweite sah keiner.
 
 #### Beschreibung.fallnamen
 
@@ -233,12 +237,25 @@ prueft ihr Feld.
 #### MaterialEintrag.regeln
 
 ```python
-def regeln(self, wo: str) -> None
+def regeln(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Was eine Normsorte bleibt und wie ein eigenes Material heissen darf –
 vor dem Rechnen, nicht beim Oeffnen: ein abgelegtes Material mit
 falschem Namen soll sich oeffnen und umbenennen lassen.
+
+#### MaterialEintrag._kennwerte
+
+```python
+def _kennwerte(self, wo: str) -> Iterator[ProjektFehler]
+```
+
+Jede Abweichung und Ueberschreibung: ein Kennwert, den es gibt, mit
+einer Zahl in seinem Bereich ([[opencivil.material.basis#KennwertVorlage.bereich|bereich]]).
+Ein Kennwert, den es nicht gibt, ist ein Tippfehler: bis 2026-10-16
+fiel eine Abweichung «fck» still weg, und gerechnet wurde mit der
+Sorte. Bis 2026-12-11 prueft das erst das Bauen, und das Feld kannte
+die Grenze aus einer eigenen Angabe.
 
 ### kleinste_neigung
 

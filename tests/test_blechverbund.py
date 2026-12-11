@@ -32,6 +32,7 @@ from opencivil.material.basis import Baustoffart
 from opencivil.nachweis.qa_blechverbund import EINE_RICHTUNG, NICHT_GERECHNET, OHNE_BLECH, OHNE_ZUG
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.feldkatalog import feldangaben
+from opencivil.projekt.felder import bereiche_der_felder
 from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.querschnitt.bauweise import Bauweise, Mischung, bauweise
@@ -388,20 +389,21 @@ class TestOberflaeche(unittest.TestCase):
     """Was die Maske und die Vorlage vom Kern lesen."""
 
     def test_zeichen_und_grenzen(self):
+        """Was ein Mass gegen ein anderes begrenzt, steht an ihm; sagen tut es der Kern am Feld."""
         f = feldangaben(BlechdeckeEintrag)
         self.assertEqual((f["h_p"]["zeichen"], f["h_p"]["heisst"]), ("h_p", "Höhe der Rippe h_p"))
-        self.assertEqual(f["h_p"]["bis_feld"]["feld"], "h")
-        self.assertTrue(f["h_p"]["bis_feld"]["offen"])
-        self.assertEqual([x["feld"] for x in f["b_s"]["ab_felder"]], ["b_o", "b_u"])
         self.assertEqual(f["A_p"]["einheit"], "mm²/m")
         self.assertEqual(f["blech"]["stoffe"], ["profilblech"])
+        b = bereiche_der_felder(BlechdeckeEintrag)
+        self.assertEqual([(n, x.bis_feld, x.bis_offen) for n, x in b.items() if x.bis_feld],
+                         [("h_p", "h", True), ("b_o", "b_s", False), ("b_u", "b_s", True)])
 
     def test_abstand_gegen_spannweite(self):
-        f = feldangaben(QuerschnittsanalyseEintrag)
-        self.assertEqual(f["blech_a"]["bis_feld"],
-                         {"feld": "blech_L", "faktor": 0.5,
-                          "satz": "Abstand a darf nicht grösser sein als 0.5 · Spannweite L"})
-        self.assertEqual(f["blech_L"]["ab_felder"][0]["faktor"], 2.0)
+        b = bereiche_der_felder(QuerschnittsanalyseEintrag)
+        self.assertEqual(b["blech_a"].grund_gegen(3.0, b["blech_L"], 4.0),
+                         "Abstand a darf nicht grösser sein als 0.5 · Spannweite L, "
+                         "angegeben sind 3 m und 4 m.")
+        self.assertEqual(b["blech_a"].grund_gegen(2.0, b["blech_L"], 4.0), "")
 
     def test_vorlage(self):
         v = dienst.vorlage({"wahl": {"art": "blechdecke"}})

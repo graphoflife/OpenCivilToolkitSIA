@@ -12,7 +12,7 @@ from opencivil.core.protokoll import StillesProtokoll, Zwischenwerte
 from opencivil.mauerwerk import brand
 from opencivil.mauerwerk.modell import Kombinationsart
 from opencivil.projekt import Projekt
-from opencivil.projekt.feldkatalog import feldangaben
+from opencivil.projekt.felder import bereiche_der_felder
 from opencivil.projekt.mauerwerk import MauerwerkEintrag, rechteck
 from opencivil.web.mauerwerkdaten import katalog
 from tests.test_mauerwerk import befund, zeichnung
@@ -84,8 +84,8 @@ class TestUeberbindemass(unittest.TestCase):
         self.assertAlmostEqual(grad(p, w, "Überbindemass – Wand"), 30 / 40, places=6)
 
     def test_nie_mehr_als_ein_stein(self):
-        """Das Feld weist ein Überbindemass ab, länger als der Stein -- schon in der Maske."""
-        self.assertEqual(feldangaben(MauerwerkEintrag)["ue"]["bis_feld"]["feld"], "l_St")
+        """Das Feld weist ein Überbindemass ab, länger als der Stein -- es fragt den Kern."""
+        self.assertEqual(bereiche_der_felder(MauerwerkEintrag)["ue"].bis_feld, "l_St")
         p = Projekt(name="Probe")
         w = wand(p, l_St=200, ue=250)
         self.assertIn("Überbindemass ü", p.aufbauen().unfertige[w.kennung].grund)

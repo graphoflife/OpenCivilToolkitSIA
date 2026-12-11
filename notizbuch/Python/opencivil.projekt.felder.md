@@ -1,5 +1,5 @@
 ---
-erzeugt: 1137aa97f4f3
+erzeugt: 7434b50f8891
 art: modul
 tags: [modul]
 ---
@@ -113,7 +113,7 @@ Was ein Material im Feld `feld` ([[opencivil.projekt.felder#je_material|je_mater
 ### bereich
 
 ```python
-def bereich(vorgabe: Any=dataclasses.MISSING, *, heisst: str, einheit: Optional[Einheit]=None, ueber: Optional[float]=None, ab: Optional[float]=None, bis: Optional[float]=None, unter: Optional[float]=None, bis_feld: Optional[str]=None, unter_feld: Optional[str]=None, bis_faktor: float=1.0, quer_zu: Optional[Tuple[str, float]]=None, fabrik: Optional[Callable[[], Any]]=None, zeichen: Optional[str]=None, fragt: bool=False) -> Any
+def bereich(vorgabe: Any=dataclasses.MISSING, *, heisst: str, einheit: Optional[Einheit]=None, ueber: Optional[float]=None, ab: Optional[float]=None, bis: Optional[float]=None, unter: Optional[float]=None, bis_feld: Optional[str]=None, unter_feld: Optional[str]=None, bis_faktor: float=1.0, quer_zu: Optional[Tuple[str, float]]=None, fabrik: Optional[Callable[[], Any]]=None, zeichen: Optional[str]=None) -> Any
 ```
 
 Ein Feld, dessen Zahl in einem [[opencivil.core.bereich#Bereich|Bereich]] liegen muss – eine
@@ -124,12 +124,6 @@ uebersteigt, `unter_feld` eines, unter dessen Zahl sie bleibt
 ([[opencivil.core.bereich#Bereich|Bereich.bis_offen]]) – wie `bis` und `unter`. `zeichen`
 steht in einer engen Maske statt des Namens, der dann ihr Titel ist:
 «h_p» statt «Höhe der Rippe h_p» ([[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]).
-
-`fragt`: die Maske fragt den Kern, bevor sie eine Zahl nimmt, und
-weist eine ab, mit der sich der Eintrag widerspräche
-([[opencivil.web.dienst#eintrag_pruefen|eintrag_pruefen]]) – für eine Zahl, die
-eine Regel über mehrere Felder begrenzt (`regeln`), etwa die Dicke
-einer Platte, die Überdeckung und Stäbe fassen muss.
 
 ### als_groesse
 
@@ -276,6 +270,7 @@ Was fuer ein Feld es ist: `optional`, `liste`, `zuordnung`,
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.projekt.stabilitaet]]
 - [[opencivil.projekt.staebe]]
+- [[opencivil.web.dienst]]
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.systemkatalog]]

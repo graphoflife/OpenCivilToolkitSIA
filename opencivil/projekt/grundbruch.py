@@ -30,7 +30,7 @@ Gewicht des Wassers.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import List
+from typing import Iterator, List
 
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M3, KPA, M
 from opencivil.geotechnik.fundament import VORGABEN
@@ -167,7 +167,7 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
         """Die Namen der Kombinationen muessen sich unterscheiden."""
         return [Fallnamen.aus("kombinationen", "Kombination", self.kombinationen)]
 
-    def regeln(self, wo: str) -> None:
+    def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
         Haelt unmoegliche Zahlen und Namen auf, bevor daraus ein Widerstand
         wird -- was mehrere Felder zusammen betrifft; wo jede Zahl fuer sich
@@ -176,8 +176,8 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
         Kombinationen soll sich oeffnen und korrigieren lassen.
         """
         if self.L < self.b:
-            raise ProjektFehler(
+            yield ProjektFehler(
                 f"b ist die kürzere Seite des Fundaments – die Länge L = {self.L:g} m "
                 f"muss mindestens so gross sein wie die Breite b = {self.b:g} m.", wo=wo, falsch=True)
         if (satz := fehlende_festigkeit(self)) is not None:
-            raise ProjektFehler(f"{satz}.", wo=wo, falsch=True)
+            yield ProjektFehler(f"{satz}.", wo=wo, falsch=True)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 367fcf382172
+erzeugt: 5ef7dd9401f6
 art: modul
 tags: [modul]
 ---
@@ -204,12 +204,35 @@ def fehler(self) -> Optional[str]
 ```
 
 Was an Massen, Kennwerten oder der Wahl nicht geht – `None`, wenn
-alles geht. Ein Mass, das die Vorlage nicht kennt, ist ein Tippfehler:
-bis 2026-10-16 stand `B=500` still da, und gerechnet wurde mit b = 300.
-Ohne gewaehlte Platte oder Analyse rechnet der Querschnitt nicht, das
-Projekt schon – bis 2026-11-19 scheiterte daran das ganze Projekt,
-gleich nach dem Umschalten, und die Oberflaeche zeigte weiter die
-Werte der vorherigen Art.
+alles geht. Ohne gewaehlte Platte oder Analyse rechnet der Querschnitt
+nicht, das Projekt schon – bis 2026-11-19 scheiterte daran das ganze
+Projekt, gleich nach dem Umschalten, und die Oberflaeche zeigte weiter
+die Werte der vorherigen Art.
+
+#### StabquerschnittBasis.regeln
+
+```python
+def regeln(self, wo: str) -> Iterator[ProjektFehler]
+```
+
+Was an Massen oder Kennwerten falsch ist ([[opencivil.projekt.staebe#StabquerschnittBasis._widerspruch|_widerspruch]]) –
+vor dem Rechnen und am Feld, bevor es eine Zahl nimmt
+(`eintrag_pruefen` im Dienst). Ein Kennwert, der noch fehlt, ist
+nicht falsch: er gilt als null, und der Querschnitt sagt es am Ort
+([[opencivil.projekt.staebe#StabquerschnittBasis.fehler|fehler]]), waehrend das System ohne ihn rechnet. Bis
+2026-12-11 sah das erst das Bauen, und das Feld kannte die Grenzen
+aus einer eigenen Angabe.
+
+#### StabquerschnittBasis._widerspruch
+
+```python
+def _widerspruch(self, kennwerte: Mapping[str, float]) -> Optional[str]
+```
+
+Was an Massen oder an `kennwerte` nicht geht – `None`, wenn
+alles geht. Ein Mass, das die Vorlage nicht kennt, ist ein
+Tippfehler: bis 2026-10-16 stand `B=500` still da, und gerechnet
+wurde mit b = 300.
 
 ### MitStaeben
 

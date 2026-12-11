@@ -1,5 +1,5 @@
 ---
-erzeugt: 0b8f96f18a50
+erzeugt: fc86f655eed0
 art: modul
 tags: [modul]
 ---
@@ -233,7 +233,7 @@ Die Bauteile, deren Querschnitt die Platte nimmt – keine.
 #### QuerschnittEintrag.regeln
 
 ```python
-def regeln(self, wo: str) -> None
+def regeln(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Haelt unmoegliche Abmessungen und Namen auf, bevor daraus ein

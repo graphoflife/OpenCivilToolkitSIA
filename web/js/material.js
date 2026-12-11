@@ -187,12 +187,9 @@ export function materialEditor(material) {
       feld('Bezeichnung', namensfeld({
         wert: material.name || material.sorte, gesperrt,
         titel: gesperrt ? `Eine ${fest.klein} trägt zwingend ihre Sortenbezeichnung` : '',
-        pruefen: (name) => {
-          if (katalog('materialarten', material.art, 'anlegen').includes(name)) {
-            return `Den Namen «${name}» trägt eine ${fest.klein}`;
-          }
-          return vergeben(material, name) ? `Den Namen «${name}» trägt schon ein anderes Material` : '';
-        },
+        // Ob ein eigenes Material wie eine Normsorte heisst, sagt der Kern
+        // (geprueftTun); hier nur, was das Projekt sieht.
+        pruefen: (name) => (vergeben(material, name) ? `Den Namen «${name}» trägt schon ein anderes Material` : ''),
         setzen: (name) => eintragAendern(material.kennung, (m) => { m.name = name; }),
       })),
     ]),

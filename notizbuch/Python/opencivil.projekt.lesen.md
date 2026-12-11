@@ -1,5 +1,5 @@
 ---
-erzeugt: b18adbea98b5
+erzeugt: 5681462d528d
 art: modul
 tags: [modul]
 ---
@@ -113,7 +113,17 @@ Ein Text, eine Zahl, ein Schalter, eine Wahl – und was an seinem Feld steht.
 def inhalt_pruefen(eintrag: Any, wo: str, ohne: Iterable[str]=()) -> None
 ```
 
-Prueft, was erst das Rechnen braucht – nach der Form, vor jedem Rechnen:
+Haelt beim ersten der [[opencivil.projekt.lesen#widersprueche|widersprueche]] an – die anderen rechnet es
+gar nicht erst.
+
+### widersprueche
+
+```python
+def widersprueche(eintrag: Any, wo: str, ohne: Iterable[str]=()) -> Iterator[ProjektFehler]
+```
+
+Was erst das Rechnen braucht – nach der Form, vor jedem Rechnen, je
+Grund ein Fehler:
 jede Zahl gegen ihren Bereich ([[opencivil.projekt.felder#bereich|bereich]])
 – eine Liste davon mit mindestens einer –, jeden Eintrag darin ebenso,
 jede gegen das Feld, das sie begrenzt
@@ -128,6 +138,10 @@ Material und jedes Bauteil fuer sich
 
 Zuerst der Name, wo einer Pflicht ist ([[opencivil.projekt.lesen#_ist_name|_ist_name]]): leer oder nur
 Leerzeichen sagt «noch kein Name», wie das Namensfeld ihn abweist.
+
+Jeder Grund, nicht nur der erste: hinter einem Widerspruch, der schon
+dastand, saehe sonst keiner einen neuen (`eintrag_pruefen` im Dienst).
+Bis 2026-12-11 hielt die Pruefung beim ersten an.
 
 ### _ist_name
 
@@ -158,6 +172,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau]]
+- [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]

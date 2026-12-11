@@ -275,13 +275,8 @@ class TestFelder(unittest.TestCase):
 
     def test_die_angaben_der_maske(self):
         felder = feldangaben(QuerschnittsanalyseEintrag)
-        self.assertEqual(felder["duebel_d"]["bis_feld"], {
-            "feld": "duebel_h", "faktor": 0.25,
-            "satz": "Durchmesser d darf nicht grösser sein als 0.25 · Länge h_D"})
-        self.assertEqual(felder["duebel_h"]["ab_felder"], [{
-            "feld": "duebel_d", "faktor": 4.0,
-            "satz": "Länge h_D darf nicht kleiner sein als 4 · Durchmesser d"}])
         self.assertEqual((felder["duebel_d"]["ab"], felder["duebel_d"]["bis"]), (16.0, 25.0))
+        self.assertNotIn("bis_feld", felder["duebel_d"])
 
     def test_zu_kurz_haelt_die_rechnung_an(self):
         p = projekt()
@@ -296,8 +291,8 @@ class TestFelder(unittest.TestCase):
     def test_ohne_faktor_wie_bisher(self):
         a = Bereich("α_min", bis_feld="alpha_max")
         b = Bereich("α_max")
-        self.assertEqual(a.gegen(b), ("α_min darf nicht grösser sein als α_max",
-                                      "α_max darf nicht kleiner sein als α_min"))
+        self.assertEqual(a.grund_gegen(50.0, b, 45.0),
+                         "α_min darf nicht grösser sein als α_max, angegeben sind 50 und 45.")
         d = Bereich("Durchmesser d", einheit=MM, bis_feld="duebel_h", bis_faktor=0.25)
         h = Bereich("Länge h_D", einheit=MM)
         self.assertEqual(d.grund_gegen(25.0, h, 100.0), "")

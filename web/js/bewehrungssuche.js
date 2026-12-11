@@ -9,10 +9,10 @@
  */
 
 import { api } from './api.js';
-import { erklaerung, feld, hakenSchalter, wahlSchalter } from './bausteine.js';
 import {
-  el, grenzeVerletzt, melden, zahlfeld,
-} from './dom.js';
+  erklaerung, feld, geprueftTun, hakenSchalter, wahlSchalter,
+} from './bausteine.js';
+import { el, melden, zahlfeld } from './dom.js';
 import {
   aendern, eintragAendern, feldangabe, katalog, kernAntwort, projektAendern, zustand,
 } from './zustand.js';
@@ -67,25 +67,26 @@ function automatikInhalt(querschnitt) {
 
   // Die Teilungen als Text: «100, 150» liest und tippt sich schneller als
   // eine Liste aus Zahlenfeldern mit Plus- und Minusknöpfen. Was keine
-  // Teilung ist, weist das Feld ab, und die alten bleiben -- bis 2026-11-19
-  // wurde aus «-150» still 150 und aus «abc» nichts. Leer gelassen: die
-  // alten wieder, wie bei einem Zahlenfeld.
+  // Teilung ist, weist das Feld ab, mit dem Satz des Kerns, und die alten
+  // bleiben -- bis 2026-11-19 wurde aus «-150» still 150 und aus «abc»
+  // nichts. Leer gelassen: die alten wieder, wie bei einem Zahlenfeld.
   const teilungsfeld = (feld, titel) => {
     const alt = (querschnitt[feld] || []).join(', ');
     return el('input', {
       type: 'text', value: alt, title: titel,
       on: {
-        change: (e) => {
+        change: async (e) => {
           const teile = e.target.value.split(/[\s,;]+/).filter(Boolean);
           const zahlen = teile.map(Number);
           const keine = teile.find((_, i) => !Number.isFinite(zahlen[i]));
-          const grund = keine !== undefined ? `«${keine}» ist keine Zahl`
-            : zahlen.map((z) => grenzeVerletzt(feldangabe('querschnitt', feld), z)).find(Boolean);
-          if (teile.length && !grund) {
-            aendern((q) => { q[feld] = zahlen; });
+          if (!teile.length) {
+            e.target.value = alt;
             return;
           }
-          if (grund) melden(`${grund}: «${alt}» bleibt.`, true);
+          const grund = keine !== undefined ? `«${keine}» ist keine Zahl`
+            : await geprueftTun(() => aendern((q) => { q[feld] = zahlen; }));
+          if (!grund) return;
+          melden(`${grund}: «${alt}» bleibt.`, true);
           e.target.value = alt;
         },
       },

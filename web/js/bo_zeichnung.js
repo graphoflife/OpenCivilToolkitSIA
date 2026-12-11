@@ -295,18 +295,6 @@ export function bodenText(s, klasse = 'boeschungsschicht') {
 }
 
 /**
- * Wogegen ein Feld mehrerer gewählter Schichten prüft: gegen die Zahl, die
- * alle zugleich einhalten -- die kleinste, wo ein anderes Feld es nach oben
- * begrenzt (`bis_feld`), die grösste, wo nach unten (`ab_felder`). So weist
- * schon das Feld γ eine Zahl über einem der γ_g ab.
- */
-function nebenDer(angabe, gewaehlt) {
-  const je = (feld, f) => ({ [feld]: f(...gewaehlt.map((e) => e[feld])) });
-  return Object.assign({}, angabe.bis_feld ? je(angabe.bis_feld.feld, Math.min) : {},
-    ...(angabe.ab_felder || []).map((g) => je(g.feld, Math.max)));
-}
-
-/**
  * Die Felder des Bodens, für die Vorlage des Werkzeugs wie für gewählte
  * Schichten (`gewaehlt`): das Verhalten, darunter die Werte, die es liest --
  * bei verschiedenem Verhalten nur die, die alle lesen. Der Hang einer
@@ -324,7 +312,7 @@ export function bodenFelder(gewaehlt, wert, setzen, klasse = 'boeschungsschicht'
       const angabe = feldangabe(klasse, feld);
       return cadZeile(angabe.zeichen, zahlfeldMitVar({
         wert: wert(feld), schritt: SCHRITT[feld], angabe, titel: TITEL[feld] || angabe.heisst,
-        neben: nebenDer(angabe, gewaehlt), beiAenderung: setzen(feld),
+        beiAenderung: setzen(feld),
       }), angabe.einheit || '');
     }),
   ];
@@ -355,8 +343,7 @@ function rasterFelder(gewaehlt, wert, setzen) {
     ...RASTERFELDER.map(([feld, schritt]) => {
       const angabe = feldangabe('suchraster', feld);
       return cadZeile(angabe.zeichen, zahlfeldMitVar({
-        wert: wert(feld), schritt, angabe, titel: angabe.heisst, neben: nebenDer(angabe, gewaehlt),
-        beiAenderung: setzen(feld),
+        wert: wert(feld), schritt, angabe, titel: angabe.heisst, beiAenderung: setzen(feld),
       }), angabe.einheit || '');
     }),
     schalterzeile('Suche', jaNein(wert('suchen'), setzen('suchen'),

@@ -57,7 +57,6 @@ function fallZeile(analyse, index) {
   });
   return fallzeile({
     fall: k, aendern, was: 'Lastfall', nameTitel: 'Bezeichnung des Lastfalls',
-    liste: { kennung: analyse.kennung, pfad: 'schubflussfaelle', index },
     zahlen: [...zahlen, phi].filter(Boolean),
     unten: [werte],
     entfernenTitel: 'Lastfall entfernen',

@@ -112,8 +112,7 @@ class Mass:
         if not math.isfinite(wert):
             return f"{self.heisst} muss eine Zahl sein, nicht {wert:g}."
         if self.ganzzahlig and not float(wert).is_integer():
-            return (f"{self.heisst} muss eine ganze Zahl sein, "
-                    f"angegeben ist {self.bereich.zahl(wert)}.")
+            return self.bereich.grund_ganz(wert)
         return self.bereich.grund(wert)
 
     def als_dict(self) -> Dict[str, Any]:

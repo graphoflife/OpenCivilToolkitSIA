@@ -35,10 +35,11 @@ EIGENSTAENDIG NUTZBAR::
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import traceback
 from dataclasses import dataclass, field
-from typing import Any, Dict, Mapping, Optional, Sequence
+from typing import Any, Dict, Iterator, List, Mapping, Optional, Sequence
 
 from opencivil import bewehrungssuche
 from opencivil.bericht.latex_dokument import als_tex
@@ -48,8 +49,9 @@ from opencivil.core.sprache import satzanfang
 from opencivil.projekt import FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
 from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
-from opencivil.projekt.lesen import inhalt_pruefen
-from opencivil.projekt.meldung import ort_von
+from opencivil.projekt.felder import art_von, typen_der_felder
+from opencivil.projekt.lesen import inhalt_pruefen, widersprueche
+from opencivil.projekt.meldung import ort, ort_von
 from opencivil.projekt.staebe import MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
@@ -325,53 +327,65 @@ def verweise(projekt: Projekt, kennung: str) -> Dict[str, Any]:
 
 
 @anfrage
-def fallname(projekt: Projekt, kennung: str, pfad: str, index: int, name: str) -> Dict[str, Any]:
+def eintrag_pruefen(liste: str, alt: dict, neu: dict) -> Dict[str, Any]:
     """
-    Ob ein Fall so heissen darf: ``{projekt, kennung, pfad, index, name}``
-    hinein -- das Bauteil, die Liste darin (``knickfaelle``,
-    ``verformung.faelle``), der Fall und der neue Name --, ``{grund}`` hinaus,
-    leer, wenn er darf. Das Namensfeld fragt, bevor es einen Namen
-    uebernimmt; die Regel ist dieselbe wie vor dem Rechnen
-    (:mod:`~opencivil.projekt.fallnamen`).
-    """
-    bauteil = projekt.bauteil(kennung)
-    for liste in bauteil.fallnamen():
-        if liste.pfad == pfad and 0 <= index < len(liste.namen):
-            return {"grund": liste.grund(index, name)}
-    raise DienstFehler(400, f"Einen Fall {index + 1} unter '{pfad}' hat {bauteil.name} nicht.")
+    Was an einem Eintrag falsch wuerde, wenn ein Feld ihn so aenderte:
+    ``{liste, alt, neu}`` hinein -- die Liste des Projekts, in der er steht
+    (``querschnitte``, ``materialien`` …), der Eintrag, wie er ist, und wie
+    er wuerde --, ``{grund}`` hinaus, leer, wenn nichts Neues. Ein Feld
+    fragt so, bevor es eine Zahl nimmt, ebenso das Namensfeld eines Falls;
+    die Regeln sind dieselben wie vor dem Rechnen
+    (:func:`~opencivil.projekt.lesen.widersprueche`).
 
+    Was nur fehlt, zaehlt nicht, nur ein Widerspruch (``falsch``), und nur
+    einer mehr als vorher: eine Zahl, die einen schon falschen Eintrag nicht
+    falscher macht, nimmt das Feld -- sonst kaeme man aus einem Widerspruch
+    nicht Schritt fuer Schritt heraus, denn sein Satz nennt oft die Zahl, die
+    sich gerade aendert. Ein neuer Name eines Falls sagt, wo der andere steht
+    (:meth:`~opencivil.projekt.fallnamen.Fallnamen.grund`, Benutzer,
+    2026-11-19).
 
-@anfrage
-def eintrag_pruefen(projekt: Projekt, eintrag: dict) -> Dict[str, Any]:
+    Das Projekt braucht es nicht: jede dieser Regeln liest nur den Eintrag.
+    Bis 2026-12-11 las die Anfrage das ganze Projekt, im Pruefprojekt 27 ms
+    je Feld, sah hinter einem Widerspruch, der schon dastand, keinen neuen,
+    und fand kein Material; der Name eines Falls hatte eine eigene Anfrage.
     """
-    Was sich an einem Bauteil widerspräche, wenn ein Feld es so änderte:
-    ``{projekt, eintrag}`` hinein -- das Projekt, wie es ist, und das
-    Bauteil mit der neuen Zahl --, ``{grund}`` hinaus, leer, wenn nichts
-    Neues. Was nur fehlt, zählt nicht, nur ein Widerspruch (``falsch``), und
-    nur einer, den die Änderung bringt: stand derselbe schon vorher da, sagt
-    ihn die Meldung am Ort. Ein Feld, das fragt (``fragt`` in
-    :func:`~opencivil.projekt.feldkatalog.feldangaben`), nimmt seine Zahl erst
-    danach; die Regel ist dieselbe wie vor dem Rechnen
-    (:func:`~opencivil.projekt.lesen.inhalt_pruefen`), wie beim Namen eines
-    Falls (:func:`fallname`).
-    """
-    alt = projekt.bauteil(str(eintrag.get("kennung") or ""))
-    wo = ort_von(alt)
+    klasse = _eintragsklasse(liste)
+    vorher = klasse.aus_dict(alt, ort(klasse, alt))
+    wo = ort_von(vorher)
     try:
-        neu = type(alt).aus_dict(eintrag, wo)
+        nachher = klasse.aus_dict(neu, wo)
     except ProjektFehler as fehler:
         return {"grund": satzanfang(fehler.grund_bei(wo))}
-    grund = _widerspruch(neu, wo)
-    return {"grund": "" if grund == _widerspruch(alt, wo) else grund}
+    if grund := next(_neue_fallnamen(vorher, nachher), ""):
+        return {"grund": grund}
+    alte, neue = _falsch(vorher, wo), _falsch(nachher, wo)
+    if len(neue) <= len(alte):
+        return {"grund": ""}
+    return {"grund": next((g for g in neue if g not in alte), neue[-1])}
 
 
-def _widerspruch(eintrag: Any, wo: str) -> str:
-    """Womit sich ``eintrag`` widerspricht -- leer, wenn nichts, auch wenn ihm nur etwas fehlt."""
-    try:
-        inhalt_pruefen(eintrag, wo)
-    except ProjektFehler as fehler:
-        return satzanfang(fehler.grund_bei(wo)) if fehler.falsch else ""
-    return ""
+def _eintragsklasse(liste: str) -> type:
+    """Die Klasse der Eintraege in der Liste ``liste`` des Projekts -- sonst die Anfrage falsch."""
+    art, klasse = art_von(typen_der_felder(Projekt).get(liste))
+    if art != "liste" or not dataclasses.is_dataclass(klasse):
+        raise DienstFehler(400, f"Eine Liste von Einträgen «{liste}» hat ein Projekt nicht.")
+    return klasse
+
+
+def _neue_fallnamen(vorher: Any, nachher: Any) -> Iterator[str]:
+    """Warum ein Fall, dessen Name neu ist, so nicht heissen darf -- je Liste der Faelle."""
+    alte = {l.pfad: [name for name, _ in l.namen] for l in vorher.fallnamen()}
+    for liste in nachher.fallnamen():
+        bisher = alte.get(liste.pfad, [])
+        for i, (name, _) in enumerate(liste.namen):
+            if (i >= len(bisher) or bisher[i] != name) and (grund := liste.grund(i, name)):
+                yield grund
+
+
+def _falsch(eintrag: Any, wo: str) -> List[str]:
+    """Womit sich ``eintrag`` widerspricht, je Grund ein Satz -- ohne, was ihm nur fehlt."""
+    return [satzanfang(f.grund_bei(wo)) for f in widersprueche(eintrag, wo) if f.falsch]
 
 
 @anfrage

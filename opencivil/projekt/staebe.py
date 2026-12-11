@@ -33,7 +33,7 @@ from __future__ import annotations
 import copy
 import math
 from dataclasses import dataclass, field, replace
-from typing import Any, ClassVar, Dict, List, Mapping, Optional, Sequence, Tuple
+from typing import Any, ClassVar, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import KN, KNM
 from opencivil.core.wahl import Wahl
@@ -231,15 +231,35 @@ class StabquerschnittBasis(Beschreibung):
     def fehler(self) -> Optional[str]:
         """
         Was an Massen, Kennwerten oder der Wahl nicht geht -- ``None``, wenn
-        alles geht. Ein Mass, das die Vorlage nicht kennt, ist ein Tippfehler:
-        bis 2026-10-16 stand ``B=500`` still da, und gerechnet wurde mit b = 300.
-        Ohne gewaehlte Platte oder Analyse rechnet der Querschnitt nicht, das
-        Projekt schon -- bis 2026-11-19 scheiterte daran das ganze Projekt,
-        gleich nach dem Umschalten, und die Oberflaeche zeigte weiter die
-        Werte der vorherigen Art.
+        alles geht. Ohne gewaehlte Platte oder Analyse rechnet der Querschnitt
+        nicht, das Projekt schon -- bis 2026-11-19 scheiterte daran das ganze
+        Projekt, gleich nach dem Umschalten, und die Oberflaeche zeigte weiter
+        die Werte der vorherigen Art.
         """
         if self.art.aus_bauteil and not self.bezug:
             return f"noch keine {self.art.bauteil} gewählt."
+        return self._widerspruch({**{k.kurzname: 0.0 for k in self.KENNWERTE}, **self.kennwerte})
+
+    def regeln(self, wo: str) -> Iterator[ProjektFehler]:
+        """
+        Was an Massen oder Kennwerten falsch ist (:meth:`_widerspruch`) --
+        vor dem Rechnen und am Feld, bevor es eine Zahl nimmt
+        (``eintrag_pruefen`` im Dienst). Ein Kennwert, der noch fehlt, ist
+        nicht falsch: er gilt als null, und der Querschnitt sagt es am Ort
+        (:meth:`fehler`), waehrend das System ohne ihn rechnet. Bis
+        2026-12-11 sah das erst das Bauen, und das Feld kannte die Grenzen
+        aus einer eigenen Angabe.
+        """
+        if (grund := self._widerspruch(self.kennwerte)) is not None:
+            yield ProjektFehler(grund, wo=wo, falsch=True)
+
+    def _widerspruch(self, kennwerte: Mapping[str, float]) -> Optional[str]:
+        """
+        Was an Massen oder an ``kennwerte`` nicht geht -- ``None``, wenn
+        alles geht. Ein Mass, das die Vorlage nicht kennt, ist ein
+        Tippfehler: bis 2026-10-16 stand ``B=500`` still da, und gerechnet
+        wurde mit b = 300.
+        """
         if self.art is Querschnittsart.VORLAGE:
             vorlage = self.stabvorlage()
             fremd = [k for k in self.masse if k not in vorlage.vorgaben()]
@@ -249,13 +269,12 @@ class StabquerschnittBasis(Beschreibung):
             return vorlage.pruefen(self.masse_mit_vorgaben())
         if self.art is Querschnittsart.KENNWERTE:
             namen = [k.kurzname for k in self.KENNWERTE]
-            fremd = [k for k in self.kennwerte if k not in namen]
+            fremd = [k for k in kennwerte if k not in namen]
             if fremd:
                 return (f"einen Kennwert «{fremd[0]}» gibt es nicht. "
                         f"Möglich sind: {', '.join(namen)}.")
             for k in self.KENNWERTE:
-                grund = k.bereich.grund(self.kennwerte.get(k.kurzname, 0.0))
-                if grund:
+                if k.kurzname in kennwerte and (grund := k.bereich.grund(kennwerte[k.kurzname])):
                     return grund
         return None
 

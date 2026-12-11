@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c5576160fac
+erzeugt: eb87d3333f41
 art: modul
 tags: [modul]
 ---
@@ -24,12 +24,13 @@ Benutzer, und ein von selbst angehaengtes «(2)» stuende danach in seinem
 Bericht. Eine Regel, an zwei Orten gefragt:
 
 * am Namensfeld, bevor es einen Namen uebernimmt ([[opencivil.projekt.fallnamen#Fallnamen.grund|Fallnamen.grund]],
-  `fallname` im Dienst). Bis 2026-11-19 nahm das Feld jeden Namen, und erst
-  das Bauteil sagte oben im Fenster, dass er doppelt ist – die sechs Fenster
-  der Spannung-Dehnung-Analysen teilen sich aber eine Liste, und der
-  Doppelgaenger stand oft in einem, das nicht offen war. Darum sagt die
-  Meldung, wo der andere steht (Benutzer, 2026-11-19);
-* vor dem Rechnen ([[opencivil.projekt.fallnamen#Fallnamen.pruefen|Fallnamen.pruefen]]), fuer eine bearbeitete Datei.
+  `eintrag_pruefen` im Dienst, fuer jeden Fall, dessen Name neu ist; bis
+  2026-12-11 hatte es eine eigene Anfrage). Bis 2026-11-19 nahm das Feld
+  jeden Namen, und erst das Bauteil sagte oben im Fenster, dass er doppelt
+  ist – die sechs Fenster der Spannung-Dehnung-Analysen teilen sich aber
+  eine Liste, und der Doppelgaenger stand oft in einem, das nicht offen
+  war. Darum sagt die Meldung, wo der andere steht (Benutzer, 2026-11-19);
+* vor dem Rechnen ([[opencivil.projekt.fallnamen#Fallnamen.widersprueche|Fallnamen.widersprueche]]), fuer eine bearbeitete Datei.
   Nicht beim Oeffnen: ein Projekt, das sich wegen zweier gleicher Namen
   nicht mehr oeffnen liesse, waere schlimmer als eine Meldung.
 
@@ -70,13 +71,14 @@ def grund(self, index: int, name: str) -> str
 Warum der Fall an `index` nicht `name` heissen darf – leer, wenn
 er darf. Fuer das Namensfeld: der Name gegen jeden anderen der Liste.
 
-#### Fallnamen.pruefen
+#### Fallnamen.widersprueche
 
 ```python
-def pruefen(self, wo: str) -> None
+def widersprueche(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
-Vor dem Rechnen: jeder Name gegen die vor ihm. `wo` nennt das Bauteil.
+Vor dem Rechnen: jeder Name gegen die vor ihm, je doppelter ein
+Fehler. `wo` nennt das Bauteil.
 
 #### Fallnamen._grund
 

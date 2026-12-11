@@ -66,11 +66,16 @@ class TestStreng(unittest.TestCase):
         self.assertIn("'duktilitaet' ist ein Schalter", text)
 
     def test_eine_ganze_zahl_wird_nicht_abgeschnitten(self):
+        """
+        Mit dem Namen des Feldes, wo es einen hat: denselben Satz hört das
+        Zahlenfeld (``eintrag_pruefen``). Bis 2026-12-11 stand dort die
+        Kennung, «'alpha_min' muss eine ganze Zahl sein, nicht 35.7».
+        """
         roh = platte_roh()
         roh["querschnitte"][0]["querkraftbewehrung"]["alpha_min"] = 35.7
-        text = meldung(roh)
-        self.assertIn("'alpha_min' muss eine ganze Zahl sein, nicht 35.7", text)
-        self.assertIn("Bügel: 'alpha_min'", text)
+        self.assertIn("Bügel: α_min muss eine ganze Zahl sein, angegeben ist 35.7°", meldung(roh))
+        roh["querschnitte"][0]["querkraftbewehrung"]["alpha_min"] = "35"
+        self.assertIn("Bügel: 'alpha_min' muss eine ganze Zahl sein, nicht '35'", meldung(roh))
 
     def test_eine_ganze_gleitkommazahl_ist_eine_ganze_zahl(self):
         roh = platte_roh()

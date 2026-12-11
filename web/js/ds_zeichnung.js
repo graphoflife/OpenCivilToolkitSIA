@@ -173,18 +173,17 @@ function umriss(kennung) {
 /**
  * Dicke und Seite der Stufe eines Plattenbereichs -- `wert(feld)` ist, was
  * gilt, `setzen(feld)` schreibt: in die gewählten oder in die Vorgabe für
- * den nächsten. Die Dicke der gewählten fragt den Kern (`pruefen`), bevor
- * sie eine Zahl nimmt: ein Bereich, der Überdeckung und Stäbe nicht fasst,
+ * den nächsten. Die Dicke der gewählten fragt den Kern, bevor sie eine Zahl
+ * nimmt, wie jedes Feld: ein Bereich, der Überdeckung und Stäbe nicht fasst,
  * ist falsch. Das Bild der Seite steht bei einer Bodenplatte auf dem Kopf:
  * dort steht die Stütze oben.
  */
-function bereichFelder(a, wert, setzen, pruefen = null) {
+function bereichFelder(a, wert, setzen) {
   const angabe = feldangabe('plattenbereich', 'h');
   const boden = eintragVon(a.ds.kennung)?.plattenart === 'bodenplatte';
   return [
     cadZeile('Dicke h', zahlfeldMitVar({
       wert: wert('h'), angabe, titel: 'Die Dicke der Platte im Bereich', beiAenderung: setzen('h'),
-      pruefen: angabe.fragt && pruefen ? pruefen('h') : null,
     }), angabe.einheit || ''),
     schalterzeile('Stufe', wahlSchalter({
       werte: katalog('durchstanzen', 'seiten'), gewaehlt: wert('seite'),
@@ -222,8 +221,8 @@ function teilEigenschaften(a, z, kennungen, liste) {
   const bereiche = liste === 'plattenbereiche';
   const inhalt = [];
   if (bereiche) {
-    const { wert, setzen, pruefen } = zugleich(a, z, liste, kennungen);
-    inhalt.push(...bereichFelder(a, wert, setzen, pruefen));
+    const { wert, setzen } = zugleich(a, z, liste, kennungen);
+    inhalt.push(...bereichFelder(a, wert, setzen));
   }
   inhalt.push(el('p.cad-hinweis-klein', {
     text: einzeln ? 'Eine Ecke verschiebt man, indem man auf sie klickt; '

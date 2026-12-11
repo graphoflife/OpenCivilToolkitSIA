@@ -1,5 +1,5 @@
 ---
-erzeugt: 910b8f106f05
+erzeugt: 6a6a9d63adfd
 art: modul
 tags: [modul]
 ---
@@ -488,29 +488,15 @@ def ziele(self) -> List[str]
 Was ein Lauf fuer dieses Bauteil rechnet: was es vorab herleitet, seine
 Nachweise ([[opencivil.projekt.aufbau.kern#Bauteil|nachweise]]), dann die weiteren Ziele.
 
-### kennwertbereich
-
-```python
-def kennwertbereich(vorlage: KennwertVorlage) -> Bereich
-```
-
-Wo ein Kennwert eines Baustoffs liegen muss: ueber null. Festigkeiten,
-Moduln, Dehnungen, Teilsicherheitsbeiwerte sind ihrer Natur nach
-positiv; eine Null oder ein negativer Wert liefert keine falsche Zahl,
-sondern gar keine – gamma_c = 0 endete in einem ZeroDivisionError, ein
-negatives f_ck in einer komplexen Wurzel. Beides kam als Absturzmeldung
-beim Benutzer an.
-
-Der Aufbau prueft damit jede Abweichung und Ueberschreibung
-([[opencivil.projekt.aufbau.kern#baustoff_bauen|baustoff_bauen]]), die Oberflaeche liest dieselbe Grenze aus dem
-Katalog (`materialarten`) und weist eine Null schon am Feld ab. Bis
-2026-11-19 fuehrten die Pfeile dort bis 0.
-
 ### baustoff_bauen
 
 ```python
 def baustoff_bauen(eintrag: MaterialEintrag, symbol_index: str, wo: str) -> Baustoff
 ```
+
+Das Material als Baustoff, mit seinen Abweichungen – erst nach seinen
+Regeln ([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]): ein Kennwert,
+den es nicht gibt, oder eine Zahl ausserhalb seines Bereichs haelt hier an.
 
 ### material
 
@@ -720,7 +706,6 @@ Feldes; `mehr` fuer die Analyse.
 
 - [[opencivil.boeschung.werk]]
 - [[opencivil.core.berechnung]]
-- [[opencivil.core.bereich]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
@@ -740,6 +725,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
+- [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.projekt]]
@@ -767,6 +753,5 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.web.erdbebendaten]]
-- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.zeichendaten]]
 - [[opencivil.web.zeichengeometrie]]

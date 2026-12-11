@@ -18,12 +18,13 @@ Benutzer, und ein von selbst angehaengtes «(2)» stuende danach in seinem
 Bericht. Eine Regel, an zwei Orten gefragt:
 
 * am Namensfeld, bevor es einen Namen uebernimmt (:meth:`Fallnamen.grund`,
-  ``fallname`` im Dienst). Bis 2026-11-19 nahm das Feld jeden Namen, und erst
-  das Bauteil sagte oben im Fenster, dass er doppelt ist -- die sechs Fenster
-  der Spannung-Dehnung-Analysen teilen sich aber eine Liste, und der
-  Doppelgaenger stand oft in einem, das nicht offen war. Darum sagt die
-  Meldung, wo der andere steht (Benutzer, 2026-11-19);
-* vor dem Rechnen (:meth:`Fallnamen.pruefen`), fuer eine bearbeitete Datei.
+  ``eintrag_pruefen`` im Dienst, fuer jeden Fall, dessen Name neu ist; bis
+  2026-12-11 hatte es eine eigene Anfrage). Bis 2026-11-19 nahm das Feld
+  jeden Namen, und erst das Bauteil sagte oben im Fenster, dass er doppelt
+  ist -- die sechs Fenster der Spannung-Dehnung-Analysen teilen sich aber
+  eine Liste, und der Doppelgaenger stand oft in einem, das nicht offen
+  war. Darum sagt die Meldung, wo der andere steht (Benutzer, 2026-11-19);
+* vor dem Rechnen (:meth:`Fallnamen.widersprueche`), fuer eine bearbeitete Datei.
   Nicht beim Oeffnen: ein Projekt, das sich wegen zweier gleicher Namen
   nicht mehr oeffnen liesse, waere schlimmer als eine Meldung.
 
@@ -34,7 +35,7 @@ Eintrags, ohne eigene keine).
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Callable, Iterable, Tuple
+from typing import Any, Callable, Iterable, Iterator, Tuple
 
 from opencivil.core.wert import kennung_aus
 from opencivil.projekt.meldung import ProjektFehler
@@ -77,14 +78,18 @@ class Fallnamen:
         """
         return self._grund(name, (*self.vergeben, *self.namen[:index], *self.namen[index + 1:]))
 
-    def pruefen(self, wo: str) -> None:
-        """Vor dem Rechnen: jeder Name gegen die vor ihm. ``wo`` nennt das Bauteil."""
+    def widersprueche(self, wo: str) -> Iterator[ProjektFehler]:
+        """
+        Vor dem Rechnen: jeder Name gegen die vor ihm, je doppelter ein
+        Fehler. ``wo`` nennt das Bauteil.
+        """
         for i, (name, _) in enumerate(self.namen):
             grund = self._grund(name, (*self.vergeben, *self.namen[:i]))
             if grund:
-                raise ProjektFehler(
+                yield ProjektFehler(
                     f"{grund}. Die Nachweise legen ihre Ergebnisse unter dem "
-                    f"Fallnamen ab – zwei solche Namen ergäben eine Zeile statt zwei.", wo=wo, falsch=True)
+                    f"Fallnamen ab – zwei solche Namen ergäben eine Zeile statt zwei.",
+                    wo=wo, falsch=True)
 
     def _grund(self, name: str, andere: Iterable[Benannt]) -> str:
         """«Feld» ist als Verformungsfall schon vergeben -- oder leer."""

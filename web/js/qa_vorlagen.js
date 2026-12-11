@@ -38,7 +38,7 @@ import { api } from './api.js';
 import { hakenSchalter, materialliste, wahlBlock } from './bausteine.js';
 import { pfad } from './cad_ansicht.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
-import { el, grenzeVerletzt, melden, svgEl, zahlfeld } from './dom.js';
+import { el, melden, svgEl, zahlfeld } from './dom.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { BLECHDECKE, MASSE, STOFFE } from './qa_blechdecke.js';
 import { PROFIL, drehZeilen } from './qa_profile.js';
@@ -257,34 +257,35 @@ function gesperrt(aus, zeilen) {
  * aus dem Kern (`angabe`), wie bei jedem Feld; `mass.titel` ist sein
  * Titel, wo die Zeile nur ein Zeichen zeigt.
  *
- * Beim Tippen geht nur eine Zahl in die Skizze, die das Feld auch nimmt.
- * Nimmt es eine nicht, zeigt es wieder die zuletzt übernommene: die
- * Seitenleiste baut sich beim Tippen nicht neu, und das Feld kennt sonst
- * nur die Zahl, mit der es aufging. Begrenzt ein Mass ein anderes -- die
- * Rippe einer Decke ist niedriger als die Decke --, stehen die Masse in
- * `neben`.
+ * Beim Tippen geht jede Zahl in die Skizze; was an ihr nicht geht, sagt der
+ * Kern unter der Skizze -- die Rippe einer Decke höher als die Decke --,
+ * und eingesetzt wird erst, was er nimmt. Nach dem Tippen zeigt das Feld
+ * die zuletzt übernommene Zahl: die Seitenleiste baut sich beim Tippen
+ * nicht neu, und das Feld kennt sonst nur die Zahl, mit der es aufging.
+ * Bis 2026-12-11 prüfte das Feld die Grenzen selbst, und die Skizze bekam
+ * nur, was es nahm.
  */
-function massFeld(mass, wert, setzen, neben = {}) {
+function massFeld(mass, wert, setzen) {
   let gilt = wert;
   const nehmen = (x) => {
     gilt = x;
     setzen(x);
   };
   const feld = zahlfeld({
-    wert, schritt: mass.schritt, angabe: mass.angabe, titel: mass.titel, neben, beiAenderung: nehmen,
+    wert, schritt: mass.schritt, angabe: mass.angabe, titel: mass.titel, beiAenderung: nehmen,
   });
   const eingabe = feld.querySelector('input');
   eingabe?.addEventListener('input', (e) => {
     const w = Number(e.target.value);
-    if (e.target.value.trim() !== '' && Number.isFinite(w) && !grenzeVerletzt(mass.angabe, w, neben)) nehmen(w);
+    if (e.target.value.trim() !== '' && Number.isFinite(w)) nehmen(w);
   });
   eingabe?.addEventListener('change', () => { eingabe.value = String(gilt); });
   return feld;
 }
 
 /** Die Zeile eines Masses: sein Name, sein Feld, seine Einheit. */
-function massZeile(mass, wert, setzen, neben = {}) {
-  return cadZeile(mass.heisst, massFeld(mass, wert, setzen, neben), mass.angabe.einheit || '');
+function massZeile(mass, wert, setzen) {
+  return cadZeile(mass.heisst, massFeld(mass, wert, setzen), mass.angabe.einheit || '');
 }
 
 /**
@@ -444,7 +445,7 @@ function deckenvorlage(a, neu, holen) {
       ...MASSE.map(([feld, schritt]) => {
         const angabe = feldangabe('blechdecke', feld);
         return massZeile({ heisst: angabe.zeichen, titel: angabe.heisst, schritt, angabe }, e[feld],
-          (x) => { e[feld] = x; holen(); }, e);
+          (x) => { e[feld] = x; holen(); });
       }),
     ],
     hinein: (p) => umrissEinsetzen(a, BLECHDECKE, e, p),

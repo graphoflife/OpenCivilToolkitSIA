@@ -17,7 +17,8 @@ import {
   alsDateiSichern, ausDateiLaden, gerettete, geretteteHerunterladen, geretteteVerwerfen,
   ablegen, aufDiePlatte, mappeHolen,
 } from './ablage.js';
-import { el, inhaltMarkieren, melden } from './dom.js';
+import { geprueftTun } from './bausteine.js';
+import { eingabenPruefen, el, inhaltMarkieren, melden } from './dom.js';
 import { baumZeichnen } from './baum.js';
 import { dateiAufnehmen, namensfeldEinrichten, projekteZeichnen } from './projekte.js';
 import { berichtZeichnen } from './bericht.js';
@@ -696,6 +697,8 @@ async function starten() {
   tafelwahlEinrichten();
   // Ein Klick in ein Feld markiert seinen Inhalt -- Tippen ersetzt ihn.
   inhaltMarkieren();
+  // Jedes Feld fragt den Kern, bevor es etwas am Projekt ändert.
+  eingabenPruefen(geprueftTun);
   fensterEinrichten(knoten.fenster);
   ablageEinrichten(ablegen);
   horchen(allesZeichnen);

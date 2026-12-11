@@ -1,5 +1,5 @@
 ---
-erzeugt: c3fe497c5bda
+erzeugt: 400f9b36bd7b
 art: modul
 tags: [modul]
 ---
@@ -218,45 +218,57 @@ mit Kennung und Name hinaus ([[opencivil.projekt.projekt#Projekt.verweise|verwei
 Die Oberflaeche fragt, bevor sie ein Material oder Bauteil loescht –
 eine eigene Liste dort kannte den Buegelstahl nicht.
 
-### fallname
-
-```python
-@anfrage
-def fallname(projekt: Projekt, kennung: str, pfad: str, index: int, name: str) -> Dict[str, Any]
-```
-
-Ob ein Fall so heissen darf: `{projekt, kennung, pfad, index, name}`
-hinein – das Bauteil, die Liste darin (`knickfaelle`,
-`verformung.faelle`), der Fall und der neue Name –, `{grund}` hinaus,
-leer, wenn er darf. Das Namensfeld fragt, bevor es einen Namen
-uebernimmt; die Regel ist dieselbe wie vor dem Rechnen
-([[opencivil.projekt.fallnamen|fallnamen]]).
-
 ### eintrag_pruefen
 
 ```python
 @anfrage
-def eintrag_pruefen(projekt: Projekt, eintrag: dict) -> Dict[str, Any]
+def eintrag_pruefen(liste: str, alt: dict, neu: dict) -> Dict[str, Any]
 ```
 
-Was sich an einem Bauteil widerspräche, wenn ein Feld es so änderte:
-`{projekt, eintrag}` hinein – das Projekt, wie es ist, und das
-Bauteil mit der neuen Zahl –, `{grund}` hinaus, leer, wenn nichts
-Neues. Was nur fehlt, zählt nicht, nur ein Widerspruch (`falsch`), und
-nur einer, den die Änderung bringt: stand derselbe schon vorher da, sagt
-ihn die Meldung am Ort. Ein Feld, das fragt (`fragt` in
-[[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]), nimmt seine Zahl erst
-danach; die Regel ist dieselbe wie vor dem Rechnen
-([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]), wie beim Namen eines
-Falls ([[opencivil.web.dienst#fallname|fallname]]).
+Was an einem Eintrag falsch wuerde, wenn ein Feld ihn so aenderte:
+`{liste, alt, neu}` hinein – die Liste des Projekts, in der er steht
+(`querschnitte`, `materialien` …), der Eintrag, wie er ist, und wie
+er wuerde –, `{grund}` hinaus, leer, wenn nichts Neues. Ein Feld
+fragt so, bevor es eine Zahl nimmt, ebenso das Namensfeld eines Falls;
+die Regeln sind dieselben wie vor dem Rechnen
+([[opencivil.projekt.lesen#widersprueche|widersprueche]]).
 
-### _widerspruch
+Was nur fehlt, zaehlt nicht, nur ein Widerspruch (`falsch`), und nur
+einer mehr als vorher: eine Zahl, die einen schon falschen Eintrag nicht
+falscher macht, nimmt das Feld – sonst kaeme man aus einem Widerspruch
+nicht Schritt fuer Schritt heraus, denn sein Satz nennt oft die Zahl, die
+sich gerade aendert. Ein neuer Name eines Falls sagt, wo der andere steht
+([[opencivil.projekt.fallnamen#Fallnamen.grund|grund]], Benutzer,
+2026-11-19).
+
+Das Projekt braucht es nicht: jede dieser Regeln liest nur den Eintrag.
+Bis 2026-12-11 las die Anfrage das ganze Projekt, im Pruefprojekt 27 ms
+je Feld, sah hinter einem Widerspruch, der schon dastand, keinen neuen,
+und fand kein Material; der Name eines Falls hatte eine eigene Anfrage.
+
+### _eintragsklasse
 
 ```python
-def _widerspruch(eintrag: Any, wo: str) -> str
+def _eintragsklasse(liste: str) -> type
 ```
 
-Womit sich `eintrag` widerspricht – leer, wenn nichts, auch wenn ihm nur etwas fehlt.
+Die Klasse der Eintraege in der Liste `liste` des Projekts – sonst die Anfrage falsch.
+
+### _neue_fallnamen
+
+```python
+def _neue_fallnamen(vorher: Any, nachher: Any) -> Iterator[str]
+```
+
+Warum ein Fall, dessen Name neu ist, so nicht heissen darf – je Liste der Faelle.
+
+### _falsch
+
+```python
+def _falsch(eintrag: Any, wo: str) -> List[str]
+```
+
+Womit sich `eintrag` widerspricht, je Grund ein Satz – ohne, was ihm nur fehlt.
 
 ### geometrie
 
@@ -474,6 +486,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.staebe]]

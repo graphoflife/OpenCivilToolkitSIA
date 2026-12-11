@@ -11,16 +11,13 @@ Gleiche Namen hielten ausserdem schon das Öffnen auf -- ein abgelegtes
 Projekt liess sich dann nicht mehr laden.
 """
 
-import re
+import copy
 import unittest
-from pathlib import Path
 
 from opencivil.projekt import Projekt
 from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.web import dienst
 from tests.unfertig import meldung
-
-WURZEL = Path(__file__).resolve().parents[1]
 
 
 def platte(p):
@@ -64,12 +61,15 @@ ORTE = {
 def umbenennen(p: Projekt, liste: str, name: str) -> dict:
     """Was das Namensfeld hört, wenn es den letzten Fall der Liste so nennen will."""
     kennung, pfad = ORTE[liste]
-    faelle = p.bauteil(kennung)
+    alt = p.bauteil(kennung).als_dict()
+    neu = copy.deepcopy(alt)
+    faelle = neu
     for teil in pfad.split("."):
-        faelle = getattr(faelle, teil)
-    antwort = dienst.bearbeite("fallname", {
-        "projekt": p.als_dict(), "kennung": kennung, "pfad": pfad,
-        "index": len(faelle) - 1, "name": name})
+        faelle = faelle[teil]
+    faelle[-1]["name"] = name
+    projektliste = next(n for n, eintraege in vars(p).items() if isinstance(eintraege, list)
+                        and any(getattr(e, "kennung", None) == kennung for e in eintraege))
+    antwort = dienst.bearbeite("eintrag_pruefen", {"liste": projektliste, "alt": alt, "neu": neu})
     assert antwort.status == 200, antwort.daten
     return antwort.daten
 
@@ -138,19 +138,6 @@ class TestNamen(unittest.TestCase):
         self.assertEqual(umbenennen(p, "häufige Lastfälle der Platte", abgeleitet), {
             "grund": f"«{abgeleitet}» ist als häufiger Lastfall schon vergeben, "
                      f"aus der Tragsicherheit abgeleitet"})
-
-    def test_jede_liste_der_oberflaeche_kennt_der_kern(self):
-        """
-        Die Listen, die eine Fallzeile ihrem Namensfeld nennt (``liste`` in
-        web/js), hat auch ein Bauteil -- sonst fragte das Feld ins Leere und
-        nähme jeden Namen.
-        """
-        quelltext = "".join(p.read_text(encoding="utf-8")
-                            for p in sorted((WURZEL / "web" / "js").glob("*.js")))
-        pfade = set(re.findall(r"pfad: '([^']+)'", quelltext))
-        kern = {l.pfad for b in Projekt.beispiel().bauteile() for l in b.fallnamen()}
-        self.assertTrue(pfade)
-        self.assertLessEqual(pfade, kern)
 
     def test_gleiche_namen_in_verschiedenen_listen_gehen(self):
         p = Projekt.beispiel()

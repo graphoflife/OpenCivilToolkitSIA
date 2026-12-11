@@ -22,7 +22,7 @@ import json
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, Iterator, List, Optional, Tuple
 
 from opencivil.ergebnis import Ergebnis
 from opencivil.material.arten import MATERIALARTEN
@@ -476,7 +476,7 @@ class Projekt(Baukasten, Beschreibung):
         for m in self.materialien:
             m.sorte_pruefen()
 
-    def regeln(self, wo: str) -> None:
+    def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
         Die Namen der Materialien, vor dem Rechnen -- je Material einer. Die
         Meldung nennt nur den Namen: bis 2026-12-03 standen die Kennungen
@@ -485,7 +485,7 @@ class Projekt(Baukasten, Beschreibung):
         gesehen = set()
         for m in self.materialien:
             if m.anzeigename in gesehen:
-                raise ProjektFehler(
+                yield ProjektFehler(
                     f"Der Name «{m.anzeigename}» ist zweimal vergeben. Materialnamen "
                     f"müssen eindeutig sein, sonst lässt sich im Bericht nicht "
                     f"erkennen, welches gemeint ist.", falsch=True)

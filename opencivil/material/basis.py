@@ -28,6 +28,7 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field, replace
 from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.bereich import Bereich
 from opencivil.core.berechnung import Berechnung, Eingabebezug, Formel, FormelFunktion, Vorgabe
 from opencivil.core.einheiten import EINHEITSLOS, M_PRO_S2, N_PRO_MM2, Einheit, Groesse
 from opencivil.core.latex import text_latex
@@ -147,6 +148,23 @@ class KennwertVorlage:
     @property
     def ist_berechnet(self) -> bool:
         return self.funktion is not None
+
+    @property
+    def bereich(self) -> Bereich:
+        """
+        Wo eine Zahl fuer ihn liegen muss: ueber null. Festigkeiten, Moduln,
+        Dehnungen, Teilsicherheitsbeiwerte sind ihrer Natur nach positiv;
+        eine Null oder ein negativer Wert liefert keine falsche Zahl, sondern
+        gar keine -- gamma_c = 0 endete in einem ZeroDivisionError, ein
+        negatives f_ck in einer komplexen Wurzel. Beides kam als
+        Absturzmeldung beim Benutzer an.
+
+        Gefragt vor dem Rechnen und am Feld
+        (:meth:`~opencivil.projekt.eintraege.MaterialEintrag.regeln`); bis zu
+        ihm gehen die Pfeile (``materialarten`` im Katalog). Bis 2026-12-11
+        hiess er ``kennwertbereich`` und stand beim Bauen.
+        """
+        return Bereich(self.beschreibung or self.kurzname, self.einheit, ueber=0.0)
 
     @property
     def ist_festwert(self) -> bool:

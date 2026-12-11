@@ -8,6 +8,7 @@ undrainierte Formel, das Gleiten, die Pruefungen der Eingabe und was die
 Oberflaeche davon zu sehen bekommt.
 """
 
+import copy
 import math
 import unittest
 from types import SimpleNamespace
@@ -21,6 +22,15 @@ from opencivil.web import dienst
 from opencivil.web.katalogdaten import katalog
 from tests.karten import block, saetze
 from tests.unfertig import meldung
+
+
+def feldgrund(**felder):
+    """Was ein Feld des Grundbruchs zu diesen Zahlen sagt -- leer, wenn es sie nimmt."""
+    alt = probe().grundbruch("F").als_dict()
+    antwort = dienst.bearbeite("eintrag_pruefen", {"liste": "grundbrueche", "alt": alt,
+                                                   "neu": {**alt, **felder}})
+    assert antwort.status == 200, antwort.daten
+    return antwort.daten["grund"]
 
 
 def probe():
@@ -385,11 +395,10 @@ class TestWiderstandsbeiwert(unittest.TestCase):
 
     def test_unter_eins_weist_das_feld_ab(self):
         """Das Feld nimmt nichts unter 1.0; wer es doch angibt, hält das Rechnen an."""
-        angabe = katalog()["felder"]["grundbruch"]["gamma_R"]
-        self.assertEqual(angabe["ab"], 1.0)
+        self.assertEqual(katalog()["felder"]["grundbruch"]["gamma_R"]["ab"], 1.0)
         p = probe()
         p.grundbruch("F", gamma_R=0.9).kombination("K", N_Ed=100.0)
-        self.assertIn(f"{angabe['heisst']} {angabe['verlangt']}, angegeben ist 0.9", meldung(p))
+        self.assertIn(feldgrund(gamma_R=0.9), meldung(p))
 
 
 class TestUndrainiert(unittest.TestCase):
@@ -531,47 +540,52 @@ class TestEinheitenAmFeld(unittest.TestCase):
         felder = katalog()["felder"]
         self.assertEqual(felder["grundbruch"]["c_k"], {
             "einheit": "kPa", "ab": 0.0,
-            "heisst": "Kohäsion c'_k", "zeichen": "c'_k", "verlangt": "kann nicht negativ sein"})
+            "heisst": "Kohäsion c'_k", "zeichen": "c'_k"})
         self.assertEqual(felder["grundbruch"]["phi_k"], {
             "einheit": "°", "klebt": True, "ab": 0.0, "unter": 90.0,
-            "heisst": "Reibungswinkel φ'_k", "zeichen": "φ'_k",
-            "verlangt": "muss mindestens null und kleiner als 90° sein"})
+            "heisst": "Reibungswinkel φ'_k", "zeichen": "φ'_k"})
         self.assertEqual(felder["grundbruch"]["gamma_phi"], {
-            "ueber": 0.0, "heisst": "Partialfaktor γ_φ", "verlangt": "muss grösser als null sein"})
+            "ueber": 0.0, "heisst": "Partialfaktor γ_φ"})
         self.assertEqual(felder["grundbruchkombination"]["N_Ed"], {
             "einheit": "kN", "ueber": 0.0,
-            "heisst": "Druckkraft N_Ed", "verlangt": "muss grösser als null sein"})
+            "heisst": "Druckkraft N_Ed"})
 
     def test_das_feld_sagt_was_das_rechnen_sagte(self):
         """
-        Das Zahlenfeld weist eine Zahl ausserhalb ab, mit «heisst verlangt»
-        (dom.js) -- derselbe Satz, den das Bauteil beim Rechnen sagte.
+        Das Zahlenfeld weist eine Zahl ausserhalb ab, mit dem Satz des Kerns
+        (``eintrag_pruefen``) -- demselben, den das Bauteil beim Rechnen sagt.
         """
-        angabe = katalog()["felder"]["grundbruch"]["phi_k"]
         p = probe()
         p.grundbruch("F", phi_k=95.0).kombination("K", N_Ed=100.0)
-        self.assertIn(f"{angabe['heisst']} {angabe['verlangt']}, angegeben ist 95°",
-                      meldung(p))
+        grund = feldgrund(phi_k=95.0)
+        self.assertEqual(grund, "Reibungswinkel φ'_k muss mindestens null und kleiner als "
+                                "90° sein, angegeben ist 95°")
+        self.assertIn(grund, meldung(p))
 
     def test_eine_neigung_ist_ganz(self):
         """
         Die Maske nimmt dort keine Kommazahl an, statt sie still zu runden
-        (2026-10-18), und keine kleinste über der grössten (2026-11-19).
+        (2026-10-18), und keine kleinste über der grössten (2026-11-19) --
+        an beiden Feldern, mit dem Satz des Kerns (2026-12-11).
         """
         felder = katalog()["felder"]
-        gegen = {
-            "alpha_min": {"bis_feld": {"feld": "alpha_max",
-                                       "satz": "α_min darf nicht grösser sein als α_max"}},
-            "alpha_max": {"ab_felder": [{"feld": "alpha_min",
-                                         "satz": "α_max darf nicht kleiner sein als α_min"}]},
-        }
         for art in ("querkraftbewehrung", "querschnittsanalyse"):
             for feld in ("alpha_min", "alpha_max"):
                 with self.subTest(art=art, feld=feld):
                     self.assertEqual(felder[art][feld], {
                         "einheit": "°", "klebt": True, "ab": 1, "bis": 89, "ganz": True,
-                        "heisst": feld.replace("alpha_", "α_"),
-                        "verlangt": "muss mindestens 1° und höchstens 89° sein", **gegen[feld]})
+                        "heisst": feld.replace("alpha_", "α_")})
+        p = Projekt.beispiel()
+        alt = p.querschnitte[0].als_dict()
+        for feld, zahl, zahlen in (("alpha_min", 50, "50° und 45°"),
+                                   ("alpha_max", 25, "30° und 25°")):
+            with self.subTest(feld=feld):
+                neu = copy.deepcopy(alt)
+                neu["querkraftbewehrung"].update({"alpha_min": 30, "alpha_max": 45, feld: zahl})
+                grund = dienst.bearbeite("eintrag_pruefen", {
+                    "liste": "querschnitte", "alt": alt, "neu": neu}).daten["grund"]
+                self.assertEqual(grund, "Bügel: α_min darf nicht grösser sein als α_max, "
+                                        f"angegeben sind {zahlen}")
 
     def test_die_rechnung_nimmt_die_einheit_des_feldes(self):
         """Jede Zahl der Maske kommt in der Einheit ihres Feldes in die Rechnung."""

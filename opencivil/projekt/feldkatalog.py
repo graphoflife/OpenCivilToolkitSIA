@@ -26,32 +26,12 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]:
     Was die Oberflaeche je Feld eines Eintrags vom Kern wissen muss, fuer den
     Katalog: die Einheit, in der eine Zahl gemeint ist, wo sie liegen muss
     (``ueber``, ``ab``, ``bis``, ``unter`` wie :class:`~opencivil.core.bereich.Bereich`) und ob sie
-    ganz sein muss. Hat das Feld Grenzen, dazu, was es sagt, wenn eine Zahl
-    sie verletzt (``heisst``, ``verlangt``: «Dicke h» «muss grösser als null
-    sein») -- das Feld weist sie mit dem Satz ab, der sonst beim Rechnen
-    kaeme. Was eine Wahl annehmen kann, steht nicht hier: das sagen die
-    Wahllisten des Katalogs, mit Beschriftung.
-
-    Begrenzt ein Feld ein anderes
-    (:attr:`~opencivil.core.bereich.Bereich.bis_feld`), steht das an beiden,
-    mit dem Namen des anderen Feldes und dem Satz, den das Feld sagt:
-    ``bis_feld`` bei α_min, in ``ab_felder`` bei α_max -- mit ``faktor``, wo
-    die Grenze ein Vielfaches des anderen ist
-    (:attr:`~opencivil.core.bereich.Bereich.bis_faktor`, beim anderen Feld
-    sein Kehrwert), mit ``offen``, wo sie ausgeschlossen ist
-    (:attr:`~opencivil.core.bereich.Bereich.bis_offen`). Ein Feld kann
-    mehrere begrenzen: der Rippenabstand beide Breiten der Rippe. Ebenso
-    ``quer_zu`` an beiden Feldern, mit dem kleinsten Abstand als Linien in
-    Grad (:attr:`~opencivil.core.bereich.Bereich.quer_zu`, ``mindestens``).
-    Die Zahl des anderen Feldes kennt erst die Maske.
-
-    Nimmt ein Feld ein Material
-    (:func:`~opencivil.projekt.materialfelder.materialfeld`), steht dort,
-    welche Arten: ``stoffe`` -- und wirkt es nur manchmal, wann: ``wirkt``.
-    Hat es ein Zeichen fuer eine enge Maske
-    (:func:`~opencivil.projekt.felder.bereich`), steht es dort mit seinem
-    Namen: ``zeichen``, ``heisst``. Fragt es den Kern, bevor es eine Zahl
-    nimmt, steht dort ``fragt``.
+    ganz sein muss -- bis dahin gehen die Pfeile eines Feldes. Ob es eine
+    Zahl nimmt, fragt es den Kern (``eintrag_pruefen`` im Dienst): auch was
+    ein anderes Feld begrenzt, α_min nicht ueber α_max, sagt er dann. Bis
+    2026-12-11 stand das hier, mit einem Satz fuer jede Seite, und die Maske
+    pruefte selbst. Was eine Wahl annehmen kann, steht nicht hier: das sagen
+    die Wahllisten des Katalogs, mit Beschriftung.
 
     Haelt ein Feld je Material eine Wahl
     (:func:`~opencivil.projekt.felder.je_material`), steht dort, was ein
@@ -78,30 +58,12 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]:
                 angabe["wirkt"] = f.metadata["wirkt"].als_liste()
         if "zeichen" in f.metadata:
             angabe.update(zeichen=f.metadata["zeichen"], heisst=b.heisst)
-        if f.metadata.get("fragt"):
-            angabe["fragt"] = True
         if "je_material" in f.metadata:
             angabe["vorgabe"] = f.metadata["je_material"]
             if "wahl" in f.metadata:
                 angabe["wahl"] = [m.value for m in f.metadata["wahl"]]
         if angabe:
             angaben[f.name] = angabe
-    for name, b in bereiche.items():
-        if b.bis_feld is not None:
-            hier, dort = b.gegen(bereiche[b.bis_feld])
-            oben = {"feld": b.bis_feld, "satz": hier}
-            unten = {"feld": name, "satz": dort}
-            if b.bis_faktor != 1.0:
-                oben["faktor"], unten["faktor"] = b.bis_faktor, 1.0 / b.bis_faktor
-            if b.bis_offen:
-                oben["offen"] = unten["offen"] = True
-            angaben.setdefault(name, {})["bis_feld"] = oben
-            angaben.setdefault(b.bis_feld, {}).setdefault("ab_felder", []).append(unten)
-        if b.quer_zu is not None:
-            feld, mindestens = b.quer_zu
-            hier, dort = b.quer(bereiche[feld])
-            angaben.setdefault(name, {})["quer_zu"] = {"feld": feld, "mindestens": mindestens, "satz": hier}
-            angaben.setdefault(feld, {})["quer_zu"] = {"feld": name, "mindestens": mindestens, "satz": dort}
     return angaben
 
 

@@ -111,13 +111,12 @@ class Feld:
     bis: Optional[float] = None
     """
     Wie gross die Zahl nach den Wahlen höchstens ist, in :attr:`einheit` --
-    wo das enger ist als die Grenze ihres Feldes. Die Maske weist eine
-    grössere ab und sagt :attr:`bis_satz`; im Kern prüft die Beschreibung
-    selbst (``regeln``), denn nur sie weiss, ob die Zahl gilt.
+    wo das enger ist als die Grenze ihres Feldes: bis dahin gehen die Pfeile
+    der Maske. Eine grössere weist die Beschreibung selbst ab (``regeln``),
+    denn nur sie weiss, ob die Zahl gilt -- vor dem Rechnen und am Feld
+    (``eintrag_pruefen`` im Dienst). Bis 2026-12-11 sagte die Maske dazu
+    einen eigenen Satz.
     """
-
-    bis_satz: str = ""
-    """Warum die Zahl höchstens :attr:`bis` ist -- der Satz, mit dem die Maske eine grössere abweist."""
 
     fest: bool = False
     """
@@ -165,14 +164,14 @@ class Feld:
     def als_dict(self) -> Dict[str, Any]:
         """
         Was die Maske von ihm braucht -- «#» steht dort für die Schicht ihrer
-        Karte. ``bis`` mit seinem Satz, ``fest`` und ``leer`` nur, wo es sie gibt.
+        Karte. ``bis``, ``fest`` und ``leer`` nur, wo es sie gibt.
         """
         beschreibung = self.beschreibung.replace("#", SCHICHT)
         angabe = {"feld": self.kurz, "zeichen": self.zeichen,
                   "beschriftung": self.beschriftung or beschreibung, "beschreibung": beschreibung,
                   "referenz": self.referenz, "schritt": self.schritt, "hinweis": self.hinweis}
         if self.bis is not None:
-            angabe.update(bis=self.bis, bis_satz=self.bis_satz)
+            angabe["bis"] = self.bis
         if self.fest:
             angabe["fest"] = True
         if self.leer is not None:

@@ -178,16 +178,11 @@ export const api = {
   /** Die Bauteile, die auf diese Kennung zeigen -- als Material oder als Querschnitt. */
   verweise: (projekt, kennung) => ruf('verweise', { projekt, kennung }),
   /**
-   * Warum ein Fall nicht so heissen darf -- `{grund}`, leer, wenn er darf: der
-   * Fall `index` der Liste `pfad` («knickfaelle») im Bauteil `kennung`.
+   * Was an einem Eintrag falsch würde, wenn ein Feld ihn so änderte --
+   * `{grund}`, leer, wenn nichts Neues: `liste` ist die Liste des Projekts,
+   * in der er steht, `alt` er, wie er ist, `neu`, wie er würde.
    */
-  fallname: (projekt, kennung, pfad, index, name) =>
-    ruf('fallname', { projekt, kennung, pfad, index, name }),
-  /**
-   * Was sich am Bauteil widerspräche, wenn ein Feld es so änderte -- `{grund}`,
-   * leer, wenn nichts Neues: `eintrag` ist das Bauteil mit der neuen Zahl.
-   */
-  eintragPruefen: (projekt, eintrag) => ruf('eintrag_pruefen', { projekt, eintrag }),
+  eintragPruefen: (liste, alt, neu) => ruf('eintrag_pruefen', { liste, alt, neu }),
   /** Ohne `ziele` alles; mit `ziele` genau diese samt dem, was sie brauchen. */
   rechnen: (projekt, ziele) => ruf('rechnen', { projekt, ziele }),
   /** Sucht die kleinste Bewehrung und gibt das geänderte Projekt zurück. */

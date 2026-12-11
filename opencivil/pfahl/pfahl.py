@@ -298,8 +298,7 @@ def _aussen(grundlage: Grundlage, umrechnung: Umrechnung) -> Tuple[Feld, ...]:
     eta = Feld("eta_a", r"\eta_a", EINHEITSLOS, "Umrechnungsfaktor des äusseren Widerstands", 2,
                grundlage.referenz, beschriftung="Umrechnungsfaktor", schritt=0.05,
                hinweis=(f"der Grenzwert {fuer}" if fest else f"höchstens {grenze:.1f} {fuer}"),
-               bis=grenze, fest=fest,
-               bis_satz=f"η_a ist {fuer} höchstens {grenze:g} ({grundlage.referenz})")
+               bis=grenze, fest=fest)
     if not grundlage.aus_versuch:
         return (eta,)
     return (eta,

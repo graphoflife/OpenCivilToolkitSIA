@@ -1,5 +1,5 @@
 ---
-erzeugt: 4f72e9f7cd55
+erzeugt: addd12f75897
 art: modul
 tags: [modul]
 ---
@@ -73,7 +73,7 @@ Knoten, seine Dicke und auf welcher Seite der Platte seine Stufe liegt.
 
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
-- `h: float = bereich(360.0, heisst='Dicke h', einheit=MM, ueber=0.0, fragt=True)`
+- `h: float = bereich(360.0, heisst='Dicke h', einheit=MM, ueber=0.0)`
 - `seite: Seite = Seite.STUETZE`
 
 ### DurchstanzEintrag
@@ -93,7 +93,7 @@ Eine Durchstanzstelle – siehe Dateikopf.
 - `plattenart: Plattenart = Plattenart.DECKE` – Decke: Zugbewehrung oben; Bodenplatte: unten, gegen die Bodenpressung.
 - `beton: str = materialfeld('beton')` – Kennung des Betons.
 - `stahl: str = materialfeld('betonstahl')` – Kennung des Betonstahls der Biegebewehrung.
-- `h: float = bereich(280.0, heisst='Plattendicke h', einheit=MM, ueber=0.0, fragt=…`
+- `h: float = bereich(280.0, heisst='Plattendicke h', einheit=MM, ueber=0.0)`
 - `c: float = bereich(UEBERDECKUNG, heisst='Überdeckung c_nom', einheit=MM, ab=0.0)` – Die Überdeckung auf der Zugseite: oben bei der Decke, unten bei der Bodenplatte.
 - `c_v: float = bereich(30.0, heisst='Abstand der Verankerung c_v', einheit=MM, ab=0.…` – Der Abstand der Verankerung der Durchstanzbewehrung – der Köpfe der Anker, der Biegung der Bügel – von der Oberfläche der Druckseite (SIA 262:2025, Figur 26).
 - `system: Durchstanzsystem = Durchstanzsystem.ANCOPLUS` – Woraus die Durchstanzbewehrung besteht, wo es eine braucht: ancoPLUS, HALFEN HDB oder Bügel.
@@ -140,7 +140,7 @@ Eine frische Stelle, wie die Oberflaeche sie anlegt – die Materialien setzt si
 #### DurchstanzEintrag.regeln
 
 ```python
-def regeln(self, wo: str) -> None
+def regeln(self, wo: str) -> Iterator[ProjektFehler]
 ```
 
 Die Platte und jeder Bereich sind dicker, als Überdeckung und Stäbe

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7a33b399601e
+erzeugt: 921a938bea22
 art: modul
 tags: [modul]
 ---
@@ -42,10 +42,10 @@ Wo eine Zahl liegen muss – jede Grenze darf fehlen, `ueber` und
 - `ab: Optional[float] = None`
 - `bis: Optional[float] = None`
 - `unter: Optional[float] = None`
-- `bis_feld: Optional[str] = None` – Ein Feld desselben Eintrags, dessen Zahl diese nicht uebersteigen darf: α_min nicht ueber α_max. Die Regel steht so einmal, beim kleineren Feld. Die Maske weist sie an beiden Feldern ab ([[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]), die Pruefung vor dem Rechnen haelt eine Datei damit auf – mit denselben Worten ([[opencivil.core.bereich#Bereich.gegen|gegen]]).
+- `bis_feld: Optional[str] = None` – Ein Feld desselben Eintrags, dessen Zahl diese nicht uebersteigen darf: α_min nicht ueber α_max. Die Regel steht so einmal, beim kleineren Feld ([[opencivil.core.bereich#Bereich.grund_gegen|grund_gegen]]). Gefragt wird sie vor dem Rechnen und an beiden Feldern, bevor sie eine Zahl nehmen (`eintrag_pruefen` im Dienst).
 - `bis_faktor: float = 1.0` – Das Wievielfache der Zahl von [[opencivil.core.bereich#Bereich|bis_feld]] diese hoechstens ist: der Durchmesser eines Kopfbolzenduebels ein Viertel seiner Laenge. Sonst eins.
 - `bis_offen: bool = False` – Ob die Grenze von [[opencivil.core.bereich#Bereich|bis_feld]] ausgeschlossen ist: die Breite einer Rippe unten muss kleiner sein als ihr Abstand, gleich stiessen die Rippen aneinander ([[opencivil.projekt.felder#bereich|bereich]], `unter_feld`).
-- `quer_zu: Optional[Tuple[str, float]] = None` – Ein Feld desselben Eintrags mit einem Winkel in Grad, und um wie viel Grad dieser hier mindestens von ihm abweicht – als Linie: 180° weiter ist dieselbe. Die zwei Richtungen einer Deckenplatte etwa liegen mindestens 5° auseinander, sonst trügen sie kaum anders als eine. Wie bei [[opencivil.core.bereich#Bereich|bis_feld]] steht die Regel einmal, an einem der beiden Felder, und die Maske weist sie an beiden ab ([[opencivil.core.bereich#Bereich.quer|quer]]).
+- `quer_zu: Optional[Tuple[str, float]] = None` – Ein Feld desselben Eintrags mit einem Winkel in Grad, und um wie viel Grad dieser hier mindestens von ihm abweicht – als Linie: 180° weiter ist dieselbe. Die zwei Richtungen einer Deckenplatte etwa liegen mindestens 5° auseinander, sonst trügen sie kaum anders als eine. Wie bei [[opencivil.core.bereich#Bereich|bis_feld]] steht die Regel einmal, an einem der beiden Felder ([[opencivil.core.bereich#Bereich.grund_quer|grund_quer]]).
 
 #### Bereich.grund
 
@@ -54,6 +54,18 @@ def grund(self, wert: float) -> str
 ```
 
 Was an `wert` nicht geht, als Satz mit Punkt – leer, wenn er im Bereich liegt.
+
+#### Bereich.grund_ganz
+
+```python
+def grund_ganz(self, wert: float) -> str
+```
+
+Der Satz, wenn ein Feld fuer ganze Zahlen eine Kommazahl bekommt:
+«α_min muss eine ganze Zahl sein, angegeben ist 37.5°». Fuer die
+Vorlage eines Querschnitts und fuer den Leser eines Eintrags, den
+auch das Zahlenfeld fragt – dort stand bis 2026-12-11 die Kennung,
+«'alpha_min' muss …».
 
 #### Bereich.verlangt
 
@@ -64,17 +76,6 @@ def verlangt(self) -> str
 
 Was die Grenzen verlangen: «muss grösser als null sein».
 
-#### Bereich.gegen
-
-```python
-def gegen(self, anderer: Bereich) -> Tuple[str, str]
-```
-
-Was [[opencivil.core.bereich#Bereich|bis_feld]] verlangt, an diesem Feld und am anderen
-(`anderer`): «α_min darf nicht grösser sein als α_max», «α_max darf
-nicht kleiner sein als α_min» – mit einem Faktor «… als 0.25 · Länge
-h_D», «… als 4 · Durchmesser d».
-
 #### Bereich.grund_gegen
 
 ```python
@@ -82,17 +83,10 @@ def grund_gegen(self, wert: Optional[float], anderer: Bereich, grenze: Optional[
 ```
 
 Was [[opencivil.core.bereich#Bereich|bis_feld]] verletzt – die Zahl ueber der des anderen
-Feldes –, als Satz mit Punkt; leer, wenn nichts.
-
-#### Bereich.quer
-
-```python
-def quer(self, anderer: Bereich) -> Tuple[str, str]
-```
-
-Was [[opencivil.core.bereich#Bereich|quer_zu]] verlangt, an diesem Feld und am anderen
-(`anderer`): «Richtung 2 muss um mindestens 5° von Richtung 1
-abweichen – 0° und 180° sind dieselbe Linie», und umgekehrt.
+Feldes, `anderer` –, als Satz mit Punkt; leer, wenn nichts: «α_min
+darf nicht grösser sein als α_max», mit einem Faktor «… als 0.25 ·
+Länge h_D». Bis 2026-12-11 gab es den Satz auch vom anderen Feld
+aus, fuer die Maske, die selbst pruefte.
 
 #### Bereich.grund_quer
 
@@ -101,8 +95,9 @@ def grund_quer(self, wert: Optional[float], anderer: Bereich, winkel: Optional[f
 ```
 
 Was [[opencivil.core.bereich#Bereich|quer_zu]] verletzt – `wert` als Linie zu nahe an
-`winkel`, dem Winkel des anderen Feldes –, als Satz mit Punkt;
-leer, wenn nichts.
+`winkel`, dem Winkel des anderen Feldes `anderer` –, als Satz
+mit Punkt; leer, wenn nichts: «Richtung 2 muss um mindestens 5° von
+Richtung 1 abweichen».
 
 #### Bereich.zahl
 
@@ -119,8 +114,10 @@ def angabe(self) -> Dict[str, Any]
 ```
 
 Was die Oberflaeche von ihm wissen muss – die Einheit, ob sie an der
-Zahl klebt («30°»), und, hat er Grenzen, die Grenzen mit dem Satz, den
-eine verletzte sagt.
+Zahl klebt («30°»), und, hat er Grenzen, sie und seinen Namen: bis zu
+ihnen gehen die Pfeile eines Feldes. Eine Zahl darueber hinaus weist
+der Kern ab (`eintrag_pruefen` im Dienst); bis 2026-12-11 tat es
+die Oberflaeche selbst, mit einem Satz von hier.
 
 
 ## Braucht
@@ -129,7 +126,7 @@ eine verletzte sagt.
 
 ## Gebraucht von
 
-- [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.material.basis]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.stabwerk.stabquerschnitt]]

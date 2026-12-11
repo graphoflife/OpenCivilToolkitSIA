@@ -18,5 +18,21 @@ def aufgezaehlt(teile: Sequence[str], wort: str = "und") -> str:
 
 
 def satzanfang(text: str) -> str:
-    """Der Satzteil mit grossem Anfang: «an der Stufe von …» -- «An der Stufe von …»."""
+    """
+    Der Satzteil mit grossem Anfang: «an der Stufe von …» -- «An der Stufe
+    von …». Ein Formelzeichen am Anfang bleibt, wie es ist (:func:`ist_zeichen`):
+    aus η_a wuerde sonst Η_a, aus h ein H -- ein anderes Zeichen. Bis
+    2026-12-11 wurde jedes gross, und am Feld stand «Η_a = 0.8 liegt über 0.7».
+    """
+    if ist_zeichen(text.split(maxsplit=1)[0].rstrip(",.;:") if text.strip() else ""):
+        return text
     return text[:1].upper() + text[1:]
+
+
+def ist_zeichen(wort: str) -> bool:
+    """
+    Ob ``wort`` ein Formelzeichen ist, kein Wort: ein einzelner Buchstabe
+    (h, b), eines mit Index (f_ck, α_min) oder eines mit einem griechischen
+    Buchstaben (γ, Δt).
+    """
+    return len(wort) == 1 or "_" in wort or any("\u0370" <= z <= "\u03ff" for z in wort)

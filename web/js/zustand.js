@@ -228,6 +228,10 @@ function weitersagen(was) {
  * Platte hat sich etwas getan. Im Browser liegt es da längst.
  */
 export function projektAendern(veraenderer) {
+  if (vorgemerkt) {
+    vorgemerkt.push({ veraenderer });
+    return;
+  }
   veraenderer(zustand.projekt);
   Object.assign(zustand, { ungespeichert: true, fassung: zustand.fassung + 1 });
   ablegenJetzt();
@@ -336,9 +340,14 @@ export function ansichtVergessen(kennung) {
  * darum braucht es den Namen der Liste nicht.
  */
 export function eintragVon(kennung) {
-  for (const liste of Object.values(zustand.projekt || {})) {
-    const eintrag = Array.isArray(liste) && liste.find((e) => e?.kennung === kennung);
-    if (eintrag) return eintrag;
+  return fundort(kennung)?.eintrag ?? null;
+}
+
+/** Wo der Eintrag mit dieser Kennung steht: `{ liste, eintrag }` -- oder null. */
+function fundort(kennung) {
+  for (const [liste, eintraege] of Object.entries(zustand.projekt || {})) {
+    const eintrag = Array.isArray(eintraege) && eintraege.find((e) => e?.kennung === kennung);
+    if (eintrag) return { liste, eintrag };
   }
   return null;
 }
@@ -350,8 +359,53 @@ export function eintragVon(kennung) {
  * noch gerechnet.
  */
 export function eintragAendern(kennung, veraenderer) {
+  if (vorgemerkt) {
+    vorgemerkt.push({ kennung, veraenderer });
+    return;
+  }
   const eintrag = eintragVon(kennung);
   if (eintrag) projektAendern(() => veraenderer(eintrag));
+}
+
+/**
+ * Was eine Tat ändern will, solange sie vorgemerkt wird (`vormerken`) --
+ * sonst null, und jede Änderung geschieht sofort.
+ */
+let vorgemerkt = null;
+
+/**
+ * Was `tat` am Projekt ändern würde, ohne dass sie es ändert: null, wenn
+ * nichts -- sonst je Eintrag, den sie ändern will, die Liste des Projekts,
+ * in der er steht, und wie er ist und würde, `{ liste, alt, neu }`, beides
+ * als Kopie; eine Änderung am ganzen Projekt (`projektAendern`) zählt, ohne
+ * Eintrag. Was `tat` sonst tut, tut sie: ein Feld, das nur die Seite
+ * betrifft, ist damit schon fertig. So fragt ein Feld den Kern, bevor es eine Zahl nimmt
+ * (`geprueftTun` in bausteine.js), ohne zu wissen, wohin sie geht: in ein
+ * Bauteil, ein Material, eine Zeichnung. Bis 2026-12-11 prüfte es selbst,
+ * mit den Grenzen aus dem Katalog, und fragte den Kern nur für ein paar
+ * Felder -- mit einer Kopie des Eintrags, die es selbst ändern musste.
+ */
+export function vormerken(tat) {
+  vorgemerkt = [];
+  let gewollt;
+  try {
+    tat();
+  } finally {
+    gewollt = vorgemerkt;
+    vorgemerkt = null;
+  }
+  if (!gewollt.length) return null;
+  const je = new Map();
+  for (const { kennung, veraenderer } of gewollt) {
+    const ort = kennung === undefined ? null : fundort(kennung);
+    if (!ort) continue;
+    if (!je.has(kennung)) {
+      const alt = structuredClone(ort.eintrag);
+      je.set(kennung, { liste: ort.liste, alt, neu: structuredClone(alt) });
+    }
+    veraenderer(je.get(kennung).neu);
+  }
+  return [...je.values()];
 }
 
 /**

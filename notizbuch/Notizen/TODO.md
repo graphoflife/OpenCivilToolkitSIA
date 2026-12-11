@@ -138,7 +138,12 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 ### Phase 5 – Seite: der Kern sagt, die Seite zeigt
 
-- [ ] 5.1 Zahlfelder fragen den Kern
+- [x] 5.1 Zahlfelder fragen den Kern (2026-12-11)
+  - [ ] Beim Prüfen gesehen: die Querdehnungszahl ν_c eines eigenen Betons
+        nimmt 0.7, k_c der Druckdiagonale 1.5 – beide haben nur «grösser
+        als null». Nachschlagen, ob die Norm für k_c eine obere Grenze
+        setzt; ν unter 0.5 verlangt die Mechanik, keine Norm. Nicht
+        geändert: eine neue Grenze ist eine neue Regel.
 - [ ] 5.2 «+», Kopieren und Löschen über den Kern
 - [ ] 5.3 Querschnittsanalyse: alle Elementarten wie `qa_umriss.js`
 - [ ] 5.4 Interaktionsdiagramm: Grössen aus dem Kern

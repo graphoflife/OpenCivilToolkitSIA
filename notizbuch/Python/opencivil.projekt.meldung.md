@@ -1,5 +1,5 @@
 ---
-erzeugt: cd128620164b
+erzeugt: 07511238a82d
 art: modul
 tags: [modul]
 ---
@@ -57,17 +57,25 @@ Der Fehler, wie er an der Stelle `wo` steht, ohne Punkt am Ende:
 dort nur der Grund, unter ihr mit dem Rest des Orts – «Schicht 2:
 …» bei «Pfahl 'P'» –, anderswo die ganze Meldung.
 
+### falsch_wenn
+
+```python
+def falsch_wenn(grund: str, wo: str) -> Iterator[ProjektFehler]
+```
+
+Was ein [[opencivil.core.bereich#Bereich|Bereich]] abweist, an der Stelle
+`wo` als [[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]], falsch – keiner, wenn `grund` leer
+ist: eine Zahl ausserhalb ihres Bereichs oder gegen das Feld, das sie
+begrenzt, α_min über α_max. Keine Vorgabe liegt ausserhalb ihres
+Bereichs; abgewiesen wird also nur, was jemand eingab.
+
 ### anhalten
 
 ```python
 def anhalten(grund: str, wo: str) -> None
 ```
 
-Haelt mit `grund` an der Stelle `wo` an – nichts, wenn `grund`
-leer ist: was ein [[opencivil.core.bereich#Bereich|Bereich]] abweist, als
-[[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]], falsch: eine Zahl ausserhalb ihres Bereichs oder
-gegen das Feld, das sie begrenzt, α_min über α_max. Keine Vorgabe liegt
-ausserhalb ihres Bereichs; abgewiesen wird also nur, was jemand eingab.
+Haelt mit dem Fehler an, den [[opencivil.projekt.meldung#falsch_wenn|falsch_wenn]] meldet – nichts, wenn `grund` leer.
 
 ### unbekanntes_feld
 
