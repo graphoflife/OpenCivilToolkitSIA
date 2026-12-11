@@ -21,9 +21,8 @@
  * dazu bildet der Kern, sobald der Nachweis läuft.
  */
 
-import {
-  erklaerung, feld, hakenSchalter, spaltentitel, vorgabefelder, wahlSchalter,
-} from './bausteine.js';
+import { erklaerung, feld, hakenSchalter, wahlSchalter } from './bausteine.js';
+import { spaltentitel, vorgabefelder } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import {
   anfuegenKnopf, fallkopf, fallzeile, formelkopf,

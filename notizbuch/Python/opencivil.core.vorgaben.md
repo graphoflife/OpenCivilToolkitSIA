@@ -1,5 +1,5 @@
 ---
-erzeugt: 3cba2ad9b764
+erzeugt: 73fe9288c42c
 art: modul
 tags: [modul]
 ---
@@ -16,7 +16,7 @@ kann sich nach Wahlen der Beschreibung richten (`nach`): drainiert liest
 der Grundbruch anderes als undrainiert. Die Rechnung fragt sie mit ihren
 eigenen Wahlen ([[opencivil.core.vorgaben#Gruppe.fuer|Gruppe.fuer]]), der Katalog schreibt sie für jede
 Stellung aus ([[opencivil.core.vorgaben#Gruppe.als_dict|Gruppe.als_dict]]), und die Maske nimmt die zu ihrem
-Eintrag (`eingabegruppen` in `web/js/bausteine.js`), je Gruppe eine
+Eintrag (`eingabegruppen` in `web/js/maske.js`), je Gruppe eine
 Kachel (`gruppenkapitel` in `web/js/kapitel.js`).
 
 Bis 2026-11-20 schrieben die Masken von Durchstanzen, Grundbruch, Setzung und

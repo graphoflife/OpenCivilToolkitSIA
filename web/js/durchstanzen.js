@@ -29,9 +29,9 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, erklaerung, feld, karte,
-  materialwahl, panel, wahlBlock, wahlSchalter,
+  beschreibung, erklaerung, feld, karte, materialwahl, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
+import { bezeichnung, eingabegruppen } from './maske.js';
 import { el } from './dom.js';
 import { zeichenbereich } from './ds_zeichnung.js';
 import { gruppenkapitel, kapitelFenster, kapitelPanel } from './kapitel.js';

@@ -39,9 +39,9 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, erklaerung, karte, materialwahl,
-  meldungshinweise, panel, wahlBlock, wahlSchalter,
+  beschreibung, erklaerung, karte, materialwahl, meldungshinweise, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
+import { bezeichnung, eingabegruppen } from './maske.js';
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import { el, leerzustand } from './dom.js';

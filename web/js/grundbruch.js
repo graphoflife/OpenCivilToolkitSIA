@@ -32,9 +32,8 @@
  * standen sie hier ein zweites Mal.
  */
 
-import {
-  beschreibung, bezeichnung, eingabegruppen, feld, materialwahl, panel, verhaltenSchalter,
-} from './bausteine.js';
+import { beschreibung, feld, materialwahl, panel, verhaltenSchalter } from './bausteine.js';
+import { bezeichnung, eingabegruppen } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
 import {

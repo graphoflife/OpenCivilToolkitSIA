@@ -18,10 +18,8 @@
  * zweites Mal.
  */
 
-import {
-  beschreibung, bezeichnung, eingabegruppen, feld, panel, vorgabefelder, vorgabetitel,
-  wahlSchalter,
-} from './bausteine.js';
+import { beschreibung, feld, panel, wahlSchalter } from './bausteine.js';
+import { bezeichnung, eingabegruppen, vorgabefelder, vorgabetitel } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
 import {

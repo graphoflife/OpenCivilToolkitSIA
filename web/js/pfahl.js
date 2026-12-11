@@ -29,9 +29,9 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, eingabezeilen, feld, karte,
-  materialwahl, namensfeld, panel, verhaltenSchalter, wahlBlock, wahlSchalter,
+  beschreibung, feld, karte, materialwahl, panel, verhaltenSchalter, wahlBlock, wahlSchalter,
 } from './bausteine.js';
+import { bezeichnung, eingabegruppen, eingabezeilen, namensfeld } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';

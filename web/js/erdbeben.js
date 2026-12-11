@@ -27,10 +27,8 @@
  * (`zeichendaten`, opencivil/web/erdbebendaten.py).
  */
 
-import {
-  bauteilliste, beschreibung, bezeichnung, eingabegruppen, karte, panel, vorgabefelder,
-  vorgabetitel, wahlBlock, wahlSchalter,
-} from './bausteine.js';
+import { bauteilliste, beschreibung, karte, panel, wahlBlock, wahlSchalter } from './bausteine.js';
+import { bezeichnung, eingabegruppen, vorgabefelder, vorgabetitel } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
 import { standortWahl, standortWort } from './standort.js';

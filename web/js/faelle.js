@@ -19,7 +19,8 @@
  * verschob alle danach.
  */
 
-import { hakenSchalter, namensfeld } from './bausteine.js';
+import { hakenSchalter } from './bausteine.js';
+import { namensfeld } from './maske.js';
 import { el } from './dom.js';
 import { span } from './mathe.js';
 import { naechsterName } from './zustand.js';

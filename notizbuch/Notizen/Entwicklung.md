@@ -1261,6 +1261,23 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     zurück, was sie bekommt.
   - Geprüft: die Zeichnungen aller 28 Querschnittsanalysen der Beispiele,
     5 davon mit Zellen, sind vorher und nachher gleich.
+- **6.1 Was der Kern einer Maske vorgibt und prüft, steht in `maske.js`**
+  (2026-12-11).
+  - `web/js/bausteine.js` hatte zwei Arten von Teilen: Bedienteile, die
+    vom Kern nichts wissen – Panel, Karte, Schalter, Feldzeile, Liste
+    eines Materials –, und Teile, die ihn fragen: die Felder der
+    Vorgaben, das Namensfeld, eine Änderung erst nach seinem Ja
+    (`geprueftTun`). Darum lud jede Seite mit einem Schalter auch den
+    Weg zum Kern mit.
+  - Jetzt stehen die zweiten in `web/js/maske.js` (236 Zeilen);
+    `bausteine.js` hat noch 438 statt 678 Zeilen und fragt den Kern
+    nicht mehr. Der Hinweis über der Sandbox mit seinem Knopf «Beispiel
+    laden …» steht bei den Beispielen, die er öffnet.
+  - Nichts sieht anders aus. Geprüft im Browser: jeder Eintrag jeder App
+    und jedes Fenster seiner Kacheln öffnet ohne Fehler; eine Breite −5 m
+    weist der Kern mit seinem Satz ab, ein leerer Name bleibt der alte,
+    die Sandbox ist gesperrt, und «Beispiel laden …» öffnet die
+    Beispiele.
 
 ---
 

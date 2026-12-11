@@ -13,9 +13,9 @@
  * jedem Lauf.
  */
 
-import {
-  namensfeld, panel, sandboxHinweis, sandboxName,
-} from './bausteine.js';
+import { panel } from './bausteine.js';
+import { namensfeld, sandboxName } from './maske.js';
+import { sandboxHinweis } from './beispiele.js';
 import { el, ersetzen } from './dom.js';
 import { abbrechen, ausfuehren, konsole, leeren, neuStarten } from './konsole.js';
 import { bildZeichnen } from './zeichnen.js';

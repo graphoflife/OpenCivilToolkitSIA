@@ -14,9 +14,8 @@
  * zusammen mit dem der Platte.
  */
 
-import {
-  feld, namensfeld, panel, zweiSchalter,
-} from './bausteine.js';
+import { feld, panel, zweiSchalter } from './bausteine.js';
+import { namensfeld } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { eintragAendern, katalog, kennwertId, zustand } from './zustand.js';

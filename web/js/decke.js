@@ -21,9 +21,10 @@
  */
 
 import {
-  beschreibung, bezeichnung, erklaerung, feld, karte, klappgruppe, meldungshinweise, panel, tabelle,
-  wahlBlock, wahlSchalter,
+  beschreibung, erklaerung, feld, karte, klappgruppe, meldungshinweise, panel, tabelle, wahlBlock,
+  wahlSchalter,
 } from './bausteine.js';
+import { bezeichnung } from './maske.js';
 import { zahlText } from './cad_ansicht.js';
 import { listengruppen, listenzeilen, meldungsliste } from './cad_app.js';
 import { ergebnisKarten } from './dk_ergebnis.js';

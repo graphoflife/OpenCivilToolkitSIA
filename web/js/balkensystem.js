@@ -24,9 +24,10 @@
 
 import { formelText } from './achsen.js';
 import {
-  bauteilliste, beschreibung, bezeichnung, erklaerung, feld, materialliste, meldungshinweise, namensfeld,
-  panel, wahlBlock, wahlSchalter,
+  bauteilliste, beschreibung, erklaerung, feld, materialliste, meldungshinweise, panel, wahlBlock,
+  wahlSchalter,
 } from './bausteine.js';
+import { bezeichnung, namensfeld } from './maske.js';
 import {
   knotenlastart, lagertext, lastart, lastrichtung, materialname, systemart, systemkatalog, systemliste, teilart,
 } from './bs_teile.js';

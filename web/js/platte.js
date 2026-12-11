@@ -14,8 +14,9 @@
  */
 
 import {
-  beschreibung, bezeichnung, feld, materialwahl, meldungshinweise, panel, wahlSchalter, zweiSchalter,
+  beschreibung, feld, materialwahl, meldungshinweise, panel, wahlSchalter, zweiSchalter,
 } from './bausteine.js';
+import { bezeichnung } from './maske.js';
 import { el, zahlfeld } from './dom.js';
 import { span } from './mathe.js';
 import { kapitelFenster, kapitelPanel } from './kapitel.js';

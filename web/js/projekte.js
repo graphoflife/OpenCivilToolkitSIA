@@ -16,7 +16,7 @@
 import {
   el, ersetzen, melden, undListe,
 } from './dom.js';
-import { nameUebernehmen } from './bausteine.js';
+import { nameUebernehmen } from './maske.js';
 import { rueckfrage } from './fenster.js';
 import {
   katalog, mappeAendern, naechsterName, projektAendern, projektSetzen, zustand,

@@ -95,7 +95,7 @@ function mitIndex(text) {
 
 /**
  * Eine Gruppe der Vorgaben als Kapitel. `vorgaben` sind die Gruppen des
- * Eintrags (`eingabegruppen` in bausteine.js), `titel` die Gruppe. Auf der
+ * Eintrags (`eingabegruppen` in maske.js), `titel` die Gruppe. Auf der
  * Kachel stehen ihr Sinnbild `zeichen`, ihr Titel -- oder `name`, wo ein
  * Wort einen weichen Trennstrich braucht -- und klein darunter `wort` und
  * die Werte der Felder `werte`, soweit sie gelten: «φ'_k = 30°, c'_k = 0

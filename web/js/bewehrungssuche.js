@@ -9,9 +9,8 @@
  */
 
 import { api } from './api.js';
-import {
-  erklaerung, feld, geprueftTun, hakenSchalter, wahlSchalter,
-} from './bausteine.js';
+import { erklaerung, feld, hakenSchalter, wahlSchalter } from './bausteine.js';
+import { geprueftTun } from './maske.js';
 import { el, melden, zahlfeld } from './dom.js';
 import {
   aendern, eintragAendern, feldangabe, katalog, kernAntwort, projektAendern, zustand,

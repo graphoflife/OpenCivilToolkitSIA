@@ -17,7 +17,8 @@
 import { ARTEN, artVon } from './arten.js';
 import { el, ersetzen, melden } from './dom.js';
 import { api } from './api.js';
-import { sandboxHinweis, unfertigHinweis } from './bausteine.js';
+import { unfertigHinweis } from './bausteine.js';
+import { sandboxHinweis } from './beispiele.js';
 import { nichtsGezeichnet } from './cad_app.js';
 import { materialAnlegen } from './materialwahl.js';
 import { materialEditor, materialHinweis, sortenmarke } from './material.js';

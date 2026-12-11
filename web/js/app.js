@@ -17,7 +17,7 @@ import {
   alsDateiSichern, ausDateiLaden, gerettete, geretteteHerunterladen, geretteteVerwerfen,
   ablegen, aufDiePlatte, mappeHolen,
 } from './ablage.js';
-import { geprueftTun } from './bausteine.js';
+import { geprueftTun } from './maske.js';
 import { eingabenPruefen, el, inhaltMarkieren, melden } from './dom.js';
 import { baumZeichnen } from './baum.js';
 import { dateiAufnehmen, namensfeldEinrichten, projekteZeichnen } from './projekte.js';

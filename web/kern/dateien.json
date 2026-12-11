@@ -44,7 +44,7 @@
     "opencivil/core/rechenwerk.py": "4e83dd254c99",
     "opencivil/core/sprache.py": "ff02116a306f",
     "opencivil/core/suche.py": "aae38e60f753",
-    "opencivil/core/vorgaben.py": "82d1c94f341b",
+    "opencivil/core/vorgaben.py": "d0aa83558976",
     "opencivil/core/wahl.py": "04e64ae4581c",
     "opencivil/core/wert.py": "bf76e5f4461a",
     "opencivil/decke/__init__.py": "e0528616c28a",

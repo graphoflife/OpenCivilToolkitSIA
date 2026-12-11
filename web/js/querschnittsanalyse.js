@@ -28,9 +28,9 @@
  */
 
 import {
-  beschreibung, bezeichnung, erklaerung, feld, hakenSchalter, panel, spaltentitel,
-  vorgabefelder, wahlBlock, wahlSchalter,
+  beschreibung, erklaerung, feld, hakenSchalter, panel, wahlBlock, wahlSchalter,
 } from './bausteine.js';
+import { bezeichnung, spaltentitel, vorgabefelder } from './maske.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';
 import {

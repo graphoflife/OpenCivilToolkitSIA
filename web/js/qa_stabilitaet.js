@@ -14,9 +14,8 @@
  * keine Verbundstütze ist, sagt der Kern im Fall und in der Herleitung.
  */
 
-import {
-  feld, vorgabefelder, vorgabetitel, wahlBlock, wahlSchalter,
-} from './bausteine.js';
+import { feld, wahlBlock, wahlSchalter } from './bausteine.js';
+import { vorgabefelder, vorgabetitel } from './maske.js';
 import { text } from './cad_ansicht.js';
 import { el, svgEl, zahlfeld } from './dom.js';
 import { anfuegenKnopf, fallkopf, fallzeile } from './faelle.js';

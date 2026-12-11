@@ -17,9 +17,9 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, erklaerung, karte, meldungshinweise, panel, tabelle,
-  wahlBlock, wahlSchalter,
+  beschreibung, erklaerung, karte, meldungshinweise, panel, tabelle, wahlBlock, wahlSchalter,
 } from './bausteine.js';
+import { bezeichnung, eingabegruppen } from './maske.js';
 import { zahlText } from './cad_ansicht.js';
 import {
   jaNein, listengruppen, listenzeilen, meldungsliste,

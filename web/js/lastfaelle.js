@@ -20,9 +20,8 @@
  */
 
 import { api } from './api.js';
-import {
-  gemeinsam, mitVar, namensfeld, wahlSchalter,
-} from './bausteine.js';
+import { gemeinsam, mitVar, wahlSchalter } from './bausteine.js';
+import { namensfeld } from './maske.js';
 import {
   amKnoten, jaNein, meldungszeilen, teilAnlegen, zugleich,
 } from './cad_app.js';

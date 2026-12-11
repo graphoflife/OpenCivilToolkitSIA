@@ -25,9 +25,10 @@
  */
 
 import {
-  beschreibung, bezeichnung, eingabegruppen, erklaerung, feld, karte, materialwahl,
-  meldungshinweise, panel, wahlBlock, wahlSchalter,
+  beschreibung, erklaerung, feld, karte, materialwahl, meldungshinweise, panel, wahlBlock,
+  wahlSchalter,
 } from './bausteine.js';
+import { bezeichnung, eingabegruppen } from './maske.js';
 import { boeschungBild, boeschungLegende } from './bo_bild.js';
 import { HILFE_HANG, hangBereich, hangKarte } from './bo_hang.js';
 import {

@@ -13,7 +13,9 @@ import { ARTEN } from './arten.js';
 import { api } from './api.js';
 import { el, melden, undListe } from './dom.js';
 import { dialogFenster } from './fenster.js';
-import { ansichtVergessen, kernAntwort, projektUebernehmen } from './zustand.js';
+import {
+  ansichtVergessen, istSandbox, kernAntwort, projektUebernehmen,
+} from './zustand.js';
 
 /** Die Apps, wie ihr Knopf links sie nennt -- in Guillemets: «Querschnittsanalyse». */
 function appNamen(listen) {
@@ -84,4 +86,27 @@ async function laden(liste, titel) {
     andere.length ? `Auch neu: die Sandbox${andere.length > 1 ? 'en' : ''} von ${appNamen(andere)}.` : '',
     materialien.length ? `Neu im Projekt: ${undListe(materialien)}.` : '',
   ].filter(Boolean).join(' '));
+}
+
+/**
+ * Über den Eingaben der Sandbox: wozu sie da ist, und rechts ein Knopf, der
+ * ein Beispiel ihrer App in sie lädt (Benutzer, 2026-12-03) -- `app` sagt
+ * welcher: ihre Liste im Projekt, ihr Titel und ihr Zeichen.
+ */
+export function sandboxHinweis(eintrag, app) {
+  return istSandbox(eintrag.kennung)
+    ? el('div.hinweis.hinweis-sandbox', {}, [
+      el('span', {}, [
+        el('b', { text: 'Sandbox: ' }),
+        'zum Ausprobieren. Sie steht nicht im Bericht und beginnt nach jedem Laden der Seite neu – '
+          + 'was bleiben soll, kopieren (⧉).',
+      ]),
+      el('button.knopf', {
+        type: 'button',
+        text: 'Beispiel laden …',
+        title: 'Ein Beispiel in die Sandbox laden – zu jedem steht, was es zeigt',
+        on: { click: () => beispieleZeigen(app) },
+      }),
+    ])
+    : null;
 }

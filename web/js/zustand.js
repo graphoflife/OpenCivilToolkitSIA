@@ -403,7 +403,7 @@ let vorgemerkt = null;
  * als Kopie; eine Änderung am ganzen Projekt (`projektAendern`) zählt, ohne
  * Eintrag. Was `tat` sonst tut, tut sie: ein Feld, das nur die Seite
  * betrifft, ist damit schon fertig. So fragt ein Feld den Kern, bevor es eine Zahl nimmt
- * (`geprueftTun` in bausteine.js), ohne zu wissen, wohin sie geht: in ein
+ * (`geprueftTun` in maske.js), ohne zu wissen, wohin sie geht: in ein
  * Bauteil, ein Material, eine Zeichnung. Bis 2026-12-11 prüfte es selbst,
  * mit den Grenzen aus dem Katalog, und fragte den Kern nur für ein paar
  * Felder -- mit einer Kopie des Eintrags, die es selbst ändern musste.

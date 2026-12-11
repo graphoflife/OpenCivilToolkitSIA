@@ -279,7 +279,7 @@ class TestKnickspalten(unittest.TestCase):
                 self.assertEqual([f["schritt"] for f in spalten], [50, 10, 0.5, 0.5])
 
     def test_die_titel(self):
-        """Wie die Maske sie zusammensetzt (`spaltentitel` in bausteine.js)."""
+        """Wie die Maske sie zusammensetzt (`spaltentitel` in maske.js)."""
         einheiten = katalog()["felder"]
         hoehe = ("Höhe des Druckglieds in m – bei mehreren übereinander die ganze; sie bestimmt "
                  "die Schiefstellung")

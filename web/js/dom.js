@@ -137,7 +137,7 @@ export function naechsteStufe(wert, richtung, { stufen, schritt = 1 } = {}) {
  * Wie ein Feld eine Eingabe übernimmt: `tat` ist, was es mit ihr täte. Ein
  * Versprechen mit dem Satz, warum nicht -- leer, wenn sie getan ist. Die App
  * setzt es beim Start (`eingabenPruefen`): dann fragt jedes Feld den Kern,
- * bevor es etwas am Projekt ändert (`geprueftTun` in bausteine.js). Ohne
+ * bevor es etwas am Projekt ändert (`geprueftTun` in maske.js). Ohne
  * App, etwa im Test, nimmt jedes Feld jede Zahl.
  */
 let uebernahme = async (tat) => {
