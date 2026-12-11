@@ -5,6 +5,53 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Schritt 6 – Sprachen: Gerüst und Lexikon (Plan vom 2026-12-12)
+
+Vom Benutzer am 2026-12-12 freigegeben, mit den Empfehlungen. Was der Plan
+vom 2026-12-04 zu den Sprachen festlegt, gilt weiter (unten, «Plan vom
+2026-12-04»). Neu entschieden (Benutzer, 2026-12-12):
+
+- Halbfertige Sprachen nur auf Wunsch: der Schalter bietet eine Sprache
+  erst an, wenn sie fertig ist (`FERTIG`); vorher nur mit `?sprachen=alle`
+  an der Adresse. So bleibt `main` jederzeit freigebbar.
+- «Sandbox» heisst in allen Sprachen «Sandbox»: beim Öffnen prüft das
+  Werkzeug den Namen.
+- Die Kürzel eigener Materialien (BE1, S1, H1 …) bleiben in jeder
+  Sprache gleich.
+- Die Urteilswörter («erfüllt», «nicht erfüllt», «kein Nachweis»), die
+  noch an rund 20 Stellen neben `Stand.wort` stehen, ziehen in Schritt 7
+  an ihre eine Stelle, bevor sie übersetzt werden.
+- Die Fachbegriffe suchen Helfer in öffentlichen Quellen (TERMDAT,
+  öffentliche französische und italienische Texte zu SIA-Normen und
+  Eurocodes), nur Seiten, keine Dateien. Legt der Benutzer SIA 262 oder
+  267 auf Französisch oder Italienisch in den Ordner der Normen, gelten
+  die Begriffe von dort.
+
+Grundsatz: übersetzt wird erst am Ausgang. `T("…{wert}…", wert=…)` ist ein
+`str` mit dem deutschen Satz und merkt sich Vorlage und Werte; `auf(daten,
+sprache)` übersetzt am Ausgang. Auf Deutsch ändert sich kein Buchstabe.
+Je Punkt ein Commit; Schnappschuss und Werteabdruck bleiben, die
+Datenfassung bleibt 1.
+
+- [ ] 6.1 Paket `opencivil/core/sprache/` mit `T`, `auf`, `meldung_von`,
+      `SPRACHEN`, `FERTIG` und der Prüfsprache `xx`
+- [ ] 6.2 Lexikon: `Wort`, `Begriff`, die Formen je Sprache, die Tafeln
+      `de/en/fr/it`; das Geschlecht der Materialarten zieht ein
+- [ ] 6.3 Die Ausgänge bekommen die Sprache: `darstellen`, Dienst, HTTP,
+      Pyodide, MCP, Konsole, `ergebnis.py`, babel je Sprache
+- [ ] 6.4 Schlüssel und Anzeige trennen: Gruppen, Beispiele, «Mitte» der
+      Setzung
+- [ ] 6.5 Namen, die das Werkzeug vergibt, in der gewählten Sprache
+- [ ] 6.6 Seite und Programm: `sprache.js`, `t()`, der Schalter, die
+      Tafeln der Seite, «Was ist neu» je Sprache, die Sprache im Programm
+- [ ] 6.7 Werkzeuge (`sprache_umschreiben`, `sprache_nachziehen`), Tests
+      der Übersetzungen, Sperrklinke, Sprachprobe in `xx`
+- [ ] 6.8 Rund 200 Fachbegriffe mit Quelle; die Seite «Lexikon» zur
+      Durchsicht
+- [ ] 6.9 Arbeitsweise, Abschnitt «Sprache»
+
+---
+
 ## Umbau: Befunde der Strukturdurchsicht vom 2026-12-10
 
 Zwei Durchsichten des Aufbaus, nicht der Richtigkeit:
