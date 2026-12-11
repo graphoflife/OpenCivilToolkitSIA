@@ -235,12 +235,8 @@ class Projekt(Baukasten, Beschreibung):
         Der erste freie Name eines eigenen Materials: BE1, BE2 ..., S1 ..., ST1 ...,
         SP1 ..., H1 ..., PB1 ... oder FL1 ...
         """
-        vorsilbe = MATERIALARTEN[art].eigene
-        vergeben = {m.anzeigename for m in self.materialien}
-        i = 1
-        while f"{vorsilbe}{i}" in vergeben:
-            i += 1
-        return f"{vorsilbe}{i}"
+        return naechster_name(MATERIALARTEN[art].eigene,
+                              (m.anzeigename for m in self.materialien), zwischen="")
 
     def rechnen(self) -> Ergebnis:
         """

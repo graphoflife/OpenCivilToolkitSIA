@@ -12,7 +12,7 @@
 import { api } from './api.js';
 import { beispieleZeigen } from './beispiele.js';
 import {
-  auswahl, el, melden, undListe, zahlfeld,
+  auswahl, el, melden, zahlfeld,
 } from './dom.js';
 import { span } from './mathe.js';
 import { sinnbild } from './sinnbilder.js';
@@ -49,21 +49,24 @@ export function mitVar(werte, gewaehlt) {
  * einem anderen Teil davon: der Pfahl zeigte bei einem gelöschten Beton
  * still den ersten, die Decke bei zwei verschiedenen «– Beton wählen –».
  *
- * `art` ist eine Art oder eine Liste von Arten, wie das Feld sie nimmt --
- * eine Fläche Beton, Baustahl oder Holz (Benutzer, 2026-11-25): dann steht
- * jedes Material unter seiner Art.
+ * `angabe` ist, was der Kern zum Feld sagt (`feldangabe`): von welchen
+ * Arten es ein Material nimmt (`stoffe`) -- bei mehreren, etwa einer Fläche
+ * aus Beton, Baustahl oder Holz (Benutzer, 2026-11-25), steht jedes
+ * Material unter seiner Art -- und was fehlt, solange keines passt
+ * (`keines`, «kein Beton»). Bis 2026-12-11 setzte die Seite den Satz
+ * selbst zusammen, nach derselben Regel wie der Kern.
  */
 export function materialliste({
-  art, gewaehlt, setzen, titel = '', zusatz = [],
+  angabe, gewaehlt, setzen, titel = '', zusatz = [],
 }) {
-  const arten = [].concat(art);
+  const arten = angabe.stoffe;
   const namen = arten.map((a) => katalog('materialarten', a, 'titel'));
   const stoffe = arten.flatMap((a, i) => materialien(a).map((m) => ({
     wert: m.kennung, beschriftung: m.name || m.sorte, gruppe: arten.length > 1 ? namen[i] : '',
   })));
   const werte = [...stoffe, ...zusatz];
   const name = arten.length > 1 ? 'Material' : namen[0];
-  const fehlt = stoffe.length ? `– ${name} wählen –` : `– noch ${keines(arten)} im Projekt –`;
+  const fehlt = stoffe.length ? `– ${name} wählen –` : `– noch ${angabe.keines} im Projekt –`;
   return auswahl({
     werte: gewaehlt === VAR || werte.some((x) => x.wert === gewaehlt) ? mitVar(werte, gewaehlt)
       : [{ wert: gewaehlt, beschriftung: fehlt }, ...werte],
@@ -71,20 +74,6 @@ export function materialliste({
     titel,
     beiAenderung: setzen,
   });
-}
-
-/**
- * Was fehlt, im Nominativ: «keine Flüssigkeit», «kein Beton, Baustahl oder
- * Holz», bei verschiedenen Geschlechtern je mit dem eigenen Wort: «kein Beton
- * oder keine Flüssigkeit». Dieselbe Regel wie `keines` im Kern
- * (opencivil/material/arten.py), mit dem Wort der Art aus dem Katalog.
- */
-function keines(arten) {
-  const wort = (a) => katalog('materialarten', a, 'kein_wort');
-  const woerter = new Set(arten.map(wort));
-  return woerter.size === 1
-    ? `${wort(arten[0])} ${undListe(arten.map((a) => katalog('materialarten', a, 'titel')), 'oder')}`
-    : undListe(arten.map((a) => katalog('materialarten', a, 'kein')), 'oder');
 }
 
 /**
@@ -162,13 +151,13 @@ export function beschreibung(eintrag, aendern, { zeilen = 2, stil = {} } = {}) {
 }
 
 /**
- * Was der Kachel fehlt, wenn ein Eintrag ein Material einer der Arten `art`
- * wählen muss: «kein Beton», «keine Flüssigkeit», solange es das gewählte im
- * Projekt nicht gibt -- sonst nichts. Dieselbe Frage wie die Materialliste,
- * wenn sie «– Beton wählen –» zeigt.
+ * Was der Kachel fehlt, wenn ein Eintrag im Feld mit der Angabe `angabe`
+ * ein Material wählen muss: «kein Beton», «keine Flüssigkeit», solange es
+ * das gewählte im Projekt nicht gibt -- sonst nichts. Dieselbe Frage wie
+ * die Materialliste, wenn sie «– Beton wählen –» zeigt.
  */
-export function fehlendesMaterial(art, gewaehlt) {
-  return materialien(art).some((m) => m.kennung === gewaehlt) ? '' : keines([].concat(art));
+function fehlendesMaterial(angabe, gewaehlt) {
+  return materialien(angabe.stoffe).some((m) => m.kennung === gewaehlt) ? '' : angabe.keines;
 }
 
 /**
@@ -180,12 +169,12 @@ export function fehlendesMaterial(art, gewaehlt) {
  * und Pfahl entschieden selbst, wann sie die Wahl zeigen.
  */
 export function materialwahl(klasse, eintrag, name, { text, titel = text, setzen }) {
-  const { stoffe, wirkt } = feldangabe(klasse, name);
-  if (wirkt && !wirkt.some((fall) => Object.entries(fall)
+  const angabe = feldangabe(klasse, name);
+  if (angabe.wirkt && !angabe.wirkt.some((fall) => Object.entries(fall)
     .every(([weg, werte]) => werte.includes(stellung(eintrag, weg))))) return null;
   return {
-    zeile: feld(text, materialliste({ art: stoffe, gewaehlt: eintrag[name], titel, setzen }), ''),
-    fehlt: fehlendesMaterial(stoffe, eintrag[name]),
+    zeile: feld(text, materialliste({ angabe, gewaehlt: eintrag[name], titel, setzen }), ''),
+    fehlt: fehlendesMaterial(angabe, eintrag[name]),
   };
 }
 

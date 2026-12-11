@@ -151,9 +151,13 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         (`lastenVon` in decke.js, balkensystem.js, mauerwerk.js); der Kern
         kennt sie (`alle_lasten`). Mit 5.5 aus dem Kern holen. Erledigt:
         `LASTEN` je Klasse, `lastorte` im Katalog (2026-12-11).
-  - [ ] Den Namen des nächsten eigenen Materials im Fenster «Neues
+  - [x] Den Namen des nächsten eigenen Materials im Fenster «Neues
         Material» und die freien Normsorten rechnet die Seite selbst
-        (`eigenerName`, materialwahl.js) – zu 5.9.
+        (`eigenerName`, materialwahl.js) – zu 5.9. Erledigt (2026-12-11):
+        der Name kommt aus `naechsterName`, derselben Regel wie
+        `naechster_name` im Kern, ein Test hält beide gleich. Die freien
+        Normsorten blendet das Fenster weiter selbst aus: es zeigt nur
+        nicht an, was der Kern beim Anlegen ohnehin abweist.
 - [x] 5.3 Querschnittsanalyse: alle Elementarten wie `qa_umriss.js` (2026-12-11)
   - [x] Jede Art sagt Felder, Titel, Bild, Angaben, Vorschau und
         Trefferradius selbst (`web/js/qa_elemente.js`).
@@ -192,6 +196,11 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] Eine Richtung auf Länge 1: `einheit` in `cad_modell.js`, statt
         elfmal von Hand.
 - [ ] 5.9 Hilfetexte und Namensregeln einmal
+  - [x] Namensregeln: «kein Beton» kommt als Satz am Materialfeld aus dem
+        Kern (`keines`), das eigene Material heisst über `naechsterName`
+        (2026-12-11)
+  - [ ] Hilfetexte der Nachweise (`nachweise.js`) und der Pfähle aus den
+        Konstanten des Kerns
 - [ ] 5.10 Einstellungen des Programms: je Tat ein Weg
 
 ### Phase 6 – Dateien an ihren Nähten

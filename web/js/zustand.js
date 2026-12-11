@@ -552,19 +552,22 @@ export function ausVorlage(art, felder) {
 }
 
 /**
- * «Tragsicherheit 3» -- die kleinste Nummer, die in der Liste noch frei ist:
- * für eine neue Zeile in einem Eintrag und ein neues Projekt der Mappe.
- * Wie `naechster_name` in opencivil/projekt/namen.py, mit dem der Kern
- * einen neuen Eintrag einer App benennt; ein Test hält beide gleich.
+ * «Tragsicherheit 3» -- die kleinste Nummer, die unter `namen` noch frei
+ * ist: für eine neue Zeile in einem Eintrag, ein neues Projekt der Mappe
+ * und, ohne `zwischen`, ein eigenes Material (BE1, S2). Wie
+ * `naechster_name` in opencivil/projekt/namen.py, mit dem der Kern einen
+ * neuen Eintrag einer App und ein eigenes Material benennt; ein Test hält
+ * beide gleich. Bis 2026-12-11 benannte das Fenster «Neues Material» mit
+ * einer eigenen Kopie der Regel.
  *
  * Nicht `länge + 1`: nach dem Löschen eines Eintrags ergäbe das einen Namen,
  * den es schon gibt, und der Kern weist doppelte Namen ab.
  */
-export function naechsterName(stamm, eintraege) {
-  const vergeben = new Set(eintraege.map((e) => e.name));
+export function naechsterName(stamm, namen, zwischen = ' ') {
+  const vergeben = new Set(namen);
   let i = 1;
-  while (vergeben.has(`${stamm} ${i}`)) i += 1;
-  return `${stamm} ${i}`;
+  while (vergeben.has(`${stamm}${zwischen}${i}`)) i += 1;
+  return `${stamm}${zwischen}${i}`;
 }
 
 /** Der Namensraum eines Bestandteils im Rechenwerk: `beton.b1`, `querschnitt.q1`. */

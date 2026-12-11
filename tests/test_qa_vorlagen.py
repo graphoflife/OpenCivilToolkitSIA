@@ -271,8 +271,8 @@ class TestBewehrungJeLage(unittest.TestCase):
         self.assertEqual([(m["schluessel"], m["vorgabe"]) for m in q["buegel"]["masse"]],
                          [("d_b", 10.0), ("s_b", 150.0)])
         aufbeton = next(v for v in q["vorlagen"] if v["schluessel"] == "aufbeton")
-        self.assertEqual([(s["schluessel"], s["arten"]) for s in aufbeton["stoffe"]],
-                         [("aufbeton", ["beton"])])
+        self.assertEqual([(s["schluessel"], s["stoffe"], s["keines"]) for s in aufbeton["stoffe"]],
+                         [("aufbeton", ["beton"], "kein Beton")])
         # Die Skizze nach dem Dienst sagt, was aus jeder Lage wird.
         d = dienst.bearbeite("vorlage", {"wahl": {"art": "rechteck"}}).daten
         self.assertEqual(d["teile"]["lagen"]["unten"], "3 Stäbe, Abstand 95 mm")

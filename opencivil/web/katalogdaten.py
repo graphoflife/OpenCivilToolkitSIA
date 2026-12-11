@@ -178,7 +178,7 @@ def katalog() -> dict:
         # SIA 262:2025.
         "materialarten": {
             name: {"titel": a.titel, "neu": a.neu, "eigen": a.eigen, "keinen": a.keinen,
-                   "kein": a.kein, "kein_wort": a.kein_wort, "aus_norm": a.aus_norm,
+                   "kein": a.kein, "aus_norm": a.aus_norm,
                    "kennung": a.kennung, "eigene": a.eigene,
                    "grundlage": a.grundlage, "anlegen": list(a.anlegen),
                    "grundlagen": {sorte: a.grundlage_von(sorte) for sorte in a.sorten},

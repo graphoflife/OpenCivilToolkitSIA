@@ -266,8 +266,9 @@ def keines(arten: Sequence[str]) -> str:
     Was fehlt oder nicht passt, im Nominativ: «keine Flüssigkeit», «kein Beton,
     Baustahl oder Holz». Haben die Arten verschiedene Geschlechter, steht vor
     jeder ihr eigenes Wort: «kein Beton oder keine Flüssigkeit». Die
-    Oberflaeche setzt es ebenso zusammen (``keines`` in web/js/bausteine.js);
-    beide nehmen das Wort der Art, ``kein_wort`` im Katalog.
+    Oberflaeche bekommt den Satz fertig, an jedem Feld, das ein Material
+    nimmt (``keines`` in :func:`~opencivil.projekt.feldkatalog.feldangaben`);
+    bis 2026-12-11 setzte sie ihn nach derselben Regel selbst zusammen.
     """
     gewaehlt = [MATERIALARTEN[a] for a in arten]
     woerter = {a.kein_wort for a in gewaehlt}

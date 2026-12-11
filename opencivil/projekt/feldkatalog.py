@@ -18,6 +18,7 @@ from __future__ import annotations
 import dataclasses
 from typing import Any, Dict
 
+from opencivil.material.arten import keines
 from opencivil.projekt.felder import art_von, bereiche_der_felder, ist_wahl, typen_der_felder
 
 
@@ -39,6 +40,12 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]:
     was sie annehmen kann, in ihrer Folge: ``wahl``. Danach stellt die Maske
     die Rechenart je Beton, mit ihren Stellungen.
 
+    Nimmt ein Feld ein Material, steht dort, von welchen Arten (``stoffe``),
+    wann es wirkt (``wirkt``) und was fehlt, solange keines passt:
+    ``keines``, «kein Beton oder keine Flüssigkeit»
+    (:func:`~opencivil.material.arten.keines`). Bis 2026-12-11 setzte die
+    Seite den Satz selbst zusammen, nach derselben Regel.
+
     Steht es am Feld, steht es einmal. Bis 2026-10-18 standen die Einheiten
     des Grundbruchs dreimal da -- am Feld, beim Bauen und in grundbruch.js --,
     und wichen zwei davon ab, galt eine Zahl still um 10³ anders.
@@ -53,7 +60,7 @@ def feldangaben(cls: type) -> Dict[str, Dict[str, Any]]:
         if (innen if art == "optional" else typen.get(f.name)) is int:
             angabe["ganz"] = True
         if "stoffe" in f.metadata:
-            angabe["stoffe"] = list(f.metadata["stoffe"])
+            angabe.update(stoffe=list(f.metadata["stoffe"]), keines=keines(f.metadata["stoffe"]))
             if f.metadata["wirkt"] is not None:
                 angabe["wirkt"] = f.metadata["wirkt"].als_liste()
         if "zeichen" in f.metadata:

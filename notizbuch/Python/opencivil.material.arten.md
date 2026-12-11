@@ -1,5 +1,5 @@
 ---
-erzeugt: 95e868ad9c93
+erzeugt: 4bfe6d6ca49c
 art: modul
 tags: [modul]
 ---
@@ -194,8 +194,9 @@ def keines(arten: Sequence[str]) -> str
 Was fehlt oder nicht passt, im Nominativ: «keine Flüssigkeit», «kein Beton,
 Baustahl oder Holz». Haben die Arten verschiedene Geschlechter, steht vor
 jeder ihr eigenes Wort: «kein Beton oder keine Flüssigkeit». Die
-Oberflaeche setzt es ebenso zusammen (`keines` in web/js/bausteine.js);
-beide nehmen das Wort der Art, `kein_wort` im Katalog.
+Oberflaeche bekommt den Satz fertig, an jedem Feld, das ein Material
+nimmt (`keines` in [[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]);
+bis 2026-12-11 setzte sie ihn nach derselben Regel selbst zusammen.
 
 
 ## Konstanten
@@ -228,8 +229,10 @@ beide nehmen das Wort der Art, `kein_wort` im Katalog.
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.eintraege]]
+- [[opencivil.projekt.feldkatalog]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.querschnitt.gesetzwahl]]
+- [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.querschnitt.werkstoffe]]
 - [[opencivil.spannungsanalyse.rissfrei]]
 - [[opencivil.stabwerk.rechnung]]

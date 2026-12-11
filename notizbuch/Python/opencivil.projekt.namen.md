@@ -1,5 +1,5 @@
 ---
-erzeugt: 55d8f68d75a9
+erzeugt: 9bbbbeede5ba
 art: modul
 tags: [modul]
 ---
@@ -16,7 +16,8 @@ weist der Kern ab. Es benennen damit «+» und ⧉ einer App
 ([[opencivil.projekt.projekt#Projekt.eintrag_anlegen|eintrag_anlegen]]), «+» der
 Lastfaelle und Kombinationen eines Bauteils
 ([[opencivil.projekt.faelle#MitFaellen|MitFaellen]]) und ein neues Projekt der
-Mappe. Die Seite benennt eine neue Zeile und ein neues Projekt gleich
+Mappe, dazu ein eigenes Material (BE1, S2). Die Seite benennt eine neue
+Zeile, ein neues Projekt und im Fenster «Neues Material» das eigene gleich
 (`naechsterName` in web/js/zustand.js); ein Test haelt beide gleich.
 
 Bis 2026-12-11 in opencivil/projekt/projekt.py – dort erreichten die Faelle
@@ -27,10 +28,11 @@ eines Bauteils sie nicht, ohne dass das Projekt sich selbst importierte.
 ### naechster_name
 
 ```python
-def naechster_name(stamm: str, namen: Iterable[str]) -> str
+def naechster_name(stamm: str, namen: Iterable[str], zwischen: str=' ') -> str
 ```
 
-«Platte 1», «Platte 2» … – der erste, den es unter `namen` noch nicht gibt.
+«Platte 1», «Platte 2» … – der erste, den es unter `namen` noch nicht
+gibt. Ein eigenes Material heisst ohne `zwischen`: BE1, S2.
 
 ### kopie_name
 

@@ -23,24 +23,11 @@ import { auswahl, el, melden } from './dom.js';
 import { dialogFenster } from './fenster.js';
 import { festeSorte } from './material.js';
 import {
-  eintragVon, katalog, kernTat, waehlen, zustand,
+  eintragVon, katalog, kernTat, naechsterName, waehlen, zustand,
 } from './zustand.js';
 
 /** Was der Katalog über eine Materialart sagt. */
 const artVon = (art) => katalog('materialarten', art);
-
-/**
- * Der erste freie Name eines eigenen Materials -- BE1, BE2 ... --, nur für
- * das Fenster: angelegt und benannt wird es im Kern (`eigener_name`), und
- * die Meldung danach nennt den Namen, den es dort bekam.
- */
-function eigenerName(art) {
-  const vorsilbe = artVon(art).eigene;
-  const vergeben = new Set(zustand.projekt.materialien.map((m) => m.name || m.sorte));
-  let i = 1;
-  while (vergeben.has(`${vorsilbe}${i}`)) i += 1;
-  return `${vorsilbe}${i}`;
-}
 
 /** Legt das Material im Kern an (`material_anlegen`), schliesst das Fenster und wählt es. */
 async function anlegen(schliessen, art, sorte, eigen) {
@@ -56,10 +43,15 @@ async function anlegen(schliessen, art, sorte, eigen) {
 
 /** Öffnet das Fenster für ein neues Material dieser Art: 'beton', 'betonstahl', 'baustahl' … */
 export function materialAnlegen(art) {
-  const { neu, eigen, grundlagen, anlegen: sorten } = artVon(art);
+  const {
+    neu, eigen, eigene, grundlagen, anlegen: sorten,
+  } = artVon(art);
   const fest = festeSorte(art);
   const vergeben = new Set(zustand.projekt.materialien.map((m) => m.name || m.sorte));
   const frei = sorten.filter((s) => !vergeben.has(s));
+  // Angelegt und benannt wird es im Kern (`eigener_name`), mit derselben
+  // Regel: die Meldung danach nennt den Namen, den es dort bekam.
+  const eigenerName = naechsterName(eigene, vergeben, '');
   let norm = frei[0];
   let vorlage = sorten[0];
   const grundlageSatz = (sorte) => `${grundlagen[sorte]}. Das Material heisst wie die Sorte `
@@ -93,7 +85,7 @@ export function materialAnlegen(art) {
       karte(eigen, [
         el('p.materialwahl-text', {
           text: `Die Kennwerte einer Sorte als Vorlage, danach frei änderbar. Das Material `
-            + `heisst ${eigenerName(art)} und trägt keine Sorte.`,
+            + `heisst ${eigenerName} und trägt keine Sorte.`,
         }),
         el('div.materialwahl-zeile', {}, [
           el('span.materialwahl-marke', { text: 'Vorlage' }),
@@ -103,7 +95,7 @@ export function materialAnlegen(art) {
             beiAenderung: (s) => { vorlage = s; },
           }),
           el('button.knopf', {
-            type: 'button', text: `${eigenerName(art)} anlegen`,
+            type: 'button', text: `${eigenerName} anlegen`,
             on: { click: () => anlegen(schliessen, art, vorlage, true) },
           }),
         ]),

@@ -237,10 +237,8 @@ class TestApiAbbildung(unittest.TestCase):
                          {"BE", "S", "ST", "SP", "H", "PB", "FL", "MW"})
         # Das Wasser ist eine feste Sorte, aber aus keiner Norm, und weiblich.
         wasser = k["materialarten"]["fluessigkeit"]
-        self.assertEqual((wasser["neu"], wasser["eigen"], wasser["kein"], wasser["kein_wort"],
-                          wasser["aus_norm"]),
-                         ("Neue Flüssigkeit", "Eigene Flüssigkeit", "keine Flüssigkeit", "keine",
-                          False))
+        self.assertEqual((wasser["neu"], wasser["eigen"], wasser["kein"], wasser["aus_norm"]),
+                         ("Neue Flüssigkeit", "Eigene Flüssigkeit", "keine Flüssigkeit", False))
         self.assertTrue(k["materialarten"]["beton"]["aus_norm"])
 
     def test_werte_tragen_ihre_herkunft(self):

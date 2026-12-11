@@ -80,8 +80,7 @@ ergebnis.sandbox = [z.istSandbox('q2'), z.istSandbox('q1'),
                     z.inSandbox('querschnitt.q2.nachweis.mn.x'),
                     z.inSandbox('querschnitt.q1.nachweis.mn.x'), z.inSandbox('beton.b1.f_ck')];
 
-const liste = (namen) => namen.map((name) => ({ name }));
-ergebnis.namen = NAMEN.map(([stamm, namen]) => z.naechsterName(stamm, liste(namen)));
+ergebnis.namen = NAMEN.map(([stamm, namen, zwischen]) => z.naechsterName(stamm, namen, zwischen));
 
 // Gefragt zu einem Stand: geändert oder ein anderes Projekt, und die Antwort gilt nicht.
 const frage = (p) => new Promise((fertig) => { setTimeout(() => fertig(p.name), 0); });
@@ -130,10 +129,11 @@ ergebnis.tat.push(await sagt(zuSpaet), z.eintragVon('b3').name);
 process.stdout.write(JSON.stringify(ergebnis));
 """
 
-#: Je ein Name und die Namen, die die Liste schon hat -- für einen neuen
-#: Eintrag der Stamm, für eine Kopie das Original.
-NAMEN = [["Platte", []], ["Platte", ["Platte 1", "Platte 3"]],
-         ["Tragsicherheit", ["Tragsicherheit 2", "Tragsicherheit"]]]
+#: Je ein Stamm, die Namen, die es schon gibt, und was zwischen Stamm und
+#: Nummer steht -- ein eigenes Material heisst ohne: BE2.
+NAMEN = [["Platte", [], " "], ["Platte", ["Platte 1", "Platte 3"], " "],
+         ["Tragsicherheit", ["Tragsicherheit 2", "Tragsicherheit"], " "],
+         ["BE", ["BE1", "C30/37", "BE3"], ""]]
 
 
 @unittest.skipUnless(NODE, "ohne node")
@@ -235,9 +235,13 @@ class TestEintraegeUeberIhreKennung(unittest.TestCase):
         self.assertEqual(danach, 7)
 
     def test_namen_wie_im_kern(self):
-        """Eine neue Zeile und ein neues Projekt heissen in der Seite wie im Kern."""
+        """
+        Eine neue Zeile, ein neues Projekt und ein eigenes Material heissen in
+        der Seite wie im Kern.
+        """
         self.assertEqual(self.ergebnis["namen"],
-                         [naechster_name(name, namen) for name, namen in NAMEN])
+                         [naechster_name(*zeile) for zeile in NAMEN])
+        self.assertEqual(self.ergebnis["namen"][-1], "BE2")
 
 
 if __name__ == "__main__":

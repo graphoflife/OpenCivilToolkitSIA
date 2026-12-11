@@ -9,7 +9,8 @@ weist der Kern ab. Es benennen damit «+» und ⧉ einer App
 (:meth:`~opencivil.projekt.projekt.Projekt.eintrag_anlegen`), «+» der
 Lastfaelle und Kombinationen eines Bauteils
 (:class:`~opencivil.projekt.faelle.MitFaellen`) und ein neues Projekt der
-Mappe. Die Seite benennt eine neue Zeile und ein neues Projekt gleich
+Mappe, dazu ein eigenes Material (BE1, S2). Die Seite benennt eine neue
+Zeile, ein neues Projekt und im Fenster «Neues Material» das eigene gleich
 (``naechsterName`` in web/js/zustand.js); ein Test haelt beide gleich.
 
 Bis 2026-12-11 in opencivil/projekt/projekt.py -- dort erreichten die Faelle
@@ -21,13 +22,16 @@ from __future__ import annotations
 from typing import Iterable
 
 
-def naechster_name(stamm: str, namen: Iterable[str]) -> str:
-    """«Platte 1», «Platte 2» … -- der erste, den es unter ``namen`` noch nicht gibt."""
+def naechster_name(stamm: str, namen: Iterable[str], zwischen: str = " ") -> str:
+    """
+    «Platte 1», «Platte 2» … -- der erste, den es unter ``namen`` noch nicht
+    gibt. Ein eigenes Material heisst ohne ``zwischen``: BE1, S2.
+    """
     vergeben = set(namen)
     i = 1
-    while f"{stamm} {i}" in vergeben:
+    while f"{stamm}{zwischen}{i}" in vergeben:
         i += 1
-    return f"{stamm} {i}"
+    return f"{stamm}{zwischen}{i}"
 
 
 def kopie_name(name: str, namen: Iterable[str]) -> str:

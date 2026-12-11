@@ -161,9 +161,11 @@ function materialienInhalt(system) {
   };
   const ausDemProjekt = (m, setzen) => {
     const stoff = stoffe(m.art).find((s) => s.kennung === m.stoff);
+    // Das Feld nimmt jede Art, die Zeile die eine, die sie gewählt hat.
+    const angabe = { stoffe: [m.art], keines: katalog('materialarten', m.art, 'kein') };
     return [
       materialliste({
-        art: m.art, gewaehlt: m.stoff, titel: `Ein ${titel(m.art)} des Projekts`, setzen: setzen('stoff'),
+        angabe, gewaehlt: m.stoff, titel: `Ein ${titel(m.art)} des Projekts`, setzen: setzen('stoff'),
       }),
       el('span.bs-material-art', { text: titel(m.art) }),
       ...spalten.map((k) => gesperrt(stoff, k.kurz)),
@@ -201,7 +203,7 @@ function materialienInhalt(system) {
   const neu = (stoffart) => aendern((s) => {
     s.stabmaterialien.push(ausVorlage(klasse, {
       kennung: neueKennung(s, teilart(art, 'stabmaterialien').vorsilbe, s.stabmaterialien), art: stoffart,
-      ...(stoffart === 'eigen' ? { name: naechsterName('Material', s.stabmaterialien) }
+      ...(stoffart === 'eigen' ? { name: naechsterName('Material', s.stabmaterialien.map((m) => m.name)) }
         : { stoff: stoffe(stoffart)[0]?.kennung || '' }),
     }));
   });
@@ -566,7 +568,8 @@ function querschnitteInhalt(system) {
     let kennung;
     eintragAendern(system.kennung, (s) => {
       kennung = neueKennung(s, teilart(art, 'querschnitte').vorsilbe, s.querschnitte);
-      s.querschnitte.push(ausVorlage(klasse, { kennung, name: naechsterName('Querschnitt', s.querschnitte) }));
+      const name = naechsterName('Querschnitt', s.querschnitte.map((q) => q.name));
+      s.querschnitte.push(ausVorlage(klasse, { kennung, name }));
     });
     fensterOeffnen(fensterVon(kennung));
   };

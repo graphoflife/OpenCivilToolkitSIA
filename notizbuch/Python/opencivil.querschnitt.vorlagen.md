@@ -1,5 +1,5 @@
 ---
-erzeugt: 9fa2591908ba
+erzeugt: ea17705e40a1
 art: modul
 tags: [modul]
 ---
@@ -366,6 +366,8 @@ Ein zweites Material, das eine Vorlage zur Wahl stellt – der Aufbeton einer Pl
 def als_dict(self) -> Dict[str, Any]
 ```
 
+Wie die Angabe eines Feldes, das ein Material nimmt: `stoffe` und `keines`.
+
 ### Vorlage
 
 ```python
@@ -474,6 +476,7 @@ Die Vorlage zu einem Schluessel – `ValueError`, wenn es sie nicht gibt.
 
 - [[opencivil.core.bereich]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.material.arten]]
 - [[opencivil.querschnitt.geometrie]]
 
 ## Gebraucht von

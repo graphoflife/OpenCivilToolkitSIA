@@ -71,7 +71,7 @@ export function namensfeldEinrichten(feld) {
  */
 function projektNeu(namensfeld) {
   const { vorlage, stamm } = katalog('neues_projekt');
-  const neu = { ...structuredClone(vorlage), name: naechsterName(stamm, zustand.mappe.projekte) };
+  const neu = { ...structuredClone(vorlage), name: naechsterName(stamm, zustand.mappe.projekte.map((p) => p.name)) };
   mappeAendern((m) => m.projekte.push(neu), neu);
   namensfeld.focus();
   namensfeld.select();

@@ -464,7 +464,7 @@ function gebrauchsKapitel(eintrag, ort, {
     // Ein neuer Gebrauchsfall heisst nach seiner Art, «Häufig 1», nicht wie
     // der Knopf (Benutzer, 2026-11-20).
     anfuegenKnopf('Lastfall', () => aendern((l) => {
-      l.faelle.push(ausVorlage(ort.gebrauch.vorlage, { name: naechsterName(neu, l.faelle) }));
+      l.faelle.push(ausVorlage(ort.gebrauch.vorlage, { name: naechsterName(neu, l.faelle.map((f) => f.name)) }));
     })),
   ];
 }

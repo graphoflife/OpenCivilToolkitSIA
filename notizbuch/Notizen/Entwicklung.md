@@ -1144,6 +1144,27 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Streifen und Ergebnisbilder zweier Decken samt Träger, das Bild der
     Konsole und die Zettel. Alles gleich, ausser dem Zettel am Rand und
     höchstens 0.2 Bildpunkten in zwei Ansichten des Raums.
+- **5.9 Was fehlt und wie ein eigenes Material heisst, sagt je eine Regel**
+  (2026-12-11).
+  - «– noch kein Beton oder keine Flüssigkeit im Projekt –» setzte die
+    Seite selbst zusammen, nach derselben Regel wie der Kern (`keines`),
+    ohne Test. Jetzt hängt der Kern den fertigen Satz an jedes Feld, das
+    ein Material nimmt (`keines` in der Feldangabe), und an das zweite
+    Material einer Querschnittsvorlage, den Aufbeton. Die Materialliste
+    nimmt diese Angabe statt der Arten. Die Zeile eines Balkensystems,
+    die ihre Art selbst wählt, nimmt das Wort dieser einen Art («kein
+    Holz»). Das Geschlechtswort `kein_wort` braucht der Katalog nicht
+    mehr.
+  - Den Namen eines eigenen Materials (BE1, S2) rechnete das Fenster
+    «Neues Material» mit einer eigenen Kopie der Regel des Kerns. Jetzt
+    benennt es mit `naechsterName`, wie eine neue Zeile, nur ohne
+    Leerzeichen zwischen Vorsilbe und Nummer; der Kern ebenso mit
+    `naechster_name`. Der Test, der beide gleich hält, prüft auch BE2.
+  - Für den Benutzer ändert sich nichts. Im Browser geprüft: leere Listen
+    («– noch keine Flüssigkeit im Projekt –», «– noch kein
+    Profilblechstahl im Projekt –»), die Listen der Vorlagen samt
+    Aufbeton und das Fenster für Beton, Betonstahl, Holz und Flüssigkeit;
+    nach dem Anlegen von BE1 bietet es BE2 an.
 
 ---
 

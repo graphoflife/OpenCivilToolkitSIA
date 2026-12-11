@@ -82,7 +82,7 @@ export function stoffname(kennung) {
  */
 export function stoffzeile(klasse, feld, wert, setzen, { beschriftung = 'Stahl', zusatz = [] } = {}) {
   return cadZeile(beschriftung, materialliste({
-    art: feldangabe(klasse, feld).stoffe, gewaehlt: wert(feld), setzen: setzen(feld), zusatz,
+    angabe: feldangabe(klasse, feld), gewaehlt: wert(feld), setzen: setzen(feld), zusatz,
   }));
 }
 

@@ -103,7 +103,7 @@ const FELDER = {
     const vonHand = wert('richtungen_von_hand');
     const stoff = feldzeile('deckenplatte', 'h', 'Dicke h', wert, setzen, { schritt: 10 });
     const beton = cadZeile('Beton', materialliste({
-      art: feldangabe('deckenplatte', 'beton').stoffe, gewaehlt: wert('beton'), setzen: setzen('beton'),
+      angabe: feldangabe('deckenplatte', 'beton'), gewaehlt: wert('beton'), setzen: setzen('beton'),
       titel: streifen ? 'E_cm und das Gewicht der Platte kommen von ihm'
         : 'E_cm, ν_c und das Gewicht der Platte kommen von ihm',
     }));

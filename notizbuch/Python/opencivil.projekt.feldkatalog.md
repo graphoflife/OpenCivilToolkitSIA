@@ -1,5 +1,5 @@
 ---
-erzeugt: 49a537f3dd7a
+erzeugt: 33c791fc1f75
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,12 @@ Haelt ein Feld je Material eine Wahl
 Material ohne eigene waehlt: `vorgabe` – und ist die Wahl begrenzt,
 was sie annehmen kann, in ihrer Folge: `wahl`. Danach stellt die Maske
 die Rechenart je Beton, mit ihren Stellungen.
+
+Nimmt ein Feld ein Material, steht dort, von welchen Arten (`stoffe`),
+wann es wirkt (`wirkt`) und was fehlt, solange keines passt:
+`keines`, «kein Beton oder keine Flüssigkeit»
+([[opencivil.material.arten#keines|keines]]). Bis 2026-12-11 setzte die
+Seite den Satz selbst zusammen, nach derselben Regel.
 
 Steht es am Feld, steht es einmal. Bis 2026-10-18 standen die Einheiten
 des Grundbruchs dreimal da – am Feld, beim Bauen und in grundbruch.js –,
@@ -125,6 +131,7 @@ Felder, Listen, Zuordnungen und Optionale. Bis 2026-12-11 gab es dazu in
 
 ## Braucht
 
+- [[opencivil.material.arten]]
 - [[opencivil.projekt.felder]]
 
 ## Gebraucht von

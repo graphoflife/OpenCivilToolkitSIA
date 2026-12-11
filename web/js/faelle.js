@@ -120,7 +120,7 @@ export function formelkopf(zeichen, einheit = '') {
  * so will es der Benutzer.
  */
 export function anfuegenKnopf(text, tun, { titel = null } = {}) {
-  const name = (liste) => naechsterName(text, liste);
+  const name = (liste) => naechsterName(text, liste.map((f) => f.name));
   return el('button.knopf-anfuegen', {
     type: 'button', text: `+ ${text}`, title: titel, on: { click: () => tun(name) },
   });

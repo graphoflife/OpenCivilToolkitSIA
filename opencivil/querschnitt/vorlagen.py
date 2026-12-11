@@ -62,6 +62,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.bereich import Bereich
 from opencivil.core.einheiten import EINHEITSLOS, MM, Einheit
+from opencivil.material.arten import keines
 from opencivil.querschnitt.geometrie import (
     TOLERANZ, Linienart, stab_liegt_in, stablinie,
 )
@@ -342,7 +343,9 @@ class Stoff:
     """Welche Materialarten es sein darf."""
 
     def als_dict(self) -> Dict[str, Any]:
-        return {**asdict(self), "arten": list(self.arten)}
+        """Wie die Angabe eines Feldes, das ein Material nimmt: ``stoffe`` und ``keines``."""
+        return {"schluessel": self.schluessel, "beschriftung": self.beschriftung,
+                "titel": self.titel, "stoffe": list(self.arten), "keines": keines(self.arten)}
 
 
 @dataclass(frozen=True)

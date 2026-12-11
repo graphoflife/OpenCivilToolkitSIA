@@ -322,7 +322,7 @@ function flaechenvorlage(a, { vorgaben, neu, holen }) {
   const { material } = vorgaben.flaechen;
   const bewehrt = eintragVon(material)?.art === katalog('querschnittsanalyse', 'bewehrt');
   w.stoffe = w.stoffe || {};
-  for (const s of v.stoffe) w.stoffe[s.schluessel] = folgen(s.arten, w.stoffe[s.schluessel]);
+  for (const s of v.stoffe) w.stoffe[s.schluessel] = folgen(s.stoffe, w.stoffe[s.schluessel]);
   const anfrage = () => structuredClone({
     ...w, bewehrung: bewehrt && w.bewehrung, schubwaende: bewehrt && w.schubwaende,
   });
@@ -353,12 +353,12 @@ function flaechenvorlage(a, { vorgaben, neu, holen }) {
     zeilen: [
       ...v.masse.map(zahl),
       cadZeile('Material', materialliste({
-        art: feldangabe('flaeche', 'material').stoffe, gewaehlt: material,
+        angabe: feldangabe('flaeche', 'material'), gewaehlt: material,
         titel: 'Woraus die Flächen der Vorlage sind – so auch die nächste gezeichnete',
         setzen: (x) => { vorgaben.flaechen.material = x; neu(); },
       })),
       ...v.stoffe.map((s) => cadZeile(s.beschriftung, materialliste({
-        art: s.arten, gewaehlt: w.stoffe[s.schluessel], titel: s.titel,
+        angabe: s, gewaehlt: w.stoffe[s.schluessel], titel: s.titel,
         setzen: (x) => { w.stoffe[s.schluessel] = x; neu(); },
       }))),
       ...(bewehrt ? bewehrung() : [el('p.hinweis', {
@@ -385,7 +385,6 @@ function flaechenvorlage(a, { vorgaben, neu, holen }) {
 function profilvorlage(a, neu, holen) {
   a.qa.vorlagenprofil = a.qa.vorlagenprofil || ausVorlage('profil');
   const e = a.qa.vorlagenprofil;
-  const stoffe = feldangabe('profil', 'stahl').stoffe;
   gibtMaterial(e, 'profil', 'stahl');
   const setzen = (feld) => (x) => { e[feld] = x; neu(); };
   const drehen = el('div.cad-gruppe');
@@ -409,7 +408,8 @@ function profilvorlage(a, neu, holen) {
       wahlBlock('Reihe', reihenSchalter(e.profil, setzen('profil'), '.cad-wahl')),
       ...groessenZeilen(e.profil, setzen('profil'), cadZeile),
       cadZeile('Stahl', materialliste({
-        art: stoffe, gewaehlt: e.stahl, titel: 'Woraus das Profil ist', setzen: setzen('stahl'),
+        angabe: feldangabe('profil', 'stahl'), gewaehlt: e.stahl, titel: 'Woraus das Profil ist',
+        setzen: setzen('stahl'),
       })),
       drehen,
     ],
@@ -439,7 +439,7 @@ function deckenvorlage(a, neu, holen) {
     zeilen: [
       rippe,
       ...STOFFE.map(([feld, beschriftung]) => cadZeile(beschriftung, materialliste({
-        art: feldangabe('blechdecke', feld).stoffe, gewaehlt: e[feld],
+        angabe: feldangabe('blechdecke', feld), gewaehlt: e[feld],
         setzen: (x) => { e[feld] = x; neu(); },
       }))),
       ...MASSE.map(([feld, schritt]) => {
