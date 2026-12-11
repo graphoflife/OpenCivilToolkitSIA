@@ -67,9 +67,8 @@ from opencivil import fassung
 from opencivil.programm import einrichtung, menue, pfade, starter, system, windows
 from opencivil.programm.anwesenheit import NACHLAUF_S
 from opencivil.programm.arbeitsstand import DATEINAME
-from opencivil.programm.paketordner import (
-    BRAUCHT, OBEN, PYTHON, PYTHON_OHNE_KONSOLE, START, STARTER, SUMMEN,
-)
+from opencivil.programm.paketordner import BRAUCHT, OBEN, START, STARTER, SUMMEN
+from opencivil.programm.system import System
 
 #: So lange darf ein Start brauchen, so lange eine Anfrage.
 START_S = 60.0
@@ -171,19 +170,19 @@ class Benutzer:
     """
     Ein leerer Benutzerordner ``heim`` für eine Prüfung, und die Umgebung,
     die ihn für das System ``welches`` zum Ordner des Benutzers macht: das
-    Programm legt dorthin, was es sonst in den echten legte.
+    Programm legt dorthin, was es sonst in den echten legte. Gesetzt ist
+    der Benutzerordner unter jedem Namen -- Python fragt unter Windows
+    USERPROFILE, sonst HOME --, der Zwischenspeicher nach XDG und jeder Ort
+    des Systems, den eine Variable nennt (:meth:`System.orte`); was ein
+    System nicht fragt, stört dort nicht.
     """
 
-    def __init__(self, heim: Path, welches: str) -> None:
+    def __init__(self, heim: Path, welches: System) -> None:
         self.heim = heim
-        gesetzt = {"HOME": str(heim)}
-        if welches == system.LINUX:
-            gesetzt.update({variable: str(heim / unter) for variable, unter in (
-                ("XDG_CONFIG_HOME", ".config"), ("XDG_STATE_HOME", ".local/state"),
-                ("XDG_DATA_HOME", ".local/share"), ("XDG_CACHE_HOME", ".cache"))})
-        elif welches == system.WINDOWS:
-            gesetzt.update(USERPROFILE=str(heim), APPDATA=str(heim / "AppData" / "Roaming"),
-                           LOCALAPPDATA=str(heim / "AppData" / "Local"))
+        gesetzt = {"HOME": str(heim), "USERPROFILE": str(heim),
+                   "XDG_CACHE_HOME": str(heim / ".cache")}
+        gesetzt.update({ort.variable: str(heim / ort.unter) for ort in welches.orte()
+                        if ort.variable})
         self.gesetzt = gesetzt
         self.umgebung = {**_umgebung(), **gesetzt}
 
@@ -219,7 +218,7 @@ def pruefen_paket(datei: Path) -> List[str]:
         ordner = Path(ordner)
         paket = _auspacken(datei, ordner / "aus")
         (ordner / "heim").mkdir()
-        benutzer = Benutzer(ordner / "heim", art.welches)
+        benutzer = Benutzer(ordner / "heim", art.system)
         geprueft.append(_python_laeuft(paket, art, benutzer))
         geprueft += _doppelklick(paket, art, benutzer)
         geprueft.append(_aus_dem_menue(paket, art, benutzer))
@@ -248,10 +247,10 @@ def _auspacken(datei: Path, ziel: Path) -> Path:
     return ziel / OBEN
 
 
-def _python_laeuft(paket: Path, art: systempaket.System, benutzer: Benutzer) -> str:
+def _python_laeuft(paket: Path, art: systempaket.Paketart, benutzer: Benutzer) -> str:
     """Das Python des Pakets läuft, hat die Fassung aus :mod:`laufzeit` und was das Programm braucht."""
     erwartet = art.laufzeit.python
-    gelesen = _ausfuehren([str(paket.joinpath(*PYTHON[art.welches].split("/"))), "-I", "-c",
+    gelesen = _ausfuehren([str(paket.joinpath(*art.system.python.split("/"))), "-I", "-c",
                            "import ctypes, hashlib, ssl, sys, zlib; print(sys.version.split()[0])"],
                           umgebung=benutzer.umgebung)
     if gelesen.strip() != erwartet:
@@ -259,16 +258,16 @@ def _python_laeuft(paket: Path, art: systempaket.System, benutzer: Benutzer) -> 
     return f"Das Python im Paket läuft: {erwartet}, mit ssl und ctypes."
 
 
-def _doppelklick(paket: Path, art: systempaket.System, benutzer: Benutzer) -> List[str]:
+def _doppelklick(paket: Path, art: systempaket.Paketart, benutzer: Benutzer) -> List[str]:
     """
     Startet das Programm mit dem Starter für den Doppelklick, ohne Fenster
     (Dateikopf, 2.). Danach liegt im Ordner des Benutzers ``Beispiel.json``,
     die Mappe, mit der die Seite beginnt -- für den Zugang für MCP.
     """
-    markiert = _herkunft_markieren(paket, art.welches)
+    markiert = _herkunft_markieren(paket, art.system)
     claude, vorher = _claude_erfinden(art, benutzer)
     protokoll = benutzer.heim / "doppelklick.txt"
-    befehl = [str(paket / systempaket.DOPPELKLICK[art.welches]), "--kein-fenster",
+    befehl = [str(paket / art.system.doppelklick), "--kein-fenster",
               "--port", str(_freier_port())]
     with _gestartet(befehl, benutzer.heim, benutzer.umgebung, protokoll) as prozess:
         basis = _warten(prozess, protokoll)
@@ -288,7 +287,7 @@ def _doppelklick(paket: Path, art: systempaket.System, benutzer: Benutzer) -> Li
         _claude_ergaenzt(claude, vorher)
         with benutzer.gilt():
             arbeitsstand = pfade.dokumente() / DATEINAME
-            eintrag_im_menue = menue.fuer(art.welches)
+            eintrag_im_menue = menue.fuer(art.system)
         if steckbrief.get("arbeitsstand") != str(arbeitsstand):
             raise PaketFehler(f"Der Arbeitsstand läge in {steckbrief.get('arbeitsstand')}, "
                               f"nicht in {arbeitsstand}.")
@@ -301,22 +300,22 @@ def _doppelklick(paket: Path, art: systempaket.System, benutzer: Benutzer) -> Li
         _beenden(prozess, basis, protokoll)
     (benutzer.heim / "Beispiel.json").write_text(json.dumps(mappe, ensure_ascii=False),
                                                  encoding="utf-8")
-    geblieben = [p.name for p in markiert if _markiert(p, art.welches)]
+    geblieben = [p.name for p in markiert if _markiert(p, art.system)]
     if geblieben:
         raise PaketFehler(f"{geblieben[0]} ist nach dem Start noch als «aus dem Internet» "
                           f"markiert.\nDas Programm schrieb:\n{_gelesen(protokoll)}")
     return [gefragt.replace("Die Oberfläche startet", "Das Programm startet mit "
-                            + systempaket.DOPPELKLICK[art.welches]),
+                            + art.system.doppelklick),
             f"Es legt den Arbeitsstand in die Dokumente des Benutzers, trägt sich "
             f"{eintrag_im_menue.wo} und in Claude Desktop ein – ergänzt, das Alte daneben"
             + (" und nimmt seinem Ordner die Markierung «aus dem Internet»" if markiert else "")
             + "; es endet von selbst, wenn die letzte Seite gegangen ist."]
 
 
-def _claude_erfinden(art: systempaket.System, benutzer: Benutzer) -> Tuple[Path, bytes]:
+def _claude_erfinden(art: systempaket.Paketart, benutzer: Benutzer) -> Tuple[Path, bytes]:
     """Legt :data:`ERFUNDEN` hin, wo Claude Desktop im leeren Benutzerordner seine Einstellungen hätte."""
     with benutzer.gilt():
-        datei = einrichtung.claude_datei(art.welches)
+        datei = art.system.claude_datei()
     vorher = json.dumps(ERFUNDEN, indent=2).encode("utf-8")
     datei.parent.mkdir(parents=True)
     datei.write_bytes(vorher)
@@ -343,23 +342,23 @@ def _claude_ergaenzt(datei: Path, vorher: bytes) -> None:
         raise PaketFehler(f"Neben {datei} liegen die Einstellungen von vorher nicht.")
 
 
-def _aus_dem_menue(paket: Path, art: systempaket.System, benutzer: Benutzer) -> str:
+def _aus_dem_menue(paket: Path, art: systempaket.Paketart, benutzer: Benutzer) -> str:
     """
     Startet das Programm, wie sein Eintrag im Menü es startet, ohne Fenster
     -- unter Windows mit dem Python ohne Konsole, ohne Kanäle für die
     Ausgabe: es schreibt in sein Protokoll, wie aus dem Startmenü.
     """
     with benutzer.gilt():
-        eintrag = menue.fuer(art.welches)
+        eintrag = menue.fuer(art.system)
         protokoll = pfade.zustand() / starter.PROTOKOLL
     zusatz = ["--kein-fenster", "--port", str(_freier_port())]
     befehl: Union[str, List[str]]
-    if art.welches == system.WINDOWS:
+    if art.system == system.WINDOWS:
         gelesen = windows.verknuepfung_lesen(eintrag.datei)
         if gelesen is None:
             raise PaketFehler(f"Die Verknüpfung {eintrag.datei} lässt sich nicht lesen.")
         ziel, argumente = gelesen
-        if Path(ziel) != paket.resolve().joinpath(*PYTHON_OHNE_KONSOLE.split("/")):
+        if Path(ziel) != paket.resolve().joinpath(*art.system.python_ohne_konsole.split("/")):
             raise PaketFehler(f"Die Verknüpfung im Startmenü startet {ziel}.")
         befehl = " ".join([subprocess.list2cmdline([ziel]), argumente,
                            subprocess.list2cmdline(zusatz)])
@@ -377,14 +376,14 @@ def _aus_dem_menue(paket: Path, art: systempaket.System, benutzer: Benutzer) -> 
             raise PaketFehler(f"Aus dem Menü gestartet: {fehler}"
                               + (f"\nVor dem Protokoll:\n{davor}" if davor else "")) from None
     return (f"Wie aus dem Eintrag {eintrag.wo} gestartet"
-            + (", mit dem Python ohne Konsole," if art.welches == system.WINDOWS else "")
+            + (", mit dem Python ohne Konsole," if art.system == system.WINDOWS else "")
             + " schreibt es in sein Protokoll und endet von selbst.")
 
 
-def _fuer_claude(paket: Path, art: systempaket.System, benutzer: Benutzer) -> List[str]:
+def _fuer_claude(paket: Path, art: systempaket.Paketart, benutzer: Benutzer) -> List[str]:
     """Der Zugang für MCP, wie Claude Desktop ihn startet, und der Starter für MCP."""
     with benutzer.gilt():
-        datei = einrichtung.claude_datei(art.welches)
+        datei = art.system.claude_datei()
     try:
         zugang = json.loads(datei.read_text(encoding="utf-8"))["mcpServers"][einrichtung.ZUGANG]
         befehl = [zugang["command"], *zugang.get("args", [])]
@@ -393,12 +392,12 @@ def _fuer_claude(paket: Path, art: systempaket.System, benutzer: Benutzer) -> Li
     return [
         _mcp(befehl, benutzer.heim, benutzer.umgebung, benutzer.heim / "Beispiel.json",
              wer="Wie Claude Desktop ihn startet, meldet sich der Zugang für MCP"),
-        _mcp([str(paket / systempaket.MCP[art.welches])], benutzer.heim, benutzer.umgebung,
-             wer=f"Mit {systempaket.MCP[art.welches]} meldet er sich"),
+        _mcp([str(paket / art.system.mcp)], benutzer.heim, benutzer.umgebung,
+             wer=f"Mit {art.system.mcp} meldet er sich"),
     ]
 
 
-def _herkunft_markieren(paket: Path, welches: str) -> List[Path]:
+def _herkunft_markieren(paket: Path, welches: System) -> List[Path]:
     """
     Markiert, was ein Browser markiert hätte, wo das System es tut: unter
     Windows die Herkunft am Starter des Programms und am Python ohne
@@ -406,7 +405,7 @@ def _herkunft_markieren(paket: Path, welches: str) -> List[Path]:
     markierten Dateien zurück.
     """
     if welches == system.WINDOWS:
-        dateien = [paket / START, paket.joinpath(*PYTHON_OHNE_KONSOLE.split("/"))]
+        dateien = [paket / START, paket.joinpath(*welches.python_ohne_konsole.split("/"))]
         for datei in dateien:
             with open(f"{datei}{windows.HERKUNFT}", "w", encoding="ascii") as strom:
                 strom.write("[ZoneTransfer]\r\nZoneId=3\r\n")
@@ -417,7 +416,7 @@ def _herkunft_markieren(paket: Path, welches: str) -> List[Path]:
     return []
 
 
-def _markiert(datei: Path, welches: str) -> bool:
+def _markiert(datei: Path, welches: System) -> bool:
     if welches == system.WINDOWS:
         return windows.hat_herkunft(datei)
     return subprocess.run(["xattr", "-p", QUARANTAENE, str(datei)],

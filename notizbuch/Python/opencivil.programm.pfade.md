@@ -1,5 +1,5 @@
 ---
-erzeugt: 06cdc0368b07
+erzeugt: 1e41d590dc67
 art: modul
 tags: [modul]
 ---
@@ -9,8 +9,8 @@ tags: [modul]
 
 ## VERANTWORTUNG
 
-Die Ordner des Programms im Benutzerordner, nach den Regeln des Systems
-([[opencivil.programm.system|system]]):
+Die Ordner des Programms im Benutzerordner: je einer «OpenCivil» an den
+Orten, die das System ([[opencivil.programm.system|system]]) dafuer hat –
 
 - Linux, nach der XDG Base Directory Specification: der Zustand in
   `~/.local/state/OpenCivil`, die Einstellungen in `~/.config/OpenCivil`
@@ -48,39 +48,7 @@ Was sich das Programm fuer den Benutzer merkt, etwa ob es beim ersten Start scho
 def dokumente() -> Path
 ```
 
-Was dem Benutzer gehoert, etwa der Arbeitsstand: der Ordner «OpenCivil»
-unter seinen Dokumenten. Welcher Ordner das ist, sagt unter Linux
-`XDG_DOCUMENTS_DIR` in `user-dirs.dirs` – auf einem deutschen
-Linux meist «Dokumente» –, unter Windows das System selbst; sonst,
-und auf dem Mac, `~/Documents`.
-
-### _mac
-
-```python
-def _mac() -> Path
-```
-
-Wo ein Programm auf dem Mac ablegt, was es fuer sich braucht.
-
-### _benutzerordner
-
-```python
-def _benutzerordner(variable: str, vorgabe: str) -> Path
-```
-
-Ein Ordner aus `user-dirs.dirs` – dort steht er als `"$HOME/…"` oder
-als absoluter Pfad. Nur `"$HOME"` heisst: abgeschaltet, er ist der
-Benutzerordner selbst (so liest es auch GLib). Fehlt er, `~/vorgabe`.
-
-### aus_umgebung
-
-```python
-def aus_umgebung(variable: str, vorgabe: str) -> Path
-```
-
-Der Ordner, den die Umgebungsvariable `variable` nennt – fehlt sie
-oder ist ihr Pfad nicht absolut, `~/vorgabe`, wie die Spezifikation
-von XDG es will und wie es unter Windows `%APPDATA%` meint.
+Was dem Benutzer gehoert, etwa der Arbeitsstand: «OpenCivil» unter seinen Dokumenten.
 
 
 ## Konstanten
@@ -91,11 +59,9 @@ von XDG es will und wie es unter Windows `%APPDATA%` meint.
 ## Braucht
 
 - [[opencivil.programm.system]]
-- [[opencivil.programm.windows]]
 
 ## Gebraucht von
 
 - [[opencivil.programm.aktualisieren]]
 - [[opencivil.programm.einrichtung]]
-- [[opencivil.programm.menue]]
 - [[opencivil.programm.starter]]

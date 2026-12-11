@@ -1,5 +1,5 @@
 ---
-erzeugt: bec12d4bc332
+erzeugt: 6274e409cd17
 art: modul
 tags: [modul]
 ---
@@ -16,13 +16,13 @@ Standardbrowsers. Sonst spielt der Browser keine Rolle: ob das Fenster noch
 offen ist, sagt die Seite selbst ([[opencivil.programm.anwesenheit]]).
 
 
-## JE SYSTEM ([[opencivil.programm.system|system]])
+## JE SYSTEM
 
-Unter Linux findet es die Browser ueber ihren Befehl ([[opencivil.programm.fenster#Konstanten|CHROMIUM]]),
-unter Windows an ihren gewohnten Orten ([[opencivil.programm.fenster#_windows|_windows]]) – Edge ist dort
-immer da –, auf dem Mac als Programm unter `/Applications`
-([[opencivil.programm.fenster#Konstanten|MAC]]), das `open` startet: ein Browser, der schon laeuft, oeffnet
-dann nur das Fenster.
+Welche Browser es sucht und wie es sie startet, sagt das System
+([[opencivil.programm.system#System.browser|browser]],
+[[opencivil.programm.system#System.fenster|fenster]]): unter Linux ueber ihren
+Befehl, unter Windows an ihren gewohnten Orten, auf dem Mac als Programm,
+das `open` startet.
 
 
 ## KEIN EIGENES PROFIL
@@ -59,28 +59,6 @@ def _finden(name: str) -> Optional[str]
 
 Ein Befehl ueber den Suchpfad, ein absoluter Pfad, wo es ihn gibt.
 
-### _windows
-
-```python
-def _windows() -> List[str]
-```
-
-Wo unter Windows Chrome, Chromium, Edge und Brave liegen – fuer alle oder nur fuer diesen Benutzer.
-
-### _mac
-
-```python
-def _mac() -> List[str]
-```
-
-Die Browser als Programme, fuer alle und fuer diesen Benutzer – Pfade
-des Mac, mit «/», auch wo ein Test die Regel auf einem anderen System prueft.
-
-
-## Konstanten
-
-- `CHROMIUM = ('google-chrome', 'google-chrome-stable', 'chromium', 'chromium-brows…` – Unter Linux: die Befehle der Browser, die ein eigenes Fenster koennen, in der Reihenfolge, in der sie gesucht werden.
-- `MAC = ('Google Chrome.app', 'Chromium.app', 'Microsoft Edge.app', 'Brave Br…` – Auf dem Mac: dieselben als Programme, in derselben Reihenfolge.
 
 ## Braucht
 

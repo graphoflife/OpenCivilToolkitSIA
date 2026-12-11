@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c74f56bdd9e
+erzeugt: f33e19adb022
 art: modul
 tags: [modul]
 ---
@@ -35,10 +35,10 @@ neue behaelt ihre Rechte. Was es darin nicht lesen kann, aendert es nicht.
 
 ## DER ZUGANG JE SYSTEM
 
-Unter Linux und macOS startet Claude den Starter `opencivil-mcp` des
-Pakets. Unter Windows startet es das Python des Pakets mit seinen
-Argumenten ([[opencivil.programm.paketordner#aufruf|aufruf]]): einen Starter
-`.cmd` startete nicht jedes Programm ohne eine Konsole dazwischen.
+Wie Claude ihn startet, sagt das System
+([[opencivil.programm.system#System.zugang|zugang]]): unter Linux und macOS
+mit dem Starter `opencivil-mcp` des Pakets, unter Windows mit dem Python
+des Pakets.
 
 
 ## UMGEZOGEN
@@ -51,29 +51,10 @@ das noch daliegt, behaelt sie.
 
 ## Inhalt
 
-### claude_datei
-
-```python
-def claude_datei(welches: str) -> Path
-```
-
-Wo Claude Desktop auf dem System `welches` seine Einstellungen hat.
-Unter Windows hat Claude aus dem Microsoft Store einen eigenen Ordner
-unter `%LOCALAPPDATA%\Packages` – nach Vorgabe, nicht nachgeschlagen:
-gibt es ihn, gilt er.
-
-### zugang_fuer
-
-```python
-def zugang_fuer(paket: PurePath, welches: str) -> Dict[str, Any]
-```
-
-Wie Claude den Zugang des Pakets in `paket` startet (Dateikopf, «Der Zugang je System»).
-
 ### claude_code_zeile
 
 ```python
-def claude_code_zeile(paket: PurePath, welches: str) -> str
+def claude_code_zeile(paket: PurePath, welches: System) -> str
 ```
 
 Die Zeile, die den Zugang in Claude Code eintraegt – fuer alle Projekte, in einem Terminal des Systems.
@@ -99,7 +80,7 @@ ein Weg ([[opencivil.programm.einstellungen|einstellungen]]).
 - `menue: Menue`
 - `claude: Path`
 - `einstellungen: Path`
-- `welches: str = system.LINUX`
+- `welches: System = system.LINUX`
 - `nachgezogen: List[str] = field(default_factory=list)` – Was [[opencivil.programm.einrichtung#Einrichtung.nachziehen|nachziehen]] beim Start nachgezogen hat, bis die Seite es gezeigt hat.
 
 #### Einrichtung.fuer
@@ -210,16 +191,15 @@ Das Programm, das ein Zugang startet – `None`, wo keines dasteht.
 ### _zeile
 
 ```python
-def _zeile(zugang: Any) -> str
+def _zeile(zugang: Any, welches: System) -> str
 ```
 
-Ein Zugang, wie er in einem Terminal stuende: das Programm mit seinen Argumenten.
+Ein Zugang, wie er im Terminal des Systems stuende: das Programm mit seinen Argumenten.
 
 
 ## Konstanten
 
 - `ZUGANG = SERVER['name']` – Wie der Zugang in den Einstellungen von Claude heisst: wie er sich selbst.
-- `CLAUDE_DATEI = 'claude_desktop_config.json'` – Die Einstellungen von Claude Desktop, in ihrem Ordner.
 - `VORHER = 'vor OpenCivil'` – Was in der Klammer steht, wenn die Einstellungen von Claude beiseitegelegt werden.
 - `NEU_STARTEN = 'Claude Desktop ganz beenden und neu starten, damit es gilt.'` – Was ein Eintrag bei Claude braucht, damit es gilt.
 
@@ -230,7 +210,6 @@ Ein Zugang, wie er in einem Terminal stuende: das Programm mit seinen Argumenten
 - [[opencivil.programm]]
 - [[opencivil.programm.menue]]
 - [[opencivil.programm.merken]]
-- [[opencivil.programm.paketordner]]
 - [[opencivil.programm.pfade]]
 - [[opencivil.programm.system]]
 - [[opencivil.projekt.datei]]

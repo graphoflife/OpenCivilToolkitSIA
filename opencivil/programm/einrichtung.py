@@ -24,10 +24,10 @@ die Datei daneben (:func:`~opencivil.projekt.datei.beiseitelegen`), und die
 neue behaelt ihre Rechte. Was es darin nicht lesen kann, aendert es nicht.
 
 DER ZUGANG JE SYSTEM:
-Unter Linux und macOS startet Claude den Starter ``opencivil-mcp`` des
-Pakets. Unter Windows startet es das Python des Pakets mit seinen
-Argumenten (:func:`~opencivil.programm.paketordner.aufruf`): einen Starter
-``.cmd`` startete nicht jedes Programm ohne eine Konsole dazwischen.
+Wie Claude ihn startet, sagt das System
+(:meth:`~opencivil.programm.system.System.zugang`): unter Linux und macOS
+mit dem Starter ``opencivil-mcp`` des Pakets, unter Windows mit dem Python
+des Pakets.
 
 UMGEZOGEN:
 Liegt das Paket nicht mehr, wo es beim Einrichten lag, zeigen seine Eintraege
@@ -40,23 +40,19 @@ das noch daliegt, behaelt sie.
 from __future__ import annotations
 
 import json
-import shlex
-import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path, PurePath
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from opencivil.core.sprache import satzanfang
 from opencivil.mcp.server import SERVER
-from opencivil.programm import NAME, menue, merken, paketordner, pfade, system
+from opencivil.programm import NAME, menue, merken, pfade, system
 from opencivil.programm.menue import Menue, paket_aus, verwaist
+from opencivil.programm.system import System
 from opencivil.projekt.datei import DateiFehler, als_text, beiseitelegen, schreiben
 
 #: Wie der Zugang in den Einstellungen von Claude heisst: wie er sich selbst.
 ZUGANG = SERVER["name"]
-
-#: Die Einstellungen von Claude Desktop, in ihrem Ordner.
-CLAUDE_DATEI = "claude_desktop_config.json"
 
 #: Was in der Klammer steht, wenn die Einstellungen von Claude beiseitegelegt werden.
 VORHER = "vor OpenCivil"
@@ -65,39 +61,11 @@ VORHER = "vor OpenCivil"
 NEU_STARTEN = "Claude Desktop ganz beenden und neu starten, damit es gilt."
 
 
-def claude_datei(welches: str) -> Path:
-    """
-    Wo Claude Desktop auf dem System ``welches`` seine Einstellungen hat.
-    Unter Windows hat Claude aus dem Microsoft Store einen eigenen Ordner
-    unter ``%LOCALAPPDATA%\\Packages`` -- nach Vorgabe, nicht nachgeschlagen:
-    gibt es ihn, gilt er.
-    """
-    if welches == system.WINDOWS:
-        pakete = pfade.aus_umgebung("LOCALAPPDATA", "AppData/Local") / "Packages"
-        for ordner in sorted(pakete.glob("Claude_*")) if pakete.is_dir() else ():
-            if (ordner / "LocalCache" / "Roaming" / "Claude").is_dir():
-                return ordner / "LocalCache" / "Roaming" / "Claude" / CLAUDE_DATEI
-        return pfade.aus_umgebung("APPDATA", "AppData/Roaming") / "Claude" / CLAUDE_DATEI
-    if welches == system.MAC:
-        return Path.home() / "Library" / "Application Support" / "Claude" / CLAUDE_DATEI
-    return pfade.aus_umgebung("XDG_CONFIG_HOME", ".config") / "Claude" / CLAUDE_DATEI
-
-
-def zugang_fuer(paket: PurePath, welches: str) -> Dict[str, Any]:
-    """Wie Claude den Zugang des Pakets in ``paket`` startet (Dateikopf, «Der Zugang je System»)."""
-    if welches == system.WINDOWS:
-        befehl, *argumente = paketordner.aufruf(paket, "opencivil.mcp",
-                                                paketordner.PYTHON[system.WINDOWS])
-        return {"command": befehl, "args": argumente}
-    return {"command": str(paket / paketordner.MCP_STARTER)}
-
-
-def claude_code_zeile(paket: PurePath, welches: str) -> str:
+def claude_code_zeile(paket: PurePath, welches: System) -> str:
     """Die Zeile, die den Zugang in Claude Code eintraegt -- fuer alle Projekte, in einem Terminal des Systems."""
-    zugang = zugang_fuer(paket, welches)
+    zugang = welches.zugang(paket)
     befehl = [zugang["command"], *zugang.get("args", [])]
-    gesetzt = subprocess.list2cmdline(befehl) if welches == system.WINDOWS else shlex.join(befehl)
-    return f"claude mcp add --scope user {ZUGANG} -- {gesetzt}"
+    return f"claude mcp add --scope user {ZUGANG} -- {welches.befehlszeile(befehl)}"
 
 
 @dataclass
@@ -125,25 +93,23 @@ class Einrichtung:
     menue: Menue
     claude: Path
     einstellungen: Path
-    welches: str = system.LINUX
+    welches: System = system.LINUX
     #: Was :meth:`nachziehen` beim Start nachgezogen hat, bis die Seite es gezeigt hat.
     nachgezogen: List[str] = field(default_factory=list)
 
     @classmethod
     def fuer(cls, paket: Path) -> "Einrichtung":
         welches = system.welches()
-        return cls(paket, menue=menue.fuer(welches), claude=claude_datei(welches),
+        return cls(paket, menue=menue.fuer(welches), claude=welches.claude_datei(),
                    einstellungen=pfade.einstellungen() / pfade.EINSTELLUNGEN, welches=welches)
 
     def _zugang_paket(self, zugang: Any) -> Optional[Path]:
         """Das Paket, dessen Zugang ``zugang`` startet -- ``None``, wo er von keinem ist."""
         befehl = _befehl(zugang)
-        relativ = (paketordner.PYTHON[system.WINDOWS] if self.welches == system.WINDOWS
-                   else paketordner.MCP_STARTER)
-        return paket_aus(type(self.paket)(befehl), relativ) if befehl else None
+        return paket_aus(type(self.paket)(befehl), self.welches.zugang_startet) if befehl else None
 
     def _zugang(self) -> Dict[str, Any]:
-        return zugang_fuer(self.paket, self.welches)
+        return self.welches.zugang(self.paket)
 
     # -- Was die Seite sieht und tut ------------------------------------------
 
@@ -285,7 +251,8 @@ class Einrichtung:
         if zugang is None:
             return _stand(False, "Claude Desktop kennt das Programm nicht.", **beschriftung)
         return _stand(False, f"In Claude Desktop heisst schon ein Zugang «{ZUGANG}»: "
-                             f"{_zeile(zugang)}. «ja» lässt ihn hierher zeigen.", **beschriftung)
+                             f"{_zeile(zugang, self.welches)}. «ja» lässt ihn hierher zeigen.",
+                      **beschriftung)
 
     def in_claude(self, an: bool) -> str:
         """Traegt den Zugang in die Einstellungen von Claude Desktop ein oder aus."""
@@ -326,9 +293,9 @@ def _befehl(zugang: Any) -> Optional[str]:
     return befehl if isinstance(befehl, str) else None
 
 
-def _zeile(zugang: Any) -> str:
-    """Ein Zugang, wie er in einem Terminal stuende: das Programm mit seinen Argumenten."""
+def _zeile(zugang: Any, welches: System) -> str:
+    """Ein Zugang, wie er im Terminal des Systems stuende: das Programm mit seinen Argumenten."""
     argumente = zugang.get("args") if isinstance(zugang, dict) else None
     if _befehl(zugang) is None or not isinstance(argumente, (list, type(None))):
         return json.dumps(zugang, ensure_ascii=False)
-    return shlex.join([_befehl(zugang), *(str(a) for a in argumente or ())])
+    return welches.befehlszeile([_befehl(zugang), *(str(a) for a in argumente or ())])

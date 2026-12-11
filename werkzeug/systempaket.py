@@ -6,8 +6,9 @@ Vier Pakete (:data:`SYSTEME`), je mit dem Python für ihr System
 (:mod:`laufzeit`): für Linux ein tar.gz, für Windows und die beiden Arten
 von Macs ein Zip -- das packen Windows und der Finder mit einem Doppelklick
 aus. Jedes ist aufgebaut, wie :mod:`opencivil.programm.paketordner` es
-beschreibt (:func:`inhalt`): die Starter des Systems (:func:`starter`) und
-``start.py``, das sie aufrufen, aus ``werkzeug/starter/``;
+beschreibt (:func:`inhalt`): die Starter des Systems
+(:attr:`~opencivil.programm.system.System.starter`) und ``start.py``, das
+sie aufrufen, aus ``werkzeug/starter/``;
 ``LIESMICH.txt``, der Abschnitt des Systems in der Anleitung im Notizbuch
 (:mod:`liesmich`); das Zeichen für das Menü -- unter Linux das SVG der
 Seite, sonst daraus gezeichnet (:mod:`zeichen`); das Python unter
@@ -25,8 +26,9 @@ selbst und nicht eine Verknüpfung auf ``bin/python3.14``. Für Windows das
 eingebettete Python von python.org, so wie es dort liegt.
 
 WINDOWS:
-liest Stapeldateien und Text mit CRLF am Zeilenende: die Starter ``.cmd``
-und das LIESMICH bekommen es im Paket; im Repo stehen sie mit LF.
+liest Stapeldateien und Text mit CRLF am Zeilenende
+(:attr:`~opencivil.programm.system.System.zeilenende`): die Starter
+``.cmd`` und das LIESMICH bekommen es im Paket; im Repo stehen sie mit LF.
 
 Kein fremdes Paket: ``tarfile``, ``zipfile`` und ``platform`` aus der
 Standardbibliothek.
@@ -50,6 +52,7 @@ import zeichen
 from paketinhalt import WURZEL, Eintrag, PaketFehler
 from opencivil import fassung
 from opencivil.programm import NAME, paketordner, system
+from opencivil.programm.system import System
 from opencivil.web.bruecke import fremdmarke
 
 #: Woher die Starter und ``start.py`` kommen.
@@ -57,13 +60,13 @@ STARTER_ORDNER = WURZEL / "werkzeug" / "starter"
 
 
 @dataclass(frozen=True)
-class System:
+class Paketart:
     """Ein Paket: für welches System und welchen Prozessor, und wie seine Datei heisst."""
 
     #: Wie in :data:`laufzeit.LAUFZEITEN` und in ``paket.json``.
     schluessel: str
-    #: :data:`~opencivil.programm.system.LINUX`, ``WINDOWS`` oder ``MAC``.
-    welches: str
+    #: Was im Paket je System anders ist: Python, Starter, Zeichen.
+    system: System
     datei: str
     #: Der Abschnitt der Anleitung «Installation», der sein LIESMICH ist.
     abschnitt: str
@@ -77,24 +80,16 @@ class System:
         return laufzeit.laufzeit(self.schluessel)
 
 
-SYSTEME: Dict[str, System] = {s.schluessel: s for s in (
-    System("linux-x86_64", system.LINUX, "OpenCivil-Linux.tar.gz", "Linux", "Linux",
-           ("x86_64",)),
-    System("windows-x86_64", system.WINDOWS, "OpenCivil-Windows.zip", "Windows", "Windows",
-           ("AMD64",)),
-    System("mac-arm64", system.MAC, "OpenCivil-Mac.zip", "macOS", "macOS mit Apple-Chip",
-           ("arm64",)),
-    System("mac-x86_64", system.MAC, "OpenCivil-Mac-Intel.zip", "macOS",
-           "macOS mit Intel-Prozessor", ("x86_64",)),
+SYSTEME: Dict[str, Paketart] = {s.schluessel: s for s in (
+    Paketart("linux-x86_64", system.LINUX, "OpenCivil-Linux.tar.gz", "Linux", "Linux",
+             ("x86_64",)),
+    Paketart("windows-x86_64", system.WINDOWS, "OpenCivil-Windows.zip", "Windows", "Windows",
+             ("AMD64",)),
+    Paketart("mac-arm64", system.MAC, "OpenCivil-Mac.zip", "macOS", "macOS mit Apple-Chip",
+             ("arm64",)),
+    Paketart("mac-x86_64", system.MAC, "OpenCivil-Mac-Intel.zip", "macOS",
+             "macOS mit Intel-Prozessor", ("x86_64",)),
 )}
-
-#: Je System der Starter für den Doppelklick und der für MCP. Auf dem Mac ruft
-#: der für den Doppelklick den fürs Terminal, ``OpenCivil``, wie das Programm
-#: im Ordner Programme; unter Windows starten Menü und Claude das Python selbst.
-DOPPELKLICK = {system.LINUX: paketordner.STARTER, system.MAC: "OpenCivil.command",
-               system.WINDOWS: "OpenCivil.cmd"}
-MCP = {system.LINUX: paketordner.MCP_STARTER, system.MAC: paketordner.MCP_STARTER,
-       system.WINDOWS: "opencivil-mcp.cmd"}
 
 _KURZ = paketinhalt.python_kurz()
 
@@ -108,20 +103,14 @@ WEG = ("include/", "share/", "lib/pkgconfig/", "lib/libpython3", "lib/libtcl", "
        "bin/idle3", "bin/pip", "bin/pydoc3", "bin/python3-config", f"bin/python{_KURZ}-config")
 
 
-def starter(welches: str) -> Tuple[str, ...]:
-    """Die Starter im Paket für ``welches``, sortiert: für den Doppelklick, für MCP, und was sie rufen."""
-    return tuple(sorted({DOPPELKLICK[welches], MCP[welches], *(
-        (paketordner.STARTER,) if welches == system.MAC else ())}))
-
-
-def hier() -> Optional[System]:
+def hier() -> Optional[Paketart]:
     """Das Paket, das auf diesem Rechner läuft -- ``None``, wo keines."""
     welches, maschine = system.welches(), platform.machine()
-    return next((s for s in SYSTEME.values() if s.welches == welches and maschine in s.maschinen),
+    return next((s for s in SYSTEME.values() if s.system == welches and maschine in s.maschinen),
                 None)
 
 
-def nach_datei(name: str) -> System:
+def nach_datei(name: str) -> Paketart:
     """Das System des Pakets mit dem Dateinamen ``name``."""
     for art in SYSTEME.values():
         if art.datei == name:
@@ -130,7 +119,8 @@ def nach_datei(name: str) -> System:
                       f"{', '.join(s.datei for s in SYSTEME.values())}.")
 
 
-def packen(art: System, ziel: Path, wurzel: Path = WURZEL, vorrat: Optional[Path] = None) -> Path:
+def packen(art: Paketart, ziel: Path, wurzel: Path = WURZEL,
+           vorrat: Optional[Path] = None) -> Path:
     """
     Schreibt das Paket für ``art`` nach ``ziel``, die Prüfsummen daneben, und
     gibt es zurück. Das Python kommt aus dem Archiv in ``vorrat``, sonst aus
@@ -147,7 +137,8 @@ def packen(art: System, ziel: Path, wurzel: Path = WURZEL, vorrat: Optional[Path
     return pfad
 
 
-def inhalt(art: System, wurzel: Path = WURZEL, vorrat: Optional[Path] = None) -> Dict[str, Eintrag]:
+def inhalt(art: Paketart, wurzel: Path = WURZEL,
+           vorrat: Optional[Path] = None) -> Dict[str, Eintrag]:
     """Was im Paket für ``art`` liegt, vom Ordner :data:`~paketordner.OBEN` aus (Dateikopf)."""
     try:
         archiv = laufzeit.archiv(art.schluessel, vorrat)
@@ -156,11 +147,10 @@ def inhalt(art: System, wurzel: Path = WURZEL, vorrat: Optional[Path] = None) ->
     if archiv is None:
         raise PaketFehler(f"Das Python für {art.titel} liegt nicht im Vorrat: zuerst "
                           f"'python3 werkzeug/laufzeit.py holen --system {art.schluessel}'.")
-    crlf = art.welches == system.WINDOWS
+    welches = art.system
     eintraege: Dict[str, Eintrag] = {f"python/{name}": eintrag
                                      for name, eintrag in _python(archiv, art)}
-    for python in (paketordner.PYTHON[art.welches],
-                   *((paketordner.PYTHON_OHNE_KONSOLE,) if crlf else ())):
+    for python in dict.fromkeys((welches.python, welches.python_ohne_konsole)):
         if python not in eintraege:
             raise PaketFehler(f"In {archiv.name} liegt kein {python}: die Starter rufen es.")
     for name, daten in paketinhalt.pyodide(wurzel).items():
@@ -171,39 +161,41 @@ def inhalt(art: System, wurzel: Path = WURZEL, vorrat: Optional[Path] = None) ->
     # Wer ein neues Paket über ein altes auspackt, startet so das neue -- auch
     # wenn im alten ein Update oder «zurück» eine andere Fassung gewählt hatte.
     eintraege[f"{paketordner.PROGRAMM}/{paketordner.AKTUELL}"] = (0o644, f"{nummer}\n".encode(), "")
-    for name in starter(art.welches):
-        daten = (STARTER_ORDNER / name).read_bytes()
-        eintraege[name] = (0o644, _crlf(daten), "") if crlf else (0o755, daten, "")
+    for name in welches.starter:
+        daten = _zeilen((STARTER_ORDNER / name).read_bytes(), welches)
+        eintraege[name] = (0o755 if welches.ausfuehrbar else 0o644, daten, "")
     eintraege[paketordner.START] = (0o644, (STARTER_ORDNER / paketordner.START).read_bytes(), "")
-    text = _liesmich(art, wurzel).encode("utf-8")
-    eintraege["LIESMICH.txt"] = (0o644, _crlf(text) if crlf else text, "")
-    eintraege[paketordner.ZEICHEN[art.welches]] = (0o644, _zeichen(art, wurzel), "")
+    text = _zeilen(_liesmich(art, wurzel).encode("utf-8"), welches)
+    eintraege["LIESMICH.txt"] = (0o644, text, "")
+    eintraege[welches.zeichen] = (0o644, _zeichen(welches.zeichen, wurzel), "")
     eintraege[paketordner.MITGEBRACHT] = (0o644, paketinhalt.als_json(mitgebracht(art, wurzel)), "")
     return eintraege
 
 
-def mitgebracht(art: System, wurzel: Path = WURZEL) -> Dict[str, str]:
+def mitgebracht(art: Paketart, wurzel: Path = WURZEL) -> Dict[str, str]:
     """Was das Paket mitbringt (:data:`paketordner.MITGEBRACHT`): System, Python und Pyodide."""
     return {"system": art.schluessel, "python": art.laufzeit.python,
             "pyodide": fremdmarke(wurzel / paketinhalt.PYODIDE)}
 
 
-def _crlf(daten: bytes) -> bytes:
-    return daten.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+def _zeilen(daten: bytes, welches: System) -> bytes:
+    """Ein Text mit dem Zeilenende des Systems."""
+    return daten.replace(b"\r\n", b"\n").replace(b"\n", welches.zeilenende.encode())
 
 
-def _zeichen(art: System, wurzel: Path) -> bytes:
-    """Das Zeichen für das Menü: unter Linux das SVG der Seite, sonst daraus gezeichnet."""
-    if art.welches == system.LINUX:
+def _zeichen(name: str, wurzel: Path) -> bytes:
+    """Das Zeichen ``name`` im Format seiner Endung: das SVG der Seite oder daraus gezeichnet."""
+    endung = PurePosixPath(name).suffix
+    if endung == ".svg":
         return zeichen.quelle(wurzel).read_bytes()
     try:
         bild = zeichen.aus_quelle(wurzel)
     except zeichen.ZeichenFehler as fehler:
         raise PaketFehler(str(fehler)) from None
-    return zeichen.ico(bild) if art.welches == system.WINDOWS else zeichen.icns(bild)
+    return {".ico": zeichen.ico, ".icns": zeichen.icns}[endung](bild)
 
 
-def _liesmich(art: System, wurzel: Path) -> str:
+def _liesmich(art: Paketart, wurzel: Path) -> str:
     """
     Das LIESMICH des Pakets: der Abschnitt seines Systems in der Anleitung
     im Notizbuch und der für alle (:mod:`liesmich`), am Ende, welches
@@ -228,7 +220,7 @@ def _liesmich(art: System, wurzel: Path) -> str:
 # Das Python
 # ===========================================================================
 
-def _python(archiv: Path, art: System) -> Iterator[Tuple[str, Eintrag]]:
+def _python(archiv: Path, art: Paketart) -> Iterator[Tuple[str, Eintrag]]:
     """Das Python aus dem Archiv, mit Namen vom Ordner ``python/`` aus, sortiert."""
     if archiv.name.endswith(".zip"):
         gefunden = _aus_zip(archiv)

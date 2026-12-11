@@ -10,9 +10,9 @@ hier aus gelesen::
       OpenCivil, opencivil-mcp   die Starter unter Linux und macOS (:data:`STARTER`, :data:`MCP_STARTER`)
       OpenCivil.command          ... auf dem Mac der fuer den Doppelklick im Finder
       OpenCivil.cmd, opencivil-mcp.cmd   ... unter Windows
-      OpenCivil.svg              das Zeichen im Menue -- .ico unter Windows, .icns auf dem Mac (:data:`ZEICHEN`)
+      OpenCivil.svg              das Zeichen im Menue -- .ico unter Windows, .icns auf dem Mac
       paket.json                 was das Paket mitbringt (:data:`MITGEBRACHT`)
-      python/                    das Python des Pakets (:data:`PYTHON`)
+      python/                    das Python des Pakets
       pyodide/                   Pyodide, fuer die App «Python» im Browser
       programm/
         1.0/                     je Fassung das Programm: opencivil/, web/ ...
@@ -26,7 +26,9 @@ Python und Pyodide kommen nur mit dem ganzen Paket, ein Update bringt nur
 eine Fassung des Programms (Benutzer, 2026-12-04): knapp 7 statt 20 MB. Was
 eine Fassung braucht, steht in ihrem ``fassung.json``; was das Paket
 mitbringt, in ``paket.json`` daneben -- passt beides nicht, braucht es das
-ganze Paket neu. Das Programm ist auf jedem System dasselbe.
+ganze Paket neu. Das Programm ist auf jedem System dasselbe; welche Starter,
+welches Python und welches Zeichen ein System im Paket hat, sagt sein
+:class:`~opencivil.programm.system.System`.
 
 WELCHE FASSUNG STARTET:
 die in ``programm/aktuell``, sonst die neueste (:func:`aktuelle`). Das
@@ -56,7 +58,6 @@ from pathlib import Path, PurePath
 from typing import List, Optional
 
 from opencivil import fassung
-from opencivil.programm import system
 from opencivil.programm.sperre import sperren
 
 #: Was eine Freigabe zum Holen hat: das Programm als Zip -- das Update -- und
@@ -73,15 +74,6 @@ START = "start.py"
 #: Python selbst (:func:`aufruf`); die Starter dort sind fuer den Doppelklick.
 STARTER = "OpenCivil"
 MCP_STARTER = "opencivil-mcp"
-
-#: Je System das Zeichen fuer das Menue, in dem Format, das das Menue liest.
-ZEICHEN = {system.LINUX: "OpenCivil.svg", system.WINDOWS: "OpenCivil.ico",
-           system.MAC: "OpenCivil.icns"}
-
-#: Je System, wo im Paket das Python liegt -- unter Windows dazu das ohne Konsole.
-PYTHON = {system.LINUX: "python/bin/python3", system.WINDOWS: "python/python.exe",
-          system.MAC: "python/bin/python3"}
-PYTHON_OHNE_KONSOLE = "python/pythonw.exe"
 
 #: Der Ordner der Fassungen.
 PROGRAMM = "programm"
@@ -138,9 +130,9 @@ def paket(code: Path = CODE) -> Optional[Path]:
 def aufruf(paket: PurePath, modul: str, python: str) -> List[str]:
     """
     Wie die Starter ``modul`` aus dem Paket in ``paket`` starten: mit dem
-    Python unter ``python`` (:data:`PYTHON`, :data:`PYTHON_OHNE_KONSOLE`),
-    abgeschirmt, und :data:`START`. Unter Windows startet so das Menue das
-    Programm und Claude den Zugang fuer MCP.
+    Python unter ``python`` (:attr:`~opencivil.programm.system.System.python`
+    oder ``python_ohne_konsole``), abgeschirmt, und :data:`START`. Unter
+    Windows startet so das Menue das Programm und Claude den Zugang fuer MCP.
     """
     return [str(paket.joinpath(*python.split("/"))), "-I", "-X", "utf8", str(paket / START), modul]
 

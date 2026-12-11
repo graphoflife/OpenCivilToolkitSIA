@@ -1,5 +1,5 @@
 ---
-erzeugt: 4cb5bec18026
+erzeugt: 4e61993a37fd
 art: modul
 tags: [modul]
 ---
@@ -18,9 +18,9 @@ OpenCivil/
   OpenCivil, opencivil-mcp   die Starter unter Linux und macOS (:data:`STARTER`, :data:`MCP_STARTER`)
   OpenCivil.command          ... auf dem Mac der fuer den Doppelklick im Finder
   OpenCivil.cmd, opencivil-mcp.cmd   ... unter Windows
-  OpenCivil.svg              das Zeichen im Menue -- .ico unter Windows, .icns auf dem Mac (:data:`ZEICHEN`)
+  OpenCivil.svg              das Zeichen im Menue -- .ico unter Windows, .icns auf dem Mac
   paket.json                 was das Paket mitbringt (:data:`MITGEBRACHT`)
-  python/                    das Python des Pakets (:data:`PYTHON`)
+  python/                    das Python des Pakets
   pyodide/                   Pyodide, fuer die App «Python» im Browser
   programm/
     1.0/                     je Fassung das Programm: opencivil/, web/ ...
@@ -35,7 +35,9 @@ Python und Pyodide kommen nur mit dem ganzen Paket, ein Update bringt nur
 eine Fassung des Programms (Benutzer, 2026-12-04): knapp 7 statt 20 MB. Was
 eine Fassung braucht, steht in ihrem `fassung.json`; was das Paket
 mitbringt, in `paket.json` daneben – passt beides nicht, braucht es das
-ganze Paket neu. Das Programm ist auf jedem System dasselbe.
+ganze Paket neu. Das Programm ist auf jedem System dasselbe; welche Starter,
+welches Python und welches Zeichen ein System im Paket hat, sagt sein
+[[opencivil.programm.system#System|System]].
 
 
 ## WELCHE FASSUNG STARTET
@@ -78,9 +80,9 @@ def aufruf(paket: PurePath, modul: str, python: str) -> List[str]
 ```
 
 Wie die Starter `modul` aus dem Paket in `paket` starten: mit dem
-Python unter `python` ([[opencivil.programm.paketordner#Konstanten|PYTHON]], [[opencivil.programm.paketordner#Konstanten|PYTHON_OHNE_KONSOLE]]),
-abgeschirmt, und [[opencivil.programm.paketordner#Konstanten|START]]. Unter Windows startet so das Menue das
-Programm und Claude den Zugang fuer MCP.
+Python unter `python` ([[opencivil.programm.system#System|python]]
+oder `python_ohne_konsole`), abgeschirmt, und [[opencivil.programm.paketordner#Konstanten|START]]. Unter
+Windows startet so das Menue das Programm und Claude den Zugang fuer MCP.
 
 ### fassungen
 
@@ -148,9 +150,6 @@ Die Zahlen einer Fassung, wenn `name` eine ist – sonst `None`.
 - `START = 'start.py'` – Was jedes Paket hat und die Starter aufrufen; daran erkennt das Programm sein Paket.
 - `STARTER = 'OpenCivil'` – Die Starter unter Linux und macOS: das Programm und der Zugang fuer MCP. Unter Windows startet das Programm aus dem Menue und fuer Claude sein Python selbst ([[opencivil.programm.paketordner#aufruf|aufruf]]); die Starter dort sind fuer den Doppelklick.
 - `MCP_STARTER = 'opencivil-mcp'`
-- `ZEICHEN = {system.LINUX: 'OpenCivil.svg', system.WINDOWS: 'OpenCivil.ico', syst…` – Je System das Zeichen fuer das Menue, in dem Format, das das Menue liest.
-- `PYTHON = {system.LINUX: 'python/bin/python3', system.WINDOWS: 'python/python.e…` – Je System, wo im Paket das Python liegt – unter Windows dazu das ohne Konsole.
-- `PYTHON_OHNE_KONSOLE = 'python/pythonw.exe'`
 - `PROGRAMM = 'programm'` – Der Ordner der Fassungen.
 - `AKTUELL = 'aktuell'` – Die Datei unter [[opencivil.programm.paketordner#Konstanten|PROGRAMM]], die sagt, welche Fassung startet.
 - `SPERRE = '.sperre-'` – Die Vorsilbe der Sperrdatei einer Fassung ([[opencivil.programm.paketordner#sperrdatei|sperrdatei]]). Auch `start.py` schreibt sie; `tests/test_paketordner.py` haelt beide gleich.
@@ -166,12 +165,11 @@ Die Zahlen einer Fassung, wenn `name` eine ist – sonst `None`.
 
 - [[opencivil.fassung]]
 - [[opencivil.programm.sperre]]
-- [[opencivil.programm.system]]
 
 ## Gebraucht von
 
 - [[opencivil.programm.aktualisieren]]
-- [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.freigaben]]
 - [[opencivil.programm.menue]]
 - [[opencivil.programm.starter]]
+- [[opencivil.programm.system]]

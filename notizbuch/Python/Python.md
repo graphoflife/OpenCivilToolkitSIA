@@ -1,5 +1,5 @@
 ---
-erzeugt: 33cbb967a463
+erzeugt: 566859f5b37a
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -249,7 +249,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.programm.pfade]] – wo das Programm seine Dateien hat.
     - [[opencivil.programm.sperre]] – was nur einer zugleich tun darf.
     - [[opencivil.programm.starter]] – das Programm starten.
-    - [[opencivil.programm.system]] – auf welchem System das Programm laeuft.
+    - [[opencivil.programm.system]] – was das Programm je System anders macht.
     - [[opencivil.programm.windows]] – was das Programm nur unter Windows braucht.
 - [[opencivil.projekt]] – Serialisierbare Beschreibung eines ganzen Projekts.
   - [[opencivil.projekt.aufbau]] – aus der Beschreibung ein Rechenwerk.

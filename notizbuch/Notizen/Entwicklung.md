@@ -1318,6 +1318,34 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     jeder App, jedem Reiter der Berechnung und jedem Fenster ihrer
     Kacheln mit den alten und den neuen Blättern denselben Stil, schmal
     und breit.
+- **7.1 Das Programm kennt jedes System als Ganzes** (2026-12-11).
+  - Vorher war das System ein Wort, «linux», «windows» oder «mac», und
+    wer etwas je System brauchte, fragte danach: sechs Dateien an 27
+    Stellen, dazu vier Tabellen – das Python im Paket, sein Zeichen, der
+    Starter für den Doppelklick und der für MCP. Ein Beispiel: wo Claude
+    Desktop seine Einstellungen hat, stand mit drei Zweigen in
+    `einrichtung.py`, wo das Programm seine hat, mit drei eigenen in
+    `pfade.py`.
+  - Jetzt ist jedes System ein Ganzes, in `opencivil/programm/system.py`:
+    seine Ordner, sein Python, seine Starter, sein Zeichen, wie Claude den
+    Zugang startet, wie eine Befehlszeile in seinem Terminal aussieht und
+    welche Browser ein eigenes Fenster öffnen. Im Programm fragt keine
+    Zeile mehr, welches System es ist. Nur die Probe des Pakets fragt
+    noch, wo sie tut, was nur das System selbst kann – eine Verknüpfung
+    lesen, eine Datei als «aus dem Internet» markieren.
+  - Jede Art von Eintrag im Menü gehört zu ihrem System. Im Werkzeug
+    heisst ein Paket jetzt `Paketart`, nicht mehr wie das System.
+  - Welche Ordner die Probe in ihren leeren Benutzerordner lenkt, sagt
+    das System. Ein Test prüft für jedes System, dass jeder Ordner des
+    Programms darin liegt, auch wenn jede Variable des Rechners
+    anderswohin zeigt.
+  - Nebenbei: steht in Claude Desktop schon ein fremder Zugang, nennt die
+    Meldung seinen Befehl unter Windows jetzt so, wie man ihn dort
+    schreibt – wie schon die Zeile für Claude Code.
+  - Sonst ändert sich nichts. Geprüft: ausser den geänderten Dateien des
+    Programms haben die vier Pakete Byte für Byte denselben Inhalt wie
+    vorher, und das Paket für Linux startet ausgepackt in einem leeren
+    Benutzerordner.
 
 ---
 

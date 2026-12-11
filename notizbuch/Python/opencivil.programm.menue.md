@@ -1,5 +1,5 @@
 ---
-erzeugt: b111b88f9f7f
+erzeugt: 2d489e53a9cc
 art: modul
 tags: [modul]
 ---
@@ -18,11 +18,12 @@ Wie das Programm dort steht, wo man Programme startet ([[opencivil.programm.menu
 - macOS: ein kleines Programm unter `~/Applications`, das Launchpad und
   Spotlight finden ([[opencivil.programm.menue#MacMenue|MacMenue]]).
 
-Jede Art sagt, auf welches Paket ihr Eintrag zeigt ([[opencivil.programm.menue#Menue.ziel|Menue.ziel]]),
-schreibt ihn fuer ein Paket ([[opencivil.programm.menue#Menue.schreiben|Menue.schreiben]]) und loescht ihn
-([[opencivil.programm.menue#Menue.loeschen|Menue.loeschen]]). Was eingerichtet ist, steht im Eintrag selbst –
-gemerkt wird nichts. Wann eingetragen wird, entscheidet
-[[opencivil.programm.einrichtung|einrichtung]].
+Jede Art gehoert zu einem System ([[opencivil.programm.menue#Menue|Menue.system]]): sein Ordner fuer
+das Menue, sein Python, sein Zeichen. Sie sagt, auf welches Paket ihr
+Eintrag zeigt ([[opencivil.programm.menue#Menue.ziel|Menue.ziel]]), schreibt ihn fuer ein Paket
+([[opencivil.programm.menue#Menue.schreiben|Menue.schreiben]]) und loescht ihn ([[opencivil.programm.menue#Menue.loeschen|Menue.loeschen]]). Was
+eingerichtet ist, steht im Eintrag selbst – gemerkt wird nichts. Wann
+eingetragen wird, entscheidet [[opencivil.programm.einrichtung|einrichtung]].
 
 
 ## AUS DEM MENUE
@@ -40,6 +41,8 @@ class Menue
 
 Der Eintrag in `datei`. [[opencivil.programm.menue#Menue|titel]] und [[opencivil.programm.menue#Menue|wo]] sagen es dem Benutzer.
 
+- `system: System` – Fuer welches System die Art ist, und wie ihr Eintrag im Ordner heisst, in dem das Menue des Systems sucht ([[opencivil.programm.system#System.programme|System.programme]]).
+- `dateiname: str`
 - `titel = 'Im Menü der Programme'` – Wie der Schalter heisst, und wo der Eintrag steht, mitten im Satz.
 - `wo = 'im Menü der Programme'`
 
@@ -68,7 +71,7 @@ def loeschen(self) -> None
 ### fuer
 
 ```python
-def fuer(welches: Optional[str]=None) -> Menue
+def fuer(welches: System) -> Menue
 ```
 
 Der Eintrag fuer das System `welches`, an seinem Ort im Benutzerordner.
@@ -96,6 +99,9 @@ Ob es das Paket in `paket` dort nicht mehr gibt.
 ```python
 class LinuxMenue(Menue)
 ```
+
+- `system = LINUX`
+- `dateiname = MENUEDATEI`
 
 #### LinuxMenue.ziel
 
@@ -156,6 +162,8 @@ Die Verknuepfung startet das Python des Pakets ohne Konsole, wie die
 Starter es tun ([[opencivil.programm.paketordner#aufruf|aufruf]]): ein
 Starter `.cmd` oeffnete eine.
 
+- `system = WINDOWS`
+- `dateiname = f'{NAME}.lnk'`
 - `titel = 'Im Startmenü'`
 - `wo = 'im Startmenü'`
 
@@ -182,6 +190,8 @@ Starter des Pakets. Es entsteht hier, auf dem Rechner, und traegt darum
 keine Quarantaene – macOS startet es ohne Rueckfrage. Ohne Symbol im
 Dock (`LSUIElement`): das Fenster ist das des Browsers.
 
+- `system = MAC`
+- `dateiname = f'{NAME}.app'`
 - `titel = 'Im Ordner Programme'`
 - `wo = 'im Ordner Programme'`
 
@@ -228,12 +238,12 @@ laeuft, sagt die Seite unter «Über».
 - `MENUEDATEI = f'{KENNUNG}.desktop'`
 - `GATTUNG = 'Tragwerksnachweise nach SIA'` – Was der Eintrag ueber das Programm sagt.
 - `BESCHREIBUNG = 'Bemessung nach SIA 262 und SIA 267, jede Rechnung mit ihrer Herleitu…`
+- `ARTEN = (LinuxMenue, WindowsMenue, MacMenue)` – Die Arten, je System eine.
 
 ## Braucht
 
 - [[opencivil.programm]]
 - [[opencivil.programm.paketordner]]
-- [[opencivil.programm.pfade]]
 - [[opencivil.programm.system]]
 - [[opencivil.programm.windows]]
 - [[opencivil.projekt.datei]]

@@ -45,16 +45,16 @@ class TestAnleitung(unittest.TestCase):
 
     def test_die_zeile_fuer_claude_code_ist_die_des_programms(self):
         for art in systempaket.SYSTEME.values():
-            ordner = (PureWindowsPath(r"C:\Pfad\zu") if art.welches == system.WINDOWS
+            ordner = (PureWindowsPath(r"C:\Pfad\zu") if art.system == system.WINDOWS
                       else PurePosixPath("/Pfad/zu")) / paketordner.OBEN
             with self.subTest(system=art.titel):
-                self.assertIn(einrichtung.claude_code_zeile(ordner, art.welches),
+                self.assertIn(einrichtung.claude_code_zeile(ordner, art.system),
                               self.text(art.abschnitt))
 
     def test_die_dateien_der_freigabe_heissen_wie_beim_packen(self):
         for art in systempaket.SYSTEME.values():
-            for name in (art.datei, paketordner.SUMMEN, systempaket.DOPPELKLICK[art.welches],
-                         systempaket.MCP[art.welches]):
+            for name in (art.datei, paketordner.SUMMEN, art.system.doppelklick,
+                         art.system.mcp):
                 with self.subTest(system=art.titel, name=name):
                     self.assertIn(name, self.text(art.abschnitt))
 
@@ -68,7 +68,7 @@ class TestAnleitung(unittest.TestCase):
         for art in systempaket.SYSTEME.values():
             with mock.patch.dict(os.environ, WINDOWS_ORDNER, clear=True), \
                     mock.patch.object(Path, "home", return_value=HEIM), \
-                    mock.patch.object(system, "welches", return_value=art.welches):
+                    mock.patch.object(system, "welches", return_value=art.system):
                 ordner = {pfade.einstellungen(), pfade.zustand()}
                 protokoll = pfade.zustand() / starter.PROTOKOLL
             for pfad in ordner:

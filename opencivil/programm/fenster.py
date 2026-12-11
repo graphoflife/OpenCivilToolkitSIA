@@ -8,12 +8,12 @@ Edge oder Brave -- ueber ``--app``. Ist keiner da, in einem Reiter des
 Standardbrowsers. Sonst spielt der Browser keine Rolle: ob das Fenster noch
 offen ist, sagt die Seite selbst (:mod:`opencivil.programm.anwesenheit`).
 
-JE SYSTEM (:mod:`~opencivil.programm.system`):
-Unter Linux findet es die Browser ueber ihren Befehl (:data:`CHROMIUM`),
-unter Windows an ihren gewohnten Orten (:func:`_windows`) -- Edge ist dort
-immer da --, auf dem Mac als Programm unter ``/Applications``
-(:data:`MAC`), das ``open`` startet: ein Browser, der schon laeuft, oeffnet
-dann nur das Fenster.
+JE SYSTEM:
+Welche Browser es sucht und wie es sie startet, sagt das System
+(:meth:`~opencivil.programm.system.System.browser`,
+:meth:`~opencivil.programm.system.System.fenster`): unter Linux ueber ihren
+Befehl, unter Windows an ihren gewohnten Orten, auf dem Mac als Programm,
+das ``open`` startet.
 
 KEIN EIGENES PROFIL:
 Das Fenster gehoert zum gewohnten Profil des Browsers. An dessen
@@ -28,18 +28,9 @@ import shutil
 import subprocess
 import threading
 import webbrowser
-from pathlib import Path, PurePosixPath
 from typing import Callable, List, Optional
 
 from opencivil.programm import system
-
-#: Unter Linux: die Befehle der Browser, die ein eigenes Fenster koennen, in
-#: der Reihenfolge, in der sie gesucht werden.
-CHROMIUM = ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
-            "microsoft-edge", "microsoft-edge-stable", "brave-browser", "brave")
-
-#: Auf dem Mac: dieselben als Programme, in derselben Reihenfolge.
-MAC = ("Google Chrome.app", "Chromium.app", "Microsoft Edge.app", "Brave Browser.app")
 
 
 def befehl(adresse: str,
@@ -51,15 +42,10 @@ def befehl(adresse: str,
     """
     finden = finden or _finden
     welches = system.welches()
-    if welches == system.MAC:
-        for programm in _mac():
-            if finden(programm):
-                return ["open", "-n", "-a", programm, "--args", f"--app={adresse}"]
-        return None
-    for name in _windows() if welches == system.WINDOWS else CHROMIUM:
-        pfad = finden(name)
-        if pfad:
-            return [pfad, f"--app={adresse}"]
+    for browser in welches.browser():
+        gefunden = finden(browser)
+        if gefunden:
+            return welches.fenster(gefunden, adresse)
     return None
 
 
@@ -86,23 +72,3 @@ def _finden(name: str) -> Optional[str]:
     if os.path.isabs(name):
         return name if os.path.exists(name) else None
     return shutil.which(name)
-
-
-def _windows() -> List[str]:
-    """Wo unter Windows Chrome, Chromium, Edge und Brave liegen -- fuer alle oder nur fuer diesen Benutzer."""
-    alle = [os.environ.get(v) for v in ("ProgramFiles", "ProgramFiles(x86)", "LOCALAPPDATA")]
-    orte = [Path(ort) for ort in alle if ort]
-    unter = ("Google/Chrome/Application/chrome.exe", "Chromium/Application/chrome.exe",
-             "Microsoft/Edge/Application/msedge.exe",
-             "BraveSoftware/Brave-Browser/Application/brave.exe")
-    return [str(ort.joinpath(*u.split("/"))) for u in unter for ort in orte]
-
-
-def _mac() -> List[str]:
-    """
-    Die Browser als Programme, fuer alle und fuer diesen Benutzer -- Pfade
-    des Mac, mit «/», auch wo ein Test die Regel auf einem anderen System prueft.
-    """
-    heim = PurePosixPath(Path.home().as_posix())
-    return [str(ordner / name) for name in MAC
-            for ordner in (PurePosixPath("/Applications"), heim / "Applications")]

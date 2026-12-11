@@ -22,13 +22,9 @@ from pathlib import Path
 from unittest import mock
 
 from opencivil.programm import NAME, einstellungen, menue, system, windows
-from opencivil.programm.einrichtung import (
-    ZUGANG, Einrichtung, claude_code_zeile, claude_datei, zugang_fuer,
-)
+from opencivil.programm.einrichtung import ZUGANG, Einrichtung, claude_code_zeile
 from opencivil.programm.menue import MENUEDATEI, LinuxMenue, MacMenue, WindowsMenue
-from opencivil.programm.paketordner import (
-    MCP_STARTER, PROGRAMM, PYTHON, PYTHON_OHNE_KONSOLE, START, STARTER, ZEICHEN,
-)
+from opencivil.programm.paketordner import MCP_STARTER, PROGRAMM, START, STARTER
 
 WURZEL = Path(__file__).resolve().parents[1]
 
@@ -163,7 +159,7 @@ class TestMenue(EinrichtungTest):
         befehl = wert_lesen(zeile(text, "Exec")).replace("%%", "%")
         self.assertEqual(argumente(befehl), [str(self.paket / STARTER), "--protokoll"])
         self.assertEqual(wert_lesen(zeile(text, "TryExec")), str(self.paket / STARTER))
-        self.assertEqual(wert_lesen(zeile(text, "Icon")), str(self.paket / ZEICHEN["linux"]))
+        self.assertEqual(wert_lesen(zeile(text, "Icon")), str(self.paket / system.LINUX.zeichen))
 
     def test_den_eintrag_eines_anderen_pakets_traegt_es_nicht_aus(self):
         anderes = paket_anlegen(self.ordner / "anderes" / "OpenCivil")
@@ -394,10 +390,11 @@ class TestWindows(unittest.TestCase):
         self.assertEqual(eintrag(daten, "ins_menue")["satz"], f"«{NAME}» steht im Startmenü.")
         # Das Python ohne Konsole, aufgerufen wie von den Startern.
         ziel, argumente, ordner, zeichen, _ = self.verknuepfungen.da[self.menue.datei]
-        befehl = self.befehl(self.paket, PYTHON_OHNE_KONSOLE, "opencivil.programm")
+        befehl = self.befehl(self.paket, system.WINDOWS.python_ohne_konsole, "opencivil.programm")
         self.assertEqual(ziel, befehl[0])
         self.assertEqual(argumente, subprocess.list2cmdline([*befehl[1:], "--protokoll"]))
-        self.assertEqual((ordner, zeichen), (str(self.paket), str(self.paket / ZEICHEN["windows"])))
+        self.assertEqual((ordner, zeichen),
+                         (str(self.paket), str(self.paket / system.WINDOWS.zeichen)))
         daten = tat(self.einrichtung, "ins_menue", an=False).daten
         self.assertEqual(daten["meldung"], f"Ausgetragen: {self.menue.datei} ist gelöscht.")
         self.assertFalse(self.menue.datei.exists())
@@ -405,7 +402,7 @@ class TestWindows(unittest.TestCase):
     def test_claude_startet_das_python_des_pakets(self):
         daten = tat(self.einrichtung, "in_claude", an=True).daten
         self.assertTrue(eintrag(daten, "in_claude")["an"])
-        befehl = self.befehl(self.paket, PYTHON["windows"], "opencivil.mcp")
+        befehl = self.befehl(self.paket, system.WINDOWS.python, "opencivil.mcp")
         self.assertEqual(json.loads(self.claude.read_text(encoding="utf-8")),
                          {"mcpServers": {ZUGANG: {"command": befehl[0], "args": befehl[1:]}}})
         self.assertEqual(daten["claude_code"], f"claude mcp add --scope user {ZUGANG} -- "
@@ -421,8 +418,8 @@ class TestWindows(unittest.TestCase):
         self.assertEqual(len(saetze), 2, saetze)
         self.assertTrue(saetze[0].startswith("Der Eintrag im Startmenü zeigt jetzt hierher"))
         self.assertEqual(self.verknuepfungen.da[self.menue.datei][0],
-                         str(neues / PYTHON_OHNE_KONSOLE))
-        befehl = self.befehl(neues, PYTHON["windows"], "opencivil.mcp")
+                         str(neues / system.WINDOWS.python_ohne_konsole))
+        befehl = self.befehl(neues, system.WINDOWS.python, "opencivil.mcp")
         self.assertEqual(json.loads(self.claude.read_text(encoding="utf-8"))["mcpServers"][ZUGANG],
                          {"command": befehl[0], "args": befehl[1:]})
 
@@ -433,7 +430,7 @@ class TestMac(unittest.TestCase):
     def setUp(self):
         self.ordner = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.paket = paket_anlegen(self.ordner / SELTSAM / "OpenCivil")
-        (self.paket / ZEICHEN["mac"]).write_bytes(b"icns")
+        (self.paket / system.MAC.zeichen).write_bytes(b"icns")
         # Der Starter sagt, wie er gerufen wurde.
         (self.paket / STARTER).write_text('#!/bin/sh\nprintf "%s\\n" "$0" "$@"\n',
                                           encoding="utf-8")
@@ -451,8 +448,8 @@ class TestMac(unittest.TestCase):
         inhalt = self.menue.datei / "Contents"
         info = plistlib.loads((inhalt / "Info.plist").read_bytes())
         self.assertEqual((info["CFBundleExecutable"], info["CFBundleIconFile"], info["LSUIElement"]),
-                         (NAME, ZEICHEN["mac"], True))
-        self.assertEqual((inhalt / "Resources" / ZEICHEN["mac"]).read_bytes(), b"icns")
+                         (NAME, system.MAC.zeichen, True))
+        self.assertEqual((inhalt / "Resources" / system.MAC.zeichen).read_bytes(), b"icns")
         # Ein zweites Mal ersetzt es, ohne Reste daneben.
         daten = tat(self.einrichtung, "ins_menue", an=True).daten
         self.assertTrue(eintrag(daten, "ins_menue")["an"])
@@ -471,7 +468,7 @@ class TestMac(unittest.TestCase):
         self.assertEqual(lauf.stdout.splitlines(), [str(self.paket / STARTER), "--protokoll"])
 
     def test_claude_startet_den_starter(self):
-        self.assertEqual(zugang_fuer(self.paket, system.MAC),
+        self.assertEqual(system.MAC.zugang(self.paket),
                          {"command": str(self.paket / MCP_STARTER)})
         self.assertEqual(claude_code_zeile(self.paket, system.MAC),
                          f"claude mcp add --scope user {ZUGANG} -- "
@@ -496,17 +493,17 @@ class TestOrte(unittest.TestCase):
                              / "Programs" / f"{NAME}.lnk")
             self.assertEqual(menue.fuer(system.MAC).datei,
                              self.heim / "Applications" / f"{NAME}.app")
-            self.assertEqual(claude_datei(system.LINUX),
+            self.assertEqual(system.LINUX.claude_datei(),
                              self.heim / "k" / "Claude" / "claude_desktop_config.json")
-            self.assertEqual(claude_datei(system.MAC),
+            self.assertEqual(system.MAC.claude_datei(),
                              self.heim / "Library" / "Application Support" / "Claude"
                              / "claude_desktop_config.json")
-            self.assertEqual(claude_datei(system.WINDOWS),
+            self.assertEqual(system.WINDOWS.claude_datei(),
                              self.heim / "Roaming" / "Claude" / "claude_desktop_config.json")
             # Claude aus dem Microsoft Store hat seinen eigenen Ordner.
             store = self.heim / "Local" / "Packages" / "Claude_abc" / "LocalCache" / "Roaming"
             (store / "Claude").mkdir(parents=True)
-            self.assertEqual(claude_datei(system.WINDOWS),
+            self.assertEqual(system.WINDOWS.claude_datei(),
                              store / "Claude" / "claude_desktop_config.json")
 
 

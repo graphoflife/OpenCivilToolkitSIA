@@ -16,8 +16,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from opencivil.programm import system
 from opencivil.programm.paketordner import (
-    AKTUELL, MCP_STARTER, PROGRAMM, PYTHON, START, STARTER, aktuelle, aufruf, fassungen, paket,
+    AKTUELL, MCP_STARTER, PROGRAMM, START, STARTER, aktuelle, aufruf, fassungen, paket,
     sperrdatei, weglegen,
 )
 
@@ -82,14 +83,14 @@ class TestPaket(unittest.TestCase):
         for name, modul in ((STARTER, "opencivil.programm"), (MCP_STARTER, "opencivil.mcp")):
             with self.subTest(name=name):
                 text = (START_PY.parent / name).read_text(encoding="utf-8")
-                self.assertIn(f'exec "$hier/{PYTHON["linux"]}" -I -X utf8 "$hier/{START}" '
+                self.assertIn(f'exec "$hier/{system.LINUX.python}" -I -X utf8 "$hier/{START}" '
                               f'{modul} "$@"\n', text)
         # Die für Windows auch.
         for name, modul in (("OpenCivil.cmd", "opencivil.programm"),
                             ("opencivil-mcp.cmd", "opencivil.mcp")):
             with self.subTest(name=name):
                 text = (START_PY.parent / name).read_text(encoding="utf-8")
-                self.assertIn(f'"%~dp0{PYTHON["windows"].replace("/", chr(92))}" -I -X utf8 '
+                self.assertIn(f'"%~dp0{system.WINDOWS.python.replace("/", chr(92))}" -I -X utf8 '
                               f'"%~dp0{START}" {modul} %*\n', text)
 
     def test_die_fassungen_nach_ihren_zahlen(self):

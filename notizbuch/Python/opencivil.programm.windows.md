@@ -1,5 +1,5 @@
 ---
-erzeugt: 9a07de01c183
+erzeugt: f25413b7e3f7
 art: modul
 tags: [modul]
 ---
@@ -133,5 +133,5 @@ def freigeben(self) -> None
 ## Gebraucht von
 
 - [[opencivil.programm.menue]]
-- [[opencivil.programm.pfade]]
 - [[opencivil.programm.starter]]
+- [[opencivil.programm.system]]

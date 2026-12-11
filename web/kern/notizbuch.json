@@ -11334,8 +11334,6 @@
       "art": "modul",
       "kurz": "das Programm im Menue und in Claude Desktop.",
       "stichworte": [
-        "claude_datei",
-        "zugang_fuer",
         "claude_code_zeile",
         "Einrichtung",
         "Einrichtung.fuer",
@@ -11374,9 +11372,7 @@
       "stichworte": [
         "befehl",
         "oeffnen",
-        "_finden",
-        "_windows",
-        "_mac"
+        "_finden"
       ]
     },
     {
@@ -11467,10 +11463,7 @@
       "stichworte": [
         "zustand",
         "einstellungen",
-        "dokumente",
-        "_mac",
-        "_benutzerordner",
-        "aus_umgebung"
+        "dokumente"
       ]
     },
     {
@@ -11505,8 +11498,38 @@
       "name": "opencivil.programm.system",
       "pfad": "Python/opencivil.programm.system.md",
       "art": "modul",
-      "kurz": "auf welchem System das Programm laeuft.",
+      "kurz": "was das Programm je System anders macht.",
       "stichworte": [
+        "Ort",
+        "Ort.pfad",
+        "System",
+        "System.starter",
+        "System.orte",
+        "System.dokumente",
+        "System.programme",
+        "System.claude_datei",
+        "System.zugang",
+        "System.zugang_startet",
+        "System.befehlszeile",
+        "System.browser",
+        "System.fenster",
+        "_Linux",
+        "_Linux.dokumente",
+        "_Linux.programme",
+        "_Linux.orte",
+        "_Linux.browser",
+        "_Windows",
+        "_Windows.dokumente",
+        "_Windows.programme",
+        "_Windows.claude_datei",
+        "_Windows.zugang",
+        "_Windows.zugang_startet",
+        "_Windows.befehlszeile",
+        "_Windows.browser",
+        "_Mac",
+        "_Mac.programme",
+        "_Mac.browser",
+        "_Mac.fenster",
         "welches"
       ]
     },

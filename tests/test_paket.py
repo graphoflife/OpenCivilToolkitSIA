@@ -11,6 +11,7 @@ import contextlib
 import dataclasses
 import io
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -20,7 +21,7 @@ from pathlib import Path
 from unittest import mock
 
 from opencivil import fassung
-from opencivil.programm import paketordner
+from opencivil.programm import paketordner, system, windows
 from tests.skripte import skript
 
 paket = skript("paket")
@@ -153,6 +154,25 @@ class TestEinPython(unittest.TestCase):
 
     def test_heute_eines(self):
         self.assertEqual(inhalt.python_kurz(), inhalt.braucht()["python"])
+
+
+class TestBenutzer(unittest.TestCase):
+    """Die Probe startet das Paket in einem leeren Benutzerordner -- nichts landet im echten."""
+
+    def test_jeder_ort_des_programms_liegt_darin(self):
+        """Auch wo der Rechner jede Variable anderswohin zeigen lässt."""
+        aussen = str(Path("/aussen").resolve())
+        rechner = {variable: aussen for variable in (
+            "HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "XDG_CONFIG_HOME", "XDG_STATE_HOME",
+            "XDG_DATA_HOME", "XDG_CACHE_HOME")}
+        with tempfile.TemporaryDirectory() as ordner, mock.patch.dict(os.environ, rechner), \
+                mock.patch.object(windows, "dokumente", return_value=None):
+            heim = Path(ordner).resolve()
+            for welches in (system.LINUX, system.WINDOWS, system.MAC):
+                with self.subTest(system=welches.name), probe.Benutzer(heim, welches).gilt():
+                    for ort in (welches.zustand.pfad(), welches.einstellungen.pfad(),
+                                welches.programme(), welches.claude_datei(), welches.dokumente()):
+                        self.assertTrue(ort.is_relative_to(heim), ort)
 
 
 class TestBefehlszeile(unittest.TestCase):

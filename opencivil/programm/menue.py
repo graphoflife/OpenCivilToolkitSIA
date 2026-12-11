@@ -11,11 +11,12 @@ Wie das Programm dort steht, wo man Programme startet (:func:`fuer`):
 - macOS: ein kleines Programm unter ``~/Applications``, das Launchpad und
   Spotlight finden (:class:`MacMenue`).
 
-Jede Art sagt, auf welches Paket ihr Eintrag zeigt (:meth:`Menue.ziel`),
-schreibt ihn fuer ein Paket (:meth:`Menue.schreiben`) und loescht ihn
-(:meth:`Menue.loeschen`). Was eingerichtet ist, steht im Eintrag selbst --
-gemerkt wird nichts. Wann eingetragen wird, entscheidet
-:mod:`~opencivil.programm.einrichtung`.
+Jede Art gehoert zu einem System (:attr:`Menue.system`): sein Ordner fuer
+das Menue, sein Python, sein Zeichen. Sie sagt, auf welches Paket ihr
+Eintrag zeigt (:meth:`Menue.ziel`), schreibt ihn fuer ein Paket
+(:meth:`Menue.schreiben`) und loescht ihn (:meth:`Menue.loeschen`). Was
+eingerichtet ist, steht im Eintrag selbst -- gemerkt wird nichts. Wann
+eingetragen wird, entscheidet :mod:`~opencivil.programm.einrichtung`.
 
 AUS DEM MENUE:
 startet das Programm ohne Terminal; was es meldet, kommt darum in sein
@@ -28,12 +29,12 @@ import plistlib
 import re
 import shlex
 import shutil
-import subprocess
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Tuple, Type
 
-from opencivil.programm import NAME, paketordner, pfade, system, windows
-from opencivil.programm.paketordner import START, STARTER, ZEICHEN
+from opencivil.programm import NAME, paketordner, windows
+from opencivil.programm.paketordner import START, STARTER
+from opencivil.programm.system import LINUX, MAC, WINDOWS, System
 from opencivil.projekt.datei import DateiFehler, schreiben
 
 #: Die Datei des Eintrags unter Linux, unter ``$XDG_DATA_HOME/applications``:
@@ -49,6 +50,11 @@ BESCHREIBUNG = "Bemessung nach SIA 262 und SIA 267, jede Rechnung mit ihrer Herl
 
 class Menue:
     """Der Eintrag in ``datei``. :attr:`titel` und :attr:`wo` sagen es dem Benutzer."""
+
+    #: Fuer welches System die Art ist, und wie ihr Eintrag im Ordner heisst,
+    #: in dem das Menue des Systems sucht (:meth:`System.programme`).
+    system: System
+    dateiname: str
 
     #: Wie der Schalter heisst, und wo der Eintrag steht, mitten im Satz.
     titel = "Im Menü der Programme"
@@ -72,16 +78,10 @@ class Menue:
             raise DateiFehler(f"{self.datei} lässt sich nicht löschen: {fehler.strerror}.") from None
 
 
-def fuer(welches: Optional[str] = None) -> Menue:
+def fuer(welches: System) -> Menue:
     """Der Eintrag fuer das System ``welches``, an seinem Ort im Benutzerordner."""
-    welches = welches or system.welches()
-    if welches == system.WINDOWS:
-        return WindowsMenue(pfade.aus_umgebung("APPDATA", "AppData/Roaming") / "Microsoft"
-                            / "Windows" / "Start Menu" / "Programs" / f"{NAME}.lnk")
-    if welches == system.MAC:
-        return MacMenue(Path.home() / "Applications" / f"{NAME}.app")
-    return LinuxMenue(pfade.aus_umgebung("XDG_DATA_HOME", ".local/share") / "applications"
-                      / MENUEDATEI)
+    art = next(art for art in ARTEN if art.system == welches)
+    return art(welches.programme() / art.dateiname)
 
 
 def paket_aus(pfad: Path, relativ: str) -> Optional[Path]:
@@ -110,6 +110,9 @@ def verwaist(paket: Path) -> bool:
 
 class LinuxMenue(Menue):
 
+    system = LINUX
+    dateiname = MENUEDATEI
+
     def ziel(self) -> Optional[Path]:
         try:
             text = self.datei.read_text(encoding="utf-8")
@@ -137,7 +140,7 @@ def desktop(paket: Path) -> str:
         "Comment": BESCHREIBUNG,
         "Exec": f"{_desktop_befehl(starter)} --protokoll",
         "TryExec": _desktop_wert(str(starter)),
-        "Icon": _desktop_wert(str(paket / ZEICHEN[system.LINUX])),
+        "Icon": _desktop_wert(str(paket / LINUX.zeichen)),
         "Terminal": "false",
         "StartupNotify": "false",
         "Categories": "Science;Engineering;",
@@ -180,20 +183,22 @@ class WindowsMenue(Menue):
     Starter ``.cmd`` oeffnete eine.
     """
 
+    system = WINDOWS
+    dateiname = f"{NAME}.lnk"
     titel = "Im Startmenü"
     wo = "im Startmenü"
 
     def ziel(self) -> Optional[Path]:
         gelesen = windows.verknuepfung_lesen(self.datei)
-        return paket_aus(Path(gelesen[0]), paketordner.PYTHON_OHNE_KONSOLE) if gelesen else None
+        return paket_aus(Path(gelesen[0]), self.system.python_ohne_konsole) if gelesen else None
 
     def schreiben(self, paket: Path) -> None:
         python, *argumente = paketordner.aufruf(paket, "opencivil.programm",
-                                                paketordner.PYTHON_OHNE_KONSOLE)
+                                                self.system.python_ohne_konsole)
         try:
             windows.verknuepfung_schreiben(
-                self.datei, python, subprocess.list2cmdline([*argumente, "--protokoll"]),
-                str(paket), str(paket / ZEICHEN[system.WINDOWS]), BESCHREIBUNG)
+                self.datei, python, self.system.befehlszeile([*argumente, "--protokoll"]),
+                str(paket), str(paket / self.system.zeichen), BESCHREIBUNG)
         except OSError as fehler:
             raise DateiFehler(f"{self.datei} lässt sich nicht schreiben: "
                               f"{fehler.strerror or fehler}.") from None
@@ -212,6 +217,8 @@ class MacMenue(Menue):
     Dock (``LSUIElement``): das Fenster ist das des Browsers.
     """
 
+    system = MAC
+    dateiname = f"{NAME}.app"
     titel = "Im Ordner Programme"
     wo = "im Ordner Programme"
 
@@ -242,7 +249,7 @@ class MacMenue(Menue):
             inhalt = neu / "Contents"
             (inhalt / "MacOS").mkdir(parents=True)
             (inhalt / "Resources").mkdir()
-            zeichen = paket / ZEICHEN[system.MAC]
+            zeichen = paket / self.system.zeichen
             if zeichen.is_file():
                 shutil.copyfile(zeichen, inhalt / "Resources" / zeichen.name)
             (inhalt / "Info.plist").write_bytes(plistlib.dumps(_info(zeichen.name)))
@@ -268,6 +275,10 @@ class MacMenue(Menue):
             shutil.rmtree(self.datei)
         except OSError as fehler:
             raise DateiFehler(f"{self.datei} lässt sich nicht löschen: {fehler.strerror}.") from None
+
+
+#: Die Arten, je System eine.
+ARTEN: Tuple[Type[Menue], ...] = (LinuxMenue, WindowsMenue, MacMenue)
 
 
 def _info(zeichen: str) -> dict:

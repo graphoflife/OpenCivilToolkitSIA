@@ -125,12 +125,12 @@ class PaketTest(unittest.TestCase):
         self.assertEqual([n for n in gelesen if n != OBEN and not n.startswith(f"{OBEN}/")], [])
 
     def test_die_starter_und_was_sie_starten(self):
-        for name in systempaket.starter(self.art.welches):
+        for name in self.art.system.starter:
             with self.subTest(starter=name):
                 rechte, daten, _ = self.eintraege[f"{OBEN}/{name}"]
                 self.assertEqual(rechte, self.RECHTE_START)
                 self.assertZeilen(daten)
-        python = f"{OBEN}/{paketordner.PYTHON[self.art.welches]}"
+        python = f"{OBEN}/{self.art.system.python}"
         rechte, _, ziel = self.eintraege[python]
         if ziel:
             rechte = self.eintraege[str(PurePosixPath(python).parent / ziel)][0]
@@ -158,14 +158,14 @@ class PaketTest(unittest.TestCase):
 
     def test_zeichen_und_liesmich(self):
         """Das LIESMICH ist der Abschnitt des Systems in der Anleitung und nennt sein Python."""
-        self.assertTrue(self.eintraege[f"{OBEN}/{paketordner.ZEICHEN[self.art.welches]}"][1]
+        self.assertTrue(self.eintraege[f"{OBEN}/{self.art.system.zeichen}"][1]
                         .startswith(self.ZEICHEN))
         daten = self.eintraege[f"{OBEN}/LIESMICH.txt"][1]
         self.assertZeilen(daten)
         text = daten.decode("utf-8").replace("\r\n", "\n")
         self.assertTrue(text.startswith(f"{systempaket.NAME} für {self.art.titel}\n"), text[:80])
         self.assertIn(f"Python {self.art.laufzeit.python}", text)
-        self.assertIn(systempaket.DOPPELKLICK[self.art.welches], text)
+        self.assertIn(self.art.system.doppelklick, text)
 
     def test_vom_python_bleibt_was_das_programm_braucht(self):
         python = self.unter("python")
@@ -186,12 +186,12 @@ class PaketTest(unittest.TestCase):
         geprueft = probe.pruefen_paket(self.paket)
         self.assertEqual(len(geprueft), 7, geprueft)
         self.assertIn("Das Python im Paket läuft", geprueft[1])
-        self.assertIn(f"Das Programm startet mit {systempaket.DOPPELKLICK[self.art.welches]}",
+        self.assertIn(f"Das Programm startet mit {self.art.system.doppelklick}",
                       geprueft[2])
         self.assertIn("Arbeitsstand in die Dokumente", geprueft[3])
         self.assertIn("Protokoll", geprueft[4])
         self.assertIn("Wie Claude Desktop ihn startet", geprueft[5])
-        self.assertIn(systempaket.MCP[self.art.welches], geprueft[6])
+        self.assertIn(self.art.system.mcp, geprueft[6])
 
     def test_auf_einem_anderen_system_startet_die_pruefung_nicht(self):
         """Statt still nichts zu prüfen, sagt sie, wo das Paket startet."""
