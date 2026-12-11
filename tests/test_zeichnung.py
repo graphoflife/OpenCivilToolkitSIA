@@ -92,6 +92,28 @@ class TestWieDieRechnung(unittest.TestCase):
         self.assertEqual(zeichnung(rumpf, s.kennung).daten["zeichnung"]["umrisse"],
                          {streifen.kennung: rechteck})
 
+    def test_jedes_bauteil_nennt_seine_materialien(self):
+        """
+        Auf beiden Wegen, wie der Kern sie zählt: daraus wählt der Querschnitt
+        eines Balkensystems die Werte je Material der Platte oder Analyse, aus
+        der er kommt. Bis 2026-12-11 baute die Seite dafür das Fenster der
+        Analyse, ungesehen, und schrieb die Regel der Platte selbst.
+        """
+        p = Projekt.neu()
+        decke, unterzug = p.platte("Decke", h=250), p.analyse("Unterzug")
+        s = p.balkensystem("Träger")
+        s.querschnitt_aus("Streifen", "platte", decke)
+        s.querschnitt_aus("Unterzug", "analyse", unterzug)
+        rumpf = {"projekt": p.als_dict()}
+        gerechnet = dienst.bearbeite("rechnen", dict(rumpf)).daten["zeichendaten"]
+        beton, stahl = decke.beton, decke.stahl
+        for e in (decke, unterzug):
+            with self.subTest(e.name):
+                self.assertEqual(gerechnet[e.kennung]["materialien"], [beton, stahl])
+                self.assertEqual(zeichnung(rumpf, e.kennung).daten["zeichnung"]["materialien"],
+                                 [beton, stahl])
+        self.assertEqual(gerechnet[s.kennung]["materialien"], s.materialien())
+
 
 class TestFalscheAnfragen(unittest.TestCase):
     def test_eine_kennung_die_es_nicht_gibt(self):

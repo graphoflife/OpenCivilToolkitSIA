@@ -67,6 +67,12 @@ def nur(quelle, teile):
                    **{app: [copy.deepcopy(e)] for app, e in teile.items()})
 
 
+def mit_namen(zeichnung, projekt):
+    """Die Zeichnung, ihre Materialien beim Namen -- geladen haben sie andere Kennungen."""
+    namen = {m.kennung: m.anzeigename for m in projekt.materialien}
+    return {**zeichnung, "materialien": [namen[k] for k in zeichnung["materialien"]]}
+
+
 def wie_in_der_quelle(test, listen):
     """
     Lädt jedes Beispiel der Apps ``listen`` in ein neues Projekt und prüft,
@@ -84,7 +90,8 @@ def wie_in_der_quelle(test, listen):
         for b in SAMMLUNG[liste]:
             with test.subTest(liste=liste, titel=b.titel):
                 teile = _teile(b, liste)
-                urteile_soll, zeichnungen_soll = gerechnet(nur(b.quelle(), teile))
+                quelle = nur(b.quelle(), teile)
+                urteile_soll, zeichnungen_soll = gerechnet(quelle)
                 projekt = Projekt.neu()
                 geladen = laden(projekt, liste, b.titel)
                 urteile_ist, zeichnungen_ist = gerechnet(projekt)
@@ -95,7 +102,8 @@ def wie_in_der_quelle(test, listen):
                     alt, neu = eintrag.kennung, geladen.sandboxen[app].kennung
                     test.assertEqual(urteile_ist.get(neu, []), urteile_soll.get(alt, []))
                     if app in OHNE_NACHWEISE:
-                        test.assertEqual(zeichnungen_ist[neu], zeichnungen_soll[alt])
+                        test.assertEqual(mit_namen(zeichnungen_ist[neu], projekt),
+                                         mit_namen(zeichnungen_soll[alt], quelle))
                 eigene = urteile_ist.get(geladen.sandboxen[liste].kennung, [])
                 test.assertEqual(sorted(name for name, _, stand, _ in eigene if stand == "verfehlt"),
                                  sorted(b.verfehlt), "was nicht aufgeht")

@@ -41,8 +41,6 @@ import { kapitelFenster, kapitelPanel, zeilenstand } from './kapitel.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { diagrammzeilen, lastenKapitel, lastfallWaehlen } from './lastfaelle.js';
 import { rechenwahlZeile } from './nachweise.js';
-import { plattenmaterialien } from './plattenkapitel.js';
-import { werkstoffeVon } from './qa_zeichnung.js';
 import {
   ausVorlage, eintragAendern, eintragVon, feldangabe, istSandbox, katalog, kennwertId, naechsterName, neueKennung,
   stellung, zustand,
@@ -248,15 +246,18 @@ const kennwertnamen = (art) => undListe(systemkatalog(art, 'kennwerte').map((k) 
 /**
  * Die Materialien der Platte oder Querschnittsanalyse, aus der ein
  * Querschnitt kommt -- für sie wählt E_eq seine Werte, wie in ihren eigenen
- * Kapiteln. Ist noch keine gewählt, sagt es die Zeile.
+ * Kapiteln --, wie der Kern sie zählt (`materialien` in ihren
+ * Zeichendaten). Ist noch keine gewählt, sagt es die Zeile. Bis 2026-12-11
+ * baute die Seite dafür das Zeichenfenster der Analyse, ungesehen.
  */
 function werkstoffeDerQuelle(q) {
   const kennung = q[q.art];
-  if (!kennung) {
-    const welche = q.art === 'platte' ? 'Platte' : 'Querschnittsanalyse';
-    return { materialien: [], leer: `Noch keine ${welche} gewählt.` };
-  }
-  return q.art === 'platte' ? { materialien: plattenmaterialien(eintragVon(kennung)) } : werkstoffeVon(kennung);
+  const welche = q.art === 'platte' ? 'Platte' : 'Querschnittsanalyse';
+  if (!kennung) return { materialien: [], leer: `Noch keine ${welche} gewählt.` };
+  return {
+    materialien: zustand.loesung?.zeichendaten?.[kennung]?.materialien ?? null,
+    wartet: `Der Kern nennt die Materialien, sobald die ${welche} rechnet.`,
+  };
 }
 
 /**

@@ -30,7 +30,9 @@ import {
   analysenKapitel, kriechzahlName, nachweisKapitel, rechenwahlZeile,
 } from './nachweise.js';
 import { sinnbild } from './sinnbilder.js';
-import { ausVorlage, eintragAendern, feldangabe, katalog } from './zustand.js';
+import {
+  ausVorlage, eintragAendern, feldangabe, katalog, zustand,
+} from './zustand.js';
 
 /**
  * Was hinter den Fragezeichen der Platte steht: Rechenweg, Werte (Bemessung
@@ -185,7 +187,11 @@ const KONSTRUKTION = {
 export const PLATTE = {
   klasse: 'querschnitt',
   vorlage: 'spannungsfall',
-  werkstoffe: (q) => ({ materialien: plattenmaterialien(q) }),
+  // Wie der Kern sie zählt -- bis 2026-12-11 schrieb die Seite die Regel nach.
+  werkstoffe: (q) => ({
+    materialien: zustand.loesung?.zeichendaten?.[q.kennung]?.materialien ?? null,
+    wartet: 'Der Kern nennt die Materialien, sobald die Platte rechnet.',
+  }),
   // In den Farben der Lagen (`ist-x`, `ist-y`).
   richtung: (k, setzen) => zweiSchalter({
     stellungen: [['x', 'x', 'ist-x'], ['y', 'y', 'ist-y']],
@@ -235,15 +241,6 @@ export const PLATTE = {
     ],
   },
 };
-
-/**
- * Die Materialien einer Platte: ihr Beton und, wenn sie einen hat, ihr
- * Stahl -- die beiden Felder, die sie wählt, in der Folge des Kerns
- * (`QuerschnittEintrag.materialien`). Ohne Platte keines.
- */
-export function plattenmaterialien(q) {
-  return q ? [q.beton, q.stahl].filter(Boolean) : [];
-}
 
 /** Ob in x Bewehrung liegt -- Grund oder Zulage einer x-Lage. */
 function xBewehrt(querschnitt) {

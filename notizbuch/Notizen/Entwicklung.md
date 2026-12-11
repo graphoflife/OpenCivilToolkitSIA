@@ -1015,6 +1015,23 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Erdbeben (8 Geschosse, V und M je Richtung), die Verläufe eines
     Mikropfahls mit Querlast samt Grenzen, die Diagramme des Rahmens und
     die drei Schnitte von «Kolloquium 4 nach FEM».
+- **5.7 Ein Balkensystem nimmt die Materialien seiner Quelle vom Kern**
+  (2026-12-11).
+  - Kommt ein Querschnitt aus einer Platte oder Querschnittsanalyse und
+    rechnet sein Stab mit E_eq, wählt man darunter die Werte je Material
+    der Quelle («Je Material: C30/37 …, B500B …»). Welche Materialien das
+    sind, holte die Seite bisher für eine Analyse aus deren Zeichenfenster
+    – sie baute es dafür ungesehen auf, mit allen Hörern –, und für eine
+    Platte schrieb sie die Regel selbst: Beton und Stahl.
+  - Jetzt bringen die Zeichendaten jedes Bauteils seine Materialien mit,
+    wie der Kern sie zählt (`zeichnung` in `web/zeichendaten.py`, auf
+    beiden Wegen: mit der Rechnung und auf die Anfrage eines Fensters).
+    Daraus lesen das Balkensystem und das Kapitel «Tragsicherheit» der
+    Platte. Solange die Quelle nicht rechnet, steht grau «Der Kern nennt
+    die Materialien, sobald die Platte rechnet.»
+  - Im Browser geprüft: je ein Querschnitt aus «Decke über EG», aus
+    «Unterzug» und einer ohne Platte, jeder mit E_eq an einem Stab;
+    dazu die Tragsicherheit der Platte.
 
 ---
 

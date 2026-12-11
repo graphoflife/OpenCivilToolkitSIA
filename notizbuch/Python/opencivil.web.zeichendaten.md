@@ -1,5 +1,5 @@
 ---
-erzeugt: 9b0e2a2299c6
+erzeugt: e32233041e52
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,7 @@ nur, was sie aus einem Balkensystem nimmt.
 Die Rechnung legt die Zeichendaten jedes Bauteils unter seiner Kennung ab,
 `zeichendaten[kennung]` ([[opencivil.web.zeichendaten#zeichendaten|zeichendaten]]); ein Zeichenfenster fragt
 nach jeder Aenderung nach seinen ([[opencivil.web.dienst#zeichnung|opencivil.web.dienst.zeichnung]]).
+Beide Wege bringen dazu die Materialien des Bauteils ([[opencivil.web.zeichendaten#zeichnung|zeichnung]]).
 Fehlt hier eine Art, meldet sich das beim Laden – nicht erst als leeres
 Bild. Bis 2026-11-10 stand je Art ein eigener Schluessel in der Antwort,
 bis 2026-12-10 hatte jedes Zeichenfenster seine eigene Anfrage, und nur
@@ -114,13 +115,26 @@ massgebend ist und ihre Werte als Lastfall, in kN und kNm
 ([[opencivil.projekt.aufbau.aus_system|aus_system]]). Ihre Bilder holt die
 Analyse anders.
 
+### zeichnung
+
+```python
+def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]
+```
+
+Die Zeichendaten eines Bauteils nach seiner Art, dazu die Materialien,
+auf die es zeigt, wo sie wirken, wie der Kern sie zaehlt
+(`materialien`): fuer sie waehlt der Querschnitt eines Balkensystems
+seine Werte je Material, aus der Platte oder Analyse, aus der er kommt.
+Bis 2026-12-11 baute das Balkensystem dafuer das Zeichenfenster der
+Analyse, ungesehen, und schrieb die Regel der Platte selbst.
+
 ### zeichendaten
 
 ```python
 def zeichendaten(aufbau: Aufbau, loesung: Loesung) -> Dict[str, Any]
 ```
 
-Je Bauteil, nach Kennung, seine Zeichendaten.
+Je Bauteil, nach Kennung, seine Zeichendaten ([[opencivil.web.zeichendaten#zeichnung|zeichnung]]).
 
 ### unfertig
 

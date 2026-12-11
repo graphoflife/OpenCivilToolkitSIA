@@ -13,6 +13,7 @@ nur, was sie aus einem Balkensystem nimmt.
 Die Rechnung legt die Zeichendaten jedes Bauteils unter seiner Kennung ab,
 ``zeichendaten[kennung]`` (:func:`zeichendaten`); ein Zeichenfenster fragt
 nach jeder Aenderung nach seinen (:func:`opencivil.web.dienst.zeichnung`).
+Beide Wege bringen dazu die Materialien des Bauteils (:func:`zeichnung`).
 Fehlt hier eine Art, meldet sich das beim Laden -- nicht erst als leeres
 Bild. Bis 2026-11-10 stand je Art ein eigener Schluessel in der Antwort,
 bis 2026-12-10 hatte jedes Zeichenfenster seine eigene Anfrage, und nur
@@ -180,10 +181,23 @@ if _ohne:
                        f"gezeichnet wird.")
 
 
+def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
+    """
+    Die Zeichendaten eines Bauteils nach seiner Art, dazu die Materialien,
+    auf die es zeigt, wo sie wirken, wie der Kern sie zaehlt
+    (``materialien``): fuer sie waehlt der Querschnitt eines Balkensystems
+    seine Werte je Material, aus der Platte oder Analyse, aus der er kommt.
+    Bis 2026-12-11 baute das Balkensystem dafuer das Zeichenfenster der
+    Analyse, ungesehen, und schrieb die Regel der Platte selbst.
+    """
+    teil = aufbau.teile[kennung]
+    return {**ZEICHNUNGEN[teil.art.name].daten(aufbau, kennung, loesung),
+            "materialien": teil.eintrag.materialien()}
+
+
 def zeichendaten(aufbau: Aufbau, loesung: Loesung) -> Dict[str, Any]:
-    """Je Bauteil, nach Kennung, seine Zeichendaten."""
-    return {kennung: ZEICHNUNGEN[teil.art.name].daten(aufbau, kennung, loesung)
-            for kennung, teil in aufbau.teile.items()}
+    """Je Bauteil, nach Kennung, seine Zeichendaten (:func:`zeichnung`)."""
+    return {kennung: zeichnung(aufbau, kennung, loesung) for kennung in aufbau.teile}
 
 
 def unfertig(fehlt: Unfertiges) -> Dict[str, Any]:

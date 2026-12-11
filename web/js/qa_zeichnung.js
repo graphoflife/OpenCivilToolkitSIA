@@ -179,7 +179,8 @@ export function materialienVon(kennung) {
 /**
  * Für die Werte je Material einer Rechenwahl (`werkstoffzeilen` in
  * nachweise.js): die Materialien der Analyse -- und solange sie fehlen,
- * warum. Auch für ein Balkensystem, dessen Querschnitt aus ihr kommt.
+ * warum. Ein Balkensystem, dessen Querschnitt aus ihr kommt, nimmt sie aus
+ * ihren Zeichendaten: sein Fenster ist nicht ihres.
  */
 export function werkstoffeVon(kennung) {
   const materialien = materialienVon(kennung);
@@ -312,8 +313,6 @@ function vorgaben(a) {
  * aus der Antwort behält er die Namen der Elemente, und ein offenes Fenster
  * baut sich neu -- es zeigt vielleicht, was erst jetzt feststeht, die
  * Materialien einer Rechenwahl (`werkstoffeVon`) oder warum sie fehlen.
- * Gleich welches Fenster: auch der Querschnitt eines Balkensystems wählt
- * die Werte je Material der Analyse, aus der er kommt.
  */
 function adapter(kennung) {
   const qa = { kennung, vorgaben: vorgabenNeu(), namen: new Map() };

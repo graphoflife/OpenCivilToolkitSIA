@@ -60,7 +60,7 @@ const VORRAT = {
     "web/js/app.js?v=764d992c2b68",
     "web/js/apps.js?v=f635443a67ab",
     "web/js/arten.js?v=5ccba1073a48",
-    "web/js/balkensystem.js?v=8344770d6965",
+    "web/js/balkensystem.js?v=e8eb38f3b1fe",
     "web/js/baum.js?v=97b983cbbf34",
     "web/js/bausteine.js?v=4cab8e4ad097",
     "web/js/beispiele.js?v=7967aab86f5b",
@@ -142,7 +142,7 @@ const VORRAT = {
     "web/js/pfahl.js?v=2690ce83f65a",
     "web/js/platte.js?v=388db2f0d474",
     "web/js/platte_bilder.js?v=9593b50cad99",
-    "web/js/plattenkapitel.js?v=f9c1fae81c60",
+    "web/js/plattenkapitel.js?v=b90f26f17fcb",
     "web/js/profilwahl.js?v=509ceecac884",
     "web/js/programm.js?v=c901081931d1",
     "web/js/projekte.js?v=1f602f0766d3",
@@ -163,7 +163,7 @@ const VORRAT = {
     "web/js/qa_uebersicht.js?v=4b4c723a5d87",
     "web/js/qa_umriss.js?v=1b2bff30c505",
     "web/js/qa_vorlagen.js?v=4882ebb58daf",
-    "web/js/qa_zeichnung.js?v=11d2d8e8a61a",
+    "web/js/qa_zeichnung.js?v=4e2ffbc394ac",
     "web/js/querschnittsanalyse.js?v=8d34a0a11c65",
     "web/js/setzung.js?v=d5f93ec68f81",
     "web/js/sinnbilder.js?v=b52972698262",
@@ -175,8 +175,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=6982c2ce2fc2",
-    "web/kern/notizbuch.json?v=b0448ebcb2e5",
-    "web/kern/quellen.json?v=80af2df411f7"
+    "web/kern/notizbuch.json?v=ad26af747674",
+    "web/kern/quellen.json?v=f7230075c549"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

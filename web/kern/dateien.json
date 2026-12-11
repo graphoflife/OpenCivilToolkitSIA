@@ -386,7 +386,7 @@
     "opencivil/web/bruecke.py": "6707e1a45020",
     "opencivil/web/deckendaten.py": "10d08aa86f2c",
     "opencivil/web/diagrammdaten.py": "25dd2acc3e37",
-    "opencivil/web/dienst.py": "60ba14814458",
+    "opencivil/web/dienst.py": "f611e002cde3",
     "opencivil/web/durchstanzdaten.py": "13c5b16a7dee",
     "opencivil/web/erdbebendaten.py": "83b1954c8f46",
     "opencivil/web/fachwerkdaten.py": "a29f34839607",
@@ -402,7 +402,7 @@
     "opencivil/web/uebersetzt.py": "24187cc05d8c",
     "opencivil/web/umschlag.py": "9106885a9457",
     "opencivil/web/werkstoffkurven.py": "841417741af0",
-    "opencivil/web/zeichendaten.py": "89f26034811f",
+    "opencivil/web/zeichendaten.py": "a7addffc47bd",
     "opencivil/web/zeichengeometrie.py": "c27baae57c8e"
   },
   "pakete": {

@@ -544,7 +544,7 @@ def zeichnung(projekt: Projekt, kennung: str, fall: str = "") -> Dict[str, Any]:
     teil = lauf.aufbau.bauteil(kennung)
     loesung = lauf.loesung_von(kennung)
     art = zeichendaten.ZEICHNUNGEN[teil.art.name]
-    daten = art.daten(lauf.aufbau, kennung, loesung)
+    daten = zeichendaten.zeichnung(lauf.aufbau, kennung, loesung)
     if not fall:
         return {"zeichnung": daten, "im_fall": None}
     if art.im_fall is None:
