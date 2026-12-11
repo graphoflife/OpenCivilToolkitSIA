@@ -1,5 +1,5 @@
 ---
-erzeugt: a1affad20bf3
+erzeugt: f4c2ed900e6b
 art: modul
 tags: [modul]
 ---
@@ -32,12 +32,16 @@ Wie eine Richtung eines Lagers heisst: `x`, `φ`, `φ_y`.
 ### _lastangaben
 
 ```python
-def _lastangaben(lastart: Callable[[Any], Lastart]) -> Dict[str, Callable[[Any], Any]]
+def _lastangaben(lastart: Callable[[Any], Lastart], rechnung: type) -> Dict[str, Callable[[Any], Any]]
 ```
 
 Was eine Art einer Last mehr sagt als ihr Wort, je für [[opencivil.core.wahl#stellungen|stellungen]]:
 ob sie verteilt liegt, ob sie eine Kraft ist, ihre Einheit – die der Last
-auf einem Stab, die `lastart` zu ihr nennt.
+auf einem Stab, die `lastart` zu ihr nennt –, und ob sie eine Richtung
+wählt: eine Kraft immer, ein Moment nur, wo `rechnung` um mehr als eine
+Achse dreht ([[opencivil.stabwerk.art#Art|drehungen]]) – in der
+Ebene dreht jedes um dieselbe. Bis 2026-12-11 schrieb die Seite diese
+Regel dreimal selbst, «Kraft oder im Raum».
 
 ### _bezug
 

@@ -11812,6 +11812,9 @@
       "art": "modul",
       "kurz": "ein 2D-Balkensystem, wie die Oberflaeche es beschreibt.",
       "stichworte": [
+        "Lagerhalt",
+        "Lagerhalt.beschriftung",
+        "Lagerhalt.an_linie",
         "federfeld",
         "Knotenlastart",
         "Knotenlastart.beschriftung",

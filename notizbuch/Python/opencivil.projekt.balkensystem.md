@@ -1,5 +1,5 @@
 ---
-erzeugt: fe20d9224fee
+erzeugt: 2f3b1fdda661
 art: modul
 tags: [modul]
 ---
@@ -56,6 +56,37 @@ Eine Kraftlast ist positiv in ihrer Richtung: «senkrecht» nach unten,
 zum Ende. Momente drehen im Gegenuhrzeigersinn ([[opencivil.stabwerk.eben]]).
 
 ## Inhalt
+
+### Lagerhalt
+
+```python
+class Lagerhalt(Wahl)
+```
+
+Wie ein Lager oder Linienlager je Richtung haelt: frei, fest oder mit
+einer Feder – an einer Linie heisst sie Bettung. Bis 2026-12-11 standen
+hier nur die Woerter, und die Oberflaeche fuehrte sie mit ihren
+Beschriftungen noch einmal.
+
+- `FREI = 'frei'`
+- `FEST = 'fest'`
+- `FEDER = 'feder'`
+
+#### Lagerhalt.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Lagerhalt.an_linie
+
+```python
+@property
+def an_linie(self) -> str
+```
+
+Wie sie an einer Linie heisst: die Feder dort ist eine Bettung.
 
 ### federfeld
 
@@ -205,9 +236,9 @@ oder ohne Stab, ein Linienlager quer und laengs.
 - `material: str = ''` – Kennung eines Materials des Systems (`M1`) – oder [[opencivil.projekt.staebe#Konstanten|MATERIAL_DES_QUERSCHNITTS]]: das Material, das eine Platte oder Querschnittsanalyse als Querschnitt mitbringt.
 - `gelenk_anfang: bool = False`
 - `gelenk_ende: bool = False`
-- `quer: str = einer_von(HALT, 'frei')`
+- `quer: str = einer_von(Lagerhalt, 'frei')`
 - `k_quer: float = federfeld('Bettung quer', KN_PRO_M2)`
-- `laengs: str = einer_von(HALT, 'frei')`
+- `laengs: str = einer_von(Lagerhalt, 'frei')`
 - `k_laengs: float = federfeld('Bettung längs', KN_PRO_M2)`
 - `lasten: List[StablastEintrag] = field(default_factory=list)`
 
@@ -231,11 +262,11 @@ Ein Lager an einem Knoten: je Richtung frei, fest oder Feder.
 
 - `kennung: str = ''`
 - `knoten: str = ''`
-- `x: str = einer_von(HALT, 'fest')`
+- `x: str = einer_von(Lagerhalt, 'fest')`
 - `k_x: float = federfeld('Federsteifigkeit k_x', KN_PRO_M)`
-- `z: str = einer_von(HALT, 'fest')`
+- `z: str = einer_von(Lagerhalt, 'fest')`
 - `k_z: float = federfeld('Federsteifigkeit k_z', KN_PRO_M)`
-- `phi: str = einer_von(HALT, 'frei')`
+- `phi: str = einer_von(Lagerhalt, 'frei')`
 - `k_phi: float = federfeld('Federsteifigkeit k_φ', KNM_PRO_RAD)`
 
 ### KnotenlastEintrag
@@ -379,7 +410,6 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 
 ## Konstanten
 
-- `HALT = ('frei', 'fest', 'feder')` – Wie ein Lager oder Linienlager je Richtung haelt.
 - `EIGENES_MATERIAL = {k.kurzname: wert for k, wert in zip((E_MODUL, DICHTE, SCHUBMODUL), s…` – Womit ein eigenes Material anfaengt: mit den Werten des ersten Betons eines Projekts ([[opencivil.material.beton#Konstanten|ERSTER_BETON]], C25/30), aus seiner Vorlage gerechnet – E = E_cm, ρ = ρ_sb, im Raum G = G_cm – und gerundet wie im Bericht (Benutzer, 2026-11-20; bis dahin die Werte eines Baustahls, E = 200 000 N/mm² und ρ = 7850 kg/m³).
 - `EINHEIT_DER_LAST = {Lastart.LINIENLAST: KN_PRO_M, Lastart.EINZELLAST: KN, Lastart.MOMENT…` – Die Einheit jeder Last auf einem Stab in der Beschreibung, nach ihrer Art; an einem Knoten die derselben Last auf einem Stab ([[opencivil.projekt.balkensystem#Knotenlastart.einheit|Knotenlastart.einheit]]). Umgerechnet wird beim Bauen, mit diesen.
 - `KNOTENRICHTUNGEN = (Lastrichtung.SENKRECHT, Lastrichtung.WAAGRECHT)` – Wohin eine Kraft an einem Knoten zeigt – nur senkrecht oder waagrecht.

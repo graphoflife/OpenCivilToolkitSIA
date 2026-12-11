@@ -179,7 +179,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] Werkstoffe: aus den Zeichendaten der Platte oder Analyse
         (2026-12-11)
   - [x] Woher ein Querschnitt kommt (`querschnittsarten[].bezug`, 2026-12-11)
-  - [ ] Lastregeln
+  - [x] Lastregeln, Halt und Schrittweiten aus dem Katalog (2026-12-11)
   - [ ] Vorsilben
   - [ ] eben oder räumlich
 - [ ] 5.8 Bildgeometrie einmal (`achsen.js`)

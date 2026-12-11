@@ -67,6 +67,9 @@ class Kennwert:
     positiv: bool = True
     """Ob er groesser als null ist -- eine Flaeche, ein Traegheitsmoment; ein Deviationsmoment nicht."""
 
+    schritt: float = 10.0
+    """Wie weit ein Pfeil im Feld von Hand springt -- bis 2026-12-11 stand es in der Seite."""
+
     @property
     def bereich(self) -> Bereich:
         """
@@ -77,7 +80,7 @@ class Kennwert:
                        ueber=0.0 if self.positiv else None)
 
 
-_A = Kennwert("A", MM2, 0, "Querschnittsfläche")
+_A = Kennwert("A", MM2, 0, "Querschnittsfläche", schritt=1000.0)
 
 #: Was ein Stab des ebenen Rahmens braucht: ``I`` um die Achse senkrecht zur Ebene.
 EBEN = (_A, Kennwert("I", MIO_MM4, 2, "Flächenträgheitsmoment"))

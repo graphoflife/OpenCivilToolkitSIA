@@ -1,5 +1,5 @@
 ---
-erzeugt: c48121297249
+erzeugt: 8397ebacd696
 art: modul
 tags: [modul]
 ---
@@ -95,11 +95,11 @@ oder ohne Stab, ein Linienlager laengs und quer in y und z.
 - `drehung: float = bereich(0.0, heisst='Drehwinkel β', einheit=GRAD)` – Wie weit der Querschnitt um die Achse des Stabs gedreht ist ([[opencivil.stabwerk.raumstab]]).
 - `gelenk_anfang: bool = False`
 - `gelenk_ende: bool = False`
-- `quer_y: str = einer_von(HALT, 'frei')`
+- `quer_y: str = einer_von(Lagerhalt, 'frei')`
 - `k_quer_y: float = federfeld('Bettung quer in y', KN_PRO_M2)`
-- `quer_z: str = einer_von(HALT, 'frei')`
+- `quer_z: str = einer_von(Lagerhalt, 'frei')`
 - `k_quer_z: float = federfeld('Bettung quer in z', KN_PRO_M2)`
-- `laengs: str = einer_von(HALT, 'frei')`
+- `laengs: str = einer_von(Lagerhalt, 'frei')`
 - `k_laengs: float = federfeld('Bettung längs', KN_PRO_M2)`
 - `lasten: List[RaumstablastEintrag] = field(default_factory=list)`
 
@@ -123,17 +123,17 @@ Ein Lager an einem Knoten: je Richtung des Systems frei, fest oder Feder.
 
 - `kennung: str = ''`
 - `knoten: str = ''`
-- `x: str = einer_von(HALT, 'fest')`
+- `x: str = einer_von(Lagerhalt, 'fest')`
 - `k_x: float = federfeld('Federsteifigkeit k_x', KN_PRO_M)`
-- `y: str = einer_von(HALT, 'fest')`
+- `y: str = einer_von(Lagerhalt, 'fest')`
 - `k_y: float = federfeld('Federsteifigkeit k_y', KN_PRO_M)`
-- `z: str = einer_von(HALT, 'fest')`
+- `z: str = einer_von(Lagerhalt, 'fest')`
 - `k_z: float = federfeld('Federsteifigkeit k_z', KN_PRO_M)`
-- `phi_x: str = einer_von(HALT, 'frei')`
+- `phi_x: str = einer_von(Lagerhalt, 'frei')`
 - `k_phi_x: float = federfeld('Federsteifigkeit k_φx', KNM_PRO_RAD)`
-- `phi_y: str = einer_von(HALT, 'frei')`
+- `phi_y: str = einer_von(Lagerhalt, 'frei')`
 - `k_phi_y: float = federfeld('Federsteifigkeit k_φy', KNM_PRO_RAD)`
-- `phi_z: str = einer_von(HALT, 'frei')`
+- `phi_z: str = einer_von(Lagerhalt, 'frei')`
 - `k_phi_z: float = federfeld('Federsteifigkeit k_φz', KNM_PRO_RAD)`
 
 ### RaumknotenlastEintrag

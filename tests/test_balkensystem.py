@@ -311,6 +311,45 @@ class TestKnotenlastartenVomKern(unittest.TestCase):
         with self.assertRaisesRegex(ProjektFehler, "'druck' gibt es als 'art' nicht. Möglich sind: kraft, moment."):
             KnotenlastEintrag.aus_dict({"art": "druck"})
 
+    def test_welche_last_eine_richtung_waehlt(self):
+        """
+        Eine Kraft immer, ein Moment nur im Raum: in der Ebene dreht jedes um
+        dieselbe Achse. Bis 2026-12-11 schrieb die Seite die Regel dreimal,
+        «Kraft oder im Raum».
+        """
+        k = katalogdaten.katalog()
+        for art, momente in (("balkensystem", False), ("balkensystem3d", True)):
+            with self.subTest(art=art):
+                self.assertEqual({x["wert"]: x["gerichtet"] for x in k[art]["lastarten"]},
+                                 {"linienlast": True, "einzellast": True,
+                                  "moment": momente, "linienmoment": momente})
+                self.assertEqual({x["wert"]: x["gerichtet"] for x in k[art]["knotenlastarten"]},
+                                 {"kraft": True, "moment": momente})
+
+
+class TestLagerUndKennwerteVomKern(unittest.TestCase):
+    """
+    Wie ein Lager je Richtung hält und wie weit ein Pfeil in einem Feld von
+    Hand springt, sagt der Katalog. Bis 2026-12-11 führte die Seite beides
+    selbst, die Stellungen des Lagers samt Beschriftung ein zweites Mal.
+    """
+
+    def test_halt_mit_beschriftung_an_knoten_und_linie(self):
+        for art in ("balkensystem", "balkensystem3d"):
+            with self.subTest(art=art):
+                halt = katalogdaten.katalog()[art]["halt"]
+                self.assertEqual([(h["wert"], h["beschriftung"], h["an_linie"]) for h in halt],
+                                 [("frei", "frei", "frei"), ("fest", "fest", "fest"),
+                                  ("feder", "Feder", "Bettung")])
+
+    def test_schrittweiten(self):
+        k = katalogdaten.katalog()
+        raum = k["balkensystem3d"]
+        self.assertEqual({x["kurz"]: x["schritt"] for x in raum["kennwerte"]},
+                         {"A": 1000.0, "I_y": 10.0, "I_z": 10.0, "I_T": 10.0})
+        self.assertEqual({x["kurz"]: x["schritt"] for x in raum["materialkennwerte"]},
+                         {"E": 1000.0, "rho": 50.0, "G": 1000.0})
+
 
 class TestPruefen(unittest.TestCase):
 

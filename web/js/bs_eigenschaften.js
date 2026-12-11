@@ -34,13 +34,6 @@ import { auswahl, el } from './dom.js';
 import { aktiverLastfall, lastfallWaehlen, lastfallZeile } from './lastfaelle.js';
 import { ausVorlage, feldangabe, stellung } from './zustand.js';
 
-/** Was ein Lager je Richtung kann -- die Feder heisst an einer Linie Bettung. */
-const HALT = [
-  { wert: 'frei', beschriftung: 'frei' },
-  { wert: 'fest', beschriftung: 'fest' },
-  { wert: 'feder', beschriftung: 'Feder' },
-];
-
 /**
  * Das Material, das eine neue Linie bekommt: das gewählte, solange es das
  * gibt, sonst das erste des Systems.
@@ -153,7 +146,7 @@ function materialWahl(art, z, bringt, gewaehlt, setzen) {
  * Eine Stelle hat nur eine Last auf einer Linie: bis 2026-11-20 zeigte
  * auch eine an einem Knoten das Feld, und eine Zahl darin hielt das System
  * an. Eine Richtung hat in der Ebene nur eine Kraft, im Raum auch ein
- * Moment: es dreht um sie.
+ * Moment: es dreht um sie (`gerichtet` im Katalog).
  */
 function lastFelder(a, wert, setzen, ort) {
   const amKnoten = ort === 'knoten';
@@ -165,7 +158,7 @@ function lastFelder(a, wert, setzen, ort) {
   const wertFeld = amKnoten ? 'wert' : 'wert_a';
   const text = texte(a.bs.art);
   return [
-    art.kraft || a.bs.raum ? wahlBlock(art.kraft ? 'Richtung' : 'Drehachse', wahlSchalter({
+    art.gerichtet ? wahlBlock(art.kraft ? 'Richtung' : 'Drehachse', wahlSchalter({
       werte: mitVar(richtungen, wert('richtung')), gewaehlt: wert('richtung'), setzen: setzen('richtung'),
       titel: art.kraft ? text.kraftrichtung : text.momentrichtung, klasse: '.ist-umbruch',
     })) : null,
@@ -287,7 +280,8 @@ function lagerFelder(a, z, knoten) {
   for (const { feld, zeichen } of systemkatalog(a.bs.art, 'lagerfelder')) {
     const halt = wert(feld);
     zeilen.push(richtungszeile(zeichen, wahlSchalter({
-      werte: mitVar(HALT, halt), gewaehlt: halt, setzen: richtungSetzen(feld), titel: `Halt in ${zeichen}`,
+      werte: mitVar(systemkatalog(a.bs.art, 'halt'), halt), gewaehlt: halt, setzen: richtungSetzen(feld),
+      titel: `Halt in ${zeichen}`,
     })));
     if (halt === 'feder') {
       const angabe = feldangabe(a.bs.klassen.lager, `k_${feld}`);
@@ -323,7 +317,8 @@ function knotenEigenschaften(a, z, knoten) {
 // -- Linien ------------------------------------------------------------------
 
 function lagerAnLinie(a, wert, setzen) {
-  const werte = HALT.map((x) => (x.wert === 'feder' ? { ...x, beschriftung: 'Bettung' } : x));
+  // Die Feder heisst an einer Linie Bettung -- wie, sagt der Katalog.
+  const werte = systemkatalog(a.bs.art, 'halt').map((x) => ({ ...x, beschriftung: x.an_linie }));
   const zeilen = [];
   for (const { feld, beschriftung, zeichen, titel } of systemkatalog(a.bs.art, 'linienlager')) {
     const halt = wert(feld);

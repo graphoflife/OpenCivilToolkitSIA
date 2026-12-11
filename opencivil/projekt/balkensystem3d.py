@@ -45,8 +45,8 @@ from typing import List
 
 from opencivil.core.einheiten import GRAD, KN_PRO_M, KN_PRO_M2, KNM_PRO_RAD, M, N_PRO_MM2
 from opencivil.projekt.balkensystem import (
-    EIGENES_MATERIAL, HALT, KnotenlastEintrag, StablastEintrag, StabmaterialEintrag, StatikdiagrammEintrag,
-    federfeld,
+    EIGENES_MATERIAL, KnotenlastEintrag, Lagerhalt, StablastEintrag, StabmaterialEintrag,
+    StatikdiagrammEintrag, federfeld,
 )
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
@@ -124,11 +124,11 @@ class RaumlinieEintrag(Beschreibung):
 
     gelenk_anfang: bool = False
     gelenk_ende: bool = False
-    quer_y: str = einer_von(HALT, "frei")
+    quer_y: str = einer_von(Lagerhalt, "frei")
     k_quer_y: float = federfeld("Bettung quer in y", KN_PRO_M2)
-    quer_z: str = einer_von(HALT, "frei")
+    quer_z: str = einer_von(Lagerhalt, "frei")
     k_quer_z: float = federfeld("Bettung quer in z", KN_PRO_M2)
-    laengs: str = einer_von(HALT, "frei")
+    laengs: str = einer_von(Lagerhalt, "frei")
     k_laengs: float = federfeld("Bettung längs", KN_PRO_M2)
     lasten: List[RaumstablastEintrag] = field(default_factory=list)
 
@@ -144,17 +144,17 @@ class RaumlagerEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: str = ""
-    x: str = einer_von(HALT, "fest")
+    x: str = einer_von(Lagerhalt, "fest")
     k_x: float = federfeld("Federsteifigkeit k_x", KN_PRO_M)
-    y: str = einer_von(HALT, "fest")
+    y: str = einer_von(Lagerhalt, "fest")
     k_y: float = federfeld("Federsteifigkeit k_y", KN_PRO_M)
-    z: str = einer_von(HALT, "fest")
+    z: str = einer_von(Lagerhalt, "fest")
     k_z: float = federfeld("Federsteifigkeit k_z", KN_PRO_M)
-    phi_x: str = einer_von(HALT, "frei")
+    phi_x: str = einer_von(Lagerhalt, "frei")
     k_phi_x: float = federfeld("Federsteifigkeit k_φx", KNM_PRO_RAD)
-    phi_y: str = einer_von(HALT, "frei")
+    phi_y: str = einer_von(Lagerhalt, "frei")
     k_phi_y: float = federfeld("Federsteifigkeit k_φy", KNM_PRO_RAD)
-    phi_z: str = einer_von(HALT, "frei")
+    phi_z: str = einer_von(Lagerhalt, "frei")
     k_phi_z: float = federfeld("Federsteifigkeit k_φz", KNM_PRO_RAD)
 
 

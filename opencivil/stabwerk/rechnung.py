@@ -106,18 +106,24 @@ class Materialkennwert:
     rolle: str
     """Das Feld der Rollen: ``modul``, ``dichte`` oder ``schubmodul``."""
 
+    schritt: float
+    """
+    Wie weit ein Pfeil im Feld eines eigenen Materials springt -- bis
+    2026-12-11 stand das in der Oberflaeche.
+    """
+
     def von(self, art: Baustoffart) -> str:
         """Der Kurzname des Kennwerts bei einem Baustoff der Art: ``E_cm`` beim Beton."""
         return getattr(rollen(art), self.rolle)
 
 
-E_MODUL = Materialkennwert("E", "E", N_PRO_MM2, "E-Modul", "modul")
+E_MODUL = Materialkennwert("E", "E", N_PRO_MM2, "E-Modul", "modul", 1000.0)
 
 #: Fuer das Eigengewicht.
-DICHTE = Materialkennwert("rho", r"\rho", KG_PRO_M3, "Dichte", "dichte")
+DICHTE = Materialkennwert("rho", r"\rho", KG_PRO_M3, "Dichte", "dichte", 50.0)
 
 #: Fuer die Torsion, nur im Raum.
-SCHUBMODUL = Materialkennwert("G", "G", N_PRO_MM2, "Schubmodul", "schubmodul")
+SCHUBMODUL = Materialkennwert("G", "G", N_PRO_MM2, "Schubmodul", "schubmodul", 1000.0)
 
 
 def stoffkennwerte(kennwerte: Sequence[Materialkennwert]) -> Dict[Baustoffart, Dict[str, str]]:

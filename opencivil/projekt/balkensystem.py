@@ -64,8 +64,26 @@ from opencivil.stabwerk.rechnung import DICHTE, E_MODUL, SCHUBMODUL, STABARTEN
 from opencivil.stabwerk.stabquerschnitt import EBEN
 from opencivil.stahlprofile import lage as profillage
 
-#: Wie ein Lager oder Linienlager je Richtung haelt.
-HALT = ("frei", "fest", "feder")
+class Lagerhalt(Wahl):
+    """
+    Wie ein Lager oder Linienlager je Richtung haelt: frei, fest oder mit
+    einer Feder -- an einer Linie heisst sie Bettung. Bis 2026-12-11 standen
+    hier nur die Woerter, und die Oberflaeche fuehrte sie mit ihren
+    Beschriftungen noch einmal.
+    """
+
+    FREI = "frei"
+    FEST = "fest"
+    FEDER = "feder"
+
+    @property
+    def beschriftung(self) -> str:
+        return "Feder" if self is Lagerhalt.FEDER else self.value
+
+    @property
+    def an_linie(self) -> str:
+        """Wie sie an einer Linie heisst: die Feder dort ist eine Bettung."""
+        return "Bettung" if self is Lagerhalt.FEDER else self.beschriftung
 
 #: Womit ein eigenes Material anfaengt: mit den Werten des ersten Betons
 #: eines Projekts (:data:`~opencivil.material.beton.ERSTER_BETON`, C25/30),
@@ -236,9 +254,9 @@ class SystemlinieEintrag(Beschreibung):
 
     gelenk_anfang: bool = False
     gelenk_ende: bool = False
-    quer: str = einer_von(HALT, "frei")
+    quer: str = einer_von(Lagerhalt, "frei")
     k_quer: float = federfeld("Bettung quer", KN_PRO_M2)
-    laengs: str = einer_von(HALT, "frei")
+    laengs: str = einer_von(Lagerhalt, "frei")
     k_laengs: float = federfeld("Bettung längs", KN_PRO_M2)
     lasten: List[StablastEintrag] = field(default_factory=list)
 
@@ -254,11 +272,11 @@ class LagerEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: str = ""
-    x: str = einer_von(HALT, "fest")
+    x: str = einer_von(Lagerhalt, "fest")
     k_x: float = federfeld("Federsteifigkeit k_x", KN_PRO_M)
-    z: str = einer_von(HALT, "fest")
+    z: str = einer_von(Lagerhalt, "fest")
     k_z: float = federfeld("Federsteifigkeit k_z", KN_PRO_M)
-    phi: str = einer_von(HALT, "frei")
+    phi: str = einer_von(Lagerhalt, "frei")
     k_phi: float = federfeld("Federsteifigkeit k_φ", KNM_PRO_RAD)
 
 

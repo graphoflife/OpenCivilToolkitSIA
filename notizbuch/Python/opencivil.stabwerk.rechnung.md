@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c190bdbd055
+erzeugt: d652d812d727
 art: modul
 tags: [modul]
 ---
@@ -94,6 +94,7 @@ Bis 2026-12-11 stand hier je Art, welcher Kennwert es ist.
 - `einheit: Einheit`
 - `beschreibung: str`
 - `rolle: str` – Das Feld der Rollen: `modul`, `dichte` oder `schubmodul`.
+- `schritt: float` – Wie weit ein Pfeil im Feld eines eigenen Materials springt – bis 2026-12-11 stand das in der Oberflaeche.
 
 #### Materialkennwert.von
 
@@ -411,9 +412,9 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 ## Konstanten
 
 - `STABARTEN = (Baustoffart.BETON, Baustoffart.BAUSTAHL, Baustoffart.HOLZ)` – Woraus ein Stab sein kann. Betonstahl ist keines; welche Kennwerte er von seinem Baustoff nimmt, sagen die Rollen der Art ([[opencivil.material.arten#Rollen|Rollen]]).
-- `E_MODUL = Materialkennwert('E', 'E', N_PRO_MM2, 'E-Modul', 'modul')`
-- `DICHTE = Materialkennwert('rho', '\\rho', KG_PRO_M3, 'Dichte', 'dichte')` – Fuer das Eigengewicht.
-- `SCHUBMODUL = Materialkennwert('G', 'G', N_PRO_MM2, 'Schubmodul', 'schubmodul')` – Fuer die Torsion, nur im Raum.
+- `E_MODUL = Materialkennwert('E', 'E', N_PRO_MM2, 'E-Modul', 'modul', 1000.0)`
+- `DICHTE = Materialkennwert('rho', '\\rho', KG_PRO_M3, 'Dichte', 'dichte', 50.0)` – Fuer das Eigengewicht.
+- `SCHUBMODUL = Materialkennwert('G', 'G', N_PRO_MM2, 'Schubmodul', 'schubmodul', 100…` – Fuer die Torsion, nur im Raum.
 - `STABKENNWERTE = stoffkennwerte((E_MODUL, DICHTE))` – Welche Kennwerte eines Baustoffs ein Stab in der Ebene aus ihm nimmt.
 - `RAUMKENNWERTE = stoffkennwerte((E_MODUL, DICHTE, SCHUBMODUL))` – Welche Kennwerte eines Baustoffs ein Stab im Raum aus ihm nimmt.
 - `QUERSCHNITTE = 'Stabquerschnitte'` – Die Themen der Formelsammlung: was am Querschnitt haengt, und die Rechnung.

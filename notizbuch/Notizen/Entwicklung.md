@@ -1015,6 +1015,26 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Erdbeben (8 Geschosse, V und M je Richtung), die Verläufe eines
     Mikropfahls mit Querlast samt Grenzen, die Diagramme des Rahmens und
     die drei Schnitte von «Kolloquium 4 nach FEM».
+- **5.7 Lasten und Lager des Balkensystems aus dem Katalog** (2026-12-11).
+  - Welches Zeichen eine Last bekommt, nahm die Seite auf einem Stab nach
+    ihrem Namen («linienlast», «einzellast», «moment», sonst ein Band von
+    Momenten) – eine neue Art wäre still ein Band von Momenten geworden.
+    Jetzt nach ihrer Art im Katalog, `verteilt` und `kraft`, wie schon an
+    den Knoten.
+  - Ob eine Last eine Richtung wählt, stand dreimal in der Seite als «Kraft
+    oder im Raum». Jetzt sagt es der Katalog (`gerichtet`), aus der
+    Rechnung: ein Moment wählt eine Achse nur, wo es um mehr als eine
+    drehen kann (`Art.drehungen`).
+  - Die Stellungen eines Lagers je Richtung waren im Kern nur Wörter, und
+    die Seite führte sie samt Beschriftung noch einmal. Jetzt eine Wahl,
+    `Lagerhalt`, mit «Feder» – an einer Linie «Bettung»; die gespeicherte
+    Form bleibt dieselbe.
+  - Wie weit ein Pfeil in den Feldern der Kennwerte und eigenen
+    Materialien springt, steht am Kennwert im Kern; das Werkzeug «Last»
+    beginnt mit der Vorlage des Kerns.
+  - Für den Benutzer ändert sich nichts. Im Browser geprüft: je eine Last
+    jeder Art in der Ebene und im Raum, ihre Zeilen, die Seitenleiste
+    einer Kraft und eines Moments, Lager und Bettung.
 - **Ein Stahlprofil ist nicht «von Hand»** (2026-12-11, bei 5.7 gefunden).
   Nimmt eine Linie das Material «gemäss Querschnitt», ihr Querschnitt
   aber ist ein Stahlprofil, hiess es rot «L1 nimmt das Material gemäss

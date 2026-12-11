@@ -93,9 +93,8 @@ function uebersicht(a) {
     vorher: () => lastfallWaehlen(a, a.bs, last.lastfall),
   });
   // Die Richtung einer Kraft -- im Raum auch die Achse eines Moments; in
-  // der Ebene dreht jedes Moment um dieselbe.
-  const richtung = (last, kraft) => (kraft || a.bs.raum
-    ? ` · ${lastrichtung(art, last.richtung).beschriftung}` : '');
+  // der Ebene dreht jedes Moment um dieselbe (`gerichtet` im Katalog).
+  const richtung = (last, la) => (la.gerichtet ? ` · ${lastrichtung(art, last.richtung).beschriftung}` : '');
   const lasten = [
     ...z.linien.flatMap((l) => l.lasten.map((last) => {
       const la = lastart(art, last.art);
@@ -103,11 +102,11 @@ function uebersicht(a) {
         ? `${last.wert_a}` : `${last.wert_a} … ${last.wert_b}`;
       const stelle = la.verteilt ? '' : ` bei ${last.stelle} %`;
       return lastzeile(last, `auf ${l.kennung}`,
-        `${la.beschriftung} ${wert} ${la.einheit}${stelle}${richtung(last, la.kraft)}`);
+        `${la.beschriftung} ${wert} ${la.einheit}${stelle}${richtung(last, la)}`);
     })),
     ...z.knotenlasten.map((p) => {
       const la = knotenlastart(art, p.art);
-      return lastzeile(p, `an ${p.knoten}`, `${la.beschriftung} ${p.wert} ${la.einheit}${richtung(p, la.kraft)}`);
+      return lastzeile(p, `an ${p.knoten}`, `${la.beschriftung} ${p.wert} ${la.einheit}${richtung(p, la)}`);
     }),
   ];
   return [meldungsliste(a), ...listengruppen(a, [['Linien', linien], ['Lager', lager], ['Lasten', lasten]])];
@@ -135,9 +134,6 @@ function systemGruppe(system) {
 // ===========================================================================
 // Materialien
 // ===========================================================================
-
-/** Wie weit ein Pfeil im Zahlenfeld eines eigenen Materials springt -- je Kennwert. */
-const SCHRITT = { E: 1000, rho: 50, G: 1000 };
 
 /**
  * Die Materialien der Stäbe als Tabelle (Benutzer, 2026-10-24): je Zeile
@@ -178,7 +174,7 @@ function materialienInhalt(system) {
     }),
     el('span.bs-material-art', { text: 'eigenes' }),
     ...spalten.map((k) => zahlfeld({
-      wert: m[k.kurz], schritt: SCHRITT[k.kurz], angabe: angabe(k.kurz), titel: `${k.beschreibung} von Hand`,
+      wert: m[k.kurz], schritt: k.schritt, angabe: angabe(k.kurz), titel: `${k.beschreibung} von Hand`,
       beiAenderung: setzen(k.kurz),
     })),
   ];
@@ -463,7 +459,7 @@ function profilZeilen({ system, q, art, setzen }) {
 /** Die Kennwerte von Hand, wie der Katalog sie nennt. */
 function kennwerteZeilen({ q, art, aendern }) {
   return systemkatalog(art, 'kennwerte').map((k) => feld(k.kurz, zahlfeld({
-    wert: q.kennwerte?.[k.kurz] ?? 0, schritt: k.kurz === 'A' ? 1000 : 10, angabe: k.angabe,
+    wert: q.kennwerte?.[k.kurz] ?? 0, schritt: k.schritt, angabe: k.angabe,
     titel: k.beschriftung,
     beiAenderung: (w) => aendern((x) => { x.kennwerte = { ...x.kennwerte, [k.kurz]: w }; }),
   }), k.angabe.einheit, k.beschriftung));

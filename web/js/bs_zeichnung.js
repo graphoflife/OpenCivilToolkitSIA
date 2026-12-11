@@ -122,16 +122,16 @@ const fensterVon = cadApp('bs', adapter, (a) => { a.bs = a.adapter.bs; });
  * Linie: noch keiner gewählt heisst der erste des Systems
  * (`vorgabeQuerschnitt`, `vorgabeMaterial`) -- auch einer, der erst nach dem
  * Öffnen des Fensters dazukommt. «– kein Stab –» ist eine Wahl, kein Rest.
+ * Eine Last beginnt wie die Vorlage des Kerns; bis 2026-12-11 standen ihre
+ * Art, Richtung und Werte hier noch einmal.
  */
-function vorgabenNeu() {
+function vorgabenNeu(klassen) {
   return {
     linie: {
       querschnitt: null,
       material: '',
     },
-    last: {
-      art: 'linienlast', richtung: 'senkrecht', wert_a: 10, wert_b: null,
-    },
+    last: ausVorlage(klassen.stablast),
   };
 }
 
@@ -146,9 +146,9 @@ function vorgabenNeu() {
  */
 function adapter(kennung) {
   const art = systemart(kennung);
+  const klassen = systemkatalog(art, 'klassen');
   const bs = {
-    kennung, art, raum: raeumlich(art), klassen: systemkatalog(art, 'klassen'),
-    vorgaben: vorgabenNeu(), lastfall: null, achsen: {},
+    kennung, art, raum: raeumlich(art), klassen, vorgaben: vorgabenNeu(klassen), lastfall: null, achsen: {},
   };
   const achsen = systemkatalog(art, 'achsen');
   return {
@@ -256,8 +256,7 @@ function lastAnlegen(a, z, erg) {
   // beziehen sich auf einen Stab, die Last kommt dann auf die Linie. Bis
   // 2026-11-19 wurde sie an einem Knoten still «senkrecht». Ein Moment in
   // der Ebene hat keine Richtung -- es dreht um dieselbe Achse wie jedes.
-  const amKnoten = !(art.kraft || a.bs.raum)
-    || systemkatalog(a.bs.art, 'knotenrichtungen').includes(v.richtung);
+  const amKnoten = !art.gerichtet || systemkatalog(a.bs.art, 'knotenrichtungen').includes(v.richtung);
   if (!art.verteilt && amKnoten) {
     const knoten = erg.knoten || z.knoten.find((k) => {
       const p = bild(k.kennung);
@@ -480,14 +479,16 @@ function zeichnen(a, g) {
 }
 
 /**
- * Die Lasten eines Lastfalls: auf den Stäben die verteilten als Pfeilband,
- * Einzellasten und Momente einzeln; an den Knoten Kräfte und Momente. Die
- * Pfeillänge der verteilten Lasten folgt ihrem Wert, je Art im Verhältnis
- * zur grössten. Je Last merkt sich das Fenster ihr Zeichen und seine Formen
- * zum Wählen (`a.bs.lastformen`); eine gewählte steht blau. Bekommt der
- * Lastfall das Eigengewicht, steht es grau dabei -- je Stab vom Kern, nicht
- * zu wählen und nicht zu löschen. Ein Moment dreht in der Ebene um die
- * Achse auf den Betrachter zu, im Raum um seine Richtung.
+ * Die Lasten eines Lastfalls: auf den Stäben die verteilten als Band,
+ * Einzellasten und Momente einzeln; an den Knoten Kräfte und Momente --
+ * welches Zeichen, sagt ihre Art im Katalog (`verteilt`, `kraft`), nicht
+ * ihr Name (bis 2026-12-11). Die Pfeillänge einer verteilten Kraft folgt
+ * ihrem Wert, im Verhältnis zur grössten, das Eigengewicht mitgezählt. Je
+ * Last merkt sich das Fenster ihr Zeichen und seine Formen zum Wählen
+ * (`a.bs.lastformen`); eine gewählte steht blau. Bekommt der Lastfall das
+ * Eigengewicht, steht es grau dabei -- je Stab vom Kern, nicht zu wählen
+ * und nicht zu löschen. Ein Moment dreht in der Ebene um die Achse auf den
+ * Betrachter zu, im Raum um seine Richtung.
  */
 function lastenZeichnen(a, z, lf, lagen) {
   const g = svgEl('g', { class: 'bs-lasten' });
@@ -502,13 +503,14 @@ function lastenZeichnen(a, z, lf, lagen) {
   };
   const eigen = z.lastfaelle.find((x) => x.kennung === lf)?.eigengewicht
     ? frischeAntwort(a)?.eigengewicht || {} : {};
-  const groesste = { linienlast: Math.max(0, ...Object.values(eigen)), linienmoment: 0 };
-  for (const l of z.linien) {
-    for (const last of l.lasten) {
-      if (last.lastfall !== lf || !(last.art in groesste)) continue;
-      groesste[last.art] = Math.max(groesste[last.art], Math.abs(last.wert_a), Math.abs(last.wert_b ?? last.wert_a));
-    }
-  }
+  const verteilteKraft = (last) => {
+    const art = lastart(a.bs.art, last.art);
+    return art.verteilt && art.kraft;
+  };
+  const betraege = z.linien.flatMap((l) => l.lasten)
+    .filter((last) => last.lastfall === lf && verteilteKraft(last))
+    .flatMap((last) => [last.wert_a, last.wert_b ?? last.wert_a].map(Math.abs));
+  const pfeil = GROESSE.pfeil / (Math.max(0, ...Object.values(eigen), ...betraege) || 1);
   const schwer = imBild(a.v, lastrichtung(a.bs.art, 'senkrecht').vektor);
   for (const l of z.linien) {
     const [pa, pb] = [lagen.get(l.von), lagen.get(l.bis)];
@@ -517,8 +519,7 @@ function lastenZeichnen(a, z, lf, lagen) {
     const ort = (anteil) => nachBild(a.v, pa.map((w, i) => w + (pb[i] - w) * anteil));
     const gk = eigen[l.kennung];
     if (gk) {
-      const lang = (gk * GROESSE.pfeil) / (groesste.linienlast || 1);
-      g.append(kraftband(ort(0), ort(1), schwer, lang, lang,
+      g.append(kraftband(ort(0), ort(1), schwer, gk * pfeil, gk * pfeil,
         `g_k = ${wertText(gk, 'kN/m')}`, 'bs-last bs-eigengewicht'));
     }
     for (const last of l.lasten) {
@@ -526,23 +527,21 @@ function lastenZeichnen(a, z, lf, lagen) {
       const art = lastart(a.bs.art, last.art);
       const vektor = lastvektor(a, last.richtung, achsen);
       if (!vektor) continue;
-      const achse = a.bs.raum ? vektor : null;
+      // Die Achse eines Moments, wo es eine wählt -- in der Ebene dreht es auf den Betrachter zu.
+      const achse = art.gerichtet ? vektor : null;
+      const text = wertText(last.wert_a, art.einheit);
       // Eine verteilte Last liegt auf der ganzen Linie, eine einzelne an ihrer Stelle.
-      const stelle = ort(last.stelle / 100);
-      if (last.art === 'linienlast') {
+      if (art.verteilt && art.kraft) {
         const wb = last.wert_b ?? last.wert_a;
-        const massstab = GROESSE.pfeil / (groesste.linienlast || 1);
-        ablegen(last.kennung, kraftband(ort(0), ort(1), imBild(a.v, vektor), last.wert_a * massstab, wb * massstab,
-          last.wert_b === null || last.wert_b === undefined || last.wert_b === last.wert_a
-            ? wertText(last.wert_a, art.einheit)
-            : `${zahlText(last.wert_a, 2)} … ${wertText(wb, art.einheit)}`));
-      } else if (last.art === 'einzellast') {
-        ablegen(last.kennung, kraft(stelle, imBild(a.v, vektor), last.wert_a, 38,
+        ablegen(last.kennung, kraftband(ort(0), ort(1), imBild(a.v, vektor), last.wert_a * pfeil, wb * pfeil,
+          wb === last.wert_a ? text : `${zahlText(last.wert_a, 2)} … ${wertText(wb, art.einheit)}`));
+      } else if (art.verteilt) {
+        ablegen(last.kennung, momentband(a.v, ort(0), ort(1), achse, last.wert_a, text));
+      } else if (art.kraft) {
+        ablegen(last.kennung, kraft(ort(last.stelle / 100), imBild(a.v, vektor), last.wert_a, 38,
           wertText(Math.abs(last.wert_a), art.einheit)));
-      } else if (last.art === 'moment') {
-        ablegen(last.kennung, moment(a.v, stelle, achse, last.wert_a, wertText(last.wert_a, art.einheit)));
       } else {
-        ablegen(last.kennung, momentband(a.v, ort(0), ort(1), achse, last.wert_a, wertText(last.wert_a, art.einheit)));
+        ablegen(last.kennung, moment(a.v, ort(last.stelle / 100), achse, last.wert_a, text));
       }
     }
   }
@@ -557,7 +556,8 @@ function lastenZeichnen(a, z, lf, lagen) {
     if (art.kraft) {
       ablegen(p.kennung, kraft(ort, imBild(a.v, vektor), p.wert, 40, wertText(Math.abs(p.wert), art.einheit), klasse));
     } else {
-      ablegen(p.kennung, moment(a.v, ort, a.bs.raum ? vektor : null, p.wert, wertText(p.wert, art.einheit), klasse));
+      const achse = art.gerichtet ? vektor : null;
+      ablegen(p.kennung, moment(a.v, ort, achse, p.wert, wertText(p.wert, art.einheit), klasse));
     }
   }
   a.bs.lastformen = formen;

@@ -1,5 +1,5 @@
 ---
-erzeugt: db197d35925b
+erzeugt: 7995f93c71b1
 art: modul
 tags: [modul]
 ---
@@ -54,6 +54,7 @@ Ein Wert, den ein Stab von seinem Querschnitt braucht – wie er heisst und geze
 - `beschreibung: str`
 - `symbol: str = ''` – In LaTeX, wo es anders heisst als `kurzname` – `I_{yz}`.
 - `positiv: bool = True` – Ob er groesser als null ist – eine Flaeche, ein Traegheitsmoment; ein Deviationsmoment nicht.
+- `schritt: float = 10.0` – Wie weit ein Pfeil im Feld von Hand springt – bis 2026-12-11 stand es in der Seite.
 
 #### Kennwert.bereich
 
@@ -293,7 +294,7 @@ So viele Nachkommastellen, wie ein Mass hat – 8.75 bleibt 8.75, bis drei.
 
 - `Definieren = Callable[[str, str, Einheit, str, int], WertDef]` – Wie das System einen Wert anlegt: Kurzname, Zeichen, Einheit, Beschreibung, Stellen.
 - `Umriss = List[Sequence[Tuple[float, float]]]` – Ein Umriss in mm – der erste aussen, die weiteren Loecher.
-- `_A = Kennwert('A', MM2, 0, 'Querschnittsfläche')`
+- `_A = Kennwert('A', MM2, 0, 'Querschnittsfläche', schritt=1000.0)`
 - `EBEN = (_A, Kennwert('I', MIO_MM4, 2, 'Flächenträgheitsmoment'))` – Was ein Stab des ebenen Rahmens braucht: `I` um die Achse senkrecht zur Ebene.
 - `RAEUMLICH = (_A, Kennwert('I_y', MIO_MM4, 2, 'Flächenträgheitsmoment um y'), Kenn…` – Was ein Stab im Raum braucht ([[opencivil.stabwerk.art#Konstanten|RAUM]]).
 - `DEVIATIONSMOMENT = Kennwert('I_yz', MIO_MM4, 2, 'Deviationsmoment', symbol='I_{yz}', pos…` – Kein Kennwert eines Stabs: wer mit `I_y` und `I_z` rechnet, nimmt y und z als Hauptachsen. Ein Querschnitt aus einer Analyse bringt es dann mit – nur er kann unsymmetrisch sein –, und die Rechnung prueft, wie weit sie es nicht sind ([[opencivil.stabwerk.rechnung]]).

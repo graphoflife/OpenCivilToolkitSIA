@@ -20,7 +20,7 @@ from typing import Any, Callable, Dict, Optional
 
 from opencivil.core.wahl import stellungen
 from opencivil.projekt.aufbau import BAUTEILE
-from opencivil.projekt.balkensystem import EINHEIT_DER_LAST, HALT
+from opencivil.projekt.balkensystem import EINHEIT_DER_LAST, Lagerhalt
 from opencivil.projekt.felder import wahl_von
 from opencivil.projekt.feldkatalog import katalogname
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS, Querschnittsart
@@ -71,14 +71,21 @@ def _hat_feld(cls: type, feld: str) -> bool:
     return any(f.name == feld for f in dataclasses.fields(cls))
 
 
-def _lastangaben(lastart: Callable[[Any], Lastart]) -> Dict[str, Callable[[Any], Any]]:
+def _lastangaben(lastart: Callable[[Any], Lastart],
+                 rechnung: type) -> Dict[str, Callable[[Any], Any]]:
     """
     Was eine Art einer Last mehr sagt als ihr Wort, je für :func:`stellungen`:
     ob sie verteilt liegt, ob sie eine Kraft ist, ihre Einheit -- die der Last
-    auf einem Stab, die ``lastart`` zu ihr nennt.
+    auf einem Stab, die ``lastart`` zu ihr nennt --, und ob sie eine Richtung
+    wählt: eine Kraft immer, ein Moment nur, wo ``rechnung`` um mehr als eine
+    Achse dreht (:attr:`~opencivil.stabwerk.art.Art.drehungen`) -- in der
+    Ebene dreht jedes um dieselbe. Bis 2026-12-11 schrieb die Seite diese
+    Regel dreimal selbst, «Kraft oder im Raum».
     """
+    um_mehrere = len(rechnung.ART.drehungen) > 1
     return {"verteilt": lambda a: lastart(a).verteilt, "kraft": lambda a: lastart(a).kraft,
-            "einheit": lambda a: EINHEIT_DER_LAST[lastart(a)].beschriftung}
+            "einheit": lambda a: EINHEIT_DER_LAST[lastart(a)].beschriftung,
+            "gerichtet": lambda a: lastart(a).kraft or um_mehrere}
 
 
 def _bezug(art: Querschnittsart) -> Optional[Dict[str, str]]:
@@ -128,14 +135,15 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
         "querschnittsarten": stellungen(querschnittsarten, kurz=lambda a: a.kurz, bezug=_bezug),
         # Die Kennwerte eines Querschnitts von Hand, wie die Rechnung sie nimmt.
         "kennwerte": [{"kurz": k.kurzname, "beschriftung": k.beschreibung,
-                       "angabe": k.bereich.angabe()} for k in rechnung.KENNWERTE],
+                       "angabe": k.bereich.angabe(), "schritt": k.schritt}
+                      for k in rechnung.KENNWERTE],
         # Je Art, aus der ein Stab sein kann -- Beton und Baustahl des
         # Projekts --, die Kennwerte, die er nimmt; die Tabelle der
         # Materialien zeigt sie gesperrt. Ein eigenes Material hat sie von Hand.
         "stabkennwerte": {art.value: dict(k) for art, k in
                           stoffkennwerte(rechnung.MATERIALKENNWERTE).items()},
         "materialkennwerte": [{"kurz": k.kurzname, "zeichen": k.symbol.replace(r"\rho", "ρ"),
-                               "beschreibung": k.beschreibung}
+                               "beschreibung": k.beschreibung, "schritt": k.schritt}
                               for k in rechnung.MATERIALKENNWERTE],
         # Welches E ein Stab hat, der das Material seines Querschnitts
         # nimmt -- mitbringen kann es nur einer aus einem Bauteil (``bezug``
@@ -155,10 +163,11 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
                               "titel": _DIAGRAMME[wert][1], "feld": _DIAGRAMME[wert][2],
                               "achse": _DIAGRAMME[wert][3]}
                              for wert in wahl_von(eintrag.DIAGRAMM, "groesse")],
-        "lastarten": stellungen(wahl_von(eintrag.STABLAST, "art"), **_lastangaben(lambda a: a)),
+        "lastarten": stellungen(wahl_von(eintrag.STABLAST, "art"),
+                                **_lastangaben(lambda a: a, rechnung)),
         # An einem Knoten wie dieselbe Last auf einem Stab, mit eigenem Namen.
         "knotenlastarten": stellungen(wahl_von(eintrag.KNOTENLAST, "art"),
-                                      **_lastangaben(lambda a: a.auf_stab),
+                                      **_lastangaben(lambda a: a.auf_stab, rechnung),
                                       auf_stab=lambda a: a.auf_stab.value),
         # Je Richtung einer Last: im System mit ihrem Vektor, sonst die
         # Achse des Stabs, in der sie liegt.
@@ -166,7 +175,8 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
                                  im_system=lambda r: r.im_system, stabachse=lambda r: r.stabachse,
                                  vektor=lambda r: list(r.systemvektor) if r.im_system else None),
         "knotenrichtungen": [r.value for r in wahl_von(eintrag.KNOTENLAST, "richtung")],
-        "halt": list(HALT),
+        # Wie ein Lager je Richtung hält -- an einer Linie heisst die Feder Bettung.
+        "halt": stellungen(Lagerhalt, an_linie=lambda h: h.an_linie),
         "lagerfelder": [{"feld": f, "zeichen": _zeichen(f)} for f in eintrag.LAGERFELDER],
         "lagerarten": [{"wert": art, **dict(zip(eintrag.LAGERFELDER, halt))}
                        for art, halt in eintrag.LAGERARTEN.items()],
