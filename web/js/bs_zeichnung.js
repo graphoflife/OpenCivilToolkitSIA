@@ -70,7 +70,7 @@ import {
   moment, momentband, raumlagerSymbol, unbestimmtSymbol,
 } from './bs_symbole.js';
 import {
-  elemente, knotenlastart, lagertext, lastart, lastrichtung, lastVon, naechsteLast, raeumlich, systemart,
+  elemente, knotenlastart, lagertext, lastart, lastrichtung, lastVon, naechsteLast, systemart,
   systemkatalog, systemliste,
 } from './bs_teile.js';
 import { el, melden, svgEl, wegDurch } from './dom.js';
@@ -137,8 +137,9 @@ function vorgabenNeu(klassen) {
 
 /**
  * Was der Adapter eines Systems über die gemeinsame Grundlage hinaus weiss
- * (cad_app.js). `raum`: ob es im Raum liegt; `klassen`: unter welchem Namen
- * die Vorlagen seiner Teile stehen; `achsen`: je Linie ihre Achsen vom Kern.
+ * (cad_app.js). `klassen`: unter welchem Namen die Vorlagen seiner Teile
+ * stehen; `achsen`: je Linie ihre Achsen vom Kern. Ob es im Raum liegt, weiss
+ * das Fenster (`a.raum`, cad_raum.js); bis 2026-12-11 führte er es noch einmal.
  * Von der Zeichnung, die das Fenster beim Kern holt, nimmt er die
  * Übersicht; die Achsen gelten, bis die nächste Antwort neue bringt -- auch wenn sich
  * die Zeichnung inzwischen geändert hat: so springt die Faser nicht bei
@@ -148,7 +149,7 @@ function adapter(kennung) {
   const art = systemart(kennung);
   const klassen = systemkatalog(art, 'klassen');
   const bs = {
-    kennung, art, raum: raeumlich(art), klassen, vorgaben: vorgabenNeu(klassen), lastfall: null, achsen: {},
+    kennung, art, klassen, vorgaben: vorgabenNeu(klassen), lastfall: null, achsen: {},
   };
   const achsen = systemkatalog(art, 'achsen');
   return {
@@ -445,12 +446,12 @@ function zeichnen(a, g) {
   const felder = systemkatalog(a.bs.art, 'lagerfelder').map((x) => x.feld);
   const verschiebungen = felder.filter((f) => a.adapter.achsen.includes(f));
   const drehungen = felder.filter((f) => !a.adapter.achsen.includes(f));
-  const unten = a.bs.raum ? imBild(a.v, [0, 0, -1]) : null;
+  const unten = a.raum ? imBild(a.v, [0, 0, -1]) : null;
   for (const lager of z.lager) {
     const p = bild(lager.knoten);
     if (!p) continue;
     const klasse = fehler(lager.kennung) ? 'ist-fehler' : '';
-    const symbol = a.bs.raum
+    const symbol = a.raum
       ? raumlagerSymbol(p, {
         schieben: verschiebungen.map((f) => lager[f]), drehen: drehungen.map((f) => lager[f]),
       }, unten.f > 0.2 ? unten.r : [0, 1], klasse)

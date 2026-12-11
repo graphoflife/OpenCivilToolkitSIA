@@ -32,7 +32,7 @@ import {
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { auswahl, el } from './dom.js';
 import { aktiverLastfall, lastfallWaehlen, lastfallZeile } from './lastfaelle.js';
-import { ausVorlage, feldangabe, stellung } from './zustand.js';
+import { ausVorlage, feldangabe, katalog, stellung } from './zustand.js';
 
 /**
  * Das Material, das eine neue Linie bekommt: das gewählte, solange es das
@@ -399,6 +399,10 @@ function linienEigenschaften(a, z, linien) {
   const art = a.bs.art;
   const staebe = gewaehlt.filter((l) => l.querschnitt);
   const material = gemeinsam(staebe.map((l) => l.material));
+  // Die gestrichelte Faser legt der Drehwinkel β, wo die Linie einen hat --
+  // im Raum --, sonst ihre Richtung: dort heisst der Schalter Zugseite. Bis
+  // 2026-12-11 fragte die Seite, ob das System im Raum liegt.
+  const mitDrehung = 'drehung' in katalog('felder', a.bs.klassen.linie);
   const inhalt = [
     cadZeile('Querschnitt', querschnittWahl(art, z, wert('querschnitt'), setzen('querschnitt'), material)),
     nurMitMaterialHinweis(art, z, material),
@@ -409,13 +413,13 @@ function linienEigenschaften(a, z, linien) {
     const { gelenk } = texte(art);
     inhalt.push(
       cadZeile('Material', materialWahl(art, z, bringt, material, setzen('material'))),
-      a.bs.raum ? null : zugseitenzeile(a, z, linien),
+      mitDrehung ? null : zugseitenzeile(a, z, linien),
       schalterzeile('Gelenk Anfang', jaNein(wert('gelenk_anfang'), setzen('gelenk_anfang'), `${gelenk} am Anfang`)),
       schalterzeile('Gelenk Ende', jaNein(wert('gelenk_ende'), setzen('gelenk_ende'), `${gelenk} am Ende`)),
     );
   }
-  // Im Raum dreht β jede Linie -- mit einem Linienlager auch eine ohne Stab.
-  if (a.bs.raum) inhalt.push(drehwinkelzeile(a, wert, setzen));
+  // β dreht jede Linie -- mit einem Linienlager auch eine ohne Stab.
+  if (mitDrehung) inhalt.push(drehwinkelzeile(a, wert, setzen));
   const linienlager = systemkatalog(art, 'linienlager');
   const gebettet = gewaehlt.some((l) => linienlager.some(({ feld }) => l[feld] !== 'frei'));
   inhalt.push(el('button.cad-aufklapper', {

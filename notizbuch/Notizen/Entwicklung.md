@@ -1015,6 +1015,23 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Erdbeben (8 Geschosse, V und M je Richtung), die Verläufe eines
     Mikropfahls mit Querlast samt Grenzen, die Diagramme des Rahmens und
     die drei Schnitte von «Kolloquium 4 nach FEM».
+- **5.7 Eben oder im Raum fragt das Balkensystem nicht mehr selbst** (2026-12-11).
+  - Das System führte neben dem Fenster ein eigenes «liegt im Raum»
+    (`a.bs.raum`, aus der Zahl der Achsen). Es entschied zwei Zeilen der
+    Seitenleiste und das Lagerzeichen. Die Zeilen folgen jetzt den
+    Feldern der Linie im Kern: wo sie einen Drehwinkel β hat, legt er die
+    Faser, sonst ihre Richtung – dann steht der Schalter «Zugseite». Das
+    Lagerzeichen fragt das Fenster, das als einziges wissen muss, ob es
+    dreht (`a.raum`).
+  - Das Vorzeichenbild im Raum rechnet die Richtungen seiner Achsen aus
+    der Startansicht (`ANSICHTEN`, `basisAus`); sie standen dort von Hand
+    abgeschrieben, auf zwei Stellen genau gleich.
+  - Nicht umgebaut, nach Durchsicht: die Ebene mit eigener Basis in der
+    Ansicht. Die Frage «hat die Ansicht eine Basis?» zöge nur in drei
+    andere Dateien um. Warum, steht in [[TODO]] bei 4b.
+  - Für den Benutzer ändert sich nichts. Im Browser geprüft: die
+    Seitenleiste eines Stabs eben (Zugseite) und im Raum (β), das
+    Lagerzeichen im Raum und das Vorzeichenbild.
 - **5.7 Die Vorsilben des Balkensystems stehen im Kern** (2026-12-11).
   - Als einzige gezeichnete App schrieb das Balkensystem seine Vorsilben
     L, A, P, M und Q selbst, im Kern an 13 Stellen, in der Seite an neun.

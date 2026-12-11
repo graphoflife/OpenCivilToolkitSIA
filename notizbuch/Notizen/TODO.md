@@ -181,7 +181,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [x] Woher ein Querschnitt kommt (`querschnittsarten[].bezug`, 2026-12-11)
   - [x] Lastregeln, Halt und Schrittweiten aus dem Katalog (2026-12-11)
   - [x] Vorsilben aus der Tafel der Teile im Kern (2026-12-11)
-  - [ ] eben oder räumlich
+  - [x] eben oder räumlich einmal: kein eigenes `raum` mehr (2026-12-11)
 - [ ] 5.8 Bildgeometrie einmal (`achsen.js`)
 - [ ] 5.9 Hilfetexte und Namensregeln einmal
 - [ ] 5.10 Einstellungen des Programms: je Tat ein Weg
@@ -2084,24 +2084,34 @@ der grosse.
       Tragglied nur am Mikropfahl, das Abscheren nur mit gerechnetem Fuss
       und M_Ed nur am frei drehbaren Kopf entscheidet die Maske noch selbst
       (`pfahl.js`) – mit Phase 5 des Umbaus.
-- [ ] **3d. Von Hand abgeschrieben:** `HALT` in `bs_eigenschaften.js` (der
+- [x] **3d. Von Hand abgeschrieben:** `HALT` in `bs_eigenschaften.js` (der
       Katalog schickt `halt`, und niemand liest es), die Vorgabe einer neuen
       Last (`vorgabenNeu`), die Vorsilben L, A und P, das Vorzeichenbild im
       Raum mit den Zahlen der Startansicht (`bs_texte.js` gegen `ANSICHTEN`
-      in `cad_raum.js`). Erledigt am 2026-12-11 mit 5.7: `HALT`, die
-      Vorgabe der Last und die Vorsilben. Offen: das Vorzeichenbild.
+      in `cad_raum.js`). Erledigt am 2026-12-11 mit 5.7, das Vorzeichenbild
+      rechnet seine Achsen aus der Startansicht.
 - [ ] **4a. Die Pfahlart als Weiche:** rund 30 Abfragen im Kern, einige im
       JS; `Masse` hat Nullen als Vorgabe, «je Pfahlart ein Teil davon», und
       `innen.querschnitt` erkennt den Bohrpfahl an der Zahl der Werkstoffe.
       Umbau: ein Pfahlquerschnitt mit zwei Formen, einmal gebaut, mit EA,
       EI, Interaktion, Schub, Feldern und Bild.
-- [ ] **4b. «Im Raum?» gut zwei Dutzend Mal gefragt,** in vier Formen
+- [x] **4b. «Im Raum?» gut zwei Dutzend Mal gefragt,** in vier Formen
       (`a.bs.raum`, `a.raum`, `v.basis`, die Zahl der Achsen);
       `cad_fenster.js` hatte vor der 3D-App keine solche Frage, jetzt
       sechs. `systemart` sucht die Art zwölfmal in allen Listen, obwohl
       `apps.js` sie kennt. Umbau: je Art ein Objekt, einmal gebaut, an
       `a.bs`; die Ansicht als Objekt, eben in `cad_ansicht.js`, im Raum in
       `cad_raum.js`; die Ebene immer mit Basis statt `null`.
+      Erledigt am 2026-12-11 mit 5.7, anders als damals gedacht: was eine
+      Art anders hat, sagt jetzt ihr Katalog (Lasten, Halt, Teile,
+      Schrittweiten) oder ein Feld ihrer Klassen (β der Linie); `a.bs.raum`
+      ist weg, das Lagerzeichen fragt das Fenster. Nicht umgebaut, nach
+      Durchsicht: die Ebene mit Basis -- die Frage zöge nur um, nach
+      `bs_symbole.js` (`zuMir`), `bs_diagramme.js` (Achsenkreuz) und
+      `qa_skizze.js` --; die sechs Fragen in `cad_fenster.js` gelten dem
+      Drehen und der Arbeitsebene, die es nur im Raum gibt; `systemart`
+      bleibt, weil die Kapitel nur das System bekommen und ein Parameter
+      `art` mehr die Stellen vermehrte, statt sie zu sparen.
 - [ ] **4c. Still umgedeutet:** eine Last «quer» aus der Palette wird an
       einem Knoten senkrecht (`bs_zeichnung.js` 281); die massgebende Tiefe
       quer fällt ohne Stelle auf den Kopf zurück (`pfahl/quer.py` 318).

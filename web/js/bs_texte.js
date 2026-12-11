@@ -8,6 +8,8 @@
  * gibt -- sagt der Katalog des Kerns; hier stehen nur Worte und ein Bild.
  */
 
+import { imBild } from './bs_symbole.js';
+import { ANSICHTEN, basisAus } from './cad_raum.js';
 import { svgEl } from './dom.js';
 
 const GEMEINSAM = {
@@ -42,12 +44,16 @@ function vorzeichenbildEben() {
 
 /**
  * Ein kleines Bild der Vorzeichen im Raum: die Achsen des Systems, wie die
- * Zeichnung sie schräg von oben zeigt -- x nach rechts unten, y nach rechts
- * oben, z nach oben --, und ein Stab mit seinen Achsen: x längs, z nach
- * unten zur gestrichelten Faser, y auf den Betrachter zu.
+ * Zeichnung sie zu Beginn zeigt, schräg von oben (`ANSICHTEN` in
+ * cad_raum.js) -- x nach rechts unten, y nach rechts oben, z nach oben --,
+ * und ein Stab mit seinen Achsen: x längs, z nach unten zur gestrichelten
+ * Faser, y auf den Betrachter zu. Bis 2026-12-11 standen die Richtungen der
+ * Achsen hier von Hand abgeschrieben.
  */
 function vorzeichenbildRaum() {
   const { s, pfeil, text } = bildMit('0 0 300 100');
+  const start = { basis: basisAus(ANSICHTEN[0]), massstab: 1 };
+  const imStart = (richtung) => imBild(start, richtung).r;
   // Ein Pfeil von (x, y) in Richtung (dx, dy), `l` lang, mit Spitze.
   const achse = (x, y, [dx, dy], l, name) => {
     const [ex, ey] = [x + dx * l, y + dy * l];
@@ -59,9 +65,9 @@ function vorzeichenbildRaum() {
       text(ex + dx * 9 - 3, ey + dy * 9 + 4, name)];
   };
   s.append(
-    ...achse(30, 66, [0.92, 0.39], 40, 'x'),
-    ...achse(30, 66, [0.86, -0.51], 36, 'y'),
-    ...achse(30, 66, [0, -1], 40, 'z'),
+    ...achse(30, 66, imStart([1, 0, 0]), 40, 'x'),
+    ...achse(30, 66, imStart([0, 1, 0]), 36, 'y'),
+    ...achse(30, 66, imStart([0, 0, 1]), 40, 'z'),
     text(14, 92, 'Drehung im Rechtssinn'),
     svgEl('path', { d: 'M140 34 H285', class: 'bs-vz-stab' }),
     svgEl('path', { d: 'M150 39 H275', class: 'bs-vz-faser' }),

@@ -33,11 +33,6 @@ export function systemkatalog(art, ...pfad) {
   return katalog(art, ...pfad);
 }
 
-/** Ob eine Art von Balkensystem im Raum liegt: drei Achsen statt zwei. */
-export function raeumlich(art) {
-  return systemkatalog(art, 'achsen').length === 3;
-}
-
 /** Die Liste des Projekts, in der die Systeme einer Art stehen. */
 export function systemliste(art) {
   return ARTEN.find((x) => x.art === art).liste;
