@@ -1351,7 +1351,10 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     der Seite ab, nicht das Programm: drei Tests gaben node ihr Programm
     auf der Befehlszeile mit, und Windows nimmt dort höchstens 32 767
     Zeichen – `zustand.js` war in diesem Umbau darüber hinausgewachsen.
-    Jetzt bekommt node das Programm als Datei (`tests/node.py`).
+    Jetzt bekommt node das Programm als Datei (`tests/node.py`), und die
+    zweite Probe (`probe-2026-12-11-2`) war auf allen vier Rechnern grün:
+    Linux, Windows, Mac mit Apple-Chip und mit Intel. Beide Marken sind
+    wieder gelöscht.
 
 ---
 

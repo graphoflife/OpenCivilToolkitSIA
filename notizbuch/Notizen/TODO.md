@@ -230,7 +230,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 ### Phase 7 – Programm je System
 
-- [ ] 7.1 Betriebssystem als Objekt, mit einer Probe auf GitHub
+- [x] 7.1 Betriebssystem als Objekt, mit einer Probe auf GitHub (2026-12-11)
 
 ---
 
