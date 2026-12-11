@@ -1,5 +1,5 @@
 ---
-erzeugt: 61591e7f3aa6
+erzeugt: f887e69bec4e
 art: modul
 tags: [modul]
 ---
@@ -200,6 +200,7 @@ weiter.
 - `STAMM = 'Fachwerkmodell'`
 - `KNOTEN = ScheibenknotenEintrag`
 - `VORSILBEN = VORSILBEN`
+- `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
 - `knoten: List[ScheibenknotenEintrag] = field(default_factory=list)`
@@ -294,5 +295,4 @@ feines Netz [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]].
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]
 - [[opencivil.web.fachwerkdaten]]

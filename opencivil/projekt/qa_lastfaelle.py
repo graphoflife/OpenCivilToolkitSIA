@@ -5,7 +5,7 @@ VERANTWORTUNG:
 Ein Lastfall der Tragsicherheit (:class:`QALastfallEintrag`) und einer
 unter Gebrauchslast (:class:`QAGebrauchsfallEintrag`), dazu, welche Zahlen
 die Maske je Fall zeigt, mit Zeichen, Schritt und Titel
-(:data:`LASTFALLSPALTEN`, :data:`GEBRAUCHSSPALTEN`). Bis 2026-12-03
+(``VORGABEN`` beider Klassen). Bis 2026-12-03
 standen die Faelle in :mod:`opencivil.projekt.querschnittsanalyse` und die
 Spalten in ``querschnittsanalyse.js``.
 
@@ -141,8 +141,8 @@ def _gruppe(titel: str, fall: type) -> Tuple[Gruppe, ...]:
                    stellungen=(("blechverbund", (True, False)), ("einachsig", (True, False)))),)
 
 
-#: Die Spalten eines Lastfalls der Tragsicherheit.
-LASTFALLSPALTEN = _gruppe("Lastfall", QALastfallEintrag)
+# Die Spalten eines Lastfalls der Tragsicherheit.
+QALastfallEintrag.VORGABEN = _gruppe("Lastfall", QALastfallEintrag)
 
-#: Die Spalten eines Falls unter Gebrauchslast: N und die Momente.
-GEBRAUCHSSPALTEN = _gruppe("Gebrauchsfall", QAGebrauchsfallEintrag)
+# Die Spalten eines Falls unter Gebrauchslast: N und die Momente.
+QAGebrauchsfallEintrag.VORGABEN = _gruppe("Gebrauchsfall", QAGebrauchsfallEintrag)

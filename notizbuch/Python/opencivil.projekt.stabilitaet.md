@@ -1,5 +1,5 @@
 ---
-erzeugt: 18e5efda7aa1
+erzeugt: 2e66b5b24f4f
 art: modul
 tags: [modul]
 ---
@@ -36,7 +36,7 @@ rechnet ohne ψ, dafuer mit «stossartig» (SIA 265:2012, 2.2.6).
 ## DIE SPALTEN DER MASKE
 
 Welche Zahlen ein Fall zeigt, mit Zeichen, Schritt und Titel, sagt
-[[opencivil.projekt.stabilitaet#Konstanten|SPALTEN]] – je Bauweise und danach, ob die Analyse einachsig ist
+[[opencivil.projekt.stabilitaet#QAStabilitaetEintrag|QAStabilitaetEintrag.VORGABEN]] – je Bauweise und danach, ob die Analyse einachsig ist
 ([[opencivil.core.vorgaben]]). Bis 2026-12-03 standen sie in
 `qa_stabilitaet.js`.
 
@@ -120,7 +120,6 @@ heisst dort etwas: gehalten, nichts ständig, ein dreieckiges Moment.
 - `STABILE = (Bauweise.STAHL, Bauweise.HOLZ, Bauweise.VERBUND)` – Die Bauweisen, deren Stab knickt und kippt – je mit eigener Kachel.
 - `GEHALTEN = 'null: gehalten'` – Was hinter einer Knick- oder Kipplänge steht.
 - `PSI_HINWEIS = 'konstantes Moment, Querlast oder verschieblich: 1. Die Vorgabe 1 ist…` – Was hinter ψ steht ([[opencivil.projekt.stabilitaet#_psi|_psi]]).
-- `SPALTEN = (Gruppe('Fall', _spalten, nach=('bauweise', 'einachsig'), stellungen=…` – Die Spalten eines Falls je Bauweise und danach, ob die Analyse einachsig ist – die Maske gibt beides aus der Analyse (`qa_stabilitaet.js`).
 
 ## Braucht
 
@@ -134,4 +133,3 @@ heisst dort etwas: gehalten, nichts ständig, ein dreieckiges Moment.
 ## Gebraucht von
 
 - [[opencivil.projekt.querschnittsanalyse]]
-- [[opencivil.web.api]]

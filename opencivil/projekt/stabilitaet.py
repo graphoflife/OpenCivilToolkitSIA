@@ -27,7 +27,7 @@ rechnet ohne ψ, dafuer mit «stossartig» (SIA 265:2012, 2.2.6).
 
 DIE SPALTEN DER MASKE:
 Welche Zahlen ein Fall zeigt, mit Zeichen, Schritt und Titel, sagt
-:data:`SPALTEN` -- je Bauweise und danach, ob die Analyse einachsig ist
+:attr:`QAStabilitaetEintrag.VORGABEN` -- je Bauweise und danach, ob die Analyse einachsig ist
 (:mod:`opencivil.core.vorgaben`). Bis 2026-12-03 standen sie in
 ``qa_stabilitaet.js``.
 """
@@ -167,7 +167,8 @@ def _spalten(bauweise: Bauweise, einachsig: bool) -> Tuple[Feld, ...]:
     return tuple(spalten)
 
 
-#: Die Spalten eines Falls je Bauweise und danach, ob die Analyse einachsig
-#: ist -- die Maske gibt beides aus der Analyse (``qa_stabilitaet.js``).
-SPALTEN = (Gruppe("Fall", _spalten, nach=("bauweise", "einachsig"),
-                  stellungen=(("bauweise", STABILE), ("einachsig", (True, False)))),)
+# Die Spalten eines Falls je Bauweise und danach, ob die Analyse einachsig
+# ist -- die Maske gibt beides aus der Analyse (``qa_stabilitaet.js``).
+QAStabilitaetEintrag.VORGABEN = (
+    Gruppe("Fall", _spalten, nach=("bauweise", "einachsig"),
+           stellungen=(("bauweise", STABILE), ("einachsig", (True, False)))),)

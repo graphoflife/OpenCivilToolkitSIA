@@ -142,7 +142,7 @@ const VORRAT = {
     "web/js/pfahl.js?v=4d84088a440a",
     "web/js/platte.js?v=388db2f0d474",
     "web/js/platte_bilder.js?v=b428a919e5d2",
-    "web/js/plattenkapitel.js?v=4748fbec67e3",
+    "web/js/plattenkapitel.js?v=3272877e6334",
     "web/js/profilwahl.js?v=509ceecac884",
     "web/js/programm.js?v=c901081931d1",
     "web/js/projekte.js?v=c28580ca4efd",
@@ -158,12 +158,12 @@ const VORRAT = {
     "web/js/qa_schubfluss.js?v=691bdb0f56b2",
     "web/js/qa_skizze.js?v=cb2c5d98d26a",
     "web/js/qa_spannglied.js?v=40d6b5d27054",
-    "web/js/qa_stabilitaet.js?v=c18b380da0d4",
+    "web/js/qa_stabilitaet.js?v=eeb64becdb16",
     "web/js/qa_uebersicht.js?v=3feed76dc396",
     "web/js/qa_umriss.js?v=25a6cd0ebff3",
     "web/js/qa_vorlagen.js?v=0c52e185a219",
     "web/js/qa_zeichnung.js?v=6e3db58215fe",
-    "web/js/querschnittsanalyse.js?v=6b40d90d465c",
+    "web/js/querschnittsanalyse.js?v=45359f8d8053",
     "web/js/setzung.js?v=21db1c68db33",
     "web/js/sinnbilder.js?v=b52972698262",
     "web/js/sinnbilder_boeschung.js?v=e375c2d6f083",
@@ -174,8 +174,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=c34a1d7f61a4",
-    "web/kern/notizbuch.json?v=183c9be26a87",
-    "web/kern/quellen.json?v=3049e715d2b2"
+    "web/kern/notizbuch.json?v=db851025151f",
+    "web/kern/quellen.json?v=0e05e4aa1412"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

@@ -47,7 +47,7 @@ from typing import Any, List, Optional, Sequence
 from opencivil.core.einheiten import KN, M, PROZENT
 from opencivil.fachwerkmodell.modell import Halt
 from opencivil.fachwerkmodell.suche import Fachwerk, Suchergebnis
-from opencivil.fachwerkmodell.verfahren import Verfahren
+from opencivil.fachwerkmodell.verfahren import VORGABEN, Verfahren
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.felder import bereich, teil
 from opencivil.projekt.meldung import ProjektFehler
@@ -188,6 +188,7 @@ class FachwerkmodellEintrag(ZeichnungInDerEbene, BauteilEintrag):
     STAMM = "Fachwerkmodell"
     KNOTEN = ScheibenknotenEintrag
     VORSILBEN = VORSILBEN
+    VORGABEN = VORGABEN
 
     kennung: str
     name: str

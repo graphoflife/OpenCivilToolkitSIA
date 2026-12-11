@@ -1,5 +1,5 @@
 ---
-erzeugt: e32d0f7ab6a9
+erzeugt: fac55b409aa3
 art: modul
 tags: [modul]
 ---
@@ -342,5 +342,4 @@ Die Kurznamen, die der Nachweis liest – siehe [[opencivil.durchstanzen.stelle#
 - [[opencivil.durchstanzen.rotation]]
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.durchstanzen]]
-- [[opencivil.web.api]]
 - [[opencivil.web.durchstanzdaten]]

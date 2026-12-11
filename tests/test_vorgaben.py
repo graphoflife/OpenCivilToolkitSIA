@@ -18,10 +18,10 @@ from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import Grundlage, Pfahlart, Spitze, Tragglied, Umrechnung
 from opencivil.projekt import Projekt
-from opencivil.projekt.eintraege import KNICKSPALTEN, KnickEintrag
-from opencivil.projekt.qa_lastfaelle import LASTFALLSPALTEN, QALastfallEintrag
-from opencivil.projekt.querschnittsanalyse import QAKNICKSPALTEN
-from opencivil.projekt.stabilitaet import SPALTEN, STABILE, QAStabilitaetEintrag
+from opencivil.projekt.eintraege import KnickEintrag
+from opencivil.projekt.qa_lastfaelle import QALastfallEintrag
+from opencivil.projekt.querschnittsanalyse import QAKnickEintrag
+from opencivil.projekt.stabilitaet import STABILE, QAStabilitaetEintrag
 from opencivil.web.api import katalog
 
 
@@ -194,7 +194,7 @@ class TestKnickenUndKippen(unittest.TestCase):
         """Jede Spalte ist ein Feld des Falls, in seiner Einheit; geleert heisst nur eine Last null."""
         felder = {f.name: f for f in dataclasses.fields(QAStabilitaetEintrag)}
         for bauweise in STABILE:
-            for spalte in SPALTEN[0].felder(bauweise, False):
+            for spalte in QAStabilitaetEintrag.VORGABEN[0].felder(bauweise, False):
                 with self.subTest(bauweise=bauweise.value, feld=spalte.kurz):
                     self.assertEqual(spalte.einheit,
                                      felder[spalte.kurz].metadata["bereich"].einheit or EINHEITSLOS)
@@ -249,7 +249,7 @@ class TestLastfallspalten(unittest.TestCase):
     def test_einheit_des_feldes_und_leer_null(self):
         """Eine Last, die man leert, ist keine Last."""
         felder = {f.name: f for f in dataclasses.fields(QALastfallEintrag)}
-        for spalte in LASTFALLSPALTEN[0].felder(False, False):
+        for spalte in QALastfallEintrag.VORGABEN[0].felder(False, False):
             with self.subTest(feld=spalte.kurz):
                 self.assertEqual(spalte.einheit, felder[spalte.kurz].metadata["bereich"].einheit)
                 self.assertEqual(spalte.leer, 0.0)
@@ -297,7 +297,7 @@ class TestKnickspalten(unittest.TestCase):
     def test_einheit_des_feldes_und_kein_leer(self):
         """Eine Länge null gibt es nicht: eine geleerte Zahl behält ihren Wert."""
         felder = {f.name: f for f in dataclasses.fields(KnickEintrag)}
-        for gruppen in (KNICKSPALTEN, QAKNICKSPALTEN):
+        for gruppen in (KnickEintrag.VORGABEN, QAKnickEintrag.VORGABEN):
             for spalte in gruppen[0].felder():
                 with self.subTest(feld=spalte.kurz):
                     self.assertEqual(spalte.einheit, felder[spalte.kurz].metadata["bereich"].einheit)

@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 from typing import List
 
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M3, KPA, M
+from opencivil.geotechnik.fundament import VORGABEN
 from opencivil.geotechnik.verhalten import Verhalten, fehlende_festigkeit
 from opencivil.projekt.boden import Festigkeitswerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
@@ -66,6 +67,7 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
 
     BEZEICHNUNG = "Grundbruch"
     STAMM = "Fundament"
+    VORGABEN = VORGABEN
 
     kennung: str
     name: str

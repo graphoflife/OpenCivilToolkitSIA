@@ -318,7 +318,7 @@ class TestOrtWieDieMaske(unittest.TestCase):
         still das Feld der Datei in der Meldung.
         """
         ohne = []
-        for klasse in eintragsklassen(Projekt):
+        for klasse in eintragsklassen(Projekt).values():
             typen = typing.get_type_hints(klasse)
             for f in dataclasses.fields(klasse):
                 typ = typen[f.name]
@@ -351,7 +351,7 @@ class TestJedesZahlfeld(unittest.TestCase):
 
     def test_jedes_zahlfeld_hat_seinen_bereich(self):
         ohne = [f"{klasse.__name__}.{f.name}"
-                for klasse in eintragsklassen(Projekt)
+                for klasse in eintragsklassen(Projekt).values()
                 for f in dataclasses.fields(klasse)
                 if self.zahl(typing.get_type_hints(klasse)[f.name])
                 and not {"bereich", "wahl"} & set(f.metadata)]

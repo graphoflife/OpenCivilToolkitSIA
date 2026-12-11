@@ -125,7 +125,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 - [ ] 4.2 `api.py` teilen; `stellungen` einmal
   - [x] `stellungen` einmal; die Seite wirft bei einer unbekannten Stellung
         (2026-12-11)
-  - [ ] `VORGABEN` an der Eintragsklasse, `klassen()` ins Projekt
+  - [x] `VORGABEN` an der Eintragsklasse, `klassen()` ins Projekt (2026-12-11)
   - [ ] `api.py` in `katalog.py` und `loesungsdaten.py`
   - [ ] Dabei: eine Stellung mit Bild trägt ihr `zeichen` aus dem Kern. Dann
     prüft der Test der Sinnbilder jedes `zeichen` des Katalogs, und die

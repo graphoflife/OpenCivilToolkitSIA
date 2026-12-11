@@ -1,5 +1,5 @@
 ---
-erzeugt: acc86a290803
+erzeugt: 69fb395d1031
 art: modul
 tags: [modul]
 ---
@@ -422,10 +422,6 @@ kam sie als Rechteck 300 × 600 mm mit fuenf Staeben und einem
 Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 
 
-## Konstanten
-
-- `QAKNICKSPALTEN = knickspalten(richtung='', druck='negativ', moment='es zieht die gewäh…` – Die Spalten eines Knickfalls hier: das Moment zieht die gewaehlte Zugseite.
-
 ## Braucht
 
 - [[opencivil.core.einheiten]]
@@ -465,4 +461,3 @@ Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 - [[opencivil.projekt.beispiele_verbund]]
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]

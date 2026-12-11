@@ -1,5 +1,5 @@
 ---
-erzeugt: 1670274ee002
+erzeugt: cd7573436bb6
 art: modul
 tags: [modul]
 ---
@@ -73,6 +73,7 @@ dem Rechnen, nach den Bereichen der Felder
 ([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]).
 
 - `STAMM: ClassVar[str] = ''` – Wie ein neuer Eintrag einer App heisst, vor seiner Nummer: «Platte» in «Platte 1» ([[opencivil.projekt.projekt#naechster_name|naechster_name]]). Nur die Klassen der Apps haben einen ([[opencivil.projekt.projekt#Konstanten|APPLISTEN]]), und das Projekt: «Projekt 2». Die Oberflaeche liest ihn aus dem Katalog.
+- `VORGABEN: ClassVar[Tuple[Gruppe, ...]] = ()` – Die Gruppen der Vorgaben ihres Nachweises ([[opencivil.core.vorgaben]]): welche Zahlen die Maske zeigt und was gilt, solange ein Feld leer ist. Ohne eigene keine. Der Katalog nimmt sie von jeder Klasse unter dem Projekt ([[opencivil.projekt.feldkatalog#eintragsklassen|eintragsklassen]]). Folgen sie aus den Feldern der Klasse selbst, setzt ihr Modul sie gleich nach ihr. Bis 2026-12-11 hielt `web/api.py` eine Liste der sechzehn Klassen mit ihren Gruppen.
 
 #### Beschreibung.regeln
 
@@ -648,7 +649,6 @@ Eine zu pruefende Schnittgroessenkombination.
 
 ## Konstanten
 
-- `KNICKSPALTEN = knickspalten(richtung=',x', druck='negativ, in x-Richtung', moment='u…` – Die Spalten eines Knickfalls der Platte: nur in x – siehe [[opencivil.projekt.eintraege#KnickEintrag|KnickEintrag]].
 - `HAEUFIG_ANTEIL = 70.0` – Anteil der Tragsicherheitseinwirkungen, der als haeufiger Lastfall gilt – in Prozent, wie die Maske ihn zeigt. Eine Vorgabe, einstellbar je Platte.
 - `QUASISTAENDIG_ANTEIL = 60.0` – Dasselbe fuer die quasi-staendigen Lastfaelle.
 
@@ -711,4 +711,3 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.projekt.spannglieder]]
 - [[opencivil.projekt.stabilitaet]]
 - [[opencivil.projekt.staebe]]
-- [[opencivil.web.api]]

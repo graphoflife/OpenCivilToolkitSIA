@@ -1,5 +1,5 @@
 ---
-erzeugt: d6ee6321af5f
+erzeugt: ed466d472e94
 art: modul
 tags: [modul]
 ---
@@ -265,7 +265,6 @@ Die Argumente gegen die Eingaben des Werkzeugs – vor dem Aufruf, mit Satz stat
 - [[opencivil.projekt.feldkatalog]]
 - [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]
 
 ## Gebraucht von
 

@@ -33,7 +33,7 @@ from opencivil.core.einheiten import KN, KN_PRO_M2, KNM_PRO_M, M, MM
 from opencivil.durchstanzen.bereiche import Seite, d_bei
 from opencivil.durchstanzen.flaeche import Lage, Stuetzenform
 from opencivil.durchstanzen.stelle import (
-    KeArt, Naeherungsstufe, Plattenart, mittlere_hoehe, statische_hoehen,
+    VORGABEN, KeArt, Naeherungsstufe, Plattenart, mittlere_hoehe, statische_hoehen,
 )
 from opencivil.durchstanzen.systeme import Durchstanzsystem
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
@@ -85,6 +85,7 @@ class DurchstanzEintrag(BauteilEintrag):
 
     BEZEICHNUNG = "Durchstanzen"
     STAMM = "Stütze"
+    VORGABEN = VORGABEN
 
     kennung: str
     name: str

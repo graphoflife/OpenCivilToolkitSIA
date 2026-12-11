@@ -78,7 +78,7 @@ const VERBUND_RECHNET = 'Als Verbundstütze rechnet ein einziges I-Profil oder R
  * Die Spalten eines Falls, auf einer Zeile von N bis ψ (Benutzer,
  * 2026-11-27; bis dahin in zwei Zeilen), je mit Zeichen, Schritt, Titel und
  * dem, was ein geleertes Feld heisst: wie der Kern sie für die Bauweise und
- * die Biegung der Analyse nennt (`SPALTEN` in opencivil/projekt/stabilitaet.py).
+ * die Biegung der Analyse nennt (`VORGABEN` in opencivil/projekt/stabilitaet.py).
  * Bis 2026-12-03 standen sie hier. Im schmalen Fenster brechen sie vor den
  * Momenten um: oben die Druckkraft und die Längen, unten die Momente mit
  * ihrem ψ (`obenSpalten`).

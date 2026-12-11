@@ -209,7 +209,7 @@ export const PLATTE = {
   // Womit Duktilität und sprödes Versagen rechnen, steht im Fragezeichen:
   // die beiden rechnen hier verschieden.
   rechenwerte: null,
-  // Das Knicken: nur in x. Die Spalten nennt der Kern (`KNICKSPALTEN`).
+  // Das Knicken: nur in x. Die Spalten nennt der Kern (`KnickEintrag.VORGABEN`).
   knick: {
     vorlage: 'knick',
     richtung: null,

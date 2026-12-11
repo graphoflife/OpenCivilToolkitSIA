@@ -738,6 +738,17 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     ist das ein Fehler. Bis dahin zeigte an gut dreissig Stellen eine App
     dann den Wert selbst («gelenkig»), eine andere nichts, und keine brach.
   - Der Katalog bleibt Zeichen für Zeichen gleich.
+- **4.2 Die Vorgaben stehen an ihrer Klasse** (2026-12-11).
+  - Welche Zahlen die Maske eines Nachweises zeigt und was gilt, solange ein
+    Feld leer ist, sagt jetzt die Klasse des Eintrags selbst (`VORGABEN`).
+    Bis dahin hielt `api.py` eine Liste der sechzehn Klassen mit ihren
+    Gruppen; eine siebzehnte, dort vergessen, hätte ihre Maske still ohne
+    Vorgaben gelassen.
+  - Die Klassen unter dem Projekt, nach ihrem Namen im Katalog, liefert
+    `eintragsklassen()` im Projekt (`feldkatalog.py`). Das `klassen()` in
+    `api.py`, das dieselbe Liste noch einmal ordnete, ist weg, und der
+    Zugang für Claude holt sie nicht mehr aus der Seite.
+  - Der Katalog bleibt Zeichen für Zeichen gleich.
 
 ---
 

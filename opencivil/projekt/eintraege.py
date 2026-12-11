@@ -107,6 +107,17 @@ class Beschreibung:
     und das Projekt: «Projekt 2». Die Oberflaeche liest ihn aus dem Katalog.
     """
 
+    VORGABEN: ClassVar[Tuple[Gruppe, ...]] = ()
+    """
+    Die Gruppen der Vorgaben ihres Nachweises (:mod:`opencivil.core.vorgaben`):
+    welche Zahlen die Maske zeigt und was gilt, solange ein Feld leer ist.
+    Ohne eigene keine. Der Katalog nimmt sie von jeder Klasse unter dem
+    Projekt (:func:`~opencivil.projekt.feldkatalog.eintragsklassen`). Folgen
+    sie aus den Feldern der Klasse selbst, setzt ihr Modul sie gleich nach
+    ihr. Bis 2026-12-11 hielt ``web/api.py`` eine Liste der sechzehn Klassen
+    mit ihren Gruppen.
+    """
+
     def __setattr__(self, name: str, wert: Any) -> None:
         # Nur Felder (2026-10-25): eine Zuweisung an einen Namen, den es nicht
         # gibt, legte still ein neues Attribut an -- ein Tippfehler im
@@ -378,9 +389,9 @@ def knickspalten(*, richtung: str, druck: str, moment: str) -> Tuple[Gruppe, ...
     return (Gruppe("Knickfall", lambda: spalten),)
 
 
-#: Die Spalten eines Knickfalls der Platte: nur in x -- siehe :class:`KnickEintrag`.
-KNICKSPALTEN = knickspalten(richtung=",x", druck="negativ, in x-Richtung",
-                            moment="um die y-Achse (Tragrichtung x)")
+# Die Spalten eines Knickfalls der Platte: nur in x -- siehe :class:`KnickEintrag`.
+KnickEintrag.VORGABEN = knickspalten(richtung=",x", druck="negativ, in x-Richtung",
+                                     moment="um die y-Achse (Tragrichtung x)")
 
 
 @dataclass

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5c9f34e23e47
+erzeugt: 557befdafa58
 art: modul
 tags: [modul]
 ---
@@ -317,6 +317,7 @@ Bauteile rechnen weiter.
 - `STAMM = 'Böschung'`
 - `KNOTEN = BoeschungsknotenEintrag`
 - `VORSILBEN = VORSILBEN`
+- `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
 - `art: Boeschungsart = Boeschungsart.BELIEBIG` – Gezeichnet oder unendlich lang – was die andere Art braucht, bleibt und wartet.
@@ -459,6 +460,7 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.verfahren]]
+- [[opencivil.boeschung.werk]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
@@ -475,5 +477,4 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]
 - [[opencivil.web.boeschungsdaten]]

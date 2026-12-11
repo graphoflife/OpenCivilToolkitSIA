@@ -1,5 +1,5 @@
 ---
-erzeugt: 33ac6d3e5f45
+erzeugt: 6a2bd2b24082
 art: modul
 tags: [modul]
 ---
@@ -199,7 +199,7 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.aufbau.kern]]
-- [[opencivil.web.api]]
+- [[opencivil.projekt.grundbruch]]
 - [[opencivil.web.grundbruchdaten]]
 
 ## Formeln aus diesem Modul

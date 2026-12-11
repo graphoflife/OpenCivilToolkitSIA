@@ -1,5 +1,5 @@
 ---
-erzeugt: f97990042ba0
+erzeugt: 44b3810b9c3e
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Ein Lastfall der Tragsicherheit ([[opencivil.projekt.qa_lastfaelle#QALastfallEintrag|QALastfallEintrag]]) und einer
 unter Gebrauchslast ([[opencivil.projekt.qa_lastfaelle#QAGebrauchsfallEintrag|QAGebrauchsfallEintrag]]), dazu, welche Zahlen
 die Maske je Fall zeigt, mit Zeichen, Schritt und Titel
-([[opencivil.projekt.qa_lastfaelle#Konstanten|LASTFALLSPALTEN]], [[opencivil.projekt.qa_lastfaelle#Konstanten|GEBRAUCHSSPALTEN]]). Bis 2026-12-03
+(`VORGABEN` beider Klassen). Bis 2026-12-03
 standen die Faelle in [[opencivil.projekt.querschnittsanalyse]] und die
 Spalten in `querschnittsanalyse.js`.
 
@@ -100,8 +100,6 @@ Die Spalten als Gruppe – nach Wahlen der Analyse, nicht des Falls: die Maske g
 - `NICHT_IN_DER_BLECHDECKE = ('M_z', 'V_y', 'T')` – Was eine Blechverbunddecke nicht traegt – siehe Dateikopf. Der Aufbau warnt, wo ein Fall hier eine Zahl hat.
 - `ZWEIACHSIG = ('M_z', 'V_y')` – Was nur bei schiefer Biegung zaehlt: einachsig steht es nicht da.
 - `_SCHNITTGROESSEN = (('N', 'Normalkraft', 50, 'Zug positiv'), ('M_y', 'Moment um y', 10, …` – Je Schnittgroesse ihr Zeichen, was sie ist, der Schritt der Pfeile und ihr Vorzeichen (siehe Dateikopf). Das Feld eines Falls heisst wie das Zeichen mit «_Ed».
-- `LASTFALLSPALTEN = _gruppe('Lastfall', QALastfallEintrag)` – Die Spalten eines Lastfalls der Tragsicherheit.
-- `GEBRAUCHSSPALTEN = _gruppe('Gebrauchsfall', QAGebrauchsfallEintrag)` – Die Spalten eines Falls unter Gebrauchslast: N und die Momente.
 
 ## Braucht
 
@@ -115,4 +113,3 @@ Die Spalten als Gruppe – nach Wahlen der Analyse, nicht des Falls: die Maske g
 - [[opencivil.projekt.aufbau.aus_system]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
 - [[opencivil.projekt.querschnittsanalyse]]
-- [[opencivil.web.api]]

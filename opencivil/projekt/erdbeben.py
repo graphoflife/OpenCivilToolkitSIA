@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from typing import List
 
 from opencivil.core.einheiten import KN, M, S
-from opencivil.erdbeben.ersatzkraft import Schwingzeit
+from opencivil.erdbeben.ersatzkraft import JE_GESCHOSS, VORGABEN, Schwingzeit
 from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Standort
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.felder import bereich
@@ -61,6 +61,7 @@ class GeschossEintrag(Beschreibung):
     """Ein Geschoss ueber der Einspannung, von unten gezaehlt: Hoehe, Lasten und sein Kern."""
 
     IM_ORT = "Geschoss"
+    VORGABEN = JE_GESCHOSS
 
     name: str
     h: float = bereich(3.0, heisst="Höhe h", einheit=M, ueber=0.0)
@@ -92,6 +93,7 @@ class ErdbebenEintrag(Standortwerte, BauteilEintrag):
 
     BEZEICHNUNG = "Erdbeben"
     STAMM = "Gebäude"
+    VORGABEN = VORGABEN
 
     kennung: str
     name: str

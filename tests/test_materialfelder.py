@@ -55,7 +55,7 @@ class TestMaterialfelder(unittest.TestCase):
     def test_der_weg_findet_jedes_feld(self):
         """Ein Feld, das der Weg nicht fände, schützte sein Material nie vor dem Löschen."""
         definiert = {(cls, f.name) for klasse, _ in APPLISTEN.values()
-                     for cls in eintragsklassen(klasse)
+                     for cls in eintragsklassen(klasse).values()
                      for f in getattr(cls, "__dataclass_fields__", {}).values()
                      if "stoffe" in f.metadata}
         gefunden = {(type(traeger), f.name) for p in beispielprojekte() for e in p.bauteile()

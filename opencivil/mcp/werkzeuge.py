@@ -28,10 +28,9 @@ from opencivil.mcp.sitzung import (
 )
 from opencivil.projekt import ProjektFehler
 from opencivil.projekt.datei import DateiFehler
-from opencivil.projekt.feldkatalog import feldangaben, feldtypen, katalogname
+from opencivil.projekt.feldkatalog import eintragsklassen, feldangaben, feldtypen, katalogname
 from opencivil.projekt.meldung import ort_von
-from opencivil.projekt.projekt import APPLISTEN
-from opencivil.web.api import klassen
+from opencivil.projekt.projekt import APPLISTEN, Projekt
 
 
 @dataclass(frozen=True)
@@ -200,7 +199,7 @@ def felder(sitzung: Sitzung, art: str) -> str:
 
 def _klasse(art: str) -> type:
     """Die Klasse von Eintraegen, die ``art`` nennt -- ueber ihren Namen im Katalog oder ihre App."""
-    nach_namen = klassen()
+    nach_namen = eintragsklassen(Projekt)
     if art in nach_namen:
         return nach_namen[art]
     try:

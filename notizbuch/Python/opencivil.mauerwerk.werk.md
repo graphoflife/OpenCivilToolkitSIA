@@ -1,5 +1,5 @@
 ---
-erzeugt: bb502b24af8e
+erzeugt: 539d7cfbedb0
 art: modul
 tags: [modul]
 ---
@@ -182,5 +182,5 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 - [[opencivil.mauerwerk.uebersicht]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.mauerwerk]]
-- [[opencivil.web.api]]
+- [[opencivil.projekt.mauerwerk]]
 - [[opencivil.web.mauerwerkdaten]]

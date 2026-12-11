@@ -7,8 +7,8 @@ nach aussen: je Feld Einheit, Grenzen und ihre Saetze fuer die Masken
 (:func:`feldangaben`); was jedes Feld haelt, fuer wer ohne Maske schreibt
 (:func:`feldtypen`); was in einer Datei stehen darf, Pfad fuer Pfad, fuer
 die Datenfassungen (:func:`dateiform`); welche Klassen unter einer
-vorkommen (:func:`eintragsklassen`) und wie sie im Katalog heissen
-(:func:`katalogname`). Bis 2026-12-11 stand das in
+vorkommen, unter ihrem Namen im Katalog (:func:`eintragsklassen`,
+:func:`katalogname`). Bis 2026-12-11 stand das in
 :mod:`~opencivil.projekt.lesen`, und Katalog und Leser aenderten sich in
 derselben Datei.
 """
@@ -16,7 +16,7 @@ derselben Datei.
 from __future__ import annotations
 
 import dataclasses
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 from opencivil.projekt.felder import art_von, bereiche_der_felder, ist_wahl, typen_der_felder
 
@@ -205,19 +205,25 @@ def katalogname(cls: type) -> str:
     return cls.__name__.removesuffix("Eintrag").lower()
 
 
-def eintragsklassen(cls: type) -> List[type]:
+def eintragsklassen(cls: type) -> Dict[str, type]:
     """
-    Jede Klasse von Eintraegen, die unter ``cls`` vorkommt, ``cls`` zuerst --
-    gefunden auf dem Weg, auf dem :func:`~opencivil.projekt.lesen.lesen` eine Datei ablaeuft: durch
-    Felder, Listen, Zuordnungen und Optionale. Fuer den Katalog der
-    Feldangaben (:func:`feldangaben`).
+    Jede Klasse von Eintraegen, die unter ``cls`` vorkommt, ``cls`` zuerst,
+    unter ihrem Namen im Katalog (:func:`katalogname`): ``grundbruch``,
+    ``schicht``, ``kombination`` -- so heissen dort ihre Feldangaben, ihre
+    Vorlage und ihre Vorgaben. Gefunden auf dem Weg, auf dem
+    :func:`~opencivil.projekt.lesen.lesen` eine Datei ablaeuft: durch
+    Felder, Listen, Zuordnungen und Optionale. Bis 2026-12-11 gab es dazu in
+    ``web/api.py`` ein ``klassen()``, das dieselbe Liste nach Namen ordnete.
     """
-    gefunden: Dict[type, None] = {}
+    gefunden: Dict[str, type] = {}
 
     def durch(k: type) -> None:
-        if k in gefunden:
+        name = katalogname(k)
+        if gefunden.get(name) is k:
             return
-        gefunden[k] = None
+        if name in gefunden:
+            raise ValueError(f"Zwei Klassen von Eintraegen hiessen im Katalog «{name}».")
+        gefunden[name] = k
         typen = typen_der_felder(k)
         for f in dataclasses.fields(k):
             art, innen = art_von(typen[f.name])
@@ -227,4 +233,4 @@ def eintragsklassen(cls: type) -> List[type]:
                 durch(innen)
 
     durch(cls)
-    return list(gefunden)
+    return gefunden

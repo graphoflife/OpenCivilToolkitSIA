@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e9e5e878f61
+erzeugt: 428392a45f27
 art: modul
 tags: [modul]
 ---
@@ -53,26 +53,15 @@ def _neues_projekt() -> Dict[str, Any]
 Ein neues Projekt der Mappe, wie «+» oben links es anlegt: mit dem ersten
 Beton und Stahl ([[opencivil.projekt.projekt#Projekt.neu|Projekt.neu]]) und mit den Sandboxen.
 
-### klassen
-
-```python
-def klassen() -> Dict[str, type]
-```
-
-Jede Klasse von Eintraegen unter dem Projekt, unter ihrem Namen ohne
-«Eintrag», klein: `grundbruch`, `schicht`, `kombination` – so
-heissen ihre Feldangaben und ihre Vorlage im Katalog.
-
 ### _vorgaben
 
 ```python
-def _vorgaben() -> Dict[str, List[dict]]
+def _vorgaben(cls: type) -> List[dict]
 ```
 
-Je Klasse von Eintraegen, unter ihrem Namen im Katalog, die Gruppen der
-Vorgaben ihres Nachweises ([[opencivil.core.vorgaben]]) – fuer jede
-Stellung der Wahlen, nach denen sie sich richten, mit den Werten, die die
-Beschreibung fuer diese Wahlen kennt.
+Die Gruppen der Vorgaben einer Klasse von Eintraegen (`VORGABEN`) fuer
+den Katalog: je Stellung der Wahlen, nach denen sie sich richten, mit den
+Werten, die die Beschreibung fuer diese Wahlen kennt.
 
 ### katalog
 
@@ -197,7 +186,6 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.bericht.markdown]]
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.bewehrungssuche]]
-- [[opencivil.boeschung.werk]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.kurzform]]
 - [[opencivil.core.protokoll]]
@@ -206,11 +194,8 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.core.wert]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.schnitt]]
-- [[opencivil.durchstanzen.stelle]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.standort]]
-- [[opencivil.fachwerkmodell.verfahren]]
-- [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.material.arten]]
@@ -218,7 +203,6 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.material.betonstahl]]
 - [[opencivil.material.holz]]
 - [[opencivil.material.spannstahl]]
-- [[opencivil.mauerwerk.werk]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.qa_blechverbund]]
@@ -231,24 +215,12 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.balkensystem3d]]
-- [[opencivil.projekt.boeschung]]
 - [[opencivil.projekt.decke]]
-- [[opencivil.projekt.durchstanzen]]
-- [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.erdbeben]]
-- [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.feldkatalog]]
-- [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.materialfelder]]
-- [[opencivil.projekt.mauerwerk]]
-- [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.projekt.qa_elemente]]
-- [[opencivil.projekt.qa_lastfaelle]]
-- [[opencivil.projekt.querschnittsanalyse]]
-- [[opencivil.projekt.setzung]]
-- [[opencivil.projekt.stabilitaet]]
 - [[opencivil.querschnitt.bauweise]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.gesetzwahl]]
@@ -279,5 +251,4 @@ Je Querschnitt eines Systems, wo A und I stehen – und je Paar aus Querschnitt 
 
 ## Gebraucht von
 
-- [[opencivil.mcp.werkzeuge]]
 - [[opencivil.web.dienst]]

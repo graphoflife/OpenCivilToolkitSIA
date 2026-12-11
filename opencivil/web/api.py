@@ -44,23 +44,16 @@ from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.projekt import BAUTEILE, Aufbau
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
-from opencivil.projekt.durchstanzen import DurchstanzEintrag
 from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.projekt.decke import DIAGRAMMGROESSEN as DECKENGROESSEN
 from opencivil.projekt.decke import VORSILBEN as DECKENVORSILBEN
 from opencivil.projekt.aufbau.kern import kennwertbereich
 from opencivil.projekt.aus_system import Stabwahl
 from opencivil.projekt.felder import wahl_von
-from opencivil.projekt.feldkatalog import eintragsklassen, feldangaben, katalogname
+from opencivil.projekt.feldkatalog import eintragsklassen, feldangaben
 from opencivil.projekt.materialfelder import erste_materialien
 from opencivil.projekt.projekt import APPLISTEN, Projekt
-from opencivil.projekt.qa_lastfaelle import (
-    GEBRAUCHSSPALTEN, LASTFALLSPALTEN, QAGebrauchsfallEintrag, QALastfallEintrag,
-)
-from opencivil.projekt.eintraege import KNICKSPALTEN, KnickEintrag
-from opencivil.projekt.querschnittsanalyse import QAKNICKSPALTEN, QAKnickEintrag
 from opencivil.projekt.qa_elemente import SCHNITTE
-from opencivil.projekt.stabilitaet import SPALTEN as STABSPALTEN, QAStabilitaetEintrag
 from opencivil.querschnitt.bauweise import BEWEHRT
 from opencivil.querschnitt import profilblech
 from opencivil.querschnitt.platte import BREITE_Y_MM
@@ -80,28 +73,15 @@ from opencivil.stahlprofile.tabelle import PROFILREIHEN
 from opencivil.stabwerk.rechnung import Balkensystem3d
 from opencivil.verbund import blechdecke
 from opencivil.verbund.duebel import Verduebelung
-from opencivil.geotechnik import fundament, setzung
 from opencivil.geotechnik.setzung import Steifigkeit
 from opencivil.geotechnik.verhalten import Verhalten
-from opencivil.projekt.grundbruch import GrundbruchEintrag
-from opencivil.projekt.setzung import SchichtEintrag, SetzungEintrag
-from opencivil.durchstanzen import stelle
 from opencivil.erdbeben import ersatzkraft
-from opencivil.fachwerkmodell import verfahren as fachwerkverfahren
-from opencivil.mauerwerk import werk as mauerwerkswand
-from opencivil.boeschung import werk as boeschungswerk
 from opencivil.erdbeben.ersatzkraft import Schwingzeit
 from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone
-from opencivil.projekt.erdbeben import ErdbebenEintrag, GeschossEintrag
-from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
-from opencivil.projekt.mauerwerk import MauerwerkEintrag
-from opencivil.projekt.boeschung import BoeschungEintrag
-from opencivil.pfahl import pfahl
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import (
     Abscheren, Grundlage, Kopf, Pfahlart, Spitze, Tragglied, Umrechnung,
 )
-from opencivil.projekt.pfahl import PfahlEintrag, PfahlschichtEintrag
 from opencivil.web import (
     balkendaten, boeschungsdaten, deckendaten, diagrammdaten, durchstanzdaten, fachwerkdaten,
     mauerwerkdaten, systemkatalog, werkstoffkurven,
@@ -180,50 +160,18 @@ def _neues_projekt() -> Dict[str, Any]:
     return projekt.als_dict()
 
 
-def klassen() -> Dict[str, type]:
+def _vorgaben(cls: type) -> List[dict]:
     """
-    Jede Klasse von Eintraegen unter dem Projekt, unter ihrem Namen ohne
-    «Eintrag», klein: ``grundbruch``, ``schicht``, ``kombination`` -- so
-    heissen ihre Feldangaben und ihre Vorlage im Katalog.
+    Die Gruppen der Vorgaben einer Klasse von Eintraegen (``VORGABEN``) fuer
+    den Katalog: je Stellung der Wahlen, nach denen sie sich richten, mit den
+    Werten, die die Beschreibung fuer diese Wahlen kennt.
     """
-    klassen: Dict[str, type] = {}
-    for cls in eintragsklassen(Projekt):
-        name = katalogname(cls)
-        if name in klassen:
-            raise ValueError(f"Zwei Klassen von Eintraegen hiessen im Katalog «{name}».")
-        klassen[name] = cls
-    return klassen
-
-
-def _vorgaben() -> Dict[str, List[dict]]:
-    """
-    Je Klasse von Eintraegen, unter ihrem Namen im Katalog, die Gruppen der
-    Vorgaben ihres Nachweises (:mod:`opencivil.core.vorgaben`) -- fuer jede
-    Stellung der Wahlen, nach denen sie sich richten, mit den Werten, die die
-    Beschreibung fuer diese Wahlen kennt.
-    """
-    return {katalogname(cls): [g.als_dict({n: wahl_von(cls, n) for n in g.aus_der_beschreibung})
-                               for g in gruppen]
-            for cls, gruppen in ((DurchstanzEintrag, stelle.VORGABEN),
-                                 (GrundbruchEintrag, fundament.VORGABEN),
-                                 (SetzungEintrag, setzung.VORGABEN),
-                                 (SchichtEintrag, setzung.JE_SCHICHT),
-                                 (PfahlEintrag, pfahl.VORGABEN),
-                                 (PfahlschichtEintrag, pfahl.JE_SCHICHT),
-                                 (ErdbebenEintrag, ersatzkraft.VORGABEN),
-                                 (GeschossEintrag, ersatzkraft.JE_GESCHOSS),
-                                 (FachwerkmodellEintrag, fachwerkverfahren.VORGABEN),
-                                 (MauerwerkEintrag, mauerwerkswand.VORGABEN),
-                                 (BoeschungEintrag, boeschungswerk.VORGABEN),
-                                 (KnickEintrag, KNICKSPALTEN),
-                                 (QAKnickEintrag, QAKNICKSPALTEN),
-                                 (QAStabilitaetEintrag, STABSPALTEN),
-                                 (QALastfallEintrag, LASTFALLSPALTEN),
-                                 (QAGebrauchsfallEintrag, GEBRAUCHSSPALTEN))}
+    return [g.als_dict({n: wahl_von(cls, n) for n in g.aus_der_beschreibung}) for g in cls.VORGABEN]
 
 
 def katalog() -> dict:
     """Alles, was die Oberflaeche zum Aufbau ihrer Auswahlfelder braucht."""
+    klassen = eintragsklassen(Projekt)
     return {
         "betonsorten": [
             {"sorte": sorte, "f_ck": s.f_ck, "f_ctm": s.f_ctm}
@@ -276,18 +224,18 @@ def katalog() -> dict:
                          for r in PROFILREIHEN],
         # Je Klasse von Eintraegen, was der Kern ueber ihre Felder weiss --
         # Einheit, Grenzen, ob ganz -- und wie ein frischer Eintrag aussieht,
-        # beides unter demselben Namen (:func:`klassen`). Die Oberflaeche
+        # beides unter demselben Namen (:func:`eintragsklassen`). Die Oberflaeche
         # setzt an einer Vorlage nur Kennung, Name und Materialien. Bis
         # 2026-11-10 standen die Vorlagen von Hand da, unter eigenen Namen:
         # die Einwirkung einer Platte hiess dort «einwirkung», ihre Felder
         # «kombination».
-        "felder": {name: feldangaben(cls) for name, cls in klassen().items()},
-        "vorlagen": {name: _vorlage(cls) for name, cls in klassen().items()},
+        "felder": {name: feldangaben(cls) for name, cls in klassen.items()},
+        "vorlagen": {name: _vorlage(cls) for name, cls in klassen.items()},
         # Was ein Nachweis aus seinem Eintrag liest, in den Gruppen seiner
         # Herleitung: die Karten seiner Maske, mit Zeichen, Beschriftung und
         # Hinweis (:func:`_vorgaben`). Bis 2026-11-20 schrieben die Masken
         # das ab.
-        "vorgaben": _vorgaben(),
+        "vorgaben": {name: _vorgaben(cls) for name, cls in klassen.items() if cls.VORGABEN},
         # Was ein neuer Eintrag einer Liste des Projekts mitbringt -- je
         # Bauteilart und das Skript der App «Python». Eine neue Art hat ihre
         # Vorlage damit von selbst. Dazu ein neues Projekt der Mappe

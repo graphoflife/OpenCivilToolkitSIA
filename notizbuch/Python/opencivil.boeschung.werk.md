@@ -1,5 +1,5 @@
 ---
-erzeugt: 10ef4b74dcf1
+erzeugt: a66da6025b40
 art: modul
 tags: [modul]
 ---
@@ -495,5 +495,5 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.projekt.aufbau.boeschung]]
 - [[opencivil.projekt.aufbau.kern]]
-- [[opencivil.web.api]]
+- [[opencivil.projekt.boeschung]]
 - [[opencivil.web.boeschungsdaten]]

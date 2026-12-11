@@ -1,5 +1,5 @@
 ---
-erzeugt: 1bf9cc448669
+erzeugt: 2a96635bc535
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,7 @@ class GeschossEintrag(Beschreibung)
 Ein Geschoss ueber der Einspannung, von unten gezaehlt: Hoehe, Lasten und sein Kern.
 
 - `IM_ORT = 'Geschoss'`
+- `VORGABEN = JE_GESCHOSS`
 - `name: str`
 - `h: float = bereich(3.0, heisst='Höhe h', einheit=M, ueber=0.0)` – Hoehe des Geschosses in m, von Decke zu Decke – das unterste ab der Einspannung.
 - `G_k: float = bereich(0.0, heisst='Ständige Last G_k', einheit=KN, ab=0.0)` – Die staendige Last, die mit der Decke des Geschosses schwingt, in kN.
@@ -85,6 +86,7 @@ Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2).
 
 - `BEZEICHNUNG = 'Erdbeben'`
 - `STAMM = 'Gebäude'`
+- `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
 - `q_x: float = bereich(1.5, heisst='Verhaltensbeiwert q_x', ab=1.0)`
@@ -142,4 +144,3 @@ Kennung einer Querschnittsanalyse.
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.mauerwerk]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]

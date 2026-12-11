@@ -39,6 +39,7 @@ from opencivil.mauerwerk.modell import (
     Anforderung, Deckenauflager, Feuerwiderstand, Halterung, Kombinationsart, Mauerung,
     Querlastart, Raumabschluss, Seitenrand, Stossfugen, Sturzart, Verhaltensbeiwert, Verputz,
 )
+from opencivil.mauerwerk.werk import VORGABEN
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.erdbeben import Standortwerte
 from opencivil.projekt.faelle import (
@@ -159,6 +160,7 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     KOMBINATION = WandkombinationEintrag
     KNOTEN = WandknotenEintrag
     VORSILBEN = VORSILBEN
+    VORGABEN = VORGABEN
 
     kennung: str
     name: str

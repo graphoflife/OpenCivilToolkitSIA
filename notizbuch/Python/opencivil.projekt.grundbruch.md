@@ -1,5 +1,5 @@
 ---
-erzeugt: fb9b468f493c
+erzeugt: 2969758146f0
 art: modul
 tags: [modul]
 ---
@@ -63,6 +63,7 @@ wie Pfahl und Boeschung.
 
 - `BEZEICHNUNG = 'Grundbruch'`
 - `STAMM = 'Fundament'`
+- `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
 - `gamma_phi: float = bereich(1.2, heisst='Partialfaktor γ_φ', ueber=0.0)` – Partialfaktor des Reibungswinkels – SIA 267:2013, 5.3.2.2.
@@ -130,6 +131,7 @@ Kombinationen soll sich oeffnen und korrigieren lassen.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
@@ -145,4 +147,3 @@ Kombinationen soll sich oeffnen und korrigieren lassen.
 - [[opencivil.projekt.aufbau.grundbruch]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]

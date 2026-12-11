@@ -28,7 +28,7 @@ from dataclasses import dataclass, field
 from typing import List
 
 from opencivil.core.einheiten import KN_PRO_M2, M, MM, MN_PRO_M2
-from opencivil.geotechnik.setzung import Steifigkeit
+from opencivil.geotechnik.setzung import JE_SCHICHT, VORGABEN, Steifigkeit
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.felder import bereich
 
@@ -38,6 +38,7 @@ class SchichtEintrag(Beschreibung):
     """Eine Schicht des Baugrunds, von der Sohle an nach unten: Dicke und M_E-Werte."""
 
     IM_ORT = "Schicht"
+    VORGABEN = JE_SCHICHT
 
     name: str
     d: float = bereich(2.0, heisst="Dicke d", einheit=M, ueber=0.0)
@@ -56,6 +57,7 @@ class SetzungEintrag(BauteilEintrag):
 
     BEZEICHNUNG = "Setzung"
     STAMM = "Fundament"
+    VORGABEN = VORGABEN
 
     kennung: str
     name: str

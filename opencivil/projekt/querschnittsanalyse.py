@@ -125,8 +125,9 @@ class QAKnickEintrag(KnickEintrag):
     richtung: Zugseite = Zugseite.UNTEN
 
 
-#: Die Spalten eines Knickfalls hier: das Moment zieht die gewaehlte Zugseite.
-QAKNICKSPALTEN = knickspalten(richtung="", druck="negativ", moment="es zieht die gewählte Seite")
+# Die Spalten eines Knickfalls hier: das Moment zieht die gewaehlte Zugseite.
+QAKnickEintrag.VORGABEN = knickspalten(richtung="", druck="negativ",
+                                       moment="es zieht die gewählte Seite")
 
 
 @dataclass

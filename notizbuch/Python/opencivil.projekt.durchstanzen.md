@@ -1,5 +1,5 @@
 ---
-erzeugt: 70080a91de27
+erzeugt: 4f72e9f7cd55
 art: modul
 tags: [modul]
 ---
@@ -87,6 +87,7 @@ Eine Durchstanzstelle – siehe Dateikopf.
 
 - `BEZEICHNUNG = 'Durchstanzen'`
 - `STAMM = 'Stütze'`
+- `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
 - `plattenart: Plattenart = Plattenart.DECKE` – Decke: Zugbewehrung oben; Bodenplatte: unten, gegen die Bodenpressung.
@@ -210,5 +211,4 @@ Eine Länge in mm auf eine Stelle, negativ mit «−».
 - [[opencivil.projekt.aufbau.durchstanzen]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]
 - [[opencivil.web.durchstanzdaten]]

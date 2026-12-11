@@ -1,5 +1,5 @@
 ---
-erzeugt: e2caa20f36c0
+erzeugt: f6af411bcdad
 art: modul
 tags: [modul]
 ---
@@ -14,8 +14,8 @@ nach aussen: je Feld Einheit, Grenzen und ihre Saetze fuer die Masken
 ([[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]); was jedes Feld haelt, fuer wer ohne Maske schreibt
 ([[opencivil.projekt.feldkatalog#feldtypen|feldtypen]]); was in einer Datei stehen darf, Pfad fuer Pfad, fuer
 die Datenfassungen ([[opencivil.projekt.feldkatalog#dateiform|dateiform]]); welche Klassen unter einer
-vorkommen ([[opencivil.projekt.feldkatalog#eintragsklassen|eintragsklassen]]) und wie sie im Katalog heissen
-([[opencivil.projekt.feldkatalog#katalogname|katalogname]]). Bis 2026-12-11 stand das in
+vorkommen, unter ihrem Namen im Katalog ([[opencivil.projekt.feldkatalog#eintragsklassen|eintragsklassen]],
+[[opencivil.projekt.feldkatalog#katalogname|katalogname]]). Bis 2026-12-11 stand das in
 [[opencivil.projekt.lesen|lesen]], und Katalog und Leser aenderten sich in
 derselben Datei.
 
@@ -125,13 +125,16 @@ stehen ihre Feldangaben und ihre Vorlage.
 ### eintragsklassen
 
 ```python
-def eintragsklassen(cls: type) -> List[type]
+def eintragsklassen(cls: type) -> Dict[str, type]
 ```
 
-Jede Klasse von Eintraegen, die unter `cls` vorkommt, `cls` zuerst –
-gefunden auf dem Weg, auf dem [[opencivil.projekt.lesen#lesen|lesen]] eine Datei ablaeuft: durch
-Felder, Listen, Zuordnungen und Optionale. Fuer den Katalog der
-Feldangaben ([[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]).
+Jede Klasse von Eintraegen, die unter `cls` vorkommt, `cls` zuerst,
+unter ihrem Namen im Katalog ([[opencivil.projekt.feldkatalog#katalogname|katalogname]]): `grundbruch`,
+`schicht`, `kombination` – so heissen dort ihre Feldangaben, ihre
+Vorlage und ihre Vorgaben. Gefunden auf dem Weg, auf dem
+[[opencivil.projekt.lesen#lesen|lesen]] eine Datei ablaeuft: durch
+Felder, Listen, Zuordnungen und Optionale. Bis 2026-12-11 gab es dazu in
+`web/api.py` ein `klassen()`, das dieselbe Liste nach Namen ordnete.
 
 
 ## Konstanten

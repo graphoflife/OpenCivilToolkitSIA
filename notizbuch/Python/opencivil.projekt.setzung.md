@@ -1,5 +1,5 @@
 ---
-erzeugt: 03bb4eb5b3c6
+erzeugt: 3ffbdd942871
 art: modul
 tags: [modul]
 ---
@@ -40,6 +40,7 @@ class SchichtEintrag(Beschreibung)
 Eine Schicht des Baugrunds, von der Sohle an nach unten: Dicke und M_E-Werte.
 
 - `IM_ORT = 'Schicht'`
+- `VORGABEN = JE_SCHICHT`
 - `name: str`
 - `d: float = bereich(2.0, heisst='Dicke d', einheit=M, ueber=0.0)` – Dicke der Schicht in m.
 - `M_E: float = bereich(20.0, heisst='M_E', einheit=MN_PRO_M2, ueber=0.0)` – M_E-Wert der Erstbelastung in MN/m².
@@ -56,6 +57,7 @@ Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 
 - `BEZEICHNUNG = 'Setzung'`
 - `STAMM = 'Fundament'`
+- `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
 - `B: float = bereich(1.0, heisst='Breite B', einheit=M, ueber=0.0)` – Breite des Fundaments in m.
@@ -100,4 +102,3 @@ Eine Schicht unten anfügen – Dicke in m, M_E-Werte in MN/m².
 - [[opencivil.projekt.aufbau.setzung]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]

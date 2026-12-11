@@ -1,5 +1,5 @@
 ---
-erzeugt: ddbe7414403b
+erzeugt: 87316585212e
 art: modul
 tags: [modul]
 ---
@@ -79,5 +79,4 @@ Die Zahlen des Verfahrens: zuerst, was nur es hat, dann, was beide teilen.
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.fachwerkmodell]]
-- [[opencivil.web.api]]
 - [[opencivil.web.fachwerkdaten]]

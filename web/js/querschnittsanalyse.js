@@ -187,8 +187,8 @@ const HILFE = {
 
 /**
  * Die Spalten der Fälle einer Analyse, wie der Kern sie nennt
- * (`LASTFALLSPALTEN` und `GEBRAUCHSSPALTEN` in
- * opencivil/projekt/qa_lastfaelle.py; bis 2026-12-03 standen sie hier):
+ * (`VORGABEN` der Fälle in opencivil/projekt/qa_lastfaelle.py; bis
+ * 2026-12-03 standen sie hier):
  * einachsig ohne M_z und V_y. Was eine Blechverbunddecke (`decke`) nicht
  * trägt (5.4.1.1), steht nur, solange einer der `faelle` dort noch eine
  * Zahl hat (`nur_mit_zahl`) -- der Kern meldet sie gelb, und hier lässt sie
@@ -660,7 +660,7 @@ const ORT = {
     sproede: 'Unter Biegung mit den Rechenwerten der Tragsicherheit, unter Zug mit f_yd.',
   },
   // Das Knicken je Fall zu seiner Zugseite -- sie steht neben dem Namen.
-  // Die Spalten nennt der Kern (`QAKNICKSPALTEN`).
+  // Die Spalten nennt der Kern (`QAKnickEintrag.VORGABEN`).
   knick: {
     vorlage: 'qaknick',
     richtung: (k, setzen) => zugseitenWahl(

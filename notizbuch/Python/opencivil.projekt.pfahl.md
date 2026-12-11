@@ -1,5 +1,5 @@
 ---
-erzeugt: 993cf0294078
+erzeugt: e3cee437f5de
 art: modul
 tags: [modul]
 ---
@@ -57,6 +57,7 @@ von [[opencivil.projekt.boden#Festigkeitswerte|Festigkeitswerte]], wie Grundbruc
 und Boeschung.
 
 - `IM_ORT = 'Schicht'`
+- `VORGABEN = JE_SCHICHT`
 - `name: str`
 - `d: float = bereich(20.0, heisst='Dicke d', einheit=M, ueber=0.0)`
 - `gamma: float = bereich(20.0, heisst='Raumlast γ', einheit=KN_PRO_M3, ueber=0.0)`
@@ -96,6 +97,7 @@ Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen – siehe Dateikopf.
 
 - `BEZEICHNUNG = 'Pfahl'`
 - `STAMM = 'Pfahl'`
+- `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
 - `art: Pfahlart = Pfahlart.BOHRPFAHL`
@@ -264,4 +266,3 @@ Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper li
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]

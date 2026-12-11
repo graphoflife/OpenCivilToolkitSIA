@@ -1,5 +1,5 @@
 ---
-erzeugt: 40052c65cb8d
+erzeugt: b340065dd261
 art: modul
 tags: [modul]
 ---
@@ -160,6 +160,7 @@ Bauteile rechnen weiter.
 - `KOMBINATION = WandkombinationEintrag`
 - `KNOTEN = WandknotenEintrag`
 - `VORSILBEN = VORSILBEN`
+- `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
 - `material: str = materialfeld('mauerwerk')`
@@ -285,6 +286,7 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.mauerwerk.modell]]
+- [[opencivil.mauerwerk.werk]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.faelle]]
@@ -300,5 +302,4 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.beispiele_mauerwerk]]
 - [[opencivil.projekt.projekt]]
-- [[opencivil.web.api]]
 - [[opencivil.web.mauerwerkdaten]]

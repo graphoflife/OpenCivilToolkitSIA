@@ -44,8 +44,8 @@ from opencivil.core.einheiten import KN, KN_PRO_M3, KNM, KPA, M, MM, MN_PRO_M2
 from opencivil.geotechnik.verhalten import fehlende_festigkeit
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import (
-    ETA_I_HOECHSTENS, Abscheren, Grundlage, Kopf, Pfahlart, Spitze, Tragglied, Umrechnung,
-    quer_belastet,
+    ETA_I_HOECHSTENS, JE_SCHICHT, VORGABEN, Abscheren, Grundlage, Kopf, Pfahlart, Spitze,
+    Tragglied, Umrechnung, quer_belastet,
 )
 from opencivil.projekt.boden import Festigkeitswerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
@@ -66,6 +66,7 @@ class PfahlschichtEintrag(Festigkeitswerte):
     """
 
     IM_ORT = "Schicht"
+    VORGABEN = JE_SCHICHT
 
     name: str
     d: float = bereich(20.0, heisst="Dicke d", einheit=M, ueber=0.0)
@@ -112,6 +113,7 @@ class PfahlEintrag(BauteilEintrag):
 
     BEZEICHNUNG = "Pfahl"
     STAMM = "Pfahl"
+    VORGABEN = VORGABEN
 
     kennung: str
     name: str
