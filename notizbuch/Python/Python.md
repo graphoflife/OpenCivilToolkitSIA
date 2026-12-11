@@ -1,5 +1,5 @@
 ---
-erzeugt: 5debf2803eb8
+erzeugt: 690e7376e1a2
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -240,6 +240,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
     - [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
     - [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
+    - [[opencivil.programm.einstellungen]] – die Einstellungen des Programms: je Tat ein Weg.
     - [[opencivil.programm.fenster]] – das Fenster des Programms.
     - [[opencivil.programm.freigaben]] – welche Freigaben es auf GitHub gibt, und eine laden.
     - [[opencivil.programm.menue]] – der Eintrag des Programms im Menue, je System.

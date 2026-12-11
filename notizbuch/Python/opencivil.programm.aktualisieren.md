@@ -1,5 +1,5 @@
 ---
-erzeugt: f297f181765b
+erzeugt: 1464718df1c7
 art: modul
 tags: [modul]
 ---
@@ -20,7 +20,7 @@ kommt Neues mit «git pull».
 
 ## WIE OFT
 
-Der Schalter «Updates» hat drei Stellungen ([[opencivil.programm.aktualisieren#Konstanten|MODI]]): «automatisch»
+Der Schalter «Updates» hat drei Stellungen ([[opencivil.programm.aktualisieren#Modus|Modus]]): «automatisch»
 holt eine neue Fassung von selbst, «melden» sagt sie einmal an, «aus»
 fragt GitHub nie. Gefragt wird, wenn die Seite startet, hoechstens einmal
 am Tag – nicht beim allerersten Start, an dem sie erst fragt, wie es sein
@@ -62,6 +62,32 @@ neuer sind, ob die neueste passt, welche sich holen laesst –, sagt die
 [[opencivil.programm.aktualisieren#Lage|Lage]], fuer die Seite und fuer das Holen im Hintergrund.
 
 ## Inhalt
+
+### Modus
+
+```python
+class Modus(Wahl)
+```
+
+Die Stellungen des Schalters «Updates» – mit dem, was jede bewirkt.
+
+- `AUTOMATISCH = 'automatisch'`
+- `MELDEN = 'melden'`
+- `AUS = 'aus'`
+
+#### Modus.beschriftung
+
+```python
+@property
+def beschriftung(self) -> str
+```
+
+#### Modus.erklaerung
+
+```python
+@property
+def erklaerung(self) -> str
+```
 
 ### AktualisierungsFehler
 
@@ -159,7 +185,13 @@ Die Updates des Pakets in `paket`: die Stellung des Schalters steht in
 `einstellungen`, was GitHub gesagt hat, in `zustand`. Die Orte nach
 XDG gibt [[opencivil.programm.aktualisieren#Aktualisierung.fuer|fuer]]; ein Test nimmt leere Ordner, eine nachgebaute
 [[opencivil.programm.freigaben#Quelle|Quelle]] und eine Uhr, die er
-stellt. `laeuft` ist die Fassung dieses Prozesses.
+stellt. `laeuft` ist die Fassung dieses Prozesses. Was die Seite tun
+kann, nennt [[opencivil.programm.aktualisieren#Aktualisierung.taten|taten]], je Tat ein Weg
+([[opencivil.programm.einstellungen|einstellungen]]).
+
+- `WEG = 'aktualisierung'`
+- `OHNE_PAKET = 'Das Programm läuft aus dem Quellcode und holt keine Fassungen: im Or…` – Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
+- `FEHLER = (AktualisierungsFehler, DateiFehler, FreigabeFehler)` – Was eine Tat wirft, wenn sie nicht geht – ihr Satz geht zur Seite.
 
 #### Aktualisierung.fuer
 
@@ -175,26 +207,15 @@ def fuer(cls, paket: Path) -> 'Aktualisierung'
 def programm(self) -> Path
 ```
 
-#### Aktualisierung.zeigen
+#### Aktualisierung.taten
 
 ```python
-def zeigen(self, _rumpf: Any=None) -> Antwort
+def taten(self) -> Tuple[Callable[..., Optional[str]], ...]
 ```
 
-Welche Fassung laeuft und startet, was GitHub gesagt hat, was neu ist ([[opencivil.programm.aktualisieren#Aktualisierung.stand|stand]]).
-
-#### Aktualisierung.aendern
-
-```python
-def aendern(self, rumpf: Any) -> Antwort
-```
-
-Eines von: `{"modus": "automatisch"}` stellt den Schalter;
-`{"pruefen": true}` fragt GitHub jetzt, `{"beim_start": true}`
-nur, wenn es faellig ist; `{"holen": "1.2"}` holt eine Fassung,
-`{"waehlen": "1.1"}` waehlt eine fuer den naechsten Start;
-`{"angesagt": "1.2"}` haelt fest, dass die Seite sie angesagt hat.
-Die Antwort ist der neue Stand, dazu in `meldung`, was geschehen ist.
+Den Schalter stellen, GitHub jetzt fragen oder beim Start, wenn es
+faellig ist, eine Fassung holen oder fuer den naechsten Start waehlen,
+und festhalten, dass die Seite eine angesagt hat.
 
 #### Aktualisierung.stand
 
@@ -202,10 +223,12 @@ Die Antwort ist der neue Stand, dazu in `meldung`, was geschehen ist.
 def stand(self) -> Dict[str, Any]
 ```
 
-Fuer die Seite: der Schalter (`modus`), welche Fassung laeuft und
-welche beim naechsten Start (`laeuft`, `startet`), welche im
-Paket liegen, mit ihrem Namen (`fassungen`), was die neueren bringen, von der
-neuesten an (`neu`), welche sich holen laesst (`holen`) und
+Fuer die Seite: der Schalter (`modus`) mit seinen Stellungen
+(`modi`) und was an GitHub geht (`datenschutz`), welche Fassung
+laeuft und welche beim naechsten Start (`laeuft`, `startet`),
+welche im Paket liegen, mit ihrem Namen (`fassungen`), was die
+neueren bringen, von der neuesten an (`neu`), welche sich holen
+laesst (`holen`) und
 welche eben kommt (`laedt`), in Saetzen, wie es steht (`saetze`),
 ob es das ganze Paket neu braucht (`paket_neu`) und welche Fassung
 die Seite beim Start einmal ansagt (`ansagen`).
@@ -218,13 +241,13 @@ def lage(self) -> Lage
 
 Was das Programm jetzt ueber neue Fassungen weiss ([[opencivil.programm.aktualisieren#Lage|Lage]]).
 
-#### Aktualisierung.modus
+#### Aktualisierung.stellung
 
 ```python
-def modus(self) -> str
+def stellung(self) -> Modus
 ```
 
-Die Stellung des Schalters «Updates».
+Die Stellung des Schalters «Updates» – was nicht taugt, gilt als [[opencivil.programm.aktualisieren#Konstanten|VORGABE]].
 
 #### Aktualisierung.pruefen
 
@@ -234,10 +257,10 @@ def pruefen(self) -> None
 
 Fragt GitHub nach den Freigaben und merkt sich die Antwort – oder, dass keine kam.
 
-#### Aktualisierung._beim_start
+#### Aktualisierung.beim_start
 
 ```python
-def _beim_start(self, _wert: bool) -> str
+def beim_start(self) -> None
 ```
 
 Wenn die Seite startet: fragen, wenn es faellig ist, und bei «automatisch» holen.
@@ -249,6 +272,22 @@ def _faellig(self) -> bool
 ```
 
 Ob heute noch nicht gefragt ist – nach der Uhr dieses Rechners.
+
+#### Aktualisierung.modus
+
+```python
+def modus(self, modus: Modus) -> None
+```
+
+Stellt den Schalter; bei «automatisch» holt es die neueste Fassung gleich.
+
+#### Aktualisierung.angesagt
+
+```python
+def angesagt(self, nummer: str) -> None
+```
+
+Haelt fest, dass die Seite Fassung `nummer` angesagt hat: nur einmal je Fassung.
 
 #### Aktualisierung.holen
 
@@ -367,8 +406,7 @@ def _wann(zeit: datetime, jetzt: datetime) -> str
 
 ## Konstanten
 
-- `MODI = ('automatisch', 'melden', 'aus')` – Die Stellungen des Schalters «Updates», und welche gilt, bis jemand waehlt.
-- `VORGABE = 'melden'`
+- `VORGABE = Modus.MELDEN` – Welche Stellung gilt, bis jemand waehlt.
 - `ZUSTAND = 'aktualisierung.json'` – Was sich das Programm ueber die Freigaben merkt, im Zustandsordner.
 - `HOLT = '.holt'` – Wer gerade eine Fassung holt, haelt diese Datei unter `programm/` gesperrt.
 - `ZIP_BYTES = 200000000` – So gross duerfen Zip und Pruefsummen hoechstens sein, so gross das Programm ausgepackt.
@@ -378,6 +416,7 @@ def _wann(zeit: datetime, jetzt: datetime) -> str
 
 ## Braucht
 
+- [[opencivil.core.wahl]]
 - [[opencivil.fassung]]
 - [[opencivil.programm.freigaben]]
 - [[opencivil.programm.merken]]
@@ -385,8 +424,6 @@ def _wann(zeit: datetime, jetzt: datetime) -> str
 - [[opencivil.programm.pfade]]
 - [[opencivil.programm.sperre]]
 - [[opencivil.projekt.datei]]
-- [[opencivil.web.dienst]]
-- [[opencivil.web.umschlag]]
 
 ## Gebraucht von
 

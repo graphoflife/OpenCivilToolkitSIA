@@ -21,7 +21,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from opencivil.programm import NAME, menue, system, windows
+from opencivil.programm import NAME, einstellungen, menue, system, windows
 from opencivil.programm.einrichtung import (
     ZUGANG, Einrichtung, claude_code_zeile, claude_datei, zugang_fuer,
 )
@@ -31,6 +31,20 @@ from opencivil.programm.paketordner import (
 )
 
 WURZEL = Path(__file__).resolve().parents[1]
+
+
+def tat(einrichtung, name, **rumpf):
+    """
+    Die Tat ``name`` über ihren Weg, wie die Seite sie tut
+    (opencivil/programm/einstellungen.py).
+    """
+    wege = einstellungen.wege(Einrichtung, einrichtung)
+    return wege[("POST", f"/programm/einrichtung/{name}")](rumpf)
+
+
+def eintrag(stand, name):
+    """Der Eintrag des Stands, den die Tat ``name`` umschaltet."""
+    return next(e for e in stand["eintraege"] if e["tat"] == name)
 
 #: Der Ort des Pakets: Leerzeichen, Anführungszeichen, «$», «`», «%» und ein
 #: Rückstrich -- unter Windows, wo kein Name «"» oder «\» haben kann, dafür
@@ -113,8 +127,8 @@ class EinrichtungTest(unittest.TestCase):
                            claude=self.claude,
                            einstellungen=self.ordner / "config" / "OpenCivil" / "einstellungen.json")
 
-    def aendern(self, rumpf, status=200):
-        antwort = self.einrichtung.aendern(rumpf)
+    def tun(self, name, status=200, **rumpf):
+        antwort = tat(self.einrichtung, name, **rumpf)
         self.assertEqual(antwort.status, status, antwort.daten)
         return antwort.daten
 
@@ -123,25 +137,26 @@ class TestMenue(EinrichtungTest):
 
     def test_eintragen_und_austragen(self):
         datei = self.einrichtung.menue.datei
-        self.assertEqual(self.einrichtung.stand()["menue"],
-                         {"an": False, "geht": True, "falsch": False,
+        self.assertEqual(eintrag(self.einrichtung.stand(), "ins_menue"),
+                         {"tat": "ins_menue", "an": False, "geht": True, "falsch": False,
                           "satz": "Nicht im Menü der Programme.",
                           "titel": "Im Menü der Programme",
                           "wahl": "Das Programm im Menü der Programme eintragen"})
-        daten = self.aendern({"menue": True})
+        daten = self.tun("ins_menue", an=True)
         self.assertEqual(daten["meldung"], f"Eingetragen in {datei}.")
-        self.assertEqual(daten["menue"]["satz"], f"«{NAME}» steht im Menü der Programme.")
-        self.assertTrue(daten["menue"]["an"])
+        self.assertEqual(eintrag(daten, "ins_menue")["satz"],
+                         f"«{NAME}» steht im Menü der Programme.")
+        self.assertTrue(eintrag(daten, "ins_menue")["an"])
         self.assertTrue(datei.is_file())
 
-        daten = self.aendern({"menue": False})
+        daten = self.tun("ins_menue", an=False)
         self.assertEqual(daten["meldung"], f"Ausgetragen: {datei} ist gelöscht.")
-        self.assertFalse(daten["menue"]["an"])
+        self.assertFalse(eintrag(daten, "ins_menue")["an"])
         self.assertFalse(datei.exists())
 
     def test_der_eintrag_startet_das_paket_wie_es_liegt(self):
         """Wie ein Menü die Zeilen liest: erst die Escapes, dann «%%», dann die Anführungszeichen."""
-        self.aendern({"menue": True})
+        self.tun("ins_menue", an=True)
         text = self.einrichtung.menue.datei.read_text(encoding="utf-8")
         self.assertTrue(text.startswith("[Desktop Entry]\nType=Application\n"))
         self.assertEqual(zeile(text, "Name"), NAME)
@@ -152,18 +167,18 @@ class TestMenue(EinrichtungTest):
 
     def test_den_eintrag_eines_anderen_pakets_traegt_es_nicht_aus(self):
         anderes = paket_anlegen(self.ordner / "anderes" / "OpenCivil")
-        self.neu(anderes).aendern({"menue": True})
+        tat(self.neu(anderes), "ins_menue", an=True)
         vorher = self.einrichtung.menue.datei.read_bytes()
-        stand = self.einrichtung.stand()["menue"]
+        stand = eintrag(self.einrichtung.stand(), "ins_menue")
         self.assertFalse(stand["an"])
         self.assertEqual(stand["satz"], f"Im Menü der Programme steht das Programm aus {anderes}; «ja» "
                                         f"lässt den Eintrag hierher zeigen.")
-        self.assertEqual(self.aendern({"menue": False})["meldung"],
+        self.assertEqual(self.tun("ins_menue", an=False)["meldung"],
                          "Im Menü der Programme steht dieses Programm nicht – der Eintrag bleibt, "
                          "wie er ist.")
         self.assertEqual(self.einrichtung.menue.datei.read_bytes(), vorher)
         # «ja» lässt ihn hierher zeigen.
-        self.assertTrue(self.aendern({"menue": True})["menue"]["an"])
+        self.assertTrue(eintrag(self.tun("ins_menue", an=True), "ins_menue")["an"])
 
 
 class TestClaude(EinrichtungTest):
@@ -181,22 +196,22 @@ class TestClaude(EinrichtungTest):
 
     def test_ohne_claude_desktop(self):
         self.claude.parent.rmdir()
-        self.assertEqual(self.einrichtung.stand()["claude"],
-                         {"an": False, "geht": False, "falsch": False,
+        self.assertEqual(eintrag(self.einrichtung.stand(), "in_claude"),
+                         {"tat": "in_claude", "an": False, "geht": False, "falsch": False,
                           "satz": "Claude Desktop ist auf diesem Rechner nicht eingerichtet.",
                           "titel": "Mit Claude Desktop",
                           "wahl": "Claude Desktop mit dem Programm rechnen lassen, über MCP"})
-        daten = self.aendern({"claude": True}, 409)
+        daten = self.tun("in_claude", 409, an=True)
         self.assertEqual(daten["fehler"], "Claude Desktop ist auf diesem Rechner nicht eingerichtet.")
         self.assertFalse(self.claude.parent.exists())
 
     def test_in_neue_einstellungen(self):
-        self.assertEqual(self.einrichtung.stand()["claude"]["satz"],
+        self.assertEqual(eintrag(self.einrichtung.stand(), "in_claude")["satz"],
                          "Claude Desktop kennt das Programm nicht.")
-        daten = self.aendern({"claude": True})
+        daten = self.tun("in_claude", an=True)
         self.assertEqual(daten["meldung"],
                          "Eingetragen. Claude Desktop ganz beenden und neu starten, damit es gilt.")
-        self.assertTrue(daten["claude"]["an"])
+        self.assertTrue(eintrag(daten, "in_claude")["an"])
         self.assertEqual(self.gelesen(),
                          {"mcpServers": {ZUGANG: {"command": str(self.paket / MCP_STARTER)}}})
         self.assertEqual(self.sicherungen(), [])
@@ -206,7 +221,7 @@ class TestClaude(EinrichtungTest):
                   "mcpServers": {"dateien": {"command": "npx", "args": ["-y", "server"],
                                              "env": {"SCHLUESSEL": "geheim"}}}}
         vorher = self.schreiben(andere)
-        daten = self.aendern({"claude": True})
+        daten = self.tun("in_claude", an=True)
         self.assertEqual(daten["meldung"],
                          "Eingetragen. Die Einstellungen von vorher liegen in «claude_desktop_config "
                          "(vor OpenCivil).json». Claude Desktop ganz beenden und neu starten, damit "
@@ -223,28 +238,28 @@ class TestClaude(EinrichtungTest):
             self.assertEqual(stat.S_IMODE(datei.stat().st_mode), 0o600)
 
         # Austragen nimmt nur den eigenen Zugang; die Sicherung davor kommt daneben.
-        daten = self.aendern({"claude": False})
+        daten = self.tun("in_claude", an=False)
         self.assertTrue(daten["meldung"].startswith("Ausgetragen. Die Einstellungen von vorher "
                                                     "liegen in «claude_desktop_config (vor "
                                                     "OpenCivil) 2.json»."))
         self.assertEqual(self.gelesen(), andere)
         # Hin und her: gleiche Sicherungen kommen nicht doppelt.
-        self.aendern({"claude": True})
-        self.aendern({"claude": False})
+        self.tun("in_claude", an=True)
+        self.tun("in_claude", an=False)
         anzahl = len(self.sicherungen())
-        self.aendern({"claude": True})
-        self.aendern({"claude": False})
+        self.tun("in_claude", an=True)
+        self.tun("in_claude", an=False)
         self.assertEqual(len(self.sicherungen()), anzahl)
 
     def test_einen_fremden_zugang_traegt_es_nicht_aus(self):
         """Etwa der aus dem Repo, mit python3 -m opencivil.mcp."""
         fremd = {"mcpServers": {ZUGANG: {"command": "python3", "args": ["-m", "opencivil.mcp"]}}}
         vorher = self.schreiben(fremd)
-        stand = self.einrichtung.stand()["claude"]
+        stand = eintrag(self.einrichtung.stand(), "in_claude")
         self.assertFalse(stand["an"])
         self.assertEqual(stand["satz"], f"In Claude Desktop heisst schon ein Zugang «{ZUGANG}»: "
                                         f"python3 -m opencivil.mcp. «ja» lässt ihn hierher zeigen.")
-        self.assertEqual(self.aendern({"claude": False})["meldung"],
+        self.assertEqual(self.tun("in_claude", an=False)["meldung"],
                          "Claude Desktop kennt dieses Programm nicht – die Einstellungen bleiben, "
                          "wie sie sind.")
         self.assertEqual(self.claude.read_bytes(), vorher)
@@ -255,12 +270,12 @@ class TestClaude(EinrichtungTest):
             with self.subTest(inhalt=inhalt):
                 self.claude.write_bytes(inhalt.encode("utf-8", "surrogateescape"))
                 vorher = self.claude.read_bytes()
-                stand = self.einrichtung.stand()["claude"]
+                stand = eintrag(self.einrichtung.stand(), "in_claude")
                 satz = (f"In {self.claude} steht nicht, was Claude Desktop dort erwartet – das "
                         f"Programm ändert die Datei nicht.")
                 self.assertEqual({k: stand[k] for k in ("an", "geht", "falsch", "satz")},
                                  {"an": False, "geht": False, "falsch": True, "satz": satz})
-                self.assertEqual(self.aendern({"claude": True}, 409)["fehler"], satz)
+                self.assertEqual(self.tun("in_claude", 409, an=True)["fehler"], satz)
                 self.assertEqual(self.claude.read_bytes(), vorher)
                 self.assertEqual(self.sicherungen(), [])
 
@@ -272,8 +287,8 @@ class TestNachziehen(EinrichtungTest):
         super().setUp()
         self.alt = paket_anlegen(self.ordner / "Downloads" / "OpenCivil")
         alte = self.neu(self.alt)
-        alte.aendern({"menue": True})
-        alte.aendern({"claude": True})
+        tat(alte, "ins_menue", an=True)
+        tat(alte, "in_claude", an=True)
         # Was der Benutzer selbst dazugeschrieben hat.
         daten = json.loads(self.claude.read_text(encoding="utf-8"))
         daten["mcpServers"][ZUGANG]["env"] = {"OPENCIVIL": "ja"}
@@ -293,13 +308,13 @@ class TestNachziehen(EinrichtungTest):
             f"{self.alt}. Claude Desktop ganz beenden und neu starten, damit es gilt.",
         ])
         stand = self.einrichtung.stand()
-        self.assertTrue(stand["menue"]["an"])
-        self.assertTrue(stand["claude"]["an"])
+        self.assertTrue(eintrag(stand, "ins_menue")["an"])
+        self.assertTrue(eintrag(stand, "in_claude")["an"])
         self.assertEqual(stand["nachgezogen"], saetze)
         self.assertEqual(json.loads(self.claude.read_text(encoding="utf-8"))["mcpServers"][ZUGANG],
                          {"command": str(self.paket / MCP_STARTER), "env": {"OPENCIVIL": "ja"}})
         # Hat die Seite es gezeigt, sagt sie es nicht wieder.
-        self.assertEqual(self.aendern({"gezeigt": True})["nachgezogen"], [])
+        self.assertEqual(self.tun("gezeigt", gezeigt=True)["nachgezogen"], [])
 
     def test_ein_paket_das_noch_daliegt_behaelt_seine(self):
         datei = self.einrichtung.menue.datei
@@ -324,19 +339,28 @@ class TestGefragt(EinrichtungTest):
         gemerkt.parent.mkdir(parents=True)
         # Was dort sonst steht, bleibt -- etwa, wie Updates kommen sollen.
         gemerkt.write_text('{"updates": "melden"}', encoding="utf-8")
-        self.assertTrue(self.aendern({"gezeigt": True})["gefragt"])
+        self.assertTrue(self.tun("gezeigt", gezeigt=True)["gefragt"])
         self.assertEqual(json.loads(gemerkt.read_text(encoding="utf-8")),
                          {"updates": "melden", "gefragt": True})
-        self.assertFalse(self.aendern({"gezeigt": False})["gefragt"])
+        self.assertFalse(self.tun("gezeigt", gezeigt=False)["gefragt"])
 
     def test_was_nicht_taugt(self):
-        for rumpf in ([], {}, {"menue": "ja"}, {"menue": 1}, {"anderes": True},
-                      {"menue": True, "claude": True}):
+        """Der Rumpf passt zur Unterschrift der Tat, sonst 400 mit dem, was nicht passt."""
+        for rumpf, satz in (({}, "Der Anfrage «ins_menue» fehlt «an»."),
+                            ({"an": "ja"}, "muss «an» true oder false sein, nicht \"ja\"."),
+                            ({"an": 1}, "muss «an» true oder false sein, nicht 1."),
+                            ({"an": True, "auch": True}, "kennt «auch» nicht")):
             with self.subTest(rumpf=rumpf):
-                self.assertEqual(self.aendern(rumpf, 400)["fehler"],
-                                 "Erwartet ist eines von «menue», «claude» und «gezeigt», mit true "
-                                 "oder false.")
+                self.assertIn(satz, self.tun("ins_menue", 400, **rumpf)["fehler"])
+        wege = einstellungen.wege(Einrichtung, self.einrichtung)
+        self.assertEqual(wege[("POST", "/programm/einrichtung/ins_menue")]([]).status, 400)
+        self.assertNotIn(("POST", "/programm/einrichtung/menue"), wege)
         self.assertFalse(self.einrichtung.menue.datei.exists())
+
+    def test_die_eintraege_in_der_reihenfolge_der_seite(self):
+        """Welche Einträge es gibt und in welcher Folge, sagt der Kern -- je mit ihrer Tat."""
+        self.assertEqual([e["tat"] for e in self.einrichtung.stand()["eintraege"]],
+                         ["ins_menue", "in_claude"])
 
 
 class TestWindows(unittest.TestCase):
@@ -364,23 +388,23 @@ class TestWindows(unittest.TestCase):
         return [str(paket / python), "-I", "-X", "utf8", str(paket / START), modul]
 
     def test_im_startmenue(self):
-        stand = self.einrichtung.stand()["menue"]
+        stand = eintrag(self.einrichtung.stand(), "ins_menue")
         self.assertEqual((stand["titel"], stand["satz"]), ("Im Startmenü", "Nicht im Startmenü."))
-        daten = self.einrichtung.aendern({"menue": True}).daten
-        self.assertEqual(daten["menue"]["satz"], f"«{NAME}» steht im Startmenü.")
+        daten = tat(self.einrichtung, "ins_menue", an=True).daten
+        self.assertEqual(eintrag(daten, "ins_menue")["satz"], f"«{NAME}» steht im Startmenü.")
         # Das Python ohne Konsole, aufgerufen wie von den Startern.
         ziel, argumente, ordner, zeichen, _ = self.verknuepfungen.da[self.menue.datei]
         befehl = self.befehl(self.paket, PYTHON_OHNE_KONSOLE, "opencivil.programm")
         self.assertEqual(ziel, befehl[0])
         self.assertEqual(argumente, subprocess.list2cmdline([*befehl[1:], "--protokoll"]))
         self.assertEqual((ordner, zeichen), (str(self.paket), str(self.paket / ZEICHEN["windows"])))
-        daten = self.einrichtung.aendern({"menue": False}).daten
+        daten = tat(self.einrichtung, "ins_menue", an=False).daten
         self.assertEqual(daten["meldung"], f"Ausgetragen: {self.menue.datei} ist gelöscht.")
         self.assertFalse(self.menue.datei.exists())
 
     def test_claude_startet_das_python_des_pakets(self):
-        daten = self.einrichtung.aendern({"claude": True}).daten
-        self.assertTrue(daten["claude"]["an"])
+        daten = tat(self.einrichtung, "in_claude", an=True).daten
+        self.assertTrue(eintrag(daten, "in_claude")["an"])
         befehl = self.befehl(self.paket, PYTHON["windows"], "opencivil.mcp")
         self.assertEqual(json.loads(self.claude.read_text(encoding="utf-8")),
                          {"mcpServers": {ZUGANG: {"command": befehl[0], "args": befehl[1:]}}})
@@ -389,8 +413,8 @@ class TestWindows(unittest.TestCase):
         self.assertIn('"', daten["claude_code"])         # «Mein Werk» hat ein Leerzeichen
 
     def test_umgezogen(self):
-        self.einrichtung.aendern({"menue": True})
-        self.einrichtung.aendern({"claude": True})
+        tat(self.einrichtung, "ins_menue", an=True)
+        tat(self.einrichtung, "in_claude", an=True)
         neues = paket_anlegen(self.ordner / "Programme" / "OpenCivil")
         (self.paket / START).unlink()
         saetze = self.neu(neues).nachziehen()
@@ -419,26 +443,28 @@ class TestMac(unittest.TestCase):
                                        einstellungen=self.ordner / "e.json", welches=system.MAC)
 
     def test_ein_programm_im_ordner_programme(self):
-        stand = self.einrichtung.stand()["menue"]
+        stand = eintrag(self.einrichtung.stand(), "ins_menue")
         self.assertEqual((stand["titel"], stand["satz"]),
                          ("Im Ordner Programme", "Nicht im Ordner Programme."))
-        self.assertTrue(self.einrichtung.aendern({"menue": True}).daten["menue"]["an"])
+        daten = tat(self.einrichtung, "ins_menue", an=True).daten
+        self.assertTrue(eintrag(daten, "ins_menue")["an"])
         inhalt = self.menue.datei / "Contents"
         info = plistlib.loads((inhalt / "Info.plist").read_bytes())
         self.assertEqual((info["CFBundleExecutable"], info["CFBundleIconFile"], info["LSUIElement"]),
                          (NAME, ZEICHEN["mac"], True))
         self.assertEqual((inhalt / "Resources" / ZEICHEN["mac"]).read_bytes(), b"icns")
         # Ein zweites Mal ersetzt es, ohne Reste daneben.
-        self.assertTrue(self.einrichtung.aendern({"menue": True}).daten["menue"]["an"])
+        daten = tat(self.einrichtung, "ins_menue", an=True).daten
+        self.assertTrue(eintrag(daten, "ins_menue")["an"])
         self.assertEqual(sorted(p.name for p in self.menue.datei.parent.iterdir()),
                          [f"{NAME}.app"])
-        self.assertEqual(self.einrichtung.aendern({"menue": False}).daten["meldung"],
+        self.assertEqual(tat(self.einrichtung, "ins_menue", an=False).daten["meldung"],
                          f"Ausgetragen: {self.menue.datei} ist gelöscht.")
         self.assertFalse(self.menue.datei.exists())
 
     @unittest.skipIf(os.name == "nt", "ein Skript für sh")
     def test_das_skript_startet_den_starter_wie_er_liegt(self):
-        self.einrichtung.aendern({"menue": True})
+        tat(self.einrichtung, "ins_menue", an=True)
         skript = self.menue.datei / "Contents" / "MacOS" / NAME
         self.assertTrue(os.access(skript, os.X_OK))
         lauf = subprocess.run([str(skript)], capture_output=True, text=True, timeout=30)

@@ -15,7 +15,8 @@
  * zurückkommt; wann, sagt ablage.js. Ebenso, wie die Seite fragt und ändert,
  * was das Programm im Menü und in Claude eingerichtet hat
  * (opencivil/programm/einrichtung.py) und wie es neue Fassungen holt
- * (opencivil/programm/aktualisieren.py); wie es aussieht, sagen
+ * (opencivil/programm/aktualisieren.py), je Tat ein Weg
+ * (opencivil/programm/einstellungen.py); wie es aussieht, sagen
  * einrichtung.js und aktualisierung.js.
  */
 
@@ -156,24 +157,27 @@ async function senden(ablage) {
 // ===========================================================================
 
 /**
- * Was das Programm unter `programm/<weg>` sagt -- `einrichtung`: was es im
+ * Was das Programm unter `programm/<teil>` sagt -- `einrichtung`: was es im
  * Menü und in Claude eingerichtet hat; `aktualisierung`: welche Fassung
  * läuft und was GitHub zuletzt gesagt hat. Je Eintrag in Sätzen; `{paket:
- * null}`, wenn es aus dem Quellcode läuft.
+ * null, satz}`, wenn es aus dem Quellcode läuft.
  */
-export async function programmLesen(weg) {
-  const antwort = await fetch(new URL(`programm/${weg}`, WURZEL), { cache: 'no-store' });
+export async function programmLesen(teil) {
+  const antwort = await fetch(new URL(`programm/${teil}`, WURZEL), { cache: 'no-store' });
   return antwort.json();
 }
 
 /**
- * Ändert, was unter `programm/<weg>` steht -- etwa `{menue: true}` für die
- * Einrichtung, `{holen: '1.2'}` für die Aktualisierung. Gibt den neuen
- * Stand mit `meldung` zurück, was geschehen ist, sonst `fehler`.
+ * Tut `tat` in `teil`, mit den Feldern ihrer Unterschrift im Rumpf -- etwa
+ * `('einrichtung', 'ins_menue', {an: true})`, `('aktualisierung', 'holen',
+ * {nummer: '1.2'})`, `('aktualisierung', 'pruefen')`. Gibt den neuen Stand
+ * mit `meldung` zurück, was geschehen ist, sonst `fehler`. Bis 2026-12-11
+ * hatte jeder Teil einen Weg für alle Taten, mit einem Objekt aus einem
+ * Schlüssel.
  */
-export async function programmAendern(weg, was) {
-  const antwort = await fetch(new URL(`programm/${weg}`, WURZEL), {
-    method: 'POST', body: JSON.stringify(was),
+export async function programmTun(teil, tat, rumpf = {}) {
+  const antwort = await fetch(new URL(`programm/${teil}/${tat}`, WURZEL), {
+    method: 'POST', body: JSON.stringify(rumpf),
   });
   return antwort.json();
 }

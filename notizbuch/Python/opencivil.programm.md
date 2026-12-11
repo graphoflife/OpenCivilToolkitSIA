@@ -1,5 +1,5 @@
 ---
-erzeugt: 5bd927cf1923
+erzeugt: 4af4ed752291
 art: modul
 tags: [modul]
 ---
@@ -42,6 +42,7 @@ python3 -m opencivil.programm
 - [[opencivil.programm.anwesenheit]] – ob noch ein Fenster offen ist.
 - [[opencivil.programm.arbeitsstand]] – der Arbeitsstand auf der Platte.
 - [[opencivil.programm.einrichtung]] – das Programm im Menue und in Claude Desktop.
+- [[opencivil.programm.einstellungen]] – die Einstellungen des Programms: je Tat ein Weg.
 - [[opencivil.programm.fenster]] – das Fenster des Programms.
 - [[opencivil.programm.freigaben]] – welche Freigaben es auf GitHub gibt, und eine laden.
 - [[opencivil.programm.menue]] – der Eintrag des Programms im Menue, je System.

@@ -5,42 +5,17 @@
  * Einstellungen, der Schalter «Neue Fassungen» im Fenster «Willkommen», und
  * beim Start einmal je Fassung ein Fenster, wenn eine neue da ist. Welche
  * Fassung läuft, was GitHub gesagt hat und was ein Klick bewirkt hat, sagt
- * das Programm in Sätzen (opencivil/programm/aktualisieren.py); hier steht
- * nur, wie es aussieht. Ein Klick wirkt sofort.
+ * das Programm in Sätzen (opencivil/programm/aktualisieren.py), ebenso die
+ * Stellungen des Schalters mit dem, was jede bewirkt, und was an GitHub
+ * geht; hier steht nur, wie es aussieht. Ein Klick wirkt sofort. Bis
+ * 2026-12-11 standen die Stellungen und ihre Erklärungen hier.
  */
 
 import { el } from './dom.js';
 import { dialogFenster } from './fenster.js';
 import { wahlSchalter } from './bausteine.js';
-import { programmAendern, programmLesen } from './programm.js';
-
-/**
- * Die Stellungen des Schalters, mit dem, was jede bewirkt. «Jetzt prüfen»
- * und «holen» gehen in jeder.
- */
-const MODI = [
-  {
-    wert: 'automatisch',
-    beschriftung: 'automatisch',
-    erklaerung: 'Fragt GitHub beim Start, höchstens einmal am Tag, und holt eine neue Fassung '
-      + 'von selbst; sie läuft ab dem nächsten Start.',
-  },
-  {
-    wert: 'melden',
-    beschriftung: 'nur melden',
-    erklaerung: 'Fragt GitHub beim Start, höchstens einmal am Tag, und sagt eine neue Fassung '
-      + 'einmal an; geholt wird sie erst auf Klick.',
-  },
-  {
-    wert: 'aus',
-    beschriftung: 'aus',
-    erklaerung: 'Fragt GitHub nie von selbst, nur mit «Jetzt prüfen».',
-  },
-];
-
-/** Was an GitHub geht -- in jeder Stellung. */
-const DATENSCHUTZ = 'An GitHub geht nur die Frage nach den Fassungen, keine Projektdaten; GitHub '
-  + 'sieht dabei die IP-Adresse dieses Rechners.';
+import { stellung } from './zustand.js';
+import { programmLesen, programmTun } from './programm.js';
 
 /**
  * Der Abschnitt der Einstellungen. Was darin steht, kommt vom Programm: bis
@@ -62,15 +37,15 @@ export function aktualisierungAbschnitt() {
  */
 export function aktualisierungWahl() {
   const platz = el('div.einrichtung');
-  const zeigenMit = (modus) => {
-    platz.replaceChildren(modusEintrag(modus, async (neu) => {
-      const antwort = await programmAendern('aktualisierung', { modus: neu }).catch(() => ({}));
-      zeigenMit(antwort.modus ?? modus);
+  const zeigenMit = (stand) => {
+    platz.replaceChildren(modusEintrag(stand, async (modus) => {
+      const antwort = await programmTun('aktualisierung', 'modus', { modus }).catch(() => ({}));
+      zeigenMit(antwort.modus ? antwort : stand);
       platz.querySelector('.aktualisierung-modus .ist-an')?.focus();
-    }), el('p', { text: DATENSCHUTZ }));
+    }), el('p', { text: stand.datenschutz }));
   };
   programmLesen('aktualisierung').then((stand) => {
-    if (stand.paket) zeigenMit(stand.modus);
+    if (stand.paket) zeigenMit(stand);
   }).catch(() => {});
   return platz;
 }
@@ -86,13 +61,13 @@ export function aktualisierungWahl() {
 export async function aktualisierungAnbieten(bestaetigt) {
   let stand;
   try {
-    stand = await programmAendern('aktualisierung', { beim_start: true });
+    stand = await programmTun('aktualisierung', 'beim_start');
   } catch {
     return;
   }
   if (!stand.paket || !stand.ansagen) return;
   await bestaetigt;
-  programmAendern('aktualisierung', { angesagt: stand.ansagen }).catch(() => {});
+  programmTun('aktualisierung', 'angesagt', { nummer: stand.ansagen }).catch(() => {});
   dialogFenster({
     titel: `Fassung ${stand.ansagen} ist da`,
     zeichen: 'einstellungen',
@@ -118,17 +93,14 @@ export async function aktualisierungAnbieten(bestaetigt) {
  */
 function zeigen(platz, stand, meldung = null) {
   if (!stand.paket) {
-    platz.replaceChildren(el('p', {
-      text: 'Das Programm läuft aus dem Quellcode und holt keine Fassungen: im Ordner des '
-        + 'Codes mit «git pull» aktualisieren.',
-    }));
+    platz.replaceChildren(el('p', { text: stand.satz }));
     return;
   }
-  const tun = (was, wartend) => handeln(platz, was, wartend);
+  const tun = (tat, rumpf, wartend) => handeln(platz, tat, rumpf, wartend);
   // replaceChildren schriebe ein null als Text hin: was fehlt, fällt weg.
   platz.replaceChildren(...[
-    modusEintrag(stand.modus, (modus) => tun({ modus })),
-    el('p', { text: DATENSCHUTZ }),
+    modusEintrag(stand, (modus) => tun('modus', { modus })),
+    el('p', { text: stand.datenschutz }),
     ...stand.saetze.map((satz) => el('p', { text: satz })),
     stand.paket_neu ? el('p', {}, [el('a', {
       href: stand.freigaben, target: '_blank', rel: 'noopener noreferrer',
@@ -138,11 +110,11 @@ function zeigen(platz, stand, meldung = null) {
     el('div.einstellungen-knoepfe', {}, [
       el('button.knopf', {
         type: 'button', text: 'Jetzt prüfen',
-        on: { click: () => tun({ pruefen: true }, 'Frage GitHub …') },
+        on: { click: () => tun('pruefen', {}, 'Frage GitHub …') },
       }),
       stand.holen ? el('button.knopf.knopf-haupt', {
         type: 'button', text: `Fassung ${stand.holen} holen`,
-        on: { click: () => tun({ holen: stand.holen }, `Hole Fassung ${stand.holen} …`) },
+        on: { click: () => tun('holen', { nummer: stand.holen }, `Hole Fassung ${stand.holen} …`) },
       }) : null,
     ]),
     stand.fassungen.length > 1 ? el('div.einrichtung-eintrag', {}, [
@@ -150,7 +122,7 @@ function zeigen(platz, stand, meldung = null) {
       wahlSchalter({
         werte: stand.fassungen.map(({ fassung, name }) => ({ wert: fassung, beschriftung: name })),
         gewaehlt: stand.startet,
-        setzen: (fassung) => tun({ waehlen: fassung }),
+        setzen: (nummer) => tun('waehlen', { nummer }),
         titel: 'Welche Fassung im Paket beim nächsten Start läuft',
         klasse: '.aktualisierung-start',
       }),
@@ -161,18 +133,21 @@ function zeigen(platz, stand, meldung = null) {
   ].filter(Boolean));
 }
 
-/** Der Schalter in einer Zeile, darunter, was die gewählte Stellung bewirkt. */
-function modusEintrag(modus, setzen) {
+/**
+ * Der Schalter in einer Zeile, darunter, was die gewählte Stellung bewirkt
+ * -- beides, wie der Stand es sagt (`modi`).
+ */
+function modusEintrag(stand, setzen) {
   return el('div.einrichtung-eintrag', {}, [
     el('span', { text: 'Neue Fassungen' }),
     wahlSchalter({
-      werte: MODI,
-      gewaehlt: modus,
+      werte: stand.modi,
+      gewaehlt: stand.modus,
       setzen,
       titel: 'Ob das Programm neue Fassungen von selbst holt, nur ansagt oder nie nach ihnen fragt',
       klasse: '.aktualisierung-modus',
     }),
-    el('p', { text: MODI.find((m) => m.wert === modus)?.erklaerung ?? '' }),
+    el('p', { text: stellung(stand.modi, stand.modus).titel }),
   ]);
 }
 
@@ -187,17 +162,17 @@ function neuIn({ fassung, saetze }) {
 }
 
 /**
- * Sagt es dem Programm und zeigt, was es bewirkt hat -- auch, wenn es nicht
+ * Tut `tat` mit `rumpf` und zeigt, was es bewirkt hat -- auch, wenn es nicht
  * ging. Dauert es, steht `wartend` da, und die Knöpfe ruhen.
  */
-async function handeln(platz, was, wartend = null) {
+async function handeln(platz, tat, rumpf, wartend = null) {
   if (wartend) {
     platz.querySelectorAll('button').forEach((knopf) => { knopf.disabled = true; });
     platz.append(el('p.einrichtung-meldung', { text: wartend }));
   }
   let antwort;
   try {
-    antwort = await programmAendern('aktualisierung', was);
+    antwort = await programmTun('aktualisierung', tat, rumpf);
   } catch (fehler) {
     antwort = { fehler: `Das Programm antwortet nicht: ${fehler.message}` };
   }
@@ -216,7 +191,7 @@ async function handeln(platz, was, wartend = null) {
   // Alles ist neu: der Fokus bleibt, wo geklickt wurde -- nach «Holen»,
   // dessen Knopf weg ist, bei «Jetzt prüfen».
   let wo = '.einstellungen-knoepfe button';
-  if ('modus' in was) wo = '.aktualisierung-modus .ist-an';
-  if ('waehlen' in was) wo = '.aktualisierung-start .ist-an';
+  if (tat === 'modus') wo = '.aktualisierung-modus .ist-an';
+  if (tat === 'waehlen') wo = '.aktualisierung-start .ist-an';
   platz.querySelector(wo)?.focus();
 }

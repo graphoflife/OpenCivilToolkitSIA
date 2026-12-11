@@ -1,5 +1,5 @@
 ---
-erzeugt: 284fcd4d8496
+erzeugt: 3870c4811c29
 art: modul
 tags: [modul]
 ---
@@ -96,6 +96,7 @@ einmal.
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.pfahl]]
+- [[opencivil.programm.aktualisieren]]
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.schubfluss]]
@@ -113,6 +114,7 @@ einmal.
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.verbund.duebel]]
+- [[opencivil.web.anfrage]]
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.fachwerkdaten]]

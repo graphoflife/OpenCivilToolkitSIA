@@ -1,5 +1,5 @@
 ---
-erzeugt: 52dceea8660a
+erzeugt: 2493885bec34
 art: modul
 tags: [modul]
 ---
@@ -114,14 +114,6 @@ def betreiben(self, ordner: Path, *, mit_fenster: bool=True) -> None
 
 Bedient die Oberflaeche, bis kein Fenster mehr offen ist – oder Strg+C.
 
-### _ohne_paket
-
-```python
-def _ohne_paket(_rumpf: Any=None) -> Antwort
-```
-
-Aus dem Quellcode richtet sich das Programm nicht ein: der Weg sagt nur das.
-
 ### anklopfen
 
 ```python
@@ -170,6 +162,7 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 - [[opencivil.programm.anwesenheit]]
 - [[opencivil.programm.arbeitsstand]]
 - [[opencivil.programm.einrichtung]]
+- [[opencivil.programm.einstellungen]]
 - [[opencivil.programm.fenster]]
 - [[opencivil.programm.paketordner]]
 - [[opencivil.programm.pfade]]

@@ -276,11 +276,12 @@ def _doppelklick(paket: Path, art: systempaket.System, benutzer: Benutzer) -> Li
             gefragt = _fragen(basis)
             mappe = json.loads(_holen(urllib.parse.urljoin(basis, "api/beispiel")))["mappe"]
             steckbrief = json.loads(_holen(urllib.parse.urljoin(basis, "programm/")))
-            for eintrag in ("menue", "claude"):
-                stand = json.loads(_holen(urllib.parse.urljoin(basis, "programm/einrichtung"),
-                                          {eintrag: True}))
-                if not stand[eintrag]["an"]:
-                    raise PaketFehler(f"Der Eintrag «{eintrag}» ist nicht an: {stand[eintrag]}")
+            for tat in (einrichtung.Einrichtung.ins_menue, einrichtung.Einrichtung.in_claude):
+                stand = json.loads(_holen(urllib.parse.urljoin(
+                    basis, f"programm/einrichtung/{tat.__name__}"), {"an": True}))
+                eintrag = next((e for e in stand["eintraege"] if e["tat"] == tat.__name__), {})
+                if not eintrag.get("an"):
+                    raise PaketFehler(f"Der Eintrag «{tat.__name__}» ist nicht an: {eintrag}")
         except (PaketFehler, OSError, ValueError, KeyError, IndexError, TypeError) as fehler:
             raise PaketFehler(f"Das Programm antwortet nicht wie erwartet: {fehler}\n"
                               f"Es schrieb:\n{_gelesen(protokoll)}") from None

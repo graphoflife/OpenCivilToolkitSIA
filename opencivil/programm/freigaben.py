@@ -81,6 +81,10 @@ GITHUB = Quelle(
 #: Wer fragt: das Programm und seine Fassung -- GitHub will einen Absender.
 ABSENDER = f"{NAME}/{fassung.FASSUNG}"
 
+#: Was an GitHub geht, in einem Satz -- die Seite sagt ihn beim Schalter «Updates».
+DATENSCHUTZ = ("An GitHub geht nur die Frage nach den Fassungen, keine Projektdaten; GitHub "
+               "sieht dabei die IP-Adresse dieses Rechners.")
+
 #: So lange wartet das Programm auf jede Antwort, in Sekunden, und so gross darf die Liste sein.
 WARTEN_S = 30.0
 LISTE_BYTES = 2_000_000

@@ -25,7 +25,7 @@ from pathlib import Path
 from unittest import mock
 
 from opencivil import fassung
-from opencivil.programm import freigaben, pfade
+from opencivil.programm import einstellungen, freigaben, pfade
 from opencivil.programm.aktualisieren import (
     ZUSTAND, Aktualisierung, Gemerkt, Unpassend, unpassend,
 )
@@ -242,10 +242,19 @@ class AktualisierungTest(GithubTest):
             quelle=self.github.quelle, laeuft=self.FASSUNGEN[-1], uhr=lambda: self.jetzt)
         self.enterContext(mock.patch("builtins.print"))
 
-    def aendern(self, rumpf, status=200):
-        antwort = self.aktualisierung.aendern(rumpf)
+    def tun(self, tat, rumpf=None, status=200):
+        """
+        Die Tat ``tat`` über ihren Weg, wie die Seite sie tut
+        (opencivil/programm/einstellungen.py).
+        """
+        weg = einstellungen.wege(Aktualisierung, self.aktualisierung)
+        antwort = weg[("POST", f"/programm/aktualisierung/{tat}")]({} if rumpf is None else rumpf)
         self.assertEqual(antwort.status, status, antwort.daten)
         return antwort.daten
+
+    def fehler(self, tat, rumpf, status=409):
+        """Was die Tat sagt, wenn sie nicht geht."""
+        return self.tun(tat, rumpf, status)["fehler"]
 
     def programm(self):
         """Was unter programm/ liegt, ohne die Sperre des Holens."""
@@ -260,13 +269,13 @@ class TestHolen(AktualisierungTest):
 
     def test_pruefen_und_holen(self):
         self.github.freigabe("1.1")
-        stand = self.aendern({"pruefen": True})
+        stand = self.tun("pruefen")
         self.assertEqual((stand["holen"], stand["laedt"], stand["paket_neu"]), ("1.1", None, False))
         self.assertEqual(stand["neu"], [{"fassung": "1.1", "saetze": ["Neu ist das.", "Und das."]}])
         self.assertEqual(stand["saetze"][0], "Es läuft Fassung 1.0.")
         self.assertRegex(stand["saetze"][1], r"^Gefragt heute um \d\d:\d\d: Fassung 1\.1 ist da\.$")
 
-        stand = self.aendern({"holen": "1.1"})
+        stand = self.tun("holen", {"nummer": "1.1"})
         self.assertEqual(stand["meldung"], "Fassung 1.1 ist geholt. Sie läuft, sobald das Programm "
                                            "neu startet: alle seine Fenster schliessen und es "
                                            "wieder öffnen.")
@@ -299,22 +308,22 @@ class TestHolen(AktualisierungTest):
         }
         for nummer, (eintrag, satz) in faelle.items():
             self.github.freigabe(nummer, **eintrag)
-        self.aendern({"pruefen": True})
+        self.tun("pruefen")
         for nummer, (_, satz) in faelle.items():
             with self.subTest(nummer=nummer):
-                self.assertIn(satz, self.aendern({"holen": nummer}, 409)["fehler"])
+                self.assertIn(satz, self.fehler("holen", {"nummer": nummer}))
                 self.assertEqual(self.programm(), ["1.0"])
                 self.assertFalse((self.paket / PROGRAMM / "hinaus.py").exists())
 
     def test_was_nicht_zum_paket_passt(self):
         """Ein anderes Python: es braucht das ganze Paket neu -- und lädt es nicht jeden Tag."""
         self.github.freigabe("1.1", programm_zip("1.1", python="3.15"))
-        self.aendern({"modus": "automatisch"})
-        self.aendern({"pruefen": True})
-        fehler = self.aendern({"holen": "1.1"}, 409)["fehler"]
+        self.tun("modus", {"modus": "automatisch"})
+        self.tun("pruefen")
+        fehler = self.fehler("holen", {"nummer": "1.1"})
         self.assertEqual(fehler, "Fassung 1.1 braucht ein neues Paket: sie rechnet mit Python "
                                  "3.15, im Paket ist Python 3.14.")
-        stand = self.aendern({"beim_start": True})
+        stand = self.tun("beim_start")
         self.assertEqual((stand["holen"], stand["paket_neu"], stand["ansagen"]), (None, True, "1.1"))
         self.assertIn("braucht aber ein neues Paket", stand["saetze"][1])
         self.assertEqual(self.github.gefragt(f"/dateien/v1.1.0/{ZIP}"), 1)
@@ -330,30 +339,41 @@ class TestHolen(AktualisierungTest):
         (self.paket / PROGRAMM / ".laden-1.1.zip").write_bytes(b"halb")
         (self.paket / PROGRAMM / "1.1").mkdir()      # ohne opencivil/: keine Fassung
         self.github.freigabe("1.1")
-        self.aendern({"pruefen": True})
-        self.aendern({"holen": "1.1"})
+        self.tun("pruefen")
+        self.tun("holen", {"nummer": "1.1"})
         self.assertEqual(self.programm(), ["1.0", "1.1", AKTUELL])
 
     def test_halb_geladen_aendert_nichts(self):
         self.github.freigabe("1.1")
         self.github.antworten[f"/dateien/v1.1.0/{ZIP}"] = (200, {"Content-Length": "100000"}, b"PK")
-        self.aendern({"pruefen": True})
-        self.assertIn("die Verbindung brach ab", self.aendern({"holen": "1.1"}, 409)["fehler"])
+        self.tun("pruefen")
+        self.assertIn("die Verbindung brach ab", self.fehler("holen", {"nummer": "1.1"}))
         self.assertEqual(self.programm(), ["1.0"])
 
     def test_was_nicht_taugt(self):
-        for rumpf in ({}, {"holen": "neu"}, {"modus": "immer"}, {"pruefen": False},
-                      {"holen": "1.1", "waehlen": "1.0"}, []):
-            with self.subTest(rumpf=rumpf):
-                self.aendern(rumpf, 400)
-        self.assertIn("zuerst «Jetzt prüfen»", self.aendern({"holen": "1.1"}, 409)["fehler"])
-        self.assertIn("liegt nicht im Paket", self.aendern({"waehlen": "1.1"}, 409)["fehler"])
+        """Der Rumpf jeder Tat passt zu ihrer Unterschrift, sonst 400 mit dem, was nicht passt."""
+        for tat, rumpf, satz in (
+                ("holen", {}, "Der Anfrage «holen» fehlt «nummer»."),
+                ("holen", {"nummer": 5}, "muss «nummer» ein Text sein, nicht 5."),
+                ("modus", {"modus": "immer"},
+                 "muss «modus» «automatisch», «melden» oder «aus» sein, nicht \"immer\"."),
+                ("pruefen", {"jetzt": True}, "Die Anfrage «pruefen» kennt «jetzt» nicht"),
+                ("waehlen", ["1.0"], "Die Anfrage «waehlen» nimmt ein Objekt.")):
+            with self.subTest(tat=tat, rumpf=rumpf):
+                self.assertIn(satz, self.fehler(tat, rumpf, 400))
+        # Eine Nummer, die keine ist, kennt das Programm nicht.
+        self.assertIn("Von einer Fassung neu weiss", self.fehler("holen", {"nummer": "neu"}))
+        # Eine Tat, die es nicht gibt, hat keinen Weg: der Server sagt 404.
+        self.assertNotIn(("POST", "/programm/aktualisierung/zaubern"),
+                         einstellungen.wege(Aktualisierung, self.aktualisierung))
+        self.assertIn("zuerst «Jetzt prüfen»", self.fehler("holen", {"nummer": "1.1"}))
+        self.assertIn("liegt nicht im Paket", self.fehler("waehlen", {"nummer": "1.1"}))
 
     def test_ein_zweites_holen_wartet_nicht(self):
         self.github.freigabe("1.1")
-        self.aendern({"pruefen": True})
+        self.tun("pruefen")
         with sperren(self.paket / PROGRAMM / ".holt"):
-            self.assertIn("Eben holt schon jemand", self.aendern({"holen": "1.1"}, 409)["fehler"])
+            self.assertIn("Eben holt schon jemand", self.fehler("holen", {"nummer": "1.1"}))
 
 
 class TestAufraeumen(AktualisierungTest):
@@ -363,16 +383,16 @@ class TestAufraeumen(AktualisierungTest):
 
     def test_die_vorige_bleibt_aeltere_gehen(self):
         self.github.freigabe("1.1")
-        self.aendern({"pruefen": True})
-        self.aendern({"holen": "1.1"})
+        self.tun("pruefen")
+        self.tun("holen", {"nummer": "1.1"})
         self.assertEqual(self.programm(), ["1.0", "1.1", AKTUELL])
 
     def test_was_laeuft_bleibt(self):
         laeuft = start_laden(self.paket).halten("0.0")
         self.addCleanup(os.close, laeuft)
         self.github.freigabe("1.1")
-        self.aendern({"pruefen": True})
-        self.aendern({"holen": "1.1"})
+        self.tun("pruefen")
+        self.tun("holen", {"nummer": "1.1"})
         # Neben der Fassung, die läuft, ihre Sperre; die von 0.9 ist mit ihr gegangen.
         self.assertEqual(self.programm(), [".sperre-0.0", "0.0", "1.0", "1.1", AKTUELL])
 
@@ -382,11 +402,11 @@ class TestZurueck(AktualisierungTest):
     def setUp(self):
         super().setUp()
         self.github.freigabe("1.1", programm_zip("1.1", datenfassung=2))
-        self.aendern({"pruefen": True})
-        self.aendern({"holen": "1.1"})
+        self.tun("pruefen")
+        self.tun("holen", {"nummer": "1.1"})
 
     def test_zurueck_und_wieder_vor(self):
-        stand = self.aendern({"waehlen": "1.0"})
+        stand = self.tun("waehlen", {"nummer": "1.0"})
         self.assertEqual(stand["meldung"],
                          "Beim nächsten Start läuft Fassung 1.0. Sie kennt Datenfassung 1: was "
                          "eine neuere Fassung schon in Datenfassung 2 gespeichert hat, öffnet sie "
@@ -394,10 +414,10 @@ class TestZurueck(AktualisierungTest):
         self.assertEqual((self.aktuell(), stand["startet"]), ("1.0", "1.0"))
         self.assertEqual(start_laden(self.paket).gewaehlt(), "1.0")
         # Von selbst kommt 1.1 nicht wieder: sie liegt ja im Paket.
-        self.aendern({"modus": "automatisch"})
-        self.assertEqual((self.aendern({"beim_start": True})["holen"], self.aktuell()), (None, "1.0"))
+        self.tun("modus", {"modus": "automatisch"})
+        self.assertEqual((self.tun("beim_start")["holen"], self.aktuell()), (None, "1.0"))
         # «Holen» einer Fassung, die schon daliegt, wählt sie nur.
-        stand = self.aendern({"holen": "1.1"})
+        stand = self.tun("holen", {"nummer": "1.1"})
         self.assertEqual((stand["meldung"], self.aktuell()),
                          ("Beim nächsten Start läuft Fassung 1.1.", "1.1"))
         self.assertEqual(self.github.gefragt(f"/dateien/v1.1.0/{ZIP}"), 1)
@@ -407,37 +427,46 @@ class TestBeimStart(AktualisierungTest):
 
     def test_hoechstens_einmal_am_tag(self):
         self.github.freigabe("1.1")
-        self.assertEqual(self.aendern({"beim_start": True})["ansagen"], "1.1")
-        self.aendern({"beim_start": True})
+        self.assertEqual(self.tun("beim_start")["ansagen"], "1.1")
+        self.tun("beim_start")
         self.assertEqual(self.github.gefragt("/liste"), 1)
         self.jetzt += timedelta(days=1)
-        self.aendern({"beim_start": True})
+        self.tun("beim_start")
         self.assertEqual(self.github.gefragt("/liste"), 2)
         # Angesagt ist angesagt.
-        self.assertIsNone(self.aendern({"angesagt": "1.1"})["ansagen"])
+        self.assertIsNone(self.tun("angesagt", {"nummer": "1.1"})["ansagen"])
         # «Jetzt prüfen» fragt immer.
-        self.aendern({"pruefen": True})
+        self.tun("pruefen")
         self.assertEqual(self.github.gefragt("/liste"), 3)
 
     def test_aus_fragt_nie(self):
         self.github.freigabe("1.1")
-        stand = self.aendern({"modus": "aus"})
+        stand = self.tun("modus", {"modus": "aus"})
         self.assertEqual(stand["saetze"][1], "Noch nicht nach neuen Fassungen gefragt.")
-        stand = self.aendern({"beim_start": True})
+        stand = self.tun("beim_start")
         self.assertEqual((self.github.gefragt("/liste"), stand["ansagen"]), (0, None))
+
+    def test_der_schalter_kommt_mit_seinen_stellungen(self):
+        """Was jede Stellung heisst und bewirkt, und was an GitHub geht, sagt der Kern."""
+        stand = self.aktualisierung.stand()
+        self.assertEqual([(m["wert"], m["beschriftung"]) for m in stand["modi"]],
+                         [("automatisch", "automatisch"), ("melden", "nur melden"),
+                          ("aus", "aus")])
+        self.assertIn("nur mit «Jetzt prüfen»", stand["modi"][2]["titel"])
+        self.assertIn("keine Projektdaten", stand["datenschutz"])
 
     def test_der_schalter_laesst_den_rest_stehen(self):
         self.einstellungen.parent.mkdir(parents=True)
         self.einstellungen.write_text('{"gefragt": true}', encoding="utf-8")
-        self.assertEqual(self.aktualisierung.modus(), "melden")
-        self.assertEqual(self.aendern({"modus": "aus"})["modus"], "aus")
+        self.assertEqual(self.aktualisierung.stellung(), "melden")
+        self.assertEqual(self.tun("modus", {"modus": "aus"})["modus"], "aus")
         self.assertEqual(json.loads(self.einstellungen.read_text(encoding="utf-8")),
                          {"gefragt": True, "updates": "aus"})
 
     def test_automatisch_im_hintergrund(self):
         self.github.freigabe("1.1")
-        self.aendern({"modus": "automatisch"})
-        stand = self.aendern({"beim_start": True})
+        self.tun("modus", {"modus": "automatisch"})
+        stand = self.tun("beim_start")
         self.assertIsNone(stand["ansagen"])
         frist = time.monotonic() + 20
         while self.aktualisierung.stand()["laedt"] or self.aktuell() != "1.1":
@@ -447,7 +476,7 @@ class TestBeimStart(AktualisierungTest):
 
     def test_ohne_netz_sagt_es_das(self):
         self.github.schliessen()
-        stand = self.aendern({"beim_start": True})
+        stand = self.tun("beim_start")
         self.assertRegex(stand["saetze"][1], r"^Gefragt heute um \d\d:\d\d – GitHub ist nicht "
                                              r"erreichbar: die Verbindung wurde abgewiesen\.$")
         self.assertIsNone(stand["holen"])

@@ -1210,6 +1210,31 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Funktion zu Funktion gehen.
   - Für den Benutzer ändert sich nichts. Neu prüft ein Test, wie eine
     Datei mit tauglichen und untauglichen Werten ankommt.
+  - Je Tat ein Weg (`opencivil/programm/einstellungen.py`).
+    - Vorher hatte jeder Teil einen Weg für alle Taten, mit einem Objekt
+      aus einem Schlüssel: `{"menue": true}`, `{"holen": "1.2"}`. Jeder
+      suchte die Tat darin selbst, prüfte ihren Wert selbst und zählte in
+      seiner Fehlermeldung alle Taten auf. Taten ohne Satz gaben einen
+      leeren zurück, nur damit es passte.
+    - Jetzt ist jede Tat eine Methode mit Unterschrift, etwa
+      `ins_menue(an: bool)` oder `holen(nummer: str)`, und hat ihren Weg:
+      `POST /programm/einrichtung/ins_menue` mit `{"an": true}`. Den Rumpf
+      liest derselbe Leser wie beim Rechendienst (`Anfrage`, jetzt auch
+      für die Stellungen einer Wahl). Er sagt mit 400, was fehlt oder
+      nicht passt. Was nicht geht, kommt mit 409 und dem Grund; eine Tat,
+      die es nicht gibt, hat keinen Weg (404).
+    - Der Schalter «Neue Fassungen» ist eine Wahl (`Modus`). Seine
+      Stellungen mit ihren Erklärungen kommen aus dem Kern, ebenso der
+      Satz, was an GitHub geht, und was ohne Paket dasteht. Die Einträge
+      Menü und Claude Desktop kommen als Liste mit ihrer Tat; die Seite
+      kennt ihre Namen nicht mehr.
+    - Sichtbar: Die Knöpfe «automatisch», «nur melden» und «aus» erklären
+      sich jetzt auch als Tooltip. Sonst steht alles wörtlich wie vorher.
+    - Geprüft im Programm auf Port 8082, mit einem nachgebauten Paket und
+      einem nachgebauten GitHub: ein- und austragen, eine kaputte Datei
+      von Claude Desktop, der Schalter, prüfen, holen, wählen, das Fenster
+      «Willkommen» und die Ansage einer neuen Fassung. Aus dem Quellcode
+      stehen die beiden Sätze da.
 
 ---
 

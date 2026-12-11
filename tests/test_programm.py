@@ -24,6 +24,7 @@ from unittest import mock
 from opencivil.programm import fenster, pfade, starter, system, windows
 from opencivil.programm.anwesenheit import Anwesenheit
 from opencivil.programm.arbeitsstand import Arbeitsstand
+from opencivil.programm.aktualisieren import Aktualisierung
 from opencivil.programm.einrichtung import Einrichtung
 from opencivil.programm.menue import MENUEDATEI, LinuxMenue
 from opencivil.projekt.datei import als_text
@@ -357,10 +358,12 @@ class TestProgramm(unittest.TestCase):
     def test_aus_dem_quellcode_richtet_es_nichts_ein_und_holt_nichts(self):
         self.assertIsNone(self.programm.einrichtung)
         self.assertIsNone(self.programm.aktualisierung)
-        for weg, rumpf in (("einrichtung", {"menue": True}), ("aktualisierung", {"pruefen": True})):
-            with self.subTest(weg=weg):
-                self.assertEqual(fragen(self.adresse + f"programm/{weg}"), (200, {"paket": None}))
-                self.assertEqual(fragen(self.adresse + f"programm/{weg}", rumpf)[0], 404)
+        for art, tat, rumpf in ((Einrichtung, "ins_menue", {"an": True}),
+                                (Aktualisierung, "pruefen", {})):
+            with self.subTest(art=art.WEG):
+                self.assertEqual(fragen(self.adresse + f"programm/{art.WEG}"),
+                                 (200, {"paket": None, "satz": art.OHNE_PAKET}))
+                self.assertEqual(fragen(self.adresse + f"programm/{art.WEG}/{tat}", rumpf)[0], 404)
 
     def test_was_nicht_taugt(self):
         status, antwort = fragen(self.adresse + "programm/hier", {"seite": ""})
@@ -409,7 +412,7 @@ class TestEinrichtung(unittest.TestCase):
                                   einstellungen=ordner / "OpenCivil" / "einstellungen.json")
         # Eingetragen hat es das Paket in «alt»; das liegt nicht mehr dort.
         Einrichtung(ordner / "alt", einrichtung.menue, einrichtung.claude,
-                    einrichtung.einstellungen).aendern({"menue": True})
+                    einrichtung.einstellungen).ins_menue(True)
         programm = starter.Programm(0, Anwesenheit(warten=5, nachlauf=0.3, stille=60),
                                     dokumente=ordner / "Dokumente", einrichtung=einrichtung)
         satz = (f"Der Eintrag im Menü der Programme zeigt jetzt hierher; das Programm lag "
@@ -426,9 +429,11 @@ class TestEinrichtung(unittest.TestCase):
             status, stand = fragen(programm.adresse + "programm/einrichtung")
             self.assertEqual((status, stand["paket"], stand["nachgezogen"]),
                              (200, str(ordner / "neu"), [satz]))
-            self.assertTrue(stand["menue"]["an"])
-            status, stand = fragen(programm.adresse + "programm/einrichtung", {"menue": False})
-            self.assertEqual((status, stand["menue"]["an"]), (200, False))
+            self.assertTrue(stand["eintraege"][0]["an"])
+            status, stand = fragen(programm.adresse + "programm/einrichtung/ins_menue",
+                                   {"an": False})
+            self.assertEqual((status, stand["eintraege"][0]["tat"], stand["eintraege"][0]["an"]),
+                             (200, "ins_menue", False))
             self.assertFalse(einrichtung.menue.datei.exists())
         finally:
             fragen(programm.adresse + "programm/weg", {"seite": "a"})

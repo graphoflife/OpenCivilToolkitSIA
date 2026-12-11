@@ -4,8 +4,10 @@ opencivil/web/anfrage.py -- Was eine Anfrage an den Rechendienst nimmt.
 VERANTWORTUNG:
 Eine Anfrage ist eine Funktion mit Unterschrift (:class:`Anfrage`): ihre
 Parameter sind die Felder des Rumpfs, ihre Typen sagen, was darin stehen
-darf, und ein Parameter ohne Vorgabe muss kommen. Gelesen wird der Rumpf
-einmal, hier. Fehlt ein Feld, kennt die Anfrage eines nicht oder hat eines
+darf -- eine :class:`~opencivil.core.wahl.Wahl` eine ihrer Stellungen --,
+und ein Parameter ohne Vorgabe muss kommen. So auch eine Tat in den
+Einstellungen des Programms (:mod:`opencivil.programm.einstellungen`).
+Gelesen wird der Rumpf einmal, hier. Fehlt ein Feld, kennt die Anfrage eines nicht oder hat eines
 die falsche Art, ist die Anfrage falsch: der Dienst antwortet mit 400 und
 sagt, was nicht passt.
 
@@ -31,6 +33,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Dict, Mapping, Tuple
 
 from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.wahl import Wahl
 from opencivil.projekt import Projekt
 
 
@@ -84,6 +87,10 @@ def _art(typ: Any) -> Art:
         return Art(f"eine Liste, je Eintrag {glied.wort}",
                    lambda w: isinstance(w, list) and all(glied.passt(g) for g in w),
                    lambda w: [glied.lesen(g) for g in w])
+    if isinstance(typ, type) and issubclass(typ, Wahl):
+        # Eine Stellung eines Schalters, etwa «melden»: gelesen als Mitglied.
+        werte = [w.value for w in typ]
+        return Art(aufgezaehlt([f"«{w}»" for w in werte], "oder"), lambda w: w in werte, typ)
     if typ not in ARTEN:
         raise TypeError(f"Ein Feld vom Typ {typ!r} kann eine Anfrage nicht lesen.")
     return ARTEN[typ]

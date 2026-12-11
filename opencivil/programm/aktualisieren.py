@@ -11,7 +11,7 @@ Paket (:func:`~opencivil.programm.paketordner.paket`): aus dem Quellcode
 kommt Neues mit «git pull».
 
 WIE OFT:
-Der Schalter «Updates» hat drei Stellungen (:data:`MODI`): «automatisch»
+Der Schalter «Updates» hat drei Stellungen (:class:`Modus`): «automatisch»
 holt eine neue Fassung von selbst, «melden» sagt sie einmal an, «aus»
 fragt GitHub nie. Gefragt wird, wenn die Seite startet, hoechstens einmal
 am Tag -- nicht beim allerersten Start, an dem sie erst fragt, wie es sein
@@ -60,9 +60,10 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Callable, Dict, Optional, Tuple
 
 from opencivil import fassung
+from opencivil.core.wahl import Wahl, stellungen
 from opencivil.programm import merken, pfade
 from opencivil.programm.freigaben import (
-    GITHUB, Freigabe, FreigabeFehler, Quelle, freigaben, laden, text,
+    DATENSCHUTZ, GITHUB, Freigabe, FreigabeFehler, Quelle, freigaben, laden, text,
 )
 from opencivil.programm.paketordner import (
     AKTUELL, BRAUCHT, HALB, LADEN, MITGEBRACHT, NEU, OBEN, PROGRAMM, SUMMEN, ZIP, aktuelle,
@@ -70,12 +71,31 @@ from opencivil.programm.paketordner import (
 )
 from opencivil.programm.sperre import sperren
 from opencivil.projekt.datei import DateiFehler, schreiben
-from opencivil.web.dienst import Antwort
-from opencivil.web.umschlag import fehlerdaten
 
-#: Die Stellungen des Schalters «Updates», und welche gilt, bis jemand waehlt.
-MODI = ("automatisch", "melden", "aus")
-VORGABE = "melden"
+
+class Modus(Wahl):
+    """Die Stellungen des Schalters «Updates» -- mit dem, was jede bewirkt."""
+
+    AUTOMATISCH = "automatisch"
+    MELDEN = "melden"
+    AUS = "aus"
+
+    @property
+    def beschriftung(self) -> str:
+        return "nur melden" if self is Modus.MELDEN else self.value
+
+    @property
+    def erklaerung(self) -> str:
+        return {Modus.AUTOMATISCH: "Fragt GitHub beim Start, höchstens einmal am Tag, und holt "
+                                   "eine neue Fassung von selbst; sie läuft ab dem nächsten "
+                                   "Start.",
+                Modus.MELDEN: "Fragt GitHub beim Start, höchstens einmal am Tag, und sagt eine "
+                              "neue Fassung einmal an; geholt wird sie erst auf Klick.",
+                Modus.AUS: "Fragt GitHub nie von selbst, nur mit «Jetzt prüfen»."}[self]
+
+
+#: Welche Stellung gilt, bis jemand waehlt.
+VORGABE = Modus.MELDEN
 
 #: Was sich das Programm ueber die Freigaben merkt, im Zustandsordner.
 ZUSTAND = "aktualisierung.json"
@@ -178,8 +198,19 @@ class Aktualisierung:
     ``einstellungen``, was GitHub gesagt hat, in ``zustand``. Die Orte nach
     XDG gibt :meth:`fuer`; ein Test nimmt leere Ordner, eine nachgebaute
     :class:`~opencivil.programm.freigaben.Quelle` und eine Uhr, die er
-    stellt. ``laeuft`` ist die Fassung dieses Prozesses.
+    stellt. ``laeuft`` ist die Fassung dieses Prozesses. Was die Seite tun
+    kann, nennt :meth:`taten`, je Tat ein Weg
+    (:mod:`~opencivil.programm.einstellungen`).
     """
+
+    WEG = "aktualisierung"
+
+    #: Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
+    OHNE_PAKET = ("Das Programm läuft aus dem Quellcode und holt keine Fassungen: im Ordner "
+                  "des Codes mit «git pull» aktualisieren.")
+
+    #: Was eine Tat wirft, wenn sie nicht geht -- ihr Satz geht zur Seite.
+    FEHLER = (AktualisierungsFehler, DateiFehler, FreigabeFehler)
 
     def __init__(self, paket: Path, einstellungen: Path, zustand: Path, *,
                  quelle: Quelle = GITHUB, laeuft: Optional[str] = None,
@@ -200,56 +231,36 @@ class Aktualisierung:
     def programm(self) -> Path:
         return self.paket / PROGRAMM
 
-    # -- Wege des Programms ---------------------------------------------------
+    # -- Was die Seite sieht und tut ------------------------------------------
 
-    def zeigen(self, _rumpf: Any = None) -> Antwort:
-        """Welche Fassung laeuft und startet, was GitHub gesagt hat, was neu ist (:meth:`stand`)."""
-        return Antwort(self.stand())
-
-    def aendern(self, rumpf: Any) -> Antwort:
+    def taten(self) -> Tuple[Callable[..., Optional[str]], ...]:
         """
-        Eines von: ``{"modus": "automatisch"}`` stellt den Schalter;
-        ``{"pruefen": true}`` fragt GitHub jetzt, ``{"beim_start": true}``
-        nur, wenn es faellig ist; ``{"holen": "1.2"}`` holt eine Fassung,
-        ``{"waehlen": "1.1"}`` waehlt eine fuer den naechsten Start;
-        ``{"angesagt": "1.2"}`` haelt fest, dass die Seite sie angesagt hat.
-        Die Antwort ist der neue Stand, dazu in ``meldung``, was geschehen ist.
+        Den Schalter stellen, GitHub jetzt fragen oder beim Start, wenn es
+        faellig ist, eine Fassung holen oder fuer den naechsten Start waehlen,
+        und festhalten, dass die Seite eine angesagt hat.
         """
-        taten = {"modus": (lambda w: w in MODI, self._modus),
-                 "pruefen": (lambda w: w is True, self._pruefen),
-                 "beim_start": (lambda w: w is True, self._beim_start),
-                 "holen": (_ist_nummer, self.holen),
-                 "waehlen": (_ist_nummer, self.waehlen),
-                 "angesagt": (_ist_nummer, self._angesagt)}
-        was, wert = next(iter(rumpf.items())) if isinstance(rumpf, dict) and len(rumpf) == 1 else ("", None)
-        if was not in taten or not taten[was][0](wert):
-            return Antwort(fehlerdaten(
-                "Erwartet ist eines von «modus» mit «automatisch», «melden» oder «aus», "
-                "«pruefen» oder «beim_start» mit true, «holen», «waehlen» oder «angesagt» "
-                "mit der Nummer einer Fassung."), 400)
-        try:
-            meldung = taten[was][1](wert)
-        except (AktualisierungsFehler, DateiFehler, FreigabeFehler) as fehler:
-            return Antwort(fehlerdaten(str(fehler)), 409)
-        return Antwort({**self.stand(), "meldung": meldung})
+        return (self.modus, self.pruefen, self.beim_start, self.holen, self.waehlen,
+                self.angesagt)
 
     def stand(self) -> Dict[str, Any]:
         """
-        Fuer die Seite: der Schalter (``modus``), welche Fassung laeuft und
-        welche beim naechsten Start (``laeuft``, ``startet``), welche im
-        Paket liegen, mit ihrem Namen (``fassungen``), was die neueren bringen, von der
-        neuesten an (``neu``), welche sich holen laesst (``holen``) und
+        Fuer die Seite: der Schalter (``modus``) mit seinen Stellungen
+        (``modi``) und was an GitHub geht (``datenschutz``), welche Fassung
+        laeuft und welche beim naechsten Start (``laeuft``, ``startet``),
+        welche im Paket liegen, mit ihrem Namen (``fassungen``), was die
+        neueren bringen, von der neuesten an (``neu``), welche sich holen
+        laesst (``holen``) und
         welche eben kommt (``laedt``), in Saetzen, wie es steht (``saetze``),
         ob es das ganze Paket neu braucht (``paket_neu``) und welche Fassung
         die Seite beim Start einmal ansagt (``ansagen``).
         """
         lage = self.lage()
-        modus = self.modus()
+        modus = self.stellung()
         startet = aktuelle(self.paket)
         neueste = lage.neueste
         ansagen = None
-        if (neueste and modus != "aus" and lage.gemerkt.angesagt != neueste
-                and (lage.grund or modus == "melden")):
+        if (neueste and modus is not Modus.AUS and lage.gemerkt.angesagt != neueste
+                and (lage.grund or modus is Modus.MELDEN)):
             ansagen = neueste
         saetze = [f"Es läuft Fassung {self.laeuft}." if startet in (None, self.laeuft) else
                   f"Es läuft Fassung {self.laeuft}; beim nächsten Start Fassung {startet}."]
@@ -257,6 +268,8 @@ class Aktualisierung:
         return {
             "paket": str(self.paket),
             "modus": modus,
+            "modi": stellungen(Modus),
+            "datenschutz": DATENSCHUTZ,
             "laeuft": self.laeuft,
             "startet": startet,
             "fassungen": [{"fassung": name, "name": f"Fassung {name}"}
@@ -284,10 +297,10 @@ class Aktualisierung:
                  and unpassend.paket == merken.lesen(self.paket / MITGEBRACHT) else None)
         return Lage(gemerkt, neuere, grund, laedt)
 
-    def modus(self) -> str:
-        """Die Stellung des Schalters «Updates»."""
-        modus = merken.lesen(self.einstellungen).get("updates")
-        return modus if modus in MODI else VORGABE
+    def stellung(self) -> Modus:
+        """Die Stellung des Schalters «Updates» -- was nicht taugt, gilt als :data:`VORGABE`."""
+        gemerkt = merken.lesen(self.einstellungen).get("updates")
+        return next((modus for modus in Modus if modus == gemerkt), VORGABE)
 
     # -- Fragen --------------------------------------------------------------
 
@@ -302,33 +315,28 @@ class Aktualisierung:
         self._merken(geprueft=wann, fehler=None,
                      freigaben=[asdict(f) for f in gefunden[:GEMERKT]])
 
-    def _pruefen(self, _wert: bool) -> str:
-        self.pruefen()
-        return ""
-
-    def _beim_start(self, _wert: bool) -> str:
+    def beim_start(self) -> None:
         """Wenn die Seite startet: fragen, wenn es faellig ist, und bei «automatisch» holen."""
-        modus = self.modus()
-        if modus != "aus" and self._faellig():
+        modus = self.stellung()
+        if modus is not Modus.AUS and self._faellig():
             self.pruefen()
-        if modus == "automatisch":
+        if modus is Modus.AUTOMATISCH:
             self._im_hintergrund()
-        return ""
 
     def _faellig(self) -> bool:
         """Ob heute noch nicht gefragt ist -- nach der Uhr dieses Rechners."""
         geprueft = Gemerkt.lesen(self.zustand).geprueft
         return geprueft is None or geprueft.astimezone().date() != self.uhr().astimezone().date()
 
-    def _modus(self, modus: str) -> str:
-        merken.ergaenzen(self.einstellungen, updates=modus)
-        if modus == "automatisch":
+    def modus(self, modus: Modus) -> None:
+        """Stellt den Schalter; bei «automatisch» holt es die neueste Fassung gleich."""
+        merken.ergaenzen(self.einstellungen, updates=modus.value)
+        if modus is Modus.AUTOMATISCH:
             self._im_hintergrund()
-        return ""
 
-    def _angesagt(self, nummer: str) -> str:
+    def angesagt(self, nummer: str) -> None:
+        """Haelt fest, dass die Seite Fassung ``nummer`` angesagt hat: nur einmal je Fassung."""
         self._merken(angesagt=nummer)
-        return ""
 
     # -- Holen ---------------------------------------------------------------
 
@@ -572,13 +580,6 @@ def _freigaben(liste: Any) -> Tuple[Freigabe, ...]:
 
 def _text(wert: Any) -> Optional[str]:
     return wert if isinstance(wert, str) else None
-
-
-def _ist_nummer(wert: Any) -> bool:
-    try:
-        return isinstance(wert, str) and bool(fassung.zahlen(wert))
-    except ValueError:
-        return False
 
 
 def _zeit(wert: Any) -> Optional[datetime]:

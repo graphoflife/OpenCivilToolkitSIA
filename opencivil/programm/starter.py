@@ -55,7 +55,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Optional, Sequence
 
-from opencivil.programm import NAME, fenster, pfade, windows
+from opencivil.programm import NAME, einstellungen, fenster, pfade, windows
 from opencivil.programm.aktualisieren import Aktualisierung
 from opencivil.programm.anwesenheit import Anwesenheit, seite_von
 from opencivil.programm.arbeitsstand import DATEINAME, Arbeitsstand
@@ -127,10 +127,8 @@ class Programm:
             ("GET", "/programm/arbeitsstand"): self.arbeitsstand.lesen,
             ("POST", "/programm/arbeitsstand"): self.arbeitsstand.ablegen,
         }
-        for weg, teil in (("einrichtung", einrichtung), ("aktualisierung", aktualisierung)):
-            wege[("GET", f"/programm/{weg}")] = teil.zeigen if teil else _ohne_paket
-            if teil:
-                wege[("POST", f"/programm/{weg}")] = teil.aendern
+        for art, teil in ((Einrichtung, einrichtung), (Aktualisierung, aktualisierung)):
+            wege.update(einstellungen.wege(art, teil))
         self.server = binden(port, wege=wege, ordner={PYODIDE_ADRESSE: ordner / PYODIDE}
                              if ordner is not None else None)
         self.adresse = f"http://127.0.0.1:{self.server.server_address[1]}/"
@@ -198,11 +196,6 @@ class Programm:
             finally:
                 self.server.shutdown()
                 hinweis.unlink(missing_ok=True)
-
-
-def _ohne_paket(_rumpf: Any = None) -> Antwort:
-    """Aus dem Quellcode richtet sich das Programm nicht ein: der Weg sagt nur das."""
-    return Antwort({"paket": None})
 
 
 def _ohne_seite() -> Antwort:

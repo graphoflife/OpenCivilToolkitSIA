@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c0814116af7
+erzeugt: b609b062c683
 art: modul
 tags: [modul]
 ---
@@ -11,8 +11,10 @@ tags: [modul]
 
 Eine Anfrage ist eine Funktion mit Unterschrift ([[opencivil.web.anfrage#Anfrage|Anfrage]]): ihre
 Parameter sind die Felder des Rumpfs, ihre Typen sagen, was darin stehen
-darf, und ein Parameter ohne Vorgabe muss kommen. Gelesen wird der Rumpf
-einmal, hier. Fehlt ein Feld, kennt die Anfrage eines nicht oder hat eines
+darf – eine [[opencivil.core.wahl#Wahl|Wahl]] eine ihrer Stellungen –,
+und ein Parameter ohne Vorgabe muss kommen. So auch eine Tat in den
+Einstellungen des Programms ([[opencivil.programm.einstellungen]]).
+Gelesen wird der Rumpf einmal, hier. Fehlt ein Feld, kennt die Anfrage eines nicht oder hat eines
 die falsche Art, ist die Anfrage falsch: der Dienst antwortet mit 400 und
 sagt, was nicht passt.
 
@@ -120,8 +122,10 @@ Ein Wert, wie er im Rumpf stand – gekuerzt, falls es ein ganzes Projekt ist.
 ## Braucht
 
 - [[opencivil.core.sprache]]
+- [[opencivil.core.wahl]]
 - [[opencivil.projekt]]
 
 ## Gebraucht von
 
+- [[opencivil.programm.einstellungen]]
 - [[opencivil.web.dienst]]

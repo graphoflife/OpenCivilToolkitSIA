@@ -5,23 +5,19 @@
  * ersten Start aus dem Paket einmal von selbst ein Fenster «Willkommen» mit
  * demselben Abschnitt, dazu der Schalter für neue Fassungen
  * (aktualisierung.js). Was eingerichtet ist und was ein Klick bewirkt hat,
- * sagt das Programm in Sätzen (opencivil/programm/einrichtung.py); hier
- * steht nur, wie es aussieht. Ein Klick wirkt sofort -- auch im Fenster
- * «Willkommen» gibt es nichts, was erst «Fertig» täte.
+ * sagt das Programm in Sätzen (opencivil/programm/einrichtung.py), ebenso
+ * welche Einträge es gibt, in welcher Folge, wie ihr Schalter heisst und
+ * welche Tat ihn umschaltet -- das Menü heisst auf jedem System anders.
+ * Hier steht nur, wie es aussieht. Ein Klick wirkt sofort -- auch im
+ * Fenster «Willkommen» gibt es nichts, was erst «Fertig» täte.
  */
 
 import { el, melden } from './dom.js';
 import { dialogFenster } from './fenster.js';
 import { zweiSchalter } from './bausteine.js';
 import { kopiereText } from './mathe.js';
-import { programmAendern, programmLesen } from './programm.js';
+import { programmLesen, programmTun } from './programm.js';
 import { aktualisierungAnbieten, aktualisierungWahl } from './aktualisierung.js';
-
-/**
- * Die Einträge, in dieser Reihenfolge. Wie ihr Schalter heisst und was er
- * wählt, sagt das Programm: das Menü heisst auf jedem System anders.
- */
-const EINTRAEGE = ['menue', 'claude'];
 
 /**
  * Der Abschnitt der Einstellungen. Was darin steht, kommt vom Programm: bis
@@ -57,7 +53,7 @@ export async function einrichtungAnbieten(bestaetigt) {
   if (stand.gefragt) aktualisierungAnbieten(bestaetigt);
   if (stand.gefragt && !stand.nachgezogen.length) return;
   await bestaetigt;
-  programmAendern('einrichtung', { gezeigt: true });
+  programmTun('einrichtung', 'gezeigt', { gezeigt: true });
   if (!stand.gefragt) {
     dialogFenster({
       titel: 'Willkommen',
@@ -96,25 +92,22 @@ export async function einrichtungAnbieten(bestaetigt) {
  */
 function zeigen(platz, stand, meldung = null) {
   if (!stand.paket) {
-    platz.replaceChildren(el('p', {
-      text: 'Das Programm läuft aus dem Quellcode. Ins Menü und in Claude Desktop trägt sich '
-        + 'das Paket des Programms ein; Claude Code findet es im Repo über .mcp.json.',
-    }));
+    platz.replaceChildren(el('p', { text: stand.satz }));
     return;
   }
   platz.replaceChildren(
     el('p', { text: `Das Programm liegt in ${stand.paket}.` }),
-    ...EINTRAEGE.map((name) => el('div.einrichtung-eintrag', {}, [
-      el('span', { text: stand[name].titel }),
+    ...stand.eintraege.map((eintrag) => el('div.einrichtung-eintrag', {}, [
+      el('span', { text: eintrag.titel }),
       zweiSchalter({
         stellungen: [['nein', 'nein'], ['ja', 'ja']],
-        gewaehlt: stand[name].an ? 'ja' : 'nein',
-        aus: !stand[name].geht,
-        titel: `${stand[name].wahl} – Klicken schaltet um`,
-        setzen: (wert) => umschalten(platz, name, wert === 'ja'),
+        gewaehlt: eintrag.an ? 'ja' : 'nein',
+        aus: !eintrag.geht,
+        titel: `${eintrag.wahl} – Klicken schaltet um`,
+        setzen: (wert) => umschalten(platz, eintrag.tat, wert === 'ja'),
       }),
-      el(`p${stand[name].falsch ? '.einrichtung-falsch' : ''}`, { text: stand[name].satz }),
-      meldung?.name === name
+      el(`p${eintrag.falsch ? '.einrichtung-falsch' : ''}`, { text: eintrag.satz }),
+      meldung?.tat === eintrag.tat
         ? el(`p.einrichtung-meldung${meldung.falsch ? '.einrichtung-falsch' : ''}`, { text: meldung.text })
         : null,
     ])),
@@ -134,26 +127,30 @@ function zeigen(platz, stand, meldung = null) {
   );
 }
 
-/** Schaltet einen Eintrag um und zeigt, was es bewirkt hat -- auch, wenn es nicht ging. */
-async function umschalten(platz, name, an) {
-  let antwort;
+/**
+ * Schaltet einen Eintrag mit seiner Tat um und zeigt, was es bewirkt hat --
+ * auch, wenn es nicht ging.
+ */
+async function umschalten(platz, tat, an) {
+  let stand;
   try {
-    antwort = await programmAendern('einrichtung', { [name]: an });
+    stand = await programmTun('einrichtung', tat, { an });
   } catch (fehler) {
-    antwort = { fehler: `Das Programm antwortet nicht: ${fehler.message}` };
+    stand = { fehler: `Das Programm antwortet nicht: ${fehler.message}` };
   }
-  if (antwort.fehler) {
-    let stand;
+  if (stand.fehler) {
+    const { fehler } = stand;
     try {
       stand = await programmLesen('einrichtung');
     } catch {
-      platz.replaceChildren(el('p.einrichtung-falsch', { text: antwort.fehler }));
+      platz.replaceChildren(el('p.einrichtung-falsch', { text: fehler }));
       return;
     }
-    zeigen(platz, stand, { name, text: antwort.fehler, falsch: true });
+    zeigen(platz, stand, { tat, text: fehler, falsch: true });
   } else {
-    zeigen(platz, antwort, { name, text: antwort.meldung });
+    zeigen(platz, stand, { tat, text: stand.meldung });
   }
   // Der Schalter ist neu: der Fokus bleibt, wo geklickt wurde.
-  platz.querySelectorAll('.einrichtung-eintrag .schalter')[EINTRAEGE.indexOf(name)]?.focus();
+  const welcher = stand.eintraege.findIndex((eintrag) => eintrag.tat === tat);
+  platz.querySelectorAll('.einrichtung-eintrag .schalter')[welcher]?.focus();
 }

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1daa6fcd79aa
+erzeugt: 3c74f56bdd9e
 art: modul
 tags: [modul]
 ---
@@ -89,8 +89,12 @@ Was das Paket in `paket` auf dem System `welches` einrichtet, und wo:
 den Eintrag im Menue (`menue`), den Zugang in den Einstellungen von
 Claude Desktop (`claude`), und wo es sich merkt, ob es gefragt hat
 (`einstellungen`). Die Orte des Systems gibt [[opencivil.programm.einrichtung#Einrichtung.fuer|fuer]]; ein Test
-nimmt leere Ordner.
+nimmt leere Ordner. Was die Seite tun kann, nennt [[opencivil.programm.einrichtung#Einrichtung.taten|taten]], je Tat
+ein Weg ([[opencivil.programm.einstellungen|einstellungen]]).
 
+- `WEG = 'einrichtung'`
+- `OHNE_PAKET = 'Das Programm läuft aus dem Quellcode. Ins Menü und in Claude Desktop…` – Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
+- `FEHLER = (DateiFehler,)` – Was eine Tat wirft, wenn sie nicht geht – ihr Satz geht zur Seite.
 - `paket: Path`
 - `menue: Menue`
 - `claude: Path`
@@ -113,24 +117,14 @@ def _zugang_paket(self, zugang: Any) -> Optional[Path]
 
 Das Paket, dessen Zugang `zugang` startet – `None`, wo er von keinem ist.
 
-#### Einrichtung.zeigen
+#### Einrichtung.taten
 
 ```python
-def zeigen(self, _rumpf: Any=None) -> Antwort
+def taten(self) -> Tuple[Callable[..., Optional[str]], ...]
 ```
 
-Was eingerichtet ist, je Eintrag in einem Satz ([[opencivil.programm.einrichtung#Einrichtung.stand|stand]]).
-
-#### Einrichtung.aendern
-
-```python
-def aendern(self, rumpf: Any) -> Antwort
-```
-
-Traegt ein oder aus – `{"menue": true}`, `{"claude": false}` –
-oder haelt fest, dass die Seite beim Start gefragt und gezeigt hat,
-was nachgezogen ist (`{"gezeigt": true}`). Die Antwort ist der neue
-Stand, dazu in `meldung`, was geschehen ist.
+Ins Menue und in Claude Desktop ein- oder austragen, und festhalten,
+dass die Seite beim Start gefragt und gezeigt hat, was nachgezogen ist.
 
 #### Einrichtung.stand
 
@@ -139,8 +133,8 @@ def stand(self) -> Dict[str, Any]
 ```
 
 Wo das Paket liegt, ob die Seite schon gefragt hat, wie jeder Eintrag
-steht ([[opencivil.programm.einrichtung#_stand|_stand]]), die Zeile fuer Claude Code und was beim Start
-nachgezogen ist.
+steht, in der Reihenfolge der Seite (`eintraege`, [[opencivil.programm.einrichtung#_stand|_stand]]),
+die Zeile fuer Claude Code und was beim Start nachgezogen ist.
 
 #### Einrichtung.nachziehen
 
@@ -152,13 +146,21 @@ Zieht die Eintraege eines umgezogenen Pakets hierher nach (Dateikopf,
 «Umgezogen»). Gibt in Saetzen zurueck, was es nachgezogen hat, und
 haelt sie fuer die Seite fest ([[opencivil.programm.einrichtung#Einrichtung|nachgezogen]]).
 
-#### Einrichtung._gezeigt
+#### Einrichtung.gezeigt
 
 ```python
-def _gezeigt(self, gezeigt: bool) -> str
+def gezeigt(self, gezeigt: bool) -> None
 ```
 
 Ob die Seite beim Start gefragt hat – dann fragt sie nicht wieder, und das Nachgezogene ist gesagt.
+
+#### Einrichtung.ins_menue
+
+```python
+def ins_menue(self, an: bool) -> str
+```
+
+Traegt das Programm ins Menue ein oder aus.
 
 #### Einrichtung._claude_lesen
 
@@ -178,16 +180,24 @@ def _claude_schreiben(self, roh: Optional[bytes], einstellungen: Dict[str, Any])
 
 Schreibt die Einstellungen von Claude, die alte Datei vorher daneben – gibt die Sicherung zurueck.
 
+#### Einrichtung.in_claude
+
+```python
+def in_claude(self, an: bool) -> str
+```
+
+Traegt den Zugang in die Einstellungen von Claude Desktop ein oder aus.
+
 ### _stand
 
 ```python
-def _stand(an: bool, satz: str, *, titel: str, wahl: str, geht: bool=True, falsch: bool=False) -> Dict[str, Any]
+def _stand(an: bool, satz: str, *, tat: str, titel: str, wahl: str, geht: bool=True, falsch: bool=False) -> Dict[str, Any]
 ```
 
 Wie ein Eintrag steht: ob er auf dieses Programm zeigt, ob er sich
 umschalten laesst, ein Satz dazu, und ob der Satz sagt, dass etwas falsch
-ist – dann zeigt ihn die Seite rot. Dazu, wie der Schalter heisst und
-was er waehlt.
+ist – dann zeigt ihn die Seite rot. Dazu, welche Tat ihn umschaltet,
+wie der Schalter heisst und was er waehlt.
 
 ### _befehl
 
@@ -224,8 +234,6 @@ Ein Zugang, wie er in einem Terminal stuende: das Programm mit seinen Argumenten
 - [[opencivil.programm.pfade]]
 - [[opencivil.programm.system]]
 - [[opencivil.projekt.datei]]
-- [[opencivil.web.dienst]]
-- [[opencivil.web.umschlag]]
 
 ## Gebraucht von
 

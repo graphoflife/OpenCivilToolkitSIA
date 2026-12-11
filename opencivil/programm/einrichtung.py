@@ -44,15 +44,13 @@ import shlex
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path, PurePath
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from opencivil.core.sprache import satzanfang
 from opencivil.mcp.server import SERVER
 from opencivil.programm import NAME, menue, merken, paketordner, pfade, system
 from opencivil.programm.menue import Menue, paket_aus, verwaist
 from opencivil.projekt.datei import DateiFehler, als_text, beiseitelegen, schreiben
-from opencivil.web.dienst import Antwort
-from opencivil.web.umschlag import fehlerdaten
 
 #: Wie der Zugang in den Einstellungen von Claude heisst: wie er sich selbst.
 ZUGANG = SERVER["name"]
@@ -109,8 +107,19 @@ class Einrichtung:
     den Eintrag im Menue (``menue``), den Zugang in den Einstellungen von
     Claude Desktop (``claude``), und wo es sich merkt, ob es gefragt hat
     (``einstellungen``). Die Orte des Systems gibt :meth:`fuer`; ein Test
-    nimmt leere Ordner.
+    nimmt leere Ordner. Was die Seite tun kann, nennt :meth:`taten`, je Tat
+    ein Weg (:mod:`~opencivil.programm.einstellungen`).
     """
+
+    WEG = "einrichtung"
+
+    #: Was die Seite sieht, wo das Programm aus dem Quellcode laeuft.
+    OHNE_PAKET = ("Das Programm läuft aus dem Quellcode. Ins Menü und in Claude Desktop trägt "
+                  "sich das Paket des Programms ein; Claude Code findet es im Repo über "
+                  ".mcp.json.")
+
+    #: Was eine Tat wirft, wenn sie nicht geht -- ihr Satz geht zur Seite.
+    FEHLER = (DateiFehler,)
 
     paket: Path
     menue: Menue
@@ -136,41 +145,25 @@ class Einrichtung:
     def _zugang(self) -> Dict[str, Any]:
         return zugang_fuer(self.paket, self.welches)
 
-    # -- Wege des Programms ---------------------------------------------------
+    # -- Was die Seite sieht und tut ------------------------------------------
 
-    def zeigen(self, _rumpf: Any = None) -> Antwort:
-        """Was eingerichtet ist, je Eintrag in einem Satz (:meth:`stand`)."""
-        return Antwort(self.stand())
-
-    def aendern(self, rumpf: Any) -> Antwort:
+    def taten(self) -> Tuple[Callable[..., Optional[str]], ...]:
         """
-        Traegt ein oder aus -- ``{"menue": true}``, ``{"claude": false}`` --
-        oder haelt fest, dass die Seite beim Start gefragt und gezeigt hat,
-        was nachgezogen ist (``{"gezeigt": true}``). Die Antwort ist der neue
-        Stand, dazu in ``meldung``, was geschehen ist.
+        Ins Menue und in Claude Desktop ein- oder austragen, und festhalten,
+        dass die Seite beim Start gefragt und gezeigt hat, was nachgezogen ist.
         """
-        taten = {"menue": self._menue, "claude": self._claude, "gezeigt": self._gezeigt}
-        was, an = next(iter(rumpf.items())) if isinstance(rumpf, dict) and len(rumpf) == 1 else ("", 0)
-        if was not in taten or not isinstance(an, bool):
-            return Antwort(fehlerdaten("Erwartet ist eines von «menue», «claude» und «gezeigt», "
-                                       "mit true oder false."), 400)
-        try:
-            meldung = taten[was](an)
-        except DateiFehler as fehler:
-            return Antwort(fehlerdaten(str(fehler)), 409)
-        return Antwort({**self.stand(), "meldung": meldung})
+        return (self.ins_menue, self.in_claude, self.gezeigt)
 
     def stand(self) -> Dict[str, Any]:
         """
         Wo das Paket liegt, ob die Seite schon gefragt hat, wie jeder Eintrag
-        steht (:func:`_stand`), die Zeile fuer Claude Code und was beim Start
-        nachgezogen ist.
+        steht, in der Reihenfolge der Seite (``eintraege``, :func:`_stand`),
+        die Zeile fuer Claude Code und was beim Start nachgezogen ist.
         """
         return {
             "paket": str(self.paket),
             "gefragt": merken.lesen(self.einstellungen).get("gefragt") is True,
-            "menue": self._menue_stand(),
-            "claude": self._claude_stand(),
+            "eintraege": [self._menue_stand(), self._claude_stand()],
             "claude_code": claude_code_zeile(self.paket, self.welches),
             "nachgezogen": list(self.nachgezogen),
         }
@@ -212,18 +205,18 @@ class Einrichtung:
         self.nachgezogen = saetze
         return saetze
 
-    def _gezeigt(self, gezeigt: bool) -> str:
+    def gezeigt(self, gezeigt: bool) -> None:
         """Ob die Seite beim Start gefragt hat -- dann fragt sie nicht wieder, und das Nachgezogene ist gesagt."""
         merken.ergaenzen(self.einstellungen, gefragt=gezeigt)
         if gezeigt:
             self.nachgezogen = []
-        return ""
 
     # -- Das Menue -----------------------------------------------------------
 
     def _menue_stand(self) -> Dict[str, Any]:
         wo = self.menue.wo
-        beschriftung = {"titel": self.menue.titel, "wahl": f"Das Programm {wo} eintragen"}
+        beschriftung = {"tat": self.ins_menue.__name__, "titel": self.menue.titel,
+                        "wahl": f"Das Programm {wo} eintragen"}
         ziel = self.menue.ziel()
         if ziel == self.paket:
             return _stand(True, f"«{NAME}» steht {wo}.", **beschriftung)
@@ -232,7 +225,8 @@ class Einrichtung:
         return _stand(False, f"{satzanfang(wo)} steht das Programm aus {ziel}; «ja» lässt den "
                              f"Eintrag hierher zeigen.", **beschriftung)
 
-    def _menue(self, an: bool) -> str:
+    def ins_menue(self, an: bool) -> str:
+        """Traegt das Programm ins Menue ein oder aus."""
         if an:
             self.menue.schreiben(self.paket)
             return f"Eingetragen in {self.menue.datei}."
@@ -275,7 +269,7 @@ class Einrichtung:
         return sicherung
 
     def _claude_stand(self) -> Dict[str, Any]:
-        beschriftung = {"titel": "Mit Claude Desktop",
+        beschriftung = {"tat": self.in_claude.__name__, "titel": "Mit Claude Desktop",
                         "wahl": "Claude Desktop mit dem Programm rechnen lassen, über MCP"}
         if not self.claude.parent.is_dir():
             return _stand(False, "Claude Desktop ist auf diesem Rechner nicht eingerichtet.",
@@ -293,7 +287,8 @@ class Einrichtung:
         return _stand(False, f"In Claude Desktop heisst schon ein Zugang «{ZUGANG}»: "
                              f"{_zeile(zugang)}. «ja» lässt ihn hierher zeigen.", **beschriftung)
 
-    def _claude(self, an: bool) -> str:
+    def in_claude(self, an: bool) -> str:
+        """Traegt den Zugang in die Einstellungen von Claude Desktop ein oder aus."""
         roh, einstellungen = self._claude_lesen()
         zugaenge = einstellungen.setdefault("mcpServers", {})
         if an:
@@ -308,15 +303,16 @@ class Einrichtung:
         return f"{'Eingetragen' if an else 'Ausgetragen'}.{vorher} {NEU_STARTEN}"
 
 
-def _stand(an: bool, satz: str, *, titel: str, wahl: str, geht: bool = True,
+def _stand(an: bool, satz: str, *, tat: str, titel: str, wahl: str, geht: bool = True,
            falsch: bool = False) -> Dict[str, Any]:
     """
     Wie ein Eintrag steht: ob er auf dieses Programm zeigt, ob er sich
     umschalten laesst, ein Satz dazu, und ob der Satz sagt, dass etwas falsch
-    ist -- dann zeigt ihn die Seite rot. Dazu, wie der Schalter heisst und
-    was er waehlt.
+    ist -- dann zeigt ihn die Seite rot. Dazu, welche Tat ihn umschaltet,
+    wie der Schalter heisst und was er waehlt.
     """
-    return {"an": an, "geht": geht, "satz": satz, "falsch": falsch, "titel": titel, "wahl": wahl}
+    return {"tat": tat, "an": an, "geht": geht, "satz": satz, "falsch": falsch,
+            "titel": titel, "wahl": wahl}
 
 
 # ===========================================================================

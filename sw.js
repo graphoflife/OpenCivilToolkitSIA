@@ -55,7 +55,7 @@ const VORRAT = {
     "web/css/90-python.css?v=bec24d055c16",
     "web/js/ablage.js?v=0f46d913d5f6",
     "web/js/achsen.js?v=d4c7e3f51cd9",
-    "web/js/aktualisierung.js?v=3b107c9492f3",
+    "web/js/aktualisierung.js?v=d8622fd39241",
     "web/js/api.js?v=5b2103d1c970",
     "web/js/app.js?v=764d992c2b68",
     "web/js/apps.js?v=f635443a67ab",
@@ -102,7 +102,7 @@ const VORRAT = {
     "web/js/eb_verlauf.js?v=75d42b0bab7c",
     "web/js/eb_zeichnung.js?v=ee4e558053b0",
     "web/js/editor.js?v=97f3abad7a0d",
-    "web/js/einrichtung.js?v=58140ba0af68",
+    "web/js/einrichtung.js?v=3b218ee189eb",
     "web/js/einstellungen.js?v=33ba9c999b3c",
     "web/js/erdbeben.js?v=134c54fa68a5",
     "web/js/fachwerkmodell.js?v=f7b0fefa5ee3",
@@ -144,7 +144,7 @@ const VORRAT = {
     "web/js/platte_bilder.js?v=9593b50cad99",
     "web/js/plattenkapitel.js?v=b90f26f17fcb",
     "web/js/profilwahl.js?v=24f7035d9359",
-    "web/js/programm.js?v=c901081931d1",
+    "web/js/programm.js?v=eeb133c0e367",
     "web/js/projekte.js?v=b5988fc40a55",
     "web/js/python.js?v=6bf27e517723",
     "web/js/qa_aktionen.js?v=4702c1e51190",
@@ -175,8 +175,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=8eb7bab41ef3",
     "web/js/zustand.js?v=7eeb4c0d8c45",
-    "web/kern/notizbuch.json?v=04e3430865cc",
-    "web/kern/quellen.json?v=01f3d13d9289"
+    "web/kern/notizbuch.json?v=8e8576156b9a",
+    "web/kern/quellen.json?v=3b488440830a"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

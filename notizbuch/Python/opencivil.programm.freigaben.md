@@ -1,5 +1,5 @@
 ---
-erzeugt: c444e716bb86
+erzeugt: 8b57bf94ccfc
 art: modul
 tags: [modul]
 ---
@@ -173,6 +173,7 @@ Was eine Verbindung abbrechen liess, kurz – was oft vorkommt, auf Deutsch.
 
 - `GITHUB = Quelle(liste=f'https://api.github.com/repos{urllib.parse.urlsplit(fas…` – Die Freigaben auf GitHub. Die Liste nennt die neuesten zuerst; dreissig reichen.
 - `ABSENDER = f'{NAME}/{fassung.FASSUNG}'` – Wer fragt: das Programm und seine Fassung – GitHub will einen Absender.
+- `DATENSCHUTZ = 'An GitHub geht nur die Frage nach den Fassungen, keine Projektdaten;…` – Was an GitHub geht, in einem Satz – die Seite sagt ihn beim Schalter «Updates».
 - `WARTEN_S = 30.0` – So lange wartet das Programm auf jede Antwort, in Sekunden, und so gross darf die Liste sein.
 - `LISTE_BYTES = 2000000`
 - `BUENDEL = ('/etc/ssl/certs/ca-certificates.crt', '/etc/pki/tls/certs/ca-bundle.…` – Wo Linux das Buendel der Zertifikate ablegt: Debian und Ubuntu, Fedora und RHEL, openSUSE, Alpine.
