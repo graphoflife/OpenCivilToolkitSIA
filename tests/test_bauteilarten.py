@@ -74,11 +74,12 @@ class TestSinnbilder(unittest.TestCase):
     def setUpClass(cls):
         """
         Die Zeichen, die die Seite kennt: die aus sinnbilder.js und aus den
-        Dateien der Apps, die es laedt und in seine Tafel nimmt -- nicht jede
-        sinnbilder_*.js im Ordner.
+        Dateien der Apps, die es laedt und in seine Tafel nimmt (die Liste
+        hinter `for (const tafel of`) -- nicht jede sinnbilder_*.js im Ordner.
         """
         haupt = (JS / "sinnbilder.js").read_text(encoding="utf-8")
-        genommen = set(re.findall(r"Object\.entries\((\w+)\)", haupt))
+        liste = re.search(r"for \(const tafel of \[([^\]]*)\]\)", haupt)
+        genommen = set(re.findall(r"\w+", liste.group(1)))
         cls.dateien = ["sinnbilder.js"] + [
             datei for name, datei in re.findall(
                 r"^import \{ ZEICHEN as (\w+) \} from '\./(sinnbilder_\w+\.js)';$", haupt, flags=re.M)

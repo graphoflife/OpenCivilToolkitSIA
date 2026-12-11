@@ -223,7 +223,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 ### Phase 6 – Dateien an ihren Nähten
 
 - [x] `bausteine.js` → `maske.js` (2026-12-11)
-- [ ] `sinnbilder.js` je App
+- [x] `sinnbilder.js` je App (2026-12-11)
 - [x] `stahlprofile/tabelle.py` → `zeilen.py` (2026-12-11)
 - [x] `analyse.py` → `zeichnung.py` (2026-12-11)
 - [ ] Die CSS der Bausteine in ein eigenes Blatt

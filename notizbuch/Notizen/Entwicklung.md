@@ -1278,6 +1278,23 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     weist der Kern mit seinem Satz ab, ein leerer Name bleibt der alte,
     die Sandbox ist gesperrt, und «Beispiel laden …» öffnet die
     Beispiele.
+- **6.2 Jede App hat ihre Zeichen in ihrer Datei** (2026-12-11).
+  - `web/js/sinnbilder.js` hatte 924 Zeilen. Nur Mauerwerk und Böschung,
+    die zuletzt dazukamen, hatten ihre Zeichen in einer eigenen Datei;
+    jedes neue Zeichen einer älteren App brachte die Datei näher an 1000
+    Zeilen.
+  - Jetzt hat jede App ihre Datei, `sinnbilder_<app>.js`: ihr Knopf
+    links, ihre Kacheln, die Werkzeuge ihres Zeichenfensters und die
+    Bilder der Stellungen ihrer Schalter. In `sinnbilder.js` (312 Zeilen)
+    bleibt, was mehr als eine App zeigt – etwa die Kacheln der Nachweise,
+    die Platte und Querschnittsanalyse teilen, oder «Lastfälle» –, die
+    Knöpfe oben und die Rechenarten.
+  - Ein Diagramm sagt `achsen: true`, statt den Pfad der Achsen aus
+    `sinnbilder.js` zu holen: so braucht keine Datei einer App einen
+    Import.
+  - Nichts sieht anders aus. Geprüft: alle 208 Zeichen, vorher und
+    nachher gezeichnet, sind gleich; im Browser zeigt jede App ihre
+    Zeichen und jedes Fenster ihrer Kacheln ohne Fehler.
 
 ---
 

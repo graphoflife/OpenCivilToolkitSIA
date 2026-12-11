@@ -404,23 +404,23 @@ Fertig und getestet (am 2026-11-21: 2145 Tests):
 | `web/js/kern.js`, `kern_arbeiter.js` | Pyodide-Hülle darum, in einem eigenen Faden, für die Seite ohne Server |
 | `sw.js`, `web/js/offline.js`, `web/manifest.webmanifest` | die Seite ohne Netz und als App: der Service Worker, wo er angemeldet wird, was ein installiertes Fenster zeigt |
 | `web/js/` | Oberfläche in reinem JavaScript, ohne Bauschritt |
-| `web/js/kapitel.js`, `fenster.js`, `sinnbilder.js`, `nachweise.js` | die Kapitel der Platte als Knöpfe mit Zeichen, ihre Eingaben in einem Fenster über der Tafel |
+| `web/js/kapitel.js`, `fenster.js`, `sinnbilder.js`, `sinnbilder_platte.js`, `nachweise.js` | die Kapitel der Platte als Knöpfe mit Zeichen, ihre Eingaben in einem Fenster über der Tafel; in `sinnbilder.js` die Zeichen, die mehr als eine App zeigt, in `sinnbilder_<app>.js` die einer App |
 | `web/js/haftung.js` | der Haftungsausschluss beim ersten Öffnen, bis «Verstanden», und unter «Über» in der Fussleiste |
 | `web/js/cad_*.js` | das Zeichenfenster, allgemein: Ansicht, Knoten und Elemente, Punkteingabe, Befehle, Auswahl, die Seitenleiste neben der Zeichnung; im Raum die Ansichten, das Drehen und die Arbeitsebene (`cad_raum.js`) |
 | `web/js/qa_zeichnung.js`, `qa_uebersicht.js`, `qa_vorlagen.js` | was es in der Querschnittsanalyse zeichnet, die Liste darunter und die Werkzeuge, die an einem Punkt einsetzen: Stahlprofil, Blechverbunddecke, Vorlage |
-| `web/js/querschnittsanalyse.js`, `qa_diagramme.js` | ihre übrige Eingabe und ihre Diagramme |
+| `web/js/querschnittsanalyse.js`, `qa_diagramme.js`, `sinnbilder_querschnittsanalyse.js` | ihre übrige Eingabe, ihre Diagramme und ihre Zeichen |
 | `web/js/bs_zeichnung.js`, `bs_symbole.js` | was es im Balkensystem zeichnet: Stäbe, Lager, Federn, Gelenke, Lasten |
 | `web/js/bs_eigenschaften.js`, `bs_teile.js` | die Seitenleiste des Balkensystems -- die Felder des Gewählten, mehrere zugleich mit «Var» -- und was Zeichnung, Fenster und Panels gemeinsam brauchen |
-| `web/js/balkensystem.js`, `bs_texte.js`, `bs_diagramme.js` | die übrige Eingabe des Balkensystems, eben und im Raum, ihre Texte je Art und seine Ergebnisse |
-| `web/js/decke.js`, `dk_zeichnung.js`, `dk_eigenschaften.js` | die Eingabe einer Decke, was das Zeichenfenster von ihr zeichnet und seine Seitenleiste |
+| `web/js/balkensystem.js`, `bs_texte.js`, `bs_diagramme.js`, `sinnbilder_balkensystem.js` | die übrige Eingabe des Balkensystems, eben und im Raum, ihre Texte je Art, seine Ergebnisse und seine Zeichen |
+| `web/js/decke.js`, `dk_zeichnung.js`, `dk_eigenschaften.js`, `sinnbilder_decke.js` | die Eingabe einer Decke, was das Zeichenfenster von ihr zeichnet, seine Seitenleiste und ihre Zeichen |
 | `web/js/dk_grundriss.js`, `dk_ergebnis.js` | ihr Grundriss mit Aufteilung und Streifen, und ihre Ergebnisbilder |
-| `web/js/fachwerkmodell.js`, `fw_zeichnung.js`, `fw_bild.js`, `fw_suche.js` | die Eingabe eines Fachwerkmodells, sein Zeichenfenster mit der Seitenleiste, sein Bild mit dem Fachwerk und die Suche, die den Kern Runde um Runde fragt |
+| `web/js/fachwerkmodell.js`, `fw_zeichnung.js`, `fw_bild.js`, `fw_suche.js`, `sinnbilder_fachwerkmodell.js` | die Eingabe eines Fachwerkmodells, sein Zeichenfenster mit der Seitenleiste, sein Bild mit dem Fachwerk, die Suche, die den Kern Runde um Runde fragt, und seine Zeichen |
 | `web/js/mauerwerk.js`, `mw_zeichnung.js`, `mw_bild.js`, `sinnbilder_mauerwerk.js` | die Eingabe einer Wand aus Mauerwerk, ihr Zeichenfenster mit der Seitenleiste, ihr Bild mit Stürzen, Rändern und Pfeilern, und ihre Zeichen |
 | `web/js/boeschung.js`, `bo_zeichnung.js`, `bo_bild.js`, `bo_hang.js`, `sinnbilder_boeschung.js` | die Eingabe einer Böschung mit den Kacheln «Nachweis» und «Erdbeben», ihr Hang als unendlich lange Böschung mit Skizze und Feldern, ihr Zeichenfenster mit dem Boden jeder Schicht, dem Radius jedes Gleitkreises, den Gleitpolygonen, den Feldern jedes Suchrasters und den Werten der Lasten, Wände und Anker in der Seitenleiste, ihr Bild mit den Schichten, dem Grundwasser vor und nach einer raschen Absenkung, Lasten, Wänden, Ankern, den Gleitflächen und den Farbfeldern, und ihre Zeichen |
-| `web/js/grundbruch.js`, `gb_zeichnung.js` | die Eingabe eines Grundbruchs und das Bild seiner Situation |
-| `web/js/setzung.js`, `sz_zeichnung.js`, `gb_skizze.js` | die Eingabe einer Setzung, das Bild ihrer Situation und die Bausteine, die die Bilder des Grundbaus teilen |
-| `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js` | die Eingabe eines Pfahls, das Bild seiner Situation und seine Verläufe über die Tiefe |
-| `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften und daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe |
+| `web/js/grundbruch.js`, `gb_zeichnung.js`, `sinnbilder_grundbruch.js` | die Eingabe eines Grundbruchs, das Bild seiner Situation und seine Zeichen |
+| `web/js/setzung.js`, `sz_zeichnung.js`, `gb_skizze.js`, `sinnbilder_setzung.js` | die Eingabe einer Setzung, das Bild ihrer Situation, die Bausteine, die die Bilder des Grundbaus teilen, und ihre Zeichen |
+| `web/js/pfahl.js`, `pf_zeichnung.js`, `pf_verlauf.js`, `sinnbilder_pfahl.js` | die Eingabe eines Pfahls, das Bild seiner Situation, seine Verläufe über die Tiefe und seine Zeichen |
+| `web/js/erdbeben.js`, `eb_zeichnung.js`, `eb_verlauf.js`, `sinnbilder_erdbeben.js` | die Eingabe eines Gebäudes im Erdbeben, seine Ansicht je Richtung mit den Massen und Kräften, daneben der Kern je Geschoss mit Querkraft und Moment über die Höhe, und seine Zeichen |
 | `web/js/python.js`, `konsole.js`, `variablen.js`, `zeichnen.js` | die App «Python»: Code und Konsole, der Faden der Sitzung, die Variablen rechts, die Diagramme |
 
 Wie das zusammenhängt und warum es so gebaut ist, steht in
