@@ -6,21 +6,19 @@ Bibliothek. Ob er liest, was Obsidian liest, pruefen hier feste Faelle -- und
 jede Seite des Notizbuchs: jede zerlegt sich, und jeder Link einer erzeugten
 Seite fuehrt zu einer Seite und zu ihrem Abschnitt.
 
-Das Modul wird node als ``data:``-Adresse gegeben -- ohne Kopie, ohne
-Zwischendatei. Ohne node wird uebersprungen.
+Das Modul wird node als ``data:``-Adresse gegeben, ohne Kopie der Seite
+(:mod:`tests.node`). Ohne node wird uebersprungen.
 """
 
 import base64
 import json
-import shutil
-import subprocess
 import unittest
 from pathlib import Path
 
 from opencivil.notizbuch import tresor
+from tests.node import NODE, ausfuehren
 
 WURZEL = Path(__file__).resolve().parents[1]
-NODE = shutil.which("node")
 
 #: Was node tut: jede Seite zerlegen, dazu die Anker ihrer Ueberschriften
 #: und jeden Link -- mit dem Anker so, wie die Seite ihn vergleicht.
@@ -58,12 +56,7 @@ process.stdout.write(JSON.stringify(heraus));
 def zerlegt(texte: dict) -> dict:
     """Je Name: ``{baum, links, anker}`` -- oder ``{fehler}``."""
     modul = base64.b64encode((WURZEL / "web" / "js" / "markdown.js").read_bytes()).decode()
-    lauf = subprocess.run(
-        [NODE, "--input-type=module", "-e", PROGRAMM % modul],
-        input=json.dumps(texte), capture_output=True, text=True, timeout=120)
-    if lauf.returncode:
-        raise AssertionError(lauf.stderr)
-    return json.loads(lauf.stdout)
+    return ausfuehren(PROGRAMM % modul, eingabe=json.dumps(texte), timeout=120)
 
 
 def T(text):

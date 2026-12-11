@@ -1346,6 +1346,12 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Programms haben die vier Pakete Byte für Byte denselben Inhalt wie
     vorher, und das Paket für Linux startet ausgepackt in einem leeren
     Benutzerordner.
+  - Die erste Probe auf den Rechnern von GitHub (`probe-2026-12-11`) war
+    unter Linux und auf beiden Macs grün. Unter Windows brach ein Test
+    der Seite ab, nicht das Programm: drei Tests gaben node ihr Programm
+    auf der Befehlszeile mit, und Windows nimmt dort höchstens 32 767
+    Zeichen – `zustand.js` war in diesem Umbau darüber hinausgewachsen.
+    Jetzt bekommt node das Programm als Datei (`tests/node.py`).
 
 ---
 

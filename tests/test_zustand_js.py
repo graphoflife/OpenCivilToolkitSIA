@@ -10,21 +10,19 @@ Kennung, und ein neuer Eintrag und eine Kopie heissen wie im Kern. Eine
 Antwort des Kerns gilt nur fuer den Stand, zu dem gefragt wurde. Was eine
 Tat aendern wuerde, laesst sich vormerken, ohne dass sie es aendert.
 
-Das Modul wird node als ``data:``-Adresse gegeben, wie in
-``test_arten_js.py``. Ohne node wird uebersprungen.
+Das Modul wird node als ``data:``-Adresse gegeben (:mod:`tests.node`).
+Ohne node wird uebersprungen.
 """
 
 import base64
 import json
-import shutil
-import subprocess
 import unittest
 from pathlib import Path
 
 from opencivil.projekt.namen import naechster_name
+from tests.node import NODE, ausfuehren
 
 WURZEL = Path(__file__).resolve().parents[1]
-NODE = shutil.which("node")
 
 PROGRAMM = r"""
 const z = await import('data:text/javascript;base64,%s');
@@ -141,12 +139,7 @@ class TestEintraegeUeberIhreKennung(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         modul = base64.b64encode((WURZEL / "web" / "js" / "zustand.js").read_bytes()).decode()
-        programm = f"const NAMEN = {json.dumps(NAMEN)};\n" + PROGRAMM % modul
-        lauf = subprocess.run([NODE, "--input-type=module", "-e", programm],
-                              capture_output=True, text=True, timeout=60)
-        if lauf.returncode:
-            raise AssertionError(lauf.stderr)
-        cls.ergebnis = json.loads(lauf.stdout)
+        cls.ergebnis = ausfuehren(f"const NAMEN = {json.dumps(NAMEN)};\n" + PROGRAMM % modul)
 
     def test_der_start_legt_die_mappe_ab(self):
         """Das gezeigte Projekt gehoert zur Mappe; abgelegt wird sie, nicht das Projekt."""
