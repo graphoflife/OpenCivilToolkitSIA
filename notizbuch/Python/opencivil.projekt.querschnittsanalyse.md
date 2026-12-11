@@ -1,5 +1,5 @@
 ---
-erzeugt: 69fb395d1031
+erzeugt: f9cd8e8b218a
 art: modul
 tags: [modul]
 ---
@@ -225,10 +225,12 @@ Ein Knoten aus einem Punkt `[y, z]` – oder die Kennung, wenn schon eine dasteh
 #### QuerschnittsanalyseEintrag._kennung
 
 ```python
-def _kennung(self, vorsilbe: str) -> str
+def _kennung(self, liste: str) -> str
 ```
 
-Die naechste Kennung – alle Linien zaehlen gemeinsam, ob Bewehrung, Wand oder Hilfslinie.
+Die naechste Kennung eines Elements der Liste `liste`. Listen mit
+derselben Vorsilbe zaehlen gemeinsam: alle Linien, ob Bewehrung, Wand,
+Hilfslinie oder Schnitt ([[opencivil.projekt.qa_elemente#Konstanten|.qa_elemente.VORSILBEN]]).
 
 #### QuerschnittsanalyseEintrag.polygon
 

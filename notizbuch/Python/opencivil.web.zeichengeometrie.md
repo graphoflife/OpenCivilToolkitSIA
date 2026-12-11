@@ -1,5 +1,5 @@
 ---
-erzeugt: 006efff91e76
+erzeugt: 576817a35c2e
 art: modul
 tags: [modul]
 ---
@@ -70,6 +70,12 @@ nichts fehlt oder keine Decke gezeichnet ist
 `gueltig` heisst: die Zeichnung rechnet. Eine Spannung ueber der
 Grenze der Norm steht rot am Glied, haelt die Rechnung aber nicht an –
 gerechnet wird mit den Zahlen des Benutzers.
+
+Was der Kern je Element weiss, steht unter dem Namen seiner Liste in der
+Analyse – `flaechen`, `stablinien`, `schubwaende` wie `staebe`
+–, je mit `kennung` und `element`, dem Namen im Bericht. Bis
+2026-12-11 hiessen drei davon anders, und die Seite zaehlte sie von Hand
+auf.
 
 ### _schnitte
 

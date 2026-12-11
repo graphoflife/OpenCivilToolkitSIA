@@ -16,15 +16,19 @@
  * Bis 2026-11-27 konnte das nur das Profil, und die Zeichnung fragte an
  * acht Stellen eigens nach ihm.
  *
- * JEDE ART SAGT (neben dem, was das allgemeine Fenster von ihr wissen will):
+ * JEDE ART SAGT -- neben dem, was jede Art der Analyse sagt (qa_elemente.js):
  *   flaeche        wie ihre Fläche aussieht: `klasse`, beim Profil mit
  *                  `fill-rule`, damit sein Loch ausgespart bleibt
- *   darueber(...)  was über allen Flächen zu ihr gehört, oder nichts
- *   felder(...)    ihre Felder in der Seitenleiste, wie `felderVon`
- *   info(info)     was der Kern zu einer gewählten weiss, als Zeilen
- *   titel(e)       was sie ist, für den Titel des Fensters -- ohne e: mehrere
+ *   darueber(a, e, k)
+ *                  was über allen Flächen zu ihr gehört, oder nichts -- `k`
+ *                  wie bei `bild`
  *   lage           was ihr Knoten ist, vor «y» und «z»: «Mitte », «Ecke »
+ * Ihr `bild` ist ein Punkt an ihrem Knoten, solange der Kern ihren Umriss
+ * nicht kennt (`ohneUmriss`).
  */
+
+import { mitTitel } from './cad_app.js';
+import { stabKreis } from './qa_elemente.js';
 
 /**
  * Was der Kern zuletzt über das Element `e` der Art `art` sagte -- auch in
@@ -60,14 +64,26 @@ export function aussenVon(a, arten, z) {
 }
 
 /**
+ * Ein Element, dessen Umriss der Kern nicht kennt -- vor seiner ersten
+ * Antwort, ein Profil, das die Tabelle nicht hat --, zeigt ein Punkt an
+ * seinem Knoten, mit seinen Meldungen als Titel.
+ */
+export function ohneUmriss(a, art, e, k) {
+  const p = k.ort(e.knoten);
+  if (!p || umrissVon(a, art, e)) return [];
+  return [mitTitel(stabKreis(a, p, 0, k.klassen(e.kennung, art.flaeche.klasse)), k.texte(e.kennung))];
+}
+
+/**
  * Setzt ein Element `e` der Art `art` mit seinem Knoten an `p` ein -- an
- * einen neuen Knoten oder einen, der dort liegt -- und wählt es.
+ * einen neuen Knoten oder einen, der dort liegt -- und wählt es. Die
+ * Vorsilbe seiner Kennung kennt das Fenster vom Kern.
  */
 export function umrissEinsetzen(a, art, e, p) {
   let neu = null;
   a.aendern((z) => {
     const knoten = a.modell.knotenAn(z, p);
-    neu = a.modell.naechsteKennung(z, art.vorsilbe);
+    neu = a.modell.naechsteKennung(z, a.modell.artVon.get(art.liste).vorsilbe);
     z[art.liste] = [...(z[art.liste] || []), { ...structuredClone(e), kennung: neu, knoten }];
   }, { auswahl: () => [neu] });
 }

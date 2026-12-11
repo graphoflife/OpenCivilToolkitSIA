@@ -23,13 +23,13 @@
  * die Decke, unten breiter als ihr Abstand --, sagt er, wenn das Feld fragt.
  */
 
-import { materialliste } from './bausteine.js';
 import { pfad, zahlText } from './cad_ansicht.js';
 import { zahlfeldMitVar } from './cad_app.js';
 import { cadZeile } from './cad_palette.js';
 import { el, svgEl } from './dom.js';
+import { stoffzeile } from './qa_elemente.js';
 import { skizze } from './qa_skizze.js';
-import { gesehen } from './qa_umriss.js';
+import { gesehen, ohneUmriss } from './qa_umriss.js';
 import { feldangabe } from './zustand.js';
 
 /** Die Masse einer Decke, in der Folge ihrer Felder, je mit dem Schritt der Pfeile. */
@@ -39,25 +39,26 @@ export const MASSE = [['h', 10], ['rippen', 1], ['h_p', 5], ['b_s', 10], ['b_o',
 export const STOFFE = [['beton', 'Beton'], ['blech', 'Blech']];
 
 /**
- * Die Art der Elemente, für das allgemeine Fenster: ein Punkt mit einem
- * Umriss vom Kern -- ihrem Beton --, darüber die Linie ihres Blechs.
- * Gefangen wird an jeder Ecke des Betons.
+ * Die Art der Elemente (qa_elemente.js): ein Punkt mit einem Umriss vom Kern
+ * (qa_umriss.js) -- ihrem Beton --, darüber die Linie ihres Blechs. Gefangen
+ * wird an jeder Ecke des Betons.
  */
 export const BLECHDECKE = {
-  liste: 'blechdecken', klasse: 'blechdecke', form: 'punkt', vorsilbe: 'B', rang: 5,
+  liste: 'blechdecken', klasse: 'blechdecke', form: 'punkt', rang: 5,
   flaeche: { klasse: 'cad-beton' },
   darueber: blechlinie,
   felder: deckenFelder,
   info: deckenInfo,
   titel: () => 'Blechverbunddecke',
+  bild: (a, e, k) => ohneUmriss(a, BLECHDECKE, e, k),
   lage: 'Ecke ',
 };
 
 /** Die Linie des Blechs einer Decke im Bild -- oder null, solange der Kern sie nicht kennt. */
-function blechlinie(a, e, klassen) {
+function blechlinie(a, e, k) {
   const g = gesehen(a, BLECHDECKE, e);
   return g && svgEl('path', {
-    d: pfad(a.v, g.info.blech.map(g.schieben), false), class: klassen(e.kennung, 'cad-profilblech'),
+    d: pfad(a.v, g.info.blech.map(g.schieben), false), class: k.klassen(e.kennung, 'cad-profilblech'),
   });
 }
 
@@ -73,28 +74,21 @@ function massfeld(feld, schritt, wert, setzen) {
   }), angabe.einheit || '');
 }
 
-/** Die Zeile eines Materials der Decke -- von den Arten, die ihr Feld nimmt. */
-function stoffzeile(feld, beschriftung, gewaehlt, setzen) {
-  return cadZeile(beschriftung, materialliste({
-    art: feldangabe('blechdecke', feld).stoffe, gewaehlt, setzen,
-  }));
-}
-
 /**
- * Die Felder einer Decke -- für eine gewählte wie für mehrere, wie
- * `felderVon` in qa_zeichnung.js. `info` ist, was der Kern zu einer
- * einzelnen weiss: mit ihm steht ihre Rippe mit den Massen darüber.
+ * Die Felder einer Decke -- für eine gewählte wie für mehrere
+ * (qa_elemente.js). `info` ist, was der Kern zu einer einzelnen weiss: mit
+ * ihm steht ihre Rippe mit den Massen darüber.
  */
-export function deckenFelder(wert, setzen, info = null) {
+function deckenFelder(wert, setzen, info = null) {
   return [
     info?.rippe ? el('div.cad-rippenbild', {}, [skizze(info.rippe, 200, 120)]) : null,
-    ...STOFFE.map(([feld, beschriftung]) => stoffzeile(feld, beschriftung, wert(feld), setzen(feld))),
+    ...STOFFE.map(([feld, beschriftung]) => stoffzeile('blechdecke', feld, wert, setzen, { beschriftung })),
     ...MASSE.map(([feld, schritt]) => massfeld(feld, schritt, wert(feld), setzen(feld))),
   ];
 }
 
 /** Was der Kern zu einer gezeichneten Decke weiss: ihre Breite, d_p, b_0 und das Blech. */
-export function deckenInfo(info) {
+function deckenInfo(info) {
   if (!info) return [];
   const w = info.werte;
   return [

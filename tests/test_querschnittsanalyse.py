@@ -134,7 +134,7 @@ class TestKnoten(unittest.TestCase):
         self.assertEqual(d["meldungen"][0]["elemente"], ["L1"])
         self.assertIn("K99", d["meldungen"][0]["text"])
         # Die übrigen Elemente heissen weiter wie vorher.
-        self.assertEqual([l["element"] for l in d["linien"]], ["Linie 2"])
+        self.assertEqual([l["element"] for l in d["stablinien"]], ["Linie 2"])
         # Die Analyse rechnet nicht, das Projekt schon: der Hinweis nennt den Knoten.
         e = p.rechnen()
         self.assertIn("a1", e.aufbau.unfertige)
@@ -501,8 +501,8 @@ class TestGeometrieEndpunkt(unittest.TestCase):
         self.assertEqual(d["meldungen"], [])
         self.assertAlmostEqual(d["brutto"]["z_S"], 300.0)
         # Unten drei Stäbe auf 200 mm: zwei Felder zu 100 mm.
-        self.assertEqual(d["linien"][0]["felder"], 2)
-        self.assertAlmostEqual(d["linien"][0]["teilung"], 100.0)
+        self.assertEqual(d["stablinien"][0]["felder"], 2)
+        self.assertAlmostEqual(d["stablinien"][0]["teilung"], 100.0)
 
     def test_alle_meldungen_auf_einmal(self):
         p = projekt()
@@ -570,8 +570,8 @@ class TestGeometrieEndpunkt(unittest.TestCase):
 
     def test_ohne_ueberdeckung_nichts_dazu(self):
         d = self.frage(projekt()).daten
-        self.assertIsNone(d["polygone"][0]["ueberdeckung"])
-        self.assertTrue(all(l["ueberdeckt"] is None for l in d["linien"]))
+        self.assertIsNone(d["flaechen"][0]["ueberdeckung"])
+        self.assertTrue(all(l["ueberdeckt"] is None for l in d["stablinien"]))
 
     def test_ueberdeckung(self):
         """
@@ -584,11 +584,11 @@ class TestGeometrieEndpunkt(unittest.TestCase):
         a.flaechen[0].ueberdeckung = 30.0
         a.stab(0, 0, durchmesser=20, stahl="s1")
         d = self.frage(p).daten
-        self.assertEqual(sorted(map(tuple, d["polygone"][0]["ueberdeckung"])),
+        self.assertEqual(sorted(map(tuple, d["flaechen"][0]["ueberdeckung"])),
                          [(30, 30), (30, 570), (270, 30), (270, 570)])
         self.assertEqual(d["staebe"][0]["ueberdeckt"], [40.0, 40.0])
         lagen = {k.kennung: [k.y, k.z] for k in a.knoten}
-        for l, info in zip(a.stablinien, d["linien"]):
+        for l, info in zip(a.stablinien, d["stablinien"]):
             self.assertEqual(info["ueberdeckt"], [lagen[l.von], lagen[l.bis]])
 
     def test_zellen_wie_im_nachweis(self):

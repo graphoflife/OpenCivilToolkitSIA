@@ -41,6 +41,7 @@ import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el, melden, svgEl, zahlfeld } from './dom.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
 import { BLECHDECKE, MASSE, STOFFE } from './qa_blechdecke.js';
+import { flaechenklasse } from './qa_elemente.js';
 import { PROFIL, drehZeilen } from './qa_profile.js';
 import { skizze } from './qa_skizze.js';
 import { umrissEinsetzen } from './qa_umriss.js';
@@ -165,15 +166,14 @@ function einsetzBefehl(name, hinweis) {
  * Was die Seitenleiste zu einem der drei Werkzeuge zeigt -- `{inhalt,
  * schluessel}` wie die Vorgaben der anderen Werkzeuge (qa_zeichnung.js).
  * `vorgaben` sind die der Zeichnung, geprüft gegen das Projekt: aus ihrem
- * Material sind die Flächen, aus ihrem Stahl die Bewehrung. Wie eine Fläche
- * aussieht, sagt `flaechenklasse(material)`.
+ * Material sind die Flächen, aus ihrem Stahl die Bewehrung.
  *
  * Gebaut wird nur, wenn sich mehr als ein Mass geändert hat: die
  * Seitenleiste fragt bei jedem Zeichnen danach, und jeder Bau fragt den Kern
  * nach der Skizze. Ein Mass ändert nur die Skizze (`holen`); eine andere
  * Vorlage oder ein Material baut alles neu (`neu`).
  */
-export function vorlagenInhalt(a, name, { vorgaben, flaechenklasse }) {
+export function vorlagenInhalt(a, name, vorgaben) {
   const schluessel = JSON.stringify([
     name, a.qa.vorlagenstand || 0, vorgaben.flaechen.material, vorgaben.stablinien.stahl,
   ]);
@@ -213,7 +213,7 @@ export function vorlagenInhalt(a, name, { vorgaben, flaechenklasse }) {
     stahlprofil: () => profilvorlage(a, neu, holen),
     blechdecke: () => deckenvorlage(a, neu, holen),
   };
-  art = eigene[name]?.() || flaechenvorlage(a, { vorgaben, flaechenklasse, neu, holen });
+  art = eigene[name]?.() || flaechenvorlage(a, { vorgaben, neu, holen });
   a.qa.vorlagen = {
     schluessel,
     art,
@@ -316,7 +316,7 @@ function lagenZeile(lage, masse, holen) {
  * Die Überdeckung zählt für Stäbe und Wände: sie ist nur gesperrt, wenn
  * beide aus sind.
  */
-function flaechenvorlage(a, { vorgaben, flaechenklasse, neu, holen }) {
+function flaechenvorlage(a, { vorgaben, neu, holen }) {
   const w = wahlVon(a);
   const v = gewaehlteVorlage(a);
   const { material } = vorgaben.flaechen;

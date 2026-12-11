@@ -85,6 +85,12 @@ def geometrie(eintrag, projekt) -> dict:
     ``gueltig`` heisst: die Zeichnung rechnet. Eine Spannung ueber der
     Grenze der Norm steht rot am Glied, haelt die Rechnung aber nicht an --
     gerechnet wird mit den Zahlen des Benutzers.
+
+    Was der Kern je Element weiss, steht unter dem Namen seiner Liste in der
+    Analyse -- ``flaechen``, ``stablinien``, ``schubwaende`` wie ``staebe``
+    --, je mit ``kennung`` und ``element``, dem Namen im Bericht. Bis
+    2026-12-11 hiessen drei davon anders, und die Seite zaehlte sie von Hand
+    auf.
     """
     stoffe = {m.kennung: (m.art, m.anzeigename) for m in projekt.materialien}
     elemente = eintrag.elemente()
@@ -202,7 +208,7 @@ def geometrie(eintrag, projekt) -> dict:
         "meldungen": vorab + [{"text": m.text, "elemente": list(m.elemente),
                                "fehler": m.fehler} for m in z.meldungen] + glieder.grenzen
                      + ohne_schnitt,
-        "polygone": [
+        "flaechen": [
             {"element": f["name"], "kennung": f["kennung"], "tiefe": tiefe.get(f["kennung"], 0),
              "aussparung": not z.traegt[i],
              "ueberdeckung": (als_liste(ueberdeckungspolygon(f["punkte"], c[i], beton[i]))
@@ -216,8 +222,8 @@ def geometrie(eintrag, projekt) -> dict:
         "staebe": [{"element": s["name"], "kennung": s["kennung"], "im_beton": gut,
                     "ueberdeckt": punkt_ueberdeckt(s["lage"], s["durchmesser"])}
                    for s, gut in zip(elemente.staebe, z.staebe)],
-        "linien": linien,
-        "waende": [
+        "stablinien": linien,
+        "schubwaende": [
             {"element": w["name"], "kennung": w["kennung"], "gut": gut,
              "laenge": math.dist(w["von"], w["bis"]),
              # In mm²/m, wie die Liste ihn zeigt.

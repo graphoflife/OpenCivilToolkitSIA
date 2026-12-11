@@ -301,9 +301,9 @@
     "opencivil/projekt/platte.py": "1f0182c374dd",
     "opencivil/projekt/profile.py": "9bf6ade0035b",
     "opencivil/projekt/projekt.py": "2b6a8166ab3c",
-    "opencivil/projekt/qa_elemente.py": "e01d7f1f6d63",
+    "opencivil/projekt/qa_elemente.py": "b59239682107",
     "opencivil/projekt/qa_lastfaelle.py": "60888f1fb70b",
-    "opencivil/projekt/querschnittsanalyse.py": "dee8f0344e31",
+    "opencivil/projekt/querschnittsanalyse.py": "250e428b9147",
     "opencivil/projekt/schubfluss.py": "d2a2f49a06f2",
     "opencivil/projekt/setzung.py": "48d0b57f306a",
     "opencivil/projekt/skript.py": "5cfa759d4a84",
@@ -390,7 +390,7 @@
     "opencivil/web/erdbebendaten.py": "f0a6bdd72b7d",
     "opencivil/web/fachwerkdaten.py": "9ce59660d050",
     "opencivil/web/grundbruchdaten.py": "cc72a026e09e",
-    "opencivil/web/katalogdaten.py": "4307bfc250b0",
+    "opencivil/web/katalogdaten.py": "c752caf414a0",
     "opencivil/web/loesungsdaten.py": "d9a28c9be6b9",
     "opencivil/web/mauerwerkdaten.py": "40f492d8a3b8",
     "opencivil/web/pfahldaten.py": "24030300e303",
@@ -402,7 +402,7 @@
     "opencivil/web/umschlag.py": "9106885a9457",
     "opencivil/web/werkstoffkurven.py": "841417741af0",
     "opencivil/web/zeichendaten.py": "89f26034811f",
-    "opencivil/web/zeichengeometrie.py": "7b7cbaf6c25e"
+    "opencivil/web/zeichengeometrie.py": "c27baae57c8e"
   },
   "pakete": {
     "dateutil": "python-dateutil",

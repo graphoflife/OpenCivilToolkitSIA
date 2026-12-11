@@ -20,27 +20,30 @@
  */
 
 import {
-  VAR, hakenSchalter, materialliste, mitVar, wahlBlock, wahlSchalter,
+  VAR, hakenSchalter, mitVar, wahlBlock, wahlSchalter,
 } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
 import { jaNein } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
 import { groessenZeilen, reihenSchalter } from './profilwahl.js';
-import { feldangabe, katalog } from './zustand.js';
+import { stoffzeile } from './qa_elemente.js';
+import { ohneUmriss } from './qa_umriss.js';
+import { katalog } from './zustand.js';
 
 /**
- * Die Art der Elemente, für das allgemeine Fenster: ein Punkt mit einem
- * Umriss vom Kern (qa_umriss.js), aus Baustahl, sein Loch gerade-ungerade
- * ausgespart. Gefangen wird an den Ecken und Seitenmitten seines Rahmens.
- * Liegen Ecken aufeinander, kommt das Profil nach den Flächen dran.
+ * Die Art der Elemente (qa_elemente.js): ein Punkt mit einem Umriss vom Kern
+ * (qa_umriss.js), aus Baustahl, sein Loch gerade-ungerade ausgespart.
+ * Gefangen wird an den Ecken und Seitenmitten seines Rahmens. Liegen Ecken
+ * aufeinander, kommt das Profil nach den Flächen dran.
  */
 export const PROFIL = {
-  liste: 'profile', klasse: 'profil', form: 'punkt', vorsilbe: 'R', rang: 5,
+  liste: 'profile', klasse: 'profil', form: 'punkt', rang: 5,
   flaeche: { klasse: 'cad-baustahl', 'fill-rule': 'evenodd' },
   felder: profilFelder,
   info: profilInfo,
   titel: (e) => (e ? e.profil : 'Stahlprofil'),
+  bild: (a, e, k) => ohneUmriss(a, PROFIL, e, k),
   lage: 'Mitte ',
 };
 
@@ -67,11 +70,10 @@ export function drehZeilen(wert, setzen, info = null) {
 }
 
 /**
- * Die Felder eines Profils -- für ein gewähltes wie für mehrere, wie
- * `felderVon` in qa_zeichnung.js. `info` ist, was der Kern zu einem
- * einzelnen weiss.
+ * Die Felder eines Profils -- für ein gewähltes wie für mehrere
+ * (qa_elemente.js). `info` ist, was der Kern zu einem einzelnen weiss.
  */
-export function profilFelder(wert, setzen, info = null) {
+function profilFelder(wert, setzen, info = null) {
   const profil = wert('profil');
   return [
     wahlBlock('Reihe', reihenSchalter(profil, setzen('profil'), '.cad-wahl')),
@@ -80,15 +82,13 @@ export function profilFelder(wert, setzen, info = null) {
       text: 'Die gewählten sind verschiedene Profile – eine Reihe wählen, dann gilt für alle ihr kleinstes, '
         + 'beim Vollstahl seine Vorgabe.',
     }) : null,
-    cadZeile('Stahl', materialliste({
-      art: feldangabe('profil', 'stahl').stoffe, gewaehlt: wert('stahl'), setzen: setzen('stahl'),
-    })),
+    stoffzeile('profil', 'stahl', wert, setzen),
     ...drehZeilen(wert, setzen, info),
   ];
 }
 
 /** Was der Kern zu einem gezeichneten Profil weiss -- seine Masse von aussen und seine Fläche. */
-export function profilInfo(info) {
+function profilInfo(info) {
   if (!info) return [];
   return [el('p.cad-info', {
     text: `${zahlText(info.breite)} × ${zahlText(info.hoehe)} mm · A = ${zahlText(info.A, 0)} mm²`,

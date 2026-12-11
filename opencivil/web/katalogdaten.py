@@ -48,7 +48,7 @@ from opencivil.projekt.decke import VORSILBEN as DECKENVORSILBEN
 from opencivil.projekt.felder import wahl_von
 from opencivil.projekt.feldkatalog import eintragsklassen, feldangaben
 from opencivil.projekt.projekt import Projekt
-from opencivil.projekt.qa_elemente import SCHNITTE
+from opencivil.projekt.qa_elemente import SCHNITTE, VORSILBEN as QA_VORSILBEN
 from opencivil.querschnitt import profilblech
 from opencivil.querschnitt.bauweise import BEWEHRT
 from opencivil.querschnitt.geometrie import VERSCHMIERT, Linienart
@@ -275,6 +275,8 @@ def katalog() -> dict:
         },
         # Die Wahlmoeglichkeiten der Querschnittsanalyse, mit Beschriftung.
         "querschnittsanalyse": {
+            # Je Liste der Zeichnung, womit die Kennungen ihrer Elemente beginnen.
+            "vorsilben": dict(QA_VORSILBEN),
             "linienarten": stellungen(Linienart, bild="linie"),
             # Wie die Flaeche einer verschmierten Linie angegeben ist.
             "verschmierungen": [{"wert": wert, "beschriftung": _VERSCHMIERUNGEN[wert][0],

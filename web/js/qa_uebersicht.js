@@ -22,8 +22,9 @@ import {
 } from './cad_app.js';
 import { el } from './dom.js';
 import { span } from './mathe.js';
+import { linienText, stoffname } from './qa_elemente.js';
 import { gliedText } from './qa_spannglied.js';
-import { elementname, linienText, stoffname } from './qa_zeichnung.js';
+import { elementname } from './qa_zeichnung.js';
 
 /** Die Werte des Bruttoquerschnitts in zwei Spalten, die Ziffern untereinander. */
 function werte(b) {
@@ -50,8 +51,8 @@ export function uebersicht(a) {
     const p = lagen.get(k);
     return p ? `(${zahlText(p[0])}, ${zahlText(p[1])})` : '';
   };
-  const linieninfo = new Map((g?.linien || []).map((x) => [x.kennung, x]));
-  const wandinfo = new Map((g?.waende || []).map((x) => [x.kennung, x]));
+  const linieninfo = new Map((g?.stablinien || []).map((x) => [x.kennung, x]));
+  const wandinfo = new Map((g?.schubwaende || []).map((x) => [x.kennung, x]));
   const gliedinfo = new Map((g?.spannglieder || []).map((x) => [x.kennung, x]));
   const profilinfo = new Map((g?.profile || []).map((x) => [x.kennung, x]));
   const zeile = listenzeilen(a);

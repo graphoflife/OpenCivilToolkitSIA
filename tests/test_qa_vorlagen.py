@@ -184,7 +184,7 @@ class TestBewehrungJeLage(unittest.TestCase):
     def test_eingesetzt_zaehlt_die_zeichnung_dieselben_staebe(self):
         """Die Lage wird eine Stablinie mit Teilung, gerundet wie jede gezeichnete."""
         p, a, _ = eingesetzt("rechteck")
-        linie = zeichengeometrie.geometrie(a, p)["linien"][0]
+        linie = zeichengeometrie.geometrie(a, p)["stablinien"][0]
         self.assertEqual((linie["gewaehlt"], linie["teilung"], linie["felder"]), (100.0, 95.0, 2))
         self.assertEqual(linie["punkte"], [[55.0, 55.0], [150.0, 55.0], [245.0, 55.0]])
 
@@ -378,7 +378,7 @@ class TestVerschmierteStaebe(unittest.TestCase):
     def test_die_zeichnung_zeigt_dieselbe(self):
         """Die graue Zahl im Fenster: die Fläche, mit der gerechnet wird."""
         p = self.projekt(laenge=1000.0)
-        linie = zeichengeometrie.geometrie(p.querschnittsanalysen[0], p)["linien"][-1]
+        linie = zeichengeometrie.geometrie(p.querschnittsanalysen[0], p)["stablinien"][-1]
         self.assertAlmostEqual(linie["flaeche"], self.flaeche(p))
 
     def test_die_flaeche_von_hand_bleibt(self):

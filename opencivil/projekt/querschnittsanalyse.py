@@ -64,8 +64,8 @@ from opencivil.projekt.netz import Netz, Ort, neue_kennung
 from opencivil.projekt.profile import ProfilEintrag
 from opencivil.projekt import qa_elemente
 from opencivil.projekt.qa_elemente import (
-    Elemente, FlaecheEintrag, HilfslinieEintrag, KnotenEintrag, SchubwandEintrag, StabEintrag,
-    StablinieEintrag,
+    VORSILBEN, Elemente, FlaecheEintrag, HilfslinieEintrag, KnotenEintrag, SchubwandEintrag,
+    StabEintrag, StablinieEintrag,
 )
 from opencivil.projekt.qa_lastfaelle import QAGebrauchsfallEintrag, QALastfallEintrag
 from opencivil.projekt.schubfluss import SchnittEintrag, SchubflussfallEintrag
@@ -328,18 +328,20 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         y, z = _punkt(ort, ort_von(self))
         return netz.an(y, z)
 
-    def _kennung(self, vorsilbe: str) -> str:
-        """Die naechste Kennung -- alle Linien zaehlen gemeinsam, ob Bewehrung, Wand oder Hilfslinie."""
-        listen = {"F": [self.flaechen], "R": [self.profile], "B": [self.blechdecken],
-                  "S": [self.staebe], "P": [self.spannglieder],
-                  "L": [self.stablinien, self.schubwaende, self.hilfslinien,
-                        self.schnitte]}[vorsilbe]
-        return neue_kennung(self, vorsilbe, (e.kennung for liste in listen for e in liste))
+    def _kennung(self, liste: str) -> str:
+        """
+        Die naechste Kennung eines Elements der Liste ``liste``. Listen mit
+        derselben Vorsilbe zaehlen gemeinsam: alle Linien, ob Bewehrung, Wand,
+        Hilfslinie oder Schnitt (:data:`.qa_elemente.VORSILBEN`).
+        """
+        vorsilbe = VORSILBEN[liste]
+        return neue_kennung(self, vorsilbe, (e.kennung for andere, v in VORSILBEN.items()
+                                             if v == vorsilbe for e in getattr(self, andere)))
 
     def polygon(self, punkte: Sequence[Ort], material: str = "") -> FlaecheEintrag:
         """Ein Polygon aus Ecken ``[y, z]`` in mm; ohne Material eine Aussparung."""
         netz = self.netz()
-        eintrag = FlaecheEintrag(kennung=self._kennung("F"),
+        eintrag = FlaecheEintrag(kennung=self._kennung("flaechen"),
                                  knoten=[self._knoten(netz, p) for p in punkte],
                                  material=material)
         self.flaechen.append(eintrag)
@@ -356,7 +358,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         except KeyError as fehler:
             raise ProjektFehler(fehler.args[0]) from None
         eintrag = ProfilEintrag.aus_dict(
-            {"kennung": self._kennung("R"), "knoten": self._knoten(self.netz(), (y, z)),
+            {"kennung": self._kennung("profile"), "knoten": self._knoten(self.netz(), (y, z)),
              "profil": profil, **felder}, f"{ort_von(self)}, profile")
         self.profile.append(eintrag)
         return eintrag
@@ -367,7 +369,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         Felder wie :class:`BlechdeckeEintrag`.
         """
         eintrag = BlechdeckeEintrag.aus_dict(
-            {"kennung": self._kennung("B"), "knoten": self._knoten(self.netz(), (y, z)),
+            {"kennung": self._kennung("blechdecken"), "knoten": self._knoten(self.netz(), (y, z)),
              **felder}, f"{ort_von(self)}, blechdecken")
         self.blechdecken.append(eintrag)
         return eintrag
@@ -375,7 +377,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     def stab(self, y: float, z: float, **felder: Any) -> StabEintrag:
         """Ein einzelner Stab bei ``(y, z)`` -- ``durchmesser``, ``stahl``."""
         eintrag = StabEintrag.aus_dict(
-            {"kennung": self._kennung("S"), "knoten": self._knoten(self.netz(), (y, z)),
+            {"kennung": self._kennung("staebe"), "knoten": self._knoten(self.netz(), (y, z)),
              **felder}, f"{ort_von(self)}, staebe")
         self.staebe.append(eintrag)
         return eintrag
@@ -383,7 +385,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     def spannglied(self, y: float, z: float, **felder: Any) -> SpanngliedEintrag:
         """Ein Spannglied bei ``(y, z)``; die Felder wie :class:`SpanngliedEintrag`."""
         eintrag = SpanngliedEintrag.aus_dict(
-            {"kennung": self._kennung("P"), "knoten": self._knoten(self.netz(), (y, z)),
+            {"kennung": self._kennung("spannglieder"), "knoten": self._knoten(self.netz(), (y, z)),
              **felder}, f"{ort_von(self)}, spannglieder")
         self.spannglieder.append(eintrag)
         return eintrag
@@ -392,7 +394,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         """Eine Stablinie; die Felder wie :class:`StablinieEintrag`."""
         netz = self.netz()
         eintrag = StablinieEintrag.aus_dict(
-            {"kennung": self._kennung("L"), "von": self._knoten(netz, von),
+            {"kennung": self._kennung("stablinien"), "von": self._knoten(netz, von),
              "bis": self._knoten(netz, bis), **felder}, f"{ort_von(self)}, stablinien")
         self.stablinien.append(eintrag)
         return eintrag
@@ -401,7 +403,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         """Eine Schubwand; die Felder wie :class:`SchubwandEintrag`."""
         netz = self.netz()
         eintrag = SchubwandEintrag.aus_dict(
-            {"kennung": self._kennung("L"), "von": self._knoten(netz, von),
+            {"kennung": self._kennung("schubwaende"), "von": self._knoten(netz, von),
              "bis": self._knoten(netz, bis), **felder}, f"{ort_von(self)}, schubwaende")
         self.schubwaende.append(eintrag)
         return eintrag
@@ -409,7 +411,8 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     def hilfslinie(self, von: Ort, bis: Ort) -> HilfslinieEintrag:
         """Eine Hilfslinie -- nur zum Konstruieren, gerechnet wird mit ihr nicht."""
         netz = self.netz()
-        eintrag = HilfslinieEintrag(kennung=self._kennung("L"), von=self._knoten(netz, von),
+        eintrag = HilfslinieEintrag(kennung=self._kennung("hilfslinien"),
+                                    von=self._knoten(netz, von),
                                     bis=self._knoten(netz, bis))
         self.hilfslinien.append(eintrag)
         return eintrag
@@ -418,7 +421,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         """Ein Schnitt, der Pfeil ``links`` oder ``rechts`` von ihm, in seiner Richtung gesehen."""
         netz = self.netz()
         eintrag = SchnittEintrag.aus_dict(
-            {"kennung": self._kennung("L"), "von": self._knoten(netz, von),
+            {"kennung": self._kennung("schnitte"), "von": self._knoten(netz, von),
              "bis": self._knoten(netz, bis), "seite": seite}, f"{ort_von(self)}, schnitte")
         self.schnitte.append(eintrag)
         return eintrag

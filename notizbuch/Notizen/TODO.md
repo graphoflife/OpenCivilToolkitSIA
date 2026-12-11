@@ -153,7 +153,11 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
   - [ ] Den Namen des nächsten eigenen Materials im Fenster «Neues
         Material» und die freien Normsorten rechnet die Seite selbst
         (`eigenerName`, materialwahl.js) – zu 5.9.
-- [ ] 5.3 Querschnittsanalyse: alle Elementarten wie `qa_umriss.js`
+- [x] 5.3 Querschnittsanalyse: alle Elementarten wie `qa_umriss.js` (2026-12-11)
+  - [x] Jede Art sagt Felder, Titel, Bild, Angaben, Vorschau und
+        Trefferradius selbst (`web/js/qa_elemente.js`).
+  - [x] Die Vorsilben stehen im Kern und kommen über den Katalog.
+  - [x] Die Antwort zur Zeichnung nennt ihre Listen wie die Analyse.
 - [ ] 5.4 Interaktionsdiagramm: Grössen aus dem Kern
   - [ ] Die Diagramme der Platte und der Querschnittsanalyse schreiben
         «erfüllt» und «NICHT erfüllt» selbst, aus `erfuellt` je Fall

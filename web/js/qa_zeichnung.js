@@ -2,8 +2,10 @@
  * qa_zeichnung.js -- das Zeichenfenster der Querschnittsanalyse: der Adapter.
  *
  * Das allgemeine Fenster (`cad_fenster.js`) kennt nur Knoten und Elemente
- * in drei Formen. Was sie im Querschnitt sind, steht hier -- je Art ein
- * Werkzeug mit eigenem Knopf (Benutzer, 2026-10-23 und 2026-11-27):
+ * in drei Formen. Was sie im Querschnitt sind, sagt jede Art selbst
+ * (qa_elemente.js): ihre Felder, ihr Bild, was der Kern zu ihr weiss. Hier
+ * steht, was allen gemeinsam ist, und je Art ein Werkzeug mit eigenem Knopf
+ * (Benutzer, 2026-10-23 und 2026-11-27):
  *
  *   Querschnitt zeichnen
  *                eine Fläche aus Beton, Baustahl oder Holz, Ecke um Ecke --
@@ -29,7 +31,9 @@
  * In der Seitenleiste steht immer nur eine Art: beim Zeichnen die des
  * Werkzeugs, bei der Auswahl die des Gewählten. Eine gezeichnete Linie
  * wechselt ihre Art nicht -- bis 2026-10-23 tat sie das über ein
- * Auswahlfeld «Art», und die Linie hiess im Knopf nur «Linie».
+ * Auswahlfeld «Art», und die Linie hiess im Knopf nur «Linie». Bis
+ * 2026-12-11 fragte dieses Fenster an gut zwanzig Stellen, in welcher Liste
+ * ein Element steht.
  *
  * WAS HIER GERECHNET WIRD -- UND WAS NICHT:
  * Nichts, was in die Rechnung geht. Die Stäbe einer Linie und ihre
@@ -42,140 +46,107 @@
  */
 
 import { api } from './api.js';
-import {
-  VAR, hakenSchalter, materialliste, mitVar, wahlSchalter,
-} from './bausteine.js';
+import { wahlSchalter } from './bausteine.js';
 import {
   nachBild, pfad, text, zahlText,
 } from './cad_ansicht.js';
 import {
-  auswahlEigenschaften, cadApp, cadBereichMitListe, frischeAntwort, jaNein, kernfehler, laengenzeile,
-  lagefelder, meldungenJe, meldungszeilen, mitTitel, umrissVon as rahmenVon, vorgabe, zahlfeldMitVar,
-  zugleich,
+  auswahlEigenschaften, cadApp, cadBereichMitListe, frischeAntwort, kernfehler, laengenzeile,
+  lagefelder, meldungenJe, meldungszeilen, mitTitel, umrissVon as rahmenVon, vorgabe, zugleich,
 } from './cad_app.js';
-import { cadZeile } from './cad_palette.js';
-import {
-  abstand, knotenname,
-} from './cad_modell.js';
+import { knotenname } from './cad_modell.js';
+import { el, svgEl } from './dom.js';
 import { aktionen } from './qa_aktionen.js';
 import { BLECHDECKE } from './qa_blechdecke.js';
+import {
+  FLAECHE, HILFSLINIE, SCHUBWAND, STAB, STABLINIE, flaechenklasse,
+} from './qa_elemente.js';
 import { PROFIL } from './qa_profile.js';
-import {
-  SCHNITT, SCHNITTWERKZEUG, schnittBild, schnittFelder, schnittHinweis, schnittInfo, schnitteZeichnen,
-} from './qa_schnitt.js';
-import {
-  SPANNGLIED, SPANNSTAHL, gliedFelder, gliedInfo, gliedText,
-} from './qa_spannglied.js';
+import { SCHNITT, SCHNITTWERKZEUG } from './qa_schnitt.js';
+import { SPANNGLIED, SPANNSTAHL } from './qa_spannglied.js';
 import {
   aussenVon, fangVon, umrissVon,
 } from './qa_umriss.js';
 import { VORLAGEN, vorlagenInhalt, vorlagenText } from './qa_vorlagen.js';
-import { sinnbild } from './sinnbilder.js';
 import {
-  el, svgEl, zahlfeld,
-} from './dom.js';
-import {
-  ausVorlage, eintragVon, feldangabe, gueltigesMaterial, katalog, mitteAendern, zustand,
+  ausVorlage, eintragVon, gueltigesMaterial, katalog, mitteAendern, zustand,
 } from './zustand.js';
-
-/**
- * Die Arten des Querschnitts, für das allgemeine Fenster. Eine Bewehrung
- * lässt sich nicht teilen: die Stäbe zweier Hälften wären andere als die
- * des Ganzen (n Stäbe je Hälfte, oder ein doppelter Stab in der Mitte).
- * Umgekehrt tauschen Start- und Endeisen mit -- die Stäbe bleiben, wo sie
- * sind.
- *
- * `rang`: welche Ecke ein Klick nimmt, wo mehrere aufeinander liegen und
- * keines ihrer Elemente gewählt ist -- zuerst die Bewehrung, dann die
- * anderen Linien, zuletzt die Flächen; je Art die zuletzt gezeichnete.
- *
- * `klasse`: unter welchem Namen der Katalog Vorlage und Felder der Elemente
- * führt (`ausVorlage`, `feldangabe`).
- */
 
 /**
  * Die Arten, deren Umriss nur der Kern kennt -- Stahlprofil und
  * Blechverbunddecke (qa_umriss.js): ein Punkt mit einer Fläche, eingesetzt
- * mit ihrer Vorlage. Was sie zeichnen und im Fenster zeigen, sagt jede selbst.
+ * mit ihrer Vorlage.
  */
 const UMRISSE = [PROFIL, BLECHDECKE];
 
-/** Die Art mit einem Umriss vom Kern, deren Elemente in der Liste `liste` stehen -- oder undefined. */
-function umrissart(liste) {
-  return UMRISSE.find((art) => art.liste === liste);
-}
-
-const ARTEN = [
-  { liste: 'flaechen', klasse: 'flaeche', form: 'flaeche', vorsilbe: 'F', rang: 4 },
-  { liste: 'staebe', klasse: 'stab', form: 'punkt', vorsilbe: 'S', rang: 1 },
-  SPANNGLIED,
-  {
-    liste: 'stablinien', klasse: 'stablinie', form: 'linie', vorsilbe: 'L', rang: 0, teilbar: false,
-    umkehren: (e) => { [e.starteisen, e.endeisen] = [e.endeisen, e.starteisen]; },
-  },
-  { liste: 'schubwaende', klasse: 'schubwand', form: 'linie', vorsilbe: 'L', rang: 2 },
-  { liste: 'hilfslinien', klasse: 'hilfslinie', form: 'linie', vorsilbe: 'L', rang: 3 },
-  SCHNITT,
-  ...UMRISSE,
-];
-
-/** Unter welchem Namen der Katalog die Elemente einer Liste führt. */
-function klasseVon(liste) {
-  return ARTEN.find((x) => x.liste === liste).klasse;
-}
-
 /**
- * Die Arten von Material, die ein Feld einer Liste nimmt -- vom Kern
- * (`materialfeld`): eine Fläche Beton, Baustahl oder Holz, ein Stab Betonstahl.
+ * Die Arten des Querschnitts. In dieser Folge geht das allgemeine Fenster
+ * ihre Elemente durch -- beim Kopieren etwa bekommen sie in ihr ihre neuen
+ * Kennungen.
  */
-function stoffeVon(liste, feld) {
-  return feldangabe(klasseVon(liste), feld).stoffe;
-}
+const ARTEN = [FLAECHE, STAB, SPANNGLIED, STABLINIE, SCHUBWAND, HILFSLINIE, SCHNITT, ...UMRISSE];
 
 /**
- * Wie ein Polygon aussieht: in der Farbe seines Materials, ohne eines als
- * Aussparung. Eines, das es nicht gibt oder das nicht passt, wie Beton --
- * seine Meldung sagt, was fehlt.
+ * Was über den Flächen liegt, von unten nach oben: die Wände unter der
+ * Bewehrung, zuoberst ein Profil oder eine Decke, deren Umriss der Kern noch
+ * nicht kennt. Die Flächen selbst liegen nach ihrer Tiefe darunter.
  */
-function flaechenklasse(material) {
-  if (!material) return 'cad-loch';
-  const art = eintragVon(material)?.art;
-  return stoffeVon('flaechen', 'material').includes(art) ? `cad-${art}` : 'cad-beton';
-}
+const ZEICHENFOLGE = [SCHUBWAND, HILFSLINIE, SCHNITT, STABLINIE, STAB, SPANNGLIED, ...UMRISSE];
 
-/** Die Listen, deren Elemente Linien sind -- sie haben Anfang und Ende. */
-const LINIENLISTEN = ARTEN.filter((x) => x.form === 'linie').map((x) => x.liste);
+/** Was die Werkzeuge anlegen: jede Art ausser denen, die eine Vorlage einsetzt. */
+const GEZEICHNET = ARTEN.filter((art) => !UMRISSE.includes(art));
 
 /**
- * Die Werkzeuge, in der Folge ihrer Knöpfe. Die Bewehrung zeichnet als
- * Linie oder als Punkt, je nach dem Schalter in der Seitenleiste
- * (`vorgaben.bewehrung`). Stahlprofil, Blechverbunddecke und Vorlage setzen
- * etwas Fertiges an einem Punkt ein, mit ihrem eigenen Befehl.
+ * Die Werkzeuge, in der Folge ihrer Knöpfe, je mit der Art, die es anlegt
+ * (`art`), und was in der Seitenleiste über deren Feldern steht (`kopf`).
+ * Die Bewehrung zeichnet als Linie oder als Punkt, je nach ihrem Schalter.
+ * Stahlprofil, Blechverbunddecke und Vorlage setzen etwas Fertiges an einem
+ * Punkt ein, mit ihrem eigenen Befehl.
  */
 const WERKZEUGE = [
   { name: 'polygon', text: 'Querschnitt zeichnen', zeichen: 'cad-querschnitt', taste: 'p', form: 'polygon',
     titel: 'Querschnitt zeichnen: Ecke um Ecke eine Fläche aus Beton, Baustahl oder Holz – '
-      + 'ohne Material eine Aussparung' },
+      + 'ohne Material eine Aussparung',
+    art: FLAECHE },
   { name: 'bewehrung', text: 'Bewehrung', zeichen: 'cad-bewehrung', taste: 'b',
-    form: (a) => (a.qa.vorgaben.bewehrung === 'punkt' ? 'knoten' : 'linie'),
-    titel: 'Bewehrung: eine Linie mit Stäben oder einzelne Stäbe' },
+    form: (a) => (punktweise(a) ? 'knoten' : 'linie'),
+    titel: 'Bewehrung: eine Linie mit Stäben oder einzelne Stäbe',
+    art: (a) => (punktweise(a) ? STAB : STABLINIE), kopf: formWahl },
   VORLAGEN.stahlprofil,
   VORLAGEN.blechdecke,
   SPANNSTAHL,
   { name: 'schubwand', text: 'Schubwand', zeichen: 'cad-schubwand', taste: 'w', form: 'linie',
-    titel: 'Schubwand: eine Wand mit Bügeln, für Querkraft und Torsion' },
+    titel: 'Schubwand: eine Wand mit Bügeln, für Querkraft und Torsion', art: SCHUBWAND },
   SCHNITTWERKZEUG,
   { name: 'hilfspunkt', text: 'Hilfspunkt', zeichen: 'cad-hilfspunkt', taste: 'k', form: 'knoten',
-    titel: 'Hilfspunkt: ein Knoten ohne Element, zum Fangen' },
+    titel: 'Hilfspunkt: ein Knoten ohne Element, zum Fangen',
+    kopf: () => hinweis('Ein Knoten ohne Element: daran fängt der Zeiger.') },
   { name: 'hilfslinie', text: 'Hilfslinie', zeichen: 'cad-hilfslinie', taste: 'h', form: 'linie',
-    titel: 'Hilfslinie: rechnet nicht mit – geschlossen wird sie zur Fläche' },
+    titel: 'Hilfslinie: rechnet nicht mit – geschlossen wird sie zur Fläche', art: HILFSLINIE,
+    kopf: () => hinweis('Rechnet nicht mit. Gewählt und geschlossen, werden Hilfslinien zu einer Fläche.') },
   VORLAGEN.vorlage,
 ];
 
-/** Welche Liste eine Linie des Werkzeugs füllt. */
-const LINIE_VON = {
-  bewehrung: 'stablinien', schubwand: 'schubwaende', hilfslinie: 'hilfslinien', schnitt: 'schnitte',
-};
+/** Ob die Bewehrung einzelne Stäbe zeichnet, statt Linien mit Stäben. */
+function punktweise(a) {
+  return a.qa.vorgaben.bewehrung === 'punkt';
+}
+
+/** Ein Satz in der Seitenleiste, was ein Werkzeug tut. */
+function hinweis(satz) {
+  return el('p.cad-hinweis-klein', { text: satz });
+}
+
+/** Das Werkzeug `name` -- oder nichts. */
+function werkzeugVon(name) {
+  return WERKZEUGE.find((w) => w.name === name);
+}
+
+/** Die Art, die das Werkzeug `name` anlegt -- die der Bewehrung nach ihrem Schalter --, oder nichts. */
+function artDes(a, name) {
+  const art = werkzeugVon(name)?.art;
+  return typeof art === 'function' ? art(a) : art;
+}
 
 // ===========================================================================
 // Das Fenster einer Analyse
@@ -295,22 +266,23 @@ export function laengsschubFehltVon(kennung) {
 // Der Adapter
 // ===========================================================================
 
+/** Die Felder der Art `art`, die ein Material nehmen, je mit den Arten davon -- vom Kern (`materialfeld`). */
+function stofffelder(art) {
+  return Object.entries(katalog('felder', art.klasse)).filter(([, f]) => f.stoffe)
+    .map(([feld, f]) => [feld, f.stoffe]);
+}
+
 /**
- * Was die Werkzeuge als Nächstes anlegen, je Liste -- dazu, ob die Bewehrung
- * als Linie oder als Punkt zeichnet. Ansichtssache, nicht Teil des Projekts.
+ * Was die Werkzeuge als Nächstes anlegen, je Liste -- jedes Material das
+ * erste, das sein Feld nimmt --, dazu, ob die Bewehrung als Linie oder als
+ * Punkt zeichnet. Ansichtssache, nicht Teil des Projekts.
  */
 function vorgabenNeu() {
-  const mit = (liste, felder = {}) => ausVorlage(klasseVon(liste), felder);
-  const stahl = (liste) => mit(liste, { stahl: gueltigesMaterial(stoffeVon(liste, 'stahl')) });
   return {
     bewehrung: 'linie',
-    staebe: stahl('staebe'),
-    stablinien: stahl('stablinien'),
-    schubwaende: stahl('schubwaende'),
-    spannglieder: stahl('spannglieder'),
-    hilfslinien: mit('hilfslinien'),
-    schnitte: mit('schnitte'),
-    flaechen: mit('flaechen', { material: gueltigesMaterial(stoffeVon('flaechen', 'material')) }),
+    ...Object.fromEntries(GEZEICHNET.map((art) => [art.liste, ausVorlage(art.klasse, Object.fromEntries(
+      stofffelder(art).map(([feld, stoffe]) => [feld, gueltigesMaterial(stoffe)]),
+    ))])),
   };
 }
 
@@ -318,17 +290,18 @@ function vorgabenNeu() {
  * Die Vorgaben, geprüft gegen das Projekt: einem Material, das es nicht
  * mehr gibt, folgt das erste, das das Feld nimmt -- wie in einem neuen
  * Fenster. Bis 2026-11-19 blieb ein gelöschter Stahl in der Vorgabe, und
- * jeder neue Stab verwies ins Leere. Gibt es keines, bleibt der alte
- * Verweis stehen: ohne Material wäre das Polygon still eine Aussparung.
+ * jeder neue Stab verwies ins Leere. Wo leer eine Wahl ist -- eine Fläche
+ * ohne Material ist eine Aussparung --, bleibt leer leer; und gibt es keinen
+ * Ersatz, bleibt der alte Verweis stehen: sonst wäre die Fläche still eine
+ * Aussparung.
  */
 function vorgaben(a) {
   const v = a.qa.vorgaben;
-  for (const liste of ['staebe', 'stablinien', 'schubwaende', 'spannglieder']) {
-    v[liste].stahl = gueltigesMaterial(stoffeVon(liste, 'stahl'), v[liste].stahl);
-  }
-  const { material } = v.flaechen;
-  if (material) {
-    v.flaechen.material = gueltigesMaterial(stoffeVon('flaechen', 'material'), material) || material;
+  for (const art of GEZEICHNET) {
+    for (const [feld, stoffe] of stofffelder(art)) {
+      const w = v[art.liste][feld];
+      v[art.liste][feld] = art.ohneMaterial ? w && (gueltigesMaterial(stoffe, w) || w) : gueltigesMaterial(stoffe, w);
+    }
   }
   return v;
 }
@@ -344,19 +317,23 @@ function vorgaben(a) {
  */
 function adapter(kennung) {
   const qa = { kennung, vorgaben: vorgabenNeu(), namen: new Map() };
+  const vorsilben = katalog('querschnittsanalyse', 'vorsilben');
   return {
     qa,
     einstellung: { werkzeuge: WERKZEUGE },
     achsen: ['y', 'z'],
-    arten: ARTEN,
+    // Womit die Kennungen jeder Art beginnen, sagt der Kern: dort zählen
+    // alle Linien gemeinsam, ob Bewehrung, Wand, Hilfslinie oder Schnitt.
+    arten: ARTEN.map((art) => ({ ...art, vorsilbe: vorsilben[art.liste] })),
     name: elementname,
     neuText,
-    punktAnlegen,
-    linieAnlegen,
-    flaecheAnlegen,
+    // Ein Hilfspunkt ist der Knoten selbst und legt nichts an.
+    punktAnlegen: (a, z, knoten, werkzeug) => anlegen(a, z, artDes(a, werkzeug), { knoten }),
+    linieAnlegen: (a, z, von, bis, werkzeug) => anlegen(a, z, artDes(a, werkzeug), { von, bis }),
+    flaecheAnlegen: (a, z, knoten) => anlegen(a, z, FLAECHE, { knoten }),
     zeichnen,
-    punktVorschau,
-    linienVorschau,
+    punktVorschau: (a, g, p, werkzeug) => vorschau(a, g, werkzeug, 'punkt', [p]),
+    linienVorschau: (a, g, p, q, werkzeug) => vorschau(a, g, werkzeug, 'linie', [p, q]),
     // Der Schwerpunkt und die Ecken der Überdeckung (Benutzer, 2026-10-23),
     // dazu der Rahmen jedes Profils -- so legt sich eine Platte auf den
     // Flansch -- und die Ecken des Betons einer Decke.
@@ -364,26 +341,21 @@ function adapter(kennung) {
       const g = frischeAntwort(a);
       return [
         ...(g?.brutto ? [{ p: [g.brutto.y_S, g.brutto.z_S] }] : []),
-        ...(g?.polygone || []).flatMap((x) => (x.ueberdeckung || []).map((p) => ({ p }))),
+        ...(g?.flaechen || []).flatMap((x) => (x.ueberdeckung || []).map((p) => ({ p }))),
         ...fangVon(a, UMRISSE, eintragVon(kennung)),
       ];
     },
-    trefferradius: (a, art, e) => {
-      if (art.liste === 'staebe' || art.liste === 'stablinien') return (e.durchmesser || 0) / 2;
-      if (art.liste === 'spannglieder') return gliedDurchmesser(a, e) / 2;
-      return 0;
-    },
-    punktUmriss: (a, art, e) => (UMRISSE.includes(art) ? umrissVon(a, art, e) : null),
+    trefferradius: (a, art, e) => art.radius?.(a, e) ?? 0,
+    punktUmriss: (a, art, e) => (UMRISSE.some((u) => u.liste === art.liste) ? umrissVon(a, art, e) : null),
     umriss: (a) => umriss(a, eintragVon(kennung)),
     // Die Masse eines Profils oder einer Decke kennt nur der Kern: bis zu
     // seiner Antwort fehlt das Element im Umriss.
     umrissVollstaendig: (a) => UMRISSE.every((art) => (eintragVon(kennung)?.[art.liste] || [])
       .every((e) => umrissVon(a, art, e))),
     fragen: () => api.geometrie(zustand.projekt, kennung),
+    // Was der Kern je Element weiss, steht unter dem Namen seiner Liste.
     nehmen: (a, antwort) => {
-      a.qa.namen = new Map([antwort.polygone, ...UMRISSE.map((art) => antwort[art.liste]), antwort.staebe,
-        antwort.spannglieder, antwort.linien, antwort.waende, antwort.hilfslinien, antwort.schnitte]
-        .flatMap((liste) => (liste || []).map((x) => [x.kennung, x.element])));
+      a.qa.namen = new Map(ARTEN.flatMap((art) => (antwort[art.liste] || []).map((x) => [x.kennung, x.element])));
       return antwort;
     },
     // Aus Holz oder Stahl statt Beton, die erste Antwort oder keine: die
@@ -406,11 +378,6 @@ export function elementname(a, kennung) {
   return knotenname(kennung) ?? (a.qa.namen.get(kennung) || kennung);
 }
 
-export function stoffname(kennung) {
-  const m = eintragVon(kennung);
-  return m ? (m.name || m.sorte) : '–';
-}
-
 /**
  * Was das Werkzeug als Nächstes anlegt, in Worten -- für die Frage in der
  * Seitenleiste. Mit den geprüften Vorgaben: es nennt das Material,
@@ -418,41 +385,16 @@ export function stoffname(kennung) {
  */
 function neuText(a, werkzeug) {
   const v = vorgaben(a);
-  if (werkzeug === 'polygon') {
-    return v.flaechen.material ? `Fläche ${stoffname(v.flaechen.material)}` : 'Aussparung';
-  }
-  if (werkzeug === 'bewehrung') {
-    return v.bewehrung === 'punkt' ? `Stab ⌀${zahlText(v.staebe.durchmesser)}` : 'Linienbewehrung';
-  }
-  if (werkzeug === 'spannstahl') return `Spannglied ${gliedText(v.spannglieder)}`;
   if (VORLAGEN[werkzeug]) return vorlagenText(a, werkzeug);
-  return WERKZEUGE.find((w) => w.name === werkzeug)?.text || '';
+  const art = artDes(a, werkzeug);
+  return art?.neu ? art.neu(v[art.liste]) : werkzeugVon(werkzeug)?.text || '';
 }
 
-// ===========================================================================
-// Anlegen -- nach den Vorgaben in der Seitenleiste
-// ===========================================================================
-
-/** Ein Stab der Bewehrung oder ein Spannglied -- ein Hilfspunkt ist der Knoten selbst und legt nichts an. */
-function punktAnlegen(a, z, knoten, werkzeug) {
-  const liste = { bewehrung: 'staebe', spannstahl: 'spannglieder' }[werkzeug];
-  if (!liste) return null;
-  const art = ARTEN.find((x) => x.liste === liste);
-  const kennung = a.modell.naechsteKennung(z, art.vorsilbe);
-  z[art.liste].push({ ...structuredClone(vorgaben(a)[art.liste]), kennung, knoten });
-  return kennung;
-}
-
-function linieAnlegen(a, z, von, bis, werkzeug) {
-  const liste = LINIE_VON[werkzeug];
-  const kennung = a.modell.naechsteKennung(z, 'L');
-  z[liste].push({ ...structuredClone(vorgaben(a)[liste]), kennung, von, bis });
-  return kennung;
-}
-
-function flaecheAnlegen(a, z, knoten) {
-  const kennung = a.modell.naechsteKennung(z, 'F');
-  z.flaechen.push({ ...structuredClone(vorgaben(a).flaechen), kennung, knoten });
+/** Legt ein Element der Art `art` nach den Vorgaben in der Seitenleiste an, an den Knoten `wo`. */
+function anlegen(a, z, art, wo) {
+  if (!art) return null;
+  const kennung = a.modell.naechsteKennung(z, a.modell.artVon.get(art.liste).vorsilbe);
+  z[art.liste].push({ ...structuredClone(vorgaben(a)[art.liste]), kennung, ...wo });
   return kennung;
 }
 
@@ -467,54 +409,6 @@ function umriss(a, analyse) {
 // ===========================================================================
 
 /**
- * Wie gross ein Spannglied sich zeichnet -- ein Kreis mit seiner Fläche, vom
- * Kern; solange er sie nicht kennt, sein Nenndurchmesser. Auch eine ältere
- * Antwort taugt dafür: es ist nur das Bild.
- */
-function gliedDurchmesser(a, e) {
-  return a.adapter.kern.antwort?.spannglieder?.find((x) => x.kennung === e.kennung)?.durchmesser ?? e.durchmesser;
-}
-
-/** Ein Stab: ein Kreis in seinem Durchmesser, aber nie kleiner als ein Punkt. */
-function stabKreis(a, p, durchmesser, klasse) {
-  const [x, y] = nachBild(a.v, p);
-  return svgEl('circle', {
-    cx: x.toFixed(1), cy: y.toFixed(1),
-    r: Math.max(2.4, (a.v.massstab * durchmesser) / 2).toFixed(1), class: klasse,
-  });
-}
-
-/** Die Ecken des Bandes einer Schubwand: die Achse, um b_w/2 nach beiden Seiten versetzt. */
-function band(von, bis, dicke) {
-  const l = abstand(von, bis);
-  if (!l) return null;
-  const n = [(-(bis[1] - von[1]) / l) * (dicke / 2), ((bis[0] - von[0]) / l) * (dicke / 2)];
-  return [
-    [von[0] + n[0], von[1] + n[1]], [bis[0] + n[0], bis[1] + n[1]],
-    [bis[0] - n[0], bis[1] - n[1]], [von[0] - n[0], von[1] - n[1]],
-  ];
-}
-
-/**
- * Was an einer Stablinie steht -- aus der Antwort des Kerns, also mit der
- * tatsächlichen Teilung: «3 ⌀16 @ 142.9 (gewählt 150)».
- */
-export function linienText(linie, info) {
-  if (!info || !info.punkte) return '';
-  const n = info.punkte.length;
-  if (linie.art === 'flaeche') {
-    return `As = ${zahlText(info.flaeche, 0)} mm² (${zahlText(info.je_meter, 0)} mm²/m)`;
-  }
-  const teilung = info.teilung === null || info.teilung === undefined ? '' : zahlText(info.teilung);
-  if (linie.art === 'teilung') {
-    const gewaehlt = zahlText(linie.teilung);
-    return `${n} ⌀${zahlText(linie.durchmesser)} @ ${teilung}`
-      + (teilung === gewaehlt ? '' : ` (gewählt ${gewaehlt})`);
-  }
-  return `${n} ⌀${zahlText(linie.durchmesser)}${teilung ? ` @ ${teilung}` : ''}`;
-}
-
-/**
  * Rot, was der Kern beanstandet, mit seinen Sätzen als Titel; was nur noch
  * fehlt -- ein Material, das zu wählen ist --, färbt nicht: die Meldung
  * steht grau unter der Zeichnung, wie im Balkensystem.
@@ -527,6 +421,10 @@ function zeichnen(a, g) {
   const lagen = a.modell.lagen(z);
   const ort = (k) => lagen.get(k);
   const klassen = (kennung, ...weitere) => [...weitere, fehler(kennung) ? 'ist-fehler' : ''].join(' ');
+  // Was jedes Element zum Zeichnen braucht -- auch, was der Kern zur
+  // jetzigen Zeichnung von ihm weiss.
+  const infos = new Map(ARTEN.flatMap((art) => (geo?.[art.liste] || []).map((x) => [x.kennung, x])));
+  const je = (e) => ({ ort, klassen, texte, info: infos.get(e.kennung) });
 
   const schraffur = svgEl('pattern', {
     id: `qa-schraffur-${a.qa.kennung}`, patternUnits: 'userSpaceOnUse',
@@ -543,8 +441,8 @@ function zeichnen(a, g) {
   // einem Umriss vom Kern aussieht, sagt seine Art: ein Profil ist aus
   // Baustahl, sein Loch ausgespart. Ohne Umriss -- ein Name, den die Tabelle
   // nicht kennt -- zeigt es ein Punkt an seinem Knoten, weiter unten.
-  const tiefe = new Map([roh?.polygone, ...UMRISSE.map((art) => roh?.[art.liste])]
-    .flatMap((liste) => (liste || []).map((x) => [x.kennung, x.tiefe])));
+  const tiefe = new Map([FLAECHE, ...UMRISSE].flatMap((art) => (roh?.[art.liste] || [])
+    .map((x) => [x.kennung, x.tiefe])));
   const flaechen = [
     ...z.flaechen.map((f) => {
       const punkte = f.knoten.map(ort);
@@ -562,14 +460,14 @@ function zeichnen(a, g) {
   // Was über allen Flächen zu einem Element gehört: das Blech einer Decke.
   for (const art of UMRISSE) {
     for (const e of z[art.liste] || []) {
-      const bild = art.darueber?.(a, e, klassen);
+      const bild = art.darueber?.(a, e, je(e));
       if (bild) g.append(mitTitel(bild, texte(e.kennung)));
     }
   }
 
   // Die Überdeckung: das gerückte Polygon, gepunktet -- eine Hilfe zum
   // Zeichnen, sie rechnet nicht mit.
-  for (const p of geo?.polygone || []) {
+  for (const p of geo?.flaechen || []) {
     if (p.ueberdeckung) g.append(svgEl('path', { d: pfad(a.v, p.ueberdeckung), class: 'cad-ueberdeckung' }));
   }
 
@@ -579,69 +477,8 @@ function zeichnen(a, g) {
     }));
   }
 
-  for (const w of z.schubwaende) {
-    const [p, q] = [ort(w.von), ort(w.bis)];
-    if (!p || !q) continue;
-    const ecken = band(p, q, Math.max(w.dicke, 0));
-    if (ecken) {
-      g.append(mitTitel(svgEl('path', { d: pfad(a.v, ecken), class: klassen(w.kennung, 'cad-wand') }),
-        texte(w.kennung)));
-    }
-    g.append(svgEl('path', { d: pfad(a.v, [p, q], false), class: klassen(w.kennung, 'cad-wandachse') }));
-  }
-
-  for (const h of z.hilfslinien || []) {
-    const [p, q] = [ort(h.von), ort(h.bis)];
-    if (p && q) g.append(svgEl('path', { d: pfad(a.v, [p, q], false), class: 'cad-hilfslinie' }));
-  }
-  schnitteZeichnen(a, g, z.schnitte, ort, new Map((geo?.schnitte || []).map((x) => [x.kennung, x])),
-    klassen, texte);
-
-  const linieninfo = new Map((geo?.linien || []).map((x) => [x.kennung, x]));
-  for (const l of z.stablinien) {
-    const [p, q] = [ort(l.von), ort(l.bis)];
-    if (!p || !q) continue;
-    const flaechig = l.art === 'flaeche';
-    g.append(mitTitel(svgEl('path', {
-      d: pfad(a.v, [p, q], false),
-      class: klassen(l.kennung, flaechig ? 'cad-linie-flaeche' : 'cad-linie'),
-    }), texte(l.kennung)));
-    const info = linieninfo.get(l.kennung);
-    if (!info) continue;
-    if (!flaechig) {
-      for (const s of info.punkte) g.append(stabKreis(a, s, l.durchmesser, klassen(l.kennung, 'cad-stab')));
-    }
-    const beschriftung = linienText(l, info);
-    if (beschriftung) {
-      const [x0, y0] = nachBild(a.v, p);
-      const [x1, y1] = nachBild(a.v, q);
-      const lang = Math.hypot(x1 - x0, y1 - y0) || 1;
-      // Links der Laufrichtung, also bei einer Linie nach rechts oberhalb.
-      const [nx, ny] = [(y1 - y0) / lang, -(x1 - x0) / lang];
-      const versatz = 9 + (flaechig ? 3 : Math.max(2.4, (a.v.massstab * l.durchmesser) / 2));
-      g.append(text((x0 + x1) / 2 + nx * versatz, (y0 + y1) / 2 + ny * versatz + 4,
-        beschriftung, klassen(l.kennung, 'cad-beschriftung cad-linientext')));
-    }
-  }
-
-  for (const s of z.staebe) {
-    const p = ort(s.knoten);
-    if (p) g.append(mitTitel(stabKreis(a, p, s.durchmesser, klassen(s.kennung, 'cad-stab')), texte(s.kennung)));
-  }
-  for (const s of z.spannglieder) {
-    const p = ort(s.knoten);
-    if (p) {
-      g.append(mitTitel(stabKreis(a, p, gliedDurchmesser(a, s), klassen(s.kennung, 'cad-spannglied')),
-        texte(s.kennung)));
-    }
-  }
-  for (const art of UMRISSE) {
-    for (const e of z[art.liste] || []) {
-      const p = ort(e.knoten);
-      if (p && !umrissVon(a, art, e)) {
-        g.append(mitTitel(stabKreis(a, p, 0, klassen(e.kennung, art.flaeche.klasse)), texte(e.kennung)));
-      }
-    }
+  for (const art of ZEICHENFOLGE) {
+    for (const e of z[art.liste] || []) g.append(...art.bild(a, e, je(e)).filter(Boolean));
   }
 
   const masse = masseZeichnen(a, z, ort);
@@ -691,138 +528,21 @@ function masseZeichnen(a, z, ort) {
   return g;
 }
 
-function punktVorschau(a, g, p, werkzeug) {
-  if (werkzeug === 'bewehrung') g.append(stabKreis(a, p, a.qa.vorgaben.staebe.durchmesser, 'cad-stab cad-geist'));
-  if (werkzeug === 'spannstahl') {
-    g.append(stabKreis(a, p, a.qa.vorgaben.spannglieder.durchmesser, 'cad-spannglied cad-geist'));
-  }
-}
-
-function linienVorschau(a, g, p, q, werkzeug) {
-  if (werkzeug === 'schnitt') g.append(schnittBild(a, p, q, a.qa.vorgaben.schnitte.seite, 'cad-geist'));
-  if (werkzeug !== 'schubwand') return;
-  const ecken = band(p, q, a.qa.vorgaben.schubwaende.dicke);
-  if (ecken) g.append(svgEl('path', { d: pfad(a.v, ecken), class: 'cad-wand cad-geist' }));
+/**
+ * Was am Zeiger erscheint, während das Werkzeug zeichnet -- nach der Vorgabe
+ * der Art, die es anlegt, und nur, wo sie die `form` hat, nach der das
+ * Fenster fragt: ein Punkt oder eine Linie.
+ */
+function vorschau(a, g, werkzeug, form, punkte) {
+  const art = artDes(a, werkzeug);
+  if (art?.form !== form) return;
+  const bild = art.vorschau?.(a, a.qa.vorgaben[art.liste], punkte);
+  if (bild) g.append(bild);
 }
 
 // ===========================================================================
 // Felder in der Seitenleiste
 // ===========================================================================
-
-/**
- * Die Felder einer Elementart -- für die Vorgabe eines Werkzeugs wie für
- * gewählte Elemente: `wert(feld)` ist der Wert, bei mehreren der gemeinsame
- * oder VAR; `setzen(feld)(w)` schreibt -- beim gewählten Element ins
- * Projekt, bei der Vorgabe in die Ansicht (`zugleich` und `vorgabe` in
- * cad_app.js). `info` ist, was der Kern zu einer gewählten Linie weiss: ihre
- * Stahlfläche steht grau unter den Stäben, aus denen sie kommt -- gerechnet
- * wird sie dort, nicht hier; ebenso zu einem Spannglied. Die Felder eines
- * Elements mit einem Umriss vom Kern sagt seine Art. Die Grenzen jeder Zahl
- * kommen aus dem Kern.
- */
-function felderVon(liste, wert, setzen, info = null) {
-  if (liste === 'spannglieder') return gliedFelder(wert, setzen, info);
-  if (liste === 'schnitte') return schnittFelder(wert, setzen, info);
-  if (umrissart(liste)) return umrissart(liste).felder(wert, setzen, info);
-  const durchmesser = katalog('durchmesser');
-  const zahl = (feld, titel, optionen = {}) => zahlfeldMitVar({
-    wert: wert(feld), titel, schritt: 1, angabe: feldangabe(klasseVon(liste), feld), ...optionen,
-    beiAenderung: setzen(feld),
-  });
-  const stahl = () => cadZeile('Stahl', materialliste({
-    art: stoffeVon(liste, 'stahl'), gewaehlt: wert('stahl'), setzen: setzen('stahl'),
-  }));
-  // Dahinter ein Bild, was die Wahl meint -- etwa der Stab am Anfang der Linie.
-  const haken = (beschriftung, feld, bild = null, bildtitel = '') => el('div.cad-zeile', {}, [
-    el('span', { text: beschriftung }),
-    wert(feld) === VAR ? jaNein(VAR, setzen(feld), beschriftung)
-      : hakenSchalter(wert(feld) !== false, setzen(feld), beschriftung),
-    bild ? el('span.zeilenbild', { title: bildtitel }, [bild]) : el('span'),
-  ]);
-  // Verschiedene Arten zugleich gewählt: ihre Felder unterscheiden sich.
-  const erstWaehlen = el('p.cad-hinweis-klein', {
-    text: 'Die gewählten unterscheiden sich in der Art – erst eine wählen, dann gelten ihre Felder für alle.',
-  });
-  if (liste === 'staebe') {
-    return [cadZeile('⌀', zahl('durchmesser', 'Stabdurchmesser', { stufen: durchmesser }), 'mm'), stahl()];
-  }
-  if (liste === 'stablinien') {
-    const arten = katalog('querschnittsanalyse', 'linienarten');
-    const verschmierungen = katalog('querschnittsanalyse', 'verschmierungen');
-    const art = wert('art');
-    const verschmiert = wert('verschmiert');
-    // Verschmiert: die Fläche von Hand -- oder aus ⌀, s und L (Benutzer, 2026-10-24).
-    const ausStaeben = art === 'flaeche' && verschmiert === 'staebe';
-    const erklaert = {
-      flaeche: 'Eine Stahlfläche, über die Linie verschmiert',
-      anzahl: 'n Stäbe, gleich verteilt',
-      teilung: 'Stäbe im Abstand s – gerundet auf einen, der aufgeht',
-    };
-    const artWahl = wahlSchalter({
-      werte: mitVar(arten.map((x) => ({
-        wert: x.wert, beschriftung: x.beschriftung, titel: erklaert[x.wert], zeichen: x.zeichen,
-      })), art),
-      gewaehlt: art, setzen: setzen('art'),
-      titel: 'Wie die Stäbe auf der Linie verteilt sind', klasse: '.cad-wahl.ist-gross',
-    });
-    if (art === VAR) return [artWahl, erstWaehlen, stahl()];
-    const verschmierung = art === 'flaeche' ? wahlSchalter({
-      werte: mitVar(verschmierungen.map((x) => ({ wert: x.wert, beschriftung: x.beschriftung, titel: x.titel })),
-        verschmiert),
-      gewaehlt: verschmiert, setzen: setzen('verschmiert'),
-      titel: 'Wie die Stahlfläche angegeben ist', klasse: '.cad-wahl',
-    }) : null;
-    if (verschmiert === VAR && art === 'flaeche') return [artWahl, verschmierung, erstWaehlen, stahl()];
-    return [
-      artWahl,
-      verschmierung,
-      art === 'flaeche' && !ausStaeben
-        ? cadZeile('A_s', zahl('flaeche', 'Stahlfläche der ganzen Linie', { schritt: 100 }), 'mm²') : null,
-      art === 'anzahl' ? cadZeile('n', zahl('anzahl', 'Anzahl Stäbe')) : null,
-      art === 'teilung' ? cadZeile('s', zahl('teilung', 'Gewünschte Teilung', { schritt: 25 }), 'mm') : null,
-      art !== 'flaeche' || ausStaeben
-        ? cadZeile('⌀', zahl('durchmesser', 'Stabdurchmesser', { stufen: durchmesser }), 'mm') : null,
-      ausStaeben ? cadZeile('s', zahl('teilung', 'Abstand der Stäbe', { schritt: 25 }), 'mm') : null,
-      ausStaeben ? cadZeile('L', zahl('laenge', 'Länge, über die die Stäbe liegen – leer: die der Linie', {
-        schritt: 100, leer: null, platzhalter: 'Linie',
-      }), 'mm') : null,
-      ausStaeben ? cadZeile('A_s', zahlfeld({
-        wert: info?.punkte ? Math.round(info.flaeche) : null, readonly: true,
-        titel: 'Die verschmierte Stahlfläche L/s · π⌀²/4 – vom Kern gerechnet',
-      }), 'mm²') : null,
-      art !== 'flaeche' ? haken('Starteisen', 'starteisen', sinnbild('linie-starteisen'),
-        'Ein Stab genau am Anfang der Linie – aus: der Anfang bleibt frei') : null,
-      art !== 'flaeche' ? haken('Endeisen', 'endeisen', sinnbild('linie-endeisen'),
-        'Ein Stab genau am Ende der Linie – aus: das Ende bleibt frei') : null,
-      stahl(),
-    ];
-  }
-  if (liste === 'schubwaende') {
-    const schnitte = katalog('querschnittsanalyse', 'schnitte');
-    return [
-      cadZeile('b_w', zahl('dicke', 'Dicke der Schubwand', { schritt: 10 }), 'mm'),
-      cadZeile('Bügel ⌀', zahl('durchmesser', 'Bügeldurchmesser; 0: ohne Bügel', { stufen: durchmesser }), 'mm'),
-      cadZeile('s', zahl('teilung', 'Bügelteilung in Längsrichtung', { schritt: 25 }), 'mm'),
-      cadZeile('Schnitte', zahl('schnitte', 'Wie viele Bügelschenkel die Wand kreuzen', {
-        min: schnitte[0], max: schnitte.at(-1),
-      })),
-      stahl(),
-    ];
-  }
-  if (liste === 'flaechen') {
-    return [
-      cadZeile('Material', materialliste({
-        art: stoffeVon('flaechen', 'material'), gewaehlt: wert('material'), setzen: setzen('material'),
-        zusatz: [{ wert: '', beschriftung: 'Aussparung' }],
-      })),
-      cadZeile('c', zahl('ueberdeckung', 'Überdeckung c: das Polygon erscheint so weit nach innen gerückt '
-        + '– eine Aussparung nach aussen –, mit Ecken zum Fangen. 0: nicht. Rechnet nicht mit.', {
-        schritt: 5,
-      }), 'mm'),
-    ];
-  }
-  return [];
-}
 
 /**
  * Der Schalter der Bewehrung: eine Linie mit Stäben oder einzelne Stäbe --
@@ -845,27 +565,18 @@ function formWahl(a) {
 
 /**
  * Die Vorgaben für das, was ein Werkzeug als Nächstes anlegt -- nur die
- * seiner Art. Was eines einsetzt, das eine Vorlage ist, zeigt qa_vorlagen.js:
- * woraus die Flächen sind und wie sie aussehen, sagt die Zeichnung.
+ * seiner Art, darüber, was das Werkzeug dazu sagt. Was eines einsetzt, das
+ * eine Vorlage ist, zeigt qa_vorlagen.js.
  */
 function neuEigenschaften(a, werkzeug) {
   const v = vorgaben(a);
-  if (VORLAGEN[werkzeug]) return vorlagenInhalt(a, werkzeug, { vorgaben: v, flaechenklasse });
-  const felder = (liste) => {
-    const { wert, setzen } = vorgabe(a, v[liste]);
-    return felderVon(liste, wert, setzen);
+  if (VORLAGEN[werkzeug]) return vorlagenInhalt(a, werkzeug, v);
+  const art = artDes(a, werkzeug);
+  const felder = () => {
+    const { wert, setzen } = vorgabe(a, v[art.liste]);
+    return art.felder(wert, setzen);
   };
-  const hinweis = (text) => el('p.cad-hinweis-klein', { text });
-  const inhalt = {
-    polygon: () => felder('flaechen'),
-    bewehrung: () => [formWahl(a), ...felder(v.bewehrung === 'punkt' ? 'staebe' : 'stablinien')],
-    spannstahl: () => felder('spannglieder'),
-    schubwand: () => felder('schubwaende'),
-    hilfspunkt: () => [hinweis('Ein Knoten ohne Element: daran fängt der Zeiger.')],
-    hilfslinie: () => [hinweis('Rechnet nicht mit. Gewählt und geschlossen, werden '
-      + 'Hilfslinien zu einer Fläche.')],
-    schnitt: () => [schnittHinweis(), ...felder('schnitte')],
-  }[werkzeug]?.() || [];
+  const inhalt = [werkzeugVon(werkzeug)?.kopf?.(a), ...(art ? felder() : [])];
   return { inhalt: inhalt.filter(Boolean), schluessel: JSON.stringify([werkzeug, v]) };
 }
 
@@ -878,70 +589,31 @@ function eigenschaften(a) {
  * Gewählte Elemente einer Art: ihre Felder, bei mehreren je Feld der
  * gemeinsame Wert oder «Var», wie im Balkensystem und in der Decke -- bis
  * 2026-11-19 standen die Werte des ersten da, und ein getippter Wert galt
- * unsichtbar für alle. Ein einzelnes sagt dazu, was der Kern von ihm weiss.
+ * unsichtbar für alle. Ein einzelnes sagt dazu, was der Kern von ihm weiss,
+ * eine Linie ihre Länge.
  */
 function elementEigenschaften(a, z, kennungen, liste) {
+  const art = a.modell.artVon.get(liste);
   const { gewaehlt, wert, setzen } = zugleich(a, z, liste, kennungen);
   // Ein Profil hängt mit seiner Mitte an einem Knoten, eine Decke mit ihrer
   // Ecke: deren Lage steht bei ihm.
-  const art = umrissart(liste);
-  const lage = art ? lagefelder(a, z, kennungen, art.lage) : [];
+  const lage = art.lage ? lagefelder(a, z, kennungen, art.lage) : [];
   if (gewaehlt.length > 1) {
     return {
-      titel: `${gewaehlt.length} × ${artText(liste, wert('material'))}`,
-      inhalt: [...felderVon(liste, wert, setzen), ...lage].filter(Boolean),
+      titel: `${gewaehlt.length} × ${art.titel(null, wert)}`,
+      inhalt: [...art.felder(wert, setzen), ...lage].filter(Boolean),
     };
   }
   const [e] = gewaehlt;
-  const geo = frischeAntwort(a);
-  const info = [...(geo?.linien || []), ...(geo?.spannglieder || []), ...(geo?.schnitte || []),
-    ...(art ? geo?.[liste] || [] : [])].find((x) => x.kennung === e.kennung);
+  const info = frischeAntwort(a)?.[liste]?.find((x) => x.kennung === e.kennung);
   return {
-    titel: `${elementname(a, e.kennung)} · ${artText(liste, e.material, e)}`,
-    inhalt: [...felderVon(liste, wert, setzen, info), ...lage, ...infozeilen(a, z, liste, e)].filter(Boolean),
+    titel: `${elementname(a, e.kennung)} · ${art.titel(e, wert)}`,
+    inhalt: [
+      ...art.felder(wert, setzen, info),
+      ...lage,
+      art.form === 'linie' ? laengenzeile(a, z, e) : null,
+      ...(art.info?.(info, e) || []),
+      ...meldungszeilen(a, [e.kennung]),
+    ].filter(Boolean),
   };
-}
-
-/**
- * Was ein Element ist, für den Titel des Fensters -- ein einzelnes
- * Spannglied mit seinem Erzeugnis, ein Profil mit seinem Namen.
- */
-function artText(liste, material, e = null) {
-  if (umrissart(liste)) return umrissart(liste).titel(e);
-  return {
-    staebe: 'Punktbewehrung', stablinien: 'Linienbewehrung', schubwaende: 'Schubwand', hilfslinien: 'Hilfslinie',
-    schnitte: 'Schnitt',
-    spannglieder: e ? gliedText(e) : 'Spannglied',
-    flaechen: material === VAR ? 'Flächen' : (material ? stoffname(material) : 'Aussparung'),
-  }[liste];
-}
-
-/**
- * Was der Kern zum Element sagt -- tatsächliche Teilung, A_sw/s, Meldungen
- * --, dazu seine Länge. Bleibt von einem Polygon nach der Überdeckung nichts
- * übrig, sagt es das Fenster selbst, rot.
- */
-function infozeilen(a, z, liste, e) {
-  const geo = frischeAntwort(a);
-  const zeilen = [];
-  if (liste === 'stablinien') {
-    const info = geo?.linien?.find((x) => x.kennung === e.kennung);
-    if (info?.punkte) zeilen.push(`${linienText(e, info)} · A_s ${zahlText(info.flaeche, 0)} mm²`);
-  }
-  if (liste === 'schubwaende') {
-    const info = geo?.waende?.find((x) => x.kennung === e.kennung);
-    if (info) zeilen.push(`A_sw/s = ${zahlText(info.a_sw_s, 0)} mm²/m`);
-  }
-  if (liste === 'flaechen') zeilen.push(`${e.knoten.length} Ecken`);
-  const polygon = liste === 'flaechen' && geo?.polygone?.find((x) => x.kennung === e.kennung);
-  return [
-    LINIENLISTEN.includes(liste) ? laengenzeile(a, z, e) : null,
-    ...zeilen.map((t) => el('p.cad-info', { text: t })),
-    ...(liste === 'spannglieder' ? gliedInfo(e, geo?.spannglieder?.find((x) => x.kennung === e.kennung)) : []),
-    ...(umrissart(liste)?.info(geo?.[liste]?.find((x) => x.kennung === e.kennung)) || []),
-    ...(liste === 'schnitte' ? schnittInfo(geo?.schnitte?.find((x) => x.kennung === e.kennung)) : []),
-    ...meldungszeilen(a, [e.kennung]),
-    e.ueberdeckung > 0 && polygon && !polygon.ueberdeckung
-      ? el('p.cad-meldung', { text: 'Die Überdeckung ist zu gross: vom Polygon bleibt nichts übrig.' }) : null,
-  ];
 }

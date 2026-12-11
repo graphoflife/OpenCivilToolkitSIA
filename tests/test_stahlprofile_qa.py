@@ -205,12 +205,12 @@ class TestZeichnung(unittest.TestCase):
         """Im Beton liegt das Profil darueber; im Rohr der Beton -- das Loch zaehlt nicht."""
         p = projekt()
         umhuellt = zeichnung(p, analyse(p, (0, 0, "HEB 300", {}), polygone=[(QUADRAT, "b1")]))
-        self.assertEqual(([x["tiefe"] for x in umhuellt["polygone"]], umhuellt["profile"][0]["tiefe"]),
-                         ([0], 1))
+        self.assertEqual(([x["tiefe"] for x in umhuellt["flaechen"]],
+                          umhuellt["profile"][0]["tiefe"]), ([0], 1))
         kern = [list(q) for q in kreispunkte((0.0, 0.0), 100.0, 48)]
         gefuellt = zeichnung(p, analyse(p, (0, 0, "ROR 219.1 x 8", {}), polygone=[(kern, "b1")]))
-        self.assertEqual(([x["tiefe"] for x in gefuellt["polygone"]], gefuellt["profile"][0]["tiefe"]),
-                         ([2], 0))
+        self.assertEqual(([x["tiefe"] for x in gefuellt["flaechen"]],
+                          gefuellt["profile"][0]["tiefe"]), ([2], 0))
 
     def test_ohne_baustahl_grau(self):
         p = projekt()

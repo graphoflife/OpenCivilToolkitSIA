@@ -13,8 +13,10 @@ EINE TAFEL:
 Je Art eine Zeile in :data:`ARTEN`: aus welcher Liste der Analyse, in
 welche Liste der Elemente, wie sie auf Knoten verweist -- ein Polygon mit
 seinen Ecken, ein Punkt mit seinem Knoten, eine Linie mit Anfang und Ende
--- und wo noetig ein Haken fuer das, was ein Element dazu traegt: das
-Profil seine Umrisse, die Blechverbunddecke ihre Form. Alle uebrigen
+--, mit welcher Vorsilbe ihre Kennungen beginnen, und wo noetig ein Haken
+fuer das, was ein Element dazu traegt: das Profil seine Umrisse, die
+Blechverbunddecke ihre Form. Die Vorsilben nimmt die Seite aus dem Katalog
+(:data:`VORSILBEN`); bis 2026-12-11 standen sie dort ein zweites Mal. Alle uebrigen
 Felder der Beschreibung kommen mit, ohne dass jemand sie abschreibt. Bis
 2026-12-11 stand je Art eine eigene Schleife da, Feld fuer Feld, und ein
 neues Feld kam erst an, wenn es jemand nachtrug -- sonst brach die Rechnung
@@ -332,6 +334,9 @@ class Elementart:
     """Die Liste der :class:`Elemente`: ``polygone``, ``staebe``, …"""
 
     verweis: Verweis
+    vorsilbe: str
+    """Womit ihre Kennungen beginnen; Arten mit derselben zaehlen gemeinsam -- alle Linien «L»."""
+
     wort: Callable[[Any], str] = lambda e: e.IM_ORT
     """Das Wort im Namen, wie in Meldungen ueber seine Felder (``IM_ORT``)."""
 
@@ -370,17 +375,22 @@ def _eine_blechdecke(decken: List[dict]) -> List[dict]:
 #: Je Art eine Zeile, in der Folge, in der die Namen vergeben und Fehler
 #: gemeldet werden. Ein Polygon ohne Material ist eine Aussparung.
 ARTEN: Tuple[Elementart, ...] = (
-    Elementart("flaechen", "polygone", ECKEN,
+    Elementart("flaechen", "polygone", ECKEN, "F",
                wort=lambda f: f.IM_ORT if f.material else "Aussparung"),
-    Elementart("profile", "profile", PUNKT, dazu=_profil),
-    Elementart("blechdecken", "blechdecken", PUNKT, dazu=_blechdecke, zuletzt=_eine_blechdecke),
-    Elementart("staebe", "staebe", PUNKT),
-    Elementart("spannglieder", "spannglieder", PUNKT),
-    Elementart("stablinien", "linien", LINIE),
-    Elementart("schubwaende", "waende", LINIE),
-    Elementart("hilfslinien", "hilfslinien", LINIE),
-    Elementart("schnitte", "schnitte", LINIE),
+    Elementart("profile", "profile", PUNKT, "R", dazu=_profil),
+    Elementart("blechdecken", "blechdecken", PUNKT, "B", dazu=_blechdecke,
+               zuletzt=_eine_blechdecke),
+    Elementart("staebe", "staebe", PUNKT, "S"),
+    Elementart("spannglieder", "spannglieder", PUNKT, "P"),
+    Elementart("stablinien", "linien", LINIE, "L"),
+    Elementart("schubwaende", "waende", LINIE, "L"),
+    Elementart("hilfslinien", "hilfslinien", LINIE, "L"),
+    Elementart("schnitte", "schnitte", LINIE, "L"),
 )
+
+#: Je Liste der Analyse die Vorsilbe der Kennungen ihrer Elemente -- fuer
+#: den Kern (``_kennung`` der Analyse) und die Seite, ueber den Katalog.
+VORSILBEN: Dict[str, str] = {art.liste: art.vorsilbe for art in ARTEN}
 
 
 def _felder(e: Any, verweis: Verweis) -> Dict[str, Any]:

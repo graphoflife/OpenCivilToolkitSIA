@@ -878,6 +878,33 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Im Browser geprüft: im Rahmen ein Lastfall dazu und wieder weg, «Auflast»
     abgewiesen, eine Kombination dazu und weg; bei der Wand hat die neue
     Kombination «Tragsicherheit», und ihr Beiwert lässt sich danach ändern.
+- **5.3 Die Elemente der Querschnittsanalyse sagen selbst, was sie sind**
+  (2026-12-11). Für den Benutzer ändert sich nichts.
+  - Vorher fragte das Zeichenfenster an 23 Stellen, in welcher Liste ein
+    Element steht («ist es eine Stablinie? eine Schubwand?»), um seine
+    Felder, seinen Titel, sein Bild und seine Angaben zu finden. Wer eine
+    Art dazu baute, musste alle Stellen kennen.
+  - Jetzt bringt jede Art das selbst mit, wie es Stahlprofil und
+    Blechverbunddecke schon taten: Fläche, Stab, Stablinie, Schubwand und
+    Hilfslinie in `web/js/qa_elemente.js`, Spannglied und Schnitt in ihrer
+    eigenen Datei. Das Fenster geht nur noch durch die Arten. Jedes
+    Werkzeug nennt die Art, die es anlegt; bei der Bewehrung je nach ihrem
+    Schalter den Stab oder die Stablinie.
+  - Die Anfangsbuchstaben der Kennungen (F, S, L, …) standen in der Seite
+    und im Kern je einmal; jetzt nur noch im Kern (`ARTEN` in
+    `qa_elemente.py`), und die Seite bekommt sie über den Katalog.
+  - Die Antwort zur Zeichnung nennt ihre Listen wie das Projekt:
+    `flaechen`, `stablinien`, `schubwaende` statt `polygone`, `linien`,
+    `waende`. Die Seite zählte die Namen vorher von Hand auf.
+  - `qa_zeichnung.js` hat 613 statt 947 Zeilen.
+  - Im Browser geprüft, an einem Probeprojekt mit drei Analysen und jeder
+    Art von Element: vorher und nachher erfasst und verglichen, was das
+    Fenster zeigt – das Bild, die Liste darunter, die Seitenleiste zu jedem
+    Element und zu mehreren zugleich, jedes Werkzeug mit seinen Feldern und
+    seiner Vorschau, die nächste Kennung je Art. Alles gleich bis auf eine
+    Punktvorschau der Bewehrung im Linienmodus, die das Fenster nie
+    aufruft. Dazu je Werkzeug ein Element angelegt: Liste, Kennung und
+    Material stimmen.
 
 ---
 

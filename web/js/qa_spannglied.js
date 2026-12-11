@@ -32,20 +32,46 @@
  * Satz, warum sie fehlt -- die Zahl bleibt am Glied, für den Weg zurück.
  */
 
-import { VAR, materialliste, mitVar, wahlSchalter } from './bausteine.js';
+import { VAR, mitVar, wahlSchalter } from './bausteine.js';
 import { zahlText } from './cad_ansicht.js';
-import { zahlfeldMitVar } from './cad_app.js';
+import { mitTitel, zahlfeldMitVar } from './cad_app.js';
 import { cadZeile, schalterzeile } from './cad_palette.js';
 import { el } from './dom.js';
+import { stabKreis, stoffzeile } from './qa_elemente.js';
 import { eintragVon, feldangabe, katalog, stellung } from './zustand.js';
 
-/** Die Art der Elemente, für das allgemeine Fenster -- ein Punkt wie ein Stab. */
-export const SPANNGLIED = { liste: 'spannglieder', klasse: 'spannglied', form: 'punkt', vorsilbe: 'P', rang: 1 };
+/**
+ * Wie gross ein Glied sich zeichnet -- ein Kreis mit seiner Fläche, vom
+ * Kern; solange er sie nicht kennt, sein Nenndurchmesser. Auch eine ältere
+ * Antwort taugt dafür: es ist nur das Bild.
+ */
+function gliedDurchmesser(a, e) {
+  return a.adapter.kern.antwort?.spannglieder?.find((x) => x.kennung === e.kennung)?.durchmesser ?? e.durchmesser;
+}
+
+/**
+ * Die Art der Elemente, wie qa_elemente.js sie beschreibt -- ein Punkt wie
+ * ein Stab, gezeichnet als Kreis mit seiner Fläche.
+ */
+export const SPANNGLIED = {
+  liste: 'spannglieder', klasse: 'spannglied', form: 'punkt', rang: 1,
+  felder: gliedFelder,
+  titel: (e) => (e ? gliedText(e) : 'Spannglied'),
+  info: gliedInfo,
+  bild: (a, e, k) => {
+    const p = k.ort(e.knoten);
+    return p ? [mitTitel(stabKreis(a, p, gliedDurchmesser(a, e), k.klassen(e.kennung, 'cad-spannglied')),
+      k.texte(e.kennung))] : [];
+  },
+  neu: (v) => `Spannglied ${gliedText(v)}`,
+  vorschau: (a, v, [p]) => stabKreis(a, p, v.durchmesser, 'cad-spannglied cad-geist'),
+  radius: (a, e) => gliedDurchmesser(a, e) / 2,
+};
 
 /** Das Werkzeug, in der Leiste nach der Bewehrung. */
 export const SPANNSTAHL = {
   name: 'spannstahl', text: 'Spannstahl', zeichen: 'cad-spannglied', taste: 's', form: 'knoten',
-  titel: 'Spannstahl: ein Spannglied je Klick – Drähte, Litzen oder Stäbe',
+  titel: 'Spannstahl: ein Spannglied je Klick – Drähte, Litzen oder Stäbe', art: SPANNGLIED,
 };
 
 /** Die Erzeugnisse der Sorte eines Spannstahls, wie Tabelle 7 sie nennt -- leer ohne Spannstahl. */
@@ -125,11 +151,11 @@ function erzeugnisZeilen(wert, setzen) {
 
 /**
  * Die Felder eines Glieds -- für die Vorgabe des Werkzeugs wie für gewählte
- * Glieder, wie `felderVon` in qa_zeichnung.js. `info` ist, was der Kern zu
- * einem einzelnen weiss: mit ihm steht hinter jedem Faktor seine Spannung.
- * Die Grenzen jeder Zahl kommen aus dem Kern.
+ * Glieder (qa_elemente.js). `info` ist, was der Kern zu einem einzelnen
+ * weiss: mit ihm steht hinter jedem Faktor seine Spannung. Die Grenzen
+ * jeder Zahl kommen aus dem Kern.
  */
-export function gliedFelder(wert, setzen, info = null) {
+function gliedFelder(wert, setzen, info = null) {
   const sp = katalog('querschnittsanalyse', 'spannglied');
   const angabe = (feld) => feldangabe('spannglied', feld);
   const schalter = (feld, stellungen, titel) => wahlSchalter({
@@ -145,9 +171,7 @@ export function gliedFelder(wert, setzen, info = null) {
     }), gerechnet === undefined ? f.nach : `${f.nach} = ${zahlText(gerechnet, 0)} N/mm²`);
   };
   return [
-    cadZeile('Stahl', materialliste({
-      art: angabe('stahl').stoffe, gewaehlt: wert('stahl'), setzen: setzen('stahl'),
-    })),
+    stoffzeile('spannglied', 'stahl', wert, setzen),
     schalterzeile('Menge', schalter('flaechenangabe', sp.angaben, 'Woher die Fläche des Glieds kommt')),
     ...mengenZeilen(wert, setzen, schalter),
     schalter('wirkung', sp.wirkungen, 'Wie das Glied im Widerstand zählt'),
@@ -198,7 +222,7 @@ function neigungZeilen(wert, setzen, sp) {
 }
 
 /** Was der Kern zu einem gezeichneten Glied weiss -- Erzeugnis, Fläche, Spannkraft --, als Zeilen. */
-export function gliedInfo(e, info) {
+function gliedInfo(info, e) {
   const w = info?.werte;
   if (!w) return [];
   const vordehnung = e.verbund === 'mit' ? ` · ε_p = ${zahlText(w.eps_p, 2)} ‰` : '';

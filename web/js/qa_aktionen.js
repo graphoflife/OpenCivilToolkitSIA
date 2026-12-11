@@ -59,7 +59,7 @@ function ueberdeckungBeachten(a, bewehrung) {
     melden('Die Zeichnung wird noch geprüft – gleich noch einmal.');
     return;
   }
-  const ziele = new Map([...geo.staebe, ...geo.spannglieder, ...geo.linien].map((x) => [x.kennung, x.ueberdeckt]));
+  const ziele = new Map([...geo.staebe, ...geo.spannglieder, ...geo.stablinien].map((x) => [x.kennung, x.ueberdeckt]));
   const lagen = a.modell.lagen(eintragVon(a.qa.kennung));
   const schritte = [];
   for (const { art, e } of bewehrung) {

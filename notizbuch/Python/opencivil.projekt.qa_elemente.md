@@ -1,5 +1,5 @@
 ---
-erzeugt: a4eed49117ed
+erzeugt: 0e826cd6fb92
 art: modul
 tags: [modul]
 ---
@@ -22,8 +22,10 @@ die Teile auf Knoten verweisen, sagt der Kopf von
 Je Art eine Zeile in [[opencivil.projekt.qa_elemente#Konstanten|ARTEN]]: aus welcher Liste der Analyse, in
 welche Liste der Elemente, wie sie auf Knoten verweist – ein Polygon mit
 seinen Ecken, ein Punkt mit seinem Knoten, eine Linie mit Anfang und Ende
-– und wo noetig ein Haken fuer das, was ein Element dazu traegt: das
-Profil seine Umrisse, die Blechverbunddecke ihre Form. Alle uebrigen
+–, mit welcher Vorsilbe ihre Kennungen beginnen, und wo noetig ein Haken
+fuer das, was ein Element dazu traegt: das Profil seine Umrisse, die
+Blechverbunddecke ihre Form. Die Vorsilben nimmt die Seite aus dem Katalog
+([[opencivil.projekt.qa_elemente#Konstanten|VORSILBEN]]); bis 2026-12-11 standen sie dort ein zweites Mal. Alle uebrigen
 Felder der Beschreibung kommen mit, ohne dass jemand sie abschreibt. Bis
 2026-12-11 stand je Art eine eigene Schleife da, Feld fuer Feld, und ein
 neues Feld kam erst an, wenn es jemand nachtrug – sonst brach die Rechnung
@@ -231,6 +233,7 @@ Eine Zeile der Tafel: woher, wohin, wie verwiesen – und was ein Element dazu t
 - `liste: str` – Die Liste der Analyse: `flaechen`, `staebe`, …
 - `ziel: str` – Die Liste der [[opencivil.projekt.qa_elemente#Elemente|Elemente]]: `polygone`, `staebe`, …
 - `verweis: Verweis`
+- `vorsilbe: str` – Womit ihre Kennungen beginnen; Arten mit derselben zaehlen gemeinsam – alle Linien «L».
 - `wort: Callable[[Any], str] = lambda e: e.IM_ORT` – Das Wort im Namen, wie in Meldungen ueber seine Felder (`IM_ORT`).
 - `dazu: Optional[Callable[[str, Any, List[Lage]], Dict[str, Any]]] = None` – Was ein Element ausser seinen Feldern traegt, aus Name, Beschreibung und Lagen.
 - `zuletzt: Optional[Callable[[List[dict]], List[dict]]] = None` – Was ueber alle Elemente der Art zu sagen ist, als Saetze wie in `fehler`.
@@ -285,7 +288,8 @@ mit Name und Kennung, Koordinaten in mm – siehe [[opencivil.projekt.qa_element
 - `ECKEN = Verweis(('knoten',), lambda e: e.knoten, lambda o: {'punkte': tuple(o…` – Ein Polygon: seine Ecken, `punkte`.
 - `PUNKT = Verweis(('knoten',), lambda e: (e.knoten,), lambda o: {'lage': o[0]})` – Ein Punkt – ein Stab, ein Profil in seiner Mitte, eine Decke an ihrer Ecke: `lage`.
 - `LINIE = Verweis(('von', 'bis'), lambda e: (e.von, e.bis), lambda o: {'von': o…` – Eine Linie: Anfang und Ende, `von` und `bis`.
-- `ARTEN = (Elementart('flaechen', 'polygone', ECKEN, wort=lambda f: f.IM_ORT if…` – Je Art eine Zeile, in der Folge, in der die Namen vergeben und Fehler gemeldet werden. Ein Polygon ohne Material ist eine Aussparung.
+- `ARTEN = (Elementart('flaechen', 'polygone', ECKEN, 'F', wort=lambda f: f.IM_O…` – Je Art eine Zeile, in der Folge, in der die Namen vergeben und Fehler gemeldet werden. Ein Polygon ohne Material ist eine Aussparung.
+- `VORSILBEN = {art.liste: art.vorsilbe for art in ARTEN}` – Je Liste der Analyse die Vorsilbe der Kennungen ihrer Elemente – fuer den Kern (`_kennung` der Analyse) und die Seite, ueber den Katalog.
 
 ## Braucht
 

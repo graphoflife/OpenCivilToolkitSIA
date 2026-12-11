@@ -28,14 +28,23 @@ import { mitTitel } from './cad_app.js';
 import { schalterzeile } from './cad_palette.js';
 import { el, svgEl } from './dom.js';
 
-/** Die Art der Elemente, für das allgemeine Fenster -- eine Linie wie die Hilfslinie. */
-export const SCHNITT = { liste: 'schnitte', klasse: 'schnitt', form: 'linie', vorsilbe: 'L', rang: 3 };
+/** Die Art der Elemente, wie qa_elemente.js sie beschreibt -- eine Linie wie die Hilfslinie. */
+export const SCHNITT = {
+  liste: 'schnitte', klasse: 'schnitt', form: 'linie', rang: 3,
+  felder: schnittFelder,
+  titel: () => 'Schnitt',
+  info: schnittInfo,
+  bild: schnittZeichnen,
+  vorschau: (a, v, [p, q]) => schnittBild(a, p, q, v.seite, 'cad-geist'),
+};
 
-/** Das Werkzeug, in der Leiste vor dem Hilfspunkt. */
+/** Das Werkzeug, in der Leiste vor dem Hilfspunkt -- beim Zeichnen steht über seinem Schalter, was er tut. */
 export const SCHNITTWERKZEUG = {
   name: 'schnitt', text: 'Schnitt', zeichen: 'cad-schubschnitt', taste: 'x', form: 'linie',
   titel: 'Schnitt: eine Strecke quer durch den Querschnitt – der Pfeil zeigt auf den Teil, '
     + 'durch dessen Rand der Schubfluss geht',
+  art: SCHNITT,
+  kopf: schnittHinweis,
 };
 
 /** Wie lang der Pfeil ist und seine Spitze, in px. */
@@ -56,7 +65,7 @@ function richtungImBild(p, q, seite) {
 }
 
 /** Strecke und Pfeil eines Schnitts, in der Klasse `klasse` -- auch als Vorschau beim Zeichnen. */
-export function schnittBild(a, p, q, seite, klasse = '') {
+function schnittBild(a, p, q, seite, klasse = '') {
   const g = svgEl('g', { class: `cad-schnittbild ${klasse}` });
   g.append(svgEl('path', { d: pfad(a.v, [p, q], false), class: 'cad-schnitt' }));
   const d = richtungImBild(p, q, seite);
@@ -97,23 +106,22 @@ function breitentext(a, p, q, seite, breite) {
 }
 
 /**
- * Die Schnitte: was jeder abtrennt, getönt, darüber Strecke und Pfeil und
- * an dessen Spitze b_i. `info` ist, was der Kern zu den Schnitten weiss,
- * nach Kennung -- ohne Antwort nur Strecke und Pfeil. Einer, der nichts
- * abtrennt, steht grau; `texte` gibt ihm seine Meldung als Titel.
+ * Ein Schnitt im Bild: was er abtrennt, getönt, darüber Strecke und Pfeil
+ * und an dessen Spitze b_i -- ohne Antwort des Kerns (`k.info`) nur Strecke
+ * und Pfeil. Einer, der nichts abtrennt, steht grau, mit seiner Meldung als
+ * Titel.
  */
-export function schnitteZeichnen(a, g, schnitte, ort, info, klassen, texte) {
-  for (const s of schnitte || []) {
-    const [p, q] = [ort(s.von), ort(s.bis)];
-    if (!p || !q) continue;
-    const i = info.get(s.kennung);
-    if (i?.stuecke.length) {
-      g.append(svgEl('path', { d: i.stuecke.map((t) => pfad(a.v, t)).join(' '), class: 'cad-abgetrennt' }));
-    }
-    const ohne = i && !i.stuecke.length ? 'ist-ohne' : '';
-    g.append(mitTitel(schnittBild(a, p, q, s.seite, klassen(s.kennung, ohne)), texte(s.kennung)));
-    if (i?.stuecke.length) g.append(breitentext(a, p, q, s.seite, i.breite));
-  }
+function schnittZeichnen(a, s, k) {
+  const [p, q] = [k.ort(s.von), k.ort(s.bis)];
+  if (!p || !q) return [];
+  const i = k.info;
+  const ohne = i && !i.stuecke.length ? 'ist-ohne' : '';
+  return [
+    i?.stuecke.length
+      ? svgEl('path', { d: i.stuecke.map((t) => pfad(a.v, t)).join(' '), class: 'cad-abgetrennt' }) : null,
+    mitTitel(schnittBild(a, p, q, s.seite, k.klassen(s.kennung, ohne)), k.texte(s.kennung)),
+    i?.stuecke.length ? breitentext(a, p, q, s.seite, i.breite) : null,
+  ];
 }
 
 /**
@@ -122,7 +130,7 @@ export function schnitteZeichnen(a, g, schnitte, ort, info, klassen, texte) {
  * (`info.pfeile`); beim Zeichnen und bei mehreren gibt es sie nicht -- dann
  * heissen die Stellungen nach der Zeichenrichtung.
  */
-export function schnittFelder(wert, setzen, info = null) {
+function schnittFelder(wert, setzen, info = null) {
   const seite = wert('seite');
   const zeichenrichtung = { links: 'links der Zeichenrichtung', rechts: 'rechts der Zeichenrichtung' };
   const werte = ['links', 'rechts'].map((w) => ({
@@ -135,7 +143,7 @@ export function schnittFelder(wert, setzen, info = null) {
 }
 
 /** Was der Kern zu einem gewählten Schnitt weiss: b_i und die Fläche des abgetrennten Teils. */
-export function schnittInfo(info) {
+function schnittInfo(info) {
   if (!info?.stuecke?.length) return [];
   return [el('p.cad-info', {
     text: `b_i = ${zahlText(info.breite, 0)} mm · A′ = ${zahlText(info.flaeche, 0)} mm² abgetrennt`,
@@ -143,7 +151,7 @@ export function schnittInfo(info) {
 }
 
 /** Was in der Seitenleiste steht, während das Werkzeug zeichnet. */
-export function schnittHinweis() {
+function schnittHinweis() {
   return el('p.cad-hinweis-klein', {
     text: 'Eine Strecke quer durch den Querschnitt. Der Pfeil zeigt auf den Teil, den sie '
       + 'abtrennt – zuerst links der Zeichenrichtung; gewählt dreht ihn der Schalter um. '
