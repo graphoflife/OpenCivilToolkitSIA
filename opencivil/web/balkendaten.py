@@ -51,7 +51,7 @@ from opencivil.stabwerk.rechnung import Stabwerksrechnung, Systembefund
 from opencivil.stabwerk.system import SUMMEN, UNBESTIMMT, Fall
 from opencivil.stabwerk.verlauf import Grenzwert, grenzwerte
 from opencivil.stabwerk.raum import TOLERANZ, Vektor
-from opencivil.web.anzeige import Anzeigegroesse, zahl
+from opencivil.web.anzeige import Anzeigegroesse, groessen_als_dict, zahl
 
 #: Wie viele Stuecke ein Stab im Bild mindestens hat -- dazu jede Grenze und jeder Extremwert.
 PROBEN_JE_STAB = 24
@@ -129,7 +129,7 @@ class Darstellung:
     def als_dict(self) -> Dict[str, Any]:
         """Fuer den Katalog: Namen, Zeichen, Einheiten und Stellen."""
         return {"achsen": list(self.achsen),
-                "groessen": {feld: g.als_dict() for feld, g in self.groessen.items()},
+                "groessen": groessen_als_dict(self.groessen),
                 "schnittgroessen": list(self.schnittgroessen),
                 "durchbiegungen": [{"feld": feld, "achse": achse}
                                    for feld, achse in self.durchbiegungen],

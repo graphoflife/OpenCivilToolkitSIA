@@ -15,7 +15,7 @@
  */
 
 import {
-  achsenkreuz, achsentitel, bemessungspunkt, legende, masszahl, NR, punkt, schrittweite, strich,
+  achsenkreuz, achsentitel, bemessungspunkt, legende, masszahl, NR, punkt, schrittweite, standwort, strich,
   urteilsfarbe, urteilslegende,
 } from './achsen.js';
 import { karte } from './bausteine.js';
@@ -474,9 +474,7 @@ export function diagrammZeichnen(linie) {
       class: 'mn', xmlns: NR, role: 'img', 'aria-label': 'M-N-Interaktionsdiagramm',
     },
     x: { bereich: [mMin, mMax], teilung: {}, null: true, titel: achsentitel(gM) },
-    y: {
-      bereich: [nMin, nMax], teilung: {}, null: true, titel: `${achsentitel(gN)}   (Zug positiv)`,
-    },
+    y: { bereich: [nMin, nMax], teilung: {}, null: true, titel: achsentitel(gN) },
   });
 
   // -- Die beiden Resistenzlinien ------------------------------------------
@@ -521,13 +519,13 @@ export function diagrammZeichnen(linie) {
     bemessungspunkt(daten, {
       ein: [x(k.M_Ed), y(k.N_Ed)],
       widerstand: k.widerstand ? [x(k.widerstand.M), y(k.widerstand.N)] : null,
-      farbe: urteilsfarbe(k.innerhalb),
+      farbe: urteilsfarbe(k.stand),
       name: k.name,
       // Der Grad kommt fertig gesetzt aus dem Kern: gerundet stuende bei
-      // 0.9996 «1.000» neben «NICHT erfüllt».
+      // 0.9996 «1.000» neben «nicht erfüllt».
       titel: `${k.name}\nM_Ed = ${masszahl(k.M_Ed, gM)}, N_Ed = ${masszahl(k.N_Ed, gN)}`
         + `\nErfüllungsgrad α_eff = ${k.grad_text} (${k.massstab_text})`
-        + `\n${k.innerhalb ? 'erfüllt' : 'NICHT erfüllt'}`,
+        + `\n${standwort(k.stand)}`,
     });
   }
 
@@ -539,7 +537,7 @@ export function diagrammZeichnen(linie) {
   // Die Strecke 1-2 ist, was Schiefstellung und Verformung dazulegen; die
   // Strecke 2-3, wie weit es bis zum Versagen noch ist.
   for (const k of (linie.knickfaelle || [])) {
-    const farbe = urteilsfarbe(k.erfuellt);
+    const farbe = urteilsfarbe(k.stand);
     const eins = [x(k.M_Ed_1), y(k.N_Ed)];
     const zwei = [x(k.M_Ed_II), y(k.N_Ed)];
     const drei = [x(k.M_bei_N_Rd), y(-Math.abs(k.N_Rd))];
@@ -570,7 +568,7 @@ export function diagrammZeichnen(linie) {
       `Knicken – ${k.name}\nN_Ed = ${masszahl(k.N_Ed, gN)}`
       + `\nM_Ed,1 = ${masszahl(k.M_Ed_1, gM)} → M_Ed,II = ${masszahl(k.M_Ed_II, gM)}`
       + `\nN_Rd = ${masszahl(k.N_Rd, gN)} bei M = ${masszahl(k.M_bei_N_Rd, gM)}`
-      + `\nα_eff = ${k.grad_text} – ${k.erfuellt ? 'erfüllt' : 'NICHT erfüllt'}`;
+      + `\nα_eff = ${k.grad_text} – ${standwort(k.stand)}`;
     raute.append(kt);
     daten.append(raute);
 
@@ -596,7 +594,7 @@ export function diagrammZeichnen(linie) {
         `${vergleich.beschriftung} (nur Vergleich)`] : null,
       knicklinie ? [strich(ton.knicklinie, { muster: '2 3', breite: 1.4 }),
         `Knicken: ${knicklinie.beschriftung}`] : null,
-      ...urteilslegende(),
+      ...urteilslegende([...linie.kombinationen, ...(linie.knickfaelle || [])]),
       '– – –  gemessener Weg zur Linie',
     ]),
   ]);
@@ -727,11 +725,11 @@ export function querkraftkurveZeichnen(kurve) {
     bemessungspunkt(daten, {
       ein: [x(f.M_Ed), y(f.V_Ed)],
       widerstand: [x(f.M_Ed), y(f.v_Rd)],
-      farbe: urteilsfarbe(f.erfuellt),
+      farbe: urteilsfarbe(f.stand),
       name: f.name,
       titel: `${f.name}\nM_Ed = ${masszahl(f.M_Ed, gM)}, |V_Ed| = ${masszahl(f.V_Ed, gv)}`
         + `\nN_Ed = ${masszahl(f.N_Ed, gN)}, v_Rd = ${masszahl(f.v_Rd, gv)}`
-        + `\n${f.erfuellt ? 'erfüllt' : 'NICHT erfüllt'}`
+        + `\n${standwort(f.stand)}`
         + (f.begruendung ? `\n${f.begruendung}` : '')
         + (gilt ? '' : `\nGilt für N_Ed = ${masszahl(f.N_Ed, gN)}, `
                      + `gezeigt ist ${masszahl(kurve.N_Ed, gN)}.`),
@@ -866,11 +864,11 @@ export function neigungskurveZeichnen(kurve) {
     bemessungspunkt(daten, {
       ein: [x(f.alpha), y(f.V_Ed)],
       widerstand: [x(f.alpha), y(f.V_Rd)],
-      farbe: urteilsfarbe(f.erfuellt),
+      farbe: urteilsfarbe(f.stand),
       name: `${f.name} · V_Ed = ${masszahl(f.V_Ed, gV)}`,
       titel: `${f.name}\nV_Ed = ${masszahl(f.V_Ed, gV)} bei α = ${masszahl(f.alpha, gAlpha)}`
         + `\nV_Rd = ${masszahl(f.V_Rd, gV)}`
-        + `\n${f.erfuellt ? 'erfüllt' : 'NICHT erfüllt'}`
+        + `\n${standwort(f.stand)}`
         + (f.begruendung ? `\n${f.begruendung}` : ''),
       unten: true,
     });

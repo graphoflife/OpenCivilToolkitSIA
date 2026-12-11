@@ -18,6 +18,7 @@ from __future__ import annotations
 from typing import Any, Dict, List
 
 from opencivil.bewehrungssuche import DURCHMESSER, Suchmodus
+from opencivil.core.nachweis import Stand
 from opencivil.core.wahl import stellungen
 from opencivil.decke.modell import Aufteilung, Verfahren
 from opencivil.decke.schnitt import BALKENGROESSEN
@@ -71,6 +72,7 @@ from opencivil.web import (
     balkendaten, boeschungsdaten, deckendaten, diagrammdaten, durchstanzdaten, fachwerkdaten,
     mauerwerkdaten, systemkatalog,
 )
+from opencivil.web.anzeige import groessen_als_dict
 
 #: Die Wertesaetze und Betongesetze mit Beschriftung -- dieselben in der
 #: Querschnittsanalyse und in jeder Spannung-Dehnung-Analyse. ``kurz`` fuer
@@ -283,6 +285,9 @@ def katalog() -> dict:
                                  "titel": _VERSCHMIERUNGEN[wert][1]} for wert in VERSCHMIERT],
             "werkstoffsaetze": _WERKSTOFFSAETZE,
             "schnitte": list(SCHNITTE),
+            # Die Groessen, bei denen das Interaktionsdiagramm schneidet --
+            # Achsentitel, Einheit und Schritt des festen Werts.
+            "interaktion": groessen_als_dict(diagrammdaten.INTERAKTION),
             # Welche Staebe eines Balkensystems ihre Stellen geben: alle mit
             # dieser Analyse als Querschnitt, oder gewaehlte.
             "stabwahlen": stellungen(Stabwahl),
@@ -398,6 +403,9 @@ def katalog() -> dict:
         # Die lieferbaren Stabdurchmesser -- die Stufen der Durchmesserfelder
         # und die Liste, durch die die Suche geht. Eine Liste, nicht zwei.
         "durchmesser": list(DURCHMESSER),
+        # Wie ein Urteil ausgehen kann, in der Folge seines Gewichts, je mit
+        # seinem Wort: «nicht erfüllt», … -- für die Bilder und ihre Legenden.
+        "staende": stellungen(Stand, beschriftung=lambda s: s.wort),
         "suchmodi": stellungen(Suchmodus),
         # Die Seiten, die ein Verformungsfall ziehen kann -- mit dem Pfeil, wie
         # die Zugseite der Querschnittsanalyse.

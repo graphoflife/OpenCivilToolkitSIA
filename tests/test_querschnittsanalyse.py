@@ -768,6 +768,22 @@ class TestDiagramme(unittest.TestCase):
             "schnitt": {"fest": "T", "wert": 0}})
         self.assertEqual(antwort.status, 400)
 
+    def test_die_seite_schneidet_bei_den_groessen_des_kerns(self):
+        """
+        Die Seite nimmt die Grössen des Diagramms aus dem Katalog und fragt
+        mit ihnen nach dem Schnitt; Einwirkung und Widerstand tragen dieselben
+        Schlüssel. Bis 2026-12-11 schrieb sie Titel, Einheit und Feld selbst.
+        """
+        from opencivil.querschnitt.widerstandsflaeche import GROESSEN
+        from opencivil.web.katalogdaten import katalog
+
+        groessen = katalog()["querschnittsanalyse"]["interaktion"]
+        self.assertEqual(tuple(groessen), GROESSEN)
+        self.assertEqual(groessen["N"]["vorzeichen"], "Zug positiv")
+        fall = self.d["faelle"][0]
+        self.assertEqual((tuple(fall["einwirkung"]), tuple(fall["widerstand"])),
+                         (GROESSEN, GROESSEN))
+
 
 class TestFaelleOhneBruchzustand(unittest.TestCase):
     """
@@ -808,6 +824,15 @@ class TestFaelleOhneBruchzustand(unittest.TestCase):
         zeile = next(z for z in konsole.splitlines() if " Leer " in z)
         self.assertTrue(zeile.rstrip().endswith("  –"), zeile)
         self.assertIn("Biegung und Normalkraft – Leer: Keine Einwirkung → kein Nachweis.", konsole)
+
+    def test_jeder_punkt_traegt_den_stand_des_kerns(self):
+        """
+        Wie in der Zusammenfassung: der leere Fall grau, ohne Nachweis. Bis
+        2026-12-11 setzte das Bild Farbe und Wort aus «erfuellt» selbst
+        zusammen, und «Leer» stand dort grün.
+        """
+        self.assertEqual({name: f["stand"] for name, f in self.faelle.items()},
+                         {"Feld": "erfuellt", "Leer": "ohne", "Nur N": "erfuellt"})
 
     def test_das_diagramm_sagt_den_satz_statt_eines_grades(self):
         self.assertEqual(self.faelle["Leer"]["hinweis"], "Keine Einwirkung → kein Nachweis.")

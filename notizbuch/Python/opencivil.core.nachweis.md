@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e8944010de1
+erzeugt: 91097897deeb
 art: modul
 tags: [modul]
 ---
@@ -288,6 +288,17 @@ def erfuellt(self) -> bool
 @property
 def erfuellungsgrad(self) -> float
 ```
+
+#### Fallausgang.stand
+
+```python
+@property
+def stand(self) -> Stand
+```
+
+Wie der Fall ausging – in Tabelle, Zusammenfassung und Bild derselbe
+Stand. Bis 2026-12-11 setzten die Bilder ihn aus `erfuellt` selbst
+zusammen, und ein Fall, der sich nicht fuehren liess, stand dort rot.
 
 ### NachweisUrteil
 
@@ -642,6 +653,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]
 

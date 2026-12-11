@@ -329,8 +329,13 @@ export const STABLINIE = {
 // Schubwand und Hilfslinie
 // ===========================================================================
 
-/** Die Ecken des Bandes einer Schubwand: die Achse, um b_w/2 nach beiden Seiten versetzt. */
-function band(von, bis, dicke) {
+/**
+ * Die Ecken des Bandes einer Schubwand: die Achse, um b_w/2 nach beiden
+ * Seiten versetzt; ohne Länge keine. So zeichnet sie auch das Bild des
+ * Schubflusses (`qa_diagramme.js`), das bis 2026-12-11 eine eigene Rechnung
+ * dafür hatte.
+ */
+export function band(von, bis, dicke) {
   const l = abstand(von, bis);
   if (!l) return null;
   const n = [(-(bis[1] - von[1]) / l) * (dicke / 2), ((bis[0] - von[0]) / l) * (dicke / 2)];

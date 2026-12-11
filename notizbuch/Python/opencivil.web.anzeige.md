@@ -1,5 +1,5 @@
 ---
-erzeugt: 96d5c0dc53c8
+erzeugt: 781165f62c0a
 art: modul
 tags: [modul]
 ---
@@ -67,6 +67,8 @@ Eine Groesse einer Linie, wie sie in den Zeichendaten steht: Zeichen und Einheit
 - `latex: str = ''`
 - `stellen: int = 1`
 - `am_bezugsort: bool = False` – Ob sie an einem Ort des Querschnitts gilt – die Mitteldehnung, nicht die Kruemmung.
+- `vorzeichen: str = ''` – Was ein positiver Wert heisst, «Zug positiv» – im Achsentitel nach der Einheit.
+- `schritt: Optional[float] = None` – Um wie viel ein Zahlfeld springt, das einen Wert von ihr nimmt – ohne: wie jedes.
 
 #### Anzeigegroesse.zahl
 
@@ -83,6 +85,14 @@ def als_dict(self) -> dict
 ```
 
 Was ein Bild von ihr braucht; `klebt`: die Einheit ohne Abstand, «30°».
+
+### groessen_als_dict
+
+```python
+def groessen_als_dict(groessen: Mapping[str, Anzeigegroesse]) -> Dict[str, dict]
+```
+
+Je Feld seine Groesse, wie ein Bild sie braucht ([[opencivil.web.anzeige#Anzeigegroesse.als_dict|Anzeigegroesse.als_dict]]).
 
 ### zelle_dict
 
@@ -157,6 +167,7 @@ Text, ein Strich, wo keiner gilt; `titel` in Worten, wer wie ausging,
 - [[opencivil.web.erdbebendaten]]
 - [[opencivil.web.fachwerkdaten]]
 - [[opencivil.web.grundbruchdaten]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.loesungsdaten]]
 - [[opencivil.web.mauerwerkdaten]]
 - [[opencivil.web.pfahldaten]]

@@ -896,7 +896,7 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
   - Die Antwort zur Zeichnung nennt ihre Listen wie das Projekt:
     `flaechen`, `stablinien`, `schubwaende` statt `polygone`, `linien`,
     `waende`. Die Seite zählte die Namen vorher von Hand auf.
-  - `qa_zeichnung.js` hat 613 statt 947 Zeilen.
+  - `qa_zeichnung.js` hat gut 600 statt 947 Zeilen.
   - Im Browser geprüft, an einem Probeprojekt mit drei Analysen und jeder
     Art von Element: vorher und nachher erfasst und verglichen, was das
     Fenster zeigt – das Bild, die Liste darunter, die Seitenleiste zu jedem
@@ -905,6 +905,32 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Punktvorschau der Bewehrung im Linienmodus, die das Fenster nie
     aufruft. Dazu je Werkzeug ein Element angelegt: Liste, Kennung und
     Material stimmen.
+- **5.4 Die Diagramme nehmen Grössen und Urteil vom Kern** (2026-12-11).
+  - Vorher setzte jedes Diagramm der Platte und der Querschnittsanalyse
+    Farbe und Wort eines Punkts aus «erfüllt ja/nein» selbst zusammen. Was
+    sich nicht führen liess, stand darum rot, während die Tabelle es grau
+    «nicht geführt» nannte; im Titel stand «NICHT erfüllt».
+  - Jetzt trägt jeder Punkt seinen Stand aus dem Kern (`Fallausgang.stand`).
+    Das Wort dazu kommt aus dem Katalog (`staende`), die Farbe aus dem Stil
+    (`--stand-…`). Beispiel: ein Lastfall der Analyse ohne Einwirkung ist
+    grau und heisst «kein Nachweis», vorher grau ohne Wort in der Legende.
+  - Die Legende nennt nur noch die Stände, die im Bild vorkommen. Vorher
+    standen «erfüllt» und «nicht erfüllt» immer da, auch ohne einen Punkt.
+  - Die Achsen N, M_y und M_z des Interaktionsdiagramms – Titel, Einheit,
+    Vorzeichen, Schritt des festen Werts – standen in `qa_diagramme.js` von
+    Hand. Jetzt kommen sie aus dem Kern (`INTERAKTION` in
+    `diagrammdaten.py`, über den Katalog), und die Einwirkung eines Falls
+    trägt dieselben Schlüssel wie sein Widerstand. «(Zug positiv)» an der
+    Achse N der Platte kommt ebenso aus dem Kern.
+  - Das Band einer Schubwand rechnete der Schubfluss noch einmal selbst;
+    jetzt zeichnet er es mit `band` aus `qa_elemente.js`.
+  - Je Feld ihre Grösse als Daten macht jetzt eine Funktion
+    (`groessen_als_dict`); vorher standen dafür zwei Kopien.
+  - Im Browser geprüft: Achsen, Legende, Titel und Farben der Punkte im
+    M-N-Diagramm, in der M-V-Kurve, im Verlauf über die Neigung und im
+    Interaktionsdiagramm; dazu verfehlte, offene und leere Fälle und eine
+    verfehlte Wand, eingeschoben in die Daten. Achsen und Texte sind wie
+    vorher, ausser dem Wort des Stands.
 
 ---
 

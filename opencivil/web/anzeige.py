@@ -24,7 +24,7 @@ Bauen. Die Legenden baute das JS selbst, samt Urteil und Normstelle.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, Iterable, List, Optional, Sequence
+from typing import Dict, Iterable, List, Mapping, Optional, Sequence
 
 from opencivil.core.einheiten import Einheit, Groesse
 from opencivil.core.latex import Mathe, Zelle, vergleichszeichen
@@ -57,6 +57,12 @@ class Anzeigegroesse:
     am_bezugsort: bool = False
     """Ob sie an einem Ort des Querschnitts gilt -- die Mitteldehnung, nicht die Kruemmung."""
 
+    vorzeichen: str = ""
+    """Was ein positiver Wert heisst, «Zug positiv» -- im Achsentitel nach der Einheit."""
+
+    schritt: Optional[float] = None
+    """Um wie viel ein Zahlfeld springt, das einen Wert von ihr nimmt -- ohne: wie jedes."""
+
     def zahl(self, si_wert: Optional[float]) -> Optional[float]:
         """Ein Wert in SI, in der Einheit dieser Groesse."""
         return zahl(si_wert, self.einheit)
@@ -65,7 +71,13 @@ class Anzeigegroesse:
         """Was ein Bild von ihr braucht; ``klebt``: die Einheit ohne Abstand, «30°»."""
         return {"zeichen": self.zeichen, "latex": self.latex or self.zeichen,
                 "einheit": self.einheit.beschriftung, "klebt": self.einheit.klebt,
-                "stellen": self.stellen, "am_bezugsort": self.am_bezugsort}
+                "stellen": self.stellen, "am_bezugsort": self.am_bezugsort,
+                "vorzeichen": self.vorzeichen, "schritt": self.schritt}
+
+
+def groessen_als_dict(groessen: Mapping[str, Anzeigegroesse]) -> Dict[str, dict]:
+    """Je Feld seine Groesse, wie ein Bild sie braucht (:meth:`Anzeigegroesse.als_dict`)."""
+    return {feld: g.als_dict() for feld, g in groessen.items()}
 
 
 def zelle_dict(zelle: Zelle) -> dict:

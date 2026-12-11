@@ -442,7 +442,7 @@ class TestKnappVerfehlterGrad(unittest.TestCase):
         self.assertEqual([k["grad_text"] for k in linie["kombinationen"]],
                          ["2.31", "2.48", "1.57"])
         knick = linie["knickfaelle"][0]
-        self.assertFalse(knick["erfuellt"])
+        self.assertEqual(knick["stand"], "verfehlt")
         from opencivil.core.wert import grad_als_text
 
         self.assertEqual(knick["grad_text"],

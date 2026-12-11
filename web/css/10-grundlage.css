@@ -80,6 +80,14 @@
   --schlecht-mittel: #fbd9d6;
   /* Ein ausgeschalteter Nachweis, der nicht aufginge: leiser als ein Urteil. */
   --schlecht-still:  #9a6a68;
+  /* Die Farbe je Stand eines Urteils (`Stand` im Kern), für Bilder, die sie
+     als Zahl brauchen (`urteilsfarbe` in achsen.js): grau, was nicht
+     geführt ist oder keinen Nachweis hat -- dort fehlt etwas, falsch ist
+     nichts (2026-12-11). */
+  --stand-erfuellt: var(--gut);
+  --stand-verfehlt: var(--schlecht);
+  --stand-offen:    var(--schrift-zart);
+  --stand-ohne:     var(--schrift-zart);
   --warn:         #8a6100;
   --warn-hell:    #fdf4e0;
   /* Die Sandbox zuoberst in jeder Liste (Benutzer, 2026-11-20): leicht

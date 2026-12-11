@@ -158,11 +158,13 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         Trefferradius selbst (`web/js/qa_elemente.js`).
   - [x] Die Vorsilben stehen im Kern und kommen über den Katalog.
   - [x] Die Antwort zur Zeichnung nennt ihre Listen wie die Analyse.
-- [ ] 5.4 Interaktionsdiagramm: Grössen aus dem Kern
-  - [ ] Die Diagramme der Platte und der Querschnittsanalyse schreiben
+- [x] 5.4 Interaktionsdiagramm: Grössen aus dem Kern (2026-12-11)
+  - [x] Die Diagramme der Platte und der Querschnittsanalyse schreiben
         «erfüllt» und «NICHT erfüllt» selbst, aus `erfuellt` je Fall
         (`diagrammdaten.py`, `platte_bilder.js`, `qa_diagramme.js`). Ihre
         Punkte sollen Stand und Wort aus dem Kern tragen (gefunden mit 3.1).
+        Erledigt: Stand je Punkt, Wort aus dem Katalog.
+  - [x] Das Band der Schubwand steht einmal (`band` in `qa_elemente.js`).
 - [ ] 5.5 Teile der gezeichneten Apps aus einer Tafel
 - [ ] 5.6 Erdbeben-Verlauf aus dem Kern
 - [ ] 5.7 Balkensystem:
@@ -1811,6 +1813,8 @@ empfohlenen Reihenfolge, 3 und 4 nach den kleinen.
         (ε, σ, z) und die Kennwerte in den Skizzen von Grundbruch und
         Setzung – derselbe Schritt, falls gewünscht. Der Hinweis «unter Zug
         mindestens 40°» unter der Neigungskurve steht als Text im JS.
+        `GROESSE` ist erledigt (2026-12-11, Umbau 5.4: `INTERAKTION` im
+        Kern); der Rest steht noch.
       - Knotenlasten: Art und Einheit von Hand, mit widersprüchlichen
         Rückfällen (`lastFelder` kNm für alles ausser «kraft», Zeichnung
         und Liste kN für alles ausser «moment»). Erledigt (2026-11-20): die

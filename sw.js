@@ -44,7 +44,7 @@ const VORRAT = {
     "web/favicon.svg"
   ],
   "dateien": [
-    "web/css/10-grundlage.css?v=8f108aa44efd",
+    "web/css/10-grundlage.css?v=1aa63acbccb3",
     "web/css/20-seite.css?v=b2798e1d3b26",
     "web/css/30-eingaben.css?v=4ca513b97309",
     "web/css/40-bericht.css?v=ffaccbe66077",
@@ -54,7 +54,7 @@ const VORRAT = {
     "web/css/80-skizzen.css?v=6edad3badb43",
     "web/css/90-python.css?v=bec24d055c16",
     "web/js/ablage.js?v=0f46d913d5f6",
-    "web/js/achsen.js?v=a5f20b4e355b",
+    "web/js/achsen.js?v=904cdb3c9767",
     "web/js/aktualisierung.js?v=3b107c9492f3",
     "web/js/api.js?v=5b2103d1c970",
     "web/js/app.js?v=764d992c2b68",
@@ -141,7 +141,7 @@ const VORRAT = {
     "web/js/pf_zeichnung.js?v=b505b6f3c884",
     "web/js/pfahl.js?v=2690ce83f65a",
     "web/js/platte.js?v=388db2f0d474",
-    "web/js/platte_bilder.js?v=b428a919e5d2",
+    "web/js/platte_bilder.js?v=979af1f09738",
     "web/js/plattenkapitel.js?v=f9c1fae81c60",
     "web/js/profilwahl.js?v=509ceecac884",
     "web/js/programm.js?v=c901081931d1",
@@ -150,8 +150,8 @@ const VORRAT = {
     "web/js/qa_aktionen.js?v=4702c1e51190",
     "web/js/qa_aus_system.js?v=6299d0d8ef77",
     "web/js/qa_blechdecke.js?v=e391d25b1258",
-    "web/js/qa_diagramme.js?v=b6287543312e",
-    "web/js/qa_elemente.js?v=e322c45b4d13",
+    "web/js/qa_diagramme.js?v=64397951142b",
+    "web/js/qa_elemente.js?v=b959852d0ff2",
     "web/js/qa_fallteile.js?v=e1a42355460c",
     "web/js/qa_laengsschub.js?v=bd5de87c2a02",
     "web/js/qa_profile.js?v=e95a80494c5a",
@@ -175,8 +175,8 @@ const VORRAT = {
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=c8061ef1dbc1",
     "web/js/zustand.js?v=6982c2ce2fc2",
-    "web/kern/notizbuch.json?v=405679e7ea9c",
-    "web/kern/quellen.json?v=707be97ed21c"
+    "web/kern/notizbuch.json?v=9f8ecbb033e6",
+    "web/kern/quellen.json?v=e6667153d29d"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

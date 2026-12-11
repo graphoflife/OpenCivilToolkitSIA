@@ -12,9 +12,12 @@ damit nur noch Katalog, Mitschrift, Loesung und Zusammenfassung abbildete; seit
 
 Wie dort wird hier nichts nachgerechnet, was der Kern schon weiss: die Kurven
 kommen aus denselben Funktionen wie die Nachweise, hier werden sie in kN,
-kNm und mm umgesetzt. Die Diagramme der Platte bringen ihre Grössen mit
-(:data:`MN`, :data:`MV`, :data:`NEIGUNG`): Achsentitel und Zahlen setzt das
-Bild aus ihnen zusammen, statt die Einheiten selbst zu schreiben.
+kNm und mm umgesetzt. Die Diagramme bringen ihre Grössen mit (:data:`MN`,
+:data:`MV`, :data:`NEIGUNG`, :data:`INTERAKTION`): Achsentitel und Zahlen
+setzt das Bild aus ihnen zusammen, statt die Einheiten selbst zu schreiben.
+Jeder Fall trägt seinen Stand (:class:`~opencivil.core.nachweis.Stand`);
+Farbe und Wort dazu nimmt das Bild von ihm -- bis 2026-12-11 setzte es sie
+aus ``erfuellt`` selbst zusammen, und was sich nicht führen liess, stand rot.
 """
 
 from __future__ import annotations
@@ -35,11 +38,11 @@ from opencivil.projekt.aufbau.querschnittsanalyse import ohne_diagramm
 from opencivil.querschnitt import widerstandsflaeche
 from opencivil.querschnitt.geometrie import tiefen
 from opencivil.querschnitt.platte import Richtung
-from opencivil.web.anzeige import Anzeigegroesse, punkte, si, zahl
+from opencivil.web.anzeige import Anzeigegroesse, groessen_als_dict, punkte, si, zahl
 
 #: Das M-N-Diagramm: jeder Punkt in Moment und Normalkraft -- der Linien, der
 #: Fälle und des Knickens.
-MN = {"M": Anzeigegroesse("M", KNM), "N": Anzeigegroesse("N", KN)}
+MN = {"M": Anzeigegroesse("M", KNM), "N": Anzeigegroesse("N", KN, vorzeichen="Zug positiv")}
 
 #: Querkraft über Moment: das Moment, der Widerstand und die Einwirkung je
 #: Meter, die Normalkraft, für die die Kurve gilt.
@@ -52,8 +55,17 @@ NEIGUNG = {"alpha": Anzeigegroesse("α", GRAD, r"\alpha", 0),
            "V": Anzeigegroesse("V_Rd", KN_PRO_M, "V_{Rd}"), "d": Anzeigegroesse("d", MM)}
 
 
-def _als_dict(groessen: Dict[str, Anzeigegroesse]) -> Dict[str, dict]:
-    return {feld: g.als_dict() for feld, g in groessen.items()}
+#: Das Interaktionsdiagramm der Querschnittsanalyse: die Flaeche aller
+#: Bruchzustaende im Raum, je Groesse, bei der sie geschnitten werden kann
+#: (:data:`~opencivil.querschnitt.widerstandsflaeche.GROESSEN`) -- dazu, wie
+#: weit das Feld springt, in dem ihr fester Wert steht. Die Seite bekommt sie
+#: mit dem Katalog: sie fragt nach dem Schnitt, bevor das erste Bild kommt.
+#: Bis 2026-12-11 schrieb sie Achsentitel, Einheit und Schritt selbst.
+INTERAKTION = {
+    "N": Anzeigegroesse("N", KN, vorzeichen="Zug positiv", schritt=50.0),
+    "M_y": Anzeigegroesse("M_y", KNM, vorzeichen="positiv: Zug unten", schritt=10.0),
+    "M_z": Anzeigegroesse("M_z", KNM, vorzeichen="positiv: Zug links", schritt=10.0),
+}
 
 
 def linien(aufbau: Aufbau, loesung: Loesung) -> dict:
@@ -118,7 +130,7 @@ def querkraftkurven(aufbau: Aufbau, loesung: Loesung) -> dict:
             "name": teil.name,
             "richtung": nachweis.richtung.value,
             "N_Ed": n_ed,
-            "groessen": _als_dict(MV),
+            "groessen": groessen_als_dict(MV),
             "hinweis": " ".join(t for t in (
                 woher, "Blass: Punkte mit anderem N." if erster is not None else "") if t),
             # Wie der Momentenwiderstand heisst: m_Rd, oder m_Rk, wenn die
@@ -145,7 +157,7 @@ def querkraftkurven(aufbau: Aufbau, loesung: Loesung) -> dict:
                     "N_Ed": MV["N"].zahl(erg.fall.N_Ed.si),
                     "V_Ed": abs(MV["v"].zahl(erg.fall.V_Ed.si)),
                     "v_Rd": MV["v"].zahl(erg.v_Rd),
-                    "erfuellt": erg.erfuellt,
+                    "stand": erg.stand.value,
                     "plastisch": erg.plastisch,
                     "begruendung": erg.begruendung,
                 }
@@ -210,7 +222,7 @@ def neigungskurven(aufbau: Aufbau, loesung: Loesung) -> dict:
                 "alpha_min": a_min,
                 "alpha_max": a_max,
                 "zug": gruppe[0].zug_hebt_alpha,
-                "groessen": _als_dict(NEIGUNG),
+                "groessen": groessen_als_dict(NEIGUNG),
                 "punkte": [
                     {"alpha": q.alpha,
                      "V_Rd_s": NEIGUNG["V"].zahl(q.V_Rd_s),
@@ -225,7 +237,7 @@ def neigungskurven(aufbau: Aufbau, loesung: Loesung) -> dict:
                         "V_Ed": abs(NEIGUNG["V"].zahl(erg.fall.V_Ed.si)),
                         "alpha": erg.massgebend.alpha,
                         "V_Rd": NEIGUNG["V"].zahl(erg.v_Rd),
-                        "erfuellt": erg.erfuellt,
+                        "stand": erg.stand.value,
                         "begruendung": erg.begruendung,
                     }
                     for erg in gruppe if erg is not befund.ohne_einwirkung
@@ -436,7 +448,7 @@ def _knickpunkte(aufbau, nachweis, loesung) -> list:
             "M_bei_N_Rd": MN["M"].zahl(erg.M_bei_N_Rd),
             "erfuellungsgrad": erg.erfuellungsgrad,
             "grad_text": grad_als_text(erg.erfuellungsgrad, erg.erfuellt),
-            "erfuellt": erg.erfuellt,
+            "stand": erg.stand.value,
             "stabil": erg.stabil,
             "begruendung": erg.begruendung,
         })
@@ -484,7 +496,7 @@ def linie(nachweis, loesung: Loesung, aufbau=None) -> dict:
     return {
         "richtung": nachweis.richtung.value,
         "querschnitt": nachweis.querschnitt.name,
-        "groessen": _als_dict(MN),
+        "groessen": groessen_als_dict(MN),
         "massgebend": _linienzug(befund.massgebend),
         "vergleich": _linienzug(befund.vergleich),
         # Waehlt das Knicken fuer seinen Widerstand anders als die
@@ -498,7 +510,7 @@ def linie(nachweis, loesung: Loesung, aufbau=None) -> dict:
                 "N_Ed": MN["N"].zahl(a.schnittgroessen.N_Ed.si),
                 "art": a.schnittgroessen.art.value,
                 "art_text": a.schnittgroessen.art.beschriftung,
-                "innerhalb": a.innerhalb,
+                "stand": a.stand.value,
                 "erfuellungsgrad": a.erfuellungsgrad,
                 "grad_text": grad_als_text(a.erfuellungsgrad, a.erfuellt),
                 "groesse": a.achse.name,
@@ -565,10 +577,9 @@ def analyse(aufbau: Aufbau, loesung: Loesung, kennung: str,
         p = erg.punkt
         faelle.append({
             "name": erg.fall.name,
-            "N_Ed": zahl(erg.N, KN),
-            "M_y_Ed": zahl(erg.M_y, KNM),
-            "M_z_Ed": zahl(erg.M_z, KNM),
-            "erfuellt": erg.erfuellt,
+            # In den Grössen des Diagramms, wie der Widerstand.
+            "einwirkung": _als_kn([(erg.N, erg.M_y, erg.M_z)])[0],
+            "stand": erg.stand.value,
             "grad_text": grad_als_text(erg.erfuellungsgrad, erg.erfuellt),
             # Steht nichts gegeneinander, sagt der Satz warum -- statt «erfüllt, ∞».
             "hinweis": "" if erg.machbar else erg.ohne_bruch,
@@ -596,9 +607,9 @@ def analyse(aufbau: Aufbau, loesung: Loesung, kennung: str,
 
 
 def _als_kn(punkte) -> List[dict]:
-    """Punkte ``(N, M_y, M_z)`` in N und Nm -- fuer die Oberflaeche in kN und kNm."""
-    return [{"N": zahl(N, KN), "M_y": zahl(M_y, KNM), "M_z": zahl(M_z, KNM)}
-            for N, M_y, M_z in punkte]
+    """Punkte ``(N, M_y, M_z)`` in N und Nm -- fuer die Oberflaeche in :data:`INTERAKTION`."""
+    return [{name: g.zahl(wert) for (name, g), wert in zip(INTERAKTION.items(), p)}
+            for p in punkte]
 
 
 def _faecherpaar(q, psi: float):
@@ -609,7 +620,8 @@ def _faecherpaar(q, psi: float):
 def _interaktion(q, einachsig: bool, fest: str, wert: float) -> dict:
     """
     Das Interaktionsdiagramm der Analyse: die Flaeche der Bruchzustaende,
-    geschnitten bei ``fest = wert`` (kN bzw. kNm).
+    geschnitten bei ``fest = wert``, in der Einheit dieser Groesse
+    (:data:`INTERAKTION`).
 
     Einachsig gibt es nur die Linie um y: die Nulllinie bleibt waagrecht,
     und das M_z, das ein unsymmetrischer Querschnitt dabei weckt, zaehlt
@@ -618,9 +630,8 @@ def _interaktion(q, einachsig: bool, fest: str, wert: float) -> dict:
     if einachsig:
         return {"fest": None, "wert": None,
                 "punkte": _als_kn((p.N, p.M_y, p.M_z) for p in _faecherpaar(q, -math.pi / 2.0))}
-    return {"fest": fest, "wert": wert,
-            "punkte": _als_kn(widerstandsflaeche.schnitt(
-                q, fest, si(wert, KN if fest == "N" else KNM)))}
+    flaeche = widerstandsflaeche.schnitt(q, fest, si(wert, INTERAKTION[fest].einheit))
+    return {"fest": fest, "wert": wert, "punkte": _als_kn(flaeche)}
 
 
 def zeichnung(bauteil) -> dict:
@@ -716,7 +727,7 @@ def _schubfluss(schub: Schubbefund, fall) -> Optional[dict]:
                "bis": [zahl(w.bis[0], MM), zahl(w.bis[1], MM)],
                "dicke": zahl(w.b_w, MM), "q": zahl(q, KN_PRO_M),
                "V_Ed": zahl(vergleich.einwirkung.groesse.si, KN),
-               "V_Rd": zahl(r.V_Rd, KN), "alpha": r.alpha, "erfuellt": vergleich.erfuellt,
+               "V_Rd": zahl(r.V_Rd, KN), "alpha": r.alpha, "stand": vergleich.stand.value,
                "grad_text": grad_als_text(vergleich.grad, vergleich.erfuellt)}
               for w, q, r, vergleich in zip(schub.waende, v.fluss, schub.widerstaende[fall.name],
                                             schub.vergleiche[fall.name])]

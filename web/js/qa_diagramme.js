@@ -34,7 +34,8 @@
  */
 
 import {
-  achsenkreuz, bemessungspunkt, flaeche, legende, NR, punkt, strich, urteilsfarbe, urteilslegende,
+  achsenkreuz, achsentitel, bemessungspunkt, flaeche, legende, masszahl, NR, punkt, standwort, strich,
+  urteilsfarbe, urteilslegende,
 } from './achsen.js';
 import { api } from './api.js';
 import { karte, wahlSchalter } from './bausteine.js';
@@ -43,19 +44,32 @@ import { mitTitel } from './cad_app.js';
 import {
   el, leerzustand, stilfarbe, svgEl, wegDurch, zahlfeld,
 } from './dom.js';
-import { aendern, ansichtVon, zustand } from './zustand.js';
+import { band } from './qa_elemente.js';
+import {
+  aendern, ansichtVon, katalog, zustand,
+} from './zustand.js';
 
 const BREITE = 640;
 const HOEHE = 470;
 const RAND = { oben: 22, rechts: 22, unten: 46, links: 74 };
 
 
-/** Die drei Grössen des Interaktionsdiagramms: Achsentitel, Einheit, Feld im Lastfall. */
-const GROESSE = {
-  N: { titel: 'N [kN]   (Zug positiv)', einheit: 'kN', schritt: 50, feld: 'N_Ed' },
-  M_y: { titel: 'M_y [kNm]   (positiv: Zug unten)', einheit: 'kNm', schritt: 10, feld: 'M_y_Ed' },
-  M_z: { titel: 'M_z [kNm]   (positiv: Zug links)', einheit: 'kNm', schritt: 10, feld: 'M_z_Ed' },
-};
+/**
+ * Die Grössen des Interaktionsdiagramms, je wie der Kern sie zeigt: Zeichen,
+ * Einheit, Vorzeichen und den Schritt des festen Werts. Die Einwirkung eines
+ * Falls und sein Widerstand tragen dieselben Schlüssel. Bis 2026-12-11
+ * standen sie hier von Hand.
+ */
+const groessen = () => katalog('querschnittsanalyse', 'interaktion');
+
+/**
+ * «N = 0.0 kN · M_y = 150.0 kNm» -- die Einwirkung eines Falls, ohne die
+ * Grösse `ohne`.
+ */
+function einwirkungText(f, trenner, ohne = null) {
+  return Object.entries(groessen()).filter(([g]) => g !== ohne)
+    .map(([g, angabe]) => `${angabe.zeichen} = ${masszahl(f.einwirkung[g], angabe)}`).join(trenner);
+}
 
 /**
  * Wie nah ein Wert dem festen kommen muss, damit sein Punkt in der Ebene
@@ -79,13 +93,13 @@ const IN_DER_EBENE = 1e-3;
  */
 function wahlVon(kennung) {
   const ansicht = ansichtVon(kennung);
-  ansicht.schnitt ??= { x: 'M_y', y: 'N', werte: { N: 0, M_y: 0, M_z: 0 } };
+  ansicht.schnitt ??= { x: 'M_y', y: 'N', werte: Object.fromEntries(Object.keys(groessen()).map((g) => [g, 0])) };
   return ansicht.schnitt;
 }
 
 /** Die Grösse, die auf keiner Achse steht. */
 function festVon(wahl) {
-  return Object.keys(GROESSE).find((g) => g !== wahl.x && g !== wahl.y);
+  return Object.keys(groessen()).find((g) => g !== wahl.x && g !== wahl.y);
 }
 
 /**
@@ -383,14 +397,13 @@ function schubbild(daten, fall) {
   });
   const g = svgEl('g');
   polygoneZeichnen(g, z, bild);
+  // Eine Wand, die nicht hält, in der Farbe ihres Stands; die übrigen in der
+  // der Schubwände.
+  const verfehlt = (w) => w.stand === 'verfehlt';
   for (const w of s.waende) {
-    const l = Math.hypot(w.bis[0] - w.von[0], w.bis[1] - w.von[1]) || 1;
-    const n = [(-(w.bis[1] - w.von[1]) / l) * (w.dicke / 2), ((w.bis[0] - w.von[0]) / l) * (w.dicke / 2)];
-    const ecken = [
-      [w.von[0] + n[0], w.von[1] + n[1]], [w.bis[0] + n[0], w.bis[1] + n[1]],
-      [w.bis[0] - n[0], w.bis[1] - n[1]], [w.von[0] - n[0], w.von[1] - n[1]],
-    ];
-    const farbe = w.erfuellt !== false ? stilfarbe('beide') : urteilsfarbe(false);
+    const ecken = band(w.von, w.bis, w.dicke);
+    if (!ecken) continue;
+    const farbe = verfehlt(w) ? urteilsfarbe(w.stand) : stilfarbe('beide');
     g.append(svgEl('path', {
       d: pfad(bild, ecken), fill: farbe, 'fill-opacity': 0.14, stroke: farbe, 'stroke-opacity': 0.6,
     }));
@@ -410,7 +423,7 @@ function schubbild(daten, fall) {
     const winkel = Math.atan2(richtung[1], richtung[0]);
     const spitze = (w) =>
       `${(x1 - 9 * Math.cos(winkel + w)).toFixed(1)},${(y1 - 9 * Math.sin(winkel + w)).toFixed(1)}`;
-    const farbe = w.erfuellt !== false ? stilfarbe('beide-tief') : urteilsfarbe(false);
+    const farbe = verfehlt(w) ? urteilsfarbe(w.stand) : stilfarbe('beide-tief');
     g.append(
       svgEl('line', { x1: x0, y1: y0, x2: x1, y2: y1, stroke: farbe, 'stroke-width': 2.2 }),
       svgEl('polygon', { points: `${x1.toFixed(1)},${y1.toFixed(1)} ${spitze(0.4)} ${spitze(-0.4)}`, fill: farbe }),
@@ -434,7 +447,7 @@ function schubbild(daten, fall) {
         : `Geneigte Spannglieder: V_p = ${s.V_p.toFixed(1)} kN – die Wände tragen V_z − V_p`,
       // Je Wand ihre ganze Kraft gegen ihren Widerstand, nicht je Meter.
       ...s.waende.map((w) => el('span', {
-        style: { color: w.erfuellt ? 'inherit' : 'var(--schlecht)' },
+        style: { color: verfehlt(w) ? `var(--stand-${w.stand})` : 'inherit' },
         text: `${w.name}: V_Ed = ${w.V_Ed.toFixed(1)} kN, V_Rd = ${w.V_Rd.toFixed(1)} kN, `
           + `α_eff = ${w.grad_text} (α = ${w.alpha}°)`,
       })),
@@ -449,7 +462,9 @@ function schubbild(daten, fall) {
 function achsenwahl(kennung, achse) {
   const wahl = wahlVon(kennung);
   return wahlSchalter({
-    werte: Object.keys(GROESSE).map((g) => ({ wert: g, beschriftung: g, titel: GROESSE[g].titel })),
+    werte: Object.entries(groessen()).map(([g, angabe]) => ({
+      wert: g, beschriftung: angabe.zeichen, titel: achsentitel(angabe),
+    })),
     gewaehlt: wahl[achse],
     titel: achse === 'x' ? 'Grösse auf der waagrechten Achse' : 'Grösse auf der senkrechten Achse',
     setzen: (neu) => {
@@ -471,19 +486,20 @@ function schnittsteuerung(kennung, einachsig) {
   }
   const wahl = wahlVon(kennung);
   const fest = festVon(wahl);
+  const { einheit, schritt, zeichen } = groessen()[fest];
   return el('div.qa-schnittwahl', {}, [
     // Kein «label» um die Schalter: ein Klick auf den Text löste sonst ihre
     // erste Stellung aus.
     el('span.qa-achsenwahl', {}, ['x-Achse ', achsenwahl(kennung, 'x')]),
     el('span.qa-achsenwahl', {}, ['y-Achse ', achsenwahl(kennung, 'y')]),
     el('label', {}, [
-      `bei ${fest} = `,
+      `bei ${zeichen} = `,
       zahlfeld({
-        wert: wahl.werte[fest], schritt: GROESSE[fest].schritt, leer: 0,
-        titel: `Fester Wert von ${fest} in ${GROESSE[fest].einheit}; die Fläche wird dort geschnitten`,
+        wert: wahl.werte[fest], schritt, leer: 0,
+        titel: `Fester Wert von ${zeichen} in ${einheit}; die Fläche wird dort geschnitten`,
         beiAenderung: (v) => { wahl.werte[fest] = v; aendern(); },
       }),
-      ` ${GROESSE[fest].einheit}`,
+      ` ${einheit}`,
     ]),
   ]);
 }
@@ -505,10 +521,13 @@ function bereich(werte, spiel = 0.08) {
  */
 function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
   const [bruchfarbe, blass] = [stilfarbe('widerstand'), stilfarbe('schrift-zart')];
-  const wert = (f, g) => f[GROESSE[g].feld];
+  const wert = (f, g) => f.einwirkung[g];
   const punkte = i.punkte.map((p) => [p[x], p[y]]);
+  // Wo geschnitten ist -- einachsig gibt es nur die eine Ebene.
+  const fest = einachsig ? null : groessen()[i.fest];
+  const schnitt = fest && `${fest.zeichen} = ${i.wert} ${fest.einheit}`;
   if (!punkte.length) {
-    return leerzustand(`Bei ${i.fest} = ${i.wert} ${GROESSE[i.fest].einheit} gibt es keinen Bruchzustand`,
+    return leerzustand(fest ? `Bei ${schnitt} gibt es keinen Bruchzustand` : 'Kein Bruchzustand',
       'Die Ebene trifft die Fläche der Widerstände nicht.');
   }
   const passt = (f) => einachsig || Math.abs(wert(f, i.fest) - i.wert) <= IN_DER_EBENE;
@@ -535,8 +554,8 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
   const { svg, daten: g, x: sx, y: sy } = achsenkreuz({
     breite, hoehe: HOEHE, rand: RAND,
     attribute: { class: 'mn', xmlns: NR, role: 'img', 'aria-label': `Interaktionsdiagramm ${y} über ${x}` },
-    x: { bereich: rx, teilung: {}, null: true, titel: GROESSE[x].titel },
-    y: { bereich: ry, teilung: {}, null: true, titel: GROESSE[y].titel },
+    x: { bereich: rx, teilung: {}, null: true, titel: achsentitel(groessen()[x]) },
+    y: { bereich: ry, teilung: {}, null: true, titel: achsentitel(groessen()[y]) },
   });
   g.append(svgEl('polygon', {
     points: punkte.map(([a, b]) => `${sx(a).toFixed(2)},${sy(b).toFixed(2)}`).join(' '),
@@ -549,11 +568,10 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
       ein: [sx(wert(f, x)), sy(wert(f, y))],
       widerstand: mitWeg(f) ? [sx(f.widerstand[x]), sy(f.widerstand[y])] : null,
       // Ein Fall ohne Einwirkung hat nichts nachzuweisen: grau, mit seinem Satz.
-      farbe: drin && !f.hinweis ? urteilsfarbe(f.erfuellt) : blass,
+      farbe: drin ? urteilsfarbe(f.stand) : blass,
       name: f.name,
-      titel: `${f.name}\nN = ${f.N_Ed.toFixed(1)} kN, M_y = ${f.M_y_Ed.toFixed(1)} kNm, `
-        + `M_z = ${f.M_z_Ed.toFixed(1)} kNm\n`
-        + (drin ? f.hinweis || `α_eff = ${f.grad_text} – ${f.erfuellt ? 'erfüllt' : 'NICHT erfüllt'}`
+      titel: `${f.name}\n${einwirkungText(f, ', ')}\n`
+        + (drin ? f.hinweis || `α_eff = ${f.grad_text} – ${standwort(f.stand)}`
           : `liegt nicht in dieser Ebene (${i.fest} = ${wert(f, i.fest).toFixed(1)})`)
         + (einachsig ? '' : `\nKlick: Schnitt durch diesen Lastfall (${i.fest} = ${wert(f, i.fest).toFixed(1)})`),
       deckung: drin ? 1 : 0.45,
@@ -565,8 +583,8 @@ function interaktionsbild(kennung, i, faelle, x, y, einachsig) {
     svg,
     legende([
       [strich(bruchfarbe, { breite: 2 }), einachsig ? 'Bruchzustände, Nulllinie waagrecht'
-        : `Bruchzustände bei ${i.fest} = ${i.wert} ${GROESSE[i.fest].einheit}`],
-      ...urteilslegende(),
+        : `Bruchzustände bei ${schnitt}`],
+      ...urteilslegende(faelle.filter(passt)),
       einachsig ? null : [punkt(blass, { deckung: 0.45 }),
         `blass: anderes ${i.fest} – Klick legt den Schnitt durch ihn`],
       faelle.some(mitWeg) ? '– – –  Weg zum Widerstand des Nachweises' : null,
@@ -648,8 +666,8 @@ export function analyseKarten(kennung) {
     el('div.qa-fallkopf', {}, [
       fallwahl(kennung, daten.faelle, gewaehlt.name),
       el('span', {
-        text: `N = ${gewaehlt.N_Ed.toFixed(1)} kN · M_y = ${gewaehlt.M_y_Ed.toFixed(1)} kNm`
-          + (daten.einachsig ? '' : ` · M_z = ${gewaehlt.M_z_Ed.toFixed(1)} kNm`)
+        // Einachsig zählt M_z nicht (`schnittsteuerung`).
+        text: einwirkungText(gewaehlt, ' · ', daten.einachsig ? 'M_z' : null)
           + (daten.laengszug ? ' (mit Längszugkraft)' : ''),
       }),
       veraltet ? el('span.qa-nachfuehren', { text: 'wird nachgeführt …' }) : null,

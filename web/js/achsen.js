@@ -20,14 +20,18 @@
  */
 
 import { el, stilfarbe, svgEl } from './dom.js';
+import { katalog, stellungWort } from './zustand.js';
 
 export const NR = 'http://www.w3.org/2000/svg';
 
 /** Wie weit ein Strich der Teilung ohne Gitter aus dem Rahmen ragt. */
 const STRICH = 4;
 
-/** «M [kNm]» -- der Achsentitel einer Grösse des Kerns (`Anzeigegroesse`). */
-export const achsentitel = (g) => `${g.zeichen} [${g.einheit}]`;
+/**
+ * «M [kNm]», «N [kN]   (Zug positiv)» -- der Achsentitel einer Grösse des
+ * Kerns (`Anzeigegroesse`), mit ihrem Vorzeichen, wo sie eines nennt.
+ */
+export const achsentitel = (g) => `${g.zeichen} [${g.einheit}]${g.vorzeichen ? `   (${g.vorzeichen})` : ''}`;
 
 /**
  * «12.3 kNm», «30°» -- eine Zahl mit der Einheit, die der Kern ihr gibt:
@@ -251,11 +255,20 @@ export function achsenkreuz({
 // ===========================================================================
 
 /**
- * Die Farbe eines Urteils: grün, wenn erfüllt, sonst rot -- dieselbe wie in
- * den Tabellen (`--gut`, `--schlecht` in 10-grundlage.css). Bis 2026-11-20 stand das
- * Paar in den Bildern als eigene Zahl, ein wenig anders als in den Tabellen.
+ * Die Farbe eines Stands (`katalog.staende`): grün, rot oder grau, wie in
+ * den Tabellen (`--stand-…` in 10-grundlage.css). Bis 2026-11-20 stand das
+ * Paar in den Bildern als eigene Zahl, ein wenig anders als in den
+ * Tabellen; bis 2026-12-11 kannte es nur erfüllt oder nicht, und was sich
+ * nicht führen liess, stand rot.
  */
-export const urteilsfarbe = (erfuellt) => stilfarbe(erfuellt ? 'gut' : 'schlecht');
+export function urteilsfarbe(stand) {
+  const farbe = stilfarbe(`stand-${stand}`);
+  if (!farbe) throw new Error(`Für den Stand «${stand}» gibt es keine Farbe.`);
+  return farbe;
+}
+
+/** Das Wort eines Stands, wie der Kern es sagt: «nicht erfüllt». */
+export const standwort = (stand) => stellungWort(katalog('staende'), stand);
 
 /**
  * Ein Bemessungspunkt: die Einwirkung als gefüllter Punkt mit ihrem Namen
@@ -316,10 +329,16 @@ export function legende(eintraege) {
   }));
 }
 
-/** Die beiden Einträge jedes Bilds mit Urteilen. */
-export const urteilslegende = () => [
-  [punkt(urteilsfarbe(true)), 'erfüllt'], [punkt(urteilsfarbe(false)), 'nicht erfüllt'],
-];
+/**
+ * Je Stand, den einer der Punkte hat, ein Eintrag der Legende, in der Folge
+ * des Kerns. Bis 2026-12-11 standen immer «erfüllt» und «nicht erfüllt»
+ * da, auch wo es nur das eine gab.
+ */
+export function urteilslegende(punkte) {
+  const da = new Set(punkte.map((p) => p.stand));
+  return katalog('staende').filter((s) => da.has(s.wert))
+    .map((s) => [punkt(urteilsfarbe(s.wert)), s.beschriftung]);
+}
 
 /** Ein Strich für die Legende, mit Muster und Breite der Linie im Bild. */
 export function strich(farbe, { muster = null, breite = 2.2 } = {}) {

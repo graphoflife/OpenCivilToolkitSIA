@@ -306,6 +306,15 @@ class Fallausgang:
     def erfuellungsgrad(self) -> float:
         return self.ausgang.grad
 
+    @property
+    def stand(self) -> Stand:
+        """
+        Wie der Fall ausging -- in Tabelle, Zusammenfassung und Bild derselbe
+        Stand. Bis 2026-12-11 setzten die Bilder ihn aus ``erfuellt`` selbst
+        zusammen, und ein Fall, der sich nicht fuehren liess, stand dort rot.
+        """
+        return self.ausgang.stand
+
 
 @dataclass(frozen=True)
 class NachweisUrteil:

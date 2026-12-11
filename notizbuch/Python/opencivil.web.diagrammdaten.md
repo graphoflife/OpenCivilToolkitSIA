@@ -1,5 +1,5 @@
 ---
-erzeugt: cdb4722782e6
+erzeugt: f3a474ec0662
 art: modul
 tags: [modul]
 ---
@@ -19,9 +19,12 @@ damit nur noch Katalog, Mitschrift, Loesung und Zusammenfassung abbildete; seit
 
 Wie dort wird hier nichts nachgerechnet, was der Kern schon weiss: die Kurven
 kommen aus denselben Funktionen wie die Nachweise, hier werden sie in kN,
-kNm und mm umgesetzt. Die Diagramme der Platte bringen ihre Grössen mit
-([[opencivil.web.diagrammdaten#Konstanten|MN]], [[opencivil.web.diagrammdaten#Konstanten|MV]], [[opencivil.web.diagrammdaten#Konstanten|NEIGUNG]]): Achsentitel und Zahlen setzt das
-Bild aus ihnen zusammen, statt die Einheiten selbst zu schreiben.
+kNm und mm umgesetzt. Die Diagramme bringen ihre Grössen mit ([[opencivil.web.diagrammdaten#Konstanten|MN]],
+[[opencivil.web.diagrammdaten#Konstanten|MV]], [[opencivil.web.diagrammdaten#Konstanten|NEIGUNG]], [[opencivil.web.diagrammdaten#Konstanten|INTERAKTION]]): Achsentitel und Zahlen
+setzt das Bild aus ihnen zusammen, statt die Einheiten selbst zu schreiben.
+Jeder Fall trägt seinen Stand ([[opencivil.core.nachweis#Stand|Stand]]);
+Farbe und Wort dazu nimmt das Bild von ihm – bis 2026-12-11 setzte es sie
+aus `erfuellt` selbst zusammen, und was sich nicht führen liess, stand rot.
 
 ## Inhalt
 
@@ -216,7 +219,7 @@ Beim Stahlbeton ist er leer.
 def _als_kn(punkte) -> List[dict]
 ```
 
-Punkte `(N, M_y, M_z)` in N und Nm – fuer die Oberflaeche in kN und kNm.
+Punkte `(N, M_y, M_z)` in N und Nm – fuer die Oberflaeche in [[opencivil.web.diagrammdaten#Konstanten|INTERAKTION]].
 
 ### _faecherpaar
 
@@ -233,7 +236,8 @@ def _interaktion(q, einachsig: bool, fest: str, wert: float) -> dict
 ```
 
 Das Interaktionsdiagramm der Analyse: die Flaeche der Bruchzustaende,
-geschnitten bei `fest = wert` (kN bzw. kNm).
+geschnitten bei `fest = wert`, in der Einheit dieser Groesse
+([[opencivil.web.diagrammdaten#Konstanten|INTERAKTION]]).
 
 Einachsig gibt es nur die Linie um y: die Nulllinie bleibt waagrecht,
 und das M_z, das ein unsymmetrischer Querschnitt dabei weckt, zaehlt
@@ -291,9 +295,10 @@ von `V_z` tragen, in kN – ohne sie `None`.
 
 ## Konstanten
 
-- `MN = {'M': Anzeigegroesse('M', KNM), 'N': Anzeigegroesse('N', KN)}` – Das M-N-Diagramm: jeder Punkt in Moment und Normalkraft – der Linien, der Fälle und des Knickens.
+- `MN = {'M': Anzeigegroesse('M', KNM), 'N': Anzeigegroesse('N', KN, vorzeich…` – Das M-N-Diagramm: jeder Punkt in Moment und Normalkraft – der Linien, der Fälle und des Knickens.
 - `MV = {'M': Anzeigegroesse('M_Ed', KNM, 'M_{Ed}'), 'v': Anzeigegroesse('v_R…` – Querkraft über Moment: das Moment, der Widerstand und die Einwirkung je Meter, die Normalkraft, für die die Kurve gilt.
 - `NEIGUNG = {'alpha': Anzeigegroesse('α', GRAD, '\\alpha', 0), 'V': Anzeigegroess…` – Querkraft über Neigung: die Neigung steht schon in ganzen Grad (die Suche geht gradweise), Widerstand und Einwirkung je Meter, die statische Höhe.
+- `INTERAKTION = {'N': Anzeigegroesse('N', KN, vorzeichen='Zug positiv', schritt=50.0)…` – Das Interaktionsdiagramm der Querschnittsanalyse: die Flaeche aller Bruchzustaende im Raum, je Groesse, bei der sie geschnitten werden kann ([[opencivil.querschnitt.widerstandsflaeche#Konstanten|GROESSEN]]) – dazu, wie weit das Feld springt, in dem ihr fester Wert steht. Die Seite bekommt sie mit dem Katalog: sie fragt nach dem Schnitt, bevor das erste Bild kommt. Bis 2026-12-11 schrieb sie Achsentitel, Einheit und Schritt selbst.
 - `NEIGUNG_VON = 25` – Wie weit die Neigungskurve mindestens reicht, in Grad. Die beiden Grenzen des Benutzers liegen normalerweise darin; gehen sie darueber hinaus, waechst die Achse mit – ein abgeschnittener Ast waere schlimmer als eine breite Achse.
 - `NEIGUNG_BIS = 45`
 - `_LINIENGROESSEN = {spannungsanalyse.Analyseart.MOMENT_KRUEMMUNG: (Anzeigegroesse('M', K…` – Was eine Linie zeigt, je Art ihrer Linie: die laufende Kraft, die festgehaltene und die Verformung. Massstab und Beschriftung an einer Stelle – bis 2026-10-18 skalierte der Kern hier, und spannungsbild.js schrieb Zeichen und Einheiten ein zweites Mal daneben (LINIEN, MODULE).
