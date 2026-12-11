@@ -18,7 +18,7 @@ Bild aus ihnen zusammen, statt die Einheiten selbst zu schreiben.
 from __future__ import annotations
 
 import math
-from typing import Any, Callable, Collection, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Collection, Dict, List, Optional, Tuple
 
 from opencivil import spannungsanalyse
 from opencivil.core.wert import grad_als_text
@@ -31,8 +31,9 @@ from opencivil.nachweis.schubwandnachweis import OHNE_SCHUB, Schubbefund, schub_
 from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.querschnittsanalyse import ohne_diagramm
 from opencivil.querschnitt import widerstandsflaeche
+from opencivil.querschnitt.geometrie import tiefen
 from opencivil.querschnitt.platte import Richtung
-from opencivil.web.anzeige import Anzeigegroesse, si, zahl
+from opencivil.web.anzeige import Anzeigegroesse, punkte, si, zahl
 
 #: Das M-N-Diagramm: jeder Punkt in Moment und Normalkraft -- der Linien, der
 #: Fälle und des Knickens.
@@ -520,8 +521,6 @@ def linie(nachweis, loesung: Loesung, aufbau=None) -> dict:
 # Querschnittsanalyse
 # ===========================================================================
 
-Punkt = Tuple[float, float]
-
 
 def analyse(aufbau: Aufbau, loesung: Loesung, kennung: str,
             schnitt: Tuple[str, float] = ("M_z", 0.0)) -> dict:
@@ -622,14 +621,6 @@ def _interaktion(q, einachsig: bool, fest: str, wert: float) -> dict:
                 q, fest, si(wert, KN if fest == "N" else KNM)))}
 
 
-def _tiefe(eltern: Sequence[Optional[int]], i: int) -> int:
-    """Wie oft ein Polygon in einem anderen liegt -- Eltern werden zuerst gezeichnet."""
-    t, j = 0, eltern[i]
-    while j is not None:
-        t, j = t + 1, eltern[j]
-    return t
-
-
 def zeichnung(bauteil) -> dict:
     """
     Was im Schnitt zu sehen ist, in mm -- die Stäbe der Linien schon
@@ -639,12 +630,13 @@ def zeichnung(bauteil) -> dict:
     eines Gebäudes im Erdbeben zeichnen sich daraus, im Grundriss
     (:mod:`opencivil.web.erdbebendaten`).
     """
+    tiefe = tiefen(bauteil.eltern)
     return {
         "polygone": [
             {"punkte": [list(p) for p in f.punkte], "name": f.name,
              "material": f.stoff.art.value if f.stoff is not None else None,
              "stoff": f.stoff.name if f.stoff is not None else None,
-             "tiefe": _tiefe(bauteil.eltern, i)}
+             "tiefe": tiefe[i]}
             for i, f in enumerate(bauteil.flaechen)],
         "staebe": [{"y": p[0], "z": p[1], "d": g.durchmesser, "name": g.name,
                     "stahl": g.stahl.name}
@@ -658,74 +650,21 @@ def zeichnung(bauteil) -> dict:
     }
 
 
-def _halbebene(punkte: Sequence[Punkt], innen: Callable[[Punkt], float]) -> List[List[float]]:
-    """
-    Das Stueck eines Polygons, auf dem ``innen(p) <= 0`` gilt -- nach
-    Sutherland und Hodgman, gegen eine einzige Gerade.
-    """
-    aus: List[List[float]] = []
-    for i, p in enumerate(punkte):
-        q = punkte[(i + 1) % len(punkte)]
-        a, b = innen(p), innen(q)
-        if a <= 0.0:
-            aus.append([p[0], p[1]])
-        if (a <= 0.0) != (b <= 0.0):
-            t = a / (a - b)
-            aus.append([p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])])
-    return aus if len(aus) >= 3 else []
-
-
-def _gerade_im_rahmen(stuetz: Punkt, richtung: Punkt,
-                      rahmen: Tuple[float, float, float, float]) -> Optional[List[List[float]]]:
-    """Das Stueck der Geraden ``stuetz + s·richtung``, das im Rahmen liegt (Liang-Barsky)."""
-    y0, y1, z0, z1 = rahmen
-    von, bis = -math.inf, math.inf
-    for d, a, unten, oben in ((richtung[0], stuetz[0], y0, y1), (richtung[1], stuetz[1], z0, z1)):
-        if abs(d) < 1e-12:
-            if not unten <= a <= oben:
-                return None
-            continue
-        s1, s2 = (unten - a) / d, (oben - a) / d
-        von, bis = max(von, min(s1, s2)), min(bis, max(s1, s2))
-    if von >= bis:
-        return None
-    return [[stuetz[0] + von * richtung[0], stuetz[1] + von * richtung[1]],
-            [stuetz[0] + bis * richtung[0], stuetz[1] + bis * richtung[1]]]
-
-
 def _bruch(q, bauteil, punkt) -> dict:
     """
-    Der Bruchzustand im Schnitt: die Nulllinie, die gedrueckte Flaeche je
-    Polygon und die Dehnung jedes Stabs und Spannglieds -- in mm und ‰, beim
-    Glied die des Betons an seiner Stelle.
-
-    Gedrueckt ist die Seite kleiner v: die Kruemmung zeigt nie gegen die
-    Zugrichtung. Ohne Kruemmung ist alles gedrueckt oder nichts.
+    Der Bruchzustand im Schnitt, in mm und ‰: die Nulllinie und je Polygon
+    seine gedrückte Fläche, wie sie der Kern sieht (``q.bruchbild``), dazu
+    die Dehnung jedes Stabs und Spannglieds -- beim Glied die des Betons an
+    seiner Stelle.
     """
-    sy, sz = zahl(q.bezug[0], MM), zahl(q.bezug[1], MM)
-    n = punkt.zugrichtung
-    punkte = [p for f in bauteil.flaechen for p in f.punkte]
-    rahmen = (min(p[0] for p in punkte), max(p[0] for p in punkte),
-              min(p[1] for p in punkte), max(p[1] for p in punkte))
-
-    def v(p: Punkt) -> float:
-        return n[0] * (p[0] - sy) + n[1] * (p[1] - sz)
-
-    if punkt.chi > 0.0:
-        v0 = zahl(-punkt.eps_m / punkt.chi, MM)
-        nulllinie = _gerade_im_rahmen((sy + v0 * n[0], sz + v0 * n[1]), (-n[1], n[0]), rahmen)
-        druckzone = [_halbebene(f.punkte, lambda p, v0=v0: v(p) - v0) for f in bauteil.flaechen]
-    else:
-        nulllinie = None
-        druckzone = [[list(p) for p in f.punkte] if punkt.eps_m < 0.0 else []
-                     for f in bauteil.flaechen]
+    bild = q.bruchbild(punkt)
+    tiefe = tiefen(bauteil.eltern)
     x, d = q.druckzone(punkt)
     return {
-        "nulllinie": nulllinie,
+        "nulllinie": punkte(bild.nulllinie, MM) if bild.nulllinie is not None else None,
         "druckzone": [
-            {"punkte": zone, "material": f.stoff is not None,
-             "tiefe": _tiefe(bauteil.eltern, i)}
-            for i, (f, zone) in enumerate(zip(bauteil.flaechen, druckzone)) if zone],
+            {"punkte": punkte(zone, MM), "material": f.stoff is not None, "tiefe": tiefe[i]}
+            for i, (f, zone) in enumerate(zip(bauteil.flaechen, bild.druckzonen)) if zone],
         "staebe": [
             {"y": p[0], "z": p[1], "d": g.durchmesser,
              "eps": zahl(q.dehnung(punkt, (si(p[0], MM), si(p[1], MM))), PROMILLE)}

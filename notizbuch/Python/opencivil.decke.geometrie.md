@@ -1,5 +1,5 @@
 ---
-erzeugt: 897bcf246fbe
+erzeugt: 680e1fa28ae5
 art: modul
 tags: [modul]
 ---
@@ -16,6 +16,9 @@ Halbebene und an einem konvexen Vieleck, und die Breite eines konvexen
 Vielecks quer zu einer Richtung – das Stück einer Last, das ein Streifen
 trägt. Das Fachwerkmodell ([[opencivil.fachwerkmodell]]) nimmt
 dieselben Vielecke: seine Scheiben liegen in einer Ebene wie die Decke, in m.
+Was jedes Vieleck hat, rechnet [[opencivil.core.ebene]] für alle Apps;
+hier steht, was die Decke daraus macht, und mit welcher [[opencivil.decke.geometrie#Konstanten|TOLERANZ]]
+sie fragt.
 
 
 ## PUNKTE UND VIELECKE
@@ -23,7 +26,7 @@ dieselben Vielecke: seine Scheiben liegen in einer Ebene wie die Decke, in m.
 Ein Punkt ist ein Paar `(x, y)` in m, `x` nach rechts, `y` nach oben.
 Ein Vieleck ist eine Folge von Punkten ohne Wiederholung des ersten am Ende.
 Was hier ein konvexes Vieleck verlangt, verlangt es im Gegenuhrzeigersinn;
-[[opencivil.decke.geometrie#gegen_uhrzeiger|gegen_uhrzeiger]] dreht eines um.
+[[opencivil.core.ebene#gegen_uhrzeiger|gegen_uhrzeiger]] dreht eines um.
 
 
 ## RICHTUNG UND QUERRICHTUNG
@@ -47,14 +50,6 @@ def richtung(winkel: float) -> Tuple[Punkt, Punkt]
 def skalar(p: Punkt, r: Punkt) -> float
 ```
 
-### flaeche
-
-```python
-def flaeche(v: Vieleck) -> float
-```
-
-Die Fläche mit Vorzeichen: im Gegenuhrzeigersinn positiv.
-
 ### schwerpunkt
 
 ```python
@@ -62,12 +57,6 @@ def schwerpunkt(v: Vieleck) -> Punkt
 ```
 
 Der Flächenschwerpunkt – bei einem entarteten Vieleck das Mittel der Ecken.
-
-### gegen_uhrzeiger
-
-```python
-def gegen_uhrzeiger(v: Vieleck) -> List[Punkt]
-```
 
 ### bereinigt
 
@@ -110,14 +99,6 @@ def dreiecke(v: Vieleck) -> List[List[Punkt]]
 Ein einfaches Vieleck in konvexe Stücke: ein konvexes bleibt ganz, ein
 anderes wird in Dreiecke zerlegt (Ohren abschneiden). Alle Stücke im
 Gegenuhrzeigersinn.
-
-### halbebene
-
-```python
-def halbebene(v: Vieleck, r: Punkt, c: float) -> List[Punkt]
-```
-
-Was von `v` in `p·r <= c` liegt (Sutherland-Hodgman).
 
 ### schnitt
 
@@ -183,17 +164,6 @@ Wo die Strecke `a → b` den Rand des Vielecks trifft oder an einer Ecke
 vorbeigeht, als Parameter in `[0, 1]` – mit 0 und 1, aufsteigend.
 Zwischen zwei Stellen liegt sie ganz innen, ganz aussen oder ganz auf dem Rand.
 
-### kreuzung
-
-```python
-def kreuzung(a: Punkt, b: Punkt, p: Punkt, q: Punkt) -> Optional[Tuple[float, float]]
-```
-
-Wo sich die Geraden durch `a → b` und `p → q` schneiden, als
-Parameter `(u, k)` mit `a + u·(b − a) = p + k·(q − p)` – `None`,
-wenn sie parallel sind. Ob der Schnitt auf den Strecken liegt, sagen
-`u` und `k` in `[0, 1]`.
-
 ### deckung
 
 ```python
@@ -234,6 +204,10 @@ Intervalle, die sich berühren oder überlappen, zu einem.
 
 - `TOLERANZ = 1e-07` – Was in m als gleich gilt – das Zeichenfenster rundet auf ein Millionstel.
 
+## Braucht
+
+- [[opencivil.core.ebene]]
+
 ## Gebraucht von
 
 - [[opencivil.decke.aufteilung]]
@@ -253,7 +227,6 @@ Intervalle, die sich berühren oder überlappen, zu einem.
 - [[opencivil.decke.richtungen]]
 - [[opencivil.decke.schnitt]]
 - [[opencivil.decke.streifen]]
-- [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.fachwerkmodell.grundstruktur]]
 - [[opencivil.fachwerkmodell.herleitung]]
 - [[opencivil.fachwerkmodell.modell]]

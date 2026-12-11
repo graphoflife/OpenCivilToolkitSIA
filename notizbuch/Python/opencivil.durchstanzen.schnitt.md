@@ -1,5 +1,5 @@
 ---
-erzeugt: 7bbdeb501c7f
+erzeugt: e3e57e305ddb
 art: modul
 tags: [modul]
 ---
@@ -201,7 +201,8 @@ mit Radius null; eine Rundstütze ein Punkt mit dem halben Durchmesser.
 def achse(self) -> Punkt
 ```
 
-Die Stützenachse: der Schwerpunkt des Kerns.
+Die Stützenachse: der Schwerpunkt des Kerns – eines Punkts er
+selbst, einer Strecke ihre Mitte.
 
 #### Stuetzenflaeche.umriss
 
@@ -333,7 +334,7 @@ scharfen Ecken: jede Gerade zählt `eckenbereich` von ihren Ecken her
 def _abschneiden(polygon: Sequence[Punkt], halbebenen: Sequence[Halbebene]) -> List[Punkt]
 ```
 
-Das Polygon, auf die Halbebenen beschnitten (Sutherland-Hodgman).
+Das Polygon, auf die Halbebenen beschnitten ([[opencivil.core.ebene#halbebene|ebene.halbebene]]).
 
 ### Schatten
 
@@ -499,12 +500,11 @@ er nach dem, der zum Rand läuft. `stelle` wie in [[opencivil.durchstanzen.schni
 
 ## Braucht
 
-- [[opencivil.decke.geometrie]]
+- [[opencivil.core.ebene]]
 - [[opencivil.querschnitt.geometrie]]
 
 ## Gebraucht von
 
-- [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.bewehrung]]
 - [[opencivil.durchstanzen.flaeche]]
 - [[opencivil.durchstanzen.herleitung]]

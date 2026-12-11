@@ -1,5 +1,5 @@
 ---
-erzeugt: 82db5655c17a
+erzeugt: dbc4a0e3f8e8
 art: modul
 tags: [modul]
 ---
@@ -297,8 +297,8 @@ Stelle weg.
 
 ## Braucht
 
+- [[opencivil.core.ebene]]
 - [[opencivil.core.wahl]]
-- [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.querschnitt.geometrie]]
 
 ## Gebraucht von

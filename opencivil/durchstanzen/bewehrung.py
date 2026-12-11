@@ -72,9 +72,8 @@ from opencivil.durchstanzen.schnitt import (
     Bogen, Halbebene, Kandidat, Nachweisschnitt, Punkt, Schatten, Strecke, Stuetzenflaeche,
     Stueck, kandidaten_stuetze, nachweisschnitt, zaehlt_bei,
 )
-from opencivil.querschnitt.geometrie import (
-    abstand_strecke_polygon, abstand_strecke_rand, konvexe_huelle, lage,
-)
+from opencivil.core.ebene import konvexe_huelle
+from opencivil.querschnitt.geometrie import abstand_strecke_polygon, abstand_strecke_rand, lage
 
 if TYPE_CHECKING:
     from opencivil.durchstanzen.pruefung import Leistenpruefung

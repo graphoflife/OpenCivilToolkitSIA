@@ -592,6 +592,34 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Pfahls – bis dahin je zweimal. Das Bild zählt selbst, weil es auch
     zeichnet, bevor gerechnet ist.
   - Keine Zahl ändert sich.
+- **3.12 Die ebene Geometrie an einer Stelle** (2026-12-11).
+  - Was jedes Vieleck hat, rechnet `core/ebene.py` für alle Apps: Fläche,
+    Schwerpunkt, Umlaufsinn, wo ein Punkt liegt, Abstand zu einer
+    Strecke, Kreuzung zweier Geraden, Abschneiden an einer Halbebene und
+    an einem konvexen Vieleck, konvexe Hülle, das Stück einer Geraden in
+    einem Rechteck. Bis dahin stand das Abschneiden viermal da
+    (Querschnitt, Decke, Durchstanzen, Bild der Druckzone), die Kreuzung
+    zweier Strecken viermal (Decke, Querschnitt, Schubwände, Böschung),
+    Fläche und Schwerpunkt zwei- bis dreimal, «Punkt im Vieleck» zweimal.
+    Die beiden `geometrie.py` von Querschnitt und Decke behalten, was nur
+    sie brauchen.
+  - Eine Ecke genau auf der Schnittgeraden zählt jetzt überall einmal;
+    Querschnitt und Bild hatten sie bisweilen doppelt, ohne Wirkung auf
+    Fläche und Momente.
+  - Die Toleranz bleibt bei der App, in ihrer Einheit – Querschnitt
+    10⁻⁶ mm, Decke 10⁻⁷ m –, und wer fragt, ob ein Punkt auf dem Rand
+    liegt, nennt sie (`ebene.lage`, `ebene.schwerpunkt`). Der Plan sah
+    eine Toleranz relativ zur Ausdehnung vor; sie hätte Grenzfälle
+    verschoben, etwa im Durchstanzen, das in m mit der Zahl des
+    Querschnitts rechnet (ein Mikrometer). Parallel heissen zwei Geraden
+    überall, wenn ihr Kreuzprodukt unter 10⁻¹² des Produkts ihrer Längen
+    liegt; Schubwände und Böschung hatten dafür eine feste Zahl.
+  - Die Druckzone im Bild «Bruchzustand» rechnet der Kern
+    (`Querschnitt.bruchbild`), nach derselben Regel wie x und d daneben
+    (`_nulllinie`); `diagrammdaten.py` rechnet nur noch in mm um. Wie
+    tief ein Polygon verschachtelt ist, zählt `geometrie.tiefen` – bis
+    dahin viermal (Abtrennen, Torsion, zwei Bilder).
+  - Keine Zahl ändert sich.
 
 ---
 

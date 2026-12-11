@@ -1,5 +1,5 @@
 ---
-erzeugt: 3355fddf564d
+erzeugt: 87bc6a35e9a2
 art: modul
 tags: [modul]
 ---
@@ -299,6 +299,7 @@ eingegebene ist (die Kennzahl).
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.ebene]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.bereiche]]

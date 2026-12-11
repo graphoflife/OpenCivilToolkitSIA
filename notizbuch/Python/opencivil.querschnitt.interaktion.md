@@ -1,5 +1,5 @@
 ---
-erzeugt: cab441b74fc3
+erzeugt: 2bc78a96252b
 art: modul
 tags: [modul]
 ---
@@ -180,6 +180,28 @@ def moment(self) -> float
 ```
 
 Betrag des Moments.
+
+### _nulllinie
+
+```python
+def _nulllinie(punkt: Bruchpunkt) -> Optional[float]
+```
+
+Wo die Ebene null ist, als `v` – ohne Krümmung nirgends: dann ist
+alles gedrückt oder nichts. Gedrückt ist die Seite kleiner `v`, denn
+die Krümmung zeigt nie gegen die Zugrichtung.
+
+### Bruchbild
+
+```python
+@dataclass(frozen=True)
+class Bruchbild
+```
+
+Was das Bild des Bruchzustands zeigt ([[opencivil.querschnitt.interaktion#Querschnitt.bruchbild|Querschnitt.bruchbild]]), in m.
+
+- `nulllinie: Optional[Tuple[Punkt, Punkt]]` – Die Nulllinie im Rechteck um den Querschnitt – ohne Krümmung keine.
+- `druckzonen: Tuple[Tuple[Punkt, ...], ...]` – Je Teil ([[opencivil.querschnitt.interaktion#Querschnitt|Querschnitt.teile]]), was von ihm gedrückt ist – leer, wo nichts.
 
 ### Kraftanteil
 
@@ -444,6 +466,17 @@ d reicht bis zum Schwerpunkt der Zugbewehrung ([[opencivil.querschnitt.interakti
 wie das Zeichen d in SIA 262:2025 definiert ist. Ohne Zugbewehrung ist
 d null, ohne Beton beides null.
 
+#### Querschnitt.bruchbild
+
+```python
+def bruchbild(self, punkt: Bruchpunkt) -> Bruchbild
+```
+
+Die Nulllinie dieser Ebene, so weit sie im Rechteck um den
+Querschnitt liegt, und je Teil, was von ihm gedrückt ist – nach
+derselben Regel wie [[opencivil.querschnitt.interaktion#Querschnitt.druckzone|druckzone]]. Bis 2026-12-11 leitete das das
+Bild neben dem Kern ein zweites Mal her.
+
 
 ## Konstanten
 
@@ -459,6 +492,7 @@ d null, ohne Beton beides null.
 
 ## Braucht
 
+- [[opencivil.core.ebene]]
 - [[opencivil.core.suche]]
 - [[opencivil.querschnitt.fasern]]
 - [[opencivil.querschnitt.geometrie]]

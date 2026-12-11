@@ -24,6 +24,12 @@ KOORDINATEN:
 y nach rechts, z nach oben. Ein Polygon ist eine Folge von Ecken, die erste
 wird am Ende nicht wiederholt. Ob es links- oder rechtsherum laeuft, ist gleich.
 
+WAS NICHT HIER STEHT:
+Was jedes Vieleck hat -- Fläche mit Vorzeichen, Abstand zum Rand, konvexe
+Hülle, Abschneiden an einer Geraden --, steht in
+:mod:`opencivil.core.ebene`, für alle Apps; hier, was der Querschnitt
+daraus macht. :func:`lage` fragt dort mit :data:`TOLERANZ`.
+
 INEINANDER LIEGEN:
 Liegt ein Polygon ganz in einem anderen, ersetzt es dieses dort -- so entsteht
 eine Aussparung, spaeter ein Stahlprofil im Beton. Beruehren duerfen sich
@@ -38,9 +44,12 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Callable, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core import ebene
+from opencivil.core.ebene import (
+    Punkt, abstand_zum_rand, abstand_zur_strecke, flaeche, kanten, konvexe_huelle, kreuz,
+    naechster_auf_strecke,
+)
 from opencivil.core.wahl import Wahl
-
-Punkt = Tuple[float, float]
 
 #: Wie nahe zwei Lagen beieinander liegen duerfen, um als gleich zu gelten, in
 #: der Einheit der Punkte: im Querschnitt ein Millionstel Millimeter, beim
@@ -90,14 +99,6 @@ class Flaechenwerte:
 NULL = Flaechenwerte(A=0.0, y_S=0.0, z_S=0.0, I_y=0.0, I_z=0.0, I_yz=0.0)
 
 
-def flaeche(punkte: Sequence[Punkt]) -> float:
-    """Die Flaeche mit Vorzeichen: positiv, wenn das Polygon linksherum laeuft."""
-    summe = 0.0
-    for (y1, z1), (y2, z2) in _kanten(punkte):
-        summe += y1 * z2 - y2 * z1
-    return summe / 2.0
-
-
 def flaechenwerte(punkte: Sequence[Punkt]) -> Flaechenwerte:
     """
     Die Werte eines einfachen Polygons, nach den Formeln aus dem Satz von Gauss.
@@ -117,7 +118,7 @@ def flaechenwerte(punkte: Sequence[Punkt]) -> Flaechenwerte:
     auf den Schwerpunkt.
     """
     A = s_y = s_z = i_yy = i_zz = i_yz = 0.0
-    for (y1, z1), (y2, z2) in _kanten(punkte):
+    for (y1, z1), (y2, z2) in kanten(punkte):
         c = y1 * z2 - y2 * z1
         A += c
         s_z += (y1 + y2) * c
@@ -174,58 +175,12 @@ def summe(teile: Sequence[Tuple[float, Flaechenwerte]]) -> Flaechenwerte:
 # ===========================================================================
 
 
-def _kanten(punkte: Sequence[Punkt]):
-    """Die Kanten eines Polygons, die letzte schliesst zum ersten Punkt."""
-    n = len(punkte)
-    for i in range(n):
-        yield punkte[i], punkte[(i + 1) % n]
-
-
-def _kreuz(o: Punkt, a: Punkt, b: Punkt) -> float:
-    """Das Kreuzprodukt (a - o) × (b - o): > 0 heisst, b liegt links von o→a."""
-    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-
-
-def naechster_auf_strecke(p: Punkt, a: Punkt, b: Punkt) -> Punkt:
-    """Der Punkt der Strecke ``a``–``b``, der ``p`` am naechsten liegt."""
-    dy, dz = b[0] - a[0], b[1] - a[1]
-    laenge2 = dy * dy + dz * dz
-    if laenge2 == 0.0:
-        return a
-    t = min(1.0, max(0.0, ((p[0] - a[0]) * dy + (p[1] - a[1]) * dz) / laenge2))
-    return (a[0] + t * dy, a[1] + t * dz)
-
-
-def abstand_zur_strecke(p: Punkt, a: Punkt, b: Punkt) -> float:
-    """Der kuerzeste Abstand von ``p`` zur Strecke ``a``–``b``."""
-    q = naechster_auf_strecke(p, a, b)
-    return math.hypot(p[0] - q[0], p[1] - q[1])
-
-
-def abstand_zum_rand(p: Punkt, punkte: Sequence[Punkt]) -> float:
-    """Der kuerzeste Abstand von ``p`` zum Rand des Polygons."""
-    return min(abstand_zur_strecke(p, a, b) for a, b in _kanten(punkte))
-
-
 def lage(p: Punkt, punkte: Sequence[Punkt]) -> int:
     """
-    Wo ``p`` liegt: +1 innen, 0 auf dem Rand, -1 aussen.
-
-    Erst der Rand mit Toleranz, dann ein Strahl nach rechts: jede Kante, die er
-    kreuzt, wechselt zwischen innen und aussen. Halb offene Kanten (unten
-    eingeschlossen, oben nicht), damit ein Strahl durch eine Ecke nicht doppelt
-    zaehlt.
+    Wo ``p`` liegt: +1 innen, 0 auf dem Rand, -1 aussen -- mit
+    :data:`TOLERANZ` (:func:`ebene.lage`).
     """
-    if abstand_zum_rand(p, punkte) <= TOLERANZ:
-        return 0
-    y, z = p
-    innen = False
-    for (y1, z1), (y2, z2) in _kanten(punkte):
-        if (z1 > z) != (z2 > z):
-            y_schnitt = y1 + (z - z1) * (y2 - y1) / (z2 - z1)
-            if y_schnitt > y:
-                innen = not innen
-    return 1 if innen else -1
+    return ebene.lage(p, punkte, TOLERANZ)
 
 
 def abstand_strecke_polygon(a: Punkt, b: Punkt, punkte: Sequence[Punkt]) -> float:
@@ -243,11 +198,11 @@ def abstand_strecke_rand(a: Punkt, b: Punkt, punkte: Sequence[Punkt]) -> float:
     Der kuerzeste Abstand der Strecke ``a``–``b`` vom Rand des Polygons, ob
     sie in ihm liegt oder ausser ihm -- null, wo sie ihn kreuzt.
     """
-    if any(echt_geschnitten(a, b, p, q) for p, q in _kanten(punkte)):
+    if any(echt_geschnitten(a, b, p, q) for p, q in kanten(punkte)):
         return 0.0
     return min(min(abstand_zur_strecke(a, p, q), abstand_zur_strecke(b, p, q),
                    abstand_zur_strecke(p, a, b), abstand_zur_strecke(q, a, b))
-               for p, q in _kanten(punkte))
+               for p, q in kanten(punkte))
 
 
 def echt_geschnitten(a1: Punkt, a2: Punkt, b1: Punkt, b2: Punkt) -> bool:
@@ -258,10 +213,10 @@ def echt_geschnitten(a1: Punkt, a2: Punkt, b1: Punkt, b2: Punkt) -> bool:
     deckungsgleiches Stueck -- zaehlt nicht. Das ist gewollt: Polygone duerfen
     sich beruehren, und eine Aussparung darf am Rand ansetzen.
     """
-    d1 = _kreuz(b1, b2, a1)
-    d2 = _kreuz(b1, b2, a2)
-    d3 = _kreuz(a1, a2, b1)
-    d4 = _kreuz(a1, a2, b2)
+    d1 = kreuz(b1, b2, a1)
+    d2 = kreuz(b1, b2, a2)
+    d3 = kreuz(a1, a2, b1)
+    d4 = kreuz(a1, a2, b2)
     # Massstab der Kreuzprodukte: Laenge mal Laenge. Darunter gilt ein Punkt
     # als auf der Geraden liegend.
     grenze = TOLERANZ * (math.hypot(a2[0] - a1[0], a2[1] - a1[1])
@@ -273,12 +228,12 @@ def echt_geschnitten(a1: Punkt, a2: Punkt, b1: Punkt, b2: Punkt) -> bool:
 def selbstschnitt(punkte: Sequence[Punkt]) -> Optional[Tuple[int, int]]:
     """Das erste Paar nicht benachbarter Kanten, die sich kreuzen -- oder nichts."""
     n = len(punkte)
-    kanten = list(_kanten(punkte))
+    alle = list(kanten(punkte))
     for i in range(n):
         for j in range(i + 2, n):
             if i == 0 and j == n - 1:
                 continue  # die erste und die letzte Kante teilen den Startpunkt
-            if echt_geschnitten(*kanten[i], *kanten[j]):
+            if echt_geschnitten(*alle[i], *alle[j]):
                 return i, j
     return None
 
@@ -291,7 +246,7 @@ def polygon_pruefen(punkte: Sequence[Punkt], name: str) -> None:
     if len(punkte) < 3:
         raise GeometrieFehler(f"{name}: ein Polygon braucht mindestens drei Punkte.",
                               (name,))
-    for i, (a, b) in enumerate(_kanten(punkte)):
+    for i, (a, b) in enumerate(kanten(punkte)):
         if math.hypot(b[0] - a[0], b[1] - a[1]) <= TOLERANZ:
             raise GeometrieFehler(
                 f"{name}: Punkt {i + 1} und Punkt {(i + 1) % len(punkte) + 1} "
@@ -326,7 +281,7 @@ def schnitt_mit_gerade(
     n_y, n_z = normale
     t_y, t_z = -n_z, n_y
     schnitte: List[float] = []
-    for a, b in _kanten(punkte):
+    for a, b in kanten(punkte):
         va = n_y * a[0] + n_z * a[1]
         vb = n_y * b[0] + n_z * b[1]
         if (va > v) != (vb > v):
@@ -346,10 +301,11 @@ def jenseits(punkte: Sequence[Punkt], normale: Tuple[float, float],
     liegt. So teilt die plastische Nulllinie eines Stahlquerschnitts
     (:mod:`opencivil.stahlbau.querschnitt`) jedes Polygon in Zug und Druck.
 
-    Abgeschnitten wird wie in :func:`abgeschnitten`.
+    Abgeschnitten wird mit :func:`~opencivil.core.ebene.halbebene`: ``n·p ≥ v``
+    heisst dort ``(−n)·p ≤ −v``.
     """
     A = s_z = s_y = 0.0
-    for (y1, z1), (y2, z2) in _kanten(abgeschnitten(punkte, normale, v)):
+    for (y1, z1), (y2, z2) in kanten(ebene.halbebene(punkte, (-normale[0], -normale[1]), -v)):
         c = y1 * z2 - y2 * z1
         A += c
         s_z += (y1 + y2) * c
@@ -359,47 +315,6 @@ def jenseits(punkte: Sequence[Punkt], normale: Tuple[float, float],
     return vorzeichen * A / 2.0, vorzeichen * s_z / 6.0, vorzeichen * s_y / 6.0
 
 
-def abgeschnitten(punkte: Sequence[Punkt], normale: Tuple[float, float],
-                  v: float) -> List[Punkt]:
-    """
-    Der Teil des Polygons mit ``n·p ≥ v``, als Polygon im selben Umlaufsinn
-    -- leer, wo nichts davon liegt. Abgeschnitten wird Kante fuer Kante an
-    der Geraden (Sutherland-Hodgman). Das gilt auch fuer ein Polygon, das
-    nicht konvex ist: zerfaellt der Teil in Stuecke, verbinden sie Kanten auf
-    der Geraden, die hin und zurueck laufen und sich in Flaeche und
-    statischen Momenten aufheben.
-    """
-    n_y, n_z = normale
-    teil: List[Punkt] = []
-    for a, b in _kanten(punkte):
-        va = n_y * a[0] + n_z * a[1] - v
-        vb = n_y * b[0] + n_z * b[1] - v
-        if va >= 0.0:
-            teil.append(a)
-        if (va >= 0.0) != (vb >= 0.0):
-            anteil = va / (va - vb)
-            teil.append((a[0] + anteil * (b[0] - a[0]), a[1] + anteil * (b[1] - a[1])))
-    return teil
-
-
-def konvexe_huelle(punkte: Sequence[Punkt]) -> Tuple[Punkt, ...]:
-    """Die konvexe Hülle gegen den Uhrzeigersinn -- bei weniger als drei Ecken die Punkte selbst."""
-    p = sorted(set(punkte))
-    if len(p) <= 2:
-        return tuple(p)
-    unten: List[Punkt] = []
-    for q in p:
-        while len(unten) >= 2 and _kreuz(unten[-2], unten[-1], q) <= 1e-15:
-            unten.pop()
-        unten.append(q)
-    oben: List[Punkt] = []
-    for q in reversed(p):
-        while len(oben) >= 2 and _kreuz(oben[-2], oben[-1], q) <= 1e-15:
-            oben.pop()
-        oben.append(q)
-    return tuple(unten[:-1] + oben[:-1])
-
-
 def kleinste_breite(punkte: Sequence[Punkt]) -> float:
     """Die kleinste Breite eines Polygons -- die seiner konvexen Huelle, quer zu einer ihrer Kanten."""
     huelle = konvexe_huelle(punkte)
@@ -407,23 +322,8 @@ def kleinste_breite(punkte: Sequence[Punkt]) -> float:
     for a, b in zip(huelle, huelle[1:] + huelle[:1]):
         laenge = math.dist(a, b)
         if laenge > 0.0:
-            beste = min(beste, max(abs(_kreuz(a, b, q)) / laenge for q in huelle))
+            beste = min(beste, max(abs(kreuz(a, b, q)) / laenge for q in huelle))
     return beste
-
-
-def in_huelle(punkte: Sequence[Punkt], huelle: Sequence[Punkt]) -> List[Punkt]:
-    """
-    Der Teil des Polygons in der konvexen ``huelle`` (gegen den
-    Uhrzeigersinn, :func:`konvexe_huelle`) -- je Seite der Huelle
-    :func:`abgeschnitten`; leer, wo nichts darin liegt.
-    """
-    teil = list(punkte)
-    for a, b in _kanten(huelle):
-        if not teil:
-            break
-        innen = (a[1] - b[1], b[0] - a[0])
-        teil = abgeschnitten(teil, innen, innen[0] * a[0] + innen[1] * a[1])
-    return teil
 
 
 Grenzen = Tuple[float, float, float, float]
@@ -471,7 +371,7 @@ def _ganz_in(p: Sequence[Punkt], q: Sequence[Punkt]) -> Optional[bool]:
     """
     innen = aussen = False
     proben = list(p) + [((a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0)
-                        for a, b in _kanten(p)]
+                        for a, b in kanten(p)]
     for punkt in proben:
         wo = lage(punkt, q)
         innen = innen or wo > 0
@@ -493,8 +393,8 @@ def beziehung(p: Sequence[Punkt], q: Sequence[Punkt]) -> Beziehung:
     Ohne sie entscheiden die Proben aus :func:`_ganz_in` in beide Richtungen.
     Deckungsgleiche Polygone ueberlappen.
     """
-    for a1, a2 in _kanten(p):
-        for b1, b2 in _kanten(q):
+    for a1, a2 in kanten(p):
+        for b1, b2 in kanten(q):
             if echt_geschnitten(a1, a2, b1, b2):
                 return Beziehung.UEBERLAPPEND
     p_in_q = _ganz_in(p, q)
@@ -515,13 +415,13 @@ def beruehren(p: Sequence[Punkt], q: Sequence[Punkt]) -> bool:
     an einer Ecke treffen, sind nicht verbunden.
     """
     return any(_gemeinsam(a1, a2, b1, b2) > TOLERANZ
-               for a1, a2 in _kanten(p) for b1, b2 in _kanten(q))
+               for a1, a2 in kanten(p) for b1, b2 in kanten(q))
 
 
 def _gemeinsam(a1: Punkt, a2: Punkt, b1: Punkt, b2: Punkt) -> float:
     """Wie lang zwei Strecken auf derselben Geraden uebereinander liegen -- null, wo nicht."""
     laenge = math.hypot(a2[0] - a1[0], a2[1] - a1[1])
-    if laenge <= TOLERANZ or max(abs(_kreuz(a1, a2, b1)), abs(_kreuz(a1, a2, b2))) \
+    if laenge <= TOLERANZ or max(abs(kreuz(a1, a2, b1)), abs(kreuz(a1, a2, b2))) \
             > TOLERANZ * laenge:
         return 0.0
     u1, u2 = sorted(((b[0] - a1[0]) * (a2[0] - a1[0]) + (b[1] - a1[1]) * (a2[1] - a1[1]))
@@ -557,6 +457,22 @@ def verschachteln(
         huellen = [j for j in range(n) if enthaelt[j][i]]
         eltern.append(min(huellen, key=lambda j: flaechen[j]) if huellen else None)
     return tuple(eltern)
+
+
+def tiefen(eltern: Sequence[Optional[int]]) -> Tuple[int, ...]:
+    """
+    Je Polygon, wie oft es in einem anderen liegt -- aus den Eltern von
+    :func:`verschachteln`, 0 für eines in keinem. Ein Bild zeichnet die
+    äusseren zuerst. Bis 2026-12-11 zählten Abtrennen, Torsion und zwei
+    Bilder das je selbst.
+    """
+    heraus = []
+    for e in eltern:
+        t = 0
+        while e is not None:
+            t, e = t + 1, eltern[e]
+        heraus.append(t)
+    return tuple(heraus)
 
 
 def innerstes(p: Punkt, polygone: Sequence[Sequence[Punkt]]) -> Optional[int]:
@@ -786,11 +702,8 @@ def aequivalenter_durchmesser(flaeche: float, laenge: float,
 
 def _schnitt_der_geraden(p: Punkt, r: Punkt, q: Punkt, s: Punkt) -> Optional[Punkt]:
     """Wo sich die Geraden ``p + t·r`` und ``q + u·s`` schneiden -- nichts, wenn sie parallel sind."""
-    nenner = r[0] * s[1] - r[1] * s[0]
-    if abs(nenner) <= 1e-12 * math.hypot(*r) * math.hypot(*s):
-        return None
-    t = ((q[0] - p[0]) * s[1] - (q[1] - p[1]) * s[0]) / nenner
-    return (p[0] + t * r[0], p[1] + t * r[1])
+    kreuzung = ebene.kreuzung_der_geraden(p, r, q, s)
+    return None if kreuzung is None else (p[0] + kreuzung[0] * r[0], p[1] + kreuzung[0] * r[1])
 
 
 def versetzt(punkte: Sequence[Punkt], abstand: float) -> Optional[Tuple[Punkt, ...]]:
@@ -813,7 +726,7 @@ def versetzt(punkte: Sequence[Punkt], abstand: float) -> Optional[Tuple[Punkt, .
     # Innen liegt links einer Kante, wenn das Polygon linksherum laeuft.
     sinn = 1.0 if flaeche(ecken) > 0 else -1.0
     geraden: List[Tuple[Punkt, Punkt]] = []
-    for a, b in _kanten(ecken):
+    for a, b in kanten(ecken):
         r = (b[0] - a[0], b[1] - a[1])
         laenge = math.hypot(*r)
         innen = (-r[1] / laenge * sinn, r[0] / laenge * sinn)
@@ -856,7 +769,7 @@ def naechster_randpunkt(p: Punkt, punkte: Sequence[Punkt],
     Weg am wenigsten in Richtung ``laengs`` geht: eine Linie wird so quer zu
     sich verschoben, nicht laengs.
     """
-    kandidaten = [naechster_auf_strecke(p, a, b) for a, b in _kanten(punkte)]
+    kandidaten = [naechster_auf_strecke(p, a, b) for a, b in kanten(punkte)]
     weit = [math.hypot(q[0] - p[0], q[1] - p[1]) for q in kandidaten]
     gleich = [q for q, d in zip(kandidaten, weit) if d <= min(weit) + TOLERANZ]
     if laengs is None:

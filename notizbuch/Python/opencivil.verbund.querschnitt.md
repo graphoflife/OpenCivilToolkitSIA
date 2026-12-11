@@ -1,5 +1,5 @@
 ---
-erzeugt: d8c6dce661a6
+erzeugt: 57c3a45d5a9e
 art: modul
 tags: [modul]
 ---
@@ -52,7 +52,7 @@ die Platte –, auf der anderen der Baustahl mit dem Beton und den Staeben in
 seiner konvexen Huelle: Kammerbeton zaehlt zum Stahl, denn er ist mit dem
 Steg verbunden (5.2.1.2), nicht ueber die Duebel der Fuge (nach Vorgabe,
 nicht nachgeschlagen). Was in der Huelle liegt, schneidet das Werkzeug aus
-jedem Stueck aus ([[opencivil.querschnitt.geometrie#in_huelle|in_huelle]]): mit
+jedem Stueck aus ([[opencivil.querschnitt.geometrie|in_huelle]]): mit
 umgekehrtem Gewicht auf der Seite des Betons, mit seinem eigenen auf der
 des Stahls, dort mit dem Zusatz «in der Kammer» ([[opencivil.verbund.querschnitt#Verbundquerschnitt.fuge|Verbundquerschnitt.fuge]]).
 
@@ -240,6 +240,7 @@ Ob Beton im I-Profil den Flansch innen, den Steg beidseits deckt – siehe Datei
 
 ## Braucht
 
+- [[opencivil.core.ebene]]
 - [[opencivil.material.basis]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.bewehrungselemente]]

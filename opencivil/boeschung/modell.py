@@ -65,11 +65,10 @@ from functools import cached_property
 from itertools import combinations
 from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 
+from opencivil.core import ebene
+from opencivil.core.ebene import Punkt
 from opencivil.core.wahl import Wahl
 from opencivil.geotechnik.verhalten import Verhalten
-
-#: Ein Punkt des Schnitts, ``(x, y)`` in m.
-Punkt = Tuple[float, float]
 
 #: Wie nah zwei Lagen sein müssen, um gleich zu gelten -- in m, ein Zehntel Millimeter.
 TOLERANZ = 1e-4
@@ -598,14 +597,11 @@ def kreuzungen(linien: Sequence[Linie], mit: Optional[Linie] = None) -> Iterator
 
 
 def _kreuzung(a: Punkt, b: Punkt, c: Punkt, d: Punkt) -> Optional[float]:
-    """x des Punktes, in dem sich die Strecken a–b und c–d kreuzen -- None, wenn nicht."""
-    r = (b[0] - a[0], b[1] - a[1])
-    s = (d[0] - c[0], d[1] - c[1])
-    nenner = r[0] * s[1] - r[1] * s[0]
-    if abs(nenner) < 1e-12:
+    """
+    x des Punktes, in dem sich die Strecken a–b und c–d kreuzen -- None,
+    wenn nicht (:func:`ebene.kreuzung`).
+    """
+    anteile = ebene.kreuzung(a, b, c, d)
+    if anteile is None or not all(0.0 <= t <= 1.0 for t in anteile):
         return None
-    t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / nenner
-    u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / nenner
-    if not (0.0 <= t <= 1.0 and 0.0 <= u <= 1.0):
-        return None
-    return a[0] + t * r[0]
+    return a[0] + anteile[0] * (b[0] - a[0])

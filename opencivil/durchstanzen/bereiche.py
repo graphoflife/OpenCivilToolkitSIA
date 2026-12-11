@@ -43,11 +43,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, Optional, Sequence, Tuple
 
+from opencivil.core.ebene import Punkt, abstand_zum_rand, flaeche, konvexe_huelle
 from opencivil.core.wahl import Wahl
-from opencivil.durchstanzen.schnitt import Punkt
 from opencivil.querschnitt.geometrie import (
-    TOLERANZ, Beziehung, Grenzen, abstand_zum_rand, beziehung, flaeche, grenzen, in_grenzen,
-    konvexe_huelle, lage, verschachteln,
+    TOLERANZ, Beziehung, Grenzen, beziehung, grenzen, in_grenzen, lage, verschachteln,
 )
 
 

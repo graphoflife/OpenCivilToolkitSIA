@@ -104,9 +104,11 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         Scherfestigkeit c_u, das Buch s_u. Die App schreibt überall s_u,k,
         wie das Buch, nach dem Grundbruch und Pfahl rechnen. Vorschlag: so
         lassen. Vorläufig: s_u,k.
-- [ ] 3.12 Ebene Geometrie einmal (`core/ebene.py`)
-  - Dabei: `gegen_uhrzeiger` steht in `decke/geometrie.py`, seit 2.6 nimmt
-    es auch das Durchstanzen; `flaeche` steht dort und in
+- [x] 3.12 Ebene Geometrie einmal (`core/ebene.py`) (2026-12-11; die
+      Toleranz bleibt je App in ihrer Einheit, statt relativ zur
+      Ausdehnung – siehe [[Entwicklung]])
+  - [x] Dabei: `gegen_uhrzeiger` steht in `decke/geometrie.py`, seit 2.6
+    nimmt es auch das Durchstanzen; `flaeche` steht dort und in
     `querschnitt/geometrie.py`. Alle drei nach `core/ebene.py`.
 - [ ] 3.13 Stabwerk: eine Herleitung, ein Paket
 - [ ] 3.14 Durchstanzen: `rotation.py`, `_leisten_schreiben` geteilt

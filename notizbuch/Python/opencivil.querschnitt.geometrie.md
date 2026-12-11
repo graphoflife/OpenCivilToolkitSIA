@@ -1,5 +1,5 @@
 ---
-erzeugt: 9f7f50fce142
+erzeugt: 6c67e216a3a7
 art: modul
 tags: [modul]
 ---
@@ -36,6 +36,14 @@ Umgerechnet wird einmal am Rand, dort wo die Fasern entstehen.
 
 y nach rechts, z nach oben. Ein Polygon ist eine Folge von Ecken, die erste
 wird am Ende nicht wiederholt. Ob es links- oder rechtsherum laeuft, ist gleich.
+
+
+## WAS NICHT HIER STEHT
+
+Was jedes Vieleck hat – Fläche mit Vorzeichen, Abstand zum Rand, konvexe
+Hülle, Abschneiden an einer Geraden –, steht in
+[[opencivil.core.ebene]], für alle Apps; hier, was der Querschnitt
+daraus macht. [[opencivil.querschnitt.geometrie#lage|lage]] fragt dort mit [[opencivil.querschnitt.geometrie#Konstanten|TOLERANZ]].
 
 
 ## INEINANDER LIEGEN
@@ -77,14 +85,6 @@ entsprechend `∫(y - y_S)² dA` und `I_yz = ∫(y - y_S)(z - z_S) dA`.
 - `I_z: float`
 - `I_yz: float`
 
-### flaeche
-
-```python
-def flaeche(punkte: Sequence[Punkt]) -> float
-```
-
-Die Flaeche mit Vorzeichen: positiv, wenn das Polygon linksherum laeuft.
-
 ### flaechenwerte
 
 ```python
@@ -122,58 +122,14 @@ Flaeche, die zaehlt, und -1 fuer eine, die herausgenommen wird – eine
 Aussparung. Ueber die Momente um den Ursprung summiert und dann wieder auf
 den gemeinsamen Schwerpunkt bezogen (Steiner hin und zurueck).
 
-### _kanten
-
-```python
-def _kanten(punkte: Sequence[Punkt])
-```
-
-Die Kanten eines Polygons, die letzte schliesst zum ersten Punkt.
-
-### _kreuz
-
-```python
-def _kreuz(o: Punkt, a: Punkt, b: Punkt) -> float
-```
-
-Das Kreuzprodukt (a - o) × (b - o): > 0 heisst, b liegt links von o→a.
-
-### naechster_auf_strecke
-
-```python
-def naechster_auf_strecke(p: Punkt, a: Punkt, b: Punkt) -> Punkt
-```
-
-Der Punkt der Strecke `a`–`b`, der `p` am naechsten liegt.
-
-### abstand_zur_strecke
-
-```python
-def abstand_zur_strecke(p: Punkt, a: Punkt, b: Punkt) -> float
-```
-
-Der kuerzeste Abstand von `p` zur Strecke `a`–`b`.
-
-### abstand_zum_rand
-
-```python
-def abstand_zum_rand(p: Punkt, punkte: Sequence[Punkt]) -> float
-```
-
-Der kuerzeste Abstand von `p` zum Rand des Polygons.
-
 ### lage
 
 ```python
 def lage(p: Punkt, punkte: Sequence[Punkt]) -> int
 ```
 
-Wo `p` liegt: +1 innen, 0 auf dem Rand, -1 aussen.
-
-Erst der Rand mit Toleranz, dann ein Strahl nach rechts: jede Kante, die er
-kreuzt, wechselt zwischen innen und aussen. Halb offene Kanten (unten
-eingeschlossen, oben nicht), damit ein Strahl durch eine Ecke nicht doppelt
-zaehlt.
+Wo `p` liegt: +1 innen, 0 auf dem Rand, -1 aussen – mit
+[[opencivil.querschnitt.geometrie#Konstanten|TOLERANZ]] ([[opencivil.core.ebene#lage|ebene.lage]]).
 
 ### abstand_strecke_polygon
 
@@ -250,28 +206,8 @@ Momente um den Ursprung, `(A, ∫y dA, ∫z dA)` – null, wo nichts davon
 liegt. So teilt die plastische Nulllinie eines Stahlquerschnitts
 ([[opencivil.stahlbau.querschnitt]]) jedes Polygon in Zug und Druck.
 
-Abgeschnitten wird wie in [[opencivil.querschnitt.geometrie#abgeschnitten|abgeschnitten]].
-
-### abgeschnitten
-
-```python
-def abgeschnitten(punkte: Sequence[Punkt], normale: Tuple[float, float], v: float) -> List[Punkt]
-```
-
-Der Teil des Polygons mit `n·p ≥ v`, als Polygon im selben Umlaufsinn
-– leer, wo nichts davon liegt. Abgeschnitten wird Kante fuer Kante an
-der Geraden (Sutherland-Hodgman). Das gilt auch fuer ein Polygon, das
-nicht konvex ist: zerfaellt der Teil in Stuecke, verbinden sie Kanten auf
-der Geraden, die hin und zurueck laufen und sich in Flaeche und
-statischen Momenten aufheben.
-
-### konvexe_huelle
-
-```python
-def konvexe_huelle(punkte: Sequence[Punkt]) -> Tuple[Punkt, ...]
-```
-
-Die konvexe Hülle gegen den Uhrzeigersinn – bei weniger als drei Ecken die Punkte selbst.
+Abgeschnitten wird mit [[opencivil.core.ebene#halbebene|halbebene]]: `n·p ≥ v`
+heisst dort `(−n)·p ≤ −v`.
 
 ### kleinste_breite
 
@@ -280,16 +216,6 @@ def kleinste_breite(punkte: Sequence[Punkt]) -> float
 ```
 
 Die kleinste Breite eines Polygons – die seiner konvexen Huelle, quer zu einer ihrer Kanten.
-
-### in_huelle
-
-```python
-def in_huelle(punkte: Sequence[Punkt], huelle: Sequence[Punkt]) -> List[Punkt]
-```
-
-Der Teil des Polygons in der konvexen `huelle` (gegen den
-Uhrzeigersinn, [[opencivil.querschnitt.geometrie#konvexe_huelle|konvexe_huelle]]) – je Seite der Huelle
-[[opencivil.querschnitt.geometrie#abgeschnitten|abgeschnitten]]; leer, wo nichts darin liegt.
 
 ### grenzen
 
@@ -373,6 +299,17 @@ def verschachteln(polygone: Sequence[Sequence[Punkt]], namen: Sequence[str]) -> 
 Je Polygon das, in dem es liegt – das kleinste, das es ganz enthaelt.
 
 Wirft [[opencivil.querschnitt.geometrie#GeometrieFehler|GeometrieFehler]], wenn zwei Polygone teilweise ueberlappen.
+
+### tiefen
+
+```python
+def tiefen(eltern: Sequence[Optional[int]]) -> Tuple[int, ...]
+```
+
+Je Polygon, wie oft es in einem anderen liegt – aus den Eltern von
+[[opencivil.querschnitt.geometrie#verschachteln|verschachteln]], 0 für eines in keinem. Ein Bild zeichnet die
+äusseren zuerst. Bis 2026-12-11 zählten Abtrennen, Torsion und zwei
+Bilder das je selbst.
 
 ### innerstes
 
@@ -625,6 +562,7 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 
 ## Braucht
 
+- [[opencivil.core.ebene]]
 - [[opencivil.core.wahl]]
 
 ## Gebraucht von
@@ -633,7 +571,6 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 - [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.bewehrung]]
-- [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.weg]]
@@ -666,4 +603,5 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 - [[opencivil.verbund.stuetze]]
 - [[opencivil.verbund.widerstand]]
 - [[opencivil.web.api]]
+- [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.zeichengeometrie]]

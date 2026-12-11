@@ -1,5 +1,5 @@
 ---
-erzeugt: 400f658d26a7
+erzeugt: db9a5f12943d
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -36,6 +36,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
 - [[opencivil.core]] – das Geruest, auf dem jede Rechnung steht.
     - [[opencivil.core.berechnung]] – Berechnungen als Objekte.
     - [[opencivil.core.bereich]] – wo eine Zahl liegen muss.
+    - [[opencivil.core.ebene]] – Punkte und Vielecke in der Ebene, ohne Einheit.
     - [[opencivil.core.einheiten]] – Dimensionen, Einheiten und Groessen.
     - [[opencivil.core.formelbaum]] – die Vorlage einer Formel als Rechenbaum.
     - [[opencivil.core.kurzform]] – ein Nachweis in zwei, drei Formeln.

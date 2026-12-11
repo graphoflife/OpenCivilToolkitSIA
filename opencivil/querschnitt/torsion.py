@@ -52,7 +52,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, Iterator, List, Optional, Sequence, Set, Tuple
 
-from opencivil.querschnitt.geometrie import TOLERANZ, Punkt
+from opencivil.querschnitt.geometrie import TOLERANZ, Punkt, tiefen
 
 #: In so viele Zellen teilt das grobe Gitter die laengere Seite des Umrisses.
 TEILUNG = 30
@@ -150,12 +150,7 @@ class _Umriss:
                  eltern: Sequence[Optional[int]]) -> None:
         self.kanten = [list(_kanten(p)) for p in polygone]
         self.traegt = list(traegt)
-        self.tiefe = []
-        for e in eltern:
-            t = 0
-            while e is not None:
-                t, e = t + 1, eltern[e]
-            self.tiefe.append(t)
+        self.tiefe = tiefen(eltern)
 
     def waagrecht(self, z: float) -> List[Strecke]:
         """Die Strecken in y mit Material auf der Geraden auf Hoehe ``z``."""

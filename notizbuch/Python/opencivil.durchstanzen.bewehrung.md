@@ -1,5 +1,5 @@
 ---
-erzeugt: ec2f2e5d12d0
+erzeugt: 7bd1aa324750
 art: modul
 tags: [modul]
 ---
@@ -276,6 +276,7 @@ dünn, keine Höhe ist lieferbar, oder keine Leiste findet Platz.
 
 ## Braucht
 
+- [[opencivil.core.ebene]]
 - [[opencivil.durchstanzen.produkte]]
 - [[opencivil.durchstanzen.pruefung]]
 - [[opencivil.durchstanzen.schnitt]]

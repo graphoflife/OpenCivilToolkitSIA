@@ -81,6 +81,7 @@ import math
 from functools import cached_property
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core import ebene
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.analyse import Flaechenteil
@@ -178,16 +179,16 @@ class Verbundquerschnitt:
         ausserhalb der Profile -- mit dem, was in ihrer Huelle liegt,
         abgezogen --, und in der Huelle eines Profils.
         """
-        huellen = [geo.konvexe_huelle(t.flaeche.punkte) for t in self.stahl.teile]
+        huellen = [ebene.konvexe_huelle(t.flaeche.punkte) for t in self.stahl.teile]
         aussen: List[Stueck] = []
         kammer: List[Stueck] = []
         for s in self.weitere:
             aussen.append(s)
             for huelle in huellen:
-                innen = tuple(geo.in_huelle(s.punkte, huelle))
+                innen = tuple(ebene.in_konvex(s.punkte, huelle))
                 # Eine Platte, die nur auf dem Profil aufliegt, beruehrt die
                 # Huelle: was bleibt, hat keine Flaeche.
-                if abs(geo.flaeche(innen)) > geo.TOLERANZ:
+                if abs(ebene.flaeche(innen)) > geo.TOLERANZ:
                     aussen.append(dataclasses.replace(s, gewicht=-s.gewicht, punkte=innen))
                     kammer.append(dataclasses.replace(s, punkte=innen, was=IN_DER_KAMMER))
         return tuple(aussen), tuple(kammer)

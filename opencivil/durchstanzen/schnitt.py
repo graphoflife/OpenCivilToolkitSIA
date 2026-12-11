@@ -51,12 +51,11 @@ import math
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterator, List, Optional, Sequence, Tuple, Union
 
-from opencivil.decke.geometrie import gegen_uhrzeiger
-from opencivil.querschnitt.geometrie import (
-    TOLERANZ, abstand_zur_strecke, flaeche, konvexe_huelle, naechster_auf_strecke,
+from opencivil.core import ebene
+from opencivil.core.ebene import (
+    Punkt, abstand_zur_strecke, flaeche, gegen_uhrzeiger, konvexe_huelle, naechster_auf_strecke,
 )
-
-Punkt = Tuple[float, float]
+from opencivil.querschnitt.geometrie import TOLERANZ
 
 #: Wie lang ein Teilstück des Schnitts höchstens ist, in m.
 TEILSTUECK = 1e-3
@@ -211,17 +210,11 @@ class Stuetzenflaeche:
 
     @property
     def achse(self) -> Punkt:
-        """Die Stützenachse: der Schwerpunkt des Kerns."""
-        if len(self.kern) < 3:
-            n = len(self.kern)
-            return (sum(p[0] for p in self.kern) / n, sum(p[1] for p in self.kern) / n)
-        A = flaeche(self.kern)
-        sx = sy = 0.0
-        for (x1, y1), (x2, y2) in zip(self.kern, self.kern[1:] + self.kern[:1]):
-            k = x1 * y2 - x2 * y1
-            sx += (x1 + x2) * k
-            sy += (y1 + y2) * k
-        return (sx / (6.0 * A), sy / (6.0 * A))
+        """
+        Die Stützenachse: der Schwerpunkt des Kerns -- eines Punkts er
+        selbst, einer Strecke ihre Mitte.
+        """
+        return ebene.schwerpunkt(self.kern, TOLERANZ)
 
     def umriss(self, schritte: int = 16) -> List[Punkt]:
         """Der Umriss der Stütze als Polygon -- fürs Bild und für Prüfungen."""
@@ -430,22 +423,12 @@ def kandidat_polygon(name: str, ecken: Sequence[Punkt], eckenbereich: float,
 
 
 def _abschneiden(polygon: Sequence[Punkt], halbebenen: Sequence[Halbebene]) -> List[Punkt]:
-    """Das Polygon, auf die Halbebenen beschnitten (Sutherland-Hodgman)."""
+    """Das Polygon, auf die Halbebenen beschnitten (:func:`ebene.halbebene`)."""
     ergebnis = list(polygon)
     for h in halbebenen:
         if not ergebnis:
             break
-        neu: List[Punkt] = []
-        for i, p in enumerate(ergebnis):
-            q = ergebnis[(i + 1) % len(ergebnis)]
-            fp = h.n[0] * p[0] + h.n[1] * p[1] - h.c
-            fq = h.n[0] * q[0] + h.n[1] * q[1] - h.c
-            if fp <= 0.0:
-                neu.append(p)
-            if (fp < 0.0 < fq) or (fq < 0.0 < fp):
-                t = fp / (fp - fq)
-                neu.append(_auf(p, q, t))
-        ergebnis = neu
+        ergebnis = ebene.halbebene(ergebnis, h.n, h.c)
     return ergebnis
 
 

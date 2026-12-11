@@ -9,6 +9,9 @@ Halbebene und an einem konvexen Vieleck, und die Breite eines konvexen
 Vielecks quer zu einer Richtung -- das Stück einer Last, das ein Streifen
 trägt. Das Fachwerkmodell (:mod:`opencivil.fachwerkmodell`) nimmt
 dieselben Vielecke: seine Scheiben liegen in einer Ebene wie die Decke, in m.
+Was jedes Vieleck hat, rechnet :mod:`opencivil.core.ebene` für alle Apps;
+hier steht, was die Decke daraus macht, und mit welcher :data:`TOLERANZ`
+sie fragt.
 
 PUNKTE UND VIELECKE:
 Ein Punkt ist ein Paar ``(x, y)`` in m, ``x`` nach rechts, ``y`` nach oben.
@@ -26,7 +29,9 @@ from __future__ import annotations
 import math
 from typing import List, Optional, Sequence, Tuple
 
-Punkt = Tuple[float, float]
+from opencivil.core import ebene
+from opencivil.core.ebene import Punkt, flaeche, gegen_uhrzeiger, kreuz, kreuzung
+
 Vieleck = Sequence[Punkt]
 
 #: Was in m als gleich gilt -- das Zeichenfenster rundet auf ein Millionstel.
@@ -47,31 +52,9 @@ def skalar(p: Punkt, r: Punkt) -> float:
     return p[0] * r[0] + p[1] * r[1]
 
 
-def flaeche(v: Vieleck) -> float:
-    """Die Fläche mit Vorzeichen: im Gegenuhrzeigersinn positiv."""
-    a = 0.0
-    for i, p in enumerate(v):
-        q = v[(i + 1) % len(v)]
-        a += p[0] * q[1] - q[0] * p[1]
-    return 0.5 * a
-
-
 def schwerpunkt(v: Vieleck) -> Punkt:
     """Der Flächenschwerpunkt -- bei einem entarteten Vieleck das Mittel der Ecken."""
-    a = flaeche(v)
-    if abs(a) < TOLERANZ ** 2:
-        return (sum(p[0] for p in v) / len(v), sum(p[1] for p in v) / len(v))
-    cx = cy = 0.0
-    for i, p in enumerate(v):
-        q = v[(i + 1) % len(v)]
-        k = p[0] * q[1] - q[0] * p[1]
-        cx += (p[0] + q[0]) * k
-        cy += (p[1] + q[1]) * k
-    return (cx / (6.0 * a), cy / (6.0 * a))
-
-
-def gegen_uhrzeiger(v: Vieleck) -> List[Punkt]:
-    return list(v) if flaeche(v) >= 0.0 else list(reversed(v))
+    return ebene.schwerpunkt(v, TOLERANZ)
 
 
 def bereinigt(v: Vieleck) -> List[Punkt]:
@@ -88,9 +71,8 @@ def bereinigt(v: Vieleck) -> List[Punkt]:
         geaendert = False
         for i in range(len(punkte)):
             a, b, c = punkte[i - 1], punkte[i], punkte[(i + 1) % len(punkte)]
-            kreuz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
             laenge = math.hypot(c[0] - a[0], c[1] - a[1])
-            if abs(kreuz) <= TOLERANZ * max(laenge, TOLERANZ):
+            if abs(kreuz(a, b, c)) <= TOLERANZ * max(laenge, TOLERANZ):
                 del punkte[i]
                 geaendert = True
                 break
@@ -102,10 +84,10 @@ def ist_konvex(v: Vieleck) -> bool:
     vorzeichen = 0
     for i in range(len(v)):
         a, b, c = v[i - 1], v[i], v[(i + 1) % len(v)]
-        kreuz = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
-        if abs(kreuz) <= TOLERANZ ** 2:
+        knick = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+        if abs(knick) <= TOLERANZ ** 2:
             continue
-        s = 1 if kreuz > 0 else -1
+        s = 1 if knick > 0 else -1
         if vorzeichen and s != vorzeichen:
             return False
         vorzeichen = s
@@ -114,32 +96,12 @@ def ist_konvex(v: Vieleck) -> bool:
 
 def innen(p: Punkt, v: Vieleck) -> bool:
     """Ob ``p`` im Vieleck liegt -- auf dem Rand zählt als innen."""
-    x, y = p
-    if auf_rand(p, v):
-        return True
-    drin = False
-    for i, a in enumerate(v):
-        b = v[(i + 1) % len(v)]
-        if (a[1] > y) != (b[1] > y):
-            xs = a[0] + (y - a[1]) * (b[0] - a[0]) / (b[1] - a[1])
-            if xs > x:
-                drin = not drin
-    return drin
+    return ebene.lage(p, v, TOLERANZ) >= 0
 
 
 def auf_rand(p: Punkt, v: Vieleck) -> bool:
     """Ob ``p`` auf dem Rand des Vielecks liegt."""
-    return any(_auf_strecke(p, a, v[(i + 1) % len(v)]) for i, a in enumerate(v))
-
-
-def _auf_strecke(p: Punkt, a: Punkt, b: Punkt) -> bool:
-    dx, dy = b[0] - a[0], b[1] - a[1]
-    laenge = math.hypot(dx, dy)
-    if laenge <= TOLERANZ:
-        return math.hypot(p[0] - a[0], p[1] - a[1]) <= TOLERANZ
-    abstand = abs(dx * (p[1] - a[1]) - dy * (p[0] - a[0])) / laenge
-    u = (dx * (p[0] - a[0]) + dy * (p[1] - a[1])) / (laenge * laenge)
-    return abstand <= TOLERANZ and -TOLERANZ / laenge <= u <= 1.0 + TOLERANZ / laenge
+    return ebene.abstand_zum_rand(p, v) <= TOLERANZ
 
 
 def dreiecke(v: Vieleck) -> List[List[Punkt]]:
@@ -158,8 +120,7 @@ def dreiecke(v: Vieleck) -> List[List[Punkt]]:
     while len(rest) > 3:
         for i in range(len(rest)):
             a, b, c = rest[i - 1], rest[i], rest[(i + 1) % len(rest)]
-            kreuz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
-            if kreuz <= TOLERANZ ** 2:
+            if kreuz(a, b, c) <= TOLERANZ ** 2:
                 continue
             ohr = [a, b, c]
             if any(_im_dreieck(p, ohr) for p in rest if p not in ohr):
@@ -177,44 +138,21 @@ def dreiecke(v: Vieleck) -> List[List[Punkt]]:
 def _im_dreieck(p: Punkt, d: Sequence[Punkt]) -> bool:
     for i in range(3):
         a, b = d[i], d[(i + 1) % 3]
-        if (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) < -TOLERANZ ** 2:
+        if kreuz(a, b, p) < -TOLERANZ ** 2:
             return False
     return True
 
 
-def halbebene(v: Vieleck, r: Punkt, c: float) -> List[Punkt]:
-    """Was von ``v`` in ``p·r <= c`` liegt (Sutherland-Hodgman)."""
-    heraus: List[Punkt] = []
-    n = len(v)
-    for i in range(n):
-        p, q = v[i], v[(i + 1) % n]
-        dp, dq = skalar(p, r) - c, skalar(q, r) - c
-        if dp <= 0.0:
-            heraus.append(p)
-        if (dp < 0.0 < dq) or (dq < 0.0 < dp):
-            u = dp / (dp - dq)
-            heraus.append((p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])))
-    return heraus
-
-
 def schnitt(v: Vieleck, konvex: Vieleck) -> List[Punkt]:
     """``v`` geschnitten mit dem konvexen Vieleck ``konvex`` (Gegenuhrzeigersinn) -- leer, wenn nichts bleibt."""
-    heraus = list(v)
-    for i, a in enumerate(konvex):
-        b = konvex[(i + 1) % len(konvex)]
-        # innen liegt links der Kante: (b - a) × (p - a) >= 0
-        r = (b[1] - a[1], -(b[0] - a[0]))
-        heraus = halbebene(heraus, r, skalar(a, r))
-        if len(heraus) < 3:
-            return []
-    return _flaechig(heraus)
+    return _flaechig(ebene.in_konvex(v, konvex))
 
 
 def im_band(v: Vieleck, t: Punkt, von: float, bis: float) -> List[Punkt]:
     """Was von ``v`` im Band ``von <= p·t <= bis`` liegt."""
-    heraus = halbebene(v, t, bis)
+    heraus = ebene.halbebene(v, t, bis)
     if len(heraus) >= 3:
-        heraus = halbebene(heraus, (-t[0], -t[1]), -von)
+        heraus = ebene.halbebene(heraus, (-t[0], -t[1]), -von)
     return _flaechig(heraus) if len(heraus) >= 3 else []
 
 
@@ -331,22 +269,6 @@ def schnittstellen(a: Punkt, b: Punkt, v: Vieleck) -> List[float]:
         if -1e-12 <= k <= 1.0 + 1e-12 and 0.0 < u < 1.0:
             stellen.add(u)
     return sorted(stellen)
-
-
-def kreuzung(a: Punkt, b: Punkt, p: Punkt, q: Punkt) -> Optional[Tuple[float, float]]:
-    """
-    Wo sich die Geraden durch ``a → b`` und ``p → q`` schneiden, als
-    Parameter ``(u, k)`` mit ``a + u·(b − a) = p + k·(q − p)`` -- ``None``,
-    wenn sie parallel sind. Ob der Schnitt auf den Strecken liegt, sagen
-    ``u`` und ``k`` in ``[0, 1]``.
-    """
-    d = (b[0] - a[0], b[1] - a[1])
-    e = (q[0] - p[0], q[1] - p[1])
-    nenner = d[0] * e[1] - d[1] * e[0]
-    if abs(nenner) <= 1e-12 * math.hypot(*d) * math.hypot(*e):
-        return None
-    w = (p[0] - a[0], p[1] - a[1])
-    return (w[0] * e[1] - w[1] * e[0]) / nenner, (w[0] * d[1] - w[1] * d[0]) / nenner
 
 
 def deckung(k: Tuple[Punkt, Punkt], m: Tuple[Punkt, Punkt], nah: float) -> Optional[Tuple[float, float]]:

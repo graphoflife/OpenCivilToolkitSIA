@@ -1,5 +1,5 @@
 ---
-erzeugt: 6271781dc608
+erzeugt: 51192159710a
 art: modul
 tags: [modul]
 ---
@@ -609,18 +609,19 @@ nur, wo diese eine Linie eine von ihnen kreuzt.
 def _kreuzung(a: Punkt, b: Punkt, c: Punkt, d: Punkt) -> Optional[float]
 ```
 
-x des Punktes, in dem sich die Strecken a–b und c–d kreuzen – None, wenn nicht.
+x des Punktes, in dem sich die Strecken a–b und c–d kreuzen – None,
+wenn nicht ([[opencivil.core.ebene#kreuzung|ebene.kreuzung]]).
 
 
 ## Konstanten
 
-- `Punkt = Tuple[float, float]` – Ein Punkt des Schnitts, `(x, y)` in m.
 - `TOLERANZ = 0.0001` – Wie nah zwei Lagen sein müssen, um gleich zu gelten – in m, ein Zehntel Millimeter.
 - `WERTE = {v: ('gamma', 'gamma_g', *v.festigkeiten) for v in Verhalten}` – Welche Werte eines Bodens gelten, je Verhalten – für Maske, Prüfung und Herleitung: die Raumlasten und, womit er so trägt ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|Verhalten.festigkeiten]]).
 - `WANDWERTE = {Wandwiderstand.GERECHNET: ('M_Rd', 'V_Rd'), Wandwiderstand.VON_HAND:…` – Welche Werte einer Wand gelten, je Widerstand – für Maske und Herleitung.
 
 ## Braucht
 
+- [[opencivil.core.ebene]]
 - [[opencivil.core.wahl]]
 - [[opencivil.geotechnik.verhalten]]
 

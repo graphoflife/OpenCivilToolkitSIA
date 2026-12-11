@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e80ab446af4
+erzeugt: 223966125537
 art: modul
 tags: [modul]
 ---
@@ -327,6 +327,7 @@ Schritten wie um die Stütze, ohne Leisten oder mit Leisten um ihn.
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.ebene]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
@@ -341,7 +342,6 @@ Schritten wie um die Stütze, ohne Leisten oder mit Leisten um ihn.
 - [[opencivil.durchstanzen.schnitt]]
 - [[opencivil.durchstanzen.stufen]]
 - [[opencivil.durchstanzen.systeme]]
-- [[opencivil.querschnitt.geometrie]]
 
 ## Gebraucht von
 

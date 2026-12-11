@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d3ad94aa470
+erzeugt: 822d2801958d
 art: modul
 tags: [modul]
 ---
@@ -191,7 +191,8 @@ Wo `p` auf der Strecke `a`–`b` liegt (0..1), oder nichts.
 def _kreuzung(a1: Punkt, a2: Punkt, b1: Punkt, b2: Punkt) -> Optional[Tuple[float, float]]
 ```
 
-Wo sich zwei Strecken im Innern beider kreuzen – als Anteile auf beiden.
+Wo sich zwei Strecken im Innern beider kreuzen – als Anteile auf
+beiden ([[opencivil.core.ebene#kreuzung|ebene.kreuzung]]).
 
 ### einzeln
 
@@ -391,6 +392,7 @@ die Mitten nicht im Schwerpunkt, gibt das auch Momente:
 
 ## Braucht
 
+- [[opencivil.core.ebene]]
 - [[opencivil.querschnitt.fachwerk]]
 
 ## Gebraucht von

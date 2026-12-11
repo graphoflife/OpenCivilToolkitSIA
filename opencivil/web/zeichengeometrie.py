@@ -43,7 +43,7 @@ from opencivil.querschnitt.bauweise import BEWEHRT, OHNE_MATERIAL, Mischung, bau
 from opencivil.querschnitt.profilblech import rippenskizze
 from opencivil.querschnitt.geometrie import (
     Linienart, aequivalenter_durchmesser, buegelgehalt, flaeche, linie_in_ueberdeckung,
-    linienflaeche, stab_in_ueberdeckung, ueberdeckungspolygon,
+    linienflaeche, stab_in_ueberdeckung, tiefen, ueberdeckungspolygon,
 )
 from opencivil.querschnitt.spannglieder import (
     Spannglied, Spannglieder, aus_glied, geneigt, grenzen_verletzt, lotrecht, was_fehlt,
@@ -312,13 +312,11 @@ def _tiefen(eltern: Optional[Sequence[Optional[int]]], kennungen: Sequence[str])
     zaehlt mit seinem Umriss, nicht mit seinem Loch. Ohne gueltige
     Verschachtelung alle 0.
     """
-    tiefen: Dict[str, int] = {}
-    for i, kennung in enumerate(kennungen):
-        t, j = 0, (eltern[i] if eltern is not None else None)
-        while j is not None:
-            t, j = t + 1, eltern[j]
-        tiefen[kennung] = min(t, tiefen.get(kennung, t))
-    return tiefen
+    je_polygon = tiefen(eltern) if eltern is not None else (0,) * len(kennungen)
+    heraus: Dict[str, int] = {}
+    for kennung, t in zip(kennungen, je_polygon):
+        heraus[kennung] = min(t, heraus.get(kennung, t))
+    return heraus
 
 
 def _profil(p: Mapping, tiefe: int) -> dict:

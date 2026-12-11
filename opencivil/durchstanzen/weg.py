@@ -55,6 +55,9 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.berechnung import Eingaben
+from opencivil.core.ebene import (
+    abstand_zum_rand, abstand_zur_strecke, flaeche, naechster_auf_strecke,
+)
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import herleitung
@@ -67,10 +70,7 @@ from opencivil.durchstanzen.schnitt import (
     ECKENBEREICH, Halbebene, Nachweisschnitt, Punkt, Schatten, Strecke, Stuetzenflaeche,
     auswerten, kandidat_ring,
 )
-from opencivil.querschnitt.geometrie import (
-    TOLERANZ, Grenzen, abstand_zum_rand, abstand_zur_strecke, flaeche, grenzen, in_grenzen, lage,
-    naechster_auf_strecke,
-)
+from opencivil.querschnitt.geometrie import TOLERANZ, Grenzen, grenzen, in_grenzen, lage
 
 #: In wie viele Richtungen die Strahlen von der Stützenachse gehen -- je 5°.
 RICHTUNGEN = 72

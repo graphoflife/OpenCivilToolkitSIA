@@ -1,5 +1,5 @@
 ---
-erzeugt: eb7dd10dd45e
+erzeugt: f3ded2396f43
 art: modul
 tags: [modul]
 ---
@@ -237,14 +237,6 @@ Einachsig gibt es nur die Linie um y: die Nulllinie bleibt waagrecht,
 und das M_z, das ein unsymmetrischer Querschnitt dabei weckt, zaehlt
 nicht – dieselben Faecher wie im Nachweis.
 
-### _tiefe
-
-```python
-def _tiefe(eltern: Sequence[Optional[int]], i: int) -> int
-```
-
-Wie oft ein Polygon in einem anderen liegt – Eltern werden zuerst gezeichnet.
-
 ### zeichnung
 
 ```python
@@ -258,35 +250,16 @@ das Bild «Querschnitt» seine Farben und seine Legende. Auch die Kerne
 eines Gebäudes im Erdbeben zeichnen sich daraus, im Grundriss
 ([[opencivil.web.erdbebendaten]]).
 
-### _halbebene
-
-```python
-def _halbebene(punkte: Sequence[Punkt], innen: Callable[[Punkt], float]) -> List[List[float]]
-```
-
-Das Stueck eines Polygons, auf dem `innen(p) <= 0` gilt – nach
-Sutherland und Hodgman, gegen eine einzige Gerade.
-
-### _gerade_im_rahmen
-
-```python
-def _gerade_im_rahmen(stuetz: Punkt, richtung: Punkt, rahmen: Tuple[float, float, float, float]) -> Optional[List[List[float]]]
-```
-
-Das Stueck der Geraden `stuetz + s·richtung`, das im Rahmen liegt (Liang-Barsky).
-
 ### _bruch
 
 ```python
 def _bruch(q, bauteil, punkt) -> dict
 ```
 
-Der Bruchzustand im Schnitt: die Nulllinie, die gedrueckte Flaeche je
-Polygon und die Dehnung jedes Stabs und Spannglieds – in mm und ‰, beim
-Glied die des Betons an seiner Stelle.
-
-Gedrueckt ist die Seite kleiner v: die Kruemmung zeigt nie gegen die
-Zugrichtung. Ohne Kruemmung ist alles gedrueckt oder nichts.
+Der Bruchzustand im Schnitt, in mm und ‰: die Nulllinie und je Polygon
+seine gedrückte Fläche, wie sie der Kern sieht (`q.bruchbild`), dazu
+die Dehnung jedes Stabs und Spannglieds – beim Glied die des Betons an
+seiner Stelle.
 
 ### _ohne_schub
 
@@ -334,6 +307,7 @@ von `V_z` tragen, in kN – ohne sie `None`.
 - [[opencivil.nachweis.schubwandnachweis]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau.querschnittsanalyse]]
+- [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.widerstandsflaeche]]
 - [[opencivil.spannungsanalyse]]

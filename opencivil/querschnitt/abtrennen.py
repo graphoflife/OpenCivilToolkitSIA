@@ -45,7 +45,7 @@ import math
 from dataclasses import dataclass
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple, Union
 
-from opencivil.querschnitt.geometrie import TOLERANZ, Punkt, flaeche
+from opencivil.querschnitt.geometrie import TOLERANZ, Punkt, flaeche, tiefen
 
 #: Warum ein Schnitt nichts abtrennt -- Satzteile ohne Punkt, fuer die
 #: Zeichnung und die Herleitung.
@@ -251,12 +251,7 @@ def abtrennen(polygone: Sequence[Sequence[Punkt]], traegt: Sequence[bool],
         return (d[0] * t[0] + d[1] * t[1], 0.0 if abs(w) <= TOLERANZ else w)
 
     uw = [[nach_uw(p) for p in ecken] for ecken in polygone]
-    tiefe = []
-    for i in range(len(polygone)):
-        j, d = i, 0
-        while eltern[j] is not None:
-            j, d = eltern[j], d + 1
-        tiefe.append(d)
+    tiefe = tiefen(eltern)
     ebenen = _ebenen([w for ecken in uw for _, w in ecken])
 
     # -- Je Streifen die Trapeze; nebeneinander haengen sie zusammen ---------

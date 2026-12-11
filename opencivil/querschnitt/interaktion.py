@@ -70,6 +70,8 @@ import math
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core import ebene
+from opencivil.core.ebene import Punkt
 from opencivil.core.suche import illinois, winkel_suchen
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.fasern import (
@@ -77,8 +79,6 @@ from opencivil.querschnitt.fasern import (
     Stab,
 )
 from opencivil.querschnitt.werkstoffgesetz import anteil_punkt_c
-
-Punkt = Tuple[float, float]
 
 #: Streifen ueber die Tiefe des Querschnitts in Zugrichtung, mindestens. Die
 #: Grenzen fallen zusaetzlich auf jede Ecke. Mit 200 rechnet auch die genaue
@@ -249,6 +249,26 @@ class Bruchpunkt:
     def moment(self) -> float:
         """Betrag des Moments."""
         return math.hypot(self.M_y, self.M_z)
+
+
+def _nulllinie(punkt: Bruchpunkt) -> Optional[float]:
+    """
+    Wo die Ebene null ist, als ``v`` -- ohne Krümmung nirgends: dann ist
+    alles gedrückt oder nichts. Gedrückt ist die Seite kleiner ``v``, denn
+    die Krümmung zeigt nie gegen die Zugrichtung.
+    """
+    return -punkt.eps_m / punkt.chi if punkt.chi > 0.0 else None
+
+
+@dataclass(frozen=True)
+class Bruchbild:
+    """Was das Bild des Bruchzustands zeigt (:meth:`Querschnitt.bruchbild`), in m."""
+
+    nulllinie: Optional[Tuple[Punkt, Punkt]]
+    """Die Nulllinie im Rechteck um den Querschnitt -- ohne Krümmung keine."""
+
+    druckzonen: Tuple[Tuple[Punkt, ...], ...]
+    """Je Teil (:attr:`Querschnitt.teile`), was von ihm gedrückt ist -- leer, wo nichts."""
 
 
 @dataclass(frozen=True)
@@ -834,9 +854,9 @@ class Querschnitt:
         r = self.richtung(punkt.psi)
         if r.beton is None:
             return 0.0, 0.0
-        rand = r.beton[0]  # chi >= 0: gedrueckt ist die Seite kleiner v
-        if punkt.chi > 0.0:
-            nulllinie = -punkt.eps_m / punkt.chi
+        rand = r.beton[0]  # gedrueckt ist die Seite kleiner v (_nulllinie)
+        nulllinie = _nulllinie(punkt)
+        if nulllinie is not None:
             x = min(max(nulllinie - rand, 0.0), r.beton[1] - rand)
         else:
             x = (r.beton[1] - rand) if punkt.eps_m < 0.0 else 0.0
@@ -844,3 +864,25 @@ class Querschnitt:
         flaeche = sum(s.flaeche for _, s in zug)
         d = sum(v * s.flaeche for v, s in zug) / flaeche - rand if flaeche > 0.0 else 0.0
         return x, d
+
+    def bruchbild(self, punkt: Bruchpunkt) -> Bruchbild:
+        """
+        Die Nulllinie dieser Ebene, so weit sie im Rechteck um den
+        Querschnitt liegt, und je Teil, was von ihm gedrückt ist -- nach
+        derselben Regel wie :meth:`druckzone`. Bis 2026-12-11 leitete das das
+        Bild neben dem Kern ein zweites Mal her.
+        """
+        n = punkt.zugrichtung
+        v0 = _nulllinie(punkt)
+        if v0 is None:
+            gedrueckt = punkt.eps_m < 0.0
+            return Bruchbild(None, tuple(t.punkte if gedrueckt else () for t in self.teile))
+        sy, sz = self.bezug
+        c = v0 + n[0] * sy + n[1] * sz   # v = n·(p − S) ≤ v0 heisst n·p ≤ v0 + n·S
+        zonen = [ebene.halbebene(t.punkte, n, c) for t in self.teile]
+        ecken = [p for t in self.teile for p in t.punkte]
+        rechteck = (min(p[0] for p in ecken), min(p[1] for p in ecken),
+                    max(p[0] for p in ecken), max(p[1] for p in ecken))
+        return Bruchbild(
+            ebene.gerade_im_rechteck((sy + v0 * n[0], sz + v0 * n[1]), (-n[1], n[0]), rechteck),
+            tuple(tuple(z) if len(z) >= 3 else () for z in zonen))

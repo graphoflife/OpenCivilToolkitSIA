@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b159ef853e1
+erzeugt: e36119455c7b
 art: modul
 tags: [modul]
 ---
@@ -18,6 +18,7 @@ Berechnung ihre Herleitung schreibt ([[opencivil.core.protokoll]],
 
 - [[opencivil.core.berechnung]] – Berechnungen als Objekte.
 - [[opencivil.core.bereich]] – wo eine Zahl liegen muss.
+- [[opencivil.core.ebene]] – Punkte und Vielecke in der Ebene, ohne Einheit.
 - [[opencivil.core.einheiten]] – Dimensionen, Einheiten und Groessen.
 - [[opencivil.core.formelbaum]] – die Vorlage einer Formel als Rechenbaum.
 - [[opencivil.core.kurzform]] – ein Nachweis in zwei, drei Formeln.

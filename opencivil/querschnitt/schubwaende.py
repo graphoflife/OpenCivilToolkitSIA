@@ -85,9 +85,9 @@ import math
 from dataclasses import dataclass, replace
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core import ebene
+from opencivil.core.ebene import Punkt
 from opencivil.querschnitt.fachwerk import Buegelpunkt, fachwerk, guenstigste
-
-Punkt = Tuple[float, float]
 
 #: Wo der Widerstand einer Wand steht: Buegel und Druckdiagonale.
 REFERENZ_WAND = "SIA 262:2025, 4.3.3.4.3, (45); 4.3.3.4.6, (47)"
@@ -195,17 +195,13 @@ def _auf_strecke(p: Punkt, a: Punkt, b: Punkt) -> Optional[float]:
 
 
 def _kreuzung(a1: Punkt, a2: Punkt, b1: Punkt, b2: Punkt) -> Optional[Tuple[float, float]]:
-    """Wo sich zwei Strecken im Innern beider kreuzen -- als Anteile auf beiden."""
-    r = (a2[0] - a1[0], a2[1] - a1[1])
-    s = (b2[0] - b1[0], b2[1] - b1[1])
-    nenner = r[0] * s[1] - r[1] * s[0]
-    if abs(nenner) < 1e-18:
-        return None
-    q = (b1[0] - a1[0], b1[1] - a1[1])
-    t = (q[0] * s[1] - q[1] * s[0]) / nenner
-    u = (q[0] * r[1] - q[1] * r[0]) / nenner
-    if 1e-9 < t < 1 - 1e-9 and 1e-9 < u < 1 - 1e-9:
-        return t, u
+    """
+    Wo sich zwei Strecken im Innern beider kreuzen -- als Anteile auf
+    beiden (:func:`ebene.kreuzung`).
+    """
+    anteile = ebene.kreuzung(a1, a2, b1, b2)
+    if anteile is not None and all(1e-9 < t < 1 - 1e-9 for t in anteile):
+        return anteile
     return None
 
 
@@ -341,12 +337,7 @@ def zellen(gezeichnet: Sequence[Wand]) -> Zellenmodell:
                                if ee == e and z == von)
                 _, weiter, e, r = liste[zurueck - 1]
                 von, nach = nach, weiter
-            flaeche = 0.0
-            for i in range(len(punkte)):
-                y1, z1 = punkte[i]
-                y2, z2 = punkte[(i + 1) % len(punkte)]
-                flaeche += y1 * z2 - y2 * z1
-            flaeche /= 2.0
+            flaeche = ebene.flaeche(punkte)
             if flaeche > KNOTEN_TOLERANZ ** 2:
                 gefunden.append(Zelle(flaeche=flaeche, rand=tuple(rand)))
     return Zellenmodell(waende=tuple(waende), zellen=tuple(gefunden))
