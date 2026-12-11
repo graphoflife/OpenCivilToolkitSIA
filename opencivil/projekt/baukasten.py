@@ -39,9 +39,10 @@ from opencivil.projekt.eintraege import MaterialEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
-from opencivil.projekt.lesen import ProjektFehler, lesen, ort
+from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import erstes_material, ersten_setzen
 from opencivil.projekt.mauerwerk import MauerwerkEintrag
+from opencivil.projekt.meldung import ProjektFehler, ort
 from opencivil.projekt.pfahl import PfahlEintrag
 from opencivil.projekt.platte import PostenEintrag, QuerschnittEintrag
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag

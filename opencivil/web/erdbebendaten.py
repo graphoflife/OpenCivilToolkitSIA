@@ -44,7 +44,7 @@ from opencivil.material.basis import ERDBESCHLEUNIGUNG
 from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.erdbeben import Kernbefund, kerne
 from opencivil.projekt.aufbau.kern import Grund
-from opencivil.projekt.lesen import als_groesse
+from opencivil.projekt.felder import als_groesse
 from opencivil.web.anzeige import masszahl, urteil, zahl, zahlformel, zeile
 from opencivil.web.diagrammdaten import zeichnung
 

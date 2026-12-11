@@ -1,5 +1,5 @@
 ---
-erzeugt: d4cd12dd740a
+erzeugt: 61591e7f3aa6
 art: modul
 tags: [modul]
 ---
@@ -262,7 +262,7 @@ def suchen(self) -> GefundenesFachwerk
 ```
 
 Sucht das Fachwerk bis zum Ende, wie «Fachwerk suchen» auf der Seite,
-und legt es ab. Fehlt dem Modell etwas, sagt ein [[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]],
+und legt es ab. Fehlt dem Modell etwas, sagt ein [[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]],
 was; ein zu feines Raster meldet
 [[opencivil.fachwerkmodell.grundstruktur#ZuVieleKnoten|ZuVieleKnoten]], ein zu
 feines Netz [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]].
@@ -282,7 +282,8 @@ feines Netz [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]].
 - [[opencivil.fachwerkmodell.verfahren]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.netz]]
 
 ## Gebraucht von

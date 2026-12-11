@@ -1,5 +1,5 @@
 ---
-erzeugt: 2eec0784e0e7
+erzeugt: 1a7649a3511c
 art: modul
 tags: [modul]
 ---
@@ -130,7 +130,8 @@ Eine Einwirkung – welche Massstaebe es gibt, prueft ihr Feld.
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.querschnitt.platte]]
 

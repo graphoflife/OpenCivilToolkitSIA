@@ -675,6 +675,23 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     `projekt/beispiele_analysen.py`, wie die im Verbund in
     `beispiele_verbund.py`. `beispiele.py` hat statt 941 noch 783 Zeilen.
   - Der Bericht bleibt Zeichen für Zeichen gleich.
+- **3.16 Der Leser in vier Teilen** (2026-12-11).
+  - `projekt/lesen.py` hielt vier Dinge in 877 Zeilen. Jetzt je eines in
+    einer Datei:
+    - `meldung.py`: der Fehler eines Projekts und wie ein Ort heisst,
+      «Platte 'Decke', Lage 2» (193 Zeilen);
+    - `felder.py`: was an einem Feld steht – Typ, Wahl, Bereich, Vorgabe
+      (247 Zeilen);
+    - `feldkatalog.py`: was Masken, der Zugang für Claude und die
+      Datenfassung über die Felder erfahren (230 Zeilen);
+    - `lesen.py`: Lesen und Prüfen (291 Zeilen).
+  - Von 78 Dateien, die etwas aus dem Leser holten, brauchten die meisten
+    nur den Fehler, ein Feld mit Bereich oder einen Ort. Sie holen es
+    jetzt dort, wo es steht.
+  - Ein Feld sucht `felder.feld_von`, je Klasse einmal. Bis dahin suchten
+    fünf Stellen der Reihe nach unter allen Feldern; eine davon stand in
+    `materialfelder.py`, eine in `stabilitaet.py`.
+  - Der Bericht bleibt Zeichen für Zeichen gleich.
 
 ---
 

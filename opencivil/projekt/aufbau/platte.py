@@ -35,7 +35,8 @@ from opencivil.querschnitt.platte import (
     Bewehrungslage, Plattenquerschnitt, Richtung, stapelhoehe,
 )
 from opencivil.projekt.eintraege import KombinationEintrag, VerformungsfallEintrag
-from opencivil.projekt.lesen import ProjektFehler, als_groesse, ort_von
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.projekt.platte import QuerschnittEintrag
 
 from opencivil.projekt.aufbau.kern import (

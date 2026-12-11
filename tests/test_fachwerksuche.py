@@ -16,7 +16,7 @@ from opencivil.fachwerkmodell.werk import UNLESBAR, VERALTET
 from opencivil.projekt import Projekt, beispiele
 from opencivil.projekt.aufbau.fachwerkmodell import einstellung_von, modell_von
 from opencivil.projekt.fachwerkmodell import FachwerkstabEintrag, GefundenesFachwerk
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst
 
 from tests.test_fachwerkmodell import wandscheibe

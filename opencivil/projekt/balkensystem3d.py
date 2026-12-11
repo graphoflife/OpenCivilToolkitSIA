@@ -50,7 +50,7 @@ from opencivil.projekt.balkensystem import (
 )
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
-from opencivil.projekt.lesen import bereich, einer_von
+from opencivil.projekt.felder import bereich, einer_von
 from opencivil.projekt.staebe import MitStaeben, StabquerschnittBasis
 from opencivil.stabwerk.stabquerschnitt import RAEUMLICH
 from opencivil.stabwerk.modell import Richtung

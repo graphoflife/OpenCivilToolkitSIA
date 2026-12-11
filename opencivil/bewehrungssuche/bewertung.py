@@ -111,7 +111,7 @@ def bewerte(projekt) -> Bewertung:
     Platte.
     """
     # Erst hier: das Paket projekt laedt beim Import die Suche.
-    from opencivil.projekt.lesen import ProjektFehler
+    from opencivil.projekt.meldung import ProjektFehler
     try:
         aufbau = projekt.aufbauen(schnell=True)
     except ProjektFehler as fehler:

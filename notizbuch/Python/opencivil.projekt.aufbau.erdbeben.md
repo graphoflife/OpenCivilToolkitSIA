@@ -1,5 +1,5 @@
 ---
-erzeugt: 00469eb996db
+erzeugt: 107707f7fa47
 art: modul
 tags: [modul]
 ---
@@ -72,7 +72,8 @@ fehlte es nur).
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.erdbeben]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.querschnitt.bauweise]]
 
 ## Gebraucht von

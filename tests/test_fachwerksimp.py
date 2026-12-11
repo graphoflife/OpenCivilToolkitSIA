@@ -15,7 +15,7 @@ from opencivil.fachwerkmodell.werk import ANGEHALTEN, VERALTET
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.projekt import beispiele
 from opencivil.projekt.aufbau.fachwerkmodell import einstellung_von, modell_von
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst
 
 from tests.test_fachwerkmodell import wandscheibe

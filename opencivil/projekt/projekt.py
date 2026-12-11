@@ -33,7 +33,8 @@ from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.pfahl import PfahlEintrag
-from opencivil.projekt.lesen import ProjektFehler, felder_pruefen, inhalt_pruefen, ort, ort_von
+from opencivil.projekt.lesen import felder_pruefen, inhalt_pruefen
+from opencivil.projekt.meldung import ProjektFehler, ort, ort_von
 from opencivil.projekt.netz import neue_kennung
 from opencivil.projekt.platte import QuerschnittEintrag
 from opencivil.projekt.skript import SkriptEintrag

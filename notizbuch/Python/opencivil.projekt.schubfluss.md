@@ -1,5 +1,5 @@
 ---
-erzeugt: 707206429686
+erzeugt: f9f06fa91cc2
 art: modul
 tags: [modul]
 ---
@@ -88,7 +88,7 @@ rechnet ([[opencivil.projekt.eintraege#JeMaterial|JeMaterial]]).
 - [[opencivil.core.wahl]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.querschnitt.gesetzwahl]]
 
 ## Gebraucht von

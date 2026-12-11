@@ -13,7 +13,7 @@ from opencivil.boeschung.pruefen import KEINE_SCHICHT, boden_pruefen, zeichnung_
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Projekt
 from opencivil.projekt.beispiele_boeschung import boeschungen
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst
 
 SAND = Boden(19.0, 20.0, phi_k=32.0, c_k=5.0)

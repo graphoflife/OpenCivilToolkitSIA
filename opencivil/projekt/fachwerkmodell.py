@@ -49,7 +49,8 @@ from opencivil.fachwerkmodell.modell import Halt
 from opencivil.fachwerkmodell.suche import Fachwerk, Suchergebnis
 from opencivil.fachwerkmodell.verfahren import Verfahren
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.lesen import ProjektFehler, bereich, teil
+from opencivil.projekt.felder import bereich, teil
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 
 #: Womit die Kennungen der Teile eines Fachwerkmodells beginnen -- «A» wie Auflager.

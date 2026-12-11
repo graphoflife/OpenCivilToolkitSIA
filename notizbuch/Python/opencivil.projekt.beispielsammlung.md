@@ -1,5 +1,5 @@
 ---
-erzeugt: 986e8d0a3b25
+erzeugt: ed19ea966871
 art: modul
 tags: [modul]
 ---
@@ -142,7 +142,7 @@ def _umschreiben(wert: Any, karte: Dict[str, str]) -> Any
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.beispiele_einfach]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.projekt]]
 
 ## Gebraucht von

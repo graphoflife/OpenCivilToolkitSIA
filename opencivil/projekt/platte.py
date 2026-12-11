@@ -35,7 +35,8 @@ from opencivil.projekt.eintraege import (
     spannungsfallnamen,
 )
 from opencivil.projekt.fallnamen import Fallnamen
-from opencivil.projekt.lesen import ProjektFehler, als_groesse, bereich, einer_von, teil
+from opencivil.projekt.felder import als_groesse, bereich, einer_von, teil
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.materialfelder import materialfeld
 
 
@@ -382,7 +383,7 @@ class QuerschnittEintrag(Querschnittsangaben):
         """
         Haelt unmoegliche Abmessungen und Namen auf, bevor daraus ein
         Widerstand wird -- was mehrere Felder zusammen betrifft; wo jede Zahl
-        fuer sich liegt, steht an ihrem Feld (:func:`~opencivil.projekt.lesen.bereich`).
+        fuer sich liegt, steht an ihrem Feld (:func:`~opencivil.projekt.felder.bereich`).
 
         Bis hierher lief jede Geometrie durch: eine Platte mit ``h = -300`` wurde
         gerechnet, eine mit beidseitiger Ueberdeckung groesser als die Dicke auch.

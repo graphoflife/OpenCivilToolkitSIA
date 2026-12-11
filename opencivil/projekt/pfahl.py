@@ -50,8 +50,10 @@ from opencivil.pfahl.pfahl import (
 from opencivil.projekt.boden import Festigkeitswerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.fallnamen import Fallnamen
-from opencivil.projekt.lesen import ProjektFehler, bereich, lesen
+from opencivil.projekt.felder import bereich
+from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import materialfeld, wenn
+from opencivil.projekt.meldung import ProjektFehler
 
 
 @dataclass

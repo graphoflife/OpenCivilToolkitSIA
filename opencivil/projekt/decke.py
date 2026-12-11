@@ -53,7 +53,9 @@ from opencivil.decke.schnitt import BALKENGROESSEN
 from opencivil.decke.modell import BANDBREITE, NETZWEITE, VERTEILBREITE, Aufteilung, Verfahren
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von
-from opencivil.projekt.lesen import ProjektFehler, bereich, einer_von, lesen
+from opencivil.projekt.felder import bereich, einer_von
+from opencivil.projekt.lesen import lesen
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.materialfelder import materialfeld
 from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 

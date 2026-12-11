@@ -23,7 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.lesen import einer_von
+from opencivil.projekt.felder import einer_von
 from opencivil.projekt.materialfelder import materialfeld
 from opencivil.stahlprofile.lage import DREHUNGEN
 

@@ -28,7 +28,7 @@ from typing import Any, Mapping, Optional
 from opencivil.projekt.datenfassung import (
     DATENFASSUNG, angegebene_datenfassung, datenfassung_von,
 )
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 
 
 class DateiFehler(Exception):

@@ -1,5 +1,5 @@
 ---
-erzeugt: d2716681be57
+erzeugt: 552d1bfac476
 art: modul
 tags: [modul]
 ---
@@ -44,7 +44,7 @@ Namen anzugeben: sonst kaemen sie den Feldern der Erben in die Quere.
 - [[opencivil.core.einheiten]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 
 ## Gebraucht von
 

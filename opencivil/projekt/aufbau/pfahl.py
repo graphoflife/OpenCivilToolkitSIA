@@ -19,7 +19,8 @@ from opencivil.pfahl.innen_quer import InnererQuerwiderstand
 from opencivil.pfahl.pfahl import Kombination, Pfahl
 from opencivil.pfahl.quer import AeussererQuerwiderstand
 from opencivil.pfahl.steifigkeit import Pfahlsteifigkeit
-from opencivil.projekt.lesen import als_groesse, ort_von
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ort_von
 from opencivil.projekt.pfahl import PfahlEintrag
 
 from opencivil.projekt.aufbau.kern import (
@@ -44,7 +45,7 @@ def bauen(art: "Bauteilart", eintrag: PfahlEintrag, aufbau: Aufbau) -> Bauteil:
     aus einem Versuch kommt. Mit ihr der äussere und der innere Widerstand
     quer, sobald eine Kombination quer belastet: beide lesen ihre Verläufe
     und den Querschnitt des inneren Widerstands. Jede Zahl in der Einheit ihres Feldes
-    (:func:`~opencivil.projekt.lesen.als_groesse`).
+    (:func:`~opencivil.projekt.felder.als_groesse`).
     """
     g = partial(als_groesse, eintrag)
     wo = ort_von(eintrag)

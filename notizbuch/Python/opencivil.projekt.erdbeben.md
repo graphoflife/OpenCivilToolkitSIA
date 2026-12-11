@@ -1,5 +1,5 @@
 ---
-erzeugt: 7d8bd4902314
+erzeugt: 1bf9cc448669
 art: modul
 tags: [modul]
 ---
@@ -130,7 +130,7 @@ Kennung einer Querschnittsanalyse.
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.standort]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 
 ## Gebraucht von
 

@@ -52,7 +52,8 @@ from opencivil.projekt.decke import DIAGRAMMGROESSEN as DECKENGROESSEN
 from opencivil.projekt.decke import VORSILBEN as DECKENVORSILBEN
 from opencivil.projekt.aufbau.kern import kennwertbereich
 from opencivil.projekt.aus_system import Stabwahl
-from opencivil.projekt.lesen import eintragsklassen, feldangaben, katalogname, wahl_von
+from opencivil.projekt.felder import wahl_von
+from opencivil.projekt.feldkatalog import eintragsklassen, feldangaben, katalogname
 from opencivil.projekt.materialfelder import erste_materialien
 from opencivil.projekt.projekt import APPLISTEN, Projekt
 from opencivil.projekt.qa_lastfaelle import (

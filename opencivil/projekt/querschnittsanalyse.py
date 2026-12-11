@@ -56,7 +56,8 @@ from opencivil.projekt.eintraege import (
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.core.einheiten import MM, N_PRO_MM2, M
 from opencivil.material.holz import Feuchteklasse
-from opencivil.projekt.lesen import ProjektFehler, bereich, je_material, ort_von, teil
+from opencivil.projekt.felder import bereich, je_material, teil
+from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.projekt.aus_system import AusSystemEintrag
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.netz import Netz, Ort, neue_kennung

@@ -21,7 +21,8 @@ from opencivil.durchstanzen.kennzahl import Durchstanzkennzahl
 from opencivil.durchstanzen.nachweis import Durchstanzen
 from opencivil.durchstanzen.stelle import Durchstanzstelle
 from opencivil.projekt.durchstanzen import DurchstanzEintrag
-from opencivil.projekt.lesen import ProjektFehler, als_groesse, ort_von
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.querschnitt.geometrie import (
     Beziehung, GeometrieFehler, beziehung, polygon_pruefen, verschachteln,
 )
@@ -85,7 +86,7 @@ def bereiche(eintrag: DurchstanzEintrag, flaeche: GestuetzteFlaeche,
 def bauen(art: "Bauteilart", eintrag: DurchstanzEintrag, aufbau: Aufbau) -> Bauteil:
     """
     Eine Durchstanzstelle und ihr Nachweis. Jede Zahl in der Einheit ihres
-    Feldes (:func:`~opencivil.projekt.lesen.als_groesse`).
+    Feldes (:func:`~opencivil.projekt.felder.als_groesse`).
     """
     g = partial(als_groesse, eintrag)
     wo = ort_von(eintrag)

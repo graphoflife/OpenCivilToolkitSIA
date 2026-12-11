@@ -1,5 +1,5 @@
 ---
-erzeugt: 5f4a57cd3381
+erzeugt: 2566c0eef16f
 art: modul
 tags: [modul]
 ---
@@ -91,7 +91,7 @@ def aufbauen(projekt: 'Projekt', *, schnell: bool=False, vorrat: Optional[Befund
 
 Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
 
-Wirft [[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]], wenn die Form
+Wirft [[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]], wenn die Form
 der Beschreibung nicht stimmt oder was alle teilen – zwei Materialien
 mit demselben Namen. Was nur ein Material oder ein Bauteil betrifft,
 haelt nur dieses an ([[opencivil.projekt.aufbau.kern#Aufbau.unfertig|Aufbau.unfertig]]): ein Wert, den der Kern
@@ -155,8 +155,8 @@ Oberflaeche, siehe Dateikopf.
 - `vorsilbe: str` – Womit ihre Kennungen beginnen: `q` fuer q1, q2 ...
 - `raum: str` – Womit ihre Namensraeume beginnen: `querschnitt` fuer querschnitt.q1.
 - `bereich: str` – Wie ihr Abschnitt in der Formelsammlung heisst.
-- `bauen: Callable[['Bauteilart', Any, Aufbau], Bauteil]` – Aus dem Eintrag das Bauteil – Objekt und Nachweise, angemeldet im Werk. Wo es nichts zu rechnen gibt, wirft sie einen [[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]] mit dem Grund: eine Querschnittsanalyse, in der noch nichts gezeichnet ist. Bis 2026-11-20 gaben drei Baufunktionen dafuer `None` zurueck.
-- `danach: Optional[Callable[['Bauteilart', Any, Bauteil, Aufbau], None]] = None` – Was sie baut, wenn alle Bauteile gebaut sind – oder nichts. Die Querschnittsanalyse baut hier ihre Nachweise: ein Balkensystem liest ihre Werte, und ihre Lastfaelle koennen aus ihm kommen ([[opencivil.projekt.aufbau.querschnittsanalyse#danach|danach]]). Wirft sie einen [[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]], rechnet das Bauteil nicht, wie beim Bauen.
+- `bauen: Callable[['Bauteilart', Any, Aufbau], Bauteil]` – Aus dem Eintrag das Bauteil – Objekt und Nachweise, angemeldet im Werk. Wo es nichts zu rechnen gibt, wirft sie einen [[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]] mit dem Grund: eine Querschnittsanalyse, in der noch nichts gezeichnet ist. Bis 2026-11-20 gaben drei Baufunktionen dafuer `None` zurueck.
+- `danach: Optional[Callable[['Bauteilart', Any, Bauteil, Aufbau], None]] = None` – Was sie baut, wenn alle Bauteile gebaut sind – oder nichts. Die Querschnittsanalyse baut hier ihre Nachweise: ein Balkensystem liest ihre Werte, und ihre Lastfaelle koennen aus ihm kommen ([[opencivil.projekt.aufbau.querschnittsanalyse#danach|danach]]). Wirft sie einen [[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]], rechnet das Bauteil nicht, wie beim Bauen.
 - `felder: Tuple[str, ...] = ()` – Die Felder des [[opencivil.projekt.aufbau.kern#Aufbau|Aufbau]], in denen ihre Nachweise stehen, in der Folge ihrer Herleitung: so rechnet ein Bauteil seine Nachweise ([[opencivil.projekt.aufbau.kern#Bauteil|Bauteil.nachweise]]), so stehen sie in Herleitung und Bericht. Jedes Feld gehoert einer Art, und jeder Nachweis darin traegt `d_ausnutzung`. Wer keine eigenen Nachweise fuehrt – Balkensystem, Decke, Fachwerkmodell –, hat keine. Bis 2026-12-10 standen alle Felder in einer Liste im Aufbau, die Felder jeder neuen App hinten angehaengt; der Bericht folgte dieser Liste statt dem Baum.
 
 
@@ -204,6 +204,7 @@ Oberflaeche, siehe Dateikopf.
 - [[opencivil.projekt.grundbruch]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.mauerwerk]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.projekt]]

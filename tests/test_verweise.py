@@ -10,7 +10,7 @@ scheiterte am Verweis ins Leere.
 import unittest
 
 from opencivil.projekt import Projekt
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst
 
 

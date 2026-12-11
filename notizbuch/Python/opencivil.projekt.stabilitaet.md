@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ced2272850c
+erzeugt: 18e5efda7aa1
 art: modul
 tags: [modul]
 ---
@@ -127,7 +127,7 @@ heisst dort etwas: gehalten, nichts ständig, ein dreieckiges Moment.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.querschnitt.bauweise]]
 - [[opencivil.stahlbau.stabilitaet]]
 

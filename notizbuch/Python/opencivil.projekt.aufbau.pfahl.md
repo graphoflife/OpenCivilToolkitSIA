@@ -1,5 +1,5 @@
 ---
-erzeugt: d7fdc0f8300f
+erzeugt: 7dc6b590b8f5
 art: modul
 tags: [modul]
 ---
@@ -28,7 +28,7 @@ unter dem Fuss Boden ist; sie liest nur die Schichten, auch wenn R_a,k
 aus einem Versuch kommt. Mit ihr der äussere und der innere Widerstand
 quer, sobald eine Kombination quer belastet: beide lesen ihre Verläufe
 und den Querschnitt des inneren Widerstands. Jede Zahl in der Einheit ihres Feldes
-([[opencivil.projekt.lesen#als_groesse|als_groesse]]).
+([[opencivil.projekt.felder#als_groesse|als_groesse]]).
 
 
 ## Konstanten
@@ -46,7 +46,8 @@ und den Querschnitt des inneren Widerstands. Jede Zahl in der Einheit ihres Feld
 - [[opencivil.pfahl.steifigkeit]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.pfahl]]
 
 ## Gebraucht von

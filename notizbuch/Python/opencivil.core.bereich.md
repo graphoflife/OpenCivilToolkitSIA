@@ -1,5 +1,5 @@
 ---
-erzeugt: 67fc9ab2c0bf
+erzeugt: 7a33b399601e
 art: modul
 tags: [modul]
 ---
@@ -12,7 +12,7 @@ tags: [modul]
 Ein [[opencivil.core.bereich#Bereich|Bereich]] sagt von einer Zahl, die jemand eingibt, wie sie heisst,
 in welcher Einheit sie gemeint ist und wo sie liegen muss – und mit welchem
 Satz er sie abweist ([[opencivil.core.bereich#Bereich.grund|Bereich.grund]]). Derselbe Bereich beschreibt das
-Feld eines Eintrags ([[opencivil.projekt.lesen#bereich|opencivil.projekt.lesen.bereich]]), den Kennwert
+Feld eines Eintrags ([[opencivil.projekt.felder#bereich|opencivil.projekt.felder.bereich]]), den Kennwert
 eines Baustoffs, das Mass einer Vorlage
 ([[opencivil.querschnitt.vorlagen#Mass|opencivil.querschnitt.vorlagen.Mass]]) und den Kennwert eines
 Stabquerschnitts von Hand ([[opencivil.stabwerk.stabquerschnitt#Kennwert|opencivil.stabwerk.stabquerschnitt.Kennwert]]).
@@ -42,9 +42,9 @@ Wo eine Zahl liegen muss – jede Grenze darf fehlen, `ueber` und
 - `ab: Optional[float] = None`
 - `bis: Optional[float] = None`
 - `unter: Optional[float] = None`
-- `bis_feld: Optional[str] = None` – Ein Feld desselben Eintrags, dessen Zahl diese nicht uebersteigen darf: α_min nicht ueber α_max. Die Regel steht so einmal, beim kleineren Feld. Die Maske weist sie an beiden Feldern ab ([[opencivil.projekt.lesen#feldangaben|feldangaben]]), die Pruefung vor dem Rechnen haelt eine Datei damit auf – mit denselben Worten ([[opencivil.core.bereich#Bereich.gegen|gegen]]).
+- `bis_feld: Optional[str] = None` – Ein Feld desselben Eintrags, dessen Zahl diese nicht uebersteigen darf: α_min nicht ueber α_max. Die Regel steht so einmal, beim kleineren Feld. Die Maske weist sie an beiden Feldern ab ([[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]), die Pruefung vor dem Rechnen haelt eine Datei damit auf – mit denselben Worten ([[opencivil.core.bereich#Bereich.gegen|gegen]]).
 - `bis_faktor: float = 1.0` – Das Wievielfache der Zahl von [[opencivil.core.bereich#Bereich|bis_feld]] diese hoechstens ist: der Durchmesser eines Kopfbolzenduebels ein Viertel seiner Laenge. Sonst eins.
-- `bis_offen: bool = False` – Ob die Grenze von [[opencivil.core.bereich#Bereich|bis_feld]] ausgeschlossen ist: die Breite einer Rippe unten muss kleiner sein als ihr Abstand, gleich stiessen die Rippen aneinander ([[opencivil.projekt.lesen#bereich|bereich]], `unter_feld`).
+- `bis_offen: bool = False` – Ob die Grenze von [[opencivil.core.bereich#Bereich|bis_feld]] ausgeschlossen ist: die Breite einer Rippe unten muss kleiner sein als ihr Abstand, gleich stiessen die Rippen aneinander ([[opencivil.projekt.felder#bereich|bereich]], `unter_feld`).
 - `quer_zu: Optional[Tuple[str, float]] = None` – Ein Feld desselben Eintrags mit einem Winkel in Grad, und um wie viel Grad dieser hier mindestens von ihm abweicht – als Linie: 180° weiter ist dieselbe. Die zwei Richtungen einer Deckenplatte etwa liegen mindestens 5° auseinander, sonst trügen sie kaum anders als eine. Wie bei [[opencivil.core.bereich#Bereich|bis_feld]] steht die Regel einmal, an einem der beiden Felder, und die Maske weist sie an beiden ab ([[opencivil.core.bereich#Bereich.quer|quer]]).
 
 #### Bereich.grund
@@ -130,6 +130,6 @@ eine verletzte sagt.
 ## Gebraucht von
 
 - [[opencivil.projekt.aufbau.kern]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.stabwerk.stabquerschnitt]]

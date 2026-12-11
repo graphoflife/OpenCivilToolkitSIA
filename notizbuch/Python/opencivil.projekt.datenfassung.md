@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d12abbe3eb5
+erzeugt: 4dd7365623af
 art: modul
 tags: [modul]
 ---
@@ -27,7 +27,7 @@ Datenfassung 0.
 ## EINE NEUE FORM, SCHRITT FUER SCHRITT
 
 1. `tests/test_datenfassungen.py` vergleicht die Form von heute
-   ([[opencivil.projekt.lesen#dateiform|dateiform]]) mit der eingefrorenen
+   ([[opencivil.projekt.feldkatalog#dateiform|dateiform]]) mit der eingefrorenen
    ihrer Datenfassung und haelt an, wo sie abweicht.
 2. Noch mit dem Code von vorher: `werkzeug/werteabdruck.py --schreiben`.
 3. Ein Uebergang kommt ans Ende von [[opencivil.projekt.datenfassung#Konstanten|UEBERGAENGE]]; ihre Zahl ist die
@@ -85,7 +85,7 @@ def angegebene_datenfassung(roh: Any) -> int
 
 Die Datenfassung, die eine Datei angibt, 0, wo keine dasteht – auch eine
 neuere, als diese Fassung liest. Eine, die es nicht gibt, sagt ein
-[[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]].
+[[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]].
 
 ### datenfassung_von
 
@@ -106,7 +106,7 @@ def hochbringen(roh: Any) -> Tuple[Any, List[str]]
 brauchte – keine, wo die Datei schon so dasteht. Was keine Mappe ist,
 kommt, wie es ist: das sagt dann das Lesen. Scheitert ein Uebergang an
 einer Datei, die so nie geschrieben wurde, sagt es ein
-[[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]] statt einer Ausnahme von Python.
+[[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]] statt einer Ausnahme von Python.
 
 
 ## Konstanten
@@ -119,7 +119,7 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 ## Braucht
 
 - [[opencivil.projekt.frueher]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
 
 ## Gebraucht von
 

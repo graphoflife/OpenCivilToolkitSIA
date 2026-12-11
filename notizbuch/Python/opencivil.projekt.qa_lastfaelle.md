@@ -1,5 +1,5 @@
 ---
-erzeugt: cbdb4ba3adeb
+erzeugt: f97990042ba0
 art: modul
 tags: [modul]
 ---
@@ -108,7 +108,7 @@ Die Spalten als Gruppe – nach Wahlen der Analyse, nicht des Falls: die Maske g
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 
 ## Gebraucht von
 

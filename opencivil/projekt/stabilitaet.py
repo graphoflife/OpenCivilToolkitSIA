@@ -34,14 +34,13 @@ Welche Zahlen ein Fall zeigt, mit Zeichen, Schritt und Titel, sagt
 
 from __future__ import annotations
 
-import dataclasses
 from dataclasses import dataclass
 from typing import Any, List, Optional, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, M, PROZENT
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.lesen import als_groesse, bereich
+from opencivil.projekt.felder import als_groesse, bereich, feld_von
 from opencivil.querschnitt.bauweise import Bauweise
 from opencivil.stahlbau.stabilitaet import Stabfall
 
@@ -132,8 +131,7 @@ PSI_HINWEIS = ("konstantes Moment, Querlast oder verschieblich: 1. Die Vorgabe 1
 def _spalte(kurz: str, zeichen: str, beschreibung: str, schritt: float, hinweis: str = "", *,
             referenz: str = "", leer: Optional[float] = None) -> Feld:
     """Eine Spalte, in der Einheit ihres Feldes -- der, in der die Maske die Zahl zeigt."""
-    einheit = next(f for f in dataclasses.fields(QAStabilitaetEintrag)
-                   if f.name == kurz).metadata["bereich"].einheit
+    einheit = feld_von(QAStabilitaetEintrag, kurz).metadata["bereich"].einheit
     return Feld(kurz, zeichen, einheit or EINHEITSLOS, beschreibung, referenz=referenz,
                 schritt=schritt, hinweis=hinweis, leer=leer)
 

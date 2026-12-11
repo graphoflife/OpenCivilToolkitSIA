@@ -17,7 +17,8 @@ from opencivil.material.arten import MATERIALARTEN
 from opencivil.mcp.sitzung import LISTEN, Sitzung, kennung_im_raum, name_von
 from opencivil.projekt import Projekt
 from opencivil.projekt.eintraege import MaterialEintrag
-from opencivil.projekt.lesen import katalogname, ort_von
+from opencivil.projekt.feldkatalog import katalogname
+from opencivil.projekt.meldung import ort_von
 
 
 def arten() -> str:

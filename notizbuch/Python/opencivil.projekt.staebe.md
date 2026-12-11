@@ -1,5 +1,5 @@
 ---
-erzeugt: 147a99762306
+erzeugt: 367fcf382172
 art: modul
 tags: [modul]
 ---
@@ -323,7 +323,7 @@ def _gelesen(self, cls: type, roh: Dict[str, Any], liste: str, neben: Sequence[A
 
 Ein neues Element der Liste `liste` aus `roh`, gelesen wie aus der
 Datei – und gemeldet, wie die Datei es nennte: «L3», «Material
-'Beton'» ([[opencivil.projekt.lesen#element_ort|element_ort]]). `neben` sind
+'Beton'» ([[opencivil.projekt.meldung#element_ort|element_ort]]). `neben` sind
 die Elemente, zu denen es kommt.
 
 #### MitStaeben.linie
@@ -494,7 +494,8 @@ Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird.
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.stabwerk.modell]]

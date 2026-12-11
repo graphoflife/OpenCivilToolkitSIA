@@ -44,7 +44,7 @@ from opencivil.projekt.erdbeben import Standortwerte
 from opencivil.projekt.faelle import (
     LastfallEintrag, LastkombinationEintrag, MitFaellen, kennung_von,
 )
-from opencivil.projekt.lesen import bereich
+from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld
 from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 

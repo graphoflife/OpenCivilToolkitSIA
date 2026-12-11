@@ -1,5 +1,5 @@
 ---
-erzeugt: c760259ead86
+erzeugt: 70080a91de27
 art: modul
 tags: [modul]
 ---
@@ -197,8 +197,9 @@ Eine Länge in mm auf eine Stelle, negativ mit «−».
 - [[opencivil.durchstanzen.stelle]]
 - [[opencivil.durchstanzen.systeme]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.querschnitt.platte]]
 

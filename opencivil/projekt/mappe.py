@@ -25,7 +25,8 @@ from typing import Any, Dict, List, Mapping, Tuple
 
 from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.datenfassung import DATENFASSUNG, datenfassung_von, hochbringen
-from opencivil.projekt.lesen import ProjektFehler, dateiform, im_projekt, projekt_ort
+from opencivil.projekt.feldkatalog import dateiform
+from opencivil.projekt.meldung import ProjektFehler, im_projekt, projekt_ort
 from opencivil.projekt.projekt import Projekt
 
 #: Woran ein Projekt in einer Datei zu erkennen ist -- mindestens eines davon
@@ -95,7 +96,7 @@ class Mappe:
     def form() -> Dict[str, Dict[str, Any]]:
         """
         Die Form einer gespeicherten Mappe von heute, Pfad fuer Pfad
-        (:func:`~opencivil.projekt.lesen.dateiform`) -- je Datenfassung
+        (:func:`~opencivil.projekt.feldkatalog.dateiform`) -- je Datenfassung
         eingefroren (:mod:`~opencivil.projekt.datenfassung`).
         """
         return {"datenfassung": {"art": "ganz"},

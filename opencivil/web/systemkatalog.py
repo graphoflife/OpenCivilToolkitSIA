@@ -19,7 +19,8 @@ import dataclasses
 from typing import Any, Dict
 
 from opencivil.projekt.balkensystem import EINHEIT_DER_LAST, HALT
-from opencivil.projekt.lesen import katalogname, wahl_von
+from opencivil.projekt.felder import wahl_von
+from opencivil.projekt.feldkatalog import katalogname
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS
 from opencivil.stabwerk.modell import Lastart
 from opencivil.stabwerk import querschnitte as stabquerschnitte

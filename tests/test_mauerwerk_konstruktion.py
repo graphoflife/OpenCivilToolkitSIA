@@ -12,7 +12,7 @@ from opencivil.core.protokoll import StillesProtokoll, Zwischenwerte
 from opencivil.mauerwerk import brand
 from opencivil.mauerwerk.modell import Kombinationsart
 from opencivil.projekt import Projekt
-from opencivil.projekt.lesen import feldangaben
+from opencivil.projekt.feldkatalog import feldangaben
 from opencivil.projekt.mauerwerk import MauerwerkEintrag, rechteck
 from opencivil.web.mauerwerkdaten import katalog
 from tests.test_mauerwerk import befund, zeichnung

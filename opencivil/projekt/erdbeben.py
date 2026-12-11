@@ -31,7 +31,7 @@ from opencivil.core.einheiten import KN, M, S
 from opencivil.erdbeben.ersatzkraft import Schwingzeit
 from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Standort
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.lesen import bereich
+from opencivil.projekt.felder import bereich
 
 
 @dataclass(kw_only=True)

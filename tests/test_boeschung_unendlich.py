@@ -17,8 +17,8 @@ from opencivil.boeschung.verfahren import Teilfaktoren
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Projekt
 from opencivil.projekt.beispiele_boeschung import boeschungen
-from opencivil.projekt.lesen import ProjektFehler
 from opencivil.projekt.materialfelder import wirkt
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst
 from opencivil.web.boeschungsdaten import LEER, katalog
 

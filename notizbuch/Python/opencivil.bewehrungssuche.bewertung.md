@@ -1,5 +1,5 @@
 ---
-erzeugt: c8a4917b4ee6
+erzeugt: f99007619e39
 art: modul
 tags: [modul]
 ---
@@ -190,7 +190,7 @@ Ob in einer x-Lage zwei Staebe naeher liegen als der kleinste lichte Abstand.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.nachweis.konstruktive_regeln]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.querschnitt.platte]]
 
 ## Gebraucht von

@@ -32,7 +32,7 @@ from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Projekt
 from opencivil.projekt.aufbau.boeschung import boeschung_von
 from opencivil.projekt.beispiele_boeschung import boeschungen
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.core.einheiten import knapp
 from opencivil.web import dienst
 

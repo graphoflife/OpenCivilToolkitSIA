@@ -31,7 +31,7 @@ from opencivil.core.sprache import aufgezaehlt
 from opencivil.material.basis import Baustoffart
 from opencivil.nachweis.qa_blechverbund import EINE_RICHTUNG, NICHT_GERECHNET, OHNE_BLECH, OHNE_ZUG
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
-from opencivil.projekt.lesen import feldangaben
+from opencivil.projekt.feldkatalog import feldangaben
 from opencivil.projekt.projekt import Projekt
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.querschnitt.bauweise import Bauweise, Mischung, bauweise

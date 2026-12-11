@@ -9,7 +9,7 @@ import unittest
 from opencivil.core.einheiten import CM, CM2, CM4, MM2
 from opencivil.projekt import Projekt
 from opencivil.projekt.balkensystem3d import RaumquerschnittEintrag
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.stahlbau import schub
 from opencivil.stahlprofile import bleche
 from opencivil.stahlprofile.formen import PROFILFORMEN, Bauart, Profilform, Steg

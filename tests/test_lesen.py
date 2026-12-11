@@ -21,7 +21,8 @@ from opencivil.projekt import (
 )
 from opencivil.projekt.qa_elemente import SchubwandEintrag
 from opencivil.nachweis.rissanforderung import Rissanforderung
-from opencivil.projekt.lesen import eintragsklassen, felder_pruefen, feldtypen
+from opencivil.projekt.feldkatalog import eintragsklassen, feldtypen
+from opencivil.projekt.lesen import felder_pruefen
 from opencivil.projekt.mappe import projekt_aus_datei
 from opencivil.web import dienst
 from opencivil.projekt.aufbau.balkensystem import modell_von

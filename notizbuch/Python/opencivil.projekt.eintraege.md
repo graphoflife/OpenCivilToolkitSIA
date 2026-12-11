@@ -1,5 +1,5 @@
 ---
-erzeugt: 9184fd5e2f60
+erzeugt: 1670274ee002
 art: modul
 tags: [modul]
 ---
@@ -66,7 +66,7 @@ Nummer, «Lage 2».
 
 Ein Wahlfeld haelt das Mitglied seiner Wahl; wer Text zuweist – die
 Datei, der Konstruktor, die Fassade –, bekommt hier das Mitglied
-([[opencivil.projekt.lesen#wahl_aus_text|wahl_aus_text]]).
+([[opencivil.projekt.felder#wahl_aus_text|wahl_aus_text]]).
 
 Was ueber mehrere Felder gilt, steht in [[opencivil.projekt.eintraege#Beschreibung.regeln|regeln]] – geprueft vor
 dem Rechnen, nach den Bereichen der Felder
@@ -100,7 +100,7 @@ def si(self, feld: str) -> float
 ```
 
 Die Zahl eines Feldes in SI, mit der Einheit seines Bereichs
-([[opencivil.projekt.lesen#als_groesse|als_groesse]]) – der, in der die
+([[opencivil.projekt.felder#als_groesse|als_groesse]]) – der, in der die
 Maske sie zeigt. Wer rechnet, nimmt sie so, statt die Einheit noch
 einmal anzuschreiben.
 
@@ -216,7 +216,7 @@ def wortschatz() -> Dict[str, Dict[str, Any]]
 Was die Felder eines Materials in einer Datei nennen, je Materialart:
 die Namen der Sorten und je Kennwert, den eine Abweichung oder
 Ueberschreibung nennt, seine Einheit – fuer die Form der Datei
-([[opencivil.projekt.lesen#dateiform|dateiform]]). Hiesse ein Kennwert
+([[opencivil.projekt.feldkatalog#dateiform|dateiform]]). Hiesse ein Kennwert
 anders, ginge eine alte Abweichung nicht mehr auf.
 
 #### MaterialEintrag.sorte_pruefen
@@ -379,7 +379,7 @@ eigenen Fall zu erkennen. `70.0` wird zu «70 %», `62.5` zu «62.5 %».
 class JeMaterial
 ```
 
-Was je Material waehlt ([[opencivil.projekt.lesen#je_material|je_material]]):
+Was je Material waehlt ([[opencivil.projekt.felder#je_material|je_material]]):
 im Feld `werkstoffsaetze` je Kennung eines Materials sein Wertesatz
 (Benutzer, 2026-11-20), im Feld `rechenarten` je Beton seine
 Rechenart (Benutzer, 2026-11-25), und wo es das Feld `holzrechnungen`
@@ -665,8 +665,10 @@ Eine zu pruefende Schnittgroessenkombination.
 - [[opencivil.nachweis.rissanforderung]]
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.projekt.fallnamen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.querschnitt.fachwerk]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.platte]]

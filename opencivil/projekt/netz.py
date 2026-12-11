@@ -37,7 +37,8 @@ import re
 from typing import (Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence,
                     Tuple, Union)
 
-from opencivil.projekt.lesen import ProjektFehler, lesen, ort_von
+from opencivil.projekt.lesen import lesen
+from opencivil.projekt.meldung import ProjektFehler, ort_von
 
 #: Ein Ort beim Zeichnen ohne Oberflaeche: die Kennung eines Knotens oder
 #: seine Koordinaten, in den Achsen und der Einheit des Bauteils -- ``(x, y)``

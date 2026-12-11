@@ -34,7 +34,7 @@ from opencivil.projekt import Mappe, Projekt, ProjektFehler
 from opencivil.projekt import datei
 from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.eintraege import BauteilEintrag, MaterialEintrag
-from opencivil.projekt.lesen import ort_von
+from opencivil.projekt.meldung import ort_von
 from opencivil.projekt.netz import von_hand
 from opencivil.projekt.projekt import APPLISTEN, naechster_name
 from opencivil.web.dienst import bearbeite

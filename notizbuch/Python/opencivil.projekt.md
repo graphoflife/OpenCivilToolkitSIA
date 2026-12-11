@@ -1,5 +1,5 @@
 ---
-erzeugt: a7c2ab4407f5
+erzeugt: cdadcd52bd19
 art: modul
 tags: [modul]
 ---
@@ -21,8 +21,11 @@ Frueher eine Datei mit knapp zweitausend Zeilen und drei Aufgaben. Jetzt je
 Aufgabe ein Modul:
 
 ```
-lesen.py       was in einer Datei stehen darf, wie es gelesen und wie
-               jedes Feld geprueft wird -- ein Leser fuer alle Eintraege
+meldung.py     was nicht stimmt, und wo: der Fehler und wie ein Ort heisst
+felder.py      was an einem Feld steht: Typ, Wahl, Bereich, Vorgabe
+feldkatalog.py die Felder fuer Masken, Zugang und Datenfassung
+lesen.py       wie eine Datei gelesen und jedes Feld geprueft wird --
+               ein Leser fuer alle Eintraege
 eintraege.py   die Teile: Material, Lagen, Buegel, Lastfaelle
 platte.py      eine Platte mit ihren vier Lagen und allen Schaltern
 querschnittsanalyse.py
@@ -60,9 +63,10 @@ aufbau/        aus der Beschreibung ein Rechenwerk: der Kern und je
                Bauteilart ein Modul
 ```
 
-Die Abhaengigkeit laeuft in eine Richtung: lesen \<- eintraege \<- platte \<-
-aufbau \<- projekt \<- mappe. Wer von aussen kommt, importiert aus dem Paket, nicht aus den
-Modulen: `from opencivil.projekt import Projekt`.
+Die Abhaengigkeit laeuft in eine Richtung: meldung, felder \<- lesen \<-
+eintraege \<- platte \<- aufbau \<- projekt \<- mappe. Wer von aussen kommt,
+importiert aus dem Paket, nicht aus den Modulen: ``from opencivil.projekt
+import Projekt``.
 
 
 ## NORMSORTE ODER EIGENES MATERIAL
@@ -108,12 +112,15 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.fachwerkmodell]] – ein Fachwerkmodell, wie die Oberfläche es beschreibt.
 - [[opencivil.projekt.faelle]] – Lastfaelle und Kombinationen eines Bauteils.
 - [[opencivil.projekt.fallnamen]] – Die Namen der Faelle eines Bauteils – je Liste verschieden, auch als Kennung.
+- [[opencivil.projekt.felder]] – was an einem Feld einer Beschreibung steht.
+- [[opencivil.projekt.feldkatalog]] – die Felder, wie Masken, Zugang und Datenfassung sie sehen.
 - [[opencivil.projekt.frueher]] – der Uebergang 0 → 1: Dateien von vor dem 2026-12-04.
 - [[opencivil.projekt.grundbruch]] – ein Grundbruchnachweis, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.lesen]] – was in einer Projektdatei stehen darf, und wie es gelesen wird.
 - [[opencivil.projekt.mappe]] – mehrere Projekte in einer Datei.
 - [[opencivil.projekt.materialfelder]] – die Felder, die auf ein Material des Projekts zeigen.
 - [[opencivil.projekt.mauerwerk]] – eine Mauerwerkswand, wie die Oberfläche sie beschreibt.
+- [[opencivil.projekt.meldung]] – was an einer Beschreibung nicht stimmt, und wo.
 - [[opencivil.projekt.netz]] – Knoten mit Kennungen, und wie neue dazukommen.
 - [[opencivil.projekt.pfahl]] – ein Einzelpfahl, wie die Oberflaeche ihn beschreibt.
 - [[opencivil.projekt.platte]] – eine Platte, wie die Oberflaeche sie beschreibt.
@@ -142,9 +149,9 @@ geschieht erst beim Aufbau, ueber die [[opencivil.core.einheiten#Groesse|Groesse
 - [[opencivil.projekt.fachwerkmodell]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.projekt.grundbruch]]
-- [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.mappe]]
 - [[opencivil.projekt.mauerwerk]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.projekt]]

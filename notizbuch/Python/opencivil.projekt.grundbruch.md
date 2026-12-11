@@ -1,5 +1,5 @@
 ---
-erzeugt: e4576c1a9750
+erzeugt: fb9b468f493c
 art: modul
 tags: [modul]
 ---
@@ -134,8 +134,9 @@ Kombinationen soll sich oeffnen und korrigieren lassen.
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.meldung]]
 
 ## Gebraucht von
 

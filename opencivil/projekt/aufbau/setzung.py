@@ -12,7 +12,7 @@ from functools import partial
 from typing import TYPE_CHECKING
 
 from opencivil.geotechnik.setzung import Schicht, Setzung, Setzungsfundament
-from opencivil.projekt.lesen import als_groesse
+from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.setzung import SetzungEintrag
 
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil
@@ -29,7 +29,7 @@ def bauen(art: "Bauteilart", eintrag: SetzungEintrag, aufbau: Aufbau) -> Bauteil
     Ein Fundament und seine Setzung, sobald es eine Schicht gibt. Ohne sie
     steht das Fundament allein da, wie ein Grundbruch ohne Kombination.
     Jede Zahl in der Einheit ihres Feldes
-    (:func:`~opencivil.projekt.lesen.als_groesse`).
+    (:func:`~opencivil.projekt.felder.als_groesse`).
     """
     g = partial(als_groesse, eintrag)
     fundament = Setzungsfundament(

@@ -1,5 +1,5 @@
 ---
-erzeugt: a317f9e61de1
+erzeugt: 210bee5d55f5
 art: modul
 tags: [modul]
 ---
@@ -101,7 +101,7 @@ kein anderer.
 ## Braucht
 
 - [[opencivil.projekt.datenfassung]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
 
 ## Gebraucht von
 

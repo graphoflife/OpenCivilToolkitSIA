@@ -30,7 +30,7 @@ from typing import List
 from opencivil.core.einheiten import KN_PRO_M2, M, MM, MN_PRO_M2
 from opencivil.geotechnik.setzung import Steifigkeit
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.lesen import bereich
+from opencivil.projekt.felder import bereich
 
 
 @dataclass

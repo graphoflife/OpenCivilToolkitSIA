@@ -28,7 +28,8 @@ from opencivil.mcp.sitzung import (
 )
 from opencivil.projekt import ProjektFehler
 from opencivil.projekt.datei import DateiFehler
-from opencivil.projekt.lesen import feldangaben, feldtypen, katalogname, ort_von
+from opencivil.projekt.feldkatalog import feldangaben, feldtypen, katalogname
+from opencivil.projekt.meldung import ort_von
 from opencivil.projekt.projekt import APPLISTEN
 from opencivil.web.api import klassen
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 25bd4d8027ae
+erzeugt: 2479fe75471d
 art: modul
 tags: [modul]
 ---
@@ -429,6 +429,7 @@ passende – bei Platte, Durchstanzen und Pfahl gleich.
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.mauerwerk]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.pfahl]]
 - [[opencivil.projekt.platte]]
 - [[opencivil.projekt.querschnittsanalyse]]

@@ -79,7 +79,8 @@ from opencivil.projekt.aufbau import (
 from opencivil.projekt.aufbau.kern import (
     Aufbau, Bauteil, Befundquelle, baustoff_bauen, ueberschreibungen_setzen,
 )
-from opencivil.projekt.lesen import ProjektFehler, inhalt_pruefen, ort_von
+from opencivil.projekt.lesen import inhalt_pruefen
+from opencivil.projekt.meldung import ProjektFehler, ort_von
 
 if TYPE_CHECKING:
     from opencivil.projekt.projekt import Projekt
@@ -96,7 +97,7 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
     """
     Baut aus der Beschreibung ein vollstaendiges Rechenwerk.
 
-    Wirft :class:`~opencivil.projekt.lesen.ProjektFehler`, wenn die Form
+    Wirft :class:`~opencivil.projekt.meldung.ProjektFehler`, wenn die Form
     der Beschreibung nicht stimmt oder was alle teilen -- zwei Materialien
     mit demselben Namen. Was nur ein Material oder ein Bauteil betrifft,
     haelt nur dieses an (:meth:`Aufbau.unfertig`): ein Wert, den der Kern

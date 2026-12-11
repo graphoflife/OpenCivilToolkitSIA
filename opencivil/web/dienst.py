@@ -39,7 +39,8 @@ from opencivil.core.sprache import satzanfang
 from opencivil.projekt import Aufbau, FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
 from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
-from opencivil.projekt.lesen import inhalt_pruefen, ort_von
+from opencivil.projekt.lesen import inhalt_pruefen
+from opencivil.projekt.meldung import ort_von
 from opencivil.projekt.staebe import MitStaeben
 from opencivil.querschnitt import profilblech, vorlagen
 from opencivil.querschnitt.widerstandsflaeche import GROESSEN
@@ -459,7 +460,7 @@ def eintrag_pruefen(projekt: Projekt, eintrag: dict) -> Dict[str, Any]:
     Neues. Was nur fehlt, zählt nicht, nur ein Widerspruch (``falsch``), und
     nur einer, den die Änderung bringt: stand derselbe schon vorher da, sagt
     ihn die Meldung am Ort. Ein Feld, das fragt (``fragt`` in
-    :func:`~opencivil.projekt.lesen.feldangaben`), nimmt seine Zahl erst
+    :func:`~opencivil.projekt.feldkatalog.feldangaben`), nimmt seine Zahl erst
     danach; die Regel ist dieselbe wie vor dem Rechnen
     (:func:`~opencivil.projekt.lesen.inhalt_pruefen`), wie beim Namen eines
     Falls (:func:`fallname`).

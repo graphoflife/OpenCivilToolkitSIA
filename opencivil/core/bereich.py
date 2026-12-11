@@ -5,7 +5,7 @@ VERANTWORTUNG:
 Ein :class:`Bereich` sagt von einer Zahl, die jemand eingibt, wie sie heisst,
 in welcher Einheit sie gemeint ist und wo sie liegen muss -- und mit welchem
 Satz er sie abweist (:meth:`Bereich.grund`). Derselbe Bereich beschreibt das
-Feld eines Eintrags (:func:`opencivil.projekt.lesen.bereich`), den Kennwert
+Feld eines Eintrags (:func:`opencivil.projekt.felder.bereich`), den Kennwert
 eines Baustoffs, das Mass einer Vorlage
 (:class:`opencivil.querschnitt.vorlagen.Mass`) und den Kennwert eines
 Stabquerschnitts von Hand (:class:`opencivil.stabwerk.stabquerschnitt.Kennwert`).
@@ -48,7 +48,7 @@ class Bereich:
     Ein Feld desselben Eintrags, dessen Zahl diese nicht uebersteigen darf:
     α_min nicht ueber α_max. Die Regel steht so einmal, beim kleineren Feld.
     Die Maske weist sie an beiden Feldern ab
-    (:func:`~opencivil.projekt.lesen.feldangaben`), die Pruefung vor dem
+    (:func:`~opencivil.projekt.feldkatalog.feldangaben`), die Pruefung vor dem
     Rechnen haelt eine Datei damit auf -- mit denselben Worten (:meth:`gegen`).
     """
 
@@ -62,7 +62,7 @@ class Bereich:
     """
     Ob die Grenze von :attr:`bis_feld` ausgeschlossen ist: die Breite einer
     Rippe unten muss kleiner sein als ihr Abstand, gleich stiessen die
-    Rippen aneinander (:func:`~opencivil.projekt.lesen.bereich`, ``unter_feld``).
+    Rippen aneinander (:func:`~opencivil.projekt.felder.bereich`, ``unter_feld``).
     """
 
     quer_zu: Optional[Tuple[str, float]] = None

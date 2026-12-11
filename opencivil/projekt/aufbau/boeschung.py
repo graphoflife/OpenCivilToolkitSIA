@@ -28,7 +28,8 @@ from opencivil.boeschung.nachweis import Gelaendebruch
 from opencivil.boeschung.unendlich import Hang, Hangwasser
 from opencivil.boeschung.werk import VORGABEN, Boeschungsobjekt
 from opencivil.projekt.boeschung import BoeschungEintrag, Bodenwerte, HangEintrag
-from opencivil.projekt.lesen import als_groesse, ort_von
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ort_von
 from opencivil.stabwerk.system import Meldung
 
 from opencivil.projekt.aufbau.faelle import doppelte_kennungen

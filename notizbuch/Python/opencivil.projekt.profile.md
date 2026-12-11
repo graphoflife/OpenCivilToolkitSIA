@@ -1,5 +1,5 @@
 ---
-erzeugt: c0eb8a68c139
+erzeugt: f80a9743af5c
 art: modul
 tags: [modul]
 ---
@@ -53,7 +53,7 @@ Ein Stahlprofil an einem Knoten – siehe Dateikopf.
 ## Braucht
 
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.stahlprofile.lage]]
 

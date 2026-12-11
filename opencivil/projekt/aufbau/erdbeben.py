@@ -18,7 +18,8 @@ from opencivil.erdbeben.ersatzkraft import Ersatzkraft, Gebaeude, Geschoss, Schw
 from opencivil.erdbeben.kern import Kerndaten, teile
 from opencivil.material.basis import Baustoffart
 from opencivil.projekt.erdbeben import ErdbebenEintrag
-from opencivil.projekt.lesen import als_groesse, ort_von
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ort_von
 from opencivil.querschnitt.bauweise import Bauweise
 
 from opencivil.projekt.aufbau.kern import Aufbau, Bauteil, Grund

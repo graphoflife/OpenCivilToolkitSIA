@@ -1,5 +1,5 @@
 ---
-erzeugt: 443d7286f713
+erzeugt: b734295f007c
 art: modul
 tags: [modul]
 ---
@@ -105,7 +105,7 @@ dahin hielten eine Platte ohne Bewehrung, ein Pfahl ohne Schicht und
 eine halbfertige Zeichnung alles auf. `liste` ist seine Liste im
 Projekt; `fehler`, was die Baufunktion geworfen hat
 ([[opencivil.projekt.aufbau#aufbauen|aufbauen]]): sein Grund an der Stelle
-`wo` ([[opencivil.projekt.lesen#ProjektFehler.grund_bei|grund_bei]]) und
+`wo` ([[opencivil.projekt.meldung#ProjektFehler.grund_bei|grund_bei]]) und
 ob er falsch ist; `raum` sein Namensraum, «beton.b1».
 
 #### Aufbau.ohne_nachweis
@@ -410,7 +410,7 @@ class Unfertiges
 Ein Bauteil oder Material, dem noch etwas fehlt – seine Liste im
 Projekt, sein Name, wie es in Meldungen heisst, und was
 ([[opencivil.projekt.aufbau.kern#Aufbau.unfertig|Aufbau.unfertig]]). `falsch`: es fehlt nicht nur etwas, es
-widerspricht sich ([[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]]).
+widerspricht sich ([[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]]).
 
 - `liste: str`
 - `name: str`
@@ -739,8 +739,9 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.projekt]]
 - [[opencivil.querschnitt.gesetzwahl]]
 - [[opencivil.querschnitt.platte]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1fb67550f0dc
+erzeugt: a04d0b6907e1
 art: modul
 tags: [modul]
 ---
@@ -24,7 +24,7 @@ Ein Fundament und seine beiden Nachweise – Grundbruch und Gleiten –,
 sobald eine Kombination eingeschaltet ist. Ohne sie steht das Fundament
 allein da, wie eine Platte ohne Einwirkung.
 
-Jede Zahl in der Einheit ihres Feldes ([[opencivil.projekt.lesen#als_groesse|als_groesse]])
+Jede Zahl in der Einheit ihres Feldes ([[opencivil.projekt.felder#als_groesse|als_groesse]])
 – bis 2026-10-18 stand sie hier ein zweites Mal. Das Wasser nur, wo es
 wirkt: drainiert, nicht undrainiert (am Feld `wasser`).
 
@@ -40,8 +40,9 @@ wirkt: drainiert, nicht undrainiert (am Feld `wasser`).
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.grundbruch]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
 
 ## Gebraucht von
 

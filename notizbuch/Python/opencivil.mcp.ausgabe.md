@@ -1,5 +1,5 @@
 ---
-erzeugt: 7174ae4299fd
+erzeugt: 4d0789f13aec
 art: modul
 tags: [modul]
 ---
@@ -87,7 +87,8 @@ Urteile oder Hinweise nach dem Eintrag, dem ihr Namensraum gehoert (`raum`).
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.feldkatalog]]
+- [[opencivil.projekt.meldung]]
 
 ## Gebraucht von
 

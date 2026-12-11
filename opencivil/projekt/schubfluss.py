@@ -30,7 +30,7 @@ from opencivil.core.einheiten import KN, KNM
 from opencivil.core.wahl import Wahl
 from opencivil.nachweis.rechenwahl import FASERARTEN
 from opencivil.projekt.eintraege import Beschreibung, JeMaterial
-from opencivil.projekt.lesen import bereich, je_material
+from opencivil.projekt.felder import bereich, je_material
 from opencivil.querschnitt.gesetzwahl import Holzrechnung, Rechenart, Werkstoffsatz
 
 

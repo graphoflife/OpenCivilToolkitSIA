@@ -1,5 +1,5 @@
 ---
-erzeugt: 98128b60a98e
+erzeugt: 73106039e60b
 art: modul
 tags: [modul]
 ---
@@ -83,7 +83,7 @@ Ein Spannglied an einem Knoten – siehe Dateikopf.
 - [[opencivil.core.einheiten]]
 - [[opencivil.material.spannstahl]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.querschnitt.spannglieder]]
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: f6c9fcb64139
+erzeugt: 6c5576160fac
 art: modul
 tags: [modul]
 ---
@@ -94,7 +94,7 @@ def _grund(self, name: str, andere: Iterable[Benannt]) -> str
 ## Braucht
 
 - [[opencivil.core.wert]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
 
 ## Gebraucht von
 

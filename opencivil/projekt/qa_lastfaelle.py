@@ -32,7 +32,7 @@ from typing import Callable, List, Optional, Tuple
 from opencivil.core.einheiten import KN, KNM, M
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.lesen import bereich
+from opencivil.projekt.felder import bereich
 
 
 @dataclass

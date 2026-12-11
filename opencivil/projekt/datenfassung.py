@@ -18,7 +18,7 @@ Datenfassung 0.
 
 EINE NEUE FORM, SCHRITT FUER SCHRITT:
 1. ``tests/test_datenfassungen.py`` vergleicht die Form von heute
-   (:func:`~opencivil.projekt.lesen.dateiform`) mit der eingefrorenen
+   (:func:`~opencivil.projekt.feldkatalog.dateiform`) mit der eingefrorenen
    ihrer Datenfassung und haelt an, wo sie abweicht.
 2. Noch mit dem Code von vorher: ``werkzeug/werteabdruck.py --schreiben``.
 3. Ein Uebergang kommt ans Ende von :data:`UEBERGAENGE`; ihre Zahl ist die
@@ -52,7 +52,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, List, Mapping, Optional, Tuple
 
 from opencivil.projekt import frueher
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 
 #: Wohin ein Wert geht: je ein Muster fuer seinen Pfad und was an dessen
 #: Stelle tritt, ``None``, wo er nicht bleibt (:attr:`Uebergang.verbleib`).

@@ -1,5 +1,5 @@
 ---
-erzeugt: 53110389cfe1
+erzeugt: 1c269d5b71f9
 art: modul
 tags: [modul]
 ---
@@ -166,6 +166,7 @@ nennt das Bauteil und `wo`: «Decke 'EG': Platte».
 ## Braucht
 
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
 
 ## Gebraucht von
 

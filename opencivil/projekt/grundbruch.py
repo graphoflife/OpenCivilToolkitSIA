@@ -37,8 +37,9 @@ from opencivil.geotechnik.verhalten import Verhalten, fehlende_festigkeit
 from opencivil.projekt.boden import Festigkeitswerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.fallnamen import Fallnamen
-from opencivil.projekt.lesen import ProjektFehler, bereich
+from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld, wenn
+from opencivil.projekt.meldung import ProjektFehler
 
 
 @dataclass

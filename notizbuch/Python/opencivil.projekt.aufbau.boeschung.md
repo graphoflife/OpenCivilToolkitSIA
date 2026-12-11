@@ -1,5 +1,5 @@
 ---
-erzeugt: 85cbf184a944
+erzeugt: 58766faa57e5
 art: modul
 tags: [modul]
 ---
@@ -89,7 +89,8 @@ braucht, was für das Erdbeben gewählt ist, nur mit Erdbeben.
 - [[opencivil.projekt.aufbau.faelle]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.boeschung]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.stabwerk.system]]
 
 ## Gebraucht von

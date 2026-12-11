@@ -1,5 +1,5 @@
 ---
-erzeugt: b346bbd9963b
+erzeugt: 8b686adfc7b6
 art: modul
 tags: [modul]
 ---
@@ -23,7 +23,7 @@ def bauen(art: 'Bauteilart', eintrag: SetzungEintrag, aufbau: Aufbau) -> Bauteil
 Ein Fundament und seine Setzung, sobald es eine Schicht gibt. Ohne sie
 steht das Fundament allein da, wie ein Grundbruch ohne Kombination.
 Jede Zahl in der Einheit ihres Feldes
-([[opencivil.projekt.lesen#als_groesse|als_groesse]]).
+([[opencivil.projekt.felder#als_groesse|als_groesse]]).
 
 
 ## Konstanten
@@ -35,7 +35,7 @@ Jede Zahl in der Einheit ihres Feldes
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.setzung]]
 
 ## Gebraucht von

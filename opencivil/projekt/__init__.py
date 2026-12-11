@@ -11,8 +11,11 @@ AUFTEILUNG:
 Frueher eine Datei mit knapp zweitausend Zeilen und drei Aufgaben. Jetzt je
 Aufgabe ein Modul::
 
-    lesen.py       was in einer Datei stehen darf, wie es gelesen und wie
-                   jedes Feld geprueft wird -- ein Leser fuer alle Eintraege
+    meldung.py     was nicht stimmt, und wo: der Fehler und wie ein Ort heisst
+    felder.py      was an einem Feld steht: Typ, Wahl, Bereich, Vorgabe
+    feldkatalog.py die Felder fuer Masken, Zugang und Datenfassung
+    lesen.py       wie eine Datei gelesen und jedes Feld geprueft wird --
+                   ein Leser fuer alle Eintraege
     eintraege.py   die Teile: Material, Lagen, Buegel, Lastfaelle
     platte.py      eine Platte mit ihren vier Lagen und allen Schaltern
     querschnittsanalyse.py
@@ -49,9 +52,10 @@ Aufgabe ein Modul::
     aufbau/        aus der Beschreibung ein Rechenwerk: der Kern und je
                    Bauteilart ein Modul
 
-Die Abhaengigkeit laeuft in eine Richtung: lesen <- eintraege <- platte <-
-aufbau <- projekt <- mappe. Wer von aussen kommt, importiert aus dem Paket, nicht aus den
-Modulen: ``from opencivil.projekt import Projekt``.
+Die Abhaengigkeit laeuft in eine Richtung: meldung, felder <- lesen <-
+eintraege <- platte <- aufbau <- projekt <- mappe. Wer von aussen kommt,
+importiert aus dem Paket, nicht aus den Modulen: ``from opencivil.projekt
+import Projekt``.
 
 NORMSORTE ODER EIGENES MATERIAL:
 Ein Material ist entweder eine Normsorte nach SIA oder ein eigenes. Die
@@ -68,7 +72,7 @@ kNm, ...) -- also so, wie der Benutzer sie eintippt. Die Umrechnung in SI
 geschieht erst beim Aufbau, ueber die :class:`Groesse`.
 """
 
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.eintraege import (
     HAEUFIG_ANTEIL, QUASISTAENDIG_ANTEIL, Beschreibung, GebrauchsfallEintrag,
     Gebrauchsliste, Gebrauchswahl, KnickEintrag, KnickVerformungswahl, KnickWiderstandswahl,

@@ -36,7 +36,7 @@ from typing import Tuple
 
 from opencivil.core.einheiten import MM, MM2_PRO_M
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.lesen import bereich
+from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld
 from opencivil.querschnitt.profilblech import Blechform
 

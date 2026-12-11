@@ -29,7 +29,7 @@ from opencivil.material.arten import MATERIALARTEN
 from opencivil.projekt import beispiele
 from opencivil.projekt.beispiele_einfach import einfache
 from opencivil.projekt.eintraege import BauteilEintrag, MaterialEintrag
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.projekt import APPLISTEN, SANDBOX, Projekt
 
 #: Die Projekte, aus denen die Beispiele kommen -- je einmal gebaut. Wer

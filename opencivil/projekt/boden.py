@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from opencivil.core.einheiten import GRAD, KPA
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.lesen import bereich
+from opencivil.projekt.felder import bereich
 
 
 @dataclass(kw_only=True)

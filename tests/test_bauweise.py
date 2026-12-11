@@ -14,7 +14,7 @@ import unittest
 from opencivil.material.basis import Baustoffart
 from opencivil.projekt import Projekt, QuerschnittsanalyseEintrag
 from opencivil.projekt.aufbau.kern import materialgrund
-from opencivil.projekt.lesen import feldangaben
+from opencivil.projekt.feldkatalog import feldangaben
 from opencivil.projekt.qa_elemente import FlaecheEintrag, StabEintrag
 from opencivil.projekt.spannglieder import SpanngliedEintrag
 from opencivil.projekt.staebe import MATERIAL_DES_QUERSCHNITTS

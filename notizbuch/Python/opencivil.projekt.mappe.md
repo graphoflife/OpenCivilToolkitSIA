@@ -1,5 +1,5 @@
 ---
-erzeugt: 903e28487c02
+erzeugt: 8a1164d4ccf7
 art: modul
 tags: [modul]
 ---
@@ -83,7 +83,7 @@ def form() -> Dict[str, Dict[str, Any]]
 ```
 
 Die Form einer gespeicherten Mappe von heute, Pfad fuer Pfad
-([[opencivil.projekt.lesen#dateiform|dateiform]]) – je Datenfassung
+([[opencivil.projekt.feldkatalog#dateiform|dateiform]]) – je Datenfassung
 eingefroren ([[opencivil.projekt.datenfassung|datenfassung]]).
 
 #### Mappe.oeffnen
@@ -118,7 +118,8 @@ Datenfassung oeffnet [[opencivil.projekt.mappe#Mappe.oeffnen|oeffnen]].
 
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.datenfassung]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.feldkatalog]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.projekt]]
 
 ## Gebraucht von

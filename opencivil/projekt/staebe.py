@@ -40,9 +40,8 @@ from opencivil.core.wahl import Wahl
 from opencivil.nachweis.rechenwahl import FASERARTEN
 from opencivil.projekt.eintraege import Beschreibung, JeMaterial
 from opencivil.projekt.faelle import kennung_von
-from opencivil.projekt.lesen import (
-    ProjektFehler, bereich, einer_von, element_ort, je_material, teil,
-)
+from opencivil.projekt.felder import bereich, einer_von, je_material, teil
+from opencivil.projekt.meldung import ProjektFehler, element_ort
 from opencivil.querschnitt.gesetzwahl import Rechenart, Werkstoffsatz
 from opencivil.projekt.netz import Netz, Ort, neue_kennung
 from opencivil.stahlprofile import tabelle
@@ -387,7 +386,7 @@ class MitStaeben:
         """
         Ein neues Element der Liste ``liste`` aus ``roh``, gelesen wie aus der
         Datei -- und gemeldet, wie die Datei es nennte: «L3», «Material
-        'Beton'» (:func:`~opencivil.projekt.lesen.element_ort`). ``neben`` sind
+        'Beton'» (:func:`~opencivil.projekt.meldung.element_ort`). ``neben`` sind
         die Elemente, zu denen es kommt.
         """
         return cls.aus_dict(roh, element_ort(roh, cls, self.wo, liste, len(neben)))

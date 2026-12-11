@@ -1,5 +1,5 @@
 ---
-erzeugt: f1c78bdf5269
+erzeugt: 2b608aeb6465
 art: modul
 tags: [modul]
 ---
@@ -109,7 +109,7 @@ Je Richtung: T_1 gegen 4 T_C mit dem Urteil (39), dann F_d und M_0 – mit q und
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau.erdbeben]]
 - [[opencivil.projekt.aufbau.kern]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.diagrammdaten]]
 

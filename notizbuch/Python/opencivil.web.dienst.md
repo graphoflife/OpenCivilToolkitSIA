@@ -1,5 +1,5 @@
 ---
-erzeugt: 24b0e3d903b8
+erzeugt: b2d653c9b69f
 art: modul
 tags: [modul]
 ---
@@ -299,7 +299,7 @@ Bauteil mit der neuen Zahl –, `{grund}` hinaus, leer, wenn nichts
 Neues. Was nur fehlt, zählt nicht, nur ein Widerspruch (`falsch`), und
 nur einer, den die Änderung bringt: stand derselbe schon vorher da, sagt
 ihn die Meldung am Ort. Ein Feld, das fragt (`fragt` in
-[[opencivil.projekt.lesen#feldangaben|feldangaben]]), nimmt seine Zahl erst
+[[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]), nimmt seine Zahl erst
 danach; die Regel ist dieselbe wie vor dem Rechnen
 ([[opencivil.projekt.lesen#inhalt_pruefen|inhalt_pruefen]]), wie beim Namen eines
 Falls ([[opencivil.web.dienst#fallname|fallname]]).
@@ -492,7 +492,7 @@ Fuehrt eine Anfrage aus. Wirft nicht – Fehler kommen als Antwort zurueck.
 
 Dass auch der Fehlerfall eine gewoehnliche Antwort ist, haelt die beiden
 Huellen duenn: keine muss sich ueberlegen, welche Ausnahme welchen Status
-verdient. Ein [[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]] – ein unbekanntes Bauteil, ein
+verdient. Ein [[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]] – ein unbekanntes Bauteil, ein
 falscher Eintrag – wird hier zur 400; die Anfragen fangen ihn darum
 nicht selbst (bis 2026-11-10 taten es vier, mit derselben Folge).
 
@@ -533,6 +533,7 @@ entspricht dem, was der Server ueber HTTP melden wuerde.
 - [[opencivil.projekt.beispielsammlung]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.querschnitt.profilblech]]
 - [[opencivil.querschnitt.vorlagen]]

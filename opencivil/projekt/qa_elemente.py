@@ -29,7 +29,7 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 from opencivil.core.einheiten import MM, MM2
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.eintraege import Beschreibung
-from opencivil.projekt.lesen import bereich, einer_von
+from opencivil.projekt.felder import bereich, einer_von
 from opencivil.projekt.materialfelder import materialfeld, stoffe_des_felds
 from opencivil.projekt.profile import ProfilEintrag
 from opencivil.querschnitt.geometrie import VERSCHMIERT, Linienart

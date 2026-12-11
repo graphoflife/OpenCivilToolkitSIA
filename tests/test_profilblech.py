@@ -10,7 +10,7 @@ from opencivil.material.baustahl import DUKTILITAET
 from opencivil.material.profilblech import (
     PROFILBLECHSORTEN, profilblech,
 )
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.projekt import Projekt
 from opencivil.querschnitt.werkstoffgesetz import Profilblechgesetz
 from opencivil.web import dienst

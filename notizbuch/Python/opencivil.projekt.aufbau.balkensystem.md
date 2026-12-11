@@ -1,5 +1,5 @@
 ---
-erzeugt: 82833f9a4473
+erzeugt: 12f36bdcae70
 art: modul
 tags: [modul]
 ---
@@ -271,7 +271,8 @@ Teil sagt, warum.
 - [[opencivil.projekt.aufbau.faelle]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.balkensystem]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.spannungsanalyse.modul]]
 - [[opencivil.stabwerk.eben]]

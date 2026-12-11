@@ -13,7 +13,7 @@ from opencivil.decke.modell import Flaechenlast, Linienlast, Punktlast
 from opencivil.projekt import BalkensystemEintrag, DeckeEintrag, Projekt, ProjektFehler, beispiele
 from opencivil.projekt.aufbau.decke import modell_von
 from opencivil.projekt.decke import DeckenplatteEintrag
-from opencivil.projekt.lesen import feldangaben
+from opencivil.projekt.feldkatalog import feldangaben
 from opencivil.web import dienst
 from tests.frueher import alt_oeffnen
 from tests.unfertig import meldung

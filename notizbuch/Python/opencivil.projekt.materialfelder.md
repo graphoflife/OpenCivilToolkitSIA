@@ -1,5 +1,5 @@
 ---
-erzeugt: 8649f7509aa6
+erzeugt: 0cd8634e1ce3
 art: modul
 tags: [modul]
 ---
@@ -23,7 +23,7 @@ dasteht:
 * was der Aufbau liest ([[opencivil.projekt.aufbau.kern#material_von|material_von]])
   und was die Maske zeigt: die Arten (`stoffe`) und wann die Wahl dasteht
   (`wirkt`) kommen mit den Feldangaben
-  ([[opencivil.projekt.lesen#feldangaben|feldangaben]]).
+  ([[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]).
 
 Bis 2026-12-11 trugen 12 von 20 Feldern ihre Arten. Die anderen standen in
 elf Aufrufen im Aufbau, in sieben Tafeln `ERSTE_MATERIALIEN`, in neun
@@ -171,6 +171,10 @@ Fuer die Oberflaeche, die einen neuen Eintrag selbst anlegt: je
 Materialfeld eines frischen `eintrag`, auf seinem Weg, die Art, deren
 erstes Material es nimmt – wie [[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]].
 
+
+## Braucht
+
+- [[opencivil.projekt.felder]]
 
 ## Gebraucht von
 

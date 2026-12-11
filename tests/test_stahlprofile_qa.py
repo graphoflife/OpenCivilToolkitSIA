@@ -13,7 +13,7 @@ import unittest
 
 from opencivil.bericht.markdown import als_markdown
 from opencivil.projekt import Projekt, QuerschnittsanalyseEintrag
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.bauweise import Bauweise
 from opencivil.querschnitt.vorlagen import kreispunkte

@@ -17,7 +17,7 @@ from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.pfahl.pfahl import Pfahlart
 from opencivil.projekt import Projekt
 from opencivil.projekt.beispielsammlung import SAMMLUNG
-from opencivil.projekt.lesen import eintragsklassen, katalogname
+from opencivil.projekt.feldkatalog import eintragsklassen, katalogname
 from opencivil.projekt.materialfelder import (
     erste_materialien, erstes_material, ersten_setzen, materialfelder, wirkt,
 )

@@ -28,7 +28,7 @@ from opencivil.nachweis.qa_verbund import (
     KAMMER, NEGATIV, OHNE_ANZAHL, OHNE_L_E, OHNE_MOMENT, UNSYMMETRISCH,
 )
 from opencivil.nachweis.qa_verbund_kennzahlen import verbund_von
-from opencivil.projekt.lesen import feldangaben
+from opencivil.projekt.feldkatalog import feldangaben
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.verbund import duebel as vd
 from opencivil.verbund.querschnitt import IN_DER_KAMMER

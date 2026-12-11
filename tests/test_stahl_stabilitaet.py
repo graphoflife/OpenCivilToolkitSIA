@@ -23,7 +23,7 @@ import unittest
 
 from opencivil.core.nachweis import OHNE_EINWIRKUNG
 from opencivil.projekt import Projekt
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.querschnitt.zugseite import Zugseite
 from opencivil.stahlbau import stabilitaet as st
 from opencivil.stahlbau import widerstand as wd

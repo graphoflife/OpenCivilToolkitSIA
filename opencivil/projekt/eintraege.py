@@ -30,10 +30,11 @@ from opencivil.nachweis.duktilitaet import BEIWERT as X_D_BEIWERT, HOECHSTENS as
 from opencivil.querschnitt.fachwerk import ALPHA_MAX, ALPHA_MIN, K_C
 from opencivil.querschnitt.platte import Richtung
 from opencivil.projekt.fallnamen import Fallnamen
-from opencivil.projekt.lesen import (
-    ProjektFehler, als_groesse, bereich, einer_von, je_material, lesen, ort, teil,
-    unbekanntes_feld, vorgabe_je_material, wahl_aus_text,
+from opencivil.projekt.felder import (
+    als_groesse, bereich, einer_von, je_material, teil, vorgabe_je_material, wahl_aus_text,
 )
+from opencivil.projekt.lesen import lesen
+from opencivil.projekt.meldung import ProjektFehler, ort, unbekanntes_feld
 from opencivil.projekt.materialfelder import ersten_setzen, wirkende
 from opencivil.querschnitt.gesetzwahl import (
     Holzrechnung, Holzrechnungen, Rechenart, Rechenarten, Rechenwahl, Werkstoffsatz, Wertesaetze,
@@ -91,7 +92,7 @@ class Beschreibung:
 
     Ein Wahlfeld haelt das Mitglied seiner Wahl; wer Text zuweist -- die
     Datei, der Konstruktor, die Fassade --, bekommt hier das Mitglied
-    (:func:`~opencivil.projekt.lesen.wahl_aus_text`).
+    (:func:`~opencivil.projekt.felder.wahl_aus_text`).
 
     Was ueber mehrere Felder gilt, steht in :meth:`regeln` -- geprueft vor
     dem Rechnen, nach den Bereichen der Felder
@@ -130,7 +131,7 @@ class Beschreibung:
     def si(self, feld: str) -> float:
         """
         Die Zahl eines Feldes in SI, mit der Einheit seines Bereichs
-        (:func:`~opencivil.projekt.lesen.als_groesse`) -- der, in der die
+        (:func:`~opencivil.projekt.felder.als_groesse`) -- der, in der die
         Maske sie zeigt. Wer rechnet, nimmt sie so, statt die Einheit noch
         einmal anzuschreiben.
         """
@@ -240,7 +241,7 @@ class MaterialEintrag(Beschreibung):
         Was die Felder eines Materials in einer Datei nennen, je Materialart:
         die Namen der Sorten und je Kennwert, den eine Abweichung oder
         Ueberschreibung nennt, seine Einheit -- fuer die Form der Datei
-        (:func:`~opencivil.projekt.lesen.dateiform`). Hiesse ein Kennwert
+        (:func:`~opencivil.projekt.feldkatalog.dateiform`). Hiesse ein Kennwert
         anders, ginge eine alte Abweichung nicht mehr auf.
         """
         kennwerte = {art: {v.kurzname: v.einheit.name for v in m.vorlagen}
@@ -291,7 +292,7 @@ def kleinste_neigung() -> Any:
     """
     α_min, die kleinste Neigung der Druckdiagonalen -- und nicht ueber α_max:
     bei den Buegeln der Platte wie am gezeichneten Querschnitt. Eine
-    groessere weist schon das Feld ab (:attr:`~opencivil.projekt.lesen.Bereich.bis_feld`).
+    groessere weist schon das Feld ab (:attr:`~opencivil.core.bereich.Bereich.bis_feld`).
     """
     return _neigung(ALPHA_MIN, "α_min", bis_feld="alpha_max")
 
@@ -452,7 +453,7 @@ def abgeleiteter_fallname(name: str, anteil: float) -> str:
 
 class JeMaterial:
     """
-    Was je Material waehlt (:func:`~opencivil.projekt.lesen.je_material`):
+    Was je Material waehlt (:func:`~opencivil.projekt.felder.je_material`):
     im Feld ``werkstoffsaetze`` je Kennung eines Materials sein Wertesatz
     (Benutzer, 2026-11-20), im Feld ``rechenarten`` je Beton seine
     Rechenart (Benutzer, 2026-11-25), und wo es das Feld ``holzrechnungen``

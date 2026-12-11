@@ -20,7 +20,7 @@ from opencivil.fachwerkmodell.suche import Einstellung
 from opencivil.fachwerkmodell.verfahren import VORGABEN, Verfahren
 from opencivil.fachwerkmodell.werk import Fachwerksystem, Verfahrenseinstellung
 from opencivil.projekt.fachwerkmodell import FachwerkmodellEintrag
-from opencivil.projekt.lesen import als_groesse
+from opencivil.projekt.felder import als_groesse
 from opencivil.stabwerk.system import Meldung
 
 from opencivil.projekt.aufbau.faelle import doppelte_kennungen

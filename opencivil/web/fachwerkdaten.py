@@ -38,7 +38,7 @@ from opencivil.fachwerkmodell.werk import Fachwerkbefund, offen_meldungen
 from opencivil.projekt import Aufbau
 from opencivil.projekt.aufbau.fachwerkmodell import einstellung_von, modell_von
 from opencivil.projekt.fachwerkmodell import VORSILBEN, FachwerkmodellEintrag, GefundenesFachwerk
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.stabwerk.system import Meldung
 from opencivil.web.anzeige import zahl
 

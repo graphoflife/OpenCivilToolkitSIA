@@ -55,7 +55,7 @@ from opencivil.material.basis import Baustoffart
 from opencivil.material.beton import ERSTER_BETON, sortenwerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.faelle import LastfallEintrag, LastkombinationEintrag, MitFaellen
-from opencivil.projekt.lesen import bereich, einer_von
+from opencivil.projekt.felder import bereich, einer_von
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.staebe import MitStaeben, Querschnittsart, StabquerschnittBasis
 from opencivil.stabwerk.eben import Lastrichtung

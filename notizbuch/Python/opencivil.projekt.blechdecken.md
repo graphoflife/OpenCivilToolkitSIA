@@ -1,5 +1,5 @@
 ---
-erzeugt: 3729a78da725
+erzeugt: 90e398f8d87a
 art: modul
 tags: [modul]
 ---
@@ -82,7 +82,7 @@ Die Form des Blechs mit der Ecke links unten bei `ursprung`, in mm.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.querschnitt.profilblech]]
 

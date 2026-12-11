@@ -19,7 +19,7 @@ from opencivil.bewehrungssuche.laengs import _stahlflaeche, _ueber_grenze
 from opencivil.projekt import (
     KnickEintrag, ObergrenzeEintrag, PostenEintrag, Projekt,
 )
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import dienst
 
 

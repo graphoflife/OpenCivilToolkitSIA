@@ -1,5 +1,5 @@
 ---
-erzeugt: 91f4be4390f7
+erzeugt: 8e7fec489727
 art: modul
 tags: [modul]
 ---
@@ -251,7 +251,7 @@ Wie in der Ebene – und der Drehwinkel so, dass der Querschnitt steht wie vorhe
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.raum]]

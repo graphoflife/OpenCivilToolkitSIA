@@ -13,7 +13,8 @@ from typing import TYPE_CHECKING
 from functools import partial
 
 from opencivil.projekt.grundbruch import GrundbruchEintrag
-from opencivil.projekt.lesen import als_groesse, ort_von
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ort_von
 from opencivil.geotechnik.fundament import Fundament, Kombination
 from opencivil.geotechnik.gleiten import Gleiten
 from opencivil.geotechnik.grundbruch import Grundbruch
@@ -36,7 +37,7 @@ def bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Baut
     sobald eine Kombination eingeschaltet ist. Ohne sie steht das Fundament
     allein da, wie eine Platte ohne Einwirkung.
 
-    Jede Zahl in der Einheit ihres Feldes (:func:`~opencivil.projekt.lesen.als_groesse`)
+    Jede Zahl in der Einheit ihres Feldes (:func:`~opencivil.projekt.felder.als_groesse`)
     -- bis 2026-10-18 stand sie hier ein zweites Mal. Das Wasser nur, wo es
     wirkt: drainiert, nicht undrainiert (am Feld ``wasser``).
     """

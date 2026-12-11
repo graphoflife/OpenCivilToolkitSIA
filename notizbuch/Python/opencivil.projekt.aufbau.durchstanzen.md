@@ -1,5 +1,5 @@
 ---
-erzeugt: 1f48b8bd7268
+erzeugt: fc7f2a10ef1b
 art: modul
 tags: [modul]
 ---
@@ -51,7 +51,7 @@ def bauen(art: 'Bauteilart', eintrag: DurchstanzEintrag, aufbau: Aufbau) -> Baut
 ```
 
 Eine Durchstanzstelle und ihr Nachweis. Jede Zahl in der Einheit ihres
-Feldes ([[opencivil.projekt.lesen#als_groesse|als_groesse]]).
+Feldes ([[opencivil.projekt.felder#als_groesse|als_groesse]]).
 
 
 ## Konstanten
@@ -69,7 +69,8 @@ Feldes ([[opencivil.projekt.lesen#als_groesse|als_groesse]]).
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.durchstanzen]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.querschnitt.geometrie]]
 
 ## Gebraucht von

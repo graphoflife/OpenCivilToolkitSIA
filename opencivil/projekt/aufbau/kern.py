@@ -49,7 +49,8 @@ from opencivil.projekt.eintraege import (
 from opencivil.geotechnik.fundament import Fundament
 from opencivil.geotechnik.setzung import Setzungsfundament
 from opencivil.pfahl.pfahl import Pfahl
-from opencivil.projekt.lesen import ProjektFehler, als_groesse, anhalten, ort_von
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ProjektFehler, anhalten, ort_von
 from opencivil.projekt.materialfelder import stoffe_des_felds, wirkt
 from opencivil.stabwerk.rechnung import Balkensystem
 from opencivil.stabwerk.rechnung import Balkensystem3d
@@ -183,7 +184,7 @@ class Aufbau:
         eine halbfertige Zeichnung alles auf. ``liste`` ist seine Liste im
         Projekt; ``fehler``, was die Baufunktion geworfen hat
         (:func:`~opencivil.projekt.aufbau.aufbauen`): sein Grund an der Stelle
-        ``wo`` (:meth:`~opencivil.projekt.lesen.ProjektFehler.grund_bei`) und
+        ``wo`` (:meth:`~opencivil.projekt.meldung.ProjektFehler.grund_bei`) und
         ob er falsch ist; ``raum`` sein Namensraum, «beton.b1».
         """
         name = getattr(eintrag, "anzeigename", eintrag.name)
@@ -440,7 +441,7 @@ class Unfertiges:
     Ein Bauteil oder Material, dem noch etwas fehlt -- seine Liste im
     Projekt, sein Name, wie es in Meldungen heisst, und was
     (:meth:`Aufbau.unfertig`). ``falsch``: es fehlt nicht nur etwas, es
-    widerspricht sich (:class:`~opencivil.projekt.lesen.ProjektFehler`).
+    widerspricht sich (:class:`~opencivil.projekt.meldung.ProjektFehler`).
     """
 
     liste: str

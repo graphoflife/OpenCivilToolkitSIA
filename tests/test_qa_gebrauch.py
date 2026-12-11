@@ -22,7 +22,7 @@ from opencivil.querschnitt.gesetzwahl import (
 from opencivil.nachweis.spannungsbegrenzung import VORGABE
 from opencivil.nachweis.zustand2 import gerissen
 from opencivil.projekt import Projekt, ProjektFehler, QAGebrauchswahl
-from opencivil.projekt.lesen import wahl_von
+from opencivil.projekt.felder import wahl_von
 from opencivil.projekt.querschnittsanalyse import (
     QAGebrauchsfallEintrag, QuerschnittsanalyseEintrag,
 )

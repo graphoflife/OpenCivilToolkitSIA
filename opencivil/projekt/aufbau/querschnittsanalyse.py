@@ -26,7 +26,8 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, Any, Callable, Dict, Iterable, List, Mapping, Tuple
 
 from opencivil.material.basis import Baustoff, Baustoffart
-from opencivil.projekt.lesen import ProjektFehler, als_groesse, ort_von
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.projekt.materialfelder import stoffe_des_felds
 from opencivil.projekt.querschnittsanalyse import QuerschnittsanalyseEintrag
 from opencivil.projekt.qa_elemente import SchubwandEintrag, StabEintrag, StablinieEintrag

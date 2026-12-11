@@ -89,7 +89,7 @@ from opencivil.material.spannstahl import SPANNSTAHLSORTEN
 from opencivil.pfahl.pfahl import Grundlage, Umrechnung
 from opencivil.projekt.decke import DeckeEintrag, DeckenplatteEintrag
 from opencivil.projekt.erdbeben import ErdbebenEintrag
-from opencivil.projekt.lesen import (
+from opencivil.projekt.meldung import (
     ProjektFehler, element_ort, im_projekt, ort, ort_von, projekt_ort,
 )
 from opencivil.projekt.pfahl import PfahlEintrag

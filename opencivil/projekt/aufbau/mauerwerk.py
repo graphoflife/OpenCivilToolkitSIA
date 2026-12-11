@@ -48,7 +48,8 @@ from opencivil.mauerwerk.querlast import Normalkraftniveau, Querlastnachweis
 from opencivil.mauerwerk.schub import Gleiten, Schub
 from opencivil.mauerwerk.pruefen import lasten_pruefen, pruefen
 from opencivil.mauerwerk.werk import VORGABEN, Mauerwerkswand
-from opencivil.projekt.lesen import als_groesse, ort_von
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ort_von
 from opencivil.projekt.mauerwerk import (
     MauerwerkEintrag, WandlinienlastEintrag, WandquerlastEintrag,
 )

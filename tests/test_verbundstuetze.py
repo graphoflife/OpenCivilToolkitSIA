@@ -32,7 +32,8 @@ from opencivil.material.basis import Baustoffart
 from opencivil.nachweis.qa_verbund_kennzahlen import verbund_von
 from opencivil.nachweis.qa_verbund_stuetze import NICHT_GEDRUECKT
 from opencivil.projekt import Projekt
-from opencivil.projekt.lesen import ProjektFehler, feldangaben
+from opencivil.projekt.feldkatalog import feldangaben
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.stabilitaet import QAStabilitaetEintrag
 from opencivil.querschnitt.vorlagen import kreispunkte
 from opencivil.stahlbau import stabilitaet as st

@@ -37,8 +37,9 @@ from opencivil.durchstanzen.stelle import (
 )
 from opencivil.durchstanzen.systeme import Durchstanzsystem
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
-from opencivil.projekt.lesen import ProjektFehler, bereich
+from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.netz import Netz, neue_kennung
 from opencivil.querschnitt.platte import UEBERDECKUNG, Richtung
 

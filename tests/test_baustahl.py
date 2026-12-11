@@ -10,7 +10,7 @@ from opencivil.material.basis import Baustoffart
 from opencivil.material.baustahl import (
     BAUSTAHLSORTEN, DUKTILITAET, baustahl,
 )
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.projekt import Projekt
 from opencivil.querschnitt.werkstoffgesetz import Baustahlgesetz
 from opencivil.web import dienst

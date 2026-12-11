@@ -1,5 +1,5 @@
 ---
-erzeugt: c3384c392211
+erzeugt: a8ee02a1b819
 art: modul
 tags: [modul]
 ---
@@ -57,7 +57,8 @@ Klasse, die sie rechnet, `darstellung` wie ihre Ergebnisse gezeigt werden.
 ## Braucht
 
 - [[opencivil.projekt.balkensystem]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.feldkatalog]]
 - [[opencivil.projekt.staebe]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.querschnitte]]

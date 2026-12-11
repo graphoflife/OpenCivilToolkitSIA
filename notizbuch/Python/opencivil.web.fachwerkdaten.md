@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a58e9688178
+erzeugt: 6d9e0a2e0e90
 art: modul
 tags: [modul]
 ---
@@ -179,7 +179,7 @@ Structure heisst.
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau.fachwerkmodell]]
 - [[opencivil.projekt.fachwerkmodell]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.stabwerk.system]]
 - [[opencivil.web.anzeige]]
 

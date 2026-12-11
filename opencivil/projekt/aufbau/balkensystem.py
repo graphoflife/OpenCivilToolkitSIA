@@ -36,7 +36,8 @@ from opencivil.projekt.balkensystem import (
     EINHEIT_DER_LAST, BalkensystemEintrag, Knotenlastart, StabmaterialEintrag,
 )
 from opencivil.core.sprache import aufgezaehlt
-from opencivil.projekt.lesen import ProjektFehler, als_groesse
+from opencivil.projekt.felder import als_groesse
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.staebe import (
     MATERIAL_DES_QUERSCHNITTS, Querschnittsart, StabquerschnittBasis,
 )

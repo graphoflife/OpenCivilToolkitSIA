@@ -1,5 +1,5 @@
 ---
-erzeugt: 3d10f8c7bf61
+erzeugt: acc86a290803
 art: modul
 tags: [modul]
 ---
@@ -246,7 +246,7 @@ def profil(self, y: float, z: float, profil: str, **felder: Any) -> ProfilEintra
 
 Ein Stahlprofil, «HEB 300» oder aus Vollstahl «FL 100 x 10», die Mitte
 bei `(y, z)`; die Felder wie [[opencivil.projekt.profile#ProfilEintrag|ProfilEintrag]]. Einen Namen, der
-nicht geht, sagt ein [[opencivil.projekt.lesen#ProjektFehler|ProjektFehler]] – wie im Balkensystem.
+nicht geht, sagt ein [[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]] – wie im Balkensystem.
 
 #### QuerschnittsanalyseEintrag.blechdecke
 
@@ -435,7 +435,8 @@ Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.projekt.profile]]
 - [[opencivil.projekt.qa_elemente]]

@@ -17,7 +17,7 @@ import json
 from typing import Any, Iterable, List, Mapping
 
 from opencivil.mcp.sitzung import Werkzeugfehler
-from opencivil.projekt.lesen import unbekanntes_feld
+from opencivil.projekt.meldung import unbekanntes_feld
 
 
 def anwenden(roh: Any, aenderungen: Iterable[Mapping[str, Any]]) -> Any:

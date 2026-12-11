@@ -26,7 +26,7 @@ from opencivil.boeschung.suche import (
 from opencivil.boeschung.verfahren import Lamellenverfahren, Teilfaktoren, sicherheit
 from opencivil.projekt import Projekt
 from opencivil.projekt.aufbau.boeschung import NUR_AUSSCHLUESSE
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 from opencivil.web import api, dienst
 from opencivil.web.boeschungsdaten import SKALA
 

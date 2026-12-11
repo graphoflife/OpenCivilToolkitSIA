@@ -106,7 +106,8 @@ from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM_PRO_M, K
 from opencivil.projekt.boden import Festigkeitswerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.erdbeben import Standortwerte
-from opencivil.projekt.lesen import bereich, einer_von, lesen, teil
+from opencivil.projekt.felder import bereich, einer_von, teil
+from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import Wenn, materialfeld
 from opencivil.projekt.netz import Ort, ZeichnungInDerEbene
 

@@ -16,7 +16,7 @@ dasteht:
 * was der Aufbau liest (:func:`~opencivil.projekt.aufbau.kern.material_von`)
   und was die Maske zeigt: die Arten (``stoffe``) und wann die Wahl dasteht
   (``wirkt``) kommen mit den Feldangaben
-  (:func:`~opencivil.projekt.lesen.feldangaben`).
+  (:func:`~opencivil.projekt.feldkatalog.feldangaben`).
 
 Bis 2026-12-11 trugen 12 von 20 Feldern ihre Arten. Die anderen standen in
 elf Aufrufen im Aufbau, in sieben Tafeln ``ERSTE_MATERIALIEN``, in neun
@@ -36,6 +36,8 @@ import dataclasses
 import enum
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, Iterator, List, Mapping, Optional, Tuple
+
+from opencivil.projekt.felder import feld_von
 
 
 @dataclass(frozen=True)
@@ -87,18 +89,14 @@ def materialfeld(*arten: str, wirkt: Optional[Wenn] = None) -> Any:
     return dataclasses.field(default="", metadata={"stoffe": tuple(arten), "wirkt": wirkt})
 
 
-def _feld(cls: type, feld: str) -> dataclasses.Field:
-    return next(f for f in dataclasses.fields(cls) if f.name == feld)
-
-
 def stoffe_des_felds(cls: type, feld: str) -> Tuple[str, ...]:
     """Die Arten von Material, die das Feld ``feld`` nimmt (:func:`materialfeld`)."""
-    return _feld(cls, feld).metadata["stoffe"]
+    return feld_von(cls, feld).metadata["stoffe"]
 
 
 def wirkt(eintrag: Any, feld: str) -> bool:
     """Ob das Material im Feld ``feld`` des Eintrags wirkt (:class:`Wenn`)."""
-    return _wirkt(_feld(type(eintrag), feld), eintrag)
+    return _wirkt(feld_von(type(eintrag), feld), eintrag)
 
 
 def _wirkt(f: dataclasses.Field, traeger: Any) -> bool:

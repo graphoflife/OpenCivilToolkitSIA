@@ -1,5 +1,5 @@
 ---
-erzeugt: 8f1c12562dd8
+erzeugt: 03bb4eb5b3c6
 art: modul
 tags: [modul]
 ---
@@ -91,7 +91,7 @@ Eine Schicht unten anfügen – Dicke in m, M_E-Werte in MN/m².
 - [[opencivil.core.einheiten]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.projekt.eintraege]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 
 ## Gebraucht von
 

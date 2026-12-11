@@ -37,7 +37,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Tuple
 
 from opencivil.core.wert import kennung_aus
-from opencivil.projekt.lesen import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler
 
 #: Ein Name und was die Meldung ueber seinen Ort sagt -- leer, wo alle Faelle
 #: der Liste in einem Fenster stehen: «, im Fenster «Momenten-Krümmungs-Linie»».

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7df838479166
+erzeugt: 40052c65cb8d
 art: modul
 tags: [modul]
 ---
@@ -288,7 +288,7 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]
 - [[opencivil.projekt.faelle]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.netz]]
 

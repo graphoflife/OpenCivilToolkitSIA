@@ -1,5 +1,5 @@
 ---
-erzeugt: 34f9b15fa3e8
+erzeugt: 0b8f96f18a50
 art: modul
 tags: [modul]
 ---
@@ -238,7 +238,7 @@ def regeln(self, wo: str) -> None
 
 Haelt unmoegliche Abmessungen und Namen auf, bevor daraus ein
 Widerstand wird – was mehrere Felder zusammen betrifft; wo jede Zahl
-fuer sich liegt, steht an ihrem Feld ([[opencivil.projekt.lesen#bereich|bereich]]).
+fuer sich liegt, steht an ihrem Feld ([[opencivil.projekt.felder#bereich|bereich]]).
 
 Bis hierher lief jede Geometrie durch: eine Platte mit `h = -300` wurde
 gerechnet, eine mit beidseitiger Ueberdeckung groesser als die Dicke auch.
@@ -359,8 +359,9 @@ Kraft: eine neue Zeile bringt keine Einwirkung mit (Benutzer,
 - [[opencivil.material.basis]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
-- [[opencivil.projekt.lesen]]
+- [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
+- [[opencivil.projekt.meldung]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.zugseite]]
