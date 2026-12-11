@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-11 · Fassung 1.1.1
+
+Vom Benutzer freigegeben am 2026-12-11: die beiden Korrekturen seit 1.1,
+die Grenze zweier Dicken beim Durchstanzen und das Lesen von «Was ist neu»
+im Programm (die zwei Einträge darunter). «Was ist neu» in vier Sprachen,
+`fassungen/1.1.1.md`, je zwei Sätze. Die Datenfassung bleibt 1.
+
+- **Der erste Lauf** des Ablaufs «Freigabe» blieb ein Entwurf: für den Mac
+  mit Apple-Chip fand GitHub 15 Minuten lang keinen freien Rechner und
+  brach den Teil ab («not acquired … even after multiple attempts», dazu
+  der Hinweis auf knappe Rechner für macOS arm64). Linux, Windows und der
+  Intel-Mac waren grün. Nichts am Code.
+- **Der zweite Lauf**, mit der Marke neu am selben Commit, wie
+  [[Arbeitsweise]] es für einen gescheiterten Lauf sagt, war grün; der Mac
+  mit Apple-Chip wartete zehn Minuten auf seinen Rechner.
+- **Die Seite im Netz** steht auf 1.1.1, der Zweig `freigabe` auf
+  `v1.1.1`.
+- **Das Programm 1.1.1 liest** aus dem Text dieser Freigabe auf GitHub
+  ihre zwei Sätze je Sprache. 1.0 und 1.1 sehen sie vor dem Holen nicht,
+  erst danach.
+
+---
+
 ## 2026-12-11 · Updates: das Programm liest, was eine neue Fassung bringt
 
 Gefunden beim ersten Update gegen GitHub selbst (Eintrag «Fassung 1.1»

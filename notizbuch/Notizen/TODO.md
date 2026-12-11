@@ -269,6 +269,8 @@ massgebend, Schlüssel in der Datei bleiben deutsch, Updates zu Beginn
       im Netz nachgezogen
 - [x] **Fassung 1.1**, freigegeben am 2026-12-11 (`v1.1.0`), die Seite
       im Netz nachgezogen
+- [x] **Fassung 1.1.1**, freigegeben am 2026-12-11 (`v1.1.1`), zwei
+      Korrekturen; die Seite im Netz nachgezogen
 - [ ] 6 Sprachen: Gerüst und Lexikon
 - [ ] 7 Oberfläche und Meldungen in vier Sprachen
 - [ ] 8 Herleitung und Bericht in vier Sprachen → **Fassung 1.2**
