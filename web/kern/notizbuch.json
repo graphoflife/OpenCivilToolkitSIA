@@ -14491,6 +14491,13 @@
       ]
     },
     {
+      "name": "opencivil.stahlprofile.zeilen",
+      "pfad": "Python/opencivil.stahlprofile.zeilen.md",
+      "art": "modul",
+      "kurz": "die Masse der Stahlprofile, Zeile fuer Zeile.",
+      "stichworte": []
+    },
+    {
       "name": "opencivil.verbund",
       "pfad": "Python/opencivil.verbund.md",
       "art": "modul",

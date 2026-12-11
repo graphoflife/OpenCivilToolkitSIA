@@ -224,7 +224,7 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
 
 - [ ] `bausteine.js` → `maske.js`
 - [ ] `sinnbilder.js` je App
-- [ ] `stahlprofile/tabelle.py` → `zeilen.py`
+- [x] `stahlprofile/tabelle.py` → `zeilen.py` (2026-12-11)
 - [ ] `analyse.py` → `zeichnung.py`
 - [ ] Die CSS der Bausteine in ein eigenes Blatt
 

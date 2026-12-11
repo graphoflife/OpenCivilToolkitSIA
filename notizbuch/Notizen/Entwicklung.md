@@ -1235,6 +1235,17 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
       von Claude Desktop, der Schalter, prüfen, holen, wählen, das Fenster
       «Willkommen» und die Ansage einer neuen Fassung. Aus dem Quellcode
       stehen die beiden Sätze da.
+- **6.3 Die Masse der Stahlprofile stehen in einer eigenen Datei**
+  (2026-12-11).
+  - `stahlprofile/tabelle.py` hatte 959 Zeilen, davon gut 750 Zeilen der
+    Tabelle. Vier Reihen warten im TODO; die erste hätte die Datei über
+    1000 Zeilen gebracht.
+  - Jetzt stehen die Zeilen mit ihrer Quelle in `stahlprofile/zeilen.py`,
+    nur Daten. `tabelle.py` behält, was daraus ein Profil macht, mit 203
+    Zeilen. Die vier I-Reihen entstehen in einer Schleife statt in vier
+    fast gleichen Zeilen.
+  - Geprüft: dieselben 12 Reihen mit denselben 1150 Profilen, Mass für
+    Mass.
 
 ---
 

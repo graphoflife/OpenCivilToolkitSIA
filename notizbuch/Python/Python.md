@@ -1,5 +1,5 @@
 ---
-erzeugt: 690e7376e1a2
+erzeugt: 42052dd32174
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -378,6 +378,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.stahlprofile.formen]] – die Formen der Stahlprofile, mit ihren Formeln.
     - [[opencivil.stahlprofile.lage]] – ein Stahlprofil im gezeichneten Querschnitt.
     - [[opencivil.stahlprofile.tabelle]] – welche Stahlprofile es gibt, mit ihren Massen.
+    - [[opencivil.stahlprofile.zeilen]] – die Masse der Stahlprofile, Zeile fuer Zeile.
 - [[opencivil.verbund]] – Verbundbau nach SIA 264:2014.
     - [[opencivil.verbund.blechdecke]] – Blechverbunddecken nach SIA 264:2014, 5.4.
     - [[opencivil.verbund.duebel]] – Kopfbolzenduebel nach SIA 264:2014, 6.1.
