@@ -1,55 +1,65 @@
 ---
-erzeugt: 170b9882eaf4
+erzeugt: 07b006843853
 art: modul
 tags: [modul]
 ---
-> [!abstract] opencivil/core/sprache.py
-> wie das Werkzeug Woerter in einen Satz setzt.
-> Paket [[opencivil.core]] · [Quelltext](../../opencivil/core/sprache.py)
+> [!abstract] opencivil/core/sprache/__init__.py
+> in welchen Sprachen das Werkzeug spricht, und wie
+> Paket [[opencivil.core]] · [Quelltext](../../opencivil/core/sprache/__init__.py)
+
+es Wörter in einen Satz setzt.
+
 
 ## VERANTWORTUNG
 
-«A, B und C», «Beton, Baustahl oder Holz»: die eine Stelle, an der eine
-Aufzaehlung zum Satzteil wird. Bis 2026-11-27 stand dieselbe Zeile an fuenf
-Stellen, zweimal als eigene Hilfe. Dazu ein Satzteil am Satzanfang.
+Das Werkzeug spricht Deutsch, Englisch, Französisch und Italienisch
+([[opencivil.core.sprache#Konstanten|SPRACHEN]]); massgebend ist die deutsche Fassung. Im Kern ist jeder
+Satz deutsch. Was übersetzt werden soll, ist ein
+[[opencivil.core.sprache.text#T|T]]: ein deutscher Satz, der seine
+Vorlage und seine Werte kennt. Übersetzt wird erst am Ausgang, mit
+[[opencivil.core.sprache.text#auf|auf]] – an die Seite, in den Bericht,
+an Claude (Benutzer, 2026-12-04).
 
-## Inhalt
+Dazu die Hilfen, mit denen ein Satz Wörter aufnimmt: «A, B und C»
+([[opencivil.core.sprache.text#aufgezaehlt|aufgezaehlt]]; bis 2026-11-27 stand
+dieselbe Zeile an fünf Stellen) und der grosse Anfang
+([[opencivil.core.sprache.text#satzanfang|satzanfang]]).
 
-### aufgezaehlt
+Je Sprache ein Modul (`de.py`, `en.py`, `fr.py`, `it.py`): die Regel
+der Einzahl und die übersetzten Sätze. Geladen wird es erst, wenn ein Satz in
+diese Sprache soll.
 
-```python
-def aufgezaehlt(teile: Sequence[str], wort: str='und') -> str
-```
 
-«A», «A und B», «A, B und C» – mit `wort` «oder»: «A, B oder C».
+## FERTIG
 
-### satzanfang
+Die Seite bietet eine Sprache erst an, wenn sie fertig ist ([[opencivil.core.sprache#Konstanten|FERTIG]]):
+jeder Satz übersetzt, nichts mehr zu prüfen. Vorher nur, wer
+`?sprachen=alle` an die Adresse hängt – so lässt sich jeder Stand
+freigeben, auch mitten in der Arbeit an den Sprachen (Benutzer, 2026-12-12).
 
-```python
-def satzanfang(text: str) -> str
-```
+## Module
 
-Der Satzteil mit grossem Anfang: «an der Stufe von …» – «An der Stufe
-von …». Ein Formelzeichen am Anfang bleibt, wie es ist ([[opencivil.core.sprache#ist_zeichen|ist_zeichen]]):
-aus η_a wuerde sonst Η_a, aus h ein H – ein anderes Zeichen. Bis
-2026-12-11 wurde jedes gross, und am Feld stand «Η_a = 0.8 liegt über 0.7».
+- [[opencivil.core.sprache.de]] – Deutsch, die Sprache, in der jeder Satz
+- [[opencivil.core.sprache.en]] – die Sätze auf Englisch.
+- [[opencivil.core.sprache.fr]] – die Sätze auf Französisch.
+- [[opencivil.core.sprache.it]] – die Sätze auf Italienisch.
+- [[opencivil.core.sprache.text]] – ein Satz, der deutsch ist und weiss, wie
 
-### ist_zeichen
+## Konstanten
 
-```python
-def ist_zeichen(wort: str) -> bool
-```
+- `SPRACHEN = {'de': 'Deutsch', 'en': 'English', 'fr': 'Français', 'it': 'Italiano'}` – Die Sprachen des Werkzeugs, je in ihren eigenen Worten – so stehen sie am Schalter und, in dieser Reihenfolge, als Abschnitte von «Was ist neu» ([[opencivil.fassung]]).
+- `FERTIG = ('de',)` – Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
 
-Ob `wort` ein Formelzeichen ist, kein Wort: ein einzelner Buchstabe
-(h, b), eines mit Index (f_ck, α_min) oder eines mit einem griechischen
-Buchstaben (γ, Δt).
+## Braucht
 
+- [[opencivil.core.sprache.text]]
 
 ## Gebraucht von
 
 - [[opencivil.durchstanzen.kennzahl]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.fassung]]
 - [[opencivil.material.arten]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.pruefen]]

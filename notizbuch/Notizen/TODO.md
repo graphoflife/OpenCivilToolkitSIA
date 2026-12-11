@@ -33,8 +33,8 @@ sprache)` übersetzt am Ausgang. Auf Deutsch ändert sich kein Buchstabe.
 Je Punkt ein Commit; Schnappschuss und Werteabdruck bleiben, die
 Datenfassung bleibt 1.
 
-- [ ] 6.1 Paket `opencivil/core/sprache/` mit `T`, `auf`, `meldung_von`,
-      `SPRACHEN`, `FERTIG` und der Prüfsprache `xx`
+- [x] 6.1 Paket `opencivil/core/sprache/` mit `T`, `auf`, `meldung_von`,
+      `SPRACHEN`, `FERTIG` und der Prüfsprache `xx` (2026-12-12)
 - [ ] 6.2 Lexikon: `Wort`, `Begriff`, die Formen je Sprache, die Tafeln
       `de/en/fr/it`; das Geschlecht der Materialarten zieht ein
 - [ ] 6.3 Die Ausgänge bekommen die Sprache: `darstellen`, Dienst, HTTP,

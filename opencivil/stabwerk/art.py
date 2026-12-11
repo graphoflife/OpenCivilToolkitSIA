@@ -42,7 +42,7 @@ if TYPE_CHECKING:
 #: Was der Kern je Ort oder Lager abgibt: Verschiebungen, dann Drehungen -- oder Kraefte, dann Momente.
 Werte = Tuple[float, ...]
 
-T = TypeVar("T")
+Achswert = TypeVar("Achswert")
 
 
 @dataclass(frozen=True)
@@ -167,7 +167,8 @@ class Art:
         return (tuple(skalar(kraft, a) for _, a in self.verschiebungen)
                 + tuple(skalar(moment, a) for _, a in self.drehungen))
 
-    def je_achse(self, verschiebungen: Sequence[T], drehungen: Sequence[T]) -> Tuple[T, ...]:
+    def je_achse(self, verschiebungen: Sequence[Achswert],
+                 drehungen: Sequence[Achswert]) -> Tuple[Achswert, ...]:
         """
         Was je Achse des Systems gilt -- etwa die Halte eines Lagers --, in
         den Achsen der Art.

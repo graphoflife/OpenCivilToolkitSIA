@@ -1,5 +1,5 @@
 ---
-erzeugt: 63cbcd553fee
+erzeugt: 68011c762161
 art: modul
 tags: [modul]
 ---
@@ -549,7 +549,7 @@ def zahl(self, name: str, symbol: str, zahl: float, beschreibung: str='', *, ste
 ### darstellen
 
 ```python
-def darstellen(protokoll: Protokoll, tafel: Tafel[T]) -> List[T]
+def darstellen(protokoll: Protokoll, tafel: Tafel[Aus]) -> List[Aus]
 ```
 
 Setzt jeden Block eines Protokolls mit der Funktion seiner Art.
@@ -570,8 +570,7 @@ Oberflaeche und alle Berichte gehen.
 
 ## Konstanten
 
-- `T = TypeVar('T')`
-- `Tafel = Mapping[Type[Block], Callable[[Any], T]]` – Wie eine Darstellung die Bloecke setzt: je Blockart eine Funktion, die den Block bekommt. Bis 2026-10-25 bekam sie auch seine Tiefe – die Zahl der eingeschachtelten Mitschriften, in denen er stand; die schrieb da keine Rechnung mehr.
+- `Tafel = Mapping[Type[Block], Callable[[Any], Aus]]` – Wie eine Darstellung die Bloecke setzt: je Blockart eine Funktion, die den Block bekommt. Bis 2026-10-25 bekam sie auch seine Tiefe – die Zahl der eingeschachtelten Mitschriften, in denen er stand; die schrieb da keine Rechnung mehr.
 
 ## Braucht
 

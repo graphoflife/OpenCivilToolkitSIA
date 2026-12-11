@@ -45,6 +45,8 @@ import unicodedata
 from pathlib import Path
 from typing import Dict, List, Tuple
 
+from opencivil.core.sprache import SPRACHEN
+
 #: Die zuletzt freigegebene Fassung.
 FASSUNG = "1.1.1"
 
@@ -54,11 +56,6 @@ FREIGABEN = f"{REPO}/releases"
 
 #: Was jede Fassung neu bringt: ``fassungen/1.1.md`` und so fort.
 ORDNER = Path(__file__).resolve().parents[1] / "fassungen"
-
-#: Die Sprachen, je in ihren eigenen Worten, in der Reihenfolge der Abschnitte
-#: von «Was ist neu». Mit dem Gerüst der Sprachen (Plan vom 2026-12-04,
-#: Schritt 6) zieht die Liste dorthin.
-SPRACHEN = {"de": "Deutsch", "en": "English", "fr": "Français", "it": "Italiano"}
 
 _ZAHL = r"(0|[1-9][0-9]*)"
 _NUMMER = re.compile(rf"{_ZAHL}\.{_ZAHL}(?:\.([1-9][0-9]*))?")

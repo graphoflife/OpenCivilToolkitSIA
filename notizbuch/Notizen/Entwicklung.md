@@ -7,6 +7,44 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.1: der Satz, der seine Vorlage kennt
+
+Schritt 6 des Plans vom 2026-12-04 (in [[TODO]] der Plan vom 2026-12-12).
+Übersetzt wird erst am Ausgang; dafür muss ein Satz im Kern wissen, wie er
+entstand.
+
+- **`T("…{wert}…", wert=…)`** (`opencivil/core/sprache/text.py`) ist ein
+  `str`: der deutsche Satz, Zeichen für Zeichen wie aus dem f-String, den
+  er ersetzt. Dazu merkt er sich Vorlage und Werte. Jeder Vergleich, jeder
+  Schlüssel, `json`, Kopie und Zwischenspeicher sehen das Deutsche – im
+  Kern ändert sich nichts, und die Rechnungen kennen keine Sprache.
+- **Was ihn zu Text macht, verliert die Vorlage**: f-String, `+`, `join`,
+  `.lower()`. Absicht: der Rückfall ist Deutsch, nie ein Fehler, und ein
+  Schlüssel wie `f"bericht.{titel.lower()}"` bleibt von selbst deutsch.
+  Ein eigenes `+` hätte solche Schlüssel am Ausgang mitübersetzt.
+- **`auf(daten, sprache)`** übersetzt am Ausgang jeden Satz in den Daten,
+  nie die Schlüssel eines dict; auf Deutsch kommen die Daten selbst
+  zurück. `meldung_von` holt den Satz einer Ausnahme, wo er ihre ganze
+  Meldung ist.
+- **`{n:Lage|Lagen}`**: Einzahl oder Mehrzahl nach der Regel der Sprache;
+  Französisch nimmt sie auch für 0 und 1.5. Je Sprache ein Modul
+  (`de.py`, `en.py`, `fr.py`, `it.py`) mit dieser Regel und den Sätzen,
+  geladen erst, wenn ein Satz in die Sprache soll.
+- **Die Prüfsprache `xx`** setzt jedes Stück einer Vorlage in ‹…›: was
+  danach ausserhalb noch deutsch ist, ging durch keine Vorlage.
+- **`aufgezaehlt`** gibt jetzt immer einen Satz: «und» und «oder» kommen
+  übersetzt an, auch zwischen Namen, die selbst keine Sätze sind.
+  `satzanfang` behält einen Satz als Satz.
+- **`SPRACHEN`** steht im Paket, `fassung.py` holt die Liste von dort;
+  `FERTIG = ("de",)` nennt, was die Seite ohne `?sprachen=alle` anbietet.
+- Ein Satz kostet gemessen 0.9 µs, das f-String 0.4 µs. Eine Vorlage wird
+  einmal zerlegt; nur eine mit eigener Angabe geht den langsameren Weg.
+- Die Typvariablen `T` in `web/speicher.py`, `core/protokoll.py`,
+  `querschnitt/werkstoffe.py` und `stabwerk/art.py` heissen jetzt
+  `Gemerkt`, `Aus`, `Angabe` und `Achswert`.
+
+---
+
 ## 2026-12-11 · Fassung 1.1.1
 
 Vom Benutzer freigegeben am 2026-12-11: die beiden Korrekturen seit 1.1,

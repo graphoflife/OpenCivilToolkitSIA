@@ -1,5 +1,5 @@
 ---
-erzeugt: 7158e1476a1e
+erzeugt: 0fd55a866818
 art: modul
 tags: [modul]
 ---
@@ -93,7 +93,7 @@ def neu_lesen(text: str) -> Dict[str, Tuple[str, ...]]
 Was eine Fassung neu bringt, aus ihrer Datei: Sprache -> Sätze.
 
 Je Sprache ein Abschnitt, «## Deutsch», «## English», «## Français»,
-«## Italiano», in dieser Reihenfolge ([[opencivil.fassung#Konstanten|SPRACHEN]]); darin je Satz
+«## Italiano», in dieser Reihenfolge ([[opencivil.core.sprache#Konstanten|SPRACHEN]]); darin je Satz
 eine Zeile «- …», mindestens eine. Ein Satz bleibt auf seiner Zeile:
 GitHub machte aus einem Umbruch darin einen Umbruch im Text. Und er ist
 reiner Text: was GitHub als Markdown deutet ([[opencivil.fassung#Konstanten|_MARKDOWN]]), stünde
@@ -146,13 +146,16 @@ Was eine Freigabe neu bringt, aus ihrem Text auf GitHub
 - `REPO = 'https://github.com/graphoflife/OpenCivilToolkitSIA'` – Wo das Werkzeug liegt, und seine Freigaben mit allem zum Herunterladen.
 - `FREIGABEN = f'{REPO}/releases'`
 - `ORDNER = Path(__file__).resolve().parents[1] / 'fassungen'` – Was jede Fassung neu bringt: `fassungen/1.1.md` und so fort.
-- `SPRACHEN = {'de': 'Deutsch', 'en': 'English', 'fr': 'Français', 'it': 'Italiano'}` – Die Sprachen, je in ihren eigenen Worten, in der Reihenfolge der Abschnitte von «Was ist neu». Mit dem Gerüst der Sprachen (Plan vom 2026-12-04, Schritt 6) zieht die Liste dorthin.
 - `_ZAHL = '(0|[1-9][0-9]*)'`
 - `_NUMMER = re.compile(f'{_ZAHL}\\.{_ZAHL}(?:\\.([1-9][0-9]*))?')`
 - `_MARKE = re.compile(f'v{_ZAHL}\\.{_ZAHL}\\.{_ZAHL}')`
 - `_MARKDOWN = re.compile('[\\\\`*~\\[\\]<>@#$&]|(?<!\\w)_|_(?!\\w)')` – Was GitHub in einem Satz anders zeigt als die Seite: Markdown und HTML, Erwähnungen («@name»), Verweise («#12»), Formeln («\$»), Zeichen wie «&lt;» – und «_» am Rand eines Wortes, das betont. Innerhalb eines Zeichens wie «a_min» bleibt «_», wie es ist.
 - `_UNSICHTBAR = ('Cc', 'Cf', 'Zl', 'Zp')` – Was man nicht sieht: Steuer- und Formatzeichen, Trenner von Zeilen und Absätzen.
 - `TRENNER = '---'` – Die Zeile im Text einer Freigabe, die «Was ist neu» von dem trennt, was darunter steht (Dateikopf).
+
+## Braucht
+
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

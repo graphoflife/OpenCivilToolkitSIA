@@ -1,5 +1,5 @@
 ---
-erzeugt: 5b63e0b0da8e
+erzeugt: 5d57d592394a
 art: modul
 tags: [modul]
 ---
@@ -118,7 +118,7 @@ Werte es liest, auch ueber mehrere Stufen
 ### Ergebnisspeicher
 
 ```python
-class Ergebnisspeicher(Generic[T])
+class Ergebnisspeicher(Generic[Gemerkt])
 ```
 
 Das Gedaechtnis zwischen zwei Anfragen.
@@ -134,13 +134,13 @@ Ablage auf der Platte waere ein zweiter Ort fuer dieselbe Wahrheit.
 #### Ergebnisspeicher.hole
 
 ```python
-def hole(self, projekt: str, kennung: str, stempel: str) -> Optional[T]
+def hole(self, projekt: str, kennung: str, stempel: str) -> Optional[Gemerkt]
 ```
 
 #### Ergebnisspeicher.hole_oder_rechne
 
 ```python
-def hole_oder_rechne(self, projekt: str, kennung: str, stempel: str, rechnen: Callable[[], T]) -> T
+def hole_oder_rechne(self, projekt: str, kennung: str, stempel: str, rechnen: Callable[[], Gemerkt]) -> Gemerkt
 ```
 
 Was [[opencivil.web.speicher#Ergebnisspeicher.hole|hole]] gibt – sonst `rechnen()`, und das gemerkt ([[opencivil.web.speicher#Ergebnisspeicher.merken|merken]]).
@@ -148,7 +148,7 @@ Was [[opencivil.web.speicher#Ergebnisspeicher.hole|hole]] gibt – sonst `rechne
 #### Ergebnisspeicher.merken
 
 ```python
-def merken(self, projekt: str, kennung: str, stempel: str, teil: T) -> None
+def merken(self, projekt: str, kennung: str, stempel: str, teil: Gemerkt) -> None
 ```
 
 #### Ergebnisspeicher.aufraeumen
@@ -285,7 +285,7 @@ das eine eigene Klasse, mit einer eigenen Beschreibung des Projekts.
 
 ## Konstanten
 
-- `T = TypeVar('T')` – Was ein Speicher je Bauteil aufbewahrt – eine Loesung oder Zeichendaten.
+- `Gemerkt = TypeVar('Gemerkt')` – Was ein Speicher je Bauteil aufbewahrt – eine Loesung oder Zeichendaten.
 - `PLAETZE = 32` – Wie viele Bauteile ein Speicher wenigstens aufbewahrt – und hoechstens, bis [[opencivil.web.speicher#Ergebnisspeicher.aufraeumen|Ergebnisspeicher.aufraeumen]] ihn auf die Bauteile eines Projekts einstellt: dann haben alle Platz. Bis 2026-12-03 blieb es bei dieser Zahl, und ein Projekt mit mehr Bauteilen verdraengte bei jeder Rechnung eines das naechste und traf nie: «Jeder Nachweis einmal», 63 Bauteile mit Nachweisen, rechnete warm 12.6 s statt 0.4 s (Benutzer: «So viele wie Bauteile»). Eine Grenze bleibt, gegen ein Gedaechtnis, das nie kleiner wird: was ein verlassenes Projekt zuruecklaesst.
 - `LOESUNGEN = Ergebnisspeicher()` – Die Loesung je Bauteil, mit Herleitung: daraus setzt die Rechnung des ganzen Projekts ihr Protokoll zusammen ([[opencivil.web.speicher#Lauf.alles|Lauf.alles]]).
 - `ANALYSEN = Ergebnisspeicher()` – Die Zeichendaten der Spannung-Dehnung-Analysen eines Bauteils, unter demselben Abdruck wie seine Loesung ([[opencivil.web.speicher#Lauf.analysen|Lauf.analysen]]).

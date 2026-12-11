@@ -44,7 +44,7 @@ from opencivil.querschnitt.werkstoffgesetz import (
     Baustahlgesetz, Gesetz, Profilblechgesetz, Spannstahlgesetz, Stahlgesetz,
 )
 
-T = TypeVar("T")
+Angabe = TypeVar("Angabe")
 
 #: Die Kennwerte, die die Nachweise eines Werkstoffs lesen -- je Art alle, die
 #: eine der Wahlen braucht. Das Rechenwerk rechnet sie ohnehin. Aus ``E_cm``
@@ -89,7 +89,8 @@ def kennwerte(stoff: Baustoff, wahl: Rechenwahl) -> Dict[str, str]:
     return stahl
 
 
-def kennzahlen(stoff: Baustoff, wahl: Rechenwahl, wert: Callable[[str], T]) -> Dict[str, T]:
+def kennzahlen(stoff: Baustoff, wahl: Rechenwahl,
+               wert: Callable[[str], Angabe]) -> Dict[str, Angabe]:
     """
     Je Rolle des Gesetzes, was ``wert`` zur Wert-ID ihres Kennwerts
     (:func:`kennwerte`) liefert: die Zahl in SI fuer :func:`stoffgesetz`, einen

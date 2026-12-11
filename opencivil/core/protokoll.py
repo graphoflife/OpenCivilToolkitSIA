@@ -625,16 +625,16 @@ class Zwischenwerte:
 # Darstellen
 # ===========================================================================
 
-T = TypeVar("T")
+Aus = TypeVar("Aus")
 
 #: Wie eine Darstellung die Bloecke setzt: je Blockart eine Funktion, die den
 #: Block bekommt. Bis 2026-10-25 bekam sie auch seine Tiefe -- die Zahl der
 #: eingeschachtelten Mitschriften, in denen er stand; die schrieb da keine
 #: Rechnung mehr.
-Tafel = Mapping[Type[Block], Callable[[Any], T]]
+Tafel = Mapping[Type[Block], Callable[[Any], Aus]]
 
 
-def darstellen(protokoll: Protokoll, tafel: Tafel[T]) -> List[T]:
+def darstellen(protokoll: Protokoll, tafel: Tafel[Aus]) -> List[Aus]:
     """
     Setzt jeden Block eines Protokolls mit der Funktion seiner Art.
 
@@ -651,7 +651,7 @@ def darstellen(protokoll: Protokoll, tafel: Tafel[T]) -> List[T]:
     sie stehen in der Formelsammlung. Hier, an der einen Stelle, durch die
     Oberflaeche und alle Berichte gehen.
     """
-    heraus: List[T] = []
+    heraus: List[Aus] = []
     for block in protokoll.nach_abschnitten():
         if isinstance(block, TextBlock) and block.erklaerung:
             continue

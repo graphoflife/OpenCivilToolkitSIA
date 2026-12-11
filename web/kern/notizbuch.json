@@ -7302,11 +7302,60 @@
       "name": "opencivil.core.sprache",
       "pfad": "Python/opencivil.core.sprache.md",
       "art": "modul",
-      "kurz": "wie das Werkzeug Woerter in einen Satz setzt.",
+      "kurz": "in welchen Sprachen das Werkzeug spricht, und wie",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.core.sprache.de",
+      "pfad": "Python/opencivil.core.sprache.de.md",
+      "art": "modul",
+      "kurz": "Deutsch, die Sprache, in der jeder Satz",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.core.sprache.en",
+      "pfad": "Python/opencivil.core.sprache.en.md",
+      "art": "modul",
+      "kurz": "die Sätze auf Englisch.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.core.sprache.fr",
+      "pfad": "Python/opencivil.core.sprache.fr.md",
+      "art": "modul",
+      "kurz": "die Sätze auf Französisch.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.core.sprache.it",
+      "pfad": "Python/opencivil.core.sprache.it.md",
+      "art": "modul",
+      "kurz": "die Sätze auf Italienisch.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.core.sprache.text",
+      "pfad": "Python/opencivil.core.sprache.text.md",
+      "art": "modul",
+      "kurz": "ein Satz, der deutsch ist und weiss, wie",
       "stichworte": [
+        "_zerlegt",
+        "_schlicht",
+        "_modul",
+        "_zahlform",
+        "_feld",
+        "_setzen",
+        "T",
+        "T.auf",
+        "Aufzaehlung",
+        "Aufzaehlung.auf",
+        "Satzanfang",
+        "Satzanfang.auf",
         "aufgezaehlt",
         "satzanfang",
-        "ist_zeichen"
+        "ist_zeichen",
+        "auf",
+        "meldung_von"
       ]
     },
     {

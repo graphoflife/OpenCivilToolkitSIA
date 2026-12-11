@@ -1,5 +1,5 @@
 ---
-erzeugt: b7e9a5e456e4
+erzeugt: f0e01e4b6887
 art: modul
 tags: [modul]
 ---
@@ -57,7 +57,7 @@ Grenzstauchung des elastisch-plastischen
 ### kennzahlen
 
 ```python
-def kennzahlen(stoff: Baustoff, wahl: Rechenwahl, wert: Callable[[str], T]) -> Dict[str, T]
+def kennzahlen(stoff: Baustoff, wahl: Rechenwahl, wert: Callable[[str], Angabe]) -> Dict[str, Angabe]
 ```
 
 Je Rolle des Gesetzes, was `wert` zur Wert-ID ihres Kennwerts
@@ -182,7 +182,6 @@ es gebaut ist ([[opencivil.querschnitt.werkstoffe#werkstoff|werkstoff]], [[openc
 
 ## Konstanten
 
-- `T = TypeVar('T')`
 - `KENNWERTE = {Baustoffart.BETON: ('f_ck', 'f_cd', 'eps_c1d', 'eps_c2d', 'f_ctm', '…` – Die Kennwerte, die die Nachweise eines Werkstoffs lesen – je Art alle, die eine der Wahlen braucht. Das Rechenwerk rechnet sie ohnehin. Aus `E_cm` entsteht der Beiwert der Parabel, wie bei der Platte, beim Knicken aus `E_cd`; der Gebrauchszustand rechnet mit `E_cm/(1+phi)`. Der Baustahl liest dazu, was ein Teil ueber 40 mm braucht ([[opencivil.querschnitt.werkstoffe#Gruppe|Gruppe]]).
 
 ## Braucht

@@ -81,7 +81,7 @@ if TYPE_CHECKING:
     from opencivil.projekt import Aufbau, Projekt
 
 #: Was ein Speicher je Bauteil aufbewahrt -- eine Loesung oder Zeichendaten.
-T = TypeVar("T")
+Gemerkt = TypeVar("Gemerkt")
 
 #: Wie viele Bauteile ein Speicher wenigstens aufbewahrt -- und hoechstens,
 #: bis :meth:`Ergebnisspeicher.aufraeumen` ihn auf die Bauteile eines
@@ -128,7 +128,7 @@ def abdruck_von(projekt: "Projekt", beschreibung: Mapping[str, Any], kennung: st
     return abdruck(beschreibung, kennung, projekt.bezuege_von(kennung))
 
 
-class Ergebnisspeicher(Generic[T]):
+class Ergebnisspeicher(Generic[Gemerkt]):
     """
     Das Gedaechtnis zwischen zwei Anfragen.
 
@@ -142,12 +142,12 @@ class Ergebnisspeicher(Generic[T]):
     """
 
     def __init__(self, plaetze: int = PLAETZE) -> None:
-        self._eintraege: Dict[Tuple[str, str], Tuple[str, T]] = {}
+        self._eintraege: Dict[Tuple[str, str], Tuple[str, Gemerkt]] = {}
         self._mindestens = self._plaetze = plaetze
         self.treffer = 0
         self.fehlgriffe = 0
 
-    def hole(self, projekt: str, kennung: str, stempel: str) -> Optional[T]:
+    def hole(self, projekt: str, kennung: str, stempel: str) -> Optional[Gemerkt]:
         eintrag = self._eintraege.get((projekt, kennung))
         if eintrag is None or eintrag[0] != stempel:
             self.fehlgriffe += 1
@@ -156,7 +156,7 @@ class Ergebnisspeicher(Generic[T]):
         return eintrag[1]
 
     def hole_oder_rechne(self, projekt: str, kennung: str, stempel: str,
-                         rechnen: Callable[[], T]) -> T:
+                         rechnen: Callable[[], Gemerkt]) -> Gemerkt:
         """Was :meth:`hole` gibt -- sonst ``rechnen()``, und das gemerkt (:meth:`merken`)."""
         teil = self.hole(projekt, kennung, stempel)
         if teil is None:
@@ -164,7 +164,7 @@ class Ergebnisspeicher(Generic[T]):
             self.merken(projekt, kennung, stempel, teil)
         return teil
 
-    def merken(self, projekt: str, kennung: str, stempel: str, teil: T) -> None:
+    def merken(self, projekt: str, kennung: str, stempel: str, teil: Gemerkt) -> None:
         platz = (projekt, kennung)
         self._eintraege.pop(platz, None)
         # Die aeltesten gehen, bis er Platz hat -- nach einem grossen Projekt

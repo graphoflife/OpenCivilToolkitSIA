@@ -1,5 +1,5 @@
 ---
-erzeugt: b5465be9d714
+erzeugt: 526541e95fdc
 art: modul
 tags: [modul]
 ---
@@ -119,7 +119,7 @@ Eine Verschiebung und eine Drehung – oder Kraft und Moment – in den Achsen d
 #### Art.je_achse
 
 ```python
-def je_achse(self, verschiebungen: Sequence[T], drehungen: Sequence[T]) -> Tuple[T, ...]
+def je_achse(self, verschiebungen: Sequence[Achswert], drehungen: Sequence[Achswert]) -> Tuple[Achswert, ...]
 ```
 
 Was je Achse des Systems gilt – etwa die Halte eines Lagers –, in
@@ -163,7 +163,6 @@ Die Achse des Systems, auf der eine Achse der Art liegt.
 ## Konstanten
 
 - `Werte = Tuple[float, ...]` – Was der Kern je Ort oder Lager abgibt: Verschiebungen, dann Drehungen – oder Kraefte, dann Momente.
-- `T = TypeVar('T')`
 - `RAUM = Art(verschiebungen=tuple(zip('xyz', ACHSEN)), drehungen=tuple(zip('xy…` – Ein System im Raum.
 - `EBENE = Art(verschiebungen=(('x', ACHSEN[0]), ('z', ACHSEN[2])), drehungen=((…` – Ein System in der x-z-Ebene – Drehungen im Gegenuhrzeigersinn, um `-y`.
 

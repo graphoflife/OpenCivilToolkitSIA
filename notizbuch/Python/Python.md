@@ -1,5 +1,5 @@
 ---
-erzeugt: 566859f5b37a
+erzeugt: 0c44372c9945
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -46,7 +46,12 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.core.protokoll]] – Mitschrift einer Berechnung.
     - [[opencivil.core.rechenobjekt]] – was ein Bauteil im Rechenwerk ist.
     - [[opencivil.core.rechenwerk]] – Registrierung und Aufloesung von Berechnungen.
-    - [[opencivil.core.sprache]] – wie das Werkzeug Woerter in einen Satz setzt.
+  - [[opencivil.core.sprache]] – in welchen Sprachen das Werkzeug spricht, und wie
+      - [[opencivil.core.sprache.de]] – Deutsch, die Sprache, in der jeder Satz
+      - [[opencivil.core.sprache.en]] – die Sätze auf Englisch.
+      - [[opencivil.core.sprache.fr]] – die Sätze auf Französisch.
+      - [[opencivil.core.sprache.it]] – die Sätze auf Italienisch.
+      - [[opencivil.core.sprache.text]] – ein Satz, der deutsch ist und weiss, wie
     - [[opencivil.core.suche]] – wo eine steigende Funktion null wird.
     - [[opencivil.core.vorgaben]] – die Zahlen, die ein Nachweis aus seiner Beschreibung liest.
     - [[opencivil.core.wahl]] – was ein Wahlfeld annehmen kann.
