@@ -1,5 +1,5 @@
 ---
-erzeugt: 3aa6448aa1a3
+erzeugt: 5debf2803eb8
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -227,6 +227,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.pfahl.boden]] – der Baugrund um einen Pfahl.
     - [[opencivil.pfahl.buch]] – die Zahlen des Buches zum Einzelpfahl.
     - [[opencivil.pfahl.erdwiderstand]] – was der Boden quer zum Pfahl hält, und wie der Pfahl quer bricht.
+    - [[opencivil.pfahl.hilfe]] – was hinter dem Fragezeichen eines Pfahls steht.
     - [[opencivil.pfahl.innen]] – der innere Widerstand eines Pfahls: sein Querschnitt.
     - [[opencivil.pfahl.innen_quer]] – der innere Widerstand eines Pfahls quer zu seiner Achse.
     - [[opencivil.pfahl.pfahl]] – ein Einzelpfahl in seinem Baugrund.

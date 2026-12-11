@@ -1,5 +1,5 @@
 ---
-erzeugt: 95d65ee251be
+erzeugt: d6ce40827b06
 art: modul
 tags: [modul]
 ---
@@ -475,6 +475,7 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 
 - `ETA_I_HOECHSTENS = 0.9` – Wie gross der Umrechnungsfaktor des inneren Widerstands höchstens ist – nur mit verlässlicher Prüfung der Integrität (SIA 267:2013, 9.5.2.4.9).
 - `ETA_I_REGEL = 0.8` – Ohne diese Prüfung, in der Regel (SIA 267:2013, 9.5.2.4.4, (51)).
+- `ADHAESION = 'am Bohrpfahl etwa 0.6 in weichem, 0.9 in steifem Ton'` – Wie gross die Adhäsion α undrainiert etwa ist – am Feld und in der Hilfe ([[opencivil.pfahl.hilfe]]).
 - `GRENZWERT_GILT = 'Der Grenzwert gilt, wenn R_a,k sehr zuverlässig bestimmt ist; sonst …` – Wann der Grenzwert von η_a gilt – am Schalter, in der Maske und in der Herleitung (SIA 267:2013, 9.5.2.2.6).
 - `_VERSUCH = 'SIA 267:2013, 9.4.4.1.3, 9.4.4.1.6'` – R_a,k aus einem Versuch: der kleinste gemessene Wert.
 - `_ABROSTUNG = Feld('dt', '\\Delta t', MM, 'Abrostung aussen', 1, 'SIA 267:2013, 9.6…`
@@ -501,6 +502,7 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 
 - [[opencivil.pfahl.achse]]
 - [[opencivil.pfahl.aussen]]
+- [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.innen]]
 - [[opencivil.pfahl.innen_quer]]
 - [[opencivil.pfahl.quer]]

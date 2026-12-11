@@ -33,11 +33,13 @@ from opencivil.material.betonstahl import STAHLSORTEN
 from opencivil.material.holz import REFERENZ_ETA_T, STOSSARTIG, TABELLE_4, Feuchteklasse, eta_t
 from opencivil.material.spannstahl import Erzeugnis, Erzeugnisart
 from opencivil.nachweis.biegung_normalkraft import Erfuellungsart
-from opencivil.nachweis.knicken import KRIECHEN
+from opencivil.nachweis.knicken import HILFE as KNICKHILFE, KRIECHEN
 from opencivil.nachweis.qa_blechverbund import EINE_RICHTUNG
 from opencivil.nachweis.rechenwahl import RECHENARTEN
 from opencivil.nachweis.rissanforderung import Rissanforderung
+from opencivil.nachweis.spannungsbegrenzung import HILFE as STAHLSPANNUNGSHILFE
 from opencivil.pfahl.boden import Mantel
+from opencivil.pfahl.hilfe import HILFE as PFAHLHILFE
 from opencivil.pfahl.pfahl import (
     Abscheren, Grundlage, Kopf, Pfahlart, Spitze, Tragglied, Umrechnung,
 )
@@ -189,8 +191,11 @@ def katalog() -> dict:
             for name, a in MATERIALARTEN.items()
         },
         # Der graue Satz zum Kriechen im Fenster des Knickens, je nachdem, ob
-        # φ über null ist -- derselbe Wortlaut wie in der Herleitung.
-        "knicken": {"kriechen": dict(KRIECHEN)},
+        # φ über null ist -- derselbe Wortlaut wie in der Herleitung --, und
+        # die Hilfe des Kapitels, mit den Vorgaben aus dem Kern.
+        "knicken": {"kriechen": dict(KRIECHEN), "hilfe": KNICKHILFE},
+        # Die Hilfe der beiden Kapitel der Stahlspannung, ebenso.
+        "stahlspannung": {"hilfe": STAHLSPANNUNGSHILFE},
         "erfuellungsarten": stellungen(Erfuellungsart),
         # Die Stahlprofile, fuer Balkensystem und Querschnittsanalyse: je
         # Reihe ihre Namen in der Folge der Tabelle -- die Masse kennt nur
@@ -269,6 +274,8 @@ def katalog() -> dict:
             "tragglieder": stellungen(Tragglied, bild="tragglied"),
             "koepfe": stellungen(Kopf, bild="kopf"),
             "grundlagen": stellungen(Grundlage, versuch=lambda g: g.aus_versuch),
+            # Die Hilfe je Kapitel, mit den Zahlen, mit denen der Kern rechnet.
+            "hilfe": PFAHLHILFE,
         },
         # Die Wahlen eines Gebaeudes im Erdbeben -- je ein Schalter, das Wort
         # auf dem Knopf, darueber, was es heisst und gibt --, dazu je

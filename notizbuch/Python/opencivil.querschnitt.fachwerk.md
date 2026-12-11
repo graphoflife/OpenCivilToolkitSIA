@@ -1,5 +1,5 @@
 ---
-erzeugt: 0667b03e2fae
+erzeugt: 9ddc43c50af0
 art: modul
 tags: [modul]
 ---
@@ -140,6 +140,7 @@ hergibt.
 - [[opencivil.nachweis.qa_kennzahlen]]
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.nachweis.schubwandnachweis]]
+- [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.innen_quer]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.querschnitt.analyse]]

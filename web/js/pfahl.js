@@ -24,8 +24,8 @@
  * ein zweites Mal. Gerechnet wird nichts: die Widerstände und die Federn am
  * Kopf stehen rechts in der Zusammenfassung, die Situation und die Verläufe
  * über die Tiefe unter «Diagramme». Einheiten und Grenzen kommen aus dem
- * Katalog (`katalog.felder`), die Stellungen der Schalter ebenso
- * (`katalog.pfahl`).
+ * Katalog (`katalog.felder`), die Stellungen der Schalter und die Hilfe je
+ * Kapitel ebenso (`katalog.pfahl`).
  */
 
 import {
@@ -41,76 +41,6 @@ import {
 import {
   ausVorlage, eintragAendern, feldangabe, katalog, stellung, stellungWort,
 } from './zustand.js';
-
-const HILFE = {
-  pfahl: {
-    zeilen: [
-      ['Tiefen', 'ab Oberkante Terrain nach unten: der Kopf in t_K, der Fuss in t_K + L, das Grundwasser in t_w'],
-      ['D', 'beim Bohrpfahl verrohrt aussen an der Verrohrung, unverrohrt der des Bohrwerkzeugs (SIA 267:2013, 9.5.2.4.7); beim Mikropfahl der des Verpresskörpers'],
-    ],
-  },
-  querschnitt: {
-    zeilen: [
-      ['η_i', 'Umrechnungsfaktor des inneren Widerstands, in der Regel höchstens 0.8, mit verlässlicher Prüfung der Integrität bis 0.9 (SIA 267:2013, 9.5.2.4.4, 9.5.2.4.9)'],
-      ['Mikropfahl', 'es trägt nur das Tragglied aus Stahl, aussen um die Abrostung Δt verkleinert'],
-      ['M im Pfahl', 'in jeder Tiefe |M| ≤ η_i·M_Rd(N/η_i), mit der Normalkraft dort; im Bohrpfahl um die Längszugkraft aus der Querkraft vermindert, F_tVd = |V|·cot α (SIA 262:2025, 4.3.3.4.11)'],
-      ['V im Pfahl', 'Bohrpfahl: Fachwerk mit z = 0.9·d, die Wendel zu 70 % von Bügeln (SIA 262:2025, 4.3.3.4.4), α 30° bis 45°, unter Zug ab 40°; Mikropfahl: A_v·f_yd/√3 mit A_v = 2·A/π (SIA 263:2013, 5.1.4.1) – beides mal η_i'],
-    ],
-    formel: 'R_i,d = η_i·R_mat,d',
-  },
-  grundwasser: {
-    zeilen: [
-      ['t_w', 'ab Oberkante Terrain bis zum höchsten Grundwasserspiegel; darunter zählt in den Schichten γ − γ_w'],
-      ['Wasser', 'eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast, beim Wasser 10 kN/m³'],
-    ],
-  },
-  aussen: {
-    zeilen: [
-      ['η_a', 'Umrechnungsfaktor des äusseren Widerstands, höchstens 0.7 aus einer Berechnung, 0.9 aus Erfahrung oder einem dynamischen Versuch, 1.0 aus einem statischen Versuch (SIA 267:2013, 9.5.2.2.5); kleiner, wo die Zuverlässigkeit nicht hoch ist (9.5.2.2.6)'],
-      ['γ_M,a', '1.3 auf Druck, 1.6 auf Zug (SIA 267:2013, 9.5.2.2.4) – fest, keine Eingabe'],
-    ],
-    formel: 'R_a,d = η_a·(R_b,k + R_s,k)/γ_M,a',
-  },
-  fuss: {
-    zeilen: [
-      ['Fuss', 'drainiert (c·N_c + σ\'_v·N_q)·X mit X aus Bild 12.4, undrainiert s_u·N_c mit N_c ≤ 9 aus Bild 12.5 (Kap. 12.5); örtliches Abscheren mit 2/3 von φ\'_k und c\'_k (Kap. 9.2.7)'],
-    ],
-  },
-  querlast: {
-    zeilen: [
-      ['Kopf', 'frei drehbar: ein Moment am Kopf ist Einwirkung; eingespannt, etwa in einer steifen Pfahlkopfplatte: der Kopf dreht sich nicht, das Moment dort ist Reaktion'],
-      ['t_red', 'bis in diese Tiefe unter Terrain wächst die Bettung quer linear von null an – die Norm verlangt nur, sie nahe der Oberfläche abzumindern (SIA 267:2013, 9.5.4.5)'],
-      ['R_tr,k', 'Widerstand quer: der kleinste Bruch – der ganze Pfahl gedreht oder verschoben, oder ein Gelenk, wo das Moment den Biegewiderstand erreicht (SIA 267:2013, 9.4.4.2.2); der Biegewiderstand mit f_ck und f_yk, mal η_i'],
-      ['η_a,tr', 'Umrechnungsfaktor quer: R_tr,k wird immer gerechnet, also höchstens 0.7 (SIA 267:2013, 9.5.2.3.2, 9.5.2.2.5)'],
-      ['γ_M,a quer', '1.4, der kleinste Wert der Norm (SIA 267:2013, 9.5.2.3.1, (49)) – fest, keine Eingabe'],
-      ['Bettung', 'in keiner Tiefe darf die Bettungskraft der Verläufe den Erdwiderstand p_E,d = η_a,tr·p_E,k/1.4 übersteigen (SIA 267:2013, 9.5.4.5)'],
-    ],
-    formel: 'R_tr,d = η_a,tr·R_tr,k/γ_M,a',
-  },
-  schichten: {
-    zeilen: [
-      ['Folge', 'vom Terrain an nach unten; unter dem Fuss muss noch Boden sein'],
-      ['γ', 'eine Raumlast über und unter dem Wasser; darunter zählt γ − γ_w'],
-      ['drainiert', 'q_s,k = K·σ\'_v·tan δ, mit δ = k_δ·φ\'_k; rau δ ≈ φ\'_k, K an einem Bohrpfahl höchstens etwa K₀ = 1 − sin φ\'_k (Kap. 12.5)'],
-      ['undrainiert', 'q_s,k = α·s_u,k; am Bohrpfahl α ≈ 0.6 in weichem, 0.9 in steifem Ton (Kap. 12.5)'],
-      ['eingegeben', 'q_s,k, etwa aus dem geotechnischen Bericht; eine Schicht, die nicht trägt, mit null – sie hat dann auch längs keine Feder'],
-      ['E_s,k', 'Verformungsmodul: am Mantel die Feder 0.42·E_s,k, am Fuss 4.5·E_s,k (Cassan, Kap. 12.8), quer k_s = E_s,k/D (SIA 267:2013, 9.5.4.5, (53)); in der Tragsicherheit E_s,k/1.5 (5.3.2.5)'],
-      ['quer', 'Erdwiderstand p_E,k: vorne passiv, hinten aktiv, nach Rankine ohne Reibung am Pfahl – drainiert mit φ\'_k und c\'_k (Kap. 9.3.5), undrainiert mit s_u,k (Kap. 9.3.6) –, beides auf der Breite 3·D (Kap. 10.8)'],
-    ],
-    formel: 'R_s,k = π·D·Σ h·q_s,k',
-  },
-  einwirkungen: {
-    zeilen: [
-      ['N_Ed', 'Normalkraft am Pfahlkopf, Druck positiv, Zug negativ'],
-      ['H_Ed', 'Querkraft am Pfahlkopf'],
-      ['M_Ed', 'Moment am frei drehbaren Kopf, positiv, wenn es dreht wie H_Ed über dem Kopf; am eingespannten Kopf ist das Moment Reaktion'],
-      ['Druck', 'N_Ed ≤ R_a,d und N_Ed ≤ R_i,d'],
-      ['Zug', 'Z_Ed = −N_Ed ≤ R_a,d,Z (nur der Mantel) und ≤ R_i,d,Z (nur der Stahl)'],
-      ['Quer', '|H_Ed| ≤ R_tr,d, dazu in jeder Tiefe die Bettungskraft ≤ p_E,d; ein Moment ohne Querkraft prüft nur die Bettungskraft'],
-    ],
-    formel: 'E_d ≤ R_d (SIA 267:2013, 9.5.3.1, (52))',
-  },
-};
 
 const aenderer = (t) => (veraenderer) => eintragAendern(t.kennung, veraenderer);
 
@@ -130,6 +60,15 @@ function ausVersuch(t) {
 /** Das Wort einer Stellung, wie der Katalog es nennt: «gerechnet», «frei drehbar». */
 function wortVon(liste, wert) {
   return stellungWort(katalog('pfahl', liste), wert);
+}
+
+/**
+ * Was hinter dem Fragezeichen eines Kapitels steht, wie der Kern es sagt
+ * (opencivil/pfahl/hilfe.py): mit den Zahlen, mit denen er rechnet. Bis
+ * 2026-12-11 stand die Tafel hier und schrieb sie ab.
+ */
+function hilfeVon(kapitel) {
+  return katalog('pfahl', 'hilfe', kapitel);
 }
 
 /** Was eine Stellung bewirkt, wie der Katalog es sagt -- grau unter ihrem Schalter. */
@@ -185,7 +124,7 @@ function schichtKarte(t, i) {
 const SCHICHTEN = {
   schluessel: 'schichten',
   name: 'Schichten', titel: 'Schichten',
-  hilfe: HILFE.schichten,
+  hilfe: () => hilfeVon('schichten'),
   inhalt: (t) => [
     ausVersuch(t) ? el('div.leer', {
       text: 'R_a,k kommt aus dem Versuch: die Schichten gehen nicht in den äusseren Widerstand ein.',
@@ -228,7 +167,7 @@ function kombinationZeile(t, i) {
 const EINWIRKUNGEN = {
   schluessel: 'kombinationen',
   name: 'Einwirkungen', titel: 'Einwirkungen',
-  hilfe: HILFE.einwirkungen,
+  hilfe: () => hilfeVon('einwirkungen'),
   inhalt: (t) => [el('div.unterkapitel', {}, [
     t.kombinationen.length
       ? fallkopf(kraefte(t).map(([schluessel]) => [schluessel.replace('_Ed', '_{Ed}'),
@@ -262,9 +201,9 @@ function kapitel(t) {
   const stahl = material('stahl', bohrpfahl ? 'Längsbewehrung' : 'Stahl');
   const wasser = material('wasser', 'Wasser');
   const kacheln = [
-    gruppenkapitel(vorgaben, 'Pfahl', { zeichen: 'pfahl', werte: ['D', 'L'], hilfe: HILFE.pfahl }),
+    gruppenkapitel(vorgaben, 'Pfahl', { zeichen: 'pfahl', werte: ['D', 'L'], hilfe: hilfeVon('pfahl') }),
     gruppenkapitel(vorgaben, 'Querschnitt', {
-      zeichen: 'pfahlquerschnitt', werte: ['n', 'phi_l', 'd_a', 't_r'], hilfe: HILFE.querschnitt,
+      zeichen: 'pfahlquerschnitt', werte: ['n', 'phi_l', 'd_a', 't_r'], hilfe: hilfeVon('querschnitt'),
       vor: [beton?.zeile, stahl.zeile,
         bohrpfahl ? null : feld('Tragglied', schalter(t.tragglied, 'tragglieder', setzen('tragglied'),
           'Ein Stahlrohr oder ein Vollstab'), '')],
@@ -272,13 +211,13 @@ function kapitel(t) {
     }),
     SCHICHTEN,
     gruppenkapitel(vorgaben, 'Grundwasser', {
-      zeichen: 'grundwasser', werte: ['t_w'], hilfe: HILFE.grundwasser,
+      zeichen: 'grundwasser', werte: ['t_w'], hilfe: hilfeVon('grundwasser'),
       nach: [wasser.zeile],
       fehlt: wasser.fehlt,
     }),
     gruppenkapitel(vorgaben, 'Äusserer Widerstand', {
       zeichen: 'widerstand', wort: wortVon('grundlagen', t.grundlage), werte: ['eta_a'],
-      hilfe: HILFE.aussen,
+      hilfe: hilfeVon('aussen'),
       vor: [wahlBlock('Grundlage', schalter(t.grundlage, 'grundlagen', setzen('grundlage'),
         'Worauf R_a,k beruht – danach richtet sich, wie gross η_a höchstens ist')),
       wahlBlock([span('\\eta_a')], schalter(t.umrechnung, 'umrechnungen', setzen('umrechnung'),
@@ -286,7 +225,7 @@ function kapitel(t) {
       erklaerungVon('umrechnungen', t.umrechnung)],
     }),
     gruppenkapitel(vorgaben, 'Fuss', ausVersuch(t) ? { zeichen: 'pfahlfuss' } : {
-      zeichen: 'pfahlfuss', wort: wortVon('spitzen', t.spitze), werte: ['q_b'], hilfe: HILFE.fuss,
+      zeichen: 'pfahlfuss', wort: wortVon('spitzen', t.spitze), werte: ['q_b'], hilfe: hilfeVon('fuss'),
       vor: [wahlBlock('Spitzendruck', schalter(t.spitze, 'spitzen', setzen('spitze'),
         'Ob und wie der Fuss trägt'))],
       nach: t.spitze === 'rechnen'
@@ -295,7 +234,7 @@ function kapitel(t) {
         : [],
     }),
     gruppenkapitel(vorgaben, 'Querlast', {
-      zeichen: 'querlast', wort: wortVon('koepfe', t.kopf), hilfe: HILFE.querlast,
+      zeichen: 'querlast', wort: wortVon('koepfe', t.kopf), hilfe: hilfeVon('querlast'),
       vor: [feld('Kopf', schalter(t.kopf, 'koepfe', setzen('kopf'),
         'Wie der Pfahlkopf gehalten ist'), '')],
     }),

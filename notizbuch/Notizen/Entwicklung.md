@@ -382,9 +382,8 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     λ_rel,0 = 0.3, beim Pfahl 0.42 und 4.5 (Cassan), γ_E = 1.5, b' = 3·D und
     γ_M,a = 1.4. Φ und χ schreibt `protokoll_abminderung`, ω
     `protokoll_omega` (`qa_stahl_stabilitaet.py`), für Stahl und Verbund;
-    vorher stand jede der Formeln zwei- oder dreimal da. Die Hilfe in
-    `pfahl.js` nennt die Zahlen des Pfahls noch selbst – sie kommt mit 5.9
-    aus dem Kern.
+    vorher stand jede der Formeln zwei- oder dreimal da. Die Hilfe des
+    Pfahls nennt sie seit 5.9 ebenso.
   - Neu rechnet der Schnappschuss jede Formel seiner beiden Projekte mit
     ihren Zahlen nach, mit dem Formelbaum der Kurzform
     (`test_jede_formel_rechnet_was_sie_zeigt`). Mit λ̄_0 = 0.25 statt 0.2 in
@@ -1144,8 +1143,8 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Streifen und Ergebnisbilder zweier Decken samt Träger, das Bild der
     Konsole und die Zettel. Alles gleich, ausser dem Zettel am Rand und
     höchstens 0.2 Bildpunkten in zwei Ansichten des Raums.
-- **5.9 Was fehlt und wie ein eigenes Material heisst, sagt je eine Regel**
-  (2026-12-11).
+- **5.9 Was fehlt, wie ein eigenes Material heisst und was die Hilfe
+  sagt, steht je an einer Stelle** (2026-12-11).
   - «– noch kein Beton oder keine Flüssigkeit im Projekt –» setzte die
     Seite selbst zusammen, nach derselben Regel wie der Kern (`keines`),
     ohne Test. Jetzt hängt der Kern den fertigen Satz an jedes Feld, das
@@ -1165,6 +1164,37 @@ Der Plan steht in [[TODO]] unter «Umbau: Befunde der Strukturdurchsicht vom
     Profilblechstahl im Projekt –»), die Listen der Vorlagen samt
     Aufbeton und das Fenster für Beton, Betonstahl, Holz und Flüssigkeit;
     nach dem Anlegen von BE1 bietet es BE2 an.
+  - **Die Hilfe hinter dem Fragezeichen** schrieb ab, womit der Kern
+    rechnet. Beim Knicken stand «Vorgabe Bemessung (f_cd, f_yd)» und
+    «Vorgabe 0.85·x» in der Seite, bei den Stahlspannungen
+    «charakteristisch (f_ck, f_yk), präzise» und «f_yd − 80 N/mm²»; beim
+    Pfahl stand jede Zahl in einer Tafel von 70 Zeilen in `pfahl.js`:
+    0.42 und 4.5 nach Cassan, γ_E = 1.5, 3·D, γ_M,a, η_i, η_a, z = 0.9·d,
+    70 % der Wendel, 30° bis 45°, N_c ≤ 9, 2/3 beim Abscheren und
+    10 kN/m³ für das Wasser. Hätte jemand eine Konstante geändert, hätte
+    die Hilfe das Alte gesagt.
+  - Jetzt steht die Hilfe neben dem, was sie beschreibt: beim Knicken
+    neben seinen Wahlen (`HILFE` in `knicken.py`), bei den
+    Stahlspannungen neben ihrer Vorgabe und `FLIESSABSTAND`
+    (`spannungsbegrenzung.py`), beim Pfahl in `opencivil/pfahl/hilfe.py`
+    aus den Konstanten und den Kapiteln des Buches (`buch.KAP_*`). Die
+    Seite liest sie aus dem Katalog; was beim Bauteil anders ist, fügt sie
+    wie bisher an. Den Wertesatz nennt `Werkstoffsatz.mit_kennwerten`
+    («Bemessung (f_cd, f_yd)»), die Adhäsion «0.6 in weichem, 0.9 in
+    steifem Ton» steht einmal, `ADHAESION`, für das Feld und die Hilfe.
+  - Was der Benutzer sieht, bleibt Wort für Wort gleich, ausser drei
+    Verweisen, die jetzt aus ihren Konstanten kommen und dadurch
+    vollständiger sind: «(Kap. 12.5, Bild 12.4)» statt «aus Bild 12.4»
+    am Fuss, «(Kap. 9.2.7, 12.5)» beim Abscheren und «(SIA 267:2013,
+    5.3.2.5)» statt «(5.3.2.5)» bei γ_E. Die Adhäsion heisst «etwa 0.6»
+    wie am Feld, statt «α ≈ 0.6».
+  - Ein Test ändert die Konstanten des Pfahls zum Schein und prüft, dass
+    die Hilfe die neuen Zahlen nennt (`test_hilfe_aus_dem_kern.py`). Im
+    Browser geprüft: Knicken, beide Stahlspannungen der Platte und alle
+    acht Kapitel des Pfahls.
+  - Die Hilfe der übrigen Apps nennt Zahlen des Kerns noch selbst; das
+    steht als offener Punkt unter 5.9 in [[TODO]], mit der Empfehlung, es
+    mit den Sprachen zu tun.
 
 ---
 

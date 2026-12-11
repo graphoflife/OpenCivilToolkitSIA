@@ -1,5 +1,5 @@
 ---
-erzeugt: c0bb461b0ba5
+erzeugt: aebcd27c4087
 art: modul
 tags: [modul]
 ---
@@ -559,6 +559,7 @@ print(erg.einheiten)       # {'f_ck': N/mm^2, 'gamma_c': -}
 - [[opencivil.nachweis.verformung]]
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.boden]]
+- [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.innen]]
 - [[opencivil.pfahl.innen_quer]]
 - [[opencivil.pfahl.pfahl]]

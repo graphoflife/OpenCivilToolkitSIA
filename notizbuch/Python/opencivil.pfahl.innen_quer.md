@@ -1,5 +1,5 @@
 ---
-erzeugt: f5f08e7c98ec
+erzeugt: 545e15240dec
 art: modul
 tags: [modul]
 ---
@@ -238,6 +238,7 @@ In jeder Tiefe \|V\| gegen V_Rd – massgebend die knappste.
 
 ## Gebraucht von
 
+- [[opencivil.pfahl.hilfe]]
 - [[opencivil.projekt.aufbau.pfahl]]
 - [[opencivil.web.pfahldaten]]
 

@@ -11091,6 +11091,15 @@
       ]
     },
     {
+      "name": "opencivil.pfahl.hilfe",
+      "pfad": "Python/opencivil.pfahl.hilfe.md",
+      "art": "modul",
+      "kurz": "was hinter dem Fragezeichen eines Pfahls steht.",
+      "stichworte": [
+        "_wasser"
+      ]
+    },
+    {
       "name": "opencivil.pfahl.innen",
       "pfad": "Python/opencivil.pfahl.innen.md",
       "art": "modul",
@@ -13033,6 +13042,7 @@
         "Werkstoffsatz.beschriftung",
         "Werkstoffsatz.kurz",
         "Werkstoffsatz.kuerzel",
+        "Werkstoffsatz.mit_kennwerten",
         "Werkstoffsatz.widerstandsindex",
         "Werkstoffsatz.aus",
         "Werkstoffsatz.festigkeit",

@@ -138,6 +138,25 @@ KRIECHZAHL = 2.0
 VERFORMUNG = Rechenwahl(kriechzahl=KRIECHZAHL, arten=Rechenarten.alle(Rechenart.PARABEL))
 WIDERSTAND = Rechenwahl(arten=Rechenarten.alle(Rechenart.BLOCK))
 
+#: Was hinter dem Fragezeichen des Kapitels «Knicken» steht, bei Platte und
+#: Querschnittsanalyse gleich; jedes Bauteil fuegt seine Zeilen an
+#: (``katalog.knicken.hilfe``). Die Vorgaben nennt sie aus :data:`VERFORMUNG`
+#: und :data:`WIDERSTAND`. Bis 2026-12-11 stand sie in web/js/nachweise.js
+#: und schrieb sie ab.
+HILFE = {
+    "zeilen": [
+        ["Weg", "verformtes System: e_0d + e_1d + e_2d, iteriert über die Krümmung"],
+        ["N_Rd", "grösste Druckkraft mit Gleichgewichtslage"],
+        ["Verformung", f"e_2d immer {VERFORMUNG.arten.vorgabe.kurz}; φ und Werte nach Wahl, "
+                       f"Vorgabe {VERFORMUNG.saetze.vorgabe.mit_kennwerten}"],
+        ["Widerstand", "Rechenwahl für N_Rd(M_Ed = N_Ed·e_tot), ohne Handrechnung; Vorgabe "
+                       f"{WIDERSTAND.arten.vorgabe.kurz}, {WIDERSTAND.saetze.vorgabe.kurz}"],
+        ["φ", f"je Wahl, nur {Rechenart.PARABEL.kurz} → E_c,eff = E_cd / (1 + φ) in der "
+              "Verformung, E_cm / (1 + φ) im Widerstand"],
+    ],
+    "formel": "α_eff = N_Rd / |N_Ed|",
+}
+
 #: Groesste Zahl an Durchlaeufen der Ausmitten-Iteration.
 DURCHLAEUFE = 40
 

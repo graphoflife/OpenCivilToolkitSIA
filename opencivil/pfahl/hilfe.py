@@ -1,0 +1,162 @@
+"""
+opencivil/pfahl/hilfe.py -- was hinter dem Fragezeichen eines Pfahls steht.
+
+VERANTWORTUNG:
+Die Hilfe je Kapitel der Maske eines Pfahls -- Pfahl, Querschnitt,
+Grundwasser, äusserer Widerstand, Fuss, Querlast, Schichten,
+Einwirkungen --, je mit ihren Zeilen und, wo es eine gibt, der Formel. Die
+Seite zeigt sie nur (web/js/pfahl.js, ``katalog.pfahl.hilfe``).
+
+EINE STELLE:
+Jede Zahl darin ist die Konstante, mit der der Kern rechnet, jeder Verweis
+auf das Buch der aus :mod:`opencivil.pfahl.buch`. Bis 2026-12-11 stand die
+Hilfe in der Seite und schrieb sie ab (TODO vom 2026-11-15, Punkt 5).
+"""
+
+from __future__ import annotations
+
+from fractions import Fraction
+from typing import Dict
+
+from opencivil.core.einheiten import KN_PRO_M3, knapp
+from opencivil.material.basis import ERDBESCHLEUNIGUNG
+from opencivil.material.fluessigkeit import FLUESSIGKEIT_VORLAGEN, FLUESSIGKEITSSORTEN
+from opencivil.pfahl import buch
+from opencivil.pfahl.aussen import GAMMA_M
+from opencivil.pfahl.innen_quer import HEBELARM, WENDEL
+from opencivil.pfahl.pfahl import ADHAESION, ETA_I_HOECHSTENS, ETA_I_REGEL, Grundlage
+from opencivil.pfahl.quer import GAMMA_M_QUER, GAMMA_M_QUER_REFERENZ
+from opencivil.pfahl.steifigkeit import GAMMA_E, GAMMA_E_REFERENZ
+from opencivil.querschnitt.fachwerk import ALPHA_MAX, ALPHA_MIN, ALPHA_ZUG
+
+
+def _wasser() -> str:
+    """Was das Wasser wiegt, ρ·g -- so, wie die Flüssigkeit es rechnet."""
+    raumlast = next(v for v in FLUESSIGKEIT_VORLAGEN if v.kurzname == "gamma_fl")
+    gamma = raumlast.funktion(FLUESSIGKEITSSORTEN["Wasser"].werte()["rho_fl"], ERDBESCHLEUNIGUNG)
+    return f"{knapp(gamma.in_einheit(KN_PRO_M3), 1)} {KN_PRO_M3.beschriftung}"
+
+
+def _eta(grundlage: Grundlage) -> str:
+    return f"{grundlage.eta_grenze:.1f}"
+
+
+#: Der Teil von φ'_k und c'_k beim örtlichen Abscheren, als Bruch: «2/3».
+_ABSCHEREN = Fraction(buch.ABSCHEREN).limit_denominator(12)
+
+#: Was ein Kapitel zeigt: ``zeilen`` je Zeichen und Satz, dazu ``formel``.
+HILFE: Dict[str, dict] = {
+    "pfahl": {
+        "zeilen": [
+            ["Tiefen", "ab Oberkante Terrain nach unten: der Kopf in t_K, der Fuss in t_K + L, "
+                       "das Grundwasser in t_w"],
+            ["D", "beim Bohrpfahl verrohrt aussen an der Verrohrung, unverrohrt der des "
+                  "Bohrwerkzeugs (SIA 267:2013, 9.5.2.4.7); beim Mikropfahl der des "
+                  "Verpresskörpers"],
+        ],
+    },
+    "querschnitt": {
+        "zeilen": [
+            ["η_i", f"Umrechnungsfaktor des inneren Widerstands, in der Regel höchstens "
+                    f"{ETA_I_REGEL:.1f}, mit verlässlicher Prüfung der Integrität bis "
+                    f"{ETA_I_HOECHSTENS:.1f} (SIA 267:2013, 9.5.2.4.4, 9.5.2.4.9)"],
+            ["Mikropfahl", "es trägt nur das Tragglied aus Stahl, aussen um die Abrostung Δt "
+                           "verkleinert"],
+            ["M im Pfahl", "in jeder Tiefe |M| ≤ η_i·M_Rd(N/η_i), mit der Normalkraft dort; im "
+                           "Bohrpfahl um die Längszugkraft aus der Querkraft vermindert, "
+                           "F_tVd = |V|·cot α (SIA 262:2025, 4.3.3.4.11)"],
+            ["V im Pfahl", f"Bohrpfahl: Fachwerk mit z = {HEBELARM:.1f}·d, die Wendel zu "
+                           f"{round(WENDEL * 100)} % von Bügeln (SIA 262:2025, 4.3.3.4.4), "
+                           f"α {ALPHA_MIN}° bis {ALPHA_MAX}°, unter Zug ab {ALPHA_ZUG}°; "
+                           "Mikropfahl: A_v·f_yd/√3 mit A_v = 2·A/π (SIA 263:2013, 5.1.4.1) "
+                           "– beides mal η_i"],
+        ],
+        "formel": "R_i,d = η_i·R_mat,d",
+    },
+    "grundwasser": {
+        "zeilen": [
+            ["t_w", "ab Oberkante Terrain bis zum höchsten Grundwasserspiegel; darunter zählt "
+                    "in den Schichten γ − γ_w"],
+            ["Wasser", "eine Flüssigkeit aus den Materialien; γ_w ist ihre Raumlast, beim "
+                       f"Wasser {_wasser()}"],
+        ],
+    },
+    "aussen": {
+        "zeilen": [
+            ["η_a", "Umrechnungsfaktor des äusseren Widerstands, höchstens "
+                    f"{_eta(Grundlage.BERECHNUNG)} aus einer Berechnung, "
+                    f"{_eta(Grundlage.ERFAHRUNG)} aus Erfahrung oder einem dynamischen "
+                    f"Versuch, {_eta(Grundlage.STATISCH)} aus einem statischen Versuch "
+                    "(SIA 267:2013, 9.5.2.2.5); kleiner, wo die Zuverlässigkeit nicht hoch "
+                    "ist (9.5.2.2.6)"],
+            ["γ_M,a", f"{GAMMA_M[True][0]:.1f} auf Druck, {GAMMA_M[False][0]:.1f} auf Zug "
+                      "(SIA 267:2013, 9.5.2.2.4) – fest, keine Eingabe"],
+        ],
+        "formel": "R_a,d = η_a·(R_b,k + R_s,k)/γ_M,a",
+    },
+    "fuss": {
+        "zeilen": [
+            ["Fuss", f"drainiert (c·N_c + σ'_v·N_q)·X ({buch.KAP_SPITZE}), undrainiert s_u·N_c "
+                     f"mit N_c ≤ {knapp(max(buch.NC_WERTE), 2)} ({buch.KAP_SPITZE_UNDRAINIERT}); "
+                     f"örtliches Abscheren mit {_ABSCHEREN} von φ'_k und c'_k "
+                     f"({buch.KAP_ABSCHEREN})"],
+        ],
+    },
+    "querlast": {
+        "zeilen": [
+            ["Kopf", "frei drehbar: ein Moment am Kopf ist Einwirkung; eingespannt, etwa in "
+                     "einer steifen Pfahlkopfplatte: der Kopf dreht sich nicht, das Moment dort "
+                     "ist Reaktion"],
+            ["t_red", "bis in diese Tiefe unter Terrain wächst die Bettung quer linear von null "
+                      "an – die Norm verlangt nur, sie nahe der Oberfläche abzumindern "
+                      "(SIA 267:2013, 9.5.4.5)"],
+            ["R_tr,k", "Widerstand quer: der kleinste Bruch – der ganze Pfahl gedreht oder "
+                       "verschoben, oder ein Gelenk, wo das Moment den Biegewiderstand erreicht "
+                       "(SIA 267:2013, 9.4.4.2.2); der Biegewiderstand mit f_ck und f_yk, "
+                       "mal η_i"],
+            ["η_a,tr", "Umrechnungsfaktor quer: R_tr,k wird immer gerechnet, also höchstens "
+                       f"{_eta(Grundlage.BERECHNUNG)} (SIA 267:2013, 9.5.2.3.2, 9.5.2.2.5)"],
+            ["γ_M,a quer", f"{GAMMA_M_QUER:.1f}, der kleinste Wert der Norm "
+                           f"({GAMMA_M_QUER_REFERENZ}) – fest, keine Eingabe"],
+            ["Bettung", "in keiner Tiefe darf die Bettungskraft der Verläufe den Erdwiderstand "
+                        f"p_E,d = η_a,tr·p_E,k/{GAMMA_M_QUER:.1f} übersteigen "
+                        "(SIA 267:2013, 9.5.4.5)"],
+        ],
+        "formel": "R_tr,d = η_a,tr·R_tr,k/γ_M,a",
+    },
+    "schichten": {
+        "zeilen": [
+            ["Folge", "vom Terrain an nach unten; unter dem Fuss muss noch Boden sein"],
+            ["γ", "eine Raumlast über und unter dem Wasser; darunter zählt γ − γ_w"],
+            ["drainiert", "q_s,k = K·σ'_v·tan δ, mit δ = k_δ·φ'_k; rau δ ≈ φ'_k, K an einem "
+                          "Bohrpfahl höchstens etwa K₀ = 1 − sin φ'_k "
+                          f"({buch.KAP_MANTEL})"],
+            ["undrainiert", f"q_s,k = α·s_u,k; {ADHAESION} ({buch.KAP_MANTEL})"],
+            ["eingegeben", "q_s,k, etwa aus dem geotechnischen Bericht; eine Schicht, die nicht "
+                           "trägt, mit null – sie hat dann auch längs keine Feder"],
+            ["E_s,k", "Verformungsmodul: am Mantel die Feder "
+                      f"{knapp(buch.CASSAN_MANTEL, 3)}·E_s,k, am Fuss "
+                      f"{knapp(buch.CASSAN_FUSS, 3)}·E_s,k (Cassan, {buch.KAP_FEDERN}), "
+                      "quer k_s = E_s,k/D (SIA 267:2013, 9.5.4.5, (53)); in der Tragsicherheit "
+                      f"E_s,k/{GAMMA_E:.1f} ({GAMMA_E_REFERENZ})"],
+            ["quer", "Erdwiderstand p_E,k: vorne passiv, hinten aktiv, nach Rankine ohne "
+                     f"Reibung am Pfahl – drainiert mit φ'_k und c'_k ({buch.KAP_ERDDRUCK}), "
+                     f"undrainiert mit s_u,k ({buch.KAP_ERDDRUCK_UNDRAINIERT}) –, beides auf "
+                     f"der Breite {knapp(buch.BREITE_SCHMAL, 2)}·D ({buch.KAP_SCHMAL})"],
+        ],
+        "formel": "R_s,k = π·D·Σ h·q_s,k",
+    },
+    "einwirkungen": {
+        "zeilen": [
+            ["N_Ed", "Normalkraft am Pfahlkopf, Druck positiv, Zug negativ"],
+            ["H_Ed", "Querkraft am Pfahlkopf"],
+            ["M_Ed", "Moment am frei drehbaren Kopf, positiv, wenn es dreht wie H_Ed über dem "
+                     "Kopf; am eingespannten Kopf ist das Moment Reaktion"],
+            ["Druck", "N_Ed ≤ R_a,d und N_Ed ≤ R_i,d"],
+            ["Zug", "Z_Ed = −N_Ed ≤ R_a,d,Z (nur der Mantel) und ≤ R_i,d,Z (nur der Stahl)"],
+            ["Quer", "|H_Ed| ≤ R_tr,d, dazu in jeder Tiefe die Bettungskraft ≤ p_E,d; ein "
+                     "Moment ohne Querkraft prüft nur die Bettungskraft"],
+        ],
+        "formel": "E_d ≤ R_d (SIA 267:2013, 9.5.3.1, (52))",
+    },
+}

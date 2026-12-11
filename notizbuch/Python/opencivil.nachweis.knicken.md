@@ -1,5 +1,5 @@
 ---
-erzeugt: 5ac91c328ae7
+erzeugt: 6e4522303870
 art: modul
 tags: [modul]
 ---
@@ -431,6 +431,7 @@ Mit der Linie der Tragsicherheit: was das Knicken waehlt und woher sein Widersta
 - `KRIECHZAHL = 2.0` – Die Kriechzahl der Verformung, wo nichts anderes gewählt ist (Benutzer, 2026-12-03): SIA 262:2025, 4.3.7.2 verlangt das Kriechen beim Druckglied. Bis dahin galt φ = 0, auf der unsicheren Seite. Was zum Kriechen gilt, sagt die Herleitung immer ([[opencivil.nachweis.knicken#Konstanten|KRIECHEN]]).
 - `VERFORMUNG = Rechenwahl(kriechzahl=KRIECHZAHL, arten=Rechenarten.alle(Rechenart.PA…` – Die Vorgaben der beiden Wahlen – siehe Dateikopf.
 - `WIDERSTAND = Rechenwahl(arten=Rechenarten.alle(Rechenart.BLOCK))`
+- `HILFE = {'zeilen': [['Weg', 'verformtes System: e_0d + e_1d + e_2d, iteriert …` – Was hinter dem Fragezeichen des Kapitels «Knicken» steht, bei Platte und Querschnittsanalyse gleich; jedes Bauteil fuegt seine Zeilen an (`katalog.knicken.hilfe`). Die Vorgaben nennt sie aus [[opencivil.nachweis.knicken#Konstanten|VERFORMUNG]] und [[opencivil.nachweis.knicken#Konstanten|WIDERSTAND]]. Bis 2026-12-11 stand sie in web/js/nachweise.js und schrieb sie ab.
 - `DURCHLAEUFE = 40` – Groesste Zahl an Durchlaeufen der Ausmitten-Iteration.
 - `SCHRANKE = 0.0001` – Wann die Iteration als eingelaufen gilt – Aenderung des Moments.
 - `HALBIERUNGEN = 14` – Durchlaeufe der Halbierung, die N_Rd sucht. Das Fenster ist so breit wie die getragene Kraft selbst; 14 Schritte bringen es auf deren Sechzehntausendstel, bei 2000 kN also auf ein Zehntel Kilonewton. Jeder weitere Schritt kostet eine vollstaendige Ausmitten-Iteration und aendert nichts mehr an der Zahl, die in der Tabelle steht.

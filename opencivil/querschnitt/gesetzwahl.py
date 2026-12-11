@@ -107,6 +107,11 @@ class Werkstoffsatz(Wahl):
         return "d" if self is Werkstoffsatz.BEMESSUNG else "k"
 
     @property
+    def mit_kennwerten(self) -> str:
+        """Fuer eine Hilfe: «Bemessung (f_cd, f_yd)», «charakteristisch (f_ck, f_yk)»."""
+        return f"{self.kurz} (f_c{self.kuerzel}, f_y{self.kuerzel})"
+
+    @property
     def widerstandsindex(self) -> str:
         """Der Index an einem Widerstand: ``M_{Rd}`` oder ``M_{Rk}``."""
         return "Rd" if self is Werkstoffsatz.BEMESSUNG else "Rk"

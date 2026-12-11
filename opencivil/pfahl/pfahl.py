@@ -64,6 +64,10 @@ ETA_I_HOECHSTENS = 0.9
 #: Ohne diese Prüfung, in der Regel (SIA 267:2013, 9.5.2.4.4, (51)).
 ETA_I_REGEL = 0.8
 
+#: Wie gross die Adhäsion α undrainiert etwa ist -- am Feld und in der Hilfe
+#: (:mod:`opencivil.pfahl.hilfe`).
+ADHAESION = "am Bohrpfahl etwa 0.6 in weichem, 0.9 in steifem Ton"
+
 
 class Pfahlart(Wahl):
     """Was für ein Pfahl -- daran hängen sein Querschnitt und was der Durchmesser meint."""
@@ -397,7 +401,7 @@ def _mantel(verhalten: Verhalten, mantel: Mantel) -> Tuple[Feld, ...]:
     if verhalten is Verhalten.UNDRAINIERT:
         return (Feld("alpha", r"\alpha", EINHEITSLOS, "Adhäsion in der #, als Teil von s_u,k", 2,
                      buch.KAP_MANTEL, beschriftung="Adhäsion", schritt=0.05,
-                     hinweis="am Bohrpfahl etwa 0.6 in weichem, 0.9 in steifem Ton"),)
+                     hinweis=ADHAESION),)
     return (Feld("K", "K", EINHEITSLOS, "Erddruckbeiwert am Mantel in der #", 2, buch.KAP_MANTEL,
                  beschriftung="Erddruckbeiwert", schritt=0.05,
                  hinweis="an einem Bohrpfahl höchstens etwa K₀ = 1 − sin φ'_k"),

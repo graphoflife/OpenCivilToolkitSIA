@@ -1,5 +1,5 @@
 ---
-erzeugt: f76f67fa5cd6
+erzeugt: 0e5763fb0dd0
 art: modul
 tags: [modul]
 ---
@@ -106,6 +106,7 @@ Unter den Grenzen ist der Wert am Rand zu gross, über ihnen zu klein.
 ## Gebraucht von
 
 - [[opencivil.pfahl.aussen]]
+- [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.pfahl.quer]]
 - [[opencivil.pfahl.steifigkeit]]

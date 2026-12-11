@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d03968f30fc
+erzeugt: 74d2f6d40256
 art: modul
 tags: [modul]
 ---
@@ -75,6 +75,7 @@ eigenen Flüssigkeit ihre Dichte.
 ## Gebraucht von
 
 - [[opencivil.material.arten]]
+- [[opencivil.pfahl.hilfe]]
 - [[opencivil.projekt.baukasten]]
 - [[opencivil.projekt.frueher]]
 

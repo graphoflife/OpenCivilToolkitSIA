@@ -1,5 +1,5 @@
 ---
-erzeugt: b9261a7359b0
+erzeugt: 293c3afa84ae
 art: modul
 tags: [modul]
 ---
@@ -31,6 +31,7 @@ tags: [modul]
 - [[opencivil.pfahl.boden]] – der Baugrund um einen Pfahl.
 - [[opencivil.pfahl.buch]] – die Zahlen des Buches zum Einzelpfahl.
 - [[opencivil.pfahl.erdwiderstand]] – was der Boden quer zum Pfahl hält, und wie der Pfahl quer bricht.
+- [[opencivil.pfahl.hilfe]] – was hinter dem Fragezeichen eines Pfahls steht.
 - [[opencivil.pfahl.innen]] – der innere Widerstand eines Pfahls: sein Querschnitt.
 - [[opencivil.pfahl.innen_quer]] – der innere Widerstand eines Pfahls quer zu seiner Achse.
 - [[opencivil.pfahl.pfahl]] – ein Einzelpfahl in seinem Baugrund.

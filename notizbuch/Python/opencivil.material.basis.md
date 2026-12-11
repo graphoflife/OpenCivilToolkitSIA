@@ -1,5 +1,5 @@
 ---
-erzeugt: 57db81b91863
+erzeugt: bb38ee9bce32
 art: modul
 tags: [modul]
 ---
@@ -337,6 +337,7 @@ jede Art diesen Rahmen selbst.
 - [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.nachweis.spannungsgrenzen]]
 - [[opencivil.nachweis.stabgrenzen]]
+- [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.decke]]

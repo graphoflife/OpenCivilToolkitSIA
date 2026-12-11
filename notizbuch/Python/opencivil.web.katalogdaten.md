@@ -1,5 +1,5 @@
 ---
-erzeugt: 5496282ec1af
+erzeugt: fcb94bd74195
 art: modul
 tags: [modul]
 ---
@@ -107,7 +107,9 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 - [[opencivil.nachweis.qa_blechverbund]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.nachweis.rissanforderung]]
+- [[opencivil.nachweis.spannungsbegrenzung]]
 - [[opencivil.pfahl.boden]]
+- [[opencivil.pfahl.hilfe]]
 - [[opencivil.pfahl.pfahl]]
 - [[opencivil.projekt.aus_system]]
 - [[opencivil.projekt.balkensystem]]

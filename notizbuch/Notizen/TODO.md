@@ -195,12 +195,23 @@ Je Punkt ein Commit. Keine Zahl ändert sich, ausser bei 1.1. Der Bericht
         Schnitt der Decke und die Konsole; dazu `fest`.
   - [x] Eine Richtung auf Länge 1: `einheit` in `cad_modell.js`, statt
         elfmal von Hand.
-- [ ] 5.9 Hilfetexte und Namensregeln einmal
+- [x] 5.9 Hilfetexte und Namensregeln einmal
   - [x] Namensregeln: «kein Beton» kommt als Satz am Materialfeld aus dem
         Kern (`keines`), das eigene Material heisst über `naechsterName`
         (2026-12-11)
-  - [ ] Hilfetexte der Nachweise (`nachweise.js`) und der Pfähle aus den
-        Konstanten des Kerns
+  - [x] Hilfetexte der Nachweise (`nachweise.js`) und der Pfähle aus den
+        Konstanten des Kerns (2026-12-11): Knicken und Stahlspannungen
+        nennen die Vorgaben ihrer Rechenwahl, der Pfahl jede Zahl aus
+        `opencivil/pfahl/hilfe.py`
+  - [ ] Offen, mit Schritt 6: die Hilfe der übrigen Apps nennt Zahlen des
+        Kerns noch selbst – etwa 0.85·f_cd, k_d = 0.8, η_t = 1.4,
+        γ_v = 1.25, x_p/h ≤ 0.15 und 435 N/mm² in der
+        Querschnittsanalyse (`querschnittsanalyse.js`, `qa_*.js`),
+        0.85·x und k·435/f_yd bei der Platte (`plattenkapitel.js`), dazu
+        Decke, Durchstanzen, Mauerwerk, Grundbruch, Setzung, Böschung,
+        Erdbeben und Fachwerkmodell. Empfehlung: mit den Sprachen in den
+        Kern ziehen – Schritt 6 fasst jeden dieser Sätze ohnehin an, und
+        eine Tafel im Kern wird einmal übersetzt statt in der Seite
 - [ ] 5.10 Einstellungen des Programms: je Tat ein Weg
 
 ### Phase 6 – Dateien an ihren Nähten
@@ -2132,10 +2143,10 @@ der grosse.
 - [ ] **4c. Still umgedeutet:** eine Last «quer» aus der Palette wird an
       einem Knoten senkrecht (`bs_zeichnung.js` 281); die massgebende Tiefe
       quer fällt ohne Stelle auf den Kopf zurück (`pfahl/quer.py` 318).
-- [ ] **5. Rest: feste Zahlen in der Hilfe der Pfähle.** Die Herleitungen
+- [x] **5. Rest: feste Zahlen in der Hilfe der Pfähle.** Die Herleitungen
       nehmen 0.42, 4.5, γ_E = 1.5, b' = 3·D und γ_M,a = 1.4 seit 2026-12-10
-      aus ihren Konstanten (Punkt 3.4); die Hilfe in `pfahl.js` nennt sie
-      noch selbst. Kommt mit 5.9 aus dem Kern.
+      aus ihren Konstanten (Punkt 3.4); die Hilfe seit 2026-12-11 auch
+      (5.9, `opencivil/pfahl/hilfe.py`).
 - [ ] **6. Doppelte Bausteine.** Die Schichten des Pfahls zweimal
       (`boden.Profil`, `steifigkeit.Baugrund`), `lagen` zeichengleich in
       `pf_zeichnung.js` und `sz_zeichnung.js`; `lagerSymbol` und

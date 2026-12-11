@@ -88,7 +88,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.nachweis import (
     Fallausgang, Fallbefund, NachweisUrteil, Teilnachweis, Vergleich, grade_je_fall,
 )
-from opencivil.core.einheiten import KN, KNM, Groesse
+from opencivil.core.einheiten import KN, KNM, N_PRO_MM2, Groesse
 from opencivil.core.latex import angabe, bedingung, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, kennung_aus
@@ -109,7 +109,7 @@ from opencivil.nachweis.rechenwahl import (
 )
 from opencivil.nachweis.rissanforderung import Rissanforderung
 from opencivil.nachweis.spannungsgrenzen import (
-    Grenzen, Spannungsgrenze, Stahlzustand, Stelle, je_stahl, nach_stahl,
+    FLIESSABSTAND, Grenzen, Spannungsgrenze, Stahlzustand, Stelle, je_stahl, nach_stahl,
 )
 from opencivil.querschnitt.platte import Richtung
 
@@ -120,6 +120,28 @@ from opencivil.querschnitt.platte import Richtung
 #: f_cm hoeher als f_ck -- f_ck liegt sicher (``notizbuch/Notizen/TODO.md``).
 VORGABE = Rechenwahl(saetze=Wertesaetze.alle(Werkstoffsatz.CHARAKTERISTISCH),
                      arten=Rechenarten.alle(Rechenart.PARABEL))
+
+#: Wie beide Kapitel der Stahlspannung rechnen, fuer ihre Hilfe.
+_WIE = [
+    ["Werte", f"je Material nach Rechenwahl; Vorgabe {VORGABE.saetze.vorgabe.mit_kennwerten}, "
+              f"{VORGABE.arten.vorgabe.kurz}"],
+    ["φ", f"nach Rechenwahl → E_c,eff = E_cm / (1 + φ), nur {Rechenart.PARABEL.kurz}"],
+]
+
+#: Was hinter dem Fragezeichen der beiden Kapitel steht, bei Platte und
+#: Querschnittsanalyse gleich; jedes Bauteil stellt seine Zeilen voran
+#: (``katalog.stahlspannung.hilfe``). Die Vorgabe aus :data:`VORGABE`, die
+#: Grenze gegen das Fliessen aus
+#: :data:`~opencivil.nachweis.spannungsgrenzen.FLIESSABSTAND`. Bis
+#: 2026-12-11 stand sie in web/js/nachweise.js und schrieb beides ab.
+HILFE = {
+    "quasistaendig": {"zeilen": _WIE, "formel": "σ_s ≤ σ_s,adm (Tab. 17)"},
+    "haeufig": {
+        "zeilen": [["Grenze", "je Stahl aus seinem f_yd"], *_WIE],
+        "formel": (f"σ_s ≤ f_yd − {Groesse.aus_si(FLIESSABSTAND, N_PRO_MM2).formatiert(0)} "
+                   f"{N_PRO_MM2.beschriftung}"),
+    },
+}
 
 
 @dataclass(frozen=True)

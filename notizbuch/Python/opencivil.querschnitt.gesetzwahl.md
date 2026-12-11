@@ -1,5 +1,5 @@
 ---
-erzeugt: bf2a9c920259
+erzeugt: 07a894c4e714
 art: modul
 tags: [modul]
 ---
@@ -118,6 +118,15 @@ def kuerzel(self) -> str
 ```
 
 Der Buchstabe am Index: `d` (design) oder `k` (charakteristisch).
+
+#### Werkstoffsatz.mit_kennwerten
+
+```python
+@property
+def mit_kennwerten(self) -> str
+```
+
+Fuer eine Hilfe: «Bemessung (f_cd, f_yd)», «charakteristisch (f_ck, f_yk)».
 
 #### Werkstoffsatz.widerstandsindex
 

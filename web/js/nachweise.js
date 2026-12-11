@@ -50,33 +50,24 @@ import {
  * `ort` sagt, was beim Bauteil anders ist (`PLATTE` in plattenkapitel.js,
  * `ORT` in querschnittsanalyse.js). Knicken und
  * Stahlspannung rechnen beide Bauteile gleich: das Gemeinsame ihrer Hilfe
- * steht hier, und der Ort fügt seine Zeilen an. Duktilität, sprödes
- * Versagen und Zwang rechnet jedes Bauteil auf seine Weise -- ihre Hilfe
- * kommt ganz vom Ort.
+ * kommt aus dem Kern, mit seinen Vorgaben (`HILFE` in
+ * opencivil/nachweis/knicken.py und spannungsbegrenzung.py), und der Ort
+ * fügt seine Zeilen an. Bis 2026-12-11 stand es hier und schrieb die
+ * Vorgaben ab. Duktilität, sprödes Versagen und Zwang rechnet jedes Bauteil
+ * auf seine Weise -- ihre Hilfe kommt ganz vom Ort.
  */
 export function nachweisKapitel(ort) {
+  const knicken = katalog('knicken', 'hilfe');
   // Die beiden Stahlspannungen sind dieselbe Rechnung mit anderer Grenze.
-  const stahlspannung = [
-    ['Werte', 'je Material nach Rechenwahl; Vorgabe charakteristisch (f_ck, f_yk), präzise'],
-    ['φ', 'nach Rechenwahl → E_c,eff = E_cm / (1 + φ), nur präzise'],
-  ];
+  const stahlspannung = (art) => {
+    const kern = katalog('stahlspannung', 'hilfe', art);
+    return { zeilen: [...ort.hilfe[art].zeilen, ...kern.zeilen], formel: kern.formel };
+  };
   return [
     {
       schluessel: 'knicken',
       name: 'Knicken', titel: 'Knicken', bezug: ort.bezug,
-      hilfe: {
-        zeilen: [
-          ['Weg', 'verformtes System: e_0d + e_1d + e_2d, iteriert über die Krümmung'],
-          ['N_Rd', 'grösste Druckkraft mit Gleichgewichtslage'],
-          ['Verformung', 'e_2d immer präzise; φ und Werte nach Wahl, Vorgabe Bemessung (f_cd, f_yd)'],
-          ['Widerstand', 'Rechenwahl für N_Rd(M_Ed = N_Ed·e_tot), ohne Handrechnung; '
-            + 'Vorgabe 0.85·x, Bemessung'],
-          ['φ', 'je Wahl, nur präzise → E_c,eff = E_cd / (1 + φ) in der Verformung, '
-            + 'E_cm / (1 + φ) im Widerstand'],
-          ...ort.hilfe.knicken.zeilen,
-        ],
-        formel: 'α_eff = N_Rd / |N_Ed|',
-      },
+      hilfe: { zeilen: [...knicken.zeilen, ...ort.hilfe.knicken.zeilen], formel: knicken.formel },
       inhalt: (e) => knickInhalt(e, ort),
       stand: (e) => standOhne(zeilenstand(e.knickfaelle, 'Fall', 'Fälle', 'kein Fall'), ort.knick.fehlt(e)),
     },
@@ -112,10 +103,7 @@ export function nachweisKapitel(ort) {
       schluessel: 'quasistaendig',
       name: 'Stahlspannung quasi-ständig',
       titel: 'Stahlspannungsbegrenzung bei quasi-ständigen Lastfällen', bezug: ort.bezug,
-      hilfe: {
-        zeilen: [...ort.hilfe.quasistaendig.zeilen, ...stahlspannung],
-        formel: 'σ_s ≤ σ_s,adm (Tab. 17)',
-      },
+      hilfe: stahlspannung('quasistaendig'),
       inhalt: (e) => quasistaendigInhalt(e, ort),
       stand: (e) => gebrauchsstand(e.quasistaendig, ort.gebrauch.aus(e)),
     },
@@ -123,12 +111,7 @@ export function nachweisKapitel(ort) {
       schluessel: 'haeufig',
       name: 'Fliessen häufig', titel: 'Verhindern des Fliessens für häufige Lastfälle',
       bezug: ort.bezug,
-      hilfe: {
-        zeilen: [
-          ...ort.hilfe.haeufig.zeilen, ['Grenze', 'je Stahl aus seinem f_yd'], ...stahlspannung,
-        ],
-        formel: 'σ_s ≤ f_yd − 80 N/mm²',
-      },
+      hilfe: stahlspannung('haeufig'),
       inhalt: (e) => haeufigInhalt(e, ort),
       stand: (e) => (fliessenGefordert(e) ? gebrauchsstand(e.haeufig, ort.gebrauch.aus(e))
         : { an: false, text: 'entfällt' }),
