@@ -160,6 +160,22 @@ async function senden(ablage) {
 // ===========================================================================
 
 /**
+ * Sagt dem Programm die Sprache, die die Seite gewählt hat: es merkt sie
+ * sich in seinen Einstellungen, und Claude antwortet ab dann in ihr
+ * (opencivil/programm/starter.py). Scheitert still -- die Seite selbst
+ * merkt sich die Wahl im Browser.
+ */
+export async function spracheSagen(sprache) {
+  try {
+    await fetch(new URL('programm/sprache', WURZEL), {
+      method: 'POST', body: JSON.stringify({ sprache }),
+    });
+  } catch (fehler) {
+    console.warn('Die Sprache kam nicht beim Programm an:', fehler);
+  }
+}
+
+/**
  * Was das Programm unter `programm/<teil>` sagt -- `einrichtung`: was es im
  * Menü und in Claude eingerichtet hat; `aktualisierung`: welche Fassung
  * läuft und was GitHub zuletzt gesagt hat. Je Eintrag in Sätzen; `{paket:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 987090831cb8
+erzeugt: f65fa5e49dcb
 art: modul
 tags: [modul]
 ---
@@ -111,9 +111,16 @@ seiner Fassung ([[opencivil.web.bruecke#haftung|haftung]]). Die Oberflaeche lies
 ## UND DIE FASSUNG
 
 Ebenso die Nummer der Fassung ([[opencivil.fassung]]) mit der
-Datenfassung, und was sie neu bringt
+Datenfassung, und was sie neu bringt, je Sprache
 ([[opencivil.web.bruecke#fassungsvorlage|fassungsvorlage]]): «Über» und die Einstellungen zeigen sie, auch
 wenn der Kern nicht startet (`web/js/fassung.js`).
+
+
+## UND DIE SPRACHEN
+
+Je Sprache ausser Deutsch die Tafel der Seite, `web/sprachen/<sprache>.json`,
+und in `web/js/sprache.js` die Liste der Sprachen
+([[opencivil.web.bruecke#sprachen_schreiben|sprachen_schreiben]], [[opencivil.web.seitensprache]]).
 
 
 ## WARUM ALLE DATEIEN UND NICHT NUR DIE GEBRAUCHTEN
@@ -371,11 +378,11 @@ Ersetzt Urheber und Haftungsausschluss in der Seite; alles ausserhalb ihrer Komm
 def fassungsvorlage() -> str
 ```
 
-Die Fassung als Vorlage, die die Seite nicht zeigt, bis
-`web/js/fassung.js` ihre Teile in «Über» und die Einstellungen legt:
-die Zeile mit Fassung, Datenfassung und dem Weg zu allen Freigaben, dazu
-was die Fassung neu bringt – auf Deutsch, bis die Seite
-andere Sprachen kann (Plan vom 2026-12-04, Schritt 7).
+Die Fassung als Vorlage, die die Seite nicht zeigt: Fassung und
+Datenfassung als Attribute, der Link zu allen Freigaben, dazu je Sprache,
+was die Fassung neu bringt. Die Sätze darum herum setzt
+`web/js/fassung.js`, in der Sprache der Seite, und legt sie in «Über»
+und die Einstellungen.
 
 ### fassung_stimmt
 
@@ -482,7 +489,6 @@ bricht es ab – still nichts zu schreiben hiesse, das Alte bliebe stehen.
 - `HAFTUNG_ENDE = '<!-- Ende des Haftungsausschlusses -->'`
 - `FASSUNG_ANFANG = f'<!-- Fassung: {_GESCHRIEBEN} -->'`
 - `FASSUNG_ENDE = '<!-- Ende der Fassung -->'`
-- `DATENFASSUNG_ERKLAERT = 'Die Form, in der Projekte gespeichert werden. Eine Datei aus einer ä…` – Was «Datenfassung» heisst – für wen mit der Maus darauf zeigt.
 - `HINWEIS = "Erzeugt von opencivil/web/bruecke.py. Nicht von Hand ändern -- nach …` – Was in der Liste und im Paket obenan steht.
 
 ## Braucht

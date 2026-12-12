@@ -88,9 +88,14 @@ seiner Fassung (:func:`haftung`). Die Oberflaeche liest ihn dort
 
 UND DIE FASSUNG:
 Ebenso die Nummer der Fassung (:mod:`opencivil.fassung`) mit der
-Datenfassung, und was sie neu bringt
+Datenfassung, und was sie neu bringt, je Sprache
 (:func:`fassungsvorlage`): «Über» und die Einstellungen zeigen sie, auch
 wenn der Kern nicht startet (``web/js/fassung.js``).
+
+UND DIE SPRACHEN:
+Je Sprache ausser Deutsch die Tafel der Seite, ``web/sprachen/<sprache>.json``,
+und in ``web/js/sprache.js`` die Liste der Sprachen
+(:func:`sprachen_schreiben`, :mod:`opencivil.web.seitensprache`).
 
 WARUM ALLE DATEIEN UND NICHT NUR DIE GEBRAUCHTEN:
 Man koennte die Liste auf das beschraenken, was :mod:`opencivil.web.dienst`
@@ -155,11 +160,6 @@ HAFTUNG_ENDE = "<!-- Ende des Haftungsausschlusses -->"
 # Und zwischen diesen die Fassung (:mod:`opencivil.fassung`).
 FASSUNG_ANFANG = f"<!-- Fassung: {_GESCHRIEBEN} -->"
 FASSUNG_ENDE = "<!-- Ende der Fassung -->"
-
-#: Was «Datenfassung» heisst -- für wen mit der Maus darauf zeigt.
-DATENFASSUNG_ERKLAERT = ("Die Form, in der Projekte gespeichert werden. Eine Datei aus einer "
-                         "älteren Datenfassung geht auf; eine aus einer neueren braucht eine "
-                         "neuere Fassung des Werkzeugs.")
 
 
 def kerndateien() -> List[str]:
@@ -438,30 +438,25 @@ def haftung_schreiben(seite: Path | None = None) -> Path:
 
 def fassungsvorlage() -> str:
     """
-    Die Fassung als Vorlage, die die Seite nicht zeigt, bis
-    ``web/js/fassung.js`` ihre Teile in «Über» und die Einstellungen legt:
-    die Zeile mit Fassung, Datenfassung und dem Weg zu allen Freigaben, dazu
-    was die Fassung neu bringt -- auf Deutsch, bis die Seite
-    andere Sprachen kann (Plan vom 2026-12-04, Schritt 7).
+    Die Fassung als Vorlage, die die Seite nicht zeigt: Fassung und
+    Datenfassung als Attribute, der Link zu allen Freigaben, dazu je Sprache,
+    was die Fassung neu bringt. Die Sätze darum herum setzt
+    ``web/js/fassung.js``, in der Sprache der Seite, und legt sie in «Über»
+    und die Einstellungen.
     """
     e = html.escape
     nummer = fassungsmodul.FASSUNG
-    daten = f'<span title="{e(DATENFASSUNG_ERKLAERT)}">Datenfassung {DATENFASSUNG}</span>'
-    # Ein Link, der erst mit einem Klick aufgeht und nicht sagt, von wo:
-    # er schickt nichts (opencivil/haftung.py, «Was man eingibt»).
-    zeile = (f'Fassung {e(nummer)} · {daten} · <a href="{e(fassungsmodul.FREIGABEN)}" '
-             'target="_blank" rel="noopener noreferrer">alle Fassungen</a>')
     zeilen = [
-        f'<template id="fassung" data-fassung="{e(nummer)}">',
-        f'  <p class="fassung-zeile">{zeile}</p>',
-        '  <div class="fassung-neu">',
-        f"    <h3>Neu in Fassung {e(nummer)}</h3>",
-        "    <ul>",
-        *(f"      <li>{e(satz)}</li>" for satz in fassungsmodul.neu(nummer)["de"]),
-        "    </ul>",
-        "  </div>",
-        "</template>",
+        f'<template id="fassung" data-fassung="{e(nummer)}" data-datenfassung="{DATENFASSUNG}">',
+        # Ein Link, der erst mit einem Klick aufgeht und nicht sagt, von wo:
+        # er schickt nichts (opencivil/haftung.py, «Was man eingibt»).
+        f'  <a href="{e(fassungsmodul.FREIGABEN)}" target="_blank" rel="noopener noreferrer">'
+        "alle Fassungen</a>",
     ]
+    for sprache, saetze in fassungsmodul.neu(nummer).items():
+        zeilen += [f'  <ul lang="{sprache}">', *(f"    <li>{e(satz)}</li>" for satz in saetze),
+                   "  </ul>"]
+    zeilen.append("</template>")
     return "".join(f"{zeile}\n" for zeile in zeilen)
 
 

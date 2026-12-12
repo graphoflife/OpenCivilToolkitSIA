@@ -55,7 +55,8 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Optional, Sequence
 
-from opencivil.programm import NAME, einstellungen, fenster, pfade, windows
+from opencivil.core.sprache import SPRACHEN
+from opencivil.programm import NAME, einstellungen, fenster, merken, pfade, windows
 from opencivil.programm.aktualisieren import Aktualisierung
 from opencivil.programm.anwesenheit import Anwesenheit, seite_von
 from opencivil.programm.arbeitsstand import DATEINAME, Arbeitsstand
@@ -104,14 +105,18 @@ class Programm:
     (:func:`~opencivil.programm.paketordner.paket`) -- aus dem Quellcode
     richtet es nichts ein und holt nichts. Pyodide liegt im Paket neben den
     Fassungen des Programms, nicht in ihnen: der Server liefert es von dort.
+    Die Sprache, die die Seite wählt, merkt es sich in ``einstellungsdatei``
+    -- dort liest sie der Zugang für Claude (:mod:`opencivil.mcp.server`).
     """
 
     def __init__(self, port: int, anwesenheit: Optional[Anwesenheit] = None,
                  dokumente: Optional[Path] = None,
                  einrichtung: Optional[Einrichtung] = None,
-                 aktualisierung: Optional[Aktualisierung] = None) -> None:
+                 aktualisierung: Optional[Aktualisierung] = None,
+                 einstellungsdatei: Optional[Path] = None) -> None:
         self.anwesenheit = anwesenheit or Anwesenheit()
         self.dokumente = dokumente or pfade.dokumente()
+        self.einstellungsdatei = einstellungsdatei or pfade.einstellungen() / pfade.EINSTELLUNGEN
         self.arbeitsstand = Arbeitsstand(self.dokumente / DATEINAME)
         ordner = paket()
         if ordner is not None:
@@ -126,6 +131,7 @@ class Programm:
             ("POST", "/programm/fenster"): self.neues_fenster,
             ("GET", "/programm/arbeitsstand"): self.arbeitsstand.lesen,
             ("POST", "/programm/arbeitsstand"): self.arbeitsstand.ablegen,
+            ("POST", "/programm/sprache"): self.sprache_merken,
         }
         for art, teil in ((Einrichtung, einrichtung), (Aktualisierung, aktualisierung)):
             wege.update(einstellungen.wege(art, teil))
@@ -167,6 +173,17 @@ class Programm:
             return _endet()
         fenster.oeffnen(self.adresse + "web/")
         return self.steckbrief()
+
+    def sprache_merken(self, rumpf: Any) -> Antwort:
+        """
+        Die Seite hat eine Sprache gewählt (``{"sprache": "fr"}``): ab jetzt
+        antwortet auch Claude in ihr. Was sonst in den Einstellungen steht, bleibt.
+        """
+        sprache = rumpf.get("sprache") if isinstance(rumpf, dict) else None
+        if not isinstance(sprache, str) or sprache not in SPRACHEN:
+            return Antwort(fehlerdaten(f"Die Sprache «{sprache}» kennt das Werkzeug nicht."), 400)
+        merken.ergaenzen(self.einstellungsdatei, sprache=sprache)
+        return Antwort({"sprache": sprache})
 
     # -- Betrieb ------------------------------------------------------------
 

@@ -15,6 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 from opencivil import fassung
+from opencivil.projekt.datenfassung import DATENFASSUNG
 from opencivil.mcp import server
 from opencivil.programm import paketordner
 from opencivil.web import bruecke
@@ -180,17 +181,17 @@ class TestSeite(unittest.TestCase):
             "Bitte 'python3 -m opencivil.web.bruecke' laufen lassen.")
 
     def test_nach_einer_freigabe(self):
-        """Nummer, Weg zu allen Freigaben und was neu ist -- vorerst auf Deutsch."""
+        """Nummer, Datenfassung, Weg zu allen Freigaben und je Sprache, was neu ist."""
         with freigegeben("1.1"):
             block = bruecke.fassungsvorlage()
-        self.assertIn('<template id="fassung" data-fassung="1.1">', block)
-        self.assertIn(f'<p class="fassung-zeile">Fassung 1.1 · <span title="', block)
+        self.assertIn(f'<template id="fassung" data-fassung="1.1" '
+                      f'data-datenfassung="{DATENFASSUNG}">', block)
         self.assertIn(f'<a href="{fassung.FREIGABEN}" target="_blank" rel="noopener noreferrer">',
                       block)
-        self.assertIn("<h3>Neu in Fassung 1.1</h3>", block)
-        self.assertIn("<li>Die Seite sagt, welche Fassung sie ist.</li>", block)
+        self.assertIn('<ul lang="de">\n    <li>Die Seite sagt, welche Fassung sie ist.</li>', block)
         self.assertIn("<li>Ein &quot;Zeichen&quot; mehr.</li>", block)
-        self.assertNotIn("The page", block)
+        self.assertIn('<ul lang="en">\n    <li>The page', block)
+        self.assertEqual(block.count("<ul lang="), 4)
 
     def test_schreiben_laesst_den_rest_der_seite(self):
         kopf = f"<body>\n{bruecke.FASSUNG_ANFANG}\n"

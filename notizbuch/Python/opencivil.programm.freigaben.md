@@ -1,5 +1,5 @@
 ---
-erzeugt: e0aaedfb268b
+erzeugt: 5e939056de19
 art: modul
 tags: [modul]
 ---
@@ -55,11 +55,13 @@ GitHub antwortet nicht, wie es soll – mit dem Satz, der sagt, was war.
 class Freigabe
 ```
 
-Eine Freigabe: ihre Fassung, ihre Marke und was sie neu bringt, auf Deutsch, je Satz.
+Eine Freigabe: ihre Fassung, ihre Marke und was sie neu bringt, je
+Sprache in Sätzen ([[opencivil.fassung#neu_lesen|opencivil.fassung.neu_lesen]]) – leer, wo ihr
+Text es nicht sagt. Welche Sprache sie zeigt, wählt die Seite.
 
 - `fassung: str`
 - `marke: str`
-- `neu: Tuple[str, ...]`
+- `neu: Dict[str, Tuple[str, ...]]`
 
 ### Quelle
 

@@ -16,6 +16,7 @@ import { dialogFenster } from './fenster.js';
 import { wahlSchalter } from './bausteine.js';
 import { stellung } from './zustand.js';
 import { programmLesen, programmTun } from './programm.js';
+import { SPRACHE } from './sprache.js';
 
 /**
  * Der Abschnitt der Einstellungen. Was darin steht, kommt vom Programm: bis
@@ -151,8 +152,12 @@ function modusEintrag(stand, setzen) {
   ]);
 }
 
-/** «Neu in Fassung 1.3:» mit ihren Sätzen. */
-function neuIn({ fassung, saetze }) {
+/**
+ * «Neu in Fassung 1.3:» mit ihren Sätzen -- in der Sprache der Seite, sonst
+ * deutsch; das Programm schickt alle, die die Freigabe hat.
+ */
+function neuIn({ fassung, saetze: jeSprache }) {
+  const saetze = jeSprache[SPRACHE] ?? jeSprache.de ?? [];
   return el('div.aktualisierung-neu', {}, [
     el('p', { text: `Neu in Fassung ${fassung}:` }),
     saetze.length

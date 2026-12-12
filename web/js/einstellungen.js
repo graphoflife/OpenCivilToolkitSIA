@@ -3,17 +3,20 @@
  *
  * Was selten gebraucht wird und nicht aus Versehen geschehen soll, steht
  * hinter dem Zahnrad, in einem Fenster über der ganzen Seite -- nicht offen
- * in der Kopfleiste (Benutzer, 2026-11-22). Heute sind es fünf Dinge:
+ * in der Kopfleiste (Benutzer, 2026-11-22). Heute sind es sechs Dinge:
  *
  *   1. Welche Fassung die Seite ist, mit dem Weg zu allen Freigaben
  *      (fassung.js; Plan vom 2026-12-04, Schritt 2).
- *   2. Die Darstellung, hell oder dunkel (darstellung.js; Benutzer,
+ *   2. Die Sprache (sprache.js; Schritt 6) -- nur, wenn es mehr als eine
+ *      gibt. Ein Wechsel legt den Stand ab und lädt die Seite neu; im
+ *      Programm antwortet ab dann auch Claude in ihr.
+ *   3. Die Darstellung, hell oder dunkel (darstellung.js; Benutzer,
  *      2026-12-03).
- *   3. Nur im Programm: ob es im Menü steht und Claude Desktop mit ihm
+ *   4. Nur im Programm: ob es im Menü steht und Claude Desktop mit ihm
  *      rechnet (einrichtung.js; Plan vom 2026-12-04, Schritt 3).
- *   4. Nur im Programm: wie neue Fassungen von GitHub kommen, und welche
+ *   5. Nur im Programm: wie neue Fassungen von GitHub kommen, und welche
  *      beim nächsten Start läuft (aktualisierung.js; Schritt 4).
- *   5. Alles zurücksetzen, was die Seite im Browser abgelegt hat
+ *   6. Alles zurücksetzen, was die Seite im Browser abgelegt hat
  *      (`allesZuruecksetzen`, ablage.js). Das Fenster sagt, was dabei
  *      weggeht, mit den Namen der Projekte; wer etwas behalten will,
  *      speichert es im selben Fenster als Datei. Zurückgesetzt wird erst
@@ -26,13 +29,16 @@
 import { el, undListe } from './dom.js';
 import { dialogFenster, rueckfrage } from './fenster.js';
 import { allesZuruecksetzen, arbeitsstandAufDerPlatte, gerettete } from './ablage.js';
-import { zweiSchalter } from './bausteine.js';
+import { wahlSchalter, zweiSchalter } from './bausteine.js';
 import { darstellung, darstellungWaehlen } from './darstellung.js';
 import { einrichtungAbschnitt } from './einrichtung.js';
 import { aktualisierungAbschnitt } from './aktualisierung.js';
 import { fassungszeile } from './fassung.js';
-import { imProgramm } from './programm.js';
-import { aendern, zustand } from './zustand.js';
+import { imProgramm, spracheSagen } from './programm.js';
+import {
+  angeboten, SPRACHE, SPRACHEN, spracheMerken, t,
+} from './sprache.js';
+import { ablegenJetzt, aendern, zustand } from './zustand.js';
 
 /**
  * @param knopf      das Zahnrad in der Kopfleiste
@@ -44,34 +50,35 @@ export function einstellungenEinrichten(knopf, { speichern }) {
 
 function einstellungenZeigen(speichern) {
   dialogFenster({
-    titel: 'Einstellungen',
+    titel: t('Einstellungen'),
     zeichen: 'einstellungen',
     klasse: '.einstellungen',
     inhalt: (schliessen) => [
-      el('h3', { text: 'Fassung' }),
+      el('h3', { text: t('Fassung') }),
       fassungszeile(),
-      el('h3', { text: 'Darstellung' }),
-      el('p', { text: 'Die Seite hell oder dunkel. Die Wahl bleibt in diesem Browser, '
-        + 'bis du sie änderst.' }),
+      ...spracheAbschnitt(),
+      el('h3', { text: t('Darstellung') }),
+      el('p', { text: t('Die Seite hell oder dunkel. Die Wahl bleibt in diesem Browser, '
+        + 'bis du sie änderst.') }),
       darstellungWahl(),
       ...(imProgramm() ? [
-        el('h3', { text: 'Programm' }), einrichtungAbschnitt(),
-        el('h3', { text: 'Updates' }), aktualisierungAbschnitt(),
+        el('h3', { text: t('Programm') }), einrichtungAbschnitt(),
+        el('h3', { text: t('Updates') }), aktualisierungAbschnitt(),
       ] : []),
-      el('h3', { text: 'Alles zurücksetzen' }),
+      el('h3', { text: t('Alles zurücksetzen') }),
       el('p', { text: wasWeggeht() }),
       el('p', {
-        text: 'Was die Seite für den Betrieb ohne Netz geladen hat, bleibt. Wer etwas '
-          + 'behalten will, speichert es vorher als Datei; «Öffnen» holt es zurück.',
+        text: t('Was die Seite für den Betrieb ohne Netz geladen hat, bleibt. Wer etwas '
+          + 'behalten will, speichert es vorher als Datei; «Öffnen» holt es zurück.'),
       }),
       el('div.einstellungen-knoepfe', {}, [
         // Ohne Kern gibt es noch keine Projekte, die sich speichern liessen.
         zustand.mappe ? el('button.knopf', {
-          type: 'button', text: 'Alle Projekte speichern', on: { click: speichern },
+          type: 'button', text: t('Alle Projekte speichern'), on: { click: speichern },
         }) : null,
         el('button.knopf.knopf-gefahr', {
           type: 'button',
-          text: 'Alles zurücksetzen …',
+          text: t('Alles zurücksetzen …'),
           on: {
             click: () => {
               schliessen();
@@ -85,6 +92,67 @@ function einstellungenZeigen(speichern) {
 }
 
 /**
+ * Die Sprache: je angebotene ein Knopf, mit ihrem Namen in ihr selbst --
+ * wer die gewählte nicht liest, findet so die eigene. Gibt es nur eine,
+ * fehlt der Abschnitt. Ausserhalb des Deutschen sagt ein Satz, dass die
+ * deutsche Fassung massgebend ist (Plan vom 2026-12-04).
+ */
+function spracheAbschnitt() {
+  const angebot = angeboten();
+  if (angebot.length < 2) return [];
+  const meldung = el('p');
+  return [
+    el('h3', { text: t('Sprache') }),
+    el('p', {
+      text: [
+        t('In dieser Sprache spricht die Seite, und in ihr schreibt sie die Berichte.'),
+        imProgramm() ? t('Auch Claude antwortet in ihr.') : '',
+        t('Ein Wechsel lädt die Seite neu; dein Stand bleibt.'),
+      ].filter(Boolean).join(' '),
+    }),
+    SPRACHE === 'de' ? null : el('p', {
+      text: t('Massgebend ist die deutsche Fassung; die anderen Sprachen sind Übersetzungen.'),
+    }),
+    el('div.einstellungen-knoepfe', {}, [wahlSchalter({
+      werte: angebot.map((sprache) => ({ wert: sprache, beschriftung: SPRACHEN[sprache] })),
+      gewaehlt: SPRACHE,
+      titel: t('Die Sprache der Seite – ein Wechsel lädt sie neu'),
+      setzen: (sprache) => spracheWechseln(sprache, meldung),
+    })]),
+    meldung,
+  ].filter(Boolean);
+}
+
+/**
+ * Wechselt die Sprache: legt den Stand ab, merkt sich die Wahl, sagt sie
+ * dem Programm und lädt neu. Lässt sich der Stand nicht ablegen, fragt es
+ * vorher -- nach dem Neuladen wäre weg, was nicht als Datei gespeichert ist.
+ */
+async function spracheWechseln(sprache, meldung) {
+  if (!ablegenJetzt()) {
+    const wahl = await rueckfrage({
+      titel: t('Sprache wechseln'),
+      zeichen: 'einstellungen',
+      text: t('Der jetzige Stand lässt sich in diesem Browser nicht ablegen. Was nicht als '
+        + 'Datei gespeichert ist, wäre nach dem Wechsel weg.'),
+      wahlen: [{
+        wert: 'wechseln',
+        knopf: t('Trotzdem wechseln'),
+        erklaerung: t('Die Seite lädt neu, in der gewählten Sprache.'),
+        gefahr: true,
+      }],
+    });
+    if (wahl !== 'wechseln') return;
+  }
+  if (!spracheMerken(sprache)) {
+    meldung.textContent = t('Dieser Browser kann sich keine Wahl merken – die Sprache bleibt.');
+    return;
+  }
+  if (imProgramm()) await spracheSagen(sprache);
+  location.reload();
+}
+
+/**
  * Hell oder dunkel: ein Schalter, der nach jedem Umschalten neu steht. Mit
  * ihm zeichnet die ganze Seite neu -- die Diagramme lesen ihre Farben beim
  * Zeichnen aus dem Stil (`stilfarbe`, dom.js) und behielten sonst die alten.
@@ -93,9 +161,9 @@ function darstellungWahl() {
   const platz = el('div.einstellungen-knoepfe');
   const schalterZeigen = () => {
     const schalter = zweiSchalter({
-      stellungen: [['hell', 'hell'], ['dunkel', 'dunkel']],
+      stellungen: [['hell', t('hell')], ['dunkel', t('dunkel')]],
       gewaehlt: darstellung(),
-      titel: 'Die Seite hell oder dunkel – Klicken schaltet um',
+      titel: t('Die Seite hell oder dunkel – Klicken schaltet um'),
       setzen: (wert) => {
         darstellungWaehlen(wert);
         schalterZeigen().focus();
@@ -116,39 +184,46 @@ function darstellungWahl() {
  * nicht im Browser, sondern in der Datei des Arbeitsstands: dann nennt es sie.
  */
 function wasWeggeht() {
-  const namen = (zustand.mappe?.projekte ?? []).map((p) => `«${p.name}»`);
-  let projekte = 'alle Projekte mit ihren Sandboxen';
-  if (namen.length === 1) projekte = `das Projekt ${namen[0]} mit seinen Sandboxen`;
-  else if (namen.length) projekte = `die ${namen.length} Projekte ${undListe(namen)} mit ihren Sandboxen`;
+  const namen = (zustand.mappe?.projekte ?? []).map((p) => t('«{name}»', { name: p.name }));
+  const und = (teile) => undListe(teile, t('und'));
+  let projekte = t('alle Projekte mit ihren Sandboxen');
+  if (namen.length === 1) {
+    projekte = t('das Projekt {name} mit seinen Sandboxen', { name: namen[0] });
+  } else if (namen.length) {
+    projekte = t('die {n} Projekte {namen} mit ihren Sandboxen',
+      { n: namen.length, namen: und(namen) });
+  }
   const n = gerettete().length;
   const aufbewahrt = [];
-  if (n === 1) aufbewahrt.push('einen aufbewahrten Stand');
-  else if (n) aufbewahrt.push(`${n} aufbewahrte Stände`);
-  const einstellungen = 'die Einstellungen der Oberfläche, etwa die Darstellung, wo die '
-    + 'Werkzeuge im Zeichenfenster stehen und welche Bereiche zugeklappt sind';
+  if (n === 1) aufbewahrt.push(t('einen aufbewahrten Stand'));
+  else if (n) aufbewahrt.push(t('{n} aufbewahrte Stände', { n }));
+  const einstellungen = t('die Einstellungen der Oberfläche, etwa die Darstellung, wo die '
+    + 'Werkzeuge im Zeichenfenster stehen und welche Bereiche zugeklappt sind');
   const datei = arbeitsstandAufDerPlatte();
   const was = datei
-    ? `Löscht den Arbeitsstand in ${datei}: ${projekte}. Dazu alles, was diese Seite in `
-      + `deinem Browser abgelegt hat: ${undListe([...aufbewahrt, einstellungen])}.`
-    : `Löscht alles, was diese Seite in deinem Browser abgelegt hat: `
-      + `${undListe([projekte, ...aufbewahrt, einstellungen])}.`;
-  return `${was} Danach beginnt die Seite wie beim ersten Besuch, hell und mit dem Beispiel.`;
+    ? t('Löscht den Arbeitsstand in {datei}: {projekte}. Dazu alles, was diese Seite in '
+      + 'deinem Browser abgelegt hat: {rest}.',
+    { datei, projekte, rest: und([...aufbewahrt, einstellungen]) })
+    : t('Löscht alles, was diese Seite in deinem Browser abgelegt hat: {alles}.',
+      { alles: und([projekte, ...aufbewahrt, einstellungen]) });
+  return `${was} ${t('Danach beginnt die Seite wie beim ersten Besuch, hell und mit dem Beispiel.')}`;
 }
 
 async function zuruecksetzenFragen() {
   const wahl = await rueckfrage({
-    titel: 'Alles zurücksetzen',
+    titel: t('Alles zurücksetzen'),
     zeichen: 'einstellungen',
     text: zustand.ungespeichert
-      ? 'Der jetzige Stand ist noch nicht als Datei gespeichert. Zurücksetzen lässt sich '
-        + 'nicht zurücknehmen.'
-      : 'Zurücksetzen lässt sich nicht zurücknehmen.',
+      ? t('Der jetzige Stand ist noch nicht als Datei gespeichert. Zurücksetzen lässt sich '
+        + 'nicht zurücknehmen.')
+      : t('Zurücksetzen lässt sich nicht zurücknehmen.'),
     wahlen: [{
       wert: 'zuruecksetzen',
-      knopf: 'Zurücksetzen',
+      knopf: t('Zurücksetzen'),
       erklaerung: arbeitsstandAufDerPlatte()
-        ? 'Der Arbeitsstand und alles im Browser gehen weg; die Seite beginnt neu, mit dem Beispiel.'
-        : 'Alles im Browser geht weg; die Seite beginnt neu, mit dem Beispiel.',
+        ? t('Der Arbeitsstand und alles im Browser gehen weg; die Seite beginnt neu, mit dem '
+          + 'Beispiel.')
+        : t('Alles im Browser geht weg; die Seite beginnt neu, mit dem Beispiel.'),
       gefahr: true,
     }],
   });

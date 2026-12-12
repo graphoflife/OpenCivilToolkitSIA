@@ -40,6 +40,10 @@ from tests.test_paketordner import PROBE, paket_anlegen, start_laden
 NEU = ("## Deutsch\n\n- Neu ist das.\n- Und das.\n\n## English\n\n- This is new.\n\n"
        "## Français\n\n- C’est nouveau.\n\n## Italiano\n\n- È nuovo.\n")
 
+#: Dasselbe, gelesen: je Sprache ihre Sätze.
+NEU_GELESEN = {"de": ("Neu ist das.", "Und das."), "en": ("This is new.",),
+               "fr": ("C’est nouveau.",), "it": ("È nuovo.",)}
+
 #: Der Text jeder Freigabe hier, wie auf GitHub: was neu ist, darunter, wie man
 #: installiert (werkzeug/freigabe.py). Bis 2026-12-11 stand hier nur NEU, und
 #: kein Test sah, dass das Programm den echten Text nicht las.
@@ -149,8 +153,8 @@ class TestFreigaben(GithubTest):
                               "kein Eintrag", {"tag_name": "v1.0"}]
         self.github.antworten["/liste"] = (200, {}, json.dumps(self.github.liste).encode())
         self.assertEqual(freigaben.freigaben(self.github.quelle), [
-            Freigabe("1.2", "v1.2.0", ("Neu ist das.", "Und das.")),
-            Freigabe("1.1", "v1.1.0", ()),
+            Freigabe("1.2", "v1.2.0", NEU_GELESEN),
+            Freigabe("1.1", "v1.1.0", {}),
         ])
 
     def test_der_absender_nennt_nur_das_programm(self):
@@ -278,7 +282,8 @@ class TestHolen(AktualisierungTest):
         self.github.freigabe("1.1")
         stand = self.tun("pruefen")
         self.assertEqual((stand["holen"], stand["laedt"], stand["paket_neu"]), ("1.1", None, False))
-        self.assertEqual(stand["neu"], [{"fassung": "1.1", "saetze": ["Neu ist das.", "Und das."]}])
+        self.assertEqual(stand["neu"], [{"fassung": "1.1", "saetze": {
+            s: list(saetze) for s, saetze in NEU_GELESEN.items()}}])
         self.assertEqual(stand["saetze"][0], "Es läuft Fassung 1.0.")
         self.assertRegex(stand["saetze"][1], r"^Gefragt heute um \d\d:\d\d: Fassung 1\.1 ist da\.$")
 
@@ -507,14 +512,19 @@ class TestBeimStart(AktualisierungTest):
         zustand.write_text(json.dumps({
             "geprueft": "2026-12-04T09:30:00+00:00", "fehler": 5, "angesagt": "1.1",
             "freigaben": [{"fassung": "1.1", "marke": "v1.1.0", "neu": ["Neu"]},
-                          {"fassung": "1.2", "marke": "v1.2.0", "neu": []}, "x"],
+                          {"fassung": "1.2", "marke": "v1.2.0", "neu": []},
+                          {"fassung": "1.3", "marke": "v1.3.0", "neu": {"de": ["N"], "en": ["n"]}},
+                          {"fassung": "1.4", "marke": "v1.4.0", "neu": {"de": "N"}}, "x"],
             "unpassend": {"fassung": "1.2", "paket": {"python": "3.14.0"}, "grund": "Python"},
         }), encoding="utf-8")
         gemerkt = Gemerkt.lesen(zustand)
         self.assertEqual((gemerkt.geprueft, gemerkt.fehler, gemerkt.angesagt),
                          (self.jetzt, None, "1.1"))
-        self.assertEqual(gemerkt.freigaben, (Freigabe("1.2", "v1.2.0", ()),
-                                             Freigabe("1.1", "v1.1.0", ("Neu",))))
+        # Bis 2026-12-12 standen nur die deutschen Sätze da, als Liste.
+        self.assertEqual(gemerkt.freigaben, (
+            Freigabe("1.3", "v1.3.0", {"de": ("N",), "en": ("n",)}),
+            Freigabe("1.2", "v1.2.0", {}),
+            Freigabe("1.1", "v1.1.0", {"de": ("Neu",)})))
         self.assertEqual(gemerkt.unpassend, Unpassend("1.2", {"python": "3.14.0"}, "Python"))
         self.assertEqual(Gemerkt.lesen(self.ordner / "fehlt.json"), Gemerkt())
 

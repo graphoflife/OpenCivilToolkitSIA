@@ -25,7 +25,7 @@
     "imports": {
       "./js/ablage.js": "./js/ablage.js?v=0f46d913d5f6",
       "./js/achsen.js": "./js/achsen.js?v=d4c7e3f51cd9",
-      "./js/aktualisierung.js": "./js/aktualisierung.js?v=d8622fd39241",
+      "./js/aktualisierung.js": "./js/aktualisierung.js?v=4bc3ba481e88",
       "./js/api.js": "./js/api.js?v=38a0ea14e592",
       "./js/app.js": "./js/app.js?v=5698d975740d",
       "./js/apps.js": "./js/apps.js?v=492e775efadc",
@@ -73,12 +73,12 @@
       "./js/eb_zeichnung.js": "./js/eb_zeichnung.js?v=ee4e558053b0",
       "./js/editor.js": "./js/editor.js?v=97f3abad7a0d",
       "./js/einrichtung.js": "./js/einrichtung.js?v=3b218ee189eb",
-      "./js/einstellungen.js": "./js/einstellungen.js?v=33ba9c999b3c",
+      "./js/einstellungen.js": "./js/einstellungen.js?v=5151d34fc12f",
       "./js/erdbeben.js": "./js/erdbeben.js?v=aa3db2cb8ca9",
       "./js/fachwerkmodell.js": "./js/fachwerkmodell.js?v=8155ba96d6b0",
       "./js/faelle.js": "./js/faelle.js?v=c34a135a9ff6",
       "./js/fallantwort.js": "./js/fallantwort.js?v=cab91f08ea3e",
-      "./js/fassung.js": "./js/fassung.js?v=7262d9127bba",
+      "./js/fassung.js": "./js/fassung.js?v=279beeab3c42",
       "./js/fenster.js": "./js/fenster.js?v=fea9cd66752a",
       "./js/fw_bild.js": "./js/fw_bild.js?v=71be92507ec5",
       "./js/fw_suche.js": "./js/fw_suche.js?v=08c6baa9beb7",
@@ -115,7 +115,7 @@
       "./js/platte_bilder.js": "./js/platte_bilder.js?v=9593b50cad99",
       "./js/plattenkapitel.js": "./js/plattenkapitel.js?v=b90f26f17fcb",
       "./js/profilwahl.js": "./js/profilwahl.js?v=24f7035d9359",
-      "./js/programm.js": "./js/programm.js?v=50ae93f92e00",
+      "./js/programm.js": "./js/programm.js?v=cf789b50c399",
       "./js/projekte.js": "./js/projekte.js?v=e7a18b1af0f4",
       "./js/python.js": "./js/python.js?v=2f24d22a53d5",
       "./js/qa_aktionen.js": "./js/qa_aktionen.js?v=4702c1e51190",
@@ -156,12 +156,12 @@
       "./js/sz_zeichnung.js": "./js/sz_zeichnung.js?v=b2f5e86e79a4",
       "./js/variablen.js": "./js/variablen.js?v=7d43b6f38cd9",
       "./js/zeichnen.js": "./js/zeichnen.js?v=8eb7bab41ef3",
-      "./js/zustand.js": "./js/zustand.js?v=a4cf56798039",
-      "./kern/notizbuch.json": "./kern/notizbuch.json?v=f971173ac6b4",
-      "./kern/quellen.json": "./kern/quellen.json?v=1a97a32fde95",
-      "./sprachen/en.json": "./sprachen/en.json?v=9a04462978e2",
-      "./sprachen/fr.json": "./sprachen/fr.json?v=b71156f1f3f3",
-      "./sprachen/it.json": "./sprachen/it.json?v=9a04462978e2"
+      "./js/zustand.js": "./js/zustand.js?v=e850642b8215",
+      "./kern/notizbuch.json": "./kern/notizbuch.json?v=53b35af23247",
+      "./kern/quellen.json": "./kern/quellen.json?v=198c0295bfe7",
+      "./sprachen/en.json": "./sprachen/en.json?v=1801b6656a19",
+      "./sprachen/fr.json": "./sprachen/fr.json?v=e5e82f1f4cb0",
+      "./sprachen/it.json": "./sprachen/it.json?v=a82d222fb66d"
     }
   }
   </script>
@@ -214,15 +214,24 @@
      in «Über» und die Einstellungen und zeigt nach einer Freigabe einmal,
      was neu ist. -->
 <!-- Fassung: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern -->
-<template id="fassung" data-fassung="1.1.1">
-  <p class="fassung-zeile">Fassung 1.1.1 · <span title="Die Form, in der Projekte gespeichert werden. Eine Datei aus einer älteren Datenfassung geht auf; eine aus einer neueren braucht eine neuere Fassung des Werkzeugs.">Datenfassung 1</span> · <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a></p>
-  <div class="fassung-neu">
-    <h3>Neu in Fassung 1.1.1</h3>
-    <ul>
-      <li>Durchstanzen: Hat die Platte Bereiche verschiedener Dicke, wird der Nachweisschnitt jetzt genau an ihren Grenzen auf die Dicken aufgeteilt, statt in Stücken von 1 mm; die Zahlen ändern sich nur wenig.</li>
-      <li>Findet das Programm auf GitHub eine neue Fassung, zeigt es jetzt schon vor dem Holen, was sie neu bringt; die Fassungen 1.0 und 1.1 konnten diesen Text nicht lesen und zeigten nichts davon.</li>
-    </ul>
-  </div>
+<template id="fassung" data-fassung="1.1.1" data-datenfassung="1">
+  <a href="https://github.com/graphoflife/OpenCivilToolkitSIA/releases" target="_blank" rel="noopener noreferrer">alle Fassungen</a>
+  <ul lang="de">
+    <li>Durchstanzen: Hat die Platte Bereiche verschiedener Dicke, wird der Nachweisschnitt jetzt genau an ihren Grenzen auf die Dicken aufgeteilt, statt in Stücken von 1 mm; die Zahlen ändern sich nur wenig.</li>
+    <li>Findet das Programm auf GitHub eine neue Fassung, zeigt es jetzt schon vor dem Holen, was sie neu bringt; die Fassungen 1.0 und 1.1 konnten diesen Text nicht lesen und zeigten nichts davon.</li>
+  </ul>
+  <ul lang="en">
+    <li>Punching shear: where the slab has areas of different thickness, the control perimeter is now divided between the thicknesses exactly at their boundaries, instead of in pieces of 1 mm; the numbers change only slightly.</li>
+    <li>When the program finds a new version on GitHub, it now shows what it brings before fetching it; versions 1.0 and 1.1 could not read this text and showed none of it.</li>
+  </ul>
+  <ul lang="fr">
+    <li>Poinçonnement : là où la dalle a des zones d&#x27;épaisseurs différentes, le périmètre de contrôle est désormais réparti entre les épaisseurs exactement à leurs limites, plutôt que par morceaux de 1 mm ; les nombres ne changent que peu.</li>
+    <li>Quand le programme trouve une nouvelle version sur GitHub, il montre désormais ce qu&#x27;elle apporte avant de la récupérer ; les versions 1.0 et 1.1 ne pouvaient pas lire ce texte et n&#x27;en montraient rien.</li>
+  </ul>
+  <ul lang="it">
+    <li>Punzonamento: dove la piastra ha zone di spessore diverso, il perimetro di verifica è ora ripartito tra gli spessori esattamente ai loro confini, invece che a pezzi di 1 mm; i numeri cambiano solo di poco.</li>
+    <li>Quando il programma trova una nuova versione su GitHub, mostra ora, prima di scaricarla, che cosa porta di nuovo; le versioni 1.0 e 1.1 non potevano leggere questo testo e non ne mostravano nulla.</li>
+  </ul>
 </template>
 <!-- Ende der Fassung -->
 

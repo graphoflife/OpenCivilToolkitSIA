@@ -185,8 +185,12 @@ export function ablageEinrichten(rueckruf) {
   ablegen = rueckruf;
 }
 
-function ablegenJetzt() {
-  ablegen(zustand.mappe, zustand.mappe.projekte.indexOf(zustand.projekt), !zustand.ungespeichert);
+/** Legt die Mappe gleich ab -- false, wenn es nicht ging (ablage.js), ohne Mappe true. */
+export function ablegenJetzt() {
+  if (!zustand.mappe) return true;
+  return ablegen(
+    zustand.mappe, zustand.mappe.projekte.indexOf(zustand.projekt), !zustand.ungespeichert,
+  ) !== false;
 }
 
 /**

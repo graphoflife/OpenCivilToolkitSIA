@@ -513,7 +513,7 @@ def _fragen(basis: str, ohne: str = "") -> str:
 
     if b"url=web/" not in _holen(basis):
         raise PaketFehler("Die Startseite führt nicht zur Oberfläche weiter.")
-    vorlage = f'<template id="fassung" data-fassung="{fassung.FASSUNG}">'
+    vorlage = f'<template id="fassung" data-fassung="{fassung.FASSUNG}"'
     if vorlage.encode("utf-8") not in _holen(urllib.parse.urljoin(basis, "web/")):
         raise PaketFehler("Die Oberfläche trägt nicht die Fassung des Kerns.")
     vorrat = bruecke.vorrat()

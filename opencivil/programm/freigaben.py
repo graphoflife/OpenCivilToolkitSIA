@@ -41,7 +41,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from typing import Any, BinaryIO, List, Optional, Tuple
+from typing import Any, BinaryIO, Dict, List, Optional, Tuple
 
 from opencivil import fassung
 from opencivil.core.sprache import satzanfang
@@ -55,11 +55,15 @@ class FreigabeFehler(Exception):
 
 @dataclass(frozen=True)
 class Freigabe:
-    """Eine Freigabe: ihre Fassung, ihre Marke und was sie neu bringt, auf Deutsch, je Satz."""
+    """
+    Eine Freigabe: ihre Fassung, ihre Marke und was sie neu bringt, je
+    Sprache in Sätzen (:func:`opencivil.fassung.neu_lesen`) -- leer, wo ihr
+    Text es nicht sagt. Welche Sprache sie zeigt, wählt die Seite.
+    """
 
     fassung: str
     marke: str
-    neu: Tuple[str, ...]
+    neu: Dict[str, Tuple[str, ...]]
 
 
 @dataclass(frozen=True)
@@ -128,9 +132,9 @@ def _freigabe(eintrag: Any) -> Optional[Freigabe]:
         return None
     text = eintrag.get("body")
     try:
-        neu = fassung.neu_der_freigabe(text)["de"] if isinstance(text, str) else ()
+        neu = fassung.neu_der_freigabe(text) if isinstance(text, str) else {}
     except ValueError:
-        neu = ()
+        neu = {}
     return Freigabe(nummer, marke, neu)
 
 

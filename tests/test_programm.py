@@ -21,6 +21,7 @@ import urllib.request
 from pathlib import Path
 from unittest import mock
 
+from opencivil.mcp import server as mcp_server
 from opencivil.programm import fenster, pfade, starter, system, windows
 from opencivil.programm.anwesenheit import Anwesenheit
 from opencivil.programm.arbeitsstand import Arbeitsstand
@@ -315,7 +316,8 @@ class TestProgramm(unittest.TestCase):
         self._ordner = tempfile.TemporaryDirectory()
         self.ordner = Path(self._ordner.name)
         anwesenheit = Anwesenheit(warten=0.5, nachlauf=0.3, stille=60)
-        self.programm = starter.Programm(0, anwesenheit, dokumente=self.ordner / "Dokumente")
+        self.programm = starter.Programm(0, anwesenheit, dokumente=self.ordner / "Dokumente",
+                                         einstellungsdatei=self.ordner / "einstellungen.json")
         self.arbeitsstand = self.programm.arbeitsstand
         self.adresse = self.programm.adresse
         self.enterContext(mock.patch.object(starter, "TAKT_S", 0.05))
@@ -354,6 +356,20 @@ class TestProgramm(unittest.TestCase):
                          (200, {"abgelegt": True}))
         self.assertEqual(fragen(self.adresse + "programm/arbeitsstand"),
                          (200, {"roh": als_text(mappe)}))
+
+    def test_die_seite_waehlt_die_sprache_auch_fuer_claude(self):
+        einstellungen = self.ordner / "einstellungen.json"
+        einstellungen.write_text('{"anderes": 1}', encoding="utf-8")
+        self.assertEqual(fragen(self.adresse + "programm/sprache", {"sprache": "fr"}),
+                         (200, {"sprache": "fr"}))
+        self.assertEqual(json.loads(einstellungen.read_text(encoding="utf-8")),
+                         {"anderes": 1, "sprache": "fr"})
+        with mock.patch.object(pfade, "einstellungen", return_value=self.ordner):
+            self.assertEqual(mcp_server.eingestellte_sprache(), "fr")
+        for rumpf in ({"sprache": "xx"}, {"sprache": "tlh"}, {}, []):
+            with self.subTest(rumpf=rumpf):
+                self.assertEqual(fragen(self.adresse + "programm/sprache", rumpf)[0], 400)
+        self.assertEqual(json.loads(einstellungen.read_text(encoding="utf-8"))["sprache"], "fr")
 
     def test_aus_dem_quellcode_richtet_es_nichts_ein_und_holt_nichts(self):
         self.assertIsNone(self.programm.einrichtung)

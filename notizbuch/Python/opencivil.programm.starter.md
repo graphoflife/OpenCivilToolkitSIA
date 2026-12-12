@@ -1,5 +1,5 @@
 ---
-erzeugt: 2493885bec34
+erzeugt: 246f1e597895
 art: modul
 tags: [modul]
 ---
@@ -71,6 +71,8 @@ in Claude einrichtet, sagt `einrichtung`, wie es neue Fassungen holt,
 ([[opencivil.programm.paketordner#paket|paket]]) – aus dem Quellcode
 richtet es nichts ein und holt nichts. Pyodide liegt im Paket neben den
 Fassungen des Programms, nicht in ihnen: der Server liefert es von dort.
+Die Sprache, die die Seite wählt, merkt es sich in `einstellungsdatei`
+– dort liest sie der Zugang für Claude ([[opencivil.mcp.server]]).
 
 #### Programm.steckbrief
 
@@ -105,6 +107,15 @@ def neues_fenster(self, rumpf: Any=None) -> Antwort
 Oeffnet ein Fenster – beim Start, und fuer jeden weiteren. Klopft ein
 Programm mit anderem Code an (`{"code": …}`, Dateikopf, «Eine neue
 Fassung») und ist kein Fenster mehr offen, endet dieses statt dessen.
+
+#### Programm.sprache_merken
+
+```python
+def sprache_merken(self, rumpf: Any) -> Antwort
+```
+
+Die Seite hat eine Sprache gewählt (`{"sprache": "fr"}`): ab jetzt
+antwortet auch Claude in ihr. Was sonst in den Einstellungen steht, bleibt.
 
 #### Programm.betreiben
 
@@ -157,6 +168,7 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.programm]]
 - [[opencivil.programm.aktualisieren]]
 - [[opencivil.programm.anwesenheit]]
@@ -164,6 +176,7 @@ def main(argumente: Optional[Sequence[str]]=None) -> None
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.einstellungen]]
 - [[opencivil.programm.fenster]]
+- [[opencivil.programm.merken]]
 - [[opencivil.programm.paketordner]]
 - [[opencivil.programm.pfade]]
 - [[opencivil.programm.sperre]]

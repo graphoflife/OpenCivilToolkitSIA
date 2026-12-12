@@ -44,8 +44,10 @@ Datenfassung bleibt 1.
       Setzung (2026-12-12)
 - [x] 6.5 Namen, die das Werkzeug vergibt, in der gewählten Sprache
       (2026-12-12)
-- [ ] 6.6 Seite und Programm: `sprache.js`, `t()`, der Schalter, die
+- [x] 6.6 Seite und Programm: `sprache.js`, `t()`, der Schalter, die
       Tafeln der Seite, «Was ist neu» je Sprache, die Sprache im Programm
+      (2026-12-12). Die Sätze von `einrichtung.py`/`aktualisieren.py` und
+      `einrichtung.js`/`aktualisierung.js` bleiben deutsch bis Schritt 7.
 - [ ] 6.7 Werkzeuge (`sprache_umschreiben`, `sprache_nachziehen`, dazu
       `ZU_PRUEFEN` in den Tafeln), Tests der Übersetzungen, Sperrklinke,
       Sprachprobe in `xx`

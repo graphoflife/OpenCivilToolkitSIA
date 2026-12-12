@@ -40,6 +40,27 @@ Auch die eigenen Wege des Servers – was das Programm über seine
 Einrichtung und seine Fassungen sagt – übersetzen ihre Antwort am Ausgang,
 wie der Rechendienst; eine unbekannte Sprache gibt dort ebenso 400.
 
+**Der Schalter.** In den Einstellungen steht unter «Sprache» je
+angebotene Sprache ein Knopf mit ihrem eigenen Namen – Deutsch, English,
+Français, Italiano. Der Abschnitt fehlt, solange nur Deutsch angeboten
+ist, also im Netz bis Fassung 1.2; mit `?sprachen=alle` erscheint er.
+Ein Wechsel legt den Stand ab, merkt sich die Wahl im Browser, sagt sie im
+Programm diesem (`POST /programm/sprache`, in dessen
+`einstellungen.json`, wo der Zugang für Claude sie liest) und lädt neu.
+Lässt sich der Stand nicht ablegen, fragt er vorher. Ausserhalb des
+Deutschen sagt ein Satz, dass die deutsche Fassung massgebend ist.
+
+- **Übersetzt sind die Einstellungen** selbst und die Zeile der Fassung,
+  in allen drei Sprachen: «Darstellung: hell | dunkel» heisst «Affichage :
+  clair | sombre». Französisch mit schmalem festem Leerzeichen vor «:»
+  und «;» und in «…». Was das Programm in seinen Abschnitten «Programm»
+  und «Updates» sagt, bleibt bis Schritt 7 deutsch.
+- **«Was ist neu»** zeigt die Seite in ihrer Sprache: die Brücke legt je
+  Sprache eine Liste in die Vorlage, die Sätze darum herum setzt
+  `fassung.js` mit `t()`. Ebenso vor einem Update im Programm: es merkt
+  sich je Freigabe alle vier Sprachen; was es sich vorher gemerkt hatte,
+  nur deutsch, liest es weiter.
+
 ## 2026-12-12 · Sprachen 6.5: Namen in der gewählten Sprache
 
 Was das Werkzeug selbst benennt, heisst in der Sprache dessen, der anlegt:

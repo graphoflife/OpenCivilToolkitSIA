@@ -274,7 +274,8 @@ class Aktualisierung:
             "startet": startet,
             "fassungen": [{"fassung": name, "name": f"Fassung {name}"}
                           for name in fassungen(self.paket)],
-            "neu": [{"fassung": f.fassung, "saetze": list(f.neu)} for f in lage.neuere],
+            "neu": [{"fassung": f.fassung, "saetze": {s: list(t) for s, t in f.neu.items()}}
+                    for f in lage.neuere],
             "holen": lage.holbar,
             "laedt": lage.laedt,
             "saetze": saetze,
@@ -562,14 +563,23 @@ def _loeschen(pfad: Path) -> None:
 
 
 def _freigaben(liste: Any) -> Tuple[Freigabe, ...]:
-    """Die Freigaben, die sich das Programm gemerkt hat, die neueste zuerst -- was nicht taugt, nicht."""
+    """
+    Die Freigaben, die sich das Programm gemerkt hat, die neueste zuerst --
+    was nicht taugt, nicht. Was eine neu bringt, steht je Sprache da; bis
+    2026-12-12 merkte es sich nur die deutschen Sätze, als Liste.
+    """
     gefunden = []
     for eintrag in liste if isinstance(liste, list) else ():
         neu = eintrag.get("neu") if isinstance(eintrag, dict) else None
-        if not isinstance(neu, list) or not all(isinstance(s, str) for s in neu):
+        if isinstance(neu, list):
+            neu = {"de": neu} if neu else {}
+        if not isinstance(neu, dict) or not all(
+                isinstance(s, str) and isinstance(t, list) and all(isinstance(z, str) for z in t)
+                for s, t in neu.items()):
             continue
         try:
-            freigabe = Freigabe(eintrag["fassung"], eintrag["marke"], tuple(neu))
+            freigabe = Freigabe(eintrag["fassung"], eintrag["marke"],
+                                {s: tuple(t) for s, t in neu.items()})
             if fassung.marke(freigabe.fassung) != freigabe.marke:
                 continue
         except (KeyError, TypeError, ValueError):

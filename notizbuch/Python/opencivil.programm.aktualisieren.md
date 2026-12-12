@@ -1,5 +1,5 @@
 ---
-erzeugt: 1464718df1c7
+erzeugt: 5b3a18268303
 art: modul
 tags: [modul]
 ---
@@ -385,7 +385,9 @@ Die Pruefsumme von `name` in einer Liste, wie `sha256sum` sie schreibt.
 def _freigaben(liste: Any) -> Tuple[Freigabe, ...]
 ```
 
-Die Freigaben, die sich das Programm gemerkt hat, die neueste zuerst – was nicht taugt, nicht.
+Die Freigaben, die sich das Programm gemerkt hat, die neueste zuerst –
+was nicht taugt, nicht. Was eine neu bringt, steht je Sprache da; bis
+2026-12-12 merkte es sich nur die deutschen Sätze, als Liste.
 
 ### _zeit
 
