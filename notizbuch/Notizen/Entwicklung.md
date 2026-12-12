@@ -34,13 +34,38 @@ gibt es ihr den neuen Satz. Sie kommt unter `ZU_PRUEFEN` ihrer Sprache:
 sie gilt weiter, bis jemand sie gelesen hat.
 
 **Die Sperrklinke.** Je Modul zählt `tests/sprachprobe.json`, wie viele
-deutsche Texte noch ausserhalb einer Vorlage stehen – heute 9257 in 453
+deutsche Texte noch ausserhalb einer Vorlage stehen – heute 9020 in 453
 Modulen, am meisten in der Beispielsammlung, im Grundbruch und in der
 Stabilität des Stahls. Die Zahl darf nur sinken; gesunken hält man sie mit
 `python3 -m tests.test_sprachen --uebernehmen` fest.
 `python3 werkzeug/sprachquellen.py` zeigt sie je Modul, mit einer Datei
 dahinter die Texte selbst. Deutsch heisst dabei grob: ein Leerzeichen und
-ein Nomen oder ein Umlaut; Docstrings und Normstellen zählen nicht.
+ein Nomen von vier Buchstaben an oder ein Umlaut; Docstrings und
+Normstellen zählen nicht, «Kap. 9.2.8» auch nicht.
+
+**Die Sprachprobe am Ausgang** (`werkzeug/sprachprobe.py`) fragt das
+Werkzeug selbst, in der Prüfsprache: den Katalog, das Startbeispiel,
+Rechnung und Bericht des Startbeispiels und des Projekts mit jedem
+Nachweis, die Werkzeuge für Claude. Was ausserhalb von ‹…› deutsch steht,
+zählt sie je Anfrage – heute 59 038 Zeilen, ebenfalls in
+`tests/sprachprobe.json` und nur sinkend (`python3 -m
+tests.test_sprachprobe --uebernehmen`). Dieselben Anfragen laufen in
+Englisch, Französisch und Italienisch: geht eine Übersetzung mit den Werten
+eines Satzes nicht auf, fiele sie still auf das Deutsche zurück – der Test
+findet jeden solchen Rückfall. Ein Projekt, in jeder Sprache angelegt,
+speichert gewöhnlichen Text. Die Probe fragt je Anfrage alle Sprachen
+nacheinander: so kommt die Rechnung mit jedem Nachweis ab der zweiten
+Sprache aus dem Zwischenspeicher, gut eine Minute statt zwei; den Bericht
+mit jedem Nachweis fragt sie nur in der Prüfsprache.
+
+**Ein deutscher Text wird eine Vorlage:** `werkzeug/sprache_umschreiben.py
+datei.py:zeile` (oder `--alle`, `--probe` zeigt nur) schreibt
+`f"… {n} Lage{'' if n == 1 else 'n'}"` als `T("… {n} Lage{n:|n}", n=n)`,
+über `ast`, und fügt die Einfuhr von `T` an. Was ein Mensch ansehen muss,
+meldet es nur: einen Text, den `+`, `%` oder `join` mit anderem verbindet,
+ein Feld, das selbst Text zusammensetzt (`{ort or 'an der Stütze'}`), und
+`{x=}`. Ein Test schreibt eine Probe um und prüft, dass sie danach
+Zeichen für Zeichen dasselbe gibt.
 
 ## 2026-12-12 · Sprachen 6.6: die Seite spricht
 

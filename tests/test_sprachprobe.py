@@ -1,0 +1,92 @@
+"""
+Die Sprachprobe am Ausgang (``werkzeug/sprachprobe.py``, Schritt 6.7).
+
+- Keine Übersetzung fällt mit den Werten eines Satzes auf das Deutsche
+  zurück, in keiner Anfrage der Probe.
+- Was gespeichert wird, ist gewöhnlicher Text, in jeder Sprache angelegt.
+- Was in der Prüfsprache deutsch ankommt, wird nur weniger
+  (``tests/sprachprobe.json``, «am_ausgang»); gesunken hält man es fest::
+
+      python3 -m tests.test_sprachprobe --uebernehmen
+
+- Ist eine Sprache ausser Deutsch fertig, kommt nichts mehr deutsch an.
+"""
+
+import json
+import sys
+import unittest
+
+from opencivil.core.sprache import FERTIG, PRUEFSPRACHE, T
+from tests.skripte import skript
+from tests.test_sprachen import SPERRKLINKE
+
+probe = skript("sprachprobe")
+
+
+class TestLeser(unittest.TestCase):
+
+    def test_deutsch_in(self):
+        antwort = {"Titel der Liste": ["‹Die Platte ›Decke über EG‹ ist zu dünn.›",
+                                       "f_cd = 16.7", "SIA 262:2025, 4.1.4, Tabelle 3"],
+                   "art": "‹Hinweis›", "zeilen": "‹Eins›\nNoch nicht übersetzt\n‹Zwei›"}
+        self.assertEqual(probe.deutsch_in(antwort), ["Decke über EG", "Noch nicht übersetzt"])
+
+    def test_nicht_schlicht(self):
+        self.assertEqual(probe.nicht_schlicht({"a": [T("Lage"), "Lage"], "b": {"c": T("x")}}),
+                         [".a[0]", ".b.c"])
+
+
+class TestSprachprobe(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gefunden = probe.probe()
+        cls.vorher = json.loads(SPERRKLINKE.read_text(encoding="utf-8"))["am_ausgang"]
+
+    def test_kein_rueckfall(self):
+        """Eine Übersetzung, die mit den Werten nicht aufgeht, käme still deutsch an."""
+        self.assertEqual(self.gefunden.rueckfaelle, [])
+
+    def test_nirgends_mehr(self):
+        for name, zahl in self.gefunden.zahlen().items():
+            with self.subTest(anfrage=name):
+                self.assertLessEqual(
+                    zahl, self.vorher.get(name, 0),
+                    "Mehr Deutsch am Ausgang als vorher: "
+                    "'python3 werkzeug/sprachprobe.py --zeigen' zeigt es.")
+
+    def test_gesunken_ist_festgehalten(self):
+        self.assertEqual(self.gefunden.zahlen(), self.vorher,
+                         "Weniger als vorher – gut. Festhalten mit "
+                         "'python3 -m tests.test_sprachprobe --uebernehmen'.")
+
+    def test_fertig_heisst_nichts_deutsch(self):
+        if set(FERTIG) - {"de"}:
+            self.assertEqual(sum(self.gefunden.zahlen().values()), 0)
+
+
+class TestGespeichert(unittest.TestCase):
+
+    def test_gewoehnlicher_text_in_jeder_sprache(self):
+        for sprache in (PRUEFSPRACHE, *probe.UEBERSETZT):
+            with self.subTest(sprache=sprache):
+                self.assertEqual(probe.nicht_schlicht(probe.angelegt(sprache)), [])
+
+
+def uebernehmen() -> None:
+    """Hält fest, was am Ausgang deutsch ist; der Rest der Datei bleibt."""
+    gefunden = probe.probe()
+    if gefunden.rueckfaelle:
+        sys.exit(f"Erst die Rückfälle beheben: {gefunden.rueckfaelle}")
+    daten = json.loads(SPERRKLINKE.read_text(encoding="utf-8"))
+    daten["am_ausgang"] = gefunden.zahlen()
+    SPERRKLINKE.write_text(json.dumps(daten, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+                           encoding="utf-8")
+    print(f"geschrieben: {SPERRKLINKE} ({sum(daten['am_ausgang'].values())} Zeilen)")
+
+
+if __name__ == "__main__":
+    if "--uebernehmen" in sys.argv:
+        uebernehmen()
+    else:
+        unittest.main()

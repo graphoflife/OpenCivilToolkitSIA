@@ -159,7 +159,7 @@ class TestLeser(unittest.TestCase):
     def test_deutsch(self):
         for text, ist in (("Keine Einwirkung → kein Nachweis.", True), ("über alles", True),
                           ("ist-an knopf", False), ("f_cd = 16.7", False), ("Beton", False),
-                          ("SIA 262, 4.3.6", False)):
+                          ("SIA 262, 4.3.6", False), ("Kap. 9.2.8", False)):
             with self.subTest(text=text):
                 self.assertEqual(quellen.deutsch(text), ist)
 
@@ -252,6 +252,69 @@ class TestNachziehen(unittest.TestCase):
         self.assertIn('    "Die Fassung {nummer}":\n        "Version {nummer}",', fr)
         self.assertIn('ZU_PRUEFEN: FrozenSet[str] = frozenset({\n    "Die Fassung {nummer}",\n})',
                       fr)
+
+
+class TestUmschreiben(unittest.TestCase):
+    """Ein deutscher Text wird eine Vorlage -- und gibt danach Zeichen für Zeichen dasselbe."""
+
+    PROBE = (
+        "import math\n"
+        "\n"
+        "\n"
+        "def f(p, h, n, lagen):\n"
+        "    a = f\"Die Platte {p.name} ist {h:.0f} mm dick, {n} Lage{'' if n == 1 else 'n'}.\"\n"
+        "    b = f\"Es gibt {len(lagen)} Lagen {{x}} in {p.name!r}, \"\\\n"
+        "        f\"{'keine' if 1 != n else 'eine'}.\"\n"
+        "    c = \"Noch kein Querschnitt gewählt\"\n"
+        "    d = \"Die Liste \" + c\n"
+        "    e = \", \".join([f\"Die Lage {x}\" for x in lagen])\n"
+        "    g = f\"Der Wert {h=}\"\n"
+        "    k = f\"Die Lagen {' und '.join(lagen)} sind {h * 1000.0:.0f} mm dick\"\n"
+        "    return a, b, c, d, e, g\n")
+
+    def test_umschreiben(self):
+        werkzeug = skript("sprache_umschreiben")
+
+        class P:
+            name = "Decke 1"
+
+        with tempfile.TemporaryDirectory() as ordner:
+            pfad = Path(ordner) / "probe.py"
+            pfad.write_text(self.PROBE, encoding="utf-8")
+            vorher = {}
+            exec(self.PROBE, vorher)
+            gemeldet = werkzeug.datei_umschreiben(pfad, None)
+            text = pfad.read_text(encoding="utf-8")
+        nachher = {}
+        exec(text, nachher)
+        for n in (0, 1, 2):
+            with self.subTest(n=n):
+                self.assertEqual(nachher["f"](P(), 250.4, n, ["L1", "L2"]),
+                                 vorher["f"](P(), 250.4, n, ["L1", "L2"]))
+        self.assertIn("import math\n\nfrom opencivil.core.sprache import T\n", text)
+        self.assertIn('T("Die Platte {p.name} ist {h:.0f} mm dick, {n} Lage{n:|n}.", '
+                      'p=p, h=h, n=n)', text)
+        self.assertIn('T("Es gibt {len_lagen} Lagen {{x}} in {p.name!r}, {n:eine|keine}.",', text)
+        self.assertIn('c = T("Noch kein Querschnitt gewählt")', text)
+        gruende = [g.split(": ", 2)[1] for g in gemeldet if "nicht umgeschrieben" in g]
+        self.assertEqual(gruende, ["nicht umgeschrieben, «+» verbindet ihn mit anderem",
+                                   "nicht umgeschrieben, «join» verbindet ihn mit anderem",
+                                   "nicht umgeschrieben, «{x=}» schreibt den Ausdruck selbst hin",
+                                   "nicht umgeschrieben, ein Feld setzt selbst Text zusammen"])
+        self.assertTrue(any("Feld «len_lagen» ist «len(lagen)»" in g for g in gemeldet))
+
+    def test_nur_die_zeile(self):
+        werkzeug = skript("sprache_umschreiben")
+        with tempfile.TemporaryDirectory() as ordner:
+            pfad = Path(ordner) / "probe.py"
+            pfad.write_text(self.PROBE, encoding="utf-8")
+            self.assertEqual(werkzeug.datei_umschreiben(pfad, [5], probe=True)[0][-7:],
+                             "{n:|n}.")
+            self.assertEqual(pfad.read_text(encoding="utf-8"), self.PROBE)
+            werkzeug.datei_umschreiben(pfad, [8])
+            text = pfad.read_text(encoding="utf-8")
+        self.assertIn('c = T("Noch kein Querschnitt gewählt")', text)
+        self.assertIn("a = f\"Die Platte", text)
 
 
 class TestSperrklinke(unittest.TestCase):

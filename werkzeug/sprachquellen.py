@@ -26,7 +26,7 @@ WAS DEUTSCH IST:
 Ein Text mit einem Leerzeichen und einem Wort mit grossem Anfang oder einem
 Umlaut (:func:`deutsch`) -- grob, aber gleich bei jedem Lauf. «Keine
 Einwirkung → kein Nachweis.» zählt, «ist-an knopf» nicht, «f_cd = 16.7»
-nicht.
+nicht, «Kap. 9.2.8» nicht.
 """
 
 from __future__ import annotations
@@ -63,12 +63,15 @@ BREITE = 100
 # Was deutsch ist
 # ===========================================================================
 
-_GROSS = re.compile(r"(?<![\w\\])[A-ZÄÖÜ][a-zäöüß]+")
+_GROSS = re.compile(r"(?<![\w\\])[A-ZÄÖÜ][a-zäöüß]{3,}")
 _UMLAUT = re.compile(r"[äöüßÄÖÜ]")
 
 
 def deutsch(text: str) -> bool:
-    """Ob ``text`` deutscher Text ist: ein Leerzeichen, dazu ein Nomen oder ein Umlaut."""
+    """
+    Ob ``text`` deutscher Text ist: ein Leerzeichen, dazu ein Nomen von vier
+    Buchstaben an oder ein Umlaut. «Kap. 9.2.8» ist eine Fundstelle.
+    """
     return any(z.isspace() for z in text.strip()) and bool(
         _GROSS.search(text) or _UMLAUT.search(text))
 
@@ -95,7 +98,8 @@ def kerndateien() -> List[Path]:
 
 
 def _relativ(pfad: Path) -> str:
-    return pfad.relative_to(WURZEL).as_posix()
+    """Der Pfad relativ zum Repo -- ausserhalb, etwa in einem Test, wie er ist."""
+    return pfad.relative_to(WURZEL).as_posix() if pfad.is_relative_to(WURZEL) else str(pfad)
 
 
 def _baum(pfad: Path) -> ast.Module:
@@ -332,7 +336,7 @@ def seitendateien() -> List[Path]:
 
 
 def ausserhalb() -> Dict[str, int]:
-    """Je Modul, wie viele deutsche Texte ausserhalb einer Vorlage stehen -- nur, wo welche stehen."""
+    """Je Modul mit deutschen Texten ausserhalb einer Vorlage, wie viele es sind."""
     zahlen = {}
     for pfad in kerndateien():
         n = sum(1 for _, text in _texte_python(pfad) if deutsch(text))
