@@ -5,7 +5,11 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
-## Schritt 6 – Sprachen: Gerüst und Lexikon (Plan vom 2026-12-12)
+## Schritt 6 – Sprachen: Gerüst und Lexikon (Plan vom 2026-12-12) – erledigt
+
+Abgeschlossen am 2026-12-12. Offen bleiben die unsicheren Wörter des
+Lexikons (unten); was Schritt 7 und 8 übernehmen, steht am Ende dieses
+Abschnitts.
 
 Vom Benutzer am 2026-12-12 freigegeben, mit den Empfehlungen. Was der Plan
 vom 2026-12-04 zu den Sprachen festlegt, gilt weiter (unten, «Plan vom

@@ -11,6 +11,37 @@ Nachricht sagt nichts über die Sprache der Ausgabe. Fachbegriffe deutsch,
 technisches Beiwerk darf englisch bleiben (`Groesse`, `Nachweis` neben
 `parse`, `handler`).
 
+### Die Sprachen der Oberfläche (seit 2026-12-12)
+
+Code, Kommentare, Tests, Commits und das Notizbuch bleiben deutsch. Was der
+Benutzer im Werkzeug liest – Oberfläche, Meldungen, Herleitung, Bericht,
+die Antworten an Claude –, kommt in Deutsch, Englisch, Französisch und
+Italienisch:
+
+- **Ein neuer Satz ist eine Vorlage:** im Kern `T("Die Platte {name} ist zu
+  dünn.", name=…)`, in der Seite `t('…', {…})`, nie ein f-String und nie
+  aus Stücken zusammengesetzt. Auf Deutsch gibt die Vorlage Zeichen für
+  Zeichen den Satz. Einen alten Text schreibt
+  `python3 werkzeug/sprache_umschreiben.py datei.py:zeile` um.
+- **Seine Übersetzungen** kommen in `SAETZE` von
+  `opencivil/core/sprache/{en,fr,it}.py`, im selben Commit, wo es geht.
+  Ändert sich ein deutscher Satz, zieht
+  `python3 werkzeug/sprache_nachziehen.py` die Übersetzungen mit; sie
+  stehen dann unter `ZU_PRUEFEN`, bis jemand sie gelesen hat.
+- **Ein Fachbegriff** steht in einer Übersetzung über das Lexikon,
+  `[Bewehrung:du]`, nie als Wort. Ein neuer Begriff kommt mit Quelle in
+  die `WOERTER` aller vier Sprachen; die Seite [[Lexikon]] zeigt sie.
+- **Die Schrift:** im Englischen “…”, im Französischen «␣…␣» mit schmalem
+  festem Leerzeichen, auch vor «:», «;», «!» und «?», im Italienischen
+  «…»; der Apostroph ist ’. `tests/test_sprachen.py` prüft es.
+- **Die Sperrklinken** (`tests/sprachprobe.json`): wie viel noch deutsch
+  ausserhalb einer Vorlage steht, je Modul und je Anfrage am Ausgang, darf
+  nur sinken. Gesunken hält man es mit `--uebernehmen` von
+  `tests.test_sprachen` und `tests.test_sprachprobe` fest.
+- **Unfertige Sprachen** bietet der Schalter nur mit `?sprachen=alle` an
+  der Adresse an; fertig (`FERTIG`) ist eine Sprache erst, wenn alles
+  übersetzt, nichts mehr zu prüfen und am Ausgang nichts mehr deutsch ist.
+
 ## Committen
 
 - Nach **jeder** abgeschlossenen Änderung ein Commit, nicht gesammelt am Ende

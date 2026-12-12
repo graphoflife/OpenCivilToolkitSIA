@@ -7,6 +7,14 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.9: die Arbeitsweise
+
+[[Arbeitsweise]] hat einen Abschnitt «Die Sprachen der Oberfläche»: ein
+neuer Satz ist eine Vorlage, seine Übersetzungen kommen in `SAETZE`, ein
+Fachbegriff über das Lexikon, die Schrift je Sprache, die zwei
+Sperrklinken und wann eine Sprache fertig ist. Damit ist Schritt 6
+abgeschlossen; Schritt 7 übersetzt die Oberfläche und die Meldungen.
+
 ## 2026-12-12 · Sprachen 6.8: die Begriffe
 
 **Das Lexikon hat 250 Begriffe** in vier Sprachen, je mit Einzahl,
