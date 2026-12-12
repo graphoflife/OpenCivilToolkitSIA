@@ -5,6 +5,50 @@ gelernt wurde, steht in [[Entwicklung]].
 
 ---
 
+## Schritt 7 – Oberfläche und Meldungen in vier Sprachen (Plan vom 2026-12-12)
+
+Vom Benutzer am 2026-12-12 freigegeben, mit den Empfehlungen. Übersetzt
+wird alles, was man bedient und liest, ausser Herleitung und Bericht
+(Schritt 8). Grob 4000 Sätze je Sprache, rund fünf Sitzungen. Deutsch
+bleibt Zeichen für Zeichen, die Datenfassung bleibt 1.
+
+Entschieden (Benutzer, 2026-12-12):
+
+- Helfer übersetzen in Stapeln je Gebiet; ein Werkzeug trägt nur ein, was
+  die Prüfungen besteht (Platzhalter, Begriffe über das Lexikon, Schrift);
+  Claude liest je Stapel eine Stichprobe. Vor Fassung 1.2 liest eine
+  Fachperson Französisch und Italienisch gegen.
+- Was in Maske und Herleitung zugleich steht – Feldbeschreibungen, Titel
+  der Gruppen, Namen der Nachweise –, übersetzt Schritt 7; bis Schritt 8
+  ist die Herleitung gemischt. Gleichungen und Tabellen der Karten gehören
+  zur Herleitung.
+- Tastenkürzel: die Buchstaben bleiben in jeder Sprache gleich; nur die
+  Namen der Tasten wechseln (Strg/Entf → Ctrl/Del, Ctrl/Suppr, Ctrl/Canc).
+- Der Haftungsausschluss wird übersetzt, mit dem Satz, dass die deutsche
+  Fassung massgebend ist; neu bestätigt wird er nur, wenn sich der
+  deutsche Text ändert.
+- Mit dabei: der Fehler in «felder» für Claude (`json.dumps` vor `auf`),
+  `Satz` in `bericht/zusammenfassung.py` heisst `Kartensatz`, der Zähler
+  der Sperrklinke sieht auch einzelne Wörter, `\uXXXX` und `index.html`
+  und übergeht `Error(`, `console.` und `performance.`.
+
+- [ ] 7.1 Messen und Werkzeug: die Sprachprobe trennt Oberfläche und
+      Herleitung, fragt mehr; der Zähler; die Tafeln je Sprache als Paket
+      mit Teilen je Gebiet; `werkzeug/sprache_eintragen.py`
+- [ ] 7.2 Meldungen aus Teilen: `Ort` als Ding, `ProjektFehler` mit
+      `T("{wo}: {grund}")`, `verbunden`, die Sätze von `Bereich`
+- [ ] 7.3 Die Urteilswörter an einer Stelle (`Stand.wort`)
+- [ ] 7.4 Ein Wort, zwei Bedeutungen: `T(…, zusammenhang=…)`, `t(…, {}, …)`
+- [ ] 7.5 Der Kern: Katalog und Meldungen, je App ein Commit
+- [ ] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen
+- [ ] 7.7 Claude und das Programm
+- [ ] 7.8 Beispiele und «Wasser»
+- [ ] 7.9 Haftungsausschluss
+- [ ] 7.10 Durchsicht
+- [ ] 7.11 Notizen
+
+---
+
 ## Schritt 6 – Sprachen: Gerüst und Lexikon (Plan vom 2026-12-12) – erledigt
 
 Abgeschlossen am 2026-12-12. Offen bleiben die unsicheren Wörter des
