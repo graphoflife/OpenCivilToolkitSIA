@@ -101,6 +101,11 @@ class Steifigkeit(Wahl):
         """Wie der Punkt heisst, unter dem gerechnet wird."""
         return {Steifigkeit.STARR: "Punkt K", Steifigkeit.SCHLAFF: "Mitte"}[self]
 
+    @property
+    def zeichen(self) -> str:
+        """Sein Zeichen, in jeder Sprache dasselbe: K, oder M für die Mitte."""
+        return {Steifigkeit.STARR: "K", Steifigkeit.SCHLAFF: "M"}[self]
+
     def lage(self, L: float, B: float) -> Tuple[float, float]:
         """Wo dieser Punkt liegt, von einer Ecke aus: längs L und längs B, in m."""
         if self is Steifigkeit.STARR:
@@ -385,18 +390,18 @@ class Setzung(Nachweis):
             p.text("Starres Fundament: gerechnet wird im kennzeichnenden Punkt K – dort "
                    "setzt sich die schlaffe Last so stark, wie sich das starre Fundament "
                    "im Mittel setzt.")
-            zeichen, wer, referenz = "K", "des Punktes K", KAP_STEIFIGKEIT
+            wer, referenz = "des Punktes K", KAP_STEIFIGKEIT
             vorlagen = (r"0.13 \cdot @L", r"0.13 \cdot @B")
         else:
             p.text("Schlaffes Fundament: gerechnet wird unter der Mitte, wo die "
                    "Setzungsmulde am tiefsten ist.")
-            zeichen, wer, referenz = "M", "der Mitte", "Kap. 8.10"
+            wer, referenz = "der Mitte", "Kap. 8.10"
             vorlagen = (r"\frac{@L}{2}", r"\frac{@B}{2}")
         werte = Zwischenwerte(self.id)
         for achse, si, seite, vorlage in (("x", x_si, L, vorlagen[0]),
                                           ("y", y_si, B, vorlagen[1])):
             laengs = "L" if achse == "x" else "B"
-            wert = werte.wert(achse, f"{achse}_{zeichen}", Groesse.aus_si(si, M), 2,
+            wert = werte.wert(achse, f"{achse}_{steifigkeit.zeichen}", Groesse.aus_si(si, M), 2,
                               f"Lage des Punktes längs {laengs}")
             p.formel(wert, vorlage, {laengs: seite},
                      titel=f"Abstand {wer} von der Ecke, längs {laengs}", referenz=referenz,

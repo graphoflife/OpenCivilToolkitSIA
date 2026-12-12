@@ -58,6 +58,11 @@ class Beispiel:
     grau: Tuple[str, ...] = ()
     """Die Nachweise, die sich nicht fuehren lassen -- grau."""
 
+    @property
+    def schluessel(self) -> str:
+        """Woran man es wählt: der Titel auf Deutsch, in jeder Sprache derselbe."""
+        return str.__str__(self.titel)
+
 
 #: Je Liste einer App ihre Beispiele, das einfachste zuerst.
 SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
@@ -424,11 +429,11 @@ SAMMLUNG: Dict[str, Tuple[Beispiel, ...]] = {
 
 def angebot(liste: str) -> List[Dict[str, Any]]:
     """
-    Die Beispiele einer App, wie die Oberfläche sie anbietet: Titel,
-    Beschreibung und die Listen der anderen Apps, deren Sandbox es mit füllt
-    (``dazu``) -- das sagt das Fenster, bevor man lädt.
+    Die Beispiele einer App, wie die Oberfläche sie anbietet: Schlüssel,
+    Titel, Beschreibung und die Listen der anderen Apps, deren Sandbox es mit
+    füllt (``dazu``) -- das sagt das Fenster, bevor man lädt.
     """
-    return [{"titel": b.titel, "beschreibung": b.beschreibung,
+    return [{"schluessel": b.schluessel, "titel": b.titel, "beschreibung": b.beschreibung,
              "dazu": list(_teile(b, liste))[1:]} for b in _beispiele(liste)]
 
 
@@ -443,10 +448,11 @@ class Geladen:
     """Was das Projekt dafür an Materialien neu bekam."""
 
 
-def laden(projekt: Projekt, liste: str, titel: str) -> Geladen:
+def laden(projekt: Projekt, liste: str, schluessel: str) -> Geladen:
     """
-    Legt das Beispiel ``titel`` der App ``liste`` in ihre Sandbox: an deren
-    Platz und mit deren Kennung, wie :meth:`~Projekt.sandbox_zuruecksetzen`.
+    Legt das Beispiel ``schluessel`` (:attr:`Beispiel.schluessel`) der App
+    ``liste`` in ihre Sandbox: an deren Platz und mit deren Kennung, wie
+    :meth:`~Projekt.sandbox_zuruecksetzen`.
     Was es braucht, kommt in die Sandbox der App, in die es gehört -- jede
     App hat nur eine, darum nimmt ein Beispiel aus jeder App höchstens einen
     Eintrag (:func:`_teile`). Ein Material nimmt es aus dem Projekt, wenn es
@@ -458,9 +464,9 @@ def laden(projekt: Projekt, liste: str, titel: str) -> Geladen:
     Kennung im Projekt nur einmal vorkommt und die Kennungen in einem
     Eintrag gross geschrieben sind (``L1``, ``P2``).
     """
-    beispiel = next((b for b in _beispiele(liste) if b.titel == titel), None)
+    beispiel = next((b for b in _beispiele(liste) if b.schluessel == schluessel), None)
     if beispiel is None:
-        raise ProjektFehler(f"Ein Beispiel «{titel}» gibt es hier nicht.")
+        raise ProjektFehler(f"Ein Beispiel «{schluessel}» gibt es hier nicht.")
     quelle = beispiel.quelle()
     teile = _teile(beispiel, liste)
     roh = {app: eintrag.als_dict() for app, eintrag in teile.items()}
@@ -475,7 +481,7 @@ def laden(projekt: Projekt, liste: str, titel: str) -> Geladen:
         d = {**_umschreiben(d, karte), "name": SANDBOX}
         if "beschreibung" in {f.name for f in dataclasses.fields(klasse)}:
             d["beschreibung"] = (beispiel.beschreibung if app == liste else
-                                 f"Kam mit dem Beispiel «{titel}» "
+                                 f"Kam mit dem Beispiel «{beispiel.titel}» "
                                  f"({APPLISTEN[liste][0].BEZEICHNUNG}).")
         sandbox = klasse.aus_dict(d)
         eintraege = getattr(projekt, app)
@@ -498,7 +504,8 @@ def _teile(beispiel: Beispiel, liste: str) -> Dict[str, Any]:
     Skript nimmt nichts, es ist kein Bauteil.
     """
     quelle = beispiel.quelle()
-    eintrag = next(e for e in getattr(quelle, liste) if e.name == (beispiel.name or beispiel.titel))
+    name = beispiel.name or beispiel.schluessel
+    eintrag = next(e for e in getattr(quelle, liste) if e.name == name)
     teile = {liste: eintrag}
     bezuege = quelle.bezuege_von(eintrag.kennung) if isinstance(eintrag, BauteilEintrag) else []
     for kennung in bezuege:

@@ -7,6 +7,38 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.4: Schlüssel und Anzeige getrennt
+
+Wo die Seite ein angezeigtes Wort des Kerns als Erkennungszeichen nahm,
+steht jetzt ein Schlüssel daneben. Übersetzt hätte sie sonst nichts mehr
+gefunden: die Maske des Grundbruchs fragt nach der Gruppe «Boden», und auf
+Französisch hiesse sie «Sol».
+
+- **Die Gruppen einer Maske** tragen ihren `schluessel`: den Titel auf
+  Deutsch, als gewöhnlichen Text (`Gruppe.als_dict`). Die Maske wählt nach
+  ihm (`eingabegruppen`, `eingabezeilen`, `vorgabefelder` in `maske.js`),
+  und eine Kachel nimmt ihren Titel von der Gruppe (`vorgaben.titel`). Die
+  Apps rufen ihre Gruppen weiter mit dem deutschen Wort auf, «Boden»,
+  «Fundament»: das ist der Schlüssel.
+- **Die Beispiele der Sandbox** ebenso: `Beispiel.schluessel`, und die
+  Anfrage `sandboxbeispiel_laden` nimmt `beispiel` statt `titel`.
+- **Der Punkt der Setzung** kommt als sein Zeichen, «K» oder «M»
+  (`Steifigkeit.zeichen`). Die Seite verglich «Mitte», um «M» zu zeichnen;
+  jetzt zeichnet sie, was kommt, und die Herleitung nimmt dasselbe Zeichen
+  für x_K und x_M.
+
+Ein Test hält fest, dass jede Kennung einer Antwort in der Prüfsprache
+dieselbe ist wie deutsch: `id`, `raum`, `wert_id`, `namensraum`,
+`formelseite`, `schluessel`, `kennung`, `feld`. Heute ist das leicht, weil
+fast nichts übersetzt ist; er wacht darüber, sobald die ersten Titel Sätze
+werden. Zwei weitere bauen eine Gruppe und ein Beispiel mit einem Satz als
+Titel: übersetzt der Titel, deutsch der Schlüssel, und das Beispiel lädt.
+
+Was bleibt, wie es ist, weil ein Satz als Text deutsch ist: die Abschnitte
+des Berichts, die Namen der Formelseiten, «Steg …» im Stahlbau und die
+Eingaben über MCP. «Hang» in der unendlichen Böschung kommt mit seinem Text
+in Schritt 8.
+
 ## 2026-12-12 · Sprachen 6.3: Nachbesserung nach der Durchsicht
 
 Nach 6.3 hat ein Helfer das Gerüst durchgesehen, ohne die Begründungen

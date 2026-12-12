@@ -19,12 +19,14 @@ from opencivil.bericht.formelsammlung import formelname, in_sammlung
 from opencivil.bericht.latex_dokument import BABEL, als_tex
 from opencivil.bericht.markdown import als_markdown
 from opencivil.core import sprache
+from opencivil.core.einheiten import M
 from opencivil.core.protokoll import HinweisArt, HinweisBlock, TabellenBlock, uebersetzt
-from opencivil.core.sprache import SPRACHEN, T, vorgabe, vorgabe_setzen
+from opencivil.core.sprache import SPRACHEN, T, auf, vorgabe, vorgabe_setzen
+from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.konsole import dienst as konsolendienst
 from opencivil.mcp import server as mcp_server
 from opencivil.programm import pfade
-from opencivil.projekt import Projekt
+from opencivil.projekt import Projekt, beispielsammlung
 from opencivil.web import dienst
 from opencivil.web.loesungsdaten import TAFEL
 from opencivil.web.anfrage import Anfrage, DienstFehler, Sprache
@@ -54,6 +56,61 @@ class TestDeutschBleibt(unittest.TestCase):
         bericht = json.loads(dienst.bearbeite_json("bericht", rumpf(), "xx"))["daten"]
         self.assertIn("**‹Hinweis›:**", bericht["markdown"])
         self.assertIn(r"\hinweis{‹Hinweis›}", bericht["tex"])
+
+
+class TestKennungenBleiben(unittest.TestCase):
+    """
+    Worauf eine Antwort zeigt und wonach die Seite wählt, ist in jeder Sprache
+    dasselbe (Schritt 6.4): Kennungen, Schlüssel, Namen der Formelseiten.
+    """
+
+    #: Die Felder einer Antwort, die etwas bezeichnen, statt es zu sagen.
+    KENNUNGEN = ("id", "raum", "wert_id", "namensraum", "formelseite", "schluessel", "kennung",
+                 "feld")
+
+    def test_in_jeder_antwort(self):
+        """Dieselbe Anfrage deutsch und in der Prüfsprache: jede Kennung gleich, jede da."""
+        gesehen = set()
+
+        def vergleichen(de, xx, pfad):
+            if isinstance(de, dict):
+                self.assertEqual(de.keys(), xx.keys(), pfad)
+                for k in de:
+                    if k in self.KENNUNGEN and isinstance(de[k], str):
+                        self.assertEqual(xx[k], de[k], f"{pfad}.{k}")
+                        gesehen.add(k)
+                    vergleichen(de[k], xx[k], f"{pfad}.{k}")
+            elif isinstance(de, list):
+                self.assertEqual(len(de), len(xx), pfad)
+                for i, (a, b) in enumerate(zip(de, xx)):
+                    vergleichen(a, b, f"{pfad}[{i}]")
+
+        for name, anfrage in (("rechnen", rumpf()), ("bericht", rumpf()), ("katalog", "{}"),
+                              ("sandboxbeispiele", '{"liste": "querschnitte"}')):
+            with self.subTest(name=name):
+                vergleichen(*(json.loads(dienst.bearbeite_json(name, anfrage, s))["daten"]
+                              for s in ("de", "xx")), name)
+        self.assertEqual(gesehen, set(self.KENNUNGEN))
+
+    def test_eine_gruppe_der_maske(self):
+        """Ihr Titel ist ein Satz, ihr Schlüssel bleibt der deutsche Titel."""
+        gruppe = Gruppe(T("Platte"), lambda: (Feld("h", "h", M, "Dicke"),))
+        d = auf(gruppe.als_dict({}), "xx")
+        self.assertEqual((d["schluessel"], d["titel"]), ("Platte", "‹Platte›"))
+        self.assertIs(type(gruppe.als_dict({})["schluessel"]), str)
+
+    def test_ein_beispiel_der_sandbox(self):
+        """Angeboten mit übersetztem Titel, geladen nach dem deutschen."""
+        erstes = beispielsammlung.SAMMLUNG["querschnitte"][0]
+        als_satz = dataclasses.replace(erstes, titel=T(erstes.titel))
+        with mock.patch.dict(beispielsammlung.SAMMLUNG, {"querschnitte": (als_satz,)}):
+            angebot = auf(beispielsammlung.angebot("querschnitte"), "xx")[0]
+            self.assertEqual((angebot["schluessel"], angebot["titel"]),
+                             (erstes.titel, f"‹{erstes.titel}›"))
+            projekt = Projekt.neu()
+            projekt.sandboxen_anlegen()
+            geladen = beispielsammlung.laden(projekt, "querschnitte", angebot["schluessel"])
+        self.assertIn("querschnitte", geladen.sandboxen)
 
 
 class TestDienst(unittest.TestCase):

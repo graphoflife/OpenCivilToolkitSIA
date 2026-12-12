@@ -49,7 +49,7 @@ export async function beispieleZeigen({ liste, titel, zeichen }) {
           on: {
             click: () => {
               schliessen();
-              laden(liste, b.titel);
+              laden(liste, b);
             },
           },
         }),
@@ -63,15 +63,16 @@ export async function beispieleZeigen({ liste, titel, zeichen }) {
 }
 
 /**
- * Lädt das Beispiel `titel`: der Kern baut die Sandboxen und gibt das Projekt
- * danach zurück, mit neuen Materialien und den Zählern seiner Kennungen.
- * Was sich die Ansichten zu einer ersetzten Sandbox merkten, geht mit ihr --
- * bevor das Projekt kommt, sonst zeichnete es sie noch einmal mit dem Alten.
+ * Lädt das Beispiel `{schluessel, titel}`: der Kern baut die Sandboxen und
+ * gibt das Projekt danach zurück, mit neuen Materialien und den Zählern
+ * seiner Kennungen. Was sich die Ansichten zu einer ersetzten Sandbox
+ * merkten, geht mit ihr -- bevor das Projekt kommt, sonst zeichnete es sie
+ * noch einmal mit dem Alten.
  */
-async function laden(liste, titel) {
+async function laden(liste, { schluessel, titel }) {
   let antwort;
   try {
-    antwort = await kernAntwort((p) => api.sandboxbeispielLaden(p, liste, titel));
+    antwort = await kernAntwort((p) => api.sandboxbeispielLaden(p, liste, schluessel));
   } catch (fehler) {
     melden(`«${titel}» nicht geladen: ${fehler.message}`, true);
     return;

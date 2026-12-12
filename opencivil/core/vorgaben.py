@@ -218,9 +218,13 @@ class Gruppe:
         Wahlen mit «|» dazwischen -- ohne Wahl unter «», ja und nein als
         «true» und «false». ``stellungen`` sagt je Wahl aus der Beschreibung
         (:attr:`aus_der_beschreibung`), welche Werte sie annehmen kann.
+
+        Die Maske wählt eine Gruppe nach ihrem ``schluessel``, dem Titel auf
+        Deutsch: der ``titel`` steht in der Sprache der Seite.
         """
         alle = {**stellungen, **dict(self.stellungen)}
-        return {"titel": self.titel, "nach": list(self.nach), "felder": {
+        return {"schluessel": str.__str__(self.titel), "titel": self.titel,
+                "nach": list(self.nach), "felder": {
             "|".join(_schluessel(w) for w in werte): [f.als_dict() for f in self.felder(*werte)]
             for werte in itertools.product(*(alle[n] for n in self.nach))}}
 

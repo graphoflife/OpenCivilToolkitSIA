@@ -8990,6 +8990,7 @@
         "Steifigkeit",
         "Steifigkeit.beschriftung",
         "Steifigkeit.punkt",
+        "Steifigkeit.zeichen",
         "Steifigkeit.lage",
         "einflussfaktor_ecke",
         "einflussfaktor",
@@ -12162,6 +12163,7 @@
       "kurz": "Beispiele zum Laden in die Sandbox.",
       "stichworte": [
         "Beispiel",
+        "Beispiel.schluessel",
         "angebot",
         "Geladen",
         "laden",

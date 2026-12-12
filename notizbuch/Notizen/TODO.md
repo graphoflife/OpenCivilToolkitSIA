@@ -40,8 +40,8 @@ Datenfassung bleibt 1.
       (2026-12-12)
 - [x] 6.3 Die Ausgänge bekommen die Sprache: `darstellen`, Dienst, HTTP,
       Pyodide, MCP, Konsole, `ergebnis.py`, babel je Sprache (2026-12-12)
-- [ ] 6.4 Schlüssel und Anzeige trennen: Gruppen, Beispiele, «Mitte» der
-      Setzung
+- [x] 6.4 Schlüssel und Anzeige trennen: Gruppen, Beispiele, «Mitte» der
+      Setzung (2026-12-12)
 - [ ] 6.5 Namen, die das Werkzeug vergibt, in der gewählten Sprache
 - [ ] 6.6 Seite und Programm: `sprache.js`, `t()`, der Schalter, die
       Tafeln der Seite, «Was ist neu» je Sprache, die Sprache im Programm
@@ -56,9 +56,10 @@ Aus der Durchsicht des Gerüsts nach 6.3 (2026-12-12): was das Gerüst
 betraf, ist eingebaut ([[Entwicklung]]). Der Rest gehört zu den Schritten,
 die es betrifft:
 
-- 6.4: Die Kennungen einer Antwort (`id`, `raum`, `wert_id`,
+- [x] 6.4: Die Kennungen einer Antwort (`id`, `raum`, `wert_id`,
   `namensraum`, `formelseite`) sind in der Prüfsprache dieselben wie
-  deutsch. Ein Test hält es fest, bevor die ersten Titel ein Satz werden.
+  deutsch. Ein Test hält es fest, bevor die ersten Titel ein Satz werden
+  (`TestKennungenBleiben`, 2026-12-12).
 - 6.6: Die Sprache gilt je Anfrage, auch im Faden der Seite
   (`kern_arbeiter.js`), statt einmal beim Start. Die Vorgabe der Konsole
   (`vorgabe_setzen`) ist eine Grösse des ganzen Prozesses: für ein Skript

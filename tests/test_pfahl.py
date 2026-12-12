@@ -439,7 +439,8 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
         # Der Grenzwert von η_a je Grundlage: aus der Grundlage fest, von Hand
         # die Grenze des Feldes -- bis dahin gehen seine Pfeile. Eine grössere
         # Zahl weist der Kern ab (test_eta_ueber_dem_grenzwert_weist_das_feld_ab).
-        aussen = next(g for g in k["vorgaben"]["pfahl"] if g["titel"] == "Äusserer Widerstand")
+        aussen = next(g for g in k["vorgaben"]["pfahl"]
+                      if g["schluessel"] == "Äusserer Widerstand")
         self.assertEqual(aussen["nach"], ["grundlage", "umrechnung"])
         eta = {schluessel: felder[0] for schluessel, felder in aussen["felder"].items()}
         self.assertEqual([(g["wert"], eta[f"{g['wert']}|hand"]["bis"], g["versuch"])

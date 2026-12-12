@@ -1,5 +1,5 @@
 ---
-erzeugt: aeeee50cff91
+erzeugt: 5e803be2380f
 art: modul
 tags: [modul]
 ---
@@ -97,6 +97,15 @@ def punkt(self) -> str
 ```
 
 Wie der Punkt heisst, unter dem gerechnet wird.
+
+#### Steifigkeit.zeichen
+
+```python
+@property
+def zeichen(self) -> str
+```
+
+Sein Zeichen, in jeder Sprache dasselbe: K, oder M für die Mitte.
 
 #### Steifigkeit.lage
 

@@ -95,24 +95,24 @@ function mitIndex(text) {
 
 /**
  * Eine Gruppe der Vorgaben als Kapitel. `vorgaben` sind die Gruppen des
- * Eintrags (`eingabegruppen` in maske.js), `titel` die Gruppe. Auf der
- * Kachel stehen ihr Sinnbild `zeichen`, ihr Titel -- oder `name`, wo ein
- * Wort einen weichen Trennstrich braucht -- und klein darunter `wort` und
- * die Werte der Felder `werte`, soweit sie gelten: «φ'_k = 30°, c'_k = 0
- * kN/m²». Das Fenster heisst wie die Gruppe oder `fenster` und zeigt `vor`,
+ * Eintrags (`eingabegruppen` in maske.js), `gruppe` ihr Schlüssel. Auf
+ * der Kachel stehen ihr Sinnbild `zeichen`, ihr Titel -- oder `name`, wo
+ * ein Wort einen weichen Trennstrich braucht -- und klein darunter `wort`
+ * und die Werte der Felder `werte`, soweit sie gelten: «φ'_k = 30°, c'_k =
+ * 0 kN/m²». Das Fenster heisst wie die Gruppe oder `fenster` und zeigt `vor`,
  * ihre Zeilen und `nach`. `fehlt` sagt grau auf der Kachel, was ihr noch
  * fehlt, etwa «kein Beton».
  *
  * Eine Gruppe, die nach den Wahlen nichts zu zeigen hat, wird keine Kachel
  * (null) -- etwa die Sohlreibung im undrainierten Boden.
  */
-export function gruppenkapitel(vorgaben, titel, {
-  zeichen, name = titel, fenster: fenstertitel = titel, wort = '', werte = [], vor = [],
-  nach = [], hilfe = null, fehlt = '',
+export function gruppenkapitel(vorgaben, gruppe, {
+  zeichen, name = vorgaben.titel(gruppe), fenster: fenstertitel = vorgaben.titel(gruppe),
+  wort = '', werte = [], vor = [], nach = [], hilfe = null, fehlt = '',
 }) {
-  const zeilen = [...vor, ...vorgaben.zeilen(titel), ...nach].filter(Boolean);
+  const zeilen = [...vor, ...vorgaben.zeilen(gruppe), ...nach].filter(Boolean);
   if (!zeilen.length) return null;
-  const teile = [wort, ...vorgaben.werte(titel, werte).map(kachelwert)].filter(Boolean);
+  const teile = [wort, ...vorgaben.werte(gruppe, werte).map(kachelwert)].filter(Boolean);
   return {
     schluessel: zeichen,
     name,

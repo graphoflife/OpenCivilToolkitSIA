@@ -1,5 +1,5 @@
 ---
-erzeugt: 5d509254e312
+erzeugt: 7e1f8064f003
 art: modul
 tags: [modul]
 ---
@@ -225,21 +225,22 @@ def sandboxbeispiele(liste: str) -> Dict[str, Any]
 ```
 
 Die Beispiele der Sandbox einer App: `{liste}` hinein, je Beispiel
-Titel, Beschreibung und die Apps, deren Sandbox es mit fuellt, hinaus
+Schluessel, Titel, Beschreibung und die Apps, deren Sandbox es mit fuellt, hinaus
 ([[opencivil.projekt.beispielsammlung#angebot|angebot]]).
 
 ### sandboxbeispiel_laden
 
 ```python
 @anfrage
-def sandboxbeispiel_laden(projekt: Projekt, liste: str, titel: str) -> Dict[str, Any]
+def sandboxbeispiel_laden(projekt: Projekt, liste: str, beispiel: str) -> Dict[str, Any]
 ```
 
-Ein Beispiel in die Sandbox ([[opencivil.projekt.beispielsammlung#laden|laden]]):
-das Projekt danach wie bei «+» ([[opencivil.web.dienst#_danach|_danach]]), dazu die Listen, deren
-Sandbox es fuellte, und die Namen der Materialien, die das Projekt dafuer
-neu bekam. Bis 2026-12-11 kamen Sandboxen, Materialien und Zaehler
-einzeln, und die Seite setzte sie ein.
+Das Beispiel mit dem Schluessel `beispiel` in die Sandbox
+([[opencivil.projekt.beispielsammlung#laden|laden]]): das Projekt danach
+wie bei «+» ([[opencivil.web.dienst#_danach|_danach]]), dazu die Listen, deren Sandbox es
+fuellte, und die Namen der Materialien, die das Projekt dafuer neu
+bekam. Bis 2026-12-11 kamen Sandboxen, Materialien und Zaehler einzeln,
+und die Seite setzte sie ein.
 
 ### rechnen
 

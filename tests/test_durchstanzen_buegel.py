@@ -141,7 +141,8 @@ class TestWahlDesSystems(unittest.TestCase):
             {"wert": "ancoplus", "beschriftung": "ancoPLUS", "zeichen": "system-ancoplus"},
             {"wert": "hdb", "beschriftung": "HALFEN HDB", "zeichen": "system-hdb"},
             {"wert": "buegel", "beschriftung": "Bügel", "zeichen": "system-buegel"}])
-        gruppe = next(g for g in k["vorgaben"]["durchstanz"] if g["titel"] == "Durchstanzbewehrung")
+        gruppe = next(g for g in k["vorgaben"]["durchstanz"]
+                      if g["schluessel"] == "Durchstanzbewehrung")
         self.assertEqual(gruppe["nach"], ["plattenart", "system"])
         self.assertEqual(gruppe["felder"]["bodenplatte|buegel"][0]["beschriftung"], "Bügel von oben")
         self.assertEqual(gruppe["felder"]["decke|ancoplus"][0]["beschriftung"], "Ankerköpfe von unten")

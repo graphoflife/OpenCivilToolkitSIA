@@ -1,5 +1,5 @@
 ---
-erzeugt: 73fe9288c42c
+erzeugt: a5261f2eb0ff
 art: modul
 tags: [modul]
 ---
@@ -170,6 +170,9 @@ Für die Maske: je Stellung der Wahlen die Felder, unter den Werten der
 Wahlen mit «\|» dazwischen – ohne Wahl unter «», ja und nein als
 «true» und «false». `stellungen` sagt je Wahl aus der Beschreibung
 ([[opencivil.core.vorgaben#Gruppe.aus_der_beschreibung|aus_der_beschreibung]]), welche Werte sie annehmen kann.
+
+Die Maske wählt eine Gruppe nach ihrem `schluessel`, dem Titel auf
+Deutsch: der `titel` steht in der Sprache der Seite.
 
 ### _schluessel
 

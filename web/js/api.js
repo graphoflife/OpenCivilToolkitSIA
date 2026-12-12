@@ -180,14 +180,18 @@ export const api = {
   lastfallAnlegen: (projekt, kennung) => ruf('lastfall_anlegen', { projekt, kennung }),
   kombinationAnlegen: (projekt, kennung) => ruf('kombination_anlegen', { projekt, kennung }),
   fallLoeschen: (projekt, kennung, fall) => ruf('fall_loeschen', { projekt, kennung, fall }),
-  /** Die Beispiele der Sandbox einer App: je Titel, Beschreibung und welche Sandboxen es mit füllt. */
+  /**
+   * Die Beispiele der Sandbox einer App: je Schlüssel, Titel, Beschreibung
+   * und welche Sandboxen es mit füllt.
+   */
   sandboxbeispiele: (liste) => ruf('sandboxbeispiele', { liste }),
   /**
-   * Das Beispiel `titel` in die Sandbox der Liste `liste`: je App die neue
-   * Sandbox, die neuen Materialien und die vergebenen Nummern.
+   * Das Beispiel mit dem Schlüssel `beispiel` in die Sandbox der Liste
+   * `liste`: je App die neue Sandbox, die neuen Materialien und die
+   * vergebenen Nummern.
    */
-  sandboxbeispielLaden: (projekt, liste, titel) => ruf('sandboxbeispiel_laden',
-    { projekt, liste, titel }),
+  sandboxbeispielLaden: (projekt, liste, beispiel) => ruf('sandboxbeispiel_laden',
+    { projekt, liste, beispiel }),
   /**
    * Was an einem Eintrag falsch würde, wenn ein Feld ihn so änderte --
    * `{grund}`, leer, wenn nichts Neues: `liste` ist die Liste des Projekts,

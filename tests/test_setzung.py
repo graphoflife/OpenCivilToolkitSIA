@@ -275,7 +275,7 @@ class TestWasDieOberflaecheSieht(unittest.TestCase):
     def test_situation(self):
         self.assertEqual(self.antwort.status, 200)
         s = self.antwort.daten["zeichendaten"]["w1"]
-        self.assertEqual(s["punkt"], "Punkt K")
+        self.assertEqual(s["punkt"], "K")
         self.assertEqual(s["lage"], [K * 2.5, K * 2.0])
         self.assertEqual([x["name"] for x in s["schichten"]],
                          ["Kies, sandig", "Silt, tonig", "Moräne"])

@@ -62,7 +62,7 @@ function grundriss(s, d) {
     teile.push(
       linie([[x, y0 - 3], [x, y0 + hoehe + 3]], 'gb-hilfslinie'),
       svgEl('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: 3, class: 'sz-punkt' }),
-      text(x + 5, y - 4, [d.punkt === 'Mitte' ? 'M' : 'K'], { klasse: 'sz-punkttext' }),
+      text(x + 5, y - 4, [d.punkt], { klasse: 'sz-punkttext' }),
     );
   }
   return teile;
@@ -184,7 +184,7 @@ function situationsbild(s, d) {
       linie([p, unten], 'gb-hilfslinie'),
       linie(kurve, 'sz-linie'),
       svgEl('circle', { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: 3.5, class: 'sz-punkt' }),
-      text(p[0] - 6, p[1] + 15, [d.punkt === 'Mitte' ? 'M' : 'K'], { anker: 'end', klasse: 'sz-punkttext' }),
+      text(p[0] - 6, p[1] + 15, [d.punkt], { anker: 'end', klasse: 'sz-punkttext' }),
       text(kurve[0][0] + 5, kurve[0][1] + 14, ['J = 1'], { klasse: 'sz-linientext' }),
     );
     const ende = kurve[kurve.length - 1];

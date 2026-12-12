@@ -39,7 +39,7 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     laenge = zeile("Länge des Fundaments ", zahlformel("L", fundament.L.si, M, 2),
                    ", senkrecht zum Schnitt.")
     if befund is None:
-        return {"punkt": fundament.steifigkeit.punkt, "lage": None, "linie": [],
+        return {"punkt": fundament.steifigkeit.zeichen, "lage": None, "linie": [],
                 "schichten": [], "legende": [zeile("Ohne Schicht keine Setzung."), laenge]}
     werte = loesung.werte
     L, B = (werte[fundament.id_von(n)].groesse.si for n in ("L", "B"))
@@ -47,7 +47,7 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     tiefe = befund.schichten[-1].z_u
     gefunden = next(u for u in loesung.urteile if u.raum == nachweis.id)
     return {
-        "punkt": fundament.steifigkeit.punkt,
+        "punkt": fundament.steifigkeit.zeichen,
         "lage": [x, y],
         "linie": [list(p) for p in setzung.einflusslinie(L, B, x, y, tiefe)],
         "J_fuss": befund.J_fuss,

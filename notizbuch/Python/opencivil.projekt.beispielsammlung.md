@@ -1,5 +1,5 @@
 ---
-erzeugt: ed19ea966871
+erzeugt: fcb91b26af44
 art: modul
 tags: [modul]
 ---
@@ -44,15 +44,24 @@ dort etwas, ist auch der Satz der Beschreibung nachzuziehen.
 - `verfehlt: Tuple[str, ...] = ()` – Die Nachweise, die nicht aufgehen – rot.
 - `grau: Tuple[str, ...] = ()` – Die Nachweise, die sich nicht fuehren lassen – grau.
 
+#### Beispiel.schluessel
+
+```python
+@property
+def schluessel(self) -> str
+```
+
+Woran man es wählt: der Titel auf Deutsch, in jeder Sprache derselbe.
+
 ### angebot
 
 ```python
 def angebot(liste: str) -> List[Dict[str, Any]]
 ```
 
-Die Beispiele einer App, wie die Oberfläche sie anbietet: Titel,
-Beschreibung und die Listen der anderen Apps, deren Sandbox es mit füllt
-(`dazu`) – das sagt das Fenster, bevor man lädt.
+Die Beispiele einer App, wie die Oberfläche sie anbietet: Schlüssel,
+Titel, Beschreibung und die Listen der anderen Apps, deren Sandbox es mit
+füllt (`dazu`) – das sagt das Fenster, bevor man lädt.
 
 ### Geladen
 
@@ -69,11 +78,12 @@ Was [[opencivil.projekt.beispielsammlung#laden|laden]] ins Projekt brachte.
 ### laden
 
 ```python
-def laden(projekt: Projekt, liste: str, titel: str) -> Geladen
+def laden(projekt: Projekt, liste: str, schluessel: str) -> Geladen
 ```
 
-Legt das Beispiel `titel` der App `liste` in ihre Sandbox: an deren
-Platz und mit deren Kennung, wie [[opencivil.projekt.projekt#Projekt.sandbox_zuruecksetzen|sandbox_zuruecksetzen]].
+Legt das Beispiel `schluessel` ([[opencivil.projekt.beispielsammlung#Beispiel.schluessel|Beispiel.schluessel]]) der App
+`liste` in ihre Sandbox: an deren Platz und mit deren Kennung, wie
+[[opencivil.projekt.projekt#Projekt.sandbox_zuruecksetzen|sandbox_zuruecksetzen]].
 Was es braucht, kommt in die Sandbox der App, in die es gehört – jede
 App hat nur eine, darum nimmt ein Beispiel aus jeder App höchstens einen
 Eintrag ([[opencivil.projekt.beispielsammlung#_teile|_teile]]). Ein Material nimmt es aus dem Projekt, wenn es

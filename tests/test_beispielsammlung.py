@@ -206,7 +206,7 @@ class TestLaden(unittest.TestCase):
     def test_ueber_den_dienst(self):
         projekt = mit_sandboxen()
         antwort = dienst.bearbeite("sandboxbeispiel_laden", {
-            "projekt": projekt.als_dict(), "liste": "erdbeben", "titel": "Turm"})
+            "projekt": projekt.als_dict(), "liste": "erdbeben", "beispiel": "Turm"})
         self.assertEqual(antwort.status, 200, antwort.daten)
         daten = antwort.daten
         self.assertEqual((set(daten["sandboxen"]), daten["materialien"], daten["kennung"]),

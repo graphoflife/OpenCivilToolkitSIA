@@ -28,51 +28,55 @@ import {
  * ist der Name der Klasse im Katalog, `aendern(veraenderer)` schreibt.
  *
  * Die Gruppen sagen hier nur, wohin `dazu` Teile der Maske setzt, vor oder
- * hinter ihre Felder: `{ Festigkeit: { vor: [...], nach: [...] } }`. Einen
- * Titel, den es nicht gibt, meldet es, statt die Teile still zu verlieren.
+ * hinter ihre Felder: `{ Festigkeit: { vor: [...], nach: [...] } }`, nach
+ * dem Schlüssel der Gruppe -- ihrem Titel auf Deutsch, in jeder Sprache
+ * derselbe. Einen Schlüssel, den es nicht gibt, meldet es, statt die Teile
+ * still zu verlieren.
  */
 export function eingabezeilen(klasse, eintrag, aendern, { dazu = {} } = {}) {
   const gruppen = katalog('vorgaben', klasse);
-  for (const titel of Object.keys(dazu)) {
-    if (!gruppen.some((g) => g.titel === titel)) throw keineGruppe(klasse, titel);
+  for (const schluessel of Object.keys(dazu)) {
+    if (!gruppen.some((g) => g.schluessel === schluessel)) throw keineGruppe(klasse, schluessel);
   }
   return gruppen.flatMap((g) => {
-    const { vor = [], nach = [] } = dazu[g.titel] || {};
+    const { vor = [], nach = [] } = dazu[g.schluessel] || {};
     return [...vor, ...gruppenzeilen(klasse, eintrag, g, aendern, null), ...nach];
   }).filter(Boolean);
 }
 
 /**
  * Die Gruppen der Vorgaben einzeln, für eine Maske, die sie auf ihre
- * Kacheln verteilt (`gruppenkapitel` in kapitel.js): `zeilen(titel)` gibt
- * die Zeilen einer Gruppe, `werte(titel, felder)` die Werte der Felder
- * `felder` daraus für ihre Kachel, `vollstaendig()` meldet jede Gruppe,
- * nach der die Maske nicht fragte -- eine neue Gruppe des Kerns fehlte
- * sonst still. `gelesen`, wo es eine solche Menge gibt, lässt nur die
- * Felder stehen, die der Nachweis liest.
+ * Kacheln verteilt (`gruppenkapitel` in kapitel.js), je nach ihrem
+ * Schlüssel: `titel(schluessel)` gibt den Titel einer Gruppe in der Sprache
+ * der Seite, `zeilen(schluessel)` ihre Zeilen, `werte(schluessel, felder)`
+ * die Werte der Felder `felder` daraus für ihre Kachel, `vollstaendig()`
+ * meldet jede Gruppe, nach der die Maske nicht fragte -- eine neue Gruppe
+ * des Kerns fehlte sonst still. `gelesen`, wo es eine solche Menge gibt,
+ * lässt nur die Felder stehen, die der Nachweis liest.
  */
 export function eingabegruppen(klasse, eintrag, aendern, { gelesen = null } = {}) {
-  const gruppen = new Map(katalog('vorgaben', klasse).map((g) => [g.titel, g]));
+  const gruppen = new Map(katalog('vorgaben', klasse).map((g) => [g.schluessel, g]));
   const gefragt = new Set();
-  const gruppe = (titel) => {
-    if (!gruppen.has(titel)) throw keineGruppe(klasse, titel);
-    gefragt.add(titel);
-    return gruppen.get(titel);
+  const gruppe = (schluessel) => {
+    if (!gruppen.has(schluessel)) throw keineGruppe(klasse, schluessel);
+    gefragt.add(schluessel);
+    return gruppen.get(schluessel);
   };
   return {
-    zeilen: (titel) => gruppenzeilen(klasse, eintrag, gruppe(titel), aendern, gelesen),
+    titel: (schluessel) => gruppe(schluessel).titel,
+    zeilen: (schluessel) => gruppenzeilen(klasse, eintrag, gruppe(schluessel), aendern, gelesen),
     /**
      * Je Feld aus `felder`, das gilt und gelesen wird, sein Zeichen, der
      * Wert, der gilt (`vorgabewert`), und die Einheit des Kerns -- in der
      * Folge der Gruppe.
      */
-    werte: (titel, felder) => felderDer(gruppe(titel), eintrag)
+    werte: (schluessel, felder) => felderDer(gruppe(schluessel), eintrag)
       .filter((f) => felder.includes(f.feld) && (!gelesen || gelesen.has(f.feld)))
       .map((f) => ({
         zeichen: f.zeichen, wert: vorgabewert(f, eintrag), einheit: feldangabe(klasse, f.feld).einheit || '',
       })),
     vollstaendig() {
-      const fehlt = [...gruppen.keys()].filter((titel) => !gefragt.has(titel));
+      const fehlt = [...gruppen.keys()].filter((schluessel) => !gefragt.has(schluessel));
       if (fehlt.length) {
         throw new Error(`Die Maske von «${klasse}» zeigt die Vorgaben «${fehlt.join('», «')}» nirgends.`);
       }
@@ -80,8 +84,8 @@ export function eingabegruppen(klasse, eintrag, aendern, { gelesen = null } = {}
   };
 }
 
-function keineGruppe(klasse, titel) {
-  return new Error(`Unter den Vorgaben von «${klasse}» gibt es keine Gruppe «${titel}».`);
+function keineGruppe(klasse, schluessel) {
+  return new Error(`Unter den Vorgaben von «${klasse}» gibt es keine Gruppe «${schluessel}».`);
 }
 
 /** Die Zeilen einer Gruppe für einen Eintrag -- mit `gelesen` nur, was der Nachweis liest. */
@@ -102,12 +106,12 @@ function felderDer(g, eintrag) {
 
 /**
  * Alle Felder der Vorgaben eines Eintrags, über die Gruppen hinweg -- für
- * eine Maske ohne Karten, etwa eine Zeile je Schicht. Mit `gruppe` nur die
- * Felder dieser Gruppe: ein Geschoss hat seine Lasten unter «Geschosse» und
- * sein η_EI unter «Kern».
+ * eine Maske ohne Karten, etwa eine Zeile je Schicht. Mit `gruppe`, dem
+ * Schlüssel einer Gruppe, nur ihre Felder: ein Geschoss hat seine Lasten
+ * unter «Geschosse» und sein η_EI unter «Kern».
  */
 export function vorgabefelder(klasse, eintrag, gruppe = null) {
-  return katalog('vorgaben', klasse).filter((g) => gruppe === null || g.titel === gruppe)
+  return katalog('vorgaben', klasse).filter((g) => gruppe === null || g.schluessel === gruppe)
     .flatMap((g) => felderDer(g, eintrag));
 }
 
