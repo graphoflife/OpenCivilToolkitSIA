@@ -12,12 +12,15 @@ import unittest
 from unittest import mock
 
 from opencivil.core.sprache import SPRACHEN, T, sprachmodul, uebersetzungen
-from opencivil.core.sprache.text import _saetze
+from opencivil.core.sprache.text import _saetze, schluessel
 from opencivil.web import bruecke, seitensprache
 from tests.node import NODE, ausfuehren
 
-#: Je Fall: der Satz und seine Werte -- nur, was die Seite einsetzt.
+#: Je Fall: der Satz, seine Werte und sein Zusammenhang -- nur, was die Seite einsetzt.
 FAELLE = [
+    ("Feld", {}, ""),
+    ("Feld", {}, "maske"),
+    ("Feld", {}, "knopf"),
     ("Darstellung", {}),
     ("Projekt «{name}»", {"name": "Halle"}),
     ("{n} {n:Projekt|Projekte}", {"n": 0}),
@@ -27,19 +30,21 @@ FAELLE = [
     ("{n:|e} ohne Wort in der Einzahl", {"n": 3}),
     ("Nicht übersetzt: {n} {n:Lage|Lagen}", {"n": 0}),
 ]
+FAELLE = [(satz, werte, *zusammenhang) for satz, werte, *zusammenhang in FAELLE]
+FAELLE = [fall if len(fall) == 3 else (*fall, "") for fall in FAELLE]
 
 #: Erfundene Übersetzungen der Fälle -- ausser dem letzten: er bleibt deutsch.
 UEBERSETZT = {
-    "en": {"Darstellung": "Appearance", "Projekt «{name}»": "Project “{name}”",
+    "en": {"Feld": "Span", "Feld|maske": "Field", "Darstellung": "Appearance", "Projekt «{name}»": "Project “{name}”",
            "{n} {n:Projekt|Projekte}": "{n} {n:project|projects}",
            "{n} {n:Projekt|Projekte} in «{größe}»":
                "{n} {n:project|projects} in “{größe}”",
            "{n:|e} ohne Wort in der Einzahl": "{n:one|many} with a word"},
-    "fr": {"Darstellung": "Affichage", "Projekt «{name}»": "Projet « {name} »",
+    "fr": {"Feld": "Travée", "Feld|maske": "Champ", "Darstellung": "Affichage", "Projekt «{name}»": "Projet « {name} »",
            "{n} {n:Projekt|Projekte}": "{n} {n:projet|projets}",
            "{n} {n:Projekt|Projekte} in «{größe}»": "{n} {n:projet|projets} en « {größe} »",
            "{n:|e} ohne Wort in der Einzahl": "{n:un|plusieurs}"},
-    "it": {"Darstellung": "Aspetto", "Projekt «{name}»": "Progetto «{name}»",
+    "it": {"Feld": "Campata", "Darstellung": "Aspetto", "Projekt «{name}»": "Progetto «{name}»",
            "{n} {n:Projekt|Projekte}": "{n} {n:progetto|progetti}",
            "{n} {n:Projekt|Projekte} in «{größe}»":
                "{n} {n:progetto|progetti} in «{größe}»",
@@ -54,7 +59,8 @@ for await (const stueck of process.stdin) eingabe += stueck;
 const { faelle, tafeln } = JSON.parse(eingabe);
 const heraus = {};
 for (const [sprache, tafel] of Object.entries(tafeln)) {
-  heraus[sprache] = faelle.map(([satz, werte]) => s.einsetzen(satz, werte, tafel));
+  heraus[sprache] = faelle.map(([satz, werte, zusammenhang]) =>
+    s.einsetzen(satz, werte, tafel, zusammenhang));
 }
 let fehlt = null;
 try { s.t('{a} und {b}', { a: 1 }); } catch (fehler) { fehlt = fehler.message; }
@@ -83,11 +89,12 @@ class TestWieImKern(unittest.TestCase):
     def setUpClass(cls):
         modul = (bruecke.WURZEL / "web" / "js" / "sprache.js").read_bytes()
         with uebersetzt():
-            cls.kern = {s: [T(satz, **werte).auf(s) for satz, werte in FAELLE]
+            cls.kern = {s: [T(satz, zusammenhang=z, **werte).auf(s) for satz, werte, z in FAELLE]
                         for s in SPRACHEN}
+            schluessel_ = {schluessel(satz, z) for satz, _, z in FAELLE}
             tafeln = {s: {"einzahl": sprachmodul(s).EINZAHL,
-                          "saetze": {satz: uebersetzungen(s)[satz] for satz, _ in FAELLE
-                                     if satz in uebersetzungen(s)}}
+                          "saetze": {k: uebersetzungen(s)[k] for k in schluessel_
+                                     if k in uebersetzungen(s)}}
                       for s in SPRACHEN}
         cls.seite = ausfuehren(PROGRAMM % base64.b64encode(modul).decode(),
                                eingabe=json.dumps({"faelle": FAELLE, "tafeln": tafeln}))
@@ -97,9 +104,13 @@ class TestWieImKern(unittest.TestCase):
 
     def test_die_faelle_pruefen_etwas(self):
         """Französisch nimmt für 0 und 1.5 die Einzahl, sonst keine; ohne Übersetzung deutsch."""
-        self.assertEqual(self.kern["fr"][2:6], ["0 projet", "1 projet", "2 projets",
+        # Ein Zusammenhang ohne eigene Übersetzung nimmt die gewöhnliche.
+        self.assertEqual(self.kern["fr"][:3], ["Travée", "Champ", "Travée"])
+        self.assertEqual(self.kern["it"][:3], ["Campata"] * 3)
+        self.assertEqual(self.kern["de"][:3], ["Feld"] * 3)
+        self.assertEqual(self.kern["fr"][5:9], ["0 projet", "1 projet", "2 projets",
                                                 "1.5 projet en « Länge »"])
-        self.assertEqual(self.kern["en"][2], "0 projects")
+        self.assertEqual(self.kern["en"][5], "0 projects")
         self.assertEqual(self.kern["fr"][-1], "Nicht übersetzt: 0 Lagen")
 
     def test_in_node_deutsch(self):
@@ -119,6 +130,14 @@ class TestDieSaetzeDerSeite(unittest.TestCase):
                          ["Ein Satz", "zwei", "lang und weiter", "Backtick"])
         self.assertEqual(list(seitensprache.saetze_in(r"t('läuft \'so\'')")),
                          ["läuft 'so'"])
+
+    def test_der_zusammenhang(self):
+        text = ("t('Feld', {}, 'maske'); t('{n} Stäbe', { n: f(a, b), s: `${g({ x: 1 })}` },\n"
+                "  'balken'); t('Feld', { a: [1, 2] }); t('Feld', {},)")
+        self.assertEqual(list(seitensprache.saetze_in(text)),
+                         ["Feld|maske", "{n} Stäbe|balken", "Feld", "Feld"])
+        with self.assertRaisesRegex(ValueError, "Kleinbuchstaben"):
+            list(seitensprache.saetze_in("t('Feld', {}, 'Maske')"))
 
     def test_kein_fester_text_bricht_ab(self):
         for text in ("t(satz)", "t(`mit ${wert}`)", "t('a' + b)", "t('a'.trim())"):

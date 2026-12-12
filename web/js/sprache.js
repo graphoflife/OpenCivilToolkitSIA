@@ -99,8 +99,9 @@ if (IM_BROWSER) document.documentElement.lang = SPRACHE;
  * Übersetzung dort der deutsche Satz mit der deutschen Regel. Für `t` und
  * die Tests, die jede Sprache prüfen.
  */
-export function einsetzen(satz, werte, tafel) {
-  const uebersetzt = tafel.saetze[satz];
+export function einsetzen(satz, werte, tafel, zusammenhang = '') {
+  const uebersetzt = (zusammenhang ? tafel.saetze[`${satz}|${zusammenhang}`] : undefined)
+    ?? tafel.saetze[satz];
   const vorlage = uebersetzt ?? satz;
   const einzahl = EINZAHL[uebersetzt === undefined ? DEUTSCH.einzahl : tafel.einzahl];
   return vorlage.replace(FELD, (_, name, eins, viele) => {
@@ -112,9 +113,13 @@ export function einsetzen(satz, werte, tafel) {
   });
 }
 
-/** Ein Satz der Seite in ihrer Sprache, mit `werte` eingesetzt. */
-export function t(satz, werte = {}) {
-  return einsetzen(satz, werte, TAFEL);
+/**
+ * Ein Satz der Seite in ihrer Sprache, mit `werte` eingesetzt. Hat ein Wort
+ * an zwei Stellen zwei Bedeutungen, sagt `zusammenhang` an einer, welche:
+ * `t('Feld', {}, 'maske')` (`opencivil/core/sprache/text.py`, ZUSAMMENHANG).
+ */
+export function t(satz, werte = {}, zusammenhang = '') {
+  return einsetzen(satz, werte, TAFEL, zusammenhang);
 }
 
 /**

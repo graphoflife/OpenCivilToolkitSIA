@@ -40,7 +40,7 @@ Entschieden (Benutzer, 2026-12-12):
 - [x] 7.2 Meldungen aus Teilen: `Ort` als Ding, `ProjektFehler` mit
       `T("{wo}: {grund}")`, `verbunden`, die Sätze von `Bereich`
 - [x] 7.3 Die Urteilswörter an einer Stelle (`Stand.wort`)
-- [ ] 7.4 Ein Wort, zwei Bedeutungen: `T(…, zusammenhang=…)`, `t(…, {}, …)`
+- [x] 7.4 Ein Wort, zwei Bedeutungen: `T(…, zusammenhang=…)`, `t(…, {}, …)`
 - [ ] 7.5 Der Kern: Katalog und Meldungen, je App ein Commit
 - [ ] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen
 - [ ] 7.7 Claude und das Programm

@@ -56,6 +56,7 @@ if str(WURZEL) not in sys.path:
     sys.path.insert(0, str(WURZEL))
 
 from opencivil.core.sprache import SPRACHEN, maengel, sprachmodul  # noqa: E402
+from opencivil.core.sprache.text import schluessel  # noqa: E402
 from opencivil.web import seitensprache  # noqa: E402
 
 KERN = WURZEL / "opencivil"
@@ -225,11 +226,15 @@ def _ist_t(knoten: ast.AST) -> bool:
 
 
 def _fest(knoten: ast.Call) -> Optional[str]:
-    """Der feste Text des ersten Werts von ``T`` -- ``None``, wo keiner fest ist."""
-    if knoten.args and isinstance(knoten.args[0], ast.Constant) \
-            and isinstance(knoten.args[0].value, str):
-        return knoten.args[0].value
-    return None
+    """
+    Der Schlüssel eines Aufrufs von ``T``: sein erster Wert, mit einem
+    Zusammenhang «Feld|maske» -- ``None``, wo einer davon kein fester Text ist.
+    """
+    werte = [*knoten.args[:1], *(k.value for k in knoten.keywords if k.arg == "zusammenhang")]
+    if not knoten.args or not all(isinstance(w, ast.Constant) and isinstance(w.value, str)
+                                  for w in werte):
+        return None
+    return schluessel(*(w.value for w in werte))
 
 
 def _aufrufe_von_t(pfad: Path) -> Iterator[Tuple[ast.Call, Ort]]:

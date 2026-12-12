@@ -7,6 +7,21 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 7.4: ein Wort, zwei Bedeutungen
+
+Ein Satz kann einen Zusammenhang tragen: `T("Feld", zusammenhang="maske")`,
+in der Seite `t('Feld', {}, 'maske')`. Auf Deutsch ändert sich nichts;
+übersetzt steht er unter «Feld|maske», und wo es dort keine Übersetzung
+gibt, gilt die von «Feld». So bekommt «Feld» einer Maske «Champ», das
+eines Balkens «Travée». Ein Zusammenhang ist ein Name aus Kleinbuchstaben
+– so zählt ihn die Sperrklinke nicht als deutschen Text. Beide Sammler,
+der des Kerns und der der Seite, lesen ihn mit; der der Seite überspringt
+dafür den zweiten Wert von `t`, auch über Zeilen und mit `${…}` darin.
+
+Im Browser geprüft, mit 7.3: die Zeile oben («alle Nachweise erfüllt»),
+die Legenden des Mauerwerks und der Böschung, Französisch mit
+`?sprachen=alle`.
+
 ## 2026-12-12 · Sprachen 7.3: die Urteilswörter
 
 «erfüllt», «nicht erfüllt», «nicht geführt» und «kein Nachweis» sagt

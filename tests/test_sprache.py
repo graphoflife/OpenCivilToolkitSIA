@@ -249,6 +249,23 @@ class TestAufzaehlung(unittest.TestCase):
             aufgezaehlt(["A", "B"], "sowie")
 
 
+class TestZusammenhang(unittest.TestCase):
+    """Ein Wort, zwei Bedeutungen (Schritt 7.4): «Feld» der Maske, «Feld» eines Balkens."""
+
+    def test_zwei_zusammenhaenge_zwei_uebersetzungen(self):
+        maske, balken = T("Feld", zusammenhang="maske"), T("Feld")
+        self.assertEqual((maske, balken), ("Feld", "Feld"))
+        with uebersetzt(fr, {"Feld|maske": "Champ", "Feld": "Travée"}):
+            self.assertEqual((maske.auf("fr"), balken.auf("fr")), ("Champ", "Travée"))
+            self.assertEqual(T("Feld", zusammenhang="knopf").auf("fr"), "Travée")
+        self.assertEqual(maske.auf("en"), "Feld")
+
+    def test_ein_zusammenhang_ist_ein_name(self):
+        for falsch in ("Maske", "die maske", "maske|x"):
+            with self.subTest(falsch), self.assertRaises(ValueError):
+                T("Feld", zusammenhang=falsch)
+
+
 class TestVerbunden(unittest.TestCase):
     """Sätze mit einem Trenner dazwischen -- seit 2026-12-12 statt ``join``."""
 

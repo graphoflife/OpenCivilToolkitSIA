@@ -1,5 +1,5 @@
 ---
-erzeugt: a4b91088a7a2
+erzeugt: 98fd2d3d96fc
 art: modul
 tags: [modul]
 ---
@@ -25,6 +25,12 @@ zu fragen, und ohne eine zweite Liste von Hand.
 
 Nur `{name}` und `{n:Last|Lasten}`; Zahlen setzt sie vorher selbst. Die
 Fälle in `tests/test_seitensprache.py` laufen im Kern und in der Seite.
+
+
+## DER ZUSAMMENHANG
+
+Ein dritter Wert von `t`, `t('Feld', {}, 'maske')`, ist ein fester
+Text; der Satz heisst dann «Feld\|maske» ([[opencivil.core.sprache.text#schluessel|schluessel]]).
 
 DER ERSTE WERT VON t:
 Ist ein fester Text: ein Literal in einfachen oder doppelten Anführungen
@@ -59,6 +65,34 @@ def _erster_wert(text: str, i: int) -> Tuple[str, int]
 
 Der erste Wert eines Aufrufs ab `text[i]`: Literale, mit `+`
 verbunden – und die Stelle dahinter.
+
+### _bis
+
+```python
+def _bis(text: str, i: int, komma: bool) -> int
+```
+
+Die Stelle hinter einem Ausdruck ab `text[i]`: die erste schliessende
+Klammer auf seiner Ebene, mit `komma` auch das erste Komma dort. Was in
+Anführungen steht, zählt nicht.
+
+### _hinter_literal
+
+```python
+def _hinter_literal(text: str, i: int) -> int
+```
+
+Die Stelle hinter dem Literal ab `text[i]`, auch einem mit `${…}`.
+
+### _zusammenhang
+
+```python
+def _zusammenhang(text: str, i: int) -> Tuple[str, int]
+```
+
+Der Zusammenhang hinter dem ersten Wert ab `text[i]`, dem Komma
+danach – `t('Feld', {}, 'maske')` – und die Stelle hinter ihm; leer
+ohne einen.
 
 ### saetze_in
 
@@ -134,6 +168,7 @@ Was in `sprache.js` zwischen [[opencivil.web.seitensprache#Konstanten|ANFANG]] u
 ## Braucht
 
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.text]]
 
 ## Gebraucht von
 

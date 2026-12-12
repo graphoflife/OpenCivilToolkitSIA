@@ -17,6 +17,10 @@ WAS DIE SEITE EINSETZT:
 Nur ``{name}`` und ``{n:Last|Lasten}``; Zahlen setzt sie vorher selbst. Die
 Fälle in ``tests/test_seitensprache.py`` laufen im Kern und in der Seite.
 
+DER ZUSAMMENHANG:
+Ein dritter Wert von ``t``, ``t('Feld', {}, 'maske')``, ist ein fester
+Text; der Satz heisst dann «Feld|maske» (:func:`~opencivil.core.sprache.text.schluessel`).
+
 DER ERSTE WERT VON t:
 Ist ein fester Text: ein Literal in einfachen oder doppelten Anführungen
 oder ohne ``${…}`` in Backticks, auch mehrere mit ``+`` verbunden, wie ein
@@ -32,6 +36,7 @@ from pathlib import Path
 from typing import Dict, Iterator, List, Tuple
 
 from opencivil.core.sprache import FERTIG, SPRACHEN, sprachmodul, uebersetzungen
+from opencivil.core.sprache.text import schluessel
 
 WURZEL = Path(__file__).resolve().parents[2]
 JS = WURZEL / "web" / "js"
@@ -102,6 +107,61 @@ def _erster_wert(text: str, i: int) -> Tuple[str, int]:
     return "".join(teile), i
 
 
+def _bis(text: str, i: int, komma: bool) -> int:
+    """
+    Die Stelle hinter einem Ausdruck ab ``text[i]``: die erste schliessende
+    Klammer auf seiner Ebene, mit ``komma`` auch das erste Komma dort. Was in
+    Anführungen steht, zählt nicht.
+    """
+    tiefe = 0
+    while True:
+        zeichen = text[i]
+        if zeichen in "'\"`":
+            i = _hinter_literal(text, i)
+            continue
+        if zeichen in "([{":
+            tiefe += 1
+        elif zeichen in ")]}":
+            if tiefe == 0:
+                return i
+            tiefe -= 1
+        elif zeichen == "," and komma and tiefe == 0:
+            return i
+        i += 1
+
+
+def _hinter_literal(text: str, i: int) -> int:
+    """Die Stelle hinter dem Literal ab ``text[i]``, auch einem mit ``${…}``."""
+    zeichen, i = text[i], i + 1
+    while text[i] != zeichen:
+        if text[i] == "\\":
+            i += 2
+        elif zeichen == "`" and text.startswith("${", i):
+            i = _bis(text, i + 2, komma=False) + 1
+        else:
+            i += 1
+    return i + 1
+
+
+def _zusammenhang(text: str, i: int) -> Tuple[str, int]:
+    """
+    Der Zusammenhang hinter dem ersten Wert ab ``text[i]``, dem Komma
+    danach -- ``t('Feld', {}, 'maske')`` -- und die Stelle hinter ihm; leer
+    ohne einen.
+    """
+    if text[i] != ",":
+        return "", i
+    i = _bis(text, i + 1, komma=True)
+    if text[i] != ",":
+        return "", i
+    i += 1
+    while text[i].isspace():
+        i += 1
+    if text[i] == ")":
+        return "", i
+    return _literal(text, i)
+
+
 def saetze_in(text: str, wo: str = "") -> Iterator[str]:
     """Jeder Satz, den ``text`` mit ``t('…')`` nennt -- ValueError mit Ort, wo keiner fest ist."""
     for satz, _, _ in stellen_in(text, wo):
@@ -115,13 +175,18 @@ def stellen_in(text: str, wo: str = "") -> Iterator[Tuple[str, int, int]]:
     was ausserhalb von ``t`` steht (``werkzeug/sprachquellen.py``).
     """
     for treffer in _AUFRUF.finditer(text):
+        zeile = text.count("\n", 0, treffer.start()) + 1
         try:
             satz, ende = _erster_wert(text, treffer.end())
-            yield satz, treffer.end(), ende
+            zusammenhang, _ = _zusammenhang(text, ende)
         except (ValueError, IndexError) as fehler:
-            zeile = text.count("\n", 0, treffer.start()) + 1
             raise ValueError(f"{wo}:{zeile}: t() braucht als ersten Wert einen festen Text "
                              f"({fehler}).") from None
+        try:
+            satz = schluessel(satz, zusammenhang)
+        except ValueError as fehler:
+            raise ValueError(f"{wo}:{zeile}: {fehler}") from None
+        yield satz, treffer.end(), ende
 
 
 def saetze() -> List[str]:

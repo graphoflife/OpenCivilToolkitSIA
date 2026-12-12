@@ -45,6 +45,11 @@ VEROEFFENTLICHT = "1.1.1"
 
 class TestVorlagen(unittest.TestCase):
 
+    def test_der_zusammenhang_gehoert_zum_schluessel(self):
+        self.assertEqual(quellen._fest(ast.parse('T("Feld", zusammenhang="maske")').body[0].value),
+                         "Feld|maske")
+        self.assertIsNone(quellen._fest(ast.parse('T("Feld", zusammenhang=z)').body[0].value))
+
     def test_t_bekommt_einen_festen_text(self):
         """``T(f"…")`` oder ``T(name)`` setzte jedes Mal eine andere Vorlage -- keine übersetzte."""
         self.assertEqual(quellen.nicht_fest(), [])

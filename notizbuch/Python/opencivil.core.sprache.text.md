@@ -1,5 +1,5 @@
 ---
-erzeugt: df8df017dcfd
+erzeugt: 8bd2054efea9
 art: modul
 tags: [modul]
 ---
@@ -64,6 +64,16 @@ Geladen wird es erst, wenn ein Satz in diese Sprache soll. Fehlt eine
 Vorlage, kommt der Satz deutsch an, seine Werte übersetzt. Was zur Sprache
 der Vorlage gehört, bleibt dann deutsch: die Einzahl nach deutscher Regel,
 ein Begriff in einer deutschen Form («einen Beton»).
+
+
+## ZUSAMMENHANG
+
+Ein Wort, das an zwei Stellen Verschiedenes heisst – «Feld» einer Maske,
+«Feld» eines Balkens –, bekommt an einer davon einen Zusammenhang:
+`T("Feld", zusammenhang="maske")`, in der Seite ``t('Feld', {},
+'maske')``. Auf Deutsch ist es derselbe Satz; übersetzt steht er unter dem
+Schlüssel «Feld\|maske» ([[opencivil.core.sprache.text#schluessel|schluessel]]), und ohne Übersetzung dort
+gilt die von «Feld». Ein Zusammenhang ist ein Name aus Kleinbuchstaben.
 
 Eine Übersetzung, die nicht zu ihrer Vorlage passt – andere Platzhalter,
 eine Form, die ihre Sprache nicht kennt, eine offene Klammer –, lädt
@@ -205,14 +215,24 @@ def maengel(sprache: str) -> List[str]
 
 Was an den Übersetzungen einer Sprache nicht passt, je ein Satz.
 
+### schluessel
+
+```python
+def schluessel(vorlage: str, zusammenhang: str='') -> str
+```
+
+Unter welchem Schlüssel die Übersetzung von `vorlage` in ihrem
+Zusammenhang steht: «Feld\|maske», ohne einen die Vorlage selbst.
+
 ### _vorlage_in
 
 ```python
-def _vorlage_in(vorlage: str, sprache: str) -> Tuple[str, str]
+def _vorlage_in(vorlage: str, sprache: str, zusammenhang: str='') -> Tuple[str, str]
 ```
 
 Die Vorlage in `sprache` und die Sprache, in der sie steht: ihre
-Übersetzung, sonst die deutsche Vorlage. Die Prüfsprache steht für sich.
+Übersetzung in ihrem Zusammenhang, sonst ihre gewöhnliche, sonst die
+deutsche Vorlage. Die Prüfsprache steht für sich.
 
 ### _zahlform
 
@@ -275,11 +295,13 @@ Begriff ([[opencivil.core.sprache.lexikon#Begriff|Begriff]]).
 class T(Satz)
 ```
 
-Ein Satz aus einer Vorlage: als `str` deutsch, dazu die Vorlage und je
-Feld sein Wert, gelesen, wo der Satz entsteht.
+Ein Satz aus einer Vorlage: als `str` deutsch, dazu die Vorlage, ihr
+Zusammenhang (siehe Dateikopf) und je Feld sein Wert, gelesen, wo der
+Satz entsteht.
 
 - `vorlage: str`
 - `werte: Dict[str, Any]`
+- `zusammenhang: str`
 
 ### Aufzaehlung
 
@@ -426,6 +448,8 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - `Stueck = Tuple[str, Optional[str], Optional[str], str]` – Ein Stück einer Vorlage: der Text davor, das Feld, seine Umwandlung (`!r`) und seine Angabe (`.2f`); im letzten Stück kein Feld.
 - `_VORLAGEN = 1 << 15`
 - `_NAME = re.compile('[^.\\[]*')` – Der Name, mit dem ein Feld beginnt: `p` in `{p.name}`, `h` in `{h[1]}`.
+- `ZUSAMMENHANG = '|'` – Was im Schlüssel einer Übersetzung die Vorlage von ihrem Zusammenhang trennt.
+- `_ZUSAMMENHANG_NAME = re.compile('[a-z_]+')`
 - `TRENNER = frozenset({' ', ', ', '\n', '\n\n', ' – ', ' · '})` – Was zwischen Teilen in jeder Sprache gleich steht.
 - `_VORLAGEN = {'; ': lambda a, b: T('{a}; {b}', a=a, b=b), ': ': lambda a, b: T('{a…` – Was nicht in jeder Sprache gleich steht – im Französischen mit Leerzeichen davor –, als Vorlage für zwei Teile.
 - `_WOERTER = {'und': T('und'), 'oder': T('oder')}` – Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.
@@ -442,3 +466,4 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - [[opencivil.core.sprache.lexikon]]
 - [[opencivil.core.sprache.teile]]
 - [[opencivil.projekt.meldung]]
+- [[opencivil.web.seitensprache]]

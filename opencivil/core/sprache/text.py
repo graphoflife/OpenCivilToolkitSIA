@@ -48,6 +48,14 @@ Vorlage, kommt der Satz deutsch an, seine Werte übersetzt. Was zur Sprache
 der Vorlage gehört, bleibt dann deutsch: die Einzahl nach deutscher Regel,
 ein Begriff in einer deutschen Form («einen Beton»).
 
+ZUSAMMENHANG:
+Ein Wort, das an zwei Stellen Verschiedenes heisst -- «Feld» einer Maske,
+«Feld» eines Balkens --, bekommt an einer davon einen Zusammenhang:
+``T("Feld", zusammenhang="maske")``, in der Seite ``t('Feld', {},
+'maske')``. Auf Deutsch ist es derselbe Satz; übersetzt steht er unter dem
+Schlüssel «Feld|maske» (:func:`schluessel`), und ohne Übersetzung dort
+gilt die von «Feld». Ein Zusammenhang ist ein Name aus Kleinbuchstaben.
+
 Eine Übersetzung, die nicht zu ihrer Vorlage passt -- andere Platzhalter,
 eine Form, die ihre Sprache nicht kennt, eine offene Klammer --, lädt
 nicht, und ihr Satz kommt wie ohne sie; was nicht passt, nennt
@@ -273,14 +281,38 @@ def maengel(sprache: str) -> List[str]:
             for _, falsch in [_geprueft(deutsch, vorlage, sprache)] if falsch]
 
 
-def _vorlage_in(vorlage: str, sprache: str) -> Tuple[str, str]:
+#: Was im Schlüssel einer Übersetzung die Vorlage von ihrem Zusammenhang trennt.
+ZUSAMMENHANG = "|"
+
+_ZUSAMMENHANG_NAME = re.compile(r"[a-z_]+")
+
+
+def schluessel(vorlage: str, zusammenhang: str = "") -> str:
+    """
+    Unter welchem Schlüssel die Übersetzung von ``vorlage`` in ihrem
+    Zusammenhang steht: «Feld|maske», ohne einen die Vorlage selbst.
+    """
+    if not zusammenhang:
+        return vorlage
+    if not _ZUSAMMENHANG_NAME.fullmatch(zusammenhang):
+        # Nicht «{zusammenhang}» im Satz: so heisst das Wort von T selbst.
+        raise ValueError(T("Ein Zusammenhang ist ein Name aus Kleinbuchstaben, nicht «{name}».",
+                           name=zusammenhang))
+    return f"{vorlage}{ZUSAMMENHANG}{zusammenhang}"
+
+
+def _vorlage_in(vorlage: str, sprache: str, zusammenhang: str = "") -> Tuple[str, str]:
     """
     Die Vorlage in ``sprache`` und die Sprache, in der sie steht: ihre
-    Übersetzung, sonst die deutsche Vorlage. Die Prüfsprache steht für sich.
+    Übersetzung in ihrem Zusammenhang, sonst ihre gewöhnliche, sonst die
+    deutsche Vorlage. Die Prüfsprache steht für sich.
     """
     if sprache in ("de", PRUEFSPRACHE):
         return vorlage, sprache
-    uebersetzt = _saetze(sprache).get(vorlage)
+    saetze = _saetze(sprache)
+    uebersetzt = saetze.get(schluessel(vorlage, zusammenhang))
+    if uebersetzt is None:
+        uebersetzt = saetze.get(vorlage)
     return (vorlage, "de") if uebersetzt is None else (uebersetzt, sprache)
 
 
@@ -383,24 +415,28 @@ class Satz(str):
 
 class T(Satz):
     """
-    Ein Satz aus einer Vorlage: als ``str`` deutsch, dazu die Vorlage und je
-    Feld sein Wert, gelesen, wo der Satz entsteht.
+    Ein Satz aus einer Vorlage: als ``str`` deutsch, dazu die Vorlage, ihr
+    Zusammenhang (siehe Dateikopf) und je Feld sein Wert, gelesen, wo der
+    Satz entsteht.
     """
 
-    __slots__ = ("vorlage", "werte")
+    __slots__ = ("vorlage", "werte", "zusammenhang")
 
     vorlage: str
     werte: Dict[str, Any]
+    zusammenhang: str
 
-    def __new__(cls, vorlage: str, /, **werte: Any) -> "T":
+    def __new__(cls, vorlage: str, /, *, zusammenhang: str = "", **werte: Any) -> "T":
+        schluessel(vorlage, zusammenhang)
         gelesen = _gelesen(vorlage, werte)
         satz = super().__new__(cls, _setzen(vorlage, gelesen, "de", "de"))
         satz.vorlage = vorlage
         satz.werte = gelesen
+        satz.zusammenhang = zusammenhang
         return satz
 
     def _in(self, sprache: str) -> str:
-        vorlage, grammatik = _vorlage_in(self.vorlage, sprache)
+        vorlage, grammatik = _vorlage_in(self.vorlage, sprache, self.zusammenhang)
         if grammatik not in ("de", PRUEFSPRACHE):
             try:
                 return _setzen(vorlage, self.werte, sprache, grammatik)
