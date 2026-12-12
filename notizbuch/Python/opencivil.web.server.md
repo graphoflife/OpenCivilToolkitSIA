@@ -1,5 +1,5 @@
 ---
-erzeugt: 527a63202ece
+erzeugt: 6c09495c35e9
 art: modul
 tags: [modul]
 ---
@@ -141,12 +141,12 @@ Weist ab, was nicht darf ([[opencivil.web.server#abgewiesen|abgewiesen]]) – Tr
 #### Handler._weg
 
 ```python
-def _weg(self, pfad: str) -> Optional[Weg]
+def _weg(self, adresse: ParseResult) -> Optional[Weg]
 ```
 
 Wer die Anfrage beantwortet: ein Weg des Servers ([[opencivil.web.server#Server|Server.wege]])
-oder unter `/api/` der Rechendienst – `None` fuer alles andere,
-bei GET eine Datei.
+oder unter `/api/` der Rechendienst, in der Sprache aus
+`?sprache=…` – `None` fuer alles andere, bei GET eine Datei.
 
 #### Handler.do_GET
 

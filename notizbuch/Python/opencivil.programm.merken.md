@@ -1,5 +1,5 @@
 ---
-erzeugt: 154db6ca539a
+erzeugt: 111a7352d425
 art: modul
 tags: [modul]
 ---
@@ -41,5 +41,6 @@ Schreibt `werte` in das Objekt in `pfad`; was sonst darin steht, bleibt.
 
 ## Gebraucht von
 
+- [[opencivil.mcp.server]]
 - [[opencivil.programm.aktualisieren]]
 - [[opencivil.programm.einrichtung]]

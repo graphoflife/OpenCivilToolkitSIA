@@ -5,8 +5,10 @@ VERANTWORTUNG:
 Die :class:`Sitzung` haelt, was die Seite im Browser haelt: die Mappe mit
 ihren Projekten (:class:`~opencivil.projekt.mappe.Mappe`), welches gewaehlt
 ist, aus welcher Datei sie kam und ob seither etwas ungespeichert ist.
-Gerechnet und geoeffnet wird ueber den Rechendienst (:func:`dienst`), wie in
-der Seite.
+Gerechnet und geoeffnet wird ueber den Rechendienst (:meth:`Sitzung.dienst`),
+wie in der Seite -- in der Sprache der Sitzung, die der Server vor jedem
+Werkzeug aus den Einstellungen des Programms liest
+(:func:`opencivil.mcp.server.eingestellte_sprache`).
 
 EINE TUER FUER JEDE AENDERUNG:
 Ein Werkzeug aendert an einer Kopie des Projekts (:meth:`Sitzung.aendern`).
@@ -30,6 +32,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, NamedTuple, Optional, Tuple
 
+from opencivil.core.sprache import auf, meldung_von
 from opencivil.projekt import Mappe, Projekt, ProjektFehler
 from opencivil.projekt import datei
 from opencivil.projekt.aufbau import BAUTEILE
@@ -81,6 +84,8 @@ class Sitzung:
     gewaehlt: int = 0
     pfad: Optional[Path] = None
     ungespeichert: bool = False
+    sprache: str = "de"
+    """In ihr antwortet jedes Werkzeug, und in ihr kommen Rechnung und Bericht."""
 
     # -- Datei --------------------------------------------------------------
 
@@ -101,7 +106,7 @@ class Sitzung:
             raise Werkzeugfehler(f"Die Datei {ziel} lässt sich nicht lesen: {fehler}.") from None
         except json.JSONDecodeError as fehler:
             raise Werkzeugfehler(f"In {ziel} steht kein JSON: {fehler}.") from None
-        geoeffnet = dienst("mappe_oeffnen", {"mappe": roh})
+        geoeffnet = self.dienst("mappe_oeffnen", {"mappe": roh})
         mappe = Mappe.aus_dict(geoeffnet["mappe"])
         self.mappe, self.gewaehlt, self.pfad, self.ungespeichert = mappe, 0, ziel, False
         return geoeffnet["angepasst"]
@@ -207,13 +212,13 @@ class Sitzung:
         except ProjektFehler as fehler:
             if _rechnet(alt):
                 raise
-            aufbau, projektfehler = None, str(fehler)
+            aufbau, projektfehler = None, auf(meldung_von(fehler), self.sprache)
         else:
             projektfehler = ""
         self.offen().projekte[self.gewaehlt] = kopie
         self.ungespeichert = True
-        hinweise = [w.text for w in (aufbau.warnungen if aufbau else ())
-                    if kennung_im_raum(w.raum) == eintrag.kennung]
+        hinweise = auf([w.text for w in (aufbau.warnungen if aufbau else ())
+                        if kennung_im_raum(w.raum) == eintrag.kennung], self.sprache)
         return Geaendert(eintrag, hinweise, projektfehler)
 
     def ersetzen(self, eintrag: str, app: str,
@@ -245,24 +250,24 @@ class Sitzung:
 
         return self.aendern(tun)
 
+    def dienst(self, name: str, rumpf: Mapping[str, Any]) -> Dict[str, Any]:
+        """
+        Eine Anfrage an den Rechendienst, wie die Seite sie stellt
+        (:func:`~opencivil.web.dienst.bearbeite`), in der Sprache der
+        Sitzung. Seine Fehlermeldung wird zum :class:`Werkzeugfehler`; die
+        Spur eines unerwarteten geht nach stderr.
+        """
+        antwort = bearbeite(name, rumpf, self.sprache)
+        if antwort.ist_fehler:
+            if antwort.daten.get("spur"):
+                print(antwort.daten["spur"], file=sys.stderr)
+            raise Werkzeugfehler(antwort.daten["fehler"])
+        return antwort.daten
+
 
 # ===========================================================================
 # Hilfen
 # ===========================================================================
-
-
-def dienst(name: str, rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-    """
-    Eine Anfrage an den Rechendienst, wie die Seite sie stellt
-    (:func:`~opencivil.web.dienst.bearbeite`). Seine Fehlermeldung wird zum
-    :class:`Werkzeugfehler`; die Spur eines unerwarteten geht nach stderr.
-    """
-    antwort = bearbeite(name, rumpf)
-    if antwort.ist_fehler:
-        if antwort.daten.get("spur"):
-            print(antwort.daten["spur"], file=sys.stderr)
-        raise Werkzeugfehler(antwort.daten["fehler"])
-    return antwort.daten
 
 
 def neues_projekt(namen: Iterable[str]) -> Projekt:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5bab64459633
+erzeugt: 79619f921c2a
 art: modul
 tags: [modul]
 ---
@@ -31,13 +31,17 @@ def wert_dict(wert: Wert) -> dict
 ### protokoll_liste
 
 ```python
-def protokoll_liste(protokoll: Protokoll) -> List[dict]
+def protokoll_liste(protokoll: Protokoll, sprache: str='de') -> List[dict]
 ```
+
+Die Herleitung, wie die Oberflaeche sie bekommt – in `sprache`, weil
+jeder Block auch als Markdown und LaTeX mitkommt, fuer die Kopierknoepfe:
+die sind gesetzt und lassen sich danach nicht mehr uebersetzen.
 
 ### kurzform_liste
 
 ```python
-def kurzform_liste(protokoll: Protokoll, ziele: Sequence[str]) -> List[dict]
+def kurzform_liste(protokoll: Protokoll, ziele: Sequence[str], sprache: str='de') -> List[dict]
 ```
 
 Die Kurzform je Ziel ([[opencivil.core.kurzform#kurzform|opencivil.core.kurzform.kurzform]]) – ihre
@@ -46,13 +50,15 @@ Zeilen als Gleichungen, wie die Herleitung sie bekommt.
 ### loesung_dict
 
 ```python
-def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau]=None, *, spannungsanalysen: Optional[dict]=None) -> dict
+def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau]=None, *, spannungsanalysen: Optional[dict]=None, sprache: str='de') -> dict
 ```
 
 Vollstaendige Abbildung eines Rechenlaufs. `spannungsanalysen` sind die
 Zeichendaten der Analysen, wo der Aufrufer sie schon hat – aus dem
 Zwischenspeicher ([[opencivil.web.dienst#rechnen|opencivil.web.dienst.rechnen]]); sonst werden sie
-hier gerechnet.
+hier gerechnet. In `sprache` gesetzt ist nur, was als Markdown oder
+LaTeX mitkommt ([[opencivil.web.loesungsdaten#protokoll_liste|protokoll_liste]]); jeden anderen Satz uebersetzt
+der Dienst am Ausgang. Der Zwischenspeicher kennt so keine Sprache.
 
 ### obergrenzen
 
@@ -76,7 +82,7 @@ Oberflaeche grenzt ihn ein wie alles andere ([[opencivil.projekt.aufbau.kern#War
 ### zusammenfassungen
 
 ```python
-def zusammenfassungen(loesung: Loesung, aufbau: Aufbau) -> dict
+def zusammenfassungen(loesung: Loesung, aufbau: Aufbau, sprache: str='de') -> dict
 ```
 
 Je Bauteil seine Karten, dieselben wie im Bericht

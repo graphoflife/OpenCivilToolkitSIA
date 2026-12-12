@@ -38,8 +38,8 @@ Datenfassung bleibt 1.
 - [x] 6.2 Lexikon: `Wort`, `Begriff`, `Begriffe`, die Formen je Sprache,
       die Tafeln `de/en/fr/it`; das Geschlecht der Materialarten zieht ein
       (2026-12-12)
-- [ ] 6.3 Die Ausgänge bekommen die Sprache: `darstellen`, Dienst, HTTP,
-      Pyodide, MCP, Konsole, `ergebnis.py`, babel je Sprache
+- [x] 6.3 Die Ausgänge bekommen die Sprache: `darstellen`, Dienst, HTTP,
+      Pyodide, MCP, Konsole, `ergebnis.py`, babel je Sprache (2026-12-12)
 - [ ] 6.4 Schlüssel und Anzeige trennen: Gruppen, Beispiele, «Mitte» der
       Setzung
 - [ ] 6.5 Namen, die das Werkzeug vergibt, in der gewählten Sprache

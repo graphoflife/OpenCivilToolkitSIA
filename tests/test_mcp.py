@@ -9,6 +9,7 @@ und seine Meldung kommt unverändert zurück.
 """
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -65,9 +66,12 @@ class TestEineSitzung(unittest.TestCase):
             anfrage(15, "resources/list"),
         ]
         zeilen = [json.dumps(n, ensure_ascii=False) for n in nachrichten] + ["kein JSON"]
+        # Die Einstellungen des Programms in einem leeren Ordner: aus ihnen
+        # liest der Server die Sprache, und die des Benutzers gelten hier nicht.
+        leer = {variable: ordner.name for variable in ("XDG_CONFIG_HOME", "APPDATA", "HOME")}
         lauf = subprocess.run([sys.executable, "-m", "opencivil.mcp"], cwd=WURZEL,
                               input="\n".join(zeilen) + "\n", capture_output=True, text=True,
-                              timeout=300)
+                              timeout=300, env={**os.environ, **leer})
         if lauf.returncode:
             raise AssertionError(lauf.stderr)
         cls.antworten = [json.loads(z) for z in lauf.stdout.splitlines()]
@@ -137,10 +141,14 @@ class TestEineSitzung(unittest.TestCase):
 
 
 class Verbindung:
-    """Der Server im selben Prozess -- je Test einer, mit einer neuen Mappe und einer Platte."""
+    """
+    Der Server im selben Prozess -- je Test einer, mit einer neuen Mappe und
+    einer Platte. Er spricht Deutsch, was immer der Benutzer im Programm
+    eingestellt hat.
+    """
 
     def __init__(self):
-        self.server = Server()
+        self.server = Server(sprache=lambda: "de")
         self.n = 0
 
     def frage(self, methode, **parameter):

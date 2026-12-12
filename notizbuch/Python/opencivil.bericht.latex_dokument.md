@@ -1,5 +1,5 @@
 ---
-erzeugt: 5530352f06c5
+erzeugt: 2748994a4717
 art: modul
 tags: [modul]
 ---
@@ -29,6 +29,14 @@ print(ergebnis.pdf_pfad or ergebnis.meldung)
 ```
 
 ## Inhalt
+
+### praeambel
+
+```python
+def praeambel(sprache: str) -> str
+```
+
+Die Präambel in `sprache`: nur die Zeile für babel ändert sich ([[opencivil.bericht.latex_dokument#Konstanten|BABEL]]).
 
 ### Ausgabeergebnis
 
@@ -62,7 +70,7 @@ Die Gliederungsstufe; tiefer als die letzte geht es nicht.
 ### als_tex
 
 ```python
-def als_tex(loesung: Loesung, titel: str='Berechnung', untertitel: str='', *, aufbau: Optional['Aufbau']=None) -> str
+def als_tex(loesung: Loesung, titel: str='Berechnung', untertitel: str='', *, aufbau: Optional['Aufbau']=None, sprache: str='de') -> str
 ```
 
 Baut das vollstaendige LaTeX-Dokument – mit `aufbau` die Nachweise je Platte.
@@ -93,7 +101,7 @@ nicht. Dort endet der Weg beim `.tex`.
 ### schreibe
 
 ```python
-def schreibe(loesung: Loesung, pfad: str | Path, *, titel: str='Berechnung', untertitel: str='', pdf: bool=True, aufbau: Optional['Aufbau']=None) -> Ausgabeergebnis
+def schreibe(loesung: Loesung, pfad: str | Path, *, titel: str='Berechnung', untertitel: str='', pdf: bool=True, aufbau: Optional['Aufbau']=None, sprache: str='de') -> Ausgabeergebnis
 ```
 
 Schreibt das `.tex` und uebersetzt es, wenn moeglich, zu PDF.
@@ -103,6 +111,7 @@ Schreibt das `.tex` und uebersetzt es, wenn moeglich, zu PDF.
 
 - `TEX_MASCHINEN = (('tectonic', ('tectonic', '--keep-logs', '--outdir')), ('latexmk', (…` – Uebersetzer in der Reihenfolge, in der sie versucht werden.
 - `PRAEAMBEL = '\\documentclass[11pt,a4paper]{article}\n\\usepackage[utf8]{inputenc}…`
+- `BABEL = {'de': '\\usepackage[ngerman]{babel}', 'en': '\\usepackage[shorthands…` – Die Zeile für babel je Sprache. Ausser auf Deutsch ohne Kurzbefehle: die französischen machten «:» und «;» zu Befehlen, auch in einer Formel. Den schmalen Abstand vor «:» setzt die französische Übersetzung selbst, babel setzt darum keinen. Die Prüfsprache ist Deutsch.
 - `_STUFEN = ('section', 'subsection', 'subsubsection', 'paragraph')`
 - `TAFEL = {TitelBlock: _titel, TextBlock: _text, GleichungBlock: _gleichung, Ta…` – Je Blockart, wie das LaTeX-Dokument sie setzt – jede als Zeilen.
 
@@ -112,6 +121,7 @@ Schreibt das `.tex` und uebersetzt es, wenn moeglich, zu PDF.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt]]
 
 ## Gebraucht von

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1e41d590dc67
+erzeugt: 0a3fa4fa2b8a
 art: modul
 tags: [modul]
 ---
@@ -62,6 +62,7 @@ Was dem Benutzer gehoert, etwa der Arbeitsstand: «OpenCivil» unter seinen Doku
 
 ## Gebraucht von
 
+- [[opencivil.mcp.server]]
 - [[opencivil.programm.aktualisieren]]
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.starter]]

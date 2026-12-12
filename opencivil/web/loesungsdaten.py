@@ -26,7 +26,7 @@ from opencivil.core.einheiten import MM
 from opencivil.core.kurzform import kurzform
 from opencivil.core.protokoll import (
     GleichungBlock, HinweisBlock, Protokoll, TabellenBlock, Tafel, TextBlock,
-    TitelBlock, darstellen,
+    TitelBlock, darstellen, gesetzt,
 )
 from opencivil.core.rechenwerk import Loesung
 from opencivil.core.wert import Wert
@@ -106,7 +106,7 @@ def _hinweis_dict(block: HinweisBlock) -> dict:
         "art": "hinweis",
         "text": block.text,
         "hinweisart": block.art.value,
-        "beschriftung": block.art.beschriftung,
+        "beschriftung": block.beschriftung,
     }
 
 
@@ -120,16 +120,21 @@ TAFEL: Tafel[dict] = {
 }
 
 
-def protokoll_liste(protokoll: Protokoll) -> List[dict]:
-    return darstellen(protokoll, TAFEL)
+def protokoll_liste(protokoll: Protokoll, sprache: str = "de") -> List[dict]:
+    """
+    Die Herleitung, wie die Oberflaeche sie bekommt -- in ``sprache``, weil
+    jeder Block auch als Markdown und LaTeX mitkommt, fuer die Kopierknoepfe:
+    die sind gesetzt und lassen sich danach nicht mehr uebersetzen.
+    """
+    return darstellen(protokoll, TAFEL, sprache)
 
 
-def kurzform_liste(protokoll: Protokoll, ziele: Sequence[str]) -> List[dict]:
+def kurzform_liste(protokoll: Protokoll, ziele: Sequence[str], sprache: str = "de") -> List[dict]:
     """
     Die Kurzform je Ziel (:func:`opencivil.core.kurzform.kurzform`) -- ihre
     Zeilen als Gleichungen, wie die Herleitung sie bekommt.
     """
-    return [_gleichung_dict(b) for ziel in ziele for b in kurzform(protokoll, ziel)]
+    return [gesetzt(b, TAFEL, sprache) for ziel in ziele for b in kurzform(protokoll, ziel)]
 
 
 # ===========================================================================
@@ -138,16 +143,18 @@ def kurzform_liste(protokoll: Protokoll, ziele: Sequence[str]) -> List[dict]:
 
 
 def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
-                 spannungsanalysen: Optional[dict] = None) -> dict:
+                 spannungsanalysen: Optional[dict] = None, sprache: str = "de") -> dict:
     """
     Vollstaendige Abbildung eines Rechenlaufs. ``spannungsanalysen`` sind die
     Zeichendaten der Analysen, wo der Aufrufer sie schon hat -- aus dem
     Zwischenspeicher (:func:`opencivil.web.dienst.rechnen`); sonst werden sie
-    hier gerechnet.
+    hier gerechnet. In ``sprache`` gesetzt ist nur, was als Markdown oder
+    LaTeX mitkommt (:func:`protokoll_liste`); jeden anderen Satz uebersetzt
+    der Dienst am Ausgang. Der Zwischenspeicher kennt so keine Sprache.
     """
     ergebnis: Dict[str, Any] = {
         "werte": {wid: wert_dict(w) for wid, w in loesung.werte.items()},
-        "protokoll": protokoll_liste(loesung.protokoll),
+        "protokoll": protokoll_liste(loesung.protokoll, sprache),
         "reihenfolge": list(loesung.reihenfolge),
         "vollstaendig": loesung.vollstaendig,
         "fehlende": [
@@ -209,7 +216,7 @@ def loesung_dict(loesung: Loesung, aufbau: Optional[Aufbau] = None, *,
         ergebnis["spannungsanalysen"] = (
             spannungsanalysen if spannungsanalysen is not None
             else diagrammdaten.spannungsanalysen(aufbau, loesung))
-        ergebnis["zusammenfassungen"] = zusammenfassungen(loesung, aufbau)
+        ergebnis["zusammenfassungen"] = zusammenfassungen(loesung, aufbau, sprache)
         # Je Bauteil, was seine Bilder vom Kern brauchen -- nach seiner Art
         # (zeichendaten.py). Die Bilder in einem Fall holt eine eigene
         # Anfrage (dienst.zeichnung).
@@ -247,7 +254,7 @@ def warnungen(aufbau: Aufbau) -> List[dict]:
     return [w._asdict() for w in aufbau.warnungen]
 
 
-def zusammenfassungen(loesung: Loesung, aufbau: Aufbau) -> dict:
+def zusammenfassungen(loesung: Loesung, aufbau: Aufbau, sprache: str = "de") -> dict:
     """
     Je Bauteil seine Karten, dieselben wie im Bericht
     (:func:`~opencivil.bericht.zusammenfassung.karten`): Gleichungen und
@@ -258,15 +265,15 @@ def zusammenfassungen(loesung: Loesung, aufbau: Aufbau) -> dict:
     Kennzahlen, der Schubfluss, die Produkte und der Grund, warum es keinen
     Nachweis gibt, je fuer sich, und die Seite legte daraus ihre Karten.
     """
-    return {b.kennung: [_karte_dict(k) for k in b.karten]
+    return {b.kennung: [_karte_dict(k, sprache) for k in b.karten]
             for b in zusammenfassen(aufbau, loesung).bauteile}
 
 
-def _karte_dict(karte: Karte) -> dict:
+def _karte_dict(karte: Karte, sprache: str) -> dict:
     return {
         "art": karte.art,
         "titel": karte.titel,
-        "bloecke": [TAFEL[type(b)](b) for b in karte.bloecke],
+        "bloecke": [gesetzt(b, TAFEL, sprache) for b in karte.bloecke],
         "augen": [{"ziel": a.ziel, "bezeichnung": a.bezeichnung, "erklaerung": a.erklaerung,
                    "stand": a.stand.value if a.stand is not None else None}
                   for a in karte.augen],

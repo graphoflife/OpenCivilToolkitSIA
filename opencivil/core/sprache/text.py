@@ -41,15 +41,19 @@ from __future__ import annotations
 
 import importlib
 import numbers
-import re
 import string
 from functools import lru_cache
 from types import ModuleType
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
+#: Die Sprachen des Werkzeugs, je in ihren eigenen Worten -- so stehen sie am
+#: Schalter und, in dieser Reihenfolge, als Abschnitte von «Was ist neu»
+#: (:mod:`opencivil.fassung`).
+SPRACHEN = {"de": "Deutsch", "en": "English", "fr": "Français", "it": "Italiano"}
+
 #: Die Sprache, in der jedes Stück einer Vorlage in ‹…› steht. Was dann
-#: ausserhalb von ‹…› noch deutsch ist, ging durch keine Vorlage. Nur aus
-#: Python erreichbar, für die Sprachprobe.
+#: ausserhalb von ‹…› noch deutsch ist, ging durch keine Vorlage. Für die
+#: Sprachprobe; die Seite bietet sie nicht an.
 PRUEFSPRACHE = "xx"
 
 
@@ -67,7 +71,6 @@ def _unter_zwei(n: float) -> bool:
 EINZAHL: Dict[str, Callable[[float], bool]] = {"eins": _nur_eins, "unter_zwei": _unter_zwei}
 
 _FORMATIERER = string.Formatter()
-_KUERZEL = re.compile(r"[a-z]{2}\Z")
 
 #: Ein Stück einer Vorlage: der Text davor, das Feld, seine Umwandlung
 #: (``!r``) und seine Angabe (``.2f``); im letzten Stück kein Feld.
@@ -89,13 +92,21 @@ def _schlicht(vorlage: str) -> bool:
 
 @lru_cache(maxsize=None)
 def sprachmodul(sprache: str) -> ModuleType:
-    """Das Modul einer Sprache, erst geladen, wenn ein Satz in sie soll."""
-    if _KUERZEL.match(sprache):
-        try:
-            return importlib.import_module(f"{__package__}.{sprache}")
-        except ModuleNotFoundError:
-            pass
-    raise ValueError(f"Die Sprache «{sprache}» kennt das Werkzeug nicht.")
+    """Das Modul einer Sprache aus :data:`SPRACHEN`, erst geladen, wenn ein Satz in sie soll."""
+    if sprache not in SPRACHEN:
+        raise ValueError(f"Die Sprache «{sprache}» kennt das Werkzeug nicht.")
+    return importlib.import_module(f"{__package__}.{sprache}")
+
+
+def gueltig(sprache: str) -> str:
+    """
+    ``sprache``, wo das Werkzeug sie spricht -- eine der :data:`SPRACHEN`
+    oder die Prüfsprache --, sonst ein ``ValueError``. Für jeden Ausgang, der
+    die Sprache von aussen bekommt.
+    """
+    if sprache != PRUEFSPRACHE:
+        sprachmodul(sprache)
+    return sprache
 
 
 @lru_cache(maxsize=None)

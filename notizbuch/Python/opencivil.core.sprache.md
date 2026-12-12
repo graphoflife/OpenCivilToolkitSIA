@@ -1,5 +1,5 @@
 ---
-erzeugt: 75dd3e53f27b
+erzeugt: 024d2428eab0
 art: modul
 tags: [modul]
 ---
@@ -13,7 +13,7 @@ es Wörter in einen Satz setzt.
 ## VERANTWORTUNG
 
 Das Werkzeug spricht Deutsch, Englisch, Französisch und Italienisch
-([[opencivil.core.sprache#Konstanten|SPRACHEN]]); massgebend ist die deutsche Fassung. Im Kern ist jeder
+([[opencivil.core.sprache.text#Konstanten|SPRACHEN]]); massgebend ist die deutsche Fassung. Im Kern ist jeder
 Satz deutsch. Was übersetzt werden soll, ist ein
 [[opencivil.core.sprache.text#T|T]]: ein deutscher Satz, der seine
 Vorlage und seine Werte kennt. Übersetzt wird erst am Ausgang, mit
@@ -49,9 +49,29 @@ freigeben, auch mitten in der Arbeit an den Sprachen (Benutzer, 2026-12-12).
 - [[opencivil.core.sprache.lexikon]] – die Fachbegriffe, damit jeder Satz
 - [[opencivil.core.sprache.text]] – ein Satz, der deutsch ist und weiss, wie
 
+## Inhalt
+
+### vorgabe
+
+```python
+def vorgabe() -> str
+```
+
+Die Sprache einer Ausgabe, die keine nennt ([[opencivil.ergebnis]]):
+Deutsch, in der App «Python» die der Seite – ihr Faden setzt sie mit
+jeder Anfrage ([[opencivil.konsole.dienst#bearbeite_json|opencivil.konsole.dienst.bearbeite_json]]).
+
+### vorgabe_setzen
+
+```python
+def vorgabe_setzen(sprache: str) -> None
+```
+
+Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorgabe|vorgabe]]).
+
+
 ## Konstanten
 
-- `SPRACHEN = {'de': 'Deutsch', 'en': 'English', 'fr': 'Français', 'it': 'Italiano'}` – Die Sprachen des Werkzeugs, je in ihren eigenen Worten – so stehen sie am Schalter und, in dieser Reihenfolge, als Abschnitte von «Was ist neu» ([[opencivil.fassung]]).
 - `FERTIG = ('de',)` – Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
 
 ## Braucht
@@ -61,15 +81,23 @@ freigeben, auch mitten in der Arbeit an den Sprachen (Benutzer, 2026-12-12).
 
 ## Gebraucht von
 
+- [[opencivil.bericht.konsole]]
+- [[opencivil.bericht.latex_dokument]]
+- [[opencivil.bericht.markdown]]
+- [[opencivil.core.protokoll]]
 - [[opencivil.durchstanzen.kennzahl]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.nachweis]]
+- [[opencivil.ergebnis]]
 - [[opencivil.fassung]]
+- [[opencivil.konsole.dienst]]
 - [[opencivil.material.arten]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.pruefen]]
 - [[opencivil.mauerwerk.querlast]]
 - [[opencivil.mcp.server]]
+- [[opencivil.mcp.sitzung]]
+- [[opencivil.mcp.werkzeuge]]
 - [[opencivil.nachweis.qa_verbund_werte]]
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.freigaben]]

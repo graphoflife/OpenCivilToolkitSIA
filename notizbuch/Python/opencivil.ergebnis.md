@@ -1,5 +1,5 @@
 ---
-erzeugt: 7918708ff308
+erzeugt: 2131f5a1bae5
 art: modul
 tags: [modul]
 ---
@@ -18,6 +18,13 @@ den vollstaendigen Bericht und das LaTeX-Dokument.
 
 Alles hier ruft auf, was Oberflaeche und Berichte auch benutzen. Ein zweiter
 Weg zu denselben Zahlen waere ein zweiter Ort, an dem sie auseinanderlaufen.
+
+
+## SPRACHE
+
+Jede Art, es anzusehen, nimmt `sprache` ("de", "en", "fr", "it"). Ohne
+gilt die Vorgabe ([[opencivil.core.sprache#vorgabe|opencivil.core.sprache.vorgabe]]): in der App
+«Python» die Sprache der Seite, sonst Deutsch.
 
 ```python
 from opencivil import Projekt
@@ -124,7 +131,7 @@ Momenten-Kruemmungs-Linie, in SI.
 #### Ergebnis.zusammenfassung
 
 ```python
-def zusammenfassung(self) -> str
+def zusammenfassung(self, sprache: Optional[str]=None) -> str
 ```
 
 Je Platte eine Tabelle der Nachweise – wie in der Oberflaeche.
@@ -132,7 +139,7 @@ Je Platte eine Tabelle der Nachweise – wie in der Oberflaeche.
 #### Ergebnis.bericht
 
 ```python
-def bericht(self) -> str
+def bericht(self, sprache: Optional[str]=None) -> str
 ```
 
 Der vollstaendige Bericht mit Herleitung, als Text.
@@ -140,7 +147,7 @@ Der vollstaendige Bericht mit Herleitung, als Text.
 #### Ergebnis.markdown
 
 ```python
-def markdown(self, pfad: Optional[str | Path]=None) -> str
+def markdown(self, pfad: Optional[str | Path]=None, sprache: Optional[str]=None) -> str
 ```
 
 Der Bericht als Markdown, mit den Formeln als LaTeX-Mathe.
@@ -151,13 +158,21 @@ in jedem Fall.
 #### Ergebnis.latex
 
 ```python
-def latex(self, pfad: str | Path, *, pdf: bool=False) -> Ausgabeergebnis
+def latex(self, pfad: str | Path, *, pdf: bool=False, sprache: Optional[str]=None) -> Ausgabeergebnis
 ```
 
 Das LaTeX-Dokument, auf Wunsch auch als PDF.
 
 `pdf` ist aus, solange niemand es verlangt: uebersetzt wird mit dem,
 was auf dem Rechner an TeX liegt, und das ist nicht ueberall etwas.
+
+### _sprache
+
+```python
+def _sprache(sprache: Optional[str]) -> str
+```
+
+Die genannte Sprache, geprueft – ohne die Vorgabe (siehe Dateikopf).
 
 
 ## Braucht
@@ -168,6 +183,7 @@ was auf dem Rechner an TeX liegt, und das ist nicht ueberall etwas.
 - [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.projekt]]
 - [[opencivil.spannungsanalyse]]

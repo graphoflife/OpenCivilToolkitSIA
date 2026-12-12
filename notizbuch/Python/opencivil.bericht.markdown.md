@@ -1,5 +1,5 @@
 ---
-erzeugt: 457e8bc7a426
+erzeugt: 0cca1792647e
 art: modul
 tags: [modul]
 ---
@@ -88,7 +88,7 @@ Markdown kennt sechs Stufen; tiefer bleibt es bei der sechsten.
 ### protokoll_zeilen
 
 ```python
-def protokoll_zeilen(protokoll: Protokoll) -> List[str]
+def protokoll_zeilen(protokoll: Protokoll, sprache: str='de') -> List[str]
 ```
 
 ### block_markdown
@@ -104,7 +104,7 @@ Dokument dasselbe liefern.
 ### als_markdown
 
 ```python
-def als_markdown(loesung: Loesung, titel: str='Berechnung', untertitel: str='', *, aufbau: Optional['Aufbau']=None) -> str
+def als_markdown(loesung: Loesung, titel: str='Berechnung', untertitel: str='', *, aufbau: Optional['Aufbau']=None, sprache: str='de') -> str
 ```
 
 Der ganze Bericht als Markdown – mit `aufbau` die Nachweise je Platte.
@@ -125,6 +125,7 @@ Der ganze Bericht als Markdown – mit `aufbau` die Nachweise je Platte.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt]]
 
 ## Gebraucht von

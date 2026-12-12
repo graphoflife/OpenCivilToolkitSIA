@@ -26,6 +26,13 @@ annehmen und zurueckgeben. Nach JSON wandelt eine Antwort der Umschlag
 (:mod:`opencivil.web.umschlag`), und nur er: auch was nicht endlich ist, wird
 erst dort ``null``.
 
+SPRACHE:
+Jede Antwort kommt in der Sprache, die der Aufruf nennt -- jeder Satz darin
+erst am Ausgang uebersetzt (:func:`bearbeite`), auch der eines Fehlers. Eine
+Anfrage nimmt die Sprache selbst nur, wo sie etwas setzt, das sich danach
+nicht mehr uebersetzen laesst: Markdown und LaTeX (:func:`rechnen`,
+:func:`bericht`).
+
 EIGENSTAENDIG NUTZBAR::
 
     from opencivil.web.dienst import bearbeite
@@ -45,7 +52,7 @@ from opencivil import bewehrungssuche
 from opencivil.bericht.latex_dokument import als_tex
 from opencivil.bericht.markdown import als_markdown
 from opencivil.core.rechenwerk import RechenwerkFehler
-from opencivil.core.sprache import satzanfang
+from opencivil.core.sprache import T, auf, gueltig, meldung_von, satzanfang
 from opencivil.projekt import FachwerkmodellEintrag, Mappe, Projekt, ProjektFehler
 from opencivil.projekt import beispielsammlung
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
@@ -60,7 +67,7 @@ from opencivil.stahlprofile import lage as profillage
 from opencivil.web import (
     fachwerkdaten, katalogdaten, loesungsdaten, speicher, zeichendaten, zeichengeometrie,
 )
-from opencivil.web.anfrage import Anfrage, DienstFehler
+from opencivil.web.anfrage import Anfrage, DienstFehler, Sprache
 from opencivil.web.umschlag import fehlerdaten, umschlag
 
 @dataclass(frozen=True)
@@ -253,7 +260,7 @@ def sandboxbeispiel_laden(projekt: Projekt, liste: str, titel: str) -> Dict[str,
 
 
 @anfrage
-def rechnen(projekt: Projekt, ziele: Sequence[str] = ()) -> Dict[str, Any]:
+def rechnen(projekt: Projekt, ziele: Sequence[str] = (), sprache: Sprache = "de") -> Dict[str, Any]:
     """
     Rechnet ein Projekt durch.
 
@@ -279,18 +286,19 @@ def rechnen(projekt: Projekt, ziele: Sequence[str] = ()) -> Dict[str, Any]:
         # 2026-12-10 rechnete er auch die Bilder, mit den Werten, die er
         # hatte, und eine Analyse ohne ihre Werte hiess «keine Bewehrung».
         loesung = lauf.aufbau.werk.loese(*ziele)
-        return {**loesungsdaten.loesung_dict(loesung),
+        return {**loesungsdaten.loesung_dict(loesung, sprache=sprache),
                 "warnungen": loesungsdaten.warnungen(lauf.aufbau),
-                "kurzform": loesungsdaten.kurzform_liste(loesung.protokoll, list(ziele))}
+                "kurzform": loesungsdaten.kurzform_liste(loesung.protokoll, list(ziele), sprache)}
 
     loesung = lauf.alles()
     analysen = lauf.analysen(loesung)
-    return {**loesungsdaten.loesung_dict(loesung, lauf.aufbau, spannungsanalysen=analysen),
+    return {**loesungsdaten.loesung_dict(loesung, lauf.aufbau, spannungsanalysen=analysen,
+                                         sprache=sprache),
             "obergrenzen": loesungsdaten.obergrenzen(projekt)}
 
 
 @anfrage
-def bericht(projekt: Projekt, nur: str = "") -> Dict[str, Any]:
+def bericht(projekt: Projekt, nur: str = "", sprache: Sprache = "de") -> Dict[str, Any]:
     """
     Baut den Bericht als LaTeX-Dokument und als Markdown, beide als
     Zeichenkette.
@@ -310,12 +318,12 @@ def bericht(projekt: Projekt, nur: str = "") -> Dict[str, Any]:
     loesung = (aufbau.werk.loese(*gewuenscht) if gewuenscht
                else aufbau.werk.loese_alles())
 
-    untertitel = "OpenCivilToolkitSIA – Berechnung nach den Normen des SIA"
+    untertitel = T("OpenCivilToolkitSIA – Berechnung nach den Normen des SIA")
     return {
         "tex": als_tex(loesung, titel=projekt.name, untertitel=untertitel,
-                       aufbau=aufbau),
+                       aufbau=aufbau, sprache=sprache),
         "markdown": als_markdown(loesung, titel=projekt.name,
-                                 untertitel=untertitel, aufbau=aufbau),
+                                 untertitel=untertitel, aufbau=aufbau, sprache=sprache),
         "dateiname": dateiname(projekt.name),
     }
 
@@ -749,7 +757,8 @@ def vorlage_einsetzen(projekt: Projekt, kennung: str, wahl: dict,
 # ===========================================================================
 
 
-def bearbeite(name: str, rumpf: Mapping[str, Any] | None = None) -> Antwort:
+def bearbeite(name: str, rumpf: Mapping[str, Any] | None = None,
+              sprache: str = "de") -> Antwort:
     """
     Fuehrt eine Anfrage aus. Wirft nicht -- Fehler kommen als Antwort zurueck.
 
@@ -758,19 +767,27 @@ def bearbeite(name: str, rumpf: Mapping[str, Any] | None = None) -> Antwort:
     verdient. Ein :class:`ProjektFehler` -- ein unbekanntes Bauteil, ein
     falscher Eintrag -- wird hier zur 400; die Anfragen fangen ihn darum
     nicht selbst (bis 2026-11-10 taten es vier, mit derselben Folge).
+
+    Die Antwort kommt in ``sprache``, jeder Satz darin uebersetzt
+    (:func:`~opencivil.core.sprache.auf`), auch der eines Fehlers. Eine
+    Sprache, die das Werkzeug nicht kennt, ist eine falsche Anfrage.
     """
+    try:
+        gueltig(sprache)
+    except ValueError as exc:
+        return _fehler(400, str(exc))
     funktion = ANFRAGEN.get(name)
     if funktion is None:
         bekannt = ", ".join(sorted(ANFRAGEN))
         return _fehler(404, f"Unbekannte Anfrage: {name} (bekannt sind: {bekannt})")
 
     try:
-        return Antwort(funktion(rumpf or {}))
+        return Antwort(auf(funktion(rumpf or {}, sprache), sprache))
     except DienstFehler as exc:
-        return _fehler(exc.status, str(exc), **exc.daten)
+        return _fehler(exc.status, auf(meldung_von(exc), sprache), **auf(exc.daten, sprache))
     except (ProjektFehler, RechenwerkFehler) as exc:
         # Erwartbare Bedienfehler -- ohne Stapelspur, dafuer mit klarer Meldung.
-        return _fehler(400, str(exc))
+        return _fehler(400, auf(meldung_von(exc), sprache))
     except Exception as exc:  # noqa: BLE001 -- Notnagel, damit nichts stumm bricht
         return _fehler(500, f"{type(exc).__name__}: {exc}", traceback.format_exc())
 
@@ -779,7 +796,7 @@ def _fehler(status: int, meldung: str, spur: str = "", **daten: Any) -> Antwort:
     return Antwort(fehlerdaten(meldung, spur, **daten), status)
 
 
-def bearbeite_json(name: str, rumpf_json: str = "{}") -> str:
+def bearbeite_json(name: str, rumpf_json: str = "{}", sprache: str = "de") -> str:
     """
     Dasselbe wie :func:`bearbeite`, aber mit JSON hinein und heraus.
 
@@ -798,6 +815,6 @@ def bearbeite_json(name: str, rumpf_json: str = "{}") -> str:
         if not isinstance(rumpf, dict):
             antwort = _fehler(400, "Der Rumpf der Anfrage muss ein Objekt sein.")
         else:
-            antwort = bearbeite(name, rumpf)
+            antwort = bearbeite(name, rumpf, sprache)
 
     return umschlag(antwort.status, antwort.daten)

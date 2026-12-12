@@ -24,8 +24,8 @@
  * Gibt es keinen Speicher oder geht dabei etwas schief, startet der Kern wie
  * ohne, nur langsamer.
  *
- * Nachrichten vom Hauptfaden: zuerst `start` mit der Adresse der Kernquellen
- * und dem Dienst, dann je Anfrage eine. Nachrichten an den
+ * Nachrichten vom Hauptfaden: zuerst `start` mit der Adresse der Kernquellen,
+ * dem Dienst und der Sprache der Antworten, dann je Anfrage eine. Nachrichten an den
  * Hauptfaden: `fortschritt` (für den Ladeschirm), `bereit` oder `gescheitert`
  * (einmal, nach dem Start), `antwort` (je Anfrage).
  *
@@ -204,8 +204,11 @@ sys.dont_write_bytecode = False
 /** Versprechen auf den Dienst, gesetzt mit der Startnachricht; `null`, wenn der Start scheitert. */
 let dienstBereit;
 
+/** Die Sprache jeder Antwort, aus der Startnachricht -- der Dienst übersetzt am Ausgang. */
+let sprache = 'de';
+
 /**
- * Die erste Nachricht startet: `{art: 'start', quellen, modul}`. Jede
+ * Die erste Nachricht startet: `{art: 'start', quellen, modul, sprache}`. Jede
  * weitere ist eine Anfrage: `{nr, name, rumpf}`, der Rumpf schon als JSON.
  * Hinein und heraus geht JSON -- genau wie über HTTP; so bekommt die
  * Oberfläche auf beiden Wegen dieselben Daten, bis aufs Zeichen. Der Reihe
@@ -214,6 +217,7 @@ let dienstBereit;
  */
 self.onmessage = async ({ data }) => {
   if (data.art === 'start') {
+    sprache = data.sprache || 'de';
     dienstBereit = starten(data.quellen, data.modul).catch((fehler) => {
       melden({ art: 'gescheitert', meldung: fehler.message, spur: fehler.spur || '' });
       return null;
@@ -224,7 +228,7 @@ self.onmessage = async ({ data }) => {
   const dienst = await dienstBereit;
   if (!dienst) return;   // Der Start ist gescheitert; das ist schon gemeldet.
   try {
-    melden({ art: 'antwort', nr, roh: await dienst.bearbeite_json(name, rumpf) });
+    melden({ art: 'antwort', nr, roh: await dienst.bearbeite_json(name, rumpf, sprache) });
   } catch (ursache) {
     // Hierher kommt nur, was bearbeite_json selbst umbringt -- der Dienst
     // fängt sonst alles ab und gibt es als Antwort zurück.

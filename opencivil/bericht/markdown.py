@@ -30,6 +30,7 @@ from opencivil.core.protokoll import (
     TextBlock, TitelBlock, darstellen,
 )
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import auf
 
 if TYPE_CHECKING:
     from opencivil.projekt import Aufbau
@@ -128,7 +129,7 @@ def _tabelle(block: TabellenBlock) -> List[str]:
 
 
 def _hinweis(block: HinweisBlock) -> List[str]:
-    return [f"> **{block.art.beschriftung}:** {text_markdown(block.text)}", ""]
+    return [f"> **{text_markdown(block.beschriftung)}:** {text_markdown(block.text)}", ""]
 
 
 #: Je Blockart, wie Markdown sie setzt -- jede als Zeilen, mit Leerzeile danach.
@@ -141,8 +142,8 @@ TAFEL: Tafel[List[str]] = {
 }
 
 
-def protokoll_zeilen(protokoll: Protokoll) -> List[str]:
-    return [zeile for teil in darstellen(protokoll, TAFEL) for zeile in teil]
+def protokoll_zeilen(protokoll: Protokoll, sprache: str = "de") -> List[str]:
+    return [zeile for teil in darstellen(protokoll, TAFEL, sprache) for zeile in teil]
 
 
 def block_markdown(block: Block) -> str:
@@ -160,10 +161,11 @@ def als_markdown(
     untertitel: str = "",
     *,
     aufbau: Optional["Aufbau"] = None,
+    sprache: str = "de",
 ) -> str:
     """Der ganze Bericht als Markdown -- mit ``aufbau`` die Nachweise je Platte."""
     protokoll = bericht(loesung, titel=titel, aufbau=aufbau)
-    kopf = _ueberschrift(1, protokoll.kopftitel)
+    kopf = _ueberschrift(1, auf(protokoll.kopftitel, sprache))
     if untertitel:
-        kopf += [f"*{text_markdown(untertitel)}*", ""]
-    return "\n".join(kopf + protokoll_zeilen(protokoll)).rstrip("\n") + "\n"
+        kopf += [f"*{text_markdown(auf(untertitel, sprache))}*", ""]
+    return "\n".join(kopf + protokoll_zeilen(protokoll, sprache)).rstrip("\n") + "\n"

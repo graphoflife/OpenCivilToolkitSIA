@@ -20,6 +20,10 @@ antwortete mit 200; eine Kennung ``null`` wurde zum leeren Text, eine Stelle
 ``null`` gilt als nicht gesandt: JSON kennt kein «undefined», und die Seite
 schickt etwa den Zustand einer Suche, die noch nicht begonnen hat, als
 ``null``.
+
+Die Sprache der Antwort steht nie im Rumpf: wer fragt, nennt sie neben ihm
+(:func:`opencivil.web.dienst.bearbeite`), und eine Anfrage, die sie braucht,
+bekommt sie als Parameter vom Typ :data:`Sprache`.
 """
 
 from __future__ import annotations
@@ -35,6 +39,12 @@ from typing import Any, Callable, Dict, Mapping, Tuple
 from opencivil.core.sprache import aufgezaehlt
 from opencivil.core.wahl import Wahl
 from opencivil.projekt import Projekt
+
+
+#: Die Sprache der Antwort, als Parameter einer Anfrage: kein Feld des
+#: Rumpfs, der Dienst gibt ihn selbst (:meth:`Anfrage.__call__`). Ein Feld
+#: «sprache» im Rumpf kennt darum keine Anfrage.
+Sprache = typing.NewType("Sprache", str)
 
 
 class DienstFehler(Exception):
@@ -116,16 +126,20 @@ class Anfrage:
     name: str
     funktion: Callable[..., Dict[str, Any]]
     felder: Tuple[Feld, ...]
+    sprachfelder: Tuple[str, ...] = ()
+    """Die Parameter vom Typ :data:`Sprache` -- sie stehen nicht im Rumpf."""
 
     @classmethod
     def aus(cls, funktion: Callable[..., Dict[str, Any]]) -> "Anfrage":
         typen = typing.get_type_hints(funktion)
-        return cls(funktion.__name__, funktion, tuple(
-            Feld(p.name, _art(typen[p.name]), p.default is inspect.Parameter.empty)
-            for p in inspect.signature(funktion).parameters.values()))
+        parameter = inspect.signature(funktion).parameters.values()
+        return cls(funktion.__name__, funktion,
+                   tuple(Feld(p.name, _art(typen[p.name]), p.default is inspect.Parameter.empty)
+                         for p in parameter if typen[p.name] is not Sprache),
+                   tuple(p.name for p in parameter if typen[p.name] is Sprache))
 
-    def __call__(self, rumpf: Mapping[str, Any]) -> Dict[str, Any]:
-        return self.funktion(**self.lesen(rumpf))
+    def __call__(self, rumpf: Mapping[str, Any], sprache: str = "de") -> Dict[str, Any]:
+        return self.funktion(**self.lesen(rumpf), **dict.fromkeys(self.sprachfelder, sprache))
 
     def lesen(self, rumpf: Mapping[str, Any]) -> Dict[str, Any]:
         """Die Felder des Rumpfs, gelesen -- was fehlt, bekommt die Vorgabe der Funktion."""

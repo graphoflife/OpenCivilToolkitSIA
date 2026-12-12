@@ -20,9 +20,10 @@ import sys
 import traceback
 from typing import IO, Any, Callable, Dict, Optional
 
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import SPRACHEN, aufgezaehlt
 from opencivil.fassung import FASSUNG
 from opencivil.mcp.sitzung import Sitzung
+from opencivil.programm import merken, pfade
 from opencivil.mcp.werkzeuge import WERKZEUGE
 from opencivil.projekt.aufbau import BAUTEILE
 
@@ -62,11 +63,28 @@ class Protokollfehler(Exception):
         self.code = code
 
 
-class Server:
-    """Beantwortet die Nachrichten einer Verbindung, mit einer Sitzung fuer alle Werkzeuge."""
+def eingestellte_sprache() -> str:
+    """
+    Die Sprache, die der Benutzer im Programm gewaehlt hat, aus dessen
+    Einstellungen (:func:`opencivil.programm.pfade.einstellungen`) -- ohne
+    Einstellung, oder mit einer Sprache, die das Werkzeug nicht kennt,
+    Deutsch.
+    """
+    sprache = merken.lesen(pfade.einstellungen() / pfade.EINSTELLUNGEN).get("sprache")
+    return sprache if isinstance(sprache, str) and sprache in SPRACHEN else "de"
 
-    def __init__(self) -> None:
+
+class Server:
+    """
+    Beantwortet die Nachrichten einer Verbindung, mit einer Sitzung fuer alle
+    Werkzeuge. ``sprache`` sagt vor jedem Werkzeug, in welcher Sprache es
+    antwortet: je Aufruf gefragt, gilt ein Wechsel auf der Seite ab dem
+    naechsten, ohne Claude neu zu starten.
+    """
+
+    def __init__(self, sprache: Callable[[], str] = eingestellte_sprache) -> None:
         self.sitzung = Sitzung()
+        self.sprache = sprache
         self.methoden: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
             "initialize": self._beginnen,
             "ping": lambda _parameter: {},
@@ -119,6 +137,7 @@ class Server:
             raise Protokollfehler(FALSCHE_PARAMETER, f"Ein Werkzeug «{parameter.get('name')}» gibt "
                                                      f"es nicht. Möglich sind: "
                                                      f"{', '.join(WERKZEUGE)}.")
+        self.sitzung.sprache = self.sprache()
         return werkzeug.aufrufen(self.sitzung, parameter.get("arguments") or {})
 
 

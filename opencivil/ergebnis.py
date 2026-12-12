@@ -10,6 +10,11 @@ KEINE EIGENE RECHNUNG, KEINE EIGENE DARSTELLUNG:
 Alles hier ruft auf, was Oberflaeche und Berichte auch benutzen. Ein zweiter
 Weg zu denselben Zahlen waere ein zweiter Ort, an dem sie auseinanderlaufen.
 
+SPRACHE:
+Jede Art, es anzusehen, nimmt ``sprache`` ("de", "en", "fr", "it"). Ohne
+gilt die Vorgabe (:func:`opencivil.core.sprache.vorgabe`): in der App
+«Python» die Sprache der Seite, sonst Deutsch.
+
     from opencivil import Projekt
 
     p = Projekt("Decke über EG")
@@ -34,6 +39,7 @@ from opencivil.bericht.markdown import als_markdown
 from opencivil.bericht.zusammenfassung import zusammenfassen
 from opencivil.core.nachweis import NachweisUrteil
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import gueltig, vorgabe
 from opencivil.core.wert import Wert
 from opencivil.spannungsanalyse import Analyse
 
@@ -110,16 +116,17 @@ class Ergebnis:
 
     # -- Ansehen ------------------------------------------------------------
 
-    def zusammenfassung(self) -> str:
+    def zusammenfassung(self, sprache: Optional[str] = None) -> str:
         """Je Platte eine Tabelle der Nachweise -- wie in der Oberflaeche."""
-        return konsole.zusammenfassung(zusammenfassen(self.aufbau, self.loesung))
+        return konsole.zusammenfassung(zusammenfassen(self.aufbau, self.loesung),
+                                       _sprache(sprache))
 
-    def bericht(self) -> str:
+    def bericht(self, sprache: Optional[str] = None) -> str:
         """Der vollstaendige Bericht mit Herleitung, als Text."""
         return konsole.als_text(self.loesung, titel=self.projekt.name,
-                                aufbau=self.aufbau)
+                                aufbau=self.aufbau, sprache=_sprache(sprache))
 
-    def markdown(self, pfad: Optional[str | Path] = None) -> str:
+    def markdown(self, pfad: Optional[str | Path] = None, sprache: Optional[str] = None) -> str:
         """
         Der Bericht als Markdown, mit den Formeln als LaTeX-Mathe.
 
@@ -127,14 +134,15 @@ class Ergebnis:
         in jedem Fall.
         """
         text = als_markdown(self.loesung, titel=self.projekt.name,
-                            aufbau=self.aufbau)
+                            aufbau=self.aufbau, sprache=_sprache(sprache))
         if pfad is not None:
             datei = Path(pfad).with_suffix(".md")
             datei.parent.mkdir(parents=True, exist_ok=True)
             datei.write_text(text, encoding="utf-8")
         return text
 
-    def latex(self, pfad: str | Path, *, pdf: bool = False) -> Ausgabeergebnis:
+    def latex(self, pfad: str | Path, *, pdf: bool = False,
+              sprache: Optional[str] = None) -> Ausgabeergebnis:
         """
         Das LaTeX-Dokument, auf Wunsch auch als PDF.
 
@@ -142,7 +150,12 @@ class Ergebnis:
         was auf dem Rechner an TeX liegt, und das ist nicht ueberall etwas.
         """
         return schreibe(self.loesung, pfad, titel=self.projekt.name, pdf=pdf,
-                        aufbau=self.aufbau)
+                        aufbau=self.aufbau, sprache=_sprache(sprache))
 
     def __str__(self) -> str:
         return self.zusammenfassung()
+
+
+def _sprache(sprache: Optional[str]) -> str:
+    """Die genannte Sprache, geprueft -- ohne die Vorgabe (siehe Dateikopf)."""
+    return vorgabe() if sprache is None else gueltig(sprache)

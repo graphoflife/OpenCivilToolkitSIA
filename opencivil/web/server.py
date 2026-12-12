@@ -68,7 +68,7 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable, Dict, Mapping, Optional, Tuple
-from urllib.parse import unquote, urlparse
+from urllib.parse import ParseResult, parse_qs, unquote, urlparse
 
 from opencivil.web import dienst
 from opencivil.web.umschlag import nach_json
@@ -233,18 +233,20 @@ class Handler(BaseHTTPRequestHandler):
             self._fehler(403, grund)
         return not grund
 
-    def _weg(self, pfad: str) -> Optional[Weg]:
+    def _weg(self, adresse: ParseResult) -> Optional[Weg]:
         """
         Wer die Anfrage beantwortet: ein Weg des Servers (:attr:`Server.wege`)
-        oder unter ``/api/`` der Rechendienst -- ``None`` fuer alles andere,
-        bei GET eine Datei.
+        oder unter ``/api/`` der Rechendienst, in der Sprache aus
+        ``?sprache=…`` -- ``None`` fuer alles andere, bei GET eine Datei.
         """
+        pfad = adresse.path
         eigener = self.server.wege.get((self.command, pfad))
         if eigener is not None or not pfad.startswith("/api/"):
             return eigener
         name = pfad[len("/api/"):]
+        sprache = parse_qs(adresse.query).get("sprache", ["de"])[0]
         # Bei GET ohne Rumpf -- taugt fuer katalog und beispiel.
-        return lambda rumpf: dienst.bearbeite(name, rumpf)
+        return lambda rumpf: dienst.bearbeite(name, rumpf, sprache)
 
     def _beantworten(self, tun: Callable[[], None]) -> None:
         try:
@@ -255,19 +257,19 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         if not self._darf():
             return
-        pfad = urlparse(self.path).path
-        weg = self._weg(pfad)
+        adresse = urlparse(self.path)
+        weg = self._weg(adresse)
         if weg is None:
-            return self._beantworten(lambda: self._statisch(pfad))
+            return self._beantworten(lambda: self._statisch(adresse.path))
         self._beantworten(lambda: self._antwort(weg({})))
 
     def do_POST(self) -> None:  # noqa: N802
         if not self._darf():
             return
-        pfad = urlparse(self.path).path
-        weg = self._weg(pfad)
+        adresse = urlparse(self.path)
+        weg = self._weg(adresse)
         if weg is None:
-            return self._fehler(404, f"Unbekannter Endpunkt: POST {pfad}")
+            return self._fehler(404, f"Unbekannter Endpunkt: POST {adresse.path}")
         try:
             laenge = int(self.headers.get("Content-Length") or 0)
             roh = self.rfile.read(laenge) if laenge else b"{}"

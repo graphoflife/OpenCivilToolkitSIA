@@ -25,7 +25,7 @@ mit hunderten Dehnungsebenen) will man nichts mitschreiben. Dafuer gibt es
 from __future__ import annotations
 
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields, replace
 from enum import Enum
 from typing import (
     Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Type,
@@ -36,6 +36,7 @@ from opencivil.core import latex as tex
 from opencivil.core.einheiten import (
     EINHEITSLOS, KN, KNM, MM, MM2, N_PRO_MM2, PRO_M, PROMILLE, Einheit, Groesse,
 )
+from opencivil.core.sprache import T, auf
 from opencivil.core.wert import Wert, WertDef
 
 
@@ -53,11 +54,11 @@ class HinweisArt(str, Enum):
         return self.value
 
     @property
-    def beschriftung(self) -> str:
+    def beschriftung(self) -> T:
         return {
-            HinweisArt.INFO: "Hinweis",
-            HinweisArt.WARNUNG: "Warnung",
-            HinweisArt.ANNAHME: "Annahme",
+            HinweisArt.INFO: T("Hinweis"),
+            HinweisArt.WARNUNG: T("Warnung"),
+            HinweisArt.ANNAHME: T("Annahme"),
         }[self]
 
 
@@ -232,6 +233,18 @@ class TabellenBlock(Block):
 class HinweisBlock(Block):
     text: str
     art: HinweisArt = HinweisArt.INFO
+    beschriftung: str = ""
+    """
+    Was vor dem Text steht, ohne Angabe nach der Art: «Hinweis», «Warnung»,
+    «Annahme». Ein Feld wie der Text, damit es mit ihm in die Sprache der
+    Darstellung kommt (:func:`uebersetzt`); bis 2026-12-12 holte jede
+    Darstellung es selbst bei der Art. Nicht «titel»: wer den Satz eines
+    Blocks sucht, nimmt den Titel und sonst den Text.
+    """
+
+    def __post_init__(self) -> None:
+        if not self.beschriftung:
+            self.beschriftung = self.art.beschriftung
 
 
 # ===========================================================================
@@ -634,9 +647,10 @@ Aus = TypeVar("Aus")
 Tafel = Mapping[Type[Block], Callable[[Any], Aus]]
 
 
-def darstellen(protokoll: Protokoll, tafel: Tafel[Aus]) -> List[Aus]:
+def darstellen(protokoll: Protokoll, tafel: Tafel[Aus], sprache: str = "de") -> List[Aus]:
     """
-    Setzt jeden Block eines Protokolls mit der Funktion seiner Art.
+    Setzt jeden Block eines Protokolls mit der Funktion seiner Art, in
+    ``sprache`` (:func:`gesetzt`).
 
     Ein Durchlauf fuer alle Darstellungen. Vorher unterschied jede die
     Blockarten mit einer eigenen ``if/elif``-Kette, und die der Oberflaeche
@@ -651,13 +665,30 @@ def darstellen(protokoll: Protokoll, tafel: Tafel[Aus]) -> List[Aus]:
     sie stehen in der Formelsammlung. Hier, an der einen Stelle, durch die
     Oberflaeche und alle Berichte gehen.
     """
-    heraus: List[Aus] = []
-    for block in protokoll.nach_abschnitten():
-        if isinstance(block, TextBlock) and block.erklaerung:
-            continue
-        setzen = tafel.get(type(block))
-        if setzen is None:
-            raise TypeError(
-                f"Diese Darstellung kennt keine {type(block).__name__}.")
-        heraus.append(setzen(block))
-    return heraus
+    return [gesetzt(block, tafel, sprache) for block in protokoll.nach_abschnitten()
+            if not (isinstance(block, TextBlock) and block.erklaerung)]
+
+
+def gesetzt(block: Block, tafel: Tafel[Aus], sprache: str = "de") -> Aus:
+    """
+    Ein Block, gesetzt mit der Funktion seiner Art -- jeder Satz darin zuerst
+    in ``sprache`` (:func:`uebersetzt`): die Darstellung maskiert, was
+    dasteht, nicht das Deutsche darunter.
+    """
+    setzen = tafel.get(type(block))
+    if setzen is None:
+        raise TypeError(f"Diese Darstellung kennt keine {type(block).__name__}.")
+    return setzen(uebersetzt(block, sprache))
+
+
+def uebersetzt(block: Block, sprache: str) -> Block:
+    """
+    Der Block mit jedem Satz seiner Felder in ``sprache``, als gewöhnlicher
+    Text (:func:`~opencivil.core.sprache.auf`); auf Deutsch der Block selbst.
+    Jedes Feld, nicht eine Liste davon: ein neues Feld mit einem Satz kommt
+    so von selbst übersetzt an.
+    """
+    if sprache == "de":
+        return block
+    return replace(block, **{f.name: auf(getattr(block, f.name), sprache)
+                             for f in fields(block) if f.init})

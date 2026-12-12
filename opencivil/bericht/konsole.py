@@ -26,10 +26,11 @@ from opencivil.bericht.gliederung import bericht
 from opencivil.core.klartext import klartext
 from opencivil.core.protokoll import (
     GleichungBlock, HinweisArt, HinweisBlock, Protokoll, TabellenBlock, Tafel,
-    TextBlock, TitelBlock, darstellen,
+    TextBlock, TitelBlock, darstellen, uebersetzt,
 )
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import auf
 
 if TYPE_CHECKING:
     from opencivil.bericht.zusammenfassung import Karte, Zusammenfassung
@@ -67,9 +68,9 @@ def _umbrechen(text: str, einzug: int = 0) -> List[str]:
 # ===========================================================================
 
 
-def protokoll_zeilen(protokoll: Protokoll) -> List[str]:
+def protokoll_zeilen(protokoll: Protokoll, sprache: str = "de") -> List[str]:
     """Wandelt eine Mitschrift in Konsolenzeilen um."""
-    return [zeile for teil in darstellen(protokoll, TAFEL) for zeile in teil]
+    return [zeile for teil in darstellen(protokoll, TAFEL, sprache) for zeile in teil]
 
 
 def _titel(block: TitelBlock) -> List[str]:
@@ -99,7 +100,7 @@ _MARKE = {HinweisArt.INFO: "i", HinweisArt.WARNUNG: "!", HinweisArt.ANNAHME: "*"
 
 
 def _hinweis(block: HinweisBlock, einzug: int = 0) -> List[str]:
-    return _umbrechen(f"[{_MARKE[block.art]}] {block.art.beschriftung}: {block.text}", einzug)
+    return _umbrechen(f"[{_MARKE[block.art]}] {block.beschriftung}: {block.text}", einzug)
 
 
 #: Je Blockart, wie die Konsole sie setzt -- jede als Zeilen.
@@ -150,7 +151,7 @@ def _tabelle_zeilen(block: TabellenBlock, einzug: int,
 # ===========================================================================
 
 
-def zusammenfassung(zusammenfassung: "Zusammenfassung") -> str:
+def zusammenfassung(zusammenfassung: "Zusammenfassung", sprache: str = "de") -> str:
     """
     Je Bauteil seine Karten -- die Zusammenfassung der Oberflaeche, fuer die
     Konsole: je Karte ihr Titel, darunter ihre Gleichungen und Tabellen und
@@ -166,28 +167,29 @@ def zusammenfassung(zusammenfassung: "Zusammenfassung") -> str:
     zeilen: List[str] = []
     for bauteil in zusammenfassung.bauteile:
         if bauteil.name:
-            zeilen += [bauteil.name, "=" * len(bauteil.name)]
+            name = auf(bauteil.name, sprache)
+            zeilen += [name, "=" * len(name)]
         for karte in bauteil.karten:
-            zeilen += _karte(karte)
+            zeilen += _karte(karte, sprache)
         zeilen.append("")
 
     if zusammenfassung.gefuehrt:
-        zeilen.append(zusammenfassung.satz)
+        zeilen.append(auf(zusammenfassung.satz, sprache))
     if zusammenfassung.warnungen:
-        zeilen += ["", "Hinweise:"] + [f"  - {w}" for w in zusammenfassung.warnungen]
+        zeilen += ["", "Hinweise:"] + [f"  - {w}" for w in auf(zusammenfassung.warnungen, sprache)]
     return "\n".join(zeilen).rstrip() + "\n"
 
 
-def _karte(karte: "Karte") -> List[str]:
+def _karte(karte: "Karte", sprache: str) -> List[str]:
     """Eine Karte: ihr Titel, eingerueckt darunter ihre Bloecke ohne Titel und ihre Saetze."""
-    zeilen = ["", karte.titel]
-    for block in karte.bloecke:
+    zeilen = ["", auf(karte.titel, sprache)]
+    for block in (uebersetzt(b, sprache) for b in karte.bloecke):
         if isinstance(block, TabellenBlock):
             zeilen += _tabelle_zeilen(block, 2, _klarzelle)
         else:
             zeilen += [f"  {zeile}" for zeile in _klar(block.latex).splitlines()]
     for satz in karte.saetze:
-        block = satz.block()
+        block = uebersetzt(satz.block(), sprache)
         zeilen += (_hinweis(block, 2) if isinstance(block, HinweisBlock)
                    else _umbrechen(block.text, 2))
     return zeilen
@@ -214,10 +216,12 @@ def als_text(
     titel: str = "Berechnung",
     *,
     aufbau: Optional["Aufbau"] = None,
+    sprache: str = "de",
 ) -> str:
     """Der ganze Bericht als Text -- mit ``aufbau`` die Nachweise je Platte."""
     protokoll = bericht(loesung, titel=titel, aufbau=aufbau)
-    return "\n".join(_ueberschrift(protokoll.kopftitel) + protokoll_zeilen(protokoll))
+    return "\n".join(_ueberschrift(auf(protokoll.kopftitel, sprache))
+                     + protokoll_zeilen(protokoll, sprache))
 
 
 def drucke(
@@ -226,6 +230,7 @@ def drucke(
     datei: Optional[TextIO] = None,
     *,
     aufbau: Optional["Aufbau"] = None,
+    sprache: str = "de",
 ) -> None:
     """Schreibt den Bericht auf die Konsole (oder einen anderen Datenstrom)."""
-    print(als_text(loesung, titel, aufbau=aufbau), file=datei)
+    print(als_text(loesung, titel, aufbau=aufbau, sprache=sprache), file=datei)

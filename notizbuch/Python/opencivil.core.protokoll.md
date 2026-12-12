@@ -1,5 +1,5 @@
 ---
-erzeugt: 68011c762161
+erzeugt: 50c0998c773e
 art: modul
 tags: [modul]
 ---
@@ -46,7 +46,7 @@ class HinweisArt(str, Enum)
 
 ```python
 @property
-def beschriftung(self) -> str
+def beschriftung(self) -> T
 ```
 
 ### Kurz
@@ -172,6 +172,7 @@ class HinweisBlock(Block)
 
 - `text: str`
 - `art: HinweisArt = HinweisArt.INFO`
+- `beschriftung: str = ''` – Was vor dem Text steht, ohne Angabe nach der Art: «Hinweis», «Warnung», «Annahme». Ein Feld wie der Text, damit es mit ihm in die Sprache der Darstellung kommt ([[opencivil.core.protokoll#uebersetzt|uebersetzt]]); bis 2026-12-12 holte jede Darstellung es selbst bei der Art. Nicht «titel»: wer den Satz eines Blocks sucht, nimmt den Titel und sonst den Text.
 
 ### Protokoll
 
@@ -549,10 +550,11 @@ def zahl(self, name: str, symbol: str, zahl: float, beschreibung: str='', *, ste
 ### darstellen
 
 ```python
-def darstellen(protokoll: Protokoll, tafel: Tafel[Aus]) -> List[Aus]
+def darstellen(protokoll: Protokoll, tafel: Tafel[Aus], sprache: str='de') -> List[Aus]
 ```
 
-Setzt jeden Block eines Protokolls mit der Funktion seiner Art.
+Setzt jeden Block eines Protokolls mit der Funktion seiner Art, in
+`sprache` ([[opencivil.core.protokoll#gesetzt|gesetzt]]).
 
 Ein Durchlauf fuer alle Darstellungen. Vorher unterschied jede die
 Blockarten mit einer eigenen `if/elif`-Kette, und die der Oberflaeche
@@ -567,6 +569,27 @@ Erklaerungen ([[opencivil.core.protokoll#TextBlock|TextBlock.erklaerung]]) laess
 sie stehen in der Formelsammlung. Hier, an der einen Stelle, durch die
 Oberflaeche und alle Berichte gehen.
 
+### gesetzt
+
+```python
+def gesetzt(block: Block, tafel: Tafel[Aus], sprache: str='de') -> Aus
+```
+
+Ein Block, gesetzt mit der Funktion seiner Art – jeder Satz darin zuerst
+in `sprache` ([[opencivil.core.protokoll#uebersetzt|uebersetzt]]): die Darstellung maskiert, was
+dasteht, nicht das Deutsche darunter.
+
+### uebersetzt
+
+```python
+def uebersetzt(block: Block, sprache: str) -> Block
+```
+
+Der Block mit jedem Satz seiner Felder in `sprache`, als gewöhnlicher
+Text ([[opencivil.core.sprache.text#auf|auf]]); auf Deutsch der Block selbst.
+Jedes Feld, nicht eine Liste davon: ein neues Feld mit einem Satz kommt
+so von selbst übersetzt an.
+
 
 ## Konstanten
 
@@ -576,6 +599,7 @@ Oberflaeche und alle Berichte gehen.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von

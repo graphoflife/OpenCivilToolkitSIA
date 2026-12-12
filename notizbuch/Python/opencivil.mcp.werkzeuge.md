@@ -1,5 +1,5 @@
 ---
-erzeugt: c5fdab91b493
+erzeugt: 4eb40d48e97c
 art: modul
 tags: [modul]
 ---
@@ -48,7 +48,8 @@ Wie `tools/list` es nennt, mit dem JSON-Schema seiner Eingaben.
 def aufrufen(self, sitzung: Sitzung, argumente: Any) -> Dict[str, Any]
 ```
 
-`tools/call`: sein Ergebnis als Text – ein Fehler mit `isError`, wie MCP es will.
+`tools/call`: sein Ergebnis als Text in der Sprache der Sitzung – ein
+Fehler mit `isError`, wie MCP es will.
 
 ### werkzeug
 
@@ -254,6 +255,7 @@ Die Argumente gegen die Eingaben des Werkzeugs – vor dem Aufruf, mit Satz stat
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.beton]]
 - [[opencivil.material.betonstahl]]

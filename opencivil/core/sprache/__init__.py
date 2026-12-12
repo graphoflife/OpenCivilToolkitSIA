@@ -33,15 +33,29 @@ from __future__ import annotations
 
 from opencivil.core.sprache.lexikon import Begriff, Begriffe
 from opencivil.core.sprache.text import (
-    PRUEFSPRACHE, T, auf, aufgezaehlt, ist_zeichen, meldung_von, satzanfang)
-
-#: Die Sprachen des Werkzeugs, je in ihren eigenen Worten -- so stehen sie am
-#: Schalter und, in dieser Reihenfolge, als Abschnitte von «Was ist neu»
-#: (:mod:`opencivil.fassung`).
-SPRACHEN = {"de": "Deutsch", "en": "English", "fr": "Français", "it": "Italiano"}
+    PRUEFSPRACHE, SPRACHEN, T, auf, aufgezaehlt, gueltig, ist_zeichen, meldung_von, satzanfang)
 
 #: Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
 FERTIG = ("de",)
 
+_vorgabe = "de"
+
+
+def vorgabe() -> str:
+    """
+    Die Sprache einer Ausgabe, die keine nennt (:mod:`opencivil.ergebnis`):
+    Deutsch, in der App «Python» die der Seite -- ihr Faden setzt sie mit
+    jeder Anfrage (:func:`opencivil.konsole.dienst.bearbeite_json`).
+    """
+    return _vorgabe
+
+
+def vorgabe_setzen(sprache: str) -> None:
+    """Setzt die Sprache einer Ausgabe, die keine nennt (:func:`vorgabe`)."""
+    global _vorgabe
+    _vorgabe = gueltig(sprache)
+
+
 __all__ = ["Begriff", "Begriffe", "FERTIG", "PRUEFSPRACHE", "SPRACHEN", "T", "auf",
-           "aufgezaehlt", "ist_zeichen", "meldung_von", "satzanfang"]
+           "aufgezaehlt", "gueltig", "ist_zeichen", "meldung_von", "satzanfang", "vorgabe",
+           "vorgabe_setzen"]

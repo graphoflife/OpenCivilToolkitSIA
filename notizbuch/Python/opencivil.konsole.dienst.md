@@ -1,5 +1,5 @@
 ---
-erzeugt: 462bf54334cb
+erzeugt: 1cdaca6c0483
 art: modul
 tags: [modul]
 ---
@@ -29,12 +29,16 @@ Asynchron, weil das Laden der Pakete im Browser wartet; der Faden wartet auf
 jede Antwort, beim Rechenkern auf eine fertige Zeichenkette. Verpackt wird
 wie beim Rechenkern ([[opencivil.web.umschlag]]).
 
+Die Sprache der Seite kommt mit jeder Anfrage. Ein Skript bekommt sie als
+Vorgabe ([[opencivil.core.sprache#vorgabe|opencivil.core.sprache.vorgabe]]): `ergebnis.bericht()`
+schreibt in ihr, wo es keine andere nennt.
+
 ## Inhalt
 
 ### bearbeite_json
 
 ```python
-async def bearbeite_json(name: str, rumpf: str) -> str
+async def bearbeite_json(name: str, rumpf: str, sprache: str='de') -> str
 ```
 
 Eine Anfrage, als JSON hinein und hinaus – Fehler kommen als Antwort, nie als Absturz.
@@ -46,6 +50,7 @@ Eine Anfrage, als JSON hinein und hinaus – Fehler kommen als Antwort, nie als 
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.konsole.pakete]]
 - [[opencivil.konsole.sitzung]]
 - [[opencivil.web.umschlag]]

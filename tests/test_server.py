@@ -92,6 +92,17 @@ class TestWerDarf(unittest.TestCase):
                 status, _ = self.fragen("POST", "/api/katalog", kopf, {})
                 self.assertEqual(status, 200)
 
+    def test_die_sprache_steht_in_der_adresse(self):
+        kopf = {"Host": f"127.0.0.1:{self.port}", "Content-Type": "application/json"}
+        status, rumpf = self.fragen("POST", "/api/katalog?sprache=xx", kopf, {})
+        self.assertEqual(status, 200)
+        self.assertIn("‹Beton›", rumpf.decode("utf-8"))
+        status, rumpf = self.fragen("GET", "/api/katalog?sprache=tlh", kopf)
+        self.assertEqual((status, json.loads(rumpf)["fehler"]),
+                         (400, "Die Sprache «tlh» kennt das Werkzeug nicht."))
+        status, rumpf = self.fragen("GET", "/api/katalog", kopf)
+        self.assertNotIn("‹", rumpf.decode("utf-8"))
+
     def test_namen_mit_port_und_klammern(self):
         self.assertEqual(server._hostname("[::1]:8080"), "::1")
         self.assertEqual(server._hostname("[::1]"), "::1")

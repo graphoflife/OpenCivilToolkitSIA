@@ -1,5 +1,5 @@
 ---
-erzeugt: bdb79ce093af
+erzeugt: 9e5b1767af71
 art: modul
 tags: [modul]
 ---
@@ -40,7 +40,7 @@ Bricht Fliesstext auf die Terminalbreite um.
 ### protokoll_zeilen
 
 ```python
-def protokoll_zeilen(protokoll: Protokoll) -> List[str]
+def protokoll_zeilen(protokoll: Protokoll, sprache: str='de') -> List[str]
 ```
 
 Wandelt eine Mitschrift in Konsolenzeilen um.
@@ -70,7 +70,7 @@ LaTeX-Dokument stand sie richtig, auf der Konsole nicht.
 ### zusammenfassung
 
 ```python
-def zusammenfassung(zusammenfassung: 'Zusammenfassung') -> str
+def zusammenfassung(zusammenfassung: 'Zusammenfassung', sprache: str='de') -> str
 ```
 
 Je Bauteil seine Karten – die Zusammenfassung der Oberflaeche, fuer die
@@ -87,7 +87,7 @@ Spalte fuer das Urteil, und liess alles andere weg.
 ### _karte
 
 ```python
-def _karte(karte: 'Karte') -> List[str]
+def _karte(karte: 'Karte', sprache: str) -> List[str]
 ```
 
 Eine Karte: ihr Titel, eingerueckt darunter ihre Bloecke ohne Titel und ihre Saetze.
@@ -111,7 +111,7 @@ Eine Zelle der Zusammenfassung: Text, wie er ist, eine Formel lesbar und in eine
 ### als_text
 
 ```python
-def als_text(loesung: Loesung, titel: str='Berechnung', *, aufbau: Optional['Aufbau']=None) -> str
+def als_text(loesung: Loesung, titel: str='Berechnung', *, aufbau: Optional['Aufbau']=None, sprache: str='de') -> str
 ```
 
 Der ganze Bericht als Text – mit `aufbau` die Nachweise je Platte.
@@ -119,7 +119,7 @@ Der ganze Bericht als Text – mit `aufbau` die Nachweise je Platte.
 ### drucke
 
 ```python
-def drucke(loesung: Loesung, titel: str='Berechnung', datei: Optional[TextIO]=None, *, aufbau: Optional['Aufbau']=None) -> None
+def drucke(loesung: Loesung, titel: str='Berechnung', datei: Optional[TextIO]=None, *, aufbau: Optional['Aufbau']=None, sprache: str='de') -> None
 ```
 
 Schreibt den Bericht auf die Konsole (oder einen anderen Datenstrom).
@@ -139,6 +139,7 @@ Schreibt den Bericht auf die Konsole (oder einen anderen Datenstrom).
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt]]
 
 ## Gebraucht von

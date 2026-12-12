@@ -1,5 +1,5 @@
 ---
-erzeugt: b609b062c683
+erzeugt: 452873bcd244
 art: modul
 tags: [modul]
 ---
@@ -29,6 +29,10 @@ antwortete mit 200; eine Kennung `null` wurde zum leeren Text, eine Stelle
 `null` gilt als nicht gesandt: JSON kennt kein «undefined», und die Seite
 schickt etwa den Zustand einer Suche, die noch nicht begonnen hat, als
 `null`.
+
+Die Sprache der Antwort steht nie im Rumpf: wer fragt, nennt sie neben ihm
+([[opencivil.web.dienst#bearbeite|opencivil.web.dienst.bearbeite]]), und eine Anfrage, die sie braucht,
+bekommt sie als Parameter vom Typ [[opencivil.web.anfrage#Konstanten|Sprache]].
 
 ## Inhalt
 
@@ -90,6 +94,7 @@ den Dienst aus Python fragt.
 - `name: str`
 - `funktion: Callable[..., Dict[str, Any]]`
 - `felder: Tuple[Feld, ...]`
+- `sprachfelder: Tuple[str, ...] = ()` – Die Parameter vom Typ [[opencivil.web.anfrage#Konstanten|Sprache]] – sie stehen nicht im Rumpf.
 
 #### Anfrage.aus
 
@@ -117,6 +122,7 @@ Ein Wert, wie er im Rumpf stand – gekuerzt, falls es ein ganzes Projekt ist.
 
 ## Konstanten
 
+- `Sprache = typing.NewType('Sprache', str)` – Die Sprache der Antwort, als Parameter einer Anfrage: kein Feld des Rumpfs, der Dienst gibt ihn selbst ([[opencivil.web.anfrage#Anfrage|Anfrage.__call__]]). Ein Feld «sprache» im Rumpf kennt darum keine Anfrage.
 - `ARTEN = {str: Art('ein Text', lambda w: isinstance(w, str)), int: Art('eine g…` – Je Typ einer Unterschrift, was im Feld stehen darf und wie es gelesen wird. Ein anderer Typ ist ein Fehler im Code, schon beim Laden des Dienstes.
 
 ## Braucht

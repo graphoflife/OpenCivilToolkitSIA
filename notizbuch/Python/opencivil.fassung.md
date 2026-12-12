@@ -1,5 +1,5 @@
 ---
-erzeugt: 0fd55a866818
+erzeugt: 859c7b42036d
 art: modul
 tags: [modul]
 ---
@@ -93,7 +93,7 @@ def neu_lesen(text: str) -> Dict[str, Tuple[str, ...]]
 Was eine Fassung neu bringt, aus ihrer Datei: Sprache -> Sätze.
 
 Je Sprache ein Abschnitt, «## Deutsch», «## English», «## Français»,
-«## Italiano», in dieser Reihenfolge ([[opencivil.core.sprache#Konstanten|SPRACHEN]]); darin je Satz
+«## Italiano», in dieser Reihenfolge ([[opencivil.core.sprache.text#Konstanten|SPRACHEN]]); darin je Satz
 eine Zeile «- …», mindestens eine. Ein Satz bleibt auf seiner Zeile:
 GitHub machte aus einem Umbruch darin einen Umbruch im Text. Und er ist
 reiner Text: was GitHub als Markdown deutet ([[opencivil.fassung#Konstanten|_MARKDOWN]]), stünde

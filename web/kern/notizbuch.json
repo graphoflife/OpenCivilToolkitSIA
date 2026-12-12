@@ -6326,6 +6326,7 @@
       "art": "modul",
       "kurz": "Ausgabe einer Loesung als LaTeX-Dokument.",
       "stichworte": [
+        "praeambel",
         "Ausgabeergebnis",
         "Ausgabeergebnis.hat_pdf",
         "_stufe",
@@ -7238,7 +7239,9 @@
         "Zwischenwerte.dehnung",
         "Zwischenwerte.kruemmung",
         "Zwischenwerte.zahl",
-        "darstellen"
+        "darstellen",
+        "gesetzt",
+        "uebersetzt"
       ]
     },
     {
@@ -7303,7 +7306,10 @@
       "pfad": "Python/opencivil.core.sprache.md",
       "art": "modul",
       "kurz": "in welchen Sprachen das Werkzeug spricht, und wie",
-      "stichworte": []
+      "stichworte": [
+        "vorgabe",
+        "vorgabe_setzen"
+      ]
     },
     {
       "name": "opencivil.core.sprache.de",
@@ -7376,6 +7382,7 @@
         "_zerlegt",
         "_schlicht",
         "sprachmodul",
+        "gueltig",
         "_saetze",
         "_vorlage_in",
         "_zahlform",
@@ -8663,7 +8670,8 @@
         "Ergebnis.zusammenfassung",
         "Ergebnis.bericht",
         "Ergebnis.markdown",
-        "Ergebnis.latex"
+        "Ergebnis.latex",
+        "_sprache"
       ]
     },
     {
@@ -9811,6 +9819,7 @@
       "kurz": "das Protokoll: JSON-RPC 2.0 ueber stdin und stdout.",
       "stichworte": [
         "Protokollfehler",
+        "eingestellte_sprache",
         "Server",
         "Server.antwort",
         "Server._beginnen",
@@ -9838,7 +9847,7 @@
         "Sitzung.finden",
         "Sitzung.aendern",
         "Sitzung.ersetzen",
-        "dienst",
+        "Sitzung.dienst",
         "neues_projekt",
         "liste_von",
         "name_von",

@@ -7,6 +7,43 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.3: die Ausgänge
+
+Jeder Weg aus dem Kern nimmt jetzt eine Sprache und übersetzt dort, nicht
+vorher. Gesagt hat sie noch niemand: die Seite bekommt den Schalter mit
+6.6, bis dahin ist alles Deutsch.
+
+- **Der Dienst** übersetzt seine ganze Antwort am Ausgang
+  (`bearbeite(name, rumpf, sprache)`), auch einen Fehler und was neben
+  ihm steht. Eine unbekannte Sprache ist eine falsche Anfrage (400). Über
+  HTTP kommt sie als `?sprache=…`, im Browser mit der Startnachricht des
+  Fadens; im Rumpf steht sie nie – ein Feld «sprache» kennt keine
+  Anfrage. Wer sie braucht, nimmt einen Parameter vom Typ `Sprache`.
+- **Was gesetzt wird, übersetzt vorher.** Markdown und LaTeX lassen sich
+  nach dem Setzen nicht mehr übersetzen: «‹Hinweis›» wäre schon maskiert.
+  Darum übersetzt `gesetzt` jeden Block, Feld für Feld, bevor die
+  Darstellung ihn bekommt – ein neues Feld mit einem Satz kommt so von
+  selbst übersetzt an. «Hinweis», «Warnung», «Annahme» vor einem Hinweis
+  sind dafür ein Feld des Blocks geworden, statt dass jede Darstellung
+  sie bei der Art holt.
+  Gesetzt wird nach dem Zwischenspeicher; der kennt keine Sprache.
+- **Der Bericht** bekommt babel je Sprache, ausser Deutsch ohne
+  Kurzbefehle: die französischen machten «:» und «;» zu Befehlen, auch in
+  einer Formel. Den schmalen Abstand vor «:» setzt die französische
+  Übersetzung selbst.
+- **Claude** antwortet in der Sprache, die im Programm eingestellt ist;
+  der Server liest sie vor jedem Werkzeug, ein Wechsel gilt so ab dem
+  nächsten. Die Tests geben ihm eine feste: die Einstellung des Benutzers
+  gilt dort nicht.
+- **Ein Skript** (`ergebnis.bericht()`) schreibt in der Sprache, die es
+  nennt, sonst in der Sprache der Seite – die Konsole bekommt sie mit
+  jeder Anfrage –, sonst Deutsch.
+- Ein Test rechnet dasselbe erst in der Prüfsprache, dann deutsch: das
+  Deutsche ist Byte für Byte gleich. Der Werteabdruck gegen den Stand vor
+  6.1 ebenso.
+
+---
+
 ## 2026-12-12 · Sprachen 6.2: das Lexikon
 
 Ein Fachbegriff soll in jedem Satz dasselbe Wort sein, mit dem Artikel, den

@@ -19,6 +19,10 @@ ANFRAGEN:
 Asynchron, weil das Laden der Pakete im Browser wartet; der Faden wartet auf
 jede Antwort, beim Rechenkern auf eine fertige Zeichenkette. Verpackt wird
 wie beim Rechenkern (:mod:`opencivil.web.umschlag`).
+
+Die Sprache der Seite kommt mit jeder Anfrage. Ein Skript bekommt sie als
+Vorgabe (:func:`opencivil.core.sprache.vorgabe`): ``ergebnis.bericht()``
+schreibt in ihr, wo es keine andere nennt.
 """
 
 from __future__ import annotations
@@ -27,6 +31,7 @@ import json
 import traceback
 from typing import Any, Dict
 
+from opencivil.core.sprache import vorgabe_setzen
 from opencivil.konsole import pakete
 from opencivil.konsole.sitzung import Sitzung
 from opencivil.web.umschlag import fehlerdaten, umschlag
@@ -34,8 +39,12 @@ from opencivil.web.umschlag import fehlerdaten, umschlag
 SITZUNG = Sitzung()
 
 
-async def bearbeite_json(name: str, rumpf: str) -> str:
+async def bearbeite_json(name: str, rumpf: str, sprache: str = "de") -> str:
     """Eine Anfrage, als JSON hinein und hinaus -- Fehler kommen als Antwort, nie als Absturz."""
+    try:
+        vorgabe_setzen(sprache)
+    except ValueError as fehler:
+        return umschlag(400, fehlerdaten(str(fehler)))
     try:
         daten = json.loads(rumpf or "{}")
         if name == "ausfuehren":

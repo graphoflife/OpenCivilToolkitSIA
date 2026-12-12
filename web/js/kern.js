@@ -41,21 +41,24 @@ export class KernFehler extends Error {
  * Startet Python in einem eigenen Faden und liefert eine Schnittstelle zum
  * Rechendienst, sobald er bereit ist. `modul` ist der Dienst darin: der
  * Rechenkern -- oder die Konsole der App «Python» (`konsole.js`), in einem
- * Faden für sich.
+ * Faden für sich. `sprache` gilt für jede Antwort des Fadens; der Dienst
+ * übersetzt am Ausgang, wie über HTTP mit `?sprache=`.
  *
  * @param {(text: string) => void} [fortschritt]  bekommt kurze Standmeldungen
- * @param {{modul?: string}} [optionen]
+ * @param {{modul?: string, sprache?: string}} [optionen]
  * @returns {Promise<{ruf: Function, beenden: Function, art: string, fassung: string,
  *   zeiten: Object<string, number>}>}  `zeiten`: wann im Faden jeder Schritt des
  *   Starts fertig war, in Millisekunden seit 1970
  */
-export function kernStarten(fortschritt = () => {}, { modul = 'opencivil.web.dienst' } = {}) {
+export function kernStarten(
+  fortschritt = () => {}, { modul = 'opencivil.web.dienst', sprache = 'de' } = {},
+) {
   // Beide Adressen kommen über die Importtafel in index.html, also mit
   // Versionsmarke. Im Faden gilt die Tafel nicht; die Adresse der
   // Kernquellen bekommt er darum mit der ersten Nachricht.
   const arbeiter = new Worker(import.meta.resolve('./kern_arbeiter.js'), { type: 'module' });
   arbeiter.postMessage({
-    art: 'start', quellen: import.meta.resolve('../kern/quellen.json'), modul,
+    art: 'start', quellen: import.meta.resolve('../kern/quellen.json'), modul, sprache,
   });
   /** Nummer der Anfrage -> ihr Versprechen, bis die Antwort da ist. */
   const offen = new Map();

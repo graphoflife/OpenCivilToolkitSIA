@@ -1,5 +1,5 @@
 ---
-erzeugt: 45daa0b995c8
+erzeugt: b1c3ea7e9e7a
 art: modul
 tags: [modul]
 ---
@@ -78,7 +78,17 @@ Ob die Vorlage nur Angaben hat, die `str.format` selbst kennt.
 def sprachmodul(sprache: str) -> ModuleType
 ```
 
-Das Modul einer Sprache, erst geladen, wenn ein Satz in sie soll.
+Das Modul einer Sprache aus [[opencivil.core.sprache.text#Konstanten|SPRACHEN]], erst geladen, wenn ein Satz in sie soll.
+
+### gueltig
+
+```python
+def gueltig(sprache: str) -> str
+```
+
+`sprache`, wo das Werkzeug sie spricht – eine der [[opencivil.core.sprache.text#Konstanten|SPRACHEN]]
+oder die Prüfsprache –, sonst ein `ValueError`. Für jeden Ausgang, der
+die Sprache von aussen bekommt.
 
 ### _saetze
 
@@ -243,10 +253,10 @@ ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 
 ## Konstanten
 
-- `PRUEFSPRACHE = 'xx'` – Die Sprache, in der jedes Stück einer Vorlage in ‹…› steht. Was dann ausserhalb von ‹…› noch deutsch ist, ging durch keine Vorlage. Nur aus Python erreichbar, für die Sprachprobe.
+- `SPRACHEN = {'de': 'Deutsch', 'en': 'English', 'fr': 'Français', 'it': 'Italiano'}` – Die Sprachen des Werkzeugs, je in ihren eigenen Worten – so stehen sie am Schalter und, in dieser Reihenfolge, als Abschnitte von «Was ist neu» ([[opencivil.fassung]]).
+- `PRUEFSPRACHE = 'xx'` – Die Sprache, in der jedes Stück einer Vorlage in ‹…› steht. Was dann ausserhalb von ‹…› noch deutsch ist, ging durch keine Vorlage. Für die Sprachprobe; die Seite bietet sie nicht an.
 - `EINZAHL = {'eins': _nur_eins, 'unter_zwei': _unter_zwei}` – Wann ein Wort in der Einzahl steht, je Regel (`EINZAHL` im Modul der Sprache): «eins» nur bei 1 – Deutsch, Englisch, Italienisch –, «unter_zwei» auch bei 0 und 1.5 – Französisch.
 - `_FORMATIERER = string.Formatter()`
-- `_KUERZEL = re.compile('[a-z]{2}\\Z')`
 - `Stueck = Tuple[str, Optional[str], Optional[str], str]` – Ein Stück einer Vorlage: der Text davor, das Feld, seine Umwandlung (`!r`) und seine Angabe (`.2f`); im letzten Stück kein Feld.
 - `_WOERTER = {'und': T('und'), 'oder': T('oder')}` – Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: c626baf3628e
+erzeugt: 078bd2d46c58
 art: modul
 tags: [modul]
 ---
@@ -31,13 +31,27 @@ class Protokollfehler(Exception)
 
 Ein Fehler von JSON-RPC, mit seinem Code – anders als der Fehler eines Werkzeugs.
 
+### eingestellte_sprache
+
+```python
+def eingestellte_sprache() -> str
+```
+
+Die Sprache, die der Benutzer im Programm gewaehlt hat, aus dessen
+Einstellungen ([[opencivil.programm.pfade#einstellungen|opencivil.programm.pfade.einstellungen]]) – ohne
+Einstellung, oder mit einer Sprache, die das Werkzeug nicht kennt,
+Deutsch.
+
 ### Server
 
 ```python
 class Server
 ```
 
-Beantwortet die Nachrichten einer Verbindung, mit einer Sitzung fuer alle Werkzeuge.
+Beantwortet die Nachrichten einer Verbindung, mit einer Sitzung fuer alle
+Werkzeuge. `sprache` sagt vor jedem Werkzeug, in welcher Sprache es
+antwortet: je Aufruf gefragt, gilt ein Wechsel auf der Seite ab dem
+naechsten, ohne Claude neu zu starten.
 
 #### Server.antwort
 
@@ -85,6 +99,8 @@ def main() -> None
 - [[opencivil.fassung]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]
+- [[opencivil.programm.merken]]
+- [[opencivil.programm.pfade]]
 - [[opencivil.projekt.aufbau]]
 
 ## Gebraucht von

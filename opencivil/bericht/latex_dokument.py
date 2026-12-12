@@ -33,6 +33,7 @@ from opencivil.core.protokoll import (
     TitelBlock, darstellen,
 )
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import auf
 
 if TYPE_CHECKING:
     from opencivil.projekt import Aufbau
@@ -69,6 +70,23 @@ PRAEAMBEL = r"""\documentclass[11pt,a4paper]{article}
 \setlength{\parskip}{0.6ex}
 """
 
+#: Die Zeile für babel je Sprache. Ausser auf Deutsch ohne Kurzbefehle: die
+#: französischen machten «:» und «;» zu Befehlen, auch in einer Formel. Den
+#: schmalen Abstand vor «:» setzt die französische Übersetzung selbst, babel
+#: setzt darum keinen. Die Prüfsprache ist Deutsch.
+BABEL = {
+    "de": r"\usepackage[ngerman]{babel}",
+    "en": r"\usepackage[shorthands=off,english]{babel}",
+    "fr": "\n".join((r"\usepackage[shorthands=off,french]{babel}",
+                     r"\frenchsetup{AutoSpacePunctuation=false}")),
+    "it": r"\usepackage[shorthands=off,italian]{babel}",
+}
+
+
+def praeambel(sprache: str) -> str:
+    """Die Präambel in ``sprache``: nur die Zeile für babel ändert sich (:data:`BABEL`)."""
+    return PRAEAMBEL.replace(BABEL["de"], BABEL.get(sprache, BABEL["de"]))
+
 
 @dataclass
 class Ausgabeergebnis:
@@ -94,8 +112,8 @@ class Ausgabeergebnis:
 # ===========================================================================
 
 
-def _protokoll_tex(protokoll: Protokoll) -> List[str]:
-    return [zeile for teil in darstellen(protokoll, TAFEL) for zeile in teil]
+def _protokoll_tex(protokoll: Protokoll, sprache: str) -> List[str]:
+    return [zeile for teil in darstellen(protokoll, TAFEL, sprache) for zeile in teil]
 
 
 _STUFEN = ("section", "subsection", "subsubsection", "paragraph")
@@ -130,7 +148,7 @@ def _tabelle(block: TabellenBlock) -> List[str]:
 
 
 def _hinweis(block: HinweisBlock) -> List[str]:
-    return [rf"\hinweis{{{text_latex(block.art.beschriftung)}}}"
+    return [rf"\hinweis{{{text_latex(block.beschriftung)}}}"
             rf"{{{text_latex(block.text)}}}"]
 
 
@@ -150,21 +168,23 @@ def als_tex(
     untertitel: str = "",
     *,
     aufbau: Optional["Aufbau"] = None,
+    sprache: str = "de",
 ) -> str:
     """Baut das vollstaendige LaTeX-Dokument -- mit ``aufbau`` die Nachweise je Platte."""
     protokoll = bericht(loesung, titel=titel, aufbau=aufbau)
+    kopftitel = text_latex(auf(protokoll.kopftitel, sprache))
     kopf = [
-        PRAEAMBEL,
+        praeambel(sprache),
         # Steht in der Praeambel; fancyhdr wertet den Befehl erst beim Setzen
         # der Seite aus, die Reihenfolge ist also unkritisch.
-        rf"\newcommand{{\berichttitel}}{{{text_latex(protokoll.kopftitel)}}}",
-        rf"\title{{{text_latex(protokoll.kopftitel)}}}",
-        rf"\author{{{text_latex(untertitel)}}}" if untertitel else r"\author{}",
+        rf"\newcommand{{\berichttitel}}{{{kopftitel}}}",
+        rf"\title{{{kopftitel}}}",
+        rf"\author{{{text_latex(auf(untertitel, sprache))}}}" if untertitel else r"\author{}",
         r"\date{\today}",
         r"\begin{document}",
         r"\maketitle",
     ]
-    return "\n".join(kopf + _protokoll_tex(protokoll) + [r"\end{document}", ""])
+    return "\n".join(kopf + _protokoll_tex(protokoll, sprache) + [r"\end{document}", ""])
 
 
 # ===========================================================================
@@ -235,11 +255,12 @@ def schreibe(
     untertitel: str = "",
     pdf: bool = True,
     aufbau: Optional["Aufbau"] = None,
+    sprache: str = "de",
 ) -> Ausgabeergebnis:
     """Schreibt das ``.tex`` und uebersetzt es, wenn moeglich, zu PDF."""
     tex_pfad = Path(pfad).with_suffix(".tex")
     tex_pfad.parent.mkdir(parents=True, exist_ok=True)
-    tex_pfad.write_text(als_tex(loesung, titel, untertitel, aufbau=aufbau),
+    tex_pfad.write_text(als_tex(loesung, titel, untertitel, aufbau=aufbau, sprache=sprache),
                         encoding="utf-8")
 
     if not pdf:

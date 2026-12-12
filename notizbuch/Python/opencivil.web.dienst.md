@@ -1,5 +1,5 @@
 ---
-erzeugt: 850e7834e341
+erzeugt: 5d509254e312
 art: modul
 tags: [modul]
 ---
@@ -36,6 +36,15 @@ Anfrage, die ein Projekt rechnet, geht ueber seinen
 annehmen und zurueckgeben. Nach JSON wandelt eine Antwort der Umschlag
 ([[opencivil.web.umschlag]]), und nur er: auch was nicht endlich ist, wird
 erst dort `null`.
+
+
+## SPRACHE
+
+Jede Antwort kommt in der Sprache, die der Aufruf nennt – jeder Satz darin
+erst am Ausgang uebersetzt ([[opencivil.web.dienst#bearbeite|bearbeite]]), auch der eines Fehlers. Eine
+Anfrage nimmt die Sprache selbst nur, wo sie etwas setzt, das sich danach
+nicht mehr uebersetzen laesst: Markdown und LaTeX ([[opencivil.web.dienst#rechnen|rechnen]],
+[[opencivil.web.dienst#bericht|bericht]]).
 
 
 ## EIGENSTAENDIG NUTZBAR
@@ -236,7 +245,7 @@ einzeln, und die Seite setzte sie ein.
 
 ```python
 @anfrage
-def rechnen(projekt: Projekt, ziele: Sequence[str]=()) -> Dict[str, Any]
+def rechnen(projekt: Projekt, ziele: Sequence[str]=(), sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 Rechnet ein Projekt durch.
@@ -250,7 +259,7 @@ zwei, drei Zeilen ([[opencivil.core.kurzform]]).
 
 ```python
 @anfrage
-def bericht(projekt: Projekt, nur: str='') -> Dict[str, Any]
+def bericht(projekt: Projekt, nur: str='', sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 Baut den Bericht als LaTeX-Dokument und als Markdown, beide als
@@ -520,7 +529,7 @@ kann.
 ### bearbeite
 
 ```python
-def bearbeite(name: str, rumpf: Mapping[str, Any] | None=None) -> Antwort
+def bearbeite(name: str, rumpf: Mapping[str, Any] | None=None, sprache: str='de') -> Antwort
 ```
 
 Fuehrt eine Anfrage aus. Wirft nicht – Fehler kommen als Antwort zurueck.
@@ -531,10 +540,14 @@ verdient. Ein [[opencivil.projekt.meldung#ProjektFehler|ProjektFehler]] – ein 
 falscher Eintrag – wird hier zur 400; die Anfragen fangen ihn darum
 nicht selbst (bis 2026-11-10 taten es vier, mit derselben Folge).
 
+Die Antwort kommt in `sprache`, jeder Satz darin uebersetzt
+([[opencivil.core.sprache.text#auf|auf]]), auch der eines Fehlers. Eine
+Sprache, die das Werkzeug nicht kennt, ist eine falsche Anfrage.
+
 ### bearbeite_json
 
 ```python
-def bearbeite_json(name: str, rumpf_json: str='{}') -> str
+def bearbeite_json(name: str, rumpf_json: str='{}', sprache: str='de') -> str
 ```
 
 Dasselbe wie [[opencivil.web.dienst#bearbeite|bearbeite]], aber mit JSON hinein und heraus.

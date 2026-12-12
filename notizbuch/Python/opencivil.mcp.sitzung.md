@@ -1,5 +1,5 @@
 ---
-erzeugt: 081635d82532
+erzeugt: 603741649565
 art: modul
 tags: [modul]
 ---
@@ -12,8 +12,10 @@ tags: [modul]
 Die [[opencivil.mcp.sitzung#Sitzung|Sitzung]] haelt, was die Seite im Browser haelt: die Mappe mit
 ihren Projekten ([[opencivil.projekt.mappe#Mappe|Mappe]]), welches gewaehlt
 ist, aus welcher Datei sie kam und ob seither etwas ungespeichert ist.
-Gerechnet und geoeffnet wird ueber den Rechendienst ([[opencivil.mcp.sitzung#dienst|dienst]]), wie in
-der Seite.
+Gerechnet und geoeffnet wird ueber den Rechendienst ([[opencivil.mcp.sitzung#Sitzung.dienst|Sitzung.dienst]]),
+wie in der Seite – in der Sprache der Sitzung, die der Server vor jedem
+Werkzeug aus den Einstellungen des Programms liest
+([[opencivil.mcp.server#eingestellte_sprache|opencivil.mcp.server.eingestellte_sprache]]).
 
 
 ## EINE TUER FUER JEDE AENDERUNG
@@ -76,6 +78,7 @@ Die offene Mappe, das gewaehlte Projekt darin, die Datei dazu.
 - `gewaehlt: int = 0`
 - `pfad: Optional[Path] = None`
 - `ungespeichert: bool = False`
+- `sprache: str = 'de'` – In ihr antwortet jedes Werkzeug, und in ihr kommen Rechnung und Bericht.
 
 #### Sitzung.oeffnen
 
@@ -171,15 +174,16 @@ macht – gelesen vom Leser des Kerns, wie eine Datei. Seine Kennung
 bleibt, auf sie zeigen andere; eine Kennung seiner Elemente kommt nie
 wieder ([[opencivil.projekt.netz#von_hand|von_hand]]).
 
-### dienst
+#### Sitzung.dienst
 
 ```python
-def dienst(name: str, rumpf: Mapping[str, Any]) -> Dict[str, Any]
+def dienst(self, name: str, rumpf: Mapping[str, Any]) -> Dict[str, Any]
 ```
 
 Eine Anfrage an den Rechendienst, wie die Seite sie stellt
-([[opencivil.web.dienst#bearbeite|bearbeite]]). Seine Fehlermeldung wird zum
-[[opencivil.mcp.sitzung#Werkzeugfehler|Werkzeugfehler]]; die Spur eines unerwarteten geht nach stderr.
+([[opencivil.web.dienst#bearbeite|bearbeite]]), in der Sprache der
+Sitzung. Seine Fehlermeldung wird zum [[opencivil.mcp.sitzung#Werkzeugfehler|Werkzeugfehler]]; die
+Spur eines unerwarteten geht nach stderr.
 
 ### neues_projekt
 
@@ -265,6 +269,7 @@ Ob der Kern das Projekt aufbauen kann – ohne Fehler, der alles anhaelt.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.datei]]

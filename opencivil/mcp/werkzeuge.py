@@ -18,13 +18,14 @@ import traceback
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Mapping, Tuple
 
+from opencivil.core.sprache import auf, meldung_von
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.beton import ERSTER_BETON
 from opencivil.material.betonstahl import ERSTER_STAHL
 from opencivil.mcp import ausgabe, zeiger
 from opencivil.mcp.sitzung import (
-    BAUTEILLISTEN, LISTEN, Geaendert, Sitzung, Werkzeugfehler, dateipfad, datei_form, dienst,
-    liste_von, schreiben, unbekannt,
+    BAUTEILLISTEN, LISTEN, Geaendert, Sitzung, Werkzeugfehler, dateipfad, datei_form, liste_von,
+    schreiben, unbekannt,
 )
 from opencivil.projekt import ProjektFehler
 from opencivil.projekt.datei import DateiFehler
@@ -57,12 +58,15 @@ class Werkzeug:
         }
 
     def aufrufen(self, sitzung: Sitzung, argumente: Any) -> Dict[str, Any]:
-        """``tools/call``: sein Ergebnis als Text -- ein Fehler mit ``isError``, wie MCP es will."""
+        """
+        ``tools/call``: sein Ergebnis als Text in der Sprache der Sitzung -- ein
+        Fehler mit ``isError``, wie MCP es will.
+        """
         try:
             _pruefen(self, argumente)
-            return _ergebnis(self.tun(sitzung, **argumente))
+            return _ergebnis(auf(self.tun(sitzung, **argumente), sitzung.sprache))
         except (Werkzeugfehler, ProjektFehler, DateiFehler) as fehler:
-            return _ergebnis(str(fehler), fehler=True)
+            return _ergebnis(auf(meldung_von(fehler), sitzung.sprache), fehler=True)
         except Exception as fehler:  # noqa: BLE001 -- wie dienst.bearbeite: nichts bricht stumm
             traceback.print_exc()
             return _ergebnis(f"Unerwarteter Fehler in {self.name}: {type(fehler).__name__}: "
@@ -353,8 +357,8 @@ def _gemeldet(was: str, geaendert: Geaendert) -> str:
 def rechnen(sitzung: Sitzung, eintrag: str = "", app: str = "") -> str:
     kennung = _bauteil(sitzung, eintrag, app) if eintrag else ""
     gerechnet = sitzung.projekt.nur(kennung) if kennung else sitzung.projekt.ohne_sandboxen()
-    return ausgabe.rechnung(dienst("rechnen", {"projekt": gerechnet.als_dict()}), gerechnet,
-                            nur=kennung)
+    daten = sitzung.dienst("rechnen", {"projekt": gerechnet.als_dict()})
+    return ausgabe.rechnung(daten, gerechnet, nur=kennung)
 
 
 @werkzeug("Herleitung",
@@ -365,7 +369,7 @@ def rechnen(sitzung: Sitzung, eintrag: str = "", app: str = "") -> str:
 def herleitung(sitzung: Sitzung, eintrag: str, app: str = "", pfad: str = "",
                ueberschreiben: bool = False) -> str:
     rumpf = {"projekt": sitzung.projekt.als_dict(), "nur": _bauteil(sitzung, eintrag, app)}
-    return _ausgeben(dienst("bericht", rumpf)["markdown"], pfad, ueberschreiben)
+    return _ausgeben(sitzung.dienst("bericht", rumpf)["markdown"], pfad, ueberschreiben)
 
 
 @werkzeug("Bericht",
@@ -375,7 +379,7 @@ def herleitung(sitzung: Sitzung, eintrag: str, app: str = "", pfad: str = "",
           pfad=AUSGABE, ueberschreiben=UEBERSCHREIBEN)
 def bericht(sitzung: Sitzung, als: str = "markdown", pfad: str = "",
             ueberschreiben: bool = False) -> str:
-    daten = dienst("bericht", {"projekt": sitzung.projekt.als_dict()})
+    daten = sitzung.dienst("bericht", {"projekt": sitzung.projekt.als_dict()})
     return _ausgeben(daten["tex" if als == "latex" else "markdown"], pfad, ueberschreiben)
 
 
