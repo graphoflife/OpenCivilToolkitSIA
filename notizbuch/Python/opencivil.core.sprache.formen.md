@@ -1,5 +1,5 @@
 ---
-erzeugt: e94b423d542e
+erzeugt: 652de3220575
 art: modul
 tags: [modul]
 ---
@@ -140,3 +140,4 @@ mit seinem Leerzeichen oder Apostroph, und das Wort – («de l’»,
 - [[opencivil.core.sprache.fr]]
 - [[opencivil.core.sprache.it]]
 - [[opencivil.core.sprache.lexikon]]
+- [[opencivil.core.sprache.text]]

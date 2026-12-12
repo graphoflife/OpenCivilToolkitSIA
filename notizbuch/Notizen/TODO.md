@@ -52,6 +52,34 @@ Datenfassung bleibt 1.
       Durchsicht
 - [ ] 6.9 Arbeitsweise, Abschnitt «Sprache»
 
+Aus der Durchsicht des Gerüsts nach 6.3 (2026-12-12): was das Gerüst
+betraf, ist eingebaut ([[Entwicklung]]). Der Rest gehört zu den Schritten,
+die es betrifft:
+
+- 6.4: Die Kennungen einer Antwort (`id`, `raum`, `wert_id`,
+  `namensraum`, `formelseite`) sind in der Prüfsprache dieselben wie
+  deutsch. Ein Test hält es fest, bevor die ersten Titel ein Satz werden.
+- 6.6: Die Sprache gilt je Anfrage, auch im Faden der Seite
+  (`kern_arbeiter.js`), statt einmal beim Start. Die Vorgabe der Konsole
+  (`vorgabe_setzen`) ist eine Grösse des ganzen Prozesses: für ein Skript
+  reicht das, für zwei Sprachen nebeneinander nicht.
+- 6.7:
+  - Das erste Argument von `T(` ist ein fester Text: `T(f"…")` setzt
+    nie eine Vorlage, die es gibt.
+  - Eine Übersetzung, deren deutsche Vorlage es nicht mehr gibt, meldet
+    ein Test.
+  - Die Sprachprobe läuft auch auf Englisch, Französisch und Italienisch
+    und zählt, wo eine Übersetzung erst mit den Werten nicht aufging und
+    die deutsche Vorlage galt.
+- 6.8: Ein Schlüssel mit Zusammenhang, wo dasselbe deutsche Wort zwei
+  Übersetzungen braucht: «Feld» einer Platte, «Feld» einer Maske.
+- Schritt 7: Eine Meldung aus Teilen verliert heute ihre Vorlage: der
+  `ProjektFehler` mit Ort und Grund, `ort()`, jedes `join`. Dafür
+  `T("{wo}: {grund}")` und eine Hilfe, die Sätze verbindet, ohne sie zu
+  Text zu machen.
+- Schritt 8: Wörter in `\text{}` einer Formel (`core/latex.py`) brauchen
+  einen eigenen Weg in die Übersetzung, etwa eine Umwandlung `{w!L}`.
+
 ---
 
 ## Umbau: Befunde der Strukturdurchsicht vom 2026-12-10

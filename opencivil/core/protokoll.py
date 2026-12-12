@@ -55,11 +55,12 @@ class HinweisArt(str, Enum):
 
     @property
     def beschriftung(self) -> T:
-        return {
-            HinweisArt.INFO: T("Hinweis"),
-            HinweisArt.WARNUNG: T("Warnung"),
-            HinweisArt.ANNAHME: T("Annahme"),
-        }[self]
+        return _BESCHRIFTUNGEN[self]
+
+
+#: Was vor einem Hinweis steht, je Art -- einmal gebaut: jeder Hinweis fragt danach.
+_BESCHRIFTUNGEN = {HinweisArt.INFO: T("Hinweis"), HinweisArt.WARNUNG: T("Warnung"),
+                   HinweisArt.ANNAHME: T("Annahme")}
 
 
 class Kurz(str, Enum):
@@ -86,6 +87,16 @@ class Kurz(str, Enum):
 @dataclass
 class Block:
     """Basis aller Protokollbausteine."""
+
+    @property
+    def deutsch(self) -> "Block":
+        """
+        Der Block, wie der Kern ihn schrieb -- übersetzt (:func:`uebersetzt`)
+        der deutsche, aus dem er kam. Was aus einem Text eine Kennung macht,
+        nimmt ihn: der Name einer Formelseite bleibt deutsch, wie die
+        Formelsammlung (:func:`opencivil.bericht.formelsammlung.formelname`).
+        """
+        return self.__dict__.get("_deutsch", self)
 
 
 @dataclass(frozen=True)
@@ -686,9 +697,12 @@ def uebersetzt(block: Block, sprache: str) -> Block:
     Der Block mit jedem Satz seiner Felder in ``sprache``, als gewöhnlicher
     Text (:func:`~opencivil.core.sprache.auf`); auf Deutsch der Block selbst.
     Jedes Feld, nicht eine Liste davon: ein neues Feld mit einem Satz kommt
-    so von selbst übersetzt an.
+    so von selbst übersetzt an. Der deutsche bleibt erreichbar
+    (:attr:`Block.deutsch`).
     """
     if sprache == "de":
         return block
-    return replace(block, **{f.name: auf(getattr(block, f.name), sprache)
-                             for f in fields(block) if f.init})
+    neu = replace(block, **{f.name: auf(getattr(block, f.name), sprache)
+                            for f in fields(block) if f.init})
+    neu.__dict__["_deutsch"] = block
+    return neu

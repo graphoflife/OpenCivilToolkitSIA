@@ -7,6 +7,70 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.3: Nachbesserung nach der Durchsicht
+
+Nach 6.3 hat ein Helfer das Gerüst durchgesehen, ohne die Begründungen
+zu kennen. Sein Urteil: gut, mit Änderungen, und zwar bevor die rund
+7000 Sätze umgestellt werden. Eingebaut ist, was das Gerüst betrifft:
+
+- **Eine falsche Übersetzung kostet keine Antwort.** Bisher brach jede
+  Antwort ab, in der ein Satz stand, dessen Übersetzung nicht zu seiner
+  Vorlage passte, etwa `{nome}` statt `{name}`. Auch eine Fehlermeldung
+  hätte es so getroffen. Jetzt prüft das Laden einer Sprache jede
+  Übersetzung:
+  - dieselben Felder wie die deutsche Vorlage;
+  - nur Angaben, die ihre Sprache kennt;
+  - jeder Begriff aus dem Lexikon.
+
+  Was nicht passt, lädt nicht: sein Satz kommt deutsch, und ein Test nennt
+  ihn (`maengel`). Geht eine Übersetzung erst mit den Werten nicht auf,
+  etwa `{h:d}` mit einer Kommazahl, gilt für diesen Satz die deutsche
+  Vorlage.
+- **Ein Satz liest seine Werte, wo er entsteht**, wie ein f-String. Bisher
+  las er `{p.name}` erst am Ausgang. Hiess die Platte inzwischen anders,
+  stand deutsch der alte Name und übersetzt der neue. Ausserdem hielt der
+  Satz die ganze Platte am Leben. Ein Feld ohne Namen (`{}`, `{0}`) bricht
+  jetzt ab, wo der Satz entsteht.
+- **Ein Wort aus einem Buchstaben** wird am Satzanfang gross: «a», «à»,
+  «è». Bisher galt jeder einzelne Buchstabe als Formelzeichen, und am
+  Satzanfang stand «à l’étape». Welche Wörter das sind, sagt jede Sprache
+  selbst (`EINBUCHSTABIG`); Deutsch hat keine.
+- **Zuerst gilt, was `format` kennt.** Bisher galt ein Feld mit «|» als
+  Füllzeichen (`{n:|^7}`) als Einzahl|Mehrzahl, und `{art:<12}` an einem
+  Begriff brach ab.
+- **Was übersetzt wird, hat einen gemeinsamen Grund**, `Satz`. Ein
+  Begriff oder eine Aufzählung war bisher ein `T` ohne Vorlage.
+- **Die Formelseite behält ihren deutschen Namen.** Er kommt aus dem
+  deutschen Block, auch wo der übersetzte angezeigt wird (`Block.deutsch`),
+  denn das Notizbuch ist deutsch. Mit übersetzten Titeln hätte der Link
+  «Formel» ins Leere gezeigt.
+- **Der Ausgang kopiert nur, was er übersetzt.** Eine Liste ohne Satz
+  kommt selbst zurück, und ein Tupel bleibt ein Tupel. «Hinweis»,
+  «Warnung» und «Annahme» entstehen einmal statt bei jedem Hinweis.
+- **Tests:** Jede Sprache hat ihre babel-Zeile, ihre Formen und ihre Wörter
+  aus einem Buchstaben. Keine Form sieht aus wie eine Angabe für `format`.
+
+Die Rechenzeit vor und nach 6.1–6.3 liegt im Rauschen. Gemessen ist das
+Startbeispiel, je ein frischer Prozess, der Median aus sechs oder sieben
+Läufen; Pyodide lief unter node:
+
+| Startbeispiel | Python vorher | nachher | Pyodide vorher | nachher |
+|---|---|---|---|---|
+| Kern laden | 547 ms | 548 ms | 1859 ms | 1886 ms |
+| erste Rechnung | 756 ms | 763 ms | 1102 ms | 1079 ms |
+| zweite Rechnung | 72 ms | 71 ms | 111 ms | 111 ms |
+| Bericht | 671 ms | 665 ms | 943 ms | 953 ms |
+
+Nach der Nachbesserung, fünf Läufe je Stand in Python, ebenso: die erste
+Rechnung 724 ms vorher, 727 ms nachher. Eine ganze Antwort des
+Startbeispiels (1 MB) zu übersetzen kostet rund 8 ms. Das kommt erst
+dazu, wenn jemand eine andere Sprache wählt.
+
+Was die Durchsicht sonst fand, kommt mit den Schritten, die es betrifft
+([[TODO]], Schritt 6).
+
+---
+
 ## 2026-12-12 · Sprachen 6.3: die Ausgänge
 
 Jeder Weg aus dem Kern nimmt jetzt eine Sprache und übersetzt dort, nicht

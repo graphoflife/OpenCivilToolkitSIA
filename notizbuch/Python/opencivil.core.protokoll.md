@@ -1,5 +1,5 @@
 ---
-erzeugt: 50c0998c773e
+erzeugt: cb25f64c5c62
 art: modul
 tags: [modul]
 ---
@@ -71,6 +71,18 @@ class Block
 ```
 
 Basis aller Protokollbausteine.
+
+#### Block.deutsch
+
+```python
+@property
+def deutsch(self) -> 'Block'
+```
+
+Der Block, wie der Kern ihn schrieb – übersetzt ([[opencivil.core.protokoll#uebersetzt|uebersetzt]])
+der deutsche, aus dem er kam. Was aus einem Text eine Kennung macht,
+nimmt ihn: der Name einer Formelseite bleibt deutsch, wie die
+Formelsammlung ([[opencivil.bericht.formelsammlung#formelname|opencivil.bericht.formelsammlung.formelname]]).
 
 ### Abschnitt
 
@@ -588,11 +600,13 @@ def uebersetzt(block: Block, sprache: str) -> Block
 Der Block mit jedem Satz seiner Felder in `sprache`, als gewöhnlicher
 Text ([[opencivil.core.sprache.text#auf|auf]]); auf Deutsch der Block selbst.
 Jedes Feld, nicht eine Liste davon: ein neues Feld mit einem Satz kommt
-so von selbst übersetzt an.
+so von selbst übersetzt an. Der deutsche bleibt erreichbar
+([[opencivil.core.protokoll#Block.deutsch|Block.deutsch]]).
 
 
 ## Konstanten
 
+- `_BESCHRIFTUNGEN = {HinweisArt.INFO: T('Hinweis'), HinweisArt.WARNUNG: T('Warnung'), Hin…` – Was vor einem Hinweis steht, je Art – einmal gebaut: jeder Hinweis fragt danach.
 - `Tafel = Mapping[Type[Block], Callable[[Any], Aus]]` – Wie eine Darstellung die Bloecke setzt: je Blockart eine Funktion, die den Block bekommt. Bis 2026-10-25 bekam sie auch seine Tiefe – die Zahl der eingeschachtelten Mitschriften, in denen er stand; die schrieb da keine Rechnung mehr.
 
 ## Braucht

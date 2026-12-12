@@ -1,5 +1,5 @@
 ---
-erzeugt: b1c3ea7e9e7a
+erzeugt: a541a338a580
 art: modul
 tags: [modul]
 ---
@@ -23,7 +23,9 @@ T("{name} ist {d:.0f} mm dick.", name=platte.name, d=h)
 Übersetzt wird erst am Ausgang ([[opencivil.core.sprache.text#auf|auf]]): an die Seite, in den Bericht,
 an Claude. Bis dahin sieht jeder Vergleich, jeder Schlüssel und jedes
 `json` den deutschen Satz – im Kern ändert sich nichts, und kein
-Zwischenspeicher kennt eine Sprache.
+Zwischenspeicher kennt eine Sprache. Die Werte liest der Satz, wo er
+entsteht, wie der f-String: `{p.name}` bleibt der Name von damals, in
+jeder Sprache, auch wenn die Platte später anders heisst.
 
 Was einen Satz zu gewöhnlichem Text macht, verliert die Vorlage: f-String,
 `+`, `join`, `.lower()`. Das ist Absicht. Der Rückfall ist der deutsche
@@ -32,13 +34,22 @@ Ein Schlüssel wie `f"bericht.{titel.lower()}"` bleibt so von selbst
 deutsch.
 
 
+## SÄTZE
+
+Was am Ausgang übersetzt wird, ist ein [[opencivil.core.sprache.text#Satz|Satz]]: ein `T`, eine
+Aufzählung ([[opencivil.core.sprache.text#aufgezaehlt|aufgezaehlt]]), ein Satz mit grossem Anfang
+([[opencivil.core.sprache.text#satzanfang|satzanfang]]) oder ein Begriff aus dem Lexikon. Eine Vorlage hat nur
+`T`.
+
+
 ## VORLAGE
 
 Wie `str.format`, nur mit Namen. Hinter dem Doppelpunkt gilt, was ein
-f-String kennt (`{d:.2f}`, `{n:>3}`), dazu `{n:Lage|Lagen}`: die
-Einzahl oder die Mehrzahl, nach der Regel der Sprache ([[opencivil.core.sprache.text#Konstanten|EINZAHL]]) –
-Französisch nimmt auch für 0 die Einzahl. Eine Vorlage, die nicht aufgeht,
-bricht schon ab, wo der Satz entsteht, nicht erst am Ausgang.
+f-String kennt (`{d:.2f}`, `{n:>3}`, [[opencivil.core.sprache.text#ist_formatangabe|ist_formatangabe]]), dazu
+`{n:Lage|Lagen}`: die Einzahl oder die Mehrzahl, nach der Regel der
+Sprache ([[opencivil.core.sprache.text#Konstanten|EINZAHL]]) – Französisch nimmt auch für 0 die Einzahl. Eine
+Vorlage, die nicht aufgeht, bricht schon ab, wo der Satz entsteht, nicht
+erst am Ausgang.
 
 
 ## ÜBERSETZUNG
@@ -51,25 +62,77 @@ Vorlage, kommt der Satz deutsch an, seine Werte übersetzt. Was zur Sprache
 der Vorlage gehört, bleibt dann deutsch: die Einzahl nach deutscher Regel,
 ein Begriff in einer deutschen Form («einen Beton»).
 
+Eine Übersetzung, die nicht zu ihrer Vorlage passt – andere Platzhalter,
+eine Form, die ihre Sprache nicht kennt, eine offene Klammer –, lädt
+nicht, und ihr Satz kommt wie ohne sie; was nicht passt, nennt
+[[opencivil.core.sprache.text#maengel|maengel]], ein Test wacht darüber. Geht eine Übersetzung erst mit den
+Werten eines Satzes nicht auf, etwa `{h:d}` mit einer Kommazahl, kommt er
+ebenso. Eine Übersetzung kostet so nie eine Antwort.
+
 ## Inhalt
+
+### _Gelesen
+
+```python
+class _Gelesen(string.Formatter)
+```
+
+Setzt eine Angabe mit Feldern darin (`{d:.{stellen}f}`) aus den gelesenen Werten.
+
+#### _Gelesen.get_field
+
+```python
+def get_field(self, field_name: str, args: Sequence[Any], kwargs: Mapping[str, Any]) -> Tuple[Any, str]
+```
+
+### ist_formatangabe
+
+```python
+def ist_formatangabe(angabe: str) -> bool
+```
+
+Ob `angabe` hinter dem Doppelpunkt eine ist, wie `format` sie kennt:
+`.2f`, `>8`, auch `|^10` mit «\|» als Füllzeichen. Was keine ist,
+sagt die Mehrzahl (`Lage|Lagen`), eine Form eines Begriffs (`einen`)
+oder eine Wahl nach seinem Geschlecht (`m=Neuer|f=Neue`).
 
 ### _zerlegt
 
 ```python
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=_VORLAGEN)
 def _zerlegt(vorlage: str) -> Tuple[Stueck, ...]
 ```
 
-Die Stücke einer Vorlage, einmal je Vorlage – sie ist ein fester Text im Code.
+Die Stücke einer Vorlage, einmal je Vorlage.
+
+### _felder
+
+```python
+@lru_cache(maxsize=_VORLAGEN)
+def _felder(vorlage: str) -> Tuple[str, ...]
+```
+
+Die Felder einer Vorlage, je einmal – auch die in einer Angabe
+(`{d:.{stellen}f}`). Ein Feld ohne Namen (`{}`, `{0}`) bricht ab:
+ein Satz bekommt seine Werte beim Namen.
 
 ### _schlicht
 
 ```python
-@lru_cache(maxsize=4096)
+@lru_cache(maxsize=_VORLAGEN)
 def _schlicht(vorlage: str) -> bool
 ```
 
-Ob die Vorlage nur Angaben hat, die `str.format` selbst kennt.
+Ob `str.format_map` die Vorlage allein setzt: jedes Feld ein Name, jede
+Angabe ohne «\|» und ohne Feld darin.
+
+### _gelesen
+
+```python
+def _gelesen(vorlage: str, werte: Mapping[str, Any]) -> Dict[str, Any]
+```
+
+Je Feld der Vorlage sein Wert, gelesen wie ein f-String ihn liest: `p.name`, `h[1]`.
 
 ### sprachmodul
 
@@ -90,6 +153,26 @@ def gueltig(sprache: str) -> str
 oder die Prüfsprache –, sonst ein `ValueError`. Für jeden Ausgang, der
 die Sprache von aussen bekommt.
 
+### _angabe_falsch
+
+```python
+def _angabe_falsch(angabe: str, sprache: str) -> str
+```
+
+Was an der Angabe `angabe` einer Übersetzung in `sprache` nicht
+stimmt – leer, wenn `format` sie kennt, sie die Mehrzahl ist, eine
+Form der Sprache oder eine Wahl nach ihren Geschlechtern.
+
+### _geprueft
+
+```python
+def _geprueft(deutsch: str, vorlage: str, sprache: str) -> Tuple[str, str]
+```
+
+Die Übersetzung `vorlage` der deutschen Vorlage `deutsch`, ihre
+Begriffe aufgelöst – und was an ihr nicht stimmt, leer, wenn sie
+passt: dieselben Felder wie die deutsche, jede Angabe eine ihrer Sprache.
+
 ### _saetze
 
 ```python
@@ -97,8 +180,17 @@ die Sprache von aussen bekommt.
 def _saetze(sprache: str) -> Dict[str, str]
 ```
 
-Die übersetzten Vorlagen einer Sprache, ihre Begriffe aufgelöst
-([[opencivil.core.sprache.lexikon#aufgeloest|aufgeloest]]) – einmal je Sprache.
+Die übersetzten Vorlagen einer Sprache, ihre Begriffe aufgelöst – einmal
+je Sprache. Was nicht passt ([[opencivil.core.sprache.text#maengel|maengel]]), fehlt hier: sein Satz
+kommt wie ohne Übersetzung.
+
+### maengel
+
+```python
+def maengel(sprache: str) -> List[str]
+```
+
+Was an den Übersetzungen einer Sprache nicht passt, je ein Satz.
 
 ### _vorlage_in
 
@@ -128,34 +220,33 @@ Ein eingesetzter Wert, wie ihn ein f-String setzte – übersetzt, wo er ein Sat
 ### _setzen
 
 ```python
-def _setzen(vorlage: str, werte: Dict[str, Any], sprache: str, grammatik: str) -> str
+def _setzen(vorlage: str, werte: Mapping[str, Any], sprache: str, grammatik: str) -> str
 ```
 
-Die Vorlage mit ihren Werten, in `sprache`. `grammatik` ist die
-Sprache, in der die Vorlage steht ([[opencivil.core.sprache.text#_vorlage_in|_vorlage_in]]): nach ihr richten
-sich die Einzahl und die Formen eines Begriffs.
+Die Vorlage mit den Werten ihrer Felder ([[opencivil.core.sprache.text#_gelesen|_gelesen]]), in
+`sprache`. `grammatik` ist die Sprache, in der die Vorlage steht
+([[opencivil.core.sprache.text#_vorlage_in|_vorlage_in]]): nach ihr richten sich die Einzahl und die Formen
+eines Begriffs.
 
-### T
+### Satz
 
 ```python
-class T(str)
+class Satz(str)
 ```
 
-Ein Satz: als `str` deutsch, dazu Vorlage und Werte für die anderen
-Sprachen ([[opencivil.core.sprache.text#T.auf|auf]]). Er ändert sich nie; eine Kopie ist er selbst.
+Was am Ausgang übersetzt wird ([[opencivil.core.sprache.text#Satz.auf|auf]]): als `str` deutsch, in jeder
+anderen Sprache, was [[opencivil.core.sprache.text#Satz.auf|auf]] sagt. Er ändert sich nie; eine Kopie ist
+er selbst, gespeichert wird er als deutscher Text.
 
-- `vorlage: str`
-- `werte: Dict[str, Any]`
-
-#### T.auf
+#### Satz.auf
 
 ```python
 def auf(self, sprache: str) -> str
 ```
 
-Der Satz in `sprache`, als gewöhnlicher Text.
+Der Satz in `sprache`, als gewöhnlicher Text – auf Deutsch er selbst.
 
-#### T.gesetzt
+#### Satz.gesetzt
 
 ```python
 def gesetzt(self, umwandlung: Optional[str], angabe: str, sprache: str, grammatik: str) -> str
@@ -165,43 +256,43 @@ Wie der Satz in einem anderen steht: `{satz!r:>20}`, in `sprache`.
 Was `grammatik` sagt, die Sprache des anderen, braucht nur ein
 Begriff ([[opencivil.core.sprache.lexikon#Begriff|Begriff]]).
 
+### T
+
+```python
+class T(Satz)
+```
+
+Ein Satz aus einer Vorlage: als `str` deutsch, dazu die Vorlage und je
+Feld sein Wert, gelesen, wo der Satz entsteht.
+
+- `vorlage: str`
+- `werte: Dict[str, Any]`
+
 ### Aufzaehlung
 
 ```python
-class Aufzaehlung(T)
+class Aufzaehlung(Satz)
 ```
 
 «A, B und C» ([[opencivil.core.sprache.text#aufgezaehlt|aufgezaehlt]]): die Teile und das Wort dazwischen, je übersetzt.
 
 - `teile: Tuple[str, ...]`
-- `wort: T`
-
-#### Aufzaehlung.auf
-
-```python
-def auf(self, sprache: str) -> str
-```
+- `wort: Satz`
 
 ### Satzanfang
 
 ```python
-class Satzanfang(T)
+class Satzanfang(Satz)
 ```
 
 Ein Satz mit grossem Anfang ([[opencivil.core.sprache.text#satzanfang|satzanfang]]), in jeder Sprache.
 
-- `satz: T`
-
-#### Satzanfang.auf
-
-```python
-def auf(self, sprache: str) -> str
-```
+- `satz: Satz`
 
 ### aufgezaehlt
 
 ```python
-def aufgezaehlt(teile: Sequence[str], wort: str='und') -> T
+def aufgezaehlt(teile: Sequence[str], wort: str='und') -> Satz
 ```
 
 «A», «A und B», «A, B und C» – mit `wort` «oder»: «A, B oder C». In
@@ -217,7 +308,16 @@ Der Satzteil mit grossem Anfang: «an der Stufe von …» – «An der Stufe
 von …». Ein Formelzeichen am Anfang bleibt, wie es ist ([[opencivil.core.sprache.text#ist_zeichen|ist_zeichen]]):
 aus η_a würde sonst Η_a, aus h ein H – ein anderes Zeichen. Bis
 2026-12-11 wurde jedes gross, und am Feld stand «Η_a = 0.8 liegt über 0.7».
-Ein Satz ([[opencivil.core.sprache.text#T|T]]) bekommt den grossen Anfang in jeder Sprache.
+Ein Satz ([[opencivil.core.sprache.text#Satz|Satz]]) bekommt den grossen Anfang in jeder Sprache.
+
+### _einbuchstabig
+
+```python
+def _einbuchstabig(sprache: str) -> FrozenSet[str]
+```
+
+Die Wörter aus einem Buchstaben, die keine Formelzeichen sind: «a», «à»,
+«è» (`EINBUCHSTABIG` im Modul der Sprache).
 
 ### ist_zeichen
 
@@ -235,11 +335,21 @@ Buchstaben (γ, Δt).
 def auf(daten: Any, sprache: str) -> Any
 ```
 
-`daten`, wie sie den Kern verlassen: jeder Satz ([[opencivil.core.sprache.text#T|T]]) darin als
-gewöhnlicher Text in `sprache`. Die Schlüssel eines dict bleiben, wie
-sie sind – sie sind Namen, keine Sätze –, Tupel werden Listen, wie in
-`json`; `daten` selbst ändert sich nicht. Auf Deutsch kommt `daten`
-selbst zurück: dort ist jeder Satz schon, was er heisst.
+`daten`, wie sie den Kern verlassen: jeder Satz ([[opencivil.core.sprache.text#Satz|Satz]]) darin
+als gewöhnlicher Text in `sprache`. Die Schlüssel eines dict bleiben,
+wie sie sind – sie sind Namen, keine Sätze. Eine Liste, ein Tupel, ein
+dict mit einem Satz darin kommt neu, von derselben Art (ein Tupel als
+gewöhnliches Tupel); eines ohne kommt selbst zurück, so auch eine lange
+Reihe von Zahlen. `daten` selbst ändert sich nie. Auf Deutsch kommt
+`daten` selbst zurück: dort ist jeder Satz schon, was er heisst.
+
+### _neu
+
+```python
+def _neu(werte: Any, sprache: str) -> Optional[List[Any]]
+```
+
+Die Werte, übersetzt – `None`, wo keiner sich ändert.
 
 ### meldung_von
 
@@ -247,8 +357,8 @@ selbst zurück: dort ist jeder Satz schon, was er heisst.
 def meldung_von(fehler: BaseException) -> str
 ```
 
-Was eine Ausnahme sagt: ihr Satz, wo er ein [[opencivil.core.sprache.text#T|T]] ist und ihr Text
-ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
+Was eine Ausnahme sagt: ihr Satz, wo er ein [[opencivil.core.sprache.text#Satz|Satz]] ist und ihr
+Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 
 
 ## Konstanten
@@ -257,11 +367,17 @@ ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - `PRUEFSPRACHE = 'xx'` – Die Sprache, in der jedes Stück einer Vorlage in ‹…› steht. Was dann ausserhalb von ‹…› noch deutsch ist, ging durch keine Vorlage. Für die Sprachprobe; die Seite bietet sie nicht an.
 - `EINZAHL = {'eins': _nur_eins, 'unter_zwei': _unter_zwei}` – Wann ein Wort in der Einzahl steht, je Regel (`EINZAHL` im Modul der Sprache): «eins» nur bei 1 – Deutsch, Englisch, Italienisch –, «unter_zwei» auch bei 0 und 1.5 – Französisch.
 - `_FORMATIERER = string.Formatter()`
+- `_GELESEN = _Gelesen()`
+- `_FORMATANGABE = re.compile('(?:.?[<>=^])?[-+ ]?z?#?0?\\d*[_,]?(?:\\.\\d+[_,]?)?[bcdeE…` – Was hinter dem Doppelpunkt eines f-Strings stehen kann, jedes Stück nach Wahl: die Ausrichtung mit ihrem Füllzeichen, das Vorzeichen, z, #, 0, die Breite, ihre Gruppierung, die Stellen mit ihrer und die Art.
 - `Stueck = Tuple[str, Optional[str], Optional[str], str]` – Ein Stück einer Vorlage: der Text davor, das Feld, seine Umwandlung (`!r`) und seine Angabe (`.2f`); im letzten Stück kein Feld.
+- `_VORLAGEN = 1 << 15`
+- `_NAME = re.compile('[^.\\[]*')` – Der Name, mit dem ein Feld beginnt: `p` in `{p.name}`, `h` in `{h[1]}`.
 - `_WOERTER = {'und': T('und'), 'oder': T('oder')}` – Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.
+- `_SCHLICHT = frozenset({str, int, float, bool, type(None)})` – Was nie ein Satz ist und keinen enthält: am Ausgang geht es durch, wie es ist.
 
 ## Braucht
 
+- [[opencivil.core.sprache.formen]]
 - [[opencivil.core.sprache.lexikon]]
 
 ## Gebraucht von

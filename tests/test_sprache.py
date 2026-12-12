@@ -21,7 +21,7 @@ from unittest import mock
 from opencivil import fassung
 from opencivil.core import sprache
 from opencivil.core.sprache import (
-    FERTIG, PRUEFSPRACHE, SPRACHEN, T, auf, aufgezaehlt, meldung_von, satzanfang)
+    FERTIG, PRUEFSPRACHE, SPRACHEN, T, auf, aufgezaehlt, maengel, meldung_von, satzanfang)
 from opencivil.core.sprache import en, fr, it
 
 
@@ -51,6 +51,7 @@ class TestWieDerFString(unittest.TestCase):
             (T("{d:{breite}.{stellen}f}", d=d, breite=8, stellen=3), f"{d:{8}.{3}f}"),
             (T(r"\text{{erfüllt}} {{{name}}}", name=name), rf"\text{{erfüllt}} {{{name}}}"),
             (T("{d:+.1e}, {n:,}", d=-d, n=12345), f"{-d:+.1e}, {12345:,}"),
+            (T("{n:|^7}", n=n), f"{n:|^7}"),
             (T("ohne Wert"), "ohne Wert"),
         ]
         for satz, fstring in faelle:
@@ -71,8 +72,9 @@ class TestWieDerFString(unittest.TestCase):
     def test_bricht_ab_wo_der_satz_entsteht(self):
         with self.assertRaises(KeyError):
             T("{fehlt} m", da=1)
-        with self.assertRaises(ValueError):
-            T("{} m")
+        for ohne_namen in ("{} m", "{0} m", "{0.name}"):
+            with self.subTest(ohne_namen), self.assertRaises(ValueError):
+                T(ohne_namen, name="P1")
         with self.assertRaises(ValueError):
             T("{n:Lage|Lagen|Lagen}", n=2)
         with self.assertRaises(TypeError):
@@ -147,12 +149,63 @@ class TestAmAusgang(unittest.TestCase):
         with uebersetzt(it, {"die Platte {name}": "la piastra {name}"}):
             heraus = auf(daten, "it")
         self.assertEqual(heraus, {"titel": "la piastra P1", "zahl": 2.5,
-                                  "werte": [1, "la piastra P1", ["la piastra P1", "frei"]],
+                                  "werte": (1, "la piastra P1", ["la piastra P1", "frei"]),
                                   "die Platte P1": "la piastra P1"})
         schluessel = next(k for k in heraus if k == "die Platte P1")
         self.assertIs(type(schluessel), T, "ein Schlüssel bleibt, wie er ist")
-        self.assertIsInstance(daten["werte"], tuple, "die Daten selbst ändern sich nicht")
+        self.assertIs(daten["werte"][1], satz, "die Daten selbst ändern sich nicht")
         self.assertIs(auf(daten, "de"), daten)
+
+    def test_ohne_satz_kommt_es_selbst(self):
+        zahlen = {"x": [0.0, 0.5, 1.0], "name": "P1", "satz": T("und")}
+        heraus = auf(zahlen, "it")
+        self.assertEqual(heraus["satz"], "e")
+        self.assertIs(heraus["x"], zahlen["x"], "eine lange Reihe wird nicht kopiert")
+        self.assertIs(auf(zahlen["x"], "it"), zahlen["x"])
+
+
+class TestWerteVonDamals(unittest.TestCase):
+    """Der Satz liest seine Werte, wo er entsteht -- wie der f-String."""
+
+    def test_spaeter_geaendert(self):
+        platte = SimpleNamespace(name="P1", h=[240, 260])
+        satz = T("die Platte {p.name}, h = {p.h[1]} mm", p=platte)
+        platte.name, platte.h = "P2", [300, 320]
+        with uebersetzt(it, {"die Platte {p.name}, h = {p.h[1]} mm":
+                             "la piastra {p.name}, h = {p.h[1]} mm"}):
+            self.assertEqual(satz.auf("it"), "la piastra P1, h = 260 mm")
+        self.assertEqual(satz.werte, {"p.name": "P1", "p.h[1]": 260},
+                         "nur die Werte bleiben, nicht die Platte")
+
+
+class TestFalscheUebersetzung(unittest.TestCase):
+    """Was nicht zu seiner Vorlage passt, kostet nie eine Antwort."""
+
+    FALSCH = {
+        "die Platte {name}": "la piastra {nome}",
+        "{n} {n:Lage|Lagen}": "{n} {n:strato|strati|strati}",
+        "{art:einen} fehlt": "manca {art:einen}",
+        "{art:m=Neuer|f=Neue|n=Neues}": "{art:m=Nuovo}",
+        "offen {name}": "aperto {name",
+        "{x!r}": "{x!r:strato|strati}",
+        "Es fehlt Beton.": "Manca [Calcestruzzo:del].",
+    }
+
+    def test_laedt_nicht(self):
+        with uebersetzt(it, self.FALSCH):
+            meldungen = maengel("it")
+            self.assertEqual(len(meldungen), len(self.FALSCH), meldungen)
+            self.assertIn("«die Platte {name}» (it): die Felder ['nome'] statt ['name']",
+                          meldungen)
+            self.assertFalse(set(self.FALSCH) & set(sprache.text._saetze("it")))
+            self.assertEqual(T("die Platte {name}", name="P1").auf("it"), "die Platte P1")
+            self.assertEqual(T("{n} {n:Lage|Lagen}", n=2).auf("it"), "2 Lagen")
+
+    def test_geht_mit_den_werten_nicht_auf(self):
+        with uebersetzt(en, {"{h:.0f} mm": "{h:d} millimetres"}):
+            self.assertEqual(maengel("en"), [])
+            self.assertEqual(T("{h:.0f} mm", h=240).auf("en"), "240 millimetres")
+            self.assertEqual(T("{h:.0f} mm", h=240.0).auf("en"), "240 mm")
 
     def test_unbekannte_sprache(self):
         satz = T("die Platte {name}", name="P1")
@@ -207,6 +260,16 @@ class TestSatzanfang(unittest.TestCase):
         self.assertIs(type(satzanfang("dicke h")), str)
         self.assertEqual(satzanfang(T("η_a = {x}", x=0.8)), "η_a = 0.8")
 
+    def test_ein_wort_aus_einem_buchstaben(self):
+        for modul, uebersetzung, erwartet in ((en, "a step {name}", "A step S1"),
+                                              (fr, "à l’étape {name}", "À l’étape S1"),
+                                              (it, "è la fase {name}", "È la fase S1")):
+            sprache_ = modul.__name__.rsplit(".", 1)[1]
+            with self.subTest(sprache_), uebersetzt(modul, {"an der Stufe {name}": uebersetzung}):
+                self.assertEqual(satzanfang(T("an der Stufe {name}", name="S1")).auf(sprache_),
+                                 erwartet)
+        self.assertEqual(satzanfang(T("h = {x} m", x=1)).auf("en"), "h = 1 m")
+
 
 class TestMeldung(unittest.TestCase):
 
@@ -239,6 +302,8 @@ class TestSprachen(unittest.TestCase):
                 modul = getattr(__import__(f"opencivil.core.sprache.{kuerzel}").core.sprache,
                                 kuerzel)
                 self.assertIn(modul.EINZAHL, sprache.text.EINZAHL)
+                self.assertIsInstance(modul.EINBUCHSTABIG, frozenset)
+                self.assertTrue(all(len(wort) == 1 for wort in modul.EINBUCHSTABIG))
                 if kuerzel != "de":
                     self.assertEqual(set(modul.SAETZE) >= {"und", "oder"}, True)
 

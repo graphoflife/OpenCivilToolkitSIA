@@ -12,7 +12,9 @@ eingesetzten Werte::
 Übersetzt wird erst am Ausgang (:func:`auf`): an die Seite, in den Bericht,
 an Claude. Bis dahin sieht jeder Vergleich, jeder Schlüssel und jedes
 ``json`` den deutschen Satz -- im Kern ändert sich nichts, und kein
-Zwischenspeicher kennt eine Sprache.
+Zwischenspeicher kennt eine Sprache. Die Werte liest der Satz, wo er
+entsteht, wie der f-String: ``{p.name}`` bleibt der Name von damals, in
+jeder Sprache, auch wenn die Platte später anders heisst.
 
 Was einen Satz zu gewöhnlichem Text macht, verliert die Vorlage: f-String,
 ``+``, ``join``, ``.lower()``. Das ist Absicht. Der Rückfall ist der deutsche
@@ -20,12 +22,19 @@ Satz, nie ein Fehler, und die Prüfsprache (:data:`PRUEFSPRACHE`) findet ihn.
 Ein Schlüssel wie ``f"bericht.{titel.lower()}"`` bleibt so von selbst
 deutsch.
 
+SÄTZE:
+Was am Ausgang übersetzt wird, ist ein :class:`Satz`: ein ``T``, eine
+Aufzählung (:func:`aufgezaehlt`), ein Satz mit grossem Anfang
+(:func:`satzanfang`) oder ein Begriff aus dem Lexikon. Eine Vorlage hat nur
+``T``.
+
 VORLAGE:
 Wie ``str.format``, nur mit Namen. Hinter dem Doppelpunkt gilt, was ein
-f-String kennt (``{d:.2f}``, ``{n:>3}``), dazu ``{n:Lage|Lagen}``: die
-Einzahl oder die Mehrzahl, nach der Regel der Sprache (:data:`EINZAHL`) --
-Französisch nimmt auch für 0 die Einzahl. Eine Vorlage, die nicht aufgeht,
-bricht schon ab, wo der Satz entsteht, nicht erst am Ausgang.
+f-String kennt (``{d:.2f}``, ``{n:>3}``, :func:`ist_formatangabe`), dazu
+``{n:Lage|Lagen}``: die Einzahl oder die Mehrzahl, nach der Regel der
+Sprache (:data:`EINZAHL`) -- Französisch nimmt auch für 0 die Einzahl. Eine
+Vorlage, die nicht aufgeht, bricht schon ab, wo der Satz entsteht, nicht
+erst am Ausgang.
 
 ÜBERSETZUNG:
 Je Sprache ein Modul neben diesem (``en.py``, ``fr.py``, ``it.py``), darin
@@ -35,16 +44,26 @@ Geladen wird es erst, wenn ein Satz in diese Sprache soll. Fehlt eine
 Vorlage, kommt der Satz deutsch an, seine Werte übersetzt. Was zur Sprache
 der Vorlage gehört, bleibt dann deutsch: die Einzahl nach deutscher Regel,
 ein Begriff in einer deutschen Form («einen Beton»).
+
+Eine Übersetzung, die nicht zu ihrer Vorlage passt -- andere Platzhalter,
+eine Form, die ihre Sprache nicht kennt, eine offene Klammer --, lädt
+nicht, und ihr Satz kommt wie ohne sie; was nicht passt, nennt
+:func:`maengel`, ein Test wacht darüber. Geht eine Übersetzung erst mit den
+Werten eines Satzes nicht auf, etwa ``{h:d}`` mit einer Kommazahl, kommt er
+ebenso. Eine Übersetzung kostet so nie eine Antwort.
 """
 
 from __future__ import annotations
 
 import importlib
 import numbers
+import re
 import string
 from functools import lru_cache
 from types import ModuleType
-from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, FrozenSet, List, Mapping, Optional, Sequence, Tuple
+
+from opencivil.core.sprache.formen import FORMEN, GESCHLECHTER
 
 #: Die Sprachen des Werkzeugs, je in ihren eigenen Worten -- so stehen sie am
 #: Schalter und, in dieser Reihenfolge, als Abschnitte von «Was ist neu»
@@ -72,22 +91,86 @@ EINZAHL: Dict[str, Callable[[float], bool]] = {"eins": _nur_eins, "unter_zwei": 
 
 _FORMATIERER = string.Formatter()
 
+
+class _Gelesen(string.Formatter):
+    """Setzt eine Angabe mit Feldern darin (``{d:.{stellen}f}``) aus den gelesenen Werten."""
+
+    def get_field(self, field_name: str, args: Sequence[Any],
+                  kwargs: Mapping[str, Any]) -> Tuple[Any, str]:
+        return kwargs[field_name], field_name
+
+
+_GELESEN = _Gelesen()
+
+#: Was hinter dem Doppelpunkt eines f-Strings stehen kann, jedes Stück nach
+#: Wahl: die Ausrichtung mit ihrem Füllzeichen, das Vorzeichen, z, #, 0, die
+#: Breite, ihre Gruppierung, die Stellen mit ihrer und die Art.
+_FORMATANGABE = re.compile(
+    r"(?:.?[<>=^])?[-+ ]?z?#?0?\d*[_,]?(?:\.\d+[_,]?)?[bcdeEfFgGnosxX%]?", re.DOTALL)
+
+
+def ist_formatangabe(angabe: str) -> bool:
+    """
+    Ob ``angabe`` hinter dem Doppelpunkt eine ist, wie ``format`` sie kennt:
+    ``.2f``, ``>8``, auch ``|^10`` mit «|» als Füllzeichen. Was keine ist,
+    sagt die Mehrzahl (``Lage|Lagen``), eine Form eines Begriffs (``einen``)
+    oder eine Wahl nach seinem Geschlecht (``m=Neuer|f=Neue``).
+    """
+    return _FORMATANGABE.fullmatch(angabe) is not None
+
+
 #: Ein Stück einer Vorlage: der Text davor, das Feld, seine Umwandlung
 #: (``!r``) und seine Angabe (``.2f``); im letzten Stück kein Feld.
 Stueck = Tuple[str, Optional[str], Optional[str], str]
 
+# Jede Vorlage ist ein fester Text im Code oder in einer Übersetzung: es gibt
+# so viele, wie dort stehen, rund 5000 je Sprache.
+_VORLAGEN = 1 << 15
 
-@lru_cache(maxsize=4096)
+
+@lru_cache(maxsize=_VORLAGEN)
 def _zerlegt(vorlage: str) -> Tuple[Stueck, ...]:
-    """Die Stücke einer Vorlage, einmal je Vorlage -- sie ist ein fester Text im Code."""
+    """Die Stücke einer Vorlage, einmal je Vorlage."""
     return tuple((text, feld, umwandlung, angabe or "")
                  for text, feld, angabe, umwandlung in _FORMATIERER.parse(vorlage))
 
 
-@lru_cache(maxsize=4096)
+#: Der Name, mit dem ein Feld beginnt: ``p`` in ``{p.name}``, ``h`` in ``{h[1]}``.
+_NAME = re.compile(r"[^.\[]*")
+
+
+@lru_cache(maxsize=_VORLAGEN)
+def _felder(vorlage: str) -> Tuple[str, ...]:
+    """
+    Die Felder einer Vorlage, je einmal -- auch die in einer Angabe
+    (``{d:.{stellen}f}``). Ein Feld ohne Namen (``{}``, ``{0}``) bricht ab:
+    ein Satz bekommt seine Werte beim Namen.
+    """
+    felder: Dict[str, None] = {}
+    for _, feld, _, angabe in _zerlegt(vorlage):
+        if feld is None:
+            continue
+        if not _NAME.match(feld).group().isidentifier():
+            raise ValueError(f"Ein Satz nennt jedes Feld beim Namen, nicht «{{{feld}}}».")
+        felder[feld] = None
+        felder.update(dict.fromkeys(_felder(angabe) if "{" in angabe else ()))
+    return tuple(felder)
+
+
+@lru_cache(maxsize=_VORLAGEN)
 def _schlicht(vorlage: str) -> bool:
-    """Ob die Vorlage nur Angaben hat, die ``str.format`` selbst kennt."""
-    return not any(feld is not None and "|" in angabe for _, feld, _, angabe in _zerlegt(vorlage))
+    """
+    Ob ``str.format_map`` die Vorlage allein setzt: jedes Feld ein Name, jede
+    Angabe ohne «|» und ohne Feld darin.
+    """
+    return all(feld is None or (feld.isidentifier() and "|" not in angabe and "{" not in angabe)
+               for _, feld, _, angabe in _zerlegt(vorlage))
+
+
+def _gelesen(vorlage: str, werte: Mapping[str, Any]) -> Dict[str, Any]:
+    """Je Feld der Vorlage sein Wert, gelesen wie ein f-String ihn liest: ``p.name``, ``h[1]``."""
+    return {feld: werte[feld] if feld.isidentifier() else _FORMATIERER.get_field(feld, (), werte)[0]
+            for feld in _felder(vorlage)}
 
 
 @lru_cache(maxsize=None)
@@ -109,16 +192,73 @@ def gueltig(sprache: str) -> str:
     return sprache
 
 
+# ===========================================================================
+# Die Übersetzungen einer Sprache
+# ===========================================================================
+
+
+def _angabe_falsch(angabe: str, sprache: str) -> str:
+    """
+    Was an der Angabe ``angabe`` einer Übersetzung in ``sprache`` nicht
+    stimmt -- leer, wenn ``format`` sie kennt, sie die Mehrzahl ist, eine
+    Form der Sprache oder eine Wahl nach ihren Geschlechtern.
+    """
+    if "{" in angabe or ist_formatangabe(angabe) or angabe.lower() in FORMEN[sprache]:
+        return ""
+    if "=" in angabe:
+        geschlechter = GESCHLECHTER[sprache] - {""}
+        genannt = {teil.split("=", 1)[0] for teil in angabe.split("|")}
+        moeglich = geschlechter | {f"{g}'" for g in geschlechter}
+        if all("=" in teil for teil in angabe.split("|")) and geschlechter <= genannt <= moeglich:
+            return ""
+        return (f"die Wahl «{angabe}» nennt nicht je eines der Geschlechter "
+                f"{', '.join(sorted(geschlechter)) or '(keine)'}")
+    if "|" in angabe:
+        return "" if angabe.count("|") == 1 else f"«{angabe}»: Einzahl|Mehrzahl, mit einem «|»"
+    return f"die Angabe «{angabe}» kennt die Sprache nicht"
+
+
+def _geprueft(deutsch: str, vorlage: str, sprache: str) -> Tuple[str, str]:
+    """
+    Die Übersetzung ``vorlage`` der deutschen Vorlage ``deutsch``, ihre
+    Begriffe aufgelöst -- und was an ihr nicht stimmt, leer, wenn sie
+    passt: dieselben Felder wie die deutsche, jede Angabe eine ihrer Sprache.
+    """
+    # Erst hier: das Lexikon baut auf diesem Modul.
+    from opencivil.core.sprache.lexikon import aufgeloest
+    try:
+        uebersetzt = aufgeloest(vorlage, sprache)
+        felder, deutsche = set(_felder(uebersetzt)), set(_felder(deutsch))
+    except ValueError as fehler:
+        return "", str(fehler)
+    if felder != deutsche:
+        return "", f"die Felder {sorted(felder)} statt {sorted(deutsche)}"
+    for _, feld, umwandlung, angabe in _zerlegt(uebersetzt):
+        if feld is not None and umwandlung and not ist_formatangabe(angabe):
+            return "", f"nach «!{umwandlung}» gilt nur, was format kennt, nicht «{angabe}»"
+        falsch = "" if feld is None else _angabe_falsch(angabe, sprache)
+        if falsch:
+            return "", falsch
+    return uebersetzt, ""
+
+
 @lru_cache(maxsize=None)
 def _saetze(sprache: str) -> Dict[str, str]:
     """
-    Die übersetzten Vorlagen einer Sprache, ihre Begriffe aufgelöst
-    (:func:`~opencivil.core.sprache.lexikon.aufgeloest`) -- einmal je Sprache.
+    Die übersetzten Vorlagen einer Sprache, ihre Begriffe aufgelöst -- einmal
+    je Sprache. Was nicht passt (:func:`maengel`), fehlt hier: sein Satz
+    kommt wie ohne Übersetzung.
     """
-    # Erst hier: das Lexikon baut auf T.
-    from opencivil.core.sprache.lexikon import aufgeloest
-    return {deutsch: aufgeloest(vorlage, sprache)
-            for deutsch, vorlage in sprachmodul(sprache).SAETZE.items()}
+    geprueft = ((deutsch, _geprueft(deutsch, vorlage, sprache))
+                for deutsch, vorlage in sprachmodul(sprache).SAETZE.items())
+    return {deutsch: vorlage for deutsch, (vorlage, falsch) in geprueft if not falsch}
+
+
+def maengel(sprache: str) -> List[str]:
+    """Was an den Übersetzungen einer Sprache nicht passt, je ein Satz."""
+    return [f"«{deutsch}» ({sprache}): {falsch}"
+            for deutsch, vorlage in sprachmodul(sprache).SAETZE.items()
+            for _, falsch in [_geprueft(deutsch, vorlage, sprache)] if falsch]
 
 
 def _vorlage_in(vorlage: str, sprache: str) -> Tuple[str, str]:
@@ -130,6 +270,11 @@ def _vorlage_in(vorlage: str, sprache: str) -> Tuple[str, str]:
         return vorlage, sprache
     uebersetzt = _saetze(sprache).get(vorlage)
     return (vorlage, "de") if uebersetzt is None else (uebersetzt, sprache)
+
+
+# ===========================================================================
+# Setzen
+# ===========================================================================
 
 
 def _einzahl(n: float, grammatik: str) -> bool:
@@ -150,20 +295,21 @@ def _zahlform(n: Any, angabe: str, sprache: str, grammatik: str) -> str:
 def _feld(wert: Any, umwandlung: Optional[str], angabe: str, sprache: str,
           grammatik: str) -> str:
     """Ein eingesetzter Wert, wie ihn ein f-String setzte -- übersetzt, wo er ein Satz ist."""
-    if isinstance(wert, T):
+    if isinstance(wert, Satz):
         return wert.gesetzt(umwandlung, angabe, sprache, grammatik)
-    if "|" in angabe:
+    if "|" in angabe and not ist_formatangabe(angabe):
         return _zahlform(wert, angabe, sprache, grammatik)
     if umwandlung:
         wert = _FORMATIERER.convert_field(wert, umwandlung)
     return format(wert, angabe)
 
 
-def _setzen(vorlage: str, werte: Dict[str, Any], sprache: str, grammatik: str) -> str:
+def _setzen(vorlage: str, werte: Mapping[str, Any], sprache: str, grammatik: str) -> str:
     """
-    Die Vorlage mit ihren Werten, in ``sprache``. ``grammatik`` ist die
-    Sprache, in der die Vorlage steht (:func:`_vorlage_in`): nach ihr richten
-    sich die Einzahl und die Formen eines Begriffs.
+    Die Vorlage mit den Werten ihrer Felder (:func:`_gelesen`), in
+    ``sprache``. ``grammatik`` ist die Sprache, in der die Vorlage steht
+    (:func:`_vorlage_in`): nach ihr richten sich die Einzahl und die Formen
+    eines Begriffs.
     """
     if sprache == "de" and _schlicht(vorlage):
         return vorlage.format_map(werte)
@@ -173,36 +319,32 @@ def _setzen(vorlage: str, werte: Dict[str, Any], sprache: str, grammatik: str) -
         if text:
             teile.append(f"‹{text}›" if pruefen else text)
         if feld is not None:
-            wert = _FORMATIERER.get_field(feld, (), werte)[0]
             if "{" in angabe:
-                angabe = _FORMATIERER.vformat(angabe, (), werte)
-            teile.append(_feld(wert, umwandlung, angabe, sprache, grammatik))
+                angabe = _GELESEN.vformat(angabe, (), werte)
+            teile.append(_feld(werte[feld], umwandlung, angabe, sprache, grammatik))
     return "".join(teile)
 
 
-class T(str):
+# ===========================================================================
+# Sätze
+# ===========================================================================
+
+
+class Satz(str):
     """
-    Ein Satz: als ``str`` deutsch, dazu Vorlage und Werte für die anderen
-    Sprachen (:meth:`auf`). Er ändert sich nie; eine Kopie ist er selbst.
+    Was am Ausgang übersetzt wird (:func:`auf`): als ``str`` deutsch, in jeder
+    anderen Sprache, was :meth:`auf` sagt. Er ändert sich nie; eine Kopie ist
+    er selbst, gespeichert wird er als deutscher Text.
     """
 
-    __slots__ = ("vorlage", "werte")
-
-    vorlage: str
-    werte: Dict[str, Any]
-
-    def __new__(cls, vorlage: str, /, **werte: Any) -> "T":
-        satz = super().__new__(cls, _setzen(vorlage, werte, "de", "de"))
-        satz.vorlage = vorlage
-        satz.werte = werte
-        return satz
+    __slots__ = ()
 
     def auf(self, sprache: str) -> str:
-        """Der Satz in ``sprache``, als gewöhnlicher Text."""
-        if sprache == "de":
-            return str.__str__(self)
-        vorlage, grammatik = _vorlage_in(self.vorlage, sprache)
-        return _setzen(vorlage, self.werte, sprache, grammatik)
+        """Der Satz in ``sprache``, als gewöhnlicher Text -- auf Deutsch er selbst."""
+        return str.__str__(self) if sprache == "de" else self._in(sprache)
+
+    def _in(self, sprache: str) -> str:
+        raise NotImplementedError
 
     def gesetzt(self, umwandlung: Optional[str], angabe: str, sprache: str,
                 grammatik: str) -> str:
@@ -216,10 +358,10 @@ class T(str):
             text = _FORMATIERER.convert_field(text, umwandlung)
         return format(text, angabe)
 
-    def __copy__(self) -> "T":
+    def __copy__(self) -> "Satz":
         return self
 
-    def __deepcopy__(self, gesehen: Dict[int, Any]) -> "T":
+    def __deepcopy__(self, gesehen: Dict[int, Any]) -> "Satz":
         return self
 
     def __reduce__(self) -> Tuple[Any, ...]:
@@ -227,43 +369,68 @@ class T(str):
         return (str, (str.__str__(self),))
 
 
-class Aufzaehlung(T):
+class T(Satz):
+    """
+    Ein Satz aus einer Vorlage: als ``str`` deutsch, dazu die Vorlage und je
+    Feld sein Wert, gelesen, wo der Satz entsteht.
+    """
+
+    __slots__ = ("vorlage", "werte")
+
+    vorlage: str
+    werte: Dict[str, Any]
+
+    def __new__(cls, vorlage: str, /, **werte: Any) -> "T":
+        gelesen = _gelesen(vorlage, werte)
+        satz = super().__new__(cls, _setzen(vorlage, gelesen, "de", "de"))
+        satz.vorlage = vorlage
+        satz.werte = gelesen
+        return satz
+
+    def _in(self, sprache: str) -> str:
+        vorlage, grammatik = _vorlage_in(self.vorlage, sprache)
+        if grammatik not in ("de", PRUEFSPRACHE):
+            try:
+                return _setzen(vorlage, self.werte, sprache, grammatik)
+            except (TypeError, ValueError):
+                # Geht die Übersetzung mit diesen Werten nicht auf: wie ohne sie, siehe Dateikopf.
+                vorlage, grammatik = self.vorlage, "de"
+        return _setzen(vorlage, self.werte, sprache, grammatik)
+
+
+class Aufzaehlung(Satz):
     """«A, B und C» (:func:`aufgezaehlt`): die Teile und das Wort dazwischen, je übersetzt."""
 
     __slots__ = ("teile", "wort")
 
     teile: Tuple[str, ...]
-    wort: T
+    wort: Satz
 
-    def __new__(cls, teile: Sequence[str], wort: T) -> "Aufzaehlung":
-        satz = str.__new__(cls, _aufzaehlen(teile, wort))
+    def __new__(cls, teile: Sequence[str], wort: Satz) -> "Aufzaehlung":
+        satz = super().__new__(cls, _aufzaehlen(teile, wort))
         satz.teile = tuple(teile)
         satz.wort = wort
         return satz
 
-    def auf(self, sprache: str) -> str:
-        if sprache == "de":
-            return str.__str__(self)
-        return _aufzaehlen([teil.auf(sprache) if isinstance(teil, T) else teil
+    def _in(self, sprache: str) -> str:
+        return _aufzaehlen([teil.auf(sprache) if isinstance(teil, Satz) else teil
                             for teil in self.teile], self.wort.auf(sprache))
 
 
-class Satzanfang(T):
+class Satzanfang(Satz):
     """Ein Satz mit grossem Anfang (:func:`satzanfang`), in jeder Sprache."""
 
     __slots__ = ("satz",)
 
-    satz: T
+    satz: Satz
 
-    def __new__(cls, satz: T) -> "Satzanfang":
-        neu = str.__new__(cls, _gross(str.__str__(satz)))
+    def __new__(cls, satz: Satz) -> "Satzanfang":
+        neu = super().__new__(cls, _gross(str.__str__(satz)))
         neu.satz = satz
         return neu
 
-    def auf(self, sprache: str) -> str:
-        if sprache == "de":
-            return str.__str__(self)
-        return _gross(self.satz.auf(sprache))
+    def _in(self, sprache: str) -> str:
+        return _gross(self.satz.auf(sprache), sprache)
 
 
 #: Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.
@@ -274,7 +441,7 @@ def _aufzaehlen(teile: Sequence[str], wort: str) -> str:
     return f" {wort} ".join(filter(None, (", ".join(teile[:-1]), teile[-1])))
 
 
-def aufgezaehlt(teile: Sequence[str], wort: str = "und") -> T:
+def aufgezaehlt(teile: Sequence[str], wort: str = "und") -> Satz:
     """
     «A», «A und B», «A, B und C» -- mit ``wort`` «oder»: «A, B oder C». In
     jeder Sprache mit ihrem Wort; ein Teil, der ein Satz ist, übersetzt.
@@ -288,15 +455,24 @@ def satzanfang(text: str) -> str:
     von …». Ein Formelzeichen am Anfang bleibt, wie es ist (:func:`ist_zeichen`):
     aus η_a würde sonst Η_a, aus h ein H -- ein anderes Zeichen. Bis
     2026-12-11 wurde jedes gross, und am Feld stand «Η_a = 0.8 liegt über 0.7».
-    Ein Satz (:class:`T`) bekommt den grossen Anfang in jeder Sprache.
+    Ein Satz (:class:`Satz`) bekommt den grossen Anfang in jeder Sprache.
     """
-    return Satzanfang(text) if isinstance(text, T) else _gross(text)
+    return Satzanfang(text) if isinstance(text, Satz) else _gross(text)
 
 
-def _gross(text: str) -> str:
-    if ist_zeichen(text.split(maxsplit=1)[0].rstrip(",.;:") if text.strip() else ""):
+def _gross(text: str, sprache: str = "de") -> str:
+    wort = text.split(maxsplit=1)[0].rstrip(",.;:") if text.strip() else ""
+    if ist_zeichen(wort) and wort not in _einbuchstabig(sprache):
         return text
     return text[:1].upper() + text[1:]
+
+
+def _einbuchstabig(sprache: str) -> FrozenSet[str]:
+    """
+    Die Wörter aus einem Buchstaben, die keine Formelzeichen sind: «a», «à»,
+    «è» (``EINBUCHSTABIG`` im Modul der Sprache).
+    """
+    return frozenset() if sprache == PRUEFSPRACHE else sprachmodul(sprache).EINBUCHSTABIG
 
 
 def ist_zeichen(wort: str) -> bool:
@@ -308,31 +484,51 @@ def ist_zeichen(wort: str) -> bool:
     return len(wort) == 1 or "_" in wort or any("Ͱ" <= z <= "Ͽ" for z in wort)
 
 
+# ===========================================================================
+# Der Ausgang
+# ===========================================================================
+
+#: Was nie ein Satz ist und keinen enthält: am Ausgang geht es durch, wie es ist.
+_SCHLICHT = frozenset({str, int, float, bool, type(None)})
+
+
 def auf(daten: Any, sprache: str) -> Any:
     """
-    ``daten``, wie sie den Kern verlassen: jeder Satz (:class:`T`) darin als
-    gewöhnlicher Text in ``sprache``. Die Schlüssel eines dict bleiben, wie
-    sie sind -- sie sind Namen, keine Sätze --, Tupel werden Listen, wie in
-    ``json``; ``daten`` selbst ändert sich nicht. Auf Deutsch kommt ``daten``
-    selbst zurück: dort ist jeder Satz schon, was er heisst.
+    ``daten``, wie sie den Kern verlassen: jeder Satz (:class:`Satz`) darin
+    als gewöhnlicher Text in ``sprache``. Die Schlüssel eines dict bleiben,
+    wie sie sind -- sie sind Namen, keine Sätze. Eine Liste, ein Tupel, ein
+    dict mit einem Satz darin kommt neu, von derselben Art (ein Tupel als
+    gewöhnliches Tupel); eines ohne kommt selbst zurück, so auch eine lange
+    Reihe von Zahlen. ``daten`` selbst ändert sich nie. Auf Deutsch kommt
+    ``daten`` selbst zurück: dort ist jeder Satz schon, was er heisst.
     """
     return daten if sprache == "de" else _auf(daten, sprache)
 
 
 def _auf(daten: Any, sprache: str) -> Any:
-    if isinstance(daten, T):
+    if type(daten) in _SCHLICHT:
+        return daten
+    if isinstance(daten, Satz):
         return daten.auf(sprache)
     if isinstance(daten, dict):
-        return {schluessel: _auf(wert, sprache) for schluessel, wert in daten.items()}
+        werte = _neu(daten.values(), sprache)
+        return daten if werte is None else dict(zip(daten, werte))
     if isinstance(daten, (list, tuple)):
-        return [_auf(wert, sprache) for wert in daten]
+        werte = _neu(daten, sprache)
+        return daten if werte is None else (werte if isinstance(daten, list) else tuple(werte))
     return daten
+
+
+def _neu(werte: Any, sprache: str) -> Optional[List[Any]]:
+    """Die Werte, übersetzt -- ``None``, wo keiner sich ändert."""
+    neu = [wert if type(wert) in _SCHLICHT else _auf(wert, sprache) for wert in werte]
+    return None if all(a is b for a, b in zip(neu, werte)) else neu
 
 
 def meldung_von(fehler: BaseException) -> str:
     """
-    Was eine Ausnahme sagt: ihr Satz, wo er ein :class:`T` ist und ihr Text
-    ganz -- so kommt er am Ausgang übersetzt an --, sonst ihr Text.
+    Was eine Ausnahme sagt: ihr Satz, wo er ein :class:`Satz` ist und ihr
+    Text ganz -- so kommt er am Ausgang übersetzt an --, sonst ihr Text.
     """
     satz = fehler.args[0] if len(fehler.args) == 1 else None
-    return satz if isinstance(satz, T) and satz == str(fehler) else str(fehler)
+    return satz if isinstance(satz, Satz) and satz == str(fehler) else str(fehler)

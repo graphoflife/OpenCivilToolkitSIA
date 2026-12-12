@@ -1,5 +1,5 @@
 ---
-erzeugt: 269d96348ff2
+erzeugt: 11bc674c5571
 art: modul
 tags: [modul]
 ---
@@ -23,6 +23,7 @@ Bis 2026-12-12 trug jede Materialart ihr Geschlecht selbst
 ## Konstanten
 
 - `EINZAHL = 'eins'` – Einzahl nur bei 1 ([[opencivil.core.sprache.text#Konstanten|opencivil.core.sprache.text.EINZAHL]]).
+- `EINBUCHSTABIG = frozenset()` – Kein deutsches Wort hat nur einen Buchstaben: einer allein ist ein Formelzeichen ([[opencivil.core.sprache.text#satzanfang|opencivil.core.sprache.text.satzanfang]]).
 - `WOERTER = {'Beton': Wort('Beton', 'Betone', 'm'), 'Betonstahl': Wort('Betonstah…` – Die Begriffe des Lexikons; ein Begriff heisst nach seiner Einzahl hier.
 
 ## Braucht

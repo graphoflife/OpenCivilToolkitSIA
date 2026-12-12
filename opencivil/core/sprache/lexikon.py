@@ -40,7 +40,8 @@ from typing import Dict, Optional, Sequence, Tuple
 
 from opencivil.core.sprache.formen import (
     FORMEN, GETEILTER_ARTIKEL, NEUTRALE_FORMEN, Wort, vokalisch, zerlegt)
-from opencivil.core.sprache.text import PRUEFSPRACHE, T, aufgezaehlt, sprachmodul
+from opencivil.core.sprache.text import (
+    PRUEFSPRACHE, Satz, aufgezaehlt, ist_formatangabe, sprachmodul)
 
 
 def woerter(sprache: str) -> Dict[str, Wort]:
@@ -52,7 +53,7 @@ def _wort(schluessel: str, sprache: str) -> Optional[Wort]:
     return woerter(sprache).get(schluessel)
 
 
-class _Geformt(T):
+class _Geformt(Satz):
     """
     Was eine Vorlage in eine Form setzt: ein Begriff oder mehrere. Als
     ``str`` deutsch, ohne Artikel.
@@ -60,7 +61,7 @@ class _Geformt(T):
 
     __slots__ = ()
 
-    def auf(self, sprache: str) -> str:
+    def _in(self, sprache: str) -> str:
         return self.form("", sprache)
 
     def form(self, form: str, sprache: str) -> str:
@@ -78,15 +79,21 @@ class _Geformt(T):
 
     def gesetzt(self, umwandlung: Optional[str], angabe: str, sprache: str,
                 grammatik: str) -> str:
-        if umwandlung:
-            # Wie bei str.format: umgewandelt ist es Text, die Angabe gilt dem Text.
+        if umwandlung or ist_formatangabe(angabe):
+            # Wie bei str.format: das Wort allein, umgewandelt oder eingepasst (``{art:<12}``).
             return super().gesetzt(umwandlung, angabe, sprache, grammatik)
         if grammatik != sprache and angabe.lower() not in NEUTRALE_FORMEN:
             sprache = grammatik
         return self.form(angabe, sprache)
 
     def __format__(self, angabe: str) -> str:
-        """Im deutschen Satz, wie ``str.format`` ihn setzt: ``{art:einen}`` -- «einen Beton»."""
+        """
+        Im deutschen Satz, wie ``str.format`` ihn setzt: ``{art:einen}`` --
+        «einen Beton»; eine Angabe, wie ``format`` sie kennt, gilt dem Wort
+        allein (``{art:<12}``).
+        """
+        if ist_formatangabe(angabe):
+            return format(str.__str__(self), angabe)
         return self.form(angabe, "de")
 
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5a39f1b23424
+erzeugt: 8b9802b506df
 art: modul
 tags: [modul]
 ---
@@ -56,17 +56,11 @@ Die Wörter einer Sprache, je Begriff.
 ### _Geformt
 
 ```python
-class _Geformt(T)
+class _Geformt(Satz)
 ```
 
 Was eine Vorlage in eine Form setzt: ein Begriff oder mehrere. Als
 `str` deutsch, ohne Artikel.
-
-#### _Geformt.auf
-
-```python
-def auf(self, sprache: str) -> str
-```
 
 #### _Geformt.form
 

@@ -84,8 +84,9 @@ def _gleichung_dict(block: GleichungBlock) -> dict:
         "gruppe": block.gruppe,
     }
     # Die Seite der Formel im Notizbuch -- der Link «Formel» an der Gleichung.
-    if in_sammlung(block):
-        eintrag["formelseite"] = formelname(block)
+    # Ihr Name kommt aus dem deutschen Block: das Notizbuch ist deutsch.
+    if in_sammlung(block.deutsch):
+        eintrag["formelseite"] = formelname(block.deutsch)
     return eintrag
 
 

@@ -16,20 +16,26 @@ import unittest
 from typing import Dict
 from unittest import mock
 
-from opencivil.core.sprache import SPRACHEN, Begriff, Begriffe, T, en, fr, it
+from opencivil.core.sprache import SPRACHEN, Begriff, Begriffe, T, en, fr, it, maengel
 from opencivil.core.sprache.formen import FORMEN, GESCHLECHTER, Wort, zerlegt
 from opencivil.core.sprache.lexikon import aufgeloest, woerter
-from opencivil.core.sprache.text import _saetze, sprachmodul
+from opencivil.core.sprache.text import _saetze, ist_formatangabe, sprachmodul
 from opencivil.material.arten import MATERIALARTEN, keines
 from tests.test_sprache import uebersetzt
 
 
 @contextlib.contextmanager
 def erfunden(**je_sprache: Dict[str, Wort]):
-    """Für einen Test: Wörter dazu im Lexikon, je Sprache."""
+    """
+    Für einen Test: Wörter dazu im Lexikon, je Sprache. Die geladenen
+    Übersetzungen gelten nur mit den Wörtern, mit denen sie luden: sie laden
+    davor und danach neu.
+    """
     with contextlib.ExitStack() as stapel:
+        stapel.callback(_saetze.cache_clear)
         for sprache, dazu in je_sprache.items():
             stapel.enter_context(mock.patch.dict(sprachmodul(sprache).WOERTER, dazu))
+        _saetze.cache_clear()
         yield
 
 
@@ -267,6 +273,12 @@ class TestBegriff(unittest.TestCase):
         satz = T("{art!r}", art=Begriff("Holz"))
         self.assertEqual((satz, satz.auf("fr")), ("'Holz'", "'bois'"))
 
+    def test_eingepasst_ist_er_text(self):
+        """Eine Angabe, wie ``format`` sie kennt, gilt dem Wort allein."""
+        satz = T("{art:<8}|{art:|>7}", art=Begriff("Beton"))
+        self.assertEqual((satz, f"{Begriff('Beton'):<8}"), ("Beton   |||Beton", "Beton   "))
+        self.assertEqual(satz.auf("fr"), "béton   |||béton")
+
     def test_pruefsprache(self):
         self.assertEqual(T("Wähle {art:einen}.", art=Begriff("Beton")).auf("xx"),
                          "‹Wähle ›‹einen Beton›‹.›")
@@ -330,6 +342,14 @@ class TestTafeln(unittest.TestCase):
         self.assertEqual(set(GESCHLECHTER), set(SPRACHEN))
         self.assertEqual(set(FORMEN), set(SPRACHEN))
 
+    def test_keine_form_sieht_aus_wie_eine_angabe(self):
+        """Sonst setzte ``{art:d}`` das Wort allein, wie ``format`` es täte."""
+        for sprache, formen_ in FORMEN.items():
+            for form in formen_ - {""}:
+                for geschrieben in (form, form[:1].upper() + form[1:]):
+                    with self.subTest(sprache=sprache, form=geschrieben):
+                        self.assertFalse(ist_formatangabe(geschrieben))
+
     def test_jedes_wort_hat_seinen_begriff(self):
         deutsch = woerter("de")
         for schluessel, wort in deutsch.items():
@@ -343,7 +363,9 @@ class TestTafeln(unittest.TestCase):
     def test_jede_uebersetzung_geht_auf(self):
         for modul in (en, fr, it):
             sprache = modul.__name__.rsplit(".", 1)[1]
-            self.assertEqual(set(_saetze(sprache)), set(modul.SAETZE))
+            with self.subTest(sprache):
+                self.assertEqual(maengel(sprache), [])
+                self.assertEqual(set(_saetze(sprache)), set(modul.SAETZE))
 
 
 if __name__ == "__main__":

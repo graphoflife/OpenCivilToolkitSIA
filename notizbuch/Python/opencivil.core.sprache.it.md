@@ -1,5 +1,5 @@
 ---
-erzeugt: 1ba8c93575b4
+erzeugt: 824c7c5e2a09
 art: modul
 tags: [modul]
 ---
@@ -17,6 +17,7 @@ deutsch an. Ein Wort ohne Quelle ist noch nicht nachgeschlagen.
 ## Konstanten
 
 - `EINZAHL = 'eins'` – Einzahl nur bei 1 ([[opencivil.core.sprache.text#Konstanten|opencivil.core.sprache.text.EINZAHL]]).
+- `EINBUCHSTABIG = frozenset({'a', 'e', 'è', 'i', 'o'})` – Die Wörter aus einem Buchstaben: am Satzanfang gross, kein Formelzeichen ([[opencivil.core.sprache.text#satzanfang|opencivil.core.sprache.text.satzanfang]]).
 - `WOERTER = {'Beton': Wort('calcestruzzo', 'calcestruzzi', 'm'), 'Betonstahl': Wo…` – Die Begriffe des Lexikons, je nach ihrer deutschen Einzahl.
 - `SAETZE = {'und': 'e', 'oder': 'o', '{art:m=Neuer|f=Neue|n=Neues} {art}': '{art…`
 

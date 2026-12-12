@@ -7,7 +7,8 @@ Das Werkzeug spricht Deutsch, Englisch, Französisch und Italienisch
 (:data:`SPRACHEN`); massgebend ist die deutsche Fassung. Im Kern ist jeder
 Satz deutsch. Was übersetzt werden soll, ist ein
 :class:`~opencivil.core.sprache.text.T`: ein deutscher Satz, der seine
-Vorlage und seine Werte kennt. Übersetzt wird erst am Ausgang, mit
+Vorlage und seine Werte kennt -- oder ein anderer
+:class:`~opencivil.core.sprache.text.Satz`. Übersetzt wird erst am Ausgang, mit
 :func:`~opencivil.core.sprache.text.auf` -- an die Seite, in den Bericht,
 an Claude (Benutzer, 2026-12-04).
 
@@ -19,8 +20,9 @@ Lexikons mit ihrem Artikel, «einen Beton», «de l’armature»
 (:class:`~opencivil.core.sprache.lexikon.Begriff`).
 
 Je Sprache ein Modul (``de.py``, ``en.py``, ``fr.py``, ``it.py``): die Regel
-der Einzahl, die Wörter des Lexikons und die übersetzten Sätze. Geladen wird
-es erst, wenn ein Satz in diese Sprache soll.
+der Einzahl, ihre Wörter aus einem Buchstaben, die Wörter des Lexikons und
+die übersetzten Sätze. Geladen wird es erst, wenn ein Satz in diese Sprache
+soll.
 
 FERTIG:
 Die Seite bietet eine Sprache erst an, wenn sie fertig ist (:data:`FERTIG`):
@@ -33,7 +35,8 @@ from __future__ import annotations
 
 from opencivil.core.sprache.lexikon import Begriff, Begriffe
 from opencivil.core.sprache.text import (
-    PRUEFSPRACHE, SPRACHEN, T, auf, aufgezaehlt, gueltig, ist_zeichen, meldung_von, satzanfang)
+    PRUEFSPRACHE, SPRACHEN, Satz, T, auf, aufgezaehlt, gueltig, ist_zeichen, maengel,
+    meldung_von, satzanfang)
 
 #: Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
 FERTIG = ("de",)
@@ -56,6 +59,6 @@ def vorgabe_setzen(sprache: str) -> None:
     _vorgabe = gueltig(sprache)
 
 
-__all__ = ["Begriff", "Begriffe", "FERTIG", "PRUEFSPRACHE", "SPRACHEN", "T", "auf",
-           "aufgezaehlt", "gueltig", "ist_zeichen", "meldung_von", "satzanfang", "vorgabe",
-           "vorgabe_setzen"]
+__all__ = ["Begriff", "Begriffe", "FERTIG", "PRUEFSPRACHE", "SPRACHEN", "Satz", "T", "auf",
+           "aufgezaehlt", "gueltig", "ist_zeichen", "maengel", "meldung_von", "satzanfang",
+           "vorgabe", "vorgabe_setzen"]

@@ -10,12 +10,16 @@ deutsch an. Ein Wort ohne Quelle ist noch nicht nachgeschlagen.
 
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, FrozenSet
 
 from opencivil.core.sprache.formen import Wort
 
 #: Einzahl nur bei 1 (:data:`opencivil.core.sprache.text.EINZAHL`).
 EINZAHL = "eins"
+
+#: Die Wörter aus einem Buchstaben: am Satzanfang gross, kein Formelzeichen
+#: (:func:`opencivil.core.sprache.text.satzanfang`).
+EINBUCHSTABIG: FrozenSet[str] = frozenset({"a", "I"})
 
 #: Die Begriffe des Lexikons, je nach ihrer deutschen Einzahl.
 WOERTER: Dict[str, Wort] = {

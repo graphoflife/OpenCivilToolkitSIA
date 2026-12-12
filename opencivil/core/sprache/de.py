@@ -14,12 +14,16 @@ Bis 2026-12-12 trug jede Materialart ihr Geschlecht selbst
 
 from __future__ import annotations
 
-from typing import Dict
+from typing import Dict, FrozenSet
 
 from opencivil.core.sprache.formen import Wort
 
 #: Einzahl nur bei 1 (:data:`opencivil.core.sprache.text.EINZAHL`).
 EINZAHL = "eins"
+
+#: Kein deutsches Wort hat nur einen Buchstaben: einer allein ist ein
+#: Formelzeichen (:func:`opencivil.core.sprache.text.satzanfang`).
+EINBUCHSTABIG: FrozenSet[str] = frozenset()
 
 #: Die Begriffe des Lexikons; ein Begriff heisst nach seiner Einzahl hier.
 WOERTER: Dict[str, Wort] = {

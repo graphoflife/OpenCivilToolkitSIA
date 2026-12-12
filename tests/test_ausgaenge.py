@@ -7,6 +7,7 @@ ankommt. Das Deutsche ändert sich dabei um kein Byte.
 """
 
 import asyncio
+import dataclasses
 import json
 import tempfile
 import unittest
@@ -14,16 +15,18 @@ from pathlib import Path
 from unittest import mock
 
 from opencivil.bericht import konsole
+from opencivil.bericht.formelsammlung import formelname, in_sammlung
 from opencivil.bericht.latex_dokument import BABEL, als_tex
 from opencivil.bericht.markdown import als_markdown
 from opencivil.core import sprache
 from opencivil.core.protokoll import HinweisArt, HinweisBlock, TabellenBlock, uebersetzt
-from opencivil.core.sprache import T, vorgabe, vorgabe_setzen
+from opencivil.core.sprache import SPRACHEN, T, vorgabe, vorgabe_setzen
 from opencivil.konsole import dienst as konsolendienst
 from opencivil.mcp import server as mcp_server
 from opencivil.programm import pfade
 from opencivil.projekt import Projekt
 from opencivil.web import dienst
+from opencivil.web.loesungsdaten import TAFEL
 from opencivil.web.anfrage import Anfrage, DienstFehler, Sprache
 
 
@@ -118,9 +121,22 @@ class TestBerichte(unittest.TestCase):
             with self.subTest(bericht=bericht[:30]):
                 self.assertIn("‹Hinweis›", bericht)
 
+    def test_die_formelseite_bleibt_deutsch(self):
+        """Ihr Name kommt aus dem deutschen Titel, in jeder Sprache: das Notizbuch ist deutsch."""
+        block = next(b for b in self.ergebnis.loesung.protokoll.nach_abschnitten()
+                     if in_sammlung(b) and not b.name and "{" not in b.titel)
+        block = dataclasses.replace(block, titel=T(block.titel))
+        uebersetzt_ = uebersetzt(block, "xx")
+        self.assertIs(uebersetzt_.deutsch, block)
+        self.assertIs(block.deutsch, block)
+        seite = TAFEL[type(block)](uebersetzt_)
+        self.assertEqual(seite["titel"], f"‹{block.titel}›")
+        self.assertEqual(seite["formelseite"], formelname(block))
+
     def test_babel_je_sprache(self):
         e = self.ergebnis
-        for kuerzel in ("de", "en", "fr", "it", "xx"):
+        self.assertEqual(set(BABEL), set(SPRACHEN))
+        for kuerzel in (*SPRACHEN, "xx"):
             with self.subTest(sprache=kuerzel):
                 tex = als_tex(e.loesung, aufbau=e.aufbau, sprache=kuerzel)
                 zeile = BABEL.get(kuerzel, BABEL["de"])

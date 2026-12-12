@@ -1,5 +1,5 @@
 ---
-erzeugt: 024d2428eab0
+erzeugt: 4f3ff43ed13d
 art: modul
 tags: [modul]
 ---
@@ -16,7 +16,8 @@ Das Werkzeug spricht Deutsch, Englisch, Französisch und Italienisch
 ([[opencivil.core.sprache.text#Konstanten|SPRACHEN]]); massgebend ist die deutsche Fassung. Im Kern ist jeder
 Satz deutsch. Was übersetzt werden soll, ist ein
 [[opencivil.core.sprache.text#T|T]]: ein deutscher Satz, der seine
-Vorlage und seine Werte kennt. Übersetzt wird erst am Ausgang, mit
+Vorlage und seine Werte kennt – oder ein anderer
+[[opencivil.core.sprache.text#Satz|Satz]]. Übersetzt wird erst am Ausgang, mit
 [[opencivil.core.sprache.text#auf|auf]] – an die Seite, in den Bericht,
 an Claude (Benutzer, 2026-12-04).
 
@@ -28,8 +29,9 @@ Lexikons mit ihrem Artikel, «einen Beton», «de l’armature»
 ([[opencivil.core.sprache.lexikon#Begriff|Begriff]]).
 
 Je Sprache ein Modul (`de.py`, `en.py`, `fr.py`, `it.py`): die Regel
-der Einzahl, die Wörter des Lexikons und die übersetzten Sätze. Geladen wird
-es erst, wenn ein Satz in diese Sprache soll.
+der Einzahl, ihre Wörter aus einem Buchstaben, die Wörter des Lexikons und
+die übersetzten Sätze. Geladen wird es erst, wenn ein Satz in diese Sprache
+soll.
 
 
 ## FERTIG
