@@ -102,24 +102,24 @@ def anfrage(funktion) -> Anfrage:
 
 
 @anfrage
-def katalog() -> Dict[str, Any]:
+def katalog(sprache: Sprache = "de") -> Dict[str, Any]:
     """Normsorten, Kennwertvorlagen und Einheiten -- alles, was fest steht."""
-    return katalogdaten.katalog()
+    return katalogdaten.katalog(sprache)
 
 
 @anfrage
-def beispiel() -> Dict[str, Any]:
+def beispiel(sprache: Sprache = "de") -> Dict[str, Any]:
     """
     Die Mappe, mit der eine leere Oberflaeche startet: das Beispielprojekt
     mit den Sandboxen, mit der Datenfassung von heute.
     """
     projekt = Projekt.beispiel()
-    projekt.sandboxen_anlegen()
+    projekt.sandboxen_anlegen(sprache=sprache)
     return {"mappe": Mappe([projekt]).als_dict()}
 
 
 @anfrage
-def mappe_oeffnen(mappe: Any, frisch: bool = False) -> Dict[str, Any]:
+def mappe_oeffnen(mappe: Any, frisch: bool = False, sprache: Sprache = "de") -> Dict[str, Any]:
     """
     Eine Mappe, wie die Oberflaeche sie zeigt -- die Projekte, die sie im
     Browser ablegt, speichert und oeffnet: geprueft, aufgeraeumt und in jedem
@@ -131,7 +131,7 @@ def mappe_oeffnen(mappe: Any, frisch: bool = False) -> Dict[str, Any]:
     """
     geoeffnet, angepasst = Mappe.oeffnen(mappe)
     for projekt in geoeffnet.projekte:
-        projekt.sandboxen_anlegen(frisch=frisch)
+        projekt.sandboxen_anlegen(frisch=frisch, sprache=sprache)
     return {"mappe": geoeffnet.als_dict(), "angepasst": angepasst}
 
 
@@ -146,9 +146,9 @@ def mappe_oeffnen(mappe: Any, frisch: bool = False) -> Dict[str, Any]:
 
 
 @anfrage
-def eintrag_anlegen(projekt: Projekt, liste: str) -> Dict[str, Any]:
+def eintrag_anlegen(projekt: Projekt, liste: str, sprache: Sprache = "de") -> Dict[str, Any]:
     """«+» einer App (:meth:`~opencivil.projekt.projekt.Projekt.eintrag_anlegen`)."""
-    return _danach(projekt, projekt.eintrag_anlegen(liste).kennung)
+    return _danach(projekt, projekt.eintrag_anlegen(liste, sprache).kennung)
 
 
 @anfrage
@@ -159,12 +159,12 @@ def material_anlegen(projekt: Projekt, art: str, sorte: str,
 
 
 @anfrage
-def eintrag_kopieren(projekt: Projekt, kennung: str) -> Dict[str, Any]:
+def eintrag_kopieren(projekt: Projekt, kennung: str, sprache: Sprache = "de") -> Dict[str, Any]:
     """
     ⧉ an einem Eintrag oder Material
     (:meth:`~opencivil.projekt.projekt.Projekt.eintrag_kopieren`).
     """
-    return _danach(projekt, projekt.eintrag_kopieren(kennung).kennung)
+    return _danach(projekt, projekt.eintrag_kopieren(kennung, sprache).kennung)
 
 
 @anfrage
@@ -179,31 +179,33 @@ def eintrag_loeschen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
 
 
 @anfrage
-def sandbox_zuruecksetzen(projekt: Projekt, liste: str) -> Dict[str, Any]:
+def sandbox_zuruecksetzen(projekt: Projekt, liste: str, sprache: Sprache = "de"
+                          ) -> Dict[str, Any]:
     """
     ↺ an der Sandbox einer App: frisch, mit ihrer Kennung, an ihrem Platz
     (:meth:`~opencivil.projekt.projekt.Projekt.sandbox_zuruecksetzen`).
     """
-    return _danach(projekt, projekt.sandbox_zuruecksetzen(liste).kennung)
+    return _danach(projekt, projekt.sandbox_zuruecksetzen(liste, sprache).kennung)
 
 
 @anfrage
-def lastfall_anlegen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
+def lastfall_anlegen(projekt: Projekt, kennung: str, sprache: Sprache = "de") -> Dict[str, Any]:
     """
     «+ Lastfall» am Bauteil ``kennung``, der Balken, Decke oder Wand
     (:meth:`~opencivil.projekt.faelle.MitFaellen.lastfall_anlegen`).
     """
-    _mit_faellen(projekt, kennung).lastfall_anlegen()
+    _mit_faellen(projekt, kennung).lastfall_anlegen(sprache)
     return _danach(projekt, kennung)
 
 
 @anfrage
-def kombination_anlegen(projekt: Projekt, kennung: str) -> Dict[str, Any]:
+def kombination_anlegen(projekt: Projekt, kennung: str, sprache: Sprache = "de"
+                        ) -> Dict[str, Any]:
     """
     «+ Kombination» am Bauteil ``kennung``
     (:meth:`~opencivil.projekt.faelle.MitFaellen.kombination_anlegen`).
     """
-    _mit_faellen(projekt, kennung).kombination_anlegen()
+    _mit_faellen(projekt, kennung).kombination_anlegen(sprache)
     return _danach(projekt, kennung)
 
 
@@ -245,7 +247,8 @@ def sandboxbeispiele(liste: str) -> Dict[str, Any]:
 
 
 @anfrage
-def sandboxbeispiel_laden(projekt: Projekt, liste: str, beispiel: str) -> Dict[str, Any]:
+def sandboxbeispiel_laden(projekt: Projekt, liste: str, beispiel: str,
+                          sprache: Sprache = "de") -> Dict[str, Any]:
     """
     Das Beispiel mit dem Schluessel ``beispiel`` in die Sandbox
     (:func:`~opencivil.projekt.beispielsammlung.laden`): das Projekt danach
@@ -254,7 +257,7 @@ def sandboxbeispiel_laden(projekt: Projekt, liste: str, beispiel: str) -> Dict[s
     bekam. Bis 2026-12-11 kamen Sandboxen, Materialien und Zaehler einzeln,
     und die Seite setzte sie ein.
     """
-    geladen = beispielsammlung.laden(projekt, liste, beispiel)
+    geladen = beispielsammlung.laden(projekt, liste, beispiel, sprache)
     return {**_danach(projekt, geladen.sandboxen[liste].kennung),
             "sandboxen": list(geladen.sandboxen),
             "materialien": [m.anzeigename for m in geladen.materialien]}

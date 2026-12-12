@@ -1,5 +1,5 @@
 ---
-erzeugt: f5e556fe56fd
+erzeugt: b230a4db8abe
 art: modul
 tags: [modul]
 ---
@@ -32,7 +32,7 @@ class Projekt(Baukasten, Beschreibung)
 
 Die vollstaendige, speicherbare Beschreibung eines Projekts.
 
-- `STAMM = 'Projekt'`
+- `STAMM = T('Projekt')`
 - `name: str = 'Neues Projekt'`
 - `materialien: List[MaterialEintrag] = field(default_factory=list)`
 - `querschnitte: List[QuerschnittEintrag] = field(default_factory=list)`
@@ -164,7 +164,7 @@ wenn man dieselbe Platte hundertmal rechnet.
 #### Projekt.eintrag_anlegen
 
 ```python
-def eintrag_anlegen(self, liste: str) -> Any
+def eintrag_anlegen(self, liste: str, sprache: str='de') -> Any
 ```
 
 «+» einer App: ein frischer Eintrag nach der Vorlage seiner Klasse und
@@ -173,18 +173,18 @@ mit dem ersten Material jeder Art, die er nimmt
 Kennung, die es im Projekt nie gab, am Ende der Liste – und mit dem
 Namen, den «+» gibt: «Platte 1» ([[opencivil.projekt.namen#naechster_name|naechster_name]]). Fehlt ein
 Material, das er nimmt, rechnet er erst, wenn eines da ist, wie die
-Sandbox.
+Sandbox. Was das Werkzeug an ihm benennt, heisst in `sprache`.
 
 #### Projekt.eintrag_kopieren
 
 ```python
-def eintrag_kopieren(self, kennung: str) -> Any
+def eintrag_kopieren(self, kennung: str, sprache: str='de') -> Any
 ```
 
 ⧉: eine Kopie gleich hinter dem Original, alles wie dort, nur Kennung
-und Name neu – «Decke über EG (Kopie)» ([[opencivil.projekt.namen#kopie_name|kopie_name]]). Die
-Kopie der Sandbox ist ein gewoehnlicher Eintrag und heisst wie ein
-neuer, «Platte 1».
+und Name neu – «Decke über EG (Kopie)» ([[opencivil.projekt.namen#kopie_name|kopie_name]]), in
+`sprache`. Die Kopie der Sandbox ist ein gewoehnlicher Eintrag und
+heisst wie ein neuer, «Platte 1».
 
 Die Kopie eines Materials ist immer ein eigenes (Benutzer,
 2026-10-19): eine Normsorte gibt es im Projekt nur einmal. Sie heisst
@@ -229,12 +229,13 @@ Ob dieser Eintrag die Sandbox seiner App ist.
 #### Projekt.sandbox_zuruecksetzen
 
 ```python
-def sandbox_zuruecksetzen(self, liste: str) -> Any
+def sandbox_zuruecksetzen(self, liste: str, sprache: str='de') -> Any
 ```
 
 Die Sandbox einer App, frisch: nach der Vorlage ihrer Klasse und mit
 dem ersten Material jeder Art, das sie nimmt, wie ein neuer Eintrag
-der Oberflaeche ([[opencivil.projekt.eintraege#Beschreibung.frisch|frisch]]).
+der Oberflaeche ([[opencivil.projekt.eintraege#Beschreibung.frisch|frisch]]),
+in `sprache`. Sie selbst heisst in jeder «Sandbox» ([[opencivil.projekt.projekt#Konstanten|SANDBOX]]).
 Eine vorhandene wird an ihrem Platz ersetzt und behaelt ihre Kennung
 – wer auf sie zeigt, zeigt weiter auf sie. Eine fehlende kommt
 zuoberst in die Liste.
@@ -242,7 +243,7 @@ zuoberst in die Liste.
 #### Projekt.sandboxen_anlegen
 
 ```python
-def sandboxen_anlegen(self, *, frisch: bool=False) -> None
+def sandboxen_anlegen(self, *, frisch: bool=False, sprache: str='de') -> None
 ```
 
 Jede Sandbox, die fehlt – in einem neuen Projekt, in einer Datei, die
@@ -336,14 +337,15 @@ selbst bleibt, wie sie ist.
 
 ```python
 @classmethod
-def neu(cls, name: str='Neues Projekt') -> 'Projekt'
+def neu(cls, name: str='', *, sprache: str='de') -> 'Projekt'
 ```
 
 Ein neues Projekt, wie es «+» in der Oberflaeche anlegt: je
 Materialart eine Sorte ([[opencivil.projekt.projekt#Konstanten|NEUES_PROJEKT]]) und ohne Bauteile. So
 rechnet das erste Bauteil jeder App gleich. Die Sandboxen legt die
 Oberflaeche dazu an ([[opencivil.projekt.projekt#Projekt.sandboxen_anlegen|sandboxen_anlegen]]); wer in Python
-rechnet, braucht sie nicht.
+rechnet, braucht sie nicht. Ohne `name` heisst es «Neues Projekt»,
+in `sprache`.
 
 #### Projekt.beispiel
 
@@ -372,6 +374,7 @@ Jeder Nachweis einmal laut – gebaut in [[opencivil.projekt.beispiele|.beispiel
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.ergebnis]]
 - [[opencivil.material.arten]]
 - [[opencivil.projekt.aufbau]]

@@ -198,7 +198,8 @@ def felder(sitzung: Sitzung, art: str) -> str:
     angaben = feldangaben(klasse)
     beschrieben = {name: {**typ, **angaben.get(name, {})} for name, typ in feldtypen(klasse).items()}
     return json.dumps({"klasse": katalogname(klasse), "felder": beschrieben,
-                       "neu": datei_form(klasse.frisch())}, ensure_ascii=False, indent=1)
+                       "neu": datei_form(klasse.frisch((), sitzung.sprache))},
+                      ensure_ascii=False, indent=1)
 
 
 def _klasse(art: str) -> type:
@@ -283,7 +284,7 @@ def eintrag_anlegen(sitzung: Sitzung, app: str, name: str = "") -> str:
         raise Werkzeugfehler("Ein Material legt material_anlegen an – mit Art und Sorte.")
 
     def tun(projekt: Any) -> Any:
-        neu = projekt.eintrag_anlegen(liste)
+        neu = projekt.eintrag_anlegen(liste, sitzung.sprache)
         if name:
             neu.name = name
         return neu
@@ -309,7 +310,8 @@ def material_anlegen(sitzung: Sitzung, art: str, sorte: str, eigen: bool = False
           eintrag=EINTRAG, app=APP)
 def eintrag_kopieren(sitzung: Sitzung, eintrag: str, app: str = "") -> str:
     kennung = sitzung.finden(eintrag, app).eintrag.kennung
-    return _gemeldet("Kopiert", sitzung.aendern(lambda projekt: projekt.eintrag_kopieren(kennung)))
+    return _gemeldet("Kopiert", sitzung.aendern(
+        lambda projekt: projekt.eintrag_kopieren(kennung, sitzung.sprache)))
 
 
 @werkzeug("Eintrag löschen",
@@ -330,7 +332,7 @@ def eintrag_loeschen(sitzung: Sitzung, eintrag: str, app: str = "") -> str:
 def sandbox_zuruecksetzen(sitzung: Sitzung, app: str) -> str:
     liste = liste_von(app)
     return _gemeldet("Zurückgesetzt", sitzung.aendern(
-        lambda projekt: projekt.sandbox_zuruecksetzen(liste)))
+        lambda projekt: projekt.sandbox_zuruecksetzen(liste, sitzung.sprache)))
 
 
 def _gemeldet(was: str, geaendert: Geaendert) -> str:

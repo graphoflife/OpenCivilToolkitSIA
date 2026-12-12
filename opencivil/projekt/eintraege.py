@@ -159,18 +159,20 @@ class Beschreibung:
         return asdict(self)
 
     @classmethod
-    def frisch(cls, materialien: Iterable[Any] = ()) -> Any:
+    def frisch(cls, materialien: Iterable[Any] = (), sprache: str = "de") -> Any:
         """
         Ein frischer Eintrag dieser Klasse, wie die Oberflaeche ihn anlegt:
         ueber ``neu``, wo die Klasse eines hat -- eine Platte mit ihren
         Lagen, ein Grundbruch mit einer Kombination --, sonst mit ihren
-        Vorgaben. Aus ``materialien`` bekommt jedes Materialfeld das erste
-        seiner Art (:func:`~opencivil.projekt.materialfelder.ersten_setzen`).
-        Kennung und Name bleiben leer: sie setzt, wer anlegt.
+        Vorgaben. Was ``neu`` darin benennt -- «Schicht 1», «Eigengewicht»
+        --, heisst in ``sprache``; darum nimmt jedes ``neu`` sie. Aus
+        ``materialien`` bekommt jedes Materialfeld das erste seiner Art
+        (:func:`~opencivil.projekt.materialfelder.ersten_setzen`). Kennung und
+        Name bleiben leer: sie setzt, wer anlegt.
         """
         neu = getattr(cls, "neu", None)
         if neu is not None:
-            eintrag = neu()
+            eintrag = neu(sprache=sprache)
         else:
             eintrag = cls(**{f.name: "" for f in fields(cls)
                              if f.init and f.default is MISSING and f.default_factory is MISSING})

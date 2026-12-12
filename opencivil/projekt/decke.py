@@ -47,6 +47,7 @@ from dataclasses import dataclass, field
 from typing import Any, List, Sequence, Tuple
 
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M2, M, MM, PROZENT
+from opencivil.core.sprache import T
 from opencivil.decke.fem.rechnung import BILDGROESSEN
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.schnitt import BALKENGROESSEN
@@ -289,7 +290,7 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     """
 
     BEZEICHNUNG = "Decke"
-    STAMM = "Decke"
+    STAMM = T("Decke")
     KNOTEN = DeckenknotenEintrag
     TEILE = TEILE
     LASTEN = ("platten.lasten", "flaechenlasten", "linienlasten", "punktlasten")
@@ -403,7 +404,7 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     # -- Die frische Anlage -------------------------------------------------------
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> "DeckeEintrag":
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "DeckeEintrag":
         """
         Eine frische Decke, wie der Benutzer sie angelegt bekommt: ohne
         Platte, aber mit den Lastfällen eines frischen Balkensystems -- das
@@ -413,7 +414,7 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         m_x, m_y, v_0 und die Lagerkräfte der GZT.
         """
         d = cls(kennung=kennung, name=name)
-        gzt = d.standardfaelle()
+        gzt = d.standardfaelle(sprache)
         for groesse in ("m_x", "m_y", "v_0", "lager"):
             d.diagramm(gzt, groesse)
         return d

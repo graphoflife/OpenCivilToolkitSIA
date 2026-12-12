@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import Any, Callable, Dict, Iterable, Iterator, List, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.projekt import beispiele
 from opencivil.projekt.beispiele_einfach import einfache
@@ -448,7 +449,7 @@ class Geladen:
     """Was das Projekt dafür an Materialien neu bekam."""
 
 
-def laden(projekt: Projekt, liste: str, schluessel: str) -> Geladen:
+def laden(projekt: Projekt, liste: str, schluessel: str, sprache: str = "de") -> Geladen:
     """
     Legt das Beispiel ``schluessel`` (:attr:`Beispiel.schluessel`) der App
     ``liste`` in ihre Sandbox: an deren Platz und mit deren Kennung, wie
@@ -463,6 +464,10 @@ def laden(projekt: Projekt, liste: str, schluessel: str) -> Geladen:
     solche Schlüssel -- der Wertesatz je Material etwa. Das geht, weil eine
     Kennung im Projekt nur einmal vorkommt und die Kennungen in einem
     Eintrag gross geschrieben sind (``L1``, ``P2``).
+
+    Eine Sandbox, die es noch nicht gab, und der Satz, mit welchem Beispiel
+    eine kam, stehen in ``sprache``. Das Beispiel selbst kommt, wie es
+    gebaut ist.
     """
     beispiel = next((b for b in _beispiele(liste) if b.schluessel == schluessel), None)
     if beispiel is None:
@@ -473,16 +478,16 @@ def laden(projekt: Projekt, liste: str, schluessel: str) -> Geladen:
     karte, neu = _materialien(projekt, quelle, roh.values())
     for app, eintrag in teile.items():
         if app not in projekt.sandboxen:
-            projekt.sandbox_zuruecksetzen(app)
+            projekt.sandbox_zuruecksetzen(app, sprache)
         karte[eintrag.kennung] = projekt.sandboxen[app]
     sandboxen = {}
     for app, d in roh.items():
         klasse = APPLISTEN[app][0]
         d = {**_umschreiben(d, karte), "name": SANDBOX}
         if "beschreibung" in {f.name for f in dataclasses.fields(klasse)}:
-            d["beschreibung"] = (beispiel.beschreibung if app == liste else
-                                 f"Kam mit dem Beispiel «{beispiel.titel}» "
-                                 f"({APPLISTEN[liste][0].BEZEICHNUNG}).")
+            d["beschreibung"] = (beispiel.beschreibung if app == liste else T(
+                "Kam mit dem Beispiel «{titel}» ({app}).", titel=beispiel.titel,
+                app=APPLISTEN[liste][0].BEZEICHNUNG).auf(sprache))
         sandbox = klasse.aus_dict(d)
         eintraege = getattr(projekt, app)
         eintraege[[e.kennung for e in eintraege].index(sandbox.kennung)] = sandbox

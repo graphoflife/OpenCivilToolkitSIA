@@ -28,9 +28,11 @@ from dataclasses import dataclass, field
 from typing import List
 
 from opencivil.core.einheiten import KN_PRO_M2, M, MM, MN_PRO_M2
+from opencivil.core.sprache import T
 from opencivil.geotechnik.setzung import JE_SCHICHT, VORGABEN, Steifigkeit
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.felder import bereich
+from opencivil.projekt.namen import erster_name
 
 
 @dataclass
@@ -56,7 +58,7 @@ class SetzungEintrag(BauteilEintrag):
     """Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen."""
 
     BEZEICHNUNG = "Setzung"
-    STAMM = "Fundament"
+    STAMM = T("Fundament")
     VORGABEN = VORGABEN
 
     kennung: str
@@ -95,9 +97,10 @@ class SetzungEintrag(BauteilEintrag):
     """Von der Sohle an nach unten; darunter gilt der Baugrund als unzusammendrückbar."""
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> "SetzungEintrag":
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "SetzungEintrag":
         """Eine frische Berechnung, wie die Oberflaeche sie anlegt: mit einer Schicht."""
-        return cls(kennung=kennung, name=name, schichten=[SchichtEintrag(name="Schicht 1")])
+        return cls(kennung=kennung, name=name,
+                   schichten=[SchichtEintrag(name=erster_name(T("Schicht"), sprache))])
 
     def schicht(self, name: str, *, d: float, M_E: float, M_E_strich: float) -> SchichtEintrag:
         """Eine Schicht unten anfügen -- Dicke in m, M_E-Werte in MN/m²."""

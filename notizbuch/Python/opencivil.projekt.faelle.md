@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e0593b53247
+erzeugt: 991e2d659cd4
 art: modul
 tags: [modul]
 ---
@@ -95,20 +95,20 @@ Jede Last des Bauteils, gleich wo sie steht – jede zeigt mit `lastfall` auf ih
 #### MitFaellen.lastfall_anlegen
 
 ```python
-def lastfall_anlegen(self) -> LastfallEintrag
+def lastfall_anlegen(self, sprache: str='de') -> LastfallEintrag
 ```
 
-«+ Lastfall»: ohne Last, mit dem ersten freien Namen – «Lastfall 4».
+«+ Lastfall»: ohne Last, mit dem ersten freien Namen in `sprache`: «Lastfall 4».
 
 #### MitFaellen.kombination_anlegen
 
 ```python
-def kombination_anlegen(self) -> LastkombinationEintrag
+def kombination_anlegen(self, sprache: str='de') -> LastkombinationEintrag
 ```
 
-«+ Kombination»: «Kombination 2», jeder Lastfall mit 1.0 – was die
-Klasse sonst hat, nach ihrer Vorgabe: die Kombination einer Wand gilt
-der Tragsicherheit.
+«+ Kombination»: «Kombination 2» in `sprache`, jeder Lastfall mit
+1.0 – was die Klasse sonst hat, nach ihrer Vorgabe: die Kombination
+einer Wand gilt der Tragsicherheit.
 
 #### MitFaellen.fall_loeschen
 
@@ -133,7 +133,7 @@ Ein Fehler, wenn der Lastfall bleibt – mit dem Grund, an seinem Ort `wo`.
 #### MitFaellen.standardfaelle
 
 ```python
-def standardfaelle(self) -> LastkombinationEintrag
+def standardfaelle(self, sprache: str='de') -> LastkombinationEintrag
 ```
 
 Die Faelle eines frischen Bauteils (Benutzer, 2026-10-23): Eigengewicht
@@ -144,19 +144,21 @@ Kragarm oder gegen Abheben –: beide mit 0.80, ohne Nutzlast
 (Benutzer, 2026-11-27). Die Beiwerte sind die des Typs 2 nach
 SIA 260:2013, 4.4.3.4, Tabelle 1; nach ihrer Fussnote 1 nimmt die
 ganze staendige Last den einen oder den anderen. Zurueck kommt die
-GZT.
+GZT. Sie heissen in `sprache`.
 
 #### MitFaellen.gebrauchskombination
 
 ```python
-def gebrauchskombination(self) -> LastkombinationEintrag
+def gebrauchskombination(self, sprache: str='de') -> LastkombinationEintrag
 ```
 
-Die Kombination GZG eines frischen Balkensystems: jeder Lastfall mit 1.0 (Benutzer, 2026-10-23).
+Die Kombination GZG eines frischen Balkensystems, in `sprache`: jeder
+Lastfall mit 1.0 (Benutzer, 2026-10-23).
 
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.meldung]]

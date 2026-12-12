@@ -1,5 +1,5 @@
 ---
-erzeugt: b1a8e55880b8
+erzeugt: b9b0c9fba2a0
 art: modul
 tags: [modul]
 ---
@@ -314,7 +314,7 @@ was ihrer Zeichnung fehlt, steht in ihren Meldungen, und die anderen
 Bauteile rechnen weiter.
 
 - `BEZEICHNUNG = 'Böschung'`
-- `STAMM = 'Böschung'`
+- `STAMM = T('Böschung')`
 - `KNOTEN = BoeschungsknotenEintrag`
 - `TEILE = TEILE`
 - `VORGABEN = VORGABEN`
@@ -454,6 +454,7 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 - [[opencivil.boeschung.verfahren]]
 - [[opencivil.boeschung.werk]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.boden]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.erdbeben]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 5acf1b9849ac
+erzeugt: a163d0f014df
 art: modul
 tags: [modul]
 ---
@@ -156,7 +156,7 @@ was ihrer Zeichnung fehlt, steht in ihren Meldungen, und die anderen
 Bauteile rechnen weiter.
 
 - `BEZEICHNUNG = 'Mauerwerk'`
-- `STAMM = 'Wand'`
+- `STAMM = T('Wand')`
 - `KOMBINATION = WandkombinationEintrag`
 - `KNOTEN = WandknotenEintrag`
 - `TEILE = TEILE`
@@ -196,14 +196,15 @@ Bauteile rechnen weiter.
 #### MauerwerkEintrag.frische_faelle
 
 ```python
-def frische_faelle(self) -> WandkombinationEintrag
+def frische_faelle(self, sprache: str='de') -> WandkombinationEintrag
 ```
 
 Die Fälle einer frischen Wand: die eines frischen Bauteils
 ([[opencivil.projekt.faelle#MitFaellen.standardfaelle|standardfaelle]]) und
 dazu «GZG quasi-ständig» für den Gebrauch, mit Eigengewicht und
 Auflast je 1.0 und der Nutzlast mit ψ_2 ([[opencivil.projekt.mauerwerk#Konstanten|PSI_2]]), nach
-SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese.
+SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese. Sie heissen in
+`sprache`.
 
 #### MauerwerkEintrag.wand
 
@@ -253,7 +254,7 @@ in kN/m², aus dem Erdbeben `zone`, `baugrund`,
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> 'MauerwerkEintrag'
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'MauerwerkEintrag'
 ```
 
 Eine frische Wand, wie der Benutzer sie angelegt bekommt: ohne
@@ -278,6 +279,7 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.werk]]
 - [[opencivil.projekt.eintraege]]

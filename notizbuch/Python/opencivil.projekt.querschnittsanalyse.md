@@ -1,5 +1,5 @@
 ---
-erzeugt: f9cd8e8b218a
+erzeugt: d7db01787684
 art: modul
 tags: [modul]
 ---
@@ -129,7 +129,7 @@ Was er mit der Platte gleich angibt, steht in der Grundlage
 ([[opencivil.projekt.eintraege#Querschnittsangaben|Querschnittsangaben]]).
 
 - `BEZEICHNUNG = 'Querschnittsanalyse'`
-- `STAMM = 'Querschnitt'`
+- `STAMM = T('Querschnitt')`
 - `knoten: List[KnotenEintrag] = field(default_factory=list)`
 - `flaechen: List[FlaecheEintrag] = field(default_factory=list)`
 - `profile: List[ProfilEintrag] = field(default_factory=list)`
@@ -415,7 +415,7 @@ Ein Lastfall des Schubflusses – N_Ed, V_z_Ed in kN, M_y_Ed in kNm, die Rechenw
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> 'QuerschnittsanalyseEintrag'
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'QuerschnittsanalyseEintrag'
 ```
 
 Eine frische Analyse, wie der Benutzer sie angelegt bekommt: leer,
@@ -427,6 +427,7 @@ Feldmoment; das Rechteck gibt es als Vorlage im Zeichenfenster.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.holz]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.projekt.aus_system]]

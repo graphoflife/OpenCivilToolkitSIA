@@ -125,21 +125,21 @@ def _satztitel() -> Dict[str, str]:
     return titel
 
 
-def _vorlage(cls: type) -> Dict[str, Any]:
+def _vorlage(cls: type, sprache: str) -> Dict[str, Any]:
     """
     Wie ein frischer Eintrag dieser Klasse aussieht (:meth:`Beschreibung.frisch`)
     -- ohne Kennung, Namen und Materialien: die setzt die Oberflaeche.
     """
-    return cls.frisch().als_dict()
+    return cls.frisch((), sprache).als_dict()
 
 
-def _neues_projekt() -> Dict[str, Any]:
+def _neues_projekt(sprache: str) -> Dict[str, Any]:
     """
     Ein neues Projekt der Mappe, wie «+» oben links es anlegt: mit dem ersten
     Beton und Stahl (:meth:`Projekt.neu`) und mit den Sandboxen.
     """
     projekt = Projekt.neu()
-    projekt.sandboxen_anlegen()
+    projekt.sandboxen_anlegen(sprache=sprache)
     return projekt.als_dict()
 
 
@@ -152,8 +152,12 @@ def _vorgaben(cls: type) -> List[dict]:
     return [g.als_dict({n: wahl_von(cls, n) for n in g.aus_der_beschreibung}) for g in cls.VORGABEN]
 
 
-def katalog() -> dict:
-    """Alles, was die Oberflaeche zum Aufbau ihrer Auswahlfelder braucht."""
+def katalog(sprache: str = "de") -> dict:
+    """
+    Alles, was die Oberflaeche zum Aufbau ihrer Auswahlfelder braucht -- die
+    Vorlagen frischer Eintraege mit den Namen, die das Werkzeug vergibt, in
+    ``sprache``.
+    """
     klassen = eintragsklassen(Projekt)
     return {
         "betonsorten": [
@@ -217,7 +221,7 @@ def katalog() -> dict:
         # die Einwirkung einer Platte hiess dort «einwirkung», ihre Felder
         # «kombination».
         "felder": {name: feldangaben(cls) for name, cls in klassen.items()},
-        "vorlagen": {name: _vorlage(cls) for name, cls in klassen.items()},
+        "vorlagen": {name: _vorlage(cls, sprache) for name, cls in klassen.items()},
         # Was ein Nachweis aus seinem Eintrag liest, in den Gruppen seiner
         # Herleitung: die Karten seiner Maske, mit Zeichen, Beschriftung und
         # Hinweis (:func:`_vorgaben`). Bis 2026-11-20 schrieben die Masken
@@ -233,7 +237,7 @@ def katalog() -> dict:
         # Einen neuen Eintrag einer App legt seit 2026-12-11 der Kern selbst
         # an (``eintrag_anlegen`` im Dienst); bis dahin standen hier je Liste
         # seine Vorlage, sein Stamm und seine ersten Materialien.
-        "neues_projekt": {"vorlage": _neues_projekt(), "stamm": Projekt.STAMM},
+        "neues_projekt": {"vorlage": _neues_projekt(sprache), "stamm": Projekt.STAMM},
         # Die Wahlen einer Durchstanzstelle -- je ein Schalter -- und welche
         # Felder der Nachweis mit jeder Stellung liest.
         "durchstanzen": durchstanzdaten.wahlen(),

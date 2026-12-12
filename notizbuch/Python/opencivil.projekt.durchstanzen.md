@@ -1,5 +1,5 @@
 ---
-erzeugt: 0ced064ba126
+erzeugt: 06fd74ef6b7b
 art: modul
 tags: [modul]
 ---
@@ -86,7 +86,7 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag)
 Eine Durchstanzstelle – siehe Dateikopf. Gezeichnet in mm.
 
 - `BEZEICHNUNG = 'Durchstanzen'`
-- `STAMM = 'Stütze'`
+- `STAMM = T('Stütze')`
 - `VORGABEN = VORGABEN`
 - `KNOTEN = GrundrissknotenEintrag`
 - `TEILE = TEILE`
@@ -134,7 +134,7 @@ Eine Durchstanzstelle – siehe Dateikopf. Gezeichnet in mm.
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> 'DurchstanzEintrag'
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'DurchstanzEintrag'
 ```
 
 Eine frische Stelle, wie die Oberflaeche sie anlegt – die Materialien setzt sie.
@@ -187,6 +187,7 @@ Eine Länge in mm auf eine Stelle, negativ mit «−».
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.flaeche]]
 - [[opencivil.durchstanzen.stelle]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 6035ffcc90e6
+erzeugt: db683bcadbc3
 art: modul
 tags: [modul]
 ---
@@ -178,10 +178,11 @@ abwies – dreimal nachgebessert.
 
 ```python
 @classmethod
-def neu(cls) -> 'StabquerschnittBasis'
+def neu(cls, *, sprache: str='de') -> 'StabquerschnittBasis'
 ```
 
-Ein frischer Querschnitt, wie die Oberflaeche ihn anlegt: ein Rechteck mit seinen Vorgaben.
+Ein frischer Querschnitt, wie die Oberflaeche ihn anlegt: ein Rechteck
+mit seinen Vorgaben. Er benennt nichts, `sprache` gilt nicht.
 
 #### StabquerschnittBasis.bezug
 
@@ -308,7 +309,7 @@ und die Arten der Lager stehen in ihr als Klassenattribute.
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> Any
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> Any
 ```
 
 Ein frisches System, wie der Benutzer es angelegt bekommt: ohne

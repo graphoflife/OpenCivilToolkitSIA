@@ -45,6 +45,7 @@ from dataclasses import dataclass, field
 from typing import Any, List, Optional, Sequence
 
 from opencivil.core.einheiten import KN, M, PROZENT
+from opencivil.core.sprache import T
 from opencivil.fachwerkmodell.modell import Halt
 from opencivil.fachwerkmodell.suche import Fachwerk, Suchergebnis
 from opencivil.fachwerkmodell.verfahren import VORGABEN, Verfahren
@@ -194,7 +195,7 @@ class FachwerkmodellEintrag(ZeichnungInDerEbene, BauteilEintrag):
     """
 
     BEZEICHNUNG = "Fachwerkmodell"
-    STAMM = "Fachwerkmodell"
+    STAMM = T("Fachwerkmodell")
     KNOTEN = ScheibenknotenEintrag
     TEILE = TEILE
     VORGABEN = VORGABEN

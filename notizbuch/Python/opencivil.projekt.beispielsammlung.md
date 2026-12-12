@@ -1,5 +1,5 @@
 ---
-erzeugt: fcb91b26af44
+erzeugt: 88e8c246146b
 art: modul
 tags: [modul]
 ---
@@ -78,7 +78,7 @@ Was [[opencivil.projekt.beispielsammlung#laden|laden]] ins Projekt brachte.
 ### laden
 
 ```python
-def laden(projekt: Projekt, liste: str, schluessel: str) -> Geladen
+def laden(projekt: Projekt, liste: str, schluessel: str, sprache: str='de') -> Geladen
 ```
 
 Legt das Beispiel `schluessel` ([[opencivil.projekt.beispielsammlung#Beispiel.schluessel|Beispiel.schluessel]]) der App
@@ -94,6 +94,10 @@ gleich der Kennung eines Materials oder Bauteils der Quelle ist, und jeder
 solche Schlüssel – der Wertesatz je Material etwa. Das geht, weil eine
 Kennung im Projekt nur einmal vorkommt und die Kennungen in einem
 Eintrag gross geschrieben sind (`L1`, `P2`).
+
+Eine Sandbox, die es noch nicht gab, und der Satz, mit welchem Beispiel
+eine kam, stehen in `sprache`. Das Beispiel selbst kommt, wie es
+gebaut ist.
 
 ### _teile
 
@@ -148,6 +152,7 @@ def _umschreiben(wert: Any, karte: Dict[str, str]) -> Any
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.material.arten]]
 - [[opencivil.projekt.beispiele]]
 - [[opencivil.projekt.beispiele_einfach]]

@@ -44,6 +44,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, ClassVar, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.querschnitt.gesetzwahl import Rechenart, Werkstoffsatz
 from opencivil.nachweis.rechenwahl import FASERARTEN
 from opencivil.querschnitt import vorlagen
@@ -155,7 +156,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     """
 
     BEZEICHNUNG = "Querschnittsanalyse"
-    STAMM = "Querschnitt"
+    STAMM = T("Querschnitt")
 
     knoten: List[KnotenEintrag] = field(default_factory=list)
     flaechen: List[FlaecheEintrag] = field(default_factory=list)
@@ -550,7 +551,8 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
         return eintrag
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> "QuerschnittsanalyseEintrag":
+    def neu(cls, kennung: str = "", name: str = "", *,
+            sprache: str = "de") -> "QuerschnittsanalyseEintrag":
         """
         Eine frische Analyse, wie der Benutzer sie angelegt bekommt: leer,
         nichts gezeichnet und kein Lastfall (Benutzer, 2026-10-19). Bis dahin

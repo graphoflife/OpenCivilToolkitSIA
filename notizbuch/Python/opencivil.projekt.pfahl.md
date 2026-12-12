@@ -1,5 +1,5 @@
 ---
-erzeugt: 93993f985188
+erzeugt: cfe7f393d8a4
 art: modul
 tags: [modul]
 ---
@@ -96,7 +96,7 @@ class PfahlEintrag(BauteilEintrag)
 Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen – siehe Dateikopf.
 
 - `BEZEICHNUNG = 'Pfahl'`
-- `STAMM = 'Pfahl'`
+- `STAMM = T('Pfahl')`
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
@@ -137,7 +137,7 @@ Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen – siehe Dateikopf.
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> 'PfahlEintrag'
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'PfahlEintrag'
 ```
 
 Ein frischer Pfahl, wie die Oberflaeche ihn anlegt: mit einer Schicht und einer Kombination.
@@ -247,6 +247,7 @@ Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper li
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.pfahl]]
@@ -257,6 +258,7 @@ Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper li
 - [[opencivil.projekt.lesen]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
+- [[opencivil.projekt.namen]]
 
 ## Gebraucht von
 

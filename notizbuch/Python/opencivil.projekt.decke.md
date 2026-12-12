@@ -1,5 +1,5 @@
 ---
-erzeugt: 361cebc828d0
+erzeugt: 17f41907012a
 art: modul
 tags: [modul]
 ---
@@ -279,7 +279,7 @@ Ohne Regeln, die das ganze Projekt aufhielten: was an einer Decke nicht
 stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 
 - `BEZEICHNUNG = 'Decke'`
-- `STAMM = 'Decke'`
+- `STAMM = T('Decke')`
 - `KNOTEN = DeckenknotenEintrag`
 - `TEILE = TEILE`
 - `LASTEN = ('platten.lasten', 'flaechenlasten', 'linienlasten', 'punktlasten')`
@@ -404,7 +404,7 @@ Kennung), ohne ihn die ganze Platte.
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> 'DeckeEintrag'
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'DeckeEintrag'
 ```
 
 Eine frische Decke, wie der Benutzer sie angelegt bekommt: ohne
@@ -424,6 +424,7 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.fem.rechnung]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.modell]]

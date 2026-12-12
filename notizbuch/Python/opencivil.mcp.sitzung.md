@@ -1,5 +1,5 @@
 ---
-erzeugt: 603741649565
+erzeugt: 88dc73a97c6a
 art: modul
 tags: [modul]
 ---
@@ -188,12 +188,12 @@ Spur eines unerwarteten geht nach stderr.
 ### neues_projekt
 
 ```python
-def neues_projekt(namen: Iterable[str]) -> Projekt
+def neues_projekt(namen: Iterable[str], sprache: str='de') -> Projekt
 ```
 
 Ein neues Projekt, wie «+» der Projektreihe es anlegt (web/js/projekte.js):
 «Projekt 1» oder die naechste freie Nummer, mit dem ersten Beton und
-Stahl und mit den Sandboxen.
+Stahl und mit den Sandboxen – was es benennt, in `sprache`.
 
 ### liste_von
 

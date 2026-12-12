@@ -7,8 +7,11 @@ danach (``eintrag_anlegen`` und die anderen im Dienst); bis 2026-12-11 tat
 sie dasselbe ein zweites Mal in JavaScript.
 """
 
+import json
+import re
 import unittest
 
+from opencivil.mcp.sitzung import Sitzung
 from opencivil.projekt import Projekt, ProjektFehler
 from opencivil.projekt.namen import kopie_name, naechster_name
 from opencivil.projekt.projekt import APPLISTEN, SANDBOX
@@ -190,6 +193,82 @@ class TestDienst(unittest.TestCase):
         self.assertEqual(antwort.status, 400)
         self.assertTrue(antwort.daten["fehler"].startswith(
             "Material 'C30/37': bleibt, solange noch darauf zeigt: Platte 'Decke über EG'"))
+
+
+class TestInDerSprache(unittest.TestCase):
+    """
+    Was das Werkzeug benennt, heisst in der Sprache dessen, der anlegt
+    (Schritt 6.5) -- hier die Prüfsprache, die es in ‹…› setzt. Gespeichert
+    wird gewöhnlicher Text: was so heisst, bleibt so.
+    """
+
+    def danach(self, name, projekt, **rumpf):
+        antwort = dienst.bearbeite(name, {"projekt": projekt.als_dict(), **rumpf}, "xx")
+        self.assertEqual(antwort.status, 200, antwort.daten)
+        return Projekt.aus_dict(antwort.daten["projekt"]), antwort.daten["kennung"]
+
+    def test_plus_kopieren_und_die_faelle(self):
+        projekt, kennung = self.danach("eintrag_anlegen", mit_sandboxen(), liste="querschnitte")
+        platte = projekt.querschnitte[-1]
+        self.assertEqual((platte.name, platte.kombinationen[0].name),
+                         ("‹Platte› 1", "‹Einwirkung› 1"))
+        projekt, _ = self.danach("eintrag_anlegen", projekt, liste="querschnitte")
+        self.assertEqual(projekt.querschnitte[-1].name, "‹Platte› 2")
+        projekt, _ = self.danach("eintrag_kopieren", projekt, kennung=kennung)
+        self.assertEqual(projekt.querschnitte[-2].name, "‹Platte› 1‹ (Kopie)›")
+        system = projekt.sandboxen["balkensysteme"]
+        for _ in range(2):
+            projekt, _ = self.danach("lastfall_anlegen", projekt, kennung=system)
+        projekt, _ = self.danach("kombination_anlegen", projekt, kennung=system)
+        faelle = projekt.bauteil(system)
+        # Die Sandbox kam deutsch und bleibt es; nur das Neue heisst in der Prüfsprache.
+        self.assertEqual([lf.name for lf in faelle.lastfaelle],
+                         ["Eigengewicht", "Auflast", "Nutzlast", "‹Lastfall› 1",
+                          "‹Lastfall› 2"])
+        self.assertEqual([k.name for k in faelle.kombinationen],
+                         ["GZT", "GZT günstig", "GZG", "‹Kombination› 1"])
+        projekt, _ = self.danach("sandbox_zuruecksetzen", projekt, liste="balkensysteme")
+        self.assertEqual([k.name for k in projekt.bauteil(system).kombinationen],
+                         ["‹GZT›", "‹GZT günstig›", "‹GZG›"])
+
+    def test_die_vorlagen_im_katalog(self):
+        """Dieselben Vorlagen wie deutsch, nur jeder vergebene Name markiert."""
+        de, xx = (dienst.bearbeite("katalog", {}, s).daten for s in ("de", "xx"))
+        markiert = []
+
+        def vergleichen(a, b):
+            if isinstance(a, dict):
+                for k in a:
+                    vergleichen(a[k], b[k])
+            elif isinstance(a, list):
+                for x, y in zip(a, b):
+                    vergleichen(x, y)
+            elif a != b:
+                self.assertEqual(re.sub("[‹›]", "", b), a)
+                markiert.append(b)
+
+        vergleichen({k: de[k] for k in ("vorlagen", "neues_projekt")},
+                    {k: xx[k] for k in ("vorlagen", "neues_projekt")})
+        self.assertIn("‹Schicht› 1", markiert)
+        self.assertIn("‹Projekt›", markiert)
+
+    def test_gespeichert_wird_text(self):
+        """Kein Satz im Projekt: die Datei hält, was dasteht, nicht die deutsche Vorlage."""
+        projekt = Projekt.neu()
+        projekt.sandboxen_anlegen(sprache="xx")
+        projekt.eintrag_anlegen("pfaehle", "xx")
+        namen = re.findall(r'"name": ("[^"]*")', json.dumps(projekt.als_dict(), ensure_ascii=False))
+        self.assertIn('"‹Schicht› 1"', namen)
+        for e in projekt.pfaehle:
+            self.assertIs(type(e.schichten[0].name), str)
+            self.assertIs(type(e.name), str)
+
+    def test_claude_legt_in_seiner_sprache_an(self):
+        sitzung = Sitzung(sprache="xx")
+        sitzung.neu()
+        self.assertEqual(sitzung.projekt.name, "‹Projekt› 1")
+        self.assertEqual(sitzung.projekt.bauteil(sitzung.projekt.sandboxen["setzungen"])
+                         .schichten[0].name, "‹Schicht› 1")
 
 
 class TestNur(unittest.TestCase):

@@ -7,6 +7,38 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.5: Namen in der gewählten Sprache
+
+Was das Werkzeug selbst benennt, heisst in der Sprache dessen, der anlegt:
+«Platte 1», «Lastfall 4», «Decke (Kopie)», in einem frischen Eintrag
+«Schicht 1», «Einwirkung 1», «Eigengewicht», «GZT», und «Neues
+Projekt». Heute ist nur Deutsch fertig, also ändert sich noch nichts;
+die Prüfsprache zeigt «‹Platte› 1».
+
+- **Die Sprache geht ausdrücklich mit,** von der Anfrage bis zu dem, der
+  benennt: `eintrag_anlegen`, `eintrag_kopieren`, `sandbox_zuruecksetzen`,
+  `sandboxen_anlegen`, `frisch` und jedes `neu` eines Eintrags, die Fälle
+  (`standardfaelle`, `lastfall_anlegen` …), die Beispiele der Sandbox. Die
+  Anfragen des Dienstes, die etwas anlegen, nehmen einen Parameter vom Typ
+  `Sprache`, ebenso `katalog`, `beispiel` und `mappe_oeffnen`: die Vorlagen
+  des Katalogs und die Sandboxen einer geöffneten Mappe heissen so. Claude
+  legt in der Sprache seiner Sitzung an.
+- **Gespeichert wird gewöhnlicher Text.** Was einmal «Dalle 1» heisst,
+  bleibt so, auch nach einem Wechsel der Sprache, wie ein Name, den der
+  Benutzer schrieb. Verworfen: der Name als Satz im Projekt, übersetzt erst
+  am Ausgang. Dann zählte «+» nach den deutschen Namen und gäbe auf
+  Französisch ein zweites «Dalle 1»; und Claude, der das Projekt im
+  Speicher hält, schriebe deutsch in die Datei, was er französisch zeigt.
+- **Eine Stelle bildet die Namen:** `naechster_name`, `erster_name` und
+  `kopie_name` (`projekt/namen.py`) nehmen den Stamm als Satz und die
+  Sprache. Die 15 Stämme `STAMM` sind Sätze; der Stamm des Projekts kommt
+  so auch übersetzt in den Katalog, nach dem die Seite ein neues Projekt
+  benennt.
+- **Was bleibt:** «Sandbox» (entschieden), die Kürzel eigener Materialien
+  (BE1), die Namen der Normsorten. Die Stämme der Seite selbst
+  (`balkensystem.js`, `faelle.js` …) folgen mit Schritt 7, ebenso die
+  Beispiele und ihre Beschreibungen.
+
 ## 2026-12-12 · Sprachen 6.4: Schlüssel und Anzeige getrennt
 
 Wo die Seite ein angezeigtes Wort des Kerns als Erkennungszeichen nahm,

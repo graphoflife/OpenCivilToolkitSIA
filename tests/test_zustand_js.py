@@ -233,7 +233,8 @@ class TestEintraegeUeberIhreKennung(unittest.TestCase):
         der Seite wie im Kern.
         """
         self.assertEqual(self.ergebnis["namen"],
-                         [naechster_name(*zeile) for zeile in NAMEN])
+                         [naechster_name(stamm, namen, zwischen=zwischen)
+                          for stamm, namen, zwischen in NAMEN])
         self.assertEqual(self.ergebnis["namen"][-1], "BE2")
 
 

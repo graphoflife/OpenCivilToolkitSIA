@@ -1,5 +1,5 @@
 ---
-erzeugt: 2a96635bc535
+erzeugt: c7215285f928
 art: modul
 tags: [modul]
 ---
@@ -85,7 +85,7 @@ class ErdbebenEintrag(Standortwerte, BauteilEintrag)
 Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2).
 
 - `BEZEICHNUNG = 'Erdbeben'`
-- `STAMM = 'Gebäude'`
+- `STAMM = T('Gebäude')`
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
@@ -103,7 +103,7 @@ Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2).
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> 'ErdbebenEintrag'
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'ErdbebenEintrag'
 ```
 
 Ein frisches Gebaeude, wie die Oberflaeche es anlegt: ein Geschoss ohne Kern.
@@ -129,10 +129,12 @@ Kennung einer Querschnittsanalyse.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.standort]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
+- [[opencivil.projekt.namen]]
 
 ## Gebraucht von
 

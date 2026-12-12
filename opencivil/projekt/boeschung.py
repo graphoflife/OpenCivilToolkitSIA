@@ -104,6 +104,7 @@ from opencivil.boeschung.unendlich import Hangwasser
 from opencivil.boeschung.verfahren import KREISVERFAHREN, Lamellenverfahren
 from opencivil.boeschung.werk import VORGABEN
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KN_PRO_M3, KNM_PRO_M, KPA, M
+from opencivil.core.sprache import T
 from opencivil.projekt.boden import Festigkeitswerte
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.erdbeben import Standortwerte
@@ -324,7 +325,7 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
     """
 
     BEZEICHNUNG = "Böschung"
-    STAMM = "Böschung"
+    STAMM = T("Böschung")
     KNOTEN = BoeschungsknotenEintrag
     TEILE = TEILE
     VORGABEN = VORGABEN

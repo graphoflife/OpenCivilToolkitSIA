@@ -1,5 +1,5 @@
 ---
-erzeugt: 084a4dc5c9b9
+erzeugt: a2c8f97f7073
 art: modul
 tags: [modul]
 ---
@@ -197,7 +197,7 @@ ihm fehlt, steht in seinen Meldungen, und die anderen Bauteile rechnen
 weiter.
 
 - `BEZEICHNUNG = 'Fachwerkmodell'`
-- `STAMM = 'Fachwerkmodell'`
+- `STAMM = T('Fachwerkmodell')`
 - `KNOTEN = ScheibenknotenEintrag`
 - `TEILE = TEILE`
 - `VORGABEN = VORGABEN`
@@ -268,6 +268,7 @@ feines Netz [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]].
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.fachwerkmodell.form]]
 - [[opencivil.fachwerkmodell.modell]]
 - [[opencivil.fachwerkmodell.pruefen]]

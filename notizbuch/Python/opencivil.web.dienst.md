@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e1f8064f003
+erzeugt: 4e0b37af13e8
 art: modul
 tags: [modul]
 ---
@@ -90,7 +90,7 @@ Parameter sind die Felder des Rumpfs ([[opencivil.web.anfrage#Anfrage|Anfrage]])
 
 ```python
 @anfrage
-def katalog() -> Dict[str, Any]
+def katalog(sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 Normsorten, Kennwertvorlagen und Einheiten – alles, was fest steht.
@@ -99,7 +99,7 @@ Normsorten, Kennwertvorlagen und Einheiten – alles, was fest steht.
 
 ```python
 @anfrage
-def beispiel() -> Dict[str, Any]
+def beispiel(sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 Die Mappe, mit der eine leere Oberflaeche startet: das Beispielprojekt
@@ -109,7 +109,7 @@ mit den Sandboxen, mit der Datenfassung von heute.
 
 ```python
 @anfrage
-def mappe_oeffnen(mappe: Any, frisch: bool=False) -> Dict[str, Any]
+def mappe_oeffnen(mappe: Any, frisch: bool=False, sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 Eine Mappe, wie die Oberflaeche sie zeigt – die Projekte, die sie im
@@ -124,7 +124,7 @@ von heute zurueck, und `angepasst` sagt, was dabei angepasst ist
 
 ```python
 @anfrage
-def eintrag_anlegen(projekt: Projekt, liste: str) -> Dict[str, Any]
+def eintrag_anlegen(projekt: Projekt, liste: str, sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 «+» einer App ([[opencivil.projekt.projekt#Projekt.eintrag_anlegen|eintrag_anlegen]]).
@@ -142,7 +142,7 @@ def material_anlegen(projekt: Projekt, art: str, sorte: str, eigen: bool=False) 
 
 ```python
 @anfrage
-def eintrag_kopieren(projekt: Projekt, kennung: str) -> Dict[str, Any]
+def eintrag_kopieren(projekt: Projekt, kennung: str, sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 ⧉ an einem Eintrag oder Material
@@ -163,7 +163,7 @@ zeigt: dann sagt der Fehler, welche
 
 ```python
 @anfrage
-def sandbox_zuruecksetzen(projekt: Projekt, liste: str) -> Dict[str, Any]
+def sandbox_zuruecksetzen(projekt: Projekt, liste: str, sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 ↺ an der Sandbox einer App: frisch, mit ihrer Kennung, an ihrem Platz
@@ -173,7 +173,7 @@ def sandbox_zuruecksetzen(projekt: Projekt, liste: str) -> Dict[str, Any]
 
 ```python
 @anfrage
-def lastfall_anlegen(projekt: Projekt, kennung: str) -> Dict[str, Any]
+def lastfall_anlegen(projekt: Projekt, kennung: str, sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 «+ Lastfall» am Bauteil `kennung`, der Balken, Decke oder Wand
@@ -183,7 +183,7 @@ def lastfall_anlegen(projekt: Projekt, kennung: str) -> Dict[str, Any]
 
 ```python
 @anfrage
-def kombination_anlegen(projekt: Projekt, kennung: str) -> Dict[str, Any]
+def kombination_anlegen(projekt: Projekt, kennung: str, sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 «+ Kombination» am Bauteil `kennung`
@@ -232,7 +232,7 @@ Schluessel, Titel, Beschreibung und die Apps, deren Sandbox es mit fuellt, hinau
 
 ```python
 @anfrage
-def sandboxbeispiel_laden(projekt: Projekt, liste: str, beispiel: str) -> Dict[str, Any]
+def sandboxbeispiel_laden(projekt: Projekt, liste: str, beispiel: str, sprache: Sprache='de') -> Dict[str, Any]
 ```
 
 Das Beispiel mit dem Schluessel `beispiel` in die Sandbox

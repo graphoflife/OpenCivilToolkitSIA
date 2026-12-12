@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from opencivil.core.sprache import T
 from opencivil.projekt.eintraege import Beschreibung
 
 #: Was ein neues Skript schon enthält: ein Diagramm ohne Download -- numpy
@@ -37,13 +38,13 @@ class SkriptEintrag(Beschreibung):
     """Ein Skript: Name und Code."""
 
     BEZEICHNUNG = "Skript"
-    STAMM = "Skript"
+    STAMM = T("Skript")
 
     kennung: str
     name: str = ""
     code: str = ""
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> "SkriptEintrag":
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "SkriptEintrag":
         """Ein neues Skript, mit der :data:`VORLAGE` darin."""
         return cls(kennung=kennung, name=name, code=VORLAGE)

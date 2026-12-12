@@ -22,7 +22,9 @@ from typing import Any, Iterator, List, Optional
 
 from opencivil.bewehrungssuche.laengs import Suchmodus
 from opencivil.core.einheiten import KN, MM, MM2, Groesse
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoff
+from opencivil.projekt.namen import erster_name
 from opencivil.querschnitt.geometrie import Linienart
 from opencivil.querschnitt.platte import (
     LAGENZAHL, UEBERDECKUNG, Bewehrungsposten, Querkraftbewehrung, Richtung,
@@ -211,7 +213,7 @@ class QuerschnittEintrag(Querschnittsangaben):
     """
 
     BEZEICHNUNG = "Platte"
-    STAMM = "Platte"
+    STAMM = T("Platte")
 
     beton: str = materialfeld("beton")
     """
@@ -495,8 +497,8 @@ class QuerschnittEintrag(Querschnittsangaben):
 
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "",
-            durchmesser: float = 12.0) -> "QuerschnittEintrag":
+    def neu(cls, kennung: str = "", name: str = "", durchmesser: float = 12.0, *,
+            sprache: str = "de") -> "QuerschnittEintrag":
         """
         Eine frische Platte, wie sie der Benutzer angelegt bekommt.
 
@@ -529,5 +531,5 @@ class QuerschnittEintrag(Querschnittsangaben):
             # rechnen, die es auf der Baustelle nicht gibt.
             lagen=[lage(durchmesser) for _ in range(LAGENZAHL)],
             querkraftbewehrung=QuerkraftbewehrungEintrag(durchmesser=0.0),
-            kombinationen=[KombinationEintrag(name="Einwirkung 1")],
+            kombinationen=[KombinationEintrag(name=erster_name(T("Einwirkung"), sprache))],
         )

@@ -35,6 +35,7 @@ from dataclasses import dataclass, field
 from typing import Any, List, Sequence
 
 from opencivil.core.einheiten import KN, KN_PRO_M, KN_PRO_M2, M, MM
+from opencivil.core.sprache import T
 from opencivil.mauerwerk.modell import (
     Anforderung, Deckenauflager, Feuerwiderstand, Halterung, Kombinationsart, Mauerung,
     Querlastart, Raumabschluss, Seitenrand, Stossfugen, Sturzart, Verhaltensbeiwert, Verputz,
@@ -165,7 +166,7 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     """
 
     BEZEICHNUNG = "Mauerwerk"
-    STAMM = "Wand"
+    STAMM = T("Wand")
     KOMBINATION = WandkombinationEintrag
     KNOTEN = WandknotenEintrag
     TEILE = TEILE
@@ -221,17 +222,19 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""
 
-    def frische_faelle(self) -> WandkombinationEintrag:
+    def frische_faelle(self, sprache: str = "de") -> WandkombinationEintrag:
         """
         Die Fälle einer frischen Wand: die eines frischen Bauteils
         (:meth:`~opencivil.projekt.faelle.MitFaellen.standardfaelle`) und
         dazu «GZG quasi-ständig» für den Gebrauch, mit Eigengewicht und
         Auflast je 1.0 und der Nutzlast mit ψ_2 (:data:`PSI_2`), nach
-        SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese.
+        SIA 260:2013, 4.4.4.4, Gl. (22). Zurück kommt diese. Sie heissen in
+        ``sprache``.
         """
-        self.standardfaelle()
+        self.standardfaelle(sprache)
         g, auflast, nutzlast = self.lastfaelle[:3]
-        return self.kombination("GZG quasi-ständig", (g, 1.0), (auflast, 1.0), (nutzlast, PSI_2),
+        return self.kombination(T("GZG quasi-ständig").auf(sprache),
+                                (g, 1.0), (auflast, 1.0), (nutzlast, PSI_2),
                                 art=Kombinationsart.GEBRAUCH)
 
     # -- Zeichnen ohne Oberfläche -------------------------------------------
@@ -270,14 +273,14 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     # -- Die frische Anlage -------------------------------------------------------
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> "MauerwerkEintrag":
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "MauerwerkEintrag":
         """
         Eine frische Wand, wie der Benutzer sie angelegt bekommt: ohne
         Zeichnung, mit ihren frischen Fällen (:meth:`frische_faelle`) -- das
         Eigengewicht kommt von selbst.
         """
         w = cls(kennung=kennung, name=name)
-        w.frische_faelle()
+        w.frische_faelle(sprache)
         return w
 
 

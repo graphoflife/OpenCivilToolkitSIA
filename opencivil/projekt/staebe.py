@@ -237,8 +237,11 @@ class StabquerschnittBasis(Beschreibung):
     """Wie das E_eq entsteht -- es gilt nur bei ``e_modul = "e_eq"``."""
 
     @classmethod
-    def neu(cls) -> "StabquerschnittBasis":
-        """Ein frischer Querschnitt, wie die Oberflaeche ihn anlegt: ein Rechteck mit seinen Vorgaben."""
+    def neu(cls, *, sprache: str = "de") -> "StabquerschnittBasis":
+        """
+        Ein frischer Querschnitt, wie die Oberflaeche ihn anlegt: ein Rechteck
+        mit seinen Vorgaben. Er benennt nichts, ``sprache`` gilt nicht.
+        """
         return cls(masse=qs.RECHTECK.vorgaben())
 
     @property
@@ -392,7 +395,7 @@ class MitStaeben:
     diagramme: List[Any]
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> Any:
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> Any:
         """
         Ein frisches System, wie der Benutzer es angelegt bekommt: ohne
         Knoten, Linie, Lager und Querschnitt (Benutzer, 2026-10-19), aber mit
@@ -408,8 +411,8 @@ class MitStaeben:
         s = cls(kennung=kennung, name=name)
         s.stabmaterialien.append(cls.MATERIAL(kennung=s._neue_kennung("stabmaterialien"),
                                               art="beton"))
-        gzt = s.standardfaelle()
-        gzg = s.gebrauchskombination()
+        gzt = s.standardfaelle(sprache)
+        gzg = s.gebrauchskombination(sprache)
         for groesse in cls.NEUE_DIAGRAMME:
             s.diagramm(gzt, groesse)
         s.diagramm(gzg, "verschiebung")

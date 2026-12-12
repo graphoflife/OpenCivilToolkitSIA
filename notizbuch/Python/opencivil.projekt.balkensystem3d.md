@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e486fc54b67
+erzeugt: 71f0f43a70b2
 art: modul
 tags: [modul]
 ---
@@ -192,7 +192,7 @@ Lastfaelle, Kombinationen – was nicht stimmt, steht wie beim
 2D-Balkensystem in seinen Meldungen.
 
 - `BEZEICHNUNG = '3D-Balkensystem'`
-- `STAMM = 'System'`
+- `STAMM = T('System')`
 - `ACHSEN = ('x', 'y', 'z')`
 - `LAGERFELDER = ('x', 'y', 'z', 'phi_x', 'phi_y', 'phi_z')`
 - `LINIENLAGER = ('quer_y', 'quer_z', 'laengs')`
@@ -249,6 +249,7 @@ Wie in der Ebene – und der Drehwinkel so, dass der Querschnitt steht wie vorhe
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.balkensystem]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.faelle]]

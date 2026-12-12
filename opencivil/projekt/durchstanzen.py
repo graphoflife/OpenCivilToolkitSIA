@@ -30,6 +30,7 @@ from dataclasses import dataclass, field
 from typing import Iterator, List, Sequence
 
 from opencivil.core.einheiten import KN, KN_PRO_M2, KNM_PRO_M, M, MM
+from opencivil.core.sprache import T
 from opencivil.durchstanzen.bereiche import Seite, d_bei
 from opencivil.durchstanzen.flaeche import Lage, Stuetzenform
 from opencivil.durchstanzen.stelle import (
@@ -87,7 +88,7 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
     """Eine Durchstanzstelle -- siehe Dateikopf. Gezeichnet in mm."""
 
     BEZEICHNUNG = "Durchstanzen"
-    STAMM = "Stütze"
+    STAMM = T("Stütze")
     VORGABEN = VORGABEN
     KNOTEN = GrundrissknotenEintrag
     TEILE = TEILE
@@ -171,7 +172,7 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
     plattenbereiche: List[PlattenbereichEintrag] = field(default_factory=list)
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> "DurchstanzEintrag":
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "DurchstanzEintrag":
         """Eine frische Stelle, wie die Oberflaeche sie anlegt -- die Materialien setzt sie."""
         return cls(kennung=kennung, name=name)
 

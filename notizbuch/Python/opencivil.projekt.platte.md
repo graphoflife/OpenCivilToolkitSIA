@@ -1,5 +1,5 @@
 ---
-erzeugt: fc86f655eed0
+erzeugt: d16719874110
 art: modul
 tags: [modul]
 ---
@@ -182,7 +182,7 @@ gezeichneten Querschnitt gleich angibt, steht in der Grundlage
 ([[opencivil.projekt.eintraege#Querschnittsangaben|Querschnittsangaben]]).
 
 - `BEZEICHNUNG = 'Platte'`
-- `STAMM = 'Platte'`
+- `STAMM = T('Platte')`
 - `beton: str = materialfeld('beton')` – Leer, solange keiner gewaehlt ist – etwa in der Sandbox eines Projekts ohne Beton: dann rechnet die Platte nicht, das Projekt schon.
 - `stahl: str = materialfeld('betonstahl')` – Der Betonstahl der Platte: aller vier Lagen und der Bügel – einer für alle (Benutzer, 2026-10-24).
 - `h: float = bereich(300.0, heisst='Dicke h', einheit=MM, ueber=0.0)`
@@ -331,7 +331,7 @@ sich hier.
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='', durchmesser: float=12.0) -> 'QuerschnittEintrag'
+def neu(cls, kennung: str='', name: str='', durchmesser: float=12.0, *, sprache: str='de') -> 'QuerschnittEintrag'
 ```
 
 Eine frische Platte, wie sie der Benutzer angelegt bekommt.
@@ -356,12 +356,14 @@ Kraft: eine neue Zeile bringt keine Einwirkung mit (Benutzer,
 
 - [[opencivil.bewehrungssuche.laengs]]
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.fallnamen]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
+- [[opencivil.projekt.namen]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.platte]]
 - [[opencivil.querschnitt.zugseite]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9f60b23d220c
+erzeugt: 878286981219
 art: modul
 tags: [modul]
 ---
@@ -119,15 +119,17 @@ def als_dict(self) -> dict
 
 ```python
 @classmethod
-def frisch(cls, materialien: Iterable[Any]=()) -> Any
+def frisch(cls, materialien: Iterable[Any]=(), sprache: str='de') -> Any
 ```
 
 Ein frischer Eintrag dieser Klasse, wie die Oberflaeche ihn anlegt:
 ueber `neu`, wo die Klasse eines hat – eine Platte mit ihren
 Lagen, ein Grundbruch mit einer Kombination –, sonst mit ihren
-Vorgaben. Aus `materialien` bekommt jedes Materialfeld das erste
-seiner Art ([[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]]).
-Kennung und Name bleiben leer: sie setzt, wer anlegt.
+Vorgaben. Was `neu` darin benennt – «Schicht 1», «Eigengewicht»
+–, heisst in `sprache`; darum nimmt jedes `neu` sie. Aus
+`materialien` bekommt jedes Materialfeld das erste seiner Art
+([[opencivil.projekt.materialfelder#ersten_setzen|ersten_setzen]]). Kennung und
+Name bleiben leer: sie setzt, wer anlegt.
 
 #### Beschreibung.aus_dict
 

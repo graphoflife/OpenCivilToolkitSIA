@@ -1,5 +1,5 @@
 ---
-erzeugt: 9ad2d86e9eff
+erzeugt: 9aa6413fa5d3
 art: modul
 tags: [modul]
 ---
@@ -361,7 +361,7 @@ stimmt – auch zwei Faelle gleichen Namens –, steht in seinen Meldungen
 ([[opencivil.projekt.balkensystem#BalkensystemEintrag|modell]]), und die anderen Bauteile rechnen weiter.
 
 - `BEZEICHNUNG = 'Balkensystem'`
-- `STAMM = 'System'`
+- `STAMM = T('System')`
 - `kennung: str`
 - `name: str`
 - `knoten: List[SystemknotenEintrag] = field(default_factory=list)`
@@ -422,6 +422,7 @@ Ein Stahlprofil aus der Tabelle, «HEB 300» – gebogen um `achse`, y die stark
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.beton]]

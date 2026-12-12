@@ -1,5 +1,5 @@
 ---
-erzeugt: 58b9a5a43204
+erzeugt: 3387abccef58
 art: modul
 tags: [modul]
 ---
@@ -29,7 +29,7 @@ class SkriptEintrag(Beschreibung)
 Ein Skript: Name und Code.
 
 - `BEZEICHNUNG = 'Skript'`
-- `STAMM = 'Skript'`
+- `STAMM = T('Skript')`
 - `kennung: str`
 - `name: str = ''`
 - `code: str = ''`
@@ -38,7 +38,7 @@ Ein Skript: Name und Code.
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> 'SkriptEintrag'
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'SkriptEintrag'
 ```
 
 Ein neues Skript, mit der [[opencivil.projekt.skript#Konstanten|VORLAGE]] darin.
@@ -50,6 +50,7 @@ Ein neues Skript, mit der [[opencivil.projekt.skript#Konstanten|VORLAGE]] darin.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.eintraege]]
 
 ## Gebraucht von

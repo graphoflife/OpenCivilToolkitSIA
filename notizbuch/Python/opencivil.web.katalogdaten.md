@@ -1,5 +1,5 @@
 ---
-erzeugt: fcb94bd74195
+erzeugt: 7c04db8852b5
 art: modul
 tags: [modul]
 ---
@@ -38,7 +38,7 @@ und der Spannstahl.
 ### _vorlage
 
 ```python
-def _vorlage(cls: type) -> Dict[str, Any]
+def _vorlage(cls: type, sprache: str) -> Dict[str, Any]
 ```
 
 Wie ein frischer Eintrag dieser Klasse aussieht ([[opencivil.projekt.eintraege#Beschreibung.frisch|Beschreibung.frisch]])
@@ -47,7 +47,7 @@ Wie ein frischer Eintrag dieser Klasse aussieht ([[opencivil.projekt.eintraege#B
 ### _neues_projekt
 
 ```python
-def _neues_projekt() -> Dict[str, Any]
+def _neues_projekt(sprache: str) -> Dict[str, Any]
 ```
 
 Ein neues Projekt der Mappe, wie «+» oben links es anlegt: mit dem ersten
@@ -66,10 +66,12 @@ Werten, die die Beschreibung fuer diese Wahlen kennt.
 ### katalog
 
 ```python
-def katalog() -> dict
+def katalog(sprache: str='de') -> dict
 ```
 
-Alles, was die Oberflaeche zum Aufbau ihrer Auswahlfelder braucht.
+Alles, was die Oberflaeche zum Aufbau ihrer Auswahlfelder braucht – die
+Vorlagen frischer Eintraege mit den Namen, die das Werkzeug vergibt, in
+`sprache`.
 
 ### _erzeugnis_dict
 

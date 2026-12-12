@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 from typing import Iterator, List
 
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M3, KPA, M
+from opencivil.core.sprache import T
 from opencivil.geotechnik.fundament import VORGABEN
 from opencivil.geotechnik.verhalten import Verhalten, fehlende_festigkeit
 from opencivil.projekt.boden import Festigkeitswerte
@@ -41,6 +42,7 @@ from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
+from opencivil.projekt.namen import erster_name
 
 
 @dataclass
@@ -66,7 +68,7 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
     """
 
     BEZEICHNUNG = "Grundbruch"
-    STAMM = "Fundament"
+    STAMM = T("Fundament")
     VORGABEN = VORGABEN
 
     kennung: str
@@ -147,10 +149,10 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
     kombinationen: List[GrundbruchkombinationEintrag] = field(default_factory=list)
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> "GrundbruchEintrag":
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "GrundbruchEintrag":
         """Ein frischer Grundbruch, wie die Oberflaeche ihn anlegt: mit einer Kombination."""
-        return cls(kennung=kennung, name=name,
-                   kombinationen=[GrundbruchkombinationEintrag(name="Kombination 1")])
+        return cls(kennung=kennung, name=name, kombinationen=[GrundbruchkombinationEintrag(
+            name=erster_name(T("Kombination"), sprache))])
 
     def kombination(self, name: str, *, N_Ed: float, T_Ed: float = 0.0
                     ) -> GrundbruchkombinationEintrag:

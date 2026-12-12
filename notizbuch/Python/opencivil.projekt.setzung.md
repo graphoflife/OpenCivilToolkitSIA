@@ -1,5 +1,5 @@
 ---
-erzeugt: 3ffbdd942871
+erzeugt: c6ad18957644
 art: modul
 tags: [modul]
 ---
@@ -56,7 +56,7 @@ class SetzungEintrag(BauteilEintrag)
 Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 
 - `BEZEICHNUNG = 'Setzung'`
-- `STAMM = 'Fundament'`
+- `STAMM = T('Fundament')`
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
@@ -74,7 +74,7 @@ Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> 'SetzungEintrag'
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'SetzungEintrag'
 ```
 
 Eine frische Berechnung, wie die Oberflaeche sie anlegt: mit einer Schicht.
@@ -91,9 +91,11 @@ Eine Schicht unten anfügen – Dicke in m, M_E-Werte in MN/m².
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
+- [[opencivil.projekt.namen]]
 
 ## Gebraucht von
 

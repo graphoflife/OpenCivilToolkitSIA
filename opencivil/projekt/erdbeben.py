@@ -28,10 +28,12 @@ from dataclasses import dataclass, field
 from typing import List
 
 from opencivil.core.einheiten import KN, M, S
+from opencivil.core.sprache import T
 from opencivil.erdbeben.ersatzkraft import JE_GESCHOSS, VORGABEN, Schwingzeit
 from opencivil.erdbeben.standort import Baugrundklasse, Bauwerksklasse, Erdbebenzone, Standort
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.felder import bereich
+from opencivil.projekt.namen import erster_name
 
 
 @dataclass(kw_only=True)
@@ -92,7 +94,7 @@ class ErdbebenEintrag(Standortwerte, BauteilEintrag):
     """Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2)."""
 
     BEZEICHNUNG = "Erdbeben"
-    STAMM = "Gebäude"
+    STAMM = T("Gebäude")
     VORGABEN = VORGABEN
 
     kennung: str
@@ -121,9 +123,10 @@ class ErdbebenEintrag(Standortwerte, BauteilEintrag):
     """Von unten nach oben, ab der Einspannung."""
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> "ErdbebenEintrag":
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "ErdbebenEintrag":
         """Ein frisches Gebaeude, wie die Oberflaeche es anlegt: ein Geschoss ohne Kern."""
-        return cls(kennung=kennung, name=name, geschosse=[GeschossEintrag(name="Geschoss 1")])
+        return cls(kennung=kennung, name=name,
+                   geschosse=[GeschossEintrag(name=erster_name(T("Geschoss"), sprache))])
 
     def bezuege(self) -> List[str]:
         """Die Querschnittsanalysen, die ein Geschoss als Kern nimmt."""

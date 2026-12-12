@@ -1,5 +1,5 @@
 ---
-erzeugt: c470a8679734
+erzeugt: a6994b72e59f
 art: modul
 tags: [modul]
 ---
@@ -62,7 +62,7 @@ der Boden traegt, erbt es von [[opencivil.projekt.boden#Festigkeitswerte|Festigk
 wie Pfahl und Boeschung.
 
 - `BEZEICHNUNG = 'Grundbruch'`
-- `STAMM = 'Fundament'`
+- `STAMM = T('Fundament')`
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
@@ -87,7 +87,7 @@ wie Pfahl und Boeschung.
 
 ```python
 @classmethod
-def neu(cls, kennung: str='', name: str='') -> 'GrundbruchEintrag'
+def neu(cls, kennung: str='', name: str='', *, sprache: str='de') -> 'GrundbruchEintrag'
 ```
 
 Ein frischer Grundbruch, wie die Oberflaeche ihn anlegt: mit einer Kombination.
@@ -131,6 +131,7 @@ Kombinationen soll sich oeffnen und korrigieren lassen.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.boden]]
@@ -139,6 +140,7 @@ Kombinationen soll sich oeffnen und korrigieren lassen.
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]
 - [[opencivil.projekt.meldung]]
+- [[opencivil.projekt.namen]]
 
 ## Gebraucht von
 

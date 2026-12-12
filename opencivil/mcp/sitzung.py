@@ -115,7 +115,7 @@ class Sitzung:
         """Eine neue Mappe mit einem neuen Projekt, noch ohne Datei."""
         self._nichts_verlieren(verwerfen)
         self.mappe, self.gewaehlt, self.pfad, self.ungespeichert = (
-            Mappe([neues_projekt(())]), 0, None, False)
+            Mappe([neues_projekt((), self.sprache)]), 0, None, False)
 
     def speichern(self, pfad: str = "", *, ueberschreiben: bool = False) -> Tuple[Path, Optional[Path]]:
         """
@@ -167,7 +167,7 @@ class Sitzung:
     def projekt_anlegen(self, name: str = "") -> Projekt:
         """Ein neues Projekt hinter den anderen, gleich gewaehlt -- wie «+» der Projektreihe."""
         mappe = self.offen()
-        projekt = neues_projekt(p.name for p in mappe.projekte)
+        projekt = neues_projekt((p.name for p in mappe.projekte), self.sprache)
         if name:
             projekt.name = name
         Mappe([*mappe.projekte, projekt]).pruefen()
@@ -270,14 +270,14 @@ class Sitzung:
 # ===========================================================================
 
 
-def neues_projekt(namen: Iterable[str]) -> Projekt:
+def neues_projekt(namen: Iterable[str], sprache: str = "de") -> Projekt:
     """
     Ein neues Projekt, wie «+» der Projektreihe es anlegt (web/js/projekte.js):
     «Projekt 1» oder die naechste freie Nummer, mit dem ersten Beton und
-    Stahl und mit den Sandboxen.
+    Stahl und mit den Sandboxen -- was es benennt, in ``sprache``.
     """
-    projekt = Projekt.neu(naechster_name(Projekt.STAMM, namen))
-    projekt.sandboxen_anlegen()
+    projekt = Projekt.neu(naechster_name(Projekt.STAMM, namen, sprache=sprache))
+    projekt.sandboxen_anlegen(sprache=sprache)
     return projekt
 
 

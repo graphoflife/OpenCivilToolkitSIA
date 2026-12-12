@@ -44,6 +44,7 @@ from dataclasses import dataclass, field
 from typing import List
 
 from opencivil.core.einheiten import GRAD, KN_PRO_M, KN_PRO_M2, KNM_PRO_RAD, M, N_PRO_MM2
+from opencivil.core.sprache import T
 from opencivil.projekt.balkensystem import (
     EIGENES_MATERIAL, KnotenlastEintrag, Lagerhalt, StablastEintrag, StabmaterialEintrag,
     StatikdiagrammEintrag, federfeld,
@@ -201,7 +202,7 @@ class Balkensystem3dEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     """
 
     BEZEICHNUNG = "3D-Balkensystem"
-    STAMM = "System"
+    STAMM = T("System")
     ACHSEN = ("x", "y", "z")
     LAGERFELDER = ("x", "y", "z", "phi_x", "phi_y", "phi_z")
     LINIENLAGER = ("quer_y", "quer_z", "laengs")

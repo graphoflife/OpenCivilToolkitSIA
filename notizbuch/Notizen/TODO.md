@@ -42,7 +42,8 @@ Datenfassung bleibt 1.
       Pyodide, MCP, Konsole, `ergebnis.py`, babel je Sprache (2026-12-12)
 - [x] 6.4 Schlüssel und Anzeige trennen: Gruppen, Beispiele, «Mitte» der
       Setzung (2026-12-12)
-- [ ] 6.5 Namen, die das Werkzeug vergibt, in der gewählten Sprache
+- [x] 6.5 Namen, die das Werkzeug vergibt, in der gewählten Sprache
+      (2026-12-12)
 - [ ] 6.6 Seite und Programm: `sprache.js`, `t()`, der Schalter, die
       Tafeln der Seite, «Was ist neu» je Sprache, die Sprache im Programm
 - [ ] 6.7 Werkzeuge (`sprache_umschreiben`, `sprache_nachziehen`, dazu

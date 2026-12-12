@@ -41,6 +41,7 @@ from dataclasses import dataclass, field
 from typing import Any, Iterator, List
 
 from opencivil.core.einheiten import KN, KN_PRO_M3, KNM, KPA, M, MM, MN_PRO_M2
+from opencivil.core.sprache import T
 from opencivil.geotechnik.verhalten import fehlende_festigkeit
 from opencivil.pfahl.boden import Mantel
 from opencivil.pfahl.pfahl import (
@@ -54,6 +55,7 @@ from opencivil.projekt.felder import bereich
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import materialfeld, wenn
 from opencivil.projekt.meldung import ProjektFehler
+from opencivil.projekt.namen import erster_name
 
 
 @dataclass
@@ -112,7 +114,7 @@ class PfahlEintrag(BauteilEintrag):
     """Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen -- siehe Dateikopf."""
 
     BEZEICHNUNG = "Pfahl"
-    STAMM = "Pfahl"
+    STAMM = T("Pfahl")
     VORGABEN = VORGABEN
 
     kennung: str
@@ -176,11 +178,12 @@ class PfahlEintrag(BauteilEintrag):
     kombinationen: List[PfahlkombinationEintrag] = field(default_factory=list)
 
     @classmethod
-    def neu(cls, kennung: str = "", name: str = "") -> "PfahlEintrag":
+    def neu(cls, kennung: str = "", name: str = "", *, sprache: str = "de") -> "PfahlEintrag":
         """Ein frischer Pfahl, wie die Oberflaeche ihn anlegt: mit einer Schicht und einer Kombination."""
         return cls(kennung=kennung, name=name,
-                   schichten=[PfahlschichtEintrag(name="Schicht 1")],
-                   kombinationen=[PfahlkombinationEintrag(name="Kombination 1")])
+                   schichten=[PfahlschichtEintrag(name=erster_name(T("Schicht"), sprache))],
+                   kombinationen=[PfahlkombinationEintrag(
+                       name=erster_name(T("Kombination"), sprache))])
 
     @property
     def schichten_tragen(self) -> bool:

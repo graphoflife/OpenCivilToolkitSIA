@@ -50,6 +50,7 @@ from opencivil.core.einheiten import (
     KG_PRO_M3, KN, KN_PRO_M, KN_PRO_M2, KNM, KNM_PRO_M, KNM_PRO_RAD, M, N_PRO_MM2, PROZENT,
     Einheit,
 )
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.material.basis import Baustoffart
 from opencivil.material.beton import ERSTER_BETON, sortenwerte
@@ -384,7 +385,7 @@ class BalkensystemEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     """
 
     BEZEICHNUNG = "Balkensystem"
-    STAMM = "System"
+    STAMM = T("System")
 
     kennung: str
     name: str
