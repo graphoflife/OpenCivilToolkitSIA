@@ -1,5 +1,5 @@
 ---
-erzeugt: 9aa6413fa5d3
+erzeugt: c6d6e5b5b3b4
 art: modul
 tags: [modul]
 ---
@@ -298,7 +298,7 @@ des Projekts (`stoff`) – E und Dichte von ihm, siehe
 [[opencivil.stabwerk.rechnung#Konstanten|STABKENNWERTE]] – oder ein eigenes
 mit `E` und `rho` von Hand.
 
-- `IM_ORT = 'Material'`
+- `IM_ORT = T('Material')`
 - `kennung: str = ''`
 - `art: str = einer_von(STABMATERIALARTEN, 'beton')`
 - `stoff: str = materialfeld(*AUS_DEM_PROJEKT, wirkt=wenn('art', *AUS_DEM_PROJEKT))` – Die Kennung des Betons, Baustahls oder Holzes im Projekt (`b1`, `st1`, `h1`), von der Art `art` – nicht bei `eigen`. Es wirkt auch, wo es gerade keinen Stab traegt: wer es loescht, liesse es ins Leere zeigen, und spaetestens die naechste Aenderung machte daraus einen Fehler beim Rechnen.
@@ -343,7 +343,7 @@ Ein Diagramm der Statik-Analyse (Benutzer, 2026-10-23): ein Fall und was
 es von ihm zeigt. Gerechnet wird damit nichts – das System rechnet jeden
 Fall; die Liste sagt nur, welche Diagramme rechts stehen.
 
-- `IM_ORT = 'Diagramm'`
+- `IM_ORT = T('Diagramm')`
 - `fall: str = ''` – Die Kennung eines Lastfalls (`LF1`) oder einer Kombination (`LK1`).
 - `groesse: str = einer_von(DIAGRAMMGROESSEN, 'M')`
 
@@ -360,7 +360,7 @@ Ohne Regeln, die das ganze Projekt aufhielten: was an einem System nicht
 stimmt – auch zwei Faelle gleichen Namens –, steht in seinen Meldungen
 ([[opencivil.projekt.balkensystem#BalkensystemEintrag|modell]]), und die anderen Bauteile rechnen weiter.
 
-- `BEZEICHNUNG = 'Balkensystem'`
+- `BEZEICHNUNG = T('Balkensystem')`
 - `STAMM = T('System')`
 - `kennung: str`
 - `name: str`

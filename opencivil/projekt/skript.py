@@ -37,7 +37,7 @@ plt.legend()
 class SkriptEintrag(Beschreibung):
     """Ein Skript: Name und Code."""
 
-    BEZEICHNUNG = "Skript"
+    BEZEICHNUNG = T("Skript")
     STAMM = T("Skript")
 
     kennung: str

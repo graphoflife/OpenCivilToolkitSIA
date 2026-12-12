@@ -80,7 +80,7 @@ class DeckenknotenEintrag(Beschreibung):
 class PlattenlastEintrag(Beschreibung):
     """Eine Flaechenlast auf der ganzen Platte, an der sie steht, in einem Lastfall."""
 
-    IM_ORT = "Last"
+    IM_ORT = T("Last")
 
     lastfall: str = ""
     wert: float = bereich(2.0, heisst="q", einheit=KN_PRO_M2)
@@ -259,7 +259,7 @@ class DeckendiagrammEintrag(Beschreibung):
     rechts stehen.
     """
 
-    IM_ORT = "Diagramm"
+    IM_ORT = T("Diagramm")
 
     fall: str = ""
     """Die Kennung eines Lastfalls (``LF1``) oder einer Kombination (``LK1``)."""
@@ -289,7 +289,7 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
     """
 
-    BEZEICHNUNG = "Decke"
+    BEZEICHNUNG = T("Decke")
     STAMM = T("Decke")
     KNOTEN = DeckenknotenEintrag
     TEILE = TEILE

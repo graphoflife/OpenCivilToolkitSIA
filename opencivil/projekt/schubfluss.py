@@ -27,6 +27,7 @@ from dataclasses import dataclass
 from typing import Dict
 
 from opencivil.core.einheiten import KN, KNM
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.nachweis.rechenwahl import FASERARTEN
 from opencivil.projekt.eintraege import Beschreibung, JeMaterial
@@ -48,7 +49,7 @@ class SchnittEintrag(Beschreibung):
     Teil, den sie abtrennt. Gerechnet wird mit ihm nur der Schubfluss.
     """
 
-    IM_ORT = "Schnitt"
+    IM_ORT = T("Schnitt")
 
     kennung: str = ""
     von: str = ""
@@ -67,7 +68,7 @@ class SchubflussfallEintrag(Beschreibung, JeMaterial):
     rechnet (:class:`~opencivil.projekt.eintraege.JeMaterial`).
     """
 
-    IM_ORT = "Schubfluss"
+    IM_ORT = T("Schubfluss")
 
     name: str
     N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)

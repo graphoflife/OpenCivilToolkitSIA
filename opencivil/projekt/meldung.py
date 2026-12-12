@@ -12,13 +12,61 @@ es nicht gibt (:func:`unbekanntes_feld`).
 Wer nur melden will, braucht den Leser nicht. Bis 2026-12-11 stand das
 alles in :mod:`~opencivil.projekt.lesen`, und wer nur einen Fehler werfen
 wollte, hing am ganzen Leser.
+
+DER ORT:
+Ein :class:`Ort` ist ein Text, «Pfahl 'P', Schicht 2», der seine Stufen
+behält: (Pfahl 'P', Schicht 2). Als ``str`` deutsch wie bisher; in einer
+anderen Sprache je Stufe übersetzt, «Pieu «P», couche 2». Wer den Grund an
+seiner Stelle braucht (:meth:`ProjektFehler.grund_bei`) oder ein Projekt
+voranstellt (:func:`im_projekt`), vergleicht Stufen. Bis 2026-12-12 war
+der Ort fertiger deutscher Text, und beide schnitten darin.
 """
 
 from __future__ import annotations
 
 import difflib
 from contextlib import contextmanager
-from typing import Any, Iterable, Iterator, Mapping, Optional
+from typing import Any, Iterable, Iterator, Mapping, Optional, Tuple
+
+from opencivil.core.sprache import T, ohne_punkt
+from opencivil.core.sprache.text import Verbunden
+
+
+class Ort(Verbunden):
+    """
+    Wo etwas steht, Stufe für Stufe: «Platte 'Decke'», «Pfahl 'P', Schicht
+    2». Leer, wo es das ganze Projekt betrifft.
+    """
+
+    __slots__ = ()
+
+    def __new__(cls, *stufen: str) -> "Ort":
+        return super().__new__(cls, [s for s in stufen if s], ", ")
+
+    @property
+    def stufen(self) -> Tuple[str, ...]:
+        return self.teile
+
+
+def ort_aus(wo: str) -> Ort:
+    """
+    ``wo`` als :class:`Ort`. Ein gewöhnlicher Text hat seine Stufen
+    zwischen «, », wie ein Ort als Text: «Pfahl 'P', Schicht 2».
+    """
+    if isinstance(wo, Ort):
+        return wo
+    return Ort(*wo.split(", ")) if type(wo) is str else Ort(wo)
+
+
+def ort_unter(wo: str, stufe: str) -> Ort:
+    """Der Ort einer Stufe unter ``wo``: unter «Pfahl 'P'» «Pfahl 'P', Schicht 2»."""
+    return Ort(*ort_aus(wo).stufen, stufe)
+
+
+#: Wie eine Meldung Ort und Grund verbindet: «Platte 'Decke': noch keine Bewehrung.»
+def gemeldet(wo: str, grund: str) -> str:
+    """«{wo}: {grund}» -- ohne Ort der Grund allein."""
+    return T("{wo}: {grund}", wo=wo, grund=grund) if wo else grund
 
 
 class ProjektFehler(Exception):
@@ -44,9 +92,9 @@ class ProjektFehler(Exception):
     """
 
     def __init__(self, grund: str, *, wo: str = "", falsch: bool = False) -> None:
-        super().__init__(f"{wo}: {grund}" if wo else grund)
+        self.wo = ort_aus(wo)
+        super().__init__(gemeldet(self.wo, grund))
         self.grund = grund
-        self.wo = wo
         self.falsch = falsch
 
     def grund_bei(self, wo: str) -> str:
@@ -55,13 +103,14 @@ class ProjektFehler(Exception):
         dort nur der Grund, unter ihr mit dem Rest des Orts -- «Schicht 2:
         …» bei «Pfahl 'P'» --, anderswo die ganze Meldung.
         """
-        if self.wo == wo:
+        eigene, dort = self.wo.stufen, ort_aus(wo).stufen
+        if eigene == dort:
             text = self.grund
-        elif self.wo.startswith(f"{wo}, "):
-            text = f"{self.wo[len(wo) + 2:]}: {self.grund}"
+        elif eigene[:len(dort)] == dort:
+            text = gemeldet(Ort(*eigene[len(dort):]), self.grund)
         else:
-            text = str(self)
-        return text.removesuffix(".")
+            text = self.args[0]
+        return ohne_punkt(text)
 
 
 def falsch_wenn(grund: str, wo: str) -> Iterator[ProjektFehler]:
@@ -89,22 +138,28 @@ def unbekanntes_feld(wo: str, name: Any, felder: Iterable[str]) -> ProjektFehler
     derselbe Satz.
     """
     aehnlich = difflib.get_close_matches(str(name), list(felder), n=1)
-    return ProjektFehler(f"ein Feld '{name}' gibt es nicht."
-                         + (f" Gemeint ist vielleicht '{aehnlich[0]}'?" if aehnlich else ""), wo=wo)
+    if aehnlich:
+        return ProjektFehler(T("ein Feld '{name}' gibt es nicht. Gemeint ist vielleicht "
+                               "'{gemeint}'?", name=name, gemeint=aehnlich[0]), wo=wo)
+    return ProjektFehler(T("ein Feld '{name}' gibt es nicht.", name=name), wo=wo)
 
 
-def ort(cls: type, roh: Any) -> str:
+def ort(cls: type, roh: Any) -> Ort:
     """
     Wie ein Eintrag fuer sich in Meldungen heisst: «Platte 'Decke'», ohne
     Namen mit seiner Kennung, sonst nur seine Art.
     """
     bezeichnung = getattr(cls, "BEZEICHNUNG", cls.__name__)
     if not isinstance(roh, Mapping):
-        return bezeichnung
-    return _benannt(bezeichnung, roh.get("name"), roh.get("kennung")) or bezeichnung
+        return Ort(bezeichnung)
+    return Ort(_benannt(bezeichnung, roh.get("name"), roh.get("kennung")) or bezeichnung)
 
 
-def projekt_ort(roh: Any, i: int) -> str:
+#: Wie ein Projekt in einem Ort heisst, ohne Namen und Nummer.
+PROJEKT = T("Projekt")
+
+
+def projekt_ort(roh: Any, i: int) -> Ort:
     """
     Wie das Projekt an Stelle ``i`` einer Mappe in Meldungen heisst, aus der
     Datei: «Projekt 'Halle'», ohne Namen «Projekt 2». Fuer die Fehler der
@@ -112,7 +167,7 @@ def projekt_ort(roh: Any, i: int) -> str:
     (:mod:`~opencivil.projekt.datenfassung`).
     """
     name = roh.get("name") if isinstance(roh, Mapping) else None
-    return _benannt("Projekt", name, None) or f"Projekt {i + 1}"
+    return Ort(_benannt(PROJEKT, name, None) or T("Projekt {nummer}", nummer=i + 1))
 
 
 @contextmanager
@@ -126,16 +181,14 @@ def im_projekt(wer: str) -> Iterator[None]:
     try:
         yield
     except ProjektFehler as fehler:
-        wo = fehler.wo
-        for eigen in (wer, "Projekt"):
-            if wo == eigen or wo.startswith(f"{eigen}, "):
-                raise ProjektFehler(fehler.grund, wo=wer + wo[len(eigen):],
-                                    falsch=fehler.falsch) from None
-        raise ProjektFehler(fehler.grund, wo=f"{wer}, {wo}" if wo else wer,
+        stufen, projekt = fehler.wo.stufen, ort_aus(wer).stufen
+        if stufen[:1] in (projekt, (PROJEKT,)):
+            stufen = stufen[1:]
+        raise ProjektFehler(fehler.grund, wo=Ort(*projekt, *stufen),
                             falsch=fehler.falsch) from None
 
 
-def ort_von(eintrag: Any) -> str:
+def ort_von(eintrag: Any) -> Ort:
     """
     :func:`ort` eines gelesenen Eintrags -- ein Material heisst nach seiner
     Anzeige, ohne eigenen Namen nach der Sorte.
@@ -144,7 +197,7 @@ def ort_von(eintrag: Any) -> str:
     return ort(type(eintrag), {"name": name, "kennung": eintrag.kennung})
 
 
-def element_ort(element: Any, cls: type, wo: str, feld: str, i: int) -> str:
+def element_ort(element: Any, cls: type, wo: str, feld: str, i: int) -> Ort:
     """
     Wie das Element ``i`` der Liste ``feld`` in Meldungen heisst -- aus der
     Datei, vor dem Lesen. Auch fuer ein neues, das Python anlegt
@@ -156,13 +209,13 @@ def element_ort(element: Any, cls: type, wo: str, feld: str, i: int) -> str:
     return _ort(cls, element.get("name"), element.get("kennung"), wo, feld, i)
 
 
-def gebauter_ort(element: Any, wo: str, feld: str, i: int) -> str:
+def gebauter_ort(element: Any, wo: str, feld: str, i: int) -> Ort:
     """Wie ein gebautes Listenelement in Meldungen heisst -- wie :func:`element_ort` vor dem Lesen."""
     return _ort(type(element), getattr(element, "name", None),
                 getattr(element, "kennung", None), wo, feld, i)
 
 
-def _ort(cls: type, name: Any, kennung: Any, wo: str, feld: str, i: int) -> str:
+def _ort(cls: type, name: Any, kennung: Any, wo: str, feld: str, i: int) -> Ort:
     """
     Ein Bauteil oder Material heisst wie in der Oberflaeche -- «Platte 'Decke'»,
     und dort beginnt der Ort neu; alles darin mit seinem Namen, davor das
@@ -179,21 +232,26 @@ def _ort(cls: type, name: Any, kennung: Any, wo: str, feld: str, i: int) -> str:
     """
     bezeichnung = getattr(cls, "BEZEICHNUNG", None)
     if bezeichnung:
-        return _benannt(bezeichnung, name, kennung) or f"{bezeichnung} {i + 1}"
+        return Ort(_benannt(bezeichnung, name, kennung) or _nummer(bezeichnung, i))
     im_ort = getattr(cls, "IM_ORT", None)
     if isinstance(name, str) and name.strip():
-        return f"{wo}, {im_ort or feld} '{name}'"
+        return ort_unter(wo, T("{art} '{name}'", art=im_ort or feld, name=name))
     if im_ort:
-        return f"{wo}, {im_ort} {i + 1}"
+        return ort_unter(wo, _nummer(im_ort, i))
     if isinstance(kennung, str) and kennung:
-        return f"{wo}, {kennung}"
-    return f"{wo}, {feld} {i + 1}"
+        return ort_unter(wo, kennung)
+    return ort_unter(wo, _nummer(feld, i))
+
+
+def _nummer(art: str, i: int) -> str:
+    """«Lage 2»: das Element ``i`` einer Liste, nach seinem Wort und seiner Nummer."""
+    return T("{art} {nummer}", art=art, nummer=i + 1)
 
 
 def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]:
     """«Platte 'Decke'», ohne Namen «Platte q1» -- ``None`` ohne beides."""
     if isinstance(name, str) and name.strip():
-        return f"{bezeichnung} '{name}'"
+        return T("{art} '{name}'", art=bezeichnung, name=name)
     if isinstance(kennung, str) and kennung:
-        return f"{bezeichnung} {kennung}"
+        return T("{art} {kennung}", art=bezeichnung, kennung=kennung)
     return None

@@ -1,5 +1,5 @@
 ---
-erzeugt: d16719874110
+erzeugt: 7e1b6e4cc5c4
 art: modul
 tags: [modul]
 ---
@@ -81,7 +81,7 @@ class LageEintrag(Beschreibung)
 
 Eine der vier Lagen – ihr Stahl ist der der Platte.
 
-- `IM_ORT = 'Lage'`
+- `IM_ORT = T('Lage')`
 - `grund: PostenEintrag = teil(PostenEintrag, heisst='Grund')`
 - `zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst='Zulage')`
 - `unguenstig: bool = True` – Ob die inneren Kanten von Grundbewehrung und Zulage fluchten – siehe [[opencivil.querschnitt.platte#Bewehrungslage|opencivil.querschnitt.platte.Bewehrungslage]].
@@ -181,7 +181,7 @@ Eine Stahlbeton-Platte mit genau vier Bewehrungslagen. Was sie mit dem
 gezeichneten Querschnitt gleich angibt, steht in der Grundlage
 ([[opencivil.projekt.eintraege#Querschnittsangaben|Querschnittsangaben]]).
 
-- `BEZEICHNUNG = 'Platte'`
+- `BEZEICHNUNG = T('Platte')`
 - `STAMM = T('Platte')`
 - `beton: str = materialfeld('beton')` – Leer, solange keiner gewaehlt ist – etwa in der Sandbox eines Projekts ohne Beton: dann rechnet die Platte nicht, das Projekt schon.
 - `stahl: str = materialfeld('betonstahl')` – Der Betonstahl der Platte: aller vier Lagen und der Bügel – einer für alle (Benutzer, 2026-10-24).

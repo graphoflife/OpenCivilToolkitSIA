@@ -1,5 +1,5 @@
 ---
-erzeugt: 06fd74ef6b7b
+erzeugt: 7298c0ef98ff
 art: modul
 tags: [modul]
 ---
@@ -85,7 +85,7 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag)
 
 Eine Durchstanzstelle – siehe Dateikopf. Gezeichnet in mm.
 
-- `BEZEICHNUNG = 'Durchstanzen'`
+- `BEZEICHNUNG = T('Durchstanzen')`
 - `STAMM = T('Stütze')`
 - `VORGABEN = VORGABEN`
 - `KNOTEN = GrundrissknotenEintrag`

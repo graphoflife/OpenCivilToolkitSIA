@@ -35,6 +35,7 @@ from dataclasses import dataclass
 from typing import Tuple
 
 from opencivil.core.einheiten import MM, MM2_PRO_M
+from opencivil.core.sprache import T
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.materialfelder import materialfeld
@@ -49,7 +50,7 @@ RIPPEN_BIS = 100
 class BlechdeckeEintrag(Beschreibung):
     """Eine Blechverbunddecke an einem Knoten -- siehe Dateikopf."""
 
-    IM_ORT = "Blechverbunddecke"
+    IM_ORT = T("Blechverbunddecke")
 
     kennung: str = ""
     knoten: str = ""

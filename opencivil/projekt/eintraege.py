@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, Iterable, Iterator, List, Mapping, Optio
 from opencivil.core.einheiten import (
     GRAD, KN, KN_PRO_M, KNM, M, MM, PROMILLE, PROZENT,
 )
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.basis import Baustoff, Baustoffart
@@ -229,7 +230,7 @@ class MaterialEintrag(Beschreibung):
     Vorlage.
     """
 
-    BEZEICHNUNG = "Material"
+    BEZEICHNUNG = T("Material")
 
     kennung: str
     art: Baustoffart
@@ -372,7 +373,7 @@ class KnickEintrag(Beschreibung):
     in y waere die Breite der Platte die Laenge.
     """
 
-    IM_ORT = "Knicknachweis"
+    IM_ORT = T("Knicknachweis")
 
     name: str
     N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
@@ -433,7 +434,7 @@ class VerformungsfallEintrag(Beschreibung):
     Wie ein Knickfall nur in x-Richtung.
     """
 
-    IM_ORT = "Verformungsfall"
+    IM_ORT = T("Verformungsfall")
 
     name: str
     w: float = bereich(0.0, heisst="Durchbiegung w", einheit=MM, ab=0.0)
@@ -549,7 +550,7 @@ class SpannungsfallEintrag(Beschreibung, JeMaterial):
     :class:`~opencivil.querschnitt.gesetzwahl.Rechenwahl`).
     """
 
-    IM_ORT = "Diagramm"
+    IM_ORT = T("Diagramm")
 
     name: str
     art: Analyseart = Analyseart.SCHNITTGROESSEN
@@ -605,7 +606,7 @@ class GebrauchsfallEintrag(Beschreibung):
     haeufig oder quasi-staendig ist, sagt die Liste, in der er steht.
     """
 
-    IM_ORT = "Lastfall"
+    IM_ORT = T("Lastfall")
 
     name: str
     M_Ed: float = bereich(0.0, heisst="Moment M_Ed", einheit=KNM)
@@ -854,7 +855,7 @@ class Querschnittsangaben(BauteilEintrag):
 class KombinationEintrag(Beschreibung):
     """Eine zu pruefende Schnittgroessenkombination."""
 
-    IM_ORT = "Einwirkung"
+    IM_ORT = T("Einwirkung")
 
     name: str
     M_Ed: float = bereich(0.0, heisst="Moment M_Ed", einheit=KNM)

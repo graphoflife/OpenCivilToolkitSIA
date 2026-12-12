@@ -1,5 +1,5 @@
 ---
-erzeugt: 18c60a308b5b
+erzeugt: 005f81d3737a
 art: modul
 tags: [modul]
 ---
@@ -42,7 +42,7 @@ class KnotenEintrag(Beschreibung)
 
 Ein Punkt der Zeichnung, in mm. Die Elemente verweisen mit seiner Kennung auf ihn.
 
-- `IM_ORT = 'Knoten'`
+- `IM_ORT = T('Knoten')`
 - `kennung: str = ''`
 - `y: float = bereich(0.0, heisst='y', einheit=MM)`
 - `z: float = bereich(0.0, heisst='z', einheit=MM)`
@@ -56,7 +56,7 @@ class FlaecheEintrag(Beschreibung)
 
 Ein Polygon des Querschnitts. Ohne Material ist es eine Aussparung.
 
-- `IM_ORT = 'Polygon'` – In der Zeichnung heisst eines ohne Material «Aussparung» ([[opencivil.projekt.qa_elemente#Konstanten|ARTEN]]).
+- `IM_ORT = T('Polygon')` – In der Zeichnung heisst eines ohne Material «Aussparung» ([[opencivil.projekt.qa_elemente#Konstanten|ARTEN]]).
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)` – Die Ecken als Knoten, der Reihe nach; die erste wird am Ende nicht wiederholt.
 - `material: str = materialfeld('beton', 'baustahl', 'holz')` – Kennung des Materials – Beton, Baustahl oder Holz; leer heisst Aussparung. Woraus die Flaechen sind, bestimmt die Bauweise der Analyse ([[opencivil.querschnitt.bauweise|bauweise]]).
@@ -78,7 +78,7 @@ class StabEintrag(Beschreibung)
 
 Ein einzelner Bewehrungsstab, an einem Knoten.
 
-- `IM_ORT = 'Stab'`
+- `IM_ORT = T('Stab')`
 - `kennung: str = ''`
 - `knoten: str = ''`
 - `durchmesser: float = bereich(16.0, heisst='Durchmesser', einheit=MM, ueber=0.0)`
@@ -96,7 +96,7 @@ Eine Linie von Staeben – oder eine verschmierte Stahlflaeche.
 Je Art ein eigenes Feld fuer die Menge: wer die Art wechselt und wieder
 zurueck, findet seine Zahl noch vor. Welche gilt, sagt `art`.
 
-- `IM_ORT = 'Linie'`
+- `IM_ORT = T('Linie')`
 - `kennung: str = ''`
 - `von: str = ''`
 - `bis: str = ''` – Anfang und Ende als Knoten.
@@ -124,7 +124,7 @@ Ihre Laenge ist der Hebelarm des Fachwerks – gezeichnet wird sie darum
 von Gurt zu Gurt. Die Teilung `s` gilt in Laengsrichtung des Bauteils;
 im Schnitt ist sie nicht zu sehen.
 
-- `IM_ORT = 'Wand'`
+- `IM_ORT = T('Wand')`
 - `kennung: str = ''`
 - `von: str = ''`
 - `bis: str = ''` – Anfang und Ende als Knoten. Die Richtung zaehlt: sie gibt dem Schubfluss sein Vorzeichen.
@@ -145,7 +145,7 @@ Eine Linie, die nur der Konstruktion dient: an ihr fangen, an ihr messen.
 Gerechnet wird mit ihr nicht. Geschlossene Hilfslinien lassen sich im
 Zeichenfenster zu einer Flaeche machen.
 
-- `IM_ORT = 'Hilfslinie'`
+- `IM_ORT = T('Hilfslinie')`
 - `kennung: str = ''`
 - `von: str = ''`
 - `bis: str = ''`
@@ -295,6 +295,7 @@ mit Name und Kennung, Koordinaten in mm – siehe [[opencivil.projekt.qa_element
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.blechdecken]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]

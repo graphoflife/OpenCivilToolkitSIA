@@ -1,5 +1,5 @@
 ---
-erzeugt: db683bcadbc3
+erzeugt: 3570025dd5cb
 art: modul
 tags: [modul]
 ---
@@ -160,7 +160,7 @@ nach dem Zurueckschalten stehen die alten Zahlen wieder da (Benutzer,
 und die Oberflaeche raeumte beim Umschalten ab, was [[opencivil.projekt.staebe#StabquerschnittBasis.fehler|fehler]] sonst
 abwies – dreimal nachgebessert.
 
-- `IM_ORT = 'Querschnitt'`
+- `IM_ORT = T('Querschnitt')`
 - `KENNWERTE: ClassVar[Tuple[Kennwert, ...]]` – Die Kennwerte von Hand, wie die Rechnung sie nimmt – mit ihrer Grenze.
 - `kennung: str = ''`
 - `name: str = ''`
@@ -567,6 +567,7 @@ Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.projekt.eintraege]]

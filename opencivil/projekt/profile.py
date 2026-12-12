@@ -22,6 +22,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from opencivil.core.sprache import T
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import einer_von
 from opencivil.projekt.materialfelder import materialfeld
@@ -35,7 +36,7 @@ VORGABE = "IPE 300"
 class ProfilEintrag(Beschreibung):
     """Ein Stahlprofil an einem Knoten -- siehe Dateikopf."""
 
-    IM_ORT = "Profil"
+    IM_ORT = T("Profil")
 
     kennung: str = ""
     knoten: str = ""

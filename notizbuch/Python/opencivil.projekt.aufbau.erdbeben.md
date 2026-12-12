@@ -1,5 +1,5 @@
 ---
-erzeugt: 107707f7fa47
+erzeugt: b588154581f1
 art: modul
 tags: [modul]
 ---
@@ -66,6 +66,7 @@ fehlte es nur).
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.material.basis]]

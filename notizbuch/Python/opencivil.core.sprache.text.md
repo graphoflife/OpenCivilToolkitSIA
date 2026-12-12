@@ -1,5 +1,5 @@
 ---
-erzeugt: f70a0aa92101
+erzeugt: df8df017dcfd
 art: modul
 tags: [modul]
 ---
@@ -37,9 +37,11 @@ deutsch.
 ## SÄTZE
 
 Was am Ausgang übersetzt wird, ist ein [[opencivil.core.sprache.text#Satz|Satz]]: ein `T`, eine
-Aufzählung ([[opencivil.core.sprache.text#aufgezaehlt|aufgezaehlt]]), ein Satz mit grossem Anfang
-([[opencivil.core.sprache.text#satzanfang|satzanfang]]) oder ein Begriff aus dem Lexikon. Eine Vorlage hat nur
-`T`.
+Aufzählung ([[opencivil.core.sprache.text#aufgezaehlt|aufgezaehlt]]), Teile mit einem Trenner dazwischen
+([[opencivil.core.sprache.text#verbunden|verbunden]]), ein Satz mit grossem Anfang ([[opencivil.core.sprache.text#satzanfang|satzanfang]]) oder
+ohne Punkt am Ende ([[opencivil.core.sprache.text#ohne_punkt|ohne_punkt]]), ein Begriff aus dem Lexikon. Eine
+Vorlage hat nur `T`. Wer Sätze zu einem verbindet, nimmt eines davon –
+`join`, `+` und ein f-String gäben deutschen Text.
 
 
 ## VORLAGE
@@ -300,6 +302,47 @@ Ein Satz mit grossem Anfang ([[opencivil.core.sprache.text#satzanfang|satzanfang
 
 - `satz: Satz`
 
+### Verbunden
+
+```python
+class Verbunden(Satz)
+```
+
+Teile mit einem Trenner dazwischen, der in jeder Sprache derselbe ist
+([[opencivil.core.sprache.text#verbunden|verbunden]]): die Teile je übersetzt.
+
+- `teile: Tuple[str, ...]`
+- `trenner: str`
+
+### verbunden
+
+```python
+def verbunden(teile: Sequence[str], trenner: str=' ') -> str
+```
+
+`trenner.join(teile)`, das seine Teile behält: ein Satz, wo einer der
+Teile einer ist, sonst gewöhnlicher Text. `trenner` ist einer, der in
+jeder Sprache gleich ist ([[opencivil.core.sprache.text#Konstanten|TRENNER]]), oder «; » und «: » – sie
+gehen über eine Vorlage, Teil um Teil.
+
+### OhnePunkt
+
+```python
+class OhnePunkt(Satz)
+```
+
+Ein Satz ohne Punkt am Ende ([[opencivil.core.sprache.text#ohne_punkt|ohne_punkt]]), in jeder Sprache.
+
+- `satz: Satz`
+
+### ohne_punkt
+
+```python
+def ohne_punkt(text: str) -> str
+```
+
+Der Satz ohne Punkt am Ende – ein Satz ([[opencivil.core.sprache.text#Satz|Satz]]) in jeder Sprache.
+
 ### aufgezaehlt
 
 ```python
@@ -383,6 +426,8 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - `Stueck = Tuple[str, Optional[str], Optional[str], str]` – Ein Stück einer Vorlage: der Text davor, das Feld, seine Umwandlung (`!r`) und seine Angabe (`.2f`); im letzten Stück kein Feld.
 - `_VORLAGEN = 1 << 15`
 - `_NAME = re.compile('[^.\\[]*')` – Der Name, mit dem ein Feld beginnt: `p` in `{p.name}`, `h` in `{h[1]}`.
+- `TRENNER = frozenset({' ', ', ', '\n', '\n\n', ' – ', ' · '})` – Was zwischen Teilen in jeder Sprache gleich steht.
+- `_VORLAGEN = {'; ': lambda a, b: T('{a}; {b}', a=a, b=b), ': ': lambda a, b: T('{a…` – Was nicht in jeder Sprache gleich steht – im Französischen mit Leerzeichen davor –, als Vorlage für zwei Teile.
 - `_WOERTER = {'und': T('und'), 'oder': T('oder')}` – Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.
 - `_SCHLICHT = frozenset({str, int, float, bool, type(None)})` – Was nie ein Satz ist und keinen enthält: am Ausgang geht es durch, wie es ist.
 
@@ -396,3 +441,4 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.lexikon]]
 - [[opencivil.core.sprache.teile]]
+- [[opencivil.projekt.meldung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 878286981219
+erzeugt: 58efe11c7731
 art: modul
 tags: [modul]
 ---
@@ -190,7 +190,7 @@ Ein Baustoff, wie ihn die Oberflaeche beschreibt: eine Normsorte nach SIA,
 die bleibt, wie sie ist, oder ein eigenes Material mit einer Sorte als
 Vorlage.
 
-- `BEZEICHNUNG = 'Material'`
+- `BEZEICHNUNG = T('Material')`
 - `kennung: str`
 - `art: Baustoffart`
 - `sorte: str` – Die Normsorte – bei einem eigenen Material die Vorlage seiner Kennwerte.
@@ -315,7 +315,7 @@ Ein Knicknachweis: Druckkraft, Moment 1. Ordnung, Laenge, Knicklaenge.
 Nur in x-Richtung – eine Knicklaenge gehoert zu einer Tragrichtung, und
 in y waere die Breite der Platte die Laenge.
 
-- `IM_ORT = 'Knicknachweis'`
+- `IM_ORT = T('Knicknachweis')`
 - `name: str`
 - `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)` – Druck negativ.
 - `M_Ed_1: float = bereich(0.0, heisst='Moment 1. Ordnung M_Ed,1', einheit=KNM)`
@@ -350,7 +350,7 @@ ermittelt, ihre Spannweite und die Seite, die er zieht.
 
 Wie ein Knickfall nur in x-Richtung.
 
-- `IM_ORT = 'Verformungsfall'`
+- `IM_ORT = T('Verformungsfall')`
 - `name: str`
 - `w: float = bereich(0.0, heisst='Durchbiegung w', einheit=MM, ab=0.0)` – Durchbiegung in mm, mit E_cm ermittelt – ein Betrag.
 - `laenge: float = bereich(5.0, heisst='Spannweite L', einheit=M, ueber=0.0)` – Spannweite L in m – der Grenzwert ist L/350.
@@ -453,7 +453,7 @@ Material den Wertesatz, je Beton die Rechenart und je Holz, wie es
 rechnet ([[opencivil.projekt.eintraege#JeMaterial|JeMaterial]],
 [[opencivil.querschnitt.gesetzwahl#Rechenwahl|Rechenwahl]]).
 
-- `IM_ORT = 'Diagramm'`
+- `IM_ORT = T('Diagramm')`
 - `name: str`
 - `art: Analyseart = Analyseart.SCHNITTGROESSEN` – Was gefragt wird – siehe [[opencivil.spannungsanalyse.art#Analyseart|Analyseart]].
 - `richtung: Richtung = Richtung.X` – Welche Bewehrung zaehlt. Hier keine Wahl `beide`: ein Bild zeigt einen Querschnitt, und der liegt in einer Richtung.
@@ -490,7 +490,7 @@ Wie [[opencivil.projekt.eintraege#KombinationEintrag|KombinationEintrag]], aber 
 Stahlspannung, und dafuer zaehlen Moment und Normalkraft. Ob der Fall
 haeufig oder quasi-staendig ist, sagt die Liste, in der er steht.
 
-- `IM_ORT = 'Lastfall'`
+- `IM_ORT = T('Lastfall')`
 - `name: str`
 - `M_Ed: float = bereich(0.0, heisst='Moment M_Ed', einheit=KNM)`
 - `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
@@ -657,7 +657,7 @@ class KombinationEintrag(Beschreibung)
 
 Eine zu pruefende Schnittgroessenkombination.
 
-- `IM_ORT = 'Einwirkung'`
+- `IM_ORT = T('Einwirkung')`
 - `name: str`
 - `M_Ed: float = bereich(0.0, heisst='Moment M_Ed', einheit=KNM)`
 - `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
@@ -674,6 +674,7 @@ Eine zu pruefende Schnittgroessenkombination.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]

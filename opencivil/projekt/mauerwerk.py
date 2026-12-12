@@ -165,7 +165,7 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     Bauteile rechnen weiter.
     """
 
-    BEZEICHNUNG = "Mauerwerk"
+    BEZEICHNUNG = T("Mauerwerk")
     STAMM = T("Wand")
     KOMBINATION = WandkombinationEintrag
     KNOTEN = WandknotenEintrag

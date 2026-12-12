@@ -1,5 +1,5 @@
 ---
-erzeugt: f80a9743af5c
+erzeugt: 199f0df6f32e
 art: modul
 tags: [modul]
 ---
@@ -37,7 +37,7 @@ class ProfilEintrag(Beschreibung)
 
 Ein Stahlprofil an einem Knoten – siehe Dateikopf.
 
-- `IM_ORT = 'Profil'`
+- `IM_ORT = T('Profil')`
 - `kennung: str = ''`
 - `knoten: str = ''` – Die Mitte als Knoten: die Mitte des umschreibenden Rechtecks, nicht der Schwerpunkt.
 - `profil: str = VORGABE` – Reihe und Groesse in einem: «HEB 300», aus Vollstahl «FL 100 x 10».
@@ -52,6 +52,7 @@ Ein Stahlprofil an einem Knoten – siehe Dateikopf.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]

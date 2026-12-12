@@ -29,6 +29,7 @@ from dataclasses import dataclass, field, fields
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import MM, MM2
+from opencivil.core.sprache import T
 from opencivil.projekt import netz
 from opencivil.projekt.blechdecken import BlechdeckeEintrag
 from opencivil.projekt.eintraege import Beschreibung
@@ -54,7 +55,7 @@ Lage = Tuple[float, float]
 class KnotenEintrag(Beschreibung):
     """Ein Punkt der Zeichnung, in mm. Die Elemente verweisen mit seiner Kennung auf ihn."""
 
-    IM_ORT = "Knoten"
+    IM_ORT = T("Knoten")
 
     kennung: str = ""
     y: float = bereich(0.0, heisst="y", einheit=MM)
@@ -65,7 +66,7 @@ class KnotenEintrag(Beschreibung):
 class FlaecheEintrag(Beschreibung):
     """Ein Polygon des Querschnitts. Ohne Material ist es eine Aussparung."""
 
-    IM_ORT = "Polygon"
+    IM_ORT = T("Polygon")
     """In der Zeichnung heisst eines ohne Material «Aussparung» (:data:`ARTEN`)."""
 
     kennung: str = ""
@@ -97,7 +98,7 @@ class FlaecheEintrag(Beschreibung):
 class StabEintrag(Beschreibung):
     """Ein einzelner Bewehrungsstab, an einem Knoten."""
 
-    IM_ORT = "Stab"
+    IM_ORT = T("Stab")
 
     kennung: str = ""
     knoten: str = ""
@@ -114,7 +115,7 @@ class StablinieEintrag(Beschreibung):
     zurueck, findet seine Zahl noch vor. Welche gilt, sagt ``art``.
     """
 
-    IM_ORT = "Linie"
+    IM_ORT = T("Linie")
 
     kennung: str = ""
     von: str = ""
@@ -160,7 +161,7 @@ class SchubwandEintrag(Beschreibung):
     im Schnitt ist sie nicht zu sehen.
     """
 
-    IM_ORT = "Wand"
+    IM_ORT = T("Wand")
 
     kennung: str = ""
     von: str = ""
@@ -188,7 +189,7 @@ class HilfslinieEintrag(Beschreibung):
     Zeichenfenster zu einer Flaeche machen.
     """
 
-    IM_ORT = "Hilfslinie"
+    IM_ORT = T("Hilfslinie")
 
     kennung: str = ""
     von: str = ""

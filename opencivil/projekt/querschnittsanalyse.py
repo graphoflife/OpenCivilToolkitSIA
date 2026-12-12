@@ -155,7 +155,7 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     (:class:`~opencivil.projekt.eintraege.Querschnittsangaben`).
     """
 
-    BEZEICHNUNG = "Querschnittsanalyse"
+    BEZEICHNUNG = T("Querschnittsanalyse")
     STAMM = T("Querschnitt")
 
     knoten: List[KnotenEintrag] = field(default_factory=list)

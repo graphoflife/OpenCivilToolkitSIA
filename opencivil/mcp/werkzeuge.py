@@ -18,7 +18,7 @@ import traceback
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Mapping, Tuple
 
-from opencivil.core.sprache import auf, meldung_von
+from opencivil.core.sprache import T, auf, meldung_von
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.beton import ERSTER_BETON
 from opencivil.material.betonstahl import ERSTER_STAHL
@@ -69,8 +69,9 @@ class Werkzeug:
             return _ergebnis(auf(meldung_von(fehler), sitzung.sprache), fehler=True)
         except Exception as fehler:  # noqa: BLE001 -- wie dienst.bearbeite: nichts bricht stumm
             traceback.print_exc()
-            return _ergebnis(f"Unerwarteter Fehler in {self.name}: {type(fehler).__name__}: "
-                             f"{fehler}", fehler=True)
+            return _ergebnis(auf(T("Unerwarteter Fehler in {werkzeug}: {art}: {text}",
+                                   werkzeug=self.name, art=type(fehler).__name__,
+                                   text=meldung_von(fehler)), sitzung.sprache), fehler=True)
 
 
 #: Die Werkzeuge unter ihrem Namen, in der Folge, in der ``tools/list`` sie nennt.

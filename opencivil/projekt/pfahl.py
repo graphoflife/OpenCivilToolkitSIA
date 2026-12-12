@@ -54,7 +54,7 @@ from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import bereich
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.materialfelder import materialfeld, wenn
-from opencivil.projekt.meldung import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler, ort_unter
 from opencivil.projekt.namen import erster_name
 
 
@@ -67,7 +67,7 @@ class PfahlschichtEintrag(Festigkeitswerte):
     und Boeschung.
     """
 
-    IM_ORT = "Schicht"
+    IM_ORT = T("Schicht")
     VORGABEN = JE_SCHICHT
 
     name: str
@@ -99,7 +99,7 @@ class PfahlkombinationEintrag(Beschreibung):
     :class:`~opencivil.pfahl.pfahl.Kombination`.
     """
 
-    IM_ORT = "Kombination"
+    IM_ORT = T("Kombination")
 
     name: str
     N_Ed: float = bereich(1000.0, heisst="Normalkraft N_Ed, Druck positiv", einheit=KN)
@@ -113,7 +113,7 @@ class PfahlkombinationEintrag(Beschreibung):
 class PfahlEintrag(BauteilEintrag):
     """Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen -- siehe Dateikopf."""
 
-    BEZEICHNUNG = "Pfahl"
+    BEZEICHNUNG = T("Pfahl")
     STAMM = T("Pfahl")
     VORGABEN = VORGABEN
 
@@ -272,7 +272,8 @@ class PfahlEintrag(BauteilEintrag):
         """Was jede Schicht haben muss, damit ihr Widerstand eine Zahl wird."""
         for i, s in enumerate(self.schichten, start=1):
             if (satz := fehlende_festigkeit(s)) is not None:
-                yield ProjektFehler(f"{satz}.", wo=f"{wo}, Schicht {i}", falsch=True)
+                schicht = ort_unter(wo, T("Schicht {nummer}", nummer=i))
+                yield ProjektFehler(T("{satz}.", satz=satz), wo=schicht, falsch=True)
 
     def _bewehrung(self, wo: str) -> Iterator[ProjektFehler]:
         """Die Längsstäbe müssen im Kreis Platz haben, ohne sich zu berühren."""

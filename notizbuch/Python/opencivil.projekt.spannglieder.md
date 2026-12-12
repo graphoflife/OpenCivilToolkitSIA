@@ -1,5 +1,5 @@
 ---
-erzeugt: 73106039e60b
+erzeugt: e159a1c57246
 art: modul
 tags: [modul]
 ---
@@ -57,7 +57,7 @@ class SpanngliedEintrag(Beschreibung)
 
 Ein Spannglied an einem Knoten – siehe Dateikopf.
 
-- `IM_ORT = 'Spannglied'`
+- `IM_ORT = T('Spannglied')`
 - `kennung: str = ''`
 - `knoten: str = ''`
 - `stahl: str = materialfeld('spannstahl')` – Kennung des Spannstahls.
@@ -81,6 +81,7 @@ Ein Spannglied an einem Knoten – siehe Dateikopf.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.spannstahl]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]

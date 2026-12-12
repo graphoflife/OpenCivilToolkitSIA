@@ -1,5 +1,5 @@
 ---
-erzeugt: a2c8f97f7073
+erzeugt: 06153daef881
 art: modul
 tags: [modul]
 ---
@@ -130,7 +130,7 @@ class FachwerkpunktEintrag(Beschreibung)
 
 Ein Knoten des gefundenen Fachwerks, in m.
 
-- `IM_ORT = 'Knoten des Fachwerks'`
+- `IM_ORT = T('Knoten des Fachwerks')`
 - `x: float = bereich(0.0, heisst='x', einheit=M)`
 - `y: float = bereich(0.0, heisst='y', einheit=M)`
 
@@ -143,7 +143,7 @@ class FachwerkstabEintrag(Beschreibung)
 
 Ein Stab des gefundenen Fachwerks: von Knoten zu Knoten, gezählt ab null, mit seiner Kraft.
 
-- `IM_ORT = 'Stab des Fachwerks'`
+- `IM_ORT = T('Stab des Fachwerks')`
 - `von: int = bereich(0, heisst='von', ab=0)`
 - `bis: int = bereich(0, heisst='bis', ab=0)`
 - `N: float = bereich(0.0, heisst='N', einheit=KN)` – Zug positiv.
@@ -196,7 +196,7 @@ mit Punktlasten. Ohne Regeln, die das ganze Projekt aufhielten: was
 ihm fehlt, steht in seinen Meldungen, und die anderen Bauteile rechnen
 weiter.
 
-- `BEZEICHNUNG = 'Fachwerkmodell'`
+- `BEZEICHNUNG = T('Fachwerkmodell')`
 - `STAMM = T('Fachwerkmodell')`
 - `KNOTEN = ScheibenknotenEintrag`
 - `TEILE = TEILE`

@@ -62,7 +62,7 @@ class Standortwerte(Beschreibung):
 class GeschossEintrag(Beschreibung):
     """Ein Geschoss ueber der Einspannung, von unten gezaehlt: Hoehe, Lasten und sein Kern."""
 
-    IM_ORT = "Geschoss"
+    IM_ORT = T("Geschoss")
     VORGABEN = JE_GESCHOSS
 
     name: str
@@ -93,7 +93,7 @@ class GeschossEintrag(Beschreibung):
 class ErdbebenEintrag(Standortwerte, BauteilEintrag):
     """Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2)."""
 
-    BEZEICHNUNG = "Erdbeben"
+    BEZEICHNUNG = T("Erdbeben")
     STAMM = T("Gebäude")
     VORGABEN = VORGABEN
 

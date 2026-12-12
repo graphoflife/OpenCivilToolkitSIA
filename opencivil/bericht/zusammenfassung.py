@@ -117,7 +117,7 @@ class Satzart(str, Enum):
 
 
 @dataclass(frozen=True)
-class Satz:
+class Kartensatz:
     """Ein Satz unter einer Karte."""
 
     text: str
@@ -170,7 +170,7 @@ class Karte:
     augen: Tuple[Auge, ...] = ()
     """Je Zeile ihrer Tabelle das Auge -- leer, wo die Zeilen keines haben."""
 
-    saetze: Tuple[Satz, ...] = ()
+    saetze: Tuple[Kartensatz, ...] = ()
     """Was darunter steht."""
 
     grad_spalte: Optional[int] = None
@@ -318,13 +318,13 @@ def _nachweiskarte(bauteil: Bauteil, grund: str) -> Karte:
     der Tabelle der Leersatz -- auch, wo ausgeschaltete nicht aufgehen: bis
     2026-12-11 sagte das nur die Konsole, die Seite zeigte eine leere Tabelle.
     """
-    saetze = [] if bauteil.zeilen else [Satz(leersatz(grund), Satzart.LEER)]
-    saetze += [Satz(text) for text in hinweise(bauteil)]
-    saetze += [Satz(f"{z.bezeichnung}: nicht erfüllt. {z.urteil.begruendung}".rstrip(),
-                    Satzart.VERFEHLT)
+    saetze = [] if bauteil.zeilen else [Kartensatz(leersatz(grund), Satzart.LEER)]
+    saetze += [Kartensatz(text) for text in hinweise(bauteil)]
+    saetze += [Kartensatz(f"{z.bezeichnung}: nicht erfüllt. {z.urteil.begruendung}".rstrip(),
+                          Satzart.VERFEHLT)
                for z in bauteil.zeilen
                if z.urteil.stand is Stand.VERFEHLT and not z.urteil.hinweis]
-    saetze += [Satz(stiller_hinweis(z), Satzart.STILL) for z in bauteil.stille]
+    saetze += [Kartensatz(stiller_hinweis(z), Satzart.STILL) for z in bauteil.stille]
     return Karte(
         "nachweise", "Nachweise",
         bloecke=(nachweistabelle(bauteil),) if bauteil.zeilen else (),
@@ -351,12 +351,12 @@ def _darunter(aufbau: "Aufbau", kennung: str, loesung: Loesung) -> List[Karte]:
         zeilen = aufbau.bauteil(kennung).schubfluss.zeilen if fluss is not None else ()
         heraus.append(Karte("schubfluss", "Schubfluss", (fluss,) if fluss is not None else (),
                             augen=tuple(Auge(z.v.id, f"{z.schnitt}, {z.fall}") for z in zeilen),
-                            saetze=tuple(Satz(s) for s in saetze)))
+                            saetze=tuple(Kartensatz(s) for s in saetze)))
     stueckliste, meldungen = produkte(aufbau, kennung, loesung)
     if stueckliste is not None or meldungen:
         heraus.append(Karte(
             "produkte", "Produkte", (stueckliste,) if stueckliste is not None else (),
-            saetze=tuple(Satz(m.text, Satzart.WARNUNG if m.fehler else Satzart.HINWEIS)
+            saetze=tuple(Kartensatz(m.text, Satzart.WARNUNG if m.fehler else Satzart.HINWEIS)
                          for m in meldungen)))
     return heraus
 

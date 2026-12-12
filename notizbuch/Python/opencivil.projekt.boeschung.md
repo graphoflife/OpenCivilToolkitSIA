@@ -1,5 +1,5 @@
 ---
-erzeugt: b9b0c9fba2a0
+erzeugt: 8934a26953e8
 art: modul
 tags: [modul]
 ---
@@ -313,7 +313,7 @@ Eine Böschung im Schnitt. Ohne Regeln, die das ganze Projekt aufhielten:
 was ihrer Zeichnung fehlt, steht in ihren Meldungen, und die anderen
 Bauteile rechnen weiter.
 
-- `BEZEICHNUNG = 'Böschung'`
+- `BEZEICHNUNG = T('Böschung')`
 - `STAMM = T('Böschung')`
 - `KNOTEN = BoeschungsknotenEintrag`
 - `TEILE = TEILE`

@@ -1,5 +1,5 @@
 ---
-erzeugt: c7215285f928
+erzeugt: 0b0e00e6d27a
 art: modul
 tags: [modul]
 ---
@@ -65,7 +65,7 @@ class GeschossEintrag(Beschreibung)
 
 Ein Geschoss ueber der Einspannung, von unten gezaehlt: Hoehe, Lasten und sein Kern.
 
-- `IM_ORT = 'Geschoss'`
+- `IM_ORT = T('Geschoss')`
 - `VORGABEN = JE_GESCHOSS`
 - `name: str`
 - `h: float = bereich(3.0, heisst='Höhe h', einheit=M, ueber=0.0)` – Hoehe des Geschosses in m, von Decke zu Decke – das unterste ab der Einspannung.
@@ -84,7 +84,7 @@ class ErdbebenEintrag(Standortwerte, BauteilEintrag)
 
 Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2).
 
-- `BEZEICHNUNG = 'Erdbeben'`
+- `BEZEICHNUNG = T('Erdbeben')`
 - `STAMM = T('Gebäude')`
 - `VORGABEN = VORGABEN`
 - `kennung: str`

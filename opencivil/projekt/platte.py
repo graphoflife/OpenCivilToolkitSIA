@@ -38,7 +38,7 @@ from opencivil.projekt.eintraege import (
 )
 from opencivil.projekt.fallnamen import Fallnamen
 from opencivil.projekt.felder import als_groesse, bereich, einer_von, teil
-from opencivil.projekt.meldung import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.projekt.materialfelder import materialfeld
 
 
@@ -109,7 +109,7 @@ class PostenEintrag(Beschreibung):
 class LageEintrag(Beschreibung):
     """Eine der vier Lagen -- ihr Stahl ist der der Platte."""
 
-    IM_ORT = "Lage"
+    IM_ORT = T("Lage")
 
     grund: PostenEintrag = teil(PostenEintrag, heisst="Grund")
     zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst="Zulage")
@@ -212,7 +212,7 @@ class QuerschnittEintrag(Querschnittsangaben):
     (:class:`~opencivil.projekt.eintraege.Querschnittsangaben`).
     """
 
-    BEZEICHNUNG = "Platte"
+    BEZEICHNUNG = T("Platte")
     STAMM = T("Platte")
 
     beton: str = materialfeld("beton")
@@ -366,7 +366,7 @@ class QuerschnittEintrag(Querschnittsangaben):
         if len(self.lagen) > LAGENZAHL:
             raise ProjektFehler(
                 f"{len(self.lagen)} Lagen angegeben, eine "
-                f"Platte hat genau {LAGENZAHL}.", wo=f"Platte '{self.name}'")
+                f"Platte hat genau {LAGENZAHL}.", wo=ort_von(self))
         while len(self.lagen) < LAGENZAHL:
             self.lagen.append(LageEintrag())
 

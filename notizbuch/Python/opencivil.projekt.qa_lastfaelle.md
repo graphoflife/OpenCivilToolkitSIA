@@ -1,5 +1,5 @@
 ---
-erzeugt: 44b3810b9c3e
+erzeugt: ecd603f4b542
 art: modul
 tags: [modul]
 ---
@@ -44,7 +44,7 @@ class QALastfallEintrag(Beschreibung)
 
 Ein Lastfall der Querschnittsanalyse – kN und kNm, Vorzeichen siehe oben.
 
-- `IM_ORT = 'Lastfall'`
+- `IM_ORT = T('Lastfall')`
 - `name: str`
 - `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
 - `M_y_Ed: float = bereich(0.0, heisst='Moment M_y,Ed', einheit=KNM)`
@@ -68,7 +68,7 @@ Ein Lastfall unter Gebrauchslast – wie ein Lastfall der Tragsicherheit,
 ohne Querkraft und Torsion: begrenzt wird die Stahlspannung, und dafuer
 zaehlen N und die Momente. kN und kNm, Vorzeichen siehe oben.
 
-- `IM_ORT = 'Lastfall'`
+- `IM_ORT = T('Lastfall')`
 - `name: str`
 - `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
 - `M_y_Ed: float = bereich(0.0, heisst='Moment M_y,Ed', einheit=KNM)`
@@ -104,6 +104,7 @@ Die Spalten als Gruppe – nach Wahlen der Analyse, nicht des Falls: die Maske g
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]

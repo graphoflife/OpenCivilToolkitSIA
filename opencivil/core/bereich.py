@@ -25,6 +25,13 @@ import math
 from typing import Any, Dict, Optional, Tuple
 
 from opencivil.core.einheiten import Einheit
+from opencivil.core.sprache import T, aufgezaehlt
+
+#: Was eine Grenze verlangt, je Art, mit ihrer Zahl.
+_GRENZEN = (("ueber", lambda g: T("grösser als {grenze}", grenze=g)),
+            ("ab", lambda g: T("mindestens {grenze}", grenze=g)),
+            ("unter", lambda g: T("kleiner als {grenze}", grenze=g)),
+            ("bis", lambda g: T("höchstens {grenze}", grenze=g)))
 
 
 @dataclasses.dataclass(frozen=True)
@@ -80,7 +87,8 @@ class Bereich:
                 and (self.bis is None or wert <= self.bis)
                 and (self.unter is None or wert < self.unter)):
             return ""
-        return f"{self.heisst} {self.verlangt}, angegeben ist {self.zahl(wert)}."
+        return T("{heisst} {verlangt}, angegeben ist {zahl}.", heisst=self.heisst,
+                 verlangt=self.verlangt, zahl=self.zahl(wert))
 
     def grund_ganz(self, wert: float) -> str:
         """
@@ -90,18 +98,18 @@ class Bereich:
         auch das Zahlenfeld fragt -- dort stand bis 2026-12-11 die Kennung,
         «'alpha_min' muss …».
         """
-        return f"{self.heisst} muss eine ganze Zahl sein, angegeben ist {self.zahl(wert)}."
+        return T("{heisst} muss eine ganze Zahl sein, angegeben ist {zahl}.", heisst=self.heisst,
+                 zahl=self.zahl(wert))
 
     @property
     def verlangt(self) -> str:
         """Was die Grenzen verlangen: «muss grösser als null sein»."""
-        grenzen = [(wort, g) for wort, g in (("grösser als", self.ueber), ("mindestens", self.ab),
-                                             ("kleiner als", self.unter), ("höchstens", self.bis))
-                   if g is not None]
-        if grenzen == [("mindestens", 0.0)]:
-            return "kann nicht negativ sein"
-        return "muss " + " und ".join(
-            f"{wort} {'null' if g == 0.0 else self.zahl(g)}" for wort, g in grenzen) + " sein"
+        grenzen = [(art, satz, getattr(self, art)) for art, satz in _GRENZEN
+                   if getattr(self, art) is not None]
+        if [(art, g) for art, _, g in grenzen] == [("ab", 0.0)]:
+            return T("kann nicht negativ sein")
+        return T("muss {grenzen} sein", grenzen=aufgezaehlt(
+            [satz(T("null") if g == 0.0 else self.zahl(g)) for _, satz, g in grenzen]))
 
     def grund_gegen(self, wert: Optional[float], anderer: Bereich,
                     grenze: Optional[float]) -> str:
@@ -117,10 +125,15 @@ class Bereich:
         oben = self.bis_faktor * grenze
         if not (wert > oben or (self.bis_offen and wert == oben)):
             return ""
-        faktor = "" if self.bis_faktor == 1.0 else f"{self.bis_faktor:g} · "
-        verlangt = "muss kleiner sein als" if self.bis_offen else "darf nicht grösser sein als"
-        return (f"{self.heisst} {verlangt} {faktor}{anderer.heisst}, angegeben sind "
-                f"{self.zahl(wert)} und {anderer.zahl(grenze)}.")
+        grenze_ = (anderer.heisst if self.bis_faktor == 1.0
+                   else T("{faktor:g} · {heisst}", faktor=self.bis_faktor, heisst=anderer.heisst))
+        werte = {"heisst": self.heisst, "grenze": grenze_, "a": self.zahl(wert),
+                 "b": anderer.zahl(grenze)}
+        if self.bis_offen:
+            return T("{heisst} muss kleiner sein als {grenze}, angegeben sind {a} und {b}.",
+                     **werte)
+        return T("{heisst} darf nicht grösser sein als {grenze}, angegeben sind {a} und {b}.",
+                 **werte)
 
     def grund_quer(self, wert: Optional[float], anderer: Bereich, winkel: Optional[float]) -> str:
         """
@@ -134,9 +147,10 @@ class Bereich:
         abstand = math.fmod(abs(wert - winkel), 180.0)
         if min(abstand, 180.0 - abstand) >= self.quer_zu[1]:
             return ""
-        return (f"{self.heisst} muss um mindestens {self.zahl(self.quer_zu[1])} von "
-                f"{anderer.heisst} abweichen – 0° und 180° sind dieselbe Linie; angegeben sind "
-                f"{self.zahl(wert)} und {anderer.zahl(winkel)}.")
+        return T("{heisst} muss um mindestens {abstand} von {anderer} abweichen – 0° und 180° "
+                 "sind dieselbe Linie; angegeben sind {a} und {b}.", heisst=self.heisst,
+                 abstand=self.zahl(self.quer_zu[1]), anderer=anderer.heisst, a=self.zahl(wert),
+                 b=anderer.zahl(winkel))
 
     def zahl(self, wert: float) -> str:
         """Eine Zahl mit der Einheit: «300 mm», «30°», «0.9»."""

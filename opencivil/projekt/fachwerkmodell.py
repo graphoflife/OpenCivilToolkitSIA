@@ -45,13 +45,13 @@ from dataclasses import dataclass, field
 from typing import Any, List, Optional, Sequence
 
 from opencivil.core.einheiten import KN, M, PROZENT
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.fachwerkmodell.modell import Halt
 from opencivil.fachwerkmodell.suche import Fachwerk, Suchergebnis
 from opencivil.fachwerkmodell.verfahren import VORGABEN, Verfahren
 from opencivil.projekt.eintraege import BauteilEintrag, Beschreibung
 from opencivil.projekt.felder import bereich, teil
-from opencivil.projekt.meldung import ProjektFehler
+from opencivil.projekt.meldung import ProjektFehler, ort_von
 from opencivil.projekt.netz import FLAECHE, PUNKT, Ort, Teilart, ZeichnungInDerEbene
 
 
@@ -118,7 +118,7 @@ TEILE = (
 class FachwerkpunktEintrag(Beschreibung):
     """Ein Knoten des gefundenen Fachwerks, in m."""
 
-    IM_ORT = "Knoten des Fachwerks"
+    IM_ORT = T("Knoten des Fachwerks")
 
     x: float = bereich(0.0, heisst="x", einheit=M)
     y: float = bereich(0.0, heisst="y", einheit=M)
@@ -128,7 +128,7 @@ class FachwerkpunktEintrag(Beschreibung):
 class FachwerkstabEintrag(Beschreibung):
     """Ein Stab des gefundenen Fachwerks: von Knoten zu Knoten, gezählt ab null, mit seiner Kraft."""
 
-    IM_ORT = "Stab des Fachwerks"
+    IM_ORT = T("Stab des Fachwerks")
 
     von: int = bereich(0, heisst="von", ab=0)
     bis: int = bereich(0, heisst="bis", ab=0)
@@ -194,7 +194,7 @@ class FachwerkmodellEintrag(ZeichnungInDerEbene, BauteilEintrag):
     weiter.
     """
 
-    BEZEICHNUNG = "Fachwerkmodell"
+    BEZEICHNUNG = T("Fachwerkmodell")
     STAMM = T("Fachwerkmodell")
     KNOTEN = ScheibenknotenEintrag
     TEILE = TEILE
@@ -268,7 +268,7 @@ class FachwerkmodellEintrag(ZeichnungInDerEbene, BauteilEintrag):
         modell, meldungen = modell_von(self)
         halt = [m.text for m in meldungen + pruefen(modell) if m.haelt_an]
         if halt:
-            raise ProjektFehler(f"Fachwerkmodell '{self.name}': {' '.join(halt)}")
+            raise ProjektFehler(verbunden(halt), wo=ort_von(self))
         ganz = ganz_formen if self.verfahren is Verfahren.SIMP else ganz_suchen
         self.fachwerk = GefundenesFachwerk.aus(ganz(modell, einstellung_von(self)))
         return self.fachwerk

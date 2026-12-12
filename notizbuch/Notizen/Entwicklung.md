@@ -7,6 +7,27 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 7.2: Meldungen aus Teilen
+
+**Der Ort ist ein Ding** (`Ort` in `opencivil/projekt/meldung.py`): «Pfahl
+'P', Schicht 2» behält seine Stufen, jede ein Satz – «Pfahl '{name}'»,
+«Schicht {nummer}». Auf Deutsch ist er derselbe Text wie vorher; in einer
+anderen Sprache kommt jede Stufe übersetzt. Den Grund an seiner Stelle
+(`grund_bei`) und das Projekt davor (`im_projekt`) finden die Stufen,
+nicht mehr ein Schnitt im deutschen Text. Ein Ort als gewöhnlicher Text
+hat seine Stufen zwischen «, ». `BEZEICHNUNG` und `IM_ORT` der Klassen
+sind Vorlagen.
+
+**Die Meldung** setzt `T("{wo}: {grund}")` zusammen – im Französischen
+steht vor dem Doppelpunkt ein Leerzeichen. Neu im Gerüst: `verbunden`
+für Teile mit einem Trenner, der in jeder Sprache gleich ist («, », « – »),
+und für «; » und «: » über eine Vorlage; `ohne_punkt` für den Grund ohne
+Punkt. Die Sätze eines Bereichs («Dicke h muss grösser als null und
+höchstens 500 mm sein, angegeben ist …»), der Satz zu einem Feld, das es
+nicht gibt, und ein unerwarteter Fehler im Dienst und für Claude sind
+Vorlagen. Die Klasse `Satz` des Berichts heisst `Kartensatz`: «Satz» ist
+der des Gerüsts.
+
 ## 2026-12-12 · Sprachen 7.1: der Zähler sieht mehr, die Probe trennt die Schritte
 
 **Die Sperrklinke zählt genauer** (`werkzeug/sprachquellen.py`). Neu

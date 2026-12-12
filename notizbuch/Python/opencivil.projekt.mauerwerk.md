@@ -1,5 +1,5 @@
 ---
-erzeugt: a163d0f014df
+erzeugt: f42bbfb0b33d
 art: modul
 tags: [modul]
 ---
@@ -155,7 +155,7 @@ Eine Wand aus Mauerwerk. Ohne Regeln, die das ganze Projekt aufhielten:
 was ihrer Zeichnung fehlt, steht in ihren Meldungen, und die anderen
 Bauteile rechnen weiter.
 
-- `BEZEICHNUNG = 'Mauerwerk'`
+- `BEZEICHNUNG = T('Mauerwerk')`
 - `STAMM = T('Wand')`
 - `KOMBINATION = WandkombinationEintrag`
 - `KNOTEN = WandknotenEintrag`

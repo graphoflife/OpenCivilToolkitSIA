@@ -39,6 +39,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from opencivil.core.einheiten import GRAD, MM, MM2
+from opencivil.core.sprache import T
 from opencivil.material.spannstahl import ERSTER_SPANNSTAHL, Erzeugnisart, erzeugnis
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich
@@ -60,7 +61,7 @@ FLAECHE = erzeugnis(ERSTER_SPANNSTAHL, DURCHMESSER).flaeche
 class SpanngliedEintrag(Beschreibung):
     """Ein Spannglied an einem Knoten -- siehe Dateikopf."""
 
-    IM_ORT = "Spannglied"
+    IM_ORT = T("Spannglied")
 
     kennung: str = ""
     knoten: str = ""

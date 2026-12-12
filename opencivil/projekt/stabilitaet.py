@@ -38,6 +38,7 @@ from dataclasses import dataclass
 from typing import Any, List, Optional, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, M, PROZENT
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import als_groesse, bereich, feld_von
@@ -65,7 +66,7 @@ def _laenge(heisst: str) -> Any:
 class QAStabilitaetEintrag(Beschreibung):
     """Ein Fall von Knicken und Kippen -- siehe Dateikopf. kN, kNm und m."""
 
-    IM_ORT = "Stabilitätsnachweis"
+    IM_ORT = T("Stabilitätsnachweis")
 
     name: str
     N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed (Druck negativ)", einheit=KN, bis=0.0)

@@ -1,5 +1,5 @@
 ---
-erzeugt: d7db01787684
+erzeugt: 84329f004544
 art: modul
 tags: [modul]
 ---
@@ -128,7 +128,7 @@ Ein gezeichneter Querschnitt mit Bewehrung, Schubwaenden und Lastfaellen.
 Was er mit der Platte gleich angibt, steht in der Grundlage
 ([[opencivil.projekt.eintraege#Querschnittsangaben|Querschnittsangaben]]).
 
-- `BEZEICHNUNG = 'Querschnittsanalyse'`
+- `BEZEICHNUNG = T('Querschnittsanalyse')`
 - `STAMM = T('Querschnitt')`
 - `knoten: List[KnotenEintrag] = field(default_factory=list)`
 - `flaechen: List[FlaecheEintrag] = field(default_factory=list)`

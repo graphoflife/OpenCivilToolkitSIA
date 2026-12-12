@@ -306,7 +306,7 @@ class StabmaterialEintrag(Beschreibung):
     mit ``E`` und ``rho`` von Hand.
     """
 
-    IM_ORT = "Material"
+    IM_ORT = T("Material")
 
     kennung: str = ""
     art: str = einer_von(STABMATERIALARTEN, "beton")
@@ -361,7 +361,7 @@ class StatikdiagrammEintrag(Beschreibung):
     Fall; die Liste sagt nur, welche Diagramme rechts stehen.
     """
 
-    IM_ORT = "Diagramm"
+    IM_ORT = T("Diagramm")
 
     fall: str = ""
     """Die Kennung eines Lastfalls (``LF1``) oder einer Kombination (``LK1``)."""
@@ -384,7 +384,7 @@ class BalkensystemEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     (:meth:`modell`), und die anderen Bauteile rechnen weiter.
     """
 
-    BEZEICHNUNG = "Balkensystem"
+    BEZEICHNUNG = T("Balkensystem")
     STAMM = T("System")
 
     kennung: str

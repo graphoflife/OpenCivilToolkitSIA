@@ -1,5 +1,5 @@
 ---
-erzeugt: 3387abccef58
+erzeugt: 72a9b771ba67
 art: modul
 tags: [modul]
 ---
@@ -28,7 +28,7 @@ class SkriptEintrag(Beschreibung)
 
 Ein Skript: Name und Code.
 
-- `BEZEICHNUNG = 'Skript'`
+- `BEZEICHNUNG = T('Skript')`
 - `STAMM = T('Skript')`
 - `kennung: str`
 - `name: str = ''`

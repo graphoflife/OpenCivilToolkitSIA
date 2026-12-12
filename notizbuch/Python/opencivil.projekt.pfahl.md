@@ -1,5 +1,5 @@
 ---
-erzeugt: cfe7f393d8a4
+erzeugt: 40c67dadd68b
 art: modul
 tags: [modul]
 ---
@@ -56,7 +56,7 @@ Eine Schicht des Baugrunds, vom Terrain an nach unten – siehe
 von [[opencivil.projekt.boden#Festigkeitswerte|Festigkeitswerte]], wie Grundbruch
 und Boeschung.
 
-- `IM_ORT = 'Schicht'`
+- `IM_ORT = T('Schicht')`
 - `VORGABEN = JE_SCHICHT`
 - `name: str`
 - `d: float = bereich(20.0, heisst='Dicke d', einheit=M, ueber=0.0)`
@@ -79,7 +79,7 @@ Eine Einwirkung auf den Pfahlkopf: die Normalkraft in kN, Druck positiv,
 die Querkraft in kN und das Moment in kNm – siehe
 [[opencivil.pfahl.pfahl#Kombination|Kombination]].
 
-- `IM_ORT = 'Kombination'`
+- `IM_ORT = T('Kombination')`
 - `name: str`
 - `N_Ed: float = bereich(1000.0, heisst='Normalkraft N_Ed, Druck positiv', einheit=KN)`
 - `H_Ed: float = bereich(0.0, heisst='Querkraft H_Ed', einheit=KN)`
@@ -95,7 +95,7 @@ class PfahlEintrag(BauteilEintrag)
 
 Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen – siehe Dateikopf.
 
-- `BEZEICHNUNG = 'Pfahl'`
+- `BEZEICHNUNG = T('Pfahl')`
 - `STAMM = T('Pfahl')`
 - `VORGABEN = VORGABEN`
 - `kennung: str`

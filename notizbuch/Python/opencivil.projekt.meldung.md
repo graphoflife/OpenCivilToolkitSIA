@@ -1,5 +1,5 @@
 ---
-erzeugt: 0fa0e5adca60
+erzeugt: 341546668f08
 art: modul
 tags: [modul]
 ---
@@ -20,7 +20,58 @@ Wer nur melden will, braucht den Leser nicht. Bis 2026-12-11 stand das
 alles in [[opencivil.projekt.lesen|lesen]], und wer nur einen Fehler werfen
 wollte, hing am ganzen Leser.
 
+
+## DER ORT
+
+Ein [[opencivil.projekt.meldung#Ort|Ort]] ist ein Text, «Pfahl 'P', Schicht 2», der seine Stufen
+behält: (Pfahl 'P', Schicht 2). Als `str` deutsch wie bisher; in einer
+anderen Sprache je Stufe übersetzt, «Pieu «P», couche 2». Wer den Grund an
+seiner Stelle braucht ([[opencivil.projekt.meldung#ProjektFehler.grund_bei|ProjektFehler.grund_bei]]) oder ein Projekt
+voranstellt ([[opencivil.projekt.meldung#im_projekt|im_projekt]]), vergleicht Stufen. Bis 2026-12-12 war
+der Ort fertiger deutscher Text, und beide schnitten darin.
+
 ## Inhalt
+
+### Ort
+
+```python
+class Ort(Verbunden)
+```
+
+Wo etwas steht, Stufe für Stufe: «Platte 'Decke'», «Pfahl 'P', Schicht
+2». Leer, wo es das ganze Projekt betrifft.
+
+#### Ort.stufen
+
+```python
+@property
+def stufen(self) -> Tuple[str, ...]
+```
+
+### ort_aus
+
+```python
+def ort_aus(wo: str) -> Ort
+```
+
+`wo` als [[opencivil.projekt.meldung#Ort|Ort]]. Ein gewöhnlicher Text hat seine Stufen
+zwischen «, », wie ein Ort als Text: «Pfahl 'P', Schicht 2».
+
+### ort_unter
+
+```python
+def ort_unter(wo: str, stufe: str) -> Ort
+```
+
+Der Ort einer Stufe unter `wo`: unter «Pfahl 'P'» «Pfahl 'P', Schicht 2».
+
+### gemeldet
+
+```python
+def gemeldet(wo: str, grund: str) -> str
+```
+
+«{wo}: {grund}» – ohne Ort der Grund allein.
 
 ### ProjektFehler
 
@@ -90,7 +141,7 @@ derselbe Satz.
 ### ort
 
 ```python
-def ort(cls: type, roh: Any) -> str
+def ort(cls: type, roh: Any) -> Ort
 ```
 
 Wie ein Eintrag fuer sich in Meldungen heisst: «Platte 'Decke'», ohne
@@ -99,7 +150,7 @@ Namen mit seiner Kennung, sonst nur seine Art.
 ### projekt_ort
 
 ```python
-def projekt_ort(roh: Any, i: int) -> str
+def projekt_ort(roh: Any, i: int) -> Ort
 ```
 
 Wie das Projekt an Stelle `i` einer Mappe in Meldungen heisst, aus der
@@ -122,7 +173,7 @@ jedem Projekt. Wo der Ort schon das Projekt ist, steht es einmal.
 ### ort_von
 
 ```python
-def ort_von(eintrag: Any) -> str
+def ort_von(eintrag: Any) -> Ort
 ```
 
 [[opencivil.projekt.meldung#ort|ort]] eines gelesenen Eintrags – ein Material heisst nach seiner
@@ -131,7 +182,7 @@ Anzeige, ohne eigenen Namen nach der Sorte.
 ### element_ort
 
 ```python
-def element_ort(element: Any, cls: type, wo: str, feld: str, i: int) -> str
+def element_ort(element: Any, cls: type, wo: str, feld: str, i: int) -> Ort
 ```
 
 Wie das Element `i` der Liste `feld` in Meldungen heisst – aus der
@@ -142,7 +193,7 @@ Liste, «linien».
 ### gebauter_ort
 
 ```python
-def gebauter_ort(element: Any, wo: str, feld: str, i: int) -> str
+def gebauter_ort(element: Any, wo: str, feld: str, i: int) -> Ort
 ```
 
 Wie ein gebautes Listenelement in Meldungen heisst – wie [[opencivil.projekt.meldung#element_ort|element_ort]] vor dem Lesen.
@@ -150,7 +201,7 @@ Wie ein gebautes Listenelement in Meldungen heisst – wie [[opencivil.projekt.m
 ### _ort
 
 ```python
-def _ort(cls: type, name: Any, kennung: Any, wo: str, feld: str, i: int) -> str
+def _ort(cls: type, name: Any, kennung: Any, wo: str, feld: str, i: int) -> Ort
 ```
 
 Ein Bauteil oder Material heisst wie in der Oberflaeche – «Platte 'Decke'»,
@@ -166,6 +217,14 @@ der Zeichnung einer Querschnittsanalyse), sonst mit seiner Kennung
 («A1», wie im Balkensystem), sonst nach Feld und Nummer. Bis 2026-11-20
 hiess es immer nach Feld und Nummer: «lagen 2», «lager 1».
 
+### _nummer
+
+```python
+def _nummer(art: str, i: int) -> str
+```
+
+«Lage 2»: das Element `i` einer Liste, nach seinem Wort und seiner Nummer.
+
 ### _benannt
 
 ```python
@@ -174,6 +233,15 @@ def _benannt(bezeichnung: str, name: Any, kennung: Any) -> Optional[str]
 
 «Platte 'Decke'», ohne Namen «Platte q1» – `None` ohne beides.
 
+
+## Konstanten
+
+- `PROJEKT = T('Projekt')` – Wie ein Projekt in einem Ort heisst, ohne Namen und Nummer.
+
+## Braucht
+
+- [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.text]]
 
 ## Gebraucht von
 

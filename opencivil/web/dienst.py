@@ -793,7 +793,9 @@ def bearbeite(name: str, rumpf: Mapping[str, Any] | None = None,
         # Erwartbare Bedienfehler -- ohne Stapelspur, dafuer mit klarer Meldung.
         return _fehler(400, auf(meldung_von(exc), sprache))
     except Exception as exc:  # noqa: BLE001 -- Notnagel, damit nichts stumm bricht
-        return _fehler(500, f"{type(exc).__name__}: {exc}", traceback.format_exc())
+        # Auch hier der Satz in der Sprache, wo die Ausnahme einen hat.
+        return _fehler(500, f"{type(exc).__name__}: {auf(meldung_von(exc), sprache)}",
+                       traceback.format_exc())
 
 
 def _fehler(status: int, meldung: str, spur: str = "", **daten: Any) -> Antwort:

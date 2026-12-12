@@ -1,5 +1,5 @@
 ---
-erzeugt: 921a938bea22
+erzeugt: 893df9078549
 art: modul
 tags: [modul]
 ---
@@ -120,9 +120,14 @@ der Kern ab (`eintrag_pruefen` im Dienst); bis 2026-12-11 tat es
 die Oberflaeche selbst, mit einem Satz von hier.
 
 
+## Konstanten
+
+- `_GRENZEN = (('ueber', lambda g: T('grösser als {grenze}', grenze=g)), ('ab', lam…` – Was eine Grenze verlangt, je Art, mit ihrer Zahl.
+
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

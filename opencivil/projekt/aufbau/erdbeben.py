@@ -14,6 +14,7 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING, Dict, List, Optional, Union
 
+from opencivil.core.sprache import verbunden
 from opencivil.erdbeben.ersatzkraft import Ersatzkraft, Gebaeude, Geschoss, Schwingzeit
 from opencivil.erdbeben.kern import Kerndaten, teile
 from opencivil.material.basis import Baustoffart
@@ -70,7 +71,7 @@ def bauen(art: "Bauteilart", eintrag: ErdbebenEintrag, aufbau: Aufbau) -> Bautei
     if not eintrag.geschosse:
         aufbau.ohne_nachweis(teil, wo, "noch kein Geschoss – unter «Geschosse» eines anlegen")
     elif gruende:
-        aufbau.ohne_nachweis(teil, wo, "; ".join(gruende))
+        aufbau.ohne_nachweis(teil, wo, verbunden(gruende, "; "))
     elif not gebaeude.mit_kern and eintrag.schwingzeit is Schwingzeit.KERN:
         aufbau.ohne_nachweis(teil, wo, "noch kein Kern – unter «Kern» je Geschoss eine "
                                        "Querschnittsanalyse wählen, oder T₁ von Hand angeben")

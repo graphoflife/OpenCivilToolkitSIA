@@ -21,7 +21,8 @@ from unittest import mock
 from opencivil import fassung
 from opencivil.core import sprache
 from opencivil.core.sprache import (
-    FERTIG, PRUEFSPRACHE, SPRACHEN, T, auf, aufgezaehlt, maengel, meldung_von, satzanfang)
+    FERTIG, PRUEFSPRACHE, SPRACHEN, T, auf, aufgezaehlt, maengel, meldung_von, ohne_punkt,
+    satzanfang, verbunden)
 from opencivil.core.sprache import en, fr, it
 
 
@@ -246,6 +247,34 @@ class TestAufzaehlung(unittest.TestCase):
     def test_nur_und_oder(self):
         with self.assertRaises(KeyError):
             aufgezaehlt(["A", "B"], "sowie")
+
+
+class TestVerbunden(unittest.TestCase):
+    """Sätze mit einem Trenner dazwischen -- seit 2026-12-12 statt ``join``."""
+
+    def test_deutsch_wie_join(self):
+        self.assertEqual(verbunden(["A", T("B")], ", "), "A, B")
+        self.assertIs(type(verbunden(["A", "B"])), str)
+        self.assertEqual(verbunden([T("A"), "B", "C"], "; "), "A; B; C")
+        self.assertEqual(verbunden([], "; "), "")
+
+    def test_je_teil_uebersetzt(self):
+        teile = [T("die Wand {name}", name="W1"), "P2"]
+        with uebersetzt(fr, {"die Wand {name}": "le mur {name}", "{a}; {b}": "{a}\u202f; {b}"}):
+            self.assertEqual(verbunden(teile, " – ").auf("fr"), "le mur W1 – P2")
+            self.assertEqual(verbunden(teile, "; ").auf("fr"), "le mur W1\u202f; P2")
+
+    def test_ein_trenner_der_nicht_ueberall_gleich_ist(self):
+        with self.assertRaises(ValueError):
+            verbunden(["A", "B"], " und ")
+
+    def test_ohne_punkt(self):
+        satz = ohne_punkt(T("zu dünn {name}.", name="P1"))
+        self.assertEqual(satz, "zu dünn P1")
+        with uebersetzt(en, {"zu dünn {name}.": "too thin {name}."}):
+            self.assertEqual(satz.auf("en"), "too thin P1")
+        self.assertEqual(satz.auf(PRUEFSPRACHE), "‹zu dünn ›P1‹›")
+        self.assertEqual(ohne_punkt("zu dünn."), "zu dünn")
 
 
 class TestSatzanfang(unittest.TestCase):

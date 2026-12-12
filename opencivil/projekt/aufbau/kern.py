@@ -57,6 +57,7 @@ from opencivil.stabwerk.rechnung import Balkensystem3d
 from opencivil.decke.werk import Deckensystem
 from opencivil.fachwerkmodell.werk import Fachwerksystem
 from opencivil.boeschung.werk import Boeschungsobjekt
+from opencivil.core.sprache import T
 from opencivil.mauerwerk.werk import Mauerwerkswand
 
 if TYPE_CHECKING:
@@ -190,7 +191,7 @@ class Aufbau:
         name = getattr(eintrag, "anzeigename", eintrag.name)
         grund = fehler.grund_bei(wo)
         self.unfertige[eintrag.kennung] = Unfertiges(liste, name, wo, grund, fehler.falsch)
-        self.warnen(raum, f"{wo}: {grund} → nichts zu rechnen.")
+        self.warnen(raum, T("{wo}: {grund} → nichts zu rechnen.", wo=wo, grund=grund))
 
     def ohne_nachweis(self, teil: "Bauteil", wo: str, grund: str) -> None:
         """
@@ -201,7 +202,7 @@ class Aufbau:
         Herleitung. Ein Satzteil ohne Punkt.
         """
         teil.ohne_nachweis = grund
-        self.warnen(teil.raum, f"{wo}: {grund} → kein Nachweis.")
+        self.warnen(teil.raum, T("{wo}: {grund} → kein Nachweis.", wo=wo, grund=grund))
 
     def objekte(self, art: str) -> Dict[str, Any]:
         """
@@ -347,7 +348,8 @@ class Aufbau:
             return teil
         unfertig = self.unfertige.get(kennung)
         if unfertig is not None:
-            raise ProjektFehler(f"{unfertig.grund}.", wo=unfertig.wo, falsch=unfertig.falsch)
+            raise ProjektFehler(T("{grund}.", grund=unfertig.grund), wo=unfertig.wo,
+                                falsch=unfertig.falsch)
         raise ProjektFehler(f"Ein Bauteil '{kennung}' gibt es im Aufbau nicht.")
 
     def bauteil_von(self, nachweis: Nachweis) -> "Bauteil":
@@ -453,7 +455,7 @@ class Unfertiges:
     @property
     def meldung(self) -> str:
         """Für wen nach ihm fragt: «Platte 'Decke': noch keine Bewehrung.»"""
-        return f"{self.wo}: {self.grund}."
+        return T("{wo}: {grund}.", wo=self.wo, grund=self.grund)
 
 
 @dataclass

@@ -37,7 +37,7 @@ Entschieden (Benutzer, 2026-12-12):
       mit Teilen je Gebiet; `werkzeug/sprache_eintragen.py` (2026-12-12;
       die Wege des Programms fragt die Probe erst mit 7.7, wenn sie die
       Sprache kennen)
-- [ ] 7.2 Meldungen aus Teilen: `Ort` als Ding, `ProjektFehler` mit
+- [x] 7.2 Meldungen aus Teilen: `Ort` als Ding, `ProjektFehler` mit
       `T("{wo}: {grund}")`, `verbunden`, die Sätze von `Bereich`
 - [ ] 7.3 Die Urteilswörter an einer Stelle (`Stand.wort`)
 - [ ] 7.4 Ein Wort, zwei Bedeutungen: `T(…, zusammenhang=…)`, `t(…, {}, …)`

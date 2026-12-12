@@ -1,5 +1,5 @@
 ---
-erzeugt: a6994b72e59f
+erzeugt: 8a240779e62d
 art: modul
 tags: [modul]
 ---
@@ -44,7 +44,7 @@ class GrundbruchkombinationEintrag(Beschreibung)
 
 Eine Einwirkung auf das Fundament: N normal zur Sohle, T in ihrer Richtung, in kN.
 
-- `IM_ORT = 'Kombination'`
+- `IM_ORT = T('Kombination')`
 - `name: str`
 - `N_Ed: float = bereich(1000.0, heisst='Druckkraft N_Ed', einheit=KN, ueber=0.0)`
 - `T_Ed: float = bereich(200.0, heisst='T_Ed, in Richtung von Bild 9.2.15,', einheit=K…`
@@ -61,7 +61,7 @@ Ein Flachfundament auf seinem Baugrund, mit seinen Einwirkungen – womit
 der Boden traegt, erbt es von [[opencivil.projekt.boden#Festigkeitswerte|Festigkeitswerte]],
 wie Pfahl und Boeschung.
 
-- `BEZEICHNUNG = 'Grundbruch'`
+- `BEZEICHNUNG = T('Grundbruch')`
 - `STAMM = T('Fundament')`
 - `VORGABEN = VORGABEN`
 - `kennung: str`

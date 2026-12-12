@@ -1,5 +1,5 @@
 ---
-erzeugt: f9f06fa91cc2
+erzeugt: cbe7f8cfaaf9
 art: modul
 tags: [modul]
 ---
@@ -52,7 +52,7 @@ class SchnittEintrag(Beschreibung)
 Ein Schnitt: eine Strecke zwischen zwei Knoten, der Pfeil zeigt auf den
 Teil, den sie abtrennt. Gerechnet wird mit ihm nur der Schubfluss.
 
-- `IM_ORT = 'Schnitt'`
+- `IM_ORT = T('Schnitt')`
 - `kennung: str = ''`
 - `von: str = ''`
 - `bis: str = ''` – Anfang und Ende als Knoten.
@@ -70,7 +70,7 @@ er fuer sich wie eine Spannung-Dehnung-Analyse: die Kriechzahl, je
 Material den Wertesatz, je Beton die Rechenart und je Holz, wie es
 rechnet ([[opencivil.projekt.eintraege#JeMaterial|JeMaterial]]).
 
-- `IM_ORT = 'Schubfluss'`
+- `IM_ORT = T('Schubfluss')`
 - `name: str`
 - `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
 - `V_z_Ed: float = bereich(0.0, heisst='Querkraft V_z,Ed', einheit=KN)`
@@ -85,6 +85,7 @@ rechnet ([[opencivil.projekt.eintraege#JeMaterial|JeMaterial]]).
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.nachweis.rechenwahl]]
 - [[opencivil.projekt.eintraege]]

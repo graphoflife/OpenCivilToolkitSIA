@@ -24,9 +24,11 @@ deutsch.
 
 SÄTZE:
 Was am Ausgang übersetzt wird, ist ein :class:`Satz`: ein ``T``, eine
-Aufzählung (:func:`aufgezaehlt`), ein Satz mit grossem Anfang
-(:func:`satzanfang`) oder ein Begriff aus dem Lexikon. Eine Vorlage hat nur
-``T``.
+Aufzählung (:func:`aufgezaehlt`), Teile mit einem Trenner dazwischen
+(:func:`verbunden`), ein Satz mit grossem Anfang (:func:`satzanfang`) oder
+ohne Punkt am Ende (:func:`ohne_punkt`), ein Begriff aus dem Lexikon. Eine
+Vorlage hat nur ``T``. Wer Sätze zu einem verbindet, nimmt eines davon --
+``join``, ``+`` und ein f-String gäben deutschen Text.
 
 VORLAGE:
 Wie ``str.format``, nur mit Namen. Hinter dem Doppelpunkt gilt, was ein
@@ -441,6 +443,83 @@ class Satzanfang(Satz):
 
     def _in(self, sprache: str) -> str:
         return _gross(self.satz.auf(sprache), sprache)
+
+
+class Verbunden(Satz):
+    """
+    Teile mit einem Trenner dazwischen, der in jeder Sprache derselbe ist
+    (:func:`verbunden`): die Teile je übersetzt.
+    """
+
+    __slots__ = ("teile", "trenner")
+
+    teile: Tuple[str, ...]
+    trenner: str
+
+    def __new__(cls, teile: Sequence[str], trenner: str) -> "Verbunden":
+        satz = super().__new__(cls, trenner.join(teile))
+        satz.teile = tuple(teile)
+        satz.trenner = trenner
+        return satz
+
+    def _in(self, sprache: str) -> str:
+        return self.trenner.join(teil.auf(sprache) if isinstance(teil, Satz) else teil
+                                 for teil in self.teile)
+
+
+#: Was zwischen Teilen in jeder Sprache gleich steht.
+TRENNER = frozenset({" ", ", ", "\n", "\n\n", " – ", " · "})
+
+#: Was nicht in jeder Sprache gleich steht -- im Französischen mit Leerzeichen
+#: davor --, als Vorlage für zwei Teile.
+_VORLAGEN = {"; ": lambda a, b: T("{a}; {b}", a=a, b=b),
+             ": ": lambda a, b: T("{a}: {b}", a=a, b=b)}
+
+
+def verbunden(teile: Sequence[str], trenner: str = " ") -> str:
+    """
+    ``trenner.join(teile)``, das seine Teile behält: ein Satz, wo einer der
+    Teile einer ist, sonst gewöhnlicher Text. ``trenner`` ist einer, der in
+    jeder Sprache gleich ist (:data:`TRENNER`), oder «; » und «: » -- sie
+    gehen über eine Vorlage, Teil um Teil.
+    """
+    teile = tuple(teile)
+    if trenner in _VORLAGEN:
+        if not teile:
+            return ""
+        satz = teile[0]
+        for teil in teile[1:]:
+            satz = _VORLAGEN[trenner](satz, teil)
+        return satz
+    if trenner not in TRENNER:
+        raise ValueError(T("«{trenner}» steht nicht in jeder Sprache gleich – dafür eine "
+                           "Vorlage.", trenner=trenner))
+    if any(isinstance(teil, Satz) for teil in teile):
+        return Verbunden(teile, trenner)
+    return trenner.join(teile)
+
+
+class OhnePunkt(Satz):
+    """Ein Satz ohne Punkt am Ende (:func:`ohne_punkt`), in jeder Sprache."""
+
+    __slots__ = ("satz",)
+
+    satz: Satz
+
+    def __new__(cls, satz: Satz) -> "OhnePunkt":
+        neu = super().__new__(cls, str.__str__(satz).removesuffix("."))
+        neu.satz = satz
+        return neu
+
+    def _in(self, sprache: str) -> str:
+        text = self.satz.auf(sprache)
+        # In der Prüfsprache steht der Punkt in der Marke: «‹zu dünn.›».
+        return text[:-2] + "›" if text.endswith(".›") else text.removesuffix(".")
+
+
+def ohne_punkt(text: str) -> str:
+    """Der Satz ohne Punkt am Ende -- ein Satz (:class:`Satz`) in jeder Sprache."""
+    return OhnePunkt(text) if isinstance(text, Satz) else text.removesuffix(".")
 
 
 #: Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.

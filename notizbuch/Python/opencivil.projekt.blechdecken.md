@@ -1,5 +1,5 @@
 ---
-erzeugt: 90e398f8d87a
+erzeugt: 45ad28c09c51
 art: modul
 tags: [modul]
 ---
@@ -52,7 +52,7 @@ class BlechdeckeEintrag(Beschreibung)
 
 Eine Blechverbunddecke an einem Knoten – siehe Dateikopf.
 
-- `IM_ORT = 'Blechverbunddecke'`
+- `IM_ORT = T('Blechverbunddecke')`
 - `kennung: str = ''`
 - `knoten: str = ''` – Die Ecke links unten: die Unterkante der Rippen, der linke Rand.
 - `beton: str = materialfeld('beton')`
@@ -81,6 +81,7 @@ Die Form des Blechs mit der Ecke links unten bei `ursprung`, in mm.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.materialfelder]]

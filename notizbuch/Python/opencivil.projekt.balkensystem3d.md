@@ -1,5 +1,5 @@
 ---
-erzeugt: 71f0f43a70b2
+erzeugt: 5ce8878b96ec
 art: modul
 tags: [modul]
 ---
@@ -191,7 +191,7 @@ Ein Rahmen im Raum: Knoten, Linien, Lager, Lasten, Querschnitte,
 Lastfaelle, Kombinationen – was nicht stimmt, steht wie beim
 2D-Balkensystem in seinen Meldungen.
 
-- `BEZEICHNUNG = '3D-Balkensystem'`
+- `BEZEICHNUNG = T('3D-Balkensystem')`
 - `STAMM = T('System')`
 - `ACHSEN = ('x', 'y', 'z')`
 - `LAGERFELDER = ('x', 'y', 'z', 'phi_x', 'phi_y', 'phi_z')`

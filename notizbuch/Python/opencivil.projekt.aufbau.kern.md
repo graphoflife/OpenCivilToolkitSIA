@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a6a9d63adfd
+erzeugt: b5c2f0531c63
 art: modul
 tags: [modul]
 ---
@@ -709,6 +709,7 @@ Feldes; `mehr` fuer die Analyse.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.decke.werk]]
 - [[opencivil.fachwerkmodell.werk]]

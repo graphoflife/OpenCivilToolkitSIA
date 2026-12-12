@@ -201,7 +201,7 @@ class Balkensystem3dEintrag(MitStaeben, MitFaellen, BauteilEintrag):
     2D-Balkensystem in seinen Meldungen.
     """
 
-    BEZEICHNUNG = "3D-Balkensystem"
+    BEZEICHNUNG = T("3D-Balkensystem")
     STAMM = T("System")
     ACHSEN = ("x", "y", "z")
     LAGERFELDER = ("x", "y", "z", "phi_x", "phi_y", "phi_z")

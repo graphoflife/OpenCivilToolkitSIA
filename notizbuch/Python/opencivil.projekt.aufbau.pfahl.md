@@ -1,5 +1,5 @@
 ---
-erzeugt: 7dc6b590b8f5
+erzeugt: eddd855ea691
 art: modul
 tags: [modul]
 ---
@@ -37,6 +37,7 @@ und den Querschnitt des inneren Widerstands. Jede Zahl in der Einheit ihres Feld
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.pfahl.aussen]]
 - [[opencivil.pfahl.boden]]
 - [[opencivil.pfahl.innen]]

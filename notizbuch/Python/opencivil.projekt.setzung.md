@@ -1,5 +1,5 @@
 ---
-erzeugt: c6ad18957644
+erzeugt: 763e6adcdccc
 art: modul
 tags: [modul]
 ---
@@ -39,7 +39,7 @@ class SchichtEintrag(Beschreibung)
 
 Eine Schicht des Baugrunds, von der Sohle an nach unten: Dicke und M_E-Werte.
 
-- `IM_ORT = 'Schicht'`
+- `IM_ORT = T('Schicht')`
 - `VORGABEN = JE_SCHICHT`
 - `name: str`
 - `d: float = bereich(2.0, heisst='Dicke d', einheit=M, ueber=0.0)` – Dicke der Schicht in m.
@@ -55,7 +55,7 @@ class SetzungEintrag(BauteilEintrag)
 
 Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 
-- `BEZEICHNUNG = 'Setzung'`
+- `BEZEICHNUNG = T('Setzung')`
 - `STAMM = T('Fundament')`
 - `VORGABEN = VORGABEN`
 - `kennung: str`

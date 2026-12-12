@@ -324,7 +324,7 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
     Bauteile rechnen weiter.
     """
 
-    BEZEICHNUNG = "Böschung"
+    BEZEICHNUNG = T("Böschung")
     STAMM = T("Böschung")
     KNOTEN = BoeschungsknotenEintrag
     TEILE = TEILE

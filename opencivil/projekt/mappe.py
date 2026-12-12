@@ -80,7 +80,7 @@ class Mappe:
         gesehen: Dict[str, int] = {}
         for i, projekt in enumerate(self.projekte):
             if not projekt.name.strip():
-                raise ProjektFehler("ein Projekt braucht einen Namen.", wo=f"Projekt {i + 1}")
+                raise ProjektFehler("ein Projekt braucht einen Namen.", wo=projekt_ort({}, i))
             if projekt.name in gesehen:
                 raise ProjektFehler(
                     f"Das {gesehen[projekt.name] + 1}. und das {i + 1}. Projekt heissen beide "

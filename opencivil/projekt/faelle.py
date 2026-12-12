@@ -34,7 +34,7 @@ def kennung_von(eintrag: Any) -> str:
 class LastfallEintrag(Beschreibung):
     """Ein Lastfall: eine Kennung, auf die die Lasten zeigen, und ein Name."""
 
-    IM_ORT = "Lastfall"
+    IM_ORT = T("Lastfall")
 
     kennung: str = ""
     name: str = ""
@@ -49,7 +49,7 @@ class LastfallEintrag(Beschreibung):
 class LastkombinationEintrag(Beschreibung):
     """Eine Kombination: je Lastfall (Kennung) ein Beiwert, von Hand."""
 
-    IM_ORT = "Kombination"
+    IM_ORT = T("Kombination")
 
     kennung: str = ""
     name: str = ""

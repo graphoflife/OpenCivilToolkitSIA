@@ -52,7 +52,7 @@ from opencivil.projekt.felder import (
     KEINE, art_von, bereiche_der_felder, im_ort, ist_wahl, typen_der_felder, vorgabe_von,
 )
 from opencivil.projekt.meldung import (
-    ProjektFehler, element_ort, falsch_wenn, gebauter_ort, unbekanntes_feld,
+    ProjektFehler, element_ort, falsch_wenn, gebauter_ort, ort_unter, unbekanntes_feld,
 )
 
 
@@ -110,7 +110,7 @@ def _wert_lesen(roh: Any, typ: Any, wo: str, f: dataclasses.Field, vorbild: Any)
         return None if roh is None else _wert_lesen(roh, innen, wo, f, vorbild)
     if art == "eintrag":
         basis = vorbild if isinstance(vorbild, innen) else None
-        return lesen(innen, roh, f"{wo}, {im_ort(f)}", basis)
+        return lesen(innen, roh, ort_unter(wo, im_ort(f)), basis)
     if art == "liste":
         if not isinstance(roh, list):
             raise ProjektFehler(f"'{f.name}' muss eine Liste sein, nicht {_zeigen(roh)}.",
@@ -163,7 +163,7 @@ def _wert_pruefen(wert: Any, typ: Any, f: dataclasses.Field, wo: str, tief: bool
             raise ProjektFehler(f"'{f.name}' muss ein {innen.__name__} sein, "
                                 f"nicht {_zeigen(wert)}.", wo=wo)
         if tief:
-            felder_pruefen(wert, f"{wo}, {im_ort(f)}")
+            felder_pruefen(wert, ort_unter(wo, im_ort(f)))
         return
     if art == "liste":
         if not isinstance(wert, list):
@@ -184,7 +184,7 @@ def _wert_pruefen(wert: Any, typ: Any, f: dataclasses.Field, wo: str, tief: bool
             raise ProjektFehler(f"'{f.name}' muss eine Zuordnung sein, "
                                 f"nicht {_zeigen(wert)}.", wo=wo)
         for schluessel, element in wert.items():
-            _blatt_pruefen(element, innen, f, f"{wo}, {f.name} '{schluessel}'")
+            _blatt_pruefen(element, innen, f, ort_unter(wo, f"{f.name} '{schluessel}'"))
         return
     _blatt_pruefen(wert, typ, f, wo)
 
@@ -271,7 +271,7 @@ def widersprueche(eintrag: Any, wo: str, ohne: Iterable[str] = ()) -> Iterator[P
         for i, teil in enumerate(teile):
             if dataclasses.is_dataclass(teil):
                 yield from widersprueche(teil, gebauter_ort(teil, wo, f.name, i) if teile is wert
-                                         else f"{wo}, {im_ort(f)}")
+                                         else ort_unter(wo, im_ort(f)))
             elif bereich_ is not None and teil is not None:
                 yield from falsch_wenn(bereich_.grund(teil), wo)
         if bereich_ is not None and bereich_.bis_feld is not None:

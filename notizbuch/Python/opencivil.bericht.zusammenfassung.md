@@ -1,5 +1,5 @@
 ---
-erzeugt: 11dcda5526b3
+erzeugt: 9860cbd0b94a
 art: modul
 tags: [modul]
 ---
@@ -85,11 +85,11 @@ Was ein Satz unter einer Karte ist – danach setzt ihn jede Darstellung auf ihr
 - `STILL = 'still'` – Ein ausgeschalteter Nachweis, der nicht aufgeht ([[opencivil.bericht.zusammenfassung#stiller_hinweis|stiller_hinweis]]).
 - `LEER = 'leer'` – Kein Nachweis – und warum, wo es einen Grund gibt ([[opencivil.bericht.zusammenfassung#leersatz|leersatz]]).
 
-### Satz
+### Kartensatz
 
 ```python
 @dataclass(frozen=True)
-class Satz
+class Kartensatz
 ```
 
 Ein Satz unter einer Karte.
@@ -97,7 +97,7 @@ Ein Satz unter einer Karte.
 - `text: str`
 - `art: Satzart = Satzart.HINWEIS`
 
-#### Satz.block
+#### Kartensatz.block
 
 ```python
 def block(self) -> Block
@@ -138,7 +138,7 @@ ein Bauteil hat und in welcher Folge, sagt [[opencivil.bericht.zusammenfassung#k
 - `titel: str` – Ihr Kopf auf der Seite und auf der Konsole.
 - `bloecke: Tuple[Union[GleichungBlock, TabellenBlock], ...] = ()` – Eine Gleichung oder eine Tabelle – im Bericht mit ihrem eigenen Titel.
 - `augen: Tuple[Auge, ...] = ()` – Je Zeile ihrer Tabelle das Auge – leer, wo die Zeilen keines haben.
-- `saetze: Tuple[Satz, ...] = ()` – Was darunter steht.
+- `saetze: Tuple[Kartensatz, ...] = ()` – Was darunter steht.
 - `grad_spalte: Optional[int] = None` – Welche Spalte ihrer Tabelle den Erfuellungsgrad traegt ([[opencivil.bericht.zusammenfassung#Konstanten|GRAD_SPALTE]]).
 - `stapel: Tuple[int, ...] = ()` – Welche zwei Spalten die Seite uebereinander setzt ([[opencivil.bericht.zusammenfassung#Konstanten|STAPEL_SPALTEN]]).
 

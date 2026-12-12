@@ -39,7 +39,7 @@ from opencivil.projekt.namen import erster_name
 class SchichtEintrag(Beschreibung):
     """Eine Schicht des Baugrunds, von der Sohle an nach unten: Dicke und M_E-Werte."""
 
-    IM_ORT = "Schicht"
+    IM_ORT = T("Schicht")
     VORGABEN = JE_SCHICHT
 
     name: str
@@ -57,7 +57,7 @@ class SchichtEintrag(Beschreibung):
 class SetzungEintrag(BauteilEintrag):
     """Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen."""
 
-    BEZEICHNUNG = "Setzung"
+    BEZEICHNUNG = T("Setzung")
     STAMM = T("Fundament")
     VORGABEN = VORGABEN
 

@@ -49,7 +49,7 @@ from opencivil.projekt.namen import erster_name
 class GrundbruchkombinationEintrag(Beschreibung):
     """Eine Einwirkung auf das Fundament: N normal zur Sohle, T in ihrer Richtung, in kN."""
 
-    IM_ORT = "Kombination"
+    IM_ORT = T("Kombination")
 
     name: str
     N_Ed: float = bereich(1000.0, heisst="Druckkraft N_Ed", einheit=KN, ueber=0.0)
@@ -67,7 +67,7 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
     wie Pfahl und Boeschung.
     """
 
-    BEZEICHNUNG = "Grundbruch"
+    BEZEICHNUNG = T("Grundbruch")
     STAMM = T("Fundament")
     VORGABEN = VORGABEN
 

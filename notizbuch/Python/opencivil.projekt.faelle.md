@@ -1,5 +1,5 @@
 ---
-erzeugt: 991e2d659cd4
+erzeugt: 806817be2a1d
 art: modul
 tags: [modul]
 ---
@@ -37,7 +37,7 @@ class LastfallEintrag(Beschreibung)
 
 Ein Lastfall: eine Kennung, auf die die Lasten zeigen, und ein Name.
 
-- `IM_ORT = 'Lastfall'`
+- `IM_ORT = T('Lastfall')`
 - `kennung: str = ''`
 - `name: str = ''`
 - `eigengewicht: bool = False` – Ob der Lastfall das Eigengewicht bekommt – von selbst, aus Dichte und Querschnitt (Benutzer, 2026-10-23). Ein Bauteil hat einen davon.
@@ -51,7 +51,7 @@ class LastkombinationEintrag(Beschreibung)
 
 Eine Kombination: je Lastfall (Kennung) ein Beiwert, von Hand.
 
-- `IM_ORT = 'Kombination'`
+- `IM_ORT = T('Kombination')`
 - `kennung: str = ''`
 - `name: str = ''`
 - `faktoren: Dict[str, float] = field(default_factory=dict)`

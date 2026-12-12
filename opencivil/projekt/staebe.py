@@ -38,12 +38,13 @@ from dataclasses import dataclass, field, replace
 from typing import Any, ClassVar, Dict, Iterator, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import KN, KNM
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.nachweis.rechenwahl import FASERARTEN
 from opencivil.projekt.eintraege import Beschreibung, JeMaterial
 from opencivil.projekt.faelle import kennung_von
 from opencivil.projekt.felder import bereich, einer_von, je_material, teil
-from opencivil.projekt.meldung import ProjektFehler, element_ort
+from opencivil.projekt.meldung import ProjektFehler, element_ort, ort
 from opencivil.querschnitt.gesetzwahl import Rechenart, Werkstoffsatz
 from opencivil.projekt.netz import LINIE, PUNKT, Netz, Ort, Teilart, neue_kennung
 from opencivil.stahlprofile import tabelle
@@ -196,7 +197,7 @@ class StabquerschnittBasis(Beschreibung):
     abwies -- dreimal nachgebessert.
     """
 
-    IM_ORT = "Querschnitt"
+    IM_ORT = T("Querschnitt")
 
     KENNWERTE: ClassVar[Tuple[Kennwert, ...]]
     """Die Kennwerte von Hand, wie die Rechnung sie nimmt -- mit ihrer Grenze."""
@@ -423,7 +424,7 @@ class MitStaeben:
     @property
     def wo(self) -> str:
         """Wie das System in einer Meldung heisst: «Balkensystem 'Rahmen'»."""
-        return f"{self.BEZEICHNUNG} '{self.name}'"
+        return ort(type(self), {"name": self.name})
 
     def linie_von(self, kennung: str) -> Any:
         for l in self.linien:

@@ -87,7 +87,7 @@ TEILE = (
 class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
     """Eine Durchstanzstelle -- siehe Dateikopf. Gezeichnet in mm."""
 
-    BEZEICHNUNG = "Durchstanzen"
+    BEZEICHNUNG = T("Durchstanzen")
     STAMM = T("Stütze")
     VORGABEN = VORGABEN
     KNOTEN = GrundrissknotenEintrag

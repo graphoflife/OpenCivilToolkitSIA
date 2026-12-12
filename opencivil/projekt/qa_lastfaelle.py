@@ -30,6 +30,7 @@ from dataclasses import dataclass
 from typing import Callable, List, Optional, Tuple
 
 from opencivil.core.einheiten import KN, KNM, M
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.projekt.eintraege import Beschreibung
 from opencivil.projekt.felder import bereich
@@ -39,7 +40,7 @@ from opencivil.projekt.felder import bereich
 class QALastfallEintrag(Beschreibung):
     """Ein Lastfall der Querschnittsanalyse -- kN und kNm, Vorzeichen siehe oben."""
 
-    IM_ORT = "Lastfall"
+    IM_ORT = T("Lastfall")
 
     name: str
     N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
@@ -79,7 +80,7 @@ class QAGebrauchsfallEintrag(Beschreibung):
     zaehlen N und die Momente. kN und kNm, Vorzeichen siehe oben.
     """
 
-    IM_ORT = "Lastfall"
+    IM_ORT = T("Lastfall")
 
     name: str
     N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)

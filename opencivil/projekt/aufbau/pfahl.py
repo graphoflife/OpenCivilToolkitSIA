@@ -12,6 +12,7 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING
 
+from opencivil.core.sprache import T
 from opencivil.pfahl.aussen import AeussererWiderstand
 from opencivil.pfahl.boden import Pfahlschicht
 from opencivil.pfahl.innen import InnererWiderstand
@@ -20,7 +21,7 @@ from opencivil.pfahl.pfahl import Kombination, Pfahl
 from opencivil.pfahl.quer import AeussererQuerwiderstand
 from opencivil.pfahl.steifigkeit import Pfahlsteifigkeit
 from opencivil.projekt.felder import als_groesse
-from opencivil.projekt.meldung import ort_von
+from opencivil.projekt.meldung import ort_unter, ort_von
 from opencivil.projekt.pfahl import PfahlEintrag
 
 from opencivil.projekt.aufbau.kern import (
@@ -52,7 +53,8 @@ def bauen(art: "Bauteilart", eintrag: PfahlEintrag, aufbau: Aufbau) -> Bauteil:
     wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, "Wasser")
     if eintrag.schichten_tragen:
         for i, s in enumerate(eintrag.schichten, start=1):
-            schwerer_als_wasser(s.gamma, wasser, aufbau, f"{wo}, Schicht {i}", "die Raumlast")
+            schicht = ort_unter(wo, T("Schicht {nummer}", nummer=i))
+            schwerer_als_wasser(s.gamma, wasser, aufbau, schicht, "die Raumlast")
     schichten = [Pfahlschicht(name=s.name, verhalten=s.verhalten, mantel=s.mantel,
                               **{k: als_groesse(s, k) for k in (
                                   "d", "gamma", "phi_k", "c_k", "s_u", "q_s", "K",

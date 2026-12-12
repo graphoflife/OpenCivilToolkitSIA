@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e66b5b24f4f
+erzeugt: 58cd5c13a653
 art: modul
 tags: [modul]
 ---
@@ -71,7 +71,7 @@ class QAStabilitaetEintrag(Beschreibung)
 
 Ein Fall von Knicken und Kippen – siehe Dateikopf. kN, kNm und m.
 
-- `IM_ORT = 'Stabilitätsnachweis'`
+- `IM_ORT = T('Stabilitätsnachweis')`
 - `name: str`
 - `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed (Druck negativ)', einheit=KN, b…` – Druck negativ – Zug traegt der Querschnitt, das prueft die Tragsicherheit.
 - `M_y_Ed: float = bereich(0.0, heisst='Moment M_y,Ed', einheit=KNM)` – Das groesste Moment 1. Ordnung um y im Stab; positiv zieht es unten.
@@ -124,6 +124,7 @@ heisst dort etwas: gehalten, nichts ständig, ein dreieckiges Moment.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]

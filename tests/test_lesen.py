@@ -665,6 +665,27 @@ class TestOrtUndGrund(unittest.TestCase):
         self.assertEqual(str(ProjektFehler("Material 'b9' gibt es im Projekt nicht.")),
                          "Material 'b9' gibt es im Projekt nicht.")
 
+    def test_in_einer_anderen_sprache(self):
+        """Der Ort bleibt Stufe für Stufe ein Satz; bis 2026-12-12 war er deutscher Text."""
+        from opencivil.core.sprache import T, meldung_von
+        from opencivil.projekt.meldung import im_projekt, ort, ort_unter, projekt_ort
+
+        class Platte:
+            BEZEICHNUNG = T("Platte")
+
+        wo = ort(Platte, {"name": "Decke"})
+        fehler = ProjektFehler(T("noch keine Bewehrung."),
+                               wo=ort_unter(wo, T("Lage {nummer}", nummer=2)))
+        self.assertEqual(str(fehler), "Platte 'Decke', Lage 2: noch keine Bewehrung.")
+        self.assertEqual(meldung_von(fehler).auf("xx"),
+                         "‹Platte›‹ '›Decke‹'›, ‹Lage ›2‹: ›‹noch keine Bewehrung.›")
+        self.assertEqual(fehler.grund_bei(wo).auf("xx"), "‹Lage ›2‹: ›‹noch keine Bewehrung›")
+        with self.assertRaises(ProjektFehler) as gefangen, im_projekt(projekt_ort({}, 1)):
+            raise fehler
+        self.assertEqual(gefangen.exception.wo.stufen[0].auf("xx"), "‹Projekt ›2")
+        self.assertEqual(str(gefangen.exception),
+                         "Projekt 2, Platte 'Decke', Lage 2: noch keine Bewehrung.")
+
     def test_der_grund_an_seiner_stelle(self):
         fehler = ProjektFehler("undrainiert braucht s_u,k über null.", wo="Pfahl 'P', Schicht 2")
         for wo, text in (
