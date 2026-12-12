@@ -66,6 +66,13 @@ class Wort:
     quelle: str = ""
     """Woher das Wort stammt; leer, solange es nicht nachgeschlagen ist."""
 
+    unsicher: str = ""
+    """
+    Warum das Wort nicht sicher ist, mit dem, was sonst in Frage kommt --
+    leer, wo eine Quelle es nennt und keine andere widerspricht. Die Seite
+    «Lexikon» im Notizbuch zeigt es.
+    """
+
     def __post_init__(self) -> None:
         if self.anlaut not in _ANLAUTE:
             raise ValueError(f"«{self.einzahl}»: den Anlaut «{self.anlaut}» gibt es nicht.")

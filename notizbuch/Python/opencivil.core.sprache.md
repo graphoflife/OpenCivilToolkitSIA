@@ -1,5 +1,5 @@
 ---
-erzeugt: 9e852ed4d2ac
+erzeugt: ef8d9f139360
 art: modul
 tags: [modul]
 ---
@@ -101,6 +101,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]
 - [[opencivil.nachweis.qa_verbund_werte]]
+- [[opencivil.notizbuch.lexikonseite]]
 - [[opencivil.programm.einrichtung]]
 - [[opencivil.programm.freigaben]]
 - [[opencivil.programm.starter]]

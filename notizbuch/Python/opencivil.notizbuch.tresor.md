@@ -1,5 +1,5 @@
 ---
-erzeugt: 15b15ad824d0
+erzeugt: c5948e720ef4
 art: modul
 tags: [modul]
 ---
@@ -222,4 +222,5 @@ Was ausser Seiten im Tresor liegt – Bilder, die eine Seite einbettet.
 - [[opencivil.notizbuch.bibliothek]]
 - [[opencivil.notizbuch.erzeugen]]
 - [[opencivil.notizbuch.formelseiten]]
+- [[opencivil.notizbuch.lexikonseite]]
 - [[opencivil.web.bruecke]]

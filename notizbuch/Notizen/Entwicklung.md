@@ -7,6 +7,43 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.8: die Begriffe
+
+**Das Lexikon hat 250 Begriffe** in vier Sprachen, je mit Einzahl,
+Mehrzahl, Geschlecht und Quelle: Bauteile und Tragwerk, Einwirkungen und
+Verformungen, Widerstand und Nachweise, Bewehrung und Geotechnik, die
+Wörter der Oberfläche und des Berichts. Fünf Helfer suchten sie auf
+öffentlichen Seiten, ohne eine Datei zu laden. Lesbar waren IATE, Wikidata,
+die Handbücher von Dlubal, Seiten des Bundes (BAFU, geo.admin.ch) und
+Microsoft Learn. TERMDAT nicht: die Oberfläche verlangt einen Browser, und
+in seiner öffentlichen Abfrage (LINDAS) stand von den gesuchten Begriffen
+nur «Grundbruch». Die SIA-Normen liegen hier nur deutsch vor.
+
+**Was unsicher ist, sagt das Wort selbst** (`Wort.unsicher`): die Quellen
+sind sich nicht einig, der Begriff stand nur in den Auszügen einer Suche,
+oder er ist nicht nachgeschlagen, sondern aus dem Fachgebrauch gewählt –
+das Letzte bei rund der Hälfte. Unsicher sind 163 englische, 180
+französische und 192 italienische Wörter. Wo die Schweizer Form von der
+des Eurocodes abweicht («valeur de dimensionnement» – «valeur de calcul»),
+gilt die Schweizer, und die andere steht als Grund dabei.
+
+**Die Seite [[Lexikon]]** im Notizbuch schreibt die Brücke aus den Tafeln
+(`opencivil/notizbuch/lexikonseite.py`): je Begriff eine Zeile, in jeder
+Sprache mit Artikel, wie ein Satz sie setzt, ein «?» je unsicheres Wort,
+darunter die Gründe und die Quellen. Ein Test hält fest, dass jedes Wort
+einer Übersetzung eine Quelle nennt.
+
+**Die Sätze der Einstellungen nennen ihre Begriffe jetzt über das
+Lexikon** – «[Projekt:pl]», «[Datei:un]» –, wie der Test es verlangt.
+Ausgenommen sind Redewendungen («par exemple»). Auf Italienisch heisst
+der Bericht damit «relazione» statt «rapporto»; sonst ändert sich kein
+Wort. Mehrere deutsche Begriffe teilen sich in einer Sprache ein Wort
+(Balken und Träger: «poutre»): das schadet nicht, übersetzt wird nur vom
+Deutschen her.
+
+**Die Sperrklinke** zählt eine Zeichenkette, die als Anweisung allein
+steht, nicht mehr – auch nicht die Doku unter einem Feld: 7372 Texte.
+
 ## 2026-12-12 · Sprachen 6.7: Werkzeuge und Proben
 
 **Wo die Sätze stehen.** `werkzeug/sprachquellen.py` findet jede Vorlage

@@ -243,8 +243,8 @@ class TestBegriff(unittest.TestCase):
         self.assertIs(type(pickle.loads(pickle.dumps(fluessigkeit))), str)
 
     def test_unbekannt(self):
-        with self.assertRaisesRegex(ValueError, "«Stahlbeton» gibt es im Lexikon nicht"):
-            Begriff("Stahlbeton")
+        with self.assertRaisesRegex(ValueError, "«Leichtbeton» gibt es im Lexikon nicht"):
+            Begriff("Leichtbeton")
 
     def test_in_der_form_der_uebersetzung(self):
         satz = T("Wähle {art:einen}.", art=Begriff("Mauerwerk"))
@@ -324,7 +324,7 @@ class TestAufgeloest(unittest.TestCase):
 
     def test_was_nicht_aufgeht(self):
         with erfunden(de={"Zwischenlage": Wort("Zwischenlage", "Zwischenlagen", "f")}):
-            for vorlage, meldung in (("[Stahlbeton:du]", "«Stahlbeton» gibt es im Lexikon nicht"),
+            for vorlage, meldung in (("[Leichtbeton:du]", "«Leichtbeton» gibt es im Lexikon nicht"),
                                      ("[Beton:einen]", "die Form «einen» gibt es in «fr» nicht"),
                                      ("[Zwischenlage:le]", "das Wort fehlt in «fr»")):
                 with self.subTest(vorlage), self.assertRaisesRegex(ValueError, meldung):
@@ -359,6 +359,25 @@ class TestTafeln(unittest.TestCase):
                 with self.subTest(sprache=sprache, begriff=schluessel):
                     self.assertIn(schluessel, deutsch)
                     self.assertIn(wort.geschlecht, GESCHLECHTER[sprache])
+
+    def test_jedes_wort_ist_nachgeschlagen(self):
+        """Ein Wort einer Übersetzung nennt seine Quelle; der Apostroph ist ’."""
+        for sprache in ("en", "fr", "it"):
+            for schluessel, wort in woerter(sprache).items():
+                with self.subTest(sprache=sprache, begriff=schluessel):
+                    self.assertTrue(wort.quelle)
+                    self.assertNotIn("'", wort.einzahl + wort.mehrzahl)
+
+    def test_die_seite_im_notizbuch(self):
+        """Die Seite «Lexikon» nennt jeden Begriff, ein «?» je unsicheres Wort."""
+        from opencivil.notizbuch import lexikonseite
+        text = lexikonseite.rumpf()
+        tafel = [z for z in text.splitlines() if z.startswith("| ")][1:]
+        self.assertEqual(len(tafel), len(woerter("de")))
+        unsicher = sum(1 for s in SPRACHEN for w in woerter(s).values() if w.unsicher)
+        self.assertEqual(sum(z.count(" ?") for z in tafel), unsicher)
+        self.assertIn("| der Beton · die Betone | concrete · concretes | le béton · les bétons | "
+                      "il calcestruzzo · i calcestruzzi |", text)
 
     def test_jede_uebersetzung_geht_auf(self):
         for modul in (en, fr, it):

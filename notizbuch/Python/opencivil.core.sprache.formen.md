@@ -1,5 +1,5 @@
 ---
-erzeugt: 652de3220575
+erzeugt: 7006dba7bed5
 art: modul
 tags: [modul]
 ---
@@ -58,6 +58,7 @@ Ein Begriff in einer Sprache.
 - `geschlecht: str` – «m», «f» oder «n»; auf Englisch leer ([[opencivil.core.sprache.formen#Konstanten|GESCHLECHTER]]).
 - `anlaut: str = ''` – Leer, wo die Schrift den Anlaut sagt ([[opencivil.core.sprache.formen#vokalisch|vokalisch]]); sonst «vokal», «konsonant» oder auf Italienisch «lo» ([[opencivil.core.sprache.formen#lo_anlaut|lo_anlaut]]).
 - `quelle: str = ''` – Woher das Wort stammt; leer, solange es nicht nachgeschlagen ist.
+- `unsicher: str = ''` – Warum das Wort nicht sicher ist, mit dem, was sonst in Frage kommt – leer, wo eine Quelle es nennt und keine andere widerspricht. Die Seite «Lexikon» im Notizbuch zeigt es.
 
 ### vokalisch
 

@@ -27,6 +27,9 @@ Entfernen: [[Installation]].
   Code und die Theorie. Dazu je Thema eine Seite.
 - [[Python]] – je Modul der Bibliothek eine Seite, aus den Docstrings erzeugt;
   wie alles zusammen rechnet, sagt [[opencivil]].
+- [[Lexikon]] – die Fachbegriffe in Deutsch, Englisch, Französisch und
+  Italienisch, mit Artikel, Mehrzahl und Quelle; was unsicher ist, ist
+  markiert.
 - **Notizen**
   - [[Arbeitsweise]] – wie Claude an diesem Projekt arbeitet.
   - [[Entwicklung]] – was gebaut wurde und warum, neueste Einträge oben.

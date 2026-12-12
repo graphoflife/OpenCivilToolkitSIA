@@ -1,5 +1,5 @@
 ---
-erzeugt: 8b9802b506df
+erzeugt: 106bd3b28a81
 art: modul
 tags: [modul]
 ---
@@ -147,3 +147,4 @@ gehört in ihre Sprache.
 
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.text]]
+- [[opencivil.notizbuch.lexikonseite]]

@@ -191,16 +191,12 @@ def bereit(sprache: str) -> List[str]:
 
 
 def _docstrings(alle: List[ast.AST]) -> Set[int]:
-    """Die Knoten, die Docstrings sind -- sie erklären, niemand liest sie in der Oberfläche."""
-    ids = set()
-    for knoten in alle:
-        if isinstance(knoten, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-            koerper = knoten.body
-            if koerper and isinstance(koerper[0], ast.Expr) \
-                    and isinstance(koerper[0].value, ast.Constant) \
-                    and isinstance(koerper[0].value.value, str):
-                ids.add(id(koerper[0].value))
-    return ids
+    """
+    Die Texte, die als Anweisung allein stehen: Docstrings, auch die eines
+    Feldes unter ihm -- sie erklären, niemand liest sie in der Oberfläche.
+    """
+    return {id(k.value) for k in alle if isinstance(k, ast.Expr)
+            and isinstance(k.value, ast.Constant) and isinstance(k.value.value, str)}
 
 
 def _ausgenommen(alle: List[ast.AST]) -> Set[int]:

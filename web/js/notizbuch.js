@@ -46,6 +46,7 @@ const HERKUNFT = {
   thema: 'Erzeugt aus dem Code · Theorie von Hand',
   verzeichnis: 'Erzeugt aus dem Code',
   modul: 'Erzeugt aus den Docstrings',
+  lexikon: 'Erzeugt aus den Tafeln der Sprachen',
 };
 
 /**

@@ -48,6 +48,9 @@ SCHRIFT = {
 #: Schrift gilt ab der nächsten.
 VEROEFFENTLICHT = "1.1.1"
 
+#: Redewendungen, in denen ein Wort des Lexikons nicht der Begriff ist.
+REDEWENDUNGEN = re.compile(r"\b(?:for example|par exemple|ad esempio|per esempio)\b", re.I)
+
 #: Felder und Begriffe einer Vorlage -- sie sind keine Schrift.
 _FELD = re.compile(r"\{[^{}]*\}|\[[^\[\]{}:]+:[^\[\]{}:]+\]")
 
@@ -147,7 +150,7 @@ class TestBegriffe(unittest.TestCase):
             modul = sprachmodul(sprache)
             woerter = {w for wort in modul.WOERTER.values() for w in (wort.einzahl, wort.mehrzahl)}
             for deutsch, vorlage in modul.SAETZE.items():
-                text = _FELD.sub("", vorlage).lower()
+                text = REDEWENDUNGEN.sub("", _FELD.sub("", vorlage)).lower()
                 for wort in woerter:
                     with self.subTest(sprache=sprache, satz=deutsch[:40], wort=wort):
                         self.assertNotRegex(text, rf"(?<![\w’']){re.escape(wort.lower())}(?!\w)")

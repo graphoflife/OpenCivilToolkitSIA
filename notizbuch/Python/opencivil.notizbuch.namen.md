@@ -1,5 +1,5 @@
 ---
-erzeugt: 87b08943a577
+erzeugt: 6c4fd4ae2a4b
 art: modul
 tags: [modul]
 ---
@@ -84,4 +84,5 @@ ohne die Spracheinstellung des Systems zu fragen.
 - [[opencivil.bericht.formelsammlung]]
 - [[opencivil.notizbuch.bibliothek]]
 - [[opencivil.notizbuch.formelseiten]]
+- [[opencivil.notizbuch.lexikonseite]]
 - [[opencivil.notizbuch.tresor]]

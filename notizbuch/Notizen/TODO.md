@@ -48,12 +48,16 @@ Datenfassung bleibt 1.
       Tafeln der Seite, «Was ist neu» je Sprache, die Sprache im Programm
       (2026-12-12). Die Sätze von `einrichtung.py`/`aktualisieren.py` und
       `einrichtung.js`/`aktualisierung.js` bleiben deutsch bis Schritt 7.
-- [ ] 6.7 Werkzeuge (`sprache_umschreiben`, `sprache_nachziehen`, dazu
+- [x] 6.7 Werkzeuge (`sprache_umschreiben`, `sprache_nachziehen`, dazu
       `ZU_PRUEFEN` in den Tafeln), Tests der Übersetzungen, Sperrklinke,
-      Sprachprobe in `xx`
-- [ ] 6.8 Rund 200 Fachbegriffe mit Quelle; die Seite «Lexikon» zur
-      Durchsicht
-- [ ] 6.9 Arbeitsweise, Abschnitt «Sprache»
+      Sprachprobe in `xx` (2026-12-12)
+- [x] 6.8 Rund 200 Fachbegriffe mit Quelle; die Seite «Lexikon» zur
+      Durchsicht (2026-12-12: 250 Begriffe; unsicher je Sprache 163–192
+      Wörter, davon gut die Hälfte nicht nachgeschlagen)
+- [ ] Die unsicheren Wörter des [[Lexikon]]s bestätigen: vom Benutzer
+      oder aus den französischen und italienischen Fassungen von SIA 260,
+      261, 262 und 267, falls sie in den Ordner der Normen kommen.
+- [x] 6.9 Arbeitsweise, Abschnitt «Sprache» (2026-12-12)
 
 Aus der Durchsicht des Gerüsts nach 6.3 (2026-12-12): was das Gerüst
 betraf, ist eingebaut ([[Entwicklung]]). Der Rest gehört zu den Schritten,
@@ -67,7 +71,7 @@ die es betrifft:
   (`kern_arbeiter.js`), statt einmal beim Start (2026-12-12). Die Vorgabe der Konsole
   (`vorgabe_setzen`) ist eine Grösse des ganzen Prozesses: für ein Skript
   reicht das, für zwei Sprachen nebeneinander nicht.
-- 6.7:
+- [x] 6.7 (2026-12-12):
   - Das erste Argument von `T(` ist ein fester Text: `T(f"…")` setzt
     nie eine Vorlage, die es gibt.
   - Eine Übersetzung, deren deutsche Vorlage es nicht mehr gibt, meldet
@@ -75,8 +79,13 @@ die es betrifft:
   - Die Sprachprobe läuft auch auf Englisch, Französisch und Italienisch
     und zählt, wo eine Übersetzung erst mit den Werten nicht aufging und
     die deutsche Vorlage galt.
-- 6.8: Ein Schlüssel mit Zusammenhang, wo dasselbe deutsche Wort zwei
-  Übersetzungen braucht: «Feld» einer Platte, «Feld» einer Maske.
+- Schritt 7 (aus 6.8 verschoben, 2026-12-12): Ein Schlüssel mit
+  Zusammenhang, wo dasselbe deutsche Wort zwei Übersetzungen braucht:
+  «Feld» einer Platte, «Feld» einer Maske. Im Lexikon heisst «Feld» das
+  Feld einer Platte oder eines Balkens; die erste Kollision unter den
+  Sätzen kommt, wenn die Masken übersetzt werden. Vorschlag: `T("Feld",
+  zusammenhang="Maske")`, auf Deutsch derselbe Satz, in `SAETZE` unter
+  einem eigenen Schlüssel.
 - Schritt 7: Eine Meldung aus Teilen verliert heute ihre Vorlage: der
   `ProjektFehler` mit Ort und Grund, `ort()`, jedes `join`. Dafür
   `T("{wo}: {grund}")` und eine Hilfe, die Sätze verbindet, ohne sie zu

@@ -4,6 +4,11 @@
   "start": "Start",
   "seiten": [
     {
+      "name": "Lexikon",
+      "pfad": "Lexikon.md",
+      "art": "lexikon"
+    },
+    {
       "name": "Start",
       "pfad": "Start.md",
       "art": "notiz"
@@ -11056,6 +11061,17 @@
         "sammeln",
         "seiten",
         "_groessen"
+      ]
+    },
+    {
+      "name": "opencivil.notizbuch.lexikonseite",
+      "pfad": "Python/opencivil.notizbuch.lexikonseite.md",
+      "art": "modul",
+      "kurz": "die Seite «Lexikon» des Notizbuchs.",
+      "stichworte": [
+        "_zelle",
+        "rumpf",
+        "seite"
       ]
     },
     {

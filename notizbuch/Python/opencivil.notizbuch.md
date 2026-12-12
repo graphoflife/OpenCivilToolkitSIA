@@ -1,5 +1,5 @@
 ---
-erzeugt: 9651fe1a97f1
+erzeugt: 630ea1067503
 art: modul
 tags: [modul]
 ---
@@ -20,5 +20,6 @@ Theorie unter der Linie, eigene Notizen –, bleibt dabei stehen.
 - [[opencivil.notizbuch.bibliothek]] – die Python-Bibliothek als Seiten.
 - [[opencivil.notizbuch.erzeugen]] – alle Seiten, die aus dem Code entstehen.
 - [[opencivil.notizbuch.formelseiten]] – die Formelsammlung als Seiten.
+- [[opencivil.notizbuch.lexikonseite]] – die Seite «Lexikon» des Notizbuchs.
 - [[opencivil.notizbuch.namen]] – aus einem Namen wird ein Seitenname.
 - [[opencivil.notizbuch.tresor]] – erzeugte Seiten in den Ordner `notizbuch/`.

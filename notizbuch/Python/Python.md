@@ -1,5 +1,5 @@
 ---
-erzeugt: 6254513489a4
+erzeugt: 73c2ba3b1c28
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -225,6 +225,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.notizbuch.bibliothek]] – die Python-Bibliothek als Seiten.
     - [[opencivil.notizbuch.erzeugen]] – alle Seiten, die aus dem Code entstehen.
     - [[opencivil.notizbuch.formelseiten]] – die Formelsammlung als Seiten.
+    - [[opencivil.notizbuch.lexikonseite]] – die Seite «Lexikon» des Notizbuchs.
     - [[opencivil.notizbuch.namen]] – aus einem Namen wird ein Seitenname.
     - [[opencivil.notizbuch.tresor]] – erzeugte Seiten in den Ordner `notizbuch/`.
 - [[opencivil.pfahl]] – ein Einzelpfahl nach SIA 267:2013, Kapitel 9.
