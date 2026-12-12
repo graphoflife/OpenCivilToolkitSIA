@@ -50,7 +50,7 @@ def rumpf() -> str:
         "Einzahl und Mehrzahl, wie ein Satz sie setzt. Ein Satz nennt einen",
         "Begriff über das Lexikon, nie als Wort: ändert sich hier ein Wort, folgen",
         "alle Sätze. Die Wörter stehen je Sprache unter `WOERTER` in",
-        "`opencivil/core/sprache/<sprache>.py`; diese Seite schreibt",
+        "`opencivil/core/sprache/<sprache>/woerter.py`; diese Seite schreibt",
         "`python3 -m opencivil.web.bruecke` aus ihnen.",
         "",
         "Gesucht haben Helfer auf öffentlichen Seiten (2026-12-12): IATE, Wikidata,",

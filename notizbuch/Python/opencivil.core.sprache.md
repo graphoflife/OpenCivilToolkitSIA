@@ -1,5 +1,5 @@
 ---
-erzeugt: ef8d9f139360
+erzeugt: 4dc8e0a80cb3
 art: modul
 tags: [modul]
 ---
@@ -28,10 +28,11 @@ dieselbe Zeile an fünf Stellen), der grosse Anfang
 Lexikons mit ihrem Artikel, «einen Beton», «de l’armature»
 ([[opencivil.core.sprache.lexikon#Begriff|Begriff]]).
 
-Je Sprache ein Modul (`de.py`, `en.py`, `fr.py`, `it.py`): die Regel
-der Einzahl, ihre Wörter aus einem Buchstaben, die Wörter des Lexikons und
-die übersetzten Sätze. Geladen wird es erst, wenn ein Satz in diese Sprache
-soll.
+Je Sprache ein Modul (`de.py`) oder Paket (`en/`, `fr/`, `it/`): die
+Regel der Einzahl, ihre Wörter aus einem Buchstaben, die Wörter des Lexikons
+und die übersetzten Sätze, diese je Gebiet in einem Teil
+([[opencivil.core.sprache.teile]]). Geladen wird es erst, wenn ein Satz in
+diese Sprache soll.
 
 
 ## FERTIG
@@ -49,6 +50,7 @@ freigeben, auch mitten in der Arbeit an den Sprachen (Benutzer, 2026-12-12).
 - [[opencivil.core.sprache.fr]] – die Sätze auf Französisch.
 - [[opencivil.core.sprache.it]] – die Sätze auf Italienisch.
 - [[opencivil.core.sprache.lexikon]] – die Fachbegriffe, damit jeder Satz
+- [[opencivil.core.sprache.teile]] – die Sätze einer Sprache, aus ihren Teilen.
 - [[opencivil.core.sprache.text]] – ein Satz, der deutsch ist und weiss, wie
 
 ## Inhalt

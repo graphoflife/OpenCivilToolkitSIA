@@ -7,7 +7,9 @@ Modul verantwortet, seine Klassen und Funktionen samt Signatur, seine
 Konstanten, was es braucht und wer es braucht, und welche Formeln es
 schreibt. Gelesen wird mit ``ast`` -- nichts wird dafuer importiert. Was ueber
 ein Modul zu sagen ist, steht in seinem Docstring; die Seite ist ganz
-erzeugt, ohne eigenen Teil.
+erzeugt, ohne eigenen Teil. Ein Modul ohne Docstring hat nichts zu erklaeren
+und keine Seite: so die Teile der Tafeln der Sprachen
+(:mod:`opencivil.core.sprache.teile`), sonst keines -- ein Test wacht darueber.
 
 AUS DEM DOCSTRING WIRD MARKDOWN:
 * Die Kopfzeile ``opencivil/<pfad>.py -- Kurzbeschreibung.`` wird zur
@@ -123,8 +125,10 @@ class Bibliothek:
             paketmodul = teile[-1] == "__init__"
             name = ".".join(teile[:-1] if paketmodul else teile)
             quelltext = pfad.read_text(encoding="utf-8")
-            module[name] = Modul(name, pfad, ast.parse(quelltext), quelltext.split("\n"),
-                                 paketmodul)
+            baum = ast.parse(quelltext)
+            if ast.get_docstring(baum) is None:
+                continue
+            module[name] = Modul(name, pfad, baum, quelltext.split("\n"), paketmodul)
         bibliothek = cls(module)
         for modul in module.values():
             bibliothek._verknuepfen(modul)

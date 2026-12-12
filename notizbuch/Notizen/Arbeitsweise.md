@@ -23,8 +23,9 @@ Italienisch:
   aus Stücken zusammengesetzt. Auf Deutsch gibt die Vorlage Zeichen für
   Zeichen den Satz. Einen alten Text schreibt
   `python3 werkzeug/sprache_umschreiben.py datei.py:zeile` um.
-- **Seine Übersetzungen** kommen in `SAETZE` von
-  `opencivil/core/sprache/{en,fr,it}.py`, im selben Commit, wo es geht.
+- **Seine Übersetzungen** kommen in `SAETZE` des Teils seines Gebiets,
+  `opencivil/core/sprache/{en,fr,it}/saetze/<gebiet>.py`, im selben Commit,
+  wo es geht; `python3 werkzeug/sprache_eintragen.py` trägt sie ein.
   Ändert sich ein deutscher Satz, zieht
   `python3 werkzeug/sprache_nachziehen.py` die Übersetzungen mit; sie
   stehen dann unter `ZU_PRUEFEN`, bis jemand sie gelesen hat.

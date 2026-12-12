@@ -1,25 +1,17 @@
 """
-opencivil/core/sprache/fr.py -- die Sätze auf Französisch.
+opencivil/core/sprache/fr/woerter.py -- die Fachbegriffe auf Französisch.
 
 VERANTWORTUNG:
-Zu jeder deutschen Vorlage die übersetzte, mit denselben Platzhaltern
-(:class:`opencivil.core.sprache.text.T`), und zu jedem Begriff des Lexikons
-sein Wort (:mod:`opencivil.core.sprache.lexikon`). Was hier fehlt, kommt
-deutsch an. Ein Wort ohne Quelle ist noch nicht nachgeschlagen.
+Zu jedem Begriff des Lexikons (:mod:`opencivil.core.sprache.lexikon`) sein
+Wort, mit Quelle; was unsicher ist, sagt ``unsicher``. Die Seite «Lexikon»
+im Notizbuch zeigt sie.
 """
 
 from __future__ import annotations
 
-from typing import Dict, FrozenSet
+from typing import Dict
 
 from opencivil.core.sprache.formen import Wort
-
-#: Einzahl auch bei 0 und 1.5 (:data:`opencivil.core.sprache.text.EINZAHL`).
-EINZAHL = "unter_zwei"
-
-#: Die Wörter aus einem Buchstaben: am Satzanfang gross, kein Formelzeichen
-#: (:func:`opencivil.core.sprache.text.satzanfang`).
-EINBUCHSTABIG: FrozenSet[str] = frozenset({"à", "a", "y"})
 
 #: Die Begriffe des Lexikons, je nach ihrer deutschen Einzahl.
 WOERTER: Dict[str, Wort] = {
@@ -1294,152 +1286,3 @@ WOERTER: Dict[str, Wort] = {
                    "multimodale du spectre de réponse»)"),
         unsicher="Für einen Ablauf «procédure» (f)."),
 }
-
-SAETZE: Dict[str, str] = {
-    "und": "et",
-    "oder": "ou",
-    "{art:m=Neuer|f=Neue|n=Neues} {art}":
-        "{art:m=Nouveau|m'=Nouvel|f=Nouvelle} {art}",
-    "{art:m=Eigener|f=Eigene|n=Eigenes} {art}":
-        "{art:Sg} {art:m=personnalisé|f=personnalisée}",
-    "{art:einen}":
-        "{art:un}",
-    "{art:keinen}":
-        "{art:aucun}",
-    "{art:kein}":
-        "{art:aucun}",
-    "{arten:kein}":
-        "{arten:aucun}",
-
-    # Die Seite: die Einstellungen und die Fassung (web/js/einstellungen.js, fassung.js).
-    "Einstellungen":
-        "Paramètres",
-    "Fassung":
-        "Version",
-    "Fassung {nummer}":
-        "Version {nummer}",
-    "Datenfassung {nummer}":
-        "Version des données {nummer}",
-    "alle Fassungen":
-        "toutes les versions",
-    (
-        "Die Form, in der Projekte gespeichert werden. Eine Datei aus einer älteren Datenfassung "
-        "geht auf; eine aus einer neueren braucht eine neuere Fassung des Werkzeugs."):
-        (
-            (
-                (
-                    "La forme sous laquelle [Projekt:les] sont enregistrés. [Datei:Un] d’une "
-                    "version des données plus ancienne s’ouvre ; [Datei:un] d’une version plus "
-                    "récente demande une version plus récente de l’outil."))),
-    "Neu in Fassung {nummer}":
-        "Nouveau dans la version {nummer}",
-    "Sprache":
-        "Langue",
-    "In dieser Sprache spricht die Seite, und in ihr schreibt sie die Berichte.":
-        "La page parle cette langue et rédige ses [Bericht:pl] dans celle-ci.",
-    "Auch Claude antwortet in ihr.":
-        "Claude y répond aussi.",
-    "Ein Wechsel lädt die Seite neu; dein Stand bleibt.":
-        "Un changement recharge la page ; votre travail reste.",
-    "Massgebend ist die deutsche Fassung; die anderen Sprachen sind Übersetzungen.":
-        "La version allemande fait foi ; les autres langues sont des traductions.",
-    "Die Sprache der Seite – ein Wechsel lädt sie neu":
-        "La langue de la page – un changement la recharge",
-    "Sprache wechseln":
-        "Changer de langue",
-    (
-        "Der jetzige Stand lässt sich in diesem Browser nicht ablegen. Was nicht als Datei "
-        "gespeichert ist, wäre nach dem Wechsel weg."):
-        (
-            (
-                "L’état actuel ne peut pas être conservé dans ce navigateur. Ce qui n’est pas "
-                "enregistré dans [Datei:un] serait perdu après le changement.")),
-    "Trotzdem wechseln":
-        "Changer quand même",
-    "Die Seite lädt neu, in der gewählten Sprache.":
-        "La page se recharge dans la langue choisie.",
-    "Dieser Browser kann sich keine Wahl merken – die Sprache bleibt.":
-        "Ce navigateur ne peut retenir aucun choix – la langue reste.",
-    "Darstellung":
-        "Affichage",
-    "Die Seite hell oder dunkel. Die Wahl bleibt in diesem Browser, bis du sie änderst.":
-        (
-            "La page claire ou sombre. Le choix reste dans ce navigateur jusqu’à ce que vous le "
-            "changiez."),
-    "hell":
-        "clair",
-    "dunkel":
-        "sombre",
-    "Die Seite hell oder dunkel – Klicken schaltet um":
-        "La page claire ou sombre – un clic bascule",
-    "Programm":
-        "Programme",
-    "Updates":
-        "Mises à jour",
-    "Alles zurücksetzen":
-        "Tout réinitialiser",
-    (
-        "Was die Seite für den Betrieb ohne Netz geladen hat, bleibt. Wer etwas behalten will, "
-        "speichert es vorher als Datei; «Öffnen» holt es zurück."):
-        (
-            (
-                "Ce que la page a chargé pour fonctionner hors ligne reste. Qui veut garder "
-                "quelque chose l’enregistre d’abord dans [Datei:un] ; « Ouvrir » le récupère.")),
-    "Alle Projekte speichern":
-        "Enregistrer tous [Projekt:les]",
-    "Alles zurücksetzen …":
-        "Tout réinitialiser …",
-    "«{name}»":
-        "« {name} »",
-    "alle Projekte mit ihren Sandboxen":
-        "tous [Projekt:les] avec leurs sandboxes",
-    "das Projekt {name} mit seinen Sandboxen":
-        "[Projekt:le] {name} avec ses sandboxes",
-    "die {n} Projekte {namen} mit ihren Sandboxen":
-        "les {n} [Projekt:pl] {namen} avec leurs sandboxes",
-    "einen aufbewahrten Stand":
-        "un état conservé",
-    "{n} aufbewahrte Stände":
-        "{n} états conservés",
-    (
-        "die Einstellungen der Oberfläche, etwa die Darstellung, wo die Werkzeuge im "
-        "Zeichenfenster stehen und welche Bereiche zugeklappt sind"):
-        (
-            (
-                "les réglages de l’interface, par exemple l’affichage, l’emplacement des outils "
-                "dans la fenêtre de [Zeichnung:sg] et les parties repliées")),
-    (
-        "Löscht den Arbeitsstand in {datei}: {projekte}. Dazu alles, was diese Seite in deinem "
-        "Browser abgelegt hat: {rest}."):
-        (
-            "Supprime l’état de travail dans {datei} : {projekte}. Ainsi que tout ce que cette "
-            "page a conservé dans votre navigateur : {rest}."),
-    "Löscht alles, was diese Seite in deinem Browser abgelegt hat: {alles}.":
-        "Supprime tout ce que cette page a conservé dans votre navigateur : {alles}.",
-    "Danach beginnt die Seite wie beim ersten Besuch, hell und mit dem Beispiel.":
-        "Ensuite, la page recommence comme à la première visite, claire et avec [Beispiel:le].",
-    (
-        "Der jetzige Stand ist noch nicht als Datei gespeichert. Zurücksetzen lässt sich nicht "
-        "zurücknehmen."):
-        (
-            (
-                "L’état actuel n’est pas encore enregistré dans [Datei:un]. La réinitialisation "
-                "est irréversible.")),
-    "Zurücksetzen lässt sich nicht zurücknehmen.":
-        "La réinitialisation est irréversible.",
-    "Zurücksetzen":
-        "Réinitialiser",
-    "Der Arbeitsstand und alles im Browser gehen weg; die Seite beginnt neu, mit dem Beispiel.":
-        (
-            (
-                "L’état de travail et tout ce qui est dans le navigateur disparaissent ; la page "
-                "recommence, avec [Beispiel:le].")),
-    "Alles im Browser geht weg; die Seite beginnt neu, mit dem Beispiel.":
-        "Tout ce qui est dans le navigateur disparaît ; la page recommence, avec [Beispiel:le].",
-}
-
-#: Die deutschen Sätze, deren Übersetzung nochmals zu lesen ist: ihr deutscher
-#: Satz hat sich geändert, und die Übersetzung zog mit
-#: (``werkzeug/sprache_nachziehen.py``). Sie gilt weiter; fertig ist die
-#: Sprache erst, wenn hier nichts mehr steht.
-ZU_PRUEFEN: FrozenSet[str] = frozenset()

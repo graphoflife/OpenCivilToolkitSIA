@@ -37,9 +37,10 @@ Vorlage, die nicht aufgeht, bricht schon ab, wo der Satz entsteht, nicht
 erst am Ausgang.
 
 ÜBERSETZUNG:
-Je Sprache ein Modul neben diesem (``en.py``, ``fr.py``, ``it.py``), darin
-``SAETZE``: zur deutschen Vorlage die übersetzte, mit denselben Platzhaltern
-und ihren Fachbegriffen aus dem Lexikon (:mod:`opencivil.core.sprache.lexikon`).
+Je Sprache ein Paket neben diesem (``en/``, ``fr/``, ``it/``), darin
+``SAETZE`` (:mod:`opencivil.core.sprache.teile`): zur deutschen Vorlage die
+übersetzte, mit denselben Platzhaltern und ihren Fachbegriffen aus dem
+Lexikon (:mod:`opencivil.core.sprache.lexikon`).
 Geladen wird es erst, wenn ein Satz in diese Sprache soll. Fehlt eine
 Vorlage, kommt der Satz deutsch an, seine Werte übersetzt. Was zur Sprache
 der Vorlage gehört, bleibt dann deutsch: die Einzahl nach deutscher Regel,

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8c997c9392a9
+erzeugt: f70a0aa92101
 art: modul
 tags: [modul]
 ---
@@ -54,9 +54,10 @@ erst am Ausgang.
 
 ## ÜBERSETZUNG
 
-Je Sprache ein Modul neben diesem (`en.py`, `fr.py`, `it.py`), darin
-`SAETZE`: zur deutschen Vorlage die übersetzte, mit denselben Platzhaltern
-und ihren Fachbegriffen aus dem Lexikon ([[opencivil.core.sprache.lexikon]]).
+Je Sprache ein Paket neben diesem (`en/`, `fr/`, `it/`), darin
+`SAETZE` ([[opencivil.core.sprache.teile]]): zur deutschen Vorlage die
+übersetzte, mit denselben Platzhaltern und ihren Fachbegriffen aus dem
+Lexikon ([[opencivil.core.sprache.lexikon]]).
 Geladen wird es erst, wenn ein Satz in diese Sprache soll. Fehlt eine
 Vorlage, kommt der Satz deutsch an, seine Werte übersetzt. Was zur Sprache
 der Vorlage gehört, bleibt dann deutsch: die Einzahl nach deutscher Regel,
@@ -394,3 +395,4 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 
 - [[opencivil.core.sprache]]
 - [[opencivil.core.sprache.lexikon]]
+- [[opencivil.core.sprache.teile]]

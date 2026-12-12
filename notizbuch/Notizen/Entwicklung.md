@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 7.1: die Tafeln je Gebiet, Übersetzungen eintragen
+
+**Die Tafel jeder Sprache ist ein Paket** (`opencivil/core/sprache/en/`
+…): `woerter.py` mit dem Lexikon, unter `saetze/` je Gebiet des Codes ein
+Teil mit seinem `SAETZE` – `projekt.py` für die Sätze aus
+`opencivil/projekt/`, `seite_bs.py` für die aus `web/js/bs_*.js`.
+`teile.saetze_aus` legt sie zusammen; ein Satz in zwei Teilen lädt nicht.
+Mit den rund 4000 Sätzen je Sprache, die Schritt 7 bringt, wäre eine
+Datei je Sprache über 10 000 Zeilen gewachsen. Ein Teil hat keinen
+Docstring, und ein Modul ohne Docstring zeigt das Notizbuch nicht: sonst
+hätte es je Sprache und Gebiet eine leere Seite. Ein Test hält fest, dass
+nur die Teile ohne Docstring sind.
+
+**`werkzeug/sprache_eintragen.py`** trägt Stapel ein: JSON, je deutsche
+Vorlage `{en, fr, it}`. Was die Prüfung nicht besteht – eine Vorlage, die
+es nicht gibt, andere Felder, eine Form, die die Sprache nicht kennt, die
+Schrift, ein Fachbegriff als Wort statt über das Lexikon –, nennt es mit
+Grund und lässt es weg. `--offen <gebiet>` gibt einen Stapel zum
+Übersetzen aus, mit Ort und Zeile als Zusammenhang; `--gebiete` zählt,
+was offen ist. Die Prüfung der Schrift und der Begriffe stand bisher im
+Test; jetzt steht sie in `werkzeug/sprachquellen.py`, und Test und
+Werkzeug rufen sie dort.
+
 ## 2026-12-12 · Sprachen 6.9: die Arbeitsweise
 
 [[Arbeitsweise]] hat einen Abschnitt «Die Sprachen der Oberfläche»: ein

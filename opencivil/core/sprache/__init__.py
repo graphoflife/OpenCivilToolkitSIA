@@ -19,10 +19,11 @@ dieselbe Zeile an fünf Stellen), der grosse Anfang
 Lexikons mit ihrem Artikel, «einen Beton», «de l’armature»
 (:class:`~opencivil.core.sprache.lexikon.Begriff`).
 
-Je Sprache ein Modul (``de.py``, ``en.py``, ``fr.py``, ``it.py``): die Regel
-der Einzahl, ihre Wörter aus einem Buchstaben, die Wörter des Lexikons und
-die übersetzten Sätze. Geladen wird es erst, wenn ein Satz in diese Sprache
-soll.
+Je Sprache ein Modul (``de.py``) oder Paket (``en/``, ``fr/``, ``it/``): die
+Regel der Einzahl, ihre Wörter aus einem Buchstaben, die Wörter des Lexikons
+und die übersetzten Sätze, diese je Gebiet in einem Teil
+(:mod:`opencivil.core.sprache.teile`). Geladen wird es erst, wenn ein Satz in
+diese Sprache soll.
 
 FERTIG:
 Die Seite bietet eine Sprache erst an, wenn sie fertig ist (:data:`FERTIG`):

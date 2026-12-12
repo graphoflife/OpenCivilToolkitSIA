@@ -3,7 +3,7 @@ Die Übersetzungen und was noch deutsch ist (Schritt 6.7).
 
 - Jede Übersetzung gehört zu einer Vorlage, die es gibt; ein ``T`` bekommt
   immer einen festen Text.
-- Die Schrift jeder Sprache, nach der Tafel :data:`SCHRIFT` unten.
+- Die Schrift jeder Sprache, nach der Tafel ``SCHRIFT`` in ``werkzeug/sprachquellen.py``.
 - Ein Fachbegriff steht in einer Übersetzung über ``[Begriff:form]``, nie
   als Wort: sonst folgte er dem Lexikon nicht.
 - Fertig (``FERTIG``) ist nur eine Sprache, die alles übersetzt hat.
@@ -14,8 +14,10 @@ Die Übersetzungen und was noch deutsch ist (Schritt 6.7).
       python3 -m tests.test_sprachen --uebernehmen
 """
 
+import ast
 import json
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -30,45 +32,15 @@ WURZEL = Path(__file__).resolve().parents[1]
 SPERRKLINKE = WURZEL / "tests" / "sprachprobe.json"
 quellen = skript("sprachquellen")
 
-#: Das schmale feste Leerzeichen -- im Französischen vor «:», «;», «!», «?»
-#: und innen an den Guillemets.
-SCHMAL = " "
+SCHMAL = quellen.SCHMAL
 
-#: Die Schrift je Sprache: wie ein Zitat steht und was nie vorkommt. «--»
-#: ist nirgends ein Gedankenstrich (Benutzer, 2026-11-19), der Apostroph ist
-#: ’ (Plan vom 2026-12-12).
-SCHRIFT = {
-    "de": {"zitat": "«…»", "nie": ("--",)},
-    "en": {"zitat": "“…”", "nie": ("--", "«", "»", '"', "'")},
-    "fr": {"zitat": f"«{SCHMAL}…{SCHMAL}»", "nie": ("--", "“", "”", '"', "'")},
-    "it": {"zitat": "«…»", "nie": ("--", "“", "”", '"', "'")},
-}
+#: Der Name eines Felds einer Vorlage, ohne Angabe.
+_FELDNAMEN = re.compile(r"\{([^{}:!]+)[^{}]*\}")
+schrift_falsch = quellen.schrift_falsch
 
 #: «Was ist neu» bis zu dieser Fassung ist veröffentlicht, wie es ist; die
 #: Schrift gilt ab der nächsten.
 VEROEFFENTLICHT = "1.1.1"
-
-#: Redewendungen, in denen ein Wort des Lexikons nicht der Begriff ist.
-REDEWENDUNGEN = re.compile(r"\b(?:for example|par exemple|ad esempio|per esempio)\b", re.I)
-
-#: Felder und Begriffe einer Vorlage -- sie sind keine Schrift.
-_FELD = re.compile(r"\{[^{}]*\}|\[[^\[\]{}:]+:[^\[\]{}:]+\]")
-
-
-def schrift_falsch(text: str, sprache: str) -> list:
-    """Was an der Schrift von ``text`` in ``sprache`` nicht stimmt, je ein Satz."""
-    text = _FELD.sub("", text)
-    falsch = [f"«{zeichen}»" for zeichen in SCHRIFT[sprache]["nie"] if zeichen in text]
-    if sprache == "fr":
-        for i, zeichen in enumerate(text):
-            if zeichen in ":;!?" and i and text[i - 1] != SCHMAL and not (
-                    zeichen == ":" and text[i - 1:i].isdigit()):
-                falsch.append(f"vor «{zeichen}» kein schmales Leerzeichen")
-            if zeichen == "«" and text[i + 1:i + 2] != SCHMAL:
-                falsch.append("nach «««» kein schmales Leerzeichen")
-            if zeichen == "»" and text[i - 1:i] != SCHMAL:
-                falsch.append("vor «»» kein schmales Leerzeichen")
-    return falsch
 
 
 class TestVorlagen(unittest.TestCase):
@@ -147,13 +119,9 @@ class TestBegriffe(unittest.TestCase):
         for sprache in SPRACHEN:
             if sprache == "de":
                 continue
-            modul = sprachmodul(sprache)
-            woerter = {w for wort in modul.WOERTER.values() for w in (wort.einzahl, wort.mehrzahl)}
-            for deutsch, vorlage in modul.SAETZE.items():
-                text = REDEWENDUNGEN.sub("", _FELD.sub("", vorlage)).lower()
-                for wort in woerter:
-                    with self.subTest(sprache=sprache, satz=deutsch[:40], wort=wort):
-                        self.assertNotRegex(text, rf"(?<![\w’']){re.escape(wort.lower())}(?!\w)")
+            for deutsch, vorlage in sprachmodul(sprache).SAETZE.items():
+                with self.subTest(sprache=sprache, satz=deutsch[:40]):
+                    self.assertEqual(quellen.begriffe_als_wort(vorlage, sprache), [])
 
 
 class TestLeser(unittest.TestCase):
@@ -200,29 +168,106 @@ class TestLeser(unittest.TestCase):
 
 class TestTafelnBearbeiten(unittest.TestCase):
 
-    TAFEL = ('SAETZE = {\n'
-             '    "und": "and",\n'
-             '    "Die Platte ist zu dünn.":\n'
-             '        "The slab is too thin.",\n'
-             '}\n'
-             '\n'
-             'ZU_PRUEFEN = frozenset()\n')
+    TEIL = ('SAETZE = {\n'
+            '    "und": "and",\n'
+            '    "Die Platte ist zu dünn.":\n'
+            '        "The slab is too thin.",\n'
+            '}\n')
+
+    def _tafel(self, ordner: str) -> Path:
+        """Eine Tafel «en» mit einem Teil «projekt» in ``ordner``."""
+        (Path(ordner) / "en" / "saetze").mkdir(parents=True)
+        (Path(ordner) / "en" / "__init__.py").write_text("ZU_PRUEFEN = frozenset()\n",
+                                                        encoding="utf-8")
+        teil = Path(ordner) / "en" / "saetze" / "projekt.py"
+        teil.write_text(self.TEIL, encoding="utf-8")
+        return teil
 
     def test_nachziehen(self):
         with tempfile.TemporaryDirectory() as ordner:
-            pfad = Path(ordner) / "en.py"
-            pfad.write_text(self.TAFEL, encoding="utf-8")
+            teil = self._tafel(ordner)
             with mock.patch.object(quellen, "TAFELN", Path(ordner)):
                 quellen.schluessel_ersetzen("en", "Die Platte ist zu dünn.",
                                             "Die Platte ist dünner als erlaubt.")
                 quellen.zu_pruefen_setzen("en", {"Die Platte ist dünner als erlaubt."})
                 with self.assertRaises(LookupError):
                     quellen.schluessel_ersetzen("en", "fehlt", "x")
-            text = pfad.read_text(encoding="utf-8")
+            text = teil.read_text(encoding="utf-8")
+            paket = (Path(ordner) / "en" / "__init__.py").read_text(encoding="utf-8")
         self.assertIn('    "Die Platte ist dünner als erlaubt.":\n        "The slab is too thin.",',
                       text)
         self.assertIn('ZU_PRUEFEN = frozenset({\n    "Die Platte ist dünner als erlaubt.",\n})',
-                      text)
+                      paket)
+
+    def test_nur_ein_teil_ist_ohne_docstring(self):
+        """
+        Das Notizbuch zeigt kein Modul ohne Docstring: das sollen nur die Teile
+        der Tafeln sein, die nichts erklären -- jedes andere Modul erklärt sich.
+        """
+        for pfad in sorted(quellen.KERN.rglob("*.py")):
+            if "__pycache__" in pfad.parts:
+                continue
+            teil = pfad.parent.name == "saetze" and pfad.stem != "__init__" \
+                and quellen.ist_tafel(pfad)
+            with self.subTest(modul=quellen._relativ(pfad)):
+                hat = ast.get_docstring(ast.parse(pfad.read_text(encoding="utf-8"))) is not None
+                self.assertEqual(hat, not teil)
+
+    def test_ein_satz_in_zwei_teilen(self):
+        """Steht ein Satz in zwei Teilen, lädt die Sprache nicht: welcher gälte, wäre Zufall."""
+        from opencivil.core.sprache.teile import saetze_aus
+        with tempfile.TemporaryDirectory() as ordner, \
+                mock.patch.object(sys, "path", [ordner, *sys.path]):
+            saetze = Path(ordner) / "probesprache" / "saetze"
+            saetze.mkdir(parents=True)
+            for datei in (saetze.parent / "__init__.py", saetze / "__init__.py"):
+                datei.write_text("", encoding="utf-8")
+            (saetze / "a.py").write_text('SAETZE = {"und": "and"}\n', encoding="utf-8")
+            self.assertEqual(saetze_aus("probesprache"), {"und": "and"})
+            (saetze / "b.py").write_text('SAETZE = {"und": "and also"}\n', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "«und» steht in zwei Teilen, einer davon «b»"):
+                saetze_aus("probesprache")
+        for name in [n for n in sys.modules if n.startswith("probesprache")]:
+            del sys.modules[name]
+
+    def test_gebiet(self):
+        """Ein Satz gehört in den Teil seines Pakets, einer der Seite in den seiner App."""
+        self.assertEqual(quellen.gebiet(quellen.Ort("opencivil/projekt/aufbau/kern.py", 1)),
+                         "projekt")
+        self.assertEqual(quellen.gebiet(quellen.Ort("opencivil/haftung.py", 1)), "allgemein")
+        self.assertEqual(quellen.gebiet(quellen.Ort("web/js/bs_texte.js", 1)), "seite_bs")
+        self.assertEqual(quellen.gebiet(quellen.Ort("web/js/einstellungen.js", 1)),
+                         "seite_einstellungen")
+
+    def test_eintragen(self):
+        """Ein neuer Satz kommt ans Ende seines Teils; einen Teil, den es nicht gibt, legt es an."""
+        lang = "Die Platte ist viel dünner, als die Überdeckung und die Stäbe es verlangen."
+        gebiete = {"Die Platte hat keine Lage.": "projekt", lang: "projekt",
+                   "Neu in der Seite": "seite_bs"}
+        with tempfile.TemporaryDirectory() as ordner:
+            teil = self._tafel(ordner)
+            with mock.patch.object(quellen, "TAFELN", Path(ordner)), \
+                    mock.patch.object(quellen, "gebiet_von", gebiete.get):
+                gezaehlt = quellen.eintragen("en", {
+                    "Die Platte hat keine Lage.": "The slab has no layer.",
+                    lang: "The slab is much thinner than the cover and the bars require it.",
+                    "Neu in der Seite": "New in the page"})
+                with self.assertRaises(LookupError):
+                    quellen.eintragen("en", {"Kein Satz des Werkzeugs": "x"})
+            text = teil.read_text(encoding="utf-8")
+            neu = (Path(ordner) / "en" / "saetze" / "seite_bs.py").read_text(encoding="utf-8")
+        self.assertEqual(gezaehlt, {"projekt": 2, "seite_bs": 1})
+        self.assertTrue(text.endswith(
+            '        "The slab is too thin.",\n'
+            '    "Die Platte hat keine Lage.": "The slab has no layer.",\n'
+            f'    "{lang}":\n'
+            '        "The slab is much thinner than the cover and the bars require it.",\n'
+            '}\n'))
+        self.assertTrue(all(len(z) <= quellen.BREITE for z in text.splitlines()))
+        self.assertNotIn('"""', neu)
+        geladen: dict = {}
+        exec(neu, geladen)  # noqa: S102 -- der eben geschriebene Teil
+        self.assertEqual(geladen["SAETZE"], {"Neu in der Seite": "New in the page"})
 
     def test_ein_langer_satz_bricht_um(self):
         satz = "Ein sehr langer Satz, " * 8
@@ -230,6 +275,43 @@ class TestTafelnBearbeiten(unittest.TestCase):
         self.assertTrue(text.startswith("(\n"))
         self.assertTrue(all(len(z) <= 100 for z in text.splitlines()))
         self.assertEqual(eval(text), satz)
+
+
+class TestEintragen(unittest.TestCase):
+    """Ein Stapel Übersetzungen kommt in die Tafeln -- nur, was die Prüfung besteht."""
+
+    def test_pruefen(self):
+        self.assertEqual(quellen.pruefen("fr", "Kein Satz des Werkzeugs", "x"),
+                         ["keine Vorlage des Werkzeugs"])
+        self.assertEqual(quellen.pruefen("fr", "Sprache", "Langue"), [])
+        self.assertEqual(quellen.pruefen("fr", "Sprache", "Langue : {x}"),
+                         ["die Felder ['x'] statt []", "vor «:» kein schmales Leerzeichen"])
+        self.assertEqual(quellen.pruefen("en", "Sprache", "Concrete"),
+                         ["«concrete» als Wort statt über das Lexikon"])
+
+    def test_stapel(self):
+        werkzeug = skript("sprache_eintragen")
+        gebiet, vorlagen = sorted(werkzeug.offen().items())[0]
+        satz = vorlagen[0]
+        stapel = werkzeug.stapel(gebiet, 1)
+        self.assertEqual(list(stapel), [satz])
+        self.assertEqual(set(stapel[satz]), {"wo", "zeile", "en", "fr", "it"})
+        felder = "".join(f" {{{f}}}" for f in sorted(set(_FELDNAMEN.findall(satz))))
+        with tempfile.TemporaryDirectory() as ordner, \
+                mock.patch.object(werkzeug.sprachquellen, "TAFELN", Path(ordner)):
+            for sprache in werkzeug.UEBERSETZT:
+                shutil.copytree(quellen.TAFELN / sprache, Path(ordner) / sprache,
+                                ignore=shutil.ignore_patterns("__pycache__"))
+            with mock.patch("builtins.print"):
+                weggelassen = werkzeug.eintragen({satz: {
+                    "en": f"Probe{felder}", "fr": f"Probe :{felder}", "it": ""}})
+            teil = Path(ordner) / "en" / "saetze" / f"{gebiet}.py"
+            self.assertIn(json.dumps(satz, ensure_ascii=False), teil.read_text(encoding="utf-8"))
+            frz = Path(ordner) / "fr" / "saetze" / f"{gebiet}.py"
+            self.assertFalse(frz.exists() and json.dumps(satz, ensure_ascii=False)
+                             in frz.read_text(encoding="utf-8"))
+        self.assertEqual(len(weggelassen), 1)
+        self.assertTrue(weggelassen[0].startswith("fr: "))
 
 
 class TestNachziehen(unittest.TestCase):
@@ -243,18 +325,19 @@ class TestNachziehen(unittest.TestCase):
                 mock.patch.object(q, "vorlagen", return_value=neu), \
                 mock.patch.object(q, "TAFELN", Path(ordner)):
             for sprache in werkzeug.UEBERSETZT:
-                (Path(ordner) / f"{sprache}.py").write_bytes(
-                    (quellen.TAFELN / f"{sprache}.py").read_bytes())
+                shutil.copytree(quellen.TAFELN / sprache, Path(ordner) / sprache,
+                                ignore=shutil.ignore_patterns("__pycache__"))
             self.assertEqual(werkzeug.vorschlaege(),
                              {s: {"Fassung {nummer}": "Die Fassung {nummer}"}
                               for s in werkzeug.UEBERSETZT})
             self.assertEqual(werkzeug.nachziehen("Fassung {nummer}", "Die Fassung {nummer}"),
                              ["en: gezogen, zu prüfen.", "fr: gezogen, zu prüfen.",
                               "it: gezogen, zu prüfen."])
-            fr = (Path(ordner) / "fr.py").read_text(encoding="utf-8")
-        self.assertIn('    "Die Fassung {nummer}":\n        "Version {nummer}",', fr)
+            fr = (Path(ordner) / "fr" / "saetze" / "seite_fassung.py").read_text(encoding="utf-8")
+            paket = (Path(ordner) / "fr" / "__init__.py").read_text(encoding="utf-8")
+        self.assertIn('    "Die Fassung {nummer}": "Version {nummer}",', fr)
         self.assertIn('ZU_PRUEFEN: FrozenSet[str] = frozenset({\n    "Die Fassung {nummer}",\n})',
-                      fr)
+                      paket)
 
 
 class TestUmschreiben(unittest.TestCase):

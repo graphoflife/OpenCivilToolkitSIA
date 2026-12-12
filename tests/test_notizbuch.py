@@ -7,6 +7,7 @@ waere die Theorie, die unter der Linie von Hand steht, beim naechsten Lauf
 an der falschen Formel. Darum diese Pruefungen ueber die ganze Sammlung.
 """
 
+import ast
 import re
 import tempfile
 import unicodedata
@@ -459,12 +460,16 @@ class TestBibliothek(unittest.TestCase):
         cls.seiten = {s.name: s.rumpf for s in cls.bibliothek.seiten({})}
 
     def test_jedes_modul_hat_seine_seite(self):
+        """Jedes, das etwas erklärt: einen Teil der Tafeln ohne Docstring zeigt sie nicht."""
         for pfad in (bruecke.WURZEL / "opencivil").rglob("*.py"):
             if "__pycache__" in pfad.parts:
                 continue
             teile = pfad.relative_to(bruecke.WURZEL).with_suffix("").parts
             name = ".".join(teile[:-1] if teile[-1] == "__init__" else teile)
-            self.assertIn(name, self.seiten)
+            if ast.get_docstring(ast.parse(pfad.read_text(encoding="utf-8"))) is None:
+                self.assertNotIn(name, self.seiten)
+            else:
+                self.assertIn(name, self.seiten)
 
     def test_keine_rolle_bleibt_offen(self):
         self.assertEqual(self.bibliothek.offen, [],

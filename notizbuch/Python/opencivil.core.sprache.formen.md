@@ -1,5 +1,5 @@
 ---
-erzeugt: 7006dba7bed5
+erzeugt: 72583ac152b8
 art: modul
 tags: [modul]
 ---
@@ -137,8 +137,8 @@ mit seinem Leerzeichen oder Apostroph, und das Wort – («de l’»,
 ## Gebraucht von
 
 - [[opencivil.core.sprache.de]]
-- [[opencivil.core.sprache.en]]
-- [[opencivil.core.sprache.fr]]
-- [[opencivil.core.sprache.it]]
+- [[opencivil.core.sprache.en.woerter]]
+- [[opencivil.core.sprache.fr.woerter]]
+- [[opencivil.core.sprache.it.woerter]]
 - [[opencivil.core.sprache.lexikon]]
 - [[opencivil.core.sprache.text]]

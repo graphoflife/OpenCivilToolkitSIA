@@ -7332,6 +7332,20 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.core.sprache.en.saetze",
+      "pfad": "Python/opencivil.core.sprache.en.saetze.md",
+      "art": "modul",
+      "kurz": "die Sätze auf Englisch, je Gebiet ein Teil.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.core.sprache.en.woerter",
+      "pfad": "Python/opencivil.core.sprache.en.woerter.md",
+      "art": "modul",
+      "kurz": "die Fachbegriffe auf Englisch.",
+      "stichworte": []
+    },
+    {
       "name": "opencivil.core.sprache.formen",
       "pfad": "Python/opencivil.core.sprache.formen.md",
       "art": "modul",
@@ -7355,10 +7369,38 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.core.sprache.fr.saetze",
+      "pfad": "Python/opencivil.core.sprache.fr.saetze.md",
+      "art": "modul",
+      "kurz": "die Sätze auf Französisch, je Gebiet ein Teil.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.core.sprache.fr.woerter",
+      "pfad": "Python/opencivil.core.sprache.fr.woerter.md",
+      "art": "modul",
+      "kurz": "die Fachbegriffe auf Französisch.",
+      "stichworte": []
+    },
+    {
       "name": "opencivil.core.sprache.it",
       "pfad": "Python/opencivil.core.sprache.it.md",
       "art": "modul",
       "kurz": "die Sätze auf Italienisch.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.core.sprache.it.saetze",
+      "pfad": "Python/opencivil.core.sprache.it.saetze.md",
+      "art": "modul",
+      "kurz": "die Sätze auf Italienisch, je Gebiet ein Teil.",
+      "stichworte": []
+    },
+    {
+      "name": "opencivil.core.sprache.it.woerter",
+      "pfad": "Python/opencivil.core.sprache.it.woerter.md",
+      "art": "modul",
+      "kurz": "die Fachbegriffe auf Italienisch.",
       "stichworte": []
     },
     {
@@ -7376,6 +7418,16 @@
         "Begriff._nach_geschlecht",
         "Begriffe",
         "aufgeloest"
+      ]
+    },
+    {
+      "name": "opencivil.core.sprache.teile",
+      "pfad": "Python/opencivil.core.sprache.teile.md",
+      "art": "modul",
+      "kurz": "die Sätze einer Sprache, aus ihren Teilen.",
+      "stichworte": [
+        "saetze_aus",
+        "neu_laden"
       ]
     },
     {

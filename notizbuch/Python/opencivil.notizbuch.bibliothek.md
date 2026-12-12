@@ -1,5 +1,5 @@
 ---
-erzeugt: 1eabde9d3564
+erzeugt: 8a5141bfb92d
 art: modul
 tags: [modul]
 ---
@@ -14,7 +14,9 @@ Modul verantwortet, seine Klassen und Funktionen samt Signatur, seine
 Konstanten, was es braucht und wer es braucht, und welche Formeln es
 schreibt. Gelesen wird mit `ast` – nichts wird dafuer importiert. Was ueber
 ein Modul zu sagen ist, steht in seinem Docstring; die Seite ist ganz
-erzeugt, ohne eigenen Teil.
+erzeugt, ohne eigenen Teil. Ein Modul ohne Docstring hat nichts zu erklaeren
+und keine Seite: so die Teile der Tafeln der Sprachen
+([[opencivil.core.sprache.teile]]), sonst keines – ein Test wacht darueber.
 
 
 ## AUS DEM DOCSTRING WIRD MARKDOWN

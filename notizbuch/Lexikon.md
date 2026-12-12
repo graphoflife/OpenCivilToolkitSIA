@@ -1,5 +1,5 @@
 ---
-erzeugt: 0288bdf21c1c
+erzeugt: 4d15b76f2cd9
 art: lexikon
 tags: [lexikon]
 ---
@@ -7,7 +7,7 @@ Die Fachbegriffe des Werkzeugs in seinen vier Sprachen, mit Artikel,
 Einzahl und Mehrzahl, wie ein Satz sie setzt. Ein Satz nennt einen
 Begriff über das Lexikon, nie als Wort: ändert sich hier ein Wort, folgen
 alle Sätze. Die Wörter stehen je Sprache unter `WOERTER` in
-`opencivil/core/sprache/<sprache>.py`; diese Seite schreibt
+`opencivil/core/sprache/<sprache>/woerter.py`; diese Seite schreibt
 `python3 -m opencivil.web.bruecke` aus ihnen.
 
 Gesucht haben Helfer auf öffentlichen Seiten (2026-12-12): IATE, Wikidata,

@@ -32,14 +32,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import sprachquellen  # noqa: E402 -- setzt auch den Pfad zum Repo
 
-from opencivil.core.sprache import SPRACHEN, maengel, sprachmodul  # noqa: E402
+from opencivil.core.sprache import maengel, sprachmodul  # noqa: E402
+from opencivil.core.sprache.teile import neu_laden  # noqa: E402
 from opencivil.core.sprache.text import _saetze  # noqa: E402
 
 #: Wie ähnlich ein Satz dem verwaisten sein muss, um vorgeschlagen zu werden.
 AEHNLICH = 0.6
 
-#: Die Sprachen mit Übersetzungen.
-UEBERSETZT = tuple(s for s in SPRACHEN if s != "de")
+UEBERSETZT = sprachquellen.UEBERSETZT
 
 
 def vorschlaege() -> Dict[str, Dict[str, Optional[str]]]:
@@ -77,9 +77,8 @@ def nachziehen(alt: str, neu: str, sprachen=UEBERSETZT) -> List[str]:
 
 def _neu_laden() -> None:
     """Lädt die Tafeln neu, damit die Prüfung sieht, was eben geschrieben wurde."""
-    import importlib
     for sprache in UEBERSETZT:
-        importlib.reload(sprachmodul(sprache))
+        neu_laden(sprachmodul(sprache).__name__)
     _saetze.cache_clear()
 
 

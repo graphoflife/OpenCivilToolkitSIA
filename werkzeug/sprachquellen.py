@@ -16,9 +16,12 @@ gehört:
   Modul gezählt -- im Kern über ``ast``, in der Seite über die Literale ihrer
   Module. Die Zahl darf nur sinken (``tests/test_sprachen.py``, die
   Sperrklinke); sie zeigt, wo die Arbeit der Schritte 7 und 8 liegt.
-- **Die Tafeln der Sprachen bearbeiten** (:func:`schluessel_ersetzen`,
-  :func:`zu_pruefen_setzen`): ``werkzeug/sprache_nachziehen.py`` zieht eine
-  Übersetzung mit, wenn sich ihr deutscher Satz ändert.
+- **Die Tafeln der Sprachen bearbeiten** (:func:`eintragen`,
+  :func:`schluessel_ersetzen`, :func:`zu_pruefen_setzen`): eine Übersetzung
+  kommt in den Teil ihres Gebiets (:func:`gebiet`, :mod:`opencivil.core.sprache.teile`);
+  ``werkzeug/sprache_eintragen.py`` trägt ganze Stapel ein,
+  ``werkzeug/sprache_nachziehen.py`` zieht eine Übersetzung mit, wenn sich
+  ihr deutscher Satz ändert.
 - **Ob eine Sprache fertig ist** (:func:`bereit`): erst dann gehört sie in
   ``FERTIG`` (:mod:`opencivil.core.sprache`).
 
@@ -52,8 +55,8 @@ KERN = WURZEL / "opencivil"
 TAFELN = KERN / "core" / "sprache"
 JS = WURZEL / "web" / "js"
 
-#: Die Tafeln der Sprachen: Übersetzungen, keine Sätze des Werkzeugs.
-SPRACHDATEIEN = frozenset(TAFELN / f"{s}.py" for s in SPRACHEN)
+#: Die Sprachen mit Übersetzungen -- je ein Paket unter :data:`TAFELN`.
+UEBERSETZT = tuple(s for s in SPRACHEN if s != "de")
 
 #: Wie lang eine Zeile im Code sein darf.
 BREITE = 100
@@ -77,6 +80,84 @@ def deutsch(text: str) -> bool:
 
 
 # ===========================================================================
+# Wie eine Übersetzung geschrieben ist
+# ===========================================================================
+
+#: Das schmale feste Leerzeichen -- im Französischen vor «:», «;», «!», «?»
+#: und innen an den Guillemets.
+SCHMAL = "\u202f"
+
+#: Die Schrift je Sprache: wie ein Zitat steht und was nie vorkommt. «--»
+#: ist nirgends ein Gedankenstrich (Benutzer, 2026-11-19), der Apostroph ist
+#: ’ (Plan vom 2026-12-12).
+SCHRIFT = {
+    "de": {"zitat": "«…»", "nie": ("--",)},
+    "en": {"zitat": "“…”", "nie": ("--", "«", "»", '"', "'")},
+    "fr": {"zitat": f"«{SCHMAL}…{SCHMAL}»", "nie": ("--", "“", "”", '"', "'")},
+    "it": {"zitat": "«…»", "nie": ("--", "“", "”", '"', "'")},
+}
+
+#: Redewendungen, in denen ein Wort des Lexikons nicht der Begriff ist.
+REDEWENDUNGEN = re.compile(r"\b(?:for example|par exemple|ad esempio|per esempio)\b", re.I)
+
+#: Felder und Begriffe einer Vorlage -- sie sind keine Schrift.
+_FELD = re.compile(r"\{[^{}]*\}|\[[^\[\]{}:]+:[^\[\]{}:]+\]")
+
+
+def schrift_falsch(text: str, sprache: str) -> List[str]:
+    """Was an der Schrift von ``text`` in ``sprache`` nicht stimmt, je ein Satz."""
+    text = _FELD.sub("", text)
+    falsch = [f"«{zeichen}»" for zeichen in SCHRIFT[sprache]["nie"] if zeichen in text]
+    if sprache == "fr":
+        for i, zeichen in enumerate(text):
+            if zeichen in ":;!?" and i and text[i - 1] != SCHMAL and not (
+                    zeichen == ":" and text[i - 1:i].isdigit()):
+                falsch.append(f"vor «{zeichen}» kein schmales Leerzeichen")
+            if zeichen == "«" and text[i + 1:i + 2] != SCHMAL:
+                falsch.append("nach «««» kein schmales Leerzeichen")
+            if zeichen == "»" and text[i - 1:i] != SCHMAL:
+                falsch.append("vor «»» kein schmales Leerzeichen")
+    return falsch
+
+
+@functools.lru_cache(maxsize=None)
+def _woerter_als_muster(sprache: str) -> "re.Pattern[str]":
+    """Jedes Wort des Lexikons in ``sprache``, Einzahl und Mehrzahl, in einem Muster."""
+    from opencivil.core.sprache.lexikon import woerter
+    alle = {w.lower() for wort in woerter(sprache).values() for w in (wort.einzahl, wort.mehrzahl)
+            if w}
+    folge = "|".join(re.escape(w) for w in sorted(alle, key=len, reverse=True))
+    return re.compile(rf"(?<![\w’'])(?:{folge})(?!\w)")
+
+
+def begriffe_als_wort(vorlage: str, sprache: str) -> List[str]:
+    """
+    Die Fachbegriffe, die eine Übersetzung als Wort nennt statt über das
+    Lexikon (``[Bewehrung:du]``) -- ausser in einer Redewendung.
+    """
+    text = REDEWENDUNGEN.sub("", _FELD.sub("", vorlage)).lower()
+    return sorted(set(_woerter_als_muster(sprache).findall(text)))
+
+
+def pruefen(sprache: str, deutsch: str, uebersetzt: str) -> List[str]:
+    """
+    Was gegen die Übersetzung ``uebersetzt`` der Vorlage ``deutsch`` spricht,
+    je ein Satz -- leer, wenn sie in die Tafel darf: eine Vorlage des
+    Werkzeugs, dieselben Felder, Formen der Sprache, ihre Schrift, jeder
+    Fachbegriff über das Lexikon.
+    """
+    from opencivil.core.sprache.text import _geprueft
+    if deutsch not in vorlagen():
+        return ["keine Vorlage des Werkzeugs"]
+    _, falsch = _geprueft(deutsch, uebersetzt, sprache)
+    gruende = [falsch] if falsch else []
+    gruende += schrift_falsch(uebersetzt, sprache)
+    gruende += [f"«{w}» als Wort statt über das Lexikon"
+                for w in begriffe_als_wort(uebersetzt, sprache)]
+    return gruende
+
+
+# ===========================================================================
 # Die Vorlagen
 # ===========================================================================
 
@@ -92,9 +173,15 @@ class Ort:
         return f"{self.datei}:{self.zeile}"
 
 
+def ist_tafel(pfad: Path) -> bool:
+    """Ob ``pfad`` zu den Tafeln der Sprachen gehört: Übersetzungen und Wörter, keine Sätze."""
+    return pfad == TAFELN / "de.py" or any(pfad.is_relative_to(TAFELN / s) for s in UEBERSETZT)
+
+
 def kerndateien() -> List[Path]:
     """Die Module des Kerns ausser den Tafeln der Sprachen."""
-    return [p for p in sorted(KERN.rglob("*.py")) if p not in SPRACHDATEIEN]
+    return [p for p in sorted(KERN.rglob("*.py"))
+            if not ist_tafel(p) and "__pycache__" not in p.parts]
 
 
 def _relativ(pfad: Path) -> str:
@@ -146,10 +233,51 @@ def nicht_fest() -> List[Ort]:
             if _fest(aufruf) is None]
 
 
+def vorlagen_der_seite() -> Dict[str, List[Ort]]:
+    """Jeder Satz, den die Seite mit ``t('…')`` nennt, mit den Orten, an denen er steht."""
+    gefunden: Dict[str, List[Ort]] = {}
+    for pfad in seitendateien():
+        text = pfad.read_text(encoding="utf-8")
+        for satz, anfang, _ in seitensprache.stellen_in(text, _relativ(pfad)):
+            gefunden.setdefault(satz, []).append(
+                Ort(_relativ(pfad), text.count("\n", 0, anfang) + 1))
+    return gefunden
+
+
 @functools.lru_cache(maxsize=None)
+def orte() -> Dict[str, Tuple[Ort, ...]]:
+    """Jede Vorlage des Werkzeugs, im Kern und in der Seite, mit ihren Orten -- einmal je Lauf."""
+    alle: Dict[str, List[Ort]] = {}
+    for gefunden in (vorlagen_im_kern(), vorlagen_der_seite()):
+        for vorlage, wo in gefunden.items():
+            alle.setdefault(vorlage, []).extend(wo)
+    return {vorlage: tuple(sorted(wo, key=str)) for vorlage, wo in alle.items()}
+
+
 def vorlagen() -> FrozenSet[str]:
-    """Jede Vorlage des Werkzeugs: die des Kerns und die Sätze der Seite -- einmal je Lauf."""
-    return frozenset(vorlagen_im_kern()) | frozenset(seitensprache.saetze())
+    """Jede Vorlage des Werkzeugs: die des Kerns und die Sätze der Seite."""
+    return frozenset(orte())
+
+
+def gebiet(ort: Ort) -> str:
+    """
+    In welchen Teil der Tafeln ein Satz von ``ort`` gehört: im Kern sein
+    Paket («projekt», «nachweis»; ein Modul direkt unter ``opencivil/``
+    «allgemein»), in der Seite ``seite_`` und der Anfang des Moduls bis zum
+    ersten «_» («seite_bs» für ``bs_texte.js``) -- so stehen die Sätze einer
+    App beieinander.
+    """
+    pfad = Path(ort.datei)
+    if pfad.suffix == ".js":
+        return "seite_" + pfad.stem.split("_")[0]
+    teile = pfad.relative_to("opencivil").parts
+    return teile[0] if len(teile) > 1 else "allgemein"
+
+
+def gebiet_von(vorlage: str) -> Optional[str]:
+    """Das Gebiet einer Vorlage: das ihres ersten Orts -- ``None``, wo es sie nicht gibt."""
+    wo = orte().get(vorlage)
+    return gebiet(wo[0]) if wo else None
 
 
 def verwaist(sprache: str) -> List[str]:
@@ -374,8 +502,73 @@ def literal(text: str, einzug: int) -> str:
     return "(\n" + "\n".join(innen + q(s) for s in teile) + ")"
 
 
-def tafeldatei(sprache: str) -> Path:
-    return TAFELN / f"{sprache}.py"
+def paketdatei(sprache: str) -> Path:
+    """Die Datei, die die Teile einer Sprache zusammenlegt; dort steht ``ZU_PRUEFEN``."""
+    return TAFELN / sprache / "__init__.py"
+
+
+def teildatei(sprache: str, gebiet_: str) -> Path:
+    """Der Teil der Tafel von ``sprache`` für die Sätze eines Gebiets (:func:`gebiet`)."""
+    return TAFELN / sprache / "saetze" / f"{gebiet_}.py"
+
+
+def teildateien(sprache: str) -> List[Path]:
+    """Die Teile der Tafel einer Sprache."""
+    return sorted(p for p in (TAFELN / sprache / "saetze").glob("*.py") if p.stem != "__init__")
+
+
+#: Wie ein neuer Teil beginnt -- ohne Docstring (:mod:`opencivil.core.sprache.teile`).
+_TEIL = """# Die Sätze aus {wo}, Sprache «{sprache}»
+# (opencivil/core/sprache/teile.py). Neue trägt werkzeug/sprache_eintragen.py ein.
+
+from typing import Dict
+
+SAETZE: Dict[str, str] = {{
+}}
+"""
+
+
+def _herkunft(gebiet_: str) -> str:
+    """Woher die Sätze eines Gebiets kommen, als Pfad."""
+    if gebiet_.startswith("seite_"):
+        return f"web/js/{gebiet_[len('seite_'):]}*.js"
+    return "opencivil/*.py" if gebiet_ == "allgemein" else f"opencivil/{gebiet_}/"
+
+
+def _eintrag(deutsch: str, uebersetzt: str) -> str:
+    """Ein Eintrag in ``SAETZE``: auf einer Zeile, wo er passt, sonst der Satz unter der Vorlage."""
+    q = lambda s: json.dumps(s, ensure_ascii=False)  # noqa: E731
+    zeile = f"    {q(deutsch)}: {q(uebersetzt)},"
+    if len(zeile) <= BREITE:
+        return zeile
+    return f"    {literal(deutsch, 4)}:\n        {literal(uebersetzt, 8)},"
+
+
+def eintragen(sprache: str, saetze: Dict[str, str]) -> Dict[str, int]:
+    """
+    Trägt Übersetzungen ein, je deutsche Vorlage in den Teil ihres Gebiets,
+    am Ende seines ``SAETZE``; einen Teil, den es noch nicht gibt, legt es an.
+    Prüfen muss der Aufrufer vorher (``werkzeug/sprache_eintragen.py``).
+    Gibt je Gebiet zurück, wie viele es wurden.
+    """
+    je_gebiet: Dict[str, List[str]] = {}
+    for deutsch, uebersetzt in saetze.items():
+        wo = gebiet_von(deutsch)
+        if wo is None:
+            raise LookupError(f"«{deutsch}» ist keine Vorlage des Werkzeugs.")
+        je_gebiet.setdefault(wo, []).append(_eintrag(deutsch, uebersetzt))
+    for wo, eintraege in je_gebiet.items():
+        pfad = teildatei(sprache, wo)
+        if not pfad.exists():
+            pfad.write_text(_TEIL.format(wo=_herkunft(wo), sprache=sprache),
+                            encoding="utf-8")
+        text = pfad.read_text(encoding="utf-8")
+        knoten = _dict_von(ast.parse(text), "SAETZE")
+        schluss = _stelle(text, knoten.end_lineno, knoten.end_col_offset - 1)
+        anfang = text.rfind("\n", 0, schluss) + 1
+        pfad.write_text(text[:anfang] + "\n".join(eintraege) + "\n" + text[anfang:],
+                        encoding="utf-8")
+    return {wo: len(e) for wo, e in sorted(je_gebiet.items())}
 
 
 def _dict_von(baum: ast.Module, name: str) -> ast.AST:
@@ -401,21 +594,21 @@ def _ersetzen(text: str, knoten: ast.AST, neu: str) -> str:
 
 
 def schluessel_ersetzen(sprache: str, alt: str, neu: str) -> None:
-    """Gibt der Übersetzung von ``alt`` in ``sprache`` den deutschen Satz ``neu``."""
-    pfad = tafeldatei(sprache)
-    text = pfad.read_text(encoding="utf-8")
-    saetze = _dict_von(ast.parse(text), "SAETZE")
-    for schluessel in saetze.keys:
-        if isinstance(schluessel, ast.Constant) and schluessel.value == alt:
-            pfad.write_text(_ersetzen(text, schluessel, literal(neu, schluessel.col_offset)),
-                            encoding="utf-8")
-            return
+    """Gibt der Übersetzung von ``alt`` in ``sprache`` den deutschen Satz ``neu``, in ihrem Teil."""
+    for pfad in teildateien(sprache):
+        text = pfad.read_text(encoding="utf-8")
+        saetze = _dict_von(ast.parse(text), "SAETZE")
+        for schluessel in saetze.keys:
+            if isinstance(schluessel, ast.Constant) and schluessel.value == alt:
+                pfad.write_text(_ersetzen(text, schluessel, literal(neu, schluessel.col_offset)),
+                                encoding="utf-8")
+                return
     raise LookupError(f"«{alt}» hat in «{sprache}» keine Übersetzung.")
 
 
 def zu_pruefen_setzen(sprache: str, saetze: Set[str]) -> None:
     """Schreibt ``ZU_PRUEFEN`` in ``sprache`` neu: die deutschen Sätze, sortiert."""
-    pfad = tafeldatei(sprache)
+    pfad = paketdatei(sprache)
     text = pfad.read_text(encoding="utf-8")
     knoten = _dict_von(ast.parse(text), "ZU_PRUEFEN")
     if not saetze:

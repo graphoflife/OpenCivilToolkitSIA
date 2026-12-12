@@ -1,5 +1,5 @@
 ---
-erzeugt: 73c2ba3b1c28
+erzeugt: 7af7bf8c9f37
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -48,11 +48,18 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.core.rechenwerk]] – Registrierung und Aufloesung von Berechnungen.
   - [[opencivil.core.sprache]] – in welchen Sprachen das Werkzeug spricht, und wie
       - [[opencivil.core.sprache.de]] – Deutsch, die Sprache, in der jeder Satz
-      - [[opencivil.core.sprache.en]] – die Sätze auf Englisch.
+    - [[opencivil.core.sprache.en]] – die Sätze auf Englisch.
+      - [[opencivil.core.sprache.en.saetze]] – die Sätze auf Englisch, je Gebiet ein Teil.
+        - [[opencivil.core.sprache.en.woerter]] – die Fachbegriffe auf Englisch.
       - [[opencivil.core.sprache.formen]] – wie ein Wort mit seinem Artikel heisst,
-      - [[opencivil.core.sprache.fr]] – die Sätze auf Französisch.
-      - [[opencivil.core.sprache.it]] – die Sätze auf Italienisch.
+    - [[opencivil.core.sprache.fr]] – die Sätze auf Französisch.
+      - [[opencivil.core.sprache.fr.saetze]] – die Sätze auf Französisch, je Gebiet ein Teil.
+        - [[opencivil.core.sprache.fr.woerter]] – die Fachbegriffe auf Französisch.
+    - [[opencivil.core.sprache.it]] – die Sätze auf Italienisch.
+      - [[opencivil.core.sprache.it.saetze]] – die Sätze auf Italienisch, je Gebiet ein Teil.
+        - [[opencivil.core.sprache.it.woerter]] – die Fachbegriffe auf Italienisch.
       - [[opencivil.core.sprache.lexikon]] – die Fachbegriffe, damit jeder Satz
+      - [[opencivil.core.sprache.teile]] – die Sätze einer Sprache, aus ihren Teilen.
       - [[opencivil.core.sprache.text]] – ein Satz, der deutsch ist und weiss, wie
     - [[opencivil.core.suche]] – wo eine steigende Funktion null wird.
     - [[opencivil.core.vorgaben]] – die Zahlen, die ein Nachweis aus seiner Beschreibung liest.
