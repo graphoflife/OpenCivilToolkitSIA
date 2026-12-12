@@ -197,9 +197,10 @@ def felder(sitzung: Sitzung, art: str) -> str:
     klasse = _klasse(art)
     angaben = feldangaben(klasse)
     beschrieben = {name: {**typ, **angaben.get(name, {})} for name, typ in feldtypen(klasse).items()}
-    return json.dumps({"klasse": katalogname(klasse), "felder": beschrieben,
-                       "neu": datei_form(klasse.frisch((), sitzung.sprache))},
-                      ensure_ascii=False, indent=1)
+    daten = {"klasse": katalogname(klasse), "felder": beschrieben,
+             "neu": datei_form(klasse.frisch((), sitzung.sprache))}
+    # Erst übersetzen, dann zu Text: json.dumps machte aus jedem Satz deutschen Text.
+    return json.dumps(auf(daten, sitzung.sprache), ensure_ascii=False, indent=1)
 
 
 def _klasse(art: str) -> type:

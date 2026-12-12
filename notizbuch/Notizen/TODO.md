@@ -32,9 +32,11 @@ Entschieden (Benutzer, 2026-12-12):
   der Sperrklinke sieht auch einzelne Wörter, `\uXXXX` und `index.html`
   und übergeht `Error(`, `console.` und `performance.`.
 
-- [ ] 7.1 Messen und Werkzeug: die Sprachprobe trennt Oberfläche und
+- [x] 7.1 Messen und Werkzeug: die Sprachprobe trennt Oberfläche und
       Herleitung, fragt mehr; der Zähler; die Tafeln je Sprache als Paket
-      mit Teilen je Gebiet; `werkzeug/sprache_eintragen.py`
+      mit Teilen je Gebiet; `werkzeug/sprache_eintragen.py` (2026-12-12;
+      die Wege des Programms fragt die Probe erst mit 7.7, wenn sie die
+      Sprache kennen)
 - [ ] 7.2 Meldungen aus Teilen: `Ort` als Ding, `ProjektFehler` mit
       `T("{wo}: {grund}")`, `verbunden`, die Sätze von `Bereich`
 - [ ] 7.3 Die Urteilswörter an einer Stelle (`Stand.wort`)

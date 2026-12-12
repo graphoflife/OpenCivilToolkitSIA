@@ -1,5 +1,5 @@
 ---
-erzeugt: 2634e8984230
+erzeugt: a4b91088a7a2
 art: modul
 tags: [modul]
 ---
@@ -33,6 +33,15 @@ langer Satz über zwei Zeilen. Steht etwas anderes da, bricht das Lesen ab:
 der Satz fehlte sonst still in jeder Tafel.
 
 ## Inhalt
+
+### flucht
+
+```python
+def flucht(text: str, i: int) -> Tuple[str, int]
+```
+
+Das Zeichen, für das die Flucht ab `text[i]` (dem Rückstrich) steht,
+und die Stelle dahinter – ValueError, wo der Leser sie nicht kennt.
 
 ### _literal
 

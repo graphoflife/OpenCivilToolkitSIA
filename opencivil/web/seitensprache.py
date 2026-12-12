@@ -48,6 +48,19 @@ _AUFRUF = re.compile(r"(?<![\w.$])t\(")
 _FLUCHT = {"n": "\n", "t": "\t", "'": "'", '"': '"', "`": "`", "\\": "\\"}
 
 
+def flucht(text: str, i: int) -> Tuple[str, int]:
+    """
+    Das Zeichen, für das die Flucht ab ``text[i]`` (dem Rückstrich) steht,
+    und die Stelle dahinter -- ValueError, wo der Leser sie nicht kennt.
+    """
+    folgt = text[i + 1]
+    if folgt == "u":
+        return chr(int(text[i + 2:i + 6], 16)), i + 6
+    if folgt not in _FLUCHT:
+        raise ValueError(f"unbekannte Flucht «\\{folgt}»")
+    return _FLUCHT[folgt], i + 2
+
+
 def _literal(text: str, i: int) -> Tuple[str, int]:
     """Das Literal ab ``text[i]`` und die Stelle dahinter -- ValueError, wo keines steht."""
     zeichen = text[i:i + 1]
@@ -56,15 +69,8 @@ def _literal(text: str, i: int) -> Tuple[str, int]:
     wert, i = [], i + 1
     while text[i] != zeichen:
         if text[i] == "\\":
-            folgt = text[i + 1]
-            if folgt == "u":
-                wert.append(chr(int(text[i + 2:i + 6], 16)))
-                i += 6
-                continue
-            if folgt not in _FLUCHT:
-                raise ValueError(f"unbekannte Flucht «\\{folgt}»")
-            wert.append(_FLUCHT[folgt])
-            i += 2
+            gelesen, i = flucht(text, i)
+            wert.append(gelesen)
             continue
         if zeichen == "`" and text.startswith("${", i):
             raise ValueError("ein Wert in Backticks")

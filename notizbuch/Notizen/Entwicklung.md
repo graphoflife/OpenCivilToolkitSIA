@@ -7,6 +7,31 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 7.1: der Zähler sieht mehr, die Probe trennt die Schritte
+
+**Die Sperrklinke zählt genauer** (`werkzeug/sprachquellen.py`). Neu
+zählen einzelne Wörter – «Verschiebung», «häufig» –, ausser Namen wie
+«Python»; `\u00AD` und andere Fluchten liest sie richtig, und
+`web/index.html` zählt mit, ohne `<template>`, `<script>` und `<style>`.
+Nicht mehr zählt, was ein Schlüssel ist (eines `dict`, in eckigen
+Klammern, in einem Vergleich, `'Beton': …` in der Seite), eine Typangabe
+in Anführungszeichen, `__all__` und was die Seite an `Error`, `console`
+oder `performance` gibt. Die Zahl stieg darum einmal: von 7372 auf
+10 025 Texte, in der Seite von 1775 auf rund 2800.
+
+**Die Sprachprobe zählt je Anfrage zweierlei**: was zur Oberfläche gehört
+(Schritt 7) und was zur Herleitung (Schritt 8) – das Protokoll, seine
+Kurzform, die Formel eines Werts, die Gleichungen und Tabellen einer
+Karte, jeder Bericht. Der Name einer Formelseite im Notizbuch bleibt
+deutsch und zählt nicht. Sie fragt auch die Werkzeuge für Claude, die
+etwas ändern, die Herleitung und was Claude falsch fragen kann. Heute:
+Oberfläche 9154 Zeilen, Herleitung 53 464. Schritt 7 bringt die erste
+Zahl auf null.
+
+**Ein Fehler in den Antworten an Claude:** «felder» machte seine Antwort
+zu Text, bevor sie übersetzt wurde – «kein Beton» blieb auch auf
+Französisch deutsch. Jetzt heisst es «aucun béton».
+
 ## 2026-12-12 · Sprachen 7.1: die Tafeln je Gebiet, Übersetzungen eintragen
 
 **Die Tafel jeder Sprache ist ein Paket** (`opencivil/core/sprache/en/`

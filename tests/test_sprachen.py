@@ -129,7 +129,8 @@ class TestLeser(unittest.TestCase):
 
     def test_deutsch(self):
         for text, ist in (("Keine Einwirkung → kein Nachweis.", True), ("über alles", True),
-                          ("ist-an knopf", False), ("f_cd = 16.7", False), ("Beton", False),
+                          ("ist-an knopf", False), ("f_cd = 16.7", False), ("Beton", True),
+                          ("häufig", True), ("mitte", False), ("Python", False), ("C30/37", False),
                           ("SIA 262, 4.3.6", False), ("Kap. 9.2.8", False)):
             with self.subTest(text=text):
                 self.assertEqual(quellen.deutsch(text), ist)
@@ -141,13 +142,17 @@ class TestLeser(unittest.TestCase):
                 '    a = T("Die Platte {x}", x=x)\n'
                 '    b = f"Die Wand {x} ist {x:.2f} mm dick"\n'
                 '    c = Regel(referenz="SIA 262 Ziffer Vier")\n'
-                '    return "Noch ein Satz"\n')
+                '    d = {"Beton": x["Wasser"], "titel": "Bewehrung"}\n'
+                '    e: "Platte" = x == "Lager"\n'
+                '    return "Noch ein Satz"\n'
+                '__all__ = ["Platte"]\n')
         with tempfile.TemporaryDirectory() as ordner:
             pfad = Path(ordner) / "probe.py"
             pfad.write_text(code, encoding="utf-8")
             with mock.patch.object(quellen, "WURZEL", Path(ordner)):
                 self.assertEqual(quellen.ausserhalb_in(pfad),
-                                 [(5, "Die Wand  ist  mm dick"), (7, "Noch ein Satz")])
+                                 [(5, "Die Wand  ist  mm dick"), (7, "Bewehrung"),
+                                  (9, "Noch ein Satz")])
 
     def test_javascript(self):
         code = ("import { el } from './dom.js';\n"
@@ -157,13 +162,32 @@ class TestLeser(unittest.TestCase):
                 "const r = /['\"]/g; const b = x / 2;\n"
                 "const c = `Die Fassung ${t('Neu in {n}', { n: `X ${y}` })} läuft`;\n"
                 "const d = 'Was nicht übersetzt ist';\n"
-                "const e = 'ist-an knopf';\n")
+                "const e = 'ist-an knopf';\n"
+                "if (x === 'Mitte') throw new Error('Der Kern fehlt');\n"
+                "console.warn('Langsamer Start'); performance.mark('Erste Rechnung');\n"
+                "const f = { 'Beton': 1, art: x ? 'Lager' : 'Knoten',\n"
+                "  [k]: 'Que\\u00ADrschnitt' };\n")
         with tempfile.TemporaryDirectory() as ordner:
             pfad = Path(ordner) / "probe.js"
             pfad.write_text(code, encoding="utf-8")
             with mock.patch.object(quellen, "WURZEL", Path(ordner)):
                 self.assertEqual(quellen.ausserhalb_in(pfad),
-                                 [(6, "Die Fassung "), (7, "Was nicht übersetzt ist")])
+                                 [(6, " läuft"), (6, "Die Fassung "),
+                                  (7, "Was nicht übersetzt ist"), (11, "Knoten"),
+                                  (11, "Lager"), (12, "Que\u00adrschnitt")])
+
+    def test_html(self):
+        code = ('<html><head><title>OpenCivil</title><style>.Platte{}</style></head><body>\n'
+                '<button title="Alles rechnen" aria-label="Rechnen">Rechnen</button>\n'
+                '<template id="haftung"><p>Ein Prototyp ohne Gewähr</p></template>\n'
+                '<script>const Lager = 1;</script><p>Fertig geladen</p></body></html>\n')
+        with tempfile.TemporaryDirectory() as ordner:
+            pfad = Path(ordner) / "index.html"
+            pfad.write_text(code, encoding="utf-8")
+            with mock.patch.object(quellen, "WURZEL", Path(ordner)):
+                self.assertEqual(quellen.ausserhalb_in(pfad),
+                                 [(2, "Alles rechnen"), (2, "Rechnen"), (2, "Rechnen"),
+                                  (4, "Fertig geladen")])
 
 
 class TestTafelnBearbeiten(unittest.TestCase):

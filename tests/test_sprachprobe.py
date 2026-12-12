@@ -4,8 +4,9 @@ Die Sprachprobe am Ausgang (``werkzeug/sprachprobe.py``, Schritt 6.7).
 - Keine Übersetzung fällt mit den Werten eines Satzes auf das Deutsche
   zurück, in keiner Anfrage der Probe.
 - Was gespeichert wird, ist gewöhnlicher Text, in jeder Sprache angelegt.
-- Was in der Prüfsprache deutsch ankommt, wird nur weniger
-  (``tests/sprachprobe.json``, «am_ausgang»); gesunken hält man es fest::
+- Was in der Prüfsprache deutsch ankommt, wird nur weniger, je Anfrage in
+  der Oberfläche und in der Herleitung (``tests/sprachprobe.json``,
+  «am_ausgang»); gesunken hält man es fest::
 
       python3 -m tests.test_sprachprobe --uebernehmen
 
@@ -28,8 +29,13 @@ class TestLeser(unittest.TestCase):
     def test_deutsch_in(self):
         antwort = {"Titel der Liste": ["‹Die Platte ›Decke über EG‹ ist zu dünn.›",
                                        "f_cd = 16.7", "SIA 262:2025, 4.1.4, Tabelle 3"],
-                   "art": "‹Hinweis›", "zeilen": "‹Eins›\nNoch nicht übersetzt\n‹Zwei›"}
-        self.assertEqual(probe.deutsch_in(antwort), ["Decke über EG", "Noch nicht übersetzt"])
+                   "art": "‹Hinweis›", "zeilen": "‹Eins›\nNoch nicht übersetzt\n‹Zwei›",
+                   "protokoll": [{"titel": "Biegung"}], "formelseite": "Biegewiderstand"}
+        self.assertEqual(probe.deutsch_in(antwort),
+                         {"oberflaeche": ["Decke über EG", "Noch nicht übersetzt"],
+                          "herleitung": ["Biegung"]})
+        self.assertEqual(probe.deutsch_in({"a": "Noch nicht übersetzt"}, herleitung=True),
+                         {"oberflaeche": [], "herleitung": ["Noch nicht übersetzt"]})
 
     def test_nicht_schlicht(self):
         self.assertEqual(probe.nicht_schlicht({"a": [T("Lage"), "Lage"], "b": {"c": T("x")}}),
@@ -48,12 +54,13 @@ class TestSprachprobe(unittest.TestCase):
         self.assertEqual(self.gefunden.rueckfaelle, [])
 
     def test_nirgends_mehr(self):
-        for name, zahl in self.gefunden.zahlen().items():
-            with self.subTest(anfrage=name):
-                self.assertLessEqual(
-                    zahl, self.vorher.get(name, 0),
-                    "Mehr Deutsch am Ausgang als vorher: "
-                    "'python3 werkzeug/sprachprobe.py --zeigen' zeigt es.")
+        for name, je in self.gefunden.zahlen().items():
+            for teil, zahl in je.items():
+                with self.subTest(anfrage=name, teil=teil):
+                    self.assertLessEqual(
+                        zahl, self.vorher.get(name, {}).get(teil, 0),
+                        "Mehr Deutsch am Ausgang als vorher: "
+                        "'python3 werkzeug/sprachprobe.py --zeigen' zeigt es.")
 
     def test_gesunken_ist_festgehalten(self):
         self.assertEqual(self.gefunden.zahlen(), self.vorher,
@@ -62,7 +69,8 @@ class TestSprachprobe(unittest.TestCase):
 
     def test_fertig_heisst_nichts_deutsch(self):
         if set(FERTIG) - {"de"}:
-            self.assertEqual(sum(self.gefunden.zahlen().values()), 0)
+            for teil in probe.TEILE:
+                self.assertEqual(self.gefunden.summe(teil), 0)
 
 
 class TestGespeichert(unittest.TestCase):
@@ -82,7 +90,8 @@ def uebernehmen() -> None:
     daten["am_ausgang"] = gefunden.zahlen()
     SPERRKLINKE.write_text(json.dumps(daten, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
                            encoding="utf-8")
-    print(f"geschrieben: {SPERRKLINKE} ({sum(daten['am_ausgang'].values())} Zeilen)")
+    print(f"geschrieben: {SPERRKLINKE} (Oberfläche {gefunden.summe('oberflaeche')}, "
+          f"Herleitung {gefunden.summe('herleitung')} Zeilen)")
 
 
 if __name__ == "__main__":

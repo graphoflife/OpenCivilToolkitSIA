@@ -27,9 +27,15 @@ gehört:
 
 WAS DEUTSCH IST:
 Ein Text mit einem Leerzeichen und einem Wort mit grossem Anfang oder einem
-Umlaut (:func:`deutsch`) -- grob, aber gleich bei jedem Lauf. «Keine
-Einwirkung → kein Nachweis.» zählt, «ist-an knopf» nicht, «f_cd = 16.7»
-nicht, «Kap. 9.2.8» nicht.
+Umlaut, oder ein einzelnes Wort mit grossem Anfang oder Umlaut
+(:func:`deutsch`) -- grob, aber gleich bei jedem Lauf. «Keine Einwirkung →
+kein Nachweis.» zählt, «Verschiebung» und «häufig» auch, «ist-an knopf»
+nicht, «f_cd = 16.7» nicht, «Kap. 9.2.8» nicht, «mitte» und «Python» nicht.
+Nicht gezählt wird, was ein Schlüssel ist: ein Schlüssel eines ``dict``, was
+in eckigen Klammern oder in einem Vergleich steht; in der Seite auch, was ein
+``Error``, ``console`` oder ``performance`` bekommt -- das liest niemand in
+der Oberfläche. ``web/index.html`` zählt mit, ausser in ``<template>``,
+``<script>`` und ``<style>``.
 """
 
 from __future__ import annotations
@@ -41,6 +47,7 @@ import re
 import sys
 import textwrap
 from dataclasses import dataclass
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Dict, FrozenSet, Iterator, List, Optional, Set, Tuple
 
@@ -54,6 +61,7 @@ from opencivil.web import seitensprache  # noqa: E402
 KERN = WURZEL / "opencivil"
 TAFELN = KERN / "core" / "sprache"
 JS = WURZEL / "web" / "js"
+SEITE = WURZEL / "web" / "index.html"
 
 #: Die Sprachen mit Übersetzungen -- je ein Paket unter :data:`TAFELN`.
 UEBERSETZT = tuple(s for s in SPRACHEN if s != "de")
@@ -70,13 +78,27 @@ _GROSS = re.compile(r"(?<![\w\\])[A-ZÄÖÜ][a-zäöüß]{3,}")
 _UMLAUT = re.compile(r"[äöüßÄÖÜ]")
 
 
+#: Ein einzelnes deutsches Wort: ein Nomen von vier Buchstaben an oder ein Wort mit Umlaut.
+_WORT = re.compile(r"[A-ZÄÖÜ][a-zäöüß]{3,}|[a-zäöüß]*[äöüß][a-zäöüß]*")
+
+#: Einzelne Wörter, die in jeder Sprache so heissen: Namen -- «Open» ist der
+#: Anfang von «OpenCivilToolkitSIA», wo die Seite ihn eigens setzt.
+NAMEN = frozenset({
+    "Chrome", "Claude", "Firefox", "Linux", "Markdown", "Obsidian", "Open", "Pyodide", "Python",
+    "Safari", "Windows"})
+
+
 def deutsch(text: str) -> bool:
     """
     Ob ``text`` deutscher Text ist: ein Leerzeichen, dazu ein Nomen von vier
-    Buchstaben an oder ein Umlaut. «Kap. 9.2.8» ist eine Fundstelle.
+    Buchstaben an oder ein Umlaut -- oder ein einzelnes solches Wort, ausser
+    einem Namen (:data:`NAMEN`). «Kap. 9.2.8» ist eine Fundstelle. Ein
+    weiches Trennzeichen (``\\u00AD``) zählt nicht.
     """
-    return any(z.isspace() for z in text.strip()) and bool(
-        _GROSS.search(text) or _UMLAUT.search(text))
+    text = text.replace("\u00ad", "").strip()
+    if any(z.isspace() for z in text):
+        return bool(_GROSS.search(text) or _UMLAUT.search(text))
+    return bool(_WORT.fullmatch(text)) and text not in NAMEN
 
 
 # ===========================================================================
@@ -329,15 +351,30 @@ def _docstrings(alle: List[ast.AST]) -> Set[int]:
 
 def _ausgenommen(alle: List[ast.AST]) -> Set[int]:
     """
-    Was nicht zählt: Docstrings, die Vorlage eines ``T`` und eine Normstelle
-    (``referenz=``) -- sie bleibt in jeder Sprache gleich.
+    Was nicht zählt: Docstrings, die Vorlage eines ``T``, eine Normstelle
+    (``referenz=``) -- sie bleibt in jeder Sprache gleich --, ein Schlüssel:
+    eines ``dict``, in eckigen Klammern, in einem Vergleich -- und Namen des
+    Codes: eine Typangabe in Anführungszeichen, ``__all__``.
     """
     ids = _docstrings(alle)
     for knoten in alle:
+        typen = [getattr(knoten, "annotation", None), getattr(knoten, "returns", None)]
+        for typ in typen:
+            if typ is not None:
+                ids.update(id(k) for k in ast.walk(typ))
+        if isinstance(knoten, ast.Assign) and any(
+                isinstance(z, ast.Name) and z.id == "__all__" for z in knoten.targets):
+            ids.update(id(k) for k in ast.walk(knoten.value))
         if _ist_t(knoten) and knoten.args:
             ids.add(id(knoten.args[0]))
         if isinstance(knoten, ast.keyword) and knoten.arg == "referenz":
             ids.update(id(k) for k in ast.walk(knoten.value))
+        if isinstance(knoten, ast.Dict):
+            ids.update(id(k) for k in knoten.keys if k is not None)
+        if isinstance(knoten, ast.Subscript):
+            ids.add(id(knoten.slice))
+        if isinstance(knoten, ast.Compare):
+            ids.update(id(k) for k in (knoten.left, *knoten.comparators))
     return ids
 
 
@@ -366,6 +403,16 @@ def _texte_python(pfad: Path) -> Iterator[Tuple[int, str]]:
 _VOR_REGEX = set("(,=:[!&|?{};+-*%<>~^")
 
 
+def _flucht(text: str, i: int, wert: List[str]) -> int:
+    """Hängt das Zeichen der Flucht ab ``text[i]`` an ``wert``; gibt die Stelle dahinter."""
+    try:
+        zeichen, i = seitensprache.flucht(text, i)
+    except (ValueError, IndexError):
+        zeichen, i = text[i + 1:i + 2], i + 2
+    wert.append(zeichen)
+    return i
+
+
 def _literale_js(text: str) -> Iterator[Tuple[int, int, str]]:
     """Je Literal seine Stelle, die dahinter und sein fester Text -- in Backticks ohne ${…}."""
     i, n = 0, len(text)
@@ -385,8 +432,7 @@ def _literale_js(text: str) -> Iterator[Tuple[int, int, str]]:
             anfang, i, wert = i, i + 1, []
             while i < n and text[i] != z:
                 if text[i] == "\\":
-                    wert.append(text[i + 1:i + 2])
-                    i += 2
+                    i = _flucht(text, i, wert)
                     continue
                 wert.append(text[i])
                 i += 1
@@ -400,8 +446,7 @@ def _literale_js(text: str) -> Iterator[Tuple[int, int, str]]:
             anfang, i, wert = i, i + 1, []
             while i < n and text[i] != "`":
                 if text[i] == "\\":
-                    wert.append(text[i + 1:i + 2])
-                    i += 2
+                    i = _flucht(text, i, wert)
                     continue
                 if text.startswith("${", i):
                     stapel.append(0)
@@ -442,16 +487,63 @@ def _literale_js(text: str) -> Iterator[Tuple[int, int, str]]:
         i += 1
 
 
+#: Was ein Literal davor zu keinem Text der Oberfläche macht: ein Modul, das
+#: es einführt, ein Vergleich, ein Fehler für die Konsole, eine Messmarke.
+_KEIN_TEXT_DAVOR = re.compile(
+    r"(?:\bimport|\bfrom|===|!==|\bcase|\bError\(|\bconsole\.\w+\(|\bperformance\.\w+\()\s*$")
+
+
+def _ist_schluessel_js(text: str, anfang: int, ende: int) -> bool:
+    """Ob das Literal von ``anfang`` bis ``ende`` ein Schlüssel ist oder für die Konsole."""
+    davor = text[max(0, anfang - 40):anfang]
+    if _KEIN_TEXT_DAVOR.search(davor):
+        return True
+    danach = text[ende:ende + 3].lstrip()
+    vorher = davor.rstrip()[-1:]
+    return (danach.startswith(":") and vorher in "{,") or (vorher == "[" and danach[:1] == "]")
+
+
 def _texte_js(pfad: Path) -> Iterator[Tuple[int, str]]:
     text = pfad.read_text(encoding="utf-8")
     vorlagen_stellen = [(a, e) for _, a, e in seitensprache.stellen_in(text, _relativ(pfad))]
     for anfang, ende, wert in _literale_js(text):
-        if any(a <= anfang < e for a, e in vorlagen_stellen):
+        if any(a <= anfang < e for a, e in vorlagen_stellen) \
+                or _ist_schluessel_js(text, anfang, ende):
             continue
-        zeile = text.count("\n", 0, anfang) + 1
-        if text[:anfang].rstrip().endswith(("import", "from")):
-            continue
-        yield zeile, wert
+        yield text.count("\n", 0, anfang) + 1, wert
+
+
+class _Html(HTMLParser):
+    """Die Texte einer Seite: ihr Inhalt und was ``title``, ``aria-label`` und Co. sagen."""
+
+    ATTRIBUTE = ("title", "aria-label", "placeholder", "alt")
+    OHNE = ("template", "script", "style")
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.texte: List[Tuple[int, str]] = []
+        self._innen = 0
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        if tag in self.OHNE:
+            self._innen += 1
+        if not self._innen:
+            self.texte += [(self.getpos()[0], wert) for name, wert in attrs
+                           if name in self.ATTRIBUTE and wert]
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in self.OHNE:
+            self._innen -= 1
+
+    def handle_data(self, data: str) -> None:
+        if not self._innen and data.strip():
+            self.texte.append((self.getpos()[0], data.strip()))
+
+
+def _texte_html(pfad: Path) -> Iterator[Tuple[int, str]]:
+    leser = _Html()
+    leser.feed(pfad.read_text(encoding="utf-8"))
+    yield from leser.texte
 
 
 def seitendateien() -> List[Path]:
@@ -466,17 +558,22 @@ def ausserhalb() -> Dict[str, int]:
         n = sum(1 for _, text in _texte_python(pfad) if deutsch(text))
         if n:
             zahlen[_relativ(pfad)] = n
-    for pfad in seitendateien():
-        n = sum(1 for _, text in _texte_js(pfad) if deutsch(text))
+    for pfad in [*seitendateien(), SEITE]:
+        n = sum(1 for _, text in _texte(pfad) if deutsch(text))
         if n:
             zahlen[_relativ(pfad)] = n
     return zahlen
 
 
+def _texte(pfad: Path) -> Iterator[Tuple[int, str]]:
+    """Die Texte einer Datei des Kerns oder der Seite, mit ihrer Zeile."""
+    lesen = {".js": _texte_js, ".html": _texte_html}.get(pfad.suffix, _texte_python)
+    return lesen(pfad)
+
+
 def ausserhalb_in(pfad: Path) -> List[Tuple[int, str]]:
     """Die deutschen Texte eines Moduls ausserhalb einer Vorlage, mit ihrer Zeile."""
-    texte = _texte_js(pfad) if pfad.suffix == ".js" else _texte_python(pfad)
-    return sorted((zeile, text) for zeile, text in texte if deutsch(text))
+    return sorted((zeile, text) for zeile, text in _texte(pfad) if deutsch(text))
 
 
 # ===========================================================================

@@ -9,7 +9,16 @@ käme in jeder Sprache deutsch an. Gefragt werden:
 - der Rechendienst: der Katalog, das Startbeispiel, Rechnung und Bericht des
   Startbeispiels und des Projekts mit jedem Nachweis;
 - die Werkzeuge für Claude über dem Startbeispiel: die Projekte, die Arten,
-  die Einträge, die Felder jeder Art und die Rechnung.
+  die Einträge, die Felder jeder Art und die Rechnung; ein Eintrag gelesen,
+  angelegt, kopiert, die Sandbox zurückgesetzt, die Herleitung, und was
+  Claude falsch fragen kann.
+
+Gezählt wird je Anfrage zweierlei: was zur **Oberfläche** gehört (Schritt 7)
+und was zur **Herleitung** (Schritt 8) -- das Protokoll, seine Kurzform, die
+Formel eines Werts, die Gleichungen und Tabellen einer Karte
+(:data:`HERLEITUNG`), dazu jeder Bericht und die Herleitung für Claude.
+Der Name einer Formelseite im Notizbuch bleibt deutsch und zählt nicht
+(:data:`NIE`).
 
 Dazu, in Englisch, Französisch und Italienisch, die **Rückfälle**: eine
 Übersetzung, die mit den Werten eines Satzes nicht aufgeht, fällt still auf
@@ -48,20 +57,39 @@ _NORMSTELLE = re.compile(r"^SIA \d")
 UEBERSETZT = tuple(s for s in SPRACHEN if s != "de")
 
 
-def deutsch_in(daten: Any) -> List[str]:
+#: Die Teile, in die die Probe zählt: Schritt 7 und Schritt 8.
+TEILE = ("oberflaeche", "herleitung")
+
+#: Unter diesen Schlüsseln einer Antwort steht die Herleitung (Schritt 8).
+HERLEITUNG = frozenset({"protokoll", "kurzform", "latex", "bloecke"})
+
+#: Was in jeder Sprache deutsch bleibt: der Name einer Seite im Notizbuch.
+NIE = frozenset({"formelseite"})
+
+
+def deutsch_in(daten: Any, herleitung: bool = False) -> Dict[str, List[str]]:
     """
-    Die deutschen Zeilen in einer Antwort, ausserhalb von ‹…› -- über jeden
-    Text darin, nie über die Schlüssel.
+    Die deutschen Zeilen in einer Antwort, ausserhalb von ‹…›, je Teil
+    (:data:`TEILE`) -- über jeden Text darin, nie über die Schlüssel. Mit
+    ``herleitung`` zählt alles zur Herleitung.
     """
-    if isinstance(daten, dict):
-        return [z for wert in daten.values() for z in deutsch_in(wert)]
-    if isinstance(daten, (list, tuple)):
-        return [z for wert in daten for z in deutsch_in(wert)]
-    if isinstance(daten, str):
-        rest = _MARKIERT.sub("", daten)
-        return [z.strip() for z in rest.splitlines()
-                if sprachquellen.deutsch(z) and not _NORMSTELLE.match(z.strip())]
-    return []
+    gefunden: Dict[str, List[str]] = {teil: [] for teil in TEILE}
+
+    def gehen(wert: Any, teil: str) -> None:
+        if isinstance(wert, dict):
+            for schluessel, innen in wert.items():
+                if schluessel not in NIE:
+                    gehen(innen, TEILE[1] if schluessel in HERLEITUNG else teil)
+        elif isinstance(wert, (list, tuple)):
+            for innen in wert:
+                gehen(innen, teil)
+        elif isinstance(wert, str):
+            rest = _MARKIERT.sub("", wert)
+            gefunden[teil] += [z.strip() for z in rest.splitlines()
+                               if sprachquellen.deutsch(z) and not _NORMSTELLE.match(z.strip())]
+
+    gehen(daten, TEILE[1] if herleitung else TEILE[0])
+    return gefunden
 
 
 def nicht_schlicht(daten: Any, wo: str = "") -> List[str]:
@@ -113,14 +141,14 @@ def _claude() -> Iterator[Anfrage]:
 
     zugaenge: Dict[str, server.Server] = {}
 
-    def aufruf(name: str, **argumente: Any) -> Callable[[str], Any]:
+    def aufruf(werkzeug: str, **argumente: Any) -> Callable[[str], Any]:
         def rufen(sprache: str) -> Any:
             if sprache not in zugaenge:
                 zugaenge[sprache] = server.Server(sprache=lambda: sprache)
                 zugaenge[sprache].sitzung.mappe = Mappe([Projekt.beispiel()])
             antwort = zugaenge[sprache].antwort({
                 "jsonrpc": "2.0", "id": 1, "method": "tools/call",
-                "params": {"name": name, "arguments": argumente}})
+                "params": {"name": werkzeug, "arguments": argumente}})
             return antwort["result"]["content"][0]["text"]
         return rufen
 
@@ -128,6 +156,20 @@ def _claude() -> Iterator[Anfrage]:
         yield f"claude {name}", aufruf(name)
     for art in sorted(eintragsklassen(Projekt)):
         yield f"claude felder {art}", aufruf("felder", art=art)
+    platte = {"eintrag": "q1", "app": "querschnitte"}
+    yield "claude eintrag_lesen", aufruf("eintrag_lesen", **platte)
+    yield "claude herleitung", aufruf("herleitung", **platte)
+    yield "claude eintrag_kopieren", aufruf("eintrag_kopieren", **platte)
+    yield "claude eintrag_anlegen", aufruf("eintrag_anlegen", app="querschnitte")
+    yield "claude sandbox_zuruecksetzen", aufruf("sandbox_zuruecksetzen", app="querschnitte")
+    # Was Claude falsch fragen kann: jede Antwort ist eine Meldung.
+    yield "claude falsch feld", aufruf("eintrag_aendern", aenderungen=[
+        {"pfad": "/gibt_es_nicht", "wert": 1}], **platte)
+    yield "claude falsch eintrag", aufruf("eintrag_loeschen", eintrag="gibt es nicht",
+                                          app="querschnitte")
+    yield "claude falsch projekt", aufruf("projekt_waehlen", name="gibt es nicht")
+    yield "claude falsch art", aufruf("felder", art="gibt_es_nicht")
+    yield "claude falsch eingabe", aufruf("eintraege", app=7)
 
 
 def anfragen() -> Iterator[Anfrage]:
@@ -176,14 +218,19 @@ def rueckfaelle_gezaehlt() -> Iterator[List[Tuple[str, str]]]:
 class Probe:
     """Was die Probe fand."""
 
-    deutsch: Dict[str, List[str]]
-    """Je Anfrage die deutschen Zeilen in «xx», ausserhalb von ‹…›."""
+    deutsch: Dict[str, Dict[str, List[str]]]
+    """Je Anfrage und Teil (:data:`TEILE`) die deutschen Zeilen in «xx», ausserhalb von ‹…›."""
 
     rueckfaelle: List[Tuple[str, str]]
     """Je Rückfall auf das Deutsche die Sprache und die übersetzte Vorlage, einmal."""
 
-    def zahlen(self) -> Dict[str, int]:
-        return {name: len(zeilen) for name, zeilen in self.deutsch.items()}
+    def zahlen(self) -> Dict[str, Dict[str, int]]:
+        """Je Anfrage und Teil die Zahl der Zeilen."""
+        return {name: {teil: len(z) for teil, z in je.items()} for name, je in self.deutsch.items()}
+
+    def summe(self, teil: str) -> int:
+        """Wie viele Zeilen ein Teil in allen Anfragen hat."""
+        return sum(len(je[teil]) for je in self.deutsch.values())
 
 
 def probe() -> Probe:
@@ -191,7 +238,8 @@ def probe() -> Probe:
     deutsch = {}
     with rueckfaelle_gezaehlt() as gefunden:
         for name, rufen in anfragen():
-            deutsch[name] = deutsch_in(rufen(PRUEFSPRACHE))
+            deutsch[name] = deutsch_in(rufen(PRUEFSPRACHE), herleitung=name.startswith(
+                ("bericht ", "claude herleitung")))
             if name not in NUR_GEPRUEFT:
                 for sprache in UEBERSETZT:
                     rufen(sprache)
@@ -200,15 +248,17 @@ def probe() -> Probe:
 
 def main(argumente: Optional[List[str]] = None) -> int:
     teile = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    teile.add_argument("--zeigen", action="store_true", help="die deutschen Zeilen selbst")
+    teile.add_argument("--zeigen", action="store_true",
+                       help="die deutschen Zeilen der Oberfläche selbst")
     a = teile.parse_args(argumente)
     gefunden = probe()
-    for name, zeilen in gefunden.deutsch.items():
-        print(f"{len(zeilen):6d}  {name}")
+    print(f"{'Oberfläche':>10}  {'Herleitung':>10}")
+    for name, je in gefunden.deutsch.items():
+        print(f"{len(je[TEILE[0]]):10d}  {len(je[TEILE[1]]):10d}  {name}")
         if a.zeigen:
-            for zeile in zeilen:
+            for zeile in je[TEILE[0]]:
                 print(f"        {zeile[:110]}")
-    print(f"{sum(gefunden.zahlen().values()):6d}  zusammen")
+    print(f"{gefunden.summe(TEILE[0]):10d}  {gefunden.summe(TEILE[1]):10d}  zusammen")
     for sprache, vorlage in gefunden.rueckfaelle:
         print(f"Rückfall in {sprache}: {vorlage}")
     return 1 if gefunden.rueckfaelle else 0
