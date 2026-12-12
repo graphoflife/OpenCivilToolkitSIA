@@ -18,6 +18,7 @@
  */
 
 import { kernStarten } from './kern.js';
+import { SPRACHE } from './sprache.js';
 
 export const konsole = {
   /**
@@ -49,7 +50,7 @@ function melden(ausgabe) {
 
 function fadenStarten() {
   if (!faden) {
-    faden = kernStarten(() => {}, { modul: 'opencivil.konsole.dienst' });
+    faden = kernStarten(() => {}, { modul: 'opencivil.konsole.dienst', sprache: SPRACHE });
     faden.catch(() => { faden = null; });
   }
   return faden;

@@ -407,7 +407,7 @@
     "opencivil/web/mauerwerkdaten.py": "930cf1ccf5a0",
     "opencivil/web/pfahldaten.py": "24030300e303",
     "opencivil/web/seitensprache.py": "cd4563092c29",
-    "opencivil/web/server.py": "0c918b39fbcf",
+    "opencivil/web/server.py": "cdae3e3af55b",
     "opencivil/web/setzungsdaten.py": "35d675f2d584",
     "opencivil/web/speicher.py": "72df7812c52a",
     "opencivil/web/systemkatalog.py": "d273a21aeb25",

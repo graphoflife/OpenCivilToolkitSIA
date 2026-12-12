@@ -33,6 +33,13 @@ der Seite in dieser Sprache.
 - **Die Liste der Sprachen** und welche fertig sind, schreibt die Brücke in
   `sprache.js`, wie die Marken in die Seite: keine zweite Liste von Hand.
 
+**Jede Anfrage nennt ihre Sprache.** Über HTTP mit `?sprache=`, im Faden
+von Pyodide in jeder Nachricht statt einmal beim Start: so kann eine
+Anfrage eine andere Sprache verlangen, ohne dass der Faden neu startet.
+Auch die eigenen Wege des Servers – was das Programm über seine
+Einrichtung und seine Fassungen sagt – übersetzen ihre Antwort am Ausgang,
+wie der Rechendienst; eine unbekannte Sprache gibt dort ebenso 400.
+
 ## 2026-12-12 · Sprachen 6.5: Namen in der gewählten Sprache
 
 Was das Werkzeug selbst benennt, heisst in der Sprache dessen, der anlegt:

@@ -15173,6 +15173,7 @@
       "art": "modul",
       "kurz": "Schlanker HTTP-Server fuer die Oberflaeche.",
       "stichworte": [
+        "_in_sprache",
         "aufloesen",
         "abgewiesen",
         "_hostname",

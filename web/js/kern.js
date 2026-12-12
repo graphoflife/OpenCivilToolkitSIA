@@ -41,8 +41,8 @@ export class KernFehler extends Error {
  * Startet Python in einem eigenen Faden und liefert eine Schnittstelle zum
  * Rechendienst, sobald er bereit ist. `modul` ist der Dienst darin: der
  * Rechenkern -- oder die Konsole der App «Python» (`konsole.js`), in einem
- * Faden für sich. `sprache` gilt für jede Antwort des Fadens; der Dienst
- * übersetzt am Ausgang, wie über HTTP mit `?sprache=`.
+ * Faden für sich. Jede Anfrage nennt ihre Sprache, ohne Angabe `sprache`;
+ * der Dienst übersetzt am Ausgang, wie über HTTP mit `?sprache=`.
  *
  * @param {(text: string) => void} [fortschritt]  bekommt kurze Standmeldungen
  * @param {{modul?: string, sprache?: string}} [optionen]
@@ -58,21 +58,22 @@ export function kernStarten(
   // Kernquellen bekommt er darum mit der ersten Nachricht.
   const arbeiter = new Worker(import.meta.resolve('./kern_arbeiter.js'), { type: 'module' });
   arbeiter.postMessage({
-    art: 'start', quellen: import.meta.resolve('../kern/quellen.json'), modul, sprache,
+    art: 'start', quellen: import.meta.resolve('../kern/quellen.json'), modul,
   });
   /** Nummer der Anfrage -> ihr Versprechen, bis die Antwort da ist. */
   const offen = new Map();
   let nummer = 0;
 
   /**
-   * Führt eine Anfrage im Kern aus. Hinein und heraus geht JSON -- genau wie
-   * über HTTP, damit die Oberfläche auf beiden Wegen dieselben Daten bekommt.
+   * Führt eine Anfrage im Kern aus, mit der Antwort in `sprache`. Hinein und
+   * heraus geht JSON -- genau wie über HTTP, damit die Oberfläche auf beiden
+   * Wegen dieselben Daten bekommt.
    */
-  function ruf(name, rumpf = {}) {
+  function ruf(name, rumpf = {}, mit = sprache) {
     return new Promise((aufloesen, ablehnen) => {
       nummer += 1;
       offen.set(nummer, { aufloesen, ablehnen });
-      arbeiter.postMessage({ nr: nummer, name, rumpf: JSON.stringify(rumpf) });
+      arbeiter.postMessage({ nr: nummer, name, rumpf: JSON.stringify(rumpf), sprache: mit });
     });
   }
 

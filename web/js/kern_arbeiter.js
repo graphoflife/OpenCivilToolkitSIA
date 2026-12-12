@@ -204,12 +204,10 @@ sys.dont_write_bytecode = False
 /** Versprechen auf den Dienst, gesetzt mit der Startnachricht; `null`, wenn der Start scheitert. */
 let dienstBereit;
 
-/** Die Sprache jeder Antwort, aus der Startnachricht -- der Dienst übersetzt am Ausgang. */
-let sprache = 'de';
-
 /**
- * Die erste Nachricht startet: `{art: 'start', quellen, modul, sprache}`. Jede
- * weitere ist eine Anfrage: `{nr, name, rumpf}`, der Rumpf schon als JSON.
+ * Die erste Nachricht startet: `{art: 'start', quellen, modul}`. Jede weitere
+ * ist eine Anfrage: `{nr, name, rumpf, sprache}`, der Rumpf schon als JSON;
+ * der Dienst übersetzt die Antwort am Ausgang in `sprache`.
  * Hinein und heraus geht JSON -- genau wie über HTTP; so bekommt die
  * Oberfläche auf beiden Wegen dieselben Daten, bis aufs Zeichen. Der Reihe
  * nach, weil Python in diesem Faden eines nach dem anderen tut. Die Antwort
@@ -217,14 +215,13 @@ let sprache = 'de';
  */
 self.onmessage = async ({ data }) => {
   if (data.art === 'start') {
-    sprache = data.sprache || 'de';
     dienstBereit = starten(data.quellen, data.modul).catch((fehler) => {
       melden({ art: 'gescheitert', meldung: fehler.message, spur: fehler.spur || '' });
       return null;
     });
     return;
   }
-  const { nr, name, rumpf } = data;
+  const { nr, name, rumpf, sprache = 'de' } = data;
   const dienst = await dienstBereit;
   if (!dienst) return;   // Der Start ist gescheitert; das ist schon gemeldet.
   try {

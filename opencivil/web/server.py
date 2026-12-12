@@ -70,8 +70,9 @@ from pathlib import Path
 from typing import Any, Callable, Dict, Mapping, Optional, Tuple
 from urllib.parse import ParseResult, parse_qs, unquote, urlparse
 
+from opencivil.core.sprache import auf, gueltig
 from opencivil.web import dienst
-from opencivil.web.umschlag import nach_json
+from opencivil.web.umschlag import fehlerdaten, nach_json
 
 WURZEL = Path(__file__).resolve().parents[2]
 AUSGABE_ORDNER = WURZEL / "ausgabe"
@@ -94,6 +95,23 @@ AUSWEICHEN = 20
 #: Ein Weg neben dem Rechendienst (:attr:`Server.wege`): bekommt den Rumpf
 #: der Anfrage als JSON -- bei GET ``{}`` -- und antwortet wie der Dienst.
 Weg = Callable[[Any], dienst.Antwort]
+
+
+def _in_sprache(weg: Weg, sprache: str) -> Weg:
+    """
+    Ein eigener Weg mit seiner Antwort in ``sprache``, uebersetzt am Ausgang
+    wie die des Rechendienstes (:func:`~opencivil.web.dienst.bearbeite`) --
+    etwa die Saetze, mit denen das Programm seine Einstellungen zeigt. Eine
+    Sprache, die das Werkzeug nicht kennt, ist eine falsche Anfrage.
+    """
+    def beantworten(rumpf: Any) -> dienst.Antwort:
+        try:
+            gueltig(sprache)
+        except ValueError as fehler:
+            return dienst.Antwort(fehlerdaten(str(fehler)), 400)
+        antwort = weg(rumpf)
+        return dienst.Antwort(auf(antwort.daten, sprache), antwort.status)
+    return beantworten
 
 # application/wasm ist nicht bloss Kosmetik: ohne diesen Typ verweigert
 # WebAssembly.instantiateStreaming den Dienst und Pyodide faellt auf einen
@@ -236,15 +254,18 @@ class Handler(BaseHTTPRequestHandler):
     def _weg(self, adresse: ParseResult) -> Optional[Weg]:
         """
         Wer die Anfrage beantwortet: ein Weg des Servers (:attr:`Server.wege`)
-        oder unter ``/api/`` der Rechendienst, in der Sprache aus
-        ``?sprache=…`` -- ``None`` fuer alles andere, bei GET eine Datei.
+        oder unter ``/api/`` der Rechendienst -- beide in der Sprache aus
+        ``?sprache=…`` (:func:`_in_sprache`); ``None`` fuer alles andere, bei
+        GET eine Datei.
         """
         pfad = adresse.path
-        eigener = self.server.wege.get((self.command, pfad))
-        if eigener is not None or not pfad.startswith("/api/"):
-            return eigener
-        name = pfad[len("/api/"):]
         sprache = parse_qs(adresse.query).get("sprache", ["de"])[0]
+        eigener = self.server.wege.get((self.command, pfad))
+        if eigener is not None:
+            return _in_sprache(eigener, sprache)
+        if not pfad.startswith("/api/"):
+            return None
+        name = pfad[len("/api/"):]
         # Bei GET ohne Rumpf -- taugt fuer katalog und beispiel.
         return lambda rumpf: dienst.bearbeite(name, rumpf, sprache)
 

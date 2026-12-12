@@ -17,8 +17,11 @@
  * (opencivil/programm/einrichtung.py) und wie es neue Fassungen holt
  * (opencivil/programm/aktualisieren.py), je Tat ein Weg
  * (opencivil/programm/einstellungen.py); wie es aussieht, sagen
- * einrichtung.js und aktualisierung.js.
+ * einrichtung.js und aktualisierung.js. Was das Programm in Sätzen sagt,
+ * kommt in der Sprache der Seite.
  */
+
+import { SPRACHE } from './sprache.js';
 
 /** Das Projektverzeichnis, von dieser Datei aus gesehen (web/js/ -> ../../). */
 const WURZEL = new URL('../../', import.meta.url);
@@ -163,7 +166,8 @@ async function senden(ablage) {
  * null, satz}`, wenn es aus dem Quellcode läuft.
  */
 export async function programmLesen(teil) {
-  const antwort = await fetch(new URL(`programm/${teil}`, WURZEL), { cache: 'no-store' });
+  const antwort = await fetch(new URL(`programm/${teil}?sprache=${SPRACHE}`, WURZEL),
+    { cache: 'no-store' });
   return antwort.json();
 }
 
@@ -176,7 +180,7 @@ export async function programmLesen(teil) {
  * Schlüssel.
  */
 export async function programmTun(teil, tat, rumpf = {}) {
-  const antwort = await fetch(new URL(`programm/${teil}/${tat}`, WURZEL), {
+  const antwort = await fetch(new URL(`programm/${teil}/${tat}?sprache=${SPRACHE}`, WURZEL), {
     method: 'POST', body: JSON.stringify(rumpf),
   });
   return antwort.json();

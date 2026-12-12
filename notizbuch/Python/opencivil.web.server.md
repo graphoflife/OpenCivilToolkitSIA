@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c09495c35e9
+erzeugt: d46891c934f0
 art: modul
 tags: [modul]
 ---
@@ -78,6 +78,17 @@ python3 -m opencivil.web.server --port 8080
 
 ## Inhalt
 
+### _in_sprache
+
+```python
+def _in_sprache(weg: Weg, sprache: str) -> Weg
+```
+
+Ein eigener Weg mit seiner Antwort in `sprache`, uebersetzt am Ausgang
+wie die des Rechendienstes ([[opencivil.web.dienst#bearbeite|bearbeite]]) –
+etwa die Saetze, mit denen das Programm seine Einstellungen zeigt. Eine
+Sprache, die das Werkzeug nicht kennt, ist eine falsche Anfrage.
+
 ### aufloesen
 
 ```python
@@ -145,8 +156,9 @@ def _weg(self, adresse: ParseResult) -> Optional[Weg]
 ```
 
 Wer die Anfrage beantwortet: ein Weg des Servers ([[opencivil.web.server#Server|Server.wege]])
-oder unter `/api/` der Rechendienst, in der Sprache aus
-`?sprache=…` – `None` fuer alles andere, bei GET eine Datei.
+oder unter `/api/` der Rechendienst – beide in der Sprache aus
+`?sprache=…` ([[opencivil.web.server#_in_sprache|_in_sprache]]); `None` fuer alles andere, bei
+GET eine Datei.
 
 #### Handler.do_GET
 
@@ -220,6 +232,7 @@ ein anderer sein als `port`.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.umschlag]]
 

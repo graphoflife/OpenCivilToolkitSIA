@@ -24,6 +24,7 @@
  */
 
 import { kernStarten, KernFehler } from './kern.js';
+import { SPRACHE } from './sprache.js';
 
 /** Das Projektverzeichnis, von dieser Datei aus gesehen (web/js/ -> ../../). */
 const WURZEL = new URL('../../', import.meta.url);
@@ -53,10 +54,10 @@ function fortschritt(text) {
 // Weg 1: ein laufender Server
 // ===========================================================================
 
-async function ueberHttp(name, rumpf = {}) {
+async function ueberHttp(name, rumpf = {}, sprache = 'de') {
   let antwort;
   try {
-    antwort = await fetch(new URL(`api/${name}`, WURZEL), {
+    antwort = await fetch(new URL(`api/${name}?sprache=${sprache}`, WURZEL), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(rumpf),
@@ -151,8 +152,8 @@ function ruf(name, rumpf) {
     throw new KernFehler('Rechenkern noch nicht bereit.');
   }
   // Beide Wege antworten mit einem Versprechen: der Server über das Netz,
-  // Pyodide aus seinem eigenen Faden.
-  return kern.ruf(name, rumpf);
+  // Pyodide aus seinem eigenen Faden -- in der Sprache der Seite.
+  return kern.ruf(name, rumpf, SPRACHE);
 }
 
 export const api = {

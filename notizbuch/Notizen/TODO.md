@@ -61,8 +61,8 @@ die es betrifft:
   `namensraum`, `formelseite`) sind in der Prüfsprache dieselben wie
   deutsch. Ein Test hält es fest, bevor die ersten Titel ein Satz werden
   (`TestKennungenBleiben`, 2026-12-12).
-- 6.6: Die Sprache gilt je Anfrage, auch im Faden der Seite
-  (`kern_arbeiter.js`), statt einmal beim Start. Die Vorgabe der Konsole
+- [x] 6.6: Die Sprache gilt je Anfrage, auch im Faden der Seite
+  (`kern_arbeiter.js`), statt einmal beim Start (2026-12-12). Die Vorgabe der Konsole
   (`vorgabe_setzen`) ist eine Grösse des ganzen Prozesses: für ein Skript
   reicht das, für zwei Sprachen nebeneinander nicht.
 - 6.7:

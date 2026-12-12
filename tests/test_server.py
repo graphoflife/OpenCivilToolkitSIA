@@ -15,7 +15,8 @@ import threading
 import unittest
 from unittest import mock
 
-from opencivil.web import server
+from opencivil.core.sprache import T
+from opencivil.web import dienst, server
 
 
 class TestWerDarf(unittest.TestCase):
@@ -102,6 +103,20 @@ class TestWerDarf(unittest.TestCase):
                          (400, "Die Sprache «tlh» kennt das Werkzeug nicht."))
         status, rumpf = self.fragen("GET", "/api/katalog", kopf)
         self.assertNotIn("‹", rumpf.decode("utf-8"))
+
+    def test_auch_ein_eigener_weg_antwortet_in_der_sprache(self):
+        """Etwa was das Programm in seinen Einstellungen sagt (opencivil/programm/)."""
+        kopf = {"Host": f"127.0.0.1:{self.port}"}
+        weg = {("GET", "/probe"): lambda rumpf: dienst.Antwort({"satz": T("Eingerichtet.")})}
+        with mock.patch.dict(self.server.wege, weg):
+            for adresse, status, satz in (("/probe?sprache=xx", 200, "‹Eingerichtet.›"),
+                                          ("/probe", 200, "Eingerichtet.")):
+                with self.subTest(adresse=adresse):
+                    antwort = self.fragen("GET", adresse, kopf)
+                    self.assertEqual((antwort[0], json.loads(antwort[1])["satz"]), (status, satz))
+            status, rumpf = self.fragen("GET", "/probe?sprache=tlh", kopf)
+            self.assertEqual((status, json.loads(rumpf)["fehler"]),
+                             (400, "Die Sprache «tlh» kennt das Werkzeug nicht."))
 
     def test_namen_mit_port_und_klammern(self):
         self.assertEqual(server._hostname("[::1]:8080"), "::1")
