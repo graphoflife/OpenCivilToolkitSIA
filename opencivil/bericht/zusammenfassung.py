@@ -45,6 +45,7 @@ from opencivil.core.protokoll import (
     Block, GleichungBlock, HinweisArt, HinweisBlock, TabellenBlock, TextBlock,
 )
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T
 from opencivil.core.wert import Kennzahl, Wert, WertDef
 from opencivil.boeschung import herleitung as boeschung
 from opencivil.durchstanzen import kennwerte as durchstanzen
@@ -320,7 +321,9 @@ def _nachweiskarte(bauteil: Bauteil, grund: str) -> Karte:
     """
     saetze = [] if bauteil.zeilen else [Kartensatz(leersatz(grund), Satzart.LEER)]
     saetze += [Kartensatz(text) for text in hinweise(bauteil)]
-    saetze += [Kartensatz(f"{z.bezeichnung}: nicht erfüllt. {z.urteil.begruendung}".rstrip(),
+    saetze += [Kartensatz(T("{nachweis}: nicht erfüllt. {begruendung}", nachweis=z.bezeichnung,
+                            begruendung=z.urteil.begruendung) if z.urteil.begruendung
+                          else T("{nachweis}: nicht erfüllt.", nachweis=z.bezeichnung),
                           Satzart.VERFEHLT)
                for z in bauteil.zeilen
                if z.urteil.stand is Stand.VERFEHLT and not z.urteil.hinweis]

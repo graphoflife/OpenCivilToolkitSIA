@@ -28,6 +28,7 @@ import { bauweiseVon, knickkurvenVon } from './qa_zeichnung.js';
 import {
   ausVorlage, eintragAendern, feldangabe, katalog,
 } from './zustand.js';
+import { t } from './sprache.js';
 
 /** Was hinter den Fragezeichen steht -- je Bauweise. */
 const HILFE = {
@@ -132,7 +133,7 @@ function stabilitaetsAngaben(analyse, art) {
       { spalten: nebeneinander, schmal }) : null,
     ...(faelle.length
       ? faelle.map((_, i) => stabilitaetsZeile(analyse, i, nebeneinander, schmal, art))
-      : [el('div.leer', { text: 'Ohne Fall kein Nachweis.' })]),
+      : [el('div.leer', { text: t('Ohne Fall kein Nachweis.') })]),
     anfuegenKnopf('Stabilitätsnachweis', (name) => aendern((a) => {
       a.stabilitaetsfaelle = a.stabilitaetsfaelle || [];
       a.stabilitaetsfaelle.push(ausVorlage('qastabilitaet', { name: name(a.stabilitaetsfaelle) }));

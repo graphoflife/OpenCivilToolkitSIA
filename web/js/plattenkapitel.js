@@ -33,6 +33,7 @@ import { sinnbild } from './sinnbilder.js';
 import {
   ausVorlage, eintragAendern, feldangabe, katalog, zustand,
 } from './zustand.js';
+import { t } from './sprache.js';
 
 /**
  * Was hinter den Fragezeichen der Platte steht: Rechenweg, Werte (Bemessung
@@ -290,7 +291,7 @@ function tragsicherheitInhalt(querschnitt) {
       : null,
     ...(querschnitt.kombinationen.length
       ? querschnitt.kombinationen.map((_, i) => einwirkungZeile(querschnitt, i))
-      : [el('div.leer', { text: 'Ohne Einwirkung kein Nachweis.' })]),
+      : [el('div.leer', { text: t('Ohne Einwirkung kein Nachweis.') })]),
     anfuegenKnopf('Einwirkung', (name) => aendernAn((q) => q.kombinationen.push(
       ausVorlage('kombination', { name: name(q.kombinationen) }),
     ))),

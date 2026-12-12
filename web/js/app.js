@@ -35,6 +35,7 @@ import { offlineEinrichten } from './offline.js';
 import { programmEinrichten } from './programm.js';
 import { einrichtungAnbieten } from './einrichtung.js';
 import { sinnbild } from './sinnbilder.js';
+import { t } from './sprache.js';
 
 const knoten = {};
 let rechenUhr = null;
@@ -105,10 +106,12 @@ function stand(antwort) {
     // etwas, falsch ist nichts (Stand.OFFEN im Kern).
     const [offen, durchgefallen] = ['offen', 'verfehlt']
       .map((stand) => urteile.filter((u) => u.stand === stand).length);
-    const anzahl = (n, wort) => `${n === 1 ? 'ein Nachweis' : `${n} Nachweise`} ${wort}`;
-    const text = [durchgefallen && anzahl(durchgefallen, 'nicht erfüllt'),
-      offen && anzahl(offen, 'nicht geführt')].filter(Boolean).join(', ')
-      || 'alle Nachweise erfüllt';
+    const text = [
+      durchgefallen && (durchgefallen === 1 ? t('ein Nachweis nicht erfüllt')
+        : t('{n} Nachweise nicht erfüllt', { n: durchgefallen })),
+      offen && (offen === 1 ? t('ein Nachweis nicht geführt')
+        : t('{n} Nachweise nicht geführt', { n: offen })),
+    ].filter(Boolean).join(', ') || t('alle Nachweise erfüllt');
     return [`${text}${dazu}`, farbe(durchgefallen || falsch.length, offen || wem.length)];
   }
   const werte = Object.keys(antwort.werte).filter((w) => !inSandbox(w)).length;

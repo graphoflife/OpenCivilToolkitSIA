@@ -54,6 +54,8 @@ import { streckenlast } from './bs_symbole.js';
 import { mitTitel } from './cad_app.js';
 import { el, svgEl, wegDurch } from './dom.js';
 import { wasserzeichen } from './gb_skizze.js';
+import { standwort } from './achsen.js';
+import { t } from './sprache.js';
 
 /** Wie viele Farben die Schichten haben -- die siebte nimmt wieder die erste. */
 const FARBEN = 6;
@@ -533,13 +535,12 @@ export function boeschungLegende(modell, worte, daten) {
     }), 'Last auf dem Gelände') : null,
     (modell.waende || []).length ? probe(svgEl('path', { d: 'M13 1v12', class: 'bo-wand' }), 'Wand') : null,
     (modell.anker || []).length ? probe(ankerprobe(), 'Anker, kräftig sein Verankerungskörper') : null,
-    ...[['erfuellt', 'Gleitfläche, erfüllt'], ['verfehlt', 'Gleitfläche, nicht erfüllt'],
-      ['ohne', 'Gleitfläche, kein Nachweis']]
-      .filter(([urteil]) => koerper.some((k) => k.zustand === urteil))
-      .map(([urteil, wort]) => {
+    ...['erfuellt', 'verfehlt', 'ohne']
+      .filter((urteil) => koerper.some((k) => k.zustand === urteil))
+      .map((urteil) => {
         const g = svgEl('g', { class: `bo-kreis ist-${urteil}` });
         g.append(svgEl('path', { d: 'M1 3Q13 17 25 5', class: 'bo-gleitflaeche' }));
-        return probe(g, wort);
+        return probe(g, t('Gleitfläche, {urteil}', { urteil: standwort(urteil) }));
       }),
     daten?.ausgeschlossen?.length ? probe(svgEl('path', { d: 'M1 3Q13 17 25 3z', class: 'bo-ausgeschlossen' }),
       'Gleitkörper ausgeschlossen') : null,

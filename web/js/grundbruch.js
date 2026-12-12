@@ -41,6 +41,7 @@ import {
 } from './kapitel.js';
 import { span } from './mathe.js';
 import { ausVorlage, eintragAendern, feldangabe, zustand } from './zustand.js';
+import { t } from './sprache.js';
 
 const HILFE = {
   boden: {
@@ -143,7 +144,7 @@ const EINWIRKUNGEN = {
     g.kombinationen.length
       ? fallkopf([['N_{Ed}', 'N_Ed'], ['T_{Ed}', 'T_Ed']].map(
         ([zeichen, s]) => [zeichen, feldangabe('grundbruchkombination', s).einheit]))
-      : el('div.leer', { text: 'Ohne Kombination kein Nachweis.' }),
+      : el('div.leer', { text: t('Ohne Kombination kein Nachweis.') }),
     ...g.kombinationen.map((_, i) => kombinationZeile(g, i)),
     anfuegenKnopf('Kombination', (name) => eintragAendern(g.kennung, (x) => {
       x.kombinationen.push(ausVorlage('grundbruchkombination', { name: name(x.kombinationen) }));

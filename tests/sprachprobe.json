@@ -5,11 +5,11 @@
    "oberflaeche": 49
   },
   "bericht jeder nachweis": {
-   "herleitung": 24773,
+   "herleitung": 24737,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 3011,
+   "herleitung": 3009,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -513,7 +513,7 @@
    "oberflaeche": 1
   },
   "claude herleitung": {
-   "herleitung": 338,
+   "herleitung": 337,
    "oberflaeche": 0
   },
   "claude projekte": {
@@ -530,15 +530,15 @@
   },
   "katalog": {
    "herleitung": 0,
-   "oberflaeche": 2075
+   "oberflaeche": 2071
   },
   "rechnen jeder nachweis": {
-   "herleitung": 22958,
-   "oberflaeche": 5869
+   "herleitung": 22941,
+   "oberflaeche": 5786
   },
   "rechnen startbeispiel": {
    "herleitung": 2384,
-   "oberflaeche": 745
+   "oberflaeche": 742
   }
  },
  "ausserhalb": {
@@ -547,7 +547,7 @@
   "opencivil/bericht/konsole.py": 2,
   "opencivil/bericht/latex_dokument.py": 6,
   "opencivil/bericht/markdown.py": 1,
-  "opencivil/bericht/zusammenfassung.py": 31,
+  "opencivil/bericht/zusammenfassung.py": 30,
   "opencivil/bewehrungssuche/bewertung.py": 1,
   "opencivil/bewehrungssuche/buegel.py": 3,
   "opencivil/bewehrungssuche/dicke.py": 1,
@@ -570,7 +570,7 @@
   "opencivil/core/formelbaum.py": 13,
   "opencivil/core/klartext.py": 4,
   "opencivil/core/latex.py": 11,
-  "opencivil/core/nachweis.py": 15,
+  "opencivil/core/nachweis.py": 4,
   "opencivil/core/protokoll.py": 2,
   "opencivil/core/rechenobjekt.py": 2,
   "opencivil/core/rechenwerk.py": 14,
@@ -666,7 +666,7 @@
   "opencivil/mauerwerk/schub.py": 38,
   "opencivil/mauerwerk/uebersicht.py": 12,
   "opencivil/mauerwerk/werk.py": 27,
-  "opencivil/mcp/ausgabe.py": 14,
+  "opencivil/mcp/ausgabe.py": 11,
   "opencivil/mcp/server.py": 7,
   "opencivil/mcp/sitzung.py": 14,
   "opencivil/mcp/werkzeuge.py": 89,
@@ -859,16 +859,16 @@
   "opencivil/verbund/stuetze.py": 17,
   "opencivil/verbund/widerstand.py": 8,
   "opencivil/web/anfrage.py": 11,
-  "opencivil/web/boeschungsdaten.py": 5,
+  "opencivil/web/boeschungsdaten.py": 3,
   "opencivil/web/bruecke.py": 24,
   "opencivil/web/diagrammdaten.py": 4,
   "opencivil/web/dienst.py": 19,
   "opencivil/web/durchstanzdaten.py": 39,
-  "opencivil/web/erdbebendaten.py": 5,
+  "opencivil/web/erdbebendaten.py": 4,
   "opencivil/web/fachwerkdaten.py": 3,
   "opencivil/web/grundbruchdaten.py": 7,
   "opencivil/web/katalogdaten.py": 22,
-  "opencivil/web/pfahldaten.py": 19,
+  "opencivil/web/pfahldaten.py": 17,
   "opencivil/web/seitensprache.py": 8,
   "opencivil/web/server.py": 12,
   "opencivil/web/setzungsdaten.py": 12,
@@ -882,7 +882,7 @@
   "web/js/achsen.js": 2,
   "web/js/aktualisierung.js": 17,
   "web/js/api.js": 9,
-  "web/js/app.js": 34,
+  "web/js/app.js": 29,
   "web/js/apps.js": 47,
   "web/js/arten.js": 59,
   "web/js/balkensystem.js": 73,
@@ -891,7 +891,7 @@
   "web/js/beispiele.js": 13,
   "web/js/bericht.js": 32,
   "web/js/bewehrungssuche.js": 28,
-  "web/js/bo_bild.js": 29,
+  "web/js/bo_bild.js": 26,
   "web/js/bo_hang.js": 17,
   "web/js/bo_zeichnung.js": 69,
   "web/js/boeschung.js": 103,
@@ -928,7 +928,7 @@
   "web/js/fw_bild.js": 11,
   "web/js/fw_zeichnung.js": 17,
   "web/js/gb_zeichnung.js": 5,
-  "web/js/grundbruch.js": 43,
+  "web/js/grundbruch.js": 42,
   "web/js/haftung.js": 3,
   "web/js/kapitel.js": 6,
   "web/js/kern.js": 5,
@@ -941,7 +941,7 @@
   "web/js/materialwahl.js": 11,
   "web/js/mathe.js": 1,
   "web/js/mauerwerk.js": 96,
-  "web/js/mw_bild.js": 18,
+  "web/js/mw_bild.js": 15,
   "web/js/mw_querlasten.js": 27,
   "web/js/mw_zeichnung.js": 22,
   "web/js/nachweise.js": 80,
@@ -950,10 +950,10 @@
   "web/js/pf_querschnitt.js": 10,
   "web/js/pf_verlauf.js": 1,
   "web/js/pf_zeichnung.js": 4,
-  "web/js/pfahl.js": 52,
+  "web/js/pfahl.js": 51,
   "web/js/platte.js": 41,
   "web/js/platte_bilder.js": 33,
-  "web/js/plattenkapitel.js": 113,
+  "web/js/plattenkapitel.js": 112,
   "web/js/profilwahl.js": 3,
   "web/js/projekte.js": 20,
   "web/js/python.js": 20,
@@ -968,11 +968,11 @@
   "web/js/qa_schnitt.js": 12,
   "web/js/qa_schubfluss.js": 22,
   "web/js/qa_spannglied.js": 18,
-  "web/js/qa_stabilitaet.js": 62,
+  "web/js/qa_stabilitaet.js": 61,
   "web/js/qa_uebersicht.js": 11,
   "web/js/qa_vorlagen.js": 24,
   "web/js/qa_zeichnung.js": 20,
-  "web/js/querschnittsanalyse.js": 143,
+  "web/js/querschnittsanalyse.js": 142,
   "web/js/setzung.js": 31,
   "web/js/spannungsbild.js": 20,
   "web/js/standort.js": 8,

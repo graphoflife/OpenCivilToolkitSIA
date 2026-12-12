@@ -1,5 +1,5 @@
 ---
-erzeugt: 46eef9bb3a8a
+erzeugt: 020e656b848b
 art: modul
 tags: [modul]
 ---
@@ -99,6 +99,7 @@ Urteile oder Hinweise nach dem Eintrag, dem ihr Namensraum gehoert (`raum`).
 ## Braucht
 
 - [[opencivil.core.nachweis]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.arten]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.projekt]]

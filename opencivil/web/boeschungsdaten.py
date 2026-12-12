@@ -41,6 +41,7 @@ from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis, Suchergebn
 from opencivil.core.einheiten import knapp
 from opencivil.core.nachweis import NachweisUrteil
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import stellungen
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.projekt import Aufbau
@@ -144,16 +145,20 @@ def _urteil(u: NachweisUrteil, F: float, lastfall: Optional[str],
     Wände und Anker allein hielten, stand im Bild «erfüllt», im Bericht
     «kein Nachweis».
     """
+    saetze = []
     if u.stand.strich:
-        satz = u.hinweis
+        saetze.append(u.hinweis)
     else:
-        zaehlt = f" Es zählt der Lastfall {lastfall}." if lastfall else ""
-        satz = (f"F = {knapp(F, 2)} mit den Bemessungswerten der Festigkeit, Erfüllungsgrad "
-                f"F / γ_R = {u.gradtext()} – {u.stand.wort}.{zaehlt}")
+        saetze.append(T("F = {F} mit den Bemessungswerten der Festigkeit, Erfüllungsgrad "
+                        "F / γ_R = {grad} – {urteil}.", F=knapp(F, 2), grad=u.gradtext(),
+                        urteil=u.stand.wort))
+        if lastfall:
+            saetze.append(T("Es zählt der Lastfall {lastfall}.", lastfall=lastfall))
     if halt:
-        satz += " Es halten " + ", ".join(
-            f"{h.name} mit ΔR_d = {knapp(h.delta_R, 1).replace('-', '−')} kN/m" for h in halt) + "."
-    return {"zustand": u.stand.value, "text": satz}
+        saetze.append(T("Es halten {wer}.", wer=verbunden([
+            T("{name} mit ΔR_d = {delta} kN/m", name=h.name,
+              delta=knapp(h.delta_R, 1).replace('-', '−')) for h in halt], ", ")))
+    return {"zustand": u.stand.value, "text": verbunden(saetze)}
 
 
 def _last(b: Boeschung, l: Last) -> Dict[str, Any]:

@@ -29,6 +29,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence
 from opencivil.core.einheiten import Einheit, Groesse
 from opencivil.core.latex import Mathe, Zelle, vergleichszeichen
 from opencivil.core.nachweis import NachweisUrteil, Stand
+from opencivil.core.sprache import T
 
 
 def zahl(si_wert: Optional[float], einheit: Einheit) -> Optional[float]:
@@ -114,7 +115,7 @@ def urteil(links: str, soll: str, rechts: str, erfuellt: bool, grad: str) -> Lis
     nicht auf, steht sein Gegenteil da; ``grad`` der Erfuellungsgrad in LaTeX.
     """
     return [Mathe(f"{links} {vergleichszeichen(soll, erfuellt)} {rechts}"),
-            f" – {Stand.verglichen(erfuellt).wort}, ", Mathe(rf"\alpha = {grad}")]
+            T(" – {urteil}, ", urteil=Stand.verglichen(erfuellt).wort), Mathe(rf"\alpha = {grad}")]
 
 
 def urteilsbild(u: NachweisUrteil, wer: str) -> Dict[str, str]:
@@ -125,5 +126,6 @@ def urteilsbild(u: NachweisUrteil, wer: str) -> Dict[str, str]:
     «Druck – GZT 1: erfüllt, 1.85» -- ohne Nachweis sein Hinweis, etwa
     «Keine Einwirkung → kein Nachweis.».
     """
-    titel = u.hinweis if u.stand is Stand.OHNE else f"{wer}: {u.stand.wort}, {u.gradtext()}"
+    titel = (u.hinweis if u.stand is Stand.OHNE
+             else T("{wer}: {urteil}, {grad}", wer=wer, urteil=u.stand.wort, grad=u.gradtext()))
     return {"zustand": u.stand.value, "grad": u.gradtext(), "titel": titel}

@@ -7,6 +7,19 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 7.3: die Urteilswörter
+
+«erfüllt», «nicht erfüllt», «nicht geführt» und «kein Nachweis» sagt
+`Stand.wort` als Satz; die Seite nimmt sie aus dem Katalog (`standwort`
+in `achsen.js`) – in den Legenden des Mauerwerks und der Böschung standen
+sie bis heute ein zweites Mal. Wo ein Urteil in einem Satz steht, ist der
+ganze Satz eine Vorlage: «1 von 4 Nachweisen nicht erfüllt, 1 nicht
+geführt» für Claude, «2 Nachweise nicht erfüllt» oben in der Seite,
+«Ohne Kombination kein Nachweis.», das Gesamturteil, der Titel eines
+Urteils im Bild. Ein eingesetztes Wort trüge im Französischen und
+Italienischen nicht: dort richtet es sich nach dem Nachweis, «non
+satisfaites». `\text{erfüllt}` in der Herleitung bleibt bis Schritt 8.
+
 ## 2026-12-12 · Sprachen 7.2: Meldungen aus Teilen
 
 **Der Ort ist ein Ding** (`Ort` in `opencivil/projekt/meldung.py`): «Pfahl

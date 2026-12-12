@@ -1,5 +1,5 @@
 ---
-erzeugt: 781165f62c0a
+erzeugt: e7c1c9ca8b1c
 art: modul
 tags: [modul]
 ---
@@ -157,6 +157,7 @@ Text, ein Strich, wo keiner gilt; `titel` in Worten, wer wie ausging,
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 9fc61ec67d55
+erzeugt: 9e7c9ffec91b
 art: modul
 tags: [modul]
 ---
@@ -88,7 +88,9 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.bericht.konsole]]
 - [[opencivil.bericht.latex_dokument]]
 - [[opencivil.bericht.markdown]]
+- [[opencivil.bericht.zusammenfassung]]
 - [[opencivil.core.bereich]]
+- [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.durchstanzen.kennzahl]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
@@ -100,6 +102,7 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.pruefen]]
 - [[opencivil.mauerwerk.querlast]]
+- [[opencivil.mcp.ausgabe]]
 - [[opencivil.mcp.server]]
 - [[opencivil.mcp.sitzung]]
 - [[opencivil.mcp.werkzeuge]]
@@ -146,7 +149,11 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.stabwerk.stellen]]
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.web.anfrage]]
+- [[opencivil.web.anzeige]]
+- [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.pfahldaten]]
 - [[opencivil.web.seitensprache]]
 - [[opencivil.web.server]]
 - [[opencivil.web.zeichendaten]]

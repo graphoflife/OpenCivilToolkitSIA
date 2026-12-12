@@ -1,5 +1,5 @@
 ---
-erzeugt: 700b23100641
+erzeugt: c2b10216585b
 art: modul
 tags: [modul]
 ---
@@ -596,7 +596,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - `NICHT_FUEHRBAR = KeinVergleich(Stand.OFFEN)`
 - `UNBESCHRAENKT = KeinVergleich(Stand.OHNE)`
 - `VERFEHLT = KeinVergleich(Stand.VERFEHLT)` – Ein Fall, der ohne Vergleich nicht aufgeht: es fehlt nichts, aber das Bauteil kann nicht, was verlangt ist – etwa Zug in unbewehrtem Mauerwerk. Rot mit dem Grad 0, nicht grau wie [[opencivil.core.nachweis#Konstanten|NICHT_FUEHRBAR]]: so uebersieht man ihn nicht (Benutzer, 2026-12-03).
-- `OHNE_EINWIRKUNG = 'Keine Einwirkung → kein Nachweis.'` – Der Grund zu [[opencivil.core.nachweis#Konstanten|UNBESCHRAENKT]], wo nichts einwirkt – fuer jeden Nachweis derselbe Satz statt «erfüllt, ∞» (Benutzer, 2026-11-19).
+- `OHNE_EINWIRKUNG = T('Keine Einwirkung → kein Nachweis.')` – Der Grund zu [[opencivil.core.nachweis#Konstanten|UNBESCHRAENKT]], wo nichts einwirkt – fuer jeden Nachweis derselbe Satz statt «erfüllt, ∞» (Benutzer, 2026-11-19).
 - `Ausgang = Union[Vergleich, KeinVergleich]` – Wie ein Fall ausgeht: verglichen, oder ohne Vergleich.
 
 ## Braucht
@@ -605,6 +605,7 @@ Das Urteil eines Teils: sein Grad, sein Name, Ausgang und Begruendung.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 

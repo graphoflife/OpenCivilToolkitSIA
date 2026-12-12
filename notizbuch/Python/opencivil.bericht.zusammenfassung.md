@@ -1,5 +1,5 @@
 ---
-erzeugt: 9860cbd0b94a
+erzeugt: 632617ebe009
 art: modul
 tags: [modul]
 ---
@@ -431,6 +431,7 @@ hoch, beide, getrennt durch `/`.
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.kennwerte]]
 - [[opencivil.erdbeben.ersatzkraft]]

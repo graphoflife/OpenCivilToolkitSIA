@@ -13,6 +13,7 @@ from __future__ import annotations
 from typing import Any, Dict, Iterable, List, Mapping, Sequence
 
 from opencivil.core.nachweis import Stand
+from opencivil.core.sprache import T, verbunden
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.mcp.sitzung import LISTEN, Sitzung, kennung_im_raum, name_von
 from opencivil.projekt import Projekt
@@ -132,15 +133,21 @@ def _stand(urteile: List[dict]) -> str:
     mit seinem Wort (:class:`~opencivil.core.nachweis.Stand`).
     """
     if not urteile:
-        return "kein Nachweis"
+        return Stand.OHNE.wort
     staende = [Stand(u["stand"]) for u in urteile]
-    teile = [(staende.count(s), s.wort) for s in Stand if not s.erfuellt and s in staende]
-    if not teile:
-        return f"{_zahl(len(urteile), 'Nachweis', 'Nachweise')}, " + (
-            "erfüllt" if len(urteile) == 1 else "alle erfüllt")
-    (n, wort), *rest = teile
-    return ", ".join([f"{n} von {_zahl(len(urteile), 'Nachweis', 'Nachweisen')} {wort}",
-                      *(f"{m} {w}" for m, w in rest)])
+    gesamt, verfehlt, offen = len(staende), staende.count(Stand.VERFEHLT), staende.count(Stand.OFFEN)
+    if verfehlt:
+        teile = [T("{n} von {gesamt} {gesamt:Nachweis|Nachweisen} nicht erfüllt", n=verfehlt,
+                   gesamt=gesamt)]
+        if offen:
+            teile.append(T("{n} nicht geführt", n=offen))
+        return verbunden(teile, ", ")
+    if offen:
+        return T("{n} von {gesamt} {gesamt:Nachweis|Nachweisen} nicht geführt", n=offen,
+                 gesamt=gesamt)
+    if gesamt == 1:
+        return T("1 Nachweis, erfüllt")
+    return T("{n} Nachweise, alle erfüllt", n=gesamt)
 
 
 def _je_eintrag(stuecke: Iterable[dict]) -> Dict[str, List[dict]]:

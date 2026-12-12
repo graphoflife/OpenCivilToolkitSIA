@@ -54,6 +54,7 @@ import {
 import {
   ausVorlage, eintragAendern, feldangabe, katalog, stellung,
 } from './zustand.js';
+import { t } from './sprache.js';
 
 /**
  * Was hinter den Fragezeichen steht -- Stichworte wie bei der Platte.
@@ -345,7 +346,7 @@ function lastfallAngaben(analyse, art) {
     faelle.length ? lastfallKopf(analyse, art) : null,
     ...(faelle.length
       ? faelle.map((_, i) => lastfallZeile(analyse, i, art))
-      : [el('div.leer', { text: 'Ohne Lastfall kein Nachweis.' })]),
+      : [el('div.leer', { text: t('Ohne Lastfall kein Nachweis.') })]),
     anfuegenKnopf('Lastfall', (name) => aendern((a) => a.lastfaelle.push(
       ausVorlage('qalastfall', { name: name(a.lastfaelle) })))),
   ];

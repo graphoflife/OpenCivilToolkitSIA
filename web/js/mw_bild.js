@@ -46,6 +46,8 @@ import {
 import { mitTitel } from './cad_app.js';
 import { el, svgEl } from './dom.js';
 import { stellungWort } from './zustand.js';
+import { standwort } from './achsen.js';
+import { t } from './sprache.js';
 
 /** So weit stehen Schraffur und Gelenke von der Wand ab, in px. */
 const RAND = { gelenk: 2.6, abstand: 6, schraffur: 5, teilung: 7, gelenke: 24 };
@@ -375,8 +377,8 @@ export function wandLegende(stellungen) {
   }), wort);
   return el('div.dk-legende', {}, [
     sturz('beton'), sturz('vorfabriziert'),
-    urteil('erfuellt', 'erfüllt'), urteil('verfehlt', 'nicht erfüllt'),
-    urteil('offen', 'nicht geführt oder ohne Einwirkung'),
+    urteil('erfuellt', standwort('erfuellt')), urteil('verfehlt', standwort('verfehlt')),
+    urteil('offen', t('nicht geführt oder ohne Einwirkung')),
     probe(kante([1, 4], [25, 4], [0, 1], false), stellungWort(stellungen.halterung, 'eingespannt')),
     probe(kante([1, 2], [25, 2], [0, 1], true),
       `${stellungWort(stellungen.halterung, 'gelenkig')} oder ${stellungWort(stellungen.seitenrand, 'gehalten')}`),

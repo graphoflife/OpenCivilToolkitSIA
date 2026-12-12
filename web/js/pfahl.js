@@ -41,6 +41,7 @@ import {
 import {
   ausVorlage, eintragAendern, feldangabe, katalog, stellung, stellungWort,
 } from './zustand.js';
+import { t } from './sprache.js';
 
 const aenderer = (t) => (veraenderer) => eintragAendern(t.kennung, veraenderer);
 
@@ -168,13 +169,13 @@ const EINWIRKUNGEN = {
   schluessel: 'kombinationen',
   name: 'Einwirkungen', titel: 'Einwirkungen',
   hilfe: () => hilfeVon('einwirkungen'),
-  inhalt: (t) => [el('div.unterkapitel', {}, [
-    t.kombinationen.length
-      ? fallkopf(kraefte(t).map(([schluessel]) => [schluessel.replace('_Ed', '_{Ed}'),
+  inhalt: (p) => [el('div.unterkapitel', {}, [
+    p.kombinationen.length
+      ? fallkopf(kraefte(p).map(([schluessel]) => [schluessel.replace('_Ed', '_{Ed}'),
         feldangabe('pfahlkombination', schluessel).einheit]))
-      : el('div.leer', { text: 'Ohne Kombination kein Nachweis.' }),
-    ...t.kombinationen.map((_, i) => kombinationZeile(t, i)),
-    anfuegenKnopf('Kombination', (name) => eintragAendern(t.kennung, (x) => {
+      : el('div.leer', { text: t('Ohne Kombination kein Nachweis.') }),
+    ...p.kombinationen.map((_, i) => kombinationZeile(p, i)),
+    anfuegenKnopf('Kombination', (name) => eintragAendern(p.kennung, (x) => {
       x.kombinationen.push(ausVorlage('pfahlkombination', { name: name(x.kombinationen) }));
     })),
   ])],

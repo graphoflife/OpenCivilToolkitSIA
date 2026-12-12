@@ -1,5 +1,5 @@
 ---
-erzeugt: cec73b0c527b
+erzeugt: cf3375113297
 art: modul
 tags: [modul]
 ---
@@ -117,6 +117,7 @@ Je Richtung: T_1 gegen 4 T_C mit dem Urteil (39), dann F_d und M_0 – mit q und
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.erdbeben.ersatzkraft]]
 - [[opencivil.erdbeben.kern]]
 - [[opencivil.erdbeben.kragarm]]

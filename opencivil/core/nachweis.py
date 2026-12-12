@@ -28,6 +28,7 @@ from opencivil.core import latex as tex
 from opencivil.core.berechnung import Ausfuehrung, Berechnung, BerechnungsFehler, Eingaben
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef, grad_als_text
 
@@ -122,8 +123,8 @@ class Stand(Wahl):
     @property
     def wort(self) -> str:
         """«nicht erfüllt», «nicht geführt», «erfüllt» oder «kein Nachweis» -- an jeder Stelle dasselbe."""
-        return {Stand.VERFEHLT: "nicht erfüllt", Stand.OFFEN: "nicht geführt",
-                Stand.ERFUELLT: "erfüllt", Stand.OHNE: "kein Nachweis"}[self]
+        return {Stand.VERFEHLT: T("nicht erfüllt"), Stand.OFFEN: T("nicht geführt"),
+                Stand.ERFUELLT: T("erfüllt"), Stand.OHNE: T("kein Nachweis")}[self]
 
     @property
     def erfuellt(self) -> bool:
@@ -265,7 +266,7 @@ VERFEHLT = KeinVergleich(Stand.VERFEHLT)
 
 #: Der Grund zu :data:`UNBESCHRAENKT`, wo nichts einwirkt -- fuer jeden
 #: Nachweis derselbe Satz statt «erfüllt, ∞» (Benutzer, 2026-11-19).
-OHNE_EINWIRKUNG = "Keine Einwirkung → kein Nachweis."
+OHNE_EINWIRKUNG = T("Keine Einwirkung → kein Nachweis.")
 
 #: Wie ein Fall ausgeht: verglichen, oder ohne Vergleich.
 Ausgang = Union[Vergleich, KeinVergleich]
@@ -486,8 +487,9 @@ class NachweisUrteil:
         return grad_als_text(self.erfuellungsgrad.si, self.erfuellt, latex=latex)
 
     def __str__(self) -> str:
-        urteil = "NICHT erfüllt" if self.stand is Stand.VERFEHLT else self.stand.wort
-        return f"{self.name}: {urteil} (Erfüllungsgrad {self.gradtext()})"
+        urteil = T("NICHT erfüllt") if self.stand is Stand.VERFEHLT else self.stand.wort
+        return T("{name}: {urteil} (Erfüllungsgrad {grad})", name=self.name, urteil=urteil,
+                 grad=self.gradtext())
 
 
 def gesamturteil(urteile: Sequence[NachweisUrteil]) -> str:
@@ -499,12 +501,12 @@ def gesamturteil(urteile: Sequence[NachweisUrteil]) -> str:
     staende = [u.stand for u in urteile]
     offen = staende.count(Stand.OFFEN)
     if Stand.VERFEHLT in staende:
-        return "Mindestens ein Nachweis ist nicht erfüllt."
+        return T("Mindestens ein Nachweis ist nicht erfüllt.")
     if staende and offen == len(staende):
-        return "Kein Nachweis liess sich führen."
+        return T("Kein Nachweis liess sich führen.")
     if offen:
-        return "Nicht alle Nachweise liessen sich führen; die übrigen sind erfüllt."
-    return "Alle geführten Nachweise sind erfüllt."
+        return T("Nicht alle Nachweise liessen sich führen; die übrigen sind erfüllt.")
+    return T("Alle geführten Nachweise sind erfüllt.")
 
 
 def massgebend(urteile: Iterable[NachweisUrteil]) -> Optional[NachweisUrteil]:

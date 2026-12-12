@@ -32,10 +32,12 @@ from __future__ import annotations
 import itertools
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core import sprache
 from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, S, T
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import OHNE_EINWIRKUNG
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import satzanfang
 from opencivil.erdbeben.ersatzkraft import (
     NICHT_GERECHNET, NICHT_ZULAESSIG, Erdbebenbefund, Richtungsbefund, gewicht,
 )
@@ -76,7 +78,8 @@ def ansicht(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
         loesung.befunde.get(nachweis.id) if nachweis is not None else None)
     if befund is None:
         fehlt = _kernmeldungen(namen, befunde) or (
-            [{"text": f"{teil.ohne_nachweis[0].upper()}{teil.ohne_nachweis[1:]} → kein Nachweis.",
+            # sprache.T: T allein ist hier die Tonne.
+            [{"text": sprache.T("{grund} → kein Nachweis.", grund=satzanfang(teil.ohne_nachweis)),
               "fehler": False}] if teil.ohne_nachweis else [])
         g = [{f: als_groesse(s, f).si for f in ("h", "G_k", "Q_k", "psi_2")}
              for s in eintrag.geschosse]
