@@ -1,5 +1,5 @@
 ---
-erzeugt: 824c7c5e2a09
+erzeugt: 280abb47f801
 art: modul
 tags: [modul]
 ---
@@ -20,6 +20,7 @@ deutsch an. Ein Wort ohne Quelle ist noch nicht nachgeschlagen.
 - `EINBUCHSTABIG = frozenset({'a', 'e', 'è', 'i', 'o'})` – Die Wörter aus einem Buchstaben: am Satzanfang gross, kein Formelzeichen ([[opencivil.core.sprache.text#satzanfang|opencivil.core.sprache.text.satzanfang]]).
 - `WOERTER = {'Beton': Wort('calcestruzzo', 'calcestruzzi', 'm'), 'Betonstahl': Wo…` – Die Begriffe des Lexikons, je nach ihrer deutschen Einzahl.
 - `SAETZE = {'und': 'e', 'oder': 'o', '{art:m=Neuer|f=Neue|n=Neues} {art}': '{art…`
+- `ZU_PRUEFEN = frozenset()` – Die deutschen Sätze, deren Übersetzung nochmals zu lesen ist: ihr deutscher Satz hat sich geändert, und die Übersetzung zog mit (`werkzeug/sprache_nachziehen.py`). Sie gilt weiter; fertig ist die Sprache erst, wenn hier nichts mehr steht.
 
 ## Braucht
 

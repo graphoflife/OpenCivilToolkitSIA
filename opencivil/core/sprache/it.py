@@ -164,3 +164,9 @@ SAETZE: Dict[str, str] = {
     "Alles im Browser geht weg; die Seite beginnt neu, mit dem Beispiel.":
         "Tutto ciò che è nel browser sparisce; la pagina ricomincia, con l’esempio.",
 }
+
+#: Die deutschen Sätze, deren Übersetzung nochmals zu lesen ist: ihr deutscher
+#: Satz hat sich geändert, und die Übersetzung zog mit
+#: (``werkzeug/sprache_nachziehen.py``). Sie gilt weiter; fertig ist die
+#: Sprache erst, wenn hier nichts mehr steht.
+ZU_PRUEFEN: FrozenSet[str] = frozenset()

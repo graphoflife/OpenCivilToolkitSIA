@@ -7,6 +7,41 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.7: Werkzeuge und Proben
+
+**Wo die Sätze stehen.** `werkzeug/sprachquellen.py` findet jede Vorlage
+des Werkzeugs: was der Kern mit `T("…")` setzt (über `ast`) und was die
+Seite mit `t('…')` nennt. Darauf bauen die Tests der Übersetzungen
+(`tests/test_sprachen.py`):
+
+- Ein `T` bekommt immer einen festen Text; `T(f"…")` setzte jedes Mal
+  eine andere Vorlage, zu der es keine Übersetzung gibt.
+- Keine Übersetzung ist verwaist: ihr deutscher Satz steht noch im Code.
+- **Die Schrift je Sprache**, nach einer Tafel im Test: «--» nirgends; im
+  Englischen “…”, im Französischen «␣…␣» mit schmalem festem Leerzeichen,
+  das auch vor «:», «;», «!» und «?» steht, im Italienischen «…»; der
+  Apostroph ist ’. «Was ist neu» gilt ab der Fassung nach 1.1.1 – was
+  veröffentlicht ist, bleibt, wie es ist.
+- **Ein Fachbegriff steht in einer Übersetzung nie als Wort**, nur über
+  `[Begriff:form]`: sonst folgte er dem Lexikon nicht.
+- **Fertig** (`FERTIG`) ist eine Sprache erst ohne fehlende, falsche oder
+  noch zu prüfende Übersetzung.
+
+**Ändert sich ein deutscher Satz,** zieht `werkzeug/sprache_nachziehen.py`
+seine Übersetzungen mit: ohne Angabe zeigt es je verwaiste Übersetzung den
+ähnlichsten Satz ohne Übersetzung, mit `"alt" "neu"` oder `--vorschlaege`
+gibt es ihr den neuen Satz. Sie kommt unter `ZU_PRUEFEN` ihrer Sprache:
+sie gilt weiter, bis jemand sie gelesen hat.
+
+**Die Sperrklinke.** Je Modul zählt `tests/sprachprobe.json`, wie viele
+deutsche Texte noch ausserhalb einer Vorlage stehen – heute 9257 in 453
+Modulen, am meisten in der Beispielsammlung, im Grundbruch und in der
+Stabilität des Stahls. Die Zahl darf nur sinken; gesunken hält man sie mit
+`python3 -m tests.test_sprachen --uebernehmen` fest.
+`python3 werkzeug/sprachquellen.py` zeigt sie je Modul, mit einer Datei
+dahinter die Texte selbst. Deutsch heisst dabei grob: ein Leerzeichen und
+ein Nomen oder ein Umlaut; Docstrings und Normstellen zählen nicht.
+
 ## 2026-12-12 · Sprachen 6.6: die Seite spricht
 
 **`t()` und die Tafeln der Seite.** `web/js/sprache.js` bestimmt die

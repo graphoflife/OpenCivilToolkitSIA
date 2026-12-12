@@ -1,5 +1,5 @@
 ---
-erzeugt: 3c4a4540c548
+erzeugt: 2634e8984230
 art: modul
 tags: [modul]
 ---
@@ -45,10 +45,11 @@ Das Literal ab `text[i]` und die Stelle dahinter – ValueError, wo keines steht
 ### _erster_wert
 
 ```python
-def _erster_wert(text: str, i: int) -> str
+def _erster_wert(text: str, i: int) -> Tuple[str, int]
 ```
 
-Der erste Wert eines Aufrufs ab `text[i]`: Literale, mit `+` verbunden.
+Der erste Wert eines Aufrufs ab `text[i]`: Literale, mit `+`
+verbunden – und die Stelle dahinter.
 
 ### saetze_in
 
@@ -57,6 +58,16 @@ def saetze_in(text: str, wo: str='') -> Iterator[str]
 ```
 
 Jeder Satz, den `text` mit `t('…')` nennt – ValueError mit Ort, wo keiner fest ist.
+
+### stellen_in
+
+```python
+def stellen_in(text: str, wo: str='') -> Iterator[Tuple[str, int, int]]
+```
+
+Wie [[opencivil.web.seitensprache#saetze_in|saetze_in]], je Satz mit der Stelle seines ersten Literals und
+der hinter seinem letzten – für die Sperrklinke der Sprachen, die zählt,
+was ausserhalb von `t` steht (`werkzeug/sprachquellen.py`).
 
 ### saetze
 

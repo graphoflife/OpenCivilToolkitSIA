@@ -75,8 +75,11 @@ def _literal(text: str, i: int) -> Tuple[str, int]:
     return "".join(wert), i + 1
 
 
-def _erster_wert(text: str, i: int) -> str:
-    """Der erste Wert eines Aufrufs ab ``text[i]``: Literale, mit ``+`` verbunden."""
+def _erster_wert(text: str, i: int) -> Tuple[str, int]:
+    """
+    Der erste Wert eines Aufrufs ab ``text[i]``: Literale, mit ``+``
+    verbunden -- und die Stelle dahinter.
+    """
     teile = []
     while True:
         while text[i].isspace():
@@ -90,14 +93,25 @@ def _erster_wert(text: str, i: int) -> str:
         i += 1
     if text[i] not in ",)":
         raise ValueError("nach dem Text kommt weder «,» noch «)»")
-    return "".join(teile)
+    return "".join(teile), i
 
 
 def saetze_in(text: str, wo: str = "") -> Iterator[str]:
     """Jeder Satz, den ``text`` mit ``t('…')`` nennt -- ValueError mit Ort, wo keiner fest ist."""
+    for satz, _, _ in stellen_in(text, wo):
+        yield satz
+
+
+def stellen_in(text: str, wo: str = "") -> Iterator[Tuple[str, int, int]]:
+    """
+    Wie :func:`saetze_in`, je Satz mit der Stelle seines ersten Literals und
+    der hinter seinem letzten -- für die Sperrklinke der Sprachen, die zählt,
+    was ausserhalb von ``t`` steht (``werkzeug/sprachquellen.py``).
+    """
     for treffer in _AUFRUF.finditer(text):
         try:
-            yield _erster_wert(text, treffer.end())
+            satz, ende = _erster_wert(text, treffer.end())
+            yield satz, treffer.end(), ende
         except (ValueError, IndexError) as fehler:
             zeile = text.count("\n", 0, treffer.start()) + 1
             raise ValueError(f"{wo}:{zeile}: t() braucht als ersten Wert einen festen Text "

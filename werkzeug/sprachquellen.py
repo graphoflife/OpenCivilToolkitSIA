@@ -1,0 +1,448 @@
+"""
+werkzeug/sprachquellen.py -- wo die Sätze des Werkzeugs stehen, für die
+Werkzeuge und Tests der Sprachen.
+
+VERANTWORTUNG:
+Was die Übersetzung braucht, aber nicht rechnet, und darum nicht ins Paket
+gehört:
+
+- **Die Vorlagen** (:func:`vorlagen`): jeder feste Text, den der Kern mit
+  ``T("…")`` setzt, gelesen über ``ast``, und jeder, den die Seite mit
+  ``t('…')`` nennt (:mod:`opencivil.web.seitensprache`). Nur zu ihnen gibt es
+  eine Übersetzung; eine zu einer Vorlage, die es nicht mehr gibt, ist
+  verwaist (:func:`verwaist`). Ein ``T`` ohne festen Text nennt
+  :func:`nicht_fest`: seine Vorlage wäre jedes Mal eine andere.
+- **Die deutschen Texte ausserhalb einer Vorlage** (:func:`ausserhalb`), je
+  Modul gezählt -- im Kern über ``ast``, in der Seite über die Literale ihrer
+  Module. Die Zahl darf nur sinken (``tests/test_sprachen.py``, die
+  Sperrklinke); sie zeigt, wo die Arbeit der Schritte 7 und 8 liegt.
+- **Die Tafeln der Sprachen bearbeiten** (:func:`schluessel_ersetzen`,
+  :func:`zu_pruefen_setzen`): ``werkzeug/sprache_nachziehen.py`` zieht eine
+  Übersetzung mit, wenn sich ihr deutscher Satz ändert.
+- **Ob eine Sprache fertig ist** (:func:`bereit`): erst dann gehört sie in
+  ``FERTIG`` (:mod:`opencivil.core.sprache`).
+
+WAS DEUTSCH IST:
+Ein Text mit einem Leerzeichen und einem Wort mit grossem Anfang oder einem
+Umlaut (:func:`deutsch`) -- grob, aber gleich bei jedem Lauf. «Keine
+Einwirkung → kein Nachweis.» zählt, «ist-an knopf» nicht, «f_cd = 16.7»
+nicht.
+"""
+
+from __future__ import annotations
+
+import ast
+import functools
+import json
+import re
+import sys
+import textwrap
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Dict, FrozenSet, Iterator, List, Optional, Set, Tuple
+
+WURZEL = Path(__file__).resolve().parents[1]
+if str(WURZEL) not in sys.path:
+    sys.path.insert(0, str(WURZEL))
+
+from opencivil.core.sprache import SPRACHEN, maengel, sprachmodul  # noqa: E402
+from opencivil.web import seitensprache  # noqa: E402
+
+KERN = WURZEL / "opencivil"
+TAFELN = KERN / "core" / "sprache"
+JS = WURZEL / "web" / "js"
+
+#: Die Tafeln der Sprachen: Übersetzungen, keine Sätze des Werkzeugs.
+SPRACHDATEIEN = frozenset(TAFELN / f"{s}.py" for s in SPRACHEN)
+
+#: Wie lang eine Zeile im Code sein darf.
+BREITE = 100
+
+
+# ===========================================================================
+# Was deutsch ist
+# ===========================================================================
+
+_GROSS = re.compile(r"(?<![\w\\])[A-ZÄÖÜ][a-zäöüß]+")
+_UMLAUT = re.compile(r"[äöüßÄÖÜ]")
+
+
+def deutsch(text: str) -> bool:
+    """Ob ``text`` deutscher Text ist: ein Leerzeichen, dazu ein Nomen oder ein Umlaut."""
+    return any(z.isspace() for z in text.strip()) and bool(
+        _GROSS.search(text) or _UMLAUT.search(text))
+
+
+# ===========================================================================
+# Die Vorlagen
+# ===========================================================================
+
+
+@dataclass(frozen=True)
+class Ort:
+    """Wo etwas im Code steht: die Datei, relativ zum Repo, und die Zeile."""
+
+    datei: str
+    zeile: int
+
+    def __str__(self) -> str:
+        return f"{self.datei}:{self.zeile}"
+
+
+def kerndateien() -> List[Path]:
+    """Die Module des Kerns ausser den Tafeln der Sprachen."""
+    return [p for p in sorted(KERN.rglob("*.py")) if p not in SPRACHDATEIEN]
+
+
+def _relativ(pfad: Path) -> str:
+    return pfad.relative_to(WURZEL).as_posix()
+
+
+def _baum(pfad: Path) -> ast.Module:
+    return ast.parse(pfad.read_text(encoding="utf-8"), filename=str(pfad))
+
+
+def _ist_t(knoten: ast.AST) -> bool:
+    """Ob ``knoten`` ein Aufruf von ``T`` ist -- ``T(…)`` oder ``sprache.T(…)``."""
+    if not isinstance(knoten, ast.Call):
+        return False
+    f = knoten.func
+    return (isinstance(f, ast.Name) and f.id == "T") or (
+        isinstance(f, ast.Attribute) and f.attr == "T")
+
+
+def _fest(knoten: ast.Call) -> Optional[str]:
+    """Der feste Text des ersten Werts von ``T`` -- ``None``, wo keiner fest ist."""
+    if knoten.args and isinstance(knoten.args[0], ast.Constant) \
+            and isinstance(knoten.args[0].value, str):
+        return knoten.args[0].value
+    return None
+
+
+def _aufrufe_von_t(pfad: Path) -> Iterator[Tuple[ast.Call, Ort]]:
+    for knoten in ast.walk(_baum(pfad)):
+        if _ist_t(knoten):
+            yield knoten, Ort(_relativ(pfad), knoten.lineno)
+
+
+def vorlagen_im_kern() -> Dict[str, List[Ort]]:
+    """Jede Vorlage, die der Kern mit ``T("…")`` setzt, mit den Orten, an denen sie steht."""
+    gefunden: Dict[str, List[Ort]] = {}
+    for pfad in kerndateien():
+        for aufruf, ort in _aufrufe_von_t(pfad):
+            text = _fest(aufruf)
+            if text is not None:
+                gefunden.setdefault(text, []).append(ort)
+    return gefunden
+
+
+def nicht_fest() -> List[Ort]:
+    """Wo ``T`` keinen festen Text bekommt: ``T(f"…")``, ``T(name)`` -- je ein Fehler."""
+    return [ort for pfad in kerndateien() for aufruf, ort in _aufrufe_von_t(pfad)
+            if _fest(aufruf) is None]
+
+
+@functools.lru_cache(maxsize=None)
+def vorlagen() -> FrozenSet[str]:
+    """Jede Vorlage des Werkzeugs: die des Kerns und die Sätze der Seite -- einmal je Lauf."""
+    return frozenset(vorlagen_im_kern()) | frozenset(seitensprache.saetze())
+
+
+def verwaist(sprache: str) -> List[str]:
+    """Die Übersetzungen in ``sprache``, deren deutsche Vorlage es nicht mehr gibt."""
+    bekannt = vorlagen()
+    return sorted(s for s in sprachmodul(sprache).SAETZE if s not in bekannt)
+
+
+def fehlend(sprache: str) -> List[str]:
+    """Die Vorlagen ohne Übersetzung in ``sprache``, die die Prüfung besteht."""
+    from opencivil.core.sprache import uebersetzungen
+    da = uebersetzungen(sprache)
+    return sorted(v for v in vorlagen() if v not in da)
+
+
+def bereit(sprache: str) -> List[str]:
+    """
+    Warum ``sprache`` noch nicht in ``FERTIG`` gehört, je ein Satz -- leer,
+    wenn sie es darf: jede Vorlage übersetzt, keine Übersetzung falsch oder
+    noch zu prüfen. Die Sprachprobe (``tests/test_sprachprobe.py``) prüft
+    dazu, dass am Ausgang nichts deutsch bleibt.
+    """
+    if sprache == "de":
+        return []
+    gruende = []
+    ohne, falsch = fehlend(sprache), maengel(sprache)
+    if ohne:
+        gruende.append(f"{len(ohne)} Vorlagen ohne Übersetzung")
+    if falsch:
+        gruende.append(f"{len(falsch)} Übersetzungen passen nicht")
+    if sprachmodul(sprache).ZU_PRUEFEN:
+        gruende.append(f"{len(sprachmodul(sprache).ZU_PRUEFEN)} Übersetzungen noch zu prüfen")
+    return gruende
+
+
+# ===========================================================================
+# Deutsch ausserhalb einer Vorlage: die Sperrklinke
+# ===========================================================================
+
+
+def _docstrings(alle: List[ast.AST]) -> Set[int]:
+    """Die Knoten, die Docstrings sind -- sie erklären, niemand liest sie in der Oberfläche."""
+    ids = set()
+    for knoten in alle:
+        if isinstance(knoten, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
+            koerper = knoten.body
+            if koerper and isinstance(koerper[0], ast.Expr) \
+                    and isinstance(koerper[0].value, ast.Constant) \
+                    and isinstance(koerper[0].value.value, str):
+                ids.add(id(koerper[0].value))
+    return ids
+
+
+def _ausgenommen(alle: List[ast.AST]) -> Set[int]:
+    """
+    Was nicht zählt: Docstrings, die Vorlage eines ``T`` und eine Normstelle
+    (``referenz=``) -- sie bleibt in jeder Sprache gleich.
+    """
+    ids = _docstrings(alle)
+    for knoten in alle:
+        if _ist_t(knoten) and knoten.args:
+            ids.add(id(knoten.args[0]))
+        if isinstance(knoten, ast.keyword) and knoten.arg == "referenz":
+            ids.update(id(k) for k in ast.walk(knoten.value))
+    return ids
+
+
+def _texte_python(pfad: Path) -> Iterator[Tuple[int, str]]:
+    """Je Text eines Moduls die Zeile und der Text; ein f-String ist einer, seine festen Teile."""
+    alle = list(ast.walk(_baum(pfad)))
+    aus = _ausgenommen(alle)
+    innen: Set[int] = set()
+    for knoten in alle:
+        if isinstance(knoten, ast.JoinedStr):
+            innen.update(id(k) for k in ast.walk(knoten) if k is not knoten)
+            if id(knoten) not in aus:
+                yield knoten.lineno, "".join(
+                    k.value for k in knoten.values
+                    if isinstance(k, ast.Constant) and isinstance(k.value, str))
+    for knoten in alle:
+        if isinstance(knoten, ast.Constant) and isinstance(knoten.value, str) \
+                and id(knoten) not in aus and id(knoten) not in innen:
+            yield knoten.lineno, knoten.value
+
+
+# Die Literale eines Moduls der Seite: ein einfacher Leser, der Kommentare,
+# Zeichenketten, Backticks mit ${…} und reguläre Ausdrücke kennt.
+
+#: Wonach ein «/» einen regulären Ausdruck beginnt, keine Division.
+_VOR_REGEX = set("(,=:[!&|?{};+-*%<>~^")
+
+
+def _literale_js(text: str) -> Iterator[Tuple[int, int, str]]:
+    """Je Literal seine Stelle, die dahinter und sein fester Text -- in Backticks ohne ${…}."""
+    i, n = 0, len(text)
+    letztes = ""
+    stapel: List[int] = []          # je offenes ${ die Tiefe seiner Klammern
+    while i < n:
+        z = text[i]
+        if text.startswith("//", i):
+            i = text.find("\n", i)
+            i = n if i < 0 else i
+            continue
+        if text.startswith("/*", i):
+            i = text.find("*/", i + 2)
+            i = n if i < 0 else i + 2
+            continue
+        if z in "'\"":
+            anfang, i, wert = i, i + 1, []
+            while i < n and text[i] != z:
+                if text[i] == "\\":
+                    wert.append(text[i + 1:i + 2])
+                    i += 2
+                    continue
+                wert.append(text[i])
+                i += 1
+            i += 1
+            letztes = z
+            yield anfang, i, "".join(wert)
+            continue
+        if z == "`" or (z == "}" and stapel and stapel[-1] == 0):
+            if z == "}":
+                stapel.pop()
+            anfang, i, wert = i, i + 1, []
+            while i < n and text[i] != "`":
+                if text[i] == "\\":
+                    wert.append(text[i + 1:i + 2])
+                    i += 2
+                    continue
+                if text.startswith("${", i):
+                    stapel.append(0)
+                    i += 2
+                    break
+                wert.append(text[i])
+                i += 1
+            else:
+                i += 1
+            letztes = "`"
+            yield anfang, i, "".join(wert)
+            continue
+        if z == "/" and (letztes in _VOR_REGEX or letztes == "" or re.search(
+                r"(?:return|typeof|case)\s*$", text[max(0, i - 8):i])):
+            i += 1
+            klasse = False
+            while i < n and (text[i] != "/" or klasse):
+                if text[i] == "\\":
+                    i += 2
+                    continue
+                if text[i] == "[":
+                    klasse = True
+                elif text[i] == "]":
+                    klasse = False
+                elif text[i] == "\n":
+                    break
+                i += 1
+            i += 1
+            letztes = "/"
+            continue
+        if stapel:
+            if z == "{":
+                stapel[-1] += 1
+            elif z == "}":
+                stapel[-1] -= 1
+        if not z.isspace():
+            letztes = z if not (z.isalnum() or z in "_$") else "a"
+        i += 1
+
+
+def _texte_js(pfad: Path) -> Iterator[Tuple[int, str]]:
+    text = pfad.read_text(encoding="utf-8")
+    vorlagen_stellen = [(a, e) for _, a, e in seitensprache.stellen_in(text, _relativ(pfad))]
+    for anfang, ende, wert in _literale_js(text):
+        if any(a <= anfang < e for a, e in vorlagen_stellen):
+            continue
+        zeile = text.count("\n", 0, anfang) + 1
+        if text[:anfang].rstrip().endswith(("import", "from")):
+            continue
+        yield zeile, wert
+
+
+def seitendateien() -> List[Path]:
+    """Die Module der Seite ausser ``sprache.js``, das die Sprache selbst führt."""
+    return [p for p in sorted(JS.glob("*.js")) if p != seitensprache.SPRACHMODUL]
+
+
+def ausserhalb() -> Dict[str, int]:
+    """Je Modul, wie viele deutsche Texte ausserhalb einer Vorlage stehen -- nur, wo welche stehen."""
+    zahlen = {}
+    for pfad in kerndateien():
+        n = sum(1 for _, text in _texte_python(pfad) if deutsch(text))
+        if n:
+            zahlen[_relativ(pfad)] = n
+    for pfad in seitendateien():
+        n = sum(1 for _, text in _texte_js(pfad) if deutsch(text))
+        if n:
+            zahlen[_relativ(pfad)] = n
+    return zahlen
+
+
+def ausserhalb_in(pfad: Path) -> List[Tuple[int, str]]:
+    """Die deutschen Texte eines Moduls ausserhalb einer Vorlage, mit ihrer Zeile."""
+    texte = _texte_js(pfad) if pfad.suffix == ".js" else _texte_python(pfad)
+    return sorted((zeile, text) for zeile, text in texte if deutsch(text))
+
+
+# ===========================================================================
+# Die Tafeln der Sprachen bearbeiten
+# ===========================================================================
+
+
+def literal(text: str, einzug: int) -> str:
+    """
+    ``text`` als Literal in doppelten Anführungen, über Zeilen gebrochen, wo
+    es mit ``einzug`` über :data:`BREITE` ginge -- dann in Klammern, je Zeile
+    ein Stück.
+    """
+    q = lambda s: json.dumps(s, ensure_ascii=False)  # noqa: E731
+    if einzug + len(q(text)) + 2 <= BREITE - 1:
+        return q(text)
+    breite = BREITE - 1 - (einzug + 4) - 2
+    teile = textwrap.wrap(text, breite, drop_whitespace=False, break_on_hyphens=False,
+                          replace_whitespace=False)
+    if "".join(teile) != text:
+        return q(text)
+    innen = " " * (einzug + 4)
+    return "(\n" + "\n".join(innen + q(s) for s in teile) + ")"
+
+
+def tafeldatei(sprache: str) -> Path:
+    return TAFELN / f"{sprache}.py"
+
+
+def _dict_von(baum: ast.Module, name: str) -> ast.AST:
+    for knoten in baum.body:
+        ziel = (knoten.target if isinstance(knoten, ast.AnnAssign) else
+                knoten.targets[0] if isinstance(knoten, ast.Assign) else None)
+        if isinstance(ziel, ast.Name) and ziel.id == name:
+            return knoten.value
+    raise LookupError(f"{name} fehlt.")
+
+
+def _stelle(text: str, zeile: int, spalte: int) -> int:
+    """Die Stelle im Text zu Zeile (ab 1) und Spalte (in Bytes, wie ``ast`` sie zählt)."""
+    zeilen = text.splitlines(keepends=True)
+    vorher = sum(len(z) for z in zeilen[:zeile - 1])
+    return vorher + len(zeilen[zeile - 1].encode("utf-8")[:spalte].decode("utf-8"))
+
+
+def _ersetzen(text: str, knoten: ast.AST, neu: str) -> str:
+    anfang = _stelle(text, knoten.lineno, knoten.col_offset)
+    ende = _stelle(text, knoten.end_lineno, knoten.end_col_offset)
+    return text[:anfang] + neu + text[ende:]
+
+
+def schluessel_ersetzen(sprache: str, alt: str, neu: str) -> None:
+    """Gibt der Übersetzung von ``alt`` in ``sprache`` den deutschen Satz ``neu``."""
+    pfad = tafeldatei(sprache)
+    text = pfad.read_text(encoding="utf-8")
+    saetze = _dict_von(ast.parse(text), "SAETZE")
+    for schluessel in saetze.keys:
+        if isinstance(schluessel, ast.Constant) and schluessel.value == alt:
+            pfad.write_text(_ersetzen(text, schluessel, literal(neu, schluessel.col_offset)),
+                            encoding="utf-8")
+            return
+    raise LookupError(f"«{alt}» hat in «{sprache}» keine Übersetzung.")
+
+
+def zu_pruefen_setzen(sprache: str, saetze: Set[str]) -> None:
+    """Schreibt ``ZU_PRUEFEN`` in ``sprache`` neu: die deutschen Sätze, sortiert."""
+    pfad = tafeldatei(sprache)
+    text = pfad.read_text(encoding="utf-8")
+    knoten = _dict_von(ast.parse(text), "ZU_PRUEFEN")
+    if not saetze:
+        neu = "frozenset()"
+    else:
+        neu = "frozenset({\n" + "".join(f"    {literal(s, 4)},\n" for s in sorted(saetze)) + "})"
+    pfad.write_text(_ersetzen(text, knoten, neu), encoding="utf-8")
+
+
+def main() -> int:
+    """
+    ``python3 werkzeug/sprachquellen.py <datei> …`` zeigt die deutschen Texte
+    der Dateien ausserhalb einer Vorlage, mit ihrer Zeile; ohne Datei je
+    Modul ihre Zahl, die meisten zuerst.
+    """
+    if len(sys.argv) > 1:
+        for name in sys.argv[1:]:
+            pfad = Path(name).resolve()
+            for zeile, text in ausserhalb_in(pfad):
+                print(f"{_relativ(pfad)}:{zeile}: {text}")
+        return 0
+    zahlen = ausserhalb()
+    for modul, zahl in sorted(zahlen.items(), key=lambda kv: (-kv[1], kv[0])):
+        print(f"{zahl:5d}  {modul}")
+    print(f"{sum(zahlen.values()):5d}  in {len(zahlen)} Modulen")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
