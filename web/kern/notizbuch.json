@@ -7320,6 +7320,22 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.core.sprache.formen",
+      "pfad": "Python/opencivil.core.sprache.formen.md",
+      "art": "modul",
+      "kurz": "wie ein Wort mit seinem Artikel heisst,",
+      "stichworte": [
+        "Wort",
+        "vokalisch",
+        "lo_anlaut",
+        "_franzoesisch",
+        "_italienischer_artikel",
+        "_italienisch",
+        "_italienisch_unbestimmt",
+        "zerlegt"
+      ]
+    },
+    {
       "name": "opencivil.core.sprache.fr",
       "pfad": "Python/opencivil.core.sprache.fr.md",
       "art": "modul",
@@ -7334,6 +7350,24 @@
       "stichworte": []
     },
     {
+      "name": "opencivil.core.sprache.lexikon",
+      "pfad": "Python/opencivil.core.sprache.lexikon.md",
+      "art": "modul",
+      "kurz": "die Fachbegriffe, damit jeder Satz",
+      "stichworte": [
+        "woerter",
+        "_Geformt",
+        "_Geformt.auf",
+        "_Geformt.form",
+        "_Geformt.gesetzt",
+        "Begriff",
+        "Begriff.zerlegt",
+        "Begriff._nach_geschlecht",
+        "Begriffe",
+        "aufgeloest"
+      ]
+    },
+    {
       "name": "opencivil.core.sprache.text",
       "pfad": "Python/opencivil.core.sprache.text.md",
       "art": "modul",
@@ -7341,12 +7375,15 @@
       "stichworte": [
         "_zerlegt",
         "_schlicht",
-        "_modul",
+        "sprachmodul",
+        "_saetze",
+        "_vorlage_in",
         "_zahlform",
         "_feld",
         "_setzen",
         "T",
         "T.auf",
+        "T.gesetzt",
         "Aufzaehlung",
         "Aufzaehlung.auf",
         "Satzanfang",
@@ -9160,16 +9197,15 @@
         "Rollen",
         "Materialart",
         "Materialart.bauen",
+        "Materialart.begriff",
         "Materialart.titel",
         "Materialart.mit_satz",
         "Materialart.zeichen",
         "Materialart.grundlage_von",
-        "Materialart._wort",
         "Materialart.neu",
         "Materialart.eigen",
         "Materialart.einen",
         "Materialart.keinen",
-        "Materialart.kein_wort",
         "Materialart.kein",
         "rollen",
         "keines"

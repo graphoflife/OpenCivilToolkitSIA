@@ -13,12 +13,14 @@ an Claude (Benutzer, 2026-12-04).
 
 Dazu die Hilfen, mit denen ein Satz Wörter aufnimmt: «A, B und C»
 (:func:`~opencivil.core.sprache.text.aufgezaehlt`; bis 2026-11-27 stand
-dieselbe Zeile an fünf Stellen) und der grosse Anfang
-(:func:`~opencivil.core.sprache.text.satzanfang`).
+dieselbe Zeile an fünf Stellen), der grosse Anfang
+(:func:`~opencivil.core.sprache.text.satzanfang`) und die Fachbegriffe des
+Lexikons mit ihrem Artikel, «einen Beton», «de l’armature»
+(:class:`~opencivil.core.sprache.lexikon.Begriff`).
 
 Je Sprache ein Modul (``de.py``, ``en.py``, ``fr.py``, ``it.py``): die Regel
-der Einzahl und die übersetzten Sätze. Geladen wird es erst, wenn ein Satz in
-diese Sprache soll.
+der Einzahl, die Wörter des Lexikons und die übersetzten Sätze. Geladen wird
+es erst, wenn ein Satz in diese Sprache soll.
 
 FERTIG:
 Die Seite bietet eine Sprache erst an, wenn sie fertig ist (:data:`FERTIG`):
@@ -29,6 +31,7 @@ freigeben, auch mitten in der Arbeit an den Sprachen (Benutzer, 2026-12-12).
 
 from __future__ import annotations
 
+from opencivil.core.sprache.lexikon import Begriff, Begriffe
 from opencivil.core.sprache.text import (
     PRUEFSPRACHE, T, auf, aufgezaehlt, ist_zeichen, meldung_von, satzanfang)
 
@@ -40,5 +43,5 @@ SPRACHEN = {"de": "Deutsch", "en": "English", "fr": "Français", "it": "Italiano
 #: Die Sprachen, die fertig sind; bei Fassung 1.2 alle vier.
 FERTIG = ("de",)
 
-__all__ = ["FERTIG", "PRUEFSPRACHE", "SPRACHEN", "T", "auf", "aufgezaehlt", "ist_zeichen",
-           "meldung_von", "satzanfang"]
+__all__ = ["Begriff", "Begriffe", "FERTIG", "PRUEFSPRACHE", "SPRACHEN", "T", "auf",
+           "aufgezaehlt", "ist_zeichen", "meldung_von", "satzanfang"]

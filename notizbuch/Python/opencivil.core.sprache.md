@@ -1,5 +1,5 @@
 ---
-erzeugt: 07b006843853
+erzeugt: 75dd3e53f27b
 art: modul
 tags: [modul]
 ---
@@ -22,12 +22,14 @@ an Claude (Benutzer, 2026-12-04).
 
 Dazu die Hilfen, mit denen ein Satz Wörter aufnimmt: «A, B und C»
 ([[opencivil.core.sprache.text#aufgezaehlt|aufgezaehlt]]; bis 2026-11-27 stand
-dieselbe Zeile an fünf Stellen) und der grosse Anfang
-([[opencivil.core.sprache.text#satzanfang|satzanfang]]).
+dieselbe Zeile an fünf Stellen), der grosse Anfang
+([[opencivil.core.sprache.text#satzanfang|satzanfang]]) und die Fachbegriffe des
+Lexikons mit ihrem Artikel, «einen Beton», «de l’armature»
+([[opencivil.core.sprache.lexikon#Begriff|Begriff]]).
 
 Je Sprache ein Modul (`de.py`, `en.py`, `fr.py`, `it.py`): die Regel
-der Einzahl und die übersetzten Sätze. Geladen wird es erst, wenn ein Satz in
-diese Sprache soll.
+der Einzahl, die Wörter des Lexikons und die übersetzten Sätze. Geladen wird
+es erst, wenn ein Satz in diese Sprache soll.
 
 
 ## FERTIG
@@ -41,8 +43,10 @@ freigeben, auch mitten in der Arbeit an den Sprachen (Benutzer, 2026-12-12).
 
 - [[opencivil.core.sprache.de]] – Deutsch, die Sprache, in der jeder Satz
 - [[opencivil.core.sprache.en]] – die Sätze auf Englisch.
+- [[opencivil.core.sprache.formen]] – wie ein Wort mit seinem Artikel heisst,
 - [[opencivil.core.sprache.fr]] – die Sätze auf Französisch.
 - [[opencivil.core.sprache.it]] – die Sätze auf Italienisch.
+- [[opencivil.core.sprache.lexikon]] – die Fachbegriffe, damit jeder Satz
 - [[opencivil.core.sprache.text]] – ein Satz, der deutsch ist und weiss, wie
 
 ## Konstanten
@@ -52,6 +56,7 @@ freigeben, auch mitten in der Arbeit an den Sprachen (Benutzer, 2026-12-12).
 
 ## Braucht
 
+- [[opencivil.core.sprache.lexikon]]
 - [[opencivil.core.sprache.text]]
 
 ## Gebraucht von

@@ -1,5 +1,5 @@
 ---
-erzeugt: a150a594a5ee
+erzeugt: 45daa0b995c8
 art: modul
 tags: [modul]
 ---
@@ -44,9 +44,12 @@ bricht schon ab, wo der Satz entsteht, nicht erst am Ausgang.
 ## ÜBERSETZUNG
 
 Je Sprache ein Modul neben diesem (`en.py`, `fr.py`, `it.py`), darin
-`SAETZE`: zur deutschen Vorlage die übersetzte, mit denselben Platzhaltern.
+`SAETZE`: zur deutschen Vorlage die übersetzte, mit denselben Platzhaltern
+und ihren Fachbegriffen aus dem Lexikon ([[opencivil.core.sprache.lexikon]]).
 Geladen wird es erst, wenn ein Satz in diese Sprache soll. Fehlt eine
-Vorlage, kommt der Satz deutsch an, seine Werte übersetzt.
+Vorlage, kommt der Satz deutsch an, seine Werte übersetzt. Was zur Sprache
+der Vorlage gehört, bleibt dann deutsch: die Einzahl nach deutscher Regel,
+ein Begriff in einer deutschen Form («einen Beton»).
 
 ## Inhalt
 
@@ -68,27 +71,46 @@ def _schlicht(vorlage: str) -> bool
 
 Ob die Vorlage nur Angaben hat, die `str.format` selbst kennt.
 
-### _modul
+### sprachmodul
 
 ```python
 @lru_cache(maxsize=None)
-def _modul(sprache: str) -> ModuleType
+def sprachmodul(sprache: str) -> ModuleType
 ```
 
 Das Modul einer Sprache, erst geladen, wenn ein Satz in sie soll.
 
+### _saetze
+
+```python
+@lru_cache(maxsize=None)
+def _saetze(sprache: str) -> Dict[str, str]
+```
+
+Die übersetzten Vorlagen einer Sprache, ihre Begriffe aufgelöst
+([[opencivil.core.sprache.lexikon#aufgeloest|aufgeloest]]) – einmal je Sprache.
+
+### _vorlage_in
+
+```python
+def _vorlage_in(vorlage: str, sprache: str) -> Tuple[str, str]
+```
+
+Die Vorlage in `sprache` und die Sprache, in der sie steht: ihre
+Übersetzung, sonst die deutsche Vorlage. Die Prüfsprache steht für sich.
+
 ### _zahlform
 
 ```python
-def _zahlform(n: Any, angabe: str, sprache: str) -> str
+def _zahlform(n: Any, angabe: str, sprache: str, grammatik: str) -> str
 ```
 
-`{n:Lage|Lagen}`: die Form, die `n` in `sprache` verlangt.
+`{n:Lage|Lagen}`: die Form, die `n` nach der Regel der Vorlage verlangt.
 
 ### _feld
 
 ```python
-def _feld(wert: Any, umwandlung: Optional[str], angabe: str, sprache: str) -> str
+def _feld(wert: Any, umwandlung: Optional[str], angabe: str, sprache: str, grammatik: str) -> str
 ```
 
 Ein eingesetzter Wert, wie ihn ein f-String setzte – übersetzt, wo er ein Satz ist.
@@ -96,10 +118,12 @@ Ein eingesetzter Wert, wie ihn ein f-String setzte – übersetzt, wo er ein Sat
 ### _setzen
 
 ```python
-def _setzen(vorlage: str, werte: Dict[str, Any], sprache: str) -> str
+def _setzen(vorlage: str, werte: Dict[str, Any], sprache: str, grammatik: str) -> str
 ```
 
-Die Vorlage mit ihren Werten, in `sprache`.
+Die Vorlage mit ihren Werten, in `sprache`. `grammatik` ist die
+Sprache, in der die Vorlage steht ([[opencivil.core.sprache.text#_vorlage_in|_vorlage_in]]): nach ihr richten
+sich die Einzahl und die Formen eines Begriffs.
 
 ### T
 
@@ -120,6 +144,16 @@ def auf(self, sprache: str) -> str
 ```
 
 Der Satz in `sprache`, als gewöhnlicher Text.
+
+#### T.gesetzt
+
+```python
+def gesetzt(self, umwandlung: Optional[str], angabe: str, sprache: str, grammatik: str) -> str
+```
+
+Wie der Satz in einem anderen steht: `{satz!r:>20}`, in `sprache`.
+Was `grammatik` sagt, die Sprache des anderen, braucht nur ein
+Begriff ([[opencivil.core.sprache.lexikon#Begriff|Begriff]]).
 
 ### Aufzaehlung
 
@@ -216,6 +250,11 @@ ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - `Stueck = Tuple[str, Optional[str], Optional[str], str]` – Ein Stück einer Vorlage: der Text davor, das Feld, seine Umwandlung (`!r`) und seine Angabe (`.2f`); im letzten Stück kein Feld.
 - `_WOERTER = {'und': T('und'), 'oder': T('oder')}` – Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.
 
+## Braucht
+
+- [[opencivil.core.sprache.lexikon]]
+
 ## Gebraucht von
 
 - [[opencivil.core.sprache]]
+- [[opencivil.core.sprache.lexikon]]

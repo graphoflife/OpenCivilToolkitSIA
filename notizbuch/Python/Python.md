@@ -1,5 +1,5 @@
 ---
-erzeugt: 0c44372c9945
+erzeugt: c20c396f05ae
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -49,8 +49,10 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
   - [[opencivil.core.sprache]] – in welchen Sprachen das Werkzeug spricht, und wie
       - [[opencivil.core.sprache.de]] – Deutsch, die Sprache, in der jeder Satz
       - [[opencivil.core.sprache.en]] – die Sätze auf Englisch.
+      - [[opencivil.core.sprache.formen]] – wie ein Wort mit seinem Artikel heisst,
       - [[opencivil.core.sprache.fr]] – die Sätze auf Französisch.
       - [[opencivil.core.sprache.it]] – die Sätze auf Italienisch.
+      - [[opencivil.core.sprache.lexikon]] – die Fachbegriffe, damit jeder Satz
       - [[opencivil.core.sprache.text]] – ein Satz, der deutsch ist und weiss, wie
     - [[opencivil.core.suche]] – wo eine steigende Funktion null wird.
     - [[opencivil.core.vorgaben]] – die Zahlen, die ein Nachweis aus seiner Beschreibung liest.

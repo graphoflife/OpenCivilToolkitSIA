@@ -10,6 +10,7 @@ der Regel der Sprache, und die Prüfsprache, die zeigt, was durch eine Vorlage
 ging.
 """
 
+import contextlib
 import copy
 import json
 import pickle
@@ -24,9 +25,15 @@ from opencivil.core.sprache import (
 from opencivil.core.sprache import en, fr, it
 
 
+@contextlib.contextmanager
 def uebersetzt(modul, saetze: dict):
     """Für einen Test: ``saetze`` dazu in der Tafel von ``modul``."""
-    return mock.patch.dict(modul.SAETZE, saetze)
+    with mock.patch.dict(modul.SAETZE, saetze):
+        sprache.text._saetze.cache_clear()
+        try:
+            yield
+        finally:
+            sprache.text._saetze.cache_clear()
 
 
 class TestWieDerFString(unittest.TestCase):
@@ -118,6 +125,10 @@ class TestAmAusgang(unittest.TestCase):
         satz = T("{innen} ist zu dünn.", innen=T("die Platte {name}", name="P1"))
         with uebersetzt(en, {"die Platte {name}": "the slab {name}"}):
             self.assertEqual(satz.auf("en"), "the slab P1 ist zu dünn.")
+
+    def test_ohne_uebersetzung_die_deutsche_einzahl(self):
+        """Deutsche Wörter nach deutscher Regel, auch wo Französisch für 0 die Einzahl nähme."""
+        self.assertEqual(T("{n} {n:Lage|Lagen}", n=0).auf("fr"), "0 Lagen")
 
     def test_einzahl_nach_der_sprache(self):
         with uebersetzt(fr, {"{n} {n:Lage|Lagen}": "{n} {n:nappe|nappes}"}), \

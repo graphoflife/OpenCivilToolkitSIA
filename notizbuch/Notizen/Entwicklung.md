@@ -7,6 +7,47 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.2: das Lexikon
+
+Ein Fachbegriff soll in jedem Satz dasselbe Wort sein, mit dem Artikel, den
+seine Sprache verlangt.
+
+- **Ein Begriff heisst nach seiner deutschen Einzahl** («Beton») und hat je
+  Sprache sein Wort: Einzahl, Mehrzahl, Geschlecht, später die Quelle
+  (`WOERTER` in `de.py`, `en.py`, `fr.py`, `it.py`). Ändert man ein Wort,
+  folgen alle Sätze.
+- **Der Artikel ist eine Regel, kein Wörterbuch**
+  (`opencivil/core/sprache/formen.py`): aus Geschlecht und Anlaut «du
+  béton», «de la maçonnerie», «de l’acier»; «lo sforzo», «dell’acciaio»,
+  «un’armatura»; «an anchor». Wo die Schrift täuscht, sagt es das Wort
+  selbst: h aspiré, «lo iato». Eine Form heisst nach ihrem Artikel vor
+  einem männlichen Wort. Das Deutsche hat keinen Genitiv – «des Betons»
+  braucht eine Endung –, das Englische nur «a»: «the» und «no» ändern sich
+  nie.
+- **Zwei Wege in den Satz.** In der Übersetzung `[Bewehrung:du]`,
+  aufgelöst beim Laden der Sprache; was nicht aufgeht, bricht dort ab.
+  Ohne Doppelpunkt bleibt eine eckige Klammer stehen, damit «[kN]» und
+  `\sqrt[3]{x}` nicht stören. Eingesetzt als Wert, `Begriff("Beton")`, und
+  die Vorlage verlangt die Form: `{art:einen}`, `{art:m=Neuer|f=Neue|n=Neues}`.
+  Mehrere mit einem Artikel setzt `Begriffe` ein: «kein Beton, Betonstahl
+  oder Holz»; auf Französisch und Italienisch steht er vor jedem.
+- **Ohne Übersetzung bleibt das Deutsche deutsch.** Fehlt einem Satz die
+  Übersetzung, bleibt «einen Beton» darin deutsch, und die Mehrzahl folgt
+  der deutschen Regel – nach 6.1 hätte ein französischer Ausgang «0 Lage»
+  gesetzt. Nur das blosse Wort (`sg`, `pl`) kommt übersetzt.
+- **Die Materialarten tragen ihr Geschlecht nicht mehr selbst.** «Neuer
+  Beton», «Eigene Flüssigkeit», «keinen Beton», «kein Beton oder keine
+  Flüssigkeit» kommen aus dem Lexikon, auf Deutsch Zeichen für Zeichen
+  wie vorher (ein Test hält es fest), dazu in den drei Sprachen: «Nouvel
+  acier d’armature», «Nuova muratura», «no concrete or timber». Die Wörter
+  sind noch nicht nachgeschlagen; das geschieht mit den übrigen Begriffen
+  in 6.8.
+- Der Werteabdruck gegen den Stand vor 6.1: jede Zahl, jedes Urteil und
+  der Katalog gleich. `ZU_PRUEFEN` kommt erst mit 6.7, mit dem Werkzeug,
+  das es füllt.
+
+---
+
 ## 2026-12-12 · Sprachen 6.1: der Satz, der seine Vorlage kennt
 
 Schritt 6 des Plans vom 2026-12-04 (in [[TODO]] der Plan vom 2026-12-12).

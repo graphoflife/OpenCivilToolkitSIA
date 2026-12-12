@@ -6,8 +6,9 @@ Was Projekt, Aufbau und Oberflaeche ueber eine Materialart wissen muessen:
 ihre Sorten und Kennwerte, wie ein Material entsteht, womit seine Kennung
 und der Name eines eigenen beginnen, worauf die Kennwerte stehen, welcher
 Kennwert welche Rolle spielt (:class:`Rollen`) -- daraus, ob sie einen
-Wertesatz hat -- und wie ein Satz sie nennt. Die Oberflaeche liest
-dasselbe aus dem Katalog (``materialarten``).
+Wertesatz hat -- und wie ein Satz sie nennt, mit ihrem Begriff aus dem
+Lexikon (:attr:`Materialart.begriff`). Die Oberflaeche liest dasselbe aus
+dem Katalog (``materialarten``).
 
 Bis 2026-11-15 stand das an sieben Stellen je von Hand, als Zuordnung von
 «beton» und «betonstahl» -- der Baustahl haette an jeder dazukommen muessen,
@@ -19,7 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, Mapping, Sequence, Tuple
 
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import Begriff, Begriffe, T, satzanfang
 from opencivil.material.basis import (
     Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge, zum_anlegen,
 )
@@ -132,13 +133,6 @@ class Materialart:
     wie es ist, ist aber keine Normsorte.
     """
 
-    geschlecht: str = "m"
-    """
-    Wie die Art heisst -- «m», «f» oder «n»: «Neuer Beton», «Neue
-    Flüssigkeit», «Neues Holz». Bis 2026-11-26 stand «Neuer» und «einen»
-    fest im Text, bis 2026-11-27 kannte die Art nur maennlich und saechlich.
-    """
-
     def bauen(self, sorte: str, **angaben: Any) -> Baustoff:
         """
         Ein Material dieser Art aus ihrer Tabelle und ihren Vorlagen -- wie
@@ -148,8 +142,20 @@ class Materialart:
         return erzeuge(self.art, self.sorten, self.vorlagen, sorte, **angaben)
 
     @property
+    def begriff(self) -> Begriff:
+        """
+        Wie die Art heisst, aus dem Lexikon: in jeder Sprache mit ihrem
+        Geschlecht, auf Deutsch «der Beton», «die Flüssigkeit», «das Holz».
+        Bis 2026-11-26 stand «Neuer» und «einen» fest im Text, bis 2026-11-27
+        kannte die Art nur maennlich und saechlich, bis 2026-12-12 trug sie
+        ihr Geschlecht selbst.
+        """
+        return Begriff(self.art.beschriftung)
+
+    @property
     def titel(self) -> str:
-        return self.art.beschriftung
+        """«Beton», in jeder Sprache mit grossem Anfang: «Béton»."""
+        return satzanfang(self.begriff)
 
     @property
     def mit_satz(self) -> bool:
@@ -172,39 +178,30 @@ class Materialart:
         """Worauf die Kennwerte der Normsorte ``sorte`` stehen -- ihre eigene oder die der Art."""
         return self.grundlagen.get(sorte, self.grundlage)
 
-    def _wort(self, maennlich: str, weiblich: str, saechlich: str) -> str:
-        """Das Wort vor dem Titel, nach dem Geschlecht der Art."""
-        return {"m": maennlich, "f": weiblich, "n": saechlich}[self.geschlecht]
-
     @property
-    def neu(self) -> str:
+    def neu(self) -> T:
         """«Neuer Beton», «Neue Flüssigkeit», «Neues Holz»."""
-        return f"{self._wort('Neuer', 'Neue', 'Neues')} {self.titel}"
+        return T("{art:m=Neuer|f=Neue|n=Neues} {art}", art=self.begriff)
 
     @property
-    def eigen(self) -> str:
+    def eigen(self) -> T:
         """«Eigener Beton», «Eigene Flüssigkeit», «Eigenes Holz»."""
-        return f"{self._wort('Eigener', 'Eigene', 'Eigenes')} {self.titel}"
+        return T("{art:m=Eigener|f=Eigene|n=Eigenes} {art}", art=self.begriff)
 
     @property
-    def einen(self) -> str:
+    def einen(self) -> T:
         """Im Akkusativ: «einen Beton», «eine Flüssigkeit», «ein Holz»."""
-        return f"{self._wort('einen', 'eine', 'ein')} {self.titel}"
+        return T("{art:einen}", art=self.begriff)
 
     @property
-    def keinen(self) -> str:
+    def keinen(self) -> T:
         """Im Akkusativ: «keinen Beton», «keine Flüssigkeit», «kein Holz»."""
-        return f"k{self.einen}"
+        return T("{art:keinen}", art=self.begriff)
 
     @property
-    def kein_wort(self) -> str:
-        """«kein» oder «keine», im Nominativ."""
-        return self._wort("kein", "keine", "kein")
-
-    @property
-    def kein(self) -> str:
+    def kein(self) -> T:
         """Im Nominativ: «kein Beton», «keine Flüssigkeit», «kein Holz»."""
-        return f"{self.kein_wort} {self.titel}"
+        return T("{art:kein}", art=self.begriff)
 
 
 MATERIALARTEN: Dict[str, Materialart] = {a.art.value: a for a in (
@@ -234,8 +231,7 @@ MATERIALARTEN: Dict[str, Materialart] = {a.art.value: a for a in (
                 zum_anlegen(ERSTES_HOLZ, HOLZSORTEN), kennung="h", eigene="H",
                 grundlage=("Bemessungswerte nach SIA 265:2012 für Feuchteklasse 1, "
                            "die Dichte nach SIA 261:2020"),
-                rollen=Rollen(modul="E_0_mean", schubmodul="G_mean", dichte="rho_mean"),
-                geschlecht="n"),
+                rollen=Rollen(modul="E_0_mean", schubmodul="G_mean", dichte="rho_mean")),
     Materialart(Baustoffart.PROFILBLECH, PROFILBLECHSORTEN, PROFILBLECH_VORLAGEN,
                 zum_anlegen(ERSTES_PROFILBLECH, PROFILBLECHSORTEN), kennung="pb", eigene="PB",
                 grundlage="Kennwerte nach SIA 264:2014, E_a nach SIA 263:2013",
@@ -243,12 +239,11 @@ MATERIALARTEN: Dict[str, Materialart] = {a.art.value: a for a in (
     Materialart(Baustoffart.FLUESSIGKEIT, FLUESSIGKEITSSORTEN, FLUESSIGKEIT_VORLAGEN,
                 zum_anlegen(ERSTE_FLUESSIGKEIT, FLUESSIGKEITSSORTEN), kennung="fl",
                 eigene="FL", grundlage="Dichte nach Vorgabe, die Raumlast mit g = 10 m/s²",
-                aus_norm=False, geschlecht="f"),
+                aus_norm=False),
     Materialart(Baustoffart.MAUERWERK, MAUERWERKSSORTEN, MAUERWERK_VORLAGEN,
                 zum_anlegen(ERSTES_MAUERWERK, MAUERWERKSSORTEN), kennung="mw", eigene="MW",
                 grundlage=("Kennwerte des Standardmauerwerks nach SIA 266:2015, die Dichte "
-                           "nach Vorgabe"),
-                geschlecht="n"),
+                           "nach Vorgabe")),
 )}
 
 #: Dieselben Zeilen nach ihrer Art -- fuer wen einen Baustoff hat statt des
@@ -261,17 +256,14 @@ def rollen(art: Baustoffart) -> Rollen:
     return JE_ART[art].rollen
 
 
-def keines(arten: Sequence[str]) -> str:
+def keines(arten: Sequence[str]) -> T:
     """
     Was fehlt oder nicht passt, im Nominativ: «keine Flüssigkeit», «kein Beton,
     Baustahl oder Holz». Haben die Arten verschiedene Geschlechter, steht vor
-    jeder ihr eigenes Wort: «kein Beton oder keine Flüssigkeit». Die
-    Oberflaeche bekommt den Satz fertig, an jedem Feld, das ein Material
-    nimmt (``keines`` in :func:`~opencivil.projekt.feldkatalog.feldangaben`);
-    bis 2026-12-11 setzte sie ihn nach derselben Regel selbst zusammen.
+    jeder ihr eigenes Wort: «kein Beton oder keine Flüssigkeit»
+    (:class:`~opencivil.core.sprache.lexikon.Begriffe`). Die Oberflaeche
+    bekommt den Satz fertig, an jedem Feld, das ein Material nimmt
+    (``keines`` in :func:`~opencivil.projekt.feldkatalog.feldangaben`); bis
+    2026-12-11 setzte sie ihn nach derselben Regel selbst zusammen.
     """
-    gewaehlt = [MATERIALARTEN[a] for a in arten]
-    woerter = {a.kein_wort for a in gewaehlt}
-    if len(woerter) == 1:
-        return f"{woerter.pop()} {aufgezaehlt([a.titel for a in gewaehlt], 'oder')}"
-    return aufgezaehlt([a.kein for a in gewaehlt], "oder")
+    return T("{arten:kein}", arten=Begriffe([MATERIALARTEN[a].begriff for a in arten], "oder"))

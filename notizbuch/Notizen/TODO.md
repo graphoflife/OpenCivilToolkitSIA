@@ -35,8 +35,9 @@ Datenfassung bleibt 1.
 
 - [x] 6.1 Paket `opencivil/core/sprache/` mit `T`, `auf`, `meldung_von`,
       `SPRACHEN`, `FERTIG` und der Prüfsprache `xx` (2026-12-12)
-- [ ] 6.2 Lexikon: `Wort`, `Begriff`, die Formen je Sprache, die Tafeln
-      `de/en/fr/it`; das Geschlecht der Materialarten zieht ein
+- [x] 6.2 Lexikon: `Wort`, `Begriff`, `Begriffe`, die Formen je Sprache,
+      die Tafeln `de/en/fr/it`; das Geschlecht der Materialarten zieht ein
+      (2026-12-12)
 - [ ] 6.3 Die Ausgänge bekommen die Sprache: `darstellen`, Dienst, HTTP,
       Pyodide, MCP, Konsole, `ergebnis.py`, babel je Sprache
 - [ ] 6.4 Schlüssel und Anzeige trennen: Gruppen, Beispiele, «Mitte» der
@@ -44,8 +45,9 @@ Datenfassung bleibt 1.
 - [ ] 6.5 Namen, die das Werkzeug vergibt, in der gewählten Sprache
 - [ ] 6.6 Seite und Programm: `sprache.js`, `t()`, der Schalter, die
       Tafeln der Seite, «Was ist neu» je Sprache, die Sprache im Programm
-- [ ] 6.7 Werkzeuge (`sprache_umschreiben`, `sprache_nachziehen`), Tests
-      der Übersetzungen, Sperrklinke, Sprachprobe in `xx`
+- [ ] 6.7 Werkzeuge (`sprache_umschreiben`, `sprache_nachziehen`, dazu
+      `ZU_PRUEFEN` in den Tafeln), Tests der Übersetzungen, Sperrklinke,
+      Sprachprobe in `xx`
 - [ ] 6.8 Rund 200 Fachbegriffe mit Quelle; die Seite «Lexikon» zur
       Durchsicht
 - [ ] 6.9 Arbeitsweise, Abschnitt «Sprache»

@@ -1,5 +1,5 @@
 ---
-erzeugt: 4bfe6d6ca49c
+erzeugt: 1ac323b89e43
 art: modul
 tags: [modul]
 ---
@@ -13,8 +13,9 @@ Was Projekt, Aufbau und Oberflaeche ueber eine Materialart wissen muessen:
 ihre Sorten und Kennwerte, wie ein Material entsteht, womit seine Kennung
 und der Name eines eigenen beginnen, worauf die Kennwerte stehen, welcher
 Kennwert welche Rolle spielt ([[opencivil.material.arten#Rollen|Rollen]]) – daraus, ob sie einen
-Wertesatz hat – und wie ein Satz sie nennt. Die Oberflaeche liest
-dasselbe aus dem Katalog (`materialarten`).
+Wertesatz hat – und wie ein Satz sie nennt, mit ihrem Begriff aus dem
+Lexikon ([[opencivil.material.arten#Materialart.begriff|Materialart.begriff]]). Die Oberflaeche liest dasselbe aus
+dem Katalog (`materialarten`).
 
 Bis 2026-11-15 stand das an sieben Stellen je von Hand, als Zuordnung von
 «beton» und «betonstahl» – der Baustahl haette an jeder dazukommen muessen,
@@ -65,7 +66,6 @@ class Materialart
 - `erzeugnisquelle: str = ''` – Wo die Erzeugnisse stehen.
 - `rollen: Rollen = Rollen()` – Welcher Kennwert welche Rolle spielt.
 - `aus_norm: bool = True` – Ob die festen Sorten dieser Art in einer Norm stehen: dann heissen sie in der Oberflaeche «Normsorte nach SIA», mit der Marke «SIA». Das Wasser steht in keiner ([[opencivil.material.fluessigkeit]]) – es bleibt, wie es ist, ist aber keine Normsorte.
-- `geschlecht: str = 'm'` – Wie die Art heisst – «m», «f» oder «n»: «Neuer Beton», «Neue Flüssigkeit», «Neues Holz». Bis 2026-11-26 stand «Neuer» und «einen» fest im Text, bis 2026-11-27 kannte die Art nur maennlich und saechlich.
 
 #### Materialart.bauen
 
@@ -77,12 +77,27 @@ Ein Material dieser Art aus ihrer Tabelle und ihren Vorlagen – wie
 [[opencivil.material.basis#erzeuge|erzeuge]]. Bis 2026-12-11 stand hier
 je Art ihr eigener Erzeuger.
 
+#### Materialart.begriff
+
+```python
+@property
+def begriff(self) -> Begriff
+```
+
+Wie die Art heisst, aus dem Lexikon: in jeder Sprache mit ihrem
+Geschlecht, auf Deutsch «der Beton», «die Flüssigkeit», «das Holz».
+Bis 2026-11-26 stand «Neuer» und «einen» fest im Text, bis 2026-11-27
+kannte die Art nur maennlich und saechlich, bis 2026-12-12 trug sie
+ihr Geschlecht selbst.
+
 #### Materialart.titel
 
 ```python
 @property
 def titel(self) -> str
 ```
+
+«Beton», in jeder Sprache mit grossem Anfang: «Béton».
 
 #### Materialart.mit_satz
 
@@ -115,19 +130,11 @@ def grundlage_von(self, sorte: str) -> str
 
 Worauf die Kennwerte der Normsorte `sorte` stehen – ihre eigene oder die der Art.
 
-#### Materialart._wort
-
-```python
-def _wort(self, maennlich: str, weiblich: str, saechlich: str) -> str
-```
-
-Das Wort vor dem Titel, nach dem Geschlecht der Art.
-
 #### Materialart.neu
 
 ```python
 @property
-def neu(self) -> str
+def neu(self) -> T
 ```
 
 «Neuer Beton», «Neue Flüssigkeit», «Neues Holz».
@@ -136,7 +143,7 @@ def neu(self) -> str
 
 ```python
 @property
-def eigen(self) -> str
+def eigen(self) -> T
 ```
 
 «Eigener Beton», «Eigene Flüssigkeit», «Eigenes Holz».
@@ -145,7 +152,7 @@ def eigen(self) -> str
 
 ```python
 @property
-def einen(self) -> str
+def einen(self) -> T
 ```
 
 Im Akkusativ: «einen Beton», «eine Flüssigkeit», «ein Holz».
@@ -154,25 +161,16 @@ Im Akkusativ: «einen Beton», «eine Flüssigkeit», «ein Holz».
 
 ```python
 @property
-def keinen(self) -> str
+def keinen(self) -> T
 ```
 
 Im Akkusativ: «keinen Beton», «keine Flüssigkeit», «kein Holz».
-
-#### Materialart.kein_wort
-
-```python
-@property
-def kein_wort(self) -> str
-```
-
-«kein» oder «keine», im Nominativ.
 
 #### Materialart.kein
 
 ```python
 @property
-def kein(self) -> str
+def kein(self) -> T
 ```
 
 Im Nominativ: «kein Beton», «keine Flüssigkeit», «kein Holz».
@@ -188,15 +186,16 @@ Welcher Kennwert einer Art welche Rolle spielt ([[opencivil.material.arten#Rolle
 ### keines
 
 ```python
-def keines(arten: Sequence[str]) -> str
+def keines(arten: Sequence[str]) -> T
 ```
 
 Was fehlt oder nicht passt, im Nominativ: «keine Flüssigkeit», «kein Beton,
 Baustahl oder Holz». Haben die Arten verschiedene Geschlechter, steht vor
-jeder ihr eigenes Wort: «kein Beton oder keine Flüssigkeit». Die
-Oberflaeche bekommt den Satz fertig, an jedem Feld, das ein Material
-nimmt (`keines` in [[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]);
-bis 2026-12-11 setzte sie ihn nach derselben Regel selbst zusammen.
+jeder ihr eigenes Wort: «kein Beton oder keine Flüssigkeit»
+([[opencivil.core.sprache.lexikon#Begriffe|Begriffe]]). Die Oberflaeche
+bekommt den Satz fertig, an jedem Feld, das ein Material nimmt
+(`keines` in [[opencivil.projekt.feldkatalog#feldangaben|feldangaben]]); bis
+2026-12-11 setzte sie ihn nach derselben Regel selbst zusammen.
 
 
 ## Konstanten

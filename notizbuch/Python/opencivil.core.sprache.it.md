@@ -1,5 +1,5 @@
 ---
-erzeugt: af90b80d3a54
+erzeugt: 1ba8c93575b4
 art: modul
 tags: [modul]
 ---
@@ -10,9 +10,16 @@ tags: [modul]
 ## VERANTWORTUNG
 
 Zu jeder deutschen Vorlage die übersetzte, mit denselben Platzhaltern
-([[opencivil.core.sprache.text#T|opencivil.core.sprache.text.T]]). Was hier fehlt, kommt deutsch an.
+([[opencivil.core.sprache.text#T|opencivil.core.sprache.text.T]]), und zu jedem Begriff des Lexikons
+sein Wort ([[opencivil.core.sprache.lexikon]]). Was hier fehlt, kommt
+deutsch an. Ein Wort ohne Quelle ist noch nicht nachgeschlagen.
 
 ## Konstanten
 
 - `EINZAHL = 'eins'` – Einzahl nur bei 1 ([[opencivil.core.sprache.text#Konstanten|opencivil.core.sprache.text.EINZAHL]]).
-- `SAETZE = {'und': 'e', 'oder': 'o'}`
+- `WOERTER = {'Beton': Wort('calcestruzzo', 'calcestruzzi', 'm'), 'Betonstahl': Wo…` – Die Begriffe des Lexikons, je nach ihrer deutschen Einzahl.
+- `SAETZE = {'und': 'e', 'oder': 'o', '{art:m=Neuer|f=Neue|n=Neues} {art}': '{art…`
+
+## Braucht
+
+- [[opencivil.core.sprache.formen]]

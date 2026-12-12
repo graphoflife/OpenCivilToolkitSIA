@@ -29,9 +29,12 @@ bricht schon ab, wo der Satz entsteht, nicht erst am Ausgang.
 
 ÜBERSETZUNG:
 Je Sprache ein Modul neben diesem (``en.py``, ``fr.py``, ``it.py``), darin
-``SAETZE``: zur deutschen Vorlage die übersetzte, mit denselben Platzhaltern.
+``SAETZE``: zur deutschen Vorlage die übersetzte, mit denselben Platzhaltern
+und ihren Fachbegriffen aus dem Lexikon (:mod:`opencivil.core.sprache.lexikon`).
 Geladen wird es erst, wenn ein Satz in diese Sprache soll. Fehlt eine
-Vorlage, kommt der Satz deutsch an, seine Werte übersetzt.
+Vorlage, kommt der Satz deutsch an, seine Werte übersetzt. Was zur Sprache
+der Vorlage gehört, bleibt dann deutsch: die Einzahl nach deutscher Regel,
+ein Begriff in einer deutschen Form («einen Beton»).
 """
 
 from __future__ import annotations
@@ -85,7 +88,7 @@ def _schlicht(vorlage: str) -> bool:
 
 
 @lru_cache(maxsize=None)
-def _modul(sprache: str) -> ModuleType:
+def sprachmodul(sprache: str) -> ModuleType:
     """Das Modul einer Sprache, erst geladen, wenn ein Satz in sie soll."""
     if _KUERZEL.match(sprache):
         try:
@@ -95,41 +98,62 @@ def _modul(sprache: str) -> ModuleType:
     raise ValueError(f"Die Sprache «{sprache}» kennt das Werkzeug nicht.")
 
 
-def _vorlage_in(vorlage: str, sprache: str) -> str:
+@lru_cache(maxsize=None)
+def _saetze(sprache: str) -> Dict[str, str]:
+    """
+    Die übersetzten Vorlagen einer Sprache, ihre Begriffe aufgelöst
+    (:func:`~opencivil.core.sprache.lexikon.aufgeloest`) -- einmal je Sprache.
+    """
+    # Erst hier: das Lexikon baut auf T.
+    from opencivil.core.sprache.lexikon import aufgeloest
+    return {deutsch: aufgeloest(vorlage, sprache)
+            for deutsch, vorlage in sprachmodul(sprache).SAETZE.items()}
+
+
+def _vorlage_in(vorlage: str, sprache: str) -> Tuple[str, str]:
+    """
+    Die Vorlage in ``sprache`` und die Sprache, in der sie steht: ihre
+    Übersetzung, sonst die deutsche Vorlage. Die Prüfsprache steht für sich.
+    """
     if sprache in ("de", PRUEFSPRACHE):
-        return vorlage
-    saetze: Dict[str, str] = _modul(sprache).SAETZE
-    return saetze.get(vorlage, vorlage)
+        return vorlage, sprache
+    uebersetzt = _saetze(sprache).get(vorlage)
+    return (vorlage, "de") if uebersetzt is None else (uebersetzt, sprache)
 
 
-def _einzahl(n: float, sprache: str) -> bool:
-    return EINZAHL["eins" if sprache == PRUEFSPRACHE else _modul(sprache).EINZAHL](n)
+def _einzahl(n: float, grammatik: str) -> bool:
+    return EINZAHL["eins" if grammatik == PRUEFSPRACHE else sprachmodul(grammatik).EINZAHL](n)
 
 
-def _zahlform(n: Any, angabe: str, sprache: str) -> str:
-    """``{n:Lage|Lagen}``: die Form, die ``n`` in ``sprache`` verlangt."""
+def _zahlform(n: Any, angabe: str, sprache: str, grammatik: str) -> str:
+    """``{n:Lage|Lagen}``: die Form, die ``n`` nach der Regel der Vorlage verlangt."""
     if isinstance(n, bool) or not isinstance(n, numbers.Real):
         raise TypeError(f"«{{…:{angabe}}}» braucht eine Zahl, nicht {n!r}.")
     formen = angabe.split("|")
     if len(formen) != 2:
         raise ValueError(f"«{{…:{angabe}}}»: Einzahl und Mehrzahl, getrennt von einem «|».")
-    form = formen[0] if _einzahl(n, sprache) else formen[1]
+    form = formen[0] if _einzahl(n, grammatik) else formen[1]
     return f"‹{form}›" if form and sprache == PRUEFSPRACHE else form
 
 
-def _feld(wert: Any, umwandlung: Optional[str], angabe: str, sprache: str) -> str:
+def _feld(wert: Any, umwandlung: Optional[str], angabe: str, sprache: str,
+          grammatik: str) -> str:
     """Ein eingesetzter Wert, wie ihn ein f-String setzte -- übersetzt, wo er ein Satz ist."""
-    if "|" in angabe:
-        return _zahlform(wert, angabe, sprache)
     if isinstance(wert, T):
-        wert = wert.auf(sprache)
+        return wert.gesetzt(umwandlung, angabe, sprache, grammatik)
+    if "|" in angabe:
+        return _zahlform(wert, angabe, sprache, grammatik)
     if umwandlung:
         wert = _FORMATIERER.convert_field(wert, umwandlung)
     return format(wert, angabe)
 
 
-def _setzen(vorlage: str, werte: Dict[str, Any], sprache: str) -> str:
-    """Die Vorlage mit ihren Werten, in ``sprache``."""
+def _setzen(vorlage: str, werte: Dict[str, Any], sprache: str, grammatik: str) -> str:
+    """
+    Die Vorlage mit ihren Werten, in ``sprache``. ``grammatik`` ist die
+    Sprache, in der die Vorlage steht (:func:`_vorlage_in`): nach ihr richten
+    sich die Einzahl und die Formen eines Begriffs.
+    """
     if sprache == "de" and _schlicht(vorlage):
         return vorlage.format_map(werte)
     pruefen = sprache == PRUEFSPRACHE
@@ -141,7 +165,7 @@ def _setzen(vorlage: str, werte: Dict[str, Any], sprache: str) -> str:
             wert = _FORMATIERER.get_field(feld, (), werte)[0]
             if "{" in angabe:
                 angabe = _FORMATIERER.vformat(angabe, (), werte)
-            teile.append(_feld(wert, umwandlung, angabe, sprache))
+            teile.append(_feld(wert, umwandlung, angabe, sprache, grammatik))
     return "".join(teile)
 
 
@@ -157,7 +181,7 @@ class T(str):
     werte: Dict[str, Any]
 
     def __new__(cls, vorlage: str, /, **werte: Any) -> "T":
-        satz = super().__new__(cls, _setzen(vorlage, werte, "de"))
+        satz = super().__new__(cls, _setzen(vorlage, werte, "de", "de"))
         satz.vorlage = vorlage
         satz.werte = werte
         return satz
@@ -166,7 +190,20 @@ class T(str):
         """Der Satz in ``sprache``, als gewöhnlicher Text."""
         if sprache == "de":
             return str.__str__(self)
-        return _setzen(_vorlage_in(self.vorlage, sprache), self.werte, sprache)
+        vorlage, grammatik = _vorlage_in(self.vorlage, sprache)
+        return _setzen(vorlage, self.werte, sprache, grammatik)
+
+    def gesetzt(self, umwandlung: Optional[str], angabe: str, sprache: str,
+                grammatik: str) -> str:
+        """
+        Wie der Satz in einem anderen steht: ``{satz!r:>20}``, in ``sprache``.
+        Was ``grammatik`` sagt, die Sprache des anderen, braucht nur ein
+        Begriff (:class:`~opencivil.core.sprache.lexikon.Begriff`).
+        """
+        text: Any = self.auf(sprache)
+        if umwandlung:
+            text = _FORMATIERER.convert_field(text, umwandlung)
+        return format(text, angabe)
 
     def __copy__(self) -> "T":
         return self
