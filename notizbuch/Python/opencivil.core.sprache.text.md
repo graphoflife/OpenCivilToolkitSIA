@@ -1,5 +1,5 @@
 ---
-erzeugt: a541a338a580
+erzeugt: 8c997c9392a9
 art: modul
 tags: [modul]
 ---
@@ -183,6 +183,16 @@ def _saetze(sprache: str) -> Dict[str, str]
 Die übersetzten Vorlagen einer Sprache, ihre Begriffe aufgelöst – einmal
 je Sprache. Was nicht passt ([[opencivil.core.sprache.text#maengel|maengel]]), fehlt hier: sein Satz
 kommt wie ohne Übersetzung.
+
+### uebersetzungen
+
+```python
+def uebersetzungen(sprache: str) -> Mapping[str, str]
+```
+
+Je deutsche Vorlage ihre Übersetzung in `sprache`, die die Prüfung
+besteht – für die Tafeln der Seite ([[opencivil.web.seitensprache]]).
+Deutsch hat keine: es ist die Vorlage.
 
 ### maengel
 

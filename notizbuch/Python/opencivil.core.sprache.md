@@ -1,5 +1,5 @@
 ---
-erzeugt: 45b227efb5bb
+erzeugt: 00d83a0182b8
 art: modul
 tags: [modul]
 ---
@@ -129,4 +129,5 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.verbund.blechdecke]]
 - [[opencivil.web.anfrage]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.seitensprache]]
 - [[opencivil.web.zeichendaten]]

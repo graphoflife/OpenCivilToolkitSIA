@@ -1,5 +1,5 @@
 ---
-erzeugt: c20c396f05ae
+erzeugt: 6254513489a4
 art: verzeichnis
 tags: [verzeichnis]
 ---
@@ -410,6 +410,7 @@ Je Modul der Bibliothek `opencivil` eine Seite, aus seinen Docstrings: was es ve
     - [[opencivil.web.loesungsdaten]] – eine Loesung als JSON, fuer die Oberflaeche.
     - [[opencivil.web.mauerwerkdaten]] – was die Oberflaeche von einer Wand aus Mauerwerk zeichnet.
     - [[opencivil.web.pfahldaten]] – was die Oberflaeche von einem Pfahl zeichnet.
+    - [[opencivil.web.seitensprache]] – die Sätze der Seite in jeder Sprache.
     - [[opencivil.web.server]] – Schlanker HTTP-Server fuer die Oberflaeche.
     - [[opencivil.web.setzungsdaten]] – was die Oberflaeche von einer Setzung zeichnet.
     - [[opencivil.web.speicher]] – was vom letzten Lauf noch gilt.

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8a955ec45503
+erzeugt: 9d1a055b69c8
 art: modul
 tags: [modul]
 ---
@@ -30,6 +30,7 @@ Browser laedt, samt dem Notizbuch.
 - [[opencivil.web.loesungsdaten]] – eine Loesung als JSON, fuer die Oberflaeche.
 - [[opencivil.web.mauerwerkdaten]] – was die Oberflaeche von einer Wand aus Mauerwerk zeichnet.
 - [[opencivil.web.pfahldaten]] – was die Oberflaeche von einem Pfahl zeichnet.
+- [[opencivil.web.seitensprache]] – die Sätze der Seite in jeder Sprache.
 - [[opencivil.web.server]] – Schlanker HTTP-Server fuer die Oberflaeche.
 - [[opencivil.web.setzungsdaten]] – was die Oberflaeche von einer Setzung zeichnet.
 - [[opencivil.web.speicher]] – was vom letzten Lauf noch gilt.

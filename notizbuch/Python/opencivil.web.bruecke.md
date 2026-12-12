@@ -1,5 +1,5 @@
 ---
-erzeugt: 4e022c3244dd
+erzeugt: 987090831cb8
 art: modul
 tags: [modul]
 ---
@@ -277,7 +277,25 @@ def tafeldateien() -> List[Path]
 ```
 
 Was ueber die Importtafel der Seite geht: jedes Modul der Oberflaeche, das
-Paket des Kerns und das Verzeichnis des Notizbuchs.
+Paket des Kerns, das Verzeichnis des Notizbuchs und die Tafeln der
+Sprachen ([[opencivil.web.bruecke#sprachen_schreiben|sprachen_schreiben]]).
+
+### sprachen_stimmen
+
+```python
+def sprachen_stimmen() -> bool
+```
+
+Ob die Tafeln der Sprachen und ihre Liste in `sprache.js` dem Kern entsprechen.
+
+### sprachen_schreiben
+
+```python
+def sprachen_schreiben() -> List[Path]
+```
+
+Schreibt je Sprache ausser Deutsch die Tafel der Seite und in
+`sprache.js` die Liste der Sprachen ([[opencivil.web.seitensprache]]).
 
 ### versionsmarken
 
@@ -474,3 +492,4 @@ bricht es ab – still nichts zu schreiben hiesse, das Alte bliebe stehen.
 - [[opencivil.notizbuch.erzeugen]]
 - [[opencivil.notizbuch.tresor]]
 - [[opencivil.projekt.datenfassung]]
+- [[opencivil.web.seitensprache]]

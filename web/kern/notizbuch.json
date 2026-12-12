@@ -7391,6 +7391,7 @@
         "_angabe_falsch",
         "_geprueft",
         "_saetze",
+        "uebersetzungen",
         "maengel",
         "_vorlage_in",
         "_zahlform",
@@ -14902,6 +14903,8 @@
         "notizbuch_stimmt",
         "stilblaetter",
         "tafeldateien",
+        "sprachen_stimmen",
+        "sprachen_schreiben",
         "versionsmarken",
         "_adresse",
         "versionsmarken_stimmen",
@@ -15146,6 +15149,22 @@
         "_verlauf",
         "_grenzen",
         "_legende"
+      ]
+    },
+    {
+      "name": "opencivil.web.seitensprache",
+      "pfad": "Python/opencivil.web.seitensprache.md",
+      "art": "modul",
+      "kurz": "die Sätze der Seite in jeder Sprache.",
+      "stichworte": [
+        "_literal",
+        "_erster_wert",
+        "saetze_in",
+        "saetze",
+        "tafel",
+        "dateien",
+        "tafeln",
+        "block"
       ]
     },
     {

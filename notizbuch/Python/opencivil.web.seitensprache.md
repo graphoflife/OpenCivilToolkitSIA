@@ -1,0 +1,120 @@
+---
+erzeugt: 3c4a4540c548
+art: modul
+tags: [modul]
+---
+> [!abstract] opencivil/web/seitensprache.py
+> die Sätze der Seite in jeder Sprache.
+> Paket [[opencivil.web]] · [Quelltext](../../opencivil/web/seitensprache.py)
+
+## VERANTWORTUNG
+
+Die Seite übersetzt mit `t('…')` (`web/js/sprache.js`). Welche Sätze sie
+so nennt, liest dieses Modul aus ihren Modulen ([[opencivil.web.seitensprache#saetze|saetze]]). Übersetzt
+sind sie im Kern, in den Tafeln je Sprache ([[opencivil.core.sprache]]),
+neben den Sätzen der Rechnung: eine Übersetzung steht an einer Stelle, und
+dieselbe Prüfung nimmt sie an oder weist sie ab
+([[opencivil.core.sprache.text#maengel|maengel]]). Daraus schreibt die Brücke
+([[opencivil.web.bruecke]]) je Sprache ausser Deutsch die Tafel der Seite,
+`web/sprachen/<sprache>.json` ([[opencivil.web.seitensprache#tafel|tafel]]), und in `sprache.js` die
+Liste der Sprachen ([[opencivil.web.seitensprache#block|block]]) – die Seite kennt sie so, ohne den Kern
+zu fragen, und ohne eine zweite Liste von Hand.
+
+
+## WAS DIE SEITE EINSETZT
+
+Nur `{name}` und `{n:Last|Lasten}`; Zahlen setzt sie vorher selbst. Die
+Fälle in `tests/test_seitensprache.py` laufen im Kern und in der Seite.
+
+DER ERSTE WERT VON t:
+Ist ein fester Text: ein Literal in einfachen oder doppelten Anführungen
+oder ohne `${…}` in Backticks, auch mehrere mit `+` verbunden, wie ein
+langer Satz über zwei Zeilen. Steht etwas anderes da, bricht das Lesen ab:
+der Satz fehlte sonst still in jeder Tafel.
+
+## Inhalt
+
+### _literal
+
+```python
+def _literal(text: str, i: int) -> Tuple[str, int]
+```
+
+Das Literal ab `text[i]` und die Stelle dahinter – ValueError, wo keines steht.
+
+### _erster_wert
+
+```python
+def _erster_wert(text: str, i: int) -> str
+```
+
+Der erste Wert eines Aufrufs ab `text[i]`: Literale, mit `+` verbunden.
+
+### saetze_in
+
+```python
+def saetze_in(text: str, wo: str='') -> Iterator[str]
+```
+
+Jeder Satz, den `text` mit `t('…')` nennt – ValueError mit Ort, wo keiner fest ist.
+
+### saetze
+
+```python
+def saetze() -> List[str]
+```
+
+Die Sätze der Seite, die `t` nennt, jeder einmal, sortiert.
+
+### tafel
+
+```python
+def tafel(sprache: str) -> Dict[str, object]
+```
+
+Die Tafel der Seite in `sprache`: die Regel ihrer Einzahl und je Satz
+der Seite seine Übersetzung, wo sie die Prüfung des Kerns besteht.
+
+### dateien
+
+```python
+def dateien() -> List[Path]
+```
+
+Je Sprache ausser Deutsch die Datei ihrer Tafel – Deutsch braucht keine.
+
+### tafeln
+
+```python
+def tafeln() -> Dict[Path, str]
+```
+
+Je Sprache ausser Deutsch ihre Datei und deren Inhalt.
+
+### block
+
+```python
+def block() -> str
+```
+
+Was in `sprache.js` zwischen [[opencivil.web.seitensprache#Konstanten|ANFANG]] und [[opencivil.web.seitensprache#Konstanten|ENDE]] steht.
+
+
+## Konstanten
+
+- `WURZEL = Path(__file__).resolve().parents[2]`
+- `JS = WURZEL / 'web' / 'js'`
+- `ORDNER = WURZEL / 'web' / 'sprachen'`
+- `SPRACHMODUL = JS / 'sprache.js'`
+- `ANFANG = '// Sprachen: geschrieben von «python3 -m opencivil.web.bruecke», nic…`
+- `ENDE = '// Ende der Sprachen'`
+- `_AUFRUF = re.compile('(?<![\\w.$])t\\(')` – Ein Aufruf von `t` – nicht `x.t(`, nicht `set(`.
+- `_FLUCHT = {'n': '\n', 't': '\t', "'": "'", '"': '"', '`': '`', '\\': '\\'}` – Was in einem Literal hinter einem Rückstrich steht.
+
+## Braucht
+
+- [[opencivil.core.sprache]]
+
+## Gebraucht von
+
+- [[opencivil.web.bruecke]]

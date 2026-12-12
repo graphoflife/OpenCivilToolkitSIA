@@ -1,0 +1,141 @@
+"""
+opencivil/web/seitensprache.py -- die Sätze der Seite in jeder Sprache.
+
+VERANTWORTUNG:
+Die Seite übersetzt mit ``t('…')`` (``web/js/sprache.js``). Welche Sätze sie
+so nennt, liest dieses Modul aus ihren Modulen (:func:`saetze`). Übersetzt
+sind sie im Kern, in den Tafeln je Sprache (:mod:`opencivil.core.sprache`),
+neben den Sätzen der Rechnung: eine Übersetzung steht an einer Stelle, und
+dieselbe Prüfung nimmt sie an oder weist sie ab
+(:func:`~opencivil.core.sprache.maengel`). Daraus schreibt die Brücke
+(:mod:`opencivil.web.bruecke`) je Sprache ausser Deutsch die Tafel der Seite,
+``web/sprachen/<sprache>.json`` (:func:`tafel`), und in ``sprache.js`` die
+Liste der Sprachen (:func:`block`) -- die Seite kennt sie so, ohne den Kern
+zu fragen, und ohne eine zweite Liste von Hand.
+
+WAS DIE SEITE EINSETZT:
+Nur ``{name}`` und ``{n:Last|Lasten}``; Zahlen setzt sie vorher selbst. Die
+Fälle in ``tests/test_seitensprache.py`` laufen im Kern und in der Seite.
+
+DER ERSTE WERT VON t:
+Ist ein fester Text: ein Literal in einfachen oder doppelten Anführungen
+oder ohne ``${…}`` in Backticks, auch mehrere mit ``+`` verbunden, wie ein
+langer Satz über zwei Zeilen. Steht etwas anderes da, bricht das Lesen ab:
+der Satz fehlte sonst still in jeder Tafel.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from typing import Dict, Iterator, List, Tuple
+
+from opencivil.core.sprache import FERTIG, SPRACHEN, sprachmodul, uebersetzungen
+
+WURZEL = Path(__file__).resolve().parents[2]
+JS = WURZEL / "web" / "js"
+ORDNER = WURZEL / "web" / "sprachen"
+SPRACHMODUL = JS / "sprache.js"
+
+ANFANG = "// Sprachen: geschrieben von «python3 -m opencivil.web.bruecke», nicht von Hand ändern"
+ENDE = "// Ende der Sprachen"
+
+#: Ein Aufruf von ``t`` -- nicht ``x.t(``, nicht ``set(``.
+_AUFRUF = re.compile(r"(?<![\w.$])t\(")
+
+#: Was in einem Literal hinter einem Rückstrich steht.
+_FLUCHT = {"n": "\n", "t": "\t", "'": "'", '"': '"', "`": "`", "\\": "\\"}
+
+
+def _literal(text: str, i: int) -> Tuple[str, int]:
+    """Das Literal ab ``text[i]`` und die Stelle dahinter -- ValueError, wo keines steht."""
+    zeichen = text[i:i + 1]
+    if zeichen not in ("'", '"', "`"):
+        raise ValueError("kein fester Text")
+    wert, i = [], i + 1
+    while text[i] != zeichen:
+        if text[i] == "\\":
+            folgt = text[i + 1]
+            if folgt == "u":
+                wert.append(chr(int(text[i + 2:i + 6], 16)))
+                i += 6
+                continue
+            if folgt not in _FLUCHT:
+                raise ValueError(f"unbekannte Flucht «\\{folgt}»")
+            wert.append(_FLUCHT[folgt])
+            i += 2
+            continue
+        if zeichen == "`" and text.startswith("${", i):
+            raise ValueError("ein Wert in Backticks")
+        if zeichen != "`" and text[i] == "\n":
+            raise ValueError("ein Literal über das Zeilenende")
+        wert.append(text[i])
+        i += 1
+    return "".join(wert), i + 1
+
+
+def _erster_wert(text: str, i: int) -> str:
+    """Der erste Wert eines Aufrufs ab ``text[i]``: Literale, mit ``+`` verbunden."""
+    teile = []
+    while True:
+        while text[i].isspace():
+            i += 1
+        teil, i = _literal(text, i)
+        teile.append(teil)
+        while text[i].isspace():
+            i += 1
+        if text[i] != "+":
+            break
+        i += 1
+    if text[i] not in ",)":
+        raise ValueError("nach dem Text kommt weder «,» noch «)»")
+    return "".join(teile)
+
+
+def saetze_in(text: str, wo: str = "") -> Iterator[str]:
+    """Jeder Satz, den ``text`` mit ``t('…')`` nennt -- ValueError mit Ort, wo keiner fest ist."""
+    for treffer in _AUFRUF.finditer(text):
+        try:
+            yield _erster_wert(text, treffer.end())
+        except (ValueError, IndexError) as fehler:
+            zeile = text.count("\n", 0, treffer.start()) + 1
+            raise ValueError(f"{wo}:{zeile}: t() braucht als ersten Wert einen festen Text "
+                             f"({fehler}).") from None
+
+
+def saetze() -> List[str]:
+    """Die Sätze der Seite, die ``t`` nennt, jeder einmal, sortiert."""
+    gefunden = set()
+    for datei in sorted(JS.glob("*.js")):
+        if datei != SPRACHMODUL:
+            gefunden.update(saetze_in(datei.read_text(encoding="utf-8"),
+                                      datei.relative_to(WURZEL).as_posix()))
+    return sorted(gefunden)
+
+
+def tafel(sprache: str) -> Dict[str, object]:
+    """
+    Die Tafel der Seite in ``sprache``: die Regel ihrer Einzahl und je Satz
+    der Seite seine Übersetzung, wo sie die Prüfung des Kerns besteht.
+    """
+    uebersetzt = uebersetzungen(sprache)
+    return {"einzahl": sprachmodul(sprache).EINZAHL,
+            "saetze": {s: uebersetzt[s] for s in saetze() if s in uebersetzt}}
+
+
+def dateien() -> List[Path]:
+    """Je Sprache ausser Deutsch die Datei ihrer Tafel -- Deutsch braucht keine."""
+    return [ORDNER / f"{s}.json" for s in SPRACHEN if s != "de"]
+
+
+def tafeln() -> Dict[Path, str]:
+    """Je Sprache ausser Deutsch ihre Datei und deren Inhalt."""
+    return {pfad: json.dumps(tafel(pfad.stem), ensure_ascii=False, indent=1) + "\n"
+            for pfad in dateien()}
+
+
+def block() -> str:
+    """Was in ``sprache.js`` zwischen :data:`ANFANG` und :data:`ENDE` steht."""
+    return (f"export const SPRACHEN = {json.dumps(SPRACHEN, ensure_ascii=False)};\n"
+            f"export const FERTIG = {json.dumps(list(FERTIG))};\n")

@@ -181,13 +181,17 @@ const VORRAT = {
     "web/js/sinnbilder_querschnittsanalyse.js?v=5952695b3b0b",
     "web/js/sinnbilder_setzung.js?v=bcf09064d076",
     "web/js/spannungsbild.js?v=13aca4621181",
+    "web/js/sprache.js?v=c6595348aa54",
     "web/js/standort.js?v=c5ca99ee78d1",
     "web/js/sz_zeichnung.js?v=b2f5e86e79a4",
     "web/js/variablen.js?v=7d43b6f38cd9",
     "web/js/zeichnen.js?v=8eb7bab41ef3",
     "web/js/zustand.js?v=a4cf56798039",
-    "web/kern/notizbuch.json?v=389a1441aced",
-    "web/kern/quellen.json?v=dde02a953993"
+    "web/kern/notizbuch.json?v=5a391f124bcc",
+    "web/kern/quellen.json?v=58da3e8a6d70",
+    "web/sprachen/en.json?v=9a04462978e2",
+    "web/sprachen/fr.json?v=b71156f1f3f3",
+    "web/sprachen/it.json?v=9a04462978e2"
   ],
   "fremd": {
     "web/vendor/jetbrains-mono/": {

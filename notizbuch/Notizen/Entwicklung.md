@@ -7,6 +7,32 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-12 · Sprachen 6.6: die Seite spricht
+
+**`t()` und die Tafeln der Seite.** `web/js/sprache.js` bestimmt die
+Sprache eines Besuchs: die gewählte, die sich der Browser merkt, sonst die
+erste des Browsers, die angeboten ist, sonst Deutsch. Angeboten ist, was
+fertig ist; mit `?sprachen=alle` jede. `t(satz, werte)` gibt einen Satz
+der Seite in dieser Sprache.
+
+- **Eine Übersetzung steht an einer Stelle:** in den Tafeln des Kerns
+  (`opencivil/core/sprache/en.py` …), neben den Sätzen der Rechnung, und
+  dieselbe Prüfung nimmt sie an. Die Brücke liest jeden Satz, den die
+  Seite mit `t('…')` nennt (`opencivil/web/seitensprache.py`), und schreibt
+  je Sprache die Tafel der Seite, `web/sprachen/<sprache>.json`, mit der
+  Regel ihrer Einzahl. Die Seite holt sie über die Importtafel, mit Marke,
+  und der Service Worker legt sie für den Betrieb ohne Netz ab. Ohne Tafel
+  spricht die Seite deutsch, statt nicht zu starten.
+- **Der erste Wert von `t` ist ein fester Text**, sonst bricht die Brücke
+  ab: der Satz fehlte sonst still in jeder Tafel.
+- **Die Seite setzt nur ein, was sie braucht:** `{name}` und
+  `{n:Last|Lasten}`, nach der Regel der Sprache, in der der Satz steht.
+  Zahlen setzt sie vorher selbst. Dieselben Fälle laufen in Python und in
+  node (`tests/test_seitensprache.py`), in allen vier Sprachen: 0 und 1.5
+  sind auf Französisch Einzahl, ein Satz ohne Übersetzung bleibt deutsch.
+- **Die Liste der Sprachen** und welche fertig sind, schreibt die Brücke in
+  `sprache.js`, wie die Marken in die Seite: keine zweite Liste von Hand.
+
 ## 2026-12-12 · Sprachen 6.5: Namen in der gewählten Sprache
 
 Was das Werkzeug selbst benennt, heisst in der Sprache dessen, der anlegt:

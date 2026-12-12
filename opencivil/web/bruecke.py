@@ -116,6 +116,7 @@ from opencivil import fassung as fassungsmodul
 from opencivil import haftung as haftungstext
 from opencivil.notizbuch import erzeugen, tresor
 from opencivil.projekt.datenfassung import DATENFASSUNG
+from opencivil.web import seitensprache
 
 WURZEL = Path(__file__).resolve().parents[2]
 PAKET = WURZEL / "opencivil"
@@ -327,9 +328,34 @@ def stilblaetter() -> List[Path]:
 def tafeldateien() -> List[Path]:
     """
     Was ueber die Importtafel der Seite geht: jedes Modul der Oberflaeche, das
-    Paket des Kerns und das Verzeichnis des Notizbuchs.
+    Paket des Kerns, das Verzeichnis des Notizbuchs und die Tafeln der
+    Sprachen (:func:`sprachen_schreiben`).
     """
-    return sorted([*(SEITE.parent / "js").glob("*.js"), QUELLEN, VERZEICHNIS])
+    return sorted([*(SEITE.parent / "js").glob("*.js"), QUELLEN, VERZEICHNIS,
+                   *seitensprache.dateien()])
+
+
+def sprachen_stimmen() -> bool:
+    """Ob die Tafeln der Sprachen und ihre Liste in ``sprache.js`` dem Kern entsprechen."""
+    return (all(pfad.is_file() and pfad.read_text(encoding="utf-8") == inhalt
+                for pfad, inhalt in seitensprache.tafeln().items())
+            and _zerlegen(seitensprache.SPRACHMODUL, seitensprache.ANFANG,
+                          seitensprache.ENDE)[1] == seitensprache.block())
+
+
+def sprachen_schreiben() -> List[Path]:
+    """
+    Schreibt je Sprache ausser Deutsch die Tafel der Seite und in
+    ``sprache.js`` die Liste der Sprachen (:mod:`opencivil.web.seitensprache`).
+    """
+    tafeln = seitensprache.tafeln()
+    for pfad, inhalt in tafeln.items():
+        pfad.parent.mkdir(exist_ok=True)
+        if not pfad.is_file() or pfad.read_text(encoding="utf-8") != inhalt:
+            pfad.write_text(inhalt, encoding="utf-8")
+    _einsetzen(seitensprache.SPRACHMODUL, seitensprache.ANFANG, seitensprache.ENDE,
+               seitensprache.block())
+    return list(tafeln)
 
 
 def versionsmarken() -> str:
@@ -547,6 +573,10 @@ if __name__ == "__main__":
              if plan.verwaist else ""))
     print(f"{VERZEICHNIS.relative_to(WURZEL)}: "
           f"{len(notizbuch_verzeichnis()['seiten'])} Seiten")
+    tafeln = sprachen_schreiben()
+    print(f"{seitensprache.ORDNER.relative_to(WURZEL)}/: Tafeln für "
+          f"{', '.join(p.stem for p in tafeln)}, "
+          f"{len(seitensprache.saetze())} Sätze der Seite")
     # Zuletzt: die Marken der beiden Verzeichnisse haengen an dem, was eben
     # geschrieben wurde.
     seite = versionsmarken_schreiben()

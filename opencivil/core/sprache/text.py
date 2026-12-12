@@ -254,6 +254,15 @@ def _saetze(sprache: str) -> Dict[str, str]:
     return {deutsch: vorlage for deutsch, (vorlage, falsch) in geprueft if not falsch}
 
 
+def uebersetzungen(sprache: str) -> Mapping[str, str]:
+    """
+    Je deutsche Vorlage ihre Übersetzung in ``sprache``, die die Prüfung
+    besteht -- für die Tafeln der Seite (:mod:`opencivil.web.seitensprache`).
+    Deutsch hat keine: es ist die Vorlage.
+    """
+    return {} if sprache == "de" else _saetze(sprache)
+
+
 def maengel(sprache: str) -> List[str]:
     """Was an den Übersetzungen einer Sprache nicht passt, je ein Satz."""
     return [f"«{deutsch}» ({sprache}): {falsch}"
