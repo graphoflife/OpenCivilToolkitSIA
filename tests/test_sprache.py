@@ -21,8 +21,8 @@ from unittest import mock
 from opencivil import fassung
 from opencivil.core import sprache
 from opencivil.core.sprache import (
-    FERTIG, PRUEFSPRACHE, SPRACHEN, T, auf, aufgezaehlt, maengel, meldung_von, ohne_punkt,
-    satzanfang, verbunden)
+    FERTIG, PRUEFSPRACHE, SPRACHEN, Gemischt, T, auf, aufgezaehlt, maengel, meldung_von,
+    ohne_punkt, satzanfang, verbunden)
 from opencivil.core.sprache import en, fr, it
 
 
@@ -292,6 +292,35 @@ class TestVerbunden(unittest.TestCase):
             self.assertEqual(satz.auf("en"), "too thin P1")
         self.assertEqual(satz.auf(PRUEFSPRACHE), "‹zu dünn ›P1‹›")
         self.assertEqual(ohne_punkt("zu dünn."), "zu dünn")
+
+
+class TestGemischt(unittest.TestCase):
+    """Ein Satz mit Teilen, die kein Text sind -- seit 2026-12-13 für die Zeilen unter Bildern."""
+
+    def setUp(self):
+        self.satz = T("Schnitt im Abstand {a} um die Stütze, {n:Teil|Teile}.",
+                      a=("formel", "d/2"), n=2)
+        self.gemischt = Gemischt(self.satz, lambda w: isinstance(w, tuple), lambda s: s)
+
+    def test_deutsch_in_stuecken(self):
+        self.assertEqual(self.gemischt, ["Schnitt im Abstand ", ("formel", "d/2"),
+                                         " um die Stütze, Teile."])
+        self.assertIs(sprache.auf(self.gemischt, "de"), self.gemischt)
+
+    def test_die_teile_wo_die_uebersetzung_sie_hat(self):
+        with uebersetzt(fr, {"Schnitt im Abstand {a} um die Stütze, {n:Teil|Teile}.":
+                             "Autour du poteau, à {a}, {n:part|parts}."}):
+            self.assertEqual(sprache.auf({"z": [self.gemischt]}, "fr"),
+                             {"z": [["Autour du poteau, à ", ("formel", "d/2"), ", parts."]]})
+
+    def test_ein_teil_am_rand_gibt_kein_leeres_stueck(self):
+        satz = T("{a} genügt.", a=("formel", "x"))
+        self.assertEqual(Gemischt(satz, lambda w: isinstance(w, tuple), lambda s: s),
+                         [("formel", "x"), " genügt."])
+
+    def test_als_json(self):
+        self.assertEqual(json.loads(json.dumps(self.gemischt)),
+                         ["Schnitt im Abstand ", ["formel", "d/2"], " um die Stütze, Teile."])
 
 
 class TestSatzanfang(unittest.TestCase):

@@ -20,6 +20,7 @@ from typing import Callable, Dict, Optional
 
 from opencivil.core.einheiten import N_PRO_MM2, PROMILLE
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.material.spannstahl import SPANNSTAHLSORTEN, Erzeugnisart
 from opencivil.projekt import Aufbau
@@ -105,7 +106,7 @@ def _betonkurve(stoff: Baustoff, wert: Kennwert, schritte: int = 80) -> Optional
         "punkte": punkte,
         "x_titel": "ε [‰]",
         "y_titel": "σ [N/mm²]",
-        "titel": "Beton – Parabel-Rechteck-Beziehung",
+        "titel": T("Beton – Parabel-Rechteck-Beziehung"),
         "referenz": Betongesetz.REFERENZ,
         "marken": [
             {"eps": zahl(-eps_c1d, PROMILLE), "sigma": zahl(-f_cd, N_PRO_MM2), "text": "ε_c1d"},
@@ -134,10 +135,11 @@ def _spannungsblock(stoff: Baustoff, wert: Kennwert) -> dict:
     ]
     return {
         "punkte": [{"eps": zahl(e, PROMILLE), "sigma": zahl(s, N_PRO_MM2)} for e, s in ecken],
-        "titel": "vereinfacht (Spannungsblock)",
+        "titel": T("vereinfacht (Spannungsblock)"),
         "beschreibung": (
-            f"σ = 0 bis {1 - BLOCKANTEIL:.2f}·ε_c2d, darüber f_cd. "
-            f"Entspricht der Druckzone {BLOCKANTEIL}·x der Handrechnung."
+            T("σ = 0 bis {blockanteil:.2f}·ε_c2d, darüber f_cd. Entspricht der Druckzone "
+              "{BLOCKANTEIL}·x der Handrechnung.",
+              blockanteil=1 - BLOCKANTEIL, BLOCKANTEIL=BLOCKANTEIL)
         ),
     }
 
@@ -187,16 +189,18 @@ def _spannstahlkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
         "punkte": [{"eps": zahl(e, PROMILLE), "sigma": zahl(s, N_PRO_MM2)} for e, s in ecken],
         "x_titel": "ε [‰]",
         "y_titel": "σ [N/mm²]",
-        "titel": "Spannstahl – bilineare Beziehung",
+        "titel": T("Spannstahl – bilineare Beziehung"),
         "referenz": gesetz.REFERENZ,
         "marken": [
             {"eps": zahl(gesetz.eps_pd, PROMILLE), "sigma": zahl(f_pd, N_PRO_MM2), "text": "ε_pd"},
             {"eps": zahl(eps_ud, PROMILLE), "sigma": zahl(f_pd, N_PRO_MM2), "text": "ε_ud"},
         ],
-        "hinweis": (f"Gezeichnet für Drähte und Stäbe, E_p = {zahl(E_p, N_PRO_MM2):.0f} N/mm². "
-                    f"Litzen steigen mit E_p = {zahl(E_litze, N_PRO_MM2):.0f} N/mm² flacher an "
-                    f"und fliessen ab ε_pd = {zahl(f_pd / E_litze, PROMILLE):.2f} ‰ statt "
-                    f"{zahl(gesetz.eps_pd, PROMILLE):.2f} ‰ (SIA 262:2025, 3.3.2.4)."
+        "hinweis": (T("Gezeichnet für Drähte und Stäbe, E_p = {E_p:.0f} N/mm². Litzen steigen "
+                      "mit E_p = {E_litze:.0f} N/mm² flacher an und fliessen ab ε_pd = "
+                      "{eps_litze:.2f} ‰ statt {eps_pd:.2f} ‰ (SIA 262:2025, 3.3.2.4).",
+                      E_p=zahl(E_p, N_PRO_MM2), E_litze=zahl(E_litze, N_PRO_MM2),
+                      eps_litze=zahl(f_pd / E_litze, PROMILLE),
+                      eps_pd=zahl(gesetz.eps_pd, PROMILLE))
                     if litzen else ""),
     }
 
@@ -219,7 +223,7 @@ def _holzkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
         "punkte": linie([(-linear.eps_c, -f_c), (0.0, 0.0), (linear.eps_t, f_t)]),
         "x_titel": "ε [‰]",
         "y_titel": "σ [N/mm²]",
-        "titel": "Holz – linear bis zum Bruch",
+        "titel": T("Holz – linear bis zum Bruch"),
         "referenz": linear.REFERENZ,
         "marken": [
             {"eps": zahl(linear.eps_t, PROMILLE), "sigma": zahl(f_t, N_PRO_MM2), "text": "ε_t,0,d"},
@@ -228,10 +232,10 @@ def _holzkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
         "zweite": {
             "punkte": linie([(-plastisch.eps_cu, -f_c), (-plastisch.eps_c, -f_c), (0.0, 0.0),
                              (plastisch.eps_t, f_t)]),
-            "titel": "auf Druck elastisch-plastisch",
-            "beschreibung": (f"Wo das Bauteil plastisch stauchen kann ({plastisch.REFERENZ}): "
-                             f"bei f_c,0,d waagrecht bis ε_cu = "
-                             f"{zahl(plastisch.eps_cu, PROMILLE):.2f} ‰."),
+            "titel": T("auf Druck elastisch-plastisch"),
+            "beschreibung": T("Wo das Bauteil plastisch stauchen kann ({referenz}): bei f_c,0,d "
+                              "waagrecht bis ε_cu = {eps_cu:.2f} ‰.", referenz=plastisch.REFERENZ,
+                              eps_cu=zahl(plastisch.eps_cu, PROMILLE)),
         },
     }
 
@@ -243,11 +247,11 @@ def _holzkurve(stoff: Baustoff, wert: Kennwert) -> Optional[dict]:
 #: nennt fuer seine Nachweise keine Linie.
 KURVEN: Dict[Baustoffart, Callable[[Baustoff, Kennwert], Optional[dict]]] = {
     Baustoffart.BETON: _betonkurve,
-    Baustoffart.BETONSTAHL: partial(_knickkurve, titel="Betonstahl – bilineare Beziehung"),
-    Baustoffart.BAUSTAHL: partial(_knickkurve, titel="Baustahl – elastisch-plastisch"),
+    Baustoffart.BETONSTAHL: partial(_knickkurve, titel=T("Betonstahl – bilineare Beziehung")),
+    Baustoffart.BAUSTAHL: partial(_knickkurve, titel=T("Baustahl – elastisch-plastisch")),
     Baustoffart.SPANNSTAHL: _spannstahlkurve,
     Baustoffart.HOLZ: _holzkurve,
-    Baustoffart.PROFILBLECH: partial(_knickkurve, titel="Profilblechstahl – elastisch-plastisch",
+    Baustoffart.PROFILBLECH: partial(_knickkurve, titel=T("Profilblechstahl – elastisch-plastisch"),
                                      fliessen="ε_ypd"),
     Baustoffart.FLUESSIGKEIT: lambda stoff, wert: None,
     Baustoffart.MAUERWERK: lambda stoff, wert: None,

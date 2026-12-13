@@ -224,7 +224,7 @@ def _mit_faellen(projekt: Projekt, kennung: str) -> MitFaellen:
     """Ein Bauteil mit Lastfaellen und Kombinationen -- ein Balkensystem, eine Decke, eine Wand."""
     eintrag = projekt.bauteil(kennung)
     if not isinstance(eintrag, MitFaellen):
-        raise DienstFehler(400, f"{ort_von(eintrag)} hat keine Lastfälle.")
+        raise DienstFehler(400, T("{wo} hat keine Lastfälle.", wo=ort_von(eintrag)))
     return eintrag
 
 
@@ -279,7 +279,7 @@ def rechnen(projekt: Projekt, ziele: Sequence[str] = (), sprache: Sprache = "de"
         if unbekannt:
             # Welche, sagt die Antwort auch als Liste: daran erkennt die Seite
             # einen geloeschten Fall (``teillauf`` in app.js).
-            raise DienstFehler(400, f"Unbekannte Ziele: {', '.join(unbekannt)}",
+            raise DienstFehler(400, T("Unbekannte Ziele: {ziele}", ziele=", ".join(unbekannt)),
                                unbekannt=unbekannt)
         # Rueckverfolgung: genau diese Ziele, ohne Zwischenspeicher. Ein
         # Teillauf darf den Speicher weder fuellen noch benutzen -- er rechnet
@@ -461,7 +461,8 @@ def _eintragsklasse(liste: str) -> type:
     """Die Klasse der Eintraege in der Liste ``liste`` des Projekts -- sonst die Anfrage falsch."""
     art, klasse = art_von(typen_der_felder(Projekt).get(liste))
     if art != "liste" or not dataclasses.is_dataclass(klasse):
-        raise DienstFehler(400, f"Eine Liste von Einträgen «{liste}» hat ein Projekt nicht.")
+        raise DienstFehler(400, T("Eine Liste von Einträgen «{liste}» hat ein Projekt nicht.",
+                                  liste=liste))
     return klasse
 
 
@@ -515,11 +516,13 @@ def analysediagramme(projekt: Projekt, kennung: str,
     wahl = schnitt or {}
     fest = str(wahl.get("fest") or "M_z")
     if fest not in GROESSEN:
-        raise DienstFehler(400, f"Geschnitten wird bei {', '.join(GROESSEN)}, nicht bei '{fest}'.")
+        raise DienstFehler(400, T("Geschnitten wird bei {groessen}, nicht bei '{fest}'.",
+                                  groessen=", ".join(GROESSEN), fest=fest))
     try:
         wert = float(wahl.get("wert") or 0.0)
     except (TypeError, ValueError):
-        raise DienstFehler(400, f"Der Wert des Schnitts ist keine Zahl: {wahl.get('wert')!r}.") from None
+        raise DienstFehler(400, T("Der Wert des Schnitts ist keine Zahl: {wert!r}.",
+                                  wert=wahl.get("wert"))) from None
     # Einer unfertigen Analyse sagt schon der Abdruck, was fehlt (Lauf.abdruck).
     return {"diagramme": speicher.Lauf(projekt).diagramme(kennung, (fest, wert))}
 
@@ -560,14 +563,15 @@ def zeichnung(projekt: Projekt, kennung: str, fall: str = "") -> Dict[str, Any]:
     if not fall:
         return {"zeichnung": daten, "im_fall": None}
     if art.im_fall is None:
-        raise DienstFehler(400, f"«{teil.eintrag.name}» hat keine Bilder je Fall.")
+        raise DienstFehler(400, T("«{teil.eintrag.name}» hat keine Bilder je Fall.", teil=teil))
     befund = loesung.befunde.get(teil.objekt.rechnung.id)
     gerechnet = art.im_fall.faelle(befund)
     if not gerechnet:
         return {"zeichnung": daten, "im_fall": None}
     if fall not in gerechnet:
-        raise DienstFehler(400, f"Einen Fall «{fall}» gibt es in «{teil.eintrag.name}» nicht. "
-                                f"Gerechnet sind: {', '.join(gerechnet)}.")
+        raise DienstFehler(400, T("Einen Fall «{fall}» gibt es in «{teil.eintrag.name}» nicht. "
+                                  "Gerechnet sind: {gerechnet}.", fall=fall, teil=teil,
+                                  gerechnet=", ".join(gerechnet)))
     return {"zeichnung": daten, "im_fall": art.im_fall.bilder(teil, befund, fall)}
 
 
@@ -575,7 +579,7 @@ def _balkensystem(projekt: Projekt, kennung: str) -> MitStaeben:
     """Ein Balkensystem, eben oder im Raum -- beide bedienen dieselben Anfragen."""
     eintrag = projekt.bauteil(kennung)
     if not isinstance(eintrag, MitStaeben):
-        raise DienstFehler(400, f"'{kennung}' ist kein Balkensystem.")
+        raise DienstFehler(400, T("'{kennung}' ist kein Balkensystem.", kennung=kennung))
     return eintrag
 
 
@@ -598,7 +602,7 @@ def _fachwerkmodell(projekt: Projekt, kennung: str) -> FachwerkmodellEintrag:
     """Das Fachwerkmodell, das ``kennung`` nennt -- sonst ist die Anfrage falsch."""
     eintrag = projekt.bauteil(kennung)
     if not isinstance(eintrag, FachwerkmodellEintrag):
-        raise DienstFehler(400, f"'{kennung}' ist kein Fachwerkmodell.")
+        raise DienstFehler(400, T("'{kennung}' ist kein Fachwerkmodell.", kennung=kennung))
     return eintrag
 
 
@@ -625,20 +629,21 @@ def balkensystem_bearbeiten(projekt: Projekt, kennung: str, aktion: str, linie: 
     if aktion == "teilen":
         if punkt is not None:
             if len(punkt) != len(eintrag.ACHSEN):
-                raise DienstFehler(400, f"Ein Punkt zum Teilen hat hier {len(eintrag.ACHSEN)} "
-                                        f"Zahlen, nicht {len(punkt)}.")
+                raise DienstFehler(400, T("Ein Punkt zum Teilen hat hier {soll} Zahlen, nicht "
+                                          "{ist}.", soll=len(eintrag.ACHSEN), ist=len(punkt)))
             stelle = eintrag.stelle_auf(linie, tuple(punkt))
         elif anteil is not None:
             stelle = anteil * eintrag.laenge(eintrag.linie_von(linie))
         elif stelle is None:
-            raise DienstFehler(400, "Zum Teilen fehlt die Stelle: «stelle», «anteil» oder «punkt».")
+            raise DienstFehler(400, T("Zum Teilen fehlt die Stelle: «stelle», «anteil» oder "
+                                      "«punkt»."))
         neu.append(eintrag.teilen(linie, stelle).kennung)
     elif aktion == "umkehren":
         for gewaehlt in linien:
             eintrag.umkehren(gewaehlt)
     else:
-        raise DienstFehler(400, f"Ein Balkensystem lässt sich «teilen» oder «umkehren», "
-                                f"nicht «{aktion}».")
+        raise DienstFehler(400, T("Ein Balkensystem lässt sich «teilen» oder «umkehren», nicht "
+                                  "«{aktion}».", aktion=aktion))
     return {"balkensystem": eintrag.als_dict(), "neu": neu}
 
 
@@ -651,7 +656,7 @@ def _vorlagenwahl(wahl: Mapping[str, Any]) -> Dict[str, Any]:
         masse = {str(k): float(v) for k, v in (wahl.get("masse") or {}).items()
                  if v is not None and v != ""}
     except (TypeError, ValueError):
-        raise DienstFehler(400, "Die Masse einer Vorlage müssen Zahlen sein.") from None
+        raise DienstFehler(400, T("Die Masse einer Vorlage müssen Zahlen sein.")) from None
     return {"masse": masse, "bewehrung": bool(wahl.get("bewehrung", True)),
             "schubwaende": bool(wahl.get("schubwaende", True))}
 
@@ -694,8 +699,8 @@ def _profilskizze(wahl: Mapping[str, Any]) -> Dict[str, Any]:
     name = str(wahl.get("profil") or "")
     drehung = wahl.get("drehung", 0)
     if drehung not in profillage.DREHUNGEN:
-        raise DienstFehler(400, f"Ein Profil dreht sich um "
-                                f"{', '.join(map(str, profillage.DREHUNGEN))} Grad.")
+        raise DienstFehler(400, T("Ein Profil dreht sich um {drehungen} Grad.",
+                                  drehungen=", ".join(map(str, profillage.DREHUNGEN))))
     try:
         teile = profillage.skizze(name, drehung, bool(wahl.get("gespiegelt")))
     except KeyError as grund:
@@ -742,7 +747,7 @@ def vorlage_einsetzen(projekt: Projekt, kennung: str, wahl: dict,
     """
     eintrag = projekt.querschnittsanalyse(kennung)
     if len(ursprung) != 2:
-        raise DienstFehler(400, "Der Einsetzpunkt muss zwei Zahlen haben.")
+        raise DienstFehler(400, T("Der Einsetzpunkt muss zwei Zahlen haben."))
     # Das zweite Material, das eine Vorlage zur Wahl stellt -- der Aufbeton.
     stoffe = {str(k): str(v) for k, v in (wahl.get("stoffe") or {}).items()}
     try:

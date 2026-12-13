@@ -18,6 +18,7 @@ from __future__ import annotations
 import dataclasses
 from typing import Any, Callable, Dict, Optional
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
 from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.balkensystem import EINHEIT_DER_LAST, Lagerhalt
@@ -35,30 +36,32 @@ from opencivil.web.balkendaten import Darstellung
 #: zieht, die Querkraft wie ihr Moment. Ohne Achse die, die im Bild laenger
 #: ist -- bei N und T gibt es keine Seite.
 _DIAGRAMME = {
-    "M": ("M", "Moment M", "M", "z"),
-    "V": ("V", "Querkraft V", "V", "z"),
-    "N": ("N", "Normalkraft N", "N", None),
-    "verdrehung": ("Verdrehung", "Verdrehung φ", "phi", "z"),
-    "M_y": ("M_y", "Moment M_y", "M_y", "z"),
-    "M_z": ("M_z", "Moment M_z", "M_z", "y"),
-    "V_y": ("V_y", "Querkraft V_y", "V_y", "y"),
-    "V_z": ("V_z", "Querkraft V_z", "V_z", "z"),
-    "T": ("T", "Torsionsmoment T", "T", None),
-    "verschiebung": ("Verschiebung", "Verschiebung", None, None),
-    "lagerkraefte": ("Lager", "Lagerkräfte", None, None),
+    "M": ("M", T("Moment M"), "M", "z"),
+    "V": ("V", T("Querkraft V"), "V", "z"),
+    "N": ("N", T("Normalkraft N"), "N", None),
+    "verdrehung": (T("Verdrehung"), T("Verdrehung φ"), "phi", "z"),
+    "M_y": ("M_y", T("Moment M_y"), "M_y", "z"),
+    "M_z": ("M_z", T("Moment M_z"), "M_z", "y"),
+    "V_y": ("V_y", T("Querkraft V_y"), "V_y", "y"),
+    "V_z": ("V_z", T("Querkraft V_z"), "V_z", "z"),
+    "T": ("T", T("Torsionsmoment T"), "T", None),
+    "verschiebung": (T("Verschiebung"), T("Verschiebung"), None, None),
+    "lagerkraefte": (T("Lager"), T("Lagerkräfte"), None, None),
 }
 
 #: Wie ein Linienlager heisst -- im Fenster, kurz in der Liste, als Zeichen
 #: seiner Bettung --, was sein Schalter erklaert und in welcher Achse des
 #: Stabs es haelt: quer in der Ebene zur gestrichelten Faser, in z.
 _LINIENLAGER = {
-    "quer": ("Lager quer", "quer", "⊥",
-             "Quer zur Linie, auf der Seite der gestrichelten Faser: fest – der Stab biegt "
-             "sich nicht –, oder gebettet", "z"),
-    "quer_y": ("Lager quer y", "quer y", "⊥y", "Quer zur Linie, in y des Stabs: fest oder gebettet", "y"),
-    "quer_z": ("Lager quer z", "quer z", "⊥z",
-               "Quer zur Linie, in z des Stabs – zur gestrichelten Faser: fest oder gebettet", "z"),
-    "laengs": ("Lager längs", "längs", "∥", "Längs der Linie: fest oder gebettet", "x"),
+    "quer": (T("Lager quer"), "quer", "⊥",
+             T("Quer zur Linie, auf der Seite der gestrichelten Faser: fest – der Stab biegt sich"
+               " nicht –, oder gebettet"), "z"),
+    "quer_y": (T("Lager quer y"), "quer y", "⊥y",
+               T("Quer zur Linie, in y des Stabs: fest oder gebettet"), "y"),
+    "quer_z": (T("Lager quer z"), "quer z", "⊥z",
+               T("Quer zur Linie, in z des Stabs – zur gestrichelten Faser: fest oder gebettet"),
+               "z"),
+    "laengs": (T("Lager längs"), T("längs"), "∥", T("Längs der Linie: fest oder gebettet"), "x"),
 }
 
 
@@ -154,9 +157,9 @@ def katalog(eintrag: type, rechnung: type, darstellung: Darstellung) -> Dict[str
         # einmal.
         "e_module": [
             {"wert": "e0", "beschriftung": "E₀ = E_cm",
-             "titel": "E_cm des Betons, den der Querschnitt mitbringt"},
+             "titel": T("E_cm des Betons, den der Querschnitt mitbringt")},
             {"wert": "e_eq", "beschriftung": "E_eq",
-             "titel": "Der äquivalente E-Modul der Platte oder Querschnittsanalyse bei N und M"},
+             "titel": T("Der äquivalente E-Modul der Platte oder Querschnittsanalyse bei N und M")},
         ],
         # Was als Material einer Linie heisst: das ihres Querschnitts.
         "material_des_querschnitts": MATERIAL_DES_QUERSCHNITTS,

@@ -19,6 +19,7 @@ from typing import Any, Dict, List
 
 from opencivil.bewehrungssuche import DURCHMESSER, Suchmodus
 from opencivil.core.nachweis import Stand
+from opencivil.core.sprache import T
 from opencivil.core.wahl import stellungen
 from opencivil.decke.modell import Aufteilung, Verfahren
 from opencivil.decke.schnitt import BALKENGROESSEN
@@ -85,23 +86,24 @@ _WERKSTOFFSAETZE = stellungen(Werkstoffsatz, kurz=lambda s: s.kurz)
 #: Wie die Angaben einer verschmierten Stablinie heissen: kurz im Schalter,
 #: lang in seinem Titel -- je Angabe, die die Beschreibung kennt.
 _VERSCHMIERUNGEN = {
-    "flaeche": ("Stahlfläche", "Die Stahlfläche der ganzen Linie, von Hand"),
-    "staebe": ("⌀ und Teilung", "Stäbe ⌀ im Abstand s über die Länge L, verschmiert: L/s · π⌀²/4"),
+    "flaeche": (T("Stahlfläche"), T("Die Stahlfläche der ganzen Linie, von Hand")),
+    "staebe": (T("⌀ und Teilung"), T("Stäbe ⌀ im Abstand s über die Länge L, verschmiert: L/s · "
+                                    "π⌀²/4")),
 }
 #: Wie die Ergebnisbilder einer Decke heissen: kurz im Schalter, lang ueber
 #: dem Bild -- je Groesse, die die Beschreibung kennt. M und V sind die eines
 #: ganzen Trägers.
 _DECKENGROESSEN = {
-    "m_x": ("m_x", "Moment m_x"), "m_y": ("m_y", "Moment m_y"),
-    "m_xy": ("m_xy", "Drillmoment m_xy"),
-    "v_x": ("v_x", "Querkraft v_x"), "v_y": ("v_y", "Querkraft v_y"),
-    "v_0": ("v_0", "Hauptquerkraft v_0"), "w": ("w", "Durchbiegung w"),
-    "m_xu": ("m_xu", "Erforderlicher Biegewiderstand m_xu, unten: m_x + |m_xy|"),
-    "m_yu": ("m_yu", "Erforderlicher Biegewiderstand m_yu, unten: m_y + |m_xy|"),
-    "m_xu_oben": ("m′_xu", "Erforderlicher Biegewiderstand m′_xu, oben: −m_x + |m_xy|"),
-    "m_yu_oben": ("m′_yu", "Erforderlicher Biegewiderstand m′_yu, oben: −m_y + |m_xy|"),
-    "lager": ("Lager", "Lagerkräfte"),
-    "M": ("M", "Moment M"), "V": ("V", "Querkraft V"),
+    "m_x": ("m_x", T("Moment m_x")), "m_y": ("m_y", T("Moment m_y")),
+    "m_xy": ("m_xy", T("Drillmoment m_xy")),
+    "v_x": ("v_x", T("Querkraft v_x")), "v_y": ("v_y", T("Querkraft v_y")),
+    "v_0": ("v_0", T("Hauptquerkraft v_0")), "w": ("w", T("Durchbiegung w")),
+    "m_xu": ("m_xu", T("Erforderlicher Biegewiderstand m_xu, unten: m_x + |m_xy|")),
+    "m_yu": ("m_yu", T("Erforderlicher Biegewiderstand m_yu, unten: m_y + |m_xy|")),
+    "m_xu_oben": ("m′_xu", T("Erforderlicher Biegewiderstand m′_xu, oben: −m_x + |m_xy|")),
+    "m_yu_oben": ("m′_yu", T("Erforderlicher Biegewiderstand m′_yu, oben: −m_y + |m_xy|")),
+    "lager": (T("Lager"), T("Lagerkräfte")),
+    "M": ("M", T("Moment M")), "V": ("V", T("Querkraft V")),
 }
 
 
@@ -121,7 +123,7 @@ def _satztitel() -> Dict[str, str]:
             continue
         zeichen = {v.kurzname: v.symbol.replace("{", "").replace("}", "") for v in art.vorlagen}
         d, k = (zeichen[satz.festigkeit(art.art)] for satz in Werkstoffsatz)
-        titel[name] = f"Bemessungswert {d} oder charakteristischer {k}"
+        titel[name] = T("Bemessungswert {d} oder charakteristischer {k}", d=d, k=k)
     return titel
 
 
@@ -335,7 +337,8 @@ def katalog(sprache: str = "de") -> dict:
                 stand=lambda k: f"{k.beschriftung}, η_w = {k.eta_w:g}"),
             "einwirkungsdauern": [
                 {"wert": False, "beschriftung": "normal",
-                 "titel": f"η_t = {eta_t(False):g}: eine Einwirkung, die nicht stossartig ist"},
+                 "titel": T("η_t = {eta:g}: eine Einwirkung, die nicht stossartig ist",
+                            eta=eta_t(False))},
                 {"wert": True, "beschriftung": "stossartig",
                  "titel": f"η_t = {eta_t(True):g}: stossartig, {STOSSARTIG} ({REFERENZ_ETA_T})"},
             ],
@@ -344,7 +347,7 @@ def katalog(sprache: str = "de") -> dict:
             "profil": {
                 "schluessel": profillage.VORLAGE,
                 "drehungen": [{"wert": d, "beschriftung": f"{d}°",
-                               "titel": f"Um {d}° gegen den Uhrzeigersinn gedreht"}
+                               "titel": T("Um {d}° gegen den Uhrzeigersinn gedreht", d=d)}
                               for d in profillage.DREHUNGEN],
             },
             # Die Vorlagen aus Flaechen mit ihren Massen, ihren Lagen und

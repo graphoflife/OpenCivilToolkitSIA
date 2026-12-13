@@ -10,4 +10,187 @@ SAETZE: Dict[str, str] = {
     "{art:keinen}": "no {art}",
     "{art:kein}": "no {art}",
     "{arten:kein}": "no {arten}",
+    "Beton": "[Beton:Sg]",
+    "Betonstahl": "[Betonstahl:Sg]",
+    "Mauerwerk": "[Mauerwerk:Sg]",
+    "Stab": "[Stab:Sg]",
+    "Baustahl": "[Baustahl:Sg]",
+    "Beiwert des Elastizitätsmoduls je nach Gestein":
+        "Coefficient for the [Elastizitätsmodul:sg] depending on the aggregate",
+    "Beiwert für die Dauer der Einwirkung": "Coefficient for the duration of the [Einwirkung:sg]",
+    "Beiwert zur Berücksichtigung der Festigkeitsminderung":
+        "Coefficient accounting for the reduction in strength",
+    "Bemessungswert der Betondruckfestigkeit":
+        "[Bemessungswert:Sg] of the [Beton:sg] [Druckfestigkeit:sg]",
+    "Bemessungswert der Biegefestigkeit": "[Bemessungswert:Sg] of the [Biegung:sg] strength",
+    "Bemessungswert der Bruchdehnung": "[Bemessungswert:Sg] of the [Bruchdehnung:sg]",
+    "Bemessungswert der Dehnung bei Höchstlast":
+        "[Bemessungswert:Sg] of the [Dehnung:sg] at maximum [Last:sg]",
+    "Bemessungswert der Druckfestigkeit in Faserrichtung":
+        "[Bemessungswert:Sg] of the [Druckfestigkeit:sg] parallel to the grain",
+    "Bemessungswert der Druckfestigkeit quer zur Faser":
+        "[Bemessungswert:Sg] of the [Druckfestigkeit:sg] perpendicular to the grain",
+    "Bemessungswert der Druckfestigkeit senkrecht zu den Lagerfugen":
+        "[Bemessungswert:Sg] of the [Druckfestigkeit:sg] perpendicular to the [Lagerfuge:pl]",
+    "Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen":
+        "[Bemessungswert:Sg] of the [Druckfestigkeit:sg] perpendicular to the [Stossfuge:pl]",
+    "Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert":
+        (
+            "[Bemessungswert:Sg] of the [Druckfestigkeit:sg] perpendicular to the [Stossfuge:pl], "
+            "fully filled"),
+    "Bemessungswert der Fliessgrenze": "[Bemessungswert:Sg] of the [Fliessgrenze:sg]",
+    "Bemessungswert der Fliessgrenze auf Druck":
+        "[Bemessungswert:Sg] of the [Fliessgrenze:sg] in compression",
+    "Bemessungswert der Schubfestigkeit": "[Bemessungswert:Sg] of the [Scherfestigkeit:sg]",
+    "Bemessungswert der Schubspannungsgrenze":
+        "[Bemessungswert:Sg] of the limiting [Schubspannung:sg]",
+    "Bemessungswert der Streckgrenze": "[Bemessungswert:Sg] of the [Fliessgrenze:sg]",
+    "Bemessungswert der Zugfestigkeit in Faserrichtung":
+        "[Bemessungswert:Sg] of the [Zugfestigkeit:sg] parallel to the grain",
+    "Bemessungswert der Zugfestigkeit quer zur Faser":
+        "[Bemessungswert:Sg] of the [Zugfestigkeit:sg] perpendicular to the grain",
+    "Bemessungswert des Elastizitätsmoduls": "[Bemessungswert:Sg] of the [Elastizitätsmodul:sg]",
+    "Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen":
+        "[Bemessungswert:Sg] of the [Elastizitätsmodul:sg] perpendicular to the [Lagerfuge:pl]",
+    "Bemessungswert des Reibungsbeiwerts in den Lagerfugen":
+        "[Bemessungswert:Sg] of the coefficient of friction in the [Lagerfuge:pl]",
+    "Bemessungswert des Schubmoduls": "[Bemessungswert:Sg] of the [Schub:sg] modulus",
+    "Bemessungswerte nach SIA 265:2012 für Feuchteklasse 1, die Dichte nach SIA 261:2020":
+        "[Bemessungswert:Pl] to SIA 265:2012 for [Feuchteklasse:sg] 1, density to SIA 261:2020",
+    "Biegefestigkeit, kennzeichnend": "[Biegung:Sg] strength, [charakteristischer Wert:sg]",
+    "Biegezugfestigkeit senkrecht zu den Lagerfugen, kennzeichnend":
+        (
+            "Flexural [Zugfestigkeit:sg] perpendicular to the [Lagerfuge:pl], [charakteristischer "
+            "Wert:sg]"),
+    "Bruchdehnung des Betons": "[Bruchdehnung:Sg] of [Beton:sg]",
+    "Charakteristische Fliessgrenze": "Characteristic [Fliessgrenze:sg]",
+    "Charakteristische Fliessgrenze auf Druck": "Characteristic [Fliessgrenze:sg] in compression",
+    "Charakteristische Zylinderdruckfestigkeit": "Characteristic cylinder [Druckfestigkeit:sg]",
+    "Dehnung am Ende des ansteigenden Astes": "[Dehnung:Sg] at the end of the ascending branch",
+    "Dehnung bei Höchstlast": "[Dehnung:Sg] at maximum [Last:sg]",
+    "Dehnung beim Zugbruch in Faserrichtung":
+        "[Dehnung:Sg] at tensile [Bruch:sg] parallel to the grain",
+    "Dichte der Flüssigkeit": "Density of the [Flüssigkeit:sg]",
+    "Dichte des Baustahls": "Density of [Baustahl:sg]",
+    "Dichte des Betons, unbewehrt": "Density of [Beton:sg], unreinforced",
+    "Dichte des Stahlbetons": "Density of [Stahlbeton:sg]",
+    "Dichte des Stahls": "Density of the steel",
+    "Dichte für das Eigengewicht": "Density for the [Eigengewicht:sg]",
+    "Dichte nach Vorgabe, die Raumlast mit g = 10 m/s²":
+        "Density by default, [Raumlast:sg] with g = 10 m/s²",
+    "Draht": "Wire",
+    "Druckfestigkeit in Faserrichtung, kennzeichnend":
+        "[Druckfestigkeit:Sg] parallel to the grain, [charakteristischer Wert:sg]",
+    "Druckfestigkeit senkrecht zu den Lagerfugen, kennzeichnend":
+        "[Druckfestigkeit:Sg] perpendicular to the [Lagerfuge:pl], [charakteristischer Wert:sg]",
+    "Druckfestigkeit senkrecht zu den Stossfugen, kennzeichnend":
+        "[Druckfestigkeit:Sg] perpendicular to the [Stossfuge:pl], [charakteristischer Wert:sg]",
+    "Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert, kennzeichnend":
+        (
+            "[Druckfestigkeit:Sg] perpendicular to the [Stossfuge:pl], fully filled, "
+            "[charakteristischer Wert:sg]"),
+    "Drähte": "Wires",
+    "Elastizitätsmodul des Baustahls": "[Elastizitätsmodul:Sg] of [Baustahl:sg]",
+    "Elastizitätsmodul des Betonstahls": "[Elastizitätsmodul:Sg] of [Betonstahl:sg]",
+    "Elastizitätsmodul des Stahls": "[Elastizitätsmodul:Sg] of the steel",
+    "Elastizitätsmodul in Faserrichtung, 5%-Fraktil":
+        "[Elastizitätsmodul:Sg] parallel to the grain, 5% fractile",
+    "Elastizitätsmodul in Faserrichtung, Mittelwert":
+        "[Elastizitätsmodul:Sg] parallel to the grain, [Mittelwert:sg]",
+    "Elastizitätsmodul quer zur Faser, Mittelwert":
+        "[Elastizitätsmodul:Sg] perpendicular to the grain, [Mittelwert:sg]",
+    "Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend":
+        (
+            "[Elastizitätsmodul:Sg] perpendicular to the [Lagerfuge:pl], [charakteristischer "
+            "Wert:sg]"),
+    "Elastizitätsmodul von Drähten und Stäben": "[Elastizitätsmodul:Sg] of wires and bars",
+    "Elastizitätsmodul von Litzen": "[Elastizitätsmodul:Sg] of [Litze:pl]",
+    "Endkriechwert, Richtwert": "Final [Kriechzahl:sg], guide value",
+    "Erdbeschleunigung": "Acceleration due to gravity",
+    "Fliessdehnung": "[Fliessdehnung:Sg]",
+    "Fliessdehnung (Bemessungswert)": "[Fliessdehnung:Sg] ([Bemessungswert:sg])",
+    "Fliessdehnung des Baustahls": "[Fliessdehnung:Sg] of [Baustahl:sg]",
+    "Fliessdehnung des Profilblechstahls": "[Fliessdehnung:Sg] of [Profilblechstahl:sg]",
+    "Fliessdehnung von Drähten und Stäben (Bemessungswert)":
+        "[Fliessdehnung:Sg] of wires and bars ([Bemessungswert:sg])",
+    "Fliessdehnung von Litzen (Bemessungswert)":
+        "[Fliessdehnung:Sg] of [Litze:pl] ([Bemessungswert:sg])",
+    "Fliessgrenze (0.1-%-Dehngrenze)": "[Fliessgrenze:Sg] (0.1% proof strength)",
+    "Fliessschubspannung": "Yield [Schubspannung:sg]",
+    "Fliessschubspannung {DICK}": "Yield [Schubspannung:sg] {DICK}",
+    "Flüssigkeit": "[Flüssigkeit:Sg]",
+    "Grenzdehnung des Baustahls": "Ultimate [Dehnung:sg] of [Baustahl:sg]",
+    "Grenzdehnung des Profilblechstahls": "Ultimate [Dehnung:sg] of [Profilblechstahl:sg]",
+    "Grenzstauchung des Holzes, elastisch-plastisch":
+        "Ultimate compressive [Dehnung:sg] of [Holz:sg], elastic-plastic",
+    "Holz": "[Holz:Sg]",
+    "Kennwerte des Standardmauerwerks nach SIA 266:2015, die Dichte nach Vorgabe":
+        "[Kennwert:Pl] of [Norm:sg] [Mauerwerk:sg] to SIA 266:2015, density by default",
+    "Kennwerte nach SIA 262:2025": "[Kennwert:Pl] to SIA 262:2025",
+    "Kennwerte nach SIA 262:2025, die Dichte nach Vorgabe":
+        "[Kennwert:Pl] to SIA 262:2025, density by default",
+    "Kennwerte nach SIA 262:2025, die Dichten und k_E nach Vorgabe":
+        "[Kennwert:Pl] to SIA 262:2025, densities and k_E by default",
+    "Kennwerte nach SIA 263:2013": "[Kennwert:Pl] to SIA 263:2013",
+    "Kennwerte nach SIA 264:2014, E_a nach SIA 263:2013":
+        "[Kennwert:Pl] to SIA 264:2014, E_a to SIA 263:2013",
+    "Klasse {self.value}": "[Feuchteklasse:Sg] {self.value}",
+    "Krümmungsbeiwert der Spannungs-Dehnungs-Beziehung":
+        "[Krümmung:Sg] coefficient of the [Spannung:sg]-[Dehnung:sg] relationship",
+    "Litze": "[Litze:Sg]",
+    "Litzen": "[Litze:Pl]",
+    "Mittelwert der Zugfestigkeit": "[Mittelwert:Sg] of the [Zugfestigkeit:sg]",
+    "Mittelwert der Zylinderdruckfestigkeit":
+        "[Mittelwert:Sg] of the cylinder [Druckfestigkeit:sg]",
+    "Mittelwert des Elastizitätsmoduls": "[Mittelwert:Sg] of the [Elastizitätsmodul:sg]",
+    "Mittelwert des Schubmoduls": "[Mittelwert:Sg] of the [Schub:sg] modulus",
+    "Nass: feucht oder im Wasser – im Mittel über 20 %.":
+        "Wet: damp or in water – on average above 20 %.",
+    (
+        "Nur zum Teil geschützt oder dem Wetter ausgesetzt, etwa unter einem offenen Dach – im "
+        "Mittel 12 bis 20 %."):
+        (
+            "Only partly protected or exposed to the weather, e.g. under an open roof – on average"
+            " 12 to 20 %."),
+    "Profilblechstahl": "[Profilblechstahl:Sg]",
+    "Querdehnungszahl des Baustahls": "Poisson’s ratio of [Baustahl:sg]",
+    "Querdehnungszahl des Betons": "Poisson’s ratio of [Beton:sg]",
+    "Raumlast der Flüssigkeit": "[Raumlast:Sg] of the [Flüssigkeit:sg]",
+    "Rohdichte, 5%-Fraktil": "Density, 5% fractile",
+    "Schubmodul des Baustahls": "[Schub:Sg] modulus of [Baustahl:sg]",
+    "Schubmodul, Mittelwert": "[Schub:Sg] modulus, [Mittelwert:sg]",
+    "Schubmodul, kennzeichnend": "[Schub:Sg] modulus, [charakteristischer Wert:sg]",
+    "Spannstahl": "[Spannstahl:Sg]",
+    "Stauchung an der Druckgrenze in Faserrichtung":
+        "Compressive [Dehnung:sg] at the compression limit parallel to the grain",
+    "Streckgrenze": "[Fliessgrenze:Sg]",
+    "Streckgrenze des Profilblechstahls": "[Fliessgrenze:Sg] of [Profilblechstahl:sg]",
+    "Streckgrenze {DICK}": "[Fliessgrenze:Sg] {DICK}",
+    "Stäbe": "Bars",
+    "Teilsicherheitsbeiwert für Beton": "[Partialfaktor:Sg] for [Beton:sg]",
+    "Teilsicherheitsbeiwert für Betonstahl": "[Partialfaktor:Sg] for [Betonstahl:sg]",
+    "Teilsicherheitsbeiwert für Spannstahl": "[Partialfaktor:Sg] for [Spannstahl:sg]",
+    "Teilsicherheitsbeiwert für den Elastizitätsmodul, Druckglieder mit Einflüssen 2. Ordnung":
+        (
+            "[Partialfaktor:Sg] for the [Elastizitätsmodul:sg], compression [Stab:pl] with "
+            "second-order effects"),
+    (
+        "Vor Regen und Wetter geschützt, etwa in einem Innenraum – im Mittel höchstens 12 % "
+        "Holzfeuchte."):
+        (
+            "Protected from rain and weather, e.g. indoors – on average at most 12 % [Holz:sg] "
+            "moisture content."),
+    "Widerstandsbeiwert des Mauerwerks": "[Widerstandsbeiwert:Sg] of [Mauerwerk:sg]",
+    "Widerstandsbeiwert des Profilblechstahls": "[Widerstandsbeiwert:Sg] of [Profilblechstahl:sg]",
+    "Widerstandsbeiwert durch Umrechnungsfaktor, in den Bemessungswerten enthalten":
+        "[Widerstandsbeiwert:Sg] via conversion factor, included in the [Bemessungswert:pl]",
+    "Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise":
+        "[Widerstandsbeiwert:Sg] for strength and stability [Nachweis:pl]",
+    "Widerstandsbeiwert für Verbindungsmittel und Nettoquerschnitt":
+        "[Widerstandsbeiwert:Sg] for fasteners and net [Querschnitt:sg]",
+    "Zugfestigkeit": "[Zugfestigkeit:Sg]",
+    "Zugfestigkeit {DICK}": "[Zugfestigkeit:Sg] {DICK}",
+    "etwa Anprall, Erdbeben oder dynamische Lasten aus dem Strassenverkehr":
+        "e.g. impact, [Erdbeben:pl] or dynamic [Last:pl] from road traffic",
+    "für 40 mm < t ≤ 100 mm": "for 40 mm < t ≤ 100 mm",
 }

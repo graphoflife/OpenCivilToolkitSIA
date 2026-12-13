@@ -1,5 +1,5 @@
 ---
-erzeugt: f3183439226e
+erzeugt: f55a6e81159a
 art: modul
 tags: [modul]
 ---
@@ -200,6 +200,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.betonstahl]]

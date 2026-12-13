@@ -47,6 +47,7 @@ from opencivil.core.berechnung import Berechnung, Eingaben
 from opencivil.core.nachweis import NachweisUrteil, massgebend
 from opencivil.core.einheiten import Groesse
 from opencivil.core.protokoll import Protokoll, StillesProtokoll
+from opencivil.core.sprache import T
 from opencivil.core.wert import FehlendeEingabe, Quelle, Wert, WertDef
 
 
@@ -296,7 +297,7 @@ class Rechenwerk:
             vorhanden = self._definitionen.get(d.id)
             if vorhanden is not None and vorhanden != d:
                 raise RechenwerkFehler(
-                    f"Wert '{d.id}' ist bereits mit abweichender Definition bekannt."
+                    T("Wert '{d.id}' ist bereits mit abweichender Definition bekannt.", d=d)
                 )
             self._definitionen[d.id] = d
         return self
@@ -316,7 +317,7 @@ class Rechenwerk:
         """
         for b in berechnungen:
             if b.id in self._berechnungen:
-                raise RechenwerkFehler(f"Berechnung '{b.id}' ist bereits registriert.")
+                raise RechenwerkFehler(T("Berechnung '{b.id}' ist bereits registriert.", b=b))
             self._berechnungen[b.id] = b
             for ausgabe in b.ausgaben:
                 self.definiere(ausgabe)
@@ -346,8 +347,8 @@ class Rechenwerk:
             definition = self._definitionen.get(wert_id)
             if definition is None:
                 raise RechenwerkFehler(
-                    f"Wert '{wert_id}' ist unbekannt. Bitte zuerst mit definiere(...) "
-                    f"bekannt machen oder eine WertDef uebergeben."
+                    T("Wert '{wert_id}' ist unbekannt. Bitte zuerst mit definiere(...) bekannt "
+                      "machen oder eine WertDef uebergeben.", wert_id=wert_id)
                 )
         if quelle is None:
             quelle = (
@@ -625,8 +626,8 @@ class _Lauf:
         for bezug in berechnung.befundbezuege:
             if bezug.berechnung_id not in self.werk._berechnungen:
                 raise RechenwerkFehler(
-                    f"'{berechnung.id}' liest den Befund von '{bezug.berechnung_id}', "
-                    f"die es im Rechenwerk nicht gibt.")
+                    T("'{berechnung.id}' liest den Befund von '{bezug.berechnung_id}', die es im "
+                      "Rechenwerk nicht gibt.", berechnung=berechnung, bezug=bezug))
             if not self.rechnen(bezug.berechnung_id, pfad):
                 # Woran sie scheitert, findet abschliessen() unter ihrer ID.
                 fehlend.append(FehlendeEingabe(
@@ -634,9 +635,9 @@ class _Lauf:
                 continue
             if bezug.berechnung_id not in self.loesung.befunde:
                 raise RechenwerkFehler(
-                    f"'{berechnung.id}' liest den Befund von '{bezug.berechnung_id}', "
-                    f"die in diesem Lauf keinen hinterlassen hat – ihre Ausgaben "
-                    f"waren schon bekannt, oder sie haelt keinen fest.")
+                    T("'{berechnung.id}' liest den Befund von '{bezug.berechnung_id}', die in "
+                      "diesem Lauf keinen hinterlassen hat – ihre Ausgaben waren schon bekannt, "
+                      "oder sie haelt keinen fest.", berechnung=berechnung, bezug=bezug))
             befunde[bezug.name] = self.loesung.befunde[bezug.berechnung_id]
         return Eingaben(gesammelt, befunde), fehlend
 
@@ -678,7 +679,8 @@ class _Lauf:
             # Von einer 'gewählten Variante' nur sprechen, wo es wirklich etwas
             # zu waehlen gab -- sonst ist der Zusatz bloss Rauschen.
             protokoll.hinweis(
-                f"Gewählte Variante '{berechnung.id}': {grund}" if echte_wahl else grund
+                T("Gewählte Variante '{berechnung.id}': {grund}",
+                  berechnung=berechnung, grund=grund) if echte_wahl else grund
             )
 
         eingang_ids = tuple(w.id for w in eingaben.values())

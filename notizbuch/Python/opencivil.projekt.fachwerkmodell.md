@@ -1,5 +1,5 @@
 ---
-erzeugt: 48d69c526b71
+erzeugt: 5eaf9539d2eb
 art: modul
 tags: [modul]
 ---
@@ -263,7 +263,7 @@ feines Netz [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]].
 
 ## Konstanten
 
-- `TEILE = (Teilart('lager', ScheibenlagerEintrag, 'A', T('Lager'), T('Lager'), …` – Die Teile eines Fachwerkmodells ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: Lager und Last vor allem – sie stehen auf dem Knoten, an dem sonst eine Scheibe gewählt würde –, ein Loch vor der Scheibe, auf der es liegt. «A» wie Auflager.
+- `TEILE = (Teilart('lager', ScheibenlagerEintrag, 'A', T('Lager'), T('Lager', z…` – Die Teile eines Fachwerkmodells ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: Lager und Last vor allem – sie stehen auf dem Knoten, an dem sonst eine Scheibe gewählt würde –, ein Loch vor der Scheibe, auf der es liegt. «A» wie Auflager.
 
 ## Braucht
 

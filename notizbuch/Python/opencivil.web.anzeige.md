@@ -1,5 +1,5 @@
 ---
-erzeugt: e7c1c9ca8b1c
+erzeugt: 4f247d7c5386
 art: modul
 tags: [modul]
 ---
@@ -110,7 +110,11 @@ zurueckzulesen, wie sie es frueher musste, entfaellt.
 def zeile(*teile: Zelle) -> List[dict]
 ```
 
-Eine Zeile einer Legende aus Text und Formeln, der Reihe nach.
+Eine Zeile einer Legende aus Text und Formeln, der Reihe nach. Ein Satz
+mit Formeln unter seinen Werten, ``zeile(T("… im Abstand {a}.",
+a=Mathe(…)))``, bleibt eine Vorlage und zerfällt erst am Ausgang
+([[opencivil.core.sprache.text#Gemischt|Gemischt]]): übersetzt steht jede Formel,
+wo die Übersetzung sie hat.
 
 ### masszahl
 

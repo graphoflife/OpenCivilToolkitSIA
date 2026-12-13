@@ -27,6 +27,7 @@
   "Löscht den Arbeitsstand in {datei}: {projekte}. Dazu alles, was diese Seite in deinem Browser abgelegt hat: {rest}.": "Deletes the working state in {datei}: {projekte}. Also everything this page has stored in your browser: {rest}.",
   "Massgebend ist die deutsche Fassung; die anderen Sprachen sind Übersetzungen.": "The German version is authoritative; the other languages are translations.",
   "Neu in Fassung {nummer}": "New in version {nummer}",
+  "Ohne Kombination kein Nachweis.": "No combination, no verification.",
   "Programm": "Program",
   "Sprache": "Language",
   "Sprache wechseln": "Switch language",

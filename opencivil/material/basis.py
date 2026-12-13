@@ -34,6 +34,7 @@ from opencivil.core.einheiten import EINHEITSLOS, M_PRO_S2, N_PRO_MM2, Einheit, 
 from opencivil.core.latex import text_latex
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Quelle, WertDef, kennung_aus
 
@@ -90,14 +91,14 @@ class Baustoffart(Wahl):
     @property
     def beschriftung(self) -> str:
         return {
-            Baustoffart.BETON: "Beton",
-            Baustoffart.BETONSTAHL: "Betonstahl",
-            Baustoffart.BAUSTAHL: "Baustahl",
-            Baustoffart.SPANNSTAHL: "Spannstahl",
-            Baustoffart.HOLZ: "Holz",
-            Baustoffart.PROFILBLECH: "Profilblechstahl",
-            Baustoffart.FLUESSIGKEIT: "Flüssigkeit",
-            Baustoffart.MAUERWERK: "Mauerwerk",
+            Baustoffart.BETON: T("Beton"),
+            Baustoffart.BETONSTAHL: T("Betonstahl"),
+            Baustoffart.BAUSTAHL: T("Baustahl"),
+            Baustoffart.SPANNSTAHL: T("Spannstahl"),
+            Baustoffart.HOLZ: T("Holz"),
+            Baustoffart.PROFILBLECH: T("Profilblechstahl"),
+            Baustoffart.FLUESSIGKEIT: T("Flüssigkeit"),
+            Baustoffart.MAUERWERK: T("Mauerwerk"),
         }[self]
 
 

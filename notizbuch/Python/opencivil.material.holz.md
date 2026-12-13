@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d45b3f9fa30
+erzeugt: 53a95b2be3b0
 art: modul
 tags: [modul]
 ---
@@ -241,7 +241,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - `TABELLE_4 = 'SIA 265:2012, 3.2.1.3, Tabelle 4'`
 - `ETA_T_STOSSARTIG = 1.4` – Der Beiwert eta_t einer stossartigen Einwirkung – sonst 1. Die Norm laesst ihn zu, sie verlangt ihn nicht: der Benutzer waehlt je Fall.
 - `REFERENZ_ETA_T = 'SIA 265:2012, 2.2.6'`
-- `STOSSARTIG = 'etwa Anprall, Erdbeben oder dynamische Lasten aus dem Strassenverkeh…` – Was als stossartig gilt, in eigenen Worten nach 2.2.6.
+- `STOSSARTIG = T('etwa Anprall, Erdbeben oder dynamische Lasten aus dem Strassenverk…` – Was als stossartig gilt, in eigenen Worten nach 2.2.6.
 - `OHNE_ZUGGLIED = frozenset({'C16'})` – Die Sorten, aus denen Tabelle 6 kein Zugglied zulaesst (Fussnote 2).
 - `REFERENZ_ETA = 'SIA 265:2012, 3.3.2; 3.4.2.2'` – Wo die Norm die Bemessungswerte der Tabellen mit eta_w und eta_t multipliziert.
 - `RAUMLASTEN = 'SIA 261:2020, Anhang A, Tabelle 28'` – Wo die mittleren Raumlasten stehen.
@@ -249,11 +249,12 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - `HOLZSORTEN = {'C16': Holzsorte(_N, 16.0, 8000.0, 310.0, 9.5, 5.5, 9.5, 0.1, 1.5, 1…` – Holzsorten nach SIA 265:2012, Tabelle 6 (Vollholz) und Tabelle 7 (Brettschichtholz), in deren Folge – in der zweiten Zeile f_c,0,k und E_0,05 aus Anhang B, Tabelle 43 und 44.
 - `ERSTES_HOLZ = 'C24'` – Womit ein neues Holz anfaengt: die Sorte, die Tabelle 6 hervorhebt.
 - `_SPALTEN = ('f_m_k', 'E_0_mean', 'f_m_d', 'f_t_0_d', 'f_c_0_d', 'f_t_90_d', 'f_c…` – Was aus der Spalte einer Sorte kommt, in N/mm² – die Rohdichte steht extra.
-- `HOLZ_VORLAGEN = (_tabellenwert('f_m_k', 'f_{m,k}', 'Biegefestigkeit, kennzeichnend', …`
+- `HOLZ_VORLAGEN = (_tabellenwert('f_m_k', 'f_{m,k}', T('Biegefestigkeit, kennzeichnend'…`
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.material.basis]]
 

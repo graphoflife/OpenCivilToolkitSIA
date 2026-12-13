@@ -1,5 +1,5 @@
 ---
-erzeugt: f077854b5b68
+erzeugt: 02b94f83b9b7
 art: modul
 tags: [modul]
 ---
@@ -120,6 +120,7 @@ Balkensystems.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 
 ## Gebraucht von

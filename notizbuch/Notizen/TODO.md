@@ -42,7 +42,20 @@ Entschieden (Benutzer, 2026-12-12):
 - [x] 7.3 Die Urteilswörter an einer Stelle (`Stand.wort`)
 - [x] 7.4 Ein Wort, zwei Bedeutungen: `T(…, zusammenhang=…)`, `t(…, {}, …)`
 - [ ] 7.5 Der Kern: Katalog und Meldungen, je App ein Commit
-      - [x] projekt: Vorlagen (2026-12-13)
+      - [x] projekt: Vorlagen und übersetzt (2026-12-13)
+      - [x] core, web, material: Vorlagen und übersetzt (2026-12-13); die
+            Bilddaten der Apps (`web/*daten.py`) kommen mit ihrer App, auch
+            «#» für die Schicht in `core/vorgaben.py` (mit Pfahl und Setzung)
+      - [ ] Fürs Gegenlesen vor 1.2, von den Helfern gemeldet: «Bemessungswert»
+            heisst in den SIA-Normen wohl «valeur de calcul» – das Lexikon
+            sagt «valeur de dimensionnement», «valore di dimensionamento»;
+            «Festigkeit» hat kein eigenes Wort und nimmt fr/it «Widerstand»
+            (résistance); «Bruchdehnung» des Betons ist eine Stauchung, fr
+            «déformation spécifique ultime» statt «allongement à la rupture»;
+            «Stab» als Bewehrungsstab (bar, barre, barra) gegen den Stab eines
+            Stabwerks (member, asta); «Mappe» als en «binder», fr «classeur»,
+            it «raccoglitore»; einzelne Urteilswörter stehen männlich
+            («satisfait»), wo meist eine «vérification» gemeint ist
 - [ ] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen
 - [ ] 7.7 Claude und das Programm
 - [ ] 7.8 Beispiele und «Wasser»

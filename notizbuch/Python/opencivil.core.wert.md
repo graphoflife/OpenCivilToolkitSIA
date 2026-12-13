@@ -1,5 +1,5 @@
 ---
-erzeugt: 1b11688e646a
+erzeugt: 4b797ec55813
 art: modul
 tags: [modul]
 ---
@@ -292,6 +292,7 @@ def beschreibung(self) -> str
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

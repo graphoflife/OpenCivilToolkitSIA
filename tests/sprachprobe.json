@@ -5,11 +5,11 @@
    "oberflaeche": 49
   },
   "bericht jeder nachweis": {
-   "herleitung": 24737,
+   "herleitung": 24395,
    "oberflaeche": 0
   },
   "bericht startbeispiel": {
-   "herleitung": 3009,
+   "herleitung": 2922,
    "oberflaeche": 0
   },
   "claude arten": {
@@ -513,7 +513,7 @@
    "oberflaeche": 0
   },
   "claude herleitung": {
-   "herleitung": 337,
+   "herleitung": 304,
    "oberflaeche": 0
   },
   "claude projekte": {
@@ -530,15 +530,15 @@
   },
   "katalog": {
    "herleitung": 0,
-   "oberflaeche": 1681
+   "oberflaeche": 1332
   },
   "rechnen jeder nachweis": {
-   "herleitung": 22941,
-   "oberflaeche": 5785
+   "herleitung": 22251,
+   "oberflaeche": 4918
   },
   "rechnen startbeispiel": {
-   "herleitung": 2384,
-   "oberflaeche": 742
+   "herleitung": 2307,
+   "oberflaeche": 575
   }
  },
  "ausserhalb": {
@@ -570,17 +570,17 @@
   "opencivil/core/formelbaum.py": 13,
   "opencivil/core/klartext.py": 4,
   "opencivil/core/latex.py": 11,
-  "opencivil/core/nachweis.py": 4,
+  "opencivil/core/nachweis.py": 3,
   "opencivil/core/protokoll.py": 2,
   "opencivil/core/rechenobjekt.py": 2,
-  "opencivil/core/rechenwerk.py": 14,
+  "opencivil/core/rechenwerk.py": 8,
   "opencivil/core/sprache/formen.py": 2,
   "opencivil/core/sprache/lexikon.py": 4,
   "opencivil/core/sprache/text.py": 11,
   "opencivil/core/suche.py": 2,
   "opencivil/core/vorgaben.py": 2,
   "opencivil/core/wahl.py": 1,
-  "opencivil/core/wert.py": 8,
+  "opencivil/core/wert.py": 6,
   "opencivil/decke/aufteilung.py": 4,
   "opencivil/decke/baender.py": 2,
   "opencivil/decke/durchlauftraeger.py": 2,
@@ -640,16 +640,14 @@
   "opencivil/konsole/pakete.py": 2,
   "opencivil/konsole/sitzung.py": 3,
   "opencivil/konsole/zeichnen.py": 16,
-  "opencivil/material/arten.py": 8,
-  "opencivil/material/basis.py": 14,
-  "opencivil/material/baustahl.py": 18,
-  "opencivil/material/beton.py": 19,
-  "opencivil/material/betonstahl.py": 15,
-  "opencivil/material/fluessigkeit.py": 4,
-  "opencivil/material/holz.py": 34,
-  "opencivil/material/mauerwerk.py": 30,
-  "opencivil/material/profilblech.py": 9,
-  "opencivil/material/spannstahl.py": 16,
+  "opencivil/material/basis.py": 6,
+  "opencivil/material/baustahl.py": 2,
+  "opencivil/material/betonstahl.py": 4,
+  "opencivil/material/fluessigkeit.py": 1,
+  "opencivil/material/holz.py": 11,
+  "opencivil/material/mauerwerk.py": 15,
+  "opencivil/material/profilblech.py": 2,
+  "opencivil/material/spannstahl.py": 1,
   "opencivil/mauerwerk/brand.py": 52,
   "opencivil/mauerwerk/gebrauch.py": 56,
   "opencivil/mauerwerk/herleitung.py": 47,
@@ -839,24 +837,21 @@
   "opencivil/verbund/querschnitt.py": 2,
   "opencivil/verbund/stuetze.py": 17,
   "opencivil/verbund/widerstand.py": 8,
-  "opencivil/web/anfrage.py": 11,
+  "opencivil/web/anfrage.py": 2,
   "opencivil/web/boeschungsdaten.py": 3,
   "opencivil/web/bruecke.py": 24,
   "opencivil/web/diagrammdaten.py": 4,
-  "opencivil/web/dienst.py": 19,
+  "opencivil/web/dienst.py": 4,
   "opencivil/web/durchstanzdaten.py": 39,
   "opencivil/web/erdbebendaten.py": 4,
   "opencivil/web/fachwerkdaten.py": 3,
   "opencivil/web/grundbruchdaten.py": 7,
-  "opencivil/web/katalogdaten.py": 22,
   "opencivil/web/pfahldaten.py": 17,
   "opencivil/web/seitensprache.py": 8,
   "opencivil/web/server.py": 12,
   "opencivil/web/setzungsdaten.py": 12,
   "opencivil/web/speicher.py": 1,
-  "opencivil/web/systemkatalog.py": 25,
   "opencivil/web/umschlag.py": 1,
-  "opencivil/web/werkstoffkurven.py": 11,
   "opencivil/web/zeichengeometrie.py": 1,
   "web/index.html": 39,
   "web/js/ablage.js": 4,

@@ -24,11 +24,12 @@ from dataclasses import dataclass
 from typing import Any, Dict, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, PROZENT, Groesse
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge
 
 #: Die Seite im Notizbuch fuer die Dehnung, bei der der Stahl zu fliessen
 #: beginnt -- mit Bemessungswert oder charakteristisch, wo immer sie steht.
-FLIESSDEHNUNG = "Fliessdehnung"
+FLIESSDEHNUNG = T("Fliessdehnung")
 
 
 @dataclass(frozen=True)
@@ -133,7 +134,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="f_yk",
         symbol="f_{yk}",
         einheit=N_PRO_MM2,
-        beschreibung="Charakteristische Fliessgrenze",
+        beschreibung=T("Charakteristische Fliessgrenze"),
         referenz="SIA 262:2025, 3.2.2.2, Tabelle 5",
         stellen=0,
     ),
@@ -141,7 +142,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="f_yk_druck",
         symbol="f_{yk}^{-}",
         einheit=N_PRO_MM2,
-        beschreibung="Charakteristische Fliessgrenze auf Druck",
+        beschreibung=T("Charakteristische Fliessgrenze auf Druck"),
         referenz="SIA 262:2025, 4.2.2.2, Figur 16",
         stellen=0,
     ),
@@ -149,7 +150,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_uk",
         symbol=r"\varepsilon_{uk}",
         einheit=PROZENT,
-        beschreibung="Dehnung bei Höchstlast",
+        beschreibung=T("Dehnung bei Höchstlast"),
         referenz="SIA 262:2025, 3.2.2.3, Tabelle 5",
         stellen=1,
     ),
@@ -157,7 +158,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_ud",
         symbol=r"\varepsilon_{ud}",
         einheit=PROZENT,
-        beschreibung="Bemessungswert der Dehnung bei Höchstlast",
+        beschreibung=T("Bemessungswert der Dehnung bei Höchstlast"),
         referenz="SIA 262:2025, 4.2.2.1, Tabelle 9",
         stellen=1,
     ),
@@ -166,7 +167,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="E_s",
         symbol="E_s",
         einheit=N_PRO_MM2,
-        beschreibung="Elastizitätsmodul des Betonstahls",
+        beschreibung=T("Elastizitätsmodul des Betonstahls"),
         referenz="SIA 262:2025, 3.2.2.4",
         stellen=0,
         festwert=Groesse(200000, N_PRO_MM2),
@@ -174,7 +175,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
     KennwertVorlage(
         kurzname="gamma_s",
         symbol=r"\gamma_s",
-        beschreibung="Teilsicherheitsbeiwert für Betonstahl",
+        beschreibung=T("Teilsicherheitsbeiwert für Betonstahl"),
         referenz="SIA 262:2025, 2.4.2.6",
         stellen=2,
         festwert=Groesse(1.15, EINHEITSLOS),
@@ -185,7 +186,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="rho_s",
         symbol=r"\rho_s",
         einheit=KG_PRO_M3,
-        beschreibung="Dichte des Stahls",
+        beschreibung=T("Dichte des Stahls"),
         stellen=0,
         festwert=Groesse(STAHLDICHTE, KG_PRO_M3),
     ),
@@ -194,7 +195,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="f_yd",
         symbol="f_{yd}",
         einheit=N_PRO_MM2,
-        beschreibung="Bemessungswert der Fliessgrenze",
+        beschreibung=T("Bemessungswert der Fliessgrenze"),
         referenz="SIA 262:2025, 2.4.2.5, (4)",
         stellen=0,
         eingaben=("f_yk", "gamma_s"),
@@ -205,7 +206,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="f_yd_druck",
         symbol="f_{yd}^{-}",
         einheit=N_PRO_MM2,
-        beschreibung="Bemessungswert der Fliessgrenze auf Druck",
+        beschreibung=T("Bemessungswert der Fliessgrenze auf Druck"),
         referenz="SIA 262:2025, 2.4.2.5, (4)",
         stellen=0,
         eingaben=("f_yk_druck", "gamma_s"),
@@ -216,7 +217,7 @@ STAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_yd",
         symbol=r"\varepsilon_{yd}",
         einheit=PROZENT,
-        beschreibung="Fliessdehnung (Bemessungswert)",
+        beschreibung=T("Fliessdehnung (Bemessungswert)"),
         referenz="SIA 262:2025, 4.2.2.2, Figur 16",
         name=FLIESSDEHNUNG,
         stellen=3,

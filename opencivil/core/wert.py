@@ -28,6 +28,7 @@ from enum import Enum
 from typing import Optional
 
 from opencivil.core.einheiten import EINHEITSLOS, Einheit, Groesse, fest
+from opencivil.core.sprache import T
 
 
 def kennung_aus(text: str) -> str:
@@ -66,8 +67,8 @@ class Quelle(str, Enum):
     @property
     def beschriftung(self) -> str:
         return {
-            Quelle.EINGABE: "Eingabe",
-            Quelle.VORGABE: "Vorgabe",
+            Quelle.EINGABE: T("Eingabe"),
+            Quelle.VORGABE: T("Vorgabe"),
             Quelle.BERECHNET: "berechnet",
             Quelle.UEBERSCHRIEBEN: "vom Benutzer überschrieben",
         }[self]

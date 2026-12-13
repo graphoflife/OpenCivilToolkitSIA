@@ -1,5 +1,5 @@
 ---
-erzeugt: ee0e55d02da0
+erzeugt: 746b7822d480
 art: modul
 tags: [modul]
 ---
@@ -125,6 +125,7 @@ bis zur Grenzstauchung nach Vorgabe.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.spannstahl]]
 - [[opencivil.projekt]]

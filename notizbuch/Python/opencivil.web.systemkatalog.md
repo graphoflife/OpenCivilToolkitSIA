@@ -1,5 +1,5 @@
 ---
-erzeugt: f4c2ed900e6b
+erzeugt: 9e8bf08bcb1a
 art: modul
 tags: [modul]
 ---
@@ -68,11 +68,12 @@ Klasse, die sie rechnet, `darstellung` wie ihre Ergebnisse gezeigt werden.
 
 ## Konstanten
 
-- `_DIAGRAMME = {'M': ('M', 'Moment M', 'M', 'z'), 'V': ('V', 'Querkraft V', 'V', 'z'…` – Wie ein Diagramm heisst – kurz im Schalter, lang ueber dem Diagramm –, welches Feld der Proben es zeigt und zu welcher Achse des Stabs ein positiver Wert aufgetragen wird: zur Faser, an der ein positives Moment zieht, die Querkraft wie ihr Moment. Ohne Achse die, die im Bild laenger ist – bei N und T gibt es keine Seite.
-- `_LINIENLAGER = {'quer': ('Lager quer', 'quer', '⊥', 'Quer zur Linie, auf der Seite d…` – Wie ein Linienlager heisst – im Fenster, kurz in der Liste, als Zeichen seiner Bettung –, was sein Schalter erklaert und in welcher Achse des Stabs es haelt: quer in der Ebene zur gestrichelten Faser, in z.
+- `_DIAGRAMME = {'M': ('M', T('Moment M'), 'M', 'z'), 'V': ('V', T('Querkraft V'), 'V…` – Wie ein Diagramm heisst – kurz im Schalter, lang ueber dem Diagramm –, welches Feld der Proben es zeigt und zu welcher Achse des Stabs ein positiver Wert aufgetragen wird: zur Faser, an der ein positives Moment zieht, die Querkraft wie ihr Moment. Ohne Achse die, die im Bild laenger ist – bei N und T gibt es keine Seite.
+- `_LINIENLAGER = {'quer': (T('Lager quer'), 'quer', '⊥', T('Quer zur Linie, auf der Se…` – Wie ein Linienlager heisst – im Fenster, kurz in der Liste, als Zeichen seiner Bettung –, was sein Schalter erklaert und in welcher Achse des Stabs es haelt: quer in der Ebene zur gestrichelten Faser, in z.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.balkensystem]]

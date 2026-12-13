@@ -1,5 +1,5 @@
 ---
-erzeugt: 786e55f33e1d
+erzeugt: 5afc4f38dc50
 art: modul
 tags: [modul]
 ---
@@ -90,6 +90,7 @@ Name, Namensraum, Abweichungen und Index wie bei
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.baustahl]]
 - [[opencivil.material.betonstahl]]

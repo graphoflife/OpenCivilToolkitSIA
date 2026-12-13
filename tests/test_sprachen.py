@@ -93,6 +93,8 @@ class TestSchrift(unittest.TestCase):
         self.assertEqual(schrift_falsch("“{name}” – fine, {d:.2f}", "en"), [])
         self.assertEqual(schrift_falsch("«{name}» -- don't", "en"), ["«--»", "««»", "«»»", "«'»"])
         self.assertEqual(schrift_falsch("Ore 10:30", "fr"), [])
+        # Der Strich eines Formelzeichens ist kein Apostroph (2026-12-13).
+        self.assertEqual(schrift_falsch("cohesion c'_k, φ'_k, otherwise γ' < 0", "en"), [])
 
     def test_jede_uebersetzung(self):
         for sprache in SPRACHEN:

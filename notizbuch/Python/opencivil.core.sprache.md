@@ -1,5 +1,5 @@
 ---
-erzeugt: 44181fd49f9e
+erzeugt: fe45429997d3
 art: modul
 tags: [modul]
 ---
@@ -92,6 +92,8 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.core.bereich]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.rechenwerk]]
+- [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.kennzahl]]
 - [[opencivil.durchstanzen.mit_bewehrung]]
 - [[opencivil.durchstanzen.nachweis]]
@@ -99,6 +101,15 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.fassung]]
 - [[opencivil.konsole.dienst]]
 - [[opencivil.material.arten]]
+- [[opencivil.material.basis]]
+- [[opencivil.material.baustahl]]
+- [[opencivil.material.beton]]
+- [[opencivil.material.betonstahl]]
+- [[opencivil.material.fluessigkeit]]
+- [[opencivil.material.holz]]
+- [[opencivil.material.mauerwerk]]
+- [[opencivil.material.profilblech]]
+- [[opencivil.material.spannstahl]]
 - [[opencivil.mauerwerk.herleitung]]
 - [[opencivil.mauerwerk.pruefen]]
 - [[opencivil.mauerwerk.querlast]]
@@ -172,7 +183,10 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.web.boeschungsdaten]]
 - [[opencivil.web.dienst]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.katalogdaten]]
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.seitensprache]]
 - [[opencivil.web.server]]
+- [[opencivil.web.systemkatalog]]
+- [[opencivil.web.werkstoffkurven]]
 - [[opencivil.web.zeichendaten]]

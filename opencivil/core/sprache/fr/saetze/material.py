@@ -10,4 +10,190 @@ SAETZE: Dict[str, str] = {
     "{art:keinen}": "{art:aucun}",
     "{art:kein}": "{art:aucun}",
     "{arten:kein}": "{arten:aucun}",
+    "Beton": "[Beton:Sg]",
+    "Betonstahl": "[Betonstahl:Sg]",
+    "Mauerwerk": "[Mauerwerk:Sg]",
+    "Stab": "[Stab:Sg]",
+    "Baustahl": "[Baustahl:Sg]",
+    "Beiwert des Elastizitätsmoduls je nach Gestein":
+        "Coefficient [Elastizitätsmodul:du] selon le granulat",
+    "Beiwert für die Dauer der Einwirkung": "Coefficient pour la durée [Einwirkung:du]",
+    "Beiwert zur Berücksichtigung der Festigkeitsminderung":
+        "Coefficient tenant compte de la réduction [Widerstand:du]",
+    "Bemessungswert der Betondruckfestigkeit":
+        "[Bemessungswert:Sg] [Druckfestigkeit:du] [Beton:du]",
+    "Bemessungswert der Biegefestigkeit": "[Bemessungswert:Sg] [Widerstand:du] [Biegung:au]",
+    "Bemessungswert der Bruchdehnung": "[Bemessungswert:Sg] [Bruchdehnung:du]",
+    "Bemessungswert der Dehnung bei Höchstlast":
+        "[Bemessungswert:Sg] [Dehnung:du] sous [Last:sg] maximale",
+    "Bemessungswert der Druckfestigkeit in Faserrichtung":
+        "[Bemessungswert:Sg] [Druckfestigkeit:du] parallèle au fil",
+    "Bemessungswert der Druckfestigkeit quer zur Faser":
+        "[Bemessungswert:Sg] [Druckfestigkeit:du] perpendiculaire au fil",
+    "Bemessungswert der Druckfestigkeit senkrecht zu den Lagerfugen":
+        "[Bemessungswert:Sg] [Druckfestigkeit:du] perpendiculaire [Lagerfuge:aux]",
+    "Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen":
+        "[Bemessungswert:Sg] [Druckfestigkeit:du] perpendiculaire [Stossfuge:aux]",
+    "Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert":
+        (
+            "[Bemessungswert:Sg] [Druckfestigkeit:du] perpendiculaire [Stossfuge:aux], entièrement"
+            " remplis"),
+    "Bemessungswert der Fliessgrenze": "[Bemessungswert:Sg] [Fliessgrenze:du]",
+    "Bemessungswert der Fliessgrenze auf Druck":
+        "[Bemessungswert:Sg] [Fliessgrenze:du] en compression",
+    "Bemessungswert der Schubfestigkeit": "[Bemessungswert:Sg] [Scherfestigkeit:du]",
+    "Bemessungswert der Schubspannungsgrenze":
+        "[Bemessungswert:Sg] [Spannung:du] limite [Schub:de]",
+    "Bemessungswert der Streckgrenze": "[Bemessungswert:Sg] de la limite d’élasticité",
+    "Bemessungswert der Zugfestigkeit in Faserrichtung":
+        "[Bemessungswert:Sg] [Zugfestigkeit:du] parallèle au fil",
+    "Bemessungswert der Zugfestigkeit quer zur Faser":
+        "[Bemessungswert:Sg] [Zugfestigkeit:du] perpendiculaire au fil",
+    "Bemessungswert des Elastizitätsmoduls": "[Bemessungswert:Sg] [Elastizitätsmodul:du]",
+    "Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen":
+        "[Bemessungswert:Sg] [Elastizitätsmodul:du] perpendiculairement [Lagerfuge:aux]",
+    "Bemessungswert des Reibungsbeiwerts in den Lagerfugen":
+        "[Bemessungswert:Sg] du coefficient de frottement dans [Lagerfuge:les]",
+    "Bemessungswert des Schubmoduls": "[Bemessungswert:Sg] du module [Schub:de]",
+    "Bemessungswerte nach SIA 265:2012 für Feuchteklasse 1, die Dichte nach SIA 261:2020":
+        (
+            "[Bemessungswert:Pl] selon SIA 265:2012 pour [Feuchteklasse:le] 1, masse volumique "
+            "selon SIA 261:2020"),
+    "Biegefestigkeit, kennzeichnend": "[Widerstand:Sg] [Biegung:au], [charakteristischer Wert:sg]",
+    "Biegezugfestigkeit senkrecht zu den Lagerfugen, kennzeichnend":
+        (
+            "[Zugfestigkeit:Sg] par [Biegung:sg] perpendiculairement [Lagerfuge:aux], "
+            "[charakteristischer Wert:sg]"),
+    "Bruchdehnung des Betons": "[Dehnung:Sg] ultime [Beton:du]",
+    "Charakteristische Fliessgrenze": "[charakteristischer Wert:Sg] [Fliessgrenze:du]",
+    "Charakteristische Fliessgrenze auf Druck":
+        "[charakteristischer Wert:Sg] [Fliessgrenze:du] en compression",
+    "Charakteristische Zylinderdruckfestigkeit":
+        "[charakteristischer Wert:Sg] [Druckfestigkeit:du] sur cylindre",
+    "Dehnung am Ende des ansteigenden Astes": "[Dehnung:Sg] à la fin de la branche ascendante",
+    "Dehnung bei Höchstlast": "[Dehnung:Sg] sous [Last:sg] maximale",
+    "Dehnung beim Zugbruch in Faserrichtung":
+        "[Dehnung:Sg] [Bruch:au] en traction parallèle au fil",
+    "Dichte der Flüssigkeit": "Masse volumique [Flüssigkeit:du]",
+    "Dichte des Baustahls": "Masse volumique [Baustahl:du]",
+    "Dichte des Betons, unbewehrt": "Masse volumique [Beton:du], non armé",
+    "Dichte des Stahlbetons": "Masse volumique [Stahlbeton:du]",
+    "Dichte des Stahls": "Masse volumique de l’acier",
+    "Dichte für das Eigengewicht": "Masse volumique pour [Eigengewicht:le]",
+    "Dichte nach Vorgabe, die Raumlast mit g = 10 m/s²":
+        "Masse volumique par défaut, [Raumlast:sg] avec g = 10 m/s²",
+    "Draht": "Fil",
+    "Druckfestigkeit in Faserrichtung, kennzeichnend":
+        "[Druckfestigkeit:Sg] parallèle au fil, [charakteristischer Wert:sg]",
+    "Druckfestigkeit senkrecht zu den Lagerfugen, kennzeichnend":
+        "[Druckfestigkeit:Sg] perpendiculaire [Lagerfuge:aux], [charakteristischer Wert:sg]",
+    "Druckfestigkeit senkrecht zu den Stossfugen, kennzeichnend":
+        "[Druckfestigkeit:Sg] perpendiculaire [Stossfuge:aux], [charakteristischer Wert:sg]",
+    "Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert, kennzeichnend":
+        (
+            "[Druckfestigkeit:Sg] perpendiculaire [Stossfuge:aux], entièrement remplis, "
+            "[charakteristischer Wert:sg]"),
+    "Drähte": "Fils",
+    "Elastizitätsmodul des Baustahls": "[Elastizitätsmodul:Sg] [Baustahl:du]",
+    "Elastizitätsmodul des Betonstahls": "[Elastizitätsmodul:Sg] [Betonstahl:du]",
+    "Elastizitätsmodul des Stahls": "[Elastizitätsmodul:Sg] de l’acier",
+    "Elastizitätsmodul in Faserrichtung, 5%-Fraktil":
+        "[Elastizitätsmodul:Sg] parallèle au fil, fractile 5 %",
+    "Elastizitätsmodul in Faserrichtung, Mittelwert":
+        "[Elastizitätsmodul:Sg] parallèle au fil, [Mittelwert:sg]",
+    "Elastizitätsmodul quer zur Faser, Mittelwert":
+        "[Elastizitätsmodul:Sg] perpendiculaire au fil, [Mittelwert:sg]",
+    "Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend":
+        (
+            "[Elastizitätsmodul:Sg] perpendiculairement [Lagerfuge:aux], [charakteristischer "
+            "Wert:sg]"),
+    "Elastizitätsmodul von Drähten und Stäben": "[Elastizitätsmodul:Sg] des fils et [Stab:des]",
+    "Elastizitätsmodul von Litzen": "[Elastizitätsmodul:Sg] [Litze:des]",
+    "Endkriechwert, Richtwert": "[Kriechzahl:Sg] final, valeur indicative",
+    "Erdbeschleunigung": "Accélération de la pesanteur",
+    "Fliessdehnung": "[Fliessdehnung:Sg]",
+    "Fliessdehnung (Bemessungswert)": "[Fliessdehnung:Sg] ([Bemessungswert:sg])",
+    "Fliessdehnung des Baustahls": "[Fliessdehnung:Sg] [Baustahl:du]",
+    "Fliessdehnung des Profilblechstahls": "[Fliessdehnung:Sg] [Profilblechstahl:du]",
+    "Fliessdehnung von Drähten und Stäben (Bemessungswert)":
+        "[Fliessdehnung:Sg] des fils et [Stab:des] ([Bemessungswert:sg])",
+    "Fliessdehnung von Litzen (Bemessungswert)":
+        "[Fliessdehnung:Sg] [Litze:des] ([Bemessungswert:sg])",
+    "Fliessgrenze (0.1-%-Dehngrenze)": "[Fliessgrenze:Sg] (limite conventionnelle à 0.1 %)",
+    "Fliessschubspannung": "[Schubspannung:Sg] à la limite d’élasticité",
+    "Fliessschubspannung {DICK}": "[Schubspannung:Sg] à la limite d’élasticité {DICK}",
+    "Flüssigkeit": "[Flüssigkeit:Sg]",
+    "Grenzdehnung des Baustahls": "[Dehnung:Sg] limite [Baustahl:du]",
+    "Grenzdehnung des Profilblechstahls": "[Dehnung:Sg] limite [Profilblechstahl:du]",
+    "Grenzstauchung des Holzes, elastisch-plastisch":
+        "Raccourcissement ultime [Holz:du], élastique-plastique",
+    "Holz": "[Holz:Sg]",
+    "Kennwerte des Standardmauerwerks nach SIA 266:2015, die Dichte nach Vorgabe":
+        "[Kennwert:Pl] [Mauerwerk:du] standard selon SIA 266:2015, masse volumique par défaut",
+    "Kennwerte nach SIA 262:2025": "[Kennwert:Pl] selon SIA 262:2025",
+    "Kennwerte nach SIA 262:2025, die Dichte nach Vorgabe":
+        "[Kennwert:Pl] selon SIA 262:2025, masse volumique par défaut",
+    "Kennwerte nach SIA 262:2025, die Dichten und k_E nach Vorgabe":
+        "[Kennwert:Pl] selon SIA 262:2025, masses volumiques et k_E par défaut",
+    "Kennwerte nach SIA 263:2013": "[Kennwert:Pl] selon SIA 263:2013",
+    "Kennwerte nach SIA 264:2014, E_a nach SIA 263:2013":
+        "[Kennwert:Pl] selon SIA 264:2014, E_a selon SIA 263:2013",
+    "Klasse {self.value}": "[Feuchteklasse:Sg] {self.value}",
+    "Krümmungsbeiwert der Spannungs-Dehnungs-Beziehung":
+        "Coefficient de [Krümmung:sg] de la loi [Spannung:sg]-[Dehnung:sg]",
+    "Litze": "[Litze:Sg]",
+    "Litzen": "[Litze:Pl]",
+    "Mittelwert der Zugfestigkeit": "[Mittelwert:Sg] [Zugfestigkeit:du]",
+    "Mittelwert der Zylinderdruckfestigkeit": "[Mittelwert:Sg] [Druckfestigkeit:du] sur cylindre",
+    "Mittelwert des Elastizitätsmoduls": "[Mittelwert:Sg] [Elastizitätsmodul:du]",
+    "Mittelwert des Schubmoduls": "[Mittelwert:Sg] du module [Schub:de]",
+    "Nass: feucht oder im Wasser – im Mittel über 20 %.":
+        "Mouillé : humide ou dans l’eau – en moyenne plus de 20 %.",
+    (
+        "Nur zum Teil geschützt oder dem Wetter ausgesetzt, etwa unter einem offenen Dach – im "
+        "Mittel 12 bis 20 %."):
+        (
+            "Protégé en partie seulement ou exposé aux intempéries, p. ex. sous un toit ouvert – "
+            "en moyenne 12 à 20 %."),
+    "Profilblechstahl": "[Profilblechstahl:Sg]",
+    "Querdehnungszahl des Baustahls": "Coefficient de Poisson [Baustahl:du]",
+    "Querdehnungszahl des Betons": "Coefficient de Poisson [Beton:du]",
+    "Raumlast der Flüssigkeit": "[Raumlast:Sg] [Flüssigkeit:du]",
+    "Rohdichte, 5%-Fraktil": "Masse volumique, fractile 5 %",
+    "Schubmodul des Baustahls": "Module [Schub:de] [Baustahl:du]",
+    "Schubmodul, Mittelwert": "Module [Schub:de], [Mittelwert:sg]",
+    "Schubmodul, kennzeichnend": "Module [Schub:de], [charakteristischer Wert:sg]",
+    "Spannstahl": "[Spannstahl:Sg]",
+    "Stauchung an der Druckgrenze in Faserrichtung":
+        "Raccourcissement à la limite de compression parallèlement au fil",
+    "Streckgrenze": "Limite d’élasticité",
+    "Streckgrenze des Profilblechstahls": "Limite d’élasticité [Profilblechstahl:du]",
+    "Streckgrenze {DICK}": "Limite d’élasticité {DICK}",
+    "Stäbe": "[Stab:Pl]",
+    "Teilsicherheitsbeiwert für Beton": "[Partialfaktor:Sg] pour [Beton:le]",
+    "Teilsicherheitsbeiwert für Betonstahl": "[Partialfaktor:Sg] pour [Betonstahl:le]",
+    "Teilsicherheitsbeiwert für Spannstahl": "[Partialfaktor:Sg] pour [Spannstahl:le]",
+    "Teilsicherheitsbeiwert für den Elastizitätsmodul, Druckglieder mit Einflüssen 2. Ordnung":
+        (
+            "[Partialfaktor:Sg] pour [Elastizitätsmodul:le], éléments comprimés avec effets du "
+            "second ordre"),
+    (
+        "Vor Regen und Wetter geschützt, etwa in einem Innenraum – im Mittel höchstens 12 % "
+        "Holzfeuchte."):
+        (
+            "Protégé de la pluie et des intempéries, p. ex. dans un local intérieur – en moyenne "
+            "au plus 12 % d’humidité [Holz:du]."),
+    "Widerstandsbeiwert des Mauerwerks": "[Widerstandsbeiwert:Sg] [Mauerwerk:du]",
+    "Widerstandsbeiwert des Profilblechstahls": "[Widerstandsbeiwert:Sg] [Profilblechstahl:du]",
+    "Widerstandsbeiwert durch Umrechnungsfaktor, in den Bemessungswerten enthalten":
+        "[Widerstandsbeiwert:Sg] par facteur de conversion, inclus dans [Bemessungswert:les]",
+    "Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise":
+        "[Widerstandsbeiwert:Sg] pour [Nachweis:les] [Widerstand:de] et de stabilité",
+    "Widerstandsbeiwert für Verbindungsmittel und Nettoquerschnitt":
+        "[Widerstandsbeiwert:Sg] pour moyens d’assemblage et [Querschnitt:sg] nette",
+    "Zugfestigkeit": "[Zugfestigkeit:Sg]",
+    "Zugfestigkeit {DICK}": "[Zugfestigkeit:Sg] {DICK}",
+    "etwa Anprall, Erdbeben oder dynamische Lasten aus dem Strassenverkehr":
+        "p. ex. choc, [Erdbeben:sg] ou [Last:pl] dynamiques dues au trafic routier",
+    "für 40 mm < t ≤ 100 mm": "pour 40 mm < t ≤ 100 mm",
 }

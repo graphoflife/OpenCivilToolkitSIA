@@ -7,6 +7,29 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-13 · Sprachen 7.5: Projekt, Kern, Dienst und Baustoffe übersetzt
+
+Die Vorlagen von `projekt`, `core`, `web` und `material` – gut 750 – sind
+englisch, französisch und italienisch eingetragen. Übersetzt haben drei
+Helfer in Stapeln (`sprache_eintragen.py --offen`), mit dem Lexikon und
+der Schrift je Sprache; das Werkzeug hat nur eingetragen, was die Prüfung
+bestand. Dabei fiel auf:
+
+- **Einzahl und Mehrzahl gleich:** «Träger», «Anker», «Lager» sind als
+  Teilart Einzahl und Mehrzahl zugleich – übersetzt nicht. Die Mehrzahl
+  trägt den Zusammenhang «mehrzahl» (7.4): «Poutre», «Poutres».
+- **Ein Wort im Satz:** «{er} muss dicker sein» mit «Sie» oder «Er» sind
+  zwei Sätze, je für die Platte und für einen Bereich.
+- **Der Strich eines Formelzeichens** – c'_k, φ'_k, γ' – ist kein
+  Apostroph; die Prüfung der Schrift lässt ihn stehen.
+- **Sätze mit Formeln:** eine Zeile unter einem Bild ist Text und Formeln
+  im Wechsel. `zeile(T("… im Abstand {a} …", a=Mathe(…)))` bleibt ein
+  Satz und zerfällt erst am Ausgang (`Gemischt`), an den Stellen der
+  Übersetzung – statt in Stücke, deren jedes für sich übersetzt würde. Die
+  Bilddaten der Apps stellen darauf um, wenn ihre App an der Reihe ist.
+- **Was bleibt:** der Name einer Einheit («Grad») und die Sorte «Wasser»
+  sind Schlüssel, ein Normverweis eine Normstelle.
+
 ## 2026-12-13 · Sprachen 7.5: «Projekt» spricht in Vorlagen
 
 Was `opencivil/projekt/` dem Benutzer sagt, ist eine Vorlage: die

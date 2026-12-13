@@ -1,5 +1,5 @@
 ---
-erzeugt: 846949c4b455
+erzeugt: 1d1794ccfc40
 art: modul
 tags: [modul]
 ---
@@ -93,14 +93,15 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 - `TABELLE_1 = 'SIA 263:2013, 3.2.2.3, Tabelle 1'` – Wo die Sortentabelle steht – jeder Wert aus ihr nennt diese Stelle.
 - `BAUSTAHLSORTEN = {'S235': Baustahlsorte(235.0, 135.0, 360.0, 215.0, 124.0, 340.0), 'S2…` – Baustahlsorten nach SIA 263:2013, Tabelle 1.
 - `ERSTER_BAUSTAHL = 'S235'` – Womit ein neuer Baustahl anfaengt: die Folge der Tabelle.
-- `DICK = 'für 40 mm < t ≤ 100 mm'` – Was ueber 40 mm Dicke gilt, steht unter demselben Zeichen mit `t>40` oben.
+- `DICK = T('für 40 mm < t ≤ 100 mm')` – Was ueber 40 mm Dicke gilt, steht unter demselben Zeichen mit `t>40` oben.
 - `DICK_AB = 40.0` – Ab welcher Dicke die rechte Spalte von Tabelle 1 gilt, in mm. Welche Dicke ein gezeichnetes Teil hat, sagt [[opencivil.querschnitt.analyse#Flaechenteil.dicke|dicke]].
 - `DUKTILITAET = 15.0` – Wie viele Fliessdehnungen weit die Linie reicht: das Verhaeltnis von Bruch- zu Fliessdehnung, das SIA 263:2013, 3.2.2.4 fuer die plastischen Verfahren mindestens verlangt – als Grenzdehnung nach Vorgabe, nicht nachgeschlagen.
-- `BAUSTAHL_VORLAGEN = (_tabellenwert('f_y', 'f_y', 'Streckgrenze'), _tabellenwert('tau_y', …`
+- `BAUSTAHL_VORLAGEN = (_tabellenwert('f_y', 'f_y', T('Streckgrenze')), _tabellenwert('tau_y…`
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.betonstahl]]
 

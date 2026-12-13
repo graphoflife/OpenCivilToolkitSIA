@@ -299,14 +299,16 @@ TEILE = (
     Teilart("gleitkreise", GleitkreisEintrag, "G", T("Gleitkreis"), T("Gleitkreise"), PUNKT),
     Teilart("lasten", BoeschungslastEintrag, "L", T("Last"), T("Lasten"), LINIE),
     Teilart("waende", BoeschungswandEintrag, "WA", T("Wand"), T("Wände"), LINIE),
-    Teilart("anker", BoeschungsankerEintrag, "A", T("Anker"), T("Anker"), LINIE),
+    Teilart("anker", BoeschungsankerEintrag, "A", T("Anker"),
+            T("Anker", zusammenhang="mehrzahl"), LINIE),
     Teilart("polygone", GleitpolygonEintrag, "P", T("Gleitpolygon"), T("Gleitpolygone"), ZUG),
     Teilart("grundwasser", GrundwasserEintrag, "W", T("Grundwasserspiegel"),
-            T("Grundwasserspiegel"),
+            T("Grundwasserspiegel", zusammenhang="mehrzahl"),
             ZUG),
     Teilart("absenkung", AbsenkungEintrag, "AS", T("Absenkung"), T("Absenkungen"), ZUG),
     Teilart("schichten", BoeschungsschichtEintrag, "S", T("Schicht"), T("Schichten"), ZUG),
-    Teilart("raster", SuchrasterEintrag, "R", T("Suchraster"), T("Suchraster"), FLAECHE),
+    Teilart("raster", SuchrasterEintrag, "R", T("Suchraster"),
+            T("Suchraster", zusammenhang="mehrzahl"), FLAECHE),
 )
 
 

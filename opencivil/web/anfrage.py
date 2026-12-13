@@ -36,7 +36,7 @@ from collections.abc import Sequence as SequenceABC
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Mapping, Tuple
 
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.core.wahl import Wahl
 from opencivil.projekt import Projekt
 
@@ -76,12 +76,12 @@ def _zahl(wert: Any) -> bool:
 #: Je Typ einer Unterschrift, was im Feld stehen darf und wie es gelesen
 #: wird. Ein anderer Typ ist ein Fehler im Code, schon beim Laden des Dienstes.
 ARTEN: Dict[Any, Art] = {
-    str: Art("ein Text", lambda w: isinstance(w, str)),
-    int: Art("eine ganze Zahl", lambda w: isinstance(w, int) and not isinstance(w, bool)),
-    float: Art("eine Zahl", _zahl, float),
-    bool: Art("true oder false", lambda w: isinstance(w, bool)),
-    dict: Art("ein Objekt", lambda w: isinstance(w, dict)),
-    Projekt: Art("ein Projekt (ein Objekt)", lambda w: isinstance(w, dict), Projekt.aus_dict),
+    str: Art(T("ein Text"), lambda w: isinstance(w, str)),
+    int: Art(T("eine ganze Zahl"), lambda w: isinstance(w, int) and not isinstance(w, bool)),
+    float: Art(T("eine Zahl"), _zahl, float),
+    bool: Art(T("true oder false"), lambda w: isinstance(w, bool)),
+    dict: Art(T("ein Objekt"), lambda w: isinstance(w, dict)),
+    Projekt: Art(T("ein Projekt (ein Objekt)"), lambda w: isinstance(w, dict), Projekt.aus_dict),
     Any: Art("", lambda w: True),
 }
 
@@ -94,7 +94,7 @@ def _art(typ: Any) -> Art:
         return _art(typ)
     if ursprung is SequenceABC:
         glied = _art(glieder[0])
-        return Art(f"eine Liste, je Eintrag {glied.wort}",
+        return Art(T("eine Liste, je Eintrag {wort}", wort=glied.wort),
                    lambda w: isinstance(w, list) and all(glied.passt(g) for g in w),
                    lambda w: [glied.lesen(g) for g in w])
     if isinstance(typ, type) and issubclass(typ, Wahl):
@@ -146,21 +146,25 @@ class Anfrage:
         namen = [f.name for f in self.felder]
         fremd = [k for k in rumpf if k not in namen]
         if fremd:
-            nimmt = f"sie nimmt {_genannt(namen)}" if namen else "sie nimmt keine"
-            raise DienstFehler(400, f"Die Anfrage «{self.name}» kennt {_genannt(fremd)} "
-                                    f"nicht – {nimmt}.")
+            if namen:
+                raise DienstFehler(400, T("Die Anfrage «{name}» kennt {fremd} nicht – sie nimmt "
+                                          "{namen}.", name=self.name, fremd=_genannt(fremd),
+                                          namen=_genannt(namen)))
+            raise DienstFehler(400, T("Die Anfrage «{name}» kennt {fremd} nicht – sie nimmt "
+                                      "keine.", name=self.name, fremd=_genannt(fremd)))
         fehlt = [f.name for f in self.felder if f.noetig and rumpf.get(f.name) is None]
         if fehlt:
-            raise DienstFehler(400, f"Der Anfrage «{self.name}» "
-                                    f"{'fehlt' if len(fehlt) == 1 else 'fehlen'} {_genannt(fehlt)}.")
+            raise DienstFehler(400, T("Der Anfrage «{name}» {n:fehlt|fehlen} {fehlt}.",
+                                      name=self.name, n=len(fehlt), fehlt=_genannt(fehlt)))
         gelesen = {}
         for feld in self.felder:
             wert = rumpf.get(feld.name)
             if wert is None:
                 continue
             if not feld.art.passt(wert):
-                raise DienstFehler(400, f"In der Anfrage «{self.name}» muss «{feld.name}» "
-                                        f"{feld.art.wort} sein, nicht {_kurz(wert)}.")
+                raise DienstFehler(400, T("In der Anfrage «{name}» muss «{feld.name}» "
+                                          "{feld.art.wort} sein, nicht {wert}.",
+                                          name=self.name, feld=feld, wert=_kurz(wert)))
             gelesen[feld.name] = feld.art.lesen(wert)
         return gelesen
 

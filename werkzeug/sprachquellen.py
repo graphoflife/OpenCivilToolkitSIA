@@ -123,8 +123,9 @@ SCHRIFT = {
 #: Redewendungen, in denen ein Wort des Lexikons nicht der Begriff ist.
 REDEWENDUNGEN = re.compile(r"\b(?:for example|par exemple|ad esempio|per esempio)\b", re.I)
 
-#: Felder und Begriffe einer Vorlage -- sie sind keine Schrift.
-_FELD = re.compile(r"\{[^{}]*\}|\[[^\[\]{}:]+:[^\[\]{}:]+\]")
+#: Felder und Begriffe einer Vorlage -- sie sind keine Schrift. Dazu der
+#: Strich eines Formelzeichens, «c'_k», «φ'_k», «γ'»: er ist kein Apostroph.
+_FELD = re.compile(r"\{[^{}]*\}|\[[^\[\]{}:]+:[^\[\]{}:]+\]|(?<=\w)'(?=_)|(?<=[α-ωΑ-Ω])'")
 
 
 def schrift_falsch(text: str, sprache: str) -> List[str]:

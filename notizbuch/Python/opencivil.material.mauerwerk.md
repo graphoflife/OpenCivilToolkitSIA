@@ -1,5 +1,5 @@
 ---
-erzeugt: 2acebcdb2a41
+erzeugt: 80e0a4057686
 art: modul
 tags: [modul]
 ---
@@ -151,11 +151,12 @@ deklariertem Mauerwerk die Werte der Deklaration.
 - `REFERENZ_MINDESTWERTE = 'SIA 266:2015, 3.1.3.1'`
 - `MAUERWERKSSORTEN = {'MB': Mauerwerkssorte('Backsteine', 7.0, 0.15, 1.1, 1.6, Bindung.GEB…`
 - `ERSTES_MAUERWERK = 'MB'` – Womit ein neues Mauerwerk anfaengt.
-- `MAUERWERK_VORLAGEN = (_tabellenwert('f_xk', 'f_{xk}', 'Druckfestigkeit senkrecht zu den La…`
+- `MAUERWERK_VORLAGEN = (_tabellenwert('f_xk', 'f_{xk}', T('Druckfestigkeit senkrecht zu den …`
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 
 ## Gebraucht von

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7c04db8852b5
+erzeugt: 7c3d760c801b
 art: modul
 tags: [modul]
 ---
@@ -85,13 +85,14 @@ Ein Erzeugnis einer Sorte: Art, ⌀ in mm, Fläche in mm², Bezeichnung und sein
 ## Konstanten
 
 - `_WERKSTOFFSAETZE = stellungen(Werkstoffsatz, kurz=lambda s: s.kurz)` – Die Wertesaetze und Betongesetze mit Beschriftung – dieselben in der Querschnittsanalyse und in jeder Spannung-Dehnung-Analyse. `kurz` fuer die Karte einer Analyse, in der die lange nicht Platz hat. Die Woerter stehen beim Wertesatz selbst.
-- `_VERSCHMIERUNGEN = {'flaeche': ('Stahlfläche', 'Die Stahlfläche der ganzen Linie, von Ha…` – Wie die Angaben einer verschmierten Stablinie heissen: kurz im Schalter, lang in seinem Titel – je Angabe, die die Beschreibung kennt.
-- `_DECKENGROESSEN = {'m_x': ('m_x', 'Moment m_x'), 'm_y': ('m_y', 'Moment m_y'), 'm_xy': …` – Wie die Ergebnisbilder einer Decke heissen: kurz im Schalter, lang ueber dem Bild – je Groesse, die die Beschreibung kennt. M und V sind die eines ganzen Trägers.
+- `_VERSCHMIERUNGEN = {'flaeche': (T('Stahlfläche'), T('Die Stahlfläche der ganzen Linie, v…` – Wie die Angaben einer verschmierten Stablinie heissen: kurz im Schalter, lang in seinem Titel – je Angabe, die die Beschreibung kennt.
+- `_DECKENGROESSEN = {'m_x': ('m_x', T('Moment m_x')), 'm_y': ('m_y', T('Moment m_y')), 'm…` – Wie die Ergebnisbilder einer Decke heissen: kurz im Schalter, lang ueber dem Bild – je Groesse, die die Beschreibung kennt. M und V sind die eines ganzen Trägers.
 
 ## Braucht
 
 - [[opencivil.bewehrungssuche]]
 - [[opencivil.core.nachweis]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.schnitt]]

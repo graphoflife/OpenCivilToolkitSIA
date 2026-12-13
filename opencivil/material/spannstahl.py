@@ -47,6 +47,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, Optional, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, N_PRO_MM2, PROZENT, Groesse
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge
 from opencivil.material.betonstahl import FLIESSDEHNUNG
@@ -64,13 +65,13 @@ class Erzeugnisart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Erzeugnisart.DRAHT: "Draht", Erzeugnisart.LITZE: "Litze",
-                Erzeugnisart.STAB: "Stab"}[self]
+        return {Erzeugnisart.DRAHT: T("Draht"), Erzeugnisart.LITZE: T("Litze"),
+                Erzeugnisart.STAB: T("Stab")}[self]
 
     @property
     def mehrzahl(self) -> str:
-        return {Erzeugnisart.DRAHT: "Drähte", Erzeugnisart.LITZE: "Litzen",
-                Erzeugnisart.STAB: "Stäbe"}[self]
+        return {Erzeugnisart.DRAHT: T("Drähte"), Erzeugnisart.LITZE: T("Litzen"),
+                Erzeugnisart.STAB: T("Stäbe")}[self]
 
     @property
     def kuerzel(self) -> str:
@@ -175,7 +176,7 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="f_pk",
         symbol="f_{pk}",
         einheit=N_PRO_MM2,
-        beschreibung="Zugfestigkeit",
+        beschreibung=T("Zugfestigkeit"),
         referenz=TABELLE_7,
         stellen=0,
     ),
@@ -183,7 +184,7 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="f_p01k",
         symbol="f_{p0.1k}",
         einheit=N_PRO_MM2,
-        beschreibung="Fliessgrenze (0.1-%-Dehngrenze)",
+        beschreibung=T("Fliessgrenze (0.1-%-Dehngrenze)"),
         referenz=TABELLE_7,
         stellen=0,
     ),
@@ -192,7 +193,7 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="E_p",
         symbol="E_p",
         einheit=N_PRO_MM2,
-        beschreibung="Elastizitätsmodul von Drähten und Stäben",
+        beschreibung=T("Elastizitätsmodul von Drähten und Stäben"),
         referenz="SIA 262:2025, 3.3.2.4.1",
         stellen=0,
         festwert=Groesse(200000, N_PRO_MM2),
@@ -201,7 +202,7 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="E_p_litze",
         symbol=r"E_p^{\mathrm{Litze}}",
         einheit=N_PRO_MM2,
-        beschreibung="Elastizitätsmodul von Litzen",
+        beschreibung=T("Elastizitätsmodul von Litzen"),
         referenz="SIA 262:2025, 3.3.2.4.2",
         stellen=0,
         festwert=Groesse(195000, N_PRO_MM2),
@@ -209,7 +210,7 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
     KennwertVorlage(
         kurzname="gamma_s",
         symbol=r"\gamma_s",
-        beschreibung="Teilsicherheitsbeiwert für Spannstahl",
+        beschreibung=T("Teilsicherheitsbeiwert für Spannstahl"),
         referenz="SIA 262:2025, 2.4.2.6",
         stellen=2,
         festwert=Groesse(1.15, EINHEITSLOS),
@@ -218,7 +219,7 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_ud",
         symbol=r"\varepsilon_{ud}",
         einheit=PROZENT,
-        beschreibung="Bemessungswert der Bruchdehnung",
+        beschreibung=T("Bemessungswert der Bruchdehnung"),
         referenz="SIA 262:2025, 4.2.3.1, Tabelle 10; 4.2.3.6",
         stellen=1,
         festwert=Groesse(2.0, PROZENT),
@@ -228,7 +229,7 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="f_pd",
         symbol="f_{pd}",
         einheit=N_PRO_MM2,
-        beschreibung="Bemessungswert der Fliessgrenze",
+        beschreibung=T("Bemessungswert der Fliessgrenze"),
         referenz="SIA 262:2025, 2.4.2.5, (5); 4.2.3.1, Tabelle 10",
         stellen=0,
         eingaben=("f_p01k", "gamma_s"),
@@ -239,7 +240,7 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_pd",
         symbol=r"\varepsilon_{pd}",
         einheit=PROZENT,
-        beschreibung="Fliessdehnung von Drähten und Stäben (Bemessungswert)",
+        beschreibung=T("Fliessdehnung von Drähten und Stäben (Bemessungswert)"),
         referenz="SIA 262:2025, 4.2.3.3, Figur 17",
         name=FLIESSDEHNUNG,
         stellen=3,
@@ -251,7 +252,7 @@ SPANNSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_pd_litze",
         symbol=r"\varepsilon_{pd}^{\mathrm{Litze}}",
         einheit=PROZENT,
-        beschreibung="Fliessdehnung von Litzen (Bemessungswert)",
+        beschreibung=T("Fliessdehnung von Litzen (Bemessungswert)"),
         referenz="SIA 262:2025, 4.2.3.3, Figur 17",
         name=FLIESSDEHNUNG,
         stellen=3,

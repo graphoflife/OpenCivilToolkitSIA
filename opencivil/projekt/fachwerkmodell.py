@@ -107,7 +107,8 @@ class ScheibenlastEintrag(Beschreibung):
 #: stehen auf dem Knoten, an dem sonst eine Scheibe gewählt würde --, ein
 #: Loch vor der Scheibe, auf der es liegt. «A» wie Auflager.
 TEILE = (
-    Teilart("lager", ScheibenlagerEintrag, "A", T("Lager"), T("Lager"), PUNKT),
+    Teilart("lager", ScheibenlagerEintrag, "A", T("Lager"),
+            T("Lager", zusammenhang="mehrzahl"), PUNKT),
     Teilart("lasten", ScheibenlastEintrag, "F", T("Last"), T("Lasten"), PUNKT),
     Teilart("loecher", LochEintrag, "L", T("Loch"), T("Löcher"), FLAECHE),
     Teilart("scheiben", ScheibeEintrag, "S", T("Scheibe"), T("Scheiben"), FLAECHE),

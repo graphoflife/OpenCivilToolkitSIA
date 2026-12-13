@@ -70,6 +70,7 @@ from functools import partial
 from typing import Any, Dict
 
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, PROMILLE, Groesse
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.material.basis import (
     Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge, tabellenwert,
@@ -94,7 +95,7 @@ ETA_T_STOSSARTIG = 1.4
 REFERENZ_ETA_T = "SIA 265:2012, 2.2.6"
 
 #: Was als stossartig gilt, in eigenen Worten nach 2.2.6.
-STOSSARTIG = "etwa Anprall, Erdbeben oder dynamische Lasten aus dem Strassenverkehr"
+STOSSARTIG = T("etwa Anprall, Erdbeben oder dynamische Lasten aus dem Strassenverkehr")
 
 #: Die Sorten, aus denen Tabelle 6 kein Zugglied zulaesst (Fussnote 2).
 OHNE_ZUGGLIED = frozenset({"C16"})
@@ -148,17 +149,17 @@ class Feuchteklasse(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return f"Klasse {self.value}"
+        return T("Klasse {self.value}", self=self)
 
     @property
     def erklaerung(self) -> str:
         """Wo das Holz so feucht ist, in eigenen Worten."""
         return {
-            Feuchteklasse.EINS: "Vor Regen und Wetter geschützt, etwa in einem Innenraum – im "
-                                "Mittel höchstens 12 % Holzfeuchte.",
-            Feuchteklasse.ZWEI: "Nur zum Teil geschützt oder dem Wetter ausgesetzt, etwa unter "
-                                "einem offenen Dach – im Mittel 12 bis 20 %.",
-            Feuchteklasse.DREI: "Nass: feucht oder im Wasser – im Mittel über 20 %.",
+            Feuchteklasse.EINS: T("Vor Regen und Wetter geschützt, etwa in einem Innenraum – im "
+                                  "Mittel höchstens 12 % Holzfeuchte."),
+            Feuchteklasse.ZWEI: T("Nur zum Teil geschützt oder dem Wetter ausgesetzt, etwa unter "
+                                  "einem offenen Dach – im Mittel 12 bis 20 %."),
+            Feuchteklasse.DREI: T("Nass: feucht oder im Wasser – im Mittel über 20 %."),
         }[self]
 
     @property
@@ -265,33 +266,34 @@ _tabellenwert = partial(tabellenwert, referenz=TABELLEN, stellen=1)
 
 HOLZ_VORLAGEN: tuple[KennwertVorlage, ...] = (
     # -- Kennzeichnende Eigenschaften (Tabellen 6 und 7) --------------------
-    _tabellenwert("f_m_k", "f_{m,k}", "Biegefestigkeit, kennzeichnend", stellen=0),
-    _tabellenwert("rho_k", r"\rho_k", "Rohdichte, 5%-Fraktil", stellen=0, einheit=KG_PRO_M3),
+    _tabellenwert("f_m_k", "f_{m,k}", T("Biegefestigkeit, kennzeichnend"), stellen=0),
+    _tabellenwert("rho_k", r"\rho_k", T("Rohdichte, 5%-Fraktil"), stellen=0, einheit=KG_PRO_M3),
     # -- Bemessungswerte fuer Feuchteklasse 1 -------------------------------
-    _tabellenwert("f_m_d", "f_{m,d}", "Bemessungswert der Biegefestigkeit"),
-    _tabellenwert("f_t_0_d", "f_{t,0,d}", "Bemessungswert der Zugfestigkeit in Faserrichtung"),
-    _tabellenwert("f_c_0_d", "f_{c,0,d}", "Bemessungswert der Druckfestigkeit in Faserrichtung"),
-    _tabellenwert("f_t_90_d", "f_{t,90,d}", "Bemessungswert der Zugfestigkeit quer zur Faser",
+    _tabellenwert("f_m_d", "f_{m,d}", T("Bemessungswert der Biegefestigkeit")),
+    _tabellenwert("f_t_0_d", "f_{t,0,d}", T("Bemessungswert der Zugfestigkeit in Faserrichtung")),
+    _tabellenwert("f_c_0_d", "f_{c,0,d}", T("Bemessungswert der Druckfestigkeit in Faserrichtung")),
+    _tabellenwert("f_t_90_d", "f_{t,90,d}", T("Bemessungswert der Zugfestigkeit quer zur Faser"),
                   stellen=2),
-    _tabellenwert("f_c_90_d", "f_{c,90,d}", "Bemessungswert der Druckfestigkeit quer zur Faser"),
-    _tabellenwert("f_v_d", "f_{v,d}", "Bemessungswert der Schubfestigkeit"),
-    _tabellenwert("E_0_mean", "E_{0,mean}", "Elastizitätsmodul in Faserrichtung, Mittelwert",
+    _tabellenwert("f_c_90_d", "f_{c,90,d}", T("Bemessungswert der Druckfestigkeit quer zur Faser")),
+    _tabellenwert("f_v_d", "f_{v,d}", T("Bemessungswert der Schubfestigkeit")),
+    _tabellenwert("E_0_mean", "E_{0,mean}", T("Elastizitätsmodul in Faserrichtung, Mittelwert"),
                   stellen=0),
-    _tabellenwert("E_90_mean", "E_{90,mean}", "Elastizitätsmodul quer zur Faser, Mittelwert",
+    _tabellenwert("E_90_mean", "E_{90,mean}", T("Elastizitätsmodul quer zur Faser, Mittelwert"),
                   stellen=0),
-    _tabellenwert("G_mean", "G_{mean}", "Schubmodul, Mittelwert", stellen=0),
+    _tabellenwert("G_mean", "G_{mean}", T("Schubmodul, Mittelwert"), stellen=0),
     # -- Fuer Knicken und Kippen (Anhang B) ---------------------------------
     KennwertVorlage(kurzname="f_c_0_k", symbol="f_{c,0,k}", einheit=N_PRO_MM2,
-                    beschreibung="Druckfestigkeit in Faserrichtung, kennzeichnend",
+                    beschreibung=T("Druckfestigkeit in Faserrichtung, kennzeichnend"),
                     referenz=ANHANG_B, stellen=1),
     KennwertVorlage(kurzname="E_0_05", symbol="E_{0,05}", einheit=N_PRO_MM2,
-                    beschreibung="Elastizitätsmodul in Faserrichtung, 5%-Fraktil",
+                    beschreibung=T("Elastizitätsmodul in Faserrichtung, 5%-Fraktil"),
                     referenz=ANHANG_B, stellen=0),
     # -- Je Holzart ---------------------------------------------------------
     KennwertVorlage(
         kurzname="gamma_M_eta_M",
         symbol=r"\gamma_M/\eta_M",
-        beschreibung="Widerstandsbeiwert durch Umrechnungsfaktor, in den Bemessungswerten enthalten",
+        beschreibung=T("Widerstandsbeiwert durch Umrechnungsfaktor, in den Bemessungswerten "
+                       "enthalten"),
         referenz=TABELLE_1,
         stellen=1,
     ),
@@ -299,7 +301,7 @@ HOLZ_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="rho_mean",
         symbol=r"\rho_{mean}",
         einheit=KG_PRO_M3,
-        beschreibung="Dichte für das Eigengewicht",
+        beschreibung=T("Dichte für das Eigengewicht"),
         referenz=f"{RAUMLASTEN}; mit g = 10 m/s²",
         stellen=0,
     ),
@@ -308,7 +310,7 @@ HOLZ_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_t_0_d",
         symbol=r"\varepsilon_{t,0,d}",
         einheit=PROMILLE,
-        beschreibung="Dehnung beim Zugbruch in Faserrichtung",
+        beschreibung=T("Dehnung beim Zugbruch in Faserrichtung"),
         referenz="SIA 265:2012, 3.1.2.1",
         stellen=2,
         eingaben=("f_t_0_d", "E_0_mean"),
@@ -319,7 +321,7 @@ HOLZ_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_c_0_d",
         symbol=r"\varepsilon_{c,0,d}",
         einheit=PROMILLE,
-        beschreibung="Stauchung an der Druckgrenze in Faserrichtung",
+        beschreibung=T("Stauchung an der Druckgrenze in Faserrichtung"),
         referenz="SIA 265:2012, 3.1.2.1",
         stellen=2,
         eingaben=("f_c_0_d", "E_0_mean"),
@@ -330,7 +332,7 @@ HOLZ_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_cu",
         symbol=r"\varepsilon_{cu}",
         einheit=PROMILLE,
-        beschreibung="Grenzstauchung des Holzes, elastisch-plastisch",
+        beschreibung=T("Grenzstauchung des Holzes, elastisch-plastisch"),
         referenz="SIA 265:2012, 3.1.2.2; die Grenze nach Vorgabe",
         stellen=2,
         eingaben=("eps_c_0_d",),

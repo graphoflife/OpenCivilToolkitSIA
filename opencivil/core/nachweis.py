@@ -226,7 +226,7 @@ class Vergleich:
         else:
             vorlage, eingaben = r"\frac{@R}{@E}", {"R": widerstand, "E": einwirkung}
         p.formel(definition.belegen(Groesse(self.grad, EINHEITSLOS)), vorlage, eingaben,
-                 titel="Erfüllungsgrad", referenz="",
+                 titel=T("Erfüllungsgrad"), referenz="",
                  nachsatz=tex.folgerung(self.erfuellt))
 
 

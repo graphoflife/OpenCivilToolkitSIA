@@ -28,7 +28,9 @@ Aufzählung (:func:`aufgezaehlt`), Teile mit einem Trenner dazwischen
 (:func:`verbunden`), ein Satz mit grossem Anfang (:func:`satzanfang`) oder
 ohne Punkt am Ende (:func:`ohne_punkt`), ein Begriff aus dem Lexikon. Eine
 Vorlage hat nur ``T``. Wer Sätze zu einem verbindet, nimmt eines davon --
-``join``, ``+`` und ein f-String gäben deutschen Text.
+``join``, ``+`` und ein f-String gäben deutschen Text. Stehen unter den
+Werten eines Satzes Teile, die kein Text sind -- Formeln in einer Zeile --,
+zerlegt :class:`Gemischt` ihn erst am Ausgang, an den Stellen der Sprache.
 
 VORLAGE:
 Wie ``str.format``, nur mit Namen. Hinter dem Doppelpunkt gilt, was ein
@@ -558,6 +560,52 @@ def ohne_punkt(text: str) -> str:
     return OhnePunkt(text) if isinstance(text, Satz) else text.removesuffix(".")
 
 
+#: Wo in einem gemischten Satz (:class:`Gemischt`) ein Teil steht: Zeichen
+#: aus dem privaten Bereich, die in keinem Text und keiner Übersetzung stehen.
+_MARKE = re.compile("\ue000(\\d+)\ue001")
+
+
+class Gemischt(list):
+    """
+    Ein Satz, unter dessen Werten Teile stehen, die kein Text sind -- die
+    Formeln einer Zeile unter einem Bild: «Nachweisschnitt im Abstand {a}.»
+    mit ``a`` einer Formel. Als Liste die Stücke des deutschen Satzes, Text
+    und Teile der Reihe nach, je durch ``als``; am Ausgang (:func:`auf`)
+    dieselbe Liste in der Sprache, die Teile dort, wo ihre Übersetzung sie
+    hat. So bleibt die Zeile ein Satz mit einer Vorlage, statt in Stücke zu
+    zerfallen, deren jedes für sich übersetzt würde.
+    """
+
+    __slots__ = ("satz", "teile", "als")
+
+    satz: T
+    teile: List[Any]
+    als: Callable[[Any], Any]
+
+    def __init__(self, satz: T, ist_teil: Callable[[Any], bool],
+                 als: Callable[[Any], Any]) -> None:
+        self.teile = []
+        werte = dict(satz.werte)
+        for feld, wert in satz.werte.items():
+            if ist_teil(wert):
+                werte[feld] = f"\ue000{len(self.teile)}\ue001"
+                self.teile.append(wert)
+        # Derselbe Satz, an den Stellen der Teile ihre Marken.
+        self.satz = str.__new__(T, _setzen(satz.vorlage, werte, "de", "de"))
+        self.satz.vorlage, self.satz.werte = satz.vorlage, werte
+        self.satz.zusammenhang = satz.zusammenhang
+        self.als = als
+        super().__init__(self._stuecke(str.__str__(self.satz)))
+
+    def _stuecke(self, text: str) -> List[Any]:
+        return [self.als(self.teile[int(stueck)]) if i % 2 else self.als(stueck)
+                for i, stueck in enumerate(_MARKE.split(text)) if i % 2 or stueck]
+
+    def auf(self, sprache: str) -> List[Any]:
+        """Die Stücke in ``sprache`` -- auf Deutsch die Liste selbst."""
+        return self if sprache == "de" else self._stuecke(self.satz.auf(sprache))
+
+
 #: Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.
 _WOERTER = {"und": T("und"), "oder": T("oder")}
 
@@ -633,7 +681,7 @@ def auf(daten: Any, sprache: str) -> Any:
 def _auf(daten: Any, sprache: str) -> Any:
     if type(daten) in _SCHLICHT:
         return daten
-    if isinstance(daten, Satz):
+    if isinstance(daten, (Satz, Gemischt)):
         return daten.auf(sprache)
     if isinstance(daten, dict):
         werte = _neu(daten.values(), sprache)

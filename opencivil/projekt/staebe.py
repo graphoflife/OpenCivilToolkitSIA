@@ -331,7 +331,8 @@ def stabteile(linie: type, lager: type, knotenlast: type, material: type,
     """
     return (
         Teilart("linien", linie, "L", T("Linie"), T("Linien"), LINIE),
-        Teilart("lager", lager, "A", T("Lager"), T("Lager"), PUNKT),
+        Teilart("lager", lager, "A", T("Lager"),
+                T("Lager", zusammenhang="mehrzahl"), PUNKT),
         Teilart("knotenlasten", knotenlast, "P", T("Last"), T("Lasten"), PUNKT),
         Teilart("stabmaterialien", material, "M", T("Material"), T("Materialien"), None),
         Teilart("querschnitte", querschnitt, "Q", T("Querschnitt"), T("Querschnitte"), None),

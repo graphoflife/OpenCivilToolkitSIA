@@ -27,6 +27,7 @@
   "Löscht den Arbeitsstand in {datei}: {projekte}. Dazu alles, was diese Seite in deinem Browser abgelegt hat: {rest}.": "Cancella lo stato di lavoro in {datei}: {projekte}. Inoltre tutto ciò che questa pagina ha conservato nel tuo browser: {rest}.",
   "Massgebend ist die deutsche Fassung; die anderen Sprachen sind Übersetzungen.": "Fa fede la versione tedesca; le altre lingue sono traduzioni.",
   "Neu in Fassung {nummer}": "Novità nella versione {nummer}",
+  "Ohne Kombination kein Nachweis.": "Senza combinazione, nessuna verifica.",
   "Programm": "Programma",
   "Sprache": "Lingua",
   "Sprache wechseln": "Cambiare lingua",

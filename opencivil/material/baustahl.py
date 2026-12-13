@@ -45,6 +45,7 @@ from functools import partial
 from typing import Any, Dict
 
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, PROMILLE, Groesse
+from opencivil.core.sprache import T
 from opencivil.material.basis import (
     Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge, tabellenwert,
 )
@@ -90,7 +91,7 @@ _tabellenwert = partial(tabellenwert, referenz=TABELLE_1, stellen=0)
 
 
 #: Was ueber 40 mm Dicke gilt, steht unter demselben Zeichen mit ``t>40`` oben.
-DICK = "für 40 mm < t ≤ 100 mm"
+DICK = T("für 40 mm < t ≤ 100 mm")
 
 #: Ab welcher Dicke die rechte Spalte von Tabelle 1 gilt, in mm. Welche Dicke
 #: ein gezeichnetes Teil hat, sagt
@@ -105,18 +106,18 @@ DUKTILITAET = 15.0
 
 BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
     # -- Eingaben aus der Sortentabelle ------------------------------------
-    _tabellenwert("f_y", "f_y", "Streckgrenze"),
-    _tabellenwert("tau_y", r"\tau_y", "Fliessschubspannung"),
-    _tabellenwert("f_u", "f_u", "Zugfestigkeit"),
-    _tabellenwert("f_y_dick", "f_y^{t>40}", f"Streckgrenze {DICK}"),
-    _tabellenwert("tau_y_dick", r"\tau_y^{t>40}", f"Fliessschubspannung {DICK}"),
-    _tabellenwert("f_u_dick", "f_u^{t>40}", f"Zugfestigkeit {DICK}"),
+    _tabellenwert("f_y", "f_y", T("Streckgrenze")),
+    _tabellenwert("tau_y", r"\tau_y", T("Fliessschubspannung")),
+    _tabellenwert("f_u", "f_u", T("Zugfestigkeit")),
+    _tabellenwert("f_y_dick", "f_y^{t>40}", T("Streckgrenze {DICK}", DICK=DICK)),
+    _tabellenwert("tau_y_dick", r"\tau_y^{t>40}", T("Fliessschubspannung {DICK}", DICK=DICK)),
+    _tabellenwert("f_u_dick", "f_u^{t>40}", T("Zugfestigkeit {DICK}", DICK=DICK)),
     # -- Normvorgaben -------------------------------------------------------
     KennwertVorlage(
         kurzname="E_a",
         symbol="E_a",
         einheit=N_PRO_MM2,
-        beschreibung="Elastizitätsmodul des Baustahls",
+        beschreibung=T("Elastizitätsmodul des Baustahls"),
         referenz="SIA 263:2013, 3.2.2.1",
         stellen=0,
         festwert=Groesse(210000, N_PRO_MM2),
@@ -125,7 +126,7 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="G_a",
         symbol="G_a",
         einheit=N_PRO_MM2,
-        beschreibung="Schubmodul des Baustahls",
+        beschreibung=T("Schubmodul des Baustahls"),
         referenz="SIA 263:2013, 3.2.2.1",
         stellen=0,
         festwert=Groesse(81000, N_PRO_MM2),
@@ -133,7 +134,7 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
     KennwertVorlage(
         kurzname="nu_a",
         symbol=r"\nu_a",
-        beschreibung="Querdehnungszahl des Baustahls",
+        beschreibung=T("Querdehnungszahl des Baustahls"),
         referenz="SIA 263:2013, 3.2.2.1",
         stellen=1,
         festwert=Groesse(0.3, EINHEITSLOS),
@@ -142,7 +143,7 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="rho_a",
         symbol=r"\rho_a",
         einheit=KG_PRO_M3,
-        beschreibung="Dichte des Baustahls",
+        beschreibung=T("Dichte des Baustahls"),
         referenz="SIA 263:2013, 3.2.2.1",
         stellen=0,
         festwert=Groesse(7850, KG_PRO_M3),
@@ -150,7 +151,7 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
     KennwertVorlage(
         kurzname="gamma_M1",
         symbol=r"\gamma_{M1}",
-        beschreibung="Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise",
+        beschreibung=T("Widerstandsbeiwert für Festigkeits- und Stabilitätsnachweise"),
         referenz="SIA 263:2013, 4.1.3",
         stellen=2,
         festwert=Groesse(1.05, EINHEITSLOS),
@@ -158,7 +159,7 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
     KennwertVorlage(
         kurzname="gamma_M2",
         symbol=r"\gamma_{M2}",
-        beschreibung="Widerstandsbeiwert für Verbindungsmittel und Nettoquerschnitt",
+        beschreibung=T("Widerstandsbeiwert für Verbindungsmittel und Nettoquerschnitt"),
         referenz="SIA 263:2013, 4.1.3",
         stellen=2,
         festwert=Groesse(1.25, EINHEITSLOS),
@@ -168,7 +169,7 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_y",
         symbol=r"\varepsilon_y",
         einheit=PROMILLE,
-        beschreibung="Fliessdehnung des Baustahls",
+        beschreibung=T("Fliessdehnung des Baustahls"),
         referenz="SIA 263:2013, 3.2.2.4",
         name=FLIESSDEHNUNG,
         stellen=2,
@@ -180,7 +181,7 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="f_yd",
         symbol="f_{yd}",
         einheit=N_PRO_MM2,
-        beschreibung="Bemessungswert der Streckgrenze",
+        beschreibung=T("Bemessungswert der Streckgrenze"),
         referenz="SIA 263:2013, 4.1.1, (1); 4.1.3",
         stellen=0,
         eingaben=("f_y", "gamma_M1"),
@@ -191,7 +192,7 @@ BAUSTAHL_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_ud",
         symbol=r"\varepsilon_{ud}",
         einheit=PROMILLE,
-        beschreibung="Grenzdehnung des Baustahls",
+        beschreibung=T("Grenzdehnung des Baustahls"),
         referenz="SIA 263:2013, 3.2.2.4; als Grenzdehnung nach Vorgabe",
         stellen=1,
         eingaben=("eps_y",),

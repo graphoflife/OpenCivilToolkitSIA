@@ -1,5 +1,5 @@
 ---
-erzeugt: bb38ee9bce32
+erzeugt: 30f8038f8315
 art: modul
 tags: [modul]
 ---
@@ -302,6 +302,7 @@ jede Art diesen Rahmen selbst.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 

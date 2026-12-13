@@ -1,5 +1,5 @@
 ---
-erzeugt: a8213788b0f0
+erzeugt: bb036190219b
 art: modul
 tags: [modul]
 ---
@@ -449,6 +449,7 @@ def abschliessen(self) -> Loesung
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von

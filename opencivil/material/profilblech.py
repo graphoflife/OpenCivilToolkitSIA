@@ -41,6 +41,7 @@ from dataclasses import dataclass
 from typing import Any, Dict
 
 from opencivil.core.einheiten import EINHEITSLOS, N_PRO_MM2, PROMILLE, Groesse
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge
 from opencivil.material.baustahl import DUKTILITAET
 from opencivil.material.betonstahl import FLIESSDEHNUNG
@@ -82,16 +83,16 @@ ERSTES_PROFILBLECH = "SE 350 G"
 PROFILBLECH_VORLAGEN: tuple[KennwertVorlage, ...] = (
     # -- Eingaben aus der Sortentabelle ------------------------------------
     KennwertVorlage(kurzname="f_yp", symbol="f_{yp}", einheit=N_PRO_MM2,
-                    beschreibung="Streckgrenze des Profilblechstahls", referenz=TABELLE_1,
+                    beschreibung=T("Streckgrenze des Profilblechstahls"), referenz=TABELLE_1,
                     stellen=0),
     KennwertVorlage(kurzname="f_u", symbol="f_u", einheit=N_PRO_MM2,
-                    beschreibung="Zugfestigkeit", referenz=TABELLE_1, stellen=0),
+                    beschreibung=T("Zugfestigkeit"), referenz=TABELLE_1, stellen=0),
     # -- Normvorgaben -------------------------------------------------------
     KennwertVorlage(
         kurzname="E_a",
         symbol="E_a",
         einheit=N_PRO_MM2,
-        beschreibung="Elastizitätsmodul des Stahls",
+        beschreibung=T("Elastizitätsmodul des Stahls"),
         referenz="SIA 264:2014, 3.1.1; SIA 263:2013, 3.2.2.1",
         stellen=0,
         festwert=Groesse(210000, N_PRO_MM2),
@@ -99,7 +100,7 @@ PROFILBLECH_VORLAGEN: tuple[KennwertVorlage, ...] = (
     KennwertVorlage(
         kurzname="gamma_ap",
         symbol=r"\gamma_{ap}",
-        beschreibung="Widerstandsbeiwert des Profilblechstahls",
+        beschreibung=T("Widerstandsbeiwert des Profilblechstahls"),
         referenz="SIA 264:2014, 4.1.5",
         stellen=2,
         festwert=Groesse(1.05, EINHEITSLOS),
@@ -109,7 +110,7 @@ PROFILBLECH_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_yp",
         symbol=r"\varepsilon_{yp}",
         einheit=PROMILLE,
-        beschreibung="Fliessdehnung des Profilblechstahls",
+        beschreibung=T("Fliessdehnung des Profilblechstahls"),
         referenz="SIA 264:2014, 3.1.1",
         name=FLIESSDEHNUNG,
         stellen=2,
@@ -121,7 +122,7 @@ PROFILBLECH_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="f_ypd",
         symbol="f_{ypd}",
         einheit=N_PRO_MM2,
-        beschreibung="Bemessungswert der Streckgrenze",
+        beschreibung=T("Bemessungswert der Streckgrenze"),
         referenz="SIA 264:2014, 4.1.3, (1); 4.1.5",
         stellen=0,
         eingaben=("f_yp", "gamma_ap"),
@@ -132,7 +133,7 @@ PROFILBLECH_VORLAGEN: tuple[KennwertVorlage, ...] = (
         kurzname="eps_ud",
         symbol=r"\varepsilon_{ud}",
         einheit=PROMILLE,
-        beschreibung="Grenzdehnung des Profilblechstahls",
+        beschreibung=T("Grenzdehnung des Profilblechstahls"),
         referenz="SIA 264:2014, 3.1.1; als Grenzdehnung nach Vorgabe",
         stellen=1,
         eingaben=("eps_yp",),

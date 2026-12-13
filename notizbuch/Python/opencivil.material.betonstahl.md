@@ -1,5 +1,5 @@
 ---
-erzeugt: 42c592a8dc0b
+erzeugt: 1b5d6a66afc3
 art: modul
 tags: [modul]
 ---
@@ -73,7 +73,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 
 ## Konstanten
 
-- `FLIESSDEHNUNG = 'Fliessdehnung'` – Die Seite im Notizbuch fuer die Dehnung, bei der der Stahl zu fliessen beginnt – mit Bemessungswert oder charakteristisch, wo immer sie steht.
+- `FLIESSDEHNUNG = T('Fliessdehnung')` – Die Seite im Notizbuch fuer die Dehnung, bei der der Stahl zu fliessen beginnt – mit Bemessungswert oder charakteristisch, wo immer sie steht.
 - `STAHL_II = 'SIA 269/2:2011, 3.3.1, Tabelle 8'` – Woher der «Stahl II» kommt: SIA 269/2:2011, Tabelle 8, nennt fuer die Sorten II a und II b der SIA 162 von 1956 f_sk = 345 N/mm² und die Duktilitaetsklasse B, aber keine Dehnungen. Die Werte duerfen gelten, wenn bekannt ist, wann der Stahl hergestellt wurde, die Sorte an ihren Rippen erkannt ist und der Stahl unbeschaedigt ist (3.3.1). Die Dehnungen kommen darum aus der Klasse B, nach SIA 262:2025, Tabellen 5 und 9. Die Quelle hat der Benutzer genannt, nachgeschlagen am 2026-11-27; bis dahin hiess er eine Sorte nach SIA 262:2025.
 - `STAHLSORTEN = {'B500A': Stahlsorte(f_yk=500.0, f_yk_druck=500.0, eps_uk=2.5, eps_ud…` – Betonstahlsorten nach SIA 262:2025, Tabelle 5 (f_yk, eps_uk) und Tabelle 9 (eps_ud). Am 2026-11-14 gegen die gedruckten Tabellen geprueft: B500A, B500B, B500C und B700B stimmen. Dazu der «Stahl II» alter Bauwerke ([[opencivil.material.betonstahl#Konstanten|STAHL_II]]).
 - `ERSTER_STAHL = 'B500B'` – Womit ein neuer Betonstahl anfängt, wenn man in der Oberfläche einen anlegt: B500B, danach die übrigen der Reihe nach (Benutzer, 2026-10-15).
@@ -84,6 +84,7 @@ Abweichungen und Index wie bei [[opencivil.material.basis#erzeuge|erzeuge]].
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 
 ## Gebraucht von

@@ -28,6 +28,7 @@ from dataclasses import dataclass
 from typing import Any, Dict
 
 from opencivil.core.einheiten import KG_PRO_M3, KN_PRO_M3, M_PRO_S2, Groesse
+from opencivil.core.sprache import T
 from opencivil.material.basis import (
     ERDBESCHLEUNIGUNG, Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge,
 )
@@ -54,15 +55,15 @@ ERSTE_FLUESSIGKEIT = "Wasser"
 
 FLUESSIGKEIT_VORLAGEN: tuple[KennwertVorlage, ...] = (
     KennwertVorlage(kurzname="rho_fl", symbol=r"\rho_{fl}", einheit=KG_PRO_M3,
-                    beschreibung="Dichte der Flüssigkeit", stellen=0),
+                    beschreibung=T("Dichte der Flüssigkeit"), stellen=0),
     KennwertVorlage(kurzname="g", symbol="g", einheit=M_PRO_S2,
-                    beschreibung="Erdbeschleunigung", stellen=0,
+                    beschreibung=T("Erdbeschleunigung"), stellen=0,
                     festwert=ERDBESCHLEUNIGUNG),
     KennwertVorlage(
         kurzname="gamma_fl",
         symbol=r"\gamma_{fl}",
         einheit=KN_PRO_M3,
-        beschreibung="Raumlast der Flüssigkeit",
+        beschreibung=T("Raumlast der Flüssigkeit"),
         stellen=1,
         eingaben=("rho_fl", "g"),
         vorlage_latex=r"@rho_fl \cdot @g",

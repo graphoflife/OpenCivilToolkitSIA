@@ -27,6 +27,7 @@
   "Löscht den Arbeitsstand in {datei}: {projekte}. Dazu alles, was diese Seite in deinem Browser abgelegt hat: {rest}.": "Supprime l’état de travail dans {datei} : {projekte}. Ainsi que tout ce que cette page a conservé dans votre navigateur : {rest}.",
   "Massgebend ist die deutsche Fassung; die anderen Sprachen sind Übersetzungen.": "La version allemande fait foi ; les autres langues sont des traductions.",
   "Neu in Fassung {nummer}": "Nouveau dans la version {nummer}",
+  "Ohne Kombination kein Nachweis.": "Sans combinaison, pas de vérification.",
   "Programm": "Programme",
   "Sprache": "Langue",
   "Sprache wechseln": "Changer de langue",

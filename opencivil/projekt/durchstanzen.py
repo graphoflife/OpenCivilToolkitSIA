@@ -192,17 +192,17 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
         d = mittlere_hoehe(statische_hoehen(
             self.h, self.c, {Richtung.X: self.phi_x, Richtung.Y: self.phi_y}, self.aussen))
         tiefe = self.h - d
-        for name, h, er in ((T("die Platte"), self.h, "Sie"),
-                            *((T("Bereich {b.kennung}", b=b), b.h,
-                               "Er") for b in self.plattenbereiche)):
+        for h, bereich in ((self.h, None), *((b.h, b) for b in self.plattenbereiche)):
             d_h = d_bei(h, self.h, d)
             if d_h <= 0.0:
+                werte = {"h": h, "tiefe": _mm(tiefe), "d_h": _mm(d_h)}
                 yield ProjektFehler(
-                    T("{name} ist mit h = {h:g} mm zu dünn – Überdeckung und Stäbe brauchen im "
-                      "Mittel {tiefe_mm} mm, d wäre {d_h_mm} mm. {er} muss dicker sein als "
-                      "{tiefe_mm} mm.",
-                      name=name, h=h, tiefe_mm=_mm(tiefe), d_h_mm=_mm(d_h), er=er), wo=wo,
-                                    falsch=True)
+                    T("die Platte ist mit h = {h:g} mm zu dünn – Überdeckung und Stäbe brauchen "
+                      "im Mittel {tiefe} mm, d wäre {d_h} mm. Sie muss dicker sein als {tiefe} "
+                      "mm.", **werte) if bereich is None else
+                    T("Bereich {kennung} ist mit h = {h:g} mm zu dünn – Überdeckung und Stäbe "
+                      "brauchen im Mittel {tiefe} mm, d wäre {d_h} mm. Er muss dicker sein als "
+                      "{tiefe} mm.", kennung=bereich.kennung, **werte), wo=wo, falsch=True)
 
     def aussparung(self, punkte: Sequence[Sequence[float]]) -> AussparungEintrag:
         """Eine Aussparung aus ihren Ecken ``[x, y]`` in mm."""

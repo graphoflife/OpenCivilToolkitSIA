@@ -1,5 +1,5 @@
 ---
-erzeugt: 8bd2054efea9
+erzeugt: cfac7abcd3a1
 art: modul
 tags: [modul]
 ---
@@ -41,7 +41,9 @@ Aufzählung ([[opencivil.core.sprache.text#aufgezaehlt|aufgezaehlt]]), Teile mit
 ([[opencivil.core.sprache.text#verbunden|verbunden]]), ein Satz mit grossem Anfang ([[opencivil.core.sprache.text#satzanfang|satzanfang]]) oder
 ohne Punkt am Ende ([[opencivil.core.sprache.text#ohne_punkt|ohne_punkt]]), ein Begriff aus dem Lexikon. Eine
 Vorlage hat nur `T`. Wer Sätze zu einem verbindet, nimmt eines davon –
-`join`, `+` und ein f-String gäben deutschen Text.
+`join`, `+` und ein f-String gäben deutschen Text. Stehen unter den
+Werten eines Satzes Teile, die kein Text sind – Formeln in einer Zeile –,
+zerlegt [[opencivil.core.sprache.text#Gemischt|Gemischt]] ihn erst am Ausgang, an den Stellen der Sprache.
 
 
 ## VORLAGE
@@ -365,6 +367,32 @@ def ohne_punkt(text: str) -> str
 
 Der Satz ohne Punkt am Ende – ein Satz ([[opencivil.core.sprache.text#Satz|Satz]]) in jeder Sprache.
 
+### Gemischt
+
+```python
+class Gemischt(list)
+```
+
+Ein Satz, unter dessen Werten Teile stehen, die kein Text sind – die
+Formeln einer Zeile unter einem Bild: «Nachweisschnitt im Abstand {a}.»
+mit `a` einer Formel. Als Liste die Stücke des deutschen Satzes, Text
+und Teile der Reihe nach, je durch `als`; am Ausgang ([[opencivil.core.sprache.text#Gemischt.auf|auf]])
+dieselbe Liste in der Sprache, die Teile dort, wo ihre Übersetzung sie
+hat. So bleibt die Zeile ein Satz mit einer Vorlage, statt in Stücke zu
+zerfallen, deren jedes für sich übersetzt würde.
+
+- `satz: T`
+- `teile: List[Any]`
+- `als: Callable[[Any], Any]`
+
+#### Gemischt.auf
+
+```python
+def auf(self, sprache: str) -> List[Any]
+```
+
+Die Stücke in `sprache` – auf Deutsch die Liste selbst.
+
 ### aufgezaehlt
 
 ```python
@@ -452,6 +480,7 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - `_ZUSAMMENHANG_NAME = re.compile('[a-z_]+')`
 - `TRENNER = frozenset({' ', ', ', '\n', '\n\n', ' – ', ' · '})` – Was zwischen Teilen in jeder Sprache gleich steht.
 - `_VORLAGEN = {'; ': lambda a, b: T('{a}; {b}', a=a, b=b), ': ': lambda a, b: T('{a…` – Was nicht in jeder Sprache gleich steht – im Französischen mit Leerzeichen davor –, als Vorlage für zwei Teile.
+- `_MARKE = re.compile('\ue000(\\d+)\ue001')` – Wo in einem gemischten Satz ([[opencivil.core.sprache.text#Gemischt|Gemischt]]) ein Teil steht: Zeichen aus dem privaten Bereich, die in keinem Text und keiner Übersetzung stehen.
 - `_WOERTER = {'und': T('und'), 'oder': T('oder')}` – Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.
 - `_SCHLICHT = frozenset({str, int, float, bool, type(None)})` – Was nie ein Satz ist und keinen enthält: am Ausgang geht es durch, wie es ist.
 

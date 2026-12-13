@@ -29,7 +29,7 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence
 from opencivil.core.einheiten import Einheit, Groesse
 from opencivil.core.latex import Mathe, Zelle, vergleichszeichen
 from opencivil.core.nachweis import NachweisUrteil, Stand
-from opencivil.core.sprache import T
+from opencivil.core.sprache import Gemischt, T
 
 
 def zahl(si_wert: Optional[float], einheit: Einheit) -> Optional[float]:
@@ -93,7 +93,16 @@ def zelle_dict(zelle: Zelle) -> dict:
 
 
 def zeile(*teile: Zelle) -> List[dict]:
-    """Eine Zeile einer Legende aus Text und Formeln, der Reihe nach."""
+    """
+    Eine Zeile einer Legende aus Text und Formeln, der Reihe nach. Ein Satz
+    mit Formeln unter seinen Werten, ``zeile(T("… im Abstand {a}.",
+    a=Mathe(…)))``, bleibt eine Vorlage und zerfällt erst am Ausgang
+    (:class:`~opencivil.core.sprache.Gemischt`): übersetzt steht jede Formel,
+    wo die Übersetzung sie hat.
+    """
+    if len(teile) == 1 and isinstance(teile[0], T) \
+            and any(isinstance(w, Mathe) for w in teile[0].werte.values()):
+        return Gemischt(teile[0], lambda wert: isinstance(wert, Mathe), zelle_dict)
     return [zelle_dict(t) for t in teile]
 
 

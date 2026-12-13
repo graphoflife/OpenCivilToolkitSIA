@@ -1,5 +1,5 @@
 ---
-erzeugt: 452873bcd244
+erzeugt: 47764d247062
 art: modul
 tags: [modul]
 ---
@@ -123,7 +123,7 @@ Ein Wert, wie er im Rumpf stand – gekuerzt, falls es ein ganzes Projekt ist.
 ## Konstanten
 
 - `Sprache = typing.NewType('Sprache', str)` – Die Sprache der Antwort, als Parameter einer Anfrage: kein Feld des Rumpfs, der Dienst gibt ihn selbst ([[opencivil.web.anfrage#Anfrage|Anfrage.__call__]]). Ein Feld «sprache» im Rumpf kennt darum keine Anfrage.
-- `ARTEN = {str: Art('ein Text', lambda w: isinstance(w, str)), int: Art('eine g…` – Je Typ einer Unterschrift, was im Feld stehen darf und wie es gelesen wird. Ein anderer Typ ist ein Fehler im Code, schon beim Laden des Dienstes.
+- `ARTEN = {str: Art(T('ein Text'), lambda w: isinstance(w, str)), int: Art(T('e…` – Je Typ einer Unterschrift, was im Feld stehen darf und wie es gelesen wird. Ein anderer Typ ist ein Fehler im Code, schon beim Laden des Dienstes.
 
 ## Braucht
 

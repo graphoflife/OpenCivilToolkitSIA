@@ -60,6 +60,7 @@ from functools import partial
 from typing import Any, Dict, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, N_PRO_MM2, Groesse
+from opencivil.core.sprache import T
 from opencivil.material.basis import (
     Baustoff, Baustoffart, KennwertVorlage, Sorte, erzeuge, tabellenwert,
 )
@@ -165,50 +166,55 @@ def _durch_gamma(kurzname: str, symbol: str, beschreibung: str, eingabe: str, re
 
 MAUERWERK_VORLAGEN: tuple[KennwertVorlage, ...] = (
     # -- Kennzeichnende Werte (Tabellen 1 und 7) ----------------------------
-    _tabellenwert("f_xk", "f_{xk}", "Druckfestigkeit senkrecht zu den Lagerfugen, kennzeichnend",
+    _tabellenwert("f_xk", "f_{xk}", T("Druckfestigkeit senkrecht zu den Lagerfugen, kennzeichnend"),
                   TABELLE_1, stellen=1),
-    _tabellenwert("f_yk", "f_{yk}", "Druckfestigkeit senkrecht zu den Stossfugen, kennzeichnend",
+    _tabellenwert("f_yk", "f_{yk}", T("Druckfestigkeit senkrecht zu den Stossfugen, kennzeichnend"),
                   f"{TABELLE_7}; γ_M · f_yd"),
     _tabellenwert("f_yk_v", "f_{yk,v}",
-                  "Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert, kennzeichnend",
+                  T("Druckfestigkeit senkrecht zu den Stossfugen, vollfugig vermauert, "
+                    "kennzeichnend"),
                   f"{TABELLE_7}; γ_M · f_yd"),
     _tabellenwert("f_txk", "f_{txk}",
-                  "Biegezugfestigkeit senkrecht zu den Lagerfugen, kennzeichnend", TABELLE_1),
+                  T("Biegezugfestigkeit senkrecht zu den Lagerfugen, kennzeichnend"), TABELLE_1),
     KennwertVorlage(kurzname="gamma_M", symbol=r"\gamma_M", einheit=EINHEITSLOS,
-                    beschreibung="Widerstandsbeiwert des Mauerwerks",
+                    beschreibung=T("Widerstandsbeiwert des Mauerwerks"),
                     referenz="SIA 266:2015, 4.2.1.1", stellen=1,
                     festwert=Groesse(GAMMA_M, EINHEITSLOS)),
     # -- Bemessungswerte (Gl. (3)) ------------------------------------------
-    _durch_gamma("f_xd", "f_{xd}", "Bemessungswert der Druckfestigkeit senkrecht zu den Lagerfugen",
+    _durch_gamma("f_xd", "f_{xd}", T("Bemessungswert der Druckfestigkeit senkrecht zu den "
+                                     "Lagerfugen"),
                  "f_xk", "SIA 266:2015, 4.2.1.1, Gl. (3)"),
-    _durch_gamma("f_yd", "f_{yd}", "Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen",
+    _durch_gamma("f_yd", "f_{yd}", T("Bemessungswert der Druckfestigkeit senkrecht zu den "
+                                     "Stossfugen"),
                  "f_yk", "SIA 266:2015, 4.2.1.1, Gl. (3)"),
     _durch_gamma("f_yd_v", "f_{yd,v}",
-                 "Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen, vollfugig "
-                 "vermauert", "f_yk_v", "SIA 266:2015, 4.2.1.1, Gl. (3)"),
+                 T("Bemessungswert der Druckfestigkeit senkrecht zu den Stossfugen, vollfugig "
+                   "vermauert"), "f_yk_v", "SIA 266:2015, 4.2.1.1, Gl. (3)"),
     # -- Steifigkeit (3.1.4, 4.2.1.4) ---------------------------------------
     KennwertVorlage(
         kurzname="E_xk", symbol="E_{xk}", einheit=N_PRO_MM2,
-        beschreibung="Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend",
+        beschreibung=T("Elastizitätsmodul senkrecht zu den Lagerfugen, kennzeichnend"),
         referenz="SIA 266:2015, 3.1.4.1", stellen=0, eingaben=("f_xk",),
         vorlage_latex=r"1000 \cdot @f_xk", funktion=lambda f_xk: 1000.0 * f_xk),
     KennwertVorlage(
-        kurzname="G_k", symbol="G_k", einheit=N_PRO_MM2, beschreibung="Schubmodul, kennzeichnend",
+        kurzname="G_k", symbol="G_k", einheit=N_PRO_MM2,
+        beschreibung=T("Schubmodul, kennzeichnend"),
         referenz="SIA 266:2015, 3.1.4.1, Gl. (2)", stellen=0, eingaben=("E_xk",),
         vorlage_latex=r"0.4 \cdot @E_xk", funktion=lambda E_xk: 0.4 * E_xk),
-    _durch_gamma("E_xd", "E_{xd}", "Bemessungswert des Elastizitätsmoduls senkrecht zu den "
-                 "Lagerfugen", "E_xk", "SIA 266:2015, 4.2.1.4, Gl. (5)", stellen=0),
-    _durch_gamma("G_d", "G_d", "Bemessungswert des Schubmoduls", "G_k",
+    _durch_gamma("E_xd", "E_{xd}",
+                 T("Bemessungswert des Elastizitätsmoduls senkrecht zu den Lagerfugen"), "E_xk",
+                 "SIA 266:2015, 4.2.1.4, Gl. (5)", stellen=0),
+    _durch_gamma("G_d", "G_d", T("Bemessungswert des Schubmoduls"), "G_k",
                  "SIA 266:2015, Tabelle 7; Gl. (2) und (5)", stellen=0),
     # -- Reibung, Kriechen, Eigengewicht ------------------------------------
     KennwertVorlage(kurzname="mu_d", symbol=r"\mu_d", einheit=EINHEITSLOS,
-                    beschreibung="Bemessungswert des Reibungsbeiwerts in den Lagerfugen",
+                    beschreibung=T("Bemessungswert des Reibungsbeiwerts in den Lagerfugen"),
                     referenz="SIA 266:2015, 4.2.1.3", stellen=1,
                     festwert=Groesse(0.6, EINHEITSLOS)),
     KennwertVorlage(kurzname="phi", symbol=r"\varphi", einheit=EINHEITSLOS,
-                    beschreibung="Endkriechwert, Richtwert", referenz=TABELLE_2, stellen=1),
+                    beschreibung=T("Endkriechwert, Richtwert"), referenz=TABELLE_2, stellen=1),
     KennwertVorlage(kurzname="rho", symbol=r"\rho", einheit=KG_PRO_M3,
-                    beschreibung="Dichte für das Eigengewicht",
+                    beschreibung=T("Dichte für das Eigengewicht"),
                     referenz=f"{RAUMLASTEN}; mit g = 10 m/s², nach Vorgabe", stellen=0),
 )
 
