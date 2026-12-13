@@ -1,5 +1,5 @@
 ---
-erzeugt: d3d7985a52d2
+erzeugt: f928effe5cab
 art: modul
 tags: [modul]
 ---
@@ -103,7 +103,7 @@ class Schub(Schubnachweis)
 
 Die geneigte Druckstrebe – siehe Dateikopf.
 
-- `LANGNAME = 'Schub'`
+- `LANGNAME = T('Schub')`
 - `ART = 'V'`
 - `FELD = 'schub'`
 
@@ -144,7 +144,7 @@ class Gleiten(Schubnachweis)
 
 Das Gleiten in der Lagerfuge – siehe Dateikopf.
 
-- `LANGNAME = 'Gleiten'`
+- `LANGNAME = T('Gleiten')`
 - `ART = 'G'`
 - `FELD = 'gleiten'`
 
@@ -182,6 +182,7 @@ Das Gleiten an einem gedrückten Ende.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.mauerwerk.knicken]]
 - [[opencivil.mauerwerk.lasten]]

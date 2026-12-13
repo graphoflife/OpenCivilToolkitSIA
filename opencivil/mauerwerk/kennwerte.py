@@ -23,6 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List, Mapping, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.material.mauerwerk import MINDESTWERTE, REFERENZ_MINDESTWERTE, VERBAND
 from opencivil.stabwerk.system import Meldung
 
@@ -53,8 +54,8 @@ def tabellenwerte(gebrauch: bool) -> Tuple[Tuple[str, str, int], ...]:
 
 def wertetitel(gebrauch: bool) -> str:
     """Wie die Tabelle heisst -- mit ``gebrauch`` nennt sie die Werte des Gebrauchs."""
-    return "Bemessungswerte" + (", für den Gebrauch die kennzeichnenden Moduln und φ"
-                                if gebrauch else "")
+    return (T("Bemessungswerte, für den Gebrauch die kennzeichnenden Moduln und φ") if gebrauch
+            else T("Bemessungswerte"))
 
 
 @dataclass(frozen=True)
@@ -100,6 +101,9 @@ def unter_mindestwerten(werte: Mapping[str, float], name: str) -> List[Meldung]:
     Je kennzeichnender Wert unter dem Mindestwert deklarierten Mauerwerks
     eine rote Meldung -- ``name`` ist der des Mauerwerks.
     """
-    return [Meldung(f"Das Mauerwerk «{name}» hat {kurz} = {werte[kurz]:g} N/mm² – "
-                    f"{REFERENZ_MINDESTWERTE} verlangt mindestens {mindest:g} N/mm².")
+    return [Meldung(T("Das Mauerwerk «{name}» hat {kurz} = {werte_kurz:g} N/mm² – "
+                      "{REFERENZ_MINDESTWERTE} verlangt mindestens {mindest:g} N/mm².",
+                      name=name, kurz=kurz, werte_kurz=werte[kurz],
+                      REFERENZ_MINDESTWERTE=REFERENZ_MINDESTWERTE,
+                      mindest=mindest))
             for kurz, _, mindest in MINDESTWERTE if werte[kurz] < mindest]

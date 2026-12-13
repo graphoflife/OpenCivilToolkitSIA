@@ -22,6 +22,7 @@ from __future__ import annotations
 from typing import Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, M, PROZENT
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.fachwerkmodell.grundstruktur import HOECHSTENS_KNOTEN
@@ -36,15 +37,15 @@ class Verfahren(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Verfahren.GROUND_STRUCTURE: "Ground Structure", Verfahren.SIMP: "SIMP"}[self]
+        return {Verfahren.GROUND_STRUCTURE: T("Ground Structure"), Verfahren.SIMP: "SIMP"}[self]
 
     @property
     def erklaerung(self) -> str:
         return {
-            Verfahren.GROUND_STRUCTURE: "Knoten in einem Raster, je zwei ein möglicher Stab – eine "
-                                        "lineare Optimierung wählt das leichteste Fachwerk",
-            Verfahren.SIMP: "Das Material verteilt sich zur steifsten Form – aus ihr liest das "
-                            "Werkzeug ein Fachwerk",
+            Verfahren.GROUND_STRUCTURE: T("Knoten in einem Raster, je zwei ein möglicher Stab – "
+                                          "eine lineare Optimierung wählt das leichteste Fachwerk"),
+            Verfahren.SIMP: T("Das Material verteilt sich zur steifsten Form – aus ihr liest das "
+                              "Werkzeug ein Fachwerk"),
         }[self]
 
 
@@ -52,29 +53,35 @@ def _felder(verfahren: Verfahren) -> Tuple[Feld, ...]:
     """Die Zahlen des Verfahrens: zuerst, was nur es hat, dann, was beide teilen."""
     if verfahren is Verfahren.SIMP:
         eigene = (
-            Feld("netzweite", "h", M, "Seite eines Elements", 2, beschriftung="Netzweite",
-                 schritt=0.05, hinweis=f"feiner gibt eine klarere Form und rechnet länger – mehr "
-                                       f"als {HOECHSTENS_ELEMENTE} Elemente rechnet das Werkzeug "
-                                       f"nicht"),
-            Feld("volumen", r"\bar{\rho}", PROZENT, "Anteil des Materials an der Fläche der Scheibe",
-                 0, beschriftung="Anteil Material", schritt=5,
-                 hinweis="so viel der Scheibe bekommt die Form – weniger gibt schlankere Stäbe"),
+            Feld("netzweite", "h", M, T("Seite eines Elements"), 2, beschriftung=T("Netzweite"),
+                 schritt=0.05, hinweis=T("feiner gibt eine klarere Form und rechnet länger – mehr"
+                                         " als {HOECHSTENS_ELEMENTE} Elemente rechnet das "
+                                         "Werkzeug nicht",
+                                         HOECHSTENS_ELEMENTE=HOECHSTENS_ELEMENTE)),
+            Feld("volumen", r"\bar{\rho}", PROZENT, T("Anteil des Materials an der Fläche der "
+                                                      "Scheibe"),
+                 0, beschriftung=T("Anteil Material"), schritt=5,
+                 hinweis=T("so viel der Scheibe bekommt die Form – weniger gibt schlankere Stäbe")),
         )
     else:
         eigene = (
-            Feld("rasterweite", "h", M, "Abstand der Knoten im Raster", 2, beschriftung="Rasterweite",
-                 schritt=0.05, hinweis=f"feiner sucht genauer und länger – mehr als "
-                                       f"{HOECHSTENS_KNOTEN} Knoten sucht das Werkzeug nicht"),
+            Feld("rasterweite", "h", M, T("Abstand der Knoten im Raster"), 2,
+                 beschriftung=T("Raster"
+                                                                                          "weite"),
+                 schritt=0.05, hinweis=T("feiner sucht genauer und länger – mehr als "
+                                         "{HOECHSTENS_KNOTEN} Knoten sucht das Werkzeug nicht",
+                                         HOECHSTENS_KNOTEN=HOECHSTENS_KNOTEN)),
         )
     return (*eigene,
-            Feld("w_Z", "w_Z", EINHEITSLOS, "Gewicht des Zugs gegenüber dem Druck", 2,
-                 beschriftung="Zug : Druck", schritt=0.1,
-                 hinweis="1: beide zählen gleich – grösser: das Fachwerk meidet Zug, kleiner: Druck"),
-            Feld("N_min", "N_{min}", PROZENT, "Kleinste Stabkraft, bezogen auf die grösste", 1,
-                 beschriftung="Kleinste Stabkraft", schritt=0.5,
-                 hinweis="dünnere Stäbe fallen weg, dann sucht die Optimierung das Gleichgewicht "
-                         "neu"))
+            Feld("w_Z", "w_Z", EINHEITSLOS, T("Gewicht des Zugs gegenüber dem Druck"), 2,
+                 beschriftung=T("Zug : Druck"), schritt=0.1,
+                 hinweis=T("1: beide zählen gleich – grösser: das Fachwerk meidet Zug, kleiner: "
+                           "Druck")),
+            Feld("N_min", "N_{min}", PROZENT, T("Kleinste Stabkraft, bezogen auf die grösste"), 1,
+                 beschriftung=T("Kleinste Stabkraft"), schritt=0.5,
+                 hinweis=T("dünnere Stäbe fallen weg, dann sucht die Optimierung das "
+                           "Gleichgewicht neu")))
 
 
 #: Die Zahlen der Verfahren, in der Maske eine Kachel, in der Herleitung ein Kasten.
-VORGABEN = (Gruppe("Verfahren", _felder, nach=("verfahren",)),)
+VORGABEN = (Gruppe(T("Verfahren"), _felder, nach=("verfahren",)),)

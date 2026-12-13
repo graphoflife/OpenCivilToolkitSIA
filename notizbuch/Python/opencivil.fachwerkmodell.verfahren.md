@@ -1,5 +1,5 @@
 ---
-erzeugt: 87316585212e
+erzeugt: 377004cd2dac
 art: modul
 tags: [modul]
 ---
@@ -61,11 +61,12 @@ Die Zahlen des Verfahrens: zuerst, was nur es hat, dann, was beide teilen.
 
 ## Konstanten
 
-- `VORGABEN = (Gruppe('Verfahren', _felder, nach=('verfahren',)),)` – Die Zahlen der Verfahren, in der Maske eine Kachel, in der Herleitung ein Kasten.
+- `VORGABEN = (Gruppe(T('Verfahren'), _felder, nach=('verfahren',)),)` – Die Zahlen der Verfahren, in der Maske eine Kachel, in der Herleitung ein Kasten.
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.fachwerkmodell.grundstruktur]]

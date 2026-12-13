@@ -1,5 +1,5 @@
 ---
-erzeugt: e94283cc8e5d
+erzeugt: bf05399f21fd
 art: modul
 tags: [modul]
 ---
@@ -241,6 +241,7 @@ Je Träger mit Höhe Moment und Querkraft seiner Stücke als Balken.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.feld]]
 - [[opencivil.decke.fem.belastung]]
 - [[opencivil.decke.fem.element]]

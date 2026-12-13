@@ -38,6 +38,7 @@ import math
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.matrix import Profilmatrix, Zerlegung
 from opencivil.stabwerk.verlauf import EbenesIntervall, ebener_verlauf
@@ -267,7 +268,8 @@ def statik(L: float, lasten: Sequence[Teillast]) -> List[EbenesIntervall]:
     stehen die Kräfte nicht im Gleichgewicht.
     """
     raster = [0.0]
-    for s in sorted(s for l in lasten for s in ((l.a, l.b) if isinstance(l, Streckenlast) else (l.a,))):
+    for s in sorted(s for l in lasten for s in ((l.a, l.b) if isinstance(l, Streckenlast) else (l.a,
+                                                                                                ))):
         if s - raster[-1] > GLEICH and L - s > GLEICH:
             raster.append(s)
     raster.append(L)
@@ -297,8 +299,8 @@ def statik(L: float, lasten: Sequence[Teillast]) -> List[EbenesIntervall]:
     M = teile[-1].M(L) - sum(l.M for l in am_ende)
     gesamt = sum(abs(l.summe) if isinstance(l, Streckenlast) else abs(l.P) for l in lasten)
     if abs(V) > 1e-6 * max(gesamt, 1.0) or abs(M) > 1e-6 * max(gesamt * max(L, 1.0), 1.0):
-        raise ArithmeticError(f"Der Durchlaufträger steht nicht im Gleichgewicht: am Ende V = {V:.6g} N, "
-                              f"M = {M:.6g} Nm.")
+        raise ArithmeticError(T("Der Durchlaufträger steht nicht im Gleichgewicht: am Ende V = "
+                                "{V:.6g} N, M = {M:.6g} Nm.", V=V, M=M))
     return teile
 
 

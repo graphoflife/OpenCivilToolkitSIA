@@ -1,5 +1,5 @@
 ---
-erzeugt: 49a2b3adfb42
+erzeugt: 544cd1c678e0
 art: modul
 tags: [modul]
 ---
@@ -350,6 +350,7 @@ Wo die Resultierende einer Streckenlast liegt, ab ihrem Anfang.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.aufteilung]]
 - [[opencivil.decke.baender]]
 - [[opencivil.decke.durchlauftraeger]]

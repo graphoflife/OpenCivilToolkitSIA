@@ -1,5 +1,5 @@
 ---
-erzeugt: 6ab0f1021152
+erzeugt: 5a22d7db4d28
 art: modul
 tags: [modul]
 ---
@@ -100,6 +100,7 @@ eine rote Meldung – `name` ist der des Mauerwerks.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.material.mauerwerk]]
 - [[opencivil.stabwerk.system]]
 

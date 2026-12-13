@@ -1,5 +1,5 @@
 ---
-erzeugt: 526541e95fdc
+erzeugt: b684d39431bd
 art: modul
 tags: [modul]
 ---
@@ -169,6 +169,7 @@ Die Achse des Systems, auf der eine Achse der Art liegt.
 ## Braucht
 
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.stabwerk.eben]]
 - [[opencivil.stabwerk.modell]]
 - [[opencivil.stabwerk.raum]]

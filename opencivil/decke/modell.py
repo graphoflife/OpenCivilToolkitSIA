@@ -26,6 +26,7 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Dict, List, Optional, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.decke.geometrie import Punkt
 
@@ -53,14 +54,14 @@ class Verfahren(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Verfahren.STREIFEN: "Streifenmethode", Verfahren.FEM: "FEM"}[self]
+        return {Verfahren.STREIFEN: T("Streifenmethode"), Verfahren.FEM: "FEM"}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Verfahren.STREIFEN: "Jede Last in Streifen zweier Richtungen, für die "
-                                    "Tragsicherheit",
-                Verfahren.FEM: "Die Platte linear elastisch und ungerissen, mit finiten "
-                               "Elementen – auch die Durchbiegung"}[self]
+        return {Verfahren.STREIFEN: T("Jede Last in Streifen zweier Richtungen, für die "
+                                      "Tragsicherheit"),
+                Verfahren.FEM: T("Die Platte linear elastisch und ungerissen, mit finiten "
+                                 "Elementen – auch die Durchbiegung")}[self]
 
 
 class Aufteilung(Wahl):
@@ -81,8 +82,8 @@ class Aufteilung(Wahl):
         return {Aufteilung.AUTOMATISCH: "Je Stelle nach ihren Lagern: zum nahen Rand, sonst "
                                         "mehr in die kürzere Spannweite (Folie 31) – mit "
                                         "Bändern durch die Stützen und an offenen Rändern",
-                Aufteilung.FEST: "Überall derselbe Anteil in Richtung 1 – ausser in den "
-                                 "Zonen"}[self]
+                Aufteilung.FEST: T("Überall derselbe Anteil in Richtung 1 – ausser in den "
+                                   "Zonen")}[self]
 
 
 @dataclass(frozen=True)

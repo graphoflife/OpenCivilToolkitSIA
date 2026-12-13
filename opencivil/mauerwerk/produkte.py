@@ -48,6 +48,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.mauerwerk.modell import TOLERANZ, Anforderung, Rechteck, Seitenrand, Sturzart, Wand
 from opencivil.stabwerk.system import Meldung
 
@@ -58,8 +59,7 @@ ANCOTECH = "Ancotech"
 #: Die Quellen, wie sie unter der Stückliste stehen -- die Zeilen nennen sie kurz.
 QUELLEN: Dict[str, str] = {
     AGZ: "AGZ, Stahlton Sturzbrett, Technische Daten (www.agz.ch)",
-    HANDBUCH: "Ziegelindustrie Schweiz, Mauerwerkshandbuch 02/2020 "
-              "(handbuch.ziegelindustrie.ch)",
+    HANDBUCH: "Ziegelindustrie Schweiz, Mauerwerkshandbuch 02/2020 (handbuch.ziegelindustrie.ch)",
     ANCOTECH: "Ancotech, MURINOX Lagerfugenbewehrung (www.ancotech.ch)",
 }
 
@@ -235,13 +235,15 @@ def _sturzbretter(liste: Stueckliste, wand: Wand, t: float) -> None:
     formate = bretter(t)
     if not formate:
         liste.meldungen.append(Meldung(
-            f"Für t_w = {t * 1e3:.0f} mm gibt es kein Sturzbrett: das schmalste ist "
-            f"{STURZBRETTER[0].breite * 1e3:.0f} mm breit.", fehler=False))
+            T("Für t_w = {t:.0f} mm gibt es kein Sturzbrett: das schmalste ist "
+              "{sturzbretter_breite:.0f} mm breit.",
+              t=t * 1000.0, sturzbretter_breite=STURZBRETTER[0].breite * 1000.0), fehler=False))
         return
     gedeckt = sum(f.breite for f in formate)
     if t - gedeckt > LUECKE + 1e-9:
         liste.meldungen.append(Meldung(
-            f"Die Sturzbretter decken {gedeckt * 1e3:.0f} der {t * 1e3:.0f} mm der Wand.",
+            T("Die Sturzbretter decken {gedeckt:.0f} der {t:.0f} mm der Wand.",
+              gedeckt=gedeckt * 1000.0, t=t * 1000.0),
             fehler=False))
     namen = [f.name for f in formate]
     produkt = ("Stahlton-Sturzbrett " + (namen[0] if len(set(namen)) == 1 else " + ".join(namen)))
@@ -249,28 +251,30 @@ def _sturzbretter(liste: Stueckliste, wand: Wand, t: float) -> None:
         b = o.rechteck.breite
         if o.a < AUFLAGER - 1e-9:
             liste.meldungen.append(Meldung(
-                f"{o.name}: Das Sturzbrett liegt je Seite nur a = {o.a * 1e3:.0f} mm auf; "
-                f"verlangt sind {AUFLAGER * 1e3:.0f} mm (Handbuch, S. 21)."))
+                T("{o.name}: Das Sturzbrett liegt je Seite nur a = {o_a:.0f} mm auf; verlangt "
+                  "sind {auflager:.0f} mm (Handbuch, S. 21).",
+                  o=o, o_a=o.a * 1000.0, auflager=AUFLAGER * 1000.0)))
         erforderlich = b + 2.0 * o.a
         L, bestellt = laenge(formate, erforderlich)
         if L is None:
             liste.meldungen.append(Meldung(
-                f"{o.name}: Kein Sturzbrett ist {erforderlich:.2f} m lang – b + 2·a mit "
-                f"b = {b:.2f} m.", fehler=False))
+                T("{o.name}: Kein Sturzbrett ist {erforderlich:.2f} m lang – b + 2·a mit b = "
+                  "{b:.2f} m.", o=o, erforderlich=erforderlich, b=b), fehler=False))
             continue
         if bestellt:
             liste.meldungen.append(Meldung(
-                f"{o.name}: {L:.2f} m lang gibt es das Sturzbrett nur auf schriftliche "
-                f"Bestellung (AGZ).", fehler=False))
+                T("{o.name}: {L:.2f} m lang gibt es das Sturzbrett nur auf schriftliche "
+                  "Bestellung (AGZ).", o=o, L=L), fehler=False))
         liste.zeilen.append(Zeile(
             produkt=produkt, ort=o.name, masse=f"L = {L:.2f} m",
-            menge=f"{len(formate)} Stück", gewicht=sum(f.gewicht for f in formate) * L,
+            menge=T("{len_formate} Stück", len_formate=len(formate)),
+                                  gewicht=sum(f.gewicht for f in formate) * L,
             quelle=f"{AGZ}; {HANDBUCH}, S. 21"))
     liste.meldungen.append(Meldung(
-        "Über den Sturzbrettern trägt das Mauerwerk mit: dort auch die Stossfugen voll "
-        "vermörteln (SIA 266:2015, 5.3.4; Handbuch, S. 21) und die Bretter, bis die "
-        f"Übermauerung trägt, höchstens alle {UNTERSTELLEN:.2f} m unterstellen "
-        "(Handbuch, S. 21).", fehler=False))
+        T("Über den Sturzbrettern trägt das Mauerwerk mit: dort auch die Stossfugen voll "
+          "vermörteln (SIA 266:2015, 5.3.4; Handbuch, S. 21) und die Bretter, bis die "
+          "Übermauerung trägt, höchstens alle {UNTERSTELLEN:.2f} m unterstellen (Handbuch, S. "
+          "21).", UNTERSTELLEN=UNTERSTELLEN), fehler=False))
 
 
 def _strecken(wand: Wand, flaeche: Rechteck) -> List[Tuple[float, float, float, List[str]]]:
@@ -304,22 +308,24 @@ def _lagerfugen(liste: Stueckliste, wand: Wand, flaeche: Rechteck, t: float) -> 
     if wand.anforderung is Anforderung.HOCH:
         if not MURINOX_DICKEN[0] - 1e-9 <= t <= MURINOX_DICKEN[1] + 1e-9:
             liste.meldungen.append(Meldung(
-                f"Murinox gibt es für Wände von {MURINOX_DICKEN[0] * 1e3:.0f} bis "
-                f"{MURINOX_DICKEN[1] * 1e3:.0f} mm (Ancotech), nicht für "
-                f"t_w = {t * 1e3:.0f} mm.", fehler=False))
+                T("Murinox gibt es für Wände von {murinox_dicken:.0f} bis {murinox_dicken2:.0f} "
+                  "mm (Ancotech), nicht für t_w = {t:.0f} mm.",
+                  murinox_dicken=MURINOX_DICKEN[0] * 1000.0, murinox_dicken2=MURINOX_DICKEN[1] *
+                  1000.0, t=t * 1000.0), fehler=False))
             return
         produkt, je_meter = f"MURINOX für {t * 1e3:.0f} mm, Edelstahl", None
         quelle = f"{ANCOTECH}; {HANDBUCH}, S. 35"
         liste.meldungen.append(Meldung(
-            "Edelstahl, weil die Wand mit hoher Anforderung im Gebrauch als bewittert gilt "
-            "– nach Vorgabe, nicht nachgeschlagen; dort rät SIA 266:2015, 5.2.2.2 zu nicht "
-            "rostendem Stahl.", fehler=False))
+            T("Edelstahl, weil die Wand mit hoher Anforderung im Gebrauch als bewittert gilt – "
+              "nach Vorgabe, nicht nachgeschlagen; dort rät SIA 266:2015, 5.2.2.2 zu nicht "
+              "rostendem Stahl."), fehler=False))
     else:
         passend = [m for m in MURFOR if m.breite <= t - 2.0 * DECKUNG + 1e-9]
         if not passend:
             liste.meldungen.append(Meldung(
-                f"Für t_w = {t * 1e3:.0f} mm ist Murfor zu breit: neben dem Stab braucht es "
-                f"je Seite {DECKUNG * 1e3:.0f} mm Mörtel (SIA 266:2015, 5.2.2.3).", fehler=False))
+                T("Für t_w = {t:.0f} mm ist Murfor zu breit: neben dem Stab braucht es je Seite "
+                  "{deckung:.0f} mm Mörtel (SIA 266:2015, 5.2.2.3).",
+                  t=t * 1000.0, deckung=DECKUNG * 1000.0), fehler=False))
             return
         m = max(passend, key=lambda m: (m.breite, m.draht))
         produkt, je_meter = f"{m.name}, feuerverzinkt", m.gewicht
@@ -331,9 +337,9 @@ def _lagerfugen(liste: Stueckliste, wand: Wand, flaeche: Rechteck, t: float) -> 
             menge=f"{stueck} {'Stab' if stueck == 1 else 'Stäbe'} à {STAB:.2f} m",
             gewicht=None if je_meter is None else stueck * STAB * je_meter, quelle=quelle))
     liste.meldungen.append(Meldung(
-        f"Die Lagerfugenbewehrung liegt in der Lagerfuge unter jeder Brüstung und reicht "
-        f"{UEBERSTAND:.1f} m beidseitig über die Öffnung hinaus, die Stäbe ohne Übergreifen "
-        f"gezählt – nach Vorgabe, nicht nachgeschlagen.", fehler=False))
+        T("Die Lagerfugenbewehrung liegt in der Lagerfuge unter jeder Brüstung und reicht "
+          "{UEBERSTAND:.1f} m beidseitig über die Öffnung hinaus, die Stäbe ohne Übergreifen "
+          "gezählt – nach Vorgabe, nicht nachgeschlagen.", UEBERSTAND=UEBERSTAND), fehler=False))
 
 
 def _anker(liste: Stueckliste, wand: Wand) -> None:
@@ -342,18 +348,20 @@ def _anker(liste: Stueckliste, wand: Wand) -> None:
                if rand is Seitenrand.GEHALTEN]
     for seite in raender:
         liste.zeilen.append(Zeile(
-            produkt="Anschlussanker AM, AB oder AS", ort=f"Rand {seite}",
-            masse=f"L = {ANKERLAENGE * 1e3:.0f} mm", menge=f"{ANKER_JE_RAND} Stück",
+            produkt=T("Anschlussanker AM, AB oder AS"), ort=T("Rand {seite}", seite=seite),
+            masse=f"L = {ANKERLAENGE * 1e3:.0f} mm", menge=T("{ANKER_JE_RAND} Stück",
+                                                             ANKER_JE_RAND=ANKER_JE_RAND),
             gewicht=None, quelle=f"{HANDBUCH}, S. 30 und 67"))
     if raender:
         typen = "; ".join(f"{typ} {wo}, V = {v:.1f} kN, Z = {z:.1f} kN"
                           for typ, wo, v, z in ANKER)
         liste.meldungen.append(Meldung(
-            "Anker braucht ein Rand, der an eine schon stehende Wand oder Stütze stösst; ist "
-            "er mit ihr im Verband gemauert, braucht es keine. Zulässig sind je Anker: "
-            f"{typen} – Lasten des Gebrauchs, kein Widerstand der Bemessung; die Anker sind "
-            "nicht nachgewiesen.",
+            T("Anker braucht ein Rand, der an eine schon stehende Wand oder Stütze stösst; ist er"
+              " mit ihr im Verband gemauert, braucht es keine. Zulässig sind je Anker: {typen} – "
+              "Lasten des Gebrauchs, kein Widerstand der Bemessung; die Anker sind nicht "
+              "nachgewiesen.", typen=typen),
             fehler=False))
         liste.meldungen.append(Meldung(
-            f"Je Rand {ANKER_JE_RAND} Anker, {ANKERLAENGE * 1e3:.0f} mm lang, weil die Wand als "
-            "ein Geschoss gilt – nach Vorgabe, nicht nachgeschlagen.", fehler=False))
+            T("Je Rand {ANKER_JE_RAND} Anker, {ankerlaenge:.0f} mm lang, weil die Wand als ein "
+              "Geschoss gilt – nach Vorgabe, nicht nachgeschlagen.",
+              ANKER_JE_RAND=ANKER_JE_RAND, ankerlaenge=ANKERLAENGE * 1000.0), fehler=False))

@@ -27,6 +27,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
@@ -55,10 +56,10 @@ class Halt(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Halt.XY: "Fest in x und in y – ein festes Lager.",
-                Halt.X: "Fest nur in x – in y verschieblich.",
-                Halt.Y: "Fest nur in y – in x verschieblich, wie ein Rollenlager auf "
-                        "waagrechtem Grund."}[self]
+        return {Halt.XY: T("Fest in x und in y – ein festes Lager."),
+                Halt.X: T("Fest nur in x – in y verschieblich."),
+                Halt.Y: T("Fest nur in y – in x verschieblich, wie ein Rollenlager auf "
+                          "waagrechtem Grund.")}[self]
 
 
 @dataclass(frozen=True)

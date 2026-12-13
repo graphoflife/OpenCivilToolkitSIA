@@ -1,5 +1,5 @@
 ---
-erzeugt: 873365e37915
+erzeugt: 52d42841519e
 art: modul
 tags: [modul]
 ---
@@ -452,6 +452,7 @@ Ob sich zwei Flächen aus konvexen Stücken mehr als berühren.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.durchlauftraeger]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.modell]]

@@ -53,6 +53,7 @@ from dataclasses import dataclass
 from typing import Callable, Dict, List, Mapping, Optional, Tuple
 
 from opencivil.core.einheiten import EINHEITSLOS, MIO_MM4, MM, MM2, Einheit, Groesse
+from opencivil.core.sprache import T
 from opencivil.querschnitt.vorlagen import Mass, kreispunkte, rechteckpunkte, t_punkte, t_pruefen
 
 Masse = Mapping[str, float]
@@ -145,22 +146,22 @@ def rechtecktorsion(t: Groesse, s: Groesse) -> Groesse:
 
 
 def formel_a(name: str, vorlage: str, funktion) -> Kennformel:
-    return Kennformel("A", "A", MM2, 0, "Querschnittsfläche", vorlage, funktion,
+    return Kennformel("A", "A", MM2, 0, T("Querschnittsfläche"), vorlage, funktion,
                       f"Fläche eines {name}")
 
 
 def formel_iy(name: str, vorlage: str, funktion) -> Kennformel:
-    return Kennformel("I_y", "I_y", MIO_MM4, 2, "Flächenträgheitsmoment um y", vorlage, funktion,
+    return Kennformel("I_y", "I_y", MIO_MM4, 2, T("Flächenträgheitsmoment um y"), vorlage, funktion,
                       f"Flächenträgheitsmoment eines {name}")
 
 
 def formel_iz(name: str, vorlage: str, funktion) -> Kennformel:
-    return Kennformel("I_z", "I_z", MIO_MM4, 2, "Flächenträgheitsmoment um z", vorlage, funktion,
+    return Kennformel("I_z", "I_z", MIO_MM4, 2, T("Flächenträgheitsmoment um z"), vorlage, funktion,
                       f"Flächenträgheitsmoment eines {name} um z")
 
 
 def formel_it(name: str, vorlage: str, funktion) -> Kennformel:
-    return Kennformel("I_T", "I_T", MIO_MM4, 2, "Torsionsträgheitsmoment", vorlage, funktion,
+    return Kennformel("I_T", "I_T", MIO_MM4, 2, T("Torsionsträgheitsmoment"), vorlage, funktion,
                       f"Torsionsträgheitsmoment eines {name}")
 
 
@@ -177,10 +178,11 @@ def _seiten(name: str, teil: str, nummer: str, a: Seite, b: Seite) -> Tuple[Kenn
     (za, ra), (zb, rb) = a, b
     wo = f" {teil}" if teil else ""
     return tuple(
-        Kennformel(f"{zeichen}{nummer}", f"{zeichen}{nummer}", MM, 1, f"{wort} Seite{wo}",
+        Kennformel(f"{zeichen}{nummer}", f"{zeichen}{nummer}", MM, 1, T("{wort} Seite{wo}",
+                                                                        wort=wort, wo=wo),
                    rf"\{wahl.__name__}\left({za}, {zb}\right)",
                    lambda wahl=wahl, **m: wahl(ra(m), rb(m)), f"{wort} Seite{wo} eines {name}")
-        for zeichen, wort, wahl in (("t", "Kürzere", min), ("s", "Längere", max)))
+        for zeichen, wort, wahl in (("t", T("Kürzere"), min), ("s", T("Längere"), max)))
 
 
 def _torsion(name: str, teile: Tuple[Tuple[int, str], ...]) -> Kennformel:
@@ -208,16 +210,16 @@ def _wie_um_y(name: str) -> Tuple[Kennformel, Kennformel]:
 
 #: Rechteck: b breit, h hoch.
 RECHTECK = Stabvorlage(
-    schluessel="rechteck", name="Rechteck",
-    masse=(Mass("b", "b", "Breite", 300.0), Mass("h", "h", "Höhe", 600.0)),
+    schluessel="rechteck", name=T("Rechteck"),
+    masse=(Mass("b", "b", T("Breite"), 300.0), Mass("h", "h", T("Höhe"), 600.0)),
     formeln=(
-        formel_a("Rechtecks", r"@b \cdot @h", lambda b, h: b * h),
-        formel_iy("Rechtecks", r"\frac{@b \cdot \left(@h\right)^{3}}{12}",
+        formel_a(T("Rechtecks"), r"@b \cdot @h", lambda b, h: b * h),
+        formel_iy(T("Rechtecks"), r"\frac{@b \cdot \left(@h\right)^{3}}{12}",
             lambda b, h: b * h ** 3 / 12.0),
-        formel_iz("Rechtecks", r"\frac{@h \cdot \left(@b\right)^{3}}{12}",
+        formel_iz(T("Rechtecks"), r"\frac{@h \cdot \left(@b\right)^{3}}{12}",
             lambda b, h: h * b ** 3 / 12.0),
-        *_seiten("Rechtecks", "", "", ("@b", lambda m: m["b"]), ("@h", lambda m: m["h"])),
-        _torsion("Rechtecks", ((1, ""),)),
+        *_seiten(T("Rechtecks"), "", "", ("@b", lambda m: m["b"]), ("@h", lambda m: m["h"])),
+        _torsion(T("Rechtecks"), ((1, ""),)),
     ),
     pruefung=lambda m: None,
     umriss=lambda m: [rechteckpunkte(m["b"], m["h"])],
@@ -225,14 +227,14 @@ RECHTECK = Stabvorlage(
 
 #: Kreis: Durchmesser d.
 KREIS = Stabvorlage(
-    schluessel="kreis", name="Kreis",
-    masse=(Mass("d", "d", "Durchmesser", 400.0),),
+    schluessel="kreis", name=T("Kreis"),
+    masse=(Mass("d", "d", T("Durchmesser"), 400.0),),
     formeln=(
-        formel_a("Kreises", r"\frac{\pi \cdot \left(@d\right)^{2}}{4}",
+        formel_a(T("Kreises"), r"\frac{\pi \cdot \left(@d\right)^{2}}{4}",
                  lambda d: math.pi * d ** 2 / 4.0),
-        formel_iy("Kreises", r"\frac{\pi \cdot \left(@d\right)^{4}}{64}",
+        formel_iy(T("Kreises"), r"\frac{\pi \cdot \left(@d\right)^{4}}{64}",
             lambda d: math.pi * d ** 4 / 64.0),
-        *_wie_um_y("Kreises"),
+        *_wie_um_y(T("Kreises")),
     ),
     pruefung=lambda m: None,
     umriss=lambda m: [kreispunkte((m["d"] / 2, m["d"] / 2), m["d"] / 2)],
@@ -240,8 +242,8 @@ KREIS = Stabvorlage(
 
 #: Kreisring: aussen D, Wand t.
 KREISRING = Stabvorlage(
-    schluessel="kreisring", name="Kreisring",
-    masse=(Mass("D", "D", "Aussendurchmesser", 300.0), Mass("t", "t", "Wanddicke", 20.0)),
+    schluessel="kreisring", name=T("Kreisring"),
+    masse=(Mass("D", "D", T("Aussendurchmesser"), 300.0), Mass("t", "t", T("Wanddicke"), 20.0)),
     formeln=(
         formel_a("Kreisrings",
                  r"\frac{\pi \cdot \left(\left(@D\right)^{2} - \left(@D - 2 \cdot @t\right)^{2}\right)}{4}",
@@ -259,9 +261,9 @@ KREISRING = Stabvorlage(
 
 #: Rechteckrohr: b breit, h hoch, Wand t ringsum.
 RECHTECKROHR = Stabvorlage(
-    schluessel="rechteckrohr", name="Rechteckrohr",
-    masse=(Mass("b", "b", "Breite", 200.0), Mass("h", "h", "Höhe", 300.0),
-           Mass("t", "t", "Wanddicke", 12.0)),
+    schluessel="rechteckrohr", name=T("Rechteckrohr"),
+    masse=(Mass("b", "b", T("Breite"), 200.0), Mass("h", "h", T("Höhe"), 300.0),
+           Mass("t", "t", T("Wanddicke"), 12.0)),
     formeln=(
         formel_a("Rechteckrohrs",
                  r"@b \cdot @h - \left(@b - 2 \cdot @t\right) \cdot \left(@h - 2 \cdot @t\right)",
@@ -291,13 +293,14 @@ RECHTECKROHR = Stabvorlage(
 #: T-Querschnitt, Flansch oben: b breit, h hoch, Steg b_w, Flansch h_f.
 T_QUERSCHNITT = Stabvorlage(
     schluessel="t", name="T-Querschnitt",
-    masse=(Mass("b", "b", "Flanschbreite", 1000.0), Mass("h", "h", "Höhe", 600.0),
-           Mass("b_w", "b_w", "Stegbreite", 300.0), Mass("h_f", "h_f", "Flanschdicke", 200.0)),
+    masse=(Mass("b", "b", T("Flanschbreite"), 1000.0), Mass("h", "h", T("Höhe"), 600.0),
+           Mass("b_w", "b_w", T("Stegbreite"), 300.0), Mass("h_f", "h_f", T("Flanschdicke"),
+                                                            200.0)),
     formeln=(
         formel_a("T-Querschnitts", r"@b \cdot @h_f + @b_w \cdot \left(@h - @h_f\right)",
                  lambda b, h, b_w, h_f: b * h_f + b_w * (h - h_f)),
         Kennformel(
-            "z_S", "z_S", MM, 1, "Abstand des Schwerpunkts vom oberen Rand",
+            "z_S", "z_S", MM, 1, T("Abstand des Schwerpunkts vom oberen Rand"),
             r"\frac{@b \cdot \left(@h_f\right)^{2} / 2 + @b_w \cdot \left(@h - @h_f\right) \cdot "
             r"\left(@h + @h_f\right) / 2}{@A}",
             lambda b, h, b_w, h_f, A: (b * h_f ** 2 / 2.0 + b_w * (h - h_f) * (h + h_f) / 2.0) / A,
@@ -327,8 +330,8 @@ T_QUERSCHNITT = Stabvorlage(
 #: Doppel-T, symmetrisch: b breit, h hoch, Flansche t_f, Steg t_w.
 DOPPEL_T = Stabvorlage(
     schluessel="doppel_t", name="Doppel-T",
-    masse=(Mass("b", "b", "Flanschbreite", 200.0), Mass("h", "h", "Höhe", 400.0),
-           Mass("t_f", "t_f", "Flanschdicke", 16.0), Mass("t_w", "t_w", "Stegdicke", 9.0)),
+    masse=(Mass("b", "b", T("Flanschbreite"), 200.0), Mass("h", "h", T("Höhe"), 400.0),
+           Mass("t_f", "t_f", T("Flanschdicke"), 16.0), Mass("t_w", "t_w", T("Stegdicke"), 9.0)),
     formeln=(
         formel_a("Doppel-T-Querschnitts",
                  r"2 \cdot @b \cdot @t_f + @t_w \cdot \left(@h - 2 \cdot @t_f\right)",
@@ -361,9 +364,10 @@ DOPPEL_T = Stabvorlage(
 
 #: Trapez: oben b_o, unten b_u, h hoch.
 TRAPEZ = Stabvorlage(
-    schluessel="trapez", name="Trapez",
-    masse=(Mass("b_o", "b_o", "Breite oben", 400.0), Mass("b_u", "b_u", "Breite unten", 250.0),
-           Mass("h", "h", "Höhe", 500.0)),
+    schluessel="trapez", name=T("Trapez"),
+    masse=(Mass("b_o", "b_o", T("Breite oben"), 400.0), Mass("b_u", "b_u", T("Breite unten"),
+                                                             250.0),
+           Mass("h", "h", T("Höhe"), 500.0)),
     formeln=(
         formel_a("Trapezes", r"\frac{\left(@b_o + @b_u\right) \cdot @h}{2}",
                  lambda b_o, b_u, h: (b_o + b_u) * h / 2.0),

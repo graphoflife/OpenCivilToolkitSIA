@@ -1,5 +1,5 @@
 ---
-erzeugt: a49ac57fa497
+erzeugt: 8b8d7b4e2996
 art: modul
 tags: [modul]
 ---
@@ -179,6 +179,7 @@ N/m² der Wand, null ohne. Siehe Dateikopf.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.mauerwerk.modell]]
 
 ## Gebraucht von

@@ -84,6 +84,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.art import Art, Werte
 from opencivil.stabwerk.matrix import Profilmatrix, Zerlegung, nummerierung
@@ -102,10 +103,10 @@ __all__ = ["SUMMEN", "UNBESTIMMT", "Ergebnis", "Fall", "Meldung", "Ort", "Teilst
 TEILE_HOECHSTENS = round(32 / st.TEILUNG)
 
 #: Was an einem Knoten steht, dessen Drehung gestrichen ist.
-UNBESTIMMT = "Verdrehung nicht bestimmbar, da keine Steifigkeit"
+UNBESTIMMT = T("Verdrehung nicht bestimmbar, da keine Steifigkeit")
 
 #: Was unter den Lagerkraeften steht, wenn Linienlager oder Bettung dabei sind.
-SUMMEN = "Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung."
+SUMMEN = T("Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursprung.")
 
 
 
@@ -599,7 +600,7 @@ class _Rechnung:
                 ort.drehung.append(len(namen))
                 namen.append(_name("φ", ort.name, achse, self.art.drehungen))
             for t, ende in an_ort[name]:
-                wort = "Anfang" if ende == "a" else "Ende"
+                wort = T("Anfang") if ende == "a" else T("Ende")
                 for achse, traegt in ((0, t.torsion), (1, t.biegung_z), (2, t.biegung_y)):
                     if traegt:
                         t.gelenkindizes[ende, achse] = len(namen)

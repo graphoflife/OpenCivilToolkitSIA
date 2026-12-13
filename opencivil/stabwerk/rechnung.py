@@ -70,6 +70,7 @@ from opencivil.core.einheiten import (
 )
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.wert import Quelle, WertDef
 from opencivil.material.arten import rollen
 from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff, Baustoffart, mit_index
@@ -120,10 +121,10 @@ class Materialkennwert:
 E_MODUL = Materialkennwert("E", "E", N_PRO_MM2, "E-Modul", "modul", 1000.0)
 
 #: Fuer das Eigengewicht.
-DICHTE = Materialkennwert("rho", r"\rho", KG_PRO_M3, "Dichte", "dichte", 50.0)
+DICHTE = Materialkennwert("rho", r"\rho", KG_PRO_M3, T("Dichte"), "dichte", 50.0)
 
 #: Fuer die Torsion, nur im Raum.
-SCHUBMODUL = Materialkennwert("G", "G", N_PRO_MM2, "Schubmodul", "schubmodul", 1000.0)
+SCHUBMODUL = Materialkennwert("G", "G", N_PRO_MM2, T("Schubmodul"), "schubmodul", 1000.0)
 
 
 def stoffkennwerte(kennwerte: Sequence[Materialkennwert]) -> Dict[Baustoffart, Dict[str, str]]:
@@ -160,7 +161,7 @@ class Steifigkeitsformel:
     """Ein Kennwert des Querschnitts: ``A``, ``I``, ``I_T`` ..."""
 
 
-DEHNSTEIFIGKEIT = Steifigkeitsformel("EA", MN, "Dehnsteifigkeit", "E", "A")
+DEHNSTEIFIGKEIT = Steifigkeitsformel("EA", MN, T("Dehnsteifigkeit"), "E", "A")
 
 
 @dataclass(frozen=True)
@@ -268,10 +269,11 @@ class Systembefund:
                 wo = f"{ort.stab} bei {ort.stelle:.3f} m"
             zeilen.append(Lagerkraft(wo, tuple(werte), knoten=ort.knoten))
         for stab, werte in fall.linienlast.items():
-            zeilen.append(Lagerkraft(f"{stab}: Lasten geradewegs ins Linienlager",
+            zeilen.append(Lagerkraft(T("{stab}: Lasten geradewegs ins Linienlager", stab=stab),
                                      tuple(werte), summe=True))
         for stab, werte in fall.bettung.items():
-            zeilen.append(Lagerkraft(f"{stab}: Bettung, Summe", tuple(werte), summe=True))
+            zeilen.append(Lagerkraft(T("{stab}: Bettung, Summe", stab=stab), tuple(werte),
+                                     summe=True))
         return zeilen
 
 
@@ -385,7 +387,7 @@ class Stabwerksrechnung(Rechenobjekt):
                 gestrichen.setdefault(q, []).append(stab)
         for q in self.querschnitte:
             if q.kennung in gestrichen:
-                self.meldungen.append(Meldung(f"Querschnitt «{q.name}»: {q.fehler}",
+                self.meldungen.append(Meldung(T("Querschnitt «{q.name}»: {q.fehler}", q=q),
                                               (q.kennung, *gestrichen[q.kennung]), True))
 
         benutzt: Dict[Tuple[str, str], Stabmaterial] = {}
@@ -445,7 +447,7 @@ class Stabwerksrechnung(Rechenobjekt):
 
     def _erdbeschleunigung(self) -> str:
         """``g`` als Vorgabe des Systems -- seine Wert-ID."""
-        d = self._def("g", "g", M_PRO_S2, "Erdbeschleunigung", 0)
+        d = self._def("g", "g", M_PRO_S2, T("Erdbeschleunigung"), 0)
         self.berechnungen.append(Vorgabe(
             id=d.id, ausgabe=d, groesse=ERDBESCHLEUNIGUNG, abschnitt=self.abschnitt(QUERSCHNITTE),
             titel="Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)"))
@@ -482,7 +484,7 @@ class Stabwerksrechnung(Rechenobjekt):
         if g is None:
             return Steifigkeit(querschnitt=q, material=m.kennung, werte=werte, mit_eq=mit_eq)
         d_g = self._def(wo + "g_k", mit_index("g_k", index), KN_PRO_M,
-                        f"Eigengewicht je Meter, {name}, {m.name}", 2)
+                        T("Eigengewicht je Meter, {name}, {m.name}", name=name, m=m), 2)
         self.berechnungen.append(Formel(
             id=d_g.id, ausgabe=d_g, funktion=_gewicht_je_meter,
             vorlage=r"@rho \cdot @g \cdot @A",
@@ -579,7 +581,8 @@ class Stabwerksrechnung(Rechenobjekt):
                       if quer == q and m.vom_querschnitt]
             if befund.stelle is None and staebe:
                 name = next(x.name for x in self.querschnitte if x.kennung == q)
-                meldungen.append(Meldung(f"Querschnitt «{name}»: kein E_eq – {befund.grund}",
+                meldungen.append(Meldung(T("Querschnitt «{name}»: kein E_eq – {befund.grund}",
+                                           name=name, befund=befund),
                                          (q, *staebe), True))
         return meldungen
 
@@ -612,9 +615,10 @@ class Stabwerksrechnung(Rechenobjekt):
 class Balkensystem(Stabwerksrechnung):
     """Ein ebenes Balkensystem, fertig fuer das Rechenwerk."""
 
-    WAS = "Balkensystem"
+    WAS = T("Balkensystem")
     KENNWERTE = EBEN
-    STEIFIGKEITEN = (DEHNSTEIFIGKEIT, Steifigkeitsformel("EI", KNM2, "Biegesteifigkeit", "E", "I"))
+    STEIFIGKEITEN = (DEHNSTEIFIGKEIT, Steifigkeitsformel("EI", KNM2, T("Biegesteifigkeit"), "E",
+                                                         "I"))
     MATERIALKENNWERTE = (E_MODUL, DICHTE)
     ART = EBENE
 
@@ -630,9 +634,9 @@ class Balkensystem3d(Stabwerksrechnung):
     KENNWERTE = RAEUMLICH
     STEIFIGKEITEN = (
         DEHNSTEIFIGKEIT,
-        Steifigkeitsformel("EI_y", KNM2, "Biegesteifigkeit um y", "E", "I_y"),
-        Steifigkeitsformel("EI_z", KNM2, "Biegesteifigkeit um z", "E", "I_z"),
-        Steifigkeitsformel("GI_T", KNM2, "Torsionssteifigkeit", "G", "I_T"),
+        Steifigkeitsformel("EI_y", KNM2, T("Biegesteifigkeit um y"), "E", "I_y"),
+        Steifigkeitsformel("EI_z", KNM2, T("Biegesteifigkeit um z"), "E", "I_z"),
+        Steifigkeitsformel("GI_T", KNM2, T("Torsionssteifigkeit"), "G", "I_T"),
     )
     MATERIALKENNWERTE = (E_MODUL, DICHTE, SCHUBMODUL)
     ART = RAUM

@@ -48,7 +48,19 @@ Entschieden (Benutzer, 2026-12-12):
             «#» für die Schicht in `core/vorgaben.py` (mit Pfahl und Setzung)
       - [x] nachweis: Vorlagen und übersetzt (2026-12-13)
       - [x] Querschnittsanalyse (querschnitt, stahlprofile, spannungsanalyse,
-            verbund, stahlbau, bewehrungssuche): Vorlagen (2026-12-13)
+            verbund, stahlbau, bewehrungssuche): Vorlagen und übersetzt (2026-12-13)
+      - [x] Balkensystem, Decke, Mauerwerk, Fachwerkmodell, Erdbeben (stabwerk,
+            decke, mauerwerk, fachwerkmodell, erdbeben): Vorlagen und übersetzt
+            (2026-12-13); die Herleitung der Decke (`decke/herleitung.py`)
+            kommt ganz in Schritt 8
+      - [ ] Einzelne Wörter, die der Zähler nicht als Ort meldete und die darum
+            noch deutsch eingesetzt werden: «schlaff» (Spannglied),
+            «charakteristisch» (`gesetzwahl.py`), «T-Balken», «Doppel-T»
+            (`querschnitt/vorlagen.py`), «links»/«rechts», «verschieben und
+            drehen», «{verband}» im Mauerwerk, «{mit}» im Fachwerkmodell,
+            «Bauwerksklasse II und Zone 3a» im Erdbeben; «{n}. Lage
+            {art.beschriftung}» gibt en «layer 1 Basic reinforcement» mit
+            grossem Wort mitten im Satz
       - [ ] Fürs Gegenlesen vor 1.2, von den Helfern gemeldet: «Bemessungswert»
             heisst in den SIA-Normen wohl «valeur de calcul» – das Lexikon
             sagt «valeur de dimensionnement», «valore di dimensionamento»;
@@ -64,7 +76,13 @@ Entschieden (Benutzer, 2026-12-12):
             sheeting» frei) und «Ebene» der Dehnung (it «piano» ist das
             Geschoss); «Stab» als Bewehrungsstab steht en/it frei («bars»,
             «barre»). Die Stufen der Rissanforderung fr/it («accrue», «élevée»)
-            an der SIA 262 in Französisch und Italienisch prüfen
+            an der SIA 262 in Französisch und Italienisch prüfen. Ebenso an
+            SIA 266 und 261: «Verbandmauerwerk» (appareillée, ammorsata),
+            «Überbindemass» (recouvrement), «Stockwerksverschiebung»
+            (déplacement relatif d’étage, spostamento di interpiano),
+            «Vordehnung» (prestrain, pré-allongement); «Ground Structure» heisst
+            en «layout optimisation», weil «ground» und «structure» Wörter des
+            Lexikons sind
 - [ ] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen
 - [ ] 7.7 Claude und das Programm
 - [ ] 7.8 Beispiele und «Wasser»

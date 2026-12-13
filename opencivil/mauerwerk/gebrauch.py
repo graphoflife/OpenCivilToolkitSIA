@@ -55,6 +55,7 @@ from typing import TYPE_CHECKING, List, Optional
 from opencivil.core.einheiten import M, Groesse
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
@@ -94,10 +95,10 @@ class _Gebrauchsnachweis(Wandnachweis):
         """l_w, t_w, E_xk, G_k und φ -- die Moduln der Wand, im Verband mit dem Faktor."""
         w = befund.werte
         return [zw.laenge("l_w", "l_w", pf.b, "Breite des Pfeilers", stellen=0),
-                zw.laenge("t_w", "t_w", befund.t, "Dicke der Wand", stellen=0),
+                zw.laenge("t_w", "t_w", befund.t, T("Dicke der Wand"), stellen=0),
                 zw.spannung("E_xk", "E_{xk}", w.E_xk * 1e6, "Elastizitätsmodul der Wand"),
                 zw.spannung("G_k", "G_k", w.G_k * 1e6, "Schubmodul der Wand"),
-                zw.zahl("phi", r"\varphi", w.phi, "Endkriechwert", stellen=1)]
+                zw.zahl("phi", r"\varphi", w.phi, T("Endkriechwert"), stellen=1)]
 
     @staticmethod
     def grenze(p: Protokoll, befund: "Wandbefund", grenze: Wert, was: str) -> Wert:
@@ -110,7 +111,7 @@ class _Gebrauchsnachweis(Wandnachweis):
 class Rissbreite(_Gebrauchsnachweis):
     """Siehe Dateikopf."""
 
-    LANGNAME = "Rissbreite"
+    LANGNAME = T("Rissbreite")
     ART = "r"
     FELD = "rissbreite"
 
@@ -120,10 +121,10 @@ class Rissbreite(_Gebrauchsnachweis):
             "anderen Seite. Die rechnerische Rissbreite ist die Dehnung dieses Randes, über eine "
             "Lage summiert: aus der Krümmung, wo die Wand am stärksten ausweicht, und einer "
             "Druckzone, in der die Spannung linear wächst.")
-        p.annahme("Die Normalkraft in halber Höhe gilt über die ganze Höhe; eine Drehung, die "
-                  "eine Decke der Wand aufzwingt, zählt nicht (4.4.1.2); über 0.375 · t_w, wo "
-                  "Figur 3 endet, lässt sich der Nachweis nicht führen – nach Vorgabe, nicht "
-                  "nachgeschlagen.")
+        p.annahme(T("Die Normalkraft in halber Höhe gilt über die ganze Höhe; eine Drehung, die "
+                    "eine Decke der Wand aufzwingt, zählt nicht (4.4.1.2); über 0.375 · t_w, wo "
+                    "Figur 3 endet, lässt sich der Nachweis nicht führen – nach Vorgabe, nicht "
+                    "nachgeschlagen."))
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         pf = pfeiler_von(befund, s.ort)
@@ -165,7 +166,7 @@ class Rissbreite(_Gebrauchsnachweis):
             p.warnung(grund)
             return Stellenausgang(stelle=s, ausgang=NICHT_FUEHRBAR, begruendung=grund)
         if u <= KERN:
-            grund = "Die Lagerfuge bleibt ganz gedrückt, kein Riss."
+            grund = T("Die Lagerfuge bleibt ganz gedrückt, kein Riss.")
             p.text(f"|e_z| ≤ t_w/6 = {t / 6.0 * 1e3:.1f} mm – {grund[0].lower()}{grund[1:]}")
             return Stellenausgang(stelle=s, ausgang=UNBESCHRAENKT, begruendung=grund)
         k = zw.zahl("k_r", "k_r", k_r(u), "Beiwert der Rissbreite", stellen=2)
@@ -173,17 +174,17 @@ class Rissbreite(_Gebrauchsnachweis):
                     r"\cdot \left[1 + \tan^{2}\left(2.4 \cdot \frac{@e}{@t}\right)\right] \cdot "
                     r"\left(3 \cdot \frac{@e}{@t} - 0.5\right)", {"e": e_z, "t": t_w},
                  referenz=REFERENZ_K_R, name="Beiwert der Rissbreite einer Wand aus Mauerwerk")
-        h_0 = zw.laenge("h_0", "h_0", befund.h_0, "Schichthöhe", stellen=0)
+        h_0 = zw.laenge("h_0", "h_0", befund.h_0, T("Schichthöhe"), stellen=0)
         r = zw.laenge("r", "r", (1.0 + phi.groesse.si) * k.groesse.si * N_x * befund.h_0
-                      / (E.groesse.si * pf.b * t), "Rechnerische Rissbreite", stellen=3)
+                      / (E.groesse.si * pf.b * t), T("Rechnerische Rissbreite"), stellen=3)
         p.formel(r, r"\left(1 + @phi\right) \cdot @k \cdot \frac{@N \cdot @h}{@E \cdot @l "
                     r"\cdot @t}",
                  {"phi": phi, "k": k, "N": N, "h": h_0, "E": E, "l": l_w, "t": t_w},
                  referenz=f"{REFERENZ_GL_21}; {REFERENZ_DAUER}",
                  name="Rechnerische Rissbreite einer Wand aus Mauerwerk")
         r_zul = self.grenze(p, befund, zw.laenge(
-            "r_zul", r"r_{zul}", befund.wand.anforderung.r, "Grösste Rissbreite", stellen=2),
-            "Grösste Rissbreite")
+            "r_zul", r"r_{zul}", befund.wand.anforderung.r, T("Grösste Rissbreite"), stellen=2),
+            T("Grösste Rissbreite"))
         v = self.vergleichen(p, r, r_zul, self.d_ausnutzung[s.name])
         return Stellenausgang(stelle=s, ausgang=v, begruendung=self.satz(v, ("r", "r_zul"), "mm"))
 
@@ -217,7 +218,7 @@ class Rissbreite(_Gebrauchsnachweis):
 class Stockwerksverschiebung(_Gebrauchsnachweis):
     """Siehe Dateikopf."""
 
-    LANGNAME = "Stockwerksverschiebung"
+    LANGNAME = T("Stockwerksverschiebung")
     ART = "v"
     FELD = "verschiebung"
 
@@ -226,9 +227,9 @@ class Stockwerksverschiebung(_Gebrauchsnachweis):
             "Was die Wand in ihrer Ebene schiebt, verschiebt ihre Krone gegen den Fuss: jeder "
             "Pfeiler biegt sich unter der Querkraft und dem Moment an seinem Kopf, und er "
             "verformt sich auf Schub.")
-        p.annahme("Die Breite des Pfeilers gilt als l_w, seine Höhe bis zum starren Teil über "
-                  "den Öffnungen als h; die Verschiebung misst sich an der Höhe der Wand h_w – "
-                  "nach Vorgabe, nicht nachgeschlagen.")
+        p.annahme(T("Die Breite des Pfeilers gilt als l_w, seine Höhe bis zum starren Teil über "
+                    "den Öffnungen als h; die Verschiebung misst sich an der Höhe der Wand h_w – "
+                    "nach Vorgabe, nicht nachgeschlagen."))
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         pf = pfeiler_von(befund, s.ort)
@@ -245,7 +246,7 @@ class Stockwerksverschiebung(_Gebrauchsnachweis):
             / (E.groesse.si * pf.b ** 3 * befund.t)
         schub = 6.0 * V.groesse.si * hoehe / (5.0 * G.groesse.si * pf.b * befund.t)
         v = zw.laenge("v", "v", (1.0 + phi.groesse.si) * abs(biegen + schub),
-                      "Stockwerksverschiebung, Betrag", stellen=2)
+                      T("Stockwerksverschiebung, Betrag"), stellen=2)
         p.formel(v, r"\left(1 + @phi\right) \cdot \left|\frac{6 \cdot @M \cdot @h^{2} + 4 \cdot "
                     r"@V \cdot @h^{3}}{@E \cdot @l^{3} \cdot @t} + \frac{6 \cdot @V \cdot @h}"
                     r"{5 \cdot @G \cdot @l \cdot @t}\right|",
@@ -254,7 +255,7 @@ class Stockwerksverschiebung(_Gebrauchsnachweis):
                  name="Stockwerksverschiebung einer Wand aus Mauerwerk")
         anteil = befund.wand.anforderung.v
         v_zul = self.grenze(p, befund, zw.laenge(
-            "v_zul", r"v_{zul}", anteil * r.hoehe, "Grösste Stockwerksverschiebung", stellen=2),
+            "v_zul", r"v_{zul}", anteil * r.hoehe, T("Grösste Stockwerksverschiebung"), stellen=2),
             f"Grösste Stockwerksverschiebung, {anteil:g} · h_w mit h_w = {r.hoehe:.2f} m")
         vergleich = self.vergleichen(p, v, v_zul, self.d_ausnutzung[s.name])
         return Stellenausgang(stelle=s, ausgang=vergleich,
@@ -264,7 +265,7 @@ class Stockwerksverschiebung(_Gebrauchsnachweis):
 class Randdehnung(_Gebrauchsnachweis):
     """Siehe Dateikopf."""
 
-    LANGNAME = "Randdehnung"
+    LANGNAME = T("Randdehnung")
     ART = "eps"
     FELD = "randdehnung"
 
@@ -273,9 +274,9 @@ class Randdehnung(_Gebrauchsnachweis):
             "Das Moment in der Wandebene dehnt einen Rand des Pfeilers, die Normalkraft drückt "
             "ihn zusammen. Bleibt mehr Dehnung, als Tabelle 8 zulässt, reisst die Lagerfuge dort "
             "auf. " + AN_BEIDEN_ENDEN)
-        p.annahme("Die Breite des Pfeilers gilt als l_w. Gl. (23) nennt nur den Fuss, mit dem "
-                  "Moment M_z1 + V · h; am Kopf gilt sie mit M_z1 und der Normalkraft dort – "
-                  "nach Vorgabe, nicht nachgeschlagen.")
+        p.annahme(T("Die Breite des Pfeilers gilt als l_w. Gl. (23) nennt nur den Fuss, mit dem "
+                    "Moment M_z1 + V · h; am Kopf gilt sie mit M_z1 und der Normalkraft dort – "
+                    "nach Vorgabe, nicht nachgeschlagen."))
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         pf = pfeiler_von(befund, s.ort)
@@ -286,13 +287,14 @@ class Randdehnung(_Gebrauchsnachweis):
             return ohne_einwirkung(p, s)
         werte = self.werte(zw, befund, pf)
         eps_zul = zw.dehnung("eps_zul", r"\varepsilon_{zul}", befund.wand.anforderung.epsilon,
-                             "Grösste Randzugdehnung", stellen=1)
+                             T("Grösste Randzugdehnung"), stellen=1)
         bedingungen: List[Bedingung] = []
         for ende in enden(a, pf):
             p.titel(ende.titel, ebene=4)
             eps = self._dehnung(p, ende, ende.zwischenwerte(zw), werte)
             if eps.groesse.si > 0.0:
-                bedingungen.append(Bedingung(f"Randzugdehnung {ende.wo}", Vergleich(eps, eps_zul),
+                bedingungen.append(Bedingung(T("Randzugdehnung {ende.wo}", ende=ende),
+                                             Vergleich(eps, eps_zul),
                                              ("ε_x,max", "ε_zul"), "‰", ende.wo))
             else:
                 p.text(f"Der Rand bleibt {ende.wo} gedrückt.")
@@ -301,7 +303,7 @@ class Randdehnung(_Gebrauchsnachweis):
             grund = "Der Rand bleibt an beiden Enden gedrückt, keine Zugdehnung."
             p.text(grund)
             return Stellenausgang(stelle=s, ausgang=UNBESCHRAENKT, begruendung=grund)
-        self.grenze(p, befund, eps_zul, "Grösste Randzugdehnung")
+        self.grenze(p, befund, eps_zul, T("Grösste Randzugdehnung"))
         return self.strengste(p, s, bedingungen)
 
     @staticmethod
@@ -309,16 +311,17 @@ class Randdehnung(_Gebrauchsnachweis):
         """ε_x,max nach Gl. (23) an einem Ende, mit dem Betrag seines Moments."""
         l_w, t_w, E, _, phi = werte
         M_z = zw.moment("M_z", ende.zeichen("M_z"), abs(ende.M_z),
-                        f"Moment in der Wandebene {ende.wo}, Betrag", stellen=2)
+                        T("Moment in der Wandebene {ende.wo}, Betrag", ende=ende), stellen=2)
         p.wert(M_z, titel=f"Moment in der Wandebene {ende.wo} des Pfeilers, "
                           f"{'M_z1' if ende.oben else 'M_z1 + V · h'}, aus der Scheibe – sein "
                           f"Betrag")
-        N = zw.kraft("N_x", ende.zeichen("N_x"), ende.N, f"Normalkraft {ende.wo} des Pfeilers")
-        p.wert(N, titel=f"Normalkraft {ende.wo} des Pfeilers, aus dem Lastabtrag")
+        N = zw.kraft("N_x", ende.zeichen("N_x"), ende.N, T("Normalkraft {ende.wo} des Pfeilers",
+                                                           ende=ende))
+        p.wert(N, titel=T("Normalkraft {ende.wo} des Pfeilers, aus dem Lastabtrag", ende=ende))
         l, flaeche = l_w.groesse.si, E.groesse.si * l_w.groesse.si * t_w.groesse.si
         eps = zw.dehnung("eps", ende.zeichen(r"\varepsilon_{x,max}"), (1.0 + phi.groesse.si) * (
             6.0 * M_z.groesse.si / (flaeche * l) - N.groesse.si / flaeche),
-            f"Randzugdehnung {ende.wo}", stellen=3)
+            T("Randzugdehnung {ende.wo}", ende=ende), stellen=3)
         p.formel(eps, r"\left(1 + @phi\right) \cdot \left(\frac{6 \cdot @M}{@E \cdot @l^{2} "
                       r"\cdot @t} - \frac{@N}{@E \cdot @l \cdot @t}\right)",
                  {"phi": phi, "M": M_z, "N": N, "E": E, "l": l_w, "t": t_w},

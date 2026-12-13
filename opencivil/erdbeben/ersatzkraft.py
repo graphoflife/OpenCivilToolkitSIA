@@ -76,6 +76,7 @@ from opencivil.core.protokoll import (
     Abschnitt, GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte,
 )
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T, aufgezaehlt, verbunden
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
@@ -92,20 +93,20 @@ ZIFFER_F_D = f"{SIA}, 16.5.2.4, (41)"
 ZIFFER_F_DI = f"{SIA}, 16.5.2.5, (42)"
 ZIFFER_KIPPEN = f"{SIA}, 16.5.1.9"
 ZIFFER_STEIFIGKEIT = f"{SIA}, 16.5.5.2"
-NACH_VORGABE = "nach Vorgabe, nicht nachgeschlagen"
+NACH_VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
 
 #: Die Hauptrichtungen des Gebaeudes, in denen gerechnet wird.
 RICHTUNGEN = ("x", "y")
 
 #: Was gilt, wo das Ersatzkraftverfahren nicht gilt (16.5.3.1).
-NICHT_ZULAESSIG = "nicht zulässig – Antwortspektrenverfahren (16.5.3.1)"
+NICHT_ZULAESSIG = T("nicht zulässig – Antwortspektrenverfahren (16.5.3.1)")
 
 #: Das Urteil, das nur steht, wo Grund- oder Aufriss nicht regelmaessig sind.
-REGELMAESSIGKEIT = "Regelmässigkeit"
+REGELMAESSIGKEIT = T("Regelmässigkeit")
 
 #: Was diese Rechnung nicht kennt -- grau im Ergebnis.
-NICHT_GERECHNET = ("Nicht gerechnet: die Torsion (16.5.2.7), die vertikale Komponente "
-                   "(16.5.4) und sekundäre Bauteile (16.7).")
+NICHT_GERECHNET = (T("Nicht gerechnet: die Torsion (16.5.2.7), die vertikale Komponente (16.5.4) "
+                     "und sekundäre Bauteile (16.7)."))
 
 #: Das groesste q fuer nicht-duktiles Verhalten (SIA 262:2025, 4.3.9.2.2, Tabelle 14);
 #: wer mehr ansetzt, bemisst duktil (4.3.9.3.5, Tabelle 15) -- und fuer
@@ -121,11 +122,11 @@ def duktile_waende(richtungen: Sequence[str]) -> str:
     Rechnung nicht kennt -- die Kraefte am Kern und an seinen Teilen sind
     nicht schon die der Bemessung.
     """
-    return (f"In {' und '.join(richtungen)} ist q grösser als {fest(Q_NICHT_DUKTIL, 1)}, "
-            "das Tragwerk also duktil bemessen (SIA 262:2025, 4.3.9.3, Tabelle 15). Für "
-            "schlanke Tragwände (h_w/l_w > 2) gilt dann 4.3.9.4: das Moment linear zwischen "
-            "Fuss und Kopf, die Querkraft vergrössert für Überfestigkeit und höhere "
-            "Eigenformen (95) – hier nicht gerechnet.")
+    return T("In {richtungen} ist q grösser als {q}, das Tragwerk also duktil bemessen "
+             "(SIA 262:2025, 4.3.9.3, Tabelle 15). Für schlanke Tragwände (h_w/l_w > 2) gilt "
+             "dann 4.3.9.4: das Moment linear zwischen Fuss und Kopf, die Querkraft vergrössert "
+             "für Überfestigkeit und höhere Eigenformen (95) – hier nicht gerechnet.",
+             richtungen=aufgezaehlt(richtungen), q=fest(Q_NICHT_DUKTIL, 1))
 
 
 def gewicht(G_k: float, Q_k: float, psi_2: float) -> float:
@@ -158,14 +159,14 @@ class Schwingzeit(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Schwingzeit.KERN: "aus dem Kern", Schwingzeit.HAND: "von Hand"}[self]
+        return {Schwingzeit.KERN: T("aus dem Kern"), Schwingzeit.HAND: T("von Hand")}[self]
 
     @property
     def erklaerung(self) -> str:
         return {
-            Schwingzeit.KERN: "T₁ = 2·√u: u ist die Auslenkung des Dachs, wenn die Gewichte "
-                              "der Geschosse waagrecht auf den Kern wirken (40)",
-            Schwingzeit.HAND: "T₁ je Richtung selbst angeben, etwa nach Rayleigh (16.5.2.3)",
+            Schwingzeit.KERN: T("T₁ = 2·√u: u ist die Auslenkung des Dachs, wenn die Gewichte der"
+                                " Geschosse waagrecht auf den Kern wirken (40)"),
+            Schwingzeit.HAND: T("T₁ je Richtung selbst angeben, etwa nach Rayleigh (16.5.2.3)"),
         }[self]
 
 
@@ -188,15 +189,15 @@ class Regelmaessigkeit:
 
 #: Was der Benutzer bejaht, wenn er Grund- und Aufriss regelmaessig nennt.
 REGELMAESSIG = (
-    Regelmaessigkeit("grundriss_regelmaessig", "Grundriss regelmässig", "16.5.1.3", (
-        "Steifigkeit und Masse sind in zwei rechtwinkligen Richtungen etwa symmetrisch verteilt",
+    Regelmaessigkeit("grundriss_regelmaessig", T("Grundriss regelmässig"), "16.5.1.3", (
+        T("Steifigkeit und Masse sind in zwei rechtwinkligen Richtungen etwa symmetrisch verteilt"),
         "der Grundriss ist kompakt: Einsprünge und Aussparungen messen zusammen höchstens 25 % "
         "der äusseren Abmessung in ihrer Richtung",
-        "die Decken sind in ihrer Ebene viel steifer als Wände und Stützen waagrecht",
+        T("die Decken sind in ihrer Ebene viel steifer als Wände und Stützen waagrecht"),
     )),
-    Regelmaessigkeit("aufriss_regelmaessig", "Aufriss regelmässig", "16.5.1.4", (
-        "jede Wand, jeder Kern und Rahmen, der waagrechte Kräfte trägt, läuft ohne Unterbruch "
-        "vom Fundament bis oben",
+    Regelmaessigkeit("aufriss_regelmaessig", T("Aufriss regelmässig"), "16.5.1.4", (
+        T("jede Wand, jeder Kern und Rahmen, der waagrechte Kräfte trägt, läuft ohne Unterbruch "
+          "vom Fundament bis oben"),
         "Steifigkeit, Widerstand und Masse der Geschosse bleiben nach oben gleich oder nehmen "
         "allmählich ab, ohne Sprung – Untergeschosse ausgenommen. Nimmt das Gewicht nach oben "
         "zu, sagt es die Rechnung selbst",
@@ -216,36 +217,37 @@ _Q_HINWEIS = ("Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C "
 #: Die Vorgaben des Gebaeudes, je Kasten der Herleitung und Karte der Maske
 #: (:mod:`opencivil.core.vorgaben`).
 VORGABEN = (
-    Gruppe("Verhaltensbeiwert", lambda: tuple(
-        Feld(f"q_{r}", f"q_{r}", EINHEITSLOS, f"Verhaltensbeiwert in {r}", 1,
+    Gruppe(T("Verhaltensbeiwert"), lambda: tuple(
+        Feld(f"q_{r}", f"q_{r}", EINHEITSLOS, T("Verhaltensbeiwert in {r}", r=r), 1,
              "SIA 262:2025, 4.3.9; SIA 263:2013, 4.9.1", beschriftung=f"in {r}", schritt=0.1,
              hinweis=_Q_HINWEIS)
         for r in RICHTUNGEN)),
-    Gruppe("Grundschwingzeit", lambda schwingzeit: tuple(
-        Feld(f"T1_{r}", f"T_{{1,{r}}}", S, f"Grundschwingzeit in {r}", 2, f"{SIA}, 16.5.2.2",
+    Gruppe(T("Grundschwingzeit"), lambda schwingzeit: tuple(
+        Feld(f"T1_{r}", f"T_{{1,{r}}}", S, T("Grundschwingzeit in {r}", r=r), 2, f"{SIA}, 16.5.2.2",
              beschriftung=f"in {r}", schritt=0.05)
         for r in RICHTUNGEN) if schwingzeit is Schwingzeit.HAND else (), nach=("schwingzeit",)),
 )
 
-GESCHOSS = "Geschoss"
-KERN = "Kern"
+GESCHOSS = T("Geschoss")
+KERN = T("Kern")
 
 #: Die Vorgaben jedes Geschosses, je mit seiner Nummer von unten: Hoehe und
 #: Lasten, dann was von seinem Kern gilt -- je eine Kachel der Maske.
 JE_GESCHOSS = (Gruppe(GESCHOSS, lambda: (
-    Feld("h", "h", M, "Höhe des Geschosses", 2, schritt=0.1,
-         hinweis="von Decke zu Decke, das unterste ab der Einspannung"),
-    Feld("G_k", "G_k", KN, "Ständige Last des Geschosses", 0, f"{SIA}, 16.5.2.3", schritt=100,
-         hinweis="was mit seiner Decke schwingt: Decke, halbe Wände darüber und darunter, Ausbau"),
-    Feld("Q_k", "Q_k", KN, "Nutzlast des Geschosses", 0, f"{SIA}, 16.5.2.3", schritt=100),
-    Feld("psi_2", r"\psi_2", EINHEITSLOS, "Beiwert der Nutzlast, quasi-ständig", 1,
+    Feld("h", "h", M, T("Höhe des Geschosses"), 2, schritt=0.1,
+         hinweis=T("von Decke zu Decke, das unterste ab der Einspannung")),
+    Feld("G_k", "G_k", KN, T("Ständige Last des Geschosses"), 0, f"{SIA}, 16.5.2.3", schritt=100,
+         hinweis=T("was mit seiner Decke schwingt: Decke, halbe Wände darüber und darunter, "
+                   "Ausbau")),
+    Feld("Q_k", "Q_k", KN, T("Nutzlast des Geschosses"), 0, f"{SIA}, 16.5.2.3", schritt=100),
+    Feld("psi_2", r"\psi_2", EINHEITSLOS, T("Beiwert der Nutzlast, quasi-ständig"), 1,
          "SIA 260:2013, Anhang A, Tabelle 2", schritt=0.1,
-         hinweis="Wohn- und Büroflächen 0.3; Versammlung und Verkauf 0.6; Lager 0.8; Dächer 0"),
+         hinweis=T("Wohn- und Büroflächen 0.3; Versammlung und Verkauf 0.6; Lager 0.8; Dächer 0")),
 )), Gruppe(KERN, lambda: (
-    Feld("eta_EI", r"\eta_{EI}", EINHEITSLOS, "Anteil der ungerissenen Biegesteifigkeit", 2,
+    Feld("eta_EI", r"\eta_{EI}", EINHEITSLOS, T("Anteil der ungerissenen Biegesteifigkeit"), 2,
          ZIFFER_STEIFIGKEIT, schritt=0.05,
-         hinweis="0.5 nach Vorgabe – verlangt ist eine mittlere Steifigkeit bis zum "
-                 "Fliessbeginn"),
+         hinweis=T("0.5 nach Vorgabe – verlangt ist eine mittlere Steifigkeit bis zum "
+                   "Fliessbeginn")),
 )))
 
 
@@ -277,7 +279,7 @@ class Gebaeude(Rechenobjekt):
     Querschnittsanalyse rechnet und hat einen Beton.
     """
 
-    WAS = "Gebäude"
+    WAS = T("Gebäude")
 
     name: str
     standort: Standort
@@ -328,7 +330,7 @@ class Gebaeude(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der das Gebaeude in der Herleitung steht."""
-        return Abschnitt(f"Erdbeben: {self.name}", self.id, thema="Erdbeben")
+        return Abschnitt(f"Erdbeben: {self.name}", self.id, thema=T("Erdbeben"))
 
     def _vorgabe(self, f: Feld, gruppe: str, groesse: Groesse) -> None:
         d, vorgabe = f.vorgabe(self.id, self.abschnitt, gruppe, groesse)
@@ -433,8 +435,8 @@ class Ersatzkraft(Nachweis):
     regelmaessiger Grund- und Aufriss. Die Kraefte stehen im Befund.
     """
 
-    THEMA = "Erdbeben"
-    LANGNAME = "Ersatzkraftverfahren"
+    THEMA = T("Erdbeben")
+    LANGNAME = T("Ersatzkraftverfahren")
     ART = "T1"
 
     def __init__(self, gebaeude: Gebaeude) -> None:
@@ -442,11 +444,11 @@ class Ersatzkraft(Nachweis):
         basis = f"{gebaeude.id}.nachweis.ersatzkraft"
         self.d_grad: Dict[str, WertDef] = {
             r: grad_def(f"{basis}.erfuellungsgrad_{r}", rf"\alpha_{{eff,{r}}}",
-                        f"Erfüllungsgrad Ersatzkraftverfahren in {r}", ZIFFER_GRENZE)
+                        T("Erfüllungsgrad Ersatzkraftverfahren in {r}", r=r), ZIFFER_GRENZE)
             for r in RICHTUNGEN}
         self.d_grad[REGELMAESSIGKEIT] = grad_def(
             f"{basis}.erfuellungsgrad_regelmaessig", r"\alpha_{eff,R}",
-            "Erfüllungsgrad Regelmässigkeit", f"{SIA}, 16.5.1.3; 16.5.1.4")
+            T("Erfüllungsgrad Regelmässigkeit"), f"{SIA}, 16.5.1.3; 16.5.1.4")
         bezuege = [Eingabebezug(k, d.id) for k, d in gebaeude.definitionen.items()]
         for i, g in enumerate(gebaeude.geschosse, start=1):
             if g.kern is not None:
@@ -457,11 +459,11 @@ class Ersatzkraft(Nachweis):
         for k, teil in enumerate(fuss.je_teil if fuss is not None else (), start=1):
             bezuege += [Eingabebezug(f"{n}_teil_{k}", d.id) for n, d in teil.items()]
         super().__init__(basis, ausgaben=list(self.d_grad.values()), bezuege=bezuege,
-                         titel=f"Ersatzkraftverfahren – {gebaeude.name}",
+                         titel=T("Ersatzkraftverfahren – {gebaeude.name}", gebaeude=gebaeude),
                          abschnitt=gebaeude.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        p.titel("Ersatzkraftverfahren")
+        p.titel(T("Ersatzkraftverfahren"))
         p.erklaerung(
             "Das Beben wird durch waagrechte Kräfte ersetzt: je Hauptrichtung eine "
             "Ersatzkraft aus dem Bemessungsspektrum bei der Grundschwingzeit, verteilt auf "
@@ -476,7 +478,7 @@ class Ersatzkraft(Nachweis):
         if leer.ohne_einwirkung:
             p.text(OHNE_EINWIRKUNG)
             return Ausfuehrung({}, tuple(
-                self.urteil(self.d_grad[r], f"Richtung {r}", UNBESCHRAENKT, OHNE_EINWIRKUNG)
+                self.urteil(self.d_grad[r], T("Richtung {r}", r=r), UNBESCHRAENKT, OHNE_EINWIRKUNG)
                 for r in RICHTUNGEN), leer)
         befunde = tuple(b for r in RICHTUNGEN if (b := lauf.richtung(r)) is not None)
         urteile, gruende = lauf.zulaessigkeit()
@@ -492,12 +494,13 @@ def _unregelmaessig(g: Gebaeude, W: Sequence[float]) -> Tuple[str, ...]:
     """
     gruende = []
     if not g.grundriss_regelmaessig:
-        gruende.append("der Grundriss ist nicht regelmässig (16.5.1.3)")
+        gruende.append(T("der Grundriss ist nicht regelmässig (16.5.1.3)"))
     if not g.aufriss_regelmaessig:
         gruende.append("der Aufriss ist nicht regelmässig (16.5.1.4)")
     schwerer = [g.geschosse[i].name for i in range(1, len(W)) if W[i] > W[i - 1]]
     if schwerer:
-        gruende.append(f"das Gewicht nimmt nach oben zu, in «{'», «'.join(schwerer)}» (16.5.1.4)")
+        namen = verbunden([T("«{name}»", name=name) for name in schwerer], ", ")
+        gruende.append(T("das Gewicht nimmt nach oben zu, in {namen} (16.5.1.4)", namen=namen))
     return tuple(gruende)
 
 
@@ -535,7 +538,7 @@ class Lauf:
             aus[k] = werte.wert(k, k, Groesse(getattr(spektrum, k), S), stellen, f"Eckperiode {k}")
             p.wert(aus[k], titel=f"Baugrundklasse {standort.baugrund.value}",
                    referenz=ZIFFER_BAUGRUND)
-        aus["g"] = werte.wert("g", "g", ERDBESCHLEUNIGUNG, 0, "Erdbeschleunigung")
+        aus["g"] = werte.wert("g", "g", ERDBESCHLEUNIGUNG, 0, T("Erdbeschleunigung"))
         p.wert(aus["g"], titel="Erdbeschleunigung, wie beim Eigengewicht", referenz=NACH_VORGABE)
         return aus
 
@@ -543,7 +546,7 @@ class Lauf:
         """Je Geschoss seine Hoehe ueber der Einspannung und sein Gewicht, von unten -- SI."""
         e, p = self.e, self.p
         geschosse = self.gebaeude.geschosse
-        p.titel("Gewichte der Geschosse", ebene=3)
+        p.titel(T("Gewichte der Geschosse"), ebene=3)
         p.ansatz(r"W_i = G_{k,i} + \psi_{2,i} \cdot Q_{k,i} \qquad z_i = \sum_{j \le i} h_j",
                  titel="Gewicht und Höhe eines Geschosses", referenz=f"{SIA}, 16.5.2.3",
                  name="Gewicht eines Geschosses")
@@ -576,8 +579,9 @@ class Lauf:
             if g.kern is None or g.kern in saetze:
                 continue
             saetze[g.kern] = text = keine_hauptachsen(
-                f"Querschnittsanalyse «{self.gebaeude.kerne[g.kern].analyse}»",
-                *(self.e.g(f"{k}_{i}").si for k in ("I_y", "I_z", "I_yz")), was="den Kern")
+                T("Querschnittsanalyse «{self_gebaeude_kerne_g}»",
+                  self_gebaeude_kerne_g=self.gebaeude.kerne[g.kern].analyse),
+                *(self.e.g(f"{k}_{i}").si for k in ("I_y", "I_z", "I_yz")), was=T("den Kern"))
             if text is not None:
                 self.p.hinweis(text)
         return tuple(text for text in saetze.values() if text is not None)
@@ -602,7 +606,7 @@ class Lauf:
 
     def richtung(self, r: str) -> Optional[Richtungsbefund]:
         """Der Befund einer Richtung -- ``None``, wo sich T_1 nicht rechnen laesst."""
-        self.p.titel(f"Richtung {r}", ebene=3)
+        self.p.titel(T("Richtung {r}", r=r), ebene=3)
         EI = self._steifigkeit(r)
         T1, u = self._schwingzeit(r, EI)
         if T1 is None:
@@ -651,7 +655,8 @@ class Lauf:
         p, werte = self.p, self.werte
         if self.gebaeude.schwingzeit is Schwingzeit.HAND:
             T1 = self.e[f"T1_{r}"]
-            p.wert(T1, titel=f"Grundschwingzeit in {r}, von Hand", referenz=f"{SIA}, 16.5.2.2")
+            p.wert(T1, titel=T("Grundschwingzeit in {r}, von Hand", r=r),
+                   referenz=f"{SIA}, 16.5.2.2")
             return T1, None
         if EI is None:
             p.text(f"In {r} trägt kein Kern: ohne Steifigkeit keine Grundschwingzeit und "
@@ -679,34 +684,34 @@ class Lauf:
         u = werte.wert(f"u_{r}", f"u_{r}", Groesse.aus_si(u_si, MM), 1,
                        f"Auslenkung des Dachs in {r}")
         p.formel(u, r"\sum_i \Delta u_i", {},
-                 titel=f"Auslenkung des Dachs, die Gewichte waagrecht in {r} auf den Kern",
+                 titel=T("Auslenkung des Dachs, die Gewichte waagrecht in {r} auf den Kern", r=r),
                  referenz=f"{ZIFFER_T1}; {NACH_VORGABE}", name="Auslenkung des Dachs")
         T1 = werte.wert(f"T1_{r}", f"T_{{1,{r}}}", Groesse(2.0 * math.sqrt(u_si), S), 3,
-                        f"Grundschwingzeit in {r}")
-        p.formel(T1, r"2 \cdot \sqrt{@u}", {"u": u}, titel=f"Grundschwingzeit in {r}",
+                        T("Grundschwingzeit in {r}", r=r))
+        p.formel(T1, r"2 \cdot \sqrt{@u}", {"u": u}, titel=T("Grundschwingzeit in {r}", r=r),
                  referenz=ZIFFER_T1, empirisch={"u": M}, name="Grundschwingzeit")
         return T1, u_si
 
     def _spektrum(self, r: str, T1: Wert, q: Wert, zusatz: str) -> Wert:
         """S_d(T_1) nach (31) bis (34), je nach dem Ast, in dem T_1 liegt."""
         s = self.standortwerte
-        T, T_B, T_C, T_D = (x.groesse.si for x in (T1, s["T_B"], s["T_C"], s["T_D"]))
+        periode, T_B, T_C, T_D = (x.groesse.si for x in (T1, s["T_B"], s["T_C"], s["T_D"]))
         faktor = s["gamma_f"].groesse.si * s["a_gd"].groesse.si / s["g"].groesse.si
         S_, q_si = s["S"].groesse.si, q.groesse.si
-        if T <= T_B:
-            zahl = faktor * S_ * (0.67 + (2.5 / q_si - 0.67) * T / T_B)
+        if periode <= T_B:
+            zahl = faktor * S_ * (0.67 + (2.5 / q_si - 0.67) * periode / T_B)
             nummer, vorlage = "(31)", (r"@gamma_f \cdot \frac{@a_gd}{@g} \cdot @S \cdot "
                                        r"\left(0.67 + \left(\frac{2.5}{@q} - 0.67\right) "
                                        r"\cdot \frac{@T}{@T_B}\right)")
-        elif T <= T_C:
+        elif periode <= T_C:
             zahl = 2.5 * faktor * S_ / q_si
             nummer, vorlage = "(32)", r"2.5 \cdot @gamma_f \cdot \frac{@a_gd}{@g} \cdot \frac{@S}{@q}"
-        elif T <= T_D:
-            zahl = 2.5 * faktor * S_ * T_C / (T * q_si)
+        elif periode <= T_D:
+            zahl = 2.5 * faktor * S_ * T_C / (periode * q_si)
             nummer, vorlage = "(33)", (r"2.5 \cdot @gamma_f \cdot \frac{@a_gd}{@g} \cdot @S "
                                        r"\cdot \frac{@T_C}{@T \cdot @q}")
         else:
-            zahl = max(2.5 * faktor * S_ * T_C * T_D / (T * T * q_si), 0.1 * faktor)
+            zahl = max(2.5 * faktor * S_ * T_C * T_D / (periode * periode * q_si), 0.1 * faktor)
             nummer, vorlage = "(34)", (r"\max\left(2.5 \cdot @gamma_f \cdot \frac{@a_gd}{@g} "
                                        r"\cdot @S \cdot \frac{@T_C \cdot @T_D}{@T^2 \cdot @q};"
                                        r"\ 0.1 \cdot @gamma_f \cdot \frac{@a_gd}{@g}\right)")
@@ -723,7 +728,7 @@ class Lauf:
         F_d = werte.kraft(f"F_d_{r}", f"F_{{d,{r}}}", S_d.groesse.si * sum(W),
                           f"Ersatzkraft in {r}", stellen=0)
         p.formel(F_d, r"@S_d \cdot @W", {"S_d": S_d, "W": self.summe},
-                 titel=f"Ersatzkraft in {r}", referenz=ZIFFER_F_D, name="Ersatzkraft")
+                 titel=T("Ersatzkraft in {r}", r=r), referenz=ZIFFER_F_D, name="Ersatzkraft")
         p.ansatz(r"F_{d,i} = \frac{z_i \cdot W_i}{\sum_j z_j \cdot W_j} \cdot F_d",
                  titel="Verteilung auf die Geschosse", referenz=ZIFFER_F_DI,
                  name="Ersatzkraft eines Geschosses")
@@ -767,7 +772,7 @@ class Lauf:
         if anteile:
             zeichen = f"I_{traegheit(r)[2:]}"
             self.p.tabelle(
-                kopf=["Teil", Mathe(rf"{zeichen}\ [\mathrm{{m}}^4]"),
+                kopf=[T("Teil"), Mathe(rf"{zeichen}\ [\mathrm{{m}}^4]"),
                       Mathe(rf"{zeichen} / \sum {zeichen}"), Mathe(r"V\ [\mathrm{kN}]"),
                       Mathe(r"M\ [\mathrm{kNm}]")],
                 zeilen=[[str(a.nummer), Mathe(fest(a.I, 4)), Mathe(fest(a.anteil, 3)),
@@ -781,16 +786,16 @@ class Lauf:
         """Dasselbe mit q = 1.0 -- fuer Abheben und Kippen (16.5.1.9): F_d, M_0 und S_d."""
         p, werte = self.p, self.werte
         p.titel(f"Abheben und Kippen in {r}, mit q = 1.0", ebene=4)
-        eins = werte.wert(f"q_1_{r}", "q", Groesse(1.0, EINHEITSLOS), 1, "Verhaltensbeiwert")
+        eins = werte.wert(f"q_1_{r}", "q", Groesse(1.0, EINHEITSLOS), 1, T("Verhaltensbeiwert"))
         S_d = self._spektrum(r, T1, eins, "_1")
         F = werte.kraft(f"F_d_1_{r}", f"F_{{d,{r}}}(q = 1)", S_d.groesse.si * sum(self.W),
-                        f"Ersatzkraft in {r} mit q = 1.0", stellen=0)
+                        T("Ersatzkraft in {r} mit q = 1.0", r=r), stellen=0)
         p.formel(F, r"@S_d \cdot @W", {"S_d": S_d, "W": self.summe},
                  titel="Ersatzkraft für Abheben und Kippen", referenz=ZIFFER_KIPPEN,
                  name="Ersatzkraft")
         M = werte.wert(f"M_0_1_{r}", f"M_{{0,{r}}}(q = 1)",
                        Groesse.aus_si(M_0 * F.groesse.si / F_d if F_d > 0.0 else 0.0, KNM), 0,
-                       f"Kippmoment am Fuss in {r} mit q = 1.0")
+                       T("Kippmoment am Fuss in {r} mit q = 1.0", r=r))
         p.formel(M, r"\sum_i F_{d,i} \cdot z_i", {}, titel="Kippmoment für Abheben und Kippen",
                  referenz=ZIFFER_KIPPEN, name="Kippmoment am Fuss")
         return F.groesse.si, M.groesse.si, S_d.groesse.si
@@ -807,8 +812,8 @@ class Lauf:
         p, nachweis, T_C = self.p, self.nachweis, self.standortwerte["T_C"]
         p.titel("Gilt das Verfahren?", ebene=3)
         grenze = self.werte.wert("T_grenze", "T_{1,max}", Groesse(4.0 * T_C.groesse.si, S), 2,
-                                 "Grenze der Grundschwingzeit")
-        p.formel(grenze, r"4 \cdot @T_C", {"T_C": T_C}, titel="Grenze der Grundschwingzeit",
+                                 T("Grenze der Grundschwingzeit"))
+        p.formel(grenze, r"4 \cdot @T_C", {"T_C": T_C}, titel=T("Grenze der Grundschwingzeit"),
                  referenz=ZIFFER_GRENZE, name="Grenze der Grundschwingzeit")
         vergleiche = {r: Vergleich(T1, grenze) for r, T1 in self.T1.items()}
         unregelmaessig = _unregelmaessig(self.gebaeude, self.W)
@@ -817,11 +822,11 @@ class Lauf:
         hinweis = f"{NICHT_ZULAESSIG}: {'; '.join(gruende)}" if gruende else ""
         urteile = []
         for r, v in vergleiche.items():
-            v.bedingung(p, f"Grundschwingzeit in {r}")
+            v.bedingung(p, T("Grundschwingzeit in {r}", r=r))
             v.zeile(p, nachweis.d_grad[r])
             satz = (f"T₁ = {self.T1[r].formatiert()} s {'≤' if v.erfuellt else '>'} 4·T_C = "
                     f"{grenze.formatiert()} s.")
-            urteile.append(nachweis.urteil(nachweis.d_grad[r], f"Richtung {r}", v, satz,
+            urteile.append(nachweis.urteil(nachweis.d_grad[r], T("Richtung {r}", r=r), v, satz,
                                            hinweis="" if v.erfuellt else hinweis))
         if unregelmaessig:
             satz = "; ".join(unregelmaessig)
@@ -849,25 +854,26 @@ def angaben(gebaeude: Gebaeude, werte: Dict[str, Wert]) -> GleichungBlock:
     breiter als die rechte Spalte.
     """
     s = gebaeude.standort
-    oben = als_text(f"Zone {s.zone.value}, Baugrund {s.baugrund.value}, "
-                    f"BWK {s.bauwerksklasse.value}")
+    oben = als_text(T("Zone {s.zone.value}, Baugrund {s.baugrund.value}, BWK "
+                      "{s.bauwerksklasse.value}", s=s))
     unten = [rf"a_{{gd}} = {fest(s.zone.a_gd, 1)}\ \mathrm{{m/s^2}}",
              rf"\gamma_f = {fest(s.bauwerksklasse.gamma_f, 1)}"]
     unten += [rf"q_{r} = {fest(werte[gebaeude.id_von(f'q_{r}')].groesse.si, 1)}"
               for r in RICHTUNGEN if gebaeude.id_von(f"q_{r}") in werte]
     return GleichungBlock(latex=(r"\begin{aligned} & " + oben + r" \\ & "
                                  + r" \qquad ".join(unten) + r" \end{aligned}"),
-                          titel="Angaben zum Gebäude")
+                          titel=T("Angaben zum Gebäude"))
 
 
 def kraefte(befund: Erdbebenbefund) -> TabellenBlock:
     """Je Richtung T_1, S_d, F_d und das Kippmoment -- mit q und mit q = 1.0."""
     return TabellenBlock(
-        kopf=["Richtung", Mathe(r"T_1\ [\mathrm{s}]"), Mathe("S_d"), Mathe(r"F_d\ [\mathrm{kN}]"),
+        kopf=[T("Richtung"), Mathe(r"T_1\ [\mathrm{s}]"), Mathe("S_d"),
+              Mathe(r"F_d\ [\mathrm{kN}]"),
               Mathe(r"M_0\ [\mathrm{kNm}]"), Mathe(r"F_d(q = 1)\ [\mathrm{kN}]"),
               Mathe(r"M_0(q = 1)\ [\mathrm{kNm}]")],
         zeilen=[[b.richtung, Mathe(fest(b.T1, 3)), Mathe(fest(b.S_d, 3)),
                  Mathe(fest(b.F_d / 1e3, 0)), Mathe(fest(b.M_0 / 1e3, 0)),
                  Mathe(fest(b.F_d_1 / 1e3, 0)), Mathe(fest(b.M_0_1 / 1e3, 0))]
                 for b in befund.richtungen],
-        titel="Ersatzkräfte", ausrichtung="lrrrrrr")
+        titel=T("Ersatzkräfte"), ausrichtung="lrrrrrr")

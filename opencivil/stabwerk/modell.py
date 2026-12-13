@@ -43,6 +43,7 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.stabwerk.raum import Vektor
 
@@ -90,10 +91,10 @@ class Lastart(Wahl):
     @property
     def beschriftung(self) -> str:
         return {
-            Lastart.LINIENLAST: "Linienlast",
-            Lastart.EINZELLAST: "Einzellast",
-            Lastart.MOMENT: "Einzelmoment",
-            Lastart.LINIENMOMENT: "Linienmoment",
+            Lastart.LINIENLAST: T("Linienlast"),
+            Lastart.EINZELLAST: T("Einzellast"),
+            Lastart.MOMENT: T("Einzelmoment"),
+            Lastart.LINIENMOMENT: T("Linienmoment"),
         }[self]
 
     @property
@@ -123,9 +124,9 @@ class Richtung(Wahl):
             Richtung.X: "in x",
             Richtung.Y: "in y",
             Richtung.Z: "in z",
-            Richtung.LAENGS: "längs zum Stab",
-            Richtung.QUER_Y: "quer, in y des Stabs",
-            Richtung.QUER_Z: "quer, in z des Stabs",
+            Richtung.LAENGS: T("längs zum Stab"),
+            Richtung.QUER_Y: T("quer, in y des Stabs"),
+            Richtung.QUER_Z: T("quer, in z des Stabs"),
         }[self]
 
     @property

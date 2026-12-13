@@ -1,5 +1,5 @@
 ---
-erzeugt: cd76e116705a
+erzeugt: 8bcf4ab8616f
 art: modul
 tags: [modul]
 ---
@@ -109,6 +109,7 @@ lassen: das Kreuzprodukt zweier unabhängiger Zeilen.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.herleitung]]
 - [[opencivil.fachwerkmodell.modell]]

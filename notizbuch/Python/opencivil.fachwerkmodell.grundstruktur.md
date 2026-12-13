@@ -1,5 +1,5 @@
 ---
-erzeugt: 637eb96dc47e
+erzeugt: 56ad26ec8b65
 art: modul
 tags: [modul]
 ---
@@ -202,6 +202,7 @@ Material auf einer Seite, [[opencivil.fachwerkmodell.grundstruktur#Konstanten|NE
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.fachwerkmodell.modell]]
 - [[opencivil.fachwerkmodell.optimierung]]

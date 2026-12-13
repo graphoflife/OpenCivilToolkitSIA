@@ -1,5 +1,5 @@
 ---
-erzeugt: 9ac70fbbf13c
+erzeugt: 88ffeb2a82fc
 art: modul
 tags: [modul]
 ---
@@ -52,7 +52,7 @@ class Mindestdicke(Wandnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Mindestdicke'`
+- `LANGNAME = T('Mindestdicke')`
 - `ART = 't'`
 - `FELD = 'mindestdicke'`
 
@@ -76,7 +76,7 @@ class Ueberbindemass(Wandnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Überbindemass'`
+- `LANGNAME = T('Überbindemass')`
 - `ART = 'ue'`
 - `FELD = 'ueberbindemass'`
 
@@ -100,7 +100,7 @@ class Deckeneinbindung(Wandnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Deckeneinbindung'`
+- `LANGNAME = T('Deckeneinbindung')`
 - `ART = 'D'`
 - `FELD = 'deckeneinbindung'`
 
@@ -136,6 +136,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.mauerwerk.nachweise]]
 - [[opencivil.mauerwerk.werk]]
 

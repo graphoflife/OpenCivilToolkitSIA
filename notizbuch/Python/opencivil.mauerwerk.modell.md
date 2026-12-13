@@ -1,5 +1,5 @@
 ---
-erzeugt: cebad70596d5
+erzeugt: cb23a7d456f7
 art: modul
 tags: [modul]
 ---
@@ -786,6 +786,7 @@ am Kopf in den Pfeiler ([[opencivil.mauerwerk.lasten|lasten]]).
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.erdbeben.standort]]

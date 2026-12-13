@@ -1,5 +1,5 @@
 ---
-erzeugt: 2db3c88466f3
+erzeugt: a0922ce00b07
 art: modul
 tags: [modul]
 ---
@@ -107,7 +107,7 @@ class Rissbreite(_Gebrauchsnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Rissbreite'`
+- `LANGNAME = T('Rissbreite')`
 - `ART = 'r'`
 - `FELD = 'rissbreite'`
 
@@ -141,7 +141,7 @@ class Stockwerksverschiebung(_Gebrauchsnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Stockwerksverschiebung'`
+- `LANGNAME = T('Stockwerksverschiebung')`
 - `ART = 'v'`
 - `FELD = 'verschiebung'`
 
@@ -165,7 +165,7 @@ class Randdehnung(_Gebrauchsnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Randdehnung'`
+- `LANGNAME = T('Randdehnung')`
 - `ART = 'eps'`
 - `FELD = 'randdehnung'`
 
@@ -214,6 +214,7 @@ V und das Moment am Kopf des Pfeilers aus der Scheibe, dazu seine Höhe – in d
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.mauerwerk.knicken]]
 - [[opencivil.mauerwerk.lasten]]

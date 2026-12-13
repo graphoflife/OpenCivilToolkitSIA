@@ -1,5 +1,5 @@
 ---
-erzeugt: baba549bfffa
+erzeugt: 2765f4e07cdc
 art: modul
 tags: [modul]
 ---
@@ -178,12 +178,13 @@ schreibt, etwa je Querlast einer Wand.
 - `ZIFFER_BWK = f'{SIA}, 16.3, Tabelle 25'`
 - `_A_GD = {Erdbebenzone.Z1A: 0.6, Erdbebenzone.Z1B: 0.8, Erdbebenzone.Z2: 1.0, …`
 - `_SPEKTRUM = {Baugrundklasse.A: Spektrumwerte(1.0, 0.07, 0.25, 2.0), Baugrundklass…`
-- `_BAUGRUND = {Baugrundklasse.A: 'Fels, darüber höchstens 5 m Lockergestein', Baugr…`
+- `_BAUGRUND = {Baugrundklasse.A: T('Fels, darüber höchstens 5 m Lockergestein'), Ba…`
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 

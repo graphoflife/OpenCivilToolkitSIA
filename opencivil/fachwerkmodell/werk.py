@@ -34,6 +34,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Proze
 from opencivil.core.einheiten import Groesse
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef
 from opencivil.decke.herleitung import als_ort
 from opencivil.fachwerkmodell import herleitung
@@ -50,7 +51,7 @@ from opencivil.stabwerk.system import Meldung
 Verfahrenseinstellung = Union[Einstellung, Formeinstellung]
 
 #: Unter welchem Thema seine Herleitung in der Formelsammlung steht.
-THEMA = "Fachwerkmodell"
+THEMA = T("Fachwerkmodell")
 
 #: Wo die Suche beginnt -- in den Meldungen genannt.
 IM_FENSTER = "im Fenster «Verfahren» mit «Fachwerk suchen»"
@@ -113,12 +114,14 @@ def offen_meldungen(n: Nachrechnung, einstellung: Verfahrenseinstellung) -> List
     meldungen = []
     for last, ort, betrag in n.offen:
         if last is not None:
-            meldungen.append(Meldung(f"Die Last {last.name} lässt sich{mit} nicht ganz zu den "
-                                     f"Lagern tragen: {betrag / 1e3:.1f} kN bleiben offen.",
+            meldungen.append(Meldung(T("Die Last {last.name} lässt sich{mit} nicht ganz zu den "
+                                       "Lagern tragen: {betrag:.1f} kN bleiben offen.",
+                                       last=last, mit=mit, betrag=betrag / 1000.0),
                                      (last.name,)))
         else:
-            meldungen.append(Meldung(f"Bei {als_ort(ort)} geht das Gleichgewicht{mit} um "
-                                     f"{betrag / 1e3:.1f} kN nicht auf."))
+            meldungen.append(Meldung(T("Bei {als_ort_ort} geht das Gleichgewicht{mit} um "
+                                       "{betrag:.1f} kN nicht auf.",
+                                       als_ort_ort=als_ort(ort), mit=mit, betrag=betrag / 1000.0)))
     return meldungen
 
 
@@ -136,7 +139,7 @@ class FachwerkProzedur(Prozedur):
 class Fachwerksystem(Rechenobjekt):
     """Ein Fachwerkmodell, fertig für das Rechenwerk."""
 
-    WAS = "Fachwerkmodell"
+    WAS = T("Fachwerkmodell")
 
     def __init__(self, *, name: str, kennung: str, praefix: str, modell: Modell,
                  meldungen: Sequence[Meldung], einstellung: Verfahrenseinstellung,
@@ -169,7 +172,7 @@ class Fachwerksystem(Rechenobjekt):
         self.rechnung = FachwerkProzedur(
             self, id=f"{self.id}.rechnung", ausgaben=[],
             bezuege=[Eingabebezug(k, d.id) for k, d in self.definitionen.items()],
-            titel="Fachwerkmodell", abschnitt=self.abschnitt())
+            titel=T("Fachwerkmodell"), abschnitt=self.abschnitt())
         """Die Prozedur, die das Modell rechnet -- ihr Befund ist der :class:`Fachwerkbefund`."""
         self.berechnungen.append(self.rechnung)
 
@@ -218,8 +221,9 @@ class Fachwerksystem(Rechenobjekt):
         fw = gefunden.fachwerk
         meldungen = []
         if self.einstellung.zug_achsparallel:
-            meldungen += [Meldung(f"Stab {i} ist geneigt und trägt Zug, obwohl {ZUG_ACHSPARALLEL} "
-                                  f"gilt – neu suchen {IM_FENSTER}.")
+            meldungen += [Meldung(T("Stab {i} ist geneigt und trägt Zug, obwohl "
+                                    "{ZUG_ACHSPARALLEL} gilt – neu suchen {IM_FENSTER}.",
+                                    i=i, ZUG_ACHSPARALLEL=ZUG_ACHSPARALLEL, IM_FENSTER=IM_FENSTER))
                           for i, (a, b, N) in enumerate(fw.staebe, start=1)
                           if N > 0.0 and not liegt_achsparallel(fw.knoten[a], fw.knoten[b])]
         if not gefunden.fertig:
@@ -227,6 +231,6 @@ class Fachwerksystem(Rechenobjekt):
         kraefte = [abs(N) for _, _, N in fw.staebe]
         if kraefte and min(kraefte) < 0.999 * self.einstellung.N_min * max(kraefte):
             meldungen.append(Meldung(
-                "Ohne die Stäbe unter der kleinsten Stabkraft ginge das Gleichgewicht nicht auf – "
-                "sie bleiben.", fehler=False))
+                T("Ohne die Stäbe unter der kleinsten Stabkraft ginge das Gleichgewicht nicht auf"
+                  " – sie bleiben."), fehler=False))
         return meldungen

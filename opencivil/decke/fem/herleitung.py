@@ -28,6 +28,7 @@ from typing import TYPE_CHECKING, List, Optional
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.fem import auswertung
 from opencivil.decke.fem.element import steifigkeit_der_platte
@@ -122,18 +123,19 @@ def _platten(p: Protokoll, system: "Deckensystem", decke: Decke) -> None:
             Mathe(fest(platte.wichte * platte.h / 1e3, 2)) if platte.wichte else "–",
         ])
     if zeilen:
-        p.tabelle(["Platte", Mathe(r"A\ [\mathrm{m}^{2}]"), Mathe(r"h\ [\mathrm{mm}]"), "Beton",
+        p.tabelle([T("Platte"), Mathe(r"A\ [\mathrm{m}^{2}]"), Mathe(r"h\ [\mathrm{mm}]"),
+                   T("Beton"),
                    Mathe(r"E_{cm}\ [\mathrm{N/mm}^{2}]"), Mathe(r"\nu_c"), Mathe(r"D\ [\mathrm{MNm}]"),
-                   Mathe(r"g_k\ [\mathrm{kN/m}^{2}]")], zeilen, titel="Platten")
+                   Mathe(r"g_k\ [\mathrm{kN/m}^{2}]")], zeilen, titel=T("Platten"))
         p.text("Das Eigengewicht je m² ist ρ · g · h, mit der Dichte des Stahlbetons und g = 10 m/s².")
 
 
 def _lager(p: Protokoll, decke: Decke, e: Optional[Femergebnis]) -> None:
     """Stützen als Punkte, Träger mit der Biegesteifigkeit ihres Balkens -- wie das System sie rechnet."""
     if decke.stuetzen:
-        p.tabelle(["Stütze", "Ort", Mathe(r"b_x \times b_y\ [\mathrm{mm}]")],
+        p.tabelle([T("Stütze"), "Ort", Mathe(r"b_x \times b_y\ [\mathrm{mm}]")],
                   [[s.name, als_ort(s.ort), f"{fest(s.bx * 1e3, 0)} × {fest(s.by * 1e3, 0)}"]
-                   for s in decke.stuetzen], titel="Stützen")
+                   for s in decke.stuetzen], titel=T("Stützen"))
         p.text("Eine Stütze hält die Platte in ihrer Mitte, als Punkt; ihr Querschnitt zählt dabei nicht.")
     eigene = [u for u in decke.traeger if not u.von_selbst]
     if eigene:
@@ -145,8 +147,9 @@ def _lager(p: Protokoll, decke: Decke, e: Optional[Femergebnis]) -> None:
                      else Mathe(EI[0] if len(EI) == 1 else f"{EI[0]} \\ldots {EI[-1]}"))
             zeilen.append([u.name, als_ort(u.a), als_ort(u.b), Mathe(fest(u.breite, 2)),
                            Mathe(fest(u.hoehe * 1e3, 0)), steif])
-        p.tabelle(["Träger", "von", "bis", Mathe(r"b\ [\mathrm{m}]"), Mathe(r"h_T\ [\mathrm{mm}]"),
-                   Mathe(r"EI\ [\mathrm{MNm}^{2}]")], zeilen, titel="Träger")
+        p.tabelle([T("Träger"), "von", "bis", Mathe(r"b\ [\mathrm{m}]"),
+                   Mathe(r"h_T\ [\mathrm{mm}]"),
+                   Mathe(r"EI\ [\mathrm{MNm}^{2}]")], zeilen, titel=T("Träger"))
 
 
 def _ansaetze(p: Protokoll, e: Femergebnis) -> None:
@@ -175,8 +178,8 @@ def _ansaetze(p: Protokoll, e: Femergebnis) -> None:
     p.ansatz(FLIESSBEDINGUNG, titel="Erforderliche Biegewiderstände, linearisierte Fliessbedingung",
              referenz="SIA 262:2025, 4.3.2.6, (34)", name="Linearisierte Fliessbedingung")
     if decke.stuetzen:
-        p.hinweis("Eine Stütze hält als Punkt: über ihr wachsen die Momente mit feinerem Netz ohne Grenze, "
-                  "und ihre Werte dort hängen von der Netzweite ab.")
+        p.hinweis(T("Eine Stütze hält als Punkt: über ihr wachsen die Momente mit feinerem Netz "
+                    "ohne Grenze, und ihre Werte dort hängen von der Netzweite ab."))
 
 
 def _fall(p: Protokoll, e: Femergebnis, f: Femfall) -> None:
@@ -208,7 +211,7 @@ def _traeger(p: Protokoll, e: Femergebnis, f: Femfall) -> None:
                                                     fest(m_gross / 1e3, 1), _stelle(u_gross, m_gross),
                                                     fest(v_max / 1e3, 1), _stelle(u_v, v_max)))])
     if zeilen:
-        p.tabelle(["Träger", Mathe(r"M_{\min}\ [\mathrm{kNm}]"), Mathe(r"u\ [\mathrm{m}]"),
+        p.tabelle([T("Träger"), Mathe(r"M_{\min}\ [\mathrm{kNm}]"), Mathe(r"u\ [\mathrm{m}]"),
                    Mathe(r"M_{\max}\ [\mathrm{kNm}]"), Mathe(r"u\ [\mathrm{m}]"),
                    Mathe(r"V\ [\mathrm{kN}]"), Mathe(r"u\ [\mathrm{m}]")], zeilen,
                   titel="Träger, über ihre ganze Breite")

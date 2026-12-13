@@ -1,5 +1,5 @@
 ---
-erzeugt: b6d4e3ae5d2c
+erzeugt: 1055afc0d9e5
 art: modul
 tags: [modul]
 ---
@@ -228,6 +228,7 @@ Eine Last der Ebene im Raum. Ein Moment im Gegenuhrzeigersinn dreht um
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.stabwerk.modell]]
 

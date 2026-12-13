@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-13 · Sprachen 7.5: Querschnittsanalyse und fünf Apps übersetzt
+
+Die Querschnittsanalyse ist übersetzt; Balkensystem, Decke, Mauerwerk,
+Fachwerkmodell und Erdbeben sprechen in Vorlagen und sind übersetzt, gut
+510 Sätze. Dabei:
+
+- **Aufzählungen statt «und»:** «In x und y ist q grösser …» nimmt
+  `aufgezaehlt`, die schwereren Geschosse `verbunden` mit je «‹Name›» als
+  eigener Vorlage – so setzt jede Sprache ihre Anführungszeichen.
+- **Eine Periode `T`** im Bemessungsspektrum heisst jetzt `periode`: der
+  Test gegen das lokale `T` hat sie gefunden.
+- **Quellen bleiben:** Titel von Unterlagen der Hersteller (AGZ,
+  Ziegelindustrie, Ancotech) werden nicht übersetzt, wie eine Normstelle.
+- **Die Herleitung der Decke** wartet auf Schritt 8: das Werkzeug hätte
+  ihre Tabellen nur zur Hälfte umgestellt.
+
 ## 2026-12-13 · Sprachen 7.5: Nachweise übersetzt, Querschnittsanalyse in Vorlagen
 
 Die gut 380 Vorlagen der Nachweise sind englisch, französisch und

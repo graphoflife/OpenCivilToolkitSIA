@@ -1,5 +1,5 @@
 ---
-erzeugt: 78cc9f55a429
+erzeugt: 043989e07622
 art: modul
 tags: [modul]
 ---
@@ -88,7 +88,7 @@ zusammen, ohne Steiner-Anteil zwischen den Teilen – siehe Dateikopf. Je
 Teil gehen I_y und I_z ins Rechenwerk, wo es mehr als einen gibt: nach
 ihnen verteilen sich die Kraefte am Fuss.
 
-- `THEMA = 'Erdbeben'`
+- `THEMA = T('Erdbeben')`
 
 #### Kern.rechne
 
@@ -99,8 +99,8 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 
 ## Konstanten
 
-- `NACH_VORGABE = 'nach Vorgabe, nicht nachgeschlagen'`
-- `MOMENTE = (('I_y', 'I_y', 'Trägheitsmoment um y'), ('I_z', 'I_z', 'Trägheitsmom…` – Die Traegheitsmomente des Kerns, je mit ihrem Zeichen und was sie sind.
+- `NACH_VORGABE = T('nach Vorgabe, nicht nachgeschlagen')`
+- `MOMENTE = (('I_y', 'I_y', T('Trägheitsmoment um y')), ('I_z', 'I_z', T('Träghei…` – Die Traegheitsmomente des Kerns, je mit ihrem Zeichen und was sie sind.
 - `JE_TEIL = ('I_y', 'I_z')` – Was je Teil ins Rechenwerk geht: das, wonach sich die Kraefte am Fuss verteilen.
 - `_WAS = {kurz: was for kurz, _, was in MOMENTE}`
 - `MM4 = 1e-12` – Von mm⁴ der Zeichnung nach m⁴.
@@ -111,6 +111,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.geometrie]]
 

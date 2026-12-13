@@ -1,5 +1,5 @@
 ---
-erzeugt: 7995f93c71b1
+erzeugt: 56a2ff9386c1
 art: modul
 tags: [modul]
 ---
@@ -294,10 +294,10 @@ So viele Nachkommastellen, wie ein Mass hat – 8.75 bleibt 8.75, bis drei.
 
 - `Definieren = Callable[[str, str, Einheit, str, int], WertDef]` – Wie das System einen Wert anlegt: Kurzname, Zeichen, Einheit, Beschreibung, Stellen.
 - `Umriss = List[Sequence[Tuple[float, float]]]` – Ein Umriss in mm – der erste aussen, die weiteren Loecher.
-- `_A = Kennwert('A', MM2, 0, 'Querschnittsfläche', schritt=1000.0)`
-- `EBEN = (_A, Kennwert('I', MIO_MM4, 2, 'Flächenträgheitsmoment'))` – Was ein Stab des ebenen Rahmens braucht: `I` um die Achse senkrecht zur Ebene.
-- `RAEUMLICH = (_A, Kennwert('I_y', MIO_MM4, 2, 'Flächenträgheitsmoment um y'), Kenn…` – Was ein Stab im Raum braucht ([[opencivil.stabwerk.art#Konstanten|RAUM]]).
-- `DEVIATIONSMOMENT = Kennwert('I_yz', MIO_MM4, 2, 'Deviationsmoment', symbol='I_{yz}', pos…` – Kein Kennwert eines Stabs: wer mit `I_y` und `I_z` rechnet, nimmt y und z als Hauptachsen. Ein Querschnitt aus einer Analyse bringt es dann mit – nur er kann unsymmetrisch sein –, und die Rechnung prueft, wie weit sie es nicht sind ([[opencivil.stabwerk.rechnung]]).
+- `_A = Kennwert('A', MM2, 0, T('Querschnittsfläche'), schritt=1000.0)`
+- `EBEN = (_A, Kennwert('I', MIO_MM4, 2, T('Flächenträgheitsmoment')))` – Was ein Stab des ebenen Rahmens braucht: `I` um die Achse senkrecht zur Ebene.
+- `RAEUMLICH = (_A, Kennwert('I_y', MIO_MM4, 2, T('Flächenträgheitsmoment um y')), K…` – Was ein Stab im Raum braucht ([[opencivil.stabwerk.art#Konstanten|RAUM]]).
+- `DEVIATIONSMOMENT = Kennwert('I_yz', MIO_MM4, 2, T('Deviationsmoment'), symbol='I_{yz}', …` – Kein Kennwert eines Stabs: wer mit `I_y` und `I_z` rechnet, nimmt y und z als Hauptachsen. Ein Querschnitt aus einer Analyse bringt es dann mit – nur er kann unsymmetrisch sein –, und die Rechnung prueft, wie weit sie es nicht sind ([[opencivil.stabwerk.rechnung]]).
 - `KOPPLUNG = 0.05` – Ab so viel \|I_yz\| / min(I_y; I_z) sagt ein Hinweis, dass y und z keine Hauptachsen sind: so stark kruemmt ein Moment um die steifere Achse den Stab auch um die weichere, und die Rechnung laesst das weg. Nach Vorgabe, nicht nachgeschlagen (Benutzer, 2026-11-19: ein Hinweis, keine Drehung; die 5 % bleiben).
 - `Werte = Dict[str, str]` – Je Kennwert die Wert-ID, die ihn liefert.
 
@@ -308,6 +308,7 @@ So viele Nachkommastellen, wie ein Mass hat – 8.75 bleibt 8.75, bis drei.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.stabwerk.querschnitte]]

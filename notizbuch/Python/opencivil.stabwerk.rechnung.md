@@ -1,5 +1,5 @@
 ---
-erzeugt: d652d812d727
+erzeugt: ec90803ab00a
 art: modul
 tags: [modul]
 ---
@@ -372,9 +372,9 @@ class Balkensystem(Stabwerksrechnung)
 
 Ein ebenes Balkensystem, fertig fuer das Rechenwerk.
 
-- `WAS = 'Balkensystem'`
+- `WAS = T('Balkensystem')`
 - `KENNWERTE = EBEN`
-- `STEIFIGKEITEN = (DEHNSTEIFIGKEIT, Steifigkeitsformel('EI', KNM2, 'Biegesteifigkeit', …`
+- `STEIFIGKEITEN = (DEHNSTEIFIGKEIT, Steifigkeitsformel('EI', KNM2, T('Biegesteifigkeit'…`
 - `MATERIALKENNWERTE = (E_MODUL, DICHTE)`
 - `ART = EBENE`
 
@@ -388,7 +388,7 @@ Ein 3D-Balkensystem, fertig fuer das Rechenwerk.
 
 - `WAS = '3D-Balkensystem'`
 - `KENNWERTE = RAEUMLICH`
-- `STEIFIGKEITEN = (DEHNSTEIFIGKEIT, Steifigkeitsformel('EI_y', KNM2, 'Biegesteifigkeit …`
+- `STEIFIGKEITEN = (DEHNSTEIFIGKEIT, Steifigkeitsformel('EI_y', KNM2, T('Biegesteifigkei…`
 - `MATERIALKENNWERTE = (E_MODUL, DICHTE, SCHUBMODUL)`
 - `ART = RAUM`
 
@@ -413,13 +413,13 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 
 - `STABARTEN = (Baustoffart.BETON, Baustoffart.BAUSTAHL, Baustoffart.HOLZ)` – Woraus ein Stab sein kann. Betonstahl ist keines; welche Kennwerte er von seinem Baustoff nimmt, sagen die Rollen der Art ([[opencivil.material.arten#Rollen|Rollen]]).
 - `E_MODUL = Materialkennwert('E', 'E', N_PRO_MM2, 'E-Modul', 'modul', 1000.0)`
-- `DICHTE = Materialkennwert('rho', '\\rho', KG_PRO_M3, 'Dichte', 'dichte', 50.0)` – Fuer das Eigengewicht.
-- `SCHUBMODUL = Materialkennwert('G', 'G', N_PRO_MM2, 'Schubmodul', 'schubmodul', 100…` – Fuer die Torsion, nur im Raum.
+- `DICHTE = Materialkennwert('rho', '\\rho', KG_PRO_M3, T('Dichte'), 'dichte', 50…` – Fuer das Eigengewicht.
+- `SCHUBMODUL = Materialkennwert('G', 'G', N_PRO_MM2, T('Schubmodul'), 'schubmodul', …` – Fuer die Torsion, nur im Raum.
 - `STABKENNWERTE = stoffkennwerte((E_MODUL, DICHTE))` – Welche Kennwerte eines Baustoffs ein Stab in der Ebene aus ihm nimmt.
 - `RAUMKENNWERTE = stoffkennwerte((E_MODUL, DICHTE, SCHUBMODUL))` – Welche Kennwerte eines Baustoffs ein Stab im Raum aus ihm nimmt.
 - `QUERSCHNITTE = 'Stabquerschnitte'` – Die Themen der Formelsammlung: was am Querschnitt haengt, und die Rechnung.
 - `STEIFIGKEITSMETHODE = 'Steifigkeitsmethode'`
-- `DEHNSTEIFIGKEIT = Steifigkeitsformel('EA', MN, 'Dehnsteifigkeit', 'E', 'A')`
+- `DEHNSTEIFIGKEIT = Steifigkeitsformel('EA', MN, T('Dehnsteifigkeit'), 'E', 'A')`
 
 ## Braucht
 
@@ -427,6 +427,7 @@ Modul mal Kennwert ([[opencivil.stabwerk.rechnung#Steifigkeitsformel|Steifigkeit
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 13fd0b50e467
+erzeugt: ae78077df78c
 art: modul
 tags: [modul]
 ---
@@ -221,6 +221,7 @@ Feldstreifen.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.streifen]]

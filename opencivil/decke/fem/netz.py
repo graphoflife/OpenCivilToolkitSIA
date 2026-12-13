@@ -32,6 +32,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.fem.delaunay import Triangulierung, orientierung
 from opencivil.decke.geometrie import Punkt
@@ -183,7 +184,8 @@ def vernetzen(decke: Decke, weite: float) -> Netz:
     nummer = _uebernehmen(netz, t, platten)
     if fehlend:
         netz.meldungen.append(Meldung(
-            f"Das Netz folgt {fehlend} Stücken einer Linie nicht genau – eine Ecke ist zu spitz.",
+            T("Das Netz folgt {fehlend} Stücken einer Linie nicht genau – eine Ecke ist zu spitz.",
+              fehlend=fehlend),
             fehler=False))
     _glaetten(netz, {nummer[k] for k in fest if k in nummer})
     _linien_finden(netz, linien)

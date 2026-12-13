@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ff0be1cb051
+erzeugt: 6eb3296724e5
 art: modul
 tags: [modul]
 ---
@@ -133,7 +133,7 @@ class Feuerwiderstandsnachweis(Wandnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Feuerwiderstand'`
+- `LANGNAME = T('Feuerwiderstand')`
 - `ART = 'F'`
 - `FELD = 'feuerwiderstand'`
 
@@ -215,6 +215,7 @@ def _verputztext(w: Wand) -> str
 
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.nachweise]]

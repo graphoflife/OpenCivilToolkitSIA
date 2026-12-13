@@ -33,7 +33,7 @@ from __future__ import annotations
 from itertools import combinations
 from typing import Dict, List, Optional, Tuple
 
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.material.mauerwerk import MAUERWERKSSORTEN
 from opencivil.mauerwerk.modell import TOLERANZ, Oeffnung, Rechteck, Umriss, Wand, Wandlast
 from opencivil.mauerwerk.scheibe import starr_ab
@@ -60,16 +60,19 @@ def pruefen(wand: Wand) -> List[Meldung]:
     if meldungen:
         return meldungen
     if not wand.umrisse:
-        return [Meldung("Noch keine Wand – ihren Umriss mit dem Werkzeug «Wand» zeichnen.",
+        return [Meldung(T("Noch keine Wand – ihren Umriss mit dem Werkzeug «Wand» zeichnen."),
                         fehler=False, unfertig=True)]
-    meldungen += [Meldung(f"Eine Wand hat einen Umriss: {u.name} ist einer zu viel.", (u.name,))
+    meldungen += [Meldung(T("Eine Wand hat einen Umriss: {u.name} ist einer zu viel.", u=u),
+                          (u.name,))
                   for u in wand.umrisse[1:]]
     erste = wand.umrisse[0]
     if erste.rechteck is None:
-        meldungen.append(Meldung(f"Die Wand {erste.name} {KEIN_RECHTECK} – eine schräge Krone, "
-                                 f"etwa die eines Giebels, rechnet das Werkzeug noch nicht.",
+        meldungen.append(Meldung(T("Die Wand {erste.name} {KEIN_RECHTECK} – eine schräge Krone, "
+                                   "etwa die eines Giebels, rechnet das Werkzeug noch nicht.",
+                                   erste=erste, KEIN_RECHTECK=KEIN_RECHTECK),
                                  (erste.name,)))
-    meldungen += [Meldung(f"Die Öffnung {o.name} {KEIN_RECHTECK}.", (o.name,))
+    meldungen += [Meldung(T("Die Öffnung {o.name} {KEIN_RECHTECK}.",
+                            o=o, KEIN_RECHTECK=KEIN_RECHTECK), (o.name,))
                   for o in wand.oeffnungen if o.rechteck is None]
     flaeche = wand.flaeche
     if flaeche is not None and not meldungen:
@@ -88,9 +91,9 @@ def _umriss(u: Umriss) -> Optional[Meldung]:
 
 def _oeffnungen(wand: Rechteck, oeffnungen: Tuple[Oeffnung, ...]) -> List[Meldung]:
     """Was an Öffnungen und Stürzen einer rechteckigen Wand nicht stimmt -- alle sind Rechtecke."""
-    meldungen = [Meldung(f"Die Öffnung {o.name} reicht über die Wand hinaus.", (o.name,))
+    meldungen = [Meldung(T("Die Öffnung {o.name} reicht über die Wand hinaus.", o=o), (o.name,))
                  for o in oeffnungen if not wand.enthaelt(o.rechteck)]
-    meldungen += [Meldung(f"Die Öffnungen {a.name} und {b.name} überschneiden sich.",
+    meldungen += [Meldung(T("Die Öffnungen {a.name} und {b.name} überschneiden sich.", a=a, b=b),
                           (a.name, b.name))
                   for a, b in combinations(oeffnungen, 2) if a.rechteck.ueberlappt(b.rechteck)]
     if meldungen:
@@ -98,12 +101,14 @@ def _oeffnungen(wand: Rechteck, oeffnungen: Tuple[Oeffnung, ...]) -> List[Meldun
     for o in oeffnungen:
         sturz = o.sturzflaeche()
         if not wand.enthaelt(sturz):
-            meldungen.append(Meldung(f"Der Sturz über {o.name} reicht über die Wand hinaus: "
-                                     f"{_wohin(wand, sturz)}.", (o.name,)))
-        meldungen += [Meldung(f"Der Sturz über {o.name} reicht in die Öffnung {x.name}.",
+            meldungen.append(Meldung(T("Der Sturz über {o.name} reicht über die Wand hinaus: "
+                                       "{_wohin_wand_sturz}.",
+                                       o=o, _wohin_wand_sturz=_wohin(wand, sturz)), (o.name,)))
+        meldungen += [Meldung(T("Der Sturz über {o.name} reicht in die Öffnung {x.name}.", o=o,
+                                x=x),
                               (o.name, x.name))
                       for x in oeffnungen if x is not o and sturz.ueberlappt(x.rechteck)]
-    meldungen += [Meldung(f"Die Stürze über {a.name} und {b.name} überschneiden sich.",
+    meldungen += [Meldung(T("Die Stürze über {a.name} und {b.name} überschneiden sich.", a=a, b=b),
                           (a.name, b.name))
                   for a, b in combinations(oeffnungen, 2)
                   if a.sturzflaeche().ueberlappt(b.sturzflaeche())]
@@ -123,17 +128,20 @@ def lasten_pruefen(wand: Wand) -> List[Meldung]:
     hoechste = max(wand.oeffnungen, key=lambda o: o.rechteck.y1, default=None)
     for last in (x for lf in wand.lastfaelle for x in lf.lasten):
         if not flaeche.enthaelt(Rechteck(last.x0, last.y, last.x1, last.y)):
-            meldungen.append(Meldung(f"Die Last {last.name} liegt nicht ganz auf der Wand.",
+            meldungen.append(Meldung(T("Die Last {last.name} liegt nicht ganz auf der Wand.",
+                                       last=last),
                                      (last.name,)))
             continue
-        meldungen += [Meldung(f"Die Last {last.name} liegt in der Öffnung {o.name}.",
+        meldungen += [Meldung(T("Die Last {last.name} liegt in der Öffnung {o.name}.",
+                                last=last, o=o),
                               (last.name, o.name))
                       for o in wand.oeffnungen if _in_oeffnung(last, o.rechteck)]
         if last.H and last.y < starr_ab(flaeche, wand.oeffnungen) - TOLERANZ:
             meldungen.append(Meldung(
-                f"Die Last {last.name} schiebt waagrecht tiefer als der obere Rand der Öffnung "
-                f"{hoechste.name} – das Werkzeug rechnet waagrechte Lasten nur über den "
-                f"Öffnungen, wo die Wand zusammenhält, etwa an der Decke.",
+                T("Die Last {last.name} schiebt waagrecht tiefer als der obere Rand der Öffnung "
+                  "{hoechste.name} – das Werkzeug rechnet waagrechte Lasten nur über den "
+                  "Öffnungen, wo die Wand zusammenhält, etwa an der Decke.",
+                  last=last, hoechste=hoechste),
                 (last.name, hoechste.name)))
     return meldungen
 
@@ -165,5 +173,5 @@ def dickenhinweis(sorte: str, t_mm: float) -> Optional[Meldung]:
         return None
     steine = MAUERWERKSSORTEN[sorte].steine
     liste = aufgezaehlt([str(d) for d in dicken], "oder")
-    return Meldung(f"{steine} sind meist {liste} mm dick – eine Wand von {t_mm:g} mm ist "
-                   f"unüblich.", fehler=False)
+    return Meldung(T("{steine} sind meist {liste} mm dick – eine Wand von {t_mm:g} mm ist "
+                     "unüblich.", steine=steine, liste=liste, t_mm=t_mm), fehler=False)

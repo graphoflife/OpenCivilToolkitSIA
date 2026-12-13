@@ -1,5 +1,5 @@
 ---
-erzeugt: 0281f6400d21
+erzeugt: 214d3565b193
 art: modul
 tags: [modul]
 ---
@@ -353,6 +353,7 @@ gewichteten Lastfaelle. Eben wie raeumlich: eine Last kann `mal`.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.stabwerk.raum]]
 

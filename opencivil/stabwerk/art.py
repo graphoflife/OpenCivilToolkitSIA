@@ -28,6 +28,7 @@ import math
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Callable, Mapping, Sequence, Tuple, TypeVar
 
+from opencivil.core.sprache import T
 from opencivil.stabwerk import eben
 from opencivil.stabwerk import raumstab as st3
 from opencivil.stabwerk import stab as st
@@ -212,7 +213,7 @@ RAUM = Art(
     schnittgroessen=SCHNITTGROESSEN,
     durchbiegungen=("f_y", "f_z"),
     stabwinkel=(r"\beta", lambda stab, richtung: stab.drehung),
-    linienlager=(("quer y", "quer_y"), ("quer z", "quer_z"), ("längs", "laengs")),
+    linienlager=(("quer y", "quer_y"), ("quer z", "quer_z"), (T("längs"), "laengs")),
     saetze=Saetze(
         annahme=(
             "Steifigkeit: E_cm und G_cm des Betons, E_a und G_a des Baustahls oder E und G "
@@ -284,7 +285,7 @@ EBENE = Art(
     schnittgroessen=("N", "V", "M"),
     durchbiegungen=("w",),
     stabwinkel=(r"\alpha", lambda stab, richtung: math.atan2(richtung[2], richtung[0])),
-    linienlager=(("quer", "quer_z"), ("längs", "laengs")),
+    linienlager=(("quer", "quer_z"), (T("längs"), "laengs")),
     saetze=Saetze(
         annahme=(
             "Steifigkeit: E_cm des Betons, E_a des Baustahls oder das E eines eigenen "

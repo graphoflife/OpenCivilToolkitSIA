@@ -33,6 +33,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Proze
 from opencivil.core.einheiten import M_PRO_S2
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef
 from opencivil.decke import herleitung, rechnung
 from opencivil.decke.fem import herleitung as fem_herleitung
@@ -60,7 +61,8 @@ class Art:
 
 #: Je Verfahren, wie es rechnet und schreibt.
 VERFAHREN = {
-    Verfahren.STREIFEN: Art("Streifenmethode", "Streifenmethode", rechnung.rechnen, herleitung.schreiben),
+    Verfahren.STREIFEN: Art(T("Streifenmethode"), T("Streifenmethode"), rechnung.rechnen,
+                            herleitung.schreiben),
     Verfahren.FEM: Art("FEM der Decke", "FEM", fem_rechnung.rechnen, fem_herleitung.schreiben, True),
 }
 
@@ -95,7 +97,7 @@ class DeckenProzedur(Prozedur):
 class Deckensystem(Rechenobjekt):
     """Eine Decke, fertig fuer das Rechenwerk."""
 
-    WAS = "Decke"
+    WAS = T("Decke")
 
     def __init__(self, *, name: str, kennung: str, praefix: str, decke: Decke,
                  betone: Mapping[str, Baustoff], meldungen: Sequence[Meldung]) -> None:
@@ -133,7 +135,7 @@ class Deckensystem(Rechenobjekt):
                 bezuege.append(Eingabebezug(f"nu_{i}", stoff.id_von("nu_c")))
         if bezuege:
             g = WertDef(id=f"{self.id}.g", symbol="g", einheit=M_PRO_S2,
-                        beschreibung="Erdbeschleunigung", stellen=0)
+                        beschreibung=T("Erdbeschleunigung"), stellen=0)
             self.definitionen["g"] = g
             self.berechnungen.append(Vorgabe(
                 id=g.id, ausgabe=g, groesse=ERDBESCHLEUNIGUNG, abschnitt=self.abschnitt(),

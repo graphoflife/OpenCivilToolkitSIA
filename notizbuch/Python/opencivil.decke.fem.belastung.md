@@ -1,5 +1,5 @@
 ---
-erzeugt: 2064775d3748
+erzeugt: 2ccbac09db3f
 art: modul
 tags: [modul]
 ---
@@ -114,6 +114,7 @@ Die Last zur Summe – und was davon neben den Platten liegt, mit Meldung wie in
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.fem.netz]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.lasten]]

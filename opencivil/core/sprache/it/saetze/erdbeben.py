@@ -1,0 +1,123 @@
+# Die Sätze aus opencivil/erdbeben/, Sprache «it»
+# (opencivil/core/sprache/teile.py). Neue trägt werkzeug/sprache_eintragen.py ein.
+
+from typing import Dict
+
+SAETZE: Dict[str, str] = {
+    "Richtung": "Direzione",
+    "0.5 nach Vorgabe – verlangt ist eine mittlere Steifigkeit bis zum Fliessbeginn":
+        (
+            "0.5 per impostazione – è richiesta [Steifigkeit:un] media fino all’inizio dello "
+            "snervamento"),
+    "5 bis 20 m Lockergestein wie C oder D über steiferem Grund":
+        "da 5 a 20 m di terreno sciolto come C o D su un substrato più rigido",
+    "Angaben zum Gebäude": "Dati [Gebäude:del]",
+    "Anteil der ungerissenen Biegesteifigkeit": "Quota [Biegesteifigkeit:del] non fessurata",
+    "Aufriss regelmässig": "Regolare in altezza",
+    "Auslenkung des Dachs, die Gewichte waagrecht in {r} auf den Kern":
+        "[Verschiebung:Sg] della copertura, i pesi agenti orizzontalmente in {r} [Kern:sul]",
+    "Beiwert der Nutzlast, quasi-ständig": "Coefficiente [Nutzlast:del], quasi permanente",
+    "Erfüllungsgrad Ersatzkraftverfahren in {r}":
+        "[Erfüllungsgrad:Sg] [Ersatzkraftverfahren:del] in {r}",
+    "Erfüllungsgrad Regelmässigkeit": "[Erfüllungsgrad:Sg] della regolarità",
+    "Ersatzkraft in {r}": "[Ersatzkraft:Sg] in {r}",
+    "Ersatzkraft in {r} mit q = 1.0": "[Ersatzkraft:Sg] in {r} con q = 1.0",
+    "Ersatzkraftverfahren": "[Ersatzkraftverfahren:Sg]",
+    "Ersatzkraftverfahren – {gebaeude.name}": "[Ersatzkraftverfahren:Sg] – {gebaeude.name}",
+    "Ersatzkräfte": "[Ersatzkraft:Pl]",
+    "Fels, darüber höchstens 5 m Lockergestein":
+        "Roccia, con al massimo 5 m di terreno sciolto sopra",
+    "Gewichte der Geschosse": "Pesi [Geschoss:dei]",
+    "Grenze der Grundschwingzeit": "Limite [Grundschwingzeit:del]",
+    "Grundriss regelmässig": "Regolare in [Grundriss:sg]",
+    "Grundschwingzeit": "[Grundschwingzeit:Sg]",
+    "Grundschwingzeit in {r}": "[Grundschwingzeit:Sg] in {r}",
+    "Grundschwingzeit in {r}, von Hand": "[Grundschwingzeit:Sg] in {r}, a mano",
+    "Höhe des Geschosses": "Altezza [Geschoss:del]",
+    (
+        "In {richtungen} ist q grösser als {q}, das Tragwerk also duktil bemessen (SIA 262:2025, "
+        "4.3.9.3, Tabelle 15). Für schlanke Tragwände (h_w/l_w > 2) gilt dann 4.3.9.4: das Moment "
+        "linear zwischen Fuss und Kopf, die Querkraft vergrössert für Überfestigkeit und höhere "
+        "Eigenformen (95) – hier nicht gerechnet."):
+        (
+            "In {richtungen} q è maggiore di {q}, [Tragwerk:il] è quindi dimensionata in modo "
+            "duttile (SIA 262:2025, 4.3.9.3, tabella 15). Per [Wand:pl] portanti snelle (h_w/l_w >"
+            " 2) vale allora 4.3.9.4: [Moment:il] lineare tra piede e testa, [Querkraft:il] "
+            "aumentata per la sovraresistenza e i modi propri superiori (95) – qui non calcolato."),
+    "Kern": "[Kern:Sg]",
+    "Kippmoment am Fuss in {r} mit q = 1.0": "[Moment:Sg] ribaltante al piede in {r} con q = 1.0",
+    (
+        "Nicht gerechnet: die Torsion (16.5.2.7), die vertikale Komponente (16.5.4) und sekundäre "
+        "Bauteile (16.7)."):
+        (
+            "Non calcolati: [Torsion:il] (16.5.2.7), la componente verticale (16.5.4) e "
+            "[Bauteil:i] secondari (16.7)."),
+    "Nutzlast des Geschosses": "[Nutzlast:Sg] [Geschoss:del]",
+    "Polygone": "Poligoni",
+    "Querschnittsanalyse «{self_gebaeude_kerne_g}»":
+        "[Querschnittsanalyse:Sg] «{self_gebaeude_kerne_g}»",
+    "Regelmässigkeit": "Regolarità",
+    "Richtung {r}": "Direzione {r}",
+    "Steifigkeit und Masse sind in zwei rechtwinkligen Richtungen etwa symmetrisch verteilt":
+        (
+            "[Steifigkeit:Il] e la massa sono distribuite in modo circa simmetrico in due "
+            "direzioni ortogonali"),
+    "Ständige Last des Geschosses": "[Last:Sg] permanente [Geschoss:del]",
+    (
+        "T₁ = 2·√u: u ist die Auslenkung des Dachs, wenn die Gewichte der Geschosse waagrecht auf "
+        "den Kern wirken (40)"):
+        (
+            "T₁ = 2·√u: u è [Verschiebung:il] della copertura quando i pesi [Geschoss:dei] "
+            "agiscono orizzontalmente [Kern:sul] (40)"),
+    "T₁ je Richtung selbst angeben, etwa nach Rayleigh (16.5.2.3)":
+        "Indicare T₁ per ogni direzione, ad es. secondo Rayleigh (16.5.2.3)",
+    "Verhaltensbeiwert": "[Verhaltensbeiwert:Sg]",
+    "Verhaltensbeiwert in {r}": "[Verhaltensbeiwert:Sg] in {r}",
+    "Wohn- und Büroflächen 0.3; Versammlung und Verkauf 0.6; Lager 0.8; Dächer 0":
+        "Superfici residenziali e uffici 0.3; riunione e vendita 0.6; depositi 0.8; tetti 0",
+    "Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser – alle übrigen Bauwerke":
+        (
+            "[Gebäude:Pl] residenziali, per uffici e commerciali, industria, autosilo – tutte le "
+            "altre [Bauwerk:pl]"),
+    "Zone {s.zone.value}, Baugrund {s.baugrund.value}, BWK {s.bauwerksklasse.value}":
+        (
+            "Zona {s.zone.value}, [Baugrundklasse:sg] {s.baugrund.value}, [Bauwerksklasse:sg] "
+            "{s.bauwerksklasse.value}"),
+    "Zone {self.value}: a_gd = {self.a_gd:.1f} m/s²":
+        "Zona {self.value}: a_gd = {self.a_gd:.1f} m/s²",
+    "aus dem Kern": "[Kern:dal]",
+    "das Gewicht nimmt nach oben zu, in {namen} (16.5.1.4)":
+        "il peso aumenta verso l’alto, in {namen} (16.5.1.4)",
+    "den Kern": "[Kern:il]",
+    "der Grundriss ist nicht regelmässig (16.5.1.3)": "[Grundriss:il] non è regolare (16.5.1.3)",
+    "des Kerns «{daten.analyse}»": "[Kern:del] «{daten.analyse}»",
+    "dichter bis mitteldichter Kies oder Sand, steifer Ton – mächtig":
+        "ghiaia o sabbia da densa a mediamente densa, argilla rigida – di forte spessore",
+    "die Decken sind in ihrer Ebene viel steifer als Wände und Stützen waagrecht":
+        (
+            "[Decke:i] sono, nella propria giacitura, molto più rigidi [Wand:dei] e [Stütze:dei] "
+            "in orizzontale"),
+    "grössere Gebäude, viele Personen, Schulen, Spitäler ohne lebenswichtige Aufgabe":
+        "[Gebäude:pl] più grandi, molte persone, scuole, ospedali senza funzione vitale",
+    (
+        "jede Wand, jeder Kern und Rahmen, der waagrechte Kräfte trägt, läuft ohne Unterbruch vom "
+        "Fundament bis oben"):
+        (
+            "ogni [Wand:sg], [Kern:sg] e [Rahmen:sg] che porta forze orizzontali prosegue senza "
+            "interruzione [Fundament:dal] fino in cima"),
+    "lebenswichtige Infrastruktur: Akutspitäler, Feuerwehr, Versorgung":
+        "infrastrutture vitali: ospedali per cure acute, pompieri, approvvigionamento",
+    "lockere bis mitteldichte oder weiche bis steife Ablagerungen":
+        "depositi da sciolti a mediamente densi o da teneri a rigidi",
+    "nicht zulässig – Antwortspektrenverfahren (16.5.3.1)":
+        "non ammesso – [Verfahren:sg] dello spettro di risposta (16.5.3.1)",
+    "sehr dichter Kies oder Sand, sehr steifer Ton – einige zehn Meter mächtig":
+        "ghiaia o sabbia molto densa, argilla molto rigida – spessore di alcune decine di metri",
+    "von Decke zu Decke, das unterste ab der Einspannung":
+        "da [Decke:sg] a [Decke:sg], il più basso [Einspannung:dal]",
+    "was mit seiner Decke schwingt: Decke, halbe Wände darüber und darunter, Ausbau":
+        (
+            "ciò che vibra con il proprio [Decke:sg]: [Decke:il], metà [Wand:dei] sopra e sotto, "
+            "finiture"),
+    "{_was_kurz} von Teil {t.nummer} {wo}": "{_was_kurz} della parte {t.nummer} {wo}",
+}

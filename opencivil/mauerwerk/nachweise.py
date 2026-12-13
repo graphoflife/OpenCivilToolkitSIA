@@ -51,6 +51,7 @@ from opencivil.core.nachweis import (
     grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
@@ -68,7 +69,7 @@ REFERENZ_GL_17 = "SIA 266:2015, 4.3.3.1, Gl. (17)"
 NULL = 1e-9
 
 #: Wo ein Nachweis für die ganze Wand urteilt, ohne Kombination -- etwa die Mindestdicke.
-WAND = "Wand"
+WAND = T("Wand")
 
 
 @dataclass(frozen=True)
@@ -145,8 +146,8 @@ class Ende:
 
 def enden(a: Abtrag, pf: Pfeiler) -> Tuple[Ende, Ende]:
     """Fuss und Kopf eines Pfeilers, je mit Normalkraft und Moment aus dem Abtrag."""
-    return (Ende("am Fuss", a.N[pf.name], a.M_z[pf.name]),
-            Ende("am Kopf", a.N_o[pf.name], a.M_zo[pf.name], oben=True))
+    return (Ende(T("am Fuss"), a.N[pf.name], a.M_z[pf.name]),
+            Ende(T("am Kopf"), a.N_o[pf.name], a.M_zo[pf.name], oben=True))
 
 
 #: Was ein Nachweis an beiden Enden (:func:`enden`) über sie sagt, in eigenen Worten.
@@ -182,7 +183,7 @@ class Wandnachweis(Teilnachweis):
         self.stellen = list(stellen)
         basis = f"{wand.id}.nachweis.{self.FELD}"
         self.d_ausnutzung = grade_je_fall(basis, self.stellen, f"eff,{self.ART}",
-                                          f"Erfüllungsgrad {self.LANGNAME}")
+                                          T("Erfüllungsgrad {self.LANGNAME}", self=self))
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          befunde=[Befundbezug("wand", wand.rechnung.id)],
                          titel=f"{self.LANGNAME} – {wand.name}", abschnitt=wand.abschnitt())
@@ -252,7 +253,7 @@ def ohne_einwirkung(p: Protokoll, s: Stelle) -> Stellenausgang:
 class Normalkraft(Wandnachweis):
     """Siehe Dateikopf."""
 
-    LANGNAME = "Normalkraft"
+    LANGNAME = T("Normalkraft")
     ART = "N"
     FELD = "normalkraft"
 
@@ -282,11 +283,11 @@ class Normalkraft(Wandnachweis):
                f"geteilt; die Normalkraft wächst in Schritten, die Ausmitten der Lasten bleiben, "
                f"bis die Wand kein Gleichgewicht mehr findet oder ihre Ausmitte die Grenze "
                f"erreicht.")
-        p.annahme("B_yd = E_xd · I_y wie in Gl. (8) und Figur 5, ohne den Faktor "
-                  "√(1 − N_x/(2 · A_x · f_xk)) der Figur 3; die Normalkraft über die ganze Höhe "
-                  "so gross wie am Fuss; ein Gelenk, das sich bei e_z = 0.375 · t_w weiter "
-                  "drehen könnte, zählt nicht – nach Vorgabe, nicht nachgeschlagen, die beiden "
-                  "letzten auf der sicheren Seite.")
+        p.annahme(T("B_yd = E_xd · I_y wie in Gl. (8) und Figur 5, ohne den Faktor √(1 − N_x/(2 ·"
+                    " A_x · f_xk)) der Figur 3; die Normalkraft über die ganze Höhe so gross wie "
+                    "am Fuss; ein Gelenk, das sich bei e_z = 0.375 · t_w weiter drehen könnte, "
+                    "zählt nicht – nach Vorgabe, nicht nachgeschlagen, die beiden letzten auf der"
+                    " sicheren Seite."))
         if befund.wand.kopf is Halterung.EINGESPANNT:
             p.text("Der Kopf ist eingespannt: das Moment der Ausmitten der Lasten nimmt die "
                    "Einspannung auf.")
@@ -296,7 +297,7 @@ class Normalkraft(Wandnachweis):
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
         p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
-        N = zw.kraft("N_xd", "N_{xd}", a.N[pf.name], "Normalkraft am Fuss des Pfeilers")
+        N = zw.kraft("N_xd", "N_{xd}", a.N[pf.name], T("Normalkraft am Fuss des Pfeilers"))
         p.wert(N, titel="Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag")
         if N.groesse.si == 0.0:
             return ohne_einwirkung(p, s)
@@ -306,7 +307,7 @@ class Normalkraft(Wandnachweis):
         w = befund.werte
         t, h = befund.t, befund.wand.flaeche.hoehe
         l_w = zw.laenge("l_w", "l_w", pf.b, "Breite des Pfeilers", stellen=0)
-        t_w = zw.laenge("t_w", "t_w", t, "Dicke der Wand", stellen=0)
+        t_w = zw.laenge("t_w", "t_w", t, T("Dicke der Wand"), stellen=0)
         h_w = zw.wert("h_w", "h_w", Groesse.aus_si(h, M), 2, "Höhe der Wand")
         f_xd = zw.spannung("f_xd", "f_{xd}", w.f_xd * 1e6, "Druckfestigkeit der Wand", stellen=2)
         E_xd = zw.spannung("E_xd", "E_{xd}", w.E_xd * 1e6, "Elastizitätsmodul der Wand")
@@ -316,13 +317,13 @@ class Normalkraft(Wandnachweis):
             p.text("Der Pfeiler trägt auch Schub, und die Normalkraft steht quer zur Wand "
                    "ausmittig: statt Gl. (11) gilt Gl. (17), mit der gedrückten Länge l_2 statt "
                    "l_w (4.3.3.1).")
-            p.annahme("Die gedrückte Länge gilt an Fuss und Kopf, je mit ihrem N_xd und M_z2d; "
-                      "es zählt die kürzere, mit N_xd am Fuss – nach Vorgabe, nicht "
-                      "nachgeschlagen, auf der sicheren Seite.")
+            p.annahme(T("Die gedrückte Länge gilt an Fuss und Kopf, je mit ihrem N_xd und M_z2d; "
+                        "es zählt die kürzere, mit N_xd am Fuss – nach Vorgabe, nicht "
+                        "nachgeschlagen, auf der sicheren Seite."))
             l = kuerzere_laenge(p, zw, a, pf, N, l_w)
             if l.groesse.si <= 0.0:
                 p.text("l_2 ≤ 0: die Resultierende liegt ausserhalb des Pfeilers – er kippt.")
-                N_xRd = zw.kraft("N_xRd", "N_{xRd}", 0.0, "Normalkraftwiderstand des Pfeilers")
+                N_xRd = zw.kraft("N_xRd", "N_{xRd}", 0.0, T("Normalkraftwiderstand des Pfeilers"))
                 v = self.vergleichen(p, N, N_xRd, self.d_ausnutzung[s.name])
                 return Stellenausgang(stelle=s, ausgang=v,
                                       begruendung=self.satz(v, ("N_xd", "N_xRd")))
@@ -341,7 +342,7 @@ class Normalkraft(Wandnachweis):
                referenz=knicken.REFERENZ_FIGUR_3)
         p.text(_grenze_text(erg, k_N.formatiert(), h, t))
         N_xRd = zw.kraft("N_xRd", "N_{xRd}", erg.k_N * l.groesse.si * t * w.f_xd * 1e6,
-                         "Normalkraftwiderstand des Pfeilers")
+                         T("Normalkraftwiderstand des Pfeilers"))
         p.formel(N_xRd, r"@k \cdot @l \cdot @t \cdot @f",
                  {"k": k_N, "l": l, "t": t_w, "f": f_xd},
                  referenz=REFERENZ_GL_17 if schub else knicken.REFERENZ_K_N,
@@ -380,7 +381,7 @@ def ausmitten(p: Protokoll, zw: Zwischenwerte, befund: "Wandbefund", a: Abtrag,
     e_o = _kopf(p, zw, befund, a.M[pf.name], a.N_L[pf.name], index)
     e_u = None
     if befund.e_u is not None:
-        e_u = zw.laenge("e_u", "e_u", befund.e_u, "Ausmitte am Fuss", stellen=0)
+        e_u = zw.laenge("e_u", "e_u", befund.e_u, T("Ausmitte am Fuss"), stellen=0)
         p.wert(e_u, titel="Ausmitte am Fuss, Vorgabe der Wand")
     return e_o, e_u
 
@@ -409,7 +410,7 @@ def gedrueckte_laenge(p: Protokoll, zw: Zwischenwerte, pf: Pfeiler, ende: Ende, 
     nicht, nach welcher Seite.
     """
     M_z = zw.moment("M_z2d", ende.zeichen("M_{z2d}"), abs(ende.M_z),
-                    f"Moment in der Wandebene {ende.wo}, Betrag", stellen=2)
+                    T("Moment in der Wandebene {ende.wo}, Betrag", ende=ende), stellen=2)
     p.wert(M_z, titel=f"Moment in der Wandebene {ende.wo} des Pfeilers, aus dem Lastabtrag – "
                       f"sein Betrag")
     l_2 = zw.laenge("l_2", ende.zeichen("l_2"), pf.b - 2.0 * M_z.groesse.si / N.groesse.si,
@@ -446,7 +447,8 @@ def normalkraft_in_halber_hoehe(p: Protokoll, zw: Zwischenwerte, a: Abtrag, pf: 
     N_m: die Normalkraft in halber Höhe des Pfeilers -- die Lasten am Kopf
     und die Hälfte des Eigengewichts. ``index`` wie bei :func:`ausmitten`.
     """
-    N = zw.kraft(f"N_x{index}", f"N_{{x{index}}}", a.N[pf.name], "Normalkraft am Fuss des Pfeilers")
+    N = zw.kraft(f"N_x{index}", f"N_{{x{index}}}", a.N[pf.name], T("Normalkraft am Fuss des "
+                                                                   "Pfeilers"))
     N_L = zw.kraft(f"N_L{index}", f"N_{{L{index}}}", a.N_L[pf.name],
                    "Normalkraft aus den Lasten am Kopf, ohne Eigengewicht")
     N_m = zw.kraft("N_m", "N_m", (a.N[pf.name] + a.N_L[pf.name]) / 2.0,
@@ -482,9 +484,9 @@ def _kopf(p: Protokoll, zw: Zwischenwerte, befund: "Wandbefund", M_d: float,
 def wo(hoehe: float, h: float) -> str:
     """Wo in der Wand -- ``hoehe`` als Anteil ab dem Fuss: «am Kopf», «1.35 m über dem Fuss»."""
     if hoehe <= 0.0:
-        return "am Fuss"
+        return T("am Fuss")
     if hoehe >= 1.0:
-        return "am Kopf"
+        return T("am Kopf")
     return f"{hoehe * h:.2f} m über dem Fuss"
 
 
@@ -512,7 +514,7 @@ def pfeiler_von(befund: "Wandbefund", name: str) -> Pfeiler:
 class Teilflaechen(Wandnachweis):
     """Siehe Dateikopf."""
 
-    LANGNAME = "Teilflächenpressung"
+    LANGNAME = T("Teilflächenpressung")
     ART = "TF"
     FELD = "teilflaechen"
 
@@ -521,9 +523,9 @@ class Teilflaechen(Wandnachweis):
             "Ein Sturz liegt an seinen Enden auf dem Mauerwerk auf und drückt es dort auf der "
             "Fläche A_0 = a · t_w. Liegt die Fläche mitten in einer grösseren, verteilt sich der "
             "Druck, und das Mauerwerk trägt mehr; am Rand der Öffnung kann er das nicht.")
-        p.annahme("Der Sturz ist so breit wie die Wand, und sein Auflager endet am Rand der "
-                  "Öffnung: die Fläche A_1 mit demselben Schwerpunkt ist A_0 selbst – nach "
-                  "Vorgabe, nicht nachgeschlagen.")
+        p.annahme(T("Der Sturz ist so breit wie die Wand, und sein Auflager endet am Rand der "
+                    "Öffnung: die Fläche A_1 mit demselben Schwerpunkt ist A_0 selbst – nach "
+                    "Vorgabe, nicht nachgeschlagen."))
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         o_name, seite = s.ort.rsplit(" ", 1)
@@ -531,12 +533,12 @@ class Teilflaechen(Wandnachweis):
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
         p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
         R = zw.kraft("R_d", "R_d", befund.kombinationen[s.kombination].R[(o_name, seite)],
-                     "Kraft des Sturzauflagers")
+                     T("Kraft des Sturzauflagers"))
         p.wert(R, titel="Kraft des Sturzauflagers, aus dem Lastabtrag")
         if R.groesse.si <= 0.0:
             return ohne_einwirkung(p, s)
         a = zw.laenge("a", "a", o.a, "Auflagerlänge des Sturzes", stellen=0)
-        t_w = zw.laenge("t_w", "t_w", befund.t, "Dicke der Wand", stellen=0)
+        t_w = zw.laenge("t_w", "t_w", befund.t, T("Dicke der Wand"), stellen=0)
         A_0 = zw.flaeche("A_0", "A_0", o.a * befund.t, "Fläche des Auflagers")
         p.formel(A_0, r"@a \cdot @t", {"a": a, "t": t_w}, titel="Fläche des Auflagers")
         A_1 = zw.flaeche("A_1", "A_1", o.a * befund.t, "Fläche mit demselben Schwerpunkt")
@@ -551,7 +553,7 @@ class Teilflaechen(Wandnachweis):
         f_xd = zw.spannung("f_xd", "f_{xd}", befund.werte.f_xd * 1e6,
                            "Druckfestigkeit der Wand", stellen=2)
         R_Rd = zw.kraft("R_Rd", "R_{Rd}", k_m.groesse.si * f_xd.groesse.si * A_0.groesse.si,
-                        "Widerstand des Auflagers")
+                        T("Widerstand des Auflagers"))
         p.formel(R_Rd, r"@k \cdot @f \cdot @A", {"k": k_m, "f": f_xd, "A": A_0},
                  referenz=REFERENZ_TEILFLAECHE, name="Widerstand eines Sturzauflagers")
         v = self.vergleichen(p, R, R_Rd, self.d_ausnutzung[s.name])

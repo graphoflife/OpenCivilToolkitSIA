@@ -1,5 +1,5 @@
 ---
-erzeugt: b8febce51f46
+erzeugt: 4ddd9a95709f
 art: modul
 tags: [modul]
 ---
@@ -67,6 +67,7 @@ Das Gewicht einer Zeile: ab 10 kg ganz, darunter auf ein Zehntel – «–» ohn
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.mauerwerk.kennwerte]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.mauerwerk.produkte]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 62daaa1cd5c4
+erzeugt: 3f079c3892f4
 art: modul
 tags: [modul]
 ---
@@ -229,6 +229,7 @@ An jedem gehaltenen Rand die Anschlussanker.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.mauerwerk.modell]]
 - [[opencivil.stabwerk.system]]
 

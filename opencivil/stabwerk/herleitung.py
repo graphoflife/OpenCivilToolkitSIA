@@ -37,6 +37,7 @@ from typing import TYPE_CHECKING, Sequence, Tuple
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, text_latex
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T
 from opencivil.stabwerk import stab as st
 from opencivil.stabwerk.art import Art, drehzeichen
 from opencivil.stabwerk.matrix import dicht
@@ -108,10 +109,10 @@ def _staebe(p: Protokoll, art: Art, system: "Stabwerksrechnung", modell: System)
             linienlager_text(*((wort, getattr(stab, feld)) for wort, feld in art.linienlager)),
         ])
     if zeilen:
-        p.tabelle(["Stab", "Knoten", Mathe(r"L\ [\mathrm{m}]"), Mathe(rf"{winkel}\ [°]"),
-                   "Querschnitt",
+        p.tabelle([T("Stab"), T("Knoten"), Mathe(r"L\ [\mathrm{m}]"), Mathe(rf"{winkel}\ [°]"),
+                   T("Querschnitt"),
                    *(Mathe(rf"{s.kurzname}\ [{s.einheit.latex}]") for s in system.STEIFIGKEITEN),
-                   "Gelenk", "Linienlager"], zeilen, titel="Stäbe")
+                   T("Gelenk"), T("Linienlager")], zeilen, titel=T("Stäbe"))
 
 
 def halt_text(halt: Halt, einheit: str, faktor: float = 1e3) -> str:
@@ -119,7 +120,8 @@ def halt_text(halt: Halt, einheit: str, faktor: float = 1e3) -> str:
         return "fest"
     if halt.frei:
         return "frei"
-    return f"Feder {halt.feder / faktor:g} {einheit}"
+    return T("Feder {halt_feder_faktor:g} {einheit}",
+             halt_feder_faktor=halt.feder / faktor, einheit=einheit)
 
 
 def gelenke_text(stab) -> str:
@@ -127,7 +129,7 @@ def gelenke_text(stab) -> str:
     if not stab.traegt:
         return "–"
     return {(True, True): "beide", (True, False): "Anfang",
-            (False, True): "Ende"}.get((stab.gelenk_a, stab.gelenk_b), "–")
+            (False, True): T("Ende")}.get((stab.gelenk_a, stab.gelenk_b), "–")
 
 
 def linienlager_text(*richtungen: Tuple[str, Halt]) -> str:
@@ -146,8 +148,8 @@ def _lager(p: Protokoll, art: Art, modell: System) -> None:
         halte = art.je_achse(l.verschiebungen, l.drehungen)
         zeilen.append([l.name, l.knoten, *(halt_text(h, "kN/m") for h in halte[:n]),
                        *(halt_text(h, "kNm/rad") for h in halte[n:])])
-    p.tabelle(["Lager", "Knoten", *(Mathe(a) for a, _ in art.verschiebungen),
-               *(Mathe(drehzeichen(a)) for a, _ in art.drehungen)], zeilen, titel="Lager")
+    p.tabelle([T("Lager"), T("Knoten"), *(Mathe(a) for a, _ in art.verschiebungen),
+               *(Mathe(drehzeichen(a)) for a, _ in art.drehungen)], zeilen, titel=T("Lager"))
 
 
 def _ansaetze(p: Protokoll, art: Art, e: Ergebnis, modell: System) -> None:
@@ -169,8 +171,8 @@ def _ansaetze(p: Protokoll, art: Art, e: Ergebnis, modell: System) -> None:
         for t in e.teilstaebe:
             p.gleichung(rf"\mathbf{{k}}_{{\text{{{text_latex(teilname(e, t))}}}}} = "
                         + matrix_latex(s.stabmatrix(t.k), 1e-3),
-                        titel=f"Steifigkeitsmatrix {teilname(e, t)}, L = {t.L:.3f} m "
-                              f"(kN, m)")
+                        titel=T("Steifigkeitsmatrix {teilname_e_t}, L = {t.L:.3f} m (kN, m)",
+                                teilname_e_t=teilname(e, t), t=t))
     for ansatz in s.verlauf:
         ansatz.schreiben(p)
 
@@ -240,7 +242,7 @@ def _verschiebungen(p: Protokoll, art: Art, befund: "Systembefund", fall: Fall) 
                          if any(abs(skalar(o, achse)) > 1e-9 for o in ort.offen)
                          else Mathe(fest(phi * 1e3, 3))
                          for (_, achse), phi in zip(art.drehungen, werte[n:]))])
-    p.tabelle(["Knoten", *(Mathe(rf"u_{a}\ [\mathrm{{mm}}]") for a, _ in art.verschiebungen),
+    p.tabelle([T("Knoten"), *(Mathe(rf"u_{a}\ [\mathrm{{mm}}]") for a, _ in art.verschiebungen),
                *(Mathe(rf"{drehzeichen(a)}\ [\mathrm{{mrad}}]") for a, _ in art.drehungen)],
               zeilen, titel="Verschiebungen der Knoten")
 
@@ -253,11 +255,11 @@ def _stabenden(p: Protokoll, art: Art, verlaeufe) -> None:
     groessen = [(g, art.feld(g), EINHEITEN[art.feld(g)]) for g in art.schnittgroessen]
     enden = {name: (v.bei(0.0), v.bei(v.L, links=True)) for name, v in verlaeufe.items()}
     if art.raeumlich:
-        kopf = ["Stab", "Ende", *(Mathe(rf"{g}\ [\mathrm{{{e}}}]") for g, _, e in groessen)]
+        kopf = [T("Stab"), T("Ende"), *(Mathe(rf"{g}\ [\mathrm{{{e}}}]") for g, _, e in groessen)]
         zeilen = [[name, ende, *(Mathe(fest(werte[f] / 1e3, 1)) for _, f, _ in groessen)]
                   for name, (a, b) in enden.items() for ende, werte in (("a", a), ("b", b))]
     else:
-        kopf = ["Stab", *(Mathe(rf"{g}_{{{ende}}}\ [\mathrm{{{e}}}]")
+        kopf = [T("Stab"), *(Mathe(rf"{g}_{{{ende}}}\ [\mathrm{{{e}}}]")
                           for ende in ("a", "b") for g, _, e in groessen)]
         zeilen = [[name, *(Mathe(fest(werte[f] / 1e3, 1)) for werte in (a, b)
                            for _, f, _ in groessen)]
@@ -269,7 +271,7 @@ def _lagerkraefte(p: Protokoll, art: Art, befund: "Systembefund", fall) -> None:
     kraefte = befund.lagerkraefte(fall)
     if not kraefte:
         return
-    p.tabelle(["Lager"] + [Mathe(rf"{g}\ [\mathrm{{{einheit}}}]")
+    p.tabelle([T("Lager")] + [Mathe(rf"{g}\ [\mathrm{{{einheit}}}]")
                            for g, einheit in art.lagerkraefte],
               [[k.wo] + [Mathe(fest(w / 1e3, 1)) for w in k.werte] for k in kraefte],
               titel="Lagerkräfte, auf das Tragwerk")
@@ -297,7 +299,7 @@ def _extremwerte(p: Protokoll, art: Art, verlaeufe) -> None:
                            Mathe(fest(x0, 2)),
                            Mathe(f"{fest(gross * faktor, stellen)}\\ \\mathrm{{{einheit}}}"),
                            Mathe(fest(x1, 2))])
-    p.tabelle(["Stab", "Grösse", "kleinst", Mathe(r"x\ [\mathrm{m}]"), "grösst",
+    p.tabelle([T("Stab"), T("Grösse"), "kleinst", Mathe(r"x\ [\mathrm{m}]"), T("grösst"),
                Mathe(r"x\ [\mathrm{m}]")], zeilen, titel="Extremwerte")
     massgebend = {g: grenzwerte(extreme[art.feld(g)]).massgebend for g in art.durchbiegungen}
     zeichen, _ = massgebender([(g, w.wert) for g, w in massgebend.items()])
@@ -315,7 +317,7 @@ def _gleichgewicht(p: Protokoll, art: Art, fall) -> None:
         zeilen.append([Mathe(summe), Mathe(fest(lasten[i] / 1e3, 3)),
                        Mathe(fest((rest[i] - lasten[i]) / 1e3, 3)),
                        Mathe(fest(rest[i] / 1e3, 3)), einheit])
-    p.tabelle(["", "Lasten", "Lager", "Summe", ""], zeilen,
+    p.tabelle(["", T("Lasten"), T("Lager"), T("Summe"), ""], zeilen,
               titel="Gleichgewichtsprobe (Moment um den Ursprung)")
 
 

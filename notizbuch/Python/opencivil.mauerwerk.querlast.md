@@ -1,5 +1,5 @@
 ---
-erzeugt: 93e50d3e0e05
+erzeugt: 82095ff84297
 art: modul
 tags: [modul]
 ---
@@ -168,7 +168,7 @@ class Querlastnachweis(Wandnachweis)
 
 Die Querlast über die Druckgewölbe – siehe Dateikopf.
 
-- `LANGNAME = 'Querlast'`
+- `LANGNAME = T('Querlast')`
 - `ART = 'Q'`
 - `FELD = 'querlast'`
 
@@ -254,7 +254,7 @@ class Normalkraftniveau(Wandnachweis)
 
 Gl. (27), wo das Gebäude mit q = 2.0 rechnet – siehe Dateikopf.
 
-- `LANGNAME = 'Normalkraftniveau'`
+- `LANGNAME = T('Normalkraftniveau')`
 - `ART = 'n'`
 - `FELD = 'normalkraftniveau'`
 

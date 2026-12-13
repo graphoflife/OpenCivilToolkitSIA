@@ -20,6 +20,7 @@ from typing import List, Optional, Tuple
 from opencivil.core.einheiten import EINHEITSLOS
 from opencivil.core.latex import Mathe, als_text
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
+from opencivil.core.sprache import T
 from opencivil.mauerwerk import produkte
 from opencivil.mauerwerk.kennwerte import quelle, tabellenwerte, wertetitel
 from opencivil.mauerwerk.modell import Kombinationsart
@@ -34,10 +35,10 @@ def angaben(befund: Wandbefund) -> GleichungBlock:
     """
     w = befund.wand
     verband = (f" – f, E und G mal {befund.werte.faktor:.2f}" if befund.werte.faktor != 1 else "")
-    text = (f"Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung}{verband}, "
-            f"Stossfugen {w.stossfugen.beschriftung}")
+    text = (T("Mauerwerk {befund.mauerwerk}, {w.mauerung.beschriftung}{verband}, Stossfugen "
+              "{w.stossfugen.beschriftung}", befund=befund, w=w, verband=verband))
     return GleichungBlock(latex=rf"{als_text(text)} \qquad t_w = {befund.t * 1e3:.0f}"
-                                r"~\mathrm{mm}", titel="Angaben zur Wand")
+                                r"~\mathrm{mm}", titel=T("Angaben zur Wand"))
 
 
 def wertetabelle(wand: Mauerwerkswand, befund: Wandbefund) -> TabellenBlock:
@@ -56,7 +57,8 @@ def wertetabelle(wand: Mauerwerkswand, befund: Wandbefund) -> TabellenBlock:
                        f"{befund.material[d.kurzname]:.{stellen}f}",
                        f"{getattr(befund.werte, kurz):.{stellen}f}",
                        "–" if d.einheit == EINHEITSLOS else d.einheit.beschriftung])
-    return TabellenBlock(kopf=["Grösse", "Zeichen", befund.mauerwerk, "Wand", "Einheit"],
+    return TabellenBlock(kopf=[T("Grösse"), T("Zeichen"), befund.mauerwerk, T("Wand"),
+                               T("Einheit")],
                          zeilen=zeilen, titel=wertetitel(gebrauch), ausrichtung="llrrl")
 
 
@@ -73,11 +75,11 @@ def produkttabelle(befund: Wandbefund) -> Tuple[Optional[TabellenBlock], List[Me
         return None, liste.meldungen
     quellen = Meldung("Quellen: " + "; ".join(liste.quellen) + ".", fehler=False)
     return TabellenBlock(
-        kopf=["Produkt", "Wo", "Masse", "Menge", "Gewicht", "Quelle"],
+        kopf=[T("Produkt"), "Wo", T("Masse"), T("Menge"), T("Gewicht"), T("Quelle")],
         zeilen=[[z.produkt, z.ort, z.masse, z.menge, _kilogramm(z.gewicht), z.quelle]
                 for z in liste.zeilen],
         # Produkt, Ort und Quelle brechen um: sonst liefe die Tabelle im Bericht über den Rand.
-        titel="Produkte", ausrichtung="LLrrrL"), liste.meldungen + [quellen]
+        titel=T("Produkte"), ausrichtung="LLrrrL"), liste.meldungen + [quellen]
 
 
 def _kilogramm(gewicht: Optional[float]) -> str:

@@ -55,6 +55,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.decke.geometrie import Punkt
 from opencivil.erdbeben.standort import Standort
@@ -71,11 +72,12 @@ class Mauerung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Mauerung.EINSTEIN: "Einsteinmauerwerk", Mauerung.VERBAND: "Verbandmauerwerk"}[self]
+        return {Mauerung.EINSTEIN: T("Einsteinmauerwerk"),
+                Mauerung.VERBAND: T("Verbandmauerwerk")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Mauerung.EINSTEIN: "Die Wand ist so dick, wie ein Stein breit oder lang ist.",
+        return {Mauerung.EINSTEIN: T("Die Wand ist so dick, wie ein Stein breit oder lang ist."),
                 Mauerung.VERBAND: "Über die Dicke liegen mehrere Steine, die sich quer und längs "
                                   "überlappen – alle Bemessungswerte der Tabelle 7 mal 0.85."}[self]
 
@@ -93,10 +95,10 @@ class Stossfugen(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Stossfugen.NICHT_VOLLFUGIG: "Die Stossfugen sind nicht ganz mit Mörtel gefüllt, "
-                                            "etwa knirsch vermauert – f_yd der Tabelle 7.",
-                Stossfugen.VOLLFUGIG: "Lager- und Stossfugen sind ganz mit Mörtel gefüllt – das "
-                                      "grössere f_yd der Tabelle 7."}[self]
+        return {Stossfugen.NICHT_VOLLFUGIG: T("Die Stossfugen sind nicht ganz mit Mörtel gefüllt,"
+                                              " etwa knirsch vermauert – f_yd der Tabelle 7."),
+                Stossfugen.VOLLFUGIG: T("Lager- und Stossfugen sind ganz mit Mörtel gefüllt – das"
+                                        " grössere f_yd der Tabelle 7.")}[self]
 
 
 class Halterung(Wahl):
@@ -111,9 +113,9 @@ class Halterung(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Halterung.GELENKIG: "Die Wand kann sich hier drehen, etwa unter einer Decke, "
-                                    "die nur aufliegt.",
-                Halterung.EINGESPANNT: "Die Wand kann sich hier nicht drehen."}[self]
+        return {Halterung.GELENKIG: T("Die Wand kann sich hier drehen, etwa unter einer Decke, "
+                                      "die nur aufliegt."),
+                Halterung.EINGESPANNT: T("Die Wand kann sich hier nicht drehen.")}[self]
 
 
 class Seitenrand(Wahl):
@@ -128,10 +130,10 @@ class Seitenrand(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Seitenrand.FREI: "Der Rand endet frei.",
-                Seitenrand.GEHALTEN: "Eine Querwand oder ein Pfeiler hält den Rand quer zur "
-                                     "Wand: er trägt Querlast über ein waagrechtes Gewölbe "
-                                     "ab."}[self]
+        return {Seitenrand.FREI: T("Der Rand endet frei."),
+                Seitenrand.GEHALTEN: T("Eine Querwand oder ein Pfeiler hält den Rand quer zur "
+                                       "Wand: er trägt Querlast über ein waagrechtes Gewölbe "
+                                       "ab.")}[self]
 
 
 class Sturzart(Wahl):
@@ -142,13 +144,13 @@ class Sturzart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Sturzart.BETON: "Betonsturz", Sturzart.VORFABRIZIERT: "vorfabriziert"}[self]
+        return {Sturzart.BETON: T("Betonsturz"), Sturzart.VORFABRIZIERT: "vorfabriziert"}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Sturzart.BETON: "Ein Sturz aus Stahlbeton, an Ort gegossen oder versetzt.",
-                Sturzart.VORFABRIZIERT: "Ein vorfabrizierter Sturz, etwa ein Sturzbrett "
-                                        "mit Mauerwerk darüber."}[self]
+        return {Sturzart.BETON: T("Ein Sturz aus Stahlbeton, an Ort gegossen oder versetzt."),
+                Sturzart.VORFABRIZIERT: T("Ein vorfabrizierter Sturz, etwa ein Sturzbrett mit "
+                                          "Mauerwerk darüber.")}[self]
 
 
 class Querlastart(Wahl):
@@ -159,12 +161,12 @@ class Querlastart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Querlastart.VON_HAND: "von Hand", Querlastart.ERDBEBEN: "Erdbeben"}[self]
+        return {Querlastart.VON_HAND: T("von Hand"), Querlastart.ERDBEBEN: T("Erdbeben")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Querlastart.VON_HAND: "Eine Last quer zur Wand, je m² Ansicht, etwa Wind – "
-                                      "positiv zur Seite, von der aus man die Ansicht sieht.",
+        return {Querlastart.VON_HAND: T("Eine Last quer zur Wand, je m² Ansicht, etwa Wind – "
+                                        "positiv zur Seite, von der aus man die Ansicht sieht."),
                 Querlastart.ERDBEBEN: "Die Ersatzkraft des Erdbebens quer zur Wand aus ihrem "
                                       "Eigengewicht, nach SIA 261:2020, Gl. (49) – in beiden "
                                       "Richtungen."}[self]
@@ -183,7 +185,7 @@ class Verhaltensbeiwert(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Verhaltensbeiwert.Q_15: "Im Allgemeinen.",
+        return {Verhaltensbeiwert.Q_15: T("Im Allgemeinen."),
                 Verhaltensbeiwert.Q_20: "Das Gebäude ist regelmässig nach SIA 261, und jede Wand "
                                         "erfüllt Gl. (27) – das Werkzeug prüft Gl. (27) an "
                                         "jedem Pfeiler.",
@@ -204,8 +206,8 @@ class Kombinationsart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Kombinationsart.TRAGSICHERHEIT: "Tragsicherheit",
-                Kombinationsart.GEBRAUCH: "Gebrauch"}[self]
+        return {Kombinationsart.TRAGSICHERHEIT: T("Tragsicherheit"),
+                Kombinationsart.GEBRAUCH: T("Gebrauch")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -247,10 +249,10 @@ class Anforderung(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        wann = {Anforderung.NORMAL: "Die Wand ist vor Regen und Frost weitgehend sicher, ein "
-                                    "Riss schadet nichts und darf zu sehen sein",
-                Anforderung.HOCH: "Die Wand steht in rauem Wetter, ein Riss zöge Schäden nach "
-                                  "sich, oder er soll fürs Auge schmal bleiben"}[self]
+        wann = {Anforderung.NORMAL: T("Die Wand ist vor Regen und Frost weitgehend sicher, ein "
+                                      "Riss schadet nichts und darf zu sehen sein"),
+                Anforderung.HOCH: T("Die Wand steht in rauem Wetter, ein Riss zöge Schäden nach "
+                                    "sich, oder er soll fürs Auge schmal bleiben")}[self]
         return (f"{wann}: r ≤ {self.r * 1e3:.2f} mm, v ≤ {self.v:g} · h_w, "
                 f"ε ≤ {self.epsilon * 1e3:.1f} ‰.")
 
@@ -271,15 +273,15 @@ class Deckenauflager(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Deckenauflager.INNEN: "Innenwand", Deckenauflager.GANZ: "aussen, ganz",
+        return {Deckenauflager.INNEN: T("Innenwand"), Deckenauflager.GANZ: "aussen, ganz",
                 Deckenauflager.TEILWEISE: "aussen, teilweise"}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Deckenauflager.INNEN: "Die Wand steht im Gebäude – wie weit eine Decke in sie "
-                                      "einbindet, regelt die Norm nicht.",
-                Deckenauflager.GANZ: "Eine Aussenwand: eine Decke liegt über ihre ganze Dicke "
-                                     "auf, oder es liegt keine auf ihr.",
+        return {Deckenauflager.INNEN: T("Die Wand steht im Gebäude – wie weit eine Decke in sie "
+                                        "einbindet, regelt die Norm nicht."),
+                Deckenauflager.GANZ: T("Eine Aussenwand: eine Decke liegt über ihre ganze Dicke "
+                                       "auf, oder es liegt keine auf ihr."),
                 Deckenauflager.TEILWEISE: "Eine Aussenwand: die Decke liegt nur auf einem Teil "
                                           "ihrer Dicke, etwa hinter einer Dämmung am Rand – wie "
                                           "tief, sagt die Einbindetiefe a_D (5.1.3.4)."}[self]
@@ -308,8 +310,8 @@ class Feuerwiderstand(Wahl):
     @property
     def erklaerung(self) -> str:
         if self is Feuerwiderstand.KEINER:
-            return "Kein Feuerwiderstand gefordert – das Werkzeug prüft keinen."
-        return f"Die Wand widersteht einem Brand {self.value} Minuten lang."
+            return T("Kein Feuerwiderstand gefordert – das Werkzeug prüft keinen.")
+        return T("Die Wand widersteht einem Brand {self.value} Minuten lang.", self=self)
 
 
 class Raumabschluss(Wahl):
@@ -324,10 +326,10 @@ class Raumabschluss(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Raumabschluss.NEIN: "Die Wand trennt keine Brandabschnitte: im Brand muss sie "
-                                    "nur tragen – R.",
-                Raumabschluss.JA: "Die Wand trennt zwei Brandabschnitte: sie hält Flammen und "
-                                  "Hitze zurück – EI, und trägt sie Lasten, REI."}[self]
+        return {Raumabschluss.NEIN: T("Die Wand trennt keine Brandabschnitte: im Brand muss sie "
+                                      "nur tragen – R."),
+                Raumabschluss.JA: T("Die Wand trennt zwei Brandabschnitte: sie hält Flammen und "
+                                    "Hitze zurück – EI, und trägt sie Lasten, REI.")}[self]
 
 
 class Verputz(Wahl):
@@ -342,7 +344,7 @@ class Verputz(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Verputz.OHNE: "Die Wand ist nicht verputzt, oder der Verputz zählt nicht.",
+        return {Verputz.OHNE: T("Die Wand ist nicht verputzt, oder der Verputz zählt nicht."),
                 Verputz.BEIDSEITIG: "Auf beiden Seiten mindestens 10 mm mineralischer Verputz – "
                                     "er zählt im Brand nur, wo auch die Stossfugen vollfugig "
                                     "sind."}[self]

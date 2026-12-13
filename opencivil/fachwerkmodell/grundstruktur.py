@@ -34,6 +34,7 @@ from functools import cached_property
 from math import gcd
 from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
 from opencivil.fachwerkmodell.modell import Modell
@@ -220,7 +221,8 @@ def _knoten(modell: Modell, weite: float, drin: Callable[[Punkt], bool]
             raster.append(None)
     if len(knoten) > HOECHSTENS_KNOTEN:
         raise ZuVieleKnoten(_zu_viele(modell, weite, str(len(knoten)) if len(platz) > HOECHSTENS_KNOTEN
-                                      else f"über {HOECHSTENS_KNOTEN}"))
+                                      else T("über {HOECHSTENS_KNOTEN}",
+                                             HOECHSTENS_KNOTEN=HOECHSTENS_KNOTEN)))
     return knoten, raster, (x0, y0)
 
 

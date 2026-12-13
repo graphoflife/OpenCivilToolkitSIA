@@ -1,5 +1,5 @@
 ---
-erzeugt: ec4b8336886d
+erzeugt: f05c5871a144
 art: modul
 tags: [modul]
 ---
@@ -236,6 +236,7 @@ Ob `u` in `winkel` läuft, bis auf [[opencivil.decke.baender#Konstanten|WINKEL]]
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.richtungen]]

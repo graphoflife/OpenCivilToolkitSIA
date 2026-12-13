@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e46c0818876
+erzeugt: 29490b50841f
 art: modul
 tags: [modul]
 ---
@@ -261,6 +261,7 @@ Lager, Träger und Linienlasten – und wo zwei Platten verschieden steif aneina
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.fem.delaunay]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.decke.modell]]

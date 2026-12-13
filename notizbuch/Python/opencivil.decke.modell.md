@@ -1,5 +1,5 @@
 ---
-erzeugt: a584195c1b57
+erzeugt: 6deb1edd7d40
 art: modul
 tags: [modul]
 ---
@@ -290,6 +290,7 @@ class Decke
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.decke.geometrie]]
 

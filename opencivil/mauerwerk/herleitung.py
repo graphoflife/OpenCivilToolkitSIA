@@ -26,7 +26,7 @@ from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import KN_PRO_M2, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.mauerwerk.kennwerte import (OHNE_FAKTOR, REFERENZ_VERBAND, Wandwerte, quelle,
                                             tabellenwerte, wertetitel)
 from opencivil.mauerwerk.lasten import SEITEN, Abtrag
@@ -99,9 +99,10 @@ def schreiben(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> No
     w = befund.wand
     r = w.flaeche
     if r is not None:
-        p.tabelle(["Wand", "Mauerwerk", Mathe(r"l_w\ [\mathrm{m}]"), Mathe(r"h_w\ [\mathrm{m}]")],
+        p.tabelle([T("Wand"), T("Mauerwerk"), Mathe(r"l_w\ [\mathrm{m}]"),
+                   Mathe(r"h_w\ [\mathrm{m}]")],
                   [[w.umrisse[0].name, befund.mauerwerk, Mathe(fest(r.breite, 2)),
-                    Mathe(fest(r.hoehe, 2))]], titel="Wand")
+                    Mathe(fest(r.hoehe, 2))]], titel=T("Wand"))
     p.text(f"{_gemauert(w)} {_gehalten(w)}")
     _werte(p, befund)
     if w.oeffnungen:
@@ -140,7 +141,7 @@ def _werte(p: Protokoll, befund: "Wandbefund") -> None:
         saetze.append("Vollfugig vermauert gilt das grössere f_yd der Tabelle 7.")
     if saetze:
         p.text(" ".join(saetze))
-    p.tabelle(["", f"Mauerwerk «{befund.mauerwerk}»", "Wand"],
+    p.tabelle(["", T("Mauerwerk «{befund.mauerwerk}»", befund=befund), T("Wand")],
               [_wertzeile(kurz, symbol, stellen, material, werte, w.vollfugig)
                for kurz, symbol, stellen in tabellenwerte(gebrauch)],
               titel=f"{wertetitel(gebrauch)}; Festigkeiten und Moduln in N/mm²")
@@ -170,8 +171,9 @@ def _oeffnungen(p: Protokoll, w: Wand) -> None:
                        Mathe(fest(r.hoehe, 2)), o.sturz.beschriftung,
                        Mathe(fest(o.h_St * 1e3, 0)), Mathe(fest(o.a * 1e3, 0))])
     if zeilen:
-        p.tabelle(["Öffnung", "links – rechts [m]", "unten – oben [m]", Mathe(r"b\ [\mathrm{m}]"),
-                   Mathe(r"h\ [\mathrm{m}]"), "Sturz", Mathe(r"h_{St}\ [\mathrm{mm}]"),
+        p.tabelle([T("Öffnung"), "links – rechts [m]", "unten – oben [m]",
+                   Mathe(r"b\ [\mathrm{m}]"),
+                   Mathe(r"h\ [\mathrm{m}]"), T("Sturz"), Mathe(r"h_{St}\ [\mathrm{mm}]"),
                    Mathe(r"a\ [\mathrm{mm}]")], zeilen,
                   titel="Öffnungen – über jeder ein Sturz, a ist seine Auflagerlänge")
 
@@ -184,11 +186,11 @@ def _von_bis(von: float, bis: float) -> str:
 def _pfeiler(p: Protokoll, pfeiler: List[Pfeiler]) -> None:
     """Je Pfeiler, wo er steht, wie breit er ist und zwischen welchen Öffnungen."""
     def zwischen(e: Pfeiler) -> str:
-        links = aufgezaehlt(list(e.links)) if e.links else "Wandende"
-        rechts = aufgezaehlt(list(e.rechts)) if e.rechts else "Wandende"
+        links = aufgezaehlt(list(e.links)) if e.links else T("Wandende")
+        rechts = aufgezaehlt(list(e.rechts)) if e.rechts else T("Wandende")
         return "ganze Wand" if not e.links and not e.rechts else f"{links} | {rechts}"
 
-    p.tabelle(["Pfeiler", "links – rechts [m]", Mathe(r"b\ [\mathrm{m}]"), "zwischen"],
+    p.tabelle([T("Pfeiler"), "links – rechts [m]", Mathe(r"b\ [\mathrm{m}]"), "zwischen"],
               [[e.name, _von_bis(e.x0, e.x1), Mathe(fest(e.b, 2)), zwischen(e)] for e in pfeiler],
               titel="Pfeiler – zwischen den Öffnungen und an den Enden der Wand")
 
@@ -233,12 +235,12 @@ def _lasten(p: Protokoll, befund: "Wandbefund", e: Eingaben, basis: str) -> None
     if any(abs(v) > 1e-9 for a in faelle.values() for v in a.V.values()):
         _scheibe(p, befund, kopf, faelle)
     if any(q.wirkt for lf in w.lastfaelle for q in lf.querlasten):
-        p.titel("Quer zur Wand", ebene=3)
+        p.titel(T("Quer zur Wand"), ebene=3)
         p.text(QUER)
         for q in erdbeben:
             erdbeben_schreiben(p, zw, q, g_k, e["g"])
         _tabelle(p, kopf, faelle, [(name, lesen) for name, lesen in (
-            ("von Hand", lambda a: a.p), ("Erdbeben", lambda a: a.p_E))
+            (T("von Hand"), lambda a: a.p), (T("Erdbeben"), lambda a: a.p_E))
             if any(abs(lesen(a)) > 1e-9 for a in faelle.values())], 1e-3, 2,
                  "Querlast je m² Wand, in kN/m²")
 
@@ -254,7 +256,7 @@ def _scheibe(p: Protokoll, befund: "Wandbefund", kopf: List[str],
     p.text(SCHEIBE)
     p.annahme(SCHEIBE_ANNAHME)
     oben, anteil = koepfe(w.flaeche, w.oeffnungen, befund.pfeiler), anteile(befund.pfeiler)
-    p.tabelle(["Pfeiler", Mathe(r"b\ [\mathrm{m}]"), Mathe(r"h_P\ [\mathrm{m}]"),
+    p.tabelle([T("Pfeiler"), Mathe(r"b\ [\mathrm{m}]"), Mathe(r"h_P\ [\mathrm{m}]"),
                Mathe(r"b^3 / \Sigma b^3")],
               [[e.name, Mathe(fest(e.b, 2)), Mathe(fest(oben[e.name] - w.flaeche.y0, 2)),
                 Mathe(fest(anteil[e.name], 3))] for e in befund.pfeiler],

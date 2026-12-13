@@ -1,5 +1,5 @@
 ---
-erzeugt: d2681c58dd67
+erzeugt: cb195d126c1c
 art: modul
 tags: [modul]
 ---
@@ -89,7 +89,7 @@ class Deckensystem(Rechenobjekt)
 
 Eine Decke, fertig fuer das Rechenwerk.
 
-- `WAS = 'Decke'`
+- `WAS = T('Decke')`
 
 #### Deckensystem.abschnitt
 
@@ -127,7 +127,7 @@ bleibt es bei ihr.
 
 ## Konstanten
 
-- `VERFAHREN = {Verfahren.STREIFEN: Art('Streifenmethode', 'Streifenmethode', rechnu…` – Je Verfahren, wie es rechnet und schreibt.
+- `VERFAHREN = {Verfahren.STREIFEN: Art(T('Streifenmethode'), T('Streifenmethode'), …` – Je Verfahren, wie es rechnet und schreibt.
 
 ## Braucht
 
@@ -135,6 +135,7 @@ bleibt es bei ihr.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.decke.fem.herleitung]]
 - [[opencivil.decke.fem.rechnung]]

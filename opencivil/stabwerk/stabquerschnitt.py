@@ -42,6 +42,7 @@ from opencivil.core.berechnung import Berechnung, Formel, Vorgabe
 from opencivil.core.einheiten import MIO_MM4, MM, MM2, Einheit, Groesse
 from opencivil.core.latex import platzhalter_namen
 from opencivil.core.protokoll import Abschnitt
+from opencivil.core.sprache import T
 from opencivil.core.wert import Quelle, WertDef
 from opencivil.material.basis import mit_index
 from opencivil.stabwerk.querschnitte import RECHTECK, Stabvorlage
@@ -80,21 +81,21 @@ class Kennwert:
                        ueber=0.0 if self.positiv else None)
 
 
-_A = Kennwert("A", MM2, 0, "Querschnittsfläche", schritt=1000.0)
+_A = Kennwert("A", MM2, 0, T("Querschnittsfläche"), schritt=1000.0)
 
 #: Was ein Stab des ebenen Rahmens braucht: ``I`` um die Achse senkrecht zur Ebene.
-EBEN = (_A, Kennwert("I", MIO_MM4, 2, "Flächenträgheitsmoment"))
+EBEN = (_A, Kennwert("I", MIO_MM4, 2, T("Flächenträgheitsmoment")))
 
 #: Was ein Stab im Raum braucht (:data:`~opencivil.stabwerk.art.RAUM`).
-RAEUMLICH = (_A, Kennwert("I_y", MIO_MM4, 2, "Flächenträgheitsmoment um y"),
-             Kennwert("I_z", MIO_MM4, 2, "Flächenträgheitsmoment um z"),
-             Kennwert("I_T", MIO_MM4, 2, "Torsionsträgheitsmoment"))
+RAEUMLICH = (_A, Kennwert("I_y", MIO_MM4, 2, T("Flächenträgheitsmoment um y")),
+             Kennwert("I_z", MIO_MM4, 2, T("Flächenträgheitsmoment um z")),
+             Kennwert("I_T", MIO_MM4, 2, T("Torsionsträgheitsmoment")))
 
 #: Kein Kennwert eines Stabs: wer mit ``I_y`` und ``I_z`` rechnet, nimmt y
 #: und z als Hauptachsen. Ein Querschnitt aus einer Analyse bringt es dann
 #: mit -- nur er kann unsymmetrisch sein --, und die Rechnung prueft, wie
 #: weit sie es nicht sind (:mod:`opencivil.stabwerk.rechnung`).
-DEVIATIONSMOMENT = Kennwert("I_yz", MIO_MM4, 2, "Deviationsmoment", symbol="I_{yz}",
+DEVIATIONSMOMENT = Kennwert("I_yz", MIO_MM4, 2, T("Deviationsmoment"), symbol="I_{yz}",
                             positiv=False)
 
 #: Ab so viel |I_yz| / min(I_y; I_z) sagt ein Hinweis, dass y und z keine
@@ -123,10 +124,12 @@ def keine_hauptachsen(wer: str, I_y: float, I_z: float, I_yz: float,
     if kleiner <= 0.0 or abs(I_yz) <= KOPPLUNG * kleiner:
         return None
     anteil = f"{100.0 * abs(I_yz) / kleiner:.0f} %"
-    return (f"{wer}: y und z sind keine Hauptachsen – |I_yz| = {_traegheit(abs(I_yz))} ist "
-            f"{anteil} von min(I_y; I_z) = {_traegheit(kleiner)}. Gerechnet wird ohne I_yz; "
-            f"in Wirklichkeit krümmt ein Moment um die steifere Achse {was} auch um die andere, "
-            f"um {anteil} davon. {folge}")
+    return (T("{wer}: y und z sind keine Hauptachsen – |I_yz| = {_traegheit_abs_i_yz} ist "
+              "{anteil} von min(I_y; I_z) = {_traegheit_kleiner}. Gerechnet wird ohne I_yz; in "
+              "Wirklichkeit krümmt ein Moment um die steifere Achse {was} auch um die andere, um "
+              "{anteil} davon. {folge}",
+              wer=wer, _traegheit_abs_i_yz=_traegheit(abs(I_yz)), anteil=anteil,
+              _traegheit_kleiner=_traegheit(kleiner), was=was, folge=folge))
 
 
 def _traegheit(si: float) -> str:

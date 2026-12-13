@@ -29,6 +29,7 @@ from typing import Dict
 
 from opencivil.core.einheiten import EINHEITSLOS, M_PRO_S2, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert
 
@@ -54,7 +55,7 @@ class Erdbebenzone(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return f"Zone {self.value}: a_gd = {self.a_gd:.1f} m/s²"
+        return T("Zone {self.value}: a_gd = {self.a_gd:.1f} m/s²", self=self)
 
 
 _A_GD = {Erdbebenzone.Z1A: 0.6, Erdbebenzone.Z1B: 0.8, Erdbebenzone.Z2: 1.0,
@@ -100,11 +101,12 @@ _SPEKTRUM = {Baugrundklasse.A: Spektrumwerte(1.00, 0.07, 0.25, 2.0),
              Baugrundklasse.E: Spektrumwerte(1.70, 0.09, 0.25, 2.0)}
 
 _BAUGRUND = {
-    Baugrundklasse.A: "Fels, darüber höchstens 5 m Lockergestein",
-    Baugrundklasse.B: "sehr dichter Kies oder Sand, sehr steifer Ton – einige zehn Meter mächtig",
-    Baugrundklasse.C: "dichter bis mitteldichter Kies oder Sand, steifer Ton – mächtig",
-    Baugrundklasse.D: "lockere bis mitteldichte oder weiche bis steife Ablagerungen",
-    Baugrundklasse.E: "5 bis 20 m Lockergestein wie C oder D über steiferem Grund",
+    Baugrundklasse.A: T("Fels, darüber höchstens 5 m Lockergestein"),
+    Baugrundklasse.B: T("sehr dichter Kies oder Sand, sehr steifer Ton – einige zehn Meter "
+                        "mächtig"),
+    Baugrundklasse.C: T("dichter bis mitteldichter Kies oder Sand, steifer Ton – mächtig"),
+    Baugrundklasse.D: T("lockere bis mitteldichte oder weiche bis steife Ablagerungen"),
+    Baugrundklasse.E: T("5 bis 20 m Lockergestein wie C oder D über steiferem Grund"),
 }
 
 
@@ -123,12 +125,12 @@ class Bauwerksklasse(Wahl):
     @property
     def erklaerung(self) -> str:
         return {
-            Bauwerksklasse.I: "Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser – "
-                              "alle übrigen Bauwerke",
-            Bauwerksklasse.II: "grössere Gebäude, viele Personen, Schulen, Spitäler ohne "
-                               "lebenswichtige Aufgabe",
-            Bauwerksklasse.III: "lebenswichtige Infrastruktur: Akutspitäler, Feuerwehr, "
-                                "Versorgung",
+            Bauwerksklasse.I: T("Wohn-, Büro- und Gewerbebauten, Industrie, Parkhäuser – alle "
+                                "übrigen Bauwerke"),
+            Bauwerksklasse.II: T("grössere Gebäude, viele Personen, Schulen, Spitäler ohne "
+                                 "lebenswichtige Aufgabe"),
+            Bauwerksklasse.III: T("lebenswichtige Infrastruktur: Akutspitäler, Feuerwehr, "
+                                  "Versorgung"),
         }[self]
 
 

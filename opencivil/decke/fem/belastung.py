@@ -25,6 +25,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.fem.netz import Linie, Netz
 from opencivil.decke.geometrie import Punkt
@@ -160,5 +161,6 @@ def _summe(heraus: Knotenlasten, name: str, was: str, gesamt: float, getragen: f
     if abs(gesamt - getragen) > DANEBEN * abs(gesamt):
         heraus.daneben += gesamt - getragen
         heraus.meldungen.append(Meldung(
-            f"{was} «{name}» liegt zum Teil neben den Platten: {kn(abs(gesamt - getragen))} kN "
-            "trägt niemand.", (name,), fehler=False))
+            T("{was} «{name}» liegt zum Teil neben den Platten: {kn_abs_gesamt_getragen} kN trägt"
+              " niemand.", was=was, name=name, kn_abs_gesamt_getragen=kn(abs(gesamt - getragen))),
+                                        (name,), fehler=False))

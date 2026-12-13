@@ -36,14 +36,15 @@ from opencivil.core.berechnung import Eingaben, Prozedur
 from opencivil.core.einheiten import M4, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Abschnitt, Protokoll
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef
 from opencivil.querschnitt import geometrie as geo
 
-NACH_VORGABE = "nach Vorgabe, nicht nachgeschlagen"
+NACH_VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
 
 #: Die Traegheitsmomente des Kerns, je mit ihrem Zeichen und was sie sind.
-MOMENTE = (("I_y", "I_y", "Trägheitsmoment um y"), ("I_z", "I_z", "Trägheitsmoment um z"),
-           ("I_yz", "I_{yz}", "Deviationsmoment"))
+MOMENTE = (("I_y", "I_y", T("Trägheitsmoment um y")), ("I_z", "I_z", T("Trägheitsmoment um z")),
+           ("I_yz", "I_{yz}", T("Deviationsmoment")))
 
 #: Was je Teil ins Rechenwerk geht: das, wonach sich die Kraefte am Fuss verteilen.
 JE_TEIL = ("I_y", "I_z")
@@ -130,11 +131,11 @@ class Kern(Prozedur):
     ihnen verteilen sich die Kraefte am Fuss.
     """
 
-    THEMA = "Erdbeben"
+    THEMA = T("Erdbeben")
 
     def __init__(self, basis: str, daten: Kerndaten, abschnitt: Abschnitt) -> None:
         self.daten = daten
-        wo = f"des Kerns «{daten.analyse}»"
+        wo = T("des Kerns «{daten.analyse}»", daten=daten)
         self.d: Dict[str, WertDef] = {
             kurz: WertDef(id=f"{basis}.{kurz}", symbol=symbol, einheit=M4, stellen=4,
                           beschreibung=f"{was} {wo}")
@@ -142,7 +143,8 @@ class Kern(Prozedur):
         self.je_teil: Tuple[Dict[str, WertDef], ...] = () if len(daten.teile) < 2 else tuple(
             {kurz: WertDef(id=f"{basis}.{kurz}_{t.nummer}",
                            symbol=f"I_{{{kurz[2:]},{t.nummer}}}", einheit=M4, stellen=4,
-                           beschreibung=f"{_WAS[kurz]} von Teil {t.nummer} {wo}")
+                           beschreibung=T("{_was_kurz} von Teil {t.nummer} {wo}",
+                                          _was_kurz=_WAS[kurz], t=t, wo=wo))
              for kurz in JE_TEIL}
             for t in daten.teile)
         """Je Teil seine Definitionen -- leer, wo der Kern ein Teil ist."""
@@ -169,7 +171,8 @@ class Kern(Prozedur):
                  titel="Trägheitsmomente des Kerns, je Teil um seinen Schwerpunkt",
                  referenz=NACH_VORGABE, name="Trägheitsmomente des Kerns")
         p.tabelle(
-            kopf=["Teil", "Polygone", Mathe(r"A\ [\mathrm{m}^2]"), Mathe(r"y_S\ [\mathrm{m}]"),
+            kopf=[T("Teil"), T("Polygone"), Mathe(r"A\ [\mathrm{m}^2]"),
+                  Mathe(r"y_S\ [\mathrm{m}]"),
                   Mathe(r"z_S\ [\mathrm{m}]"), Mathe(r"I_y\ [\mathrm{m}^4]"),
                   Mathe(r"I_z\ [\mathrm{m}^4]"), Mathe(r"I_{yz}\ [\mathrm{m}^4]")],
             zeilen=[[str(t.nummer), ", ".join(t.polygone), Mathe(fest(t.werte.A * 1e-6, 3)),

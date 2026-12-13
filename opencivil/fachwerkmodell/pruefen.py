@@ -32,6 +32,7 @@ from __future__ import annotations
 import math
 from typing import List, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.herleitung import als_ort
 from opencivil.fachwerkmodell.modell import Lager, Modell, Umriss
@@ -50,10 +51,11 @@ def pruefen(modell: Modell) -> List[Meldung]:
     """Siehe Dateikopf -- leer, wenn sich ein Fachwerk suchen lässt."""
     meldungen = [m for u in (*modell.scheiben, *modell.loecher) if (m := _umriss(u)) is not None]
     if not modell.scheiben:
-        meldungen.append(Meldung("Noch keine Scheibe – ihren Umriss zeichnen.",
+        meldungen.append(Meldung(T("Noch keine Scheibe – ihren Umriss zeichnen."),
                                  fehler=False, unfertig=True))
     elif not meldungen:
-        meldungen += [Meldung(f"Das Loch {l.name} liegt neben jeder Scheibe – es nimmt nichts weg.",
+        meldungen += [Meldung(T("Das Loch {l.name} liegt neben jeder Scheibe – es nimmt nichts "
+                                "weg.", l=l),
                               (l.name,), fehler=False)
                       for l in modell.loecher if not any(_ueberlappen(l, s) for s in modell.scheiben)]
         for teil, was in [*((l, "Das Lager") for l in modell.lager),
@@ -62,16 +64,17 @@ def pruefen(modell: Modell) -> List[Meldung]:
             if grund:
                 meldungen.append(Meldung(f"{was} {teil.name} liegt {grund}.", (teil.name,)))
     if not modell.lager:
-        meldungen.append(Meldung("Noch kein Lager – die Scheibe an einem Punkt halten.",
+        meldungen.append(Meldung(T("Noch kein Lager – die Scheibe an einem Punkt halten."),
                                  fehler=False, unfertig=True))
     else:
         bewegung = beweglich(modell.lager)
         if bewegung:
-            meldungen.append(Meldung(f"Die Lager halten die Scheibe noch nicht: sie kann sich "
-                                     f"{bewegung}.", tuple(l.name for l in modell.lager),
+            meldungen.append(Meldung(T("Die Lager halten die Scheibe noch nicht: sie kann sich "
+                                       "{bewegung}.", bewegung=bewegung),
+                                     tuple(l.name for l in modell.lager),
                                      fehler=False, unfertig=True))
     if not any(math.hypot(f.F_x, f.F_y) > KEINE_KRAFT for f in modell.lasten):
-        meldungen.append(Meldung("Keine Last → kein Fachwerk.", fehler=False, unfertig=True))
+        meldungen.append(Meldung(T("Keine Last → kein Fachwerk."), fehler=False, unfertig=True))
     return meldungen
 
 
@@ -122,7 +125,8 @@ def beweglich(lager: Sequence[Lager]) -> str:
         return f"schräg verschieben, in Richtung {als_ort((u / math.hypot(u, v), v / math.hypot(u, v)))}"
     pol = (mitte[0] - v / theta * gross, mitte[1] + u / theta * gross)
     an = next((l.name for l in lager if math.dist(l.ort, pol) <= geo.TOLERANZ * max(gross, 1.0)), None)
-    return f"um das Lager {an} drehen" if an else f"um den Punkt {als_ort(pol)} drehen"
+    return T("um das Lager {an} drehen", an=an) if an else T("um den Punkt {als_ort_pol} drehen",
+                                                    als_ort_pol=als_ort(pol))
 
 
 def _gleichungen(lager: Sequence[Lager]) -> Tuple[List[List[float]], geo.Punkt, float]:

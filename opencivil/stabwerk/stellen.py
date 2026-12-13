@@ -43,7 +43,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Proze
 from opencivil.core.einheiten import MM, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.stabwerk.verlauf import SCHNITTGROESSEN, Extrem, Stabverlauf, grenzwerte
 
 #: Je Schnittgroesse des Stabs ihr Vorzeichen in der Querschnittsanalyse --
@@ -225,15 +225,16 @@ class Stellenherleitung(Prozedur):
                f"zählen beide.")
         for satz in self.hinweise:
             p.hinweis(satz)
-        p.annahme(f"Die Achse des Stabs liegt im Schwerpunkt des Querschnitts, "
-                  f"y_S = {e.g('y_S').formatiert(1, MM)} mm und "
-                  f"z_S = {e.g('z_S').formatiert(1, MM)} mm: dort wirken die Schnittgrössen des "
-                  f"Systems wie jeder Lastfall der Analyse.")
-        p.annahme("Der Querschnitt ist vom Anfang des Stabs her gesehen, seine Unterseite auf "
-                  "der gestrichelten Faser: N, V_z, M_y und T sind die des Systems, M_z und V_y "
-                  "haben das andere Vorzeichen (nach Vorgabe, nicht nachgeschlagen).")
+        p.annahme(T("Die Achse des Stabs liegt im Schwerpunkt des Querschnitts, y_S = "
+                    "{e_g_y_s_formatiert_mm} mm und z_S = {e_g_z_s_formatiert_mm} mm: dort wirken"
+                    " die Schnittgrössen des Systems wie jeder Lastfall der Analyse.",
+                    e_g_y_s_formatiert_mm=e.g('y_S').formatiert(1, MM),
+                    e_g_z_s_formatiert_mm=e.g('z_S').formatiert(1, MM)))
+        p.annahme(T("Der Querschnitt ist vom Anfang des Stabs her gesehen, seine Unterseite auf "
+                    "der gestrichelten Faser: N, V_z, M_y und T sind die des Systems, M_z und V_y"
+                    " haben das andere Vorzeichen (nach Vorgabe, nicht nachgeschlagen)."))
         p.tabelle(
-            kopf=["Lastfall", "massgebend für",
+            kopf=[T("Lastfall"), T("massgebend für"),
                   *(Mathe(rf"{k}\ [\mathrm{{{einheit}}}]") for _, k, einheit in SPALTEN)],
             zeilen=[[name, ", ".join(s.gruende),
                      *(Mathe(fest(s.werte[g] / 1e3, 2)) for g, _, _ in SPALTEN)]

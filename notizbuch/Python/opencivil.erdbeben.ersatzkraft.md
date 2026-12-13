@@ -1,5 +1,5 @@
 ---
-erzeugt: 6f14fcd1dc47
+erzeugt: f8e0fce6d7d8
 art: modul
 tags: [modul]
 ---
@@ -183,7 +183,7 @@ je Kern seine Traegheitsmomente ([[opencivil.erdbeben.kern#Kern|Kern]]). Die Ges
 liegen von unten nach oben; `kerne` sind nur die, die rechnen – ihre
 Querschnittsanalyse rechnet und hat einen Beton.
 
-- `WAS = 'Gebäude'`
+- `WAS = T('Gebäude')`
 - `name: str`
 - `standort: Standort`
 - `schwingzeit: Schwingzeit`
@@ -305,8 +305,8 @@ Das Ersatzkraftverfahren je Hauptrichtung. Die Urteile sagen, ob es gilt
 (16.5.2.1): je Richtung T_1 \<= 4 T_C (39), dazu – nur wo es fehlt – ein
 regelmaessiger Grund- und Aufriss. Die Kraefte stehen im Befund.
 
-- `THEMA = 'Erdbeben'`
-- `LANGNAME = 'Ersatzkraftverfahren'`
+- `THEMA = T('Erdbeben')`
+- `LANGNAME = T('Ersatzkraftverfahren')`
 - `ART = 'T1'`
 
 #### Ersatzkraft.pruefe
@@ -468,19 +468,19 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 - `ZIFFER_F_DI = f'{SIA}, 16.5.2.5, (42)'`
 - `ZIFFER_KIPPEN = f'{SIA}, 16.5.1.9'`
 - `ZIFFER_STEIFIGKEIT = f'{SIA}, 16.5.5.2'`
-- `NACH_VORGABE = 'nach Vorgabe, nicht nachgeschlagen'`
+- `NACH_VORGABE = T('nach Vorgabe, nicht nachgeschlagen')`
 - `RICHTUNGEN = ('x', 'y')` – Die Hauptrichtungen des Gebaeudes, in denen gerechnet wird.
-- `NICHT_ZULAESSIG = 'nicht zulässig – Antwortspektrenverfahren (16.5.3.1)'` – Was gilt, wo das Ersatzkraftverfahren nicht gilt (16.5.3.1).
-- `REGELMAESSIGKEIT = 'Regelmässigkeit'` – Das Urteil, das nur steht, wo Grund- oder Aufriss nicht regelmaessig sind.
-- `NICHT_GERECHNET = 'Nicht gerechnet: die Torsion (16.5.2.7), die vertikale Komponente (1…` – Was diese Rechnung nicht kennt – grau im Ergebnis.
+- `NICHT_ZULAESSIG = T('nicht zulässig – Antwortspektrenverfahren (16.5.3.1)')` – Was gilt, wo das Ersatzkraftverfahren nicht gilt (16.5.3.1).
+- `REGELMAESSIGKEIT = T('Regelmässigkeit')` – Das Urteil, das nur steht, wo Grund- oder Aufriss nicht regelmaessig sind.
+- `NICHT_GERECHNET = T('Nicht gerechnet: die Torsion (16.5.2.7), die vertikale Komponente …` – Was diese Rechnung nicht kennt – grau im Ergebnis.
 - `Q_NICHT_DUKTIL = 2.0` – Das groesste q fuer nicht-duktiles Verhalten (SIA 262:2025, 4.3.9.2.2, Tabelle 14); wer mehr ansetzt, bemisst duktil (4.3.9.3.5, Tabelle 15) – und fuer Tragwaende gilt dann 4.3.9.4.
 - `ZIFFER_DUKTIL = 'SIA 262:2025, 4.3.9.2.2, Tabelle 14; 4.3.9.3.5, Tabelle 15; 4.3.9.4'`
-- `REGELMAESSIG = (Regelmaessigkeit('grundriss_regelmaessig', 'Grundriss regelmässig', …` – Was der Benutzer bejaht, wenn er Grund- und Aufriss regelmaessig nennt.
+- `REGELMAESSIG = (Regelmaessigkeit('grundriss_regelmaessig', T('Grundriss regelmässig'…` – Was der Benutzer bejaht, wenn er Grund- und Aufriss regelmaessig nennt.
 - `_Q_HINWEIS = 'Stahlbeton nicht duktil: 1.5 mit Betonstahl A, 2.0 mit B oder C (SIA…` – Was ueber dem Verhaltensbeiwert steht – die Werte der Normen, in eigenen Worten.
-- `VORGABEN = (Gruppe('Verhaltensbeiwert', lambda: tuple((Feld(f'q_{r}', f'q_{r}', …` – Die Vorgaben des Gebaeudes, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
-- `GESCHOSS = 'Geschoss'`
-- `KERN = 'Kern'`
-- `JE_GESCHOSS = (Gruppe(GESCHOSS, lambda: (Feld('h', 'h', M, 'Höhe des Geschosses', 2…` – Die Vorgaben jedes Geschosses, je mit seiner Nummer von unten: Hoehe und Lasten, dann was von seinem Kern gilt – je eine Kachel der Maske.
+- `VORGABEN = (Gruppe(T('Verhaltensbeiwert'), lambda: tuple((Feld(f'q_{r}', f'q_{r}…` – Die Vorgaben des Gebaeudes, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
+- `GESCHOSS = T('Geschoss')`
+- `KERN = T('Kern')`
+- `JE_GESCHOSS = (Gruppe(GESCHOSS, lambda: (Feld('h', 'h', M, T('Höhe des Geschosses')…` – Die Vorgaben jedes Geschosses, je mit seiner Nummer von unten: Hoehe und Lasten, dann was von seinem Kern gilt – je eine Kachel der Maske.
 
 ## Braucht
 
@@ -490,6 +490,7 @@ Je Richtung T_1, S_d, F_d und das Kippmoment – mit q und mit q = 1.0.
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]

@@ -36,6 +36,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import feld
 from opencivil.decke import geometrie as geo
 from opencivil.decke.feld import Schnittkraefte
@@ -156,14 +157,19 @@ def rechnen(decke: Decke) -> Femergebnis:
         return Femergebnis(decke, [], meldungen)
     if decke.zonen:
         namen = tuple(z.name for z in decke.zonen)
-        wer = f"Die Zone «{namen[0]}» zählt" if len(namen) == 1 else f"Die Zonen {_namen(namen)} zählen"
-        meldungen.append(Meldung(f"{wer} nur in der Streifenmethode: die FEM teilt die Last nicht auf.",
+        wer = (T("Die Zone «{namen[0]}» zählt", namen=namen) if len(namen) == 1 else
+               T("Die Zonen {namen} zählen", namen=_namen(namen)))
+        meldungen.append(Meldung(T("{wer} nur in der Streifenmethode: die FEM teilt die Last "
+                                   "nicht auf.", wer=wer),
                                  namen, fehler=False))
     zahl = schaetzung(decke, decke.netzweite)
     if zahl > KNOTEN_HOECHSTENS:
         meldungen.append(Meldung(
-            f"Mit der Netzweite {decke.netzweite:g} m hätte das Netz etwa {zahl} Knoten – mehr als "
-            f"{KNOTEN_HOECHSTENS}. Bitte die Netzweite mindestens {_weite_fuer(decke):g} m wählen."))
+            T("Mit der Netzweite {decke.netzweite:g} m hätte das Netz etwa {zahl} Knoten – mehr "
+              "als {KNOTEN_HOECHSTENS}. Bitte die Netzweite mindestens {_weite_fuer_decke:g} m "
+              "wählen.",
+              decke=decke, zahl=zahl, KNOTEN_HOECHSTENS=KNOTEN_HOECHSTENS,
+              _weite_fuer_decke=_weite_fuer(decke))))
         return Femergebnis(decke, [], meldungen)
     netz = vernetzen(decke, decke.netzweite)
     meldungen += netz.meldungen + _daneben(decke, netz)
@@ -199,17 +205,21 @@ def _daneben(decke: Decke, netz: Netz) -> List[Meldung]:
     heraus = []
     for s in decke.stuetzen:
         if s.name not in netz.stuetzen:
-            heraus.append(Meldung(f"Die Stütze «{s.name}» steht neben den Platten – sie trägt nichts.",
+            heraus.append(Meldung(T("Die Stütze «{s.name}» steht neben den Platten – sie trägt "
+                                    "nichts.", s=s),
                                   (s.name,), fehler=False))
     for l in decke.linienlager:
         linie = netz.linie("linienlager", l.name)
         if linie is not None and not linie.knoten:
-            heraus.append(Meldung(f"Das Linienlager «{l.name}» liegt neben den Platten – es trägt nichts.",
+            heraus.append(Meldung(T("Das Linienlager «{l.name}» liegt neben den Platten – es "
+                                    "trägt nichts.", l=l),
                                   (l.name,), fehler=False))
     for u in decke.traeger:
         linie = netz.linie("traeger", u.name)
         if linie is not None and not linie.stuecke:
-            heraus.append(Meldung(f"Der Träger «{u.name}» liegt auf keiner Platte.", (u.name,), fehler=False))
+            heraus.append(Meldung(T("Der Träger «{u.name}» liegt auf keiner Platte.", u=u), (u.name,
+                                                                                             ),
+                                  fehler=False))
     return heraus
 
 

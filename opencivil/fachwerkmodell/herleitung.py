@@ -21,6 +21,7 @@ from typing import TYPE_CHECKING, Sequence
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.herleitung import als_ort
 from opencivil.fachwerkmodell import form, simp, skelett, suche
@@ -45,21 +46,22 @@ def schreiben(p: Protokoll, befund: "Fachwerkbefund") -> None:
         return
     p.annahme(ANNAHME)
     m = befund.modell
-    _umrisse(p, m.scheiben, "Scheibe", "Scheiben")
-    _umrisse(p, m.loecher, "Loch", "Löcher")
+    _umrisse(p, m.scheiben, T("Scheibe"), T("Scheiben"))
+    _umrisse(p, m.loecher, T("Loch"), T("Löcher"))
     if m.lager:
-        p.tabelle(["Lager", "Ort [m]", "hält"],
-                  [[l.name, als_ort(l.ort), l.halt.beschriftung] for l in m.lager], titel="Lager")
+        p.tabelle([T("Lager"), "Ort [m]", T("hält")],
+                  [[l.name, als_ort(l.ort), l.halt.beschriftung] for l in m.lager],
+                  titel=T("Lager"))
     if m.lasten:
         zeilen = [[f.name, als_ort(f.ort), Mathe(fest(f.F_x / 1e3, 1)), Mathe(fest(-f.F_y / 1e3, 1))]
                   for f in m.lasten]
         if len(m.lasten) > 1:
-            zeilen.append(["Summe", "", Mathe(fest(math.fsum(f.F_x for f in m.lasten) / 1e3, 1)),
+            zeilen.append([T("Summe"), "", Mathe(fest(math.fsum(f.F_x for f in m.lasten) / 1e3, 1)),
                            Mathe(fest(-math.fsum(f.F_y for f in m.lasten) / 1e3, 1))])
-        p.tabelle(["Last", "Ort [m]", Mathe(r"F_h\ [\mathrm{kN}] \rightarrow"),
-                   Mathe(r"F_v\ [\mathrm{kN}] \downarrow")], zeilen, titel="Lasten")
+        p.tabelle([T("Last"), "Ort [m]", Mathe(r"F_h\ [\mathrm{kN}] \rightarrow"),
+                   Mathe(r"F_v\ [\mathrm{kN}] \downarrow")], zeilen, titel=T("Lasten"))
     if befund.gefunden is not None and befund.nachrechnung is not None:
-        p.titel("Fachwerk", ebene=3)
+        p.titel(T("Fachwerk"), ebene=3)
         if isinstance(befund.einstellung, Formeinstellung):
             _aus_der_form(p, befund.gefunden, befund.einstellung)
         else:
@@ -139,24 +141,24 @@ def _fachwerk(p: Protokoll, n: Nachrechnung) -> None:
                "offen bleiben, sagen die Meldungen.")
         return
     zeilen = [[Mathe(str(i)), als_ort(fw.knoten[a]), als_ort(fw.knoten[b]), Mathe(fest(l, 2)),
-               Mathe(fest(N / 1e3, 1)), "Zug" if N > 0 else "Druck"]
+               Mathe(fest(N / 1e3, 1)), "Zug" if N > 0 else T("Druck")]
               for i, ((a, b, N), l) in enumerate(zip(fw.staebe, n.laengen), start=1)]
-    p.tabelle(["Stab", "von [m]", "bis [m]", Mathe(r"l\ [\mathrm{m}]"),
+    p.tabelle([T("Stab"), "von [m]", "bis [m]", Mathe(r"l\ [\mathrm{m}]"),
                Mathe(r"N\ [\mathrm{kN}]"), ""],
               zeilen, titel=f"Stäbe – {len(zeilen)}, nach der Grösse ihrer Kraft")
     p.gleichung(rf"V = {fest(n.V / 1e3, 1)}\ \mathrm{{kNm}} \qquad w_Z = {fest(n.w_Z, 2)},\ w_D = 1",
                 titel="Ziel des Fachwerks")
     if n.lagerkraefte:
-        p.tabelle(["Lager", "Ort [m]", Mathe(r"R_x\ [\mathrm{kN}] \rightarrow"),
+        p.tabelle([T("Lager"), "Ort [m]", Mathe(r"R_x\ [\mathrm{kN}] \rightarrow"),
                    Mathe(r"R_y\ [\mathrm{kN}] \uparrow")],
                   [[k.lager.name, als_ort(k.lager.ort), Mathe(fest(k.R_x / 1e3, 1)),
-                    Mathe(fest(k.R_y / 1e3, 1))] for k in n.lagerkraefte], titel="Lagerkräfte")
+                    Mathe(fest(k.R_y / 1e3, 1))] for k in n.lagerkraefte], titel=T("Lagerkräfte"))
     if n.im_gleichgewicht:
         p.text("Nachgerechnet: an jedem Knoten heben sich Stabkräfte, Lasten und Lagerkräfte auf.")
 
 
 def _umrisse(p: Protokoll, umrisse: Sequence[Umriss], was: str, titel: str) -> None:
     if umrisse:
-        p.tabelle([was, "Ecken", Mathe(r"A\ [\mathrm{m}^{2}]")],
+        p.tabelle([was, T("Ecken"), Mathe(r"A\ [\mathrm{m}^{2}]")],
                   [[u.name, Mathe(str(len(u.ecken))), Mathe(fest(abs(geo.flaeche(u.ecken)), 2))]
                    for u in umrisse], titel=titel)

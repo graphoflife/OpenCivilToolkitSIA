@@ -61,6 +61,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import fest
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.modell import Aufteilung, Decke, Platte
@@ -249,12 +250,15 @@ def _ausfall(decke: Decke, gruppe: Gruppe, zellen: Sequence[Zelle]) -> List[Meld
     for (platte, ursache), A in flaeche.items():
         wo = _wo(gruende[(platte, ursache)])
         if ursache is None:
-            text = (f"Platte {platte}: auf {fest(A, 2)} m² trägt keine Richtung – {wo}. Dort fällt die "
-                    "Last aus; es fehlt ein Lager oder ein Träger.")
+            text = (T("Platte {platte}: auf {fest_a} m² trägt keine Richtung – {wo}. Dort fällt "
+                      "die Last aus; es fehlt ein Lager oder ein Träger.",
+                      platte=platte, fest_a=fest(A, 2), wo=wo))
         else:
             wer, r, anteil = ursache
-            text = (f"Platte {platte}: auf {fest(A, 2)} m² gibt {wer} {fest(100.0 * anteil, 0)} % der "
-                    f"Last in {r}, aber {wo} – dieser Teil fällt aus.")
+            text = (T("Platte {platte}: auf {fest_a} m² gibt {wer} {fest_anteil} % der Last in "
+                      "{r}, aber {wo} – dieser Teil fällt aus.",
+                      platte=platte, fest_a=fest(A, 2), wer=wer, fest_anteil=fest(100.0 * anteil,
+                      0), r=r, wo=wo))
         heraus.append(Meldung(text, (platte,), fehler=False))
     return heraus
 

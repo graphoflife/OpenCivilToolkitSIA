@@ -35,6 +35,7 @@ import math
 from dataclasses import dataclass, field, replace
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.aufteilung import Aufteilungen, aufteilen
 from opencivil.decke.baender import gelegt
@@ -204,8 +205,11 @@ class Fall:
         """Geht die Probe nicht auf, sagt es eine Meldung -- ``worauf`` liegt, was getragen werden muss."""
         if abs(self.fehlbetrag) > PROBE * max(abs(self.summe), 1.0):
             self.meldungen.append(Meldung(
-                f"Die Probe geht nicht auf: die Lager tragen {self.lagerkraft / 1e3:.6g} kN, "
-                f"{worauf} liegen {(self.summe - self.daneben - self.nicht_getragen) / 1e3:.6g} kN."))
+                T("Die Probe geht nicht auf: die Lager tragen {self_lagerkraft:.6g} kN, {worauf} "
+                  "liegen {self_summe_self_daneben:.6g} kN.",
+                  self_lagerkraft=self.lagerkraft / 1000.0, worauf=worauf,
+                  self_summe_self_daneben=(self.summe - self.daneben -
+                  self.nicht_getragen) / 1000.0)))
 
 
 @dataclass
@@ -312,7 +316,7 @@ def fall(name: str, belastung: Belastung, zerlegung: Zerlegung) -> Fallergebnis:
     if ohne_platte:
         wer = (f"Auf «{ohne_platte[0]}» liegt Last, aber er liegt" if len(ohne_platte) == 1
                else f"Auf {len(ohne_platte)} Streifen liegt Last, aber sie liegen")
-        heraus.meldungen.append(Meldung(f"{wer} auf keiner Platte.", tuple(ohne_platte)))
+        heraus.meldungen.append(Meldung(T("{wer} auf keiner Platte.", wer=wer), tuple(ohne_platte)))
     for warum, betroffen in ausfall.items():
         namen = tuple(n for n, _ in betroffen)
         grund = (f"Der Streifen «{namen[0]}» trägt nicht – {warum.einer}" if len(namen) == 1

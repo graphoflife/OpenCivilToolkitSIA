@@ -50,6 +50,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.mauerwerk.modell import (
     TOLERANZ, Oeffnung, Pfeiler, Rechteck, Wandlast, koepfe,
 )
@@ -190,7 +191,7 @@ class _Wand:
             for unten, oben in zip(stufen, stufen[1:]):
                 if any(r.y0 - TOLERANZ <= unten and oben <= r.y1 + TOLERANZ for r in offen):
                     continue
-                heraus.append(Wandlast("Eigengewicht", a, b, unten,
+                heraus.append(Wandlast(T("Eigengewicht"), a, b, unten,
                                        je_m2 * (b - a) * (oben - unten)))
         return heraus
 

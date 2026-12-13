@@ -1,5 +1,5 @@
 ---
-erzeugt: ab31c34b83a6
+erzeugt: 7e81ede4da54
 art: modul
 tags: [modul]
 ---
@@ -379,11 +379,12 @@ Wie u, v, w und θx, θy, θz eines Stabendes an den Unbekannten haengen.
 ## Konstanten
 
 - `TEILE_HOECHSTENS = round(32 / st.TEILUNG)` – In hoechstens so viele Stuecke wird ein gebetteter Stab geteilt: so viele, wie die Regel des gebetteten Stabs bis β·L = 32 verlangt.
-- `UNBESTIMMT = 'Verdrehung nicht bestimmbar, da keine Steifigkeit'` – Was an einem Knoten steht, dessen Drehung gestrichen ist.
-- `SUMMEN = 'Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ursp…` – Was unter den Lagerkraeften steht, wenn Linienlager oder Bettung dabei sind.
+- `UNBESTIMMT = T('Verdrehung nicht bestimmbar, da keine Steifigkeit')` – Was an einem Knoten steht, dessen Drehung gestrichen ist.
+- `SUMMEN = T('Bei Linienlagern und Bettung steht die Summe; ihr Moment um den Ur…` – Was unter den Lagerkraeften steht, wenn Linienlager oder Bettung dabei sind.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.stabwerk.art]]
 - [[opencivil.stabwerk.matrix]]
 - [[opencivil.stabwerk.modell]]

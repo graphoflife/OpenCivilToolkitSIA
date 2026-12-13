@@ -38,6 +38,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import List, Optional, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.stabwerk import modell
 from opencivil.stabwerk.modell import FREI, Halt, Kombination, Lastart, Lastfall
@@ -56,8 +57,8 @@ class Lastrichtung(Wahl):
         return {
             Lastrichtung.SENKRECHT: "↓ senkrecht",
             Lastrichtung.WAAGRECHT: "→ waagrecht",
-            Lastrichtung.QUER: "quer zum Stab",
-            Lastrichtung.LAENGS: "längs zum Stab",
+            Lastrichtung.QUER: T("quer zum Stab"),
+            Lastrichtung.LAENGS: T("längs zum Stab"),
         }[self]
 
     @property

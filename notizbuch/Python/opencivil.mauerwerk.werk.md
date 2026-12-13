@@ -1,5 +1,5 @@
 ---
-erzeugt: 539d7cfbedb0
+erzeugt: 4fa28aeb87ba
 art: modul
 tags: [modul]
 ---
@@ -103,7 +103,7 @@ class Mauerwerkswand(Rechenobjekt)
 
 Eine Wand aus Mauerwerk, fertig für das Rechenwerk.
 
-- `WAS = 'Mauerwerk'`
+- `WAS = T('Mauerwerk')`
 
 #### Mauerwerkswand.baustoffe
 
@@ -146,8 +146,8 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 
 ## Konstanten
 
-- `THEMA = 'Mauerwerk'` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
-- `VORGABEN = (Gruppe('Mauerwerk', lambda: (Feld('t', 't_w', MM, 'Dicke der Wand', …` – Was die Wand aus ihrer Beschreibung liest ([[opencivil.core.vorgaben]]) – die Ausmitte am Fuss nur, wo er sich drehen kann, die Einbindetiefe der Decke nur, wo sie teilweise einbindet, das Überbindemass quer nur im Verband.
+- `THEMA = T('Mauerwerk')` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
+- `VORGABEN = (Gruppe(T('Mauerwerk'), lambda: (Feld('t', 't_w', MM, T('Dicke der Wa…` – Was die Wand aus ihrer Beschreibung liest ([[opencivil.core.vorgaben]]) – die Ausmitte am Fuss nur, wo er sich drehen kann, die Einbindetiefe der Decke nur, wo sie teilweise einbindet, das Überbindemass quer nur im Verband.
 - `KONSTRUKTION = VORGABEN[-1]` – Die Gruppe der Regeln für das Mauern und die Decke ([[opencivil.mauerwerk.konstruktion|.konstruktion]]).
 - `OHNE_GEBRAUCH = 'Noch keine Kombination des Gebrauchs – Rissbreite und Verformungen b…` – Was die Kachel «Gebrauch» sagt, solange keine Kombination dem Gebrauch gilt.
 
@@ -157,6 +157,7 @@ Je Lastfall und Kombination, was Pfeiler und Stürze tragen – in den Befund.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]

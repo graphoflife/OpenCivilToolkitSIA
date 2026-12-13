@@ -56,7 +56,7 @@ from typing import TYPE_CHECKING, List, Optional, Tuple
 
 from opencivil.core.einheiten import KN_PRO_M2, M, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import satzanfang
+from opencivil.core.sprache import T, satzanfang
 from opencivil.core.wert import Wert
 from opencivil.erdbeben.standort import Bauwerksklasse, Erdbebenzone
 from opencivil.mauerwerk import knicken
@@ -123,7 +123,7 @@ def erdbeben_schreiben(p: Protokoll, zw: Zwischenwerte, q: Querlast, g_k: Wert,
         "q": zw.zahl(f"{q.name}.q_a", "q_a", Q_A, "Verhaltensbeiwert der Wand", stellen=1),
         "z": zw.wert(f"{q.name}.z_a", "z_a", Groesse.aus_si(e.z_a, M), 2,
                      "Höhe der Wand über dem Fundament"),
-        "h": zw.wert(f"{q.name}.h", "h", Groesse.aus_si(e.h, M), 2, "Höhe des Gebäudes"),
+        "h": zw.wert(f"{q.name}.h", "h", Groesse.aus_si(e.h, M), 2, T("Höhe des Gebäudes")),
     })
     for kurz, referenz in (("q", REFERENZ_Q_A), ("z", None), ("h", None)):
         p.wert(werte[kurz], referenz=referenz)
@@ -154,14 +154,15 @@ def erdbebenhinweise(wand: Wand) -> List[Meldung]:
             wo = f"Bauwerksklasse {s.bauwerksklasse.value}" + (
                 f" und Zone {s.zone.value}" if s.bauwerksklasse is Bauwerksklasse.II else "")
             hinweise.append(Meldung(
-                f"{q.name}: in {wo} braucht das Mauerwerk ein erhöhtes Verformungsvermögen "
-                f"({REFERENZ_VERFORMUNG}) – das prüft das Werkzeug nicht.", (q.name,),
+                T("{q.name}: in {wo} braucht das Mauerwerk ein erhöhtes Verformungsvermögen "
+                  "({REFERENZ_VERFORMUNG}) – das prüft das Werkzeug nicht.",
+                  q=q, wo=wo, REFERENZ_VERFORMUNG=REFERENZ_VERFORMUNG), (q.name,),
                 fehler=False))
         if e.q is Verhaltensbeiwert.Q_25:
             hinweise.append(Meldung(
-                f"{q.name}: mit q = 2.5 muss das erhöhte Verformungsvermögen durch Versuche an "
-                f"Schubwänden nachgewiesen sein (SIA 266:2015, 4.7.2) – das prüft das Werkzeug "
-                f"nicht.", (q.name,), fehler=False))
+                T("{q.name}: mit q = 2.5 muss das erhöhte Verformungsvermögen durch Versuche an "
+                  "Schubwänden nachgewiesen sein (SIA 266:2015, 4.7.2) – das prüft das Werkzeug "
+                  "nicht.", q=q), (q.name,), fehler=False))
     return hinweise
 
 
@@ -231,7 +232,7 @@ def waagrechtes_gewoelbe(befund: "Wandbefund") -> Optional[str]:
 class Querlastnachweis(Wandnachweis):
     """Die Querlast über die Druckgewölbe -- siehe Dateikopf."""
 
-    LANGNAME = "Querlast"
+    LANGNAME = T("Querlast")
     ART = "Q"
     FELD = "querlast"
 
@@ -250,12 +251,12 @@ class Querlastnachweis(Wandnachweis):
                "und (20) erlaubten sonst, ihre Effekte zu vernachlässigen – so liegt die "
                "Rechnung auf der sicheren Seite. Dass Kopf, Fuss und gehaltene Ränder die Kräfte "
                "der Gewölbe aufnehmen und weiterleiten (4.3.4.5), prüft das Werkzeug nicht.")
-        p.annahme("Das lotrechte Gewölbe rechnet über die ganze Höhe mit der Normalkraft in "
-                  "halber Höhe, N_m; ein Pfeiler bekommt die Querlast bis zur Mitte der "
-                  "Öffnungen neben ihm, am Ende der Wand bis zu diesem; das waagrechte Gewölbe "
-                  "ist ein Bogen mit drei Gelenken, an jedem über t_w/2 gedrückt, und zählt "
-                  "nur ohne Öffnungen; es gilt das stärkere Gewölbe, nicht beide zusammen – "
-                  "nach Vorgabe, nicht nachgeschlagen.")
+        p.annahme(T("Das lotrechte Gewölbe rechnet über die ganze Höhe mit der Normalkraft in "
+                    "halber Höhe, N_m; ein Pfeiler bekommt die Querlast bis zur Mitte der "
+                    "Öffnungen neben ihm, am Ende der Wand bis zu diesem; das waagrechte Gewölbe "
+                    "ist ein Bogen mit drei Gelenken, an jedem über t_w/2 gedrückt, und zählt nur"
+                    " ohne Öffnungen; es gilt das stärkere Gewölbe, nicht beide zusammen – nach "
+                    "Vorgabe, nicht nachgeschlagen."))
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         pf = pfeiler_von(befund, s.ort)
@@ -285,9 +286,10 @@ class Querlastnachweis(Wandnachweis):
         if a.p_E > NULL:
             self._beide(p, zw, a, richtungen, r)
         p_d = zw.wert("p_d", "p_d", Groesse.aus_si(abs(r.p_d), KN_PRO_M2), 2,
-                      "Querlast der Kombination, Betrag")
-        p.wert(p_d, titel=f"Querlast der Kombination, {_seite(r.p_d)}"
-                          + (" – die massgebende Richtung" if a.p_E > NULL else ""))
+                      T("Querlast der Kombination, Betrag"))
+        p.wert(p_d, titel=T("Querlast der Kombination, {seite} – die massgebende Richtung",
+                            seite=_seite(r.p_d)) if a.p_E > NULL else
+               T("Querlast der Kombination, {seite}", seite=_seite(r.p_d)))
         p_Rd_v = self._lotrecht(p, zw, r, N_m, h, t)
         p_Rd = p_Rd_v
         if grund_h is not None:
@@ -296,7 +298,7 @@ class Querlastnachweis(Wandnachweis):
             p_Rd_h = self._waagrecht(p, zw, befund, pf, r, p_d)
             if p_Rd_h is not None:
                 p_Rd = zw.wert("p_Rd", "p_{Rd}", Groesse.aus_si(r.p_Rd, KN_PRO_M2), 2,
-                               "Widerstand gegen Querlast")
+                               T("Widerstand gegen Querlast"))
                 p.formel(p_Rd, r"\max\left(@v;\ @h\right)", {"v": p_Rd_v, "h": p_Rd_h},
                          titel="Es trägt das stärkere der beiden Gewölbe",
                          name="Querlastwiderstand einer Wand aus Mauerwerk")
@@ -342,7 +344,7 @@ class Querlastnachweis(Wandnachweis):
                   t: float) -> Wert:
         """Das lotrechte Gewölbe: was die Rechnung nach Theorie 2. Ordnung fand."""
         p_Rd_v = zw.wert("p_Rd_v", r"p_{Rd,v}", Groesse.aus_si(r.p_Rd_v, KN_PRO_M2), 2,
-                         "Widerstand des lotrechten Gewölbes")
+                         T("Widerstand des lotrechten Gewölbes"))
         p.wert(p_Rd_v, titel="Grösste Querlast, die das lotrechte Gewölbe unter N_m trägt, nach "
                              "Theorie 2. Ordnung gerechnet",
                referenz=f"{knicken.REFERENZ_GEWOELBE}; {knicken.REFERENZ_FIGUR_3}")
@@ -369,7 +371,7 @@ class Querlastnachweis(Wandnachweis):
         """
         t, werte = befund.t, befund.werte
         L = zw.wert("L", "L", Groesse.aus_si(pf.b, M), 2, "Spannweite des waagrechten Gewölbes")
-        t_w = zw.laenge("t_w", "t_w", t, "Dicke der Wand", stellen=0)
+        t_w = zw.laenge("t_w", "t_w", t, T("Dicke der Wand"), stellen=0)
         p.wert(L, titel="Spannweite des waagrechten Gewölbes, von Rand zu Rand")
         if pf.b > SCHLANKHEIT * t:
             p.text(f"L/t_w = {pf.b / t:.2f} > 15: Gl. (19) gilt nicht, das waagrechte Gewölbe "
@@ -414,8 +416,8 @@ def _durchbiegung(befund: "Wandbefund", L: float, p_d: float) -> float:
 
 def _seite(p_d: float) -> str:
     """Wohin eine Querlast drückt, in Worten."""
-    return ("zur Seite, von der aus man die Ansicht sieht" if p_d > 0
-            else "zur anderen Seite")
+    return (T("zur Seite, von der aus man die Ansicht sieht") if p_d > 0
+            else T("zur anderen Seite"))
 
 
 # ===========================================================================
@@ -426,7 +428,7 @@ def _seite(p_d: float) -> str:
 class Normalkraftniveau(Wandnachweis):
     """Gl. (27), wo das Gebäude mit q = 2.0 rechnet -- siehe Dateikopf."""
 
-    LANGNAME = "Normalkraftniveau"
+    LANGNAME = T("Normalkraftniveau")
     ART = "n"
     FELD = "normalkraftniveau"
 
@@ -441,19 +443,19 @@ class Normalkraftniveau(Wandnachweis):
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
         p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
-        N = zw.kraft("N_xd", "N_{xd}", a.N[pf.name], "Normalkraft am Fuss des Pfeilers")
+        N = zw.kraft("N_xd", "N_{xd}", a.N[pf.name], T("Normalkraft am Fuss des Pfeilers"))
         p.wert(N, titel="Normalkraft am Fuss des Pfeilers, aus dem Lastabtrag")
         if N.groesse.si <= NULL:
             return ohne_einwirkung(p, s)
         l_w = zw.laenge("l_w", "l_w", pf.b, "Breite des Pfeilers", stellen=0)
-        t_w = zw.laenge("t_w", "t_w", befund.t, "Dicke der Wand", stellen=0)
+        t_w = zw.laenge("t_w", "t_w", befund.t, T("Dicke der Wand"), stellen=0)
         f_xd = zw.spannung("f_xd", "f_{xd}", befund.werte.f_xd * 1e6, "Druckfestigkeit der Wand",
                            stellen=2)
         n_d = zw.zahl("n_d", "n_d", N.groesse.si / (pf.b * befund.t * f_xd.groesse.si),
-                      "Normalkraftniveau des Pfeilers", stellen=3)
+                      T("Normalkraftniveau des Pfeilers"), stellen=3)
         p.formel(n_d, r"\frac{@N}{@l \cdot @t \cdot @f}", {"N": N, "l": l_w, "t": t_w, "f": f_xd},
                  referenz=REFERENZ_GL_27, name="Normalkraftniveau eines Pfeilers")
-        grenze = zw.zahl("n_Rd", "n_{Rd}", NIVEAU, "Grenze des Normalkraftniveaus", stellen=2)
+        grenze = zw.zahl("n_Rd", "n_{Rd}", NIVEAU, T("Grenze des Normalkraftniveaus"), stellen=2)
         p.wert(grenze, titel="So stark darf ein Pfeiler höchstens gedrückt sein, wenn das "
                              "Gebäude mit q = 2.0 rechnet", referenz=REFERENZ_GL_27)
         v = self.vergleichen(p, n_d, grenze, self.d_ausnutzung[s.name])

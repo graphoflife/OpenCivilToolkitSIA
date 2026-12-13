@@ -50,6 +50,7 @@ from typing import TYPE_CHECKING, Callable, List, Optional
 from opencivil.core.einheiten import GRAD, Groesse
 from opencivil.core.nachweis import VERFEHLT, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.mauerwerk import knicken
 from opencivil.mauerwerk.lasten import Abtrag
@@ -82,7 +83,7 @@ class Schubnachweis(Wandnachweis):
         a = befund.kombinationen[s.kombination]
         zw = Zwischenwerte(f"{self.id}.{s.kennung}")
         p.titel(f"{self.LANGNAME} – {s.name}", ebene=3)
-        V = zw.kraft("V_d", "V_d", abs(a.V[pf.name]), "Querkraft in der Wandebene, Betrag")
+        V = zw.kraft("V_d", "V_d", abs(a.V[pf.name]), T("Querkraft in der Wandebene, Betrag"))
         p.wert(V, titel="Querkraft des Pfeilers in der Wandebene, aus dem Lastabtrag – ihr Betrag")
         if V.groesse.si <= NULL:
             return ohne_einwirkung(p, s)
@@ -109,8 +110,8 @@ class Schubnachweis(Wandnachweis):
             p.titel(ende.titel, ebene=4)
             zw_e = ende.zwischenwerte(zw)
             N = zw_e.kraft("N_xd", ende.zeichen("N_{xd}"), ende.N,
-                           f"Normalkraft {ende.wo} des Pfeilers")
-            p.wert(N, titel=f"Normalkraft {ende.wo} des Pfeilers, aus dem Lastabtrag")
+                           T("Normalkraft {ende.wo} des Pfeilers", ende=ende))
+            p.wert(N, titel=T("Normalkraft {ende.wo} des Pfeilers, aus dem Lastabtrag", ende=ende))
             if N.groesse.si <= NULL:
                 grund = (f"Der Pfeiler {pf.name} ist {ende.wo} nicht gedrückt: ohne Normalkraft "
                          f"trägt unbewehrtes Mauerwerk keinen Schub (SIA 266:2015, 4.1.2) – "
@@ -125,7 +126,7 @@ class Schubnachweis(Wandnachweis):
 class Schub(Schubnachweis):
     """Die geneigte Druckstrebe -- siehe Dateikopf."""
 
-    LANGNAME = "Schub"
+    LANGNAME = T("Schub")
     ART = "V"
     FELD = "schub"
 
@@ -135,10 +136,10 @@ class Schub(Schubnachweis):
             "Geneigt trägt Mauerwerk nur f_yd (Figur 7), und an seinen Enden nur auf der "
             "gedrückten Länge l_2, wo die Resultierende hinkommt. Darum vergleicht der Nachweis "
             "Normalkräfte: je schräger die Strebe, desto weniger Normalkraft trägt sie. " + AN_BEIDEN_ENDEN)
-        p.annahme("Steht die Normalkraft quer zur Wand ausmittig, rechnet das Werkzeug den "
-                  "einfachen Nachweis der Gl. (13) mit der Dicke t_nom nach 4.3.3.1 statt mit "
-                  "Figur 9: der erweiterte Nachweis nach 4.3.2.3 legt der Strebe nur Druck zu – "
-                  "nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.")
+        p.annahme(T("Steht die Normalkraft quer zur Wand ausmittig, rechnet das Werkzeug den "
+                    "einfachen Nachweis der Gl. (13) mit der Dicke t_nom nach 4.3.3.1 statt mit "
+                    "Figur 9: der erweiterte Nachweis nach 4.3.2.3 legt der Strebe nur Druck zu –"
+                    " nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite."))
 
     def gedrueckt(self, p: Protokoll, befund: "Wandbefund", s: Stelle, pf: Pfeiler, a: Abtrag,
                   zw: Zwischenwerte, V: Wert) -> Stellenausgang:
@@ -161,18 +162,19 @@ class Schub(Schubnachweis):
         if l_2.groesse.si <= 0.0:
             p.text("l_2 ≤ 0: die Resultierende liegt ausserhalb des Pfeilers – er kippt, und "
                    "die Strebe trägt nichts.")
-            N_Rd = zw.kraft("N_Rd", ende.zeichen("N_{Rd}"), 0.0, "Widerstand der Druckstrebe")
+            N_Rd = zw.kraft("N_Rd", ende.zeichen("N_{Rd}"), 0.0, T("Widerstand der Druckstrebe"))
         else:
             t_nom = self._dicke(p, zw, befund, ende, N, l_2, e_o, e_u)
             f_yd = zw.spannung("f_yd", "f_{yd}", befund.werte.f_yd * 1e6,
                                "Druckfestigkeit der Wand parallel zu den Lagerfugen", stellen=2)
             N_Rd = zw.kraft("N_Rd", ende.zeichen("N_{Rd}"), f_yd.groesse.si * l_2.groesse.si
                             * t_nom.groesse.si * math.cos(alpha.groesse.si) ** 2,
-                            "Widerstand der Druckstrebe")
+                            T("Widerstand der Druckstrebe"))
             p.formel(N_Rd, r"@f \cdot @l \cdot @t \cdot \cos^{2} @a",
                      {"f": f_yd, "l": l_2, "t": t_nom, "a": alpha}, referenz=REFERENZ_GL_13,
                      name="Widerstand der Druckstrebe in einem Pfeiler")
-        return Bedingung(f"Druckstrebe {ende.wo}", Vergleich(N, N_Rd), ("N_xd", "N_Rd"), "kN",
+        return Bedingung(T("Druckstrebe {ende.wo}", ende=ende), Vergleich(N, N_Rd), ("N_xd",
+                                                                                     "N_Rd"), "kN",
                          ende.wo)
 
     @staticmethod
@@ -180,7 +182,7 @@ class Schub(Schubnachweis):
                l_2: Wert, e_o: Optional[Wert], e_u: Optional[Wert]) -> Wert:
         """t_nom: auf dieser Dicke trägt die Strebe -- t_w, wo die Normalkraft mittig steht."""
         t = befund.t
-        t_w = zw.laenge("t_w", "t_w", t, "Dicke der Wand", stellen=0)
+        t_w = zw.laenge("t_w", "t_w", t, T("Dicke der Wand"), stellen=0)
         symbol = ende.zeichen("t_{nom}")
         if not ausmittig(e_o, e_u):
             p.text("Quer zur Wand steht die Normalkraft mittig: die Strebe trägt auf der ganzen "
@@ -209,7 +211,7 @@ class Schub(Schubnachweis):
 class Gleiten(Schubnachweis):
     """Das Gleiten in der Lagerfuge -- siehe Dateikopf."""
 
-    LANGNAME = "Gleiten"
+    LANGNAME = T("Gleiten")
     ART = "G"
     FELD = "gleiten"
 
@@ -232,8 +234,9 @@ class Gleiten(Schubnachweis):
                  mu: Wert) -> Bedingung:
         """Das Gleiten an einem gedrückten Ende."""
         V_Rd = zw.kraft("V_Rd", ende.zeichen("V_{Rd}"), mu.groesse.si * N.groesse.si,
-                        "Widerstand gegen Gleiten")
+                        T("Widerstand gegen Gleiten"))
         p.formel(V_Rd, r"@mu \cdot @N", {"mu": mu, "N": N},
                  titel="Widerstand gegen Gleiten: Gl. (14), V_d / N_xd ≤ μ_d, nach V_d aufgelöst",
                  referenz=REFERENZ_GL_14, name="Widerstand eines Pfeilers gegen Gleiten")
-        return Bedingung(f"Gleiten {ende.wo}", Vergleich(V, V_Rd), ("V_d", "V_Rd"), "kN", ende.wo)
+        return Bedingung(T("Gleiten {ende.wo}", ende=ende), Vergleich(V, V_Rd), ("V_d", "V_Rd"),
+                         "kN", ende.wo)

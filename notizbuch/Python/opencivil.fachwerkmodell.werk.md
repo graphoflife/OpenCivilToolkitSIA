@@ -1,5 +1,5 @@
 ---
-erzeugt: 6e8c21e2abb6
+erzeugt: 8528c7c99754
 art: modul
 tags: [modul]
 ---
@@ -88,7 +88,7 @@ class Fachwerksystem(Rechenobjekt)
 
 Ein Fachwerkmodell, fertig für das Rechenwerk.
 
-- `WAS = 'Fachwerkmodell'`
+- `WAS = T('Fachwerkmodell')`
 
 #### Fachwerksystem.abschnitt
 
@@ -134,7 +134,7 @@ keinen, nur eine Datei von Hand –, wo die Suche anhielt, was dünn blieb.
 ## Konstanten
 
 - `Verfahrenseinstellung = Union[Einstellung, Formeinstellung]` – Die Zahlen eines der beiden Verfahren – Ground Structure oder SIMP.
-- `THEMA = 'Fachwerkmodell'` – Unter welchem Thema seine Herleitung in der Formelsammlung steht.
+- `THEMA = T('Fachwerkmodell')` – Unter welchem Thema seine Herleitung in der Formelsammlung steht.
 - `IM_FENSTER = 'im Fenster «Verfahren» mit «Fachwerk suchen»'` – Wo die Suche beginnt – in den Meldungen genannt.
 - `NOCH_KEINES = f'Noch kein Fachwerk gesucht – {IM_FENSTER}.'`
 - `VERALTET = f'Das Fachwerk gehört zu einem früheren Stand: Scheibe, Lager, Lasten…`
@@ -147,6 +147,7 @@ keinen, nur eine Datei von Hand –, wo die Suche anhielt, was dünn blieb.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.decke.herleitung]]
 - [[opencivil.fachwerkmodell.form]]

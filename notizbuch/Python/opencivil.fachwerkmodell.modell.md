@@ -1,5 +1,5 @@
 ---
-erzeugt: 00ac49650ea6
+erzeugt: b635a04d4c4d
 art: modul
 tags: [modul]
 ---
@@ -158,6 +158,7 @@ Ob bei `p` Material ist: in einer Scheibe und in keinem Loch.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.decke.geometrie]]
 

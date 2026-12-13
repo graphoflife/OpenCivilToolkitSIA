@@ -32,6 +32,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Proze
 from opencivil.core.einheiten import M_PRO_S2, MM, Groesse
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wert import WertDef
 from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoff
@@ -45,37 +46,37 @@ from opencivil.mauerwerk.pruefen import dickenhinweis, lasten_pruefen, pruefen
 from opencivil.stabwerk.system import Meldung
 
 #: Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
-THEMA = "Mauerwerk"
+THEMA = T("Mauerwerk")
 
 #: Was die Wand aus ihrer Beschreibung liest (:mod:`opencivil.core.vorgaben`) --
 #: die Ausmitte am Fuss nur, wo er sich drehen kann, die Einbindetiefe der Decke
 #: nur, wo sie teilweise einbindet, das Überbindemass quer nur im Verband.
 VORGABEN = (
-    Gruppe("Mauerwerk", lambda: (
-        Feld("t", "t_w", MM, "Dicke der Wand", stellen=0, schritt=5,
-             hinweis="Meist so dick, wie die Steine der Sorte sind – eine andere Dicke geht "
-                     "auch."),)),
-    Gruppe("Ränder", lambda fuss: (
-        Feld("e_u", "e_u", MM, "Ausmitte der Normalkraft am Fuss", stellen=0, schritt=5,
-             beschriftung="Ausmitte am Fuss",
+    Gruppe(T("Mauerwerk"), lambda: (
+        Feld("t", "t_w", MM, T("Dicke der Wand"), stellen=0, schritt=5,
+             hinweis=T("Meist so dick, wie die Steine der Sorte sind – eine andere Dicke geht "
+                       "auch.")),)),
+    Gruppe(T("Ränder"), lambda fuss: (
+        Feld("e_u", "e_u", MM, T("Ausmitte der Normalkraft am Fuss"), stellen=0, schritt=5,
+             beschriftung=T("Ausmitte am Fuss"),
              hinweis="Quer zur Wand, positiv zur Seite, von der aus man die Ansicht sieht – "
                      "etwa wenn die Wand nicht mittig auf der Decke darunter steht."),)
            if fuss is Halterung.GELENKIG else (), nach=("fuss",)),
-    Gruppe("Gebrauch", lambda: (
-        Feld("h_0", "h_0", MM, "Schichthöhe", stellen=0, schritt=10,
+    Gruppe(T("Gebrauch"), lambda: (
+        Feld("h_0", "h_0", MM, T("Schichthöhe"), stellen=0, schritt=10,
              hinweis="Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die "
                      "Dehnung des gezogenen Randes zur Rissbreite."),)),
-    Gruppe("Konstruktion", lambda decke, mauerung: (
-        *((Feld("a_D", "a_D", MM, "Einbindetiefe der Decke", stellen=0, schritt=10,
-                hinweis="Wie tief die Decke von innen in die Wand greift."),)
+    Gruppe(T("Konstruktion"), lambda decke, mauerung: (
+        *((Feld("a_D", "a_D", MM, T("Einbindetiefe der Decke"), stellen=0, schritt=10,
+                hinweis=T("Wie tief die Decke von innen in die Wand greift.")),)
           if decke is Deckenauflager.TEILWEISE else ()),
-        Feld("l_St", "l_{St}", MM, "Länge eines Steins", stellen=0, schritt=5,
-             beschriftung="Steinlänge", hinweis="Wie lang ein Stein längs der Wand ist."),
-        Feld("ue", r"\ddot{u}", MM, "Überbindemass", stellen=0, schritt=5,
-             hinweis="Um wie viel die Stossfugen zweier Lagen längs der Wand versetzt sind."),
-        *((Feld("ue_q", r"\ddot{u}_q", MM, "Überbindemass quer zur Wand", stellen=0, schritt=5,
-                beschriftung="Überbindemass quer",
-                hinweis="Wie weit sich die Steine zweier Lagen quer zur Wand überdecken."),)
+        Feld("l_St", "l_{St}", MM, T("Länge eines Steins"), stellen=0, schritt=5,
+             beschriftung=T("Steinlänge"), hinweis=T("Wie lang ein Stein längs der Wand ist.")),
+        Feld("ue", r"\ddot{u}", MM, T("Überbindemass"), stellen=0, schritt=5,
+             hinweis=T("Um wie viel die Stossfugen zweier Lagen längs der Wand versetzt sind.")),
+        *((Feld("ue_q", r"\ddot{u}_q", MM, T("Überbindemass quer zur Wand"), stellen=0, schritt=5,
+                beschriftung=T("Überbindemass quer"),
+                hinweis=T("Wie weit sich die Steine zweier Lagen quer zur Wand überdecken.")),)
           if mauerung is Mauerung.VERBAND else ()),
     ), nach=("decke", "mauerung")),
 )
@@ -184,7 +185,7 @@ class WandProzedur(Prozedur):
 class Mauerwerkswand(Rechenobjekt):
     """Eine Wand aus Mauerwerk, fertig für das Rechenwerk."""
 
-    WAS = "Mauerwerk"
+    WAS = T("Mauerwerk")
 
     def __init__(self, *, name: str, kennung: str, praefix: str, wand: Wand, mauerwerk: Baustoff,
                  vorgaben: Mapping[str, Groesse], meldungen: Sequence[Meldung] = ()) -> None:
@@ -211,7 +212,7 @@ class Mauerwerkswand(Rechenobjekt):
                 self.definitionen[f.kurz] = d
                 self.berechnungen.append(vorgabe)
         g = self.definitionen["g"] = WertDef(id=f"{self.id}.g", symbol="g", einheit=M_PRO_S2,
-                                             beschreibung="Erdbeschleunigung", stellen=0)
+                                             beschreibung=T("Erdbeschleunigung"), stellen=0)
         self.berechnungen.append(Vorgabe(
             id=g.id, ausgabe=g, groesse=ERDBESCHLEUNIGUNG, abschnitt=self.abschnitt(),
             titel="Erdbeschleunigung für das Eigengewicht (nach Vorgabe des Benutzers)"))

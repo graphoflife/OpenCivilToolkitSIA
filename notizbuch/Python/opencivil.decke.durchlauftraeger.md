@@ -1,5 +1,5 @@
 ---
-erzeugt: 2e94ce788a22
+erzeugt: 8d539ae93130
 art: modul
 tags: [modul]
 ---
@@ -206,6 +206,7 @@ def wert(teile: Sequence[EbenesIntervall], groesse: str, s: float, links: bool=F
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.stabwerk.matrix]]
 - [[opencivil.stabwerk.stab]]
 - [[opencivil.stabwerk.verlauf]]

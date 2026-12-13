@@ -1,5 +1,5 @@
 ---
-erzeugt: fd1c8eccc36d
+erzeugt: 70397e44a1c9
 art: modul
 tags: [modul]
 ---
@@ -233,7 +233,7 @@ class Normalkraft(Wandnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Normalkraft'`
+- `LANGNAME = T('Normalkraft')`
 - `ART = 'N'`
 - `FELD = 'normalkraft'`
 
@@ -353,7 +353,7 @@ class Teilflaechen(Wandnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Teilflächenpressung'`
+- `LANGNAME = T('Teilflächenpressung')`
 - `ART = 'TF'`
 - `FELD = 'teilflaechen'`
 
@@ -376,7 +376,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - `REFERENZ_H_ED = 'SIA 266:2015, 4.3.1.2, Gl. (8)'`
 - `REFERENZ_GL_17 = 'SIA 266:2015, 4.3.3.1, Gl. (17)'`
 - `NULL = 1e-09` – Unter diesem Betrag in SI ist eine Kraft, ein Moment oder eine Ausmitte null.
-- `WAND = 'Wand'` – Wo ein Nachweis für die ganze Wand urteilt, ohne Kombination – etwa die Mindestdicke.
+- `WAND = T('Wand')` – Wo ein Nachweis für die ganze Wand urteilt, ohne Kombination – etwa die Mindestdicke.
 - `AN_BEIDEN_ENDEN = 'Geprüft wird am Fuss und am Kopf des Pfeilers, je mit ihrer Normalkr…` – Was ein Nachweis an beiden Enden ([[opencivil.mauerwerk.nachweise#enden|enden]]) über sie sagt, in eigenen Worten.
 
 ## Braucht
@@ -385,6 +385,7 @@ def stelle(self, p: Protokoll, befund: 'Wandbefund', s: Stelle) -> Stellenausgan
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.mauerwerk.knicken]]
 - [[opencivil.mauerwerk.lasten]]

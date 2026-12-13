@@ -56,6 +56,7 @@ import math
 from dataclasses import replace
 from typing import Dict, Iterator, List, Optional, Sequence, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.modell import Aufteilung, Decke, Linienlager, Platte, Stuetze, Traeger
@@ -122,7 +123,7 @@ def gelegt(decke: Decke) -> Decke:
 
 def art(band: Traeger) -> str:
     """Wo ein Band liegt, in Worten: «über Stützen» oder «am Rand»."""
-    return "über Stützen" if band.stufe == STUFE_STUETZE else "am Rand"
+    return T("über Stützen") if band.stufe == STUFE_STUETZE else T("am Rand")
 
 
 def offene_raender(platten: Sequence[Platte], decke: Decke) -> List[Kante]:

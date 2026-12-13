@@ -37,6 +37,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, NamedTuple, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.aufteilung import Aufteilungen
 from opencivil.decke.geometrie import Punkt
@@ -114,8 +115,9 @@ def belasten(decke: Decke, zerlegung: Zerlegung, aufteilungen: Aufteilungen, las
         if abs(gesamt - getragen) > DANEBEN * abs(gesamt):
             heraus.daneben += gesamt - getragen
             heraus.meldungen.append(Meldung(
-                f"Die Last «{name}» liegt zum Teil neben den Platten: {kn(abs(gesamt - getragen))} kN "
-                "trägt niemand.", (name,), fehler=False))
+                T("Die Last «{name}» liegt zum Teil neben den Platten: {kn_abs_gesamt_getragen} "
+                  "kN trägt niemand.", name=name,
+                  kn_abs_gesamt_getragen=kn(abs(gesamt - getragen))), (name,), fehler=False))
     for last in [*lastfall.lasten, *(stege(decke) if lastfall.eigengewicht else ())]:
         if isinstance(last, Linienlast) and last.wert:
             for vieleck in linienband(last.a, last.b, platten):
@@ -132,8 +134,11 @@ def belasten(decke: Decke, zerlegung: Zerlegung, aufteilungen: Aufteilungen, las
                 if abs(gesamt - getragen) > DANEBEN * abs(gesamt):
                     heraus.daneben += gesamt - getragen
                     heraus.meldungen.append(Meldung(
-                        f"Die Linienlast «{last.name}» liegt zum Teil neben den Platten: "
-                        f"{kn(abs(gesamt - getragen))} kN trägt niemand.", (last.name,), fehler=False))
+                        T("Die Linienlast «{last.name}» liegt zum Teil neben den Platten: "
+                          "{kn_abs_gesamt_getragen} kN trägt niemand.",
+                          last=last, kn_abs_gesamt_getragen=kn(abs(gesamt - getragen))), (last.name,
+                                                                                          ),
+                                                    fehler=False))
     return heraus
 
 
@@ -155,25 +160,29 @@ def flaechen(decke: Decke, lastfall: Lastfall, meldungen: List[Meldung]) -> List
             if last.platte:
                 platte = nach_name.get(last.platte)
                 if platte is None:
-                    meldungen.append(Meldung(f"Die Last «{last.name}» liegt auf der Platte «{last.platte}», "
-                                             "die es nicht gibt.", (last.name,)))
+                    meldungen.append(Meldung(T("Die Last «{last.name}» liegt auf der Platte "
+                                               "«{last.platte}», die es nicht gibt.", last=last),
+                                             (last.name,)))
                     continue
                 heraus.append(Flaeche(last.name, list(platte.ecken), last.wert, platte.name))
             elif len(geo.bereinigt(last.ecken)) >= 3:
                 heraus.append(Flaeche(last.name, list(last.ecken), last.wert))
             else:
-                meldungen.append(Meldung(f"Die Flächenlast «{last.name}» hat keine Fläche.", (last.name,),
+                meldungen.append(Meldung(T("Die Flächenlast «{last.name}» hat keine Fläche.",
+                                           last=last), (last.name,),
                                          fehler=False))
         elif isinstance(last, Punktlast):
             if last.lx > 0.0 and last.ly > 0.0:
                 heraus.append(Flaeche(last.name, geo.achsrechteck(last.ort, last.lx, last.ly),
                                       last.wert / (last.lx * last.ly)))
             else:
-                meldungen.append(Meldung(f"Die Einzellast «{last.name}» braucht eine Verteilfläche.",
+                meldungen.append(Meldung(T("Die Einzellast «{last.name}» braucht eine "
+                                           "Verteilfläche.", last=last),
                                          (last.name,)))
     if lastfall.eigengewicht:
         for p in decke.platten:
-            heraus.append(Flaeche(f"Eigengewicht {p.name}", list(p.ecken), p.wichte * p.h, p.name))
+            heraus.append(Flaeche(T("Eigengewicht {p.name}", p=p), list(p.ecken), p.wichte * p.h,
+                                  p.name))
     return heraus
 
 
@@ -205,7 +214,7 @@ def stege(decke: Decke) -> List[Linienlast]:
             else:
                 stuecke.append((s0, s1, q))
         for s0, s1, q in stuecke:
-            heraus.append(Linienlast(f"Eigengewicht {u.name}",
+            heraus.append(Linienlast(T("Eigengewicht {u.name}", u=u),
                                      (u.a[0] + s0 * (u.b[0] - u.a[0]), u.a[1] + s0 * (u.b[1] - u.a[1])),
                                      (u.a[0] + s1 * (u.b[0] - u.a[0]), u.a[1] + s1 * (u.b[1] - u.a[1])), q))
     return heraus

@@ -1,5 +1,5 @@
 ---
-erzeugt: 45528de55cbb
+erzeugt: ded0c2187200
 art: modul
 tags: [modul]
 ---
@@ -157,6 +157,7 @@ In den Feldstreifen – oder, wo er in einem Träger seiner Richtung liegt, in d
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.aufteilung]]
 - [[opencivil.decke.durchlauftraeger]]
 - [[opencivil.decke.geometrie]]

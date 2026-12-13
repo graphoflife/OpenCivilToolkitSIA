@@ -47,6 +47,7 @@ from dataclasses import dataclass, field
 from functools import cached_property
 from typing import Dict, List, NamedTuple, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke import geometrie as geo
 from opencivil.decke.geometrie import Punkt
 from opencivil.decke.modell import Decke, Platte, Stuetze, Traeger
@@ -394,13 +395,16 @@ def zerlegen(decke: Decke) -> Zerlegung:
         platten = [p for p in decke.platten if any(r.parallel(q) for q in richtungen_der_platte(p))]
         feld.extend(_feldstreifen(r, platten, decke, traeger, bereiche, stuecke))
     if len(feld) > STREIFEN_HOECHSTENS:
-        meldungen.append(Meldung(f"Das gäbe {len(feld)} Streifen – mehr als {STREIFEN_HOECHSTENS}. "
-                                 "Bitte die Streifenbreite grösser wählen."))
+        meldungen.append(Meldung(T("Das gäbe {len_feld} Streifen – mehr als "
+                                   "{STREIFEN_HOECHSTENS}. Bitte die Streifenbreite grösser "
+                                   "wählen.",
+                                   len_feld=len(feld), STREIFEN_HOECHSTENS=STREIFEN_HOECHSTENS)))
         return Zerlegung(richtungen, [], gruppen, bereiche, {}, meldungen)
     namen = {s.name for s in feld}
     for u in traeger:
         if u.name in namen:
-            meldungen.append(Meldung(f"Der Träger «{u.name}» heisst wie ein Feldstreifen – bitte umbenennen.",
+            meldungen.append(Meldung(T("Der Träger «{u.name}» heisst wie ein Feldstreifen – bitte"
+                                       " umbenennen.", u=u),
                                      (u.name,)))
     if any(m.haelt_an for m in meldungen):
         return Zerlegung(richtungen, [], gruppen, bereiche, {}, meldungen)
@@ -410,7 +414,8 @@ def zerlegen(decke: Decke) -> Zerlegung:
     for u in traeger:
         u.durchlauftraeger = _durchlauftraeger(u, decke.platten, decke, traeger, bereiche, stuecke)
         if not u.durchlauftraeger:
-            meldungen.append(Meldung(f"Der Träger «{u.name}» liegt auf keiner Platte.", (u.name,),
+            meldungen.append(Meldung(T("Der Träger «{u.name}» liegt auf keiner Platte.", u=u),
+                                     (u.name,),
                                      fehler=False))
     parallele = {s.name: [u for u in traeger if u.richtung.parallel(s.richtung)
                           and u.von - TEILUNG <= s.von and s.bis <= u.bis + TEILUNG] for s in feld}
@@ -632,51 +637,56 @@ def pruefen(decke: Decke) -> List[Meldung]:
         # Es fehlt nur etwas, kein Widerspruch (bis 2026-11-19 ein roter
         # Fehler an jeder frischen Decke). Ohne Platte gibt es keine Streifen,
         # und ohne Streifen rechnet nichts (:func:`~opencivil.decke.rechnung.rechnen`).
-        heraus.append(Meldung("Noch keine Platte – mit «Platte» zeichnen.", fehler=False))
+        heraus.append(Meldung(T("Noch keine Platte – mit «Platte» zeichnen."), fehler=False))
     stuecke: Dict[str, List[List[Punkt]]] = {}
     for p in decke.platten:
         if len(geo.bereinigt(p.ecken)) < 3 or abs(geo.flaeche(p.ecken)) <= geo.TOLERANZ:
-            heraus.append(Meldung(f"Die Platte «{p.name}» hat keine Fläche.", (p.name,)))
+            heraus.append(Meldung(T("Die Platte «{p.name}» hat keine Fläche.", p=p), (p.name,)))
             continue
         try:
             stuecke[p.name] = geo.dreiecke(p.ecken)
         except ValueError:
-            heraus.append(Meldung(f"Der Rand der Platte «{p.name}» schneidet sich selbst.", (p.name,)))
+            heraus.append(Meldung(T("Der Rand der Platte «{p.name}» schneidet sich selbst.", p=p),
+                                  (p.name,)))
             continue
         if not p.E > 0.0:
-            heraus.append(Meldung(f"Der Beton der Platte «{p.name}» braucht einen Elastizitätsmodul.", (p.name,)))
+            heraus.append(Meldung(T("Der Beton der Platte «{p.name}» braucht einen "
+                                    "Elastizitätsmodul.", p=p), (p.name,)))
     namen = list(stuecke)
     for i, a in enumerate(namen):
         for b in namen[i + 1:]:
             if ueberlappen(stuecke[a], stuecke[b]):
-                heraus.append(Meldung(f"Die Platten «{a}» und «{b}» überlappen sich.", (a, b)))
+                heraus.append(Meldung(T("Die Platten «{a}» und «{b}» überlappen sich.", a=a, b=b),
+                                      (a, b)))
     for w in decke.linienlager:
         if math.hypot(w.b[0] - w.a[0], w.b[1] - w.a[1]) <= geo.TOLERANZ:
-            heraus.append(Meldung(f"Das Linienlager «{w.name}» hat keine Länge.", (w.name,)))
+            heraus.append(Meldung(T("Das Linienlager «{w.name}» hat keine Länge.", w=w), (w.name,)))
         elif not (w.vertikal or w.eingespannt):
-            heraus.append(Meldung(f"Das Linienlager «{w.name}» hält weder Höhe noch Drehung – "
-                                  "es trägt nichts.", (w.name,), fehler=False))
+            heraus.append(Meldung(T("Das Linienlager «{w.name}» hält weder Höhe noch Drehung – es"
+                                    " trägt nichts.", w=w), (w.name,), fehler=False))
     for u in decke.traeger:
         if not _lang(u):
-            heraus.append(Meldung(f"Der Träger «{u.name}» hat keine Länge.", (u.name,)))
+            heraus.append(Meldung(T("Der Träger «{u.name}» hat keine Länge.", u=u), (u.name,)))
     gueltig = [u for u in decke.traeger if _lang(u)]
     for i, a in enumerate(gueltig):
         for b in gueltig[i + 1:]:
             if richtung_der_strecke(a.a, a.b).parallel(richtung_der_strecke(b.a, b.b)) and ueberlappen(
                     [geo.rechteck(a.a, a.b, a.breite)], [geo.rechteck(b.a, b.b, b.breite)]):
-                heraus.append(Meldung(f"Die Träger «{a.name}» und «{b.name}» liegen parallel "
-                                      "übereinander.", (a.name, b.name)))
+                heraus.append(Meldung(T("Die Träger «{a.name}» und «{b.name}» liegen parallel "
+                                        "übereinander.", a=a, b=b), (a.name, b.name)))
     zonen = {}
     for z in decke.zonen:
         try:
             zonen[z.name] = geo.dreiecke(z.ecken)
         except ValueError:
-            heraus.append(Meldung(f"Der Rand der Zone «{z.name}» schneidet sich selbst.", (z.name,)))
+            heraus.append(Meldung(T("Der Rand der Zone «{z.name}» schneidet sich selbst.", z=z),
+                                  (z.name,)))
     namen = list(zonen)
     for i, a in enumerate(namen):
         for b in namen[i + 1:]:
             if ueberlappen(zonen[a], zonen[b]):
-                heraus.append(Meldung(f"Die Zonen «{a}» und «{b}» überlappen sich.", (a, b)))
+                heraus.append(Meldung(T("Die Zonen «{a}» und «{b}» überlappen sich.", a=a, b=b),
+                                      (a, b)))
     return heraus
 
 

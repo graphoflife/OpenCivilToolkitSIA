@@ -48,6 +48,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Vergleich
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.mauerwerk.modell import Kombinationsart, Pfeiler, Raumabschluss, Verputz, Wand
 from opencivil.mauerwerk.nachweise import (
@@ -171,16 +172,17 @@ def hinweise(wand: Wand) -> List[Meldung]:
     if minuten is None:
         return []
     b = bauteil(wand)
-    tragend = "trägt Lasten" if wand.tragend else "trägt ausser ihrem Eigengewicht nichts"
+    tragend = T("trägt Lasten") if wand.tragend else T("trägt ausser ihrem Eigengewicht nichts")
     if b is None:
-        return [Meldung(f"Die Wand {tragend} und schliesst keinen Raum ab: für sie nennt "
-                        f"Tabelle 10 keine Dicke – kein Nachweis.", fehler=False)]
-    abschluss = " und schliesst einen Raum ab" if b != "R" else ""
-    meldungen = [Meldung(f"Die Wand {tragend}{abschluss}: {b} {minuten} nach Tabelle 10.",
+        return [Meldung(T("Die Wand {tragend} und schliesst keinen Raum ab: für sie nennt Tabelle"
+                          " 10 keine Dicke – kein Nachweis.", tragend=tragend), fehler=False)]
+    abschluss = T(" und schliesst einen Raum ab") if b != "R" else ""
+    meldungen = [Meldung(T("Die Wand {tragend}{abschluss}: {b} {minuten} nach Tabelle 10.",
+                           tragend=tragend, abschluss=abschluss, b=b, minuten=minuten),
                          fehler=False)]
     if wand.verputz is Verputz.BEIDSEITIG and not verputzt(wand):
-        meldungen.append(Meldung("Der Verputz zählt nicht, denn die Stossfugen sind nicht "
-                                 "vollfugig (4.6.2.4): Tabelle 10 ohne Verputz.", fehler=False))
+        meldungen.append(Meldung(T("Der Verputz zählt nicht, denn die Stossfugen sind nicht "
+                                   "vollfugig (4.6.2.4): Tabelle 10 ohne Verputz."), fehler=False))
     if wand.tragend and not wand.namen(Kombinationsart.GEBRAUCH):
         meldungen.append(Meldung(OHNE_LASTEN, fehler=False, unfertig=True))
     return meldungen
@@ -189,7 +191,7 @@ def hinweise(wand: Wand) -> List[Meldung]:
 class Feuerwiderstandsnachweis(Wandnachweis):
     """Siehe Dateikopf."""
 
-    LANGNAME = "Feuerwiderstand"
+    LANGNAME = T("Feuerwiderstand")
     ART = "F"
     FELD = "feuerwiderstand"
 
@@ -214,13 +216,14 @@ class Feuerwiderstandsnachweis(Wandnachweis):
                f"({REFERENZ_BAUTEILE}). Mauerwerk {befund.mauerwerk}{wo}, {_verputztext(w)}.")
         if w.tragend:
             p.annahme(
-                "Die Lasten im Brand sind die einer Kombination des Gebrauchs: quasi-ständig, "
-                f"wie im Brand nach {REFERENZ_LASTEN}, ohne den Brand selbst. R_d ist der "
-                "Widerstand bei Normaltemperatur, gerechnet wie im Nachweis der Normalkraft mit "
-                "den Ausmitten dieser Kombination. Ein Pfeiler unter 1 m Breite gilt als Pfeiler "
-                "nach 4.6.1.3 – Zeile R, auch in einer raumabschliessenden Wand –, und Gl. (25) "
-                "und (26) gelten mit dem t_F, das nach 4.6.2.2 gilt; ein verputzter Pfeiler gilt "
-                "als allseitig verputzt – nach Vorgabe, nicht nachgeschlagen.")
+                T("Die Lasten im Brand sind die einer Kombination des Gebrauchs: quasi-ständig, "
+                  "wie im Brand nach {REFERENZ_LASTEN}, ohne den Brand selbst. R_d ist der "
+                  "Widerstand bei Normaltemperatur, gerechnet wie im Nachweis der Normalkraft mit"
+                  " den Ausmitten dieser Kombination. Ein Pfeiler unter 1 m Breite gilt als "
+                  "Pfeiler nach 4.6.1.3 – Zeile R, auch in einer raumabschliessenden Wand –, und "
+                  "Gl. (25) und (26) gelten mit dem t_F, das nach 4.6.2.2 gilt; ein verputzter "
+                  "Pfeiler gilt als allseitig verputzt – nach Vorgabe, nicht nachgeschlagen.",
+                  REFERENZ_LASTEN=REFERENZ_LASTEN))
 
     def stelle(self, p: Protokoll, befund: "Wandbefund", s: Stelle) -> Stellenausgang:
         w = befund.wand
@@ -241,15 +244,15 @@ class Feuerwiderstandsnachweis(Wandnachweis):
         if schmal:
             p.text(f"{pf.name} ist {pf.b * 1e3:.0f} mm breit, schmaler als 1 m: ein Pfeiler, "
                    f"Zeile R ({REFERENZ_PFEILER}).")
-        t_w = zw.laenge("t_w", "t_w", t, "Dicke der Wand", stellen=0)
+        t_w = zw.laenge("t_w", "t_w", t, T("Dicke der Wand"), stellen=0)
         dicke = zw.laenge("t_F", "t_F", t_F(zeile, befund.sorte, verputzt(w), minuten),
-                          "Mindestdicke im Brand", stellen=0)
+                          T("Mindestdicke im Brand"), stellen=0)
         p.wert(dicke, titel=f"Mindestdicke für {zeile} {minuten}, Zeile "
                             f"{ZEILENNAME[ZEILE[befund.sorte]]}, {_verputztext(w)}",
                referenz=REFERENZ_TABELLE_10)
         if s.kombination:
             dicke = self._ausgenutzt(p, zw, befund, s, zeile, dicke)
-        bedingungen = [Bedingung("Dicke der Wand, Gl. (24)",
+        bedingungen = [Bedingung(T("Dicke der Wand, Gl. (24)"),
                                  Vergleich(dicke, t_w), ("t_F", "t_w"))]
         if schmal:
             bedingungen += _pfeiler(p, zw, befund, pf, dicke, t_w)
@@ -304,7 +307,8 @@ class Feuerwiderstandsnachweis(Wandnachweis):
                        "Normalkraft im Brand am Fuss des Pfeilers")
         p.wert(E_d, titel="Normalkraft am Fuss des Pfeilers in dieser Kombination, aus dem "
                           "Lastabtrag", referenz=REFERENZ_LASTEN)
-        R_d = zw.kraft("R_d", "R_d", v.widerstand.groesse.si, "Normalkraftwiderstand des Pfeilers")
+        R_d = zw.kraft("R_d", "R_d", v.widerstand.groesse.si, T("Normalkraftwiderstand des "
+                                                                "Pfeilers"))
         p.wert(R_d, titel="Ihr Widerstand, gerechnet wie im Nachweis der Normalkraft, mit den "
                           "Ausmitten dieser Kombination")
         if R_d.groesse.si <= 0.0:
@@ -339,8 +343,8 @@ def _pfeiler(p: Protokoll, zw: Zwischenwerte, befund: "Wandbefund", pf: Pfeiler,
                      "Mindestfläche des Pfeilers im Brand")
     p.formel(A_F, r"@b \cdot @t", {"b": bezug, "t": dicke},
              referenz=f"{REFERENZ_PFEILER}, Gl. (26)", name="Fläche eines Pfeilers aus Mauerwerk")
-    return [Bedingung("Breite des Pfeilers, Gl. (25)", Vergleich(b_min, b), ("b_min", "b")),
-            Bedingung("Fläche des Pfeilers, Gl. (26)", Vergleich(A_F, A), ("A_F", "A"), "mm²")]
+    return [Bedingung(T("Breite des Pfeilers, Gl. (25)"), Vergleich(b_min, b), ("b_min", "b")),
+            Bedingung(T("Fläche des Pfeilers, Gl. (26)"), Vergleich(A_F, A), ("A_F", "A"), "mm²")]
 
 
 def _bauteilname(b: Optional[str]) -> str:
