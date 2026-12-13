@@ -60,6 +60,8 @@ Entschieden (Benutzer, 2026-12-12):
             Formeln als Werten (`Gemischt`), übersetzt (2026-12-13). In Stücken
             bleibt die Zeile «Quer, in «…» …» des Pfahls: je Kombination eine
             Formel, beliebig viele
+      - [x] Die Karten der Übersicht (`bericht/zusammenfassung.py`): Titel,
+            Köpfe und Sätze übersetzt (2026-12-13)
       - [ ] Einzelne Wörter, die der Zähler nicht als Ort meldete und die darum
             noch deutsch eingesetzt werden: «schlaff» (Spannglied),
             «charakteristisch» (`gesetzwahl.py`), «T-Balken», «Doppel-T»

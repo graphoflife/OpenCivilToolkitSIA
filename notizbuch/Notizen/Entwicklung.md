@@ -7,6 +7,14 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-13 · Sprachen 7.5: die Karten der Übersicht übersetzt
+
+Titel, Tabellenköpfe und Sätze der Karten – «Kein Nachweis geführt.»,
+«… nicht erfüllt, ausgeschaltet.» – sind Vorlagen und übersetzt; der Satz
+eines ausgeschalteten Nachweises ist je mit und ohne α_eff ein ganzer Satz.
+Damit spricht der Kern bis auf Claude (7.7) und die Herleitung (Schritt 8)
+in Vorlagen.
+
 ## 2026-12-13 · Sprachen 7.5: Geotechnik, Durchstanzen und die Bildlegenden übersetzt
 
 Pfahl, Durchstanzen, Böschung und Geotechnik sind englisch, französisch

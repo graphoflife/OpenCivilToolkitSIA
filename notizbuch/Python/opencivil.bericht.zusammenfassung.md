@@ -1,5 +1,5 @@
 ---
-erzeugt: 632617ebe009
+erzeugt: 6d37520e1a54
 art: modul
 tags: [modul]
 ---
@@ -416,7 +416,7 @@ hoch, beide, getrennt durch `/`.
 
 ## Konstanten
 
-- `NACHWEISKOPF = ['Nachweis', 'Bezeichnung', 'Widerstand', 'Einwirkung', Mathe('\\alph…` – Eine Spalte *Urteil* gibt es nicht: sie stand neben dem Erfuellungsgrad und sagte dasselbe noch einmal. *Nachweis* und *Bezeichnung* stehen dagegen getrennt – vorher stand dort `M-N: Feld`, und zwei Kombinationen gleichen Namens in x und y ergaben zweimal dieselbe Zeile.
+- `NACHWEISKOPF = [T('Nachweis'), T('Bezeichnung'), T('Widerstand'), T('Einwirkung'), M…` – Eine Spalte *Urteil* gibt es nicht: sie stand neben dem Erfuellungsgrad und sagte dasselbe noch einmal. *Nachweis* und *Bezeichnung* stehen dagegen getrennt – vorher stand dort `M-N: Feld`, und zwei Kombinationen gleichen Namens in x und y ergaben zweimal dieselbe Zeile.
 - `GRAD_SPALTE = 4` – Welche Spalte den Erfuellungsgrad traegt. Die Oberflaeche hinterlegt genau sie – zaehlen statt raten, sonst haenge die Einfaerbung an der Reihenfolge der Kopfzeile.
 - `STAPEL_SPALTEN = (2, 3)` – Widerstand und Einwirkung: die Oberflaeche setzt sie uebereinander in eine Zelle, der Bericht behaelt beide Spalten.
 - `AUSRICHTUNG = 'LLrrr'` – Nachweis und Bezeichnung duerfen umbrechen: mit zwei Formeln daneben liefe die Tabelle im Bericht sonst ueber den Rand.

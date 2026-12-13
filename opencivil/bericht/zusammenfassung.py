@@ -45,7 +45,7 @@ from opencivil.core.protokoll import (
     Block, GleichungBlock, HinweisArt, HinweisBlock, TabellenBlock, TextBlock,
 )
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.sprache import T
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import Kennzahl, Wert, WertDef
 from opencivil.boeschung import herleitung as boeschung
 from opencivil.durchstanzen import kennwerte as durchstanzen
@@ -307,7 +307,7 @@ def leersatz(grund: str) -> str:
     Bis 2026-12-11 sagte der Bericht «Kein Nachweis geführt.», die Seite «Kein
     Nachweis gerechnet.» oder den Grund.
     """
-    return f"Kein Nachweis: {grund}." if grund else "Kein Nachweis geführt."
+    return T("Kein Nachweis: {grund}.", grund=grund) if grund else T("Kein Nachweis geführt.")
 
 
 def _nachweiskarte(bauteil: Bauteil, grund: str) -> Karte:
@@ -329,7 +329,7 @@ def _nachweiskarte(bauteil: Bauteil, grund: str) -> Karte:
                if z.urteil.stand is Stand.VERFEHLT and not z.urteil.hinweis]
     saetze += [Kartensatz(stiller_hinweis(z), Satzart.STILL) for z in bauteil.stille]
     return Karte(
-        "nachweise", "Nachweise",
+        "nachweise", T("Nachweise"),
         bloecke=(nachweistabelle(bauteil),) if bauteil.zeilen else (),
         augen=tuple(Auge(z.urteil.ziel, z.bezeichnung, z.urteil.begruendung, z.urteil.stand)
                     for z in bauteil.zeilen),
@@ -346,19 +346,19 @@ def _darunter(aufbau: "Aufbau", kennung: str, loesung: Loesung) -> List[Karte]:
     heraus: List[Karte] = []
     zahlen = kennzahlen(aufbau, kennung, loesung)
     if zahlen:
-        heraus.append(Karte("kennzahlen", "Kennzahlen", (kennzahlentabelle(zahlen),),
+        heraus.append(Karte("kennzahlen", T("Kennzahlen"), (kennzahlentabelle(zahlen),),
                             augen=tuple(Auge(w.id, k.beschriftung, k.erklaerung)
                                         for k, w in zahlen)))
     fluss, saetze = schubfluss(aufbau, kennung, loesung)
     if fluss is not None or saetze:
         zeilen = aufbau.bauteil(kennung).schubfluss.zeilen if fluss is not None else ()
-        heraus.append(Karte("schubfluss", "Schubfluss", (fluss,) if fluss is not None else (),
+        heraus.append(Karte("schubfluss", T("Schubfluss"), (fluss,) if fluss is not None else (),
                             augen=tuple(Auge(z.v.id, f"{z.schnitt}, {z.fall}") for z in zeilen),
                             saetze=tuple(Kartensatz(s) for s in saetze)))
     stueckliste, meldungen = produkte(aufbau, kennung, loesung)
     if stueckliste is not None or meldungen:
         heraus.append(Karte(
-            "produkte", "Produkte", (stueckliste,) if stueckliste is not None else (),
+            "produkte", T("Produkte"), (stueckliste,) if stueckliste is not None else (),
             saetze=tuple(Kartensatz(m.text, Satzart.WARNUNG if m.fehler else Satzart.HINWEIS)
                          for m in meldungen)))
     return heraus
@@ -373,7 +373,7 @@ def _darunter(aufbau: "Aufbau", kennung: str, loesung: Loesung) -> List[Karte]:
 #: dagegen getrennt -- vorher stand dort ``M-N: Feld``, und zwei Kombinationen
 #: gleichen Namens in x und y ergaben zweimal dieselbe Zeile.
 NACHWEISKOPF: List[Zelle] = [
-    "Nachweis", "Bezeichnung", "Widerstand", "Einwirkung", Mathe(r"\alpha_{eff}"),
+    T("Nachweis"), T("Bezeichnung"), T("Widerstand"), T("Einwirkung"), Mathe(r"\alpha_{eff}"),
 ]
 
 #: Welche Spalte den Erfuellungsgrad traegt. Die Oberflaeche hinterlegt genau
@@ -443,10 +443,11 @@ def stiller_hinweis(zeile: Zeile) -> str:
     darum das Einzige, was sagt, woran es fehlt.
     """
     grad = zeile.urteil.gradtext()
-    satz = (f"{zeile.bezeichnung}: nicht erfüllt"
-            + (f" (α_eff = {grad})" if grad else "")
-            + ", ausgeschaltet.")
-    return f"{satz} {zeile.urteil.begruendung}".rstrip()
+    satz = (T("{name}: nicht erfüllt (α_eff = {grad}), ausgeschaltet.", name=zeile.bezeichnung,
+              grad=grad) if grad else
+            T("{name}: nicht erfüllt, ausgeschaltet.", name=zeile.bezeichnung))
+    begruendung = zeile.urteil.begruendung
+    return verbunden([satz, begruendung], " ") if begruendung else satz
 
 
 # ===========================================================================
@@ -568,11 +569,11 @@ def kennzahlen(aufbau: "Aufbau", kennung: str,
 def kennzahlentabelle(zeilen: Sequence[Tuple[Kennzahl, Wert]]) -> TabellenBlock:
     """Die Kennzahlen als Tabelle des Berichts: Beschriftung, Zeichen, Wert."""
     return TabellenBlock(
-        kopf=["Kennzahl", "Zeichen", "Wert"],
+        kopf=[T("Kennzahl"), T("Zeichen"), T("Wert")],
         zeilen=[[k.beschriftung, Mathe(wert.symbol),
                  Mathe(k.text(wert) + wert.einheit.als_latex())]
                 for k, wert in zeilen],
-        titel="Kennzahlen", ausrichtung="llr")
+        titel=T("Kennzahlen"), ausrichtung="llr")
 
 
 def schubfluss(aufbau: "Aufbau", kennung: str,
@@ -589,7 +590,7 @@ def schubfluss(aufbau: "Aufbau", kennung: str,
     befund = loesung.befunde.get(sf.id) if sf is not None else None
     if befund is None:
         return None, []
-    saetze = sf.ohne + [f"Lastfall «{name}»: kein Schubfluss. {grund}"
+    saetze = sf.ohne + [T("Lastfall «{name}»: kein Schubfluss. {grund}", name=name, grund=grund)
                         for name, grund in befund.gruende.items()]
     if not sf.zeilen:
         return None, saetze
@@ -599,10 +600,10 @@ def schubfluss(aufbau: "Aufbau", kennung: str,
         return "–" if math.isnan(wert.groesse.si) else Mathe(wert.formatiert())
 
     return TabellenBlock(
-        kopf=["Schnitt", "Lastfall", Mathe(r"b_i\ [\mathrm{mm}]"),
+        kopf=[T("Schnitt"), T("Lastfall"), Mathe(r"b_i\ [\mathrm{mm}]"),
               Mathe(r"v\ [\mathrm{kN/m}]"), Mathe(r"\tau\ [\mathrm{N/mm^2}]")],
         zeilen=[[z.schnitt, z.fall, zahl(z.b_i), zahl(z.v), zahl(z.tau)] for z in sf.zeilen],
-        titel="Schubfluss", ausrichtung="llrrr"), saetze
+        titel=T("Schubfluss"), ausrichtung="llrrr"), saetze
 
 
 Produkte = Tuple[Optional[TabellenBlock], List[Meldung]]
@@ -654,7 +655,7 @@ def plattenangaben(qs: Plattenquerschnitt) -> GleichungBlock:
              rf"b_x = {qs.b.als_latex(0, MM)}")
     if abs(qs.b.si - BREITE_Y_MM / 1000.0) > 1e-9:
         latex += rf" \qquad b_y = {Groesse(BREITE_Y_MM, MM).als_latex(0, MM)}"
-    return GleichungBlock(latex=latex, titel="Angaben zur Platte")
+    return GleichungBlock(latex=latex, titel=T("Angaben zur Platte"))
 
 
 def bewehrungsuebersicht(qs: Plattenquerschnitt, werte: Dict[str, Wert]) -> TabellenBlock:
@@ -703,19 +704,19 @@ def bewehrungsuebersicht(qs: Plattenquerschnitt, werte: Dict[str, Wert]) -> Tabe
         return rf"{posten.anzahl:g} \times {durchmesser}"
 
     zeilen: List[List[Zelle]] = [[
-        "Überdeckung oben", strich,
+        T("Überdeckung oben"), strich,
         Mathe(qs.ueberdeckung_oben.als_latex(0, MM)), strich, strich]]
     for lage in reversed(qs.lagen):
         posten = [menge(lage.grund), menge(lage.zulage)]
         vorhanden = [t for t in posten if t]
         zeilen.append([
-            f"{lage.nummer}. Lage",
+            T("{lage.nummer}. Lage", lage=lage),
             lage.richtung.value,
             Mathe(" + ".join(vorhanden)) if vorhanden else strich,
             flaeche(lage.nummer) if vorhanden else strich,
             hoehe(lage.nummer) if vorhanden else strich,
         ])
-    zeilen.append(["Überdeckung unten", strich,
+    zeilen.append([T("Überdeckung unten"), strich,
                    Mathe(qs.ueberdeckung_unten.als_latex(0, MM)), strich, strich])
 
     # Die Bügel stehen am Ende und nicht in der Stapelfolge: sie sitzen über
@@ -738,9 +739,9 @@ def bewehrungsuebersicht(qs: Plattenquerschnitt, werte: Dict[str, Wert]) -> Tabe
         ])
 
     return TabellenBlock(
-        kopf=["Lage", "Richtung", "Bewehrung", Mathe(r"A_s\ [\mathrm{mm}^2]"),
-              "Höhe ab UK [mm]"],
+        kopf=[T("Lage"), T("Richtung"), T("Bewehrung"), Mathe(r"A_s\ [\mathrm{mm}^2]"),
+              T("Höhe ab UK [mm]")],
         zeilen=zeilen,
-        titel="Bewehrung von oben nach unten",
+        titel=T("Bewehrung von oben nach unten"),
         ausrichtung="lllrr",
     )
