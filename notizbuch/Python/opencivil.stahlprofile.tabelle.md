@@ -1,5 +1,5 @@
 ---
-erzeugt: 760d8e78d7fe
+erzeugt: 6731d6a16614
 art: modul
 tags: [modul]
 ---
@@ -170,6 +170,7 @@ Ein Profil aus Vollstahl aus den Zahlen seines Namens, `teile` – siehe [[openc
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.querschnitt.vorlagen]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.zeilen]]

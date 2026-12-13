@@ -50,6 +50,7 @@ from typing import TYPE_CHECKING, Any, Callable, Mapping, Optional, Tuple
 
 from opencivil.core.einheiten import MIO_MM3, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import kennung_aus
 from opencivil.material.basis import mit_index
 from opencivil.material.betonstahl import FLIESSDEHNUNG
@@ -100,7 +101,7 @@ class Bruttoriss:
     ids: Mapping[str, str]
 
     #: Woraus die Flaeche ist, fuer das Bild.
-    flaeche = "Beton"
+    flaeche = T("Beton")
 
     #: Was eine Linie sagt, die bis zum Bruch nicht fliesst.
     OHNE_FLIESSEN = "Bis zum Bruch fliesst kein Stahl: der Beton versagt zuerst."

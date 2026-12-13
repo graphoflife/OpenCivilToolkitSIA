@@ -1,5 +1,5 @@
 ---
-erzeugt: 009a7ce008e0
+erzeugt: 571e6cc6f4d1
 art: modul
 tags: [modul]
 ---
@@ -46,7 +46,7 @@ gerechnet wird.
 - `E_cm: float = 0.0` – Der Modul des Betons – daran misst sich der aequivalente Modul.
 - `seite = Zugseite.UNTEN` – Ein positives Moment zieht unten.
 - `DICKE_UNTER_ZUG = 'die Dicke der Platte'`
-- `bezugsort = 'auf halber Höhe'` – Wo die Mitteldehnung gilt – dort greift N an.
+- `bezugsort = T('auf halber Höhe')` – Wo die Mitteldehnung gilt – dort greift N an.
 
 #### Loeserpaar.ebenen
 
@@ -129,6 +129,7 @@ nach – er pruefte seine Kopie statt der echten.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.querschnittsloeser]]
 - [[opencivil.nachweis.rechenwahl]]

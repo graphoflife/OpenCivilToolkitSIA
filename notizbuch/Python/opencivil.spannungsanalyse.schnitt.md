@@ -1,5 +1,5 @@
 ---
-erzeugt: 539b7c73e687
+erzeugt: 56c5c60b9c35
 art: modul
 tags: [modul]
 ---
@@ -269,7 +269,7 @@ Biegung und `seite`.
 
 - `brutto: Bruttoquerschnitt`
 - `seite: Zugseite`
-- `bezugsort = 'im Schwerpunkt'` – Wo die Mitteldehnung gilt – dort greift N an.
+- `bezugsort = T('im Schwerpunkt')` – Wo die Mitteldehnung gilt – dort greift N an.
 
 #### AmSchnitt.zustand
 
@@ -376,6 +376,7 @@ aus einer Loesung.
 ## Braucht
 
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]

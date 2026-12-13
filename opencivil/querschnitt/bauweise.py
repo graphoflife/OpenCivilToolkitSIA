@@ -33,7 +33,7 @@ from __future__ import annotations
 
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.core.wahl import Wahl
 from opencivil.material.basis import Baustoffart
 
@@ -59,8 +59,8 @@ class Bauweise(Wahl):
         """Wie ein Satz einen Querschnitt dieser Bauweise nennt: «ein Holzquerschnitt»."""
         return {
             Bauweise.STAHLBETON: "Stahlbetonquerschnitt",
-            Bauweise.STAHL: "Stahlquerschnitt",
-            Bauweise.VERBUND: "Verbundquerschnitt",
+            Bauweise.STAHL: T("Stahlquerschnitt"),
+            Bauweise.VERBUND: T("Verbundquerschnitt"),
             Bauweise.BLECHVERBUND: "Blechverbundquerschnitt",
             Bauweise.HOLZ: "Holzquerschnitt",
         }[self]

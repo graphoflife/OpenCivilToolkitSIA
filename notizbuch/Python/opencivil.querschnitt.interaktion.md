@@ -1,5 +1,5 @@
 ---
-erzeugt: 2bc78a96252b
+erzeugt: ec2f7fcf3e3d
 art: modul
 tags: [modul]
 ---
@@ -106,7 +106,7 @@ Ein Werkstoff, wie die Interaktion ihn braucht: Gesetz und Grenzen.
 - `c_punkt: Optional[Tuple[float, float]] = None` – `(eps_c1d, eps_c2d)` beim Beton: die Regel fuer den ganz gedrueckten Querschnitt. Sonst nichts.
 - `verdraengbar: bool = False` – Ob ein Stab ihn an seiner Stelle ersetzt – beim Beton ja.
 - `grenzname: str = ''` – Wie seine Dehnungsgrenze heisst, wo er nur an einer Stelle liegt – ein Spannglied hat seinen eigenen Werkstoff ([[opencivil.querschnitt.spannglieder]]) und heisst wie das Glied. Leer: «Beton C30/37, Rand oben», «Stahl B500B, äusserste Lage unten».
-- `wort: str = 'Stahl'` – Was er ist, vor seinem Namen in der Dehnungsgrenze: «Beton», «Holz», «Baustahl» – ein Stab bleibt «Stahl». Bis 2026-11-26 hiess jeder Werkstoff ausser dem Beton «Stahl», auch eine Flaeche aus Holz.
+- `wort: str = T('Stahl')` – Was er ist, vor seinem Namen in der Dehnungsgrenze: «Beton», «Holz», «Baustahl» – ein Stab bleibt «Stahl». Bis 2026-11-26 hiess jeder Werkstoff ausser dem Beton «Stahl», auch eine Flaeche aus Holz.
 
 ### Teil
 
@@ -493,6 +493,7 @@ Bild neben dem Kern ein zweites Mal her.
 ## Braucht
 
 - [[opencivil.core.ebene]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.querschnitt.fasern]]
 - [[opencivil.querschnitt.geometrie]]

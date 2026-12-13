@@ -1,5 +1,5 @@
 ---
-erzeugt: e162a4bdb647
+erzeugt: 754d702dd729
 art: modul
 tags: [modul]
 ---
@@ -409,6 +409,7 @@ gedrueckte freie Flaechen hoechstens 3.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.querschnitt.biegung]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.plastisch]]

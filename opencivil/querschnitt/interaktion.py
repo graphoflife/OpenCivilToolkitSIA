@@ -72,6 +72,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 
 from opencivil.core import ebene
 from opencivil.core.ebene import Punkt
+from opencivil.core.sprache import T
 from opencivil.core.suche import illinois, winkel_suchen
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.fasern import (
@@ -154,7 +155,7 @@ class Werkstoff:
     Leer: «Beton C30/37, Rand oben», «Stahl B500B, äusserste Lage unten».
     """
 
-    wort: str = "Stahl"
+    wort: str = T("Stahl")
     """
     Was er ist, vor seinem Namen in der Dehnungsgrenze: «Beton», «Holz»,
     «Baustahl» -- ein Stab bleibt «Stahl». Bis 2026-11-26 hiess jeder
@@ -531,8 +532,10 @@ class Querschnitt:
                 # nur unten --, sagt ihre Lage zum Bezugspunkt die Seite.
                 gross = v > v_min if v_min < v_max else v > 0.0
                 seite = seiten[1] if gross else seiten[0]
-                name = stoff.grenzname or (f"{art}, Rand {seite}" if w in flaechen
-                                           else f"{art}, äusserste Lage {seite}")
+                name = stoff.grenzname or (T("{art}, Rand {seite}", art=art,
+                                             seite=seite) if w in flaechen
+                                           else T("{art}, äusserste Lage {seite}",
+                                                  art=art, seite=seite))
                 grenzen.append(Dehnungsgrenze(
                     arm=v, eps_min=stoff.eps_min, eps_max=stoff.eps_max, name=name))
                 if bereich is not None:

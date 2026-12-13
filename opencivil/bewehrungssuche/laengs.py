@@ -63,6 +63,7 @@ from typing import TYPE_CHECKING, List, Optional, Sequence, Tuple
 from opencivil.bewehrungssuche.bewertung import (
     Bewertung, Regeln, arbeitskopie, bewerte, vorab_pruefen,
 )
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.nachweis.konstruktive_regeln import REFERENZ_ABSTAND
 from opencivil.querschnitt.geometrie import Linienart
@@ -120,10 +121,10 @@ class Suchmodus(Wahl):
     @property
     def beschriftung(self) -> str:
         return {
-            Suchmodus.GRUND_OHNE: "Grundbew. ohne Kräfte",
-            Suchmodus.GRUND_MIT: "Grundbew. mit Kräften",
+            Suchmodus.GRUND_OHNE: T("Grundbew. ohne Kräfte"),
+            Suchmodus.GRUND_MIT: T("Grundbew. mit Kräften"),
             Suchmodus.GRUND_OHNE_ZULAGE_MIT:
-                "Grundbew. ohne Kräfte, Zulage mit Kräften",
+                T("Grundbew. ohne Kräfte, Zulage mit Kräften"),
         }[self]
 
 
@@ -514,8 +515,8 @@ def suche(projekt, kennung: str, *,
     wahl = ("die einzige Lösung" if len(gefunden) == 1
             else f"kleinste Stahlfläche von {len(gefunden)} Lösungen")
     ergebnis.begruendung = (
-        f"Teilung {ergebnis.beste.teilung:.0f} mm, "
-        f"{ergebnis.beste.stahlflaeche:.0f} mm² – {wahl}.")
+        T("Teilung {ergebnis.beste.teilung:.0f} mm, {ergebnis.beste.stahlflaeche:.0f} mm² – "
+          "{wahl}.", ergebnis=ergebnis, wahl=wahl))
     ergebnis.duktilitaet, ergebnis.duktilitaet_erfuellt = _duktilitaetsbefund(
         projekt, kennung, ergebnis.beste)
     return ergebnis

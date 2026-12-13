@@ -1,5 +1,5 @@
 ---
-erzeugt: 30174d1249a7
+erzeugt: 35255553f520
 art: modul
 tags: [modul]
 ---
@@ -190,6 +190,7 @@ Profil mit der Fliessgrenze `f_y` in N/mm², `L_e` in m.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 
 ## Gebraucht von

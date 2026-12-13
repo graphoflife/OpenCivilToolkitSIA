@@ -1,5 +1,5 @@
 ---
-erzeugt: 8f831de2c451
+erzeugt: caa0e7cffdb7
 art: modul
 tags: [modul]
 ---
@@ -90,6 +90,7 @@ Ob gefragt ist, welchen E-Modul ein reiner Betonquerschnitt braeuchte.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 
 ## Gebraucht von

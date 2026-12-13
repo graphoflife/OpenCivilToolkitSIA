@@ -37,6 +37,7 @@ import re
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Mapping, Sequence, Tuple, Union
 
+from opencivil.core.sprache import T
 from opencivil.querschnitt.vorlagen import Mass
 from opencivil.stahlprofile import zeilen
 from opencivil.stahlprofile.formen import (
@@ -135,26 +136,28 @@ def _vollstahl(kurz: str, beschreibung: str, form: Profilform, frei: Tuple[Mass,
 
 PROFILREIHEN: Tuple[Profilreihe, ...] = (
     *(Profilreihe(kurz, beschreibung, I_PROFIL, _benannt(kurz, zeilen.I_PROFILE, _i))
-      for kurz, beschreibung in (("IPE", "I-Träger, schmale Flansche"),
-                                 ("HEA", "Breitflanschträger, leichte Reihe"),
-                                 ("HEB", "Breitflanschträger"),
-                                 ("HEM", "Breitflanschträger, verstärkte Reihe"))),
-    Profilreihe("UPE", "U-Profil mit parallelen Flanschen", U_PARALLEL,
+      for kurz, beschreibung in (("IPE", T("I-Träger, schmale Flansche")),
+                                 ("HEA", T("Breitflanschträger, leichte Reihe")),
+                                 ("HEB", T("Breitflanschträger")),
+                                 ("HEM", T("Breitflanschträger, verstärkte Reihe")))),
+    Profilreihe("UPE", T("U-Profil mit parallelen Flanschen"), U_PARALLEL,
                 _benannt("UPE", zeilen.UPE, _i)),
-    Profilreihe("UNP", "U-Profil mit geneigten Flanschen", U_GENEIGT,
+    Profilreihe("UNP", T("U-Profil mit geneigten Flanschen"), U_GENEIGT,
                 _benannt("UNP", zeilen.UNP, _unp)),
-    Profilreihe("RRK", "Rechteckrohr, kaltgefertigt", RECHTECKROHR_GERUNDET, tuple(
+    Profilreihe("RRK", T("Rechteckrohr, kaltgefertigt"), RECHTECKROHR_GERUNDET, tuple(
         Profil(_name("RRK", h, b, t), "RRK", _rrk(float(h), float(b), float(t)))
         for h, b, t in _zahlen(zeilen.RRK))),
-    Profilreihe("RRW", "Rechteckrohr, warmgefertigt", RECHTECKROHR_GERUNDET, _rrw(zeilen.RRW)),
-    Profilreihe("ROR", "Rundrohr", RUNDROHR, tuple(
+    Profilreihe("RRW", T("Rechteckrohr, warmgefertigt"), RECHTECKROHR_GERUNDET, _rrw(zeilen.RRW)),
+    Profilreihe("ROR", T("Rundrohr"), RUNDROHR, tuple(
         Profil(_name("ROR", D, t), "ROR", dict(D=float(D), t=float(t)))
         for D, t in _zahlen(zeilen.ROR))),
-    _vollstahl("VKT", "Vierkantstahl", VOLLRECHTECK, (Mass("a", "a", "Seite", 40.0, pfeil=1.0),),
+    _vollstahl("VKT", T("Vierkantstahl"), VOLLRECHTECK, (Mass("a", "a", T("Seite"), 40.0,
+                                                              pfeil=1.0),),
                lambda a: dict(a=a, b=a, h=a)),
-    _vollstahl("RND", "Rundstahl", VOLLKREIS, (Mass("d", "d", "Durchmesser", 40.0, pfeil=1.0),)),
-    _vollstahl("FL", "Flachstahl", VOLLRECHTECK, (Mass("b", "b", "Breite", 100.0, pfeil=1.0),
-                                                   Mass("h", "h", "Dicke", 10.0, pfeil=1.0))),
+    _vollstahl("RND", T("Rundstahl"), VOLLKREIS, (Mass("d", "d", T("Durchmesser"), 40.0, pfeil=1.0),
+                                                  )),
+    _vollstahl("FL", T("Flachstahl"), VOLLRECHTECK, (Mass("b", "b", T("Breite"), 100.0, pfeil=1.0),
+                                                   Mass("h", "h", T("Dicke"), 10.0, pfeil=1.0))),
 )
 
 #: Jedes Profil nach seinem Namen -- «HEB 300», «RRK 200 x 100 x 8».

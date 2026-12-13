@@ -40,6 +40,7 @@ from opencivil.core.protokoll import (
     Abschnitt, GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte,
 )
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef, kennung_aus
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.querschnitt import geometrie as geo
@@ -180,7 +181,7 @@ class Herleitungsteil(Prozedur):
 class Querschnittsanalyse(Rechenobjekt):
     """Ein gezeichneter Querschnitt, fertig fuer das Rechenwerk und die Nachweise."""
 
-    WAS = "Querschnittsanalyse"
+    WAS = T("Querschnittsanalyse")
 
     def __init__(
         self, *, name: str, praefix: str,
@@ -297,7 +298,7 @@ class Querschnittsanalyse(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         return Abschnitt(f"Querschnittsanalyse: {self.name}", self.id,
-                         thema="Querschnittsanalyse")
+                         thema=T("Querschnittsanalyse"))
 
     def _def(self, kurzname: str, symbol: str, einheit, beschreibung: str,
              stellen: int = 1, referenz: str = "") -> WertDef:
@@ -308,35 +309,35 @@ class Querschnittsanalyse(Rechenobjekt):
 
     def _aufbauen(self, alpha_min: int, alpha_max: int, k_c: float) -> None:
         self.d_brutto = {
-            "A": self._def("A", "A", MM2, "Fläche des Bruttoquerschnitts", 0),
-            "y_S": self._def("y_S", "y_S", MM, "Schwerpunkt, y", 1),
-            "z_S": self._def("z_S", "z_S", MM, "Schwerpunkt, z", 1),
-            "I_y": self._def("I_y", "I_y", MIO_MM4, "Trägheitsmoment um y", 1),
-            "I_z": self._def("I_z", "I_z", MIO_MM4, "Trägheitsmoment um z", 1),
-            "I_yz": self._def("I_yz", "I_{yz}", MIO_MM4, "Deviationsmoment", 1),
-            "A_s": self._def("A_s", r"A_{s,tot}", MM2, "Stahlfläche der Bewehrung", 0),
+            "A": self._def("A", "A", MM2, T("Fläche des Bruttoquerschnitts"), 0),
+            "y_S": self._def("y_S", "y_S", MM, T("Schwerpunkt, y"), 1),
+            "z_S": self._def("z_S", "z_S", MM, T("Schwerpunkt, z"), 1),
+            "I_y": self._def("I_y", "I_y", MIO_MM4, T("Trägheitsmoment um y"), 1),
+            "I_z": self._def("I_z", "I_z", MIO_MM4, T("Trägheitsmoment um z"), 1),
+            "I_yz": self._def("I_yz", "I_{yz}", MIO_MM4, T("Deviationsmoment"), 1),
+            "A_s": self._def("A_s", r"A_{s,tot}", MM2, T("Stahlfläche der Bewehrung"), 0),
         }
         abschnitt = self.abschnitt
         self.berechnungen.append(Herleitungsteil(
             self.aufbau_protokollieren, id=f"{self.id}.aufbau",
-            ausgaben=list(self.d_brutto.values()), titel="Querschnitt", abschnitt=abschnitt))
+            ausgaben=list(self.d_brutto.values()), titel=T("Querschnitt"), abschnitt=abschnitt))
         self.d_torsion = self._def("I_T", "I_T", MIO_MM4,
-                                   "Torsionsträgheitsmoment nach St. Venant", 1)
+                                   T("Torsionsträgheitsmoment nach St. Venant"), 1)
         self.berechnungen.append(Herleitungsteil(
             self.torsion_protokollieren, id=f"{self.id}.torsion", ausgaben=[self.d_torsion],
-            titel="Torsion", abschnitt=abschnitt))
+            titel=T("Torsion"), abschnitt=abschnitt))
         if self.spannglieder:
             self.glieder = Spannglieder(self.spannglieder, basis=self.id, abschnitt=abschnitt)
             self.berechnungen.append(self.glieder)
 
-        gruppe = "Schubwände"
+        gruppe = T("Schubwände")
         for kurzname, symbol, einheit, groesse, beschreibung, stellen, referenz in (
                 ("alpha_min", r"\alpha_{min}", GRAD, Groesse(alpha_min, GRAD),
-                 "Kleinste Neigung der Druckdiagonalen", 0, REFERENZ_ALPHA_MIN),
+                 T("Kleinste Neigung der Druckdiagonalen"), 0, REFERENZ_ALPHA_MIN),
                 ("alpha_max", r"\alpha_{max}", GRAD, Groesse(alpha_max, GRAD),
-                 "Grösste Neigung der Druckdiagonalen", 0, REFERENZ_ALPHA_MAX),
+                 T("Grösste Neigung der Druckdiagonalen"), 0, REFERENZ_ALPHA_MAX),
                 ("k_c", "k_c", EINHEITSLOS, Groesse(k_c, EINHEITSLOS),
-                 "Abminderung der Betondruckfestigkeit in der Druckdiagonalen", 2,
+                 T("Abminderung der Betondruckfestigkeit in der Druckdiagonalen"), 2,
                  REFERENZ_K_C)):
             d = self._def(kurzname, symbol, einheit, beschreibung, stellen, referenz)
             self.berechnungen.append(Vorgabe(
@@ -408,7 +409,7 @@ class Querschnittsanalyse(Rechenobjekt):
                 Mathe(_zehntel(w.y_S)), Mathe(_zehntel(w.z_S)),
             ])
         p.tabelle(
-            kopf=["Polygon", "Material", "liegt in", "Ecken",
+            kopf=[T("Polygon"), T("Material"), "liegt in", T("Ecken"),
                   Mathe(r"\pm A\ [\mathrm{mm}^2]"), Mathe(r"y_S\ [\mathrm{mm}]"),
                   Mathe(r"z_S\ [\mathrm{mm}]")],
             zeilen=zeilen, titel="Polygone des Querschnitts", ausrichtung="lllrrrr")
@@ -421,7 +422,7 @@ class Querschnittsanalyse(Rechenobjekt):
             "I_yz": Groesse.aus_si(b.I_yz * 1e-12, MIO_MM4),
         }
         for kurz, groesse in werte.items():
-            p.wert(self.d_brutto[kurz].belegen(groesse), gruppe="Bruttoquerschnitt")
+            p.wert(self.d_brutto[kurz].belegen(groesse), gruppe=T("Bruttoquerschnitt"))
 
         a_s = self._bewehrung_protokollieren(p)
         werte["A_s"] = Groesse(a_s, MM2)
@@ -438,7 +439,7 @@ class Querschnittsanalyse(Rechenobjekt):
         """
         z = self.zeichnung
         t = torsion(z.punkte, z.traegt, z.eltern)
-        p.titel("Torsionsträgheitsmoment")
+        p.titel(T("Torsionsträgheitsmoment"))
         p.erklaerung(
             "Für ein beliebiges Polygon gibt es keine Formel für I_T. Gerechnet wird mit der "
             "Spannungsfunktion φ von Prandtl, auf einem Gitter: seine Linien laufen durch jede "
@@ -447,9 +448,9 @@ class Querschnittsanalyse(Rechenobjekt):
             "ist φ fest, und hinaus fliesst so viel, wie der Hohlraum Fläche hat. Der Fehler "
             "fällt mit dem Quadrat der Zellgrösse; ein zweites Gitter, jede Zelle halbiert, "
             "hebt ihn heraus.")
-        p.annahme("I_T nach St. Venant am Bruttoquerschnitt, ungerissen und ohne Bewehrung, "
-                  "numerisch aus der Spannungsfunktion von Prandtl (nach Vorgabe, nicht "
-                  "nachgeschlagen).")
+        p.annahme(T("I_T nach St. Venant am Bruttoquerschnitt, ungerissen und ohne Bewehrung, "
+                    "numerisch aus der Spannungsfunktion von Prandtl (nach Vorgabe, nicht "
+                    "nachgeschlagen)."))
         p.ansatz(r"\nabla^2 \phi = -2 \qquad \phi = 0 \ \text{am Rand} \qquad "
                  r"\oint_k \frac{\partial \phi}{\partial n}\, ds = -2\, A_k",
                  titel="Spannungsfunktion von Prandtl; am Rand des Hohlraums k ist φ = φ_k",
@@ -479,10 +480,10 @@ class Querschnittsanalyse(Rechenobjekt):
     def _bewehrung_protokollieren(self, p: Protokoll) -> float:
         """Die Bewehrung als Tabelle, das Profilblech fuer sich -- zurueck ihre Stahlflaeche."""
         if self.bleche:
-            p.tabelle(kopf=["Element", "Blech", "Stahl", Mathe(r"A_p\ [\mathrm{mm}^2]")],
+            p.tabelle(kopf=[T("Element"), T("Blech"), T("Stahl"), Mathe(r"A_p\ [\mathrm{mm}^2]")],
                       zeilen=[[g.name, g.menge, g.stahl.name, Mathe(f"{g.flaeche:.0f}")]
                               for g in self.bleche],
-                      titel="Profilblech", ausrichtung="lllr")
+                      titel=T("Profilblech"), ausrichtung="lllr")
         staebe = [g for g in self.bewehrungselemente if g not in self.bleche]
         if not staebe:
             p.text("Kein Betonstahl gezeichnet." if self.spannglieder or self.bleche
@@ -496,9 +497,9 @@ class Querschnittsanalyse(Rechenobjekt):
                      name="Verschmierte Stahlfläche aus Stäben")
         zeilen = [[g.name, g.lage, g.menge, g.stahl.name, Mathe(f"{g.flaeche:.0f}")]
                   for g in staebe]
-        p.tabelle(kopf=["Element", Mathe(r"\text{Lage}\ [\mathrm{mm}]"), "Bewehrung",
-                        "Stahl", Mathe(r"A_s\ [\mathrm{mm}^2]")],
-                  zeilen=zeilen, titel="Bewehrung", ausrichtung="lllr" + "r")
+        p.tabelle(kopf=[T("Element"), Mathe(T(r"\text{{Lage}}\ [\mathrm{{mm}}]")), T("Bewehrung"),
+                        T("Stahl"), Mathe(r"A_s\ [\mathrm{mm}^2]")],
+                  zeilen=zeilen, titel=T("Bewehrung"), ausrichtung="lllr" + "r")
         return sum(g.flaeche for g in staebe)
 
     def _waende_protokollieren(self, p: Protokoll) -> None:
@@ -514,10 +515,10 @@ class Querschnittsanalyse(Rechenobjekt):
                 if w.durchmesser > 0 else "keine",
                 Mathe(f"{w.a_sw_s * 1000.0:.0f}"),
             ])
-        p.tabelle(kopf=["Wand", Mathe(r"\text{Achse}\ [\mathrm{mm}]"),
-                        Mathe(r"l\ [\mathrm{mm}]"), Mathe(r"b_w\ [\mathrm{mm}]"), "Bügel",
+        p.tabelle(kopf=[T("Wand"), Mathe(T(r"\text{{Achse}}\ [\mathrm{{mm}}]")),
+                        Mathe(r"l\ [\mathrm{mm}]"), Mathe(r"b_w\ [\mathrm{mm}]"), T("Bügel"),
                         Mathe(r"A_{sw}/s\ [\mathrm{mm}^2/\mathrm{m}]")],
-                  zeilen=zeilen, titel="Schubwände", ausrichtung="llrrlr")
+                  zeilen=zeilen, titel=T("Schubwände"), ausrichtung="llrrlr")
 
     # -- Fuer die Zusammenfassung -------------------------------------------------
 
@@ -532,16 +533,16 @@ class Querschnittsanalyse(Rechenobjekt):
         latex = (rf"{als_text(', '.join(stoffe))} \qquad A = {b.A:.0f}\,\mathrm{{mm}}^2"
                  rf" \qquad y_S = {_zehntel(b.y_S)}\,\mathrm{{mm}} \qquad "
                  rf"z_S = {_zehntel(b.z_S)}\,\mathrm{{mm}}")
-        kopf = GleichungBlock(latex=latex, titel="Angaben zum Querschnitt")
+        kopf = GleichungBlock(latex=latex, titel=T("Angaben zum Querschnitt"))
         zeilen = [[g.name, g.kurzmenge, g.stahl.name]
                   for g in (*self.bewehrungselemente, *self.spannglieder)]
         for w in self.waende:
             zeilen.append([w.name, Mathe(
                 rf"b_w = {w.dicke:g},\ {w.schnitte} \times \varnothing {w.durchmesser:g}"
-                rf"\ @\ {w.teilung:g}") if w.durchmesser > 0 else "ohne Bügel",
+                rf"\ @\ {w.teilung:g}") if w.durchmesser > 0 else T("ohne Bügel"),
                 w.stahl.name if w.stahl is not None else "–"])
-        tabelle = TabellenBlock(kopf=["Element", "Bewehrung", "Stahl"], zeilen=zeilen,
-                                titel="Bewehrung und Schubwände", ausrichtung="lll")
+        tabelle = TabellenBlock(kopf=[T("Element"), T("Bewehrung"), T("Stahl")], zeilen=zeilen,
+                                titel=T("Bewehrung und Schubwände"), ausrichtung="lll")
         return kopf, tabelle if zeilen else None
 
     # -- Fuer die Nachweise: Werkstoffe ---------------------------------------------

@@ -47,7 +47,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List, Optional, Sequence, Tuple
 
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.core.wahl import Wahl
 from opencivil.material.basis import Baustoffart
 from opencivil.querschnitt.biegung import EINACHSIG
@@ -93,15 +93,15 @@ class Feld(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Feld.EINFELD: "Einfeld", Feld.ENDFELD: "Endfeld",
-                Feld.INNENFELD: "Innenfeld"}[self]
+        return {Feld.EINFELD: T("Einfeld"), Feld.ENDFELD: T("Endfeld"),
+                Feld.INNENFELD: T("Innenfeld")}[self]
 
     @property
     def erklaerung(self) -> str:
         return {
-            Feld.EINFELD: "Einfeld auf zwei Auflagern: gerechnet wird mit der Spannweite L.",
-            Feld.ENDFELD: "Endfeld einer durchlaufenden Decke: gerechnet wird mit 0.9 L.",
-            Feld.INNENFELD: "Innenfeld einer durchlaufenden Decke: gerechnet wird mit 0.8 L.",
+            Feld.EINFELD: T("Einfeld auf zwei Auflagern: gerechnet wird mit der Spannweite L."),
+            Feld.ENDFELD: T("Endfeld einer durchlaufenden Decke: gerechnet wird mit 0.9 L."),
+            Feld.INNENFELD: T("Innenfeld einer durchlaufenden Decke: gerechnet wird mit 0.8 L."),
         }[self]
 
 
@@ -113,8 +113,8 @@ class Belastung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Belastung.GLEICHMAESSIG: "gleichmässig",
-                Belastung.EINZELLASTEN: "zwei Einzellasten"}[self]
+        return {Belastung.GLEICHMAESSIG: T("gleichmässig"),
+                Belastung.EINZELLASTEN: T("zwei Einzellasten")}[self]
 
     @property
     def mit_abstand(self) -> bool:
@@ -125,10 +125,10 @@ class Belastung(Wahl):
     def erklaerung(self) -> str:
         return {
             Belastung.GLEICHMAESSIG:
-                "Gleichmässig über die ganze Spannweite verteilt: die Schublänge ist L/4.",
+                T("Gleichmässig über die ganze Spannweite verteilt: die Schublänge ist L/4."),
             Belastung.EINZELLASTEN:
-                "Zwei gleiche Einzellasten, symmetrisch im Feld: die Schublänge ist ihr Abstand a "
-                "vom nächsten Auflager.",
+                T("Zwei gleiche Einzellasten, symmetrisch im Feld: die Schublänge ist ihr Abstand"
+                  " a vom nächsten Auflager."),
         }[self]
 
 

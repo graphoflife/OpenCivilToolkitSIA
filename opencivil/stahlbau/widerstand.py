@@ -77,6 +77,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.querschnitt.biegung import Biegung
 from opencivil.querschnitt.geometrie import Punkt
 from opencivil.querschnitt.plastisch import DRUCK, ZUG, Linie, Stueck, Zustand
@@ -123,7 +124,8 @@ class Querkraft:
     @property
     def name(self) -> str:
         """Wie sie im Text heisst: «Querkraft in z» oder «resultierende Querkraft»."""
-        return "resultierende Querkraft" if self.resultierend else f"Querkraft in {self.richtung}"
+        return T("resultierende Querkraft") if self.resultierend else T("Querkraft in "
+                                                                     "{self.richtung}", self=self)
 
     @property
     def gewicht(self) -> float:

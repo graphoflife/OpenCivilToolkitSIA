@@ -45,6 +45,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Mapping, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.stahlprofile import tabelle
 from opencivil.stahlprofile.formen import Bauart, Profilform
@@ -58,7 +59,7 @@ class Halterung(Wahl):
 
     BEIDSEITIG = "beidseitig"
     EINSEITIG = "einseitig"
-    ROHR = "Rundrohr"
+    ROHR = T("Rundrohr")
 
     @property
     def tabelle(self) -> str:
@@ -125,7 +126,7 @@ def _i(m: Mapping[str, float], r: float) -> List[_Roh]:
     """Ein I: vier Flansche, je von der Mittellinie des Stegs bis zur Spitze."""
     h, b, t_w, t_f = (m[k] for k in ("h", "b", "t_w", "t_f"))
     mitte = b / 2.0
-    flansche = [(("Flansch", ort, seite), Halterung.EINSEITIG, (mitte, z), (spitze, z), t_f,
+    flansche = [((T("Flansch"), ort, seite), Halterung.EINSEITIG, (mitte, z), (spitze, z), t_f,
                  (b - t_w - 2.0 * r) / 2.0, t_w / 2.0 + r)
                 for ort, z in (("oben", h - t_f / 2.0), ("unten", t_f / 2.0))
                 for seite, spitze in (("links", 0.0), ("rechts", b))]
@@ -135,7 +136,7 @@ def _i(m: Mapping[str, float], r: float) -> List[_Roh]:
 def _u(m: Mapping[str, float], r: float) -> List[_Roh]:
     """Ein U, der Ruecken links: zwei Flansche, je von der Mittellinie des Stegs bis zur Spitze."""
     h, b, t_w, t_f = (m[k] for k in ("h", "b", "t_w", "t_f"))
-    flansche = [(("Flansch", ort), Halterung.EINSEITIG, (t_w / 2.0, z), (b, z), t_f,
+    flansche = [((T("Flansch"), ort), Halterung.EINSEITIG, (t_w / 2.0, z), (b, z), t_f,
                  b - t_w - r, t_w / 2.0 + r)
                 for ort, z in (("oben", h - t_f / 2.0), ("unten", t_f / 2.0))]
     return flansche + [_steg(t_w / 2.0, h, t_f, t_w, r)]
@@ -143,7 +144,7 @@ def _u(m: Mapping[str, float], r: float) -> List[_Roh]:
 
 def _steg(y: float, h: float, t_f: float, t_w: float, r: float) -> _Roh:
     """Der Steg zwischen den Mittellinien der Flansche, ``c`` bis zu den Ausrundungen."""
-    return (("Steg",), Halterung.BEIDSEITIG, (y, t_f / 2.0), (y, h - t_f / 2.0), t_w,
+    return ((T("Steg"),), Halterung.BEIDSEITIG, (y, t_f / 2.0), (y, h - t_f / 2.0), t_w,
             h - 2.0 * t_f - 2.0 * r, t_f / 2.0 + r)
 
 
@@ -151,16 +152,19 @@ def _rechteckrohr(m: Mapping[str, float]) -> List[_Roh]:
     """Vier Waende zwischen den Mittellinien der anderen; ``c`` ohne 1.5 t je Seite (Tabelle 5a)."""
     h, b, t = m["h"], m["b"], m["t"]
     links, rechts, unten, oben = t / 2.0, b - t / 2.0, t / 2.0, h - t / 2.0
-    return [(("Wand", "oben"), Halterung.BEIDSEITIG, (links, oben), (rechts, oben), t, b - 3.0 * t, t),
-            (("Wand", "unten"), Halterung.BEIDSEITIG, (links, unten), (rechts, unten), t, b - 3.0 * t, t),
-            (("Wand", "links"), Halterung.BEIDSEITIG, (links, unten), (links, oben), t, h - 3.0 * t, t),
-            (("Wand", "rechts"), Halterung.BEIDSEITIG, (rechts, unten), (rechts, oben), t,
+    return [((T("Wand"), "oben"), Halterung.BEIDSEITIG, (links, oben), (rechts, oben), t,
+             b - 3.0 * t, t),
+            ((T("Wand"), "unten"), Halterung.BEIDSEITIG, (links, unten), (rechts, unten), t,
+             b - 3.0 * t, t),
+            ((T("Wand"), "links"), Halterung.BEIDSEITIG, (links, unten), (links, oben), t,
+             h - 3.0 * t, t),
+            ((T("Wand"), "rechts"), Halterung.BEIDSEITIG, (rechts, unten), (rechts, oben), t,
              h - 3.0 * t, t)]
 
 
 def _ror(m: Mapping[str, float]) -> List[_Roh]:
     mitte = (m["D"] / 2.0, m["D"] / 2.0)
-    return [(("Wand",), Halterung.ROHR, mitte, mitte, m["t"], m["D"], 0.0)]
+    return [((T("Wand"),), Halterung.ROHR, mitte, mitte, m["t"], m["D"], 0.0)]
 
 
 def _steg_und_flansche(form: Profilform, m: Mapping[str, float]) -> List[_Roh]:

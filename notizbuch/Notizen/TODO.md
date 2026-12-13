@@ -46,7 +46,9 @@ Entschieden (Benutzer, 2026-12-12):
       - [x] core, web, material: Vorlagen und übersetzt (2026-12-13); die
             Bilddaten der Apps (`web/*daten.py`) kommen mit ihrer App, auch
             «#» für die Schicht in `core/vorgaben.py` (mit Pfahl und Setzung)
-      - [x] nachweis: Vorlagen (2026-12-13)
+      - [x] nachweis: Vorlagen und übersetzt (2026-12-13)
+      - [x] Querschnittsanalyse (querschnitt, stahlprofile, spannungsanalyse,
+            verbund, stahlbau, bewehrungssuche): Vorlagen (2026-12-13)
       - [ ] Fürs Gegenlesen vor 1.2, von den Helfern gemeldet: «Bemessungswert»
             heisst in den SIA-Normen wohl «valeur de calcul» – das Lexikon
             sagt «valeur de dimensionnement», «valore di dimensionamento»;
@@ -56,7 +58,13 @@ Entschieden (Benutzer, 2026-12-12):
             «Stab» als Bewehrungsstab (bar, barre, barra) gegen den Stab eines
             Stabwerks (member, asta); «Mappe» als en «binder», fr «classeur»,
             it «raccoglitore»; einzelne Urteilswörter stehen männlich
-            («satisfait»), wo meist eine «vérification» gemeint ist
+            («satisfait»), wo meist eine «vérification» gemeint ist. Dem
+            Lexikon fehlen «Klasse» (Querschnittsklasse; fr/it laufen über
+            «Sorte»), «Versagen» (über «Bruch»), «Profilblech» (en «profiled
+            sheeting» frei) und «Ebene» der Dehnung (it «piano» ist das
+            Geschoss); «Stab» als Bewehrungsstab steht en/it frei («bars»,
+            «barre»). Die Stufen der Rissanforderung fr/it («accrue», «élevée»)
+            an der SIA 262 in Französisch und Italienisch prüfen
 - [ ] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen
 - [ ] 7.7 Claude und das Programm
 - [ ] 7.8 Beispiele und «Wasser»

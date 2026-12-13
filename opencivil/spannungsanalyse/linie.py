@@ -33,6 +33,7 @@ from typing import (
     TYPE_CHECKING, Callable, List, Mapping, NamedTuple, Optional, Protocol, Tuple,
 )
 
+from opencivil.core.sprache import T
 from opencivil.core.suche import ILLINOIS_VON_VORN
 from opencivil.nachweis.querschnittsloeser import Faserloeser
 from opencivil.querschnitt.werkstoffgesetz import BLOCKANTEIL
@@ -572,11 +573,10 @@ def _linie(paar: Paar, weg: _Weg, art: Analyseart, fest: float,
             verformung_II=verformung))
     if riss is not None and paar.wahl.arten.mit_block:
         linie.hinweisen(
-            f"Mit der {BLOCKANTEIL}·x-Vereinfachung trägt der Beton unter "
-            f"{1.0 - BLOCKANTEIL:.2f}·ε_c2d nichts: über dem Riss ist die Linie "
-            f"weicher als der Querschnitt, ihr Ende ist der Widerstand der "
-            f"Vereinfachung. Die Kriechzahl wirkt bei ihr nur auf den "
-            f"ungerissenen Teil.")
+            T("Mit der {block}·x-Vereinfachung trägt der Beton unter {rest:.2f}·ε_c2d nichts: "
+              "über dem Riss ist die Linie weicher als der Querschnitt, ihr Ende ist der "
+              "Widerstand der Vereinfachung. Die Kriechzahl wirkt bei ihr nur auf den "
+              "ungerissenen Teil.", block=BLOCKANTEIL, rest=1.0 - BLOCKANTEIL))
     return linie
 
 

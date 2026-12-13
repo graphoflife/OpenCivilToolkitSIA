@@ -56,6 +56,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, FrozenSet, Mapping, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.material.arten import JE_ART, rollen
 from opencivil.material.basis import Baustoffart
@@ -94,12 +95,12 @@ class Werkstoffsatz(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return "Bemessungswerte" if self is Werkstoffsatz.BEMESSUNG else "charakteristisch"
+        return T("Bemessungswerte") if self is Werkstoffsatz.BEMESSUNG else "charakteristisch"
 
     @property
     def kurz(self) -> str:
         """Fuer schmale Zeilen."""
-        return "Bemessung" if self is Werkstoffsatz.BEMESSUNG else "charakteristisch"
+        return T("Bemessung") if self is Werkstoffsatz.BEMESSUNG else "charakteristisch"
 
     @property
     def kuerzel(self) -> str:
@@ -170,8 +171,8 @@ class Holzrechnung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Holzrechnung.LINEAR: "Linear bis zum Bruch",
-                Holzrechnung.PLASTISCH: "Auf Druck elastisch-plastisch"}[self]
+        return {Holzrechnung.LINEAR: T("Linear bis zum Bruch"),
+                Holzrechnung.PLASTISCH: T("Auf Druck elastisch-plastisch")}[self]
 
     @property
     def kurz(self) -> str:
@@ -190,18 +191,18 @@ class Rechenart(Wahl):
     @property
     def beschriftung(self) -> str:
         return {
-            Rechenart.HANDRECHNUNG: "Handrechnung",
+            Rechenart.HANDRECHNUNG: T("Handrechnung"),
             Rechenart.BLOCK: f"{BLOCKANTEIL}·x-Vereinfachung",
-            Rechenart.PARABEL: "Präzise ohne Vereinfachung",
+            Rechenart.PARABEL: T("Präzise ohne Vereinfachung"),
         }[self]
 
     @property
     def kurz(self) -> str:
         """Fuer schmale Zeilen -- etwa die Auswahl auf der Karte einer Analyse."""
         return {
-            Rechenart.HANDRECHNUNG: "Hand",
+            Rechenart.HANDRECHNUNG: T("Hand"),
             Rechenart.BLOCK: f"{BLOCKANTEIL}·x",
-            Rechenart.PARABEL: "präzise",
+            Rechenart.PARABEL: T("präzise"),
         }[self]
 
     @property
@@ -232,8 +233,8 @@ class Rechenart(Wahl):
         Parabel gibt es die Ebene dort.
         """
         if self.mit_block:
-            return (f"Mit der {self.beschriftung} gibt es zu dieser Einwirkung keine "
-                    f"Dehnungsebene – präzise rechnen.")
+            return (T("Mit der {self.beschriftung} gibt es zu dieser Einwirkung keine "
+                      "Dehnungsebene – präzise rechnen.", self=self))
         return "Die gefundene Dehnungsebene erzeugt diese Einwirkung nicht."
 
 
@@ -324,7 +325,7 @@ class Wertesaetze(JeBaustoff):
     def beschriftung(self) -> str:
         """Ueber einem Bild: «Bemessungswerte», «charakteristisch» -- oder «gemischte Werte»."""
         satz = self.einheitlich
-        return satz.beschriftung if satz else "gemischte Werte"
+        return satz.beschriftung if satz else T("gemischte Werte")
 
 
 @dataclass(frozen=True)

@@ -1,5 +1,5 @@
 ---
-erzeugt: 7ea69ba03e27
+erzeugt: c67addf5db55
 art: modul
 tags: [modul]
 ---
@@ -518,6 +518,7 @@ auf halber Hoehe, beim gezeichneten Querschnitt im Schwerpunkt.
 ## Braucht
 
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.querschnittsloeser]]

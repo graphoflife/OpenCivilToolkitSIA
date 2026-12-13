@@ -47,6 +47,7 @@ from enum import Enum
 from typing import List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.einheiten import CM2, CM4, EINHEITSLOS, MIO_MM4, MM, MM2, PROZENT, Groesse
+from opencivil.core.sprache import T
 from opencivil.querschnitt.vorlagen import Mass, kreispunkte
 from opencivil.stabwerk.querschnitte import (
     EINS, KREIS, KREISRING, RECHTECK, ROHRTORSION, Kennformel, Stabvorlage, formel_a, formel_it,
@@ -109,7 +110,8 @@ def _iy(form: str, vorlage: str, funktion) -> Kennformel:
 
 
 def _knoten(form: str, vorlage: str, funktion) -> Kennformel:
-    return Kennformel("d_K", "d_K", MM, 2, "Durchmesser des Kreises im Knoten von Steg und Flansch",
+    return Kennformel("d_K", "d_K", MM, 2, T("Durchmesser des Kreises im Knoten von Steg und "
+                                             "Flansch"),
                       vorlage, funktion, f"Kreis im Knoten eines {form}")
 
 
@@ -230,10 +232,10 @@ class Bauart(Enum):
     STEG = "Steg und Flansche"
     """Das I und das U."""
 
-    KASTEN = "Kasten"
+    KASTEN = T("Kasten")
     """Das Rechteckrohr: vier Waende, jede an zwei anderen gehalten."""
 
-    RUNDROHR = "Rundrohr"
+    RUNDROHR = T("Rundrohr")
     """Eine runde Wand."""
 
     VOLL = "Vollstahl"
@@ -289,9 +291,9 @@ _I = "I-Profils"
 #: I-Profil -- IPE, HEA, HEB, HEM: Steg und zwei gleiche Flansche, vier Ausrundungen r.
 _I_VORLAGE = Stabvorlage(
     schluessel="i_profil", name="I-Profil",
-    masse=(Mass("h", "h", "Höhe", 300.0), Mass("b", "b", "Breite", 150.0),
-           Mass("t_w", "t_w", "Stegdicke", 7.1), Mass("t_f", "t_f", "Flanschdicke", 10.7),
-           Mass("r", "r", "Ausrundung", 15.0)),
+    masse=(Mass("h", "h", T("Höhe"), 300.0), Mass("b", "b", T("Breite"), 150.0),
+           Mass("t_w", "t_w", T("Stegdicke"), 7.1), Mass("t_f", "t_f", T("Flanschdicke"), 10.7),
+           Mass("r", "r", T("Ausrundung"), 15.0)),
     formeln=tuple(_in_cm(f) for f in (
         formel_a(_I, r"2 \cdot @b \cdot @t_f + \left(@h - 2 \cdot @t_f\right) \cdot @t_w + "
                      r"4 \cdot 0.2146 \cdot \left(@r\right)^{2}",
@@ -328,16 +330,16 @@ _UPE = "U-Profils mit parallelen Flanschen"
 
 #: U-Profil mit parallelen Flanschen -- UPE: Steg ueber die ganze Hoehe, zwei Ausrundungen r.
 _UPE_VORLAGE = Stabvorlage(
-    schluessel="u_parallel", name="U-Profil mit parallelen Flanschen",
-    masse=(Mass("h", "h", "Höhe", 200.0), Mass("b", "b", "Breite", 80.0),
-           Mass("t_w", "t_w", "Stegdicke", 6.0), Mass("t_f", "t_f", "Flanschdicke", 11.0),
-           Mass("r", "r", "Ausrundung", 13.0)),
+    schluessel="u_parallel", name=T("U-Profil mit parallelen Flanschen"),
+    masse=(Mass("h", "h", T("Höhe"), 200.0), Mass("b", "b", T("Breite"), 80.0),
+           Mass("t_w", "t_w", T("Stegdicke"), 6.0), Mass("t_f", "t_f", T("Flanschdicke"), 11.0),
+           Mass("r", "r", T("Ausrundung"), 13.0)),
     formeln=tuple(_in_cm(f) for f in (
         formel_a(_UPE, r"@h \cdot @t_w + 2 \cdot \left(@b - @t_w\right) \cdot @t_f + "
                        r"2 \cdot 0.2146 \cdot \left(@r\right)^{2}",
                  lambda h, t_w, b, t_f, r: h * t_w + 2 * (b - t_w) * t_f + 2 * ZWICKEL[0] * r ** 2),
         Kennformel(
-            "e_y", "e_y", MM, 1, "Abstand des Schwerpunkts vom Rücken",
+            "e_y", "e_y", MM, 1, T("Abstand des Schwerpunkts vom Rücken"),
             r"\frac{@h \cdot \left(@t_w\right)^{2} / 2 + 2 \cdot \left(@b - @t_w\right) \cdot @t_f "
             r"\cdot \frac{@b + @t_w}{2} + 2 \cdot 0.2146 \cdot \left(@r\right)^{2} \cdot "
             r"\left(@t_w + 0.2234 \cdot @r\right)}{@A}",
@@ -372,24 +374,26 @@ _UNP = "U-Profils mit geneigten Flanschen"
 #: ``t_f`` gilt im Abstand ``c`` vom Ruecken; am Steg die Ausrundung ``r_1``, an
 #: der Spitze die Rundung ``r_2``.
 _UNP_VORLAGE = Stabvorlage(
-    schluessel="u_geneigt", name="U-Profil mit geneigten Flanschen",
-    masse=(Mass("h", "h", "Höhe", 200.0), Mass("b", "b", "Breite", 75.0),
-           Mass("t_w", "t_w", "Stegdicke", 8.5), Mass("t_f", "t_f", "Flanschdicke", 11.5),
-           Mass("r_1", "r_1", "Ausrundung am Steg", 11.5),
-           Mass("r_2", "r_2", "Rundung an der Flanschspitze", 6.0),
-           Mass("p", "p", "Neigung der Flansche", 8.0, einheit=PROZENT),
-           Mass("c", "c", "Abstand der Stelle von t_f vom Rücken", 37.5)),
+    schluessel="u_geneigt", name=T("U-Profil mit geneigten Flanschen"),
+    masse=(Mass("h", "h", T("Höhe"), 200.0), Mass("b", "b", T("Breite"), 75.0),
+           Mass("t_w", "t_w", T("Stegdicke"), 8.5), Mass("t_f", "t_f", T("Flanschdicke"), 11.5),
+           Mass("r_1", "r_1", T("Ausrundung am Steg"), 11.5),
+           Mass("r_2", "r_2", T("Rundung an der Flanschspitze"), 6.0),
+           Mass("p", "p", T("Neigung der Flansche"), 8.0, einheit=PROZENT),
+           Mass("c", "c", T("Abstand der Stelle von t_f vom Rücken"), 37.5)),
     formeln=tuple(_in_cm(f) for f in (
-        Kennformel("t_1", "t_1", MM, 2, "Flanschdicke am Steg", r"@t_f + @p \cdot \left(@c - @t_w\right)",
+        Kennformel("t_1", "t_1", MM, 2, T("Flanschdicke am Steg"),
+                   r"@t_f + @p \cdot \left(@c - @t_w\right)",
                    lambda t_f, p, c, t_w: t_f + p * (c - t_w), "Dicke des geneigten Flanschs am Steg"),
-        Kennformel("t_2", "t_2", MM, 2, "Flanschdicke an der Spitze", r"@t_f - @p \cdot \left(@b - @c\right)",
+        Kennformel("t_2", "t_2", MM, 2, T("Flanschdicke an der Spitze"),
+                   r"@t_f - @p \cdot \left(@b - @c\right)",
                    lambda t_f, p, b, c: t_f - p * (b - c), "Dicke des geneigten Flanschs an der Spitze"),
         formel_a(_UNP, r"@b \cdot @h - \left(@b - @t_w\right) \cdot \left(@h - @t_1 - @t_2\right) + "
                        r"2 \cdot 0.2146 \cdot \left(\left(@r_1\right)^{2} - \left(@r_2\right)^{2}\right)",
                  lambda b, h, t_w, t_1, t_2, r_1, r_2: (b * h - (b - t_w) * (h - t_1 - t_2)
                                                         + 2 * ZWICKEL[0] * (r_1 ** 2 - r_2 ** 2))),
         Kennformel(
-            "e_y", "e_y", MM, 1, "Abstand des Schwerpunkts vom Rücken",
+            "e_y", "e_y", MM, 1, T("Abstand des Schwerpunkts vom Rücken"),
             r"\frac{\left(@b\right)^{2} \cdot @h / 2 - \frac{@b - @t_w}{6} \cdot \left(@t_w \cdot "
             r"\left(3 \cdot @h - 4 \cdot @t_1 - 2 \cdot @t_2\right) + @b \cdot \left(3 \cdot @h - "
             r"2 \cdot @t_1 - 4 \cdot @t_2\right)\right) + 2 \cdot 0.2146 \cdot \left(@r_1\right)^{2}"
@@ -437,9 +441,9 @@ _UNP_VORLAGE = Stabvorlage(
 #: Radien kommen mit der Reihe (:mod:`~opencivil.stahlprofile.tabelle`).
 _RR_VORLAGE = Stabvorlage(
     schluessel="rechteckrohr_gerundet", name="Rechteckrohr mit runden Ecken",
-    masse=(Mass("h", "h", "Höhe", 200.0), Mass("b", "b", "Breite", 100.0),
-           Mass("t", "t", "Wanddicke", 8.0), Mass("r_o", "r_o", "Radius aussen", 20.0),
-           Mass("r_i", "r_i", "Radius innen", 12.0)),
+    masse=(Mass("h", "h", T("Höhe"), 200.0), Mass("b", "b", T("Breite"), 100.0),
+           Mass("t", "t", T("Wanddicke"), 8.0), Mass("r_o", "r_o", T("Radius aussen"), 20.0),
+           Mass("r_i", "r_i", T("Radius innen"), 12.0)),
     formeln=tuple(_in_cm(f) for f in (
         formel_a(_RRG, r"2 \cdot @t \cdot \left(@h + @b - 2 \cdot @t\right) - 4 \cdot 0.2146 \cdot "
                        r"\left(\left(@r_o\right)^{2} - \left(@r_i\right)^{2}\right)",
@@ -475,7 +479,7 @@ def _rundrohr_umriss(m: Mapping[str, float]) -> List[List[Punkt]]:
 #: Rundrohr -- ROR: aussen ``D``, Wand ``t``; die Formeln und Seiten des
 #: Kreisrings, nur in cm² und cm⁴, der Umriss feiner (:data:`ROHRECKEN`).
 _ROR_VORLAGE = Stabvorlage(
-    schluessel="rundrohr", name="Rundrohr",
+    schluessel="rundrohr", name=T("Rundrohr"),
     masse=KREISRING.masse,
     formeln=tuple(_in_cm(f) for f in KREISRING.formeln),
     pruefung=KREISRING.pruefung,

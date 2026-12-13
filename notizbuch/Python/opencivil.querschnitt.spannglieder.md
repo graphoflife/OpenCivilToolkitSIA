@@ -1,5 +1,5 @@
 ---
-erzeugt: 7f7ac7b5551b
+erzeugt: cc13d9c31271
 art: modul
 tags: [modul]
 ---
@@ -293,7 +293,7 @@ Stelle: das Gesetz des Spannstahls (Figur 17), um die Vordehnung
 verschoben (4.1.5.1.5). Bei `eps = 0` traegt es `sigma_pinf`.
 
 - `NAME = IM_QUERSCHNITT`
-- `WORT = 'mit Vordehnung'`
+- `WORT = T('mit Vordehnung')`
 - `REFERENZ = f'{REFERENZ_VORDEHNUNG}; {REFERENZ_WIDERSTAND}; 4.2.3.3, Figur 17'`
 - `ROLLEN = ('f_p', 'E_p', 'eps_ud', 'eps_p')`
 - `WERTTITEL = 'Werte des Spannglieds'`
@@ -349,7 +349,7 @@ Ein schlaffes Spannglied mit Verbund: was es ueber `sigma_pinf` hinaus
 traegt, wenn die Vorspannung schon als Einwirkung zaehlt (4.1.5.5.2) –
 das Gesetz mit Vordehnung, um `sigma_pinf` gesenkt.
 
-- `WORT = 'schlaff mit Restfestigkeit'`
+- `WORT = T('schlaff mit Restfestigkeit')`
 - `REFERENZ = f'{REFERENZ_EINWIRKUNG}; {REFERENZ_VORDEHNUNG}; 4.2.3.3, Figur 17'`
 - `ROLLEN = ('f_p', 'E_p', 'eps_ud', 'eps_p', 'sigma_pinf')`
 - `sigma_pinf: float = 0.0` – Die Spannung nach allen Verlusten in N/m² – sie zaehlt schon als Einwirkung.
@@ -378,7 +378,7 @@ welche Dehnung der Querschnitt an seiner Stelle hat (4.1.5.1.6). Schlaff
 angesetzt ist sie null – das Glied traegt nichts bei.
 
 - `NAME = IM_QUERSCHNITT`
-- `WORT = 'ohne Verbund'`
+- `WORT = T('ohne Verbund')`
 - `REFERENZ = REFERENZ_OHNE_VERBUND`
 - `ROLLEN = ('sigma_pinf',)`
 - `WERTTITEL = 'Werte des Spannglieds'`
@@ -594,7 +594,7 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 - `REFERENZ_VERLUSTE = 'SIA 262:2025, 4.1.5.3'`
 - `REFERENZ_GUENSTIG = 'SIA 262:2025, 4.3.3.4.8, (50)'`
 - `REFERENZ_UNGUENSTIG = 'SIA 262:2025, 4.3.3.4.9'`
-- `NACH_VORGABE = 'nach Vorgabe, nicht nachgeschlagen'`
+- `NACH_VORGABE = T('nach Vorgabe, nicht nachgeschlagen')`
 - `ANTEIL_SPANNEN = 0.7` – `k_p0`, womit ein neues Glied beginnt: `sigma_p0 = 0.70 f_pk` – nach Vorgabe, nicht nachgeschlagen (Benutzer, 2026-11-25).
 - `ANTEIL_NACH_VERLUSTEN = 0.85` – `k_pinf`, womit ein neues Glied beginnt: `sigma_pinf = 0.85 sigma_p0` – nach Vorgabe, nicht nachgeschlagen (Benutzer, 2026-11-25).
 - `FAKTOREN = ({'feld': 'anteil_p0', 'vor': 'σ_p0 =', 'nach': '· f_pk', 'spannung':…` – Wie die Faktoren im Zeichenfenster stehen – «σ_p0 = [0.70] · f_pk = 1302 N/mm²»: vor und nach dem Feld, und welche Spannung des Glieds die Zeile dahinter nennt, sobald der Kern sie kennt.
@@ -603,7 +603,7 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 - `MINDESTENS_F_PK = 0.45` – 4.1.5.2.3: nach allen Verlusten mindestens `0.45 f_pk`.
 - `GRENZE_NEIGUNG = 20.0` – Wie steil ein Glied hoechstens liegt, in Grad, nach oben wie nach unten: bis dahin zaehlt es im Biegewiderstand laengs, `cos 20° = 0.94` – nach Vorgabe, nicht nachgeschlagen.
 - `KENNWERTE = ('f_pk', 'f_p01k', 'E_p', 'E_p_litze')` – Die Kennwerte des Spannstahls, die die Herleitung der Glieder liest.
-- `NEIGUNG_ERKLAERT = {'titel': f'Neigung gegen die Stabachse in Grad, höchstens {GRENZE_NE…` – Was das Feld der Neigung im Zeichenfenster sagt: als Titel, in einer Zeile darunter – und an seiner Stelle, wo sie nicht zaehlt.
+- `NEIGUNG_ERKLAERT = {'titel': T('Neigung gegen die Stabachse in Grad, höchstens {GRENZE_N…` – Was das Feld der Neigung im Zeichenfenster sagt: als Titel, in einer Zeile darunter – und an seiner Stelle, wo sie nicht zaehlt.
 - `DEHNUNG_AM_GLIED = 'Bei einem Spannglied ist ε die Dehnung des Betons an seiner Stelle: …` – Was eine Tabelle oder ein Bild sagt, das die Dehnung eines Glieds zeigt: es ist die des Betons an seiner Stelle, nicht die des Stahls.
 - `FLAECHE = 'Querschnitt eines Spannglieds'` – Die Seiten im Notizbuch, je Groesse eine: Querschnitt, Spannungen, Vordehnung und Kraft eines Glieds, die Grenzen seiner Spannung, sein Gesetz im Querschnitt – dieses eine fuer alle drei Arten.
 - `GESPANNT = 'Spannung im Spannglied'`
@@ -618,6 +618,7 @@ Die Werte eines Glieds, hergeleitet – und seine Zeile der Tabelle.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]

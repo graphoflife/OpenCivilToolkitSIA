@@ -24,6 +24,7 @@ from opencivil.core.berechnung import (
 )
 from opencivil.core.einheiten import KN, KNM, MIO_MM4, N_PRO_MM2, Groesse
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Quelle, WertDef
 from opencivil.material.basis import mit_index
 from opencivil.nachweis.rechenwahl import betonbezuege, lagenbezuege
@@ -281,7 +282,7 @@ class ModulAusAnalyse:
 
     @property
     def text(self) -> str:
-        return f"Querschnittsanalyse «{self.analyse.name}»"
+        return T("Querschnittsanalyse «{self.analyse.name}»", self=self)
 
     def bezuege(self, wahl: Rechenwahl) -> List[Eingabebezug]:
         """Was das Paar liest: Schwerpunkt, Werkstoffe, Flaeche und Traegheitsmomente."""
@@ -367,8 +368,10 @@ class Modulfrage:
         Berechnungen, die Wert-ID von E -- sie fehlt, wo die Suche keinen
         Modul fand -- und die ID der Suche.
         """
-        d_N = definieren(wo + "N_eq", mit_index("N", index), KN, f"Normalkraft für E_eq, {name}", 1)
-        d_M = definieren(wo + "M_eq", mit_index("M", index), KNM, f"Moment für E_eq, {name}", 1)
+        d_N = definieren(wo + "N_eq", mit_index("N", index), KN, T("Normalkraft für E_eq, {name}",
+                                                                   name=name), 1)
+        d_M = definieren(wo + "M_eq", mit_index("M", index), KNM, T("Moment für E_eq, {name}",
+                                                                    name=name), 1)
         d_E = definieren(wo + "E", mit_index("E", index), N_PRO_MM2, f"E-Modul, {name}", 0)
         suche = f"{d_E.id}_eq"
         return [
@@ -428,13 +431,13 @@ class ModulProzedur(Prozedur):
                if s.gerissen else "Das Moment liegt nicht über dem Rissmoment: der "
                                   "Querschnitt gilt ungerissen.")
         werte = {
-            "M": w.moment("M", "M", s.M, "Moment"),
+            "M": w.moment("M", "M", s.M, T("Moment")),
             "I_c": w.wert("I_c", "I_c", Groesse.aus_si(s.I_c, MIO_MM4), 1,
                           "reiner Betonquerschnitt"),
             "chi": w.kruemmung("chi", r"\chi", s.chi, "Krümmung bei M"),
             "chi_0": w.kruemmung("chi_0", r"\chi_0", s.chi_0, "Krümmung ohne Moment"),
         }
-        p.formel(w.spannung("E_eq", r"E_{eq}", s.modul, "Äquivalenter E-Modul"),
+        p.formel(w.spannung("E_eq", r"E_{eq}", s.modul, T("Äquivalenter E-Modul")),
                  r"\frac{@M}{@I_c \cdot \left(@chi - @chi_0\right)}", werte,
                  titel=self.titel, name="Äquivalenter E-Modul eines Stabs")
 

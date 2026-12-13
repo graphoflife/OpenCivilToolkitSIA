@@ -1,5 +1,5 @@
 ---
-erzeugt: c216b3cd481d
+erzeugt: 535623af1dfa
 art: modul
 tags: [modul]
 ---
@@ -346,6 +346,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> dict
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.rechenwahl]]

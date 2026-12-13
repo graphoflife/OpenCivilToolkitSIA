@@ -1,5 +1,5 @@
 ---
-erzeugt: ebc63a5ce9f4
+erzeugt: 04f7802333c1
 art: modul
 tags: [modul]
 ---
@@ -562,7 +562,7 @@ nachgeschlagen ([[opencivil.material.holz#Konstanten|STAUCHBARKEIT]]).
 
 - `NAME = 'Elastisch-plastische Beziehung des Holzes'`
 - `WORT = 'Holz, auf Druck elastisch-plastisch'`
-- `REFERENZ = 'SIA 265:2012, 3.1.2.2 – die Grenzstauchung nach Vorgabe'`
+- `REFERENZ = T('SIA 265:2012, 3.1.2.2 – die Grenzstauchung nach Vorgabe')`
 - `ROLLEN = ('f_t', 'f_c', 'E', 'eps_cu')`
 - `eps_cu: float` – Grenzstauchung, positiv.
 
@@ -714,6 +714,7 @@ Ergebnis unendlich, was die Auswertung sauber ueberspringt.
 
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von

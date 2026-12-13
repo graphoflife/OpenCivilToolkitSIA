@@ -76,6 +76,7 @@ from enum import Enum
 from functools import cached_property
 from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoffart
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.geometrie import Punkt
@@ -561,16 +562,17 @@ def _zu_lang(fall: st.Stabfall, achse: str) -> str:
     L_K = fall.knicklaenge(achse) / 1e3
     if L_K <= fall.L:
         return ""
-    return (f"Die Knicklänge L_K,{achse} = {L_K:.2f} m ist länger als die Stütze, L = "
-            f"{fall.L:.2f} m: unverschieblich gehalten, wie (24) es verlangt, ist sie höchstens so "
-            f"lang (5.3.4.1). Die Länge der Stütze angeben.")
+    return (T("Die Knicklänge L_K,{achse} = {L_K:.2f} m ist länger als die Stütze, L = "
+              "{fall.L:.2f} m: unverschieblich gehalten, wie (24) es verlangt, ist sie höchstens "
+              "so lang (5.3.4.1). Die Länge der Stütze angeben.", achse=achse, L_K=L_K, fall=fall))
 
 
 def _zu_schlank(k: Knicken) -> str:
     if k.lam <= LAMBDA_BIS:
         return ""
-    return (f"λ̄_{k.achse} = {k.lam:.2f} liegt über {LAMBDA_BIS:g}: dort endet das vereinfachte "
-            f"Verfahren der Norm (5.3.2.1), ein anderes rechnet das Werkzeug nicht.")
+    return (T("λ̄_{k.achse} = {k.lam:.2f} liegt über {LAMBDA_BIS:g}: dort endet das vereinfachte "
+              "Verfahren der Norm (5.3.2.1), ein anderes rechnet das Werkzeug nicht.",
+              k=k, LAMBDA_BIS=LAMBDA_BIS))
 
 
 def _knicken(stuetze: Stuetze, fall: st.Stabfall, achse: str, E_c: Mapping[int, float]) -> Knicken:

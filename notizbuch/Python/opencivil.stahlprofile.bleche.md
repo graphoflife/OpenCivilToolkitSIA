@@ -1,5 +1,5 @@
 ---
-erzeugt: d661b2fc361e
+erzeugt: 7669ed0a9e5d
 art: modul
 tags: [modul]
 ---
@@ -67,7 +67,7 @@ Wie ein Blech gehalten ist – danach waehlt die Norm ihre Tabelle.
 
 - `BEIDSEITIG = 'beidseitig'`
 - `EINSEITIG = 'einseitig'`
-- `ROHR = 'Rundrohr'`
+- `ROHR = T('Rundrohr')`
 
 #### Halterung.tabelle
 
@@ -190,6 +190,7 @@ Die Bleche des Profils, wo es in der Zeichnung liegt – siehe Dateikopf.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.stahlprofile.formen]]
 - [[opencivil.stahlprofile.lage]]

@@ -48,6 +48,7 @@ from opencivil.core.einheiten import (
 )
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Kennzahl, WertDef, kennung_aus
 from opencivil.material.basis import Baustoff
@@ -105,7 +106,7 @@ class Postenart(str, Enum):
 
     @property
     def beschriftung(self) -> str:
-        return "Grundbewehrung" if self is Postenart.GRUND else "Zulage"
+        return T("Grundbewehrung") if self is Postenart.GRUND else T("Zulage")
 
     @property
     def kuerzel(self) -> str:
@@ -320,7 +321,8 @@ def stapelhoehe(lagen: Iterable[Bewehrungslage]) -> Groesse:
 
 
 def _abmessungen(beton_name: str) -> str:
-    return f"Abmessungen – Beton {beton_name}" if beton_name else "Abmessungen"
+    return T("Abmessungen – Beton {beton_name}",
+             beton_name=beton_name) if beton_name else T("Abmessungen")
 
 
 @dataclass
@@ -332,7 +334,7 @@ class Plattenquerschnitt(Rechenobjekt):
     alle Schnittgroessen Werte pro Laufmeter.
     """
 
-    WAS = "Querschnitt"
+    WAS = T("Querschnitt")
 
     name: str
     h: Groesse
@@ -384,9 +386,10 @@ class Plattenquerschnitt(Rechenobjekt):
         for unten, oben in ((0, 1), (3, 2)):
             if self.lagen[unten].richtung is self.lagen[oben].richtung:
                 raise ValueError(
-                    f"Querschnitt '{self.name}': die {self.lagen[unten].nummer}. und "
-                    f"die {self.lagen[oben].nummer}. Lage müssen entgegengesetzte "
-                    f"Richtungen haben."
+                    T("Querschnitt '{self.name}': die {self_lagen_unten_nummer}. und die "
+                      "{self_lagen_oben_nummer}. Lage müssen entgegengesetzte Richtungen haben.",
+                      self=self, self_lagen_unten_nummer=self.lagen[unten].nummer,
+                      self_lagen_oben_nummer=self.lagen[oben].nummer)
                 )
         if not any(l.vorhanden for l in self.lagen):
             raise ValueError(
@@ -449,19 +452,19 @@ class Plattenquerschnitt(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der die ganze Platte in der Herleitung steht."""
-        return Abschnitt(f"Plattenanalyse: {self.name}", self.id, thema="Querschnitt")
+        return Abschnitt(f"Plattenanalyse: {self.name}", self.id, thema=T("Querschnitt"))
 
     def _aufbauen(self) -> None:
-        d_h = self._def("h", "h", MM, "Plattendicke", 0)
-        d_b = self._def("b", "b", MM, "Betrachtete Breite (x)", 0)
-        d_b_y = self._def("b_y", "b_y", MM, "Betrachtete Breite (y)", 0)
-        d_cu = self._def("c_nom_unten", "c_{nom,u}", MM, "Überdeckung unten", 0,
+        d_h = self._def("h", "h", MM, T("Plattendicke"), 0)
+        d_b = self._def("b", "b", MM, T("Betrachtete Breite (x)"), 0)
+        d_b_y = self._def("b_y", "b_y", MM, T("Betrachtete Breite (y)"), 0)
+        d_cu = self._def("c_nom_unten", "c_{nom,u}", MM, T("Überdeckung unten"), 0,
                          referenz=REFERENZ_UEBERDECKUNG)
-        d_co = self._def("c_nom_oben", "c_{nom,o}", MM, "Überdeckung oben", 0,
+        d_co = self._def("c_nom_oben", "c_{nom,o}", MM, T("Überdeckung oben"), 0,
                          referenz=REFERENZ_UEBERDECKUNG)
-        d_dmax = self._def("D_max", "D_{max}", MM, "Grösstkorndurchmesser", 0)
+        d_dmax = self._def("D_max", "D_{max}", MM, T("Grösstkorndurchmesser"), 0)
         d_einl = self._def("einlagenhoehe", "e_{Einlage}", MM,
-                           "Grösstes Mass der Einlage (Breite oder Höhe)", 0)
+                           T("Grösstes Mass der Einlage (Breite oder Höhe)"), 0)
 
         abschnitt = self.abschnitt
         self.berechnungen += [
@@ -500,16 +503,16 @@ class Plattenquerschnitt(Rechenobjekt):
 
         self.d_bewehrungsmass = self._def(
             "bewehrungsmass", r"\mu_s", KG_PRO_M3,
-            "Bewehrungsmass je Kubikmeter Beton", 0)
+            T("Bewehrungsmass je Kubikmeter Beton"), 0)
         self.d_distanzhalter = self._def(
             "distanzhalter", "h_{Dist}", MM,
-            "Höhe der Distanzhalter (OK innere untere bis UK innere obere Lage)", 1)
+            T("Höhe der Distanzhalter (OK innere untere bis UK innere obere Lage)"), 1)
         #: Was der Lagenaufbau beschreibt, gleich welche Lastfaelle es gibt.
         self.kennzahlen: List[Kennzahl] = [
-            Kennzahl(self.d_bewehrungsmass, "Bewehrungsmass",
-                     f"Stahldichte {STAHLDICHTE:g} kg/m³"),
-            Kennzahl(self.d_distanzhalter, "Höhe der Distanzhalter",
-                     "OK innere untere Lage bis UK innere obere Lage"),
+            Kennzahl(self.d_bewehrungsmass, T("Bewehrungsmass"),
+                     T("Stahldichte {STAHLDICHTE:g} kg/m³", STAHLDICHTE=STAHLDICHTE)),
+            Kennzahl(self.d_distanzhalter, T("Höhe der Distanzhalter"),
+                     T("OK innere untere Lage bis UK innere obere Lage")),
         ]
 
         aufbau_ausgaben: List[WertDef] = [self.d_bewehrungsmass, self.d_distanzhalter]
@@ -527,7 +530,7 @@ class Plattenquerschnitt(Rechenobjekt):
                     continue
                 marke = f"{lage.nummer}{art.kuerzel}"
                 index = f"{lage.index},{art.kuerzel}"
-                bezeichnung = f"{lage.nummer}. Lage {art.beschriftung}"
+                bezeichnung = T("{lage.nummer}. Lage {art.beschriftung}", lage=lage, art=art)
 
                 # Durchmesser und Teilung stehen in der Lagentabelle, Spalte
                 # für Spalte. Ein eigener Block je Posten gäbe bei vier Lagen
@@ -535,7 +538,7 @@ class Plattenquerschnitt(Rechenobjekt):
                 # Zahlen ein zweites Mal, nur schlechter zu vergleichen.
                 d_phi = self._def(
                     f"lage.{marke}.phi", rf"\varnothing_{{{index}}}", MM,
-                    f"Stabdurchmesser {bezeichnung}", 0)
+                    T("Stabdurchmesser {bezeichnung}", bezeichnung=bezeichnung), 0)
                 self.berechnungen.append(
                     Vorgabe(id=f"{self.id}.lage.{marke}.phi", ausgabe=d_phi,
                             groesse=posten.durchmesser, abschnitt=abschnitt,
@@ -543,7 +546,7 @@ class Plattenquerschnitt(Rechenobjekt):
 
                 if posten.ueber_abstand:
                     d_s = self._def(f"lage.{marke}.s", f"s_{{{index}}}", MM,
-                                    f"Teilung {bezeichnung}", 0)
+                                    T("Teilung {bezeichnung}", bezeichnung=bezeichnung), 0)
                     self.berechnungen.append(
                         Vorgabe(id=f"{self.id}.lage.{marke}.s", ausgabe=d_s,
                                 groesse=posten.abstand, abschnitt=abschnitt,
@@ -551,14 +554,14 @@ class Plattenquerschnitt(Rechenobjekt):
 
                 d_as = self._def(
                     f"lage.{marke}.a_s", f"A_{{s,{index}}}", MM2,
-                    f"Bewehrungsquerschnitt {bezeichnung}", 0,
+                    T("Bewehrungsquerschnitt {bezeichnung}", bezeichnung=bezeichnung), 0,
                     referenz=REFERENZ_NENNDURCHMESSER)
                 # Die Tiefe ab Oberkante, nicht die statische Hoehe: bei einer
                 # oberen Lage misst die ab der Unterkante. Mit «d» hiesse die
                 # obere Lage des Beispiels hier 53 mm, im Nachweis darunter 247 mm.
                 d_z = self._def(
                     f"lage.{marke}.z", f"z_{{{index}}}", MM,
-                    f"Tiefe {bezeichnung} ab Oberkante", 1)
+                    T("Tiefe {bezeichnung} ab Oberkante", bezeichnung=bezeichnung), 1)
 
                 q = Postenbezug(lage, art, posten, marke=marke, index=index,
                                 bezeichnung=bezeichnung, phi_def=d_phi, as_def=d_as, z_def=d_z)
@@ -598,7 +601,7 @@ class Plattenquerschnitt(Rechenobjekt):
         Rechnung sehen statt nur die Zahl.
         """
         d_kc = self._def("k_c", "k_c", EINHEITSLOS,
-                         "Abminderung der Betondruckfestigkeit in der Druckdiagonalen", 2,
+                         T("Abminderung der Betondruckfestigkeit in der Druckdiagonalen"), 2,
                          referenz=REFERENZ_K_C)
         self.berechnungen.append(
             Vorgabe(id=f"{self.id}.k_c", ausgabe=d_kc, groesse=self.k_c,
@@ -610,14 +613,14 @@ class Plattenquerschnitt(Rechenobjekt):
 
         gruppe = "Querkraftbewehrung"
         d_phi = self._def("querkraft.phi", r"\varnothing_{V}", MM,
-                          "Bügeldurchmesser", 0)
+                          T("Bügeldurchmesser"), 0)
         d_sx = self._def("querkraft.s_x", "s_{V,x}", MM,
-                         "Bügelteilung in x-Richtung", 0)
+                         T("Bügelteilung in x-Richtung"), 0)
         d_amin = self._def("querkraft.alpha_min", r"\alpha_{min}", GRAD,
-                           "Kleinste Neigung der Druckdiagonalen", 0,
+                           T("Kleinste Neigung der Druckdiagonalen"), 0,
                            referenz=REFERENZ_ALPHA_MIN)
         d_amax = self._def("querkraft.alpha_max", r"\alpha_{max}", GRAD,
-                           "Grösste Neigung der Druckdiagonalen", 0,
+                           T("Grösste Neigung der Druckdiagonalen"), 0,
                            referenz=REFERENZ_ALPHA_MAX)
 
         self.berechnungen += [
@@ -632,7 +635,7 @@ class Plattenquerschnitt(Rechenobjekt):
             menge_y = buegel.abstand_y
         else:
             d_y = self._def("querkraft.n_y", "n_{V,y}", EINHEITSLOS,
-                            "Bügelzahl über die betrachtete Breite", 0)
+                            T("Bügelzahl über die betrachtete Breite"), 0)
             menge_y = Groesse(float(buegel.anzahl_y), EINHEITSLOS)
         self.berechnungen += [
             Vorgabe(id=f"{self.id}.{'querkraft.s_y' if buegel.ueber_abstand_y else 'querkraft.n_y'}",
@@ -646,7 +649,7 @@ class Plattenquerschnitt(Rechenobjekt):
         ]
 
         d_as = self._def("querkraft.a_s", r"A_{\varnothing,V}", MM2,
-                         "Querschnitt eines Bügelschenkels", 1,
+                         T("Querschnitt eines Bügelschenkels"), 1,
                          referenz=REFERENZ_NENNDURCHMESSER)
         self.berechnungen.append(
             Formel(
@@ -655,7 +658,7 @@ class Plattenquerschnitt(Rechenobjekt):
                 eingaben={"phi": d_phi.id},
                 vorlage=r"\frac{\pi \cdot \left(@phi\right)^{2}}{4}",
                 funktion=lambda phi: math.pi * phi * phi / 4.0,
-                titel="Querschnitt eines Bügelschenkels",
+                titel=T("Querschnitt eines Bügelschenkels"),
                 abschnitt=abschnitt,
             ))
 

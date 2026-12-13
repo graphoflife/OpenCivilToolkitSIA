@@ -72,6 +72,7 @@ from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.suche import Illinois, Suche
 from opencivil.material.basis import Baustoff
 from opencivil.nachweis.gebrauchsebene import QUER_SCHRANKE, neigung_suchen
@@ -379,7 +380,7 @@ class AmSchnitt:
     seite: Zugseite
 
     #: Wo die Mitteldehnung gilt -- dort greift N an.
-    bezugsort = "im Schwerpunkt"
+    bezugsort = T("im Schwerpunkt")
 
     def zustand(self, zerlegung: Zerlegung, loeser: Faserloeser) -> Ebenensuche:
         """Wie ein Zustand seine Ebenen findet: kippend, «einachsig» mit fester Nulllinie."""

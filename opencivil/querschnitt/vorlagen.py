@@ -62,6 +62,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.bereich import Bereich
 from opencivil.core.einheiten import EINHEITSLOS, MM, Einheit
+from opencivil.core.sprache import T
 from opencivil.material.arten import keines
 from opencivil.querschnitt.geometrie import (
     TOLERANZ, Linienart, stab_liegt_in, stablinie,
@@ -157,19 +158,20 @@ class Lage:
 def lage(schluessel: str, name: str, durchmesser: float, teilung: float) -> Lage:
     """Eine Lage mit Teilung; ihre Masse heissen nach dem ersten Buchstaben, ⌀_u und s_u."""
     z = schluessel[0]
-    return Lage(schluessel, name, Mass(f"d_{z}", f"⌀_{z}", f"Durchmesser {name}", durchmesser),
-                Mass(f"s_{z}", f"s_{z}", f"Teilung {name}", teilung))
+    return Lage(schluessel, name, Mass(f"d_{z}", f"⌀_{z}", T("Durchmesser {name}", name=name),
+                                       durchmesser),
+                Mass(f"s_{z}", f"s_{z}", T("Teilung {name}", name=name), teilung))
 
 
 #: Die Ueberdeckung: vom Rand bis zum aeussersten Stab, mit Schubwaenden bis
 #: zum Buegel -- ein Mass jeder Vorlage hier. Vorgabe 35 mm wie bei einer
 #: neuen Platte; bis 2026-11-27 stand hier der Achsabstand, 50 mm.
-UEBERDECKUNG = Mass("c_nom", "c_nom", "Überdeckung", 35.0)
+UEBERDECKUNG = Mass("c_nom", "c_nom", T("Überdeckung"), 35.0)
 
 #: Die Buegel der Schubwaende, Vorgabe wie bei einer neuen Wand
 #: (:class:`~opencivil.projekt.qa_elemente.SchubwandEintrag`).
-BUEGEL = Lage("buegel", "Bügel", Mass("d_b", "⌀_b", "Bügeldurchmesser", 10.0),
-              Mass("s_b", "s_b", "Bügelteilung", 150.0))
+BUEGEL = Lage("buegel", T("Bügel"), Mass("d_b", "⌀_b", T("Bügeldurchmesser"), 10.0),
+              Mass("s_b", "s_b", T("Bügelteilung"), 150.0))
 
 
 @dataclass
@@ -265,7 +267,8 @@ def _stabzahl(punkte: Sequence[Punkt], abstand: float) -> str:
     """Was aus einer Lage wird, in Worten: «3 Stäbe, Abstand 95 mm»."""
     if len(punkte) == 1:
         return "1 Stab"
-    return f"{len(punkte)} Stäbe, Abstand {abstand:.0f} mm"
+    return T("{len_punkte} Stäbe, Abstand {abstand:.0f} mm",
+             len_punkte=len(punkte), abstand=abstand)
 
 
 @dataclass(frozen=True)
@@ -593,8 +596,9 @@ def _hohlkasten_pruefen(m: Mapping[str, float], a: Abstand) -> Optional[str]:
 
 
 #: Der Aufbeton einer Platte: ein Beton, der nicht der der Platte sein muss.
-AUFBETON = Stoff("aufbeton", "Aufbeton", "Woraus der Aufbeton ist – die Platte darunter aus "
-                 "dem Material oben", ("beton",))
+AUFBETON = Stoff("aufbeton", T("Aufbeton"),
+                 T("Woraus der Aufbeton ist – die Platte darunter aus dem"
+                                           " Material oben"), ("beton",))
 
 
 def _aufbeton(m: Mapping[str, float], a: Abstand) -> Form:
@@ -633,38 +637,40 @@ def _unten_oben(unten: Tuple[float, float], oben: Tuple[float, float]) -> Tuple[
 
 
 VORLAGEN: Tuple[Vorlage, ...] = (
-    Vorlage("rechteck", "Rechteck",
-            (Mass("b", "b", "Breite", 300.0), Mass("h", "h", "Höhe", 600.0)),
+    Vorlage("rechteck", T("Rechteck"),
+            (Mass("b", "b", T("Breite"), 300.0), Mass("h", "h", T("Höhe"), 600.0)),
             _unten_oben((20.0, 100.0), (12.0, 200.0)), _rechteck, _rechteck_pruefen),
     Vorlage("tbalken", "T-Balken",
-            (Mass("b", "b", "Flanschbreite", 1200.0), Mass("h", "h", "Höhe", 700.0),
-             Mass("b_w", "b_w", "Stegbreite", 300.0), Mass("h_f", "h_f", "Flanschdicke", 200.0)),
+            (Mass("b", "b", T("Flanschbreite"), 1200.0), Mass("h", "h", T("Höhe"), 700.0),
+             Mass("b_w", "b_w", T("Stegbreite"), 300.0), Mass("h_f", "h_f", T("Flanschdicke"),
+                                                              200.0)),
             _unten_oben((20.0, 100.0), (12.0, 150.0)), _tbalken, _tbalken_pruefen),
     Vorlage("doppel_t", "Doppel-T",
-            (Mass("b_o", "b_o", "Breite Obergurt", 800.0),
-             Mass("h_o", "h_o", "Dicke Obergurt", 150.0),
-             Mass("b_w", "b_w", "Stegbreite", 200.0),
-             Mass("b_u", "b_u", "Breite Untergurt", 500.0),
-             Mass("h_u", "h_u", "Dicke Untergurt", 200.0),
-             Mass("h", "h", "Höhe", 1000.0)),
+            (Mass("b_o", "b_o", T("Breite Obergurt"), 800.0),
+             Mass("h_o", "h_o", T("Dicke Obergurt"), 150.0),
+             Mass("b_w", "b_w", T("Stegbreite"), 200.0),
+             Mass("b_u", "b_u", T("Breite Untergurt"), 500.0),
+             Mass("h_u", "h_u", T("Dicke Untergurt"), 200.0),
+             Mass("h", "h", T("Höhe"), 1000.0)),
             _unten_oben((20.0, 100.0), (12.0, 150.0)), _doppel_t, _doppel_t_pruefen),
-    Vorlage("trapez", "Trapez",
-            (Mass("b_o", "b_o", "Breite oben", 400.0), Mass("b_u", "b_u", "Breite unten", 300.0),
-             Mass("h", "h", "Höhe", 600.0)),
+    Vorlage("trapez", T("Trapez"),
+            (Mass("b_o", "b_o", T("Breite oben"), 400.0), Mass("b_u", "b_u", T("Breite unten"),
+                                                               300.0),
+             Mass("h", "h", T("Höhe"), 600.0)),
             _unten_oben((20.0, 100.0), (12.0, 150.0)), _trapez, _rechteck_pruefen),
-    Vorlage("hohlkasten", "Hohlkasten",
-            (Mass("b", "b", "Breite", 1200.0), Mass("h", "h", "Höhe", 800.0),
-             Mass("t", "t", "Wanddicke", 200.0)),
+    Vorlage("hohlkasten", T("Hohlkasten"),
+            (Mass("b", "b", T("Breite"), 1200.0), Mass("h", "h", T("Höhe"), 800.0),
+             Mass("t", "t", T("Wanddicke"), 200.0)),
             _unten_oben((16.0, 150.0), (16.0, 150.0)), _hohlkasten, _hohlkasten_pruefen),
-    Vorlage("aufbeton", "Platte mit Aufbeton",
-            (Mass("b", "b", "Breite", 1000.0), Mass("h_u", "h_u", "Dicke unten", 200.0),
-             Mass("h_o", "h_o", "Dicke oben", 100.0)),
+    Vorlage("aufbeton", T("Platte mit Aufbeton"),
+            (Mass("b", "b", T("Breite"), 1000.0), Mass("h_u", "h_u", T("Dicke unten"), 200.0),
+             Mass("h_o", "h_o", T("Dicke oben"), 100.0)),
             _unten_oben((12.0, 150.0), (10.0, 150.0)), _aufbeton, _nichts,
             hat_waende=False, stoffe=(AUFBETON,)),
-    Vorlage("kreis", "Kreis",
-            (Mass("D", "D", "Durchmesser", 500.0),),
-            (Lage("rand", "am Rand", Mass("d", "⌀", "Stabdurchmesser", 16.0),
-                  Mass("n", "n", "Anzahl Stäbe", 8.0, EINHEITSLOS, ganzzahlig=True)),),
+    Vorlage("kreis", T("Kreis"),
+            (Mass("D", "D", T("Durchmesser"), 500.0),),
+            (Lage("rand", T("am Rand"), Mass("d", "⌀", T("Stabdurchmesser"), 16.0),
+                  Mass("n", "n", T("Anzahl Stäbe"), 8.0, EINHEITSLOS, ganzzahlig=True)),),
             _kreis, _nichts, hat_waende=False),
 )
 

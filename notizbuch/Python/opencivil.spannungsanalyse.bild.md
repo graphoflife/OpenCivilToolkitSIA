@@ -1,5 +1,5 @@
 ---
-erzeugt: 370203c73e5d
+erzeugt: 4d2f4648658e
 art: modul
 tags: [modul]
 ---
@@ -125,6 +125,7 @@ Eine verletzte Grenze im Hinweis: «Stahl der 1. Lage bei 47.3 ‰, gilt bis 45.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.nachweis.querschnittsloeser]]
 - [[opencivil.querschnitt.fasern]]
 - [[opencivil.querschnitt.gesetzwahl]]

@@ -34,6 +34,7 @@ from dataclasses import dataclass
 from functools import cached_property
 from typing import Callable, Dict, List, Mapping, Optional, Protocol, Sequence, Tuple, TypeVar
 
+from opencivil.core.sprache import T
 from opencivil.core.suche import illinois, winkel_suchen
 from opencivil.querschnitt import geometrie as geo
 from opencivil.querschnitt.geometrie import Punkt
@@ -232,7 +233,7 @@ class Starrplastisch:
                 summe[i] += x
         bloecke = []
         for (teil, was), (F_z, y_z, z_z, F_d, y_d, z_d) in summen.items():
-            for zone, F, y, z in (("Zug", F_z, y_z, z_z), ("Druck", F_d, y_d, z_d)):
+            for zone, F, y, z in (("Zug", F_z, y_z, z_z), (T("Druck"), F_d, y_d, z_d)):
                 if abs(F) > 1e-9:
                     bloecke.append(Block(teil, was, zone, F, (y / F, z / F)))
         return bloecke

@@ -1,5 +1,5 @@
 ---
-erzeugt: 91761bdc5e5b
+erzeugt: 5b3195a94299
 art: modul
 tags: [modul]
 ---
@@ -268,6 +268,7 @@ Der Zustand bei `N` an der Nulllinie mit der Zugrichtung `n`.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.interaktion]]

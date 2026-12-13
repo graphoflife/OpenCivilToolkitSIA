@@ -65,6 +65,7 @@ import math
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 
 REFERENZ_P_RD = "SIA 264:2014, 6.1.2.1, (30) und (31)"
@@ -105,7 +106,7 @@ class Verduebelung(Wahl):
     @property
     def beschriftung(self) -> str:
         return {Verduebelung.VOLL: "voll angenommen",
-                Verduebelung.KOPFBOLZEN: "Kopfbolzendübel"}[self]
+                Verduebelung.KOPFBOLZEN: T("Kopfbolzendübel")}[self]
 
     @property
     def erklaerung(self) -> str:

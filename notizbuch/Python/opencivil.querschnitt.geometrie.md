@@ -1,5 +1,5 @@
 ---
-erzeugt: a23ed9b41c02
+erzeugt: baf796eda1d9
 art: modul
 tags: [modul]
 ---
@@ -570,6 +570,7 @@ Ueberdeckung, oder wenn die Linie dabei keine Laenge behielte.
 ## Braucht
 
 - [[opencivil.core.ebene]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 
 ## Gebraucht von

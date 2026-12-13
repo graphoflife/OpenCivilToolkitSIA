@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING, Any, Callable, Mapping, Optional, Tuple
 
 from opencivil.core.einheiten import MIO_MM4, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.nachweis.querschnittsloeser import Faserloeser
 from opencivil.nachweis.rechenwahl import Betonkennwerte, gesetze, staehle, stahllagen
 from opencivil.nachweis.rissgroessen import (
@@ -102,7 +103,7 @@ class Loeserpaar(Bruttoriss):
     # -- Was die Herleitung nur von der Platte weiss --------------------------
 
     #: Wo die Mitteldehnung gilt -- dort greift N an.
-    bezugsort = "auf halber Höhe"
+    bezugsort = T("auf halber Höhe")
 
     def tiefe(self, w: Zwischenwerte, ein: Callable[[str], "Wert"]) -> "Wert":
         """Die Dicke, ueber die die Linie laeuft -- ein Wert der Platte."""
@@ -112,7 +113,7 @@ class Loeserpaar(Bruttoriss):
                                      ein: Callable[[str], "Wert"],
                                      h: "Wert") -> Tuple["Wert", "Wert"]:
         """Das Rechteck ``b × h`` des Streifens, ohne Stahl: ``A`` und ``I`` aus b und h."""
-        A = w.flaeche("A", "A", self.A, "Fläche des Bruttoquerschnitts")
+        A = w.flaeche("A", "A", self.A, T("Fläche des Bruttoquerschnitts"))
         p.formel(A, r"@b \cdot @h", {"b": ein("b"), "h": h},
                  titel="Bruttoquerschnitt: Fläche", name="Fläche eines Rechtecks")
         I = w.wert("I", "I", Groesse.aus_si(self.I, MIO_MM4), stellen=1)

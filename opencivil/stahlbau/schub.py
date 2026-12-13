@@ -49,6 +49,7 @@ import math
 from dataclasses import dataclass
 from typing import Callable, Dict, List, Optional, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.querschnitt import geometrie as geo
 from opencivil.stahlprofile import tabelle
 from opencivil.stahlprofile.bleche import Punkt, bleche
@@ -59,7 +60,7 @@ REFERENZ_SCHUB = "SIA 263:2013, 5.1.4.1, (41)"
 REFERENZ_41A = "SIA 263:2013, 5.1.4.1, (41a)"
 REFERENZ_42 = "SIA 263:2013, 5.1.4.2, (42)"
 REFERENZ_BEULEN = "SIA 263:2013, 4.5.4.1, (13); Figur 8"
-NACH_VORGABE = "nach Vorgabe, nicht nachgeschlagen"
+NACH_VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
 
 #: Der Schubbeulwert des langen Felds ohne Quersteifen (Figur 8, α gross) --
 #: siehe Dateikopf.
@@ -199,12 +200,12 @@ def streifen(lage: Profillage, richtung: str) -> List[Tuple[str, float, Tuple[Pu
     profil = tabelle.profil(lage.name)
     masse, form = profil.masse, profil.form
     if form.bauart is Bauart.VOLL:
-        return [("Querschnitt", 1.0, tuple(lage.umrisse[0]))]
+        return [(T("Querschnitt"), 1.0, tuple(lage.umrisse[0]))]
     if form.bauart is Bauart.RUNDROHR:
         aussen, loch = lage.umrisse
         D, t = masse["D"], masse["t"]
         anteil = 2.0 * t * (D - t) / (geo.flaechenwerte(aussen).A - geo.flaechenwerte(loch).A)
-        return [("Wand", anteil, tuple(aussen)), ("Wand", -anteil, tuple(loch))]
+        return [(T("Wand"), anteil, tuple(aussen)), (T("Wand"), -anteil, tuple(loch))]
     teile = []
     for blech in bleche(lage):
         if not _parallel(blech.von, blech.bis, richtung):

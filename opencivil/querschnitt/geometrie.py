@@ -49,6 +49,7 @@ from opencivil.core.ebene import (
     Punkt, abstand_zum_rand, abstand_zur_strecke, flaeche, kanten, konvexe_huelle, kreuz,
     naechster_auf_strecke,
 )
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 
 #: Wie nahe zwei Lagen beieinander liegen duerfen, um als gleich zu gelten, in
@@ -249,8 +250,8 @@ def polygon_pruefen(punkte: Sequence[Punkt], name: str) -> None:
     for i, (a, b) in enumerate(kanten(punkte)):
         if math.hypot(b[0] - a[0], b[1] - a[1]) <= TOLERANZ:
             raise GeometrieFehler(
-                f"{name}: Punkt {i + 1} und Punkt {(i + 1) % len(punkte) + 1} "
-                f"liegen aufeinander.", (name,))
+                T("{name}: Punkt {i} und Punkt {j} liegen aufeinander.",
+                  name=name, i=i + 1, j=(i + 1) % len(punkte) + 1), (name,))
     # Die Kreuzung vor der Flaeche: eine Fliege hat rechnerisch keine Flaeche,
     # weil sich ihre beiden Haelften aufheben -- «kreuzen sich» sagt mehr.
     kreuzung = selbstschnitt(punkte)
@@ -552,8 +553,8 @@ class Linienart(Wahl):
     def beschriftung(self) -> str:
         # «Fläche» ist im Zeichenfenster die Betonfläche -- die Stahlfläche
         # einer Linie heisst darum «verschmiert».
-        return {Linienart.FLAECHE: "verschmiert", Linienart.ANZAHL: "Anzahl",
-                Linienart.TEILUNG: "Teilung"}[self]
+        return {Linienart.FLAECHE: "verschmiert", Linienart.ANZAHL: T("Anzahl"),
+                Linienart.TEILUNG: T("Teilung")}[self]
 
 
 @dataclass(frozen=True)

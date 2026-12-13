@@ -1,5 +1,5 @@
 ---
-erzeugt: 4adb15565fc7
+erzeugt: aa562d279167
 art: modul
 tags: [modul]
 ---
@@ -681,6 +681,7 @@ ist bei null kleiner als eins. Durch Halbieren, bis auf 1e-12 genau.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.biegung]]

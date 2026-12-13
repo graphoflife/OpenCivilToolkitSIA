@@ -1,5 +1,5 @@
 ---
-erzeugt: adc41cfdc797
+erzeugt: d69a47ac0f8f
 art: modul
 tags: [modul]
 ---
@@ -87,7 +87,7 @@ Herleitung (`ids`) – und Stuecke Herleitung, die nur es kennt:
 - `E_cm: float`
 - `staehle: Tuple[Any, ...]`
 - `ids: Mapping[str, str]`
-- `flaeche = 'Beton'` – Woraus die Flaeche ist, fuer das Bild.
+- `flaeche = T('Beton')` – Woraus die Flaeche ist, fuer das Bild.
 - `OHNE_FLIESSEN = 'Bis zum Bruch fliesst kein Stahl: der Beton versagt zuerst.'` – Was eine Linie sagt, die bis zum Bruch nicht fliesst.
 - `ZUR_ANDEREN_ACHSE = ''` – Was die Erklaerung der festen Nulllinie ueber das Moment um die andere Achse sagt – beim gezeichneten Querschnitt ist «einachsig» eine Wahl; an der Platte, einem Rechteck, entsteht keines.
 - `DICKE_UNTER_ZUG = ''` – Welche Dicke unter Zug reisst, in Worten.
@@ -312,6 +312,7 @@ Was die Vorspannung in eine Rissbedingung schreibt – ohne sie nichts.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.betonstahl]]

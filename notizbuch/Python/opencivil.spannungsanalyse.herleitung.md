@@ -1,5 +1,5 @@
 ---
-erzeugt: ca23639e325e
+erzeugt: 27a2f3c76481
 art: modul
 tags: [modul]
 ---
@@ -59,6 +59,7 @@ der Querschnitt selbst ([[opencivil.spannungsanalyse.linie#Paar.modulbezug|modul
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.spannungsanalyse.linie]]
 - [[opencivil.spannungsanalyse.modul]]

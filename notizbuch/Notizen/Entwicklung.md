@@ -7,6 +7,15 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-13 · Sprachen 7.5: Nachweise übersetzt, Querschnittsanalyse in Vorlagen
+
+Die gut 380 Vorlagen der Nachweise sind englisch, französisch und
+italienisch eingetragen; «{n}. Lage» heisst kurz «layer {n}», «nappe {n}»,
+«strato {n}». Die Module der Querschnittsanalyse – Querschnitt,
+Stahlprofile, Spannungsanalyse, Verbund, Stahlbau, Bewehrungssuche – geben
+ihre Texte als Vorlagen aus; zwei Annahmen der Spannglieder sind dafür
+ganze Sätze geworden. Was dem Lexikon fehlt, steht in [[TODO]].
+
 ## 2026-12-13 · Sprachen 7.5: die Nachweise sprechen in Vorlagen
 
 Die 45 Module von `opencivil/nachweis` – Platte, Querschnitt in Beton,

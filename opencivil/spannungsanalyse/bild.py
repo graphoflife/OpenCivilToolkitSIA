@@ -14,6 +14,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 
+from opencivil.core.sprache import T
 from opencivil.nachweis.querschnittsloeser import Faserloeser
 from opencivil.querschnitt.fasern import Dehnungsgrenze
 from opencivil.querschnitt.gesetzwahl import Rechenarten
@@ -131,10 +132,10 @@ def _bild(ebene: Dehnungsebene) -> Querschnittsbild:
     if ebene.neigung != 0.0:
         winkel = f"{math.degrees(ebene.neigung):.1f}".replace("-", "−")
         saetze.append(
-            f"Die Nulllinie ist um {winkel}° gegen die Achse "
-            f"der Biegung gedreht, im Gegenuhrzeigersinn positiv: so bleibt kein Moment "
-            f"um die andere Achse. Das Bild zeigt den Schnitt senkrecht zu ihr, "
-            f"Krümmung und Tiefe gelten in dieser Richtung.")
+            T("Die Nulllinie ist um {winkel}° gegen die Achse der Biegung gedreht, im "
+              "Gegenuhrzeigersinn positiv: so bleibt kein Moment um die andere Achse. Das Bild "
+              "zeigt den Schnitt senkrecht zu ihr, Krümmung und Tiefe gelten in dieser Richtung.",
+              winkel=winkel))
     if any(lage.vorgespannt for lage in loeser.lagen):
         saetze.append(DEHNUNG_AM_GLIED)
     bild.hinweis = " ".join(saetze)

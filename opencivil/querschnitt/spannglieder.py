@@ -86,6 +86,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import KN, MM2, N_PRO_MM2, PROMILLE, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle, angabe, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
 from opencivil.material.basis import Baustoff
@@ -110,7 +111,7 @@ REFERENZ_NACH_VERLUSTEN = "SIA 262:2025, 4.1.5.2.3"
 REFERENZ_VERLUSTE = "SIA 262:2025, 4.1.5.3"
 REFERENZ_GUENSTIG = "SIA 262:2025, 4.3.3.4.8, (50)"
 REFERENZ_UNGUENSTIG = "SIA 262:2025, 4.3.3.4.9"
-NACH_VORGABE = "nach Vorgabe, nicht nachgeschlagen"
+NACH_VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
 
 #: ``k_p0``, womit ein neues Glied beginnt: ``sigma_p0 = 0.70 f_pk`` -- nach
 #: Vorgabe, nicht nachgeschlagen (Benutzer, 2026-11-25).
@@ -125,12 +126,14 @@ ANTEIL_NACH_VERLUSTEN = 0.85
 #: Zeile dahinter nennt, sobald der Kern sie kennt.
 FAKTOREN = (
     {"feld": "anteil_p0", "vor": "σ_p0 =", "nach": "· f_pk", "spannung": "sigma_p0",
-     "titel": f"Die Spannung nach dem Spannen als Anteil von f_pk, höchstens 1 – Vorgabe "
-              f"{ANTEIL_SPANNEN:.2f}, nach Vorgabe, nicht nachgeschlagen"},
+     "titel": T("Die Spannung nach dem Spannen als Anteil von f_pk, höchstens 1 – Vorgabe "
+                "{ANTEIL_SPANNEN:.2f}, nach Vorgabe, nicht nachgeschlagen",
+                ANTEIL_SPANNEN=ANTEIL_SPANNEN)},
     {"feld": "anteil_pinf", "vor": "σ_p∞ =", "nach": "· σ_p0", "spannung": "sigma_pinf",
-     "titel": f"Die Spannung nach allen Verlusten als Anteil von σ_p0, höchstens 1 – Vorgabe "
-              f"{ANTEIL_NACH_VERLUSTEN:.2f}, nach Vorgabe, nicht nachgeschlagen; die Verluste "
-              f"hängen am Bauwerk (SIA 262:2025, 4.1.5.3)"},
+     "titel": T("Die Spannung nach allen Verlusten als Anteil von σ_p0, höchstens 1 – Vorgabe "
+                "{ANTEIL_NACH_VERLUSTEN:.2f}, nach Vorgabe, nicht nachgeschlagen; die Verluste "
+                "hängen am Bauwerk (SIA 262:2025, 4.1.5.3)",
+                ANTEIL_NACH_VERLUSTEN=ANTEIL_NACH_VERLUSTEN)},
 )
 
 #: Gleichung (22): ``sigma_p0 <= min(0.75 f_pk; 0.85 f_p0.1k)``.
@@ -151,12 +154,14 @@ KENNWERTE = ("f_pk", "f_p01k", "E_p", "E_p_litze")
 #: Was das Feld der Neigung im Zeichenfenster sagt: als Titel, in einer
 #: Zeile darunter -- und an seiner Stelle, wo sie nicht zaehlt.
 NEIGUNG_ERKLAERT = {
-    "titel": f"Neigung gegen die Stabachse in Grad, höchstens {GRENZE_NEIGUNG:.0f}° – positiv, "
-             "wo die lotrechte Kraft des Glieds wie ein positives V_z wirkt: dann trägt sie "
-             f"es mit ({REFERENZ_GUENSTIG}); wirkt sie entgegen, vergrössert sie die Kraft "
-             f"der Wände ({REFERENZ_UNGUENSTIG}).",
-    "hinweis": "β_p > 0: die lotrechte Kraft des Glieds wirkt wie ein positives V_z.",
-    "ohne": "Schlaff zählt die Neigung nicht: sie steht mit der Vorspannung in den Lastfällen.",
+    "titel": T("Neigung gegen die Stabachse in Grad, höchstens {GRENZE_NEIGUNG:.0f}° – positiv, "
+               "wo die lotrechte Kraft des Glieds wie ein positives V_z wirkt: dann trägt sie es "
+               "mit ({REFERENZ_GUENSTIG}); wirkt sie entgegen, vergrössert sie die Kraft der "
+               "Wände ({REFERENZ_UNGUENSTIG}).",
+               GRENZE_NEIGUNG=GRENZE_NEIGUNG, REFERENZ_GUENSTIG=REFERENZ_GUENSTIG,
+               REFERENZ_UNGUENSTIG=REFERENZ_UNGUENSTIG),
+    "hinweis": T("β_p > 0: die lotrechte Kraft des Glieds wirkt wie ein positives V_z."),
+    "ohne": T("Schlaff zählt die Neigung nicht: sie steht mit der Vorspannung in den Lastfällen."),
 }
 
 #: Was eine Tabelle oder ein Bild sagt, das die Dehnung eines Glieds zeigt:
@@ -185,13 +190,14 @@ class Spannwirkung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Spannwirkung.VORDEHNUNG: "mit Vordehnung",
-                Spannwirkung.RESTFESTIGKEIT: "schlaff mit Restfestigkeit"}[self]
+        return {Spannwirkung.VORDEHNUNG: T("mit Vordehnung"),
+                Spannwirkung.RESTFESTIGKEIT: T("schlaff mit Restfestigkeit")}[self]
 
     @property
     def kurz(self) -> str:
         """Im Schalter des Zeichenfensters, wo der Platz knapp ist."""
-        return {Spannwirkung.VORDEHNUNG: "Vordehnung", Spannwirkung.RESTFESTIGKEIT: "schlaff"}[self]
+        return {Spannwirkung.VORDEHNUNG: T("Vordehnung"),
+                Spannwirkung.RESTFESTIGKEIT: "schlaff"}[self]
 
     @property
     def mit_neigung(self) -> bool:
@@ -220,7 +226,7 @@ class Verbund(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Verbund.MIT: "mit Verbund", Verbund.OHNE: "ohne Verbund"}[self]
+        return {Verbund.MIT: T("mit Verbund"), Verbund.OHNE: T("ohne Verbund")}[self]
 
     @property
     def kurz(self) -> str:
@@ -230,10 +236,11 @@ class Verbund(Wahl):
     @property
     def erklaerung(self) -> str:
         return {
-            Verbund.MIT: "Das Glied dehnt sich mit dem Beton an seiner Stelle "
-                         f"({REFERENZ_VORDEHNUNG}).",
-            Verbund.OHNE: "Es wirkt die Kraft nach allen Verlusten, ohne Zuwachs "
-                          f"({REFERENZ_OHNE_VERBUND}).",
+            Verbund.MIT: T("Das Glied dehnt sich mit dem Beton an seiner Stelle "
+                           "({REFERENZ_VORDEHNUNG}).", REFERENZ_VORDEHNUNG=REFERENZ_VORDEHNUNG),
+            Verbund.OHNE: T("Es wirkt die Kraft nach allen Verlusten, ohne Zuwachs "
+                            "({REFERENZ_OHNE_VERBUND}).",
+                            REFERENZ_OHNE_VERBUND=REFERENZ_OHNE_VERBUND),
         }[self]
 
 
@@ -245,7 +252,8 @@ class Flaechenangabe(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Flaechenangabe.ERZEUGNIS: "Erzeugnis", Flaechenangabe.FLAECHE: "Fläche A_p"}[self]
+        return {Flaechenangabe.ERZEUGNIS: T("Erzeugnis"),
+                Flaechenangabe.FLAECHE: T("Fläche A_p")}[self]
 
     @property
     def erklaerung(self) -> str:
@@ -254,8 +262,8 @@ class Flaechenangabe(Wahl):
                 "Drähte, Litzen oder Stäbe, die Tabelle 7 für die Sorte nennt, je mit ihrer "
                 f"Fläche aus der Tabelle, und wie viele davon ({TABELLE_7}).",
             Flaechenangabe.FLAECHE:
-                "Die Fläche A_p eingegeben, dazu nur die Art: von ihr hängt E_p ab "
-                "(SIA 262:2025, 3.3.2.4).",
+                T("Die Fläche A_p eingegeben, dazu nur die Art: von ihr hängt E_p ab (SIA "
+                  "262:2025, 3.3.2.4)."),
         }[self]
 
 
@@ -358,7 +366,7 @@ class VorgedehnterSpannstahl(Gesetz):
     """
 
     NAME = IM_QUERSCHNITT
-    WORT = "mit Vordehnung"
+    WORT = T("mit Vordehnung")
     REFERENZ = f"{REFERENZ_VORDEHNUNG}; {REFERENZ_WIDERSTAND}; 4.2.3.3, Figur 17"
     ROLLEN = ("f_p", "E_p", "eps_ud", "eps_p")
     WERTTITEL = "Werte des Spannglieds"
@@ -416,7 +424,7 @@ class Restfestigkeit(VorgedehnterSpannstahl):
     das Gesetz mit Vordehnung, um ``sigma_pinf`` gesenkt.
     """
 
-    WORT = "schlaff mit Restfestigkeit"
+    WORT = T("schlaff mit Restfestigkeit")
     REFERENZ = f"{REFERENZ_EINWIRKUNG}; {REFERENZ_VORDEHNUNG}; 4.2.3.3, Figur 17"
     ROLLEN = ("f_p", "E_p", "eps_ud", "eps_p", "sigma_pinf")
 
@@ -447,7 +455,7 @@ class FesteSpannung(Gesetz):
     """
 
     NAME = IM_QUERSCHNITT
-    WORT = "ohne Verbund"
+    WORT = T("ohne Verbund")
     REFERENZ = REFERENZ_OHNE_VERBUND
     ROLLEN = ("sigma_pinf",)
     WERTTITEL = "Werte des Spannglieds"
@@ -610,23 +618,23 @@ class Spannglieder(Prozedur):
                                einheit=einheit, beschreibung=f"{beschreibung}, {g.name}",
                                referenz=referenz, stellen=stellen)
             self.d[g.kennung] = {
-                "A_p": d("A_p", f"A_{{p{index}}}", MM2, "Querschnitt des Spannstahls",
+                "A_p": d("A_p", f"A_{{p{index}}}", MM2, T("Querschnitt des Spannstahls"),
                          referenz=TABELLE_7 if g.erzeugnis is not None else ""),
                 "sigma_p0": d("sigma_p0", f"\\sigma_{{p0{index}}}", N_PRO_MM2,
-                              "Spannung nach dem Spannen"),
+                              T("Spannung nach dem Spannen")),
                 "sigma_pinf": d("sigma_pinf", f"\\sigma_{{p\\infty{index}}}", N_PRO_MM2,
-                                "Spannung nach allen Verlusten"),
-                "eps_p": d("eps_p", f"\\varepsilon_{{p{index}}}", PROMILLE, "Vordehnung",
+                                T("Spannung nach allen Verlusten")),
+                "eps_p": d("eps_p", f"\\varepsilon_{{p{index}}}", PROMILLE, T("Vordehnung"),
                            stellen=2, referenz=REFERENZ_VORDEHNUNG),
                 "P_inf": d("P_inf", f"P_{{\\infty{index}}}", KN,
-                           "Spannkraft nach allen Verlusten", stellen=1),
+                           T("Spannkraft nach allen Verlusten"), stellen=1),
             }
         stoffe = {g.stahl.id: g.stahl for g in self.glieder}.values()
         super().__init__(
             f"{basis}.spannglieder",
             ausgaben=[d for je in self.d.values() for d in je.values()],
             bezuege=[s.bezug(k) for s in stoffe for k in KENNWERTE],
-            titel="Spannglieder", abschnitt=abschnitt)
+            titel=T("Spannglieder"), abschnitt=abschnitt)
 
     def index(self, g: Spannglied) -> str:
         """Was an den Symbolen eines Glieds unten steht: «,2» -- bei nur einem nichts."""
@@ -714,18 +722,19 @@ class Spannglieder(Prozedur):
                        "des Glieds", name=GESPANNT)
         vorgabe = [g.name for g in self.glieder if g.anteil_pinf == ANTEIL_NACH_VERLUSTEN]
         if vorgabe:
-            p.annahme(f"{', '.join(vorgabe)}: k_p∞ = {ANTEIL_NACH_VERLUSTEN:.2f} nach Vorgabe, "
-                      f"{(1.0 - ANTEIL_NACH_VERLUSTEN) * 100:.0f} % Verlust – die Verluste "
-                      f"hängen am Bauwerk ({REFERENZ_VERLUSTE}), die Vorgabe ersetzt ihre "
-                      "Rechnung nicht.")
-        p.annahme("Die Vordehnung ist σ_p∞/E_p: die Stauchung des Betons beim Vorspannen "
-                  f"fällt weg ({NACH_VORGABE}).")
+            p.annahme(T("{glieder}: k_p∞ = {anteil:.2f} nach Vorgabe, {verlust:.0f} % Verlust – "
+                        "die Verluste hängen am Bauwerk ({referenz}), die Vorgabe ersetzt ihre "
+                        "Rechnung nicht.", glieder=", ".join(vorgabe), anteil=ANTEIL_NACH_VERLUSTEN,
+                        verlust=(1.0 - ANTEIL_NACH_VERLUSTEN) * 100, referenz=REFERENZ_VERLUSTE))
+        p.annahme(T("Die Vordehnung ist σ_p∞/E_p: die Stauchung des Betons beim Vorspannen fällt "
+                    "weg ({NACH_VORGABE}).", NACH_VORGABE=NACH_VORGABE))
         if any(geneigt(g) for g in self.glieder):
-            p.annahme("Geneigt zählt ein Glied im Biegewiderstand und im Gebrauch, als läge "
-                      f"es längs: cos β_p ≈ 1, bis {GRENZE_NEIGUNG:.0f}° mindestens "
-                      f"{math.cos(math.radians(GRENZE_NEIGUNG)):.2f} ({NACH_VORGABE}). Seine "
-                      "lotrechte Kraft nimmt der Nachweis der Querkraft mit "
-                      f"({REFERENZ_GUENSTIG}; {REFERENZ_UNGUENSTIG}).")
+            p.annahme(T("Geneigt zählt ein Glied im Biegewiderstand und im Gebrauch, als läge "
+                        "es längs: cos β_p ≈ 1, bis {grenze:.0f}° mindestens {cos:.2f} "
+                        "({vorgabe}). Seine lotrechte Kraft nimmt der Nachweis der Querkraft "
+                        "mit ({guenstig}; {unguenstig}).", grenze=GRENZE_NEIGUNG,
+                        cos=math.cos(math.radians(GRENZE_NEIGUNG)), vorgabe=NACH_VORGABE,
+                        guenstig=REFERENZ_GUENSTIG, unguenstig=REFERENZ_UNGUENSTIG))
         p.ansatz(r"\sigma_{p0} \le \min\left(0.75 \cdot f_{pk};\ 0.85 \cdot f_{p0.1k}\right)"
                  r" \qquad \sigma_{p\infty} \ge 0.45 \cdot f_{pk}",
                  titel="Grenzen der Spannung nach dem Spannen und nach allen Verlusten",

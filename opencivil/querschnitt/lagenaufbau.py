@@ -28,6 +28,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import KG_PRO_M3, MM, MM2, Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef
 from opencivil.material.betonstahl import STAHLDICHTE
 from opencivil.querschnitt.zugseite import Zugseite
@@ -368,7 +369,7 @@ class Lagenaufbau(Prozedur):
         else:
             mengenkopf = Mathe("n")
 
-        kopf = ["Bewehrung", "Richtung", "Stahl",
+        kopf = [T("Bewehrung"), T("Richtung"), T("Stahl"),
                 Mathe(r"\varnothing\ [\mathrm{mm}]"), mengenkopf,
                 *([Mathe(r"b\ [\mathrm{mm}]")] if mit_breite else []),
                 "Randabstand [mm]",
@@ -412,7 +413,7 @@ class Lagenaufbau(Prozedur):
             rf"{{@b \cdot @h}}",
             {"A_s": werte.flaeche("A_s_gesamt", "A_{s,tot}", a_s_gesamt),
              "b": e["b"], "h": e["h"]},
-            titel="Bewehrungsmass je Kubikmeter Beton",
+            titel=T("Bewehrungsmass je Kubikmeter Beton"),
         )
 
         # Die Distanzhalter stehen zwischen der innersten unteren und der
@@ -433,5 +434,5 @@ class Lagenaufbau(Prozedur):
             self.d_distanzhalter.belegen(Groesse.aus_si(hoehe, MM)), "@OK - @UK",
             {"OK": werte.laenge("OK", r"\text{OK innere untere Lage}", unten[0]),
              "UK": werte.laenge("UK", r"\text{UK innere obere Lage}", oben[1])},
-            titel="Höhe der Distanzhalter")
+            titel=T("Höhe der Distanzhalter"))
         return ergebnis

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d3a57f37e97
+erzeugt: 4835f25ec0e0
 art: modul
 tags: [modul]
 ---
@@ -215,6 +215,7 @@ Herleitung stehen und sich zurueckverfolgen lassen.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.betonstahl]]
 - [[opencivil.querschnitt.platte]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: e4b6d3c65421
+erzeugt: 3ae4d2062f85
 art: modul
 tags: [modul]
 ---
@@ -157,12 +157,13 @@ diesem Anteil, das Loch mit dem negativen; beim Vollstahl der ganze Umriss.
 - `REFERENZ_41A = 'SIA 263:2013, 5.1.4.1, (41a)'`
 - `REFERENZ_42 = 'SIA 263:2013, 5.1.4.2, (42)'`
 - `REFERENZ_BEULEN = 'SIA 263:2013, 4.5.4.1, (13); Figur 8'`
-- `NACH_VORGABE = 'nach Vorgabe, nicht nachgeschlagen'`
+- `NACH_VORGABE = T('nach Vorgabe, nicht nachgeschlagen')`
 - `K_TAU = 5.34` – Der Schubbeulwert des langen Felds ohne Quersteifen (Figur 8, α gross) – siehe Dateikopf.
 - `_WIDERSTAND = {Bauart.STEG: _steg_und_flansche, Bauart.KASTEN: _waende, Bauart.RUND…` – Je Bauart ihre Schubflaeche – siehe Dateikopf. Bis 2026-12-11 eine Kette nach dem Schluessel der Vorlage, an deren Ende jede andere Form wie ein U rechnete.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.stahlprofile.bleche]]
 - [[opencivil.stahlprofile.formen]]

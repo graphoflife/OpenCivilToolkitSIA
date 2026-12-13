@@ -1,5 +1,5 @@
 ---
-erzeugt: f0e01e4b6887
+erzeugt: 4231b51bf981
 art: modul
 tags: [modul]
 ---
@@ -188,6 +188,7 @@ es gebaut ist ([[opencivil.querschnitt.werkstoffe#werkstoff|werkstoff]], [[openc
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]

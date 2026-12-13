@@ -1,5 +1,5 @@
 ---
-erzeugt: 652a7809f265
+erzeugt: b3b42802e10c
 art: modul
 tags: [modul]
 ---
@@ -190,7 +190,7 @@ class Querschnittsanalyse(Rechenobjekt)
 
 Ein gezeichneter Querschnitt, fertig fuer das Rechenwerk und die Nachweise.
 
-- `WAS = 'Querschnittsanalyse'`
+- `WAS = T('Querschnittsanalyse')`
 
 #### Querschnittsanalyse.beton_an
 
@@ -423,6 +423,7 @@ Jede Ecke eines Polygons mit Material – fuer das Rissmoment, in mm.
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.baustahl]]

@@ -16,6 +16,7 @@ from typing import TYPE_CHECKING, List, Mapping, Optional, Tuple
 from opencivil.core.einheiten import GRAD, Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.spannungsanalyse.linie import Linie, Paar
 from opencivil.spannungsanalyse.modul import Modullinie
 
@@ -115,7 +116,7 @@ def _herleitung_modul(p: Protokoll, w: Zwischenwerte, modul: Modullinie, paar: P
     if modul.art.ueber_moment:
         I_bezug = paar.herleitung_traegheit(p, w, I)
         p.ansatz(rf"E_{{eq}} = \frac{{M}}{{{I_bezug.symbol} \cdot \left(\chi - \chi_0\right)}}",
-                 titel="Äquivalenter E-Modul über dem Moment")
+                 titel=T("Äquivalenter E-Modul über dem Moment"))
         p.wert(w.kruemmung("chi_0", r"\chi_0", modul.null),
                titel="Krümmung ohne Moment, unter der festen Normalkraft")
         kopf = [Mathe(r"M\ [\mathrm{kNm}]"), Mathe(r"\chi - \chi_0\ [\mathrm{m}^{-1}]")]
@@ -124,9 +125,10 @@ def _herleitung_modul(p: Protokoll, w: Zwischenwerte, modul: Modullinie, paar: P
         A_bezug = paar.herleitung_flaeche(p, w, A)
         p.ansatz(rf"E_{{eq}} = \frac{{N}}{{{A_bezug.symbol} \cdot "
                  r"\left(\varepsilon_m - \varepsilon_0\right)}",
-                 titel="Äquivalenter E-Modul über der Normalkraft")
+                 titel=T("Äquivalenter E-Modul über der Normalkraft"))
         p.wert(w.dehnung("eps_0", r"\varepsilon_0", modul.null, stellen=4),
-               titel=f"Dehnung {paar.bezugsort} ohne Normalkraft, unter dem festen Moment")
+               titel=T("Dehnung {paar.bezugsort} ohne Normalkraft, unter dem festen Moment",
+                       paar=paar))
         kopf = [Mathe(r"N\ [\mathrm{kN}]"), Mathe(r"\varepsilon_m - \varepsilon_0\ [‰]")]
         verformung = lambda v: f"{(v - modul.null) * 1e3:.4f}"
 
@@ -139,9 +141,9 @@ def _herleitung_modul(p: Protokoll, w: Zwischenwerte, modul: Modullinie, paar: P
     elif linie.punkte and not linie.am_bruch:
         ecken.append(("ungerissen", linie.punkte[-1].kraft, linie.punkte[-1].verformung))
     if linie.fliessen is not None:
-        ecken.append(("Fliessbeginn", linie.fliessen.kraft, linie.fliessen.verformung))
+        ecken.append((T("Fliessbeginn"), linie.fliessen.kraft, linie.fliessen.verformung))
     if linie.am_bruch:
-        ecken.append(("Ende", linie.punkte[-1].kraft, linie.punkte[-1].verformung))
+        ecken.append((T("Ende"), linie.punkte[-1].kraft, linie.punkte[-1].verformung))
     zeilen = []
     for name, kraft, v in ecken:
         E = modul.modul(kraft, v)
@@ -150,7 +152,7 @@ def _herleitung_modul(p: Protokoll, w: Zwischenwerte, modul: Modullinie, paar: P
         zeilen.append([name, Mathe(f"{kraft / 1e3:.1f}"), Mathe(verformung(v)),
                        Mathe(f"{E / 1e6:.0f}"), Mathe(f"{E / bezug.E:.3f}")])
     if zeilen:
-        p.tabelle(kopf=["Punkt", *kopf, Mathe(r"E_{eq}\ [\mathrm{N/mm^2}]"),
+        p.tabelle(kopf=[T("Punkt"), *kopf, Mathe(r"E_{eq}\ [\mathrm{N/mm^2}]"),
                         Mathe(rf"E_{{eq}}/{bezug.zeichen}")],
                   zeilen=zeilen, titel="Der äquivalente Modul an den Ecken der Linie",
                   ausrichtung="lrrrr")

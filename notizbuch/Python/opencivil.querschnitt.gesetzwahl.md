@@ -1,5 +1,5 @@
 ---
-erzeugt: 07a894c4e714
+erzeugt: dedf779d90a3
 art: modul
 tags: [modul]
 ---
@@ -617,6 +617,7 @@ der Wahl ([[opencivil.querschnitt.gesetzwahl#Rechenwahl|Rechenwahl.modul]]), ohn
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]

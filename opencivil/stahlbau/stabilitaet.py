@@ -90,6 +90,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import kennung_aus
 from opencivil.querschnitt.biegung import Biegung
@@ -125,14 +126,15 @@ class Knickkurve(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return "aus dem Profil" if self is Knickkurve.PROFIL else self.value
+        return T("aus dem Profil") if self is Knickkurve.PROFIL else self.value
 
     @property
     def erklaerung(self) -> str:
         if self is Knickkurve.PROFIL:
-            return ("Die Kurve, die Figur 7 dem Profil zuweist – nur für einen Querschnitt aus "
-                    "einem einzigen Profil")
-        return f"Kurve {self.value}: α_K = {ALPHA_K[self.value]:.2f} (Tabelle 8)"
+            return (T("Die Kurve, die Figur 7 dem Profil zuweist – nur für einen Querschnitt aus "
+                      "einem einzigen Profil"))
+        return T("Kurve {self.value}: α_K = {alpha_k_self_value:.2f} (Tabelle 8)",
+                 self=self, alpha_k_self_value=ALPHA_K[self.value])
 
 
 #: Tabelle 8: der Imperfektionsbeiwert je Kurve.
@@ -316,7 +318,7 @@ def rechenkurven(wahl: Mapping[str, Knickkurve], profil: Optional[tabelle.Profil
     gibt.
     """
     eigene = kurven_des_profils(profil, I) if profil is not None else {}
-    return {a: (w.value, "gewählt") if w is not Knickkurve.PROFIL else eigene.get(a)
+    return {a: (w.value, T("gewählt")) if w is not Knickkurve.PROFIL else eigene.get(a)
             for a, w in wahl.items()}
 
 

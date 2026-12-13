@@ -1,5 +1,5 @@
 ---
-erzeugt: c771bbbafd05
+erzeugt: 48ab25363f24
 art: modul
 tags: [modul]
 ---
@@ -312,7 +312,7 @@ Stahlbeton-Platte mit vier Bewehrungslagen.
 `b` ist die betrachtete Breite; bei Platten ueblicherweise 1 m, dann sind
 alle Schnittgroessen Werte pro Laufmeter.
 
-- `WAS = 'Querschnitt'`
+- `WAS = T('Querschnitt')`
 - `name: str`
 - `h: Groesse`
 - `b: Groesse`
@@ -432,6 +432,7 @@ Rechnung sehen statt nur die Zahl.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d061aa797ff
+erzeugt: 46a48cb237ab
 art: modul
 tags: [modul]
 ---
@@ -522,6 +522,7 @@ Die Momente eines Falls je Achse in N mm – aus `Biegung.wirkt` in Nm.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.querschnitt.geometrie]]
 - [[opencivil.querschnitt.plastisch]]

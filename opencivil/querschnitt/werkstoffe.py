@@ -34,6 +34,7 @@ from typing import Callable, Dict, Mapping, Optional, Tuple, TypeVar
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoff, Baustoffart
@@ -44,7 +45,7 @@ from opencivil.querschnitt.werkstoffgesetz import (
     Baustahlgesetz, Gesetz, Profilblechgesetz, Spannstahlgesetz, Stahlgesetz,
 )
 
-Angabe = TypeVar("Angabe")
+Angabe = TypeVar(T("Angabe"))
 
 #: Die Kennwerte, die die Nachweise eines Werkstoffs lesen -- je Art alle, die
 #: eine der Wahlen braucht. Das Rechenwerk rechnet sie ohnehin. Aus ``E_cm``

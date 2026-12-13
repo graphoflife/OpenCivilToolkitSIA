@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from typing import Optional, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 
 
@@ -28,11 +29,11 @@ class Analyseart(Wahl):
     def beschriftung(self) -> str:
         return {
             Analyseart.SCHNITTGROESSEN: "Aus N und M",
-            Analyseart.DEHNUNGEN: "Aus Randdehnungen",
+            Analyseart.DEHNUNGEN: T("Aus Randdehnungen"),
             Analyseart.MOMENT_KRUEMMUNG: "Momenten-Krümmungs-Linie",
             Analyseart.NORMALKRAFT_DEHNUNG: "Normalkraft-Dehnungs-Linie",
-            Analyseart.MOMENT_EMODUL: "Äquivalenter E-Modul über dem Moment",
-            Analyseart.NORMALKRAFT_EMODUL: "Äquivalenter E-Modul über der Normalkraft",
+            Analyseart.MOMENT_EMODUL: T("Äquivalenter E-Modul über dem Moment"),
+            Analyseart.NORMALKRAFT_EMODUL: T("Äquivalenter E-Modul über der Normalkraft"),
         }[self]
 
     @property
