@@ -1,5 +1,5 @@
 ---
-erzeugt: f42bbfb0b33d
+erzeugt: 609d6231f9bb
 art: modul
 tags: [modul]
 ---
@@ -78,8 +78,8 @@ Eine Türe oder ein Fenster, mit dem Sturz darüber.
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
 - `sturz: Sturzart = Sturzart.BETON`
-- `h_St: float = bereich(200.0, heisst='Sturzhöhe h_St', einheit=MM, ueber=0.0)`
-- `a: float = bereich(150.0, heisst='Auflagerlänge a', einheit=MM, ueber=0.0)` – Wie weit der Sturz auf jeder Seite auf dem Mauerwerk liegt.
+- `h_St: float = bereich(200.0, heisst=T('Sturzhöhe h_St'), einheit=MM, ueber=0.0)`
+- `a: float = bereich(150.0, heisst=T('Auflagerlänge a'), einheit=MM, ueber=0.0)` – Wie weit der Sturz auf jeder Seite auf dem Mauerwerk liegt.
 
 ### WandlinienlastEintrag
 
@@ -128,10 +128,10 @@ Lastfall: von Hand je m², etwa Wind, oder die Ersatzkraft des Erdbebens
 - `kennung: str = ''`
 - `lastfall: str = ''`
 - `art: Querlastart = Querlastart.VON_HAND`
-- `wert: float = bereich(1.0, heisst='Querlast p', einheit=KN_PRO_M2, zeichen='p')` – Von Hand: positiv zur Seite, von der aus man die Ansicht sieht.
+- `wert: float = bereich(1.0, heisst=T('Querlast p'), einheit=KN_PRO_M2, zeichen='p')` – Von Hand: positiv zur Seite, von der aus man die Ansicht sieht.
 - `q: Verhaltensbeiwert = Verhaltensbeiwert.Q_15` – Mit welchem q das Gebäude im Erdbeben rechnet.
-- `z_a: float = bereich(1.5, heisst='Höhe über dem Fundament z_a', einheit=M, ab=0.0,…` – Bis zur Mitte der Wand, wo die Ersatzkraft angreift.
-- `h: float = bereich(3.0, heisst='Höhe des Gebäudes h', einheit=M, ueber=0.0, zeic…`
+- `z_a: float = bereich(1.5, heisst=T('Höhe über dem Fundament z_a'), einheit=M, ab=0…` – Bis zur Mitte der Wand, wo die Ersatzkraft angreift.
+- `h: float = bereich(3.0, heisst=T('Höhe des Gebäudes h'), einheit=M, ueber=0.0, z…`
 
 ### WandkombinationEintrag
 
@@ -165,7 +165,7 @@ Bauteile rechnen weiter.
 - `kennung: str`
 - `name: str`
 - `material: str = materialfeld('mauerwerk')`
-- `t: float = bereich(150.0, heisst='Dicke t_w', einheit=MM, ueber=0.0)`
+- `t: float = bereich(150.0, heisst=T('Dicke t_w'), einheit=MM, ueber=0.0)`
 - `mauerung: Mauerung = Mauerung.EINSTEIN`
 - `stossfugen: Stossfugen = Stossfugen.NICHT_VOLLFUGIG`
 - `kopf: Halterung = Halterung.GELENKIG`
@@ -174,12 +174,12 @@ Bauteile rechnen weiter.
 - `rechts: Seitenrand = Seitenrand.FREI`
 - `e_u: float = bereich(0.0, heisst='Ausmitte am Fuss e_u', einheit=MM)` – Nur bei gelenkigem Fuss.
 - `anforderung: Anforderung = Anforderung.NORMAL` – Welche Spalte der Tabelle 8 den Gebrauch begrenzt.
-- `h_0: float = bereich(200.0, heisst='Schichthöhe h_0', einheit=MM, ueber=0.0)` – Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die Dehnung zur Rissbreite. 200 mm nach Vorgabe, nicht nachgeschlagen.
+- `h_0: float = bereich(200.0, heisst=T('Schichthöhe h_0'), einheit=MM, ueber=0.0)` – Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die Dehnung zur Rissbreite. 200 mm nach Vorgabe, nicht nachgeschlagen.
 - `decke: Deckenauflager = Deckenauflager.INNEN`
-- `a_D: float = bereich(120.0, heisst='Einbindetiefe a_D', einheit=MM, ueber=0.0)` – Wie tief eine Decke, die teilweise aufliegt, von innen in die Aussenwand greift.
-- `l_St: float = bereich(300.0, heisst='Steinlänge l_St', einheit=MM, ueber=0.0)`
-- `ue: float = bereich(150.0, heisst='Überbindemass ü', einheit=MM, ab=0.0, bis_feld…`
-- `ue_q: float = bereich(60.0, heisst='Überbindemass quer ü_q', einheit=MM, ab=0.0)` – Nur im Verband. Steinlänge und Überbindemasse nach Vorgabe, nicht nachgeschlagen: ein Stein von 300 mm, halb versetzt.
+- `a_D: float = bereich(120.0, heisst=T('Einbindetiefe a_D'), einheit=MM, ueber=0.0)` – Wie tief eine Decke, die teilweise aufliegt, von innen in die Aussenwand greift.
+- `l_St: float = bereich(300.0, heisst=T('Steinlänge l_St'), einheit=MM, ueber=0.0)`
+- `ue: float = bereich(150.0, heisst=T('Überbindemass ü'), einheit=MM, ab=0.0, bis_f…`
+- `ue_q: float = bereich(60.0, heisst=T('Überbindemass quer ü_q'), einheit=MM, ab=0.0)` – Nur im Verband. Steinlänge und Überbindemasse nach Vorgabe, nicht nachgeschlagen: ein Stein von 300 mm, halb versetzt.
 - `feuerwiderstand: Feuerwiderstand = Feuerwiderstand.KEINER`
 - `raumabschluss: Raumabschluss = Raumabschluss.NEIN`
 - `verputz: Verputz = Verputz.OHNE`
@@ -274,7 +274,7 @@ Die vier Ecken eines Rechtecks, wie die Werkzeuge «Wand» und «Öffnung» sie 
 
 - `PSI_2 = 0.3` – Der Beiwert der Nutzlast in der quasi-ständigen Kombination einer frischen Wand: ψ_2 für Wohn- und Büroflächen, Kategorie A und B.
 - `REFERENZ_PSI_2 = 'SIA 260:2013, Anhang A, Tabelle 2'`
-- `TEILE = (Teilart('punktlasten', WandpunktlastEintrag, 'PL', 'Punktlast', 'Pun…` – Die Teile einer Wand ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: eine Last vor dem, worauf sie liegt, eine Öffnung vor der Wand. Die Lasten heissen wie in der Decke. Die Querlast zeichnet man nicht: sie steht in einer Kachel unter der Zeichnung.
+- `TEILE = (Teilart('punktlasten', WandpunktlastEintrag, 'PL', T('Punktlast'), T…` – Die Teile einer Wand ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: eine Last vor dem, worauf sie liegt, eine Öffnung vor der Wand. Die Lasten heissen wie in der Decke. Die Querlast zeichnet man nicht: sie steht in einer Kachel unter der Zeichnung.
 
 ## Braucht
 

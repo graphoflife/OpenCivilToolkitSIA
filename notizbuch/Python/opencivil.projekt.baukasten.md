@@ -1,5 +1,5 @@
 ---
-erzeugt: 2479fe75471d
+erzeugt: 09a3f1b8bf2c
 art: modul
 tags: [modul]
 ---
@@ -414,6 +414,7 @@ passende – bei Platte, Durchstanzen und Pfahl gleich.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.fluessigkeit]]
 - [[opencivil.material.mauerwerk]]

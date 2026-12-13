@@ -1,5 +1,5 @@
 ---
-erzeugt: 45ad28c09c51
+erzeugt: ea94038475f6
 art: modul
 tags: [modul]
 ---
@@ -57,13 +57,13 @@ Eine Blechverbunddecke an einem Knoten – siehe Dateikopf.
 - `knoten: str = ''` – Die Ecke links unten: die Unterkante der Rippen, der linke Rand.
 - `beton: str = materialfeld('beton')`
 - `blech: str = materialfeld('profilblech')` – Kennung des Profilblechstahls.
-- `h: float = bereich(140.0, heisst='Dicke h', zeichen='h', einheit=MM, ueber=0.0)`
-- `rippen: int = bereich(5, heisst='Rippen n', zeichen='n', ab=1, bis=RIPPEN_BIS)`
-- `h_p: float = bereich(60.0, heisst='Höhe der Rippe h_p', zeichen='h_p', einheit=MM,…`
-- `b_s: float = bereich(200.0, heisst='Rippenabstand b_s', zeichen='b_s', einheit=MM,…`
-- `b_o: float = bereich(120.0, heisst='Rippe oben b_o', zeichen='b_o', einheit=MM, ue…`
-- `b_u: float = bereich(70.0, heisst='Rippe unten b_u', zeichen='b_u', einheit=MM, ue…`
-- `A_p: float = bereich(1100.0, heisst='Blech A_p je Meter Breite', zeichen='A_p', ei…` – Die Flaeche des Blechs je Meter Breite, aus dem Datenblatt.
+- `h: float = bereich(140.0, heisst=T('Dicke h'), zeichen='h', einheit=MM, ueber=0.…`
+- `rippen: int = bereich(5, heisst=T('Rippen n'), zeichen='n', ab=1, bis=RIPPEN_BIS)`
+- `h_p: float = bereich(60.0, heisst=T('Höhe der Rippe h_p'), zeichen='h_p', einheit=…`
+- `b_s: float = bereich(200.0, heisst=T('Rippenabstand b_s'), zeichen='b_s', einheit=…`
+- `b_o: float = bereich(120.0, heisst=T('Rippe oben b_o'), zeichen='b_o', einheit=MM,…`
+- `b_u: float = bereich(70.0, heisst=T('Rippe unten b_u'), zeichen='b_u', einheit=MM,…`
+- `A_p: float = bereich(1100.0, heisst=T('Blech A_p je Meter Breite'), zeichen='A_p',…` – Die Flaeche des Blechs je Meter Breite, aus dem Datenblatt.
 
 #### BlechdeckeEintrag.form
 

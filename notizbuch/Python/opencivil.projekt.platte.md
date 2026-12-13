@@ -1,5 +1,5 @@
 ---
-erzeugt: 7e1b6e4cc5c4
+erzeugt: 011f96fda38e
 art: modul
 tags: [modul]
 ---
@@ -36,9 +36,9 @@ Welche gilt, sagt `art`. Bis 2026-10-18 war genau eine der beiden
 gesetzt, und beim Umschalten setzte die Oberflaeche die andere mit eigenen
 Vorgaben (5 Staebe, 150 mm).
 
-- `durchmesser: float = bereich(0.0, heisst='Durchmesser', einheit=MM, ab=0.0)` – in mm; 0 bedeutet: nicht vorhanden.
-- `abstand: float = bereich(150.0, heisst='Teilung', einheit=MM, ueber=0.0)` – Teilung in mm – bei Art «Teilung». Null weist schon das Feld ab, auch ohne Durchmesser: bis 2026-10-16 hiess eine Teilung von null still «kein Stab», bis 2026-11-20 nahm das Feld sie an, und erst die ganze Platte rechnete nicht.
-- `anzahl: float = bereich(5.0, heisst='Stabzahl', ueber=0.0)` – Stabzahl auf der Breite b – bei Art «Anzahl».
+- `durchmesser: float = bereich(0.0, heisst=T('Durchmesser'), einheit=MM, ab=0.0)` – in mm; 0 bedeutet: nicht vorhanden.
+- `abstand: float = bereich(150.0, heisst=T('Teilung'), einheit=MM, ueber=0.0)` – Teilung in mm – bei Art «Teilung». Null weist schon das Feld ab, auch ohne Durchmesser: bis 2026-10-16 hiess eine Teilung von null still «kein Stab», bis 2026-11-20 nahm das Feld sie an, und erst die ganze Platte rechnete nicht.
+- `anzahl: float = bereich(5.0, heisst=T('Stabzahl'), ueber=0.0)` – Stabzahl auf der Breite b – bei Art «Anzahl».
 - `art: Linienart = einer_von(MENGEN, Linienart.TEILUNG)` – Welche der beiden gilt – nach den Zahlen, damit `PostenEintrag(⌀, s)` bleibt.
 
 #### PostenEintrag.ueber_abstand
@@ -82,8 +82,8 @@ class LageEintrag(Beschreibung)
 Eine der vier Lagen – ihr Stahl ist der der Platte.
 
 - `IM_ORT = T('Lage')`
-- `grund: PostenEintrag = teil(PostenEintrag, heisst='Grund')`
-- `zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst='Zulage')`
+- `grund: PostenEintrag = teil(PostenEintrag, heisst=T('Grund'))`
+- `zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst=T('Zulage'))`
 - `unguenstig: bool = True` – Ob die inneren Kanten von Grundbewehrung und Zulage fluchten – siehe [[opencivil.querschnitt.platte#Bewehrungslage|opencivil.querschnitt.platte.Bewehrungslage]].
 
 #### LageEintrag.vorhanden
@@ -108,8 +108,8 @@ Summe in mm²/m. Wie die Suche sie auf Grund und Zulage verteilt, ist frei:
 bei ⌀26@150 + ⌀20@150 (5634 mm²/m) darf eine Lage auch ⌀30 + ⌀12 tragen.
 Beide ohne Durchmesser heisst: keine Obergrenze.
 
-- `grund: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=30.0), heisst='Grund')`
-- `zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst='Zulage')`
+- `grund: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=30.0), heisst=T('Grund'))`
+- `zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst=T('Zulage'))`
 
 #### ObergrenzeEintrag.je_meter
 
@@ -135,10 +135,10 @@ stehen; in x nicht. Siehe
 [[opencivil.querschnitt.platte#Querkraftbewehrung|opencivil.querschnitt.platte.Querkraftbewehrung]]. In y je Art ein
 eigenes Feld, wie beim [[opencivil.projekt.platte#PostenEintrag|PostenEintrag]]; welches gilt, sagt `art_y`.
 
-- `durchmesser: float = bereich(0.0, heisst='Bügeldurchmesser', einheit=MM, ab=0.0)` – in mm; 0 bedeutet: keine Querkraftbewehrung.
-- `abstand_x: float = bereich(200.0, heisst='Bügelteilung in x', einheit=MM, ueber=0.0)`
-- `abstand_y: float = bereich(200.0, heisst='Bügelteilung in y', einheit=MM, ueber=0.0)`
-- `anzahl_y: float = bereich(5.0, heisst='Bügelzahl in y', ueber=0.0)` – Teilungen und Stabzahl weist schon ihr Feld ab, wenn sie nicht ueber null liegen, auch ohne Buegel – bis 2026-11-20 erst die ganze Platte.
+- `durchmesser: float = bereich(0.0, heisst=T('Bügeldurchmesser'), einheit=MM, ab=0.0)` – in mm; 0 bedeutet: keine Querkraftbewehrung.
+- `abstand_x: float = bereich(200.0, heisst=T('Bügelteilung in x'), einheit=MM, ueber=0.0)`
+- `abstand_y: float = bereich(200.0, heisst=T('Bügelteilung in y'), einheit=MM, ueber=0.0)`
+- `anzahl_y: float = bereich(5.0, heisst=T('Bügelzahl in y'), ueber=0.0)` – Teilungen und Stabzahl weist schon ihr Feld ab, wenn sie nicht ueber null liegen, auch ohne Buegel – bis 2026-11-20 erst die ganze Platte.
 - `art_y: Linienart = einer_von(MENGEN, Linienart.TEILUNG)`
 - `alpha_min: int = kleinste_neigung()`
 - `alpha_max: int = groesste_neigung()`
@@ -185,29 +185,29 @@ gezeichneten Querschnitt gleich angibt, steht in der Grundlage
 - `STAMM = T('Platte')`
 - `beton: str = materialfeld('beton')` – Leer, solange keiner gewaehlt ist – etwa in der Sandbox eines Projekts ohne Beton: dann rechnet die Platte nicht, das Projekt schon.
 - `stahl: str = materialfeld('betonstahl')` – Der Betonstahl der Platte: aller vier Lagen und der Bügel – einer für alle (Benutzer, 2026-10-24).
-- `h: float = bereich(300.0, heisst='Dicke h', einheit=MM, ueber=0.0)`
-- `b: float = bereich(1000.0, heisst='Breite b', einheit=MM, ueber=0.0)`
-- `ueberdeckung_unten: float = bereich(UEBERDECKUNG, heisst='Überdeckung unten', einheit=MM, ab=0.0)`
-- `ueberdeckung_oben: float = bereich(UEBERDECKUNG, heisst='Überdeckung oben', einheit=MM, ab=0.0)`
-- `d_max: float = bereich(32.0, heisst='Grösstkorn D_max', einheit=MM, ueber=0.0)` – Grösstkorndurchmesser in mm.
-- `einlagenhoehe: float = bereich(0.0, heisst='Grösstes Mass der Einlage', einheit=MM, ab=0.0)` – Grösstes Mass einer Einlage in mm, Breite oder Höhe – der Name ist von früher.
-- `querkraftbewehrung: QuerkraftbewehrungEintrag = teil(QuerkraftbewehrungEintrag, heisst='Bügel')` – Bügel; ohne Durchmesser heisst: keine.
+- `h: float = bereich(300.0, heisst=T('Dicke h'), einheit=MM, ueber=0.0)`
+- `b: float = bereich(1000.0, heisst=T('Breite b'), einheit=MM, ueber=0.0)`
+- `ueberdeckung_unten: float = bereich(UEBERDECKUNG, heisst=T('Überdeckung unten'), einheit=MM, ab=0…`
+- `ueberdeckung_oben: float = bereich(UEBERDECKUNG, heisst=T('Überdeckung oben'), einheit=MM, ab=0.…`
+- `d_max: float = bereich(32.0, heisst=T('Grösstkorn D_max'), einheit=MM, ueber=0.0)` – Grösstkorndurchmesser in mm.
+- `einlagenhoehe: float = bereich(0.0, heisst=T('Grösstes Mass der Einlage'), einheit=MM, ab=0.…` – Grösstes Mass einer Einlage in mm, Breite oder Höhe – der Name ist von früher.
+- `querkraftbewehrung: QuerkraftbewehrungEintrag = teil(QuerkraftbewehrungEintrag, heisst=T('Bügel'))` – Bügel; ohne Durchmesser heisst: keine.
 - `konstruktion: bool = True` – Ob die konstruktiven Regeln gelten: Teilung, lichter Abstand und Buegelgehalt ([[opencivil.nachweis.konstruktive_regeln]]). Sie sind fest, eingegebene Bewehrung, die sie verletzt, ist rot (Benutzer, 2026-12-03); darum steht der Schalter nach Vorgabe auf ein, anders als die der Grundlage, und die Bewehrungssuche haelt sie ein. Den Schalter selbst hat der Benutzer nicht verlangt: aus, wo der Querschnitt nicht im Bereich der groessten Beanspruchung liegt – dort gilt die Teilung nicht.
 - `querkraftkurve_normalkraft: Optional[float] = bereich(None, heisst='Normalkraft der M-V-Kurve', einheit=KN)` – Fuer welche Normalkraft das Bild «Querkraft ueber Moment» gilt, in kN, Zug positiv – leer: die des ersten Falls. Nur das Bild liest sie, kein Nachweis. Bis 2026-11-20 lebte sie in der Oberflaeche neben dem Projekt und sprang nach dem Neuladen still auf die Vorgabe zurueck.
 - `haeufig: Gebrauchsliste = teil(lambda: Gebrauchsliste(anteil=HAEUFIG_ANTEIL), heisst='Fliessen …` – Die haeufigen Lastfaelle – fuer den Nachweis gegen Fliessen.
 - `quasistaendig: Gebrauchsliste = teil(lambda: Gebrauchsliste(anteil=QUASISTAENDIG_ANTEIL), heisst='Sta…` – Die quasi-staendigen Lastfaelle – fuer die Rissbreite.
-- `verformung: VerformungEintrag = teil(VerformungEintrag, heisst='Verformung')` – Die Verformungsfaelle und das phi ihres Vergroesserungsfaktors.
+- `verformung: VerformungEintrag = teil(VerformungEintrag, heisst=T('Verformung'))` – Die Verformungsfaelle und das phi ihres Vergroesserungsfaktors.
 - `knickfaelle: List[KnickEintrag] = field(default_factory=list)` – Knicknachweise; leer heisst: keiner.
 - `spannungsfaelle: List[SpannungsfallEintrag] = field(default_factory=list)` – Auswertungen am Querschnitt – Bilder, keine Nachweise.
 - `automatik_modus: Suchmodus = Suchmodus.GRUND_OHNE_ZULAGE_MIT` – Wonach das Bewehrungswerkzeug sucht – siehe `bewehrungssuche.Suchmodus`.
 - `automatik_dicke: bool = False` – Ob das Werkzeug dazu die duennste Plattendicke sucht («Plattendicke optimieren»). Ein Schalter neben dem Modus und nicht ein eigener Modus: je Dicke laeuft dieselbe Suche im gewaehlten Modus.
 - `automatik_y_wie_x: bool = False` – Ob die y-Grundbewehrung jeder Seite der x-Grundbewehrung dieser Seite folgt – gleicher Durchmesser, gleiche Teilung. Ein Netz, wie es verlegt wird. Die Suche rechnet schon waehrend des Suchens damit: liegt y aussen, kostet ihr Durchmesser x die statische Hoehe.
-- `automatik_teilungen: List[float] = bereich(heisst='Teilung', einheit=MM, ueber=0.0, fabrik=lambda: [150.…` – Teilungen, die es versucht. Grundbewehrung und Zulage teilen sich eine. Jede ueber null – das Feld der Oberflaeche liest die Grenze von hier. Vorgabe ist die eine uebliche. Wer mehrere angibt, bekommt die mit der kleinsten Stahlflaeche – das kostet aber je Teilung einen ganzen Suchlauf, und meistens steht die Teilung ohnehin fest.
-- `automatik_mindestdurchmesser: float = bereich(10.0, heisst='Mindestdurchmesser', einheit=MM, ab=0.0)` – Duennster Stab, den die Suche einbaut – in mm. Die Grundbewehrung jeder Lage hat ihn mindestens, in x wie in y; die Zulage darf fehlen. Null heisst: kein Mindestdurchmesser, eine Lage darf auch leer bleiben.
+- `automatik_teilungen: List[float] = bereich(heisst=T('Teilung'), einheit=MM, ueber=0.0, fabrik=lambda: [1…` – Teilungen, die es versucht. Grundbewehrung und Zulage teilen sich eine. Jede ueber null – das Feld der Oberflaeche liest die Grenze von hier. Vorgabe ist die eine uebliche. Wer mehrere angibt, bekommt die mit der kleinsten Stahlflaeche – das kostet aber je Teilung einen ganzen Suchlauf, und meistens steht die Teilung ohnehin fest.
+- `automatik_mindestdurchmesser: float = bereich(10.0, heisst=T('Mindestdurchmesser'), einheit=MM, ab=0.0)` – Duennster Stab, den die Suche einbaut – in mm. Die Grundbewehrung jeder Lage hat ihn mindestens, in x wie in y; die Zulage darf fehlen. Null heisst: kein Mindestdurchmesser, eine Lage darf auch leer bleiben.
 - `automatik_grenze: ObergrenzeEintrag = teil(ObergrenzeEintrag, heisst='Bewehrung suchen, Obergrenze')` – Mehr Querschnitt bekommt keine x-Lage von der Suche – in allen Modi, auch beim Optimieren der Plattendicke. Vorgabe ⌀30@150, 4712 mm²/m.
-- `automatik_mindestdicke: float = bereich(150.0, heisst='Mindestdicke', einheit=MM, ueber=0.0)` – Duenner sucht die Dickenoptimierung keine Platte – in mm.
+- `automatik_mindestdicke: float = bereich(150.0, heisst=T('Mindestdicke'), einheit=MM, ueber=0.0)` – Duenner sucht die Dickenoptimierung keine Platte – in mm.
 - `automatik_querkraft: bool = False` – Ob auch die Buegel gesucht werden.
-- `automatik_querkraft_teilungen: List[float] = bereich(heisst='Bügelteilung', einheit=MM, ueber=0.0, fabrik=lambda: …`
+- `automatik_querkraft_teilungen: List[float] = bereich(heisst=T('Bügelteilung'), einheit=MM, ueber=0.0, fabrik=lambd…`
 - `lagen: List[LageEintrag] = field(default_factory=list)` – Genau vier, Index 0 = 1. Lage (unterste). Fehlen welche, sind sie leer.
 - `richtung_lage1: Richtung = Richtung.Y` – Richtung der 1. Lage; die 2. bekommt die Gegenrichtung. Vorgabe y, damit x auf der 2. und 3. Lage liegt – innen. Das ist der unguenstigere Fall und der haeufigere: die Tragrichtung liegt selten zu unterst, weil die Querrichtung darunter durchlaeuft. Wer es anders verlegt, stellt es um.
 - `richtung_lage4: Richtung = Richtung.Y` – Richtung der 4. Lage; die 3. bekommt die Gegenrichtung.

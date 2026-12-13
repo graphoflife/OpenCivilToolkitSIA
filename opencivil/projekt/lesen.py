@@ -48,6 +48,7 @@ import dataclasses
 import math
 from typing import Any, Dict, Iterable, Iterator, Mapping
 
+from opencivil.core.sprache import T
 from opencivil.projekt.felder import (
     KEINE, art_von, bereiche_der_felder, im_ort, ist_wahl, typen_der_felder, vorgabe_von,
 )
@@ -76,8 +77,8 @@ def lesen(cls: type, roh: Any, wo: str, basis: Any = None) -> Any:
         felder_pruefen(roh, wo)
         return roh
     if not isinstance(roh, Mapping):
-        raise ProjektFehler(f"hier gehört ein Eintrag mit Feldern hin, "
-                            f"nicht {_zeigen(roh)}.", wo=wo)
+        raise ProjektFehler(T("hier gehört ein Eintrag mit Feldern hin, nicht {gelesen}.",
+                              gelesen=_zeigen(roh)), wo=wo)
     felder = {f.name: f for f in dataclasses.fields(cls) if f.init}
     for schluessel in roh:
         if schluessel not in felder:
@@ -89,7 +90,7 @@ def lesen(cls: type, roh: Any, wo: str, basis: Any = None) -> Any:
         if name in roh:
             werte[name] = _wert_lesen(roh[name], typen[name], wo, f, vorbild)
         elif vorbild is KEINE:
-            raise ProjektFehler(f"das Feld '{name}' fehlt.", wo=wo)
+            raise ProjektFehler(T("das Feld '{name}' fehlt.", name=name), wo=wo)
         elif basis is not None:
             werte[name] = copy.deepcopy(vorbild)
     eintrag = cls(**werte)
@@ -113,7 +114,8 @@ def _wert_lesen(roh: Any, typ: Any, wo: str, f: dataclasses.Field, vorbild: Any)
         return lesen(innen, roh, ort_unter(wo, im_ort(f)), basis)
     if art == "liste":
         if not isinstance(roh, list):
-            raise ProjektFehler(f"'{f.name}' muss eine Liste sein, nicht {_zeigen(roh)}.",
+            raise ProjektFehler(T("'{f.name}' muss eine Liste sein, nicht {gelesen}.",
+                                  f=f, gelesen=_zeigen(roh)),
                                 wo=wo)
         innere, _ = art_von(innen)
         if innere == "eintrag":
@@ -122,8 +124,8 @@ def _wert_lesen(roh: Any, typ: Any, wo: str, f: dataclasses.Field, vorbild: Any)
         return [_zahl_lesen(element, innen) for element in roh]
     if art == "zuordnung":
         if not isinstance(roh, Mapping):
-            raise ProjektFehler(f"'{f.name}' muss eine Zuordnung sein, "
-                                f"nicht {_zeigen(roh)}.", wo=wo)
+            raise ProjektFehler(T("'{f.name}' muss eine Zuordnung sein, nicht {gelesen}.",
+                                  f=f, gelesen=_zeigen(roh)), wo=wo)
         return {schluessel: _zahl_lesen(wert, innen) for schluessel, wert in roh.items()}
     return _zahl_lesen(roh, typ)
 
@@ -167,26 +169,34 @@ def _wert_pruefen(wert: Any, typ: Any, f: dataclasses.Field, wo: str, tief: bool
         return
     if art == "liste":
         if not isinstance(wert, list):
-            raise ProjektFehler(f"'{f.name}' muss eine Liste sein, nicht {_zeigen(wert)}.",
+            raise ProjektFehler(T("'{f.name}' muss eine Liste sein, nicht {gelesen}.",
+                                  f=f, gelesen=_zeigen(wert)),
                                 wo=wo)
         innere, _ = art_von(innen)
         for i, element in enumerate(wert):
             if innere != "eintrag":
                 _blatt_pruefen(element, innen, f, wo)
             elif not isinstance(element, innen):
-                raise ProjektFehler(f"in '{f.name}' gehört ein {innen.__name__} hin, "
-                                    f"nicht {_zeigen(element)}.", wo=wo)
+                raise ProjektFehler(T("in '{f.name}' gehört ein {innen.__name__} hin, nicht "
+                                      "{gelesen}.",
+                                      f=f, innen=innen, gelesen=_zeigen(element)), wo=wo)
             elif tief:
                 felder_pruefen(element, gebauter_ort(element, wo, f.name, i))
         return
     if art == "zuordnung":
         if not isinstance(wert, dict) or not all(isinstance(k, str) for k in wert):
-            raise ProjektFehler(f"'{f.name}' muss eine Zuordnung sein, "
-                                f"nicht {_zeigen(wert)}.", wo=wo)
+            raise ProjektFehler(T("'{f.name}' muss eine Zuordnung sein, nicht {gelesen}.",
+                                  f=f, gelesen=_zeigen(wert)), wo=wo)
         for schluessel, element in wert.items():
             _blatt_pruefen(element, innen, f, ort_unter(wo, f"{f.name} '{schluessel}'"))
         return
     _blatt_pruefen(wert, typ, f, wo)
+
+
+def _nicht_moeglich(wert: Any, f: dataclasses.Field, moeglich: Any) -> str:
+    """«'x' gibt es als 'art' nicht. Möglich sind: …» -- für eine Wahl."""
+    return T("{wert} gibt es als '{f.name}' nicht. Möglich sind: {moeglich}.", wert=_zeigen(wert),
+             f=f, moeglich=", ".join(str(m) for m in moeglich))
 
 
 def _blatt_pruefen(wert: Any, typ: Any, f: dataclasses.Field, wo: str) -> None:
@@ -194,34 +204,34 @@ def _blatt_pruefen(wert: Any, typ: Any, f: dataclasses.Field, wo: str) -> None:
     if ist_wahl(typ):
         moeglich = f.metadata.get("wahl") or tuple(typ)
         if not isinstance(wert, typ) or wert not in moeglich:
-            raise ProjektFehler(f"{_zeigen(wert)} gibt es als '{f.name}' nicht. "
-                                f"Möglich sind: {', '.join(str(m) for m in moeglich)}.", wo=wo)
+            raise ProjektFehler(_nicht_moeglich(wert, f, moeglich), wo=wo)
         return
     if typ is str:
         if not isinstance(wert, str):
-            raise ProjektFehler(f"'{f.name}' muss ein Text sein, nicht {_zeigen(wert)}.",
+            raise ProjektFehler(T("'{f.name}' muss ein Text sein, nicht {gelesen}.",
+                                  f=f, gelesen=_zeigen(wert)),
                                 wo=wo)
         if not wert and vorgabe_von(f) is KEINE and not _ist_name(f):
             raise ProjektFehler(f"'{f.name}' darf nicht leer sein.", wo=wo)
     elif typ is bool:
         if not isinstance(wert, bool):
-            raise ProjektFehler(f"'{f.name}' ist ein Schalter, true oder false – "
-                                f"nicht {_zeigen(wert)}.", wo=wo)
+            raise ProjektFehler(T("'{f.name}' ist ein Schalter, true oder false – nicht "
+                                  "{gelesen}.", f=f, gelesen=_zeigen(wert)), wo=wo)
     elif typ is int:
         if isinstance(wert, float) and math.isfinite(wert) and "bereich" in f.metadata:
             raise ProjektFehler(f.metadata["bereich"].grund_ganz(wert), wo=wo)
         if isinstance(wert, bool) or not isinstance(wert, int):
-            raise ProjektFehler(f"'{f.name}' muss eine ganze Zahl sein, "
-                                f"nicht {_zeigen(wert)}.", wo=wo)
+            raise ProjektFehler(T("'{f.name}' muss eine ganze Zahl sein, nicht {gelesen}.",
+                                  f=f, gelesen=_zeigen(wert)), wo=wo)
     elif typ is float:
         if isinstance(wert, bool) or not isinstance(wert, (int, float)) \
                 or not math.isfinite(wert):
-            raise ProjektFehler(f"'{f.name}' muss eine Zahl sein, nicht {_zeigen(wert)}.",
+            raise ProjektFehler(T("'{f.name}' muss eine Zahl sein, nicht {gelesen}.",
+                                  f=f, gelesen=_zeigen(wert)),
                                 wo=wo)
     moeglich = f.metadata.get("wahl")
     if moeglich is not None and wert not in moeglich:
-        raise ProjektFehler(f"{_zeigen(wert)} gibt es als '{f.name}' nicht. "
-                            f"Möglich sind: {', '.join(str(m) for m in moeglich)}.", wo=wo)
+        raise ProjektFehler(_nicht_moeglich(wert, f, moeglich), wo=wo)
 
 
 def inhalt_pruefen(eintrag: Any, wo: str, ohne: Iterable[str] = ()) -> None:
@@ -257,7 +267,7 @@ def widersprueche(eintrag: Any, wo: str, ohne: Iterable[str] = ()) -> Iterator[P
     Bis 2026-12-11 hielt die Pruefung beim ersten an.
     """
     if any(_ist_name(f) for f in dataclasses.fields(eintrag)) and not eintrag.name.strip():
-        yield ProjektFehler("noch kein Name.", wo=wo)
+        yield ProjektFehler(T("noch kein Name."), wo=wo)
     bereiche = bereiche_der_felder(type(eintrag))
     for f in dataclasses.fields(eintrag):
         if f.name in ohne:
@@ -266,8 +276,8 @@ def widersprueche(eintrag: Any, wo: str, ohne: Iterable[str] = ()) -> Iterator[P
         bereich_ = f.metadata.get("bereich")
         teile = wert if isinstance(wert, list) else [wert]
         if bereich_ is not None and not teile:
-            yield ProjektFehler(f"{bereich_.heisst}: noch keine Zahl – es braucht "
-                                f"mindestens eine.", wo=wo)
+            yield ProjektFehler(T("{bereich_.heisst}: noch keine Zahl – es braucht mindestens "
+                                  "eine.", bereich_=bereich_), wo=wo)
         for i, teil in enumerate(teile):
             if dataclasses.is_dataclass(teil):
                 yield from widersprueche(teil, gebauter_ort(teil, wo, f.name, i) if teile is wert

@@ -1,5 +1,5 @@
 ---
-erzeugt: 210bee5d55f5
+erzeugt: 5c6f71e22f87
 art: modul
 tags: [modul]
 ---
@@ -100,6 +100,7 @@ kein anderer.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.datenfassung]]
 - [[opencivil.projekt.meldung]]
 

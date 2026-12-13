@@ -71,10 +71,10 @@ class SchubflussfallEintrag(Beschreibung, JeMaterial):
     IM_ORT = T("Schubfluss")
 
     name: str
-    N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
+    N_Ed: float = bereich(0.0, heisst=T("Normalkraft N_Ed"), einheit=KN)
     V_z_Ed: float = bereich(0.0, heisst="Querkraft V_z,Ed", einheit=KN)
     M_y_Ed: float = bereich(0.0, heisst="Moment M_y,Ed", einheit=KNM)
-    kriechzahl: float = bereich(0.0, heisst="Kriechzahl φ", ab=0.0)
+    kriechzahl: float = bereich(0.0, heisst=T("Kriechzahl φ"), ab=0.0)
     werkstoffsaetze: Dict[str, Werkstoffsatz] = je_material(Werkstoffsatz.BEMESSUNG)
     rechenarten: Dict[str, Rechenart] = je_material(Rechenart.PARABEL, FASERARTEN)
     holzrechnungen: Dict[str, Holzrechnung] = je_material(Holzrechnung.LINEAR)

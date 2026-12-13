@@ -54,7 +54,8 @@ def _psi(achse: str) -> Any:
     liegt ein Fall, an dessen ψ niemand denkt, auf der sicheren Seite
     (Benutzer, 2026-11-27).
     """
-    return bereich(1.0, heisst=f"Verhältnis der Endmomente ψ_{achse}", ab=-1.0, bis=1.0)
+    return bereich(1.0, heisst=T("Verhältnis der Endmomente ψ_{achse}", achse=achse), ab=-1.0,
+                   bis=1.0)
 
 
 def _laenge(heisst: str) -> Any:
@@ -69,7 +70,7 @@ class QAStabilitaetEintrag(Beschreibung):
     IM_ORT = T("Stabilitätsnachweis")
 
     name: str
-    N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed (Druck negativ)", einheit=KN, bis=0.0)
+    N_Ed: float = bereich(0.0, heisst=T("Normalkraft N_Ed (Druck negativ)"), einheit=KN, bis=0.0)
     """Druck negativ -- Zug traegt der Querschnitt, das prueft die Tragsicherheit."""
 
     M_y_Ed: float = bereich(0.0, heisst="Moment M_y,Ed", einheit=KNM)
@@ -80,11 +81,11 @@ class QAStabilitaetEintrag(Beschreibung):
 
     psi_y: float = _psi("y")
     psi_z: float = _psi("z")
-    L_K_y: float = _laenge("Knicklänge L_K,y")
+    L_K_y: float = _laenge(T("Knicklänge L_K,y"))
     """Fuer das Knicken um y."""
 
-    L_K_z: float = _laenge("Knicklänge L_K,z")
-    L_D: float = _laenge("Kipplänge L_D")
+    L_K_z: float = _laenge(T("Knicklänge L_K,z"))
+    L_D: float = _laenge(T("Kipplänge L_D"))
     """
     Der Abstand der Punkte, an denen der Druckgurt seitlich gehalten ist --
     beim Holz ``a`` in (41), der Abstand der seitlichen Halterungen.
@@ -93,11 +94,11 @@ class QAStabilitaetEintrag(Beschreibung):
     stossartig: bool = False
     """Nur beim Holz: η_t = 1.4 bei stossartiger Einwirkung (SIA 265:2012, 2.2.6)."""
 
-    staendig: float = bereich(100.0, heisst="Ständiger Anteil N_G,Ed/N_Ed", einheit=PROZENT,
+    staendig: float = bereich(100.0, heisst=T("Ständiger Anteil N_G,Ed/N_Ed"), einheit=PROZENT,
                               ab=0.0, bis=100.0)
     """Nur im Verbund: welcher Teil der Normalkraft staendig wirkt und kriecht (SIA 264, (19))."""
 
-    L: float = _laenge("Stützenlänge L")
+    L: float = _laenge(T("Stützenlänge L"))
     """
     Nur im Verbund: die Laenge der Stuetze zwischen ihren Enden -- fuer ``k``
     (24) und die Ersatzimperfektion der Tabelle 7.
@@ -122,11 +123,11 @@ class QAStabilitaetEintrag(Beschreibung):
 STABILE = (Bauweise.STAHL, Bauweise.HOLZ, Bauweise.VERBUND)
 
 #: Was hinter einer Knick- oder Kipplänge steht.
-GEHALTEN = "null: gehalten"
+GEHALTEN = T("null: gehalten")
 
 #: Was hinter ψ steht (:func:`_psi`).
-PSI_HINWEIS = ("konstantes Moment, Querlast oder verschieblich: 1. Die Vorgabe 1 ist der "
-               "ungünstigste Wert")
+PSI_HINWEIS = (T("konstantes Moment, Querlast oder verschieblich: 1. Die Vorgabe 1 ist der "
+                 "ungünstigste Wert"))
 
 
 def _spalte(kurz: str, zeichen: str, beschreibung: str, schritt: float, hinweis: str = "", *,
@@ -146,30 +147,36 @@ def _spalten(bauweise: Bauweise, einachsig: bool) -> Tuple[Feld, ...]:
     heisst dort etwas: gehalten, nichts ständig, ein dreieckiges Moment.
     """
     holz, verbund = bauweise is Bauweise.HOLZ, bauweise is Bauweise.VERBUND
-    spalten: List[Feld] = [_spalte("N_Ed", "N_{Ed}", "Normalkraft", 50, "Druck negativ", leer=0.0)]
+    spalten: List[Feld] = [_spalte("N_Ed", "N_{Ed}", T("Normalkraft"), 50, T("Druck negativ"),
+                                   leer=0.0)]
     if verbund:
-        spalten.append(_spalte("staendig", "N_{G}/N", "Ständiger Anteil der Normalkraft N_G,Ed/N_Ed",
-                               10, "er kriecht", referenz="SIA 264, (19)"))
-    spalten += [_spalte(f"L_K_{a}", f"L_{{K,{a}}}", f"Knicklänge um {a}", 0.5, GEHALTEN) for a in "yz"]
+        spalten.append(_spalte("staendig", "N_{G}/N",
+                               T("Ständiger Anteil der Normalkraft N_G,Ed/N_Ed"),
+                               10, T("er kriecht"), referenz="SIA 264, (19)"))
+    spalten += [_spalte(f"L_K_{a}", f"L_{{K,{a}}}", T("Knicklänge um {a}", a=a), 0.5,
+                        GEHALTEN) for a in "yz"]
     if verbund:
-        spalten.append(_spalte("L", "L", "Länge der Stütze zwischen ihren seitlich gehaltenen Enden",
-                               0.5, "für k (24) und die Imperfektion"))
+        spalten.append(_spalte("L", "L",
+                               T("Länge der Stütze zwischen ihren seitlich gehaltenen Enden"), 0.5,
+                               T("für k (24) und die Imperfektion")))
     else:
-        wo = ("Abstand der seitlichen Halterungen" if holz
-              else "Abstand der Punkte, an denen der Druckgurt seitlich gehalten ist")
-        spalten.append(_spalte("L_D", "L_D", f"Kipplänge: {wo}", 0.5, GEHALTEN))
-    for achse, zug in (("y", "unten"), ("z", "links"))[:1 if einachsig else 2]:
+        wo = (T("Abstand der seitlichen Halterungen") if holz
+              else T("Abstand der Punkte, an denen der Druckgurt seitlich gehalten ist"))
+        spalten.append(_spalte("L_D", "L_D", T("Kipplänge: {wo}", wo=wo), 0.5, GEHALTEN))
+    for achse, zug in (("y", T("positiv: Zug unten")),
+                       ("z", T("positiv: Zug links")))[:1 if einachsig else 2]:
         spalten.append(_spalte(f"M_{achse}_Ed", f"M_{{{achse},Ed}}",
-                               f"Grösstes Moment 1. Ordnung um {achse} im Stab", 10,
-                               f"positiv: Zug {zug}", leer=0.0))
+                               T("Grösstes Moment 1. Ordnung um {achse} im Stab", achse=achse), 10,
+                               zug, leer=0.0))
         if not holz:
             spalten.append(_spalte(f"psi_{achse}", rf"\psi_{achse}",
-                                   f"Verhältnis der Endmomente um {achse}, −1 bis 1", 0.25, PSI_HINWEIS))
+                                   T("Verhältnis der Endmomente um {achse}, −1 bis 1", achse=achse),
+                                   0.25, PSI_HINWEIS))
     return tuple(spalten)
 
 
 # Die Spalten eines Falls je Bauweise und danach, ob die Analyse einachsig
 # ist -- die Maske gibt beides aus der Analyse (``qa_stabilitaet.js``).
 QAStabilitaetEintrag.VORGABEN = (
-    Gruppe("Fall", _spalten, nach=("bauweise", "einachsig"),
+    Gruppe(T("Fall"), _spalten, nach=("bauweise", "einachsig"),
            stellungen=(("bauweise", STABILE), ("einachsig", (True, False)))),)

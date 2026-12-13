@@ -1,5 +1,5 @@
 ---
-erzeugt: 1c071a6b9c95
+erzeugt: 6e24c940c740
 art: modul
 tags: [modul]
 ---
@@ -85,6 +85,7 @@ braucht, was für das Erdbeben gewählt ist, nur mit Erdbeben.
 - [[opencivil.boeschung.nachweis]]
 - [[opencivil.boeschung.unendlich]]
 - [[opencivil.boeschung.werk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]
 - [[opencivil.projekt.aufbau.zeichnung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8934a26953e8
+erzeugt: 40b8f50b56e0
 art: modul
 tags: [modul]
 ---
@@ -144,8 +144,8 @@ für beide. Womit er trägt, erbt er von
 [[opencivil.projekt.boden#Festigkeitswerte|Festigkeitswerte]], wie Pfahl und
 Grundbruch; die Raumlasten sind die der Böschung.
 
-- `gamma: float = bereich(20.0, heisst='Raumlast γ', einheit=KN_PRO_M3, ueber=0.0, bis_…` – Über dem Grundwasser, feucht.
-- `gamma_g: float = bereich(21.0, heisst='Raumlast gesättigt γ_g', einheit=KN_PRO_M3, ueb…` – Unter dem Grundwasser.
+- `gamma: float = bereich(20.0, heisst=T('Raumlast γ'), einheit=KN_PRO_M3, ueber=0.0, b…` – Über dem Grundwasser, feucht.
+- `gamma_g: float = bereich(21.0, heisst=T('Raumlast gesättigt γ_g'), einheit=KN_PRO_M3, …` – Unter dem Grundwasser.
 
 ### BoeschungsschichtEintrag
 
@@ -170,10 +170,10 @@ Die unendlich lange Böschung: wie steil der Hang ist, wie tief die
 Gleitfläche liegt, ob und wie tief Wasser parallel zum Hang strömt, und
 sein Boden – siehe Dateikopf.
 
-- `alpha: float = bereich(20.0, heisst='Neigung α', einheit=GRAD, ueber=0.0, unter=90.0…`
-- `t: float = bereich(3.0, heisst='Tiefe der Gleitfläche t', einheit=M, ueber=0.0, …` – Lotrecht unter dem Gelände.
+- `alpha: float = bereich(20.0, heisst=T('Neigung α'), einheit=GRAD, ueber=0.0, unter=9…`
+- `t: float = bereich(3.0, heisst=T('Tiefe der Gleitfläche t'), einheit=M, ueber=0.…` – Lotrecht unter dem Gelände.
 - `grundwasser: Hangwasser = Hangwasser.OHNE`
-- `t_w: float = bereich(1.0, heisst='Tiefe des Grundwasserspiegels t_w', einheit=M, a…` – Lotrecht unter dem Gelände – nur mit hangparallelem Wasser gebraucht.
+- `t_w: float = bereich(1.0, heisst=T('Tiefe des Grundwasserspiegels t_w'), einheit=M…` – Lotrecht unter dem Gelände – nur mit hangparallelem Wasser gebraucht.
 
 ### GrundwasserEintrag
 
@@ -211,7 +211,7 @@ Ein Gleitkreis von Hand: sein Mittelpunkt, ein Knoten, und sein Radius
 
 - `kennung: str = ''`
 - `knoten: str = ''`
-- `r: float = bereich(10.0, heisst='Radius r', einheit=M, ueber=0.0, zeichen='r')`
+- `r: float = bereich(10.0, heisst=T('Radius r'), einheit=M, ueber=0.0, zeichen='r')`
 - `ausschliessen: bool = False` – Ob sein Gleitkörper aus der Suche fällt, samt jedem, der zur Hälfte oder mehr in ihm liegt.
 
 ### GleitpolygonEintrag
@@ -239,12 +239,12 @@ Mittelpunkte je Richtung und der Bereich seiner Radien – siehe Dateikopf.
 
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
-- `n_x: int = bereich(10, heisst='Mittelpunkte in x', ab=1, bis=HOECHSTENS, zeichen…`
-- `n_y: int = bereich(10, heisst='Mittelpunkte in y', ab=1, bis=HOECHSTENS, zeichen…`
-- `r_min: float = bereich(5.0, heisst='Kleinster Radius r_min', einheit=M, ueber=0.0, b…`
-- `r_max: float = bereich(15.0, heisst='Grösster Radius r_max', einheit=M, ueber=0.0, z…`
-- `n_r: int = bereich(11, heisst='Radien je Mittelpunkt', ab=1, bis=HOECHSTENS, zei…`
-- `t_min: float = bereich(0.5, heisst='Kleinste Tiefe eines Gleitkörpers t_min', einhei…`
+- `n_x: int = bereich(10, heisst=T('Mittelpunkte in x'), ab=1, bis=HOECHSTENS, zeic…`
+- `n_y: int = bereich(10, heisst=T('Mittelpunkte in y'), ab=1, bis=HOECHSTENS, zeic…`
+- `r_min: float = bereich(5.0, heisst=T('Kleinster Radius r_min'), einheit=M, ueber=0.0…`
+- `r_max: float = bereich(15.0, heisst=T('Grösster Radius r_max'), einheit=M, ueber=0.0…`
+- `n_r: int = bereich(11, heisst=T('Radien je Mittelpunkt'), ab=1, bis=HOECHSTENS, …`
+- `t_min: float = bereich(0.5, heisst=T('Kleinste Tiefe eines Gleitkörpers t_min'), ein…`
 - `suchen: bool = True` – Ob die Suche vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschiebt.
 - `polygon: bool = True` – Ob vom gefundenen Kreis aus ein ungünstigeres Gleitpolygon gesucht wird, nach Janbu.
 
@@ -260,7 +260,7 @@ Eine Last auf dem Gelände, von Knoten zu Knoten: sie wirkt lotrecht zwischen de
 - `kennung: str = ''`
 - `von: str = ''`
 - `bis: str = ''`
-- `q: float = bereich(10.0, heisst='Last q', einheit=KPA, ab=0.0, zeichen='q')`
+- `q: float = bereich(10.0, heisst=T('Last q'), einheit=KPA, ab=0.0, zeichen='q')`
 - `art: Lastart = Lastart.VERAENDERLICH`
 
 ### BoeschungswandEintrag
@@ -278,9 +278,9 @@ oder von Hand, R_d.
 - `von: str = ''`
 - `bis: str = ''`
 - `widerstand: Wandwiderstand = Wandwiderstand.GERECHNET`
-- `M_Rd: float = bereich(300.0, heisst='Biegewiderstand M_Rd', einheit=KNM_PRO_M, ab=0…`
-- `V_Rd: float = bereich(500.0, heisst='Querkraftwiderstand V_Rd', einheit=KN_PRO_M, a…`
-- `R_d: float = bereich(100.0, heisst='Widerstand R_d', einheit=KN_PRO_M, ab=0.0, zei…`
+- `M_Rd: float = bereich(300.0, heisst=T('Biegewiderstand M_Rd'), einheit=KNM_PRO_M, a…`
+- `V_Rd: float = bereich(500.0, heisst=T('Querkraftwiderstand V_Rd'), einheit=KN_PRO_M…`
+- `R_d: float = bereich(100.0, heisst=T('Widerstand R_d'), einheit=KN_PRO_M, ab=0.0, …`
 
 ### BoeschungsankerEintrag
 
@@ -295,12 +295,12 @@ Verankerungskörpers (`bis`) – im Schnitt eine Reihe, s auseinander.
 - `kennung: str = ''`
 - `von: str = ''`
 - `bis: str = ''`
-- `P_0: float = bereich(300.0, heisst='Festsetzkraft P_0', einheit=KN, ab=0.0, zeiche…`
-- `gamma_A: float = bereich(1.0, heisst='Ankerkraftbeiwert γ_A', ueber=0.0, zeichen='γ_A')`
-- `R_k: float = bereich(600.0, heisst='Tragwiderstand R_k', einheit=KN, ab=0.0, zeich…`
-- `gamma_M: float = bereich(1.35, heisst='Widerstandsbeiwert γ_M', ab=1.35, zeichen='γ_M')` – Nie unter 1.35: Gl. (57).
-- `abstand: float = bereich(2.0, heisst='Abstand der Anker s', einheit=M, ueber=0.0, zeic…`
-- `l_v: float = bereich(5.0, heisst='Länge des Verankerungskörpers l_v', einheit=M, u…`
+- `P_0: float = bereich(300.0, heisst=T('Festsetzkraft P_0'), einheit=KN, ab=0.0, zei…`
+- `gamma_A: float = bereich(1.0, heisst=T('Ankerkraftbeiwert γ_A'), ueber=0.0, zeichen='γ…`
+- `R_k: float = bereich(600.0, heisst=T('Tragwiderstand R_k'), einheit=KN, ab=0.0, ze…`
+- `gamma_M: float = bereich(1.35, heisst=T('Widerstandsbeiwert γ_M'), ab=1.35, zeichen='γ…` – Nie unter 1.35: Gl. (57).
+- `abstand: float = bereich(2.0, heisst=T('Abstand der Anker s'), einheit=M, ueber=0.0, z…`
+- `l_v: float = bereich(5.0, heisst=T('Länge des Verankerungskörpers l_v'), einheit=M…`
 
 ### BoeschungEintrag
 
@@ -331,18 +331,18 @@ Bauteile rechnen weiter.
 - `lasten: List[BoeschungslastEintrag] = field(default_factory=list)`
 - `waende: List[BoeschungswandEintrag] = field(default_factory=list)`
 - `anker: List[BoeschungsankerEintrag] = field(default_factory=list)`
-- `hang: HangEintrag = teil(HangEintrag, heisst='Hang')` – Die unendlich lange Böschung – nur mit `art` «unendlich» gerechnet.
+- `hang: HangEintrag = teil(HangEintrag, heisst=T('Hang'))` – Die unendlich lange Böschung – nur mit `art` «unendlich» gerechnet.
 - `verfahren: Lamellenverfahren = einer_von(KREISVERFAHREN, Lamellenverfahren.BISHOP)` – Wie ein Gleitkreis gerechnet wird – ein Gleitpolygon nach Janbu.
-- `gamma_phi: float = bereich(1.2, heisst='Partialfaktor γ_φ', ueber=0.0)`
-- `gamma_c: float = bereich(1.5, heisst='Partialfaktor γ_c', ueber=0.0)`
-- `gamma_cu: float = bereich(1.5, heisst='Partialfaktor γ_cu', ueber=0.0)`
-- `gamma_Q: float = bereich(1.3, heisst='Lastbeiwert γ_Q', ueber=0.0)`
-- `gamma_R: float = bereich(1.0, heisst='Widerstandsbeiwert γ_R', ab=1.0)` – Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2.
+- `gamma_phi: float = bereich(1.2, heisst=T('Partialfaktor γ_φ'), ueber=0.0)`
+- `gamma_c: float = bereich(1.5, heisst=T('Partialfaktor γ_c'), ueber=0.0)`
+- `gamma_cu: float = bereich(1.5, heisst=T('Partialfaktor γ_cu'), ueber=0.0)`
+- `gamma_Q: float = bereich(1.3, heisst=T('Lastbeiwert γ_Q'), ueber=0.0)`
+- `gamma_R: float = bereich(1.0, heisst=T('Widerstandsbeiwert γ_R'), ab=1.0)` – Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2.
 - `wasser: str = materialfeld('fluessigkeit', wirkt=MIT_WASSER)` – Die Kennung des Grundwassers, einer Flüssigkeit – nur wo es wirkt ([[opencivil.projekt.boeschung#Konstanten|MIT_WASSER]]).
 - `erdbeben: Erdbeben = Erdbeben.OHNE` – Mit Erdbeben: am Standort ([[opencivil.projekt.erdbeben#Standortwerte|Standortwerte]]) mit q_a.
 - `q_a: Verhaltensbeiwert = Verhaltensbeiwert.Q_15`
-- `q_h: float = bereich(1.5, heisst='Beiwert q_h', ab=1.0)` – Nie unter 1.0: Tabelle 3 beginnt dort.
-- `psi_2: float = bereich(0.6, heisst='Beiwert ψ_2', ab=0.0, bis=1.0)`
+- `q_h: float = bereich(1.5, heisst=T('Beiwert q_h'), ab=1.0)` – Nie unter 1.0: Tabelle 3 beginnt dort.
+- `psi_2: float = bereich(0.6, heisst=T('Beiwert ψ_2'), ab=0.0, bis=1.0)`
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 
 #### BoeschungEintrag.unendlich_lang
@@ -443,7 +443,7 @@ Verankerungskörpers – als Stichwort `P_0` und `R_k` in kN,
 ## Konstanten
 
 - `HOECHSTENS = 30` – Wie viele Mittelpunkte je Richtung und Radien ein Suchraster höchstens hat – siehe Dateikopf.
-- `TEILE = (Teilart('gleitkreise', GleitkreisEintrag, 'G', 'Gleitkreis', 'Gleitk…` – Die Teile einer Böschung ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: der Gleitkreis zuerst – ein Klick auf seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt. Lasten, Wände, Anker, das Gleitpolygon und die Spiegel vor den Schichten: liegen sie auf einer ihrer Linien, trifft ein Klick sie. Das Suchraster zuletzt: eine Fläche trifft ein Klick nur, wo kein Punkt und keine Linie liegt.
+- `TEILE = (Teilart('gleitkreise', GleitkreisEintrag, 'G', T('Gleitkreis'), T('G…` – Die Teile einer Böschung ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: der Gleitkreis zuerst – ein Klick auf seinen Mittelpunkt wählt ihn, auch wo dieser auf einer Linie liegt. Lasten, Wände, Anker, das Gleitpolygon und die Spiegel vor den Schichten: liegen sie auf einer ihrer Linien, trifft ein Klick sie. Das Suchraster zuletzt: eine Fläche trifft ein Klick nur, wo kein Punkt und keine Linie liegt.
 - `MIT_WASSER = Wenn(({'art': (Boeschungsart.BELIEBIG,), 'grundwasser': (True,)}, {'a…` – Wann das Grundwasser einer Böschung wirkt: gezeichnet mit einem Grundwasserspiegel, als unendlich lange Böschung mit hangparallelem Wasser. Nur dort schützt es sein Material, nur dort steht seine Wahl in der Maske – bis 2026-12-11 baute boeschung.js die Regel nach.
 
 ## Braucht

@@ -43,7 +43,7 @@ class SchichtEintrag(Beschreibung):
     VORGABEN = JE_SCHICHT
 
     name: str
-    d: float = bereich(2.0, heisst="Dicke d", einheit=M, ueber=0.0)
+    d: float = bereich(2.0, heisst=T("Dicke d"), einheit=M, ueber=0.0)
     """Dicke der Schicht in m."""
 
     M_E: float = bereich(20.0, heisst="M_E", einheit=MN_PRO_M2, ueber=0.0)
@@ -64,30 +64,30 @@ class SetzungEintrag(BauteilEintrag):
     kennung: str
     name: str
 
-    B: float = bereich(1.0, heisst="Breite B", einheit=M, ueber=0.0)
+    B: float = bereich(1.0, heisst=T("Breite B"), einheit=M, ueber=0.0)
     """Breite des Fundaments in m."""
 
-    L: float = bereich(1.0, heisst="Länge L", einheit=M, ueber=0.0)
+    L: float = bereich(1.0, heisst=T("Länge L"), einheit=M, ueber=0.0)
     """Länge des Fundaments in m."""
 
     steifigkeit: Steifigkeit = Steifigkeit.STARR
     """Starr: gerechnet wird im Punkt K; schlaff: unter der Mitte (Kap. 8.10)."""
 
-    q_W: float = bereich(0.0, heisst="Pressung aus Wiederbelastung q_W", einheit=KN_PRO_M2,
+    q_W: float = bereich(0.0, heisst=T("Pressung aus Wiederbelastung q_W"), einheit=KN_PRO_M2,
                          ab=0.0)
     """Der Teil der Pressung in der Sohle, der den Boden nur wieder belastet, in kN/m²."""
 
-    q_E: float = bereich(0.0, heisst="Pressung aus Erstbelastung q_E", einheit=KN_PRO_M2,
+    q_E: float = bereich(0.0, heisst=T("Pressung aus Erstbelastung q_E"), einheit=KN_PRO_M2,
                          ab=0.0)
     """Der Teil, der darüber hinausgeht und den Boden zum ersten Mal belastet, in kN/m²."""
 
-    s_zul: float = bereich(20.0, heisst="Zulässige Setzung s_zul", einheit=MM, ueber=0.0)
+    s_zul: float = bereich(20.0, heisst=T("Zulässige Setzung s_zul"), einheit=MM, ueber=0.0)
     """
     Die Setzung, die das Fundament höchstens erfahren darf, in mm -- je
     Bauwerk festzulegen (SIA 267:2013, 8.5.4.1; Kap. 8.12).
     """
 
-    dz: float = bereich(0.5, heisst="Dicke der Teilschichten Δz_max", einheit=M, ueber=0.0)
+    dz: float = bereich(0.5, heisst=T("Dicke der Teilschichten Δz_max"), einheit=M, ueber=0.0)
     """Wie dick eine Teilschicht höchstens ist, in m -- jede Schicht wird so geteilt."""
 
     beschreibung: str = ""

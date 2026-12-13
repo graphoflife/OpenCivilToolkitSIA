@@ -1,5 +1,5 @@
 ---
-erzeugt: 58cd5c13a653
+erzeugt: 5f9fcaeab9bb
 art: modul
 tags: [modul]
 ---
@@ -73,17 +73,17 @@ Ein Fall von Knicken und Kippen – siehe Dateikopf. kN, kNm und m.
 
 - `IM_ORT = T('Stabilitätsnachweis')`
 - `name: str`
-- `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed (Druck negativ)', einheit=KN, b…` – Druck negativ – Zug traegt der Querschnitt, das prueft die Tragsicherheit.
+- `N_Ed: float = bereich(0.0, heisst=T('Normalkraft N_Ed (Druck negativ)'), einheit=KN…` – Druck negativ – Zug traegt der Querschnitt, das prueft die Tragsicherheit.
 - `M_y_Ed: float = bereich(0.0, heisst='Moment M_y,Ed', einheit=KNM)` – Das groesste Moment 1. Ordnung um y im Stab; positiv zieht es unten.
 - `M_z_Ed: float = bereich(0.0, heisst='Moment M_z,Ed', einheit=KNM)` – Das groesste um z; positiv zieht es links.
 - `psi_y: float = _psi('y')`
 - `psi_z: float = _psi('z')`
-- `L_K_y: float = _laenge('Knicklänge L_K,y')` – Fuer das Knicken um y.
-- `L_K_z: float = _laenge('Knicklänge L_K,z')`
-- `L_D: float = _laenge('Kipplänge L_D')` – Der Abstand der Punkte, an denen der Druckgurt seitlich gehalten ist – beim Holz `a` in (41), der Abstand der seitlichen Halterungen.
+- `L_K_y: float = _laenge(T('Knicklänge L_K,y'))` – Fuer das Knicken um y.
+- `L_K_z: float = _laenge(T('Knicklänge L_K,z'))`
+- `L_D: float = _laenge(T('Kipplänge L_D'))` – Der Abstand der Punkte, an denen der Druckgurt seitlich gehalten ist – beim Holz `a` in (41), der Abstand der seitlichen Halterungen.
 - `stossartig: bool = False` – Nur beim Holz: η_t = 1.4 bei stossartiger Einwirkung (SIA 265:2012, 2.2.6).
-- `staendig: float = bereich(100.0, heisst='Ständiger Anteil N_G,Ed/N_Ed', einheit=PROZENT…` – Nur im Verbund: welcher Teil der Normalkraft staendig wirkt und kriecht (SIA 264, (19)).
-- `L: float = _laenge('Stützenlänge L')` – Nur im Verbund: die Laenge der Stuetze zwischen ihren Enden – fuer `k` (24) und die Ersatzimperfektion der Tabelle 7.
+- `staendig: float = bereich(100.0, heisst=T('Ständiger Anteil N_G,Ed/N_Ed'), einheit=PROZ…` – Nur im Verbund: welcher Teil der Normalkraft staendig wirkt und kriecht (SIA 264, (19)).
+- `L: float = _laenge(T('Stützenlänge L'))` – Nur im Verbund: die Laenge der Stuetze zwischen ihren Enden – fuer `k` (24) und die Ersatzimperfektion der Tabelle 7.
 - `aktiv: bool = True` – Ob der Fall gerechnet wird. Ausgeschaltet bleibt er stehen.
 
 #### QAStabilitaetEintrag.stabfall
@@ -118,8 +118,8 @@ heisst dort etwas: gehalten, nichts ständig, ein dreieckiges Moment.
 ## Konstanten
 
 - `STABILE = (Bauweise.STAHL, Bauweise.HOLZ, Bauweise.VERBUND)` – Die Bauweisen, deren Stab knickt und kippt – je mit eigener Kachel.
-- `GEHALTEN = 'null: gehalten'` – Was hinter einer Knick- oder Kipplänge steht.
-- `PSI_HINWEIS = 'konstantes Moment, Querlast oder verschieblich: 1. Die Vorgabe 1 ist…` – Was hinter ψ steht ([[opencivil.projekt.stabilitaet#_psi|_psi]]).
+- `GEHALTEN = T('null: gehalten')` – Was hinter einer Knick- oder Kipplänge steht.
+- `PSI_HINWEIS = T('konstantes Moment, Querlast oder verschieblich: 1. Die Vorgabe 1 i…` – Was hinter ψ steht ([[opencivil.projekt.stabilitaet#_psi|_psi]]).
 
 ## Braucht
 

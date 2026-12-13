@@ -51,6 +51,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Callable, List, Mapping, Optional, Tuple
 
+from opencivil.core.sprache import T, meldung_von
 from opencivil.projekt import frueher
 from opencivil.projekt.meldung import ProjektFehler
 
@@ -117,8 +118,8 @@ def angegebene_datenfassung(roh: Any) -> int:
         return 0
     zahl = roh["datenfassung"]
     if not isinstance(zahl, int) or isinstance(zahl, bool) or zahl < 1:
-        raise ProjektFehler(f"'datenfassung' ist eine ganze Zahl ab 1, nicht "
-                            f"{json.dumps(zahl, ensure_ascii=False)}.")
+        raise ProjektFehler(T("'datenfassung' ist eine ganze Zahl ab 1, nicht {zahl}.",
+                              zahl=json.dumps(zahl, ensure_ascii=False)))
     return zahl
 
 
@@ -129,9 +130,10 @@ def datenfassung_von(roh: Any) -> int:
     """
     zahl = angegebene_datenfassung(roh)
     if zahl > DATENFASSUNG:
-        raise ProjektFehler(f"Diese Datei stammt aus einer neueren Fassung des Werkzeugs: sie hat "
-                            f"die Datenfassung {zahl}, diese Fassung liest bis {DATENFASSUNG}. "
-                            f"Bitte das Werkzeug aktualisieren.")
+        raise ProjektFehler(T("Diese Datei stammt aus einer neueren Fassung des Werkzeugs: sie "
+                              "hat die Datenfassung {zahl}, diese Fassung liest bis "
+                              "{DATENFASSUNG}. Bitte das Werkzeug aktualisieren.",
+                              zahl=zahl, DATENFASSUNG=DATENFASSUNG))
     return zahl
 
 
@@ -148,9 +150,11 @@ def hochbringen(roh: Any) -> Tuple[Any, List[str]]:
         try:
             roh, saetze = UEBERGAENGE[nach - 1].schritt(roh)
         except _UNERWARTET as fehler:
-            raise ProjektFehler(f"Die Datei lässt sich nicht in die Form von heute bringen: der "
-                                f"Schritt von Datenfassung {nach - 1} zu {nach} scheitert an ihr "
-                                f"({type(fehler).__name__}: {fehler}).") from fehler
+            raise ProjektFehler(T("Die Datei lässt sich nicht in die Form von heute bringen: der "
+                                  "Schritt von Datenfassung {von} zu {zu} scheitert an ihr "
+                                  "({art}: {fehler}).", von=nach - 1, zu=nach,
+                                  art=type(fehler).__name__,
+                                  fehler=meldung_von(fehler))) from fehler
         if not isinstance(roh, Mapping):
             break
         roh = {**roh, "datenfassung": nach}

@@ -80,8 +80,8 @@ class OeffnungEintrag(Beschreibung):
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
     sturz: Sturzart = Sturzart.BETON
-    h_St: float = bereich(200.0, heisst="Sturzhöhe h_St", einheit=MM, ueber=0.0)
-    a: float = bereich(150.0, heisst="Auflagerlänge a", einheit=MM, ueber=0.0)
+    h_St: float = bereich(200.0, heisst=T("Sturzhöhe h_St"), einheit=MM, ueber=0.0)
+    a: float = bereich(150.0, heisst=T("Auflagerlänge a"), einheit=MM, ueber=0.0)
     """Wie weit der Sturz auf jeder Seite auf dem Mauerwerk liegt."""
 
 
@@ -124,17 +124,17 @@ class WandquerlastEintrag(Standortwerte):
     kennung: str = ""
     lastfall: str = ""
     art: Querlastart = Querlastart.VON_HAND
-    wert: float = bereich(1.0, heisst="Querlast p", einheit=KN_PRO_M2, zeichen="p")
+    wert: float = bereich(1.0, heisst=T("Querlast p"), einheit=KN_PRO_M2, zeichen="p")
     """Von Hand: positiv zur Seite, von der aus man die Ansicht sieht."""
 
     q: Verhaltensbeiwert = Verhaltensbeiwert.Q_15
     """Mit welchem q das Gebäude im Erdbeben rechnet."""
 
-    z_a: float = bereich(1.5, heisst="Höhe über dem Fundament z_a", einheit=M, ab=0.0,
+    z_a: float = bereich(1.5, heisst=T("Höhe über dem Fundament z_a"), einheit=M, ab=0.0,
                          bis_feld="h", zeichen="z_a")
     """Bis zur Mitte der Wand, wo die Ersatzkraft angreift."""
 
-    h: float = bereich(3.0, heisst="Höhe des Gebäudes h", einheit=M, ueber=0.0, zeichen="h")
+    h: float = bereich(3.0, heisst=T("Höhe des Gebäudes h"), einheit=M, ueber=0.0, zeichen="h")
 
 
 #: Die Teile einer Wand (:class:`~opencivil.projekt.netz.Teilart`), in der
@@ -142,11 +142,11 @@ class WandquerlastEintrag(Standortwerte):
 #: Öffnung vor der Wand. Die Lasten heissen wie in der Decke. Die Querlast
 #: zeichnet man nicht: sie steht in einer Kachel unter der Zeichnung.
 TEILE = (
-    Teilart("punktlasten", WandpunktlastEintrag, "PL", "Punktlast", "Punktlasten", PUNKT),
-    Teilart("linienlasten", WandlinienlastEintrag, "LL", "Linienlast", "Linienlasten", LINIE),
-    Teilart("oeffnungen", OeffnungEintrag, "O", "Öffnung", "Öffnungen", FLAECHE),
-    Teilart("waende", WandEintrag, "W", "Wand", "Wände", FLAECHE),
-    Teilart("querlasten", WandquerlastEintrag, "QL", "Querlast", "Querlasten", None),
+    Teilart("punktlasten", WandpunktlastEintrag, "PL", T("Punktlast"), T("Punktlasten"), PUNKT),
+    Teilart("linienlasten", WandlinienlastEintrag, "LL", T("Linienlast"), T("Linienlasten"), LINIE),
+    Teilart("oeffnungen", OeffnungEintrag, "O", T("Öffnung"), T("Öffnungen"), FLAECHE),
+    Teilart("waende", WandEintrag, "W", T("Wand"), T("Wände"), FLAECHE),
+    Teilart("querlasten", WandquerlastEintrag, "QL", T("Querlast"), T("Querlasten"), None),
 )
 
 
@@ -176,7 +176,7 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     kennung: str
     name: str
     material: str = materialfeld("mauerwerk")
-    t: float = bereich(150.0, heisst="Dicke t_w", einheit=MM, ueber=0.0)
+    t: float = bereich(150.0, heisst=T("Dicke t_w"), einheit=MM, ueber=0.0)
     mauerung: Mauerung = Mauerung.EINSTEIN
     stossfugen: Stossfugen = Stossfugen.NICHT_VOLLFUGIG
     kopf: Halterung = Halterung.GELENKIG
@@ -189,19 +189,19 @@ class MauerwerkEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     anforderung: Anforderung = Anforderung.NORMAL
     """Welche Spalte der Tabelle 8 den Gebrauch begrenzt."""
 
-    h_0: float = bereich(200.0, heisst="Schichthöhe h_0", einheit=MM, ueber=0.0)
+    h_0: float = bereich(200.0, heisst=T("Schichthöhe h_0"), einheit=MM, ueber=0.0)
     """
     Wie hoch eine Lage ist, Stein und Lagerfuge: über sie summiert sich die
     Dehnung zur Rissbreite. 200 mm nach Vorgabe, nicht nachgeschlagen.
     """
 
     decke: Deckenauflager = Deckenauflager.INNEN
-    a_D: float = bereich(120.0, heisst="Einbindetiefe a_D", einheit=MM, ueber=0.0)
+    a_D: float = bereich(120.0, heisst=T("Einbindetiefe a_D"), einheit=MM, ueber=0.0)
     """Wie tief eine Decke, die teilweise aufliegt, von innen in die Aussenwand greift."""
 
-    l_St: float = bereich(300.0, heisst="Steinlänge l_St", einheit=MM, ueber=0.0)
-    ue: float = bereich(150.0, heisst="Überbindemass ü", einheit=MM, ab=0.0, bis_feld="l_St")
-    ue_q: float = bereich(60.0, heisst="Überbindemass quer ü_q", einheit=MM, ab=0.0)
+    l_St: float = bereich(300.0, heisst=T("Steinlänge l_St"), einheit=MM, ueber=0.0)
+    ue: float = bereich(150.0, heisst=T("Überbindemass ü"), einheit=MM, ab=0.0, bis_feld="l_St")
+    ue_q: float = bereich(60.0, heisst=T("Überbindemass quer ü_q"), einheit=MM, ab=0.0)
     """
     Nur im Verband. Steinlänge und Überbindemasse nach Vorgabe, nicht
     nachgeschlagen: ein Stein von 300 mm, halb versetzt.

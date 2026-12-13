@@ -71,8 +71,8 @@ class PfahlschichtEintrag(Festigkeitswerte):
     VORGABEN = JE_SCHICHT
 
     name: str
-    d: float = bereich(20.0, heisst="Dicke d", einheit=M, ueber=0.0)
-    gamma: float = bereich(20.0, heisst="Raumlast γ", einheit=KN_PRO_M3, ueber=0.0)
+    d: float = bereich(20.0, heisst=T("Dicke d"), einheit=M, ueber=0.0)
+    gamma: float = bereich(20.0, heisst=T("Raumlast γ"), einheit=KN_PRO_M3, ueber=0.0)
     mantel: Mantel = Mantel.RECHNEN
     q_s: float = bereich(50.0, heisst="q_s,k", einheit=KPA, ab=0.0)
     K: float = bereich(0.5, heisst="K", ab=0.0)
@@ -88,7 +88,7 @@ class PfahlschichtEintrag(Festigkeitswerte):
     Vorgabe, nicht nachgeschlagen.
     """
 
-    E_s: float = bereich(30.0, heisst="Verformungsmodul E_s,k", einheit=MN_PRO_M2, ueber=0.0)
+    E_s: float = bereich(30.0, heisst=T("Verformungsmodul E_s,k"), einheit=MN_PRO_M2, ueber=0.0)
 
 
 @dataclass
@@ -127,10 +127,10 @@ class PfahlEintrag(BauteilEintrag):
     stahl: str = materialfeld("betonstahl")
     """Kennung des Stahls: die Längsbewehrung des Bohrpfahls, das Tragglied des Mikropfahls."""
 
-    D: float = bereich(900.0, heisst="Durchmesser D", einheit=MM, ueber=0.0)
-    L: float = bereich(10.0, heisst="Länge L", einheit=M, ueber=0.0)
-    t_K: float = bereich(1.0, heisst="Tiefe des Kopfs t_K", einheit=M, ab=0.0)
-    t_w: float = bereich(0.0, heisst="Tiefe des Grundwassers t_w", einheit=M, ab=0.0)
+    D: float = bereich(900.0, heisst=T("Durchmesser D"), einheit=MM, ueber=0.0)
+    L: float = bereich(10.0, heisst=T("Länge L"), einheit=M, ueber=0.0)
+    t_K: float = bereich(1.0, heisst=T("Tiefe des Kopfs t_K"), einheit=M, ab=0.0)
+    t_w: float = bereich(0.0, heisst=T("Tiefe des Grundwassers t_w"), einheit=M, ab=0.0)
     wasser: str = materialfeld("fluessigkeit")
     """Kennung des Grundwassers, einer Flüssigkeit -- bis 2026-11-27 die Zahl γ_w."""
 
@@ -144,25 +144,25 @@ class PfahlEintrag(BauteilEintrag):
     Maske ab und prüft :meth:`regeln`. Aus der Grundlage zählt er nicht.
     """
 
-    R_ak: float = bereich(1000.0, heisst="R_a,k auf Druck", einheit=KN, ab=0.0)
+    R_ak: float = bereich(1000.0, heisst=T("R_a,k auf Druck"), einheit=KN, ab=0.0)
     R_ak_zug: float = bereich(500.0, heisst="R_a,k auf Zug", einheit=KN, ab=0.0)
     spitze: Spitze = Spitze.EINGEBEN
     abscheren: Abscheren = Abscheren.OERTLICH
     q_b: float = bereich(2000.0, heisst="q_b,k", einheit=KPA, ab=0.0)
 
     eta_i: float = bereich(0.8, heisst="η_i", ueber=0.0, bis=ETA_I_HOECHSTENS)
-    n: int = bereich(12, heisst="Zahl der Stäbe n", ab=1)
-    phi_l: float = bereich(20.0, heisst="⌀ der Stäbe", einheit=MM, ueber=0.0)
-    c: float = bereich(75.0, heisst="Überdeckung c", einheit=MM, ab=0.0)
-    phi_w: float = bereich(10.0, heisst="⌀ der Wendel", einheit=MM, ab=0.0)
-    s_w: float = bereich(150.0, heisst="Ganghöhe der Wendel s_w", einheit=MM, ueber=0.0)
+    n: int = bereich(12, heisst=T("Zahl der Stäbe n"), ab=1)
+    phi_l: float = bereich(20.0, heisst=T("⌀ der Stäbe"), einheit=MM, ueber=0.0)
+    c: float = bereich(75.0, heisst=T("Überdeckung c"), einheit=MM, ab=0.0)
+    phi_w: float = bereich(10.0, heisst=T("⌀ der Wendel"), einheit=MM, ab=0.0)
+    s_w: float = bereich(150.0, heisst=T("Ganghöhe der Wendel s_w"), einheit=MM, ueber=0.0)
     tragglied: Tragglied = Tragglied.ROHR
-    d_a: float = bereich(114.3, heisst="Aussendurchmesser d_a", einheit=MM, ueber=0.0)
-    t_r: float = bereich(10.0, heisst="Wanddicke t", einheit=MM, ueber=0.0)
-    dt: float = bereich(0.0, heisst="Abrostung Δt", einheit=MM, ab=0.0)
+    d_a: float = bereich(114.3, heisst=T("Aussendurchmesser d_a"), einheit=MM, ueber=0.0)
+    t_r: float = bereich(10.0, heisst=T("Wanddicke t"), einheit=MM, ueber=0.0)
+    dt: float = bereich(0.0, heisst=T("Abrostung Δt"), einheit=MM, ab=0.0)
 
     kopf: Kopf = Kopf.FREI
-    t_red: float = bereich(2.0, heisst="Tiefe der Abminderung t_red", einheit=M, ab=0.0)
+    t_red: float = bereich(2.0, heisst=T("Tiefe der Abminderung t_red"), einheit=M, ab=0.0)
     eta_tr: float = bereich(0.7, heisst="η_a,tr", ueber=0.0, bis=1.0)
     """
     Höchstens der Grenzwert einer Berechnung: R_tr,k wird immer aus den
@@ -223,7 +223,7 @@ class PfahlEintrag(BauteilEintrag):
 
     def fallnamen(self) -> List[Fallnamen]:
         """Die Namen der Kombinationen muessen sich unterscheiden."""
-        return [Fallnamen.aus("kombinationen", "Kombination", self.kombinationen)]
+        return [Fallnamen.aus("kombinationen", T("Kombination"), self.kombinationen)]
 
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
@@ -236,15 +236,15 @@ class PfahlEintrag(BauteilEintrag):
         """
         if self.umrechnung is Umrechnung.HAND and self.eta_a > self.grundlage.eta_grenze:
             yield ProjektFehler(
-                f"η_a = {self.eta_a:g} liegt über {self.grundlage.eta_grenze:g}, dem "
-                f"Grenzwert für «{self.grundlage.beschriftung}» ({self.grundlage.referenz}).",
+                T("η_a = {self.eta_a:g} liegt über {self.grundlage.eta_grenze:g}, dem Grenzwert "
+                  "für «{self.grundlage.beschriftung}» ({self.grundlage.referenz}).", self=self),
                 wo=wo, falsch=True)
         berechnung = Grundlage.BERECHNUNG
         if self.eta_tr > berechnung.eta_grenze:
             yield ProjektFehler(
-                f"η_a,tr = {self.eta_tr:g} liegt über {berechnung.eta_grenze:g}, dem "
-                f"Grenzwert für einen gerechneten Widerstand ({berechnung.referenz}); quer "
-                f"wird er immer gerechnet.", wo=wo, falsch=True)
+                T("η_a,tr = {self.eta_tr:g} liegt über {berechnung.eta_grenze:g}, dem Grenzwert "
+                  "für einen gerechneten Widerstand ({berechnung.referenz}); quer wird er immer "
+                  "gerechnet.", self=self, berechnung=berechnung), wo=wo, falsch=True)
         if self.schichten_tragen:
             yield from self._festigkeiten(wo)
         yield from self._bewehrung(wo) if self.bohrpfahl else self._tragglied(wo)
@@ -260,13 +260,14 @@ class PfahlEintrag(BauteilEintrag):
         if self.grundlage.aus_versuch:
             return
         if not self.schichten:
-            yield ProjektFehler("noch keine Schicht – eine anlegen oder R_a,k aus einem "
-                                "Versuch eingeben.", wo=wo)
+            yield ProjektFehler(T("noch keine Schicht – eine anlegen oder R_a,k aus einem Versuch"
+                                  " eingeben."), wo=wo)
         elif not self.boden_unter_dem_fuss:
             yield ProjektFehler(
-                f"der Fuss liegt in {self.t_K + self.L:g} m, die Schichten reichen bis "
-                f"{sum(s.d for s in self.schichten):g} m – unter dem Fuss fehlt noch Boden, "
-                f"der ihn trägt.", wo=wo)
+                T("der Fuss liegt in {fuss:g} m, die Schichten reichen bis "
+                  "{bis:g} m – unter dem Fuss fehlt noch Boden, der ihn trägt.",
+                  fuss=self.t_K + self.L, bis=sum((s.d for s in
+                  self.schichten))), wo=wo)
 
     def _festigkeiten(self, wo: str) -> Iterator[ProjektFehler]:
         """Was jede Schicht haben muss, damit ihr Widerstand eine Zahl wird."""
@@ -280,26 +281,27 @@ class PfahlEintrag(BauteilEintrag):
         r_s = self.D / 2.0 - self.c - self.phi_w - self.phi_l / 2.0
         if r_s <= 0.0:
             yield ProjektFehler(
-                f"die Stäbe haben keinen Platz – D/2 = {self.D / 2.0:g} mm reicht nicht "
-                f"für Überdeckung, Wendel und den halben Stab.", wo=wo, falsch=True)
+                T("die Stäbe haben keinen Platz – D/2 = {radius:g} mm reicht nicht für "
+                  "Überdeckung, Wendel und den halben Stab.", radius=self.D / 2.0), wo=wo,
+                                falsch=True)
         elif self.n >= 2 and 2.0 * r_s * math.sin(math.pi / self.n) <= self.phi_l:
             yield ProjektFehler(
-                f"{self.n} Stäbe ⌀ {self.phi_l:g} berühren sich auf dem Kreis mit "
-                f"r_s = {r_s:g} mm.", wo=wo, falsch=True)
+                T("{self.n} Stäbe ⌀ {self.phi_l:g} berühren sich auf dem Kreis mit r_s = {r_s:g} "
+                  "mm.", self=self, r_s=r_s), wo=wo, falsch=True)
 
     def _tragglied(self, wo: str) -> Iterator[ProjektFehler]:
         """Das Tragglied muss nach der Abrostung noch Stahl haben und im Verpresskörper liegen."""
         if self.d_a >= self.D:
             yield ProjektFehler(
-                f"das Tragglied, d_a = {self.d_a:g} mm, muss im Verpresskörper liegen, "
-                f"D = {self.D:g} mm.", wo=wo, falsch=True)
+                T("das Tragglied, d_a = {self.d_a:g} mm, muss im Verpresskörper liegen, D = "
+                  "{self.D:g} mm.", self=self), wo=wo, falsch=True)
         if self.tragglied is Tragglied.ROHR:
             if 2.0 * self.t_r >= self.d_a:
-                yield ProjektFehler(f"die Wand t = {self.t_r:g} mm ist zu dick für ein Rohr "
-                                    f"mit d_a = {self.d_a:g} mm.", wo=wo, falsch=True)
+                yield ProjektFehler(T("die Wand t = {self.t_r:g} mm ist zu dick für ein Rohr mit "
+                                      "d_a = {self.d_a:g} mm.", self=self), wo=wo, falsch=True)
             elif self.dt >= self.t_r:
-                yield ProjektFehler(f"die Abrostung Δt = {self.dt:g} mm frisst die ganze "
-                                    f"Wand t = {self.t_r:g} mm.", wo=wo, falsch=True)
+                yield ProjektFehler(T("die Abrostung Δt = {self.dt:g} mm frisst die ganze Wand t "
+                                      "= {self.t_r:g} mm.", self=self), wo=wo, falsch=True)
         elif 2.0 * self.dt >= self.d_a:
-            yield ProjektFehler(f"die Abrostung Δt = {self.dt:g} mm frisst den ganzen Stab "
-                                f"⌀ {self.d_a:g} mm.", wo=wo, falsch=True)
+            yield ProjektFehler(T("die Abrostung Δt = {self.dt:g} mm frisst den ganzen Stab ⌀ "
+                                  "{self.d_a:g} mm.", self=self), wo=wo, falsch=True)

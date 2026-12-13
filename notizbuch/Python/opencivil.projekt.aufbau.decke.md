@@ -1,5 +1,5 @@
 ---
-erzeugt: 10a2d1b56ca0
+erzeugt: 637092d58663
 art: modul
 tags: [modul]
 ---
@@ -55,6 +55,7 @@ Eine Decke: ihr Modell, ihre Betone, angemeldet im Rechenwerk.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.modell]]
 - [[opencivil.decke.werk]]
 - [[opencivil.material.basis]]

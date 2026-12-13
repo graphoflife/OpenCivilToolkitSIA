@@ -1,5 +1,5 @@
 ---
-erzeugt: 06153daef881
+erzeugt: 48d69c526b71
 art: modul
 tags: [modul]
 ---
@@ -158,10 +158,10 @@ class GefundenesFachwerk(Beschreibung)
 Was die Suche zuletzt fand – siehe Dateikopf.
 
 - `abdruck: str = ''` – Woran es Modell und Verfahren erkennt, zu denen es gehört.
-- `runden: int = bereich(0, heisst='Runden', ab=0)` – Wie viele Runden die Ground Structure suchte – beim Verfahren SIMP: wie viele Schritte.
+- `runden: int = bereich(0, heisst=T('Runden'), ab=0)` – Wie viele Runden die Ground Structure suchte – beim Verfahren SIMP: wie viele Schritte.
 - `fertig: bool = False` – Ob die Suche zu Ende kam – sonst wurde sie angehalten.
-- `moeglich: int = bereich(0, heisst='Mögliche Stäbe', ab=0)` – Wie viele Stäbe die Grundstruktur hatte.
-- `im_modell: int = bereich(0, heisst='Stäbe im Modell', ab=0)` – Wie viele davon in der letzten Runde im Modell waren.
+- `moeglich: int = bereich(0, heisst=T('Mögliche Stäbe'), ab=0)` – Wie viele Stäbe die Grundstruktur hatte.
+- `im_modell: int = bereich(0, heisst=T('Stäbe im Modell'), ab=0)` – Wie viele davon in der letzten Runde im Modell waren.
 - `knoten: List[FachwerkpunktEintrag] = field(default_factory=list)`
 - `staebe: List[FachwerkstabEintrag] = field(default_factory=list)`
 - `form: str = ''` – Beim Verfahren SIMP das Bild der Form ([[opencivil.fachwerkmodell.form#formtext|formtext]]).
@@ -209,9 +209,9 @@ weiter.
 - `lager: List[ScheibenlagerEintrag] = field(default_factory=list)`
 - `lasten: List[ScheibenlastEintrag] = field(default_factory=list)`
 - `verfahren: Verfahren = Verfahren.GROUND_STRUCTURE`
-- `rasterweite: float = bereich(0.5, heisst='Rasterweite', einheit=M, ueber=0.0)` – Wie weit die Knoten der Grundstruktur auseinander liegen.
-- `netzweite: float = bereich(0.2, heisst='Netzweite', einheit=M, ueber=0.0)` – Die Seite eines Elements im Verfahren SIMP.
-- `volumen: float = bereich(30.0, heisst='Anteil Material', einheit=PROZENT, ab=5.0, bis=…` – Wie viel der Fläche die Form im Verfahren SIMP bekommt.
+- `rasterweite: float = bereich(0.5, heisst=T('Rasterweite'), einheit=M, ueber=0.0)` – Wie weit die Knoten der Grundstruktur auseinander liegen.
+- `netzweite: float = bereich(0.2, heisst=T('Netzweite'), einheit=M, ueber=0.0)` – Die Seite eines Elements im Verfahren SIMP.
+- `volumen: float = bereich(30.0, heisst=T('Anteil Material'), einheit=PROZENT, ab=5.0, b…` – Wie viel der Fläche die Form im Verfahren SIMP bekommt.
 - `w_Z: float = bereich(1.0, heisst='w_Z', ab=0.1, bis=10.0)` – Wie schwer Zug gegenüber Druck zählt – 1: gleich (Plan vom 2026-11-27, Entscheid 11).
 - `N_min: float = bereich(1.0, heisst='N_min', einheit=PROZENT, ab=0.0, bis=50.0)` – Die kleinste Stabkraft, die stehen bleibt, bezogen auf die grösste.
 - `zug_achsparallel: bool = False` – Ob nur waagrechte und senkrechte Stäbe Zug tragen – geneigte dann nur Druck ([[opencivil.fachwerkmodell.suche#Konstanten|ZUG_ACHSPARALLEL]]).
@@ -263,7 +263,7 @@ feines Netz [[opencivil.fachwerkmodell.simp#NetzFehler|NetzFehler]].
 
 ## Konstanten
 
-- `TEILE = (Teilart('lager', ScheibenlagerEintrag, 'A', 'Lager', 'Lager', PUNKT)…` – Die Teile eines Fachwerkmodells ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: Lager und Last vor allem – sie stehen auf dem Knoten, an dem sonst eine Scheibe gewählt würde –, ein Loch vor der Scheibe, auf der es liegt. «A» wie Auflager.
+- `TEILE = (Teilart('lager', ScheibenlagerEintrag, 'A', T('Lager'), T('Lager'), …` – Die Teile eines Fachwerkmodells ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: Lager und Last vor allem – sie stehen auf dem Knoten, an dem sonst eine Scheibe gewählt würde –, ein Loch vor der Scheibe, auf der es liegt. «A» wie Auflager.
 
 ## Braucht
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 84329f004544
+erzeugt: bf5f4110a780
 art: modul
 tags: [modul]
 ---
@@ -87,9 +87,9 @@ Lastfaellen der Tragsicherheit. Gerechnet wird ueber die Fasern – eine
 Handrechnung gibt es hier nicht.
 
 - `FALL = QAGebrauchsfallEintrag`
-- `BAUTEIL = 'Querschnitt'`
+- `BAUTEIL = T('Querschnitt')`
 - `faelle: List[QAGebrauchsfallEintrag] = field(default_factory=list)`
-- `wahl: QAGebrauchswahl = teil(QAGebrauchswahl, heisst='Rechenwahl')`
+- `wahl: QAGebrauchswahl = teil(QAGebrauchswahl, heisst=T('Rechenwahl'))`
 
 ### QAKnickEintrag
 
@@ -156,16 +156,16 @@ Was er mit der Platte gleich angibt, steht in der Grundlage
 - `knickkurve_z: Knickkurve = Knickkurve.PROFIL` – Die Knickspannungskurven um y und um z: die, die Figur 7 dem Profil zuweist – nur fuer einen Querschnitt aus einem einzigen Profil – oder eine gewaehlte. Sie gelten fuer alle Faelle: die Kurve gehoert zum Querschnitt, nicht zum Fall.
 - `feuchteklasse: Feuchteklasse = Feuchteklasse.EINS` – Beim Holz: wie feucht es im Bauwerk ist (SIA 265:2012, 3.2.1.2) – einmal fuer die ganze Analyse. Ihr η_w mindert jeden Nachweis; die Spannung-Dehnung-Analysen rechnen ohne (nach Vorgabe, nicht nachgeschlagen).
 - `verduebelung: vd.Verduebelung = vd.Verduebelung.VOLL` – Im Verbund: ob Stahl und Beton voll verduebelt angenommen sind oder mit Kopfbolzenduebeln gerechnet wird ([[opencivil.verbund.duebel]]) – der Duebel einmal fuer die ganze Analyse, seine Zahl je Lastfall.
-- `duebel_d: float = bereich(19.0, heisst='Durchmesser d', einheit=MM, ab=vd.D_AB, bis=vd.…` – Der Schaftdurchmesser der Kopfbolzenduebel in mm – hoechstens ein Viertel ihrer Laenge.
-- `duebel_h: float = bereich(100.0, heisst='Länge h_D', einheit=MM, ueber=0.0)`
-- `duebel_f_u: float = bereich(vd.F_U_VORGABE, heisst='Zugfestigkeit f_u', einheit=N_PRO_MM2…` – Ueber 500 N/mm² zaehlt sie in (31) mit 500 – die Zahl bleibt, wie eingegeben.
-- `stuetze_kriechzahl: float = bereich(0.0, heisst='Kriechzahl φ', ab=0.0)` – Im Verbund: `φ(t,t_0)` des Betons fuer die Verbundstuetze (SIA 264:2014, (19)) – einmal fuer die Analyse, der staendige Anteil je Fall. Null rechnet ohne Kriechen.
-- `blech_m: Optional[float] = bereich(None, heisst='Beiwert m', einheit=N_PRO_MM2, ueber=0.0)`
+- `duebel_d: float = bereich(19.0, heisst=T('Durchmesser d'), einheit=MM, ab=vd.D_AB, bis=…` – Der Schaftdurchmesser der Kopfbolzenduebel in mm – hoechstens ein Viertel ihrer Laenge.
+- `duebel_h: float = bereich(100.0, heisst=T('Länge h_D'), einheit=MM, ueber=0.0)`
+- `duebel_f_u: float = bereich(vd.F_U_VORGABE, heisst=T('Zugfestigkeit f_u'), einheit=N_PRO_…` – Ueber 500 N/mm² zaehlt sie in (31) mit 500 – die Zahl bleibt, wie eingegeben.
+- `stuetze_kriechzahl: float = bereich(0.0, heisst=T('Kriechzahl φ'), ab=0.0)` – Im Verbund: `φ(t,t_0)` des Betons fuer die Verbundstuetze (SIA 264:2014, (19)) – einmal fuer die Analyse, der staendige Anteil je Fall. Null rechnet ohne Kriechen.
+- `blech_m: Optional[float] = bereich(None, heisst=T('Beiwert m'), einheit=N_PRO_MM2, ueber=0.0)`
 - `blech_k: Optional[float] = bereich(None, heisst='Beiwert k', einheit=N_PRO_MM2)` – Bei einer Blechverbunddecke: `m` und `k` der m-k-Methode aus dem Datenblatt des Blechs (SIA 264:2014, (28)) – `k` darf negativ sein. Leer: noch keine Zahl, der Laengsschub fehlt grau.
-- `blech_L: Optional[float] = bereich(None, heisst='Spannweite L', einheit=M, ueber=0.0)` – Bei einer Blechverbunddecke: die Spannweite ihres Felds in m – fuer (28) und `L/d_p`.
+- `blech_L: Optional[float] = bereich(None, heisst=T('Spannweite L'), einheit=M, ueber=0.0)` – Bei einer Blechverbunddecke: die Spannweite ihres Felds in m – fuer (28) und `L/d_p`.
 - `blech_feld: bd.Feld = bd.Feld.EINFELD`
 - `blech_last: bd.Belastung = bd.Belastung.GLEICHMAESSIG`
-- `blech_a: Optional[float] = bereich(None, heisst='Abstand a', einheit=M, ueber=0.0, bis_feld='ble…` – Mit zwei Einzellasten: ihr Abstand vom naechsten Auflager in m, hoechstens L/2.
+- `blech_a: Optional[float] = bereich(None, heisst=T('Abstand a'), einheit=M, ueber=0.0, bis_feld='…` – Mit zwei Einzellasten: ihr Abstand vom naechsten Auflager in m, hoechstens L/2.
 - `spannungsfaelle: List[QASpannungsfallEintrag] = field(default_factory=list)` – Die Spannung-Dehnung-Analysen – kein Nachweis, ein Blick in den Querschnitt.
 - `schubflussfaelle: List[SchubflussfallEintrag] = field(default_factory=list)` – Die Lastfaelle des Schubflusses – je Schnitt v und τ, kein Nachweis.
 - `aus_system: AusSystemEintrag = teil(AusSystemEintrag, heisst='Aus dem Balkensystem')` – Das Balkensystem, dessen massgebende Stellen weitere Lastfaelle sind – oder keines.

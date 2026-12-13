@@ -25,6 +25,7 @@ import stat
 from pathlib import Path
 from typing import Any, Mapping, Optional
 
+from opencivil.core.sprache import T
 from opencivil.projekt.datenfassung import (
     DATENFASSUNG, angegebene_datenfassung, datenfassung_von,
 )
@@ -90,8 +91,9 @@ def beiseitelegen(ziel: Path, inhalt: bytes, bezeichnung: str) -> Path:
     try:
         shutil.copy2(ziel, sicherung)
     except OSError as fehler:
-        raise DateiFehler(f"Die Sicherung {sicherung} lässt sich nicht anlegen "
-                          f"({fehler.strerror}) – nichts geschrieben.") from None
+        raise DateiFehler(T("Die Sicherung {sicherung} lässt sich nicht anlegen "
+                            "({fehler.strerror}) – nichts geschrieben.",
+                            sicherung=sicherung, fehler=fehler)) from None
     return sicherung
 
 
@@ -108,7 +110,8 @@ def _bezeichnung(ziel: Path, inhalt: bytes, alles: bool) -> Optional[str]:
     except ProjektFehler as fehler:
         if alles:
             return "unlesbar"
-        raise DateiFehler(f"{ziel}: {fehler} Überschrieben wird sie nicht.") from None
+        raise DateiFehler(T("{ziel}: {fehler} Überschrieben wird sie nicht.",
+                            ziel=ziel, fehler=fehler)) from None
     return None if fassung == DATENFASSUNG else f"Datenfassung {fassung}"
 
 
@@ -121,7 +124,7 @@ def schreiben(ziel: Path, text: str) -> None:
     kein anderer.
     """
     if ziel.is_dir():
-        raise DateiFehler(f"{ziel} ist ein Ordner – einen Dateinamen angeben.")
+        raise DateiFehler(T("{ziel} ist ein Ordner – einen Dateinamen angeben.", ziel=ziel))
     zwischen = ziel.with_name(f".{ziel.name}.entsteht")
     try:
         rechte: Optional[int] = stat.S_IMODE(ziel.stat().st_mode)
@@ -143,4 +146,5 @@ def schreiben(ziel: Path, text: str) -> None:
         os.replace(zwischen, ziel)
     except OSError as fehler:
         zwischen.unlink(missing_ok=True)
-        raise DateiFehler(f"{ziel} lässt sich nicht schreiben: {fehler.strerror}.") from None
+        raise DateiFehler(T("{ziel} lässt sich nicht schreiben: {fehler.strerror}.",
+                            ziel=ziel, fehler=fehler)) from None

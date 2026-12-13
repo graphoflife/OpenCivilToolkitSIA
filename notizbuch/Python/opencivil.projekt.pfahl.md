@@ -1,5 +1,5 @@
 ---
-erzeugt: 40c67dadd68b
+erzeugt: 17c2ecb5c871
 art: modul
 tags: [modul]
 ---
@@ -59,14 +59,14 @@ und Boeschung.
 - `IM_ORT = T('Schicht')`
 - `VORGABEN = JE_SCHICHT`
 - `name: str`
-- `d: float = bereich(20.0, heisst='Dicke d', einheit=M, ueber=0.0)`
-- `gamma: float = bereich(20.0, heisst='Raumlast γ', einheit=KN_PRO_M3, ueber=0.0)`
+- `d: float = bereich(20.0, heisst=T('Dicke d'), einheit=M, ueber=0.0)`
+- `gamma: float = bereich(20.0, heisst=T('Raumlast γ'), einheit=KN_PRO_M3, ueber=0.0)`
 - `mantel: Mantel = Mantel.RECHNEN`
 - `q_s: float = bereich(50.0, heisst='q_s,k', einheit=KPA, ab=0.0)`
 - `K: float = bereich(0.5, heisst='K', ab=0.0)`
 - `delta_faktor: float = bereich(1.0, heisst="δ/φ'_k", ab=0.0, bis=1.0)` – Höchstens eins: zwischen Pfahl und Boden reibt es nie stärker als im Boden – nach Vorgabe, nicht nachgeschlagen.
 - `alpha: float = bereich(0.6, heisst='α', ab=0.0, bis=1.0)` – Höchstens eins: die Adhäsion erreicht höchstens die Scherfestigkeit – nach Vorgabe, nicht nachgeschlagen.
-- `E_s: float = bereich(30.0, heisst='Verformungsmodul E_s,k', einheit=MN_PRO_M2, ueb…`
+- `E_s: float = bereich(30.0, heisst=T('Verformungsmodul E_s,k'), einheit=MN_PRO_M2, …`
 
 ### PfahlkombinationEintrag
 
@@ -103,31 +103,31 @@ Ein Einzelpfahl in seinem Baugrund, mit seinen Einwirkungen – siehe Dateikopf.
 - `art: Pfahlart = Pfahlart.BOHRPFAHL`
 - `beton: str = materialfeld('beton', wirkt=wenn('art', Pfahlart.BOHRPFAHL))` – Kennung des Betons – er wirkt nur beim Bohrpfahl.
 - `stahl: str = materialfeld('betonstahl')` – Kennung des Stahls: die Längsbewehrung des Bohrpfahls, das Tragglied des Mikropfahls.
-- `D: float = bereich(900.0, heisst='Durchmesser D', einheit=MM, ueber=0.0)`
-- `L: float = bereich(10.0, heisst='Länge L', einheit=M, ueber=0.0)`
-- `t_K: float = bereich(1.0, heisst='Tiefe des Kopfs t_K', einheit=M, ab=0.0)`
-- `t_w: float = bereich(0.0, heisst='Tiefe des Grundwassers t_w', einheit=M, ab=0.0)`
+- `D: float = bereich(900.0, heisst=T('Durchmesser D'), einheit=MM, ueber=0.0)`
+- `L: float = bereich(10.0, heisst=T('Länge L'), einheit=M, ueber=0.0)`
+- `t_K: float = bereich(1.0, heisst=T('Tiefe des Kopfs t_K'), einheit=M, ab=0.0)`
+- `t_w: float = bereich(0.0, heisst=T('Tiefe des Grundwassers t_w'), einheit=M, ab=0.…`
 - `wasser: str = materialfeld('fluessigkeit')` – Kennung des Grundwassers, einer Flüssigkeit – bis 2026-11-27 die Zahl γ_w.
 - `grundlage: Grundlage = Grundlage.BERECHNUNG`
 - `umrechnung: Umrechnung = Umrechnung.GRUNDLAGE` – Ob η_a der Grenzwert der Grundlage ist oder [[opencivil.projekt.pfahl#PfahlEintrag|eta_a]] von Hand.
 - `eta_a: float = bereich(0.7, heisst='η_a', ueber=0.0, bis=1.0)` – Von Hand höchstens der Grenzwert der Grundlage – das weist schon die Maske ab und prüft [[opencivil.projekt.pfahl#PfahlEintrag.regeln|regeln]]. Aus der Grundlage zählt er nicht.
-- `R_ak: float = bereich(1000.0, heisst='R_a,k auf Druck', einheit=KN, ab=0.0)`
+- `R_ak: float = bereich(1000.0, heisst=T('R_a,k auf Druck'), einheit=KN, ab=0.0)`
 - `R_ak_zug: float = bereich(500.0, heisst='R_a,k auf Zug', einheit=KN, ab=0.0)`
 - `spitze: Spitze = Spitze.EINGEBEN`
 - `abscheren: Abscheren = Abscheren.OERTLICH`
 - `q_b: float = bereich(2000.0, heisst='q_b,k', einheit=KPA, ab=0.0)`
 - `eta_i: float = bereich(0.8, heisst='η_i', ueber=0.0, bis=ETA_I_HOECHSTENS)`
-- `n: int = bereich(12, heisst='Zahl der Stäbe n', ab=1)`
-- `phi_l: float = bereich(20.0, heisst='⌀ der Stäbe', einheit=MM, ueber=0.0)`
-- `c: float = bereich(75.0, heisst='Überdeckung c', einheit=MM, ab=0.0)`
-- `phi_w: float = bereich(10.0, heisst='⌀ der Wendel', einheit=MM, ab=0.0)`
-- `s_w: float = bereich(150.0, heisst='Ganghöhe der Wendel s_w', einheit=MM, ueber=0.…`
+- `n: int = bereich(12, heisst=T('Zahl der Stäbe n'), ab=1)`
+- `phi_l: float = bereich(20.0, heisst=T('⌀ der Stäbe'), einheit=MM, ueber=0.0)`
+- `c: float = bereich(75.0, heisst=T('Überdeckung c'), einheit=MM, ab=0.0)`
+- `phi_w: float = bereich(10.0, heisst=T('⌀ der Wendel'), einheit=MM, ab=0.0)`
+- `s_w: float = bereich(150.0, heisst=T('Ganghöhe der Wendel s_w'), einheit=MM, ueber…`
 - `tragglied: Tragglied = Tragglied.ROHR`
-- `d_a: float = bereich(114.3, heisst='Aussendurchmesser d_a', einheit=MM, ueber=0.0)`
-- `t_r: float = bereich(10.0, heisst='Wanddicke t', einheit=MM, ueber=0.0)`
-- `dt: float = bereich(0.0, heisst='Abrostung Δt', einheit=MM, ab=0.0)`
+- `d_a: float = bereich(114.3, heisst=T('Aussendurchmesser d_a'), einheit=MM, ueber=0…`
+- `t_r: float = bereich(10.0, heisst=T('Wanddicke t'), einheit=MM, ueber=0.0)`
+- `dt: float = bereich(0.0, heisst=T('Abrostung Δt'), einheit=MM, ab=0.0)`
 - `kopf: Kopf = Kopf.FREI`
-- `t_red: float = bereich(2.0, heisst='Tiefe der Abminderung t_red', einheit=M, ab=0.0)`
+- `t_red: float = bereich(2.0, heisst=T('Tiefe der Abminderung t_red'), einheit=M, ab=0…`
 - `eta_tr: float = bereich(0.7, heisst='η_a,tr', ueber=0.0, bis=1.0)` – Höchstens der Grenzwert einer Berechnung: R_tr,k wird immer aus den Schichten gerechnet (SIA 267:2013, 9.5.2.3.2) – das prüft [[opencivil.projekt.pfahl#PfahlEintrag.regeln|regeln]].
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `schichten: List[PfahlschichtEintrag] = field(default_factory=list)` – Vom Terrain an nach unten.

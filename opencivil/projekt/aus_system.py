@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import List
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.projekt.eintraege import Beschreibung
 
@@ -27,16 +28,17 @@ class Stabwahl(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Stabwahl.MIT_QUERSCHNITT: "alle mit diesem Querschnitt",
-                Stabwahl.GEWAEHLT: "gewählte"}[self]
+        return {Stabwahl.MIT_QUERSCHNITT: T("alle mit diesem Querschnitt"),
+                Stabwahl.GEWAEHLT: T("gewählte")}[self]
 
     @property
     def erklaerung(self) -> str:
         return {
-            Stabwahl.MIT_QUERSCHNITT: "Jeder Stab des Systems, dessen Querschnitt diese "
-                                      "Querschnittsanalyse ist – auch einer, der später dazukommt",
-            Stabwahl.GEWAEHLT: "Nur die Stäbe, die hier gewählt sind – mit welchem Querschnitt "
-                               "auch immer",
+            Stabwahl.MIT_QUERSCHNITT: T("Jeder Stab des Systems, dessen Querschnitt diese "
+                                        "Querschnittsanalyse ist – auch einer, der später "
+                                        "dazukommt"),
+            Stabwahl.GEWAEHLT: T("Nur die Stäbe, die hier gewählt sind – mit welchem Querschnitt "
+                                 "auch immer"),
         }[self]
 
 

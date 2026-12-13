@@ -1,5 +1,5 @@
 ---
-erzeugt: 3570025dd5cb
+erzeugt: 9c8aa26fad35
 art: modul
 tags: [modul]
 ---
@@ -137,7 +137,7 @@ Rechenart je Beton wie dort (Benutzer, 2026-10-23, je Material
 
 - `N: float = bereich(0.0, heisst='N für E_eq', einheit=KN)`
 - `M: float = bereich(0.0, heisst='M für E_eq', einheit=KNM)`
-- `kriechzahl: float = bereich(0.0, heisst='Kriechzahl φ', ab=0.0)`
+- `kriechzahl: float = bereich(0.0, heisst=T('Kriechzahl φ'), ab=0.0)`
 - `werkstoffsaetze: Dict[str, Werkstoffsatz] = je_material(Werkstoffsatz.BEMESSUNG)`
 - `rechenarten: Dict[str, Rechenart] = je_material(Rechenart.PARABEL, FASERARTEN)`
 
@@ -560,7 +560,7 @@ Ob eine Last ihr Vorzeichen wechselt, wenn ihre Linie umgekehrt wird.
 ## Konstanten
 
 - `Punkt = Tuple[float, ...]` – Ein Punkt in m, mit so vielen Koordinaten, wie das System Achsen hat.
-- `QUELLEN = {Querschnittsart.PLATTE: Quelle('platte', 'platte', 'Platte', 'bei ei…` – Je Art eines Querschnitts aus einem Bauteil, woraus sie ihre Werte nimmt.
+- `QUELLEN = {Querschnittsart.PLATTE: Quelle('platte', 'platte', T('Platte'), T('b…` – Je Art eines Querschnitts aus einem Bauteil, woraus sie ihre Werte nimmt.
 - `E_MODULE = ('e0', 'e_eq')` – Womit ein Stab rechnet, der das Material seines Querschnitts nimmt: E₀, das E_cm des Betons, den der Querschnitt mitbringt, oder das E_eq der Platte oder Querschnittsanalyse bei N und M (Benutzer, 2026-10-24). Einen E-Modul von Hand hat ein Querschnitt nicht mehr – den hat ein eigenes Material.
 - `MATERIAL_DES_QUERSCHNITTS = 'querschnitt'` – Das Material einer Linie, das ihr Querschnitt mitbringt: der Beton der Platte oder der Querschnittsanalyse (Benutzer, 2026-10-23). Es kann keine Kennung eines Materials sein – die beginnen mit «M» und einer Zahl.
 

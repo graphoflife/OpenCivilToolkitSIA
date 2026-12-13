@@ -147,19 +147,20 @@ class Projekt(Baukasten, Beschreibung):
         for m in self.materialien:
             if m.kennung == kennung:
                 return m
-        raise ProjektFehler(f"Material '{kennung}' gibt es im Projekt nicht.")
+        raise ProjektFehler(T("Material '{kennung}' gibt es im Projekt nicht.", kennung=kennung))
 
     def querschnitt(self, kennung: str) -> QuerschnittEintrag:
         for q in self.querschnitte:
             if q.kennung == kennung:
                 return q
-        raise ProjektFehler(f"Querschnitt '{kennung}' gibt es im Projekt nicht.")
+        raise ProjektFehler(T("Querschnitt '{kennung}' gibt es im Projekt nicht.", kennung=kennung))
 
     def querschnittsanalyse(self, kennung: str) -> QuerschnittsanalyseEintrag:
         for a in self.querschnittsanalysen:
             if a.kennung == kennung:
                 return a
-        raise ProjektFehler(f"Querschnittsanalyse '{kennung}' gibt es im Projekt nicht.")
+        raise ProjektFehler(T("Querschnittsanalyse '{kennung}' gibt es im Projekt nicht.",
+                              kennung=kennung))
 
     def bauteile(self) -> List[Any]:
         """Alle Bauteile in der Reihenfolge der Beschreibung -- siehe :data:`BAUTEILE`."""
@@ -210,7 +211,7 @@ class Projekt(Baukasten, Beschreibung):
         for eintrag in self.bauteile():
             if eintrag.kennung == kennung:
                 return eintrag
-        raise ProjektFehler(f"Ein Bauteil '{kennung}' gibt es im Projekt nicht.")
+        raise ProjektFehler(T("Ein Bauteil '{kennung}' gibt es im Projekt nicht.", kennung=kennung))
 
     def freie_kennung(self, vorsilbe: str) -> str:
         """Eine Kennung, die es im Projekt nie gab -- siehe :func:`~opencivil.projekt.netz.neue_kennung`."""
@@ -315,7 +316,7 @@ class Projekt(Baukasten, Beschreibung):
         liste, i = self._ort(kennung)
         eintrag = getattr(self, liste)[i]
         if self.ist_sandbox(kennung):
-            raise ProjektFehler("die Sandbox lässt sich nicht löschen, nur zurücksetzen.",
+            raise ProjektFehler(T("die Sandbox lässt sich nicht löschen, nur zurücksetzen."),
                                 wo=ort_von(eintrag))
         verweise = self.verweise(kennung)
         if verweise:
@@ -328,8 +329,8 @@ class Projekt(Baukasten, Beschreibung):
     def _app(self, liste: str) -> Tuple[type, str]:
         """Klasse und Vorsilbe der App mit dieser Liste (:data:`APPLISTEN`)."""
         if liste not in APPLISTEN:
-            raise ProjektFehler(f"Eine App mit der Liste '{liste}' gibt es nicht. Möglich sind: "
-                                f"{', '.join(APPLISTEN)}.")
+            raise ProjektFehler(T("Eine App mit der Liste '{liste}' gibt es nicht. Möglich sind: "
+                                  "{moeglich}.", liste=liste, moeglich=", ".join(APPLISTEN)))
         return APPLISTEN[liste]
 
     def _ort(self, kennung: str) -> Tuple[str, int]:
@@ -338,7 +339,8 @@ class Projekt(Baukasten, Beschreibung):
             for i, e in enumerate(getattr(self, liste)):
                 if e.kennung == kennung:
                     return liste, i
-        raise ProjektFehler(f"Einen Eintrag '{kennung}' gibt es im Projekt nicht.")
+        raise ProjektFehler(T("Einen Eintrag '{kennung}' gibt es im Projekt nicht.",
+                              kennung=kennung))
 
     # -- Sandbox ------------------------------------------------------------
     #
@@ -365,9 +367,9 @@ class Projekt(Baukasten, Beschreibung):
         zuoberst in die Liste.
         """
         if liste not in APPLISTEN:
-            raise ProjektFehler(f"Eine Sandbox hat jede App ausser den Materialien – eine Liste "
-                                f"'{liste}' gibt es dafür nicht. Möglich sind: "
-                                f"{', '.join(APPLISTEN)}.")
+            raise ProjektFehler(T("Eine Sandbox hat jede App ausser den Materialien – eine Liste "
+                                  "'{liste}' gibt es dafür nicht. Möglich sind: {moeglich}.",
+                                  liste=liste, moeglich=", ".join(APPLISTEN)))
         klasse, vorsilbe = APPLISTEN[liste]
         eintraege = getattr(self, liste)
         alt = self.sandboxen.get(liste, "")
@@ -416,7 +418,7 @@ class Projekt(Baukasten, Beschreibung):
         Projekt mit zwei gleich benannten Materialien soll sich oeffnen und
         korrigieren lassen.
         """
-        felder_pruefen(self, "Projekt")
+        felder_pruefen(self, T("Projekt"))
 
         # Eine Kennung je Eintrag, ueber alle Arten -- an ihr haengen die
         # Werte im Rechenwerk und die Verweise. Zwei gleiche hiessen: der
@@ -428,8 +430,9 @@ class Projekt(Baukasten, Beschreibung):
                                       "kennung": eintrag.kennung})
             if eintrag.kennung in vergeben:
                 raise ProjektFehler(
-                    f"{vergeben[eintrag.kennung]} und {wer} haben dieselbe Kennung "
-                    f"'{eintrag.kennung}'. Jeder Eintrag braucht seine eigene.")
+                    T("{erster} und {wer} haben dieselbe Kennung "
+                      "'{eintrag.kennung}'. Jeder Eintrag braucht seine eigene.",
+                      erster=vergeben[eintrag.kennung], wer=wer, eintrag=eintrag))
             vergeben[eintrag.kennung] = wer
 
         # Je Sandbox: sie steht in ihrer Liste und heisst so. Geloescht oder
@@ -437,15 +440,17 @@ class Projekt(Baukasten, Beschreibung):
         # bietet beides nicht an.
         for liste, kennung in self.sandboxen.items():
             if liste not in APPLISTEN:
-                raise ProjektFehler(f"eine Sandbox hat jede App ausser den Materialien – eine "
-                                    f"Liste '{liste}' hat keine.", wo="Projekt")
+                raise ProjektFehler(T("eine Sandbox hat jede App ausser den Materialien – eine "
+                                      "Liste '{liste}' hat keine.", liste=liste), wo=T("Projekt"))
             sandbox = next((e for e in getattr(self, liste) if e.kennung == kennung), None)
             if sandbox is None:
-                raise ProjektFehler(f"die Sandbox ({APPLISTEN[liste][0].BEZEICHNUNG}) fehlt – eine "
-                                    f"Sandbox lässt sich nicht löschen, nur zurücksetzen.",
-                                    wo="Projekt")
+                raise ProjektFehler(T("die Sandbox ({app}) fehlt – eine Sandbox lässt"
+                                      " sich nicht löschen, nur zurücksetzen.",
+                                      app=APPLISTEN[liste][0].BEZEICHNUNG),
+                                    wo=T("Projekt"))
             if sandbox.name != SANDBOX:
-                raise ProjektFehler(f"die Sandbox heisst «{SANDBOX}», nicht «{sandbox.name}».",
+                raise ProjektFehler(T("die Sandbox heisst «{SANDBOX}», nicht «{sandbox.name}».",
+                                      SANDBOX=SANDBOX, sandbox=sandbox),
                                     wo=ort_von(sandbox))
 
         for m in self.materialien:
@@ -461,9 +466,9 @@ class Projekt(Baukasten, Beschreibung):
         for m in self.materialien:
             if m.anzeigename in gesehen:
                 yield ProjektFehler(
-                    f"Der Name «{m.anzeigename}» ist zweimal vergeben. Materialnamen "
-                    f"müssen eindeutig sein, sonst lässt sich im Bericht nicht "
-                    f"erkennen, welches gemeint ist.", falsch=True)
+                    T("Der Name «{m.anzeigename}» ist zweimal vergeben. Materialnamen müssen "
+                      "eindeutig sein, sonst lässt sich im Bericht nicht erkennen, welches "
+                      "gemeint ist.", m=m), falsch=True)
             gesehen.add(m.anzeigename)
 
     def inhalt_pruefen(self) -> None:
@@ -472,7 +477,7 @@ class Projekt(Baukasten, Beschreibung):
         und Regeln jedes Eintrags (:func:`~opencivil.projekt.lesen.inhalt_pruefen`).
         Die Form prueft :meth:`pruefen`.
         """
-        inhalt_pruefen(self, "Projekt")
+        inhalt_pruefen(self, T("Projekt"))
 
     # -- Aufbau -------------------------------------------------------------
 
@@ -518,8 +523,9 @@ class Projekt(Baukasten, Beschreibung):
 
         mappe, angepasst = Mappe.oeffnen(json.loads(Path(pfad).read_text(encoding="utf-8")))
         if len(mappe.projekte) > 1:
-            raise ProjektFehler(f"In {pfad} stehen {len(mappe.projekte)} Projekte – Projekt.laden "
-                                f"liest eine Datei mit einem; alle öffnet Mappe.oeffnen.")
+            raise ProjektFehler(T("In {pfad} stehen {anzahl} Projekte – Projekt.laden"
+                                  " liest eine Datei mit einem; alle öffnet Mappe.oeffnen.",
+                                  pfad=pfad, anzahl=len(mappe.projekte)))
         if angepasst:
             warnings.warn(f"{pfad} stammt aus einer älteren Fassung; beim Öffnen angepasst:\n"
                           + "\n".join(f"- {satz}" for satz in angepasst), stacklevel=2)

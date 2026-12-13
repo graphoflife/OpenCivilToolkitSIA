@@ -64,10 +64,10 @@ class PostenEintrag(Beschreibung):
     Vorgaben (5 Staebe, 150 mm).
     """
 
-    durchmesser: float = bereich(0.0, heisst="Durchmesser", einheit=MM, ab=0.0)
+    durchmesser: float = bereich(0.0, heisst=T("Durchmesser"), einheit=MM, ab=0.0)
     """in mm; 0 bedeutet: nicht vorhanden."""
 
-    abstand: float = bereich(150.0, heisst="Teilung", einheit=MM, ueber=0.0)
+    abstand: float = bereich(150.0, heisst=T("Teilung"), einheit=MM, ueber=0.0)
     """
     Teilung in mm -- bei Art «Teilung». Null weist schon das Feld ab, auch
     ohne Durchmesser: bis 2026-10-16 hiess eine Teilung von null still «kein
@@ -75,7 +75,7 @@ class PostenEintrag(Beschreibung):
     rechnete nicht.
     """
 
-    anzahl: float = bereich(5.0, heisst="Stabzahl", ueber=0.0)
+    anzahl: float = bereich(5.0, heisst=T("Stabzahl"), ueber=0.0)
     """Stabzahl auf der Breite b -- bei Art «Anzahl»."""
 
     art: Linienart = einer_von(MENGEN, Linienart.TEILUNG)
@@ -111,8 +111,8 @@ class LageEintrag(Beschreibung):
 
     IM_ORT = T("Lage")
 
-    grund: PostenEintrag = teil(PostenEintrag, heisst="Grund")
-    zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst="Zulage")
+    grund: PostenEintrag = teil(PostenEintrag, heisst=T("Grund"))
+    zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst=T("Zulage"))
 
     unguenstig: bool = True
     """Ob die inneren Kanten von Grundbewehrung und Zulage fluchten -- siehe
@@ -135,8 +135,8 @@ class ObergrenzeEintrag(Beschreibung):
     Beide ohne Durchmesser heisst: keine Obergrenze.
     """
 
-    grund: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=30.0), heisst="Grund")
-    zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst="Zulage")
+    grund: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=30.0), heisst=T("Grund"))
+    zulage: PostenEintrag = teil(lambda: PostenEintrag(durchmesser=0.0), heisst=T("Zulage"))
 
     @property
     def je_meter(self) -> float:
@@ -157,12 +157,12 @@ class QuerkraftbewehrungEintrag(Beschreibung):
     eigenes Feld, wie beim :class:`PostenEintrag`; welches gilt, sagt ``art_y``.
     """
 
-    durchmesser: float = bereich(0.0, heisst="Bügeldurchmesser", einheit=MM, ab=0.0)
+    durchmesser: float = bereich(0.0, heisst=T("Bügeldurchmesser"), einheit=MM, ab=0.0)
     """in mm; 0 bedeutet: keine Querkraftbewehrung."""
 
-    abstand_x: float = bereich(200.0, heisst="Bügelteilung in x", einheit=MM, ueber=0.0)
-    abstand_y: float = bereich(200.0, heisst="Bügelteilung in y", einheit=MM, ueber=0.0)
-    anzahl_y: float = bereich(5.0, heisst="Bügelzahl in y", ueber=0.0)
+    abstand_x: float = bereich(200.0, heisst=T("Bügelteilung in x"), einheit=MM, ueber=0.0)
+    abstand_y: float = bereich(200.0, heisst=T("Bügelteilung in y"), einheit=MM, ueber=0.0)
+    anzahl_y: float = bereich(5.0, heisst=T("Bügelzahl in y"), ueber=0.0)
     """
     Teilungen und Stabzahl weist schon ihr Feld ab, wenn sie nicht ueber
     null liegen, auch ohne Buegel -- bis 2026-11-20 erst die ganze Platte.
@@ -226,20 +226,20 @@ class QuerschnittEintrag(Querschnittsangaben):
     alle (Benutzer, 2026-10-24).
     """
 
-    h: float = bereich(300.0, heisst="Dicke h", einheit=MM, ueber=0.0)
-    b: float = bereich(1000.0, heisst="Breite b", einheit=MM, ueber=0.0)
-    ueberdeckung_unten: float = bereich(UEBERDECKUNG, heisst="Überdeckung unten", einheit=MM,
+    h: float = bereich(300.0, heisst=T("Dicke h"), einheit=MM, ueber=0.0)
+    b: float = bereich(1000.0, heisst=T("Breite b"), einheit=MM, ueber=0.0)
+    ueberdeckung_unten: float = bereich(UEBERDECKUNG, heisst=T("Überdeckung unten"), einheit=MM,
                                         ab=0.0)
-    ueberdeckung_oben: float = bereich(UEBERDECKUNG, heisst="Überdeckung oben", einheit=MM,
+    ueberdeckung_oben: float = bereich(UEBERDECKUNG, heisst=T("Überdeckung oben"), einheit=MM,
                                        ab=0.0)
-    d_max: float = bereich(32.0, heisst="Grösstkorn D_max", einheit=MM, ueber=0.0)
+    d_max: float = bereich(32.0, heisst=T("Grösstkorn D_max"), einheit=MM, ueber=0.0)
     """Grösstkorndurchmesser in mm."""
 
-    einlagenhoehe: float = bereich(0.0, heisst="Grösstes Mass der Einlage", einheit=MM, ab=0.0)
+    einlagenhoehe: float = bereich(0.0, heisst=T("Grösstes Mass der Einlage"), einheit=MM, ab=0.0)
     """Grösstes Mass einer Einlage in mm, Breite oder Höhe -- der Name ist von früher."""
 
     querkraftbewehrung: QuerkraftbewehrungEintrag = teil(QuerkraftbewehrungEintrag,
-                                                         heisst="Bügel")
+                                                         heisst=T("Bügel"))
     """Bügel; ohne Durchmesser heisst: keine."""
 
     konstruktion: bool = True
@@ -270,7 +270,7 @@ class QuerschnittEintrag(Querschnittsangaben):
                                          heisst="Stahlspannung quasi-ständig")
     """Die quasi-staendigen Lastfaelle -- fuer die Rissbreite."""
 
-    verformung: VerformungEintrag = teil(VerformungEintrag, heisst="Verformung")
+    verformung: VerformungEintrag = teil(VerformungEintrag, heisst=T("Verformung"))
     """Die Verformungsfaelle und das phi ihres Vergroesserungsfaktors."""
 
     knickfaelle: List[KnickEintrag] = field(default_factory=list)
@@ -299,7 +299,7 @@ class QuerschnittEintrag(Querschnittsangaben):
     """
 
     automatik_teilungen: List[float] = bereich(
-        heisst="Teilung", einheit=MM, ueber=0.0, fabrik=lambda: [150.0])
+        heisst=T("Teilung"), einheit=MM, ueber=0.0, fabrik=lambda: [150.0])
     """
     Teilungen, die es versucht. Grundbewehrung und Zulage teilen sich eine.
     Jede ueber null -- das Feld der Oberflaeche liest die Grenze von hier.
@@ -309,7 +309,7 @@ class QuerschnittEintrag(Querschnittsangaben):
     Suchlauf, und meistens steht die Teilung ohnehin fest.
     """
 
-    automatik_mindestdurchmesser: float = bereich(10.0, heisst="Mindestdurchmesser",
+    automatik_mindestdurchmesser: float = bereich(10.0, heisst=T("Mindestdurchmesser"),
                                                   einheit=MM, ab=0.0)
     """
     Duennster Stab, den die Suche einbaut -- in mm. Die Grundbewehrung jeder
@@ -325,14 +325,14 @@ class QuerschnittEintrag(Querschnittsangaben):
     auch beim Optimieren der Plattendicke. Vorgabe ⌀30@150, 4712 mm²/m.
     """
 
-    automatik_mindestdicke: float = bereich(150.0, heisst="Mindestdicke", einheit=MM, ueber=0.0)
+    automatik_mindestdicke: float = bereich(150.0, heisst=T("Mindestdicke"), einheit=MM, ueber=0.0)
     """Duenner sucht die Dickenoptimierung keine Platte -- in mm."""
 
     automatik_querkraft: bool = False
     """Ob auch die Buegel gesucht werden."""
 
     automatik_querkraft_teilungen: List[float] = bereich(
-        heisst="Bügelteilung", einheit=MM, ueber=0.0, fabrik=lambda: [100.0, 150.0, 200.0])
+        heisst=T("Bügelteilung"), einheit=MM, ueber=0.0, fabrik=lambda: [100.0, 150.0, 200.0])
 
     lagen: List[LageEintrag] = field(default_factory=list)
     """Genau vier, Index 0 = 1. Lage (unterste). Fehlen welche, sind sie leer."""
@@ -365,8 +365,8 @@ class QuerschnittEintrag(Querschnittsangaben):
         # hiesse, sie still wegzulassen.
         if len(self.lagen) > LAGENZAHL:
             raise ProjektFehler(
-                f"{len(self.lagen)} Lagen angegeben, eine "
-                f"Platte hat genau {LAGENZAHL}.", wo=ort_von(self))
+                T("{anzahl} Lagen angegeben, eine Platte hat genau {LAGENZAHL}.",
+                  anzahl=len(self.lagen), LAGENZAHL=LAGENZAHL), wo=ort_von(self))
         while len(self.lagen) < LAGENZAHL:
             self.lagen.append(LageEintrag())
 
@@ -404,9 +404,9 @@ class QuerschnittEintrag(Querschnittsangaben):
         zusammen = self.ueberdeckung_unten + self.ueberdeckung_oben
         if zusammen >= self.h:
             yield ProjektFehler(
-                f"die Überdeckungen ergeben zusammen {zusammen:g} mm "
-                f"und lassen in einer {self.h:g} mm dicken Platte keinen Platz für "
-                f"Bewehrung.", wo=wo, falsch=True)
+                T("die Überdeckungen ergeben zusammen {zusammen:g} mm und lassen in einer "
+                  "{self.h:g} mm dicken Platte keinen Platz für Bewehrung.",
+                  zusammen=zusammen, self=self), wo=wo, falsch=True)
 
     def fallnamen(self) -> List[Fallnamen]:
         """
@@ -414,12 +414,13 @@ class QuerschnittEintrag(Querschnittsangaben):
         Tragsicherheit zuerst: aus ihnen leiten sich die Gebrauchslisten ab.
         """
         return [
-            Fallnamen.aus("kombinationen", "Tragsicherheitseinwirkung", self.kombinationen),
-            self.haeufig.namensliste("haeufig", self.kombinationen, "häufige"),
-            self.quasistaendig.namensliste("quasistaendig", self.kombinationen, "quasi-ständige"),
-            Fallnamen.aus("knickfaelle", "Knicknachweis", self.knickfaelle),
+            Fallnamen.aus("kombinationen", T("Tragsicherheitseinwirkung"), self.kombinationen),
+            self.haeufig.namensliste("haeufig", self.kombinationen, T("häufiger Lastfall")),
+            self.quasistaendig.namensliste("quasistaendig", self.kombinationen,
+                                           T("quasi-ständiger Lastfall")),
+            Fallnamen.aus("knickfaelle", T("Knicknachweis"), self.knickfaelle),
             spannungsfallnamen(self.spannungsfaelle),
-            Fallnamen.aus("verformung.faelle", "Verformungsfall", self.verformung.faelle),
+            Fallnamen.aus("verformung.faelle", T("Verformungsfall"), self.verformung.faelle),
         ]
 
     def ohne_lastfaelle(self) -> None:
@@ -491,7 +492,8 @@ class QuerschnittEintrag(Querschnittsangaben):
         sich hier.
         """
         eintrag = SpannungsfallEintrag.aus_dict(
-            {"name": name, "art": art, **felder}, f"Platte '{self.name}', spannungsfaelle")
+            {"name": name, "art": art, **felder}, T("Platte '{self.name}', spannungsfaelle",
+                                                    self=self))
         self.spannungsfaelle.append(eintrag)
         return eintrag
 

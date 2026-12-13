@@ -1,5 +1,5 @@
 ---
-erzeugt: a04d0b6907e1
+erzeugt: 4429873a39ac
 art: modul
 tags: [modul]
 ---
@@ -35,6 +35,7 @@ wirkt: drainiert, nicht undrainiert (am Feld `wasser`).
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.gleiten]]
 - [[opencivil.geotechnik.grundbruch]]

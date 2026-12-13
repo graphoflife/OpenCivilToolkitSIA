@@ -15,6 +15,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, List, Mapping, Optional, Sequence
 
 from opencivil.core.einheiten import KNM, KN_PRO_M, MM
+from opencivil.core.sprache import T
 from opencivil.material.basis import Baustoff
 from opencivil.nachweis.biegung_normalkraft import BiegungNormalkraft, Schnittgroessen
 from opencivil.nachweis.duktilitaet import Duktilitaet
@@ -71,7 +72,7 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
     """
     querschnitt = _querschnitt(eintrag, aufbau.baustoffe, praefix=f"{art.raum}.{eintrag.kennung}")
     if querschnitt is None:
-        raise ProjektFehler("noch keine Bewehrung.", wo=ort_von(eintrag))
+        raise ProjektFehler(T("noch keine Bewehrung."), wo=ort_von(eintrag))
     querschnitt.ins_rechenwerk(aufbau.werk)
     stoffe = stoffe_von(aufbau, querschnitt.baustoffe)
     # Bewehrungsmass und Distanzhalter stehen als Kennzahlen da, auch bei
@@ -94,10 +95,12 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
                 querschnitt, richtung, _ausgefallene(aktiv, richtung)))
         if eintrag.knickfaelle:
             aufbau.warnen(teil.raum,
-                          f"Platte '{eintrag.name}': ohne x-Bewehrung kein Knicknachweis.")
+                          T("Platte '{eintrag.name}': ohne x-Bewehrung kein Knicknachweis.",
+                            eintrag=eintrag))
         if eintrag.verformung.faelle:
             aufbau.warnen(teil.raum,
-                          f"Platte '{eintrag.name}': ohne x-Bewehrung kein Verformungsnachweis.")
+                          T("Platte '{eintrag.name}': ohne x-Bewehrung kein Verformungsnachweis.",
+                            eintrag=eintrag))
     else:
         # Der M-N-Nachweis entsteht auch ohne Schnittgroessen: seine
         # Eckwerte gehoeren dem Querschnitt, nicht der Einwirkung, und der
@@ -164,8 +167,8 @@ def bauen(art: "Bauteilart", eintrag: QuerschnittEintrag, aufbau: Aufbau) -> Bau
     spannungsfaelle(eintrag, stoffe, aufbau)
 
     if not eintrag.kombinationen:
-        aufbau.warnen(teil.raum, f"Platte '{eintrag.name}': keine Schnittgrössen → kein "
-                                 f"Tragsicherheitsnachweis.")
+        aufbau.warnen(teil.raum, T("Platte '{eintrag.name}': keine Schnittgrössen → kein "
+                                   "Tragsicherheitsnachweis.", eintrag=eintrag))
     return teil
 
 
@@ -236,11 +239,11 @@ def _querschnitt(
     passt, ist fuer sie ein Nein.
     """
     wo = ort_von(eintrag)
-    beton_stoff = material_von(baustoffe, eintrag, "beton", wo, "Beton")
+    beton_stoff = material_von(baustoffe, eintrag, "beton", wo, T("Beton"))
     # Ein Stahl fuer die ganze Platte, Lagen und Buegel (Benutzer, 2026-10-24)
     # -- auch fuer eine leere Lage: ihr Stahl erscheint nur, wo die
     # Mindestbewehrung sie als leer meldet.
-    stahl = material_von(baustoffe, eintrag, "stahl", wo, "Stahl")
+    stahl = material_von(baustoffe, eintrag, "stahl", wo, T("Stahl"))
 
     lagen: List[Bewehrungslage] = []
     for nummer, lage in enumerate(eintrag.lagen, start=1):
@@ -259,8 +262,9 @@ def _querschnitt(
               + stapelhoehe(lagen).in_einheit(MM))
     if stapel > eintrag.h:
         raise ProjektFehler(
-            f"Überdeckungen und Lagen ergeben zusammen {stapel:g} mm – mehr als "
-            f"die Dicke h = {eintrag.h:g} mm; die oberen und unteren Lagen kreuzten sich.", wo=wo,
+            T("Überdeckungen und Lagen ergeben zusammen {stapel:g} mm – mehr als die Dicke h = "
+              "{eintrag.h:g} mm; die oberen und unteren Lagen kreuzten sich.",
+              stapel=stapel, eintrag=eintrag), wo=wo,
             falsch=True)
 
     buegel = eintrag.querkraftbewehrung

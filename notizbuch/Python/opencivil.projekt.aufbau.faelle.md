@@ -1,5 +1,5 @@
 ---
-erzeugt: 8d8d4a16bc22
+erzeugt: 4c84cb687778
 art: modul
 tags: [modul]
 ---
@@ -70,6 +70,7 @@ Hinweis sagt es.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.faelle]]
 - [[opencivil.stabwerk.system]]
 

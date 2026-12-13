@@ -135,18 +135,19 @@ class MitFaellen:
         for i, kombination in enumerate(self.kombinationen):
             if kombination.kennung == kennung:
                 return self.kombinationen.pop(i)
-        raise ProjektFehler(f"einen Lastfall oder eine Kombination '{kennung}' gibt es nicht.",
+        raise ProjektFehler(T("einen Lastfall oder eine Kombination '{kennung}' gibt es nicht.",
+                              kennung=kennung),
                             wo=ort_von(self))
 
     def _loeschen_pruefen(self, lastfall: LastfallEintrag, wo: str) -> None:
         """Ein Fehler, wenn der Lastfall bleibt -- mit dem Grund, an seinem Ort ``wo``."""
         if lastfall.eigengewicht:
-            raise ProjektFehler("das Eigengewicht kommt von selbst und lässt sich umbenennen, "
-                                "nicht löschen.", wo=wo)
+            raise ProjektFehler(T("das Eigengewicht kommt von selbst und lässt sich umbenennen, "
+                                  "nicht löschen."), wo=wo)
         n = sum(last.lastfall == lastfall.kennung for last in self.alle_lasten())
         if n:
-            raise ProjektFehler(f"hat noch {n} {'Last' if n == 1 else 'Lasten'} – zuerst diese "
-                                f"löschen.", wo=wo)
+            raise ProjektFehler(T("hat noch {n} {n:Last|Lasten} – zuerst diese löschen.", n=n),
+                                wo=wo)
 
     def standardfaelle(self, sprache: str = "de") -> LastkombinationEintrag:
         """

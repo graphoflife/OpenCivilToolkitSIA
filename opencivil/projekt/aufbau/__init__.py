@@ -58,6 +58,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, Callable, Dict, Optional, Tuple
 
 from opencivil.core.rechenwerk import Rechenwerk
+from opencivil.core.sprache import T
 from opencivil.projekt.balkensystem import BalkensystemEintrag
 from opencivil.projekt.balkensystem3d import Balkensystem3dEintrag
 from opencivil.projekt.boeschung import BoeschungEintrag
@@ -117,7 +118,7 @@ def aufbauen(projekt: "Projekt", *, schnell: bool = False,
     Anfragen.
     """
     projekt.pruefen()
-    inhalt_pruefen(projekt, "Projekt", ohne={"materialien", *(art.liste for art in BAUTEILE)})
+    inhalt_pruefen(projekt, T("Projekt"), ohne={"materialien", *(art.liste for art in BAUTEILE)})
     werk = Rechenwerk()
     aufbau = Aufbau(werk=werk, schnell=schnell, vorrat=vorrat)
 
@@ -202,16 +203,17 @@ def _vorab_pruefen(eintrag: Any, wo: str, aufbau: Aufbau, sandboxen: Dict[str, A
         # Grau, auch wenn das Material falsch ist: rot steht es bei sich, und
         # die Kopfzeile zählte den einen Fehler sonst zweimal.
         if stoff is not None:
-            raise ProjektFehler(f"das Material «{stoff.name}» rechnet nicht – warum, "
-                                f"steht bei ihm.", wo=wo)
+            raise ProjektFehler(T("das Material «{stoff.name}» rechnet nicht – warum, steht bei "
+                                  "ihm.", stoff=stoff), wo=wo)
     if eintrag.kennung not in sandboxen:
         for bezug in eintrag.bezuege():
             sandbox = sandboxen.get(bezug)
             if sandbox is not None:
                 raise ProjektFehler(
-                    f"ein Querschnitt nimmt die {type(sandbox).BEZEICHNUNG} «{sandbox.name}». "
-                    f"Sie beginnt nach jedem Laden der Seite neu, und hier rechnete es dann "
-                    f"still mit anderem – eine Kopie von ihr nehmen (⧉) und die wählen.", wo=wo,
+                    T("ein Querschnitt nimmt die {art} «{sandbox.name}». Sie"
+                      " beginnt nach jedem Laden der Seite neu, und hier rechnete es dann still "
+                      "mit anderem – eine Kopie von ihr nehmen (⧉) und die wählen.",
+                      art=type(sandbox).BEZEICHNUNG, sandbox=sandbox), wo=wo,
                     falsch=True)
     inhalt_pruefen(eintrag, wo)
 

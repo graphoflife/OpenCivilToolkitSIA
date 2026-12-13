@@ -43,7 +43,7 @@ class QALastfallEintrag(Beschreibung):
     IM_ORT = T("Lastfall")
 
     name: str
-    N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
+    N_Ed: float = bereich(0.0, heisst=T("Normalkraft N_Ed"), einheit=KN)
     M_y_Ed: float = bereich(0.0, heisst="Moment M_y,Ed", einheit=KNM)
     M_z_Ed: float = bereich(0.0, heisst="Moment M_z,Ed", einheit=KNM)
     V_y_Ed: float = bereich(0.0, heisst="Querkraft V_y,Ed", einheit=KN)
@@ -56,14 +56,14 @@ class QALastfallEintrag(Beschreibung):
     Stahl kennen das nicht; ihr Lastfall rechnet ohne.
     """
 
-    duebelzahl: Optional[int] = bereich(None, heisst="Dübel bis zum Momentennullpunkt", ab=0)
+    duebelzahl: Optional[int] = bereich(None, heisst=T("Dübel bis zum Momentennullpunkt"), ab=0)
     """
     Nur im Verbund mit Kopfbolzenduebeln: wie viele Duebel zwischen diesem
     Schnitt und dem naechsten Momentennullpunkt sitzen -- ``N`` in (29),
     SIA 264:2014. Leer: noch keine Zahl.
     """
 
-    L_e: Optional[float] = bereich(None, heisst="Länge L_e", einheit=M, ueber=0.0)
+    L_e: Optional[float] = bereich(None, heisst=T("Länge L_e"), einheit=M, ueber=0.0)
     """
     Nur im Verbund mit Kopfbolzenduebeln: der Abstand der Momentennullpunkte
     in m, fuer (29). Leer: noch keiner.
@@ -83,7 +83,7 @@ class QAGebrauchsfallEintrag(Beschreibung):
     IM_ORT = T("Lastfall")
 
     name: str
-    N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
+    N_Ed: float = bereich(0.0, heisst=T("Normalkraft N_Ed"), einheit=KN)
     M_y_Ed: float = bereich(0.0, heisst="Moment M_y,Ed", einheit=KNM)
     M_z_Ed: float = bereich(0.0, heisst="Moment M_z,Ed", einheit=KNM)
     aktiv: bool = True
@@ -101,12 +101,12 @@ ZWEIACHSIG = ("M_z", "V_y")
 #: Vorzeichen (siehe Dateikopf). Das Feld eines Falls heisst wie das Zeichen
 #: mit «_Ed».
 _SCHNITTGROESSEN = (
-    ("N", "Normalkraft", 50, "Zug positiv"),
-    ("M_y", "Moment um y", 10, "positiv: Zug unten"),
-    ("M_z", "Moment um z", 10, "positiv: Zug links"),
-    ("V_y", "Querkraft in y", 10, "positiv nach rechts"),
-    ("V_z", "Querkraft in z", 10, "positiv nach oben"),
-    ("T", "Torsion", 5, "positiv im Gegenuhrzeigersinn"),
+    ("N", T("Normalkraft"), 50, T("Zug positiv")),
+    ("M_y", T("Moment um y"), 10, T("positiv: Zug unten")),
+    ("M_z", T("Moment um z"), 10, T("positiv: Zug links")),
+    ("V_y", T("Querkraft in y"), 10, T("positiv nach rechts")),
+    ("V_z", T("Querkraft in z"), 10, T("positiv nach oben")),
+    ("T", T("Torsion"), 5, T("positiv im Gegenuhrzeigersinn")),
 )
 
 
@@ -129,7 +129,8 @@ def _spalten(fall: type) -> Callable[[bool, bool], Tuple[Feld, ...]]:
             aus.append(Feld(
                 kurz, zeichen, felder[kurz].metadata["bereich"].einheit, beschreibung,
                 referenz="SIA 264, 5.4.1.1" if quer else "", schritt=schritt,
-                hinweis=f"{hinweis}; eine Blechverbunddecke trägt das nicht" if quer else hinweis,
+                hinweis=T("{hinweis}; eine Blechverbunddecke trägt das nicht",
+                          hinweis=hinweis) if quer else hinweis,
                 leer=0.0, nur_mit_zahl=quer))
         return tuple(aus)
 
@@ -143,7 +144,7 @@ def _gruppe(titel: str, fall: type) -> Tuple[Gruppe, ...]:
 
 
 # Die Spalten eines Lastfalls der Tragsicherheit.
-QALastfallEintrag.VORGABEN = _gruppe("Lastfall", QALastfallEintrag)
+QALastfallEintrag.VORGABEN = _gruppe(T("Lastfall"), QALastfallEintrag)
 
 # Die Spalten eines Falls unter Gebrauchslast: N und die Momente.
-QAGebrauchsfallEintrag.VORGABEN = _gruppe("Gebrauchsfall", QAGebrauchsfallEintrag)
+QAGebrauchsfallEintrag.VORGABEN = _gruppe(T("Gebrauchsfall"), QAGebrauchsfallEintrag)

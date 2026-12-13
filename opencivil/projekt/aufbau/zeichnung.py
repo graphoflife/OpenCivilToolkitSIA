@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.projekt.aufbau.faelle import doppelte_kennungen
 from opencivil.projekt.netz import ZeichnungInDerEbene
 from opencivil.stabwerk.system import Meldung
@@ -35,7 +36,7 @@ def verortet(eintrag: ZeichnungInDerEbene) -> Tuple[Verortet, List[Meldung]]:
     """
     lagen = eintrag.lagen()
     listen = [(art.mehrzahl, getattr(eintrag, art.liste)) for art in eintrag.TEILE]
-    meldungen = doppelte_kennungen(("Knoten", eintrag.knoten), *listen)
+    meldungen = doppelte_kennungen((T("Knoten"), eintrag.knoten), *listen)
     teile: Verortet = {}
     for art in (a for a in eintrag.TEILE if a.form is not None):
         teile[art.liste] = []
@@ -43,8 +44,9 @@ def verortet(eintrag: ZeichnungInDerEbene) -> Tuple[Verortet, List[Meldung]]:
             knoten = art.form.knoten(teil)
             fehlt = [k for k in knoten if k not in lagen]
             if fehlt:
-                meldungen.append(Meldung(f"{teil.kennung} zeigt auf {', '.join(fehlt)} – "
-                                         f"einen solchen Knoten gibt es nicht.", (teil.kennung,)))
+                meldungen.append(Meldung(T("{kennung} zeigt auf {fehlt} – einen solchen Knoten "
+                                           "gibt es nicht.", kennung=teil.kennung,
+                                           fehlt=", ".join(fehlt)), (teil.kennung,)))
             else:
                 teile[art.liste].append((teil, tuple(lagen[k] for k in knoten)))
     return teile, meldungen

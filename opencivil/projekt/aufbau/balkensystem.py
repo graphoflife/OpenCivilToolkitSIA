@@ -35,7 +35,7 @@ from opencivil.material.basis import Baustoff
 from opencivil.projekt.balkensystem import (
     EINHEIT_DER_LAST, BalkensystemEintrag, Knotenlastart, StabmaterialEintrag,
 )
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.projekt.staebe import (
@@ -107,7 +107,7 @@ class Uebersetzung:
         self.meldungen: List[Meldung] = list(faelle_pruefen(eintrag.lastfaelle,
                                                             eintrag.kombinationen))
         self.meldungen.extend(doppelte_kennungen(
-            ("Knoten", eintrag.knoten),
+            (T("Knoten"), eintrag.knoten),
             *((art.mehrzahl, eintrag.teile_der(art)) for art in eintrag.TEILE)))
         self.querschnitte = {q.kennung: q for q in eintrag.querschnitte}
         self.stoffe = {m.kennung for m in eintrag.stabmaterialien} | set(weitere_stoffe)
@@ -277,14 +277,15 @@ def form_von(q: StabquerschnittBasis, wo: str) -> Stabquerschnitt:
         try:
             profil = tabelle.profil(q.profil)
         except KeyError as grund:
-            raise ProjektFehler(f"der Querschnitt «{q.name}»: {grund.args[0]}", wo=wo) from None
+            raise ProjektFehler(T("der Querschnitt «{q.name}»: {grund.args[0]}", q=q, grund=grund),
+                                wo=wo) from None
         form = NachVorlage(kennung=q.kennung, name=q.name, herkunft=q.profil,
                            fehler=q.fehler() or "", vorlage=profil.form.vorlage,
                            masse=dict(profil.masse))
         achse = q.biegeachse
         return form if achse is None else replace(
             form, herkunft=f"{q.profil}, {achse.beschriftung}", traegheit=achse.traegheit)
-    return VonHand(kennung=q.kennung, name=q.name, herkunft="von Hand",
+    return VonHand(kennung=q.kennung, name=q.name, herkunft=T("von Hand"),
                    fehler=q.fehler() or "", masse=dict(q.kennwerte))
 
 
@@ -311,8 +312,8 @@ def stabquerschnitt_von(q: StabquerschnittBasis, aufbau: Aufbau, wo: str) -> Sta
         if unfertig is None:
             # Die Kennung stuende nirgends, wo der Benutzer sie saehe, und den
             # Namen kennt das Projekt nicht mehr (wie ``kern.materialgrund``).
-            raise ProjektFehler(f"der Querschnitt «{q.name}» nimmt eine {welche}, die es "
-                                f"nicht mehr gibt – eine andere wählen.", wo=wo)
+            raise ProjektFehler(T("der Querschnitt «{q.name}» nimmt eine {welche}, die es nicht "
+                                  "mehr gibt – eine andere wählen.", q=q, welche=welche), wo=wo)
         # Es gibt sie, nur fehlt ihr noch etwas: der Stab rechnet nicht, das
         # Projekt schon.
         return klasse(kennung=q.kennung, name=q.name, herkunft=f"{welche} «{unfertig.name}»",
@@ -326,7 +327,8 @@ def stabquerschnitt_von(q: StabquerschnittBasis, aufbau: Aufbau, wo: str) -> Sta
                                         stoffe_von(aufbau, bauteil.baustoffe)))
     analyse = bauteil
     return AusAnalyse(kennung=q.kennung, name=q.name,
-                      herkunft=f"Querschnittsanalyse «{analyse.name}»", bezug=q.bezug,
+                      herkunft=T("Querschnittsanalyse «{analyse.name}»", analyse=analyse),
+                      bezug=q.bezug,
                       quelle={"I": analyse.id_von("I_y"),
                               **{k: analyse.id_von(k) for k in ("A", "I_y", "I_z", "I_T", "I_yz")}},
                       eq=_modulfrage(q, ModulAusAnalyse(analyse),
@@ -405,7 +407,7 @@ def _stabmaterial(m: StabmaterialEintrag, aufbau: Aufbau,
         return Stabmaterial(m.kennung, m.name or m.kennung,
                             werte={k.kurzname: getattr(m, k.kurzname) for k in kennwerte}), None
     if not m.stoff:
-        return None, Grund("es ist noch keiner gewählt.")
+        return None, Grund(T("es ist noch keiner gewählt."))
     stoff = aufbau.baustoffe.get(m.stoff)
     grund = materialgrund(m.stoff, None if stoff is None else (stoff.art.value, stoff.name), m.art)
     if grund:
@@ -447,13 +449,13 @@ def _material_des_querschnitts(q: StabquerschnittBasis,
     else:
         analyse = aufbau.querschnittsanalysen.get(q.bezug)
         if analyse is None:
-            return None, Grund(f"bei «{q.name}» ist noch keine Querschnittsanalyse gewählt.")
+            return None, Grund(T("bei «{q.name}» ist noch keine Querschnittsanalyse gewählt.", q=q))
         stoffe = list({id(f.stoff): f.stoff for f in analyse.flaechen if f.stoff is not None}.values())
         if len(stoffe) > 1:
-            return None, Grund(f"die Flächen von «{q.name}» sind aus "
-                               f"{' und '.join(s.name for s in stoffe)} – das Material von Hand "
-                               f"wählen.", falsch=True)
+            return None, Grund(T("die Flächen von «{q.name}» sind aus {stoffe} – das Material "
+                                 "von Hand wählen.", q=q,
+                                 stoffe=aufgezaehlt([s.name for s in stoffe])), falsch=True)
     if not stoffe:
-        return None, Grund(f"«{q.name}» bringt keines mit.")
+        return None, Grund(T("«{q.name}» bringt keines mit.", q=q))
     return Stabmaterial(MATERIAL_DES_QUERSCHNITTS, stoffe[0].name, stoff=stoffe[0],
                         vom_querschnitt=True), None

@@ -82,7 +82,7 @@ import itertools
 import re
 from typing import AbstractSet, Any, Dict, List, Mapping, Optional, Tuple
 
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.material.basis import ERDBESCHLEUNIGUNG, Baustoffart
 from opencivil.material.fluessigkeit import ERSTE_FLUESSIGKEIT, FLUESSIGKEITSSORTEN
 from opencivil.material.spannstahl import SPANNSTAHLSORTEN
@@ -392,7 +392,8 @@ def _richtungssatz(platte: Mapping[str, Any]) -> str:
     """Wie der Schalter einer Platte von frueher steht und was er heisst."""
     winkel = " und ".join(f"{w:g}°" for w in _winkel(platte))
     if platte["richtungen_von_hand"]:
-        return f"Richtungen {winkel} – der neue Schalter «Richtungen» steht auf «von Hand»."
+        return T("Richtungen {winkel} – der neue Schalter «Richtungen» steht auf «von Hand».",
+                 winkel=winkel)
     return (f"statt {winkel}, der Vorgabe von damals, legt die Platte ihre Richtungen jetzt "
             f"selbst entlang ihrer Ränder – der neue Schalter «Richtungen» steht auf «automatisch».")
 
@@ -451,14 +452,15 @@ def _waende(gebaeude: Any, analysen: AbstractSet[Any]) -> Optional[Tuple[Any, Li
     if not isinstance(gebaeude, Mapping) or "waende" not in gebaeude:
         return None
     wo, waende = ort(ErdbebenEintrag, gebaeude), gebaeude["waende"]
-    unlesbar = ProjektFehler("die Wände von früher lassen sich nicht lesen.", wo=wo, falsch=True)
+    unlesbar = ProjektFehler(T("die Wände von früher lassen sich nicht lesen."), wo=wo, falsch=True)
     if not isinstance(waende, list) or not all(isinstance(w, Mapping) for w in waende):
         raise unlesbar
     mit = [w for w in waende if w.get("analyse")]
     for w in mit:
         if w["analyse"] not in analysen:
-            raise ProjektFehler(f"die Wand '{w.get('name', '?')}' nimmt eine Querschnittsanalyse, "
-                                f"die es nicht gibt – aus ihr lässt sich kein Kern bauen.", wo=wo)
+            raise ProjektFehler(T("die Wand '{wand}' nimmt eine Querschnittsanalyse, die es"
+                                  " nicht gibt – aus ihr lässt sich kein Kern bauen.",
+                                  wand=w.get('name', '?')), wo=wo)
     etas = [w.get("eta_EI", 0.5) for w in mit]
     anzahlen = [w.get("n", 1) for w in mit]
     if (not all(_zahl(eta) for eta in etas)
@@ -466,9 +468,11 @@ def _waende(gebaeude: Any, analysen: AbstractSet[Any]) -> Optional[Tuple[Any, Li
             or not all(_zahl(n) and n >= 1 and n == int(n) for n in anzahlen)):
         raise unlesbar
     if len(set(etas)) > 1:
-        raise ProjektFehler(f"die Wände haben verschiedene η_EI "
-                            f"({aufgezaehlt([f'{eta:g}' for eta in sorted(set(etas))])}), ein Kern "
-                            f"hat eines je Geschoss – in der Datei allen Wänden dasselbe geben.",
+        raise ProjektFehler(T("die Wände haben verschiedene η_EI ({werte}), ein"
+                              " Kern hat eines je Geschoss – in der Datei allen Wänden dasselbe "
+                              "geben.",
+                              werte=aufgezaehlt([f'{eta:g}' for eta in
+                              sorted(set(etas))])),
                             wo=wo, falsch=True)
     return (etas[0] if etas else None,
             [(w["analyse"], w.get("lage", "0") == "90", int(n)) for w, n in zip(mit, anzahlen)],
@@ -507,7 +511,7 @@ def kern_einsetzen(projekt: Projekt, alte: List[Waende]) -> List[str]:
         projekt.querschnittsanalysen.append(kern)
         for g in gebaeude.geschosse:
             g.kern = kern.kennung
-        woraus = "der Wand" if sum(n for _, _, n in waende) == 1 else "den Wänden"
+        woraus = T("der Wand") if sum(n for _, _, n in waende) == 1 else T("den Wänden")
         saetze.append(f"{ort_von(gebaeude)}: aus {woraus} ist der Kern «{name}» geworden, eine "
                       f"neue Querschnittsanalyse; jedes Geschoss nimmt ihn.")
     return saetze

@@ -71,15 +71,16 @@ class PlattenbereichEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
-    h: float = bereich(360.0, heisst="Dicke h", einheit=MM, ueber=0.0)
+    h: float = bereich(360.0, heisst=T("Dicke h"), einheit=MM, ueber=0.0)
     seite: Seite = Seite.STUETZE
 
 
 #: Die Teile des Grundrisses (:class:`~opencivil.projekt.netz.Teilart`) --
 #: die Oberflaeche liest sie aus dem Katalog (:func:`opencivil.web.durchstanzdaten.wahlen`).
 TEILE = (
-    Teilart("aussparungen", AussparungEintrag, "A", "Aussparung", "Aussparungen", FLAECHE),
-    Teilart("plattenbereiche", PlattenbereichEintrag, "B", "Bereich", "Plattenbereiche", FLAECHE),
+    Teilart("aussparungen", AussparungEintrag, "A", T("Aussparung"), T("Aussparungen"), FLAECHE),
+    Teilart("plattenbereiche", PlattenbereichEintrag, "B", T("Bereich"), T("Plattenbereiche"),
+            FLAECHE),
 )
 
 
@@ -105,11 +106,11 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
     stahl: str = materialfeld("betonstahl")
     """Kennung des Betonstahls der Biegebewehrung."""
 
-    h: float = bereich(280.0, heisst="Plattendicke h", einheit=MM, ueber=0.0)
-    c: float = bereich(UEBERDECKUNG, heisst="Überdeckung c_nom", einheit=MM, ab=0.0)
+    h: float = bereich(280.0, heisst=T("Plattendicke h"), einheit=MM, ueber=0.0)
+    c: float = bereich(UEBERDECKUNG, heisst=T("Überdeckung c_nom"), einheit=MM, ab=0.0)
     """Die Überdeckung auf der Zugseite: oben bei der Decke, unten bei der Bodenplatte."""
 
-    c_v: float = bereich(30.0, heisst="Abstand der Verankerung c_v", einheit=MM, ab=0.0)
+    c_v: float = bereich(30.0, heisst=T("Abstand der Verankerung c_v"), einheit=MM, ab=0.0)
     """
     Der Abstand der Verankerung der Durchstanzbewehrung -- der Köpfe der Anker,
     der Biegung der Bügel -- von der Oberfläche der Druckseite (SIA 262:2025,
@@ -122,30 +123,30 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
     HALFEN HDB oder Bügel.
     """
 
-    D_max: float = bereich(32.0, heisst="Grösstkorn D_max", einheit=MM, ueber=0.0)
+    D_max: float = bereich(32.0, heisst=T("Grösstkorn D_max"), einheit=MM, ueber=0.0)
 
-    phi_x: float = bereich(16.0, heisst="Stabdurchmesser ⌀_x", einheit=MM, ueber=0.0)
-    s_x: float = bereich(150.0, heisst="Stababstand s_x", einheit=MM, ueber=0.0)
-    phi_y: float = bereich(16.0, heisst="Stabdurchmesser ⌀_y", einheit=MM, ueber=0.0)
-    s_y: float = bereich(150.0, heisst="Stababstand s_y", einheit=MM, ueber=0.0)
+    phi_x: float = bereich(16.0, heisst=T("Stabdurchmesser ⌀_x"), einheit=MM, ueber=0.0)
+    s_x: float = bereich(150.0, heisst=T("Stababstand s_x"), einheit=MM, ueber=0.0)
+    phi_y: float = bereich(16.0, heisst=T("Stabdurchmesser ⌀_y"), einheit=MM, ueber=0.0)
+    s_y: float = bereich(150.0, heisst=T("Stababstand s_y"), einheit=MM, ueber=0.0)
     aussen: Richtung = Richtung.X
     """Welche Lage der Zugbewehrung aussen liegt, näher am Plattenrand."""
 
     form: Stuetzenform = Stuetzenform.RECHTECK
     lage: Lage = Lage.INNEN
-    b_x: float = bereich(300.0, heisst="Stütze b_x", einheit=MM, ueber=0.0)
-    b_y: float = bereich(300.0, heisst="Stütze b_y", einheit=MM, ueber=0.0)
-    D: float = bereich(300.0, heisst="Durchmesser D", einheit=MM, ueber=0.0)
-    t: float = bereich(250.0, heisst="Wanddicke t", einheit=MM, ueber=0.0)
-    a_x: float = bereich(0.0, heisst="Randabstand a_x", einheit=MM, ab=0.0)
+    b_x: float = bereich(300.0, heisst=T("Stütze b_x"), einheit=MM, ueber=0.0)
+    b_y: float = bereich(300.0, heisst=T("Stütze b_y"), einheit=MM, ueber=0.0)
+    D: float = bereich(300.0, heisst=T("Durchmesser D"), einheit=MM, ueber=0.0)
+    t: float = bereich(250.0, heisst=T("Wanddicke t"), einheit=MM, ueber=0.0)
+    a_x: float = bereich(0.0, heisst=T("Randabstand a_x"), einheit=MM, ab=0.0)
     """Von der Stütze zum linken Plattenrand -- nur an der Ecke."""
 
-    a_y: float = bereich(0.0, heisst="Randabstand a_y", einheit=MM, ab=0.0)
+    a_y: float = bereich(0.0, heisst=T("Randabstand a_y"), einheit=MM, ab=0.0)
     """Von der Stütze zum unteren Plattenrand -- am Rand und an der Ecke."""
 
     stufe: Naeherungsstufe = Naeherungsstufe.ZWEI
-    l_x: float = bereich(7.0, heisst="Spannweite l_x", einheit=M, ueber=0.0)
-    l_y: float = bereich(7.0, heisst="Spannweite l_y", einheit=M, ueber=0.0)
+    l_x: float = bereich(7.0, heisst=T("Spannweite l_x"), einheit=M, ueber=0.0)
+    l_y: float = bereich(7.0, heisst=T("Spannweite l_y"), einheit=M, ueber=0.0)
     """Die grössere der angrenzenden Spannweiten je Richtung (4.3.6.4.4)."""
 
     r_sx: float = bereich(1.5, heisst="r_sx", einheit=M, ueber=0.0)
@@ -154,8 +155,8 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
     m_sdy: float = bereich(0.0, heisst="m_sd,y", einheit=KNM_PRO_M, ab=0.0)
     """r_s und m_sd von Hand -- nur in Näherungsstufe 3."""
 
-    V_d: float = bereich(0.0, heisst="Auflagerkraft V_d", einheit=KN, ab=0.0)
-    q_d: float = bereich(0.0, heisst="Flächenlast q_d", einheit=KN_PRO_M2, ab=0.0)
+    V_d: float = bereich(0.0, heisst=T("Auflagerkraft V_d"), einheit=KN, ab=0.0)
+    q_d: float = bereich(0.0, heisst=T("Flächenlast q_d"), einheit=KN_PRO_M2, ab=0.0)
     """Was innerhalb des Nachweisschnitts abgezogen wird: Eigengewicht und Nutzlast, bei der
     Bodenplatte die Bodenpressung -- je als Bemessungswert."""
 
@@ -191,14 +192,17 @@ class DurchstanzEintrag(ZeichnungInDerEbene, BauteilEintrag):
         d = mittlere_hoehe(statische_hoehen(
             self.h, self.c, {Richtung.X: self.phi_x, Richtung.Y: self.phi_y}, self.aussen))
         tiefe = self.h - d
-        for name, h, er in (("die Platte", self.h, "Sie"),
-                            *((f"Bereich {b.kennung}", b.h, "Er") for b in self.plattenbereiche)):
+        for name, h, er in ((T("die Platte"), self.h, "Sie"),
+                            *((T("Bereich {b.kennung}", b=b), b.h,
+                               "Er") for b in self.plattenbereiche)):
             d_h = d_bei(h, self.h, d)
             if d_h <= 0.0:
                 yield ProjektFehler(
-                    f"{name} ist mit h = {h:g} mm zu dünn – Überdeckung und Stäbe brauchen im "
-                    f"Mittel {_mm(tiefe)} mm, d wäre {_mm(d_h)} mm. {er} muss dicker sein als "
-                    f"{_mm(tiefe)} mm.", wo=wo, falsch=True)
+                    T("{name} ist mit h = {h:g} mm zu dünn – Überdeckung und Stäbe brauchen im "
+                      "Mittel {tiefe_mm} mm, d wäre {d_h_mm} mm. {er} muss dicker sein als "
+                      "{tiefe_mm} mm.",
+                      name=name, h=h, tiefe_mm=_mm(tiefe), d_h_mm=_mm(d_h), er=er), wo=wo,
+                                    falsch=True)
 
     def aussparung(self, punkte: Sequence[Sequence[float]]) -> AussparungEintrag:
         """Eine Aussparung aus ihren Ecken ``[x, y]`` in mm."""

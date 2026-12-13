@@ -42,6 +42,7 @@ from dataclasses import dataclass
 from typing import (Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence,
                     Tuple, Union)
 
+from opencivil.core.sprache import T
 from opencivil.projekt.feldkatalog import katalogname
 from opencivil.projekt.lesen import lesen
 from opencivil.projekt.meldung import ProjektFehler, ort_von
@@ -91,8 +92,9 @@ def von_hand(alt: Any, neu: Any, wo: str) -> None:
             continue
         vorsilbe, n = gebaut[1], int(gebaut[2])
         if n <= hoechste.get(vorsilbe, 0):
-            raise ProjektFehler(f"die Kennung '{kennung}' gab es hier schon – eine Kennung kommt "
-                                f"nie wieder. Frei ist '{vorsilbe}{hoechste[vorsilbe] + 1}'.", wo=wo)
+            raise ProjektFehler(T("die Kennung '{kennung}' gab es hier schon – eine Kennung "
+                                  "kommt nie wieder. Frei ist '{frei}'.", kennung=kennung,
+                                  frei=f"{vorsilbe}{hoechste[vorsilbe] + 1}"), wo=wo)
     for vorsilbe, n in neu.vergeben.items():
         hoechste[vorsilbe] = max(n, hoechste.get(vorsilbe, 0))
     neu.vergeben = _hoechste(hoechste, _kennungen(neu))

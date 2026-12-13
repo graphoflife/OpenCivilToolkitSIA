@@ -11,6 +11,7 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING
 
+from opencivil.core.sprache import T
 from opencivil.geotechnik.setzung import Schicht, Setzung, Setzungsfundament
 from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.setzung import SetzungEintrag
@@ -44,6 +45,6 @@ def bauen(art: "Bauteilart", eintrag: SetzungEintrag, aufbau: Aufbau) -> Bauteil
     if eintrag.schichten:
         aufbau.eintragen(teil, "setzung", eintrag.kennung, Setzung(fundament))
     else:
-        aufbau.ohne_nachweis(teil, f"Setzung '{eintrag.name}'",
-                             "noch keine Schicht – unter «Schichten» eine anlegen")
+        aufbau.ohne_nachweis(teil, T("Setzung '{eintrag.name}'", eintrag=eintrag),
+                             T("noch keine Schicht – unter «Schichten» eine anlegen"))
     return teil

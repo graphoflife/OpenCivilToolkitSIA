@@ -52,8 +52,8 @@ class GrundbruchkombinationEintrag(Beschreibung):
     IM_ORT = T("Kombination")
 
     name: str
-    N_Ed: float = bereich(1000.0, heisst="Druckkraft N_Ed", einheit=KN, ueber=0.0)
-    T_Ed: float = bereich(200.0, heisst="T_Ed, in Richtung von Bild 9.2.15,", einheit=KN,
+    N_Ed: float = bereich(1000.0, heisst=T("Druckkraft N_Ed"), einheit=KN, ueber=0.0)
+    T_Ed: float = bereich(200.0, heisst=T("T_Ed, in Richtung von Bild 9.2.15,"), einheit=KN,
                           ab=0.0)
     aktiv: bool = True
     """Ob die Kombination gerechnet wird. Ausgeschaltet bleibt sie stehen."""
@@ -74,22 +74,22 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
     kennung: str
     name: str
 
-    gamma_phi: float = bereich(1.2, heisst="Partialfaktor γ_φ", ueber=0.0)
+    gamma_phi: float = bereich(1.2, heisst=T("Partialfaktor γ_φ"), ueber=0.0)
     """Partialfaktor des Reibungswinkels -- SIA 267:2013, 5.3.2.2."""
 
-    gamma_c: float = bereich(1.5, heisst="Partialfaktor γ_c", ueber=0.0)
+    gamma_c: float = bereich(1.5, heisst=T("Partialfaktor γ_c"), ueber=0.0)
     """
     Partialfaktor der Kohäsion. Sie zählt nur, wo sie dauerhaft wirkt
     (SIA 267:2013, 8.5.1.6).
     """
 
-    gamma_cu: float = bereich(1.5, heisst="Partialfaktor γ_cu", ueber=0.0)
+    gamma_cu: float = bereich(1.5, heisst=T("Partialfaktor γ_cu"), ueber=0.0)
     """
     Partialfaktor der undrainierten Scherfestigkeit -- SIA 267:2013, 5.3.2.2,
     Tabelle 1. Bis 2026-11-19 galt dafür gamma_c, mit demselben Wert.
     """
 
-    gamma: float = bereich(21.0, heisst="Raumlast γ", einheit=KN_PRO_M3, ueber=0.0)
+    gamma: float = bereich(21.0, heisst=T("Raumlast γ"), einheit=KN_PRO_M3, ueber=0.0)
     """
     Raumlast des Bodens in kN/m³, über und unter dem Wasser dieselbe: unter
     ihm zählt gamma - gamma_w. Das Buch nimmt dort die gesättigte Raumlast
@@ -104,23 +104,23 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
     nicht. Bis 2026-11-27 stand hier die Zahl gamma_w = 10 kN/m³.
     """
 
-    q_Ed: float = bereich(0.0, heisst="Auflast q_Ed", einheit=KPA, ab=0.0)
+    q_Ed: float = bereich(0.0, heisst=T("Auflast q_Ed"), einheit=KPA, ab=0.0)
     """
     Auflast neben dem Fundament in kPa. Sie zählt nur, wenn sie dauernd und
     auf beiden Seiten mindestens über L_Gl liegt (Kap. 9.2.5); sie wirkt
     günstig.
     """
 
-    b: float = bereich(1.0, heisst="Breite b", einheit=M, ueber=0.0)
+    b: float = bereich(1.0, heisst=T("Breite b"), einheit=M, ueber=0.0)
     """Breite des Fundaments in m -- die kürzere Seite."""
 
-    L: float = bereich(1.0, heisst="Länge L", einheit=M, ueber=0.0)
+    L: float = bereich(1.0, heisst=T("Länge L"), einheit=M, ueber=0.0)
     """Länge des Fundaments in m."""
 
-    t1: float = bereich(0.0, heisst="Tiefe t_1", einheit=M, ab=0.0)
+    t1: float = bereich(0.0, heisst=T("Tiefe t_1"), einheit=M, ab=0.0)
     """Tiefe des höchsten möglichen Grundwasserspiegels unter Terrain, in m."""
 
-    t: float = bereich(0.0, heisst="Tiefe t", einheit=M, ab=0.0)
+    t: float = bereich(0.0, heisst=T("Tiefe t"), einheit=M, ab=0.0)
     """Tiefe der Fundamentsohle unter Terrain, in m."""
 
     alpha: float = bereich(0.0, heisst="α", einheit=GRAD, ab=0.0, unter=90.0)
@@ -135,7 +135,7 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
     (SIA 267:2013, 8.4.1.1).
     """
 
-    gamma_R: float = bereich(1.2, heisst="Widerstandsbeiwert γ_R", ab=1.0)
+    gamma_R: float = bereich(1.2, heisst=T("Widerstandsbeiwert γ_R"), ab=1.0)
     """
     Teilt den Grundbruch- und den Gleitwiderstand -- SIA 267:2013, 8.5.2.1,
     (29), (30): in der Regel 1.0 bis 1.2, 1.0 nur bei bewährten,
@@ -167,7 +167,7 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
 
     def fallnamen(self) -> List[Fallnamen]:
         """Die Namen der Kombinationen muessen sich unterscheiden."""
-        return [Fallnamen.aus("kombinationen", "Kombination", self.kombinationen)]
+        return [Fallnamen.aus("kombinationen", T("Kombination"), self.kombinationen)]
 
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
@@ -179,7 +179,8 @@ class GrundbruchEintrag(Festigkeitswerte, BauteilEintrag):
         """
         if self.L < self.b:
             yield ProjektFehler(
-                f"b ist die kürzere Seite des Fundaments – die Länge L = {self.L:g} m "
-                f"muss mindestens so gross sein wie die Breite b = {self.b:g} m.", wo=wo, falsch=True)
+                T("b ist die kürzere Seite des Fundaments – die Länge L = {self.L:g} m muss "
+                  "mindestens so gross sein wie die Breite b = {self.b:g} m.", self=self), wo=wo,
+                                falsch=True)
         if (satz := fehlende_festigkeit(self)) is not None:
             yield ProjektFehler(f"{satz}.", wo=wo, falsch=True)

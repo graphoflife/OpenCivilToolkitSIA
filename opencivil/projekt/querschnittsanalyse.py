@@ -83,8 +83,8 @@ def _punkt(roh: Any, wo: str) -> List[float]:
         y, z = roh
         return [float(y), float(z)]
     except (TypeError, ValueError):
-        raise ProjektFehler(f"ein Punkt muss aus zwei Zahlen bestehen, "
-                            f"nicht {roh!r}.", wo=wo) from None
+        raise ProjektFehler(T("ein Punkt muss aus zwei Zahlen bestehen, nicht {roh!r}.", roh=roh),
+                            wo=wo) from None
 
 
 # ===========================================================================
@@ -109,10 +109,10 @@ class QAGebrauchsliste(Gebrauchsliste):
     """
 
     FALL = QAGebrauchsfallEintrag
-    BAUTEIL = "Querschnitt"
+    BAUTEIL = T("Querschnitt")
 
     faelle: List[QAGebrauchsfallEintrag] = field(default_factory=list)
-    wahl: QAGebrauchswahl = teil(QAGebrauchswahl, heisst="Rechenwahl")
+    wahl: QAGebrauchswahl = teil(QAGebrauchswahl, heisst=T("Rechenwahl"))
 
 
 @dataclass
@@ -128,7 +128,7 @@ class QAKnickEintrag(KnickEintrag):
 
 # Die Spalten eines Knickfalls hier: das Moment zieht die gewaehlte Zugseite.
 QAKnickEintrag.VORGABEN = knickspalten(richtung="", druck="negativ",
-                                       moment="es zieht die gewählte Seite")
+                                       moment=T("es zieht die gewählte Seite"))
 
 
 @dataclass
@@ -249,23 +249,23 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     der Duebel einmal fuer die ganze Analyse, seine Zahl je Lastfall.
     """
 
-    duebel_d: float = bereich(19.0, heisst="Durchmesser d", einheit=MM, ab=vd.D_AB, bis=vd.D_BIS,
+    duebel_d: float = bereich(19.0, heisst=T("Durchmesser d"), einheit=MM, ab=vd.D_AB, bis=vd.D_BIS,
                               bis_feld="duebel_h", bis_faktor=1.0 / vd.LAENGE_IN_D)
     """Der Schaftdurchmesser der Kopfbolzenduebel in mm -- hoechstens ein Viertel ihrer Laenge."""
 
-    duebel_h: float = bereich(100.0, heisst="Länge h_D", einheit=MM, ueber=0.0)
-    duebel_f_u: float = bereich(vd.F_U_VORGABE, heisst="Zugfestigkeit f_u", einheit=N_PRO_MM2,
+    duebel_h: float = bereich(100.0, heisst=T("Länge h_D"), einheit=MM, ueber=0.0)
+    duebel_f_u: float = bereich(vd.F_U_VORGABE, heisst=T("Zugfestigkeit f_u"), einheit=N_PRO_MM2,
                                 ueber=0.0)
     """Ueber 500 N/mm² zaehlt sie in (31) mit 500 -- die Zahl bleibt, wie eingegeben."""
 
-    stuetze_kriechzahl: float = bereich(0.0, heisst="Kriechzahl φ", ab=0.0)
+    stuetze_kriechzahl: float = bereich(0.0, heisst=T("Kriechzahl φ"), ab=0.0)
     """
     Im Verbund: ``φ(t,t_0)`` des Betons fuer die Verbundstuetze (SIA 264:2014,
     (19)) -- einmal fuer die Analyse, der staendige Anteil je Fall. Null
     rechnet ohne Kriechen.
     """
 
-    blech_m: Optional[float] = bereich(None, heisst="Beiwert m", einheit=N_PRO_MM2, ueber=0.0)
+    blech_m: Optional[float] = bereich(None, heisst=T("Beiwert m"), einheit=N_PRO_MM2, ueber=0.0)
     blech_k: Optional[float] = bereich(None, heisst="Beiwert k", einheit=N_PRO_MM2)
     """
     Bei einer Blechverbunddecke: ``m`` und ``k`` der m-k-Methode aus dem
@@ -273,12 +273,12 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     Leer: noch keine Zahl, der Laengsschub fehlt grau.
     """
 
-    blech_L: Optional[float] = bereich(None, heisst="Spannweite L", einheit=M, ueber=0.0)
+    blech_L: Optional[float] = bereich(None, heisst=T("Spannweite L"), einheit=M, ueber=0.0)
     """Bei einer Blechverbunddecke: die Spannweite ihres Felds in m -- fuer (28) und ``L/d_p``."""
 
     blech_feld: bd.Feld = bd.Feld.EINFELD
     blech_last: bd.Belastung = bd.Belastung.GLEICHMAESSIG
-    blech_a: Optional[float] = bereich(None, heisst="Abstand a", einheit=M, ueber=0.0,
+    blech_a: Optional[float] = bereich(None, heisst=T("Abstand a"), einheit=M, ueber=0.0,
                                        bis_feld="blech_L", bis_faktor=0.5)
     """Mit zwei Einzellasten: ihr Abstand vom naechsten Auflager in m, hoechstens L/2."""
 
@@ -483,13 +483,14 @@ class QuerschnittsanalyseEintrag(Querschnittsangaben, JeMaterial):
     def fallnamen(self) -> List[Fallnamen]:
         """Die Listen, deren Namen sich unterscheiden muessen -- wie bei der Platte."""
         return [
-            Fallnamen.aus("lastfaelle", "Lastfall", self.lastfaelle),
-            self.haeufig.namensliste("haeufig", self.lastfaelle, "häufige"),
-            self.quasistaendig.namensliste("quasistaendig", self.lastfaelle, "quasi-ständige"),
+            Fallnamen.aus("lastfaelle", T("Lastfall"), self.lastfaelle),
+            self.haeufig.namensliste("haeufig", self.lastfaelle, T("häufiger Lastfall")),
+            self.quasistaendig.namensliste("quasistaendig", self.lastfaelle,
+                                           T("quasi-ständiger Lastfall")),
             spannungsfallnamen(self.spannungsfaelle),
-            Fallnamen.aus("knickfaelle", "Knicknachweis", self.knickfaelle),
-            Fallnamen.aus("stabilitaetsfaelle", "Stabilitätsnachweis", self.stabilitaetsfaelle),
-            Fallnamen.aus("schubflussfaelle", "Lastfall des Schubflusses",
+            Fallnamen.aus("knickfaelle", T("Knicknachweis"), self.knickfaelle),
+            Fallnamen.aus("stabilitaetsfaelle", T("Stabilitätsnachweis"), self.stabilitaetsfaelle),
+            Fallnamen.aus("schubflussfaelle", T("Lastfall des Schubflusses"),
                           self.schubflussfaelle),
         ]
 

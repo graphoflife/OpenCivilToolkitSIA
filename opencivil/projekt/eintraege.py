@@ -278,9 +278,8 @@ class MaterialEintrag(Beschreibung):
         """
         sorten = MATERIALARTEN[self.art].sorten
         if self.sorte not in sorten:
-            raise ProjektFehler(
-                f"Unbekannte Sorte '{self.sorte}' für {self.art}. "
-                f"Verfügbar: {', '.join(sorten)}.")
+            raise ProjektFehler(T("Unbekannte Sorte '{sorte}' für {art}. Verfügbar: {sorten}.",
+                                  sorte=self.sorte, art=self.art, sorten=", ".join(sorten)))
 
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
         """
@@ -291,17 +290,18 @@ class MaterialEintrag(Beschreibung):
         if self.ist_normsorte:
             if self.abweichungen or self.ueberschreibungen:
                 yield ProjektFehler(
-                    f"eine Normsorte darf keine abweichenden Kennwerte haben. "
-                    f"Bitte zuerst zu einem eigenen Material machen.", wo=wo, falsch=True)
+                    T("eine Normsorte darf keine abweichenden Kennwerte haben. Bitte zuerst zu "
+                      "einem eigenen Material machen."), wo=wo, falsch=True)
             if self.name and self.name != self.sorte:
                 yield ProjektFehler(
-                    f"eine unveränderte Normsorte muss '{self.sorte}' heissen.", wo=wo, falsch=True)
+                    T("eine unveränderte Normsorte muss '{self.sorte}' heissen.", self=self), wo=wo,
+                                    falsch=True)
         elif self.anzeigename in MATERIALARTEN[self.art].sorten:
             # Sonst stuende eine abgeaenderte Festigkeit unter einer
             # Normbezeichnung im Bericht.
             yield ProjektFehler(
-                f"ein eigenes Material darf nicht wie die Normsorte "
-                f"'{self.anzeigename}' heissen.", wo=wo, falsch=True)
+                T("ein eigenes Material darf nicht wie die Normsorte '{self.anzeigename}' "
+                  "heissen.", self=self), wo=wo, falsch=True)
         yield from self._kennwerte(wo)
 
     def _kennwerte(self, wo: str) -> Iterator[ProjektFehler]:
@@ -314,13 +314,14 @@ class MaterialEintrag(Beschreibung):
         die Grenze aus einer eigenen Angabe.
         """
         vorlagen = {v.kurzname: v for v in MATERIALARTEN[self.art].vorlagen}
-        for topf, wie in ((self.abweichungen, "abweichender Wert"),
-                          (self.ueberschreibungen, "überschriebener Wert")):
+        for topf, wie in ((self.abweichungen, T("abweichender Wert")),
+                          (self.ueberschreibungen, T("überschriebener Wert"))):
             for kurzname, zahl in topf.items():
                 if kurzname not in vorlagen:
                     yield ProjektFehler(
-                        f"einen Kennwert '{kurzname}' gibt es nicht ({wie}). "
-                        f"Möglich sind: {', '.join(vorlagen)}.", wo=wo, falsch=True)
+                        T("einen Kennwert '{kurzname}' gibt es nicht ({wie}). Möglich sind: "
+                          "{moeglich}.", kurzname=kurzname, wie=wie,
+                          moeglich=", ".join(vorlagen)), wo=wo, falsch=True)
                 else:
                     yield from falsch_wenn(vorlagen[kurzname].bereich.grund(zahl), wo)
 
@@ -360,7 +361,7 @@ def x_d_grenze() -> Any:
     Duktilitaetsnachweis -- Vorgabe und Hoechstwert stehen beim Nachweis
     (``duktilitaet.BEIWERT``, ``duktilitaet.HOECHSTENS``).
     """
-    return bereich(X_D_BEIWERT, heisst="k der Grenze x/d",
+    return bereich(X_D_BEIWERT, heisst=T("k der Grenze x/d"),
                    ueber=0.0, bis=X_D_HOECHSTENS)
 
 
@@ -376,11 +377,11 @@ class KnickEintrag(Beschreibung):
     IM_ORT = T("Knicknachweis")
 
     name: str
-    N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
+    N_Ed: float = bereich(0.0, heisst=T("Normalkraft N_Ed"), einheit=KN)
     """Druck negativ."""
 
     M_Ed_1: float = bereich(0.0, heisst="Moment 1. Ordnung M_Ed,1", einheit=KNM)
-    laenge: float = bereich(3.0, heisst="Höhe des Druckglieds", einheit=M, ueber=0.0)
+    laenge: float = bereich(3.0, heisst=T("Höhe des Druckglieds"), einheit=M, ueber=0.0)
     """
     Hoehe des Druckglieds in m, bei mehreren uebereinander ihre ganze Hoehe
     (SIA 262:2025, 4.1.3.2.3) -- sie bestimmt die Schiefstellung. Bis
@@ -388,7 +389,7 @@ class KnickEintrag(Beschreibung):
     null und hiess «erfuellt».
     """
 
-    knicklaenge: float = bereich(3.0, heisst="Knicklänge", einheit=M, ueber=0.0)
+    knicklaenge: float = bereich(3.0, heisst=T("Knicklänge"), einheit=M, ueber=0.0)
     """Knicklaenge in m."""
 
     aktiv: bool = True
@@ -410,19 +411,21 @@ def knickspalten(*, richtung: str, druck: str, moment: str) -> Tuple[Gruppe, ...
     einheit = {f.name: f.metadata["bereich"].einheit for f in fields(KnickEintrag)
                if "bereich" in f.metadata}
     spalten = (
-        Feld("N_Ed", f"N_{{Ed{richtung}}}", einheit["N_Ed"], "Druckkraft", schritt=50, hinweis=druck),
-        Feld("M_Ed_1", f"M_{{Ed,1{richtung}}}", einheit["M_Ed_1"], "Moment 1. Ordnung", schritt=10,
+        Feld("N_Ed", f"N_{{Ed{richtung}}}", einheit["N_Ed"], T("Druckkraft"), schritt=50,
+             hinweis=druck),
+        Feld("M_Ed_1", f"M_{{Ed,1{richtung}}}", einheit["M_Ed_1"], T("Moment 1. Ordnung"),
+             schritt=10,
              hinweis=moment),
-        Feld("laenge", "l", einheit["laenge"], "Höhe des Druckglieds", schritt=0.5,
-             hinweis="bei mehreren übereinander die ganze; sie bestimmt die Schiefstellung"),
-        Feld("knicklaenge", "l_{cr}", einheit["knicklaenge"], "Knicklänge", schritt=0.5),
+        Feld("laenge", "l", einheit["laenge"], T("Höhe des Druckglieds"), schritt=0.5,
+             hinweis=T("bei mehreren übereinander die ganze; sie bestimmt die Schiefstellung")),
+        Feld("knicklaenge", "l_{cr}", einheit["knicklaenge"], T("Knicklänge"), schritt=0.5),
     )
-    return (Gruppe("Knickfall", lambda: spalten),)
+    return (Gruppe(T("Knickfall"), lambda: spalten),)
 
 
 # Die Spalten eines Knickfalls der Platte: nur in x -- siehe :class:`KnickEintrag`.
-KnickEintrag.VORGABEN = knickspalten(richtung=",x", druck="negativ, in x-Richtung",
-                                     moment="um die y-Achse (Tragrichtung x)")
+KnickEintrag.VORGABEN = knickspalten(richtung=",x", druck=T("negativ, in x-Richtung"),
+                                     moment=T("um die y-Achse (Tragrichtung x)"))
 
 
 @dataclass
@@ -437,10 +440,10 @@ class VerformungsfallEintrag(Beschreibung):
     IM_ORT = T("Verformungsfall")
 
     name: str
-    w: float = bereich(0.0, heisst="Durchbiegung w", einheit=MM, ab=0.0)
+    w: float = bereich(0.0, heisst=T("Durchbiegung w"), einheit=MM, ab=0.0)
     """Durchbiegung in mm, mit E_cm ermittelt -- ein Betrag."""
 
-    laenge: float = bereich(5.0, heisst="Spannweite L", einheit=M, ueber=0.0)
+    laenge: float = bereich(5.0, heisst=T("Spannweite L"), einheit=M, ueber=0.0)
     """Spannweite L in m -- der Grenzwert ist L/350."""
 
     zugseite: Zugseite = einer_von(UM_Y, Zugseite.UNTEN)
@@ -460,7 +463,7 @@ class VerformungEintrag(Beschreibung):
     einmal gerechnet (:mod:`opencivil.nachweis.verformung`).
     """
 
-    kriechzahl: float = bereich(VERFORMUNG_KRIECHZAHL, heisst="Kriechzahl φ", ab=0.0)
+    kriechzahl: float = bereich(VERFORMUNG_KRIECHZAHL, heisst=T("Kriechzahl φ"), ab=0.0)
     """phi im Vergroesserungsfaktor omega_w, Vorgabe 2."""
 
     faelle: List[VerformungsfallEintrag] = field(default_factory=list)
@@ -568,7 +571,7 @@ class SpannungsfallEintrag(Beschreibung, JeMaterial):
     eps_unten: float = bereich(2.0, heisst="ε unten", einheit=PROMILLE)
     """Die Randdehnungen."""
 
-    kriechzahl: float = bereich(0.0, heisst="Kriechzahl φ", ab=0.0)
+    kriechzahl: float = bereich(0.0, heisst=T("Kriechzahl φ"), ab=0.0)
     """Die Kriechzahl φ dieser Analyse."""
 
     werkstoffsaetze: Dict[str, Werkstoffsatz] = je_material(Werkstoffsatz.BEMESSUNG)
@@ -592,8 +595,8 @@ def spannungsfallnamen(faelle: Iterable[SpannungsfallEintrag]) -> Fallnamen:
     gezeichneten Querschnitt -- eine Liste fuer sechs Fenster, darum sagt die
     Meldung, in welchem der andere steht.
     """
-    return Fallnamen.aus("spannungsfaelle", "Spannung-Dehnung-Analyse", faelle,
-                         ort=lambda f: f", im Fenster «{f.art.beschriftung}»")
+    return Fallnamen.aus("spannungsfaelle", T("Spannung-Dehnung-Analyse"), faelle,
+                         ort=lambda f: T("im Fenster «{f.art.beschriftung}»", f=f))
 
 
 @dataclass
@@ -610,7 +613,7 @@ class GebrauchsfallEintrag(Beschreibung):
 
     name: str
     M_Ed: float = bereich(0.0, heisst="Moment M_Ed", einheit=KNM)
-    N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
+    N_Ed: float = bereich(0.0, heisst=T("Normalkraft N_Ed"), einheit=KN)
     aktiv: bool = True
     """Ob dieser Lastfall gerechnet wird. Ausgeschaltet bleibt er stehen."""
 
@@ -630,7 +633,7 @@ class RechenwahlEintrag(Beschreibung, JeMaterial):
     (:class:`VerformungEintrag`).
     """
 
-    kriechzahl: float = bereich(0.0, heisst="Kriechzahl φ", ab=0.0)
+    kriechzahl: float = bereich(0.0, heisst=T("Kriechzahl φ"), ab=0.0)
     werkstoffsaetze: Dict[str, Werkstoffsatz] = je_material(Werkstoffsatz.BEMESSUNG)
     rechenarten: Dict[str, Rechenart] = je_material(Rechenart.HANDRECHNUNG, RECHENARTEN)
 
@@ -651,7 +654,7 @@ class KnickVerformungswahl(RechenwahlEintrag):
     2026-12-03).
     """
 
-    kriechzahl: float = bereich(KNICK_KRIECHZAHL, heisst="Kriechzahl φ", ab=0.0)
+    kriechzahl: float = bereich(KNICK_KRIECHZAHL, heisst=T("Kriechzahl φ"), ab=0.0)
     rechenarten: Dict[str, Rechenart] = je_material(Rechenart.PARABEL, VERFORMUNGSARTEN)
 
 
@@ -689,9 +692,9 @@ class Gebrauchsliste(Beschreibung):
     """
 
     FALL = GebrauchsfallEintrag
-    BAUTEIL = "Platte"
+    BAUTEIL = T("Platte")
 
-    anteil: float = bereich(heisst="Anteil aus der Tragsicherheit", einheit=PROZENT,
+    anteil: float = bereich(heisst=T("Anteil aus der Tragsicherheit"), einheit=PROZENT,
                             ueber=0.0, bis=100.0)
     """
     Welcher Anteil der Tragsicherheitseinwirkungen abgeleitet wird, in %.
@@ -714,7 +717,7 @@ class Gebrauchsliste(Beschreibung):
     faelle: List[GebrauchsfallEintrag] = field(default_factory=list)
     """Eigene Lastfaelle -- neben den abgeleiteten, nicht statt ihrer."""
 
-    wahl: Gebrauchswahl = teil(Gebrauchswahl, heisst="Rechenwahl")
+    wahl: Gebrauchswahl = teil(Gebrauchswahl, heisst=T("Rechenwahl"))
     """Womit die Stahlspannung gerechnet wird -- Vorgabe praezise, charakteristisch."""
 
     def lastfall(self, name: str, **werte: float):
@@ -723,7 +726,7 @@ class Gebrauchsliste(Beschreibung):
         self.faelle.append(eintrag)
         return eintrag
 
-    def namensliste(self, feld: str, kombinationen: List[Any], wort: str) -> Fallnamen:
+    def namensliste(self, feld: str, kombinationen: List[Any], was: str) -> Fallnamen:
         """
         Die Namen dieser Liste (:class:`~opencivil.projekt.fallnamen.Fallnamen`),
         unter ``feld`` im Bauteil. Je Liste fuer sich: die beiden Listen
@@ -733,8 +736,8 @@ class Gebrauchsliste(Beschreibung):
         Namen ihrer Kombination mit angehaengtem Anteil, und wer einen eigenen
         Fall genau so nennt, traefe denselben Schluessel.
         """
-        return Fallnamen.aus(f"{feld}.faelle", f"{wort}r Lastfall", self.faelle, vergeben=[
-            (abgeleiteter_fallname(k.name, self.anteil), ", aus der Tragsicherheit abgeleitet")
+        return Fallnamen.aus(f"{feld}.faelle", was, self.faelle, vergeben=[
+            (abgeleiteter_fallname(k.name, self.anteil), T("aus der Tragsicherheit abgeleitet"))
             for k in kombinationen])
 
 
@@ -784,7 +787,7 @@ class Querschnittsangaben(BauteilEintrag):
     x-Lage, am gezeichneten Querschnitt je Richtung.
     """
 
-    zwaengung_biegung_kriechzahl: float = bereich(0.0, heisst="Kriechzahl φ", ab=0.0)
+    zwaengung_biegung_kriechzahl: float = bereich(0.0, heisst=T("Kriechzahl φ"), ab=0.0)
     """
     Die Kriechzahl φ der Zwaengung auf Biegung: der Beton mit ``E_cm/(1+φ)``,
     an der Platte als Wertigkeit ``n = (E_s/E_cm)·(1+φ)``.
@@ -859,7 +862,7 @@ class KombinationEintrag(Beschreibung):
 
     name: str
     M_Ed: float = bereich(0.0, heisst="Moment M_Ed", einheit=KNM)
-    N_Ed: float = bereich(0.0, heisst="Normalkraft N_Ed", einheit=KN)
+    N_Ed: float = bereich(0.0, heisst=T("Normalkraft N_Ed"), einheit=KN)
     V_Ed: float = bereich(0.0, heisst="Querkraft V_Ed", einheit=KN_PRO_M)
     """Je Meter, nicht je Streifen b -- für den Querkraftnachweis."""
 

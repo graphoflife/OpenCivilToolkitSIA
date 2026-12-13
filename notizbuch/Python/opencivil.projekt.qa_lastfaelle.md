@@ -1,5 +1,5 @@
 ---
-erzeugt: ecd603f4b542
+erzeugt: d03720dbc873
 art: modul
 tags: [modul]
 ---
@@ -46,15 +46,15 @@ Ein Lastfall der Querschnittsanalyse – kN und kNm, Vorzeichen siehe oben.
 
 - `IM_ORT = T('Lastfall')`
 - `name: str`
-- `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
+- `N_Ed: float = bereich(0.0, heisst=T('Normalkraft N_Ed'), einheit=KN)`
 - `M_y_Ed: float = bereich(0.0, heisst='Moment M_y,Ed', einheit=KNM)`
 - `M_z_Ed: float = bereich(0.0, heisst='Moment M_z,Ed', einheit=KNM)`
 - `V_y_Ed: float = bereich(0.0, heisst='Querkraft V_y,Ed', einheit=KN)`
 - `V_z_Ed: float = bereich(0.0, heisst='Querkraft V_z,Ed', einheit=KN)`
 - `T_Ed: float = bereich(0.0, heisst='Torsion T_Ed', einheit=KNM)`
 - `stossartig: bool = False` – Nur beim Holz: ob die Einwirkung stossartig ist – dann vergroessert η_t = 1.4 seine Bemessungswerte (SIA 265:2012, 2.2.6). Stahlbeton und Stahl kennen das nicht; ihr Lastfall rechnet ohne.
-- `duebelzahl: Optional[int] = bereich(None, heisst='Dübel bis zum Momentennullpunkt', ab=0)` – Nur im Verbund mit Kopfbolzenduebeln: wie viele Duebel zwischen diesem Schnitt und dem naechsten Momentennullpunkt sitzen – `N` in (29), SIA 264:2014. Leer: noch keine Zahl.
-- `L_e: Optional[float] = bereich(None, heisst='Länge L_e', einheit=M, ueber=0.0)` – Nur im Verbund mit Kopfbolzenduebeln: der Abstand der Momentennullpunkte in m, fuer (29). Leer: noch keiner.
+- `duebelzahl: Optional[int] = bereich(None, heisst=T('Dübel bis zum Momentennullpunkt'), ab=0)` – Nur im Verbund mit Kopfbolzenduebeln: wie viele Duebel zwischen diesem Schnitt und dem naechsten Momentennullpunkt sitzen – `N` in (29), SIA 264:2014. Leer: noch keine Zahl.
+- `L_e: Optional[float] = bereich(None, heisst=T('Länge L_e'), einheit=M, ueber=0.0)` – Nur im Verbund mit Kopfbolzenduebeln: der Abstand der Momentennullpunkte in m, fuer (29). Leer: noch keiner.
 - `aktiv: bool = True`
 
 ### QAGebrauchsfallEintrag
@@ -70,7 +70,7 @@ zaehlen N und die Momente. kN und kNm, Vorzeichen siehe oben.
 
 - `IM_ORT = T('Lastfall')`
 - `name: str`
-- `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
+- `N_Ed: float = bereich(0.0, heisst=T('Normalkraft N_Ed'), einheit=KN)`
 - `M_y_Ed: float = bereich(0.0, heisst='Moment M_y,Ed', einheit=KNM)`
 - `M_z_Ed: float = bereich(0.0, heisst='Moment M_z,Ed', einheit=KNM)`
 - `aktiv: bool = True`
@@ -99,7 +99,7 @@ Die Spalten als Gruppe – nach Wahlen der Analyse, nicht des Falls: die Maske g
 
 - `NICHT_IN_DER_BLECHDECKE = ('M_z', 'V_y', 'T')` – Was eine Blechverbunddecke nicht traegt – siehe Dateikopf. Der Aufbau warnt, wo ein Fall hier eine Zahl hat.
 - `ZWEIACHSIG = ('M_z', 'V_y')` – Was nur bei schiefer Biegung zaehlt: einachsig steht es nicht da.
-- `_SCHNITTGROESSEN = (('N', 'Normalkraft', 50, 'Zug positiv'), ('M_y', 'Moment um y', 10, …` – Je Schnittgroesse ihr Zeichen, was sie ist, der Schritt der Pfeile und ihr Vorzeichen (siehe Dateikopf). Das Feld eines Falls heisst wie das Zeichen mit «_Ed».
+- `_SCHNITTGROESSEN = (('N', T('Normalkraft'), 50, T('Zug positiv')), ('M_y', T('Moment um …` – Je Schnittgroesse ihr Zeichen, was sie ist, der Schritt der Pfeile und ihr Vorzeichen (siehe Dateikopf). Das Feld eines Falls heisst wie das Zeichen mit «_Ed».
 
 ## Braucht
 

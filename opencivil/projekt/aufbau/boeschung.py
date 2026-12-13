@@ -27,6 +27,7 @@ from opencivil.boeschung.modell import (
 from opencivil.boeschung.nachweis import Gelaendebruch
 from opencivil.boeschung.unendlich import Hang, Hangwasser
 from opencivil.boeschung.werk import VORGABEN, Boeschungsobjekt
+from opencivil.core.sprache import T
 from opencivil.projekt.boeschung import BoeschungEintrag, Bodenwerte, HangEintrag
 from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.meldung import ort_von
@@ -117,7 +118,7 @@ def bauen(art: "Bauteilart", eintrag: BoeschungEintrag, aufbau: Aufbau) -> Baute
     boeschung, meldungen = ((hang_von(eintrag.hang), []) if eintrag.art is Boeschungsart.UNENDLICH
                             else boeschung_von(eintrag))
     wo = ort_von(eintrag)
-    wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, "Wasser")
+    wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, T("Wasser"))
     objekt = Boeschungsobjekt(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",
         boeschung=boeschung, verfahren=eintrag.verfahren,

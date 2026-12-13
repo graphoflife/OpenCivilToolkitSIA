@@ -72,11 +72,11 @@ class Querschnittsart(Wahl):
     @property
     def beschriftung(self) -> str:
         return {
-            Querschnittsart.VORLAGE: "nach Vorlage",
-            Querschnittsart.PROFIL: "ein Stahlprofil aus der Tabelle",
-            Querschnittsart.KENNWERTE: "Kennwerte von Hand",
-            Querschnittsart.PLATTE: "aus einer Platte",
-            Querschnittsart.ANALYSE: "aus einer Querschnittsanalyse",
+            Querschnittsart.VORLAGE: T("nach Vorlage"),
+            Querschnittsart.PROFIL: T("ein Stahlprofil aus der Tabelle"),
+            Querschnittsart.KENNWERTE: T("Kennwerte von Hand"),
+            Querschnittsart.PLATTE: T("aus einer Platte"),
+            Querschnittsart.ANALYSE: T("aus einer Querschnittsanalyse"),
         }[self]
 
     @property
@@ -89,11 +89,11 @@ class Querschnittsart(Wahl):
         2026-11-18).
         """
         return {
-            Querschnittsart.VORLAGE: "Vorlage",
-            Querschnittsart.PROFIL: "Profil",
-            Querschnittsart.KENNWERTE: "Kennwerte",
-            Querschnittsart.PLATTE: "Platte",
-            Querschnittsart.ANALYSE: "QS Analyse",
+            Querschnittsart.VORLAGE: T("Vorlage"),
+            Querschnittsart.PROFIL: T("Profil"),
+            Querschnittsart.KENNWERTE: T("Kennwerte"),
+            Querschnittsart.PLATTE: T("Platte"),
+            Querschnittsart.ANALYSE: T("QS Analyse"),
         }[self]
 
     @property
@@ -141,10 +141,11 @@ class Quelle:
 
 #: Je Art eines Querschnitts aus einem Bauteil, woraus sie ihre Werte nimmt.
 QUELLEN: Dict[Querschnittsart, Quelle] = {
-    Querschnittsart.PLATTE: Quelle("platte", "platte", "Platte",
-                                   "bei einer Platte in x-Richtung mit Zug unten, nicht negativ"),
-    Querschnittsart.ANALYSE: Quelle("analyse", "querschnittsanalyse", "Querschnittsanalyse",
-                                    "positiv zieht es unten, an der gestrichelten Faser"),
+    Querschnittsart.PLATTE: Quelle("platte", "platte", T("Platte"),
+                                   T("bei einer Platte in x-Richtung mit Zug unten, nicht "
+                                     "negativ")),
+    Querschnittsart.ANALYSE: Quelle("analyse", "querschnittsanalyse", T("Querschnittsanalyse"),
+                                    T("positiv zieht es unten, an der gestrichelten Faser")),
 }
 
 
@@ -176,7 +177,7 @@ class ModulEintrag(Beschreibung, JeMaterial):
 
     N: float = bereich(0.0, heisst="N für E_eq", einheit=KN)
     M: float = bereich(0.0, heisst="M für E_eq", einheit=KNM)
-    kriechzahl: float = bereich(0.0, heisst="Kriechzahl φ", ab=0.0)
+    kriechzahl: float = bereich(0.0, heisst=T("Kriechzahl φ"), ab=0.0)
     werkstoffsaetze: Dict[str, Werkstoffsatz] = je_material(Werkstoffsatz.BEMESSUNG)
     rechenarten: Dict[str, Rechenart] = je_material(Rechenart.PARABEL, FASERARTEN)
 
@@ -276,7 +277,7 @@ class StabquerschnittBasis(Beschreibung):
         die Werte der vorherigen Art.
         """
         if self.art.aus_bauteil and not self.bezug:
-            return f"noch keine {self.art.quelle.heisst} gewählt."
+            return T("noch keine {self.art.quelle.heisst} gewählt.", self=self)
         return self._widerspruch({**{k.kurzname: 0.0 for k in self.KENNWERTE}, **self.kennwerte})
 
     def regeln(self, wo: str) -> Iterator[ProjektFehler]:
@@ -329,11 +330,11 @@ def stabteile(linie: type, lager: type, knotenlast: type, material: type,
     die Vorsilben je selbst, an 13 und an 9 Stellen.
     """
     return (
-        Teilart("linien", linie, "L", "Linie", "Linien", LINIE),
-        Teilart("lager", lager, "A", "Lager", "Lager", PUNKT),
-        Teilart("knotenlasten", knotenlast, "P", "Last", "Lasten", PUNKT),
-        Teilart("stabmaterialien", material, "M", "Material", "Materialien", None),
-        Teilart("querschnitte", querschnitt, "Q", "Querschnitt", "Querschnitte", None),
+        Teilart("linien", linie, "L", T("Linie"), T("Linien"), LINIE),
+        Teilart("lager", lager, "A", T("Lager"), T("Lager"), PUNKT),
+        Teilart("knotenlasten", knotenlast, "P", T("Last"), T("Lasten"), PUNKT),
+        Teilart("stabmaterialien", material, "M", T("Material"), T("Materialien"), None),
+        Teilart("querschnitte", querschnitt, "Q", T("Querschnitt"), T("Querschnitte"), None),
     )
 
 
@@ -430,15 +431,15 @@ class MitStaeben:
         for l in self.linien:
             if l.kennung == kennung:
                 return l
-        raise ProjektFehler(f"eine Linie «{kennung}» gibt es nicht.", wo=self.wo)
+        raise ProjektFehler(T("eine Linie «{kennung}» gibt es nicht.", kennung=kennung), wo=self.wo)
 
     def enden(self, linie: Any) -> Tuple[Punkt, Punkt]:
         """Anfang und Ende einer Linie, in m."""
         netz = self.netz()
         a, b = netz.lage(linie.von), netz.lage(linie.bis)
         if a is None or b is None:
-            raise ProjektFehler(f"{linie.kennung} verweist auf "
-                                f"einen Knoten, den es nicht gibt.", wo=self.wo)
+            raise ProjektFehler(T("{linie.kennung} verweist auf einen Knoten, den es nicht gibt.",
+                                  linie=linie), wo=self.wo)
         return a, b
 
     def laenge(self, linie: Any) -> float:
@@ -504,8 +505,8 @@ class MitStaeben:
     def lager_an(self, ort: Ort, art: str = "gelenkig", **felder: Any) -> Any:
         """Ein Lager -- eine der :attr:`LAGERARTEN`, einzelne Felder darueber."""
         if art not in self.LAGERARTEN:
-            raise ProjektFehler(f"Eine Lagerart «{art}» gibt es nicht. Möglich sind: "
-                                f"{', '.join(self.LAGERARTEN)}.")
+            raise ProjektFehler(T("Eine Lagerart «{art}» gibt es nicht. Möglich sind: {moeglich}.",
+                                  art=art, moeglich=", ".join(self.LAGERARTEN)))
         eintrag = self._gelesen(self.LAGER, {
             "kennung": self._neue_kennung("lager"),
             "knoten": self._knoten(self.netz(), ort),
@@ -595,7 +596,8 @@ class MitStaeben:
         quelle = QUELLEN.get(art)
         if quelle is None:
             arten = " oder einer ".join(f"«{a.value}»" for a in QUELLEN)
-            raise ProjektFehler(f"Ein Querschnitt kommt aus einer {arten}, nicht aus «{art}».")
+            raise ProjektFehler(T("Ein Querschnitt kommt aus einer {arten}, nicht aus «{art}».",
+                                  arten=arten, art=art))
         eintrag = self.QUERSCHNITT(kennung=self._neue_kennung("querschnitte"),
                                    name=name, art=art, **{quelle.feld: kennung_von(bezug)})
         if E_eq is not None:

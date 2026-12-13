@@ -1,5 +1,5 @@
 ---
-erzeugt: 7298c0ef98ff
+erzeugt: d6b40b23b048
 art: modul
 tags: [modul]
 ---
@@ -73,7 +73,7 @@ Knoten, seine Dicke und auf welcher Seite der Platte seine Stufe liegt.
 
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
-- `h: float = bereich(360.0, heisst='Dicke h', einheit=MM, ueber=0.0)`
+- `h: float = bereich(360.0, heisst=T('Dicke h'), einheit=MM, ueber=0.0)`
 - `seite: Seite = Seite.STUETZE`
 
 ### DurchstanzEintrag
@@ -95,33 +95,33 @@ Eine Durchstanzstelle – siehe Dateikopf. Gezeichnet in mm.
 - `plattenart: Plattenart = Plattenart.DECKE` – Decke: Zugbewehrung oben; Bodenplatte: unten, gegen die Bodenpressung.
 - `beton: str = materialfeld('beton')` – Kennung des Betons.
 - `stahl: str = materialfeld('betonstahl')` – Kennung des Betonstahls der Biegebewehrung.
-- `h: float = bereich(280.0, heisst='Plattendicke h', einheit=MM, ueber=0.0)`
-- `c: float = bereich(UEBERDECKUNG, heisst='Überdeckung c_nom', einheit=MM, ab=0.0)` – Die Überdeckung auf der Zugseite: oben bei der Decke, unten bei der Bodenplatte.
-- `c_v: float = bereich(30.0, heisst='Abstand der Verankerung c_v', einheit=MM, ab=0.…` – Der Abstand der Verankerung der Durchstanzbewehrung – der Köpfe der Anker, der Biegung der Bügel – von der Oberfläche der Druckseite (SIA 262:2025, Figur 26).
+- `h: float = bereich(280.0, heisst=T('Plattendicke h'), einheit=MM, ueber=0.0)`
+- `c: float = bereich(UEBERDECKUNG, heisst=T('Überdeckung c_nom'), einheit=MM, ab=0…` – Die Überdeckung auf der Zugseite: oben bei der Decke, unten bei der Bodenplatte.
+- `c_v: float = bereich(30.0, heisst=T('Abstand der Verankerung c_v'), einheit=MM, ab…` – Der Abstand der Verankerung der Durchstanzbewehrung – der Köpfe der Anker, der Biegung der Bügel – von der Oberfläche der Druckseite (SIA 262:2025, Figur 26).
 - `system: Durchstanzsystem = Durchstanzsystem.ANCOPLUS` – Woraus die Durchstanzbewehrung besteht, wo es eine braucht: ancoPLUS, HALFEN HDB oder Bügel.
-- `D_max: float = bereich(32.0, heisst='Grösstkorn D_max', einheit=MM, ueber=0.0)`
-- `phi_x: float = bereich(16.0, heisst='Stabdurchmesser ⌀_x', einheit=MM, ueber=0.0)`
-- `s_x: float = bereich(150.0, heisst='Stababstand s_x', einheit=MM, ueber=0.0)`
-- `phi_y: float = bereich(16.0, heisst='Stabdurchmesser ⌀_y', einheit=MM, ueber=0.0)`
-- `s_y: float = bereich(150.0, heisst='Stababstand s_y', einheit=MM, ueber=0.0)`
+- `D_max: float = bereich(32.0, heisst=T('Grösstkorn D_max'), einheit=MM, ueber=0.0)`
+- `phi_x: float = bereich(16.0, heisst=T('Stabdurchmesser ⌀_x'), einheit=MM, ueber=0.0)`
+- `s_x: float = bereich(150.0, heisst=T('Stababstand s_x'), einheit=MM, ueber=0.0)`
+- `phi_y: float = bereich(16.0, heisst=T('Stabdurchmesser ⌀_y'), einheit=MM, ueber=0.0)`
+- `s_y: float = bereich(150.0, heisst=T('Stababstand s_y'), einheit=MM, ueber=0.0)`
 - `aussen: Richtung = Richtung.X` – Welche Lage der Zugbewehrung aussen liegt, näher am Plattenrand.
 - `form: Stuetzenform = Stuetzenform.RECHTECK`
 - `lage: Lage = Lage.INNEN`
-- `b_x: float = bereich(300.0, heisst='Stütze b_x', einheit=MM, ueber=0.0)`
-- `b_y: float = bereich(300.0, heisst='Stütze b_y', einheit=MM, ueber=0.0)`
-- `D: float = bereich(300.0, heisst='Durchmesser D', einheit=MM, ueber=0.0)`
-- `t: float = bereich(250.0, heisst='Wanddicke t', einheit=MM, ueber=0.0)`
-- `a_x: float = bereich(0.0, heisst='Randabstand a_x', einheit=MM, ab=0.0)` – Von der Stütze zum linken Plattenrand – nur an der Ecke.
-- `a_y: float = bereich(0.0, heisst='Randabstand a_y', einheit=MM, ab=0.0)` – Von der Stütze zum unteren Plattenrand – am Rand und an der Ecke.
+- `b_x: float = bereich(300.0, heisst=T('Stütze b_x'), einheit=MM, ueber=0.0)`
+- `b_y: float = bereich(300.0, heisst=T('Stütze b_y'), einheit=MM, ueber=0.0)`
+- `D: float = bereich(300.0, heisst=T('Durchmesser D'), einheit=MM, ueber=0.0)`
+- `t: float = bereich(250.0, heisst=T('Wanddicke t'), einheit=MM, ueber=0.0)`
+- `a_x: float = bereich(0.0, heisst=T('Randabstand a_x'), einheit=MM, ab=0.0)` – Von der Stütze zum linken Plattenrand – nur an der Ecke.
+- `a_y: float = bereich(0.0, heisst=T('Randabstand a_y'), einheit=MM, ab=0.0)` – Von der Stütze zum unteren Plattenrand – am Rand und an der Ecke.
 - `stufe: Naeherungsstufe = Naeherungsstufe.ZWEI`
-- `l_x: float = bereich(7.0, heisst='Spannweite l_x', einheit=M, ueber=0.0)`
-- `l_y: float = bereich(7.0, heisst='Spannweite l_y', einheit=M, ueber=0.0)` – Die grössere der angrenzenden Spannweiten je Richtung (4.3.6.4.4).
+- `l_x: float = bereich(7.0, heisst=T('Spannweite l_x'), einheit=M, ueber=0.0)`
+- `l_y: float = bereich(7.0, heisst=T('Spannweite l_y'), einheit=M, ueber=0.0)` – Die grössere der angrenzenden Spannweiten je Richtung (4.3.6.4.4).
 - `r_sx: float = bereich(1.5, heisst='r_sx', einheit=M, ueber=0.0)`
 - `r_sy: float = bereich(1.5, heisst='r_sy', einheit=M, ueber=0.0)`
 - `m_sdx: float = bereich(0.0, heisst='m_sd,x', einheit=KNM_PRO_M, ab=0.0)`
 - `m_sdy: float = bereich(0.0, heisst='m_sd,y', einheit=KNM_PRO_M, ab=0.0)` – r_s und m_sd von Hand – nur in Näherungsstufe 3.
-- `V_d: float = bereich(0.0, heisst='Auflagerkraft V_d', einheit=KN, ab=0.0)`
-- `q_d: float = bereich(0.0, heisst='Flächenlast q_d', einheit=KN_PRO_M2, ab=0.0)` – Was innerhalb des Nachweisschnitts abgezogen wird: Eigengewicht und Nutzlast, bei der Bodenplatte die Bodenpressung – je als Bemessungswert.
+- `V_d: float = bereich(0.0, heisst=T('Auflagerkraft V_d'), einheit=KN, ab=0.0)`
+- `q_d: float = bereich(0.0, heisst=T('Flächenlast q_d'), einheit=KN_PRO_M2, ab=0.0)` – Was innerhalb des Nachweisschnitts abgezogen wird: Eigengewicht und Nutzlast, bei der Bodenplatte die Bodenpressung – je als Bemessungswert.
 - `ke: KeArt = KeArt.NAEHERUNG`
 - `e_x: float = bereich(0.0, heisst='Exzentrizität e_x', einheit=MM)`
 - `e_y: float = bereich(0.0, heisst='Exzentrizität e_y', einheit=MM)` – Wie weit die Auflagerkraft neben der Stützenachse angreift.
@@ -182,7 +182,7 @@ Eine Länge in mm auf eine Stelle, negativ mit «−».
 
 ## Konstanten
 
-- `TEILE = (Teilart('aussparungen', AussparungEintrag, 'A', 'Aussparung', 'Aussp…` – Die Teile des Grundrisses ([[opencivil.projekt.netz#Teilart|Teilart]]) – die Oberflaeche liest sie aus dem Katalog ([[opencivil.web.durchstanzdaten#wahlen|opencivil.web.durchstanzdaten.wahlen]]).
+- `TEILE = (Teilart('aussparungen', AussparungEintrag, 'A', T('Aussparung'), T('…` – Die Teile des Grundrisses ([[opencivil.projekt.netz#Teilart|Teilart]]) – die Oberflaeche liest sie aus dem Katalog ([[opencivil.web.durchstanzdaten#wahlen|opencivil.web.durchstanzdaten.wahlen]]).
 
 ## Braucht
 

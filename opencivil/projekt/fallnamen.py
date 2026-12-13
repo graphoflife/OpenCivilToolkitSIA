@@ -37,11 +37,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Iterator, Tuple
 
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import kennung_aus
 from opencivil.projekt.meldung import ProjektFehler
 
 #: Ein Name und was die Meldung ueber seinen Ort sagt -- leer, wo alle Faelle
-#: der Liste in einem Fenster stehen: «, im Fenster «Momenten-Krümmungs-Linie»».
+#: der Liste in einem Fenster stehen: «im Fenster «Momenten-Krümmungs-Linie»».
 Benannt = Tuple[str, str]
 
 
@@ -87,8 +88,8 @@ class Fallnamen:
             grund = self._grund(name, (*self.vergeben, *self.namen[:i]))
             if grund:
                 yield ProjektFehler(
-                    f"{grund}. Die Nachweise legen ihre Ergebnisse unter dem "
-                    f"Fallnamen ab – zwei solche Namen ergäben eine Zeile statt zwei.",
+                    T("{grund}. Die Nachweise legen ihre Ergebnisse unter dem Fallnamen ab – zwei"
+                      " solche Namen ergäben eine Zeile statt zwei.", grund=grund),
                     wo=wo, falsch=True)
 
     def _grund(self, name: str, andere: Iterable[Benannt]) -> str:
@@ -96,8 +97,11 @@ class Fallnamen:
         kennung = kennung_aus(name)
         for anderer, ort in andere:
             if kennung_aus(anderer) == kennung:
-                fast = "" if anderer == name else (
-                    f", als «{anderer}» – die beiden unterscheiden sich nur in Satz- "
-                    f"oder Leerzeichen")
-                return f"«{name}» ist als {self.was} schon vergeben{ort}{fast}"
+                grund = T("«{name}» ist als {was} schon vergeben", name=name, was=self.was)
+                if ort:
+                    grund = verbunden([grund, ort], ", ")
+                if anderer != name:
+                    grund = T("{grund}, als «{anderer}» – die beiden unterscheiden sich nur in "
+                              "Satz- oder Leerzeichen", grund=grund, anderer=anderer)
+                return grund
         return ""

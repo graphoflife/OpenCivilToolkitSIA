@@ -126,11 +126,11 @@ class RaumlinieEintrag(Beschreibung):
     gelenk_anfang: bool = False
     gelenk_ende: bool = False
     quer_y: str = einer_von(Lagerhalt, "frei")
-    k_quer_y: float = federfeld("Bettung quer in y", KN_PRO_M2)
+    k_quer_y: float = federfeld(T("Bettung quer in y"), KN_PRO_M2)
     quer_z: str = einer_von(Lagerhalt, "frei")
-    k_quer_z: float = federfeld("Bettung quer in z", KN_PRO_M2)
+    k_quer_z: float = federfeld(T("Bettung quer in z"), KN_PRO_M2)
     laengs: str = einer_von(Lagerhalt, "frei")
-    k_laengs: float = federfeld("Bettung längs", KN_PRO_M2)
+    k_laengs: float = federfeld(T("Bettung längs"), KN_PRO_M2)
     lasten: List[RaumstablastEintrag] = field(default_factory=list)
 
     @property
@@ -146,17 +146,17 @@ class RaumlagerEintrag(Beschreibung):
     kennung: str = ""
     knoten: str = ""
     x: str = einer_von(Lagerhalt, "fest")
-    k_x: float = federfeld("Federsteifigkeit k_x", KN_PRO_M)
+    k_x: float = federfeld(T("Federsteifigkeit k_x"), KN_PRO_M)
     y: str = einer_von(Lagerhalt, "fest")
-    k_y: float = federfeld("Federsteifigkeit k_y", KN_PRO_M)
+    k_y: float = federfeld(T("Federsteifigkeit k_y"), KN_PRO_M)
     z: str = einer_von(Lagerhalt, "fest")
-    k_z: float = federfeld("Federsteifigkeit k_z", KN_PRO_M)
+    k_z: float = federfeld(T("Federsteifigkeit k_z"), KN_PRO_M)
     phi_x: str = einer_von(Lagerhalt, "frei")
-    k_phi_x: float = federfeld("Federsteifigkeit k_φx", KNM_PRO_RAD)
+    k_phi_x: float = federfeld(T("Federsteifigkeit k_φx"), KNM_PRO_RAD)
     phi_y: str = einer_von(Lagerhalt, "frei")
-    k_phi_y: float = federfeld("Federsteifigkeit k_φy", KNM_PRO_RAD)
+    k_phi_y: float = federfeld(T("Federsteifigkeit k_φy"), KNM_PRO_RAD)
     phi_z: str = einer_von(Lagerhalt, "frei")
-    k_phi_z: float = federfeld("Federsteifigkeit k_φz", KNM_PRO_RAD)
+    k_phi_z: float = federfeld(T("Federsteifigkeit k_φz"), KNM_PRO_RAD)
 
 
 @dataclass
@@ -170,7 +170,8 @@ class RaumknotenlastEintrag(KnotenlastEintrag):
 class RaummaterialEintrag(StabmaterialEintrag):
     """Ein Material der Staebe -- wie in der Ebene, ein eigenes dazu mit seinem Schubmodul."""
 
-    G: float = bereich(EIGENES_MATERIAL["G"], heisst="Schubmodul G", einheit=N_PRO_MM2, ueber=0.0)
+    G: float = bereich(EIGENES_MATERIAL["G"], heisst=T("Schubmodul G"), einheit=N_PRO_MM2,
+                       ueber=0.0)
     """N/mm² -- nur bei ``eigen``; zu Beginn G_cm des ersten Betons (:data:`EIGENES_MATERIAL`)."""
 
 

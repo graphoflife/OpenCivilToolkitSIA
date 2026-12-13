@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Dict, List, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke.modell import (
     Decke, Flaechenlast, Kombination, Last, Lastfall, Linienlager, Linienlast, Platte, Punktlast,
     Stuetze, Traeger, Zone,
@@ -99,7 +100,8 @@ def _betone(eintrag: DeckeEintrag, aufbau: Aufbau) -> Tuple[Dict[str, Baustoff],
         grund = materialgrund(p.beton, None if stoff is None else (stoff.art.value, stoff.name),
                               stoffe_des_felds(type(p), "beton"))
         if grund:
-            meldungen.append(Meldung(f"Platte {p.kennung}: Beton: {grund.text}.", (p.kennung,),
+            meldungen.append(Meldung(T("Platte {p.kennung}: Beton: {grund.text}.", p=p,
+                                       grund=grund), (p.kennung,),
                                      fehler=grund.falsch, unfertig=not grund.falsch))
         else:
             betone[p.kennung] = stoff

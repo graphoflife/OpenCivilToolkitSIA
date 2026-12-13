@@ -15,6 +15,7 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING, Dict, List, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.durchstanzen.bereiche import Plattenbereich
 from opencivil.durchstanzen.flaeche import GestuetzteFlaeche, Masse
 from opencivil.durchstanzen.kennzahl import Durchstanzkennzahl
@@ -45,8 +46,8 @@ def _ecken(eintrag: DurchstanzEintrag, knoten: List[str], name: str) -> List[Tup
     wo = ort_von(eintrag)
     fehlt = [k for k in knoten if k not in lage]
     if fehlt:
-        raise ProjektFehler(f"{name}: die Knoten {', '.join(fehlt)} gibt es nicht.", wo=wo,
-                            falsch=True)
+        raise ProjektFehler(T("{name}: die Knoten {knoten} gibt es nicht.", name=name,
+                              knoten=", ".join(fehlt)), wo=wo, falsch=True)
     punkte = [lage[k] for k in knoten]
     try:
         polygon_pruefen(punkte, name)
@@ -57,7 +58,8 @@ def _ecken(eintrag: DurchstanzEintrag, knoten: List[str], name: str) -> List[Tup
 
 def aussparungen(eintrag: DurchstanzEintrag) -> List[List[Tuple[float, float]]]:
     """Die Aussparungen als Ecken in m."""
-    return [_ecken(eintrag, a.knoten, f"Aussparung {a.kennung}") for a in eintrag.aussparungen]
+    return [_ecken(eintrag, a.knoten, T("Aussparung {a.kennung}", a=a))
+            for a in eintrag.aussparungen]
 
 
 def bereiche(eintrag: DurchstanzEintrag, flaeche: GestuetzteFlaeche,
@@ -68,7 +70,8 @@ def bereiche(eintrag: DurchstanzEintrag, flaeche: GestuetzteFlaeche,
     rechnet der Nachweis sie noch nicht.
     """
     wo = ort_von(eintrag)
-    ergebnis = [Plattenbereich(b.kennung, tuple(_ecken(eintrag, b.knoten, f"Bereich {b.kennung}")),
+    ergebnis = [Plattenbereich(b.kennung,
+                               tuple(_ecken(eintrag, b.knoten, T("Bereich {b.kennung}", b=b))),
                                b.h * MM, b.seite) for b in eintrag.plattenbereiche]
     try:
         verschachteln([b.ecken for b in ergebnis], [b.titel for b in ergebnis])
@@ -78,8 +81,8 @@ def bereiche(eintrag: DurchstanzEintrag, flaeche: GestuetzteFlaeche,
         umriss = flaeche.umriss(masse, 0.0)
         for b in ergebnis:
             if beziehung(umriss, b.ecken) not in (Beziehung.ERSTES_IM_ZWEITEN, Beziehung.GETRENNT):
-                raise ProjektFehler(f"{b.titel} schneidet die Stütze: ein Bereich umschliesst sie "
-                                    f"ganz oder liegt neben ihr.", wo=wo, falsch=True)
+                raise ProjektFehler(T("{b.titel} schneidet die Stütze: ein Bereich umschliesst "
+                                      "sie ganz oder liegt neben ihr.", b=b), wo=wo, falsch=True)
     return ergebnis
 
 
@@ -95,8 +98,8 @@ def bauen(art: "Bauteilart", eintrag: DurchstanzEintrag, aufbau: Aufbau) -> Baut
     stelle = Durchstanzstelle(
         name=eintrag.name, praefix=f"{art.raum}.{eintrag.kennung}",
         plattenart=eintrag.plattenart, system=eintrag.system,
-        beton=material_von(aufbau.baustoffe, eintrag, "beton", wo, "Beton"),
-        stahl=material_von(aufbau.baustoffe, eintrag, "stahl", wo, "Betonstahl"),
+        beton=material_von(aufbau.baustoffe, eintrag, "beton", wo, T("Beton")),
+        stahl=material_von(aufbau.baustoffe, eintrag, "stahl", wo, T("Betonstahl")),
         h=g("h"), c=g("c"), c_v=g("c_v"), D_max=g("D_max"),
         phi_x=g("phi_x"), s_x=g("s_x"), phi_y=g("phi_y"), s_y=g("s_y"), aussen=eintrag.aussen,
         flaeche=flaeche, b_x=g("b_x"), b_y=g("b_y"), D=g("D"), t=g("t"),

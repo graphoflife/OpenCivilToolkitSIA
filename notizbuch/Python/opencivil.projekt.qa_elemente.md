@@ -1,5 +1,5 @@
 ---
-erzeugt: 005f81d3737a
+erzeugt: 5688bedb523a
 art: modul
 tags: [modul]
 ---
@@ -60,7 +60,7 @@ Ein Polygon des Querschnitts. Ohne Material ist es eine Aussparung.
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)` – Die Ecken als Knoten, der Reihe nach; die erste wird am Ende nicht wiederholt.
 - `material: str = materialfeld('beton', 'baustahl', 'holz')` – Kennung des Materials – Beton, Baustahl oder Holz; leer heisst Aussparung. Woraus die Flaechen sind, bestimmt die Bauweise der Analyse ([[opencivil.querschnitt.bauweise|bauweise]]).
-- `ueberdeckung: float = bereich(0.0, heisst='Überdeckung c', einheit=MM, ab=0.0)` – Die Ueberdeckung der Bewehrung in mm, eine Hilfe beim Zeichnen: ueber null zeigt das Zeichenfenster das Polygon so weit nach innen gerueckt – bei einer Aussparung nach aussen – und «Überdeckung beachten» schiebt Bewehrung hinein ([[opencivil.querschnitt.geometrie#stab_in_ueberdeckung|stab_in_ueberdeckung]]). Gerechnet wird mit ihr nicht.
+- `ueberdeckung: float = bereich(0.0, heisst=T('Überdeckung c'), einheit=MM, ab=0.0)` – Die Ueberdeckung der Bewehrung in mm, eine Hilfe beim Zeichnen: ueber null zeigt das Zeichenfenster das Polygon so weit nach innen gerueckt – bei einer Aussparung nach aussen – und «Überdeckung beachten» schiebt Bewehrung hinein ([[opencivil.querschnitt.geometrie#stab_in_ueberdeckung|stab_in_ueberdeckung]]). Gerechnet wird mit ihr nicht.
 
 #### FlaecheEintrag.ist_aussparung
 
@@ -81,7 +81,7 @@ Ein einzelner Bewehrungsstab, an einem Knoten.
 - `IM_ORT = T('Stab')`
 - `kennung: str = ''`
 - `knoten: str = ''`
-- `durchmesser: float = bereich(16.0, heisst='Durchmesser', einheit=MM, ueber=0.0)`
+- `durchmesser: float = bereich(16.0, heisst=T('Durchmesser'), einheit=MM, ueber=0.0)`
 - `stahl: str = materialfeld('betonstahl')`
 
 ### StablinieEintrag
@@ -101,12 +101,12 @@ zurueck, findet seine Zahl noch vor. Welche gilt, sagt `art`.
 - `von: str = ''`
 - `bis: str = ''` – Anfang und Ende als Knoten.
 - `art: Linienart = Linienart.TEILUNG`
-- `durchmesser: float = bereich(16.0, heisst='Durchmesser', einheit=MM, ueber=0.0)` – Bei Anzahl und Teilung – und bei verschmierten Staeben – der Stabdurchmesser in mm.
-- `flaeche: float = bereich(1000.0, heisst='Stahlfläche', einheit=MM2, ueber=0.0)` – Bei Art «Fläche» die ganze Stahlflaeche der Linie in mm² – von Hand.
+- `durchmesser: float = bereich(16.0, heisst=T('Durchmesser'), einheit=MM, ueber=0.0)` – Bei Anzahl und Teilung – und bei verschmierten Staeben – der Stabdurchmesser in mm.
+- `flaeche: float = bereich(1000.0, heisst=T('Stahlfläche'), einheit=MM2, ueber=0.0)` – Bei Art «Fläche» die ganze Stahlflaeche der Linie in mm² – von Hand.
 - `verschmiert: str = einer_von(VERSCHMIERT, 'flaeche')` – Bei Art «Fläche», wie die Stahlflaeche angegeben ist: `flaeche` von Hand – oder `staebe`: Staebe `durchmesser` im Abstand `teilung` ueber `laenge`, verschmiert (Benutzer, 2026-10-24).
-- `laenge: Optional[float] = bereich(None, heisst='Länge', einheit=MM, ueber=0.0)` – Bei verschmierten Staeben die Laenge in mm, ueber die sie liegen – leer: die der Linie.
-- `anzahl: float = bereich(5.0, heisst='Stabzahl', ab=1.0)`
-- `teilung: float = bereich(150.0, heisst='Teilung', einheit=MM, ueber=0.0)` – Bei Art «Teilung» der Wunschabstand in mm – gerundet auf einen, der aufgeht; bei verschmierten Staeben ihr Abstand, wie er ist.
+- `laenge: Optional[float] = bereich(None, heisst=T('Länge'), einheit=MM, ueber=0.0)` – Bei verschmierten Staeben die Laenge in mm, ueber die sie liegen – leer: die der Linie.
+- `anzahl: float = bereich(5.0, heisst=T('Stabzahl'), ab=1.0)`
+- `teilung: float = bereich(150.0, heisst=T('Teilung'), einheit=MM, ueber=0.0)` – Bei Art «Teilung» der Wunschabstand in mm – gerundet auf einen, der aufgeht; bei verschmierten Staeben ihr Abstand, wie er ist.
 - `starteisen: bool = True`
 - `endeisen: bool = True`
 - `stahl: str = materialfeld('betonstahl')`
@@ -128,9 +128,9 @@ im Schnitt ist sie nicht zu sehen.
 - `kennung: str = ''`
 - `von: str = ''`
 - `bis: str = ''` – Anfang und Ende als Knoten. Die Richtung zaehlt: sie gibt dem Schubfluss sein Vorzeichen.
-- `dicke: float = bereich(200.0, heisst='Dicke b_w', einheit=MM, ueber=0.0)`
-- `durchmesser: float = bereich(10.0, heisst='Bügeldurchmesser', einheit=MM, ab=0.0)` – Null: ohne Buegel.
-- `teilung: float = bereich(150.0, heisst='Bügelteilung', einheit=MM, ueber=0.0)` – In Laengsrichtung.
+- `dicke: float = bereich(200.0, heisst=T('Dicke b_w'), einheit=MM, ueber=0.0)`
+- `durchmesser: float = bereich(10.0, heisst=T('Bügeldurchmesser'), einheit=MM, ab=0.0)` – Null: ohne Buegel.
+- `teilung: float = bereich(150.0, heisst=T('Bügelteilung'), einheit=MM, ueber=0.0)` – In Laengsrichtung.
 - `schnitte: int = einer_von(SCHNITTE, 2)` – Wie viele Buegelschenkel die Wand kreuzen, 1 bis 8.
 - `stahl: str = materialfeld('betonstahl')`
 

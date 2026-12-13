@@ -71,13 +71,13 @@ class SpanngliedEintrag(Beschreibung):
     flaechenangabe: Flaechenangabe = Flaechenangabe.ERZEUGNIS
     """Woher die Flaeche kommt -- siehe Dateikopf."""
 
-    durchmesser: float = bereich(DURCHMESSER, heisst="Durchmesser", einheit=MM, ueber=0.0)
+    durchmesser: float = bereich(DURCHMESSER, heisst=T("Durchmesser"), einheit=MM, ueber=0.0)
     """Welches Erzeugnis der Sorte -- an seinem Durchmesser erkannt (Tabelle 7)."""
 
-    anzahl: int = bereich(1, heisst="Anzahl", ab=1)
+    anzahl: int = bereich(1, heisst=T("Anzahl"), ab=1)
     """Wie viele Draehte, Litzen oder Staebe das Glied hat."""
 
-    flaeche: float = bereich(FLAECHE, heisst="Fläche A_p", einheit=MM2, ueber=0.0, zeichen="A_p")
+    flaeche: float = bereich(FLAECHE, heisst=T("Fläche A_p"), einheit=MM2, ueber=0.0, zeichen="A_p")
     """Die Flaeche des ganzen Glieds in mm², wo sie eingegeben ist."""
 
     art: Erzeugnisart = Erzeugnisart.LITZE

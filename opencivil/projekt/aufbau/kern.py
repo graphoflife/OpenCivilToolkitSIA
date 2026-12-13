@@ -350,14 +350,15 @@ class Aufbau:
         if unfertig is not None:
             raise ProjektFehler(T("{grund}.", grund=unfertig.grund), wo=unfertig.wo,
                                 falsch=unfertig.falsch)
-        raise ProjektFehler(f"Ein Bauteil '{kennung}' gibt es im Aufbau nicht.")
+        raise ProjektFehler(T("Ein Bauteil '{kennung}' gibt es im Aufbau nicht.", kennung=kennung))
 
     def bauteil_von(self, nachweis: Nachweis) -> "Bauteil":
         """Das Bauteil, bei dem ein Nachweis angemeldet ist."""
         for teil in self.teile.values():
             if any(n is nachweis for _, _, n in teil.nachweise):
                 return teil
-        raise ProjektFehler(f"Der Nachweis '{nachweis.id}' gehoert zu keinem Bauteil.")
+        raise ProjektFehler(T("Der Nachweis '{nachweis.id}' gehoert zu keinem Bauteil.",
+                              nachweis=nachweis))
 
     def ziele_von(self, kennung: str) -> List[str]:
         """Die Rechenziele eines einzelnen Bauteils -- siehe :meth:`Bauteil.ziele`."""
@@ -624,9 +625,10 @@ def schwerer_als_wasser(gamma: float, wasser: Baustoff, aufbau: Aufbau, wo: str,
     """
     gamma_w = kennwert(aufbau, wasser, "gamma_fl").in_einheit(KN_PRO_M3)
     if gamma <= gamma_w:
-        raise ProjektFehler(f"{was} γ = {gamma:g} kN/m³ muss grösser sein als die des "
-                            f"Wassers «{wasser.name}», γ_w = {gamma_w:g} kN/m³ – sonst ist "
-                            f"γ' nicht positiv.", wo=wo, falsch=True)
+        raise ProjektFehler(T("{was} γ = {gamma:g} kN/m³ muss grösser sein als die des Wassers "
+                              "«{wasser.name}», γ_w = {gamma_w:g} kN/m³ – sonst ist γ' nicht "
+                              "positiv.", was=was, gamma=gamma, wasser=wasser, gamma_w=gamma_w),
+                            wo=wo, falsch=True)
 
 
 def ohne_kombination(kombinationen: Sequence[Any]) -> str:
@@ -662,8 +664,8 @@ def materialgrund(kennung: str, gefunden: Optional[Tuple[str, str]],
     (:func:`opencivil.web.zeichengeometrie.geometrie`).
     """
     if gefunden is None:
-        return Grund("das gewählte Material gibt es nicht mehr – eines wählen" if kennung
-                     else "noch kein Material gewählt")
+        return Grund(T("das gewählte Material gibt es nicht mehr – eines wählen") if kennung
+                     else T("noch kein Material gewählt"))
     arten = (art,) if isinstance(art, str) else tuple(art)
     if gefunden[0] not in arten:
         return Grund(f"«{gefunden[1]}» ist {keines(arten)}", falsch=True)

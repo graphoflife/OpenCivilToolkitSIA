@@ -1,5 +1,5 @@
 ---
-erzeugt: eb87d3333f41
+erzeugt: aae9a64e9dbd
 art: modul
 tags: [modul]
 ---
@@ -91,10 +91,11 @@ def _grund(self, name: str, andere: Iterable[Benannt]) -> str
 
 ## Konstanten
 
-- `Benannt = Tuple[str, str]` – Ein Name und was die Meldung ueber seinen Ort sagt – leer, wo alle Faelle der Liste in einem Fenster stehen: «, im Fenster «Momenten-Krümmungs-Linie»».
+- `Benannt = Tuple[str, str]` – Ein Name und was die Meldung ueber seinen Ort sagt – leer, wo alle Faelle der Liste in einem Fenster stehen: «im Fenster «Momenten-Krümmungs-Linie»».
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.projekt.meldung]]
 

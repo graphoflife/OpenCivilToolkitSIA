@@ -1,5 +1,5 @@
 ---
-erzeugt: 9c9633d01ba4
+erzeugt: 06b2d7a4bc7b
 art: modul
 tags: [modul]
 ---
@@ -68,6 +68,7 @@ Das System, dessen Schnittgroessen die Analyse liest – oder keines.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.projekt.eintraege]]
 

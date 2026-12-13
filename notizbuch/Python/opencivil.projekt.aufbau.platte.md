@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a7649a3511c
+erzeugt: 4b369d789e73
 art: modul
 tags: [modul]
 ---
@@ -111,6 +111,7 @@ Eine Einwirkung – welche Massstaebe es gibt, prueft ihr Feld.
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.duktilitaet]]

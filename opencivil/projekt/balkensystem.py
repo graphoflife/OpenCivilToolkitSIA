@@ -79,12 +79,12 @@ class Lagerhalt(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return "Feder" if self is Lagerhalt.FEDER else self.value
+        return T("Feder") if self is Lagerhalt.FEDER else self.value
 
     @property
     def an_linie(self) -> str:
         """Wie sie an einer Linie heisst: die Feder dort ist eine Bettung."""
-        return "Bettung" if self is Lagerhalt.FEDER else self.beschriftung
+        return T("Bettung") if self is Lagerhalt.FEDER else self.beschriftung
 
 #: Womit ein eigenes Material anfaengt: mit den Werten des ersten Betons
 #: eines Projekts (:data:`~opencivil.material.beton.ERSTER_BETON`, C25/30),
@@ -130,7 +130,7 @@ class Knotenlastart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Knotenlastart.KRAFT: "Kraft", Knotenlastart.MOMENT: "Moment"}[self]
+        return {Knotenlastart.KRAFT: T("Kraft"), Knotenlastart.MOMENT: T("Moment")}[self]
 
     @property
     def auf_stab(self) -> Lastart:
@@ -158,7 +158,9 @@ class Profilachse(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return "um y, die starke Achse" if self is Profilachse.Y else "um z, die schwache Achse"
+        if self is Profilachse.Y:
+            return T("um y, die starke Achse")
+        return T("um z, die schwache Achse")
 
     @property
     def kurz(self) -> str:
@@ -224,7 +226,7 @@ class StablastEintrag(Beschreibung):
     richtung: Lastrichtung = Lastrichtung.SENKRECHT
     wert_a: float = bereich(10.0, heisst="Wert am Anfang")
     wert_b: Optional[float] = bereich(None, heisst="Wert am Ende")
-    stelle: float = bereich(50.0, heisst="Stelle", einheit=PROZENT, ab=0.0, bis=100.0)
+    stelle: float = bereich(50.0, heisst=T("Stelle"), einheit=PROZENT, ab=0.0, bis=100.0)
     projiziert: bool = False
     """Senkrecht und waagrecht je Meter Projektion statt je Meter Stab."""
 
@@ -256,9 +258,9 @@ class SystemlinieEintrag(Beschreibung):
     gelenk_anfang: bool = False
     gelenk_ende: bool = False
     quer: str = einer_von(Lagerhalt, "frei")
-    k_quer: float = federfeld("Bettung quer", KN_PRO_M2)
+    k_quer: float = federfeld(T("Bettung quer"), KN_PRO_M2)
     laengs: str = einer_von(Lagerhalt, "frei")
-    k_laengs: float = federfeld("Bettung längs", KN_PRO_M2)
+    k_laengs: float = federfeld(T("Bettung längs"), KN_PRO_M2)
     lasten: List[StablastEintrag] = field(default_factory=list)
 
     @property
@@ -274,11 +276,11 @@ class LagerEintrag(Beschreibung):
     kennung: str = ""
     knoten: str = ""
     x: str = einer_von(Lagerhalt, "fest")
-    k_x: float = federfeld("Federsteifigkeit k_x", KN_PRO_M)
+    k_x: float = federfeld(T("Federsteifigkeit k_x"), KN_PRO_M)
     z: str = einer_von(Lagerhalt, "fest")
-    k_z: float = federfeld("Federsteifigkeit k_z", KN_PRO_M)
+    k_z: float = federfeld(T("Federsteifigkeit k_z"), KN_PRO_M)
     phi: str = einer_von(Lagerhalt, "frei")
-    k_phi: float = federfeld("Federsteifigkeit k_φ", KNM_PRO_RAD)
+    k_phi: float = federfeld(T("Federsteifigkeit k_φ"), KNM_PRO_RAD)
 
 
 @dataclass
@@ -293,7 +295,7 @@ class KnotenlastEintrag(Beschreibung):
     lastfall: str = ""
     art: Knotenlastart = Knotenlastart.KRAFT
     richtung: Lastrichtung = einer_von(KNOTENRICHTUNGEN, Lastrichtung.SENKRECHT)
-    wert: float = bereich(10.0, heisst="Wert")
+    wert: float = bereich(10.0, heisst=T("Wert"))
     """kN oder kNm, nach der Art (:attr:`Knotenlastart.einheit`); ohne Grenze wie jede Last."""
 
 
@@ -322,10 +324,10 @@ class StabmaterialEintrag(Beschreibung):
     name: str = ""
     """Wie ein eigenes heisst; ein Beton, Baustahl oder Holz heisst wie im Projekt."""
 
-    E: float = bereich(EIGENES_MATERIAL["E"], heisst="E-Modul E", einheit=N_PRO_MM2, ueber=0.0)
+    E: float = bereich(EIGENES_MATERIAL["E"], heisst=T("E-Modul E"), einheit=N_PRO_MM2, ueber=0.0)
     """N/mm² -- nur bei ``eigen``; zu Beginn E_cm des ersten Betons (:data:`EIGENES_MATERIAL`)."""
 
-    rho: float = bereich(EIGENES_MATERIAL["rho"], heisst="Dichte ρ", einheit=KG_PRO_M3, ab=0.0)
+    rho: float = bereich(EIGENES_MATERIAL["rho"], heisst=T("Dichte ρ"), einheit=KG_PRO_M3, ab=0.0)
     """kg/m³, fuer das Eigengewicht -- nur bei ``eigen``; zu Beginn die des Stahlbetons."""
 
 

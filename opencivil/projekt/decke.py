@@ -99,15 +99,15 @@ class DeckenplatteEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
-    h: float = bereich(240.0, heisst="Dicke h", einheit=MM, ueber=0.0)
+    h: float = bereich(240.0, heisst=T("Dicke h"), einheit=MM, ueber=0.0)
     beton: str = materialfeld("beton")
     """Die Kennung des Betons im Projekt (``b1``)."""
 
     richtungen_von_hand: bool = False
-    richtung_1: float = bereich(0.0, heisst="Richtung 1", einheit=GRAD, ab=-180.0, bis=180.0)
+    richtung_1: float = bereich(0.0, heisst=T("Richtung 1"), einheit=GRAD, ab=-180.0, bis=180.0)
     """Nur mit ``richtungen_von_hand``, wie ``richtung_2``."""
 
-    richtung_2: float = bereich(90.0, heisst="Richtung 2", einheit=GRAD, ab=-180.0, bis=180.0,
+    richtung_2: float = bereich(90.0, heisst=T("Richtung 2"), einheit=GRAD, ab=-180.0, bis=180.0,
                                 quer_zu=("richtung_1", 5.0))
     lasten: List[PlattenlastEintrag] = field(default_factory=list)
 
@@ -138,13 +138,13 @@ class StuetzeEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: str = ""
-    b_x: float = bereich(300.0, heisst="Breite b_x", einheit=MM, ueber=0.0)
-    b_y: float = bereich(300.0, heisst="Breite b_y", einheit=MM, ueber=0.0)
+    b_x: float = bereich(300.0, heisst=T("Breite b_x"), einheit=MM, ueber=0.0)
+    b_y: float = bereich(300.0, heisst=T("Breite b_y"), einheit=MM, ueber=0.0)
     bereich_von_hand: bool = False
-    l_x: float = bereich(1.0, heisst="Stützenbereich l_x", einheit=M, ueber=0.0)
+    l_x: float = bereich(1.0, heisst=T("Stützenbereich l_x"), einheit=M, ueber=0.0)
     """Nur mit ``bereich_von_hand``."""
 
-    l_y: float = bereich(1.0, heisst="Stützenbereich l_y", einheit=M, ueber=0.0)
+    l_y: float = bereich(1.0, heisst=T("Stützenbereich l_y"), einheit=M, ueber=0.0)
 
 
 @dataclass
@@ -161,9 +161,9 @@ class TraegerEintrag(Beschreibung):
     kennung: str = ""
     von: str = ""
     bis: str = ""
-    breite: float = bereich(1.0, heisst="Breite b", einheit=M, ueber=0.0)
-    stufe: int = bereich(1, heisst="Stufe", ab=1)
-    h_T: float = bereich(0.0, heisst="Höhe h_T", einheit=MM, ab=0.0)
+    breite: float = bereich(1.0, heisst=T("Breite b"), einheit=M, ueber=0.0)
+    stufe: int = bereich(1, heisst=T("Stufe"), ab=1)
+    h_T: float = bereich(0.0, heisst=T("Höhe h_T"), einheit=MM, ab=0.0)
 
 
 @dataclass
@@ -176,7 +176,8 @@ class ZoneEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
-    anteil: float = bereich(50.0, heisst="Anteil in Richtung 1", einheit=PROZENT, ab=0.0, bis=100.0)
+    anteil: float = bereich(50.0, heisst=T("Anteil in Richtung 1"), einheit=PROZENT, ab=0.0,
+                            bis=100.0)
 
 
 @dataclass
@@ -214,8 +215,8 @@ class PunktlastEintrag(Beschreibung):
     lastfall: str = ""
     knoten: str = ""
     wert: float = bereich(50.0, heisst="Q", einheit=KN)
-    l_x: float = bereich(VERTEILBREITE, heisst="Verteilbreite l_x", einheit=M, ueber=0.0)
-    l_y: float = bereich(VERTEILBREITE, heisst="Verteilbreite l_y", einheit=M, ueber=0.0)
+    l_x: float = bereich(VERTEILBREITE, heisst=T("Verteilbreite l_x"), einheit=M, ueber=0.0)
+    l_y: float = bereich(VERTEILBREITE, heisst=T("Verteilbreite l_y"), einheit=M, ueber=0.0)
 
 
 @dataclass
@@ -237,15 +238,16 @@ class DeckenschnittEintrag(Beschreibung):
 #: Schnitt vor allem, was er kreuzt, eine Last vor dem, worauf sie liegt, und
 #: eine Zone vor ihrer Platte.
 TEILE = (
-    Teilart("stuetzen", StuetzeEintrag, "S", "Stütze", "Stützen", PUNKT),
-    Teilart("punktlasten", PunktlastEintrag, "PL", "Punktlast", "Punktlasten", PUNKT),
-    Teilart("schnitte", DeckenschnittEintrag, "SN", "Schnitt", "Schnitte", LINIE),
-    Teilart("linienlasten", LinienlastEintrag, "LL", "Linienlast", "Linienlasten", LINIE),
-    Teilart("linienlager", LinienlagerEintrag, "L", "Linienlager", "Linienlager", LINIE),
-    Teilart("traeger", TraegerEintrag, "T", "Träger", "Träger", LINIE),
-    Teilart("flaechenlasten", FlaechenlastEintrag, "FL", "Flächenlast", "Flächenlasten", FLAECHE),
-    Teilart("zonen", ZoneEintrag, "Z", "Zone", "Zonen", FLAECHE),
-    Teilart("platten", DeckenplatteEintrag, "P", "Platte", "Platten", FLAECHE),
+    Teilart("stuetzen", StuetzeEintrag, "S", T("Stütze"), T("Stützen"), PUNKT),
+    Teilart("punktlasten", PunktlastEintrag, "PL", T("Punktlast"), T("Punktlasten"), PUNKT),
+    Teilart("schnitte", DeckenschnittEintrag, "SN", T("Schnitt"), T("Schnitte"), LINIE),
+    Teilart("linienlasten", LinienlastEintrag, "LL", T("Linienlast"), T("Linienlasten"), LINIE),
+    Teilart("linienlager", LinienlagerEintrag, "L", T("Linienlager"), T("Linienlager"), LINIE),
+    Teilart("traeger", TraegerEintrag, "T", T("Träger"), T("Träger"), LINIE),
+    Teilart("flaechenlasten", FlaechenlastEintrag, "FL", T("Flächenlast"), T("Flächenlasten"),
+            FLAECHE),
+    Teilart("zonen", ZoneEintrag, "Z", T("Zone"), T("Zonen"), FLAECHE),
+    Teilart("platten", DeckenplatteEintrag, "P", T("Platte"), T("Platten"), FLAECHE),
 )
 
 
@@ -311,15 +313,16 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
     kombinationen: List[LastkombinationEintrag] = field(default_factory=list)
     diagramme: List[DeckendiagrammEintrag] = field(default_factory=list)
     verfahren: Verfahren = Verfahren.STREIFEN
-    netzweite: float = bereich(NETZWEITE, heisst="Netzweite", einheit=M, ueber=0.0)
+    netzweite: float = bereich(NETZWEITE, heisst=T("Netzweite"), einheit=M, ueber=0.0)
     """Nur in der FEM: so weit liegen die Knoten ihres Netzes höchstens auseinander."""
 
-    streifenbreite: float = bereich(0.25, heisst="Streifenbreite", einheit=M, ueber=0.0)
+    streifenbreite: float = bereich(0.25, heisst=T("Streifenbreite"), einheit=M, ueber=0.0)
     aufteilung: Aufteilung = Aufteilung.AUTOMATISCH
-    anteil: float = bereich(50.0, heisst="Anteil in Richtung 1", einheit=PROZENT, ab=0.0, bis=100.0)
+    anteil: float = bereich(50.0, heisst=T("Anteil in Richtung 1"), einheit=PROZENT, ab=0.0,
+                            bis=100.0)
     """Nur bei fester Aufteilung."""
 
-    bandbreite: float = bereich(BANDBREITE, heisst="Breite der Bänder", einheit=M, ueber=0.0)
+    bandbreite: float = bereich(BANDBREITE, heisst=T("Breite der Bänder"), einheit=M, ueber=0.0)
     """Nur bei automatischer Aufteilung (:mod:`~opencivil.decke.baender`)."""
 
     beschreibung: str = ""
@@ -382,8 +385,9 @@ class DeckeEintrag(ZeichnungInDerEbene, MitFaellen, BauteilEintrag):
         """
         p = next((x for x in self.platten if x.kennung == kennung_von(platte)), None)
         if p is None:
-            raise ProjektFehler(f"eine Platte '{kennung_von(platte)}' gibt es nicht.",
-                                wo=f"Decke '{self.name}'")
+            raise ProjektFehler(T("eine Platte '{platte}' gibt es nicht.",
+                                  platte=kennung_von(platte)),
+                                wo=T("Decke '{self.name}'", self=self))
         eintrag = lesen(PlattenlastEintrag, {"lastfall": kennung_von(lastfall), "wert": wert},
                         f"Decke '{self.name}': Last auf {p.kennung}", PlattenlastEintrag())
         p.lasten = [q for q in p.lasten if q.lastfall != eintrag.lastfall] + [eintrag]

@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 
 from functools import partial
 
+from opencivil.core.sprache import T
 from opencivil.projekt.grundbruch import GrundbruchEintrag
 from opencivil.projekt.felder import als_groesse
 from opencivil.projekt.meldung import ort_von
@@ -43,7 +44,7 @@ def bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Baut
     """
     g = partial(als_groesse, eintrag)
     wo = ort_von(eintrag)
-    wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, "Wasser")
+    wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, T("Wasser"))
     if wasser is not None:
         schwerer_als_wasser(eintrag.gamma, wasser, aufbau, wo)
     fundament = Fundament(
@@ -63,5 +64,6 @@ def bauen(art: "Bauteilart", eintrag: GrundbruchEintrag, aufbau: Aufbau) -> Baut
         aufbau.eintragen(teil, "grundbruch", eintrag.kennung, Grundbruch(fundament, kombinationen))
         aufbau.eintragen(teil, "gleiten", eintrag.kennung, Gleiten(fundament, kombinationen))
     else:
-        aufbau.ohne_nachweis(teil, f"Grundbruch '{eintrag.name}'", ohne_kombination(eintrag.kombinationen))
+        aufbau.ohne_nachweis(teil, T("Grundbruch '{eintrag.name}'", eintrag=eintrag),
+                             ohne_kombination(eintrag.kombinationen))
     return teil

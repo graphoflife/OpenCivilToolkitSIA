@@ -80,7 +80,7 @@ class FlaecheEintrag(Beschreibung):
     (:mod:`~opencivil.querschnitt.bauweise`).
     """
 
-    ueberdeckung: float = bereich(0.0, heisst="Überdeckung c", einheit=MM, ab=0.0)
+    ueberdeckung: float = bereich(0.0, heisst=T("Überdeckung c"), einheit=MM, ab=0.0)
     """
     Die Ueberdeckung der Bewehrung in mm, eine Hilfe beim Zeichnen: ueber null
     zeigt das Zeichenfenster das Polygon so weit nach innen gerueckt -- bei
@@ -102,7 +102,7 @@ class StabEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: str = ""
-    durchmesser: float = bereich(16.0, heisst="Durchmesser", einheit=MM, ueber=0.0)
+    durchmesser: float = bereich(16.0, heisst=T("Durchmesser"), einheit=MM, ueber=0.0)
     stahl: str = materialfeld("betonstahl")
 
 
@@ -123,10 +123,10 @@ class StablinieEintrag(Beschreibung):
     """Anfang und Ende als Knoten."""
 
     art: Linienart = Linienart.TEILUNG
-    durchmesser: float = bereich(16.0, heisst="Durchmesser", einheit=MM, ueber=0.0)
+    durchmesser: float = bereich(16.0, heisst=T("Durchmesser"), einheit=MM, ueber=0.0)
     """Bei Anzahl und Teilung -- und bei verschmierten Staeben -- der Stabdurchmesser in mm."""
 
-    flaeche: float = bereich(1000.0, heisst="Stahlfläche", einheit=MM2, ueber=0.0)
+    flaeche: float = bereich(1000.0, heisst=T("Stahlfläche"), einheit=MM2, ueber=0.0)
     """Bei Art «Fläche» die ganze Stahlflaeche der Linie in mm² -- von Hand."""
 
     verschmiert: str = einer_von(VERSCHMIERT, "flaeche")
@@ -136,11 +136,11 @@ class StablinieEintrag(Beschreibung):
     ``laenge``, verschmiert (Benutzer, 2026-10-24).
     """
 
-    laenge: Optional[float] = bereich(None, heisst="Länge", einheit=MM, ueber=0.0)
+    laenge: Optional[float] = bereich(None, heisst=T("Länge"), einheit=MM, ueber=0.0)
     """Bei verschmierten Staeben die Laenge in mm, ueber die sie liegen -- leer: die der Linie."""
 
-    anzahl: float = bereich(5.0, heisst="Stabzahl", ab=1.0)
-    teilung: float = bereich(150.0, heisst="Teilung", einheit=MM, ueber=0.0)
+    anzahl: float = bereich(5.0, heisst=T("Stabzahl"), ab=1.0)
+    teilung: float = bereich(150.0, heisst=T("Teilung"), einheit=MM, ueber=0.0)
     """
     Bei Art «Teilung» der Wunschabstand in mm -- gerundet auf einen, der
     aufgeht; bei verschmierten Staeben ihr Abstand, wie er ist.
@@ -168,11 +168,11 @@ class SchubwandEintrag(Beschreibung):
     bis: str = ""
     """Anfang und Ende als Knoten. Die Richtung zaehlt: sie gibt dem Schubfluss sein Vorzeichen."""
 
-    dicke: float = bereich(200.0, heisst="Dicke b_w", einheit=MM, ueber=0.0)
-    durchmesser: float = bereich(10.0, heisst="Bügeldurchmesser", einheit=MM, ab=0.0)
+    dicke: float = bereich(200.0, heisst=T("Dicke b_w"), einheit=MM, ueber=0.0)
+    durchmesser: float = bereich(10.0, heisst=T("Bügeldurchmesser"), einheit=MM, ab=0.0)
     """Null: ohne Buegel."""
 
-    teilung: float = bereich(150.0, heisst="Bügelteilung", einheit=MM, ueber=0.0)
+    teilung: float = bereich(150.0, heisst=T("Bügelteilung"), einheit=MM, ueber=0.0)
     """In Laengsrichtung."""
 
     schnitte: int = einer_von(SCHNITTE, 2)
@@ -363,7 +363,8 @@ def _profil(name: str, p: ProfilEintrag, lagen: List[Lage]) -> Dict[str, Any]:
 def _blechdecke(name: str, d: BlechdeckeEintrag, lagen: List[Lage]) -> Dict[str, Any]:
     """Die Form einer Blechverbunddecke und die Namen ihrer beiden Teile."""
     return {"form": d.form(lagen[0]),
-            "namen": {"beton": f"{name}, Beton", "blech": f"{name}, Blech"}}
+            "namen": {"beton": T("{name}, Beton", name=name), "blech": T("{name}, Blech",
+                                                                         name=name)}}
 
 
 def _eine_blechdecke(decken: List[dict]) -> List[dict]:
@@ -379,7 +380,7 @@ def _eine_blechdecke(decken: List[dict]) -> List[dict]:
 #: gemeldet werden. Ein Polygon ohne Material ist eine Aussparung.
 ARTEN: Tuple[Elementart, ...] = (
     Elementart("flaechen", "polygone", ECKEN, "F",
-               wort=lambda f: f.IM_ORT if f.material else "Aussparung"),
+               wort=lambda f: f.IM_ORT if f.material else T("Aussparung")),
     Elementart("profile", "profile", PUNKT, "R", dazu=_profil),
     Elementart("blechdecken", "blechdecken", PUNKT, "B", dazu=_blechdecke,
                zuletzt=_eine_blechdecke),

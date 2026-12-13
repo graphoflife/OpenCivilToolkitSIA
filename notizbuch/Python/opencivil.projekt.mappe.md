@@ -1,5 +1,5 @@
 ---
-erzeugt: 8a1164d4ccf7
+erzeugt: 9b1404dde7c2
 art: modul
 tags: [modul]
 ---
@@ -116,6 +116,7 @@ Datenfassung oeffnet [[opencivil.projekt.mappe#Mappe.oeffnen|oeffnen]].
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.datenfassung]]
 - [[opencivil.projekt.feldkatalog]]

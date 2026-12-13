@@ -14,7 +14,7 @@ from __future__ import annotations
 from functools import partial
 from typing import TYPE_CHECKING, Dict, List, Optional, Union
 
-from opencivil.core.sprache import verbunden
+from opencivil.core.sprache import T, verbunden
 from opencivil.erdbeben.ersatzkraft import Ersatzkraft, Gebaeude, Geschoss, Schwingzeit
 from opencivil.erdbeben.kern import Kerndaten, teile
 from opencivil.material.basis import Baustoffart
@@ -69,12 +69,12 @@ def bauen(art: "Bauteilart", eintrag: ErdbebenEintrag, aufbau: Aufbau) -> Bautei
     teil = Bauteil(eintrag, art, gebaeude)
     wo = ort_von(eintrag)
     if not eintrag.geschosse:
-        aufbau.ohne_nachweis(teil, wo, "noch kein Geschoss – unter «Geschosse» eines anlegen")
+        aufbau.ohne_nachweis(teil, wo, T("noch kein Geschoss – unter «Geschosse» eines anlegen"))
     elif gruende:
         aufbau.ohne_nachweis(teil, wo, verbunden(gruende, "; "))
     elif not gebaeude.mit_kern and eintrag.schwingzeit is Schwingzeit.KERN:
-        aufbau.ohne_nachweis(teil, wo, "noch kein Kern – unter «Kern» je Geschoss eine "
-                                       "Querschnittsanalyse wählen, oder T₁ von Hand angeben")
+        aufbau.ohne_nachweis(teil, wo, T("noch kein Kern – unter «Kern» je Geschoss eine "
+                                         "Querschnittsanalyse wählen, oder T₁ von Hand angeben"))
     else:
         aufbau.eintragen(teil, "erdbeben", eintrag.kennung, Ersatzkraft(gebaeude))
     return teil
@@ -109,23 +109,26 @@ def kernquerschnitt(kennung: str, aufbau: Aufbau) -> Union[Kerndaten, Grund]:
     fehlte es nur).
     """
     if not kennung:
-        return Grund("noch keine Querschnittsanalyse gewählt")
+        return Grund(T("noch keine Querschnittsanalyse gewählt"))
     analyse = aufbau.querschnittsanalysen.get(kennung)
     if analyse is None:
         unfertig = aufbau.unfertige.get(kennung)
         if unfertig is None:
-            return Grund("die gewählte Querschnittsanalyse gibt es nicht mehr – eine andere wählen")
-        return Grund(f"die Querschnittsanalyse «{unfertig.name}» rechnet nicht ({unfertig.grund})")
+            return Grund(T("die gewählte Querschnittsanalyse gibt es nicht mehr – eine andere "
+                           "wählen"))
+        return Grund(T("die Querschnittsanalyse «{unfertig.name}» rechnet nicht "
+                       "({unfertig.grund})", unfertig=unfertig))
     if analyse.bauweise is not Bauweise.STAHLBETON:
-        return Grund(f"die Querschnittsanalyse «{analyse.name}» ist ein "
-                     f"{analyse.bauweise.querschnitt} – einen Kern rechnet das Werkzeug nur aus "
-                     f"Stahlbeton", falsch=True)
+        return Grund(T("die Querschnittsanalyse «{analyse.name}» ist ein "
+                       "{analyse.bauweise.querschnitt} – einen Kern rechnet das Werkzeug nur aus "
+                       "Stahlbeton", analyse=analyse), falsch=True)
     betone = list({f.stoff.id: f.stoff for f in analyse.flaechen
                    if f.stoff is not None and f.stoff.art is Baustoffart.BETON}.values())
     if len(betone) > 1:
         namen = "», «".join(b.name for b in betone)
-        return Grund(f"die Querschnittsanalyse «{analyse.name}» hat mehr als einen Beton "
-                     f"(«{namen}») – für E_cm braucht es genau einen", falsch=True)
+        return Grund(T("die Querschnittsanalyse «{analyse.name}» hat mehr als einen Beton "
+                       "(«{namen}») – für E_cm braucht es genau einen",
+                       analyse=analyse, namen=namen), falsch=True)
     beton, = betone
     z = analyse.zeichnung
     return Kerndaten(kennung=kennung, analyse=analyse.name, beton=beton.name,

@@ -42,6 +42,7 @@ Entschieden (Benutzer, 2026-12-12):
 - [x] 7.3 Die Urteilswörter an einer Stelle (`Stand.wort`)
 - [x] 7.4 Ein Wort, zwei Bedeutungen: `T(…, zusammenhang=…)`, `t(…, {}, …)`
 - [ ] 7.5 Der Kern: Katalog und Meldungen, je App ein Commit
+      - [x] projekt: Vorlagen (2026-12-13)
 - [ ] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen
 - [ ] 7.7 Claude und das Programm
 - [ ] 7.8 Beispiele und «Wasser»

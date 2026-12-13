@@ -1,5 +1,5 @@
 ---
-erzeugt: e159a1c57246
+erzeugt: 983bbfa8581e
 art: modul
 tags: [modul]
 ---
@@ -62,9 +62,9 @@ Ein Spannglied an einem Knoten – siehe Dateikopf.
 - `knoten: str = ''`
 - `stahl: str = materialfeld('spannstahl')` – Kennung des Spannstahls.
 - `flaechenangabe: Flaechenangabe = Flaechenangabe.ERZEUGNIS` – Woher die Flaeche kommt – siehe Dateikopf.
-- `durchmesser: float = bereich(DURCHMESSER, heisst='Durchmesser', einheit=MM, ueber=0.0)` – Welches Erzeugnis der Sorte – an seinem Durchmesser erkannt (Tabelle 7).
-- `anzahl: int = bereich(1, heisst='Anzahl', ab=1)` – Wie viele Draehte, Litzen oder Staebe das Glied hat.
-- `flaeche: float = bereich(FLAECHE, heisst='Fläche A_p', einheit=MM2, ueber=0.0, zeichen…` – Die Flaeche des ganzen Glieds in mm², wo sie eingegeben ist.
+- `durchmesser: float = bereich(DURCHMESSER, heisst=T('Durchmesser'), einheit=MM, ueber=0.0)` – Welches Erzeugnis der Sorte – an seinem Durchmesser erkannt (Tabelle 7).
+- `anzahl: int = bereich(1, heisst=T('Anzahl'), ab=1)` – Wie viele Draehte, Litzen oder Staebe das Glied hat.
+- `flaeche: float = bereich(FLAECHE, heisst=T('Fläche A_p'), einheit=MM2, ueber=0.0, zeic…` – Die Flaeche des ganzen Glieds in mm², wo sie eingegeben ist.
 - `art: Erzeugnisart = Erzeugnisart.LITZE` – Draht, Litze oder Stab, wo die Flaeche eingegeben ist: daran haengt E_p.
 - `wirkung: Spannwirkung = Spannwirkung.VORDEHNUNG` – Mit Vordehnung im Widerstand – oder schlaff, weil die Vorspannung schon als Einwirkung zaehlt.
 - `anteil_p0: float = bereich(ANTEIL_SPANNEN, heisst='σ_p0/f_pk', ueber=0.0, bis=1.0)` – `sigma_p0 = anteil_p0 · f_pk`.

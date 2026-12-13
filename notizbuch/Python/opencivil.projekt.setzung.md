@@ -1,5 +1,5 @@
 ---
-erzeugt: 763e6adcdccc
+erzeugt: 3851c94d601c
 art: modul
 tags: [modul]
 ---
@@ -42,7 +42,7 @@ Eine Schicht des Baugrunds, von der Sohle an nach unten: Dicke und M_E-Werte.
 - `IM_ORT = T('Schicht')`
 - `VORGABEN = JE_SCHICHT`
 - `name: str`
-- `d: float = bereich(2.0, heisst='Dicke d', einheit=M, ueber=0.0)` – Dicke der Schicht in m.
+- `d: float = bereich(2.0, heisst=T('Dicke d'), einheit=M, ueber=0.0)` – Dicke der Schicht in m.
 - `M_E: float = bereich(20.0, heisst='M_E', einheit=MN_PRO_M2, ueber=0.0)` – M_E-Wert der Erstbelastung in MN/m².
 - `M_E_strich: float = bereich(60.0, heisst="M'_E", einheit=MN_PRO_M2, ueber=0.0)` – M_E-Wert der Wiederbelastung, M'_E, in MN/m².
 
@@ -60,13 +60,13 @@ Ein Flachfundament auf geschichtetem Baugrund, mit seinen Pressungen.
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
-- `B: float = bereich(1.0, heisst='Breite B', einheit=M, ueber=0.0)` – Breite des Fundaments in m.
-- `L: float = bereich(1.0, heisst='Länge L', einheit=M, ueber=0.0)` – Länge des Fundaments in m.
+- `B: float = bereich(1.0, heisst=T('Breite B'), einheit=M, ueber=0.0)` – Breite des Fundaments in m.
+- `L: float = bereich(1.0, heisst=T('Länge L'), einheit=M, ueber=0.0)` – Länge des Fundaments in m.
 - `steifigkeit: Steifigkeit = Steifigkeit.STARR` – Starr: gerechnet wird im Punkt K; schlaff: unter der Mitte (Kap. 8.10).
-- `q_W: float = bereich(0.0, heisst='Pressung aus Wiederbelastung q_W', einheit=KN_PR…` – Der Teil der Pressung in der Sohle, der den Boden nur wieder belastet, in kN/m².
-- `q_E: float = bereich(0.0, heisst='Pressung aus Erstbelastung q_E', einheit=KN_PRO_…` – Der Teil, der darüber hinausgeht und den Boden zum ersten Mal belastet, in kN/m².
-- `s_zul: float = bereich(20.0, heisst='Zulässige Setzung s_zul', einheit=MM, ueber=0.0)` – Die Setzung, die das Fundament höchstens erfahren darf, in mm – je Bauwerk festzulegen (SIA 267:2013, 8.5.4.1; Kap. 8.12).
-- `dz: float = bereich(0.5, heisst='Dicke der Teilschichten Δz_max', einheit=M, uebe…` – Wie dick eine Teilschicht höchstens ist, in m – jede Schicht wird so geteilt.
+- `q_W: float = bereich(0.0, heisst=T('Pressung aus Wiederbelastung q_W'), einheit=KN…` – Der Teil der Pressung in der Sohle, der den Boden nur wieder belastet, in kN/m².
+- `q_E: float = bereich(0.0, heisst=T('Pressung aus Erstbelastung q_E'), einheit=KN_P…` – Der Teil, der darüber hinausgeht und den Boden zum ersten Mal belastet, in kN/m².
+- `s_zul: float = bereich(20.0, heisst=T('Zulässige Setzung s_zul'), einheit=MM, ueber=…` – Die Setzung, die das Fundament höchstens erfahren darf, in mm – je Bauwerk festzulegen (SIA 267:2013, 8.5.4.1; Kap. 8.12).
+- `dz: float = bereich(0.5, heisst=T('Dicke der Teilschichten Δz_max'), einheit=M, u…` – Wie dick eine Teilschicht höchstens ist, in m – jede Schicht wird so geteilt.
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 - `schichten: List[SchichtEintrag] = field(default_factory=list)` – Von der Sohle an nach unten; darunter gilt der Baugrund als unzusammendrückbar.
 

@@ -50,11 +50,11 @@ def bauen(art: "Bauteilart", eintrag: PfahlEintrag, aufbau: Aufbau) -> Bauteil:
     """
     g = partial(als_groesse, eintrag)
     wo = ort_von(eintrag)
-    wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, "Wasser")
+    wasser = material_von(aufbau.baustoffe, eintrag, "wasser", wo, T("Wasser"))
     if eintrag.schichten_tragen:
         for i, s in enumerate(eintrag.schichten, start=1):
             schicht = ort_unter(wo, T("Schicht {nummer}", nummer=i))
-            schwerer_als_wasser(s.gamma, wasser, aufbau, schicht, "die Raumlast")
+            schwerer_als_wasser(s.gamma, wasser, aufbau, schicht, T("die Raumlast"))
     schichten = [Pfahlschicht(name=s.name, verhalten=s.verhalten, mantel=s.mantel,
                               **{k: als_groesse(s, k) for k in (
                                   "d", "gamma", "phi_k", "c_k", "s_u", "q_s", "K",
@@ -68,8 +68,8 @@ def bauen(art: "Bauteilart", eintrag: PfahlEintrag, aufbau: Aufbau) -> Bauteil:
         R_ak_zug=g("R_ak_zug"), spitze=eintrag.spitze, abscheren=eintrag.abscheren,
         q_b=g("q_b"), eta_i=g("eta_i"),
         stahl=material_von(aufbau.baustoffe, eintrag, "stahl", wo,
-                           "Längsbewehrung" if eintrag.bohrpfahl else "Stahl"),
-        beton=material_von(aufbau.baustoffe, eintrag, "beton", wo, "Beton"),
+                           T("Längsbewehrung") if eintrag.bohrpfahl else T("Stahl")),
+        beton=material_von(aufbau.baustoffe, eintrag, "beton", wo, T("Beton")),
         n=g("n"), phi_l=g("phi_l"), c=g("c"), phi_w=g("phi_w"), s_w=g("s_w"),
         tragglied=eintrag.tragglied,
         d_a=g("d_a"), t_r=g("t_r"), dt=g("dt"), kopf=eintrag.kopf, t_red=g("t_red"),
@@ -98,6 +98,10 @@ def bauen(art: "Bauteilart", eintrag: PfahlEintrag, aufbau: Aufbau) -> Bauteil:
                              InnererQuerwiderstand(pfahl, kombinationen, **befunde))
     else:
         quer = any(pfahl.quer_belastet(k) for k in kombinationen)
-        aufbau.warnen(teil.raum, f"{wo}: die Schichten reichen nicht bis unter den Fuss → "
-                                f"keine Steifigkeit{' und kein Widerstand quer' if quer else ''}.")
+        if quer:
+            aufbau.warnen(teil.raum, T("{wo}: die Schichten reichen nicht bis unter den Fuss → "
+                                       "keine Steifigkeit und kein Widerstand quer.", wo=wo))
+        else:
+            aufbau.warnen(teil.raum, T("{wo}: die Schichten reichen nicht bis unter den Fuss → "
+                                       "keine Steifigkeit.", wo=wo))
     return teil

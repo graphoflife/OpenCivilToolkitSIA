@@ -1,5 +1,5 @@
 ---
-erzeugt: fc7f2a10ef1b
+erzeugt: 697abe8ff71f
 art: modul
 tags: [modul]
 ---
@@ -61,6 +61,7 @@ Feldes ([[opencivil.projekt.felder#als_groesse|als_groesse]]).
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.flaeche]]
 - [[opencivil.durchstanzen.kennzahl]]

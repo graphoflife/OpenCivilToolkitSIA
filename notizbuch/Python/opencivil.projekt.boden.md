@@ -1,5 +1,5 @@
 ---
-erzeugt: 552d1bfac476
+erzeugt: 080cdc5dae21
 art: modul
 tags: [modul]
 ---
@@ -34,14 +34,15 @@ fehlt, damit er traegt, sagt
 Namen anzugeben: sonst kaemen sie den Feldern der Erben in die Quere.
 
 - `verhalten: Verhalten = Verhalten.DRAINIERT`
-- `phi_k: float = bereich(30.0, heisst="Reibungswinkel φ'_k", einheit=GRAD, ab=0.0, unt…` – Der effektive Reibungswinkel, charakteristisch, in Grad – drainiert.
-- `c_k: float = bereich(0.0, heisst="Kohäsion c'_k", einheit=KPA, ab=0.0, zeichen="c'…` – Die effektive Kohaesion, charakteristisch, in kPa – drainiert.
-- `s_u: float = bereich(50.0, heisst='Scherfestigkeit s_u,k', einheit=KPA, ab=0.0, ze…` – Die undrainierte Scherfestigkeit, charakteristisch, in kPa – undrainiert.
+- `phi_k: float = bereich(30.0, heisst=T("Reibungswinkel φ'_k"), einheit=GRAD, ab=0.0, …` – Der effektive Reibungswinkel, charakteristisch, in Grad – drainiert.
+- `c_k: float = bereich(0.0, heisst=T("Kohäsion c'_k"), einheit=KPA, ab=0.0, zeichen=…` – Die effektive Kohaesion, charakteristisch, in kPa – drainiert.
+- `s_u: float = bereich(50.0, heisst=T('Scherfestigkeit s_u,k'), einheit=KPA, ab=0.0,…` – Die undrainierte Scherfestigkeit, charakteristisch, in kPa – undrainiert.
 
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.projekt.eintraege]]
 - [[opencivil.projekt.felder]]

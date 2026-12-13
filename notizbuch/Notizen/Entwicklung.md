@@ -7,6 +7,22 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-13 · Sprachen 7.5: «Projekt» spricht in Vorlagen
+
+Was `opencivil/projekt/` dem Benutzer sagt, ist eine Vorlage: die
+Meldungen über Einträge, Dateien und Datenfassungen, die Titel der Felder
+(`heisst=`), die Teile im Zeichenfenster mit Einzahl und Mehrzahl, die
+Schalter des Balkensystems. Umgeschrieben hat `sprache_umschreiben.py`;
+fünfzehn Stellen, die es nicht konnte, von Hand – meist ein `join`
+im Satz, der jetzt ein Wert ist («Möglich sind: {moeglich}.»). Wo das
+Deutsche ein Wort zusammensetzte, steht der ganze Satz: «{wort}r
+Lastfall» ist «häufiger Lastfall» und «quasi-ständiger Lastfall», das
+Teilstück «, im Fenster …» einer Namensmeldung ein Ort, den `verbunden`
+anhängt, «… keine Steifigkeit{ und kein Widerstand quer}» zwei Sätze.
+Daten bleiben, was sie sind: der Name «Neues Projekt» eines Projekts ist
+keine Vorlage – sonst stünde in der Seite übersetzt, was in der Datei
+deutsch steht.
+
 ## 2026-12-12 · Sprachen 7.4: ein Wort, zwei Bedeutungen
 
 Ein Satz kann einen Zusammenhang tragen: `T("Feld", zusammenhang="maske")`,

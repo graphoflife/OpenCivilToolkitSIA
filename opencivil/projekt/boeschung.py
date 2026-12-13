@@ -135,11 +135,11 @@ class Bodenwerte(Festigkeitswerte):
     Grundbruch; die Raumlasten sind die der Böschung.
     """
 
-    gamma: float = bereich(20.0, heisst="Raumlast γ", einheit=KN_PRO_M3, ueber=0.0,
+    gamma: float = bereich(20.0, heisst=T("Raumlast γ"), einheit=KN_PRO_M3, ueber=0.0,
                            bis_feld="gamma_g", zeichen="γ")
     """Über dem Grundwasser, feucht."""
 
-    gamma_g: float = bereich(21.0, heisst="Raumlast gesättigt γ_g", einheit=KN_PRO_M3,
+    gamma_g: float = bereich(21.0, heisst=T("Raumlast gesättigt γ_g"), einheit=KN_PRO_M3,
                              ueber=0.0, zeichen="γ_g")
     """Unter dem Grundwasser."""
 
@@ -160,12 +160,14 @@ class HangEintrag(Bodenwerte):
     sein Boden -- siehe Dateikopf.
     """
 
-    alpha: float = bereich(20.0, heisst="Neigung α", einheit=GRAD, ueber=0.0, unter=90.0, zeichen="α")
-    t: float = bereich(3.0, heisst="Tiefe der Gleitfläche t", einheit=M, ueber=0.0, zeichen="t")
+    alpha: float = bereich(20.0, heisst=T("Neigung α"), einheit=GRAD, ueber=0.0, unter=90.0,
+                           zeichen="α")
+    t: float = bereich(3.0, heisst=T("Tiefe der Gleitfläche t"), einheit=M, ueber=0.0, zeichen="t")
     """Lotrecht unter dem Gelände."""
 
     grundwasser: Hangwasser = Hangwasser.OHNE
-    t_w: float = bereich(1.0, heisst="Tiefe des Grundwasserspiegels t_w", einheit=M, ab=0.0, zeichen="t_w")
+    t_w: float = bereich(1.0, heisst=T("Tiefe des Grundwasserspiegels t_w"), einheit=M, ab=0.0,
+                         zeichen="t_w")
     """Lotrecht unter dem Gelände -- nur mit hangparallelem Wasser gebraucht."""
 
 
@@ -194,7 +196,7 @@ class GleitkreisEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: str = ""
-    r: float = bereich(10.0, heisst="Radius r", einheit=M, ueber=0.0, zeichen="r")
+    r: float = bereich(10.0, heisst=T("Radius r"), einheit=M, ueber=0.0, zeichen="r")
     ausschliessen: bool = False
     """Ob sein Gleitkörper aus der Suche fällt, samt jedem, der zur Hälfte oder mehr in ihm liegt."""
 
@@ -219,14 +221,14 @@ class SuchrasterEintrag(Beschreibung):
 
     kennung: str = ""
     knoten: List[str] = field(default_factory=list)
-    n_x: int = bereich(10, heisst="Mittelpunkte in x", ab=1, bis=HOECHSTENS, zeichen="n_x")
-    n_y: int = bereich(10, heisst="Mittelpunkte in y", ab=1, bis=HOECHSTENS, zeichen="n_y")
-    r_min: float = bereich(5.0, heisst="Kleinster Radius r_min", einheit=M, ueber=0.0,
+    n_x: int = bereich(10, heisst=T("Mittelpunkte in x"), ab=1, bis=HOECHSTENS, zeichen="n_x")
+    n_y: int = bereich(10, heisst=T("Mittelpunkte in y"), ab=1, bis=HOECHSTENS, zeichen="n_y")
+    r_min: float = bereich(5.0, heisst=T("Kleinster Radius r_min"), einheit=M, ueber=0.0,
                            bis_feld="r_max", zeichen="r_min")
-    r_max: float = bereich(15.0, heisst="Grösster Radius r_max", einheit=M, ueber=0.0,
+    r_max: float = bereich(15.0, heisst=T("Grösster Radius r_max"), einheit=M, ueber=0.0,
                            zeichen="r_max")
-    n_r: int = bereich(11, heisst="Radien je Mittelpunkt", ab=1, bis=HOECHSTENS, zeichen="n_r")
-    t_min: float = bereich(0.5, heisst="Kleinste Tiefe eines Gleitkörpers t_min", einheit=M,
+    n_r: int = bereich(11, heisst=T("Radien je Mittelpunkt"), ab=1, bis=HOECHSTENS, zeichen="n_r")
+    t_min: float = bereich(0.5, heisst=T("Kleinste Tiefe eines Gleitkörpers t_min"), einheit=M,
                            ab=0.0, zeichen="t_min")
     suchen: bool = True
     """Ob die Suche vom ungünstigsten Kreis des Rasters aus Mittelpunkt und Radius verschiebt."""
@@ -242,7 +244,7 @@ class BoeschungslastEintrag(Beschreibung):
     kennung: str = ""
     von: str = ""
     bis: str = ""
-    q: float = bereich(10.0, heisst="Last q", einheit=KPA, ab=0.0, zeichen="q")
+    q: float = bereich(10.0, heisst=T("Last q"), einheit=KPA, ab=0.0, zeichen="q")
     art: Lastart = Lastart.VERAENDERLICH
 
 
@@ -258,11 +260,11 @@ class BoeschungswandEintrag(Beschreibung):
     von: str = ""
     bis: str = ""
     widerstand: Wandwiderstand = Wandwiderstand.GERECHNET
-    M_Rd: float = bereich(300.0, heisst="Biegewiderstand M_Rd", einheit=KNM_PRO_M, ab=0.0,
+    M_Rd: float = bereich(300.0, heisst=T("Biegewiderstand M_Rd"), einheit=KNM_PRO_M, ab=0.0,
                           zeichen="M_Rd")
-    V_Rd: float = bereich(500.0, heisst="Querkraftwiderstand V_Rd", einheit=KN_PRO_M, ab=0.0,
+    V_Rd: float = bereich(500.0, heisst=T("Querkraftwiderstand V_Rd"), einheit=KN_PRO_M, ab=0.0,
                           zeichen="V_Rd")
-    R_d: float = bereich(100.0, heisst="Widerstand R_d", einheit=KN_PRO_M, ab=0.0, zeichen="R_d")
+    R_d: float = bereich(100.0, heisst=T("Widerstand R_d"), einheit=KN_PRO_M, ab=0.0, zeichen="R_d")
 
 
 @dataclass
@@ -275,14 +277,15 @@ class BoeschungsankerEintrag(Beschreibung):
     kennung: str = ""
     von: str = ""
     bis: str = ""
-    P_0: float = bereich(300.0, heisst="Festsetzkraft P_0", einheit=KN, ab=0.0, zeichen="P_0")
-    gamma_A: float = bereich(1.0, heisst="Ankerkraftbeiwert γ_A", ueber=0.0, zeichen="γ_A")
-    R_k: float = bereich(600.0, heisst="Tragwiderstand R_k", einheit=KN, ab=0.0, zeichen="R_k")
-    gamma_M: float = bereich(1.35, heisst="Widerstandsbeiwert γ_M", ab=1.35, zeichen="γ_M")
+    P_0: float = bereich(300.0, heisst=T("Festsetzkraft P_0"), einheit=KN, ab=0.0, zeichen="P_0")
+    gamma_A: float = bereich(1.0, heisst=T("Ankerkraftbeiwert γ_A"), ueber=0.0, zeichen="γ_A")
+    R_k: float = bereich(600.0, heisst=T("Tragwiderstand R_k"), einheit=KN, ab=0.0, zeichen="R_k")
+    gamma_M: float = bereich(1.35, heisst=T("Widerstandsbeiwert γ_M"), ab=1.35, zeichen="γ_M")
     """Nie unter 1.35: Gl. (57)."""
 
-    abstand: float = bereich(2.0, heisst="Abstand der Anker s", einheit=M, ueber=0.0, zeichen="s")
-    l_v: float = bereich(5.0, heisst="Länge des Verankerungskörpers l_v", einheit=M, ueber=0.0,
+    abstand: float = bereich(2.0, heisst=T("Abstand der Anker s"), einheit=M, ueber=0.0,
+                             zeichen="s")
+    l_v: float = bereich(5.0, heisst=T("Länge des Verankerungskörpers l_v"), einheit=M, ueber=0.0,
                          zeichen="l_v")
 
 
@@ -293,16 +296,17 @@ class BoeschungsankerEintrag(Beschreibung):
 #: sie auf einer ihrer Linien, trifft ein Klick sie. Das Suchraster zuletzt:
 #: eine Fläche trifft ein Klick nur, wo kein Punkt und keine Linie liegt.
 TEILE = (
-    Teilart("gleitkreise", GleitkreisEintrag, "G", "Gleitkreis", "Gleitkreise", PUNKT),
-    Teilart("lasten", BoeschungslastEintrag, "L", "Last", "Lasten", LINIE),
-    Teilart("waende", BoeschungswandEintrag, "WA", "Wand", "Wände", LINIE),
-    Teilart("anker", BoeschungsankerEintrag, "A", "Anker", "Anker", LINIE),
-    Teilart("polygone", GleitpolygonEintrag, "P", "Gleitpolygon", "Gleitpolygone", ZUG),
-    Teilart("grundwasser", GrundwasserEintrag, "W", "Grundwasserspiegel", "Grundwasserspiegel",
+    Teilart("gleitkreise", GleitkreisEintrag, "G", T("Gleitkreis"), T("Gleitkreise"), PUNKT),
+    Teilart("lasten", BoeschungslastEintrag, "L", T("Last"), T("Lasten"), LINIE),
+    Teilart("waende", BoeschungswandEintrag, "WA", T("Wand"), T("Wände"), LINIE),
+    Teilart("anker", BoeschungsankerEintrag, "A", T("Anker"), T("Anker"), LINIE),
+    Teilart("polygone", GleitpolygonEintrag, "P", T("Gleitpolygon"), T("Gleitpolygone"), ZUG),
+    Teilart("grundwasser", GrundwasserEintrag, "W", T("Grundwasserspiegel"),
+            T("Grundwasserspiegel"),
             ZUG),
-    Teilart("absenkung", AbsenkungEintrag, "AS", "Absenkung", "Absenkungen", ZUG),
-    Teilart("schichten", BoeschungsschichtEintrag, "S", "Schicht", "Schichten", ZUG),
-    Teilart("raster", SuchrasterEintrag, "R", "Suchraster", "Suchraster", FLAECHE),
+    Teilart("absenkung", AbsenkungEintrag, "AS", T("Absenkung"), T("Absenkungen"), ZUG),
+    Teilart("schichten", BoeschungsschichtEintrag, "S", T("Schicht"), T("Schichten"), ZUG),
+    Teilart("raster", SuchrasterEintrag, "R", T("Suchraster"), T("Suchraster"), FLAECHE),
 )
 
 
@@ -345,16 +349,16 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
     lasten: List[BoeschungslastEintrag] = field(default_factory=list)
     waende: List[BoeschungswandEintrag] = field(default_factory=list)
     anker: List[BoeschungsankerEintrag] = field(default_factory=list)
-    hang: HangEintrag = teil(HangEintrag, heisst="Hang")
+    hang: HangEintrag = teil(HangEintrag, heisst=T("Hang"))
     """Die unendlich lange Böschung -- nur mit ``art`` «unendlich» gerechnet."""
 
     verfahren: Lamellenverfahren = einer_von(KREISVERFAHREN, Lamellenverfahren.BISHOP)
     """Wie ein Gleitkreis gerechnet wird -- ein Gleitpolygon nach Janbu."""
-    gamma_phi: float = bereich(1.2, heisst="Partialfaktor γ_φ", ueber=0.0)
-    gamma_c: float = bereich(1.5, heisst="Partialfaktor γ_c", ueber=0.0)
-    gamma_cu: float = bereich(1.5, heisst="Partialfaktor γ_cu", ueber=0.0)
-    gamma_Q: float = bereich(1.3, heisst="Lastbeiwert γ_Q", ueber=0.0)
-    gamma_R: float = bereich(1.0, heisst="Widerstandsbeiwert γ_R", ab=1.0)
+    gamma_phi: float = bereich(1.2, heisst=T("Partialfaktor γ_φ"), ueber=0.0)
+    gamma_c: float = bereich(1.5, heisst=T("Partialfaktor γ_c"), ueber=0.0)
+    gamma_cu: float = bereich(1.5, heisst=T("Partialfaktor γ_cu"), ueber=0.0)
+    gamma_Q: float = bereich(1.3, heisst=T("Lastbeiwert γ_Q"), ueber=0.0)
+    gamma_R: float = bereich(1.0, heisst=T("Widerstandsbeiwert γ_R"), ab=1.0)
     """Nie unter 1.0: Gl. (20) nennt 1.0 bis 1.2."""
 
     wasser: str = materialfeld("fluessigkeit", wirkt=MIT_WASSER)
@@ -363,10 +367,10 @@ class BoeschungEintrag(ZeichnungInDerEbene, Standortwerte, BauteilEintrag):
     erdbeben: Erdbeben = Erdbeben.OHNE
     """Mit Erdbeben: am Standort (:class:`~opencivil.projekt.erdbeben.Standortwerte`) mit q_a."""
     q_a: Verhaltensbeiwert = Verhaltensbeiwert.Q_15
-    q_h: float = bereich(1.5, heisst="Beiwert q_h", ab=1.0)
+    q_h: float = bereich(1.5, heisst=T("Beiwert q_h"), ab=1.0)
     """Nie unter 1.0: Tabelle 3 beginnt dort."""
 
-    psi_2: float = bereich(0.6, heisst="Beiwert ψ_2", ab=0.0, bis=1.0)
+    psi_2: float = bereich(0.6, heisst=T("Beiwert ψ_2"), ab=0.0, bis=1.0)
 
     beschreibung: str = ""
     """Freier Text -- geht in keine Rechnung ein."""

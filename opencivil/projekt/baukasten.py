@@ -27,6 +27,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, Mapping, Optional, Sequence, Union
 
+from opencivil.core.sprache import T
 from opencivil.material.arten import MATERIALARTEN
 from opencivil.material.fluessigkeit import ERSTE_FLUESSIGKEIT
 from opencivil.material.mauerwerk import ERSTES_MAUERWERK
@@ -139,8 +140,8 @@ class Baukasten:
         anderen sagen sie im Namen.
         """
         if art not in MATERIALARTEN:
-            raise ProjektFehler(f"Eine Materialart '{art}' gibt es nicht. Möglich sind: "
-                                f"{', '.join(MATERIALARTEN)}.")
+            raise ProjektFehler(T("Eine Materialart '{art}' gibt es nicht. Möglich sind: "
+                                  "{moeglich}.", art=art, moeglich=", ".join(MATERIALARTEN)))
         return self._eigenes(art, sorte) if eigen else self._normsorte(art, sorte)
 
     def _eigenes(self, art: str, vorlage: str) -> MaterialEintrag:
@@ -163,8 +164,8 @@ class Baukasten:
         eintrag.sorte_pruefen()
         if any(m.anzeigename == sorte for m in self.materialien):
             raise ProjektFehler(
-                f"'{sorte}' steht schon im Projekt. Eine Normsorte braucht es "
-                f"nur einmal – mehrere Platten verwenden dieselbe.")
+                T("'{sorte}' steht schon im Projekt. Eine Normsorte braucht es nur einmal – "
+                  "mehrere Platten verwenden dieselbe.", sorte=sorte))
         self.materialien.append(eintrag)
         return eintrag
 
@@ -220,8 +221,8 @@ class Baukasten:
             for was, werte in ((r, grund), (f"{r}_zulage", zulage)):
                 if len(werte) != 2:
                     raise ProjektFehler(
-                        f"je Richtung zwei Durchmesser, unten "
-                        f"und oben – angegeben sind {len(werte)} ({was}).",
+                        T("je Richtung zwei Durchmesser, unten und oben – angegeben sind "
+                          "{anzahl} ({was}).", anzahl=len(werte), was=was),
                         wo=ort(QuerschnittEintrag, {"name": name}))
             nummern = [n for n in range(1, LAGENZAHL + 1)
                        if eintrag.richtung_von(n) is richtung]
@@ -261,13 +262,14 @@ class Baukasten:
         """
         wo = ort(QuerschnittsanalyseEintrag, {"name": name})
         if leer and (beton or stahl):
-            raise ProjektFehler("eine leere Analyse hat kein Rechteck, das beton= oder stahl= "
-                                "nähme – das Material nennt jedes Teil, das man zeichnet.", wo=wo)
+            raise ProjektFehler(T("eine leere Analyse hat kein Rechteck, das beton= oder stahl= "
+                                  "nähme – das Material nennt jedes Teil, das man zeichnet."),
+                                wo=wo)
         eintrag = QuerschnittsanalyseEintrag.neu(name=name)
         if not leer:
             if not (beton or erstes_material(self.materialien, "beton")):
-                raise ProjektFehler("das Rechteck braucht einen Beton, und im Projekt steht noch "
-                                    "keiner – projekt.beton(...) legt einen an.", wo=wo)
+                raise ProjektFehler(T("das Rechteck braucht einen Beton, und im Projekt steht "
+                                      "noch keiner – projekt.beton(...) legt einen an."), wo=wo)
             eintrag.teile_einsetzen(rechteck_der_skripte(), material=self._kennung(beton),
                                     stahl=self._kennung(stahl))
         return self._anlegen("querschnittsanalysen", name, felder, eintrag)

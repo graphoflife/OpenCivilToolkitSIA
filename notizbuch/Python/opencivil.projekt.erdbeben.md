@@ -1,5 +1,5 @@
 ---
-erzeugt: 0b0e00e6d27a
+erzeugt: 6eb18d926c47
 art: modul
 tags: [modul]
 ---
@@ -68,9 +68,9 @@ Ein Geschoss ueber der Einspannung, von unten gezaehlt: Hoehe, Lasten und sein K
 - `IM_ORT = T('Geschoss')`
 - `VORGABEN = JE_GESCHOSS`
 - `name: str`
-- `h: float = bereich(3.0, heisst='Höhe h', einheit=M, ueber=0.0)` – Hoehe des Geschosses in m, von Decke zu Decke – das unterste ab der Einspannung.
-- `G_k: float = bereich(0.0, heisst='Ständige Last G_k', einheit=KN, ab=0.0)` – Die staendige Last, die mit der Decke des Geschosses schwingt, in kN.
-- `Q_k: float = bereich(0.0, heisst='Nutzlast Q_k', einheit=KN, ab=0.0)` – Die Nutzlast des Geschosses in kN.
+- `h: float = bereich(3.0, heisst=T('Höhe h'), einheit=M, ueber=0.0)` – Hoehe des Geschosses in m, von Decke zu Decke – das unterste ab der Einspannung.
+- `G_k: float = bereich(0.0, heisst=T('Ständige Last G_k'), einheit=KN, ab=0.0)` – Die staendige Last, die mit der Decke des Geschosses schwingt, in kN.
+- `Q_k: float = bereich(0.0, heisst=T('Nutzlast Q_k'), einheit=KN, ab=0.0)` – Die Nutzlast des Geschosses in kN.
 - `psi_2: float = bereich(0.3, heisst='ψ₂', ab=0.0, bis=1.0)` – Der Beiwert fuer den quasi-staendigen Anteil der Nutzlast.
 - `kern: str = ''` – Die Kennung der Querschnittsanalyse seines Kerns – leer, solange keine gewaehlt ist. Sie zeigt alle Waende in x und in y, wie im Grundriss: y der Analyse liegt in x des Gebaeudes.
 - `eta_EI: float = bereich(0.5, heisst='η_EI', ueber=0.0, bis=1.0)` – Der Anteil der ungerissenen Biegesteifigkeit seines Kerns, der gilt.
@@ -89,11 +89,11 @@ Ein Gebaeude im Erdbeben, nach dem Ersatzkraftverfahren (SIA 261:2020, 16.5.2).
 - `VORGABEN = VORGABEN`
 - `kennung: str`
 - `name: str`
-- `q_x: float = bereich(1.5, heisst='Verhaltensbeiwert q_x', ab=1.0)`
-- `q_y: float = bereich(1.5, heisst='Verhaltensbeiwert q_y', ab=1.0)`
+- `q_x: float = bereich(1.5, heisst=T('Verhaltensbeiwert q_x'), ab=1.0)`
+- `q_y: float = bereich(1.5, heisst=T('Verhaltensbeiwert q_y'), ab=1.0)`
 - `schwingzeit: Schwingzeit = Schwingzeit.KERN` – Aus dem Kern (40) oder von Hand.
-- `T1_x: float = bereich(0.5, heisst='Grundschwingzeit T₁ in x', einheit=S, ueber=0.0)`
-- `T1_y: float = bereich(0.5, heisst='Grundschwingzeit T₁ in y', einheit=S, ueber=0.0)` – Nur von Hand: die Grundschwingzeiten in s.
+- `T1_x: float = bereich(0.5, heisst=T('Grundschwingzeit T₁ in x'), einheit=S, ueber=0…`
+- `T1_y: float = bereich(0.5, heisst=T('Grundschwingzeit T₁ in y'), einheit=S, ueber=0…` – Nur von Hand: die Grundschwingzeiten in s.
 - `grundriss_regelmaessig: bool = True` – Ob der Grundriss die Kriterien von 16.5.1.3 erfuellt – das sagt der Benutzer.
 - `aufriss_regelmaessig: bool = True` – Ob der Aufriss die Kriterien von 16.5.1.4 erfuellt; das Gewicht prueft der Kern dazu.
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.

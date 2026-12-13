@@ -1,5 +1,5 @@
 ---
-erzeugt: 4dd7365623af
+erzeugt: f45764ff554e
 art: modul
 tags: [modul]
 ---
@@ -118,6 +118,7 @@ einer Datei, die so nie geschrieben wurde, sagt es ein
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.frueher]]
 - [[opencivil.projekt.meldung]]
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: 198e485bbff5
+erzeugt: dfd356379ee6
 art: modul
 tags: [modul]
 ---
@@ -92,6 +92,7 @@ Brand (Dateikopf). Ein Nachweis ohne Stelle fehlt.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.decke.geometrie]]
 - [[opencivil.mauerwerk.brand]]
 - [[opencivil.mauerwerk.gebrauch]]

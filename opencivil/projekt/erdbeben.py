@@ -66,13 +66,13 @@ class GeschossEintrag(Beschreibung):
     VORGABEN = JE_GESCHOSS
 
     name: str
-    h: float = bereich(3.0, heisst="Höhe h", einheit=M, ueber=0.0)
+    h: float = bereich(3.0, heisst=T("Höhe h"), einheit=M, ueber=0.0)
     """Hoehe des Geschosses in m, von Decke zu Decke -- das unterste ab der Einspannung."""
 
-    G_k: float = bereich(0.0, heisst="Ständige Last G_k", einheit=KN, ab=0.0)
+    G_k: float = bereich(0.0, heisst=T("Ständige Last G_k"), einheit=KN, ab=0.0)
     """Die staendige Last, die mit der Decke des Geschosses schwingt, in kN."""
 
-    Q_k: float = bereich(0.0, heisst="Nutzlast Q_k", einheit=KN, ab=0.0)
+    Q_k: float = bereich(0.0, heisst=T("Nutzlast Q_k"), einheit=KN, ab=0.0)
     """Die Nutzlast des Geschosses in kN."""
 
     psi_2: float = bereich(0.3, heisst="ψ₂", ab=0.0, bis=1.0)
@@ -100,14 +100,14 @@ class ErdbebenEintrag(Standortwerte, BauteilEintrag):
     kennung: str
     name: str
 
-    q_x: float = bereich(1.5, heisst="Verhaltensbeiwert q_x", ab=1.0)
-    q_y: float = bereich(1.5, heisst="Verhaltensbeiwert q_y", ab=1.0)
+    q_x: float = bereich(1.5, heisst=T("Verhaltensbeiwert q_x"), ab=1.0)
+    q_y: float = bereich(1.5, heisst=T("Verhaltensbeiwert q_y"), ab=1.0)
 
     schwingzeit: Schwingzeit = Schwingzeit.KERN
     """Aus dem Kern (40) oder von Hand."""
 
-    T1_x: float = bereich(0.5, heisst="Grundschwingzeit T₁ in x", einheit=S, ueber=0.0)
-    T1_y: float = bereich(0.5, heisst="Grundschwingzeit T₁ in y", einheit=S, ueber=0.0)
+    T1_x: float = bereich(0.5, heisst=T("Grundschwingzeit T₁ in x"), einheit=S, ueber=0.0)
+    T1_y: float = bereich(0.5, heisst=T("Grundschwingzeit T₁ in y"), einheit=S, ueber=0.0)
     """Nur von Hand: die Grundschwingzeiten in s."""
 
     grundriss_regelmaessig: bool = True

@@ -1,5 +1,5 @@
 ---
-erzeugt: 42060c928d87
+erzeugt: aa80f33a1838
 art: modul
 tags: [modul]
 ---
@@ -181,6 +181,7 @@ Oberflaeche, siehe Dateikopf.
 ## Braucht
 
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.aufbau.balkensystem]]
 - [[opencivil.projekt.aufbau.balkensystem3d]]
 - [[opencivil.projekt.aufbau.boeschung]]

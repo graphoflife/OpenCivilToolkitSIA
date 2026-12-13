@@ -1,5 +1,5 @@
 ---
-erzeugt: 8b686adfc7b6
+erzeugt: 8ba18d9ee5c1
 art: modul
 tags: [modul]
 ---
@@ -32,6 +32,7 @@ Jede Zahl in der Einheit ihres Feldes
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.projekt.aufbau]]
 - [[opencivil.projekt.aufbau.kern]]

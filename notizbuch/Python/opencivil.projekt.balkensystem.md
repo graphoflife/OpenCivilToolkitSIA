@@ -1,5 +1,5 @@
 ---
-erzeugt: c6d6e5b5b3b4
+erzeugt: 00acf0153408
 art: modul
 tags: [modul]
 ---
@@ -209,7 +209,7 @@ ihrem Anfang (Benutzer, 2026-10-23).
 - `richtung: Lastrichtung = Lastrichtung.SENKRECHT`
 - `wert_a: float = bereich(10.0, heisst='Wert am Anfang')`
 - `wert_b: Optional[float] = bereich(None, heisst='Wert am Ende')`
-- `stelle: float = bereich(50.0, heisst='Stelle', einheit=PROZENT, ab=0.0, bis=100.0)`
+- `stelle: float = bereich(50.0, heisst=T('Stelle'), einheit=PROZENT, ab=0.0, bis=100.0)`
 - `projiziert: bool = False` – Senkrecht und waagrecht je Meter Projektion statt je Meter Stab.
 
 #### StablastEintrag.verteilt
@@ -237,9 +237,9 @@ oder ohne Stab, ein Linienlager quer und laengs.
 - `gelenk_anfang: bool = False`
 - `gelenk_ende: bool = False`
 - `quer: str = einer_von(Lagerhalt, 'frei')`
-- `k_quer: float = federfeld('Bettung quer', KN_PRO_M2)`
+- `k_quer: float = federfeld(T('Bettung quer'), KN_PRO_M2)`
 - `laengs: str = einer_von(Lagerhalt, 'frei')`
-- `k_laengs: float = federfeld('Bettung längs', KN_PRO_M2)`
+- `k_laengs: float = federfeld(T('Bettung längs'), KN_PRO_M2)`
 - `lasten: List[StablastEintrag] = field(default_factory=list)`
 
 #### SystemlinieEintrag.stab
@@ -263,11 +263,11 @@ Ein Lager an einem Knoten: je Richtung frei, fest oder Feder.
 - `kennung: str = ''`
 - `knoten: str = ''`
 - `x: str = einer_von(Lagerhalt, 'fest')`
-- `k_x: float = federfeld('Federsteifigkeit k_x', KN_PRO_M)`
+- `k_x: float = federfeld(T('Federsteifigkeit k_x'), KN_PRO_M)`
 - `z: str = einer_von(Lagerhalt, 'fest')`
-- `k_z: float = federfeld('Federsteifigkeit k_z', KN_PRO_M)`
+- `k_z: float = federfeld(T('Federsteifigkeit k_z'), KN_PRO_M)`
 - `phi: str = einer_von(Lagerhalt, 'frei')`
-- `k_phi: float = federfeld('Federsteifigkeit k_φ', KNM_PRO_RAD)`
+- `k_phi: float = federfeld(T('Federsteifigkeit k_φ'), KNM_PRO_RAD)`
 
 ### KnotenlastEintrag
 
@@ -284,7 +284,7 @@ oder ein Moment. Ihre Kennung zaehlt mit denen der Stablasten (`P1`).
 - `lastfall: str = ''`
 - `art: Knotenlastart = Knotenlastart.KRAFT`
 - `richtung: Lastrichtung = einer_von(KNOTENRICHTUNGEN, Lastrichtung.SENKRECHT)`
-- `wert: float = bereich(10.0, heisst='Wert')` – kN oder kNm, nach der Art ([[opencivil.projekt.balkensystem#Knotenlastart.einheit|Knotenlastart.einheit]]); ohne Grenze wie jede Last.
+- `wert: float = bereich(10.0, heisst=T('Wert'))` – kN oder kNm, nach der Art ([[opencivil.projekt.balkensystem#Knotenlastart.einheit|Knotenlastart.einheit]]); ohne Grenze wie jede Last.
 
 ### StabmaterialEintrag
 
@@ -303,8 +303,8 @@ mit `E` und `rho` von Hand.
 - `art: str = einer_von(STABMATERIALARTEN, 'beton')`
 - `stoff: str = materialfeld(*AUS_DEM_PROJEKT, wirkt=wenn('art', *AUS_DEM_PROJEKT))` – Die Kennung des Betons, Baustahls oder Holzes im Projekt (`b1`, `st1`, `h1`), von der Art `art` – nicht bei `eigen`. Es wirkt auch, wo es gerade keinen Stab traegt: wer es loescht, liesse es ins Leere zeigen, und spaetestens die naechste Aenderung machte daraus einen Fehler beim Rechnen.
 - `name: str = ''` – Wie ein eigenes heisst; ein Beton, Baustahl oder Holz heisst wie im Projekt.
-- `E: float = bereich(EIGENES_MATERIAL['E'], heisst='E-Modul E', einheit=N_PRO_MM2,…` – N/mm² – nur bei `eigen`; zu Beginn E_cm des ersten Betons ([[opencivil.projekt.balkensystem#Konstanten|EIGENES_MATERIAL]]).
-- `rho: float = bereich(EIGENES_MATERIAL['rho'], heisst='Dichte ρ', einheit=KG_PRO_M3…` – kg/m³, fuer das Eigengewicht – nur bei `eigen`; zu Beginn die des Stahlbetons.
+- `E: float = bereich(EIGENES_MATERIAL['E'], heisst=T('E-Modul E'), einheit=N_PRO_M…` – N/mm² – nur bei `eigen`; zu Beginn E_cm des ersten Betons ([[opencivil.projekt.balkensystem#Konstanten|EIGENES_MATERIAL]]).
+- `rho: float = bereich(EIGENES_MATERIAL['rho'], heisst=T('Dichte ρ'), einheit=KG_PRO…` – kg/m³, fuer das Eigengewicht – nur bei `eigen`; zu Beginn die des Stahlbetons.
 
 ### StabquerschnittEintrag
 

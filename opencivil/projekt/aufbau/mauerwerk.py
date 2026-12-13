@@ -33,6 +33,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, List, Optional, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.decke.geometrie import Punkt
 from opencivil.mauerwerk import brand
 from opencivil.mauerwerk.brand import Feuerwiderstandsnachweis
@@ -88,11 +89,12 @@ def wand_von(eintrag: MauerwerkEintrag) -> Tuple[Wand, List[Meldung]]:
     def linie(l: WandlinienlastEintrag, ab: Tuple[Punkt, Punkt]) -> Optional[Wandlast]:
         (xa, ya), (xb, yb) = ab
         if abs(ya - yb) > TOLERANZ:
-            meldungen.append(Meldung(f"Die Linienlast {l.kennung} liegt nicht waagrecht – das "
-                                     f"Werkzeug rechnet nur waagrechte.", (l.kennung,)))
+            meldungen.append(Meldung(T("Die Linienlast {l.kennung} liegt nicht waagrecht – das "
+                                       "Werkzeug rechnet nur waagrechte.", l=l), (l.kennung,)))
             return None
         if abs(xb - xa) <= TOLERANZ:
-            meldungen.append(Meldung(f"Die Linienlast {l.kennung} hat keine Länge.", (l.kennung,)))
+            meldungen.append(Meldung(T("Die Linienlast {l.kennung} hat keine Länge.", l=l),
+                                     (l.kennung,)))
             return None
         return Wandlast(l.kennung, min(xa, xb), max(xa, xb), ya, l.si("wert") * abs(xb - xa),
                         l.si("e"))
@@ -146,7 +148,7 @@ def bauen(art: "Bauteilart", eintrag: MauerwerkEintrag, aufbau: Aufbau) -> Baute
     Kombination hat.
     """
     wo = ort_von(eintrag)
-    stoff = material_von(aufbau.baustoffe, eintrag, "material", wo, "Mauerwerk")
+    stoff = material_von(aufbau.baustoffe, eintrag, "material", wo, T("Mauerwerk"))
     wand, meldungen = wand_von(eintrag)
     objekt = Mauerwerkswand(
         name=eintrag.name, kennung=eintrag.kennung, praefix=f"{art.raum}.{eintrag.kennung}",

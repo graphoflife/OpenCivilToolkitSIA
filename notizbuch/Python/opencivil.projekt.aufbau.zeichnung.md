@@ -1,5 +1,5 @@
 ---
-erzeugt: 0d6eb103684d
+erzeugt: 639244e79c99
 art: modul
 tags: [modul]
 ---
@@ -38,6 +38,7 @@ zuerst doppelte Kennungen, dann jeder Verweis ins Leere.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.aufbau.faelle]]
 - [[opencivil.projekt.netz]]
 - [[opencivil.stabwerk.system]]

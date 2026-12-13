@@ -1,5 +1,5 @@
 ---
-erzeugt: 5681462d528d
+erzeugt: 2e5b1457001c
 art: modul
 tags: [modul]
 ---
@@ -99,6 +99,14 @@ def felder_pruefen(eintrag: Any, wo: str, *, tief: bool=True) -> None
 Prueft die Form jedes Feldes eines Eintrags gegen das, was an ihm steht:
 Typ, Wahl, Pflicht. `tief`: auch jeden Eintrag darin.
 
+### _nicht_moeglich
+
+```python
+def _nicht_moeglich(wert: Any, f: dataclasses.Field, moeglich: Any) -> str
+```
+
+«'x' gibt es als 'art' nicht. Möglich sind: …» – für eine Wahl.
+
 ### _blatt_pruefen
 
 ```python
@@ -166,6 +174,7 @@ Ein Wert, wie er in einer Meldung steht – ein Text in Anfuehrungszeichen.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.projekt.felder]]
 - [[opencivil.projekt.meldung]]
 

@@ -23,6 +23,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Mapping, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.projekt.aufbau import BAUTEILE
 from opencivil.projekt.datenfassung import DATENFASSUNG, datenfassung_von, hochbringen
 from opencivil.projekt.feldkatalog import dateiform
@@ -46,10 +47,10 @@ def projekt_aus_datei(roh: Any) -> Projekt:
     das er nicht kennt.
     """
     if not isinstance(roh, Mapping):
-        raise ProjektFehler("Die Beschreibung muss ein JSON-Objekt sein.")
+        raise ProjektFehler(T("Die Beschreibung muss ein JSON-Objekt sein."))
     if not any(feld in roh for feld in KENNFELDER):
-        raise ProjektFehler("Das sieht nicht nach einem Projekt aus – keines der Felder "
-                            + ", ".join(KENNFELDER) + " ist vorhanden.")
+        raise ProjektFehler(T("Das sieht nicht nach einem Projekt aus – keines der Felder "
+                              "{felder} ist vorhanden.", felder=", ".join(KENNFELDER)))
     projekt = Projekt.aus_dict(roh)
     projekt.pruefen()
     return projekt
@@ -76,15 +77,16 @@ class Mappe:
         es aus. Ein leerer Name hiesse in der Oberflaeche ein leerer Knopf.
         """
         if not self.projekte:
-            raise ProjektFehler("Darin steht kein Projekt – es braucht mindestens eines.")
+            raise ProjektFehler(T("Darin steht kein Projekt – es braucht mindestens eines."))
         gesehen: Dict[str, int] = {}
         for i, projekt in enumerate(self.projekte):
             if not projekt.name.strip():
-                raise ProjektFehler("ein Projekt braucht einen Namen.", wo=projekt_ort({}, i))
+                raise ProjektFehler(T("ein Projekt braucht einen Namen."), wo=projekt_ort({}, i))
             if projekt.name in gesehen:
                 raise ProjektFehler(
-                    f"Das {gesehen[projekt.name] + 1}. und das {i + 1}. Projekt heissen beide "
-                    f"'{projekt.name}'. Jedes Projekt braucht seinen eigenen Namen.")
+                    T("Das {erstes}. und das {i}. Projekt heissen beide "
+                      "'{projekt.name}'. Jedes Projekt braucht seinen eigenen Namen.",
+                      erstes=gesehen[projekt.name] + 1, i=i + 1, projekt=projekt))
             gesehen[projekt.name] = i
 
     # -- Datei --------------------------------------------------------------
@@ -122,16 +124,18 @@ class Mappe:
         Datenfassung oeffnet :meth:`oeffnen`.
         """
         if not isinstance(roh, Mapping):
-            raise ProjektFehler("Die Beschreibung muss ein JSON-Objekt sein.")
+            raise ProjektFehler(T("Die Beschreibung muss ein JSON-Objekt sein."))
         if datenfassung_von(roh) != DATENFASSUNG:
-            raise ProjektFehler(f"Die Mappe hat nicht die Datenfassung {DATENFASSUNG} – eine Datei "
-                                f"einer älteren öffnet Mappe.oeffnen.")
+            raise ProjektFehler(T("Die Mappe hat nicht die Datenfassung {DATENFASSUNG} – eine "
+                                  "Datei einer älteren öffnet Mappe.oeffnen.",
+                                  DATENFASSUNG=DATENFASSUNG))
         for schluessel in roh:
             if schluessel not in ("datenfassung", "projekte"):
-                raise ProjektFehler(f"Neben der Datenfassung und der Liste 'projekte' steht nichts, "
-                                    f"auch kein Feld '{schluessel}'.")
+                raise ProjektFehler(T("Neben der Datenfassung und der Liste 'projekte' steht "
+                                      "nichts, auch kein Feld '{schluessel}'.",
+                                      schluessel=schluessel))
         if not isinstance(roh.get("projekte"), list):
-            raise ProjektFehler("'projekte' muss eine Liste von Projekten sein.")
+            raise ProjektFehler(T("'projekte' muss eine Liste von Projekten sein."))
         projekte = []
         for i, eintrag in enumerate(roh["projekte"]):
             with im_projekt(projekt_ort(eintrag, i)):

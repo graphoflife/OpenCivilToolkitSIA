@@ -1,5 +1,5 @@
 ---
-erzeugt: 58efe11c7731
+erzeugt: 3dbdacd8b4d6
 art: modul
 tags: [modul]
 ---
@@ -317,10 +317,10 @@ in y waere die Breite der Platte die Laenge.
 
 - `IM_ORT = T('Knicknachweis')`
 - `name: str`
-- `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)` – Druck negativ.
+- `N_Ed: float = bereich(0.0, heisst=T('Normalkraft N_Ed'), einheit=KN)` – Druck negativ.
 - `M_Ed_1: float = bereich(0.0, heisst='Moment 1. Ordnung M_Ed,1', einheit=KNM)`
-- `laenge: float = bereich(3.0, heisst='Höhe des Druckglieds', einheit=M, ueber=0.0)` – Hoehe des Druckglieds in m, bei mehreren uebereinander ihre ganze Hoehe (SIA 262:2025, 4.1.3.2.3) – sie bestimmt die Schiefstellung. Bis 2026-11-14 hiess sie Systemlaenge; bis 2026-10-16 rechnete eine Laenge von null und hiess «erfuellt».
-- `knicklaenge: float = bereich(3.0, heisst='Knicklänge', einheit=M, ueber=0.0)` – Knicklaenge in m.
+- `laenge: float = bereich(3.0, heisst=T('Höhe des Druckglieds'), einheit=M, ueber=0.0)` – Hoehe des Druckglieds in m, bei mehreren uebereinander ihre ganze Hoehe (SIA 262:2025, 4.1.3.2.3) – sie bestimmt die Schiefstellung. Bis 2026-11-14 hiess sie Systemlaenge; bis 2026-10-16 rechnete eine Laenge von null und hiess «erfuellt».
+- `knicklaenge: float = bereich(3.0, heisst=T('Knicklänge'), einheit=M, ueber=0.0)` – Knicklaenge in m.
 - `aktiv: bool = True` – Ob der Fall gerechnet wird. Ausgeschaltet bleibt er stehen – eine geloeschte Zeile muesste man neu eintippen, um sie wieder anzusehen.
 
 ### knickspalten
@@ -352,8 +352,8 @@ Wie ein Knickfall nur in x-Richtung.
 
 - `IM_ORT = T('Verformungsfall')`
 - `name: str`
-- `w: float = bereich(0.0, heisst='Durchbiegung w', einheit=MM, ab=0.0)` – Durchbiegung in mm, mit E_cm ermittelt – ein Betrag.
-- `laenge: float = bereich(5.0, heisst='Spannweite L', einheit=M, ueber=0.0)` – Spannweite L in m – der Grenzwert ist L/350.
+- `w: float = bereich(0.0, heisst=T('Durchbiegung w'), einheit=MM, ab=0.0)` – Durchbiegung in mm, mit E_cm ermittelt – ein Betrag.
+- `laenge: float = bereich(5.0, heisst=T('Spannweite L'), einheit=M, ueber=0.0)` – Spannweite L in m – der Grenzwert ist L/350.
 - `zugseite: Zugseite = einer_von(UM_Y, Zugseite.UNTEN)` – `unten` im Feld, `oben` am Kragarm – welches rho gilt.
 - `aktiv: bool = True` – Ob der Fall gerechnet wird. Ausgeschaltet bleibt er stehen.
 
@@ -370,7 +370,7 @@ Vergroesserungsfaktors und die Faelle.
 phi gilt fuer die Platte und nicht je Fall – der Faktor wird je Seite
 einmal gerechnet ([[opencivil.nachweis.verformung]]).
 
-- `kriechzahl: float = bereich(VERFORMUNG_KRIECHZAHL, heisst='Kriechzahl φ', ab=0.0)` – phi im Vergroesserungsfaktor omega_w, Vorgabe 2.
+- `kriechzahl: float = bereich(VERFORMUNG_KRIECHZAHL, heisst=T('Kriechzahl φ'), ab=0.0)` – phi im Vergroesserungsfaktor omega_w, Vorgabe 2.
 - `faelle: List[VerformungsfallEintrag] = field(default_factory=list)`
 
 #### VerformungEintrag.fall
@@ -461,7 +461,7 @@ rechnet ([[opencivil.projekt.eintraege#JeMaterial|JeMaterial]],
 - `M_Ed: float = bereich(0.0, heisst='M_Ed', einheit=KNM)`
 - `eps_oben: float = bereich(-1.0, heisst='ε oben', einheit=PROMILLE)`
 - `eps_unten: float = bereich(2.0, heisst='ε unten', einheit=PROMILLE)` – Die Randdehnungen.
-- `kriechzahl: float = bereich(0.0, heisst='Kriechzahl φ', ab=0.0)` – Die Kriechzahl φ dieser Analyse.
+- `kriechzahl: float = bereich(0.0, heisst=T('Kriechzahl φ'), ab=0.0)` – Die Kriechzahl φ dieser Analyse.
 - `werkstoffsaetze: Dict[str, Werkstoffsatz] = je_material(Werkstoffsatz.BEMESSUNG)` – Je Material `bemessung` (f_cd, f_yd) oder `charakteristisch` (f_ck, f_yk).
 - `rechenarten: Dict[str, Rechenart] = je_material(Rechenart.PARABEL, FASERARTEN)` – Je Beton `block` oder `parabel` – siehe [[opencivil.querschnitt.gesetzwahl#Rechenart|Rechenart]]. Die Handrechnung gibt es hier nicht ([[opencivil.nachweis.rechenwahl#Konstanten|FASERARTEN]]).
 - `holzrechnungen: Dict[str, Holzrechnung] = je_material(Holzrechnung.LINEAR)` – Je Holz `linear` oder `plastisch` – siehe [[opencivil.querschnitt.gesetzwahl#Holzrechnung|Holzrechnung]].
@@ -493,7 +493,7 @@ haeufig oder quasi-staendig ist, sagt die Liste, in der er steht.
 - `IM_ORT = T('Lastfall')`
 - `name: str`
 - `M_Ed: float = bereich(0.0, heisst='Moment M_Ed', einheit=KNM)`
-- `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
+- `N_Ed: float = bereich(0.0, heisst=T('Normalkraft N_Ed'), einheit=KN)`
 - `aktiv: bool = True` – Ob dieser Lastfall gerechnet wird. Ausgeschaltet bleibt er stehen.
 
 ### RechenwahlEintrag
@@ -514,7 +514,7 @@ anbietet, steht an deren Feld: der Leser prueft es wie jede Wahl. Bis
 Die Kriechzahl des Vergroesserungsfaktors gehoert dem Verformungsnachweis
 ([[opencivil.projekt.eintraege#VerformungEintrag|VerformungEintrag]]).
 
-- `kriechzahl: float = bereich(0.0, heisst='Kriechzahl φ', ab=0.0)`
+- `kriechzahl: float = bereich(0.0, heisst=T('Kriechzahl φ'), ab=0.0)`
 - `werkstoffsaetze: Dict[str, Werkstoffsatz] = je_material(Werkstoffsatz.BEMESSUNG)`
 - `rechenarten: Dict[str, Rechenart] = je_material(Rechenart.HANDRECHNUNG, RECHENARTEN)`
 
@@ -541,7 +541,7 @@ Die Ausmitte e_2d beim Knicken: nur praezise ohne Vereinfachung, Vorgabe
 φ = 2 ([[opencivil.nachweis.knicken#Konstanten|KRIECHZAHL]], Benutzer,
 2026-12-03).
 
-- `kriechzahl: float = bereich(KNICK_KRIECHZAHL, heisst='Kriechzahl φ', ab=0.0)`
+- `kriechzahl: float = bereich(KNICK_KRIECHZAHL, heisst=T('Kriechzahl φ'), ab=0.0)`
 - `rechenarten: Dict[str, Rechenart] = je_material(Rechenart.PARABEL, VERFORMUNGSARTEN)`
 
 ### KnickWiderstandswahl
@@ -583,11 +583,11 @@ ihres Feldes [[opencivil.projekt.eintraege#JeMaterial.wahl|wahl]]) und wie ihr B
 Bauteil gelesen wird ([[opencivil.projekt.eintraege#Gebrauchsliste|BAUTEIL]]).
 
 - `FALL = GebrauchsfallEintrag`
-- `BAUTEIL = 'Platte'`
-- `anteil: float = bereich(heisst='Anteil aus der Tragsicherheit', einheit=PROZENT, uebe…` – Welcher Anteil der Tragsicherheitseinwirkungen abgeleitet wird, in %. Null ergaebe Lastfaelle ohne Last – ein Nachweis, der immer aufgeht und nichts sagt. Ueber hundert waere keine Gebrauchslast mehr. Gemeldet statt begrenzt: wer 700 statt 70 tippt, soll es erfahren und nicht mit 100 weiterrechnen.
+- `BAUTEIL = T('Platte')`
+- `anteil: float = bereich(heisst=T('Anteil aus der Tragsicherheit'), einheit=PROZENT, u…` – Welcher Anteil der Tragsicherheitseinwirkungen abgeleitet wird, in %. Null ergaebe Lastfaelle ohne Last – ein Nachweis, der immer aufgeht und nichts sagt. Ueber hundert waere keine Gebrauchslast mehr. Gemeldet statt begrenzt: wer 700 statt 70 tippt, soll es erfahren und nicht mit 100 weiterrechnen.
 - `aus_tragsicherheit: bool = False` – Ob die abgeleiteten Faelle *gefuehrt* werden. Gebildet werden sie immer; ausgeschaltet rechnen sie still mit. Der Anteil ist eine bequeme Abschaetzung und keine Norm, darum stehen die Faelle nur auf Verlangen in der Tabelle.
 - `faelle: List[GebrauchsfallEintrag] = field(default_factory=list)` – Eigene Lastfaelle – neben den abgeleiteten, nicht statt ihrer.
-- `wahl: Gebrauchswahl = teil(Gebrauchswahl, heisst='Rechenwahl')` – Womit die Stahlspannung gerechnet wird – Vorgabe praezise, charakteristisch.
+- `wahl: Gebrauchswahl = teil(Gebrauchswahl, heisst=T('Rechenwahl'))` – Womit die Stahlspannung gerechnet wird – Vorgabe praezise, charakteristisch.
 
 #### Gebrauchsliste.lastfall
 
@@ -600,7 +600,7 @@ Einen eigenen Lastfall anfuegen – kNm und kN, Zug positiv.
 #### Gebrauchsliste.namensliste
 
 ```python
-def namensliste(self, feld: str, kombinationen: List[Any], wort: str) -> Fallnamen
+def namensliste(self, feld: str, kombinationen: List[Any], was: str) -> Fallnamen
 ```
 
 Die Namen dieser Liste ([[opencivil.projekt.fallnamen#Fallnamen|Fallnamen]]),
@@ -638,7 +638,7 @@ Geometrie ohne Vorgabe dahinter folgen – der Beton der Platte.
 - `zwaengung: bool = False` – Ob die Zwaengung auf Normalkraft nachgewiesen wird – an der Platte je x-Lage, am gezeichneten Querschnitt am ganzen Querschnitt. Vorgabe aus: eine Zwaengung ist eine Annahme ueber das Tragwerk, keine Eigenschaft des Querschnitts. Wer sie braucht, schaltet sie ein. An der Platte ein Schalter, nicht zwei: nachgewiesen wird nur die Tragrichtung x. Die y-Lagen stehen im Querschnitt, weil sie die statische Hoehe von x bestimmen und zum Bewehrungsgehalt zaehlen – nachgewiesen werden sie nicht.
 - `zwaengung_begrenzt: bool = False` – Ob die rissaktive Dicke der Zwaengung auf Normalkraft hoechstens 500 mm betraegt.
 - `zwaengung_biegung: bool = False` – Ob die Zwaengung auf Biegung nachgewiesen wird – an der Platte je x-Lage, am gezeichneten Querschnitt je Richtung.
-- `zwaengung_biegung_kriechzahl: float = bereich(0.0, heisst='Kriechzahl φ', ab=0.0)` – Die Kriechzahl φ der Zwaengung auf Biegung: der Beton mit `E_cm/(1+φ)`, an der Platte als Wertigkeit `n = (E_s/E_cm)·(1+φ)`.
+- `zwaengung_biegung_kriechzahl: float = bereich(0.0, heisst=T('Kriechzahl φ'), ab=0.0)` – Die Kriechzahl φ der Zwaengung auf Biegung: der Beton mit `E_cm/(1+φ)`, an der Platte als Wertigkeit `n = (E_s/E_cm)·(1+φ)`.
 - `sproede: bool = False` – Ob das sproede Versagen unter Biegung nachgewiesen wird, mit dem Rissmoment.
 - `sproede_zug: bool = False` – Ob das sproede Versagen unter Zug nachgewiesen wird: `A_s·f_yd` gegen die Risskraft – an der Platte je x-Lage, am gezeichneten Querschnitt am ganzen Querschnitt ([[opencivil.nachweis.sproedes_versagen_zug]]). Ein eigener Schalter, Vorgabe aus (Benutzer, 2026-12-03).
 - `duktilitaet: bool = False` – Ob der Duktilitaetsnachweis gefuehrt wird. Ein Schalter fuer das Bauteil und nicht einer je Lage. An der Platte werden beide x-Lagen gerechnet – die obere traegt das Stuetz-, die untere das Feldmoment –, und in der Zusammenfassung steht die unguenstigere. Vier Schalter fuer einen Nachweis waren vier Gelegenheiten, den falschen zu vergessen; die Frage ist ohnehin, ob der Querschnitt sein Versagen ankuendigt, und die beantwortet die schlechtere Lage.
@@ -660,7 +660,7 @@ Eine zu pruefende Schnittgroessenkombination.
 - `IM_ORT = T('Einwirkung')`
 - `name: str`
 - `M_Ed: float = bereich(0.0, heisst='Moment M_Ed', einheit=KNM)`
-- `N_Ed: float = bereich(0.0, heisst='Normalkraft N_Ed', einheit=KN)`
+- `N_Ed: float = bereich(0.0, heisst=T('Normalkraft N_Ed'), einheit=KN)`
 - `V_Ed: float = bereich(0.0, heisst='Querkraft V_Ed', einheit=KN_PRO_M)` – Je Meter, nicht je Streifen b – für den Querkraftnachweis.
 - `art: Erfuellungsart = Erfuellungsart.AUTOMATISCH`
 - `aktiv: bool = True` – Ob dieser Lastfall gerechnet wird. Ausgeschaltet bleibt er stehen.

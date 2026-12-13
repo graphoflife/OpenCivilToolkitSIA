@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a30e3ae1b37
+erzeugt: 34830ab12882
 art: modul
 tags: [modul]
 ---
@@ -99,11 +99,11 @@ das weist schon das Feld ab.
 
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
-- `h: float = bereich(240.0, heisst='Dicke h', einheit=MM, ueber=0.0)`
+- `h: float = bereich(240.0, heisst=T('Dicke h'), einheit=MM, ueber=0.0)`
 - `beton: str = materialfeld('beton')` – Die Kennung des Betons im Projekt (`b1`).
 - `richtungen_von_hand: bool = False`
-- `richtung_1: float = bereich(0.0, heisst='Richtung 1', einheit=GRAD, ab=-180.0, bis=180.0)` – Nur mit `richtungen_von_hand`, wie `richtung_2`.
-- `richtung_2: float = bereich(90.0, heisst='Richtung 2', einheit=GRAD, ab=-180.0, bis=180.0…`
+- `richtung_1: float = bereich(0.0, heisst=T('Richtung 1'), einheit=GRAD, ab=-180.0, bis=180…` – Nur mit `richtungen_von_hand`, wie `richtung_2`.
+- `richtung_2: float = bereich(90.0, heisst=T('Richtung 2'), einheit=GRAD, ab=-180.0, bis=18…`
 - `lasten: List[PlattenlastEintrag] = field(default_factory=list)`
 
 ### LinienlagerEintrag
@@ -137,11 +137,11 @@ oder, ohne Angabe, so gross wie die Stütze oder der breiteste Träger
 
 - `kennung: str = ''`
 - `knoten: str = ''`
-- `b_x: float = bereich(300.0, heisst='Breite b_x', einheit=MM, ueber=0.0)`
-- `b_y: float = bereich(300.0, heisst='Breite b_y', einheit=MM, ueber=0.0)`
+- `b_x: float = bereich(300.0, heisst=T('Breite b_x'), einheit=MM, ueber=0.0)`
+- `b_y: float = bereich(300.0, heisst=T('Breite b_y'), einheit=MM, ueber=0.0)`
 - `bereich_von_hand: bool = False`
-- `l_x: float = bereich(1.0, heisst='Stützenbereich l_x', einheit=M, ueber=0.0)` – Nur mit `bereich_von_hand`.
-- `l_y: float = bereich(1.0, heisst='Stützenbereich l_y', einheit=M, ueber=0.0)`
+- `l_x: float = bereich(1.0, heisst=T('Stützenbereich l_x'), einheit=M, ueber=0.0)` – Nur mit `bereich_von_hand`.
+- `l_y: float = bereich(1.0, heisst=T('Stützenbereich l_y'), einheit=M, ueber=0.0)`
 
 ### TraegerEintrag
 
@@ -160,9 +160,9 @@ Eigengewicht mit, in beiden Verfahren.
 - `kennung: str = ''`
 - `von: str = ''`
 - `bis: str = ''`
-- `breite: float = bereich(1.0, heisst='Breite b', einheit=M, ueber=0.0)`
-- `stufe: int = bereich(1, heisst='Stufe', ab=1)`
-- `h_T: float = bereich(0.0, heisst='Höhe h_T', einheit=MM, ab=0.0)`
+- `breite: float = bereich(1.0, heisst=T('Breite b'), einheit=M, ueber=0.0)`
+- `stufe: int = bereich(1, heisst=T('Stufe'), ab=1)`
+- `h_T: float = bereich(0.0, heisst=T('Höhe h_T'), einheit=MM, ab=0.0)`
 
 ### ZoneEintrag
 
@@ -177,7 +177,7 @@ Aufteilung der Decke.
 
 - `kennung: str = ''`
 - `knoten: List[str] = field(default_factory=list)`
-- `anteil: float = bereich(50.0, heisst='Anteil in Richtung 1', einheit=PROZENT, ab=0.0,…`
+- `anteil: float = bereich(50.0, heisst=T('Anteil in Richtung 1'), einheit=PROZENT, ab=0…`
 
 ### FlaechenlastEintrag
 
@@ -225,8 +225,8 @@ Lastverteilelement.
 - `lastfall: str = ''`
 - `knoten: str = ''`
 - `wert: float = bereich(50.0, heisst='Q', einheit=KN)`
-- `l_x: float = bereich(VERTEILBREITE, heisst='Verteilbreite l_x', einheit=M, ueber=0…`
-- `l_y: float = bereich(VERTEILBREITE, heisst='Verteilbreite l_y', einheit=M, ueber=0…`
+- `l_x: float = bereich(VERTEILBREITE, heisst=T('Verteilbreite l_x'), einheit=M, uebe…`
+- `l_y: float = bereich(VERTEILBREITE, heisst=T('Verteilbreite l_y'), einheit=M, uebe…`
 
 ### DeckenschnittEintrag
 
@@ -299,11 +299,11 @@ stimmt, steht in ihren Meldungen, und die anderen Bauteile rechnen weiter.
 - `kombinationen: List[LastkombinationEintrag] = field(default_factory=list)`
 - `diagramme: List[DeckendiagrammEintrag] = field(default_factory=list)`
 - `verfahren: Verfahren = Verfahren.STREIFEN`
-- `netzweite: float = bereich(NETZWEITE, heisst='Netzweite', einheit=M, ueber=0.0)` – Nur in der FEM: so weit liegen die Knoten ihres Netzes höchstens auseinander.
-- `streifenbreite: float = bereich(0.25, heisst='Streifenbreite', einheit=M, ueber=0.0)`
+- `netzweite: float = bereich(NETZWEITE, heisst=T('Netzweite'), einheit=M, ueber=0.0)` – Nur in der FEM: so weit liegen die Knoten ihres Netzes höchstens auseinander.
+- `streifenbreite: float = bereich(0.25, heisst=T('Streifenbreite'), einheit=M, ueber=0.0)`
 - `aufteilung: Aufteilung = Aufteilung.AUTOMATISCH`
-- `anteil: float = bereich(50.0, heisst='Anteil in Richtung 1', einheit=PROZENT, ab=0.0,…` – Nur bei fester Aufteilung.
-- `bandbreite: float = bereich(BANDBREITE, heisst='Breite der Bänder', einheit=M, ueber=0.0)` – Nur bei automatischer Aufteilung ([[opencivil.decke.baender|baender]]).
+- `anteil: float = bereich(50.0, heisst=T('Anteil in Richtung 1'), einheit=PROZENT, ab=0…` – Nur bei fester Aufteilung.
+- `bandbreite: float = bereich(BANDBREITE, heisst=T('Breite der Bänder'), einheit=M, ueber=0…` – Nur bei automatischer Aufteilung ([[opencivil.decke.baender|baender]]).
 - `beschreibung: str = ''` – Freier Text – geht in keine Rechnung ein.
 
 #### DeckeEintrag.schnittlinien
@@ -419,7 +419,7 @@ m_x, m_y, v_0 und die Lagerkräfte der GZT.
 
 - `PLATTENGROESSEN = (*BILDGROESSEN, 'lager')` – Was ein Ergebnisbild zeigt: eine Schnittkraft der Platte, in der FEM auch die Durchbiegung, einen erforderlichen Biegewiderstand, die Lagerkraefte – oder Moment und Querkraft eines ganzen Trägers.
 - `DIAGRAMMGROESSEN = (*PLATTENGROESSEN, *BALKENGROESSEN)`
-- `TEILE = (Teilart('stuetzen', StuetzeEintrag, 'S', 'Stütze', 'Stützen', PUNKT)…` – Die Teile einer Decke ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: Stütze und Punktlast vor allem – sie stehen auf dem Knoten, an dem sonst eine Platte gewählt würde –, ein Schnitt vor allem, was er kreuzt, eine Last vor dem, worauf sie liegt, und eine Zone vor ihrer Platte.
+- `TEILE = (Teilart('stuetzen', StuetzeEintrag, 'S', T('Stütze'), T('Stützen'), …` – Die Teile einer Decke ([[opencivil.projekt.netz#Teilart|Teilart]]), in der Folge, in der ein Klick trifft: Stütze und Punktlast vor allem – sie stehen auf dem Knoten, an dem sonst eine Platte gewählt würde –, ein Schnitt vor allem, was er kreuzt, eine Last vor dem, worauf sie liegt, und eine Zone vor ihrer Platte.
 
 ## Braucht
 
