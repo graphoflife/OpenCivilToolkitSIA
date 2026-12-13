@@ -1,5 +1,5 @@
 ---
-erzeugt: 0aa3363fdf2c
+erzeugt: 8194937020f7
 art: modul
 tags: [modul]
 ---
@@ -182,6 +182,7 @@ Was der Schnitt an einer Stelle trägt: (58) mit ihrem d und ihrem Teil des Schn
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.pruefung]]

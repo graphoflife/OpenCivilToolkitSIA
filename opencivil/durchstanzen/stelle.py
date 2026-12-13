@@ -43,6 +43,7 @@ from opencivil.core.berechnung import Berechnung
 from opencivil.core.einheiten import KN, KN_PRO_M2, KNM_PRO_M, M, MM, Groesse
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import WertDef
@@ -70,13 +71,13 @@ class Plattenart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return "Decke" if self is Plattenart.DECKE else "Bodenplatte"
+        return T("Decke") if self is Plattenart.DECKE else T("Bodenplatte")
 
     @property
     def last(self) -> str:
         """Was an Flächenlast im Nachweisschnitt abgezogen wird (4.3.6.2.6)."""
-        return ("Eigengewicht und Nutzlast" if self is Plattenart.DECKE
-                else "Bodenpressung")
+        return (T("Eigengewicht und Nutzlast") if self is Plattenart.DECKE
+                else T("Bodenpressung"))
 
     @property
     def zugseite(self) -> str:
@@ -95,7 +96,8 @@ class Plattenart(Wahl):
         bleiben stehen, aber Zug- und Druckseite wechseln, und mit ihnen, was
         c, c_v, q_d und die Biegebewehrung meinen (Benutzer, 2026-11-19).
         """
-        return f"c, c_v, q_d und die Biegebewehrung gelten jetzt für die {self.beschriftung} – prüfen."
+        return T("c, c_v, q_d und die Biegebewehrung gelten jetzt für die {self.beschriftung} – "
+                 "prüfen.", self=self)
 
 
 class Naeherungsstufe(Wahl):
@@ -107,7 +109,7 @@ class Naeherungsstufe(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return f"Näherungsstufe {self.value}"
+        return T("Näherungsstufe {self.value}", self=self)
 
     @property
     def faktor(self) -> float:
@@ -133,8 +135,8 @@ class KeArt(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return ("Näherung nach 4.3.6.2.5" if self is KeArt.NAEHERUNG
-                else "aus der Exzentrizität, Gleichung (57)")
+        return (T("Näherung nach 4.3.6.2.5") if self is KeArt.NAEHERUNG
+                else T("aus der Exzentrizität, Gleichung (57)"))
 
     @property
     def eingaben(self) -> Tuple[str, ...]:
@@ -186,10 +188,11 @@ def mittlere_hoehe(lagen: Mapping[Richtung, float]) -> float:
 def _platte(plattenart: Plattenart) -> Tuple[Feld, ...]:
     """Was c meint, hängt an der Art: bei der Bodenplatte zieht die Unterseite."""
     return (
-        Feld("h", "h", MM, "Plattendicke", 0, schritt=10),
-        Feld("c", "c_{nom}", MM, f"Überdeckung der Zugbewehrung {plattenart.zugseite}", 0,
-             beschriftung=f"Überdeckung {plattenart.zugseite}", schritt=5),
-        Feld("D_max", "D_{max}", MM, "Grösstkorndurchmesser", 0, beschriftung="Grösstkorn"),
+        Feld("h", "h", MM, T("Plattendicke"), 0, schritt=10),
+        Feld("c", "c_{nom}", MM, T("Überdeckung der Zugbewehrung {plattenart.zugseite}",
+                                   plattenart=plattenart), 0,
+             beschriftung=T("Überdeckung {plattenart.zugseite}", plattenart=plattenart), schritt=5),
+        Feld("D_max", "D_{max}", MM, T("Grösstkorndurchmesser"), 0, beschriftung=T("Grösstkorn")),
     )
 
 
@@ -197,22 +200,23 @@ def _durchstanzbewehrung(plattenart: Plattenart, system: Durchstanzsystem) -> Tu
     """c_v misst von der Druckseite bis zur Verankerung -- den Köpfen der Anker, den Bügeln."""
     regeln = system.regeln
     return (
-        Feld("c_v", "c_v", MM, "Abstand der Verankerung der Durchstanzbewehrung von der "
-             f"Druckseite, {plattenart.druckseite}", 0,
+        Feld("c_v", "c_v", MM, T("Abstand der Verankerung der Durchstanzbewehrung von der "
+                                 "Druckseite, {plattenart.druckseite}", plattenart=plattenart), 0,
              beschriftung=f"{regeln.VERANKERUNG} von {plattenart.druckseite}", schritt=5,
-             hinweis=f"gemessen ab ihrer Oberfläche (SIA 262:2025, Figur 26); über d_v/6 "
-                     f"tragen die {regeln.ELEMENT} 30 % weniger (5.5.3.11)"),
+             hinweis=T("gemessen ab ihrer Oberfläche (SIA 262:2025, Figur 26); über d_v/6 tragen "
+                       "die {regeln.ELEMENT} 30 % weniger (5.5.3.11)", regeln=regeln)),
     )
 
 
 def _einwirkung(plattenart: Plattenart) -> Tuple[Feld, ...]:
     """Was im Nachweisschnitt abgezogen wird, hängt an der Art (4.3.6.2.6)."""
     return (
-        Feld("V_d", "V_d", KN, "Bemessungswert der Auflagerkraft", 1,
-             beschriftung="Auflagerkraft", schritt=10),
-        Feld("q_d", "q_d", KN_PRO_M2, f"Flächenlast im Nachweisschnitt: {plattenart.last}", 1,
+        Feld("V_d", "V_d", KN, T("Bemessungswert der Auflagerkraft"), 1,
+             beschriftung=T("Auflagerkraft"), schritt=10),
+        Feld("q_d", "q_d", KN_PRO_M2, T("Flächenlast im Nachweisschnitt: {plattenart.last}",
+                                        plattenart=plattenart), 1,
              beschriftung=plattenart.last,
-             hinweis="Bemessungswert, abgezogen innerhalb des Nachweisschnitts"),
+             hinweis=T("Bemessungswert, abgezogen innerhalb des Nachweisschnitts")),
     )
 
 
@@ -221,45 +225,46 @@ def _einwirkung(plattenart: Plattenart) -> Tuple[Feld, ...]:
 #: sagt :func:`eingaben_fuer`: die Masse ihrer Lage und Form, die Felder ihrer
 #: Näherungsstufe, die Exzentrizität für Stufe 2 oder k_e.
 VORGABEN = (
-    Gruppe("Platte", _platte, nach=("plattenart",)),
-    Gruppe("Biegebewehrung", lambda: (
-        Feld("phi_x", r"\varnothing_x", MM, "Stabdurchmesser in x", 0, schritt=2),
-        Feld("s_x", "s_x", MM, "Stababstand in x", 0, schritt=10),
-        Feld("phi_y", r"\varnothing_y", MM, "Stabdurchmesser in y", 0, schritt=2),
-        Feld("s_y", "s_y", MM, "Stababstand in y", 0, schritt=10),
+    Gruppe(T("Platte"), _platte, nach=("plattenart",)),
+    Gruppe(T("Biegebewehrung"), lambda: (
+        Feld("phi_x", r"\varnothing_x", MM, T("Stabdurchmesser in x"), 0, schritt=2),
+        Feld("s_x", "s_x", MM, T("Stababstand in x"), 0, schritt=10),
+        Feld("phi_y", r"\varnothing_y", MM, T("Stabdurchmesser in y"), 0, schritt=2),
+        Feld("s_y", "s_y", MM, T("Stababstand in y"), 0, schritt=10),
     )),
-    Gruppe("Gestützte Fläche", lambda: (
-        Feld("b_x", "b_x", MM, "Abmessung der Stütze in x", 0, beschriftung="Abmessung in x",
+    Gruppe(T("Gestützte Fläche"), lambda: (
+        Feld("b_x", "b_x", MM, T("Abmessung der Stütze in x"), 0, beschriftung=T("Abmessung in x"),
              schritt=10),
-        Feld("b_y", "b_y", MM, "Abmessung der Stütze in y", 0, beschriftung="Abmessung in y",
+        Feld("b_y", "b_y", MM, T("Abmessung der Stütze in y"), 0, beschriftung=T("Abmessung in y"),
              schritt=10),
-        Feld("D", "D", MM, "Durchmesser der Stütze", 0, beschriftung="Durchmesser", schritt=10),
-        Feld("t", "t", MM, "Dicke der Wand", 0, beschriftung="Wanddicke", schritt=10),
-        Feld("a_x", "a_x", MM, "Abstand vom linken Plattenrand", 0,
-             beschriftung="Abstand vom linken Rand", schritt=10),
-        Feld("a_y", "a_y", MM, "Abstand vom unteren Plattenrand", 0,
-             beschriftung="Abstand vom unteren Rand", schritt=10),
+        Feld("D", "D", MM, T("Durchmesser der Stütze"), 0, beschriftung=T("Durchmesser"),
+             schritt=10),
+        Feld("t", "t", MM, T("Dicke der Wand"), 0, beschriftung=T("Wanddicke"), schritt=10),
+        Feld("a_x", "a_x", MM, T("Abstand vom linken Plattenrand"), 0,
+             beschriftung=T("Abstand vom linken Rand"), schritt=10),
+        Feld("a_y", "a_y", MM, T("Abstand vom unteren Plattenrand"), 0,
+             beschriftung=T("Abstand vom unteren Rand"), schritt=10),
     )),
-    Gruppe("Plattenrotation", lambda: (
-        Feld("r_sx", "r_{sx}", M, "Abstand zum Momentennullpunkt in x", 2,
-             beschriftung="Momentennullpunkt in x", schritt=0.1),
-        Feld("r_sy", "r_{sy}", M, "Abstand zum Momentennullpunkt in y", 2,
-             beschriftung="Momentennullpunkt in y", schritt=0.1),
-        Feld("m_sdx", "m_{sd,x}", KNM_PRO_M, "Mittleres Moment im Stützstreifen, x", 1,
-             beschriftung="Moment im Stützstreifen in x", schritt=5),
-        Feld("m_sdy", "m_{sd,y}", KNM_PRO_M, "Mittleres Moment im Stützstreifen, y", 1,
-             beschriftung="Moment im Stützstreifen in y", schritt=5),
-        Feld("l_x", "l_x", M, "Spannweite in x", 2, schritt=0.1),
-        Feld("l_y", "l_y", M, "Spannweite in y", 2, schritt=0.1),
+    Gruppe(T("Plattenrotation"), lambda: (
+        Feld("r_sx", "r_{sx}", M, T("Abstand zum Momentennullpunkt in x"), 2,
+             beschriftung=T("Momentennullpunkt in x"), schritt=0.1),
+        Feld("r_sy", "r_{sy}", M, T("Abstand zum Momentennullpunkt in y"), 2,
+             beschriftung=T("Momentennullpunkt in y"), schritt=0.1),
+        Feld("m_sdx", "m_{sd,x}", KNM_PRO_M, T("Mittleres Moment im Stützstreifen, x"), 1,
+             beschriftung=T("Moment im Stützstreifen in x"), schritt=5),
+        Feld("m_sdy", "m_{sd,y}", KNM_PRO_M, T("Mittleres Moment im Stützstreifen, y"), 1,
+             beschriftung=T("Moment im Stützstreifen in y"), schritt=5),
+        Feld("l_x", "l_x", M, T("Spannweite in x"), 2, schritt=0.1),
+        Feld("l_y", "l_y", M, T("Spannweite in y"), 2, schritt=0.1),
     )),
-    Gruppe("Einwirkung", _einwirkung, nach=("plattenart",)),
-    Gruppe("Exzentrizität der Auflagerkraft", lambda: (
-        Feld("e_x", "e_x", MM, "Exzentrizität der Auflagerkraft in x", 0, beschriftung="in x",
+    Gruppe(T("Einwirkung"), _einwirkung, nach=("plattenart",)),
+    Gruppe(T("Exzentrizität der Auflagerkraft"), lambda: (
+        Feld("e_x", "e_x", MM, T("Exzentrizität der Auflagerkraft in x"), 0, beschriftung="in x",
              schritt=10),
-        Feld("e_y", "e_y", MM, "Exzentrizität der Auflagerkraft in y", 0, beschriftung="in y",
+        Feld("e_y", "e_y", MM, T("Exzentrizität der Auflagerkraft in y"), 0, beschriftung="in y",
              schritt=10),
     )),
-    Gruppe("Durchstanzbewehrung", _durchstanzbewehrung, nach=("plattenart", "system")),
+    Gruppe(T("Durchstanzbewehrung"), _durchstanzbewehrung, nach=("plattenart", "system")),
 )
 
 
@@ -272,7 +277,7 @@ class Durchstanzstelle(Rechenobjekt):
     b_x, eine Innenstütze keinen Randabstand.
     """
 
-    WAS = "Durchstanzstelle"
+    WAS = T("Durchstanzstelle")
 
     name: str
     praefix: str
@@ -361,7 +366,7 @@ class Durchstanzstelle(Rechenobjekt):
 
     @property
     def abschnitt(self) -> Abschnitt:
-        return Abschnitt(f"Durchstanzen: {self.name}", self.id, thema="Durchstanzen")
+        return Abschnitt(f"Durchstanzen: {self.name}", self.id, thema=T("Durchstanzen"))
 
     def eingaben(self) -> Tuple[str, ...]:
         """Die Kurznamen, die der Nachweis liest -- siehe :func:`eingaben_fuer`."""

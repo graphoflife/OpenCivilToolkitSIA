@@ -1,5 +1,5 @@
 ---
-erzeugt: 498f3a73b868
+erzeugt: 080f00e0af7e
 art: modul
 tags: [modul]
 ---
@@ -176,13 +176,14 @@ Gl. (23) mit den Zahlen.
 - `REFERENZ_PSI_2 = 'SIA 260:2013, 4.4.3.5, Gl. (17); Anhang A, Tabelle 2'` – Wie die veränderlichen Lasten im Erdbeben zählen.
 - `WIDERSTAND = 'Den lotrechten Anteil lässt das Werkzeug weg, wie es SIA 267:2013, 7…` – Was im Erdbeben für jede Böschung gilt, gezeichnet oder unendlich lang, in eigenen Worten.
 - `ANNAHME = 'Im Erdbeben trägt jede Lamelle waagrecht die Ersatzkraft A = k_h · G…` – Worauf die Ersatzkraft in der gezeichneten Böschung wirkt und was im Erdbeben sonst gilt – siehe Dateikopf.
-- `VORGABEN = (Gruppe('Erdbeben', lambda erdbeben, art: (Feld('q_h', 'q_h', EINHEIT…` – Die Zahlen des Erdbebens, in der Maske in der Kachel «Erdbeben» – nur mit Erdbeben, ψ_2 nur in der gezeichneten Böschung: die unendlich lange hat keine Lasten.
+- `VORGABEN = (Gruppe(T('Erdbeben'), lambda erdbeben, art: (Feld('q_h', 'q_h', EINH…` – Die Zahlen des Erdbebens, in der Maske in der Kachel «Erdbeben» – nur mit Erdbeben, ψ_2 nur in der gezeichneten Böschung: die unendlich lange hat keine Lasten.
 
 ## Braucht
 
 - [[opencivil.boeschung.modell]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.erdbeben.ersatzkraft]]

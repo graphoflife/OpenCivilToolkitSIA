@@ -48,6 +48,7 @@ from opencivil.core.einheiten import KN_PRO_M, M, Groesse, fest, knapp
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.pfahl import buch
 from opencivil.pfahl.erdwiderstand import Bruch, Erdwiderstand, Festigkeit, Linie, brueche
 from opencivil.pfahl.innen import Innenbefund, biegewiderstand, querschnitt
@@ -90,7 +91,7 @@ class Querbefund:
 class AeussererQuerwiderstand(Nachweis):
     """Siehe Dateikopf."""
 
-    THEMA = "Äusserer Pfahlwiderstand quer"
+    THEMA = T("Äusserer Pfahlwiderstand quer")
     ART = "R_tr"
 
     def __init__(self, pfahl: Pfahl, kombinationen: Sequence[Kombination], *,
@@ -102,9 +103,9 @@ class AeussererQuerwiderstand(Nachweis):
                              "Pfahl quer belastet.")
         basis = f"{pfahl.id}.nachweis.quer"
         self.d_quer = grade_je_fall(basis, [k for k in self.kombinationen if k.H_Ed.si != 0.0],
-                                    "eff,tr", "Erfüllungsgrad äusserer Widerstand quer")
+                                    "eff,tr", T("Erfüllungsgrad äusserer Widerstand quer"))
         self.d_bettung = grade_je_fall(basis, self.kombinationen, "eff,E",
-                                       "Erfüllungsgrad Bettungskraft", endung="bettung")
+                                       T("Erfüllungsgrad Bettungskraft"), endung="bettung")
         namen = ["D", "L", "t_K", "t_w", "gamma_w", "eta_i", "eta_tr"]
         for i, s in enumerate(pfahl.schichten, start=1):
             namen += [f"d_{i}", f"gamma_{i}"] + (
@@ -118,7 +119,7 @@ class AeussererQuerwiderstand(Nachweis):
                          abschnitt=pfahl.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        p.titel("Äusserer Widerstand quer")
+        p.titel(T("Äusserer Widerstand quer"))
         p.erklaerung(
             "Quer zur Achse hält den Pfahl der Boden neben ihm. Gibt der Boden nach, "
             "dreht oder verschiebt sich der ganze Pfahl, oder er knickt in einem Gelenk, "
@@ -158,7 +159,7 @@ class AeussererQuerwiderstand(Nachweis):
     def _erdwiderstand(self, e: Eingaben, p: Protokoll, oben: float,
                        unten: float) -> Erdwiderstand:
         """p_E,k aus den Schichten -- die Erddrücke nur für die Arten, die am Pfahl vorkommen."""
-        p.titel("Erdwiderstand", ebene=3)
+        p.titel(T("Erdwiderstand"), ebene=3)
         profil = self.pfahl.profil(e)
         arten = {self.pfahl.schichten[s.schicht].drainiert for s in profil.stuecke(oben, unten)}
         if True in arten:
@@ -178,12 +179,12 @@ class AeussererQuerwiderstand(Nachweis):
                  titel="Erdwiderstand je Meter Pfahl: vor dem schmalen Pfahl auf der "
                        "dreifachen Breite", referenz=buch.KAP_SCHMAL,
                  name="Erdwiderstand je Meter Pfahl")
-        p.annahme("Hinten drückt der Boden aktiv nach, wo e_a positiv ist, sonst klafft ein "
-                  f"Spalt; beide Drücke wirken auf {knapp(buch.BREITE_SCHMAL, 3)} · D – nach "
-                  "Vorgabe, nicht nachgeschlagen. "
-                  "Das Buch nennt diese Breite für den passiven Druck vor einem schmalen "
-                  "Träger. So hebt sich undrainiert σ_v vorne und hinten auf, und p_E,k "
-                  "wächst nicht ohne Grenze mit der Tiefe.")
+        p.annahme(T("Hinten drückt der Boden aktiv nach, wo e_a positiv ist, sonst klafft ein "
+                    "Spalt; beide Drücke wirken auf {knapp_buch_breite_schmal} · D – nach "
+                    "Vorgabe, nicht nachgeschlagen. Das Buch nennt diese Breite für den passiven "
+                    "Druck vor einem schmalen Träger. So hebt sich undrainiert σ_v vorne und "
+                    "hinten auf, und p_E,k wächst nicht ohne Grenze mit der Tiefe.",
+                    knapp_buch_breite_schmal=knapp(buch.BREITE_SCHMAL, 3)))
         festigkeiten = [
             Festigkeit(True, phi=e.g(f"phi_k_{i}").si, c=e.g(f"c_k_{i}").si) if s.drainiert
             else Festigkeit(False, s_u=e.g(f"s_u_{i}").si)
@@ -192,7 +193,7 @@ class AeussererQuerwiderstand(Nachweis):
 
     def _tabelle(self, p: Protokoll, linien: Sequence[Linie]) -> None:
         """p_E,k am Pfahl, je Stück oben und unten."""
-        p.tabelle(kopf=["Schicht", Mathe(r"z_o\ [\mathrm{m}]"), Mathe(r"z_u\ [\mathrm{m}]"),
+        p.tabelle(kopf=[T("Schicht"), Mathe(r"z_o\ [\mathrm{m}]"), Mathe(r"z_u\ [\mathrm{m}]"),
                         Mathe(r"p_{E,k,o}\ [\mathrm{kN/m}]"),
                         Mathe(r"p_{E,k,u}\ [\mathrm{kN/m}]")],
                   zeilen=[[f"{li.schicht + 1}: {self.pfahl.schichten[li.schicht].name}",
@@ -226,15 +227,14 @@ class AeussererQuerwiderstand(Nachweis):
                "verzehren. s_r und s_h liegen dort, wo H am kleinsten wird, gesucht auf "
                "Knoten höchstens 1 cm auseinander; unter einem Gelenk steht der Pfahl still. "
                "Der kleinste Bruch ist R_tr,k.")
-        p.annahme("Die Mechanismen, wie für kurze und lange Pfähle üblich, sind nach Vorgabe "
-                  "gewählt, nicht nachgeschlagen: die Norm verlangt nur, R_tr,k aus dem "
-                  "Erdwiderstand und dem inneren Widerstand zu bestimmen. Der Biegewiderstand "
-                  "zählt dabei charakteristisch, mal η_i.")
-        p.annahme(f"γ_M,a = {knapp(GAMMA_M_QUER, 3)} ist quer in der Regel der kleinste Wert; "
-                  "die Norm will den "
-                  "Bemessungswert je Objekt bestimmt haben. Die Bettungskraft steht mit "
-                  "denselben Beiwerten gegen den Erdwiderstand – beides nach Vorgabe, nicht "
-                  "nachgeschlagen.")
+        p.annahme(T("Die Mechanismen, wie für kurze und lange Pfähle üblich, sind nach Vorgabe "
+                    "gewählt, nicht nachgeschlagen: die Norm verlangt nur, R_tr,k aus dem "
+                    "Erdwiderstand und dem inneren Widerstand zu bestimmen. Der Biegewiderstand "
+                    "zählt dabei charakteristisch, mal η_i."))
+        p.annahme(T("γ_M,a = {knapp_gamma_m_quer} ist quer in der Regel der kleinste Wert; die "
+                    "Norm will den Bemessungswert je Objekt bestimmt haben. Die Bettungskraft "
+                    "steht mit denselben Beiwerten gegen den Erdwiderstand – beides nach Vorgabe,"
+                    " nicht nachgeschlagen.", knapp_gamma_m_quer=knapp(GAMMA_M_QUER, 3)))
 
     # -- Die Querkraft -----------------------------------------------------------
 
@@ -244,10 +244,10 @@ class AeussererQuerwiderstand(Nachweis):
         eta_i = e.g("eta_i").si
         M_kopf = biegewiderstand(q, v.N_Ed, eta_i, innen.masse.n)
         M_fuss = biegewiderstand(q, v.N_b, eta_i, innen.masse.n)
-        p.tabelle(kopf=["Stelle", Mathe(r"N\ [\mathrm{kN}]"),
+        p.tabelle(kopf=[T("Stelle"), Mathe(r"N\ [\mathrm{kN}]"),
                         Mathe(r"\eta_i \cdot M_{R,k}(N / \eta_i)\ [\mathrm{kNm}]")],
-                  zeilen=[["Kopf", Mathe(fest(v.N_Ed / 1e3, 0)), Mathe(fest(M_kopf / 1e3, 1))],
-                          ["Fuss", Mathe(fest(v.N_b / 1e3, 0)), Mathe(fest(M_fuss / 1e3, 1))]],
+                  zeilen=[[T("Kopf"), Mathe(fest(v.N_Ed / 1e3, 0)), Mathe(fest(M_kopf / 1e3, 1))],
+                          [T("Fuss"), Mathe(fest(v.N_b / 1e3, 0)), Mathe(fest(M_fuss / 1e3, 1))]],
                   titel="Biegewiderstand des Pfahls im Bruch, mit f_ck und f_yk",
                   ausrichtung="lrr")
         M_R = werte.moment("M_R", "M_R", min(M_kopf, M_fuss),
@@ -256,22 +256,22 @@ class AeussererQuerwiderstand(Nachweis):
                           "kleiner, die Fläche der Widerstände ist konvex",
                referenz="SIA 267:2013, 9.4.4.2.2; 9.5.2.4.1, (50)")
         if M_R.groesse.si == 0.0:
-            p.hinweis("Die Normalkraft allein ist mehr, als der Querschnitt trägt: der Pfahl "
-                      "hat keinen Biegewiderstand mehr.")
+            p.hinweis(T("Die Normalkraft allein ist mehr, als der Querschnitt trägt: der Pfahl "
+                        "hat keinen Biegewiderstand mehr."))
         eingespannt = self.pfahl.kopf is Kopf.EINGESPANNT
-        H_Ed = werte.kraft("H_Ed", "H_{Ed}", k.H_Ed.si, "Querkraft am Kopf")
+        H_Ed = werte.kraft("H_Ed", "H_{Ed}", k.H_Ed.si, T("Querkraft am Kopf"))
         hebel = 0.0
         if not eingespannt and k.M_Ed.si != 0.0:
             hebel = k.M_Ed.si / k.H_Ed.si
             e_wert = werte.wert("e", "e", Groesse.aus_si(hebel, M), 2,
                                 "Hebel des Moments über dem Kopf")
             p.formel(e_wert, r"\frac{@M}{@H}",
-                     {"M": werte.moment("M_Ed", "M_{Ed}", k.M_Ed.si, "Moment am Kopf"),
+                     {"M": werte.moment("M_Ed", "M_{Ed}", k.M_Ed.si, T("Moment am Kopf")),
                       "H": H_Ed},
                      titel="Hebel des Moments über dem Kopf", referenz="",
                      name="Hebel des Moments am Pfahlkopf")
         alle = brueche(linien, e.g("t_K").si, M_R.groesse.si, eingespannt=eingespannt, e=hebel)
-        p.tabelle(kopf=["Bruch", Mathe(r"s\ [\mathrm{m}]"), Mathe(r"H\ [\mathrm{kN}]")],
+        p.tabelle(kopf=[T("Bruch"), Mathe(r"s\ [\mathrm{m}]"), Mathe(r"H\ [\mathrm{kN}]")],
                   zeilen=[[b.was, Mathe(fest(b.lage, 2)) if b.lage is not None else "–",
                            Mathe(fest(b.H / 1e3, 1))] for b in alle],
                   titel="Die Brüche an ihrer ungünstigsten Lage, s ab Kopf", ausrichtung="lrr")
@@ -282,10 +282,10 @@ class AeussererQuerwiderstand(Nachweis):
         gamma = werte.zahl("gamma_M", r"\gamma_{M,a}", GAMMA_M_QUER, "Widerstandsbeiwert quer",
                            stellen=1)
         R_trd = werte.kraft("R_trd", "R_{tr,d}", e.g("eta_tr").si * bruch.H / GAMMA_M_QUER,
-                            "Äusserer Widerstand quer, Bemessungswert")
+                            T("Äusserer Widerstand quer, Bemessungswert"))
         p.formel(R_trd, r"\frac{@eta \cdot @R}{@gamma}",
                  {"eta": e["eta_tr"], "R": R_trk, "gamma": gamma},
-                 titel="Äusserer Widerstand quer, Bemessungswert",
+                 titel=T("Äusserer Widerstand quer, Bemessungswert"),
                  referenz="SIA 267:2013, 9.5.2.2.1, (42); 9.5.2.3.1, (49)",
                  name="Bemessungswert des äusseren Widerstands")
         fall.R_trk, fall.R_trd, fall.bruch = bruch.H, R_trd.groesse.si, bruch
@@ -324,24 +324,24 @@ class AeussererQuerwiderstand(Nachweis):
         gamma = werte.zahl("gamma_E", r"\gamma_{M,a}", GAMMA_M_QUER, "Widerstandsbeiwert quer",
                            stellen=1)
         p_d = werte.wert("p_Ed", "p_{E,d}", Groesse.aus_si(faktor * p_Ek[j], KN_PRO_M), 0,
-                         "Erdwiderstand dort, Bemessungswert")
+                         T("Erdwiderstand dort, Bemessungswert"))
         p.formel(p_d, r"\frac{@eta \cdot @p}{@gamma}",
                  {"eta": e["eta_tr"], "p": p_k, "gamma": gamma},
-                 titel="Erdwiderstand dort, Bemessungswert", referenz=GAMMA_M_QUER_REFERENZ,
+                 titel=T("Erdwiderstand dort, Bemessungswert"), referenz=GAMMA_M_QUER_REFERENZ,
                  name="Bemessungswert des Erdwiderstands am Pfahl")
         q_d = werte.wert("q_d", "q_d", Groesse.aus_si(kraft[j], KN_PRO_M), 0,
-                         "Bettungskraft dort, aus den Verläufen mit E_s,d")
+                         T("Bettungskraft dort, aus den Verläufen mit E_s,d"))
         p.wert(q_d, referenz="SIA 267:2013, 9.5.4.5")
         vergleich = Vergleich(q_d, p_d)
         vergleich.bedingung(p, "Bettungskraft gegen Erdwiderstand")
         vergleich.zeile(p, self.d_bettung[k.name])
         if not vergleich.erfuellt:
-            p.hinweis("Der Boden gibt hier nach: die elastische Rechnung unterschätzt "
-                      "Verschiebung und Moment. Bettung und Widerstand müssen über die Tiefe "
-                      "zusammenpassen (SIA 267:2013, 9.5.4.5) – etwa mit einer grösseren "
-                      "Abminderung t_red nahe dem Terrain.")
+            p.hinweis(T("Der Boden gibt hier nach: die elastische Rechnung unterschätzt "
+                        "Verschiebung und Moment. Bettung und Widerstand müssen über die Tiefe "
+                        "zusammenpassen (SIA 267:2013, 9.5.4.5) – etwa mit einer grösseren "
+                        "Abminderung t_red nahe dem Terrain."))
         return self.urteil(self.d_bettung[k.name], k.name, vergleich,
                            f"q_d = {q_d.formatiert()} kN/m "
                            f"{'≤' if vergleich.erfuellt else '>'} p_E,d = "
                            f"{p_d.formatiert()} kN/m in z = {z.formatiert()} m.",
-                           art="q_d", langname="Bettungskraft am Pfahl")
+                           art="q_d", langname=T("Bettungskraft am Pfahl"))

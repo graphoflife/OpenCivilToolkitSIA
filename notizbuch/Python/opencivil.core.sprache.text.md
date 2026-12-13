@@ -1,5 +1,5 @@
 ---
-erzeugt: cfac7abcd3a1
+erzeugt: 18dbef280c62
 art: modul
 tags: [modul]
 ---
@@ -478,7 +478,7 @@ Text ganz – so kommt er am Ausgang übersetzt an –, sonst ihr Text.
 - `_NAME = re.compile('[^.\\[]*')` – Der Name, mit dem ein Feld beginnt: `p` in `{p.name}`, `h` in `{h[1]}`.
 - `ZUSAMMENHANG = '|'` – Was im Schlüssel einer Übersetzung die Vorlage von ihrem Zusammenhang trennt.
 - `_ZUSAMMENHANG_NAME = re.compile('[a-z_]+')`
-- `TRENNER = frozenset({' ', ', ', '\n', '\n\n', ' – ', ' · '})` – Was zwischen Teilen in jeder Sprache gleich steht.
+- `TRENNER = frozenset({' ', ', ', '\n', '\n\n', ' – ', ' · ', ' + '})` – Was zwischen Teilen in jeder Sprache gleich steht.
 - `_VORLAGEN = {'; ': lambda a, b: T('{a}; {b}', a=a, b=b), ': ': lambda a, b: T('{a…` – Was nicht in jeder Sprache gleich steht – im Französischen mit Leerzeichen davor –, als Vorlage für zwei Teile.
 - `_MARKE = re.compile('\ue000(\\d+)\ue001')` – Wo in einem gemischten Satz ([[opencivil.core.sprache.text#Gemischt|Gemischt]]) ein Teil steht: Zeichen aus dem privaten Bereich, die in keinem Text und keiner Übersetzung stehen.
 - `_WOERTER = {'und': T('und'), 'oder': T('oder')}` – Die Wörter zwischen den letzten zwei Teilen einer Aufzählung.

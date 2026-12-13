@@ -36,6 +36,7 @@ from opencivil.boeschung.verfahren import Lamellenverfahren
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, Zelle, als_text
 from opencivil.core.protokoll import GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte
+from opencivil.core.sprache import T
 
 if TYPE_CHECKING:
     from opencivil.boeschung.werk import Boeschungsbefund, Gleitergebnis
@@ -68,7 +69,7 @@ def schreiben(p: Protokoll, befund: Befund, basis: str) -> None:
     if isinstance(befund, Hangbefund):
         p.annahme(unendlich.ANNAHME)
         kopf, zeilen = hangtabelle(befund.hang)
-        p.tabelle(kopf, zeilen, titel="Hang")
+        p.tabelle(kopf, zeilen, titel=T("Hang"))
         meldungen, beben = befund.meldungen, unendlich.ANNAHME_BEBEN
     else:
         _schnitt(p, befund.boeschung)
@@ -80,7 +81,7 @@ def schreiben(p: Protokoll, befund: Befund, basis: str) -> None:
     for meldung in meldungen:
         (p.warnung if meldung.fehler else p.hinweis)(meldung.text)
     if befund.ersatzkraft is not None:
-        p.titel("Erdbeben", ebene=3)
+        p.titel(T("Erdbeben"), ebene=3)
         erdbeben.schreiben(p, Zwischenwerte(f"{basis}.erdbeben"), befund.ersatzkraft, beben)
 
 
@@ -89,12 +90,12 @@ def _schnitt(p: Protokoll, b: Boeschung) -> None:
     p.annahme(ANNAHME)
     if b.schichten:
         kopf, zeilen = schichttabelle(b)
-        p.tabelle(kopf, zeilen, titel="Schichten")
+        p.tabelle(kopf, zeilen, titel=T("Schichten"))
     p.text(_grundwasser(b))
     for kreise, titel in ((b.gleitkreise, "Gleitkreise von Hand"),
                           (b.ausschluesse, "Ausgeschlossene Gleitkreise")):
         if kreise:
-            p.tabelle(["Gleitkreis", Mathe(r"x_M\ [\mathrm{m}]"), Mathe(r"y_M\ [\mathrm{m}]"),
+            p.tabelle([T("Gleitkreis"), Mathe(r"x_M\ [\mathrm{m}]"), Mathe(r"y_M\ [\mathrm{m}]"),
                        Mathe(r"R\ [\mathrm{m}]")],
                       [[k.name, Mathe(fest(k.mitte[0], 2)), Mathe(fest(k.mitte[1], 2)),
                         Mathe(fest(k.r, 2))] for k in kreise], titel=titel)
@@ -102,35 +103,39 @@ def _schnitt(p: Protokoll, b: Boeschung) -> None:
         p.text("Jeder Gleitkörper, der mit der Hälfte seiner Fläche oder mehr in dem eines "
                "ausgeschlossenen Kreises liegt, fällt aus der Suche.")
     if b.polygone:
-        p.tabelle(["Gleitpolygon", Mathe(r"(x;\ y)\ [\mathrm{m}]")],
+        p.tabelle([T("Gleitpolygon"), Mathe(r"(x;\ y)\ [\mathrm{m}]")],
                   [[z.name, punkte(z.punkte)] for z in b.polygone], titel="Gleitpolygone von Hand")
     if b.raster:
-        p.tabelle(["Suchraster", Mathe(r"x\ [\mathrm{m}]"), Mathe(r"y\ [\mathrm{m}]"),
+        p.tabelle([T("Suchraster"), Mathe(r"x\ [\mathrm{m}]"), Mathe(r"y\ [\mathrm{m}]"),
                    Mathe(r"n_x \times n_y"), Mathe(r"r\ [\mathrm{m}]"), Mathe("n_r"),
-                   Mathe(r"t_{min}\ [\mathrm{m}]"), "Suche", "Polygon"],
-                  [_rasterzeile(r) for r in b.raster], titel="Suchraster")
+                   Mathe(r"t_{min}\ [\mathrm{m}]"), T("Suche"), T("Polygon")],
+                  [_rasterzeile(r) for r in b.raster], titel=T("Suchraster"))
     _teile(p, b)
 
 
 def _teile(p: Protokoll, b: Boeschung) -> None:
     """Die Lasten, Wände und Anker als Tabellen -- je nur, wo es sie gibt."""
     if b.lasten:
-        p.tabelle(["Last", Mathe(r"x\ [\mathrm{m}]"), Mathe(r"q\ [\mathrm{kPa}]"), "Art"],
+        p.tabelle([T("Last"), Mathe(r"x\ [\mathrm{m}]"), Mathe(r"q\ [\mathrm{kPa}]"), "Art"],
                   [[l.name, _von_bis(l.x0, l.x1), Mathe(fest(l.q, 1)), l.art.beschriftung]
                    for l in b.lasten], titel="Lasten auf dem Gelände")
     if b.waende:
-        p.tabelle(["Wand", Mathe(r"Kopf\ (x;\ y)\ [\mathrm{m}]"), Mathe(r"Fuss\ (x;\ y)\ [\mathrm{m}]"),
-                   "Widerstand", Mathe(r"M_{Rd}\ [\mathrm{kNm/m}]"), Mathe(r"V_{Rd}\ [\mathrm{kN/m}]"),
+        p.tabelle([T("Wand"), Mathe(T(r"Kopf\ (x;\ y)\ [\mathrm{{m}}]")), Mathe(T(r"Fuss\ (x;\ y)\ "
+                                                                          r"[\mathrm{{m}}]")),
+                   T("Widerstand"), Mathe(r"M_{Rd}\ [\mathrm{kNm/m}]"),
+                   Mathe(r"V_{Rd}\ [\mathrm{kN/m}]"),
                    Mathe(r"R_d\ [\mathrm{kN/m}]")],
-                  [_wandzeile(w) for w in b.waende], titel="Wände")
+                  [_wandzeile(w) for w in b.waende], titel=T("Wände"))
     if b.anker:
-        p.tabelle(["Anker", Mathe(r"Kopf\ (x;\ y)\ [\mathrm{m}]"), Mathe(r"Ende\ (x;\ y)\ [\mathrm{m}]"),
+        p.tabelle([T("Anker"), Mathe(T(r"Kopf\ (x;\ y)\ [\mathrm{{m}}]")),
+                   Mathe(T(r"Ende\ (x;\ y)\ "
+                                                                           r"[\mathrm{{m}}]")),
                    Mathe(r"P_0\ [\mathrm{kN}]"), Mathe(r"\gamma_A"), Mathe(r"R_k\ [\mathrm{kN}]"),
                    Mathe(r"\gamma_M"), Mathe(r"s\ [\mathrm{m}]"), Mathe(r"l_v\ [\mathrm{m}]")],
                   [[a.name, punkte((a.kopf,)), punkte((a.ende,)), Mathe(fest(a.P_0, 1)),
                     Mathe(fest(a.gamma_A, 2)), Mathe(fest(a.R_k, 1)), Mathe(fest(a.gamma_M, 2)),
                     Mathe(fest(a.abstand, 2)), Mathe(fest(a.l_v, 2))] for a in b.anker],
-                  titel="Anker")
+                  titel=T("Anker"))
 
 
 def _wandzeile(w: Wand) -> List[Zelle]:
@@ -174,7 +179,7 @@ def schichttabelle(b: Boeschung) -> tuple:
     Bodens -- «–», wo ihr Verhalten einen Wert nicht liest -- und wie hoch
     ihre Oberkante liegt.
     """
-    kopf: List[Zelle] = ["Schicht", "Verhalten", *(Mathe(k) for _, k, _ in SPALTEN),
+    kopf: List[Zelle] = [T("Schicht"), T("Verhalten"), *(Mathe(k) for _, k, _ in SPALTEN),
                          Mathe(r"y\ [\mathrm{m}]")]
     return kopf, [[s.name, *_bodenzellen(s.boden), _hoehen(s.linie)] for s in b.schichten]
 
@@ -186,7 +191,7 @@ def hangtabelle(h: Hang) -> tuple:
     Werte seines Bodens wie bei einer Schicht.
     """
     kopf: List[Zelle] = [Mathe(r"\alpha\ [^\circ]"), Mathe(r"t\ [\mathrm{m}]"), Mathe(r"t_w\ [\mathrm{m}]"),
-                         "Verhalten", *(Mathe(k) for _, k, _ in SPALTEN)]
+                         T("Verhalten"), *(Mathe(k) for _, k, _ in SPALTEN)]
     return kopf, [[Mathe(fest(h.alpha, 1)), Mathe(fest(h.t, 2)),
                    Mathe(fest(h.t_w, 2)) if h.t_w is not None else "–", *_bodenzellen(h.boden)]]
 
@@ -218,7 +223,8 @@ def _grundwasser(b: Boeschung) -> str:
     """Ob und wo das Grundwasser steht, als Satz -- mit der raschen Absenkung, wo sie gezeichnet ist."""
     if not b.grundwasser:
         return "Ohne Grundwasser."
-    satz = f"Grundwasserspiegel {_spiegel(b.grundwasser[0])}."
+    satz = T("Grundwasserspiegel {_spiegel_b_grundwasser}.",
+             _spiegel_b_grundwasser=_spiegel(b.grundwasser[0]))
     if b.absenkung:
         satz += f" Rasch abgesenkt auf {_spiegel(b.absenkung[0])}: {ABSENKUNG}"
     return satz
@@ -242,7 +248,7 @@ def angaben(befund: Befund) -> GleichungBlock:
     """
     f, e = befund.faktoren, befund.ersatzkraft
     if isinstance(befund, Hangbefund):
-        verfahren, veraenderliche = "unendlich lange Böschung", False
+        verfahren, veraenderliche = T("unendlich lange Böschung"), False
     else:
         b = befund.boeschung
         kreise, janbu = befund.verfahren.beschriftung, Lamellenverfahren.JANBU.beschriftung
@@ -258,7 +264,7 @@ def angaben(befund: Befund) -> GleichungBlock:
         latex=(rf"{als_text(text)} \qquad \gamma_{{\varphi}} = {f.gamma_phi:.2f} \quad "
                rf"\gamma_c = {f.gamma_c:.2f} \quad \gamma_{{cu}} = {f.gamma_cu:.2f} \quad "
                rf"{lasten}\gamma_R = {befund.gamma_R:.2f}{beben}"),
-        titel="Angaben zur Böschung")
+        titel=T("Angaben zur Böschung"))
 
 
 def gleittabelle(befund: Befund) -> Optional[TabellenBlock]:
@@ -282,9 +288,9 @@ def gleittabelle(befund: Befund) -> Optional[TabellenBlock]:
         return None
     zeilen = [[name, *_kreisort(k), *_sicherheiten(k)] for name, k in faelle]
     return TabellenBlock(
-        kopf=["Gleitfläche", "x_M [m]", "y_M [m]", "R [m]", "Verfahren", "F_d",
+        kopf=[T("Gleitfläche"), "x_M [m]", "y_M [m]", "R [m]", T("Verfahren"), "F_d",
               f"F_d {befund.verfahren.anderes.beschriftung}", "F_k"],
-        zeilen=zeilen, titel="Gleitflächen", ausrichtung="lrrrlrrr")
+        zeilen=zeilen, titel=T("Gleitflächen"), ausrichtung="lrrrlrrr")
 
 
 def _hangzeile(befund: Hangbefund) -> Optional[TabellenBlock]:
@@ -297,10 +303,10 @@ def _hangzeile(befund: Hangbefund) -> Optional[TabellenBlock]:
         return None
     h = erg.hang
     return TabellenBlock(
-        kopf=["Gleitfläche", "α [°]", "t [m]", "t_w [m]", "F_d", "F_k"],
+        kopf=[T("Gleitfläche"), "α [°]", "t [m]", "t_w [m]", "F_d", "F_k"],
         zeilen=[[erg.name, f"{h.alpha:.1f}", f"{h.t:.2f}", f"{h.t_w:.2f}" if h.t_w is not None else "–",
                  _f(erg.bemessung.F), _f(erg.charakteristisch.F)]],
-        titel="Gleitfläche", ausrichtung="lrrrrr")
+        titel=T("Gleitfläche"), ausrichtung="lrrrrr")
 
 
 def _kreisort(k: Optional["Gleitergebnis"]) -> List[str]:

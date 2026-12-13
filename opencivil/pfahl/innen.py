@@ -43,6 +43,7 @@ from typing import Optional, Sequence, Tuple
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.einheiten import MM
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.pfahl.achse import Achsnachweis
 from opencivil.pfahl.pfahl import ETA_I_REGEL, Kombination, Pfahl, Tragglied
@@ -159,11 +160,11 @@ class Innenbefund:
 class InnererWiderstand(Achsnachweis):
     """Siehe Dateikopf."""
 
-    THEMA = "Innerer Pfahlwiderstand"
+    THEMA = T("Innerer Pfahlwiderstand")
     ART = "R_i"
     INDEX = "i"
-    TITEL = "Innerer Widerstand"
-    WORT = "innerer Widerstand"
+    TITEL = T("Innerer Widerstand")
+    WORT = T("innerer Widerstand")
 
     def __init__(self, pfahl: Pfahl, kombinationen: Sequence[Kombination]) -> None:
         namen = pfahl.kurznamen("Querschnitt") + (["D"] if pfahl.bohrpfahl else [])
@@ -173,7 +174,7 @@ class InnererWiderstand(Achsnachweis):
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         f = self.pfahl
-        p.titel("Innerer Widerstand")
+        p.titel(T("Innerer Widerstand"))
         p.erklaerung(
             "Der Pfahl selbst muss die Kraft tragen, die er an den Boden abgibt. Sein "
             "Querschnitt trägt sie nach SIA 262: ganz gestaucht oder ganz gedehnt, "
@@ -185,7 +186,7 @@ class InnererWiderstand(Achsnachweis):
         p.text("Einzugeben ist der kleinste Querschnitt längs des Pfahls "
                "(SIA 267:2013, 9.5.2.4.5).")
         werte = Zwischenwerte(self.id)
-        p.titel("Querschnitt", ebene=3)
+        p.titel(T("Querschnitt"), ebene=3)
         masse, A_s, A_c = (self._bohrpfahl(e, p, werte) if f.bohrpfahl
                            else self._mikropfahl(e, p, werte))
         werkstoffe = [werkstoff(Gruppe(s), e.si_nach_id(), WAHL) for s in f.stoffe]
@@ -194,15 +195,16 @@ class InnererWiderstand(Achsnachweis):
         q = querschnitt(masse, werkstoffe)
         R_mat = self._normalkraft(p, werte, q, werkstoffe, A_s, A_c, zug=False)
         R_mat_zug = self._normalkraft(p, werte, q, werkstoffe, A_s, A_c, zug=True)
-        p.titel("Bemessungswert", ebene=3)
+        p.titel(T("Bemessungswert"), ebene=3)
         if e.g("eta_i").si > ETA_I_REGEL:
-            p.hinweis(f"η_i über {ETA_I_REGEL:g} setzt eine verlässliche Prüfung der Integrität "
-                      f"des ganzen Pfahls voraus (SIA 267:2013, 9.5.2.4.9).")
+            p.hinweis(T("η_i über {ETA_I_REGEL:g} setzt eine verlässliche Prüfung der Integrität "
+                        "des ganzen Pfahls voraus (SIA 267:2013, 9.5.2.4.9).",
+                        ETA_I_REGEL=ETA_I_REGEL))
         R_id = self._bemessung(e, p, werte, R_mat, zug=False)
         R_id_zug = self._bemessung(e, p, werte, R_mat_zug, zug=True)
-        p.hinweis("Knicken ist nicht nachgewiesen. Ein schlanker Pfahl, der seitlich nicht "
-                  "oder nur schwach gebettet ist – in sehr weichem Boden, frei über dem "
-                  "Terrain –, kann knicken (SIA 267:2013, 9.5.1.1).")
+        p.hinweis(T("Knicken ist nicht nachgewiesen. Ein schlanker Pfahl, der seitlich nicht oder"
+                    " nur schwach gebettet ist – in sehr weichem Boden, frei über dem Terrain –, "
+                    "kann knicken (SIA 267:2013, 9.5.1.1)."))
         befund = Innenbefund(masse, A_s.groesse.si, R_mat.groesse.si, R_mat_zug.groesse.si,
                              R_id.groesse.si, R_id_zug.groesse.si)
         return Ausfuehrung({}, self.faelle(p, R_id, R_id_zug), befund)
@@ -249,9 +251,9 @@ class InnererWiderstand(Achsnachweis):
                           r" - \left(@d_a - 2 \cdot @t\right)^{2}\right)}{4}",
                      {"d_a": d_a, "dt": dt, "t": t}, titel="Fläche des Tragrohrs nach der Abrostung",
                      referenz="SIA 267:2013, 9.6.1.5.2", name="Fläche des Tragrohrs nach Abrostung")
-            p.annahme("Der Mörtel im Rohr zählt nicht – nach Vorgabe, nicht nachgeschlagen. "
-                      "SIA 267:2013, 9.5.2.4.8, liesse ihn zu; nach SIA 262 gerechnet, endete "
-                      "mit ihm aber das Ganze bei −ε_c1d, und das Rohr flösse nicht mehr.")
+            p.annahme(T("Der Mörtel im Rohr zählt nicht – nach Vorgabe, nicht nachgeschlagen. SIA"
+                        " 267:2013, 9.5.2.4.8, liesse ihn zu; nach SIA 262 gerechnet, endete mit "
+                        "ihm aber das Ganze bei −ε_c1d, und das Rohr flösse nicht mehr."))
         else:
             d_innen = 0.0
             A_s = werte.flaeche("A_s", "A_s", math.pi * d_aussen ** 2 / 4.0,
@@ -259,8 +261,8 @@ class InnererWiderstand(Achsnachweis):
             p.formel(A_s, r"\frac{\pi \cdot \left(@d - 2 \cdot @dt\right)^{2}}{4}",
                      {"d": d_a, "dt": dt}, titel="Fläche des Tragstabs nach der Abrostung",
                      referenz="SIA 267:2013, 9.6.1.5.2", name="Fläche des Tragstabs nach Abrostung")
-        p.annahme("Das Tragglied rechnet als Stahl nach SIA 262, mit dessen γ_s – nach "
-                  "Vorgabe, nicht nachgeschlagen; SIA 263 für Baustahl ist nicht eingearbeitet.")
+        p.annahme(T("Das Tragglied rechnet als Stahl nach SIA 262, mit dessen γ_s – nach Vorgabe,"
+                    " nicht nachgeschlagen; SIA 263 für Baustahl ist nicht eingearbeitet."))
         return Masse(d_aussen=d_aussen, d_innen=d_innen), A_s, None
 
     # -- Normalkraft ----------------------------------------------------------
@@ -275,7 +277,7 @@ class InnererWiderstand(Achsnachweis):
         2026-12-10 kam die Kraft aus den Fasern der Interaktion, um ein
         Hunderttausendstel anders als ihre Formel.
         """
-        was = "Zug" if zug else "Druck"
+        was = "Zug" if zug else T("Druck")
         z = "_zug" if zug else ""
         p.titel(f"Materialwiderstand auf {was}", ebene=3)
         punkt = q.reine_normalkraft(zug)
@@ -285,7 +287,7 @@ class InnererWiderstand(Achsnachweis):
                referenz="")
         stahl = werkstoffe[-1]
         sigma_s = werte.spannung(f"sigma_s{z}", r"\sigma_s", abs(stahl.gesetz(punkt.eps_m)),
-                                 f"Spannung im Stahl auf {was}, als Betrag")
+                                 T("Spannung im Stahl auf {was}, als Betrag", was=was))
         p.wert(sigma_s, referenz="")
         beton = A_c is not None and not zug
         R_si = A_s.groesse.si * sigma_s.groesse.si
@@ -313,11 +315,11 @@ class InnererWiderstand(Achsnachweis):
     def _bemessung(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte, R_mat: Wert, *,
                    zug: bool) -> Wert:
         """R_i,d = η_i · R_mat,d (50)."""
-        was = "Zug" if zug else "Druck"
+        was = "Zug" if zug else T("Druck")
         R_id = werte.kraft("R_id_zug" if zug else "R_id", "R_{i,d,Z}" if zug else "R_{i,d}",
                            e.g("eta_i").si * R_mat.groesse.si,
-                           f"Innerer Widerstand auf {was}", stellen=0)
+                           T("Innerer Widerstand auf {was}", was=was), stellen=0)
         p.formel(R_id, r"@eta \cdot @R", {"eta": e["eta_i"], "R": R_mat},
-                 titel=f"Innerer Widerstand auf {was}, Bemessungswert",
+                 titel=T("Innerer Widerstand auf {was}, Bemessungswert", was=was),
                  referenz="SIA 267:2013, 9.5.2.4.1, (50)", name="Innerer Widerstand des Pfahls")
         return R_id

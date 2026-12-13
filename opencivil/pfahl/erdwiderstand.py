@@ -64,6 +64,7 @@ import math
 from dataclasses import dataclass
 from typing import Iterable, List, Optional, Sequence, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.pfahl.boden import Profil
 
 #: So weit liegen die Knoten höchstens auseinander, auf denen die Lage eines Bruchs
@@ -224,7 +225,7 @@ def brueche(linien: Sequence[Linie], kopf: float, M_R: float, *, eingespannt: bo
         return [
             kleinster("Gelenk am Kopf, darunter Drehung",
                       ((j, (M_R + I.oben(j) + I.unten(j)) / I.s[j]) for j in knoten)),
-            kleinster("Gelenke am Kopf und im Pfahl",
+            kleinster(T("Gelenke am Kopf und im Pfahl"),
                       ((j, (2.0 * M_R + I.oben(j)) / I.s[j]) for j in knoten)),
             verschiebung,
         ]
@@ -233,7 +234,7 @@ def brueche(linien: Sequence[Linie], kopf: float, M_R: float, *, eingespannt: bo
         kleinster("Drehung des ganzen Pfahls",
                   ((j, (I.oben(j) + I.unten(j)) / hebel[j]) for j in range(len(I.s))
                    if hebel[j] > 1e-9)),
-        kleinster("Gelenk im Pfahl",
+        kleinster(T("Gelenk im Pfahl"),
                   ((j, (M_R + I.oben(j)) / hebel[j]) for j in knoten if hebel[j] > 1e-9)),
         verschiebung,
     ]

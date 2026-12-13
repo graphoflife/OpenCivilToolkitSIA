@@ -44,6 +44,7 @@ from dataclasses import dataclass, field
 from typing import Callable, Dict, Iterable, Optional, Sequence, Tuple
 
 from opencivil.core.ebene import Punkt, abstand_zum_rand, flaeche, konvexe_huelle
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.querschnitt.geometrie import (
     TOLERANZ, Beziehung, Grenzen, beziehung, grenzen, in_grenzen, lage, verschachteln,
@@ -58,19 +59,19 @@ class Seite(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return "zur Stütze hin" if self is Seite.STUETZE else "Gegenseite"
+        return T("zur Stütze hin") if self is Seite.STUETZE else T("Gegenseite")
 
     @property
     def figur(self) -> str:
         """Die Figur der Norm, die die Stufe zeigt."""
-        return "Figur 24a" if self is Seite.STUETZE else "Figur 24c"
+        return T("Figur 24a") if self is Seite.STUETZE else T("Figur 24c")
 
     @property
     def titel(self) -> str:
         """Was die Stellung heisst, in einem Satz -- für den Schalter."""
         if self is Seite.STUETZE:
-            return "Die Stufe liegt auf der Seite der Stütze, wie ein Stützenkopf"
-        return "Die Stufe liegt gegenüber der Stütze, wie eine Vertiefung"
+            return T("Die Stufe liegt auf der Seite der Stütze, wie ein Stützenkopf")
+        return T("Die Stufe liegt gegenüber der Stütze, wie eine Vertiefung")
 
 
 @dataclass(frozen=True)
@@ -87,7 +88,7 @@ class Plattenbereich:
     @property
     def titel(self) -> str:
         """«Bereich B1» -- so steht er in Sätzen."""
-        return f"Bereich {self.name}"
+        return T("Bereich {self.name}", self=self)
 
     @property
     def huelle(self) -> Tuple[Punkt, ...]:

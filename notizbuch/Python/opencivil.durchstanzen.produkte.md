@@ -1,5 +1,5 @@
 ---
-erzeugt: bb7416f61d8d
+erzeugt: bfd519dc6b3c
 art: modul
 tags: [modul]
 ---
@@ -188,6 +188,10 @@ umschliessen die gestützte Fläche ausserhalb des Pilzes
 - `PILZ_UNTEN = 0.02` – Unter dem Pilz bleiben 20 mm Beton, über ihm 50 mm bis zur Oberfläche – die Vorgaben der AncoTech-Software (Theorie 2010, S. 11, aus dem Bild).
 - `PILZ_OBEN = 0.05`
 - `PILZ_UEBERSTAND = 0.05` – So weit müssen die Stege mindestens über die Stütze hinausreichen, sonst vergrössert der Pilz die gestützte Fläche kaum (nach Vorgabe, nicht nachgeschlagen).
+
+## Braucht
+
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

@@ -33,6 +33,7 @@ from dataclasses import dataclass, replace
 from typing import ClassVar, Dict, List, Optional, Tuple
 
 from opencivil.core.berechnung import Eingaben
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen.pruefung import KeNaeherung
@@ -113,8 +114,8 @@ class Stuetzenform(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Stuetzenform.RECHTECK: "Rechteckstütze", Stuetzenform.RUND: "Rundstütze",
-                Stuetzenform.OVAL: "Ovalstütze"}[self]
+        return {Stuetzenform.RECHTECK: T("Rechteckstütze"), Stuetzenform.RUND: T("Rundstütze"),
+                Stuetzenform.OVAL: T("Ovalstütze")}[self]
 
     @property
     def masse(self) -> Tuple[str, ...]:
@@ -175,8 +176,8 @@ class Lage(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Lage.INNEN: "Innenstütze", Lage.RAND: "Randstütze", Lage.ECKE: "Eckstütze",
-                Lage.WANDENDE: "Wandende", Lage.WANDECKE: "Wandecke"}[self]
+        return {Lage.INNEN: T("Innenstütze"), Lage.RAND: T("Randstütze"), Lage.ECKE: T("Eckstütze"),
+                Lage.WANDENDE: T("Wandende"), Lage.WANDECKE: T("Wandecke")}[self]
 
     @property
     def mehrzahl(self) -> str:
@@ -273,7 +274,7 @@ class Stuetze(GestuetzteFlaeche):
 
     form: Stuetzenform
 
-    titel: ClassVar[str] = "Stütze"
+    titel: ClassVar[str] = T("Stütze")
     hat_form: ClassVar[bool] = True
     randmasse: ClassVar[Tuple[str, ...]] = ()
 
@@ -375,7 +376,7 @@ class Wand(GestuetzteFlaeche):
     und c).
     """
 
-    titel: ClassVar[str] = "Wand"
+    titel: ClassVar[str] = T("Wand")
     k_e: ClassVar[float] = 0.75
     momente: ClassVar[bool] = False
     ecken_abziehen: ClassVar[bool] = False
@@ -387,7 +388,7 @@ class Wand(GestuetzteFlaeche):
 
     @property
     def kurz(self) -> str:
-        return "Wand {t} mm"
+        return T("Wand {{t}} mm")
 
 
 class Wandende(Wand):

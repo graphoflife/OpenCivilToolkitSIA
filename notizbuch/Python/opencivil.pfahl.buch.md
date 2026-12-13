@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e5763fb0dd0
+erzeugt: 0a53c07daa3f
 art: modul
 tags: [modul]
 ---
@@ -84,11 +84,11 @@ Unter den Grenzen ist der Wert am Rand zu gross, über ihnen zu klein.
 
 - `KAP_RUHEDRUCK = 'Kap. 2.7'`
 - `KAP_LASTTRANSPORT = 'Kap. 12.4, Bild 12.3'`
-- `KAP_SPITZE = 'Kap. 12.5, Bild 12.4'`
-- `KAP_SPITZE_UNDRAINIERT = 'Kap. 12.5, Bild 12.5'`
+- `KAP_SPITZE = T('Kap. 12.5, Bild 12.4')`
+- `KAP_SPITZE_UNDRAINIERT = T('Kap. 12.5, Bild 12.5')`
 - `KAP_MANTEL = 'Kap. 12.5'`
 - `KAP_ABSCHEREN = 'Kap. 9.2.7, 12.5'`
-- `KAP_FEDERN = 'Kap. 12.8, Bild 12.9'`
+- `KAP_FEDERN = T('Kap. 12.8, Bild 12.9')`
 - `KAP_QUER = 'Kap. 12.10, Bild 12.14'`
 - `KAP_ERDDRUCK = 'Kap. 9.3.5'`
 - `KAP_ERDDRUCK_UNDRAINIERT = 'Kap. 9.3.6'`
@@ -102,6 +102,10 @@ Unter den Grenzen ist der Wert am Rand zu gross, über ihnen zu klein.
 - `CASSAN_MANTEL = 0.42` – Die Feder am Mantel, B ≈ 0.42 · E: Schubspannung je Setzung, in kN/m³ bei E in kN/m².
 - `CASSAN_FUSS = 4.5` – Die Feder am Fuss, R ≈ 4.5 · E: Spannung mal D je Setzung, σ_F = R · s / D.
 - `BREITE_SCHMAL = 3.0` – Der Erdwiderstand vor einem schmalen Körper wirkt auf einer breiteren Fläche als dieser – grob genähert auf der dreifachen Breite.
+
+## Braucht
+
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

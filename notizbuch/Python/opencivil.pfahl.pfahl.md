@@ -1,5 +1,5 @@
 ---
-erzeugt: d6ce40827b06
+erzeugt: 5f4cef4f18b0
 art: modul
 tags: [modul]
 ---
@@ -355,7 +355,7 @@ class Pfahl(Rechenobjekt)
 
 Siehe Dateikopf.
 
-- `WAS = 'Pfahl'`
+- `WAS = T('Pfahl')`
 - `name: str`
 - `praefix: str`
 - `art: Pfahlart`
@@ -475,13 +475,13 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 
 - `ETA_I_HOECHSTENS = 0.9` – Wie gross der Umrechnungsfaktor des inneren Widerstands höchstens ist – nur mit verlässlicher Prüfung der Integrität (SIA 267:2013, 9.5.2.4.9).
 - `ETA_I_REGEL = 0.8` – Ohne diese Prüfung, in der Regel (SIA 267:2013, 9.5.2.4.4, (51)).
-- `ADHAESION = 'am Bohrpfahl etwa 0.6 in weichem, 0.9 in steifem Ton'` – Wie gross die Adhäsion α undrainiert etwa ist – am Feld und in der Hilfe ([[opencivil.pfahl.hilfe]]).
+- `ADHAESION = T('am Bohrpfahl etwa 0.6 in weichem, 0.9 in steifem Ton')` – Wie gross die Adhäsion α undrainiert etwa ist – am Feld und in der Hilfe ([[opencivil.pfahl.hilfe]]).
 - `GRENZWERT_GILT = 'Der Grenzwert gilt, wenn R_a,k sehr zuverlässig bestimmt ist; sonst …` – Wann der Grenzwert von η_a gilt – am Schalter, in der Maske und in der Herleitung (SIA 267:2013, 9.5.2.2.6).
 - `_VERSUCH = 'SIA 267:2013, 9.4.4.1.3, 9.4.4.1.6'` – R_a,k aus einem Versuch: der kleinste gemessene Wert.
-- `_ABROSTUNG = Feld('dt', '\\Delta t', MM, 'Abrostung aussen', 1, 'SIA 267:2013, 9.6…`
-- `VORGABEN = (Gruppe('Pfahl', _pfahl, nach=('art',)), Gruppe('Grundwasser', lambda…` – Die Vorgaben des Pfahls, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]) – je nur, was nach den Wahlen gilt.
+- `_ABROSTUNG = Feld('dt', '\\Delta t', MM, T('Abrostung aussen'), 1, 'SIA 267:2013, …`
+- `VORGABEN = (Gruppe(T('Pfahl'), _pfahl, nach=('art',)), Gruppe(T('Grundwasser'), …` – Die Vorgaben des Pfahls, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]) – je nur, was nach den Wahlen gilt.
 - `_FESTIGKEIT = {'phi_k': Feld('phi_k', "\\varphi'_k", GRAD, 'Reibungswinkel der #, c…` – Je Feld der Festigkeit eine Vorgabe der Schicht; welche gelten, sagt das Verhalten.
-- `JE_SCHICHT = (Gruppe(SCHICHT, lambda: (Feld('d', 'd', M, 'Dicke der #', 2, beschri…` – Die Vorgaben jeder Schicht, je mit ihrer Nummer – in der Herleitung ein Kasten je Schicht, in der Maske eine Karte. Die Gruppen teilen sich beide; ihre Titel sagen der Maske nur, wo die Schalter für Verhalten und Mantel stehen.
+- `JE_SCHICHT = (Gruppe(SCHICHT, lambda: (Feld('d', 'd', M, T('Dicke der #'), 2, besc…` – Die Vorgaben jeder Schicht, je mit ihrer Nummer – in der Herleitung ein Kasten je Schicht, in der Maske eine Karte. Die Gruppen teilen sich beide; ihre Titel sagen der Maske nur, wo die Schalter für Verhalten und Mantel stehen.
 
 ## Braucht
 
@@ -489,6 +489,7 @@ Angabe aus allen. Die Schichten heissen zusammen «Schicht».
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]

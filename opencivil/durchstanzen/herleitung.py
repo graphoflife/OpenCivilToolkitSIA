@@ -30,6 +30,7 @@ from typing import Dict, Optional, Sequence
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import M2, MM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef
 from opencivil.durchstanzen.bereiche import Anteil, Plattenbereich
 from opencivil.durchstanzen.pruefung import (
@@ -286,9 +287,9 @@ def _anteil(p: Protokoll, w: Zwischenwerte, e: Eingaben, a: Anteil, *, ix: Index
     k_r_dort = k_r(p, w, psi, d_s, k_g, ix=ix, titel=f"Beiwert k_r {wo}, mit dem d dort")
     V = w.kraft(ix.name("V_Rd_c"), ix.symbol("V", "Rd", "c"),
                 k_r_dort.groesse.si * tau_cd.groesse.si * d_v.groesse.si * u.groesse.si,
-                f"Durchstanzwiderstand {wo}")
+                T("Durchstanzwiderstand {wo}", wo=wo))
     p.formel(V, r"@k_r \cdot @tau_cd \cdot @d_v \cdot @u",
              {"k_r": k_r_dort, "tau_cd": tau_cd, "d_v": d_v, "u": u},
-             titel=f"Durchstanzwiderstand {wo}", referenz="SIA 262:2025, 4.3.6.3.1, (58)",
+             titel=T("Durchstanzwiderstand {wo}", wo=wo), referenz="SIA 262:2025, 4.3.6.3.1, (58)",
              name="Durchstanzwiderstand ohne Durchstanzbewehrung")
     return V

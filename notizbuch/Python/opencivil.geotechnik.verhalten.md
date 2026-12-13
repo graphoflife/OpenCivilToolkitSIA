@@ -1,5 +1,5 @@
 ---
-erzeugt: 3e786d9af4c5
+erzeugt: b41e7cc62bcf
 art: modul
 tags: [modul]
 ---
@@ -92,6 +92,7 @@ Pfahl rechnen ohne Reibung undrainiert. Undrainiert braucht er s_u,k.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 
 ## Gebraucht von

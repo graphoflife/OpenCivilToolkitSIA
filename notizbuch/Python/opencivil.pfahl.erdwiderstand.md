@@ -1,5 +1,5 @@
 ---
-erzeugt: 376a19e292c8
+erzeugt: 318555b2ee96
 art: modul
 tags: [modul]
 ---
@@ -228,6 +228,7 @@ beim frei drehbaren Kopf der Hebel des Moments, M_Ed / H_Ed.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.pfahl.boden]]
 
 ## Gebraucht von

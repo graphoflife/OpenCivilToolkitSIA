@@ -1,5 +1,5 @@
 ---
-erzeugt: 16d2927030b4
+erzeugt: 02d4e2c6b640
 art: modul
 tags: [modul]
 ---
@@ -231,6 +231,7 @@ Der Vergleich an der Stufe – sein Urteil gibt der Nachweis.
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.herleitung]]

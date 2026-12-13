@@ -1,5 +1,5 @@
 ---
-erzeugt: dbc4a0e3f8e8
+erzeugt: 72bc27e0ad38
 art: modul
 tags: [modul]
 ---
@@ -298,6 +298,7 @@ Stelle weg.
 ## Braucht
 
 - [[opencivil.core.ebene]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.querschnitt.geometrie]]
 

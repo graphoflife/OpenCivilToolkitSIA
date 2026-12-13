@@ -69,7 +69,7 @@ from opencivil.core.ebene import konvexe_huelle
 from opencivil.core.nachweis import NICHT_FUEHRBAR, NachweisUrteil, Vergleich
 from opencivil.core.einheiten import MM2, N_PRO_MM2, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import satzanfang
+from opencivil.core.sprache import T, aufgezaehlt, satzanfang
 from opencivil.core.wert import Wert, WertDef
 from opencivil.durchstanzen import herleitung, produkte
 from opencivil.durchstanzen.bereiche import Anteil, Dicken, Plattenbereich
@@ -93,8 +93,8 @@ if TYPE_CHECKING:
 #: Die Fälle der vier Nachweise mit Durchstanzbewehrung (4.3.6.5.1), in der
 #: Reihe von :attr:`Ort.ziele` -- an einem anderen Ort als der Stütze folgt ihm
 #: sein :attr:`Ort.zusatz`.
-FAELLE = ("mit Durchstanzbewehrung", "Verformungsvermögen", "Betondruckdiagonale",
-          "ausserhalb der Durchstanzbewehrung")
+FAELLE = (T("mit Durchstanzbewehrung"), T("Verformungsvermögen"), T("Betondruckdiagonale"),
+          T("ausserhalb der Durchstanzbewehrung"))
 
 #: Was die Herleitung zu ψ und d in (69) sagt, wo die Stütze in einem Bereich steht.
 ZU_69_STUETZE = ("In (69) gilt dasselbe ψ wie für V_Rd,c: ψ ist die Drehung der Platte um die "
@@ -243,7 +243,7 @@ def nachweisen(n: "Durchstanzen", e: Eingaben, p: Protokoll, w: Zwischenwerte, g
     """
     s, f = n.stelle, n.stelle.flaeche
     platz = platz or Platz(e["h"])
-    p.titel("Durchstanzbewehrung", ebene=3)
+    p.titel(T("Durchstanzbewehrung"), ebene=3)
     werte = _werte(n, e, p, w, g, platz, "")
     stuetze = Ort("", "", g.umriss, lambda r: f.kandidaten(g.masse, r, g.d_v.groesse.si)[0].stuecke,
                   g.innen, f.k_sys_erhoeht,
@@ -255,17 +255,17 @@ def nachweisen(n: "Durchstanzen", e: Eingaben, p: Protokoll, w: Zwischenwerte, g
     if leisten is not None and leisten.diagonale_haelt:
         return urteile, leisten, None
     if platz.mit_bereichen:
-        p.hinweis("Mit Plattenbereichen sucht das Werkzeug noch keinen Stahlpilz. Eine grössere "
-                  "Stütze, ein dickerer Bereich um sie oder ein besserer Beton.")
+        p.hinweis(T("Mit Plattenbereichen sucht das Werkzeug noch keinen Stahlpilz. Eine grössere"
+                    " Stütze, ein dickerer Bereich um sie oder ein besserer Beton."))
         return urteile, leisten, None
     if not f.stahlpilz:
-        p.hinweis("Stahlpilze sind im Katalog nur für Innenstützen. Eine grössere Stütze, eine "
-                  "dickere Platte oder ein besserer Beton.")
+        p.hinweis(T("Stahlpilze sind im Katalog nur für Innenstützen. Eine grössere Stütze, eine "
+                    "dickere Platte oder ein besserer Beton."))
         return urteile, leisten, None
     gewaehlt = _pilz_suchen(n, werte)
     if gewaehlt is None:
-        p.hinweis("Auch kein ZEUS-Stahlpilz reicht, der in diese Platte passt. Eine grössere "
-                  "Stütze, eine dickere Platte oder ein besserer Beton.")
+        p.hinweis(T("Auch kein ZEUS-Stahlpilz reicht, der in diese Platte passt. Eine grössere "
+                    "Stütze, eine dickere Platte oder ein besserer Beton."))
         return urteile, leisten, None
     return _mit_pilz(n, p, w, werte, *gewaehlt)
 
@@ -353,9 +353,10 @@ def _verankerung_schreiben(p: Protokoll, c_v: float, d_v: float, eta: float,
         p.text(f"c_v = {c_v * 1e3:.0f} mm ≤ {grenze}: die {system.ELEMENT} sind auf der "
                f"Druckseite genügend verankert (SIA 262:2025, 5.5.3.11).")
         return ""
-    p.hinweis(f"c_v = {c_v * 1e3:.0f} mm > {grenze}: die Verankerung der {system.ELEMENT} liegt "
-              f"auf der Druckseite zu tief, (68) und (70) tragen 30 % weniger (SIA 262:2025, "
-              f"5.5.3.11). Die {system.VERANKERUNG} höher setzen, wenn die Überdeckung es zulässt.")
+    p.hinweis(T("c_v = {c_v:.0f} mm > {grenze}: die Verankerung der {system.ELEMENT} liegt auf "
+                "der Druckseite zu tief, (68) und (70) tragen 30 % weniger (SIA 262:2025, "
+                "5.5.3.11). Die {system.VERANKERUNG} höher setzen, wenn die Überdeckung es "
+                "zulässt.", c_v=c_v * 1000.0, grenze=grenze, system=system))
     return rf"{C_V_MINDERUNG:g} \cdot "
 
 
@@ -371,15 +372,16 @@ def _tabelle_21_pruefen(p: Protokoll, d: float, vorschlag: Vorschlag) -> None:
     s_1 = max(vorschlag.abstaende[1:], default=0.0)
     zu_viel = []
     if vorschlag.typ.durchmesser > grenzen.durchmesser + 1e-9:
-        zu_viel.append(f"⌀{vorschlag.typ.durchmesser * 1e3:.0f} statt höchstens "
-                       f"⌀{grenzen.durchmesser * 1e3:.0f}")
+        zu_viel.append(T("⌀{phi:.0f} statt höchstens ⌀{grenze:.0f}",
+                         phi=vorschlag.typ.durchmesser * 1e3, grenze=grenzen.durchmesser * 1e3))
     if s_1 > grenzen.s_1 + 1e-6:
-        zu_viel.append(f"Reihen {s_1 * 1e3:.0f} mm statt höchstens {grenzen.s_1 * 1e3:.0f} mm "
-                       f"auseinander")
+        zu_viel.append(T("Reihen {s_1:.0f} mm statt höchstens {grenze:.0f} mm auseinander",
+                         s_1=s_1 * 1000.0, grenze=grenzen.s_1 * 1000.0))
     if zu_viel:
-        p.hinweis(f"Bei d = {d * 1e3:.0f} mm lässt Tabelle 21 weniger zu, als das Produkt "
-                  f"vorsieht: {' und '.join(zu_viel)} (SIA 262:2025, 5.5.3.8, 5.5.3.12). Ob das "
-                  f"Gutachten des Herstellers das deckt (4.3.6.5.6), ist zu prüfen.")
+        p.hinweis(T("Bei d = {d:.0f} mm lässt Tabelle 21 weniger zu, als das Produkt vorsieht: "
+                    "{zu_viel} (SIA 262:2025, 5.5.3.8, 5.5.3.12). Ob das Gutachten des "
+                    "Herstellers das deckt (4.3.6.5.6), ist zu prüfen.", d=d * 1e3,
+                    zu_viel=aufgezaehlt(zu_viel)))
 
 
 def _suchen(n: "Durchstanzen", werte: _Werte, ort: Ort) -> Optional[Leistenpruefung]:
@@ -499,10 +501,12 @@ def _bewehrung_schreiben(p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort
              {"n_L": leisten, "n_A": im_bereich, "phi": phi},
              titel="Anrechenbare Durchstanzbewehrung", referenz="SIA 262:2025, 4.3.6.5.4",
              name="Anrechenbare Durchstanzbewehrung")
-    V_Rd_s = w.kraft(f"{k}V_Rd_s", r"V_{Rd,s}", pruefung.V_Rd_s, "Beitrag der Durchstanzbewehrung")
+    V_Rd_s = w.kraft(f"{k}V_Rd_s", r"V_{Rd,s}", pruefung.V_Rd_s,
+                     T("Beitrag der Durchstanzbewehrung"))
     p.formel(V_Rd_s, rf"{gemindert}@A_sw \cdot @k_e \cdot @sigma_sd",
              {"A_sw": A_sw, "k_e": ort.k_e, "sigma_sd": sigma},
-             titel="Beitrag der Durchstanzbewehrung" + (gemindert and ", um 30 % gemindert"),
+             titel=(T("Beitrag der Durchstanzbewehrung, um 30 % gemindert") if gemindert else
+                    T("Beitrag der Durchstanzbewehrung")),
              referenz="SIA 262:2025, 4.3.6.5.4, (68)" + (gemindert and "; 5.5.3.11"),
              name="Beitrag der Durchstanzbewehrung")
     V_d_s = w.kraft(f"{k}V_d_s", r"V_{d,s}", pruefung.V_d_s)
@@ -545,7 +549,7 @@ def _diagonale_schreiben(p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort
     p.erklaerung(system.k_sys_text)
     p.wert(k_sys, titel=system.k_sys_titel(werte.c_v, d))
     V_Rd_max = w.kraft(f"{k}V_Rd_max", r"V_{Rd,max}", pruefung.V_Rd_max,
-                       "Widerstand der ersten Betondruckdiagonale")
+                       T("Widerstand der ersten Betondruckdiagonale"))
     p.formel(V_Rd_max, rf"{gemindert}\min\left[@k_sys \cdot @k_r;\ {produkte.GRENZE:g}\right] "
                        r"\cdot @tau_cd \cdot @d_v \cdot @u",
              {"k_sys": k_sys, "k_r": g.k_r, "tau_cd": g.tau_cd, "d_v": ort.d_v, "u": ort.u},
@@ -557,8 +561,8 @@ def _diagonale_schreiben(p: Protokoll, w: Zwischenwerte, werte: _Werte, ort: Ort
     v_m.bedingung(p, "Querkraft gegen die erste Betondruckdiagonale")
     v_m.zeile(p, ziel)
     if not v_m.erfuellt:
-        p.hinweis("Die erste Betondruckdiagonale an der gestützten Fläche bricht vor der "
-                  "Bewehrung: mehr Durchstanzbewehrung hilft nicht.")
+        p.hinweis(T("Die erste Betondruckdiagonale an der gestützten Fläche bricht vor der "
+                    "Bewehrung: mehr Durchstanzbewehrung hilft nicht."))
     return v_m, (f"V_d = {ort.V_d.formatiert()} kN {'≤' if v_m.erfuellt else '>'} "
                  f"V_Rd,max = {V_Rd_max.formatiert()} kN.")
 
@@ -595,7 +599,7 @@ def _ausserhalb_schreiben(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, wer
         p, w, e, aussen, ix=ix,
         titel_last=f"{n.stelle.plattenart.last} innerhalb des äusseren Schnitts",
         titel="Querkraft im äusseren Nachweisschnitt")
-    titel = "Durchstanzwiderstand im äusseren Nachweisschnitt"
+    titel = T("Durchstanzwiderstand im äusseren Nachweisschnitt")
     if je_stelle:
         p.erklaerung(f"Der äussere Schnitt läuft durch Stellen verschiedener Dicke: jedes Stück "
                      f"trägt mit k_r und d_v,out = d − c_v seiner Stelle, auch wo dort keine "
@@ -641,7 +645,7 @@ def _pilzort(n: "Durchstanzen", werte: _Werte, befund: Pilzbefund, d_v: Optional
     """Der Pilz als Ort der Leisten: seine Fläche, der Schnitt um ihn und dessen Schatten."""
     s = n.stelle
     huelle = befund.umriss
-    return Ort("um den Stahlpilz", "P_", huelle,
+    return Ort(T("um den Stahlpilz"), "P_", huelle,
                lambda r: kandidaten_stuetze(Stuetzenflaeche(huelle), r, math.inf)[0].stuecke,
                befund.pruefung, True,
                tuple(schatten_am_schnitt(s.aussparungen, befund.pruefung.auswertung.kandidat.stuecke,
@@ -701,7 +705,7 @@ def _mit_pilz(n: "Durchstanzen", p: Protokoll, w: Zwischenwerte, werte: _Werte,
     e, g = werte.e, werte.g
     pilz = befund.pilz
     ix = Index("P")
-    p.titel("Stahlpilz", ebene=3)
+    p.titel(T("Stahlpilz"), ebene=3)
     p.erklaerung(
         f"Ein Stahlpilz vergrössert die gestützte Fläche. Gewählt ist der kleinste, der "
         f"zwischen die Überdeckungen passt – unten {produkte.PILZ_UNTEN * 1e3:.0f} mm, oben "

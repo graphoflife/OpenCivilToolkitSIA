@@ -57,6 +57,7 @@ from typing import Dict, Optional, Sequence, Tuple
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.nachweis import Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import herleitung
 from opencivil.durchstanzen.bereiche import Dicken, Plattenbereich, Seite
@@ -223,13 +224,13 @@ def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dick
     (:mod:`.mit_bewehrung`) --; die statische Höhe an der Stütze und die, mit
     der ψ rechnet. ``d`` und ``lagen`` sind die der Platte.
     """
-    p.titel("Plattenbereiche", ebene=3)
+    p.titel(T("Plattenbereiche"), ebene=3)
     alle = (*hoehe.um, *(b for b in dicken.bereiche if b not in hoehe.um))
     werte = {b.name: w.laenge(f"h_{b.name}", f"h_{{{b.name}}}", b.h, f"Dicke im {b.titel}",
                               stellen=0) for b in alle}
     for b in alle:
         jenseits = dicken.aussen(b)
-        wo = "die Platte" if jenseits is None else jenseits.titel
+        wo = T("die Platte") if jenseits is None else jenseits.titel
         p.wert(werte[b.name], titel=f"Dicke im {b.titel}, Stufe {b.seite.beschriftung}",
                referenz=f"SIA 262:2025, 4.3.6.2.7, {b.seite.figur}")
         mehr = b.h - dicken.h_von(jenseits)
@@ -242,11 +243,14 @@ def bereiche_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, dicken: Dick
     innerster = hoehe.um[0]
     if hoehe.wirksam is not innerster:
         p.erklaerung(
-            f"{innerster.titel} ist auf der Gegenseite dicker, reicht aber nicht d_v über die "
-            f"Stütze hinaus: der Riss um sie endete jenseits der Stufe, wo die Zugbewehrung "
-            f"höher liegt. An der Stütze gilt darum d "
-            f"{'der Platte' if hoehe.wirksam is None else 'im ' + hoehe.wirksam.titel} – nach "
-            f"Vorgabe, nicht nachgeschlagen.")
+            T("{innen} ist auf der Gegenseite dicker, reicht aber nicht d_v über die Stütze "
+              "hinaus: der Riss um sie endete jenseits der Stufe, wo die Zugbewehrung höher "
+              "liegt. An der Stütze gilt darum d der Platte – nach Vorgabe, nicht "
+              "nachgeschlagen.", innen=innerster.titel) if hoehe.wirksam is None else
+            T("{innen} ist auf der Gegenseite dicker, reicht aber nicht d_v über die Stütze "
+              "hinaus: der Riss um sie endete jenseits der Stufe, wo die Zugbewehrung höher "
+              "liegt. An der Stütze gilt darum d im {wirksam} – nach Vorgabe, nicht "
+              "nachgeschlagen.", innen=innerster.titel, wirksam=hoehe.wirksam.titel))
     d_S = herleitung.d_im_bereich(p, w, e, werte, d, hoehe.wirksam, "d_S", "d_S",
                                   titel="Statische Höhe an der Stütze", referenz=REFERENZ)
     if hoehe.rotation is None:
@@ -281,7 +285,7 @@ def stufe_schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, st: Stufe, *, d
     Stützenkraft, wo es nicht die eingegebene ist (die Kennzahl).
     """
     b, ix = st.bereich, st.index
-    jenseits = "der Platte" if st.jenseits is None else f"im {st.jenseits.titel}"
+    jenseits = T("der Platte") if st.jenseits is None else f"im {st.jenseits.titel}"
     p.titel(f"An der Stufe von {b.titel}", ebene=3)
     if st.pruefung is None:
         p.erklaerung(

@@ -1,5 +1,5 @@
 ---
-erzeugt: f88f12978a57
+erzeugt: 1b05885825a4
 art: modul
 tags: [modul]
 ---
@@ -301,9 +301,9 @@ class Durchstanzen(Stuetzenrechnung, Nachweis)
 
 Der Durchstanznachweis an einer Durchstanzstelle – siehe Dateikopf.
 
-- `THEMA = 'Durchstanzen'`
+- `THEMA = T('Durchstanzen')`
 - `ART = 'DS'`
-- `LANGNAME = 'Durchstanzen'`
+- `LANGNAME = T('Durchstanzen')`
 
 #### Durchstanzen.mit_graden
 

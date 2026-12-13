@@ -19,6 +19,7 @@ from typing import List, Sequence
 from opencivil.core.berechnung import Eingabebezug
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.pfahl.pfahl import Kombination, Pfahl
 
@@ -42,7 +43,7 @@ class Achsnachweis(Nachweis):
         self.pfahl = pfahl
         self.kombinationen = list(kombinationen)
         self.d_ausnutzung = grade_je_fall(basis, self.kombinationen, f"eff,{self.INDEX}",
-                                          f"Erfüllungsgrad {self.WORT}")
+                                          T("Erfüllungsgrad {self.WORT}", self=self))
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          bezuege=list(bezuege), titel=f"{self.TITEL} – {pfahl.name}",
                          abschnitt=pfahl.abschnitt)
@@ -57,11 +58,11 @@ class Achsnachweis(Nachweis):
         p.titel(f"{self.TITEL} – {k.name}", ebene=3)
         N = k.N_Ed.si
         if N >= 0.0:
-            E = werte.kraft("N_Ed", "N_{Ed}", N, "Druckkraft am Kopf")
-            R, was, namen = R_druck, "Druck", ("N_Ed", f"R_{self.INDEX},d")
+            E = werte.kraft("N_Ed", "N_{Ed}", N, T("Druckkraft am Kopf"))
+            R, was, namen = R_druck, T("Druck"), ("N_Ed", f"R_{self.INDEX},d")
         else:
             p.text("N_Ed ist negativ: der Pfahl wird gezogen, mit Z_Ed = −N_Ed.")
-            E = werte.kraft("Z_Ed", "Z_{Ed}", -N, "Zugkraft am Kopf")
+            E = werte.kraft("Z_Ed", "Z_{Ed}", -N, T("Zugkraft am Kopf"))
             R, was, namen = R_zug, "Zug", ("Z_Ed", f"R_{self.INDEX},d,Z")
         v = Vergleich(E, R)
         v.bedingung(p, f"Einwirkung gegen Widerstand auf {was}")

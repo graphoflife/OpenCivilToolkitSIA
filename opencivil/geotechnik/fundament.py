@@ -41,6 +41,7 @@ from opencivil.core.latex import angabe
 from opencivil.core.nachweis import Teilnachweis, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Abschnitt, GleichungBlock, Protokoll, Zwischenwerte
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.geotechnik.wasser import raumlast
@@ -60,20 +61,21 @@ REFERENZ_GAMMA_R = "SIA 267:2013, 8.5.2.1, (29), (30)"
 #: Je Feld der Festigkeit seine Vorgabe und ihr Partialfaktor; welche gelten,
 #: sagt das Verhalten (:attr:`~opencivil.geotechnik.verhalten.Verhalten.festigkeiten`).
 _FESTIGKEIT = {
-    "phi_k": (Feld("phi_k", r"\varphi'_k", GRAD, "Reibungswinkel, charakteristisch", 1,
-                   beschriftung="Reibungswinkel"),
+    "phi_k": (Feld("phi_k", r"\varphi'_k", GRAD, T("Reibungswinkel, charakteristisch"), 1,
+                   beschriftung=T("Reibungswinkel")),
               Feld("gamma_phi", r"\gamma_{\varphi}", EINHEITSLOS,
-                   "Partialfaktor des Reibungswinkels", 2, _TABELLE_1,
-                   beschriftung="Partialfaktor", schritt=0.05)),
-    "c_k": (Feld("c_k", "c'_k", KPA, "Kohäsion, charakteristisch", 1, beschriftung="Kohäsion",
+                   T("Partialfaktor des Reibungswinkels"), 2, _TABELLE_1,
+                   beschriftung=T("Partialfaktor"), schritt=0.05)),
+    "c_k": (Feld("c_k", "c'_k", KPA, T("Kohäsion, charakteristisch"), 1, beschriftung=T("Kohäsion"),
                  hinweis="nur, wo sie dauerhaft wirkt (SIA 267:2013, 8.5.1.6)"),
-            Feld("gamma_c", r"\gamma_c", EINHEITSLOS, "Partialfaktor der Kohäsion", 2, _TABELLE_1,
-                 beschriftung="Partialfaktor", schritt=0.05)),
-    "s_u": (Feld("s_u", "s_{u,k}", KPA, "Undrainierte Scherfestigkeit, charakteristisch", 1,
-                 beschriftung="Scherfestigkeit", schritt=5),
+            Feld("gamma_c", r"\gamma_c", EINHEITSLOS, T("Partialfaktor der Kohäsion"), 2,
+                 _TABELLE_1,
+                 beschriftung=T("Partialfaktor"), schritt=0.05)),
+    "s_u": (Feld("s_u", "s_{u,k}", KPA, T("Undrainierte Scherfestigkeit, charakteristisch"), 1,
+                 beschriftung=T("Scherfestigkeit"), schritt=5),
             Feld("gamma_cu", r"\gamma_{cu}", EINHEITSLOS,
-                 "Partialfaktor der undrainierten Scherfestigkeit", 2, _TABELLE_1,
-                 beschriftung="Partialfaktor", schritt=0.05)),
+                 T("Partialfaktor der undrainierten Scherfestigkeit"), 2, _TABELLE_1,
+                 beschriftung=T("Partialfaktor"), schritt=0.05)),
 }
 
 
@@ -86,45 +88,46 @@ def _boden(verhalten: Verhalten) -> Tuple[Feld, ...]:
     """
     festigkeit = (f for feld in verhalten.festigkeiten for f in _FESTIGKEIT[feld])
     return (*festigkeit,
-            Feld("gamma", r"\gamma", KN_PRO_M3, "Raumlast des Bodens, ohne Partialfaktor", 1,
-                 _TABELLE_1, beschriftung="Raumlast Boden", schritt=0.5))
+            Feld("gamma", r"\gamma", KN_PRO_M3, T("Raumlast des Bodens, ohne Partialfaktor"), 1,
+                 _TABELLE_1, beschriftung=T("Raumlast Boden"), schritt=0.5))
 
 
 #: Die Vorgaben des Grundbruchs, je Kasten der Herleitung und Karte der Maske
 #: (:mod:`opencivil.core.vorgaben`). Die Sohlreibung hängt am Reibungswinkel:
 #: undrainiert gilt sie nicht.
 VORGABEN = (
-    Gruppe("Boden", _boden, nach=("verhalten",)),
-    Gruppe("Fundament", lambda: (
-        Feld("b", "b", M, "Breite des Fundaments", 2, beschriftung="Breite", schritt=0.1,
-             hinweis="die kürzere Seite"),
-        Feld("L", "L", M, "Länge des Fundaments", 2, beschriftung="Länge", schritt=0.1),
-        Feld("t", "t", M, "Tiefe der Sohle unter Terrain", 2, beschriftung="Tiefe der Sohle",
-             schritt=0.1, hinweis="Oberkante Terrain bis Unterkante Fundament"),
-        Feld("alpha", r"\alpha", GRAD, "Neigung der Sohle", 1, beschriftung="Sohlneigung",
-             hinweis="positiv, wenn die Sohle in Richtung von T ansteigt"),
+    Gruppe(T("Boden"), _boden, nach=("verhalten",)),
+    Gruppe(T("Fundament"), lambda: (
+        Feld("b", "b", M, T("Breite des Fundaments"), 2, beschriftung=T("Breite"), schritt=0.1,
+             hinweis=T("die kürzere Seite")),
+        Feld("L", "L", M, T("Länge des Fundaments"), 2, beschriftung=T("Länge"), schritt=0.1),
+        Feld("t", "t", M, T("Tiefe der Sohle unter Terrain"), 2, beschriftung=T("Tiefe der Sohle"),
+             schritt=0.1, hinweis=T("Oberkante Terrain bis Unterkante Fundament")),
+        Feld("alpha", r"\alpha", GRAD, T("Neigung der Sohle"), 1, beschriftung=T("Sohlneigung"),
+             hinweis=T("positiv, wenn die Sohle in Richtung von T ansteigt")),
     )),
-    Gruppe("Gelände und Grundwasser", lambda: (
-        Feld("t1", "t_1", M, "Tiefe des höchsten Grundwasserspiegels unter Terrain", 2,
-             "SIA 267:2013, 4.2.2.3", beschriftung="Grundwasser", schritt=0.1),
-        Feld("beta", r"\beta", GRAD, "Neigung des Geländes", 1, beschriftung="Geländeneigung",
-             hinweis="positiv, wenn das Gelände auf der Seite von T abfällt"),
-        Feld("q_Ed", "q_{Ed}", KPA, "Dauernde Auflast neben dem Fundament", 1, KAP_AUFLAST,
-             beschriftung="Auflast neben dem Fundament",
-             hinweis="auf beiden Seiten mindestens über L_Gl; sie wirkt günstig"),
+    Gruppe(T("Gelände und Grundwasser"), lambda: (
+        Feld("t1", "t_1", M, T("Tiefe des höchsten Grundwasserspiegels unter Terrain"), 2,
+             "SIA 267:2013, 4.2.2.3", beschriftung=T("Grundwasser"), schritt=0.1),
+        Feld("beta", r"\beta", GRAD, T("Neigung des Geländes"), 1, beschriftung=T("Geländeneigung"),
+             hinweis=T("positiv, wenn das Gelände auf der Seite von T abfällt")),
+        Feld("q_Ed", "q_{Ed}", KPA, T("Dauernde Auflast neben dem Fundament"), 1, KAP_AUFLAST,
+             beschriftung=T("Auflast neben dem Fundament"),
+             hinweis=T("auf beiden Seiten mindestens über L_Gl; sie wirkt günstig")),
     )),
-    Gruppe("Sohlreibung", lambda verhalten: (
+    Gruppe(T("Sohlreibung"), lambda verhalten: (
         Feld("delta_faktor", r"k_{\delta}", EINHEITSLOS,
-             "Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k", 2,
-             "SIA 267:2013, 8.4.1.1", beschriftung="Reibung der Sohle", schritt=0.05,
-             hinweis="1 bei rauer Sohle mit dem Bruch im Boden, ½ bis ⅔ bei glatter mit dem "
-                     "Bruch in der Fuge; δ_k höchstens 35°"),
+             T("Sohlreibungswinkel im Verhältnis zum Reibungswinkel, δ_k/φ'_k"), 2,
+             "SIA 267:2013, 8.4.1.1", beschriftung=T("Reibung der Sohle"), schritt=0.05,
+             hinweis=T("1 bei rauer Sohle mit dem Bruch im Boden, ½ bis ⅔ bei glatter mit dem "
+                       "Bruch in der Fuge; δ_k höchstens 35°")),
     ) if verhalten is Verhalten.DRAINIERT else (), nach=("verhalten",)),
     # Eine eigene Kachel wie der Nachweis der Böschung: γ_R ändert beide
     # Widerstände um bis zu 17 % und soll auf der Kachel stehen.
-    Gruppe("Nachweis", lambda: (
-        Feld("gamma_R", r"\gamma_R", EINHEITSLOS, "Widerstandsbeiwert des Grundbruchs und des "
-             "Gleitens", 2, REFERENZ_GAMMA_R, beschriftung="Widerstandsbeiwert", schritt=0.05,
+    Gruppe(T("Nachweis"), lambda: (
+        Feld("gamma_R", r"\gamma_R", EINHEITSLOS, T("Widerstandsbeiwert des Grundbruchs und des "
+                                                    "Gleitens"), 2, REFERENZ_GAMMA_R,
+             beschriftung=T("Widerstandsbeiwert"), schritt=0.05,
              hinweis="teilt den Grundbruch- und den Gleitwiderstand; in der Regel 1.0 bis 1.2, "
                      "1.0 nur bei bewährten, zuverlässigen Verfahren"),
     )),
@@ -150,7 +153,7 @@ class Fundament(Rechenobjekt):
     eine Flüssigkeit -- nur drainiert, sonst ``None``.
     """
 
-    WAS = "Grundbruch"
+    WAS = T("Grundbruch")
 
     name: str
     verhalten: Verhalten
@@ -183,7 +186,7 @@ class Fundament(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der das Fundament in der Herleitung steht."""
-        return Abschnitt(f"Grundbruch: {self.name}", self.id, thema="Fundament")
+        return Abschnitt(f"Grundbruch: {self.name}", self.id, thema=T("Fundament"))
 
     def _def(self, kurzname: str, symbol: str, einheit, beschreibung: str,
              stellen: int = 2, referenz: str = "") -> WertDef:
@@ -203,8 +206,9 @@ class Fundament(Rechenobjekt):
                 self.berechnungen.append(vorgabe)
 
         if not drainiert:
-            d_s = self._def("s_u_d", "s_{u,d}", KPA, "Undrainierte Scherfestigkeit, "
-                            "Bemessungswert", 1, "SIA 267:2013, 5.3.2.1, (5)")
+            d_s = self._def("s_u_d", "s_{u,d}", KPA, T("Undrainierte Scherfestigkeit, "
+                                                       "Bemessungswert"), 1,
+                            "SIA 267:2013, 5.3.2.1, (5)")
             self.berechnungen.append(Formel(
                 id=d_s.id, ausgabe=d_s, abschnitt=abschnitt,
                 eingaben={"s_u": self.id_von("s_u"), "gamma_cu": self.id_von("gamma_cu")},
@@ -216,11 +220,11 @@ class Fundament(Rechenobjekt):
         self.definitionen["gamma_w"] = d_w
         self.berechnungen.append(gamma_w)
         d_phi = self._def("phi_eff", r"\varphi_{eff}", GRAD,
-                          "Reibungswinkel, Bemessungswert", 2, "SIA 267:2013, 5.3.2.1, (5)")
-        d_c = self._def("c_eff", "c_{eff}", KPA, "Kohäsion, Bemessungswert", 1,
+                          T("Reibungswinkel, Bemessungswert"), 2, "SIA 267:2013, 5.3.2.1, (5)")
+        d_c = self._def("c_eff", "c_{eff}", KPA, T("Kohäsion, Bemessungswert"), 1,
                         "SIA 267:2013, 5.3.2.1, (5)")
         d_ga = self._def("gamma_auftrieb", r"\gamma'", KN_PRO_M3,
-                         "Raumlast des Bodens unter Auftrieb", 1)
+                         T("Raumlast des Bodens unter Auftrieb"), 1)
         self.berechnungen += [
             Formel(
                 id=d_phi.id, ausgabe=d_phi, abschnitt=abschnitt,
@@ -298,7 +302,7 @@ class Fundamentnachweis(Teilnachweis):
         self.kombinationen = list(kombinationen)
         basis = f"{fundament.id}.nachweis.{self.FELD}"
         self.d_ausnutzung = grade_je_fall(basis, self.kombinationen, f"eff,{self.ART}",
-                                          f"Erfüllungsgrad {self.THEMA}")
+                                          T("Erfüllungsgrad {self.THEMA}", self=self))
         # γ_R teilt beide Widerstände (SIA 267:2013, 8.5.2.1).
         bezuege = [Eingabebezug(n, fundament.id_von(n))
                    for n in (*self.BODEN[fundament.verhalten], *self.MASSE, "gamma_R")]
@@ -315,7 +319,7 @@ class Fundamentnachweis(Teilnachweis):
         267:2013, 8.5.2.1, (29)): ``roh`` ist er ohne, in N, und ``vorlage``
         seine Formel ohne den Bruch.
         """
-        R = zw.kraft(kurz, kurz.replace("_", "_{") + "}", roh / gamma_R.groesse.si, "Widerstand")
+        R = zw.kraft(kurz, kurz.replace("_", "_{") + "}", roh / gamma_R.groesse.si, T("Widerstand"))
         p.formel(R, rf"\frac{{{vorlage}}}{{@gamma_R}}", {**eingaben, "gamma_R": gamma_R},
                  titel=titel, referenz=referenz, name=name)
         return R
@@ -354,4 +358,4 @@ def angaben(fundament: Fundament, werte: Dict[str, Wert]) -> GleichungBlock:
     boden = zeile(("phi_eff", "c_eff", "s_u_d", "gamma", "gamma_auftrieb", "gamma_R"))
     masse = zeile(("b", "L", "t", "t1"))
     return GleichungBlock(latex=rf"\begin{{aligned}} & {boden} \\ & {masse} \end{{aligned}}",
-                          titel="Angaben zum Fundament")
+                          titel=T("Angaben zum Fundament"))

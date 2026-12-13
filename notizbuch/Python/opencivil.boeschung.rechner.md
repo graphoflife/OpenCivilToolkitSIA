@@ -1,5 +1,5 @@
 ---
-erzeugt: c77867e55fda
+erzeugt: 25f2403728b0
 art: modul
 tags: [modul]
 ---
@@ -130,6 +130,7 @@ Wie `s`, aber nach `verfahren` – zum Vergleich, im selben Lastfall.
 - [[opencivil.boeschung.lamellen]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.verfahren]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

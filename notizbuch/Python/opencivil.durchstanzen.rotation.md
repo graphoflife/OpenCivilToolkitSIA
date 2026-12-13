@@ -1,5 +1,5 @@
 ---
-erzeugt: 83edeabe96b5
+erzeugt: d88accd69dd4
 art: modul
 tags: [modul]
 ---
@@ -133,6 +133,7 @@ In Stufe 3 an Rand- und Eckstützen: r_s mindestens 2/3 · b_sr (4.3.6.4.8).
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.flaeche]]
 - [[opencivil.durchstanzen.nachweis]]

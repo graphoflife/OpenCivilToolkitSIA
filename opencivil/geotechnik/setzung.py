@@ -62,6 +62,7 @@ from opencivil.core.protokoll import (
     Abschnitt, GleichungBlock, Protokoll, TabellenBlock, Zwischenwerte,
 )
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import SCHICHT, Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
@@ -75,7 +76,7 @@ KAP_EINFLUSSFAKTOR = "Kap. 3.7, Bild 3.15; Anhang, Tabelle A1"
 KAP_TABELLE = "Kap. 8.3, Tabelle 8.4"
 KAP_EINFLUSSTIEFE = "Kap. 8.4"
 KAP_WIEDERBELASTUNG = "Kap. 8.5"
-KAP_STEIFIGKEIT = "Kap. 8.10, Bild 8.15"
+KAP_STEIFIGKEIT = T("Kap. 8.10, Bild 8.15")
 
 #: Die Einheit der M_E-Werte in den Köpfen der Tabellen.
 MODUL = MN_PRO_M2.latex
@@ -93,13 +94,13 @@ class Steifigkeit(Wahl):
     @property
     def beschriftung(self) -> str:
         """Wie sie an der Maske heisst."""
-        return {Steifigkeit.STARR: "starr – Punkt K",
-                Steifigkeit.SCHLAFF: "schlaff – Mitte"}[self]
+        return {Steifigkeit.STARR: T("starr – Punkt K"),
+                Steifigkeit.SCHLAFF: T("schlaff – Mitte")}[self]
 
     @property
     def punkt(self) -> str:
         """Wie der Punkt heisst, unter dem gerechnet wird."""
-        return {Steifigkeit.STARR: "Punkt K", Steifigkeit.SCHLAFF: "Mitte"}[self]
+        return {Steifigkeit.STARR: T("Punkt K"), Steifigkeit.SCHLAFF: T("Mitte")}[self]
 
     @property
     def zeichen(self) -> str:
@@ -159,24 +160,24 @@ def einflusslinie(L: float, B: float, x: float, y: float, tiefe: float,
 #: Die Vorgaben der Setzung, je Kasten der Herleitung und Karte der Maske
 #: (:mod:`opencivil.core.vorgaben`).
 VORGABEN = (
-    Gruppe("Fundament", lambda: (
-        Feld("B", "B", M, "Breite des Fundaments", 2, beschriftung="Breite", schritt=0.1),
-        Feld("L", "L", M, "Länge des Fundaments", 2, beschriftung="Länge", schritt=0.1),
+    Gruppe(T("Fundament"), lambda: (
+        Feld("B", "B", M, T("Breite des Fundaments"), 2, beschriftung=T("Breite"), schritt=0.1),
+        Feld("L", "L", M, T("Länge des Fundaments"), 2, beschriftung=T("Länge"), schritt=0.1),
     )),
-    Gruppe("Pressung in der Sohle", lambda: (
-        Feld("q_W", "q_W", KN_PRO_M2, "Pressung aus Wiederbelastung", 1, KAP_WIEDERBELASTUNG,
-             beschriftung="Wiederbelastung", schritt=5,
-             hinweis="bis zu der Spannung, die der Boden schon getragen hat"),
-        Feld("q_E", "q_E", KN_PRO_M2, "Pressung aus Erstbelastung", 1, KAP_WIEDERBELASTUNG,
-             beschriftung="Erstbelastung", schritt=5,
-             hinweis="was darüber hinausgeht und den Boden zum ersten Mal belastet"),
+    Gruppe(T("Pressung in der Sohle"), lambda: (
+        Feld("q_W", "q_W", KN_PRO_M2, T("Pressung aus Wiederbelastung"), 1, KAP_WIEDERBELASTUNG,
+             beschriftung=T("Wiederbelastung"), schritt=5,
+             hinweis=T("bis zu der Spannung, die der Boden schon getragen hat")),
+        Feld("q_E", "q_E", KN_PRO_M2, T("Pressung aus Erstbelastung"), 1, KAP_WIEDERBELASTUNG,
+             beschriftung=T("Erstbelastung"), schritt=5,
+             hinweis=T("was darüber hinausgeht und den Boden zum ersten Mal belastet")),
     )),
-    Gruppe("Nachweis", lambda: (
-        Feld("s_zul", "s_{zul}", MM, "Zulässige Setzung, je Bauwerk festzulegen", 1,
-             "SIA 267:2013, 8.5.4.1; Kap. 8.12", beschriftung="Zulässige Setzung"),
-        Feld("dz", r"\Delta z_{max}", M, "Grösste Dicke einer Teilschicht", 2, "Kap. 8.3",
-             beschriftung="Teilschichten höchstens", schritt=0.1,
-             hinweis="jede Schicht wird in gleich dicke Teilschichten geteilt"),
+    Gruppe(T("Nachweis"), lambda: (
+        Feld("s_zul", "s_{zul}", MM, T("Zulässige Setzung, je Bauwerk festzulegen"), 1,
+             "SIA 267:2013, 8.5.4.1; Kap. 8.12", beschriftung=T("Zulässige Setzung")),
+        Feld("dz", r"\Delta z_{max}", M, T("Grösste Dicke einer Teilschicht"), 2, "Kap. 8.3",
+             beschriftung=T("Teilschichten höchstens"), schritt=0.1,
+             hinweis=T("jede Schicht wird in gleich dicke Teilschichten geteilt")),
     )),
 )
 
@@ -215,7 +216,7 @@ class Setzungsfundament(Rechenobjekt):
     Schichten liegen von der Sohle an nach unten, z wird ab der Sohle gemessen.
     """
 
-    WAS = "Setzung"
+    WAS = T("Setzung")
 
     name: str
     B: Groesse
@@ -238,7 +239,7 @@ class Setzungsfundament(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der das Fundament in der Herleitung steht."""
-        return Abschnitt(f"Setzung: {self.name}", self.id, thema="Setzung")
+        return Abschnitt(f"Setzung: {self.name}", self.id, thema=T("Setzung"))
 
     def _aufbauen(self) -> None:
         # Je Gruppe ein Kasten in der Herleitung, je Schicht einer -- wie beim Grundbruch.
@@ -337,7 +338,7 @@ class Setzung(Nachweis):
     bestimmt, gegen die zulässige: s ≤ s_zul, der Erfüllungsgrad s_zul / s.
     """
 
-    THEMA = "Setzung"
+    THEMA = T("Setzung")
     ART = "s"
 
     def __init__(self, fundament: Setzungsfundament) -> None:
@@ -346,16 +347,17 @@ class Setzung(Nachweis):
         self.fundament = fundament
         basis = f"{fundament.id}.nachweis.setzung"
         self.d_grad: WertDef = grad_def(f"{basis}.erfuellungsgrad", r"\alpha_{eff,s}",
-                                        "Erfüllungsgrad Setzung")
+                                        T("Erfüllungsgrad Setzung"))
         namen = ["B", "L", "q_W", "q_E", "s_zul", "dz"]
         for i in range(1, len(fundament.schichten) + 1):
             namen += [f"d_{i}", f"M_E_{i}", f"M_E_strich_{i}"]
         super().__init__(basis, ausgaben=[self.d_grad],
                          bezuege=[Eingabebezug(n, fundament.id_von(n)) for n in namen],
-                         titel=f"Setzung – {fundament.name}", abschnitt=fundament.abschnitt)
+                         titel=T("Setzung – {fundament.name}", fundament=fundament),
+                         abschnitt=fundament.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        p.titel("Setzung")
+        p.titel(T("Setzung"))
         p.erklaerung(
             "Unter der Last drückt sich das Korngerüst des Bodens zusammen. Je "
             "Teilschicht zählt die Zusatzspannung, die von der Pressung in der Sohle "
@@ -395,7 +397,7 @@ class Setzung(Nachweis):
         else:
             p.text("Schlaffes Fundament: gerechnet wird unter der Mitte, wo die "
                    "Setzungsmulde am tiefsten ist.")
-            wer, referenz = "der Mitte", "Kap. 8.10"
+            wer, referenz = T("der Mitte"), "Kap. 8.10"
             vorlagen = (r"\frac{@L}{2}", r"\frac{@B}{2}")
         werte = Zwischenwerte(self.id)
         for achse, si, seite, vorlage in (("x", x_si, L, vorlagen[0]),
@@ -404,7 +406,8 @@ class Setzung(Nachweis):
             wert = werte.wert(achse, f"{achse}_{steifigkeit.zeichen}", Groesse.aus_si(si, M), 2,
                               f"Lage des Punktes längs {laengs}")
             p.formel(wert, vorlage, {laengs: seite},
-                     titel=f"Abstand {wer} von der Ecke, längs {laengs}", referenz=referenz,
+                     titel=T("Abstand {wer} von der Ecke, längs {laengs}", wer=wer, laengs=laengs),
+                     referenz=referenz,
                      name=f"Lage des Punktes längs {laengs}")
         p.ansatz(
             r"\begin{aligned} J &= J_E(x, y) + J_E(L - x, y) + J_E(x, B - y) + J_E(L - x, B - y)"
@@ -424,7 +427,7 @@ class Setzung(Nachweis):
         L, B = e["L"].groesse.si, e["B"].groesse.si
         q_W, q_E = e["q_W"].groesse.si, e["q_E"].groesse.si
         dz_max = e["dz"].groesse.si
-        p.titel("Teilschichten", ebene=3)
+        p.titel(T("Teilschichten"), ebene=3)
         p.text(f"Jede Schicht in gleich dicke Teilschichten von höchstens "
                f"Δz_max = {e['dz'].formatiert()} m; J an Ober- und Unterkante, gemittelt "
                f"({KAP_TABELLE}). z ab der Sohle.")
@@ -446,7 +449,7 @@ class Setzung(Nachweis):
         # Die M_E-Werte stehen je Schicht in der Tabelle danach -- hier hätten
         # sie die Tabelle breiter gemacht als die Tafel.
         p.tabelle(
-            kopf=["Schicht", Mathe(r"z_o\ [\mathrm{m}]"), Mathe(r"z_u\ [\mathrm{m}]"),
+            kopf=[T("Schicht"), Mathe(r"z_o\ [\mathrm{m}]"), Mathe(r"z_u\ [\mathrm{m}]"),
                   Mathe("J_o"), Mathe("J_u"), Mathe(r"\bar{J}"),
                   Mathe(r"\Delta s_W\ [\mathrm{mm}]"), Mathe(r"\Delta s_E\ [\mathrm{mm}]")],
             zeilen=[[f.schichten[t.schicht].name, Mathe(fest(t.z_o, 2)), Mathe(fest(t.z_u, 2)),
@@ -469,7 +472,7 @@ class Setzung(Nachweis):
         befund = Setzungsbefund(punkt=(x, y), teilschichten=list(teile), schichten=schichten,
                                 J_fuss=teile[-1].J_u)
         p.tabelle(
-            kopf=["Schicht", Mathe(r"z_o\ [\mathrm{m}]"), Mathe(r"z_u\ [\mathrm{m}]"),
+            kopf=[T("Schicht"), Mathe(r"z_o\ [\mathrm{m}]"), Mathe(r"z_u\ [\mathrm{m}]"),
                   Mathe(rf"M'_E\ [{MODUL}]"), Mathe(rf"M_E\ [{MODUL}]"),
                   Mathe(r"s_W\ [\mathrm{mm}]"), Mathe(r"s_E\ [\mathrm{mm}]"),
                   Mathe(r"s\ [\mathrm{mm}]")],
@@ -501,8 +504,8 @@ class Setzung(Nachweis):
         s_E = werte.laenge("s_E", "s_E", befund.s_E, "Setzung aus Erstbelastung", stellen=1)
         p.formel(s_E, r"\sum \Delta s_E", {}, titel="Setzung aus Erstbelastung",
                  referenz=KAP_WIEDERBELASTUNG, name="Setzung aus Erstbelastung")
-        s = werte.laenge("s", "s", befund.s, "Setzung", stellen=1)
-        p.formel(s, "@s_W + @s_E", {"s_W": s_W, "s_E": s_E}, titel="Setzung",
+        s = werte.laenge("s", "s", befund.s, T("Setzung"), stellen=1)
+        p.formel(s, "@s_W + @s_E", {"s_W": s_W, "s_E": s_E}, titel=T("Setzung"),
                  referenz=f"{KAP_PRINZIP}, 8.5", name="Gesamtsetzung")
         s_zul = e["s_zul"]
         v = Vergleich(s, s_zul)
@@ -532,7 +535,7 @@ def angaben(fundament: Setzungsfundament, werte: Dict[str, Wert]) -> GleichungBl
     teile = [angabe(werte[fundament.id_von(n)]) for n in ("B", "L", "q_W", "q_E")
              if fundament.id_von(n) in werte]
     teile.append(als_text(f"{fundament.steifigkeit.value}, {fundament.steifigkeit.punkt}"))
-    return GleichungBlock(latex=r" \qquad ".join(teile), titel="Angaben zum Fundament")
+    return GleichungBlock(latex=r" \qquad ".join(teile), titel=T("Angaben zum Fundament"))
 
 
 def schichttabelle(fundament: Setzungsfundament, werte: Dict[str, Wert],
@@ -549,7 +552,7 @@ def schichttabelle(fundament: Setzungsfundament, werte: Dict[str, Wert],
                        Mathe(fest(s.s_W * 1e3, 1)), Mathe(fest(s.s_E * 1e3, 1)),
                        Mathe(fest(s.s * 1e3, 1))])
     return TabellenBlock(
-        kopf=["Schicht", Mathe(r"z\ [\mathrm{m}]"), Mathe(rf"M_E\ [{MODUL}]"),
+        kopf=[T("Schicht"), Mathe(r"z\ [\mathrm{m}]"), Mathe(rf"M_E\ [{MODUL}]"),
               Mathe(rf"M'_E\ [{MODUL}]"), Mathe(r"s_W\ [\mathrm{mm}]"),
               Mathe(r"s_E\ [\mathrm{mm}]"), Mathe(r"s\ [\mathrm{mm}]")],
-        zeilen=zeilen, titel="Schichten", ausrichtung="lrrrrrr")
+        zeilen=zeilen, titel=T("Schichten"), ausrichtung="lrrrrrr")

@@ -1,5 +1,5 @@
 ---
-erzeugt: fac55b409aa3
+erzeugt: 5a5bb0341c5b
 art: modul
 tags: [modul]
 ---
@@ -244,7 +244,7 @@ Platte, gestützte Fläche, Bewehrung und Einwirkung eines Durchstanznachweises
 Form und die Lage nicht gelten, gehen nicht ein: eine Rundstütze hat kein
 b_x, eine Innenstütze keinen Randabstand.
 
-- `WAS = 'Durchstanzstelle'`
+- `WAS = T('Durchstanzstelle')`
 - `name: str`
 - `praefix: str`
 - `plattenart: Plattenart`
@@ -315,7 +315,7 @@ Die Kurznamen, die der Nachweis liest – siehe [[opencivil.durchstanzen.stelle#
 - `ANKERSTAHL = 'produkt.{}'` – Der Namensraum des Stahls der Durchstanzbewehrung – einer je System, für alle Stellen.
 - `VOR_DEN_MASSEN = ('h', 'c', 'c_v', 'D_max', 'phi_x', 's_x', 'phi_y', 's_y')` – Was der Nachweis an jeder Stelle liest – vor den Massen der gestützten Fläche und danach.
 - `NACH_DEN_MASSEN = ('V_d', 'q_d')`
-- `VORGABEN = (Gruppe('Platte', _platte, nach=('plattenart',)), Gruppe('Biegebewehr…` – Die Vorgaben des Durchstanzens, je Kasten der Herleitung und Gruppe der Maske ([[opencivil.core.vorgaben]]). Welche davon eine Stelle liest, sagt [[opencivil.durchstanzen.stelle#eingaben_fuer|eingaben_fuer]]: die Masse ihrer Lage und Form, die Felder ihrer Näherungsstufe, die Exzentrizität für Stufe 2 oder k_e.
+- `VORGABEN = (Gruppe(T('Platte'), _platte, nach=('plattenart',)), Gruppe(T('Biegeb…` – Die Vorgaben des Durchstanzens, je Kasten der Herleitung und Gruppe der Maske ([[opencivil.core.vorgaben]]). Welche davon eine Stelle liest, sagt [[opencivil.durchstanzen.stelle#eingaben_fuer|eingaben_fuer]]: die Masse ihrer Lage und Form, die Felder ihrer Näherungsstufe, die Exzentrizität für Stufe 2 oder k_e.
 
 ## Braucht
 
@@ -323,6 +323,7 @@ Die Kurznamen, die der Nachweis liest – siehe [[opencivil.durchstanzen.stelle#
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]

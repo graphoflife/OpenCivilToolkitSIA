@@ -60,6 +60,7 @@ from opencivil.core.einheiten import GRAD, M, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import Nachweis, NachweisUrteil, Vergleich, grade_je_fall
 from opencivil.core.protokoll import Kurz, Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.querkraft_buegel import REFERENZ_DIAGONALE
 from opencivil.pfahl.innen import WAHL, Innenbefund, biegewiderstand, querschnitt
@@ -177,9 +178,9 @@ class InnererQuerwiderstand(Nachweis):
                              "Pfahl quer belastet.")
         basis = f"{pfahl.id}.nachweis.innen_quer"
         self.d_biegung = grade_je_fall(basis, self.kombinationen, "eff,M",
-                                       "Erfüllungsgrad Biegung im Pfahl", endung="biegung")
+                                       T("Erfüllungsgrad Biegung im Pfahl"), endung="biegung")
         self.d_querkraft = grade_je_fall(basis, self.kombinationen, "eff,V",
-                                         "Erfüllungsgrad Querkraft im Pfahl", endung="querkraft")
+                                         T("Erfüllungsgrad Querkraft im Pfahl"), endung="querkraft")
         namen = pfahl.kurznamen("Querschnitt") + (["D"] if pfahl.bohrpfahl else [])
         super().__init__(basis, ausgaben=[*self.d_biegung.values(), *self.d_querkraft.values()],
                          bezuege=[Eingabebezug(n, pfahl.id_von(n)) for n in namen]
@@ -202,7 +203,7 @@ class InnererQuerwiderstand(Nachweis):
         verlaeufe = {v.name: v for v in steifigkeit.verlaeufe}
         normalkraefte = [x for k in self.kombinationen for x in verlaeufe[k.name].N]
         werte = Zwischenwerte(self.id)
-        p.titel("Querkraftwiderstand", ebene=3)
+        p.titel(T("Querkraftwiderstand"), ebene=3)
         if self.pfahl.bohrpfahl:
             bereiche = sorted({gezogen(x) for x in normalkraefte})
             schub = self._fachwerk(e, p, werte, innen, bereiche)
@@ -255,17 +256,17 @@ class InnererQuerwiderstand(Nachweis):
                  titel="Querschnitt der Wendel: sie kreuzt den Schnitt zweimal", referenz="",
                  name="Querschnitt der Wendel")
         if e.g("s_w").si > S_W_REGEL:
-            p.hinweis(f"Die Wendel steigt mehr als {S_W_REGEL:.2f} m je Gang; in der Regel nicht "
-                      f"weiter, am Kopf enger ({REFERENZ_S_W}).")
-        k_c = werte.zahl("k_c", "k_c", K_C, "Abminderung der Betondruckfestigkeit in der "
-                                            "Druckdiagonalen", stellen=2)
+            p.hinweis(T("Die Wendel steigt mehr als {S_W_REGEL:.2f} m je Gang; in der Regel nicht"
+                        " weiter, am Kopf enger ({REFERENZ_S_W}).",
+                        S_W_REGEL=S_W_REGEL, REFERENZ_S_W=REFERENZ_S_W))
+        k_c = werte.zahl("k_c", "k_c", K_C, T("Abminderung der Betondruckfestigkeit in der "
+                                              "Druckdiagonalen"), stellen=2)
         p.wert(k_c, referenz=REFERENZ_K_C)
-        p.annahme("Nach Vorgabe, nicht nachgeschlagen: gezogen ist die halbe Bewehrung, die "
-                  "Stäbe gleichmässig auf dem Kreis; b_w ist die Sehne auf der Höhe des "
-                  "Druckgurts; die Wendel ist aus dem Stahl der Längsbewehrung; α_min = 30° "
-                  "auch unter Druck. Die Querkraft zählt in jeder Tiefe, auch dort, wo "
-                  "SIA 262:2025, 4.3.3.4.1, nahe dem Kopf die im Abstand z · cot α gelten "
-                  "liesse.")
+        p.annahme(T("Nach Vorgabe, nicht nachgeschlagen: gezogen ist die halbe Bewehrung, die "
+                    "Stäbe gleichmässig auf dem Kreis; b_w ist die Sehne auf der Höhe des "
+                    "Druckgurts; die Wendel ist aus dem Stahl der Längsbewehrung; α_min = 30° "
+                    "auch unter Druck. Die Querkraft zählt in jeder Tiefe, auch dort, wo SIA "
+                    "262:2025, 4.3.3.4.1, nahe dem Kopf die im Abstand z · cot α gelten liesse."))
         beton, stahl = self.pfahl.stoffe
         w = {"A": A_sw, "s": e["s_w"], "z": z, "b_w": b_w, "k_c": k_c,
              "f_yd": e[stahl.eingabename("f_yd")], "f_cd": e[beton.eingabename("f_cd")]}
@@ -287,9 +288,9 @@ class InnererQuerwiderstand(Nachweis):
         wo = (", unter Zug" if zug else ", unter Druck") if beide else ""
         n, i = ("_zug", ",Z") if zug else ("", "")
         alpha = werte.wert(f"alpha{n}", rf"\alpha{'_Z' if zug else ''}",
-                           Groesse(punkt.alpha, GRAD), 0, "Neigung der Druckdiagonalen")
-        p.wert(alpha, titel=f"Neigung der Druckdiagonalen{wo}: ganzgradig zwischen {von}° und "
-                            f"{bis}° die mit dem grössten Widerstand",
+                           Groesse(punkt.alpha, GRAD), 0, T("Neigung der Druckdiagonalen"))
+        p.wert(alpha, titel=T("Neigung der Druckdiagonalen{wo}: ganzgradig zwischen {von}° und "
+                              "{bis}° die mit dem grössten Widerstand", wo=wo, von=von, bis=bis),
                referenz=f"{REFERENZ_ALPHA_MAX}; {REFERENZ_ALPHA_MIN}")
         V_s = werte.kraft(f"V_Rd_s{n}", f"V_{{Rd,s{i}}}", punkt.V_Rd_s, "Widerstand der Wendel")
         p.formel(V_s, rf"{fest(WENDEL, 1)} \cdot \frac{{@A}}{{@s}} \cdot @z \cdot @f_yd \cdot "
@@ -303,9 +304,9 @@ class InnererQuerwiderstand(Nachweis):
                  referenz=REFERENZ_DIAGONALE, name="Widerstand der Druckdiagonalen im Pfahl",
                  kurz=Kurz.ZEILE)
         V_Rd = werte.kraft(f"V_Rd{n}", f"V_{{Rd{i}}}", e.g("eta_i").si * punkt.V_Rd,
-                           "Querkraftwiderstand des Pfahls")
+                           T("Querkraftwiderstand des Pfahls"))
         p.formel(V_Rd, r"@eta \cdot \min\left[@s;\ @c\right]",
-                 {"eta": e["eta_i"], "s": V_s, "c": V_c}, titel=f"Querkraftwiderstand{wo}",
+                 {"eta": e["eta_i"], "s": V_s, "c": V_c}, titel=T("Querkraftwiderstand{wo}", wo=wo),
                  referenz=REFERENZ_ETA, name="Querkraftwiderstand des Pfahls",
                  kurz=Kurz.EINSETZEN)
         return Schub(V_Rd, alpha)
@@ -323,16 +324,16 @@ class InnererQuerwiderstand(Nachweis):
         f_yd = e[self.pfahl.stahl.eingabename("f_yd")]
         V_Rd = werte.kraft("V_Rd", "V_{Rd}",
                            e.g("eta_i").si * A_v.groesse.si * f_yd.groesse.si / math.sqrt(3.0),
-                           "Querkraftwiderstand des Pfahls")
+                           T("Querkraftwiderstand des Pfahls"))
         p.formel(V_Rd, r"@eta \cdot \frac{@A_v \cdot @f_yd}{\sqrt{3}}",
                  {"eta": e["eta_i"], "A_v": A_v, "f_yd": f_yd},
                  titel="Querkraftwiderstand des Tragglieds: der Stahl fliesst auf Schub bei "
                        "f_yd / √3", referenz=f"{REFERENZ_STAHL}; {REFERENZ_ETA}",
                  name="Querkraftwiderstand des Tragglieds")
-        p.annahme("Nach Vorgabe, nicht nachgeschlagen: A_v = 2 · A / π für Rohr und Vollstab "
-                  "– die Norm verlangt die Fläche, die in Richtung der Querkraft trägt; in "
-                  "dünnen Ringen mit gleich grossem Schubfluss trägt der Kreis mindestens so "
-                  "viel. Dazu f_yd nach SIA 262 statt f_y / γ_M1 nach SIA 263, wie längs.")
+        p.annahme(T("Nach Vorgabe, nicht nachgeschlagen: A_v = 2 · A / π für Rohr und Vollstab – "
+                    "die Norm verlangt die Fläche, die in Richtung der Querkraft trägt; in dünnen"
+                    " Ringen mit gleich grossem Schubfluss trägt der Kreis mindestens so viel. "
+                    "Dazu f_yd nach SIA 262 statt f_y / γ_M1 nach SIA 263, wie längs."))
         return Schub(V_Rd)
 
     # -- Je Kombination -----------------------------------------------------------
@@ -361,7 +362,7 @@ class InnererQuerwiderstand(Nachweis):
         p.wert(N, referenz="")
         if self.pfahl.bohrpfahl:
             bereich = schub[gezogen(v.N[j])]
-            V = werte.kraft("V_M", r"\left|V\right|", abs(v.V[j]), "Querkraft dort, als Betrag")
+            V = werte.kraft("V_M", r"\left|V\right|", abs(v.V[j]), T("Querkraft dort, als Betrag"))
             p.wert(V, referenz="")
             F = werte.kraft("F_tVd", "F_{tVd}", bereich.laengszug(v.V[j]),
                             "Längszugkraft aus der Querkraft")
@@ -373,9 +374,9 @@ class InnererQuerwiderstand(Nachweis):
                      r"@N - @F", {"N": N, "F": F},
                      titel="Normalkraft, mit der der Querschnitt biegt", referenz="",
                      name="Normalkraft mit der Längszugkraft aus der Querkraft")
-        M_Ed = werte.moment("M_Ed", r"\left|M\right|", abs(v.M[j]), "Moment dort, als Betrag")
+        M_Ed = werte.moment("M_Ed", r"\left|M\right|", abs(v.M[j]), T("Moment dort, als Betrag"))
         p.wert(M_Ed, referenz="")
-        M_Rd = werte.moment("M_Rd", "M_{Rd}", grenze[j], "Biegewiderstand dort")
+        M_Rd = werte.moment("M_Rd", "M_{Rd}", grenze[j], T("Biegewiderstand dort"))
         p.wert(M_Rd, titel=f"Biegewiderstand dort, η_i · M_Rd({mit} / η_i), zwischen den "
                            f"Stützstellen gelesen", referenz=REFERENZ_ETA)
         vergleich = Vergleich(M_Ed, M_Rd)
@@ -385,7 +386,7 @@ class InnererQuerwiderstand(Nachweis):
                            f"|M| = {M_Ed.formatiert()} kNm "
                            f"{'≤' if vergleich.erfuellt else '>'} M_Rd = {M_Rd.formatiert()} kNm "
                            f"in z = {z.formatiert()} m.",
-                           langname="Biegung im Pfahl"), grenze
+                           langname=T("Biegung im Pfahl")), grenze
 
     def _querkraft(self, p: Protokoll, werte: Zwischenwerte, k: Kombination, v: Verlauf,
                    schub: Dict[bool, Schub]) -> Tuple[NachweisUrteil, List[float]]:
@@ -395,18 +396,18 @@ class InnererQuerwiderstand(Nachweis):
         z = werte.wert("z_V", "z", Groesse.aus_si(v.z[j], M), 2,
                        "Tiefe unter Terrain, wo die Querkraft dem Widerstand am nächsten kommt")
         p.wert(z, referenz="")
-        V_Ed = werte.kraft("V_Ed", r"\left|V\right|", abs(v.V[j]), "Querkraft dort, als Betrag")
+        V_Ed = werte.kraft("V_Ed", r"\left|V\right|", abs(v.V[j]), T("Querkraft dort, als Betrag"))
         p.wert(V_Ed, referenz="")
         vergleich = Vergleich(V_Ed, schub[gezogen(v.N[j])].V_Rd)
         vergleich.bedingung(p, "Querkraft gegen Querkraftwiderstand")
         vergleich.zeile(p, self.d_querkraft[k.name])
         if not self.pfahl.bohrpfahl and any(abs(x) > SCHUB_BIEGUNG * g
                                             for x, g in zip(v.V, grenze)):
-            p.hinweis("Die Querkraft erreicht mehr als die Hälfte ihres Widerstands: dort ist "
-                      "der Biegewiderstand des Stahls abzumindern (SIA 263:2013, 5.1.5.1) – "
-                      "hier nicht berücksichtigt.")
+            p.hinweis(T("Die Querkraft erreicht mehr als die Hälfte ihres Widerstands: dort ist "
+                        "der Biegewiderstand des Stahls abzumindern (SIA 263:2013, 5.1.5.1) – "
+                        "hier nicht berücksichtigt."))
         return self.urteil(self.d_querkraft[k.name], k.name, vergleich,
                            f"|V| = {V_Ed.formatiert()} kN "
                            f"{'≤' if vergleich.erfuellt else '>'} V_Rd = "
                            f"{vergleich.widerstand.formatiert()} kN in z = {z.formatiert()} m.",
-                           art="V", langname="Querkraft im Pfahl"), grenze
+                           art="V", langname=T("Querkraft im Pfahl")), grenze

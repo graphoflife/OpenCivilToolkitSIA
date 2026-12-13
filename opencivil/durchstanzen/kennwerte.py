@@ -15,6 +15,7 @@ from typing import Dict
 
 from opencivil.core.latex import Mathe, als_text, angabe
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import weg
 from opencivil.durchstanzen.nachweis import Durchstanzbefund
@@ -24,11 +25,11 @@ from opencivil.durchstanzen.stelle import Durchstanzstelle
 
 def angaben(stelle: Durchstanzstelle, werte: Dict[str, Wert]) -> GleichungBlock:
     """Was über der Tabelle steht: Lage, Platte, Beton und die Masse, wie gerechnet."""
-    teile = [als_text(f"{stelle.flaeche.lage.beschriftung}, {stelle.plattenart.beschriftung}, "
-                      f"Beton {stelle.beton.name}")]
+    teile = [als_text(T("{stelle.flaeche.lage.beschriftung}, {stelle.plattenart.beschriftung}, "
+                        "Beton {stelle.beton.name}", stelle=stelle))]
     teile += [angabe(werte[stelle.id_von(n)]) for n in ("h", *stelle.flaeche.masse)
               if stelle.id_von(n) in werte]
-    return GleichungBlock(latex=r" \qquad ".join(teile), titel="Angaben zur Durchstanzstelle")
+    return GleichungBlock(latex=r" \qquad ".join(teile), titel=T("Angaben zur Durchstanzstelle"))
 
 
 def kennwerttabelle(befund: Durchstanzbefund) -> TabellenBlock:
@@ -48,8 +49,8 @@ def kennwerttabelle(befund: Durchstanzbefund) -> TabellenBlock:
     ]
     if not befund.ohne_einwirkung:
         zeilen += [
-            _zeile("Plattenrotation", r"\psi", f"{befund.psi:.4f}", "–"),
-            _zeile("Beiwert", "k_r", f"{befund.k_r:.3f}", "–"),
+            _zeile(T("Plattenrotation"), r"\psi", f"{befund.psi:.4f}", "–"),
+            _zeile(T("Beiwert"), "k_r", f"{befund.k_r:.3f}", "–"),
             _zeile("Querkraft im Schnitt", "V_d", _kraft(innen.V_d_red), "kN"),
             _zeile("Widerstand ohne Durchstanzbewehrung", "V_{Rd,c}", _kraft(befund.V_Rd_c), "kN"),
         ]
@@ -73,20 +74,20 @@ def kennwerttabelle(befund: Durchstanzbefund) -> TabellenBlock:
     pilz, leisten = befund.pilz, befund.leisten
     if pilz is not None:
         zeilen += [
-            ["Stahlpilz", "", pilz.pilz.name, ""],
+            [T("Stahlpilz"), "", pilz.pilz.name, ""],
             _zeile("Querkraft um den Stahlpilz", "V_{d,P}", _kraft(pilz.pruefung.V_d_red), "kN"),
             _zeile("Widerstand um den Stahlpilz", "V_{Rd,c,P}", _kraft(pilz.V_Rd_c), "kN"),
         ]
     if leisten is not None:
-        zeilen += _leistenzeilen(leisten, "Durchstanzbewehrung",
+        zeilen += _leistenzeilen(leisten, T("Durchstanzbewehrung"),
                                  "Abstände ab Stütze" if pilz is None else "Abstände ab Pilz")
     for x in befund.stufen:
         if x.leisten is not None:
             b = x.stufe.bereich
             zeilen += _leistenzeilen(x.leisten, f"Durchstanzbewehrung an der Stufe von {b.titel}",
                                      "Abstände ab Stufe", f",{b.name}")
-    return TabellenBlock(kopf=["Grösse", "Zeichen", "Wert", "Einheit"], zeilen=zeilen,
-                         titel="Durchstanzen", ausrichtung="llrl")
+    return TabellenBlock(kopf=[T("Grösse"), T("Zeichen"), T("Wert"), T("Einheit")], zeilen=zeilen,
+                         titel=T("Durchstanzen"), ausrichtung="llrl")
 
 
 def _leistenzeilen(leisten: Leistenpruefung, titel: str, abstaende: str, ix: str = "") -> list:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 67a704cff42f
+erzeugt: 40532e318ccc
 art: modul
 tags: [modul]
 ---
@@ -95,11 +95,11 @@ class AeussererWiderstand(Achsnachweis)
 
 Siehe Dateikopf.
 
-- `THEMA = 'Äusserer Pfahlwiderstand'`
+- `THEMA = T('Äusserer Pfahlwiderstand')`
 - `ART = 'R_a'`
 - `INDEX = 'a'`
-- `TITEL = 'Äusserer Widerstand'`
-- `WORT = 'äusserer Widerstand'`
+- `TITEL = T('Äusserer Widerstand')`
+- `WORT = T('äusserer Widerstand')`
 
 #### AeussererWiderstand.pruefe
 
@@ -144,6 +144,7 @@ Grenzwert der Grundlage, sagt es eine Annahme einmal, auf Druck.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.tragfaehigkeit]]
 - [[opencivil.pfahl.achse]]

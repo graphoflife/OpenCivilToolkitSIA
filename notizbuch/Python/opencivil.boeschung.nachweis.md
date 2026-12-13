@@ -1,5 +1,5 @@
 ---
-erzeugt: 76ba83ffa3a7
+erzeugt: ef65f7b14c4a
 art: modul
 tags: [modul]
 ---
@@ -66,7 +66,7 @@ class Gelaendebruch(Teilnachweis)
 
 Siehe Dateikopf.
 
-- `LANGNAME = 'Geländebruch'`
+- `LANGNAME = T('Geländebruch')`
 - `ART = 'GB'`
 - `FELD = 'gelaendebruch'`
 - `TEILE_EINER_FRAGE = True`
@@ -296,7 +296,7 @@ Eine Kraft in kN/m auf eine Stelle, mit echtem Minus.
 - `KAP_JANBU = 'Buch, Kap. 9.1.6'`
 - `ERKLAERUNG = 'Ein Gleitkörper auf einem Kreis dreht sich um dessen Mittelpunkt; ei…` – Wie sich ein Gleitkörper bewegt und wann er hält – ein Text für jede Böschung, ob mit Kreisen, Polygonen oder beiden: so steht er unter den verwendeten Formeln nur einmal.
 - `OHNE_F0 = 'Den Korrekturfaktor f_0 nach Bild 9.1.16 des Buchs, der abschätzt, w…` – Was das Werkzeug an Janbu weglässt – nach Vorgabe, nicht nachgeschlagen.
-- `ZAHLWORT = {2: 'Zwei', 3: 'Drei', 4: 'Vier'}` – Wie viele Lastfälle, als Wort.
+- `ZAHLWORT = {2: T('Zwei'), 3: T('Drei'), 4: T('Vier')}` – Wie viele Lastfälle, als Wort.
 
 ## Braucht
 
@@ -316,6 +316,7 @@ Eine Kraft in kN/m auf eine Stelle, mit echtem Minus.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 
 ## Gebraucht von

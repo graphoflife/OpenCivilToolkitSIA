@@ -1,5 +1,5 @@
 ---
-erzeugt: 262bdef49d8c
+erzeugt: 82edef81ad63
 art: modul
 tags: [modul]
 ---
@@ -89,7 +89,7 @@ class AeussererQuerwiderstand(Nachweis)
 
 Siehe Dateikopf.
 
-- `THEMA = 'Äusserer Pfahlwiderstand quer'`
+- `THEMA = T('Äusserer Pfahlwiderstand quer')`
 - `ART = 'R_tr'`
 
 #### AeussererQuerwiderstand.pruefe
@@ -144,6 +144,7 @@ In jeder Tiefe der Verläufe die Bettungskraft gegen p_E,d – massgebend die kn
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.pfahl.buch]]
 - [[opencivil.pfahl.erdwiderstand]]
 - [[opencivil.pfahl.innen]]

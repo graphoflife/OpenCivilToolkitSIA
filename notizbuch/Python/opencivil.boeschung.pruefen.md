@@ -1,5 +1,5 @@
 ---
-erzeugt: bf2d1caaa9b4
+erzeugt: 7ba97f7d5fa5
 art: modul
 tags: [modul]
 ---
@@ -169,10 +169,12 @@ hält eine Böschung auch mit Kohäsion allein.
 ### schwer_pruefen
 
 ```python
-def schwer_pruefen(boden: Boden, gamma_w: float, wer: str, pronomen: str, elemente: Tuple[str, ...]) -> Optional[Meldung]
+def schwer_pruefen(boden: Boden, gamma_w: float, schicht: Optional[str], elemente: Tuple[str, ...]) -> Optional[Meldung]
 ```
 
-Ein Boden, der gesättigt nicht schwerer ist als das Wasser – None, wenn er es ist; sonst wie oben.
+Ein Boden, der gesättigt nicht schwerer ist als das Wasser – None, wenn
+er es ist; sonst wie oben. `schicht` ist der Name der Schicht, None
+der Boden des Halbraums.
 
 ### _linie
 
@@ -200,6 +202,7 @@ Jede Linie, die nicht über die ganze Breite des Schnitts reicht.
 - [[opencivil.boeschung.herleitung]]
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.unendlich]]
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.stabwerk.system]]
 

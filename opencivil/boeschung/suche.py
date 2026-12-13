@@ -75,6 +75,7 @@ from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, gleitkoerpe
 from opencivil.boeschung.modell import Boeschung, Gleitkreis, Punkt, Suchraster
 from opencivil.boeschung.rechner import Rechner
 from opencivil.boeschung.verfahren import Lamellenverfahren
+from opencivil.core.sprache import T
 
 #: Ab welchem Anteil seiner Fläche in einem ausgeschlossenen ein Gleitkörper wegfällt.
 ANTEIL = 0.5
@@ -148,9 +149,11 @@ class Rasterergebnis:
 def beschreibung(raster: Suchraster) -> str:
     """Was ein Raster rechnet, als Satzteil: «10 × 10 Mittelpunkte, je 11 Radien von 5.00 bis 15.00 m: 1100 Kreise»."""
     radien, n = raster.radien(), raster.n_x * raster.n_y
-    mitten = "ein Mittelpunkt" if n == 1 else f"{raster.n_x} × {raster.n_y} Mittelpunkte"
+    mitten = T("ein Mittelpunkt") if n == 1 else T("{raster.n_x} × {raster.n_y} Mittelpunkte",
+                                                raster=raster)
     je = (f"je ein Radius von {radien[0]:.2f} m" if len(radien) == 1
-          else f"je {len(radien)} Radien von {radien[0]:.2f} bis {radien[-1]:.2f} m")
+          else T("je {len_radien} Radien von {radien[0]:.2f} bis {radien2:.2f} m",
+                 len_radien=len(radien), radien=radien, radien2=radien[-1]))
     kreise = n * len(radien)
     return f"{mitten}, {je}: {kreise} {'Kreis' if kreise == 1 else 'Kreise'}"
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: ba4634f232de
+erzeugt: 02384d454448
 art: modul
 tags: [modul]
 ---
@@ -139,11 +139,11 @@ class InnererWiderstand(Achsnachweis)
 
 Siehe Dateikopf.
 
-- `THEMA = 'Innerer Pfahlwiderstand'`
+- `THEMA = T('Innerer Pfahlwiderstand')`
 - `ART = 'R_i'`
 - `INDEX = 'i'`
-- `TITEL = 'Innerer Widerstand'`
-- `WORT = 'innerer Widerstand'`
+- `TITEL = T('Innerer Widerstand')`
+- `WORT = T('innerer Widerstand')`
 
 #### InnererWiderstand.pruefe
 
@@ -181,6 +181,7 @@ R_i,d = η_i · R_mat,d (50).
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.pfahl.achse]]
 - [[opencivil.pfahl.pfahl]]

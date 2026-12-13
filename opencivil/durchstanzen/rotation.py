@@ -52,6 +52,7 @@ from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import KNM_PRO_M, MM2_PRO_M, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import stufen
 from opencivil.durchstanzen.flaeche import Mass, Randbreite
@@ -86,13 +87,14 @@ def plattenrotation(stelle: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwis
     """
     s = stelle
     (d, hoehen), e_u, masse = g.rotation, g.e_u, g.masse
-    p.titel("Plattenrotation", ebene=3)
+    p.titel(T("Plattenrotation"), ebene=3)
     if g.hoehe is not None:
         stufen.rotation_schreiben(p, g.hoehe)
     stufe = wirksame_stufe(s.flaeche, s.stufe)
     if stufe is not s.stufe:
-        p.hinweis(f"Für {s.flaeche.lage.mehrzahl} nennt 4.3.6.4.7 keine Momente im "
-                  f"Stützstreifen: gerechnet wie in {stufe.beschriftung}, mit m_sd/m_Rd = 1.")
+        p.hinweis(T("Für {s.flaeche.lage.mehrzahl} nennt 4.3.6.4.7 keine Momente im "
+                    "Stützstreifen: gerechnet wie in {stufe.beschriftung}, mit m_sd/m_Rd = 1.",
+                    s=s, stufe=stufe))
     p.erklaerung(
         f"{stufe.beschriftung}: "
         + {Naeherungsstufe.EINS: "für regelmässig gestützte Flachdecken mit "
@@ -112,7 +114,7 @@ def plattenrotation(stelle: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwis
         else:
             r_s[r] = w.laenge(f"r_s{k}", f"r_{{s{k}}}", R_S * e.g(f"l_{k}").si, stellen=0)
             p.formel(r_s[r], rf"{R_S} \cdot @l", {"l": e[f"l_{k}"]},
-                     titel=f"Abstand zum Momentennullpunkt in {k}",
+                     titel=T("Abstand zum Momentennullpunkt in {k}", k=k),
                      referenz="SIA 262:2025, 4.3.6.4.4", name="Abstand zum Momentennullpunkt")
     m_sd: Dict[Richtung, Optional[Wert]] = {Richtung.X: None, Richtung.Y: None}
     m_Rd: Dict[Richtung, Optional[Wert]] = {Richtung.X: None, Richtung.Y: None}
@@ -143,8 +145,8 @@ def plattenrotation(stelle: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwis
         p.formel(psis[r], vorlage, eingaben, titel=f"Plattenrotation in {k}",
                  referenz="SIA 262:2025, 4.3.6.4.1, (60)", name="Plattenrotation")
         if m_sd[r] is not None and verhaeltnis > 1.0:
-            p.hinweis(f"m_sd > m_Rd in {k}: die Biegebewehrung im Stützstreifen genügt "
-                      f"nicht – der Biegenachweis gehört dazu.")
+            p.hinweis(T("m_sd > m_Rd in {k}: die Biegebewehrung im Stützstreifen genügt nicht – "
+                        "der Biegenachweis gehört dazu.", k=k))
         rotationen.append(Rotation(r, r_s[r].groesse.si,
                                    None if m_sd[r] is None else m_sd[r].groesse.si,
                                    None if m_Rd[r] is None else m_Rd[r].groesse.si, psi_si))
@@ -166,16 +168,16 @@ def _m_Rd(s: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwischenwerte, r: R
     phi, teilung = e.g(f"phi_{k}").si, e.g(f"s_{k}").si
     a_s_si = math.pi * phi ** 2 / 4.0 / teilung
     a_s = w.wert(f"a_s{k}", f"a_{{s,{k}}}", Groesse.aus_si(a_s_si, MM2_PRO_M), 0,
-                 f"Bewehrung in {k} je Meter")
+                 T("Bewehrung in {k} je Meter", k=k))
     p.formel(a_s, rf"\frac{{\pi \cdot @phi^{{2}}}}{{4 \cdot @s}}",
-             {"phi": e[f"phi_{k}"], "s": e[f"s_{k}"]}, titel=f"Bewehrung in {k} je Meter",
+             {"phi": e[f"phi_{k}"], "s": e[f"s_{k}"]}, titel=T("Bewehrung in {k} je Meter", k=k),
              name="Biegebewehrung im Stützstreifen je Meter")
     f_yd, f_cd = e[s.stahl.eingabename("f_yd")], e[s.beton.eingabename("f_cd")]
     x_si = a_s_si * f_yd.groesse.si / (BLOCKANTEIL * f_cd.groesse.si)
     x = w.laenge(f"x_{k}", f"x_{k}", x_si)
     p.formel(x, rf"\frac{{@a_s \cdot @f_yd}}{{{BLOCKANTEIL} \cdot @f_cd}}",
              {"a_s": a_s, "f_yd": f_yd, "f_cd": f_cd},
-             titel=f"Druckzonenhöhe in {k}, je Meter",
+             titel=T("Druckzonenhöhe in {k}, je Meter", k=k),
              referenz="SIA 262:2025, 4.2.1.5, Figur 12",
              name="Druckzonenhöhe im Stützstreifen")
     m_si = a_s_si * f_yd.groesse.si * (d_r.groesse.si - BLOCKANTEIL * x_si / 2.0)
@@ -237,7 +239,7 @@ def _m_sd(s: Durchstanzstelle, e: Eingaben, p: Protokoll, w: Zwischenwerte,
 
 def _mass(w: Zwischenwerte, mass: Mass) -> Wert:
     was = ("Abstand der Stütze vom Plattenrand" if mass.name.startswith("a_")
-           else "Abmessung der Stütze")
+           else T("Abmessung der Stütze"))
     return w.laenge(mass.name, mass.zeichen, mass.wert, was, stellen=0)
 
 
@@ -297,10 +299,10 @@ def _r_s_am_rand(e: Eingaben, p: Protokoll, w: Zwischenwerte, r: Richtung,
     b_sr = _b_sr(p, w, r, rand)
     r_s = w.laenge(f"r_s{k}", f"r_{{s{k}}}",
                    max(eingabe.groesse.si, 2.0 / 3.0 * b_sr.groesse.si),
-                   f"Abstand zum Momentennullpunkt in {k}", stellen=0)
+                   T("Abstand zum Momentennullpunkt in {k}", k=k), stellen=0)
     p.formel(r_s, r"\max\left[@r_s;\ \frac{2}{3} \cdot @b_sr\right]",
              {"r_s": eingabe, "b_sr": b_sr},
-             titel=f"Abstand zum Momentennullpunkt in {k}: am Plattenrand mindestens "
-                   f"2/3 · b_sr", referenz="SIA 262:2025, 4.3.6.4.8",
+             titel=T("Abstand zum Momentennullpunkt in {k}: am Plattenrand mindestens 2/3 · b_sr",
+                     k=k), referenz="SIA 262:2025, 4.3.6.4.8",
              name="Abstand zum Momentennullpunkt am Plattenrand")
     return r_s

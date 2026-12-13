@@ -67,6 +67,7 @@ from typing import Dict, Iterator, List, Optional, Sequence, Tuple
 
 from opencivil.core import ebene
 from opencivil.core.ebene import Punkt
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.geotechnik.verhalten import Verhalten
 
@@ -216,7 +217,7 @@ class Suchraster:
     @property
     def polygonfall(self) -> str:
         """Wie das Gleitpolygon heisst, das seine Suche findet -- im Nachweis ein eigener Fall."""
-        return f"{self.name}, Polygon"
+        return T("{self.name}, Polygon", self=self)
 
     def mittelpunkte(self) -> List[List[Punkt]]:
         """
@@ -275,8 +276,8 @@ class Boeschungsart(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Boeschungsart.BELIEBIG: "Im Schnitt gezeichnet: Schichten, Wasser, Gleitkreise und "
-                                        "Gleitpolygone, Suchraster, Lasten, Wände und Anker",
+        return {Boeschungsart.BELIEBIG: T("Im Schnitt gezeichnet: Schichten, Wasser, Gleitkreise "
+                                          "und Gleitpolygone, Suchraster, Lasten, Wände und Anker"),
                 Boeschungsart.UNENDLICH: "Ein Hang, der sich ohne Ende gleich fortsetzt: eine Neigung, "
                                          "eine Gleitfläche parallel dazu und ein Boden – eine Lamelle "
                                          "genügt"}[self]
@@ -290,14 +291,15 @@ class Lastart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Lastart.STAENDIG: "ständig", Lastart.VERAENDERLICH: "veränderlich"}[self]
+        return {Lastart.STAENDIG: T("ständig"), Lastart.VERAENDERLICH: T("veränderlich")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Lastart.STAENDIG: "Liegt immer, etwa eine Aufschüttung: zählt 1.0-fach wie das "
-                                  "Gewicht des Bodens",
-                Lastart.VERAENDERLICH: "Liegt nicht immer, etwa Verkehr: zählt γ_Q-fach – oder gar "
-                                       "nicht, wo der Gleitkörper ohne sie ungünstiger ist"}[self]
+        return {Lastart.STAENDIG: T("Liegt immer, etwa eine Aufschüttung: zählt 1.0-fach wie das "
+                                    "Gewicht des Bodens"),
+                Lastart.VERAENDERLICH: T("Liegt nicht immer, etwa Verkehr: zählt γ_Q-fach – oder "
+                                         "gar nicht, wo der Gleitkörper ohne sie ungünstiger "
+                                         "ist")}[self]
 
 
 @dataclass(frozen=True)
@@ -329,15 +331,15 @@ class Wandwiderstand(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Wandwiderstand.GERECHNET: "gerechnet", Wandwiderstand.VON_HAND: "von Hand"}[self]
+        return {Wandwiderstand.GERECHNET: "gerechnet", Wandwiderstand.VON_HAND: T("von Hand")}[self]
 
     @property
     def erklaerung(self) -> str:
         return {Wandwiderstand.GERECHNET: "Als Dübel unter der Gleitfläche, wie ein Pfahl quer zu "
                                           "seiner Achse: aus dem Erdwiderstand und dem Biegewiderstand "
                                           "M_Rd, höchstens V_Rd",
-                Wandwiderstand.VON_HAND: "Was sie einem Gleitkörper entgegenhält, den sie kreuzt, "
-                                         "je Meter eingegeben"}[self]
+                Wandwiderstand.VON_HAND: T("Was sie einem Gleitkörper entgegenhält, den sie "
+                                           "kreuzt, je Meter eingegeben")}[self]
 
 
 #: Welche Werte einer Wand gelten, je Widerstand -- für Maske und Herleitung.

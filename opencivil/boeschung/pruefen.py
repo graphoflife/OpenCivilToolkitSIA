@@ -54,6 +54,7 @@ from opencivil.boeschung.modell import (
     TOLERANZ, Anker, Boden, Boeschung, Last, Linie, Suchraster, Wand, kreuzungen,
 )
 from opencivil.boeschung.unendlich import Hang
+from opencivil.core.sprache import T
 from opencivil.geotechnik.verhalten import fehlende_festigkeit
 from opencivil.stabwerk.system import Meldung
 
@@ -72,14 +73,16 @@ def zeichnung_pruefen(b: Boeschung) -> List[Meldung]:
     meldungen = [m for wer, linie in linien if (m := _linie(wer, linie)) is not None]
     if not meldungen:
         meldungen += _breite(b, linien)
-    meldungen += [Meldung(f"Ein Grundwasserspiegel genügt: {w.name} ist einer zu viel.", (w.name,))
+    meldungen += [Meldung(T("Ein Grundwasserspiegel genügt: {w.name} ist einer zu viel.", w=w),
+                          (w.name,))
                   for w in b.grundwasser[1:]]
-    meldungen += [Meldung(f"Eine Absenkung genügt: {w.name} ist eine zu viel.", (w.name,))
+    meldungen += [Meldung(T("Eine Absenkung genügt: {w.name} ist eine zu viel.", w=w), (w.name,))
                   for w in b.absenkung[1:]]
     if b.absenkung and not b.grundwasser:
         meldungen.append(Meldung(
-            f"Die Absenkung {b.absenkung[0].name} braucht einen Grundwasserspiegel, von dem das Wasser "
-            f"absinkt – ihn mit dem Werkzeug «Grundwasser» zeichnen, wie er vor der Absenkung steht.",
+            T("Die Absenkung {b.absenkung[0].name} braucht einen Grundwasserspiegel, von dem das "
+              "Wasser absinkt – ihn mit dem Werkzeug «Grundwasser» zeichnen, wie er vor der "
+              "Absenkung steht.", b=b),
             (b.absenkung[0].name,), fehler=False, unfertig=True))
     elif b.absenkung and not meldungen:
         meldungen += _absenkung(b.grundwasser[0], b.absenkung[0])
@@ -96,9 +99,10 @@ def _absenkung(vorher: Linie, nachher: Linie) -> List[Meldung]:
         for rechts in (False, True):
             oben, unten = nachher.hoehe(x, rechts), vorher.hoehe(x, rechts)
             if oben is not None and unten is not None and oben > unten + TOLERANZ:
-                return [Meldung(f"Die Absenkung {nachher.name} liegt bei x = {ort(x)} m über dem "
-                                f"Grundwasserspiegel {vorher.name} – nach einer Absenkung steht das Wasser "
-                                f"tiefer, nirgends höher.", (nachher.name,))]
+                return [Meldung(T("Die Absenkung {nachher.name} liegt bei x = {ort_x} m über dem "
+                                  "Grundwasserspiegel {vorher.name} – nach einer Absenkung steht "
+                                  "das Wasser tiefer, nirgends höher.",
+                                  nachher=nachher, ort_x=ort(x), vorher=vorher), (nachher.name,))]
     return []
 
 
@@ -143,12 +147,16 @@ def teile_pruefen(b: Boeschung) -> Tuple[Boeschung, List[Meldung]]:
     breite = b.breite
     if breite is not None:
         x0, x1 = breite
-        meldungen += [Meldung(f"Die Last {l.name} reicht über den Schnitt hinaus, der von x = {ort(x0)} bis "
-                              f"{ort(x1)} m geht: daneben liegt kein Gelände, dort zählt sie nicht.", (l.name,))
+        meldungen += [Meldung(T("Die Last {l.name} reicht über den Schnitt hinaus, der von x = "
+                                "{ort_x0} bis {ort_x1} m geht: daneben liegt kein Gelände, dort "
+                                "zählt sie nicht.", l=l, ort_x0=ort(x0), ort_x1=ort(x1)), (l.name,))
                       for l in lasten if l.x0 < x0 - TOLERANZ or l.x1 > x1 + TOLERANZ]
-    meldungen += [Meldung(f"Der Anker {a.name} ist stärker festgesetzt, als er trägt: γ_A · P_0 = "
-                          f"{a.gamma_A * a.P_0:.1f} kN ist mehr als R_k / γ_M = {a.R_k / a.gamma_M:.1f} kN "
-                          f"(SIA 267:2013, Gl. (60)). Er zählt mit R_k / γ_M.", (a.name,))
+    meldungen += [Meldung(T("Der Anker {a.name} ist stärker festgesetzt, als er trägt: γ_A · P_0 "
+                            "= {a_gamma_a_a_p_0:.1f} kN ist mehr als R_k / γ_M = "
+                            "{a_r_k_a_gamma_m:.1f} kN (SIA 267:2013, Gl. (60)). Er zählt mit R_k "
+                            "/ γ_M.",
+                            a=a, a_gamma_a_a_p_0=a.gamma_A * a.P_0, a_r_k_a_gamma_m=a.R_k /
+                            a.gamma_M), (a.name,))
                   for a in anker if a.ueberlastet]
     return replace(b, lasten=lasten, waende=waende, anker=anker), meldungen
 
@@ -164,9 +172,10 @@ def _last(l: Last) -> Optional[str]:
 def _wand(w: Wand) -> Optional[str]:
     """Was an einer Wand nicht stimmt -- None, wenn sie taugt."""
     if w.laenge <= TOLERANZ:
-        return f"Die Wand {w.name} hat keine Länge – sie braucht einen Kopf und einen Fuss."
+        return T("Die Wand {w.name} hat keine Länge – sie braucht einen Kopf und einen Fuss.", w=w)
     if abs(w.kopf[1] - w.fuss[1]) <= TOLERANZ:
-        return f"Die Wand {w.name} liegt waagrecht – sie geht von ihrem Kopf hinunter zum Fuss."
+        return T("Die Wand {w.name} liegt waagrecht – sie geht von ihrem Kopf hinunter zum Fuss.",
+                 w=w)
     return None
 
 
@@ -192,7 +201,8 @@ def _konvex(ecken) -> bool:
 def boden_pruefen(b: Boeschung) -> List[Meldung]:
     """Jede Schicht, deren Boden nichts trägt."""
     return [m for s in b.schichten
-            if (m := festigkeit_pruefen(s.boden, f"Die Schicht {s.name}", (s.name,))) is not None]
+            if (m := festigkeit_pruefen(s.boden, T("Die Schicht {name}", name=s.name),
+                                        (s.name,))) is not None]
 
 
 def wasser_pruefen(b: Boeschung, gamma_w: float) -> List[Meldung]:
@@ -200,7 +210,7 @@ def wasser_pruefen(b: Boeschung, gamma_w: float) -> List[Meldung]:
     if not b.grundwasser:
         return []
     return [m for s in b.schichten
-            if (m := schwer_pruefen(s.boden, gamma_w, f"Die Schicht {s.name}", "sie", (s.name,))) is not None]
+            if (m := schwer_pruefen(s.boden, gamma_w, s.name, (s.name,))) is not None]
 
 
 def hang_pruefen(h: Hang, gamma_w: float) -> List[Meldung]:
@@ -211,13 +221,14 @@ def hang_pruefen(h: Hang, gamma_w: float) -> List[Meldung]:
     über der Gleitfläche liegt: das Wasser zählt dann nicht, und sie rechnet
     wie trocken.
     """
-    meldungen = [m for m in (festigkeit_pruefen(h.boden, "Der Boden", ()),
-                             schwer_pruefen(h.boden, gamma_w, "Der Boden", "er", ()) if h.t_w is not None else None)
+    meldungen = [m for m in (festigkeit_pruefen(h.boden, T("Der Boden"), ()),
+                             schwer_pruefen(h.boden, gamma_w, None, ())
+                             if h.t_w is not None else None)
                  if m is not None]
     if h.t_w is not None and h.t_w >= h.t:
-        meldungen.append(Meldung(f"Der Grundwasserspiegel liegt mit t_w = {h.t_w:.2f} m nicht über der "
-                                 f"Gleitfläche in t = {h.t:.2f} m: das Wasser zählt nicht, der Hang rechnet "
-                                 f"wie trocken.", fehler=False))
+        meldungen.append(Meldung(T("Der Grundwasserspiegel liegt mit t_w = {h.t_w:.2f} m nicht "
+                                   "über der Gleitfläche in t = {h.t:.2f} m: das Wasser zählt "
+                                   "nicht, der Hang rechnet wie trocken.", h=h), fehler=False))
     return meldungen
 
 
@@ -228,31 +239,44 @@ def festigkeit_pruefen(boden: Boden, wer: str, elemente: Tuple[str, ...]) -> Opt
     hält eine Böschung auch mit Kohäsion allein.
     """
     satz = fehlende_festigkeit(boden, kohaesion_genuegt=True)
-    return None if satz is None else Meldung(f"{wer} trägt nichts – {satz}.", elemente)
+    return None if satz is None else Meldung(T("{wer} trägt nichts – {satz}.", wer=wer, satz=satz),
+                                             elemente)
 
 
-def schwer_pruefen(boden: Boden, gamma_w: float, wer: str, pronomen: str,
+def schwer_pruefen(boden: Boden, gamma_w: float, schicht: Optional[str],
                    elemente: Tuple[str, ...]) -> Optional[Meldung]:
-    """Ein Boden, der gesättigt nicht schwerer ist als das Wasser -- None, wenn er es ist; sonst wie oben."""
+    """
+    Ein Boden, der gesättigt nicht schwerer ist als das Wasser -- None, wenn
+    er es ist; sonst wie oben. ``schicht`` ist der Name der Schicht, None
+    der Boden des Halbraums.
+    """
     if boden.gamma_g > gamma_w:
         return None
-    return Meldung(f"{wer} ist gesättigt mit γ_g = {boden.gamma_g:.1f} kN/m³ nicht schwerer als das Wasser "
-                   f"mit γ_w = {gamma_w:.1f} kN/m³ – unter dem Grundwasserspiegel trüge {pronomen} nichts.",
-                   elemente)
+    werte = {"gamma_g": boden.gamma_g, "gamma_w": gamma_w}
+    if schicht is None:
+        satz = T("Der Boden ist gesättigt mit γ_g = {gamma_g:.1f} kN/m³ nicht schwerer als das "
+                 "Wasser mit γ_w = {gamma_w:.1f} kN/m³ – unter dem Grundwasserspiegel trüge er "
+                 "nichts.", **werte)
+    else:
+        satz = T("Die Schicht {name} ist gesättigt mit γ_g = {gamma_g:.1f} kN/m³ nicht schwerer "
+                 "als das Wasser mit γ_w = {gamma_w:.1f} kN/m³ – unter dem Grundwasserspiegel "
+                 "trüge sie nichts.", name=schicht, **werte)
+    return Meldung(satz, elemente)
 
 
 def _linie(wer: str, linie: Linie) -> Optional[Meldung]:
     """Eine Linie, aus der sich keine Höhe lesen lässt -- None, wenn sie taugt."""
     if len(linie.punkte) < 2:
-        return Meldung(f"{wer} hat nur einen Punkt – eine Linie braucht zwei.", (linie.name,))
+        return Meldung(T("{wer} hat nur einen Punkt – eine Linie braucht zwei.", wer=wer),
+                       (linie.name,))
     if linie.x1 - linie.x0 < TOLERANZ:
-        return Meldung(f"{wer} steht senkrecht – die Linie muss von einem Rand des Schnitts zum "
-                       f"anderen gehen.", (linie.name,))
+        return Meldung(T("{wer} steht senkrecht – die Linie muss von einem Rand des Schnitts zum "
+                         "anderen gehen.", wer=wer), (linie.name,))
     zurueck = linie.ruecklauf()
     if zurueck is not None:
-        return Meldung(f"{wer} läuft bei x = {ort(zurueck[0])} m zurück – senkrecht springen darf "
-                       f"die Linie, zurück laufen nicht: einen Überhang rechnet das Werkzeug "
-                       f"nicht.", (linie.name,))
+        return Meldung(T("{wer} läuft bei x = {ort_zurueck} m zurück – senkrecht springen darf "
+                         "die Linie, zurück laufen nicht: einen Überhang rechnet das Werkzeug "
+                         "nicht.", wer=wer, ort_zurueck=ort(zurueck[0])), (linie.name,))
     return None
 
 
@@ -270,7 +294,8 @@ def _breite(b: Boeschung, linien: List[Tuple[str, Linie]]) -> List[Meldung]:
             wo = f"die Linie endet schon bei x = {ort(linie.x1)} m"
         else:
             continue
-        meldungen.append(Meldung(f"{wer} reicht nicht über die ganze Breite des Schnitts, von "
-                                 f"x = {ort(x0)} bis {ort(x1)} m: {wo}.", (linie.name,)))
+        meldungen.append(Meldung(T("{wer} reicht nicht über die ganze Breite des Schnitts, von x "
+                                   "= {ort_x0} bis {ort_x1} m: {wo}.",
+                                   wer=wer, ort_x0=ort(x0), ort_x1=ort(x1), wo=wo), (linie.name,)))
     return meldungen
 

@@ -41,6 +41,8 @@ import math
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+from opencivil.core.sprache import T
+
 #: Woher die Regeln von ancoPLUS stammen -- so steht es in der Herleitung.
 QUELLE_ANCOPLUS = ("AncoTech, Gutachten Muttoni / Fernández Ruiz 2007 (07-A05-R1c) und "
                    "Preisliste ancoPLUS")
@@ -239,13 +241,13 @@ STAHLPILZE: Tuple[Stahlpilz, ...] = tuple(sorted(
     + _pilze("Kreuz", 1000, (380, 400, 450)) + _pilze("Kreuz", 1060, (300, 320, 350))
     + _pilze("Kreuz", 1100, (440,)) + _pilze("Kreuz", 1200, (460, 500))
     + _pilze("Kreuz", 1360, (350, 400))
-    + _pilze("Doppelkreuz", 530, (100, 120, 140), 150)
-    + _pilze("Doppelkreuz", 650, (120, 140, 160, 180, 200), 150)
-    + _pilze("Doppelkreuz", 730, (120, 140, 160, 180, 200, 220), 150)
-    + _pilze("Doppelkreuz", 850, (180, 200, 220, 240), 150)
-    + _pilze("Doppelkreuz", 1060, (220, 240, 260, 280), 150)
-    + _pilze("Doppelkreuz", 1360, (280,), 150) + _pilze("Doppelkreuz", 1360, (300, 320), 200)
-    + _pilze("Doppelkreuz", 1360, (350, 400), 250) + _pilze("Doppelkreuz", 1360, (380,), 300)
+    + _pilze(T("Doppelkreuz"), 530, (100, 120, 140), 150)
+    + _pilze(T("Doppelkreuz"), 650, (120, 140, 160, 180, 200), 150)
+    + _pilze(T("Doppelkreuz"), 730, (120, 140, 160, 180, 200, 220), 150)
+    + _pilze(T("Doppelkreuz"), 850, (180, 200, 220, 240), 150)
+    + _pilze(T("Doppelkreuz"), 1060, (220, 240, 260, 280), 150)
+    + _pilze(T("Doppelkreuz"), 1360, (280,), 150) + _pilze(T("Doppelkreuz"), 1360, (300, 320), 200)
+    + _pilze(T("Doppelkreuz"), 1360, (350, 400), 250) + _pilze(T("Doppelkreuz"), 1360, (380,), 300)
     + _pilze("H-Kreuz", 730, (120, 140, 160, 180), 150)
     + _pilze("H-Kreuz", 850, (180, 200, 220, 240), 150)
     + _pilze("H-Kreuz", 1060, (240, 260, 280), 150) + _pilze("H-Kreuz", 1360, (280, 300), 150)

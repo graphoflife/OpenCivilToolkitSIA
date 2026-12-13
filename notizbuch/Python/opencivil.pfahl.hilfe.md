@@ -1,5 +1,5 @@
 ---
-erzeugt: f63212b9ae7c
+erzeugt: d45aa44a063b
 art: modul
 tags: [modul]
 ---
@@ -35,11 +35,12 @@ Was das Wasser wiegt, ρ·g – so, wie die Flüssigkeit es rechnet.
 ## Konstanten
 
 - `_ABSCHEREN = Fraction(buch.ABSCHEREN).limit_denominator(12)` – Der Teil von φ'_k und c'_k beim örtlichen Abscheren, als Bruch: «2/3».
-- `HILFE = {'pfahl': {'zeilen': [['Tiefen', 'ab Oberkante Terrain nach unten: de…` – Was ein Kapitel zeigt: `zeilen` je Zeichen und Satz, dazu `formel`.
+- `HILFE = {'pfahl': {'zeilen': [[T('Tiefen'), T('ab Oberkante Terrain nach unte…` – Was ein Kapitel zeigt: `zeilen` je Zeichen und Satz, dazu `formel`.
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.fluessigkeit]]
 - [[opencivil.pfahl.aussen]]

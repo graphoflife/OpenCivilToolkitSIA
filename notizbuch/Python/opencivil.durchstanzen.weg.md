@@ -1,5 +1,5 @@
 ---
-erzeugt: 87bc6a35e9a2
+erzeugt: 8e8d21a18bc9
 art: modul
 tags: [modul]
 ---
@@ -301,6 +301,7 @@ eingegebene ist (die Kennzahl).
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.ebene]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.herleitung]]

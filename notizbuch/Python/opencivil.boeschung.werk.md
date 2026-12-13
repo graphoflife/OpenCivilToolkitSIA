@@ -1,5 +1,5 @@
 ---
-erzeugt: a66da6025b40
+erzeugt: c72dc481c9f1
 art: modul
 tags: [modul]
 ---
@@ -307,7 +307,7 @@ class Boeschungsobjekt(Rechenobjekt)
 
 Eine Böschung, fertig für das Rechenwerk.
 
-- `WAS = 'Böschung'`
+- `WAS = T('Böschung')`
 
 #### Boeschungsobjekt.baustoffe
 
@@ -463,7 +463,7 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 
 ## Konstanten
 
-- `THEMA = 'Böschung'` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
+- `THEMA = T('Böschung')` – Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
 - `VORGABEN = NACHWEIS + ERDBEBEN` – Die Zahlen einer Böschung, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung: der Nachweis und, mit Erdbeben, das Erdbeben.
 - `Fall = Union[Kreisergebnis, Polygonergebnis, Suchergebnis, Polygonsuchergebn…` – Ein Fall des Nachweises: ein Gleitkreis oder Gleitpolygon von Hand, ein Suchraster, seine Polygonsuche – oder der Hang, die unendlich lange Böschung.
 
@@ -484,6 +484,7 @@ Der Hinweis, wo der ungünstigste Kreis eines Rasters an dessen Rand liegt.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.wasser]]
 - [[opencivil.material.basis]]

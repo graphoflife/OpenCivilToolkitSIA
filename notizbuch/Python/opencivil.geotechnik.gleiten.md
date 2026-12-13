@@ -1,5 +1,5 @@
 ---
-erzeugt: b8017966b6db
+erzeugt: c478337fec30
 art: modul
 tags: [modul]
 ---
@@ -34,7 +34,7 @@ Der Gleitwiderstand in der Sohle je Kombination nach SIA 267:2013,
 8.5.2.2 – drainiert aus der Reibung, undrainiert aus der Scherfestigkeit
 –, ohne Erdwiderstand, wie im Buch für eine geneigte Sohle.
 
-- `THEMA = 'Gleiten'`
+- `THEMA = T('Gleiten')`
 - `ART = 'GL'`
 - `FELD = 'gleiten'`
 - `BODEN = {Verhalten.DRAINIERT: ('phi_k', 'gamma_phi', 'delta_faktor', 'c_eff')…`
@@ -74,6 +74,7 @@ Sohlfläche – je durch γ_R geteilt, wie (31) und (32) es schreiben.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.verhalten]]

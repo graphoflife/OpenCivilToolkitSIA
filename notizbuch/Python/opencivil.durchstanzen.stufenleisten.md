@@ -1,5 +1,5 @@
 ---
-erzeugt: 6b19dace7d58
+erzeugt: c385e6618f69
 art: modul
 tags: [modul]
 ---
@@ -96,6 +96,7 @@ Stufe weder enthalten noch in ihm liegen.
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.bereiche]]
 - [[opencivil.durchstanzen.mit_bewehrung]]

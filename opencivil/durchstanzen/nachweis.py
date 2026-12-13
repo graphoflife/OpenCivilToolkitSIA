@@ -53,7 +53,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
 from opencivil.core.wert import Wert, WertDef
-from opencivil.core.sprache import aufgezaehlt, satzanfang
+from opencivil.core.sprache import T, aufgezaehlt, satzanfang
 from opencivil.durchstanzen import herleitung, mit_bewehrung, stufen, stufenleisten, weg
 from opencivil.durchstanzen.bereiche import Dicken, Plattenbereich
 from opencivil.durchstanzen.herleitung import STUETZE
@@ -306,9 +306,10 @@ class Stuetzenrechnung:
         if not s.bereiche:
             return None, None, None, ()
         if not f.hat_form:
-            p.titel("Plattenbereiche", ebene=3)
-            p.hinweis(f"An {f.lage.mehrzahl} rechnet das Werkzeug Plattenbereiche noch nicht: "
-                      f"{aufgezaehlt([b.titel for b in s.bereiche])} gehen nicht ein.")
+            p.titel(T("Plattenbereiche"), ebene=3)
+            p.hinweis(T("An {f.lage.mehrzahl} rechnet das Werkzeug Plattenbereiche noch nicht: "
+                        "{aufgezaehlt_b_titel_for_b} gehen nicht ein.",
+                        f=f, aufgezaehlt_b_titel_for_b=aufgezaehlt([b.titel for b in s.bereiche])))
             return None, None, None, ()
         dicken = Dicken(e.g("h").si, d.groesse.si, tuple(s.bereiche))
         stuetze = f.form.flaeche(masse)
@@ -316,13 +317,17 @@ class Stuetzenrechnung:
         nah, fern = weg.neben(dicken, hoehe.um, stuetze)
         werte = stufen.bereiche_schreiben(p, w, e, dicken, hoehe, d, hoehen)
         if fern:
-            einer = len(fern) == 1
-            p.hinweis(f"{aufgezaehlt([b.titel for b in fern])} lieg{'t' if einer else 'en'} mehr "
-                      f"als {weg.REICHWEITE:g}·d neben der Stütze"
-                      f"{' und den Bereichen um sie' if hoehe.um else ''}: so weit draussen wird "
-                      f"kein Schnitt ohne Durchstanzbewehrung massgebend, in diese Schnitte "
-                      f"{'geht er' if einer else 'gehen sie'} nicht ein – nach Vorgabe, nicht "
-                      f"nachgeschlagen.")
+            angaben = {"bereiche": aufgezaehlt([b.titel for b in fern]), "n": len(fern),
+                       "weite": weg.REICHWEITE}
+            p.hinweis(T("{bereiche} {n:liegt|liegen} mehr als {weite:g}·d neben der Stütze und "
+                        "den Bereichen um sie: so weit draussen wird kein Schnitt ohne "
+                        "Durchstanzbewehrung massgebend, in diese Schnitte {n:geht er|gehen sie} "
+                        "nicht ein – nach Vorgabe, nicht nachgeschlagen.", **angaben)
+                      if hoehe.um else
+                      T("{bereiche} {n:liegt|liegen} mehr als {weite:g}·d neben der Stütze: so "
+                        "weit draussen wird kein Schnitt ohne Durchstanzbewehrung massgebend, in "
+                        "diese Schnitte {n:geht er|gehen sie} nicht ein – nach Vorgabe, nicht "
+                        "nachgeschlagen.", **angaben))
         return dicken, hoehe, werte, nah
 
     def _widerstand(self, e: Eingaben, p: Protokoll, w: Zwischenwerte, g: Stuetzenschnitt,
@@ -333,7 +338,7 @@ class Stuetzenrechnung:
         Definition, die V_Rd,c belegt -- sonst ein Zwischenwert.
         """
         rotationen, psi = plattenrotation(self.stelle, e, p, w, g, V_d)
-        p.titel("Durchstanzwiderstand", ebene=3)
+        p.titel(T("Durchstanzwiderstand"), ebene=3)
         k_g = beiwert_k_g(p, self.id, e["D_max"], e[self.stelle.beton.eingabename("f_ck")])
         k_r = herleitung.k_r(p, w, psi, g.d, k_g, ix=STUETZE,
                              titel="Beiwert für Bauteilgrösse, Plattenrotation und Grösstkorn")
@@ -341,7 +346,7 @@ class Stuetzenrechnung:
         tau_cd = w.wert("tau_cd", tau.symbol, tau.groesse, 4)
         V_Rd_c = herleitung.widerstand(p, w, g.innen, ix=STUETZE, k_r=k_r, tau_cd=tau_cd,
                                        d_v=g.d_v, u=g.u,
-                                       titel="Durchstanzwiderstand ohne Durchstanzbewehrung",
+                                       titel=T("Durchstanzwiderstand ohne Durchstanzbewehrung"),
                                        referenz="SIA 262:2025, 4.3.6.3.1", ergebnis=ergebnis)
         return Widerstand(rotationen, psi, k_g, k_r, tau_cd, V_Rd_c)
 
@@ -377,7 +382,7 @@ class Stuetzenrechnung:
             else:
                 vorlage = rf"@h - @c - @phi_{aussen.value} - \frac{{@phi_{k}}}{{2}}"
             hoehen[r] = w.laenge(f"d_{k}", f"d_{k}", si[r])
-            lage = "äusseren" if r is aussen else "inneren"
+            lage = T("äusseren") if r is aussen else "inneren"
             p.formel(hoehen[r], vorlage, {"h": e["h"], "c": e["c"], "phi_x": e["phi_x"],
                                           "phi_y": e["phi_y"]},
                      titel=f"Statische Höhe der Lage in {k} ({'aussen' if r is aussen else 'innen'})",
@@ -399,7 +404,7 @@ class Stuetzenrechnung:
         wie an jedem Schnitt.
         """
         f = self.stelle.flaeche
-        p.titel("Nachweisschnitt", ebene=3)
+        p.titel(T("Nachweisschnitt"), ebene=3)
         formel = f.umfang(e, d_v, a)
         if formel is not None:
             u_0 = w.laenge("u_0", "u_0", formel.wert, stellen=0)
@@ -434,31 +439,31 @@ class Stuetzenrechnung:
 class Durchstanzen(Stuetzenrechnung, Nachweis):
     """Der Durchstanznachweis an einer Durchstanzstelle -- siehe Dateikopf."""
 
-    THEMA = "Durchstanzen"
+    THEMA = T("Durchstanzen")
     ART = "DS"
-    LANGNAME = "Durchstanzen"
+    LANGNAME = T("Durchstanzen")
 
     def __init__(self, stelle: Durchstanzstelle) -> None:
         self.stelle = stelle
         basis = f"{stelle.id}.nachweis.durchstanzen"
         self.d_ohne: WertDef = grad_def(
             f"{basis}.ohne.erfuellungsgrad", r"\alpha_{eff,DS}",
-            "Erfüllungsgrad Durchstanzen ohne Durchstanzbewehrung", "SIA 262:2025, 4.3.6.3")
+            T("Erfüllungsgrad Durchstanzen ohne Durchstanzbewehrung"), "SIA 262:2025, 4.3.6.3")
         # Die Grade mit Durchstanzbewehrung (4.3.6.5.1). Braucht es keine, oder
         # schlägt das Werkzeug keine vor, fällt kein Urteil, und der Kern setzt
         # sie unbeschränkt.
         self.d_mit: WertDef = grad_def(
             f"{basis}.mit.erfuellungsgrad", r"\alpha_{eff,DS,s}",
-            "Erfüllungsgrad der Durchstanzbewehrung", "SIA 262:2025, 4.3.6.5.2")
+            T("Erfüllungsgrad der Durchstanzbewehrung"), "SIA 262:2025, 4.3.6.5.2")
         self.d_verformung: WertDef = grad_def(
             f"{basis}.verformung.erfuellungsgrad", r"\alpha_{eff,DS,v}",
-            "Erfüllungsgrad Verformungsvermögen", "SIA 262:2025, 4.3.6.5.3")
+            T("Erfüllungsgrad Verformungsvermögen"), "SIA 262:2025, 4.3.6.5.3")
         self.d_diagonale: WertDef = grad_def(
             f"{basis}.diagonale.erfuellungsgrad", r"\alpha_{eff,DS,max}",
-            "Erfüllungsgrad erste Betondruckdiagonale", "SIA 262:2025, 4.3.6.5.8")
+            T("Erfüllungsgrad erste Betondruckdiagonale"), "SIA 262:2025, 4.3.6.5.8")
         self.d_aussen: WertDef = grad_def(
             f"{basis}.aussen.erfuellungsgrad", r"\alpha_{eff,DS,out}",
-            "Erfüllungsgrad ausserhalb der Durchstanzbewehrung oder des Stahlpilzes",
+            T("Erfüllungsgrad ausserhalb der Durchstanzbewehrung oder des Stahlpilzes"),
             "SIA 262:2025, 4.3.6.5.10; 4.3.6.6.2")
         # Je Plattenbereich der Grad an seiner Stufe; wo sie keinen Schnitt
         # hat, fällt kein Urteil.
@@ -482,7 +487,8 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
                                           *(d for x in self.d_stufenleisten.values() for d in x),
                                           *([self.d_weg] if stelle.bereiche else [])],
                          bezuege=bezuege,
-                         titel=f"Durchstanzen – {stelle.name}", referenz="SIA 262:2025, 4.3.6",
+                         titel=T("Durchstanzen – {stelle.name}", stelle=stelle),
+                         referenz="SIA 262:2025, 4.3.6",
                          abschnitt=stelle.abschnitt)
 
     @property
@@ -516,9 +522,11 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
             v.zeile(p, ziel)
             leisten = None
             if v.erfuellt or not stufenleisten.moeglich(st.bereich):
-                urteil = self.urteil(ziel, st.wo, v,
-                                     f"V_d = {sw.V.formatiert()} kN {'≤' if v.erfuellt else '>'} "
-                                     f"V_Rd,c = {sw.V_Rd_c.formatiert()} kN an der Stufe.")
+                kraefte = {"V_d": sw.V.formatiert(), "V_Rd": sw.V_Rd_c.formatiert()}
+                text = (T("V_d = {V_d} kN ≤ V_Rd,c = {V_Rd} kN an der Stufe.", **kraefte)
+                        if v.erfuellt else
+                        T("V_d = {V_d} kN > V_Rd,c = {V_Rd} kN an der Stufe.", **kraefte))
+                urteil = self.urteil(ziel, st.wo, v, text)
                 urteile.append(urteil)
                 ohne_eigene.append(urteil)
             else:
@@ -535,16 +543,20 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
             return [], None
         ws = g.netz.schnitt(r.psi.groesse.si, r.k_g.groesse.si, r.tau_cd.groesse.si)
         if ws is None:
-            p.titel(f"Schnitt {weg.NAME}", ebene=3)
+            p.titel(T("Schnitt {weg.NAME}", weg=weg), ebene=3)
             p.text(g.netz.warum_keiner)
             return [], None
         V, V_Rd_c = self._weg_schreiben(e, p, w, g, r, ws)
         v = Vergleich(V, V_Rd_c)
         v.bedingung(p, f"Querkraft gegen den Widerstand am Schnitt {weg.NAME}")
         v.zeile(p, self.d_weg)
-        urteil = self.urteil(self.d_weg, f"am Schnitt {weg.NAME}", v,
-                             f"V_d = {V.formatiert()} kN {'≤' if v.erfuellt else '>'} "
-                             f"V_Rd,c = {V_Rd_c.formatiert()} kN am Schnitt {weg.NAME}.")
+        urteil = self.urteil(self.d_weg, T("am Schnitt {weg.NAME}", weg=weg), v,
+                             T("V_d = {v_formatiert} kN {if_v_erfuellt_else} V_Rd,c = "
+                               "{v_rd_c_formatiert} kN am Schnitt {weg.NAME}.",
+                               v_formatiert=V.formatiert(), if_v_erfuellt_else='≤' if v.erfuellt
+                               else '>',
+                               v_rd_c_formatiert=V_Rd_c.formatiert(),
+                               weg=weg))
         return [urteil], Wegbefund(ws, V_Rd_c.groesse.si)
 
     def _platz(self, e: Eingaben, g: Stuetzenschnitt) -> mit_bewehrung.Platz:
@@ -574,16 +586,16 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
             return
         wo = satzanfang(aufgezaehlt(offen))
         system = self.stelle.system.regeln
-        p.hinweis(f"{wo} zählen die {system.LEISTEN} an der Stütze nicht, und eigene schlägt das "
-                  f"Werkzeug dort noch nicht vor." if an_der_stuetze else
-                  f"{wo} schlägt das Werkzeug noch keine Durchstanzbewehrung vor.")
+        p.hinweis(T("{wo} zählen die {system.LEISTEN} an der Stütze nicht, und eigene schlägt das"
+                    " Werkzeug dort noch nicht vor.", wo=wo, system=system) if an_der_stuetze else
+                  T("{wo} schlägt das Werkzeug noch keine Durchstanzbewehrung vor.", wo=wo))
 
     # -- Rechnen ------------------------------------------------------------
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
         s, f = self.stelle, self.stelle.flaeche
         w = Zwischenwerte(self.id)
-        p.titel("Durchstanzen")
+        p.titel(T("Durchstanzen"))
         p.erklaerung(
             f"{f.lage.beschriftung} einer {s.plattenart.beschriftung}. Die Querkraft "
             f"fliesst im Bereich der gestützten Fläche auf einen Kegel zu; ohne "
@@ -593,7 +605,8 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
         g = self._schnitt(e, p, w, e.g("V_d").si)
         p.titel("Bemessungswert der Querkraft", ebene=3)
         V_d = herleitung.querkraft(p, w, e, g.innen, ix=STUETZE,
-                                   titel_last=f"{s.plattenart.last} innerhalb des Nachweisschnitts",
+                                   titel_last=T("{s.plattenart.last} innerhalb des "
+                                                "Nachweisschnitts", s=s),
                                    titel="Bemessungswert der Querkraft im Nachweisschnitt")
         r = self._widerstand(e, p, w, g, e["V_d"])
         psi, V_Rd_c = r.psi, r.V_Rd_c
@@ -612,7 +625,7 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
             # Ohne Stützenkraft ist nichts durchzustanzen -- bis 2026-11-19 stand
             # eine frische Stelle als «erfüllt, ∞» in der Zusammenfassung.
             p.text(OHNE_EINWIRKUNG)
-            return Ausfuehrung({}, [self.urteil(self.d_ohne, "ohne Durchstanzbewehrung",
+            return Ausfuehrung({}, [self.urteil(self.d_ohne, T("ohne Durchstanzbewehrung"),
                                                 UNBESCHRAENKT, OHNE_EINWIRKUNG)], befund)
         p.hinweis(EINZELLASTEN)
         v = Vergleich(V_d, V_Rd_c)
@@ -636,21 +649,21 @@ class Durchstanzen(Stuetzenrechnung, Nachweis):
                                replace(befund, leisten=leisten, pilz=pilz, platz=platz))
         alle = v.erfuellt and all(u.erfuellt for u in weitere)
         if not alle and not f.vorschlag:
-            p.hinweis(f"Für {f.lage.mehrzahl} schlägt das Werkzeug noch keine "
-                      f"Durchstanzbewehrung vor.")
+            p.hinweis(T("Für {f.lage.mehrzahl} schlägt das Werkzeug noch keine "
+                        "Durchstanzbewehrung vor.", f=f))
         elif not alle:
             self._ohne_eigene(p, ohne_eigene, an_der_stuetze=False)
         elif psi.groesse.si <= ROTATION_MINDEST:
             p.hinweis(
-                f"ψ = {psi.formatiert()} ≤ {ROTATION_MINDEST:.3f}: das Verformungsvermögen ist "
-                f"ohne Durchstanzbewehrung nach Gleichung (67) nicht nachgewiesen – sonst "
-                f"sind die aufgezwungenen Verformungen nach 4.1.2 zu berücksichtigen "
-                f"(4.3.6.1.2).")
+                T("ψ = {psi_formatiert} ≤ {ROTATION_MINDEST:.3f}: das Verformungsvermögen ist "
+                  "ohne Durchstanzbewehrung nach Gleichung (67) nicht nachgewiesen – sonst sind "
+                  "die aufgezwungenen Verformungen nach 4.1.2 zu berücksichtigen (4.3.6.1.2).",
+                  psi_formatiert=psi.formatiert(), ROTATION_MINDEST=ROTATION_MINDEST))
         if alle:
-            p.hinweis("Ohne Durchstanzbewehrung, die Bedingung (67) erfüllt, braucht es eine "
-                      "Sicherung gegen Totaleinsturz nach 4.3.6.7 (4.3.6.1.3).")
+            p.hinweis(T("Ohne Durchstanzbewehrung, die Bedingung (67) erfüllt, braucht es eine "
+                        "Sicherung gegen Totaleinsturz nach 4.3.6.7 (4.3.6.1.3)."))
         urteil = self.urteil(
-            self.d_ohne, "ohne Durchstanzbewehrung", v,
+            self.d_ohne, T("ohne Durchstanzbewehrung"), v,
             f"V_d = {V_d.formatiert()} kN {'≤' if v.erfuellt else '>'} "
             f"V_Rd,c = {V_Rd_c.formatiert()} kN.")
         return Ausfuehrung(an_stufen.werte, [urteil, *weitere], befund)

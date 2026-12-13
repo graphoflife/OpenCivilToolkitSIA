@@ -1,5 +1,5 @@
 ---
-erzeugt: a8d7ba9d7a11
+erzeugt: ce13821ddba5
 art: modul
 tags: [modul]
 ---
@@ -167,7 +167,7 @@ Der Grundbruchwiderstand N_Rd je Kombination, gegen N_Ed gehalten. Die
 Faktoren, die nicht an der Last hängen, werden einmal gerechnet; die
 Lastneigung je Kombination.
 
-- `THEMA = 'Grundbruch'`
+- `THEMA = T('Grundbruch')`
 - `ART = 'GB'`
 - `FELD = 'grundbruch'`
 - `BODEN = {Verhalten.DRAINIERT: ('phi_eff', 'c_eff', 'gamma', 'gamma_auftrieb')…`
@@ -244,7 +244,7 @@ die Spalte der Kohäsion.
 - `KAP_GELAENDE = 'Kap. 9.2.15'`
 - `KAP_SOHLE = 'Kap. 9.2.16'`
 - `KAP_UNDRAINIERT = 'Kap. 9.2.17'`
-- `SPALTEN = (('c', 'Kohäsion'), ('q', 'Seitliche Auflast'), ('g', 'Gewicht Gleitk…` – Die Spalten der Tragfähigkeitsformel, wie die Zusammenfassung sie zeigt.
+- `SPALTEN = (('c', T('Kohäsion')), ('q', T('Seitliche Auflast')), ('g', T('Gewich…` – Die Spalten der Tragfähigkeitsformel, wie die Zusammenfassung sie zeigt.
 - `IN_GRAD = {'theta': GRAD, 'alpha': GRAD}` – Die Winkel, die als Zahl in Grad in einen Faktor eingehen (Dateikopf, «Winkel»).
 
 ## Braucht
@@ -254,6 +254,7 @@ die Spalte der Kohäsion.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.tragfaehigkeit]]

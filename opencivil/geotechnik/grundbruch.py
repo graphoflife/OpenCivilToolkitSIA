@@ -62,6 +62,7 @@ from opencivil.core.einheiten import GRAD, KPA, M, Groesse
 from opencivil.core.latex import Mathe, Zelle, als_text, angabe, bedingung
 from opencivil.core.nachweis import Fallausgang
 from opencivil.core.protokoll import Protokoll, TabellenBlock, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.geotechnik.fundament import MIT_GAMMA_R_EINS, Fundamentnachweis, Kombination
 from opencivil.geotechnik.tragfaehigkeit import KAP_FAKTOREN, tragfaehigkeitsfaktoren
@@ -82,7 +83,7 @@ KAP_SOHLE = "Kap. 9.2.16"
 KAP_UNDRAINIERT = "Kap. 9.2.17"
 
 #: Die Spalten der Tragfähigkeitsformel, wie die Zusammenfassung sie zeigt.
-SPALTEN = (("c", "Kohäsion"), ("q", "Seitliche Auflast"), ("g", "Gewicht Gleitkörper"))
+SPALTEN = (("c", T("Kohäsion")), ("q", T("Seitliche Auflast")), ("g", T("Gewicht Gleitkörper")))
 
 
 #: Die Winkel, die als Zahl in Grad in einen Faktor eingehen (Dateikopf, «Winkel»).
@@ -181,7 +182,7 @@ class Grundbruch(Fundamentnachweis):
     Lastneigung je Kombination.
     """
 
-    THEMA = "Grundbruch"
+    THEMA = T("Grundbruch")
     ART = "GB"
     FELD = "grundbruch"
     BODEN = {Verhalten.DRAINIERT: ("phi_eff", "c_eff", "gamma", "gamma_auftrieb"),
@@ -189,7 +190,7 @@ class Grundbruch(Fundamentnachweis):
     MASSE = ("q_Ed", "b", "L", "t1", "t", "alpha", "beta")
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        p.titel("Grundbruch")
+        p.titel(T("Grundbruch"))
         if e.g("gamma_R").si <= 1.0:
             p.annahme(MIT_GAMMA_R_EINS)
         if self.fundament.verhalten is Verhalten.UNDRAINIERT:
@@ -222,7 +223,7 @@ class Grundbruch(Fundamentnachweis):
         tan_phi = math.tan(phi.groesse.si)
 
         # -- Tragfähigkeitsfaktoren -------------------------------------------
-        p.titel("Tragfähigkeitsfaktoren", ebene=3)
+        p.titel(T("Tragfähigkeitsfaktoren"), ebene=3)
         N_q, N_c = tragfaehigkeitsfaktoren(p, werte, phi)
         n_q = N_q.groesse.si
         N_g = werte.zahl("N_gamma", r"N_{\gamma}", 1.8 * (n_q - 1.0) * tan_phi,
@@ -249,9 +250,9 @@ class Grundbruch(Fundamentnachweis):
                        r" \tan @phi}", {"b": b, "phi": phi},
                  titel="Tiefe des Gleitkörpers", referenz=KAP_FORMEL,
                  name="Tiefe des Gleitkörpers")
-        p.annahme("Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es "
-                  "voraussetzt (Kap. 9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, "
-                  "vorsichtig gemittelte Werte über die Schichten, die der Bruch erfasst.")
+        p.annahme(T("Der Boden ist bis H_Gl unter der Sohle einheitlich, wie das Buch es "
+                    "voraussetzt (Kap. 9.2.10). Bei Schichten erlaubt SIA 267:2013, 8.4.4.1, "
+                    "vorsichtig gemittelte Werte über die Schichten, die der Bruch erfasst."))
         sigma0, gamma_G, grundwasser = self._grundwasser(e, p, werte, H_gl)
 
         # -- Korrekturfaktoren --------------------------------------------------
@@ -321,8 +322,8 @@ class Grundbruch(Fundamentnachweis):
                  empirisch=IN_GRAD, titel="Sohlneigungsfaktor des Gleitkörpergewichts",
                  referenz=KAP_SOHLE,
                  name="Sohlneigungsfaktor b_γ")
-        p.annahme("b_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht "
-                  "tan α; die Tabelle und die Formel für b_q rechnen mit tan φ.")
+        p.annahme(T("b_γ mit tan φ wie in Tabelle 9.2.18 – im Text des Kapitels steht tan α; die "
+                    "Tabelle und die Formel für b_q rechnen mit tan φ."))
 
         # Für das Gleitkörpergewicht gilt g_q (siehe oben), darum zweimal derselbe Wert.
         spalten = {"c": Spalte("c", N_c, s_c, d_c, g_c, b_c),
@@ -342,8 +343,8 @@ class Grundbruch(Fundamentnachweis):
         gamma, gamma_a = e["gamma"], e["gamma_auftrieb"]
         sigma0_def = ("sigma_v0", r"\sigma_{v,0}", "Überlagerung auf Höhe der Sohle")
         if t1.groesse.si <= t.groesse.si:
-            lage = ("Lage 1: Grundwasser über der Sohle" if t1.groesse.si < t.groesse.si
-                    else "Lage 2: Grundwasser auf Höhe der Sohle")
+            lage = (T("Lage 1: Grundwasser über der Sohle") if t1.groesse.si < t.groesse.si
+                    else T("Lage 2: Grundwasser auf Höhe der Sohle"))
             sigma0 = werte.wert(sigma0_def[0], sigma0_def[1], Groesse.aus_si(
                 gamma.groesse.si * t1.groesse.si
                 + gamma_a.groesse.si * (t.groesse.si - t1.groesse.si) + q.groesse.si, KPA),
@@ -365,14 +366,14 @@ class Grundbruch(Fundamentnachweis):
                  titel="Überlagerung auf Höhe der Sohle, Grundwasser tiefer",
                  referenz=KAP_GRUNDWASSER, name="Überlagerung auf Höhe der Sohle")
         tief = t1.groesse.si - t.groesse.si
-        T = werte.wert("T_w", "T", Groesse.aus_si(tief, M), 2,
-                       "Abstand des Grundwasserspiegels unter der Sohle")
-        p.formel(T, r"@t1 - @t", {"t1": t1, "t": t},
+        T_w = werte.wert("T_w", "T", Groesse.aus_si(tief, M), 2,
+                         "Abstand des Grundwasserspiegels unter der Sohle")
+        p.formel(T_w, r"@t1 - @t", {"t1": t1, "t": t},
                  titel="Abstand des Grundwassers unter der Sohle", referenz=KAP_GRUNDWASSER,
                  name="Abstand des Grundwassers unter der Sohle")
         if tief >= H_gl.groesse.si:
-            lage = "Lage 3: Grundwasser tiefer als der Gleitkörper"
-            p.gleichung(bedingung(angabe(T), r"\ge", angabe(H_gl), True),
+            lage = T("Lage 3: Grundwasser tiefer als der Gleitkörper")
+            p.gleichung(bedingung(angabe(T_w), r"\ge", angabe(H_gl), True),
                         titel=lage)
             gamma_G = werte.wert("gamma_G", r"\gamma_G", gamma.groesse, 1,
                                  "Raumlast im Gleitkörper")
@@ -380,12 +381,12 @@ class Grundbruch(Fundamentnachweis):
                      titel="Raumlast im Gleitkörper, über dem Wasser",
                      referenz=KAP_GRUNDWASSER, name="Raumlast im Gleitkörper")
             return sigma0, gamma_G, lage
-        lage = "Grundwasser im Gleitkörper, unter der Sohle"
-        p.gleichung(bedingung(angabe(T), r"\ge", angabe(H_gl), False),
+        lage = T("Grundwasser im Gleitkörper, unter der Sohle")
+        p.gleichung(bedingung(angabe(T_w), r"\ge", angabe(H_gl), False),
                     titel=lage)
-        p.annahme("Der Grundwasserspiegel liegt im Gleitkörper (T < H). Das Kapitel "
-                  "verlangt dafür eine Stabilitätsberechnung; gerechnet wird mit γ' wie in "
-                  "Lage 2, auf der sicheren Seite.")
+        p.annahme(T("Der Grundwasserspiegel liegt im Gleitkörper (T < H). Das Kapitel verlangt "
+                    "dafür eine Stabilitätsberechnung; gerechnet wird mit γ' wie in Lage 2, auf "
+                    "der sicheren Seite."))
         gamma_G = werte.wert("gamma_G", r"\gamma_G", gamma_a.groesse, 1,
                              "Raumlast im Gleitkörper")
         p.formel(gamma_G, "@gamma_a", {"gamma_a": gamma_a},
@@ -408,16 +409,16 @@ class Grundbruch(Fundamentnachweis):
                           spalten: Dict[str, Spalte], *, sigma0: Wert,
                           gamma_G: Wert) -> Fallergebnis:
         werte = Zwischenwerte(f"{self.id}.{k.kennung}")
-        p.titel(f"Grundbruch – {k.name}", ebene=3)
+        p.titel(T("Grundbruch – {k.name}", k=k), ebene=3)
         phi, c, b, L, alpha = e["phi_eff"], e["c_eff"], e["b"], e["L"], e["alpha"]
         tan_phi = math.tan(phi.groesse.si)
-        N = werte.kraft("N_Ed", "N_{Ed}", k.N_Ed.si, "Einwirkung normal zur Sohle")
-        T = werte.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, "Einwirkung in der Sohle")
+        N = werte.kraft("N_Ed", "N_{Ed}", k.N_Ed.si, T("Einwirkung normal zur Sohle"))
+        T_Ed = werte.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, "Einwirkung in der Sohle")
         erg = Fallergebnis(kombination=k, delta_R=math.atan2(k.T_Ed.si, k.N_Ed.si))
 
         delta = werte.wert("delta_R", r"\delta_R", Groesse.aus_si(erg.delta_R, GRAD), 1,
                            "Neigung der Last")
-        p.formel(delta, r"\arctan\frac{@T}{@N}", {"T": T, "N": N}, titel="Neigung der Last",
+        p.formel(delta, r"\arctan\frac{@T}{@N}", {"T": T_Ed, "N": N}, titel="Neigung der Last",
                  referenz=KAP_LAST, name="Neigung der Last")
 
         nenner = N.groesse.si + b.groesse.si * L.groesse.si * c.groesse.si / tan_phi
@@ -427,7 +428,7 @@ class Grundbruch(Fundamentnachweis):
                          stellen=2)
         p.formel(i_q, r"\left[1 - \frac{0.5 \cdot @T}{@N + @b \cdot @L \cdot @c \cdot "
                       r"\cot @phi}\right]^{5}",
-                 {"T": T, "N": N, "b": b, "L": L, "c": c, "phi": phi},
+                 {"T": T_Ed, "N": N, "b": b, "L": L, "c": c, "phi": phi},
                  titel="Lastneigungsfaktor der seitlichen Auflast", referenz=KAP_LAST,
                  name="Lastneigungsfaktor i_q")
         N_q = spalten["q"].N
@@ -442,13 +443,13 @@ class Grundbruch(Fundamentnachweis):
                          "Lastneigungsfaktor des Gleitkörpergewichts", stellen=2)
         p.formel(i_g, r"\left[1 - \frac{\left(0.7 - \frac{@alpha}{450^\circ}\right) \cdot @T}"
                       r"{@N + @b \cdot @L \cdot @c \cdot \cot @phi}\right]^{5}",
-                 {"alpha": alpha, "T": T, "N": N, "b": b, "L": L, "c": c, "phi": phi},
+                 {"alpha": alpha, "T": T_Ed, "N": N, "b": b, "L": L, "c": c, "phi": phi},
                  titel="Lastneigungsfaktor des Gleitkörpergewichts", referenz=KAP_LAST,
                  name="Lastneigungsfaktor i_γ")
         if roh_q < 0.0 or roh_g < 0.0:
-            p.annahme("Ist die Klammer eines Lastneigungsfaktors kleiner als null, gilt null: "
-                      "die Last ist so stark geneigt, dass die Auflast oder das Gewicht des "
-                      "Gleitkörpers nichts mehr trägt.")
+            p.annahme(T("Ist die Klammer eines Lastneigungsfaktors kleiner als null, gilt null: "
+                        "die Last ist so stark geneigt, dass die Auflast oder das Gewicht des "
+                        "Gleitkörpers nichts mehr trägt."))
         erg.i = {"c": i_c.groesse.si, "q": i_q.groesse.si, "g": i_g.groesse.si}
 
         # Zahl und Formel aus denselben Spalten (siehe Spalte).
@@ -529,7 +530,7 @@ class Grundbruch(Fundamentnachweis):
         spalte = Spalte("c", N_c, s_c, d_c, g_c, b_c)
         befund = Grundbruchbefund(
             undrainiert=True, spalten={"c": spalte},
-            grundwasser="Grundwasser ohne Einfluss: undrainiert, totale Spannungen")
+            grundwasser=T("Grundwasser ohne Einfluss: undrainiert, totale Spannungen"))
         for k in self.kombinationen:
             befund.ergebnisse.append(self._undrainierter_fall(e, p, k, spalte, sigma0))
         return befund
@@ -537,10 +538,10 @@ class Grundbruch(Fundamentnachweis):
     def _undrainierter_fall(self, e: Eingaben, p: Protokoll, k: Kombination,
                             spalte: Spalte, sigma0: Wert) -> Fallergebnis:
         werte = Zwischenwerte(f"{self.id}.{k.kennung}")
-        p.titel(f"Grundbruch – {k.name}", ebene=3)
+        p.titel(T("Grundbruch – {k.name}", k=k), ebene=3)
         s_u, b, L = e["s_u_d"], e["b"], e["L"]
-        N = werte.kraft("N_Ed", "N_{Ed}", k.N_Ed.si, "Einwirkung normal zur Sohle")
-        T = werte.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, "Einwirkung in der Sohle")
+        N = werte.kraft("N_Ed", "N_{Ed}", k.N_Ed.si, T("Einwirkung normal zur Sohle"))
+        T_Ed = werte.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, "Einwirkung in der Sohle")
         erg = Fallergebnis(kombination=k, delta_R=math.atan2(k.T_Ed.si, k.N_Ed.si))
         x = k.T_Ed.si / (s_u.groesse.si * b.groesse.si * L.groesse.si)
         if x > 1.0:
@@ -554,7 +555,7 @@ class Grundbruch(Fundamentnachweis):
         i_c = werte.zahl("i_c", "i_c", 0.5 - 0.5 * math.sqrt(1.0 - x),
                          "Lastneigungsfaktor, undrainiert", stellen=2)
         p.formel(i_c, r"0.5 - \frac{1}{2} \sqrt{1 - \frac{@T}{@s_u \cdot @b \cdot @L}}",
-                 {"T": T, "s_u": s_u, "b": b, "L": L},
+                 {"T": T_Ed, "s_u": s_u, "b": b, "L": L},
                  titel="Lastneigungsfaktor, undrainiert", referenz=KAP_UNDRAINIERT,
                  name="Lastneigungsfaktor i_c")
         erg.i = {"c": i_c.groesse.si}
@@ -671,5 +672,5 @@ def faktortabelle(befund: Grundbruchbefund) -> TabellenBlock:
     kopf: List[Zelle] = []
     for _, titel in SPALTEN:
         kopf += [titel, ""]
-    return TabellenBlock(kopf=kopf, zeilen=zeilen, titel="Tragfähigkeitsfaktoren",
+    return TabellenBlock(kopf=kopf, zeilen=zeilen, titel=T("Tragfähigkeitsfaktoren"),
                          ausrichtung="lrlrlr")

@@ -1,5 +1,5 @@
 ---
-erzeugt: 545e15240dec
+erzeugt: 787c8a52a052
 art: modul
 tags: [modul]
 ---
@@ -227,6 +227,7 @@ In jeder Tiefe \|V\| gegen V_Rd – massgebend die knappste.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.pfahl.innen]]

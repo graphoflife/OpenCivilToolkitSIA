@@ -30,13 +30,15 @@ import math
 from bisect import bisect_right
 from typing import List, Sequence, Tuple
 
+from opencivil.core.sprache import T
+
 KAP_RUHEDRUCK = "Kap. 2.7"
 KAP_LASTTRANSPORT = "Kap. 12.4, Bild 12.3"
-KAP_SPITZE = "Kap. 12.5, Bild 12.4"
-KAP_SPITZE_UNDRAINIERT = "Kap. 12.5, Bild 12.5"
+KAP_SPITZE = T("Kap. 12.5, Bild 12.4")
+KAP_SPITZE_UNDRAINIERT = T("Kap. 12.5, Bild 12.5")
 KAP_MANTEL = "Kap. 12.5"
 KAP_ABSCHEREN = "Kap. 9.2.7, 12.5"
-KAP_FEDERN = "Kap. 12.8, Bild 12.9"
+KAP_FEDERN = T("Kap. 12.8, Bild 12.9")
 KAP_QUER = "Kap. 12.10, Bild 12.14"
 KAP_ERDDRUCK = "Kap. 9.3.5"
 KAP_ERDDRUCK_UNDRAINIERT = "Kap. 9.3.6"

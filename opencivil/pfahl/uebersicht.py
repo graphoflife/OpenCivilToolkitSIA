@@ -15,6 +15,7 @@ from typing import Dict, List, Optional
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, Zelle, als_text, angabe
 from opencivil.core.protokoll import GleichungBlock, TabellenBlock
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.pfahl.aussen import Aussenbefund
 from opencivil.pfahl.innen import Innenbefund
@@ -35,7 +36,7 @@ def angaben(pfahl: Pfahl, werte: Dict[str, Wert]) -> GleichungBlock:
     return GleichungBlock(
         latex=(r"\begin{aligned} & " + r" \qquad ".join(oben) + r" \\ & "
                + r" \qquad ".join(unten) + r" \end{aligned}"),
-        titel="Angaben zum Pfahl")
+        titel=T("Angaben zum Pfahl"))
 
 
 def widerstandstabelle(aussen: Optional[Aussenbefund],
@@ -47,16 +48,16 @@ def widerstandstabelle(aussen: Optional[Aussenbefund],
     zeilen: List[List[Zelle]] = []
     if aussen is not None:
         if not aussen.aus_versuch:
-            zeilen += [["Mantel", Mathe("R_{s,k}"), kn(aussen.R_s), kn(aussen.R_s)],
-                       ["Fuss", Mathe("R_{b,k}"), kn(aussen.R_b), kn(None)]]
-        zeilen += [["Äusserer, charakteristisch", Mathe("R_{a,k}"), kn(aussen.R_ak),
+            zeilen += [[T("Mantel"), Mathe("R_{s,k}"), kn(aussen.R_s), kn(aussen.R_s)],
+                       [T("Fuss"), Mathe("R_{b,k}"), kn(aussen.R_b), kn(None)]]
+        zeilen += [[T("Äusserer, charakteristisch"), Mathe("R_{a,k}"), kn(aussen.R_ak),
                     kn(aussen.R_ak_zug)],
-                   ["Äusserer, Bemessungswert", Mathe("R_{a,d}"), kn(aussen.R_ad),
+                   [T("Äusserer, Bemessungswert"), Mathe("R_{a,d}"), kn(aussen.R_ad),
                     kn(aussen.R_ad_zug)]]
     if innen is not None:
-        zeilen += [["Querschnitt", Mathe("R_{mat,d}"), kn(innen.R_mat), kn(innen.R_mat_zug)],
-                   ["Innerer, Bemessungswert", Mathe("R_{i,d}"), kn(innen.R_id),
+        zeilen += [[T("Querschnitt"), Mathe("R_{mat,d}"), kn(innen.R_mat), kn(innen.R_mat_zug)],
+                   [T("Innerer, Bemessungswert"), Mathe("R_{i,d}"), kn(innen.R_id),
                     kn(innen.R_id_zug)]]
-    return TabellenBlock(kopf=["Widerstand", "", Mathe(r"\text{Druck}\ [\mathrm{kN}]"),
+    return TabellenBlock(kopf=[T("Widerstand"), "", Mathe(T(r"\text{{Druck}}\ [\mathrm{{kN}}]")),
                                Mathe(r"\text{Zug}\ [\mathrm{kN}]")],
-                         zeilen=zeilen, titel="Widerstände", ausrichtung="llrr")
+                         zeilen=zeilen, titel=T("Widerstände"), ausrichtung="llrr")

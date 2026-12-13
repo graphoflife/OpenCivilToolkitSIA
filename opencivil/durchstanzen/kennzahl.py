@@ -51,7 +51,7 @@ from typing import Callable, Dict, Optional, Tuple, Union
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import KN, Groesse
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.durchstanzen import herleitung, weg
 from opencivil.durchstanzen.herleitung import STUETZE
 from opencivil.durchstanzen.nachweis import Stuetzenrechnung, Stuetzenschnitt, Widerstand
@@ -73,7 +73,7 @@ Stütze."""
 class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
     """Die Kennzahl einer Durchstanzstelle -- siehe Dateikopf."""
 
-    THEMA = "Durchstanzen"
+    THEMA = T("Durchstanzen")
 
     def __init__(self, stelle: Durchstanzstelle) -> None:
         self.stelle = stelle
@@ -82,12 +82,12 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
         dazu = self.anlegen(basis)
         # Am Schnittpunkt heisst sie, weil der Nachweis daneben sein eigenes
         # V_Rd,c zeigt, mit ψ aus der eingegebenen Kraft.
-        dazu("V_Rd_c", r"V_{Rd,c}", KN, "Durchstanzwiderstand am Schnittpunkt",
-             "Durchstanzwiderstand am Schnittpunkt",
-             "die grösste Querkraft im Nachweisschnitt ohne Durchstanzbewehrung, mit ψ aus "
-             "derselben Stützenkraft" if self.stufe is Naeherungsstufe.ZWEI else
-             f"die grösste Querkraft im Nachweisschnitt ohne Durchstanzbewehrung; ψ hängt in "
-             f"{self.stufe.beschriftung} nicht von der Stützenkraft ab",
+        dazu("V_Rd_c", r"V_{Rd,c}", KN, T("Durchstanzwiderstand am Schnittpunkt"),
+             T("Durchstanzwiderstand am Schnittpunkt"),
+             T("die grösste Querkraft im Nachweisschnitt ohne Durchstanzbewehrung, mit ψ aus "
+               "derselben Stützenkraft") if self.stufe is Naeherungsstufe.ZWEI else
+             T("die grösste Querkraft im Nachweisschnitt ohne Durchstanzbewehrung; ψ hängt in "
+               "{self.stufe.beschriftung} nicht von der Stützenkraft ab", self=self),
              referenz="SIA 262:2025, 4.3.6.3.1")
         bezuege = [Eingabebezug(n, stelle.id_von(n)) for n in stelle.eingaben()
                    if n not in NUR_IM_NACHWEIS]
@@ -100,7 +100,7 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
         w = Zwischenwerte(self.id)
-        p.titel("Durchstanzwiderstand am Schnittpunkt")
+        p.titel(T("Durchstanzwiderstand am Schnittpunkt"))
         p.erklaerung(
             "Wie viel Querkraft der Schnitt um die Stütze ohne Durchstanzbewehrung trägt, "
             "gleich welche Einwirkung es gibt: dort, wo die Querkraft so gross ist wie der "
@@ -134,7 +134,7 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
         p.titel("Querkraft im Nachweisschnitt am Schnittpunkt", ebene=3)
         V = herleitung.querkraft(
             p, w, e, g.innen, ix=STUETZE, V_d=V_d,
-            titel_last=f"{self.stelle.plattenart.last} innerhalb des Nachweisschnitts",
+            titel_last=T("{self.stelle.plattenart.last} innerhalb des Nachweisschnitts", self=self),
             titel="Querkraft im Nachweisschnitt, so gross wie V_Rd,c" if massgebend is None
             else "Querkraft im Nachweisschnitt um die Stütze")
         for st in g.stufen:
@@ -144,11 +144,11 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur):
             if ws is not None:
                 self._weg_schreiben(e, p, w, g, r, ws, V_d=V_d)
             else:
-                p.titel(f"Schnitt {weg.NAME}", ebene=3)
+                p.titel(T("Schnitt {weg.NAME}", weg=weg), ebene=3)
                 p.text(g.netz.warum_keiner)
         if massgebend is None:
             return {definition.id: r.V_Rd_c.groesse}
-        p.titel("Durchstanzwiderstand am Schnittpunkt", ebene=3)
+        p.titel(T("Durchstanzwiderstand am Schnittpunkt"), ebene=3)
         kennzahl = definition.belegen(Groesse.aus_si(V.groesse.si, definition.einheit))
         # Der Name steht fest: aus dem Titel würde er mit dem Ort des
         # Schnittpunkts länger als 100 Zeichen, und die Formelsammlung brach

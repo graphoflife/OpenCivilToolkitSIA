@@ -62,6 +62,7 @@ from opencivil.boeschung.verfahren import Teilfaktoren, festigkeit
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.geotechnik.verhalten import Verhalten
 from opencivil.stabwerk.system import Meldung
@@ -74,7 +75,7 @@ KAP_HANG_ALLGEMEIN = "Buch, Kap. 9.1.8 und 9.1.9"
 DELTA_X = 1.0
 
 #: Wie der Fall des Nachweises heisst: der Hang hat nur diesen einen.
-NAME = "Hang"
+NAME = T("Hang")
 
 #: Worauf die Ersatzkraft im Hang wirkt -- statt der Annahme der gezeichneten Böschung.
 ANNAHME_BEBEN = ("Im Erdbeben trägt die Lamelle waagrecht die Ersatzkraft A = k_h · G_k, hangabwärts: ihr "
@@ -111,9 +112,10 @@ class Hangwasser(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Hangwasser.OHNE: "Der Hang ist trocken – oder das Wasser steht tiefer als die Gleitfläche",
-                Hangwasser.HANGPARALLEL: "Das Wasser strömt parallel zum Hang, sein Spiegel t_w lotrecht "
-                                         "unter dem Gelände"}[self]
+        return {Hangwasser.OHNE: T("Der Hang ist trocken – oder das Wasser steht tiefer als die "
+                                   "Gleitfläche"),
+                Hangwasser.HANGPARALLEL: T("Das Wasser strömt parallel zum Hang, sein Spiegel t_w"
+                                           " lotrecht unter dem Gelände")}[self]
 
 
 @dataclass(frozen=True)
@@ -328,7 +330,7 @@ def lastfalltabelle(erg: Hangergebnis) -> tuple:
     def kraft(zeichen: str) -> Mathe:
         return Mathe(rf"{zeichen}\ [\mathrm{{kN/m}}]")
     kopf: List[Zelle] = [
-        *(["Lastfall"] if mehrere else []), kraft("G"), *([kraft("U")] if mit_u else []),
+        *([T("Lastfall")] if mehrere else []), kraft("G"), *([kraft("U")] if mit_u else []),
         *([kraft("A")] if beben else []), kraft("T"), kraft("N"), Mathe(r"c\ [\mathrm{kPa}]"),
         Mathe(r"\tan\varphi"), kraft("R"), Mathe("F")]
     zeilen = [[*([erg.lastfall(s)] if mehrere else []), Mathe(fest(s.G, 1)),

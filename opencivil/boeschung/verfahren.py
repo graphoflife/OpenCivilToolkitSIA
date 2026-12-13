@@ -97,6 +97,7 @@ from typing import List, Optional, Tuple
 from opencivil.boeschung.lamellen import Gleitkoerper, Lamelle
 from opencivil.boeschung.modell import Boden, Boeschungsart
 from opencivil.core.einheiten import EINHEITSLOS
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.geotechnik.verhalten import Verhalten
@@ -133,16 +134,17 @@ class Lamellenverfahren(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Lamellenverfahren.BISHOP: "Bishop", Lamellenverfahren.FELLENIUS: "Fellenius",
-                Lamellenverfahren.JANBU: "Janbu"}[self]
+        return {Lamellenverfahren.BISHOP: T("Bishop"), Lamellenverfahren.FELLENIUS: T("Fellenius"),
+                Lamellenverfahren.JANBU: T("Janbu")}[self]
 
     @property
     def erklaerung(self) -> str:
         return {
-            Lamellenverfahren.BISHOP: "Vereinfacht nach Bishop: die Lamellen stützen einander "
-                                      "waagrecht – meist genauer, F etwas grösser",
-            Lamellenverfahren.FELLENIUS: "Schwedische Methode: jede Lamelle für sich, ohne "
-                                         "Kräfte zwischen ihnen – einfacher, F meist etwas kleiner",
+            Lamellenverfahren.BISHOP: T("Vereinfacht nach Bishop: die Lamellen stützen einander "
+                                        "waagrecht – meist genauer, F etwas grösser"),
+            Lamellenverfahren.FELLENIUS: T("Schwedische Methode: jede Lamelle für sich, ohne "
+                                           "Kräfte zwischen ihnen – einfacher, F meist etwas "
+                                           "kleiner"),
             Lamellenverfahren.JANBU: "Vereinfacht nach Janbu: der Körper gleitet, ohne zu "
                                      "drehen, die Lamellen stützen einander waagrecht – für "
                                      "Gleitpolygone",
@@ -161,22 +163,24 @@ KREISVERFAHREN = (Lamellenverfahren.BISHOP, Lamellenverfahren.FELLENIUS)
 
 #: Die Zahlen des Nachweises, in der Maske die Kachel «Nachweis», in der Herleitung ein Kasten --
 #: γ_Q nur in der gezeichneten Böschung: die unendlich lange hat keine Lasten.
-VORGABEN = (Gruppe("Nachweis", lambda art: (
-    Feld("gamma_phi", r"\gamma_{\varphi}", EINHEITSLOS, "Partialfaktor des Reibungswinkels", 2,
-         TABELLE_1, beschriftung="Partialfaktor tan φ'", schritt=0.05,
-         hinweis="teilt tan φ'_k der drainierten Schichten"),
-    Feld("gamma_c", r"\gamma_c", EINHEITSLOS, "Partialfaktor der Kohäsion", 2, TABELLE_1,
-         beschriftung="Partialfaktor c'", schritt=0.05,
-         hinweis="teilt c'_k der drainierten Schichten"),
-    Feld("gamma_cu", r"\gamma_{cu}", EINHEITSLOS, "Partialfaktor der undrainierten Scherfestigkeit",
-         2, TABELLE_1, beschriftung="Partialfaktor s_u", schritt=0.05,
-         hinweis="teilt s_u,k der undrainierten Schichten"),
-    *((Feld("gamma_Q", r"\gamma_Q", EINHEITSLOS, "Lastbeiwert der veränderlichen Lasten", 2,
-            REFERENZ_GAMMA_Q, beschriftung="Lastbeiwert veränderlich", schritt=0.05,
-            hinweis="vervielfacht die veränderlichen Lasten; jeder Gleitkörper rechnet auch ohne "
-                    "sie, und das kleinere F zählt"),) if art is Boeschungsart.BELIEBIG else ()),
-    Feld("gamma_R", r"\gamma_R", EINHEITSLOS, "Widerstandsbeiwert des Geländebruchs", 2,
-         REFERENZ_GAMMA_R, beschriftung="Widerstandsbeiwert", schritt=0.05,
+VORGABEN = (Gruppe(T("Nachweis"), lambda art: (
+    Feld("gamma_phi", r"\gamma_{\varphi}", EINHEITSLOS, T("Partialfaktor des Reibungswinkels"), 2,
+         TABELLE_1, beschriftung=T("Partialfaktor tan φ'"), schritt=0.05,
+         hinweis=T("teilt tan φ'_k der drainierten Schichten")),
+    Feld("gamma_c", r"\gamma_c", EINHEITSLOS, T("Partialfaktor der Kohäsion"), 2, TABELLE_1,
+         beschriftung=T("Partialfaktor c'"), schritt=0.05,
+         hinweis=T("teilt c'_k der drainierten Schichten")),
+    Feld("gamma_cu", r"\gamma_{cu}", EINHEITSLOS, T("Partialfaktor der undrainierten "
+                                                    "Scherfestigkeit"),
+         2, TABELLE_1, beschriftung=T("Partialfaktor s_u"), schritt=0.05,
+         hinweis=T("teilt s_u,k der undrainierten Schichten")),
+    *((Feld("gamma_Q", r"\gamma_Q", EINHEITSLOS, T("Lastbeiwert der veränderlichen Lasten"), 2,
+            REFERENZ_GAMMA_Q, beschriftung=T("Lastbeiwert veränderlich"), schritt=0.05,
+            hinweis=T("vervielfacht die veränderlichen Lasten; jeder Gleitkörper rechnet auch "
+                      "ohne sie, und das kleinere F zählt")),
+       ) if art is Boeschungsart.BELIEBIG else ()),
+    Feld("gamma_R", r"\gamma_R", EINHEITSLOS, T("Widerstandsbeiwert des Geländebruchs"), 2,
+         REFERENZ_GAMMA_R, beschriftung=T("Widerstandsbeiwert"), schritt=0.05,
          hinweis="in der Regel 1.0 bis 1.2 – gegen 1.2, wo das Modell den Bruch nur grob "
                  "trifft oder auf die Festigkeit empfindlich reagiert"),
 ), nach=("art",)),)

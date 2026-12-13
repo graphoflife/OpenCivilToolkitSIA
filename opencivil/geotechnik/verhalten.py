@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from typing import Optional, Protocol, Tuple
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 
 
@@ -40,10 +41,10 @@ class Verhalten(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Verhalten.DRAINIERT: "Wirksame Spannungen, mit dem Reibungswinkel φ'_k und der "
-                                     "Kohäsion c'_k",
-                Verhalten.UNDRAINIERT: "Totale Spannungen, mit der undrainierten "
-                                       "Scherfestigkeit s_u,k"}[self]
+        return {Verhalten.DRAINIERT: T("Wirksame Spannungen, mit dem Reibungswinkel φ'_k und der "
+                                       "Kohäsion c'_k"),
+                Verhalten.UNDRAINIERT: T("Totale Spannungen, mit der undrainierten "
+                                         "Scherfestigkeit s_u,k")}[self]
 
     @property
     def festigkeiten(self) -> Tuple[str, ...]:

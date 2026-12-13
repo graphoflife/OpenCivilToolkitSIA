@@ -36,6 +36,7 @@ from opencivil.boeschung.halt import Halt
 from opencivil.boeschung.lamellen import Gleitflaeche, Gleitkoerper, gleitkoerper
 from opencivil.boeschung.modell import Boeschung
 from opencivil.boeschung.verfahren import Lamellenverfahren, Sicherheit, Teilfaktoren, sicherheit, zahl
+from opencivil.core.sprache import T
 
 
 def lastfaelle(faktoren: Teilfaktoren, ersatzkraft: Optional[Ersatzkraft],
@@ -60,10 +61,11 @@ def lastfallname(f: Teilfaktoren, faelle: Sequence[Teilfaktoren], veraenderliche
     """
     teile = []
     if any(g.erdbeben for g in faelle):
-        teile.append("im Erdbeben" if f.erdbeben else "ohne Erdbeben")
+        teile.append(T("im Erdbeben") if f.erdbeben else T("ohne Erdbeben"))
     if veraenderliche:
         teile.append("ohne die veränderlichen Lasten" if f.gamma_Q == 0.0 else
-                     f"mit den veränderlichen Lasten {'ψ_2' if f.erdbeben else 'γ_Q'}-fach")
+                     T("mit den veränderlichen Lasten {faktor}-fach",
+                       faktor="ψ_2" if f.erdbeben else "γ_Q"))
     return ", ".join(teile)
 
 

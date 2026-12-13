@@ -506,7 +506,7 @@ class Verbunden(Satz):
 
 
 #: Was zwischen Teilen in jeder Sprache gleich steht.
-TRENNER = frozenset({" ", ", ", "\n", "\n\n", " – ", " · "})
+TRENNER = frozenset({" ", ", ", "\n", "\n\n", " – ", " · ", " + "})
 
 #: Was nicht in jeder Sprache gleich steht -- im Französischen mit Leerzeichen
 #: davor --, als Vorlage für zwei Teile.

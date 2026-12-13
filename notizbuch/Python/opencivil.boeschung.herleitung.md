@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a482043fe62
+erzeugt: 4707cb6ce0dc
 art: modul
 tags: [modul]
 ---
@@ -224,6 +224,7 @@ F auf zwei Stellen – ∞, wo nichts treibt.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

@@ -1,5 +1,5 @@
 ---
-erzeugt: a81e665e13bc
+erzeugt: 746375df800f
 art: modul
 tags: [modul]
 ---
@@ -366,7 +366,7 @@ Schritten wie um die Stütze, ohne Leisten oder mit Leisten um ihn.
 
 ## Konstanten
 
-- `FAELLE = ('mit Durchstanzbewehrung', 'Verformungsvermögen', 'Betondruckdiagona…` – Die Fälle der vier Nachweise mit Durchstanzbewehrung (4.3.6.5.1), in der Reihe von [[opencivil.durchstanzen.mit_bewehrung#Ort|Ort.ziele]] – an einem anderen Ort als der Stütze folgt ihm sein [[opencivil.durchstanzen.mit_bewehrung#Ort|Ort.zusatz]].
+- `FAELLE = (T('mit Durchstanzbewehrung'), T('Verformungsvermögen'), T('Betondruc…` – Die Fälle der vier Nachweise mit Durchstanzbewehrung (4.3.6.5.1), in der Reihe von [[opencivil.durchstanzen.mit_bewehrung#Ort|Ort.ziele]] – an einem anderen Ort als der Stütze folgt ihm sein [[opencivil.durchstanzen.mit_bewehrung#Ort|Ort.zusatz]].
 - `ZU_69_STUETZE = 'In (69) gilt dasselbe ψ wie für V_Rd,c: ψ ist die Drehung der Platte…` – Was die Herleitung zu ψ und d in (69) sagt, wo die Stütze in einem Bereich steht.
 - `Teil = Tuple[Vergleich, str]` – Ein Nachweis mit Leisten: sein Vergleich und der Satz seines Urteils.
 

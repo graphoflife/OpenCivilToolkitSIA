@@ -1,5 +1,5 @@
 ---
-erzeugt: 5cb44d843587
+erzeugt: f7f26b88f82c
 art: modul
 tags: [modul]
 ---
@@ -32,6 +32,7 @@ def raumlast(praefix: str, abschnitt: Abschnitt, wasser: Baustoff) -> Tuple[Wert
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 

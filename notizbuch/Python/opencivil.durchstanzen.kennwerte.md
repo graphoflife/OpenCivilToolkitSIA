@@ -1,5 +1,5 @@
 ---
-erzeugt: c42930a0e3b5
+erzeugt: 505866a0aef7
 art: modul
 tags: [modul]
 ---
@@ -69,6 +69,7 @@ Eine Kraft der Tabelle: kN mit einer Stelle.
 
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.nachweis]]
 - [[opencivil.durchstanzen.pruefung]]

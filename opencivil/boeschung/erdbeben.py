@@ -48,6 +48,7 @@ from typing import List
 from opencivil.boeschung.modell import Boeschung, Boeschungsart, Wandwiderstand
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.erdbeben.ersatzkraft import NACH_VORGABE
@@ -78,7 +79,7 @@ class Erdbeben(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Erdbeben.OHNE: "Nur das Gewicht, die Lasten und das Wasser",
+        return {Erdbeben.OHNE: T("Nur das Gewicht, die Lasten und das Wasser"),
                 Erdbeben.MIT: "Dazu die Bemessungssituation Erdbeben: jede Lamelle trägt waagrecht die "
                               "Ersatzkraft nach SIA 267, Gl. (23), die veränderlichen Lasten zählen "
                               "ψ_2-fach – das kleinere F zählt"}[self]
@@ -130,15 +131,18 @@ ANNAHME = (
 
 #: Die Zahlen des Erdbebens, in der Maske in der Kachel «Erdbeben» -- nur mit Erdbeben, ψ_2 nur in
 #: der gezeichneten Böschung: die unendlich lange hat keine Lasten.
-VORGABEN = (Gruppe("Erdbeben", lambda erdbeben, art: (
-    Feld("q_h", "q_h", EINHEITSLOS, "Beiwert für die Ausdehnung des Bruchkörpers", 1, REFERENZ_Q_H,
-         beschriftung="Ausdehnung", schritt=0.1,
+VORGABEN = (Gruppe(T("Erdbeben"), lambda erdbeben, art: (
+    Feld("q_h", "q_h", EINHEITSLOS, T("Beiwert für die Ausdehnung des Bruchkörpers"), 1,
+         REFERENZ_Q_H,
+         beschriftung=T("Ausdehnung"), schritt=0.1,
          hinweis="in üblichen Gleitkreisberechnungen 1.5; 2.0 bis 2.5 für grosse Bruchkörper, über 10 m "
                  "mächtig oder über 30 m ausgedehnt; 1.0 für kleine wie ein Erddruckkeil"),
-    *((Feld("psi_2", r"\psi_2", EINHEITSLOS, "Beiwert der veränderlichen Lasten, quasi-ständig", 1,
-            REFERENZ_PSI_2, beschriftung="Veränderliche Lasten", schritt=0.1,
+    *((Feld("psi_2", r"\psi_2", EINHEITSLOS, T("Beiwert der veränderlichen Lasten, quasi-ständig"),
+            1,
+            REFERENZ_PSI_2, beschriftung=T("Veränderliche Lasten"), schritt=0.1,
             hinweis="so zählen die veränderlichen Lasten im Erdbeben: Fahrzeuge unter 3.5 t 0.6, von 3.5 "
-                    "bis 16 t 0.3; Lager 0.8; Wohnen und Büro 0.3"),) if art is Boeschungsart.BELIEBIG else ()),
+                    "bis 16 t 0.3; Lager 0.8; Wohnen und Büro 0.3"),
+       ) if art is Boeschungsart.BELIEBIG else ()),
 ) if erdbeben is Erdbeben.MIT else (), nach=("erdbeben", "art")),)
 
 
@@ -172,9 +176,9 @@ def hinweise(b: Boeschung) -> List[Meldung]:
     Erdbeben den Erdwiderstand vor ihr mindert (7.5.3.4) -- nur, wo es
     ihren Widerstand rechnet.
     """
-    return [Meldung(f"Im Erdbeben rechnet das Werkzeug den Erdwiderstand vor der Wand {w.name} wie ohne, "
-                    f"obwohl er dann kleiner ist (SIA 267:2013, 7.5.3.4). Wo das zählt, ihren Widerstand "
-                    f"von Hand eingeben.", (w.name,), fehler=False)
+    return [Meldung(T("Im Erdbeben rechnet das Werkzeug den Erdwiderstand vor der Wand {w.name} "
+                      "wie ohne, obwohl er dann kleiner ist (SIA 267:2013, 7.5.3.4). Wo das "
+                      "zählt, ihren Widerstand von Hand eingeben.", w=w), (w.name,), fehler=False)
             for w in b.waende if w.widerstand is Wandwiderstand.GERECHNET]
 
 
@@ -187,12 +191,12 @@ def schreiben(p: Protokoll, zw: Zwischenwerte, e: Ersatzkraft, annahme: str) -> 
     p.annahme(annahme)
     w = e.wahl
     werte = w.standort.schreiben(p, zw)
-    werte["g"] = zw.wert("g", "g", ERDBESCHLEUNIGUNG, 0, "Erdbeschleunigung")
+    werte["g"] = zw.wert("g", "g", ERDBESCHLEUNIGUNG, 0, T("Erdbeschleunigung"))
     p.wert(werte["g"], titel="Erdbeschleunigung, wie beim Eigengewicht", referenz=NACH_VORGABE)
-    werte["q_a"] = zw.wert("q_a", "q_a", Groesse(w.q_a.q_a, EINHEITSLOS), 1, "Verhaltensbeiwert")
+    werte["q_a"] = zw.wert("q_a", "q_a", Groesse(w.q_a.q_a, EINHEITSLOS), 1, T("Verhaltensbeiwert"))
     p.wert(werte["q_a"], titel="Verhaltensbeiwert, wie gewählt", referenz=REFERENZ_Q_A)
     werte["q_h"] = zw.wert("q_h", "q_h", Groesse(e.q_h, EINHEITSLOS), 1,
-                           "Beiwert für die Ausdehnung des Bruchkörpers")
+                           T("Beiwert für die Ausdehnung des Bruchkörpers"))
     k_h = zw.wert("k_h", "k_h", Groesse(e.k_h, EINHEITSLOS), 3, "Beiwert der Ersatzkraft des Erdbebens")
     p.formel(k_h, r"\frac{@gamma_f \cdot @a_gd \cdot @S}{@g \cdot @q_a \cdot @q_h}", werte,
              titel="Beiwert der waagrechten Ersatzkraft A = k_h · G_k", referenz=REFERENZ_GL_23,

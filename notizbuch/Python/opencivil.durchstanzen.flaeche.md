@@ -1,5 +1,5 @@
 ---
-erzeugt: 91ead7bc93c3
+erzeugt: 58346704ae38
 art: modul
 tags: [modul]
 ---
@@ -317,7 +317,7 @@ class Stuetze(GestuetzteFlaeche)
 Eine Stütze mit ihrer Form; am Rand und an der Ecke mit dem Abstand zum Rand.
 
 - `form: Stuetzenform`
-- `titel: ClassVar[str] = 'Stütze'`
+- `titel: ClassVar[str] = T('Stütze')`
 - `hat_form: ClassVar[bool] = True`
 - `randmasse: ClassVar[Tuple[str, ...]] = ()`
 
@@ -467,7 +467,7 @@ Das Ende oder die Ecke einer Wand mit der Dicke t. Entlang der Wand zählt
 der Schnitt 1.5·d_v; was dahinter läuft, gehört nicht dazu (Figur 23b
 und c).
 
-- `titel: ClassVar[str] = 'Wand'`
+- `titel: ClassVar[str] = T('Wand')`
 - `k_e: ClassVar[float] = 0.75`
 - `momente: ClassVar[bool] = False`
 - `ecken_abziehen: ClassVar[bool] = False`
@@ -564,6 +564,7 @@ def umfang(self, e: Eingaben, d_v: Wert, a: Auswertung) -> Optional[Umfangsforme
 ## Braucht
 
 - [[opencivil.core.berechnung]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.pruefung]]

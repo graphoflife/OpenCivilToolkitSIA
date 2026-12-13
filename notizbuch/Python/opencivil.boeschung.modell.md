@@ -1,5 +1,5 @@
 ---
-erzeugt: 51192159710a
+erzeugt: 3b36948f5ad2
 art: modul
 tags: [modul]
 ---
@@ -622,6 +622,7 @@ wenn nicht ([[opencivil.core.ebene#kreuzung|ebene.kreuzung]]).
 ## Braucht
 
 - [[opencivil.core.ebene]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.geotechnik.verhalten]]
 

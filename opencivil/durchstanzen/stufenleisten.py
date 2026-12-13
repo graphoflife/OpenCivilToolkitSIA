@@ -42,6 +42,7 @@ from typing import TYPE_CHECKING, List, Optional, Tuple
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.nachweis import NachweisUrteil, grad_def
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef
 from opencivil.durchstanzen.bereiche import Plattenbereich, Seite
 from opencivil.durchstanzen.mit_bewehrung import Grundlage, Ort, Platz, am_ort
@@ -70,12 +71,13 @@ def grade(basis: str, bereich: Plattenbereich) -> Tuple[WertDef, ...]:
     n, wo = bereich.name, f"an der Stufe von {bereich.titel}"
     return tuple(
         grad_def(f"{basis}.stufe.{n}.{schluessel}.erfuellungsgrad", rf"\alpha_{{eff,DS,{z},{n}}}",
-                 f"Erfüllungsgrad {was} {wo}", f"SIA 262:2025, {ziffer}; 4.3.6.2.7")
+                 T("Erfüllungsgrad {was} {wo}", was=was, wo=wo),
+                 f"SIA 262:2025, {ziffer}; 4.3.6.2.7")
         for schluessel, z, was, ziffer in (
-            ("mit", "s", "der Durchstanzbewehrung", "4.3.6.5.2"),
-            ("verformung", "v", "Verformungsvermögen", "4.3.6.5.3"),
-            ("diagonale", "max", "erste Betondruckdiagonale", "4.3.6.5.8"),
-            ("aussen", "out", "ausserhalb der Durchstanzbewehrung", "4.3.6.5.10")))
+            ("mit", "s", T("der Durchstanzbewehrung"), "4.3.6.5.2"),
+            ("verformung", "v", T("Verformungsvermögen"), "4.3.6.5.3"),
+            ("diagonale", "max", T("erste Betondruckdiagonale"), "4.3.6.5.8"),
+            ("aussen", "out", T("ausserhalb der Durchstanzbewehrung"), "4.3.6.5.10")))
 
 
 def nachweisen(n: "Durchstanzen", e: Eingaben, p: Protokoll, w: Zwischenwerte,

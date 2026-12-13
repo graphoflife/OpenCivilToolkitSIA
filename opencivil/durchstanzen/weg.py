@@ -59,6 +59,7 @@ from opencivil.core.ebene import (
     abstand_zum_rand, abstand_zur_strecke, flaeche, naechster_auf_strecke,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import herleitung
 from opencivil.durchstanzen.bereiche import Anteil, Dicken, Plattenbereich
@@ -377,7 +378,7 @@ class Netz:
             for (p, q), (wo, zaehlt) in _geteilt(self.karte, a, b):
                 stuecke.append(Strecke(p, q) if zaehlt else Strecke(p, q, 0.0, 0.0))
                 stellen.append(wo)
-        kandidat = kandidat_ring(f"Schnitt {NAME}", stuecke, self.karte.raender)
+        kandidat = kandidat_ring(T("Schnitt {NAME}", NAME=NAME), stuecke, self.karte.raender)
         a = auswerten(kandidat, d_v=self.d_v, achse=self.karte.achse,
                       aussparungen=[x for _, x in self.karte.aussparungen])
         gezaehlt = self.karte.dicken.anteile(zip(stellen, a.je_stueck))
@@ -485,7 +486,7 @@ def schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, ws: Wegschnitt, *, d:
     sind die Dicken der Bereiche, ``V_d`` die Stützenkraft, wo es nicht die
     eingegebene ist (die Kennzahl).
     """
-    p.titel(f"Schnitt {NAME}", ebene=3)
+    p.titel(T("Schnitt {NAME}", NAME=NAME), ebene=3)
     p.erklaerung(
         "Neben der Stütze liegt ein Bereich mit eigener Dicke: ein Schnitt um sie kann durch "
         "verschiedene Dicken laufen. Hier steht der schwächste. Jedes Stück zählt mit k_r·d_v "
@@ -493,7 +494,8 @@ def schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, ws: Wegschnitt, *, d:
         "der Druckseite weiter vorstehen. Die Norm verlangt, alle möglichen Schnitte zu rechnen "
         "(4.3.6.2.7), regelt diese aber nicht im Einzelnen – nach Vorgabe, nicht nachgeschlagen.")
     a = ws.last.auswertung
-    u_0 = herleitung.rand(p, w, a, ix=INDEX, titel=f"Schnitt {NAME}, soweit er in der Platte liegt",
+    u_0 = herleitung.rand(p, w, a, ix=INDEX, titel=T("Schnitt {NAME}, soweit er in der Platte "
+                                                     "liegt", NAME=NAME),
                           referenz=REFERENZ)
     herleitung.abzuege(
         p, w, a, u_0, ix=INDEX,
@@ -502,8 +504,8 @@ def schreiben(p: Protokoll, w: Zwischenwerte, e: Eingaben, ws: Wegschnitt, *, d:
         ecken_referenz="SIA 262:2025, 4.3.6.2.3, Figur 23a")
     k_e = herleitung.k_e(p, w, ws.last, ix=INDEX, an_der_stuetze=k_e_stuetze)
     V_Rd_c = herleitung.stellen(p, w, e, ws.stellen, ix=INDEX, d=d, h_B=h_B, psi=psi, k_g=k_g,
-                                tau_cd=tau_cd, k_e=k_e, schnitt="Schnitt",
-                                titel=f"Durchstanzwiderstand am Schnitt {NAME}",
+                                tau_cd=tau_cd, k_e=k_e, schnitt=T("Schnitt"),
+                                titel=T("Durchstanzwiderstand am Schnitt {NAME}", NAME=NAME),
                                 referenz=REFERENZ)
     V = herleitung.querkraft(p, w, e, ws.last, ix=INDEX, V_d=V_d,
                              titel_last=f"{last} innerhalb des Schnitts {NAME}",

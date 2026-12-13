@@ -1,5 +1,5 @@
 ---
-erzeugt: a79c2b5763fc
+erzeugt: 0bbcab28f9b8
 art: modul
 tags: [modul]
 ---
@@ -218,13 +218,13 @@ class AncoPlus(System)
 ancoPLUS von AncoTech – siehe Dateikopf und [[opencivil.durchstanzen.produkte|.produkte]].
 
 - `NAME = 'ancoPLUS'`
-- `ELEMENT = 'Anker'`
-- `ELEMENTEN = 'Ankern'`
-- `VERANKERUNG = 'Ankerköpfe'`
-- `LEISTEN = 'Leisten'`
-- `LEISTE = 'Leiste'`
+- `ELEMENT = T('Anker')`
+- `ELEMENTEN = T('Ankern')`
+- `VERANKERUNG = T('Ankerköpfe')`
+- `LEISTEN = T('Leisten')`
+- `LEISTE = T('Leiste')`
 - `FORM = 'kopfanker'`
-- `ENDEN = 'Köpfe'`
+- `ENDEN = T('Köpfe')`
 - `KEINES = 'Kein ancoPLUS passt in diese Platte.'`
 - `KEINES_REICHT = 'Kein ancoPLUS erfüllt alle Bedingungen; gerechnet ist der stärkste V…`
 - `STAHL = produkte.STAHL`
@@ -345,13 +345,13 @@ class Buegel(NachNorm)
 
 Bügel nach SIA 262:2025, 5.5.3 – siehe Dateikopf.
 
-- `NAME = 'Bügel'`
-- `ELEMENT = 'Bügelschenkel'`
+- `NAME = T('Bügel')`
+- `ELEMENT = T('Bügelschenkel')`
 - `ELEMENTEN = 'Bügelschenkeln'`
-- `VERANKERUNG = 'Bügel'`
-- `LEISTEN = 'Bügel'`
-- `LEISTE = 'Linie'`
-- `LINIEN = 'Linien'`
+- `VERANKERUNG = T('Bügel')`
+- `LEISTEN = T('Bügel')`
+- `LEISTE = T('Linie')`
+- `LINIEN = T('Linien')`
 - `FORM = 'buegel'`
 - `ENDEN = 'Biegungen'`
 - `KEINES = 'Keine Bügel passen in diese Platte.'`
@@ -408,14 +408,14 @@ class HalfenHdb(NachNorm)
 HALFEN HDB von Leviat, angeordnet nach der Norm – siehe Dateikopf und [[opencivil.durchstanzen.produkte|.produkte]].
 
 - `NAME = 'HALFEN HDB'`
-- `ELEMENT = 'Anker'`
-- `ELEMENTEN = 'Ankern'`
-- `VERANKERUNG = 'Ankerköpfe'`
-- `LEISTEN = 'Leisten'`
-- `LEISTE = 'Leiste'`
-- `LINIEN = 'Leisten'`
+- `ELEMENT = T('Anker')`
+- `ELEMENTEN = T('Ankern')`
+- `VERANKERUNG = T('Ankerköpfe')`
+- `LEISTEN = T('Leisten')`
+- `LEISTE = T('Leiste')`
+- `LINIEN = T('Leisten')`
 - `FORM = 'kopfanker'`
-- `ENDEN = 'Köpfe'`
+- `ENDEN = T('Köpfe')`
 - `KEINES = 'Kein HALFEN HDB passt in diese Platte.'`
 - `KEINES_REICHT = 'Kein HALFEN HDB erfüllt alle Bedingungen; gerechnet ist der stärkste…`
 - `DURCHMESSER = produkte.HDB_DURCHMESSER`
@@ -498,6 +498,7 @@ Die Regeln dieses Systems.
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.durchstanzen.bewehrung]]
 - [[opencivil.durchstanzen.produkte]]

@@ -357,8 +357,8 @@ def _docstrings(alle: List[ast.AST]) -> Set[int]:
 
 #: Aufrufe, deren ``name=`` ein Schlüssel ist: der Name einer Formel im
 #: Notizbuch oder eines Zwischenwerts -- er bleibt deutsch.
-NAME_IST_SCHLUESSEL = frozenset({"formel", "ansatz", "protokoll_abminderung",
-                                 "protokoll_traegheit"})
+NAME_IST_SCHLUESSEL = frozenset({"formel", "ansatz", "Formel", "geteilt",
+                                 "protokoll_abminderung", "protokoll_traegheit"})
 
 
 def _aufgerufen(aufruf: ast.Call) -> str:

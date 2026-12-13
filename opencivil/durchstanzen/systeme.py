@@ -65,6 +65,7 @@ import math
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, Dict, List, Tuple
 
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import Wahl
 from opencivil.durchstanzen import produkte
 from opencivil.durchstanzen.bewehrung import BEREICH_VON
@@ -186,13 +187,13 @@ class AncoPlus(System):
     """ancoPLUS von AncoTech -- siehe Dateikopf und :mod:`.produkte`."""
 
     NAME = "ancoPLUS"
-    ELEMENT = "Anker"
-    ELEMENTEN = "Ankern"
-    VERANKERUNG = "Ankerköpfe"
-    LEISTEN = "Leisten"
-    LEISTE = "Leiste"
+    ELEMENT = T("Anker")
+    ELEMENTEN = T("Ankern")
+    VERANKERUNG = T("Ankerköpfe")
+    LEISTEN = T("Leisten")
+    LEISTE = T("Leiste")
     FORM = "kopfanker"
-    ENDEN = "Köpfe"
+    ENDEN = T("Köpfe")
     KEINES = "Kein ancoPLUS passt in diese Platte."
     KEINES_REICHT = "Kein ancoPLUS erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch."
     STAHL = produkte.STAHL
@@ -289,13 +290,13 @@ class NachNorm(System):
 class Buegel(NachNorm):
     """Bügel nach SIA 262:2025, 5.5.3 -- siehe Dateikopf."""
 
-    NAME = "Bügel"
-    ELEMENT = "Bügelschenkel"
+    NAME = T("Bügel")
+    ELEMENT = T("Bügelschenkel")
     ELEMENTEN = "Bügelschenkeln"
-    VERANKERUNG = "Bügel"
-    LEISTEN = "Bügel"
-    LEISTE = "Linie"
-    LINIEN = "Linien"
+    VERANKERUNG = T("Bügel")
+    LEISTEN = T("Bügel")
+    LEISTE = T("Linie")
+    LINIEN = T("Linien")
     FORM = "buegel"
     ENDEN = "Biegungen"
     KEINES = "Keine Bügel passen in diese Platte."
@@ -337,14 +338,14 @@ class HalfenHdb(NachNorm):
     """HALFEN HDB von Leviat, angeordnet nach der Norm -- siehe Dateikopf und :mod:`.produkte`."""
 
     NAME = "HALFEN HDB"
-    ELEMENT = "Anker"
-    ELEMENTEN = "Ankern"
-    VERANKERUNG = "Ankerköpfe"
-    LEISTEN = "Leisten"
-    LEISTE = "Leiste"
-    LINIEN = "Leisten"
+    ELEMENT = T("Anker")
+    ELEMENTEN = T("Ankern")
+    VERANKERUNG = T("Ankerköpfe")
+    LEISTEN = T("Leisten")
+    LEISTE = T("Leiste")
+    LINIEN = T("Leisten")
     FORM = "kopfanker"
-    ENDEN = "Köpfe"
+    ENDEN = T("Köpfe")
     KEINES = "Kein HALFEN HDB passt in diese Platte."
     KEINES_REICHT = "Kein HALFEN HDB erfüllt alle Bedingungen; gerechnet ist der stärkste Versuch."
     DURCHMESSER = produkte.HDB_DURCHMESSER
@@ -369,8 +370,9 @@ class HalfenHdb(NachNorm):
         «12 × HDB ⌀14 mit 3 Ankern + 4 × HDB ⌀14 mit 2 Ankern»: je Länge der
         Leisten, wie viele es sind.
         """
-        phi = f"⌀{vorschlag.typ.durchmesser * 1e3:.0f}"
-        return " + ".join(f"{n} × HDB {phi} mit {anzahl} Ankern" for anzahl, n in vorschlag.gruppen)
+        phi = vorschlag.typ.durchmesser * 1e3
+        return verbunden([T("{n} × HDB ⌀{phi:.0f} mit {anzahl} Ankern", n=n, phi=phi,
+                            anzahl=anzahl) for anzahl, n in vorschlag.gruppen], " + ")
 
     def regeln(self, vorschlag: "Vorschlag", h_A: str, wo: str) -> str:
         abstaende = " / ".join(f"{a * 1e3:.0f}" for a in vorschlag.abstaende)

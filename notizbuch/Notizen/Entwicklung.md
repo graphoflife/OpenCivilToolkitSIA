@@ -7,6 +7,24 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-13 · Sprachen 7.5: Pfahl, Durchstanzen, Böschung und Fundament in Vorlagen
+
+Die Module von Pfahl, Durchstanzen, Böschung und Geotechnik (Grundbruch,
+Gleiten, Setzung) geben ihre Texte als Vorlagen aus, gut 520. Deutsch
+bleibt jeder Buchstabe. Dabei:
+
+- **Kein deutsches Fürwort mehr eingesetzt:** «… trüge {pronomen}
+  nichts» mit «sie» oder «er» sind zwei Sätze, je für eine Schicht und
+  für den Boden; «geht er» oder «gehen sie» richtet sich nach der Zahl
+  der Bereiche (`{n:geht er|gehen sie}`), «auf Druck» und «auf Zug» sind
+  je eine Vorlage.
+- **« + » ist ein Trenner** wie « – »: der Vorschlag «12 × HDB ⌀14 mit
+  3 Ankern + …» bleibt in jeder Sprache gleich verbunden.
+- **Schlüssel bleiben:** die Gruppen, aus denen `kurznamen` liest, und der
+  Name einer Formel auch bei `Formel` und `geteilt`.
+- **`T` als Kraft** in der Sohle und als Tiefe des Grundwassers heisst
+  jetzt `T_Ed` und `T_w`.
+
 ## 2026-12-13 · Sprachen 7.5: Querschnittsanalyse und fünf Apps übersetzt
 
 Die Querschnittsanalyse ist übersetzt; Balkensystem, Decke, Mauerwerk,

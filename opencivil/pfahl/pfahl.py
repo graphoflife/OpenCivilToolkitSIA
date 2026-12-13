@@ -48,6 +48,7 @@ from opencivil.core.einheiten import (
 )
 from opencivil.core.protokoll import Abschnitt
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.vorgaben import SCHICHT, Feld, Gruppe
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import WertDef, kennung_aus
@@ -66,7 +67,7 @@ ETA_I_REGEL = 0.8
 
 #: Wie gross die Adhäsion α undrainiert etwa ist -- am Feld und in der Hilfe
 #: (:mod:`opencivil.pfahl.hilfe`).
-ADHAESION = "am Bohrpfahl etwa 0.6 in weichem, 0.9 in steifem Ton"
+ADHAESION = T("am Bohrpfahl etwa 0.6 in weichem, 0.9 in steifem Ton")
 
 
 class Pfahlart(Wahl):
@@ -77,14 +78,14 @@ class Pfahlart(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Pfahlart.BOHRPFAHL: "Bohrpfahl",
-                Pfahlart.MIKROPFAHL: "Mikropfahl"}[self]
+        return {Pfahlart.BOHRPFAHL: T("Bohrpfahl"),
+                Pfahlart.MIKROPFAHL: T("Mikropfahl")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Pfahlart.BOHRPFAHL: "Bohrpfahl aus Stahlbeton, längs bewehrt",
-                Pfahlart.MIKROPFAHL: "Mikropfahl: ein Tragglied aus Stahl im "
-                                     "Verpresskörper"}[self]
+        return {Pfahlart.BOHRPFAHL: T("Bohrpfahl aus Stahlbeton, längs bewehrt"),
+                Pfahlart.MIKROPFAHL: T("Mikropfahl: ein Tragglied aus Stahl im "
+                                       "Verpresskörper")}[self]
 
 
 class Grundlage(Wahl):
@@ -102,20 +103,20 @@ class Grundlage(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Grundlage.BERECHNUNG: "Berechnung",
-                Grundlage.ERFAHRUNG: "vergleichbare Erfahrung",
-                Grundlage.DYNAMISCH: "dynamischer Versuch",
-                Grundlage.STATISCH: "statischer Versuch"}[self]
+        return {Grundlage.BERECHNUNG: T("Berechnung"),
+                Grundlage.ERFAHRUNG: T("vergleichbare Erfahrung"),
+                Grundlage.DYNAMISCH: T("dynamischer Versuch"),
+                Grundlage.STATISCH: T("statischer Versuch")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Grundlage.BERECHNUNG: "R_a,k aus den Schichten gerechnet",
-                Grundlage.ERFAHRUNG: "R_a,k aus den Schichten, die Werte durch vergleichbare "
-                                     "Erfahrung belegt",
-                Grundlage.DYNAMISCH: "R_a,k eingegeben: der kleinste Wert der dynamischen "
-                                     "Versuche",
-                Grundlage.STATISCH: "R_a,k eingegeben: der kleinste Wert der statischen "
-                                    "Versuche"}[self]
+        return {Grundlage.BERECHNUNG: T("R_a,k aus den Schichten gerechnet"),
+                Grundlage.ERFAHRUNG: T("R_a,k aus den Schichten, die Werte durch vergleichbare "
+                                       "Erfahrung belegt"),
+                Grundlage.DYNAMISCH: T("R_a,k eingegeben: der kleinste Wert der dynamischen "
+                                       "Versuche"),
+                Grundlage.STATISCH: T("R_a,k eingegeben: der kleinste Wert der statischen "
+                                      "Versuche")}[self]
 
     @property
     def eta_grenze(self) -> float:
@@ -155,12 +156,12 @@ class Umrechnung(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Umrechnung.GRUNDLAGE: "aus der Grundlage", Umrechnung.HAND: "von Hand"}[self]
+        return {Umrechnung.GRUNDLAGE: T("aus der Grundlage"), Umrechnung.HAND: T("von Hand")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Umrechnung.GRUNDLAGE: "η_a ist der Grenzwert der Grundlage.",
-                Umrechnung.HAND: "η_a von Hand, höchstens der Grenzwert der Grundlage."}[self] \
+        return {Umrechnung.GRUNDLAGE: T("η_a ist der Grenzwert der Grundlage."),
+                Umrechnung.HAND: T("η_a von Hand, höchstens der Grenzwert der Grundlage.")}[self] \
             + " " + GRENZWERT_GILT
 
 
@@ -174,13 +175,13 @@ class Spitze(Wahl):
     @property
     def beschriftung(self) -> str:
         return {Spitze.RECHNEN: "gerechnet", Spitze.EINGEBEN: "eingegeben",
-                Spitze.KEINE: "trägt nicht"}[self]
+                Spitze.KEINE: T("trägt nicht")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Spitze.RECHNEN: "q_b,k aus der Schicht am Fuss (Kap. 12.5)",
-                Spitze.EINGEBEN: "q_b,k eingegeben, etwa aus dem geotechnischen Bericht",
-                Spitze.KEINE: "Der Fuss trägt nicht, nur der Mantel"}[self]
+        return {Spitze.RECHNEN: T("q_b,k aus der Schicht am Fuss (Kap. 12.5)"),
+                Spitze.EINGEBEN: T("q_b,k eingegeben, etwa aus dem geotechnischen Bericht"),
+                Spitze.KEINE: T("Der Fuss trägt nicht, nur der Mantel")}[self]
 
 
 class Abscheren(Wahl):
@@ -196,13 +197,13 @@ class Abscheren(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Abscheren.OERTLICH: "örtlich", Abscheren.ALLGEMEIN: "allgemein"}[self]
+        return {Abscheren.OERTLICH: T("örtlich"), Abscheren.ALLGEMEIN: "allgemein"}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Abscheren.OERTLICH: "Örtliches Abscheren: 2/3 von φ'_k und c'_k "
-                                    "(Kap. 9.2.7, 12.5)",
-                Abscheren.ALLGEMEIN: "Allgemeines Abscheren: φ'_k und c'_k"}[self]
+        return {Abscheren.OERTLICH: T("Örtliches Abscheren: 2/3 von φ'_k und c'_k (Kap. 9.2.7, "
+                                      "12.5)"),
+                Abscheren.ALLGEMEIN: T("Allgemeines Abscheren: φ'_k und c'_k")}[self]
 
 
 class Tragglied(Wahl):
@@ -213,12 +214,12 @@ class Tragglied(Wahl):
 
     @property
     def beschriftung(self) -> str:
-        return {Tragglied.ROHR: "Rohr", Tragglied.STAB: "Vollstab"}[self]
+        return {Tragglied.ROHR: T("Rohr"), Tragglied.STAB: T("Vollstab")}[self]
 
     @property
     def erklaerung(self) -> str:
-        return {Tragglied.ROHR: "Ein Stahlrohr; der Mörtel darin zählt nicht",
-                Tragglied.STAB: "Ein voller Stab aus Stahl"}[self]
+        return {Tragglied.ROHR: T("Ein Stahlrohr; der Mörtel darin zählt nicht"),
+                Tragglied.STAB: T("Ein voller Stab aus Stahl")}[self]
 
 
 class Kopf(Wahl):
@@ -233,9 +234,9 @@ class Kopf(Wahl):
 
     @property
     def erklaerung(self) -> str:
-        return {Kopf.FREI: "Der Kopf dreht sich frei; ein Moment am Kopf ist eine Einwirkung",
-                Kopf.EINGESPANNT: "Der Kopf dreht sich nicht, etwa in einer steifen "
-                                  "Pfahlkopfplatte; das Moment dort ist die Reaktion"}[self]
+        return {Kopf.FREI: T("Der Kopf dreht sich frei; ein Moment am Kopf ist eine Einwirkung"),
+                Kopf.EINGESPANNT: T("Der Kopf dreht sich nicht, etwa in einer steifen "
+                                    "Pfahlkopfplatte; das Moment dort ist die Reaktion")}[self]
 
 
 def quer_belastet(H: float, M: float, kopf: Kopf) -> bool:
@@ -271,25 +272,25 @@ class Kombination:
 #: R_a,k aus einem Versuch: der kleinste gemessene Wert.
 _VERSUCH = "SIA 267:2013, 9.4.4.1.3, 9.4.4.1.6"
 
-_ABROSTUNG = Feld("dt", r"\Delta t", MM, "Abrostung aussen", 1, "SIA 267:2013, 9.6.1.5.2",
-                  schritt=0.5, hinweis="Zuschlag für die Korrosion statt weiteren Schutzes")
+_ABROSTUNG = Feld("dt", r"\Delta t", MM, T("Abrostung aussen"), 1, "SIA 267:2013, 9.6.1.5.2",
+                  schritt=0.5, hinweis=T("Zuschlag für die Korrosion statt weiteren Schutzes"))
 
 
 def _pfahl(art: Pfahlart) -> Tuple[Feld, ...]:
     """Die Masse -- was D meint, hängt an der Art (siehe Dateikopf)."""
     if art is Pfahlart.MIKROPFAHL:
-        D = Feld("D", "D", MM, "Durchmesser des Verpresskörpers", 0,
-                 beschriftung="Verpresskörper", schritt=50,
-                 hinweis="an ihm tragen Mantel und Fuss")
+        D = Feld("D", "D", MM, T("Durchmesser des Verpresskörpers"), 0,
+                 beschriftung=T("Verpresskörper"), schritt=50,
+                 hinweis=T("an ihm tragen Mantel und Fuss"))
     else:
-        D = Feld("D", "D", MM, "Durchmesser des Pfahls", 0, "SIA 267:2013, 9.5.2.4.7",
-                 beschriftung="Durchmesser", schritt=50,
-                 hinweis="verrohrt aussen an der Verrohrung, unverrohrt der des Bohrwerkzeugs")
+        D = Feld("D", "D", MM, T("Durchmesser des Pfahls"), 0, "SIA 267:2013, 9.5.2.4.7",
+                 beschriftung=T("Durchmesser"), schritt=50,
+                 hinweis=T("verrohrt aussen an der Verrohrung, unverrohrt der des Bohrwerkzeugs"))
     return (D,
-            Feld("L", "L", M, "Länge des Pfahls", 2, beschriftung="Länge", schritt=0.5),
-            Feld("t_K", "t_K", M, "Tiefe des Pfahlkopfs unter Terrain", 2,
-                 beschriftung="Tiefe des Kopfs", schritt=0.5,
-                 hinweis="darüber trägt der Boden nur als Auflast"))
+            Feld("L", "L", M, T("Länge des Pfahls"), 2, beschriftung=T("Länge"), schritt=0.5),
+            Feld("t_K", "t_K", M, T("Tiefe des Pfahlkopfs unter Terrain"), 2,
+                 beschriftung=T("Tiefe des Kopfs"), schritt=0.5,
+                 hinweis=T("darüber trägt der Boden nur als Auflast")))
 
 
 def _aussen(grundlage: Grundlage, umrechnung: Umrechnung) -> Tuple[Feld, ...]:
@@ -299,80 +300,85 @@ def _aussen(grundlage: Grundlage, umrechnung: Umrechnung) -> Tuple[Feld, ...]:
     """
     grenze, fuer = grundlage.eta_grenze, f"für «{grundlage.beschriftung}»"
     fest = umrechnung is Umrechnung.GRUNDLAGE
-    eta = Feld("eta_a", r"\eta_a", EINHEITSLOS, "Umrechnungsfaktor des äusseren Widerstands", 2,
-               grundlage.referenz, beschriftung="Umrechnungsfaktor", schritt=0.05,
-               hinweis=(f"der Grenzwert {fuer}" if fest else f"höchstens {grenze:.1f} {fuer}"),
+    eta = Feld("eta_a", r"\eta_a", EINHEITSLOS, T("Umrechnungsfaktor des äusseren Widerstands"), 2,
+               grundlage.referenz, beschriftung=T("Umrechnungsfaktor"), schritt=0.05,
+               hinweis=(T("der Grenzwert {fuer}",
+                          fuer=fuer) if fest else T("höchstens {grenze:.1f} {fuer}",
+                                                               grenze=grenze, fuer=fuer)),
                bis=grenze, fest=fest)
     if not grundlage.aus_versuch:
         return (eta,)
     return (eta,
-            Feld("R_ak", "R_{a,k}", KN, "Äusserer Widerstand auf Druck, aus dem Versuch", 0,
-                 _VERSUCH, beschriftung="Widerstand auf Druck", schritt=50,
-                 hinweis="der kleinste gemessene Wert"),
-            Feld("R_ak_zug", "R_{a,k,Z}", KN, "Äusserer Widerstand auf Zug, aus dem Versuch", 0,
-                 _VERSUCH, beschriftung="Widerstand auf Zug", schritt=50))
+            Feld("R_ak", "R_{a,k}", KN, T("Äusserer Widerstand auf Druck, aus dem Versuch"), 0,
+                 _VERSUCH, beschriftung=T("Widerstand auf Druck"), schritt=50,
+                 hinweis=T("der kleinste gemessene Wert")),
+            Feld("R_ak_zug", "R_{a,k,Z}", KN, T("Äusserer Widerstand auf Zug, aus dem Versuch"), 0,
+                 _VERSUCH, beschriftung=T("Widerstand auf Zug"), schritt=50))
 
 
 def _fuss(grundlage: Grundlage, spitze: Spitze) -> Tuple[Feld, ...]:
     """Der Spitzendruck, wo er eingegeben wird -- aus einem Versuch nie: R_a,k enthält den Fuss."""
     if grundlage.aus_versuch or spitze is not Spitze.EINGEBEN:
         return ()
-    return (Feld("q_b", "q_{b,k}", KPA, "Spitzendruck, charakteristisch", 0,
-                 beschriftung="Spitzendruck", schritt=100),)
+    return (Feld("q_b", "q_{b,k}", KPA, T("Spitzendruck, charakteristisch"), 0,
+                 beschriftung=T("Spitzendruck"), schritt=100),)
 
 
 def _querschnitt(art: Pfahlart, tragglied: Tragglied) -> Tuple[Feld, ...]:
     """Beim Bohrpfahl die Bewehrung, beim Mikropfahl das Tragglied -- dazu η_i."""
     if art is Pfahlart.BOHRPFAHL:
         masse: Tuple[Feld, ...] = (
-            Feld("n", "n", EINHEITSLOS, "Zahl der Längsstäbe", 0, beschriftung="Zahl der Stäbe"),
-            Feld("phi_l", r"\varnothing_l", MM, "Durchmesser der Längsstäbe", 0,
-                 beschriftung="Durchmesser der Stäbe", schritt=2),
-            Feld("c", "c", MM, "Überdeckung der Wendel", 0, schritt=5,
+            Feld("n", "n", EINHEITSLOS, T("Zahl der Längsstäbe"), 0,
+                 beschriftung=T("Zahl der Stäbe")),
+            Feld("phi_l", r"\varnothing_l", MM, T("Durchmesser der Längsstäbe"), 0,
+                 beschriftung=T("Durchmesser der Stäbe"), schritt=2),
+            Feld("c", "c", MM, T("Überdeckung der Wendel"), 0, schritt=5,
                  hinweis="mindestens 60 mm verrohrt, 60 mm unverrohrt in Fels oder hartem "
                          "Boden, 75 mm unverrohrt in weichem Boden (SIA 267:2013, 9.6.3.2.6)"),
-            Feld("phi_w", r"\varnothing_w", MM, "Durchmesser der Wendel", 0, schritt=2),
-            Feld("s_w", "s_w", MM, "Ganghöhe der Wendel", 0, "SIA 267:2013, 9.6.3.2.4",
-                 schritt=10, hinweis="die grösste längs des Pfahls; in der Regel höchstens "
-                                     "0.40 m, am Kopf 0.10 bis 0.15 m"),
+            Feld("phi_w", r"\varnothing_w", MM, T("Durchmesser der Wendel"), 0, schritt=2),
+            Feld("s_w", "s_w", MM, T("Ganghöhe der Wendel"), 0, "SIA 267:2013, 9.6.3.2.4",
+                 schritt=10, hinweis=T("die grösste längs des Pfahls; in der Regel höchstens 0.40"
+                                       " m, am Kopf 0.10 bis 0.15 m")),
         )
     elif tragglied is Tragglied.ROHR:
-        masse = (Feld("d_a", "d_a", MM, "Aussendurchmesser des Rohrs", 1,
-                      beschriftung="Aussendurchmesser"),
-                 Feld("t_r", "t", MM, "Wanddicke des Rohrs", 1, beschriftung="Wanddicke",
+        masse = (Feld("d_a", "d_a", MM, T("Aussendurchmesser des Rohrs"), 1,
+                      beschriftung=T("Aussendurchmesser")),
+                 Feld("t_r", "t", MM, T("Wanddicke des Rohrs"), 1, beschriftung=T("Wanddicke"),
                       schritt=0.5),
                  _ABROSTUNG)
     else:
-        masse = (Feld("d_a", r"\varnothing", MM, "Durchmesser des Stabs", 1,
-                      beschriftung="Durchmesser"),
+        masse = (Feld("d_a", r"\varnothing", MM, T("Durchmesser des Stabs"), 1,
+                      beschriftung=T("Durchmesser")),
                  _ABROSTUNG)
     return (*masse,
-            Feld("eta_i", r"\eta_i", EINHEITSLOS, "Umrechnungsfaktor des inneren Widerstands", 2,
-                 "SIA 267:2013, 9.5.2.4.4, (51); 9.5.2.4.9", beschriftung="Umrechnungsfaktor",
-                 schritt=0.05, hinweis=f"in der Regel höchstens {ETA_I_REGEL}, mit verlässlicher "
-                                       f"Prüfung der Integrität bis {ETA_I_HOECHSTENS}"))
+            Feld("eta_i", r"\eta_i", EINHEITSLOS, T("Umrechnungsfaktor des inneren Widerstands"), 2,
+                 "SIA 267:2013, 9.5.2.4.4, (51); 9.5.2.4.9", beschriftung=T("Umrechnungsfaktor"),
+                 schritt=0.05, hinweis=T("in der Regel höchstens {ETA_I_REGEL}, mit verlässlicher"
+                                         " Prüfung der Integrität bis {ETA_I_HOECHSTENS}",
+                                         ETA_I_REGEL=ETA_I_REGEL,
+                                         ETA_I_HOECHSTENS=ETA_I_HOECHSTENS)))
 
 
 #: Die Vorgaben des Pfahls, je Kasten der Herleitung und Karte der Maske
 #: (:mod:`opencivil.core.vorgaben`) -- je nur, was nach den Wahlen gilt.
 VORGABEN = (
-    Gruppe("Pfahl", _pfahl, nach=("art",)),
-    Gruppe("Grundwasser", lambda: (
-        Feld("t_w", "t_w", M, "Tiefe des höchsten Grundwasserspiegels unter Terrain", 2,
-             "SIA 267:2013, 4.2.2.3", beschriftung="Tiefe des Grundwassers", schritt=0.5),
+    Gruppe(T("Pfahl"), _pfahl, nach=("art",)),
+    Gruppe(T("Grundwasser"), lambda: (
+        Feld("t_w", "t_w", M, T("Tiefe des höchsten Grundwasserspiegels unter Terrain"), 2,
+             "SIA 267:2013, 4.2.2.3", beschriftung=T("Tiefe des Grundwassers"), schritt=0.5),
     )),
-    Gruppe("Äusserer Widerstand", _aussen, nach=("grundlage", "umrechnung")),
-    Gruppe("Fuss", _fuss, nach=("grundlage", "spitze")),
-    Gruppe("Querschnitt", _querschnitt, nach=("art", "tragglied")),
-    Gruppe("Querlast", lambda: (
+    Gruppe(T("Äusserer Widerstand"), _aussen, nach=("grundlage", "umrechnung")),
+    Gruppe(T("Fuss"), _fuss, nach=("grundlage", "spitze")),
+    Gruppe(T("Querschnitt"), _querschnitt, nach=("art", "tragglied")),
+    Gruppe(T("Querlast"), lambda: (
         Feld("t_red", "t_{red}", M,
-             "Tiefe unter Terrain, bis zu der die Bettung quer von null an wächst", 2,
-             "SIA 267:2013, 9.5.4.5", beschriftung="Abminderung bis", schritt=0.5),
+             T("Tiefe unter Terrain, bis zu der die Bettung quer von null an wächst"), 2,
+             "SIA 267:2013, 9.5.4.5", beschriftung=T("Abminderung bis"), schritt=0.5),
         Feld("eta_tr", r"\eta_{a,tr}", EINHEITSLOS,
-             "Umrechnungsfaktor des äusseren Widerstands quer", 2,
-             "SIA 267:2013, 9.5.2.3.2; 9.5.2.2.5, (48)", beschriftung="Umrechnungsfaktor",
-             schritt=0.05, hinweis=f"höchstens {Grundlage.BERECHNUNG.eta_grenze:.1f}: "
-                                   "R_tr,k wird immer gerechnet"),
+             T("Umrechnungsfaktor des äusseren Widerstands quer"), 2,
+             "SIA 267:2013, 9.5.2.3.2; 9.5.2.2.5, (48)", beschriftung=T("Umrechnungsfaktor"),
+             schritt=0.05, hinweis=T("höchstens {Grundlage.BERECHNUNG.eta_grenze:.1f}: R_tr,k "
+                                     "wird immer gerechnet", Grundlage=Grundlage)),
     )),
 )
 
@@ -380,11 +386,11 @@ VORGABEN = (
 #: Je Feld der Festigkeit eine Vorgabe der Schicht; welche gelten, sagt das Verhalten.
 _FESTIGKEIT = {
     "phi_k": Feld("phi_k", r"\varphi'_k", GRAD, "Reibungswinkel der #, charakteristisch", 1,
-                  beschriftung="Reibungswinkel"),
+                  beschriftung=T("Reibungswinkel")),
     "c_k": Feld("c_k", "c'_k", KPA, "Kohäsion der #, charakteristisch", 1,
-                beschriftung="Kohäsion", hinweis="zählt am Fuss und im Erdwiderstand quer"),
+                beschriftung=T("Kohäsion"), hinweis=T("zählt am Fuss und im Erdwiderstand quer")),
     "s_u": Feld("s_u", "s_{u,k}", KPA, "Undrainierte Scherfestigkeit der #, charakteristisch",
-                1, beschriftung="Scherfestigkeit", schritt=5),
+                1, beschriftung=T("Scherfestigkeit"), schritt=5),
 }
 
 
@@ -397,17 +403,17 @@ def _mantel(verhalten: Verhalten, mantel: Mantel) -> Tuple[Feld, ...]:
     """Eingegeben q_s,k selbst, gerechnet die Beiwerte nach dem Verhalten."""
     if mantel is Mantel.EINGEBEN:
         return (Feld("q_s", "q_{s,k}", KPA, "Mantelreibung in der #, charakteristisch", 1,
-                     beschriftung="Mantelreibung", schritt=5),)
+                     beschriftung=T("Mantelreibung"), schritt=5),)
     if verhalten is Verhalten.UNDRAINIERT:
         return (Feld("alpha", r"\alpha", EINHEITSLOS, "Adhäsion in der #, als Teil von s_u,k", 2,
-                     buch.KAP_MANTEL, beschriftung="Adhäsion", schritt=0.05,
+                     buch.KAP_MANTEL, beschriftung=T("Adhäsion"), schritt=0.05,
                      hinweis=ADHAESION),)
     return (Feld("K", "K", EINHEITSLOS, "Erddruckbeiwert am Mantel in der #", 2, buch.KAP_MANTEL,
-                 beschriftung="Erddruckbeiwert", schritt=0.05,
-                 hinweis="an einem Bohrpfahl höchstens etwa K₀ = 1 − sin φ'_k"),
+                 beschriftung=T("Erddruckbeiwert"), schritt=0.05,
+                 hinweis=T("an einem Bohrpfahl höchstens etwa K₀ = 1 − sin φ'_k")),
             Feld("delta_faktor", r"k_{\delta}", EINHEITSLOS,
                  "Reibungswinkel Pfahl–Boden in der #, als Teil von φ'_k", 2, buch.KAP_MANTEL,
-                 beschriftung="Wandreibung", schritt=0.05, hinweis="rau etwa 1"))
+                 beschriftung=T("Wandreibung"), schritt=0.05, hinweis="rau etwa 1"))
 
 
 #: Die Vorgaben jeder Schicht, je mit ihrer Nummer -- in der Herleitung ein
@@ -416,18 +422,20 @@ def _mantel(verhalten: Verhalten, mantel: Mantel) -> Tuple[Feld, ...]:
 #: stehen.
 JE_SCHICHT = (
     Gruppe(SCHICHT, lambda: (
-        Feld("d", "d", M, "Dicke der #", 2, beschriftung="Dicke", schritt=0.5),
-        Feld("gamma", r"\gamma", KN_PRO_M3, "Raumlast der #", 1, beschriftung="Raumlast",
+        Feld("d", "d", M, T("Dicke der #"), 2, beschriftung=T("Dicke"), schritt=0.5),
+        Feld("gamma", r"\gamma", KN_PRO_M3, T("Raumlast der #"), 1, beschriftung=T("Raumlast"),
              schritt=0.5),
     )),
-    Gruppe("Festigkeit", _festigkeit, nach=("verhalten",)),
-    Gruppe("Mantelreibung", _mantel, nach=("verhalten", "mantel")),
-    Gruppe("Verformung", lambda: (
+    Gruppe(T("Festigkeit"), _festigkeit, nach=("verhalten",)),
+    Gruppe(T("Mantelreibung"), _mantel, nach=("verhalten", "mantel")),
+    Gruppe(T("Verformung"), lambda: (
         Feld("E_s", "E_{s,k}", MN_PRO_M2, "Verformungsmodul der #, charakteristisch", 0,
-             beschriftung="Verformungsmodul", schritt=5,
-             hinweis=f"für die Federn: am Mantel {knapp(buch.CASSAN_MANTEL, 3)}·E, am Fuss "
-                     f"{knapp(buch.CASSAN_FUSS, 3)}·E (Cassan, Kap. 12.8), quer E/D "
-                     "(SIA 267:2013, (53))"),
+             beschriftung=T("Verformungsmodul"), schritt=5,
+             hinweis=T("für die Federn: am Mantel {knapp_buch_cassan_mantel}·E, am Fuss "
+                       "{knapp_buch_cassan_fuss}·E (Cassan, Kap. 12.8), quer E/D (SIA 267:2013, "
+                       "(53))",
+                       knapp_buch_cassan_mantel=knapp(buch.CASSAN_MANTEL, 3),
+                       knapp_buch_cassan_fuss=knapp(buch.CASSAN_FUSS, 3))),
     )),
 )
 
@@ -441,7 +449,7 @@ JE_SCHICHT = (
 class Pfahl(Rechenobjekt):
     """Siehe Dateikopf."""
 
-    WAS = "Pfahl"
+    WAS = T("Pfahl")
 
     name: str
     praefix: str
@@ -515,7 +523,7 @@ class Pfahl(Rechenobjekt):
     @property
     def abschnitt(self) -> Abschnitt:
         """Ueberschrift, unter der der Pfahl in der Herleitung steht."""
-        return Abschnitt(f"Pfahl: {self.name}", self.id, thema="Pfahl")
+        return Abschnitt(f"Pfahl: {self.name}", self.id, thema=T("Pfahl"))
 
     @property
     def bohrpfahl(self) -> bool:

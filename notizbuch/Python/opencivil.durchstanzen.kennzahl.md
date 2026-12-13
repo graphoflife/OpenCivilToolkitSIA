@@ -1,5 +1,5 @@
 ---
-erzeugt: b6f33384e581
+erzeugt: a0e097a67525
 art: modul
 tags: [modul]
 ---
@@ -67,7 +67,7 @@ class Durchstanzkennzahl(Stuetzenrechnung, Kennzahlprozedur)
 
 Die Kennzahl einer Durchstanzstelle – siehe Dateikopf.
 
-- `THEMA = 'Durchstanzen'`
+- `THEMA = T('Durchstanzen')`
 
 #### Durchstanzkennzahl.rechne
 

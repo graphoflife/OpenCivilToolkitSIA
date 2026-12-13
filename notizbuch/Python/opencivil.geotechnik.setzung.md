@@ -1,5 +1,5 @@
 ---
-erzeugt: 5e803be2380f
+erzeugt: 7a13d5c0de4f
 art: modul
 tags: [modul]
 ---
@@ -169,7 +169,7 @@ Ein Flachfundament auf geschichtetem Baugrund: die Eingaben als Vorgaben
 im Rechenwerk. `B` und `L` sind die Seiten der Lastfläche; die
 Schichten liegen von der Sohle an nach unten, z wird ab der Sohle gemessen.
 
-- `WAS = 'Setzung'`
+- `WAS = T('Setzung')`
 - `name: str`
 - `B: Groesse`
 - `L: Groesse`
@@ -291,7 +291,7 @@ class Setzung(Nachweis)
 Die Setzung unter dem Punkt, den die Steifigkeit des Fundaments
 bestimmt, gegen die zulässige: s ≤ s_zul, der Erfüllungsgrad s_zul / s.
 
-- `THEMA = 'Setzung'`
+- `THEMA = T('Setzung')`
 - `ART = 's'`
 
 #### Setzung.pruefe
@@ -359,9 +359,9 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 - `KAP_TABELLE = 'Kap. 8.3, Tabelle 8.4'`
 - `KAP_EINFLUSSTIEFE = 'Kap. 8.4'`
 - `KAP_WIEDERBELASTUNG = 'Kap. 8.5'`
-- `KAP_STEIFIGKEIT = 'Kap. 8.10, Bild 8.15'`
+- `KAP_STEIFIGKEIT = T('Kap. 8.10, Bild 8.15')`
 - `MODUL = MN_PRO_M2.latex` – Die Einheit der M_E-Werte in den Köpfen der Tabellen.
-- `VORGABEN = (Gruppe('Fundament', lambda: (Feld('B', 'B', M, 'Breite des Fundament…` – Die Vorgaben der Setzung, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
+- `VORGABEN = (Gruppe(T('Fundament'), lambda: (Feld('B', 'B', M, T('Breite des Fund…` – Die Vorgaben der Setzung, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]).
 - `_MODUL = 'Kap. 5.3, 8.5; SIA 267:2013, 5.3.2.8'` – Im Gebrauch ohne Partialfaktor (SIA 267:2013, 5.3.2.8): M_E, wie gemessen.
 - `JE_SCHICHT = (Gruppe(SCHICHT, lambda: (Feld('d', 'd', M, 'Dicke der #', 2, schritt…` – Die Vorgaben jeder Schicht, je mit ihrer Nummer – in der Herleitung ein Kasten je Schicht, in der Maske eine Zeile.
 
@@ -373,6 +373,7 @@ Die Schichten, wie man sie im Schnitt sieht: Tiefe, M_E-Werte und ihr Beitrag zu
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]

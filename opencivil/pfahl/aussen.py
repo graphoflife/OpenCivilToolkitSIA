@@ -47,6 +47,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.einheiten import GRAD, KN_PRO_M, KPA, M, M2, Groesse, fest
 from opencivil.core.latex import Mathe, Zelle
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.geotechnik.tragfaehigkeit import tragfaehigkeitsfaktoren
 from opencivil.pfahl import buch
@@ -97,11 +98,11 @@ class Aussenbefund:
 class AeussererWiderstand(Achsnachweis):
     """Siehe Dateikopf."""
 
-    THEMA = "Äusserer Pfahlwiderstand"
+    THEMA = T("Äusserer Pfahlwiderstand")
     ART = "R_a"
     INDEX = "a"
-    TITEL = "Äusserer Widerstand"
-    WORT = "äusserer Widerstand"
+    TITEL = T("Äusserer Widerstand")
+    WORT = T("äusserer Widerstand")
 
     def __init__(self, pfahl: Pfahl, kombinationen: Sequence[Kombination]) -> None:
         # γ_w ist keine Vorgabe des Pfahls: sie kommt aus seinem Wasser.
@@ -112,7 +113,7 @@ class AeussererWiderstand(Achsnachweis):
                          bezuege=[Eingabebezug(n, pfahl.id_von(n)) for n in namen])
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        p.titel("Äusserer Widerstand")
+        p.titel(T("Äusserer Widerstand"))
         p.erklaerung(
             "Der Pfahl gibt seine Last über den Mantel und den Fuss an den Boden ab. "
             "Am Mantel reibt er an jeder Schicht, durch die er geht; am Fuss drückt er "
@@ -147,13 +148,13 @@ class AeussererWiderstand(Achsnachweis):
         R_b = self._fuss(e, p, werte, profil, befund)
         p.titel("Charakteristischer äusserer Widerstand", ebene=3)
         R_ak = werte.kraft("R_ak", "R_{a,k}", R_b.groesse.si + R_s.groesse.si,
-                           "Äusserer Widerstand auf Druck", stellen=0)
+                           T("Äusserer Widerstand auf Druck"), stellen=0)
         p.formel(R_ak, "@R_b + @R_s", {"R_b": R_b, "R_s": R_s},
                  titel="Äusserer Widerstand auf Druck, charakteristisch",
                  referenz="SIA 267:2013, 9.4.4.1.1, (41); 9.4.4.1.6",
                  name="Äusserer Widerstand auf Druck")
         R_ak_zug = werte.kraft("R_ak_zug", "R_{a,k,Z}", R_s.groesse.si,
-                               "Äusserer Widerstand auf Zug", stellen=0)
+                               T("Äusserer Widerstand auf Zug"), stellen=0)
         p.formel(R_ak_zug, "@R_s", {"R_s": R_s},
                  titel="Äusserer Widerstand auf Zug, charakteristisch: nur der Mantel",
                  referenz="SIA 267:2013, 9.4.4.1.1", name="Äusserer Widerstand auf Zug")
@@ -164,7 +165,7 @@ class AeussererWiderstand(Achsnachweis):
                 befund: Aussenbefund) -> Wert:
         """Je Stück die Mantelreibung, als Tabelle -- und daraus R_s,k."""
         f = self.pfahl
-        p.titel("Mantel", ebene=3)
+        p.titel(T("Mantel"), ebene=3)
         D, t_K, L = e["D"], e["t_K"], e["L"]
         U = werte.wert("U", "U", Groesse.aus_si(math.pi * D.groesse.si, M), 3,
                        "Umfang des Pfahls")
@@ -199,7 +200,7 @@ class AeussererWiderstand(Achsnachweis):
                 Mathe(fest(s.h, 2)),
                 Mathe(fest(stueck.sigma / 1e3, 1)) if stueck.sigma is not None else "–",
                 Mathe(fest(stueck.q_s / 1e3, 1)), Mathe(fest(s.h * stueck.q_s / 1e3, 1))])
-        p.tabelle(kopf=["Schicht", Mathe(r"z_o\ [\mathrm{m}]"), Mathe(r"z_u\ [\mathrm{m}]"),
+        p.tabelle(kopf=[T("Schicht"), Mathe(r"z_o\ [\mathrm{m}]"), Mathe(r"z_u\ [\mathrm{m}]"),
                         Mathe(r"h\ [\mathrm{m}]"), Mathe(r"\sigma'_v\ [\mathrm{kPa}]"),
                         Mathe(r"q_{s,k}\ [\mathrm{kPa}]"),
                         Mathe(r"h \cdot q_{s,k}\ [\mathrm{kN/m}]")],
@@ -235,17 +236,17 @@ class AeussererWiderstand(Achsnachweis):
                 continue
             K, K_0 = e.g(f"K_{i}").si, buch.ruhedruckbeiwert(e.g(f"phi_k_{i}").si)
             if K > K_0:
-                p.hinweis(f"Schicht {i}: K = {K:.2f} liegt über K_0 ≈ 1 − sin φ'_k = {K_0:.2f} "
-                          f"({buch.KAP_RUHEDRUCK}). An einem Bohrpfahl erreicht K nach dem Buch "
-                          f"höchstens etwa K_0, und K_0 wächst mit der Vorbelastung "
-                          f"({buch.KAP_MANTEL}).")
+                p.hinweis(T("Schicht {i}: K = {K:.2f} liegt über K_0 ≈ 1 − sin φ'_k = {K_0:.2f} "
+                            "({buch.KAP_RUHEDRUCK}). An einem Bohrpfahl erreicht K nach dem Buch "
+                            "höchstens etwa K_0, und K_0 wächst mit der Vorbelastung "
+                            "({buch.KAP_MANTEL}).", i=i, K=K, K_0=K_0, buch=buch))
 
     # -- Der Fuss -------------------------------------------------------------
 
     def _fuss(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte, profil: Profil,
               befund: Aussenbefund) -> Wert:
         f = self.pfahl
-        p.titel("Fuss", ebene=3)
+        p.titel(T("Fuss"), ebene=3)
         if f.spitze is Spitze.KEINE:
             p.text("Der Fuss trägt nicht: nur der Mantel.")
             return werte.kraft("R_bk", "R_{b,k}", 0.0, "Spitzenwiderstand", stellen=0)
@@ -263,8 +264,9 @@ class AeussererWiderstand(Achsnachweis):
             p.text(f"Der Fuss steht in {fest(z_F, 2)} m unter Terrain in Schicht {j + 1}, "
                    f"{schicht.name}; sie reicht noch {fest(profil.grenzen[j][1] - z_F, 2)} m "
                    f"tiefer.")
-            p.annahme("Die Schicht unter dem Fuss ist mächtig genug, dass der Fuss sie nicht "
-                      f"durchstanzt – die Voraussetzung des Spitzendrucks ({buch.KAP_MANTEL}).")
+            p.annahme(T("Die Schicht unter dem Fuss ist mächtig genug, dass der Fuss sie nicht "
+                        "durchstanzt – die Voraussetzung des Spitzendrucks ({buch.KAP_MANTEL}).",
+                        buch=buch))
             q_b = (self._fuss_drainiert(e, p, werte, profil, j, z_F) if schicht.drainiert
                    else self._fuss_undrainiert(e, p, werte, j))
         R_b = werte.kraft("R_bk", "R_{b,k}", A_b.groesse.si * q_b.groesse.si,
@@ -283,9 +285,9 @@ class AeussererWiderstand(Achsnachweis):
             p.text("Örtliches Abscheren: bis der Boden am Fuss ganz bricht, müsste sich der "
                    "Pfahl stark setzen. Darum zählen nur 2/3 von φ'_k und c'_k "
                    f"({buch.KAP_ABSCHEREN}).")
-            p.annahme("Das Buch sieht danach keine weitere Sicherheit am Spitzendruck vor; hier "
-                      "gelten η_a und γ_M,a der Norm trotzdem. X wird mit φ'_k abgelesen, nicht "
-                      "mit 2/3 davon – beides nach Vorgabe, nicht nachgeschlagen.")
+            p.annahme(T("Das Buch sieht danach keine weitere Sicherheit am Spitzendruck vor; hier"
+                        " gelten η_a und γ_M,a der Norm trotzdem. X wird mit φ'_k abgelesen, "
+                        "nicht mit 2/3 davon – beides nach Vorgabe, nicht nachgeschlagen."))
             phi = werte.wert("phi_stern", r"\varphi^{*}", Groesse.aus_si(
                 buch.ABSCHEREN * phi.groesse.si, GRAD), 2, "Reibungswinkel am Fuss")
             p.formel(phi, r"\tfrac{2}{3} \cdot @phi", {"phi": e[f"phi_k_{i}"]},
@@ -322,7 +324,7 @@ class AeussererWiderstand(Achsnachweis):
                  referenz=buch.KAP_MANTEL, name="Wirksame Spannung am Pfahlfuss")
         q_b = werte.wert("q_b", "q_{b,k}", Groesse.aus_si(
             (c.groesse.si * N_c.groesse.si + sigma.groesse.si * N_q.groesse.si)
-            * X.groesse.si, KPA), 0, "Spitzendruck")
+            * X.groesse.si, KPA), 0, T("Spitzendruck"))
         p.formel(q_b, r"\left(@c \cdot @N_c + @sigma \cdot @N_q\right) \cdot @X",
                  {"c": c, "N_c": N_c, "sigma": sigma, "N_q": N_q, "X": X},
                  titel="Spitzendruck, drainiert", referenz=buch.KAP_SPITZE,
@@ -338,11 +340,11 @@ class AeussererWiderstand(Achsnachweis):
                  titel="Tragfähigkeitsfaktor undrainiert, abgelesen nach L/D, höchstens 9",
                  referenz=buch.KAP_SPITZE_UNDRAINIERT,
                  name="Tragfähigkeitsfaktor des Pfahlfusses undrainiert")
-        p.annahme("Undrainiert ohne die Überlagerung am Fuss: sie hebt sich etwa mit dem "
-                  "Gewicht des Pfahls auf, das auch nicht in der Einwirkung steht – nach "
-                  "Vorgabe, nicht nachgeschlagen.")
+        p.annahme(T("Undrainiert ohne die Überlagerung am Fuss: sie hebt sich etwa mit dem "
+                    "Gewicht des Pfahls auf, das auch nicht in der Einwirkung steht – nach "
+                    "Vorgabe, nicht nachgeschlagen."))
         q_b = werte.wert("q_b", "q_{b,k}", Groesse.aus_si(s_u.groesse.si * N_c.groesse.si, KPA),
-                         0, "Spitzendruck")
+                         0, T("Spitzendruck"))
         p.formel(q_b, r"@s_u \cdot @N_c", {"s_u": s_u, "N_c": N_c},
                  titel="Spitzendruck, undrainiert", referenz=buch.KAP_SPITZE_UNDRAINIERT,
                  name="Spitzendruck undrainiert")
@@ -358,19 +360,22 @@ class AeussererWiderstand(Achsnachweis):
         """
         p.titel(f"Bemessungswert auf {'Druck' if druck else 'Zug'}", ebene=3)
         if druck and self.pfahl.umrechnung is Umrechnung.GRUNDLAGE:
-            p.annahme(f"η_a ist der Grenzwert für «{self.pfahl.grundlage.beschriftung}». "
-                      f"{GRENZWERT_GILT}")
+            p.annahme(T("η_a ist der Grenzwert für «{self.pfahl.grundlage.beschriftung}». "
+                        "{GRENZWERT_GILT}", self=self, GRENZWERT_GILT=GRENZWERT_GILT))
         zahl, referenz = GAMMA_M[druck]
         z = "" if druck else "_zug"
         gamma = werte.zahl(f"gamma_M{z}", r"\gamma_{M,a}", zahl,
-                           f"Widerstandsbeiwert auf {'Druck' if druck else 'Zug'}", stellen=1)
+                           T("Widerstandsbeiwert auf Druck") if druck else
+                           T("Widerstandsbeiwert auf Zug"), stellen=1)
         p.wert(gamma, referenz=referenz)
         R_ad = werte.kraft(f"R_ad{z}", "R_{a,d}" if druck else "R_{a,d,Z}",
                            e.g("eta_a").si * R_ak.groesse.si / zahl,
-                           f"Äusserer Widerstand auf {'Druck' if druck else 'Zug'}", stellen=0)
+                           T("Äusserer Widerstand auf Druck") if druck else
+                           T("Äusserer Widerstand auf Zug"), stellen=0)
         p.formel(R_ad, r"\frac{@eta \cdot @R}{@gamma}",
                  {"eta": e["eta_a"], "R": R_ak, "gamma": gamma},
-                 titel=f"Äusserer Widerstand auf {'Druck' if druck else 'Zug'}, Bemessungswert",
+                 titel=(T("Äusserer Widerstand auf Druck, Bemessungswert") if druck else
+                        T("Äusserer Widerstand auf Zug, Bemessungswert")),
                  referenz="SIA 267:2013, 9.5.2.2.1, (42)",
                  name="Bemessungswert des äusseren Widerstands")
         return R_ad

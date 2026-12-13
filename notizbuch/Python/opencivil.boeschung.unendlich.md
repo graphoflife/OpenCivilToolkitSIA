@@ -1,5 +1,5 @@
 ---
-erzeugt: 6c621b3c3992
+erzeugt: e4ce28a6626b
 art: modul
 tags: [modul]
 ---
@@ -286,7 +286,7 @@ Was F mit charakteristischen Werten ist, im selben Lastfall – zur Auskunft.
 - `KAP_HANG = 'Buch, Kap. 9.1.8'` – Wo die Rechnung steht: die unendlich lange Böschung, mit Kohäsion und undrainiert die allgemeine Gleitebene.
 - `KAP_HANG_ALLGEMEIN = 'Buch, Kap. 9.1.8 und 9.1.9'`
 - `DELTA_X = 1.0` – Wie breit die Lamelle ist, in m – siehe Dateikopf.
-- `NAME = 'Hang'` – Wie der Fall des Nachweises heisst: der Hang hat nur diesen einen.
+- `NAME = T('Hang')` – Wie der Fall des Nachweises heisst: der Hang hat nur diesen einen.
 - `ANNAHME_BEBEN = 'Im Erdbeben trägt die Lamelle waagrecht die Ersatzkraft A = k_h · G_…` – Worauf die Ersatzkraft im Hang wirkt – statt der Annahme der gezeichneten Böschung.
 - `ANNAHME = 'Eine unendlich lange Böschung: ein Hang, der sich nach beiden Seiten…` – Was das Werkzeug annimmt, in eigenen Worten.
 - `ERKLAERUNG = 'Der Boden über der Gleitfläche gleitet parallel zum Hang. Weil sich …` – Wie sich der Hang bewegt und wann er hält, in eigenen Worten.
@@ -301,6 +301,7 @@ Was F mit charakteristischen Werten ist, im selben Lastfall – zur Auskunft.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.geotechnik.verhalten]]
 - [[opencivil.stabwerk.system]]

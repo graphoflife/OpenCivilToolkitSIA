@@ -1,5 +1,5 @@
 ---
-erzeugt: 18c961463005
+erzeugt: f753e28b6417
 art: modul
 tags: [modul]
 ---
@@ -256,6 +256,7 @@ Die Ecke `p`, halb zum `ziel` gerückt.
 - [[opencivil.boeschung.modell]]
 - [[opencivil.boeschung.rechner]]
 - [[opencivil.boeschung.verfahren]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

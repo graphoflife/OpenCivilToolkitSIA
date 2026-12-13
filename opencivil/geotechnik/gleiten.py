@@ -23,6 +23,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingaben
 from opencivil.core.einheiten import GRAD, Groesse
 from opencivil.core.nachweis import Fallausgang
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.geotechnik.fundament import Fundamentnachweis, Kombination
 from opencivil.geotechnik.verhalten import Verhalten
@@ -38,7 +39,7 @@ class Gleiten(Fundamentnachweis):
     --, ohne Erdwiderstand, wie im Buch für eine geneigte Sohle.
     """
 
-    THEMA = "Gleiten"
+    THEMA = T("Gleiten")
     ART = "GL"
     FELD = "gleiten"
     BODEN = {Verhalten.DRAINIERT: ("phi_k", "gamma_phi", "delta_faktor", "c_eff"),
@@ -46,7 +47,7 @@ class Gleiten(Fundamentnachweis):
     MASSE = ("b", "L")
 
     def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        p.titel("Gleiten")
+        p.titel(T("Gleiten"))
         p.erklaerung(
             "Die Kraft T in der Sohle muss die Sohlfuge aufnehmen: drainiert durch "
             "Reibung zwischen Fundament und Boden, undrainiert durch die "
@@ -58,11 +59,11 @@ class Gleiten(Fundamentnachweis):
 
         def ein_teil(k: Kombination) -> Fallausgang:
             zw = Zwischenwerte(f"{self.id}.{k.kennung}")
-            p.titel(f"Gleiten – {k.name}", ebene=3)
-            N = zw.kraft("N_Ed", "N_{Ed}", k.N_Ed.si, "Einwirkung normal zur Sohle")
-            T = zw.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, "Einwirkung")
+            p.titel(T("Gleiten – {k.name}", k=k), ebene=3)
+            N = zw.kraft("N_Ed", "N_{Ed}", k.N_Ed.si, T("Einwirkung normal zur Sohle"))
+            T_Ed = zw.kraft("T_Ed", "T_{Ed}", k.T_Ed.si, T("Einwirkung"))
             T_Rd = self._widerstand(e, p, zw, N, delta)
-            v, satz = self.vergleichen(p, k, T, T_Rd, ("T_Ed", "T_Rd"))
+            v, satz = self.vergleichen(p, k, T_Ed, T_Rd, ("T_Ed", "T_Rd"))
             return Fallausgang(ausgang=v, begruendung=satz)
 
         return self.je_teil(p, self.kombinationen, ein_teil)
@@ -103,5 +104,5 @@ class Gleiten(Fundamentnachweis):
                                 referenz="SIA 267:2013, 8.5.2.2, (32)", name="Gleitwiderstand")
         return self.geteilt(p, zw, "T_Rd", N.groesse.si * math.tan(delta.groesse.si),
                             r"@N \cdot \tan @delta", {"N": N, "delta": delta}, e["gamma_R"],
-                            titel="Gleitwiderstand", referenz="SIA 267:2013, 8.5.2.2, (31)",
+                            titel=T("Gleitwiderstand"), referenz="SIA 267:2013, 8.5.2.2, (31)",
                             name="Gleitwiderstand")

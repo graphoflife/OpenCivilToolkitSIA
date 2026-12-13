@@ -65,6 +65,7 @@ from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Fallbefund, Teilnachweis, Vergleich, fallgrad,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wert import kennung_aus
 
 if TYPE_CHECKING:
@@ -115,7 +116,7 @@ class Gleitausgang(Fallausgang):
 class Gelaendebruch(Teilnachweis):
     """Siehe Dateikopf."""
 
-    LANGNAME = "Geländebruch"
+    LANGNAME = T("Geländebruch")
     ART = "GB"
     FELD = "gelaendebruch"
     TEILE_EINER_FRAGE = True
@@ -129,7 +130,7 @@ class Gelaendebruch(Teilnachweis):
         self.faelle = list(faelle)
         basis = f"{objekt.id}.nachweis.{self.FELD}"
         self.d_ausnutzung = {name: fallgrad(basis, kennung_aus(name), name, "eff,GB",
-                                            "Erfüllungsgrad Geländebruch", REFERENZ_GL_19)
+                                            T("Erfüllungsgrad Geländebruch"), REFERENZ_GL_19)
                              for name in self.faelle}
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          befunde=[Befundbezug("boeschung", objekt.rechnung.id)],
@@ -193,7 +194,7 @@ class Gelaendebruch(Teilnachweis):
         s, mehrere = erg.bemessung, len(erg.lastfaelle) > 1
         p.text(unendlich.lamelle(erg.hang))
         kopf, zeilen = unendlich.lastfalltabelle(erg)
-        p.tabelle(kopf, zeilen, titel="Lamelle je Lastfall" if mehrere else "Lamelle")
+        p.tabelle(kopf, zeilen, titel=T("Lamelle je Lastfall") if mehrere else T("Lamelle"))
         if mehrere:
             p.text(f"Es zählt der ungünstigere, {erg.lastfall(s)}; für ihn gelten die Zahlen hier.")
         if any(x.ohne_reibung for x in erg.lastfaelle):
@@ -204,7 +205,8 @@ class Gelaendebruch(Teilnachweis):
                                R_als=("R", "Scherwiderstand der Lamelle"))
         p.text(unendlich.auskunft(erg))
         return Gleitausgang(fall=erg.name, ausgang=v,
-                            begruendung=f"{satz}, unendlich lange Böschung mit F = {s.F:.2f}.")
+                            begruendung=T("{satz}, unendlich lange Böschung mit F = {s.F:.2f}.",
+                                          satz=satz, s=s))
 
     def _urteil(self, p: Protokoll, name: str, gamma_R: float, E: float, R: float, *, titel_E: str,
                 titel_R: str, R_als: Tuple[str, str] = (r"\sum R_i", "Scherwiderstand der Lamellen"),
@@ -217,10 +219,12 @@ class Gelaendebruch(Teilnachweis):
         kommen, ``R_als`` Zeichen und Wort von R.
         """
         zw = Zwischenwerte(f"{self.id}.{kennung_aus(name)}")
-        E_d = zw.wert("E_d", "E_d", Groesse(E, KN_PRO_M), 1, "Treibende Kräfte")
+        E_d = zw.wert("E_d", "E_d", Groesse(E, KN_PRO_M), 1, T("Treibende Kräfte"))
         R_i = zw.wert("R", R_als[0], Groesse(R, KN_PRO_M), 1, R_als[1])
-        g_R = zw.wert("gamma_R", r"\gamma_R", Groesse(gamma_R, EINHEITSLOS), 2, "Widerstandsbeiwert")
-        R_d = zw.wert("R_d", "R_d", Groesse(R / gamma_R, KN_PRO_M), 1, "Scherwiderstand, Bemessungswert")
+        g_R = zw.wert("gamma_R", r"\gamma_R", Groesse(gamma_R, EINHEITSLOS), 2, T("Widerstandsbei"
+                                                                                  "wert"))
+        R_d = zw.wert("R_d", "R_d", Groesse(R / gamma_R, KN_PRO_M), 1, T("Scherwiderstand, "
+                                                                         "Bemessungswert"))
         p.wert(E_d, titel=titel_E)
         p.formel(R_d, r"\frac{@R}{@gamma_R}", {"R": R_i, "gamma_R": g_R}, titel=titel_R,
                  referenz="SIA 267:2013, 5.3.5.1, Gl. (11)", name="Scherwiderstand längs der Gleitfläche")
@@ -229,7 +233,7 @@ class Gelaendebruch(Teilnachweis):
             dR = zw.wert("delta_R", r"\Delta R_d", Groesse(halt, KN_PRO_M), 1, "Was Wände und Anker halten")
             p.wert(dR, titel="Was Wände und Anker halten, Summe ihrer ΔR_d", referenz=REFERENZ_GL_19)
             einwirkung = zw.wert("E_netto", r"E_d - \Delta R_d", Groesse(E - halt, KN_PRO_M), 1,
-                                 "Treibende Kräfte, ohne was Wände und Anker halten")
+                                 T("Treibende Kräfte, ohne was Wände und Anker halten"))
         v = Vergleich(einwirkung, R_d)
         v.bedingung(p, "Einwirkung gegen Widerstand")
         v.zeile(p, self.d_ausnutzung[name])
@@ -247,8 +251,10 @@ class Gelaendebruch(Teilnachweis):
             p.warnung(s.grund)
             return Gleitausgang(fall=name, begruendung=s.grund)
         nicht = gruende(suche)
-        p.text(f"Suchraster {name}: {beschreibung(s.raster)}. Es zählen {suche.zaehlen}"
-               + (f"; {', '.join(nicht)}." if nicht else "."))
+        werte = {"name": name, "raster": beschreibung(s.raster), "zaehlen": suche.zaehlen}
+        p.text(T("Suchraster {name}: {raster}. Es zählen {zaehlen}; {nicht}.",
+                 nicht=verbunden(nicht, ", "), **werte) if nicht else
+               T("Suchraster {name}: {raster}. Es zählen {zaehlen}.", **werte))
         if s.grund:
             p.warnung(s.grund)
             return Gleitausgang(fall=name, begruendung=s.grund)
@@ -260,7 +266,7 @@ class Gelaendebruch(Teilnachweis):
         if suche.gerechnet:
             p.text(f"{SUCHE} Sie rechnete {suche.gerechnet} Kreise und fand F = {_f(suche.F)}.")
         if suche.angehalten:
-            p.hinweis(angehalten(name, suche.gerechnet, "Kreisen"))
+            p.hinweis(angehalten(name, suche.gerechnet, T("Kreisen")))
         elif not s.raster.suchen:
             p.text("Ohne Suche: es gilt der ungünstigste Kreis des Rasters.")
         if s.schnittrand:
@@ -287,7 +293,7 @@ class Gelaendebruch(Teilnachweis):
         p.text(f"{POLYGONSUCHE} Sie rechnete {suche.gerechnet} Polygonzüge und fand "
                f"F = {_f(suche.F)}.")
         if suche.angehalten:
-            p.hinweis(angehalten(s.raster.name, suche.gerechnet, "Polygonzügen"))
+            p.hinweis(angehalten(s.raster.name, suche.gerechnet, T("Polygonzügen")))
         if s.grund:
             p.hinweis(s.grund)
             return Gleitausgang(fall=s.name, begruendung=s.grund)
@@ -319,8 +325,8 @@ class Gelaendebruch(Teilnachweis):
             p.text(OHNE_EINWIRKUNG)
             return Gleitausgang(fall=name, ausgang=UNBESCHRAENKT, begruendung=OHNE_EINWIRKUNG)
         if s.gehalten:
-            grund = (f"Wände und Anker halten allein, was den Gleitkörper treibt: ΔR_d = "
-                     f"{s.halt:.1f} kN/m ≥ E_d = {s.E:.1f} kN/m.")
+            grund = (T("Wände und Anker halten allein, was den Gleitkörper treibt: ΔR_d = "
+                       "{s.halt:.1f} kN/m ≥ E_d = {s.E:.1f} kN/m.", s=s))
             p.text(grund)
             return Gleitausgang(fall=name, ausgang=UNBESCHRAENKT, begruendung=grund)
         v, satz = self._urteil(p, name, befund.gamma_R, s.E, s.R,
@@ -450,10 +456,10 @@ def _wandtext(h: Wandhalt) -> str:
     """Was eine Wand hält: wo die Gleitfläche sie kreuzt, wie sie als Dübel bricht und ΔR_d."""
     w = h.wand
     if h.grund:
-        return f"Die Wand {w.name} hält nichts: {h.grund}."
+        return T("Die Wand {w.name} hält nichts: {h.grund}.", w=w, h=h)
     x, y = h.kreuzung
-    kreuzt = (f"Die Wand {w.name}: die Gleitfläche kreuzt sie bei ({ort(x)}; {ort(y)}), "
-              f"{h.einbindung:.2f} m über ihrem Fuss")
+    kreuzt = (T("Die Wand {w.name}: die Gleitfläche kreuzt sie bei ({ort_x}; {ort_y}), "
+                "{h.einbindung:.2f} m über ihrem Fuss", w=w, ort_x=ort(x), ort_y=ort(y), h=h))
     d = h.duebel
     if d is None:
         return f"{kreuzt}. Ihr Widerstand ist von Hand eingegeben: ΔR_d = R_d = {w.R_d:.1f} kN/m."
@@ -467,7 +473,7 @@ def _wandtext(h: Wandhalt) -> str:
 
 
 #: Wie viele Lastfälle, als Wort.
-ZAHLWORT = {2: "Zwei", 3: "Drei", 4: "Vier"}
+ZAHLWORT = {2: T("Zwei"), 3: T("Drei"), 4: T("Vier")}
 
 
 def _lastfaelle(k: "Gleitergebnis", rechner: "Rechner") -> str:
@@ -480,9 +486,10 @@ def _lastfaelle(k: "Gleitergebnis", rechner: "Rechner") -> str:
     namen = [rechner.lastfall(s.faktoren) for s in k.lastfaelle]
     zaehlt = next(n for n, s in zip(namen, k.lastfaelle) if s is k.bemessung)
     liste = "; ".join(f"{n}: F = {_f(s.F)}" for n, s in zip(namen, k.lastfaelle))
-    welcher = "ungünstigere" if len(namen) == 2 else "ungünstigste"
-    return (f"{ZAHLWORT[len(namen)]} Lastfälle – {liste}. Es zählt der {welcher}, {zaehlt}; für ihn "
-            f"gelten die Zahlen hier.")
+    welcher = T("ungünstigere") if len(namen) == 2 else T("ungünstigste")
+    return (T("{zahlwort_len_namen} Lastfälle – {liste}. Es zählt der {welcher}, {zaehlt}; für "
+              "ihn gelten die Zahlen hier.",
+              zahlwort_len_namen=ZAHLWORT[len(namen)], liste=liste, welcher=welcher, zaehlt=zaehlt))
 
 
 
@@ -546,7 +553,7 @@ def lamellentabelle(k: Gleitkoerper, s: Sicherheit) -> tuple:
         Mathe(r"\alpha\ [^\circ]"), Mathe(r"h\ [\mathrm{m}]"), Mathe(r"G\ [\mathrm{kN/m}]"),
         *([Mathe(r"V\ [\mathrm{kN/m}]")] if mit_v else []),
         *([Mathe(r"u\ [\mathrm{kPa}]")] if mit_u else []),
-        "Schicht", Mathe(r"c\ [\mathrm{kPa}]"), Mathe(r"\tan\varphi"),
+        T("Schicht"), Mathe(r"c\ [\mathrm{kPa}]"), Mathe(r"\tan\varphi"),
         *([Mathe(teiler)] if teiler else []),
         Mathe(rf"(G + V) \cdot {trieb}\ [\mathrm{{kN/m}}]"), *bebenkopf, Mathe(r"R_i\ [\mathrm{kN/m}]")]
     zeilen = []
@@ -578,32 +585,34 @@ def _grenzen(p: Protokoll, s: Sicherheit) -> None:
                   else f"Bishop beginnt mit F = {s.schritte[0]:.4f} nach Fellenius")
         p.text(f"{beginn} und setzt ein, bis sich F um weniger als 0.0001 ändert: {folge}.")
         if not s.gefunden:
-            p.warnung(f"{s.verfahren.beschriftung} hat nach 100 Schritten kein festes F gefunden – "
-                      f"die letzte Zahl gilt.")
+            p.warnung(T("{s.verfahren.beschriftung} hat nach 100 Schritten kein festes F gefunden"
+                        " – die letzte Zahl gilt.", s=s))
     gehoben = begrenzte(s)
     if gehoben:
         zeichen = "n_α" if janbu else "m_α"
-        p.hinweis(f"In {_lamellen(gehoben)} fiele {zeichen} unter {TEILER_MIN:.1f}: die Gleitfläche "
-                  f"steigt dort steil an, und die Lamelle trüge rechnerisch zu viel. Dort zählt "
-                  f"{zeichen} = {TEILER_MIN:.1f} (mit * markiert) – nach Vorgabe, nicht "
-                  f"nachgeschlagen, auf der sicheren Seite.")
+        p.hinweis(T("In {_lamellen_gehoben} fiele {zeichen} unter {TEILER_MIN:.1f}: die "
+                    "Gleitfläche steigt dort steil an, und die Lamelle trüge rechnerisch zu viel."
+                    " Dort zählt {zeichen} = {TEILER_MIN:.1f} (mit * markiert) – nach Vorgabe, "
+                    "nicht nachgeschlagen, auf der sicheren Seite.",
+                    _lamellen_gehoben=_lamellen(gehoben), zeichen=zeichen, TEILER_MIN=TEILER_MIN))
     zug = ziehende(s)
     if zug:
-        p.hinweis(f"In {_lamellen(zug)} fällt die Gleitfläche so steil ab, dass n_α unter "
-                  f"{TEILER_MIN:.1f} fiele, und die Lamelle zöge rechnerisch an der Gleitfläche. Zug "
-                  f"hält der Boden nicht: dort zählt nur, was ihr Gewicht an der Gleitfläche hält, "
-                  f"R_i = F · (G + V) / (sin α · cos α) (mit † markiert) – nach Vorgabe, nicht "
-                  f"nachgeschlagen, auf der sicheren Seite.")
+        p.hinweis(T("In {_lamellen_zug} fällt die Gleitfläche so steil ab, dass n_α unter "
+                    "{TEILER_MIN:.1f} fiele, und die Lamelle zöge rechnerisch an der Gleitfläche."
+                    " Zug hält der Boden nicht: dort zählt nur, was ihr Gewicht an der "
+                    "Gleitfläche hält, R_i = F · (G + V) / (sin α · cos α) (mit † markiert) – "
+                    "nach Vorgabe, nicht nachgeschlagen, auf der sicheren Seite.",
+                    _lamellen_zug=_lamellen(zug), TEILER_MIN=TEILER_MIN))
     ohne = ohne_reibung(s)
     if ohne:
-        p.hinweis(f"In {_lamellen(ohne)} drückt das Porenwasser stärker, als die Lamelle auf die "
-                  f"Gleitfläche drückt: dort zählt keine Reibung.")
+        p.hinweis(T("In {lamellen} drückt das Porenwasser stärker, als die Lamelle auf die "
+                    "Gleitfläche drückt: dort zählt keine Reibung.", lamellen=_lamellen(ohne)))
 
 
 def _lamellen(nummern: List[int]) -> str:
     """«Lamelle 3» oder «den Lamellen 1, 2 und 7»."""
     if len(nummern) == 1:
-        return f"Lamelle {nummern[0]}"
+        return T("Lamelle {nummern[0]}", nummern=nummern)
     return f"den Lamellen {', '.join(map(str, nummern[:-1]))} und {nummern[-1]}"
 
 

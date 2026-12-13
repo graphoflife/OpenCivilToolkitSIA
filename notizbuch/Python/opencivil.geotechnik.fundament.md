@@ -1,5 +1,5 @@
 ---
-erzeugt: 6a2bd2b24082
+erzeugt: d19162041601
 art: modul
 tags: [modul]
 ---
@@ -68,7 +68,7 @@ gamma', undrainiert s_u,d.
 Streifenfundament ist ein sehr langes. `wasser` ist das Grundwasser,
 eine Flüssigkeit – nur drainiert, sonst `None`.
 
-- `WAS = 'Grundbruch'`
+- `WAS = T('Grundbruch')`
 - `name: str`
 - `verhalten: Verhalten`
 - `phi_k: Groesse`
@@ -174,8 +174,8 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 - `KAP_AUFLAST = 'Kap. 9.2.5'` – Die dauernde Auflast neben dem Fundament, Kap. 9.2.5 des Buches.
 - `_TABELLE_1 = 'SIA 267:2013, 5.3.2.2, Tabelle 1'` – Die Teilfaktoren des Bodens und seine Raumlast.
 - `REFERENZ_GAMMA_R = 'SIA 267:2013, 8.5.2.1, (29), (30)'` – Der Widerstandsbeiwert beider Widerstände, Grundbruch und Gleiten.
-- `_FESTIGKEIT = {'phi_k': (Feld('phi_k', "\\varphi'_k", GRAD, 'Reibungswinkel, charak…` – Je Feld der Festigkeit seine Vorgabe und ihr Partialfaktor; welche gelten, sagt das Verhalten ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|festigkeiten]]).
-- `VORGABEN = (Gruppe('Boden', _boden, nach=('verhalten',)), Gruppe('Fundament', la…` – Die Vorgaben des Grundbruchs, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]). Die Sohlreibung hängt am Reibungswinkel: undrainiert gilt sie nicht.
+- `_FESTIGKEIT = {'phi_k': (Feld('phi_k', "\\varphi'_k", GRAD, T('Reibungswinkel, char…` – Je Feld der Festigkeit seine Vorgabe und ihr Partialfaktor; welche gelten, sagt das Verhalten ([[opencivil.geotechnik.verhalten#Verhalten.festigkeiten|festigkeiten]]).
+- `VORGABEN = (Gruppe(T('Boden'), _boden, nach=('verhalten',)), Gruppe(T('Fundament…` – Die Vorgaben des Grundbruchs, je Kasten der Herleitung und Karte der Maske ([[opencivil.core.vorgaben]]). Die Sohlreibung hängt am Reibungswinkel: undrainiert gilt sie nicht.
 - `MIT_GAMMA_R_EINS = 'γ_R = 1.0: SIA 267:2013 lässt das nur bei bewährten, zuverlässigen V…` – Steht in der Herleitung, wo γ_R = 1.0 gewählt ist: die Norm lässt das nur bei bewährten Verfahren zu, und die Formel des Buches ist eine Näherung.
 
 ## Braucht
@@ -186,6 +186,7 @@ Zeile wären es acht Angaben – breiter als die Spalte.
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
 - [[opencivil.core.rechenobjekt]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.vorgaben]]
 - [[opencivil.core.wert]]
 - [[opencivil.geotechnik.verhalten]]

@@ -76,13 +76,14 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Proze
 from opencivil.core.einheiten import Groesse
 from opencivil.core.protokoll import Abschnitt, Protokoll
 from opencivil.core.rechenobjekt import Rechenobjekt
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef
 from opencivil.geotechnik.wasser import raumlast
 from opencivil.material.basis import Baustoff
 from opencivil.stabwerk.system import Meldung
 
 #: Unter welchem Thema ihre Herleitung in der Formelsammlung steht.
-THEMA = "Böschung"
+THEMA = T("Böschung")
 
 #: Die Zahlen einer Böschung, je Gruppe eine Kachel der Maske und ein Kasten der Herleitung:
 #: der Nachweis und, mit Erdbeben, das Erdbeben.
@@ -312,7 +313,7 @@ class BoeschungsProzedur(Prozedur):
 class Boeschungsobjekt(Rechenobjekt):
     """Eine Böschung, fertig für das Rechenwerk."""
 
-    WAS = "Böschung"
+    WAS = T("Böschung")
 
     def __init__(self, *, name: str, kennung: str, praefix: str, boeschung: Union[Boeschung, Hang],
                  verfahren: Lamellenverfahren, vorgaben: Mapping[str, Groesse],
@@ -352,7 +353,7 @@ class Boeschungsobjekt(Rechenobjekt):
         self.rechnung = BoeschungsProzedur(
             self, id=f"{self.id}.rechnung", ausgaben=[],
             bezuege=[Eingabebezug(k, d.id) for k, d in self.definitionen.items()],
-            titel="Böschung", abschnitt=self.abschnitt())
+            titel=T("Böschung"), abschnitt=self.abschnitt())
         """Die Prozedur, die die Böschung rechnet -- ihr Befund: :class:`Boeschungsbefund`."""
         self.berechnungen.append(self.rechnung)
 
@@ -511,8 +512,8 @@ def _an_flaechen(befund: Boeschungsbefund) -> List[Meldung]:
     """Die Meldungen an den Kreisen, Polygonen und Rastern -- siehe :attr:`Boeschungsbefund.zu_teilen`."""
     meldungen = [Meldung(f"{k.wer} {k.grund}.", (k.name,))
                  for k in [*befund.kreise, *befund.polygone] if k.grund]
-    meldungen += [Meldung(f"Der ausgeschlossene Gleitkreis {k.kreis.name} {k.grund} – er schliesst "
-                          f"nichts aus.", (k.kreis.name,))
+    meldungen += [Meldung(T("Der ausgeschlossene Gleitkreis {k.kreis.name} {k.grund} – er "
+                            "schliesst nichts aus.", k=k), (k.kreis.name,))
                   for k in befund.ausgeschlossen if k.grund]
     for r in befund.raster:
         if r.grund:
@@ -521,13 +522,14 @@ def _an_flaechen(befund: Boeschungsbefund) -> List[Meldung]:
         if r.suche.am_rand:
             meldungen.append(Meldung(am_rand(r.suche), (r.raster.name,), fehler=False))
         if r.suche.angehalten:
-            meldungen.append(Meldung(angehalten(r.raster.name, r.suche.gerechnet, "Kreisen"),
+            meldungen.append(Meldung(angehalten(r.raster.name, r.suche.gerechnet, T("Kreisen")),
                                      (r.raster.name,), fehler=False))
         if r.schnittrand:
             meldungen.append(Meldung(schnittrand(r), (r.raster.name,), fehler=False))
         polygon = r.polygon.suche if r.polygon is not None else None
         if polygon is not None and polygon.angehalten:
-            meldungen.append(Meldung(angehalten(r.raster.name, polygon.gerechnet, "Polygonzügen"),
+            meldungen.append(Meldung(angehalten(r.raster.name, polygon.gerechnet,
+                                                T("Polygonzügen")),
                                      (r.raster.name,), fehler=False))
         # Grau: der Kreis des Rasters urteilt trotzdem.
         if r.polygon is not None and r.polygon.grund:
@@ -541,14 +543,16 @@ def angehalten(raster: str, n: int, was: str) -> str:
     anhielt, nach ``n`` Gleitflächen -- ``was`` sagt welchen: «Kreisen»,
     «Polygonzügen». Der Höchstwert ist nach Vorgabe, nicht nachgeschlagen.
     """
-    return (f"Die Suche des Suchrasters {raster} hielt nach {n} {was} an, beim Höchstwert, ehe der "
-            f"Simplex sich zusammenzog: ein etwas kleineres F ist möglich.")
+    return (T("Die Suche des Suchrasters {raster} hielt nach {n} {was} an, beim Höchstwert, ehe "
+              "der Simplex sich zusammenzog: ein etwas kleineres F ist möglich.",
+              raster=raster, n=n, was=was))
 
 
 def schnittrand(s: Suchergebnis) -> str:
     """Der Hinweis, wo der gefundene Gleitkörper eines Rasters bis an den Rand des Schnitts reicht."""
-    return (f"Der Gleitkörper, den das Suchraster {s.raster.name} fand, reicht bis an den Rand des "
-            f"Schnitts: dahinter kann ein ungünstigerer liegen – die Schichten weiter zeichnen.")
+    return (T("Der Gleitkörper, den das Suchraster {s.raster.name} fand, reicht bis an den Rand "
+              "des Schnitts: dahinter kann ein ungünstigerer liegen – die Schichten weiter "
+              "zeichnen.", s=s))
 
 
 def am_rand(suche: Rasterergebnis) -> str:

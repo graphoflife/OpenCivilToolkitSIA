@@ -36,6 +36,7 @@ from dataclasses import dataclass
 from typing import List, Sequence, Tuple
 
 from opencivil.core.einheiten import Groesse
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.geotechnik.verhalten import Verhalten
 
@@ -53,7 +54,7 @@ class Mantel(Wahl):
     @property
     def erklaerung(self) -> str:
         return {Mantel.RECHNEN: "q_s,k = K · σ'_v · tan δ oder α · s_u,k (Kap. 12.5)",
-                Mantel.EINGEBEN: "q_s,k eingegeben, etwa aus dem geotechnischen Bericht"}[self]
+                Mantel.EINGEBEN: T("q_s,k eingegeben, etwa aus dem geotechnischen Bericht")}[self]
 
 
 @dataclass(frozen=True)
