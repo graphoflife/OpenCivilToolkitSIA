@@ -1,5 +1,5 @@
 ---
-erzeugt: cc308ba5a88a
+erzeugt: 7098c5daa15d
 art: modul
 tags: [modul]
 ---
@@ -29,7 +29,7 @@ Widerstand in der Richtung der Einwirkung vier.
 ### einwirkungstabelle
 
 ```python
-def einwirkungstabelle(p: Protokoll, biegung: Biegung, fall: Any, groessen: Sequence[str], *, kopf: str='Einwirkung', titel: str='Einwirkung') -> None
+def einwirkungstabelle(p: Protokoll, biegung: Biegung, fall: Any, groessen: Sequence[str], *, kopf: str=T('Einwirkung'), titel: str=T('Einwirkung')) -> None
 ```
 
 Die Einwirkung eines Falls als Tabelle: je Groesse in `groessen` eine
@@ -130,6 +130,7 @@ Zeile seines Ausgangs ([[opencivil.core.nachweis#Fallausgang.schluss|schluss]]).
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.biegung]]

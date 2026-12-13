@@ -33,6 +33,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingaben
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Ausgang, Nachweis, Vergleich, grad_def
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.rissgroessen import protokoll_risskraft_querschnitt
 from opencivil.nachweis.spannungsbegrenzung import VORGABE
@@ -85,7 +86,7 @@ class Risskraftnachweis(Nachweis):
         self.begrenzt = begrenzt
         basis = f"{analyse.id}.nachweis.{kennung}"
         self.d_grad = grad_def(f"{basis}.erfuellungsgrad", rf"\alpha_{{eff,{self.KUERZEL}}}",
-                               f"Erfüllungsgrad {self.BENENNUNG} – ganzer Querschnitt",
+                               T("Erfüllungsgrad {self.BENENNUNG} – ganzer Querschnitt", self=self),
                                self.REFERENZ)
         super().__init__(basis, ausgaben=[self.d_grad], bezuege=analyse.grundbezuege(),
                          titel=f"{self.THEMA} – {analyse.name}",
@@ -115,7 +116,7 @@ class Risskraftnachweis(Nachweis):
         glieder = self.glieder(e, p, werte, staebe)
         kennung, zeichen, text = self.WIDERSTAND
         R = werte.kraft(kennung, zeichen, sum(A.groesse.si * s.groesse.si for A, s in glieder),
-                        "Widerstand")
+                        T("Widerstand"))
         v = Vergleich(N_Riss, R)
         p.formel(R, " + ".join(f"@A{i} \\cdot @s{i}" for i in range(len(glieder))),
                  {**{f"A{i}": A for i, (A, _) in enumerate(glieder)},
@@ -129,5 +130,5 @@ class Risskraftnachweis(Nachweis):
                f"N_Riss = {N_Riss.groesse.si / 1e3:.1f} kN.")
 
     def _ergebnis(self, ausgang: Ausgang, begruendung: str) -> Ausfuehrung:
-        return Ausfuehrung({}, [self.urteil(self.d_grad, "ganzer Querschnitt", ausgang,
+        return Ausfuehrung({}, [self.urteil(self.d_grad, T("ganzer Querschnitt"), ausgang,
                                             begruendung)])

@@ -52,6 +52,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.nachweis import Fallausgang, Nachweis, Vergleich
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lagennachweis import Lagennachweis
 from opencivil.nachweis.rissgroessen import (
@@ -187,12 +188,12 @@ class Normalzwang(Nachweis):
     """
 
     THEMA = "Zwängung auf Normalkraft"
-    LANGNAME = "Risse: Zwängung Normalkraft"
+    LANGNAME = T("Risse: Zwängung Normalkraft")
     REFERENZ = REFERENZ_RISSBREITE
     ART = "N_Riss"
     #: Im Zeichen des Erfuellungsgrads, und wie er heisst.
     KUERZEL = "NR"
-    BENENNUNG = "Rissnormalkraft"
+    BENENNUNG = T("Rissnormalkraft")
 
     #: Der erste Satz der Herleitung.
     EINLEITUNG = (
@@ -281,14 +282,15 @@ class ZwaengungNormalkraft(Normalzwang, Lagennachweis):
         """Was die Lage aufnimmt -- der Widerstand in Tabelle und Herleitung."""
         nummer, r = erg.lage.nummer, self.richtung.value
         return Zwischenwerte(f"{self.id}.lage{nummer}").kraft(
-            "N_s_adm", rf"N_{{s,adm,{nummer},{r}}}", erg.N_s_adm, "Widerstand")
+            "N_s_adm", rf"N_{{s,adm,{nummer},{r}}}", erg.N_s_adm, T("Widerstand"))
 
     # -- Mitschrift ---------------------------------------------------------
 
     def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis,
                        N_Riss: Wert) -> None:
         nummer = erg.lage.nummer
-        p.titel(f"{self.BENENNUNG} – {nummer}. Lage {self.richtung.value}", ebene=3)
+        p.titel(T("{self.BENENNUNG} – {nummer}. Lage {self.richtung.value}",
+                  self=self, nummer=nummer), ebene=3)
 
         if not erg.machbar:
             p.text(erg.begruendung)
@@ -355,8 +357,8 @@ class Biegezwang(Nachweis):
     fast nur weitergereicht (Benutzer, 2026-10-17).
     """
 
-    THEMA = "Zwängung auf Biegung"
-    LANGNAME = "Risse: Zwängung Biegung"
+    THEMA = T("Zwängung auf Biegung")
+    LANGNAME = T("Risse: Zwängung Biegung")
     REFERENZ = REFERENZ_RISSBREITE
     ART = "ZB"
     #: Im Zeichen des Erfuellungsgrads, und wie er heisst.
@@ -440,17 +442,20 @@ class ZwaengungBiegung(Biegezwang, Lagennachweis):
 
         erg.ausgang = v = Vergleich(M_Riss, self._m_s_adm(erg))
         erg.begruendung = (
-            f"Gerissen: x = {erg.x * 1e3:.1f} mm, z = {erg.hebelarm * 1e3:.1f} mm, "
-            f"σ_s,adm = {erg.sigma_s_adm / 1e6:.0f} N/mm² → "
-            f"M_s,adm = {erg.M_s_adm / 1e3:.1f} kNm {'≥' if v.erfuellt else '<'} "
-            f"M_Riss = {M_Riss.groesse.si / 1e3:.1f} kNm.")
+            T("Gerissen: x = {erg_x:.1f} mm, z = {erg_hebelarm:.1f} mm, σ_s,adm = "
+              "{erg_sigma_s_adm:.0f} N/mm² → M_s,adm = {erg_m_s_adm:.1f} kNm {if_v_erfuellt_else}"
+              " M_Riss = {m_riss_groesse_si:.1f} kNm.",
+              erg_x=erg.x * 1000.0, erg_hebelarm=erg.hebelarm * 1000.0,
+              erg_sigma_s_adm=erg.sigma_s_adm / 1000000.0, erg_m_s_adm=erg.M_s_adm /
+              1000.0, if_v_erfuellt_else='≥' if v.erfuellt else '<',
+              m_riss_groesse_si=M_Riss.groesse.si / 1000.0))
         return erg
 
     def _m_s_adm(self, erg: Momentlagenergebnis) -> Wert:
         """Was die Lage aufnimmt -- der Widerstand in Tabelle und Herleitung."""
         nummer, r = erg.lage.nummer, self.richtung.value
         return Zwischenwerte(f"{self.id}.lage{nummer}").moment(
-            "M_s_adm", rf"M_{{s,adm,{nummer},{r}}}", erg.M_s_adm, "Widerstand")
+            "M_s_adm", rf"M_{{s,adm,{nummer},{r}}}", erg.M_s_adm, T("Widerstand"))
 
     # -- Mitschrift ---------------------------------------------------------
 
@@ -484,7 +489,8 @@ class ZwaengungBiegung(Biegezwang, Lagennachweis):
     def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Momentlagenergebnis,
                        ansatz: Wert) -> None:
         nummer = erg.lage.nummer
-        p.titel(f"{self.THEMA} – {nummer}. Lage {self.richtung.value}", ebene=3)
+        p.titel(T("{self.THEMA} – {nummer}. Lage {self.richtung.value}", self=self, nummer=nummer),
+                ebene=3)
 
         posten = self.posten_je_lage[nummer]
         werte = Zwischenwerte(f"{self.id}.lage{nummer}")

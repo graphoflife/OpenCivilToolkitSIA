@@ -1,5 +1,5 @@
 ---
-erzeugt: a07c63ce6115
+erzeugt: 4c4f387341b3
 art: modul
 tags: [modul]
 ---
@@ -221,7 +221,7 @@ Knicken nimmt [[opencivil.core.suche#Konstanten|ILLINOIS]].
 ### protokoll_rechenwahl
 
 ```python
-def protokoll_rechenwahl(p: Protokoll, wahl: Rechenwahl, basis: str, stoffe: Sequence, *, titel: str='Rechenwahl') -> Wert
+def protokoll_rechenwahl(p: Protokoll, wahl: Rechenwahl, basis: str, stoffe: Sequence, *, titel: str=T('Rechenwahl')) -> Wert
 ```
 
 Womit das Kapitel rechnet, in einer Zeile: phi (nur wo es wirkt), Werte,
@@ -286,6 +286,7 @@ ersten Lage.
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]

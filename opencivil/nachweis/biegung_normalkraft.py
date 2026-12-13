@@ -54,6 +54,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import KN, KNM, Groesse
 from opencivil.core.latex import als_text, angabe
 from opencivil.core.protokoll import Protokoll, StillesProtokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 from opencivil.core.wert import Wert, WertDef
 from opencivil.core.wert import kennung_aus
@@ -94,9 +95,9 @@ class Erfuellungsart(Wahl):
     def beschriftung(self) -> str:
         return {
             Erfuellungsart.AUTOMATISCH: "automatisch",
-            Erfuellungsart.NORMALKRAFT_KONSTANT: "Normalkraft konstant",
-            Erfuellungsart.MOMENT_KONSTANT: "Moment konstant",
-            Erfuellungsart.NAECHSTER_PUNKT: "kürzester Abstand",
+            Erfuellungsart.NORMALKRAFT_KONSTANT: T("Normalkraft konstant"),
+            Erfuellungsart.MOMENT_KONSTANT: T("Moment konstant"),
+            Erfuellungsart.NAECHSTER_PUNKT: T("kürzester Abstand"),
         }[self]
 
 
@@ -264,7 +265,7 @@ class BiegungNormalkraft(Nachweis):
     (:attr:`MNBefund.vergleich`) steht im Diagramm daneben.
     """
 
-    THEMA = "Biegung und Normalkraft"
+    THEMA = T("Biegung und Normalkraft")
     ART = "M-N"
 
     def __init__(
@@ -314,7 +315,8 @@ class BiegungNormalkraft(Nachweis):
         idx = wahl.index
         basis = f"{querschnitt.id}.nachweis.mn.{r}"
         self.d_ausnutzung = grade_je_fall(
-            basis, self.kombinationen, f"eff,{r}", f"Erfüllungsgrad {richtung.beschriftung}",
+            basis, self.kombinationen, f"eff,{r}", T("Erfüllungsgrad {richtung.beschriftung}",
+                                                     richtung=richtung),
             "SIA 262:2025, 4.3.2.3")
         # Momentenwiderstand bei der tatsaechlich wirkenden Normalkraft, je
         # Kombination. Der Querkraftnachweis braucht genau diesen Wert -- bei
@@ -324,8 +326,8 @@ class BiegungNormalkraft(Nachweis):
                 id=f"{basis}.{k.kennung}.M_Rd_bei_N_Ed",
                 symbol=rf"M_{{{idx},{r}}}(N_{{Ed}})_{{{als_text(k.name)}}}",
                 einheit=KNM,
-                beschreibung=(f"Momentenwiderstand bei N_Ed "
-                              f"({richtung.beschriftung}) – {k.name}"),
+                beschreibung=(T("Momentenwiderstand bei N_Ed ({richtung.beschriftung}) – {k.name}",
+                                richtung=richtung, k=k)),
                 referenz="SIA 262:2025, 4.3.2.3",
                 stellen=1,
             )
@@ -333,24 +335,30 @@ class BiegungNormalkraft(Nachweis):
         }
         self.d_eckwerte = {
             "N_Rd_zug": WertDef(f"{basis}.N_Rd_zug", f"N_{{{idx},{r}}}^{{+}}", KN,
-                                f"Grösste aufnehmbare Zugkraft ({richtung.beschriftung})",
+                                T("Grösste aufnehmbare Zugkraft ({richtung.beschriftung})",
+                                  richtung=richtung),
                                 stellen=1),
             "N_Rd_druck": WertDef(f"{basis}.N_Rd_druck", f"N_{{{idx},{r}}}^{{-}}", KN,
-                                  f"Grösste aufnehmbare Druckkraft ({richtung.beschriftung})",
+                                  T("Grösste aufnehmbare Druckkraft ({richtung.beschriftung})",
+                                    richtung=richtung),
                                   stellen=1),
             "M_Rd_max": WertDef(f"{basis}.M_Rd_max", f"M_{{{idx},{r}}}^{{+}}", KNM,
-                                f"Grösster positiver Momentenwiderstand ({richtung.beschriftung})",
+                                T("Grösster positiver Momentenwiderstand "
+                                  "({richtung.beschriftung})", richtung=richtung),
                                 stellen=1),
             "M_Rd_min": WertDef(f"{basis}.M_Rd_min", f"M_{{{idx},{r}}}^{{-}}", KNM,
-                                f"Grösster negativer Momentenwiderstand ({richtung.beschriftung})",
+                                T("Grösster negativer Momentenwiderstand "
+                                  "({richtung.beschriftung})", richtung=richtung),
                                 stellen=1),
             # Wird vom Querkraftnachweis gebraucht -- darum eine eigene Ausgabe
             # und keine im Nachweis versteckte Zwischengrösse.
             "M_Rd_N0_pos": WertDef(f"{basis}.M_Rd_N0_pos", f"M_{{{idx},{r}}}(N=0)^{{+}}", KNM,
-                                   f"Momentenwiderstand bei N = 0, positiv ({richtung.beschriftung})",
+                                   T("Momentenwiderstand bei N = 0, positiv "
+                                     "({richtung.beschriftung})", richtung=richtung),
                                    stellen=1),
             "M_Rd_N0_neg": WertDef(f"{basis}.M_Rd_N0_neg", f"M_{{{idx},{r}}}(N=0)^{{-}}", KNM,
-                                   f"Momentenwiderstand bei N = 0, negativ ({richtung.beschriftung})",
+                                   T("Momentenwiderstand bei N = 0, negativ "
+                                     "({richtung.beschriftung})", richtung=richtung),
                                    stellen=1),
         }
 
@@ -359,7 +367,8 @@ class BiegungNormalkraft(Nachweis):
             ausgaben=(list(self.d_ausnutzung.values()) + list(self.d_eckwerte.values())
                       + list(self.d_m_rd.values())),
             bezuege=linienbezuege(querschnitt, self.posten, richtung, wahl),
-            titel=f"M-N-Nachweis {richtung.beschriftung} – {querschnitt.name}",
+            titel=T("M-N-Nachweis {richtung.beschriftung} – {querschnitt.name}",
+                    richtung=richtung, querschnitt=querschnitt),
             referenz="SIA 262:2025, 4.3.2.3",
             # Siehe Querkraft: ohne Abschnitt landet der Nachweis unter der
             # Ueberschrift, die die Rechenreihenfolge zufaellig offen liess.
@@ -458,7 +467,7 @@ class BiegungNormalkraft(Nachweis):
             id=f"{self.id}.{auswertung.schnittgroessen.kennung}.{achse.name}_{seite}",
             symbol=symbol,
             einheit=einheit,
-            beschreibung=("Einwirkung" if seite == "Ed" else "Widerstand"),
+            beschreibung=(T("Einwirkung") if seite == "Ed" else T("Widerstand")),
             stellen=1,
         )
         return definition.belegen(Groesse.aus_si(zahl, einheit))
@@ -564,9 +573,11 @@ class BiegungNormalkraft(Nachweis):
         rand = max(laenge + abstand if innerhalb else laenge - abstand, 0.0)
         return self._verglichen(Auswertung(
             kombination, innerhalb, stelle,
-            begruendung=(f"Kürzester Abstand (normiert) a = {abstand:.3f}; nächster Punkt "
-                         f"N = {_in(stelle[0], geo.NORMALKRAFT)}, "
-                         f"M = {_in(stelle[1], geo.MOMENT)}."),
+            begruendung=(T("Kürzester Abstand (normiert) a = {abstand:.3f}; nächster Punkt N = "
+                           "{_in_stelle_geo}, M = {_in_stelle_geo_moment}.",
+                           abstand=abstand, _in_stelle_geo=_in(stelle[0], geo.NORMALKRAFT),
+                           _in_stelle_geo_moment=_in(stelle[1],
+                           geo.MOMENT))),
             achse=geo.MOMENT, ed=M_Ed, rd=stelle[1],
             massstab=Erfuellungsart.NAECHSTER_PUNKT,
             normierung=Normierung(N_ref, M_ref, laenge, abstand, rand)))
@@ -580,8 +591,8 @@ class BiegungNormalkraft(Nachweis):
         werte = Zwischenwerte(f"{self.id}.{auswertung.schnittgroessen.kennung}")
         # Mit gemischten Wertesaetzen hat R keinen Buchstaben am Index.
         index = ",".join(filter(None, (self.wahl.saetze.kuerzel, r)))
-        return (werte.zahl("E_norm", rf"\bar{{E}}_{{d,{r}}}", n.laenge, "Einwirkung"),
-                werte.zahl("R_norm", rf"\bar{{R}}_{{{index}}}", n.rand, "Widerstand"))
+        return (werte.zahl("E_norm", rf"\bar{{E}}_{{d,{r}}}", n.laenge, T("Einwirkung")),
+                werte.zahl("R_norm", rf"\bar{{R}}_{{{index}}}", n.rand, T("Widerstand")))
 
     def _protokoll_kombination(self, p: Protokoll, auswertung: Auswertung,
                                eckwerte: Mapping[str, float]) -> None:
@@ -590,7 +601,7 @@ class BiegungNormalkraft(Nachweis):
         p.gleichung(
             rf"M_{{Ed}} = {k.M_Ed.als_latex(1, KNM)} \qquad "
             rf"N_{{Ed}} = {k.N_Ed.als_latex(1, KN)}",
-            titel="Einwirkung",
+            titel=T("Einwirkung"),
         )
         basis = f"{self.id}.{k.kennung}"
         if not auswertung.machbar:
@@ -678,7 +689,7 @@ def resistenzlinie(
     wahl: Rechenwahl, e: Eingaben, p: Protokoll, *, querschnitt: Plattenquerschnitt,
     posten, richtung: Richtung, basis: str,
     schritte: int = SCHRITTE, vorsatz: str = "", ebene: int = 2,
-    wahltitel: str = "Rechenwahl",
+    wahltitel: str = T("Rechenwahl"),
 ) -> Widerstandslinie:
     """
     Die Resistenzlinie einer Wahl aus den Eingaben von :func:`linienbezuege`

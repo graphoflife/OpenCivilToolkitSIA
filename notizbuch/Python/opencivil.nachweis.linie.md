@@ -1,5 +1,5 @@
 ---
-erzeugt: 9ae8c4723868
+erzeugt: 52b6dbb01eae
 art: modul
 tags: [modul]
 ---
@@ -179,13 +179,14 @@ kN und kNm lassen sich nicht sinnvoll gegeneinander aufrechnen.
 
 ## Konstanten
 
-- `MOMENT = Achse('M', 'N', KNM, 'Moment', 'Momentenwiderstand')`
-- `NORMALKRAFT = Achse('N', 'M', KN, 'Normalkraft', 'Normalkraftwiderstand')`
+- `MOMENT = Achse('M', 'N', KNM, T('Moment'), T('Momentenwiderstand'))`
+- `NORMALKRAFT = Achse('N', 'M', KN, T('Normalkraft'), T('Normalkraftwiderstand'))`
 - `ACHSEN = {'M': MOMENT, 'N': NORMALKRAFT}` – Nachschlagewerk fuer [[opencivil.nachweis.linie#Achse.gegen|Achse.gegen]]. Nach den Konstanten gefuellt, weil eine eingefrorene Datenklasse sich nicht selbst referenzieren kann.
 
 ## Braucht
 
 - [[opencivil.core.einheiten]]
+- [[opencivil.core.sprache]]
 
 ## Gebraucht von
 

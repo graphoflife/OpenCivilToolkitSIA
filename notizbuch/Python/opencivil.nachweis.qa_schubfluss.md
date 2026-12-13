@@ -1,5 +1,5 @@
 ---
-erzeugt: 1d76f80fc769
+erzeugt: 181dbbd24280
 art: modul
 tags: [modul]
 ---
@@ -167,7 +167,7 @@ class SchubflussQA(Prozedur)
 
 Der Schubfluss je Schnitt und Lastfall – siehe Dateikopf.
 
-- `THEMA = 'Schubfluss'`
+- `THEMA = T('Schubfluss')`
 
 #### SchubflussQA.rechne
 
@@ -189,7 +189,7 @@ Ein Fall in jedem Schnitt – ohne Schubfluss der Grund, sonst nichts.
 - `DX = 0.01` – Wie weit der zweite Zustand laengs des Bauteils vom ersten liegt, in m – nach Vorgabe, nicht nachgeschlagen (siehe Dateikopf).
 - `PSI = Zugseite.UNTEN.psi` – Die Nulllinie waagrecht, positives Moment zieht unten: so ist das Moment der Fasern `M_y`.
 - `_MM = MM.faktor` – Was in mm steht, in m.
-- `VORGABE = 'nach Vorgabe, nicht nachgeschlagen'` – Woher die Regel kommt: keine Norm nennt sie (siehe Dateikopf).
+- `VORGABE = T('nach Vorgabe, nicht nachgeschlagen')` – Woher die Regel kommt: keine Norm nennt sie (siehe Dateikopf).
 - `KEINE_LAGE = 'Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt s…` – Warum es zu einem Fall kein `v` gibt, wo der Querschnitt ihn nicht aufnimmt.
 
 ## Braucht
@@ -198,6 +198,7 @@ Ein Fall in jedem Schnitt – ohne Schubfluss der Grund, sonst nichts.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.abtrennen]]
 - [[opencivil.querschnitt.analyse]]

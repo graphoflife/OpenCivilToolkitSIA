@@ -1,5 +1,5 @@
 ---
-erzeugt: f33f903868cd
+erzeugt: 49a1a23c5ceb
 art: modul
 tags: [modul]
 ---
@@ -526,6 +526,7 @@ mitwirken; `referenz` steht an der Risskraft.
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.querschnitt.analyse]]

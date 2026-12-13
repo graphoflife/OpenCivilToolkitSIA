@@ -7,6 +7,23 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-13 · Sprachen 7.5: die Nachweise sprechen in Vorlagen
+
+Die 45 Module von `opencivil/nachweis` – Platte, Querschnitt in Beton,
+Stahl, Verbund und Holz – geben ihre Titel, Begründungen, Hinweise und
+Feldbeschreibungen als Vorlagen aus, gut 380. Auf Deutsch bleibt jeder
+Buchstabe. Dabei fiel auf:
+
+- **`name=` einer Formel ist ein Schlüssel**, der Name ihrer Seite im
+  Notizbuch; er bleibt deutsch. Das Werkzeug und der Zähler lassen ihn
+  aus (`NAME_IST_SCHLUESSEL` in `werkzeug/sprachquellen.py`).
+- **Ein Moment `T`** in einer Funktion verdeckte die Vorlage `T`; das
+  Rechnen scheiterte erst beim Aufruf. Die Variablen heissen jetzt `T_Ed`,
+  und ein Test sucht jedes lokale `T` in einem Modul, das die Vorlage
+  einführt.
+- **«zählt» oder «zählen»** nach der Zahl der Profile ist jetzt eine
+  Mehrzahl in der Vorlage, `{n:zählt|zählen}`, statt zweier Wörter.
+
 ## 2026-12-13 · Sprachen 7.5: Projekt, Kern, Dienst und Baustoffe übersetzt
 
 Die Vorlagen von `projekt`, `core`, `web` und `material` – gut 750 – sind

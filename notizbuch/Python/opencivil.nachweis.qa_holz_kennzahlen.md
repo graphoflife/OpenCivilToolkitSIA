@@ -1,5 +1,5 @@
 ---
-erzeugt: 0c578f21d5de
+erzeugt: 2a25c3d29c4e
 art: modul
 tags: [modul]
 ---
@@ -35,7 +35,7 @@ class KennzahlenHolzQA(Kennzahlprozedur)
 
 Die Kennzahlen eines Holzquerschnitts – siehe Dateikopf.
 
-- `THEMA = 'Kennzahlen'`
+- `THEMA = T('Kennzahlen')`
 
 #### KennzahlenHolzQA._mit_k_h
 
@@ -62,6 +62,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.holzbau.gleichungen]]
 - [[opencivil.material.holz]]

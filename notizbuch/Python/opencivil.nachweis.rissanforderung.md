@@ -1,5 +1,5 @@
 ---
-erzeugt: 8e9c3d530bc5
+erzeugt: ac916ba31c54
 art: modul
 tags: [modul]
 ---
@@ -68,6 +68,7 @@ Ob der Nachweis gegen Fliessen unter haeufiger Einwirkung verlangt ist (Tabelle 
 
 ## Braucht
 
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 
 ## Gebraucht von

@@ -46,6 +46,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest, knapp
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.holzbau import gleichungen as gl
 from opencivil.holzbau.querschnitt import starke_achse
@@ -76,8 +77,8 @@ class HolzStabilitaetQA(Lastfallnachweis):
     """Knicken und Kippen eines Holzstabs, je Fall -- siehe Dateikopf."""
 
     THEMA = "Knicken und Kippen eines Holzstabs"
-    LANGNAME = "Knicken und Kippen"
-    ART = "Stab"
+    LANGNAME = T("Knicken und Kippen")
+    ART = T("Stab")
     KURZ = "holz_stab"
 
     def __init__(self, analyse: Querschnittsanalyse, faelle: Sequence[Stabfall],
@@ -106,9 +107,9 @@ class HolzStabilitaetQA(Lastfallnachweis):
             "ein Moment über eine Kipplänge wirkt, mindert k_m die Biegefestigkeit. Dann (37) "
             "mit Druck, (38) ohne. Die Normalkraft bleibt, die Momente wachsen um λ, bis die "
             "Gleichung aufgeht.")
-        p.annahme("Die relative Schlankheit beim Knicken und beim Kippen mit f_c,0,k, f_m,k und "
-                  "E_0,05 aus Anhang B, ohne η_w; beim Brettschichtholz mindert k_h auch in (37) "
-                  "und (38) – nach Vorgabe, nicht nachgeschlagen.")
+        p.annahme(T("Die relative Schlankheit beim Knicken und beim Kippen mit f_c,0,k, f_m,k und"
+                    " E_0,05 aus Anhang B, ohne η_w; beim Brettschichtholz mindert k_h auch in "
+                    "(37) und (38) – nach Vorgabe, nicht nachgeschlagen."))
         bemessungswerte(p)
         ansaetze(p, self._gleichungen(e))
         ansatz_erfuellungsgrad(p)
@@ -241,9 +242,9 @@ class _Herleitung:
         p.formel(i, r"\sqrt{\frac{@I}{@A}}", {"I": e[f"I_{a}"], "A": e["A"]},
                  titel=f"Trägheitsradius um {a}", name="Trägheitsradius")
         L = werte.laenge(f"L_K_{a}", rf"L_{{K,{a}}}", self.fall.knicklaenge(a) * 1e-3,
-                         "Knicklänge")
+                         T("Knicklänge"))
         lam = werte.zahl(f"lam_{a}", rf"\lambda_{a}", L.groesse.si / i.groesse.si,
-                         "Schlankheit", stellen=1)
+                         T("Schlankheit"), stellen=1)
         p.formel(lam, r"\frac{@L}{@i}", {"L": L, "i": i}, titel=f"Schlankheit um {a}",
                  referenz=gl.REFERENZ_SCHLANKHEIT, name="Schlankheit eines Holzstabs")
         rel = gl.lambda_rel(lam.groesse.zahl, self.zahl("f_c_0_k"), self.zahl("E_0_05"))
@@ -278,7 +279,7 @@ class _Herleitung:
         p, werte, holz = self.p, self.werte, self.holz.holz
         b = werte.laenge("b_D", "b", holz.breite(a) * 1e-3, "Breite des Rechtecks")
         h = werte.laenge("h_D", "h", holz.hoehe(a) * 1e-3, "Höhe des Rechtecks")
-        L = werte.laenge("L_D", "a", self.fall.L_D, "Abstand der seitlichen Halterungen")
+        L = werte.laenge("L_D", "a", self.fall.L_D, T("Abstand der seitlichen Halterungen"))
         krit = werte.spannung("sigma_crit", r"\sigma_{m,crit}",
                               gl.sigma_m_crit(L.groesse.si * 1e3, b.groesse.si * 1e3,
                                               h.groesse.si * 1e3, self.zahl("E_0_05")) * 1e6,
@@ -339,7 +340,7 @@ class _Herleitung:
         ``N_K,Rd = -k_c η f_c,0,d A`` um ``a``, mit dem Zeichen der Druckkraft
         -- ``si`` ist dasselbe, aus dem Erfuellungsgrad der Achse.
         """
-        R = self.werte.kraft(f"N_K_Rd_{a}", rf"N_{{K,{a},Rd}}", si, "Knickwiderstand")
+        R = self.werte.kraft(f"N_K_Rd_{a}", rf"N_{{K,{a},Rd}}", si, T("Knickwiderstand"))
         self.p.formel(R, r"-@k \cdot @eta \cdot @f_c \cdot @A",
                       {"k": self.k_c[a], "eta": self.eta, "f_c": self.kennwert("f_c_0_d"),
                        "A": self.e["A"]},

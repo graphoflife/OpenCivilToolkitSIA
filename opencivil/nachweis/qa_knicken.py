@@ -42,6 +42,7 @@ from typing import Dict, Optional, Sequence
 
 from opencivil.core.berechnung import Eingaben
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T
 from opencivil.core.suche import ILLINOIS
 from opencivil.nachweis.knicken import (
     VERFORMUNG, VERFORMUNG_NACH_WAHL, WIDERSTAND, Knickfall, Knickstab, Knickverfahren,
@@ -96,7 +97,7 @@ class KnickenQA(Knickverfahren):
                          schnell=schnell, bezuege=analyse.grundbezuege())
 
     def _falltitel(self, fall: QAKnickfall) -> str:
-        return f"Knicken – {fall.name}, {fall.richtung.beschriftung}"
+        return T("Knicken – {fall.name}, {fall.richtung.beschriftung}", fall=fall)
 
     def pruefe(self, e: Eingaben, p: Protokoll):
         wert = e.si_nach_id()

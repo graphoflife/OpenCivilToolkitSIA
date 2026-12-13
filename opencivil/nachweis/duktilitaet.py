@@ -63,6 +63,7 @@ from opencivil.core.nachweis import Fallausgang, Vergleich
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef
 from opencivil.material.basis import Baustoff, Baustoffart
 from opencivil.material.betonstahl import duktilitaetsklasse
@@ -112,17 +113,17 @@ def hindernis(staehle: Sequence[Baustoff], f_ck: float) -> str:
     spannstahl = list(dict.fromkeys(s.name for s in staehle
                                     if s.art is Baustoffart.SPANNSTAHL))
     if f_ck > HOECHSTE_FESTIGKEIT * (1.0 + 1e-9):
-        grund = f"Beton mit f_ck = {f_ck / 1e6:g} N/mm² über C50/60"
+        grund = T("Beton mit f_ck = {f_ck:g} N/mm² über C50/60", f_ck=f_ck / 1e6)
     elif spannstahl:
-        grund = (f"Spannstahl {', '.join(spannstahl)} in der Zugzone – die Regel gilt "
-                 f"für Betonstahl der Klassen B und C")
+        grund = T("Spannstahl {staehle} in der Zugzone – die Regel gilt für Betonstahl der "
+                  "Klassen B und C", staehle=", ".join(spannstahl))
     else:
         klasse_a = [s.name for s in staehle if duktilitaetsklasse(s.sorte) == "A"]
         if not klasse_a:
             return ""
-        grund = f"{', '.join(klasse_a)}: Duktilitätsklasse A"
-    return (f"{grund} → kein Nachweis über x/d. Umlagern nur mit einem Nachweis "
-            f"des Verformungsvermögens (SIA 262:2025, 4.1.4.2.6).")
+        grund = T("{staehle}: Duktilitätsklasse A", staehle=", ".join(klasse_a))
+    return T("{grund} → kein Nachweis über x/d. Umlagern nur mit einem Nachweis des "
+             "Verformungsvermögens (SIA 262:2025, 4.1.4.2.6).", grund=grund)
 
 
 def protokoll_bedingung(p: Protokoll, beiwert: float) -> None:
@@ -144,7 +145,7 @@ def protokoll_grenze(p: Protokoll, werte: Zwischenwerte, grenzwert: Wert, *,
     """Die Grenze, hergeleitet -- fuer Platte und gezeichneten Querschnitt dieselbe Zeile."""
     p.formel(grenzwert, r"@k \cdot \frac{435\,\mathrm{N/mm^2}}{@f_yd}",
              {"k": werte.zahl("k", "k", beiwert, stellen=2), "f_yd": f_yd},
-             titel="Grenze der bezogenen Druckzonenhöhe", referenz=REFERENZ)
+             titel=T("Grenze der bezogenen Druckzonenhöhe"), referenz=REFERENZ)
 
 
 @dataclass
@@ -197,10 +198,10 @@ class Duktilitaet(Lagennachweis):
     Druckzone reichen darf, der Beiwert ``beiwert`` mit dem Stahl der Lage.
     """
 
-    THEMA = "Duktilität"
+    THEMA = T("Duktilität")
     ART = "D"
     KUERZEL = "D"
-    BENENNUNG = "Duktilität"
+    BENENNUNG = T("Duktilität")
     REFERENZ = REFERENZ
 
     def __init__(
@@ -231,7 +232,7 @@ class Duktilitaet(Lagennachweis):
                 id=f"{basis}.lage{l.nummer}.x_zu_d",
                 symbol=rf"\left(x/d\right)_{{{l.nummer}}}",
                 einheit=EINHEITSLOS,
-                beschreibung=f"Bezogene Druckzonenhöhe – {l.nummer}. Lage",
+                beschreibung=T("Bezogene Druckzonenhöhe – {l.nummer}. Lage", l=l),
                 referenz=self.REFERENZ,
                 stellen=3,
             )
@@ -290,14 +291,14 @@ class Duktilitaet(Lagennachweis):
         return WertDef(
             id=f"{self.id}.lage{nummer}.grenze",
             symbol=r"\left(x/d\right)_{max}",
-            einheit=EINHEITSLOS, beschreibung="Grenze der bezogenen Druckzonenhöhe",
+            einheit=EINHEITSLOS, beschreibung=T("Grenze der bezogenen Druckzonenhöhe"),
             referenz=REFERENZ, stellen=3,
         ).belegen(Groesse(zahl, EINHEITSLOS))
 
     # -- Mitschrift ---------------------------------------------------------
 
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben) -> None:
-        p.titel("Duktilität")
+        p.titel(T("Duktilität"))
         p.erklaerung(
             "Die Druckzone muss klein bleiben, damit der Stahl lange fliesst, "
             "bevor der Beton versagt: dann lassen sich Schnittgrössen umlagern. "
@@ -327,7 +328,7 @@ class Duktilitaet(Lagennachweis):
         Symbolen da, die Fassung mit Zahlen und Einheiten entsteht daraus.
         """
         nummer, breite = erg.lage.nummer, erg.lage.richtung.breite
-        p.titel(f"Duktilität – {nummer}. Lage", ebene=3)
+        p.titel(T("Duktilität – {nummer}. Lage", nummer=nummer), ebene=3)
         if not erg.machbar:
             p.text(erg.begruendung)
             return
@@ -349,6 +350,6 @@ class Duktilitaet(Lagennachweis):
         v = erg.ausgang
         protokoll_grenze(p, werte, v.widerstand, beiwert=self.beiwert, f_yd=f_yd)
         p.formel(v.einwirkung, r"\frac{@x}{@d}", {"x": x, "d": d},
-                 titel="Bezogene Druckzonenhöhe",
+                 titel=T("Bezogene Druckzonenhöhe"),
                  nachsatz=vergleich(r"\le", angabe(v.widerstand), v.erfuellt))
         v.zeile(p, self.d_ausnutzung[nummer])

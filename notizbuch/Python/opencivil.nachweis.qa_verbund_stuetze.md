@@ -1,5 +1,5 @@
 ---
-erzeugt: 1a9650c0f423
+erzeugt: 17087795d826
 art: modul
 tags: [modul]
 ---
@@ -55,8 +55,8 @@ class VerbundStuetzeQA(Lastfallnachweis)
 
 Eine Verbundstuetze, je Fall – siehe Dateikopf. `kriechzahl` ist `φ(t,t_0)`.
 
-- `THEMA = 'Verbundstütze'`
-- `ART = 'Stab'`
+- `THEMA = T('Verbundstütze')`
+- `ART = T('Stab')`
 - `KURZ = 'verbund_stuetze'`
 
 #### VerbundStuetzeQA.belastet
@@ -170,7 +170,7 @@ def _zweiachsig(self, teile: Dict[str, Tuple[Wert, Wert, Wert]]) -> None
 - `ANNAHME = f'Doppelsymmetrisch heisst: je Werkstoff liegt der Schwerpunkt höchst…`
 - `ANSATZ_ROHR = 'N_{pl,Rd} = A_a\\, f_{yd} + A_c\\, 1.0\\, f_{cd} + A_s\\, f_{sd}'` – (14) im gefuellten Rohr, mit 1.0 statt 0.85 (5.3.2.5) – eine eigene Formel.
 - `NAME_ROHR = 'Plastischer Normalkraftwiderstand eines gefüllten Rohrs'`
-- `NICHT_GEDRUECKT = 'Nicht gedrückt: die Stütze knickt nicht. Biegung allein weist die Tr…` – Was ein Fall ohne Druck sagt.
+- `NICHT_GEDRUECKT = T('Nicht gedrückt: die Stütze knickt nicht. Biegung allein weist die …` – Was ein Fall ohne Druck sagt.
 - `_KUERZEL = {Baustoffart.BAUSTAHL: 'a', Baustoffart.BETON: 'c', Baustoffart.BETON…` – Das Kuerzel je Art, an den Zeichen der Gruppen: A_a, I_c, E_s.
 
 ## Braucht
@@ -180,6 +180,7 @@ def _zweiachsig(self, teile: Dict[str, Tuple[Wert, Wert, Wert]]) -> None
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.arten]]
 - [[opencivil.material.basis]]

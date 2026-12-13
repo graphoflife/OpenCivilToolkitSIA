@@ -36,6 +36,7 @@ from dataclasses import dataclass
 from typing import Dict, List, Optional, Protocol, Sequence, Tuple
 
 from opencivil.core.einheiten import KN, KNM, Einheit
+from opencivil.core.sprache import T
 
 
 class Punkt(Protocol):
@@ -83,8 +84,8 @@ class Achse:
         return ACHSEN[self.gegen_name]
 
 
-MOMENT = Achse("M", "N", KNM, "Moment", "Momentenwiderstand")
-NORMALKRAFT = Achse("N", "M", KN, "Normalkraft", "Normalkraftwiderstand")
+MOMENT = Achse("M", "N", KNM, T("Moment"), T("Momentenwiderstand"))
+NORMALKRAFT = Achse("N", "M", KN, T("Normalkraft"), T("Normalkraftwiderstand"))
 
 #: Nachschlagewerk fuer :attr:`Achse.gegen`. Nach den Konstanten gefuellt,
 #: weil eine eingefrorene Datenklasse sich nicht selbst referenzieren kann.

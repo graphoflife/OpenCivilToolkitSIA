@@ -1,5 +1,5 @@
 ---
-erzeugt: 151ce5990dc2
+erzeugt: 0a47398fa5c1
 art: modul
 tags: [modul]
 ---
@@ -112,7 +112,7 @@ class HolzBiegungQA(Lastfallnachweis)
 Biegung und Normalkraft eines Holzquerschnitts, je Lastfall – siehe Dateikopf.
 
 - `THEMA = 'Holzquerschnitt'`
-- `LANGNAME = 'Biegung und Normalkraft'`
+- `LANGNAME = T('Biegung und Normalkraft')`
 - `ART = 'M-N'`
 - `KURZ = 'holz'`
 
@@ -175,7 +175,7 @@ class HolzSchubQA(Lastfallnachweis)
 Schub aus Querkraft und Torsion eines Holzquerschnitts, je Lastfall – siehe Dateikopf.
 
 - `THEMA = 'Holzquerschnitt'`
-- `LANGNAME = 'Schub und Torsion'`
+- `LANGNAME = T('Schub und Torsion')`
 - `ART = 'V+T'`
 - `KURZ = 'holz_v'`
 - `ZEICHEN = 'V'`
@@ -228,6 +228,7 @@ def _querkraft(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, V: Dict[st
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.holzbau.gleichungen]]
 - [[opencivil.material.holz]]

@@ -42,7 +42,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
-from opencivil.core.sprache import aufgezaehlt
+from opencivil.core.sprache import T, aufgezaehlt
 from opencivil.core.wert import Wert
 from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoffart
@@ -197,10 +197,12 @@ class Verbundwerte:
         teile = []
         for g, (zug, druck) in enumerate(self.festigkeiten):
             name = self.verbund.gruppen[g].name
-            teile.append(f"{name} gedrückt {druck:.1f} N/mm²" if zug == 0.0 else
+            teile.append(T("{name} gedrückt {druck:.1f} N/mm²", name=name,
+                           druck=druck) if zug == 0.0 else
                          f"{name} gezogen {zug:.1f} N/mm²" if druck == 0.0 else
                          f"{name} {zug:.1f} N/mm²" if zug == druck else
-                         f"{name} gezogen {zug:.1f}, gedrückt {druck:.1f} N/mm²")
+                         T("{name} gezogen {zug:.1f}, gedrückt {druck:.1f} N/mm²",
+                           name=name, zug=zug, druck=druck))
         return "Festigkeiten wie in den Kennzahlen: " + ", ".join(teile) + "."
 
 
@@ -242,8 +244,8 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
     """
     if zustaende:
         p.tabelle(
-            kopf=["Blech", "Grenzen nach", Mathe(r"c/t"), Mathe(r"\alpha"),
-                  Mathe(r"\text{Grenzen}\ 1 / 2"), "Klasse"],
+            kopf=[T("Blech"), T("Grenzen nach"), Mathe(r"c/t"), Mathe(r"\alpha"),
+                  Mathe(T(r"\text{{Grenzen}}\ 1 / 2")), T("Klasse")],
             zeilen=[_zeile(z) for z in zustaende], titel=titel, ausrichtung="llrrrr")
     if freie:
         p.text("Gedrückt und frei gezeichnet: " + ", ".join(f"«{f.flaeche.name}»" for f in freie)
@@ -253,7 +255,7 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
 
 def klasse_text(klasse: int) -> str:
     """Eine Klasse im Verbund: 1, 2 oder «über 2»."""
-    return "über 2" if klasse > 2 else f"{klasse}"
+    return T("über 2") if klasse > 2 else f"{klasse}"
 
 
 def _zeile(z: Blechzustand) -> List:

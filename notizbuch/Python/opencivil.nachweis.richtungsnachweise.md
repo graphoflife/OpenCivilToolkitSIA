@@ -1,5 +1,5 @@
 ---
-erzeugt: 56ac1fe81130
+erzeugt: 95cf7e4c0561
 art: modul
 tags: [modul]
 ---
@@ -81,7 +81,7 @@ class DuktilitaetQA(Richtungsnachweis)
 `x/d <= k * 435 N/mm^2 / f_yd` bei reiner Biegung, je Richtung.
 
 - `THEMA = 'Duktilität je Richtung'`
-- `LANGNAME = 'Duktilität'`
+- `LANGNAME = T('Duktilität')`
 - `ART = 'x/d'`
 
 #### DuktilitaetQA.pruefe
@@ -99,8 +99,8 @@ class SproedesVersagenQA(Richtungsnachweis)
 `M_Rd(N = 0) >= M_Riss` je Richtung.
 
 - `THEMA = 'Sprödes Versagen je Richtung'`
-- `LANGNAME = 'Sprödes Versagen'`
-- `ART = 'Riss'`
+- `LANGNAME = T('Sprödes Versagen')`
+- `ART = T('Riss')`
 
 #### SproedesVersagenQA.pruefe
 
@@ -115,6 +115,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.duktilitaet]]

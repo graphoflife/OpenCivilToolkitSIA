@@ -1,5 +1,5 @@
 ---
-erzeugt: 946ece7b5f4f
+erzeugt: 77af979c424e
 art: modul
 tags: [modul]
 ---
@@ -73,7 +73,7 @@ class KennzahlenStahlQA(Kennzahlprozedur)
 
 Die Kennzahlen eines Stahlquerschnitts – siehe Dateikopf.
 
-- `THEMA = 'Kennzahlen'`
+- `THEMA = T('Kennzahlen')`
 
 #### KennzahlenStahlQA.rechne
 
@@ -135,6 +135,7 @@ Kennzahl zurueck.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.qa_stahl_werte]]
 - [[opencivil.querschnitt.analyse]]

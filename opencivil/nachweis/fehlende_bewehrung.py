@@ -32,6 +32,7 @@ from opencivil.core.nachweis import KeinVergleich, Nachweis, NachweisUrteil, Sta
 from opencivil.core.einheiten import Einheit, Groesse
 from opencivil.core.latex import als_text
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef
 from opencivil.core.wert import kennung_aus
 from opencivil.querschnitt.platte import Plattenquerschnitt, Richtung
@@ -89,8 +90,8 @@ class FehlendeBewehrung(Nachweis):
             f.kennung: grad_def(
                 f"{basis}.{f.kennung}.erfuellungsgrad",
                 rf"\alpha_{{eff,{f.art},{r},{als_text(f.fall)}}}",
-                (f"Erfüllungsgrad {f.art} {richtung.beschriftung} – "
-                 f"{f.fall} (keine Bewehrung)"),
+                (T("Erfüllungsgrad {f.art} {richtung.beschriftung} – {f.fall} (keine Bewehrung)",
+                   f=f, richtung=richtung)),
             )
             for f in self.faelle
         }
@@ -99,14 +100,15 @@ class FehlendeBewehrung(Nachweis):
             basis,
             ausgaben=list(self.d_ausnutzung.values()),
             bezuege=[],
-            titel=f"Ohne Bewehrung {richtung.beschriftung} – {querschnitt.name}",
+            titel=T("Ohne Bewehrung {richtung.beschriftung} – {querschnitt.name}",
+                    richtung=richtung, querschnitt=querschnitt),
             abschnitt=querschnitt.abschnitt,
         )
 
     @property
     def grund(self) -> str:
-        return (f"Keine Bewehrung in {self.richtung.beschriftung} → Widerstand 0, "
-                f"nicht erfüllt.")
+        return (T("Keine Bewehrung in {self.richtung.beschriftung} → Widerstand 0, nicht erfüllt.",
+                  self=self))
 
     def pruefe(self, e: Eingaben, p: Protokoll):
         p.titel(f"Ohne Bewehrung – {self.richtung.beschriftung}")
@@ -123,12 +125,12 @@ class FehlendeBewehrung(Nachweis):
                 einwirkung=WertDef(
                     id=f"{self.id}.{fall.kennung}.Ed",
                     symbol=fall.einwirkung_symbol,
-                    einheit=fall.einheit, beschreibung="Einwirkung", stellen=1,
+                    einheit=fall.einheit, beschreibung=T("Einwirkung"), stellen=1,
                 ).belegen(fall.einwirkung),
                 widerstand=WertDef(
                     id=f"{self.id}.{fall.kennung}.Rd",
                     symbol=fall.symbol,
-                    einheit=fall.einheit, beschreibung="Widerstand", stellen=1,
+                    einheit=fall.einheit, beschreibung=T("Widerstand"), stellen=1,
                 ).belegen(Groesse(0.0, fall.einheit)))
             urteile.append(self.urteil(self.d_ausnutzung[fall.kennung], fall.fall, ausgang,
                                        self.grund, art=fall.art, langname=fall.langname))

@@ -29,6 +29,7 @@ from typing import TYPE_CHECKING, Callable, List, Optional, Sequence, Tuple
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import N_PRO_MM2, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoff, mit_index
 from opencivil.nachweis.mindestbewehrung import REFERENZ_RISSBREITE
@@ -153,7 +154,7 @@ def gegen_fliessen(zustand: Stahlzustand, e: Eingaben, p: Protokoll, basis: str)
     abstand = Groesse.aus_si(FLIESSABSTAND, N_PRO_MM2).als_latex(0)
     for gruppe in grenzen.gruppen:
         name, symbol = je_stahl("sigma_s_adm", r"\sigma_{s,adm}", gruppe.stahl, zustand.staehle)
-        gruppe.wert = Zwischenwerte(basis).spannung(name, symbol, gruppe.sigma, "Widerstand")
+        gruppe.wert = Zwischenwerte(basis).spannung(name, symbol, gruppe.sigma, T("Widerstand"))
         p.formel(gruppe.wert, f"@f_yd - {abstand}", {"f_yd": e[gruppe.stahl.eingabename("f_yd")]},
                  titel="Zulässige Stahlspannung", referenz=GrenzeGegenFliessen.referenz)
     return grenzen
@@ -241,8 +242,8 @@ class GrenzeGegenFliessen(Spannungsgrenze):
     idteil = "spannung"
     symbolteil = r"\sigma"
     art = "σ_s"
-    langname = "Risse: Häufige Lastfälle"
-    thema = "Stahlspannung gegen Fliessen"
+    langname = T("Risse: Häufige Lastfälle")
+    thema = T("Stahlspannung gegen Fliessen")
     einwirkung = "häufiger"
     lastindex = "häufig"
     fallwort = "Häufiger Lastfall"
@@ -306,8 +307,8 @@ class GrenzeAusRissbreite(Spannungsgrenze):
     idteil = "spannung_riss"
     symbolteil = r"\sigma,w"
     art = "σ_s,w"
-    langname = "Risse: Quasi-ständige Lastfälle"
-    thema = "Stahlspannung aus Rissbreite"
+    langname = T("Risse: Quasi-ständige Lastfälle")
+    thema = T("Stahlspannung aus Rissbreite")
     einwirkung = "quasi-ständiger"
     lastindex = r"\text{quasi-ständig}"
     fallwort = "Quasi-ständiger Lastfall"

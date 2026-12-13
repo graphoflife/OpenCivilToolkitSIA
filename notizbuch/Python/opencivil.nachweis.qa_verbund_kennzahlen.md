@@ -1,5 +1,5 @@
 ---
-erzeugt: 440e1b1a983c
+erzeugt: f7c2e7a33378
 art: modul
 tags: [modul]
 ---
@@ -65,7 +65,7 @@ class KennzahlenVerbundQA(Kennzahlprozedur)
 
 Die Kennzahlen eines Verbundquerschnitts – siehe Dateikopf.
 
-- `THEMA = 'Kennzahlen'`
+- `THEMA = T('Kennzahlen')`
 
 #### KennzahlenVerbundQA.rechne
 
@@ -106,6 +106,7 @@ def _summe(self, p: Protokoll, werte: Verbundwerte, ergebnis: Dict[str, Groesse]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.qa_stahl]]
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]

@@ -53,6 +53,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben, Proze
 from opencivil.core.nachweis import Fallausgang, Teilnachweis, Vergleich, grade_je_fall
 from opencivil.core.einheiten import EINHEITSLOS, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Kennzahl, Wert, WertDef, kennung_aus
 from opencivil.querschnitt.lagenaufbau import Postenbezug, lage_aus_posten, protokoll_lage
 from opencivil.querschnitt.platte import Richtung
@@ -111,7 +112,7 @@ class Vergroesserungsfaktor(Prozedur):
     rechnet immer -- als Kennzahl und fuer den Verformungsnachweis.
     """
 
-    THEMA = "Verformung"
+    THEMA = T("Verformung")
 
     def __init__(self, querschnitt, *, kriechzahl: float = KRIECHZAHL) -> None:
         self.kriechzahl = kriechzahl
@@ -124,12 +125,13 @@ class Vergroesserungsfaktor(Prozedur):
         self.d_omega: Dict[Zugseite, WertDef] = {
             seite: WertDef(
                 id=f"{basis}.omega_w_{seite}", symbol=SYMBOL[seite], einheit=EINHEITSLOS,
-                beschreibung=f"Vergrösserungsfaktor der Durchbiegung, Zug {seite}",
+                beschreibung=T("Vergrösserungsfaktor der Durchbiegung, Zug {seite}", seite=seite),
                 referenz=REFERENZ_FAKTOR, stellen=2)
             for seite in UM_Y if self.posten_je_seite[seite]}
         #: Je Seite mit x-Bewehrung ihr Faktor, mit allen Stellen.
         self.kennzahlen: List[Kennzahl] = [
-            Kennzahl(definition, f"Vergrösserungsfaktor, Zug {seite}", definition.referenz,
+            Kennzahl(definition, T("Vergrösserungsfaktor, Zug {seite}", seite=seite),
+                     definition.referenz,
                      feste_stellen=True)
             for seite, definition in self.d_omega.items()]
 
@@ -141,13 +143,13 @@ class Vergroesserungsfaktor(Prozedur):
             bezuege += q.bezuege("a_s", "z")
         super().__init__(
             basis, ausgaben=list(self.d_omega.values()), bezuege=bezuege,
-            titel="Vergrösserungsfaktor der Durchbiegung",
+            titel=T("Vergrösserungsfaktor der Durchbiegung"),
             referenz=REFERENZ_FAKTOR, abschnitt=querschnitt.abschnitt)
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
-        p.titel("Vergrösserungsfaktor der Durchbiegung")
+        p.titel(T("Vergrösserungsfaktor der Durchbiegung"))
         werte = Zwischenwerte(self.id)
-        phi = werte.zahl("phi", r"\varphi", self.kriechzahl, "Kriechzahl", stellen=2)
+        phi = werte.zahl("phi", r"\varphi", self.kriechzahl, T("Kriechzahl"), stellen=2)
         p.erklaerung(
             "Eine Durchbiegung, mit der Steifigkeit E_cm ermittelt, gilt für die "
             "ungerissene Platte. Die gerissene ist weicher, und unter Dauerlast "
@@ -168,7 +170,7 @@ class Vergroesserungsfaktor(Prozedur):
             "x-Bewehrung einer Seite zählt zusammen, in ihrem Schwerpunkt. Die "
             "Kriechzahl ist nach 3.1.2.6 zu wählen; die Vorgabe ist 2."
         )
-        p.wert(phi, titel="Kriechzahl", referenz="SIA 262:2025, 3.1.2.6")
+        p.wert(phi, titel=T("Kriechzahl"), referenz="SIA 262:2025, 3.1.2.6")
         gehalte = self._bewehrungsgehalte(p, e, werte)
         h, b = e["h"], e["b"]
         ergebnis: Dict[str, Groesse] = {}
@@ -193,7 +195,7 @@ class Vergroesserungsfaktor(Prozedur):
                 r"\frac{1 - 20 \cdot @rho_s}{10 \cdot @rho^{0.7}} \cdot "
                 r"\left(0.75 + 0.1 \cdot @phi\right) \cdot \left(\frac{@h}{@d}\right)^{3}",
                 {"rho_s": rho_s, "rho": rho, "phi": phi, "h": h, "d": d},
-                titel=f"Vergrösserungsfaktor, Zug {seite}",
+                titel=T("Vergrösserungsfaktor, Zug {seite}", seite=seite),
                 name="Vergrösserungsfaktor der Durchbiegung")
         return ergebnis
 
@@ -233,7 +235,7 @@ class Verformung(Teilnachweis):
     (:class:`Vergroesserungsfaktor`).
     """
 
-    THEMA = "Verformung"
+    THEMA = T("Verformung")
     ART = "w"
 
     def __init__(self, querschnitt, faelle: Sequence[Verformungsfall], *,
@@ -248,13 +250,14 @@ class Verformung(Teilnachweis):
                        and any(f.zugseite == seite for f in self.faelle)]
 
         basis = f"{querschnitt.id}.nachweis.verformung"
-        self.d_ausnutzung = grade_je_fall(basis, self.faelle, "eff,w", "Erfüllungsgrad Verformung")
+        self.d_ausnutzung = grade_je_fall(basis, self.faelle, "eff,w", T("Erfüllungsgrad "
+                                                                         "Verformung"))
         super().__init__(
             basis,
             ausgaben=list(self.d_ausnutzung.values()),
             bezuege=[Eingabebezug(f"omega_{seite}", faktor.d_omega[seite].id)
                      for seite in self.seiten],
-            titel=f"Verformung – {querschnitt.name}",
+            titel=T("Verformung – {querschnitt.name}", querschnitt=querschnitt),
             abschnitt=querschnitt.abschnitt,
         )
 
@@ -269,7 +272,7 @@ class Verformung(Teilnachweis):
     def _einen_fall(self, p: Protokoll, fall: Verformungsfall,
                     omega: Optional[Wert]) -> Fallergebnis:
         erg = Fallergebnis(fall=fall)
-        p.titel(f"Verformung – {fall.name}", ebene=3)
+        p.titel(T("Verformung – {fall.name}", fall=fall), ebene=3)
         if omega is None:
             erg.begruendung = (
                 f"Zug {fall.zugseite} ohne x-Bewehrung → kein Vergrösserungsfaktor, "
@@ -286,10 +289,10 @@ class Verformung(Teilnachweis):
 
         werte = Zwischenwerte(f"{self.id}.{fall.kennung}")
         w = werte.laenge("w", "w", fall.w.si, "Durchbiegung mit E_cm")
-        L = werte.wert("L", "L", fall.laenge, 2, "Spannweite")
+        L = werte.wert("L", "L", fall.laenge, 2, T("Spannweite"))
         w_eff = werte.laenge("w_eff", "w_{eff}", omega.groesse.si * fall.w.si,
-                             "Einwirkung")
-        w_max = werte.laenge("w_max", "w_{max}", fall.laenge.si / GRENZE, "Widerstand")
+                             T("Einwirkung"))
+        w_max = werte.laenge("w_max", "w_{max}", fall.laenge.si / GRENZE, T("Widerstand"))
         p.formel(w_eff, r"@omega \cdot @w", {"omega": omega, "w": w},
                  titel=f"Wirksame Durchbiegung, Zug {fall.zugseite}",
                  name="Wirksame Durchbiegung", referenz=REFERENZ_FAKTOR)
@@ -309,18 +312,17 @@ class Verformung(Teilnachweis):
     # -- Mitschrift ---------------------------------------------------------
 
     def _protokoll_ansatz(self, p: Protokoll) -> None:
-        p.titel("Verformung")
+        p.titel(T("Verformung"))
         p.erklaerung(
             "Die Durchbiegung w ist mit der Steifigkeit E_cm ermittelt: elastisch, "
             "am ungerissenen Querschnitt. Der Faktor ω_w der gezogenen Seite führt "
             "sie auf die gerissene Platte unter Dauerlast; die so vergrösserte "
             "Durchbiegung hält der Nachweis gegen L/350."
         )
-        p.annahme(f"w ist mit der Steifigkeit E_cm ermittelt, also mit γ_cE = 1.0 "
-                  f"(SIA 262:2025, 4.2.1.16). Grenzwert w_max = L/{GRENZE:g} nach "
-                  f"SIA 260:2013, Anhang A, Tabelle 3: unter häufiger Last, für "
-                  f"Funktionstüchtigkeit und Komfort. Die Tabelle meint dort nur einen "
-                  f"Teil der Durchbiegung, was nach dem Einbau dazukommt oder was die "
-                  f"veränderlichen Lasten bewirken; gehalten wird die ganze samt Kriechen, "
-                  f"das liegt sicher. Welches Kriterium gilt, legt das Projekt fest "
-                  f"(SIA 262:2025, 4.4.3.2.1).")
+        p.annahme(T("w ist mit der Steifigkeit E_cm ermittelt, also mit γ_cE = 1.0 (SIA 262:2025,"
+                    " 4.2.1.16). Grenzwert w_max = L/{GRENZE:g} nach SIA 260:2013, Anhang A, "
+                    "Tabelle 3: unter häufiger Last, für Funktionstüchtigkeit und Komfort. Die "
+                    "Tabelle meint dort nur einen Teil der Durchbiegung, was nach dem Einbau "
+                    "dazukommt oder was die veränderlichen Lasten bewirken; gehalten wird die "
+                    "ganze samt Kriechen, das liegt sicher. Welches Kriterium gilt, legt das "
+                    "Projekt fest (SIA 262:2025, 4.4.3.2.1).", GRENZE=GRENZE))

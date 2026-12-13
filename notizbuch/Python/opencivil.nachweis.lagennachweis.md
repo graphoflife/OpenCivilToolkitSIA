@@ -1,5 +1,5 @@
 ---
-erzeugt: f08c235acb3d
+erzeugt: df2beca767ae
 art: modul
 tags: [modul]
 ---
@@ -119,6 +119,7 @@ Die Herleitung einer Lage.
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.platte]]
 

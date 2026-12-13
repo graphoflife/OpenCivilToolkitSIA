@@ -1,5 +1,5 @@
 ---
-erzeugt: f00e75a631b2
+erzeugt: 50da18c7b5ff
 art: modul
 tags: [modul]
 ---
@@ -178,7 +178,7 @@ Prozent daneben. Fuer den Nachweis und die Kennzahlen.
 ### protokoll_ohne_buegel
 
 ```python
-def protokoll_ohne_buegel(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, *, k_d: float, eps_v: Wert, d: Wert, d_v: Wert, k_g: Wert, tau_cd: Wert, titel: str='Querkraftwiderstand', zeichen: str='') -> None
+def protokoll_ohne_buegel(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, *, k_d: float, eps_v: Wert, d: Wert, d_v: Wert, k_g: Wert, tau_cd: Wert, titel: str=T('Querkraftwiderstand'), zeichen: str='') -> None
 ```
 
 Der Widerstand ohne Buegel aus der Dehnung `eps_v`, die schon dasteht:
@@ -327,6 +327,7 @@ nicht nachrechnen konnte.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.biegung_normalkraft]]
 - [[opencivil.nachweis.querkraft]]

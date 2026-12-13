@@ -355,12 +355,25 @@ def _docstrings(alle: List[ast.AST]) -> Set[int]:
             and isinstance(k.value, ast.Constant) and isinstance(k.value.value, str)}
 
 
+#: Aufrufe, deren ``name=`` ein Schlüssel ist: der Name einer Formel im
+#: Notizbuch oder eines Zwischenwerts -- er bleibt deutsch.
+NAME_IST_SCHLUESSEL = frozenset({"formel", "ansatz", "protokoll_abminderung",
+                                 "protokoll_traegheit"})
+
+
+def _aufgerufen(aufruf: ast.Call) -> str:
+    """Der Name der aufgerufenen Funktion oder Methode."""
+    f = aufruf.func
+    return f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", "")
+
+
 def _ausgenommen(alle: List[ast.AST]) -> Set[int]:
     """
     Was nicht zählt: Docstrings, die Vorlage eines ``T``, eine Normstelle
     (``referenz=``) -- sie bleibt in jeder Sprache gleich --, ein Schlüssel:
-    eines ``dict``, in eckigen Klammern, in einem Vergleich -- und Namen des
-    Codes: eine Typangabe in Anführungszeichen, ``__all__``.
+    eines ``dict``, in eckigen Klammern, in einem Vergleich, der Name einer
+    Formel (:data:`NAME_IST_SCHLUESSEL`) -- und Namen des Codes: eine
+    Typangabe in Anführungszeichen, ``__all__``.
     """
     ids = _docstrings(alle)
     for knoten in alle:
@@ -375,6 +388,10 @@ def _ausgenommen(alle: List[ast.AST]) -> Set[int]:
             ids.add(id(knoten.args[0]))
         if isinstance(knoten, ast.keyword) and knoten.arg == "referenz":
             ids.update(id(k) for k in ast.walk(knoten.value))
+        if isinstance(knoten, ast.Call) and _aufgerufen(knoten) in NAME_IST_SCHLUESSEL:
+            for kw in knoten.keywords:
+                if kw.arg == "name":
+                    ids.update(id(k) for k in ast.walk(kw.value))
         if isinstance(knoten, ast.Dict):
             ids.update(id(k) for k in knoten.keys if k is not None)
         if isinstance(knoten, ast.Subscript):

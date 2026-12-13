@@ -1,5 +1,5 @@
 ---
-erzeugt: 4ff1a97ab17c
+erzeugt: b04a32e99edf
 art: modul
 tags: [modul]
 ---
@@ -85,7 +85,7 @@ class KennzahlenQA(Kennzahlprozedur)
 
 Die Kennzahlen eines gezeichneten Querschnitts – siehe Dateikopf.
 
-- `THEMA = 'Kennzahlen'`
+- `THEMA = T('Kennzahlen')`
 
 #### KennzahlenQA._bewehrt
 
@@ -106,8 +106,8 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 
 ## Konstanten
 
-- `BRUCH = 'N_Ed = 0, Dehnungsfächer mit der Rechenwahl der Tragsicherheit'` – Woher die Widerstaende stammen – ihre Erklaerung unter dem Querschnitt.
-- `SCHUB = (('V_z_Rd', 'V_z', 'V_{z,Rd}', KN, 'Querkraftwiderstand in z', sw.REF…` – Die Lasten, gegen die die Schubwaende einzeln widerstehen: Kurzname, Komponente der Verteilung, Zeichen, Einheit, Beschriftung.
+- `BRUCH = T('N_Ed = 0, Dehnungsfächer mit der Rechenwahl der Tragsicherheit')` – Woher die Widerstaende stammen – ihre Erklaerung unter dem Querschnitt.
+- `SCHUB = (('V_z_Rd', 'V_z', 'V_{z,Rd}', KN, T('Querkraftwiderstand in z'), sw.…` – Die Lasten, gegen die die Schubwaende einzeln widerstehen: Kurzname, Komponente der Verteilung, Zeichen, Einheit, Beschriftung.
 
 ## Braucht
 
@@ -115,6 +115,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.material.betonstahl]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.biegung]]

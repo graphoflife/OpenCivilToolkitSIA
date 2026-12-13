@@ -30,6 +30,7 @@ from opencivil.core.nachweis import (
     OHNE_EINWIRKUNG, UNBESCHRAENKT, Fallausgang, Teilnachweis, grade_je_fall,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef
 from opencivil.querschnitt.analyse import Querschnittsanalyse
 from opencivil.querschnitt.biegung import Biegung
@@ -64,7 +65,7 @@ ERFUELLUNGSGRAD = r"\alpha_{eff} = \frac{M_{Rd}}{M_{Ed}} \qquad M = \sqrt{M_y^2 
 
 
 def einwirkungstabelle(p: Protokoll, biegung: Biegung, fall: Any, groessen: Sequence[str], *,
-                       kopf: str = "Einwirkung", titel: str = "Einwirkung") -> None:
+                       kopf: str = T("Einwirkung"), titel: str = T("Einwirkung")) -> None:
     """
     Die Einwirkung eines Falls als Tabelle: je Groesse in ``groessen`` eine
     Zeile (:data:`ZEILEN`), in ihrer Folge -- einachsig ohne die Biegung um
@@ -76,7 +77,7 @@ def einwirkungstabelle(p: Protokoll, biegung: Biegung, fall: Any, groessen: Sequ
             continue
         name, einheit, stellen, wert = ZEILEN[g]
         zeilen.append([name, Mathe(fest(wert(fall), stellen)), einheit])
-    p.tabelle(kopf=[kopf, "Wert", ""], zeilen=zeilen, titel=titel, ausrichtung="lrl")
+    p.tabelle(kopf=[kopf, T("Wert"), ""], zeilen=zeilen, titel=titel, ausrichtung="lrl")
 
 
 def ansatz_erfuellungsgrad(p: Protokoll) -> None:
@@ -132,7 +133,7 @@ class Lastfallnachweis(Teilnachweis):
         self.faelle = list(faelle)
         basis = self.kennung(analyse)
         self.d_ausnutzung = grade_je_fall(basis, self.faelle, self.ZEICHEN,
-                                          f"Erfüllungsgrad {self.langname}",
+                                          T("Erfüllungsgrad {self.langname}", self=self),
                                           gradreferenz or referenz)
         super().__init__(basis, ausgaben=[*self.d_ausnutzung.values(), *weitere],
                          bezuege=bezuege, titel=f"{self.langname} – {analyse.name}",

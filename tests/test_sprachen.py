@@ -371,6 +371,31 @@ class TestNachziehen(unittest.TestCase):
                       paket)
 
 
+class TestKeinLokalesT(unittest.TestCase):
+    """
+    Wer ``T`` aus der Sprache einführt, nennt keine Variable so: ein Moment
+    ``T`` in einer Funktion verdeckte die Vorlage, und jeder Satz darin
+    scheiterte erst beim Rechnen (2026-12-13).
+    """
+
+    def test_keine_funktion_verdeckt_die_vorlage(self) -> None:
+        for pfad in sorted((WURZEL / "opencivil").rglob("*.py")):
+            baum = ast.parse(pfad.read_text(encoding="utf-8"))
+            if not any(isinstance(k, ast.ImportFrom) and k.module == "opencivil.core.sprache"
+                       and any(a.name == "T" and a.asname is None for a in k.names)
+                       for k in baum.body):
+                continue
+            for funktion in ast.walk(baum):
+                if not isinstance(funktion, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    continue
+                argumente = funktion.args.args + funktion.args.kwonlyargs
+                lokal = any(a.arg == "T" for a in argumente) or any(
+                    isinstance(k, ast.Name) and k.id == "T" and isinstance(k.ctx, ast.Store)
+                    for k in ast.walk(funktion))
+                with self.subTest(datei=str(pfad.relative_to(WURZEL)), funktion=funktion.name):
+                    self.assertFalse(lokal, "eine Variable T verdeckt die Vorlage")
+
+
 class TestUmschreiben(unittest.TestCase):
     """Ein deutscher Text wird eine Vorlage -- und gibt danach Zeichen für Zeichen dasselbe."""
 

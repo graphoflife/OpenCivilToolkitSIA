@@ -67,6 +67,7 @@ from typing import Dict, List, Optional, Tuple
 from opencivil.core.berechnung import BerechnungsFehler, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import EINHEITSLOS, KN, KN_PRO_M, KNM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.material.betonstahl import FLIESSDEHNUNG
 from opencivil.nachweis import linie as geo
@@ -86,13 +87,13 @@ from opencivil.querschnitt.zugseite import UM_Y, Zugseite
 WAHL = Rechenwahl()
 
 #: Woher die Eckwerte stammen -- ihre Erklaerung unter der Platte.
-HAND = "Handrechnung mit Bemessungswerten"
+HAND = T("Handrechnung mit Bemessungswerten")
 
 
 class Plattenkennzahlen(Kennzahlprozedur):
     """Die Kennzahlen einer Platte in x -- siehe Dateikopf."""
 
-    THEMA = "Kennzahlen"
+    THEMA = T("Kennzahlen")
 
     def __init__(self, querschnitt, mn, querkraft) -> None:
         self.querschnitt = querschnitt
@@ -106,41 +107,44 @@ class Plattenkennzahlen(Kennzahlprozedur):
         basis = f"{querschnitt.id}.kennzahlen"
         dazu = self.anlegen(basis)
         dazu("M_Rd_pos", r"M_{Rd}^{+}(N_{Ed} = 0)", KNM,
-             "Momentenwiderstand bei N_Ed = 0, Zug unten", "Momentenwiderstand, Zug unten", HAND)
+             T("Momentenwiderstand bei N_Ed = 0, Zug unten"), T("Momentenwiderstand, Zug unten"),
+             HAND)
         dazu("M_Rd_neg", r"M_{Rd}^{-}(N_{Ed} = 0)", KNM,
-             "Momentenwiderstand bei N_Ed = 0, Zug oben", "Momentenwiderstand, Zug oben", HAND)
+             T("Momentenwiderstand bei N_Ed = 0, Zug oben"), T("Momentenwiderstand, Zug oben"),
+             HAND)
         dazu("N_Rd_zug", r"N_{Rd}^{+}(M_{Ed} = 0)", KN,
-             "Zugwiderstand bei M_Ed = 0", "Zugwiderstand", HAND)
+             T("Zugwiderstand bei M_Ed = 0"), T("Zugwiderstand"), HAND)
         dazu("N_Rd_druck", r"N_{Rd}^{-}(M_{Ed} = 0)", KN,
-             "Druckwiderstand bei M_Ed = 0", "Druckwiderstand", HAND)
+             T("Druckwiderstand bei M_Ed = 0"), T("Druckwiderstand"), HAND)
         # Ein x/d nur, wo Zug auf Bewehrung trifft: ohne sie gibt es kein d.
         gezogen = {q.lage.seite for q in self.posten}
         for seite in UM_Y:
             if seite in gezogen:
                 dazu(f"x_d_{seite.marke}", rf"\left(x/d\right)^{{{seite.zeichen}}}",
-                     EINHEITSLOS, f"Bezogene Druckzonenhöhe bei N_Ed = 0, Zug {seite}",
-                     f"Bezogene Druckzonenhöhe, Zug {seite}", HAND, stellen=3)
+                     EINHEITSLOS, T("Bezogene Druckzonenhöhe bei N_Ed = 0, Zug {seite}",
+                                    seite=seite),
+                     T("Bezogene Druckzonenhöhe, Zug {seite}", seite=seite), HAND, stellen=3)
         # Welcher Ansatz gilt, entscheidet sich hier, einmal: er bestimmt die
         # Kennzahlen der Querkraft und ihre Rechnung.
         if querkraft.buegel is None:
             dazu("V_Rd_max", r"V_{Rd,max}", KN_PRO_M,
-                 "Querkraftwiderstand ohne Bügel bei M_Ed = 0 und N_Ed = 0",
-                 "Querkraftwiderstand ohne Bügel, grösster",
-                 "N_Ed = 0, M_Ed = 0 – das Kleinere beider Seiten",
+                 T("Querkraftwiderstand ohne Bügel bei M_Ed = 0 und N_Ed = 0"),
+                 T("Querkraftwiderstand ohne Bügel, grösster"),
+                 T("N_Ed = 0, M_Ed = 0 – das Kleinere beider Seiten"),
                  referenz=f"{REFERENZ_OHNE_BUEGEL}, (36)")
             # Der kleinste bei elastischer Bewehrung: ist plastisches Fliessen
             # nicht auszuschliessen, gilt (41), und der Widerstand liegt tiefer.
             dazu("V_Rd_min", r"V_{Rd,min}", KN_PRO_M,
-                 "Querkraftwiderstand ohne Bügel bei M_Ed = M_Rd und N_Ed = 0",
-                 "Querkraftwiderstand ohne Bügel, kleinster bei elastischer Bewehrung",
-                 "N_Ed = 0, M_Ed = M_Rd – das Kleinere beider Seiten",
+                 T("Querkraftwiderstand ohne Bügel bei M_Ed = M_Rd und N_Ed = 0"),
+                 T("Querkraftwiderstand ohne Bügel, kleinster bei elastischer Bewehrung"),
+                 T("N_Ed = 0, M_Ed = M_Rd – das Kleinere beider Seiten"),
                  referenz=f"{REFERENZ_OHNE_BUEGEL}, (36); 4.3.3.2.2, (38)")
             self._querkraftteil = self._ohne_buegel
         else:
             dazu("V_Rd_buegel", r"V_{Rd}(\alpha_{opt})", KN_PRO_M,
-                 "Querkraftwiderstand mit Bügeln bei der günstigsten Neigung, N_Ed = 0",
-                 "Querkraftwiderstand mit Bügeln",
-                 "N_Ed = 0, günstigste Neigung – das Kleinere beider Seiten",
+                 T("Querkraftwiderstand mit Bügeln bei der günstigsten Neigung, N_Ed = 0"),
+                 T("Querkraftwiderstand mit Bügeln"),
+                 T("N_Ed = 0, günstigste Neigung – das Kleinere beider Seiten"),
                  referenz=REFERENZ_MIT_BUEGELN)
             self._querkraftteil = self._mit_buegeln
 
@@ -150,14 +154,14 @@ class Plattenkennzahlen(Kennzahlprozedur):
             # Nachweises -- und was eine eigene Linie liest, wo es eine gibt.
             bezuege=self.linienquelle.bezuege(querkraft.bezuege_ohne_faelle),
             befunde=self.linienquelle.befunde,
-            titel="Kennzahlen",
+            titel=T("Kennzahlen"),
             abschnitt=querschnitt.abschnitt,
         )
 
     # -- Rechnen ------------------------------------------------------------
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
-        p.titel("Kennzahlen")
+        p.titel(T("Kennzahlen"))
         p.erklaerung(
             "Was die Platte in x aufnimmt, ohne Bezug auf eine Einwirkung: die "
             "Eckwerte der Handrechnung mit Bemessungswerten und der "
@@ -181,13 +185,14 @@ class Plattenkennzahlen(Kennzahlprozedur):
                 "Die Eckpunkte stammen aus der Handrechnung der Tragsicherheit – "
                 "sie rechnet ebenso, von Hand mit Bemessungswerten."))
 
-        p.titel("Biegung und Normalkraft", ebene=3)
+        p.titel(T("Biegung und Normalkraft"), ebene=3)
         eckpunkt = {q.kennung: q for q in linie.punkte}
         momente: Dict[Zugseite, float] = {}
         for seite in UM_Y:
             kurz = seite.marke
             m = self._auf_der_linie(p, linie, ergebnis, geo.MOMENT, seite.positiv,
-                                    f"M_Rd_{kurz}", f"Momentenwiderstand bei N_Ed = 0, Zug {seite}")
+                                    f"M_Rd_{kurz}", T("Momentenwiderstand bei N_Ed = 0, Zug "
+                                                      "{seite}", seite=seite))
             momente[seite] = abs(m)
             if f"x_d_{kurz}" not in self.d:
                 p.text(f"Zug {seite} ohne x-Bewehrung → kein d, kein x/d dieser Seite.")
@@ -196,11 +201,11 @@ class Plattenkennzahlen(Kennzahlprozedur):
             p.formel(self._belegen(ergebnis, f"x_d_{kurz}",
                                    punkt.x.groesse.si / punkt.d.groesse.si),
                      r"\frac{@x}{@d}", {"x": punkt.x, "d": punkt.d},
-                     titel=f"Bezogene Druckzonenhöhe bei N_Ed = 0, Zug {seite}",
+                     titel=T("Bezogene Druckzonenhöhe bei N_Ed = 0, Zug {seite}", seite=seite),
                      name="Bezogene Druckzonenhöhe")
 
-        for positiv, kurz, wie in ((True, "zug", "Zugwiderstand"),
-                                   (False, "druck", "Druckwiderstand")):
+        for positiv, kurz, wie in ((True, "zug", T("Zugwiderstand")),
+                                   (False, "druck", T("Druckwiderstand"))):
             self._auf_der_linie(p, linie, ergebnis, geo.NORMALKRAFT, positiv,
                                 f"N_Rd_{kurz}", f"{wie} bei M_Ed = 0")
         return momente
@@ -287,7 +292,8 @@ class Plattenkennzahlen(Kennzahlprozedur):
         for kurz, teile, titel in (("V_Rd_max", bei_null, "bei M_Ed = 0"),
                                    ("V_Rd_min", beim_widerstand, "bei M_Ed = M_Rd")):
             self._kleinstes(p, ergebnis, kurz, teile,
-                            f"Querkraftwiderstand ohne Bügel {titel}, das Kleinere beider Seiten")
+                            T("Querkraftwiderstand ohne Bügel {titel}, das Kleinere beider Seiten",
+                              titel=titel))
 
     def _mit_buegeln(self, e: Eingaben, p: Protokoll, werte: Zwischenwerte,
                      ergebnis: Dict[str, Groesse], _momente: Dict[Zugseite, float]) -> None:

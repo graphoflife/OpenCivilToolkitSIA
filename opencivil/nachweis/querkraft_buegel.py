@@ -30,6 +30,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.nachweis import Vergleich
 from opencivil.core.einheiten import GRAD, KN, KN_PRO_M, KNM, Groesse
 from opencivil.core.protokoll import Kurz, Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.querkraft import (
     Querkraft, Querkraftergebnis, Querkraftfall, _hoch, _ohne_zugbewehrung, protokoll_hoehen,
@@ -162,7 +163,7 @@ def protokoll_mit_buegeln(p: Protokoll, werte: Zwischenwerte, widerstand: Wert,
              titel=f"Widerstand der Druckdiagonalen{zug}", referenz=REFERENZ_DIAGONALE,
              name="Widerstand der Druckdiagonalen", kurz=Kurz.ZEILE)
     p.formel(widerstand, r"\min\left[@s;\ @c\right]", {"s": buegel, "c": diagonale},
-             titel=f"Querkraftwiderstand{zug}", name=MIT_BUEGELN, kurz=Kurz.EINSETZEN)
+             titel=T("Querkraftwiderstand{zug}", zug=zug), name=MIT_BUEGELN, kurz=Kurz.EINSETZEN)
 
 
 @dataclass
@@ -331,8 +332,8 @@ class QuerkraftMitBuegeln(Querkraft):
         erg.v_Rd = erg.massgebend.V_Rd
 
         erg.ausgang = Vergleich(self._einwirkung(fall), self._widerstand(erg))
-        massgebend = ("Bügel" if erg.massgebend.V_Rd_s <= erg.massgebend.V_Rd_c
-                      else "Druckdiagonale")
+        massgebend = (T("Bügel") if erg.massgebend.V_Rd_s <= erg.massgebend.V_Rd_c
+                      else T("Druckdiagonale"))
         erg.begruendung = (
             f"α = {erg.massgebend.alpha}°: "
             f"V_Rd,s = {erg.massgebend.V_Rd_s / 1e3:.1f} kN/m, "
@@ -345,7 +346,7 @@ class QuerkraftMitBuegeln(Querkraft):
     def _protokoll_ansatz_buegel(
         self, p: Protokoll, e: Eingaben, s_y: Wert
     ) -> None:
-        p.titel(f"Querkraft – {self.richtung.beschriftung}")
+        p.titel(T("Querkraft – {self.richtung.beschriftung}", self=self))
         p.erklaerung(
             "Querkraftwiderstand mit Querkraftbewehrung, Fachwerkmodell mit "
             "veränderlicher Neigung der Druckdiagonalen. Massgebend ist das "

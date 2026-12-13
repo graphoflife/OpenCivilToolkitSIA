@@ -91,6 +91,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import KN, KNM, N_PRO_MM2, Groesse
 from opencivil.core.latex import angabe, bedingung, vergleich
 from opencivil.core.protokoll import Abschnitt, Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoff
 from opencivil.material.betonstahl import FLIESSDEHNUNG
@@ -123,9 +124,10 @@ VORGABE = Rechenwahl(saetze=Wertesaetze.alle(Werkstoffsatz.CHARAKTERISTISCH),
 
 #: Wie beide Kapitel der Stahlspannung rechnen, fuer ihre Hilfe.
 _WIE = [
-    ["Werte", f"je Material nach Rechenwahl; Vorgabe {VORGABE.saetze.vorgabe.mit_kennwerten}, "
-              f"{VORGABE.arten.vorgabe.kurz}"],
-    ["φ", f"nach Rechenwahl → E_c,eff = E_cm / (1 + φ), nur {Rechenart.PARABEL.kurz}"],
+    [T("Werte"), T("je Material nach Rechenwahl; Vorgabe {VORGABE.saetze.vorgabe.mit_kennwerten}, "
+                "{VORGABE.arten.vorgabe.kurz}", VORGABE=VORGABE)],
+    ["φ", T("nach Rechenwahl → E_c,eff = E_cm / (1 + φ), nur {Rechenart.PARABEL.kurz}",
+             Rechenart=Rechenart)],
 ]
 
 #: Was hinter dem Fragezeichen der beiden Kapitel steht, bei Platte und
@@ -137,7 +139,7 @@ _WIE = [
 HILFE = {
     "quasistaendig": {"zeilen": _WIE, "formel": "σ_s ≤ σ_s,adm (Tab. 17)"},
     "haeufig": {
-        "zeilen": [["Grenze", "je Stahl aus seinem f_yd"], *_WIE],
+        "zeilen": [[T("Grenze"), T("je Stahl aus seinem f_yd")], *_WIE],
         "formel": (f"σ_s ≤ f_yd − {Groesse.aus_si(FLIESSABSTAND, N_PRO_MM2).formatiert(0)} "
                    f"{N_PRO_MM2.beschriftung}"),
     },
@@ -529,7 +531,7 @@ class PlattenStellen(Stahlspannungsort):
         for gruppe in grenzen.gruppen:
             stahl = gruppe.stahl
             name, symbol = je_stahl("sigma_s_adm", r"\sigma_{s,adm}", stahl, self.staehle)
-            gruppe.wert = Zwischenwerte(basis).spannung(name, symbol, gruppe.sigma, "Widerstand")
+            gruppe.wert = Zwischenwerte(basis).spannung(name, symbol, gruppe.sigma, T("Widerstand"))
             protokoll_zulaessige_stahlspannung(
                 p, gruppe.wert, anforderung=anforderung, f_yk=e[stahl.eingabename("f_yk")],
                 E_s=e[stahl.eingabename("E_s")], f_ctm=e["f_ctm"], durchmesser=dm,
@@ -549,7 +551,7 @@ class PlattenStellen(Stahlspannungsort):
 
     def dehnungsgrenze(self, basis: str, werte: Zwischenwerte, erg: Fallergebnis) -> Wert:
         name, symbol = je_stahl("eps_s_adm", r"\varepsilon_{s,adm}", erg.stahl, self.staehle)
-        return Zwischenwerte(basis).dehnung(name, symbol, erg.eps_s_adm, "Widerstand")
+        return Zwischenwerte(basis).dehnung(name, symbol, erg.eps_s_adm, T("Widerstand"))
 
     def protokoll_vor_den_grenzen(self, p: Protokoll, e: Eingaben, zustand: _Plattenzustand,
                                   wahl: Rechenwahl, phi: Wert, basis: str) -> None:
@@ -572,7 +574,7 @@ class PlattenStellen(Stahlspannungsort):
         p.gleichung(
             rf"M_{{Ed,{index}}} = {fall.M_Ed.als_latex(1, KNM)} \qquad "
             rf"N_{{Ed,{index}}} = {fall.N_Ed.als_latex(1, KN)}",
-            titel="Einwirkung")
+            titel=T("Einwirkung"))
 
     def protokoll_ebene(self, p: Protokoll, werte: Zwischenwerte, zustand: Stahlzustand,
                         grenzen: Grenzen, erg: Fallergebnis) -> None:
@@ -638,7 +640,8 @@ class Spannungsbegrenzung(Teilnachweis):
         basis = ort.basis(grenze)
         self.d_ausnutzung = grade_je_fall(
             basis, self.faelle, f"eff,{grenze.symbolteil}{ort.zeichen}",
-            f"Erfüllungsgrad {grenze.thema}{ort.beschriftung}", grenze.referenz)
+            T("Erfüllungsgrad {grenze.thema}{ort.beschriftung}", grenze=grenze, ort=ort),
+                                          grenze.referenz)
         # Was die Grenze braucht, kann schon dastehen -- E_s und f_yk braucht
         # auch das Werkstoffgesetz. Dieselbe Zahl unter zwei Namen zu fuehren
         # hiesse, sie zweimal zu lesen.
@@ -647,8 +650,8 @@ class Spannungsbegrenzung(Teilnachweis):
             basis,
             ausgaben=list(self.d_ausnutzung.values()),
             bezuege=bezuege,
-            titel=(f"Stahlspannung unter {grenze.einwirkung} Einwirkung"
-                   f"{ort.beschriftung} – {ort.name}"),
+            titel=(T("Stahlspannung unter {grenze.einwirkung} Einwirkung{ort.beschriftung} – "
+                     "{ort.name}", grenze=grenze, ort=ort)),
             referenz=grenze.referenz,
             abschnitt=ort.abschnitt,
         )
@@ -720,10 +723,10 @@ class Spannungsbegrenzung(Teilnachweis):
         index = self.ort.stahlindex
         if erg.fliesst:
             return Vergleich(
-                werte.dehnung("eps_s", rf"\varepsilon_{index}", erg.eps_s, "Einwirkung"),
+                werte.dehnung("eps_s", rf"\varepsilon_{index}", erg.eps_s, T("Einwirkung")),
                 self.ort.dehnungsgrenze(self.id, werte, erg))
         return Vergleich(
-            werte.spannung("sigma_s", rf"\sigma_{index}", erg.sigma_s, "Einwirkung"),
+            werte.spannung("sigma_s", rf"\sigma_{index}", erg.sigma_s, T("Einwirkung")),
             grenzen.gruppe(erg.stelle).wert)
 
     @staticmethod
@@ -731,9 +734,10 @@ class Spannungsbegrenzung(Teilnachweis):
         """Der Vergleich als Satz -- in der Groesse, die verglichen wurde."""
         zeichen = "≤" if erg.erfuellt else ">"
         if erg.fliesst:
-            return (f"Stahl fliesst (ε_s = {erg.eps_s * 1e3:.2f} ‰ > ε_y = "
-                    f"{erg.eps_y * 1e3:.2f} ‰): ε_s {zeichen} "
-                    f"ε_s,adm = {erg.eps_s_adm * 1e3:.2f} ‰.")
+            return (T("Stahl fliesst (ε_s = {erg_eps_s:.2f} ‰ > ε_y = {erg_eps_y:.2f} ‰): ε_s "
+                      "{zeichen} ε_s,adm = {erg_eps_s_adm:.2f} ‰.",
+                      erg_eps_s=erg.eps_s * 1000.0, erg_eps_y=erg.eps_y * 1000.0, zeichen=zeichen,
+                      erg_eps_s_adm=erg.eps_s_adm * 1000.0))
         return (f"σ_s = {erg.sigma_s / 1e6:.0f} N/mm² {zeichen} "
                 f"σ_s,adm = {erg.sigma_s_adm / 1e6:.0f} N/mm².")
 
@@ -742,7 +746,7 @@ class Spannungsbegrenzung(Teilnachweis):
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, zustand: Stahlzustand) -> Grenzen:
         """Was fuer alle Faelle gilt -- und die Grenzen, die dabei entstehen."""
         g, ort, wahl = self.grenze, self.ort, self.wahl
-        p.titel(f"Stahlspannung unter {g.einwirkung} Einwirkung{ort.titelzusatz}")
+        p.titel(T("Stahlspannung unter {g.einwirkung} Einwirkung{ort.titelzusatz}", g=g, ort=ort))
         p.erklaerung(f"{g.einleitung} {ort.messung}")
         if self.anteil is not None:
             p.annahme(aus_der_tragsicherheit(self.anteil))

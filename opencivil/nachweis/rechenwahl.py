@@ -53,6 +53,7 @@ from typing import Callable, Dict, List, Sequence, Tuple
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.latex import als_text, angabe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.suche import HALBIEREN, Suche
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoffart
@@ -240,7 +241,7 @@ class Gesetze:
         k = self.kennwerte
         werkstoffe = [Werkstoff(k.name, self.beton, -k.eps_c2d, math.inf,
                                 c_punkt=(k.eps_c1d, k.eps_c2d), verdraengbar=self.verdraengt,
-                                wort="Beton")]
+                                wort=T("Beton"))]
         je_stahl: Dict[Tuple[str, Stahlgesetz], int] = {}
         bewehrung = []
         for l in self.lagen(lagen):
@@ -276,7 +277,7 @@ class Gesetze:
 
 
 def protokoll_rechenwahl(p: Protokoll, wahl: Rechenwahl, basis: str, stoffe: Sequence, *,
-                         titel: str = "Rechenwahl") -> Wert:
+                         titel: str = T("Rechenwahl")) -> Wert:
     """
     Womit das Kapitel rechnet, in einer Zeile: phi (nur wo es wirkt), Werte,
     Rechenart. Rechnen alle ``stoffe`` mit demselben Wertesatz, steht er

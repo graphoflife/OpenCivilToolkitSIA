@@ -43,6 +43,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.nachweis import Fallausgang, Nachweis, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lagennachweis import Lagennachweis
 from opencivil.nachweis.rissgroessen import protokoll_risskraft_platte
@@ -64,12 +65,12 @@ class Zugversagen(Nachweis):
     Zwaengung.
     """
 
-    THEMA = "Sprödes Versagen unter Zug"
+    THEMA = T("Sprödes Versagen unter Zug")
     REFERENZ = "SIA 262:2025, 4.3.1.2"
     ART = "SZ"
     #: Im Zeichen des Erfuellungsgrads, und wie er heisst.
     KUERZEL = "SZ"
-    BENENNUNG = "sprödes Versagen unter Zug"
+    BENENNUNG = T("sprödes Versagen unter Zug")
 
     #: Der erste Satz der Herleitung.
     EINLEITUNG = (
@@ -146,13 +147,14 @@ class SproedesVersagenZug(Zugversagen, Lagennachweis):
         """Der Widerstand der Lage -- in Tabelle und Herleitung."""
         nummer, r = erg.lage.nummer, self.richtung.value
         return Zwischenwerte(f"{self.id}.lage{nummer}").kraft(
-            "N_Rd", rf"N_{{Rd,{nummer},{r}}}", erg.N_Rd, "Widerstand")
+            "N_Rd", rf"N_{{Rd,{nummer},{r}}}", erg.N_Rd, T("Widerstand"))
 
     # -- Mitschrift ---------------------------------------------------------
 
     def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Zuglage, N_Riss: Wert) -> None:
         nummer = erg.lage.nummer
-        p.titel(f"{self.THEMA} – {nummer}. Lage {self.richtung.value}", ebene=3)
+        p.titel(T("{self.THEMA} – {nummer}. Lage {self.richtung.value}", self=self, nummer=nummer),
+                ebene=3)
         if not erg.machbar:
             p.text(erg.begruendung)
             return
@@ -193,6 +195,7 @@ class SproedesVersagenZugQA(Zugversagen, Risskraftnachweis):
         glieder = []
         for stahl, A in summe.values():
             name, symbol = je_stahl("A_s", "A_s", stahl, staehle)
-            glieder.append((werte.flaeche(name, symbol, A, f"Betonstahl {stahl.name}"),
+            glieder.append((werte.flaeche(name, symbol, A, T("Betonstahl {stahl.name}",
+                                                             stahl=stahl)),
                             e[stahl.eingabename("f_yd")]))
         return glieder

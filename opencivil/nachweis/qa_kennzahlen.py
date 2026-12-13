@@ -46,6 +46,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben, Kennzahlprozedur
 from opencivil.core.einheiten import EINHEITSLOS, KG_PRO_M3, KN, KNM, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.material.betonstahl import STAHLDICHTE
 from opencivil.querschnitt import schubwaende as sw
 from opencivil.querschnitt.analyse import Querschnittsanalyse
@@ -54,14 +55,14 @@ from opencivil.querschnitt.fachwerk import Buegelpunkt
 from opencivil.querschnitt.zugseite import Zugseite
 
 #: Woher die Widerstaende stammen -- ihre Erklaerung unter dem Querschnitt.
-BRUCH = "N_Ed = 0, Dehnungsfächer mit der Rechenwahl der Tragsicherheit"
+BRUCH = T("N_Ed = 0, Dehnungsfächer mit der Rechenwahl der Tragsicherheit")
 
 #: Die Lasten, gegen die die Schubwaende einzeln widerstehen: Kurzname,
 #: Komponente der Verteilung, Zeichen, Einheit, Beschriftung.
 SCHUB = (
-    ("V_z_Rd", "V_z", "V_{z,Rd}", KN, "Querkraftwiderstand in z", sw.REFERENZ_WAND),
-    ("V_y_Rd", "V_y", "V_{y,Rd}", KN, "Querkraftwiderstand in y", sw.REFERENZ_WAND),
-    ("T_Rd", "T", "T_{Rd}", KNM, "Torsionswiderstand", sw.REFERENZ_TORSION),
+    ("V_z_Rd", "V_z", "V_{z,Rd}", KN, T("Querkraftwiderstand in z"), sw.REFERENZ_WAND),
+    ("V_y_Rd", "V_y", "V_{y,Rd}", KN, T("Querkraftwiderstand in y"), sw.REFERENZ_WAND),
+    ("T_Rd", "T", "T_{Rd}", KNM, T("Torsionswiderstand"), sw.REFERENZ_TORSION),
 )
 
 
@@ -107,41 +108,43 @@ def _einheit(last: str, biegung: Biegung) -> Dict[str, float]:
 class KennzahlenQA(Kennzahlprozedur):
     """Die Kennzahlen eines gezeichneten Querschnitts -- siehe Dateikopf."""
 
-    THEMA = "Kennzahlen"
+    THEMA = T("Kennzahlen")
 
     def __init__(self, analyse: Querschnittsanalyse) -> None:
         self.analyse = analyse
         basis = f"{analyse.id}.kennzahlen"
         dazu = self.anlegen(basis)
-        dazu("bewehrungsmass", r"\mu_s", KG_PRO_M3, "Bewehrungsmass je Kubikmeter Beton",
-             "Bewehrungsmass",
-             f"Stahldichte {STAHLDICHTE:g} kg/m³ – Längsbewehrung, ohne Bügel", stellen=0)
+        dazu("bewehrungsmass", r"\mu_s", KG_PRO_M3, T("Bewehrungsmass je Kubikmeter Beton"),
+             T("Bewehrungsmass"),
+             T("Stahldichte {STAHLDICHTE:g} kg/m³ – Längsbewehrung, ohne Bügel",
+               STAHLDICHTE=STAHLDICHTE), stellen=0)
         for seite in analyse.zugseiten:
             dazu(f"M_Rd_{seite.value}",
                  rf"M_{{{_achse(seite)},Rd}}^{{{seite.zeichen}}}(N_{{Ed}} = 0)", KNM,
-                 f"Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}",
+                 T("Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}", seite=seite),
                  f"Momentenwiderstand, {seite.beschriftung}", BRUCH)
-        gleichmaessig = "gleichmässige Dehnung – wie der M-N-Nachweis bei reiner Normalkraft"
-        dazu("N_Rd_zug", r"N_{Rd}^{+}", KN, "Zugwiderstand bei gleichmässiger Dehnung",
-             "Zugwiderstand", gleichmaessig)
-        dazu("N_Rd_druck", r"N_{Rd}^{-}", KN, "Druckwiderstand bei gleichmässiger Dehnung",
-             "Druckwiderstand", gleichmaessig)
+        gleichmaessig = T("gleichmässige Dehnung – wie der M-N-Nachweis bei reiner Normalkraft")
+        dazu("N_Rd_zug", r"N_{Rd}^{+}", KN, T("Zugwiderstand bei gleichmässiger Dehnung"),
+             T("Zugwiderstand"), gleichmaessig)
+        dazu("N_Rd_druck", r"N_{Rd}^{-}", KN, T("Druckwiderstand bei gleichmässiger Dehnung"),
+             T("Druckwiderstand"), gleichmaessig)
         # Ein x/d nur, wo auf der gezogenen Seite Bewehrung liegt: ohne sie
         # gibt es kein d.
         self.bewehrt = [s for s in analyse.zugseiten if self._bewehrt(s)]
         for seite in self.bewehrt:
             dazu(f"x_d_{seite.value}",
                  rf"\left(x/d\right)_{{{_achse(seite)}}}^{{{seite.zeichen}}}", EINHEITSLOS,
-                 f"Bezogene Druckzonenhöhe bei N_Ed = 0, {seite.beschriftung}",
-                 f"Bezogene Druckzonenhöhe, {seite.beschriftung}",
-                 "N_Ed = 0 – wie im Nachweis der Duktilität", stellen=3)
+                 T("Bezogene Druckzonenhöhe bei N_Ed = 0, {seite.beschriftung}", seite=seite),
+                 T("Bezogene Druckzonenhöhe, {seite.beschriftung}", seite=seite),
+                 T("N_Ed = 0 – wie im Nachweis der Duktilität"), stellen=3)
         self.getragen = _getragen(analyse)
         for kurz, last, symbol, einheit, beschriftung, referenz in SCHUB:
             if last in self.getragen:
-                dazu(kurz, symbol, einheit, f"{beschriftung} der Schubwände, allein",
+                dazu(kurz, symbol, einheit, T("{beschriftung} der Schubwände, allein",
+                                              beschriftung=beschriftung),
                      beschriftung,
-                     "Schubwände bei der günstigsten Neigung, allein und mit N_Ed = 0 – "
-                     "bis die erste Wand ihren Widerstand erreicht", referenz=referenz)
+                     T("Schubwände bei der günstigsten Neigung, allein und mit N_Ed = 0 – bis die"
+                       " erste Wand ihren Widerstand erreicht"), referenz=referenz)
 
         bezuege = (list(analyse.grundbezuege()) + analyse.schubbezuege()
                    + [Eingabebezug(k, analyse.id_von(k)) for k in ("A", "A_s")])
@@ -163,7 +166,7 @@ class KennzahlenQA(Kennzahlprozedur):
     # -- Rechnen ------------------------------------------------------------
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]:
-        p.titel("Kennzahlen")
+        p.titel(T("Kennzahlen"))
         p.erklaerung(
             "Was der Querschnitt aufnimmt, ohne Bezug auf einen Lastfall: das "
             "Bewehrungsmass, die Widerstände bei N = 0 und bei reiner "
@@ -191,13 +194,13 @@ class KennzahlenQA(Kennzahlprozedur):
 
     def _biegung(self, p: Protokoll, werte: Zwischenwerte, ergebnis: Dict[str, Groesse],
                  q) -> None:
-        p.titel("Biegung und Normalkraft", ebene=3)
+        p.titel(T("Biegung und Normalkraft"), ebene=3)
         for seite in self.analyse.zugseiten:
             punkt = self.analyse.biegung.bei_reiner_biegung(q, seite)
             betrag = 0.0 if punkt is None else self.analyse.biegung.betrag(punkt.M_y, punkt.M_z)
             p.wert(self._belegen(ergebnis, f"M_Rd_{seite.value}",
                                  seite.vorzeichen * betrag),
-                   titel=f"Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}")
+                   titel=T("Momentenwiderstand bei N_Ed = 0, {seite.beschriftung}", seite=seite))
             if seite not in self.bewehrt:
                 continue
             x, d = (0.0, 0.0) if punkt is None else q.druckzone(punkt)
@@ -210,7 +213,8 @@ class KennzahlenQA(Kennzahlprozedur):
             p.formel(self._belegen(ergebnis, f"x_d_{seite.value}", x / d), r"\frac{@x}{@d}",
                      {"x": werte.laenge(f"x_{seite.value}", "x", x),
                       "d": werte.laenge(f"d_{seite.value}", "d", d)},
-                     titel=f"Bezogene Druckzonenhöhe bei N_Ed = 0, {seite.beschriftung}",
+                     titel=T("Bezogene Druckzonenhöhe bei N_Ed = 0, {seite.beschriftung}",
+                             seite=seite),
                      name="Bezogene Druckzonenhöhe")
 
         zug, druck = q.normalkraft_grenzen()
@@ -252,7 +256,7 @@ class KennzahlenQA(Kennzahlprozedur):
                    Mathe("\\infty" if math.isinf(t) else fest(t / anzeige, 1))]
                   for w, r, kraft, t in zip(waende, widerstaende, kraefte, traegt)]
         p.tabelle(
-            kopf=["Wand", Mathe(rf"V_1\ [\mathrm{{kN}}\ \text{{je}}\ {einheit.latex}]"),
+            kopf=[T("Wand"), Mathe(rf"V_1\ [\mathrm{{kN}}\ \text{{je}}\ {einheit.latex}]"),
                   Mathe(r"\alpha\ [{}^{\circ}]"), Mathe(r"V_{Rd}\ [\mathrm{kN}]"),
                   Mathe(rf"V_{{Rd}}/V_1\ [{einheit.latex}]")],
             zeilen=zeilen, ausrichtung="lrrrr", titel=f"{beschriftung}: je Wand")

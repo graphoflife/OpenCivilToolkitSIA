@@ -1,5 +1,5 @@
 ---
-erzeugt: 60b889352567
+erzeugt: b2cec829b027
 art: modul
 tags: [modul]
 ---
@@ -78,6 +78,7 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.rissgroessen]]
 - [[opencivil.nachweis.spannungsbegrenzung]]

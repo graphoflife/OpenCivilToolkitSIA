@@ -47,6 +47,7 @@ from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Kurz, Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.material.basis import mit_index
 from opencivil.nachweis.querschnittsloeser import Stahllage, je_seite
@@ -258,8 +259,8 @@ class Handrechnung:
         f_y = zeichen.pop() if len(zeichen) == 1 else "f_y"
 
         p.tabelle(
-            kopf=(["Seite"]
-                  + (["Stahl"] if mit_stahl else [])
+            kopf=([T("Seite")]
+                  + ([T("Stahl")] if mit_stahl else [])
                   + [Mathe(r"A_s\ [\mathrm{mm}^2]"), Mathe(r"z\ [\mathrm{mm}]"),
                      Mathe(rf"{f_y}\ [\mathrm{{N/mm^2}}]")]),
             zeilen=[
@@ -304,7 +305,7 @@ class Handrechnung:
         N = -self.b * self.h * self.f_cd
         p.titel("Grösste Druckkraft", ebene=3)
         w_N = self.werte.kraft("N_Rd_druck", f"N_{{{self.R}}}^{{-}}", N,
-                               "Grösste aufnehmbare Druckkraft")
+                               T("Grösste aufnehmbare Druckkraft"))
         p.formel(
             w_N,
             r"-@b \cdot @h \cdot @f_cd",
@@ -317,7 +318,7 @@ class Handrechnung:
         )
         w_M = self.werte.moment("M_druck", f"M_{{{self.R}}}(N_{{{self.R}}}^{{-}})", 0.0)
         p.wert(w_M, titel="Zugehöriges Moment")
-        return Eckpunkt("druck", w_N.symbol, "grösste Druckkraft", N, 0.0,
+        return Eckpunkt("druck", w_N.symbol, T("grösste Druckkraft"), N, 0.0,
                         werte={"N": w_N, "M": w_M})
 
     def _groesste_zugkraft(self, p: Protokoll) -> Eckpunkt:
@@ -341,7 +342,7 @@ class Handrechnung:
             "f_yd2": self.werte.spannung("fyd_o", o.symbol_f_yd, o.f_yd),
         }
         w_N = self.werte.kraft("N_Rd_zug", f"N_{{{self.R}}}^{{+}}", N,
-                               "Grösste aufnehmbare Zugkraft")
+                               T("Grösste aufnehmbare Zugkraft"))
         p.formel(
             w_N,
             r"@A_s \cdot @f_yd + @A_s2 \cdot @f_yd2",
@@ -362,7 +363,7 @@ class Handrechnung:
             },
             titel="Kräfte mal Hebelarm um die halbe Höhe",
         )
-        return Eckpunkt("zug", w_N.symbol, "grösste Zugkraft", N, M,
+        return Eckpunkt("zug", w_N.symbol, T("grösste Zugkraft"), N, M,
                         werte={"N": w_N, "M": w_M})
 
     def _seite(self, p: Protokoll, seite: Zugseite) -> List[Eckpunkt]:
@@ -412,7 +413,7 @@ class Handrechnung:
             kurz=Kurz.EINSETZEN,
         )
         w_M = self.werte.moment(f"M_Rd_N0_{marke}", rf"M_{{{self.R}}}(N_{{Ed}}=0)^{{{hoch}}}",
-                                vz * M, "Momentenwiderstand bei N_Ed = 0")
+                                vz * M, T("Momentenwiderstand bei N_Ed = 0"))
         p.formel(
             w_M,
             rf"{minus}@A_s \cdot @f_yd \cdot "
@@ -450,8 +451,7 @@ class Handrechnung:
         d = w_d.groesse.si
         x = self.h / 2.0
         if zug.a_s <= 0.0 or d <= x:
-            p.hinweis("Keine Zugbewehrung unter x = h/2 → Eckpunkt x = h/2 "
-                      "entfällt.")
+            p.hinweis(T("Keine Zugbewehrung unter x = h/2 → Eckpunkt x = h/2 entfällt."))
             return None
 
         block = BLOCKANTEIL * x
@@ -466,7 +466,7 @@ class Handrechnung:
         vz, hoch, marke = seite.vorzeichen, seite.zeichen, seite.marke
         minus = "" if seite.positiv else "-"
 
-        w_x = self.werte.laenge(f"xh_{marke}", f"x^{{{hoch}}}", x, "Druckzonenhöhe")
+        w_x = self.werte.laenge(f"xh_{marke}", f"x^{{{hoch}}}", x, T("Druckzonenhöhe"))
         p.formel(
             w_x,
             r"\frac{@h}{2}",
@@ -488,7 +488,7 @@ class Handrechnung:
             referenz="SIA 262:2025, 4.3.2.3; 4.2.1.4, Tabelle 8",
         )
         w_sigma = self.werte.spannung(
-            f"sigma_sd_{marke}", zug.symbol_sigma_sd, sigma, "Stahlspannung")
+            f"sigma_sd_{marke}", zug.symbol_sigma_sd, sigma, T("Stahlspannung"))
         p.formel(
             w_sigma,
             r"\min\left[@E_s \cdot @eps_s;\ @f_yd\right]",

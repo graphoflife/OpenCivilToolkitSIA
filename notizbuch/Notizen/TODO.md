@@ -46,6 +46,7 @@ Entschieden (Benutzer, 2026-12-12):
       - [x] core, web, material: Vorlagen und übersetzt (2026-12-13); die
             Bilddaten der Apps (`web/*daten.py`) kommen mit ihrer App, auch
             «#» für die Schicht in `core/vorgaben.py` (mit Pfahl und Setzung)
+      - [x] nachweis: Vorlagen (2026-12-13)
       - [ ] Fürs Gegenlesen vor 1.2, von den Helfern gemeldet: «Bemessungswert»
             heisst in den SIA-Normen wohl «valeur de calcul» – das Lexikon
             sagt «valeur de dimensionnement», «valore di dimensionamento»;

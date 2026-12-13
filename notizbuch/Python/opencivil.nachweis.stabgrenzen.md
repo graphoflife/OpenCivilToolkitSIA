@@ -1,5 +1,5 @@
 ---
-erzeugt: 79e669e53e8a
+erzeugt: 11ad5387f9a5
 art: modul
 tags: [modul]
 ---
@@ -161,6 +161,7 @@ Welche Elemente zu welcher Grenze gehoeren.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.mindestbewehrung]]

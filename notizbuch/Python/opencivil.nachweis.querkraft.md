@@ -1,5 +1,5 @@
 ---
-erzeugt: 72b7b939d00e
+erzeugt: 7b5f46de5279
 art: modul
 tags: [modul]
 ---
@@ -153,7 +153,7 @@ Ansaetze teilen. Welcher gilt, entscheidet allein, ob die Platte Buegel
 traegt: [[opencivil.nachweis.querkraft_ohne_buegel#QuerkraftOhneBuegel|QuerkraftOhneBuegel]]
 oder [[opencivil.nachweis.querkraft_buegel#QuerkraftMitBuegeln|QuerkraftMitBuegeln]].
 
-- `THEMA = 'Querkraft'`
+- `THEMA = T('Querkraft')`
 - `ART = 'V'`
 - `REFERENZ: str` – Wo der Widerstand des Ansatzes steht – fuer Nachweis, Widerstand und Erfuellungsgrad.
 - `buegel = None` – Die Buegel der Platte – nur der Ansatz mit Buegeln hat welche.
@@ -248,6 +248,7 @@ herleitet.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]

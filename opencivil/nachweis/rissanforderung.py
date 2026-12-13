@@ -21,6 +21,7 @@ from __future__ import annotations
 
 from typing import Optional
 
+from opencivil.core.sprache import T
 from opencivil.core.wahl import Wahl
 
 
@@ -34,8 +35,8 @@ class Rissanforderung(Wahl):
     @property
     def beschriftung(self) -> str:
         """Wie sie an der Maske heisst."""
-        return {Rissanforderung.NORMAL: "Normal", Rissanforderung.ERHOEHT: "Erhöht",
-                Rissanforderung.HOCH: "Hoch"}[self]
+        return {Rissanforderung.NORMAL: T("Normal"), Rissanforderung.ERHOEHT: T("Erhöht"),
+                Rissanforderung.HOCH: T("Hoch")}[self]
 
     @property
     def rissbreite(self) -> Optional[float]:

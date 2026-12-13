@@ -30,6 +30,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingaben
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Teilnachweis, Vergleich, fallgrad
 from opencivil.core.latex import angabe, vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef, kennung_aus
 from opencivil.material.basis import Baustoffart
 from opencivil.nachweis import duktilitaet
@@ -94,18 +95,18 @@ class DuktilitaetQA(Richtungsnachweis):
     """``x/d <= k * 435 N/mm^2 / f_yd`` bei reiner Biegung, je Richtung."""
 
     THEMA = "Duktilität je Richtung"
-    LANGNAME = "Duktilität"
+    LANGNAME = T("Duktilität")
     ART = "x/d"
 
     def __init__(self, analyse: Querschnittsanalyse, *, beiwert: float) -> None:
         self.analyse = analyse
         self.beiwert = beiwert
         basis = f"{analyse.id}.nachweis.duktilitaet"
-        self.d_ausnutzung = grade_je_seite(basis, "x/d", "Erfüllungsgrad Duktilität",
+        self.d_ausnutzung = grade_je_seite(basis, "x/d", T("Erfüllungsgrad Duktilität"),
                                            duktilitaet.REFERENZ, analyse)
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          bezuege=analyse.grundbezuege(),
-                         titel=f"Duktilität – {analyse.name}",
+                         titel=T("Duktilität – {analyse.name}", analyse=analyse),
                          referenz=duktilitaet.REFERENZ, abschnitt=analyse.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll):
@@ -160,17 +161,17 @@ class SproedesVersagenQA(Richtungsnachweis):
     """``M_Rd(N = 0) >= M_Riss`` je Richtung."""
 
     THEMA = "Sprödes Versagen je Richtung"
-    LANGNAME = "Sprödes Versagen"
-    ART = "Riss"
+    LANGNAME = T("Sprödes Versagen")
+    ART = T("Riss")
 
     def __init__(self, analyse: Querschnittsanalyse) -> None:
         self.analyse = analyse
         basis = f"{analyse.id}.nachweis.sproede"
-        self.d_ausnutzung = grade_je_seite(basis, "Riss", "Erfüllungsgrad sprödes Versagen",
+        self.d_ausnutzung = grade_je_seite(basis, T("Riss"), T("Erfüllungsgrad sprödes Versagen"),
                                            SproedesVersagen.REFERENZ, analyse)
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          bezuege=analyse.grundbezuege() + rissbezuege(analyse),
-                         titel=f"Sprödes Versagen – {analyse.name}",
+                         titel=T("Sprödes Versagen – {analyse.name}", analyse=analyse),
                          referenz=SproedesVersagen.REFERENZ, abschnitt=analyse.abschnitt)
 
     def pruefe(self, e: Eingaben, p: Protokoll):
@@ -184,7 +185,7 @@ class SproedesVersagenQA(Richtungsnachweis):
             "Deviationsmoment.")
         protokoll_spannung_ungerissen(p, self.analyse.biegung)
         p.ansatz(r"M_{Rd}(N = 0) \ge M_{Riss} = f_{ct,eff} \cdot W",
-                 titel="Sprödes Versagen", referenz=SproedesVersagen.REFERENZ,
+                 titel=T("Sprödes Versagen"), referenz=SproedesVersagen.REFERENZ,
                  name="Bedingung gegen sprödes Versagen")
 
         brutto = bruttoquerschnitt(self.analyse, e.si_nach_id())
@@ -206,6 +207,6 @@ class SproedesVersagenQA(Richtungsnachweis):
             p.wert(M_Rd, titel="Biegewiderstand bei N = 0 in dieser Richtung")
             v = Vergleich(M_Riss, M_Rd)
             v.zeile(p, d_grad)
-            return Fallausgang(ausgang=v, begruendung="M_Rd bei N = 0 gegen das Rissmoment.")
+            return Fallausgang(ausgang=v, begruendung=T("M_Rd bei N = 0 gegen das Rissmoment."))
 
         return self.je_seite(p, eine_seite)

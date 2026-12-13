@@ -66,6 +66,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import M, MIO_MM3, MIO_MM4, MM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoff, mit_index
 from opencivil.querschnitt import geometrie as geo
@@ -172,7 +173,7 @@ def rissmoment_rechteck(*, h: float, b: float, f_ctm: float) -> RissmomentRechte
 
 def rissmoment_wert(basis: str, g: RissmomentRechteck) -> Wert:
     """Das Rissmoment -- die Einwirkung in Tabelle und Herleitung."""
-    return Zwischenwerte(basis).moment("M_Riss", "M_{Riss}", g.M_Riss, "Einwirkung")
+    return Zwischenwerte(basis).moment("M_Riss", "M_{Riss}", g.M_Riss, T("Einwirkung"))
 
 
 def protokoll_rissmoment_rechteck(
@@ -241,7 +242,7 @@ def protokoll_risskraft_platte(p: Protokoll, e: Eingaben, werte: Zwischenwerte, 
                  referenz=REFERENZ_DICKE)
     f_ct_eff = protokoll_zugfestigkeit(
         p, werte, k_t=g.k_t, f_ct_eff=g.f_ct_eff, h=h_eff, f_ctm=e["f_ctm"], teiler=1)
-    N_Riss = werte.kraft("N_Riss", "N_{Riss}", g.N_Riss, "Einwirkung")
+    N_Riss = werte.kraft("N_Riss", "N_{Riss}", g.N_Riss, T("Einwirkung"))
     p.formel(N_Riss, r"\frac{@h_eff}{2} \cdot @b \cdot @f_ct_eff",
              {"h_eff": h_eff, "b": e["b"], "f_ct_eff": f_ct_eff},
              titel="Risskraft der gezogenen Querschnittshälfte", referenz=referenz)
@@ -541,8 +542,8 @@ def protokoll_traegheit(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschnitt
 
 def protokoll_ecke(p: Protokoll, ecke: Ecke) -> None:
     """Welche Ecke zuerst reisst -- in der Zeichnung, mit ihrem Beton."""
-    p.text(f"Gezogenster Betonpunkt: y = {ecke.punkt[0]:g} mm, z = {ecke.punkt[1]:g} mm "
-           f"({ecke.stoff.name}).")
+    p.text(T("Gezogenster Betonpunkt: y = {ecke.punkt[0]:g} mm, z = {ecke.punkt[1]:g} mm "
+             "({ecke.stoff.name}).", ecke=ecke))
 
 
 def protokoll_widerstandsmoment(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschnitt,
@@ -605,8 +606,8 @@ def protokoll_vorspannung(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschni
     sigma_p = werte.spannung("sigma_p", r"\sigma_p", q.vorspannung_an(ecke),
                              "aus der Vorspannung, an der Ecke", stellen=2)
     traeg = lambda kurz, symbol, si, was: werte.wert(kurz, symbol, Groesse.aus_si(si, MIO_MM4), 1,
-                                                     f"{was} des Bruttoquerschnitts")
-    teile = {"N": N_p, "A": ein(v.A_id), "Iy": traeg("Iy", "I_y", q.I_y, "Trägheitsmoment um y"),
+                                                     T("{was} des Bruttoquerschnitts", was=was))
+    teile = {"N": N_p, "A": ein(v.A_id), "Iy": traeg("Iy", "I_y", q.I_y, T("Trägheitsmoment um y")),
              "z": werte.laenge("z", "z'", ecke.z, "Lage der Ecke, vom Schwerpunkt aus")}
     titel = "Spannung aus der Vorspannung an der Ecke"
     if q.biegung.einachsig:
@@ -617,8 +618,8 @@ def protokoll_vorspannung(p: Protokoll, werte: Zwischenwerte, q: Bruttoquerschni
              r"\frac{@N}{@A} - \frac{@My\,(@Iz \cdot @z - @Iyz \cdot @y)"
              r" + @Mz\,(@Iy \cdot @y - @Iyz \cdot @z)}{@Iy \cdot @Iz - @Iyz^{2}}",
              {**teile, "My": momente["y"], "Mz": momente["z"],
-              "Iz": traeg("Iz", "I_z", q.I_z, "Trägheitsmoment um z"),
-              "Iyz": traeg("Iyz", "I_{yz}", q.I_yz, "Deviationsmoment"),
+              "Iz": traeg("Iz", "I_z", q.I_z, T("Trägheitsmoment um z")),
+              "Iyz": traeg("Iyz", "I_{yz}", q.I_yz, T("Deviationsmoment")),
               "y": werte.laenge("y", "y'", ecke.y, "Lage der Ecke, vom Schwerpunkt aus")},
              titel=titel, referenz=REFERENZ_VORSPANNUNG)
     return sigma_p
@@ -755,7 +756,7 @@ def protokoll_risskraft_querschnitt(p: Protokoll, e: Eingaben, werte: Zwischenwe
                                  f"Betonfläche {stoff.name}"))
         glieder.append((flaeche, f_ct_eff))
     N_Riss = werte.kraft("N_Riss", "N_{Riss}",
-                         sum(A.groesse.si * f.groesse.si for A, f in glieder), "Einwirkung")
+                         sum(A.groesse.si * f.groesse.si for A, f in glieder), T("Einwirkung"))
     p.formel(N_Riss, " + ".join(f"@A{i} \\cdot @f{i}" for i in range(len(glieder))),
              {**{f"A{i}": A for i, (A, _) in enumerate(glieder)},
               **{f"f{i}": f for i, (_, f) in enumerate(glieder)}},

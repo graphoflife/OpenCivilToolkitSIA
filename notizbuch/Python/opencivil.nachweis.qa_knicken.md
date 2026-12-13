@@ -1,5 +1,5 @@
 ---
-erzeugt: 0e2afc4ec911
+erzeugt: f53daf1367b2
 art: modul
 tags: [modul]
 ---
@@ -87,6 +87,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.nachweis.knicken]]
 - [[opencivil.nachweis.querschnittsloeser]]

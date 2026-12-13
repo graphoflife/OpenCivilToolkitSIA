@@ -30,6 +30,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.querschnitt.gesetzwahl import Rechenwahl, Werkstoffsatz
 from opencivil.stahlbau import klasse as kl
@@ -127,8 +128,8 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
     """
     if zustaende:
         p.tabelle(
-            kopf=["Blech", "Tabelle", Mathe(r"c/t"), Mathe(r"\alpha"), Mathe(r"\psi"),
-                  Mathe(r"\text{Grenzen}\ 1 / 2 / 3"), "Klasse"],
+            kopf=[T("Blech"), T("Tabelle"), Mathe(r"c/t"), Mathe(r"\alpha"), Mathe(r"\psi"),
+                  Mathe(T(r"\text{{Grenzen}}\ 1 / 2 / 3")), T("Klasse")],
             zeilen=[_zeile(z) for z in zustaende], titel=titel, ausrichtung="llrrrrr")
     if freie:
         p.text("Gedrückt und frei gezeichnet: "
@@ -140,13 +141,15 @@ def klassen(p: Protokoll, zustaende: Sequence[Blechzustand], freie: Sequence[Tei
 def querschnittsklasse(p: Protokoll, wert: Wert, wer: str,
                        referenz: str = kl.REFERENZ_KLASSE) -> None:
     """Die Klasse des Querschnitts in die Herleitung -- mit dem, was sie bestimmt."""
-    p.wert(wert, titel=f"Querschnittsklasse – massgebend {wer}" if wer else "Querschnittsklasse",
+    p.wert(wert, titel=T("Querschnittsklasse – massgebend {wer}",
+                         wer=wer) if wer else T("Querschnittsklas"
+                                                                                "se"),
            referenz=referenz)
 
 
 def _zeile(z: Blechzustand) -> List:
     rohr = z.blech.halterung is Halterung.ROHR
-    tabelle = z.blech.halterung.tabelle.replace("Tabelle ", "")
+    tabelle = z.blech.halterung.tabelle.replace(T("Tabelle "), "")
     if z.frei and z.psi is not None and z.psi < 1.0:
         tabelle += ", freier Rand gedrückt"
     return [z.name, f"{tabelle}, D/t" if rohr else tabelle,
@@ -167,13 +170,13 @@ def breiten(p: Protokoll, wirksam: Sequence[Wirksam], titel: str) -> None:
         p.ansatz(r"\rho = \frac{\bar{\lambda}_p - 0.055\,(3 + \psi)}{\bar{\lambda}_p^2} \le 1",
                  titel="Im Kasten, hier im Rechteckrohr", referenz=kl.REFERENZ_KASTEN)
     p.tabelle(
-        kopf=["Blech", Mathe(r"b\ [\mathrm{mm}]"), Mathe(r"\psi"), Mathe("k"),
+        kopf=[T("Blech"), Mathe(r"b\ [\mathrm{mm}]"), Mathe(r"\psi"), Mathe("k"),
               Mathe(r"\bar{\lambda}_p"), Mathe(r"\rho"), Mathe(r"b_c\ [\mathrm{mm}]"),
               Mathe(r"b_{eff}\ [\mathrm{mm}]")],
         zeilen=[[w.zustand.name, Mathe(fest(w.zustand.blech.b, 1)), Mathe(fest(w.psi, 2)),
                  Mathe(fest(w.k, 3)), Mathe(fest(w.lambda_p, 3)), Mathe(fest(w.rho, 3)),
                  Mathe(fest(w.b_c, 1)), Mathe(fest(w.b_eff, 1))] for w in wirksam],
         titel=titel, ausrichtung="lrrrrrrr")
-    p.annahme("Der wirksame Querschnitt entsteht in einem Schritt aus den Spannungen des "
-              "Bruttoquerschnitts; je Blech fällt ein Streifen der gedrückten Zone weg, beim "
-              "einseitig gehaltenen am freien Ende – nach Vorgabe, nicht nachgeschlagen.")
+    p.annahme(T("Der wirksame Querschnitt entsteht in einem Schritt aus den Spannungen des "
+                "Bruttoquerschnitts; je Blech fällt ein Streifen der gedrückten Zone weg, beim "
+                "einseitig gehaltenen am freien Ende – nach Vorgabe, nicht nachgeschlagen."))

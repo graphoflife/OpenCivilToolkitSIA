@@ -34,6 +34,7 @@ from typing import Any, Dict, List, Optional, Sequence
 from opencivil.core.berechnung import Ausfuehrung, Eingabebezug, Eingaben
 from opencivil.core.nachweis import Fallbefund, Teilnachweis, grad_def
 from opencivil.core.protokoll import Protokoll
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef
 from opencivil.querschnitt.platte import Bewehrungslage, Richtung
 
@@ -78,7 +79,9 @@ class Lagennachweis(Teilnachweis):
             l.nummer: grad_def(
                 f"{basis}.lage{l.nummer}.erfuellungsgrad",
                 rf"\alpha_{{eff,{self.KUERZEL},{l.nummer}{',' + r if r else ''}}}",
-                f"Erfüllungsgrad {self.BENENNUNG} – {l.nummer}. Lage{' ' + r if r else ''}",
+                T("Erfüllungsgrad {benennung} – {n}. Lage {r}", benennung=self.BENENNUNG,
+                  n=l.nummer, r=r) if r else
+                T("Erfüllungsgrad {benennung} – {n}. Lage", benennung=self.BENENNUNG, n=l.nummer),
                 self.REFERENZ)
             for l in self.lagen}
         alle = list(bezuege)
@@ -120,7 +123,7 @@ class Lagennachweis(Teilnachweis):
         return self.je_teil(p, self.lagen, ein_teil, befund=Fallbefund())
 
     def teilname(self, lage: Bewehrungslage) -> str:
-        return f"{lage.nummer}. Lage"
+        return T("{lage.nummer}. Lage", lage=lage)
 
     def grad_des_teils(self, lage: Bewehrungslage) -> WertDef:
         return self.d_ausnutzung[lage.nummer]

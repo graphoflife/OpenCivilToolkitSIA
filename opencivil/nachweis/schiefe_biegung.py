@@ -42,6 +42,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import KN, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import WertDef
 from opencivil.nachweis.lastfallnachweis import ansatz_erfuellungsgrad
 from opencivil.querschnitt.analyse import Lastfall, Querschnittsanalyse
@@ -123,7 +124,7 @@ class SchiefeBiegung(Nachweis):
     #: bei der Platte, gegen den Dehnungsfaecher statt gegen eine Handrechnung.
     #: In der Zusammenfassung heisst er wie dort.
     THEMA = "Schiefe Biegung"
-    LANGNAME = "Biegung und Normalkraft"
+    LANGNAME = T("Biegung und Normalkraft")
     ART = "M-N"
 
     def __init__(self, analyse: Querschnittsanalyse, lastfaelle: Sequence[Lastfall],
@@ -135,13 +136,13 @@ class SchiefeBiegung(Nachweis):
 
         basis = f"{analyse.id}.nachweis.mn"
         self.d_ausnutzung = grade_je_fall(basis, self.lastfaelle, "eff",
-                                          "Erfüllungsgrad Biegung und Normalkraft",
+                                          T("Erfüllungsgrad Biegung und Normalkraft"),
                                           "SIA 262:2025, 4.3.2.3")
         self.d_eckwerte = {
             "N_Rd_zug": WertDef(f"{basis}.N_Rd_zug", "N_{Rd}^{+}", KN,
-                                "Grösste aufnehmbare Zugkraft", stellen=1),
+                                T("Grösste aufnehmbare Zugkraft"), stellen=1),
             "N_Rd_druck": WertDef(f"{basis}.N_Rd_druck", "N_{Rd}^{-}", KN,
-                                  "Grösste aufnehmbare Druckkraft", stellen=1),
+                                  T("Grösste aufnehmbare Druckkraft"), stellen=1),
         }
         bezuege = list(analyse.grundbezuege())
         if laengszug is not None:
@@ -152,7 +153,7 @@ class SchiefeBiegung(Nachweis):
             basis,
             ausgaben=list(self.d_ausnutzung.values()) + list(self.d_eckwerte.values()),
             bezuege=bezuege,
-            titel=f"Biegung und Normalkraft – {analyse.name}",
+            titel=T("Biegung und Normalkraft – {analyse.name}", analyse=analyse),
             referenz="SIA 262:2025, 4.3.2.3",
             abschnitt=analyse.abschnitt,
         )
@@ -166,10 +167,10 @@ class SchiefeBiegung(Nachweis):
 
         zug, druck = q.normalkraft_grenzen()
         werte = Zwischenwerte(self.id)
-        p.tabelle(kopf=["Grenze", "Wert"], zeilen=[
+        p.tabelle(kopf=[T("Grenze"), T("Wert")], zeilen=[
             ["reiner Zug, gleichmässig", Mathe(f"N_{{Rd}}^{{+}} = {zug / 1e3:.1f}\\,\\mathrm{{kN}}")],
             ["reiner Druck, gleichmässig", Mathe(f"N_{{Rd}}^{{-}} = {druck / 1e3:.1f}\\,\\mathrm{{kN}}")],
-        ], titel="Reine Normalkraft", ausrichtung="lr")
+        ], titel=T("Reine Normalkraft"), ausrichtung="lr")
         ergebnis = {
             self.d_eckwerte["N_Rd_zug"].id: Groesse.aus_si(zug, KN),
             self.d_eckwerte["N_Rd_druck"].id: Groesse.aus_si(druck, KN),
@@ -220,7 +221,7 @@ class SchiefeBiegung(Nachweis):
                                             grenze))
             v.zeile(p, d_grad)
             return (self.urteil(d_grad, fall.name, v,
-                                "Reine Normalkraft: gegen die gleichmässige Dehnung."),
+                                T("Reine Normalkraft: gegen die gleichmässige Dehnung.")),
                     Fallergebnis(fall, N, M_y, M_z, None, ausgang=v, ohne_bruch=OHNE_MOMENT))
 
         M_Ed = werte.moment("M_Ed", "M_{Ed}", moment)
@@ -257,7 +258,7 @@ class SchiefeBiegung(Nachweis):
         v = Vergleich(M_Ed, M_Rd)
         v.zeile(p, d_grad)
         return (self.urteil(d_grad, fall.name, v,
-                            f"Bei N_Ed = {N / 1e3:.1f} kN, in der Richtung des Moments."),
+                            T("Bei N_Ed = {n:.1f} kN, in der Richtung des Moments.", n=N / 1000.0)),
                 Fallergebnis(fall, N, M_y, M_z, punkt, ausgang=v))
 
     # -- Mitschrift ----------------------------------------------------------------
@@ -290,8 +291,8 @@ class SchiefeBiegung(Nachweis):
             zeilen.append(["N (nachgewiesen)", Mathe(fest(N / 1e3, 1)), "kN"])
             zeilen += [[f"M_{a} (nachgewiesen)", Mathe(fest(m / 1e3, 1)), "kNm"]
                        for a, m in momente(M_y, M_z)]
-        p.tabelle(kopf=["Einwirkung", "Wert", ""], zeilen=zeilen,
-                  titel="Einwirkung", ausrichtung="lrl")
+        p.tabelle(kopf=[T("Einwirkung"), T("Wert"), ""], zeilen=zeilen,
+                  titel=T("Einwirkung"), ausrichtung="lrl")
 
     def _protokoll_bruchzustand(self, p: Protokoll, werte: Zwischenwerte, q: Querschnitt,
                                 punkt: Bruchpunkt, herkunft: Sequence[Bewehrungselement]) -> None:
@@ -338,7 +339,7 @@ class SchiefeBiegung(Nachweis):
                            Mathe(spanne(eps, lambda x: fest(x * 1e3, 2))),
                            Mathe(spanne(sig, lambda x: fest(x / 1e6, 0)))])
         p.tabelle(
-            kopf=["Teil", Mathe(r"F\ [\mathrm{kN}]"), Mathe(r"y\ [\mathrm{mm}]"),
+            kopf=[T("Teil"), Mathe(r"F\ [\mathrm{kN}]"), Mathe(r"y\ [\mathrm{mm}]"),
                   Mathe(r"z\ [\mathrm{mm}]"), Mathe(r"\varepsilon\ [\text{‰}]"),
                   Mathe(r"\sigma\ [\mathrm{N/mm^2}]")],
             zeilen=zeilen, ausrichtung="lrrrrr",

@@ -42,6 +42,7 @@ from opencivil.core.einheiten import CM3, MIO_MM4, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lastfallnachweis import (
     Lastfallnachweis, ansatz_erfuellungsgrad, einwirkungstabelle, nur_normalkraft,
@@ -119,8 +120,8 @@ def biegung_belastet(biegung: Biegung, fall: Lastfall) -> bool:
 class StahlBiegungQA(Lastfallnachweis):
     """Biegung und Normalkraft eines Stahlquerschnitts, je Lastfall -- siehe Dateikopf."""
 
-    THEMA = "Stahlquerschnitt"
-    LANGNAME = "Biegung und Normalkraft"
+    THEMA = T("Stahlquerschnitt")
+    LANGNAME = T("Biegung und Normalkraft")
     ART = "M-N"
     KURZ = "stahl"
 
@@ -165,8 +166,8 @@ class StahlBiegungQA(Lastfallnachweis):
             "bei denen (54) gerade aufgeht. Dann der Widerstand nach der Klasse – plastisch, "
             "elastisch nach (54) oder am wirksamen Querschnitt nach (60). Die Normalkraft "
             "bleibt, das Moment wächst in seiner Richtung, bis der Widerstand erreicht ist.")
-        p.annahme("Die Klasse je Lastfall aus diesen beiden Zuständen – nach Vorgabe, nicht "
-                  "nachgeschlagen: die Norm sagt nicht, bei welcher Laststufe α und ψ gelten.")
+        p.annahme(T("Die Klasse je Lastfall aus diesen beiden Zuständen – nach Vorgabe, nicht "
+                    "nachgeschlagen: die Norm sagt nicht, bei welcher Laststufe α und ψ gelten."))
         ansatz_erfuellungsgrad(p)
         linear = (r"\frac{|N_{Ed}|}{N_{Rd}} + \frac{|\lambda M_{y,Ed} + e_z N_{Ed}|}{M_{y,Rd}} + "
                   r"\frac{|\lambda M_{z,Ed} + e_y N_{Ed}|}{M_{z,Rd}} \le 1")
@@ -215,7 +216,7 @@ class StahlBiegungQA(Lastfallnachweis):
                                w.N_zug if zug else -w.N_druck)
             p.wert(N_Rd, titel=f"{'Zug' if zug else 'Druck'}widerstand, {self._wie(sw)}",
                    referenz="SIA 263:2013, 5.1.2.1, (38)")
-        return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd), begruendung="Reine Normalkraft.")
+        return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd), begruendung=T("Reine Normalkraft."))
 
     @staticmethod
     def _wie(sw: Stahlwerte) -> str:
@@ -232,7 +233,7 @@ class StahlBiegungQA(Lastfallnachweis):
             N_Rd = werte.kraft("N_Rd", "N_{Rd}^{+}" if zug else "N_{Rd}^{-}",
                                x.elastisch.N_zug if zug else -x.elastisch.N_druck)
             return Fallausgang(ausgang=Vergleich(N_Ed, N_Rd),
-                               begruendung="N_Ed jenseits der reinen Normalkraft.")
+                               begruendung=T("N_Ed jenseits der reinen Normalkraft."))
         p.erklaerung(
             "Plastisch, Klasse 1 oder 2: jeder Teil ganz gezogen oder ganz gedrückt, getrennt an "
             "einer geraden Nulllinie – ein Spannungszustand im Gleichgewicht, der nirgends f_y "
@@ -243,8 +244,8 @@ class StahlBiegungQA(Lastfallnachweis):
                      titel="Kräfte im plastischen Zustand – je Teil und Zone, mit f_y je "
                            "Baustahl", referenz=wd.REFERENZ_PLASTISCH)
         return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
-                           begruendung=f"Plastisch, Klasse {x.klasse}, bei N_Ed = "
-                                       f"{x.N / 1e3:.1f} kN.")
+                           begruendung=T("Plastisch, Klasse {x.klasse}, bei N_Ed = {x_n:.1f} kN.",
+                                         x=x, x_n=x.N / 1000.0))
 
     # -- (54) und (60) -----------------------------------------------------------------------
 
@@ -314,14 +315,17 @@ class StahlBiegungQA(Lastfallnachweis):
             nur_normalkraft(p, links, 1.0 / x.alpha_N, referenz)
             R = werte.kraft("N_Rd_lin", r"N_{Ed}/(\ldots)", x.N * x.alpha_N)
             return Fallausgang(ausgang=Vergleich(N_Ed, R),
-                               begruendung=f"Klasse {x.klasse}: schon N_Ed allein überschreitet "
-                                           f"{'(60)' if vier else '(54)'}.")
+                               begruendung=T("Klasse {x.klasse}: schon N_Ed allein überschreitet "
+                                             "{if_vier_else}.",
+                                             x=x, if_vier_else='(60)' if vier else '(54)'))
         p.gleichung(rf"{links} = 1 \quad\Rightarrow\quad \lambda = {fest(faktor, 3)}",
                     titel="Wie weit das Moment wachsen darf", referenz=referenz)
         M_Rd = richtungswiderstand(p, werte, M_Ed, faktor)
         return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
-                           begruendung=f"Klasse {x.klasse}, {'(60)' if vier else '(54)'}, "
-                                       f"bei N_Ed = {x.N / 1e3:.1f} kN.")
+                           begruendung=T("Klasse {x.klasse}, {if_vier_else}, bei N_Ed = {x_n:.1f}"
+                                         " kN.",
+                                         x=x, if_vier_else='(60)' if vier else '(54)', x_n=x.N /
+                                         1000.0))
 
 
 def minderung(p: Protokoll, werte: Zwischenwerte, kraefte: Sequence[wd.Querkraft],
@@ -332,7 +336,7 @@ def minderung(p: Protokoll, werte: Zwischenwerte, kraefte: Sequence[wd.Querkraft
             continue
         kurz = "V" if q.resultierend else f"V_{q.richtung}"
         V_Ed = werte.kraft(f"{kurz}_Ed", q.symbol("Ed"), abs(q.V_Ed), "Querkraft, Betrag")
-        V_Rd = werte.kraft(f"{kurz}_Rd", q.symbol("Rd"), q.V_Rd, "Querkraftwiderstand")
+        V_Rd = werte.kraft(f"{kurz}_Rd", q.symbol("Rd"), q.V_Rd, T("Querkraftwiderstand"))
         if q.gewicht == 0.0:
             p.text(f"{q.name.capitalize()}: {V_Ed.formatiert()} kN ≤ 0.5 · "
                    f"{V_Rd.formatiert()} kN – sie mindert nichts.")
@@ -347,9 +351,9 @@ def minderung(p: Protokoll, werte: Zwischenwerte, kraefte: Sequence[wd.Querkraft
         namen = sorted({f"{stahl.teile[i].flaeche.name}: {blech}" for i, blech in abgemindert.weg})
         p.text("Gemindert: " + ", ".join(namen) + ". Ein Teil eines Blechs zählt mit "
                "1 − ρ; in den Tabellen steht, was die Querkraft nimmt, mit negativer Kraft.")
-        p.annahme("Dieselbe Minderung für jedes Profil und jede Richtung, auch für die "
-                  "Normalkraft, und in den Klassen 3 und 4 statt der Vergleichsspannung – "
-                  "nach Vorgabe, nicht nachgeschlagen.")
+        p.annahme(T("Dieselbe Minderung für jedes Profil und jede Richtung, auch für die "
+                    "Normalkraft, und in den Klassen 3 und 4 statt der Vergleichsspannung – nach "
+                    "Vorgabe, nicht nachgeschlagen."))
 
 
 def krafttabelle(p: Protokoll, werte: Zwischenwerte, bloecke: Sequence[Block],
@@ -371,7 +375,7 @@ def krafttabelle(p: Protokoll, werte: Zwischenwerte, bloecke: Sequence[Block],
         p.text(f"Nulllinien, beide mit {richtung}: " + "; ".join(
             f"{wo} gezogen, wo n_y y + n_z z > {l.v:.1f} mm" for wo, l in linien) + ".")
     p.tabelle(
-        kopf=["Teil", "Zone", Mathe(r"F\ [\mathrm{kN}]"), Mathe(r"y\ [\mathrm{mm}]"),
+        kopf=[T("Teil"), T("Zone"), Mathe(r"F\ [\mathrm{kN}]"), Mathe(r"y\ [\mathrm{mm}]"),
               Mathe(r"z\ [\mathrm{mm}]")],
         zeilen=[[f"{namen[b.teil]}{', ' + b.was if b.was else ''}", b.zone,
                  Mathe(fest(b.F / 1e3, 1)), Mathe(fest(b.punkt[0], 1)),
@@ -439,8 +443,8 @@ def _achse(seite: Zugseite) -> str:
 class StahlQuerkraftQA(Lastfallnachweis):
     """Die Querkraft eines Stahlquerschnitts, je Lastfall -- siehe Dateikopf."""
 
-    THEMA = "Stahlquerschnitt"
-    LANGNAME = "Querkraft"
+    THEMA = T("Stahlquerschnitt")
+    LANGNAME = T("Querkraft")
     ART = "V"
     KURZ = "stahl_v"
     ZEICHEN = "V"
@@ -484,4 +488,4 @@ class StahlQuerkraftQA(Lastfallnachweis):
             v.bedingung(p, titel=q.name.capitalize())
             if massgebend is None or v.grad < massgebend.grad:
                 massgebend = v
-        return Fallausgang(ausgang=massgebend, begruendung="Je Richtung gegen V_Rd der Profile.")
+        return Fallausgang(ausgang=massgebend, begruendung=T("Je Richtung gegen V_Rd der Profile."))

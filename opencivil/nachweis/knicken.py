@@ -110,6 +110,7 @@ from opencivil.core.nachweis import (
 from opencivil.core.einheiten import KN, KNM, M, Groesse
 from opencivil.core.latex import Mathe, angabe, bedingung
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.suche import ILLINOIS, Suche
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.nachweis.biegung_normalkraft import Linienquelle
@@ -145,14 +146,16 @@ WIDERSTAND = Rechenwahl(arten=Rechenarten.alle(Rechenart.BLOCK))
 #: und schrieb sie ab.
 HILFE = {
     "zeilen": [
-        ["Weg", "verformtes System: e_0d + e_1d + e_2d, iteriert über die Krümmung"],
-        ["N_Rd", "grösste Druckkraft mit Gleichgewichtslage"],
-        ["Verformung", f"e_2d immer {VERFORMUNG.arten.vorgabe.kurz}; φ und Werte nach Wahl, "
-                       f"Vorgabe {VERFORMUNG.saetze.vorgabe.mit_kennwerten}"],
-        ["Widerstand", "Rechenwahl für N_Rd(M_Ed = N_Ed·e_tot), ohne Handrechnung; Vorgabe "
-                       f"{WIDERSTAND.arten.vorgabe.kurz}, {WIDERSTAND.saetze.vorgabe.kurz}"],
-        ["φ", f"je Wahl, nur {Rechenart.PARABEL.kurz} → E_c,eff = E_cd / (1 + φ) in der "
-              "Verformung, E_cm / (1 + φ) im Widerstand"],
+        ["Weg", T("verformtes System: e_0d + e_1d + e_2d, iteriert über die Krümmung")],
+        ["N_Rd", T("grösste Druckkraft mit Gleichgewichtslage")],
+        [T("Verformung"), T("e_2d immer {VERFORMUNG.arten.vorgabe.kurz}; φ und Werte nach Wahl, "
+                         "Vorgabe {VERFORMUNG.saetze.vorgabe.mit_kennwerten}",
+                         VERFORMUNG=VERFORMUNG)],
+        [T("Widerstand"), T("Rechenwahl für N_Rd(M_Ed = N_Ed·e_tot), ohne Handrechnung; Vorgabe "
+                         "{WIDERSTAND.arten.vorgabe.kurz}, {WIDERSTAND.saetze.vorgabe.kurz}",
+                         WIDERSTAND=WIDERSTAND)],
+        ["φ", T("je Wahl, nur {Rechenart.PARABEL.kurz} → E_c,eff = E_cd / (1 + φ) in der "
+                 "Verformung, E_cm / (1 + φ) im Widerstand", Rechenart=Rechenart)],
     ],
     "formel": "α_eff = N_Rd / |N_Ed|",
 }
@@ -196,10 +199,10 @@ def verformungswahl(wahl: Rechenwahl) -> Rechenwahl:
 KRIECHEN = {
     "ohne": ("Ohne Kriechen gerechnet, φ = 0: SIA 262:2025, 4.3.7.2 verlangt beim Druckglied "
              "Kriechen und Schwinden – φ = 0 heisst, die Last wirkt nur kurz."),
-    "mit": (f"Die Kriechzahl φ ist eine Annahme, Vorgabe {KRIECHZAHL:g}: sie hängt von Feuchte, Abmessungen, "
-            "Betonfestigkeit und dem Alter bei Belastung ab (SIA 262:2025, 3.1.2.5.1; "
-            "3.1.2.6.2, (13)) – prüfen, ob sie zum Bauteil passt. Das Schwinden rechnet das "
-            "Werkzeug nicht."),
+    "mit": (T("Die Kriechzahl φ ist eine Annahme, Vorgabe {KRIECHZAHL:g}: sie hängt von Feuchte, "
+              "Abmessungen, Betonfestigkeit und dem Alter bei Belastung ab (SIA 262:2025, "
+              "3.1.2.5.1; 3.1.2.6.2, (13)) – prüfen, ob sie zum Bauteil passt. Das Schwinden "
+              "rechnet das Werkzeug nicht.", KRIECHZAHL=KRIECHZAHL)),
 }
 
 
@@ -374,7 +377,7 @@ class Knickverfahren(Teilnachweis):
     der Querschnitt das Moment zweiter Ordnung aufnimmt.
     """
 
-    THEMA = "Knicken"
+    THEMA = T("Knicken")
     ART = "K"
 
     def protokoll_kriechen(self, p: Protokoll) -> None:
@@ -411,7 +414,7 @@ class Knickverfahren(Teilnachweis):
         rechnet und nur wissen muss, ob es aufgeht.
         """
         basis = f"{bauteil.id}.nachweis.knicken"
-        self.d_ausnutzung = grade_je_fall(basis, self.faelle, "eff,K", "Erfüllungsgrad Knicken",
+        self.d_ausnutzung = grade_je_fall(basis, self.faelle, "eff,K", T("Erfüllungsgrad Knicken"),
                                           REFERENZ)
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()), bezuege=bezuege,
                          befunde=befunde, titel=f"Knicknachweis – {bauteil.name}",
@@ -424,7 +427,7 @@ class Knickverfahren(Teilnachweis):
         return f"M_{{{self.widerstand.index}}}(N_{{Ed}})"
 
     def _falltitel(self, fall: Knickfall) -> str:
-        return f"Knicken – {fall.name}"
+        return T("Knicken – {fall.name}", fall=fall)
 
     # -- Rechnen ------------------------------------------------------------
 
@@ -475,9 +478,9 @@ class Knickverfahren(Teilnachweis):
         erg.begruendung = self._begruendung(erg, bei_N_Ed)
         if not bei_N_Ed.stabil:
             erg.hinweis = (
-                f"N_Ed = {fall.N_Ed.formatiert(1, KN)} kN: keine Gleichgewichtslage "
-                f"→ knickt. N_{self.widerstand.index} = grösste Druckkraft, bei der "
-                f"der Stab steht.")
+                T("N_Ed = {fall_n_ed_formatiert_kn} kN: keine Gleichgewichtslage → knickt. "
+                  "N_{self.widerstand.index} = grösste Druckkraft, bei der der Stab steht.",
+                  fall_n_ed_formatiert_kn=fall.N_Ed.formatiert(1, KN), self=self))
         return erg
 
     def _begruendung(self, erg: Knickergebnis, gg: Gleichgewicht) -> str:
@@ -487,10 +490,12 @@ class Knickverfahren(Teilnachweis):
                   f"|N_Ed| = {abs(erg.fall.N_Ed.si) / 1e3:.1f} kN.")
         if not gg.stabil:
             return f"Ausmitte läuft nicht ein → knickt. {grenze}"
-        return (f"Stabil nach {len(gg.schritte)} Durchläufen: "
-                f"e_0d + e_1d + e_2d = {erg.e_0d * 1e3:.1f} + {erg.e_1d * 1e3:.1f} "
-                f"+ {erg.e_2d * 1e3:.1f} mm → M_Ed,II = {erg.M_ges / 1e3:.1f} kNm, "
-                f"M_{idx} = {erg.M_Rd / 1e3:.1f} kNm. {grenze}")
+        return (T("Stabil nach {len_gg_schritte} Durchläufen: e_0d + e_1d + e_2d = {erg_e_0d:.1f}"
+                  " + {erg_e_1d:.1f} + {erg_e_2d:.1f} mm → M_Ed,II = {erg_m_ges:.1f} kNm, M_{idx}"
+                  " = {erg_m_rd:.1f} kNm. {grenze}",
+                  len_gg_schritte=len(gg.schritte), erg_e_0d=erg.e_0d * 1000.0, erg_e_1d=erg.e_1d *
+                  1000.0, erg_e_2d=erg.e_2d * 1000.0, erg_m_ges=erg.M_ges /
+                  1000.0, idx=idx, erg_m_rd=erg.M_Rd / 1000.0, grenze=grenze))
 
     # -- Gleichgewicht bei einer Probekraft ---------------------------------
 
@@ -592,18 +597,18 @@ class Knickverfahren(Teilnachweis):
         Vorzeichen neben seiner Einwirkung liest sich wie ein Fehler.
         """
         return Zwischenwerte(f"{self.id}.{erg.fall.kennung}").kraft(
-            "N_Ed", "N_{Ed}", abs(erg.fall.N_Ed.si), "Einwirkung")
+            "N_Ed", "N_{Ed}", abs(erg.fall.N_Ed.si), T("Einwirkung"))
 
     def _n_rd(self, erg: Knickergebnis) -> Wert:
         """Die Grenzkraft -- der Widerstand in Tabelle und Herleitung."""
         return Zwischenwerte(f"{self.id}.{erg.fall.kennung}").kraft(
-            "N_Rd", f"N_{{{self.widerstand.index},K}}", erg.N_Rd, "Widerstand")
+            "N_Rd", f"N_{{{self.widerstand.index},K}}", erg.N_Rd, T("Widerstand"))
 
     # -- Mitschrift ---------------------------------------------------------
 
     def _protokoll_verfahren(self, p: Protokoll) -> None:
         """Was jeder Knicknachweis vorweg schreibt: das Verfahren und seine Ausmitten."""
-        p.titel("Knicken")
+        p.titel(T("Knicken"))
         p.erklaerung(
             "Nachgewiesen wird am verformten System. Die Ausmitte zweiter "
             "Ordnung hängt von der Krümmung ab, die Krümmung vom Moment und "
@@ -654,7 +659,7 @@ class Knickverfahren(Teilnachweis):
                  r"\min\left[\max\left(\frac{0.01}{\sqrt{@l}};\ \frac{1}{300}\right);\ "
                  r"\frac{1}{200}\right]",
                  {"l": werte.wert("l", "l", fall.laenge, 2)},
-                 titel="Schiefstellung", referenz="SIA 262:2025, 4.1.3.2.3, (17)",
+                 titel=T("Schiefstellung"), referenz="SIA 262:2025, 4.1.3.2.3, (17)",
                  empirisch={"l": M})
         p.formel(werte.laenge("e_0d", "e_{0d}", erg.e_0d),
                  r"\max\left(\frac{@d}{30};\ \frac{@alpha_i \cdot @l_cr}{2}\right)",
@@ -845,7 +850,7 @@ class Knicken(Knickverfahren):
 
     def _protokoll_geteilt(self, p: Protokoll) -> None:
         """Mit der Linie der Tragsicherheit: was das Knicken waehlt und woher sein Widerstand kommt."""
-        p.titel("Widerstand", ebene=3)
+        p.titel(T("Widerstand"), ebene=3)
         protokoll_rechenwahl(p, self.widerstand, f"{self.id}.widerstand",
                              self.querschnitt.baustoffe, titel="Rechenwahl – Widerstand (N_Rd)")
         p.text("Dieselbe Wahl wie die Tragsicherheit: der Momentenwiderstand bei "
@@ -854,7 +859,7 @@ class Knicken(Knickverfahren):
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, *, eps_c2d: float,
                           verdraengt: bool, suche: Suche) -> None:
         self._protokoll_verfahren(p)
-        p.titel("Verformung", ebene=3)
+        p.titel(T("Verformung"), ebene=3)
         wahl, basis = self.verformung, f"{self.id}.verformung"
         beton = self.querschnitt.beton
         phi = protokoll_rechenwahl(p, wahl, basis, self.querschnitt.baustoffe,

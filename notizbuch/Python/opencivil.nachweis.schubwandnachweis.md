@@ -1,5 +1,5 @@
 ---
-erzeugt: 799a57283b44
+erzeugt: d16554b2bd69
 art: modul
 tags: [modul]
 ---
@@ -124,7 +124,7 @@ class Schubwandnachweis(Nachweis)
 
 Querkraft und Torsion, je Lastfall auf die Schubwaende verteilt.
 
-- `THEMA = 'Querkraft und Torsion'`
+- `THEMA = T('Querkraft und Torsion')`
 - `ART = 'V+T'`
 
 #### Schubwandnachweis.pruefe
@@ -168,6 +168,7 @@ geneigten Glieder und ihr Moment um den Schwerpunkt.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.analyse]]
 - [[opencivil.querschnitt.biegung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 053fc5d3c4d2
+erzeugt: 61ae2b6fecef
 art: modul
 tags: [modul]
 ---
@@ -130,6 +130,7 @@ def rechne(self, e: Eingaben, p: Protokoll) -> Dict[str, Groesse]
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.holzbau.gleichungen]]
 - [[opencivil.holzbau.querschnitt]]

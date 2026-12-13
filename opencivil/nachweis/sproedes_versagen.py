@@ -41,6 +41,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.nachweis import Fallausgang, Vergleich
 from opencivil.core.latex import angabe, bedingung
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lagennachweis import Lagennachweis
 from opencivil.nachweis.rissgroessen import (
@@ -71,10 +72,10 @@ class SproedesVersagen(Lagennachweis):
     Rückverfolgung sie zeigt.
     """
 
-    THEMA = "Sprödes Versagen"
+    THEMA = T("Sprödes Versagen")
     ART = "SV"
     KUERZEL = "SV"
-    BENENNUNG = "sprödes Versagen"
+    BENENNUNG = T("sprödes Versagen")
     REFERENZ = "SIA 262:2025, 4.3.1.2"
 
     def __init__(
@@ -89,7 +90,8 @@ class SproedesVersagen(Lagennachweis):
         super().__init__(
             querschnitt, gewaehlt, richtung=richtung,
             basis=f"{querschnitt.id}.nachweis.sproede.{richtung.value}",
-            titel=f"Sprödes Versagen {richtung.beschriftung} – {querschnitt.name}",
+            titel=T("Sprödes Versagen {richtung.beschriftung} – {querschnitt.name}",
+                    richtung=richtung, querschnitt=querschnitt),
             bezuege=[
                 Eingabebezug("h", querschnitt.id_von("h")),
                 Eingabebezug("b", querschnitt.id_breite(richtung)),
@@ -125,12 +127,12 @@ class SproedesVersagen(Lagennachweis):
         nummer, r = erg.lage.nummer, self.richtung.value
         return Zwischenwerte(f"{self.id}.lage{nummer}").moment(
             "M_Rd", rf"M_{{{self.mn.wahl.index},{r}}}(N_{{Ed}} = 0)_{{{nummer}}}", erg.M_Rd,
-            "Widerstand")
+            T("Widerstand"))
 
     # -- Mitschrift ---------------------------------------------------------
 
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben, groessen: RissmomentRechteck) -> None:
-        p.titel(f"Sprödes Versagen – {self.richtung.beschriftung}")
+        p.titel(T("Sprödes Versagen – {self.richtung.beschriftung}", self=self))
         p.erklaerung(
             "Ein zu schwach bewehrter Querschnitt reisst und versagt im selben "
             "Augenblick. Nachgewiesen wird deshalb, dass der bewehrte "
@@ -143,7 +145,7 @@ class SproedesVersagen(Lagennachweis):
                        ansatz: Tuple[RissmomentRechteck, Wert]) -> None:
         nummer = erg.lage.nummer
         r = self.richtung.value
-        p.titel(f"Sprödes Versagen – {nummer}. Lage {r}", ebene=3)
+        p.titel(T("Sprödes Versagen – {nummer}. Lage {r}", nummer=nummer, r=r), ebene=3)
 
         v = erg.ausgang
         p.gleichung(bedingung(angabe(v.widerstand), r"\ge", angabe(v.einwirkung), v.erfuellt),

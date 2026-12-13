@@ -1,5 +1,5 @@
 ---
-erzeugt: 4504b9931353
+erzeugt: 0e6a77e2dd1a
 art: modul
 tags: [modul]
 ---
@@ -154,10 +154,10 @@ Ob er ueberhaupt gefuehrt wird, entscheidet ein einziger Schalter am
 Querschnitt; welche Lagen er ansieht, sagt der Aufbau, und wie tief die
 Druckzone reichen darf, der Beiwert `beiwert` mit dem Stahl der Lage.
 
-- `THEMA = 'Duktilität'`
+- `THEMA = T('Duktilität')`
 - `ART = 'D'`
 - `KUERZEL = 'D'`
-- `BENENNUNG = 'Duktilität'`
+- `BENENNUNG = T('Duktilität')`
 - `REFERENZ = REFERENZ`
 
 #### Duktilitaet.ansatz
@@ -215,6 +215,7 @@ Symbolen da, die Fassung mit Zahlen und Einheiten entsteht daraus.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.betonstahl]]

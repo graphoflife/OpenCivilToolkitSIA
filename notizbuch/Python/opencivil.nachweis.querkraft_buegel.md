@@ -1,5 +1,5 @@
 ---
-erzeugt: 864ed3fcf3b8
+erzeugt: 1c3aaa107fa4
 art: modul
 tags: [modul]
 ---
@@ -223,6 +223,7 @@ nur, was es auch herleitet.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.querkraft]]
 - [[opencivil.querschnitt.fachwerk]]

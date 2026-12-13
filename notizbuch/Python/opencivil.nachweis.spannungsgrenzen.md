@@ -1,5 +1,5 @@
 ---
-erzeugt: 0cf462b646c8
+erzeugt: d559485d1add
 art: modul
 tags: [modul]
 ---
@@ -227,8 +227,8 @@ Aufbau fragt [[opencivil.nachweis.spannungsgrenzen#GrenzeGegenFliessen.gilt_bei|
 - `idteil = 'spannung'`
 - `symbolteil = '\\sigma'`
 - `art = 'σ_s'`
-- `langname = 'Risse: Häufige Lastfälle'`
-- `thema = 'Stahlspannung gegen Fliessen'`
+- `langname = T('Risse: Häufige Lastfälle')`
+- `thema = T('Stahlspannung gegen Fliessen')`
 - `einwirkung = 'häufiger'`
 - `lastindex = 'häufig'`
 - `fallwort = 'Häufiger Lastfall'`
@@ -285,8 +285,8 @@ Querschnitt je Stab den eigenen.
 - `idteil = 'spannung_riss'`
 - `symbolteil = '\\sigma,w'`
 - `art = 'σ_s,w'`
-- `langname = 'Risse: Quasi-ständige Lastfälle'`
-- `thema = 'Stahlspannung aus Rissbreite'`
+- `langname = T('Risse: Quasi-ständige Lastfälle')`
+- `thema = T('Stahlspannung aus Rissbreite')`
 - `einwirkung = 'quasi-ständiger'`
 - `lastindex = '\\text{quasi-ständig}'`
 - `fallwort = 'Quasi-ständiger Lastfall'`
@@ -325,6 +325,7 @@ def festlegung(cls, p: Protokoll, ort: 'Stahlspannungsort', anforderung: Rissanf
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.mindestbewehrung]]

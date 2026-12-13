@@ -54,6 +54,7 @@ from opencivil.core.nachweis import (
     VERFEHLT, Fallausgang, Fallbefund, Nachweis, NachweisUrteil, Vergleich, grad_def,
 )
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef
 from opencivil.nachweis.querkraft_buegel import buegelteilung_y
 from opencivil.querschnitt.lagenaufbau import Postenbezug
@@ -182,7 +183,7 @@ def _prozent(si: float) -> str:
 class KonstruktiveRegeln(Nachweis):
     """Teilung, lichter Abstand und Buegelgehalt einer Platte -- siehe Dateikopf."""
 
-    THEMA = "Konstruktive Regeln"
+    THEMA = T("Konstruktive Regeln")
     ART = "KR"
 
     EINLEITUNG = (
@@ -201,18 +202,19 @@ class KonstruktiveRegeln(Nachweis):
         self.d_teilung: Dict[int, WertDef] = {
             l.nummer: grad_def(f"{basis}.teilung.lage{l.nummer}.erfuellungsgrad",
                                rf"\alpha_{{eff,KR,s,{l.nummer}}}",
-                               f"Erfüllungsgrad Teilung – {l.nummer}. Lage", REFERENZ_TEILUNG)
+                               T("Erfüllungsgrad Teilung – {l.nummer}. Lage", l=l),
+                               REFERENZ_TEILUNG)
             for l in self.lagen if l.richtung is Richtung.X}
         self.d_abstand: Dict[int, WertDef] = {
             l.nummer: grad_def(f"{basis}.abstand.lage{l.nummer}.erfuellungsgrad",
                                rf"\alpha_{{eff,KR,a,{l.nummer}}}",
-                               f"Erfüllungsgrad lichter Abstand – {l.nummer}. Lage",
+                               T("Erfüllungsgrad lichter Abstand – {l.nummer}. Lage", l=l),
                                REFERENZ_ABSTAND)
             for l in self.lagen}
         self.buegel = q.querkraftbewehrung if q.hat_buegel else None
         self.d_buegel: Optional[WertDef] = None if self.buegel is None else grad_def(
             f"{basis}.buegel.erfuellungsgrad", r"\alpha_{eff,KR,w}",
-            "Erfüllungsgrad Bügelgehalt", REFERENZ_BUEGEL)
+            T("Erfüllungsgrad Bügelgehalt"), REFERENZ_BUEGEL)
 
         bezuege = [Eingabebezug(n, q.id_von(n)) for n in ("h", "b", "b_y", "D_max")]
         for liste in self.posten_je_lage.values():
@@ -259,11 +261,11 @@ class KonstruktiveRegeln(Nachweis):
                      referenz=REFERENZ_TEILUNG)
             for n, ziel in self.d_teilung.items():
                 faelle.append((ziel, self._teilung(p, werte, n, reihen[n], s_max)))
-        p.titel("Lichter Abstand", ebene=3)
+        p.titel(T("Lichter Abstand"), ebene=3)
         for n, ziel in self.d_abstand.items():
             faelle.append((ziel, self._abstand(p, e, werte, n, reihen[n])))
         if self.d_buegel is not None:
-            p.titel("Bügelgehalt", ebene=3)
+            p.titel(T("Bügelgehalt"), ebene=3)
             faelle.append((self.d_buegel, self._buegelgehalt(p, e, werte)))
 
         befund.hinweise = self._hinweise(e)
@@ -272,7 +274,8 @@ class KonstruktiveRegeln(Nachweis):
         urteile: List[NachweisUrteil] = []
         for ziel, fall in faelle:
             befund.ergebnisse.append(fall)
-            name = fall.regel if fall.lage is None else f"{fall.regel} {fall.lage}. Lage"
+            name = fall.regel if fall.lage is None else T("{fall.regel} {fall.lage}. Lage",
+                                                          fall=fall)
             urteile.append(self.urteil(ziel, name, fall.ausgang, fall.begruendung))
         self.protokoll_massgebend(p, urteile)
         return Ausfuehrung({}, self.teilurteile(urteile), befund)
@@ -301,7 +304,7 @@ class KonstruktiveRegeln(Nachweis):
                  reihen: List[_Reihe], s_max: Wert) -> Regelfall:
         """Der groesste Achsabstand einer x-Lage gegen ``s_max``."""
         weit, _ = lagenabstaende([r.reihe for r in reihen])
-        titel = f"Teilung – {n}. Lage"
+        titel = T("Teilung – {n}. Lage", n=n)
         if len(reihen) == 1:
             s = reihen[0].teilung
             v = Vergleich(s, s_max)
@@ -313,16 +316,18 @@ class KonstruktiveRegeln(Nachweis):
             gleich = math.isclose(g.reihe.teilung, z.reihe.teilung)
             p.formel(s, r"\frac{@s}{2}" if gleich else r"\min\left(@s_g;\ @s_z\right)",
                      {"s": g.teilung} if gleich else {"s_g": g.teilung, "s_z": z.teilung},
-                     titel=f"Grösster Achsabstand – {n}. Lage",
+                     titel=T("Grösster Achsabstand – {n}. Lage", n=n),
                      name="Grösster Achsabstand einer Lage",
                      nachsatz=vergleich(r"\le", angabe(s_max), v.erfuellt))
         v.zeile(p, self.d_teilung[n])
         smax = s_max.groesse.si
         return Regelfall(
-            regel="Teilung", lage=n, ausgang=v,
-            begruendung=(f"{n}. Lage: Stäbe {_mm(weit)} mm auseinander "
-                         + (f"≤ s_max = {_mm(smax)} mm." if v.erfuellt else
-                            f"> s_max = {_mm(smax)} mm ({REFERENZ_TEILUNG}).")))
+            regel=T("Teilung"), lage=n, ausgang=v,
+            begruendung=(T("{n}. Lage: Stäbe {weit} mm auseinander ≤ s_max = {smax} mm.",
+                           n=n, weit=_mm(weit), smax=_mm(smax)) if v.erfuellt else
+                         T("{n}. Lage: Stäbe {weit} mm auseinander > s_max = {smax} mm "
+                           "({referenz}).", n=n, weit=_mm(weit), smax=_mm(smax),
+                           referenz=REFERENZ_TEILUNG)))
 
     def _abstand(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, n: int,
                  reihen: List[_Reihe]) -> Regelfall:
@@ -330,7 +335,7 @@ class KonstruktiveRegeln(Nachweis):
         _, licht = lagenabstaende([r.reihe for r in reihen])
         index = reihen[0].posten.lage.index
         a = werte.laenge(f"a_{n}", f"a_{{{index}}}", licht)
-        titel = f"Lichter Abstand – {n}. Lage"
+        titel = T("Lichter Abstand – {n}. Lage", n=n)
         if len(reihen) == 1:
             r = reihen[0]
             phis = {"phi": e[r.posten.name("phi")]}
@@ -352,7 +357,7 @@ class KonstruktiveRegeln(Nachweis):
             begruendung = (f"{n}. Lage: zwischen den Stäben bleibt kein Platz, lichter "
                            f"Abstand {_mm(licht)} mm ({REFERENZ_ABSTAND}).")
             p.text(begruendung)
-            return Regelfall(regel="Lichter Abstand", lage=n, ausgang=VERFEHLT,
+            return Regelfall(regel=T("Lichter Abstand"), lage=n, ausgang=VERFEHLT,
                              begruendung=begruendung)
 
         kleinster = kleinster_lichter_abstand(e.g("D_max").si,
@@ -362,15 +367,17 @@ class KonstruktiveRegeln(Nachweis):
         durchmesser = r";\ ".join(f"@{k}" for k in phis)
         p.formel(a_min, rf"\max\left(@D;\ {durchmesser};\ "
                         rf"{ABSTAND_MINDESTENS * 1e3:g}\ \mathrm{{mm}}\right)",
-                 {"D": e["D_max"], **phis}, titel=f"Kleinster lichter Abstand – {n}. Lage",
+                 {"D": e["D_max"], **phis}, titel=T("Kleinster lichter Abstand – {n}. Lage", n=n),
                  name="Kleinster lichter Abstand der Bewehrung", referenz=REFERENZ_ABSTAND,
                  nachsatz=vergleich(r"\le", angabe(a), v.erfuellt))
         v.zeile(p, self.d_abstand[n])
         return Regelfall(
-            regel="Lichter Abstand", lage=n, ausgang=v,
-            begruendung=(f"{n}. Lage: lichter Abstand {_mm(licht)} mm "
-                         + (f"≥ a_min = {_mm(kleinster)} mm." if v.erfuellt else
-                            f"< a_min = {_mm(kleinster)} mm ({REFERENZ_ABSTAND}).")))
+            regel=T("Lichter Abstand"), lage=n, ausgang=v,
+            begruendung=(T("{n}. Lage: lichter Abstand {licht} mm ≥ a_min = {a_min} mm.",
+                           n=n, licht=_mm(licht), a_min=_mm(kleinster)) if v.erfuellt else
+                         T("{n}. Lage: lichter Abstand {licht} mm < a_min = {a_min} mm "
+                           "({referenz}).", n=n, licht=_mm(licht), a_min=_mm(kleinster),
+                           referenz=REFERENZ_ABSTAND)))
 
     def _buegelgehalt(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte) -> Regelfall:
         """
@@ -402,10 +409,12 @@ class KonstruktiveRegeln(Nachweis):
                  referenz=REFERENZ_BUEGEL, nachsatz=vergleich(r"\le", angabe(rho), v.erfuellt))
         v.zeile(p, self.d_buegel)
         return Regelfall(
-            regel="Bügelgehalt", ausgang=v,
-            begruendung=(f"Bügel: ρ_w = {_prozent(gehalt)} "
-                         + (f"≥ ρ_w,min = {_prozent(kleinster)}." if v.erfuellt else
-                            f"< ρ_w,min = {_prozent(kleinster)} ({REFERENZ_BUEGEL}).")))
+            regel=T("Bügelgehalt"), ausgang=v,
+            begruendung=(T("Bügel: ρ_w = {rho} ≥ ρ_w,min = {rho_min}.", rho=_prozent(gehalt),
+                           rho_min=_prozent(kleinster)) if v.erfuellt else
+                         T("Bügel: ρ_w = {rho} < ρ_w,min = {rho_min} ({referenz}).",
+                           rho=_prozent(gehalt), rho_min=_prozent(kleinster),
+                           referenz=REFERENZ_BUEGEL)))
 
     # -- Hinweise -----------------------------------------------------------
 
@@ -418,16 +427,17 @@ class KonstruktiveRegeln(Nachweis):
         dicke = [(q.bezeichnung, e.g(q.name("phi")).si)
                  for liste in self.posten_je_lage.values() for q in liste]
         if self.buegel is not None:
-            dicke.append(("Bügel", e.g("phi_V").si))
+            dicke.append((T("Bügel"), e.g("phi_V").si))
         for was, phi in dicke:
             if phi > DURCHMESSER_HOECHSTENS:
-                hinweise.append(f"{was} ⌀{_mm(phi)}: dicker als "
-                                f"{_mm(DURCHMESSER_HOECHSTENS)} mm – so dicke Stäbe sieht die "
-                                f"Norm nicht vor ({REFERENZ_DURCHMESSER}).")
+                hinweise.append(T("{was} ⌀{phi}: dicker als {grenze} mm – so dicke Stäbe sieht die "
+                                  "Norm nicht vor ({referenz}).", was=was, phi=_mm(phi),
+                                  grenze=_mm(DURCHMESSER_HOECHSTENS),
+                                  referenz=REFERENZ_DURCHMESSER))
             elif phi > DURCHMESSER_AUSNAHME:
-                hinweise.append(f"{was} ⌀{_mm(phi)}: dicker als "
-                                f"{_mm(DURCHMESSER_AUSNAHME)} mm – die Norm sieht das nur "
-                                f"ausnahmsweise vor ({REFERENZ_DURCHMESSER}).")
+                hinweise.append(T("{was} ⌀{phi}: dicker als {grenze} mm – die Norm sieht das nur "
+                                  "ausnahmsweise vor ({referenz}).", was=was, phi=_mm(phi),
+                                  grenze=_mm(DURCHMESSER_AUSNAHME), referenz=REFERENZ_DURCHMESSER))
 
         for seite in (Zugseite.UNTEN, Zugseite.OBEN):
             je_meter = {r: self._je_meter(e, seite, r) for r in Richtung}

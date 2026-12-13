@@ -29,6 +29,7 @@ from opencivil.core.berechnung import Eingabebezug, Eingaben
 from opencivil.core.einheiten import CM3, MIO_MM4, Groesse, fest, knapp
 from opencivil.core.nachweis import NICHT_FUEHRBAR, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.lastfallnachweis import (
     Lastfallnachweis, ansatz_erfuellungsgrad, einwirkungstabelle, richtungswiderstand,
@@ -60,9 +61,10 @@ def protokoll_abminderung(p: Protokoll, phi: Wert, chi: Wert, alpha: Wert, lam: 
     """
     p.formel(phi, rf"0.5 \cdot \left(1 + @alpha \cdot \left(@lam - {knapp(lam_0, 3)}\right)"
                   r" + @lam^2\right)",
-             {"alpha": alpha, "lam": lam}, titel=f"Beiwert {wo}", referenz=referenz, name=name)
+             {"alpha": alpha, "lam": lam}, titel=T("Beiwert {wo}", wo=wo), referenz=referenz,
+             name=name)
     p.formel(chi, r"\min\left(1;\ \frac{1}{@Phi + \sqrt{@Phi^2 - @lam^2}}\right)",
-             {"Phi": phi, "lam": lam}, titel=f"Abminderung {wo}", referenz=referenz,
+             {"Phi": phi, "lam": lam}, titel=T("Abminderung {wo}", wo=wo), referenz=referenz,
              name=ABMINDERUNG)
 
 
@@ -73,7 +75,7 @@ def protokoll_omega(p: Protokoll, omega: Wert, psi: Wert, achse: str) -> None:
              referenz=st.REFERENZ_OMEGA, name="Beiwert ω der Momentenverteilung")
 
 #: Wie die Klassen rechnen.
-_WIE = {1: "plastisch", 2: "plastisch", 3: "elastisch (5.2.9)", 4: "am wirksamen Querschnitt"}
+_WIE = {1: "plastisch", 2: "plastisch", 3: "elastisch (5.2.9)", 4: T("am wirksamen Querschnitt")}
 
 
 def _seite_der(g: wd.Glied, faktor: float) -> Zugseite:
@@ -84,8 +86,8 @@ def _seite_der(g: wd.Glied, faktor: float) -> Zugseite:
 class StahlStabilitaetQA(Lastfallnachweis):
     """Knicken und Kippen eines Stahlstabs, je Fall -- siehe Dateikopf."""
 
-    THEMA = "Knicken und Kippen"
-    ART = "Stab"
+    THEMA = T("Knicken und Kippen")
+    ART = T("Stab")
     KURZ = "stabilitaet"
 
     def __init__(self, analyse: Querschnittsanalyse, faelle: Sequence[st.Stabfall],
@@ -145,7 +147,7 @@ class StahlStabilitaetQA(Lastfallnachweis):
             return Fallausgang(ausgang=NICHT_FUEHRBAR, begruendung=x.fehlt)
         _, wer = klassen(p, x.x.zustaende, x.x.freie, "Bleche im Fall")
         querschnittsklasse(p, werte.zahl("klasse", r"\mathrm{QK}", float(x.klasse),
-                                         "Querschnittsklasse", stellen=0), wer)
+                                         T("Querschnittsklasse"), stellen=0), wer)
         r = _Herleitung(p, e, werte, sw, stab, x)
         r.widerstaende()
         for achse in ("y", "z"):
@@ -170,7 +172,8 @@ class StahlStabilitaetQA(Lastfallnachweis):
             p.text("Schon die Normalkraft allein trägt nicht: so weit müsste sie kleiner sein.")
             return Fallausgang(
                 ausgang=Vergleich(N_Ed, werte.kraft("N_Rd_stab", r"N_{Rd}", x.N * x.alpha_N)),
-                begruendung=f"Klasse {x.klasse}: schon N_Ed allein überschreitet den Widerstand.")
+                begruendung=T("Klasse {x.klasse}: schon N_Ed allein überschreitet den Widerstand.",
+                              x=x))
         if not x.mit_moment:
             if x.g62:
                 R = werte.kraft("N_Rd_stab", r"N_{Rd}", x.N * x.alpha)
@@ -178,7 +181,7 @@ class StahlStabilitaetQA(Lastfallnachweis):
             else:
                 R = werte.kraft("N_K_Rd", r"N_{K,Rd}", -x.N_K_Rd)
                 p.wert(R, titel="Der kleinere Knickwiderstand", referenz=st.REFERENZ_KNICKEN)
-                text = f"Klasse {x.klasse}, ohne Moment."
+                text = T("Klasse {x.klasse}, ohne Moment.", x=x)
             return Fallausgang(ausgang=Vergleich(N_Ed, R), begruendung=text)
         M = self.analyse.biegung.betrag(x.M["y"], x.M["z"])
         M_Ed = werte.moment("M_Ed", "M_{Ed}", M / 1e3)
@@ -189,7 +192,8 @@ class StahlStabilitaetQA(Lastfallnachweis):
             massgebend = "Kippen nach (9)"
         bei = f", bei N_Ed = {x.N / 1e3:.1f} kN" if x.N else ""
         return Fallausgang(ausgang=Vergleich(M_Ed, M_Rd),
-                           begruendung=f"Klasse {x.klasse}, massgebend {massgebend}{bei}.")
+                           begruendung=T("Klasse {x.klasse}, massgebend {massgebend}{bei}.",
+                                         x=x, massgebend=massgebend, bei=bei))
 
 
 class _Herleitung:
@@ -199,7 +203,7 @@ class _Herleitung:
                  stab: st.Stab, x: st.Ergebnis) -> None:
         self.p, self.e, self.werte, self.sw, self.stab, self.x = p, e, werte, sw, stab, x
         self.eine = len(stab.stahl.gruppen) == 1
-        self.N = werte.kraft("N_betrag", r"|N_{Ed}|", abs(x.N), "Druckkraft")
+        self.N = werte.kraft("N_betrag", r"|N_{Ed}|", abs(x.N), T("Druckkraft"))
         self.A: Wert = e["A"]
         self.N_Rd: Optional[Wert] = None
         self.M_Rd: Dict[Zugseite, Wert] = {}
@@ -229,12 +233,13 @@ class _Herleitung:
             if x.wirksam.druck:
                 breiten(p, x.wirksam.druck, "Mitwirkende Breiten bei Druck")
             self.A = werte.flaeche("A_eff", "A_{eff}", x.wirksam.A_eff * 1e-6, "Wirksame Fläche")
-        self.N_Rd = werte.kraft("N_Rd", "N_{Rd}", x.rd.N_druck, "Druckwiderstand des Querschnitts")
+        self.N_Rd = werte.kraft("N_Rd", "N_{Rd}", x.rd.N_druck, T("Druckwiderstand des "
+                                                                  "Querschnitts"))
         referenz = REFERENZ_55 if x.klasse == 4 else REFERENZ_38
         if self.eine:
             vorlage, eingaben = sw.formel(0, "@X")
             p.formel(self.N_Rd, vorlage, {**eingaben, "X": self.A},
-                     titel="Druckwiderstand des Querschnitts", referenz=referenz,
+                     titel=T("Druckwiderstand des Querschnitts"), referenz=referenz,
                      name=NORMALKRAFT)
         else:
             p.wert(self.N_Rd, titel="Druckwiderstand des Querschnitts, je Baustahl mit seinem f_y",
@@ -273,7 +278,7 @@ class _Herleitung:
         z_w = werte.laenge(f"z_{kurz}", "z", z * 1e-3, "Weiteste Faser")
         self.W[seite] = werte.wert(f"W_{kurz}", symbol,
                                    Groesse.aus_si(I.groesse.si / (z * 1e-3), CM3),
-                                   beschreibung="Widerstandsmoment")
+                                   beschreibung=T("Widerstandsmoment"))
         p.formel(self.W[seite], r"\frac{@I}{@z}", {"I": I, "z": z_w},
                  titel=f"Widerstandsmoment, {seite.beschriftung}", name=WIDERSTANDSMOMENT)
         vorlage, eingaben = sw.formel(0, "@W")
@@ -289,7 +294,7 @@ class _Herleitung:
             p.text(f"Um {achse}: gehalten, L_K,{achse} = 0 – kein Knicken um {achse}.")
             return
         L = self.L_K[achse] = werte.laenge(f"L_K_{achse}", rf"L_{{K,{achse}}}", k.L_K * 1e-3,
-                                           "Knicklänge")
+                                           T("Knicklänge"))
         self.N_cr[achse] = werte.kraft(f"N_cr_{achse}", rf"N_{{cr,{achse}}}", k.N_cr,
                                        "Ideale Knicklast")
         ganz = ", am ganzen Querschnitt" if x.klasse == 4 else ""
@@ -310,8 +315,8 @@ class _Herleitung:
             p.formel(lam, r"\sqrt{\frac{@NRk}{@Ncr}}", {"NRk": N_Rk, "Ncr": self.N_cr[achse]},
                      titel=f"Schlankheit um {achse}, mit Σ f_y A", referenz="SIA 263:2013, 4.5.1.4",
                      name="Schlankheit beim Knicken")
-            p.annahme("Mit mehreren Baustählen λ̄_K = √(Σ f_y A/N_cr) – nach Vorgabe, nicht "
-                      "nachgeschlagen.")
+            p.annahme(T("Mit mehreren Baustählen λ̄_K = √(Σ f_y A/N_cr) – nach Vorgabe, nicht "
+                        "nachgeschlagen."))
         alpha = werte.zahl(f"alpha_K_{achse}", rf"\alpha_{{K,{achse}}}", st.ALPHA_K[k.kurve],
                            "Imperfektionsbeiwert der Knickspannungskurve", stellen=2)
         p.wert(alpha, titel=f"Kurve {k.kurve}: {k.grund}",
@@ -319,21 +324,23 @@ class _Herleitung:
         profil = self.stab.profil
         if (self.stab.kurven[achse] is st.Knickkurve.PROFIL and profil is not None
                 and profil.form is RUNDROHR):
-            p.annahme("Das Rundrohr gilt als warmgefertigt, Kurve a – nach Vorgabe, nicht "
-                      "nachgeschlagen. Für ein kaltgefertigtes Kurve c wählen.")
+            p.annahme(T("Das Rundrohr gilt als warmgefertigt, Kurve a – nach Vorgabe, nicht "
+                        "nachgeschlagen. Für ein kaltgefertigtes Kurve c wählen."))
         phi = werte.zahl(f"phi_K_{achse}", rf"\Phi_{{K,{achse}}}", k.phi, "Beiwert beim Knicken")
         chi = werte.zahl(f"chi_K_{achse}", rf"\chi_{{K,{achse}}}", k.chi,
                          "Abminderung beim Knicken")
         protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KNICKEN, wo=f"um {achse}",
                               referenz=st.REFERENZ_KNICKEN, name="Beiwert Φ beim Knicken")
-        p.formel(werte.kraft(f"N_K_{achse}", rf"N_{{K,{achse},Rd}}", k.N_K_Rd, "Knickwiderstand"),
+        p.formel(werte.kraft(f"N_K_{achse}", rf"N_{{K,{achse},Rd}}", k.N_K_Rd,
+                             T("Knickwiderstand")),
                  r"@chi \cdot @NRd", {"chi": chi, "NRd": self.N_Rd},
                  titel=f"Knickwiderstand um {achse}", referenz=st.REFERENZ_KNICKEN,
                  name="Knickwiderstand")
         if k.schlankheit > st.SCHLANKHEIT:
-            p.hinweis(f"Schlankheit um {achse}: λ_K = L_K/i = {k.schlankheit:.0f}, über 200. "
-                      f"Ein Haupttragelement sollte in der Regel nicht so schlank sein, Verbände "
-                      f"und Nebentragelemente nicht über 250 ({st.REFERENZ_SCHLANKHEIT}).")
+            p.hinweis(T("Schlankheit um {achse}: λ_K = L_K/i = {k.schlankheit:.0f}, über 200. Ein"
+                        " Haupttragelement sollte in der Regel nicht so schlank sein, Verbände "
+                        "und Nebentragelemente nicht über 250 ({st.REFERENZ_SCHLANKHEIT}).",
+                        achse=achse, k=k, st=st))
 
     # -- Kippen --------------------------------------------------------------------
 
@@ -347,14 +354,14 @@ class _Herleitung:
         eta = werte.zahl("eta", r"\eta", k.eta, "Beiwert der Momentenverteilung beim Kippen")
         p.formel(eta, r"1.75 - 1.05 \cdot @psi + 0.3 \cdot @psi^2",
                  {"psi": werte.zahl("psi_D", r"\psi", max(psi, st.PSI_ETA_MIN),
-                                    "Verhältnis der Endmomente", stellen=2)},
+                                    T("Verhältnis der Endmomente"), stellen=2)},
                  titel="Beiwert der Momentenverteilung", referenz=st.REFERENZ_ETA,
                  name="Beiwert η der Momentenverteilung beim Kippen")
         if psi < st.PSI_ETA_MIN:
-            p.annahme(f"ψ = {psi:.2f} liegt unter −0.5, wo (94) endet: η bleibt beim Wert für "
-                      f"−0.5 – nach Vorgabe, nicht nachgeschlagen.")
+            p.annahme(T("ψ = {psi:.2f} liegt unter −0.5, wo (94) endet: η bleibt beim Wert für "
+                        "−0.5 – nach Vorgabe, nicht nachgeschlagen.", psi=psi))
         i_g = self._druckgurt(k.gurt)
-        L_D = werte.laenge("L_D", "L_{D}", x.fall.L_D, "Kipplänge")
+        L_D = werte.laenge("L_D", "L_{D}", x.fall.L_D, T("Kipplänge"))
         L_K = werte.laenge("L_K_D", "L_{K}", k.L_K * 1e-3, "Reduzierte Kipplänge")
         p.formel(L_K, r"\frac{@LD}{\sqrt{@eta}}", {"LD": L_D, "eta": eta},
                  titel="Reduzierte Kipplänge", referenz="SIA 263:2013, Anhang B.5, (93)")
@@ -407,8 +414,8 @@ class _Herleitung:
                            "Imperfektionsbeiwert beim Kippen", stellen=2)
         p.wert(alpha, titel="Imperfektionsbeiwert eines Walzprofils", referenz=st.REFERENZ_KIPPEN)
         if self.stab.profil is not None and self.stab.profil.form.bauart is Bauart.KASTEN:
-            p.annahme("Das Rohr kippt mit dem α_D der Walzprofile – nach Vorgabe, nicht "
-                      "nachgeschlagen.")
+            p.annahme(T("Das Rohr kippt mit dem α_D der Walzprofile – nach Vorgabe, nicht "
+                        "nachgeschlagen."))
         phi = werte.zahl("phi_D", r"\Phi_{D}", k.phi, "Beiwert beim Kippen")
         chi = werte.zahl("chi_D", r"\chi_{D}", k.chi, "Abminderung beim Kippen")
         protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KIPPEN, wo="beim Kippen",
@@ -417,9 +424,9 @@ class _Herleitung:
         p.formel(self.M_D, r"@chi \cdot @MRd", {"chi": chi, "MRd": self.M_Rd[k.seite]},
                  titel="Kippwiderstand", referenz=st.REFERENZ_KIPPEN, name="Kippwiderstand")
         if x.klasse == 4:
-            p.annahme("In Klasse 4 zählt der ganze Druckgurt, obwohl Anhang B.5 nur die "
-                      "mitwirkenden Teile zulässt: ohne die übrigen wäre sein Trägheitsradius "
-                      "grösser – eine Vereinfachung auf der sicheren Seite.")
+            p.annahme(T("In Klasse 4 zählt der ganze Druckgurt, obwohl Anhang B.5 nur die "
+                        "mitwirkenden Teile zulässt: ohne die übrigen wäre sein Trägheitsradius "
+                        "grösser – eine Vereinfachung auf der sicheren Seite."))
         m = x.kippen_min
         if m is not None:
             p.text(f"Zweiachsige Biegung: für (51) mit η = 1 – σ_cr,D = {m.sigma_cr:.1f} N/mm², "
@@ -436,7 +443,7 @@ class _Herleitung:
         p.text(f"Druckgurt: der Flansch {gurt.b:.0f} × {gurt.t_f:.1f} mm und ein Drittel der "
                f"gedrückten Höhe {stege}, {gurt.h_c / 3:.1f} × {gurt.t_w:.1f} mm.")
         p.annahme("Der Druckgurt ohne Ausrundungen, die gedrückte Steghöhe die Hälfte der Höhe "
-                  "zwischen den Flanschen" + ("; im Rechteckrohr beide Stege" if gurt.stege == 2
+                  "zwischen den Flanschen" + (T("; im Rechteckrohr beide Stege") if gurt.stege == 2
                                               else "") + " – nach Vorgabe, nicht nachgeschlagen.")
         A_g = werte.flaeche("A_g", "A_{g}", gurt.A * 1e-6, "Fläche des Druckgurts")
         I_g = werte.wert("I_g", "I_{g}", Groesse.aus_si(gurt.I * 1e-12, MIO_MM4),
@@ -460,7 +467,7 @@ class _Herleitung:
                                                 stellen=2)
             protokoll_omega(self.p, self.omega[achse],
                             self.werte.zahl(f"psi_{achse}", rf"\psi_{{{achse}}}", psi,
-                                            "Verhältnis der Endmomente", stellen=2), achse)
+                                            T("Verhältnis der Endmomente"), stellen=2), achse)
         return self.omega[achse]
 
     def gleichung_50(self) -> None:
@@ -488,9 +495,9 @@ class _Herleitung:
                     rf"{fest(x.alpha_50, 3)}", titel="(50): wie weit die Momente wachsen dürfen",
                     referenz=st.REFERENZ_50)
         if any(g.omega < 1.0 for g in x.glieder):
-            p.hinweis("Mit ω < 1 gilt (50) im Stab; den Querschnitt am Stabende mit dem grössten "
-                      "Moment weist die Tragsicherheit nach – dafür einen Lastfall mit N_Ed und "
-                      "diesem Moment anlegen.")
+            p.hinweis(T("Mit ω < 1 gilt (50) im Stab; den Querschnitt am Stabende mit dem "
+                        "grössten Moment weist die Tragsicherheit nach – dafür einen Lastfall mit"
+                        " N_Ed und diesem Moment anlegen."))
 
     def gleichung_51(self) -> None:
         p, x, werte = self.p, self.x, self.werte
@@ -569,8 +576,8 @@ class _Herleitung:
                                       "Nenner der Ersatzimperfektion", stellen=0)},
                      titel=f"Ersatzimperfektion um {achse}, Kurve {k.kurve}, Spalte EE",
                      referenz="SIA 263:2013, 4.2.3.2, Figur 3", name="Ersatzimperfektion des Stabs")
-        p.annahme("Die Stablänge in Figur 3 ist die Knicklänge; χ_D mindert in (62) und (63) den "
-                  "Widerstand um die starke Achse – nach Vorgabe, nicht nachgeschlagen.")
+        p.annahme(T("Die Stablänge in Figur 3 ist die Knicklänge; χ_D mindert in (62) und (63) "
+                    "den Widerstand um die starke Achse – nach Vorgabe, nicht nachgeschlagen."))
         n = rf"\frac{{{fest(abs(x.N) / 1e3, 1)}}}{{{fest(x.rd.N_druck / 1e3, 1)}}}"
         for g in x.g62:
             nummer = "(62)" if g.verstaerkt == "y" else "(63)"

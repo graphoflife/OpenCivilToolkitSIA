@@ -1,5 +1,5 @@
 ---
-erzeugt: fdd4e79c5969
+erzeugt: 2be84f094cbe
 art: modul
 tags: [modul]
 ---
@@ -61,11 +61,11 @@ und den ersten Satz der Herleitung – wie
 [[opencivil.nachweis.mindestbewehrung#Normalzwang|Normalzwang]] bei der
 Zwaengung.
 
-- `THEMA = 'Sprödes Versagen unter Zug'`
+- `THEMA = T('Sprödes Versagen unter Zug')`
 - `REFERENZ = 'SIA 262:2025, 4.3.1.2'`
 - `ART = 'SZ'`
 - `KUERZEL = 'SZ'` – Im Zeichen des Erfuellungsgrads, und wie er heisst.
-- `BENENNUNG = 'sprödes Versagen unter Zug'`
+- `BENENNUNG = T('sprödes Versagen unter Zug')`
 - `EINLEITUNG = 'Unter Zug reisst ein zu schwach bewehrter Querschnitt und versagt im…` – Der erste Satz der Herleitung.
 
 ### Zuglage
@@ -160,6 +160,7 @@ Je Stahl seine Flaeche und sein `f_yd`, in der Folge seines ersten Stabs.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.lagennachweis]]
 - [[opencivil.nachweis.rissgroessen]]

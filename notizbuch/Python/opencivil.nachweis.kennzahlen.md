@@ -1,5 +1,5 @@
 ---
-erzeugt: b37a343d6428
+erzeugt: ada639d28753
 art: modul
 tags: [modul]
 ---
@@ -82,7 +82,7 @@ class Plattenkennzahlen(Kennzahlprozedur)
 
 Die Kennzahlen einer Platte in x – siehe Dateikopf.
 
-- `THEMA = 'Kennzahlen'`
+- `THEMA = T('Kennzahlen')`
 
 #### Plattenkennzahlen.rechne
 
@@ -141,13 +141,14 @@ Eine hat die Platte immer: ohne x-Bewehrung gibt es keine Kennzahlen.
 ## Konstanten
 
 - `WAHL = Rechenwahl()` – Womit die Kennzahlen rechnen: die Handrechnung mit Bemessungswerten.
-- `HAND = 'Handrechnung mit Bemessungswerten'` – Woher die Eckwerte stammen – ihre Erklaerung unter der Platte.
+- `HAND = T('Handrechnung mit Bemessungswerten')` – Woher die Eckwerte stammen – ihre Erklaerung unter der Platte.
 
 ## Braucht
 
 - [[opencivil.core.berechnung]]
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.betonstahl]]
 - [[opencivil.nachweis.biegung_normalkraft]]

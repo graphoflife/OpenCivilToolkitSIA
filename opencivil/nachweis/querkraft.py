@@ -41,6 +41,7 @@ from opencivil.core.berechnung import Befundbezug, Eingabebezug, Eingaben
 from opencivil.core.nachweis import Fallausgang, Teilnachweis, grade_je_fall
 from opencivil.core.einheiten import KN, KN_PRO_M, KNM, MM, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.querschnitt.lagenaufbau import (
     Postenbezug, lage_aus_posten, protokoll_schwerpunkt, protokoll_statische_hoehe,
@@ -120,8 +121,9 @@ def protokoll_hoehen(p: Protokoll, werte: Zwischenwerte, e: Eingaben,
     wirksam = werte.laenge(*_hoch("d_v", "d_v", zeichen), d_v)
     einlage = e["einlagenhoehe"]
     if einlage.groesse.si > 0.0:
-        p.text(f"Einlage {einlage.formatiert()} mm {'>' if d_v < d else '≤'} d/6 = "
-               f"{Groesse.aus_si(d / 6.0, MM).formatiert(1)} mm.")
+        p.text(T("Einlage {einlage_formatiert} mm {if_d_v_d_else} d/6 = {groesse_aus_si_d_mm} mm.",
+                 einlage_formatiert=einlage.formatiert(), if_d_v_d_else='>' if d_v < d else '≤',
+                 groesse_aus_si_d_mm=Groesse.aus_si(d / 6.0, MM).formatiert(1)))
     if d_v < d:
         p.formel(wirksam, "@d - @e", {"d": hoehe, "e": einlage},
                  titel="Wirksame Höhe, um die Einlage vermindert", referenz=REFERENZ_EINLAGE)
@@ -177,7 +179,7 @@ class Querkraft(Teilnachweis):
     oder :class:`~opencivil.nachweis.querkraft_buegel.QuerkraftMitBuegeln`.
     """
 
-    THEMA = "Querkraft"
+    THEMA = T("Querkraft")
     ART = "V"
 
     REFERENZ: str
@@ -220,13 +222,14 @@ class Querkraft(Teilnachweis):
         basis = f"{querschnitt.id}.nachweis.querkraft.{r}"
         self.d_ausnutzung = grade_je_fall(
             basis, self.faelle, f"eff,V,{r}",
-            f"Erfüllungsgrad Querkraft {richtung.beschriftung}", self.REFERENZ)
+            T("Erfüllungsgrad Querkraft {richtung.beschriftung}", richtung=richtung), self.REFERENZ)
         self.d_v_rd: Dict[str, WertDef] = {
             f.name: WertDef(
                 id=f"{basis}.{f.kennung}.v_Rd",
                 symbol=f"V_{{Rd,{r}}}",
                 einheit=KN_PRO_M,
-                beschreibung=f"Querkraftwiderstand {richtung.beschriftung} – {f.name}",
+                beschreibung=T("Querkraftwiderstand {richtung.beschriftung} – {f.name}",
+                               richtung=richtung, f=f),
                 referenz=self.REFERENZ,
                 stellen=1,
             )
@@ -292,7 +295,7 @@ class Querkraft(Teilnachweis):
         """
         return Zwischenwerte(f"{self.id}.{fall.kennung}").wert(
             "V_Ed", rf"V_{{Ed,{self.richtung.value}}}",
-            Groesse.aus_si(abs(fall.V_Ed.si), KN_PRO_M), beschreibung="Einwirkung")
+            Groesse.aus_si(abs(fall.V_Ed.si), KN_PRO_M), beschreibung=T("Einwirkung"))
 
     def _widerstand(self, erg: Querkraftergebnis) -> Wert:
         """
@@ -303,7 +306,7 @@ class Querkraft(Teilnachweis):
         """
         return Zwischenwerte(f"{self.id}.{erg.fall.kennung}").wert(
             "v_Rd", self._widerstandssymbol(erg.fall),
-            Groesse.aus_si(erg.v_Rd, KN_PRO_M), beschreibung="Widerstand")
+            Groesse.aus_si(erg.v_Rd, KN_PRO_M), beschreibung=T("Widerstand"))
 
     def _widerstandssymbol(self, fall: Querkraftfall) -> str:
         """``V_Rd(M_Ed = 100 kNm, N_Ed = -300 kN)`` -- der Widerstand ist bedingt."""
@@ -318,7 +321,7 @@ class Querkraft(Teilnachweis):
             rf"V_{{Ed}} = {fall.V_Ed.als_latex(1, KN_PRO_M)} \qquad "
             rf"M_{{Ed}} = {fall.M_Ed.als_latex(1, KNM)} \qquad "
             rf"N_{{Ed}} = {fall.N_Ed.als_latex(1, KN)}",
-            titel="Einwirkung")
+            titel=T("Einwirkung"))
 
     def _protokoll_grad(self, p: Protokoll, erg: Querkraftergebnis) -> None:
         """

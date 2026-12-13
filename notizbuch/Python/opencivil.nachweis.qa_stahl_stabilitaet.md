@@ -1,5 +1,5 @@
 ---
-erzeugt: f4d310dce494
+erzeugt: 7cd1485c5edf
 art: modul
 tags: [modul]
 ---
@@ -68,8 +68,8 @@ class StahlStabilitaetQA(Lastfallnachweis)
 
 Knicken und Kippen eines Stahlstabs, je Fall – siehe Dateikopf.
 
-- `THEMA = 'Knicken und Kippen'`
-- `ART = 'Stab'`
+- `THEMA = T('Knicken und Kippen')`
+- `ART = T('Stab')`
 - `KURZ = 'stabilitaet'`
 
 #### StahlStabilitaetQA.belastet
@@ -184,7 +184,7 @@ def gleichungen_62(self) -> None
 ## Konstanten
 
 - `ABMINDERUNG = 'Abminderungsfaktor beim Knicken und Kippen'` – Der Name der Formel, die Knicken und Kippen beide schreiben.
-- `_WIE = {1: 'plastisch', 2: 'plastisch', 3: 'elastisch (5.2.9)', 4: 'am wirks…` – Wie die Klassen rechnen.
+- `_WIE = {1: 'plastisch', 2: 'plastisch', 3: 'elastisch (5.2.9)', 4: T('am wir…` – Wie die Klassen rechnen.
 
 ## Braucht
 
@@ -192,6 +192,7 @@ def gleichungen_62(self) -> None
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl]]

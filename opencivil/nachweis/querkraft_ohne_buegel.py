@@ -47,6 +47,7 @@ from opencivil.core.berechnung import Befundbezug, Eingabebezug, Eingaben
 from opencivil.core.nachweis import Vergleich
 from opencivil.core.einheiten import EINHEITSLOS, KNM, MM, N_PRO_MM2, Groesse, empirisch
 from opencivil.core.protokoll import Kurz, Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.nachweis.biegung_normalkraft import MNBefund, protokoll_widerstand
 from opencivil.nachweis.querkraft import (
@@ -278,7 +279,7 @@ def tau_cd_wert(werte: Zwischenwerte, e: Eingaben) -> Wert:
 
 def protokoll_ohne_buegel(p: Protokoll, werte: Zwischenwerte, widerstand: Wert, *,
                           k_d: float, eps_v: Wert, d: Wert, d_v: Wert, k_g: Wert,
-                          tau_cd: Wert, titel: str = "Querkraftwiderstand",
+                          tau_cd: Wert, titel: str = T("Querkraftwiderstand"),
                           zeichen: str = "") -> None:
     """
     Der Widerstand ohne Buegel aus der Dehnung ``eps_v``, die schon dasteht:
@@ -503,7 +504,7 @@ class QuerkraftOhneBuegel(Querkraft):
     # -- Mitschrift -----------------------------------------------------------
 
     def _protokoll_ansatz(self, p: Protokoll, e: Eingaben) -> None:
-        p.titel(f"Querkraft – {self.richtung.beschriftung}")
+        p.titel(T("Querkraft – {self.richtung.beschriftung}", self=self))
         p.erklaerung(
             "Querkraftwiderstand ohne Querkraftbewehrung. Massgebend sind die "
             "statische Höhe der gezogenen Bewehrung, die Grösstkorngrösse und "
@@ -580,7 +581,7 @@ class QuerkraftOhneBuegel(Querkraft):
         if bei_n is not None:
             protokoll_widerstand(
                 p, bei_n, basis=werte.basis,
-                titel=f"Momentenwiderstand bei N_Ed = {N_Ed / 1e3:.1f} kN")
+                titel=T("Momentenwiderstand bei N_Ed = {n_ed:.1f} kN", n_ed=N_Ed / 1000.0))
 
         m_Ed = werte.moment("m_Ed", "m_{Ed}", M_Ed)
         idx = self.mn.wahl.index

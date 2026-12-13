@@ -50,6 +50,7 @@ from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.suche import illinois
 from opencivil.core.wert import Wert
 from opencivil.nachweis import linie as geo
@@ -254,7 +255,7 @@ class Handlinie(Widerstandslinie):
             name=name,
         )
         p.tabelle(
-            kopf=["Punkt", Mathe(rf"{lauf.name}\ [{e_lauf}]"),
+            kopf=[T("Punkt"), Mathe(rf"{lauf.name}\ [{e_lauf}]"),
                   Mathe(rf"{ziel.name}\ [{e_ziel}]")],
             zeilen=[
                 [Mathe(q.symbol), Mathe(_k(lauf.von(q))), Mathe(_k(ziel.von(q)))]
@@ -468,7 +469,7 @@ class Ebenenlinie(Widerstandslinie):
         zeichen = {wahl.satz(stahl).stahl_zeichen for stahl in staehle(posten)}
         f_y = zeichen.pop() if len(zeichen) == 1 else "f_y"
         p.tabelle(
-            kopf=["Lage", Mathe(r"a_s\ [\mathrm{mm}^2]"), Mathe(r"z\ [\mathrm{mm}]"),
+            kopf=[T("Lage"), Mathe(r"a_s\ [\mathrm{mm}^2]"), Mathe(r"z\ [\mathrm{mm}]"),
                   Mathe(rf"{f_y}\ [\mathrm{{N/mm^2}}]")],
             zeilen=[[l.text, Mathe(f"{l.a_s * 1e6:.0f}"), Mathe(f"{l.z * 1e3:.1f}"),
                      Mathe(f"{l.stahl.f_yd / 1e6:.0f}")]
@@ -509,7 +510,7 @@ class Ebenenlinie(Widerstandslinie):
         M_c = M - sum(s[4] * (s[5] - self.h / 2.0) for s in stahl)
         z_c = self.h / 2.0 + M_c / F_c if F_c else float("nan")
         p.tabelle(
-            kopf=["Teil", Mathe(r"\varepsilon\ [‰]"), Mathe(r"\sigma\ [\mathrm{N/mm^2}]"),
+            kopf=[T("Teil"), Mathe(r"\varepsilon\ [‰]"), Mathe(r"\sigma\ [\mathrm{N/mm^2}]"),
                   Mathe(r"A\ [\mathrm{mm}^2]"), Mathe(r"F\ [\mathrm{kN}]"),
                   Mathe(r"z\ [\mathrm{mm}]")],
             zeilen=[["Beton, Resultierende", Mathe("–"), Mathe("–"), Mathe("–"),

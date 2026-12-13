@@ -1,5 +1,5 @@
 ---
-erzeugt: fed28fb705b1
+erzeugt: bfae05914cc3
 art: modul
 tags: [modul]
 ---
@@ -90,6 +90,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.platte]]
 

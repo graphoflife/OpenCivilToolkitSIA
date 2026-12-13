@@ -62,6 +62,7 @@ from opencivil.core.berechnung import Ausfuehrung, Eingaben, Prozedur
 from opencivil.core.einheiten import KN_PRO_M, MM, N_PRO_MM2, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef, kennung_aus
 from opencivil.querschnitt.abtrennen import Abgetrennt, Schnitt
 from opencivil.querschnitt.analyse import Querschnittsanalyse
@@ -84,7 +85,7 @@ PSI = Zugseite.UNTEN.psi
 _MM = MM.faktor
 
 #: Woher die Regel kommt: keine Norm nennt sie (siehe Dateikopf).
-VORGABE = "nach Vorgabe, nicht nachgeschlagen"
+VORGABE = T("nach Vorgabe, nicht nachgeschlagen")
 
 #: Warum es zu einem Fall kein ``v`` gibt, wo der Querschnitt ihn nicht aufnimmt.
 KEINE_LAGE = ("Zu N und M gibt es keine Gleichgewichtslage: der Querschnitt nimmt sie "
@@ -207,7 +208,7 @@ def kraft_im_teil(teil: Querschnitt, ebene: Dehnungsebene) -> float:
 class SchubflussQA(Prozedur):
     """Der Schubfluss je Schnitt und Lastfall -- siehe Dateikopf."""
 
-    THEMA = "Schubfluss"
+    THEMA = T("Schubfluss")
 
     def __init__(self, analyse: Querschnittsanalyse, schnitte: Sequence[Schnitt],
                  faelle: Sequence[Schubflussfall]) -> None:
@@ -233,16 +234,16 @@ class SchubflussQA(Prozedur):
         for s, _ in self.getrennt:
             b_i = self.breiten[s.kennung] = WertDef(
                 id=f"{basis}.{s.kennung}.b_i", symbol="b_i", einheit=MM, stellen=1,
-                beschreibung=f"{s.name}: Länge, auf der er Material von Material trennt")
+                beschreibung=T("{s.name}: Länge, auf der er Material von Material trennt", s=s))
             for f in self.faelle:
                 stamm = f"{basis}.{s.kennung}.{kennung_aus(f.name)}"
                 self.zeilen.append(Schubflusszeile(
                     s.name, f.name, b_i,
                     WertDef(id=f"{stamm}.v", symbol="v", einheit=KN_PRO_M, stellen=1,
-                            beschreibung=f"Schubfluss im {s.name}, {f.name}",
+                            beschreibung=T("Schubfluss im {s.name}, {f.name}", s=s, f=f),
                             referenz=VORGABE),
                     WertDef(id=f"{stamm}.tau", symbol=r"\tau", einheit=N_PRO_MM2, stellen=2,
-                            beschreibung=f"Schubspannung im {s.name}, {f.name}",
+                            beschreibung=T("Schubspannung im {s.name}, {f.name}", s=s, f=f),
                             referenz=VORGABE)))
         ausgaben = list(self.breiten.values()) + [d for z in self.zeilen for d in (z.v, z.tau)]
         super().__init__(basis, ausgaben=ausgaben, bezuege=analyse.grundbezuege(),
@@ -251,7 +252,7 @@ class SchubflussQA(Prozedur):
     # -- Rechnen ------------------------------------------------------------
 
     def rechne(self, e: Eingaben, p: Protokoll) -> Ausfuehrung:
-        p.titel("Schubfluss")
+        p.titel(T("Schubfluss"))
         p.erklaerung(
             "Wächst das Moment längs des Bauteils, wächst auch die Kraft im Teil, den ein "
             "Schnitt abtrennt. Was sie auf einer Länge Δx gewinnt, kommt durch den Schnitt: "
@@ -262,9 +263,9 @@ class SchubflussQA(Prozedur):
                  r"\Delta M = V \cdot \Delta x, \qquad \tau = \frac{v}{b_i}",
                  titel="Schubfluss aus der Kraft im abgetrennten Teil", referenz=VORGABE,
                  name="Schubfluss im Schnitt")
-        p.annahme("Δx = 10 mm, ΔM mit dem Vorzeichen von M, ohne Moment positiv; ohne "
-                  "Gleichgewichtslage bei M + ΔM der Schritt zurück (nach Vorgabe, nicht "
-                  "nachgeschlagen).")
+        p.annahme(T("Δx = 10 mm, ΔM mit dem Vorzeichen von M, ohne Moment positiv; ohne "
+                    "Gleichgewichtslage bei M + ΔM der Schritt zurück (nach Vorgabe, nicht "
+                    "nachgeschlagen)."))
         for satz in self.ohne:
             p.hinweis(satz)
         ergebnis: Dict[str, Groesse] = {}
@@ -301,7 +302,7 @@ class SchubflussQA(Prozedur):
               dx: Wert, breiten: Dict[str, Wert], ebenen: FesteNulllinie,
               teile: Sequence[Tuple[Querschnitt, List[str]]]) -> Optional[str]:
         """Ein Fall in jedem Schnitt -- ohne Schubfluss der Grund, sonst nichts."""
-        p.titel(f"Lastfall «{fall.name}»", ebene=3)
+        p.titel(T("Lastfall «{fall.name}»", fall=fall), ebene=3)
         k = kennung_aus(fall.name)
         zeilen = [z for z in self.zeilen if z.fall == fall.name]
         p.text(f"N = {fest(fall.N / 1e3, 1)} kN, V_z = {fest(fall.V / 1e3, 1)} kN, "
@@ -331,7 +332,7 @@ class SchubflussQA(Prozedur):
             p.text("Bei M + ΔM gibt es keine Gleichgewichtslage mehr: verglichen wird mit "
                    "M − ΔM.")
         p.tabelle(
-            kopf=["Ebene", Mathe(r"M_y\ [\mathrm{kNm}]"), Mathe(r"\varepsilon_m\ [‰]"),
+            kopf=[T("Ebene"), Mathe(r"M_y\ [\mathrm{kNm}]"), Mathe(r"\varepsilon_m\ [‰]"),
                   Mathe(r"\chi\ [\mathrm{1/km}]")],
             zeilen=[[Mathe(name), Mathe(fest(M / 1e3, 2)), Mathe(fest(ebene.eps_m * 1e3, 4)),
                      Mathe(fest(ebene.chi * 1e3, 4))]
@@ -359,5 +360,5 @@ class SchubflussQA(Prozedur):
                      name="Schubfluss im Schnitt")
             p.formel(belegen(z.tau, abs(F_1 - F_0) / DX / (a.breite * _MM)), r"\frac{@v}{@b}",
                      {"v": v, "b": breiten[s.kennung]},
-                     titel="Schubspannung über b_i", name="Schubspannung im Schnitt")
+                     titel=T("Schubspannung über b_i"), name="Schubspannung im Schnitt")
         return None

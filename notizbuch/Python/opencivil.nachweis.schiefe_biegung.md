@@ -1,5 +1,5 @@
 ---
-erzeugt: a8e5b754c28f
+erzeugt: 163e8d37cfef
 art: modul
 tags: [modul]
 ---
@@ -93,7 +93,7 @@ class SchiefeBiegung(Nachweis)
 Biegung und Normalkraft, je Lastfall gegen den Dehnungsfaecher.
 
 - `THEMA = 'Schiefe Biegung'` – In der Formelsammlung ein eigenes Thema: gerechnet wird anders als bei der Platte, gegen den Dehnungsfaecher statt gegen eine Handrechnung. In der Zusammenfassung heisst er wie dort.
-- `LANGNAME = 'Biegung und Normalkraft'`
+- `LANGNAME = T('Biegung und Normalkraft')`
 - `ART = 'M-N'`
 
 #### SchiefeBiegung.pruefe
@@ -124,6 +124,7 @@ Die Einwirkung, wie nachgewiesen: mit der Laengszugkraft, wo sie zaehlt.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.querschnitt.analyse]]

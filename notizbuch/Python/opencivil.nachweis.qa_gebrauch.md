@@ -1,5 +1,5 @@
 ---
-erzeugt: 7edbf69e6202
+erzeugt: 97f288242393
 art: modul
 tags: [modul]
 ---
@@ -277,6 +277,7 @@ findet, liegt jenseits der Grenze: der Stahl fliesst dort laengst.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.gebrauchsebene]]

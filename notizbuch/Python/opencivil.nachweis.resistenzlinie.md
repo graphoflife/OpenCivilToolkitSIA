@@ -1,5 +1,5 @@
 ---
-erzeugt: e91c9f7a91f5
+erzeugt: ded3e7c01c9f
 art: modul
 tags: [modul]
 ---
@@ -331,6 +331,7 @@ Ein SI-Wert in Kilo-Einheiten, eine Nachkommastelle.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.suche]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.linie]]

@@ -34,6 +34,7 @@ from opencivil.core.einheiten import MIO_MM4, MNM2, Groesse, fest
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import NICHT_FUEHRBAR, UNBESCHRAENKT, Fallausgang, Vergleich
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert
 from opencivil.material.arten import rollen
 from opencivil.material.basis import Baustoffart
@@ -71,8 +72,8 @@ ANSATZ_ROHR = r"N_{pl,Rd} = A_a\, f_{yd} + A_c\, 1.0\, f_{cd} + A_s\, f_{sd}"
 NAME_ROHR = "Plastischer Normalkraftwiderstand eines gefüllten Rohrs"
 
 #: Was ein Fall ohne Druck sagt.
-NICHT_GEDRUECKT = ("Nicht gedrückt: die Stütze knickt nicht. Biegung allein weist die "
-                   "Tragsicherheit je Lastfall nach.")
+NICHT_GEDRUECKT = (T("Nicht gedrückt: die Stütze knickt nicht. Biegung allein weist die "
+                     "Tragsicherheit je Lastfall nach."))
 
 #: Das Kuerzel je Art, an den Zeichen der Gruppen: A_a, I_c, E_s.
 _KUERZEL = {Baustoffart.BAUSTAHL: "a", Baustoffart.BETON: "c", Baustoffart.BETONSTAHL: "s"}
@@ -89,8 +90,8 @@ def _nulllinie(lage: Optional[float]) -> str:
 class VerbundStuetzeQA(Lastfallnachweis):
     """Eine Verbundstuetze, je Fall -- siehe Dateikopf. ``kriechzahl`` ist ``φ(t,t_0)``."""
 
-    THEMA = "Verbundstütze"
-    ART = "Stab"
+    THEMA = T("Verbundstütze")
+    ART = T("Stab")
     KURZ = "verbund_stuetze"
 
     def __init__(self, analyse: Querschnittsanalyse, faelle: Sequence[st.Stabfall],
@@ -197,8 +198,9 @@ class _Querschnitt:
             p.text("Ganz einbetoniert: das lokale Beulen braucht keinen Nachweis (5.3.1.7).")
         else:
             zeichen, wert, grenze, wie = s.beulen
-            p.text(f"Gegen das lokale Beulen: {zeichen} = {wert:.1f}, höchstens {wie} = "
-                   f"{grenze:.1f} mit ε = {s.eps:.3f} ({vs.REFERENZ_BEULEN}).")
+            p.text(T("Gegen das lokale Beulen: {zeichen} = {wert:.1f}, höchstens {wie} = "
+                     "{grenze:.1f} mit ε = {s.eps:.3f} ({vs.REFERENZ_BEULEN}).",
+                     zeichen=zeichen, wert=wert, wie=wie, grenze=grenze, s=s, vs=vs))
 
     def _tabelle(self) -> None:
         p, s, f = self.p, self.s, self.s.f
@@ -272,9 +274,9 @@ class _Fall:
         self.p, self.werte, self.q, self.x = p, werte, q, x
         self.vergleiche: Dict[str, Vergleich] = {}
         self.N_Ed = werte.kraft("N_Ed", "N_{Ed}", x.N)
-        self.N = werte.kraft("N_betrag", r"|N_{Ed}|", abs(x.N), "Druckkraft")
+        self.N = werte.kraft("N_betrag", r"|N_{Ed}|", abs(x.N), T("Druckkraft"))
         self.E_c = self._kriechen(kriechzahl)
-        self.alpha_M = werte.zahl("alpha_M", r"\alpha_M", x.alpha_M, "Grenze in (25)", stellen=1)
+        self.alpha_M = werte.zahl("alpha_M", r"\alpha_M", x.alpha_M, T("Grenze in (25)"), stellen=1)
         for k in x.knicken.values():
             self._knicken(k)
         teile = {a: self._biegung(b) for a, b in x.biegung.items()}
@@ -285,8 +287,8 @@ class _Fall:
         """(19) je Beton."""
         p, werte, x = self.p, self.werte, self.x
         anteil = werte.zahl("anteil_G", r"N_{G,Ed}/N_{Ed}", x.fall.staendig,
-                            "Ständiger Anteil der Normalkraft", stellen=2)
-        phi = werte.zahl("phi", r"\varphi", kriechzahl, "Kriechzahl", stellen=2)
+                            T("Ständiger Anteil der Normalkraft"), stellen=2)
+        phi = werte.zahl("phi", r"\varphi", kriechzahl, T("Kriechzahl"), stellen=2)
         E_c = {}
         for w in self.q.s.der_art(Baustoffart.BETON):
             k = self.q.kuerzel[w.gruppe]
@@ -303,7 +305,7 @@ class _Fall:
     def _steifigkeit(self, kennung: str, symbol: str, si: float) -> Wert:
         """Eine Biegesteifigkeit, ``si`` in N mm²."""
         return self.werte.wert(kennung, symbol, Groesse.aus_si(si * 1e-6, MNM2),
-                               beschreibung="Biegesteifigkeit")
+                               beschreibung=T("Biegesteifigkeit"))
 
     # -- Die Achse ohne Moment -------------------------------------------------------
 
@@ -316,17 +318,19 @@ class _Fall:
         else:
             vorlage, eingaben = q.steifigkeit(a, self.E_c, vs.BETON_LAMBDA)
             EI = self._steifigkeit(f"EI_{a}", rf"(EI)_{{eff,\lambda,{a}}}", k.EI)
-            p.formel(EI, vorlage, eingaben, titel=f"Biegesteifigkeit um {a}, für die Schlankheit",
+            p.formel(EI, vorlage, eingaben, titel=T("Biegesteifigkeit um {a}, für die Schlankheit",
+                                                    a=a),
                      referenz=vs.REFERENZ_EI,
                      name="Biegesteifigkeit einer Verbundstütze für die Schlankheit")
-            L = werte.laenge(f"L_K_{a}", rf"L_{{K,{a}}}", k.L_K * 1e-3, "Knicklänge")
+            L = werte.laenge(f"L_K_{a}", rf"L_{{K,{a}}}", k.L_K * 1e-3, T("Knicklänge"))
             N_cr = werte.kraft(f"N_cr_{a}", rf"N_{{cr,{a}}}", k.N_cr, "Kritische Normalkraft")
             p.formel(N_cr, r"\frac{\pi^2 \cdot @EI}{@L^2}", {"EI": EI, "L": L},
                      titel=f"Kritische Normalkraft um {a}", referenz=vs.REFERENZ_N_CR,
                      name="Kritische Normalkraft einer Verbundstütze")
             lam = werte.zahl(f"lam_{a}", rf"\bar{{\lambda}}_{{{a}}}", k.lam, "Bezogene Schlankheit")
             p.formel(lam, r"\sqrt{\frac{@NRk}{@Ncr}}", {"NRk": q.N_pl_Rk, "Ncr": N_cr},
-                     titel=f"Bezogene Schlankheit um {a}, höchstens {vs.LAMBDA_BIS:g}",
+                     titel=T("Bezogene Schlankheit um {a}, höchstens {vs.LAMBDA_BIS:g}", a=a,
+                             vs=vs),
                      referenz=vs.REFERENZ_LAMBDA, name="Bezogene Schlankheit einer Verbundstütze")
             alpha = werte.zahl(f"alpha_K_{a}", rf"\alpha_{{K,{a}}}", st.ALPHA_K[k.kurve],
                                "Imperfektionsbeiwert der Knickspannungskurve", stellen=2)
@@ -336,7 +340,7 @@ class _Fall:
             chi = werte.zahl(f"chi_K_{a}", rf"\chi_{{K,{a}}}", k.chi, "Abminderung beim Knicken")
             protokoll_abminderung(p, phi, chi, alpha, lam, st.LAMBDA_0_KNICKEN, wo=f"um {a}",
                                   referenz=st.REFERENZ_KNICKEN, name="Beiwert Φ beim Knicken")
-            N_K = werte.kraft(f"N_K_{a}", rf"N_{{K,{a},Rd}}", k.N_K_Rd, "Knickwiderstand")
+            N_K = werte.kraft(f"N_K_{a}", rf"N_{{K,{a},Rd}}", k.N_K_Rd, T("Knickwiderstand"))
             p.formel(N_K, r"@chi \cdot @Npl", {"chi": chi, "Npl": q.N_pl_Rd},
                      titel=f"Knickwiderstand um {a}", referenz=vs.REFERENZ_15,
                      name="Knickwiderstand einer Verbundstütze")
@@ -352,9 +356,9 @@ class _Fall:
         """
         p, werte, x, a = self.p, self.werte, self.x, b.achse
         p.titel(f"Biegung um {a}", ebene=4)
-        M = werte.moment(f"M_{a}_betrag", rf"|M_{{{a},Ed}}|", b.M * 1e-3, "Moment 1. Ordnung")
+        M = werte.moment(f"M_{a}_betrag", rf"|M_{{{a},Ed}}|", b.M * 1e-3, T("Moment 1. Ordnung"))
         M_II = werte.moment(f"M_II_{a}", rf"M_{{{a},Ed,II}}", b.M_II * 1e-3,
-                            "Moment nach Theorie 2. Ordnung")
+                            T("Moment nach Theorie 2. Ordnung"))
         if b.gehalten:
             p.text(f"Gehalten, L_K,{a} = 0: das Moment wächst nicht, ohne Imperfektion – "
                    f"M_{a},Ed,II = |M_{a},Ed| = {b.M / 1e6:.1f} kNm.")
@@ -363,11 +367,12 @@ class _Fall:
         mu, M_pl = self._interaktion(b)
         if len(x.biegung) == 1:
             M_Rd = werte.moment(f"M_Rd_{a}", rf"M_{{{a},Rd}}", x.alpha_M * b.mu * b.M_pl * 1e-3,
-                                "Widerstand nach (25)")
+                                T("Widerstand nach (25)"))
             hoch = ", S420 oder S460: 0.8" if x.alpha_M == vs.ALPHA_M_HOCHFEST else ""
             p.formel(M_Rd, r"@alpha \cdot @mu \cdot @M",
                      {"alpha": self.alpha_M, "mu": mu, "M": M_pl},
-                     titel=f"Widerstand um {a} nach (25){hoch}", referenz=vs.REFERENZ_25,
+                     titel=T("Widerstand um {a} nach (25){hoch}", a=a, hoch=hoch),
+                     referenz=vs.REFERENZ_25,
                      name="Widerstand einer Verbundstütze nach (25)")
             self.vergleiche[f"(25) um {a}"] = Vergleich(M_II, M_Rd)
         return M_II, mu, M_pl
@@ -380,7 +385,7 @@ class _Fall:
         p.formel(EI, rf"{vs.BEIWERT_D:g} \cdot \left({vorlage}\right)", eingaben,
                  titel=f"Bemessungssteifigkeit um {a}", referenz=vs.REFERENZ_EI_D,
                  name="Bemessungssteifigkeit einer Verbundstütze")
-        L = werte.laenge("L", "L", x.fall.L, "Länge der Stütze")
+        L = werte.laenge("L", "L", x.fall.L, T("Länge der Stütze"))
         N_cr = werte.kraft(f"N_cr_eff_{a}", rf"N_{{cr,eff,{a}}}", b.N_cr_eff,
                            "Kritische Normalkraft für die Bemessung")
         p.formel(N_cr, r"\frac{\pi^2 \cdot @EI}{@L^2}", {"EI": EI, "L": L},
@@ -392,12 +397,12 @@ class _Fall:
             self.vergleiche[f"(24) um {a}: N_Ed erreicht N_cr,eff"] = Vergleich(
                 self.N_Ed, werte.kraft(f"N_cr_eff_{a}_druck", rf"N_{{cr,eff,{a}}}", -b.N_cr_eff))
             return False
-        psi = werte.zahl(f"psi_{a}", rf"\psi_{{{a}}}", b.psi, "Verhältnis der Endmomente",
+        psi = werte.zahl(f"psi_{a}", rf"\psi_{{{a}}}", b.psi, T("Verhältnis der Endmomente"),
                          stellen=2)
         omega = werte.zahl(f"omega_{a}", rf"\omega_{{{a}}}", b.omega,
                            "Beiwert der Momentenverteilung", stellen=2)
         protokoll_omega(p, omega, psi, a)
-        k = werte.zahl(f"k_{a}", rf"k_{{{a}}}", b.k, "Vergrösserungsfaktor")
+        k = werte.zahl(f"k_{a}", rf"k_{{{a}}}", b.k, T("Vergrösserungsfaktor"))
         p.formel(k, r"\max\left(1;\ \frac{@omega}{1 - @N / @Ncr}\right)",
                  {"omega": omega, "N": self.N, "Ncr": N_cr},
                  titel=f"Vergrösserungsfaktor um {a}", referenz=vs.REFERENZ_K,
@@ -434,14 +439,15 @@ class _Fall:
         p.wert(M_N, titel=f"Dasselbe bei N_Ed: {_nulllinie(b.lage[1])}", referenz=vs.REFERENZ_MU)
         mu = werte.zahl(f"mu_d_{a}", rf"\mu_{{d,{a}}}", b.mu, "Beiwert der Interaktion")
         p.formel(mu, r"\min\left(1;\ \frac{@MN}{@M}\right)", {"MN": M_N, "M": M_pl},
-                 titel=f"Beiwert der Interaktion um {a}, höchstens 1", referenz=vs.REFERENZ_MU,
+                 titel=T("Beiwert der Interaktion um {a}, höchstens 1", a=a),
+                 referenz=vs.REFERENZ_MU,
                  name="Beiwert μ_d einer Verbundstütze")
         return mu, M_pl
 
     def _zweiachsig(self, teile: Dict[str, Tuple[Wert, Wert, Wert]]) -> None:
         """5.3.5: beide Achsen linear -- gegen die Grenze von (25)."""
         summe = self.werte.zahl("summe", r"\sum \frac{M_{Ed,II}}{\mu_d\, M_{pl,Rd}}", self.x.summe,
-                                "Ausnutzung, zweiachsig")
+                                T("Ausnutzung, zweiachsig"))
         eingaben = {f"{k}{a}": w for a, t in teile.items() for k, w in zip(("M", "mu", "P"), t)}
         self.p.formel(summe, r"\frac{@My}{@muy \cdot @Py} + \frac{@Mz}{@muz \cdot @Pz}", eingaben,
                       titel="Zweiachsig: beide Achsen linear zusammen",

@@ -1,5 +1,5 @@
 ---
-erzeugt: 17a685536507
+erzeugt: 7c0aefda1a2e
 art: modul
 tags: [modul]
 ---
@@ -87,8 +87,8 @@ class StahlBiegungQA(Lastfallnachweis)
 
 Biegung und Normalkraft eines Stahlquerschnitts, je Lastfall – siehe Dateikopf.
 
-- `THEMA = 'Stahlquerschnitt'`
-- `LANGNAME = 'Biegung und Normalkraft'`
+- `THEMA = T('Stahlquerschnitt')`
+- `LANGNAME = T('Biegung und Normalkraft')`
 - `ART = 'M-N'`
 - `KURZ = 'stahl'`
 
@@ -200,8 +200,8 @@ class StahlQuerkraftQA(Lastfallnachweis)
 
 Die Querkraft eines Stahlquerschnitts, je Lastfall – siehe Dateikopf.
 
-- `THEMA = 'Stahlquerschnitt'`
-- `LANGNAME = 'Querkraft'`
+- `THEMA = T('Stahlquerschnitt')`
+- `LANGNAME = T('Querkraft')`
 - `ART = 'V'`
 - `KURZ = 'stahl_v'`
 - `ZEICHEN = 'V'`
@@ -236,6 +236,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl_kennzahlen]]

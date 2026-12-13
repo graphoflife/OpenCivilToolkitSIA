@@ -46,6 +46,7 @@ from opencivil.core.berechnung import Eingaben
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.material.basis import Baustoff
 from opencivil.nachweis.mindestbewehrung import (
@@ -184,7 +185,7 @@ def protokoll_rissbreitengrenzen(p: Protokoll, e: Eingaben, analyse: Querschnitt
     for nummer, gruppe in enumerate(grenzen.gruppen, start=1):
         w = Zwischenwerte(f"{basis}.grenze{nummer}" if mehrere else basis)
         symbol = rf"\sigma_{{s,adm,{nummer}}}" if mehrere else r"\sigma_{s,adm}"
-        gruppe.wert = w.spannung("sigma_s_adm", symbol, gruppe.sigma, "Widerstand")
+        gruppe.wert = w.spannung("sigma_s_adm", symbol, gruppe.sigma, T("Widerstand"))
         s = gruppe.stab
         # Bei normaler Anforderung zaehlen Durchmesser und Beton nicht: es
         # gilt f_yk, und die Herleitung zeigt nur das.
@@ -227,5 +228,5 @@ def _tabelle_grenzen(p: Protokoll, staebe: Sequence[Stabangabe], grenzen: Grenze
         elemente = ", ".join(dict.fromkeys(staebe[i].element.name for i in gruppe.stellen))
         zeilen.append([Mathe(gruppe.wert.symbol), elemente,
                        Mathe(fest(gruppe.sigma / 1e6, 0))])
-    p.tabelle(kopf=["Grenze", "Elemente", Mathe(r"\sigma_{s,adm}\ [\mathrm{N/mm^2}]")],
+    p.tabelle(kopf=[T("Grenze"), T("Elemente"), Mathe(r"\sigma_{s,adm}\ [\mathrm{N/mm^2}]")],
               zeilen=zeilen, titel="Welche Stäbe welche Grenze haben", ausrichtung="llr")

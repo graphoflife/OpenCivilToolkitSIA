@@ -38,6 +38,7 @@ from typing import Dict, List
 from opencivil.core.berechnung import Eingabebezug, Eingaben, Prozedur
 from opencivil.core.einheiten import CM3, EINHEITSLOS, MM2, Groesse
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.wert import Wert, WertDef
 from opencivil.holzbau import gleichungen as gl
 from opencivil.holzbau.querschnitt import Holzquerschnitt, k_2
@@ -135,16 +136,18 @@ class HolzwerteQA(Prozedur):
             self.d[kurz] = WertDef(id=f"{basis}.{kurz}", symbol=symbol, einheit=einheit,
                                    beschreibung=beschreibung, referenz=referenz, stellen=stellen)
 
-        neu("eta_w", r"\eta_w", EINHEITSLOS, "Beiwert der Holzfeuchte", 2, TABELLE_4)
+        neu("eta_w", r"\eta_w", EINHEITSLOS, T("Beiwert der Holzfeuchte"), 2, TABELLE_4)
         for a in self.achsen:
-            neu(f"W_{a}", f"W_{a}", CM3, f"Widerstandsmoment um {a}, bis zur weitesten Faser")
+            neu(f"W_{a}", f"W_{a}", CM3, T("Widerstandsmoment um {a}, bis zur weitesten Faser",
+                                           a=a))
         if self.brettschicht:
-            neu("k_h", "k_h", EINHEITSLOS, "Höhenbeiwert des Brettschichtholzes", 3,
+            neu("k_h", "k_h", EINHEITSLOS, T("Höhenbeiwert des Brettschichtholzes"), 3,
                 gl.REFERENZ_K_H)
         for r in self.richtungen:
-            neu(f"A_V_{r}", rf"A_{{V,{r}}}", MM2, f"Schubfläche für eine Querkraft in {r}", 0)
+            neu(f"A_V_{r}", rf"A_{{V,{r}}}", MM2, T("Schubfläche für eine Querkraft in {r}", r=r),
+                0)
         if self.holz.rechteck:
-            neu("W_T", "W_T", CM3, "Torsionswiderstandsmoment des Rechtecks")
+            neu("W_T", "W_T", CM3, T("Torsionswiderstandsmoment des Rechtecks"))
         super().__init__(basis, ausgaben=list(self.d.values()),
                          bezuege=[Eingabebezug(k, analyse.id_von(k))
                                   for k in ("A", "I_y", "I_z", "I_yz")],
@@ -167,7 +170,7 @@ class HolzwerteQA(Prozedur):
             "Bruttoquerschnitt. Was die Nachweise der Lastfälle, die Kennzahlen und der Stab "
             "daraus lesen, steht hier einmal.")
         text = keine_hauptachsen(
-            f"Querschnittsanalyse «{self.analyse.name}»",
+            T("Querschnittsanalyse «{self.analyse.name}»", self=self),
             *(e.g(k).si for k in ("I_y", "I_z", "I_yz")), was="den Querschnitt",
             folge="Die Spannungen gelten mit der Nulllinie parallel zu y oder z und sind darum "
                   "nur genähert.")
@@ -183,7 +186,8 @@ class HolzwerteQA(Prozedur):
             return wert
 
         p.wert(belegen("eta_w", self.feuchte.eta_w),
-               titel=f"Feuchteklasse {self.feuchte.value} (Tabelle 3): {self.feuchte.erklaerung}",
+               titel=T("Feuchteklasse {self.feuchte.value} (Tabelle 3): {self.feuchte.erklaerung}",
+                       self=self),
                referenz=TABELLE_4)
         self._biegung(p, e, werte, belegen)
         self._schub(p, e, werte, belegen)
@@ -192,16 +196,16 @@ class HolzwerteQA(Prozedur):
         return ergebnis
 
     def _biegung(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, belegen) -> None:
-        p.annahme("Die Biegespannung je Achse an der weitesten Faser, y und z als Hauptachsen – "
-                  "beim Rechteck M/W, bei einem anderen Querschnitt auf der sicheren Seite (nach "
-                  "Vorgabe, nicht nachgeschlagen).")
+        p.annahme(T("Die Biegespannung je Achse an der weitesten Faser, y und z als Hauptachsen –"
+                    " beim Rechteck M/W, bei einem anderen Querschnitt auf der sicheren Seite "
+                    "(nach Vorgabe, nicht nachgeschlagen)."))
         for a in self.achsen:
             quer = "z" if a == "y" else "y"
             faser = werte.laenge(f"e_{quer}", f"e_{quer}", self.holz.faser(a) * 1e-3,
                                  f"Abstand der weitesten Faser vom Schwerpunkt, in {quer}")
             I = e[f"I_{a}"]
             p.formel(belegen(f"W_{a}", I.groesse.si / faser.groesse.si), r"\frac{@I}{@z}",
-                     {"I": I, "z": faser}, titel=f"Widerstandsmoment um {a}",
+                     {"I": I, "z": faser}, titel=T("Widerstandsmoment um {a}", a=a),
                      name=WIDERSTANDSMOMENT)
         if not self.brettschicht:
             return
@@ -215,9 +219,9 @@ class HolzwerteQA(Prozedur):
                      r"\min\left(\left(\frac{600\ \mathrm{mm}}{@h}\right)^{0.1};\ 1.1\right)",
                      {"h": h}, titel="Höhenbeiwert unter 600 mm Höhe, für die Biegung um y",
                      referenz=gl.REFERENZ_K_H, name="Höhenbeiwert des Brettschichtholzes")
-        p.annahme("Die Lamellen liegen parallel zu y: k_h gilt für die Biegung um y, mit der "
-                  "Höhe in z – nach Vorgabe, nicht nachgeschlagen. k_sys nimmt das Werkzeug "
-                  "nicht.")
+        p.annahme(T("Die Lamellen liegen parallel zu y: k_h gilt für die Biegung um y, mit der "
+                    "Höhe in z – nach Vorgabe, nicht nachgeschlagen. k_sys nimmt das Werkzeug "
+                    "nicht."))
 
     def _schub(self, p: Protokoll, e: Eingaben, werte: Zwischenwerte, belegen) -> None:
         p.ansatz(r"\tau = \frac{V \cdot S}{I \cdot b} = \frac{V}{A_V} \qquad "

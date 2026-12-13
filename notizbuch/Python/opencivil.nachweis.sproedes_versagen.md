@@ -1,5 +1,5 @@
 ---
-erzeugt: cef1c3e12877
+erzeugt: a2dd6a0d3c7d
 art: modul
 tags: [modul]
 ---
@@ -74,10 +74,10 @@ auch die andere auf.
 als mitgegebene Zahl, damit die Abhängigkeit im Graphen steht und die
 Rückverfolgung sie zeigt.
 
-- `THEMA = 'Sprödes Versagen'`
+- `THEMA = T('Sprödes Versagen')`
 - `ART = 'SV'`
 - `KUERZEL = 'SV'`
-- `BENENNUNG = 'sprödes Versagen'`
+- `BENENNUNG = T('sprödes Versagen')`
 - `REFERENZ = 'SIA 262:2025, 4.3.1.2'`
 
 #### SproedesVersagen.ansatz
@@ -115,6 +115,7 @@ def protokoll_lage(self, p: Protokoll, e: Eingaben, erg: Lagenergebnis, ansatz: 
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.lagennachweis]]
 - [[opencivil.nachweis.rissgroessen]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: b1363f62971d
+erzeugt: 3bf2aaa1d550
 art: modul
 tags: [modul]
 ---
@@ -71,7 +71,7 @@ class KennzahlenBlechQA(Kennzahlprozedur)
 
 Die Kennzahlen einer Blechverbunddecke – siehe Dateikopf.
 
-- `THEMA = 'Blechverbunddecke'`
+- `THEMA = T('Blechverbunddecke')`
 
 #### KennzahlenBlechQA.rechne
 
@@ -103,8 +103,8 @@ class BlechBiegungQA(Lastfallnachweis)
 
 Biegung und Normalkraft einer Blechverbunddecke, je Lastfall – siehe Dateikopf.
 
-- `THEMA = 'Blechverbunddecke'`
-- `LANGNAME = 'Biegung und Normalkraft'`
+- `THEMA = T('Blechverbunddecke')`
+- `LANGNAME = T('Biegung und Normalkraft')`
 - `ART = 'M-N'`
 - `KURZ = 'blech'`
 
@@ -142,7 +142,7 @@ class BlechSchubQA(Nachweis)
 
 Querkraft und Laengsschub einer Blechverbunddecke, je Lastfall – siehe Dateikopf.
 
-- `THEMA = 'Blechverbunddecke'`
+- `THEMA = T('Blechverbunddecke')`
 - `LANGNAME = 'Querkraft und Längsschub'`
 - `ART = 'V'`
 
@@ -175,6 +175,7 @@ def pruefe(self, e: Eingaben, p: Protokoll)
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.lastfallnachweis]]

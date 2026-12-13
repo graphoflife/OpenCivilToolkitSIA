@@ -1,5 +1,5 @@
 ---
-erzeugt: fbb313f07e05
+erzeugt: a5d0602142f5
 art: modul
 tags: [modul]
 ---
@@ -270,6 +270,7 @@ Formeln unveraendert gelten – mit den Kennwerten des Stahls der anderen.
 
 - [[opencivil.core.latex]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.nachweis.querschnittsloeser]]

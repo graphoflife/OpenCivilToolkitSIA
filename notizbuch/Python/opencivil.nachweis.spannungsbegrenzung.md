@@ -1,5 +1,5 @@
 ---
-erzeugt: c5702e731065
+erzeugt: ca459363a2b5
 art: modul
 tags: [modul]
 ---
@@ -561,7 +561,7 @@ Der Fall, in dem die Spannung am Plateau stehen bleibt.
 ## Konstanten
 
 - `VORGABE = Rechenwahl(saetze=Wertesaetze.alle(Werkstoffsatz.CHARAKTERISTISCH), a…` – Womit die Stahlspannungen rechnen, wenn das Kapitel nichts anderes waehlt: praezise, mit charakteristischen Werten – ein Gebrauchsnachweis fragt, was der Querschnitt tut, nicht was er darf. Die Norm verlangt Mittelwerte (SIA 262:2025, 4.4.1.2): beim Stahl gibt es nur f_yk, beim Beton laege f_cm hoeher als f_ck – f_ck liegt sicher (`notizbuch/Notizen/TODO.md`).
-- `_WIE = [['Werte', f'je Material nach Rechenwahl; Vorgabe {VORGABE.saetze.vor…` – Wie beide Kapitel der Stahlspannung rechnen, fuer ihre Hilfe.
+- `_WIE = [[T('Werte'), T('je Material nach Rechenwahl; Vorgabe {VORGABE.saetze…` – Wie beide Kapitel der Stahlspannung rechnen, fuer ihre Hilfe.
 - `HILFE = {'quasistaendig': {'zeilen': _WIE, 'formel': 'σ_s ≤ σ_s,adm (Tab. 17)…` – Was hinter dem Fragezeichen der beiden Kapitel steht, bei Platte und Querschnittsanalyse gleich; jedes Bauteil stellt seine Zeilen voran (`katalog.stahlspannung.hilfe`). Die Vorgabe aus [[opencivil.nachweis.spannungsbegrenzung#Konstanten|VORGABE]], die Grenze gegen das Fliessen aus [[opencivil.nachweis.spannungsgrenzen#Konstanten|FLIESSABSTAND]]. Bis 2026-12-11 stand sie in web/js/nachweise.js und schrieb beides ab.
 - `VERGLEICH_BEIM_FLIESSEN = 'Fliesst die Bewehrung, bleibt ihre Spannung am Plateau stehen, währe…` – Was verglichen wird, wenn die Bewehrung fliesst – siehe Dateikopf.
 
@@ -572,6 +572,7 @@ Der Fall, in dem die Spannung am Plateau stehen bleibt.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.material.basis]]
 - [[opencivil.material.betonstahl]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 92f0f99dd43f
+erzeugt: 779f31699ff2
 art: modul
 tags: [modul]
 ---
@@ -138,11 +138,11 @@ gezogenen Haelfte, der gezeichnete Querschnitt mit allen Staeben gegen
 die Risskraft des ganzen Betons.
 
 - `THEMA = 'Zwängung auf Normalkraft'`
-- `LANGNAME = 'Risse: Zwängung Normalkraft'`
+- `LANGNAME = T('Risse: Zwängung Normalkraft')`
 - `REFERENZ = REFERENZ_RISSBREITE`
 - `ART = 'N_Riss'`
 - `KUERZEL = 'NR'` – Im Zeichen des Erfuellungsgrads, und wie er heisst.
-- `BENENNUNG = 'Rissnormalkraft'`
+- `BENENNUNG = T('Rissnormalkraft')`
 - `EINLEITUNG = 'Eine aufgezwungene oder behinderte Verkürzung zieht den Querschnitt,…` – Der erste Satz der Herleitung.
 
 ### ZwaengungNormalkraft
@@ -230,8 +230,8 @@ Moment, bei dem der erste gezogene Stab seine Grenze erreicht. Gleich ist
 nur der Vergleich `M_s,adm >= M_Riss` – ein gemeinsamer Nachweis haette
 fast nur weitergereicht (Benutzer, 2026-10-17).
 
-- `THEMA = 'Zwängung auf Biegung'`
-- `LANGNAME = 'Risse: Zwängung Biegung'`
+- `THEMA = T('Zwängung auf Biegung')`
+- `LANGNAME = T('Risse: Zwängung Biegung')`
 - `REFERENZ = REFERENZ_RISSBREITE`
 - `ART = 'ZB'`
 - `KUERZEL = 'ZB'` – Im Zeichen des Erfuellungsgrads, und wie er heisst.
@@ -309,6 +309,7 @@ Lagen einen Stahl traegt.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.lagennachweis]]
 - [[opencivil.nachweis.rissanforderung]]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 044bf0a8a6ea
+erzeugt: 1324833d09f7
 art: modul
 tags: [modul]
 ---
@@ -102,7 +102,7 @@ Der Vergroesserungsfaktor der Durchbiegung in x, je gezogene Seite mit
 x-Bewehrung: unten omega_w, oben omega_w'. Er gehoert der Platte und
 rechnet immer – als Kennzahl und fuer den Verformungsnachweis.
 
-- `THEMA = 'Verformung'`
+- `THEMA = T('Verformung')`
 
 #### Vergroesserungsfaktor.rechne
 
@@ -134,7 +134,7 @@ Die Durchbiegung je Verformungsfall, in x – mit dem
 Vergroesserungsfaktor der Seite, die der Fall zieht
 ([[opencivil.nachweis.verformung#Vergroesserungsfaktor|Vergroesserungsfaktor]]).
 
-- `THEMA = 'Verformung'`
+- `THEMA = T('Verformung')`
 - `ART = 'w'`
 
 #### Verformung.pruefe
@@ -158,6 +158,7 @@ def pruefe(self, e: Eingaben, p: Protokoll) -> Ausfuehrung
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.querschnitt.lagenaufbau]]
 - [[opencivil.querschnitt.platte]]

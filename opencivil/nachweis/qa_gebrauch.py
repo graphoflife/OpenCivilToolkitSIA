@@ -80,6 +80,7 @@ from opencivil.core.nachweis import Fallausgang, Vergleich
 from opencivil.core.einheiten import fest
 from opencivil.core.latex import Mathe, angabe, bedingung
 from opencivil.core.protokoll import Protokoll, Zwischenwerte
+from opencivil.core.sprache import T
 from opencivil.core.suche import illinois
 from opencivil.core.wert import Wert, kennung_aus
 from opencivil.nachweis.gebrauchsebene import (
@@ -189,7 +190,7 @@ class AnalyseStellen(Stahlspannungsort):
         return f"{zustand.staebe[erg.stelle].element.name}: {erg.satz}"
 
     def dehnungsgrenze(self, basis: str, werte: Zwischenwerte, erg: Fallergebnis) -> Wert:
-        return werte.dehnung("eps_s_adm", r"\varepsilon_{s,adm}", erg.eps_s_adm, "Widerstand")
+        return werte.dehnung("eps_s_adm", r"\varepsilon_{s,adm}", erg.eps_s_adm, T("Widerstand"))
 
     def protokoll_gesetze(self, p: Protokoll, e: Eingaben, zustand: _Analysezustand,
                           wahl: Rechenwahl, basis: str) -> None:
@@ -207,7 +208,7 @@ class AnalyseStellen(Stahlspannungsort):
         teile = [rf"N_{{Ed,{index}}} = {fest(fall.N / 1e3, 1)}\ \mathrm{{kN}}"] + [
             rf"M_{{{a},Ed,{index}}} = {fest(m / 1e3, 1)}\ \mathrm{{kNm}}"
             for a, m in self.analyse.biegung.momente(fall.M_y, fall.M_z)]
-        p.gleichung(r" \qquad ".join(teile), titel="Einwirkung")
+        p.gleichung(r" \qquad ".join(teile), titel=T("Einwirkung"))
 
     def protokoll_ebene(self, p: Protokoll, werte: Zwischenwerte, zustand: _Analysezustand,
                         grenzen: Grenzen, erg: Fallergebnis) -> None:
@@ -236,10 +237,11 @@ def glieder_im_gleichgewicht(p: Protokoll, analyse: Querschnittsanalyse) -> None
     fehlt etwas, nichts ist falsch.
     """
     if analyse.spannglieder:
-        p.hinweis(f"{_namen(analyse)}: im Gleichgewicht mit ihrer Kraft gerechnet. Wie weit "
-                  f"ihre Spannung dabei zunimmt, prüft das Werkzeug noch nicht – mitzählen "
-                  f"darf der Spannstahl, solange sein Zuwachs unter der zulässigen "
-                  f"Stahlspannung und σ_p unter f_pd bleibt ({REFERENZ_SPANNSTAHL}).")
+        p.hinweis(T("{_namen_analyse}: im Gleichgewicht mit ihrer Kraft gerechnet. Wie weit ihre "
+                    "Spannung dabei zunimmt, prüft das Werkzeug noch nicht – mitzählen darf der "
+                    "Spannstahl, solange sein Zuwachs unter der zulässigen Stahlspannung und σ_p "
+                    "unter f_pd bleibt ({REFERENZ_SPANNSTAHL}).",
+                    _namen_analyse=_namen(analyse), REFERENZ_SPANNSTAHL=REFERENZ_SPANNSTAHL))
 
 
 def _tabelle_gezogen(p: Protokoll, staebe: Sequence[Stabangabe], grenzen: Grenzen,
@@ -260,7 +262,7 @@ def _tabelle_gezogen(p: Protokoll, staebe: Sequence[Stabangabe], grenzen: Grenze
                Mathe(fest(ebene.sigma_s[i] / 1e6, 0)),
                Mathe(fest(grenzen.sigma(i) / 1e6, 0))]
               for i in je_element.values()]
-    p.tabelle(kopf=["Element", Mathe(r"\varepsilon_s\ [‰]"),
+    p.tabelle(kopf=[T("Element"), Mathe(r"\varepsilon_s\ [‰]"),
                     Mathe(r"\sigma_s\ [\mathrm{N/mm^2}]"),
                     Mathe(r"\sigma_{s,adm}\ [\mathrm{N/mm^2}]")],
               zeilen=zeilen, titel="Gezogene Bewehrung, je Element der ungünstigste Stab",
@@ -324,7 +326,8 @@ class ZwaengungBiegungQA(Biegezwang, Richtungsnachweis):
         self.wahl = replace(VORGABE, kriechzahl=kriechzahl)
         basis = f"{analyse.id}.nachweis.zwang_biegung"
         self.d_ausnutzung = grade_je_seite(basis, self.KUERZEL,
-                                           f"Erfüllungsgrad {self.BENENNUNG}", self.REFERENZ,
+                                           T("Erfüllungsgrad {self.BENENNUNG}", self=self),
+                                           self.REFERENZ,
                                            analyse)
         super().__init__(basis, ausgaben=list(self.d_ausnutzung.values()),
                          bezuege=analyse.grundbezuege() + rissbezuege(analyse),
@@ -354,7 +357,7 @@ class ZwaengungBiegungQA(Biegezwang, Richtungsnachweis):
             M_s_adm_si, ebene, stab = gefunden
             M_Riss = protokoll_rissmoment(p, e, a, werte, brutto, riss, M_y, M_z,
                                           referenz=self.REFERENZ)
-            M_s_adm = werte.moment("M_s_adm", r"M_{s,adm}", M_s_adm_si, "Widerstand")
+            M_s_adm = werte.moment("M_s_adm", r"M_{s,adm}", M_s_adm_si, T("Widerstand"))
             p.wert(M_s_adm, titel="Moment, bei dem der erste gezogene Stab σ_s,adm erreicht")
             protokoll_ebene(p, werte, ebene, self.analyse.biegung)
             gruppe = grenzen.gruppe(stab)

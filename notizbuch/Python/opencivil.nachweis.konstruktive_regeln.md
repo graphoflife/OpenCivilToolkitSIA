@@ -1,5 +1,5 @@
 ---
-erzeugt: fbb2dc44a40d
+erzeugt: 2659efaf5d8c
 art: modul
 tags: [modul]
 ---
@@ -164,7 +164,7 @@ class KonstruktiveRegeln(Nachweis)
 
 Teilung, lichter Abstand und Buegelgehalt einer Platte – siehe Dateikopf.
 
-- `THEMA = 'Konstruktive Regeln'`
+- `THEMA = T('Konstruktive Regeln')`
 - `ART = 'KR'`
 - `EINLEITUNG = 'Drei Regeln der Norm hält die Bewehrung einer Platte ein, gleich wie…`
 
@@ -251,6 +251,7 @@ Die Bewehrung einer Richtung auf einer Seite, je Meter Breite.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.querkraft_buegel]]
 - [[opencivil.querschnitt.lagenaufbau]]

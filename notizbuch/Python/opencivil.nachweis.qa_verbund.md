@@ -1,5 +1,5 @@
 ---
-erzeugt: 307b40c5908c
+erzeugt: e855afd87a9f
 art: modul
 tags: [modul]
 ---
@@ -66,8 +66,8 @@ class VerbundBiegungQA(Lastfallnachweis)
 
 Biegung und Normalkraft eines Verbundquerschnitts, je Lastfall – siehe Dateikopf.
 
-- `THEMA = 'Verbundquerschnitt'`
-- `LANGNAME = 'Biegung und Normalkraft'`
+- `THEMA = T('Verbundquerschnitt')`
+- `LANGNAME = T('Biegung und Normalkraft')`
 - `ART = 'M-N'`
 - `KURZ = 'verbund'`
 
@@ -139,7 +139,7 @@ class VerbundQuerkraftQA(StahlQuerkraftQA)
 
 Die Querkraft eines Verbundquerschnitts, je Lastfall: wie im Stahl – siehe Dateikopf.
 
-- `THEMA = 'Verbundquerschnitt'`
+- `THEMA = T('Verbundquerschnitt')`
 - `REFERENZ = vw.REFERENZ_SCHUB`
 
 
@@ -149,7 +149,7 @@ Die Querkraft eines Verbundquerschnitts, je Lastfall: wie im Stahl – siehe Dat
 - `VOLL_ANGENOMMEN = 'Verdübelung voll angenommen, wie 5.1.2.1 es tut: Stahl und Beton tra…` – Wie die Verduebelung in die Lastfaelle eingeht – ohne Duebel und mit.
 - `MIT_DUEBELN = 'Bis zum Momentennullpunkt tragen die N Dübel eines Lastfalls N · P_R…`
 - `OHNE_ANZAHL = 'Für diesen Lastfall fehlt noch die Zahl der Dübel bis zum Momentennu…` – Was einem Lastfall fuer die Verduebelung fehlen kann – grau.
-- `OHNE_L_E = 'Für (29) fehlt diesem Lastfall noch L_e, der Abstand der Momentennul…`
+- `OHNE_L_E = T('Für (29) fehlt diesem Lastfall noch L_e, der Abstand der Momentenn…`
 - `OHNE_MOMENT = 'Ohne Moment prüft das Werkzeug die Dübel nicht: (29) gilt dem Längss…`
 - `NEGATIV = 'Im Bereich negativer Momente lässt 6.1.1.6 keine Teilverdübelung zu:…` – Warum volle Verduebelung verlangt ist, wo (29) nicht gilt.
 - `KAMMER = 'Kammerbeton zählt zum Stahl: er ist mit dem Steg verbunden (5.2.1.2)…`
@@ -162,6 +162,7 @@ Die Querkraft eines Verbundquerschnitts, je Lastfall: wie im Stahl – siehe Dat
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.lastfallnachweis]]
 - [[opencivil.nachweis.qa_stahl]]

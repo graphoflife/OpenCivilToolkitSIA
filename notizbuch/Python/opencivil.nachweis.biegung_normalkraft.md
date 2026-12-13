@@ -1,5 +1,5 @@
 ---
-erzeugt: a761c374173b
+erzeugt: 0287863337a6
 art: modul
 tags: [modul]
 ---
@@ -214,7 +214,7 @@ Erzeugt für jede Kombination einen Erfüllungsgrad und ein Urteil. Gemessen
 wird gegen die Linie der Wahl ([[opencivil.nachweis.biegung_normalkraft#MNBefund|MNBefund.massgebend]]); die andere
 ([[opencivil.nachweis.biegung_normalkraft#MNBefund|MNBefund.vergleich]]) steht im Diagramm daneben.
 
-- `THEMA = 'Biegung und Normalkraft'`
+- `THEMA = T('Biegung und Normalkraft')`
 - `ART = 'M-N'`
 
 #### BiegungNormalkraft.pruefe
@@ -346,7 +346,7 @@ Kennwerte.
 ### resistenzlinie
 
 ```python
-def resistenzlinie(wahl: Rechenwahl, e: Eingaben, p: Protokoll, *, querschnitt: Plattenquerschnitt, posten, richtung: Richtung, basis: str, schritte: int=SCHRITTE, vorsatz: str='', ebene: int=2, wahltitel: str='Rechenwahl') -> Widerstandslinie
+def resistenzlinie(wahl: Rechenwahl, e: Eingaben, p: Protokoll, *, querschnitt: Plattenquerschnitt, posten, richtung: Richtung, basis: str, schritte: int=SCHRITTE, vorsatz: str='', ebene: int=2, wahltitel: str=T('Rechenwahl')) -> Widerstandslinie
 ```
 
 Die Resistenzlinie einer Wahl aus den Eingaben von [[opencivil.nachweis.biegung_normalkraft#linienbezuege|linienbezuege]]
@@ -449,6 +449,7 @@ Ein SI-Wert in der Einheit seiner Achse, mit Einheitenzeichen.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.handrechnung]]

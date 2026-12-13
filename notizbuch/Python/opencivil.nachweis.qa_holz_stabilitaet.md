@@ -1,5 +1,5 @@
 ---
-erzeugt: 30cd86c80b33
+erzeugt: cc80d6031dbc
 art: modul
 tags: [modul]
 ---
@@ -60,8 +60,8 @@ class HolzStabilitaetQA(Lastfallnachweis)
 Knicken und Kippen eines Holzstabs, je Fall – siehe Dateikopf.
 
 - `THEMA = 'Knicken und Kippen eines Holzstabs'`
-- `LANGNAME = 'Knicken und Kippen'`
-- `ART = 'Stab'`
+- `LANGNAME = T('Knicken und Kippen')`
+- `ART = T('Stab')`
 - `KURZ = 'holz_stab'`
 
 #### HolzStabilitaetQA.belastet
@@ -182,6 +182,7 @@ def knickwiderstand(self, a: str, si: float) -> Wert
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.protokoll]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.holzbau.gleichungen]]
 - [[opencivil.holzbau.querschnitt]]
