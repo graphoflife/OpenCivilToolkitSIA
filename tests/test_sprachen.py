@@ -95,6 +95,9 @@ class TestSchrift(unittest.TestCase):
         self.assertEqual(schrift_falsch("Ore 10:30", "fr"), [])
         # Der Strich eines Formelzeichens ist kein Apostroph (2026-12-13).
         self.assertEqual(schrift_falsch("cohesion c'_k, φ'_k, otherwise γ' < 0", "en"), [])
+        self.assertEqual(schrift_falsch("partial factor of c' and of φ'", "en"), [])
+        self.assertEqual(schrift_falsch(r"Tête\ (x\,;\ y)", "fr"), [])
+        self.assertEqual(schrift_falsch("the girders' ends", "en"), ["«'»"])
 
     def test_jede_uebersetzung(self):
         for sprache in SPRACHEN:

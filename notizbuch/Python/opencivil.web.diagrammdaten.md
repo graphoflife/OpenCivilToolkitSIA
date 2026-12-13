@@ -1,5 +1,5 @@
 ---
-erzeugt: f3a474ec0662
+erzeugt: 2e4c4cb4ee54
 art: modul
 tags: [modul]
 ---
@@ -298,7 +298,7 @@ von `V_z` tragen, in kN – ohne sie `None`.
 - `MN = {'M': Anzeigegroesse('M', KNM), 'N': Anzeigegroesse('N', KN, vorzeich…` – Das M-N-Diagramm: jeder Punkt in Moment und Normalkraft – der Linien, der Fälle und des Knickens.
 - `MV = {'M': Anzeigegroesse('M_Ed', KNM, 'M_{Ed}'), 'v': Anzeigegroesse('v_R…` – Querkraft über Moment: das Moment, der Widerstand und die Einwirkung je Meter, die Normalkraft, für die die Kurve gilt.
 - `NEIGUNG = {'alpha': Anzeigegroesse('α', GRAD, '\\alpha', 0), 'V': Anzeigegroess…` – Querkraft über Neigung: die Neigung steht schon in ganzen Grad (die Suche geht gradweise), Widerstand und Einwirkung je Meter, die statische Höhe.
-- `INTERAKTION = {'N': Anzeigegroesse('N', KN, vorzeichen='Zug positiv', schritt=50.0)…` – Das Interaktionsdiagramm der Querschnittsanalyse: die Flaeche aller Bruchzustaende im Raum, je Groesse, bei der sie geschnitten werden kann ([[opencivil.querschnitt.widerstandsflaeche#Konstanten|GROESSEN]]) – dazu, wie weit das Feld springt, in dem ihr fester Wert steht. Die Seite bekommt sie mit dem Katalog: sie fragt nach dem Schnitt, bevor das erste Bild kommt. Bis 2026-12-11 schrieb sie Achsentitel, Einheit und Schritt selbst.
+- `INTERAKTION = {'N': Anzeigegroesse('N', KN, vorzeichen=T('Zug positiv'), schritt=50…` – Das Interaktionsdiagramm der Querschnittsanalyse: die Flaeche aller Bruchzustaende im Raum, je Groesse, bei der sie geschnitten werden kann ([[opencivil.querschnitt.widerstandsflaeche#Konstanten|GROESSEN]]) – dazu, wie weit das Feld springt, in dem ihr fester Wert steht. Die Seite bekommt sie mit dem Katalog: sie fragt nach dem Schnitt, bevor das erste Bild kommt. Bis 2026-12-11 schrieb sie Achsentitel, Einheit und Schritt selbst.
 - `NEIGUNG_VON = 25` – Wie weit die Neigungskurve mindestens reicht, in Grad. Die beiden Grenzen des Benutzers liegen normalerweise darin; gehen sie darueber hinaus, waechst die Achse mit – ein abgeschnittener Ast waere schlimmer als eine breite Achse.
 - `NEIGUNG_BIS = 45`
 - `_LINIENGROESSEN = {spannungsanalyse.Analyseart.MOMENT_KRUEMMUNG: (Anzeigegroesse('M', K…` – Was eine Linie zeigt, je Art ihrer Linie: die laufende Kraft, die festgehaltene und die Verformung. Massstab und Beschriftung an einer Stelle – bis 2026-10-18 skalierte der Kern hier, und spannungsbild.js schrieb Zeichen und Einheiten ein zweites Mal daneben (LINIEN, MODULE).
@@ -309,6 +309,7 @@ von `V_z` tragen, in kN – ohne sie `None`.
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wert]]
 - [[opencivil.nachweis.resistenzlinie]]
 - [[opencivil.nachweis.schubwandnachweis]]

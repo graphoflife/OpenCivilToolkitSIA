@@ -148,4 +148,271 @@ SAETZE: Dict[str, str] = {
             "σ = 0 jusqu’à {blockanteil:.2f}·ε_c2d, f_cd au-delà. Correspond [Druckzone:au] "
             "{BLOCKANTEIL}·x [Handrechnung:du]."),
     "⌀ und Teilung": "⌀ et [Teilung:sg]",
+    " ({bruch})": " ({bruch})",
+    "; in «{name}» ": " ; dans « {name} » ",
+    "Alle Nachweise erfüllt, kleinstes {alpha}.":
+        "Toutes [Nachweis:les] satisfaites, plus petit {alpha}.",
+    "Am Schnitt {weg} {V_d}, {V_Rd}.": "Dans [Schnitt:le] {weg} {V_d}, {V_Rd}.",
+    "An der Stufe von {bereich} kein eigener Schnitt: innerhalb ist kein Platz für ihn.":
+        (
+            "Au ressaut de {bereich}, [Schnitt:aucun] propre : il n’y a pas de place pour elle à "
+            "l’intérieur."),
+    "An der Stufe von {bereich} {V_d}, {V_Rd}.": "Au ressaut de {bereich} {V_d}, {V_Rd}.",
+    "Auf Druck {R_a} und {R_i}, auf Zug {R_a_zug} und {R_i_zug}.":
+        "En compression {R_a} et {R_i}, en traction {R_a_zug} et {R_i_zug}.",
+    "Aus dem Versuch {R_druck} auf Druck und {R_zug} auf Zug.":
+        "D’après l’essai {R_druck} en compression et {R_zug} en traction.",
+    "Beton {beton}, Längsbewehrung {stahl}.": "[Beton:Sg] {beton}, [Längsbewehrung:sg] {stahl}.",
+    "Blass: Punkte mit anderem N.": "En pâle : points avec un autre N.",
+    (
+        "Daneben je Richtung die Querkraft V und das Moment M des Kerns, unter jedem Geschoss; der"
+        " Kragarm ist unten eingespannt. Angeschrieben ist der Wert am Fuss, M am Fuss ist {M_0}."):
+        (
+            "À côté, pour chaque direction, [Querkraft:le] V et [Moment:le] M [Kern:du], sous "
+            "chaque [Geschoss:sg] ; [Kragarm:le] est encastré en bas. La valeur indiquée est celle"
+            " au pied ; M au pied vaut {M_0}."),
+    (
+        "Davon zählen {zaehlen} in (68); die übrigen {nicht}, blass, queren den Schnitt, wo er "
+        "nicht zählt (Figur 23a)."):
+        (
+            "Comptent dans (68) : {zaehlen} ; les {nicht} autres, en pâle, traversent [Schnitt:le]"
+            " là où elle ne compte pas (figure 23a)."),
+    "Der Zustand der Suche ist nicht lesbar.": "L’état de la recherche n’est pas lisible.",
+    (
+        "Die Leiste mit den meisten Ankern, längs geschnitten, massstäblich bis auf die Köpfe: "
+        "Anker {phi} aus {stahl}, {h_A}."):
+        (
+            "Le rail avec le plus de goujons, coupé en long, à l’échelle sauf les têtes : goujons "
+            "{phi} en {stahl}, {h_A}."),
+    (
+        "Die Leiste steht in {bereich}, {h} mm dick; rechts seine Stufe, dahinter {h_stufe:.0f} "
+        "mm. Von der Stufe bleibt sie c_nom weg."):
+        (
+            "Le rail se trouve dans {bereich}, d’une épaisseur de {h} mm ; à droite son ressaut, "
+            "au-delà {h_stufe:.0f} mm. Il reste à c_nom du ressaut."),
+    (
+        "Die Leiste steht in {bereich}, {h} mm dick; seine Stufe liegt weiter draussen. Von der "
+        "Stufe bleibt sie c_nom weg."):
+        (
+            "Le rail se trouve dans {bereich}, d’une épaisseur de {h} mm ; son ressaut se trouve "
+            "plus à l’extérieur. Il reste à c_nom du ressaut."),
+    (
+        "Die Linie mit den meisten Bügelschenkeln, längs geschnitten, massstäblich bis auf die "
+        "Biegungen: Bügelschenkel {phi} aus {stahl}, {h_A}."):
+        (
+            "La ligne avec le plus de branches [Bügel:de], coupée en long, à l’échelle sauf les "
+            "coudes : branches [Bügel:de] {phi} en {stahl}, {h_A}."),
+    (
+        "Die Linie steht in {bereich}, {h} mm dick; rechts seine Stufe, dahinter {h_stufe:.0f} mm."
+        " Von der Stufe bleibt sie c_nom weg."):
+        (
+            "La ligne se trouve dans {bereich}, d’une épaisseur de {h} mm ; à droite son ressaut, "
+            "au-delà {h_stufe:.0f} mm. Elle reste à c_nom du ressaut."),
+    (
+        "Die Linie steht in {bereich}, {h} mm dick; seine Stufe liegt weiter draussen. Von der "
+        "Stufe bleibt sie c_nom weg."):
+        (
+            "La ligne se trouve dans {bereich}, d’une épaisseur de {h} mm ; son ressaut se trouve "
+            "plus à l’extérieur. Elle reste à c_nom du ressaut."),
+    (
+        "Die Linie zeigt {J} über die Tiefe: {formel}. Am Fuss der untersten Schicht noch "
+        "{J_fuss}; darunter gilt der Baugrund als unzusammendrückbar."):
+        (
+            "La ligne montre {J} sur la profondeur : {formel}. Au pied de la couche la plus basse,"
+            " encore {J_fuss} ; en dessous, [Baugrund:le] est considéré comme incompressible."),
+    "Die übrigen Nachweise erfüllt, kleinstes {alpha}.":
+        "Les autres [Nachweis:pl] satisfaites, plus petit {alpha}.",
+    (
+        "Durchstanzbewehrung an der Stufe von {bereich}: {name} im Abstand {abstaende} von der "
+        "Stufe."):
+        (
+            "[Durchstanzbewehrung:Sg] au ressaut de {bereich} : {name} à une distance {abstaende} "
+            "du ressaut."),
+    "Durchstanzbewehrung: {name} im Abstand {abstaende} vom Rand der Stütze.":
+        "[Durchstanzbewehrung:Sg] : {name} à une distance {abstaende} [Rand:du] de [Stütze:le].",
+    "Durchstanzbewehrung: {name} im Abstand {abstaende} vom Rand des Pilzes.":
+        (
+            "[Durchstanzbewehrung:Sg] : {name} à une distance {abstaende} [Rand:du] de "
+            "[Stahlpilz:le]."),
+    (
+        "Es trägt nur das Tragglied aus {stahl}, aussen um die Abrostung {dt} verkleinert: "
+        "gestrichelt (SIA 267:2013, 9.5.2.4.8)."):
+        (
+            "Seul l’élément porteur en {stahl} porte, réduit à l’extérieur de [Abrostung:le] "
+            "{dt} : en tirets (SIA 267:2013, 9.5.2.4.8)."),
+    "Es trägt nur das Tragglied aus {stahl}; ohne Abrostung, {dt}.":
+        "Seul l’élément porteur en {stahl} porte ; sans [Abrostung:sg], {dt}.",
+    (
+        "Gestrichelt, so weit sie ins Bild fallen, die Grenzen: neben M und V der Widerstand des "
+        "Pfahls mit der Normalkraft in derselben Tiefe, neben p der Erdwiderstand {p_E}."):
+        (
+            "En tirets, dans la mesure où elles entrent dans l’image, les limites : à côté de M et"
+            " V, [Widerstand:le] [Pfahl:du] avec [Normalkraft:le] à la même profondeur, à côté de "
+            "p, [Erdwiderstand:le] {p_E}."),
+    (
+        "Gestrichelt, was nicht zählt: weiter als {grenze} von den Ecken grosser Stützen und "
+        "entlang von Wänden, und was hinter Aussparungen liegt."):
+        (
+            "En tirets, ce qui ne compte pas : plus loin que {grenze} [Ecke:des] de grandes "
+            "[Stütze:pl] et le long [Wand:des], et ce qui se trouve derrière [Aussparung:des]."),
+    "Getönt die Plattenbereiche mit ihrer Dicke; an der Stütze gilt {d}.":
+        (
+            "En teinte, les zones de [Platte:sg] avec leur épaisseur ; à [Stütze:le], {d} "
+            "s’applique."),
+    "Gleitkörper nach Prandtl: {H} unter der Sohle, {L} neben ihr":
+        "[Gleitkörper:Sg] selon Prandtl : {H} sous [Fundamentsohle:le], {L} à côté d’elle",
+    "Gleitkörper nach Prandtl: {H} unter der Sohle, {L} neben ihr – gezeichnet für {ohne}":
+        (
+            "[Gleitkörper:Sg] selon Prandtl : {H} sous [Fundamentsohle:le], {L} à côté d’elle – "
+            "dessinée pour {ohne}"),
+    (
+        "Hinterlegt, wo sie zählen: von {von} bis {bis} vom Rand der gestützten Fläche – {n} je "
+        "Leiste (Gleichung (68))."):
+        (
+            "En fond, là où ils comptent : de {von} à {bis} [Rand:du] de la surface "
+            "d’[Auflager:sg] – {n} par rail (équation (68))."),
+    (
+        "Hinterlegt, wo sie zählen: von {von} bis {bis} vom Rand der gestützten Fläche – {n} je "
+        "Linie (Gleichung (68))."):
+        (
+            "En fond, là où elles comptent : de {von} à {bis} [Rand:du] de la surface "
+            "d’[Auflager:sg] – {n} par ligne (équation (68))."),
+    (
+        "Je Geschoss sein Kern im Grundriss, verkleinert und alle im selben Massstab, x nach "
+        "rechts und y nach oben: {wo}. Am Fuss die Nummern seiner getrennten Teile, wo er aus "
+        "mehreren besteht."):
+        (
+            "Pour chaque [Geschoss:sg], son [Kern:sg] en [Grundriss:sg], réduit et tous à la même "
+            "échelle, x vers la droite et y vers le haut : {wo}. Au pied, les numéros de ses "
+            "parties séparées, là où il en compte plusieurs."),
+    (
+        "Je Geschoss sein Kern im Grundriss, verkleinert und alle im selben Massstab, x nach "
+        "rechts und y nach oben: «{kern}» in jedem. Am Fuss die Nummern seiner getrennten Teile, "
+        "wo er aus mehreren besteht."):
+        (
+            "Pour chaque [Geschoss:sg], son [Kern:sg] en [Grundriss:sg], réduit et tous à la même "
+            "échelle, x vers la droite et y vers le haut : « {kern} » dans chacun. Au pied, les "
+            "numéros de ses parties séparées, là où il en compte plusieurs."),
+    "Leer: die des ersten Falls, «{name}».": "Vides : ceux du premier cas, « {name} ».",
+    "Leer: ohne Fall N = 0.": "Vides : sans cas, N = 0.",
+    "Links der Stahlpilz {pilz}: an ihm setzen die Bügel an.":
+        "À gauche [Stahlpilz:le] {pilz} : [Bügel:les] s’y raccordent.",
+    "Links der Stahlpilz {pilz}: an ihm setzen die Leisten an.":
+        "À gauche [Stahlpilz:le] {pilz} : les rails s’y raccordent.",
+    "Länge des Fundaments {L}, senkrecht zum Bild.":
+        "Longueur de [Fundament:le] {L}, perpendiculaire à l’image.",
+    "Länge des Fundaments {L}, senkrecht zum Schnitt.":
+        "Longueur de [Fundament:le] {L}, perpendiculaire à [Schnitt:le].",
+    (
+        "Mantel {R_s} und Fuss {R_b}: {R_a}. Rechts der Achse die Mantelreibung {q_s} je Stück, "
+        "unten der Spitzendruck {q_b}."):
+        (
+            "Fût {R_s} et pied {R_b} : {R_a}. À droite de [Achse:le], [Mantelreibung:le] {q_s} par"
+            " tronçon, en bas [Spitzendruck:le] {q_b}."),
+    "Masse in mm, massstäblich.": "Cotes en mm, à l’échelle.",
+    "Mit charakteristischen Werten der Festigkeit F = {F}.":
+        "Avec [charakteristischer Wert:des] de [Scherfestigkeit:le] F = {F}.",
+    "Nachweisschnitt im Abstand {abstand} um die gestützte Fläche; wirksam {u} mit {k_e}.":
+        (
+            "[Nachweisschnitt:Sg] à une distance {abstand} autour de la surface d’[Auflager:sg] ; "
+            "effectif {u} avec {k_e}."),
+    "Nicht alle Nachweise erfüllt, kleinstes {alpha}.":
+        "[Nachweis:Les] ne sont pas toutes satisfaites, plus petit {alpha}.",
+    "Nicht gerechnet.": "Pas calculé.",
+    "Ohne Bewehrung {vergleich}.": "Sans [Bewehrung:sg] {vergleich}.",
+    "Ohne Schicht keine Setzung.": "Sans couche, [Setzung:aucun].",
+    "Quer, in «{name}» ": "Transversalement, dans « {name} » ",
+    "Querkraft und Torsion sind nicht nachgewiesen → kein Schubfluss.":
+        "[Querkraft:Le] et [Torsion:le] ne sont pas vérifiés → [Schubfluss:aucun].",
+    "Richtung {r}: {vergleich}{urteil}{grad} (39).":
+        "Direction {r} : {vergleich}{urteil}{grad} (39).",
+    "Schlaff: gerechnet unter der Mitte – dort ist die Setzung am grössten (Kap. 8.10).":
+        (
+            "Souple : calculé sous le centre – c’est là que [Setzung:le] est le plus grand (Kap. "
+            "8.10)."),
+    (
+        "Schnitt an der Stufe von {bereich} ({farbe}) im Abstand {abstand} ausserhalb des "
+        "Bereichs, mit {d_v} der dünneren Platte."):
+        (
+            "[Schnitt:Sg] au ressaut de {bereich} ({farbe}) à une distance {abstand} à l’extérieur"
+            " de la zone, avec {d_v} de [Platte:le] plus mince."),
+    (
+        "Schnitt an der Stufe von {bereich} ({farbe}) im Abstand {abstand} innerhalb des Bereichs,"
+        " mit {d_v} der dünneren Platte."):
+        (
+            "[Schnitt:Sg] au ressaut de {bereich} ({farbe}) à une distance {abstand} à l’intérieur"
+            " de la zone, avec {d_v} de [Platte:le] plus mince."),
+    (
+        "Schnitt {weg} ({farbe}): der schwächste um die Stütze; jedes Stück zählt mit {k_r_d_v} "
+        "seiner Stelle."):
+        (
+            "[Schnitt:Sg] {weg} ({farbe}) : la plus faible autour de [Stütze:le] ; chaque tronçon "
+            "compte avec {k_r_d_v} de son emplacement."),
+    (
+        "Stahlpilz: {pilz}. Seine gestützte Fläche reicht bis an die Enden der Stege; der Schnitt "
+        "um sie (violett) liegt {abstand} weit aussen. Den Widerstand des Pilzes selbst bestätigt "
+        "der Hersteller."):
+        (
+            "[Stahlpilz:Sg] : {pilz}. Sa surface d’[Auflager:sg] s’étend jusqu’aux extrémités "
+            "[Steg:des] ; [Schnitt:le] qui l’entoure (en violet) se trouve {abstand} plus à "
+            "l’extérieur. [Widerstand:Le] de [Stahlpilz:le] elle-même est confirmée par le "
+            "fabricant."),
+    (
+        "Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer Ecke – seine "
+        "Setzung ist die mittlere des Fundaments (Kap. 8.10, Bild 8.15)."):
+        (
+            "Rigide : calculé au point K, {x} le long de {L} et {y} le long de {B} depuis "
+            "[Ecke:un] – son [Setzung:sg] est [Setzung:le] moyen de [Fundament:le] (Kap. 8.10, "
+            "figure 8.15)."),
+    (
+        "Tragsicherheit, mit {E_sd}; der Kopf eingespannt. Die Tiefe z ab Terrain, die Querkraft H"
+        " in Richtung von y, das Moment dreht wie H über dem Kopf."):
+        (
+            "[Tragsicherheit:Sg], avec {E_sd} ; la tête encastrée. La profondeur z sous le "
+            "terrain, [Querkraft:le] H dans la direction de y, [Moment:le] tourne comme H "
+            "au-dessus de la tête."),
+    (
+        "Tragsicherheit, mit {E_sd}; der Kopf frei drehbar. Die Tiefe z ab Terrain, die Querkraft "
+        "H in Richtung von y, das Moment dreht wie H über dem Kopf."):
+        (
+            "[Tragsicherheit:Sg], avec {E_sd} ; la tête libre de tourner. La profondeur z sous le "
+            "terrain, [Querkraft:le] H dans la direction de y, [Moment:le] tourne comme H "
+            "au-dessus de la tête."),
+    "Um den Pilz ohne Bewehrung: {V_d}, {V_Rd}.":
+        "Autour de [Stahlpilz:le] sans [Bewehrung:sg] : {V_d}, {V_Rd}.",
+    "Um die Stütze {V_d}, {V_Rd}.": "Autour de [Stütze:le] {V_d}, {V_Rd}.",
+    "Undrainiert: kein Gleitkörper gezeichnet.": "Non drainé : [Gleitkörper:aucun] dessinée.",
+    "blau": "bleu",
+    "braun": "brun",
+    "gehalten": "retenu",
+    "grün": "vert",
+    "keine Einwirkung": "[Einwirkung:aucun]",
+    "türkis": "turquoise",
+    "{S_d}, {F_d}, {M_0} – mit q = 1.0 für Abheben und Kippen (16.5.1.9): {F_d_1}, {M_0_1}.":
+        (
+            "{S_d}, {F_d}, {M_0} – avec q = 1.0 pour le soulèvement et le renversement "
+            "(16.5.1.9) : {F_d_1}, {M_0_1}."),
+    "{geschosse}: {grund}.": "{geschosse} : {grund}.",
+    "{gruende} Die Nachweise mit Durchstanzbewehrung sind darum nicht geführt.":
+        "{gruende} [Nachweis:Les] avec [Durchstanzbewehrung:sg] ne sont donc pas effectuées.",
+    (
+        "{name}: {N_Ed} · {T_Ed} · {delta_R} – die Kräfte im Verhältnis zueinander, nicht im "
+        "Massstab der Längen"):
+        (
+            "{name} : {N_Ed} · {T_Ed} · {delta_R} – les forces en proportion les unes des autres, "
+            "pas à l’échelle des longueurs"),
+    "{raster}; es zählen {zaehlen}.": "{raster} ; {zaehlen} comptent.",
+    "{titel} ({figur})": "{titel} ({figur})",
+    "{urteil}: {gruende}.": "{urteil} : {gruende}.",
+    "«{kern}» in {geschosse}": "« {kern} » dans {geschosse}",
+    "Äusserer Schnitt (orange) im Abstand {abstand} um die äussersten Anker: {u}, {V_d}, {V_Rd}.":
+        (
+            "[Schnitt:Sg] extérieure (orange) à une distance {abstand} autour des goujons les plus"
+            " extérieurs : {u}, {V_d}, {V_Rd}."),
+    (
+        "Äusserer Schnitt (orange) im Abstand {abstand} um die äussersten Bügelschenkel: {u}, "
+        "{V_d}, {V_Rd}."):
+        (
+            "[Schnitt:Sg] extérieure (orange) à une distance {abstand} autour des branches "
+            "[Bügel:de] les plus extérieures : {u}, {V_d}, {V_Rd}."),
 }

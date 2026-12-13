@@ -37,7 +37,7 @@ from opencivil.core.einheiten import EINHEITSLOS, KN, KNM, S, T
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import OHNE_EINWIRKUNG
 from opencivil.core.rechenwerk import Loesung
-from opencivil.core.sprache import satzanfang
+from opencivil.core.sprache import satzanfang, verbunden
 from opencivil.erdbeben.ersatzkraft import (
     NICHT_GERECHNET, NICHT_ZULAESSIG, Erdbebenbefund, Richtungsbefund, gewicht,
 )
@@ -92,8 +92,9 @@ def ansicht(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     if befund.ohne_einwirkung:
         meldungen.append({"text": OHNE_EINWIRKUNG, "fehler": False})
     if not befund.zulaessig:
-        satz = f"{NICHT_ZULAESSIG}: {'; '.join(befund.gruende)}"
-        meldungen.append({"text": f"{satz[0].upper()}{satz[1:]}.", "fehler": True})
+        satz = sprache.T("{urteil}: {gruende}.", urteil=NICHT_ZULAESSIG,
+                         gruende=verbunden(befund.gruende, "; "))
+        meldungen.append({"text": satzanfang(satz), "fehler": True})
     meldungen += [{"text": h, "fehler": False} for h in befund.hinweise]
     meldungen.append({"text": NICHT_GERECHNET, "fehler": False})
     return {
@@ -120,8 +121,14 @@ def _kernmeldungen(namen: Sequence[str], befunde: Sequence[Kernbefund]) -> List[
     for name, b in zip(namen, befunde):
         if isinstance(b, Grund):
             fehlt.setdefault((b.text, b.falsch), []).append(name)
-    return [{"text": f"«{'», «'.join(geschosse)}»: {text}.", "fehler": falsch}
+    return [{"text": sprache.T("{geschosse}: {grund}.", geschosse=_namen(geschosse), grund=text),
+             "fehler": falsch}
             for (text, falsch), geschosse in fehlt.items()]
+
+
+def _namen(namen: Sequence[str]) -> str:
+    """Namen in Anführungszeichen, mit Komma: «EG», «1. OG»."""
+    return verbunden([sprache.T("«{name}»", name=name) for name in namen], ", ")
 
 
 def _grundriss(kern: Kerndaten, analyse: Any) -> Dict[str, Any]:
@@ -148,18 +155,24 @@ def _verlaufslegende(namen: Sequence[str], befunde: Sequence[Kernbefund],
         if isinstance(b, Kerndaten):
             je_kern.setdefault(b.analyse, []).append(name)
     zeilen = []
-    if je_kern:
-        wo = (f"«{next(iter(je_kern))}» in jedem" if len(je_kern) == 1 else
-              ", ".join(f"«{kern}» in «{'», «'.join(geschosse)}»"
-                        for kern, geschosse in je_kern.items()))
-        zeilen.append(zeile("Je Geschoss sein Kern im Grundriss, verkleinert und alle im selben "
-                            f"Massstab, x nach rechts und y nach oben: {wo}. Am Fuss die Nummern "
-                            "seiner getrennten Teile, wo er aus mehreren besteht."))
+    if len(je_kern) == 1:
+        zeilen.append(zeile(sprache.T(
+            "Je Geschoss sein Kern im Grundriss, verkleinert und alle im selben Massstab, x nach "
+            "rechts und y nach oben: «{kern}» in jedem. Am Fuss die Nummern seiner getrennten "
+            "Teile, wo er aus mehreren besteht.", kern=next(iter(je_kern)))))
+    elif je_kern:
+        wo = verbunden([sprache.T("«{kern}» in {geschosse}", kern=kern,
+                                  geschosse=_namen(geschosse))
+                        for kern, geschosse in je_kern.items()], ", ")
+        zeilen.append(zeile(sprache.T(
+            "Je Geschoss sein Kern im Grundriss, verkleinert und alle im selben Massstab, x nach "
+            "rechts und y nach oben: {wo}. Am Fuss die Nummern seiner getrennten Teile, wo er aus "
+            "mehreren besteht.", wo=wo)))
     if befund.richtungen:
-        zeilen.append(zeile("Daneben je Richtung die Querkraft V und das Moment M des Kerns, "
-                            "unter jedem Geschoss; der Kragarm ist unten eingespannt. "
-                            "Angeschrieben ist der Wert am Fuss, M am Fuss ist ",
-                            Mathe("M_0"), "."))
+        zeilen.append(zeile(sprache.T(
+            "Daneben je Richtung die Querkraft V und das Moment M des Kerns, unter jedem "
+            "Geschoss; der Kragarm ist unten eingespannt. Angeschrieben ist der Wert am Fuss, M "
+            "am Fuss ist {M_0}.", M_0=Mathe("M_0"))))
     return zeilen
 
 
@@ -197,14 +210,18 @@ def _legende(b: Richtungsbefund, nachweis, loesung: Loesung) -> List[list]:
     """Je Richtung: T_1 gegen 4 T_C mit dem Urteil (39), dann F_d und M_0 -- mit q und mit q = 1."""
     r = b.richtung
     gefunden = next(u for u in loesung.urteile if u.ziel == nachweis.d_grad[r].id)
+    vergleich, wort, grad = urteil(
+        rf"T_{{1,{r}}} = {masszahl(b.T1, S, 3)}", r"\le",
+        rf"T_{{1,max}} = 4 \cdot T_C = {masszahl(gefunden.widerstand.groesse.si, S, 2)}",
+        gefunden.erfuellt, gefunden.gradtext(latex=True))
     return [
-        zeile(f"Richtung {r}: ", *urteil(
-            rf"T_{{1,{r}}} = {masszahl(b.T1, S, 3)}", r"\le",
-            rf"T_{{1,max}} = 4 \cdot T_C = {masszahl(gefunden.widerstand.groesse.si, S, 2)}",
-            gefunden.erfuellt, gefunden.gradtext(latex=True)), " (39)."),
-        zeile(zahlformel(f"S_{{d,{r}}}", b.S_d, EINHEITSLOS, 3), ", ",
-              zahlformel(f"F_{{d,{r}}}", b.F_d, KN, 0), ", ",
-              zahlformel(f"M_{{0,{r}}}", b.M_0, KNM, 0), " – mit q = 1.0 für Abheben und "
-              "Kippen (16.5.1.9): ", zahlformel("F_d", b.F_d_1, KN, 0), ", ",
-              zahlformel("M_0", b.M_0_1, KNM, 0), "."),
+        zeile(sprache.T("Richtung {r}: {vergleich}{urteil}{grad} (39).", r=r, vergleich=vergleich,
+                        urteil=wort, grad=grad)),
+        zeile(sprache.T("{S_d}, {F_d}, {M_0} – mit q = 1.0 für Abheben und Kippen (16.5.1.9): "
+                        "{F_d_1}, {M_0_1}.",
+                        S_d=zahlformel(f"S_{{d,{r}}}", b.S_d, EINHEITSLOS, 3),
+                        F_d=zahlformel(f"F_{{d,{r}}}", b.F_d, KN, 0),
+                        M_0=zahlformel(f"M_{{0,{r}}}", b.M_0, KNM, 0),
+                        F_d_1=zahlformel("F_d", b.F_d_1, KN, 0),
+                        M_0_1=zahlformel("M_0", b.M_0_1, KNM, 0))),
     ]

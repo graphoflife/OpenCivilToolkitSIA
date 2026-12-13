@@ -54,7 +54,12 @@ Entschieden (Benutzer, 2026-12-12):
             (2026-12-13); die Herleitung der Decke (`decke/herleitung.py`)
             kommt ganz in Schritt 8
       - [x] Pfahl, Durchstanzen, Böschung, Grundbruch/Setzung (pfahl,
-            durchstanzen, boeschung, geotechnik): Vorlagen (2026-12-13)
+            durchstanzen, boeschung, geotechnik): Vorlagen und übersetzt
+            (2026-12-13)
+      - [x] Die Legenden der Bilder (`web/*daten.py`): ganze Sätze mit den
+            Formeln als Werten (`Gemischt`), übersetzt (2026-12-13). In Stücken
+            bleibt die Zeile «Quer, in «…» …» des Pfahls: je Kombination eine
+            Formel, beliebig viele
       - [ ] Einzelne Wörter, die der Zähler nicht als Ort meldete und die darum
             noch deutsch eingesetzt werden: «schlaff» (Spannglied),
             «charakteristisch» (`gesetzwahl.py`), «T-Balken», «Doppel-T»
@@ -84,7 +89,10 @@ Entschieden (Benutzer, 2026-12-12):
             (déplacement relatif d’étage, spostamento di interpiano),
             «Vordehnung» (prestrain, pré-allongement); «Ground Structure» heisst
             en «layout optimisation», weil «ground» und «structure» Wörter des
-            Lexikons sind
+            Lexikons sind. Beim Durchstanzen heissen die Doppelkopfanker
+            «anchors», «goujons», «pioli» frei, weil «Anker» im Lexikon der
+            Erdanker ist – ein eigener Begriff «Doppelkopfanker» wäre sauberer;
+            «Bettungskraft» heisst «soil reaction», «Terrain» en «soil surface»
 - [ ] 7.6 Die Seite: jeder Text über `t()`, je Gruppe von Modulen
 - [ ] 7.7 Claude und das Programm
 - [ ] 7.8 Beispiele und «Wasser»

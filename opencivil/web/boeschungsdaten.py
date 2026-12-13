@@ -127,8 +127,9 @@ def _hang(befund: Hangbefund, urteile: Mapping[str, NachweisUrteil]) -> Optional
         return None
     s = erg.bemessung
     urteil = _urteil(urteile[erg.name], s.F, erg.lastfall(s) if len(erg.lastfaelle) > 1 else None, ())
-    return {**urteil, "text": f"{urteil['text']} Mit charakteristischen Werten der Festigkeit "
-                              f"F = {knapp(erg.charakteristisch.F, 2)}."}
+    return {**urteil, "text": verbunden([urteil["text"], T(
+        "Mit charakteristischen Werten der Festigkeit F = {F}.",
+        F=knapp(erg.charakteristisch.F, 2))])}
 
 
 def _urteil(u: NachweisUrteil, F: float, lastfall: Optional[str],
@@ -195,7 +196,7 @@ def _koerper(befund: Boeschungsbefund, k: Gleitergebnis, u: NachweisUrteil) -> D
     kreis = k.flaeche if isinstance(k.flaeche, Gleitkreis) else None
     halt = [h for h in k.halt if not h.grund and h.kreuzung is not None]
     wert = (f"F = {knapp(s.F, 2)}" if not math.isinf(s.F)
-            else "gehalten" if s.gehalten else "keine Einwirkung")
+            else T("gehalten") if s.gehalten else T("keine Einwirkung"))
     lastfall = rechner.lastfall(s.faktoren) if s.faktoren != rechner.faelle[0] else None
     return {"name": k.name, "mitte": list(kreis.mitte) if kreis else None,
             "r": kreis.r if kreis else None, "linie": _linie(koerper), "lamellen": grenzen,
@@ -244,7 +245,8 @@ def _raster(befund: Boeschungsbefund, s: Suchergebnis, werte: List[List[Optional
         zuege = isolinien(suche.mittelpunkte, werte, stufe)
         if zuege:
             linien.append({"F": stufe, "linien": [[list(p) for p in zug] for zug in zuege]})
-    text = f"{beschreibung(s.raster)}; es zählen {suche.zaehlen}." if suche.mittelpunkte else ""
+    text = (T("{raster}; es zählen {zaehlen}.", raster=beschreibung(s.raster),
+              zaehlen=suche.zaehlen) if suche.mittelpunkte else "")
     aus = s.ausschluss
     return {"name": s.raster.name, "text": text,
             "punkte": [[list(p) for p in reihe] for reihe in suche.mittelpunkte], "werte": werte,

@@ -187,7 +187,7 @@ class AncoPlus(System):
     """ancoPLUS von AncoTech -- siehe Dateikopf und :mod:`.produkte`."""
 
     NAME = "ancoPLUS"
-    ELEMENT = T("Anker")
+    ELEMENT = T("Anker", zusammenhang="durchstanzen")
     ELEMENTEN = T("Ankern")
     VERANKERUNG = T("Ankerköpfe")
     LEISTEN = T("Leisten")
@@ -338,7 +338,7 @@ class HalfenHdb(NachNorm):
     """HALFEN HDB von Leviat, angeordnet nach der Norm -- siehe Dateikopf und :mod:`.produkte`."""
 
     NAME = "HALFEN HDB"
-    ELEMENT = T("Anker")
+    ELEMENT = T("Anker", zusammenhang="durchstanzen")
     ELEMENTEN = T("Ankern")
     VERANKERUNG = T("Ankerköpfe")
     LEISTEN = T("Leisten")

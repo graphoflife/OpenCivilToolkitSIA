@@ -1,5 +1,5 @@
 ---
-erzeugt: 8950424e62fa
+erzeugt: e4006492435d
 art: modul
 tags: [modul]
 ---
@@ -332,12 +332,17 @@ Setzt die Sprache einer Ausgabe, die keine nennt ([[opencivil.core.sprache#vorga
 - [[opencivil.web.anfrage]]
 - [[opencivil.web.anzeige]]
 - [[opencivil.web.boeschungsdaten]]
+- [[opencivil.web.diagrammdaten]]
 - [[opencivil.web.dienst]]
+- [[opencivil.web.durchstanzdaten]]
 - [[opencivil.web.erdbebendaten]]
+- [[opencivil.web.fachwerkdaten]]
+- [[opencivil.web.grundbruchdaten]]
 - [[opencivil.web.katalogdaten]]
 - [[opencivil.web.pfahldaten]]
 - [[opencivil.web.seitensprache]]
 - [[opencivil.web.server]]
+- [[opencivil.web.setzungsdaten]]
 - [[opencivil.web.systemkatalog]]
 - [[opencivil.web.werkstoffkurven]]
 - [[opencivil.web.zeichendaten]]

@@ -7,6 +7,25 @@ Wer das Werkzeug bloss benutzen will, liest [README.md](../../README.md).
 
 ---
 
+## 2026-12-13 · Sprachen 7.5: Geotechnik, Durchstanzen und die Bildlegenden übersetzt
+
+Pfahl, Durchstanzen, Böschung und Geotechnik sind englisch, französisch
+und italienisch eingetragen, dazu die Legenden unter den Bildern aller
+Apps. Eine Legende ist jetzt ein ganzer Satz mit ihren Formeln als Werten
+(`zeile(T("… im Abstand {a} …", a=Mathe(…)))`): übersetzt steht jede
+Formel dort, wo die Übersetzung sie hat. Was je System oder Fall anders
+heisst – Leiste oder Linie, Anker oder Bügelschenkel, «vom Rand des
+Pilzes» oder «der Stütze» –, ist je Fall ein ganzer Satz; auf Deutsch
+gab jede Legende vor und nach dem Umbau denselben Text, verglichen über
+gut 2600 Aufrufe.
+
+- **Die Anker beim Durchstanzen** sind Doppelkopfanker, nicht der Erdanker
+  des Lexikons: `T("Anker", zusammenhang="durchstanzen")` – «studs»,
+  «goujons», «pioli».
+- **Die Prüfung der Schrift** lässt den Strich nach einem einzelnen
+  Buchstaben stehen («c'», wie im Deutschen) und nimmt in LaTeX «\,» als
+  schmales Leerzeichen vor «;» und «:».
+
 ## 2026-12-13 · Sprachen 7.5: Pfahl, Durchstanzen, Böschung und Fundament in Vorlagen
 
 Die Module von Pfahl, Durchstanzen, Böschung und Geotechnik (Grundbruch,

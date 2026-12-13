@@ -25,6 +25,7 @@ from typing import Any, Dict, Mapping, Optional
 
 from opencivil.core.einheiten import KN, KNM
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T, meldung_von
 from opencivil.core.wahl import stellungen
 from opencivil.fachwerkmodell import simp
 from opencivil.fachwerkmodell.form import GENUG, Formeinstellung, Formzustand, schritte
@@ -42,6 +43,9 @@ from opencivil.projekt.fachwerkmodell import TEILE, FachwerkmodellEintrag, Gefun
 from opencivil.projekt.meldung import ProjektFehler
 from opencivil.stabwerk.system import Meldung
 from opencivil.web.anzeige import zahl
+
+#: Was eine Suche sagt, deren Zustand die Seite verdorben zurückschickt.
+UNLESBAR = T("Der Zustand der Suche ist nicht lesbar.")
 
 
 def zeichnung(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
@@ -130,7 +134,7 @@ def suchen(eintrag: FachwerkmodellEintrag, zustand: Optional[Mapping[str, Any]],
             return _formen(modell, einstellung, _formzustand(roh), abschliessen)
         return _gesucht(modell, einstellung, _zustand(roh))
     except (ZuVieleKnoten, simp.NetzFehler) as fehler:
-        return _ohne([Meldung(str(fehler))], abdruck(modell, einstellung))
+        return _ohne([Meldung(meldung_von(fehler))], abdruck(modell, einstellung))
 
 
 def _gesucht(modell: Modell, einstellung: Einstellung, zustand: Optional[Suchzustand]) -> Dict[str, Any]:
@@ -202,7 +206,7 @@ def _vom_verfahren(roh: Any, verfahren: Verfahren) -> Optional[Mapping[str, Any]
     if roh is None:
         return None
     if not isinstance(roh, Mapping) or roh.get("verfahren") not in {v.value for v in Verfahren}:
-        raise ProjektFehler("Der Zustand der Suche ist nicht lesbar.")
+        raise ProjektFehler(UNLESBAR)
     return roh if roh["verfahren"] == verfahren.value else None
 
 
@@ -217,7 +221,7 @@ def _zustand(roh: Optional[Mapping[str, Any]]) -> Optional[Suchzustand]:
             raise TypeError
         return Suchzustand(roh["abdruck"], roh["runde"], aktiv)
     except (KeyError, TypeError):
-        raise ProjektFehler("Der Zustand der Suche ist nicht lesbar.") from None
+        raise ProjektFehler(UNLESBAR) from None
 
 
 def _formzustand(roh: Optional[Mapping[str, Any]]) -> Optional[Formzustand]:
@@ -231,7 +235,7 @@ def _formzustand(roh: Optional[Mapping[str, Any]]) -> Optional[Formzustand]:
             raise TypeError
         return Formzustand(roh["abdruck"], roh["schritt"], tuple(float(d) for d in dichte))
     except (KeyError, TypeError):
-        raise ProjektFehler("Der Zustand der Suche ist nicht lesbar.") from None
+        raise ProjektFehler(UNLESBAR) from None
 
 
 def katalog() -> Dict[str, Any]:

@@ -1,5 +1,5 @@
 ---
-erzeugt: 8e8d21a18bc9
+erzeugt: 47a373773144
 art: modul
 tags: [modul]
 ---
@@ -292,7 +292,7 @@ eingegebene ist (die Kennzahl).
 - `SCHRITT = 0.1` – Wie fein ein Strahl abgetastet wird, in Teilen des kleinsten d.
 - `GENAUIGKEIT = 0.0001` – Wie genau eine Grenze auf einem Strahl oder einer Strecke feststeht, in m.
 - `TEILUNG = 0.005` – Wie fein die Strecken des gefundenen Schnitts abgetastet werden, bevor sie an den Grenzen der Stellen geteilt werden, in m.
-- `NAME = 'durch verschiedene Dicken'` – Wie der Schnitt in Sätzen heisst: «am Schnitt durch verschiedene Dicken».
+- `NAME = T('durch verschiedene Dicken')` – Wie der Schnitt in Sätzen heisst: «am Schnitt durch verschiedene Dicken».
 - `INDEX = Index('W')` – Wie seine Werte heissen: u_{0,W}, V_{Rd,c,W}.
 - `REFERENZ = 'SIA 262:2025, 4.3.6.2.7'` – Wo die Norm verlangt, alle Schnitte zu rechnen.
 

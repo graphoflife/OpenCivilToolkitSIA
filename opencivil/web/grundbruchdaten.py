@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional
 from opencivil.core.einheiten import GRAD, KN, M
 from opencivil.core.latex import Mathe
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T
 from opencivil.geotechnik import grundbruch
 from opencivil.geotechnik.fundament import Fundament
 from opencivil.projekt import Aufbau
@@ -54,11 +55,12 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
         "T_Ed": zahl(r.kombination.T_Ed.si, KN),
         "grad_grundbruch": r.erfuellungsgrad,
         "grad_gleiten": grad_gleiten(r.kombination.name),
-        "legende": zeile(
-            f"{r.kombination.name}: ", zahlformel("N_{Ed}", r.kombination.N_Ed.si, KN, 1), " · ",
-            zahlformel("T_{Ed}", r.kombination.T_Ed.si, KN, 1), " · ",
-            zahlformel(r"\delta_R", r.delta_R, GRAD, 1),
-            " – die Kräfte im Verhältnis zueinander, nicht im Massstab der Längen"),
+        "legende": zeile(T(
+            "{name}: {N_Ed} · {T_Ed} · {delta_R} – die Kräfte im Verhältnis zueinander, nicht im "
+            "Massstab der Längen", name=r.kombination.name,
+            N_Ed=zahlformel("N_{Ed}", r.kombination.N_Ed.si, KN, 1),
+            T_Ed=zahlformel("T_{Ed}", r.kombination.T_Ed.si, KN, 1),
+            delta_R=zahlformel(r"\delta_R", r.delta_R, GRAD, 1))),
     } for r in (befund.ergebnisse if befund is not None else [])]
     # Die Kombination mit dem kleinsten Erfuellungsgrad, Grundbruch oder Gleiten.
     massgebend = min(faelle, default=None, key=lambda f: min(
@@ -89,14 +91,18 @@ def _legende(fundament: Fundament, befund: Optional[grundbruch.Grundbruchbefund]
     if befund is not None and befund.grundwasser:
         zeilen.append(zeile(befund.grundwasser))
     if gezeichnet:
-        geneigt = fundament.alpha.si != 0.0 or fundament.beta.si != 0.0
-        zeilen.append(zeile(
-            "Gleitkörper nach Prandtl: ", zahlformel("H_{Gl}", befund.H_gl, M, 2),
-            " unter der Sohle, ", zahlformel("L_{Gl}", befund.L_gl, M, 2), " neben ihr",
-            *((" – gezeichnet für ", Mathe(r"\alpha = \beta = 0")) if geneigt else ())))
+        masse = dict(H=zahlformel("H_{Gl}", befund.H_gl, M, 2),
+                     L=zahlformel("L_{Gl}", befund.L_gl, M, 2))
+        if fundament.alpha.si != 0.0 or fundament.beta.si != 0.0:
+            zeilen.append(zeile(T("Gleitkörper nach Prandtl: {H} unter der Sohle, {L} neben ihr – "
+                                  "gezeichnet für {ohne}", ohne=Mathe(r"\alpha = \beta = 0"),
+                                  **masse)))
+        else:
+            zeilen.append(zeile(T("Gleitkörper nach Prandtl: {H} unter der Sohle, {L} neben ihr",
+                                  **masse)))
     elif befund is not None and befund.undrainiert:
         # Ohne phi = 0: das Feld phi_k ist ausgeblendet, kann aber 32° halten.
-        zeilen.append(zeile("Undrainiert: kein Gleitkörper gezeichnet."))
-    zeilen.append(zeile("Länge des Fundaments ", zahlformel("L", fundament.L.si, M, 2),
-                        ", senkrecht zum Bild."))
+        zeilen.append(zeile(T("Undrainiert: kein Gleitkörper gezeichnet.")))
+    zeilen.append(zeile(T("Länge des Fundaments {L}, senkrecht zum Bild.",
+                          L=zahlformel("L", fundament.L.si, M, 2))))
     return zeilen

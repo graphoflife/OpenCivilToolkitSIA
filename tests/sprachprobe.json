@@ -530,15 +530,15 @@
   },
   "katalog": {
    "herleitung": 0,
-   "oberflaeche": 704
+   "oberflaeche": 702
   },
   "rechnen jeder nachweis": {
    "herleitung": 15679,
-   "oberflaeche": 2603
+   "oberflaeche": 2440
   },
   "rechnen startbeispiel": {
    "herleitung": 1497,
-   "oberflaeche": 273
+   "oberflaeche": 241
   }
  },
  "ausserhalb": {
@@ -607,7 +607,7 @@
   "opencivil/durchstanzen/stufen.py": 28,
   "opencivil/durchstanzen/stufenleisten.py": 4,
   "opencivil/durchstanzen/systeme.py": 24,
-  "opencivil/durchstanzen/weg.py": 8,
+  "opencivil/durchstanzen/weg.py": 7,
   "opencivil/erdbeben/ersatzkraft.py": 36,
   "opencivil/erdbeben/kern.py": 8,
   "opencivil/erdbeben/standort.py": 8,
@@ -822,18 +822,10 @@
   "opencivil/verbund/stuetze.py": 15,
   "opencivil/verbund/widerstand.py": 8,
   "opencivil/web/anfrage.py": 2,
-  "opencivil/web/boeschungsdaten.py": 3,
   "opencivil/web/bruecke.py": 24,
-  "opencivil/web/diagrammdaten.py": 4,
   "opencivil/web/dienst.py": 4,
-  "opencivil/web/durchstanzdaten.py": 39,
-  "opencivil/web/erdbebendaten.py": 4,
-  "opencivil/web/fachwerkdaten.py": 3,
-  "opencivil/web/grundbruchdaten.py": 7,
-  "opencivil/web/pfahldaten.py": 17,
   "opencivil/web/seitensprache.py": 8,
   "opencivil/web/server.py": 12,
-  "opencivil/web/setzungsdaten.py": 12,
   "opencivil/web/speicher.py": 1,
   "opencivil/web/umschlag.py": 1,
   "opencivil/web/zeichengeometrie.py": 1,

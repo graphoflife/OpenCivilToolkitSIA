@@ -144,4 +144,266 @@ SAETZE: Dict[str, str] = {
             "σ = 0 up to {blockanteil:.2f}·ε_c2d, f_cd beyond. Corresponds to the [Druckzone:sg] "
             "{BLOCKANTEIL}·x of the [Handrechnung:sg]."),
     "⌀ und Teilung": "⌀ and [Teilung:sg]",
+    " ({bruch})": " ({bruch})",
+    "; in «{name}» ": "; in “{name}” ",
+    "Alle Nachweise erfüllt, kleinstes {alpha}.": "All [Nachweis:pl] satisfied, smallest {alpha}.",
+    "Am Schnitt {weg} {V_d}, {V_Rd}.": "At [Schnitt:sg] {weg} {V_d}, {V_Rd}.",
+    "An der Stufe von {bereich} kein eigener Schnitt: innerhalb ist kein Platz für ihn.":
+        "No separate [Schnitt:sg] at the step of {bereich}: there is no room for it inside.",
+    "An der Stufe von {bereich} {V_d}, {V_Rd}.": "At the step of {bereich} {V_d}, {V_Rd}.",
+    "Auf Druck {R_a} und {R_i}, auf Zug {R_a_zug} und {R_i_zug}.":
+        "In compression {R_a} and {R_i}, in tension {R_a_zug} and {R_i_zug}.",
+    "Aus dem Versuch {R_druck} auf Druck und {R_zug} auf Zug.":
+        "From the test {R_druck} in compression and {R_zug} in tension.",
+    "Beton {beton}, Längsbewehrung {stahl}.": "[Beton:Sg] {beton}, [Längsbewehrung:sg] {stahl}.",
+    "Blass: Punkte mit anderem N.": "Pale: points with a different N.",
+    (
+        "Daneben je Richtung die Querkraft V und das Moment M des Kerns, unter jedem Geschoss; der"
+        " Kragarm ist unten eingespannt. Angeschrieben ist der Wert am Fuss, M am Fuss ist {M_0}."):
+        (
+            "Beside it, for each direction, the [Querkraft:sg] V and the [Moment:sg] M of the "
+            "[Kern:sg], below each [Geschoss:sg]; the [Kragarm:sg] is fixed at the bottom. The "
+            "value at the base is labelled; M at the base is {M_0}."),
+    (
+        "Davon zählen {zaehlen} in (68); die übrigen {nicht}, blass, queren den Schnitt, wo er "
+        "nicht zählt (Figur 23a)."):
+        (
+            "Of these, {zaehlen} count in (68); the remaining {nicht}, pale, cross the "
+            "[Schnitt:sg] where it does not count (Figure 23a)."),
+    "Der Zustand der Suche ist nicht lesbar.": "The state of the search cannot be read.",
+    (
+        "Die Leiste mit den meisten Ankern, längs geschnitten, massstäblich bis auf die Köpfe: "
+        "Anker {phi} aus {stahl}, {h_A}."):
+        (
+            "The rail with the most studs, cut lengthwise, to scale except for the heads: studs "
+            "{phi} made of {stahl}, {h_A}."),
+    (
+        "Die Leiste steht in {bereich}, {h} mm dick; rechts seine Stufe, dahinter {h_stufe:.0f} "
+        "mm. Von der Stufe bleibt sie c_nom weg."):
+        (
+            "The rail lies in {bereich}, {h} mm thick; on the right its step, beyond it "
+            "{h_stufe:.0f} mm. It stays c_nom away from the step."),
+    (
+        "Die Leiste steht in {bereich}, {h} mm dick; seine Stufe liegt weiter draussen. Von der "
+        "Stufe bleibt sie c_nom weg."):
+        (
+            "The rail lies in {bereich}, {h} mm thick; its step lies further out. It stays c_nom "
+            "away from the step."),
+    (
+        "Die Linie mit den meisten Bügelschenkeln, längs geschnitten, massstäblich bis auf die "
+        "Biegungen: Bügelschenkel {phi} aus {stahl}, {h_A}."):
+        (
+            "The line with the most [Bügel:sg] legs, cut lengthwise, to scale except for the "
+            "bends: [Bügel:sg] legs {phi} made of {stahl}, {h_A}."),
+    (
+        "Die Linie steht in {bereich}, {h} mm dick; rechts seine Stufe, dahinter {h_stufe:.0f} mm."
+        " Von der Stufe bleibt sie c_nom weg."):
+        (
+            "The line lies in {bereich}, {h} mm thick; on the right its step, beyond it "
+            "{h_stufe:.0f} mm. It stays c_nom away from the step."),
+    (
+        "Die Linie steht in {bereich}, {h} mm dick; seine Stufe liegt weiter draussen. Von der "
+        "Stufe bleibt sie c_nom weg."):
+        (
+            "The line lies in {bereich}, {h} mm thick; its step lies further out. It stays c_nom "
+            "away from the step."),
+    (
+        "Die Linie zeigt {J} über die Tiefe: {formel}. Am Fuss der untersten Schicht noch "
+        "{J_fuss}; darunter gilt der Baugrund als unzusammendrückbar."):
+        (
+            "The line shows {J} over the depth: {formel}. At the bottom of the lowest layer still "
+            "{J_fuss}; below it the [Baugrund:sg] is taken as incompressible."),
+    "Die übrigen Nachweise erfüllt, kleinstes {alpha}.":
+        "The other [Nachweis:pl] satisfied, smallest {alpha}.",
+    (
+        "Durchstanzbewehrung an der Stufe von {bereich}: {name} im Abstand {abstaende} von der "
+        "Stufe."):
+        (
+            "[Durchstanzbewehrung:Sg] at the step of {bereich}: {name} at a distance of "
+            "{abstaende} from the step."),
+    "Durchstanzbewehrung: {name} im Abstand {abstaende} vom Rand der Stütze.":
+        (
+            "[Durchstanzbewehrung:Sg]: {name} at a distance of {abstaende} from the [Rand:sg] of "
+            "the [Stütze:sg]."),
+    "Durchstanzbewehrung: {name} im Abstand {abstaende} vom Rand des Pilzes.":
+        (
+            "[Durchstanzbewehrung:Sg]: {name} at a distance of {abstaende} from the [Rand:sg] of "
+            "the [Stahlpilz:sg]."),
+    (
+        "Es trägt nur das Tragglied aus {stahl}, aussen um die Abrostung {dt} verkleinert: "
+        "gestrichelt (SIA 267:2013, 9.5.2.4.8)."):
+        (
+            "Only the steel element made of {stahl} carries, reduced on the outside by the "
+            "[Abrostung:sg] {dt}: dashed (SIA 267:2013, 9.5.2.4.8)."),
+    "Es trägt nur das Tragglied aus {stahl}; ohne Abrostung, {dt}.":
+        "Only the steel element made of {stahl} carries; without [Abrostung:sg], {dt}.",
+    (
+        "Gestrichelt, so weit sie ins Bild fallen, die Grenzen: neben M und V der Widerstand des "
+        "Pfahls mit der Normalkraft in derselben Tiefe, neben p der Erdwiderstand {p_E}."):
+        (
+            "Dashed, where they fall within the figure, the limits: next to M and V the "
+            "[Widerstand:sg] of the [Pfahl:sg] with the [Normalkraft:sg] at the same depth, next "
+            "to p the [Erdwiderstand:sg] {p_E}."),
+    (
+        "Gestrichelt, was nicht zählt: weiter als {grenze} von den Ecken grosser Stützen und "
+        "entlang von Wänden, und was hinter Aussparungen liegt."):
+        (
+            "Dashed, what does not count: further than {grenze} from the [Ecke:pl] of large "
+            "[Stütze:pl] and along [Wand:pl], and what lies behind [Aussparung:pl]."),
+    "Getönt die Plattenbereiche mit ihrer Dicke; an der Stütze gilt {d}.":
+        "Shaded: the [Platte:sg] zones with their thickness; at the [Stütze:sg], {d} applies.",
+    "Gleitkörper nach Prandtl: {H} unter der Sohle, {L} neben ihr":
+        "[Gleitkörper:Sg] according to Prandtl: {H} below the [Fundamentsohle:sg], {L} beside it",
+    "Gleitkörper nach Prandtl: {H} unter der Sohle, {L} neben ihr – gezeichnet für {ohne}":
+        (
+            "[Gleitkörper:Sg] according to Prandtl: {H} below the [Fundamentsohle:sg], {L} beside "
+            "it – drawn for {ohne}"),
+    (
+        "Hinterlegt, wo sie zählen: von {von} bis {bis} vom Rand der gestützten Fläche – {n} je "
+        "Leiste (Gleichung (68))."):
+        (
+            "Highlighted where they count: from {von} to {bis} from the [Rand:sg] of the supported"
+            " area – {n} per rail (equation (68))."),
+    (
+        "Hinterlegt, wo sie zählen: von {von} bis {bis} vom Rand der gestützten Fläche – {n} je "
+        "Linie (Gleichung (68))."):
+        (
+            "Highlighted where they count: from {von} to {bis} from the [Rand:sg] of the supported"
+            " area – {n} per line (equation (68))."),
+    (
+        "Je Geschoss sein Kern im Grundriss, verkleinert und alle im selben Massstab, x nach "
+        "rechts und y nach oben: {wo}. Am Fuss die Nummern seiner getrennten Teile, wo er aus "
+        "mehreren besteht."):
+        (
+            "For each [Geschoss:sg] its [Kern:sg] in [Grundriss:sg], reduced and all at the same "
+            "scale, x to the right and y upwards: {wo}. At the base the numbers of its separate "
+            "parts, where it consists of several."),
+    (
+        "Je Geschoss sein Kern im Grundriss, verkleinert und alle im selben Massstab, x nach "
+        "rechts und y nach oben: «{kern}» in jedem. Am Fuss die Nummern seiner getrennten Teile, "
+        "wo er aus mehreren besteht."):
+        (
+            "For each [Geschoss:sg] its [Kern:sg] in [Grundriss:sg], reduced and all at the same "
+            "scale, x to the right and y upwards: “{kern}” in each. At the base the numbers of its"
+            " separate parts, where it consists of several."),
+    "Leer: die des ersten Falls, «{name}».": "Hollow: those of the first case, “{name}”.",
+    "Leer: ohne Fall N = 0.": "Hollow: without a case, N = 0.",
+    "Links der Stahlpilz {pilz}: an ihm setzen die Bügel an.":
+        "On the left the [Stahlpilz:sg] {pilz}: the [Bügel:pl] start from it.",
+    "Links der Stahlpilz {pilz}: an ihm setzen die Leisten an.":
+        "On the left the [Stahlpilz:sg] {pilz}: the rails start from it.",
+    "Länge des Fundaments {L}, senkrecht zum Bild.":
+        "Length of the [Fundament:sg] {L}, perpendicular to the figure.",
+    "Länge des Fundaments {L}, senkrecht zum Schnitt.":
+        "Length of the [Fundament:sg] {L}, perpendicular to the [Schnitt:sg].",
+    (
+        "Mantel {R_s} und Fuss {R_b}: {R_a}. Rechts der Achse die Mantelreibung {q_s} je Stück, "
+        "unten der Spitzendruck {q_b}."):
+        (
+            "Shaft {R_s} and toe {R_b}: {R_a}. To the right of the [Achse:sg] the "
+            "[Mantelreibung:sg] {q_s} per segment, at the bottom the [Spitzendruck:sg] {q_b}."),
+    "Masse in mm, massstäblich.": "Dimensions in mm, to scale.",
+    "Mit charakteristischen Werten der Festigkeit F = {F}.":
+        "With [charakteristischer Wert:pl] of the [Scherfestigkeit:sg] F = {F}.",
+    "Nachweisschnitt im Abstand {abstand} um die gestützte Fläche; wirksam {u} mit {k_e}.":
+        (
+            "[Nachweisschnitt:Sg] at a distance of {abstand} around the supported area; effective "
+            "{u} with {k_e}."),
+    "Nicht alle Nachweise erfüllt, kleinstes {alpha}.":
+        "Not all [Nachweis:pl] satisfied, smallest {alpha}.",
+    "Nicht gerechnet.": "Not calculated.",
+    "Ohne Bewehrung {vergleich}.": "Without [Bewehrung:sg] {vergleich}.",
+    "Ohne Schicht keine Setzung.": "No layer, no [Setzung:sg].",
+    "Quer, in «{name}» ": "Transverse, in “{name}” ",
+    "Querkraft und Torsion sind nicht nachgewiesen → kein Schubfluss.":
+        "[Querkraft:Sg] and [Torsion:sg] are not verified → no [Schubfluss:sg].",
+    "Richtung {r}: {vergleich}{urteil}{grad} (39).":
+        "Direction {r}: {vergleich}{urteil}{grad} (39).",
+    "Schlaff: gerechnet unter der Mitte – dort ist die Setzung am grössten (Kap. 8.10).":
+        "Flexible: calculated below the centre – the [Setzung:sg] is greatest there (Kap. 8.10).",
+    (
+        "Schnitt an der Stufe von {bereich} ({farbe}) im Abstand {abstand} ausserhalb des "
+        "Bereichs, mit {d_v} der dünneren Platte."):
+        (
+            "[Schnitt:Sg] at the step of {bereich} ({farbe}) at a distance of {abstand} outside "
+            "the zone, with {d_v} of the thinner [Platte:sg]."),
+    (
+        "Schnitt an der Stufe von {bereich} ({farbe}) im Abstand {abstand} innerhalb des Bereichs,"
+        " mit {d_v} der dünneren Platte."):
+        (
+            "[Schnitt:Sg] at the step of {bereich} ({farbe}) at a distance of {abstand} inside the"
+            " zone, with {d_v} of the thinner [Platte:sg]."),
+    (
+        "Schnitt {weg} ({farbe}): der schwächste um die Stütze; jedes Stück zählt mit {k_r_d_v} "
+        "seiner Stelle."):
+        (
+            "[Schnitt:Sg] {weg} ({farbe}): the weakest around the [Stütze:sg]; each segment counts"
+            " with the {k_r_d_v} at its location."),
+    (
+        "Stahlpilz: {pilz}. Seine gestützte Fläche reicht bis an die Enden der Stege; der Schnitt "
+        "um sie (violett) liegt {abstand} weit aussen. Den Widerstand des Pilzes selbst bestätigt "
+        "der Hersteller."):
+        (
+            "[Stahlpilz:Sg]: {pilz}. Its supported area extends to the ends of the [Steg:pl]; the "
+            "[Schnitt:sg] around it (violet) lies {abstand} further out. The [Widerstand:sg] of "
+            "the [Stahlpilz:sg] itself is confirmed by the manufacturer."),
+    (
+        "Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer Ecke – seine "
+        "Setzung ist die mittlere des Fundaments (Kap. 8.10, Bild 8.15)."):
+        (
+            "Rigid: calculated at point K, {x} along {L} and {y} along {B} from a [Ecke:sg] – its "
+            "[Setzung:sg] is the mean [Setzung:sg] of the [Fundament:sg] (Kap. 8.10, Figure 8.15)."),
+    (
+        "Tragsicherheit, mit {E_sd}; der Kopf eingespannt. Die Tiefe z ab Terrain, die Querkraft H"
+        " in Richtung von y, das Moment dreht wie H über dem Kopf."):
+        (
+            "[Tragsicherheit:Sg], with {E_sd}; the head fixed. The depth z below the soil surface,"
+            " the [Querkraft:sg] H in the direction of y, the [Moment:sg] turns like H above the "
+            "head."),
+    (
+        "Tragsicherheit, mit {E_sd}; der Kopf frei drehbar. Die Tiefe z ab Terrain, die Querkraft "
+        "H in Richtung von y, das Moment dreht wie H über dem Kopf."):
+        (
+            "[Tragsicherheit:Sg], with {E_sd}; the head free to rotate. The depth z below the soil"
+            " surface, the [Querkraft:sg] H in the direction of y, the [Moment:sg] turns like H "
+            "above the head."),
+    "Um den Pilz ohne Bewehrung: {V_d}, {V_Rd}.":
+        "Around the [Stahlpilz:sg] without [Bewehrung:sg]: {V_d}, {V_Rd}.",
+    "Um die Stütze {V_d}, {V_Rd}.": "Around the [Stütze:sg] {V_d}, {V_Rd}.",
+    "Undrainiert: kein Gleitkörper gezeichnet.": "Undrained: no [Gleitkörper:sg] drawn.",
+    "blau": "blue",
+    "braun": "brown",
+    "gehalten": "held",
+    "grün": "green",
+    "keine Einwirkung": "no [Einwirkung:sg]",
+    "türkis": "turquoise",
+    "{S_d}, {F_d}, {M_0} – mit q = 1.0 für Abheben und Kippen (16.5.1.9): {F_d_1}, {M_0_1}.":
+        (
+            "{S_d}, {F_d}, {M_0} – with q = 1.0 for uplift and overturning (16.5.1.9): {F_d_1}, "
+            "{M_0_1}."),
+    "{geschosse}: {grund}.": "{geschosse}: {grund}.",
+    "{gruende} Die Nachweise mit Durchstanzbewehrung sind darum nicht geführt.":
+        (
+            "{gruende} The [Nachweis:pl] with [Durchstanzbewehrung:sg] are therefore not carried "
+            "out."),
+    (
+        "{name}: {N_Ed} · {T_Ed} · {delta_R} – die Kräfte im Verhältnis zueinander, nicht im "
+        "Massstab der Längen"):
+        (
+            "{name}: {N_Ed} · {T_Ed} · {delta_R} – the forces in proportion to one another, not to"
+            " the scale of the lengths"),
+    "{raster}; es zählen {zaehlen}.": "{raster}; {zaehlen} count.",
+    "{titel} ({figur})": "{titel} ({figur})",
+    "{urteil}: {gruende}.": "{urteil}: {gruende}.",
+    "«{kern}» in {geschosse}": "“{kern}” in {geschosse}",
+    "Äusserer Schnitt (orange) im Abstand {abstand} um die äussersten Anker: {u}, {V_d}, {V_Rd}.":
+        (
+            "Outer [Schnitt:sg] (orange) at a distance of {abstand} around the outermost studs: "
+            "{u}, {V_d}, {V_Rd}."),
+    (
+        "Äusserer Schnitt (orange) im Abstand {abstand} um die äussersten Bügelschenkel: {u}, "
+        "{V_d}, {V_Rd}."):
+        (
+            "Outer [Schnitt:sg] (orange) at a distance of {abstand} around the outermost "
+            "[Bügel:sg] legs: {u}, {V_d}, {V_Rd}."),
 }

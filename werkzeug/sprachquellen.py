@@ -124,8 +124,10 @@ SCHRIFT = {
 REDEWENDUNGEN = re.compile(r"\b(?:for example|par exemple|ad esempio|per esempio)\b", re.I)
 
 #: Felder und Begriffe einer Vorlage -- sie sind keine Schrift. Dazu der
-#: Strich eines Formelzeichens, «c'_k», «φ'_k», «γ'»: er ist kein Apostroph.
-_FELD = re.compile(r"\{[^{}]*\}|\[[^\[\]{}:]+:[^\[\]{}:]+\]|(?<=\w)'(?=_)|(?<=[α-ωΑ-Ω])'")
+#: Strich eines Formelzeichens, «c'_k», «φ'_k», «γ'», «c'»: er ist kein
+#: Apostroph -- ein Buchstabe allein davor und kein Buchstabe danach.
+_FELD = re.compile(r"\{[^{}]*\}|\[[^\[\]{}:]+:[^\[\]{}:]+\]|(?<=\w)'(?=_)|(?<=[α-ωΑ-Ω])'"
+                   r"|(?<=\b[A-Za-z])'(?![A-Za-zÀ-ÿ])")
 
 
 def schrift_falsch(text: str, sprache: str) -> List[str]:
@@ -134,8 +136,9 @@ def schrift_falsch(text: str, sprache: str) -> List[str]:
     falsch = [f"«{zeichen}»" for zeichen in SCHRIFT[sprache]["nie"] if zeichen in text]
     if sprache == "fr":
         for i, zeichen in enumerate(text):
-            if zeichen in ":;!?" and i and text[i - 1] != SCHMAL and not (
-                    zeichen == ":" and text[i - 1:i].isdigit()):
+            # In LaTeX ist «\,» das schmale Leerzeichen.
+            if zeichen in ":;!?" and i and text[i - 1] != SCHMAL and text[i - 2:i] != "\\," \
+                    and not (zeichen == ":" and text[i - 1:i].isdigit()):
                 falsch.append(f"vor «{zeichen}» kein schmales Leerzeichen")
             if zeichen == "«" and text[i + 1:i + 2] != SCHMAL:
                 falsch.append("nach «««» kein schmales Leerzeichen")

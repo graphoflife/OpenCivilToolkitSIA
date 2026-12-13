@@ -73,7 +73,7 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     innen: Optional[Innenbefund] = loesung.befunde.get(nachweise[1].id)
     if aussen is None or innen is None:
         return {"stuecke": [], "q_b": None, "querschnitt": schnitt,
-                "legende": [zeile("Nicht gerechnet.")]}
+                "legende": [zeile(T("Nicht gerechnet."))]}
     quer = [aufbau.feld(f).get(kennung) for f in ("pfahl_quer", "pfahl_innen_quer")]
     raeume = {n.id for n in [*nachweise, *quer] if n is not None}
     urteile = [u for u in loesung.urteile if u.raum in raeume and not u.still]
@@ -97,22 +97,23 @@ def querschnitt(pfahl: Pfahl) -> Dict[str, Any]:
     Vollstab -- mit dem Durchmesser nach der Abrostung. Dazu die Legende.
     """
     p = pfahl
-    masse = "Masse in mm, massstäblich."
+    masse = T("Masse in mm, massstäblich.")
     if p.art is Pfahlart.BOHRPFAHL:
         beton = p.beton.name if p.beton is not None else "–"
         return {"art": "bohrpfahl", "D": zahl(p.D.si, MM), "n": round(p.n.si),
                 "phi_l": zahl(p.phi_l.si, MM), "c": zahl(p.c.si, MM),
                 "phi_w": zahl(p.phi_w.si, MM), "s_w": zahl(p.s_w.si, MM),
                 "r_s": zahl(bewehrungsradius(p.D.si, p.c.si, p.phi_w.si, p.phi_l.si), MM),
-                "legende": [zeile(f"Beton {beton}, Längsbewehrung {p.stahl.name}."), zeile(masse)]}
+                "legende": [zeile(T("Beton {beton}, Längsbewehrung {stahl}.", beton=beton,
+                                     stahl=p.stahl.name)), zeile(masse)]}
     rohr = p.tragglied is Tragglied.ROHR
-    tragglied = f"Es trägt nur das Tragglied aus {p.stahl.name}"
     if p.dt.si > 0:
-        stahl = zeile(f"{tragglied}, aussen um die Abrostung ",
-                      zahlformel(r"\Delta t", p.dt.si, MM, 1),
-                      " verkleinert: gestrichelt (SIA 267:2013, 9.5.2.4.8).")
+        stahl = zeile(T("Es trägt nur das Tragglied aus {stahl}, aussen um die Abrostung {dt} "
+                        "verkleinert: gestrichelt (SIA 267:2013, 9.5.2.4.8).", stahl=p.stahl.name,
+                        dt=zahlformel(r"\Delta t", p.dt.si, MM, 1)))
     else:
-        stahl = zeile(f"{tragglied}; ohne Abrostung, ", Mathe(r"\Delta t = 0"), ".")
+        stahl = zeile(T("Es trägt nur das Tragglied aus {stahl}; ohne Abrostung, {dt}.",
+                        stahl=p.stahl.name, dt=Mathe(r"\Delta t = 0")))
     return {"art": "mikropfahl", "D": zahl(p.D.si, MM), "d_a": zahl(p.d_a.si, MM),
             "t": zahl(p.t_r.si, MM) if rohr else None, "dt": zahl(p.dt.si, MM),
             "d_rest": zahl(nach_abrostung(p.d_a.si, p.dt.si), MM),
@@ -137,16 +138,19 @@ def verlaeufe(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
         return {"verlaeufe": [], "verlaufslegende": []}
     aussen: Optional[Querbefund] = _befund(aufbau, kennung, loesung, "pfahl_quer")
     innen: Optional[Innenquerbefund] = _befund(aufbau, kennung, loesung, "pfahl_innen_quer")
-    kopf = "eingespannt" if befund.eingespannt else "frei drehbar"
+    E_sd = Mathe(rf"E_{{s,d}} = E_{{s,k}} / {fest(GAMMA_E, 1)}")
     legende = [
-        zeile("Tragsicherheit, mit ", Mathe(rf"E_{{s,d}} = E_{{s,k}} / {fest(GAMMA_E, 1)}"),
-              f"; der Kopf {kopf}. Die Tiefe z ab Terrain, die Querkraft H",
-              " in Richtung von y, das Moment dreht wie H über dem Kopf."),
+        zeile(T("Tragsicherheit, mit {E_sd}; der Kopf eingespannt. Die Tiefe z ab Terrain, die "
+                "Querkraft H in Richtung von y, das Moment dreht wie H über dem Kopf.", E_sd=E_sd)
+              if befund.eingespannt else
+              T("Tragsicherheit, mit {E_sd}; der Kopf frei drehbar. Die Tiefe z ab Terrain, die "
+                "Querkraft H in Richtung von y, das Moment dreht wie H über dem Kopf.", E_sd=E_sd)),
     ]
     if aussen is not None and innen is not None:
-        legende.append(zeile("Gestrichelt, so weit sie ins Bild fallen, die Grenzen: neben M "
-                             "und V der Widerstand des Pfahls mit der Normalkraft in derselben "
-                             "Tiefe, neben p der Erdwiderstand ", Mathe(r"p_{E,d} / D"), "."))
+        legende.append(zeile(T("Gestrichelt, so weit sie ins Bild fallen, die Grenzen: neben M "
+                               "und V der Widerstand des Pfahls mit der Normalkraft in derselben "
+                               "Tiefe, neben p der Erdwiderstand {p_E}.",
+                               p_E=Mathe(r"p_{E,d} / D"))))
     return {"verlaeufe": [_verlauf(v, aussen, innen) for v in befund.verlaeufe],
             "verlaufslegende": legende}
 
@@ -181,26 +185,31 @@ def _legende(aussen: Aussenbefund, innen: Innenbefund, quer: Optional[Querbefund
     """Mantel und Fuss, die Bemessungswerte, quer je Kombination, der entscheidende Fall."""
     kn = lambda zeichen, si: zahlformel(zeichen, si, KN, 0)
     if aussen.aus_versuch:
-        herkunft = zeile("Aus dem Versuch ", kn("R_{a,k}", aussen.R_ak), " auf Druck und ",
-                         kn("R_{a,k,Z}", aussen.R_ak_zug), " auf Zug.")
+        herkunft = zeile(T("Aus dem Versuch {R_druck} auf Druck und {R_zug} auf Zug.",
+                           R_druck=kn("R_{a,k}", aussen.R_ak),
+                           R_zug=kn("R_{a,k,Z}", aussen.R_ak_zug)))
     else:
-        herkunft = zeile("Mantel ", kn("R_{s,k}", aussen.R_s), " und Fuss ",
-                         kn("R_{b,k}", aussen.R_b), ": ", kn("R_{a,k}", aussen.R_ak),
-                         ". Rechts der Achse die Mantelreibung ", Mathe("q_{s,k}"),
-                         " je Stück, unten der Spitzendruck ", Mathe("q_{b,k}"), ".")
+        herkunft = zeile(T("Mantel {R_s} und Fuss {R_b}: {R_a}. Rechts der Achse die "
+                           "Mantelreibung {q_s} je Stück, unten der Spitzendruck {q_b}.",
+                           R_s=kn("R_{s,k}", aussen.R_s), R_b=kn("R_{b,k}", aussen.R_b),
+                           R_a=kn("R_{a,k}", aussen.R_ak), q_s=Mathe("q_{s,k}"),
+                           q_b=Mathe("q_{b,k}")))
     zeilen = [
         herkunft,
-        zeile("Auf Druck ", kn("R_{a,d}", aussen.R_ad), " und ", kn("R_{i,d}", innen.R_id),
-              ", auf Zug ", kn("R_{a,d,Z}", aussen.R_ad_zug), " und ",
-              kn("R_{i,d,Z}", innen.R_id_zug), "."),
+        zeile(T("Auf Druck {R_a} und {R_i}, auf Zug {R_a_zug} und {R_i_zug}.",
+                R_a=kn("R_{a,d}", aussen.R_ad), R_i=kn("R_{i,d}", innen.R_id),
+                R_a_zug=kn("R_{a,d,Z}", aussen.R_ad_zug), R_i_zug=kn("R_{i,d,Z}", innen.R_id_zug))),
     ]
     mit_querkraft = [(name, f) for name, f in (quer.faelle.items() if quer else ())
                      if f.R_trd is not None]
     if mit_querkraft:
+        # Je Kombination ein Stück mit seiner Formel: eine Vorlage nimmt Formeln
+        # nur als ihre eigenen Werte, nicht in einer Aufzählung.
         teile: List[Any] = []
         for name, f in mit_querkraft:
-            teile += ["; " if teile else "Quer, ", f"in «{name}» ", kn("R_{tr,d}", f.R_trd),
-                      f" ({f.bruch.was})"]
+            teile += [T("; in «{name}» ", name=name) if teile else
+                      T("Quer, in «{name}» ", name=name),
+                      kn("R_{tr,d}", f.R_trd), T(" ({bruch})", bruch=f.bruch.was)]
         zeilen.append(zeile(*teile, "."))
     u = massgebend(urteile)
     if u is not None:

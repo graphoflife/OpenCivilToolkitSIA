@@ -22,6 +22,7 @@ from typing import Any, Dict, List, Optional
 from opencivil.core.einheiten import EINHEITSLOS, MM, M, Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T
 from opencivil.geotechnik import setzung
 from opencivil.projekt import Aufbau
 from opencivil.web.anzeige import masszahl, urteil, zahl, zahlformel, zeile
@@ -36,11 +37,11 @@ def situation(aufbau: Aufbau, kennung: str, loesung: Loesung) -> Dict[str, Any]:
     nachweis = aufbau.feld("setzung").get(kennung)
     befund: Optional[setzung.Setzungsbefund] = (
         loesung.befunde.get(nachweis.id) if nachweis is not None else None)
-    laenge = zeile("Länge des Fundaments ", zahlformel("L", fundament.L.si, M, 2),
-                   ", senkrecht zum Schnitt.")
+    laenge = zeile(T("Länge des Fundaments {L}, senkrecht zum Schnitt.",
+                     L=zahlformel("L", fundament.L.si, M, 2)))
     if befund is None:
         return {"punkt": fundament.steifigkeit.zeichen, "lage": None, "linie": [],
-                "schichten": [], "legende": [zeile("Ohne Schicht keine Setzung."), laenge]}
+                "schichten": [], "legende": [zeile(T("Ohne Schicht keine Setzung.")), laenge]}
     werte = loesung.werte
     L, B = (werte[fundament.id_von(n)].groesse.si for n in ("L", "B"))
     x, y = befund.punkt
@@ -62,22 +63,22 @@ def _legende(fundament: setzung.Setzungsfundament, befund: setzung.Setzungsbefun
              s_zul: float, gefunden) -> List[list]:
     """Wo gerechnet wurde, die Setzung gegen die zulaessige, was die Linie zeigt."""
     if fundament.steifigkeit is setzung.Steifigkeit.SCHLAFF:
-        punkt = zeile("Schlaff: gerechnet unter der Mitte – dort ist die Setzung am "
-                      "grössten (Kap. 8.10).")
+        punkt = zeile(T("Schlaff: gerechnet unter der Mitte – dort ist die Setzung am "
+                        "grössten (Kap. 8.10)."))
     else:
         x, y = befund.punkt
-        punkt = zeile("Starr: gerechnet im Punkt K, ", Mathe(masszahl(x, M, 2)), " längs ",
-                      Mathe("L"), " und ", Mathe(masszahl(y, M, 2)), " längs ", Mathe("B"),
-                      " von einer Ecke – seine Setzung ist die mittlere des Fundaments "
-                      "(Kap. 8.10, Bild 8.15).")
+        punkt = zeile(T("Starr: gerechnet im Punkt K, {x} längs {L} und {y} längs {B} von einer "
+                        "Ecke – seine Setzung ist die mittlere des Fundaments (Kap. 8.10, "
+                        "Bild 8.15).", x=Mathe(masszahl(x, M, 2)), L=Mathe("L"),
+                        y=Mathe(masszahl(y, M, 2)), B=Mathe("B")))
     teile = " + ".join(Groesse.aus_si(t, MM).formatiert(1) for t in (befund.s_W, befund.s_E))
     return [
         punkt,
         zeile(*urteil(rf"s = s_W + s_E = {teile} = {masszahl(befund.s, MM, 1)}", r"\le",
                       f"s_{{zul}} = {masszahl(s_zul, MM, 1)}", gefunden.erfuellt,
                       gefunden.gradtext(latex=True))),
-        zeile("Die Linie zeigt ", Mathe("J"), " über die Tiefe: ",
-              Mathe(r"\Delta\sigma'_z = J \cdot q"), ". Am Fuss der untersten Schicht noch ",
-              zahlformel("J", befund.J_fuss, EINHEITSLOS, 3),
-              "; darunter gilt der Baugrund als unzusammendrückbar."),
+        zeile(T("Die Linie zeigt {J} über die Tiefe: {formel}. Am Fuss der untersten Schicht "
+                "noch {J_fuss}; darunter gilt der Baugrund als unzusammendrückbar.", J=Mathe("J"),
+                formel=Mathe(r"\Delta\sigma'_z = J \cdot q"),
+                J_fuss=zahlformel("J", befund.J_fuss, EINHEITSLOS, 3))),
     ]

@@ -1,5 +1,5 @@
 ---
-erzeugt: 3cb281793965
+erzeugt: 9cd0fd767581
 art: modul
 tags: [modul]
 ---
@@ -88,6 +88,15 @@ in Richtung der Leiste liegt; die andere steht im Bild als Punkte. Steht
 die Leiste in einem Plattenbereich, ist `h` seine Dicke, und rechts
 kommt seine Stufe ins Bild, wo sie nahe genug liegt ([[opencivil.web.durchstanzdaten#_stufe|_stufe]]).
 
+### _im_bereich
+
+```python
+def _im_bereich(bereich: Plattenbereich, h: float, stufe: Optional[Dict[str, Any]], buegel: bool) -> T
+```
+
+Der Satz der Ansicht über den Plattenbereich, in dem die Leiste steht –
+mit seiner Stufe im Bild, wo sie nahe genug liegt ([[opencivil.web.durchstanzdaten#_stufe|_stufe]]).
+
 ### _stufe
 
 ```python
@@ -146,12 +155,13 @@ stehen je Schnitt.
 ### _leistenzeilen
 
 ```python
-def _leistenzeilen(b: Leistenpruefung, titel: str, vom: str, ix: str='') -> List[list]
+def _leistenzeilen(b: Leistenpruefung, am_pilz: bool=False, bereich: Optional[Plattenbereich]=None) -> List[list]
 ```
 
 Was die Legende von einer Durchstanzbewehrung sagt: Produkt und Abstände
-`vom` Rand ihrer gestützten Fläche, der äussere Schnitt und was sie
-trägt – `ix` hängt an den Zeichen, «,B1» an der Stufe von Bereich B1.
+vom Rand ihrer gestützten Fläche – der Stütze, des Pilzes `am_pilz`
+oder der Stufe von `bereich` –, der äussere Schnitt und was sie trägt.
+An der Stufe von Bereich B1 hängt «,B1» an den Zeichen.
 
 ### _schnittzeilen
 
@@ -200,8 +210,8 @@ Eine Kraft der Legende: kN mit einer Stelle.
 
 ## Konstanten
 
-- `STUFENFARBEN = ('grün', 'türkis', 'braun')` – Die Farben der Schnitte an den Stufen, der Reihe nach – im Bild die Klassen «ds-stufe-0» bis «ds-stufe-2» (web/css/80-skizzen.css).
-- `WEGFARBE = 'blau'` – Die Farbe des Schnitts durch verschiedene Dicken – im Bild «ds-weg».
+- `STUFENFARBEN = (T('grün'), T('türkis'), T('braun'))` – Die Farben der Schnitte an den Stufen, der Reihe nach – im Bild die Klassen «ds-stufe-0» bis «ds-stufe-2» (web/css/80-skizzen.css).
+- `WEGFARBE = T('blau')` – Die Farbe des Schnitts durch verschiedene Dicken – im Bild «ds-weg».
 
 ## Braucht
 
@@ -209,6 +219,7 @@ Eine Kraft der Legende: kN mit einer Stelle.
 - [[opencivil.core.latex]]
 - [[opencivil.core.nachweis]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.core.wert]]
 - [[opencivil.durchstanzen.bereiche]]

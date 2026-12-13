@@ -1,5 +1,5 @@
 ---
-erzeugt: 2ea739633550
+erzeugt: 61b1c9f1c260
 art: modul
 tags: [modul]
 ---
@@ -163,10 +163,15 @@ kann, welche Verfahren es gibt und wie der Schalter der Ground
 Structure heisst.
 
 
+## Konstanten
+
+- `UNLESBAR = T('Der Zustand der Suche ist nicht lesbar.')` – Was eine Suche sagt, deren Zustand die Seite verdorben zurückschickt.
+
 ## Braucht
 
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.core.wahl]]
 - [[opencivil.fachwerkmodell.form]]
 - [[opencivil.fachwerkmodell.grundstruktur]]

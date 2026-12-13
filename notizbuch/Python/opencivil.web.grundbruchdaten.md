@@ -1,5 +1,5 @@
 ---
-erzeugt: a53c40d63058
+erzeugt: 906e8cbbe0b9
 art: modul
 tags: [modul]
 ---
@@ -51,6 +51,7 @@ steht bei ihr.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.fundament]]
 - [[opencivil.geotechnik.grundbruch]]
 - [[opencivil.projekt]]

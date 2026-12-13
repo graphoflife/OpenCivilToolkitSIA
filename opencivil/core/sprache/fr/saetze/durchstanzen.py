@@ -1,0 +1,299 @@
+# Die Sätze aus opencivil/durchstanzen/, Sprache «fr»
+# (opencivil/core/sprache/teile.py). Neue trägt werkzeug/sprache_eintragen.py ein.
+
+from typing import Dict
+
+SAETZE: Dict[str, str] = {
+    "Abmessung der Stütze": "Dimension [Stütze:du]",
+    "Abmessung der Stütze in x": "Dimension [Stütze:du] en x",
+    "Abmessung der Stütze in y": "Dimension [Stütze:du] en y",
+    "Abmessung in x": "Dimension en x",
+    "Abmessung in y": "Dimension en y",
+    "Abstand der Verankerung der Durchstanzbewehrung von der Druckseite, {plattenart.druckseite}":
+        (
+            "Distance de [Verankerung:le] [Durchstanzbewehrung:du] à la face comprimée, "
+            "{plattenart.druckseite}"),
+    "Abstand vom linken Plattenrand": "Distance [Plattenrand:au] gauche",
+    "Abstand vom linken Rand": "Distance [Rand:au] gauche",
+    "Abstand vom unteren Plattenrand": "Distance [Plattenrand:au] inférieur",
+    "Abstand vom unteren Rand": "Distance [Rand:au] inférieur",
+    "Abstand zum Momentennullpunkt in x": "Distance au point de [Moment:sg] nul en x",
+    "Abstand zum Momentennullpunkt in y": "Distance au point de [Moment:sg] nul en y",
+    "Abstand zum Momentennullpunkt in {k}": "Distance au point de [Moment:sg] nul en {k}",
+    "Abstand zum Momentennullpunkt in {k}: am Plattenrand mindestens 2/3 · b_sr":
+        "Distance au point de [Moment:sg] nul en {k} : [Plattenrand:au] au moins 2/3 · b_sr",
+    (
+        "An {f.lage.mehrzahl} rechnet das Werkzeug Plattenbereiche noch nicht: "
+        "{aufgezaehlt_b_titel_for_b} gehen nicht ein."):
+        (
+            "Pour {f.lage.mehrzahl}, l’outil ne calcule pas encore de zones de [Platte:sg] : "
+            "{aufgezaehlt_b_titel_for_b} ne sont pas prises en compte."),
+    "Angaben zur Durchstanzstelle": "Données du point de [Durchstanzen:sg]",
+    "Ankerköpfe": "Têtes des goujons",
+    "Ankern": "goujons",
+    (
+        "Auch kein ZEUS-Stahlpilz reicht, der in diese Platte passt. Eine grössere Stütze, eine "
+        "dickere Platte oder ein besserer Beton."):
+        (
+            "[Stahlpilz:Aucun] ZEUS compatible avec cette [Platte:sg] ne suffit non plus. "
+            "[Stütze:Un] plus grande, [Platte:un] plus épaisse ou [Beton:un] de meilleure qualité."),
+    "Auflagerkraft": "[Auflagerkraft:Sg]",
+    (
+        "Bei d = {d:.0f} mm lässt Tabelle 21 weniger zu, als das Produkt vorsieht: {zu_viel} (SIA "
+        "262:2025, 5.5.3.8, 5.5.3.12). Ob das Gutachten des Herstellers das deckt (4.3.6.5.6), ist"
+        " zu prüfen."):
+        (
+            "Pour d = {d:.0f} mm, le tableau 21 admet moins que ce que prévoit le produit : "
+            "{zu_viel} (SIA 262:2025, 5.5.3.8, 5.5.3.12). Il faut vérifier si l’expertise du "
+            "fabricant le couvre (4.3.6.5.6)."),
+    "Beitrag der Durchstanzbewehrung": "Contribution de [Durchstanzbewehrung:le]",
+    "Beitrag der Durchstanzbewehrung, um 30 % gemindert":
+        "Contribution de [Durchstanzbewehrung:le], réduite de 30 %",
+    "Beiwert": "Coefficient",
+    "Bemessungswert der Auflagerkraft": "[Bemessungswert:Sg] [Auflagerkraft:du]",
+    "Bemessungswert, abgezogen innerhalb des Nachweisschnitts":
+        "[Bemessungswert:Sg], déduite à l’intérieur de [Nachweisschnitt:le]",
+    "Bereich {self.name}": "Zone {self.name}",
+    "Betondruckdiagonale": "[Druckdiagonale:Sg] [Beton:de]",
+    "Bewehrung in {k} je Meter": "[Bewehrung:Sg] en {k} par mètre",
+    "Biegebewehrung": "[Biegebewehrung:Sg]",
+    "Bodenplatte": "Radier",
+    "Bodenpressung": "Pression du sol",
+    "Bügelschenkel": "Branches [Bügel:de]",
+    "Die Stufe liegt auf der Seite der Stütze, wie ein Stützenkopf":
+        "Le ressaut se trouve du côté de [Stütze:le], comme un chapiteau",
+    "Die Stufe liegt gegenüber der Stütze, wie eine Vertiefung":
+        "Le ressaut se trouve à l’opposé de [Stütze:le], comme un creux",
+    (
+        "Die erste Betondruckdiagonale an der gestützten Fläche bricht vor der Bewehrung: mehr "
+        "Durchstanzbewehrung hilft nicht."):
+        (
+            "La première [Druckdiagonale:sg] [Beton:de] à la surface appuyée cède avant "
+            "[Bewehrung:le] : davantage [Durchstanzbewehrung:de] n’aide pas."),
+    "Doppelkreuz": "Double croix",
+    "Druckzonenhöhe in {k}, je Meter": "[Druckzonenhöhe:Sg] en {k}, par mètre",
+    "Durchmesser der Stütze": "Diamètre [Stütze:du]",
+    "Durchstanzbewehrung": "[Durchstanzbewehrung:Sg]",
+    "Durchstanzen – {stelle.name}": "[Durchstanzen:Sg] – {stelle.name}",
+    "Durchstanzstelle": "Point de [Durchstanzen:sg]",
+    "Durchstanzwiderstand": "[Durchstanzwiderstand:Sg]",
+    "Durchstanzwiderstand am Schnitt {NAME}": "[Durchstanzwiderstand:Sg] dans [Schnitt:le] {NAME}",
+    "Durchstanzwiderstand am Schnittpunkt": "[Durchstanzwiderstand:Sg] au point d’intersection",
+    "Durchstanzwiderstand im äusseren Nachweisschnitt":
+        "[Durchstanzwiderstand:Sg] dans [Nachweisschnitt:le] extérieure",
+    "Durchstanzwiderstand ohne Durchstanzbewehrung":
+        "[Durchstanzwiderstand:Sg] sans [Durchstanzbewehrung:sg]",
+    "Durchstanzwiderstand {wo}": "[Durchstanzwiderstand:Sg] {wo}",
+    "Eckstütze": "[Stütze:Sg] [Ecke:de]",
+    "Eigengewicht und Nutzlast": "[Eigengewicht:Sg] et [Nutzlast:sg]",
+    "Erfüllungsgrad Durchstanzen ohne Durchstanzbewehrung":
+        "[Erfüllungsgrad:Sg], [Durchstanzen:sg] sans [Durchstanzbewehrung:sg]",
+    "Erfüllungsgrad Verformungsvermögen": "[Erfüllungsgrad:Sg], [Verformungsvermögen:sg]",
+    "Erfüllungsgrad ausserhalb der Durchstanzbewehrung oder des Stahlpilzes":
+        "[Erfüllungsgrad:Sg] à l’extérieur de [Durchstanzbewehrung:le] ou de [Stahlpilz:le]",
+    "Erfüllungsgrad der Durchstanzbewehrung": "[Erfüllungsgrad:Sg] [Durchstanzbewehrung:du]",
+    "Erfüllungsgrad erste Betondruckdiagonale":
+        "[Erfüllungsgrad:Sg], première [Druckdiagonale:sg] [Beton:de]",
+    "Erfüllungsgrad {was} {wo}": "[Erfüllungsgrad:Sg] {was} {wo}",
+    "Exzentrizität der Auflagerkraft": "[Ausmitte:Sg] de [Auflagerkraft:le]",
+    "Exzentrizität der Auflagerkraft in x": "[Ausmitte:Sg] de [Auflagerkraft:le] en x",
+    "Exzentrizität der Auflagerkraft in y": "[Ausmitte:Sg] de [Auflagerkraft:le] en y",
+    "Figur 24a": "Figure 24a",
+    "Figur 24c": "Figure 24c",
+    "Flächenlast im Nachweisschnitt: {plattenart.last}":
+        "[Flächenlast:Sg] dans [Nachweisschnitt:le] : {plattenart.last}",
+    "Für {f.lage.mehrzahl} schlägt das Werkzeug noch keine Durchstanzbewehrung vor.":
+        "Pour {f.lage.mehrzahl}, l’outil ne propose pas encore [Durchstanzbewehrung:de].",
+    (
+        "Für {s.flaeche.lage.mehrzahl} nennt 4.3.6.4.7 keine Momente im Stützstreifen: gerechnet "
+        "wie in {stufe.beschriftung}, mit m_sd/m_Rd = 1."):
+        (
+            "Pour {s.flaeche.lage.mehrzahl}, 4.3.6.4.7 ne donne [Moment:aucun] dans "
+            "[Stützstreifen:le] : calculé comme pour {stufe.beschriftung}, avec m_sd/m_Rd = 1."),
+    "Gegenseite": "Côté opposé",
+    "Gestützte Fläche": "Surface d’[Auflager:sg]",
+    "Grösstkorn": "[Grösstkorn:Sg]",
+    "Innenstütze": "[Stütze:Sg] intérieure",
+    "Köpfe": "Têtes",
+    "Leiste": "Rail",
+    "Leisten": "Rails",
+    (
+        "Mit Plattenbereichen sucht das Werkzeug noch keinen Stahlpilz. Eine grössere Stütze, ein "
+        "dickerer Bereich um sie oder ein besserer Beton."):
+        (
+            "Avec des zones de [Platte:sg], l’outil ne cherche pas encore [Stahlpilz:de]. "
+            "[Stütze:Un] plus grande, une zone plus épaisse autour d’elle ou [Beton:un] meilleur."),
+    "Mittleres Moment im Stützstreifen, x": "[Moment:Sg] moyen dans [Stützstreifen:le], x",
+    "Mittleres Moment im Stützstreifen, y": "[Moment:Sg] moyen dans [Stützstreifen:le], y",
+    "Moment im Stützstreifen in x": "[Moment:Sg] dans [Stützstreifen:le] en x",
+    "Moment im Stützstreifen in y": "[Moment:Sg] dans [Stützstreifen:le] en y",
+    "Momentennullpunkt in x": "Point de [Moment:sg] nul en x",
+    "Momentennullpunkt in y": "Point de [Moment:sg] nul en y",
+    "Nachweisschnitt": "[Nachweisschnitt:Sg]",
+    "Näherung nach 4.3.6.2.5": "[Näherung:Sg] selon 4.3.6.2.5",
+    "Näherungsstufe {self.value}": "Niveau d’[Näherung:sg] {self.value}",
+    (
+        "Ohne Durchstanzbewehrung, die Bedingung (67) erfüllt, braucht es eine Sicherung gegen "
+        "Totaleinsturz nach 4.3.6.7 (4.3.6.1.3)."):
+        (
+            "Sans [Durchstanzbewehrung:sg] satisfaisant à la condition (67), une sécurité contre "
+            "l’effondrement total selon 4.3.6.7 est nécessaire (4.3.6.1.3)."),
+    "Ovalstütze": "[Stütze:Sg] ovale",
+    "Plattenrotation": "[Verdrehung:Sg] [Platte:du]",
+    "Randstütze": "[Stütze:Sg] de [Rand:sg]",
+    "Rechteckstütze": "[Stütze:Sg] rectangulaire",
+    "Reihen {s_1:.0f} mm statt höchstens {grenze:.0f} mm auseinander":
+        "Rangées espacées de {s_1:.0f} mm au lieu de {grenze:.0f} mm au plus",
+    "Rundstütze": "[Stütze:Sg] circulaire",
+    "Schnitt {NAME}": "[Schnitt:Sg] {NAME}",
+    "Schnitt {NAME}, soweit er in der Platte liegt":
+        "[Schnitt:Sg] {NAME}, pour la partie située dans [Platte:le]",
+    "Schnitt {weg.NAME}": "[Schnitt:Sg] {weg.NAME}",
+    "Spannweite in x": "[Spannweite:Sg] en x",
+    "Spannweite in y": "[Spannweite:Sg] en y",
+    "Stababstand in x": "[Teilung:Sg] en x",
+    "Stababstand in y": "[Teilung:Sg] en y",
+    "Stabdurchmesser in x": "[Stabdurchmesser:Sg] en x",
+    "Stabdurchmesser in y": "[Stabdurchmesser:Sg] en y",
+    "Stahlpilz": "[Stahlpilz:Sg]",
+    (
+        "Stahlpilze sind im Katalog nur für Innenstützen. Eine grössere Stütze, eine dickere "
+        "Platte oder ein besserer Beton."):
+        (
+            "Le catalogue ne contient [Stahlpilz:des] que pour [Stütze:les] intérieures. "
+            "[Stütze:Un] plus grande, [Platte:un] plus épaisse ou [Beton:un] meilleur."),
+    "V_d = {V_d} kN > V_Rd,c = {V_Rd} kN an der Stufe.":
+        "V_d = {V_d} kN > V_Rd,c = {V_Rd} kN au ressaut.",
+    "V_d = {V_d} kN ≤ V_Rd,c = {V_Rd} kN an der Stufe.":
+        "V_d = {V_d} kN ≤ V_Rd,c = {V_Rd} kN au ressaut.",
+    (
+        "V_d = {v_formatiert} kN {if_v_erfuellt_else} V_Rd,c = {v_rd_c_formatiert} kN am Schnitt "
+        "{weg.NAME}."):
+        (
+            "V_d = {v_formatiert} kN {if_v_erfuellt_else} V_Rd,c = {v_rd_c_formatiert} kN à "
+            "[Schnitt:le] {weg.NAME}."),
+    "Verformungsvermögen": "[Verformungsvermögen:Sg]",
+    "Wand {{t}} mm": "[Wand:Sg] {{t}} mm",
+    "Wandecke": "[Ecke:Sg] de [Wand:sg]",
+    "Widerstand der ersten Betondruckdiagonale":
+        "[Widerstand:Sg] de la première [Druckdiagonale:sg] en [Beton:sg]",
+    "am Schnitt {weg.NAME}": "à [Schnitt:le] {weg.NAME}",
+    "aus der Exzentrizität, Gleichung (57)": "à partir de [Ausmitte:le], équation (57)",
+    "ausserhalb der Durchstanzbewehrung": "en dehors de [Durchstanzbewehrung:le]",
+    "c, c_v, q_d und die Biegebewehrung gelten jetzt für die {self.beschriftung} – prüfen.":
+        (
+            "c, c_v, q_d et [Biegebewehrung:le] valent maintenant pour {self.beschriftung} – à "
+            "vérifier."),
+    (
+        "c_v = {c_v:.0f} mm > {grenze}: die Verankerung der {system.ELEMENT} liegt auf der "
+        "Druckseite zu tief, (68) und (70) tragen 30 % weniger (SIA 262:2025, 5.5.3.11). Die "
+        "{system.VERANKERUNG} höher setzen, wenn die Überdeckung es zulässt."):
+        (
+            "c_v = {c_v:.0f} mm > {grenze} : [Verankerung:le] des {system.ELEMENT} se trouve trop "
+            "profond du côté comprimé, (68) et (70) reprennent 30 % de moins (SIA 262:2025, "
+            "5.5.3.11). Placer les {system.VERANKERUNG} plus haut si [Betonüberdeckung:le] le "
+            "permet."),
+    "der Durchstanzbewehrung": "[Durchstanzbewehrung:du]",
+    "der Platte": "[Platte:du]",
+    "die Platte": "[Platte:le]",
+    (
+        "die grösste Querkraft im Nachweisschnitt ohne Durchstanzbewehrung, mit ψ aus derselben "
+        "Stützenkraft"):
+        (
+            "le plus grand [Querkraft:sg] dans [Nachweisschnitt:le] sans [Durchstanzbewehrung:sg],"
+            " avec ψ issu de la même force dans [Stütze:le]"),
+    (
+        "die grösste Querkraft im Nachweisschnitt ohne Durchstanzbewehrung; ψ hängt in "
+        "{self.stufe.beschriftung} nicht von der Stützenkraft ab"):
+        (
+            "le plus grand [Querkraft:sg] dans [Nachweisschnitt:le] sans "
+            "[Durchstanzbewehrung:sg] ; pour {self.stufe.beschriftung}, ψ ne dépend pas de la "
+            "force dans [Stütze:le]"),
+    "erste Betondruckdiagonale": "première [Druckdiagonale:sg] en [Beton:sg]",
+    (
+        "gemessen ab ihrer Oberfläche (SIA 262:2025, Figur 26); über d_v/6 tragen die "
+        "{regeln.ELEMENT} 30 % weniger (5.5.3.11)"):
+        (
+            "mesuré depuis sa surface (SIA 262:2025, figure 26) ; au-delà de d_v/6, les "
+            "{regeln.ELEMENT} reprennent 30 % de moins (5.5.3.11)"),
+    (
+        "m_sd > m_Rd in {k}: die Biegebewehrung im Stützstreifen genügt nicht – der Biegenachweis "
+        "gehört dazu."):
+        (
+            "m_sd > m_Rd en {k} : [Biegebewehrung:le] dans [Stützstreifen:le] ne suffit pas – "
+            "[Nachweis:le] à [Biegung:le] en fait partie."),
+    "mit Durchstanzbewehrung": "avec [Durchstanzbewehrung:sg]",
+    "ohne Durchstanzbewehrung": "sans [Durchstanzbewehrung:sg]",
+    "um den Stahlpilz": "autour de [Stahlpilz:le]",
+    "zur Stütze hin": "vers [Stütze:le]",
+    (
+        "{bereiche} {n:liegt|liegen} mehr als {weite:g}·d neben der Stütze und den Bereichen um "
+        "sie: so weit draussen wird kein Schnitt ohne Durchstanzbewehrung massgebend, in diese "
+        "Schnitte {n:geht er|gehen sie} nicht ein – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "{bereiche} {n:se trouve|se trouvent} à plus de {weite:g}·d de [Stütze:le] et des "
+            "zones qui l’entourent : aussi loin, [Schnitt:aucun] sans [Durchstanzbewehrung:sg] "
+            "n’est déterminante, {n:elle n’entre|elles n’entrent} donc pas dans ces [Schnitt:pl] –"
+            " par défaut, non vérifié dans [Norm:le]."),
+    (
+        "{bereiche} {n:liegt|liegen} mehr als {weite:g}·d neben der Stütze: so weit draussen wird "
+        "kein Schnitt ohne Durchstanzbewehrung massgebend, in diese Schnitte {n:geht er|gehen sie}"
+        " nicht ein – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "{bereiche} {n:se trouve|se trouvent} à plus de {weite:g}·d de [Stütze:le] : aussi "
+            "loin, [Schnitt:aucun] sans [Durchstanzbewehrung:sg] n’est déterminante, {n:elle "
+            "n’entre|elles n’entrent} donc pas dans ces [Schnitt:pl] – par défaut, non vérifié "
+            "dans [Norm:le]."),
+    (
+        "{innen} ist auf der Gegenseite dicker, reicht aber nicht d_v über die Stütze hinaus: der "
+        "Riss um sie endete jenseits der Stufe, wo die Zugbewehrung höher liegt. An der Stütze "
+        "gilt darum d der Platte – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "{innen} est plus épaisse du côté opposé, mais ne dépasse pas [Stütze:le] de d_v : "
+            "[Riss:le] autour d’elle se terminerait au-delà du ressaut, là où [Zugbewehrung:le] "
+            "est plus haute. Au droit de [Stütze:le], on prend donc le d [Platte:du] – par défaut,"
+            " non vérifié dans [Norm:le]."),
+    (
+        "{innen} ist auf der Gegenseite dicker, reicht aber nicht d_v über die Stütze hinaus: der "
+        "Riss um sie endete jenseits der Stufe, wo die Zugbewehrung höher liegt. An der Stütze "
+        "gilt darum d im {wirksam} – nach Vorgabe, nicht nachgeschlagen."):
+        (
+            "{innen} est plus épaisse du côté opposé, mais ne dépasse pas [Stütze:le] de d_v : "
+            "[Riss:le] autour d’elle se terminerait au-delà du ressaut, là où [Zugbewehrung:le] "
+            "est plus haute. Au droit de [Stütze:le], on prend donc le d de {wirksam} – par "
+            "défaut, non vérifié dans [Norm:le]."),
+    "{n} × HDB ⌀{phi:.0f} mit {anzahl} Ankern": "{n} × HDB ⌀{phi:.0f} à {anzahl} goujons",
+    "{s.plattenart.last} innerhalb des Nachweisschnitts":
+        "{s.plattenart.last} à l’intérieur de [Nachweisschnitt:le]",
+    "{self.stelle.plattenart.last} innerhalb des Nachweisschnitts":
+        "{self.stelle.plattenart.last} à l’intérieur de [Nachweisschnitt:le]",
+    (
+        "{stelle.flaeche.lage.beschriftung}, {stelle.plattenart.beschriftung}, Beton "
+        "{stelle.beton.name}"):
+        (
+            "{stelle.flaeche.lage.beschriftung}, {stelle.plattenart.beschriftung}, [Beton:sg] "
+            "{stelle.beton.name}"),
+    "{wo} schlägt das Werkzeug noch keine Durchstanzbewehrung vor.":
+        "{wo}, l’outil ne propose pas encore [Durchstanzbewehrung:de].",
+    (
+        "{wo} zählen die {system.LEISTEN} an der Stütze nicht, und eigene schlägt das Werkzeug "
+        "dort noch nicht vor."):
+        (
+            "{wo}, les {system.LEISTEN} à [Stütze:le] ne comptent pas, et l’outil n’en propose pas"
+            " encore d’autres à cet endroit."),
+    "Überdeckung der Zugbewehrung {plattenart.zugseite}":
+        "[Betonüberdeckung:Sg] [Zugbewehrung:du] {plattenart.zugseite}",
+    "Überdeckung {plattenart.zugseite}": "[Betonüberdeckung:Sg] {plattenart.zugseite}",
+    "äusseren": "extérieure",
+    (
+        "ψ = {psi_formatiert} ≤ {ROTATION_MINDEST:.3f}: das Verformungsvermögen ist ohne "
+        "Durchstanzbewehrung nach Gleichung (67) nicht nachgewiesen – sonst sind die "
+        "aufgezwungenen Verformungen nach 4.1.2 zu berücksichtigen (4.3.6.1.2)."):
+        (
+            "ψ = {psi_formatiert} ≤ {ROTATION_MINDEST:.3f} : sans [Durchstanzbewehrung:sg], "
+            "[Verformungsvermögen:le] n’est pas vérifiée selon l’équation (67) – sinon, il faut "
+            "tenir compte [Zwängung:des] selon 4.1.2 (4.3.6.1.2)."),
+    "⌀{phi:.0f} statt höchstens ⌀{grenze:.0f}": "⌀{phi:.0f} au lieu de ⌀{grenze:.0f} au plus",
+    "Anker|durchstanzen": "goujons",
+    "durch verschiedene Dicken": "à travers des épaisseurs différentes",
+}

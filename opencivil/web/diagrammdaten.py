@@ -31,6 +31,7 @@ from opencivil.core.einheiten import (
     GRAD, KN, KNM, KN_PRO_M, MM, MM2, N_PRO_MM2, PRO_M, PROMILLE,
 )
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T, verbunden
 from opencivil.nachweis.resistenzlinie import Handlinie
 from opencivil.nachweis.schubwandnachweis import OHNE_SCHUB, Schubbefund, schub_belastet
 from opencivil.projekt import Aufbau
@@ -42,7 +43,7 @@ from opencivil.web.anzeige import Anzeigegroesse, groessen_als_dict, punkte, si,
 
 #: Das M-N-Diagramm: jeder Punkt in Moment und Normalkraft -- der Linien, der
 #: Fälle und des Knickens.
-MN = {"M": Anzeigegroesse("M", KNM), "N": Anzeigegroesse("N", KN, vorzeichen="Zug positiv")}
+MN = {"M": Anzeigegroesse("M", KNM), "N": Anzeigegroesse("N", KN, vorzeichen=T("Zug positiv"))}
 
 #: Querkraft über Moment: das Moment, der Widerstand und die Einwirkung je
 #: Meter, die Normalkraft, für die die Kurve gilt.
@@ -62,9 +63,9 @@ NEIGUNG = {"alpha": Anzeigegroesse("α", GRAD, r"\alpha", 0),
 #: mit dem Katalog: sie fragt nach dem Schnitt, bevor das erste Bild kommt.
 #: Bis 2026-12-11 schrieb sie Achsentitel, Einheit und Schritt selbst.
 INTERAKTION = {
-    "N": Anzeigegroesse("N", KN, vorzeichen="Zug positiv", schritt=50.0),
-    "M_y": Anzeigegroesse("M_y", KNM, vorzeichen="positiv: Zug unten", schritt=10.0),
-    "M_z": Anzeigegroesse("M_z", KNM, vorzeichen="positiv: Zug links", schritt=10.0),
+    "N": Anzeigegroesse("N", KN, vorzeichen=T("Zug positiv"), schritt=50.0),
+    "M_y": Anzeigegroesse("M_y", KNM, vorzeichen=T("positiv: Zug unten"), schritt=10.0),
+    "M_z": Anzeigegroesse("M_z", KNM, vorzeichen=T("positiv: Zug links"), schritt=10.0),
 }
 
 
@@ -119,9 +120,9 @@ def querkraftkurven(aufbau: Aufbau, loesung: Loesung) -> dict:
             n_ed, woher = gewaehlt, ""
         elif erster is not None:
             n_ed = MV["N"].zahl(erster.N_Ed.si)
-            woher = f"Leer: die des ersten Falls, «{erster.name}»."
+            woher = T("Leer: die des ersten Falls, «{name}».", name=erster.name)
         else:
-            n_ed, woher = 0.0, "Leer: ohne Fall N = 0."
+            n_ed, woher = 0.0, T("Leer: ohne Fall N = 0.")
         kurve = befund.kurve(si(n_ed, KN))
 
         kurven[kennung] = {
@@ -131,8 +132,8 @@ def querkraftkurven(aufbau: Aufbau, loesung: Loesung) -> dict:
             "richtung": nachweis.richtung.value,
             "N_Ed": n_ed,
             "groessen": groessen_als_dict(MV),
-            "hinweis": " ".join(t for t in (
-                woher, "Blass: Punkte mit anderem N." if erster is not None else "") if t),
+            "hinweis": verbunden([t for t in (
+                woher, T("Blass: Punkte mit anderem N.") if erster is not None else "") if t]),
             # Wie der Momentenwiderstand heisst: m_Rd, oder m_Rk, wenn die
             # Tragsicherheit mit charakteristischen Werten rechnet.
             "m_name": f"m_{nachweis.mn.wahl.index}",
@@ -708,7 +709,7 @@ def _ohne_schub(analyse, schub: Optional[Schubbefund], fall) -> str:
     if schub is not None:
         return schub.ohne[fall.name]
     # Belastet, aber der Nachweis lief nicht bis zu einem Befund.
-    return "Querkraft und Torsion sind nicht nachgewiesen → kein Schubfluss."
+    return T("Querkraft und Torsion sind nicht nachgewiesen → kein Schubfluss.")
 
 
 def _schubfluss(schub: Schubbefund, fall) -> Optional[dict]:

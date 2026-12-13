@@ -1,5 +1,5 @@
 ---
-erzeugt: cf3375113297
+erzeugt: 8dba1ae1fb8f
 art: modul
 tags: [modul]
 ---
@@ -59,6 +59,14 @@ def _kernmeldungen(namen: Sequence[str], befunde: Sequence[Kernbefund]) -> List[
 ```
 
 Je Grund, warum ein Kern nicht rechnet, ein Satz – mit allen Geschossen, die er trifft.
+
+### _namen
+
+```python
+def _namen(namen: Sequence[str]) -> str
+```
+
+Namen in Anführungszeichen, mit Komma: «EG», «1. OG».
 
 ### _grundriss
 

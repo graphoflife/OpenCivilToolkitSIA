@@ -90,7 +90,7 @@ GENAUIGKEIT = 1e-4
 TEILUNG = 5e-3
 
 #: Wie der Schnitt in Sätzen heisst: «am Schnitt durch verschiedene Dicken».
-NAME = "durch verschiedene Dicken"
+NAME = T("durch verschiedene Dicken")
 
 #: Wie seine Werte heissen: u_{0,W}, V_{Rd,c,W}.
 INDEX = Index("W")

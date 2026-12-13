@@ -1,5 +1,5 @@
 ---
-erzeugt: cf5cfc900852
+erzeugt: 163e929e1a04
 art: modul
 tags: [modul]
 ---
@@ -46,6 +46,7 @@ Wo gerechnet wurde, die Setzung gegen die zulaessige, was die Linie zeigt.
 - [[opencivil.core.einheiten]]
 - [[opencivil.core.latex]]
 - [[opencivil.core.rechenwerk]]
+- [[opencivil.core.sprache]]
 - [[opencivil.geotechnik.setzung]]
 - [[opencivil.projekt]]
 - [[opencivil.web.anzeige]]

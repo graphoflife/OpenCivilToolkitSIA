@@ -36,6 +36,7 @@ from opencivil.core.einheiten import EINHEITSLOS, KN, MM, Groesse
 from opencivil.core.latex import Mathe
 from opencivil.core.nachweis import OHNE_EINWIRKUNG, NachweisUrteil, Stand, massgebend
 from opencivil.core.rechenwerk import Loesung
+from opencivil.core.sprache import T, verbunden
 from opencivil.core.wahl import stellungen
 from opencivil.core.wert import Wert
 from opencivil.durchstanzen import weg
@@ -50,7 +51,7 @@ from opencivil.durchstanzen.stelle import (
     NACH_DEN_MASSEN, VOR_DEN_MASSEN, Durchstanzstelle, KeArt, Naeherungsstufe, Plattenart,
     wirksame_stufe,
 )
-from opencivil.durchstanzen.systeme import Durchstanzsystem
+from opencivil.durchstanzen.systeme import Buegel, Durchstanzsystem
 from opencivil.querschnitt.platte import Richtung
 from opencivil.projekt import Aufbau
 from opencivil.projekt.durchstanzen import TEILE
@@ -58,10 +59,10 @@ from opencivil.web.anzeige import masszahl, punkte, urteil, zahl, zahlformel, ze
 
 #: Die Farben der Schnitte an den Stufen, der Reihe nach -- im Bild die Klassen
 #: «ds-stufe-0» bis «ds-stufe-2» (web/css/80-skizzen.css).
-STUFENFARBEN = ("grün", "türkis", "braun")
+STUFENFARBEN = (T("grün"), T("türkis"), T("braun"))
 
 #: Die Farbe des Schnitts durch verschiedene Dicken -- im Bild «ds-weg».
-WEGFARBE = "blau"
+WEGFARBE = T("blau")
 
 
 def wahlen() -> Dict[str, Any]:
@@ -91,7 +92,8 @@ def wahlen() -> Dict[str, Any]:
         "stufen": stellungen(Naeherungsstufe),
         "systeme": stellungen(Durchstanzsystem, bild="system"),
         "ke": stellungen(KeArt, eingaben=lambda k: list(k.eingaben)),
-        "seiten": stellungen(Seite, bild="seite", titel=lambda s: f"{s.titel} ({s.figur})"),
+        "seiten": stellungen(Seite, bild="seite",
+                             titel=lambda s: T("{titel} ({figur})", titel=s.titel, figur=s.figur)),
         "teile": [art.als_dict() for art in TEILE],
     }
 
@@ -172,26 +174,30 @@ def _ansicht(befund: Durchstanzbefund, stelle: Durchstanzstelle,
     d_v = b.innen.d_v
     stufe = _stufe(platz, leiste, werte[stelle.id_von("h")].groesse.si,
                    max(radien[-1], d_v) + h)
+    buegel = isinstance(system, Buegel)
+    element = dict(phi=Mathe(rf"\varnothing {Groesse.aus_si(v.typ.durchmesser, MM).formatiert(0)}"),
+                   stahl=system.STAHL, h_A=zahlformel("h_A", v.h_A, MM, 0))
+    bereich_68 = dict(von=zahlformel(rf"{BEREICH_VON:g} \cdot d_v", BEREICH_VON * d_v, MM, 0),
+                      bis=zahlformel("d_v", d_v, MM, 0), n=v.anrechenbar)
     zeilen = [
-        zeile(f"Die {system.LEISTE} mit den meisten {system.ELEMENTEN}, längs geschnitten, "
-              f"massstäblich bis auf die {system.ENDEN}: {system.ELEMENT} ",
-              Mathe(rf"\varnothing {Groesse.aus_si(v.typ.durchmesser, MM).formatiert(0)}"),
-              f" aus {system.STAHL}, ", zahlformel("h_A", v.h_A, MM, 0), "."),
-        zeile("Hinterlegt, wo sie zählen: von ", zahlformel(rf"{BEREICH_VON:g} \cdot d_v",
-                                                            BEREICH_VON * d_v, MM, 0),
-              " bis ", zahlformel("d_v", d_v, MM, 0),
-              f" vom Rand der gestützten Fläche – {v.anrechenbar} je {system.LEISTE} "
-              f"(Gleichung (68))."),
+        zeile(T("Die Linie mit den meisten Bügelschenkeln, längs geschnitten, massstäblich bis "
+                "auf die Biegungen: Bügelschenkel {phi} aus {stahl}, {h_A}.", **element)
+              if buegel else
+              T("Die Leiste mit den meisten Ankern, längs geschnitten, massstäblich bis auf die "
+                "Köpfe: Anker {phi} aus {stahl}, {h_A}.", **element)),
+        zeile(T("Hinterlegt, wo sie zählen: von {von} bis {bis} vom Rand der gestützten Fläche – "
+                "{n} je Linie (Gleichung (68)).", **bereich_68) if buegel else
+              T("Hinterlegt, wo sie zählen: von {von} bis {bis} vom Rand der gestützten Fläche – "
+                "{n} je Leiste (Gleichung (68)).", **bereich_68)),
     ]
     if befund.pilz is not None:
-        zeilen.append(zeile(f"Links der Stahlpilz {befund.pilz.pilz.name}: an ihm setzen die "
-                            f"{system.LEISTEN} an."))
+        pilz = befund.pilz.pilz.name
+        zeilen.append(zeile(T("Links der Stahlpilz {pilz}: an ihm setzen die Bügel an.", pilz=pilz)
+                            if buegel else
+                            T("Links der Stahlpilz {pilz}: an ihm setzen die Leisten an.",
+                              pilz=pilz)))
     if platz.innerhalb:
-        bereich = platz.innerhalb[0]
-        wo = (f"rechts seine Stufe, dahinter {stufe['h']:.0f} mm" if stufe is not None
-              else "seine Stufe liegt weiter draussen")
-        zeilen.append(zeile(f"Die {system.LEISTE} steht in {bereich.titel}, {_mm(h)} mm dick; "
-                            f"{wo}. Von der Stufe bleibt sie c_nom weg."))
+        zeilen.append(zeile(_im_bereich(platz.innerhalb[0], h, stufe, buegel)))
     return {
         "form": system.FORM, "druckseite": stelle.plattenart.druckseite,
         **eingabe, "h": zahl(h, MM), "stufe": stufe,
@@ -206,6 +212,28 @@ def _ansicht(befund: Durchstanzbefund, stelle: Durchstanzstelle,
         "pilz": None if befund.pilz is None else {"hoehe": zahl(befund.pilz.pilz.h, MM)},
         "legende": zeilen,
     }
+
+
+def _im_bereich(bereich: Plattenbereich, h: float, stufe: Optional[Dict[str, Any]],
+                buegel: bool) -> T:
+    """
+    Der Satz der Ansicht über den Plattenbereich, in dem die Leiste steht --
+    mit seiner Stufe im Bild, wo sie nahe genug liegt (:func:`_stufe`).
+    """
+    werte = dict(bereich=bereich.titel, h=_mm(h))
+    if stufe is not None and buegel:
+        return T("Die Linie steht in {bereich}, {h} mm dick; rechts seine Stufe, dahinter "
+                 "{h_stufe:.0f} mm. Von der Stufe bleibt sie c_nom weg.", h_stufe=stufe["h"],
+                 **werte)
+    if stufe is not None:
+        return T("Die Leiste steht in {bereich}, {h} mm dick; rechts seine Stufe, dahinter "
+                 "{h_stufe:.0f} mm. Von der Stufe bleibt sie c_nom weg.", h_stufe=stufe["h"],
+                 **werte)
+    if buegel:
+        return T("Die Linie steht in {bereich}, {h} mm dick; seine Stufe liegt weiter draussen. "
+                 "Von der Stufe bleibt sie c_nom weg.", **werte)
+    return T("Die Leiste steht in {bereich}, {h} mm dick; seine Stufe liegt weiter draussen. "
+             "Von der Stufe bleibt sie c_nom weg.", **werte)
 
 
 def _stufe(platz: Platz, leiste: Leiste, h_platte: float,
@@ -277,13 +305,13 @@ def _legende(befund: Durchstanzbefund, urteile: Sequence[NachweisUrteil],
     innen, b, pilz = befund.innen, befund.leisten, befund.pilz
     gefuehrt = [u for u in urteile if u.stand is not Stand.OFFEN]
     zeilen = [
-        zeile("Nachweisschnitt im Abstand ", zahlformel("d_v/2", innen.d_v / 2, MM, 0),
-              " um die gestützte Fläche; wirksam ",
-              Mathe(rf"u = k_e \cdot u_{{red}} = {masszahl(innen.u, MM, 0)}"), " mit ",
-              zahlformel("k_e", innen.k_e, EINHEITSLOS, 2), "."),
-        zeile("Gestrichelt, was nicht zählt: weiter als ", Mathe(r"1.5 \cdot d_v"),
-              " von den Ecken grosser Stützen und entlang von Wänden, und was hinter "
-              "Aussparungen liegt."),
+        zeile(T("Nachweisschnitt im Abstand {abstand} um die gestützte Fläche; wirksam {u} mit "
+                "{k_e}.", abstand=zahlformel("d_v/2", innen.d_v / 2, MM, 0),
+                u=Mathe(rf"u = k_e \cdot u_{{red}} = {masszahl(innen.u, MM, 0)}"),
+                k_e=zahlformel("k_e", innen.k_e, EINHEITSLOS, 2))),
+        zeile(T("Gestrichelt, was nicht zählt: weiter als {grenze} von den Ecken grosser Stützen "
+                "und entlang von Wänden, und was hinter Aussparungen liegt.",
+                grenze=Mathe(r"1.5 \cdot d_v"))),
     ]
     if bereiche:
         zeilen += _stufenzeilen(befund)
@@ -291,8 +319,9 @@ def _legende(befund: Durchstanzbefund, urteile: Sequence[NachweisUrteil],
         zeilen.append(zeile(OHNE_EINWIRKUNG))
         return zeilen
     if befund.stufen or befund.weg is not None:
-        zeilen += [zeile("Um die Stütze ", Mathe(f"V_d = {_kraft(innen.V_d_red)}"), ", ",
-                         Mathe(f"V_{{Rd,c}} = {_kraft(befund.V_Rd_c)}"), "."),
+        zeilen += [zeile(T("Um die Stütze {V_d}, {V_Rd}.",
+                           V_d=Mathe(f"V_d = {_kraft(innen.V_d_red)}"),
+                           V_Rd=Mathe(f"V_{{Rd,c}} = {_kraft(befund.V_Rd_c)}"))),
                    *_schnittzeilen(befund)]
     elif b is None and pilz is None and gefuehrt:
         zeilen.append(zeile(*urteil(f"V_d = {_kraft(innen.V_d_red)}", r"\le",
@@ -300,55 +329,68 @@ def _legende(befund: Durchstanzbefund, urteile: Sequence[NachweisUrteil],
                             "."))
         return zeilen
     else:
-        zeilen.append(zeile("Ohne Bewehrung ",
-                            Mathe(f"V_{{Rd,c}} = {_kraft(befund.V_Rd_c)} < "
-                                  f"V_d = {_kraft(innen.V_d_red)}"), "."))
+        zeilen.append(zeile(T("Ohne Bewehrung {vergleich}.",
+                              vergleich=Mathe(f"V_{{Rd,c}} = {_kraft(befund.V_Rd_c)} < "
+                                              f"V_d = {_kraft(innen.V_d_red)}"))))
     if pilz is not None:
         zeilen += [
-            zeile(f"Stahlpilz: {pilz.pilz.name}. Seine gestützte Fläche reicht bis an die Enden "
-                  "der Stege; der Schnitt um sie (violett) liegt ",
-                  zahlformel("d_{v,P}/2", pilz.pruefung.d_v / 2, MM, 0),
-                  " weit aussen. Den Widerstand des Pilzes selbst bestätigt der Hersteller."),
-            zeile("Um den Pilz ohne Bewehrung: ",
-                  Mathe(f"V_{{d,P}} = {_kraft(pilz.pruefung.V_d_red)}"), ", ",
-                  Mathe(f"V_{{Rd,c,P}} = {_kraft(pilz.V_Rd_c)}"), "."),
+            zeile(T("Stahlpilz: {pilz}. Seine gestützte Fläche reicht bis an die Enden der Stege; "
+                    "der Schnitt um sie (violett) liegt {abstand} weit aussen. Den Widerstand des "
+                    "Pilzes selbst bestätigt der Hersteller.", pilz=pilz.pilz.name,
+                    abstand=zahlformel("d_{v,P}/2", pilz.pruefung.d_v / 2, MM, 0))),
+            zeile(T("Um den Pilz ohne Bewehrung: {V_d}, {V_Rd}.",
+                    V_d=Mathe(f"V_{{d,P}} = {_kraft(pilz.pruefung.V_d_red)}"),
+                    V_Rd=Mathe(f"V_{{Rd,c,P}} = {_kraft(pilz.V_Rd_c)}"))),
         ]
     if b is not None:
-        zeilen += _leistenzeilen(b, "Durchstanzbewehrung",
-                                 f"vom Rand {'des Pilzes' if pilz is not None else 'der Stütze'}")
+        zeilen += _leistenzeilen(b, am_pilz=pilz is not None)
     for x in befund.stufen:
         if x.leisten is not None:
-            bereich = x.stufe.bereich
-            zeilen += _leistenzeilen(
-                x.leisten, f"Durchstanzbewehrung an der Stufe von {bereich.titel}",
-                "von der Stufe", f",{bereich.name}")
+            zeilen += _leistenzeilen(x.leisten, bereich=x.stufe.bereich)
     offen = [u for u in urteile if u.stand is Stand.OFFEN]
     if offen:
-        gruende = " ".join(dict.fromkeys(u.hinweis for u in offen))
-        zeilen.append(zeile(f"{gruende} Die Nachweise mit Durchstanzbewehrung sind darum nicht "
-                            "geführt."))
+        gruende = verbunden(list(dict.fromkeys(u.hinweis for u in offen)), " ")
+        zeilen.append(zeile(T("{gruende} Die Nachweise mit Durchstanzbewehrung sind darum nicht "
+                              "geführt.", gruende=gruende)))
     return [*zeilen, _gesamtzeile(urteile)] if gefuehrt else zeilen
 
 
-def _leistenzeilen(b: Leistenpruefung, titel: str, vom: str, ix: str = "") -> List[list]:
+def _leistenzeilen(b: Leistenpruefung, am_pilz: bool = False,
+                   bereich: Optional[Plattenbereich] = None) -> List[list]:
     """
     Was die Legende von einer Durchstanzbewehrung sagt: Produkt und Abstände
-    ``vom`` Rand ihrer gestützten Fläche, der äussere Schnitt und was sie
-    trägt -- ``ix`` hängt an den Zeichen, «,B1» an der Stufe von Bereich B1.
+    vom Rand ihrer gestützten Fläche -- der Stütze, des Pilzes ``am_pilz``
+    oder der Stufe von ``bereich`` --, der äussere Schnitt und was sie trägt.
+    An der Stufe von Bereich B1 hängt «,B1» an den Zeichen.
     """
     v = b.vorschlag
+    ix = "" if bereich is None else f",{bereich.name}"
     abstaende = r"\,/\,".join(Groesse.aus_si(x, MM).formatiert(0) for x in v.abstaende)
+    produkt = dict(name=v.name, abstaende=Mathe(rf"{abstaende}\,\mathrm{{mm}}"))
+    if bereich is not None:
+        kopf = T("Durchstanzbewehrung an der Stufe von {bereich}: {name} im Abstand {abstaende} "
+                 "von der Stufe.", bereich=bereich.titel, **produkt)
+    elif am_pilz:
+        kopf = T("Durchstanzbewehrung: {name} im Abstand {abstaende} vom Rand des Pilzes.",
+                 **produkt)
+    else:
+        kopf = T("Durchstanzbewehrung: {name} im Abstand {abstaende} vom Rand der Stütze.",
+                 **produkt)
     nicht = len(v.leisten) - v.zaehlend
+    aussen = dict(abstand=zahlformel(rf"0.5 \cdot d_{{v,out{ix}}}", b.aussen.d_v / 2, MM, 0),
+                  u=zahlformel(f"u_{{out{ix}}}", b.aussen.u, MM, 0),
+                  V_d=Mathe(f"V_{{d,out{ix}}} = {_kraft(b.aussen.V_d_red)}"),
+                  V_Rd=Mathe(f"V_{{Rd,c,out{ix}}} = {_kraft(b.V_Rd_c_aussen)}"))
     return [
-        zeile(f"{titel}: {v.name} im Abstand ", Mathe(rf"{abstaende}\,\mathrm{{mm}}"), f" {vom}."),
-        *([zeile(f"Davon zählen {v.zaehlend} in (68); die übrigen {nicht}, blass, queren den "
-                 f"Schnitt, wo er nicht zählt (Figur 23a).")] if nicht else []),
-        zeile("Äusserer Schnitt (orange) im Abstand ",
-              zahlformel(rf"0.5 \cdot d_{{v,out{ix}}}", b.aussen.d_v / 2, MM, 0),
-              f" um die äussersten {v.system.ELEMENT}: ",
-              zahlformel(f"u_{{out{ix}}}", b.aussen.u, MM, 0), ", ",
-              Mathe(f"V_{{d,out{ix}}} = {_kraft(b.aussen.V_d_red)}"), ", ",
-              Mathe(f"V_{{Rd,c,out{ix}}} = {_kraft(b.V_Rd_c_aussen)}"), "."),
+        zeile(kopf),
+        *([zeile(T("Davon zählen {zaehlen} in (68); die übrigen {nicht}, blass, queren den "
+                   "Schnitt, wo er nicht zählt (Figur 23a).", zaehlen=v.zaehlend, nicht=nicht))]
+          if nicht else []),
+        zeile(T("Äusserer Schnitt (orange) im Abstand {abstand} um die äussersten "
+                "Bügelschenkel: {u}, {V_d}, {V_Rd}.", **aussen)
+              if isinstance(v.system, Buegel) else
+              T("Äusserer Schnitt (orange) im Abstand {abstand} um die äussersten Anker: {u}, "
+                "{V_d}, {V_Rd}.", **aussen)),
         zeile(Mathe(f"V_{{Rd,s{ix}}} = {_kraft(b.V_Rd_s)}"), ", ",
               Mathe(f"V_{{Rd,max{ix}}} = {_kraft(b.V_Rd_max)}"), "."),
     ]
@@ -359,15 +401,15 @@ def _schnittzeilen(befund: Durchstanzbefund) -> List[list]:
     zeilen = []
     for x in _mit_schnitt(befund):
         name = x.stufe.bereich.name
-        zeilen.append(zeile(
-            f"An der Stufe von {x.stufe.bereich.titel} ",
-            Mathe(f"V_{{d,{name}}} = {_kraft(x.stufe.pruefung.V_d_red)}"), ", ",
-            Mathe(f"V_{{Rd,c,{name}}} = {_kraft(x.V_Rd_c)}"), "."))
+        zeilen.append(zeile(T(
+            "An der Stufe von {bereich} {V_d}, {V_Rd}.", bereich=x.stufe.bereich.titel,
+            V_d=Mathe(f"V_{{d,{name}}} = {_kraft(x.stufe.pruefung.V_d_red)}"),
+            V_Rd=Mathe(f"V_{{Rd,c,{name}}} = {_kraft(x.V_Rd_c)}"))))
     if befund.weg is not None:
-        zeilen.append(zeile(
-            f"Am Schnitt {weg.NAME} ",
-            Mathe(f"V_{{d,W}} = {_kraft(befund.weg.schnitt.last.V_d_red)}"), ", ",
-            Mathe(f"V_{{Rd,c,W}} = {_kraft(befund.weg.V_Rd_c)}"), "."))
+        zeilen.append(zeile(T(
+            "Am Schnitt {weg} {V_d}, {V_Rd}.", weg=weg.NAME,
+            V_d=Mathe(f"V_{{d,W}} = {_kraft(befund.weg.schnitt.last.V_d_red)}"),
+            V_Rd=Mathe(f"V_{{Rd,c,W}} = {_kraft(befund.weg.V_Rd_c)}"))))
     return zeilen
 
 
@@ -379,10 +421,12 @@ def _gesamtzeile(urteile: Sequence[NachweisUrteil]) -> list:
     """
     gefuehrt = [u for u in urteile if u.stand is not Stand.OFFEN]
     erfuellt, grad = _gesamt(gefuehrt)
-    text = ("Nicht alle Nachweise erfüllt" if not erfuellt
-            else "Die übrigen Nachweise erfüllt" if len(gefuehrt) < len(urteile)
-            else "Alle Nachweise erfüllt")
-    return zeile(f"{text}, kleinstes ", Mathe(rf"\alpha = {grad}"), ".")
+    alpha = Mathe(rf"\alpha = {grad}")
+    if not erfuellt:
+        return zeile(T("Nicht alle Nachweise erfüllt, kleinstes {alpha}.", alpha=alpha))
+    if len(gefuehrt) < len(urteile):
+        return zeile(T("Die übrigen Nachweise erfüllt, kleinstes {alpha}.", alpha=alpha))
+    return zeile(T("Alle Nachweise erfüllt, kleinstes {alpha}.", alpha=alpha))
 
 
 def _stufenzeilen(befund: Durchstanzbefund) -> List[list]:
@@ -391,23 +435,28 @@ def _stufenzeilen(befund: Durchstanzbefund) -> List[list]:
     Stufe ihr Schnitt in seiner Farbe -- oder warum sie keinen hat -- und der
     Schnitt durch verschiedene Dicken.
     """
-    zeilen = [zeile("Getönt die Plattenbereiche mit ihrer Dicke; an der Stütze gilt ",
-                    zahlformel("d", befund.d, MM, 0), ".")]
+    zeilen = [zeile(T("Getönt die Plattenbereiche mit ihrer Dicke; an der Stütze gilt {d}.",
+                      d=zahlformel("d", befund.d, MM, 0)))]
     farben = {id(x): STUFENFARBEN[i % len(STUFENFARBEN)]
               for i, x in enumerate(_mit_schnitt(befund))}
     for x in befund.stufen:
         st, b = x.stufe, x.stufe.bereich
         if st.pruefung is None:
-            zeilen.append(zeile(f"An der Stufe von {b.titel} kein eigener Schnitt: innerhalb ist "
-                                "kein Platz für ihn."))
+            zeilen.append(zeile(T("An der Stufe von {bereich} kein eigener Schnitt: innerhalb "
+                                  "ist kein Platz für ihn.", bereich=b.titel)))
             continue
-        wo = "ausserhalb" if b.seite is Seite.STUETZE else "innerhalb"
-        zeilen.append(zeile(f"Schnitt an der Stufe von {b.titel} ({farben[id(x)]}) im Abstand ",
-                            zahlformel("d_v/2", st.d / 2, MM, 0), f" {wo} des Bereichs, mit ",
-                            zahlformel("d_v", st.d, MM, 0), " der dünneren Platte."))
+        werte = dict(bereich=b.titel, farbe=farben[id(x)],
+                     abstand=zahlformel("d_v/2", st.d / 2, MM, 0),
+                     d_v=zahlformel("d_v", st.d, MM, 0))
+        zeilen.append(zeile(
+            T("Schnitt an der Stufe von {bereich} ({farbe}) im Abstand {abstand} ausserhalb des "
+              "Bereichs, mit {d_v} der dünneren Platte.", **werte) if b.seite is Seite.STUETZE else
+            T("Schnitt an der Stufe von {bereich} ({farbe}) im Abstand {abstand} innerhalb des "
+              "Bereichs, mit {d_v} der dünneren Platte.", **werte)))
     if befund.weg is not None:
-        zeilen.append(zeile(f"Schnitt {weg.NAME} ({WEGFARBE}): der schwächste um die Stütze; "
-                            "jedes Stück zählt mit ", Mathe(r"k_r \cdot d_v"), " seiner Stelle."))
+        zeilen.append(zeile(T("Schnitt {weg} ({farbe}): der schwächste um die Stütze; jedes Stück "
+                              "zählt mit {k_r_d_v} seiner Stelle.", weg=weg.NAME, farbe=WEGFARBE,
+                              k_r_d_v=Mathe(r"k_r \cdot d_v"))))
     return zeilen
 
 
